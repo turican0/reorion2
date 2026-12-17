@@ -180,14 +180,14 @@ int16_t sub_B1E19(int a1, int a2)
 }
 
 //----- (001E4F03) --------------------------------------------------------
-/* xor ecx, ecx / call sub_3E095 / 0 -> 1 */
+/* xor ecx, ecx / call sub_3E095 / 0 -> 1; ecx is a3 (the default count), ebx (bh & 8) is a4 */
 int sub_3E095(unsigned int a1, int a2, int a3, int a4)
 {
   int r;
 
   if ( !g_orion150 )
     return sub_3E095_131(a1, a2, a3, a4);
-  r = sub_3E095_131(a1, a2, a3, 0);
+  r = sub_3E095_131(a1, a2, 0, a4);
   return r ? r : 1;
 }
 

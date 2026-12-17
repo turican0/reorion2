@@ -782,9 +782,9 @@ int sub_164A40(int a1, unsigned int a2, _DWORD *a3, unsigned int *a4)
   int v34; // eax
   _DWORD *v35; // ecx
   int v36; // edx
-  int v37; // edx
+  int v37 = 0; // edx
   uint8_t v38; // ch
-  int v39; // eax
+  int v39 = 0; // eax
   _DWORD *v40; // edi
   int **v41; // edi
   int **v42; // edi
@@ -1324,7 +1324,7 @@ char sub_1658D8( int a1)
 //----- (001658E4) --------------------------------------------------------
 int sub_1658E4(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -1490,7 +1490,7 @@ char sub_1659BC( int a1)
 //----- (001659C8) --------------------------------------------------------
 int sub_1659C8(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -1574,7 +1574,7 @@ int sub_165A20(int a1, int a2)
 //----- (00165A2C) --------------------------------------------------------
 int sub_165A2C(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -1650,7 +1650,7 @@ char sub_165A9C( int a1)
 //----- (00165AA8) --------------------------------------------------------
 int sub_165AA8(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -1806,7 +1806,7 @@ char sub_165B80(int a1, int a2)
 //----- (00165B8C) --------------------------------------------------------
 int sub_165B8C(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -2214,7 +2214,7 @@ int sub_165DB4(int a1, int a2)
 //----- (00165DC4) --------------------------------------------------------
 int sub_165DC4(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -2452,7 +2452,7 @@ char sub_165EF8( int a1)
 //----- (00165F00) --------------------------------------------------------
 int sub_165F00(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -2536,7 +2536,7 @@ int sub_165F4C(int a1, int a2)
 //----- (00165F58) --------------------------------------------------------
 int sub_165F58(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -2612,7 +2612,7 @@ char sub_165FC0( int a1)
 //----- (00165FCC) --------------------------------------------------------
 int sub_165FCC(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -2846,7 +2846,7 @@ int sub_1660C8(int a1, int a2)
 //----- (001660D4) --------------------------------------------------------
 int sub_1660D4(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);

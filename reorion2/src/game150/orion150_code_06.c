@@ -2462,7 +2462,7 @@ LABEL_16:
 LABEL_27:
   while ( ++v11 != 3 )
   {
-    v9 = *(&v31 + v11);
+    v9 = (int16_t)(v11 == 1 ? LOWORD(v32) : HIWORD(v32));   /* words [ebp-20h], [ebp-1Eh] past v31 */
     if ( (_WORD)v9 != 0xFFFF )
       goto LABEL_16;
   }

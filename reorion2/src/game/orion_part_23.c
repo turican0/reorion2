@@ -856,10 +856,7 @@ int sub_156870(int a1, int a2)
   int v20; // eax
   int v21; // ecx
   int v22; // eax
-  int v23; // [esp+0h] [ebp-34h]
-  int v24; // [esp+4h] [ebp-30h]
-  int v25; // [esp+8h] [ebp-2Ch]
-  int v26; // [esp+Ch] [ebp-28h]
+  int v23a[4]; // [esp+0h] [ebp-34h] - v23..v26 of the frame, adjacent (the code indexes them)
   _WORD v27[6]; // [esp+10h] [ebp-24h] BYREF
   int v28; // [esp+1Ch] [ebp-18h]
   int v29; // [esp+20h] [ebp-14h]
@@ -895,28 +892,28 @@ int sub_156870(int a1, int a2)
   switch ( dword_1C9560 | (2 * dword_1C955C) )
   {
     case 0:
-      v23 = 0;
-      v24 = 1;
-      v25 = 2;
-      v26 = 3;
+      v23a[0] = 0;
+      v23a[1] = 1;
+      v23a[2] = 2;
+      v23a[3] = 3;
       break;
     case 1:
-      v23 = 1;
-      v24 = 0;
-      v25 = 3;
-      v26 = 2;
+      v23a[0] = 1;
+      v23a[1] = 0;
+      v23a[2] = 3;
+      v23a[3] = 2;
       break;
     case 2:
-      v23 = 2;
-      v24 = 3;
-      v25 = 0;
-      v26 = 1;
+      v23a[0] = 2;
+      v23a[1] = 3;
+      v23a[2] = 0;
+      v23a[3] = 1;
       break;
     case 3:
-      v23 = 3;
-      v24 = 2;
-      v25 = 1;
-      v26 = 0;
+      v23a[0] = 3;
+      v23a[1] = 2;
+      v23a[2] = 1;
+      v23a[3] = 0;
       break;
     default:
       break;
@@ -924,7 +921,7 @@ int sub_156870(int a1, int a2)
   v5 = 0;
   while ( 1 )
   {
-    v6 = *(int *)((char *)&v23 + v5);
+    v6 = *(int *)((char *)v23a + v5);
     if ( *(_BYTE *)(*(_DWORD *)(a2 + 4) + v6) )
       break;
     v5 += 4;
@@ -946,25 +943,25 @@ LABEL_19:
     }
     else
     {
-      v23 = *(uint16_t *)(14 * *(_DWORD *)(a2 + 24) + *(_DWORD *)(a2 + 4) + 16);
-      v24 = *(uint16_t *)(14 * *(_DWORD *)(a2 + 24) + *(_DWORD *)(a2 + 4) + 18);
+      v23a[0] = *(uint16_t *)(14 * *(_DWORD *)(a2 + 24) + *(_DWORD *)(a2 + 4) + 16);
+      v23a[1] = *(uint16_t *)(14 * *(_DWORD *)(a2 + 24) + *(_DWORD *)(a2 + 4) + 18);
       v8 = 0;
       v9 = *(_WORD *)(14 * *(_DWORD *)(a2 + 24) + *(_DWORD *)(a2 + 4) + 20);
       v30 = 0x7FFFFFFF;
-      v25 = v9;
+      v23a[2] = v9;
       v10 = 0;
       do
       {
-        if ( (int)abs32(dword_1C9544 - *(int *)((char *)&v23 + v10)) <= v30 )
+        if ( (int)abs32(dword_1C9544 - *(int *)((char *)v23a + v10)) <= v30 )
         {
-          v30 = abs32(dword_1C9544 - *(int *)((char *)&v23 + v10));
+          v30 = abs32(dword_1C9544 - *(int *)((char *)v23a + v10));
           a1 = v8;
         }
         ++v8;
         v10 += 4;
       }
       while ( v8 < 3 );
-      v7 = *(&v23 + a1);
+      v7 = *(v23a + a1);
     }
   }
   else
@@ -6722,7 +6719,7 @@ int sub_15E200(int a1, char *a2, int a3)
 //----- (0015E270) --------------------------------------------------------
 int sub_15E270(int a1, int a2, int a3, int a4)
 {
-  int v5; // [esp+4h] [ebp-18h]
+  int v5 = 0; // [esp+4h] [ebp-18h]
   int v6; // [esp+8h] [ebp-14h] BYREF
   _DWORD v7[4]; // [esp+Ch] [ebp-10h] BYREF
 
@@ -6884,7 +6881,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   int v36; // [esp+36h] [ebp-32h]
   int v37; // [esp+3Ah] [ebp-2Eh]
   int v38; // [esp+40h] [ebp-28h]
-  int v39; // [esp+44h] [ebp-24h]
+  int v39 = 0; // [esp+44h] [ebp-24h]
   int64_t v40; // [esp+48h] [ebp-20h]
   int v41; // [esp+50h] [ebp-18h]
   int v42; // [esp+54h] [ebp-14h]
@@ -7032,11 +7029,11 @@ int sub_15E68C()
   int v9; // [esp+0h] [ebp-38h] BYREF
   int v10; // [esp+4h] [ebp-34h]
   int v11; // [esp+8h] [ebp-30h]
-  int v12; // [esp+Ch] [ebp-2Ch]
+  int v12 = 0; // [esp+Ch] [ebp-2Ch]
   int v13; // [esp+10h] [ebp-28h] BYREF
   int16_t v14; // [esp+14h] [ebp-24h]
   _UNKNOWN **v15; // [esp+18h] [ebp-20h]
-  int v16; // [esp+1Ch] [ebp-1Ch]
+  int v16 = 0; // [esp+1Ch] [ebp-1Ch]
 
   if ( !dword_18ACE0 )
   {
@@ -7280,7 +7277,7 @@ int sub_15EA74(int a1, int a2)
   int v8; // [esp+18h] [ebp-28h]
   int16_t v9; // [esp+20h] [ebp-20h]
   unsigned int v10; // [esp+24h] [ebp-1Ch]
-  int v11; // [esp+28h] [ebp-18h]
+  int v11 = 0; // [esp+28h] [ebp-18h]
 
   LOWORD(v11) = 0;
   v6[0] = 256;

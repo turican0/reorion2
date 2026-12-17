@@ -71,6 +71,7 @@ _BOOL1 sub_BBD37(int a1, int16_t *a2, int16_t *a3)
   int16_t v7; // [esp+0h] [ebp-10h]
   int v8; // [esp+Ch] [ebp-4h]
 
+  a1 = (int16_t)a1;   /* eax spilled to var_10 (word ptr): read as a word */
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
   v8 = 0;
   *a2 = 0;
@@ -411,7 +412,7 @@ int sub_BC27F( int a1)
 //----- (000BC2EE) --------------------------------------------------------
 char sub_BC2EE( int a1, int16_t *a2)
 {
-  int v3; // eax
+  int v3 = 0; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   LOBYTE(v3) = sub_BC21B(a1);
@@ -456,6 +457,7 @@ int sub_BC30B(int a1, int a2)
   char v27; // [esp+28h] [ebp-8h]
   char v28; // [esp+2Ch] [ebp-4h]
 
+  a1 = (int16_t)a1;   /* eax spilled to var_30 (word ptr): read as a word */
   v18 = a1;   /* wave 181: v18 saved by the prologue (push eax) */
   v28 = a2;
   v21 = sub_12484C();
@@ -654,6 +656,8 @@ _BOOL1 sub_BC768( int a1, int a2, int a3, int a4)
   int16_t v8[4]; // [esp+8h] [ebp-10h] BYREF
   int16_t v9[4]; // [esp+10h] [ebp-8h] BYREF
 
+  a1 = (int16_t)a1;   /* BC7BF movsx eax, [ebp+var_14] (push eax): the callers pass junk in the high word */
+  a2 = (int16_t)a2;   /* BC7BA movsx edx, [ebp+var_18] (push edx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 0;
@@ -792,6 +796,7 @@ int16_t sub_BC972( int a1, int a2, int a3, int a4, int a5, int a6)
   int16_t v8; // ax
   unsigned int v9; // eax
 
+  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   word_19F9FA = 0;
   for ( i = 0; i < *(uint8_t *)(361 * a1 + (uint8_t*)dword_192B18 + 10); ++i )
   {
@@ -1069,7 +1074,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
   int v16; // eax
   int v17; // esi
   int v18; // ebx
-  int v19; // esi
+  int v19 = 0; // esi
   _BYTE *v21; // [esp-8h] [ebp-218h]
   int v22; // [esp+0h] [ebp-210h]
   _BYTE v23[504]; // [esp+4h] [ebp-20Ch] BYREF   /* wave 183: grown to the stack slot (was [500]) */
@@ -1609,6 +1614,8 @@ int sub_BD988( int a1, int a2, int a3, int a4, int a5)
   int16_t v12; // [esp+14h] [ebp-8h] BYREF
   int v13; // [esp+18h] [ebp-4h] BYREF
 
+  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
+  a1 = (int16_t)a1;   /* eax spilled to var_18 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v5 = (int16_t *)sub_AF6DC(a4, a5, a3);
@@ -2052,6 +2059,7 @@ void sub_BE271( int a1, int a2, unsigned int a3)
   int16_t v3; // ax
   int16_t *v4; // esi
 
+  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = sub_BBBBA(a3);
@@ -2233,10 +2241,10 @@ char sub_BE530(int16_t *a1, _WORD *a2)
 
   word_182AC2 = -1;
   word_182AC4 = -1;
-  LOWORD(v2) = sub_123ABA();
+  v2 = sub_123ABA();   /* BE54E mov [ebp+var_C], eax - read back as a word (movsx) */
   v3 = 0;
   v23 = v2;
-  LOWORD(v4) = sub_123AE7();
+  v4 = sub_123AE7();
   v22 = v4;
   while ( 2 )
   {
@@ -2373,7 +2381,7 @@ void sub_BE960( int a1, int a2, int a3, int a4, int a5)
   int16_t v7; // bx
   int16_t v8; // si
   int16_t *v9; // edi
-  int v10; // eax
+  int v10 = 0; // eax
   int16_t v11; // si
   int v12; // [esp+0h] [ebp-18h] BYREF
   int v13; // [esp+4h] [ebp-14h]
@@ -3862,7 +3870,7 @@ int16_t sub_C058A(int a1, int16_t *a2)
   int16_t result; // ax
   int v14; // eax
   int v15; // edx
-  int v16; // eax
+  int v16 = 0; // eax
   int v17; // eax
   int v18; // edx
   int v19; // eax
@@ -5420,7 +5428,7 @@ void sub_C2539()
 //----- (000C2685) --------------------------------------------------------
 int16_t sub_C2685( int a1, int16_t *a2, int16_t *a3)
 {
-  int v4; // eax
+  int v4 = 0; // eax
   int16_t v5; // cx
   int16_t v6; // cx
 
@@ -5835,7 +5843,7 @@ void sub_C2E4D_131()
   int16_t v10; // ax
   _BYTE *v11; // eax
   int16_t v12; // ax
-  int v13; // eax
+  int v13 = 0; // eax
   _WORD *v14; // ecx
   int v15; // eax
   _WORD *v16; // ecx
@@ -5867,12 +5875,8 @@ void sub_C2E4D_131()
   _BYTE *v42; // [esp-8h] [ebp-48h]
   _BYTE *v43; // [esp-8h] [ebp-48h]
   _BYTE *v44; // [esp-8h] [ebp-48h]
-  _DWORD v45[2]; // [esp+0h] [ebp-40h]
-  int64_t v46; // [esp+8h] [ebp-38h]
-  int v47; // [esp+10h] [ebp-30h]
-  _DWORD v48[2]; // [esp+14h] [ebp-2Ch]
-  int64_t v49; // [esp+1Ch] [ebp-24h]
-  int v50; // [esp+24h] [ebp-1Ch]
+  _WORD v45[10]; // [esp+0h] [ebp-40h] - x of 10 boxes (C2E6F: movsd x5 from byte_C221F)
+  _WORD v48[10]; // [esp+14h] [ebp-2Ch] - y of 10 boxes (C2E86: movsd x5 from byte_C2233)
   int v51; // [esp+28h] [ebp-18h]
   int v52; // [esp+2Ch] [ebp-14h]
   int v53; // [esp+30h] [ebp-10h]
@@ -5881,15 +5885,9 @@ void sub_C2E4D_131()
   int v56; // [esp+3Ch] [ebp-4h]
 
   LOWORD(v13) = sub_C5560(word_19999C);
-  v45[0] = 39256663;
-  v45[1] = 39256663;
-  v46 = *(_QWORD *)((char *)&dword_C2220[1] + 3);
-  v47 = *(int *)((char *)&dword_C2220[3] + 3);
+  memcpy(v45, (char *)&dword_C2220 - 1, 20);
   v55 = v13;
-  v48[0] = 4259875;
-  v48[1] = 8388704;
-  v49 = *(_QWORD *)((char *)&dword_C2234[1] + 3);
-  v50 = *(int *)((char *)&dword_C2234[3] + 3);
+  memcpy(v48, (char *)&dword_C2234 - 1, 20);
   v38 = (_BYTE *)sub_CDF5C(137);
   v14 = (_WORD *)dword_18310E;
   v15 = sub_CDF5C(12);
@@ -6248,7 +6246,7 @@ int sub_C34F3( int16_t a1, int16_t a2)
 //----- (000C3555) --------------------------------------------------------
 int sub_C3555( int a1)
 {
-  int v1; // eax
+  int v1 = 0; // eax
   int v3; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
@@ -6568,20 +6566,18 @@ void sub_C3A9A( int a1, unsigned int a2)
 {
   int v2; // ebx
   int16_t v3; // ax
-  int v4; // [esp+0h] [ebp-18h]
-  int64_t v5; // [esp+4h] [ebp-14h]
+  uint8_t v4[12]; // [esp+0h] [ebp-18h] - colour table, 12 bytes (C3AAF: movsd x3 from dword_C2234+13h)
   int16_t v6; // [esp+Ch] [ebp-Ch] BYREF
   int16_t v7; // [esp+10h] [ebp-8h] BYREF
   uint8_t v8; // [esp+14h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v8 = a2;
-  v4 = -336926232;
-  v5 = *(_QWORD *)((char *)&dword_C2234[5] + 3);
+  memcpy(v4, (char *)&dword_C2234[4] + 3, 12);
   sub_911D5(a1, 380, 349, 128, 91, 0, 0, 0, &v6, &v7);
   v2 = 6 * v8;
   v3 = sub_C5D97(30, 5);
-  sub_1297C3(v6, v7, 5, 5, 1, *((uint8_t *)&v4 + v2 + v3));
+  sub_1297C3(v6, v7, 5, 5, 1, v4[v2 + v3]);   /* C3AEE: movzx eax, byte ptr [eax+ebp-18h] */
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC2A94 je epilog funkce */
 }
 // C2234: using guessed type int dword_C2234[7];
@@ -6742,8 +6738,7 @@ void sub_C3D34( int a1)
   int16_t v4; // ax
   int16_t v5; // dx
   int16_t v6; // ax
-  int v7; // [esp+0h] [ebp-Ch] BYREF
-  int16_t v8; // [esp+4h] [ebp-8h]
+  uint8_t v7[8]; // [esp+0h] [ebp-Ch] BYREF - line pattern: 6 bytes copied (C3EA9: movsd / movsw), 2 read by sub_135870
   int v9; // [esp+8h] [ebp-4h]
 
   LOWORD(dword_19F7B4) = dword_19F7B4 + 1;
@@ -6795,12 +6790,12 @@ void sub_C3D34( int a1)
       v9 = word_182974;
       if ( word_182974 != -1 && word_182AB7 != -1 )
       {
-        v7 = -336926232;
-        v8 = -5654;
+        memcpy(v7, (char *)&dword_C2234 + 0x1F, 6);
+        v7[6] = 0x3F; v7[7] = 0;   /* original: stack leftovers, DOSBox 3F 00 (from sub_C4562), 00 00 (sub_1192D1) */
         sub_C3A07(
           *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)((uint8_t*)dword_192B18 + 361 * v9 + 2) + 2),
           *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)((uint8_t*)dword_192B18 + 361 * word_182AB7 + 2) + 2),
-          (int)&v7);
+          (int)v7);
       }
       if ( byte_18315F == 1 )
       {
@@ -7654,6 +7649,8 @@ unsigned int sub_C4ED1( int a1, int a2, int a3)
   int16_t v14; // [esp+18h] [ebp-10h]
   int16_t i; // [esp+20h] [ebp-8h]
 
+  a1 = (int16_t)a1;   /* eax spilled to var_24 (word ptr): read as a word */
+  a2 = (int16_t)a2;   /* edx spilled to var_28 (word ptr): read as a word */
   v3 = 0;
   v14 = dword_19F82C;
   for ( i = 0; i < 5; ++i )
@@ -8209,6 +8206,7 @@ char sub_C5AC8(char *a1, int a2, const char *a3, ...)
   char v8[1000]; // [esp+0h] [ebp-3ECh] BYREF
   va_list ap;
 
+  a2 = (int16_t)a2;   /* wave 185: the stack word arg_4 is read as a word */
   v4 = 0;
   if ( a2 >= 0 )
   {
@@ -8449,6 +8447,8 @@ int sub_C5DB5(int a1, int a2, int a3, int a4)
 //----- (000C5DE7) --------------------------------------------------------
 char sub_C5DE7( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
+  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
+  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
@@ -8466,7 +8466,7 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
   int v7; // ecx
   int v8; // edx
   int v9; // eax
-  int v10; // eax
+  int v10 = 0; // eax
   int v12; // [esp+0h] [ebp-Ch]
 
   for ( i = 0; i < 4; ++i )
@@ -8487,6 +8487,7 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 //----- (000C5ED3) --------------------------------------------------------
 int sub_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6)
 {
+  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */

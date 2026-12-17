@@ -13,11 +13,12 @@ param(
     [int]$FromSave = 0,
     [int]$Secs = 900,
     [string]$Out = "",
-    [string]$SavePos = ""   # -FromSave: reads per source at the saves (default the session's savepos(150).txt)
+    [string]$SavePos = "",  # -FromSave: reads per source at the saves (default the session's savepos(150).txt)
+    [string]$Exe = ""       # another build (default x64\Debug\reorion2.exe)
 )
 $ErrorActionPreference = "Stop"
 $sess = "C:\prenos\reorion2Data\$Name"
-$exe = Join-Path $PSScriptRoot "..\..\x64\Debug\reorion2.exe"
+$exe = if ($Exe) { $Exe } else { Join-Path $PSScriptRoot "..\..\x64\Debug\reorion2.exe" }
 if (-not $Out) { $Out = Join-Path $env:TEMP "reorion2_gameplay_$Name" }
 $run = $Out
 New-Item -ItemType Directory -Force $run, "$run\frames", "$run\saves" | Out-Null
@@ -25,6 +26,12 @@ Get-ChildItem $run -File -Recurse | ForEach-Object { [IO.File]::Delete($_.FullNa
 Get-ChildItem "$sess\before" -File | ForEach-Object { Copy-Item $_.FullName "$run\" -Force }
 
 $set = @{
+    SDL_AUDIO_DRIVER = "dummy"   # wave 185: silent - the game still mixes, nothing reaches the speakers
+    REORION2_MUTE = "1"          # and the stream at gain 0 in case the dummy driver is not taken
+    # wave 185: the window on the left monitor, not taking the focus from the user
+    REORION2_WINDOW_POS = "-1880,40"
+    SDL_WINDOW_ACTIVATE_WHEN_SHOWN = "0"
+    SDL_WINDOW_ACTIVATE_WHEN_RAISED = "0"
     REORION2_IGNORE_REAL_INPUT = "1"
     REORION2_GAMEPLAY = "$sess\input.txt"
     REORION2_GAMEPLAY_FRAMES = "$run\frames"
@@ -51,6 +58,8 @@ foreach ($k in $set.Keys) { [Environment]::SetEnvironmentVariable($k, $set[$k]) 
 $t0 = Get-Date
 try {
     $p = Start-Process $exe -WorkingDirectory $run -PassThru -RedirectStandardError "$run\stderr.txt"
+    $null = $p.Handle   # keeps the handle open, otherwise ExitCode stays empty
+    try { $p.PriorityClass = 'BelowNormal' } catch {}   # wave 185: the user's own programs come first
     # done when three sources ran out (the record ended) or the port exited
     while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Secs) {
         Start-Sleep 2

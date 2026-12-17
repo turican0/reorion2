@@ -910,6 +910,14 @@ namespace Port::Vga {
             return false;
         }
 
+        // wave 185: REORION2_WINDOW_POS="x,y" - where test runs put the window
+        // (e.g. another monitor, so they do not cover what the user is doing)
+        if (const char* pos = SDL_getenv("REORION2_WINDOW_POS")) {
+            int x = 0, y = 0;
+            if (std::sscanf(pos, "%d,%d", &x, &y) == 2)
+                SDL_SetWindowPosition(g_window, x, y);
+        }
+
         g_renderer =
             SDL_CreateRenderer(
                 g_window,

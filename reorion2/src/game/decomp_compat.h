@@ -197,6 +197,14 @@ void PortDebug_Symbolize(const char* tag, void* addr);
    (argument, seed before the call, calling function) once armed. */
 extern int g_rngLogArmed;
 void PortDebug_RngLog(unsigned arg, unsigned seed, void* caller);
+/* TOOL: a probe into the REORION2_RNG_RING ring without any call (the entry layout of
+   reorion2.cpp RngRingEntry: arg, seed, caller, clicks, waits); tag = small number shown as caller */
+extern void* g_portRing;
+extern unsigned g_rngRingN;
+#define PORT_RING_PUT(a, s, tag) do { if ( g_portRing ) { \
+    unsigned *e_ = (unsigned *)((char *)g_portRing + (size_t)(g_rngRingN++ & 0xFFFFF) * (2 * sizeof(unsigned) + sizeof(void *) + 2 * sizeof(unsigned))); \
+    e_[0] = (unsigned)(a); e_[1] = (unsigned)(s); *(void **)(e_ + 2) = (void *)(intptr_t)(tag); \
+    *(unsigned *)((char *)(e_ + 2) + sizeof(void *)) = 0; *((unsigned *)((char *)(e_ + 2) + sizeof(void *)) + 1) = 0; } } while (0)
 /* TOOL (wave 184): REORION2_MEM_RING=<file> - copy of game memory kept in RAM, written at the
    GAMEPLAY END (no deep calls, so the probe does not change uninitialized locals) */
 void PortDebug_MemRing(unsigned tag, const void* p, unsigned len);

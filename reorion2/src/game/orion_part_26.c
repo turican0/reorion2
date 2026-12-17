@@ -158,7 +158,7 @@ int sub_166188(int a1, int a2)
 //----- (00166198) --------------------------------------------------------
 int sub_166198(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -238,7 +238,7 @@ char sub_16620C( int a1)
 //----- (00166218) --------------------------------------------------------
 int sub_166218(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -322,7 +322,7 @@ int sub_166268(int a1, int a2)
 //----- (00166278) --------------------------------------------------------
 int sub_166278(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -485,7 +485,7 @@ int sub_16634C(int a1, int a2)
 //----- (0016635C) --------------------------------------------------------
 int sub_16635C(int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
 
   HIWORD(v2) = HIWORD(a2);
   LOBYTE(v2) = BYTE1(a2);
@@ -1509,7 +1509,7 @@ SmkFrameStatus sub_1664F0(int a1)
   int v34; // eax
   _DWORD *v35; // ecx
   int v36; // edx
-  int v37; // edx
+  int v37 = 0; // edx
   uint8_t v38; // ch
   int v39; // eax
   int **v40; // edi
@@ -2139,7 +2139,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
   unsigned int v68; // ebp
   unsigned int v69; // ebp
   unsigned int v70; // ebp
-  int v71; // eax
+  int v71 = 0; // eax
   _DWORD *v72; // edi
   int v73; // edx
   char v74; // bl
@@ -3205,7 +3205,7 @@ int sub_1692E4(int a1, int a2)
 //----- (0016933A) --------------------------------------------------------
 int sub_16933A( int a1)
 {
-  int v1; // eax
+  int v1 = 0; // eax
   _BYTE *v2; // eax
   int v4; // [esp-4h] [ebp-4h]
 
@@ -3243,7 +3243,7 @@ void sub_16937A(char *a1)
 //----- (001693B6) --------------------------------------------------------
 int sub_1693B6()
 {
-  int v0; // eax
+  int v0 = 0; // eax
   char *v1; // eax
   int result; // eax
   int v3; // [esp-4h] [ebp-4h]

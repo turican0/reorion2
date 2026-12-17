@@ -156,8 +156,8 @@ int sub_12B79D(int a1)
 //----- (0012B7E1) --------------------------------------------------------
 int sub_12B7E1(int result, int a2, _WORD *a3)
 {
-  int v3; // edx
-  int v4; // edx
+  int v3 = 0; // edx
+  int v4 = 0; // edx
   int v5; // edx
   int v6; // [esp+8h] [ebp-24h]
   int16_t v8; // [esp+1Ch] [ebp-10h]
@@ -1211,7 +1211,7 @@ int sub_12D408( int a1)
 //----- (0012D6B2) --------------------------------------------------------
 int sub_12D6B2(int a1)
 {
-  int v1; // eax
+  int v1 = 0; // eax
   int result; // eax
   int v3; // [esp+0h] [ebp-4h]
 
@@ -1293,7 +1293,7 @@ int sub_12D7E3(int a1)
 //----- (0012D88F) --------------------------------------------------------
 int sub_12D88F( int a1, int a2)
 {
-  int v2; // eax
+  int v2 = 0; // eax
   int result; // eax
   int v4; // [esp+4h] [ebp-4h]
 
@@ -2617,10 +2617,10 @@ int sub_1308A1(
         int a8,
         int a9, int a10, int a11)
 {
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
+  int v11 = 0; // eax
+  int v12 = 0; // eax
+  int v13 = 0; // eax
+  int v14 = 0; // eax
   int16_t v16; // [esp+0h] [ebp-4Ch] BYREF
   _WORD v17[3]; // [esp+2h] [ebp-4Ah]
   int64_t v18; // [esp+8h] [ebp-44h] BYREF
@@ -3218,7 +3218,7 @@ char sub_131B5D(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
   int v11; // [esp+8h] [ebp-24h]
   int v12; // [esp+Ch] [ebp-20h]
   int v13; // [esp+10h] [ebp-1Ch]
-  int v14; // [esp+14h] [ebp-18h]
+  int v14 = 0; // [esp+14h] [ebp-18h]
   int v15; // [esp+18h] [ebp-14h]
   int v16; // [esp+1Ch] [ebp-10h] BYREF
   int v17; // [esp+20h] [ebp-Ch] BYREF
@@ -3982,11 +3982,13 @@ char sub_132F27( int a1, int a2, int a3, int a4)
   word_184612 = a2;
   word_184616 = a3;
   word_184614 = a4;
-  hr_outbyte(0x3C8u, a1);
-  hr_outbyte(0x3C9u, word_184612);
-  hr_outbyte(0x3C9u, word_184616);
+  /* 132F44: out 3C8h / 3 x out 3C9h - one DAC entry; the ports are no-ops in the port,
+     so through the palette bridge (6-bit DAC -> 8 bit, as sub_132AF8) */
+  {
+    unsigned int r = (uint8_t)word_184612 & 0x3F, g = (uint8_t)word_184616 & 0x3F, b = (uint8_t)word_184614 & 0x3F;
+    PortVga_SetPaletteEntry((uint8_t)a1, (r << 2) | (r >> 4), (g << 2) | (g >> 4), (b << 2) | (b >> 4));
+  }
   result = word_184614;
-  hr_outbyte(0x3C9u, word_184614);
   return result;
 }
 // 184612: using guessed type int16_t word_184612;
@@ -6421,7 +6423,7 @@ void sub_138C87()
 // write access to memory has been detected, the output may be wrong!
 int sub_138CB0(int a1, int a2)
 {
-  unsigned int v2; // ett
+  unsigned int v2 = 0; // ett
 
   /* asm: int     10h; - VIDEO - VESA SuperVGA BIOS -  VESA SuperVGA BIOS - CPU VIDEO MEMORY CONTROL - DOS/BIOS level, not needed in the port (wave 184) */;
   LOWORD(v2) = a2;
@@ -7588,7 +7590,7 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   char v25; // [esp+18h] [ebp-38h]
   int16_t v26; // [esp+1Ch] [ebp-34h]
   int16_t v27; // [esp+20h] [ebp-30h]
-  int v28; // [esp+24h] [ebp-2Ch]
+  int v28 = 0; // [esp+24h] [ebp-2Ch]
   int16_t v29; // [esp+48h] [ebp-8h]
   int16_t v30; // [esp+4Ch] [ebp-4h]
 
@@ -7627,8 +7629,13 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
       sub_12972D(a1 + 1, a2 + 1, v26);
     }
   }
-  abs(a3 - a1);
-  v19 = abs(a4 - a2);
+  /* 13BCDB: edx = |a3 - a1|, eax = |a4 - a2| (words), `cmp edx, eax / jle` - Hex-Rays dropped the first abs */
+  {
+    int dx13B = (int16_t)a3 - (int16_t)a1, dy13B = (int16_t)a4 - (int16_t)a2;
+    if ( dx13B < 0 ) dx13B = -dx13B;
+    if ( dy13B < 0 ) dy13B = -dy13B;
+    v19 = ((int64_t)dx13B << 32) | (uint32_t)dy13B;
+  }
   if ( SHIDWORD(v19) <= (int)v19 )
   {
     v29 = 1;
@@ -7671,7 +7678,7 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int v19; // [esp+1Ch] [ebp-30h]
   int v20; // [esp+20h] [ebp-2Ch]
   int v21; // [esp+24h] [ebp-28h]
-  int v22; // [esp+28h] [ebp-24h]
+  int v22 = 0; // [esp+28h] [ebp-24h]
   unsigned int v23; // [esp+34h] [ebp-18h]
   int j; // [esp+38h] [ebp-14h]
   int i; // [esp+38h] [ebp-14h]
@@ -7766,7 +7773,7 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
         int a15, int a16, int a17, int a18, int a19, int a20, int a21)
 {
   int16_t v23; // [esp+20h] [ebp-54h]
-  int v24; // [esp+24h] [ebp-50h]
+  int v24 = 0; // [esp+24h] [ebp-50h]
   int16_t v25; // [esp+28h] [ebp-4Ch]
   int16_t v26; // [esp+28h] [ebp-4Ch]
   int16_t v27; // [esp+2Ch] [ebp-48h]
@@ -7903,7 +7910,7 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
 //----- (0013CC5B) --------------------------------------------------------
 int sub_13CC5B(int a1, int (*a2)(_DWORD, _DWORD, _DWORD, _DWORD), int a3, int a4)
 {
-  int v4; // eax
+  int v4 = 0; // eax
 
   if ( !sub_13D1C7(a1) )
     return 0;

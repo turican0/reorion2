@@ -110,7 +110,7 @@ int sub_15ECC8( int a1)
   int v4; // [esp+8h] [ebp-20h]
   int v5; // [esp+Ch] [ebp-1Ch]
   int v6; // [esp+18h] [ebp-10h]
-  int v7; // [esp+1Ch] [ebp-Ch]
+  int v7 = 0; // [esp+1Ch] [ebp-Ch]
 
   v3 = a1;
   v2 = 512;
@@ -127,7 +127,7 @@ int sub_15ECC8( int a1)
 //----- (0015ED18) --------------------------------------------------------
 int sub_15ED18(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  int v8; // [esp+0h] [ebp-38h] BYREF
+  int v8 = 0; // [esp+0h] [ebp-38h] BYREF
   char v9; // [esp+4h] [ebp-34h]
   int v10; // [esp+8h] [ebp-30h]
   int v11; // [esp+Ch] [ebp-2Ch]
@@ -367,7 +367,7 @@ int sub_15F090()
   _DWORD v20[7]; // [esp+50h] [ebp-4Ch] BYREF
   _WORD v21[6]; // [esp+6Ch] [ebp-30h] BYREF
   int v22; // [esp+78h] [ebp-24h]
-  int v23; // [esp+7Ch] [ebp-20h]
+  int v23 = 0; // [esp+7Ch] [ebp-20h]
   _BYTE v24[28]; // [esp+80h] [ebp-1Ch] BYREF
 
   if ( dword_18ACF0 == -1 )
@@ -591,7 +591,7 @@ int sub_15F4D4(int a1, int a2, int (*a3)(_BYTE *, _DWORD))
   int64_t v9; // rax
   _BYTE v11[84]; // [esp+0h] [ebp-70h] BYREF
   int v12; // [esp+54h] [ebp-1Ch]
-  int v13; // [esp+58h] [ebp-18h]
+  int v13 = 0; // [esp+58h] [ebp-18h]
   int (*v14)(_BYTE *, _DWORD); // [esp+5Ch] [ebp-14h]
   _BYTE v15[16]; // [esp+60h] [ebp-10h] BYREF
 
@@ -6378,7 +6378,7 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
   _DWORD v5[3]; // [esp+0h] [ebp-3Ch] BYREF
   uint8_t v6; // [esp+Ch] [ebp-30h]
   int *v7; // [esp+1Ch] [ebp-20h]
-  int v8; // [esp+20h] [ebp-1Ch]
+  int v8 = 0; // [esp+20h] [ebp-1Ch]
   int v9; // [esp+24h] [ebp-18h]
   int v10; // [esp+34h] [ebp-8h]
 
@@ -6413,7 +6413,7 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
 //----- (001633C4) --------------------------------------------------------
 bool sub_1633C4(int a1, int a2, int a3, int a4)
 {
-  int v5; // [esp+4h] [ebp-8h]
+  int v5 = 0; // [esp+4h] [ebp-8h]
   _BYTE v6[4]; // [esp+8h] [ebp-4h] BYREF
 
   LOWORD(v5) = sub_15EB44();

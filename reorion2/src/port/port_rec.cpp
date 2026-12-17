@@ -961,6 +961,20 @@ void GrDump(const std::string& path)
             for (int s = 0; s < kGrSrc; ++s) std::fprintf(c, "%d %llu\n", s, (unsigned long long)g_grReads[s]);
             std::fclose(c);
         }
+    if (SDL_getenv("REORION2_GAMEPLAY_BACK"))   // <frame>.back: the game's draw buffer dword_1BB904 (640x480)
+    {
+        if (const uint32_t bb = *reinterpret_cast<uint32_t*>(dseg + 0x43904))
+            if (FILE* d = std::fopen((path + ".back").c_str(), "wb")) {
+                std::fwrite(reinterpret_cast<const void*>((uintptr_t)bb), 1, 640 * 480, d);
+                std::fclose(d);
+            }
+        // <frame>.dirty: the dirty-row table dword_1BB908 (480 dwords: first / last dirty dword of the row)
+        if (const uint32_t dt = *reinterpret_cast<uint32_t*>(dseg + 0x43908))
+            if (FILE* d = std::fopen((path + ".dirty").c_str(), "wb")) {
+                std::fwrite(reinterpret_cast<const void*>((uintptr_t)dt), 4, 480, d);
+                std::fclose(d);
+            }
+    }
     if (SDL_getenv("REORION2_GAMEPLAY_DSEG"))   // <frame>.dseg, as DOSBOX_GR_DSEG
         if (FILE* d = std::fopen((path + ".dseg").c_str(), "wb")) { std::fwrite(dseg, 1, 0x5DCD0, d); std::fclose(d); }
     // wave 184: <frame>.game - the heap game arrays (players, stars, planets, colonies,
@@ -977,6 +991,16 @@ void GrDump(const std::string& path)
                 std::fwrite(a.p ? a.p : z.data(), 1, a.size, d);
             }
             std::fclose(d);
+            // the combat arrays too (<frame>.comb): combat ships dword_192864 (10 x 313), missiles dword_192B14 (100 x 26)
+            if (FILE* c = std::fopen((path + ".comb").c_str(), "wb")) {
+                const struct { uint32_t off; uint32_t size; } cb[] = { { 0x1A864, 10 * 313 }, { 0x1AB14, 100 * 26 } };
+                for (const auto& a : cb) {
+                    const uint32_t p = *reinterpret_cast<uint32_t*>(dseg + a.off);
+                    std::vector<uint8_t> z(a.size, 0);
+                    std::fwrite(p ? reinterpret_cast<const uint8_t*>((uintptr_t)p) : z.data(), 1, a.size, c);
+                }
+                std::fclose(c);
+            }
         }
     if (FILE* f = std::fopen(path.c_str(), "ab")) {
         const uint16_t xy[2] = { *reinterpret_cast<uint16_t*>(dseg + 0x43A38), *reinterpret_cast<uint16_t*>(dseg + 0x43A36) };
@@ -1043,6 +1067,9 @@ int PortGr_StartFrom(void)
 }
 // wave 184: reads of source s so far (debug probes)
 unsigned long long PortGr_Reads(int s) { return (s >= 0 && s < kGrSrc) ? g_grReads[s] : 0; }
+// click frames dumped so far and waits (sub_12C2C6 entries; t<n> = every 200th) - debug probes
+extern "C" unsigned PortGr_Clicks(void) { return (unsigned)g_grClicks; }
+extern "C" unsigned PortGr_Waits(void) { return (unsigned)g_grWaits; }
 
 // wave 185: the value the next read of source s gets, without taking it (engine.cpp gr_peek)
 namespace {
@@ -1123,8 +1150,24 @@ uint32_t PortGr_Wait(uint32_t base, int n)
 }
 
 // entry of sub_12C2C6: the frame of the last click taken, every 200th wait a frame
+extern "C" void PortDebug_StackScrub(void);   // reorion2.cpp, REORION2_STACK_SCRUB
+extern "C" void PortDebug_WatchEnable(int on);
+extern "C" void PortDebug_WatchWrite(void* addr, int len);
 void PortGr_FrameWait(void)
 {
+    PortDebug_StackScrub();
+    // TOOL: REORION2_WATCH_PIXEL=<click>:<x>:<y> - hardware write watch on that pixel of the draw buffer
+    // dword_1BB904 from the given click on (writer backtraces to stderr, REORION2_HWWATCH_MAX of them)
+    if (static const char* wp = SDL_getenv("REORION2_WATCH_PIXEL"); wp && *wp) {
+        static bool armed = false;
+        unsigned c = 0, x = 0, y = 0;
+        if (!armed && std::sscanf(wp, "%u:%u:%u", &c, &x, &y) == 3 && (unsigned)g_grClicks >= c)
+            if (const uint32_t bb = *reinterpret_cast<uint32_t*>(dseg + 0x43904)) {
+                armed = true;
+                PortDebug_WatchEnable(1);
+                PortDebug_WatchWrite(reinterpret_cast<void*>((uintptr_t)bb + y * 640 + x), 1);
+            }
+    }
     if (!GrOn()) return;
     const char* d = SDL_getenv("REORION2_GAMEPLAY_FRAMES");
     if (!d || !*d) return;

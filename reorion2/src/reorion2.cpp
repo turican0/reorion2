@@ -12,6 +12,8 @@
 #include <cstdlib>
 #include <windows.h>
 #include <dbghelp.h>
+#include <map>
+#include <string>
 #pragma comment(lib, "dbghelp.lib")
 
 // DEBUG (temporary, wave-23 x64 bisection): print the faulting instruction/address
@@ -24,6 +26,8 @@ extern "C" void PortDebug_Symbolize(const char* tag, void* addr);
 extern "C" void PortDebug_CrashLog(const char* fmt, ...);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
 extern "C" void PortDebug_WatchEnable(int on);
+extern "C" unsigned PortGr_Clicks(void);   /* port_rec.cpp: GAMEPLAY position for the watchpoint report */
+extern "C" unsigned PortGr_Waits(void);
 extern "C" void PortCtl_Init();   /* vlna 112: srovnavaci harness (port_ctl.cpp) */
 extern "C" uint8_t dseg[];   /* wave 184: REORION2_HWWATCH */
 extern "C" void InitDataSegment(void);   /* wave 180: pointer slots of the data segment (orion_dseg.c) */
@@ -81,6 +85,7 @@ static LONG __stdcall DebugVectoredHandler(EXCEPTION_POINTERS* ep)
             PortDebug_CrashLog("WATCHPOINT: zapis na hlidanou adresu, DR6=0x%llx rip=%p",
                                (unsigned long long)ep->ContextRecord->Dr6,
                                (void*)ep->ContextRecord->Rip);
+            std::fprintf(stderr, "WATCHPOINT hit c%u w%u\n", PortGr_Clicks(), PortGr_Waits());   // GAMEPLAY position
             PortDebug_Backtrace("watchpoint", 12);
         }
         ep->ContextRecord->Dr6 = 0;
@@ -429,9 +434,13 @@ extern "C" int g_rngLogArmed = 0;
 // TOOL (wave 184): REORION2_RNG_RING=<file> - the same sequence kept in memory without any
 // further calls (the file log rewrites deep stack and so changes uninitialized locals of
 // the game); written with symbols by PortDebug_RngRingFlush at the GAMEPLAY END
-struct RngRingEntry { unsigned arg, seed; void* caller; };
-static RngRingEntry g_rngRing[1 << 18];
-static unsigned g_rngRingN = 0;
+struct RngRingEntry { unsigned arg, seed; void* caller; unsigned clicks, waits; };
+extern "C" unsigned PortGr_Clicks(void);
+extern "C" unsigned PortGr_Waits(void);
+static RngRingEntry g_rngRing[1 << 20];   // circular, the last 1M calls (absolute index in the dump)
+extern "C" unsigned g_rngRingN = 0;
+// PORT_RING_PUT (decomp_compat.h) writes here directly - a probe without any call (no stack use)
+extern "C" void* g_portRing = nullptr;
 static const char* g_rngRingPath = nullptr;
 
 static void GrRingFlush();
@@ -456,6 +465,21 @@ extern "C" void PortDebug_MemRing(unsigned tag, const void* p, unsigned len)
     g_memRingN += 8 + len;
 }
 
+// TOOL: REORION2_STACK_SCRUB=<byte> - fills 128 KB of the stack below the caller with the byte
+// (called at every frame wait), so a game read of an uninitialized local sees that byte instead
+// of whatever earlier calls left there; two runs with different bytes diverge at such a read
+extern "C" __declspec(noinline) void PortDebug_StackScrub(void)
+{
+    static int pat = -2;
+    if (pat == -2) {
+        const char* s = std::getenv("REORION2_STACK_SCRUB");
+        pat = (s && *s) ? (int)(std::strtol(s, nullptr, 0) & 0xFF) : -1;
+    }
+    if (pat < 0) return;
+    volatile unsigned char buf[128 * 1024];
+    for (size_t i = 0; i < sizeof(buf); ++i) buf[i] = (unsigned char)pat;
+}
+
 static void MemRingFlush()
 {
     if (g_memRingOn != 1) return;
@@ -471,24 +495,35 @@ extern "C" void PortDebug_RngRingFlush()
     GrRingFlush();
     MemRingFlush();
     if (!g_rngRingPath) return;
-    FILE* f = std::fopen(g_rngRingPath, "w");
-    g_rngRingPath = nullptr;
+    // rewritten at every GAMEPLAY END (each source ends once), so the file holds the calls
+    // up to the last source end
+    // written to <path>.tmp and renamed, so a kill during the write keeps the previous dump
+    const std::string tmp = std::string(g_rngRingPath) + ".tmp";
+    FILE* f = std::fopen(tmp.c_str(), "w");
     if (!f) return;
     HANDLE proc = GetCurrentProcess();
-    SymSetOptions(SYMOPT_UNDNAME);
-    SymInitialize(proc, nullptr, TRUE);
+    static bool symInit = false;
+    if (!symInit) { SymSetOptions(SYMOPT_UNDNAME); SymInitialize(proc, nullptr, TRUE); symInit = true; }
     unsigned char buf[sizeof(SYMBOL_INFO) + 256] = {0};
     auto* sym = reinterpret_cast<SYMBOL_INFO*>(buf);
     sym->SizeOfStruct = sizeof(SYMBOL_INFO);
     sym->MaxNameLen = 255;
-    for (unsigned i = 0; i < g_rngRingN; ++i) {
-        DWORD64 disp = 0;
-        if (SymFromAddr(proc, (DWORD64)g_rngRing[i].caller, &disp, sym))
-            std::fprintf(f, "%u %u %08X %s+0x%llx\n", i, g_rngRing[i].arg, g_rngRing[i].seed, sym->Name, (unsigned long long)disp);
-        else
-            std::fprintf(f, "%u %u %08X %p\n", i, g_rngRing[i].arg, g_rngRing[i].seed, g_rngRing[i].caller);
+    std::map<void*, std::string> names;
+    const unsigned size = 1u << 20;
+    for (unsigned i = g_rngRingN > size ? g_rngRingN - size : 0; i < g_rngRingN; ++i) {
+        const RngRingEntry& e = g_rngRing[i & (size - 1)];
+        auto it = names.find(e.caller);
+        if (it == names.end()) {
+            DWORD64 disp = 0;
+            char s[300];
+            if (SymFromAddr(proc, (DWORD64)e.caller, &disp, sym)) std::snprintf(s, sizeof s, "%s+0x%llx", sym->Name, (unsigned long long)disp);
+            else std::snprintf(s, sizeof s, "%p", e.caller);
+            it = names.emplace(e.caller, s).first;
+        }
+        std::fprintf(f, "%u %u %08X %s c%u w%u\n", i, e.arg, e.seed, it->second.c_str(), e.clicks, e.waits);
     }
     std::fclose(f);
+    MoveFileExA(tmp.c_str(), g_rngRingPath, MOVEFILE_REPLACE_EXISTING);
 }
 
 extern "C" void PortDebug_RngLog(unsigned arg, unsigned seed, void* caller)
@@ -502,11 +537,14 @@ extern "C" void PortDebug_RngLog(unsigned arg, unsigned seed, void* caller)
         const char* path = std::getenv("REORION2_RNG_LOG");
         if (path && *path)
             f = std::fopen(path, "w");
-        else if ((path = std::getenv("REORION2_RNG_RING")) && *path)
+        else if ((path = std::getenv("REORION2_RNG_RING")) && *path) {
             g_rngRingPath = path;
+            g_portRing = g_rngRing;
+            std::atexit(PortDebug_RngRingFlush);   // also at the end of the game (some records never END)
+        }
     }
     if (g_rngRingPath) {
-        if (g_rngRingN < (1u << 18)) g_rngRing[g_rngRingN++] = RngRingEntry{ arg, seed, caller };
+        g_rngRing[g_rngRingN++ & ((1u << 20) - 1)] = RngRingEntry{ arg, seed, caller, PortGr_Clicks(), PortGr_Waits() };
         return;
     }
     if (!f)
@@ -631,9 +669,41 @@ extern "C" void PortDebug_Symbolize(const char* tag, void* addr)
 #include "port/port_memory.h"
 #include "port/port_rec.h"
 
+#ifdef __MSVC_RUNTIME_CHECKS
+#include <rtcapi.h>
+#include <cstdarg>
+#include <set>
+#include <string>
+// TOOL: a build with the env CL=/RTCu (uninitialized locals) or CL=/RTCs (overrun locals, 0xCC fill) in its own
+// OutDir/IntDir (tools/compare/port_gameplay.ps1 -Exe) logs each RTC failure once per call site with a backtrace
+// to stderr instead of the blocking dialog. Normal builds do not compile this.
+static int __cdecl RtcLog(int type, const wchar_t* file, int line, const wchar_t* module, const wchar_t* fmt, ...)
+{
+    (void)type; (void)file; (void)line; (void)module;
+    static std::set<std::wstring> s_seen;
+    wchar_t msg[512];
+    va_list ap;
+    va_start(ap, fmt);
+    _vsnwprintf_s(msg, 512, _TRUNCATE, fmt, ap);
+    va_end(ap);
+    void* fr[8] = {};
+    const USHORT n = CaptureStackBackTrace(1, 8, fr, nullptr);
+    wchar_t key[800];
+    _snwprintf_s(key, 800, _TRUNCATE, L"%s %p %p %p %p", msg, n > 1 ? fr[1] : 0, n > 2 ? fr[2] : 0, n > 3 ? fr[3] : 0, n > 4 ? fr[4] : 0);
+    if (s_seen.insert(key).second) {
+        char tag[300];
+        std::snprintf(tag, sizeof tag, "RTC %ls", msg + (wcslen(msg) > 40 ? 40 : 0));
+        PortDebug_Backtrace(tag, 6);
+    }
+    return 0;
+}
+#endif
 
 int main(int argc, char* argv[])
 {
+#ifdef __MSVC_RUNTIME_CHECKS
+    _RTC_SetErrorFuncW(RtcLog);
+#endif
     AddVectoredExceptionHandler(1, DebugVectoredHandler);
     // wave 183: record / replay first - a replay sets the recorded env
     PortRec_Init();

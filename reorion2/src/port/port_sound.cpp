@@ -9,6 +9,16 @@ namespace Port::Sound {
 namespace {
 SDL_AudioStream* g_stream = nullptr;
 bool g_initialized = false;
+
+// wave 185: REORION2_MUTE=1 (test runs) - the game mixes as always, the stream plays at gain 0
+void MuteIfAsked(SDL_AudioStream* s)
+{
+    const char* e = SDL_getenv("REORION2_MUTE");
+    if (s && e && *e == '1') {
+        SDL_SetAudioStreamGain(s, 0.0f);
+        SDL_Log("Port::Sound: muted (REORION2_MUTE), driver %s", SDL_GetCurrentAudioDriver());
+    }
+}
 } // namespace
 
 bool Init()
@@ -31,6 +41,7 @@ bool Init()
         SDL_Log("Port::Sound::Init - SDL_OpenAudioDeviceStream selhalo: %s", SDL_GetError());
         return false;
     }
+    MuteIfAsked(g_stream);
     SDL_ResumeAudioStreamDevice(g_stream);
 
     g_initialized = true;
@@ -76,6 +87,7 @@ void FeedStream(const uint8_t* pcm, uint32_t bytes, int milesSampleType, int rat
             SDL_Log("Port::Sound::FeedStream - SDL_OpenAudioDeviceStream selhalo: %s", SDL_GetError());
             return;
         }
+        MuteIfAsked(g_stream);
         SDL_ResumeAudioStreamDevice(g_stream);
         g_initialized = true;
         s_type = milesSampleType;

@@ -5,7 +5,7 @@
 //----- (0013DABB) --------------------------------------------------------
 int16_t sub_13DABB( int a1, unsigned int a2, int a3)
 {
-  int v3; // eax
+  int v3 = 0; // eax
   bool v5; // [esp+0h] [ebp-2Ch]
   int v7; // [esp+Ch] [ebp-20h]
   int i; // [esp+14h] [ebp-18h]
@@ -278,7 +278,7 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   int v17; // [esp+40h] [ebp-28h]
   int v18; // [esp+44h] [ebp-24h]
   int v19; // [esp+4Ch] [ebp-1Ch]
-  int v20; // [esp+50h] [ebp-18h]
+  int v20 = 0; // [esp+50h] [ebp-18h]
   int16_t v21; // [esp+54h] [ebp-14h]
   int16_t v22; // [esp+60h] [ebp-8h]
   int16_t v23; // [esp+64h] [ebp-4h]
@@ -3236,14 +3236,7 @@ bool sub_144305()
 _DWORD *sub_144348(int a1, int a2)
 {
   _DWORD *result; // eax
-  int v3; // [esp+0h] [ebp-3Ch]
-  int v4; // [esp+4h] [ebp-38h]
-  int v5; // [esp+8h] [ebp-34h]
-  int v6; // [esp+Ch] [ebp-30h]
-  int v7; // [esp+10h] [ebp-2Ch]
-  int v8; // [esp+14h] [ebp-28h]
-  int v9; // [esp+18h] [ebp-24h]
-  int v10; // [esp+1Ch] [ebp-20h]
+  int v3a[8]; // [esp+0h] [ebp-3Ch] - v3..v10 of the frame, adjacent (the code indexes them)
   int v11; // [esp+20h] [ebp-1Ch]
   int k; // [esp+24h] [ebp-18h]
   int v13; // [esp+2Ch] [ebp-10h]
@@ -3273,27 +3266,27 @@ _DWORD *sub_144348(int a1, int a2)
       {
         v13 = dword_184B00[16 * j + dword_184A5C[k]];
         for ( i = 0; i < 8; ++i )
-          *(&v3 + i) = 0;
+          *(v3a + i) = 0;
         if ( (v13 & 0x10000000) != 0 )
-          v3 = 1;
+          v3a[0] = 1;
         if ( (v13 & 0x1000000) != 0 )
-          v4 = 1;
+          v3a[1] = 1;
         if ( (0x100000u & v13) != 0 ) // PORT (wave 25q): asm `test esi, offset loc_100000` = constant 0x100000
-          v5 = 1;
+          v3a[2] = 1;
         if ( ((unsigned int)sub_10000 & v13) != 0 )
-          v6 = 1;
+          v3a[3] = 1;
         if ( (v13 & 0x1000) != 0 )
-          v7 = 1;
+          v3a[4] = 1;
         if ( (v13 & 0x100) != 0 )
-          v8 = 1;
+          v3a[5] = 1;
         if ( (v13 & 0x10) != 0 )
-          v9 = 1;
+          v3a[6] = 1;
         if ( (v13 & 1) != 0 )
-          v10 = 1;
+          v3a[7] = 1;
         v16 = 0;
         for ( i = 0; i < 8; ++i )
         {
-          if ( *(&v3 + i) )
+          if ( *(v3a + i) )
           {
             if ( v16 > 0 )
             {
@@ -3341,19 +3334,19 @@ _DWORD *sub_144348(int a1, int a2)
       {
         v13 = dword_184B00[16 * j + dword_184AA8[k]];
         for ( i = 0; i < 8; ++i )
-          *(&v3 + i) = 0;
+          *(v3a + i) = 0;
         if ( (v13 & 0x1000000) != 0 )
-          v3 = 1;
+          v3a[0] = 1;
         if ( ((unsigned int)sub_10000 & v13) != 0 )
-          v4 = 1;
+          v3a[1] = 1;
         if ( (v13 & 0x100) != 0 )
-          v5 = 1;
+          v3a[2] = 1;
         if ( (v13 & 1) != 0 )
-          v6 = 1;
+          v3a[3] = 1;
         v16 = 0;
         for ( i = 0; i < 4; ++i )
         {
-          if ( *(&v3 + i) )
+          if ( *(v3a + i) )
           {
             if ( v16 > 0 )
             {
@@ -3574,7 +3567,7 @@ void sub_144A91()
   _DWORD *v5; // edi
   _DWORD *v6; // esi
   char *v7; // esi
-  int v8; // edx
+  int v8 = 0; // edx
   int v9; // eax
   char *v10; // esi
 
@@ -3783,7 +3776,7 @@ void sub_144EAC()
   _DWORD *v5; // edi
   _DWORD *v6; // esi
   char *v7; // edi
-  int v8; // edx
+  int v8 = 0; // edx
   int v9; // eax
   char *v10; // edi
 
@@ -3985,7 +3978,7 @@ void sub_14529D()
   char v5; // al
   char v6; // al
   char *v7; // edi
-  int v8; // edx
+  int v8 = 0; // edx
   int v9; // eax
   char *v10; // edi
 
@@ -5420,7 +5413,7 @@ int16_t sub_147A12(int a1, int a2, int a3, _BYTE *a4, int a5, int a6, int a7, in
   int v11; // ecx
   unsigned int v12; // ebx
   int v13; // ecx
-  int v14; // eax
+  int v14 = 0; // eax
   _BYTE *v16; // [esp-4h] [ebp-Ch]
 
   v8 = (_BYTE *)a1;

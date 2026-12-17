@@ -528,6 +528,7 @@ void sub_10DB17(int a1, int a2, unsigned int a3)
   char v6; // [esp+3h] [ebp-51h] BYREF
   int16_t v7[40]; // [esp+4h] [ebp-50h] BYREF
 
+  a1 = (int16_t)a1;   /* eax spilled to var_54 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
   v7[0] = word_17A3A0;
@@ -622,7 +623,7 @@ void sub_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   uint64_t v30; // rax
   int16_t v31; // si
   int v32; // ebx
-  int v33; // eax
+  int v33 = 0; // eax
   int v34; // eax
   int v35; // ecx
   int v36; // eax
@@ -636,14 +637,7 @@ void sub_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   char v44; // al
   _BYTE v45[64]; // [esp+0h] [ebp-1Ah] BYREF
   _DWORD *v46; // [esp+40h] [ebp+26h]
-  _WORD *v47; // [esp+44h] [ebp+2Ah] BYREF
-  _DWORD *v48; // [esp+48h] [ebp+2Eh]
-  _DWORD *v49; // [esp+4Ch] [ebp+32h]
-  _DWORD *v50; // [esp+50h] [ebp+36h]
-  _DWORD *v51; // [esp+54h] [ebp+3Ah]
-  _DWORD *v52; // [esp+58h] [ebp+3Eh]
-  _DWORD *v53; // [esp+5Ch] [ebp+42h]
-  _DWORD *v54; // [esp+60h] [ebp+46h]
+  _WORD *v47a[8]; // [esp+44h] [ebp+2Ah] BYREF - v47..v54 of the frame, adjacent (sub_10F409 walks them)
   _WORD *v55; // [esp+74h] [ebp+5Ah]
   int v56; // [esp+78h] [ebp+5Eh] BYREF
   _DWORD *v57; // [esp+7Ch] [ebp+62h]
@@ -696,18 +690,18 @@ void sub_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     qmemcpy(&unk_1AD5A4, &unk_18426F, 0x28u);
     v46 = sub_126B42((int)aTechselLbx, 14, dword_192ED4);
     ServiceAudioTick_FE8BE((int)v46, 15, v12, (int16_t *)byte_1AD5CC);
-    v47 = sub_126B42((int)aTechselLbx, 15, dword_192ED4);
-    v48 = sub_126B42((int)aTechselLbx, 16, dword_192ED4);
+    v47a[0] = sub_126B42((int)aTechselLbx, 15, dword_192ED4);
+    v47a[1] = sub_126B42((int)aTechselLbx, 16, dword_192ED4);
     v13 = sub_126B42((int)aTechselLbx, 17, dword_192ED4);
     v14 = dword_192ED4;
-    v49 = v13;
-    v50 = sub_126B42((int)aTechselLbx, 18, dword_192ED4);
-    ServiceAudioTick_FE8BE((int)v50, 19, v14, (int16_t *)byte_1AD5CC);
-    v51 = sub_126B42((int)aTechselLbx, 19, dword_192ED4);
-    v52 = sub_126B42((int)aTechselLbx, 20, dword_192ED4);
+    v47a[2] = v13;
+    v47a[3] = sub_126B42((int)aTechselLbx, 18, dword_192ED4);
+    ServiceAudioTick_FE8BE((int)v47a[3], 19, v14, (int16_t *)byte_1AD5CC);
+    v47a[4] = sub_126B42((int)aTechselLbx, 19, dword_192ED4);
+    v47a[5] = sub_126B42((int)aTechselLbx, 20, dword_192ED4);
     v15 = dword_192ED4;
-    v53 = sub_126B42((int)aTechselLbx, 21, dword_192ED4);
-    ServiceAudioTick_FE8BE((int)v53, 22, v15, (int16_t *)byte_1AD5CC);
+    v47a[6] = sub_126B42((int)aTechselLbx, 21, dword_192ED4);
+    ServiceAudioTick_FE8BE((int)v47a[6], 22, v15, (int16_t *)byte_1AD5CC);
     v16 = sub_126B42((int)aTechselLbx, 22, dword_192ED4);
     v17 = 27;
   }
@@ -720,24 +714,24 @@ void sub_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     qmemcpy(&unk_1AD5A4, &unk_184247, 0x28u);
     v46 = sub_126B42((int)aTechselLbx, 0, dword_192ED4);
     ServiceAudioTick_FE8BE((int)v46, 1, v18, (int16_t *)byte_1AD5CC);
-    v47 = sub_126B42((int)aTechselLbx, 1, dword_192ED4);
+    v47a[0] = sub_126B42((int)aTechselLbx, 1, dword_192ED4);
     v19 = sub_126B42((int)aTechselLbx, 2, dword_192ED4);
     v20 = dword_192ED4;
-    v48 = v19;
-    v49 = sub_126B42((int)aTechselLbx, 3, dword_192ED4);
-    ServiceAudioTick_FE8BE((int)v49, 4, v20, (int16_t *)byte_1AD5CC);
-    v50 = sub_126B42((int)aTechselLbx, 4, dword_192ED4);
+    v47a[1] = v19;
+    v47a[2] = sub_126B42((int)aTechselLbx, 3, dword_192ED4);
+    ServiceAudioTick_FE8BE((int)v47a[2], 4, v20, (int16_t *)byte_1AD5CC);
+    v47a[3] = sub_126B42((int)aTechselLbx, 4, dword_192ED4);
     v21 = sub_126B42((int)aTechselLbx, 5, dword_192ED4);
     v22 = dword_192ED4;
-    v51 = v21;
-    v52 = sub_126B42((int)aTechselLbx, 6, dword_192ED4);
-    ServiceAudioTick_FE8BE((int)v52, 6, v22, (int16_t *)byte_1AD5CC);
-    v53 = sub_126B42((int)aTechselLbx, 7, dword_192ED4);
+    v47a[4] = v21;
+    v47a[5] = sub_126B42((int)aTechselLbx, 6, dword_192ED4);
+    ServiceAudioTick_FE8BE((int)v47a[5], 6, v22, (int16_t *)byte_1AD5CC);
+    v47a[6] = sub_126B42((int)aTechselLbx, 7, dword_192ED4);
     v16 = sub_126B42((int)aTechselLbx, 8, dword_192ED4);
     v17 = 13;
   }
   v23 = dword_192ED4;
-  v54 = v16;
+  v47a[7] = v16;
   v55 = sub_126B42((int)aTechselLbx, v17, dword_192ED4);
   ServiceAudioTick_FE8BE((int)v55, v17, v23, (int16_t *)byte_1AD5CC);
   byte_1842BE = byte_1AD6BB;
@@ -791,7 +785,7 @@ LABEL_63:
   }
   v31 = sub_113E65();
   v32 = 639;
-  sub_10F409((int)v58, &v47);
+  sub_10F409((int)v58, v47a);
   LOWORD(v33) = sub_113E65();
   v62 = v33 - 1;
   sub_11438B(0, 0, 639, 479, &unk_17A3A4, 0);
@@ -1079,11 +1073,11 @@ int sub_10E563(int result, int a2)
 //----- (0010E6C7) --------------------------------------------------------
 int16_t *sub_10E6C7(int a1, int a2, int a3, int16_t *a4)
 {
-  int v4; // eax
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
+  int v4 = 0; // eax
+  int v5 = 0; // eax
+  int v6 = 0; // eax
+  int v7 = 0; // eax
+  int v8 = 0; // eax
   _DWORD *v9; // eax
   int v10; // ebx
   _DWORD *v11; // eax
@@ -1092,18 +1086,18 @@ int16_t *sub_10E6C7(int a1, int a2, int a3, int16_t *a4)
   int v14; // ebx
   int v15; // ebx
   _DWORD *v16; // eax
-  int v17; // edx
+  int v17 = 0; // edx
   int v18; // eax
   _DWORD *v19; // ecx
   int v20; // edx
   _WORD *v21; // ecx
-  int v22; // eax
+  int v22 = 0; // eax
   int v23; // ecx
   int v24; // esi
   char *v25; // edi
   int v26; // ebx
   int v27; // edx
-  int v28; // eax
+  int v28 = 0; // eax
   int v29; // eax
   int v30; // ecx
   int v31; // ebx
@@ -1565,8 +1559,7 @@ int sub_10F089(int a1, int a2)
   int v20; // [esp+0h] [ebp-Eh]
   int v21; // [esp+4h] [ebp-Ah]
   char v22[80]; // [esp+8h] [ebp-6h] BYREF
-  int v23; // [esp+58h] [ebp+4Ah] BYREF
-  int16_t v24; // [esp+5Ch] [ebp+4Eh]
+  char v23[6]; // [esp+58h] [ebp+4Ah] BYREF - with v24 ([ebp+4Eh]) one 6-byte format string ("%i RP")
   char *v25; // [esp+6Ch] [ebp+5Eh]
   char *v26; // [esp+70h] [ebp+62h]
   int v27; // [esp+74h] [ebp+66h]
@@ -1680,9 +1673,8 @@ int sub_10F089(int a1, int a2)
           v17 = aIRp;
           break;
       }
-      v23 = *(_DWORD *)v17;
-      v24 = *((_WORD *)v17 + 2);
-      sprintf(v27, (char *)&v23, *(_DWORD *)(v21 + 83));
+      memcpy(v23, v17, 6);   /* 10F3A4: movsd / movsw - the 6-byte format into one buffer */
+      sprintf(v27, v23, *(_DWORD *)(v21 + 83));
       v18 = v26;
       v19 = sub_10F772(v31);
       ++v32;
@@ -2156,7 +2148,7 @@ void sub_10FAAC()
 //----- (0010FB02) --------------------------------------------------------
 int16_t sub_10FB02()
 {
-  int v0; // eax
+  int v0 = 0; // eax
   int16_t *v1; // edi
   int v2; // esi
   int16_t v3; // ax
@@ -4902,7 +4894,7 @@ int sub_113D23()
 //----- (00113D47) --------------------------------------------------------
 void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vraci
 {
-  int v2; // eax
+  int v2 = 0; // eax
   int16_t v3; // [esp+0h] [ebp-8h]
 
   v3 = a1;
@@ -5392,6 +5384,7 @@ char *sub_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 {
   char *v6; // eax
 
+  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   if ( word_1B3E0E >= word_18447E )
     sub_126487(aTooManyFields, a2);
   sub_114FBA(a1, a2, a3, a4, a5, a6);
@@ -5410,8 +5403,9 @@ char *sub_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 //----- (0011523B) --------------------------------------------------------
 int sub_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
 {
-  int v7; // eax
+  int v7 = 0; // eax
 
+  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   if ( word_1B3E0E >= word_18447E )
     sub_126487(aTooManyFields, a2);
   sub_114FBA(a1, a2, a3, a4, a6, a7);
@@ -5431,8 +5425,9 @@ int sub_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
 //----- (001152DF) --------------------------------------------------------
 int sub_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
 {
-  int v7; // eax
+  int v7 = 0; // eax
 
+  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   if ( word_1B3E0E >= word_18447E )
     sub_126487(aTooManyFields, a2);
   sub_114FBA(a1, a2, a3, a4, a6, a7);
@@ -5452,8 +5447,9 @@ int sub_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
 //----- (00115383) --------------------------------------------------------
 int sub_115383( int a1, int a2, int a3, _WORD *a4, int a5, int a6, _BYTE *a7, int a8)
 {
-  int v8; // eax
+  int v8 = 0; // eax
 
+  a8 = (int16_t)a8;   /* wave 185: the stack word arg_C is read as a word */
   if ( word_1B3E0E >= word_18447E )
     sub_126487(aTooManyFields, a2);
   sub_114FBA(a1, a2, a3, a4, a7, a8);
@@ -5775,9 +5771,9 @@ int16_t sub_1160AE(int a1)
   char *v1; // eax
   _WORD *v2; // eax
   int16_t v3; // ax
-  int v4; // eax
-  int v5; // eax
-  int v6; // eax
+  int v4 = 0; // eax
+  int v5 = 0; // eax
+  int v6 = 0; // eax
   int16_t v7; // ax
   int16_t v8; // ax
   int16_t v9; // ax
@@ -6034,7 +6030,7 @@ LABEL_105:
 int sub_1166F5(int a1, int a2)
 {
   _WORD *v2; // edx
-  int v3; // eax
+  int v3 = 0; // eax
   int16_t v4; // ax
   _WORD *v5; // edx
   int v6; // eax
@@ -6200,7 +6196,7 @@ int sub_1171AB(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
   int v6; // [esp+0h] [ebp-Ch]
-  int v7; // [esp+4h] [ebp-8h]
+  int v7 = 0; // [esp+4h] [ebp-8h]
 
   if ( SHIWORD(dword_1B3E10) <= 0 )
   {
@@ -7239,9 +7235,9 @@ int sub_119D61( int a1, int a2, int a3)
 int sub_11A2C8()
 {
   int result; // eax
-  int v1; // eax
+  int v1 = 0; // eax
   int v2; // edx
-  int v3; // eax
+  int v3 = 0; // eax
   int v4; // eax
   int v5; // eax
   int v6; // eax

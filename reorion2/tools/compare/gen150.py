@@ -919,6 +919,10 @@ FIXES = {
                 '    sub_169569(a2, start150, 0);   /* 1EDCD7 */\n  }\n  return result;', 1)],
     # lbx section: 203691 fseek(file [esi+800h], section offset [ebp+8], SEEK_SET)
     0x203657: [('(uint8_t)sub_169569()', '(uint8_t)sub_169569(*((_DWORD *)a1 + 512), *((_DWORD *)v2 + 2), 0)', 1)],
+    # ships per side: v11, v12 are adjacent in the frame ([ebp-14h], [ebp-10h]), MSVC does not keep that order
+    # the 2nd and 3rd entry of the word list at [ebp-22h] are the two words of v32
+    0x1EA36F: [('v9 = *(&v31 + v11);', 'v9 = (int16_t)(v11 == 1 ? LOWORD(v32) : HIWORD(v32));   /* words [ebp-20h], [ebp-1Eh] past v31 */', 1)],
+    0x1FA9B3: [('++*(&v11 + v5);', 'if ( v5 ) ++v12; else ++v11;   /* inc dword [ebp+esi*4-14h] */', 1)],
 }
 
 

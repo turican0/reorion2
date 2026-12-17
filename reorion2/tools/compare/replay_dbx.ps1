@@ -16,9 +16,11 @@ param(
     [switch]$Gameplay,    # GAMEPLAY input.txt (the values the game read) - no clicks, frames compared
     [string[]]$CtlExtra,  # extra ctl lines, e.g. "DUMPREGS cond=eip:0x003487A0 label=rng" (into ctl_log.txt)
     [switch]$Slow,        # GAMEPLAY with the conf's cycles=auto (no speed-ups)
-    [int]$Cycles = 1000000,   # GAMEPLAY: fixed cycles per emulated ms - few timer IRQs per game work
+    [int]$Cycles = 0,     # GAMEPLAY: fixed cycles per emulated ms; 0 = the conf's cycles=auto (the fastest, the runs used
+                          # it all along - the old unquoted -set never applied; fixed 1000000 was slower, same result)
     [switch]$Turbo,       # GAMEPLAY: DOSBox fast forward as well (slower than fixed cycles alone)
-    [switch]$V150         # the 1.50 patch (ORION150.EXE in mastori2_150), output to replay150\
+    [switch]$V150,        # the 1.50 patch (ORION150.EXE in mastori2_150), output to replay150\
+    [string]$OutDir = ""  # another output dir (probe runs: replay150\ keeps the reference frames)
 )
 $ErrorActionPreference = "Stop"
 $game = "C:\prenos\mastori2"
@@ -36,6 +38,7 @@ if ($V150) {
     $live = "$sess\live150.txt"
     $env:DOSBOX_MOO2_DSEG = "21E000"   # 1.50: data object 0x8000 higher (C address + 0x21E000)
 }
+if ($OutDir) { $out = $OutDir }
 if (-not (Test-Path "$sess\record.cfg")) { throw "no $sess\record.cfg" }
 if (Test-Path $out) { Get-ChildItem $out -File -Recurse | ForEach-Object { [IO.File]::Delete($_.FullName) } }
 New-Item -ItemType Directory -Force "$out\saves", "$out\keep" | Out-Null
@@ -78,9 +81,14 @@ if ($StepFrames) { New-Item -ItemType Directory -Force "$out\stepframes" | Out-N
 try {
     # wave 184: GAMEPLAY feeds every outside value the game reads (ticks, AIL ms, time),
     # so the emulation speed does not change the result - run at full speed
-    $dbxArgs = @("-conf", $conf)
+    # wave 185: silent (the cards are still emulated), the window on the left monitor without taking the focus
+    # Start-Process joins the list with spaces, unquoted: a -set value with a space must carry its own quotes
+    # (DOSBox-X ignores a negative windowposition: the left monitor is SDL display 2, position relative to it)
+    $dbxArgs = @("-conf", $conf, "-set", '"mixer nosound=true"', "-set", '"sdl display=2"', "-set", '"sdl windowposition=40,40"')
+    $env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN = "1"
+    $env:SDL_AUDIODRIVER = "dummy"   # SDL2: no audio device at all, even if nosound were not taken
     if ($Gameplay -and -not $Slow) {
-        $dbxArgs += "-set", "cpu cycles=fixed $Cycles"
+        if ($Cycles -gt 0) { $dbxArgs += "-set", "`"cpu cycles=fixed $Cycles`"" }
         $env:DOSBOX_FASTHOOK = "1"   # full ctl checks only at the hooked EIPs
         $env:DOSBOX_FASTVGA = "1"    # retrace waits end at once
         if ($Turbo) { $env:DOSBOX_TURBO = "1" }
@@ -91,6 +99,7 @@ try {
     # go live to live.txt; the session keeps the first one, DOSBox and the port read it back
     if ($Gameplay) { $env:DOSBOX_GR_LIVELOG = "$out\live.txt" }
     $p = Start-Process $dbx -ArgumentList $dbxArgs -PassThru -RedirectStandardError "$out\dosbox_stderr.txt"
+    try { $p.PriorityClass = 'BelowNormal' } catch {}   # wave 185: the user's own programs come first
     $last = (Select-String -Path "$sess\record.cfg" -Pattern '^SENDCLICK').Count
     $t0 = Get-Date
     while (-not $p.HasExited -and ((Get-Date) - $t0).TotalSeconds -lt $Secs) {
@@ -109,6 +118,8 @@ try {
     Remove-Item env:DOSBOX_GR_SAVEPOS -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_GR_LIVELOG -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_MOO2_DSEG -ErrorAction SilentlyContinue
+    Remove-Item env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN -ErrorAction SilentlyContinue
+    Remove-Item env:SDL_AUDIODRIVER -ErrorAction SilentlyContinue
     # the session keeps the first savepos.txt and live.txt (never overwritten)
     if ($Gameplay -and (Test-Path "$out\savepos.txt") -and -not (Test-Path $savepos)) { Copy-Item "$out\savepos.txt" $savepos }
     if ($Gameplay -and (Test-Path "$out\live.txt") -and (Get-Item "$out\live.txt").Length -gt 0 -and -not (Test-Path $live)) {

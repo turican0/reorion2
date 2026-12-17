@@ -2044,7 +2044,7 @@ void sub_14B200(int a1)
   int v2; // edx
   int v3; // ebx
   unsigned int v4; // edi
-  int v5; // eax
+  int v5 = 0; // eax
 
   if ( a1 )
   {
@@ -2747,7 +2747,7 @@ _DWORD *sub_14BC40(unsigned int a1, int a2, _DWORD *a3)
 {
   _DWORD *v3; // esi
   unsigned int v4; // ebp
-  int v6; // eax
+  int v6 = 0; // eax
   _DWORD *v7; // eax
   unsigned int v8; // eax
   int v9; // eax
@@ -7464,7 +7464,7 @@ int sub_152840(int result, int a2)
 //----- (00152850) --------------------------------------------------------
 int sub_152850(int a1, int a2, int a3, int a4)
 {
-  int v5; // [esp+4h] [ebp-1Ch]
+  int v5 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v6[6]; // [esp+8h] [ebp-18h] BYREF
 
   v6[4] = a4;
@@ -7479,7 +7479,7 @@ int sub_152894(int a1)
 {
   int v1; // ebx
   int v2; // edx
-  int v4; // [esp+Ch] [ebp-28h]
+  int v4 = 0; // [esp+Ch] [ebp-28h]
   int v5; // [esp+10h] [ebp-24h] BYREF
   int v6; // [esp+14h] [ebp-20h] BYREF
   int v7; // [esp+18h] [ebp-1Ch] BYREF
@@ -7529,7 +7529,7 @@ int sub_1529B8(int a1, int a2)
   int v3; // edx
   int v4; // esi
   int v5; // eax
-  int v7; // [esp+4h] [ebp-20h]
+  int v7 = 0; // [esp+4h] [ebp-20h]
   int v8; // [esp+8h] [ebp-1Ch] BYREF
   int v9; // [esp+Ch] [ebp-18h]
 
@@ -7566,9 +7566,9 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
   int v14; // [esp+12h] [ebp-52h]
   _DWORD v15[9]; // [esp+16h] [ebp-4Eh] BYREF
   unsigned int v16; // [esp+3Ch] [ebp-28h]
-  int v17; // [esp+40h] [ebp-24h]
+  int v17 = 0; // [esp+40h] [ebp-24h]
   unsigned int v18; // [esp+44h] [ebp-20h]
-  int v19; // [esp+48h] [ebp-1Ch]
+  int v19 = 0; // [esp+48h] [ebp-1Ch]
   unsigned int v20; // [esp+4Ch] [ebp-18h]
   int v21; // [esp+50h] [ebp-14h]
 
@@ -7636,7 +7636,7 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
 int sub_152BCC(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
-  int v6; // [esp+4h] [ebp-1Ch]
+  int v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   LOWORD(v6) = *(_WORD *)(a1 + 4);
@@ -7657,7 +7657,7 @@ int sub_152BCC(int a1, int a2, int a3, int a4)
 int sub_152C3C(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
-  int v6; // [esp+4h] [ebp-1Ch]
+  int v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   LOWORD(v6) = *(_WORD *)(a1 + 4);
@@ -7692,7 +7692,7 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   _WORD v19[3]; // [esp+80h] [ebp-60h]
   int v20; // [esp+86h] [ebp-5Ah]
   unsigned int v21; // [esp+B8h] [ebp-28h]
-  int v22; // [esp+BCh] [ebp-24h]
+  int v22 = 0; // [esp+BCh] [ebp-24h]
   unsigned int v23; // [esp+C0h] [ebp-20h] BYREF
   int v24; // [esp+C4h] [ebp-1Ch]
 
@@ -7780,7 +7780,7 @@ int sub_152F00(int *a1, int a2, int a3, int a4)
   int v13; // [esp+10h] [ebp-52h]
   int v14; // [esp+28h] [ebp-3Ah]
   int v15; // [esp+3Eh] [ebp-24h]
-  int v16; // [esp+42h] [ebp-20h]
+  int v16 = 0; // [esp+42h] [ebp-20h]
   int v17; // [esp+46h] [ebp-1Ch] BYREF
   int v18; // [esp+4Ah] [ebp-18h]
 
@@ -7834,7 +7834,7 @@ int sub_152FCC(int *a1, int a2, unsigned int a3)
   int v14; // [esp+28h] [ebp-3Ah]
   int v15; // [esp+34h] [ebp-2Eh]
   unsigned int v16; // [esp+3Eh] [ebp-24h]
-  int v17; // [esp+42h] [ebp-20h]
+  int v17 = 0; // [esp+42h] [ebp-20h]
   unsigned int v18; // [esp+46h] [ebp-1Ch]
   int v19; // [esp+4Ah] [ebp-18h] BYREF
   uint8_t *v20; // [esp+4Eh] [ebp-14h]
@@ -7904,7 +7904,7 @@ int sub_153118(int a1)
   int v1; // edx
   int v2; // ebx
   int v3; // esi
-  int v5; // [esp+Ch] [ebp-24h]
+  int v5 = 0; // [esp+Ch] [ebp-24h]
   int v6; // [esp+10h] [ebp-20h] BYREF
   _DWORD v7[7]; // [esp+14h] [ebp-1Ch] BYREF
 
@@ -7931,7 +7931,7 @@ bool sub_1531B8(int *a1, int a2, int a3, int a4)
 {
   int v5; // [esp+10h] [ebp-30h]
   int16_t v6; // [esp+14h] [ebp-2Ch]
-  int v7; // [esp+1Ch] [ebp-24h]
+  int v7 = 0; // [esp+1Ch] [ebp-24h]
   int v8; // [esp+20h] [ebp-20h] BYREF
   int v9; // [esp+24h] [ebp-1Ch] BYREF
   int v10; // [esp+28h] [ebp-18h]
@@ -7957,7 +7957,7 @@ bool sub_15325C(int *a1, int a2, int a3, int a4)
 {
   int v5; // [esp+10h] [ebp-30h]
   int16_t v6; // [esp+14h] [ebp-2Ch]
-  int v7; // [esp+1Ch] [ebp-24h]
+  int v7 = 0; // [esp+1Ch] [ebp-24h]
   int v8; // [esp+20h] [ebp-20h] BYREF
   int v9; // [esp+24h] [ebp-1Ch] BYREF
   int v10; // [esp+28h] [ebp-18h]
@@ -8254,7 +8254,7 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   int v6; // ebx
   int v7; // ecx
   int v9; // ecx
-  int v10; // ebx
+  int v10 = 0; // ebx
   int v11; // eax
   uint8_t v12[20]; // [esp+0h] [ebp-46h] BYREF
   unsigned int v13; // [esp+14h] [ebp-32h]

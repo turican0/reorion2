@@ -1076,9 +1076,9 @@ int sub_11CACE(int16_t *a1)
 // `v50` = asm var_8 (navratovy slot), `v49` = asm var_C (vysledek vetvi).
 int sub_11CEF5(int a1, int a2, int a3, int a4)
 {
-  int v4; // eax
+  int v4 = 0; // eax
   int v5; // eax
-  int v6; // eax
+  int v6 = 0; // eax
   int16_t v7; // dx
   int16_t v8; // ax
   uint16_t v9; // ax
@@ -1090,7 +1090,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
   int16_t v15; // ax
   int v16; // edx
   int v17; // eax
-  int v18; // eax
+  int v18 = 0; // eax
   int16_t v19; // ax
   uint16_t v20; // ax
   char *v21; // eax
@@ -3682,7 +3682,7 @@ int sub_12260F(int a1, int a2, unsigned int a3)
   int v7; // [esp+0h] [ebp-34h]
   int16_t v8; // [esp+4h] [ebp-30h]
   int16_t v9; // [esp+8h] [ebp-2Ch]
-  int v10; // [esp+Ch] [ebp-28h]
+  int v10 = 0; // [esp+Ch] [ebp-28h]
   int v11; // [esp+14h] [ebp-20h]
   int v12; // [esp+18h] [ebp-1Ch]
   int16_t v14; // [esp+24h] [ebp-10h]
@@ -3768,6 +3768,12 @@ int sub_1227EC(int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7)
   uint8_t k; // [esp+38h] [ebp-8h]
   int16_t v16; // [esp+58h] [ebp+18h]
 
+  /* 12280D-1228C3: x, y, the skipped columns (ecx, var_1C) and the width (arg_0) are read as words;
+     sub_12260F passes the skip with 0xFFFF in the high word when x < 0 */
+  a1 = (int16_t)a1;
+  a2 = (int16_t)a2;
+  a4 = (int16_t)a4;
+  a5 = (int16_t)a5;
   v9 = HIDWORD(qword_184530) * a2 + (int16_t)a1 - a4;
   v7 = 4 * a3;
   LOWORD(v7) = *(_WORD *)((char *)dword_1B3FA8 + v7);
@@ -3925,7 +3931,7 @@ char sub_122AAB( int a1, int a2, int a3, int a4, int a5)
 //----- (00122D8A) --------------------------------------------------------
 char sub_122D8A( int a1, int a2, int a3, int a4, int a5, int16_t *a6)
 {
-  int v6; // eax
+  int v6 = 0; // eax
   int v8; // [esp+8h] [ebp-3Ch]
   int v9; // [esp+10h] [ebp-34h]
   int v10; // [esp+14h] [ebp-30h]
@@ -3933,7 +3939,7 @@ char sub_122D8A( int a1, int a2, int a3, int a4, int a5, int16_t *a6)
   int v12; // [esp+20h] [ebp-24h]
   int v13; // [esp+24h] [ebp-20h]
   int v14; // [esp+28h] [ebp-1Ch]
-  int v15; // [esp+2Ch] [ebp-18h]
+  int v15 = 0; // [esp+2Ch] [ebp-18h]
   uint8_t v17; // [esp+40h] [ebp-4h]
 
   v11 = 0;
@@ -4059,9 +4065,9 @@ int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4)
 {
   int result; // eax
   int16_t v6; // [esp+Ch] [ebp-30h]
-  int v7; // [esp+14h] [ebp-28h]
+  int v7 = 0; // [esp+14h] [ebp-28h]
   int16_t v8; // [esp+1Ch] [ebp-20h]
-  int v9; // [esp+28h] [ebp-14h]
+  int v9 = 0; // [esp+28h] [ebp-14h]
   int16_t v10; // [esp+2Ch] [ebp-10h]
 
   v6 = a2;
@@ -5995,6 +6001,7 @@ void sub_12643D(int a1, int a2)
   v3 = sub_111090();
   v2 = sub_110F89();
   printf("Linear Free = %dk   Dos Free = %dk\n", v2, v3);
+  PortDebug_Backtrace("exit sub_12643D", 10);   /* PORT: who ended the game */
   exit(1);
 }
 // 13F2D1: using guessed type _DWORD printf(char *, ...);
@@ -7110,10 +7117,10 @@ extern unsigned g_blitCount; /* PORT (wave 25r-4): defined at sub_125814 */
 char sub_128C32(int a1, int a2, int a3, int a4, int a5)
 {
   char result; // al
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
+  int v6 = 0; // eax
+  int v7 = 0; // eax
+  int v8 = 0; // eax
+  int v9 = 0; // eax
   int v10; // [esp+24h] [ebp-3Ch]
   int v11; // [esp+28h] [ebp-38h]
   unsigned int v12; // [esp+34h] [ebp-2Ch]
@@ -7341,10 +7348,10 @@ char sub_128EDE( int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (00129130) --------------------------------------------------------
 int sub_129130(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
+  int v7 = 0; // eax
+  int v8 = 0; // eax
+  int v9 = 0; // eax
+  int v10 = 0; // eax
   int result; // eax
   int v12; // [esp+0h] [ebp-64h]
   int v13; // [esp+2Ch] [ebp-38h]
@@ -7450,10 +7457,10 @@ int sub_129130(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 //----- (00129399) --------------------------------------------------------
 char sub_129399(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
+  int v7 = 0; // eax
+  int v8 = 0; // eax
+  int v9 = 0; // eax
+  int v10 = 0; // eax
   int i; // [esp+8h] [ebp-5Ch]
   int v13; // [esp+20h] [ebp-44h]
   int v14; // [esp+54h] [ebp-10h] BYREF
@@ -7590,10 +7597,10 @@ char sub_1298DE( int a1, int a2, int a3, int a4)
 //----- (0012991D) --------------------------------------------------------
 char sub_12991D(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
+  int v5 = 0; // eax
+  int v6 = 0; // eax
+  int v7 = 0; // eax
+  int v8 = 0; // eax
   char result; // al
   int v10; // [esp+24h] [ebp-3Ch]
   int v11; // [esp+28h] [ebp-38h]
