@@ -45,12 +45,12 @@ extern "C" void PortVga_DumpShown(const char* path)
 namespace Port::Vga {
 
     namespace {
-        // Vlna 21: 640x480 - hra bezi ve vynucenem VESA modu 5 (viz sub_1248AB).
+        // Vlna 21: 640x480 - hra bezi ve vynucenem VESA modu 5 (viz SetVideoMode_1248AB).
         constexpr int kModeWidth = 640;
         constexpr int kModeHeight = 480;
 
         // Zaloha = 5 celych VESA bank po 64 KiB (327680 B > 640*480 = 307200 B):
-        // bankovane kopie originalu (sub_1255DF, sub_125814...) smely sahat az na
+        // bankovane kopie originalu (CopyOffPageToVideo_1255DF, sub_125814...) smely sahat az na
         // konec posledniho 64KiB okna, ne jen na konec viditelneho obrazu.
         constexpr size_t kFramebufferBytes = 5 * 0x10000;
 
@@ -66,12 +66,12 @@ namespace Port::Vga {
         std::vector<uint32_t> g_scaledFramebuffer;
 
         // Framebuffer NENI staticke pole. Dekompilovany kod ho uklada do 32bit intu
-        // (dword_1BB910[0] = (int)PortVga_Framebuffer()); staticke pole zije v datovem
+        // (videoPage_1BB910[0] = (int)PortVga_Framebuffer()); staticke pole zije v datovem
         // segmentu modulu, ktery na x64 lezi vysoko (image base ~0x140000000) - cast
-        // na int ho orezal na 0/garbage (odtud hlaseny "result=0" v sub_138CE0).
+        // na int ho orezal na 0/garbage (odtud hlaseny "result=0" v MemCopyKb_138CE0).
         // Proto ho bereme z HALDY pres malloc: pod /LARGEADDRESSAWARE:NO lezi heap v
         // dolnich 2 GB a ukazatel round-tripuje pres int - stejne jako vsechny ostatni
-        // buffery portu (dword_1BB90C z PoolAlloc funguje presne z tohoto duvodu).
+        // buffery portu (offPage_1BB90C z PoolAlloc funguje presne z tohoto duvodu).
         uint8_t* g_framebuffer = nullptr;
 
         std::array<uint32_t, 256> g_palette{}; // ulozeno uz jako ARGB8888 pro SDL
@@ -1610,10 +1610,10 @@ extern "C" {
         PortVga_WaitSliced(14);
     }
 
-    // PORT (wave 182): the screen (dword_1BB910[0]) only gets the dirty rows
+    // PORT (wave 182): the screen (videoPage_1BB910[0]) only gets the dirty rows
     // copied by sub_125814 - measured in DOSBox (DUMPFRAME framebuf=vram), the
     // original's VRAM keeps the old picture where nothing is dirty, e.g. while
-    // a screen fades in after sub_C5BB9 cleared the back buffer.
+    // a screen fades in after FadeOut_C5BB9 cleared the back buffer.
     void PortVga_PresentScreen(void)
     {
         Port::Vga::Present();

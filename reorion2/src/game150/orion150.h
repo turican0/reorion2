@@ -67,7 +67,7 @@ int Vsprintf150(char *buf, const char *fmt, uint32_t *va);
 #define byte_199BE9 (*(char *)(dseg + 0x21BE9))
 #define byte_199BED (*(char *)(dseg + 0x21BED))
 #define byte_199BEF (*(char *)(dseg + 0x21BEF))
-#define byte_199CAE (*(char *)(dseg + 0x21CAE))
+#define language_199CAE (*(char *)(dseg + 0x21CAE))
 #define byte_199CB0 (*(char *)(dseg + 0x21CB0))
 #define byte_199CB1 (*(char *)(dseg + 0x21CB1))
 #define byte_199CB2 (*(char *)(dseg + 0x21CB2))

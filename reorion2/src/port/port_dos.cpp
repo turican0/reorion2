@@ -152,7 +152,7 @@ int dos_setvect(unsigned int vectorNumber, unsigned int vectorNumberDup,
 // int386 - Watcom wrapper nad softwarovymi interrupty (vlna 13). Drive
 // no-op stub v link_stubs.c, ktery NEZAPISOVAL do vystupnich registru
 // (neinicializovana pamet -> nahodne chovani, napr. falesne "Mouse
-// driver required" v MouseInit sub_123491). Emulace:
+// driver required" v MouseInit InitMouse_123491). Emulace:
 //   - INT 33h (mys) se preklada na Port::Mouse (SDL3),
 //   - ostatni interrupty (10h video, 21h DOS, 31h DPMI...) zatim vraci
 //     vstupni registry beze zmeny (deterministicke).
@@ -181,11 +181,11 @@ static int g_mouseMaxY = 0;
 // chybela. Zmereno: hra si obsluhu NEregistruje funkci 0x0C pres int386,
 // ale pres int386x (Watcom varianta se segmentovymi registry) - a ta byla
 // v link_stubs.c prazdny stub vracejici 0. Volani jsou dve:
-//   sub_1237F3  -> fn 0x0C, maska 1  (jen pohyb)          - pri inicializaci
-//   sub_12386C  -> fn 0x14, maska 43 (pohyb + tlacitka)   - v menu
-//   sub_123926  -> fn 0x14, maska 1
-// V DOSu ovladac tuhle rutinu (sub_1236D1) volal pri kazdem pohybu/kliknuti
-// a TEPRVE ONA aktualizuje herni pozici kurzoru (dword_1BBA38/1BBA34),
+//   InstallMouseHandler_1237F3  -> fn 0x0C, maska 1  (jen pohyb)          - pri inicializaci
+//   SetMouseHandlerMoveButtons_12386C  -> fn 0x14, maska 43 (pohyb + tlacitka)   - v menu
+//   SetMouseHandlerMove_123926  -> fn 0x14, maska 1
+// V DOSu ovladac tuhle rutinu (MouseIsr_1236D1) volal pri kazdem pohybu/kliknuti
+// a TEPRVE ONA aktualizuje herni pozici kurzoru (mouseX_1BBA38/1BBA34),
 // stav tlacitek (word_1B921A) a KRESLI kurzor (dword_1B9208/920C/9210).
 // Bez ni kurzor zustaval na 0,0 a kliknuti nemela zadny ucinek - presne
 // tri projevy, ktere jsme meli otevrene.
@@ -364,7 +364,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
         int gx = 0, gy = 0;
         if (PortGr_Mouse(&gx, &gy)) {
             const int maxX = (g_mouseMaxX > 0 ? g_mouseMaxX : 1278);
-            vx = gx * 2;               // the game halves X (sub_1236D1)
+            vx = gx * 2;               // the game halves X (MouseIsr_1236D1)
             vy = gy;
             if (vx > maxX) vx = maxX;
             if (g_mouseMaxY > 0 && vy > g_mouseMaxY) vy = g_mouseMaxY;
@@ -383,7 +383,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
     // NEDOSTANE (vlna 53) - SDL oknu bez fokusu vstup nedava. Tady se vstup
     // vklada rovnou do stejneho mista, ze ktereho ho cte INT 33h, takze ho
     // hra nerozezna od skutecneho kliknuti.
-    // POZOR: tlacitko se NESMI drzet trvale - `sub_124105` ("cekej, dokud
+    // POZOR: tlacitko se NESMI drzet trvale - `WaitMouseRelease_124105` ("cekej, dokud
     // neni zadne tlacitko stisknute") by se zatocila donekonecna (viz
     // poznamka u REORION2_FAKE_CLICK nize).
     {
@@ -459,7 +459,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
         int gx = 0, gy = 0, b = 0;
         if (PortChain_Mouse(&gx, &gy, &b)) {
             const int maxX = (g_mouseMaxX > 0 ? g_mouseMaxX : 1278);
-            vx = gx * 2;               // the game halves X (sub_1236D1)
+            vx = gx * 2;               // the game halves X (MouseIsr_1236D1)
             vy = gy;
             if (vx > maxX) vx = maxX;
             if (g_mouseMaxY > 0 && vy > g_mouseMaxY) vy = g_mouseMaxY;
@@ -505,7 +505,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
         else if (phase == 2) { vx = cx - k; vy = cy + r; }
         else                 { vx = cx - r; vy = cy - k; }
         // POZOR: tlacitko se musi STRIDAVE MACKAT A POUSTET, ne drzet.
-        // `sub_124105` ("cekej, dokud neni zadne tlacitko stisknute") je
+        // `WaitMouseRelease_124105` ("cekej, dokud neni zadne tlacitko stisknute") je
         // smycka, ktera se pri trvale stisknutem tlacitku zatoci donekonecna
         // - zmereno: hra se s trvalym stiskem zasekla uz v inicializaci myshi
         // (posledni vypis "RunGame.before_MouseInit"). Mackame proto jen v
@@ -517,7 +517,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
     // POZOR (vlna 26 pokr. 39): prepocet musi vychazet z rozmeru OKNA, ne
     // rezimu. Okno se vytvari ve dvojnasobku (1280x960) a SDL_GetMouseState
     // vraci souradnice vuci oknu. Cilovy rozsah X je 0..2*(sirka-1) = 0..1278
-    // (dobovy zvyk DOS ovladace; hra si ho pak deli dvema - viz sub_1236D1).
+    // (dobovy zvyk DOS ovladace; hra si ho pak deli dvema - viz MouseIsr_1236D1).
     vx = s.x;
     vy = s.y;
     const int winW = Port::Vga::GetWindowWidth();
@@ -603,7 +603,7 @@ extern "C" int PortDos_Int386(int intNum, const void* inRegs, void* outRegs)
             break;
         case 0x1B: // precti citlivost - hra si ji uklada do dword_1B91F0/F4/F8
             // POZOR (vlna 26 pokr. 29): tohle port ignoroval, takze
-            // `sub_1233B4` ulozilo same NULY a hra pak s nimi pocitala
+            // `GetMouseSensitivity_1233B4` ulozilo same NULY a hra pak s nimi pocitala
             // meritko pohybu kurzoru -> kurzor nebyl videt a kliknuti
             // koncilo padem. Hra si citlivost sama nastavuje funkci 26
             // (100/100), takze ji jen zapamatujeme a vratime.
@@ -658,7 +658,7 @@ extern "C" int PortDos_Int386(int intNum, const void* inRegs, void* outRegs)
 
 // ---------------------------------------------------------------------
 // int386x - Watcom varianta int386 se segmentovymi registry. V originale
-// (Debug/diss/Orion2.exe.asm, volajici sub_1237F3 / sub_12386C / sub_123926)
+// (Debug/diss/Orion2.exe.asm, volajici InstallMouseHandler_1237F3 / SetMouseHandlerMoveButtons_12386C / SetMouseHandlerMove_123926)
 // se vola registrove: EAX = cislo preruseni, EDX = vstupni REGS,
 // EBX = vystupni REGS, ECX = SREGS. IDA z toho videla jen dva argumenty
 // (`int386x(51, &dword_1BB8E0)`), takze i tady bereme jen ty dva - vystupni
@@ -810,8 +810,8 @@ unsigned int PortDos_BiosTick(void)
 {
     // Nahrada za BIOS tick counter na adrese 0x0040:006C (MEMORY[0x46C]),
     // ktery na PC inkrementuje 1193182/65536 = ~18.2065x za sekundu (vlna 15).
-    // V portu je MEMORY[] mrtvy stub - herni cekaci smycky (intro sub_24ED3,
-    // pacing sub_12C2C6, casovani v orion_part_23) se na nem tocily donekonecna
+    // V portu je MEMORY[] mrtvy stub - herni cekaci smycky (intro PlayIntro_24ED3,
+    // pacing ReleaseTime_12C2C6, casovani v orion_part_23) se na nem tocily donekonecna
     // nebo hned protekly. Odvozeno z realneho casu (SDL_GetTicks, ms).
     return PortRec_Value(PORTREC_TICK,
         (unsigned int)((uint64_t)SDL_GetTicks() * 1193182ull / 65536000ull));   // wave 183: record / replay
@@ -902,21 +902,23 @@ extern "C" void PortDebug_ProbeLog(const char* fmt, ...)
     std::fflush(f);
 }
 
+extern "C" void PortDebug_HeapCheck(const char* where);
 void PortDebug_Message(const char* text)
 {
-    // Vlna 58: hlaska z sub_126487 (JEDINY konec programu) se ztracela.
+    // Vlna 58: hlaska z ExitWithMessage_126487 (JEDINY konec programu) se ztracela.
     // Slo o `printf` do bufferovaneho stdout + `fflush(0)`, jenze `fflush` je
     // v decomp_compat.h presmerovany na PortFile_Flush(handle) a s nulou
-    // neudela nic. Kdyz pak uklidovy retez (sub_113DBD) spadne, uzivatel vidi
+    // neudela nic. Kdyz pak uklidovy retez (ShutdownSystems_113DBD) spadne, uzivatel vidi
     // jen pad bez duvodu. Tady jde vypis primo na stderr a hned se flushne.
-    std::fprintf(stderr, "KONEC (sub_126487): %s\n", text ? text : "(null)");
+    std::fprintf(stderr, "KONEC (ExitWithMessage_126487): %s\n", text ? text : "(null)");
     std::fflush(stderr);
     // PORT (vlna 94): tataz hlaska JESTE DO SOUBORU `reorion2_crash.log`.
     // Pod Visual Studiem uzivatel stderr nevidi, a pritom je hlaska ze
-    // `sub_126487` to JEDINE, co u "Memory Corruption!" rekne, co se rozbilo -
-    // nasledny pad v uklidovem retezu (sub_113DBD -> sub_155E62) ji v
+    // `ExitWithMessage_126487` to JEDINE, co u "Memory Corruption!" rekne, co se rozbilo -
+    // nasledny pad v uklidovem retezu (ShutdownSystems_113DBD -> sub_155E62) ji v
     // debuggeru prekryje (viz vlny 86 a 92).
-    PortDebug_CrashLog("KONEC (sub_126487): %s", text ? text : "(null)");
+    PortDebug_CrashLog("KONEC (ExitWithMessage_126487): %s", text ? text : "(null)");
+    PortDebug_HeapCheck("exit.start");   // TOOL: REORION2_HEAPCHECK=1
 }
 
 int PortDebug_EnvInt(const char* name, int fallback)

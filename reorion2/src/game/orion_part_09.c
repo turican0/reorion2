@@ -12,22 +12,22 @@ void sub_93BB0(int16_t *a1, int a2)
   byte_199F05 = 2;
   sub_124C08();
   byte_199F11 = 1;
-  sub_123E6C((int)unk_17CF4A, 1);
-  sub_C5BB9();
-  sub_1205E6(8, 0, 255);
-  sub_1318D4(0, 255);
+  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  FadeOut_C5BB9();
+  LoadPalette_1205E6(8, 0, 255);
+  MarkPaletteChanged_1318D4(0, 255);
   if ( !byte_199F1F && word_1999D8 > -1 )
   {
     v2 = sub_77FE9(word_192248[word_1999D8]);
     sub_585E0(v2, 255);
   }
-  sub_132C80(100);
-  sub_124D41();
+  SetPaletteDarkness_132C80(100);
+  SetPageOff_124D41();
   sub_93550(a2);
-  v3 = sub_131922(0, 255);
-  sub_1077D(v3, 255, 255, a1);
-  sub_123E6C((int)unk_17CF00, 1);
-  sub_C5C44();
+  v3 = ClearPaletteChanged_131922(0, 255);
+  TogglePagesWithAudio_1077D(v3, 255, 255, a1);
+  SetMouseList_123E6C((int)unk_17CF00, 1);
+  FadeIn_C5C44();
   sub_1172FC();
 }
 // 192248: using guessed type int16_t word_192248[500];
@@ -59,7 +59,7 @@ int16_t sub_93D0A( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
-  switch ( *(char *)(3753 * a1 + (uint8_t*)dword_197F98 + 2207) / 2 )
+  switch ( *(char *)(3753 * a1 + (uint8_t*)players_197F98 + 2207) / 2 )
   {
     case 0:
       v1 = 1;
@@ -78,11 +78,11 @@ int16_t sub_93D0A( int a1)
   }
   return v1;
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00093D4B) --------------------------------------------------------
-int sub_93D4B_131( int a1, int a2)
+int GetLeaderLevel_93D4B_131( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 < 60 )
@@ -108,17 +108,17 @@ char sub_93D8E( int a1, _WORD *a2, _WORD *a3)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = a1;
-  v6 = sub_97A2D(word_19999C, a1);   /* 93DAA */
+  v6 = sub_97A2D(currentPlayer_19999C, a1);   /* 93DAA */
   *a2 = v6;
-  *a3 = sub_94A9D(word_19999C, v5);
-  result = (*(_DWORD *)(dword_1930DC + 59 * v5 + 38) & dword_17D411) != 0;
-  if ( (*(_DWORD *)(dword_1930DC + 59 * v5 + 38) & dword_17D411) != 0 || (result = sub_9467D(word_19999C, a1, 29)) != 0 )
+  *a3 = sub_94A9D(currentPlayer_19999C, v5);
+  result = (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0;
+  if ( (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0 || (result = sub_9467D(currentPlayer_19999C, a1, 29)) != 0 )
     *a3 = 0;
   return result;
 }
 // 17D411: using guessed type int dword_17D411;
-// 1930DC: using guessed type int dword_1930DC;
-// 19999C: using guessed type int16_t word_19999C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (00093DF7) --------------------------------------------------------
@@ -142,12 +142,12 @@ void sub_93DF7()
     v2 = v1;
     if ( v1 > -1 )
     {
-      v3 = sub_925AE(word_19999C, v1, dword_193118, i == 0, 0);
+      v3 = sub_925AE(currentPlayer_19999C, v1, dword_193118, i == 0, 0);
       v4 = 6 * i;
       v5 = dword_19C458;
       *(_DWORD *)(dword_19C458 + v4) = v3;
       *(_WORD *)(v5 + v4 + 4) = *(_WORD *)(v9 + dword_193188);
-      v6 = sub_92619(word_19999C, v2, dword_193118, 0);
+      v6 = sub_92619(currentPlayer_19999C, v2, dword_193118, 0);
       v7 = 6 * (i + 4);
       v8 = dword_19C458;
       *(_DWORD *)(dword_19C458 + v7) = v6;
@@ -158,7 +158,7 @@ void sub_93DF7()
 }
 // 193118: using guessed type int dword_193118;
 // 193188: using guessed type int dword_193188;
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1999A6: using guessed type int16_t word_1999A6;
 // 19C458: using guessed type int dword_19C458;
 
@@ -183,7 +183,7 @@ void sub_93EB2(_DWORD *a1, _DWORD *a2, int a3, int a4, int a5)
     v12 = 0;
     v6 = 0;
     v9 = a3;
-    if ( a5 && (int)sub_1247A0(7u) < 3 )
+    if ( a5 && (int)Random_1247A0(7u) < 3 )
       v9 = 0;
     /* wave 184: 93EFF..93FC9 - bx = 0, 2, .. 52 over 18-byte records; record bx and bx+1
        are tested (IDA's `i < 27` with byte offset 9*i read the wrong records) */
@@ -197,9 +197,9 @@ void sub_93EB2(_DWORD *a1, _DWORD *a2, int a3, int a4, int a5)
           if ( (uint16_t)(uint8_t)byte_17D21D[r0] == (uint16_t)a3   /* 93F81 cmp di, word [var_8] */
             && (*a1 & *(int *)((char *)dword_17D219 + r0)) == 0
             && (*a1 & *(int *)((char *)dword_17D219 + r1)) == 0
-            && sub_1247A0((int16_t)++v6) == 1 )
+            && Random_1247A0((int16_t)++v6) == 1 )
           {
-            if ( sub_1247A0(2u) == 1 )
+            if ( Random_1247A0(2u) == 1 )
             {
 LABEL_12:
               v12 = i;
@@ -211,9 +211,9 @@ LABEL_12:
       }
       else if ( (*a2 & *(int *)((char *)dword_17D219 + r0)) == 0
              && (*a2 & *(int *)((char *)dword_17D219 + r1)) == 0
-             && sub_1247A0((int16_t)++v6) == 1 )
+             && Random_1247A0((int16_t)++v6) == 1 )
       {
-        if ( sub_1247A0(2u) == 1 )
+        if ( Random_1247A0(2u) == 1 )
           goto LABEL_12;
 LABEL_19:
         v12 = i + 1;
@@ -247,9 +247,9 @@ void sub_9402B( int a1)
 
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  HIWORD(v1) = HIWORD(dword_1930DC);
+  HIWORD(v1) = HIWORD(leaders_1930DC);
   v2 = 0;
-  LOWORD(v1) = *(char *)(59 * a1 + dword_1930DC + 58);
+  LOWORD(v1) = *(char *)(59 * a1 + leaders_1930DC + 58);
   v3 = 0;
   v11 = v1;
   while ( 1 )
@@ -259,11 +259,11 @@ void sub_9402B( int a1)
       if ( (uint8_t)byte_17D21D[18 * v3] <= 2u )
       {
         v9 = v7;
-        if ( (*(_DWORD *)(dword_1930DC + 59 * v7 + 42) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
+        if ( (*(_DWORD *)(leaders_1930DC + 59 * v7 + 42) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
         {
           v6 = sub_94BB2((int16_t)v11, v9, v3);
           sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v6);
-          v5 = sub_12066F((int)v8);
+          v5 = GetStringWidth_12066F((int)v8);
           if ( v5 > v2 )
             goto LABEL_10;
         }
@@ -272,11 +272,11 @@ void sub_9402B( int a1)
     else
     {
       v10 = v7;
-      if ( (*(_DWORD *)(dword_1930DC + 59 * v7 + 38) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
+      if ( (*(_DWORD *)(leaders_1930DC + 59 * v7 + 38) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
       {
         v4 = sub_94BB2((int16_t)v11, v10, v3);
         sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v4);
-        v5 = sub_12066F((int)v8);
+        v5 = GetStringWidth_12066F((int)v8);
         if ( v5 > v2 )
 LABEL_10:
           v2 = v5;
@@ -289,7 +289,7 @@ LABEL_10:
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 17D219: using guessed type int dword_17D219[];
 // 17D226: using guessed type char *off_17D226;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0009412B) --------------------------------------------------------
@@ -303,17 +303,17 @@ void sub_9412B(int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   sub_93D8E(a2, &v5, &v6);
-  *(_DWORD *)((uint8_t*)dword_197F98 + 3753 * (int16_t)a1 + 50) -= v5;
+  *(_DWORD *)((uint8_t*)players_197F98 + 3753 * (int16_t)a1 + 50) -= v5;
   sub_9718F(a2, a1, 1, a1);
-  if ( !*(_BYTE *)(dword_1930DC + 59 * a2 + 35) )
+  if ( !*(_BYTE *)(leaders_1930DC + 59 * a2 + 35) )
   {
     /* wave 182: 0x94184 / 0x94196 (eax = player, edx = leader) */
     if ( sub_9469E((int16_t)a1, a2, 18) || sub_9469E((int16_t)a1, a2, 19) )
-      *(_BYTE *)(3753 * (int16_t)a1 + (uint8_t*)dword_197F98 + 3701) = 1;
+      *(_BYTE *)(3753 * (int16_t)a1 + (uint8_t*)players_197F98 + 3701) = 1;
   }
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000941BB) --------------------------------------------------------
@@ -332,21 +332,21 @@ int sub_941C6( int a1, int a2)
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = dword_1930DC + 59 * a1;
+  v3 = leaders_1930DC + 59 * a1;
   v4 = *(int16_t *)(v3 + 53);
   if ( v4 > -1 )
   {
     if ( *(_BYTE *)(v3 + 35) == 1 )
     {
       if ( *(char *)(v3 + 58) > -1 && *(char *)(v3 + 58) < 8 )
-        *(_BYTE *)(*(char *)(v3 + 58) + dword_19306C + 113 * v4 + 66) = -1;
+        *(_BYTE *)(*(char *)(v3 + 58) + stars_19306C + 113 * v4 + 66) = -1;
     }
     else
     {
-      *(_WORD *)(dword_197F9C + 129 * v4 + 116) = -1;
+      *(_WORD *)(ships_197F9C + 129 * v4 + 116) = -1;
     }
   }
-  result = dword_1930DC + 59 * a1;
+  result = leaders_1930DC + 59 * a1;
   *(_BYTE *)(result + 57) = -2;
   *(_BYTE *)(result + 55) = 0;
   *(_WORD *)(result + 53) = -1;
@@ -354,18 +354,18 @@ int sub_941C6( int a1, int a2)
     return sub_E2D72(*(char *)(result + 58), a2);
   return result;
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (00094254) --------------------------------------------------------
 _BOOL1 sub_94254( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(dword_1930DC + 59 * a1 + 57) <= 2u;
+  return *(_BYTE *)(leaders_1930DC + 59 * a1 + 57) <= 2u;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0009427B) --------------------------------------------------------
@@ -379,16 +379,16 @@ char sub_9427B()
   v0 = 0;
   for ( i = 0; i < 67 && !v0; ++i )
   {
-    v2 = !byte_199F1F && !*(_BYTE *)(dword_1930DC + 59 * i + 35)
-      || byte_199F1F && *(_BYTE *)(dword_1930DC + 59 * i + 35) == 1;
-    v3 = dword_1930DC + 59 * i;
-    if ( *(_BYTE *)(v3 + 57) == 4 && *(char *)(v3 + 58) == word_19999C && v2 )
+    v2 = !byte_199F1F && !*(_BYTE *)(leaders_1930DC + 59 * i + 35)
+      || byte_199F1F && *(_BYTE *)(leaders_1930DC + 59 * i + 35) == 1;
+    v3 = leaders_1930DC + 59 * i;
+    if ( *(_BYTE *)(v3 + 57) == 4 && *(char *)(v3 + 58) == currentPlayer_19999C && v2 )
       v0 = 1;
   }
   return v0;
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 19999C: using guessed type int16_t word_19999C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199F1F: using guessed type char byte_199F1F;
 
 
@@ -406,24 +406,24 @@ void sub_942FD()
   int v8; // [esp+14h] [ebp-4h]
 
   v8 = 1;
-  sub_99403(v7);
+  GetSkillDescLbxName_99403(v7);
   for ( i = 0; i < 27; ++i )
   {
-    v1 = dword_192ED4;
+    v1 = mainPool_192ED4;
     v2 = (int16_t *)i;
-    v3 = sub_126C37((int)v7, 0, dword_192ED4, i, 1u, 38);
+    v3 = LbxReloadNextRecords_126C37((int)v7, 0, mainPool_192ED4, i, 1u, 38);
     dword_19C4CC[(_DWORD)v2] = (int)v3;
   }
   ServiceAudioTick_FE8BE((int)v3, 0, v1, v2);
   for ( j = 0; j < 27; ++j )
   {
     v5 = j;
-    v6 = sub_126C37((int)v7, (int16_t)v8, dword_192ED4, j, 1u, 255);
+    v6 = LbxReloadNextRecords_126C37((int)v7, (int16_t)v8, mainPool_192ED4, j, 1u, 255);
     dword_19C45C[v5] = (int)v6;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 19C45C: using guessed type int dword_19C45C[27];
 // 19C4CC: using guessed type int dword_19C4CC[27];
 
@@ -436,7 +436,7 @@ int sub_94376()
 
   for ( i = 0; i < 67; ++i )
   {
-    result = dword_1930DC + 59 * i;
+    result = leaders_1930DC + 59 * i;
     if ( *(_BYTE *)(result + 57) == 2 )
     {
       *(_BYTE *)(result + 57) = 0;
@@ -445,7 +445,7 @@ int sub_94376()
   }
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000943A0) --------------------------------------------------------
@@ -466,11 +466,11 @@ void sub_943A0( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
-  v3 = 59 * a1 + dword_1930DC;
+  v3 = 59 * a1 + leaders_1930DC;
   if ( *(_BYTE *)(v3 + 57) == 4 )
   {
     v4 = v12;
-    v5 = sub_7A990(0x12Bu);
+    v5 = GetHString_7A990(0x12Bu);
     do
     {
       v6 = *v5++;
@@ -486,30 +486,30 @@ void sub_943A0( int a1)
   {
     v8 = *(_WORD *)(v3 + 53);
     v9 = *(char *)(v3 + 58);
-    sub_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)unk_17CF00, 1);
     if ( byte_199F1F )
     {
       if ( v8 > -1 )
-        *(_BYTE *)(113 * v8 + dword_19306C + v9 + 66) = -1;
+        *(_BYTE *)(113 * v8 + stars_19306C + v9 + 66) = -1;
     }
-    else if ( v8 > -1 && v8 < word_199994 )
+    else if ( v8 > -1 && v8 < numShips_199994 )
     {
-      *(_WORD *)(dword_197F9C + 129 * v8 + 116) = -1;
+      *(_WORD *)(ships_197F9C + 129 * v8 + 116) = -1;
     }
     v10 = 59 * a1;
-    v11 = dword_1930DC;
+    v11 = leaders_1930DC;
     byte_19C544 = -1;
-    *(_BYTE *)(dword_1930DC + v10 + 57) = 2;
+    *(_BYTE *)(leaders_1930DC + v10 + 57) = 2;
     byte_199F15 = -1;
     *(_WORD *)(v11 + v10 + 53) = -1;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
-// 199994: using guessed type int16_t word_199994;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
+// 199994: using guessed type int16_t numShips_199994;
 // 199F15: using guessed type char byte_199F15;
 // 199F1F: using guessed type char byte_199F1F;
 // 19C544: using guessed type char byte_19C544;
@@ -526,7 +526,7 @@ int sub_944A3( int a1, int a2)
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = 59 * a1 + dword_1930DC;
+  v3 = 59 * a1 + leaders_1930DC;
   v4 = *(char *)(v3 + 58);
   if ( *(int16_t *)(v3 + 53) != -1 && *(_BYTE *)(v3 + 57) != 5 )
   {
@@ -535,16 +535,16 @@ int sub_944A3( int a1, int a2)
     if ( v6 )
     {
       if ( v6 == 1 )
-        *(_BYTE *)(113 * v5 + dword_19306C + v4 + 66) = -1;
+        *(_BYTE *)(113 * v5 + stars_19306C + v4 + 66) = -1;
     }
     else
     {
-      v7 = dword_197F9C + 129 * v5;
+      v7 = ships_197F9C + 129 * v5;
       if ( a1 == *(_WORD *)(v7 + 116) )
         *(_WORD *)(v7 + 116) = -1;
     }
   }
-  result = dword_1930DC + 59 * a1;
+  result = leaders_1930DC + 59 * a1;
   *(_BYTE *)(result + 57) = 0;
   *(_BYTE *)(result + 55) = 0;
   *(_WORD *)(result + 53) = -1;
@@ -552,9 +552,9 @@ int sub_944A3( int a1, int a2)
     return sub_E2D72(*(char *)(result + 58), a2);
   return result;
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (0009453C) --------------------------------------------------------
@@ -594,7 +594,7 @@ LABEL_8:
     goto LABEL_8;
   }
   sub_772C4(0);
-  if ( word_1999D8 != -1 && (uint16_t)sub_77FE9(word_192248[word_1999D8]) != word_19999C )
+  if ( word_1999D8 != -1 && (uint16_t)sub_77FE9(word_192248[word_1999D8]) != currentPlayer_19999C )
     word_1999D8 = -1;
   v5 = *(int16_t *)(dword_1975C4 + 12);
   sub_7563F(word_1999D8);
@@ -602,8 +602,8 @@ LABEL_8:
   byte_199F11 = 1;
   byte_19C545 = 1;
   sub_93550(a3);
-  sub_1077D(0, v5, (int)a1, a2);
-  sub_585E0(word_19999C, v5);
+  TogglePagesWithAudio_1077D(0, v5, (int)a1, a2);
+  sub_585E0(currentPlayer_19999C, v5);
   byte_199F15 = -1;
   word_1999BE = -1;
 LABEL_13:
@@ -615,7 +615,7 @@ LABEL_13:
 // 199838: using guessed type int16_t word_199838;
 // 19990E: using guessed type int16_t word_19990E;
 // 19991C: using guessed type int16_t word_19991C;
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1999BE: using guessed type int16_t word_1999BE;
 // 1999C0: using guessed type int16_t word_1999C0;
 // 1999C6: using guessed type int16_t word_1999C6;
@@ -634,10 +634,10 @@ _BOOL1 sub_9467D(int a1, int a2, int a3)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  return (*(_DWORD *)(dword_1930DC + 59 * a2 + 38) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
+  return (*(_DWORD *)(leaders_1930DC + 59 * a2 + 38) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
 }
 // 17D219: using guessed type int dword_17D219;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0009469E) --------------------------------------------------------
@@ -647,9 +647,9 @@ _BOOL1 sub_9469E(int a1, int a2, int a3)
      (the empty JUMPOUT(0x94694) returned nothing) */
   a2 = (int16_t)a2;
   a3 = (int16_t)a3;
-  return (*(_DWORD *)(dword_1930DC + 59 * a2 + 42) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
+  return (*(_DWORD *)(leaders_1930DC + 59 * a2 + 42) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000946B7) --------------------------------------------------------
@@ -671,18 +671,18 @@ int sub_946B7( int a1)
   v1 = 0;
   for ( i = 0; i < 54; ++i )
   {
-    if ( !byte_17D21D[18 * i] && sub_9467D(word_19999C, a1, i) )
+    if ( !byte_17D21D[18 * i] && sub_9467D(currentPlayer_19999C, a1, i) )
     {
       LOWORD(v3) = (uint8_t)byte_17D221[18 * i];
       if ( i == 2 || i == 3 )
       {
-        v3 = *(_BYTE *)(dword_1930DC + 59 * a1 + 35) ? 1 : 3;
+        v3 = *(_BYTE *)(leaders_1930DC + 59 * a1 + 35) ? 1 : 3;
         if ( i == 3 )
           v3 *= 2;
       }
       v1 += v3;
     }
-    v4 = dword_1930DC + 59 * a1;
+    v4 = leaders_1930DC + 59 * a1;
     if ( *(_BYTE *)(v4 + 35) )
     {
       if ( *(_BYTE *)(v4 + 35) == 1 )
@@ -690,7 +690,7 @@ int sub_946B7( int a1)
         v5 = 18 * i;
         if ( byte_17D21D[v5] == 2 )
         {
-          v6 = sub_9469E(word_19999C, (int16_t)a1, i);   /* wave 182: 0x94777 */
+          v6 = sub_9469E(currentPlayer_19999C, (int16_t)a1, i);   /* wave 182: 0x94777 */
           if ( (_BYTE)v6 )
           {
 LABEL_19:
@@ -706,7 +706,7 @@ LABEL_19:
       v5 = 18 * i;
       if ( byte_17D21D[v5] == 1 )
       {
-        v6 = sub_9469E(word_19999C, (int16_t)a1, i);   /* wave 182: 0x94750 */
+        v6 = sub_9469E(currentPlayer_19999C, (int16_t)a1, i);   /* wave 182: 0x94750 */
         if ( (_BYTE)v6 )
           goto LABEL_19;
       }
@@ -714,7 +714,7 @@ LABEL_19:
   }
   for ( j = 0; j < 3; ++j )
   {
-    v8 = dword_1930DC + 59 * a1 + j;
+    v8 = leaders_1930DC + 59 * a1 + j;
     if ( *(_BYTE *)(v8 + 46) )
     {
       v9 = *(int16_t *)((char *)&word_17E07F + 13 * *(uint8_t *)(v8 + 46));
@@ -744,17 +744,17 @@ LABEL_19:
 }
 // 17D916: using guessed type int dword_17D916;
 // 17E07F: using guessed type int16_t word_17E07F;
-// 1930DC: using guessed type int dword_1930DC;
-// 19999C: using guessed type int16_t word_19999C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (00094877) --------------------------------------------------------
 char sub_94877( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + 3701);
+  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 3701);
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009488F) --------------------------------------------------------
@@ -773,10 +773,10 @@ int16_t sub_9488F( int a1)
   v3 = 0;
   while ( 1 )
   {
-    v4 = dword_1930DC + 59 * v3;
+    v4 = leaders_1930DC + 59 * v3;
     if ( *(char *)(v4 + 58) != a1 || *(_BYTE *)(v4 + 57) > 1u )
       goto LABEL_11;
-    v5 = dword_1930DC + 59 * v3;
+    v5 = leaders_1930DC + 59 * v3;
     if ( (*(_DWORD *)(v5 + 38) & dword_17D2CD) != 0 )
     {
       v6 = 10;
@@ -798,7 +798,7 @@ LABEL_11:
 }
 // 17D2CD: using guessed type int dword_17D2CD;
 // 17D2DF: using guessed type int dword_17D2DF;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00094951) --------------------------------------------------------
@@ -810,22 +810,22 @@ int sub_94951(int a1)
 
   if ( a1 == 66 )
   {
-    v1 = *(_WORD *)(dword_1930DC + 3930);
+    v1 = *(_WORD *)(leaders_1930DC + 3930);
     v2 = 0;
   }
   else
   {
-    v2 = *(_BYTE *)(3753 * *(char *)(59 * a1 + dword_1930DC + 58) + (uint8_t*)dword_197F98 + 2237);
-    v1 = *(_WORD *)(59 * a1 + dword_1930DC + 36);
+    v2 = *(_BYTE *)(3753 * *(char *)(59 * a1 + leaders_1930DC + 58) + (uint8_t*)players_197F98 + 2237);
+    v1 = *(_WORD *)(59 * a1 + leaders_1930DC + 36);
   }
-  LOWORD(result) = sub_93D4B(v1, v2);
+  LOWORD(result) = GetLeaderLevel_93D4B(v1, v2);
   if ( (int16_t)result <= 5 )
     return (int16_t)result;
   else
     return 5;
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000949A7) --------------------------------------------------------
@@ -842,10 +842,10 @@ char sub_949A7( int a1, int a2)
   for ( i = 0; i < 67 && !v3; ++i )
   {
     v5 = 59 * i;
-    if ( *(_BYTE *)(v5 + dword_1930DC + 57) == 1 && *(int16_t *)(v5 + dword_1930DC + 53) != -1
-      || !*(_BYTE *)(dword_1930DC + 59 * i + 57) )
+    if ( *(_BYTE *)(v5 + leaders_1930DC + 57) == 1 && *(int16_t *)(v5 + leaders_1930DC + 53) != -1
+      || !*(_BYTE *)(leaders_1930DC + 59 * i + 57) )
     {
-      v7 = 59 * i + dword_1930DC;
+      v7 = 59 * i + leaders_1930DC;
       if ( *(char *)(v7 + 58) == a1 )
       {
         if ( *(_BYTE *)(v7 + 56) )
@@ -855,14 +855,14 @@ char sub_949A7( int a1, int a2)
             v8 = *(_WORD *)(v7 + 53);
             if ( !*(_BYTE *)(v7 + 35) && v8 > -1 )
             {
-              v9 = *(_WORD *)(dword_197F9C + 129 * v8 + 101);
+              v9 = *(_WORD *)(ships_197F9C + 129 * v8 + 101);
               if ( v9 < 500 || v9 >= 1000 )
                 v8 = sub_78E07(v9);
               else
                 v8 = -1;
             }
             sub_C8209(v8, i);
-            *(_BYTE *)(dword_1930DC + 59 * i + 56) = 0;
+            *(_BYTE *)(leaders_1930DC + 59 * i + 56) = 0;
           }
           v3 = 1;
         }
@@ -871,8 +871,8 @@ char sub_949A7( int a1, int a2)
   }
   return v3;
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (00094A9D) --------------------------------------------------------
@@ -886,7 +886,7 @@ int sub_94A9D( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = sub_97A2D(a1, a2);
   v4 = (v3 + 99) / 100;
-  if ( (*(_DWORD *)(59 * a2 + dword_1930DC + 38) & dword_17D411) != 0 || (v5 = sub_9467D(a1, a2, 29)) )
+  if ( (*(_DWORD *)(59 * a2 + leaders_1930DC + 38) & dword_17D411) != 0 || (v5 = sub_9467D(a1, a2, 29)) )
     v5 = 1;
   if ( a2 == 65 || v5 )
     return 0;
@@ -895,7 +895,7 @@ int sub_94A9D( int a1, int a2)
   return (int16_t)v4;
 }
 // 17D411: using guessed type int dword_17D411;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00094B3A) --------------------------------------------------------
@@ -914,7 +914,7 @@ int sub_94B3A(
     goto LABEL_12;
   if ( a2 <= 1u )
   {
-    v6 = sub_77658(a1);   /* wave 182: YES/NO answer was dropped */
+    v6 = ConfirmDialog_77658(a1);   /* wave 182: YES/NO answer was dropped */
     v5 = v6;
   }
   else
@@ -922,7 +922,7 @@ int sub_94B3A(
     if ( a2 < 3u )
     {
 LABEL_12:
-      sub_77423(a1);
+      ShowMessage_77423(a1);
       goto LABEL_13;
     }
     if ( a2 <= 3u )
@@ -942,10 +942,10 @@ LABEL_12:
     }
   }
 LABEL_13:
-  sub_124D41();
+  SetPageOff_124D41();
   byte_199F11 = 1;
   sub_93550(a5);
-  sub_1077D(0, a2, a3, a4);
+  TogglePagesWithAudio_1077D(0, a2, a3, a4);
   return v5;
 }
 // 77433: using guessed type int sub_77433(_DWORD);
@@ -961,10 +961,10 @@ int sub_94BB2(int a1, int a2, int a3)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = dword_1930DC + 59 * a2;
+  v3 = leaders_1930DC + 59 * a2;
   if ( *(char *)(v3 + 58) == -1 )
   {
-    v4 = sub_93D4B(*(_WORD *)(v3 + 36), 0);
+    v4 = GetLeaderLevel_93D4B(*(_WORD *)(v3 + 36), 0);
     if ( v4 > 5 )
       v4 = 5;
   }
@@ -978,7 +978,7 @@ int sub_94BB2(int a1, int a2, int a3)
        / 10;
 }
 // 17D21E: using guessed type int16_t word_17D21E[];
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00094C1D) --------------------------------------------------------
@@ -1048,11 +1048,11 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
   _BOOL1 v65; // [esp+208h] [ebp-4h]
 
   v64[0] = 0;
-  LOWORD(a1) = word_199992;
+  LOWORD(a1) = mapScale_199992;
   v60 = a1;
-  sub_128BE7();
-  sub_12B65C();
-  sub_11C2F0();
+  ResetWindow_128BE7();
+  DisableClipping_12B65C();
+  ClearFields_11C2F0();
   byte_182ACE = 0;
   byte_19C548 = 2;
   byte_19C546 = 0;
@@ -1076,8 +1076,8 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
   byte_199F29 = 0;
   word_199910 = -1;
   Hook150_1E30F6();   /* 1.50 094CF9 */
-  sub_131922(0, 255);
-  sub_C5BB9();
+  ClearPaletteChanged_131922(0, 255);
+  FadeOut_C5BB9();
   if ( byte_199F19 == (g_orion150 ? 4 : 1) )   /* 1.50 94D10: 4 */
   {
     byte_199F1F = g_orion150 ? 0 : 1;   /* 1.50 94D20: 0 */
@@ -1102,7 +1102,7 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
     word_19C540 = word_199838;
     if ( word_199838 == -1 )
     {
-      word_19C540 = *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)((uint8_t*)dword_197F98 + 3753 * word_19999C + 41) + 2);
+      word_19C540 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 41) + 2);
       if ( g_orion150 )   /* 1.50 094DC8: sub_1E347B */
         word_19C53E = word_19C540;
     }
@@ -1114,9 +1114,9 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
     sub_772BF(v4, 235, 318, 169);
   }
   byte_199F11 = 1;
-  if ( word_1999D8 != -1 && (uint16_t)sub_77FE9(word_192248[word_1999D8]) != word_19999C )
+  if ( word_1999D8 != -1 && (uint16_t)sub_77FE9(word_192248[word_1999D8]) != currentPlayer_19999C )
     word_1999D8 = -1;
-  sub_1191CA((int)sub_93550, 1);
+  AssignAutoFunction_1191CA((int)sub_93550, 1);
   word_1999A4 = 302;
   word_1999A8 = 19;
   byte_199F14 = 5;
@@ -1143,7 +1143,7 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
   do
   {
     v9 = (int16_t)v8;
-    v10 = *(_WORD *)(dword_1930DC + 59 * (int16_t)v8++ + 53);
+    v10 = *(_WORD *)(leaders_1930DC + 59 * (int16_t)v8++ + 53);
     *(_WORD *)(dword_1930EC + 2 * v9) = v10;
   }
   while ( (int16_t)v8 < 67 );
@@ -1151,7 +1151,7 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
   do
   {
     v12 = (int16_t)v11;
-    HIDWORD(v11) = dword_1930DC + 59 * (int16_t)v11;
+    HIDWORD(v11) = leaders_1930DC + 59 * (int16_t)v11;
     v13 = (uint16_t *)dword_193114;
     WORD2(v11) = *(_WORD *)(HIDWORD(v11) + 53);
     LODWORD(v11) = v11 + 1;
@@ -1169,27 +1169,27 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
   {
     if ( (_WORD)v61 )
     {
-      sub_11C2F0();
-      sub_119281();
-      sub_123E6C((int)unk_17CF00, 1);
+      ClearFields_11C2F0();
+      DeactivateAutoFunction_119281();
+      SetMouseList_123E6C((int)unk_17CF00, 1);
       sub_94376();
       sub_92F8A((int)a3);
-      sub_E2D72(word_19999C, (int)a3);
+      sub_E2D72(currentPlayer_19999C, (int)a3);
       byte_199F38 = 0;
       dword_19C4C8 = 0;
       dword_1975C4 = 0;
-      word_199992 = v60;
+      mapScale_199992 = v60;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
     }
     v65 = byte_199F1F == 0;
-    sub_12C2A0();
+    MarkTime_12C2A0();
     v14 = Hook150_1E3103(0, SHIDWORD(v11), v12, (int)v13);   /* 1.50 094F73 */
     v15 = v14;
     v55 = v14;
     v41 = sub_114177();
     if ( v15 == v57 )
     {
-      sub_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)unk_17CF00, 1);
       byte_19C544 = -1;
       word_19991A = -1;
       byte_199F15 = -1;
@@ -1201,14 +1201,14 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
       {
         if ( byte_19C544 )
         {
-          sub_123E6C((int)unk_18228C, 1);
+          SetMouseList_123E6C((int)unk_18228C, 1);
           byte_19C544 = 0;
           word_19991A = -1;
           byte_199F15 = -1;
         }
         else
         {
-          sub_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)unk_17CF00, 1);
           byte_19C544 = -1;
           word_19991A = -1;
           byte_199F11 = 1;
@@ -1257,7 +1257,7 @@ void sub_94C1D(int a1, int a2, int16_t *a3, int a4)
         if ( v17 == 1 )
         {
           v25 = *(_WORD *)(dword_192B24 + 13 * (int16_t)v48 + 11);
-          sub_1196F7();
+          DeactivateHelpList_1196F7();
           sub_31F25(v25);
           sub_9872C();
           byte_199F11 = 1;
@@ -1296,7 +1296,7 @@ LABEL_42:
               else
               {
                 v22 = v36;
-                v16 = (int)sub_7A990(0x12Du);
+                v16 = (int)GetHString_7A990(0x12Du);
                 do
                 {
                   v23 = *(_BYTE *)v16++;
@@ -1319,7 +1319,7 @@ LABEL_42:
           }
           else
           {
-            v20 = sub_7A990(0x12Cu);
+            v20 = GetHString_7A990(0x12Cu);
             sub_94B3A((int)v20, 3u, (int)&v62, a3, v16);
           }
         }
@@ -1335,7 +1335,7 @@ LABEL_57:
         word_19991C = -1;
         word_199960 = v39;
       }
-      if ( !v26 && !v65 && (int16_t)v43 > -1 && sub_78D71(word_19999C, v43) )
+      if ( !v26 && !v65 && (int16_t)v43 > -1 && sub_78D71(currentPlayer_19999C, v43) )
       {
         if ( (_WORD)v43 == word_19C540 )
         {
@@ -1358,10 +1358,10 @@ LABEL_57:
         word_1999C0 = v40;
       if ( !v27 && v46 > -1 )
       {
-        v28 = *(_WORD *)((uint8_t*)dword_1930D4 + 17 * sub_79C54(word_19C53E, v46));
-        if ( v28 > -1 && v28 < word_199996 && byte_19C19D == 39 )
+        v28 = *(_WORD *)((uint8_t*)planets_1930D4 + 17 * GetStarPlanet_79C54(word_19C53E, v46));
+        if ( v28 > -1 && v28 < numColonies_199996 && byte_19C19D == 39 )
         {
-          v29 = sub_7A990(0x12Eu);
+          v29 = GetHString_7A990(0x12Eu);
           sub_94B3A((int)v29, 0, (int)word_1992D4, a3, v16);
         }
       }
@@ -1370,7 +1370,7 @@ LABEL_57:
     {
       if ( byte_199F1F )
       {
-        sub_8302C(&word_19C53E, word_19999C, 0);
+        sub_8302C(&word_19C53E, currentPlayer_19999C, 0);
         word_19C540 = word_19C53E;
       }
       else
@@ -1384,7 +1384,7 @@ LABEL_57:
     {
       if ( byte_199F1F )
       {
-        sub_8302C(&word_19C53E, word_19999C, 1);
+        sub_8302C(&word_19C53E, currentPlayer_19999C, 1);
         word_19C540 = word_19C53E;
       }
       else
@@ -1406,7 +1406,7 @@ LABEL_57:
         v30 = unk_18228C;
         byte_19C544 = 2;
       }
-      sub_123E6C((int)v30, 1);
+      SetMouseList_123E6C((int)v30, 1);
     }
     if ( (_WORD)v55 == word_19C53A )
     {
@@ -1415,7 +1415,7 @@ LABEL_57:
         v31 = unk_17CF00;
         byte_19C544 = -1;
 LABEL_99:
-        sub_123E6C((int)v31, 1);
+        SetMouseList_123E6C((int)v31, 1);
         goto LABEL_100;
       }
       if ( g_orion150 || byte_199F15 <= -1 )   /* 1.50 95518: jmp */
@@ -1450,7 +1450,7 @@ LABEL_100:
       v61 = 1;
       word_199A08 = word_199A10;
     }
-    sub_11C2F0();
+    ClearFields_11C2F0();
     v13 = &v58;
     v12 = (int)&v59;
     v11 = sub_9264E(&v53, &v57, &v59, &v58, &v63, (int)v37, (int)v38, &v56, &v44, &v51, &v50, &v52);
@@ -1475,11 +1475,11 @@ LABEL_100:
     }
     if ( !(_WORD)v61 )
     {
-      sub_124D41();
+      SetPageOff_124D41();
       sub_93550(v16);
-      sub_1077D(v11, SHIDWORD(v11), v12, a3);
+      TogglePagesWithAudio_1077D(v11, SHIDWORD(v11), v12, a3);
     }
-    sub_12C2C6(1);
+    ReleaseTime_12C2C6(1);
   }
 }
 // 772BF: using guessed type int sub_772BF(_DWORD, _DWORD, _DWORD, _DWORD);
@@ -1487,12 +1487,12 @@ LABEL_100:
 // 182ACE: using guessed type char byte_182ACE;
 // 192248: using guessed type int16_t word_192248[500];
 // 192B24: using guessed type int dword_192B24;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 1930DC: using guessed type int leaders_1930DC;
 // 1930EC: using guessed type int dword_1930EC;
 // 193114: using guessed type int dword_193114;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 1992D4: using guessed type int16_t word_1992D4[10];
 // 199838: using guessed type int16_t word_199838;
 // 19990E: using guessed type int16_t word_19990E;
@@ -1504,9 +1504,9 @@ LABEL_100:
 // 19992C: using guessed type int16_t word_19992C;
 // 19992E: using guessed type int16_t word_19992E;
 // 199960: using guessed type int16_t word_199960;
-// 199992: using guessed type int16_t word_199992;
-// 199996: using guessed type int16_t word_199996;
-// 19999C: using guessed type int16_t word_19999C;
+// 199992: using guessed type int16_t mapScale_199992;
+// 199996: using guessed type int16_t numColonies_199996;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1999A4: using guessed type int16_t word_1999A4;
 // 1999A8: using guessed type int16_t word_1999A8;
 // 1999BE: using guessed type int16_t word_1999BE;
@@ -1564,26 +1564,26 @@ int sub_956E2( int a1, int a2, int a3, int a4)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = *(char *)(59 * a1 + dword_1930DC + 55);
+  v5 = *(char *)(59 * a1 + leaders_1930DC + 55);
   sub_120DB3(2, (int)&unk_18227C);
   sub_120DED(0, 0);
-  LOWORD(v6) = sub_122259();
+  LOWORD(v6) = GetFontHeight_122259();
   v15 = v6;
-  v7 = sub_7A990(0x12Fu);
+  v7 = GetHString_7A990(0x12Fu);
   v8 = sprintf(v13, v7, v5);
-  v9 = sub_12066F((int)v13);
+  v9 = GetStringWidth_12066F((int)v13);
   v16 = a3 + 45 - (int16_t)v15 / 2;   /* 95724: edx survives sprintf_ */
   v10 = a4 / 2 + a2 - v9 / 2;
-  sub_1212B3(v10, (int16_t)v16, (int)v13);
+  Print_1212B3(v10, (int16_t)v16, (int)v13);
   v11 = (int16_t)(v9 + v10);
-  sub_134D2D((int16_t)v10, (int16_t)(v16 - 4), v11, (int16_t)(v16 - 4), 129);
-  sub_134D2D((int16_t)v10, (int16_t)(v16 - 3), v11, (int16_t)(v16 - 3), 75);
+  DrawLine_134D2D((int16_t)v10, (int16_t)(v16 - 4), v11, (int16_t)(v16 - 4), 129);
+  DrawLine_134D2D((int16_t)v10, (int16_t)(v16 - 3), v11, (int16_t)(v16 - 3), 75);
   v14 = v15 + v16;
-  sub_134D2D((int16_t)v10, (int16_t)(v15 + v16), v11, (int16_t)(v15 + v16), 75);
-  return sub_134D2D((int16_t)v10, (int16_t)(v14 + 1), v11, (int16_t)(v14 + 1), 129);
+  DrawLine_134D2D((int16_t)v10, (int16_t)(v15 + v16), v11, (int16_t)(v15 + v16), 75);
+  return DrawLine_134D2D((int16_t)v10, (int16_t)(v14 + 1), v11, (int16_t)(v14 + 1), 129);
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000957E3) --------------------------------------------------------
@@ -1636,10 +1636,10 @@ void sub_957E3( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = word_1906C2[6 * a1];
   v2 = 129 * *(int16_t *)((char *)&word_1975D4 + 5 * v1);
-  v3 = v2 + dword_197F9C;
+  v3 = v2 + ships_197F9C;
   v40 = 1;
-  v4 = *(_WORD *)(v2 + dword_197F9C + 103);
-  LOWORD(v2) = *(_WORD *)(v2 + dword_197F9C + 105);
+  v4 = *(_WORD *)(v2 + ships_197F9C + 103);
+  LOWORD(v2) = *(_WORD *)(v2 + ships_197F9C + 105);
   v5 = *(char *)(v3 + 99);
   v35 = v2;
   v34 = 1;
@@ -1672,12 +1672,12 @@ void sub_957E3( int a1)
 LABEL_8:
   if ( v29[0] )
   {
-    sub_132F5C((int)v29);
+    StrUpper_132F5C((int)v29);
     strcpy(v28, v29);
     v26 = (int)v32;
-    qmemcpy(v32, sub_8E5C5(4u, 76, 79), sizeof(v32));
+    qmemcpy(v32, BuildColorRamp_8E5C5(4u, 76, 79), sizeof(v32));
     sub_120D79(4, (int)v32);
-    sub_1210FD(v43 + 102, v41 + 5, (int)v28);
+    PrintCentered_1210FD(v43 + 102, v41 + 5, (int)v28);
   }
   else
   {
@@ -1685,7 +1685,7 @@ LABEL_8:
     if ( v5 >= 8 )
       v7 = 73;
     else
-      v7 = (uint8_t)byte_10010[*(uint8_t *)(3753 * v5 + (uint8_t*)dword_197F98 + 38)];
+      v7 = (uint8_t)byte_10010[*(uint8_t *)(3753 * v5 + (uint8_t*)players_197F98 + 38)];
     sub_8F6F8(v40, v7, v7 + 5, v32);
     v8 = 1;
     do
@@ -1696,13 +1696,13 @@ LABEL_8:
       v31[v9] = v10 + 4;
     }
     while ( (int16_t)v8 < 8 );
-    sub_120F07((int)v31);
+    SetFontColors3_120F07((int)v31);
     sub_120D79(v40, (int)v32);
-    sub_120E8C(v34);
+    SetFontCharSpacing_120E8C(v34);
     sub_784A0(v5, v29);
-    v11 = sub_7A990(0x131u);
+    v11 = GetHString_7A990(0x131u);
     sprintf(v27, v11, v29);
-    sub_132F5C((int)v27);
+    StrUpper_132F5C((int)v27);
     if ( v33 > 0 )
     {
       if ( v33 == 1 )
@@ -1715,7 +1715,7 @@ LABEL_8:
         v26 = v33;
         v12 = 259;
       }
-      v13 = sub_7A990(v12);
+      v13 = GetHString_7A990(v12);
       sprintf(v29, v13, v26);
       v26 = (int)v27;
       v14 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
@@ -1736,7 +1736,7 @@ LABEL_8:
         v26 = v36;
         v15 = 261;
       }
-      v16 = sub_7A990(v15);
+      v16 = GetHString_7A990(v15);
       sprintf(v29, v16, v26);
       v26 = (int)v27;
       v17 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
@@ -1757,7 +1757,7 @@ LABEL_8:
         v26 = v37;
         v18 = 263;
       }
-      v19 = sub_7A990(v18);
+      v19 = GetHString_7A990(v18);
       sprintf(v29, v19, v26);
       v26 = (int)v27;
       v20 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
@@ -1789,7 +1789,7 @@ LABEL_8:
     v25 = sub_103CAF(v42, (int)v27);
     if ( v25 > (int16_t)v39 )
     {
-      sub_120F07((int)v31);
+      SetFontColors3_120F07((int)v31);
       sub_120D79(v40 - 1, (int)v32);
     }
     sub_C5F14((int16_t)v43, (int16_t)v41, v42, (uint16_t)(v39 + 1), (int)v27);
@@ -1801,8 +1801,8 @@ LABEL_8:
 // 18003E: using guessed type _UNKNOWN *off_18003E;
 // 1906C2: using guessed type int16_t word_1906C2[];
 // 1975D4: using guessed type int16_t word_1975D4;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
 // 199A08: using guessed type int16_t word_199A08;
 
 
@@ -1893,8 +1893,8 @@ _BOOL1 sub_95BAA( int a1,
   v72 = a3;
   v79 = a4;
   v11 = a2;
-  HIWORD(a2) = HIWORD(dword_1930DC);
-  v12 = dword_1930DC + 59 * (int16_t)a2;
+  HIWORD(a2) = HIWORD(leaders_1930DC);
+  v12 = leaders_1930DC + 59 * (int16_t)a2;
   LOWORD(a2) = *(char *)(v12 + 57);
   v58 = a2;
   LOWORD(a2) = *(uint8_t *)(v12 + 35);
@@ -1931,30 +1931,30 @@ _BOOL1 sub_95BAA( int a1,
     v14 = sub_97588(v78, 0);
     sprintf(v50, "%s", (char *)v14);
     sub_120D79(3, (int)v54);
-    sub_120E8C(1);
-    v15 = sub_12066F((int)v50);
-    sub_1212B3(v72 + (160 - v15) / 2 + 22, v79, (int)v50);
+    SetFontCharSpacing_120E8C(1);
+    v15 = GetStringWidth_12066F((int)v50);
+    Print_1212B3(v72 + (160 - v15) / 2 + 22, v79, (int)v50);
   }
   if ( word_199A08 == 29 && !byte_19C542 )
   {
     v54[0] = 59;
-    sub_120BB5(0, (int)v54);
+    SetFontStyle_120BB5(0, (int)v54);
     if ( (_WORD)v58 == 4 )
     {
-      v16 = sub_7A990(0x108u);
-      v17 = sub_12066F((int)v16);
+      v16 = GetHString_7A990(0x108u);
+      v17 = GetStringWidth_12066F((int)v16);
       sub_7ABA6((int)v52);
       v18 = a9 + v72 - 2;
       v19 = sprintf(v50, "%d %s", v59, v52);
-      sub_1210B7(v18, (int16_t)v79, (int)v50);   /* 95D57 */
-      v20 = sub_7A990(0x108u);
-      v21 = v79 + sub_122259();
+      PrintRight_1210B7(v18, (int16_t)v79, (int)v50);   /* 95D57 */
+      v20 = GetHString_7A990(0x108u);
+      v21 = v79 + GetFontHeight_122259();
       v22 = v18 - v17;
     }
     else
     {
-      v23 = sub_7A990(0x109u);
-      v24 = sub_12066F((int)v23);
+      v23 = GetHString_7A990(0x109u);
+      v24 = GetStringWidth_12066F((int)v23);
       if ( v60 )
       {
         sub_7ABA6((int)v53);
@@ -1962,12 +1962,12 @@ _BOOL1 sub_95BAA( int a1,
       }
       else
       {
-        strcpy(v50, sub_7A990(0x10Au));
+        strcpy(v50, GetHString_7A990(0x10Au));
       }
       v25 = a9 + v72 - 2 - v24;
-      sub_1212B3(v25, v79, (int)v50);
-      v20 = sub_7A990(0x109u);
-      v21 = v79 + sub_122259();
+      Print_1212B3(v25, v79, (int)v50);
+      v20 = GetHString_7A990(0x109u);
+      v21 = v79 + GetFontHeight_122259();
       v22 = v25;
     }
     Hook150_1E4B3B(v22, v21, (int)v20, v78);   /* 1.50 95E3E */
@@ -1977,27 +1977,27 @@ _BOOL1 sub_95BAA( int a1,
   switch ( (_WORD)v58 )
   {
     case 0:
-      sub_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, (int)v54);
       v26 = 267;
 LABEL_23:
-      v27 = sub_7A990(v26);
+      v27 = GetHString_7A990(v26);
 LABEL_24:
       strcpy(v51, v27);
       break;
     case 2:
-      sub_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, (int)v54);
       v26 = 268;
       goto LABEL_23;
     case 1:
-      sub_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, (int)v54);
       if ( !(_WORD)v75 && (int16_t)v80 > -1 )
       {
-        v27 = (char *)(129 * (int16_t)v80 + dword_197F9C);
+        v27 = (char *)(129 * (int16_t)v80 + ships_197F9C);
         goto LABEL_24;
       }
       if ( (_WORD)v75 == 1 && (int16_t)v80 > -1 )
       {
-        v27 = (char *)(113 * (int16_t)v80 + dword_19306C);
+        v27 = (char *)(113 * (int16_t)v80 + stars_19306C);
         goto LABEL_24;
       }
       break;
@@ -2006,15 +2006,15 @@ LABEL_24:
       sub_93D8E(v78, &v70, &v69);
       if ( word_199A08 == 29 )
       {
-        v47 = 30 - *(char *)(dword_1930DC + 59 * v28 + 55);
-        v29 = sub_7A990(0x10Du);
+        v47 = 30 - *(char *)(leaders_1930DC + 59 * v28 + 55);
+        v29 = GetHString_7A990(0x10Du);
         sprintf(v51, v29, v47);
       }
       else
       {
-        strcpy(v51, sub_7A990(0x10Eu));
+        strcpy(v51, GetHString_7A990(0x10Eu));
       }
-      sub_120BB5(2, (int)&unk_18227C);
+      SetFontStyle_120BB5(2, (int)&unk_18227C);
       break;
   }
   if ( word_199A08 != 29 || byte_19C542 )
@@ -2023,32 +2023,32 @@ LABEL_24:
   {
     sub_8F625((int)v55);
     v30 = sub_8F645();
-    sub_8FDA1((int)v51, (int)v55, SHIWORD(dword_1B61E4), v30, 4, 74, 1);
-    if ( 12 - (sub_122259() + 12) / 2 >= 0 )
+    sub_8FDA1((int)v51, (int)v55, SHIWORD(fontIndex_1B61E4), v30, 4, 74, 1);
+    if ( 12 - (GetFontHeight_122259() + 12) / 2 >= 0 )
     {
       LOWORD(v31) = 0;
       goto LABEL_47;
     }
   }
-  else if ( 12 - (sub_122259() + 12) / 2 >= 0 )
+  else if ( 12 - (GetFontHeight_122259() + 12) / 2 >= 0 )
   {
     LOWORD(v31) = 0;
     goto LABEL_47;
   }
-  v31 = 12 - (sub_122259() + 12) / 2;
+  v31 = 12 - (GetFontHeight_122259() + 12) / 2;
 LABEL_47:
-  sub_1210FD(a5 + a7 / 2, v31 + a8 + a6 + 1, (int)v51);
+  PrintCentered_1210FD(a5 + a7 / 2, v31 + a8 + a6 + 1, (int)v51);
 LABEL_48:
   v51[0] = 0;
   if ( (int16_t)v64 > 0 && (_WORD)v58 == 1 )
     sub_956E2(v78, a5, a6, a7);
   sub_120D79(v62, (int)v54);
-  sub_120E8C(v74);
+  SetFontCharSpacing_120E8C(v74);
   if ( word_199A08 == 29 && !byte_19C542 )
     v79 += 16;
   v81 = 0;
   strcpy(v56, " .");
-  sub_12066F((int)v56);
+  GetStringWidth_12066F((int)v56);
   v32 = v72;
   sub_9402B(v78);
   v65 = v32 + 2;
@@ -2065,7 +2065,7 @@ LABEL_48:
       v35 = 0;
       if ( byte_17D21D[18 * v33] == 2 )
       {
-        v36 = sub_9469E(word_19999C, (int16_t)v78, v33);   /* wave 182: 0x9614F */
+        v36 = sub_9469E(currentPlayer_19999C, (int16_t)v78, v33);   /* wave 182: 0x9614F */
         if ( v36 )
           v35 = 1;
       }
@@ -2075,7 +2075,7 @@ LABEL_48:
       v35 = 0;
       if ( byte_17D21D[18 * v33] == 1 )
       {
-        v34 = sub_9469E(word_19999C, (int16_t)v78, v33);   /* wave 182: 0x9611D */
+        v34 = sub_9469E(currentPlayer_19999C, (int16_t)v78, v33);   /* wave 182: 0x9611D */
         if ( v34 )
           v35 = 1;
       }
@@ -2085,23 +2085,23 @@ LABEL_66:
     if ( v81 )
     {
       v57 = v33;
-      sub_12A478(v71, v79 - 4, dword_190358[v33 / 2]);
+      FlicDraw_12A478(v71, v79 - 4, dword_190358[v33 / 2]);
       v48 = ((char *)(intptr_t)*(int *)((char *)&dword_17D222 + 18 * v33));
       v37 = v79;
       v71 += 22;
       v38 = sprintf(v50, "%s ", v48);
-      sub_1212B3(v71, (int16_t)v37, (int)v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
+      Print_1212B3(v71, (int16_t)v37, (int)v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
       WORD2(v38) = v78;
       v39 = v57;
-      sub_12066F((int)v50);
-      LOWORD(v38) = sub_94BB2(word_19999C, SWORD2(v38), v39);
+      GetStringWidth_12066F((int)v50);
+      LOWORD(v38) = sub_94BB2(currentPlayer_19999C, SWORD2(v38), v39);
       sprintf(v50, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v33)), (int16_t)v38);
       if ( word_199A08 == 29 )
         v40 = v73;
       else
         v40 = v61;
-      sub_1210B7(v40, v37, (int)v50);
-      sub_120E8C(v74);
+      PrintRight_1210B7(v40, v37, (int)v50);
+      SetFontCharSpacing_120E8C(v74);
       v79 += v68;
     }
     ++v33;
@@ -2114,27 +2114,27 @@ LABEL_66:
   do
   {
     v76 = v63;
-    result = !byte_17D21D[18 * (int16_t)v77] && sub_9467D(word_19999C, v78, v77);
+    result = !byte_17D21D[18 * (int16_t)v77] && sub_9467D(currentPlayer_19999C, v78, v77);
     if ( result )
     {
       v42 = v77;
       v43 = 18 * (int16_t)v77;
-      sub_12A478(v76, v79 - 4, dword_190358[(int16_t)v77 / 2]);
+      FlicDraw_12A478(v76, v79 - 4, dword_190358[(int16_t)v77 / 2]);
       v49 = ((char *)(intptr_t)*(int *)((char *)&dword_17D222 + v43));
       v44 = v79;
       v76 += 22;
       v45 = sprintf(v50, "%s ", v49);
-      sub_1212B3(v76, (int16_t)v44, (int)v50);   /* wave 182: y as in the first loop */
+      Print_1212B3(v76, (int16_t)v44, (int)v50);   /* wave 182: y as in the first loop */
       WORD2(v45) = v78;
-      sub_12066F((int)v50);
-      LOWORD(v45) = sub_94BB2(word_19999C, SWORD2(v45), v42);
+      GetStringWidth_12066F((int)v50);
+      LOWORD(v45) = sub_94BB2(currentPlayer_19999C, SWORD2(v45), v42);
       sprintf(v50, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + v43)), (int16_t)v45);
       if ( word_199A08 == 29 )
         v46 = v67;
       else
         v46 = v66;
-      sub_1210B7(v46, v44, (int)v50);
-      sub_120E8C(v74);
+      PrintRight_1210B7(v46, v44, (int)v50);
+      SetFontCharSpacing_120E8C(v74);
       result = v68;
       v79 += v68;
     }
@@ -2147,16 +2147,16 @@ LABEL_66:
 // 17D222: using guessed type int dword_17D222;
 // 17D226: using guessed type char *off_17D226;
 // 190358: using guessed type int dword_190358[54];
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
 // 193188: using guessed type int dword_193188;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199A08: using guessed type int16_t word_199A08;
 // 199F0F: using guessed type char byte_199F0F;
 // 199F15: using guessed type char byte_199F15;
 // 19C542: using guessed type char byte_19C542;
-// 1B61E4: using guessed type int dword_1B61E4;
+// 1B61E4: using guessed type int fontIndex_1B61E4;
 
 
 //----- (0009636D) --------------------------------------------------------
@@ -2182,7 +2182,7 @@ int16_t sub_9636D( int a1, int a2, int a3)
   v17 = a2;
   v4 = sub_97588(a3, 1);
   sprintf(v15, "%s", (char *)v4);
-  if ( byte_199CAE != 4 && *(_BYTE *)(dword_1930DC + 59 * a3 + 15) )
+  if ( language_199CAE != 4 && *(_BYTE *)(leaders_1930DC + 59 * a3 + 15) )
   {
     v5 = (char *)v15 - 1;   /* vlna 124: cil je sousedni buffer v15, ne &v14 */
     do
@@ -2211,27 +2211,27 @@ int16_t sub_9636D( int a1, int a2, int a3)
     }
     while ( v9 );
     sub_8FD21(v12, 95, 32);
-    result = sub_A5EB2((int)v16, (int)v13);
+    result = ShowTitledMessage_A5EB2((int)v16, (int)v13);
     if ( !byte_19C543 )
     {
-      sub_124D41();
+      SetPageOff_124D41();
       byte_199F11 = 1;
       sub_93550((int16_t)v8);
-      return sub_1077D(0, (int)v13, 32, v16);
+      return TogglePagesWithAudio_1077D(0, (int)v13, 32, v16);
     }
   }
   else
   {
     strcpy((char *)v16, ((char *)(uintptr_t)*(uint32_t *)((char *)dword_19C4CC + HIDWORD(v6))));
     sub_8FD21(v12, 95, 32);
-    return sub_A5EB2((int)v16, (int)v13);
+    return ShowTitledMessage_A5EB2((int)v16, (int)v13);
   }
   return result;
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 // 199A08: using guessed type int16_t word_199A08;
-// 199CAE: using guessed type char byte_199CAE;
+// 199CAE: using guessed type char language_199CAE;
 // 199F11: using guessed type char byte_199F11;
 // 19C45C: using guessed type int dword_19C45C[27];
 // 19C4CC: using guessed type int dword_19C4CC[27];
@@ -2259,40 +2259,40 @@ void sub_964BB()
   v10 = 466;
   sub_77FF5(v0);
   v11 = 211;
-  v2 = *(_WORD *)(v1 + dword_197F9C + 116);
+  v2 = *(_WORD *)(v1 + ships_197F9C + 116);
   sub_120DED(0, 0);
   if ( v2 <= -1 )
   {
-    strcpy(v9, (char *)(dword_197F9C + v1));
+    strcpy(v9, (char *)(ships_197F9C + v1));
   }
   else
   {
-    v3 = dword_1930DC + 59 * v2;
+    v3 = leaders_1930DC + 59 * v2;
     if ( *(char *)(v3 + 55) <= 0 )
     {
-      sprintf(v9, "%s (%s)", (char *)(dword_197F9C + v1), (char *)(dword_1930DC + 59 * v2));
+      sprintf(v9, "%s (%s)", (char *)(ships_197F9C + v1), (char *)(leaders_1930DC + 59 * v2));
     }
     else
     {
       v8 = *(char *)(v3 + 55);
-      v7 = dword_1930DC + 59 * v2;
-      v6 = dword_197F9C + v1;
+      v7 = leaders_1930DC + 59 * v2;
+      v6 = ships_197F9C + v1;
       if ( *(_BYTE *)(v3 + 55) == 1 )
         v4 = 146;
       else
         v4 = 147;
-      v5 = sub_7A990(v4);
+      v5 = GetHString_7A990(v4);
       sprintf(v9, v5, v6, v7, v8);
     }
   }
   sub_8FDA1((int)v9, (int)&unk_182284, 3, 2, 4, 204, 1);
-  sub_1210FD(v10, v11, (int)v9);
+  PrintCentered_1210FD(v10, v11, (int)v9);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 192B24: using guessed type int dword_192B24;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 // 19991C: using guessed type int16_t word_19991C;
 
 
@@ -2336,13 +2336,13 @@ unsigned int sub_965CE(uint16_t *a1, unsigned int *a2, int a3)
   }
   *(_DWORD *)a1 = v4;
   *a2 = v18;
-  result = sub_1247A0(4u);
+  result = Random_1247A0(4u);
   if ( result == 1 )
   {
     v19 = 1;
     for ( j = 0; v19 && j < 100; ++j )
     {
-      v10 = 2 * (sub_1247A0(0xAu) - 1);
+      v10 = 2 * (Random_1247A0(0xAu) - 1);
       v17 = 1 << v10;
       result = 1 << (v10 + 1);
       if ( (*(_DWORD *)a1 & (1 << v10)) != 0 )
@@ -2377,7 +2377,7 @@ unsigned int sub_965CE(uint16_t *a1, unsigned int *a2, int a3)
         v13 = 9;
       else
         v13 = 8;
-      v14 = sub_1247A0(v13);
+      v14 = Random_1247A0(v13);
       v16 = 1 << (2 * (v14 - 1));
       v15 = 1 << (2 * (v14 - 1) + 1);
       result = *a2;
@@ -2448,14 +2448,14 @@ void sub_96737(uint16_t *a1, int *a2, int a3, _WORD *a4, _WORD *a5)
       }
       *(_DWORD *)a1 = v25;
       *a2 = v17;
-      if ( sub_1247A0(4u) == 1 )
+      if ( Random_1247A0(4u) == 1 )
       {
         v20 = 1;
         v23 = 0;
         *a4 = 0;
         while ( v20 && v23 < 100 )
         {
-          v9 = sub_1247A0(0xAu);
+          v9 = Random_1247A0(0xAu);
           v8 = v9 - 1;
           v10 = 2 * (v9 - 1);
           v18 = 1 << v10;
@@ -2489,7 +2489,7 @@ void sub_96737(uint16_t *a1, int *a2, int a3, _WORD *a4, _WORD *a5)
             v12 = 9;
           else
             v12 = 8;
-          v13 = sub_1247A0(v12);
+          v13 = Random_1247A0(v12);
           v8 = v13 - 1;
           v16 = 2 * (v13 - 1);
           v14 = 1 << v16;
@@ -2544,21 +2544,21 @@ void sub_968D1(int a1, int16_t *a2)
   int v23; // [esp+0h] [ebp-8h]
   int16_t v24; // [esp+4h] [ebp-4h]
 
-  sub_12DAA4(100, 100);
-  v2 = 17 * *(int16_t *)(3753 * word_19999C + (uint8_t*)dword_197F98 + 41);
-  LOWORD(v2) = *(uint8_t *)((uint8_t*)dword_1930D4 + v2 + 2);
+  GetPictureBufferSize_12DAA4(100, 100);
+  v2 = 17 * *(int16_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 41);
+  LOWORD(v2) = *(uint8_t *)((uint8_t*)planets_1930D4 + v2 + 2);
   v24 = v2;
-  ServiceAudioTick_FE8BE(v2, (uint8_t*)dword_1930D4, a1, a2);
+  ServiceAudioTick_FE8BE(v2, (uint8_t*)planets_1930D4, a1, a2);
   sub_82348();
   sub_72A65();
-  dword_193118 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 0x14C05 + 3);
-  dword_19C458 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 48);
+  dword_193118 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 0x14C05 + 3);
+  dword_19C458 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 48);
   memset(dword_19C458, 0, 48);
   v3 = 0;
-  dword_19C4C8 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 3953);
+  dword_19C4C8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3953);
   while ( 1 )
   {
-    v4 = dword_1930DC + 59 * (int16_t)v3;
+    v4 = leaders_1930DC + 59 * (int16_t)v3;
     v5 = dword_19C4C8 + 5 * (int16_t)v3;
     *(_BYTE *)v5 = *(_BYTE *)(v4 + 57);
     *(_WORD *)(v5 + 1) = *(_WORD *)(v4 + 53);
@@ -2567,52 +2567,52 @@ void sub_968D1(int a1, int16_t *a2)
       *(_WORD *)(5 * (int16_t)v3 + dword_19C4C8 + 1) = v24;
     if ( (int16_t)++v3 >= 67 )
     {
-      dword_193114 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 268);
-      dword_1930EC = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 268);
+      dword_193114 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 268);
+      dword_1930EC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 268);
       LOWORD(v6) = sub_92E72();
       ServiceAudioTick_FE8BE(0, 268, v3, a2);
-      dword_193168 = (int)sub_126B42((int)off_182278, 0, dword_192ED4);
-      dword_193124 = (int)sub_126B42((int)off_182278, 1, dword_192ED4);
-      dword_193154 = (int)sub_126B42((int)off_182278, 2, dword_192ED4);
-      dword_19316C = (int)sub_126B42((int)off_182278, 3, dword_192ED4);
-      v7 = sub_126B42((int)off_182278, 4, dword_192ED4);
-      v8 = dword_192ED4;
+      dword_193168 = (int)LbxReloadNext_126B42((int)off_182278, 0, mainPool_192ED4);
+      dword_193124 = (int)LbxReloadNext_126B42((int)off_182278, 1, mainPool_192ED4);
+      dword_193154 = (int)LbxReloadNext_126B42((int)off_182278, 2, mainPool_192ED4);
+      dword_19316C = (int)LbxReloadNext_126B42((int)off_182278, 3, mainPool_192ED4);
+      v7 = LbxReloadNext_126B42((int)off_182278, 4, mainPool_192ED4);
+      v8 = mainPool_192ED4;
       dword_193164 = (int)v7;
-      dword_193160 = (int)sub_126B42((int)off_182278, 5, dword_192ED4);
+      dword_193160 = (int)LbxReloadNext_126B42((int)off_182278, 5, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_193160, 5, v8, a2);
-      dword_193120 = (int)sub_126B42((int)off_182278, 6, dword_192ED4);
-      dword_193158 = (int)sub_126B42((int)off_182278, 7, dword_192ED4);
-      dword_193128 = (int)sub_126B42((int)off_182278, 8, dword_192ED4);
-      dword_19312C = (int)sub_126B42((int)off_182278, 9, dword_192ED4);
-      dword_193110 = (int)sub_126B42((int)off_182278, 10, dword_192ED4);
-      dword_1930FC = (int)sub_126B42((int)off_182278, 11, dword_192ED4);
-      dword_1930F8 = (int)sub_126B42((int)off_182278, 12, dword_192ED4);
-      v9 = dword_192ED4;
-      dword_1930E0 = (int)sub_126B42((int)off_182278, 13, dword_192ED4);
+      dword_193120 = (int)LbxReloadNext_126B42((int)off_182278, 6, mainPool_192ED4);
+      dword_193158 = (int)LbxReloadNext_126B42((int)off_182278, 7, mainPool_192ED4);
+      dword_193128 = (int)LbxReloadNext_126B42((int)off_182278, 8, mainPool_192ED4);
+      dword_19312C = (int)LbxReloadNext_126B42((int)off_182278, 9, mainPool_192ED4);
+      dword_193110 = (int)LbxReloadNext_126B42((int)off_182278, 10, mainPool_192ED4);
+      dword_1930FC = (int)LbxReloadNext_126B42((int)off_182278, 11, mainPool_192ED4);
+      dword_1930F8 = (int)LbxReloadNext_126B42((int)off_182278, 12, mainPool_192ED4);
+      v9 = mainPool_192ED4;
+      dword_1930E0 = (int)LbxReloadNext_126B42((int)off_182278, 13, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E0, 14, v9, a2);
-      dword_192B28 = (int)sub_126B42((int)off_182278, 14, dword_192ED4);
-      dword_192B44 = (int)sub_126B42((int)off_182278, 15, dword_192ED4);
-      dword_192B60 = (int)sub_126B42((int)off_182278, 16, dword_192ED4);
-      dword_19310C = (int)sub_126B42((int)off_182278, 17, dword_192ED4);
-      dword_193100 = (int)sub_126B42((int)off_182278, 18, dword_192ED4);
-      dword_193104 = (int)sub_126B42((int)off_182278, 19, dword_192ED4);
-      v10 = dword_192ED4;
-      dword_1930E8 = (int)sub_126B42((int)off_182278, 20, dword_192ED4);
+      dword_192B28 = (int)LbxReloadNext_126B42((int)off_182278, 14, mainPool_192ED4);
+      dword_192B44 = (int)LbxReloadNext_126B42((int)off_182278, 15, mainPool_192ED4);
+      dword_192B60 = (int)LbxReloadNext_126B42((int)off_182278, 16, mainPool_192ED4);
+      dword_19310C = (int)LbxReloadNext_126B42((int)off_182278, 17, mainPool_192ED4);
+      dword_193100 = (int)LbxReloadNext_126B42((int)off_182278, 18, mainPool_192ED4);
+      dword_193104 = (int)LbxReloadNext_126B42((int)off_182278, 19, mainPool_192ED4);
+      v10 = mainPool_192ED4;
+      dword_1930E8 = (int)LbxReloadNext_126B42((int)off_182278, 20, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E8, 141, v10, a2);
-      v11 = sub_126B42((int)off_182278, 141, dword_192ED4);
-      v12 = dword_192ED4;
+      v11 = LbxReloadNext_126B42((int)off_182278, 141, mainPool_192ED4);
+      v12 = mainPool_192ED4;
       dword_19315C = (int)v11;
-      dword_19311C = (int)sub_126B42((int)off_182278, 142, dword_192ED4);
+      dword_19311C = (int)LbxReloadNext_126B42((int)off_182278, 142, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_19311C, 142, v12, a2);
       v13 = 88;
-      dword_193108 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 48);
+      dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 48);
       sub_93DF7();
       sub_942FD();
       v14 = 0;
-      v23 = dword_192ED4;
+      v23 = mainPool_192ED4;
       do
       {
-        v15 = sub_126B42((int)off_182278, v13++, v23);
+        v15 = LbxReloadNext_126B42((int)off_182278, v13++, v23);
         v16 = (int)v15;
         v17 = (int16_t)v14++;
         dword_190358[v17] = v16;
@@ -2623,7 +2623,7 @@ void sub_968D1(int a1, int16_t *a2)
       v19 = 0;
       do
       {
-        v20 = sub_126B42((int)off_182278, v18++, dword_192ED4);
+        v20 = LbxReloadNext_126B42((int)off_182278, v18++, mainPool_192ED4);
         v21 = (int)v20;
         v22 = (int16_t)v19++;
         dword_1932E0[v22] = v21;
@@ -2639,9 +2639,9 @@ void sub_968D1(int a1, int16_t *a2)
 // 192B28: using guessed type int dword_192B28;
 // 192B44: using guessed type int dword_192B44;
 // 192B60: using guessed type int dword_192B60;
-// 192ED4: using guessed type int dword_192ED4;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 1930DC: using guessed type int dword_1930DC;
+// 192ED4: using guessed type int mainPool_192ED4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 1930DC: using guessed type int leaders_1930DC;
 // 1930E0: using guessed type int dword_1930E0;
 // 1930E8: using guessed type int dword_1930E8;
 // 1930EC: using guessed type int dword_1930EC;
@@ -2667,8 +2667,8 @@ void sub_968D1(int a1, int16_t *a2)
 // 193168: using guessed type int dword_193168;
 // 19316C: using guessed type int dword_19316C;
 // 1932E0: using guessed type int dword_1932E0[11];
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C458: using guessed type int dword_19C458;
 // 19C4C8: using guessed type int dword_19C4C8;
 
@@ -2686,7 +2686,7 @@ void sub_96CE5(int a1)
   v3 = 0;
   do
   {
-    v4 = sub_126B42((int)off_182278, v2++, a1);
+    v4 = LbxReloadNext_126B42((int)off_182278, v2++, a1);
     v5 = (int)v4;
     v6 = (int16_t)v3++;
     dword_190358[v6] = v5;
@@ -2711,7 +2711,7 @@ int sub_96D1B()
   v1 = 0;
   do
   {
-    v2 = sub_126B42((int)off_182278, v0++, dword_192ED4);
+    v2 = LbxReloadNext_126B42((int)off_182278, v0++, mainPool_192ED4);
     v3 = (int)v2;
     result = (int16_t)v1++;
     dword_1932E0[result] = v3;
@@ -2720,7 +2720,7 @@ int sub_96D1B()
   return result;
 }
 // 182278: using guessed type char *off_182278;
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 1932E0: using guessed type int dword_1932E0[11];
 
 
@@ -2742,16 +2742,16 @@ void sub_96D52()
 
   v0 = 115;
   v11 = 0;
-  sub_111499(dword_192ED4);
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
   do
   {
     v1 = (int16_t)v11++;
-    v2 = sub_126B42((int)off_182278, (int16_t)v0, dword_192ED4);
-    v3 = dword_192ED4;
+    v2 = LbxReloadNext_126B42((int)off_182278, (int16_t)v0, mainPool_192ED4);
+    v3 = mainPool_192ED4;
     v4 = (int16_t)v0;
     dword_18F928[v1] = (int)v2;
     ++v0;
-    dword_18F948[v1] = (int)sub_126B42((int)off_182278, v4, v3);
+    dword_18F948[v1] = (int)LbxReloadNext_126B42((int)off_182278, v4, v3);
   }
   while ( (int16_t)v11 < 8 );
   for ( i = 0; i < 7; ++i )
@@ -2759,12 +2759,12 @@ void sub_96D52()
     v10 = (int16_t)v0;
     v6 = i;
     v7 = (int16_t)v0++;
-    v8 = sub_126B42((int)off_182278, v7, dword_192ED4);
-    v9 = dword_192ED4;
+    v8 = LbxReloadNext_126B42((int)off_182278, v7, mainPool_192ED4);
+    v9 = mainPool_192ED4;
     dword_192B8C[i] = (int)v8;
-    dword_192B70[v6] = (int)sub_126B42((int)off_182278, v10, v9);
+    dword_192B70[v6] = (int)LbxReloadNext_126B42((int)off_182278, v10, v9);
   }
-  sub_111499(dword_192ED4);
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
 // 182278: using guessed type char *off_182278;
@@ -2772,25 +2772,25 @@ void sub_96D52()
 // 18F948: using guessed type int dword_18F948[8];
 // 192B70: using guessed type int dword_192B70[7];
 // 192B8C: using guessed type int dword_192B8C[15];
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 
 
 //----- (00096E0B) --------------------------------------------------------
 void sub_96E0B()
 {
-  qmemcpy((void *)dword_1930DC, (void *)dword_1930D8, 0xF71u);
+  qmemcpy((void *)leaders_1930DC, (void *)dword_1930D8, 0xF71u);
 }
 // 1930D8: using guessed type int dword_1930D8;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00096E27) --------------------------------------------------------
 void sub_96E27()
 {
-  qmemcpy((void *)dword_1930D8, (void *)dword_1930DC, 0xF71u);   /* wave 184: 96E3B jmp 96E1F */
+  qmemcpy((void *)dword_1930D8, (void *)leaders_1930DC, 0xF71u);   /* wave 184: 96E3B jmp 96E1F */
 }
 // 1930D8: using guessed type int dword_1930D8;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00096E3D) --------------------------------------------------------
@@ -2804,13 +2804,13 @@ int sub_96E3D()
   do
   {
     v1 = (int16_t)result;
-    v2 = *(_WORD *)(59 * (int16_t)result++ + dword_1930DC + 53);
+    v2 = *(_WORD *)(59 * (int16_t)result++ + leaders_1930DC + 53);
     *(_WORD *)(dword_1930EC + 2 * v1) = v2;
   }
   while ( (int16_t)result < 67 );
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 // 1930EC: using guessed type int dword_1930EC;
 
 
@@ -2825,13 +2825,13 @@ int sub_96E69()
   do
   {
     v1 = (int16_t)result;
-    v2 = *(_WORD *)(59 * (int16_t)result++ + dword_1930DC + 53);
+    v2 = *(_WORD *)(59 * (int16_t)result++ + leaders_1930DC + 53);
     *(_WORD *)(dword_193114 + 2 * v1) = v2;
   }
   while ( (int16_t)result < 67 );
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 // 193114: using guessed type int dword_193114;
 
 
@@ -3025,15 +3025,15 @@ int sub_9718F( int a1, int a2, int a3, int a4)
   {
     if ( v6 != a1 )
     {
-      HIWORD(a4) = HIWORD(dword_1930DC);
-      v7 = (_BYTE *)(dword_1930DC + 59 * v6);
+      HIWORD(a4) = HIWORD(leaders_1930DC);
+      v7 = (_BYTE *)(leaders_1930DC + 59 * v6);
       LOWORD(a4) = (char)v7[58];
       if ( (_WORD)a4 == a2 )
       {
         a4 = (char)v7[57];
         if ( a4 != -2 && a4 != -1 )
         {
-          a4 = 59 * a1 + dword_1930DC;
+          a4 = 59 * a1 + leaders_1930DC;
           if ( v7[35] == *(_BYTE *)(a4 + 35) )
           {
             if ( v7[57] == 4 )
@@ -3060,22 +3060,22 @@ int sub_9718F( int a1, int a2, int a3, int a4)
       return result;
     Hook150_1E31F3(v14);   /* 1.50 09721E */
   }
-  v10 = dword_1930DC + 59 * a1;
+  v10 = leaders_1930DC + 59 * a1;
   *(_BYTE *)(v10 + 55) = 0;
   *(_BYTE *)(v10 + 58) = a2;
   if ( a3 )
     v11 = 0;
   else
     v11 = 4;
-  *(_BYTE *)(dword_1930DC + 59 * a1 + 57) = v11;
+  *(_BYTE *)(leaders_1930DC + 59 * a1 + 57) = v11;
   if ( a3 )
     sub_99223(a1, a2);
-  result = dword_1930DC;
-  if ( *(_BYTE *)(59 * a1 + dword_1930DC + 35) == 1 )
+  result = leaders_1930DC;
+  if ( *(_BYTE *)(59 * a1 + leaders_1930DC + 35) == 1 )
     return sub_E2D72(a2, a4);
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00097287) --------------------------------------------------------
@@ -3087,11 +3087,11 @@ bool sub_97287( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 129 * a2;
-  v3 = dword_197F9C + 129 * a1;
-  return *(_WORD *)(v3 + 103) == *(_WORD *)(v2 + dword_197F9C + 103)
-      && *(_WORD *)(v3 + 105) == *(_WORD *)(v2 + dword_197F9C + 105);
+  v3 = ships_197F9C + 129 * a1;
+  return *(_WORD *)(v3 + 103) == *(_WORD *)(v2 + ships_197F9C + 103)
+      && *(_WORD *)(v3 + 105) == *(_WORD *)(v2 + ships_197F9C + 105);
 }
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (000972C4) --------------------------------------------------------
@@ -3134,16 +3134,16 @@ void sub_9733E( int a1, int a2)
   }
   if ( v3 != -1 )
   {
-    sub_1112EC(dword_192ED4, i);
+    MarkBlock_1112EC(mainPool_192ED4, i);
     sub_942FD();
-    v5 = (int16_t)sub_94BB2(word_19999C, a2, v3);
+    v5 = (int16_t)sub_94BB2(currentPlayer_19999C, a2, v3);
     sub_9636D(v3, v5, a2);
-    sub_1113CC(dword_192ED4, v5);
+    ReleaseBlock_1113CC(mainPool_192ED4, v5);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x941B5 je epilog funkce */
 }
-// 192ED4: using guessed type int dword_192ED4;
-// 19999C: using guessed type int16_t word_19999C;
+// 192ED4: using guessed type int mainPool_192ED4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C408: using guessed type int16_t word_19C408[5];
 // 19C412: using guessed type int16_t word_19C412[35];
 
@@ -3185,7 +3185,7 @@ void sub_97400()
     }
     else
     {
-      sub_92A92(94, v0, word_19999C, v2, (int)&word_19C408[10 * v1]);
+      sub_92A92(94, v0, currentPlayer_19999C, v2, (int)&word_19C408[10 * v1]);
     }
     ++v1;
     v0 += 109;
@@ -3194,7 +3194,7 @@ void sub_97400()
   }
 }
 // 193188: using guessed type int dword_193188;
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C408: using guessed type int16_t word_19C408[5];
 // 19C412: using guessed type int16_t word_19C412[35];
 
@@ -3214,12 +3214,12 @@ unsigned int sub_97478( int a1)
 void sub_974A6( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( a1 > -1 && sub_A44FC(a1, word_19999C) )
+  if ( a1 > -1 && sub_A44FC(a1, currentPlayer_19999C) )
     sub_A3FE6(a1);
   sub_A31DA(a1, 0, (int)&unk_179AEA, 306, 17, 0, 0, 3, 3);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (00097529) --------------------------------------------------------
@@ -3227,10 +3227,10 @@ char sub_97529( int a1, int a2, int a3)
 {
   memset(word_19C408, 0, 80);
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  return sub_92A92(a1 + 97, (int16_t)(a2 + 1), word_19999C, a3, (int)word_19C408);
+  return sub_92A92(a1 + 97, (int16_t)(a2 + 1), currentPlayer_19999C, a3, (int)word_19C408);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C408: using guessed type int16_t word_19C408[5];
 
 
@@ -3263,10 +3263,10 @@ int16_t *sub_97588( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v17 = a2;
   v3 = a1;
-  v4 = dword_1930DC + 59 * a1;
+  v4 = leaders_1930DC + 59 * a1;
   if ( *(char *)(v4 + 58) == -1 )
   {
-    v5 = sub_93D4B(*(_WORD *)(v4 + 36), 0);
+    v5 = GetLeaderLevel_93D4B(*(_WORD *)(v4 + 36), 0);
     if ( v5 > 5 )
       v5 = 5;
   }
@@ -3275,7 +3275,7 @@ int16_t *sub_97588( int a1, int a2)
     v5 = sub_94951(v3);
   }
   LOBYTE(word_18FF78) = 0;
-  if ( *(_BYTE *)(59 * a1 + dword_1930DC + 35) )
+  if ( *(_BYTE *)(59 * a1 + leaders_1930DC + 35) )
     v6 = (char *)dword_190448[v5];
   else
     v6 = (char *)dword_190430[v5];
@@ -3294,16 +3294,16 @@ int16_t *sub_97588( int a1, int a2)
   do
     ++v10;
   while ( *v10 );
-  strcpy(v10, (char *)(v8 + dword_1930DC));
-  if ( v17 && *(_BYTE *)(v8 + dword_1930DC + 15) )
+  strcpy(v10, (char *)(v8 + leaders_1930DC));
+  if ( v17 && *(_BYTE *)(v8 + leaders_1930DC + 15) )
   {
-    if ( byte_199CAE == 4 )
+    if ( language_199CAE == 4 )
     {
       sub_9946D(a1, v16);
     }
     else
     {
-      if ( byte_199CAE == 2 && sub_8F8DC(*(_BYTE *)(v8 + dword_1930DC + 15)) )
+      if ( language_199CAE == 2 && sub_8F8DC(*(_BYTE *)(v8 + leaders_1930DC + 15)) )
       {
         v11 = 390;
       }
@@ -3315,7 +3315,7 @@ int16_t *sub_97588( int a1, int a2)
       {
         v11 = 272;
       }
-      sub_8F6DF(v11, v16);
+      CopyHString_8F6DF(v11, v16);
     }
     v13 = (char *)&word_18FF78 - 1;
     do
@@ -3326,15 +3326,15 @@ int16_t *sub_97588( int a1, int a2)
     do
       ++v14;
     while ( *v14 );
-    strcpy(v14, (char *)(dword_1930DC + 59 * a1 + 15));
+    strcpy(v14, (char *)(leaders_1930DC + 59 * a1 + 15));
   }
   return &word_18FF78;
 }
 // 18FF78: using guessed type int16_t word_18FF78;
 // 190430: using guessed type int dword_190430[];
 // 190448: using guessed type int dword_190448[];
-// 1930DC: using guessed type int dword_1930DC;
-// 199CAE: using guessed type char byte_199CAE;
+// 1930DC: using guessed type int leaders_1930DC;
+// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0009773F) --------------------------------------------------------
@@ -3343,10 +3343,10 @@ _BOOL1 sub_9773F( int a1)
   int v1; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = dword_1930DC + 59 * a1;
+  v1 = leaders_1930DC + 59 * a1;
   return *(_BYTE *)(v1 + 57) < 2u || *(_BYTE *)(v1 + 57) == 4 || *(_BYTE *)(v1 + 57) == 3;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0009776C) --------------------------------------------------------
@@ -3361,7 +3361,7 @@ int16_t sub_9776C( int a1)
   v3 = 0;
   while ( 1 )
   {
-    v4 = dword_1930DC + 59 * v3;
+    v4 = leaders_1930DC + 59 * v3;
     /* wave 182: 0x9778A cmp di, cx - 16-bit owner */
     if ( (int16_t)a1 == *(char *)(v4 + 58) && !*(_BYTE *)(v4 + 35) && sub_9773F(v3) )
       ++v2;
@@ -3369,7 +3369,7 @@ int16_t sub_9776C( int a1)
       return (int16_t)v2;   /* wave 182: 0x977A8 mov eax, ebx */
   }
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000977AF) --------------------------------------------------------
@@ -3384,14 +3384,14 @@ int16_t sub_977AF( int a1)
   v3 = 0;
   while ( 1 )
   {
-    v4 = 59 * v3 + dword_1930DC;
+    v4 = 59 * v3 + leaders_1930DC;
     if ( (int16_t)a1 == *(char *)(v4 + 58) && *(_BYTE *)(v4 + 35) == 1 && sub_9773F(v3) )
       ++v2;
     if ( ++v3 >= 67 )
       return (int16_t)v2;   /* wave 182: 0x977F2 mov eax, edx */
   }
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000977F9) --------------------------------------------------------
@@ -3430,22 +3430,22 @@ int sub_9781D( int a1)
   if ( sub_64395() < 5 )
     return 0;   /* 0x97850 */
   {
-    v3 = (uint8_t*)dword_197F98 + 3753 * a1;
+    v3 = (uint8_t*)players_197F98 + 3753 * a1;
     if ( *(_WORD *)(v3 + 3690) )
       v4 = dword_192FD8 - *(_WORD *)(v3 + 3690);
     else
       v4 = sub_64395();
     LOWORD(v5) = v4 + 1;
-    if ( *(_BYTE *)((uint8_t*)dword_197F98 + 3753 * a1 + 2227) )
+    if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2227) )
       LOWORD(v5) = v5 + 5;
-    if ( *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + 2226) )
+    if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 2226) )
       LOWORD(v5) = v5 - 10;
     for ( i = 0; i < 67; ++i )
     {
       v11 = 59 * i;
-      if ( *(char *)(v11 + dword_1930DC + 58) == -1 )
+      if ( *(char *)(v11 + leaders_1930DC + 58) == -1 )
       {
-        v7 = sub_93D4B(*(_WORD *)(v11 + dword_1930DC + 36), 0);
+        v7 = GetLeaderLevel_93D4B(*(_WORD *)(v11 + leaders_1930DC + 36), 0);
         if ( v7 > 5 )
           v7 = 5;
       }
@@ -3454,10 +3454,10 @@ int sub_9781D( int a1)
         v7 = sub_94951(i);
       }
       v8 = v7 + 1;
-      v9 = 59 * i + dword_1930DC;
+      v9 = 59 * i + leaders_1930DC;
       if ( a1 == *(char *)(v9 + 58) && *(_BYTE *)(v9 + 57) <= 1u )
       {
-        v10 = dword_1930DC + 59 * i;
+        v10 = leaders_1930DC + 59 * i;
         if ( (*(_DWORD *)(v10 + 38) & dword_17D2CD) != 0 )
         {
           LOWORD(v5) = v8 + v5;
@@ -3480,8 +3480,8 @@ int sub_9781D( int a1)
 // 17D2CD: using guessed type int dword_17D2CD;
 // 17D2DF: using guessed type int dword_17D2DF;
 // 192FD8: using guessed type int dword_192FD8;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 199CB0: using guessed type char byte_199CB0;
 
 
@@ -3498,23 +3498,23 @@ void sub_979A0( int a1)
   int k;
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = dword_1930DC + 59 * a1;
+  v2 = leaders_1930DC + 59 * a1;
   for ( k = 0; k < 6; ++k )
     tbl[k] = (int16_t)Hook150_CodeWord(0x925A2 + 2 * k, tbl131[k]);
   v3 = 0;
   if ( *(char *)(v2 + 58) != -1 )
-    v3 = *(_BYTE *)((uint8_t*)dword_197F98 + 3753 * *(char *)(v2 + 58) + 2237) != 0;
+    v3 = *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(char *)(v2 + 58) + 2237) != 0;
   v4 = v3;
   v5 = 59 * a1;
   v6 = g_orion150   /* 1.50 0979FD, 097A02: sub_1E32E7 (edx = 0), sub_1E32F2 (the thresholds from the code table 925A4) */
-     ? Hook150_1E32F2(*(int16_t *)(v5 + dword_1930DC + 36), 0)
-     : sub_93D4B(*(_WORD *)(v5 + dword_1930DC + 36), v4);
+     ? Hook150_1E32F2(*(int16_t *)(v5 + leaders_1930DC + 36), 0)
+     : GetLeaderLevel_93D4B(*(_WORD *)(v5 + leaders_1930DC + 36), v4);
   if ( v6 + 1 < 6 )
-    *(_WORD *)(dword_1930DC + v5 + 36) = tbl[v6 + 1];
+    *(_WORD *)(leaders_1930DC + v5 + 36) = tbl[v6 + 1];
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00097A29) --------------------------------------------------------
@@ -3538,18 +3538,18 @@ int sub_97A2D( int a1, int a2)
   /* wave 182: rewritten from the asm (0x97A2D + tail 0x94807..0x94872) */
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v2 = (int16_t)sub_93D4B(*(int16_t *)(dword_1930DC + 59 * a2 + 36), 0);
+  v2 = (int16_t)GetLeaderLevel_93D4B(*(int16_t *)(leaders_1930DC + 59 * a2 + 36), 0);
   if ( v2 > 5 )
     v2 = 5;
-  v3 = (int16_t)(*(int16_t *)(dword_1930DC + 59 * a2 + 50) * (10 * ((uint8_t)v2 + 1)));
+  v3 = (int16_t)(*(int16_t *)(leaders_1930DC + 59 * a2 + 50) * (10 * ((uint8_t)v2 + 1)));
   v4 = sub_9488F(a1);
-  if ( (*(_DWORD *)(dword_1930DC + 59 * a2 + 38) & dword_17D411) != 0 || sub_9467D(a1, a2, 29) )
+  if ( (*(_DWORD *)(leaders_1930DC + 59 * a2 + 38) & dword_17D411) != 0 || sub_9467D(a1, a2, 29) )
     v3 *= 2;
   v5 = v3 - v4;
   return v5 > 0 ? v5 : 0;
 }
 // 17D411: using guessed type int dword_17D411;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00097A66) --------------------------------------------------------
@@ -3572,7 +3572,7 @@ void sub_97A66_131( int a1)
   if ( v6 + v7 < 8 )
   {
     if ( v4 > 0 )
-      v8 = (int16_t)(sub_1247A0(0x64u) - 1) < v4;
+      v8 = (int16_t)(Random_1247A0(0x64u) - 1) < v4;
     if ( v8 )
       sub_97AD4(a1);
   }
@@ -3596,18 +3596,18 @@ int sub_97AD4( int a1)
   v2 = sub_97B2D(a1);   /* wave 182: 0x97AE0 */
   v3 = v2;
   v4 = v2;
-  v5 = (uint8_t*)dword_197F98 + 3753 * v1;
+  v5 = (uint8_t*)players_197F98 + 3753 * v1;
   *(_BYTE *)(v5 + 1441) = v3;
   if ( (char)v3 > -1 )
   {
     *(_WORD *)(v5 + 3690) = dword_192FD8;
-    *(_BYTE *)(59 * v3 + dword_1930DC + 58) = v7;
+    *(_BYTE *)(59 * v3 + leaders_1930DC + 58) = v7;
   }
   return v4;
 }
 // 192FD8: using guessed type int dword_192FD8;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00097B2D) --------------------------------------------------------
@@ -3634,9 +3634,9 @@ int sub_97B2D( int a1)
   v13 = v2;
   v3 = sub_977AF(v1);
   v12 = v3;
-  v4 = word_199998 + sub_64395() / 5 + 10;
+  v4 = numPlayers_199998 + sub_64395() / 5 + 10;
   v5 = 0;
-  v6 = 3753 * v1 + (uint8_t*)dword_197F98;
+  v6 = 3753 * v1 + (uint8_t*)players_197F98;
   v7 = 0;
   if ( *(_BYTE *)(v6 + 2227) )
   {
@@ -3654,9 +3654,9 @@ int sub_97B2D( int a1)
   v14 = -1;   /* 0x97B63 mov ecx, 0FFFFFFFFh */
   while ( 1 )
   {
-    v9 = sub_1247A0(v11) - 1;
+    v9 = Random_1247A0(v11) - 1;
     v10 = 0;
-    if ( !*(_BYTE *)(59 * v9 + dword_1930DC + 35) && v13 < 4 || *(_BYTE *)(59 * v9 + dword_1930DC + 35) == 1 && v12 < 4 )
+    if ( !*(_BYTE *)(59 * v9 + leaders_1930DC + 35) && v13 < 4 || *(_BYTE *)(59 * v9 + leaders_1930DC + 35) == 1 && v12 < 4 )
       v10 = 1;
     if ( v10 && sub_97C2D(v9) )
     {
@@ -3671,9 +3671,9 @@ int sub_97B2D( int a1)
       return v14;
   }
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (00097C2D) --------------------------------------------------------
@@ -3682,10 +3682,10 @@ _BOOL1 sub_97C2D( int a1)
   int v2; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = dword_1930DC + 59 * a1;
+  v2 = leaders_1930DC + 59 * a1;
   return *(char *)(v2 + 58) == -1 && a1 != 65 && a1 != 66 && *(char *)(v2 + 57) == -1;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00097C64) --------------------------------------------------------
@@ -3703,10 +3703,10 @@ int sub_97C64( int a1, int a2, int a3)
   int16_t v13; // [esp+8h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = dword_1930DC + 59 * a2;
+  v4 = leaders_1930DC + 59 * a2;
   if ( *(char *)(v4 + 58) == -1 )
   {
-    LOWORD(v5) = sub_93D4B(*(_WORD *)(v4 + 36), 0);
+    LOWORD(v5) = GetLeaderLevel_93D4B(*(_WORD *)(v4 + 36), 0);
     if ( (int16_t)v5 <= 5 )
       v5 = (int16_t)v5;
     else
@@ -3717,18 +3717,18 @@ int sub_97C64( int a1, int a2, int a3)
     v5 = sub_94951(a2);
   }
   v6 = v5;
-  v7 = 59 * a2 + dword_1930DC;
+  v7 = 59 * a2 + leaders_1930DC;
   *(_WORD *)(v7 + 36) += a3;
   if ( *(int16_t *)(v7 + 36) <= 30000 )
     v8 = *(_WORD *)(v7 + 36);
   else
     v8 = 30000;
   v13 = v8;
-  v9 = 59 * a2 + dword_1930DC;
+  v9 = 59 * a2 + leaders_1930DC;
   *(_WORD *)(v9 + 36) = v13;
   if ( *(char *)(v9 + 58) == -1 )
   {
-    LOWORD(result) = sub_93D4B(*(_WORD *)(v9 + 36), 0);
+    LOWORD(result) = GetLeaderLevel_93D4B(*(_WORD *)(v9 + 36), 0);
     if ( (int16_t)result <= 5 )
       result = (int16_t)result;
     else
@@ -3740,19 +3740,19 @@ int sub_97C64( int a1, int a2, int a3)
   }
   if ( (_WORD)result != (_WORD)v6 )
   {
-    v11 = dword_1930DC + 59 * a2;
+    v11 = leaders_1930DC + 59 * a2;
     if ( *(_BYTE *)(v11 + 35) == 1 )
     {
       v12 = *(int16_t *)(v11 + 53);
       if ( v12 != -1 )
         sub_E2AB1(v12, a1, v6);
     }
-    result = dword_1930DC;
-    *(_BYTE *)(59 * a2 + dword_1930DC + 56) = 1;
+    result = leaders_1930DC;
+    *(_BYTE *)(59 * a2 + leaders_1930DC + 56) = 1;
   }
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00097D59) --------------------------------------------------------
@@ -3791,8 +3791,8 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
 
   v29 = a1;   /* wave 181: v29 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  HIWORD(v4) = HIWORD(dword_1930DC);
-  v5 = dword_1930DC + 59 * a1;
+  HIWORD(v4) = HIWORD(leaders_1930DC);
+  v5 = leaders_1930DC + 59 * a1;
   LOWORD(v4) = *(uint8_t *)(v5 + 35);
   v6 = *(_WORD *)(v5 + 53);
   v32[0] = 0;
@@ -3805,7 +3805,7 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
     else
       v7 = 273;
     v8 = v30;
-    a3 = sub_7A990(v7);
+    a3 = GetHString_7A990(v7);
     do
     {
       v9 = *a3++;
@@ -3825,19 +3825,19 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
       word_19C53E = word_19C540;
       if ( v19 )
       {
-        v28 = dword_19306C + 113 * word_19C540;
-        v24 = sub_7A990(0x116u);
+        v28 = stars_19306C + 113 * word_19C540;
+        v24 = GetHString_7A990(0x116u);
         sprintf(v31, v24, v28);
       }
     }
     else
     {
       v11 = 129 * v6;
-      if ( *(_BYTE *)(v11 + dword_197F9C + 100) == 4 )
+      if ( *(_BYTE *)(v11 + ships_197F9C + 100) == 4 )
       {
-        v6 = sub_78E07(*(int16_t *)(v11 + dword_197F9C + 101));
+        v6 = sub_78E07(*(int16_t *)(v11 + ships_197F9C + 101));
         v12 = v30;
-        a3 = sub_7A990(0x113u);
+        a3 = GetHString_7A990(0x113u);
         do
         {
           v13 = *a3++;
@@ -3845,8 +3845,8 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
         }
         while ( v13 );
         a2 = (int16_t *)v30;
-        v25 = 113 * v6 + dword_19306C;
-        v22 = dword_197F9C + v11;
+        v25 = 113 * v6 + stars_19306C;
+        v22 = ships_197F9C + v11;
         v14 = sub_97588(v29, 0);
         sprintf(v32, v30, v14, v22, v25);
       }
@@ -3857,7 +3857,7 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
         if ( (int16_t)v15 == -1 )
         {
           v16 = v30;
-          a3 = sub_7A990(0x114u);
+          a3 = GetHString_7A990(0x114u);
           do
           {
             v17 = *a3++;
@@ -3877,8 +3877,8 @@ void sub_97D59( int a1, int16_t *a2, char *a3)
           word_19C53C = v6;
           if ( v18 )
           {
-            v27 = dword_197F9C + 129 * v6;
-            v23 = sub_7A990(0x115u);
+            v27 = ships_197F9C + 129 * v6;
+            v23 = GetHString_7A990(0x115u);
             sprintf(v31, v23, v27);
           }
         }
@@ -3906,9 +3906,9 @@ LABEL_30:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x92E6C je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 // 1999D8: using guessed type int16_t word_1999D8;
 // 199CB0: using guessed type char byte_199CB0;
 // 199F09: using guessed type char byte_199F09;
@@ -3938,7 +3938,7 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
   *a1 = -1;
   for ( i = 0; i < 67 && !v5; ++i )
   {
-    v7 = 59 * i + dword_1930DC;
+    v7 = 59 * i + leaders_1930DC;
     if ( *(_BYTE *)(v7 + 57) == 5 )
     {
       LOWORD(a3) = *(_WORD *)(v7 + 53);
@@ -3967,8 +3967,8 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
     v9 = *a1;
     if ( v9 != -1 )
     {
-      v10 = dword_1930DC;
-      *(_BYTE *)(dword_1930DC + 59 * v9 + 58) = a2;
+      v10 = leaders_1930DC;
+      *(_BYTE *)(leaders_1930DC + 59 * v9 + 58) = a2;
       *(_WORD *)(v10 + 59 * *a1 + 53) = -1;
       sub_9718F(*a1, a2, 1, a3);
       sub_944A3(*a1, a3);
@@ -3980,7 +3980,7 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
   }
   return v14;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00098062) --------------------------------------------------------
@@ -3994,13 +3994,13 @@ int16_t sub_98062( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  v2 = sub_97A2D(word_19999C, a1);   /* 9807C */
+  v2 = sub_97A2D(currentPlayer_19999C, a1);   /* 9807C */
   v3 = v2;
-  sub_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)unk_17CF00, 1);
   v4 = 0;
-  if ( *(_BYTE *)(dword_1930DC + 59 * v1 + 57) == 4 )
+  if ( *(_BYTE *)(leaders_1930DC + 59 * v1 + 57) == 4 )
   {
-    if ( v3 <= *(_DWORD *)((uint8_t*)dword_197F98 + 3753 * word_19999C + 50) )
+    if ( v3 <= *(_DWORD *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 50) )
     {
       v5 = sub_92D72(v1);   /* 980C7 mov cl, al */
       return v5;
@@ -4012,13 +4012,13 @@ int16_t sub_98062( int a1)
   }
   else
   {
-    sub_92C25(v1, dword_1930DC, v1);
+    sub_92C25(v1, leaders_1930DC, v1);
   }
   return v4;
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 19999C: using guessed type int16_t word_19999C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (000980DB) --------------------------------------------------------
@@ -4042,34 +4042,34 @@ int sub_980DB_131( int a1, int a2, _WORD *a3)
     v13 = 1;
   if ( v13 )
   {
-    v8 = dword_1930DC;
-    *(_WORD *)(dword_1930DC + 3888) = -1;
+    v8 = leaders_1930DC;
+    *(_WORD *)(leaders_1930DC + 3888) = -1;
     *(_BYTE *)(v8 + 3893) = -1;
     *(_BYTE *)(v8 + 3892) = 6;
-    *(_WORD *)(dword_197F9C + 129 * v6 + 116) = -1;
+    *(_WORD *)(ships_197F9C + 129 * v6 + 116) = -1;
   }
   else if ( v6 != -1 )
   {
-    v9 = dword_1930DC;
-    *(_BYTE *)(dword_1930DC + 3892) = 1;
+    v9 = leaders_1930DC;
+    *(_BYTE *)(leaders_1930DC + 3892) = 1;
     *(_WORD *)(v9 + 3888) = v6;
     *(_BYTE *)(v9 + 3893) = a1;
     sub_99223(65, a1);
   }
   v10 = 3753 * a1;
-  v11 = v10 + (uint8_t*)dword_197F98;
+  v11 = v10 + (uint8_t*)players_197F98;
   *a3 = 0;
   if ( sub_E412B(v11, 0x2Fu) )
   {
-    sub_E4204(v10 + (uint8_t*)dword_197F98, 0x2Fu, v10);
+    GivePlayerTech_E4204(v10 + (uint8_t*)players_197F98, 0x2Fu, v10);
     *(_WORD *)(a2 + 2 * (int16_t)(*a3)++) = 47;
   }
   sub_982B6(a1, 3, a2, a3);
   return Hook150_1E3A6B(a2, (uint16_t *)a3);   /* 1.50 981C7 */
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (000981D1) --------------------------------------------------------
@@ -4085,11 +4085,11 @@ char sub_981D1(char *a1, int a2, int a3)
   char *v11; // edi
   char *v12; // [esp-4h] [ebp-8h]
 
-  if ( *(_BYTE *)(dword_1930DC + 3892) == 6 )
+  if ( *(_BYTE *)(leaders_1930DC + 3892) == 6 )
     v4 = 37;
   else
     v4 = 38;
-  strcpy(a1, sub_7A990(v4));
+  strcpy(a1, GetHString_7A990(v4));
   v6 = a1;
   v7 = 0;
   while ( v7 < a3 )
@@ -4120,7 +4120,7 @@ char sub_981D1(char *a1, int a2, int a3)
   return result;
 }
 // 17E079: using guessed type _UNKNOWN *off_17E079;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00098282) --------------------------------------------------------
@@ -4161,10 +4161,10 @@ void sub_982B6(int a1, int a2, int a3, _WORD *a4)
     v5 = v11;
   while ( v5 )
   {
-    v6 = sub_1247A0((int16_t)v11) - 1;
+    v6 = Random_1247A0((int16_t)v11) - 1;
     v8 = (int16_t)v7[v6];
     v9 = 3753 * (int16_t)a1;
-    sub_E4204(v9 + (uint8_t*)dword_197F98, v8, a1);
+    GivePlayerTech_E4204(v9 + (uint8_t*)players_197F98, v8, a1);
     *(_WORD *)(v10 + 2 * (int16_t)(*a4)++) = v8;
     --v11;
     --v5;
@@ -4173,7 +4173,7 @@ void sub_982B6(int a1, int a2, int a3, _WORD *a4)
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x97152 je epilog funkce */
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00098363) --------------------------------------------------------
@@ -4188,7 +4188,7 @@ char sub_98363( int a1, int a2, int16_t *a3)
     LOWORD(v4) = *(int16_t *)((char *)&word_17E07F + 13 * i);
     if ( (_WORD)v4 == 74 )
     {
-      LOBYTE(v4) = sub_E412B((uint8_t*)dword_197F98 + 3753 * a1, i);
+      LOBYTE(v4) = sub_E412B((uint8_t*)players_197F98 + 3753 * a1, i);
       if ( (_BYTE)v4 )
       {
         v4 = *a3;
@@ -4200,7 +4200,7 @@ char sub_98363( int a1, int a2, int16_t *a3)
   return v4;
 }
 // 17E07F: using guessed type int16_t word_17E07F;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000983B8) --------------------------------------------------------
@@ -4216,13 +4216,13 @@ int sub_983B8( int a1)
   a1 = (int8_t)a1;   /* eax spilled to var_F4 (byte ptr): read as a byte */
   v1 = a1;   /* wave 182: 0x983C1 push eax - var_F4, stored as the owner below */
   v5 = -1;
-  for ( i = 0; (int16_t)i < word_199994 && (int16_t)v5 == -1; ++i )
+  for ( i = 0; (int16_t)i < numShips_199994 && (int16_t)v5 == -1; ++i )
   {
     if ( sub_77FF5(i) == 9 )
       v5 = i;
   }
   v4 = (int16_t)v5;
-  if ( (int16_t)v5 > -1 && (int16_t)v5 < word_199994 )
+  if ( (int16_t)v5 > -1 && (int16_t)v5 < numShips_199994 )
   {
     sub_58487((int)v3);
     memset(v2, 0, 129);
@@ -4230,18 +4230,18 @@ int sub_983B8( int a1)
     *(_WORD *)((char *)&v2[50] + 1) = 0;
     HIBYTE(v2[49]) = v1;
     HIBYTE(v2[46]) = v1;
-    *(_WORD *)((char *)&v2[51] + 1) = *(_WORD *)(dword_19306C + 15);
-    *(_WORD *)((char *)&v2[52] + 1) = *(_WORD *)(dword_19306C + 17);
+    *(_WORD *)((char *)&v2[51] + 1) = *(_WORD *)(stars_19306C + 15);
+    *(_WORD *)((char *)&v2[52] + 1) = *(_WORD *)(stars_19306C + 17);
     v2[58] = 65;
     LOBYTE(v2[50]) = 0;
-    qmemcpy((void *)(129 * v4 + dword_197F9C), v2, 0x81u);
+    qmemcpy((void *)(129 * v4 + ships_197F9C), v2, 0x81u);
   }
   return v5;   /* wave 182: 0x98481 mov eax, [var_4] */
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 19306C: using guessed type int dword_19306C;
-// 197F9C: using guessed type int dword_197F9C;
-// 199994: using guessed type int16_t word_199994;
+// 19306C: using guessed type int stars_19306C;
+// 197F9C: using guessed type int ships_197F9C;
+// 199994: using guessed type int16_t numShips_199994;
 
 
 //----- (00098489) --------------------------------------------------------
@@ -4282,8 +4282,8 @@ void sub_98489()
   while ( (int16_t)v0 < 67 );
   for ( i = 0; i < 10; ++i )
   {
-    v2 = sub_1247A0(0xAu) - 1;
-    v3 = sub_1247A0(0xAu) - 1;
+    v2 = Random_1247A0(0xAu) - 1;
+    v3 = Random_1247A0(0xAu) - 1;
     if ( v2 != v3 )
     {
       v4 = v22[v2];
@@ -4292,16 +4292,16 @@ void sub_98489()
     }
   }
   v5 = 0;
-  for ( j = 0; j < word_199998; ++j )
+  for ( j = 0; j < numPlayers_199998; ++j )
   {
-    if ( *(_BYTE *)(3753 * j + (uint8_t*)dword_197F98 + 2226) )
+    if ( *(_BYTE *)(3753 * j + (uint8_t*)players_197F98 + 2226) )
     {
       v7 = v22[(int16_t)v5];
       v8 = v7;
       ++v5;
       if ( v7 > -1 )
       {
-        v9 = dword_1930DC + 59 * v7;
+        v9 = leaders_1930DC + 59 * v7;
         *(_BYTE *)(v9 + 57) = 4;
         *(_BYTE *)(v9 + 58) = j;
         v23[v8] = 1;
@@ -4317,8 +4317,8 @@ void sub_98489()
   while ( (int16_t)v10 < 67 );
   for ( k = 0; k < 25; ++k )
   {
-    v12 = sub_1247A0(0x19u) - 1;
-    v13 = sub_1247A0(0x19u) - 1;
+    v12 = Random_1247A0(0x19u) - 1;
+    v13 = Random_1247A0(0x19u) - 1;
     if ( v12 != v13 )
     {
       v14 = v22[v12];
@@ -4326,9 +4326,9 @@ void sub_98489()
       v22[v13] = v14;
     }
   }
-  for ( m = 0; m < word_199998; ++m )
+  for ( m = 0; m < numPlayers_199998; ++m )
   {
-    if ( !*(_BYTE *)((uint8_t*)dword_197F98 + 3753 * m + 2226) )
+    if ( !*(_BYTE *)((uint8_t*)players_197F98 + 3753 * m + 2226) )
     {
       v16 = 0;
       do
@@ -4347,8 +4347,8 @@ void sub_98489()
         if ( v19 > -1 )
         {
           v20 = 59 * v19;
-          v21 = dword_1930DC;
-          *(_BYTE *)(v20 + dword_1930DC + 57) = 4;
+          v21 = leaders_1930DC;
+          *(_BYTE *)(v20 + leaders_1930DC + 57) = 4;
           *(_BYTE *)(v20 + v21 + 58) = m;
           v23[v19] = 1;
         }
@@ -4360,9 +4360,9 @@ void sub_98489()
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (00098633) --------------------------------------------------------
@@ -4383,7 +4383,7 @@ void sub_98633(int a1)
     v2 = *(_WORD *)(dword_193188 + 2 * v1);
     if ( v2 > -1 )
     {
-      v3 = 59 * v2 + dword_1930DC;
+      v3 = 59 * v2 + leaders_1930DC;
       v4 = *(char *)(v3 + 58);
       if ( *(_BYTE *)(v3 + 35) )
       {
@@ -4423,7 +4423,7 @@ void sub_98633(int a1)
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
   }
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 // 193188: using guessed type int dword_193188;
 
 
@@ -4451,16 +4451,16 @@ void sub_98771( int a1)
   int16_t v3; // dx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = dword_1930DC + 59 * a1;
+  v2 = leaders_1930DC + 59 * a1;
   v3 = *(_WORD *)(v2 + 53);
   if ( *(_BYTE *)(v2 + 35) )
   {
-    if ( v3 > -1 && v3 < word_19999A )
-      *(_BYTE *)(*(char *)(v2 + 58) + 113 * v3 + dword_19306C + 66) = -1;
+    if ( v3 > -1 && v3 < numStars_19999A )
+      *(_BYTE *)(*(char *)(v2 + 58) + 113 * v3 + stars_19306C + 66) = -1;
   }
-  else if ( v3 > -1 && v3 < word_199994 )
+  else if ( v3 > -1 && v3 < numShips_199994 )
   {
-    *(_WORD *)(129 * v3 + dword_197F9C + 116) = -1;
+    *(_WORD *)(129 * v3 + ships_197F9C + 116) = -1;
   }
   Hook150_1E31F3(a1);   /* 1.50 0987DC */
   sub_92E72();
@@ -4468,11 +4468,11 @@ void sub_98771( int a1)
   sub_9872C();
   byte_19C544 = -1;
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
-// 199994: using guessed type int16_t word_199994;
-// 19999A: using guessed type int16_t word_19999A;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
+// 199994: using guessed type int16_t numShips_199994;
+// 19999A: using guessed type int16_t numStars_19999A;
 // 19C544: using guessed type char byte_19C544;
 
 
@@ -4548,13 +4548,13 @@ void sub_987FB(int a1, int a2, int a3)
   {
     v60 = a2;
     v30 = (int16_t)a2;
-    v28 = sub_98F42(word_19999C, v57, a2);
+    v28 = sub_98F42(currentPlayer_19999C, v57, a2);
     v29 = 113 * (int16_t)a2;
     LOWORD(v30) = v28;
     if ( v28 )
     {
       v31 = v58;
-      v32 = sub_7A990(0x118u);
+      v32 = GetHString_7A990(0x118u);
       do
       {
         v33 = *v32++;
@@ -4562,15 +4562,15 @@ void sub_987FB(int a1, int a2, int a3)
         v31 = (int16_t *)((char *)v31 + 1);
       }
       while ( v33 );
-      if ( byte_199CAE == 4 )
+      if ( language_199CAE == 4 )
       {
-        v53 = v29 + dword_19306C;
+        v53 = v29 + stars_19306C;
         v34 = sub_97588(v57, 0);
         sprintf(v59, (char *)v58, v34, (int16_t)v30, v53);
       }
       else
       {
-        v54 = v29 + dword_19306C;
+        v54 = v29 + stars_19306C;
         v48 = sub_97588(v57, 0);
         sprintf(v59, (char *)v58, (int16_t)v30, v48, v54);
       }
@@ -4578,7 +4578,7 @@ void sub_987FB(int a1, int a2, int a3)
     else
     {
       v35 = v58;
-      v32 = sub_7A990(0x119u);
+      v32 = GetHString_7A990(0x119u);
       do
       {
         v36 = *v32++;
@@ -4586,7 +4586,7 @@ void sub_987FB(int a1, int a2, int a3)
         v35 = (int16_t *)((char *)v35 + 1);
       }
       while ( v36 );
-      v55 = v29 + dword_19306C;
+      v55 = v29 + stars_19306C;
       v37 = sub_97588(v57, 0);
       sprintf(v59, (char *)v58, v37, v55);
     }
@@ -4594,8 +4594,8 @@ void sub_987FB(int a1, int a2, int a3)
     if ( v63 )
     {
       v38 = 113 * (int16_t)v60;
-      v39 = word_19999C;
-      v40 = word_19999C + v38 + dword_19306C;
+      v39 = currentPlayer_19999C;
+      v40 = currentPlayer_19999C + v38 + stars_19306C;
       LOWORD(v39) = *(char *)(v40 + 66);
       v61 = v39;
       if ( (_WORD)v39 != v57 )
@@ -4603,12 +4603,12 @@ void sub_987FB(int a1, int a2, int a3)
         v41 = *(char *)(v40 + 66);
         if ( v41 != -1 )
         {
-          if ( *(char *)(dword_1930DC + 59 * v41 + 55) <= 0 )
+          if ( *(char *)(leaders_1930DC + 59 * v41 + 55) <= 0 )
             v42 = 283;
           else
             v42 = 282;
           v43 = v58;
-          v44 = sub_7A990(v42);
+          v44 = GetHString_7A990(v42);
           do
           {
             v45 = *v44++;
@@ -4616,7 +4616,7 @@ void sub_987FB(int a1, int a2, int a3)
             v43 = (int16_t *)((char *)v43 + 1);
           }
           while ( v45 );
-          v56 = v38 + dword_19306C;
+          v56 = v38 + stars_19306C;
           v46 = sub_97588(v61, 1);
           sprintf(v59, (char *)v58, v46, v56);
           v63 = Hook150_1E3906((int)v59, 1u, v30, v58, (int16_t)v44, v61, (int16_t)v62);   /* 1.50 9893F */
@@ -4624,13 +4624,13 @@ void sub_987FB(int a1, int a2, int a3)
       }
     }
     if ( v63 )
-      sub_98CEB((uint8_t*)dword_197F98 + 3753 * word_19999C, 59 * v57 + dword_1930DC, 113 * (int16_t)v60 + dword_19306C, v30);
+      sub_98CEB((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, 59 * v57 + leaders_1930DC, 113 * (int16_t)v60 + stars_19306C, v30);
   }
   else
   {
     v62 = a2;
     v3 = sub_77FF5(a2);
-    if ( v3 == word_19999C )
+    if ( v3 == currentPlayer_19999C )
     {
       HIWORD(v10) = (int16_t)a2 >> 15;
       v8 = sub_98E4B(v3, v57, a2);
@@ -4639,7 +4639,7 @@ void sub_987FB(int a1, int a2, int a3)
       if ( v8 )
       {
         v11 = v58;
-        v12 = sub_7A990(0x118u);
+        v12 = GetHString_7A990(0x118u);
         do
         {
           v13 = *v12++;
@@ -4647,15 +4647,15 @@ void sub_987FB(int a1, int a2, int a3)
           v11 = (int16_t *)((char *)v11 + 1);
         }
         while ( v13 );
-        if ( byte_199CAE == 4 )
+        if ( language_199CAE == 4 )
         {
-          v49 = v9 + dword_197F9C;
+          v49 = v9 + ships_197F9C;
           v14 = sub_97588(v57, 0);
           sprintf(v59, (char *)v58, v14, (int16_t)v10, v49);
         }
         else
         {
-          v50 = dword_197F9C + v9;
+          v50 = ships_197F9C + v9;
           v47 = sub_97588(v57, 0);
           sprintf(v59, (char *)v58, (int16_t)v10, v47, v50);
         }
@@ -4663,7 +4663,7 @@ void sub_987FB(int a1, int a2, int a3)
       else
       {
         v15 = v58;
-        v12 = sub_7A990(0x119u);
+        v12 = GetHString_7A990(0x119u);
         do
         {
           v16 = *v12++;
@@ -4671,7 +4671,7 @@ void sub_987FB(int a1, int a2, int a3)
           v15 = (int16_t *)((char *)v15 + 1);
         }
         while ( v16 );
-        v51 = v9 + dword_197F9C;
+        v51 = v9 + ships_197F9C;
         v17 = sub_97588(v57, 0);
         sprintf(v59, (char *)v58, v17, v51);
       }
@@ -4679,14 +4679,14 @@ void sub_987FB(int a1, int a2, int a3)
       if ( v18 )
       {
         v19 = 129 * (int16_t)v62;
-        if ( *(int16_t *)(v19 + dword_197F9C + 116) != -1
-          && !(g_orion150 && *(int16_t *)(v19 + dword_197F9C + 116) == v57) )   /* 1.50 098963: sub_1E38F4 */
+        if ( *(int16_t *)(v19 + ships_197F9C + 116) != -1
+          && !(g_orion150 && *(int16_t *)(v19 + ships_197F9C + 116) == v57) )   /* 1.50 098963: sub_1E38F4 */
         {
-          v20 = *(int16_t *)(v19 + dword_197F9C + 116);
-          if ( *(char *)(dword_1930DC + 59 * v20 + 55) <= 0 )
+          v20 = *(int16_t *)(v19 + ships_197F9C + 116);
+          if ( *(char *)(leaders_1930DC + 59 * v20 + 55) <= 0 )
           {
             v25 = v58;
-            v22 = sub_7A990(0x11Bu);
+            v22 = GetHString_7A990(0x11Bu);
             do
             {
               v26 = *v22++;
@@ -4694,13 +4694,13 @@ void sub_987FB(int a1, int a2, int a3)
               v25 = (int16_t *)((char *)v25 + 1);
             }
             while ( v26 );
-            v52 = v19 + dword_197F9C;
+            v52 = v19 + ships_197F9C;
             v24 = v20;
           }
           else
           {
             v21 = v58;
-            v22 = sub_7A990(0x11Au);
+            v22 = GetHString_7A990(0x11Au);
             do
             {
               v23 = *v22++;
@@ -4708,7 +4708,7 @@ void sub_987FB(int a1, int a2, int a3)
               v21 = (int16_t *)((char *)v21 + 1);
             }
             while ( v23 );
-            v52 = dword_197F9C + v19;
+            v52 = ships_197F9C + v19;
             v24 = v20;
           }
           v27 = sub_97588(v24, 1);
@@ -4718,7 +4718,7 @@ void sub_987FB(int a1, int a2, int a3)
       }
       if ( v18 )
       {
-        sub_98DAD((uint8_t*)dword_197F98 + 3753 * word_19999C, dword_1930DC + 59 * v57, 129 * (int16_t)v62 + dword_197F9C, v10);
+        sub_98DAD((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, leaders_1930DC + 59 * v57, 129 * (int16_t)v62 + ships_197F9C, v10);
         if ( g_orion150 )   /* 1.50 098A46: sub_1E393E - pusha / sub_1EA15B(the leader) / popa */
           sub_1EA15B((int16_t)v62);
       }
@@ -4726,7 +4726,7 @@ void sub_987FB(int a1, int a2, int a3)
     else
     {
       v4 = v58;
-      v5 = sub_7A990(0x117u);
+      v5 = GetHString_7A990(0x117u);
       do
       {
         v6 = *v5++;
@@ -4742,12 +4742,12 @@ void sub_987FB(int a1, int a2, int a3)
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x97739 je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
-// 199CAE: using guessed type char byte_199CAE;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
+// 199CAE: using guessed type char language_199CAE;
 // 199F1F: using guessed type char byte_199F1F;
 
 
@@ -4756,12 +4756,12 @@ int sub_98C23(int a1, int a2, uint8_t* a3)
 {
   char v4; // al
 
-  v4 = sub_98E4B(((uint8_t*)a1 - (uint8_t*)dword_197F98) / 3753, (a2 - dword_1930DC) / 59, (a3 - dword_197F9C) / 129);
+  v4 = sub_98E4B(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753, (a2 - leaders_1930DC) / 59, (a3 - ships_197F9C) / 129);
   return sub_98DAD(a1, a2, a3, v4);
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (00098C87) --------------------------------------------------------
@@ -4769,12 +4769,12 @@ char sub_98C87(int a1, int a2, uint8_t* a3)
 {
   char v4; // al
 
-  v4 = sub_98F42(((uint8_t*)a1 - (uint8_t*)dword_197F98) / 3753, (a2 - dword_1930DC) / 59, (a3 - dword_19306C) / 113);
+  v4 = sub_98F42(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753, (a2 - leaders_1930DC) / 59, (a3 - stars_19306C) / 113);
   return sub_98CEB(a1, a2, a3, v4);
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00098CEB) --------------------------------------------------------
@@ -4791,23 +4791,23 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, int a4)
   int v13; // [esp+4h] [ebp-Ch]
   int16_t v15; // [esp+Ch] [ebp-4h]
 
-  v12 = (a2 - dword_1930DC) / 59;
-  v13 = (a3 - dword_19306C) / 113;
-  v5 = ((uint8_t*)a1 - (uint8_t*)dword_197F98) / 3753;
+  v12 = (a2 - leaders_1930DC) / 59;
+  v13 = (a3 - stars_19306C) / 113;
+  v5 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
   v6 = a3 + (int16_t)v5;
   v7 = *(char *)(v6 + 66);
   if ( v7 > -1 && *(char *)(v6 + 66) < 67 )
   {
     v15 = *(char *)(v6 + 66);
     v8 = 59 * v7;
-    v9 = dword_1930DC;
-    *(_BYTE *)(dword_1930DC + v8 + 55) = 0;
+    v9 = leaders_1930DC;
+    *(_BYTE *)(leaders_1930DC + v8 + 55) = 0;
     v10 = 59 * v15;
     *(_BYTE *)(v9 + v10 + 57) = 0;
     *(_WORD *)(v9 + v10 + 53) = -1;
   }
   if ( *(int16_t *)(a2 + 53) > -1 )
-    *(_BYTE *)((int16_t)v5 + 113 * *(int16_t *)(a2 + 53) + dword_19306C + 66) = -1;
+    *(_BYTE *)((int16_t)v5 + 113 * *(int16_t *)(a2 + 53) + stars_19306C + 66) = -1;
   *(_WORD *)(a2 + 53) = v13;
   *(_BYTE *)(a2 + 55) = a4;
   *(_BYTE *)(a2 + 57) = 1;
@@ -4815,9 +4815,9 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, int a4)
   *(_BYTE *)((int16_t)v5 + a3 + 66) = v12;
   return result;
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 19306C: using guessed type int stars_19306C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00098DAD) --------------------------------------------------------
@@ -4830,19 +4830,19 @@ int sub_98DAD(int a1, int a2, uint8_t* a3, int a4)
   int v9; // [esp+0h] [ebp-8h]
   int v10; // [esp+4h] [ebp-4h]
 
-  v9 = (a2 - dword_1930DC) / 59;
-  v10 = (a3 - dword_197F9C) / 129;
+  v9 = (a2 - leaders_1930DC) / 59;
+  v10 = (a3 - ships_197F9C) / 129;
   v5 = *(int16_t *)(a3 + 116);
   if ( v5 > -1 && *(int16_t *)(a3 + 116) < 67 )
   {
     v6 = 59 * v5;
-    v7 = dword_1930DC;
-    *(_BYTE *)(v6 + dword_1930DC + 57) = 0;
+    v7 = leaders_1930DC;
+    *(_BYTE *)(v6 + leaders_1930DC + 57) = 0;
     *(_WORD *)(59 * *(int16_t *)(a3 + 116) + v7 + 53) = -1;
     *(_BYTE *)(59 * *(int16_t *)(a3 + 116) + v7 + 55) = 0;
   }
   if ( *(int16_t *)(a2 + 53) > -1 )
-    *(_WORD *)(129 * *(int16_t *)(a2 + 53) + dword_197F9C + 116) = -1;
+    *(_WORD *)(129 * *(int16_t *)(a2 + 53) + ships_197F9C + 116) = -1;
   *(_BYTE *)(a2 + 57) = 1;
   *(_BYTE *)(a2 + 55) = a4;
   *(_WORD *)(a2 + 53) = v10;
@@ -4850,8 +4850,8 @@ int sub_98DAD(int a1, int a2, uint8_t* a3, int a4)
   *(_WORD *)(a3 + 116) = v9;
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (00098E4B) --------------------------------------------------------
@@ -4872,8 +4872,8 @@ char sub_98E4B( int a1, int a2, int a3)
   if ( dword_19C4C8 )
     v6 = *(_WORD *)(dword_19C4C8 + 5 * a2 + 1);
   else
-    v6 = sub_78E07(*(int16_t *)(59 * a2 + dword_1930DC + 53));
-  v11 = *(uint8_t *)(17 * *(int16_t *)(3753 * a1 + (uint8_t*)dword_197F98 + 41) + (uint8_t*)dword_1930D4 + 2);
+    v6 = sub_78E07(*(int16_t *)(59 * a2 + leaders_1930DC + 53));
+  v11 = *(uint8_t *)(17 * *(int16_t *)(3753 * a1 + (uint8_t*)players_197F98 + 41) + (uint8_t*)planets_1930D4 + 2);
   if ( v6 != -1 )
     v5 = sub_97287(v6, v4);
   if ( dword_19C4C8 )
@@ -4886,8 +4886,8 @@ char sub_98E4B( int a1, int a2, int a3)
     }
     else
     {
-      v8 = dword_197F9C + 129 * v4;
-      if ( *(_WORD *)(v8 + 101) == v11 || (uint16_t)sub_7A3E3(*(_WORD *)(v8 + 103), *(_WORD *)(v8 + 105)) == v11 )
+      v8 = ships_197F9C + 129 * v4;
+      if ( *(_WORD *)(v8 + 101) == v11 || (uint16_t)FindStarAt_7A3E3(*(_WORD *)(v8 + 103), *(_WORD *)(v8 + 105)) == v11 )
         goto LABEL_15;
     }
   }
@@ -4898,10 +4898,10 @@ LABEL_15:
   }
   return a3;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
 // 19C4C8: using guessed type int dword_19C4C8;
 
 
@@ -4917,11 +4917,11 @@ char sub_98F42( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a3;
   LOBYTE(a3) = 5;
-  v4 = *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)((uint8_t*)dword_197F98 + 3753 * a1 + 41) + 2);
+  v4 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)players_197F98 + 3753 * a1 + 41) + 2);
   if ( dword_19C4C8 )
     v5 = *(_WORD *)(dword_19C4C8 + 5 * a2 + 1);
   else
-    v5 = *(_WORD *)(dword_1930DC + 59 * a2 + 53);
+    v5 = *(_WORD *)(leaders_1930DC + 59 * a2 + 53);
   if ( dword_19C4C8 )
   {
     v6 = 5 * a2 + dword_19C4C8;
@@ -4936,15 +4936,15 @@ LABEL_13:
       LOBYTE(a3) = 0;
     }
   }
-  else if ( v3 == v4 && !*(_BYTE *)(dword_1930DC + 59 * a2 + 57) )
+  else if ( v3 == v4 && !*(_BYTE *)(leaders_1930DC + 59 * a2 + 57) )
   {
     goto LABEL_13;
   }
   return a3;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 19C4C8: using guessed type int dword_19C4C8;
 
 
@@ -4974,12 +4974,12 @@ void sub_98FEE(int16_t *a1)
   v19 = 0;
   while ( 1 )
   {
-    sub_124D41();
+    SetPageOff_124D41();
     sub_84E9D();
-    sub_124E36();
+    CopyBackToOff_124E36();
     sub_124C08();
-    v14 = (uint8_t*)dword_197F98 + 3753 * word_19999C + 1;
-    v1 = sub_7A990(0x11Cu);
+    v14 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1;
+    v1 = GetHString_7A990(0x11Cu);
     sprintf(v18, v1, v14);
     v2 = sub_C9EB0(0, 66, (int)v18, 0, a1, 0);
     v3 = v2;
@@ -4990,19 +4990,19 @@ void sub_98FEE(int16_t *a1)
     else
     {
       v4 = v2;
-      v5 = dword_1930DC + 59 * v2;
+      v5 = leaders_1930DC + 59 * v2;
       if ( *(char *)(v5 + 57) != -1 )
       {
         v6 = 279;
 LABEL_5:
-        strcpy(v17, sub_7A990(v6));
+        strcpy(v17, GetHString_7A990(v6));
         v7 = sub_97588(v4, 0);
         sprintf(v18, v17, v7);
         goto LABEL_6;
       }
       if ( *(_BYTE *)(v5 + 35) == 1 )
       {
-        v8 = sub_977AF(word_19999C);   /* wave 182: 0x990D7 */
+        v8 = sub_977AF(currentPlayer_19999C);   /* wave 182: 0x990D7 */
         if ( v8 == 4 )
         {
           v6 = 286;
@@ -5011,20 +5011,20 @@ LABEL_5:
       }
       else
       {
-        v9 = sub_9776C(word_19999C);   /* wave 182: 0x990F0 */
+        v9 = sub_9776C(currentPlayer_19999C);   /* wave 182: 0x990F0 */
         if ( v9 == 4 )
         {
           v6 = 287;
           goto LABEL_5;
         }
       }
-      for ( i = 0; i < word_199998; ++i )
+      for ( i = 0; i < numPlayers_199998; ++i )
       {
         v11 = 3753 * i;
-        if ( *(char *)(v11 + (uint8_t*)dword_197F98 + 1441) == v3 )
+        if ( *(char *)(v11 + (uint8_t*)players_197F98 + 1441) == v3 )
         {
-          strcpy(v17, sub_7A990(0x120u));
-          v15 = v11 + (uint8_t*)dword_197F98 + 1;
+          strcpy(v17, GetHString_7A990(0x120u));
+          v15 = v11 + (uint8_t*)players_197F98 + 1;
           v12 = sub_97588(v3, 0);
           sprintf(v18, v17, v12, v15);
 LABEL_6:
@@ -5033,15 +5033,15 @@ LABEL_22:
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x92E6C je epilog funkce */
         }
       }
-      strcpy(v17, sub_7A990(0x132u));
+      strcpy(v17, GetHString_7A990(0x132u));
       a1 = (int16_t *)v17;
-      v16 = (uint8_t*)dword_197F98 + 3753 * word_19999C + 1;
+      v16 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1;
       v13 = sub_97588(v3, 1);
       sprintf(v18, v17, v13, v16);
       if ( (uint16_t)sub_7A25F(&byte_199F28, (int)v18, 1) )
       {
         v19 = 1;
-        *(_BYTE *)(3753 * word_19999C + (uint8_t*)dword_197F98 + 1441) = v3;
+        *(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 1441) = v3;
       }
     }
     if ( v19 )
@@ -5052,11 +5052,11 @@ LABEL_22:
   }
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 19994C: using guessed type int16_t word_19994C;
-// 199998: using guessed type int16_t word_199998;
-// 19999C: using guessed type int16_t word_19999C;
+// 199998: using guessed type int16_t numPlayers_199998;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199F28: using guessed type char byte_199F28;
 
 
@@ -5099,38 +5099,38 @@ void sub_99223( int a1, int a2)
       }
     }
     v5 = 3753 * a2;
-    if ( sub_E412B(v5 + (uint8_t*)dword_197F98, v4) )
-      sub_E4204(v5 + (uint8_t*)dword_197F98, v4, v5);
+    if ( sub_E412B(v5 + (uint8_t*)players_197F98, v4) )
+      GivePlayerTech_E4204(v5 + (uint8_t*)players_197F98, v4, v5);
   }
   else
   {
     for ( i = 0; i < 3; ++i )
     {
-      if ( *(_BYTE *)(i + 59 * a1 + dword_1930DC + 46) )
+      if ( *(_BYTE *)(i + 59 * a1 + leaders_1930DC + 46) )
       {
-        v7 = *(uint8_t *)(i + 59 * a1 + dword_1930DC + 46);
+        v7 = *(uint8_t *)(i + 59 * a1 + leaders_1930DC + 46);
         v10 = 3753 * a2;
-        if ( sub_E412B(v10 + (uint8_t*)dword_197F98, v7) )
+        if ( sub_E412B(v10 + (uint8_t*)players_197F98, v7) )
         {
           if ( g_orion150 && (int16_t)a1 == 65 )   /* 1.50 0992E8: sub_1E3A57 - word 1E39F8[i] */
             *(uint16_t *)Hook150_Ecode(0x1E39F8 + 2 * i) = (uint16_t)v7;
-          sub_E4204(v10 + (uint8_t*)dword_197F98, v7, v7);
+          GivePlayerTech_E4204(v10 + (uint8_t*)players_197F98, v7, v7);
         }
       }
     }
   }
-  if ( !*(_BYTE *)(59 * a1 + dword_1930DC + 35) )
+  if ( !*(_BYTE *)(59 * a1 + leaders_1930DC + 35) )
   {
     /* wave 182: 0x99320 / 0x99332 (eax = player, edx = leader) */
     v8 = sub_9469E((int16_t)a2, (int16_t)a1, 18);
     v9 = v8 ? 0 : sub_9469E((int16_t)a2, (int16_t)a1, 19);
     if ( v8 || v9 )
-      *(_BYTE *)((uint8_t*)dword_197F98 + 3753 * a2 + 3701) = 1;
+      *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a2 + 3701) = 1;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x941B5 je epilog funkce */
 }
-// 1930DC: using guessed type int dword_1930DC;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 1930DC: using guessed type int leaders_1930DC;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009935B) --------------------------------------------------------
@@ -5148,16 +5148,16 @@ int sub_9935B( int a1)
   while ( 1 )
   {
     v5 = 59 * v3;
-    if ( *(char *)(v5 + dword_1930DC + 58) != a1 || !sub_9773F(v3) )
+    if ( *(char *)(v5 + leaders_1930DC + 58) != a1 || !sub_9773F(v3) )
       goto LABEL_11;
     v6 = 0;
-    if ( (*(_DWORD *)(v5 + dword_1930DC + 38) & dword_17D261) != 0 )
+    if ( (*(_DWORD *)(v5 + leaders_1930DC + 38) & dword_17D261) != 0 )
     {
       v4 = 4;
     }
     else
     {
-      if ( (*(_DWORD *)(v5 + dword_1930DC + 38) & dword_17D273) == 0 )
+      if ( (*(_DWORD *)(v5 + leaders_1930DC + 38) & dword_17D273) == 0 )
         goto LABEL_9;
       v4 = 5;
     }
@@ -5172,11 +5172,11 @@ LABEL_11:
 }
 // 17D261: using guessed type int dword_17D261;
 // 17D273: using guessed type int dword_17D273;
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00099403) --------------------------------------------------------
-int sub_99403(_DWORD *a1)
+int GetSkillDescLbxName_99403(_DWORD *a1)
 {
   _DWORD *v1; // edi
   int result; // eax
@@ -5186,10 +5186,10 @@ int sub_99403(_DWORD *a1)
   char *v6; // esi
 
   v1 = a1;
-  LOBYTE(a1) = byte_199CAE;
+  LOBYTE(a1) = language_199CAE;
   v3 = a1;
-  result = (uint8_t)byte_199CAE;
-  switch ( byte_199CAE )
+  result = (uint8_t)language_199CAE;
+  switch ( language_199CAE )
   {
     case 1:
       v4 = aGerskllsLbx;
@@ -5217,7 +5217,7 @@ int sub_99403(_DWORD *a1)
   *((_BYTE *)v5 + 4) = v6[4];
   return result;
 }
-// 199CAE: using guessed type char byte_199CAE;
+// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0009946D) --------------------------------------------------------
@@ -5228,7 +5228,7 @@ char sub_9946D( int a1, char *a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   *a2 = 0;
-  result = sub_8F8DC(*(_BYTE *)(59 * a1 + dword_1930DC + 15));
+  result = sub_8F8DC(*(_BYTE *)(59 * a1 + leaders_1930DC + 15));
   if ( result )
   {
     v4 = 390;
@@ -5247,10 +5247,10 @@ char sub_9946D( int a1, char *a2)
     else
       v4 = 272;
   }
-  strcpy(a2, sub_7A990(v4));
+  strcpy(a2, GetHString_7A990(v4));
   return result;
 }
-// 1930DC: using guessed type int dword_1930DC;
+// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00099522) --------------------------------------------------------
@@ -5277,7 +5277,7 @@ unsigned int sub_9953F(_WORD *a1, int a2)
 {
   unsigned int result; // eax
 
-  result = sub_11438B(
+  result = AddHiddenField_11438B(
              102 - *(_WORD *)(intptr_t)*(uint32_t *)(dword_19C598 + 52) - 2,
              55 * a2 + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2) - 2,
              100,
@@ -5295,7 +5295,7 @@ unsigned int sub_9958B(_WORD *a1, int a2)
 {
   unsigned int result; // eax
 
-  result = sub_11438B(
+  result = AddHiddenField_11438B(
              102,
              55 * a2 + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2),
              *(_WORD *)(intptr_t)*(uint32_t *)(dword_19C598 + 52) + 102,
@@ -5376,11 +5376,11 @@ void sub_995D1()
   v15 = dword_19C598;
   *(_WORD *)(dword_19C598 + 70) = v14;
   if ( byte_19C5EA )
-    *(_WORD *)(dword_19C598 + 72) = sub_11438B(454, 386, 609, 408, aC_4, 41);
+    *(_WORD *)(dword_19C598 + 72) = AddHiddenField_11438B(454, 386, 609, 408, aC_4, 41);
   else
     *(_WORD *)(v15 + 72) = -1000;
   if ( byte_19C5E9 )
-    *(_WORD *)(dword_19C598 + 74) = sub_11438B(454, 413, 610, 437, aO_0, 41);
+    *(_WORD *)(dword_19C598 + 74) = AddHiddenField_11438B(454, 413, 610, 437, aO_0, 41);
   else
     *(_WORD *)(dword_19C598 + 74) = -1000;
   v16 = 0;
@@ -5410,7 +5410,7 @@ void sub_995D1()
       for ( i = 0; i < 8; ++i )
       {
         v23 = i;
-        v24 = sub_11438B(18, word_1822B8[i] + 36, 414, word_1822B8[i] + 86, &unk_179B78, 41);
+        v24 = AddHiddenField_11438B(18, word_1822B8[i] + 36, 414, word_1822B8[i] + 86, &unk_179B78, 41);
         v25 = dword_19C598;
         *(_WORD *)(dword_19C598 + 2 * v23 + 76) = v24;
       }
@@ -5491,32 +5491,32 @@ int sub_999BF(int a1)
     *(_WORD *)(a1 + 2 * result) = -1000;
   }
   while ( (int16_t)v2 < 72 );
-  for ( i = 0; i < word_19999A; ++i )
+  for ( i = 0; i < numStars_19999A; ++i )
   {
     sub_911D5(i, 443, 17, 180, 116, v9, v10, v8, &v6, &v7);
-    v5 = sub_11438B(v6, v7, v11 + v6, v11 + v7, &unk_179B78, 41);
+    v5 = AddHiddenField_11438B(v6, v7, v11 + v6, v11 + v7, &unk_179B78, 41);
     result = i;
     *(_WORD *)(a1 + 2 * result) = v5;
   }
   return result;
 }
-// 19999A: using guessed type int16_t word_19999A;
+// 19999A: using guessed type int16_t numStars_19999A;
 
 
 //----- (00099A6F) --------------------------------------------------------
 int sub_99A6F()
 {
-  dword_19C5A0 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 10080);
+  dword_19C5A0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10080);
   memset(dword_19C5A0, -1, 10080);
-  dword_19C598 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 277);
+  dword_19C598 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 277);
   memset(dword_19C598, 0, 277);
-  dword_19C5A4 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 4000);
+  dword_19C5A4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 4000);
   memset(dword_19C5A4, -1, 4000);
-  dword_1975C4 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 29);
+  dword_1975C4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 29);
   return memset(dword_1975C4, 0, 29);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 1975C4: using guessed type int dword_1975C4;
 // 19C598: using guessed type int dword_19C598;
 // 19C5A0: using guessed type int dword_19C5A0;
@@ -5555,7 +5555,7 @@ void sub_99AFA()
   while ( v0 < word_199A02 )
   {
     v1 = word_192248[v0];
-    if ( sub_7843D(word_19999C, dword_197F9C + 129 * *(int16_t *)((char *)&word_1975D4 + 5 * v1)) && v1 != -1 )
+    if ( sub_7843D(currentPlayer_19999C, ships_197F9C + 129 * *(int16_t *)((char *)&word_1975D4 + 5 * v1)) && v1 != -1 )
     {
       v20 = 0;
       while ( !v20 )
@@ -5564,9 +5564,9 @@ void sub_99AFA()
         *(_WORD *)(dword_19C5A4 + 8 * word_19C5B0 + 4) = v2;
         v3 = *(int16_t *)((char *)&word_1975D4 + 5 * v1);
         v4 = sub_77FF5(v3);
-        v5 = 129 * v3 + dword_197F9C;
+        v5 = 129 * v3 + ships_197F9C;
         v15 = *(char *)(v5 + 100);
-        if ( *(_BYTE *)(v5 + 17) == 1 && v4 == word_19999C && *(char *)(v5 + 100) < 3 )
+        if ( *(_BYTE *)(v5 + 17) == 1 && v4 == currentPlayer_19999C && *(char *)(v5 + 100) < 3 )
         {
           *(_WORD *)(dword_19C5A4 + 8 * word_19C5B0) = v3;
           v6 = v5;
@@ -5587,8 +5587,8 @@ void sub_99AFA()
         }
         else
         {
-          v10 = 129 * v3 + dword_197F9C;
-          if ( *(_BYTE *)(v10 + 17) == 4 && v4 == word_19999C && v15 < 3 )
+          v10 = 129 * v3 + ships_197F9C;
+          if ( *(_BYTE *)(v10 + 17) == 4 && v4 == currentPlayer_19999C && v15 < 3 )
           {
             *(_WORD *)(dword_19C5A4 + 8 * word_19C5B0 + 2) = v3;
             v11 = v10;
@@ -5627,8 +5627,8 @@ void sub_99AFA()
 // 192248: using guessed type int16_t word_192248[500];
 // 1975D4: using guessed type int16_t word_1975D4;
 // 1975D6: using guessed type int16_t word_1975D6;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199A02: using guessed type int16_t word_199A02;
 // 19C5A4: using guessed type int dword_19C5A4;
 // 19C5B0: using guessed type int16_t word_19C5B0;
@@ -5658,14 +5658,14 @@ void sub_99E07()
     {
       v4 = 129 * *(int16_t *)((char *)&word_1975D4 + 5 * v3);
       v8 = *(int16_t *)((char *)&word_1975D4 + 5 * v3);
-      v5 = sub_7843D(word_19999C, v4 + dword_197F9C);
-      v6 = v4 + dword_197F9C;
-      if ( *(_BYTE *)(v4 + dword_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
+      v5 = sub_7843D(currentPlayer_19999C, v4 + ships_197F9C);
+      v6 = v4 + ships_197F9C;
+      if ( *(_BYTE *)(v4 + ships_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
       {
         byte_19C5E0 = 1;
         byte_19C5EA = 1;
       }
-      v7 = dword_197F9C + 129 * v8;
+      v7 = ships_197F9C + 129 * v8;
       if ( *(_BYTE *)(v7 + 17) == 4 && v5 && *(_BYTE *)(v7 + 100) != 1 && sub_9BB95((_WORD *)v7) )
       {
         byte_19C5E2 = 1;
@@ -5688,8 +5688,8 @@ void sub_99E07()
 // 192248: using guessed type int16_t word_192248[500];
 // 1975D4: using guessed type int16_t word_1975D4;
 // 1975D6: using guessed type int16_t word_1975D6;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199A02: using guessed type int16_t word_199A02;
 // 19C5E0: using guessed type char byte_19C5E0;
 // 19C5E2: using guessed type char byte_19C5E2;
@@ -5730,12 +5730,12 @@ char sub_99F38(char *a1, _BYTE *a2, unsigned int a3, _BYTE *a4)
 LABEL_15:
     v9 = 64;
 LABEL_18:
-    qmemcpy(a2, sub_8E5C5(4u, v9, v8), 8u);
+    qmemcpy(a2, BuildColorRamp_8E5C5(4u, v9, v8), 8u);
     LOBYTE(a1) = a2[1];
     *a4 = (_BYTE)a1;
     return (char)a1;
   }
-  LOBYTE(a1) = 6 * *(_BYTE *)((uint8_t*)dword_197F98 + 3753 * (int16_t)a1 + 38) - 49;
+  LOBYTE(a1) = 6 * *(_BYTE *)((uint8_t*)players_197F98 + 3753 * (int16_t)a1 + 38) - 49;
   *a4 = (_BYTE)a1;
   if ( a3 )
   {
@@ -5763,11 +5763,11 @@ LABEL_18:
     v7 = (uint8_t)a1 + 4;
     byte_199F34 = v6;
   }
-  a1 = sub_8E5C5(4u, v5, v7);
+  a1 = BuildColorRamp_8E5C5(4u, v5, v7);
   qmemcpy(v4, a1, 8u);
   return (char)a1;
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 199F34: using guessed type char byte_199F34;
 
 
@@ -5778,10 +5778,10 @@ char sub_9A04B(char *a1, _BYTE *a2, unsigned int a3)
 
   a1 = (char *)(int16_t)a1;
   if ( (int16_t)a1 != -1 )
-    a1 = (char *)*(char *)(361 * (int16_t)a1 + (uint8_t*)dword_192B18);
+    a1 = (char *)*(char *)(361 * (int16_t)a1 + (uint8_t*)colonies_192B18);
   return sub_99F38(a1, a2, a3, v4);
 }
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
 
 
 //----- (0009A07B) --------------------------------------------------------
@@ -5864,15 +5864,15 @@ void sub_9A125()
          (nasobi se 4), cteni pres `**` by vzalo osm bajtu - viz vlna 97. */
       v4 = (int16_t *)(intptr_t)*(uint32_t *)(dword_19C594
                        + 4
-                       * (int16_t)(*(uint8_t *)(17 * v3 + (uint8_t*)dword_1930D4 + 5)
-                                 + 5 * *(uint8_t *)(17 * v3 + (uint8_t*)dword_1930D4 + 8)));
-      sub_12A478((86 - *v4) / 2 + 18, word_1822B8[i] + 45 + (25 - v4[1]) / 2, (int)v4);
+                       * (int16_t)(*(uint8_t *)(17 * v3 + (uint8_t*)planets_1930D4 + 5)
+                                 + 5 * *(uint8_t *)(17 * v3 + (uint8_t*)planets_1930D4 + 8)));
+      FlicDraw_12A478((86 - *v4) / 2 + 18, word_1822B8[i] + 45 + (25 - v4[1]) / 2, (int)v4);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
 // 1822B8: using guessed type int16_t word_1822B8[];
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
 // 19C594: using guessed type int dword_19C594;
 // 19C5A0: using guessed type int dword_19C5A0;
@@ -5886,24 +5886,24 @@ void sub_9A1F0()
   int v2; // [esp+4h] [ebp-8h]
   int16_t v3; // [esp+8h] [ebp-4h]
 
-  sub_128AB6(421, 37, 431, 444);
-  sub_12B634();
+  SetWindow_128AB6(421, 37, 431, 444);
+  EnableClipping_12B634();
   v0 = 150;
   v3 = 423;
   v2 = *(int16_t *)(dword_1975C4 + 14) - (*(int16_t *)(dword_1975C4 + 6) / 2 + *(int16_t *)dword_1975C4);
   v1 = 0;
   while ( 1 )
   {
-    sub_134D2D(v3, (int16_t)(v2 + 38), v3, (int16_t)(*(_WORD *)(dword_1975C4 + 6) + 37 + v2), v0);
+    DrawLine_134D2D(v3, (int16_t)(v2 + 38), v3, (int16_t)(*(_WORD *)(dword_1975C4 + 6) + 37 + v2), v0);
     if ( !(v1 % 2) )
       --v0;
     ++v1;
     ++v3;
     if ( v1 >= 10 )
     {
-      sub_12B65C();
-      sub_128BE7();
-      sub_12A478(421, 37, *(_DWORD *)(dword_19C598 + 48));
+      DisableClipping_12B65C();
+      ResetWindow_128BE7();
+      FlicDraw_12A478(421, 37, *(_DWORD *)(dword_19C598 + 48));
       byte_19C5E7 = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
     }
@@ -5931,17 +5931,17 @@ void sub_9A2BA(int16_t *a1)
 
   v12 = *a1;
   v2 = 10080;
-  sub_1112EC(dword_192ED4, 10080);
+  MarkBlock_1112EC(mainPool_192ED4, 10080);
   v3 = 0;
   v4 = -1;
-  v5 = (int16_t *)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 10080);
+  v5 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10080);
   v6 = memset(v5, -1, 10080);
   *a1 = 0;
-  while ( v3 < word_1999A2 )
+  while ( v3 < numPlanets_1999A2 )
   {
     ServiceAudioTick_FE8BE(v6, v4, v2, v5);
-    v4 = (uint8_t*)dword_1930D4;
-    v6 = (uint8_t*)dword_1930D4 + 17 * v3;
+    v4 = (uint8_t*)planets_1930D4;
+    v6 = (uint8_t*)planets_1930D4 + 17 * v3;
     LOBYTE(v2) = *(_BYTE *)(v6 + 4) == 3;
     if ( *(_BYTE *)(v6 + 4) == 3 )
     {
@@ -5966,7 +5966,7 @@ void sub_9A2BA(int16_t *a1)
     v4 = v3;
     if ( !g_orion150 || word_18230E )   /* 1.50 09A35F: sub_1E421B - no test without word_18230E */
     {
-      v6 = sub_1276F0((int)&byte_19C5B2, v3);
+      v6 = GetBit_1276F0((int)&byte_19C5B2, v3);
       if ( !(_WORD)v6 )
         goto LABEL_31;
     }
@@ -5980,8 +5980,8 @@ void sub_9A2BA(int16_t *a1)
     {
       if ( word_182308 )
       {
-        v4 = word_19999C;
-        LOBYTE(v6) = sub_9A98A(v3, word_19999C);
+        v4 = currentPlayer_19999C;
+        LOBYTE(v6) = sub_9A98A(v3, currentPlayer_19999C);
         if ( (_BYTE)v6 )
           LOBYTE(v2) = 0;
       }
@@ -5990,7 +5990,7 @@ void sub_9A2BA(int16_t *a1)
     {
       if ( word_18230E )   /* vlna 127 */
       {
-        v4 = word_19999C;
+        v4 = currentPlayer_19999C;
         LOBYTE(v6) = sub_9AAED(v3);
         if ( (_BYTE)v6 )
           LOBYTE(v2) = 0;
@@ -6023,10 +6023,10 @@ LABEL_31:
          se zahazovala a do zaznamu se ukladala neinicializovana `v8` -
          na PLANETS z toho bylo "45 max pop" u obou radku. Stejny vzorec
          uz byl opraven ve `sub_C3B3C` (vlna 91). */
-      v8 = (int16_t)sub_E0B4F((int16_t *)(v7 + (uint8_t*)dword_1930D4), word_19999C);
+      v8 = (int16_t)sub_E0B4F((int16_t *)(v7 + (uint8_t*)planets_1930D4), currentPlayer_19999C);
       v5[14 * *a1] = v8;
-      v9 = v7 + (uint8_t*)dword_1930D4;
-      v5[14 * *a1 + 1] = *(uint8_t *)(v7 + (uint8_t*)dword_1930D4 + 11);
+      v9 = v7 + (uint8_t*)planets_1930D4;
+      v5[14 * *a1 + 1] = *(uint8_t *)(v7 + (uint8_t*)planets_1930D4 + 11);
       v10 = 28 * *a1;
       *(int16_t *)((char *)v5 + v10 + 4) = (uint8_t)byte_DD4B5[*(uint8_t *)(v9 + 10)];
       LOWORD(v10) = *(uint8_t *)(v9 + 8);
@@ -6048,7 +6048,7 @@ LABEL_31:
     sub_9BBED();
     word_1999BC = -1;
   }
-  sub_1113CC(dword_192ED4, v4);
+  ReleaseBlock_1113CC(mainPool_192ED4, v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
 // 9A379: conditional instruction was optimized away because bl.1==1
@@ -6057,10 +6057,10 @@ LABEL_31:
 // 18230A: using guessed type int16_t word_18230A;
 // 18230C: using guessed type int16_t word_18230C;
 // 18230E: using guessed type void (*off_18230E)();
-// 192ED4: using guessed type int dword_192ED4;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 19999C: using guessed type int16_t word_19999C;
-// 1999A2: using guessed type int16_t word_1999A2;
+// 192ED4: using guessed type int mainPool_192ED4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
+// 1999A2: using guessed type int16_t numPlanets_1999A2;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5B2: using guessed type char byte_19C5B2;
@@ -6084,7 +6084,7 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   else
     v6 = v5[1];
   v12 = v6;
-  v7 = *(_WORD *)(129 * v6 + dword_197F9C + 101);
+  v7 = *(_WORD *)(129 * v6 + ships_197F9C + 101);
   v8 = v7 >= 1000 && v7 < 1500;
   v9 = v8;
   if ( v7 >= 500 && v7 < 1000 )
@@ -6094,13 +6094,13 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   else
   {
     if ( v9 )
-      v7 = sub_7A3E3(*(_WORD *)(dword_197F9C + 129 * v12 + 103), *(_WORD *)(dword_197F9C + 129 * v12 + 105));
+      v7 = FindStarAt_7A3E3(*(_WORD *)(ships_197F9C + 129 * v12 + 103), *(_WORD *)(ships_197F9C + 129 * v12 + 105));
     result = (_WORD *)sub_911D5(v7, 443, 17, 180, 116, 0, 0, 2, a2, a3);
   }
   *a2 += 2;
   return result;
 }
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 // 19C5A4: using guessed type int dword_19C5A4;
 
 
@@ -6118,7 +6118,7 @@ int sub_9A5E8( int a1)
   for ( i = 0; i < *(int16_t *)(dword_1975C4 + 8) && v1 == -1; ++i )
   {
     v4 = (int16_t *)(28 * i + dword_19C5A0);
-    if ( *(uint8_t *)(17 * v4[5] + (uint8_t*)dword_1930D4 + 2) == a1 )
+    if ( *(uint8_t *)(17 * v4[5] + (uint8_t*)planets_1930D4 + 2) == a1 )
     {
       if ( v4[8] >= v4[9] )
         v1 = v4[8];
@@ -6130,7 +6130,7 @@ int sub_9A5E8( int a1)
     return sub_79BEB(v1, a1);
   return v2;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
 // 19C5A0: using guessed type int dword_19C5A0;
 
@@ -6142,13 +6142,13 @@ _DWORD *sub_9A66B( int a1)
   _DWORD *v2; // edx
 
   v1 = a1 + 26;
-  sub_111499(dword_192ED4);
-  v2 = sub_126B42((int)off_1822FA, v1, dword_192ED4);
-  sub_111499(dword_192ED4);
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
+  v2 = LbxReloadNext_126B42((int)off_1822FA, v1, mainPool_192ED4);
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
   return v2;
 }
 // 1822FA: using guessed type char *off_1822FA;
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 
 
 //----- (0009A6A0) --------------------------------------------------------
@@ -6180,18 +6180,18 @@ int sub_9A6C9()
   _DWORD *v0; // edx
   int result; // eax
 
-  v0 = sub_126B42(
+  v0 = LbxReloadNext_126B42(
          (int)off_1822FA,
-         (int16_t)(*(uint8_t *)((uint8_t*)dword_197F98 + 3753 * word_19999C + 38) + 76),
-         dword_192ED4);
+         (int16_t)(*(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 38) + 76),
+         mainPool_192ED4);
   result = dword_19C598;
   *(_DWORD *)(dword_19C598 + 52) = v0;
   return result;
 }
 // 1822FA: using guessed type char *off_1822FA;
-// 192ED4: using guessed type int dword_192ED4;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 19999C: using guessed type int16_t word_19999C;
+// 192ED4: using guessed type int mainPool_192ED4;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C598: using guessed type int dword_19C598;
 
 
@@ -6226,75 +6226,75 @@ int sub_9A709(int16_t *a1)
   int v26; // ebx
   int v27; // eax
 
-  sub_111499(dword_192ED4);
-  v1 = sub_126B42((int)off_1822FA, 0, dword_192ED4);
-  v2 = dword_192ED4;
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
+  v1 = LbxReloadNext_126B42((int)off_1822FA, 0, mainPool_192ED4);
+  v2 = mainPool_192ED4;
   *(_DWORD *)dword_19C598 = v1;
-  v3 = sub_126B42((int)off_1822FA, 1, v2);
-  v4 = dword_192ED4;
+  v3 = LbxReloadNext_126B42((int)off_1822FA, 1, v2);
+  v4 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 4) = v3;
-  v5 = sub_126B42((int)off_1822FA, 2, v4);
-  v6 = dword_192ED4;
+  v5 = LbxReloadNext_126B42((int)off_1822FA, 2, v4);
+  v6 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 8) = v5;
-  v7 = sub_126B42((int)off_1822FA, 3, v6);
+  v7 = LbxReloadNext_126B42((int)off_1822FA, 3, v6);
   v8 = dword_19C598;
   *(_DWORD *)(dword_19C598 + 12) = v7;
   ServiceAudioTick_FE8BE(v8, (int)v7, v6, a1);
-  v9 = sub_126B42((int)off_1822FA, 4, dword_192ED4);
-  v10 = dword_192ED4;
+  v9 = LbxReloadNext_126B42((int)off_1822FA, 4, mainPool_192ED4);
+  v10 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 16) = v9;
-  *(_DWORD *)(dword_19C598 + 20) = sub_126B42((int)off_1822FA, 5, v10);
-  v11 = sub_126B42((int)off_1822FA, 6, dword_192ED4);
-  v12 = dword_192ED4;
+  *(_DWORD *)(dword_19C598 + 20) = LbxReloadNext_126B42((int)off_1822FA, 5, v10);
+  v11 = LbxReloadNext_126B42((int)off_1822FA, 6, mainPool_192ED4);
+  v12 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 24) = v11;
-  v13 = sub_126B42((int)off_1822FA, 7, v12);
+  v13 = LbxReloadNext_126B42((int)off_1822FA, 7, v12);
   v14 = dword_19C598;
   *(_DWORD *)(dword_19C598 + 28) = v13;
   ServiceAudioTick_FE8BE(v14, (int)v13, v12, a1);
-  v15 = sub_126B42((int)off_1822FA, 8, dword_192ED4);
-  v16 = dword_192ED4;
+  v15 = LbxReloadNext_126B42((int)off_1822FA, 8, mainPool_192ED4);
+  v16 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 32) = v15;
-  dword_1822FE = (int)sub_126B42((int)off_1822FA, 9, v16);
-  dword_182302 = (int)sub_126B42((int)off_1822FA, 10, dword_192ED4);
-  v17 = sub_126B42((int)off_1822FA, 11, dword_192ED4);
-  v18 = dword_192ED4;
+  dword_1822FE = (int)LbxReloadNext_126B42((int)off_1822FA, 9, v16);
+  dword_182302 = (int)LbxReloadNext_126B42((int)off_1822FA, 10, mainPool_192ED4);
+  v17 = LbxReloadNext_126B42((int)off_1822FA, 11, mainPool_192ED4);
+  v18 = mainPool_192ED4;
   *(_DWORD *)(dword_19C598 + 36) = v17;
-  *(_DWORD *)(dword_19C598 + 40) = sub_126B42((int)off_1822FA, 12, v18);
-  v19 = dword_192ED4;
-  v20 = sub_126B42((int)off_1822FA, 13, dword_192ED4);
+  *(_DWORD *)(dword_19C598 + 40) = LbxReloadNext_126B42((int)off_1822FA, 12, v18);
+  v19 = mainPool_192ED4;
+  v20 = LbxReloadNext_126B42((int)off_1822FA, 13, mainPool_192ED4);
   v21 = dword_19C598;
   *(_DWORD *)(dword_19C598 + 48) = v20;
   ServiceAudioTick_FE8BE(v21, (int)v20, v19, a1);
   v22 = 15;
-  *(_DWORD *)(dword_19C598 + 44) = sub_126B42((int)off_1822FA, 14, dword_192ED4);
+  *(_DWORD *)(dword_19C598 + 44) = LbxReloadNext_126B42((int)off_1822FA, 14, mainPool_192ED4);
   v23 = 0;
-  sub_111499(dword_192ED4);
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
   do
   {
     v24 = v22;
-    v25 = sub_126B42((int)off_1822FA, v22++, dword_192ED4);
+    v25 = LbxReloadNext_126B42((int)off_1822FA, v22++, mainPool_192ED4);
     v26 = (int)v25;
     v27 = v23++;
     dword_197588[v27] = v26;
     ServiceAudioTick_FE8BE(v27, v24, v26, a1);
   }
   while ( v23 < 11 );
-  sub_111499(dword_192ED4);
-  *(_DWORD *)(dword_19C598 + 52) = sub_126B42(
+  GetRemainingBlockSpace_111499(mainPool_192ED4);
+  *(_DWORD *)(dword_19C598 + 52) = LbxReloadNext_126B42(
                                      (int)off_1822FA,
-                                     (int16_t)(*(uint8_t *)(3753 * word_19999C + (uint8_t*)dword_197F98 + 38) + 76),
-                                     dword_192ED4);
-  sub_1318D4(0, 255);
+                                     (int16_t)(*(uint8_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 38) + 76),
+                                     mainPool_192ED4);
+  MarkPaletteChanged_1318D4(0, 255);
   sub_13AAC1();
-  return sub_111499(dword_192ED4);
+  return GetRemainingBlockSpace_111499(mainPool_192ED4);
 }
 // 1822FA: using guessed type char *off_1822FA;
 // 1822FE: using guessed type int dword_1822FE;
 // 182302: using guessed type int dword_182302;
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 197588: using guessed type int dword_197588[11];
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C598: using guessed type int dword_19C598;
 
 
@@ -6303,9 +6303,9 @@ _BOOL1 sub_9A98A( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (int16_t)sub_9AF07(a2, *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * a1 + 6)) > 0;
+  return (int16_t)sub_9AF07(a2, *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 6)) > 0;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (0009A9AC) --------------------------------------------------------
@@ -6315,23 +6315,23 @@ _BOOL1 sub_9A9AC( int a1)
   _BOOL1 result; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = sub_79E32(word_19999C, *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * a1 + 2));
-  result = sub_79E06(word_19999C);
+  v1 = IsStarExploredBy_79E32(currentPlayer_19999C, *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 2));
+  result = sub_79E06(currentPlayer_19999C);
   if ( result || v1 )
     return 1;
   return result;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 19999C: using guessed type int16_t word_19999C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0009A9E2) --------------------------------------------------------
 _BOOL1 sub_9A9E2( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(17 * a1 + (uint8_t*)dword_1930D4 + 11) == 0;
+  return *(_BYTE *)(17 * a1 + (uint8_t*)planets_1930D4 + 11) == 0;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (0009A9F8) --------------------------------------------------------
@@ -6341,15 +6341,15 @@ _BOOL1 sub_9A9F8( int a1)
   int16_t v2; // dx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = *(int16_t *)((uint8_t*)dword_1930D4 + 17 * a1);
+  v1 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * a1);
   v2 = -1;
   if ( v1 != -1 )
-    v2 = *(char *)(361 * v1 + (uint8_t*)dword_192B18);
-  return v2 == word_19999C;
+    v2 = *(char *)(361 * v1 + (uint8_t*)colonies_192B18);
+  return v2 == currentPlayer_19999C;
 }
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 19999C: using guessed type int16_t word_19999C;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0009AA2E) --------------------------------------------------------
@@ -6361,12 +6361,12 @@ int sub_9AA2E( int a1)
   v2 = -1;
   for ( i = 0; (int16_t)i < *(int16_t *)(dword_1975C4 + 8) && (int16_t)v2 == -1; ++i )
   {
-    if ( *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)(dword_19C5A0 + 28 * (int16_t)i + 10) + 2) == a1 )
+    if ( *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(dword_19C5A0 + 28 * (int16_t)i + 10) + 2) == a1 )
       v2 = i;
   }
   return v2;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
 // 19C5A0: using guessed type int dword_19C5A0;
 
@@ -6393,11 +6393,11 @@ int sub_9AA83( int a1)
 char sub_9AAC1( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_FF68A(dword_19306C + 113 * *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * a1 + 2), word_19999C);
+  return sub_FF68A(stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 2), currentPlayer_19999C);
 }
-// 19306C: using guessed type int dword_19306C;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 19999C: using guessed type int16_t word_19999C;
+// 19306C: using guessed type int stars_19306C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0009AAED) --------------------------------------------------------
@@ -6415,15 +6415,15 @@ _BOOL1 sub_9AAED( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
-  v10 = *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * a1 + 2);
+  v10 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 2);
   for ( i = 0; i < 5 && !v1; ++i )
   {
-    v3 = *(int16_t *)(dword_19306C + 113 * v10 + 2 * i + 74);
+    v3 = *(int16_t *)(stars_19306C + 113 * v10 + 2 * i + 74);
     if ( v3 > -1 )
     {
-      v4 = *(int16_t *)(17 * v3 + (uint8_t*)dword_1930D4);
+      v4 = *(int16_t *)(17 * v3 + (uint8_t*)planets_1930D4);
       if ( v4 > -1 )
-        v1 = *(char *)(361 * v4 + (uint8_t*)dword_192B18) != word_19999C;
+        v1 = *(char *)(361 * v4 + (uint8_t*)colonies_192B18) != currentPlayer_19999C;
     }
   }
   if ( !v1 )
@@ -6441,7 +6441,7 @@ _BOOL1 sub_9AAED( int a1)
         else
         {
           v8 = *(int16_t *)((char *)&word_1975D4 + 5 * v7);
-          if ( *(_WORD *)(dword_197F9C + 129 * v8 + 101) == v10 && sub_77FF5(v8) != word_19999C )
+          if ( *(_WORD *)(ships_197F9C + 129 * v8 + 101) == v10 && sub_77FF5(v8) != currentPlayer_19999C )
           {
             v6 = 1;
             v1 = 1;
@@ -6454,13 +6454,13 @@ _BOOL1 sub_9AAED( int a1)
   return v1;
 }
 // 192248: using guessed type int16_t word_192248[500];
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
-// 19306C: using guessed type int dword_19306C;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
+// 19306C: using guessed type int stars_19306C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975D4: using guessed type int16_t word_1975D4;
 // 1975D6: using guessed type int16_t word_1975D6;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199A02: using guessed type int16_t word_199A02;
 
 
@@ -6468,9 +6468,9 @@ _BOOL1 sub_9AAED( int a1)
 _BOOL1 sub_9ABEC( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)((uint8_t*)dword_1930D4 + 17 * a1 + 10) <= 1u;
+  return *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a1 + 10) <= 1u;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (0009AC0D) --------------------------------------------------------
@@ -6479,14 +6479,14 @@ char sub_9AC0D( int a1)
   int v1; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = *(int16_t *)((uint8_t*)dword_1930D4 + 17 * a1);
+  v1 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * a1);
   if ( v1 <= -1 )
     return 0;
   else
-    return *(_BYTE *)(361 * v1 + (uint8_t*)dword_192B18 + 6);
+    return *(_BYTE *)(361 * v1 + (uint8_t*)colonies_192B18 + 6);
 }
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (0009AC37) --------------------------------------------------------
@@ -6568,7 +6568,7 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
     if ( word_1999BC <= -1 || word_1999BC >= 1000 || (uint16_t)word_19C5AC > 1u )
     {
       v13 = &unk_179B8D;
-      sub_120BB5(0, (int)&v28);
+      SetFontStyle_120BB5(0, (int)&v28);
       v14 = v25;
       v15 = v27;
     }
@@ -6576,30 +6576,30 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
     {
       if ( word_19C5AC == 1 )
       {
-        sub_120BB5(0, (int)&v29[4]);
+        SetFontStyle_120BB5(0, (int)&v29[4]);
         v9 = v25;
-        v10 = (int16_t)(v25 + sub_122259());
-        v11 = sub_12066F((int)&unk_179B8D);
-        sub_128C32(v27, v25, (int16_t)(v27 + v11), v10, 1);
-        sub_1212B3(v27, v25, (int)&unk_179B90);
+        v10 = (int16_t)(v25 + GetFontHeight_122259());
+        v11 = GetStringWidth_12066F((int)&unk_179B8D);
+        Fill_128C32(v27, v25, (int16_t)(v27 + v11), v10, 1);
+        Print_1212B3(v27, v25, (int)&unk_179B90);
         v12 = &v28;
       }
       else
       {
         if ( word_19C5AC )
           return result;
-        sub_120BB5(0, (int)&v28);
+        SetFontStyle_120BB5(0, (int)&v28);
         v9 = v25;
-        v16 = (int16_t)(v25 + sub_122259());
-        v17 = sub_12066F((int)&unk_179B8D);
-        sub_128C32(v27, v25, (int16_t)(v27 + v17), v16, 1);
-        sub_1212B3(v27, v25, (int)&unk_179B90);
+        v16 = (int16_t)(v25 + GetFontHeight_122259());
+        v17 = GetStringWidth_12066F((int)&unk_179B8D);
+        Fill_128C32(v27, v25, (int16_t)(v27 + v17), v16, 1);
+        Print_1212B3(v27, v25, (int)&unk_179B90);
         v12 = (int *)&v29[4];
       }
-      sub_120BB5(0, (int)v12);
+      SetFontStyle_120BB5(0, (int)v12);
       v13 = &unk_179B92;
       v14 = v9;
-      v15 = v27 + sub_12066F((int)&unk_179B90);
+      v15 = v27 + GetStringWidth_12066F((int)&unk_179B90);
     }
   }
   else
@@ -6612,14 +6612,14 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
       v31 = a2 - 1;
       if ( word_1999BC <= -1 || word_1999BC >= 1000 )
       {
-        sub_120BB5(0, (int)&v28);
+        SetFontStyle_120BB5(0, (int)&v28);
       }
       else
       {
-        sub_120BB5(0, (int)&v29[4]);
-        v20 = (int16_t)(v18 + sub_122259());
-        v21 = sub_12066F((int)&unk_179B90);
-        sub_128C32(v19, v18, (int16_t)(v19 + v21), v20, 1);
+        SetFontStyle_120BB5(0, (int)&v29[4]);
+        v20 = (int16_t)(v18 + GetFontHeight_122259());
+        v21 = GetStringWidth_12066F((int)&unk_179B90);
+        Fill_128C32(v19, v18, (int16_t)(v19 + v21), v20, 1);
       }
       v14 = v31;
       v15 = v30;
@@ -6633,21 +6633,21 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
       v32 = a2 - 1;
       if ( word_1999BC <= -1 || word_1999BC >= 1000 )
       {
-        sub_120BB5(0, (int)&v28);
+        SetFontStyle_120BB5(0, (int)&v28);
       }
       else
       {
-        sub_120BB5(0, (int)&v29[4]);
-        v22 = (int16_t)(v18 + sub_122259());
-        v23 = sub_12066F((int)&unk_179B92);
-        sub_128C32(v19, v18, (int16_t)(v19 + v23), v22, 1);
+        SetFontStyle_120BB5(0, (int)&v29[4]);
+        v22 = (int16_t)(v18 + GetFontHeight_122259());
+        v23 = GetStringWidth_12066F((int)&unk_179B92);
+        Fill_128C32(v19, v18, (int16_t)(v19 + v23), v22, 1);
       }
       v14 = v32;
       v15 = v33;
       v13 = &unk_179B92;
     }
   }
-  return sub_1212B3(v15, v14, (int)v13);
+  return Print_1212B3(v15, v14, (int)v13);
 }
 #undef v28
 #undef v29
@@ -6665,7 +6665,7 @@ int sub_9AF07( int a1, int a2)
   _BOOL1 v5; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = 3753 * a1 + (uint8_t*)dword_197F98;
+  v2 = 3753 * a1 + (uint8_t*)players_197F98;
   v3 = *(_BYTE *)(v2 + 2217);
   v4 = *(_BYTE *)(v2 + 2218);
   v5 = !v3 && !v4;
@@ -6675,7 +6675,7 @@ int sub_9AF07( int a1, int a2)
     return 25;
   return 0;
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009AF72) --------------------------------------------------------
@@ -6702,7 +6702,7 @@ void sub_9AF72()
   }
   for ( j = 0; j < word_19C5B0; ++j )
   {
-    if ( v0 == 1 && (v3 = (int16_t *)(dword_19C5A4 + 8 * j), v4 = *v3, v4 > -1) && *v3 < word_199994 )
+    if ( v0 == 1 && (v3 = (int16_t *)(dword_19C5A4 + 8 * j), v4 = *v3, v4 > -1) && *v3 < numShips_199994 )
     {
       sub_9B7F1(j, v4);
     }
@@ -6710,14 +6710,14 @@ void sub_9AF72()
     {
       v5 = dword_19C5A4 + 8 * j;
       v6 = *(int16_t *)(v5 + 2);
-      if ( v6 > -1 && *(int16_t *)(v5 + 2) < word_199994 )
+      if ( v6 > -1 && *(int16_t *)(v5 + 2) < numShips_199994 )
         sub_9B998(j, v6);
     }
   }
 }
 // 9AFAF: conditional instruction was optimized away because cx.2==4
 // 1975C4: using guessed type int dword_1975C4;
-// 199994: using guessed type int16_t word_199994;
+// 199994: using guessed type int16_t numShips_199994;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5A4: using guessed type int dword_19C5A4;
 // 19C5AC: using guessed type int16_t word_19C5AC;
@@ -6771,7 +6771,7 @@ int sub_9B04D( int a1, int a2, _WORD *a3)
     v27 = v8;
     if ( (int16_t)v8 == -1 )
       continue;
-    v10 = 17 * (int16_t)v8 + (uint8_t*)dword_1930D4;
+    v10 = 17 * (int16_t)v8 + (uint8_t*)planets_1930D4;
     LOWORD(v10) = *(uint8_t *)(v10 + 2);
     v28 = v10;
     v24 = 2 * i;
@@ -6859,7 +6859,7 @@ LABEL_26:
   }
   return result;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
 // 1992A8: using guessed type char byte_1992A8;
 // 1999BC: using guessed type int16_t word_1999BC;
@@ -6968,11 +6968,11 @@ void sub_9B2C7(int a1)
   v2 = 17 * (int16_t)a1;
   v64 = 1;
   v3 = -1;
-  LOWORD(v2) = *(uint8_t *)((uint8_t*)dword_1930D4 + v2 + 2);
+  LOWORD(v2) = *(uint8_t *)((uint8_t*)planets_1930D4 + v2 + 2);
   v58 = a1;
   v61 = v2;
   v4 = 0;
-  v63 = sub_79E06(word_19999C);
+  v63 = sub_79E06(currentPlayer_19999C);
   while ( (int16_t)v4 < *(int16_t *)(dword_1975C4 + 8) && (int16_t)v3 == -1 )
   {
     if ( *(_WORD *)(dword_19C5A0 + 28 * (int16_t)v4 + 10) == (_WORD)v58 )
@@ -6991,53 +6991,53 @@ void sub_9B2C7(int a1)
     v5 = *(_WORD *)(dword_19C5A0 + 28 * (int16_t)v3 + 16);
   }
   v6 = v5;
-  HIWORD(v7) = HIWORD(dword_197F9C);
-  v8 = dword_197F9C + 129 * v5;
+  HIWORD(v7) = HIWORD(ships_197F9C);
+  v8 = ships_197F9C + 129 * v5;
   LOWORD(v7) = *(uint8_t *)(v8 + 17);
   v57 = v7;
   v9 = sub_78E07(*(int16_t *)(v8 + 101));
-  v10 = *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * (int16_t)a1 + 2);
+  v10 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * (int16_t)a1 + 2);
   v11 = v9;
   if ( v9 != v10 && (_WORD)v57 == 1 && *(char *)(dword_19C5A0 + 28 * (int16_t)v59 + 26) > 0
     || (_WORD)v57 == 4 && *(char *)(dword_19C5A0 + 28 * (int16_t)v59 + 27) > 0 )
   {
-    v42 = dword_19306C + 113 * *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * (int16_t)a1 + 2);
-    v12 = sub_7A990(0x134u);
+    v42 = stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * (int16_t)a1 + 2);
+    v12 = GetHString_7A990(0x134u);
     sprintf(v48, v12, v42);
-    sub_123E6C((int)unk_17CF00, 1);
-    v13 = sub_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
+    SetMouseList_123E6C((int)unk_17CF00, 1);
+    v13 = ConfirmDialog_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
     v64 = v13;
     *(_BYTE *)(dword_19C598 + 274) = 1;
     if ( !v13 )
       goto LABEL_56;
   }
-  if ( v6 <= -1 || (v55 = 129 * v6, *(int16_t *)(v55 + dword_197F9C + 101) < 500) )
+  if ( v6 <= -1 || (v55 = 129 * v6, *(int16_t *)(v55 + ships_197F9C + 101) < 500) )
   {
     if ( v6 == -1 )
       v64 = 0;
     goto LABEL_38;
   }
-  v65 = sub_79E32(word_19999C, v11);
+  v65 = IsStarExploredBy_79E32(currentPlayer_19999C, v11);
   v62 = v65;
   v56 = v10;
-  v14 = sub_79E32(word_19999C, v10);
+  v14 = IsStarExploredBy_79E32(currentPlayer_19999C, v10);
   if ( v11 == v10 )
   {
-    v43 = dword_19306C + 113 * v56;
-    v37 = v55 + dword_197F9C;
-    v15 = sub_7A990(0x138u);
+    v43 = stars_19306C + 113 * v56;
+    v37 = v55 + ships_197F9C;
+    v15 = GetHString_7A990(0x138u);
     sprintf(v48, v15, v37, v43);
-    sub_77423((int)v48);
+    ShowMessage_77423((int)v48);
 LABEL_55:
     *(_BYTE *)(dword_19C598 + 274) = 1;
     goto LABEL_56;
   }
   if ( v63 || v14 && v65 )
   {
-    v44 = dword_19306C + 113 * v10;
-    v38 = 113 * v11 + dword_19306C;
-    v35 = dword_197F9C + 129 * v6;
-    v16 = sub_7A990(0x139u);
+    v44 = stars_19306C + 113 * v10;
+    v38 = 113 * v11 + stars_19306C;
+    v35 = ships_197F9C + 129 * v6;
+    v16 = GetHString_7A990(0x139u);
     sprintf(v48, v16, v35, v38, v44);
   }
   else
@@ -7048,28 +7048,28 @@ LABEL_55:
       {
         if ( !v14 && !v62 )
         {
-          v46 = dword_197F9C + 129 * v6;
-          v19 = sub_7A990(0x13Au);
+          v46 = ships_197F9C + 129 * v6;
+          v19 = GetHString_7A990(0x13Au);
           sprintf(v48, v19, v46);
         }
         goto LABEL_35;
       }
-      v45 = dword_19306C + 113 * v11;
-      v39 = dword_197F9C + 129 * v6;
+      v45 = stars_19306C + 113 * v11;
+      v39 = ships_197F9C + 129 * v6;
       v17 = 313;
     }
     else
     {
-      v45 = dword_19306C + 113 * v10;
-      v39 = dword_197F9C + 129 * v6;
+      v45 = stars_19306C + 113 * v10;
+      v39 = ships_197F9C + 129 * v6;
       v17 = 314;
     }
-    v18 = sub_7A990(v17);
+    v18 = GetHString_7A990(v17);
     sprintf(v48, v18, v39, v45);
   }
 LABEL_35:
-  sub_123E6C((int)unk_17CF00, 1);
-  v20 = sub_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
+  SetMouseList_123E6C((int)unk_17CF00, 1);
+  v20 = ConfirmDialog_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
   v64 = v20;
   *(_BYTE *)(dword_19C598 + 274) = 1;
 LABEL_38:
@@ -7087,7 +7087,7 @@ LABEL_38:
   {
     if ( !v53 )
       goto LABEL_56;
-    v34 = sub_7A990(0x13Fu);
+    v34 = GetHString_7A990(0x13Fu);
     sub_77433(v34);
     goto LABEL_55;
   }
@@ -7096,15 +7096,15 @@ LABEL_38:
   if ( v24 )
   {
     sub_784A0(v60, v49);
-    sub_123E6C((int)unk_17CF00, 1);
-    v40 = dword_19306C + 113 * v22;
+    SetMouseList_123E6C((int)unk_17CF00, 1);
+    v40 = stars_19306C + 113 * v22;
     if ( word_19C5AC )
       v25 = 315;
     else
       v25 = 316;
-    v26 = sub_7A990(v25);
+    v26 = GetHString_7A990(v25);
     sprintf(v48, v26, v40, v49);
-    v27 = sub_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
+    v27 = ConfirmDialog_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
     v23 = v27;
   }
   if ( v23 )
@@ -7115,26 +7115,26 @@ LABEL_38:
     if ( v51 == 1 )
     {
       v47 = 1;
-      v41 = dword_19306C + v29;
-      v36 = dword_197F9C + 129 * v21;
+      v41 = stars_19306C + v29;
+      v36 = ships_197F9C + 129 * v21;
       v30 = 317;
     }
     else
     {
       v47 = v51;
-      v41 = dword_19306C + v29;
-      v36 = 129 * v21 + dword_197F9C;
+      v41 = stars_19306C + v29;
+      v36 = 129 * v21 + ships_197F9C;
       v30 = 318;
     }
-    v31 = sub_7A990(v30);
+    v31 = GetHString_7A990(v30);
     sprintf(v48, v31, v36, v41, v47);
     v32 = 129 * v21;
-    sub_77423((int)v48);
+    ShowMessage_77423((int)v48);
     word_19C5AA = v21;
     *(_BYTE *)(dword_19C598 + 274) = 1;
     sub_9CFA8();
-    v33 = dword_197F9C;
-    *(_WORD *)(v32 + dword_197F9C + 36) = 1;
+    v33 = ships_197F9C;
+    *(_WORD *)(v32 + ships_197F9C + 36) = 1;
     *(_WORD *)(v32 + v33 + 28) = a1;
   }
 LABEL_56:
@@ -7145,11 +7145,11 @@ LABEL_56:
 #undef v53
 // 77433: using guessed type int sub_77433(_DWORD);
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 19306C: using guessed type int stars_19306C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C598: using guessed type int dword_19C598;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5AA: using guessed type int16_t word_19C5AA;
@@ -7191,7 +7191,7 @@ void sub_9B7F1( int a1, int a2)
   _BOOL1 v25; // [esp+30h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = *(_WORD *)(dword_197F9C + 129 * a2 + 101);
+  v2 = *(_WORD *)(ships_197F9C + 129 * a2 + 101);
   v3 = v2 >= 1000 && v2 < 1500;
   v24 = v3;
   v4 = v2 >= 500 && v2 < 1000;
@@ -7225,7 +7225,7 @@ void sub_9B7F1( int a1, int a2)
         {
           for ( i = 0; i < 5; ++i )
           {
-            v12 = 2 * i + 113 * v5 + dword_19306C;
+            v12 = 2 * i + 113 * v5 + stars_19306C;
             if ( *(int16_t *)(v12 + 74) > -1 )
             {
               LOWORD(v12) = *(_WORD *)(v12 + 74);
@@ -7260,9 +7260,9 @@ void sub_9B7F1( int a1, int a2)
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9ABE6 je epilog funkce */
   }
 }
-// 19306C: using guessed type int dword_19306C;
+// 19306C: using guessed type int stars_19306C;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5A4: using guessed type int dword_19C5A4;
 
@@ -7294,7 +7294,7 @@ void sub_9B998( int a1, int a2)
   _BOOL1 v25; // [esp+30h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = *(_WORD *)(dword_197F9C + 129 * a2 + 101);
+  v2 = *(_WORD *)(ships_197F9C + 129 * a2 + 101);
   v3 = v2 >= 1000 && v2 < 1500;
   v24 = v3;
   v4 = v2 >= 500 && v2 < 1000;
@@ -7328,7 +7328,7 @@ void sub_9B998( int a1, int a2)
         {
           for ( i = 0; i < 5; ++i )
           {
-            v12 = 2 * i + 113 * v5 + dword_19306C;
+            v12 = 2 * i + 113 * v5 + stars_19306C;
             if ( *(int16_t *)(v12 + 74) > -1 )
             {
               LOWORD(v12) = *(_WORD *)(v12 + 74);
@@ -7363,9 +7363,9 @@ void sub_9B998( int a1, int a2)
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9ABE6 je epilog funkce */
   }
 }
-// 19306C: using guessed type int dword_19306C;
+// 19306C: using guessed type int stars_19306C;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5A4: using guessed type int dword_19C5A4;
 
@@ -7384,17 +7384,17 @@ char sub_9BB40()
     byte_19C5B2[v1] = 0;
   }
   while ( (int16_t)v0 < 45 );
-  for ( i = 0; i < word_1999A2; ++i )
+  for ( i = 0; i < numPlanets_1999A2; ++i )
   {
-    LOBYTE(v1) = Hook150_1E41EE(*(uint8_t *)(17 * i + (uint8_t*)dword_1930D4 + 2), word_19999C);   /* 1.50 9BB72 */
+    LOBYTE(v1) = Hook150_1E41EE(*(uint8_t *)(17 * i + (uint8_t*)planets_1930D4 + 2), currentPlayer_19999C);   /* 1.50 9BB72 */
     if ( (_BYTE)v1 )
-      LOBYTE(v1) = sub_127712((int)byte_19C5B2, i);
+      LOBYTE(v1) = SetBit_127712((int)byte_19C5B2, i);
   }
   return v1;
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
-// 19999C: using guessed type int16_t word_19999C;
-// 1999A2: using guessed type int16_t word_1999A2;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
+// 1999A2: using guessed type int16_t numPlanets_1999A2;
 
 
 //----- (0009BB95) --------------------------------------------------------
@@ -7478,7 +7478,7 @@ void sub_9BC46( int a1)
     v4 = *(_WORD *)(dword_19C5A0 + 28 * v1 + 21);
     if ( v3 != -1 )
     {
-      v16 = *(_BYTE *)(129 * v3 + dword_197F9C + 100) == 1;
+      v16 = *(_BYTE *)(129 * v3 + ships_197F9C + 100) == 1;
       sub_9A4F1(v4, &v10, &v8);
       if ( v2 )
       {
@@ -7489,7 +7489,7 @@ void sub_9BC46( int a1)
             if ( !v16 )
             {
               sub_911D5(v5, 443, 17, 180, 116, v12, v13, v11, &v7, &v9);
-              if ( (int16_t)sub_134637(v10, v8, v7 + 4, v9 + 3) > 10 )
+              if ( (int16_t)ApproxDistance_134637(v10, v8, v7 + 4, v9 + 3) > 10 )
               {
                 sub_A11C0(v10 + 7, v8 + 2, v7 + 2, v9 + 2, (int)v6, word_19995E);
                 word_19995E = (word_19995E + 1) % 8;
@@ -7501,7 +7501,7 @@ void sub_9BC46( int a1)
       if ( v14 && v3 > -1 && byte_19C54C[v5] && !v16 )
       {
         sub_911D5(v5, 443, 17, 180, 116, v12, v13, v11, &v7, &v9);
-        if ( (int16_t)sub_134637(v10, v8, v7 + 4, v9 + 3) > 10 )
+        if ( (int16_t)ApproxDistance_134637(v10, v8, v7 + 4, v9 + 3) > 10 )
         {
           sub_A11C0(v10 + 8, v8 + 2, v7 + 2, v9 + 2, (int)v6, word_19995E);
           word_19995E = (word_19995E + 1) % 8;
@@ -7512,7 +7512,7 @@ void sub_9BC46( int a1)
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
 // 99510: using guessed type int[3];
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 // 19995E: using guessed type int16_t word_19995E;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5E0: using guessed type char byte_19C5E0;
@@ -7530,12 +7530,12 @@ int sub_9BF1C( int a1)
   v2 = -1;
   for ( i = 0; i < *(int16_t *)(dword_1975C4 + 8) && v2 == -1; ++i )
   {
-    if ( *(uint8_t *)((uint8_t*)dword_1930D4 + 17 * *(int16_t *)(28 * i + dword_19C5A0 + 10) + 2) == a1 )
+    if ( *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(28 * i + dword_19C5A0 + 10) + 2) == a1 )
       v2 = i;
   }
   return v2;   /* wave 181: tail loc_9AA7C `mov     eax, edx` */
 }
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
 // 19C5A0: using guessed type int dword_19C5A0;
 
@@ -7612,7 +7612,7 @@ void sub_9BF70()
   int v66; // [esp+120h] [ebp+6Eh]
   int v67; // [esp+124h] [ebp+72h]
   int v68; // [esp+128h] [ebp+76h]
-  int v70_fontH;   /* vlna 127: vyska fontu z sub_122259 (asm: mov edi, eax) */
+  int v70_fontH;   /* vlna 127: vyska fontu z GetFontHeight_122259 (asm: mov edi, eax) */
   int v69; // [esp+12Ch] [ebp+7Ah]
   _BOOL1 v70; // [esp+130h] [ebp+7Eh]
 
@@ -7645,8 +7645,8 @@ LABEL_40:
     ++v69;
   }
   v6 = 17 * (int16_t)v4;
-  v7 = v6 + (uint8_t*)dword_1930D4;
-  LOWORD(v6) = *(uint8_t *)(v6 + (uint8_t*)dword_1930D4 + 2);
+  v7 = v6 + (uint8_t*)planets_1930D4;
+  LOWORD(v6) = *(uint8_t *)(v6 + (uint8_t*)planets_1930D4 + 2);
   v64 = v6;
   LOWORD(v6) = v3[3];
   LOWORD(v3) = v3[4];
@@ -7666,12 +7666,12 @@ LABEL_40:
       v8 = 2;
 LABEL_12:
     v9 = 17 * (int16_t)v66;
-    sub_9A04B((char *)*(int16_t *)(v9 + (uint8_t*)dword_1930D4), v53, v8);
-    v70 = *(int16_t *)(v9 + (uint8_t*)dword_1930D4) != -1;
-    sub_128AB6(v68 + 18, v57, v68 + 104, (int16_t)(word_1822BA[(int16_t)v69] + v57));
-    sub_12B634();
-    sub_120BB5(1, (int)v53);
-    v10 = 113 * (int16_t)v64 + dword_19306C;
+    sub_9A04B((char *)*(int16_t *)(v9 + (uint8_t*)planets_1930D4), v53, v8);
+    v70 = *(int16_t *)(v9 + (uint8_t*)planets_1930D4) != -1;
+    SetWindow_128AB6(v68 + 18, v57, v68 + 104, (int16_t)(word_1822BA[(int16_t)v69] + v57));
+    EnableClipping_12B634();
+    SetFontStyle_120BB5(1, (int)v53);
+    v10 = 113 * (int16_t)v64 + stars_19306C;
     if ( *(char *)(v10 + 40) > 0 && *(_BYTE *)(v10 + 40) != 11 )
       v5 = *(char *)(v10 + 40);
     v5 = Hook150_1E4308((int16_t)v66, v5);   /* 1.50 9C0F8: call sub_1E4308 */
@@ -7679,33 +7679,33 @@ LABEL_12:
     v12 = v11;
     if ( v5 > 0 && v11 )
     {
-      v13 = dword_19306C + 113 * (int16_t)v64;
+      v13 = stars_19306C + 113 * (int16_t)v64;
       if ( *(_BYTE *)(v13 + 40) == 9 )
       {
         v14 = sub_7A352(v13);
         if ( v14 == -1 )
         {
           if ( v5 == 10 )
-            v15 = sub_7A990(0x140u);
+            v15 = GetHString_7A990(0x140u);
           else
             v15 = (char *)dword_18F9B8[v5];
         }
         else
         {
-          v15 = (char *)(129 * v14 + dword_197F9C);
+          v15 = (char *)(129 * v14 + ships_197F9C);
         }
         strcpy(v50, v15);
         goto LABEL_27;
       }
-      if ( v12 && *(char *)((uint8_t*)dword_1930D4 + 17 * (int16_t)v66 + 15) == v5 )
+      if ( v12 && *(char *)((uint8_t*)planets_1930D4 + 17 * (int16_t)v66 + 15) == v5 )
       {
         strcpy(v50, (char *)dword_18F9B8[v5]);
 LABEL_27:
-        sub_1210FD(v68 + 61, v57, (int)v50);
+        PrintCentered_1210FD(v68 + 61, v57, (int)v50);
       }
     }
-    sub_120BB5(2, (int)v53);
-    v62 = (50 - 2 * sub_122259()) / 2 - 4;
+    SetFontStyle_120BB5(2, (int)v53);
+    v62 = (50 - 2 * GetFontHeight_122259()) / 2 - 4;
     v54 = (int16_t)v66;
     /* vlna 89: asm `movsx eax, word ptr [var_14] / mov [var_44], eax /
        call sub_77B42` - tyz index, ktery se uklada do v54 */
@@ -7713,14 +7713,14 @@ LABEL_27:
     strcpy(v51, v16);
     sub_8FDA1((int)v51, (int)v53, 2, 2, 0, 86, 1);
     v17 = v57;
-    v18 = sub_122259();
+    v18 = GetFontHeight_122259();
     v19 = v17 + 50;
     v20 = v68 + 61;
-    sub_1210FD(v68 + 61, v19 - 2 * v18, (int)v51);
+    PrintCentered_1210FD(v68 + 61, v19 - 2 * v18, (int)v51);
     if ( v70 )
     {
-      v21 = (char *)(3753 * *(char *)(361 * *(int16_t *)(17 * v54 + (uint8_t*)dword_1930D4) + (uint8_t*)dword_192B18)
-                         + (uint8_t*)dword_197F98
+      v21 = (char *)(3753 * *(char *)(361 * *(int16_t *)(17 * v54 + (uint8_t*)planets_1930D4) + (uint8_t*)colonies_192B18)
+                         + (uint8_t*)players_197F98
                          + 21);
     }
     else
@@ -7729,84 +7729,84 @@ LABEL_27:
       if ( !v22 )
       {
 LABEL_33:
-        sub_12B65C();
-        sub_128BE7();
+        DisableClipping_12B65C();
+        ResetWindow_128BE7();
         v24 = (int16_t)v59;
         v56 = v68 + 140;
         v67 = v62 + v57;
         sub_8FDA1(dword_18F990[(int16_t)v59], (int)v53, 2, 2, -1, 65, 1);
-        /* PORT (vlna 127): asm `call sub_122259 / mov edi, eax` - vyska fontu
+        /* PORT (vlna 127): asm `call GetFontHeight_122259 / mov edi, eax` - vyska fontu
            se schovava do EDI a o par instrukci dal z ni vznika y druheho
            radku sloupce CLIMATE (`add edi, var_10` = v67, pak `add edi, 4`,
            `movsx edx, di`). IDA hodnotu zahodila a y vzala ze `SWORD2` navratu
            `sprintf` - stejny artefakt jako u seznamu na INFO (vlna 123).
            Dusledek: "2 Food" / "0 Food" se kreslilo mimo radek. */
-        v70_fontH = sub_122259();
+        v70_fontH = GetFontHeight_122259();
         v25 = v56;
-        sub_1210FD(v56, v67, dword_18F990[v24]);
-        sub_120BB5(1, (int)v53);
+        PrintCentered_1210FD(v56, v67, dword_18F990[v24]);
+        SetFontStyle_120BB5(1, (int)v53);
         v46 = *(int16_t *)(28 * (int16_t)v65 + dword_19C5A0 + 2);
         if ( g_orion150 )   /* 1.50 09C34B: sub_1E1630 - sub_1E841B prints halves (x.5) */
           sub_1E841B((int)(intptr_t)v49, (uint16_t)v46);
         else
         {
-          v26 = sub_7A990(0x141u);
+          v26 = GetHString_7A990(0x141u);
           v27 = sprintf(v49, v26, v46);
         }
-        sub_1210FD(v25, (int16_t)(v67 + v70_fontH + 4), (int)v49);   /* vlna 127 */
+        PrintCentered_1210FD(v25, (int16_t)(v67 + v70_fontH + 4), (int)v49);   /* vlna 127 */
         v28 = (int16_t)v58;
         v29 = (char *)dword_192C74[(int16_t)v58];
         v56 = v68 + 217;
         strcpy(v49, v29);
-        sub_120BB5(2, (int)v53);
-        v30 = v67 + sub_122259() + 4;
-        v31 = sub_9AF07(word_19999C, v28);
+        SetFontStyle_120BB5(2, (int)v53);
+        v30 = v67 + GetFontHeight_122259() + 4;
+        v31 = sub_9AF07(currentPlayer_19999C, v28);
         if ( v31 )
         {
           v34 = v56;
-          sub_1210FD(v56, v67, (int)v49);
-          sub_120BB5(1, (int)v53);
-          v35 = sub_7A990(0x142u);
+          PrintCentered_1210FD(v56, v67, (int)v49);
+          SetFontStyle_120BB5(1, (int)v53);
+          v35 = GetHString_7A990(0x142u);
           sprintf(v49, v35, v31);
           v32 = v30;
           v33 = v34;
         }
         else
         {
-          v32 = v67 + sub_122259() / 2;
+          v32 = v67 + GetFontHeight_122259() / 2;
           v33 = v56;
         }
-        sub_1210FD(v33, v32, (int)v49);
+        PrintCentered_1210FD(v33, v32, (int)v49);
         v36 = 28 * (int16_t)v65;
         v37 = v57;
-        sub_120BB5(2, (int)v53);
+        SetFontStyle_120BB5(2, (int)v53);
         v38 = v62 + v37;
-        LOWORD(v39) = sub_122259();
+        LOWORD(v39) = GetFontHeight_122259();
         v63 = v38 + v39 + 4;
         v40 = v68 + 311;
-        sub_1210FD(v68 + 311, v38, dword_192BF4[(int16_t)v61]);
-        sub_120BB5(1, (int)v53);
+        PrintCentered_1210FD(v68 + 311, v38, dword_192BF4[(int16_t)v61]);
+        SetFontStyle_120BB5(1, (int)v53);
         v47 = *(int16_t *)(v36 + dword_19C5A0 + 4);
-        v41 = sub_7A990(0x152u);
+        v41 = GetHString_7A990(0x152u);
         sprintf(v49, v41, v47);
-        sub_1210FD(v40, v63, (int)v49);
-        sub_120BB5(2, (int)v53);
-        LOWORD(v42) = sub_122259();
+        PrintCentered_1210FD(v40, v63, (int)v49);
+        SetFontStyle_120BB5(2, (int)v53);
+        LOWORD(v42) = GetFontHeight_122259();
         v63 = v38 + v42 + 4;
         v43 = v68 + 386;
-        sub_1210FD(v68 + 386, v38, dword_192BE0[*(uint8_t *)(17 * (int16_t)v66 + (uint8_t*)dword_1930D4 + 5)]);
-        sub_120BB5(1, (int)v53);
+        PrintCentered_1210FD(v68 + 386, v38, dword_192BE0[*(uint8_t *)(17 * (int16_t)v66 + (uint8_t*)planets_1930D4 + 5)]);
+        SetFontStyle_120BB5(1, (int)v53);
         v48 = *(int16_t *)(v36 + dword_19C5A0);
-        v44 = sub_7A990(0x143u);
+        v44 = GetHString_7A990(0x143u);
         sprintf(v49, v44, v48);
-        sub_1210FD(v43, v63, (int)v49);
+        PrintCentered_1210FD(v43, v63, (int)v49);
         if ( *(char *)(v36 + dword_19C5A0 + 26) >= 0 )
-          sub_12A478(
+          FlicDraw_12A478(
             102 - *(_WORD *)(intptr_t)*(uint32_t *)(dword_19C598 + 52),
             word_1822B8[(int16_t)v69] + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2),
             *(_DWORD *)(dword_19C598 + 52));
         if ( *(char *)(dword_19C5A0 + 28 * (int16_t)v65 + 27) >= 0 )
-          sub_12A478(
+          FlicDraw_12A478(
             18,
             word_1822B8[(int16_t)v69] + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2),
             *(_DWORD *)(dword_19C598 + 52));
@@ -7816,9 +7816,9 @@ LABEL_33:
       v21 = v52;
     }
     sprintf(v49, "(%s)", v21);
-    sub_120BB5(1, (int)v53);
-    v23 = sub_122259();
-    sub_1210FD(v20, v19 - v23 - 2, (int)v49);
+    SetFontStyle_120BB5(1, (int)v53);
+    v23 = GetFontHeight_122259();
+    PrintCentered_1210FD(v20, v19 - v23 - 2, (int)v49);
     goto LABEL_33;
   }
   v8 = 1;
@@ -7830,16 +7830,16 @@ LABEL_33:
 // 1822BA: using guessed type int16_t word_1822BA[32];
 // 18F990: using guessed type int dword_18F990[];
 // 18F9B8: using guessed type int dword_18F9B8[];
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 192BE0: using guessed type int dword_192BE0[];
 // 192BF4: using guessed type int dword_192BF4[];
 // 192C74: using guessed type int dword_192C74[];
-// 19306C: using guessed type int dword_19306C;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 19306C: using guessed type int stars_19306C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C598: using guessed type int dword_19C598;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5AC: using guessed type int16_t word_19C5AC;
@@ -7892,29 +7892,29 @@ void sub_9C600()
   v3 = 0;
   if ( *(_BYTE *)(28 * v2 + dword_19C5A0 + 20) == 1 )
   {
-    v23 = 113 * v1 + dword_19306C;
-    v4 = sub_7A990(0x144u);
+    v23 = 113 * v1 + stars_19306C;
+    v4 = GetHString_7A990(0x144u);
     sprintf(v28, v4, v23);
-    sub_120BB5(1, (int)&unk_1822A8);
-    v5 = sub_122259() / 2 + 143;
+    SetFontStyle_120BB5(1, (int)&unk_1822A8);
+    v5 = GetFontHeight_122259() / 2 + 143;
     v6 = 533;
 LABEL_55:
-    sub_1210FD(v6, v5, (int)v28);
+    PrintCentered_1210FD(v6, v5, (int)v28);
 LABEL_56:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9B7E5 je epilog funkce */
   }
-  if ( v0 < 1000 || v1 >= word_19999A + 1000 )
+  if ( v0 < 1000 || v1 >= numStars_19999A + 1000 )
   {
     if ( (uint16_t)word_19C5AC > 1u )
       goto LABEL_56;
-    if ( sub_79E32(word_19999C, v0) || (v17 = sub_79E06(word_19999C)) )
+    if ( IsStarExploredBy_79E32(currentPlayer_19999C, v0) || (v17 = sub_79E06(currentPlayer_19999C)) )
       v17 = 1;
     if ( byte_1992AD )
     {
       v18 = 2;
       if ( v17 )
       {
-        v26 = dword_19306C + 113 * v0;
+        v26 = stars_19306C + 113 * v0;
         if ( byte_1992AC == 1 )
         {
           v22 = 1;
@@ -7925,20 +7925,20 @@ LABEL_56:
           v22 = (uint8_t)byte_1992AC;
           v19 = 106;
         }
-        v20 = sub_7A990(v19);
+        v20 = GetHString_7A990(v19);
         sprintf(v28, v20, v22, v26);
       }
       else
       {
         v27 = (uint8_t)byte_1992AC;
-        v21 = sub_7A990(0x14Cu);
+        v21 = GetHString_7A990(0x14Cu);
         sprintf(v28, v21, v27);
       }
     }
     else
     {
       v18 = 1;
-      strcpy(v28, sub_7A990(0x148u));
+      strcpy(v28, GetHString_7A990(0x148u));
     }
     if ( (uint8_t)v18 <= 1u )
       v16 = &unk_1822A8;
@@ -7946,8 +7946,8 @@ LABEL_56:
       v16 = &unk_1822B0;
     goto LABEL_54;
   }
-  v7 = sub_79E32(word_19999C, v0 - 1000) || sub_79E06(word_19999C);
-  if ( *(_BYTE *)(dword_19306C + 113 * (v0 - 1000) + 22) == 6 )
+  v7 = IsStarExploredBy_79E32(currentPlayer_19999C, v0 - 1000) || sub_79E06(currentPlayer_19999C);
+  if ( *(_BYTE *)(stars_19306C + 113 * (v0 - 1000) + 22) == 6 )
   {
     v8 = 325;
   }
@@ -7955,7 +7955,7 @@ LABEL_56:
   {
     if ( v7 )
     {
-      strcpy(v29, (char *)(dword_19306C + 113 * (v0 - 1000)));
+      strcpy(v29, (char *)(stars_19306C + 113 * (v0 - 1000)));
       v30[0] = 0;
       if ( (uint16_t)word_19C5AC <= 1u )
       {
@@ -7974,7 +7974,7 @@ LABEL_56:
               v24 = v10;
               v11 = 337;
             }
-            v12 = sub_7A990(v11);
+            v12 = GetHString_7A990(v11);
             sprintf(v30, v12, v24);
           }
           v3 = 2;
@@ -7982,7 +7982,7 @@ LABEL_56:
         else
         {
           v3 = 1;
-          strcpy(v30, sub_7A990(0x146u));
+          strcpy(v30, GetHString_7A990(0x146u));
         }
       }
       sprintf(v28, "%s%s", v30, v29);
@@ -7990,7 +7990,7 @@ LABEL_56:
     }
     if ( (uint16_t)word_19C5AC > 1u )
     {
-      v9 = sub_7A990(0x94u);
+      v9 = GetHString_7A990(0x94u);
       goto LABEL_33;
     }
     if ( *((_BYTE *)&word_19C164 + v0) )
@@ -8008,7 +8008,7 @@ LABEL_56:
           v25 = v13;
           v14 = 332;
         }
-        v15 = sub_7A990(v14);
+        v15 = GetHString_7A990(v14);
         sprintf(v28, v15, v25);
       }
       v3 = 2;
@@ -8016,7 +8016,7 @@ LABEL_56:
     }
     v8 = 327;
   }
-  v9 = sub_7A990(v8);
+  v9 = GetHString_7A990(v8);
   v3 = 1;
 LABEL_33:
   strcpy(v28, v9);
@@ -8033,8 +8033,8 @@ LABEL_34:
     v16 = &unk_1822A0;
   }
 LABEL_54:
-  sub_120BB5(2, (int)v16);
-  v5 = v32 + (sub_122259() + 2) / 2;
+  SetFontStyle_120BB5(2, (int)v16);
+  v5 = v32 + (GetFontHeight_122259() + 2) / 2;
   v6 = v31;
   goto LABEL_55;
 }
@@ -8042,11 +8042,11 @@ LABEL_54:
 // 9C999: conditional instruction was optimized away because cl.1 is in (1..2)
 // 9C9A0: conditional instruction was optimized away because cl.1==2
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
+// 19306C: using guessed type int stars_19306C;
 // 1992AC: using guessed type char byte_1992AC;
 // 1992AD: using guessed type char byte_1992AD;
-// 19999A: using guessed type int16_t word_19999A;
-// 19999C: using guessed type int16_t word_19999C;
+// 19999A: using guessed type int16_t numStars_19999A;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 19C164: using guessed type int16_t word_19C164;
 // 19C5A0: using guessed type int dword_19C5A0;
@@ -8077,7 +8077,7 @@ int sub_9C9F2( int a1)
 int sub_9CA34(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_12A478(
+  return FlicDraw_12A478(
            102 - *(_WORD *)(intptr_t)*(uint32_t *)(dword_19C598 + 52),
            word_1822B8[a2] + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2),
            *(_DWORD *)(dword_19C598 + 52));
@@ -8090,7 +8090,7 @@ int sub_9CA34(int a1, int a2)
 int sub_9CA6F(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_12A478(
+  return FlicDraw_12A478(
            18,
            word_1822B8[a2] + 84 - *(_WORD *)(*(_DWORD *)(dword_19C598 + 52) + 2),
            *(_DWORD *)(dword_19C598 + 52));
@@ -8129,15 +8129,15 @@ void sub_9CAA0()
   v13 = 0;
   v15 = 2;
   v17 = -1;
-  sub_128AB6(443, 17, 623, 133);
-  sub_12B634();
+  SetWindow_128AB6(443, 17, 623, 133);
+  EnableClipping_12B634();
   v0 = 226;
   if ( word_1999BC == -1 )
     goto LABEL_13;
   v1 = word_1999BC;
   if ( word_1999BC >= 1000 )
   {
-    if ( word_1999BC >= word_19999A + 1000 )
+    if ( word_1999BC >= numStars_19999A + 1000 )
       goto LABEL_7;
     v2 = word_1999BC - 1000;
   }
@@ -8147,13 +8147,13 @@ void sub_9CAA0()
   }
   sub_9BC46(v2);
 LABEL_7:
-  if ( v1 >= 1000 && v1 < word_19999A + 1000 )
+  if ( v1 >= 1000 && v1 < numStars_19999A + 1000 )
     v1 -= 1000;
   sub_911D5(v1, 443, 17, 180, 116, v18, v19, v15, &v14, &v12);
-  v3 = *(char *)(113 * v1 + dword_19306C + 20);
+  v3 = *(char *)(113 * v1 + stars_19306C + 20);
   if ( v3 > -1 )
-    v0 = 6 * *(uint8_t *)((uint8_t*)dword_197F98 + 3753 * v3 + 38) + 212;
-  sub_1297C3(v14 - 1, v12 - 1, 9, 9, 1, v0);
+    v0 = 6 * *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v3 + 38) + 212;
+  DrawFrame_1297C3(v14 - 1, v12 - 1, 9, 9, 1, v0);
 LABEL_13:
   for ( i = 0; i < word_19C5B0; ++i )
   {
@@ -8169,8 +8169,8 @@ LABEL_13:
       sub_9AC79((int16_t)v14, (int16_t)v12, i, v7, v10);
     }
   }
-  sub_12B65C();
-  sub_128BE7();
+  DisableClipping_12B65C();
+  ResetWindow_128BE7();
   sub_90C4F(17, 443, i, 180, 116, v18, v19, v16, (int16_t)v13, v15, v17, 0);   /* wave 184: 9CCAB eax = var_28 = 0 */
   v11 = dword_19C5A0;
   *(_WORD *)(dword_19C5A0 + 23) += 2 * *(char *)(dword_19C5A0 + 25);
@@ -8181,9 +8181,9 @@ LABEL_13:
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
-// 19306C: using guessed type int dword_19306C;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 19999A: using guessed type int16_t word_19999A;
+// 19306C: using guessed type int stars_19306C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 19999A: using guessed type int16_t numStars_19999A;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 19C5A0: using guessed type int dword_19C5A0;
 // 19C5A4: using guessed type int dword_19C5A4;
@@ -8264,7 +8264,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
           v4 = 329;
         else
           v4 = 330;
-        strcpy(v22, sub_7A990(v4));
+        strcpy(v22, GetHString_7A990(v4));
         /* vlna 89: asm `movsx eax, [var_1C4] / call sub_77B42 / push eax` */
         v5 = sub_77B42(v20);
         v2 = sprintf(v21, v22, v5);
@@ -8277,7 +8277,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
   LOWORD(v6) = v0;
   if ( v0 != -1 )
   {
-    v6 = sub_7A3E3(*(_WORD *)(129 * v0 + dword_197F9C + 103), *(_WORD *)(129 * v0 + dword_197F9C + 105));
+    v6 = FindStarAt_7A3E3(*(_WORD *)(129 * v0 + ships_197F9C + 103), *(_WORD *)(129 * v0 + ships_197F9C + 105));
     if ( (int16_t)v6 == -1 )
     {
       LOWORD(v24) = v0;
@@ -8285,8 +8285,8 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
       v25 = v6;
       if ( (int16_t)v6 != -1 )
         goto LABEL_20;
-      v6 = 17 * *(int16_t *)(3753 * word_19999C + (uint8_t*)dword_197F98 + 41);
-      LOWORD(v6) = *(uint8_t *)((uint8_t*)dword_1930D4 + v6 + 2);
+      v6 = 17 * *(int16_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 41);
+      LOWORD(v6) = *(uint8_t *)((uint8_t*)planets_1930D4 + v6 + 2);
     }
     v25 = v6;
 LABEL_20:
@@ -8304,40 +8304,40 @@ LABEL_20:
         v17 = (uint8_t)byte_1992AC;
         v7 = 332;
       }
-      v8 = sub_7A990(v7);
+      v8 = GetHString_7A990(v7);
       sprintf(v23, v8, v17);
       if ( v19 == 1 )
       {
-        strcpy(v22, sub_7A990(0x14Du));
+        strcpy(v22, GetHString_7A990(0x14Du));
         if ( byte_1992AC )
           v9 = v23;
         else
           v9 = &unk_179B78;
         v18 = v9;
         v10 = 113 * (int16_t)v25;
-        v11 = dword_19306C;
+        v11 = stars_19306C;
       }
       else
       {
-        strcpy(v22, sub_7A990(0x14Eu));
+        strcpy(v22, GetHString_7A990(0x14Eu));
         if ( byte_1992AC )
           v12 = v23;
         else
           v12 = &unk_179B78;
         v18 = v12;
         v11 = 113 * (int16_t)v25;
-        v10 = dword_19306C;
+        v10 = stars_19306C;
       }
       v16 = v10 + v11;
       /* vlna 89: asm `movsx eax, [var_1C4] / call sub_77B42 / push eax` */
       v13 = sub_77B42(v20);
       sprintf(v21, v22, v13, v16, v18);
-      v14 = sub_77658((int)v21);   /* wave 182: YES/NO answer was dropped */
+      v14 = ConfirmDialog_77658((int)v21);   /* wave 182: YES/NO answer was dropped */
       if ( v14 )
       {
         sub_FFD08((int16_t *)&v24, v25, &byte_1992A8);
         sub_9CFA8();
-        sub_A1BF4(129 * v0 + dword_197F9C);
+        sub_A1BF4(129 * v0 + ships_197F9C);
       }
       LOWORD(v6) = dword_19C598;
       *(_BYTE *)(dword_19C598 + 274) = 1;
@@ -8347,14 +8347,14 @@ LABEL_20:
 }
 // 77433: using guessed type int sub_77433(_DWORD);
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19306C: using guessed type int dword_19306C;
-// 1930D4: using guessed type int (uint8_t*)dword_1930D4;
+// 19306C: using guessed type int stars_19306C;
+// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 1975C4: using guessed type int dword_1975C4;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 197F9C: using guessed type int dword_197F9C;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 197F9C: using guessed type int ships_197F9C;
 // 1992A8: using guessed type char byte_1992A8;
 // 1992AC: using guessed type char byte_1992AC;
-// 19999C: using guessed type int16_t word_19999C;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C598: using guessed type int dword_19C598;
 // 19C5A0: using guessed type int dword_19C5A0;
 
@@ -8382,17 +8382,17 @@ void sub_9CFA8()
     *(_BYTE *)(dword_19C5A0 + v1 + 26) = -1;
     *(_BYTE *)(v2 + v1 + 27) = -1;
   }
-  for ( j = 0; j < word_199994; ++j )
+  for ( j = 0; j < numShips_199994; ++j )
   {
     v4 = 129 * j;
-    v5 = sub_78E07(*(int16_t *)(v4 + dword_197F9C + 101));
+    v5 = sub_78E07(*(int16_t *)(v4 + ships_197F9C + 101));
     v6 = -1;
-    if ( sub_77FF5(j) == word_19999C
+    if ( sub_77FF5(j) == currentPlayer_19999C
       && v5 > -1
-      && (*(_BYTE *)(v4 + dword_197F9C + 17) == 1 || *(_BYTE *)(v4 + dword_197F9C + 17) == 4) )
+      && (*(_BYTE *)(v4 + ships_197F9C + 17) == 1 || *(_BYTE *)(v4 + ships_197F9C + 17) == 4) )
     {
       v11 = sub_79BEB(j, v5);
-      v7 = dword_197F9C + 129 * j;
+      v7 = ships_197F9C + 129 * j;
       if ( *(_WORD *)(v7 + 36) == 1 )
         v8 = *(_WORD *)(v7 + 28);
       else
@@ -8405,7 +8405,7 @@ void sub_9CFA8()
       if ( v6 > -1 )
       {
         v10 = 28 * v6 + dword_19C5A0;
-        if ( *(_BYTE *)(dword_197F9C + 129 * j + 17) == 1 )
+        if ( *(_BYTE *)(ships_197F9C + 129 * j + 17) == 1 )
           *(_BYTE *)(v10 + 26) = v11;
         else
           *(_BYTE *)(v10 + 27) = v11;
@@ -8415,9 +8415,9 @@ void sub_9CFA8()
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
 // 1975C4: using guessed type int dword_1975C4;
-// 197F9C: using guessed type int dword_197F9C;
-// 199994: using guessed type int16_t word_199994;
-// 19999C: using guessed type int16_t word_19999C;
+// 197F9C: using guessed type int ships_197F9C;
+// 199994: using guessed type int16_t numShips_199994;
+// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 19C5A0: using guessed type int dword_19C5A0;
 
 
@@ -8431,17 +8431,17 @@ int sub_9D0C6()
 
   if ( word_19994C )
   {
-    sub_124D7A();
-    sub_128C32(0, 0, 639, 479, 0);
-    sub_12A478(0, 0, *(_DWORD *)dword_19C598);
-    sub_124E36();
+    SetPageBack_124D7A();
+    Fill_128C32(0, 0, 639, 479, 0);
+    FlicDraw_12A478(0, 0, *(_DWORD *)dword_19C598);
+    CopyBackToOff_124E36();
     word_19994C = 0;
-    sub_124D41();
+    SetPageOff_124D41();
   }
-  sub_128C32(0, 0, 639, 479, 0);
-  sub_12A478(0, 0, *(_DWORD *)dword_19C598);
-  sub_128BE7();
-  sub_12B65C();
+  Fill_128C32(0, 0, 639, 479, 0);
+  FlicDraw_12A478(0, 0, *(_DWORD *)dword_19C598);
+  ResetWindow_128BE7();
+  DisableClipping_12B65C();
   if ( sub_113F8C() == word_19C5AE )
     byte_19C5E7 = 1;
   sub_9A125();
@@ -8453,14 +8453,14 @@ int sub_9D0C6()
   for ( i = 0; i < word_19C5B0 && !byte_19C5E5; ++i )
   {
     v1 = *(int16_t *)((char *)&word_1975D4 + 5 * word_1906C2[6 * *(int16_t *)(dword_19C5A4 + 8 * i + 4)]);
-    v2 = 129 * v1 + dword_197F9C;
+    v2 = 129 * v1 + ships_197F9C;
     if ( *(int16_t *)(v2 + 101) >= 500 && (*(_BYTE *)(v2 + 17) == 1 || *(_BYTE *)(v2 + 17) == 4) )
-      sub_9BC46(*(_WORD *)(dword_197F9C + 129 * v1 + 101));
+      sub_9BC46(*(_WORD *)(ships_197F9C + 129 * v1 + 101));
   }
-  sub_12B753(dword_1822FE, (uint8_t)byte_19C5E0);
-  sub_12A478(454, 386, dword_1822FE);
-  sub_12B753(dword_182302, (uint8_t)byte_19C5E2);
-  result = sub_12A478(454, 413, dword_182302);
+  FlicSetFrame_12B753(dword_1822FE, (uint8_t)byte_19C5E0);
+  FlicDraw_12A478(454, 386, dword_1822FE);
+  FlicSetFrame_12B753(dword_182302, (uint8_t)byte_19C5E2);
+  result = FlicDraw_12A478(454, 413, dword_182302);
   byte_19C5E3 = 0;
   return result;
 }
@@ -8469,7 +8469,7 @@ int sub_9D0C6()
 // 1906C2: using guessed type int16_t word_1906C2[];
 // 1975C4: using guessed type int dword_1975C4;
 // 1975D4: using guessed type int16_t word_1975D4;
-// 197F9C: using guessed type int dword_197F9C;
+// 197F9C: using guessed type int ships_197F9C;
 // 19994C: using guessed type int16_t word_19994C;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 19C598: using guessed type int dword_19C598;
@@ -8548,10 +8548,10 @@ void sub_9D252()
     byte_19C5E0 = 1;
   if ( byte_19C5E9 )
     byte_19C5E2 = 1;
-  sub_1191CA((int)sub_9D0C6, 1);
-  sub_11C2F0();
+  AssignAutoFunction_1191CA((int)sub_9D0C6, 1);
+  ClearFields_11C2F0();
   sub_8F26E(0);
-  sub_1205E6(6, 0, 254);
+  LoadPalette_1205E6(6, 0, 254);
   sub_99A6F();
   sub_9A709(0);
   sub_995D1();
@@ -8571,11 +8571,11 @@ void sub_9D252()
   v5 = *(_WORD *)(v4 + 14);
   *(_BYTE *)(v4 + 24) = 2;
   v6 = v5 - v3 / 2;
-  v7 = dword_192ED4;
+  v7 = mainPool_192ED4;
   *(_WORD *)v4 = v6;
   *(_BYTE *)(v4 + 26) = 1;
   v8 = 0;
-  dword_19C594 = (int)(_DWORD*)sub_110D3C((PoolMemType*)v7, 200);
+  dword_19C594 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)v7, 200);
   do
   {
     v9 = (int16_t)v8;
@@ -8591,10 +8591,10 @@ void sub_9D252()
   {
     if ( (_WORD)v0 )
     {
-      sub_11C2F0();
+      ClearFields_11C2F0();
       sub_1172D4();
       sub_124C08();
-      sub_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)unk_17CF00, 1);
       sub_8F26E((int16_t *)v0);
       sub_1172FC();
       dword_1975C4 = 0;
@@ -8605,7 +8605,7 @@ void sub_9D252()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
     }
     v13 = word_182306;
-    v14 = sub_1171AB(0, v9, (int)v8, (int)v10);
+    v14 = GetInput_1171AB(0, v9, (int)v8, (int)v10);
     v15 = v14;
     v10 = (_DWORD *)v14;
     v16 = sub_114177();
@@ -8666,15 +8666,15 @@ void sub_9D252()
       v31 = -1;
     }
     v32 = 0;
-    for ( i = 0; i < word_19999A && !v32; ++i )
+    for ( i = 0; i < numStars_19999A && !v32; ++i )
     {
       if ( (_WORD)v10 == *(_WORD *)(dword_19C598 + 2 * i + 130) && *(int16_t *)(dword_1975C4 + 8) > 8 )
       {
         v21 = sub_9AA2E(i);
         if ( v21 <= -1 )
         {
-          v27 = dword_19306C + 113 * i;
-          v23 = sub_7A990(0x14Fu);
+          v27 = stars_19306C + 113 * i;
+          v23 = GetHString_7A990(0x14Fu);
           sprintf(v28, v23, v27);
           sub_77433(v28);
         }
@@ -8700,7 +8700,7 @@ void sub_9D252()
     {
       if ( sub_233FA() )
       {
-        v24 = sub_7A990(0x13Fu);
+        v24 = GetHString_7A990(0x13Fu);
         sub_77433(v24);
       }
       else if ( byte_19C5E0 != 2 )
@@ -8718,7 +8718,7 @@ LABEL_55:
     {
       if ( sub_233FA() )
       {
-        v25 = sub_7A990(0x13Fu);
+        v25 = GetHString_7A990(0x13Fu);
         sub_77433(v25);
 LABEL_59:
         byte_19C5E2 = 1;
@@ -8735,7 +8735,7 @@ LABEL_62:
     v12 = dword_19C598;
     if ( *(_BYTE *)(dword_19C598 + 274) )
     {
-      sub_11C2F0();
+      ClearFields_11C2F0();
       sub_995D1();
       v12 = dword_19C598;
       *(_BYTE *)(dword_19C598 + 274) = 0;
@@ -8744,17 +8744,17 @@ LABEL_62:
     {
       if ( byte_19C5E5 )
       {
-        sub_124D41();
+        SetPageOff_124D41();
         sub_9D0C6();
-        sub_124DEC();
-        sub_C5C44();
+        CopyOffToBack_124DEC();
+        FadeIn_C5C44();
         byte_19C5E5 = 0;
       }
       else
       {
-        sub_124D41();
+        SetPageOff_124D41();
         v26 = sub_9D0C6();
-        v12 = sub_1077D(v26, (int16_t)v10, (int)&v31, (int16_t *)v0);
+        v12 = TogglePagesWithAudio_1077D(v26, (int16_t)v10, (int)&v31, (int16_t *)v0);
       }
     }
   }
@@ -8763,11 +8763,11 @@ LABEL_62:
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 182306: using guessed type int16_t word_182306;
 // 182ACE: using guessed type char byte_182ACE;
-// 192ED4: using guessed type int dword_192ED4;
-// 19306C: using guessed type int dword_19306C;
+// 192ED4: using guessed type int mainPool_192ED4;
+// 19306C: using guessed type int stars_19306C;
 // 1975C4: using guessed type int dword_1975C4;
 // 19995E: using guessed type int16_t word_19995E;
-// 19999A: using guessed type int16_t word_19999A;
+// 19999A: using guessed type int16_t numStars_19999A;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 199A06: using guessed type int16_t word_199A06;
 // 199A08: using guessed type int16_t word_199A08;
@@ -8799,7 +8799,7 @@ int sub_9D7EA()
   int16_t v0; // dx
   int result; // eax
 
-  v0 = sub_11438B(0, 0, 639, 479, asc_179BAA, 41);
+  v0 = AddHiddenField_11438B(0, 0, 639, 479, asc_179BAA, 41);
   result = dword_19C7C0;
   *(_WORD *)(dword_19C7C0 + 76) = v0;
   return result;
@@ -8819,14 +8819,14 @@ int sub_9D816( int a1)
   int v9; // [esp+10h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v9 = sub_12484C();
+  v9 = GetRandomSeed_12484C();
   v2 = 0;
   memset(v8, 0, sizeof(v8));
   for ( i = 0; i < 8; ++i )
   {
-    if ( i != a1 && *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + i + 1551) == 1 )
+    if ( i != a1 && *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + i + 1551) == 1 )
       v8[i] = 2;
-    if ( *(_WORD *)(2 * i + (uint8_t*)dword_197F98 + 3753 * a1 + 498) )
+    if ( *(_WORD *)(2 * i + (uint8_t*)players_197F98 + 3753 * a1 + 498) )
       v8[i] = 5;
   }
   if ( *(int16_t *)(dword_19C7C0 + 140) >= 16 )
@@ -8837,21 +8837,21 @@ int sub_9D816( int a1)
   *(_WORD *)(dword_19C7C0 + 138) = v4;
   while ( v5 < *(int16_t *)(dword_19C7C0 + 138) )
   {
-    v6 = sub_FE92D((const uint16_t *)v8, 8);
-    if ( v6 > -1 && v6 < word_199998 && v6 != a1 )
+    v6 = RandomWeightedIndex_FE92D((const uint16_t *)v8, 8);
+    if ( v6 > -1 && v6 < numPlayers_199998 && v6 != a1 )
     {
       ++v2;
-      *(_BYTE *)(v5 + dword_19C7C0 + 142) = *(_BYTE *)(3753 * v6 + (uint8_t*)dword_197F98 + 37);
+      *(_BYTE *)(v5 + dword_19C7C0 + 142) = *(_BYTE *)(3753 * v6 + (uint8_t*)players_197F98 + 37);
     }
     ++v5;
   }
   qsort(dword_19C7C0 + 142, 16, 1, sub_9FFEC);   /* vlna 84: komparator z asm */
   *(_WORD *)(dword_19C7C0 + 138) = v2;
-  return sub_124820(v9);
+  return SetRandomSeed_124820(v9);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
@@ -8861,13 +8861,13 @@ int sub_9D94C( int a1)
   int16_t i; // ax
   int v3; // edx
 
-  for ( i = 0; i < word_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
     ;
-  v3 = sub_12484C();
+  v3 = GetRandomSeed_12484C();
   sub_9FCF0(a1);
-  return sub_124820(v3);
+  return SetRandomSeed_124820(v3);
 }
-// 199996: using guessed type int16_t word_199996;
+// 199996: using guessed type int16_t numColonies_199996;
 
 
 //----- (0009D977) --------------------------------------------------------
@@ -8911,7 +8911,7 @@ int sub_9D977( int a1)
   v7 = a1;
   v8 = dword_19C7C0;
   *(_WORD *)(dword_19C7C0 + 176) = v6;
-  v9 = *(_WORD *)(3753 * a1 + (uint8_t*)dword_197F98 + 514);
+  v9 = *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 514);
   v10 = (uint8_t)byte_199CB2 + 1;
   *(_WORD *)(v8 + 140) = v9;
   *(_WORD *)(v8 + 108) = 2 * v9 / v10;
@@ -8919,7 +8919,7 @@ int sub_9D977( int a1)
   v12 = dword_19C7C0;
   *(_WORD *)(dword_19C7C0 + 160) = v11;
   *(_WORD *)(v12 + 164) = v11;
-  v13 = word_199998 * (20 * ((uint8_t)byte_199CB2 + 1) + 80) - (dword_192FD8 + 30536);
+  v13 = numPlayers_199998 * (20 * ((uint8_t)byte_199CB2 + 1) + 80) - (dword_192FD8 + 30536);
   if ( !*(_WORD *)(v12 + 160) )
     v13 = 0;
   v14 = dword_19C7C0;
@@ -8940,8 +8940,8 @@ int sub_9D977( int a1)
   return result;
 }
 // 192FD8: using guessed type int dword_192FD8;
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 // 199CB2: using guessed type char byte_199CB2;
 // 19C7C0: using guessed type int dword_19C7C0;
 
@@ -8950,18 +8950,18 @@ int sub_9D977( int a1)
 char sub_9DB21( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + 496);
+  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 496);
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009DB39) --------------------------------------------------------
 char sub_9DB39( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + 495);
+  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 495);
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009DB51) --------------------------------------------------------
@@ -8970,11 +8970,11 @@ int sub_9DB51( int a1)
   uint16_t v2; // dx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  sub_1112EC((uint8_t*)dword_192EE8, 293);
-  dword_19C7C0 = (int)(_DWORD*)sub_110CEE(dword_192EE8, 293);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8, 293);
+  dword_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(dword_192EE8, 293);
   sub_9D977(a1);
   v2 = *(_WORD *)(dword_19C7C0 + 174);
-  sub_1113CC((uint8_t*)dword_192EE8, v2);
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8, v2);
   return v2;
 }
 // 192EE8: using guessed type int (uint8_t*)dword_192EE8;
@@ -8986,7 +8986,7 @@ int sub_9DB96()
 {
   char *v0; // eax
 
-  v0 = sub_7A990(0x153u);
+  v0 = GetHString_7A990(0x153u);
   return sub_9E207(*(int16_t *)(dword_19C7C0 + 105), v0, 0, 0);
 }
 // 9E207: using guessed type int sub_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
@@ -9014,7 +9014,7 @@ int sub_9DBDB()
     v0 = 340;
   else
     v0 = 341;
-  v1 = sub_7A990(v0);
+  v1 = GetHString_7A990(v0);
   sprintf(v4, v1, v3);
   return sub_9E207(*(int16_t *)(dword_19C7C0 + 108), v4, sub_9DBBB, 360);
 }
@@ -9032,7 +9032,7 @@ int sub_9DC3F()
   result = dword_19C7C0;
   if ( *(int16_t *)(dword_19C7C0 + 176) > 0 )
   {
-    v1 = sub_7A990(0x156u);
+    v1 = GetHString_7A990(0x156u);
     return sub_9E207(*(int16_t *)(dword_19C7C0 + 176), v1, 0, 0);
   }
   return result;
@@ -9075,10 +9075,10 @@ void sub_9DC76()
   v18 = v0;
   LOWORD(v0) = *(_WORD *)(dword_19C7C0 + 178);
   v19 = v0 + 6;
-  sub_120BB5(4, dword_19C7C0 + 110);
-  sub_120E8C(1);
-  strcpy(v12, sub_7A990(0x157u));
-  v23 = sub_12066F((int)v12);
+  SetFontStyle_120BB5(4, dword_19C7C0 + 110);
+  SetFontCharSpacing_120E8C(1);
+  strcpy(v12, GetHString_7A990(0x157u));
+  v23 = GetStringWidth_12066F((int)v12);
   v17 = 498;
   v1 = *(_WORD *)(dword_19C7C0 + 174);
   i = 140;
@@ -9095,40 +9095,40 @@ void sub_9DC76()
     sprintf(v13, "(%d x %s) %d", *(int16_t *)(dword_19C7C0 + 170), v14, *(int16_t *)(dword_19C7C0 + 174));
   }
   v2 = (int16_t)v18;
-  v3 = sub_12066F((int)v13);
+  v3 = GetStringWidth_12066F((int)v13);
   v4 = (int16_t)v17;
   v22 = v3 + 2;
   v5 = 500 - (v3 + 2);
-  sub_134D2D(v5, (int16_t)v16, (int16_t)v17, v2, 209);
-  sub_134D2D(v5, (int16_t)(v16 + 1), v4, (int16_t)(v18 + 1), 210);
-  sub_134D2D(v5, (int16_t)(v16 + 2), v4, (int16_t)(v18 + 2), 209);
-  sub_122259();
-  v6 = sub_8E5C5(4u, 208, 209);
+  DrawLine_134D2D(v5, (int16_t)v16, (int16_t)v17, v2, 209);
+  DrawLine_134D2D(v5, (int16_t)(v16 + 1), v4, (int16_t)(v18 + 1), 210);
+  DrawLine_134D2D(v5, (int16_t)(v16 + 2), v4, (int16_t)(v18 + 2), 209);
+  GetFontHeight_122259();
+  v6 = BuildColorRamp_8E5C5(4u, 208, 209);
   qmemcpy(v15, v6, sizeof(v15));
   LOWORD(v6) = word_179BCB;
   v20 = v6;
-  v7 = sub_12066F((int)&v20);
+  v7 = GetStringWidth_12066F((int)&v20);
   v21 = v7;
-  sub_120BB5(4, dword_19C7C0 + 110);
+  SetFontStyle_120BB5(4, dword_19C7C0 + 110);
   LOWORD(v4) = v19;
   v8 = i;
-  sub_120E8C(1);
+  SetFontCharSpacing_120E8C(1);
   v9 = v4 + 4;
   v8 += 4;
-  sub_1212B3(v8, v9, (int)v12);
-  sub_120BB5(4, (int)v15);
+  Print_1212B3(v8, v9, (int)v12);
+  SetFontStyle_120BB5(4, (int)v15);
   v10 = v7 + v23 + v8;
-  sub_120E8C(1);
+  SetFontCharSpacing_120E8C(1);
   for ( i = v10; ; i += v21 )
   {
     v11 = i;
     if ( (int16_t)i >= 500 - (int16_t)v22 )
       break;
-    sub_1212B3(i, v9, (int)&v20);
+    Print_1212B3(i, v9, (int)&v20);
   }
-  sub_120BB5(4, dword_19C7C0 + 110);
-  sub_120E8C(1);
-  sub_1212B3(v11, v9, (int)v13);
+  SetFontStyle_120BB5(4, dword_19C7C0 + 110);
+  SetFontCharSpacing_120E8C(1);
+  Print_1212B3(v11, v9, (int)v13);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
@@ -9184,61 +9184,61 @@ void sub_9DEF7(int a1, int a2)
   v30 = v2;
   v24 = v4 + 1;
   v23 = v2 + 3;
-  while ( (int16_t)v27 < word_199998 )
+  while ( (int16_t)v27 < numPlayers_199998 )
   {
     v21 = 3753 * (int16_t)v28;
     v20 = 2 * (int16_t)v27;
-    if ( *(_WORD *)(v20 + (uint8_t*)dword_197F98 + v21 + 498) )
+    if ( *(_WORD *)(v20 + (uint8_t*)players_197F98 + v21 + 498) )
     {
       HIWORD(v5) = HIWORD(dword_19C7C0);
-      v6 = (int16_t *)(intptr_t)*(uint32_t *)(dword_19C7C0 + 4 * *(uint8_t *)((uint8_t*)dword_197F98 + 3753 * (int16_t)v27 + 37) + 12);
+      v6 = (int16_t *)(intptr_t)*(uint32_t *)(dword_19C7C0 + 4 * *(uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)v27 + 37) + 12);
       LOWORD(v5) = v6[1];
       v19 = 3753 * (int16_t)v27;
       v26 = v5;
       v7 = *v6;
       v17 = (int16_t)v29;
       v22 = v3;
-      sub_12A478(v3, v29, (int)v6);
+      FlicDraw_12A478(v3, v29, (int)v6);
       v25 = v26 + v29;
-      sub_128AB6(v22, v17, v7 + v3, (int16_t)(v26 + v29));
-      sub_12B634();
+      SetWindow_128AB6(v22, v17, v7 + v3, (int16_t)(v26 + v29));
+      EnableClipping_12B634();
       sub_120D79(1, dword_19C7C0 + 110);
       sub_120DED(2, 1);
-      sub_120E8C(1);
+      SetFontCharSpacing_120E8C(1);
       sprintf(
         v16,
         "%d.%d",
-        *(uint16_t *)(v20 + v21 + (uint8_t*)dword_197F98 + 498) / 10,
-        *(uint16_t *)(v20 + v21 + (uint8_t*)dword_197F98 + 498) % 10);
+        *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) / 10,
+        *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) % 10);
       v17 = (int16_t)v23;
       v8 = v22 + v7 / 2;
-      sub_1210FD(v8, v23, (int)v16);
+      PrintCentered_1210FD(v8, v23, (int)v16);
       sub_120D79(1, dword_19C7C0 + 110);
       sub_120DED(2, 1);
       v31 = 1;
-      if ( (int16_t)sub_12066F(v19 + (uint8_t*)dword_197F98 + 1) <= v7 )
+      if ( (int16_t)GetStringWidth_12066F(v19 + (uint8_t*)players_197F98 + 1) <= v7 )
       {
-        v12 = v19 + (uint8_t*)dword_197F98 + 1;
+        v12 = v19 + (uint8_t*)players_197F98 + 1;
         v13 = v25;
-        v14 = sub_122259();
-        sub_1210FD(v8, v13 - v14 - 1, v12);
+        v14 = GetFontHeight_122259();
+        PrintCentered_1210FD(v8, v13 - v14 - 1, v12);
       }
       else
       {
         v9 = v25;
-        v10 = (uint8_t*)dword_197F98;
-        v11 = sub_122259();
-        sub_1212B3(v3 + 1, v9 - v11 - 1, v19 + v10 + 1);
+        v10 = (uint8_t*)players_197F98;
+        v11 = GetFontHeight_122259();
+        Print_1212B3(v3 + 1, v9 - v11 - 1, v19 + v10 + 1);
       }
-      sub_128BE7();
-      sub_12B65C();
+      ResetWindow_128BE7();
+      DisableClipping_12B65C();
       v15 = *(_DWORD *)(dword_19C7C0 + 68);
       v17 = (int16_t)v24;
       v18 = (int16_t)(v3 - 1);
-      sub_12A478(v3 - 1, v24, v15);
-      sub_1297C3(v3 - 2, v30, v7 + 3, v26 + 3, 1, 75);
+      FlicDraw_12A478(v3 - 1, v24, v15);
+      DrawFrame_1297C3(v3 - 2, v30, v7 + 3, v26 + 3, 1, 75);
       v3 += v7 + 4;
-      sub_1297C3(v18, v17, v7 + 1, v26 + 1, 1, 15);
+      DrawFrame_1297C3(v18, v17, v7 + 1, v26 + 1, 1, 15);
     }
     ++v27;
   }
@@ -9247,8 +9247,8 @@ void sub_9DEF7(int a1, int a2)
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
@@ -9267,12 +9267,12 @@ void sub_9E17C()
       v0 = 345;
     else
       v0 = 346;
-    v1 = sub_7A990(v0);
+    v1 = GetHString_7A990(v0);
     sprintf(v3, v1, v2);
   }
   else
   {
-    strcpy(v3, sub_7A990(0x158u));
+    strcpy(v3, GetHString_7A990(0x158u));
   }
   sub_9E207(*(int16_t *)(dword_19C7C0 + 118), v3, sub_9DEF7, 360);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
@@ -9292,10 +9292,10 @@ int sub_9E207(int a1, int a2, int (*a3)(void), int a4)
   int v6;     // [var_8]
   int v7;     // eax
 
-  sub_120BB5(4, (int)(intptr_t)(dword_19C7C0 + 0x6E));
-  sub_120E8C(1);
+  SetFontStyle_120BB5(4, (int)(intptr_t)(dword_19C7C0 + 0x6E));
+  SetFontCharSpacing_120E8C(1);
   v5 = *(int16_t *)(dword_19C7C0 + 0xB2);
-  v6 = v5 + sub_122259();   /* 9E23D lea edx, [ebx+eax] */
+  v6 = v5 + GetFontHeight_122259();   /* 9E23D lea edx, [ebx+eax] */
   sub_9EC4A(140, v5, (int16_t)a1, a2);
   *(int16_t *)(dword_19C7C0 + 0xB2) = v6 + 2;
   v7 = (int)dword_19C7C0;
@@ -9319,26 +9319,26 @@ void sub_9E27A()
 
   if ( *(_BYTE *)(dword_19C7C0 + 107) )
   {
-    sub_128C32(0, 0, 639, 479, 0);
+    Fill_128C32(0, 0, 639, 479, 0);
     *(_BYTE *)(dword_19C7C0 + 107) = 0;
   }
-  v0 = sub_12A478(0, 0, *(_DWORD *)(dword_19C7C0 + 4));
+  v0 = FlicDraw_12A478(0, 0, *(_DWORD *)(dword_19C7C0 + 4));
   sub_9E68B();
   v6 = *(int16_t *)(dword_19C7C0 + 160);
-  v1 = sub_7A990(0x15Cu);
+  v1 = GetHString_7A990(0x15Cu);
   sprintf(v7, v1, v6);
   sub_9E207(*(int16_t *)(dword_19C7C0 + 164), v7, sub_9E64A, 360);
   sub_9E17C();
   sub_9DBDB();
-  v2 = sub_7A990(0x15Du);
+  v2 = GetHString_7A990(0x15Du);
   sub_9E207(*(int16_t *)(dword_19C7C0 + 168), v2, 0, 360);
-  v3 = sub_7A990(0x15Bu);
+  v3 = GetHString_7A990(0x15Bu);
   sub_9E207(*(int16_t *)(dword_19C7C0 + 162), v3, 0, 0);
-  v4 = sub_7A990(0x153u);
+  v4 = GetHString_7A990(0x153u);
   sub_9E207(*(int16_t *)(dword_19C7C0 + 105), v4, 0, 0);
   if ( *(int16_t *)(dword_19C7C0 + 176) > 0 )
   {
-    v5 = sub_7A990(0x156u);
+    v5 = GetHString_7A990(0x156u);
     sub_9E207(*(int16_t *)(dword_19C7C0 + 176), v5, 0, 0);
   }
   sub_9DC76();
@@ -9359,7 +9359,7 @@ int sub_9E3AD(void)
   int t2;
   int r3;
 
-  r1 = sub_7A990(347);
+  r1 = GetHString_7A990(347);
   t2 = (int16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)dword_19C7C0 + 162));
   r3 = sub_9E207(t2, r1, 0, 0);
   return r3;
@@ -9492,7 +9492,7 @@ void sub_9E601()
   _BYTE v2[80]; // [esp+0h] [ebp-50h] BYREF
 
   v1 = *(int16_t *)(dword_19C7C0 + 160);
-  v0 = sub_7A990(0x15Cu);
+  v0 = GetHString_7A990(0x15Cu);
   sprintf(v2, v0, v1);
   sub_9E207(*(int16_t *)(dword_19C7C0 + 164), (int)(intptr_t)v2, (int (*)(void))sub_9E64A, 360);   /* wave 184: 9E645 jmp 9DC35 */
 }
@@ -9523,7 +9523,7 @@ int sub_9E664(void)
   int t2;
   int r3;
 
-  r1 = sub_7A990(349);
+  r1 = GetHString_7A990(349);
   t2 = (int16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)dword_19C7C0 + 168));
   r3 = sub_9E207(t2, r1, 0, 360);
   return r3;
@@ -9544,11 +9544,11 @@ int sub_9E68B(void)
 
   v1 = *(int16_t *)(dword_19C7C0 + 0xAC);
   v2 = (int16_t)dword_192FD8;
-  sub_120BB5(4, (int)(intptr_t)(dword_19C7C0 + 0x6E));
-  sub_120E8C(1);
+  SetFontStyle_120BB5(4, (int)(intptr_t)(dword_19C7C0 + 0x6E));
+  SetFontCharSpacing_120E8C(1);
   v2 -= 35000;   /* 9E6B8 sub ebx, 88B8h */
-  v3 = sub_122259();
-  sprintf(v4, sub_7A990(0x15Eu), (int)v2);
+  v3 = GetFontHeight_122259();
+  sprintf(v4, GetHString_7A990(0x15Eu), (int)v2);
   sub_9EC4A(140, 139, v1, (int)(intptr_t)v4);
   *(int16_t *)(dword_19C7C0 + 0xB2) = v3 + 146;
   return (int)dword_19C7C0;
@@ -9561,11 +9561,11 @@ int sub_9E735( int a1)
   uint16_t v1; // bx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = *(_WORD *)((uint8_t*)dword_197F98 + 3753 * a1 + 514);
+  v1 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * a1 + 514);
   *(_WORD *)(dword_19C7C0 + 140) = v1;
   return 2 * v1 / ((uint8_t)byte_199CB2 + 1);
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 // 199CB2: using guessed type char byte_199CB2;
 // 19C7C0: using guessed type int dword_19C7C0;
 
@@ -9576,7 +9576,7 @@ void sub_9E76D()
   int v0; // eax
 
   byte_199F34 = -16;
-  qmemcpy((void *)(dword_19C7C0 + 110), sub_8E5C5(4u, 239, 244), 8u);
+  qmemcpy((void *)(dword_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 239, 244), 8u);
   v0 = dword_19C7C0;
   *(_BYTE *)(dword_19C7C0 + 184) = 3;
   *(_BYTE *)(v0 + 185) = 1;
@@ -9590,10 +9590,10 @@ void sub_9E76D()
 //----- (0009E7C0) --------------------------------------------------------
 void sub_9E7C0()
 {
-  qmemcpy((void *)(dword_19C7C0 + 110), sub_8E5C5(4u, 208, 210), 8u);
-  qmemcpy((void *)(dword_19C7C0 + 128), sub_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)(dword_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)(dword_19C7C0 + 128), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
   byte_199F34 = -13;
-  qmemcpy((void *)(dword_19C7C0 + 120), sub_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)(dword_19C7C0 + 120), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
 // 199F34: using guessed type char byte_199F34;
@@ -9609,9 +9609,9 @@ int sub_9E84C( int a1)
   v1 = 0;
   v2 = 0;
   *(_WORD *)(dword_19C7C0 + 136) = 0;
-  while ( v2 < word_199998 )
+  while ( v2 < numPlayers_199998 )
   {
-    if ( *(_WORD *)(3753 * a1 + (uint8_t*)dword_197F98 + 2 * v2 + 498) )
+    if ( *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 2 * v2 + 498) )
     {
       v1 += 50;
       ++*(_WORD *)(dword_19C7C0 + 136);
@@ -9620,8 +9620,8 @@ int sub_9E84C( int a1)
   }
   return v1;
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
-// 199998: using guessed type int16_t word_199998;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
+// 199998: using guessed type int16_t numPlayers_199998;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
@@ -9633,17 +9633,17 @@ int sub_9E8C7( int a1)
   char *v4; // eax
 
   v2 = 0;
-  for ( i = 0; i < word_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
   {
-    v4 = (char *)(361 * i + (uint8_t*)dword_192B18);
+    v4 = (char *)(361 * i + (uint8_t*)colonies_192B18);
     if ( *v4 == a1 )
       v2 += (uint8_t)v4[10];
   }
   *(_WORD *)(dword_19C7C0 + 160) = v2;
   return v2;   /* wave 181: tail loc_9E89C `mov     eax, ebx` */
 }
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
-// 199996: using guessed type int16_t word_199996;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
+// 199996: using guessed type int16_t numColonies_199996;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
@@ -9658,7 +9658,7 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
   *a3 = 0;
   do
   {
-    if ( *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + v4 + 196) == 3 )
+    if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + v4 + 196) == 3 )
       ++*a2;
     ++v4;
   }
@@ -9666,14 +9666,14 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
   result = 0;
   do
   {
-    if ( *(_BYTE *)((int16_t)result + 3753 * a1 + (uint8_t*)dword_197F98 + 540) )
+    if ( *(_BYTE *)((int16_t)result + 3753 * a1 + (uint8_t*)players_197F98 + 540) )
       ++*a3;
     ++result;
   }
   while ( (int16_t)result < 8 );
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009E973) --------------------------------------------------------
@@ -9692,12 +9692,12 @@ int sub_9E973( int a1)
 int sub_9E993()
 {
   if ( *(_WORD *)(dword_19C7C0 + 160) )
-    return (20 * (int16_t)((uint8_t)byte_199CB2 + 1) + 80) * word_199998 - (int16_t)(dword_192FD8 + 30536);
+    return (20 * (int16_t)((uint8_t)byte_199CB2 + 1) + 80) * numPlayers_199998 - (int16_t)(dword_192FD8 + 30536);
   else
     return 0;
 }
 // 192FD8: using guessed type int dword_192FD8;
-// 199998: using guessed type int16_t word_199998;
+// 199998: using guessed type int16_t numPlayers_199998;
 // 199CB2: using guessed type char byte_199CB2;
 // 19C7C0: using guessed type int dword_19C7C0;
 
@@ -9710,9 +9710,9 @@ int sub_9E9DA( int a1)
   int v4; // eax
 
   v2 = 0;
-  for ( i = 0; i < word_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
   {
-    v4 = 361 * i + (uint8_t*)dword_192B18;
+    v4 = 361 * i + (uint8_t*)colonies_192B18;
     if ( *(char *)v4 == a1 )
     {
       LOWORD(v4) = *(uint8_t *)(v4 + 10);
@@ -9721,8 +9721,8 @@ int sub_9E9DA( int a1)
   }
   return v2;
 }
-// 192B18: using guessed type int (uint8_t*)dword_192B18;
-// 199996: using guessed type int16_t word_199996;
+// 192B18: using guessed type int (uint8_t*)colonies_192B18;
+// 199996: using guessed type int16_t numColonies_199996;
 
 
 //----- (0009EA3B) --------------------------------------------------------
@@ -9738,12 +9738,12 @@ int16_t sub_9EA3B( int a1, int16_t *a2)
   int v10; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  sub_1196F7();
+  DeactivateHelpList_1196F7();
   v3 = 0;
   if ( !sub_9F4AD() )   /* wave 182: 0x9EA4C test al, al */
     sub_9F540();
-  sub_1191CA((int)sub_9E27A, 1);
-  sub_11C2F0();
+  AssignAutoFunction_1191CA((int)sub_9E27A, 1);
+  ClearFields_11C2F0();
   sub_9EB42();
   *(_BYTE *)(dword_19C7C0 + 104) = a1;
   v5 = a1;
@@ -9752,32 +9752,32 @@ int16_t sub_9EA3B( int a1, int16_t *a2)
   sub_9E7C0();
   sub_9D7EA();
   sub_9E9DA(a1);
-  v6 = sub_12484C();
+  v6 = GetRandomSeed_12484C();
   sub_9FCF0(v5);
-  sub_124820(v6);
+  SetRandomSeed_124820(v6);
   sub_9D816(v5);
   v7 = dword_19C7C0 + 107;
   sub_8F1C4((void (*)(int, int))sub_9E27A, (_BYTE *)(dword_19C7C0 + 107), 12);
   LOBYTE(v8) = sub_133237();
   while ( 1 )
   {
-    v9 = sub_1171AB(0, v7, 12, v3);
+    v9 = GetInput_1171AB(0, v7, 12, v3);
     v7 = dword_19C7C0;
     if ( v9 == *(_WORD *)(dword_19C7C0 + 76) )
       v3 = 1;
     if ( (_WORD)v3 )
       break;
-    sub_124D41();
+    SetPageOff_124D41();
     sub_9E27A();
-    v8 = sub_1077D(0, v7, 12, a2);
+    v8 = TogglePagesWithAudio_1077D(0, v7, 12, a2);
   }
-  sub_124D41();
+  SetPageOff_124D41();
   sub_9E27A();
-  sub_124DEC();
+  CopyOffToBack_124DEC();
   sub_124C08();
   word_199A08 = word_199A10;
-  sub_11C2F0();
-  sub_119281();
+  ClearFields_11C2F0();
+  DeactivateAutoFunction_119281();
   return *(_WORD *)(dword_19C7C0 + 174);
 }
 // 199A08: using guessed type int16_t word_199A08;
@@ -9800,23 +9800,23 @@ int sub_9EB42()
   int result; // eax
   int v10; // ebx
 
-  dword_19C7C0 = (int)(_DWORD*)sub_110CEE((PoolMemType*)dword_192ED4, 293);
+  dword_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
   memset(dword_19C7C0, 0, 293);
-  v0 = sub_12DAA4(600, 300);
-  v1 = (_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, v0);
+  v0 = GetPictureBufferSize_12DAA4(600, 300);
+  v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
   *(_DWORD *)(dword_19C7C0 + 8) = v1;
-  sub_12D8F5(600, 300, (int)v1);
-  v2 = sub_12DAA4(50, 50);
-  dword_19C150 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, v2);
-  v3 = sub_126B42((int)off_182314, 0, dword_192ED4);
-  v4 = dword_192ED4;
+  CreateBlankPicture_12D8F5(600, 300, (int)v1);
+  v2 = GetPictureBufferSize_12DAA4(50, 50);
+  dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
+  v3 = LbxReloadNext_126B42((int)off_182314, 0, mainPool_192ED4);
+  v4 = mainPool_192ED4;
   *(_DWORD *)(dword_19C7C0 + 4) = v3;
   v5 = 2;
   v6 = 0;
-  *(_DWORD *)(dword_19C7C0 + 68) = sub_126B42((int)off_182314, 1, v4);
+  *(_DWORD *)(dword_19C7C0 + 68) = LbxReloadNext_126B42((int)off_182314, 1, v4);
   do
   {
-    v7 = sub_126B42((int)off_182314, v5++, dword_192ED4);
+    v7 = LbxReloadNext_126B42((int)off_182314, v5++, mainPool_192ED4);
     v8 = v7;
     result = dword_19C7C0;
     v10 = 4 * (int16_t)v6++;
@@ -9827,7 +9827,7 @@ int sub_9EB42()
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
 // 182314: using guessed type char *off_182314;
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 19C150: using guessed type int dword_19C150;
 // 19C7C0: using guessed type int dword_19C7C0;
 
@@ -9836,9 +9836,9 @@ int sub_9EB42()
 char sub_9EC32( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)dword_197F98 + 497);
+  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 497);
 }
-// 197F98: using guessed type int (uint8_t*)dword_197F98;
+// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009EC4A) --------------------------------------------------------
@@ -9918,28 +9918,28 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
   v32 = a2;   /* wave 184: push edx in the prologue */
   v31 = a3;   /* wave 184: push ebx in the prologue */
   v30 = a4;   /* wave 184: push ecx in the prologue */
-  v25 = sub_8E5C5(4u, 208, 209);
+  v25 = BuildColorRamp_8E5C5(4u, 208, 209);
   qmemcpy((char *)&a23 + 2, v25, 8u);
   LOWORD(v25) = word_179BCB;
   *(_DWORD *)((char *)&a25 + 6) = v25;
-  v26 = sub_12066F((int)&a25 + 6);
+  v26 = GetStringWidth_12066F((int)&a25 + 6);
   *(_DWORD *)((char *)&a25 + 10) = v26;
   strcpy(v35, v30);
-  *(_DWORD *)((char *)&a25 + 2) = sub_12066F((int)v35);
+  *(_DWORD *)((char *)&a25 + 2) = GetStringWidth_12066F((int)v35);
   sprintf(num9EC4A, "%d", v31);
-  *(_DWORD *)((char *)&a25 + 14) = sub_12066F((int)num9EC4A) + 3;
+  *(_DWORD *)((char *)&a25 + 14) = GetStringWidth_12066F((int)num9EC4A) + 3;
   v27 = v32 + 4;
-  sub_120BB5(4, dword_19C7C0 + 110);
-  sub_120E8C(1);
-  sub_1212B3(v33 + 4, v32 + 4, (int)v35);
-  sub_120BB5(4, (int)&a23 + 2);
+  SetFontStyle_120BB5(4, dword_19C7C0 + 110);
+  SetFontCharSpacing_120E8C(1);
+  Print_1212B3(v33 + 4, v32 + 4, (int)v35);
+  SetFontStyle_120BB5(4, (int)&a23 + 2);
   v28 = v26 + WORD1(a25) + v33 + 4;
-  sub_120E8C(1);
+  SetFontCharSpacing_120E8C(1);
   for ( i = v28; i < 499 - SHIWORD(a25); i += WORD5(a25) )
-    sub_1212B3(i, v27, (int)&a25 + 6);
-  sub_120BB5(4, dword_19C7C0 + 110);
-  sub_120E8C(1);
-  return sub_1210B7(499, v27, (int)num9EC4A);
+    Print_1212B3(i, v27, (int)&a25 + 6);
+  SetFontStyle_120BB5(4, dword_19C7C0 + 110);
+  SetFontCharSpacing_120E8C(1);
+  return PrintRight_1210B7(499, v27, (int)num9EC4A);
 #undef a5
 #undef a6
 #undef a7
@@ -9974,40 +9974,40 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
 //----- (0009ED88) --------------------------------------------------------
 int16_t sub_9ED88( int a1)
 {
-  sub_1112EC(dword_192ED4, 293);
-  dword_19C7C0 = (int)(_DWORD*)sub_110D3C((PoolMemType*)dword_192ED4, 293);
+  MarkBlock_1112EC(mainPool_192ED4, 293);
+  dword_19C7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 293);
   memset(dword_19C7C0, 0, 293);
   *(_BYTE *)(dword_19C7C0 + 104) = a1;
   sub_9D977(a1);
-  sub_1113CC(dword_192ED4, 0);
+  ReleaseBlock_1113CC(mainPool_192ED4, 0);
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return *(_WORD *)(dword_19C7C0 + 174);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
 //----- (0009EDE1) --------------------------------------------------------
-int sub_9EDE1()
+int LoadScoreGraphics_9EDE1()
 {
   _DWORD *v0; // eax
   int v1; // ebx
   _DWORD *v2; // edx
   int result; // eax
 
-  dword_19C7C0 = (int)(_DWORD*)sub_110CEE((PoolMemType*)dword_192ED4, 293);
+  dword_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
   memset(dword_19C7C0, 0, 293);
-  v0 = sub_126B42((int)aScoreLbx, 15, dword_192ED4);
-  v1 = dword_192ED4;
+  v0 = LbxReloadNext_126B42((int)aScoreLbx, 15, mainPool_192ED4);
+  v1 = mainPool_192ED4;
   *(_DWORD *)(dword_19C7C0 + 72) = v0;
-  v2 = sub_126B42((int)aScoreLbx, 16, v1);
+  v2 = LbxReloadNext_126B42((int)aScoreLbx, 16, v1);
   result = dword_19C7C0;
   *(_DWORD *)dword_19C7C0 = v2;
   return result;
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192ED4: using guessed type int dword_192ED4;
+// 192ED4: using guessed type int mainPool_192ED4;
 // 19C7C0: using guessed type int dword_19C7C0;
 
 
@@ -10044,21 +10044,21 @@ void sub_9EE43()
   {
     v15 = *(_WORD *)(dword_19C7C0 + 4 * i + 255);
     sub_8FDA1((int)&byte_19C6F8[20 * v15], dword_19C7C0 + 110, 4, 2, -1, 67, 1);
-    if ( sub_8F64C() < v0 )
-      v0 = sub_8F64C();
+    if ( GetFontStyle_8F64C() < v0 )
+      v0 = GetFontStyle_8F64C();
     if ( sub_8F645() < v17 )
       v17 = sub_8F645();
     sub_8FDA1((int)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v15], dword_19C7C0 + 110, 4, 2, -1, 86, 1);
-    if ( sub_8F64C() < v0 )
-      v0 = sub_8F64C();
+    if ( GetFontStyle_8F64C() < v0 )
+      v0 = GetFontStyle_8F64C();
     if ( sub_8F645() < v18 )
       v18 = sub_8F645();
   }
   if ( *(_BYTE *)(dword_19C7C0 + 107) || *(char *)(dword_19C7C0 + 187) < -2 )
   {
     *(_BYTE *)(dword_19C7C0 + 187) = -1;
-    sub_128C32(0, 0, 639, 479, 0);
-    sub_12A478(0, 0, *(_DWORD *)(dword_19C7C0 + 72));
+    Fill_128C32(0, 0, 639, 479, 0);
+    FlicDraw_12A478(0, 0, *(_DWORD *)(dword_19C7C0 + 72));
     word_19994C = 0;
   }
   v20 = 0;
@@ -10081,59 +10081,59 @@ void sub_9EE43()
       *(_BYTE *)(dword_19C7C0 + v5 + 120) = v6;
     }
     while ( (int16_t)v3 < 8 );
-    sub_120BB5(4, v4 + 120);
-    sub_120E8C(1);
-    sub_128AB6(164, v19, 281, (int16_t)(v19 + 20));
-    sub_12B634();
-    sub_1212B3(164, v19, (int)&byte_19C5FE[20 * v21]);
-    if ( byte_199CAE )
+    SetFontStyle_120BB5(4, v4 + 120);
+    SetFontCharSpacing_120E8C(1);
+    SetWindow_128AB6(164, v19, 281, (int16_t)(v19 + 20));
+    EnableClipping_12B634();
+    Print_1212B3(164, v19, (int)&byte_19C5FE[20 * v21]);
+    if ( language_199CAE )
     {
-      sub_120BB5(v0, dword_19C7C0 + 120);
-      sub_120E8C(v17);
+      SetFontStyle_120BB5(v0, dword_19C7C0 + 120);
+      SetFontCharSpacing_120E8C(v17);
     }
-    sub_128AB6(292, v19, 354, (int16_t)(v19 + 20));
-    sub_12B634();
-    v7 = sub_122259();
-    sub_1212B3(292, v19 + 16 - v7, (int)&byte_19C6F8[20 * v21]);
-    if ( byte_199CAE )
+    SetWindow_128AB6(292, v19, 354, (int16_t)(v19 + 20));
+    EnableClipping_12B634();
+    v7 = GetFontHeight_122259();
+    Print_1212B3(292, v19 + 16 - v7, (int)&byte_19C6F8[20 * v21]);
+    if ( language_199CAE )
     {
-      sub_120BB5(v0, dword_19C7C0 + 120);
-      sub_120E8C(v18);
+      SetFontStyle_120BB5(v0, dword_19C7C0 + 120);
+      SetFontCharSpacing_120E8C(v18);
     }
-    sub_128AB6(364, v19, 449, (int16_t)(v19 + 20));
-    sub_12B634();
+    SetWindow_128AB6(364, v19, 449, (int16_t)(v19 + 20));
+    EnableClipping_12B634();
     v8 = (char *)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v21];
-    v9 = sub_122259();
-    sub_1212B3(364, v19 + 16 - v9, (int)v8);
-    if ( byte_199CAE )
+    v9 = GetFontHeight_122259();
+    Print_1212B3(364, v19 + 16 - v9, (int)v8);
+    if ( language_199CAE )
     {
-      sub_120BB5(4, dword_19C7C0 + 120);
-      sub_120E8C(1);
+      SetFontStyle_120BB5(4, dword_19C7C0 + 120);
+      SetFontCharSpacing_120E8C(1);
     }
     v10 = (int16_t)(v19 + 20);
     v19 += 29;
-    sub_128AB6(458, v2, 500, v10);
-    sub_12B634();
+    SetWindow_128AB6(458, v2, 500, v10);
+    EnableClipping_12B634();
     ++v20;
     sub_121153(500, v2, word_19C6C6[v21], v10);
   }
   while ( v20 < 10 );
-  sub_128BE7();
-  sub_12B65C();
+  ResetWindow_128BE7();
+  DisableClipping_12B65C();
   if ( !*(_BYTE *)(dword_19C7C0 + 107) )
   {
-    sub_128AB6(0, 0, 640, 480);
-    sub_12B634();
-    v11 = sub_123ABA();
-    v12 = sub_123AE7();
+    SetWindow_128AB6(0, 0, 640, 480);
+    EnableClipping_12B634();
+    v11 = GetMouseX_123ABA();
+    v12 = GetMouseY_123AE7();
     v13 = v12;
     if ( v11 > 636 )
       v11 = 636;
     if ( v12 > 476 )
       v13 = 476;
-    sub_12A478(v11, v13, *(_DWORD *)dword_19C7C0);
-    sub_128BE7();
-    sub_12B65C();
+    FlicDraw_12A478(v11, v13, *(_DWORD *)dword_19C7C0);
+    ResetWindow_128BE7();
+    DisableClipping_12B65C();
   }
   if ( word_19C7C4 > -1 && word_19C7C4 < 10 )
   {
@@ -10161,7 +10161,7 @@ LABEL_41:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 // 19994C: using guessed type int16_t word_19994C;
-// 199CAE: using guessed type char byte_199CAE;
+// 199CAE: using guessed type char language_199CAE;
 // 19C6C6: using guessed type int16_t word_19C6C6[];
 // 19C7C0: using guessed type int dword_19C7C0;
 // 19C7C4: using guessed type int16_t word_19C7C4;
@@ -10182,12 +10182,12 @@ void sub_9F286( int a1, int a2, int a3, int a4)
   int v13; // eax
 
   word_19C7C4 = a1;
-  strcpy(byte_19C7C6, (char *)sub_CDF5C(545));
-  strcpy(byte_19C7D5, (char *)sub_CDF5C(280));
-  strcpy(byte_19C7E4, (char *)sub_CDF5C(190));
-  strcpy(byte_19C7F3, (char *)sub_CDF5C(318));
+  strcpy(byte_19C7C6, (char *)GetEString_CDF5C(545));
+  strcpy(byte_19C7D5, (char *)GetEString_CDF5C(280));
+  strcpy(byte_19C7E4, (char *)GetEString_CDF5C(190));
+  strcpy(byte_19C7F3, (char *)GetEString_CDF5C(318));
   v4 = 0;
-  strcpy((char *)word_19C802, (char *)sub_CDF5C(328));
+  strcpy((char *)word_19C802, (char *)GetEString_CDF5C(328));
   if ( sub_9F4AD() )   /* wave 182: 0x9F31F test al, al */
     v6 = word_19C5FC;
   else
@@ -10195,11 +10195,11 @@ void sub_9F286( int a1, int a2, int a3, int a4)
   if ( v6 != 130 )
     sub_9F540();
   sub_113E92();
-  sub_1196F7();
+  DeactivateHelpList_1196F7();
   sub_9F4AD();
   HIWORD(v7) = 0;
-  sub_1191CA((int)sub_9EE43, 1);
-  sub_9EDE1();
+  AssignAutoFunction_1191CA((int)sub_9EE43, 1);
+  LoadScoreGraphics_9EDE1();
   sub_9F981();
   *(_WORD *)(dword_19C7C0 + 78) = -1000;
   while ( 1 )
@@ -10207,7 +10207,7 @@ void sub_9F286( int a1, int a2, int a3, int a4)
     v8 = dword_19C7C0;
     LOWORD(v7) = *(_WORD *)(dword_19C7C0 + 78);
     *(_WORD *)(dword_19C7C0 + 82) = v7;
-    v9 = sub_1171AB(v8, v7, v4, a4);
+    v9 = GetInput_1171AB(v8, v7, v4, a4);
     v10 = (uint16_t)sub_114177();
     v11 = dword_19C7C0;
     *(_WORD *)(dword_19C7C0 + 78) = v10;
@@ -10240,19 +10240,19 @@ void sub_9F286( int a1, int a2, int a3, int a4)
     while ( (int16_t)v7 < 10 );
     if ( (_WORD)v4 )
     {
-      sub_C5BB9();
+      FadeOut_C5BB9();
       word_199A08 = word_199A10;
-      sub_11C2F0();
-      sub_119281();
+      ClearFields_11C2F0();
+      DeactivateAutoFunction_119281();
       // vlna 58: `JUMPOUT` je NO-OP, takze se po kliknuti neodeslo zpet do
       // menu - smycka bezela dal a prekreslovala uz UVOLNENOU obrazovku
-      // (sub_C5BB9/sub_11C2F0/sub_119281 jsou uklid), coz uzivatel videl jako
+      // (FadeOut_C5BB9/ClearFields_11C2F0/DeactivateAutoFunction_119281 jsou uklid), coz uzivatel videl jako
       // CERNOU OBRAZOVKU. `loc_9D946` je jen epilog -> navrat.
       return;
     }
-    sub_124D41();
+    SetPageOff_124D41();
     sub_9EE43();
-    sub_1077D(0, v7, v4, word_19C802);
+    TogglePagesWithAudio_1077D(0, v7, v4, word_19C802);
   }
 }
 // 199A08: using guessed type int16_t word_199A08;

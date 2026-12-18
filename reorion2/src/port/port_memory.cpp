@@ -104,7 +104,7 @@ void Shutdown()
         // OCEKAVANY - puvodni DOS kod trvale zive bloky (resource buffer
         // 0x64000, VGA stranky, fonty...) NIKDY neuvolnoval a spolehal na
         // zanik procesu (v celem dumpu neexistuje jedine nfree na tyto
-        // globaly, exit retez sub_113DBD jen resetuje mys/video/AIL).
+        // globaly, exit retez ShutdownSystems_113DBD jen resetuje mys/video/AIL).
         // Vyznam ma tento report pro bloky, ktere by rostly BEHEM hrani.
         std::fprintf(stderr, "  (pozn.: trvale bloky hry se pri exitu neuvolnuji ani v originale - viz PROGRESS.md vlna 14)\n");
     }

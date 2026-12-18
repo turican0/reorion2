@@ -14,9 +14,9 @@ extern int g_orion150;
 /* 1009B main__0: call sub_107E6 -> sub_1E0824 (/monsters= default from the config, sub_1E6B83 after) */
 char Hook150_MonstersSetting(void);
 int sub_1E6B83(int a1);
-/* 10125 main__0: call sub_1205E6 -> sub_1E2BDA (byte 23F9E3: the exit restores the video mode) */
+/* 10125 main__0: call LoadPalette_1205E6 -> sub_1E2BDA (byte 23F9E3: the exit restores the video mode) */
 void Hook150_VideoReady(void);
-/* every former call of sub_126487 -> sub_16957E (1E2BA8, 1FEA6F): normal = the four ends of a normal run */
+/* every former call of ExitWithMessage_126487 -> sub_16957E (1E2BA8, 1FEA6F): normal = the four ends of a normal run */
 void Hook150_Exit(char *msg, int normal);
 /* address in the 1.50 block data (0x22A600..) */
 uint8_t *Hook150_Eseg(uint32_t addr);
@@ -26,18 +26,18 @@ int Hook150_CodeByte(uint32_t addr, int value131);
 /* 1E33D1: word_19990E = sub_74F51(word_192248[word_1999D8]), word_199960 = -1 (after sub_82DFF) */
 void Hook150_1E33D1(void);
 /* text of the draw calls: NULL / "" -> "", one letter -> lower case (sub_1E02A2, 1E02CE, 1E028A, 1E02E6,
-   1E02FE). No effect, so not wired: 1E0276 (sub_114C72) and 1E02BA (sub_1146FD) drop the result,
+   1E02FE). No effect, so not wired: 1E0276 (AddHotKey_114C72) and 1E02BA (AddCircleField_1146FD) drop the result,
    1E0316 (sub_11C83D) rewrites stack argument 7, which the function never reads */
 char *sub_1E6D6F(char *result);
-unsigned int sub_11438B_131(int a1, int a2, int a3, int a4, uint8_t *a5, int a6);
+unsigned int AddHiddenField_11438B_131(int a1, int a2, int a3, int a4, uint8_t *a5, int a6);
 
 /* The 1.31 bodies of the game functions 1.50 hooks at every call: the wrapper (same name, orion150_hooks.c)
    runs the hook, the block and the unhooked call sites call these */
-int sub_12C2C6_131(int result);
+int ReleaseTime_12C2C6_131(int result);
 char sub_6F11C_131(int a1);
 int sub_E0B4F_131(int16_t *a1, int a2);
 int sub_E0C1D_131(char *a1, int a2);
-int sub_93D4B_131(int a1, int a2);
+int GetLeaderLevel_93D4B_131(int a1, int a2);
 int16_t sub_E938C_131(int a1, int a2, int a3, int a4, uint8_t *a5, int a6);
 int sub_6E1A0_131(int a1, int *a2);
 char sub_34454_131(int a1, uint16_t *a2, uint16_t *a3);
@@ -61,9 +61,9 @@ int sub_2C129_131(int a1, int a2);
 int sub_CD435_131(int16_t *a1);
 uint32_t *sub_126F3B_131(int a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7);
 uint32_t *sub_12816C_131(int a1, int a2, int a3, int *a4);
-uint32_t *sub_126CEB_131(int a1, int a2, int a3, int a4);
+uint32_t *LbxLoadEntry_126CEB_131(int a1, int a2, int a3, int a4);
 int sub_127233_131(int a1, int a2, int a3, int a4);
-int sub_13AD33_131(int16_t *a1, int a2);
+int OpenStreamFile_13AD33_131(int16_t *a1, int a2);
 void sub_98282_131(int a1, int a2, int a3);
 int sub_980DB_131(int a1, int a2, uint16_t *a3);
 int16_t sub_82DFF_131(int16_t *a1, int16_t *a2, int a3);

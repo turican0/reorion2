@@ -506,7 +506,7 @@ void sub_1EB84B(int64_t a1, int64_t a2, int a3, int a4, int a5, char *a6)
   char *msg = (char *)(intptr_t)(int)(a1 >> 32);
 
   if ( BYTE1(dword_23F992[20]) )
-    sub_113DBD();
+    ShutdownSystems_113DBD();
   if ( msg )
   {
     if ( code )
@@ -543,7 +543,7 @@ int sub_1EC97B(char *a1)
   w125 = *(uint16_t *)(a1 + 293);
   if ( v3 != w12C + w125 )
   {
-    sub_1EC907(0, EINT150(0x2500A9), (int)((uint8_t *)a1 - (uint8_t *)dword_192B18) / 361, w125, w12C, v3);
+    sub_1EC907(0, EINT150(0x2500A9), (int)((uint8_t *)a1 - (uint8_t *)colonies_192B18) / 361, w125, w12C, v3);
     if ( !byte_2407BE[0] )
     {
       byte_2407BE[0] = 1;
@@ -577,7 +577,7 @@ int sub_1EC97B(char *a1)
     }
   }
   *(_WORD *)(a1 + 300) = 0;
-  result = (uint8_t *)dword_197F98 + 3753 * *a1;
+  result = (uint8_t *)players_197F98 + 3753 * *a1;
   *(_DWORD *)(result + 50) += refund;
   return (int)(intptr_t)result;
 }
@@ -592,7 +592,7 @@ int *sub_1EE5AF(unsigned int a1)
   unsigned int v6[32];
 
   a1 = (uint16_t)a1;
-  v2 = (uint8_t *)dword_192B18 + 361 * dword_19F7A8;
+  v2 = (uint8_t *)colonies_192B18 + 361 * curColony_19F7A8;
   v3 = (uint16_t)sub_E0DD6((char *)v2, *(int16_t *)(v2 + 277));
   w125 = *(uint16_t *)(v2 + 293);
   w12C = *(uint16_t *)(v2 + 300);

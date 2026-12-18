@@ -78,10 +78,10 @@ static void PortCtl_BlockWatch()
     };
     static long frame = 0;
     ++frame;
-    const void* bases[4] = { (const void *)(intptr_t)dword_19306C,
-                             (const void *)(uint8_t*)dword_192B18,
-                             (const void *)(uint8_t*)dword_197F98,
-                             (const void *)(intptr_t)dword_1930DC };
+    const void* bases[4] = { (const void *)(intptr_t)stars_19306C,
+                             (const void *)(uint8_t*)colonies_192B18,
+                             (const void *)(uint8_t*)players_197F98,
+                             (const void *)(intptr_t)leaders_1930DC };
     for (int i = 0; i < 4; ++i) {
         const unsigned char* p = (const unsigned char *)bases[i];
         if (!p) continue;

@@ -52,9 +52,9 @@ std::size_t GetLiveAllocationCount();
 // ---------------------------------------------------------------------
 // Emulovany ROZPOCET pameti (vlna 11). Puvodni DOS/Watcom nmalloc SELHAL
 // (vratil NULL), kdyz dosla pamet stroje - hra na tom aktivne stavi:
-// sondovaci smycky "alokuj rostouci velikost, dokud to jde" (sub_110FE7,
+// sondovaci smycky "alokuj rostouci velikost, dokud to jde" (GetLinearSpaceFree_110FE7,
 // "Linear space remaining") a vypocet "kolik pameti si smim vzit"
-// (sub_110F89 = DPMI info + memavl, hra si pak nechava jen malou rezervu).
+// (GetFreeMemoryKb_110F89 = DPMI info + memavl, hra si pak nechava jen malou rezervu).
 // Moderni malloc prakticky neselze (virtualni pamet) -> sondovaci smycka
 // by rostla DONEKONECNA a memavl-stub vracejici 0 posilal hru do
 // "Insufficient Memory!" vetve. Proto Alloc/Realloc pri zapnute evidenci

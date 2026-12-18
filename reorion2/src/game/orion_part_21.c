@@ -238,7 +238,7 @@ int sub_13DFBF( int a1, int a2, unsigned int a3, unsigned int a4)
 
 
 //----- (0013E186) --------------------------------------------------------
-int sub_13E186(int a1, int a2)
+int NetLog_13E186(int a1, int a2)
 {
   int result; // eax
   char v3[500]; // [esp+0h] [ebp-1F8h] BYREF
@@ -249,7 +249,7 @@ int sub_13E186(int a1, int a2)
     dword_1849E6 = fopen(aLownetLog, aA);
   vsprintf(v3, a1, &v4);
   if ( fprintf(dword_1849E6, "%s", v3) == -1 )
-    sub_126487(aLownetLogError, a1);
+    ExitWithMessage_126487(aLownetLogError, a1);
   fclose(dword_1849E6);
     result = fopen(aLownetLog, aA);
   dword_1849E6 = result;
@@ -287,10 +287,10 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   v13 = 0;
   word_1C0E34 = 0;
   v21 = -1;
-  v9 = HIWORD(dword_1B3E82);
-  LOWORD(a1) = word_1B3EA6;
+  v9 = HIWORD(fontHeight_1B3E82);
+  LOWORD(a1) = fontCharSpacing_1B3EA6;
   v10 = a1;
-  LOWORD(a1) = word_1B3EA2;
+  LOWORD(a1) = fontLineSpacing_1B3EA2;
   v11 = a1;
   while ( *(_BYTE *)(a4 + (int16_t)v13) )
   {
@@ -401,9 +401,9 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   return 0;
 }
 // 1849EE: using guessed type int16_t word_1849EE;
-// 1B3E82: using guessed type int dword_1B3E82;
-// 1B3EA2: using guessed type int16_t word_1B3EA2;
-// 1B3EA6: using guessed type int16_t word_1B3EA6;
+// 1B3E82: using guessed type int fontHeight_1B3E82;
+// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
+// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
 // 1C0AF4: using guessed type int16_t word_1C0AF4[4];
 // 1C0AFC: using guessed type int16_t word_1C0AFC[3];
 // 1C0B04: using guessed type int16_t word_1C0B04[3];
@@ -450,7 +450,7 @@ int sub_13EE7E( int a1, int a2, int a3, int a4, int a5)
       sub_125CE1();
       for ( j = i + a2; j <= a4; j += a5 )
         sub_138CEE(a1, j, a3, j);
-      sub_124ECB();
+      TogglePages_124ECB();
     }
     return sub_124BCF();
   }
@@ -474,9 +474,9 @@ bool sub_13F486()
   if ( !dword_184A54 )
   {
     sub_15421D((unsigned int)sub_13F486, (unsigned int)sub_144305);
-    sub_1543A1((unsigned int)&dword_1C0E54, 4);
-    sub_1543A1((unsigned int)&dword_1C0E58, 4);
-    sub_1543A1((unsigned int)&dword_1C0E50, 4);
+    sub_1543A1((unsigned int)&ailLogEnabled_1C0E54, 4);
+    sub_1543A1((unsigned int)&ailLogNested_1C0E58, 4);
+    sub_1543A1((unsigned int)&ailLogFile_1C0E50, 4);
     sub_1543A1((unsigned int)&dword_1C0E38, 4);
     sub_1543A1((unsigned int)&dword_1C0E48, 4);
     sub_1543A1((unsigned int)&dword_1C0E44, 4);
@@ -492,9 +492,9 @@ bool sub_13F486()
 // 1C0E44: using guessed type int dword_1C0E44;
 // 1C0E48: using guessed type int dword_1C0E48;
 // 1C0E4C: using guessed type int dword_1C0E4C;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013F52E) --------------------------------------------------------
@@ -541,30 +541,30 @@ int sub_13F59A()
   v1 = dword_1C0E44;
   v2 = dword_1C0E4C;
   sub_154D8D();
-  if ( dword_1C0E40 == 1 )
+  if ( ailCallDepth_1C0E40 == 1 )
   {
-    fprintf(dword_1C0E50, "[%.02u:%.02u:%.02u.%.02u] ", v6, v0, v1, v2);
+    fprintf(ailLogFile_1C0E50, "[%.02u:%.02u:%.02u.%.02u] ", v6, v0, v1, v2);
   }
   else
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
+      fprintf(ailLogFile_1C0E50, " ");
   }
-  for ( j = 1; j < dword_1C0E40; ++j )
-    fprintf(dword_1C0E50, &unk_17B145);
+  for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+    fprintf(ailLogFile_1C0E50, &unk_17B145);
   return 1;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
 // 1C0E38: using guessed type int dword_1C0E38;
-// 1C0E40: using guessed type int dword_1C0E40;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
 // 1C0E44: using guessed type int dword_1C0E44;
 // 1C0E48: using guessed type int dword_1C0E48;
 // 1C0E4C: using guessed type int dword_1C0E4C;
-// 1C0E50: using guessed type int dword_1C0E50;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
 
 
 //----- (0013F640) --------------------------------------------------------
-void sub_13F640()
+void AilStartup_13F640()
 {
   char *v0; // edx
   int v1; // eax
@@ -574,32 +574,32 @@ void sub_13F640()
 
   sub_13F486();
   LOWORD(v0) = 0;
-  dword_1C0E54 = 0;
-  dword_1C0E58 = 0;
+  ailLogEnabled_1C0E54 = 0;
+  ailLogNested_1C0E58 = 0;
   v1 = getenv(aAilDebug);
   v2 = v1;
   if ( !v1 )
     goto LABEL_2;
   if ( getenv(aAilSysDebug) )
-    dword_1C0E58 = 1;
+    ailLogNested_1C0E58 = 1;
   v0 = aWT;
     v1 = fopen(v2, aWT);   /* 13F68B edx = aWT "w+t" */
-  dword_1C0E50 = v1;
+  ailLogFile_1C0E50 = v1;
   if ( v1 )
   {
     if ( isatty(*(_DWORD *)(v1 + 16), aWT) )
-      setbuf(dword_1C0E50, 0);
+      setbuf(ailLogFile_1C0E50, 0);
     v3 = time(&v4);
     LODWORD(v3) = ((int(*)())(void*)localtime)((int)&v4, (time_t *)HIDWORD(v3));
     LODWORD(v3) = ((int(*)())(void*)asctime)(v3, (struct tm *)HIDWORD(v3));
     WORD2(v3) = v3;
     strcpy(byte_1C0E5C, v3);
     byte_1C0E74 = 0;
-    fprintf(dword_1C0E50, "-------------------------------------------------------------------------------\n");
-    fprintf(dword_1C0E50, "Audio Interface Library application usage script generated by AIL V%s\n", a302);
-    fprintf(dword_1C0E50, "Start time: %s\n", byte_1C0E5C);
+    fprintf(ailLogFile_1C0E50, "-------------------------------------------------------------------------------\n");
+    fprintf(ailLogFile_1C0E50, "Audio Interface Library application usage script generated by AIL V%s\n", a302);
+    fprintf(ailLogFile_1C0E50, "Start time: %s\n", byte_1C0E5C);
     LODWORD(v3) = fprintf(
-                    dword_1C0E50,
+                    ailLogFile_1C0E50,
                     "-------------------------------------------------------------------------------\n\n");
     sub_155F76(v3, WORD2(v3));
     dword_1C0E38 = 0;
@@ -609,11 +609,11 @@ void sub_13F640()
     dword_1C0E3C = sub_155542((int)sub_13F52E);
     sub_1556D4(dword_1C0E3C, 0x64u);
     sub_1555FC(dword_1C0E3C);
-    dword_1C0E54 = 1;
-    dword_1C0E40 = 1;
+    ailLogEnabled_1C0E54 = 1;
+    ailCallDepth_1C0E40 = 1;
     sub_13F59A();
-    dword_1C0E40 = 0;
-    fprintf(dword_1C0E50, "AIL_startup()\n");
+    ailCallDepth_1C0E40 = 0;
+    fprintf(ailLogFile_1C0E50, "AIL_startup()\n");
   }
   else
   {
@@ -629,163 +629,163 @@ LABEL_2:
 // 156157: using guessed type int setbuf(_DWORD, _DWORD);
 // 1C0E38: using guessed type int dword_1C0E38;
 // 1C0E3C: using guessed type int dword_1C0E3C;
-// 1C0E40: using guessed type int dword_1C0E40;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
 // 1C0E44: using guessed type int dword_1C0E44;
 // 1C0E48: using guessed type int dword_1C0E48;
 // 1C0E4C: using guessed type int dword_1C0E4C;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 // 1C0E74: using guessed type char byte_1C0E74;
 
 
 //----- (0013F7BC) --------------------------------------------------------
-int sub_13F7BC()
+int AilShutdown_13F7BC()
 {
   int v0; // edx
   int result; // eax
 
-  v0 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v0 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_shutdown()\n");
+  v0 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_shutdown()\n");
   result = sub_15607C();
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) )
   {
     result = sub_155536();
     if ( !result )
-      result = fclose(dword_1C0E50);
+      result = fclose(ailLogFile_1C0E50);
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 12697A: using guessed type int fclose(_DWORD);
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013F84F) --------------------------------------------------------
-int sub_13F84F(int a1, int a2)
+int AilSetPreference_13F84F(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_preference(%d,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_preference(%d,%d)\n", a1, a2);
   v_ailres = (int)sub_155C19(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13FCCA - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013F953) --------------------------------------------------------
-int sub_13F953(int a1, int a2, int a3)
+int AilGetRealVect_13F953(int a1, int a2, int a3)
 {
   int v_ailres; // esi
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_get_real_vect(0x%X)\n", a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_get_real_vect(0x%X)\n", a3);
   v_ailres = (int)sub_1550B1(a3, v3, a2, a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415CA - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FA3E) --------------------------------------------------------
-void sub_13FA3E(int a1, int a2)
+void AilSetRealVect_13FA3E(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_real_vect(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_real_vect(0x%X,0x%X)\n", a1, a2);
   sub_1550DD();
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBAC - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FAB7) --------------------------------------------------------
-void sub_13FAB7(int a1, int a2, int a3)
+void AilSetUse16Isr_13FAB7(int a1, int a2, int a3)
 {
   int v3; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_USE16_ISR(%d,0x%X,%u)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_USE16_ISR(%d,0x%X,%u)\n", a1, a2, a3);
   sub_155159(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FB34 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FB41) --------------------------------------------------------
-int sub_13FB41(int a1)
+int AilRestoreUse16Isr_13FB41(int a1)
 {
   int v1; // edx
   int result; // eax
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_restore_USE16_ISR(%d)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_restore_USE16_ISR(%d)\n", a1);
   result = sub_15536F(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FBBA) --------------------------------------------------------
@@ -796,16 +796,16 @@ void sub_13FBBA(unsigned int a1)
 
 
 //----- (0013FBC8) --------------------------------------------------------
-int sub_13FBC8(int a1, int a2, _WORD *a3, _WORD *a4)
+int AilCallDriver_13FBC8(int a1, int a2, _WORD *a3, _WORD *a4)
 {
   int v4; // edx
   int v6; // esi
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v4 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v4 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_call_driver(0x%X,0x%X,0x%X,0x%X)\n", a1, a2, a3, a4);
+  v4 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v4 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_call_driver(0x%X,0x%X,0x%X,0x%X)\n", a1, a2, a3, a4);
   // PORT (vlna 26): AIL_call_driver = skok do REALNEHO real-mode .DIG driveru
   // (SB16.DIG). Ten v portu neexistuje - nas nahradni DIG_DRIVER
   // (PortSound_CreateDigDriver) nema kodovy obraz, takze `sub_15541F` cetla
@@ -819,45 +819,45 @@ int sub_13FBC8(int a1, int a2, _WORD *a3, _WORD *a4)
   }
   if ( 0 )
     v6 = sub_15541F(a1, a2, a3, a4);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v6);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v6);
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v6;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FCDE) --------------------------------------------------------
-void sub_13FCDE(int a1)
+void AilDelay_13FCDE(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_delay(%d)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_delay(%d)\n", a1);
   sub_1554F9(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013FD50) --------------------------------------------------------
-int sub_13FD50(int a1, char *a2)
+int AilApiReadIni_13FD50(int a1, char *a2)
 {
   int v2; // edx
   int v4; // edi
@@ -876,381 +876,381 @@ int sub_13FD50(int a1, char *a2)
   unsigned int i3; // edx
   unsigned int i4; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_API_read_INI(0x%X,%s)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_API_read_INI(0x%X,%s)\n", a1, a2);
   v4 = sub_155951((void *)a1, (int)a2);
   if ( v4 )
   {
-    if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+    if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
     {
       for ( i = 0; i < 0xE; ++i )
-        fprintf(dword_1C0E50, " ");
-      for ( j = 1; j < dword_1C0E40; ++j )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "Driver = %s\n", (char *)(a1 + 128));
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "Driver = %s\n", (char *)(a1 + 128));
       for ( k = 0; k < 0xE; ++k )
-        fprintf(dword_1C0E50, " ");
-      for ( m = 1; m < dword_1C0E40; ++m )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "Device = %s\n", (char *)a1);
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( m = 1; m < ailCallDepth_1C0E40; ++m )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "Device = %s\n", (char *)a1);
       for ( n = 0; n < 0xE; ++n )
-        fprintf(dword_1C0E50, " ");
-      for ( ii = 1; ii < dword_1C0E40; ++ii )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "IO     = %X\n", *(int16_t *)(a1 + 256));
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( ii = 1; ii < ailCallDepth_1C0E40; ++ii )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "IO     = %X\n", *(int16_t *)(a1 + 256));
       for ( jj = 0; jj < 0xE; ++jj )
-        fprintf(dword_1C0E50, " ");
-      for ( kk = 1; kk < dword_1C0E40; ++kk )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "IRQ    = %d\n", *(int16_t *)(a1 + 258));
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( kk = 1; kk < ailCallDepth_1C0E40; ++kk )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "IRQ    = %d\n", *(int16_t *)(a1 + 258));
       for ( mm = 0; mm < 0xE; ++mm )
-        fprintf(dword_1C0E50, " ");
-      for ( nn = 1; nn < dword_1C0E40; ++nn )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "DMA_8  = %d\n", *(int16_t *)(a1 + 260));
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( nn = 1; nn < ailCallDepth_1C0E40; ++nn )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "DMA_8  = %d\n", *(int16_t *)(a1 + 260));
       for ( i1 = 0; i1 < 0xE; ++i1 )
-        fprintf(dword_1C0E50, " ");
-      for ( i2 = 1; i2 < dword_1C0E40; ++i2 )
-        fprintf(dword_1C0E50, &unk_17B145);
-      fprintf(dword_1C0E50, "DMA_16 = %d\n", *(int16_t *)(a1 + 262));
+        fprintf(ailLogFile_1C0E50, " ");
+      for ( i2 = 1; i2 < ailCallDepth_1C0E40; ++i2 )
+        fprintf(ailLogFile_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, "DMA_16 = %d\n", *(int16_t *)(a1 + 262));
     }
   }
-  else if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  else if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i3 = 0; i3 < 0xE; ++i3 )
-      fprintf(dword_1C0E50, " ");
-    for ( i4 = 1; i4 < dword_1C0E40; ++i4 )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", 0);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( i4 = 1; i4 < ailCallDepth_1C0E40; ++i4 )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", 0);
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v4;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001400A9) --------------------------------------------------------
 // PORT (vlna 26): vraci handle casovace. `sub_155542` (skutecna registrace)
 // ho vraci v EAX a tahle obalka konci JUMPOUTem do sdileneho trace-epilogu,
 // ktery ho jen propusti - stejna trida ztracene navratove hodnoty jako u
-// `sub_140BB1` (vlna 22c). Volajici `sub_111F3E` ho porovnava s -1
+// `AilAllocateSampleHandle_140BB1` (vlna 22c). Volajici `sub_111F3E` ho porovnava s -1
 // ("Could not register timer with AIL"), takze bez nej to bylo nahodne.
-int sub_1400A9(int a1)
+int AilRegisterTimer_1400A9(int a1)
 {
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
   int timerHandle;
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_timer(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_timer(0x%X)\n", a1);
   timerHandle = (int)sub_155542(a1);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", timerHandle);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", timerHandle);
+    --ailCallDepth_1C0E40;
     return timerHandle;   /* wave 184: 1415CA - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return timerHandle;   /* wave 184: 13FCD2 - shared AIL API epilogue */
   return timerHandle; // sdileny epilog jen propusti EAX ze sub_155542
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140194) --------------------------------------------------------
-int sub_140194(int a1, int32_t a2)
+int AilSetTimerUser_140194(int a1, int32_t a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_timer_user(%u,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_timer_user(%u,%u)\n", a1, a2);
   v_ailres = (int)sub_155589(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F93D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140287) --------------------------------------------------------
-void sub_140287(int a1, int a2)
+void AilSetTimerPeriod_140287(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_timer_period(%u,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_timer_period(%u,%u)\n", a1, a2);
   sub_1556A4(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001402FD) --------------------------------------------------------
-void sub_1402FD(int a1, unsigned int a2)
+void AilSetTimerFrequency_1402FD(int a1, unsigned int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_timer_frequency(%u,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_timer_frequency(%u,%u)\n", a1, a2);
   sub_1556D4(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001403E9) --------------------------------------------------------
-int sub_1403E9()
+int AilInterruptDivisor_1403E9()
 {
   int v_ailres; // esi
   int v0; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v0 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v0 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_interrupt_divisor()\n");
+  v0 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_interrupt_divisor()\n");
   v_ailres = (int)sub_155746();   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140F63 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001404C7) --------------------------------------------------------
-void sub_1404C7(int a1)
+void AilStartTimer_1404C7(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_start_timer(%u)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_start_timer(%u)\n", a1);
   sub_1555FC(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140596) --------------------------------------------------------
-void sub_140596(int a1)
+void AilStopTimer_140596(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_stop_timer(%u)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_stop_timer(%u)\n", a1);
   sub_155650(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140665) --------------------------------------------------------
-void sub_140665(int a1)
+void AilReleaseTimerHandle_140665(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_release_timer_handle(%u)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_release_timer_handle(%u)\n", a1);
   sub_1555B1(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001406D2) --------------------------------------------------------
-void sub_1406D2()
+void AilReleaseAllTimers_1406D2()
 {
   int v0; // edx
 
-  v0 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v0 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_release_all_timers()\n");
+  v0 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_release_all_timers()\n");
   sub_1555D8();
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13F847 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140734) --------------------------------------------------------
-int sub_140734(int a1)
+int AilGetIoEnvironment_140734(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_get_IO_environment(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_get_IO_environment(0x%X)\n", a1);
   v_ailres = (int)sub_155F05(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13FA33 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140819) --------------------------------------------------------
-int sub_140819(int a1, int a2)
+int AilInstallDriver_140819(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_driver(0x%X,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_driver(0x%X,%u)\n", a1, a2);
   v_ailres = (int)sub_155C32(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F93D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014090C) --------------------------------------------------------
-void sub_14090C(unsigned int a1)
+void AilUninstallDriver_14090C(unsigned int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_uninstall_driver(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_uninstall_driver(0x%X)\n", a1);
   sub_155E62(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140979) --------------------------------------------------------
-int sub_140979()
+int AilInstallDigIni_140979()
 {
   int v0; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v0 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v0 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_DIG_INI()\n");
-  // PORT (vlna 26): `sub_157570` je skutecna instalace DOS zvukoveho driveru
+  v0 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_DIG_INI()\n");
+  // PORT (vlna 26): `InstallDigDriverFromIni_157570` je skutecna instalace DOS zvukoveho driveru
   // dle DIG.INI - nacte a real-mode zavola SB16.DIG, coz v portu nejde (a uz
   // driv tu padala). Misto preskoceni (= "zadny driver", hra pak bezi tise a
   // preskoci i nacteni SOUND.LBX) vratime NAHRADNI DIG_DRIVER strukturu.
   // Jeji rozlozeni i hodnoty jsou opsane z originalu pres dosbox-x DUMPMEM -
   // viz PortSound_CreateDigDriver() v port_sound.cpp.
   //
-  // Navratovy typ: asm v sub_111F3E dela `call sub_140979 / mov
+  // Navratovy typ: asm v sub_111F3E dela `call AilInstallDigIni_140979 / mov
   // dword_17C388, eax / cmp dword_17C388, 0 / jz ...`, takze tahle funkce
   // vraci handle driveru v EAX. IDA to ztratila (byla `void`).
   {
@@ -1258,959 +1258,959 @@ int sub_140979()
     PortDebug_Checkpoint("AIL.install_DIG_INI.driver", digDriver);
     return digDriver;
   }
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140F63 - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140A57) --------------------------------------------------------
 // PORT (vlna 26): AIL_install_DIG_driver_file - nacte real-mode .DIG driver
 // ze souboru (SB16.DIG / SBPRO.DIG / SBLASTER.DIG) a vraci jeho handle v EAX
-// (asm sub_149C80: `call sub_140A57 / add esp,8 / mov dword_181140, eax`).
+// (asm sub_149C80: `call AilInstallDigDriverFile_140A57 / add esp,8 / mov dword_181140, eax`).
 // V portu zadny takovy driver spustit nejde, takze vracime TENTYZ nahradni
-// DIG_DRIVER jako sub_140979 (PortSound_CreateDigDriver si ho cachuje).
+// DIG_DRIVER jako AilInstallDigIni_140979 (PortSound_CreateDigDriver si ho cachuje).
 // IDA navratovou hodnotu ztratila, takze `dword_189140` dostaval smeti ze
 // zasobniku - odtud "audio jednou naskoci a jednou ne".
-int sub_140A57(char *a1, void *a2)
+int AilInstallDigDriverFile_140A57(char *a1, void *a2)
 {
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_DIG_driver_file(%s,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_DIG_driver_file(%s,0x%X)\n", a1, a2);
   (void)sub_1574B0; // realny loader .DIG driveru - v portu se nevola
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140901 - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
   return PortSound_CreateDigDriver();
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140BB1) --------------------------------------------------------
 // AIL_allocate_sample_handle trace wrapper: bumps the trace nesting depth
-// (dword_1C0E40), optionally logs, calls the real allocator sub_157610(a1) and
+// (ailCallDepth_1C0E40), optionally logs, calls the real allocator sub_157610(a1) and
 // RETURNS its handle. The original's two JUMPOUTs (0x13FA33 / 0x13FCD2) were the
-// shared trace epilogue, which just does `dec dword_1C0E40; mov eax, esi; retn`
+// shared trace epilogue, which just does `dec ailCallDepth_1C0E40; mov eax, esi; retn`
 // (Orion2.exe.asm) — i.e. drop the depth and return the handle held in esi.
 // Hex-Rays had typed this void and dropped sub_157610's return, so every caller
 // (e.g. sub_1580A3) received an uninitialized sample handle -> access violation
 // in sub_1579F0 (AIL_register_EOS_callback) writing *(handle+0x850).
-int sub_140BB1(int a1)
+int AilAllocateSampleHandle_140BB1(int a1)
 {
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
   int *handle; // esi
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_allocate_sample_handle(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_allocate_sample_handle(0x%X)\n", a1);
   handle = sub_157610(a1);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
   }
-  --dword_1C0E40; // shared epilogue: dec trace depth
+  --ailCallDepth_1C0E40; // shared epilogue: dec trace depth
   return (int)handle;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140C96) --------------------------------------------------------
-void sub_140C96(int a1, int a2, int a3)
+void AilAllocateFileSample_140C96(int a1, int a2, int a3)
 {
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_allocate_file_sample(0x%X,0x%X,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_allocate_file_sample(0x%X,0x%X,%d)\n", a1, a2, a3);
   sub_1580A3(a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140A4C - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140D8F) --------------------------------------------------------
-void sub_140D8F(int a1)
+void AilReleaseSampleHandle_140D8F(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_release_sample_handle(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_release_sample_handle(0x%X)\n", a1);
   sub_157680(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140DFC) --------------------------------------------------------
-void sub_140DFC(int *a1)
+void AilInitSample_140DFC(int *a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_init_sample(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_init_sample(0x%X)\n", a1);
   sub_157690(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140E69) --------------------------------------------------------
 // PORT (vlna 26): AIL_set_sample_file - vraci uspech v EAX (asm sub_1122C0:
-// `call sub_140E69 / test eax, eax / jnz`). IDA to ztratila (byla `void`),
+// `call AilSetSampleFile_140E69 / test eax, eax / jnz`). IDA to ztratila (byla `void`),
 // takze `if (!v1)` v sub_1122C0 cetlo neinicializovanou promennou a zvuk se
 // nikdy nespustil. Skutecnou praci dela sub_1581CE.
-int sub_140E69(_DWORD *a1, int a2, int a3)
+int AilSetSampleFile_140E69(_DWORD *a1, int a2, int a3)
 {
   int setFileResult;
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_file(0x%X,0x%X,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_file(0x%X,0x%X,%d)\n", a1, a2, a3);
   setFileResult = sub_1581CE(a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", setFileResult);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", setFileResult);
+    --ailCallDepth_1C0E40;
     return setFileResult;   /* wave 184: 13FCCA - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return setFileResult;   /* wave 184: 13FCD2 - shared AIL API epilogue */
   return setFileResult; // sdileny epilog jen propusti EAX ze sub_1581CE
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140F6F) --------------------------------------------------------
-_DWORD *sub_140F6F(_DWORD *a1, int a2, int a3)
+_DWORD *AilSetSampleAddress_140F6F(_DWORD *a1, int a2, int a3)
 {
   int v3; // edx
   _DWORD *result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_address(0x%X,0x%X,%u)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_address(0x%X,0x%X,%u)\n", a1, a2, a3);
   result = sub_157750(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00140FF1) --------------------------------------------------------
-int *sub_140FF1(int a1, int a2, int a3)
+int *AilSetSampleType_140FF1(int a1, int a2, int a3)
 {
   int v3; // edx
   int *result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_type(0x%X,%d,%u)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_type(0x%X,%d,%u)\n", a1, a2, a3);
   result = sub_157780(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141073) --------------------------------------------------------
-void sub_141073(_DWORD *a1)
+void AilStartSample_141073(_DWORD *a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_start_sample(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_start_sample(0x%X)\n", a1);
   sub_1578A0(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001410E0) --------------------------------------------------------
-void sub_1410E0(int a1)
+void AilStopSample_1410E0(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_stop_sample(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_stop_sample(0x%X)\n", a1);
   sub_157920(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014114D) --------------------------------------------------------
-void sub_14114D(int a1)
+void AilResumeSample_14114D(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_resume_sample(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_resume_sample(0x%X)\n", a1);
   sub_157940(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001411BA) --------------------------------------------------------
-void sub_1411BA(int a1)
+void AilEndSample_1411BA(int a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_end_sample(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_end_sample(0x%X)\n", a1);
   sub_157960(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141227) --------------------------------------------------------
-void sub_141227(int a1, int a2)
+void AilSetSamplePlaybackRate_141227(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_playback_rate(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_playback_rate(0x%X,%d)\n", a1, a2);
   sub_1577C0(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014129D) --------------------------------------------------------
-void sub_14129D(int a1, int a2)
+void AilSetSampleVolume_14129D(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_volume(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_volume(0x%X,%d)\n", a1, a2);
   sub_1577E0(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141313) --------------------------------------------------------
-void sub_141313(int a1, int a2)
+void AilSetSamplePan_141313(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_pan(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_pan(0x%X,%d)\n", a1, a2);
   sub_157810(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141389) --------------------------------------------------------
-void sub_141389(int a1, int a2)
+void AilSetSampleLoopCount_141389(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_loop_count(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_loop_count(0x%X,%d)\n", a1, a2);
   sub_157890(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001413FF) --------------------------------------------------------
 // PORT (vlna 26): AIL_sample_status - vraci stav samplu v EAX (asm
-// sub_149F20: `call sub_1413FF / add esp,4 / cmp eax, 2 / jnz`).
+// sub_149F20: `call AilSampleStatus_1413FF / add esp,4 / cmp eax, 2 / jnz`).
 // IDA to ztratila (byla `void`). Realna prace je v sub_157740.
-int sub_1413FF(int a1)
+int AilSampleStatus_1413FF(int a1)
 {
   int sampleStatus;
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_status(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_status(0x%X)\n", a1);
   sampleStatus = (int)sub_157740(a1);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", sampleStatus);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", sampleStatus);
+    --ailCallDepth_1C0E40;
     return sampleStatus;   /* wave 184: 140189 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return sampleStatus;   /* wave 184: 13FCD2 - shared AIL API epilogue */
   return sampleStatus;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001414E4) --------------------------------------------------------
-int sub_1414E4(int a1)
+int AilSamplePlaybackRate_1414E4(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_playback_rate(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_playback_rate(0x%X)\n", a1);
   v_ailres = (int)sub_1577B0(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13FCCA - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001415D5) --------------------------------------------------------
-/* PORT (vlna 106): tataz trida jako `sub_140BB1` - trasovaci obal, ktery VRACI
+/* PORT (vlna 106): tataz trida jako `AilAllocateSampleHandle_140BB1` - trasovaci obal, ktery VRACI
    hodnotu. asm konci `jmp loc_1415C4` a to je SDILENY trasovaci epilog
    (`push esi / push offset "Result = %d"`), tedy vysledek drzi esi. IDA funkci
    otypovala `void` a navratovou hodnotu `sub_1577D0` (AIL_sample_volume)
    zahodila, takze `sub_11299D` pracovala s neinicializovanou lokalkou. */
-int sub_1415D5(int a1)
+int AilSampleVolume_1415D5(int a1)
 {
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_volume(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_volume(0x%X)\n", a1);
   int volume = sub_1577D0(a1);   /* vlna 106: vysledek drzi esi */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     return volume;   /* vlna 106: JUMPOUT 0x1415C4 = trasovaci epilog */
   }
   return volume;   /* vlna 106: tentyz epilog bez vypisu */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001416BA) --------------------------------------------------------
-int sub_1416BA(int a1)
+int AilSamplePan_1416BA(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_pan(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_pan(0x%X)\n", a1);
   v_ailres = (int)sub_157800(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014179F) --------------------------------------------------------
-int sub_14179F(int a1)
+int AilSampleLoopCount_14179F(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_loop_count(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_loop_count(0x%X)\n", a1);
   v_ailres = (int)sub_157870(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141884) --------------------------------------------------------
-void sub_141884(int a1, int a2, void *a3)
+void AilInstallDigDriverImage_141884(int a1, int a2, void *a3)
 {
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_DIG_driver_image(0x%X,%u,0x%X)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_DIG_driver_image(0x%X,%u,0x%X)\n", a1, a2, a3);
   sub_157530(a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140A4C - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014197D) --------------------------------------------------------
 // PORT (vlna 26): AIL_minimum_sample_buffer_size - vraci v EAX minimalni
 // velikost bufferu pro dany format/frekvenci. Asm v sub_149C80:
-// `call sub_14197D / add eax, 3 / and al, 0FCh / mov [esi+64h], eax`.
+// `call AilMinimumSampleBufferSize_14197D / add eax, 3 / and al, 0FCh / mov [esi+64h], eax`.
 // IDA to ztratila (byla `void`), takze `a2[25]` dostalo SMETI ZE ZASOBNIKU;
-// z nej se pak pocitala velikost alokace (`sub_13259F(2 * a2[15])`), ktera
+// z nej se pak pocitala velikost alokace (`AllocAligned_13259F(2 * a2[15])`), ktera
 // pri velkem smeti selhala a audio stopa videa se neotevrela. Odtud
 // zbytkove "jednou zvuk je, jindy neni".
-int sub_14197D(_DWORD *a1, int a2, int a3)
+int AilMinimumSampleBufferSize_14197D(_DWORD *a1, int a2, int a3)
 {
   int minBufferSize;
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
   {
-    v3 = dword_1C0E50;
-    fprintf(dword_1C0E50, "AIL_minimum_sample_buffer_size(0x%X,%d,%d)\n", a1, a2, a3);
+    v3 = ailLogFile_1C0E50;
+    fprintf(ailLogFile_1C0E50, "AIL_minimum_sample_buffer_size(0x%X,%d,%d)\n", a1, a2, a3);
   }
   minBufferSize = (int)sub_157A60(v3, a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", minBufferSize);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", minBufferSize);
+    --ailCallDepth_1C0E40;
     return minBufferSize;   /* wave 184: 140F5D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return minBufferSize;   /* wave 184: 13FCD2 - shared AIL API epilogue */
   return minBufferSize; // sdileny epilog jen propusti EAX ze sub_157A60
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141A76) --------------------------------------------------------
 // PORT (vlna 26): AIL_sample_buffer_ready - vraci v EAX, ktery buffer je
-// pripraveny. Asm ve `sub_149F20`: `call sub_141A76 / mov edi, eax /
+// pripraveny. Asm ve `sub_149F20`: `call AilSampleBufferReady_141A76 / mov edi, eax /
 // cmp edi, 1 / ja`. IDA to ztratila (byla `void`), takze audio "pumpa"
 // testovala neinicializovanou promennou a dalsi davky se nikdy nefrontily.
-int sub_141A76(_DWORD *a1)
+int AilSampleBufferReady_141A76(_DWORD *a1)
 {
   int bufferReady;
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_buffer_ready(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_buffer_ready(0x%X)\n", a1);
   bufferReady = (int)sub_157B90(a1);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", bufferReady);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", bufferReady);
+    --ailCallDepth_1C0E40;
     return bufferReady;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return bufferReady;   /* wave 184: 13FCD2 - shared AIL API epilogue */
   return bufferReady; // sdileny epilog jen propusti EAX ze sub_157B90
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141B5B) --------------------------------------------------------
-int sub_141B5B(int *a1, int a2, int a3, int a4)
+int AilLoadSampleBuffer_141B5B(int *a1, int a2, int a3, int a4)
 {
   int v4; // edx
   int r;
 
-  v4 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v4 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_load_sample_buffer(0x%X,%u,0x%X,%u)\n", a1, a2, a3, a4);
+  v4 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v4 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_load_sample_buffer(0x%X,%u,0x%X,%u)\n", a1, a2, a3, a4);
   r = sub_157B00(a1, a2, a3, a4);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return r;   /* wave 184: 13FB37 - shared AIL API epilogue, eax kept */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141C60) --------------------------------------------------------
-int sub_141C60(int a1)
+int AilSamplePosition_141C60(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_position(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_position(0x%X)\n", a1);
   v_ailres = (int)sub_157830(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140189 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141D45) --------------------------------------------------------
-int sub_141D45(int a1, int a2)
+int AilRegisterSobCallback_141D45(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_SOB_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_SOB_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_1579B0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141E32) --------------------------------------------------------
-int sub_141E32(int a1, int a2)
+int AilRegisterEobCallback_141E32(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_EOB_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_EOB_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_1579D0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00141F1F) --------------------------------------------------------
-int sub_141F1F(int a1, int a2)
+int AilRegisterEosCallback_141F1F(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_EOS_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_EOS_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_1579F0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014200C) --------------------------------------------------------
-int sub_14200C(int a1, int a2)
+int AilRegisterEofCallback_14200C(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_EOF_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_EOF_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_1582A6(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001420F9) --------------------------------------------------------
-int sub_1420F9(int a1, int a2, int a3)
+int AilSetSampleUserData_1420F9(int a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sample_user_data(0x%X,%u,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sample_user_data(0x%X,%u,%d)\n", a1, a2, a3);
   result = sub_157A10(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014217B) --------------------------------------------------------
-int sub_14217B(int a1, int a2)
+int AilSampleUserData_14217B(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sample_user_data(0x%X,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sample_user_data(0x%X,%u)\n", a1, a2);
   v_ailres = (int)sub_157A30(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F937 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142268) --------------------------------------------------------
-int sub_142268(int a1)
+int AilActiveSampleCount_142268(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_active_sample_count(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_active_sample_count(0x%X)\n", a1);
   v_ailres = (int)sub_1575E0(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014234D) --------------------------------------------------------
-void sub_14234D()
+void AilInstallMdiIni_14234D()
 {
   PortDebug_Checkpoint("MDI.install_INI", 1); /* PORT: docasne mereni hudebniho retezce */
   int v0; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v0 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v0 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_MDI_INI()\n");
-  sub_15A400();
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  v0 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_MDI_INI()\n");
+  InstallMdiDriverFromIni_15A400();
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140A4C - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142425) --------------------------------------------------------
-int sub_142425(char *a1, void *a2)
+int AilInstallMdiDriverFile_142425(char *a1, void *a2)
 {
   int v_ailres; // esi
   PortDebug_Checkpoint("MDI.install_driver_file", 1); /* PORT: docasne mereni hudebniho retezce */
@@ -2218,32 +2218,32 @@ int sub_142425(char *a1, void *a2)
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_MDI_driver_file(%s,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_MDI_driver_file(%s,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15A340((int)a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014257F) --------------------------------------------------------
-int sub_14257F(int a1)
+int AilAllocateSequenceHandle_14257F(int a1)
 {
   int v_ailres; // esi
   PortDebug_Checkpoint("MDI.allocate_sequence", 1); /* PORT: docasne mereni hudebniho retezce */
@@ -2251,32 +2251,32 @@ int sub_14257F(int a1)
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_allocate_sequence_handle(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_allocate_sequence_handle(0x%X)\n", a1);
   v_ailres = (int)sub_15A4F0(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13FA33 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001426D1) --------------------------------------------------------
-int sub_1426D1(int **a1, int a2, int a3)
+int AilInitSequence_1426D1(int **a1, int a2, int a3)
 {
   int v_ailres; // esi
   PortDebug_Checkpoint("MDI.init_sequence", 1); /* PORT: docasne mereni hudebniho retezce */
@@ -2284,936 +2284,936 @@ int sub_1426D1(int **a1, int a2, int a3)
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_init_sequence(0x%X,0x%X,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_init_sequence(0x%X,0x%X,%d)\n", a1, a2, a3);
   v_ailres = (int)sub_15A590(a1, a2, a3);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140F5D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001427CA) --------------------------------------------------------
-void sub_1427CA(_DWORD *a1)
+void AilStartSequence_1427CA(_DWORD *a1)
 {
   PortDebug_Checkpoint("MDI.start_sequence", 1); /* PORT: docasne mereni hudebniho retezce */
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_start_sequence(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_start_sequence(0x%X)\n", a1);
   sub_15A940(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142837) --------------------------------------------------------
-void sub_142837(_DWORD *a1)
+void AilStopSequence_142837(_DWORD *a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_stop_sequence(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_stop_sequence(0x%X)\n", a1);
   sub_15A980(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001428A4) --------------------------------------------------------
-void sub_1428A4(_DWORD *a1)
+void AilResumeSequence_1428A4(_DWORD *a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_resume_sequence(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_resume_sequence(0x%X)\n", a1);
   sub_15AA50(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142911) --------------------------------------------------------
-void sub_142911(_DWORD *a1)
+void AilEndSequence_142911(_DWORD *a1)
 {
   int v1; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_end_sequence(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_end_sequence(0x%X)\n", a1);
   sub_15AAE0(a1);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FBA9 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014297E) --------------------------------------------------------
-int sub_14297E(_DWORD *a1, int a2, int a3)
+int AilSetSequenceTempo_14297E(_DWORD *a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sequence_tempo(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sequence_tempo(0x%X,%d,%d)\n", a1, a2, a3);
   result = sub_15AB20(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142A00) --------------------------------------------------------
-int sub_142A00(_DWORD *a1, int a2, int a3)
+int AilSetSequenceVolume_142A00(_DWORD *a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sequence_volume(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sequence_volume(0x%X,%d,%d)\n", a1, a2, a3);
   result = sub_15AB90(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142A82) --------------------------------------------------------
-void sub_142A82(int a1, int a2)
+void AilSetSequenceLoopCount_142A82(int a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sequence_loop_count(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sequence_loop_count(0x%X,%d)\n", a1, a2);
   sub_15AB10(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142AF8) --------------------------------------------------------
-int sub_142AF8(int a1)
+int AilSequenceStatus_142AF8(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_status(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_status(0x%X)\n", a1);
   v_ailres = (int)sub_15AC10(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %u\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %u\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140189 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142BDD) --------------------------------------------------------
-int sub_142BDD(int a1)
+int AilSequenceTempo_142BDD(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_tempo(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_tempo(0x%X)\n", a1);
   v_ailres = (int)sub_15AC40(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142CC2) --------------------------------------------------------
-int sub_142CC2(int a1)
+int AilSequenceVolume_142CC2(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_volume(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_volume(0x%X)\n", a1);
   v_ailres = (int)sub_15AC50(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142DA7) --------------------------------------------------------
-int sub_142DA7(int a1)
+int AilSequenceLoopCount_142DA7(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_loop_count(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_loop_count(0x%X)\n", a1);
   v_ailres = (int)sub_15AC20(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142E8C) --------------------------------------------------------
-void sub_142E8C(int a1, int a2, void *a3)
+void AilInstallMdiDriverImage_142E8C(int a1, int a2, void *a3)
 {
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_MDI_driver_image(0x%X,%u,0x%X)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_MDI_driver_image(0x%X,%u,0x%X)\n", a1, a2, a3);
   sub_15A3C0(a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
     /* wave 184: 140A4C - "Result" log of the shared epilogue, skipped (port driver) */
   }
-  --dword_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
+  --ailCallDepth_1C0E40;   /* wave 184: 13FCD2 - shared AIL API epilogue (dec dword_1B8E40) */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00142FF2) --------------------------------------------------------
-int sub_142FF2(int *a1, int a2, int a3)
+int AilTimbreStatus_142FF2(int *a1, int a2, int a3)
 {
   int v_ailres; // esi
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_timbre_status(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_timbre_status(0x%X,%d,%d)\n", a1, a2, a3);
   v_ailres = (int)sub_15AC60(a1, a2, a3);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140F5D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001430EB) --------------------------------------------------------
-int sub_1430EB(int *a1, int a2, int a3)
+int AilInstallTimbre_1430EB(int *a1, int a2, int a3)
 {
   int v_ailres; // esi
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_install_timbre(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_install_timbre(0x%X,%d,%d)\n", a1, a2, a3);
   v_ailres = (int)sub_15ACA0(a1, a2, a3);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140F5D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001431E4) --------------------------------------------------------
-int sub_1431E4(int *a1, int a2, int a3)
+int AilProtectTimbre_1431E4(int *a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_protect_timbre(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_protect_timbre(0x%X,%d,%d)\n", a1, a2, a3);
   result = sub_15ADA0(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143266) --------------------------------------------------------
-int sub_143266(int *a1, int a2, int a3)
+int AilUnprotectTimbre_143266(int *a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_unprotect_timbre(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_unprotect_timbre(0x%X,%d,%d)\n", a1, a2, a3);
   result = sub_15ADE0(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001432E8) --------------------------------------------------------
-int sub_1432E8(int a1)
+int AilActiveSequenceCount_1432E8(int a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_active_sequence_count(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_active_sequence_count(0x%X)\n", a1);
   v_ailres = (int)sub_15AE20(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001433CD) --------------------------------------------------------
-int sub_1433CD(int a1, int a2, unsigned int a3)
+int AilControllerValue_1433CD(int a1, int a2, unsigned int a3)
 {
   int v_ailres; // esi
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_controller_value(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_controller_value(0x%X,%d,%d)\n", a1, a2, a3);
   v_ailres = (int)sub_15AE50(a1, a2, a3);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140F5D - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001434C6) --------------------------------------------------------
-int sub_1434C6(int a1, int a2)
+int AilChannelNotes_1434C6(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_channel_notes(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_channel_notes(0x%X,%d)\n", a1, a2);
   v_ailres = (int)sub_15AE80(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F937 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001435B3) --------------------------------------------------------
-void sub_1435B3(_DWORD *a1, _DWORD *a2, int *a3)
+void AilSequencePosition_1435B3(_DWORD *a1, _DWORD *a2, int *a3)
 {
   int v3; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_position(0x%X,0x%X,0x%X)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_position(0x%X,0x%X,0x%X)\n", a1, a2, a3);
   sub_15AEC0(a1, a2, a3);
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d:%d\n", *a3 + 1, *a2 + 1);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d:%d\n", *a3 + 1, *a2 + 1);
+    --ailCallDepth_1C0E40;
     return;   /* wave 184: 141BE2 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FB37 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001436BB) --------------------------------------------------------
-void sub_1436BB(_DWORD *a1, int a2)
+void AilBranchIndex_1436BB(_DWORD *a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_branch_index(0x%X,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_branch_index(0x%X,%u)\n", a1, a2);
   sub_15AF30(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143731) --------------------------------------------------------
-int sub_143731(int a1, int a2)
+int AilRegisterPrefixCallback_143731(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_prefix_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_prefix_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15AFC0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014381E) --------------------------------------------------------
-int sub_14381E(int a1, int a2)
+int AilRegisterTriggerCallback_14381E(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_trigger_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_trigger_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15AFE0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0014390B) --------------------------------------------------------
-int sub_14390B(int a1, int a2)
+int AilRegisterSequenceCallback_14390B(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_sequence_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_sequence_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15B000(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (001439F8) --------------------------------------------------------
-int sub_1439F8(int a1, int a2)
+int AilRegisterEventCallback_1439F8(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_event_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_event_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15B020(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143AE5) --------------------------------------------------------
-int sub_143AE5(int a1, int a2)
+int AilRegisterTimbreCallback_143AE5(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_register_timbre_callback(0x%X,0x%X)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_register_timbre_callback(0x%X,0x%X)\n", a1, a2);
   v_ailres = (int)sub_15B040(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 140901 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143BD2) --------------------------------------------------------
-int sub_143BD2(int a1, int a2, int a3)
+int AilSetSequenceUserData_143BD2(int a1, int a2, int a3)
 {
   int v3; // edx
   int result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_set_sequence_user_data(0x%X,%u,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_set_sequence_user_data(0x%X,%u,%d)\n", a1, a2, a3);
   result = sub_15B060(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143C54) --------------------------------------------------------
-int sub_143C54(int a1, int a2)
+int AilSequenceUserData_143C54(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_sequence_user_data(0x%X,%u)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_sequence_user_data(0x%X,%u)\n", a1, a2);
   v_ailres = (int)sub_15B080(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F937 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143DB7) --------------------------------------------------------
-int sub_143DB7(_DWORD *a1)
+int AilLockChannel_143DB7(_DWORD *a1)
 {
   int v_ailres; // esi
   int v1; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v1 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v1 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_lock_channel(0x%X)\n", a1);
+  v1 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_lock_channel(0x%X)\n", a1);
   v_ailres = (int)sub_15B0B0(a1);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 1415C4 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143E9C) --------------------------------------------------------
-void sub_143E9C(_DWORD *a1, int a2)
+void AilReleaseChannel_143E9C(_DWORD *a1, int a2)
 {
   int v2; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_release_channel(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_release_channel(0x%X,%d)\n", a1, a2);
   sub_15B250(a1, a2);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FAAF - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143F12) --------------------------------------------------------
-_DWORD *sub_143F12(_DWORD *a1, int a2, int a3)
+_DWORD *AilMapSequenceChannel_143F12(_DWORD *a1, int a2, int a3)
 {
   int v3; // edx
   _DWORD *result; // eax
 
-  v3 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v3 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_map_sequence_channel(0x%X,%d,%d)\n", a1, a2, a3);
+  v3 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_map_sequence_channel(0x%X,%d,%d)\n", a1, a2, a3);
   result = sub_15B380(a1, a2, a3);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return result;
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00143F94) --------------------------------------------------------
-int sub_143F94(int a1, int a2)
+int AilTrueSequenceChannel_143F94(int a1, int a2)
 {
   int v_ailres; // esi
   int v2; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v2 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v2 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_true_sequence_channel(0x%X,%d)\n", a1, a2);
+  v2 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_true_sequence_channel(0x%X,%d)\n", a1, a2);
   v_ailres = (int)sub_15B3C0(a1, a2);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = %d\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = %d\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13F937 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00144081) --------------------------------------------------------
-void sub_144081(int a1, int a2, int a3, unsigned int a4, int a5)
+void AilSendChannelVoiceMessage_144081(int a1, int a2, int a3, unsigned int a4, int a5)
 {
   int v5; // edx
 
-  v5 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v5 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_send_channel_voice_message(0x%X,0x%X,0x%X,0x%X,0x%X)\n", a1, a2, a3, a4, a5);
+  v5 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v5 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_send_channel_voice_message(0x%X,0x%X,0x%X,0x%X,0x%X)\n", a1, a2, a3, a4, a5);
   sub_15B3E0(a1, a2, a3, a4, a5);
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FB37 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00144190) --------------------------------------------------------
-int sub_144190(int a1, int a2, int a3, int a4)
+int AilCreateWaveSynthesizer_144190(int a1, int a2, int a3, int a4)
 {
   int v_ailres; // esi
   int v4; // edx
   unsigned int i; // edx
   unsigned int j; // edx
 
-  v4 = ++dword_1C0E40;
-  if ( dword_1C0E54 && (v4 == 1 || dword_1C0E58) && !sub_155536() && sub_13F59A() )
-    fprintf(dword_1C0E50, "AIL_create_wave_synthesizer(0x%X,0x%X,0x%X,%d)\n", a1, a2, a3, a4);
+  v4 = ++ailCallDepth_1C0E40;
+  if ( ailLogEnabled_1C0E54 && (v4 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
+    fprintf(ailLogFile_1C0E50, "AIL_create_wave_synthesizer(0x%X,0x%X,0x%X,%d)\n", a1, a2, a3, a4);
   v_ailres = (int)sub_15BFAD(a1, a2, a3, a4);   /* wave 184: mov esi, eax */
-  if ( dword_1C0E54 && (dword_1C0E40 == 1 || dword_1C0E58) && !sub_155536() )
+  if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
-      fprintf(dword_1C0E50, " ");
-    for ( j = 1; j < dword_1C0E40; ++j )
-      fprintf(dword_1C0E50, &unk_17B145);
-    fprintf(dword_1C0E50, "Result = 0x%X\n", v_ailres);
-    --dword_1C0E40;
+      fprintf(ailLogFile_1C0E50, " ");
+    for ( j = 1; j < ailCallDepth_1C0E40; ++j )
+      fprintf(ailLogFile_1C0E50, &unk_17B145);
+    fprintf(ailLogFile_1C0E50, "Result = 0x%X\n", v_ailres);
+    --ailCallDepth_1C0E40;
     return v_ailres;   /* wave 184: 13FCC3 - shared AIL API epilogue */
   }
-  --dword_1C0E40;
+  --ailCallDepth_1C0E40;
   return v_ailres;   /* wave 184: 13FCD2 - shared AIL API epilogue */
 }
 // 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E40: using guessed type int dword_1C0E40;
-// 1C0E50: using guessed type int dword_1C0E50;
-// 1C0E54: using guessed type int dword_1C0E54;
-// 1C0E58: using guessed type int dword_1C0E58;
+// 1C0E40: using guessed type int ailCallDepth_1C0E40;
+// 1C0E50: using guessed type int ailLogFile_1C0E50;
+// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
+// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (00144305) --------------------------------------------------------
@@ -3426,7 +3426,7 @@ int16_t sub_14475C()
       }
     }
   }
-  return sub_123E6C((int)unk_184AF4, 1);
+  return SetMouseList_123E6C((int)unk_184AF4, 1);
 }
 // 184A58: using guessed type int dword_184A58;
 // 1BB900: using guessed type int dword_1BB900;
@@ -3576,11 +3576,11 @@ void sub_144A91()
   byte_188D94 = 0;
   dword_188D8C = 0;
   dword_188D90 = 0;
-  LOWORD(dword_1BBA42) = dword_1BBA38;
-  HIWORD(dword_1BBA3E) = HIWORD(dword_1BBA34);
+  LOWORD(dword_1BBA42) = mouseX_1BBA38;
+  HIWORD(dword_1BBA3E) = HIWORD(mouseY_1BBA34);
   byte_188D95 = 26;
   byte_188D96 = 24;
-  if ( (uint16_t)(HIWORD(dword_1BBA34) + 24) >= 0x1E0u )
+  if ( (uint16_t)(HIWORD(mouseY_1BBA34) + 24) >= 0x1E0u )
     byte_188D96 = -32 - BYTE2(dword_1BBA3E);
   dword_188D7A = (uint16_t)(5 * HIWORD(dword_1BBA64));
   dword_188D7E = (uint16_t)dword_1BBA42 + 640 * HIWORD(dword_1BBA3E);
@@ -3758,8 +3758,8 @@ void sub_144A91()
 // 188D9B: using guessed type int dword_188D9B;
 // 1BB8AC: using guessed type int dword_1BB8AC;
 // 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BBA34: using guessed type int dword_1BBA34;
-// 1BBA38: using guessed type int dword_1BBA38;
+// 1BBA34: using guessed type int mouseY_1BBA34;
+// 1BBA38: using guessed type int mouseX_1BBA38;
 // 1BBA3E: using guessed type int dword_1BBA3E;
 // 1BBA42: using guessed type int dword_1BBA42;
 // 1BBA64: using guessed type int dword_1BBA64;
@@ -4186,17 +4186,17 @@ void sub_145719()
 
   LOWORD(dword_1BBA3E) = 0;
   dword_1BB8AC = 0;
-  LOWORD(dword_1BBA42) = dword_1BBA38;
-  HIWORD(dword_1BBA3E) = HIWORD(dword_1BBA34);
+  LOWORD(dword_1BBA42) = mouseX_1BBA38;
+  HIWORD(dword_1BBA3E) = HIWORD(mouseY_1BBA34);
   byte_188D95 = 26;
   byte_188D96 = 24;
-  if ( (uint16_t)(HIWORD(dword_1BBA34) + 24) >= 0x1E0u )
+  if ( (uint16_t)(HIWORD(mouseY_1BBA34) + 24) >= 0x1E0u )
     byte_188D96 = -32 - BYTE2(dword_1BBA3E);
   dword_188D7E = (uint16_t)dword_1BBA42 + 640 * HIWORD(dword_1BBA3E);
   word_188D78 = dword_188D7E & 1;
   dword_188D84 = dword_188D7E - (dword_188D7E & 1);
   v0 = (_DWORD *)dword_1BB8B0;
-  v1 = (_DWORD *)(dword_188D84 + dword_1BB90C);
+  v1 = (_DWORD *)(dword_188D84 + offPage_1BB90C);
   dword_188D97 = 0;
   for ( dword_188D9B = 0; dword_188D9B < (uint8_t)byte_188D96; ++dword_188D9B )
   {
@@ -4224,9 +4224,9 @@ void sub_145719()
 // 188D9B: using guessed type int dword_188D9B;
 // 1BB8AC: using guessed type int dword_1BB8AC;
 // 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BB90C: using guessed type int dword_1BB90C;
-// 1BBA34: using guessed type int dword_1BBA34;
-// 1BBA38: using guessed type int dword_1BBA38;
+// 1BB90C: using guessed type int offPage_1BB90C;
+// 1BBA34: using guessed type int mouseY_1BBA34;
+// 1BBA38: using guessed type int mouseX_1BBA38;
 // 1BBA3E: using guessed type int dword_1BBA3E;
 // 1BBA42: using guessed type int dword_1BBA42;
 
@@ -4249,7 +4249,7 @@ void sub_145850()
   word_188D78 = dword_188D7E & 1;
   dword_188D84 = dword_188D7E - (dword_188D7E & 1);
   v0 = (_DWORD *)dword_1BB8B0;
-  v1 = (_DWORD *)(dword_188D84 + dword_1BB90C);
+  v1 = (_DWORD *)(dword_188D84 + offPage_1BB90C);
   dword_188D97 = 0;
   for ( dword_188D9B = 0; dword_188D9B < (uint8_t)byte_188D96; ++dword_188D9B )
   {
@@ -4277,7 +4277,7 @@ void sub_145850()
 // 188D9B: using guessed type int dword_188D9B;
 // 1BB8AC: using guessed type int dword_1BB8AC;
 // 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BB90C: using guessed type int dword_1BB90C;
+// 1BB90C: using guessed type int offPage_1BB90C;
 // 1BBA3E: using guessed type int dword_1BBA3E;
 // 1BBA42: using guessed type int dword_1BBA42;
 
@@ -4301,7 +4301,7 @@ void sub_14595F()
   word_188D78 = dword_188D7E & 1;
   dword_188D84 = dword_188D7E - (dword_188D7E & 1);
   v0 = (char *)dword_1BBA18;
-  v1 = (_BYTE *)(dword_188D84 + dword_1BB90C);
+  v1 = (_BYTE *)(dword_188D84 + offPage_1BB90C);
   dword_188D97 = 0;
   dword_188D9B = 0;
   while ( 1 )
@@ -4333,7 +4333,7 @@ void sub_14595F()
 // 188D97: using guessed type int dword_188D97;
 // 188D9B: using guessed type int dword_188D9B;
 // 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB90C: using guessed type int dword_1BB90C;
+// 1BB90C: using guessed type int offPage_1BB90C;
 // 1BBA18: using guessed type int dword_1BBA18;
 // 1BBA3E: using guessed type int dword_1BBA3E;
 // 1BBA42: using guessed type int dword_1BBA42;
@@ -4630,11 +4630,11 @@ bool sub_145FD2()
   Int386xRegs v1; // [ebp-40h] BYREF - int386x register block
   int v4;         // [ebp-8h]
 
-  sub_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
-  sub_127678((char *)word_1BBA1C, 0xCu, 0);
+  MemSet_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
+  MemSet_127678((char *)word_1BBA1C, 0xCu, 0);
   v4 = dword_1B06FC;
-  sub_127678((char *)dword_1B06FC, 0x102u, 0);
-  sub_127678((char *)&v1, 0x32u, 0);
+  MemSet_127678((char *)dword_1B06FC, 0x102u, 0);
+  MemSet_127678((char *)&v1, 0x32u, 0);
   v1.status = 20224;
   v1.f34 = dword_1B06F8;
   *(int *)&v1 = 0;
@@ -4669,11 +4669,11 @@ int sub_1460C1()
   Int386xRegs v1; // [ebp-40h] BYREF - int386x register block
   int v4;         // [ebp-8h]
 
-  sub_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
-  sub_127678((char *)word_1BBA1C, 0xCu, 0);
+  MemSet_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
+  MemSet_127678((char *)word_1BBA1C, 0xCu, 0);
   v4 = dword_1B06FC;
-  sub_127678((char *)dword_1B06FC, 0x102u, 0);
-  sub_127678((char *)&v1, 0x32u, 0);
+  MemSet_127678((char *)dword_1B06FC, 0x102u, 0);
+  MemSet_127678((char *)&v1, 0x32u, 0);
   v1.status = 20224;
   v1.f34 = dword_1B06F8;
   *(int *)&v1 = 0;
@@ -4718,11 +4718,11 @@ int sub_1461F0()
   Int386xRegs v1; // [ebp-40h] BYREF - int386x register block
   int v6;         // [ebp-8h]
 
-  sub_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
-  sub_127678((char *)word_1BBA1C, 0xCu, 0);
+  MemSet_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
+  MemSet_127678((char *)word_1BBA1C, 0xCu, 0);
   v6 = dword_1B06FC;
-  sub_127678((char *)dword_1B06FC, 0x100u, 0);
-  sub_127678((char *)&v1, 0x32u, 0);
+  MemSet_127678((char *)dword_1B06FC, 0x100u, 0);
+  MemSet_127678((char *)&v1, 0x32u, 0);
   v1.status = 20225;
   v1.f24 = 257;
   v1.f34 = dword_1B06F8;
@@ -4763,8 +4763,8 @@ int sub_1461F0()
 //----- (00146348) --------------------------------------------------------
 int sub_146348()
 {
-  sub_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
-  sub_127678(byte_1BB8C4, 0x1Cu, 0);
+  MemSet_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
+  MemSet_127678(byte_1BB8C4, 0x1Cu, 0);
   LOWORD(dword_1BB8E0) = 20226;
   dword_1BB8E4 = 257;
   return int386(16, &dword_1BB8E0, byte_1BB8C4);
@@ -5477,7 +5477,7 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
   _BOOL1 v20; // zf
 
   dword_188FDC = a2;
-  v7 = ((uint16_t)sub_1247A0(0x3E8u) - 1) & 0xFFFE;
+  v7 = ((uint16_t)Random_1247A0(0x3E8u) - 1) & 0xFFFE;
   dword_188FF0 = v7;
   LOWORD(a2) = ((uint16_t)a4 * (unsigned int)a5) >> 16;
   LOWORD(v7) = a4 * a5;
@@ -5898,7 +5898,7 @@ int64_t sub_147E9F(int a1, int a2, int a3, int a4, int a5, int a6)
      `[esi+edx-1]`); as an unsigned 32-bit index it jumped 4 GB on x64 */
   dword_188FDC = a3;
   dword_18900C = a2;
-  dword_188FF0 = (uint8_t)(sub_1247A0(0x3E8u) - 1);
+  dword_188FF0 = (uint8_t)(Random_1247A0(0x3E8u) - 1);
   v6 = (uint32_t)a5 * (uint32_t)a6 - 2 * dword_18900C - 2;
   v7 = (uint8_t *)(intptr_t)(a1 + dword_18900C + 1);
   v8 = (uint8_t *)(intptr_t)(a4 + dword_18900C + 1);

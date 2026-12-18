@@ -12,18 +12,18 @@
    otherwise C assumes an int return and misreads int16_t results. */
 extern uint8_t dseg[];   /* wave 180: data symbols live in dseg (orion_dseg.h) */
 #define byte_19BF08 (*(char *)(dseg + 0x23F08))
-extern int16_t sub_77423(int a1);
+extern int16_t ShowMessage_77423(int a1);
 extern void sub_154D80(void);
 extern void sub_154D8D(void);
 extern unsigned int sub_1553B4(void);
 extern int sub_155536(void);
 extern int sub_77BF1(void);
 extern int sub_12C7CC(void);
-extern int16_t sub_7743A(int a1);
+extern int16_t ShowWarningDialog_7743A(int a1);
 extern int16_t sub_772C4(int a1);
-extern int16_t sub_A5EBF(int a1, int a2, int a3);
+extern int16_t ShowMessageBox_A5EBF(int a1, int a2, int a3);
 extern int sub_B3E7A(void);
-extern int16_t sub_11C2F0(void);
+extern int16_t ClearFields_11C2F0(void);
 
 
 int __CS__;
@@ -128,9 +128,9 @@ int byte_1AB14C;
 int byte_1AB14F;
 int byte_1ACF60;
 int byte_1ACF97;
-int byte_1B3E88;
-int byte_1B3E90;
-int byte_1B3E98;
+int fontColors1_1B3E88;
+int fontColors2_1B3E90;
+int fontColors3_1B3E98;
 int byte_1B61D8;
 int byte_1BA318;
 /* byte_1BA319/byte_1BA31A odstraneny (vlna 89) - jsou soucasti prekryvoveho
@@ -229,7 +229,7 @@ int dword_1AAB70;
 int dword_1ACEBC;
 int dword_1ACFC0;
 int dword_1AD6C4;
-/* dword_1BB910 odstraneno (vlna 89) - je soucasti prekryvoveho bloku
+/* videoPage_1BB910 odstraneno (vlna 89) - je soucasti prekryvoveho bloku
    screenPtrs_1BB910 v orion_data.c/orion_common.h. Tady to byl DUPLICITNI
    skalar (link_stubs.c nezahrnuje orion_common.h, takze makro se neuplatnilo);
    tataz past, kterou popisuje vlna 73. Nikdo ho nereferencoval. */
@@ -259,10 +259,10 @@ int int386(int inum, void* inregs, void* outregs) {
     return PortDos_Int386(inum, inregs, outregs);
 }
 /* int386x UZ NENI no-op stub (vlna 26 pokr. 41). Prave pres nej si hra
-   registruje OBSLUZNOU RUTINU MYSHI (INT 33h fn 0x0C v sub_1237F3 a fn 0x14
-   v sub_12386C/sub_123926) - dokud to byl stub vracejici 0, port se o rutine
+   registruje OBSLUZNOU RUTINU MYSHI (INT 33h fn 0x0C v InstallMouseHandler_1237F3 a fn 0x14
+   v SetMouseHandlerMoveButtons_12386C/SetMouseHandlerMove_123926) - dokud to byl stub vracejici 0, port se o rutine
    nikdy nedozvedel, nikdy ji nezavolal, a tim padem se herni pozice kurzoru
-   (dword_1BBA38/1BBA34) ani stav tlacitek (word_1B921A) nikdy nezmenily:
+   (mouseX_1BBA38/1BBA34) ani stav tlacitek (word_1B921A) nikdy nezmenily:
    kurzor zustaval na 0,0 a kliknuti nemela ucinek. Emulace je v
    src/port/port_dos.cpp. */
 int PortDos_Int386x(int intNum, const void* inRegs);
@@ -284,10 +284,10 @@ int loc_E40C7;
 /* memavl UZ NENI stub - skutecna implementace (zbytek emulovaneho 32MiB
    rozpoctu pameti) je v src/port/port_memory.cpp. Stub vracejici 0 posilal
    hru do "Insufficient Memory!" vetve a nasledneho zaseknuti v nekonecne
-   sondovaci smycce sub_110FE7. Viz PROGRESS.md vlna 11. */
+   sondovaci smycce GetLinearSpaceFree_110FE7. Viz PROGRESS.md vlna 11. */
 /* Hex-Rays intrinsic memset32(dst, val, count): fill `count` DWORDs at dst with
    the 32-bit value `val`. This was a no-op stub (returned 0, ignored its args),
-   so every buffer the game clears via sub_127678 (the backbuffers dword_1BB90C/
+   so every buffer the game clears via MemSet_127678 (the backbuffers offPage_1BB90C/
    1BB8FC, the dirty-span tables dword_1BB908/1BB8C0, palette fills, ...) stayed
    at the debug-heap fill 0xCDCDCDCD instead of 0. That surfaced as garbage top
    rows (the "extra line") and wrong dirty spans (jumping top). Fixed in wave 22k;
@@ -397,8 +397,8 @@ int sub_1655B0(void) { return 0; }
 int sub_702E5(void) { return sub_77BF1(); }   /* wave 177: asm `jmp sub_77BF1` */
 /* wave 177: asm `mov eax, 1` and no retn - falls into sub_772C4(al). */
 int sub_772BF(int a1, int a2, int a3, int a4) { return sub_772C4(1); }
-/* wave 177: asm `mov byte_193F08, 1` and no retn - falls into sub_7743A(eax). */
-int sub_77433(int a1) { byte_19BF08 = 1; return sub_7743A(a1); }
+/* wave 177: asm `mov byte_193F08, 1` and no retn - falls into ShowWarningDialog_7743A(eax). */
+int sub_77433(int a1) { byte_19BF08 = 1; return ShowWarningDialog_7743A(a1); }
 int sub_8139F(void) { return sub_12C7CC(); }   /* wave 177: asm `jmp sub_12C7CC` */
 /* vlna 81: sub_8CF09 uz neni pahyl - rekonstruovano v orion_part_08.c */
 /* wave 177: qsort comparator of the fleet table - descending by the word
@@ -407,12 +407,12 @@ int sub_A162D(const void *a, const void *b)
 {
   return *(const int16_t *)((const char *)b + 6) - *(const int16_t *)((const char *)a + 6);
 }
-/* wave 177: asm `movsx ebx, bx` and no retn - falls into sub_A5EBF. */
-int sub_A5EBC(int a1, int a2, int a3) { return sub_A5EBF(a1, a2, (int16_t)a3); }
-/* wave 177: asm `call sub_11C2F0` and no retn - falls into sub_B3E7A. */
-int sub_B3E75(int a1) { sub_11C2F0(); return sub_B3E7A(); }
-/* wave 176: not a stub - asm 0xC5B5F is `jmp sub_77423` (message dialog). */
-int16_t sub_C5B5F(int a1) { return sub_77423(a1); }
+/* wave 177: asm `movsx ebx, bx` and no retn - falls into ShowMessageBox_A5EBF. */
+int sub_A5EBC(int a1, int a2, int a3) { return ShowMessageBox_A5EBF(a1, a2, (int16_t)a3); }
+/* wave 177: asm `call ClearFields_11C2F0` and no retn - falls into sub_B3E7A. */
+int sub_B3E75(int a1) { ClearFields_11C2F0(); return sub_B3E7A(); }
+/* wave 176: not a stub - asm 0xC5B5F is `jmp ShowMessage_77423` (message dialog). */
+int16_t sub_C5B5F(int a1) { return ShowMessage_77423(a1); }
 /* PORT (vlna 58): SWORD1..SWORD6 -> makra v decomp_compat.h. SWORD2 tu byl
    DATOVY symbol -> 144 jeho "volani" skakalo do .bss (pad NEW GAME). */
 /* vlna 58: unk_19C6F8 a unk_19C7C6 jsou druha jmena IDA pro byte_19C6F8
@@ -428,9 +428,9 @@ int16_t sub_C5B5F(int a1) { return sub_77423(a1); }
    prekryvova makra v orion_common.h. Stejny pripad jako unk_19C6F8
    (vlna 58) a unk_1AE5D4 (vlna 26). */
 // PORT (wave 24): sized array, not a plain int placeholder - see
-// orion_common.h declaration comment (off_184480/off_184484 both point at
+// orion_common.h declaration comment (fields_184480/off_184484 both point at
 // this same "window slot table": 250 slots * 55 bytes, per the loop bounds
-// in sub_11E718/sub_1198F9 and the sibling constant word_18447E=250).
+// in sub_11E718/RestoreFieldState_1198F9 and the sibling constant word_18447E=250).
 /* unknown_libname_1/2 (puvodni Watcom v9.x DOS runtime FINDFIRST/FINDNEXT,
    INT 21h AH=1Ah+4Eh/4Fh) UZ NEJSOU stubovane - skutecna implementace
    (case-insensitive, s * a ? wildcards) je v src/port/port_file.cpp,

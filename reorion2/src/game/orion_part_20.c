@@ -33,9 +33,9 @@ int sub_12B501(int result)
         {
           v8 = *(_BYTE *)(v3 + v1);
           if ( v8 < 0xF0u )
-            *(_BYTE *)(v4 + dword_1BB904) = v8;
+            *(_BYTE *)(v4 + drawPage_1BB904) = v8;
           else
-            *(_BYTE *)(v4 + dword_1BB904) = byte_1AB358[256 * v8 + *(uint8_t *)(v4 + dword_1BB904)];
+            *(_BYTE *)(v4 + drawPage_1BB904) = byte_1AB358[256 * v8 + *(uint8_t *)(v4 + drawPage_1BB904)];
           ++v4;
           ++v3;
         }
@@ -49,14 +49,14 @@ int sub_12B501(int result)
   return result;
 }
 // 1BB8A4: using guessed type int (*dword_1BB8A4)(_DWORD);
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (0012B634) --------------------------------------------------------
-void sub_12B634()
+void EnableClipping_12B634()
 {
-  // PORT (vlna 92): prepinac pro A/B test vlny 90. `word_1845D8` je
+  // PORT (vlna 92): prepinac pro A/B test vlny 90. `clippingEnabled_1845D8` je
   // priznak orezavani; do vlny 90 se v portu nikdy necetl spravne, takze
   // se VSECHNY orezavaci vetve (sub_122309, sub_12B7E1, sub_12BC0B)
   // poprve rozbehly az ted. REORION2_NOCLIP=1 vrati stare chovani, aby
@@ -64,26 +64,26 @@ void sub_12B634()
   static int noclip = -1;
   if ( noclip < 0 )
     noclip = PortDebug_EnvInt("REORION2_NOCLIP", 0);
-  word_1845D8 = noclip ? 0 : 1;
+  clippingEnabled_1845D8 = noclip ? 0 : 1;
 }
-// 1845D8: using guessed type int16_t word_1845D8;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
 
 
 //----- (0012B65C) --------------------------------------------------------
-void sub_12B65C()
+void DisableClipping_12B65C()
 {
-  word_1845D8 = 0;
+  clippingEnabled_1845D8 = 0;
 }
-// 1845D8: using guessed type int16_t word_1845D8;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
 
 
 //----- (0012B6D4) --------------------------------------------------------
 bool sub_12B6D4(int a1)
 {
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   return (*(_BYTE *)(a1 + 11) & 4) != 0;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012B726) --------------------------------------------------------
@@ -92,12 +92,12 @@ int sub_12B726(int result)
   // PORT (wave 24, defensive guard - NOT a root-cause fix): the original asm
   // (Debug/diss/Orion2.exe.asm sub_12B726 @ 0x12B726) unconditionally does
   // `mov eax,[ebp+var_4]; mov word ptr [eax+4],0`, i.e. it never checks for
-  // NULL either - the original relied on every off_184480[] window-slot's
+  // NULL either - the original relied on every fields_184480[] window-slot's
   // +44 resource-pointer field always being populated by the time
   // sub_11E718's per-slot switch reaches this call. In this port some slots
   // still reach here with that field at 0 (root cause not yet found - likely
   // an incomplete window-slot init path upstream, possibly interacting with
-  // the off_184480/unk_1B0848 array-size fix earlier in this wave). Guarding
+  // the fields_184480/unk_1B0848 array-size fix earlier in this wave). Guarding
   // here avoids the crash and lets execution proceed past this frontier;
   // the skipped slots may render incorrectly until the real init gap is
   // found - flagged as an open item, see PROGRESS.md wave 24.
@@ -125,7 +125,7 @@ int sub_12B726(int result)
 
 
 //----- (0012B753) --------------------------------------------------------
-int sub_12B753(int a1, int a2)
+int FlicSetFrame_12B753(int a1, int a2)
 {
   int result; // eax
   int v4; // [esp+4h] [ebp-4h]
@@ -140,17 +140,17 @@ int sub_12B753(int a1, int a2)
 
 
 //----- (0012B79D) --------------------------------------------------------
-int sub_12B79D(int a1)
+int FlicUnpackIfNeeded_12B79D(int a1)
 {
   int result; // eax
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   result = *(_BYTE *)(a1 + 11) & 0x10;
   if ( result )
     return sub_12AE00();
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012B7E1) --------------------------------------------------------
@@ -166,7 +166,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
   int v11; // [esp+28h] [ebp-4h]
 
   v10 = result;
-  dword_1BC2A8 = (int)a3;
+  curFlic_1BC2A8 = (int)a3;
   HIWORD(v3) = HIWORD(result);
   LOWORD(v3) = *a3 + result;
   v11 = v3 - 1;
@@ -174,9 +174,9 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
   LOWORD(v4) = a3[1] + a2;
   v8 = v4 - 1;
   v9 = 0;
-  // PORT (vlna 90): `word_1845D8` = priznak orezavani; v asm se cte pres
+  // PORT (vlna 90): `clippingEnabled_1845D8` = priznak orezavani; v asm se cte pres
   // sousedni symbol (`off_17C5D4+2 / sar 10h`). Viz orion_part_19.c.
-  if ( word_1845D8 == 1 )
+  if ( clippingEnabled_1845D8 == 1 )
   {
     if ( (int16_t)result > (int16_t)dword_1BBA4E )
       return result;
@@ -201,8 +201,8 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         v8 = dword_1BBA52;
     }
   }
-  v5 = dword_1BC2A8;
-  v6 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16) + 12);
+  v5 = curFlic_1BC2A8;
+  v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16) + 12);
   if ( v9 )
   {
     if ( !word_1845DA )
@@ -212,17 +212,17 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         v5 = (int16_t)a2;
         sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
       }
-      switch ( *(_BYTE *)(dword_1BC2A8 + 11) & 3 )
+      switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
       {
         case 0:
           sub_12BC0B(v10, a2, v6);
           break;
         case 1:
-          sub_126487(aRemapDrawNotSu_7, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_7, v5);
         case 2:
-          sub_126487(aRemapDrawNotSu_8, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_8, v5);
         case 3:
-          sub_126487(aRemapDrawNotSu_6, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_6, v5);
         default:
           break;
       }
@@ -235,50 +235,50 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
       v5 = (int16_t)a2;
       sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
     }
-    switch ( *(_BYTE *)(dword_1BC2A8 + 11) & 3 )
+    switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
     {
       case 0:
         sub_12BAEB(v10, a2, v6);
         break;
       case 1:
-        sub_126487(aRemapDrawNotSu_4, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_4, v5);
       case 2:
-        sub_126487(aRemapDrawNotSu_5, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_5, v5);
       case 3:
-        sub_126487(aRemapDrawNotSu_6, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_6, v5);
       default:
         break;
     }
   }
-  ++*(_WORD *)(dword_1BC2A8 + 4);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)(curFlic_1BC2A8 + 4);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
   {
-    result = dword_1BC2A8;
-    if ( *(uint8_t *)(dword_1BC2A8 + 8) < *(int16_t *)(dword_1BC2A8 + 4) )
+    result = curFlic_1BC2A8;
+    if ( *(uint8_t *)(curFlic_1BC2A8 + 8) < *(int16_t *)(curFlic_1BC2A8 + 4) )
     {
-      if ( *(int *)(dword_1BC2A8 + 2) >> 16 == *(uint8_t *)(dword_1BC2A8 + 8) + 1 )
+      if ( *(int *)(curFlic_1BC2A8 + 2) >> 16 == *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 )
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = 0;
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = dword_1BC2A8;
-        if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+        result = curFlic_1BC2A8;
+        if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
         {
-          result = dword_1BC2A8;
-          *(_WORD *)(dword_1BC2A8 + 4) = *(_WORD *)(dword_1BC2A8 + 6) - 1;
+          result = curFlic_1BC2A8;
+          *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
         }
       }
     }
   }
   else
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      result = dword_1BC2A8;
-      *(_WORD *)(dword_1BC2A8 + 4) = *(uint8_t *)(dword_1BC2A8 + 8);
+      result = curFlic_1BC2A8;
+      *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
     }
   }
   return result;
@@ -289,7 +289,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
 // 1BBA4A: using guessed type int dword_1BBA4A;
 // 1BBA4E: using guessed type int dword_1BBA4E;
 // 1BBA52: using guessed type int dword_1BBA52;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012BAEB) --------------------------------------------------------
@@ -306,7 +306,7 @@ int sub_12BAEB( int a1, int a2, int a3)
   int16_t v11; // [esp+38h] [ebp-18h]
   int16_t v12; // [esp+4Ch] [ebp-4h]
 
-  v12 = *(_WORD *)(dword_1BC2A8 + 2);
+  v12 = *(_WORD *)(curFlic_1BC2A8 + 2);
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -326,7 +326,7 @@ int sub_12BAEB( int a1, int a2, int a3)
       v10 = v11 + v7;
       while ( v7 < v10 )
       {
-        *(_BYTE *)(v7 + dword_1BB904) = byte_1BC79C[*(uint8_t *)(v5 + a3)];
+        *(_BYTE *)(v7 + drawPage_1BB904) = byte_1BC79C[*(uint8_t *)(v5 + a3)];
         ++v5;
         ++v7;
       }
@@ -342,8 +342,8 @@ int sub_12BAEB( int a1, int a2, int a3)
   return result;
 }
 // 184532: using guessed type int dword_184532;
-// 1BB904: using guessed type int dword_1BB904;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BB904: using guessed type int drawPage_1BB904;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012BC0B) --------------------------------------------------------
@@ -373,7 +373,7 @@ int sub_12BC0B( int a1, int a2, int a3)
   int16_t v24; // [esp+60h] [ebp-14h]
   int16_t v25; // [esp+6Ch] [ebp-8h]
 
-  v25 = *(_WORD *)dword_1BC2A8;
+  v25 = *(_WORD *)curFlic_1BC2A8;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v16 = HIWORD(dword_1BBA4A) - a1;
@@ -398,10 +398,10 @@ int sub_12BC0B( int a1, int a2, int a3)
     v20 = dword_1BBA4E - v17 + 1;
   else
     v20 = v25 + a1 - v17;
-  if ( (int16_t)(*(_WORD *)(dword_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)(*(_WORD *)(curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
     v21 = dword_1BBA52 - v19 + 1;
   else
-    v21 = *(_WORD *)(dword_1BC2A8 + 2) + a2 - v19;
+    v21 = *(_WORD *)(curFlic_1BC2A8 + 2) + a2 - v19;
   v9 = *(uint16_t *)(a3 + 2);
   v7 = a1 + v19 * HIDWORD(qword_184530);
   v8 = v7;
@@ -452,7 +452,7 @@ int sub_12BC0B( int a1, int a2, int a3)
         v15 = v23 + v8;
         while ( v8 < v15 )
         {
-          *(_BYTE *)(v8 + dword_1BB904) = byte_1BC79C[*(uint8_t *)(v12 + a3)];
+          *(_BYTE *)(v8 + drawPage_1BB904) = byte_1BC79C[*(uint8_t *)(v12 + a3)];
           ++v12;
           ++v8;
         }
@@ -471,11 +471,11 @@ int sub_12BC0B( int a1, int a2, int a3)
   return result;
 }
 // 184532: using guessed type int dword_184532;
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA4A: using guessed type int dword_1BBA4A;
 // 1BBA4E: using guessed type int dword_1BBA4E;
 // 1BBA52: using guessed type int dword_1BBA52;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012C117) --------------------------------------------------------
@@ -492,7 +492,7 @@ int sub_12C117(int a1, int a2, int a3, int a4)
   int v13; // [esp+30h] [ebp-10h]
 
   v8 = 0;
-  v11 = dword_1BB904;
+  v11 = drawPage_1BB904;
   dword_1BD09C = (int)byte_1BC89C;
   result = sub_1380E0(a3, a4);
   for ( i = 0; i < 5; ++i )
@@ -523,95 +523,95 @@ int sub_12C117(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BD09C: using guessed type int dword_1BD09C;
 
 
 //----- (0012C2A0) --------------------------------------------------------
-void sub_12C2A0()
+void MarkTime_12C2A0()
 {
-  dword_1845DC = PortGr_Value(0, PortDos_BiosTick()); // vlna 15: drive MEMORY[0x46C] (BIOS tick); wave 183: GAMEPLAY point
+  markedTime_1845DC = PortGr_Value(0, PortDos_BiosTick()); // vlna 15: drive MEMORY[0x46C] (BIOS tick); wave 183: GAMEPLAY point
 }
-// 1845DC: using guessed type int dword_1845DC;
+// 1845DC: using guessed type int markedTime_1845DC;
 
 
 //----- (0012C2C6) --------------------------------------------------------
-int sub_12C2C6_131(int result)
+int ReleaseTime_12C2C6_131(int result)
 {
-  // Cekej `result` BIOS ticku od posledniho snapshotu (sub_12C2A0). VLNA 15:
+  // Cekej `result` BIOS ticku od posledniho snapshotu (MarkTime_12C2A0). VLNA 15:
   // drive busy-wait na MEMORY[0x46C] - v portu mrtvy stub (nekonecna smycka).
   // Ted realny cas pres PortDos_BiosTick + prubezne vykreslovani, aby byla
   // animace videt a okno reagovalo.
   PortGr_FrameWait();   /* wave 183: GAMEPLAY frames at the original's points */
   if ( PortGr_Active() )
   {
-    PortGr_Wait(dword_1845DC, result);   /* the original's spin, whole runs skipped */
+    PortGr_Wait(markedTime_1845DC, result);   /* the original's spin, whole runs skipped */
     PortVga_WaitVsyncSlow();
     return result;
   }
-  while ( (int)(PortDos_BiosTick() - dword_1845DC) < result )
+  while ( (int)(PortDos_BiosTick() - markedTime_1845DC) < result )
     PortVga_WaitVsyncSlow();
   return result;
 }
-// 1845DC: using guessed type int dword_1845DC;
+// 1845DC: using guessed type int markedTime_1845DC;
 
 
 //----- (0012C2E1) --------------------------------------------------------
-int sub_12C2E1()
+int ReadKey_12C2E1()
 {
   int v1; // [esp+0h] [ebp-8h]
 
-  v1 = dword_1BC2AC[(uint8_t)byte_1BC2E3++];
-  byte_1BC2E3 = (uint8_t)byte_1BC2E3 % 10;
-  byte_1BC2E4 = byte_1BC2E3 != byte_1BC2E2;
+  v1 = keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3++];
+  keyBufferRead_1BC2E3 = (uint8_t)keyBufferRead_1BC2E3 % 10;
+  keyAvailable_1BC2E4 = keyBufferRead_1BC2E3 != keyBufferWrite_1BC2E2;
   return (int)PortGr_Value(17, (uint32_t)v1);   /* wave 183: GAMEPLAY point */
 }
-// 1BC2AC: using guessed type int dword_1BC2AC[10];
-// 1BC2E2: using guessed type char byte_1BC2E2;
-// 1BC2E3: using guessed type char byte_1BC2E3;
-// 1BC2E4: using guessed type char byte_1BC2E4;
+// 1BC2AC: using guessed type int keyBuffer_1BC2AC[10];
+// 1BC2E2: using guessed type char keyBufferWrite_1BC2E2;
+// 1BC2E3: using guessed type char keyBufferRead_1BC2E3;
+// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C35B) --------------------------------------------------------
-int sub_12C35B()
+int PeekKey_12C35B()
 {
-  return (int)PortGr_Value(18, (uint32_t)dword_1BC2AC[(uint8_t)byte_1BC2E3]);   /* wave 183: GAMEPLAY point */
+  return (int)PortGr_Value(18, (uint32_t)keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3]);   /* wave 183: GAMEPLAY point */
 }
-// 1BC2AC: using guessed type int dword_1BC2AC[10];
-// 1BC2E3: using guessed type char byte_1BC2E3;
+// 1BC2AC: using guessed type int keyBuffer_1BC2AC[10];
+// 1BC2E3: using guessed type char keyBufferRead_1BC2E3;
 
 
 //----- (0012C392) --------------------------------------------------------
-char sub_12C392()
+char KeyPressed_12C392()
 {
-  // PORT (vlna 26 pokr. 28): `byte_1BC2E4` v originale nastavuje INT 9
+  // PORT (vlna 26 pokr. 28): `keyAvailable_1BC2E4` v originale nastavuje INT 9
   // obsluha klavesnice, ktera je v portu prazdna (KeyboardIsr_12C4D8).
   // Bez toho tahle funkce vracela vzdy 0 a nesla preskocit intro
-  // (smycka loop3 v orion_part_01.c testuje prave sub_12C392).
+  // (smycka loop3 v orion_part_01.c testuje prave KeyPressed_12C392).
   // Doplnujeme tu informaci ze SDL - hranou, jako by prislo preruseni.
   // Emulace INT 9 obsluhy: klavesa se musi VLOZIT DO KRUHOVEHO BUFFERU
-  // `dword_1BC2AC[10]` na zapisovy index `byte_1BC2E2`, ne jen nastavit
-  // priznak. `sub_12C2E1` totiz z bufferu cte kod klavesy - kdyz tam nic
+  // `keyBuffer_1BC2AC[10]` na zapisovy index `keyBufferWrite_1BC2E2`, ne jen nastavit
+  // priznak. `ReadKey_12C2E1` totiz z bufferu cte kod klavesy - kdyz tam nic
   // neni, precte smeti a hra se podle nej zachova (projevilo se to tim, ze
   // preskoceni intra KLAVESOU dopadlo jinak nez MYSI).
   {
     int code = PortInput_PollKeyPress();
     if ( code )
     {
-      dword_1BC2AC[(uint8_t)byte_1BC2E2] = code;
+      keyBuffer_1BC2AC[(uint8_t)keyBufferWrite_1BC2E2] = code;
       if ( g_orion150 )   /* 1.50 12C52B, 12C52C: sub_1E3E7C - sub_1EA31F (PgUp / PgDn: the speed step 23FA4E) */
         sub_1EA31F(code);
-      byte_1BC2E2 = ((uint8_t)byte_1BC2E2 + 1) % 10;
-      byte_1BC2E4 = 1;
+      keyBufferWrite_1BC2E2 = ((uint8_t)keyBufferWrite_1BC2E2 + 1) % 10;
+      keyAvailable_1BC2E4 = 1;
     }
   }
   /* wave 183: GAMEPLAY point - the original's answer (AL) */
-  if ( byte_1BC2E4 != 1 )
+  if ( keyAvailable_1BC2E4 != 1 )
     return (char)PortGr_Value(16, 0);
-  byte_1BC2E4 = 0;
+  keyAvailable_1BC2E4 = 0;
   return (char)PortGr_Value(16, 1);
 }
-// 1BC2E4: using guessed type char byte_1BC2E4;
+// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C3D3) --------------------------------------------------------
@@ -653,7 +653,7 @@ void InstallKeyboardIsr_12C420(int a1, int a2)
 
 //----- (0012C493) --------------------------------------------------------
 // Obnova puvodniho INT 9 vektoru ulozeneho v InstallKeyboardIsr_12C420 - vola se pri
-// ukonceni hry (atexit retez sub_113DBD v orion_part_18.c).
+// ukonceni hry (atexit retez ShutdownSystems_113DBD v orion_part_18.c).
 void RestoreKeyboardIsr_12C493()
 {
   sub_144A46();
@@ -671,23 +671,23 @@ void KeyboardIsr_12C4D8()
 // 1BC2D4: using guessed type int dword_1BC2D4;
 // 1BC2D8: using guessed type int dword_1BC2D8;
 // 1BC2DC: savedKeyboardVector_1BC2DC (puvodne guessed ukazatel na funkci)
-// 1BC2E2: using guessed type char byte_1BC2E2;
-// 1BC2E4: using guessed type char byte_1BC2E4;
+// 1BC2E2: using guessed type char keyBufferWrite_1BC2E2;
+// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C574) --------------------------------------------------------
-int sub_12C574()
+int WaitForKey_12C574()
 {
   // PORT (vlna 59): cekani na klavesu bylo CISTY busy-wait bez jedineho
   // Present(). V DOSu to stacilo - CRT scanuje plochu porad dokola, takze
-  // hlaska nakreslena tesne pred tim (sub_121CE5 v sub_6497C) byla videt.
+  // hlaska nakreslena tesne pred tim (sub_121CE5 v DebugPause_6497C) byla videt.
   // V portu se do okna nic nedostane, takze hra vypadala "zaseknuta v smycce,
   // ktera nic nekresli" - presne tenhle projev mel CONTINUE v menu, kdyz
   // nesel otevrit sav ("File read error"). Stejne reseni jako u busy-wait
-  // smycky sub_12C2C6 ve vlne 15/25p.
-  while ( !sub_12C392() )
+  // smycky ReleaseTime_12C2C6 ve vlne 15/25p.
+  while ( !KeyPressed_12C392() )
     PortVga_WaitVsyncSlow();
-  return (uint8_t)sub_12C2E1();
+  return (uint8_t)ReadKey_12C2E1();
 }
 
 
@@ -696,9 +696,9 @@ int sub_12C5AE()
 {
   int v1; // [esp+0h] [ebp-8h]
 
-  if ( sub_12C392() != 1 )
+  if ( KeyPressed_12C392() != 1 )
     return 0;
-  v1 = sub_12C2E1();
+  v1 = ReadKey_12C2E1();
   if ( (_WORD)v1 == 0xE00D )
     return 7181;
   return v1;
@@ -720,8 +720,8 @@ int sub_12C607(int a1, int a2, int a3, int a4)
   v11 = a2;
   dword_1BC31C = dword_1B06FC;
   if ( (a2 & 0x8000u) != 0 )
-    sub_1273DC(v7, 4u, (int16_t)v11, a4);
-  if ( *(int *)((char *)&dword_1845DC + 2) >> 16 == 1 )
+    LbxError_1273DC(v7, 4u, (int16_t)v11, a4);
+  if ( *(int *)((char *)&markedTime_1845DC + 2) >> 16 == 1 )
   {
     fclose(dword_1BC338);
     dword_1BC338 = 0;
@@ -730,20 +730,20 @@ int sub_12C607(int a1, int a2, int a3, int a4)
   if ( !dword_1BC338 )
   {
     if ( !byte_184544[0] )
-      sub_1273DC(v7, 1u, (int16_t)v11, a4);
+      LbxError_1273DC(v7, 1u, (int16_t)v11, a4);
     strcpy(v6, byte_184544);
     strcat(v6, v7);
     dword_1BC338 = fopen(v6, aRb);
     if ( !dword_1BC338 )
-      sub_1273DC(v7, 1u, (int16_t)v11, a4);
+      LbxError_1273DC(v7, 1u, (int16_t)v11, a4);
   }
   LOWORD(dword_1845E0) = 1;
   v4 = dword_1BC338;
   fread(dword_1BC31C, 2052, 1, dword_1BC338);
   if ( *(uint16_t *)(dword_1BC31C + 2) != 65197 )
-    sub_1273DC(v7, 7u, (int16_t)v11, v4);
+    LbxError_1273DC(v7, 7u, (int16_t)v11, v4);
   if ( (int16_t)v11 >= *(int16_t *)dword_1BC31C )
-    sub_1273DC(v7, 8u, (int16_t)v11, v4);
+    LbxError_1273DC(v7, 8u, (int16_t)v11, v4);
   v9 = *(_DWORD *)(4 * (int16_t)v11 + dword_1BC31C + 8);
   v8 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v11 + 12);
   v10 = v8 - v9;
@@ -757,7 +757,7 @@ int sub_12C607(int a1, int a2, int a3, int a4)
 // 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
 // 13F220: using guessed type int strcat(_DWORD, _DWORD);
 // 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 1845DC: using guessed type int dword_1845DC;
+// 1845DC: using guessed type int markedTime_1845DC;
 // 1845E0: using guessed type int dword_1845E0;
 // 1B06FC: using guessed type int dword_1B06FC;
 // 1BC2E8: using guessed type int dword_1BC2E8;
@@ -778,13 +778,13 @@ int sub_12C7CC()
   int v5; // [esp+14h] [ebp-20h]
   int v6; // [esp+24h] [ebp-10h]
 
-  dword_1BC2A8 = dword_1B06FC;
+  curFlic_1BC2A8 = dword_1B06FC;
   if ( (*(_BYTE *)(dword_1B06FC + 11) & 0x10) != 0 )
     sub_12AE00();
-  v0 = (_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  v0 = (_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   v6 = v0[1] - *v0;
-  if ( sub_110C29((PoolMemType*)dword_1BC324) < v6 )
-    sub_126487(aFileAnimationF, (int)v0);
+  if ( GetBlockRequestedSize_110C29((PoolMemType*)dword_1BC324) < v6 )
+    ExitWithMessage_126487(aFileAnimationF, (int)v0);
   v5 = dword_1BC324;
   // Seek to the frame inside the LBX archive: the frame offset *v0 from the
   // per-frame table is RELATIVE to this animation record's base offset
@@ -799,11 +799,11 @@ int sub_12C7CC()
   if ( dword_1BBA28 >= 2 )
   {
     v1 = 0;
-    sub_138CEE(0, 0, *(int16_t *)dword_1BC2A8 - 1, (*(int *)dword_1BC2A8 >> 16) - 1);
+    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)curFlic_1BC2A8 >> 16) - 1);
   }
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 8) != 0 )
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
   {
-    switch ( *(_BYTE *)(dword_1BC2A8 + 11) & 3 )
+    switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
     {
       case 0:
         sub_12ACA4(0, 0, v5);
@@ -820,14 +820,14 @@ int sub_12C7CC()
           sub_138CEE(0, 0, 639, 479);
         break;
       case 3:
-        sub_126487(aRefreshMaskCan_0, v1);
+        ExitWithMessage_126487(aRefreshMaskCan_0, v1);
       default:
         break;
     }
   }
   else
   {
-    LOBYTE(v3) = *(_BYTE *)(dword_1BC2A8 + 11) & 3;
+    LOBYTE(v3) = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
     switch ( (char)v3 )
     {
       case 0:
@@ -845,36 +845,36 @@ int sub_12C7CC()
           sub_138CEE(0, 0, 639, 479);
         break;
       case 3:
-        sub_126487(aRefreshMaskCan_0, v1);
+        ExitWithMessage_126487(aRefreshMaskCan_0, v1);
       default:
         break;
     }
   }
-  ++*(_WORD *)(dword_1BC2A8 + 4);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)(curFlic_1BC2A8 + 4);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      if ( *(uint8_t *)(dword_1BC2A8 + 8) + 1 == *(int *)(dword_1BC2A8 + 4) >> 16 )
+      if ( *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 == *(int *)(curFlic_1BC2A8 + 4) >> 16 )
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = 0;
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = *(uint8_t *)(dword_1BC2A8 + 8);
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
       }
     }
   }
   else
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      result = dword_1BC2A8;
-      *(_WORD *)(dword_1BC2A8 + 4) = *(_WORD *)(dword_1BC2A8 + 6) - 1;
+      result = curFlic_1BC2A8;
+      *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
     }
   }
   return result;
@@ -883,7 +883,7 @@ int sub_12C7CC()
 // 1B06FC: using guessed type int dword_1B06FC;
 // 1BBA28: using guessed type int dword_1BBA28;
 // 1BBA42: using guessed type int dword_1BBA42;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BC324: using guessed type int dword_1BC324;
 // 1BC328: using guessed type int dword_1BC328;
 // 1BC338: using guessed type int dword_1BC338;
@@ -900,15 +900,15 @@ int sub_12CAD6( int a1)
   int v6; // [esp+20h] [ebp-14h]
 
   v1 = 2730 * a1;
-  dword_1BC2A8 = v1 + dword_1B06FC;
+  curFlic_1BC2A8 = v1 + dword_1B06FC;
   if ( *(int *)(v1 + dword_1B06FC + 4) >> 16 >= 678 )
-    sub_126487(aTooManyFramesF, v1);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x10) != 0 )
+    ExitWithMessage_126487(aTooManyFramesF, v1);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x10) != 0 )
     sub_12AE00();
-  v2 = (_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  v2 = (_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   v5 = v2[1] - *v2;
-  if ( sub_110C29((PoolMemType*)dword_1BC324) < v5 )
-    sub_126487(aFileAnimationF_0, (int)v2);
+  if ( GetBlockRequestedSize_110C29((PoolMemType*)dword_1BC324) < v5 )
+    ExitWithMessage_126487(aFileAnimationF_0, (int)v2);
   v6 = dword_1BC324;
   // Multi-file animation: frame `a1` lives in file dword_1BC310[a1]; its frame
   // offset *v2 (from the per-frame table) is RELATIVE to that file's record base
@@ -922,47 +922,47 @@ int sub_12CAD6( int a1)
   if ( dword_1BBA28 >= 2 )
   {
     v3 = 0;
-    sub_138CEE(0, 0, *(int16_t *)dword_1BC2A8 - 1, (*(int *)dword_1BC2A8 >> 16) - 1);
+    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)curFlic_1BC2A8 >> 16) - 1);
   }
-  switch ( *(_BYTE *)(dword_1BC2A8 + 11) & 3 )
+  switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
   {
     case 0:
       sub_12A914(0, 0, v6);
       break;
     case 1:
-      sub_126487(aDifferentailFi, v3);
+      ExitWithMessage_126487(aDifferentailFi, v3);
     case 2:
-      sub_126487(aDifferentailFi_0, v3);
+      ExitWithMessage_126487(aDifferentailFi_0, v3);
     case 3:
-      sub_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
     default:
       break;
   }
-  ++*(_WORD *)(dword_1BC2A8 + 4);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)(curFlic_1BC2A8 + 4);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      if ( *(uint8_t *)(dword_1BC2A8 + 8) + 1 == *(int *)(dword_1BC2A8 + 4) >> 16 )
+      if ( *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 == *(int *)(curFlic_1BC2A8 + 4) >> 16 )
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = 0;
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = *(uint8_t *)(dword_1BC2A8 + 8);
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
       }
     }
   }
   else
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      result = dword_1BC2A8;
-      *(_WORD *)(dword_1BC2A8 + 4) = *(_WORD *)(dword_1BC2A8 + 6) - 1;
+      result = curFlic_1BC2A8;
+      *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
     }
   }
   return result;
@@ -970,7 +970,7 @@ int sub_12CAD6( int a1)
 // 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
 // 1B06FC: using guessed type int dword_1B06FC;
 // 1BBA28: using guessed type int dword_1BBA28;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BC310: using guessed type int dword_1BC310[3];
 // 1BC324: using guessed type int dword_1BC324;
 
@@ -986,50 +986,50 @@ int sub_12CD2D()
 
   v2 = dword_1BBA28;
   dword_1BBA28 = 2;
-  dword_1BC2A8 = dword_1B06FC;
+  curFlic_1BC2A8 = dword_1B06FC;
   if ( (*(int *)(dword_1B06FC + 2) >> 16) + 1 == *(int *)(dword_1B06FC + 4) >> 16 )
     dword_1BBA28 = v2;
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x10) != 0 )
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x10) != 0 )
     sub_12AE00();
-  v0 = (_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  v0 = (_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   v3 = v0[1] - *v0;
-  if ( sub_110C29((PoolMemType*)dword_1BC324) < v3 )
-    sub_126487(aFileAnimationF_1, (int)v0);
+  if ( GetBlockRequestedSize_110C29((PoolMemType*)dword_1BC324) < v3 )
+    ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
   v4 = dword_1BC324;
   // frame offset *v0 is relative to the record base dword_1BC328 (asm sub_12CD2D:
   // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as sub_12C7CC.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
   fread(v4, v3, 1, dword_1BC338);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 8) != 0 )
-    sub_126487(aDifferentailFi_1, v3);
-  switch ( *(_BYTE *)(dword_1BC2A8 + 11) & 3 )
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
+    ExitWithMessage_126487(aDifferentailFi_1, v3);
+  switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
   {
     case 0:
       sub_12A914(0, 0, v4);
       break;
     case 1:
-      sub_126487(aDifferentailFi_2, v3);
+      ExitWithMessage_126487(aDifferentailFi_2, v3);
     case 2:
-      sub_126487(aDifferentailFi_3, v3);
+      ExitWithMessage_126487(aDifferentailFi_3, v3);
     case 3:
-      sub_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
     default:
       break;
   }
-  ++*(_WORD *)(dword_1BC2A8 + 4);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)(curFlic_1BC2A8 + 4);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
   {
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      if ( *(uint8_t *)(dword_1BC2A8 + 8) + 1 == *(int *)(dword_1BC2A8 + 4) >> 16 )
-        *(_WORD *)(dword_1BC2A8 + 4) = 0;
+      if ( *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 == *(int *)(curFlic_1BC2A8 + 4) >> 16 )
+        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
       else
-        *(_WORD *)(dword_1BC2A8 + 4) = *(uint8_t *)(dword_1BC2A8 + 8);
+        *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
     }
   }
-  else if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+  else if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
   {
-    *(_WORD *)(dword_1BC2A8 + 4) = *(_WORD *)(dword_1BC2A8 + 6) - 1;
+    *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
   }
   result = v2;
   dword_1BBA28 = v2;
@@ -1038,7 +1038,7 @@ int sub_12CD2D()
 // 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
 // 1B06FC: using guessed type int dword_1B06FC;
 // 1BBA28: using guessed type int dword_1BBA28;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BC324: using guessed type int dword_1BC324;
 // 1BC328: using guessed type int dword_1BC328;
 // 1BC338: using guessed type int dword_1BC338;
@@ -1061,31 +1061,31 @@ int sub_12D1C5(int a1, int a2, int a3, int a4)
   v12 = a2;
   v13 = a3;
   if ( (int16_t)a3 >= 3 )
-    sub_126487(aMax3FileAnimat, a2);
+    ExitWithMessage_126487(aMax3FileAnimat, a2);
   dword_1BC31C = 2730 * (int16_t)v13 + dword_1B06FC;
   if ( (v12 & 0x8000u) != 0 )
-    sub_1273DC(v8, 4u, (int16_t)v12, a4);
+    LbxError_1273DC(v8, 4u, (int16_t)v12, a4);
   if ( *(int *)((char *)&dword_1845E0 + 2 * (int16_t)v13) >> 16 == 1 )
     fclose(dword_1BC310[(int16_t)v13]);
   dword_1BC310[(int16_t)v13] = fopen(v8, aRb_5);
   if ( !dword_1BC310[(int16_t)v13] )
   {
     if ( !byte_184544[0] )
-      sub_1273DC(v8, 1u, (int16_t)v12, a4);
+      LbxError_1273DC(v8, 1u, (int16_t)v12, a4);
     strcpy(v7, byte_184544);
     strcat(v7, v8);
     v4 = fopen(v7, aRb_5);
     dword_1BC310[(int16_t)v13] = v4;
     if ( !dword_1BC310[(int16_t)v13] )
-      sub_1273DC(v8, 1u, (int16_t)v12, a4);
+      LbxError_1273DC(v8, 1u, (int16_t)v12, a4);
   }
   *((_WORD *)&dword_1845E0 + (int16_t)v13 + 1) = 1;
   v5 = dword_1BC310[(int16_t)v13];
   fread(dword_1BC31C, 2052, 1, v5);
   if ( *(uint16_t *)(dword_1BC31C + 2) != 65197 )
-    sub_1273DC(v8, 7u, (int16_t)v12, v5);
+    LbxError_1273DC(v8, 7u, (int16_t)v12, v5);
   if ( (int16_t)v12 >= *(int16_t *)dword_1BC31C )
-    sub_1273DC(v8, 8u, (int16_t)v12, v5);
+    LbxError_1273DC(v8, 8u, (int16_t)v12, v5);
   v9 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v12 + 8);
   v10 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v12 + 12);
   v11 = v10 - v9;
@@ -1122,16 +1122,16 @@ int sub_12D408( int a1)
   int v8; // [esp+20h] [ebp-14h]
 
   v1 = 2730 * a1;
-  dword_1BC2A8 = v1 + dword_1B06FC;
+  curFlic_1BC2A8 = v1 + dword_1B06FC;
   if ( *(int *)(v1 + dword_1B06FC + 4) >> 16 >= 678 )
-    sub_126487(aTooManyFramesF_0, v1);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x10) != 0 )
+    ExitWithMessage_126487(aTooManyFramesF_0, v1);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x10) != 0 )
     sub_12AE00();
-  HIDWORD(v5) = dword_1BC2A8 + 12;
-  v2 = (_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  HIDWORD(v5) = curFlic_1BC2A8 + 12;
+  v2 = (_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   v7 = v2[1] - *v2;
-  if ( sub_110C29((PoolMemType*)dword_1BC324) < v7 )
-    sub_126487(aFileAnimationF_3, (int)v2);
+  if ( GetBlockRequestedSize_110C29((PoolMemType*)dword_1BC324) < v7 )
+    ExitWithMessage_126487(aFileAnimationF_3, (int)v2);
   v8 = dword_1BC324;
   // frame offset *v2 is relative to the per-file record base dword_1BC348[a1]
   // (asm sub_12D408: `mov eax, dword_1B4348[eax]; ... var_1C`); same dropped-base
@@ -1142,9 +1142,9 @@ int sub_12D408( int a1)
   if ( dword_1BBA28 >= 2 )
   {
     v3 = 0;
-    sub_138CEE(0, 0, *(int16_t *)dword_1BC2A8 - 1, (*(int *)dword_1BC2A8 >> 16) - 1);
+    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)curFlic_1BC2A8 >> 16) - 1);
   }
-  LOBYTE(v5) = *(_BYTE *)(dword_1BC2A8 + 11) & 3;
+  LOBYTE(v5) = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
   switch ( (char)v5 )
   {
     case 0:
@@ -1162,39 +1162,39 @@ int sub_12D408( int a1)
         sub_138CEE(0, 0, 639, 479);
       break;
     case 3:
-      sub_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
     default:
       break;
   }
-  ++*(_WORD *)(dword_1BC2A8 + 4);
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)(curFlic_1BC2A8 + 4);
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
   {
-    result = dword_1BC2A8;
-    if ( *(uint8_t *)(dword_1BC2A8 + 8) < *(int16_t *)(dword_1BC2A8 + 4) )
+    result = curFlic_1BC2A8;
+    if ( *(uint8_t *)(curFlic_1BC2A8 + 8) < *(int16_t *)(curFlic_1BC2A8 + 4) )
     {
-      if ( *(int *)(dword_1BC2A8 + 2) >> 16 == *(uint8_t *)(dword_1BC2A8 + 8) + 1 )
+      if ( *(int *)(curFlic_1BC2A8 + 2) >> 16 == *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 )
       {
-        result = dword_1BC2A8;
-        *(_WORD *)(dword_1BC2A8 + 4) = 0;
+        result = curFlic_1BC2A8;
+        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = dword_1BC2A8;
-        if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+        result = curFlic_1BC2A8;
+        if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
         {
-          result = dword_1BC2A8;
-          *(_WORD *)(dword_1BC2A8 + 4) = *(_WORD *)(dword_1BC2A8 + 6) - 1;
+          result = curFlic_1BC2A8;
+          *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
         }
       }
     }
   }
   else
   {
-    result = dword_1BC2A8;
-    if ( *(_WORD *)(dword_1BC2A8 + 4) >= *(_WORD *)(dword_1BC2A8 + 6) )
+    result = curFlic_1BC2A8;
+    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
     {
-      result = dword_1BC2A8;
-      *(_WORD *)(dword_1BC2A8 + 4) = *(uint8_t *)(dword_1BC2A8 + 8);
+      result = curFlic_1BC2A8;
+      *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
     }
   }
   return result;
@@ -1203,7 +1203,7 @@ int sub_12D408( int a1)
 // 1B06FC: using guessed type int dword_1B06FC;
 // 1BBA28: using guessed type int dword_1BBA28;
 // 1BBA42: using guessed type int dword_1BBA42;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BC310: using guessed type int dword_1BC310[3];
 // 1BC324: using guessed type int dword_1BC324;
 
@@ -1256,11 +1256,11 @@ int sub_12D78E()
 {
   int result; // eax
 
-  result = dword_1BB8FC;
-  dword_1BC324 = dword_1BB8FC;
+  result = backPage_1BB8FC;
+  dword_1BC324 = backPage_1BB8FC;
   return result;
 }
-// 1BB8FC: using guessed type int dword_1BB8FC;
+// 1BB8FC: using guessed type int backPage_1BB8FC;
 // 1BC324: using guessed type int dword_1BC324;
 
 
@@ -1278,16 +1278,16 @@ int sub_12D7E3(int a1)
 {
   int result; // eax
 
-  dword_1BC2A8 = 2730 * a1 + dword_1B06FC;
+  curFlic_1BC2A8 = 2730 * a1 + dword_1B06FC;
   if ( *(int *)(2730 * a1 + dword_1B06FC + 4) >> 16 >= 678 )
-    sub_126487(aTooManyFramesF_1, 2730 * a1);
-  result = *(_BYTE *)(dword_1BC2A8 + 11) & 0x10;
-  if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 0x10) != 0 )
+    ExitWithMessage_126487(aTooManyFramesF_1, 2730 * a1);
+  result = *(_BYTE *)(curFlic_1BC2A8 + 11) & 0x10;
+  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x10) != 0 )
     return sub_12AE00();
   return result;
 }
 // 1B06FC: using guessed type int dword_1B06FC;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012D88F) --------------------------------------------------------
@@ -1314,40 +1314,40 @@ int sub_12D88F( int a1, int a2)
 
 
 //----- (0012D8F5) --------------------------------------------------------
-int sub_12D8F5( int a1, int a2, int a3)
+int CreateBlankPicture_12D8F5( int a1, int a2, int a3)
 {
   int result; // eax
 
-  sub_12D943(a1, a2, (_WORD *)a3);
+  InitPictureHeader_12D943(a1, a2, (_WORD *)a3);
   result = a3 + 16;
-  sub_127678((char *)(a3 + 16), a1 * a2, 0);
+  MemSet_127678((char *)(a3 + 16), a1 * a2, 0);
   return result;
 }
 
 
 //----- (0012D943) --------------------------------------------------------
-int sub_12D943( int a1, int a2, _WORD *a3)
+int InitPictureHeader_12D943( int a1, int a2, _WORD *a3)
 {
   int result; // eax
 
-  dword_1BC2A8 = (int)a3;
+  curFlic_1BC2A8 = (int)a3;
   *a3 = a1;
-  *(_WORD *)(dword_1BC2A8 + 2) = a2;
-  *(_WORD *)(dword_1BC2A8 + 4) = 0;
-  *(_WORD *)(dword_1BC2A8 + 6) = 1;
-  *(_BYTE *)(dword_1BC2A8 + 8) = 0;
-  *(_BYTE *)(dword_1BC2A8 + 9) = 0;
-  *(_BYTE *)(dword_1BC2A8 + 10) = 0;
-  *(_BYTE *)(dword_1BC2A8 + 11) = 1;
-  result = dword_1BC2A8;
-  *(_DWORD *)(dword_1BC2A8 + 12) = 16;
+  *(_WORD *)(curFlic_1BC2A8 + 2) = a2;
+  *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
+  *(_WORD *)(curFlic_1BC2A8 + 6) = 1;
+  *(_BYTE *)(curFlic_1BC2A8 + 8) = 0;
+  *(_BYTE *)(curFlic_1BC2A8 + 9) = 0;
+  *(_BYTE *)(curFlic_1BC2A8 + 10) = 0;
+  *(_BYTE *)(curFlic_1BC2A8 + 11) = 1;
+  result = curFlic_1BC2A8;
+  *(_DWORD *)(curFlic_1BC2A8 + 12) = 16;
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012DAA4) --------------------------------------------------------
-int sub_12DAA4( int a1, int a2)
+int GetPictureBufferSize_12DAA4( int a1, int a2)
 {
   return 4 * ((a1 * a2 + 19 - (__CFSHL__((a1 * a2 + 19) >> 31, 2) + 4 * ((a1 * a2 + 19) >> 31))) >> 2);
 }
@@ -1359,13 +1359,13 @@ int sub_12DAFC(int a1)
   char v1; // dl
   int result; // eax
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   v1 = *(_BYTE *)(a1 + 11) | 8;
-  result = dword_1BC2A8;
-  *(_BYTE *)(dword_1BC2A8 + 11) = v1;
+  result = curFlic_1BC2A8;
+  *(_BYTE *)(curFlic_1BC2A8 + 11) = v1;
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012DFB2) --------------------------------------------------------
@@ -1375,7 +1375,7 @@ _BYTE *sub_12DFB2(int a1, int16_t *a2, int a3)
   int16_t v6; // [esp+2Ch] [ebp-14h]
   int16_t v7; // [esp+30h] [ebp-10h]
 
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v6 = *a2;
   v7 = a2[1];
   v5 = (char *)a2 + *(_DWORD *)&a2[2 * (*(int *)(a2 + 1) >> 16) + 6];
@@ -1387,7 +1387,7 @@ _BYTE *sub_12DFB2(int a1, int16_t *a2, int a3)
     }
     else
     {
-      sub_12D943(v6, v7, (_WORD *)a1);
+      InitPictureHeader_12D943(v6, v7, (_WORD *)a1);
       return (_BYTE *)sub_1478EF((int)v5, v6, v7, (char *)(a1 + 16));
     }
   }
@@ -1397,11 +1397,11 @@ _BYTE *sub_12DFB2(int a1, int16_t *a2, int a3)
   }
   else
   {
-    sub_12D943(v6, v7, (_WORD *)a1);
+    InitPictureHeader_12D943(v6, v7, (_WORD *)a1);
     return sub_1478A6(v5, v6, v7, a1 + 16);
   }
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E0B2) --------------------------------------------------------
@@ -1411,14 +1411,14 @@ _BYTE *sub_12E0B2(int a1, int16_t *a2)
   int16_t v5; // [esp+18h] [ebp-8h]
   int16_t v6; // [esp+1Ch] [ebp-4h]
 
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v5 = *a2;
   v6 = a2[1];
   v4 = (char *)a2 + *(_DWORD *)&a2[2 * (*(int *)(a2 + 1) >> 16) + 6];
-  sub_12D943(*a2, v6, (_WORD *)a1);
-  return sub_12779E((_BYTE *)(a1 + 16), v4, v6 * v5);
+  InitPictureHeader_12D943(*a2, v6, (_WORD *)a1);
+  return MemCopy_12779E((_BYTE *)(a1 + 16), v4, v6 * v5);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E148) --------------------------------------------------------
@@ -1437,20 +1437,20 @@ char *sub_12E148(int a1, int a2, int a3, int a4, int a5)
   v8 = a4;
   if ( (int16_t)a3 < (int16_t)a1 )
   {
-    sub_133111(v9, (int16_t *)&v6);
-    sub_133111(v7, (int16_t *)&v8);
+    SwapWord_133111(v9, (int16_t *)&v6);
+    SwapWord_133111(v7, (int16_t *)&v8);
   }
   v10 = v6 - *(_DWORD *)v9 + 1;
   v11 = v8 - *(_DWORD *)v7 + 1;
-  sub_12D943(v6 - v9[0] + 1, v11, (_WORD *)a5);
+  InitPictureHeader_12D943(v6 - v9[0] + 1, v11, (_WORD *)a5);
   return sub_14791B(
-           (char *)(dword_1BB904 + v9[0] + HIDWORD(qword_184530) * v7[0]),
+           (char *)(drawPage_1BB904 + v9[0] + HIDWORD(qword_184530) * v7[0]),
            (int16_t)v10,
            (int16_t)v11,
            (char *)(a5 + 16));
 }
 // 184530: using guessed type int64_t qword_184530;
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (0012E1E0) --------------------------------------------------------
@@ -1467,7 +1467,7 @@ int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
   int16_t j; // [esp+30h] [ebp-Ch]
   char v13; // [esp+34h] [ebp-8h]
 
-  dword_1BC2A8 = (int)a3;
+  curFlic_1BC2A8 = (int)a3;
   v11 = *a3;
   v8 = a3[1];
   if ( *a3 + a1 <= 24 )
@@ -1481,7 +1481,7 @@ int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
   }
   if ( a3[1] + a2 > 24 )
     v8 = 24 - a2;
-  v6 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   v5 = 0;
   v7 = a1 + 24 * a2;
   for ( i = 0; ; ++i )
@@ -1503,7 +1503,7 @@ int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
   return result;
 }
 // 1BB900: using guessed type int dword_1BB900;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E332) --------------------------------------------------------
@@ -1512,7 +1512,7 @@ char *sub_12E332( int a1)
   char *result; // eax
 
   result = (char *)(dword_1BB900 + 576 * a1);
-  sub_127678(result, 0x240u, 0);
+  MemSet_127678(result, 0x240u, 0);
   return result;
 }
 // 1BB900: using guessed type int dword_1BB900;
@@ -1535,21 +1535,21 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
 
   v14 = a3;
   v13 = a4;
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v15 = *a2;
   v12 = a2[1];
   v6 = a3 * *a2 / 100;
   v9 = v12 * a4 / 100;
   if ( v6 <= 0 || v9 <= 0 )
-    return sub_12D943(1, 1, a1);
-  v11 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+    return InitPictureHeader_12D943(1, 1, a1);
+  v11 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   if ( a2 == a1 )
   {
-    v10 = (_BYTE *)(dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16)));
+    v10 = (_BYTE *)(curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16)));
   }
   else
   {
-    sub_12D943(v6, v9, a1);
+    InitPictureHeader_12D943(v6, v9, a1);
     v10 = a1 + 8;
   }
   v7 = a3;
@@ -1569,13 +1569,13 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   result = (int)a2;
   if ( a2 == a1 )
   {
-    *(_WORD *)dword_1BC2A8 = v6;
+    *(_WORD *)curFlic_1BC2A8 = v6;
     result = v12 * a4 / 100;
-    *(_WORD *)(dword_1BC2A8 + 2) = v9;
+    *(_WORD *)(curFlic_1BC2A8 + 2) = v9;
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E550) --------------------------------------------------------
@@ -1587,7 +1587,7 @@ int16_t *sub_12E550(int16_t *a1, int16_t *a2, int a3)
   int16_t v7; // [esp+1Ch] [ebp-8h]
   int16_t v8; // [esp+20h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v7 = *a2;
   v8 = a2[1];
   v5 = (int *)((char *)a2 + *(_DWORD *)&a2[2 * (*(int *)(a2 + 1) >> 16) + 6]);
@@ -1597,7 +1597,7 @@ int16_t *sub_12E550(int16_t *a1, int16_t *a2, int a3)
   }
   else
   {
-    sub_12D943(v7, v8, a1);
+    InitPictureHeader_12D943(v7, v8, a1);
     v6 = (int *)(a1 + 8);
   }
   if ( a3 < 100 )
@@ -1610,17 +1610,17 @@ int16_t *sub_12E550(int16_t *a1, int16_t *a2, int a3)
     {
       result = a2;
       if ( a2 != a1 )
-        return (int16_t *)sub_12779E(v6, v5, v8 * v7);
+        return (int16_t *)MemCopy_12779E(v6, v5, v8 * v7);
     }
   }
   else
   {
     result = a1;
-    sub_127678((char *)a1, v8 * v7, 0);
+    MemSet_127678((char *)a1, v8 * v7, 0);
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E64F) --------------------------------------------------------
@@ -1630,7 +1630,7 @@ char sub_12E64F(int16_t *a1, int16_t *a2, int a3, int a4)
   _BYTE *v7; // [esp+10h] [ebp-18h]
   int16_t v8; // [esp+24h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v8 = *a2;
   v6 = (uint8_t *)a2 + *(_DWORD *)&a2[2 * (*(int *)(a2 + 1) >> 16) + 6];
   if ( a2 == a1 )
@@ -1639,7 +1639,7 @@ char sub_12E64F(int16_t *a1, int16_t *a2, int a3, int a4)
   }
   else
   {
-    sub_12D943(v8, a2[1], a1);
+    InitPictureHeader_12D943(v8, a2[1], a1);
     v7 = a1 + 8;
     sub_12E0B2((int)a1, a2);
   }
@@ -1648,7 +1648,7 @@ char sub_12E64F(int16_t *a1, int16_t *a2, int a3, int a4)
   else
     return sub_147B89((char *)v6, a3, v7, v8);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E8D4) --------------------------------------------------------
@@ -1659,7 +1659,7 @@ char sub_12E8D4(int16_t *a1, int16_t *a2, int a3)
   int16_t v7; // [esp+1Ch] [ebp-8h]
   int16_t v8; // [esp+20h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a2;
+  curFlic_1BC2A8 = (int)a2;
   v7 = *a2;
   v8 = a2[1];
   v5 = (char *)a2 + *(_DWORD *)&a2[2 * (*(int *)(a2 + 1) >> 16) + 6];
@@ -1669,13 +1669,13 @@ char sub_12E8D4(int16_t *a1, int16_t *a2, int a3)
   }
   else
   {
-    sub_12D943(v7, a2[1], a1);
+    InitPictureHeader_12D943(v7, a2[1], a1);
     v6 = a1 + 8;
     sub_12E0B2((int)a1, a2);
   }
   return sub_147E23(v5, (int)&byte_1BA358[256 * a3], v6, v7, v8);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012E9A1) --------------------------------------------------------
@@ -1698,10 +1698,10 @@ _DWORD *sub_12E9A1(int a1, int a2, int a3)
   v13 = a3;
   byte_1BC38C = a3;
   v3 = (a3 << 8) + 4;
-  result = (_DWORD*)sub_110D3C((PoolMemType*)a1, v3);
+  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)a1, v3);
   dword_1845E8 = (int)result;
   if ( !result )
-    sub_126487(aNotEnoughSpace_0, v3);
+    ExitWithMessage_126487(aNotEnoughSpace_0, v3);
   for ( i = 0; i < 256; ++i )
   {
     v5 = (uint8_t)byte_1BB35A[4 * i];
@@ -1709,7 +1709,7 @@ _DWORD *sub_12E9A1(int a1, int a2, int a3)
     for ( j = 0; v13 > j; ++j )
     {
       if ( *(char *)(j + a2) < 0 || *(char *)(j + a2) > 100 )
-        sub_126487(aBrightenPerecn, v5);
+        ExitWithMessage_126487(aBrightenPerecn, v5);
       v9 = v11 * 10 * *(char *)(j + a2) / 1000 + v11;
       if ( v9 > 1000 )
         v9 = 1000;
@@ -1748,7 +1748,7 @@ char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
   int16_t v23; // [esp+70h] [ebp-4h]
 
   dword_1BC358 = a5;
-  dword_1BC2A8 = (int)a4;
+  curFlic_1BC2A8 = (int)a4;
   v10 = *(int16_t *)a4;
   v11 = *a4 >> 16;
   v19 = (char *)a4 + a4[(*(int *)((char *)a4 + 2) >> 16) + 3];
@@ -1769,7 +1769,7 @@ char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
       {
         v18 = a2 >= 0 ? &v19[-a1] : &v19[v10 * -a2 - a1];
       }
-      dword_1BC2A8 = (int)a3;
+      curFlic_1BC2A8 = (int)a3;
       v23 = *a3;
       LOWORD(v5) = a3[1];
       v22 = v5;
@@ -1836,7 +1836,7 @@ char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
   return v5;
 }
 // 12EB23: could not find valid save-restore pair for ebx
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BC358: using guessed type int dword_1BC358;
 
 
@@ -1849,25 +1849,25 @@ int sub_12EEE7(int16_t *a1, int16_t *a2, int a3, int a4)
   int16_t v9; // [esp+24h] [ebp-8h]
   int16_t v10; // [esp+28h] [ebp-4h]
 
-  v8 = sub_12484C();
-  dword_1BC2A8 = (int)a2;
+  v8 = GetRandomSeed_12484C();
+  curFlic_1BC2A8 = (int)a2;
   v9 = *a2;
   v10 = a2[1];
-  v6 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+  v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   if ( a2 == a1 )
   {
-    v7 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+    v7 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
   }
   else
   {
-    sub_12D943(v9, v10, a1);
+    InitPictureHeader_12D943(v9, v10, a1);
     v7 = (int)(a1 + 8);
     sub_12E0B2((int)a1, a2);
   }
   sub_147E9F(v6, a4, a3, v7, v9, v10);
-  return sub_124820(v8);
+  return SetRandomSeed_124820(v8);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012EFBD) --------------------------------------------------------
@@ -1893,7 +1893,7 @@ char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5)
   int16_t v24; // [esp+64h] [ebp-8h]
   int16_t v25; // [esp+68h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a4;
+  curFlic_1BC2A8 = (int)a4;
   v12 = *(int16_t *)a4;
   v13 = *a4 >> 16;
   v21 = (char *)a4 + a4[(*(int *)((char *)a4 + 2) >> 16) + 3];
@@ -1914,7 +1914,7 @@ char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5)
   {
     v20 = &v21[v12 * -a2 - a1];
   }
-  dword_1BC2A8 = (int)a3;
+  curFlic_1BC2A8 = (int)a3;
   v25 = *a3;
   v5 = a3[1];
   v24 = v5;
@@ -1992,21 +1992,21 @@ char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5)
   return v5;
 }
 // 12EFBD: could not find valid save-restore pair for ebx
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012F2A2) --------------------------------------------------------
 int sub_12F2A2(int16_t *a1, int a2, int a3)
 {
-  dword_1BC2A8 = (int)a1;
+  curFlic_1BC2A8 = (int)a1;
   return sub_14801C(
-           (int *)(dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16))),
+           (int *)(curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16))),
            a2,
            a3,
            *a1,
            a1[1]);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012F498) --------------------------------------------------------
@@ -2017,22 +2017,22 @@ char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5)
   int16_t v8; // [esp+74h] [ebp-8h]
   int16_t v9; // [esp+78h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a1;
+  curFlic_1BC2A8 = (int)a1;
   v8 = *a1;
   v9 = a1[1];
-  v7 = (char *)(dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16)));
+  v7 = (char *)(curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16)));
   dword_1BD09C = (int)byte_1BC89C;
   sub_1380E0(a3, a5);
   for ( i = 0; i < 256; ++i )
     *(_BYTE *)(i + dword_1BD09C) = *(_BYTE *)(a4 + *(uint8_t *)(i + dword_1BD09C));
   return sub_147E61(v7, dword_1BD09C, v8, v8, v9);
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BD09C: using guessed type int dword_1BD09C;
 
 
 //----- (0012F578) --------------------------------------------------------
-int sub_12F578(int a1, int a2)
+int DrawPictureToBitmap_12F578(int a1, int a2)
 {
   int result; // eax
   int16_t v3; // ax
@@ -2049,28 +2049,28 @@ int sub_12F578(int a1, int a2)
   int v15; // [esp+A4h] [ebp-8h]
   int16_t v16; // [esp+A8h] [ebp-4h]
 
-  dword_1BC2A8 = a2;
+  curFlic_1BC2A8 = a2;
   v13 = *(_WORD *)a2;
   v14 = *(_WORD *)(a2 + 2);
-  sub_12D8F5(*(_WORD *)a2, v14, a1);
-  dword_1BC2A8 = a2;
+  CreateBlankPicture_12D8F5(*(_WORD *)a2, v14, a1);
+  curFlic_1BC2A8 = a2;
   if ( (*(_BYTE *)(a2 + 11) & 3) == 1 )
-    return (int)sub_12779E(
+    return (int)MemCopy_12779E(
                   (_BYTE *)(a1 + 16),
-                  (_BYTE *)(dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16))),
+                  (_BYTE *)(curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16))),
                   v14 * v13);
-  if ( *(_BYTE *)(dword_1BC2A8 + 9) )
-    v15 = *(uint8_t *)(dword_1BC2A8 + 9)
-        * ((*(int *)(dword_1BC2A8 + 2) >> 16)
-         / *(uint8_t *)(dword_1BC2A8 + 9));
+  if ( *(_BYTE *)(curFlic_1BC2A8 + 9) )
+    v15 = *(uint8_t *)(curFlic_1BC2A8 + 9)
+        * ((*(int *)(curFlic_1BC2A8 + 2) >> 16)
+         / *(uint8_t *)(curFlic_1BC2A8 + 9));
   else
     LOWORD(v15) = 0;
   for ( i = (int16_t)v15; ; ++i )
   {
-    result = *(int *)(dword_1BC2A8 + 2) >> 16;
+    result = *(int *)(curFlic_1BC2A8 + 2) >> 16;
     if ( result < i )
       break;
-    v7 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * i);
+    v7 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * i);
     v5 = *(uint16_t *)(v7 + 2);
     v8 = v13 * v5;
     v10 = v8;
@@ -2103,11 +2103,11 @@ int sub_12F578(int a1, int a2)
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012F7E6) --------------------------------------------------------
-int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
+int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
 {
   int16_t v4; // ax
   int16_t v5; // ax
@@ -2144,12 +2144,12 @@ int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
   int16_t v36; // [esp+F8h] [ebp-4h]
 
   v28 = result;
-  dword_1BC2A8 = (int)a4;
+  curFlic_1BC2A8 = (int)a4;
   v12 = *a4;
   v13 = *(int *)a4 >> 16;
   if ( (*((_BYTE *)a4 + 11) & 3) != 1 )
-    sub_126487(aAddPictureToBi, a2);
-  dword_1BC2A8 = (int)a3;
+    ExitWithMessage_126487(aAddPictureToBi, a2);
+  curFlic_1BC2A8 = (int)a3;
   v27 = *a3;
   v29 = *a3 + result - 1;
   v30 = a3[1] + a2 - 1;
@@ -2159,7 +2159,7 @@ int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
     result = (int16_t)a2;
     if ( (int16_t)a2 < v13 && v29 >= 0 && v30 >= 0 )
     {
-      v16 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+      v16 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
       if ( (v28 & 0x8000u) != 0 )
       {
         v32 = -v28;
@@ -2188,7 +2188,7 @@ int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
         v36 = v13 - v34;
       else
         v36 = a3[1] + a2 - v34;
-      if ( (*(_BYTE *)(dword_1BC2A8 + 11) & 3) == 1 )
+      if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 3) == 1 )
       {
         v17 = (int16_t)v33 * v27 + (int16_t)v32;
         v22 = v12 * v34 + v10;
@@ -2210,7 +2210,7 @@ int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
       }
       else
       {
-        v6 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (*(int *)(dword_1BC2A8 + 2) >> 16));
+        v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16));
         v8 = *(uint16_t *)(v6 + 2);
         v24 = (int16_t)v28 + v34 * v12;
         v23 = v24;
@@ -2282,7 +2282,7 @@ int sub_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0012FDFF) --------------------------------------------------------
@@ -2321,25 +2321,25 @@ int sub_12FDFF( int a1, int a2, int a3,
   *a10 = *a4;
   *a11 = a3 + *a5 - 1;
   v23 = *a4;
-  v11 = sub_138776(a1, *a4 - (int16_t)v21) + v21;
-  *a4 = v11 - sub_138615(a1, *a5 - (int16_t)v22);
-  v12 = sub_138776(a1, *a5 - (int16_t)v22) + v22;
-  *a5 = sub_138615(a1, v23 - (int16_t)v21) + v12;
+  v11 = CosScale_138776(a1, *a4 - (int16_t)v21) + v21;
+  *a4 = v11 - SinScale_138615(a1, *a5 - (int16_t)v22);
+  v12 = CosScale_138776(a1, *a5 - (int16_t)v22) + v22;
+  *a5 = SinScale_138615(a1, v23 - (int16_t)v21) + v12;
   v24 = *a6;
-  v13 = sub_138776(a1, *a6 - (int16_t)v21) + v21;
-  *a6 = v13 - sub_138615(a1, *a7 - (int16_t)v22);
-  v14 = sub_138776(a1, *a7 - (int16_t)v22) + v22;
-  *a7 = sub_138615(a1, v24 - (int16_t)v21) + v14;
+  v13 = CosScale_138776(a1, *a6 - (int16_t)v21) + v21;
+  *a6 = v13 - SinScale_138615(a1, *a7 - (int16_t)v22);
+  v14 = CosScale_138776(a1, *a7 - (int16_t)v22) + v22;
+  *a7 = SinScale_138615(a1, v24 - (int16_t)v21) + v14;
   v25 = *a8;
-  v15 = sub_138776(a1, *a8 - (int16_t)v21) + v21;
-  *a8 = v15 - sub_138615(a1, *a9 - (int16_t)v22);
-  v16 = sub_138776(a1, *a9 - (int16_t)v22) + v22;
-  *a9 = sub_138615(a1, v25 - (int16_t)v21) + v16;
+  v15 = CosScale_138776(a1, *a8 - (int16_t)v21) + v21;
+  *a8 = v15 - SinScale_138615(a1, *a9 - (int16_t)v22);
+  v16 = CosScale_138776(a1, *a9 - (int16_t)v22) + v22;
+  *a9 = SinScale_138615(a1, v25 - (int16_t)v21) + v16;
   v26 = *a10;
-  v17 = sub_138776(a1, *a10 - (int16_t)v21) + v21;
-  *a10 = v17 - sub_138615(a1, *a11 - (int16_t)v22);
-  v18 = sub_138776(a1, *a11 - (int16_t)v22) + v22;
-  result = sub_138615(a1, v26 - (int16_t)v21);
+  v17 = CosScale_138776(a1, *a10 - (int16_t)v21) + v21;
+  *a10 = v17 - SinScale_138615(a1, *a11 - (int16_t)v22);
+  v18 = CosScale_138776(a1, *a11 - (int16_t)v22) + v22;
+  result = SinScale_138615(a1, v26 - (int16_t)v21);
   *a11 = result + v18;
   return result;
 }
@@ -2393,7 +2393,7 @@ int sub_130098(int a1, int a2, int a3, int a4, int a5)
   v12 = 479;
   v13 = 0;
   v14 = 0;
-  v33 = dword_1BB904;
+  v33 = drawPage_1BB904;
   v25 = sub_134C92(
           ((int16_t)a3 - (int16_t)a1) * ((int16_t)a3 - (int16_t)a1)
         + ((int16_t)v37 - (int16_t)a2) * ((int16_t)v37 - (int16_t)a2));
@@ -2600,7 +2600,7 @@ int sub_130098(int a1, int a2, int a3, int a4, int a5)
   }
   return result;
 }
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA4A: using guessed type int dword_1BBA4A;
 // 1BBA4E: using guessed type int dword_1BBA4E;
 
@@ -2720,48 +2720,48 @@ int sub_1308A1(
       {
         if ( v19[(int16_t)j - 3] == v19[(int16_t)j - 4] && (int16_t)v17[(int16_t)j] < v17[(int16_t)j - 1] )
         {
-          sub_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
-          sub_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
-          sub_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
-          sub_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
+          SwapWord_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
+          SwapWord_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
+          SwapWord_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
+          SwapWord_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
         }
       }
       else
       {
-        sub_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
-        sub_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
-        sub_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
-        sub_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
+        SwapWord_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
+        SwapWord_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
+        SwapWord_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
+        SwapWord_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
       }
     }
   }
   if ( (_WORD)v18 == WORD1(v18) )
   {
     sub_130E33(0, 2, 1, 3, v18, (int)&v16, (int)&v18, (int)v19, (int)v20);
-    return sub_1311D5(SWORD2(qword_184530), dword_1BB904, HIWORD64(v18) - WORD1(v18) + 1, v18, a9, a11);
+    return sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, HIWORD64(v18) - WORD1(v18) + 1, v18, a9, a11);
   }
   else if ( WORD1(v18) == WORD2(v18) )
   {
     sub_130E33(0, 1, 0, 2, v18, (int)&v16, (int)&v18, (int)v19, (int)v20);
     v27 = *(_DWORD *)((char *)&v18 + 2) - v18 + 1;
-    sub_1311D5(SWORD2(qword_184530), dword_1BB904, v27, v18, a9, a11);
+    sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, v27, v18, a9, a11);
     sub_130E33(1, 3, 2, 3, SWORD1(v18), (int)&v16, (int)&v18, (int)v19, (int)v20);
-    return sub_1311D5(SWORD2(qword_184530), dword_1BB904, HIWORD64(v18) - WORD1(v18) + 1, SWORD1(v18), a9, a11);
+    return sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, HIWORD64(v18) - WORD1(v18) + 1, SWORD1(v18), a9, a11);
   }
   else
   {
     sub_130E33(0, 1, 0, 2, v18, (int)&v16, (int)&v18, (int)v19, (int)v20);
     v27 = *(_DWORD *)((char *)&v18 + 2) - v18 + 1;
-    sub_1311D5(SWORD2(qword_184530), dword_1BB904, v27, v18, a9, a11);
+    sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, v27, v18, a9, a11);
     sub_130E33(1, 3, 0, 2, SWORD1(v18), (int)&v16, (int)&v18, (int)v19, (int)v20);
     v27 = HIDWORD(v18) - *(_DWORD *)((char *)&v18 + 2) + 1;
-    sub_1311D5(SWORD2(qword_184530), dword_1BB904, v27, SWORD1(v18), a9, a11);
+    sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, v27, SWORD1(v18), a9, a11);
     sub_130E33(1, 3, 2, 3, SWORD2(v18), (int)&v16, (int)&v18, (int)v19, (int)v20);
-    return sub_1311D5(SWORD2(qword_184530), dword_1BB904, HIWORD64(v18) - WORD2(v18) + 1, SWORD2(v18), a9, a11);
+    return sub_1311D5(SWORD2(qword_184530), drawPage_1BB904, HIWORD64(v18) - WORD2(v18) + 1, SWORD2(v18), a9, a11);
   }
 }
 // 184530: using guessed type int64_t qword_184530;
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA28: using guessed type int dword_1BBA28;
 // 1BBA4A: using guessed type int dword_1BBA4A;
 // 1BBA4E: using guessed type int dword_1BBA4E;
@@ -2788,14 +2788,14 @@ int sub_130E33(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   {
     if ( *(_WORD *)(a6 + 2 * (int16_t)v13) < *(_WORD *)(a6 + 2 * (int16_t)v14) )
     {
-      sub_133111((int16_t *)&v16, (int16_t *)&v15);
-      sub_133111((int16_t *)&v14, (int16_t *)&v13);
+      SwapWord_133111((int16_t *)&v16, (int16_t *)&v15);
+      SwapWord_133111((int16_t *)&v14, (int16_t *)&v13);
     }
   }
   else if ( *(_WORD *)(a6 + 2 * (int16_t)v15) < *(_WORD *)(a6 + 2 * (int16_t)v16) )
   {
-    sub_133111((int16_t *)&v16, (int16_t *)&v15);
-    sub_133111((int16_t *)&v14, (int16_t *)&v13);
+    SwapWord_133111((int16_t *)&v16, (int16_t *)&v15);
+    SwapWord_133111((int16_t *)&v14, (int16_t *)&v13);
   }
   v11 = *(int16_t *)(a7 + 2 * (int16_t)v14) - *(int16_t *)(a7 + 2 * (int16_t)v16);
   dword_1BC374 = ((*(int16_t *)(a8 + 2 * (int16_t)v14) - *(int16_t *)(a8 + 2 * (int16_t)v16)) << 16) / v11;
@@ -2888,7 +2888,7 @@ int sub_1311D5( int a1, int a2, int a3, int a4, int a5, int a6)
   v19 = dword_1BC368 << 16;
   v15 = (dword_1BC37C << 16) + 32000;
   v16 = (dword_1BC35C << 16) + 32000;
-  if ( word_1845D8 )
+  if ( clippingEnabled_1845D8 )
   {
     if ( a4 >= SHIWORD(dword_1BBA4E) )
       v31 = 0;
@@ -2968,7 +2968,7 @@ int sub_1311D5( int a1, int a2, int a3, int a4, int a5, int a6)
   }
   return result;
 }
-// 1845D8: using guessed type int16_t word_1845D8;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
 // 1BBA4A: using guessed type int dword_1BBA4A;
 // 1BBA4E: using guessed type int dword_1BBA4E;
 // 1BBA52: using guessed type int dword_1BBA52;
@@ -2998,7 +2998,7 @@ _WORD *sub_131528(_WORD *a1, int16_t *a2, int16_t *a3, _WORD *a4, _WORD *a5)
   int16_t v11; // [esp+2Ch] [ebp-8h]
   int16_t v12; // [esp+30h] [ebp-4h]
 
-  dword_1BC2A8 = (int)a1;
+  curFlic_1BC2A8 = (int)a1;
   v6 = *a1;
   v12 = a1[1];
   *a2 = 1000;
@@ -3029,7 +3029,7 @@ _WORD *sub_131528(_WORD *a1, int16_t *a2, int16_t *a3, _WORD *a4, _WORD *a5)
   *a4 = v8 - *a2 + 1;
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0013165C) --------------------------------------------------------
@@ -3078,7 +3078,7 @@ void sub_13165C( int a1, int a2,
 
 
 //----- (001318D4) --------------------------------------------------------
-int sub_1318D4( int a1, int a2)
+int MarkPaletteChanged_1318D4( int a1, int a2)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-Ch]
@@ -3086,16 +3086,16 @@ int sub_1318D4( int a1, int a2)
   /* PORT (vlna 109): ZACHRANNA BRZDA. Tahle smycka pise priznak 1 do palety pro
      i = a1..a2 a NEMA zadnou horni kontrolu. Paleta ma 256 zaznamu po 4 B
      (byte_1BB358, 1024 B); index 330 uz trefi presne `dword_1BB880`, coz je
-     UKAZATEL na tu samou paletu - a ten se pak pouziva v `sub_132C80` jako cil
+     UKAZATEL na tu samou paletu - a ten se pak pouziva v `SetPaletteDarkness_132C80` jako cil
      zapisu (pad na 0x01010101, zmereno). Rozsah tedy orezavame a jednou hlasime.
-     Volajici: `sub_1205E6` (rozsah z palety resource) a `sub_1318D4(0, 255)`. */
+     Volajici: `LoadPalette_1205E6` (rozsah z palety resource) a `MarkPaletteChanged_1318D4(0, 255)`. */
   if ( a1 < 0 || a2 > 255 )
   {
     static int rep = 0;
     if ( rep < 4 )
     {
       ++rep;
-      PortDebug_CrashLog("sub_1318D4 mimo paletu: a1=%d a2=%d", a1, a2);
+      PortDebug_CrashLog("MarkPaletteChanged_1318D4 mimo paletu: a1=%d a2=%d", a1, a2);
       PortDebug_Backtrace("paleta.priznak", 5);
     }
     if ( a1 < 0 )
@@ -3115,7 +3115,7 @@ int sub_1318D4( int a1, int a2)
 
 
 //----- (00131922) --------------------------------------------------------
-int sub_131922( int a1, int a2)
+int ClearPaletteChanged_131922( int a1, int a2)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-Ch]
@@ -3132,17 +3132,17 @@ int sub_131922( int a1, int a2)
 
 
 //----- (00131970) --------------------------------------------------------
-void *sub_131970()
+void *SavePalette_131970()
 {
-  return sub_1276AE(&unk_1BC390, byte_1BB358, 0x400u);
+  return MemCopyAligned_1276AE(&unk_1BC390, byte_1BB358, 0x400u);
 }
 
 
 //----- (001319A3) --------------------------------------------------------
-int sub_1319A3()
+int RestorePalette_1319A3()
 {
-  sub_1276AE(byte_1BB358, &unk_1BC390, 0x400u);
-  return sub_1318D4(0, 255);
+  MemCopyAligned_1276AE(byte_1BB358, &unk_1BC390, 0x400u);
+  return MarkPaletteChanged_1318D4(0, 255);
 }
 
 
@@ -3373,7 +3373,7 @@ int sub_131E6B(int16_t *a1, int16_t *a2)
 // Uploads the dirty palette table byte_1BB358 (256 entries x 4 bytes; byte[0] =
 // "active" flag) to the DAC in runs of consecutive active entries (<=128 each).
 // PORT: the index was an int64_t whose HIGH dword IDA used as the counter (the
-// low dword was the fused-away sub_132AF8 pointer arg); it is now a plain int.
+// low dword was the fused-away SetDacPalette_132AF8 pointer arg); it is now a plain int.
 int sub_131F7B()
 {
   int index; // start of the current run
@@ -3392,36 +3392,36 @@ int sub_131F7B()
         ++count;
       if ( count >= 128 )
         count = 128;
-      sub_132B27();
+      WaitVsyncIfNeeded_132B27();
       // original (asm): eax = &byte_1BB358[startIndex*4], ebx = count, edx = startIndex
-      sub_132AF8((unsigned int *)&byte_1BB358[4 * index], count, index);
+      SetDacPalette_132AF8((unsigned int *)&byte_1BB358[4 * index], count, index);
       index += count;
     }
   }
-  return sub_131922(0, 255);
+  return ClearPaletteChanged_131922(0, 255);
 }
 
 
 //----- (00132065) --------------------------------------------------------
 _DWORD *sub_132065(int a1)
 {
-  return (_DWORD*)sub_110D3C((PoolMemType*)a1, 4160);
+  return (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)a1, 4160);
 }
 
 
 //----- (0013209C) --------------------------------------------------------
 _BYTE *sub_13209C(_BYTE *a1)
 {
-  sub_12779E(a1, byte_1BA358, 0x1000u);
-  return sub_12779E(a1 + 4096, byte_1BA318, 0x40u);
+  MemCopy_12779E(a1, byte_1BA358, 0x1000u);
+  return MemCopy_12779E(a1 + 4096, byte_1BA318, 0x40u);
 }
 
 
 //----- (001320E9) --------------------------------------------------------
 _BYTE *sub_1320E9(_BYTE *a1)
 {
-  sub_12779E(byte_1BA358, a1, 0x1000u);
-  return sub_12779E(byte_1BA318, a1 + 4096, 0x40u);
+  MemCopy_12779E(byte_1BA358, a1, 0x1000u);
+  return MemCopy_12779E(byte_1BA318, a1 + 4096, 0x40u);
 }
 
 
@@ -3561,7 +3561,7 @@ char sub_132461(int a1, int a2, int a3)
 
 
 //----- (0013259F) --------------------------------------------------------
-int sub_13259F(int a1)
+int AllocAligned_13259F(int a1)
 {
   int v2; // [esp+0h] [ebp-10h]
   uint8_t v4; // [esp+Ch] [ebp-4h]
@@ -3590,7 +3590,7 @@ int sub_13259F(int a1)
 
 
 //----- (00132614) --------------------------------------------------------
-int sub_132614(int a1)
+int FreeAligned_132614(int a1)
 {
   return nfree(a1 - *(uint8_t *)(a1 - 1));
 }
@@ -3713,7 +3713,7 @@ void sub_132869(int a1, int a2, int a3, int a4)
       PortDebug_Checkpoint("sub_132869.paletteApplied",
                             (sub_132825() << 16) | ((uint8_t)byte_1BB359[4*10] << 8) | (uint8_t)byte_1BB358[4*10]);
     }
-    sub_14AA40(0, dword_1BB904, *(_DWORD *)(dword_1845F0 + 8), 640, a2, v6, dword_1845F0);
+    sub_14AA40(0, drawPage_1BB904, *(_DWORD *)(dword_1845F0 + 8), 640, a2, v6, dword_1845F0);
     v5 = sub_14B4D0(v4, a2, a3, a4, dword_1845F0);
     while ( sub_14A2D0(v5, a2, a3, a4, 0, dword_1845F0) )
     {
@@ -3748,7 +3748,7 @@ void sub_132869(int a1, int a2, int a3, int a4)
 }
 // 1845F0: using guessed type int dword_1845F0;
 // 1845F4: using guessed type int dword_1845F4;
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (001329D4) --------------------------------------------------------
@@ -3794,7 +3794,7 @@ int sub_132A11()
 // - coz (a) byla nekonecna smycka v portu a (b) zpusobilo
 // URIZNUTI zbytku volajici RunGameAndExit_113D47 (vse za volanim
 // dekompiler zahodil jako nedosazitelne, vcetne volani MouseInit
-// sub_123491 a normalniho navratu!).
+// InitMouse_123491 a normalniho navratu!).
 // Skutecne telo ZISKANO Z BEZICIHO ORIGINALU (DOSBox DUMPMEM na
 // runtime 0x356AA4, viz PROGRESS.md vlna 13) a disassemblovano:
 //   pushal
@@ -3814,7 +3814,7 @@ int sub_132A11()
 // tady se beh zasekaval) - zustava jen skutecny efekt.
 void CalibrateCpuTick_132AA4()
 {
-  dword_1BC798 = 0; // 0 = "pouzivej cekani na vertical retrace" (viz sub_132B27)
+  dword_1BC798 = 0; // 0 = "pouzivej cekani na vertical retrace" (viz WaitVsyncIfNeeded_132B27)
 }
 // 1BC798: using guessed type int dword_1BC798;
 
@@ -3826,13 +3826,13 @@ void CalibrateCpuTick_132AA4()
 //
 // PORT: the original took three register args (eax = data ptr, ebx = count,
 // edx = start index) and streamed them to the VGA DAC ports 0x3C6/0x3C8/0x3C9
-// (Orion2.exe.asm sub_132AF8: `mov esi,eax; mov ecx,ebx; mov ebx,edx; ...
+// (Orion2.exe.asm SetDacPalette_132AF8: `mov esi,eax; mov ecx,ebx; mov ebx,edx; ...
 // out dx,al; lodsd; ...`). IDA fused eax:edx into a fake `int64_t a1`, whose
 // low half (the data pointer) the single caller sub_131F7B never set -> the
 // pointer read 0xCCCCCCCC and crashed. The args are now explicit, and the DAC
 // port I/O is replaced by PortVga_SetPaletteEntry (the ports are no-ops in the
 // port). 6-bit DAC values are scaled to 8 bits for SDL: (v<<2)|(v>>4).
-void sub_132AF8(unsigned int *paletteData, int count, int startIndex)
+void SetDacPalette_132AF8(unsigned int *paletteData, int count, int startIndex)
 {
   for ( int i = 0; i < count; ++i )
   {
@@ -3857,7 +3857,7 @@ void sub_132AF8(unsigned int *paletteData, int count, int startIndex)
 // Puvodni telo (overeno i v ASM originalu, DUMPMEM vlna 13):
 //   do v0 = in(0x3DA); while (v0 & 8);   // pockej na KONEC retrace
 //   do v1 = in(0x3DA); while (!(v1 & 8)); // pockej na ZACATEK retrace
-void sub_132B27()
+void WaitVsyncIfNeeded_132B27()
 {
   if ( !dword_1BC798 )
     PortVga_WaitVsync();
@@ -3866,9 +3866,9 @@ void sub_132B27()
 
 
 //----- (00132B41) --------------------------------------------------------
-// Bezpodminecna varianta cekani na vertical retrace - viz sub_132B27
+// Bezpodminecna varianta cekani na vertical retrace - viz WaitVsyncIfNeeded_132B27
 // (stejna nahrada, vlna 13).
-void sub_132B41()
+void WaitVsync_132B41()
 {
   PortVga_WaitVsync();
 }
@@ -3876,8 +3876,8 @@ void sub_132B41()
 
 //----- (00132C80) --------------------------------------------------------
 // PORT (wave 25): this is the OTHER palette-brightness-scaling path (besides
-// sub_132AF8) - called repeatedly by sub_251EF (fade-in, 101 calls with a1
-// counting 100->0) and sub_C5BB9/sub_C5C44 (fade-in/out, a1 counting 0->100
+// SetDacPalette_132AF8) - called repeatedly by sub_251EF (fade-in, 101 calls with a1
+// counting 100->0) and FadeOut_C5BB9/FadeIn_C5C44 (fade-in/out, a1 counting 0->100
 // or 100->0 in steps). It reads a baseline palette snapshot from
 // dword_1BB880 (same [flag,R,G,B]*256 layout as byte_1BB358) and writes each
 // channel scaled by `(100-a1)/100` directly to the VGA DAC ports via
@@ -3888,45 +3888,45 @@ void sub_132B41()
 // with a1 stepping down - but every single call was silently discarded by
 // the stubbed-out port I/O, so neither fade-in nor fade-out ever reached the
 // screen. Fix: write through PortVga_SetPaletteEntry (same bridge already
-// used by sub_132AF8), keeping the original's read pattern (skip the flag
+// used by SetDacPalette_132AF8), keeping the original's read pattern (skip the flag
 // byte, read R/G/B, scale each by (100-a1)/100) intact.
-int sub_132C80(int a1)
+int SetPaletteDarkness_132C80(int a1)
 {
   int scale = 100 - a1;
   uint8_t *v2 = (uint8_t *)dword_1BB880;
 
-  // PORT (wave 25c): the original called sub_132B41()/sub_132B27() here
+  // PORT (wave 25c): the original called WaitVsync_132B41()/WaitVsyncIfNeeded_132B27() here
   // (VGA vertical-retrace wait) BEFORE/BETWEEN the two 128-entry DAC-write
   // halves. I dropped both calls in the first pass at this function,
   // reasoning they were now-pointless leftover VGA timing - but in this
-  // port sub_132B27/sub_132B41 are what call Port::Vga::Present() (see
+  // port WaitVsyncIfNeeded_132B27/WaitVsync_132B41 are what call Port::Vga::Present() (see
   // PortVga_WaitVsync in port_vga.cpp): they are the ONLY thing that
   // actually pushes g_palette[] to the screen. PortVga_SetPaletteEntry
   // just updates that array in memory. Dropping the wait calls meant all
   // 256 entries got written correctly on every one of the 101 fade steps
   // sub_251EF performs, but the screen was never repainted in between -
-  // only whatever Present() ran next (elsewhere, e.g. inside sub_124ECB)
+  // only whatever Present() ran next (elsewhere, e.g. inside TogglePages_124ECB)
   // showed anything, and by then the palette had already reached its
   // final (100%) value. Net effect: fade logic ran correctly and
   // invisibly. Restored both calls so each step actually reaches the
   // screen.
   // PORT (wave 25d): dword_1BB880 stores 6-bit VGA DAC values (0-63), same
-  // as byte_1BB358 which sub_132AF8 reads from - see that function's own
+  // as byte_1BB358 which SetDacPalette_132AF8 reads from - see that function's own
   // comment. I scaled the fade percentage directly onto those 6-bit values
   // and passed the result straight to PortVga_SetPaletteEntry, which
   // expects 8-bit (0-255) channels - so every fade step topped out at 63
   // (~25% brightness) instead of 255, making the ramp look dim/slow, then
-  // "jump" the instant something else (sub_131F7B/sub_132AF8, which DOES
+  // "jump" the instant something else (sub_131F7B/SetDacPalette_132AF8, which DOES
   // do the 6-to-8 scaling) next wrote the real palette. Fixed: apply the
-  // same `(v<<2)|(v>>4)` widening as sub_132AF8, AFTER scaling by the fade
+  // same `(v<<2)|(v>>4)` widening as SetDacPalette_132AF8, AFTER scaling by the fade
   // percentage (so the widening always sees the intended 0-63 range).
   // PORT (wave 25e): the original split the 256-entry DAC write into two
   // 128-entry halves separated by a vertical-retrace wait, because writing
   // to the DAC while the electron beam is actively scanning causes visible
   // "snow" on real VGA hardware - the retrace wait is a safe window, not a
   // meaningful pacing device, and the two halves together are meant to be
-  // seen as a single atomic palette change. In this port, sub_132B41/
-  // sub_132B27 call Port::Vga::Present() (see comment above) - calling one
+  // seen as a single atomic palette change. In this port, WaitVsync_132B41/
+  // WaitVsyncIfNeeded_132B27 call Port::Vga::Present() (see comment above) - calling one
   // of them BETWEEN the two halves, as the original instruction order
   // suggests, made every step of the fade briefly show a torn palette
   // (indices 0-127 already at the new brightness, 128-255 still at the
@@ -3958,8 +3958,8 @@ int sub_132C80(int a1)
                             (g << 2) | (g >> 4),
                             (b << 2) | (b >> 4));
   }
-  sub_132B41();
-  sub_132B27();
+  WaitVsync_132B41();
+  WaitVsyncIfNeeded_132B27();
 
   _BYTE *v18 = (_BYTE *)dword_1BB880;
   for ( int i = 0; i < 256; ++i )
@@ -3983,7 +3983,7 @@ char sub_132F27( int a1, int a2, int a3, int a4)
   word_184616 = a3;
   word_184614 = a4;
   /* 132F44: out 3C8h / 3 x out 3C9h - one DAC entry; the ports are no-ops in the port,
-     so through the palette bridge (6-bit DAC -> 8 bit, as sub_132AF8) */
+     so through the palette bridge (6-bit DAC -> 8 bit, as SetDacPalette_132AF8) */
   {
     unsigned int r = (uint8_t)word_184612 & 0x3F, g = (uint8_t)word_184616 & 0x3F, b = (uint8_t)word_184614 & 0x3F;
     PortVga_SetPaletteEntry((uint8_t)a1, (r << 2) | (r >> 4), (g << 2) | (g >> 4), (b << 2) | (b >> 4));
@@ -3998,7 +3998,7 @@ char sub_132F27( int a1, int a2, int a3, int a4)
 
 
 //----- (00132F5C) --------------------------------------------------------
-int sub_132F5C(int a1)
+int StrUpper_132F5C(int a1)
 {
   int result; // eax
   int i; // [esp+4h] [ebp-4h]
@@ -4016,7 +4016,7 @@ int sub_132F5C(int a1)
 
 
 //----- (00132FCD) --------------------------------------------------------
-int sub_132FCD(int a1)
+int StrLower_132FCD(int a1)
 {
   int result; // eax
   int i; // [esp+4h] [ebp-4h]
@@ -4034,7 +4034,7 @@ int sub_132FCD(int a1)
 
 
 //----- (0013303E) --------------------------------------------------------
-int sub_13303E(int a1)
+int TrimString_13303E(int a1)
 {
   int result; // eax
   int i; // [esp+8h] [ebp-8h]
@@ -4064,7 +4064,7 @@ int sub_13303E(int a1)
 
 
 //----- (001330D2) --------------------------------------------------------
-int sub_1330D2(int *a1, int *a2)
+int SwapInt_1330D2(int *a1, int *a2)
 {
   int result; // eax
   int v3; // [esp+8h] [ebp-4h]
@@ -4078,7 +4078,7 @@ int sub_1330D2(int *a1, int *a2)
 
 
 //----- (00133111) --------------------------------------------------------
-int16_t sub_133111(int16_t *a1, int16_t *a2)
+int16_t SwapWord_133111(int16_t *a1, int16_t *a2)
 {
   int16_t result; // ax
 
@@ -4090,7 +4090,7 @@ int16_t sub_133111(int16_t *a1, int16_t *a2)
 
 
 //----- (00133154) --------------------------------------------------------
-char sub_133154(char *a1, char *a2)
+char SwapByte_133154(char *a1, char *a2)
 {
   char result; // al
   char v3; // [esp+8h] [ebp-4h]
@@ -4104,13 +4104,13 @@ char sub_133154(char *a1, char *a2)
 
 
 //----- (001331D2) --------------------------------------------------------
-_BYTE *sub_1331D2( int a1, int a2, int a3, int a4)
+_BYTE *RemoveArrayItem_1331D2( int a1, int a2, int a3, int a4)
 {
   _BYTE *result; // eax
 
   result = (_BYTE *)(a4 - 1);
   if ( a1 < (int)result )
-    return sub_12779E((_BYTE *)(a2 + a3 * a1), (_BYTE *)(a2 + (a1 + 1) * a3), (a4 - a1 - 1) * a3);
+    return MemCopy_12779E((_BYTE *)(a2 + a3 * a1), (_BYTE *)(a2 + (a1 + 1) * a3), (a4 - a1 - 1) * a3);
   return result;
 }
 
@@ -4214,13 +4214,13 @@ char sub_13372A()
       }
     }
     if ( !v8 )
-      dword_1BB914[k] = dword_1BB910[k];
+      dword_1BB914[k] = videoPage_1BB910[k];
     result = k;
   }
   dword_1BBA14 = (int)&unk_1BB857;
   return result;
 }
-// 1BB910: using guessed type int dword_1BB910[];
+// 1BB910: using guessed type int videoPage_1BB910[];
 // 1BB914: using guessed type int dword_1BB914[64];
 // 1BBA14: using guessed type int dword_1BBA14;
 
@@ -4354,15 +4354,15 @@ _BYTE *sub_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
   int v9; // [esp+14h] [ebp-8h]
   int v10; // [esp+18h] [ebp-4h]
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
-    sub_126487(aGetPictureColo, a2);
-  v5 = 4 * (*(int *)(dword_1BC2A8 + 4) >> 16);
-  dword_1BC2A4 = v5 + dword_1BC2A8 + 16;
-  v8 = *(int16_t *)(v5 + dword_1BC2A8 + 16);
-  v10 = v5 + dword_1BC2A8 + 16 + 4;
+    ExitWithMessage_126487(aGetPictureColo, a2);
+  v5 = 4 * (*(int *)(curFlic_1BC2A8 + 4) >> 16);
+  dword_1BC2A4 = v5 + curFlic_1BC2A8 + 16;
+  v8 = *(int16_t *)(v5 + curFlic_1BC2A8 + 16);
+  v10 = v5 + curFlic_1BC2A8 + 16 + 4;
   if ( v8 > a2 || (v5 = *(int *)dword_1BC2A4 >> 16, v5 + *(int16_t *)dword_1BC2A4 <= a2) )
-    sub_126487(aErrorGetcolorC, v5);
+    ExitWithMessage_126487(aErrorGetcolorC, v5);
   v9 = 4 * (a2 - v8);
   *a3 = *(_BYTE *)(v9 + v10 + 1);
   *a4 = *(_BYTE *)(v9 + v10 + 2);
@@ -4371,20 +4371,20 @@ _BYTE *sub_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
   return result;
 }
 // 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00133C9C) --------------------------------------------------------
 int sub_133C9C(int a1, int a2)
 {
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
-    sub_126487(aRemappedPictur, a2);
-  dword_1BC2A4 = 4 * (*(int *)(dword_1BC2A8 + 4) >> 16) + dword_1BC2A8 + 16;
+    ExitWithMessage_126487(aRemappedPictur, a2);
+  dword_1BC2A4 = 4 * (*(int *)(curFlic_1BC2A8 + 4) >> 16) + curFlic_1BC2A8 + 16;
   return sub_133D16(dword_1BC2A4 + 4, (int)byte_1BC79C);
 }
 // 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00133D16) --------------------------------------------------------
@@ -4442,19 +4442,19 @@ int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
         v11 = sub_1384B9(v9 / 2, v10 / 2);
       if ( *v7 >= a3 )
       {
-        *v7 += sub_138776(v11, a5);
+        *v7 += CosScale_138776(v11, a5);
         if ( *v7 < a3 )
           *v7 = a3;
       }
       else
       {
-        *v7 += sub_138776(v11, a5);
+        *v7 += CosScale_138776(v11, a5);
         if ( *v7 > a3 )
           *v7 = a3;
       }
       if ( *a2 >= a4 )
       {
-        *a2 += sub_138615(v11, a5);
+        *a2 += SinScale_138615(v11, a5);
         LOWORD(a1) = *a2;
         if ( *a2 < a4 )
         {
@@ -4464,7 +4464,7 @@ int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
       }
       else
       {
-        *a2 += sub_138615(v11, a5);
+        *a2 += SinScale_138615(v11, a5);
         LOWORD(a1) = *a2;
         if ( *a2 > a4 )
         {
@@ -4543,7 +4543,7 @@ int16_t sub_1344B0(int16_t *a1, int16_t *a2, int a3, int a4, int a5, int a6, int
 
 
 //----- (00134637) --------------------------------------------------------
-int sub_134637( int a1, int a2, int a3, int a4)
+int ApproxDistance_134637( int a1, int a2, int a3, int a4)
 {
   int16_t v5; // [esp+10h] [ebp-10h]
   int16_t v6; // [esp+14h] [ebp-Ch]
@@ -4592,7 +4592,7 @@ int sub_134C92(unsigned int a1)
 
 
 //----- (00134D2D) --------------------------------------------------------
-int sub_134D2D(int a1, int a2, int a3, int a4, int a5)
+int DrawLine_134D2D(int a1, int a2, int a3, int a4, int a5)
 {
   int result; // eax
   _BYTE *v6; // [esp+0h] [ebp-48h] BYREF
@@ -4617,15 +4617,15 @@ int sub_134D2D(int a1, int a2, int a3, int a4, int a5)
   v7 = a2;
   *(_DWORD *)v9 = a3;
   v12 = a4;
-  if ( word_1845D8 != 1
+  if ( clippingEnabled_1845D8 != 1
     || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v7, v9, (int16_t *)&v12), (int16_t)result != 1) )
   {
     if ( (int16_t)v7 > (int16_t)v12 )
     {
-      sub_133111((int16_t *)&v7, (int16_t *)&v12);
-      sub_133111((int16_t *)&v8, v9);
+      SwapWord_133111((int16_t *)&v7, (int16_t *)&v12);
+      SwapWord_133111((int16_t *)&v8, v9);
     }
-    v6 = (_BYTE *)((int16_t)v7 * HIDWORD(qword_184530) + (int16_t)v8 + dword_1BB904);
+    v6 = (_BYTE *)((int16_t)v7 * HIDWORD(qword_184530) + (int16_t)v8 + drawPage_1BB904);
     v14 = *(_DWORD *)v9 - v8;
     if ( (int16_t)(v9[0] - v8) >= 0 )
     {
@@ -4798,7 +4798,7 @@ int sub_134D2D(int a1, int a2, int a3, int a4, int a5)
         if ( dword_1BBA28 >= 2 )
         {
           if ( v9[0] < (int16_t)v8 )
-            sub_133111((int16_t *)&v8, v9);
+            SwapWord_133111((int16_t *)&v8, v9);
           return sub_138CEE((int16_t)v8, (int16_t)v7, v9[0], (int16_t)v7);
         }
       }
@@ -4828,8 +4828,8 @@ int sub_134D2D(int a1, int a2, int a3, int a4, int a5)
   return result;
 }
 // 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t word_1845D8;
-// 1BB904: using guessed type int dword_1BB904;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA28: using guessed type int dword_1BBA28;
 
 
@@ -5017,7 +5017,7 @@ _BYTE *sub_135806(_BYTE **a1, int a2, int a3, int a4)
 
 
 //----- (00135870) --------------------------------------------------------
-int sub_135870(int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawPatternLine_135870(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
@@ -5042,15 +5042,15 @@ int sub_135870(int a1, int a2, int a3, int a4, int a5, int a6)
   v12 = a2;
   *(_DWORD *)v10 = a3;
   v9 = a4;
-  if ( word_1845D8 != 1
+  if ( clippingEnabled_1845D8 != 1
     || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
   {
     if ( (int16_t)v12 > (int16_t)v9 )
     {
-      sub_133111((int16_t *)&v12, (int16_t *)&v9);
-      sub_133111((int16_t *)&v8, v10);
+      SwapWord_133111((int16_t *)&v12, (int16_t *)&v9);
+      SwapWord_133111((int16_t *)&v8, v10);
     }
-    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + (int16_t)v8 + dword_1BB904);
+    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + (int16_t)v8 + drawPage_1BB904);
     v15 = *(_DWORD *)v10 - v8;
     if ( (int16_t)(v10[0] - v8) >= 0 )
     {
@@ -5223,7 +5223,7 @@ int sub_135870(int a1, int a2, int a3, int a4, int a5, int a6)
         if ( dword_1BBA28 >= 2 )
         {
           if ( v10[0] < (int16_t)v8 )
-            sub_133111((int16_t *)&v8, v10);
+            SwapWord_133111((int16_t *)&v8, v10);
           return sub_138CEE((int16_t)v8, (int16_t)v12, v10[0], (int16_t)v12);
         }
       }
@@ -5253,8 +5253,8 @@ int sub_135870(int a1, int a2, int a3, int a4, int a5, int a6)
   return result;
 }
 // 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t word_1845D8;
-// 1BB904: using guessed type int dword_1BB904;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA28: using guessed type int dword_1BBA28;
 
 
@@ -5358,16 +5358,16 @@ int sub_136728( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
     result = a5;
     if ( a5 <= i )
       break;
-    sub_136A2F(i + a1, i + a2, a1 + a3 - 1 - i, i + a2, (int)byte_1BC89C, 0);
-    sub_136A2F(a1 + a3 - 1 - i, i + a2, a1 + a3 - 1 - i, a2 + a4 - 1 - i, (int)byte_1BC89C, a3);
+    DrawLongPatternLine_136A2F(i + a1, i + a2, a1 + a3 - 1 - i, i + a2, (int)byte_1BC89C, 0);
+    DrawLongPatternLine_136A2F(a1 + a3 - 1 - i, i + a2, a1 + a3 - 1 - i, a2 + a4 - 1 - i, (int)byte_1BC89C, a3);
     for ( j = 0; j < 511; ++j )
     {
       v12 = byte_1BC89C[j];
       byte_1BC89C[j] = byte_1BC89C[1022 - j];
       byte_1BC89C[1022 - j] = v12;
     }
-    sub_136A2F(i + a1, i + a2, i + a1, a4 + a2 - 1 - i, (int)byte_1BC89C, a3 + a4);
-    sub_136A2F(i + a1, a2 + a4 - 1 - i, a1 + a3 - 1 - i, a2 + a4 - 1 - i, (int)byte_1BC89C, a3 + a3 + a4);
+    DrawLongPatternLine_136A2F(i + a1, i + a2, i + a1, a4 + a2 - 1 - i, (int)byte_1BC89C, a3 + a4);
+    DrawLongPatternLine_136A2F(i + a1, a2 + a4 - 1 - i, a1 + a3 - 1 - i, a2 + a4 - 1 - i, (int)byte_1BC89C, a3 + a3 + a4);
   }
   return result;
 }
@@ -5385,9 +5385,9 @@ int sub_1368D8(int a1, int a2, int a3)
   char v10; // [esp+1Ch] [ebp-8h]
   char v11; // [esp+20h] [ebp-4h]
 
-  v5 = sub_12484C();
+  v5 = GetRandomSeed_12484C();
   byte_1BC89C[0] = a2 & 7;
-  v3 = sub_1247A0(4u);
+  v3 = Random_1247A0(4u);
   v8 = v3 - 1;
   if ( v3 == 1 )
     v9 = -1;
@@ -5396,7 +5396,7 @@ int sub_1368D8(int a1, int a2, int a3)
   for ( i = 1; i < 1023; ++i )
   {
     v11 = byte_1BC89B[i];
-    if ( sub_1247A0(4u) == 1 )
+    if ( Random_1247A0(4u) == 1 )
     {
       v8 = 1 - v8;
       if ( v8 )
@@ -5405,13 +5405,13 @@ int sub_1368D8(int a1, int a2, int a3)
         v9 = -1;
     }
     v10 = v11;
-    if ( sub_1247A0(4u) == 1 )
+    if ( Random_1247A0(4u) == 1 )
     {
       v10 = v9 + v11;
-      if ( sub_1247A0(4u) == 1 )
+      if ( Random_1247A0(4u) == 1 )
       {
         v10 += v9;
-        if ( sub_1247A0(4u) == 1 )
+        if ( Random_1247A0(4u) == 1 )
           v10 += v9;
       }
     }
@@ -5423,12 +5423,12 @@ int sub_1368D8(int a1, int a2, int a3)
   }
   for ( j = 1; j < 1023; ++j )
     byte_1BC89C[j] = *(_BYTE *)(a3 + (uint8_t)byte_1BC89C[j]);
-  return sub_124820(v5);
+  return SetRandomSeed_124820(v5);
 }
 
 
 //----- (00136A2F) --------------------------------------------------------
-int sub_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawLongPatternLine_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
@@ -5453,15 +5453,15 @@ int sub_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
   v12 = a2;
   *(_DWORD *)v10 = a3;
   v9 = a4;
-  if ( word_1845D8 != 1
+  if ( clippingEnabled_1845D8 != 1
     || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
   {
     if ( (int16_t)v12 > (int16_t)v9 )
     {
-      sub_133111((int16_t *)&v12, (int16_t *)&v9);
-      sub_133111((int16_t *)&v8, v10);
+      SwapWord_133111((int16_t *)&v12, (int16_t *)&v9);
+      SwapWord_133111((int16_t *)&v8, v10);
     }
-    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + (int16_t)v8 + dword_1BB904);
+    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + (int16_t)v8 + drawPage_1BB904);
     v15 = *(_DWORD *)v10 - v8;
     if ( (int16_t)(v10[0] - v8) >= 0 )
     {
@@ -5634,7 +5634,7 @@ int sub_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
         if ( dword_1BBA28 >= 2 )
         {
           if ( v10[0] < (int16_t)v8 )
-            sub_133111((int16_t *)&v8, v10);
+            SwapWord_133111((int16_t *)&v8, v10);
           return sub_138CEE((int16_t)v8, (int16_t)v12, v10[0], (int16_t)v12);
         }
       }
@@ -5664,8 +5664,8 @@ int sub_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
   return result;
 }
 // 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t word_1845D8;
-// 1BB904: using guessed type int dword_1BB904;
+// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BBA28: using guessed type int dword_1BBA28;
 
 
@@ -5734,18 +5734,18 @@ int sub_13719F(int a1, int a2, int a3)
   int16_t v22; // [esp+7Ch] [ebp-10h]
   int16_t m; // [esp+80h] [ebp-Ch]
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(dword_1BC2A8 + 6) )
+    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
       break;
-    v6 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (int16_t)i);
-    v5 = *(_BYTE *)(dword_1BC2A8 + 11) & 3;
+    v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v5 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
     switch ( v5 )
     {
       case 0u:
-        v17 = *(_WORD *)(dword_1BC2A8 + 2);
+        v17 = *(_WORD *)(curFlic_1BC2A8 + 2);
         v11 = *(uint16_t *)(v6 + 2);
         v15 = 2;
         while ( v17 > v11 )
@@ -5771,7 +5771,7 @@ int sub_13719F(int a1, int a2, int a3)
         }
         break;
       case 1u:
-        v10 = (*(int *)dword_1BC2A8 >> 16) * *(int16_t *)dword_1BC2A8;
+        v10 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v10; ++k )
         {
           if ( *(_BYTE *)(k + v6) == (_BYTE)a2 )
@@ -5802,14 +5802,14 @@ int sub_13719F(int a1, int a2, int a3)
         }
         break;
       case 3u:
-        sub_1376CF(v5, dword_1BC2A8);
+        sub_1376CF(v5, curFlic_1BC2A8);
       default:
         continue;
     }
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0013743E) --------------------------------------------------------
@@ -5837,18 +5837,18 @@ int sub_13743E(int a1, int a2)
   int16_t v21; // [esp+78h] [ebp-10h]
   int16_t m; // [esp+7Ch] [ebp-Ch]
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(dword_1BC2A8 + 6) )
+    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
       break;
-    v5 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (int16_t)i);
-    v4 = *(_BYTE *)(dword_1BC2A8 + 11) & 3;
+    v5 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v4 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
     switch ( v4 )
     {
       case 0u:
-        v16 = *(_WORD *)(dword_1BC2A8 + 2);
+        v16 = *(_WORD *)(curFlic_1BC2A8 + 2);
         v8 = *(uint16_t *)(v5 + 2);
         v6 = 2;
         while ( v16 > v8 )
@@ -5874,7 +5874,7 @@ int sub_13743E(int a1, int a2)
         }
         break;
       case 1u:
-        v7 = (*(int *)dword_1BC2A8 >> 16) * *(int16_t *)dword_1BC2A8;
+        v7 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v7; ++k )
         {
           if ( *(_BYTE *)(k + v5) )
@@ -5905,20 +5905,20 @@ int sub_13743E(int a1, int a2)
         }
         break;
       case 3u:
-        sub_1376CF(v4, dword_1BC2A8);
+        sub_1376CF(v4, curFlic_1BC2A8);
       default:
         continue;
     }
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001376CF) --------------------------------------------------------
 void sub_1376CF(int a1, int a2)
 {
-  sub_126487(aCannotColorRep, a2);   /* 1.50 1376ED: sub_16957E - Hook150_Exit inside sub_126487 */
+  ExitWithMessage_126487(aCannotColorRep, a2);   /* 1.50 1376ED: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
 
 
@@ -5952,18 +5952,18 @@ int sub_137D86(int a1, int a2, int a3, int a4)
   int16_t m; // [esp+8Ch] [ebp-Ch]
 
   v27 = a4 + a3 - 1;
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(dword_1BC2A8 + 6) )
+    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
       break;
-    v7 = dword_1BC2A8 + *(_DWORD *)(dword_1BC2A8 + 12 + 4 * (int16_t)i);
-    v6 = *(_BYTE *)(dword_1BC2A8 + 11) & 3;
+    v7 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v6 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
     switch ( v6 )
     {
       case 0u:
-        v18 = *(_WORD *)(dword_1BC2A8 + 2);
+        v18 = *(_WORD *)(curFlic_1BC2A8 + 2);
         v13 = *(uint16_t *)(v7 + 2);
         v17 = 2;
         while ( v18 > v13 )
@@ -5993,7 +5993,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
         }
         break;
       case 1u:
-        v12 = (*(int *)dword_1BC2A8 >> 16) * *(int16_t *)dword_1BC2A8;
+        v12 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v12; ++k )
         {
           if ( *(_BYTE *)(k + v7) )
@@ -6032,14 +6032,14 @@ int sub_137D86(int a1, int a2, int a3, int a4)
         }
         break;
       case 3u:
-        sub_1376CF(v6, dword_1BC2A8);
+        sub_1376CF(v6, curFlic_1BC2A8);
       default:
         continue;
     }
   }
   return result;
 }
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001380E0) --------------------------------------------------------
@@ -6068,22 +6068,22 @@ int sub_1380E0(int result, int a2)
 
 
 //----- (001381B5) --------------------------------------------------------
-int sub_1381B5(int a1, int a2)
+int ShiftPaletteRange_1381B5(int a1, int a2)
 {
   int v2; // edx
   int result; // eax
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   v2 = 4 * (*(int *)(a1 + 4) >> 16);
   dword_1BC2A4 = v2 + a1 + 16;
   if ( a2 + (*(int *)(v2 + a1 + 16) >> 16) > 256 )
-    sub_126487(aShiftPaletteRa, v2);
+    ExitWithMessage_126487(aShiftPaletteRa, v2);
   result = a2;
   *(_WORD *)dword_1BC2A4 = a2;
   return result;
 }
 // 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001382BF) --------------------------------------------------------
@@ -6098,13 +6098,13 @@ int sub_1382BF( int a1, int a2, int a3, int a4, int a5)
   sub_1380E0((int16_t)a2, (int16_t)a5);
   for ( i = 0; i < 256; ++i )
     *(_BYTE *)(dword_1BD09C + i) += (uint8_t)a1;
-  sub_1481C2(dword_1BB904, dword_1BD09C);
+  sub_1481C2(drawPage_1BB904, dword_1BD09C);
   sub_1380E0((int16_t)a4, (int16_t)a5);
   for ( i = 0; i < 256; ++i )
     *(_BYTE *)(dword_1BD09C + i) += (uint8_t)a3;
-  return sub_1481C2(dword_1BB904 + 640, dword_1BD09C);
+  return sub_1481C2(drawPage_1BB904 + 640, dword_1BD09C);
 }
-// 1BB904: using guessed type int dword_1BB904;
+// 1BB904: using guessed type int drawPage_1BB904;
 // 1BD09C: using guessed type int dword_1BD09C;
 
 
@@ -6192,7 +6192,7 @@ int sub_1384B9(int a1, int a2)
 
 
 //----- (00138615) --------------------------------------------------------
-int sub_138615( int a1, int a2)
+int SinScale_138615( int a1, int a2)
 {
   int v4; // [esp+4h] [ebp-Ch]
   int16_t v5; // [esp+Ch] [ebp-4h]
@@ -6245,9 +6245,9 @@ int sub_138615( int a1, int a2)
 
 
 //----- (00138776) --------------------------------------------------------
-int sub_138776( int a1, int a2)
+int CosScale_138776( int a1, int a2)
 {
-  return sub_138615(a1 + 90, a2);
+  return SinScale_138615(a1 + 90, a2);
 }
 
 
@@ -6443,14 +6443,14 @@ int sub_138CB0(int a1, int a2)
 // buffery. DIAG: zalogovat prva volani a KAZDE volani s nulovym ukazatelem
 // (hlaseno "result=0, a2=0xCD..."); nulove kopirovani preskocit misto padu
 // 300KB memcpy na NULL - checkpoint prozradi volajiciho drive nez crash.
-void *sub_138CE0(void *result, void *a2, int a3)
+void *MemCopyKb_138CE0(void *result, void *a2, int a3)
 {
   // PORT (wave 25r-6): this 300 KB block copy is what actually moves the
   // CLEARED offscreen buffer over the primary back buffer at the scene
   // change - in the original the background byte at (5,5) flips 0xFF -> 0x00
   // exactly here (dosbox `DUMPREGS cond=changed:0x452CC9:1` reports the write
   // at eip 0x35CCEA = the `rep movsd` inside this function, after blit 81).
-  // sub_128C32 only fills the OFFSCREEN surface; without this copy the clear
+  // Fill_128C32 only fills the OFFSCREEN surface; without this copy the clear
   // never becomes visible.
   {
     extern unsigned g_blitCount;
@@ -6961,9 +6961,9 @@ int sub_139AF3(int a1, int a2, int a3, int a4)
   int16_t v8; // [esp+1Ch] [ebp-1Ch]
 
   if ( a3 > 512 )
-    sub_126487(aTooManyColorsT, a2);
+    ExitWithMessage_126487(aTooManyColorsT, a2);
   if ( a4 > 256 )
-    sub_126487(aTooManyColorsT_0, a2);
+    ExitWithMessage_126487(aTooManyColorsT_0, a2);
   sub_13A7CC(a1, a3);
   while ( (uint16_t)dword_1BEB54 < a4 )
   {
@@ -7180,7 +7180,7 @@ int sub_13A4A9(int a1, int a2, int a3, int a4)
         {
           if ( *(_BYTE *)(a1 + 4 * *(int16_t *)(a2 + 2 * j) + 2) > *(_BYTE *)(4 * (*(int *)(a2 + 2 * j) >> 16) + a1 + 2) )
           {
-            sub_133111((int16_t *)(a2 + 2 * j), (int16_t *)(2 * j + 2 + a2));
+            SwapWord_133111((int16_t *)(a2 + 2 * j), (int16_t *)(2 * j + 2 + a2));
             v13 = 1;
           }
         }
@@ -7202,7 +7202,7 @@ int sub_13A4A9(int a1, int a2, int a3, int a4)
         {
           if ( *(_BYTE *)(a1 + 4 * *(int16_t *)(a2 + 2 * m) + 3) > *(_BYTE *)(4 * (*(int *)(a2 + 2 * m) >> 16) + a1 + 3) )
           {
-            sub_133111((int16_t *)(a2 + 2 * m), (int16_t *)(2 * m + 2 + a2));
+            SwapWord_133111((int16_t *)(a2 + 2 * m), (int16_t *)(2 * m + 2 + a2));
             v14 = 1;
           }
         }
@@ -7225,7 +7225,7 @@ int sub_13A4A9(int a1, int a2, int a3, int a4)
       {
         if ( *(_BYTE *)(a1 + 4 * *(int16_t *)(a2 + 2 * ii) + 1) > *(_BYTE *)(4 * (*(int *)(a2 + 2 * ii) >> 16) + a1 + 1) )
         {
-          sub_133111((int16_t *)(a2 + 2 * ii), (int16_t *)(2 * ii + 2 + a2));
+          SwapWord_133111((int16_t *)(a2 + 2 * ii), (int16_t *)(2 * ii + 2 + a2));
           v12 = 1;
         }
       }
@@ -7381,10 +7381,10 @@ int sub_13AAE9(int a1, int a2)
   int v4; // [esp+4h] [ebp-Ch]
   int i; // [esp+8h] [ebp-8h]
 
-  dword_1BC2A8 = a1;
+  curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
-    sub_126487(aPaletteReducti, a2);
-  dword_1BC2A4 = 4 * (*(int *)(dword_1BC2A8 + 4) >> 16) + dword_1BC2A8 + 16;
+    ExitWithMessage_126487(aPaletteReducti, a2);
+  dword_1BC2A4 = 4 * (*(int *)(curFlic_1BC2A8 + 4) >> 16) + curFlic_1BC2A8 + 16;
   v4 = dword_1BC2A4 + 4;
   for ( i = 0; ; ++i )
   {
@@ -7397,12 +7397,12 @@ int sub_13AAE9(int a1, int a2)
     byte_1BE357[v3] = *(_BYTE *)(v4 + (int16_t)(4 * i) + 3);
     ++HIWORD(dword_1BEB54);
     if ( dword_1BEB54 >> 16 >= 512 )
-      sub_126487(aTooManyColorsT_1, v3);
+      ExitWithMessage_126487(aTooManyColorsT_1, v3);
   }
   return result;
 }
 // 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int dword_1BC2A8;
+// 1BC2A8: using guessed type int curFlic_1BC2A8;
 // 1BEB54: using guessed type int dword_1BEB54;
 
 
@@ -7430,7 +7430,7 @@ int sub_13AC01( int a1, int a2)
 
 
 //----- (0013AD33) --------------------------------------------------------
-int sub_13AD33_131(int16_t *a1, int a2)
+int OpenStreamFile_13AD33_131(int16_t *a1, int a2)
 {
   int result; // eax
   int i; // [esp+8h] [ebp-8h]
@@ -7471,7 +7471,7 @@ int sub_13AD33_131(int16_t *a1, int a2)
 
 
 //----- (0013AE74) --------------------------------------------------------
-int sub_13AE74(int a1)
+int CloseStreamFile_13AE74(int a1)
 {
   if ( *(_DWORD *)(a1 + 8) )
     fclose(*(_DWORD *)(a1 + 8));
@@ -7502,7 +7502,7 @@ int sub_13AEBB(int result, int a2, int a3)
       if ( v7 + 1 > *v5 )
       {
         sprintf(v4, "ERROR: Play_Sound(%d)", v7);
-        sub_126487(v4, 0);   /* 13AF12: eax only */
+        ExitWithMessage_126487(v4, 0);   /* 13AF12: eax only */
       }
       fseek(*((_DWORD *)v5 + 2), *(_DWORD *)&v5[4 * v7 + 6], SEEK_SET);   /* 13AF17: edx = [v5 + 8*n + 0Ch], ebx = 0 */
       return fread(v6, *(_DWORD *)&v5[4 * v7 + 8], 1, *((_DWORD *)v5 + 2));
@@ -7541,12 +7541,12 @@ int sub_13B9BD(int a1, int a2)
   dword_1BF358 = a1;
   v2 = a2 + 24;
   if ( v2 > *(_DWORD *)(a1 - 12 + 4) )
-    sub_126487(aDriveSwapReqdT, v2);
+    ExitWithMessage_126487(aDriveSwapReqdT, v2);
   if ( GetFreeDiskSpace_111763() < dword_1BF35C )
-    sub_126487(aInsufficientDi, v2);
+    ExitWithMessage_126487(aInsufficientDi, v2);
   v6 = fopen(aTempTmp, aWb_6);
   if ( !v6 )
-    sub_126487(aErrorInSwapFil, (int)aWb_6);
+    ExitWithMessage_126487(aErrorInSwapFil, (int)aWb_6);
   fwrite(a1 - 12, dword_1BF35C, 1, v6);
   fclose(v6);
   result = v5;
@@ -7569,7 +7569,7 @@ int sub_13BA86()
   v1 = dword_1BF358;
   v2 = fopen(aTempTmp, aRb_6);
   if ( !v2 )
-    sub_126487(aErrorInSwapFil, (int)aRb_6);
+    ExitWithMessage_126487(aErrorInSwapFil, (int)aRb_6);
   fread(v1 - 12, dword_1BF35C, 1, v2);
   return fclose(v2);
 }
@@ -7607,26 +7607,26 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
       if ( v26 > a6 )
         LOBYTE(v26) = a6;
     }
-    sub_12972D(a3, a4, a5 + a16);
-    sub_12972D(a3, a4 - 1, v25);
-    sub_12972D(a3, a4 + 1, v25);
-    sub_12972D(a3 - 1, a4, v25);
-    sub_12972D(a3 + 1, a4, v25);
-    sub_12972D(a3 - 1, a4 - 1, v26);
-    sub_12972D(a3 - 1, a4 + 1, v26);
-    sub_12972D(a3 + 1, a4 - 1, v26);
-    sub_12972D(a3 + 1, a4 + 1, v26);
+    PutPixel_12972D(a3, a4, a5 + a16);
+    PutPixel_12972D(a3, a4 - 1, v25);
+    PutPixel_12972D(a3, a4 + 1, v25);
+    PutPixel_12972D(a3 - 1, a4, v25);
+    PutPixel_12972D(a3 + 1, a4, v25);
+    PutPixel_12972D(a3 - 1, a4 - 1, v26);
+    PutPixel_12972D(a3 - 1, a4 + 1, v26);
+    PutPixel_12972D(a3 + 1, a4 - 1, v26);
+    PutPixel_12972D(a3 + 1, a4 + 1, v26);
     if ( !a13 )
     {
-      sub_12972D(a1, a2, a5 + a16);
-      sub_12972D(a1, a2 - 1, v25);
-      sub_12972D(a1, a2 + 1, v25);
-      sub_12972D(a1 - 1, a2, v25);
-      sub_12972D(a1 + 1, a2, v25);
-      sub_12972D(a1 - 1, a2 - 1, v26);
-      sub_12972D(a1 - 1, a2 + 1, v26);
-      sub_12972D(a1 + 1, a2 - 1, v26);
-      sub_12972D(a1 + 1, a2 + 1, v26);
+      PutPixel_12972D(a1, a2, a5 + a16);
+      PutPixel_12972D(a1, a2 - 1, v25);
+      PutPixel_12972D(a1, a2 + 1, v25);
+      PutPixel_12972D(a1 - 1, a2, v25);
+      PutPixel_12972D(a1 + 1, a2, v25);
+      PutPixel_12972D(a1 - 1, a2 - 1, v26);
+      PutPixel_12972D(a1 - 1, a2 + 1, v26);
+      PutPixel_12972D(a1 + 1, a2 - 1, v26);
+      PutPixel_12972D(a1 + 1, a2 + 1, v26);
     }
   }
   /* 13BCDB: edx = |a3 - a1|, eax = |a4 - a2| (words), `cmp edx, eax / jle` - Hex-Rays dropped the first abs */
@@ -7688,7 +7688,7 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int n; // [esp+38h] [ebp-14h]
   int jj; // [esp+38h] [ebp-14h]
 
-  v21 = sub_12484C();
+  v21 = GetRandomSeed_12484C();
   v23 = 2 * a8 + 1;
   v19 = a3 - a1;
   v16 = a4 - a2;
@@ -7709,10 +7709,10 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
     {
       byte_1BC89D[i] = v22 + BYTE2(v17) + a5;
       v17 += v20;
-      if ( (int)sub_1247A0(0x64u) >= a7 )
+      if ( (int)Random_1247A0(0x64u) >= a7 )
         LOBYTE(v22) = 0;
       else
-        v22 = sub_1247A0(v23) - a8;
+        v22 = Random_1247A0(v23) - a8;
     }
     byte_1BC89C[0] = a5;
     byte_1BC89C[v15] = a6 + a5 - 1;
@@ -7723,10 +7723,10 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
     {
       byte_1BC89D[v15 - j] = v22 + BYTE2(v17) + a5;
       v17 += v20;
-      if ( (int)sub_1247A0(0x64u) >= a7 )
+      if ( (int)Random_1247A0(0x64u) >= a7 )
         LOBYTE(v22) = 0;
       else
-        v22 = sub_1247A0(v23) - a8;
+        v22 = Random_1247A0(v23) - a8;
     }
     byte_1BC89C[v15] = a5;
     byte_1BC89C[0] = a6 + a5 - 1;
@@ -7762,8 +7762,8 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
     if ( (uint8_t)byte_1BC89C[jj] > v18 )
       byte_1BC89C[jj] = v18;
   }
-  sub_136A2F(a1, a2, a3, a4, (int)byte_1BC89C, 0);
-  return sub_124820(v21);
+  DrawLongPatternLine_136A2F(a1, a2, a3, a4, (int)byte_1BC89C, 0);
+  return SetRandomSeed_124820(v21);
 }
 
 
@@ -8254,7 +8254,7 @@ int sub_13D5CB(int a1, int a2, int a3)
     if ( !sub_13D44F(dword_184994) )
     {
       sub_13D75B();
-      sub_126487(aUnableToSend, SHIDWORD(v4));
+      ExitWithMessage_126487(aUnableToSend, SHIDWORD(v4));
     }
     do
     {

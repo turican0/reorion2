@@ -395,7 +395,7 @@ int unknown_libname_1(const char* pattern, int attrMask, struct DosDta* dta)
 {
     // OPRAVENO: puvodni verze mela obracenou konvenci. Overeno krizovou
     // kontrolou VSECH 4 volajicich mist v orion_part_18.c - zejmena
-    // "return unknown_libname_1(a1, 0, v2) == 0;" (sub_11181C, pouzivano
+    // "return unknown_libname_1(a1, 0, v2) == 0;" (FileExists_11181C, pouzivano
     // jako "soubor existuje" kontrola) je jednoznacny dukaz. Skutecna
     // DOS/Watcom konvence (jako errno): 0 = USPECH (nalezeno), nenulova
     // hodnota = CHYBA/nenalezeno - presne obracene nez typicky C bool.

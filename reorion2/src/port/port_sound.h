@@ -25,7 +25,7 @@ int QueuedBytes();
 extern "C" {
 
 // Vyrobi nahradu za AIL (Miles) DIG_DRIVER, kterou by jinak postavil
-// `sub_157570` nactenim DIG.INI a real-mode driveru SB16.DIG - ten v portu
+// `InstallDigDriverFromIni_157570` nactenim DIG.INI a real-mode driveru SB16.DIG - ten v portu
 // spustit nelze. Vraci ukazatel jako `int` (dekompilat ho tak uklada;
 // pamet je z haldy, takze pod /LARGEADDRESSAWARE:NO round-tripuje).
 //

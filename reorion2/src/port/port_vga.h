@@ -17,8 +17,8 @@ int GetWindowWidth();
 int GetWindowHeight();
 
 // Vytvori SDL3 okno + renderer. Vlna 21: rozliseni 640x480 - hra bezi ve
-// vynucenem VESA modu 5 (640x480x8bpp, viz sub_1248AB vlna 16); mode-5
-// prezentacni funkce (sub_1255DF a spol.) kopiruji cely 307200B obraz.
+// vynucenem VESA modu 5 (640x480x8bpp, viz SetVideoMode_1248AB vlna 16); mode-5
+// prezentacni funkce (CopyOffPageToVideo_1255DF a spol.) kopiruji cely 307200B obraz.
 bool Init();
 
 // Linearni 8bpp framebuffer 640x480 (nahrada VESA okna na A000:0000).

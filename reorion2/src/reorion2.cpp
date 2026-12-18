@@ -342,7 +342,7 @@ static void StartWatchdog()
 // PORT (vlna 103): vypis N ramcu zasobniku z MISTA VOLANI v hernim kodu.
 // `PortDebug_Symbolize(_ReturnAddress())` rekne jen primeho volajiciho; kdyz je
 // chyba o dva-tri ramce vys (typicky u obecnych kreslicich funkci jako
-// sub_12A478, kterou vola pul hry), je potreba videt cely retez.
+// FlicDraw_12A478, kterou vola pul hry), je potreba videt cely retez.
 // PORT (vlna 130): nastavi hardwarovy watchpoint na ZAPIS.
 //
 // Debug registry jsou per-vlakno, takze se to musi volat z toho vlakna,
@@ -430,7 +430,7 @@ extern "C" void PortDebug_Backtrace(const char* tag, int frames)
 extern "C" int g_rngLogArmed = 0;
 
 // TOOL (wave 182): the RNG call sequence of a turn, to compare with DOSBox
-// (DUMPREGS at sub_1247A0 gives eax = argument and the return address).
+// (DUMPREGS at Random_1247A0 gives eax = argument and the return address).
 // TOOL (wave 184): REORION2_RNG_RING=<file> - the same sequence kept in memory without any
 // further calls (the file log rewrites deep stack and so changes uninitialized locals of
 // the game); written with symbols by PortDebug_RngRingFlush at the GAMEPLAY END
@@ -560,7 +560,7 @@ extern "C" void PortDebug_RngLog(unsigned arg, unsigned seed, void* caller)
         std::fprintf(f, "%u %u %08X %s+0x%llx", n++, arg, seed, sym->Name, (unsigned long long)disp);
     else
         std::fprintf(f, "%u %u %08X %p", n++, arg, seed, caller);
-    // wave 184: the caller's caller too (frames: this, sub_1247A0, caller, its caller)
+    // wave 184: the caller's caller too (frames: this, Random_1247A0, caller, its caller)
     void* fr[4] = {};
     DWORD64 d2 = 0;
     if (RtlCaptureStackBackTrace(0, 4, fr, nullptr) == 4 && SymFromAddr(proc, (DWORD64)fr[3], &d2, sym))
@@ -597,7 +597,7 @@ extern "C" void PortDebug_GrTrace(int src, unsigned value)
     HANDLE proc = GetCurrentProcess();
     if (!inited) { SymSetOptions(SYMOPT_UNDNAME); SymInitialize(proc, nullptr, TRUE); inited = true; }
     void* fr[6] = {};
-    // frames: this, PortGr_Value, the accessor (sub_123ABA..), its caller, 2 more callers
+    // frames: this, PortGr_Value, the accessor (GetMouseX_123ABA..), its caller, 2 more callers
     const USHORT got = RtlCaptureStackBackTrace(0, 6, fr, nullptr);
     unsigned char buf[sizeof(SYMBOL_INFO) + 256] = {0};
     auto* sym = reinterpret_cast<SYMBOL_INFO*>(buf);
@@ -699,8 +699,39 @@ static int __cdecl RtcLog(int type, const wchar_t* file, int line, const wchar_t
 }
 #endif
 
+#ifdef _DEBUG
+#include <crtdbg.h>
+// TOOL: a CRT debug report (heap corruption, assert) goes to stderr with a backtrace instead of a dialog
+static int CrtReportLog(int type, char* msg, int* ret)
+{
+    PortDebug_CrashLog("CRT REPORT %d: %s", type, msg ? msg : "");
+    PortDebug_Backtrace("crt.report", 24);
+    if (ret) *ret = 0;
+    return TRUE;
+}
+#endif
+
+// TOOL: REORION2_HEAPCHECK=1 - CRT heap check at a named point (logged only when it fails)
+extern "C" void PortDebug_HeapCheck(const char* where)
+{
+#ifdef _DEBUG
+    static const bool on = [] { const char* e = std::getenv("REORION2_HEAPCHECK"); return e && *e == '1'; }();
+    if (on && !_CrtCheckMemory())
+        PortDebug_CrashLog("HEAPCHECK FAILED at %s", where);
+#else
+    (void)where;
+#endif
+}
+#ifdef _DEBUG
+static void HeapCheckAtExit() { PortDebug_HeapCheck("atexit"); }
+#endif
+
 int main(int argc, char* argv[])
 {
+#ifdef _DEBUG
+    _CrtSetReportHook2(_CRT_RPTHOOK_INSTALL, CrtReportLog);
+    std::atexit(HeapCheckAtExit);
+#endif
 #ifdef __MSVC_RUNTIME_CHECKS
     _RTC_SetErrorFuncW(RtcLog);
 #endif

@@ -245,7 +245,7 @@ void PortSound_FeedStream(const void* pcm, int bytes)
 static int16_t* g_playingHalf = nullptr;
 static int g_digDriver = 0;
 
-// AIL casovaci callback hry (registruje se pres sub_1400A9). V DOSu ho budil
+// AIL casovaci callback hry (registruje se pres AilRegisterTimer_1400A9). V DOSu ho budil
 // PIT; v portu zadny takovy tik neni - zmereno, ze se za 90 s behu nezavolal
 // ANI JEDNOU, cimz se cely retez prehravani zastavi.
 extern "C" void sub_156680(int a1);
@@ -479,7 +479,7 @@ int PortSound_CreateDigDriver(void)
     // (1 = volny). Overeno dumpem originalu (sample[1] na 0x004F2038:
     // +0 = 0x003EC8D8 = presne DIG_DRIVER, +4 = 2 po inicializaci).
     // Bez toho +0 padal `sub_156400` na cteni z null+0x18 hned pri prvni
-    // alokaci (sub_140BB1 -> sub_157610 -> sub_140DFC -> sub_157690).
+    // alokaci (AilAllocateSampleHandle_140BB1 -> sub_157610 -> AilInitSample_140DFC -> sub_157690).
     const uint32_t drvValue = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(drv));
     for (int i = 0; i < kSampleCount; ++i) {
         uint8_t* s = samples + static_cast<size_t>(i) * kSampleStride;

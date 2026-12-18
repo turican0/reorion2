@@ -13,7 +13,7 @@ void sub_15562C()
   v0 = 56;
   do
   {
-    sub_1404C7(v0);
+    AilStartTimer_1404C7(v0);
     v2 = __OFSUB__(v0, 4);
     v1 = v0 - 4 < 0;
     v0 -= 4;
@@ -45,7 +45,7 @@ void sub_155680()
   v0 = 56;
   do
   {
-    sub_140596(v0);
+    AilStopTimer_140596(v0);
     v2 = __OFSUB__(v0, 4);
     v1 = v0 - 4 < 0;
     v0 -= 4;
@@ -72,7 +72,7 @@ void sub_1556A4(int a1, int a2)
 void sub_1556D4(int a1, unsigned int a2)
 {
   sub_13F949();
-  sub_140287(a1, 1000000u / a2); // vlna 12: "&loc_F4240" = konstanta 1e6 (us/Hz)
+  AilSetTimerPeriod_140287(a1, 1000000u / a2); // vlna 12: "&loc_F4240" = konstanta 1e6 (us/Hz)
   sub_13F94E();
 }
 
@@ -87,7 +87,7 @@ void sub_155704(int a1, unsigned int a2)
     v2 = 10000 * (uint64_t)a2 / 0x2E9C;
   else
     v2 = 54925;
-  sub_140287(a1, v2);
+  AilSetTimerPeriod_140287(a1, v2);
   sub_13F94E();
 }
 
@@ -143,7 +143,7 @@ void sub_155861(int a1)
   {
     dword_18A41C = 1;
     dword_1C95A0 = sub_13FBB5();
-    sub_13FBC8(a1, 770, 0, 0);
+    AilCallDriver_13FBC8(a1, 770, 0, 0);
     sub_13FBBA(dword_1C95A0);
     dword_18A41C = 0;
   }
@@ -356,26 +356,26 @@ LABEL_9:
   *(_WORD *)(v3[3] + 48) = 0;
   v3[5] = 0;
   v3[6] = -1;
-  v6 = sub_13F953(i, 7, 102);   /* 155D90 mov ecx, eax */
+  v6 = AilGetRealVect_13F953(i, 7, 102);   /* 155D90 mov ecx, eax */
   *(_DWORD *)(v3[3] + 54) = v6;
-  sub_13FA3E(102, *v3 + *(uint16_t *)(v3[3] + 52));
+  AilSetRealVect_13FA3E(102, *v3 + *(uint16_t *)(v3[3] + 52));
   v3[8] = 0;
   v3[9] = 0;
-  sub_13FBC8((int)v3, 768, 0, 0);
+  AilCallDriver_13FBC8((int)v3, 768, 0, 0);
   if ( *(int16_t *)(v3[3] + 46) > 0 )
   {
-    v7 = sub_1400A9((int)sub_155861);   /* 155DF5 */
+    v7 = AilRegisterTimer_1400A9((int)sub_155861);   /* 155DF5 */
     v3[7] = v7;
     if ( v7 == -1 )
     {
       strcpy(&byte_1C9440, "Out of timer handles\n");
-      sub_13FA3E(102, *(_DWORD *)(v3[3] + 54));
+      AilSetRealVect_13FA3E(102, *(_DWORD *)(v3[3] + 54));
       sub_1541D2(v3[2], *v3, v3[1]);
       goto LABEL_9;
     }
-    sub_140194(v7, (int32_t)v3);
-    sub_1402FD(v3[7], *(int16_t *)(v3[3] + 46));
-    sub_1404C7(v3[7]);
+    AilSetTimerUser_140194(v7, (int32_t)v3);
+    AilSetTimerFrequency_1402FD(v3[7], *(int16_t *)(v3[3] + 46));
+    AilStartTimer_1404C7(v3[7]);
   }
   else
   {
@@ -398,14 +398,14 @@ int sub_155E62(unsigned int a1)
   if ( *(_DWORD *)(a1 + 32) )
     VCALL(a1 + 32, void (*)(_DWORD))(*(_DWORD *)(a1 + 36));
   if ( *(_DWORD *)(a1 + 28) != -1 )
-    sub_140665(*(_DWORD *)(a1 + 28));
+    AilReleaseTimerHandle_140665(*(_DWORD *)(a1 + 28));
   if ( *(_DWORD *)(a1 + 20) )
   {
     if ( *(_DWORD *)(a1 + 24) != -1 )
-      sub_13FB41(*(_DWORD *)(a1 + 24));
-    sub_13FBC8(a1, 774, 0, 0);
+      AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
+    AilCallDriver_13FBC8(a1, 774, 0, 0);
   }
-  sub_13FA3E(102, *(_DWORD *)(*(_DWORD *)(a1 + 12) + 54));
+  AilSetRealVect_13FA3E(102, *(_DWORD *)(*(_DWORD *)(a1 + 12) + 54));
   sub_1541D2(*(_DWORD *)(a1 + 8), *(_DWORD *)a1, *(_DWORD *)(a1 + 4));
   result = sub_1540EC(a1, 40);
   for ( i = 0; i < 16; ++i )
@@ -432,7 +432,7 @@ void *sub_155F05(int a1)
     if ( result )
     {
       strncpy(*(_DWORD *)(a1 + 12) + 58, result, 128);
-      if ( sub_13FBC8(a1, 771, 0, 0) == -1 )
+      if ( AilCallDriver_13FBC8(a1, 771, 0, 0) == -1 )
       {
         return 0;
       }
@@ -455,24 +455,24 @@ void sub_155F76(int a1, unsigned int a2)
   int i; // eax
 
   sub_1557D8();
-  sub_13F84F(0, 200);
-  sub_13F84F(1, 1);
-  sub_13F84F(2, 0x8000);
-  sub_13F84F(3, 100);
-  sub_13F84F(4, 16);
-  sub_13F84F(5, 100);
-  sub_13F84F(6, 655);
-  sub_13F84F(7, 0);
-  sub_13F84F(8, 0);
-  sub_13F84F(9, 1);
-  sub_13F84F(10, 120);
-  sub_13F84F(11, 8);
-  sub_13F84F(12, 127);
-  sub_13F84F(13, 1);
-  sub_13F84F(14, 0);
-  sub_13F84F(15, 2);
-  sub_13F84F(16, 1);
-  sub_13F84F(17, 1);
+  AilSetPreference_13F84F(0, 200);
+  AilSetPreference_13F84F(1, 1);
+  AilSetPreference_13F84F(2, 0x8000);
+  AilSetPreference_13F84F(3, 100);
+  AilSetPreference_13F84F(4, 16);
+  AilSetPreference_13F84F(5, 100);
+  AilSetPreference_13F84F(6, 655);
+  AilSetPreference_13F84F(7, 0);
+  AilSetPreference_13F84F(8, 0);
+  AilSetPreference_13F84F(9, 1);
+  AilSetPreference_13F84F(10, 120);
+  AilSetPreference_13F84F(11, 8);
+  AilSetPreference_13F84F(12, 127);
+  AilSetPreference_13F84F(13, 1);
+  AilSetPreference_13F84F(14, 0);
+  AilSetPreference_13F84F(15, 2);
+  AilSetPreference_13F84F(16, 1);
+  AilSetPreference_13F84F(17, 1);
   for ( i = 0; i < 16; ++i )
     dword_1C9400[i] = 0;
   BYTE1(i) = 0;
@@ -491,9 +491,9 @@ int sub_15607C()
   for ( i = 15; i >= 0; --i )
   {
     if ( dword_1C9400[i] )
-      sub_14090C(dword_1C9400[i]);
+      AilUninstallDriver_14090C(dword_1C9400[i]);
   }
-  sub_1406D2();
+  AilReleaseAllTimers_1406D2();
   return sub_155076();
 }
 // 1C9400: using guessed type int dword_1C9400[];
@@ -568,7 +568,7 @@ int sub_156380(int a1)
   {
     v2[3] = *(_WORD *)(a1 + 24);
     v2[2] = *(_WORD *)(a1 + 20);
-    result = sub_13FBC8(*(_DWORD *)a1, 1025, v2, 0);
+    result = AilCallDriver_13FBC8(*(_DWORD *)a1, 1025, v2, 0);
     *(_DWORD *)(a1 + 84) = 1;
   }
   return result;
@@ -732,7 +732,7 @@ int *sub_156400(int a1)
 void sub_156680(int a1)
 {
   // PORT (vlna 26 pokr. 12): jednorazova diagnostika - tohle je AIL
-  // casovaci callback (registruje ho sub_1400A9). V DOSu ho budil PIT;
+  // casovaci callback (registruje ho AilRegisterTimer_1400A9). V DOSu ho budil PIT;
   // v portu zadny periodicky tik neni, takze overujeme, jestli vubec
   // nekdy bezi. Zapina REORION2_TIMER_TRACE=1.
   { static int s_n = 0; static int s_on = -1;
@@ -789,7 +789,7 @@ void sub_156680(int a1)
           v7 = *(_DWORD *)dword_1C95EC;
           word_1C95DC = 0;
           word_1C95DE = dword_1C95F0 ^ 1;
-          sub_13FBC8(v7, 1029, word_1C95D8, 0);
+          AilCallDriver_13FBC8(v7, 1029, word_1C95D8, 0);
         }
         v5 = (int *)dword_1C95EC;
         if ( *(_DWORD *)(dword_1C95EC + 100) )
@@ -804,7 +804,7 @@ void sub_156680(int a1)
           {
             if ( v5[21] )
             {
-              sub_13FBC8(*v5, 1026, 0, 0);
+              AilCallDriver_13FBC8(*v5, 1026, 0, 0);
               v5[21] = 0;
             }
           }
@@ -882,7 +882,7 @@ int sub_156870(int a1, int a2)
     }
     if ( *(_DWORD *)(a2 + 84) )
     {
-      sub_13FBC8(*(_DWORD *)a2, 1026, 0, 0);
+      AilCallDriver_13FBC8(*(_DWORD *)a2, 1026, 0, 0);
       *(_DWORD *)(a2 + 84) = 0;
     }
     sub_162293(a2);
@@ -1052,7 +1052,7 @@ LABEL_41:
       {
         v27[3] = *(_WORD *)(a2 + 24);
         v27[2] = *(_WORD *)(a2 + 20);
-        sub_13FBC8(*(_DWORD *)a2, 1025, v27, 0);
+        AilCallDriver_13FBC8(*(_DWORD *)a2, 1025, v27, 0);
         *(_DWORD *)(a2 + 84) = 1;
       }
     }
@@ -1105,7 +1105,7 @@ int sub_156CF0(int *a1, void *a2)
     v9 = 3;
   else
     v9 = 1;
-  return sub_13FBC8(*a1, 772, v8, 0);
+  return AilCallDriver_13FBC8(*a1, 772, v8, 0);
 }
 // 1C9564: using guessed type int dword_1C9564;
 
@@ -1115,14 +1115,14 @@ int sub_156DF0(int *a1)
 {
   if ( a1[21] )
   {
-    sub_13FBC8(*a1, 1026, 0, 0);
+    AilCallDriver_13FBC8(*a1, 1026, 0, 0);
     a1[21] = 0;
     sub_162293((int)a1);
     sub_162201(a1, 0);
     sub_162201(a1, 1);
-    sub_13FCDE(10);
+    AilDelay_13FCDE(10);
   }
-  sub_140665(a1[3]);
+  AilReleaseTimerHandle_140665(a1[3]);
   sub_1541D2(a1[10], a1[8], a1[9]);
   sub_1540EC(a1[23], 2196 * a1[24]);
   sub_1540EC(a1[20], a1[19]);
@@ -1176,7 +1176,7 @@ int *sub_156EA0(int a1, void *a2)
     }
     else
     {
-      sub_13FBC8(a1, 769, 0, v20);
+      AilCallDriver_13FBC8(a1, 769, 0, v20);
       v3[1] = v20[0] + 16 * v20[3];
       v4 = v20[1] + 16 * v20[2];
       v3[2] = v4;
@@ -1198,7 +1198,7 @@ int *sub_156EA0(int a1, void *a2)
       }
       if ( !v27 )
       {
-        v5 = (void *)(intptr_t)sub_140734(*v3);   /* 156FE3 */
+        v5 = (void *)(intptr_t)AilGetIoEnvironment_140734(*v3);   /* 156FE3 */
         v26 = v5;
         if ( v5 )
         {
@@ -1260,7 +1260,7 @@ int *sub_156EA0(int a1, void *a2)
         while ( ((v22 >> 12) & 0xF0000) != ((v8 + (v22 >> 12) - 1) & 0xF0000) );
         if ( sub_156870(v9, (int)v3) )
         {
-          sub_13FBC8(*v3, 773, 0, 0);
+          AilCallDriver_13FBC8(*v3, 773, 0, 0);
           *(_DWORD *)(*v3 + 20) = 1;
           v11 = v3[16];
           v12 = v3[4];
@@ -1290,14 +1290,14 @@ int *sub_156EA0(int a1, void *a2)
                 }
                 while ( v16 < v3[24] );
               }
-              v18 = sub_1400A9((int)sub_156680);   /* 1573AB */
+              v18 = AilRegisterTimer_1400A9((int)sub_156680);   /* 1573AB */
               v3[3] = v18;
               if ( v18 == -1 )
               {
                 strcpy(&byte_1C9440, "Out of timer handles\n");
                 if ( *(_DWORD *)(a1 + 24) != -1 )
-                  sub_13FB41(*(_DWORD *)(a1 + 24));
-                sub_13FBC8(*v3, 774, 0, 0);
+                  AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
+                AilCallDriver_13FBC8(*v3, 774, 0, 0);
                 *(_DWORD *)(*v3 + 20) = 0;
                 sub_1541D2(v3[10], v3[8], v3[9]);
                 sub_1540EC(v3[23], 2196 * v3[24]);
@@ -1307,9 +1307,9 @@ int *sub_156EA0(int a1, void *a2)
               }
               else
               {
-                sub_140194(v18, (int32_t)v3);
-                sub_1402FD(v3[3], dword_1C9540[0]);
-                sub_1404C7(v3[3]);
+                AilSetTimerUser_140194(v18, (int32_t)v3);
+                AilSetTimerFrequency_1402FD(v3[3], dword_1C9540[0]);
+                AilStartTimer_1404C7(v3[3]);
                 *(_DWORD *)(*v3 + 32) = sub_156DF0;
                 *(_DWORD *)(*v3 + 36) = v3;
                 sub_162293((int)v3);
@@ -1322,8 +1322,8 @@ int *sub_156EA0(int a1, void *a2)
             {
               strcpy(&byte_1C9440, "Could not allocate SAMPLE structures\n");
               if ( *(_DWORD *)(a1 + 24) != -1 )
-                sub_13FB41(*(_DWORD *)(a1 + 24));
-              sub_13FBC8(*v3, 774, 0, 0);
+                AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
+              AilCallDriver_13FBC8(*v3, 774, 0, 0);
               *(_DWORD *)(*v3 + 20) = 0;
               sub_1541D2(v3[10], v3[8], v3[9]);
               sub_1540EC(v3[20], v3[19]);
@@ -1335,8 +1335,8 @@ int *sub_156EA0(int a1, void *a2)
           {
             strcpy(&byte_1C9440, "Could not allocate build buffer\n");
             if ( *(_DWORD *)(a1 + 24) != -1 )
-              sub_13FB41(*(_DWORD *)(a1 + 24));
-            sub_13FBC8(*v3, 774, 0, 0);
+              AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
+            AilCallDriver_13FBC8(*v3, 774, 0, 0);
             *(_DWORD *)(*v3 + 20) = 0;
             sub_1541D2(v3[10], v3[8], v3[9]);
             sub_1540EC((unsigned int)v3, 136);
@@ -1388,14 +1388,14 @@ int sub_1574B0(int a1, void *a2)
   if ( result )
   {
     v4 = sub_154A9A(a1);
-    v5 = sub_140819(v3, v4);   /* 1574F1 */
+    v5 = AilInstallDriver_140819(v3, v4);   /* 1574F1 */
     v6 = v5;
     off_189868(v3);
     if ( v6 )
     {
       v7 = sub_156EA0(v6, a2);
       if ( !v7 )
-        sub_14090C(v6);
+        AilUninstallDriver_14090C(v6);
       return (int)v7;
     }
     else
@@ -1419,25 +1419,25 @@ void sub_157530(int a1, int a2, void *a3)
   int v3; // eax
   unsigned int v4; // esi
 
-  v3 = sub_140819(a1, a2);   /* wave 184: sub_140819 returns its result */
+  v3 = AilInstallDriver_140819(a1, a2);   /* wave 184: AilInstallDriver_140819 returns its result */
   v4 = v3;
   if ( v3 )
   {
     if ( !sub_156EA0(v3, a3) )
-      sub_14090C(v4);
+      AilUninstallDriver_14090C(v4);
   }
 }
 
 
 //----- (00157570) --------------------------------------------------------
-void sub_157570()
+void InstallDigDriverFromIni_157570()
 {
   _BYTE v0[128]; // [esp+0h] [ebp-120h] BYREF
   char v1[128]; // [esp+80h] [ebp-A0h] BYREF
   _BYTE v2[32]; // [esp+100h] [ebp-20h] BYREF
 
-  if ( sub_13FD50((int)v0, &aWdigIni[1]) )
-    sub_140A57(v1, v2);
+  if ( AilApiReadIni_13FD50((int)v0, &aWdigIni[1]) )
+    AilInstallDigDriverFile_140A57(v1, v2);
   else
     strcpy(&byte_1C9440, "Unable to open file DIG.INI\n");
 }
@@ -1447,7 +1447,7 @@ void sub_157570()
 //----- (001575D0) --------------------------------------------------------
 void sub_1575D0(unsigned int *a1)
 {
-  sub_14090C(*a1);
+  AilUninstallDriver_14090C(*a1);
 }
 
 
@@ -1506,7 +1506,7 @@ int *sub_157610(int a1)
   else
   {
     v4 = (int *)(2196 * v1 + *(_DWORD *)(a1 + 92));
-    sub_140DFC(v4);
+    AilInitSample_140DFC(v4);
     sub_13F94E();
     return v4;
   }
@@ -1586,7 +1586,7 @@ int sub_157740(int a1)
   {
     // PORT (vlna 26): AIL_sample_status. Stav samplu (1=volny, 2=dohrano,
     // 4=hraje, 8=pauza) prepinal na 2 real-mode DIG driver svym prerusenim,
-    // az buffer dohral. Ten je v portu zaslepeny (sub_13FBC8), takze by
+    // az buffer dohral. Ten je v portu zaslepeny (AilCallDriver_13FBC8), takze by
     // sample zustal navzdy ve stavu 4 - a `sub_149F20` prave podle stavu 2
     // posouva zakladnu prehrane pozice (`+80 += +104; +104 = 0; +108 = ted`).
     // Bez toho pozice nikdy nedohnala prah v `sub_14A090` a video se
@@ -1781,7 +1781,7 @@ int sub_157890(int a1, int a2)
 
 //----- (001578A0) --------------------------------------------------------
 // PORT (vlna 26): AIL_start_sample. Prehrani samotne deleguje na real-mode
-// DIG driver (`sub_13FBC8(driver_image, 1025, ...)`), coz v portu neexistuje -
+// DIG driver (`AilCallDriver_13FBC8(driver_image, 1025, ...)`), coz v portu neexistuje -
 // odsud se proto odbocuje do Port::Sound. `a1[1] = 4` = stav PLAYING
 // (sub_157920 ho meni na 8 = pauza, sub_157940 zpet na 4).
 // Buffer daneho bufferu: `v1 = &a1[a1[10]]`, `v1[4]` = ukazatel na PCM,
@@ -1820,7 +1820,7 @@ void sub_1578A0(_DWORD *a1)
           {
             v3[3] = *(_WORD *)(v2 + 24);
             v3[2] = *(_WORD *)(v2 + 20);
-            sub_13FBC8(*(_DWORD *)v2, 1025, v3, 0);
+            AilCallDriver_13FBC8(*(_DWORD *)v2, 1025, v3, 0);
             *(_DWORD *)(v2 + 84) = 1;
           }
         }
@@ -1920,7 +1920,7 @@ int sub_1579D0(int a1, int a2)
 //----- (001579F0) --------------------------------------------------------
 // AIL_register_EOS_callback: install the end-of-sample callback on a sample,
 // returning the previous one. a1 is really an AilSample* (see orion_common.h).
-// The uninitialized-handle crash that led here is fixed upstream in sub_140BB1.
+// The uninitialized-handle crash that led here is fixed upstream in AilAllocateSampleHandle_140BB1.
 int sub_1579F0(int a1, int a2)
 {
   AilSample *sample = (AilSample *)a1;
@@ -2017,7 +2017,7 @@ int sub_157B00(int *a1, int a2, int a3, int a4)
         {
           v6[3] = *(_WORD *)(v5 + 24);
           v6[2] = *(_WORD *)(v5 + 20);
-          result = sub_13FBC8(*(_DWORD *)v5, 1025, v6, 0);
+          result = AilCallDriver_13FBC8(*(_DWORD *)v5, 1025, v6, 0);
           *(_DWORD *)(v5 + 84) = 1;
         }
       }
@@ -2123,7 +2123,7 @@ void sub_157CDE(int a1)
   if ( *(_DWORD *)(a1 + 2164) )
     VCALL(a1 + 2164, void (*)(int))(a1);
   if ( *(int *)(a1 + 2188) > 0 )
-    sub_140D8F(a1);
+    AilReleaseSampleHandle_140D8F(a1);
   *(_DWORD *)(a1 + 2188) = -1;
 }
 
@@ -2154,9 +2154,9 @@ void sub_157D3C(_DWORD *a1, int a2)
         if ( !a1[546] )
           goto LABEL_39;
         v4 = sub_157CD4((_DWORD *)a1[542]);
-        sub_140F6F(a1, v3 + 6, v4 - 2);
-        sub_141227((int)a1, 1000000u / (256 - (unsigned int)*(uint8_t *)(v3 + 4))); // vlna 12: "&loc_F4240" = 1e6
-        sub_140FF1((int)a1, 0, 0);
+        AilSetSampleAddress_140F6F(a1, v3 + 6, v4 - 2);
+        AilSetSamplePlaybackRate_141227((int)a1, 1000000u / (256 - (unsigned int)*(uint8_t *)(v3 + 4))); // vlna 12: "&loc_F4240" = 1e6
+        AilSetSampleType_140FF1((int)a1, 0, 0);
         goto LABEL_8;
       case 4:
         v5 = a1[545];
@@ -2177,20 +2177,20 @@ void sub_157D3C(_DWORD *a1, int a2)
           goto LABEL_39;
         if ( *(_BYTE *)(v3 + 7) )
         {
-          sub_140FF1((int)a1, 2, 0);
+          AilSetSampleType_140FF1((int)a1, 2, 0);
           v7 = (unsigned int)sub_10000 - *(uint16_t *)(v3 + 4);
           v8 = 128000000;
         }
         else
         {
-          sub_140FF1((int)a1, 0, 0);
+          AilSetSampleType_140FF1((int)a1, 0, 0);
           v7 = (unsigned int)sub_10000 - *(uint16_t *)(v3 + 4);
           v8 = 256000000;
         }
-        sub_141227((int)a1, v8 / v7);
+        AilSetSamplePlaybackRate_141227((int)a1, v8 / v7);
         v3 += sub_157CD4((_DWORD *)v3) + 4;
         v9 = sub_157CD4((_DWORD *)v3);
-        sub_140F6F(a1, v3 + 6, v9 - 2);
+        AilSetSampleAddress_140F6F(a1, v3 + 6, v9 - 2);
 LABEL_8:
         if ( a2 )
           goto LABEL_37;
@@ -2199,33 +2199,33 @@ LABEL_8:
         if ( !a1[546] )
           goto LABEL_39;
         v10 = sub_157CD4((_DWORD *)a1[542]);
-        sub_140F6F(a1, v3 + 16, v10 - 12);
-        sub_141227((int)a1, *(_DWORD *)(v3 + 4));
+        AilSetSampleAddress_140F6F(a1, v3 + 16, v10 - 12);
+        AilSetSamplePlaybackRate_141227((int)a1, *(_DWORD *)(v3 + 4));
         if ( *(_BYTE *)(v3 + 9) != 1 || *(_WORD *)(v3 + 10) )
         {
           if ( *(_BYTE *)(v3 + 9) != 2 || *(_WORD *)(v3 + 10) )
           {
             if ( *(_BYTE *)(v3 + 9) == 1 && *(_WORD *)(v3 + 10) == 4 )
             {
-              sub_140FF1((int)a1, 1, 1);
+              AilSetSampleType_140FF1((int)a1, 1, 1);
             }
             else if ( *(_BYTE *)(v3 + 9) == 2 && *(_WORD *)(v3 + 10) == 4 )
             {
-              sub_140FF1((int)a1, 3, 1);
+              AilSetSampleType_140FF1((int)a1, 3, 1);
             }
           }
           else
           {
-            sub_140FF1((int)a1, 2, 0);
+            AilSetSampleType_140FF1((int)a1, 2, 0);
           }
         }
         else
         {
-          sub_140FF1((int)a1, 0, 0);
+          AilSetSampleType_140FF1((int)a1, 0, 0);
         }
         if ( a2 )
 LABEL_37:
-          sub_141073(a1);
+          AilStartSample_141073(a1);
 LABEL_38:
         v2 = 1;
 LABEL_39:
@@ -2256,24 +2256,24 @@ _DWORD *sub_157FB9(int a1, _DWORD *a2)
     ;
   if ( *(_WORD *)(i + 10) == 1 && *(_WORD *)(i + 22) == 8 )
   {
-    sub_140FF1((int)a2, 0, 0);
+    AilSetSampleType_140FF1((int)a2, 0, 0);
   }
   else if ( *(_WORD *)(i + 10) == 2 && *(_WORD *)(i + 22) == 8 )
   {
-    sub_140FF1((int)a2, 2, 0);
+    AilSetSampleType_140FF1((int)a2, 2, 0);
   }
   else if ( *(_WORD *)(i + 10) == 1 && *(_WORD *)(i + 22) == 16 )
   {
-    sub_140FF1((int)a2, 1, 1);
+    AilSetSampleType_140FF1((int)a2, 1, 1);
   }
   else if ( *(_WORD *)(i + 10) == 2 && *(_WORD *)(i + 22) == 16 )
   {
-    sub_140FF1((int)a2, 3, 1);
+    AilSetSampleType_140FF1((int)a2, 3, 1);
   }
-  sub_141227((int)a2, *(_DWORD *)(i + 12));
+  AilSetSamplePlaybackRate_141227((int)a2, *(_DWORD *)(i + 12));
   for ( j = a1 + 12; strnicmp(j, aData, 4); j += *(_DWORD *)(j + 4) + 8 + (*(_DWORD *)(j + 4) & 1) )
     ;
-  return sub_140F6F(a2, j + 8, *(_DWORD *)(j + 4));
+  return AilSetSampleAddress_140F6F(a2, j + 8, *(_DWORD *)(j + 4));
 }
 // 16023E: using guessed type int strnicmp(_DWORD, _DWORD, _DWORD);
 
@@ -2300,17 +2300,17 @@ void sub_1580A3(int a1, int a2, int a3)
     }
     v3 = 1;
   }
-  v4 = (AilSample *)sub_140BB1(a1); // capture the allocated sample handle (was lost: v4 undefined)
+  v4 = (AilSample *)AilAllocateSampleHandle_140BB1(a1); // capture the allocated sample handle (was lost: v4 undefined)
   v5 = v4;
   v6 = v4;
   if ( v4 )
   {
-    sub_140DFC((int *)v4);
+    AilInitSample_140DFC((int *)v4);
     v5->field_2164 = 0;
     if ( v3 )
     {
       v5->status_2188 = 1;
-      sub_141F1F((int)v5, (int)sub_157CDE);
+      AilRegisterEosCallback_141F1F((int)v5, (int)sub_157CDE);
       sub_157FB9(a2, (int *)v5);
     }
     else
@@ -2319,7 +2319,7 @@ void sub_1580A3(int a1, int a2, int a3)
       v5->field_2180 = a3;
       v5->field_2184 = a3 == -1;
       v5->status_2188 = 1;
-      sub_141F1F((int)v5, (int)sub_157FA9);
+      AilRegisterEosCallback_141F1F((int)v5, (int)sub_157FA9);
       sub_157D3C((int *)v5, 0);
     }
     if ( v6->status_2188 == -1 )
@@ -2453,7 +2453,7 @@ int sub_158450(int a1)
   if ( *(int *)(a1 + 424) > 0 )
   {
     v2[2] = *(_WORD *)(a1 + 424);
-    result = sub_13FBC8(*(_DWORD *)a1, 1282, v2, 0);
+    result = AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v2, 0);
     *(_DWORD *)(a1 + 424) = 0;
     *(_DWORD *)(a1 + 428) = 0;
   }
@@ -2515,7 +2515,7 @@ LABEL_17:
   if ( (unsigned int)(*(_DWORD *)(a1 + 428) + v5) > 0x200 && *(int *)(a1 + 424) > 0 )
   {
     v12[2] = *(_WORD *)(a1 + 424);
-    sub_13FBC8(*(_DWORD *)a1, 1282, v12, 0);
+    AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v12, 0);
     *(_DWORD *)(a1 + 424) = 0;
     *(_DWORD *)(a1 + 428) = 0;
   }
@@ -2551,7 +2551,7 @@ int sub_1585C0(int a1, int a2, unsigned int a3)
   if ( *(int *)(a1 + 424) > 0 )
   {
     v7[2] = *(_WORD *)(a1 + 424);
-    sub_13FBC8(*(_DWORD *)a1, 1282, v7, 0);
+    AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v7, 0);
     *(_DWORD *)(a1 + 424) = 0;
     *(_DWORD *)(a1 + 428) = 0;
   }
@@ -2565,7 +2565,7 @@ int sub_1585C0(int a1, int a2, unsigned int a3)
   if ( v5 > 0 )
   {
     v6[2] = *(_WORD *)(a1 + 424);
-    result = sub_13FBC8(*(_DWORD *)a1, 1282, v6, 0);
+    result = AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v6, 0);
     *(_DWORD *)(a1 + 424) = 0;
     *(_DWORD *)(a1 + 428) = 0;
   }
@@ -2955,7 +2955,7 @@ int sub_158B50(int a1, int a2, unsigned int a3, int a4, int a5)
       {
         if ( a3 <= 0x6D )
         {
-          sub_1436BB((_DWORD *)a1, v5);
+          AilBranchIndex_1436BB((_DWORD *)a1, v5);
         }
         else
         {
@@ -2965,17 +2965,17 @@ int sub_158B50(int a1, int a2, unsigned int a3, int a4, int a5)
             if ( v8[8] == 1 )
             {
               sub_159070((int *)a1, v26);
-              sub_143E9C(v25, v24 + 1);
-              sub_143F12((_DWORD *)a1, v20, v20);
+              AilReleaseChannel_143E9C(v25, v24 + 1);
+              AilMapSequenceChannel_143F12((_DWORD *)a1, v20, v20);
             }
           }
           else if ( v8[8] != 1 )
           {
-            v21 = sub_143DB7(v25);   /* 158EBB */
+            v21 = AilLockChannel_143DB7(v25);   /* 158EBB */
             v22 = v21;
             if ( v21 )
             {
-              sub_143F12((_DWORD *)a1, v20, v21);
+              AilMapSequenceChannel_143F12((_DWORD *)a1, v20, v21);
               v25[v22 + 23] = a1;
             }
           }
@@ -3091,7 +3091,7 @@ LABEL_31:
   }
 }
 // 158B50: could not find valid save-restore pair for ebx
-// 143E9C: using guessed type _DWORD sub_143E9C(_DWORD, _DWORD);
+// 143E9C: using guessed type _DWORD AilReleaseChannel_143E9C(_DWORD, _DWORD);
 
 
 //----- (00158FA0) --------------------------------------------------------
@@ -3124,14 +3124,14 @@ void sub_158FA0(_DWORD *a1)
   if ( *(int *)(v4 + 424) > 0 )
   {
     v5[2] = *(_WORD *)(v4 + 424);
-    sub_13FBC8(*(_DWORD *)v4, 1282, v5, 0);
+    AilCallDriver_13FBC8(*(_DWORD *)v4, 1282, v5, 0);
     *(_DWORD *)(v4 + 424) = 0;
     *(_DWORD *)(v4 + 428) = 0;
   }
   if ( v2 )
   {
     if ( !sub_13FD4B() )
-      sub_13FCDE(3);
+      AilDelay_13FCDE(3);
   }
 }
 
@@ -3162,7 +3162,7 @@ int sub_159070(int *a1, int a2)
   if ( *(int *)(*a1 + 424) > 0 )
   {
     v6[2] = *(_WORD *)(v5 + 424);
-    result = sub_13FBC8(*(_DWORD *)v5, 1282, v6, 0);
+    result = AilCallDriver_13FBC8(*(_DWORD *)v5, 1282, v6, 0);
     *(_DWORD *)(v5 + 424) = 0;
     *(_DWORD *)(v5 + 428) = 0;
   }
@@ -3464,7 +3464,7 @@ LABEL_38:
                   v16 = *(_DWORD *)(dword_1C9604 + 40);
                   if ( v16 && (*(_DWORD *)(dword_1C9604 + 40) = v16 - 1, v16 == 1) )
                   {
-                    sub_142837(v15);
+                    AilStopSequence_142837(v15);
                     v19 = dword_1C9604;
                     v20 = *(_DWORD *)(dword_1C9604 + 36);
                     *(_DWORD *)(dword_1C9604 + 4) = 2;
@@ -3548,7 +3548,7 @@ LABEL_41:
                   if ( dword_1C9608 == 32 )
                   {
                     strcpy(&byte_1C9440, "Internal note queue overflow\n");
-                    sub_142837((_DWORD *)dword_1C9604);
+                    AilStopSequence_142837((_DWORD *)dword_1C9604);
                     result = dword_1C9604;
                     dword_18A530 = 0;
                     *(_DWORD *)(dword_1C9604 + 4) = 2;
@@ -3679,7 +3679,7 @@ LABEL_67:
     if ( a1[106] > 0 )
     {
       v60[2] = *((_WORD *)a1 + 212);
-      sub_13FBC8(*a1, 1282, v60, 0);
+      AilCallDriver_13FBC8(*a1, 1282, v60, 0);
       result = (int)a1;
       a1[106] = 0;
       a1[107] = 0;
@@ -3733,7 +3733,7 @@ int sub_159B70(int *a1, void *a2)
     }
   }
   qmemcpy((void *)(*(_DWORD *)(*a1 + 12) + 22), v6, 0x18u);
-  return sub_13FBC8(*a1, 772, 0, 0);
+  return AilCallDriver_13FBC8(*a1, 772, 0, 0);
 }
 
 
@@ -3750,12 +3750,12 @@ int sub_159C40(_DWORD *a1)
     do
     {
       ++v1;
-      sub_142911((_DWORD *)(v2 + a1[6]));
+      AilEndSequence_142911((_DWORD *)(v2 + a1[6]));
       v2 += 1748;
     }
     while ( v1 < a1[7] );
   }
-  sub_140665(a1[3]);
+  AilReleaseTimerHandle_140665(a1[3]);
   sub_1540EC(a1[6], 1748 * a1[7]);
   return sub_1540EC((unsigned int)a1, 464);
 }
@@ -3806,7 +3806,7 @@ int *sub_159CA0(int a1, void *a2)
     *result = a1;
     if ( *(_DWORD *)(a1 + 16) == 1 )
     {
-      sub_13FBC8(a1, 769, 0, v28);
+      AilCallDriver_13FBC8(a1, 769, 0, v28);
       v3[1] = v28[0] + 16 * v28[3];
       v3[2] = v28[1] + 16 * v28[2];
       v4 = (_BYTE *)(16 * HIWORD(*(_DWORD *)v3[1]) + (uint16_t)*(_DWORD *)v3[1]);
@@ -3871,7 +3871,7 @@ int *sub_159CA0(int a1, void *a2)
       }
       if ( !v32 )
       {
-        v15 = (void *)(intptr_t)sub_140734(*v3);   /* 159E7A */
+        v15 = (void *)(intptr_t)AilGetIoEnvironment_140734(*v3);   /* 159E7A */
         v31 = v15;
         if ( v15 )
         {
@@ -3909,9 +3909,9 @@ int *sub_159CA0(int a1, void *a2)
       if ( v32 )
       {
         qmemcpy(&unk_1C9588, v27, 0x18u);
-        sub_13FBC8(*v3, 773, 0, 0);
+        AilCallDriver_13FBC8(*v3, 773, 0, 0);
         *(_DWORD *)(*v3 + 20) = 1;
-        sub_13FBC8(*v3, 1281, 0, v28);
+        AilCallDriver_13FBC8(*v3, 1281, 0, v28);
         if ( v28[0] )
         {
           v18 = dword_1C956C;
@@ -3954,12 +3954,12 @@ int *sub_159CA0(int a1, void *a2)
               v24[87] = 0;
             }
             while ( v24 != v3 + 16 );
-            v25 = sub_1400A9((int)sub_159440);   /* 15A132 */
+            v25 = AilRegisterTimer_1400A9((int)sub_159440);   /* 15A132 */
             v3[3] = v25;
             if ( v25 == -1 )
             {
               strcpy(&byte_1C9440, "Out of timer handles\n");
-              sub_13FBC8(*v3, 774, 0, 0);
+              AilCallDriver_13FBC8(*v3, 774, 0, 0);
               *(_DWORD *)(*v3 + 20) = 0;
               sub_1540EC(v3[6], 1748 * v3[7]);
               sub_1540EC((unsigned int)v3, 464);
@@ -3967,7 +3967,7 @@ int *sub_159CA0(int a1, void *a2)
             }
             else
             {
-              sub_140194(v25, (int32_t)v3);
+              AilSetTimerUser_140194(v25, (int32_t)v3);
               *(_DWORD *)(*v3 + 32) = sub_159C40;
               v26 = 0;
               *(_DWORD *)(*v3 + 36) = v3;
@@ -3991,24 +3991,24 @@ int *sub_159CA0(int a1, void *a2)
                 if ( v3[106] > 0 )
                 {
                   v29[2] = *((_WORD *)v3 + 212);
-                  sub_13FBC8(*v3, 1282, v29, 0);
+                  AilCallDriver_13FBC8(*v3, 1282, v29, 0);
                   v3[106] = 0;
                   v3[107] = 0;
                 }
                 if ( (v26 & 3) == 0 )
-                  sub_13FCDE(3);
+                  AilDelay_13FCDE(3);
                 ++v26;
               }
               while ( v26 < 16 );
-              sub_1402FD(v3[3], dword_1C9568);
-              sub_1404C7(v3[3]);
+              AilSetTimerFrequency_1402FD(v3[3], dword_1C9568);
+              AilStartTimer_1404C7(v3[3]);
               return v3;
             }
           }
           else
           {
             strcpy(&byte_1C9440, "Could not allocate SEQUENCE structures\n");
-            sub_13FBC8(*v3, 774, 0, 0);
+            AilCallDriver_13FBC8(*v3, 774, 0, 0);
             *(_DWORD *)(*v3 + 20) = 0;
             sub_1540EC((unsigned int)v3, 464);
             return 0;
@@ -4017,7 +4017,7 @@ int *sub_159CA0(int a1, void *a2)
         else
         {
           strcpy(&byte_1C9440, "Could not initialize instrument manager\n");
-          sub_13FBC8(*v3, 774, 0, 0);
+          AilCallDriver_13FBC8(*v3, 774, 0, 0);
           *(_DWORD *)(*v3 + 20) = 0;
           sub_1540EC((unsigned int)v3, 464);
           return 0;
@@ -4070,14 +4070,14 @@ int sub_15A340(int a1, void *a2)
   if ( result )
   {
     v4 = sub_154A9A(a1);
-    v5 = sub_140819(v3, v4);   /* 15A381 */
+    v5 = AilInstallDriver_140819(v3, v4);   /* 15A381 */
     v6 = v5;
     off_189868(v3);
     if ( v6 )
     {
       v7 = sub_159CA0(v6, a2);
       if ( !v7 )
-        sub_14090C(v6);
+        AilUninstallDriver_14090C(v6);
       return (int)v7;
     }
     else
@@ -4101,25 +4101,25 @@ void sub_15A3C0(int a1, int a2, void *a3)
   int v3; // eax
   unsigned int v4; // esi
 
-  v3 = sub_140819(a1, a2);   /* wave 184: sub_140819 returns its result */
+  v3 = AilInstallDriver_140819(a1, a2);   /* wave 184: AilInstallDriver_140819 returns its result */
   v4 = v3;
   if ( v3 )
   {
     if ( !sub_159CA0(v3, a3) )
-      sub_14090C(v4);
+      AilUninstallDriver_14090C(v4);
   }
 }
 
 
 //----- (0015A400) --------------------------------------------------------
-void sub_15A400()
+void InstallMdiDriverFromIni_15A400()
 {
   _BYTE v0[128]; // [esp+0h] [ebp-120h] BYREF
   char v1[128]; // [esp+80h] [ebp-A0h] BYREF
   _BYTE v2[32]; // [esp+100h] [ebp-20h] BYREF
 
-  if ( sub_13FD50((int)v0, &aRmdiIni[1]) )
-    sub_142425(v1, v2);
+  if ( AilApiReadIni_13FD50((int)v0, &aRmdiIni[1]) )
+    AilInstallMdiDriverFile_142425(v1, v2);
   else
     strcpy(&byte_1C9440, "Unable to open file MDI.INI\n");
 }
@@ -4129,7 +4129,7 @@ void sub_15A400()
 //----- (0015A460) --------------------------------------------------------
 void sub_15A460(unsigned int *a1)
 {
-  sub_14090C(*a1);
+  AilUninstallDriver_14090C(*a1);
 }
 
 
@@ -4229,7 +4229,7 @@ void sub_15A570(_DWORD *a1)
 {
   if ( a1 )
   {
-    sub_142837(a1);
+    AilStopSequence_142837(a1);
     a1[1] = 1;
   }
 }
@@ -4364,12 +4364,12 @@ int sub_15A590(int **a1, int a2, int a3)
   if ( (*a1)[106] > 0 )
   {
     v16[2] = *((_WORD *)v13 + 212);
-    sub_13FBC8(*v13, 1282, v16, 0);
+    AilCallDriver_13FBC8(*v13, 1282, v16, 0);
     v13[106] = 0;
     v13[107] = 0;
   }
   memmove((*a1)[2] + 256, &unk_1C9628, 512);
-  sub_13FBC8(**a1, 1283, 0, &v14);
+  AilCallDriver_13FBC8(**a1, 1283, 0, &v14);
   --(*a1)[5];
   if ( v14 )
     return 1;
@@ -4394,7 +4394,7 @@ int sub_15A940(_DWORD *a1)
   {
     if ( a1[1] != 1 )
     {
-      sub_142837(a1);
+      AilStopSequence_142837(a1);
       sub_159330(a1);
       v1 = a1[4];
       a1[1] = 4;
@@ -4429,7 +4429,7 @@ void sub_15A980(_DWORD *a1)
       if ( (int)v1[132] >= 64 )
         sub_1584A0((int)v2, v3 | 0xB0, 112, 0);
       if ( (int)v1[100] >= 64 )
-        sub_143E9C(v2, v3 + 1);
+        AilReleaseChannel_143E9C(v2, v3 + 1);
       ++v1;
     }
     while ( v1 != a1 + 16 );
@@ -4457,7 +4457,7 @@ void sub_15AA50(_DWORD *a1)
     {
       if ( (int)v1[100] >= 64 )
       {
-        v3 = sub_143DB7(v6);   /* 15AA92 */
+        v3 = AilLockChannel_143DB7(v6);   /* 15AA92 */
         v4 = v3 - 1;
         if ( v4 == -1 )
           v4 = v2;
@@ -4481,7 +4481,7 @@ void sub_15AAE0(_DWORD *a1)
   {
     if ( a1[1] != 1 )
     {
-      sub_142837(a1);
+      AilStopSequence_142837(a1);
       a1[1] = 2;
     }
   }
@@ -4622,7 +4622,7 @@ int sub_15AC60(int *a1, int a2, int a3)
   _WORD v4[6]; // [esp+0h] [ebp-Ch] BYREF
 
   v4[2] = (a2 << 8) | a3;
-  return sub_13FBC8(*a1, 1284, v4, 0);
+  return AilCallDriver_13FBC8(*a1, 1284, v4, 0);
 }
 
 
@@ -4645,12 +4645,12 @@ int sub_15ACA0(int *a1, int a2, int a3)
   if ( v5 > 0 )
   {
     v6[2] = *((_WORD *)a1 + 212);
-    sub_13FBC8(*a1, 1282, v6, 0);
+    AilCallDriver_13FBC8(*a1, 1282, v6, 0);
     a1[106] = 0;
     a1[107] = 0;
   }
   memmove(a1[2] + 256, aTimb_0, 12);
-  sub_13FBC8(*a1, 1283, 0, &v7);
+  AilCallDriver_13FBC8(*a1, 1283, 0, &v7);
   --a1[5];
   if ( !v7 )
     sprintf(&byte_1C9440, "Driver could not install timbre bank %u, patch %u\n", (int16_t)v8 >> 8, (uint8_t)v8);
@@ -4670,7 +4670,7 @@ int sub_15ADA0(int *a1, int a2, int a3)
 
   v4[2] = (a2 << 8) | a3;
   v4[3] = 1;
-  return sub_13FBC8(*a1, 1285, v4, 0);
+  return AilCallDriver_13FBC8(*a1, 1285, v4, 0);
 }
 
 
@@ -4681,7 +4681,7 @@ int sub_15ADE0(int *a1, int a2, int a3)
 
   v4[2] = (a2 << 8) | a3;
   v4[3] = 0;
-  return sub_13FBC8(*a1, 1285, v4, 0);
+  return AilCallDriver_13FBC8(*a1, 1285, v4, 0);
 }
 
 
@@ -5172,7 +5172,7 @@ void sub_15B3E0(int a1, int a2, int a3, unsigned int a4, int a5)
   if ( *(int *)(a1 + 424) > 0 )
   {
     v5[2] = *(_WORD *)(a1 + 424);
-    sub_13FBC8(*(_DWORD *)a1, 1282, v5, 0);
+    AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v5, 0);
     *(_DWORD *)(a1 + 424) = 0;
     *(_DWORD *)(a1 + 428) = 0;
   }
@@ -5395,8 +5395,8 @@ void sub_15BA1E(int a1, int a2)
 
   v2 = (int *)(a1 + 4 * a2);
   v3 = (_DWORD *)(a1 + 4 * v2[310]);
-  sub_14129D(v2[293], v3[197] * v3[165] / 127 * v2[374] / 127);
-  sub_141313(v2[293], v3[181]);
+  AilSetSampleVolume_14129D(v2[293], v3[197] * v3[165] / 127 * v2[374] / 127);
+  AilSetSamplePan_141313(v2[293], v3[181]);
 }
 
 
@@ -5461,7 +5461,7 @@ void sub_15BA8A(int a1, int a2)
   }
   LODWORD(v14) = v12;
   HIDWORD(v14) = v13 >> 31;
-  sub_141227(*(_DWORD *)(a1 + 4 * a2 + 1172), v14 / v9);
+  AilSetSamplePlaybackRate_141227(*(_DWORD *)(a1 + 4 * a2 + 1172), v14 / v9);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x15BA84 je epilog funkce */
 }
 // 15B614: using guessed type int dword_15B614[];
@@ -5529,7 +5529,7 @@ int sub_15BBB9(int a1, int a2, int a3, unsigned int a4, int a5)
             v18 = v5 + 4 * i;
             if ( *(_DWORD *)(v18 + 1240) == v31 )
             {
-              v10 = sub_1413FF(*(_DWORD *)(v18 + 1172));   /* 15BCD4 */
+              v10 = AilSampleStatus_1413FF(*(_DWORD *)(v18 + 1172));   /* 15BCD4 */
               if ( v19 == 4 )
                 sub_15BA8A(v5, i);
             }
@@ -5547,7 +5547,7 @@ int sub_15BBB9(int a1, int a2, int a3, unsigned int a4, int a5)
           v12 = v5 + 4 * j;
           if ( *(_DWORD *)(v12 + 1240) == v31 )
           {
-            v13 = sub_1413FF(*(_DWORD *)(v12 + 1172));   /* 15BD16 */
+            v13 = AilSampleStatus_1413FF(*(_DWORD *)(v12 + 1172));   /* 15BD16 */
             if ( v13 == 4 )
               sub_15BA8A(v5, j);
           }
@@ -5563,7 +5563,7 @@ LABEL_26:
         v9 = v5 + 4 * k;
         if ( *(_DWORD *)(v9 + 1240) == v31 )
         {
-          v16 = sub_1413FF(*(_DWORD *)(v9 + 1172));   /* 15BD58 */
+          v16 = AilSampleStatus_1413FF(*(_DWORD *)(v9 + 1172));   /* 15BD58 */
           if ( v10 == 4 )
             sub_15BA1E(v5, k);
         }
@@ -5581,9 +5581,9 @@ LABEL_26:
             v15 = v5 + 4 * m;
             if ( *(_DWORD *)(v15 + 1240) == v31 )
             {
-              v19 = sub_1413FF(*(_DWORD *)(v15 + 1172));   /* 15BDBD */
+              v19 = AilSampleStatus_1413FF(*(_DWORD *)(v15 + 1172));   /* 15BDBD */
               if ( v16 == 4 )
-                sub_1411BA(*(_DWORD *)(v15 + 1172));
+                AilEndSample_1411BA(*(_DWORD *)(v15 + 1172));
             }
           }
         }
@@ -5604,10 +5604,10 @@ LABEL_26:
         v28 = (int *)(v5 + 4 * n);
         if ( v28[310] == v31 && v28[326] == a4 )
         {
-          v21 = sub_1413FF(v28[293]);   /* 15BE1F */
+          v21 = AilSampleStatus_1413FF(v28[293]);   /* 15BE1F */
           if ( v29 == 4 )
           {
-            sub_1411BA(v28[293]);
+            AilEndSample_1411BA(v28[293]);
             return 1;
           }
         }
@@ -5623,7 +5623,7 @@ LABEL_26:
     return 0;
   for ( ii = 0; ii < *(_DWORD *)(v5 + 1236); ++ii )
   {
-    v29 = sub_1413FF(*(_DWORD *)(v5 + 4 * ii + 1172));   /* 15BF8B */
+    v29 = AilSampleStatus_1413FF(*(_DWORD *)(v5 + 4 * ii + 1172));   /* 15BF8B */
     if ( v21 == 2 )
       break;
   }
@@ -5639,7 +5639,7 @@ LABEL_26:
         ii = jj;
       }
     }
-    sub_1411BA(*(_DWORD *)(v5 + 4 * ii + 1172));
+    AilEndSample_1411BA(*(_DWORD *)(v5 + 4 * ii + 1172));
   }
   *(_DWORD *)(v5 + 4 * ii + 1240) = v31;
   *(_DWORD *)(v5 + 4 * ii + 1304) = a4;
@@ -5650,18 +5650,18 @@ LABEL_26:
   v25 = *(_DWORD *)(v5 + 1624);
   *(_DWORD *)(v5 + 1624) = v25 + 1;
   *(_DWORD *)(v5 + 4 * ii + 1560) = v25;
-  sub_140DFC(*(int **)(v5 + 4 * ii + 1172));
-  sub_140FF1(
+  AilInitSample_140DFC(*(int **)(v5 + 4 * ii + 1172));
+  AilSetSampleType_140FF1(
     *(_DWORD *)(v5 + 4 * ii + 1172),
     *(_DWORD *)(*(_DWORD *)(v30 + 1108) + 20),
     *(_DWORD *)(*(_DWORD *)(v30 + 1108) + 24));
-  sub_140F6F(
+  AilSetSampleAddress_140F6F(
     *(_DWORD **)(v5 + 4 * ii + 1172),
     *(_DWORD *)(*(_DWORD *)(v30 + 1108) + 12) + *(_DWORD *)(v5 + 8),
     *(_DWORD *)(*(_DWORD *)(v30 + 1108) + 16));
   sub_15BA8A(v5, ii);
   sub_15BA1E(v5, ii);
-  sub_141073(*(_DWORD **)(v5 + 4 * ii + 1172));
+  AilStartSample_141073(*(_DWORD **)(v5 + 4 * ii + 1172));
   return 1;
 }
 
@@ -5690,9 +5690,9 @@ int *sub_15BFAD(int a1, int a2, int a3, int a4)
     result[1] = a1;
     *result = a2;
     result[2] = a3;
-    v7 = sub_1439F8(a2, (int)sub_15BBB9);   /* 15C00C */
+    v7 = AilRegisterEventCallback_1439F8(a2, (int)sub_15BBB9);   /* 15C00C */
     v5[3] = v7;
-    v8 = sub_143AE5(a2, (int)sub_15BB94);   /* 15C021 */
+    v8 = AilRegisterTimbreCallback_143AE5(a2, (int)sub_15BB94);   /* 15C021 */
     v5[4] = v8;
     *(_DWORD *)(a2 + 432) = v5;
     for ( i = 0; i < 16; ++i )
@@ -5711,7 +5711,7 @@ int *sub_15BFAD(int a1, int a2, int a3, int a4)
       v12 = a4 <= 16 ? a4 : 16;
       if ( v12 <= v6[309] )
         break;
-      v10 = sub_140BB1(v6[1]);   /* 15C0A3 mov ecx, eax */
+      v10 = AilAllocateSampleHandle_140BB1(v6[1]);   /* 15C0A3 mov ecx, eax */
       v6[v6[309] + 293] = v10;
       v11 = v6[309];
       if ( !v6[v11 + 293] )
@@ -5740,9 +5740,9 @@ void sub_15C125(int *a1)
   int i; // esi
 
   for ( i = 0; i < a1[309]; ++i )
-    sub_140D8F(a1[i + 293]);
-  sub_1439F8(*a1, a1[3]);
-  sub_143AE5(*a1, a1[4]);
+    AilReleaseSampleHandle_140D8F(a1[i + 293]);
+  AilRegisterEventCallback_1439F8(*a1, a1[3]);
+  AilRegisterTimbreCallback_143AE5(*a1, a1[4]);
   sub_1540EC((unsigned int)a1, 1628);
   return;   /* wave 184: 15BFA6 is the epilogue */
 }
@@ -6141,7 +6141,7 @@ void sub_15D2E5()
   {
     dword_1C9844[i] = calloc(1, 259);
     if ( !dword_1C9844[i] )
-      sub_163233((int)aFailureAllocat, i);
+      FatalError_163233((int)aFailureAllocat, i);
     sub_15D3E7(256, i);
   }
   for ( j = 0; j <= 258; ++j )

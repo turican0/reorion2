@@ -1942,13 +1942,13 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
     PortDebug_Checkpoint("167320.seed.outMinusFb",
                          (int)((char *)g_smkFrameOutput - (char *)PortVga_Framebuffer()));
     PortDebug_Checkpoint("167320.seed.outMinus1BB904",
-                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)dword_1BB904));
+                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)drawPage_1BB904));
     PortDebug_Checkpoint("167320.seed.outMinus1BB90C",
-                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)dword_1BB90C));
+                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)offPage_1BB90C));
     PortDebug_Checkpoint("167320.seed.outMinus1BB8FC",
-                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)dword_1BB8FC));
+                         (int)((char *)g_smkFrameOutput - (char *)(uintptr_t)backPage_1BB8FC));
     // PORT (wave 25r-7): the decoder's target address is baked into the frame
-    // table by sub_14AA40 from whatever dword_1BB904 was at CONFIG time. If
+    // table by sub_14AA40 from whatever drawPage_1BB904 was at CONFIG time. If
     // the primary/secondary pair swaps afterwards, the video keeps writing to
     // the stale surface and a later secondary<->primary copy wipes part of
     // the freshly decoded frame - which is what 2048 unwritten blocks
@@ -1956,9 +1956,9 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
     { extern unsigned g_blitCount;
       PortDebug_Checkpoint("167320.seed.blit", (int)g_blitCount);
       PortDebug_Checkpoint("167320.seed.target_primary",
-                           (char *)g_smkFrameOutput - (char *)(uintptr_t)dword_1BB90C == 102480);
+                           (char *)g_smkFrameOutput - (char *)(uintptr_t)offPage_1BB90C == 102480);
       PortDebug_Checkpoint("167320.seed.target_secondary",
-                           (char *)g_smkFrameOutput - (char *)(uintptr_t)dword_1BB8FC == 102480); }
+                           (char *)g_smkFrameOutput - (char *)(uintptr_t)backPage_1BB8FC == 102480); }
     PortDebug_CheckpointPtr("167320.seed.a2", (void*)(uintptr_t)a2);
     PortDebug_CheckpointPtr("167320.seed.a3", (void*)(uintptr_t)a3);
     while ( Smk167320_DecodeBlockTypeAndDispatch() == SmkFrame_Continue )
@@ -3077,7 +3077,7 @@ int sub_1690F9(int a1, int a2, uint16_t *a3, int a4)
     {
       v7 = v4;
       v6 = a2;
-      sub_E4204(v4, *a3, a4);
+      GivePlayerTech_E4204(v4, *a3, a4);
       v4 = v7;
       ++a3;
       LOBYTE(a2) = a2 - 1;
@@ -3106,14 +3106,14 @@ int sub_16915C(int result, int a2)
 //----- (00169169) --------------------------------------------------------
 /* vlna 160: a1 je UKAZATEL (volajici predava byte_1975D8), ne int - na x64
    se adresa orezavala. A `*(_DWORD *)(a1 + 2500)` spolehalo na to, ze hned
-   za blokem blk_1975D4 lezi `dword_197F9C` (0x1975D4 + 4 + 2500 = 0x197F9C);
+   za blokem blk_1975D4 lezi `ships_197F9C` (0x1975D4 + 4 + 2500 = 0x197F9C);
    v portu jsou to samostatne objekty, takze se cetla smetim. */
 int sub_169169(char *a1, int a2)
 {
   int v3; // [esp-8h] [ebp-Ch]
 
   v3 = 5 * a2;
-  if ( *(_BYTE *)(dword_197F9C + 129 * *(int16_t *)(a1 + v3 - 4) + 100) == 5 )   /* vlna 160 */
+  if ( *(_BYTE *)(ships_197F9C + 129 * *(int16_t *)(a1 + v3 - 4) + 100) == 5 )   /* vlna 160 */
     *(_BYTE *)(v3 + a1) = 0;
   return 5 * a2;
 }
@@ -3137,7 +3137,7 @@ int sub_1691E7(int *a1, int a2)
     sub_1690F9(v3, 3, (uint16_t *)(v3 - 128982), a2);
   if ( *((_BYTE *)a1 - 137176) == 1 )
     sub_1692E4((int)a1 - 7454, a2);
-  return sub_124820(*a1);
+  return SetRandomSeed_124820(*a1);
 }
 
 
@@ -3162,7 +3162,7 @@ _BOOL1 sub_1692A2( int a1, int a2, _BYTE *a3)
 {
   _BOOL1 result; // al
 
-  if ( (dword_19306C[14] & 4) == 0 )
+  if ( (stars_19306C[14] & 4) == 0 )
     return sub_17847(a1, a2, a3);
   sub_17847(a1, a2, a3);
   result = (char)a3;
@@ -3174,7 +3174,7 @@ _BOOL1 sub_1692A2( int a1, int a2, _BYTE *a3)
 //----- (001692C7) --------------------------------------------------------
 void sub_1692C7( int a1, int a2, int a3)
 {
-  if ( (dword_19306C[14] & 4) != 0 )
+  if ( (stars_19306C[14] & 4) != 0 )
     *(_BYTE *)(a3 + 40) = 0;
   sub_1C417(a1, a2);
 }
@@ -3225,7 +3225,7 @@ int sub_16933A( int a1)
 // 136183 bajtu za nim -> pad na adrese 0x0000000E pri kliknuti na
 // TACTICAL COMBAT. Adresni aritmetika je pritom jednoznacna a vede na
 // skutecne symboly:
-//     0x1784DD + 109455 = 0x19306C  -> dword_19306C
+//     0x1784DD + 109455 = 0x19306C  -> stars_19306C
 //     0x1784DD + 136183 = 0x1998D4  -> word_1998D4
 // (druhy vyraz IDA navic zkomolila na `!= 136183`, coz da 0/1 - v originale
 // to je adresa, ne porovnani).
@@ -3235,7 +3235,7 @@ int sub_16933A( int a1)
 // pristupy do pameti.
 void sub_16937A(char *a1)
 {
-  *(_WORD *)a1 = (dword_19306C[14] & 2) == 0 || a1 != (char *)&word_1998D4;
+  *(_WORD *)a1 = (stars_19306C[14] & 2) == 0 || a1 != (char *)&word_1998D4;
   JUMPOUT(0x11E68A);   /* skok zpet do sub_11CEF5, ktery hned za volanim vraci */
 }
 
@@ -3267,36 +3267,36 @@ int sub_1693B6()
     switch ( (int16_t)v3 )
     {
       case 0:
-        word_199A0C = 506;
-        word_199A0A = 400;
-        word_199992 = 10;
-        word_1999A0 = 10;
-        word_19997C = 0;
-        word_19999E = 0;
+        mapMaxX_199A0C = 506;
+        mapMaxY_199A0A = 400;
+        mapScale_199992 = 10;
+        mapScaleMax_1999A0 = 10;
+        mapZoomMax_19997C = 0;
+        mapZoom_19999E = 0;
         break;
       case 1:
-        word_199A0C = 759;
-        word_199A0A = 600;
-        word_199992 = 15;
-        word_1999A0 = 15;
-        word_19997C = 1;
-        word_19999E = 1;
+        mapMaxX_199A0C = 759;
+        mapMaxY_199A0A = 600;
+        mapScale_199992 = 15;
+        mapScaleMax_1999A0 = 15;
+        mapZoomMax_19997C = 1;
+        mapZoom_19999E = 1;
         break;
       case 2:
-        word_199A0C = 1012;
-        word_199A0A = 800;
-        word_199992 = 20;
-        word_1999A0 = 20;
-        word_19999E = 2;
-        word_19997C = 2;
+        mapMaxX_199A0C = 1012;
+        mapMaxY_199A0A = 800;
+        mapScale_199992 = 20;
+        mapScaleMax_1999A0 = 20;
+        mapZoom_19999E = 2;
+        mapZoomMax_19997C = 2;
         break;
       case 3:
-        word_199A0C = 1518;
-        word_199A0A = 1200;
-        word_199992 = 30;
-        word_1999A0 = 30;
-        word_19997C = 3;
-        word_19999E = 3;
+        mapMaxX_199A0C = 1518;
+        mapMaxY_199A0A = 1200;
+        mapScale_199992 = 30;
+        mapScaleMax_1999A0 = 30;
+        mapZoomMax_19997C = 3;
+        mapZoom_19999E = 3;
         break;
       default:
         result = v3;
@@ -3305,12 +3305,12 @@ int sub_1693B6()
   }
   return result;
 }
-// 19997C: using guessed type int16_t word_19997C;
-// 199992: using guessed type int16_t word_199992;
-// 19999E: using guessed type int16_t word_19999E;
-// 1999A0: using guessed type int16_t word_1999A0;
-// 199A0A: using guessed type int16_t word_199A0A;
-// 199A0C: using guessed type int16_t word_199A0C;
+// 19997C: using guessed type int16_t mapZoomMax_19997C;
+// 199992: using guessed type int16_t mapScale_199992;
+// 19999E: using guessed type int16_t mapZoom_19999E;
+// 1999A0: using guessed type int16_t mapScaleMax_1999A0;
+// 199A0A: using guessed type int16_t mapMaxY_199A0A;
+// 199A0C: using guessed type int16_t mapMaxX_199A0C;
 
 
 //----- (00169410) --------------------------------------------------------
@@ -3331,7 +3331,7 @@ int sub_169410(int a1, int a2)
 //----- (0016945B) --------------------------------------------------------
 int sub_16945B(int a1)
 {
-  return (int)(intptr_t)dword_19306C;   /* 0x1784DD + 109455 = dword_19306C */
+  return (int)(intptr_t)stars_19306C;   /* 0x1784DD + 109455 = stars_19306C */
 }
 
 
@@ -3345,7 +3345,7 @@ void sub_16946E()
 //----- (0016948F) --------------------------------------------------------
 void sub_16948F()
 {
-  if ( (dword_19306C[14] & 8) != 0 )
+  if ( (stars_19306C[14] & 8) != 0 )
     *(_DWORD *)((char *)GetGameFlagsTable_F4B81() + 41713) = -65537;
 }
 
@@ -3359,7 +3359,7 @@ void sub_16948F()
 // a register the single caller (sub_125D4F) had loaded. Hex-Rays modeled that
 // register as "*(a3-4)" where a3 = &savedregs = ebp+0, i.e. it read *(ebp-4) of
 // the CALLER's frame - an uninitialized stack slot (debug fill 0xCCCCCCCC),
-// which then flowed into sub_1276BD as a garbage destination pointer. The base
+// which then flowed into MemCopyDwords_1276BD as a garbage destination pointer. The base
 // is now passed explicitly by the caller (destBase) instead of scavenged off
 // the stack.
 unsigned int sub_1694B7(int offset, int len, int destBase)

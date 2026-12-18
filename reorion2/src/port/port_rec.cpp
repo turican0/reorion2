@@ -9,7 +9,7 @@
 // outside world are not. Every such read goes through PortRec_Value(src,
 // live): the recorder stores the value (only when it changes) indexed by the
 // GLOBAL call counter G; the replayer returns the stored value at the same G.
-// The game then executes the same code, the RNG (LCG dword_1B9E34) follows
+// The game then executes the same code, the RNG (LCG randomSeed_1B9E34) follows
 // the same sequence and the saves come out byte-identical. Sources:
 //   mouse (ComputeVirtualMouse), key (PortInput_PollKeyPress), BIOS tick,
 //   AIL ms counter, frame-wait clock (PortVga_WaitSliced), audio queue depth
@@ -48,13 +48,17 @@
 #ifdef _WIN32
 #include <windows.h>
 #include <dbghelp.h>
+#ifdef _DEBUG
+#include <crtdbg.h>
+#endif
 #pragma comment(lib, "dbghelp.lib")
 #endif
 
 extern "C" uint8_t dseg[];
-extern "C" uint8_t *dword_197F98, *dword_19306C, *dword_1930D4, *dword_192B18, *dword_197F9C;   // wave 184: .game dumps
+extern "C" uint8_t *players_197F98, *stars_19306C, *planets_1930D4, *colonies_192B18, *ships_197F9C;   // wave 184: .game dumps
 extern "C" void PortRec_GameRegions(const uint8_t* ptr[10], uint32_t size[10]);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
+extern "C" void PortDebug_CrashLog(const char* fmt, ...);
 extern "C" void PortDebug_GrTrace(int src, unsigned value);   // wave 184 (reorion2.cpp)
 
 namespace {
@@ -86,7 +90,7 @@ size_t   g_saveIdx = 0;        // record + replay: saves seen so far
 int      g_checks = 0, g_checkFails = 0;
 std::vector<std::string> g_metaEnv;   // replay: REORION2_* names set in the record
 
-uint32_t Rng() { return *reinterpret_cast<uint32_t*>(dseg + 0x41E34); }   // dword_1B9E34
+uint32_t Rng() { return *reinterpret_cast<uint32_t*>(dseg + 0x41E34); }   // randomSeed_1B9E34
 
 // Main game structures (= what the save holds, sub_1049B writer). C address,
 // pointer or not, size. The same table is in my DOSBox (engine.cpp STATE),
@@ -501,7 +505,7 @@ struct ChainStep {
     uint32_t state[kRegionCount] = {0};
     std::vector<int> path;   // gx, gy, ms
     bool has_rng = false;
-    uint32_t rng = 0;        // RNG (dword_1B9E34) of the original at the press
+    uint32_t rng = 0;        // RNG (randomSeed_1B9E34) of the original at the press
 };
 std::vector<ChainStep> g_chain;
 const char* ChainFramesDir() {   // REORION2_CHAIN_FRAMES=<dir>: <label>_a.raw before a press, _b 300 ms after release
@@ -878,7 +882,7 @@ void PortRec_Flush(void) { FlushEvents(); }
 // input.txt: per read point of the original, runs "<src> <hex value> <count>"
 // (DOSBox engine.cpp kGrTick / kGrFunc). The game code asks PortGr_Value at the
 // same points, so it gets the original's inputs in the same order. Sources:
-// 0-7 tick reads (0 sub_12C2A0, 3 the wait loop of sub_12C2C6), 8 mouse x, 9 y,
+// 0-7 tick reads (0 MarkTime_12C2A0, 3 the wait loop of ReleaseTime_12C2C6), 8 mouse x, 9 y,
 // 10 click x, 11 click y, 12 click buttons, 13 click flag 2, 14 click flag,
 // 15 buttons now, 16 key ready, 17 key read, 18 key peek, 19/20 AIL ms, 21 time,
 // 22 clock, 23 BIOS tick read by the 1.50 block, 24 / 25 cursor shape / field of the region
@@ -961,7 +965,7 @@ void GrDump(const std::string& path)
             for (int s = 0; s < kGrSrc; ++s) std::fprintf(c, "%d %llu\n", s, (unsigned long long)g_grReads[s]);
             std::fclose(c);
         }
-    if (SDL_getenv("REORION2_GAMEPLAY_BACK"))   // <frame>.back: the game's draw buffer dword_1BB904 (640x480)
+    if (SDL_getenv("REORION2_GAMEPLAY_BACK"))   // <frame>.back: the game's draw buffer drawPage_1BB904 (640x480)
     {
         if (const uint32_t bb = *reinterpret_cast<uint32_t*>(dseg + 0x43904))
             if (FILE* d = std::fopen((path + ".back").c_str(), "wb")) {
@@ -983,15 +987,15 @@ void GrDump(const std::string& path)
         if (FILE* d = std::fopen((path + ".game").c_str(), "wb")) {
             // five of them are real C pointers (orion_data.c), the leaders sit in dseg
             const struct { const uint8_t* p; uint32_t size; } arr[] = {
-                { dword_197F98, 8 * 3753 }, { dword_19306C, 72 * 113 }, { dword_1930D4, 360 * 17 },
-                { dword_192B18, 250 * 361 }, { dword_197F9C, 500 * 129 },
+                { players_197F98, 8 * 3753 }, { stars_19306C, 72 * 113 }, { planets_1930D4, 360 * 17 },
+                { colonies_192B18, 250 * 361 }, { ships_197F9C, 500 * 129 },
                 { reinterpret_cast<const uint8_t*>((uintptr_t)*reinterpret_cast<uint32_t*>(dseg + 0x1B0DC)), 67 * 59 } };
             for (const auto& a : arr) {
                 std::vector<uint8_t> z(a.size, 0);
                 std::fwrite(a.p ? a.p : z.data(), 1, a.size, d);
             }
             std::fclose(d);
-            // the combat arrays too (<frame>.comb): combat ships dword_192864 (10 x 313), missiles dword_192B14 (100 x 26)
+            // the combat arrays too (<frame>.comb): combat ships combatUnits_192864 (10 x 313), missiles dword_192B14 (100 x 26)
             if (FILE* c = std::fopen((path + ".comb").c_str(), "wb")) {
                 const struct { uint32_t off; uint32_t size; } cb[] = { { 0x1A864, 10 * 313 }, { 0x1AB14, 100 * 26 } };
                 for (const auto& a : cb) {
@@ -1052,7 +1056,7 @@ int PortGr_StartFrom(void)
             }
             g_grReads[s] = reads;
         }
-        *reinterpret_cast<uint32_t*>(dseg + 0x41E34) = seed;   // dword_1B9E34, the RNG
+        *reinterpret_cast<uint32_t*>(dseg + 0x41E34) = seed;   // randomSeed_1B9E34, the RNG
         g_grClicks = clicks;
         g_grWaits = waits;
         g_grClickDump = pending != 0;
@@ -1067,7 +1071,7 @@ int PortGr_StartFrom(void)
 }
 // wave 184: reads of source s so far (debug probes)
 unsigned long long PortGr_Reads(int s) { return (s >= 0 && s < kGrSrc) ? g_grReads[s] : 0; }
-// click frames dumped so far and waits (sub_12C2C6 entries; t<n> = every 200th) - debug probes
+// click frames dumped so far and waits (ReleaseTime_12C2C6 entries; t<n> = every 200th) - debug probes
 extern "C" unsigned PortGr_Clicks(void) { return (unsigned)g_grClicks; }
 extern "C" unsigned PortGr_Waits(void) { return (unsigned)g_grWaits; }
 
@@ -1085,7 +1089,7 @@ extern "C" void PortDos_GrMouseMoved(void);
 
 // wave 185: as in my DOSBox the emulated mouse follows the recorded position the game
 // reads (sources 8, 9) and goes to the click (10, 11) when the click flag is taken. The
-// mouse interrupt then stores the raw position (dword_1BBA38 / 1BBA36) and draws the
+// mouse interrupt then stores the raw position (mouseX_1BBA38 / 1BBA36) and draws the
 // cursor; what the game takes from it (sources 24, 25) is replayed. DOSBox raises the
 // interrupt at once in a replay (mouse.cpp g_mouseGameplay), so the handler runs here.
 static void GrMouseFollow(int src, uint32_t v)
@@ -1134,7 +1138,7 @@ uint32_t PortGr_LastTick(uint32_t live)
     return g_grLastTick ? g_grLastTick : live;
 }
 
-// sub_12C2C6: the original spins on lodsd until (tick - base) < 0 or >= n; the
+// ReleaseTime_12C2C6: the original spins on lodsd until (tick - base) < 0 or >= n; the
 // reads in between change nothing, so whole runs are skipped - returns the tick
 // the loop ended on
 uint32_t PortGr_Wait(uint32_t base, int n)
@@ -1149,7 +1153,7 @@ uint32_t PortGr_Wait(uint32_t base, int n)
     }
 }
 
-// entry of sub_12C2C6: the frame of the last click taken, every 200th wait a frame
+// entry of ReleaseTime_12C2C6: the frame of the last click taken, every 200th wait a frame
 extern "C" void PortDebug_StackScrub(void);   // reorion2.cpp, REORION2_STACK_SCRUB
 extern "C" void PortDebug_WatchEnable(int on);
 extern "C" void PortDebug_WatchWrite(void* addr, int len);
@@ -1157,7 +1161,7 @@ void PortGr_FrameWait(void)
 {
     PortDebug_StackScrub();
     // TOOL: REORION2_WATCH_PIXEL=<click>:<x>:<y> - hardware write watch on that pixel of the draw buffer
-    // dword_1BB904 from the given click on (writer backtraces to stderr, REORION2_HWWATCH_MAX of them)
+    // drawPage_1BB904 from the given click on (writer backtraces to stderr, REORION2_HWWATCH_MAX of them)
     if (static const char* wp = SDL_getenv("REORION2_WATCH_PIXEL"); wp && *wp) {
         static bool armed = false;
         unsigned c = 0, x = 0, y = 0;
@@ -1168,6 +1172,17 @@ void PortGr_FrameWait(void)
                 PortDebug_WatchWrite(reinterpret_cast<void*>((uintptr_t)bb + y * 640 + x), 1);
             }
     }
+#ifdef _DEBUG
+    // TOOL: REORION2_HEAPCHECK=1 - CRT heap check at every frame wait; the first failure is logged with the
+    // click / wait counters (the CRT report hook in reorion2.cpp adds the backtrace), then the check stops
+    if (static const bool hc = [] { const char* e = SDL_getenv("REORION2_HEAPCHECK"); return e && *e == '1'; }(); hc) {
+        static bool failed = false;
+        if (!failed && !_CrtCheckMemory()) {
+            failed = true;
+            PortDebug_CrashLog("HEAPCHECK FAILED c%u w%u", (unsigned)g_grClicks, (unsigned)g_grWaits);
+        }
+    }
+#endif
     if (!GrOn()) return;
     const char* d = SDL_getenv("REORION2_GAMEPLAY_FRAMES");
     if (!d || !*d) return;

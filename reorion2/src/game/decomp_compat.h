@@ -140,7 +140,7 @@ void PortGr_FrameWait(void);
 /* Znakove/textove stdio (vlna 15) - stream je int handle z PortFile_Open,
    ne FILE*. fgets/fscanf/fprintf maji v dekompilaci casto navic zdvojeny
    posledni argument (decompiler artifact) - variadicka makra ho zahodi.
-   fprintf smeruje vyhradne na herni handle (AIL debug log dword_1C0E50 /
+   fprintf smeruje vyhradne na herni handle (AIL debug log ailLogFile_1C0E50 /
    dword_1849E6), nikdy na stdout/stderr - viz analyza vlny 15. */
 #define fgets(buf, n, str, ...)    PortFile_Gets((buf), (n), (str))
 #define fgetc(str)                 PortFile_Getc(str)
@@ -193,7 +193,7 @@ extern "C" {
 void PortDebug_Checkpoint(const char* name, int value);
 void PortDebug_CheckpointPtr(const char* name, const void* value);
 void PortDebug_Symbolize(const char* tag, void* addr);
-/* TOOL (wave 182): REORION2_RNG_LOG=<file> - one line per sub_1247A0 call
+/* TOOL (wave 182): REORION2_RNG_LOG=<file> - one line per Random_1247A0 call
    (argument, seed before the call, calling function) once armed. */
 extern int g_rngLogArmed;
 void PortDebug_RngLog(unsigned arg, unsigned seed, void* caller);
@@ -221,7 +221,7 @@ void PortDebug_Backtrace(const char* tag, int frames);
 /* Vsync cekani (port 0x3DA) -> vykresleni snimku + ~70Hz takt, vlna 13. */
 void PortVga_WaitVsync(void);
 /* Stejne, ale ~1 BIOS tik (~55ms) mezi Present() volanimi - pro busy-wait
-   smycky (sub_12C2C6), ktere by jinak volaly WaitVsync 4x na kazdy
+   smycky (ReleaseTime_12C2C6), ktere by jinak volaly WaitVsync 4x na kazdy
    skutecny tik, ktery cekaji, vlna 25p. */
 void PortVga_WaitVsyncSlow(void);
 /* PORT (wave 25r-4): blit-triggered framebuffer capture, called from
@@ -247,7 +247,7 @@ int PortSound_QueuedBytes(void);
 int PortSound_RefillThreshold(void);
 int PortSound_TimerEnabled(void);
 void PortSound_ServiceTimer(void);
-/* Nahrada za INT 9 - viz port_mouse.cpp a sub_12C392. */
+/* Nahrada za INT 9 - viz port_mouse.cpp a KeyPressed_12C392. */
 int PortInput_PollKeyPress(void);
 #define PORTSOUND_REFILL_THRESHOLD PortSound_RefillThreshold()
 /* PORT (wave 25q): real 32-bit rotates (see link_stubs.c). Without these

@@ -158,8 +158,8 @@ const State& GetState()
 // ---------------------------------------------------------------------
 // Nahrada za INT 9 (klavesnicova obsluha). Hra si ji zavesuje v
 // InstallKeyboardIsr_12C420 a v portu je to prazdna zaslepka
-// (KeyboardIsr_12C4D8), takze `byte_1BC2E4` nikdy nezmenilo hodnotu a
-// `sub_12C392` ("je pripravena klavesa?") vracelo vzdy 0 - proto se
+// (KeyboardIsr_12C4D8), takze `keyAvailable_1BC2E4` nikdy nezmenilo hodnotu a
+// `KeyPressed_12C392` ("je pripravena klavesa?") vracelo vzdy 0 - proto se
 // intro nedalo preskocit. Tady se ta informace ziskava ze SDL a hlasi se
 // HRANOU (jen pri novem stisku), stejne jako by to udelalo preruseni.
 extern "C" void PortInput_Log(const char* fmt, ...);
@@ -185,7 +185,7 @@ static int PollKeyPressLive(void)
     // Format: REORION2_SENDKEY=<kod>[:<ms>[:<perioda_ms>]]
     // Bez periody se klavesa vlozi JEDNOU; s periodou se opakuje - to se hodi
     // na obrazovky, ktere po prvni klavese cekaji na dalsi (napr. cekani
-    // sub_6497C na chybove ceste CONTINUE).
+    // DebugPause_6497C na chybove ceste CONTINUE).
     // Wave 182: several keys "code:ms;code:ms;..." (typing a save name,
     // backspace) - each is sent once at its time.
     {

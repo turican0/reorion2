@@ -6145,7 +6145,7 @@ uint8_t ***sub_162B06(uint8_t ***result, int a2)
       v7 = v8;
     }
     if ( (uint8_t **)v7 != *(uint8_t ***)((char *)v9 + 5) )
-      sub_163233((int)aFatalErrorInOu, v6);
+      FatalError_163233((int)aFatalErrorInOu, v6);
     v4 = *(int *)((char *)v9 + 9);
     *(uint8_t ***)((char *)v9 + 9) = (uint8_t **)(v4 + 1);
     if ( (v4 & 0x7FF) == 0 )
@@ -6230,7 +6230,7 @@ int sub_162CA3(uint8_t ***a1, int a2, int a3)
         v10 = v11;
       }
       if ( (uint8_t **)v10 != *(uint8_t ***)((char *)a1 + 5) )
-        sub_163233((int)aFatalErrorInOu, v9);
+        FatalError_163233((int)aFatalErrorInOu, v9);
       v6 = *(int *)((char *)a1 + 9);
       *(uint8_t ***)((char *)a1 + 9) = (uint8_t **)(v6 + 1);
       if ( (v6 & 0x7FF) == 0 )
@@ -6296,7 +6296,7 @@ bool sub_162E63(_DWORD *a1, int a2)
     }
     *(_DWORD *)((char *)a1 + 5) = v7;
     if ( *(_DWORD *)((char *)a1 + 5) == -1 )
-      sub_163233((int)aFatalErrorInIn, v6);
+      FatalError_163233((int)aFatalErrorInIn, v6);
     v3 = *(_DWORD *)((char *)a1 + 9);
     *(_DWORD *)((char *)a1 + 9) = v3 + 1;
     if ( (v3 & 0x7FF) == 0 )
@@ -6337,7 +6337,7 @@ bool sub_162E63(_DWORD *a1, int a2)
 
 
 //----- (00163233) --------------------------------------------------------
-void sub_163233(int a1, int a2)
+void FatalError_163233(int a1, int a2)
 {
   char v2[40]; // [esp+0h] [ebp-2Ch] BYREF
   char *v3; // [esp+28h] [ebp-4h] BYREF
@@ -6346,7 +6346,7 @@ void sub_163233(int a1, int a2)
   sprintf(v2, aFatalError);
   vsprintf(v2, a1, &v3);
   v3 = 0;
-  sub_126487(v2, a1);   /* 1.50 16327C: sub_16957E - Hook150_Exit inside sub_126487 */
+  ExitWithMessage_126487(v2, a1);   /* 1.50 16327C: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
 // 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
 // 13C8F0: using guessed type int vsprintf(_DWORD, _DWORD, _DWORD);
