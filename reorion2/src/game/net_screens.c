@@ -3864,10 +3864,10 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
         byte_1AAF5D = a5[4];
         for ( i = 0; i < numPlayers_199998; ++i )
         {
-          *(_WORD *)((uint8_t*)players_197F98 + v12 + 43) = *((_WORD *)v11 + 3);
+          players_197F98[v12].networkPlayerId = *((_WORD *)v11 + 3);
           if ( word_1AAF5E == *(_DWORD *)(v11 + 6) )
             currentPlayer_19999C = i;
-          v12 += 3753;
+          ++v12;
           v11 += 4;
         }
         if ( currentPlayer_19999C == -1 )
@@ -3881,12 +3881,12 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
         byte_1AAF60[v51] = 1;
         qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5, v14);
         v16 = numPlayers_199998;
-        v17 = 3753 * numPlayers_199998;
+        v17 = numPlayers_199998;
         while ( v16 > 0 )
         {
           --v16;
-          v17 -= 3753;
-          if ( v16 != v51 && *(_BYTE *)((uint8_t*)players_197F98 + v17 + 38) == players_197F98[v15].color )
+          --v17;
+          if ( v16 != v51 && players_197F98[v17].color == players_197F98[v15].color )
             players_197F98[v15].color = 8;
         }
         return;
@@ -3962,15 +3962,15 @@ LABEL_32:
         qmemcpy((void *)(3753 * v26 + (uint8_t*)players_197F98), a5 + 4, 0xEA9u);
         qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5 + 3833, 0xEA9u);
         v27 = numStars_19999A;
-        v28 = 113 * numStars_19999A;
+        v28 = numStars_19999A;
         v29 = &a5[numStars_19999A];
-        while ( v28 > 0 )
+        while ( 113 * v28 > 0 )
         {
-          v28 -= 113;
+          --v28;
           v30 = v29[3756];
           --v29;
           --v27;
-          *(_BYTE *)(v28 + (uint8_t*)stars_19306C + v26 + 103) = v30;
+          stars_19306C[v28].surrenderTo[v26] = v30;
         }
         v31 = 12 * v51;
         byte_1AAF96[v31] = -1;
@@ -4063,15 +4063,15 @@ LABEL_57:
           return;
         qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5, 0xEA9u);
         v34 = numStars_19999A;
-        v35 = 113 * numStars_19999A;
+        v35 = numStars_19999A;
         v36 = &a5[numStars_19999A];
-        while ( v35 > 0 )
+        while ( 113 * v35 > 0 )
         {
-          v35 -= 113;
+          --v35;
           v37 = v36[3752];
           --v36;
           --v34;
-          *(_BYTE *)(v51 + v35 + (uint8_t*)stars_19306C + 103) = v37;
+          stars_19306C[v35].surrenderTo[v51] = v37;
         }
         if ( netState_1AB03F == 41 && byte_1AB04A == v51 )
         {
@@ -4583,11 +4583,11 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             v12 = numStars_19999A;
             qmemcpy(v27, v11, sizeof(v27));
             a4 = &v28;
-            v13 = 113 * numStars_19999A;
+            v13 = numStars_19999A;
             while ( v12 > 0 )
             {
-              v13 -= 113;
-              v25[--v12 + 3753] = *(_BYTE *)(v33 + v13 + (uint8_t*)stars_19306C + 103);
+              --v13;
+              v25[--v12 + 3753] = (uint8_t)stars_19306C[v13].surrenderTo[v33];
             }
             if ( currentPlayer_19999C != v31
               && (uint8_t)byte_1AB05D[v33] != v31

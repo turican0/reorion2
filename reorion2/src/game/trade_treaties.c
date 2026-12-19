@@ -176,12 +176,12 @@ void sub_101768(int a1)
   v3 = 0;
   v13 = -1;
   v15 = 0;
-  v14 = 3753 * numPlayers_199998;
+  v14 = numPlayers_199998;
   while ( v1 > 0 )
   {
     --v1;
-    v14 -= 3753;
-    if ( v1 != v2 && !*(_BYTE *)(v14 + (uint8_t*)players_197F98 + 36) )
+    --v14;
+    if ( v1 != v2 && !players_197F98[v14].eliminated )
     {
       v4 = sub_1026CF(v1, v2);
       if ( v4 > 0 )

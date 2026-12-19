@@ -1529,20 +1529,20 @@ void sub_10011B()
   v5 = 0;
   while ( numColonies_199996 > v23 )
   {
-    if ( *(char *)(v5 + (uint8_t*)colonies_192B18) != -1 && !*(_BYTE *)(v5 + (uint8_t*)colonies_192B18 + 6) )
+    if ( colonies_192B18[v5].owner != -1 && !(uint8_t)colonies_192B18[v5].isOutpost )
     {
       v19 = 14;
       v20 = v5;
       do
       {
         v19 -= 2;
-        if ( *(int16_t *)(v19 + v20 + (uint8_t*)colonies_192B18 + 277) > -100 )
-          ++v16[*(char *)(v20 + (uint8_t*)colonies_192B18)];
+        if ( *(int16_t *)(v19 + (uint8_t*)&colonies_192B18[v20] + 277) > -100 )
+          ++v16[colonies_192B18[v20].owner];
       }
       while ( v19 );
     }
     ++v23;
-    v5 += 361;
+    ++v5;
   }
   if ( !gameMode_199F3A )
   {
@@ -1555,7 +1555,7 @@ void sub_10011B()
   v24 = 0;
   while ( 1 )
   {
-    if ( numShips_199994 <= v6 || *(_BYTE *)((uint8_t*)ships_197F9C + v7 + 100) == 5 )
+    if ( numShips_199994 <= v6 || ships_197F9C[v7].status == 5 )
     {
       if ( v4 <= v21 )
       {
@@ -1569,17 +1569,17 @@ void sub_10011B()
         else
         {
           ++v17;
-          *(_BYTE *)((uint8_t*)ships_197F9C + v7 + 99) = currentPlayer_19999C;
+          ships_197F9C[v7].owner = currentPlayer_19999C;
         }
       }
       else
       {
         ++v21;
-        *(_BYTE *)((uint8_t*)ships_197F9C + v7 + 99) = 8;
+        ships_197F9C[v7].owner = 8;
       }
     }
     ++v6;
-    v7 += 129;
+    ++v7;
     if ( v6 >= 500 )
     {
       memset(v15, 0, sizeof(v15));
@@ -1623,7 +1623,7 @@ void sub_10011B()
       }
       // PORT (vlna 79): `JUMPOUT(0xFF792)` byl NO-OP, takze se vnejsi
       // `while (1)` nikdy neukoncil - `v6`/`v7` rostly dal a zapis
-      // `*(_BYTE *)(ships_197F9C + v7 + 99)` utekl za konec 64500bajtoveho
+      // `(uint8_t)ships_197F9C[v7].owner` utekl za konec 64500bajtoveho
       // bufferu (zmereno: SEH 0xC0000005, zapis na 0x18155865, tesne pod
       // sousedni alokaci). `locret_FF792` je pritom jen `leave / pop
       // edi,esi,edx,ecx,ebx / retn`, tedy navrat; v asm je to jediny vystup
@@ -2003,26 +2003,26 @@ void sub_10087D()
     }
   }
   v7 = numStars_19999A;
-  v11 = 113 * numStars_19999A;
+  v11 = numStars_19999A;
   v8 = 2 * numStars_19999A;
   while ( v8 > 0 )
   {
-    v11 -= 113;
+    --v11;
     v8 -= 2;
     --v7;
-    if ( *(_BYTE *)(v11 + (uint8_t*)stars_19306C + 54) )
+    if ( stars_19306C[v11].ignoreCombatShips )
     {
       v9 = numPlayers_199998;
       v14 = v8;
       v12 = v11;
       while ( v9 > 0 )
       {
-        v13 = *(uint8_t *)(v12 + (uint8_t*)stars_19306C + 54);
+        v13 = stars_19306C[v12].ignoreCombatShips;
         if ( ((v13 >> --v9) & 1) != 0 )
         {
           v13 = *(uint16_t *)((char *)v10 + v14);
           if ( (~(1 << v9) & v13) == 0 )
-            *(_BYTE *)(v12 + (uint8_t*)stars_19306C + 54) &= ~(1 << v9);
+            stars_19306C[v12].ignoreCombatShips &= ~(1 << v9);
         }
       }
     }
@@ -2172,18 +2172,18 @@ _BOOL1 sub_100BC5( int a1, int a2, _WORD *a3, int a4)
   memset(&v14, -1, 7);
   v5 = numPlayers_199998;
   v23 = 0;
-  v22 = 3753 * numPlayers_199998;
+  v22 = numPlayers_199998;
   while ( v5 > 0 )
   {
     --v5;
-    v22 -= 3753;
+    --v22;
     if ( v5 != a1 )
     {
       v21 = a2;
       if ( v5 != a2 )
       {
-        v6 = v22 + (uint8_t*)players_197F98;
-        if ( *(_BYTE *)(v22 + (uint8_t*)players_197F98 + a1 + 1412) )
+        v6 = (uint8_t*)&players_197F98[v22];
+        if ( players_197F98[v22].playerContacts[a1] )
         {
           if ( *(_BYTE *)(v6 + v21 + 1412) && (a4 == -1 || *(_BYTE *)(v6 + a4 + 279) != 3) )
           {
@@ -2292,18 +2292,18 @@ void sub_100D19(type_player *a1)
   v2 = 0;
   v25 = 0;
   v30 = 0;
-  v27 = 3753 * numPlayers_199998;
+  v27 = numPlayers_199998;
   while ( v28 > 0 )
   {
     v22 = (int16_t)--v28;
     LOWORD(v3) = sub_1026CF(v28, v33);
     v32 = v3;
     v2 += sub_1026CF(v33, v28);
-    v27 -= 3753;
+    --v27;
     sub_10278D(v33, v28, 0);
     if ( (int16_t)v32 > 0 && (int16_t)v33 != v28 )
     {
-      if ( *(_BYTE *)(v27 + (uint8_t*)players_197F98 + 40) == 100 )
+      if ( players_197F98[v27].objective == 100 )
       {
         if ( (int16_t)v32 > v30 )
           v30 = (int16_t)v32;
@@ -2609,8 +2609,8 @@ int sub_10130A( int a1, int a2, int a3)
     result = numColonies_199996;
     if ( numColonies_199996 <= v24 )
       break;
-    v5 = v26 + (uint8_t*)colonies_192B18;
-    if ( *(char *)(v26 + (uint8_t*)colonies_192B18) == a2 )
+    v5 = (uint8_t*)&colonies_192B18[v26];
+    if ( colonies_192B18[v26].owner == a2 )
     {
       v6 = 0;
       v7 = 0;
@@ -2636,7 +2636,7 @@ int sub_10130A( int a1, int a2, int a3)
       }
       while ( v6 < 49 );
     }
-    v26 += 361;
+    ++v26;
     ++v24;
   }
   if ( v4 >= 0 )

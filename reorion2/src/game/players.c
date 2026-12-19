@@ -713,24 +713,24 @@ void SubmitToPlayer_E4D06( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = numPlayers_199998;
   players_197F98[a1].unknown3680[18] = a2;
-  v3 = 3753 * v2;
-  while ( v3 > 0 )
+  v3 = v2;
+  while ( 3753 * v3 > 0 )
   {
-    v3 -= 3753;
+    --v3;
     --v2;
-    if ( a1 == *(char *)(v3 + (uint8_t*)players_197F98 + 3698) )
-      *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 3698) = a2;
+    if ( a1 == (int8_t)players_197F98[v3].unknown3680[18] )
+      players_197F98[v3].unknown3680[18] = a2;
   }
   if ( (int8_t)players_197F98[a2].unknown3680[18] != -1 )
   {
     v4 = numPlayers_199998;
-    v5 = 3753 * numPlayers_199998;
-    while ( v5 > 0 )
+    v5 = numPlayers_199998;
+    while ( 3753 * v5 > 0 )
     {
-      v5 -= 3753;
+      --v5;
       --v4;
-      if ( a2 == *(char *)((uint8_t*)players_197F98 + v5 + 3698) )
-        *(_BYTE *)((uint8_t*)players_197F98 + v5 + 3698) = players_197F98[*(char *)((uint8_t*)players_197F98 + v5 + 3698)].unknown3680[18];
+      if ( a2 == (int8_t)players_197F98[v5].unknown3680[18] )
+        players_197F98[v5].unknown3680[18] = players_197F98[(int8_t)players_197F98[v5].unknown3680[18]].unknown3680[18];
     }
   }
   for ( i = numPlayers_199998; i > 0; --i )
@@ -766,11 +766,11 @@ void sub_E4DC9()
     }
   }
   v4 = numPlayers_199998;
-  v5 = 3753 * numPlayers_199998;
+  v5 = numPlayers_199998;
   while ( v4 > 0 )
   {
-    v5 -= 3753;
-    v6 = *(char *)(v5 + (uint8_t*)players_197F98 + 3698);
+    --v5;
+    v6 = (int8_t)players_197F98[v5].unknown3680[18];
     --v4;
     if ( v6 != -1 )
       sub_E4B5F(v4, v6);

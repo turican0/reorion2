@@ -1703,10 +1703,10 @@ unsigned int sub_E7DCA(int a1, int a2, _WORD *a3, _WORD *a4, _BYTE *a5)
     if ( v8 != -1 && planets_1930D4[v8].star == (_WORD)v18 )
     {
       *(_WORD *)(((int)(intptr_t)v7) + 1991) = -1;
-      v9 = (int8_t)v7->unknown1599[395];
-      v7->unknown1599[471] = 0;
+      v9 = v7->unknown1993[1];
+      v7->unknown2070[0] = 0;
       v28 = v9;
-      v7->unknown1599[395] = -1;
+      v7->unknown1993[1] = -1;
     }
     v24 = v17;
     v23 = 0;
@@ -2676,7 +2676,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
     v9 = a3;
   LOWORD(v39) = v9;
   if ( (int16_t)v37 < 8 && v9 < 8 )
-    *(_BYTE *)(3753 * (int16_t)v37 + (uint8_t*)players_197F98 + (int16_t)v39 + 1815) = 0;
+    players_197F98[(int16_t)v37].unknown1815[(int16_t)v39] = 0;
   if ( !a5 )
   {
     v6 = v23;
@@ -3081,12 +3081,12 @@ int sub_E9CD3(int a1, int a2, int a3)
   v11[0] = -1;
   v5 = numShips_199994;
   v11[1] = -1;
-  v6 = 129 * numShips_199994;
+  v6 = numShips_199994;
   while ( v5 > 0 )
   {
-    v6 -= 129;
+    --v6;
     --v5;
-    if ( *(_BYTE *)(v6 + (uint8_t*)ships_197F9C + 99) == 12 && *(int16_t *)(v6 + (uint8_t*)ships_197F9C + 101) == a2 )
+    if ( (uint8_t)ships_197F9C[v6].owner == 12 && ships_197F9C[v6].star == a2 )
       v11[0] = v5;
   }
   v7 = v12;

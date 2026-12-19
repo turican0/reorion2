@@ -254,7 +254,49 @@ typedef struct {
     uint8_t foreignPolicies[8];      // +1575
     uint8_t tradeTreaties[8];        // +1583
     uint8_t researchTreaties[8];     // +1591
-    uint8_t unknown1599[608];        // +1599
+    uint16_t unknown1599[8];          // +1599
+    uint8_t unknown1615[8];          // +1615
+    uint8_t unknown1623[8];          // +1623
+    int16_t unknown1631[8];          // +1631
+    int16_t unknown1647[8];          // +1647
+    int16_t unknown1663[8];          // +1663
+    int16_t unknown1679[8];          // +1679
+    int16_t unknown1695[8];          // +1695
+    int16_t unknown1711[8];          // +1711
+    int16_t unknown1727[8];          // +1727
+    uint8_t unknown1743[8];          // +1743
+    int8_t  unknown1751[8];          // +1751
+    uint8_t unknown1759[8];          // +1759
+    uint8_t unknown1767[8];          // +1767
+    int16_t unknown1775[8];          // +1775
+    int16_t unknown1791[8];          // +1791
+    uint8_t unknown1807[8];          // +1807
+    uint8_t unknown1815[8];          // +1815
+    uint8_t unknown1823[8];          // +1823
+    uint8_t unknown1831[8];          // +1831
+    int8_t  unknown1839[8];          // +1839
+    int16_t unknown1847[8];          // +1847
+    uint8_t unknown1863[64];         // +1863
+    int8_t  unknown1927[8];          // +1927
+    int32_t unknown1935[8];          // +1935
+    uint8_t unknown1967[8];          // +1967
+    int16_t unknown1975[8];          // +1975
+    int16_t unknown1991;             // +1991
+    int8_t  unknown1993[35];         // +1993
+    int16_t unknown2028;             // +2028
+    uint8_t unknown2030[8];          // +2030
+    uint8_t unknown2038[8];          // +2038
+    uint8_t unknown2046[8];          // +2046
+    uint8_t unknown2054[8];          // +2054
+    uint8_t unknown2062[8];          // +2062
+    uint8_t unknown2070[17];         // +2070
+    int16_t unknown2087[8];          // +2087
+    int16_t unknown2103[8];          // +2103
+    uint8_t unknown2119[16];         // +2119
+    int32_t unknown2135[8];          // +2135
+    uint8_t unknown2167[24];         // +2167
+    uint8_t unknown2191[8];          // +2191
+    uint8_t unknown2199[8];          // +2199
     uint8_t traits[31];               // +2207
     uint8_t unknown2238[33];         // +2238
     uint8_t fleetHistory[350];       // +2271

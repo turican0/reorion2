@@ -3272,12 +3272,12 @@ LABEL_94:
       {
         players_197F98[*((char *)v4)].homePlayerId = (uint16_t)v4->planet;
         v27 = numColonies_199996;
-        v31 = 361 * numColonies_199996;
+        v31 = numColonies_199996;
         while ( v27 > 0 )
         {
           --v27;
-          v31 -= 361;
-          if ( a1 != v27 && *(_BYTE *)(v31 + (uint8_t*)colonies_192B18) == v4->owner )
+          --v31;
+          if ( a1 != v27 && (uint8_t)colonies_192B18[v31].owner == v4->owner )
             RemoveBuildItemFromQueue_B206F(v27, 9);
         }
       }

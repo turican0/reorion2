@@ -1603,7 +1603,7 @@ LABEL_24:
     }
     if ( *(_WORD *)(curPlayerPtr_192BD8 + 2 * *(int16_t *)(v14 + 2) + 1599) )
       break;
-    if ( *(_WORD *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(v14 + 2) + 2 * currentPlayer_19999C + 1599) )
+    if ( players_197F98[*(int16_t *)(v14 + 2)].unknown1599[currentPlayer_19999C] )
     {
       v12 = v15 - 1;   /* vlna 122: asm `lea edi, var_120 / dec edi` - je to v15, ne &v14 */
       do
@@ -1611,7 +1611,7 @@ LABEL_24:
       while ( *v12 );
       strcpy(v12, (char *)&off_17A37E);
       strcpy(v16, byte_1AD284);
-      if ( *(_WORD *)(3753 * *(int16_t *)(v14 + 2) + (uint8_t*)players_197F98 + 2 * currentPlayer_19999C + 1599) == 1 )
+      if ( players_197F98[*(int16_t *)(v14 + 2)].unknown1599[currentPlayer_19999C] == 1 )
         v11 = 5;
       else
         v11 = 10;

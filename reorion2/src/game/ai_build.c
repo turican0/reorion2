@@ -88,7 +88,7 @@ int sub_CF40D( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = numPlayers_199998;
   v42 = players_197F98[a1].objective == 1;
-  v28 = 3753 * numPlayers_199998;
+  v28 = numPlayers_199998;
   v3 = 3 * numPlayers_199998;
   v41 = 0;
   v34 = 0;
@@ -104,14 +104,14 @@ int sub_CF40D( int a1)
   v4 = 14 * numPlayers_199998;
   while ( v2 > 0 )
   {
-    v28 -= 3753;
+    --v28;
     --v35;
     v36 -= 2;
     v3 -= 3;
     --v2;
     v4 -= 14;
     if ( v2 != a1
-      && (!*(_WORD *)(58 * a1 + dword_1AA204 + 12) && *(_BYTE *)(v28 + (uint8_t*)players_197F98 + 40) == 100
+      && (!*(_WORD *)(58 * a1 + dword_1AA204 + 12) && players_197F98[v28].objective == 100
        || *(_BYTE *)(v2 + dword_1AA204 + 58 * a1 + 14)) )
     {
       v32 = (uint8_t)byte_1A7274[v36];

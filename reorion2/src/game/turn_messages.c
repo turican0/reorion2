@@ -604,17 +604,17 @@ uint8_t sub_EF766(int a1, int a2, int a3)
   result = v12;
   HIBYTE(v7) = a1;
   LOBYTE(v8) = v12;
-  v6 = 3753 * numPlayers_199998;
+  v6 = numPlayers_199998;
   while ( v4 > 0 )
   {
-    v6 -= 3753;
+    --v6;
     --v4;
     if ( v13 == 4 )
     {
       if ( v4 == a1 || v4 == v12 )
         goto LABEL_8;
     }
-    else if ( *(_BYTE *)(a1 + v6 + (uint8_t*)players_197F98 + 1412) || *(_BYTE *)(v12 + v6 + (uint8_t*)players_197F98 + 1412) )
+    else if ( players_197F98[v6].playerContacts[a1] || players_197F98[v6].playerContacts[v12] )
     {
 LABEL_8:
       result = AddTurnMessage_EF629(v7, v8, v9, v10, v11, v4);

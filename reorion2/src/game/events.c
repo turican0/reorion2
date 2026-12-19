@@ -2487,8 +2487,8 @@ int sub_238A8( int a1, _WORD *a2, _WORD *a3)
   v11[1] = a1;
   for ( i = 0; i < 49; ++i )
   {
-    v17 = 361 * a1;
-    if ( *(_BYTE *)((uint8_t*)colonies_192B18 + v17 + i + 310) )
+    v17 = a1;
+    if ( colonies_192B18[v17].buildings[i] )
       ++v4;
   }
   v6 = colonies_192B18[a1].population + v4;

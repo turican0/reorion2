@@ -967,7 +967,7 @@ LABEL_88:
       ++v29[*((_DWORD *)v19 + 3) & 0xF];
   }
   v21 = numPlayers_199998;
-  v38 = 3753 * numPlayers_199998;
+  v38 = numPlayers_199998;
   for ( j = &a1[2 * numPlayers_199998]; ; *((_WORD *)j + 100) += v30 )
   {
     do
@@ -975,7 +975,7 @@ LABEL_88:
       if ( v21 <= 0 )
         goto LABEL_88;
       --v21;
-      v38 -= 3753;
+      --v38;
       j -= 2;
     }
     while ( !v28[v21] );
@@ -986,7 +986,7 @@ LABEL_88:
       continue;
     }
     v39 = GetColonyLeader_DD9F2(a1);
-    v23 = *(char *)((uint8_t*)players_197F98 + v38 + 2208) + 100;
+    v23 = (int8_t)players_197F98[v38].traits[1] + 100;
     v24 = &players_197F98[*a1];
     v31 = 0;
     /* wave 183: sub_16946E() removed - IDA artifact, not in the original */
@@ -1254,7 +1254,7 @@ int CalcTribute_E1FC7(int a1, int a2)
   int result; // eax
 
   result = ((int16_t)players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t*)players_197F98 + 3753 * a2 + 3704))
-         * *(int16_t *)((uint8_t*)players_197F98 + 3753 * a2 + 2 * a1 + 1599)
+         * (int16_t)players_197F98[a2].unknown1599[a1]
          / 20;
   if ( result < 0 )
     return 0;
@@ -1459,8 +1459,8 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   v18 = 0;
   while ( numShips_199994 > v37 )
   {
-    v19 = (_BYTE *)(v18 + (uint8_t*)ships_197F9C);
-    if ( *(char *)(v18 + (uint8_t*)ships_197F9C + 99) == (_WORD)v49 && (char)v19[100] <= 2 && !v19[128] )
+    v19 = (_BYTE *)((uint8_t*)&ships_197F9C[v18]);
+    if ( ships_197F9C[v18].owner == (_WORD)v49 && (char)v19[100] <= 2 && !v19[128] )
     {
       if ( v19[17] )
         ++v46;
@@ -1470,7 +1470,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
                                         : (uint8_t)v19[16] + 1;
     }
     ++v37;
-    v18 += 129;
+    ++v18;
   }
   if ( a2 )
   {

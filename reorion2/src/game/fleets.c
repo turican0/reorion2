@@ -4840,9 +4840,9 @@ LABEL_34:
             v34 = -1;
             qmemcpy(v31, &unk_182088, sizeof(v31));
           }
-          v15 = 113 * (int16_t)v37;
-          v16 = *(char *)(currentPlayer_19999C + v15 + (uint8_t*)stars_19306C + 66);
-          if ( *(char *)(currentPlayer_19999C + v15 + (uint8_t*)stars_19306C + 66) == -1 || !HasColonyAtStar_79D1C(currentPlayer_19999C, v37) )
+          v15 = (int16_t)v37;
+          v16 = stars_19306C[v15].officerIndex[currentPlayer_19999C];
+          if ( stars_19306C[v15].officerIndex[currentPlayer_19999C] == -1 || !HasColonyAtStar_79D1C(currentPlayer_19999C, v37) )
           {
             strcpy(v30, (char *)(113 * (int16_t)v37 + (uint8_t*)stars_19306C));
           }
@@ -4851,13 +4851,13 @@ LABEL_34:
             v17 = &leaderTable_1930DC[v16];
             if ( v17->eta <= 0 )
             {
-              sprintf(v30, "%s (%s)", (char *)(v15 + (uint8_t*)stars_19306C), (char *)(leaders_1930DC + 59 * v16));
+              sprintf(v30, "%s (%s)", (char *)((uint8_t*)&stars_19306C[v15]), (char *)(leaders_1930DC + 59 * v16));
             }
             else
             {
               v29 = v17->eta;
               v23 = &leaderTable_1930DC[v16];
-              v20 = (uint8_t*)stars_19306C + v15;
+              v20 = (uint8_t*)&stars_19306C[v15];
               if ( (uint8_t)v17->eta == 1 )
                 v18 = 146;
               else

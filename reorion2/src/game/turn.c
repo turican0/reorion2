@@ -32,14 +32,14 @@ int sub_EBA96()
   int result; // eax
 
   v0 = numStars_19999A;
-  v1 = 113 * numStars_19999A;
+  v1 = numStars_19999A;
   while ( v0 > 0 )
   {
     --v0;
-    v1 -= 113;
+    --v1;
     v2 = sub_EBA7C(v0);
     result = (uint8_t*)stars_19306C;
-    *(_BYTE *)(v1 + (uint8_t*)stars_19306C + 111) = v2;
+    stars_19306C[v1].inNebula = v2;
   }
   return result;
 }
@@ -1030,14 +1030,14 @@ int sub_ECB65(int a1, int a2)
   v3 = -1;
   v4 = numColonies_199996;
   v7 = 0;
-  v5 = 361 * numColonies_199996;
+  v5 = numColonies_199996;
   while ( v4 > 0 )
   {
     --v4;
-    v5 -= 361;
-    if ( v4 != a2 && a1 == *(char *)(v5 + (uint8_t*)colonies_192B18) && *(uint8_t *)(v5 + (uint8_t*)colonies_192B18 + 10) >= v7 )
+    --v5;
+    if ( v4 != a2 && a1 == colonies_192B18[v5].owner && colonies_192B18[v5].population >= v7 )
     {
-      v7 = *(uint8_t *)(v5 + (uint8_t*)colonies_192B18 + 10);
+      v7 = colonies_192B18[v5].population;
       v3 = v4;
     }
   }
@@ -1267,7 +1267,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
   v21 = a1;   /* wave 181: v21 saved by the prologue (push eax) */
   v24 = a3;
   v31 = *a1;
-  *(_WORD *)((uint8_t*)players_197F98 + 3753 * v31 + 2 * a2 + 1791) += 10;
+  players_197F98[v31].unknown1791[a2] += 10;
   sub_ECBF7(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, a2);
   if ( *(_BYTE *)(v21 + 312) )
     RemoveColonyBuilding_145EA(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, 2u, a4);
@@ -1327,13 +1327,13 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
       v26 = 3753 * a2;
       v12 = 204;
       v13 = 204;
-      v28 = 3753 * v31;
+      v28 = v31;
       do
       {
         --v13;
         v29 = players_197F98;
         --v12;
-        if ( *(_BYTE *)(v13 + v28 + (uint8_t*)players_197F98 + 279) == 3 && IsTechAvailable_E412B((type_player *)(uintptr_t)(v26 + ((int)(intptr_t)v29)), v13) )
+        if ( players_197F98[v28].techs[v13] == 3 && IsTechAvailable_E412B((type_player *)(uintptr_t)(v26 + ((int)(intptr_t)v29)), v13) )
           v22[v12] = 1;
       }
       while ( v13 > 0 );
@@ -2023,7 +2023,7 @@ void sub_EDCBF(int a1)
     v2 = -v1;
     while ( numPlayers_199998 > v8 && v2 )
     {
-      if ( !*(_BYTE *)(v7 + (uint8_t*)players_197F98 + 36) )
+      if ( !players_197F98[v7].eliminated )
       {
         v3 = sub_1026CF(v6, v8);
         v5 = v3;
@@ -2042,7 +2042,7 @@ void sub_EDCBF(int a1)
           }
         }
       }
-      v7 += 3753;
+      ++v7;
       ++v8;
     }
     RecalcPlayerColonies_E2D09(v6, v2);
@@ -2331,12 +2331,12 @@ void sub_EE0B0(int a1, int a2)
     {
       v7 = numPlayers_199998;
       v24 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
-      v8 = 3753 * numPlayers_199998;
+      v8 = numPlayers_199998;
       while ( v7 > 0 )
       {
         --v7;
-        v8 -= 3753;
-        if ( v7 != v24 && !*(_BYTE *)(v8 + (uint8_t*)players_197F98 + 36) && *(_BYTE *)(v8 + (uint8_t*)players_197F98 + 40) == 100 )
+        --v8;
+        if ( v7 != v24 && !players_197F98[v8].eliminated && players_197F98[v8].objective == 100 )
         {
           ++v3;
           v18[v7] = 1;
@@ -2364,12 +2364,12 @@ void sub_EE0B0(int a1, int a2)
     {
       v12 = numShips_199994;
       v20 = 4 * numShips_199994;
-      v21 = 129 * numShips_199994;
+      v21 = numShips_199994;
       while ( v12 > 0 )
       {
-        v21 -= 129;
-        v13 = v21 + (uint8_t*)ships_197F9C;
-        v23 = *(char *)(v21 + (uint8_t*)ships_197F9C + 99);
+        --v21;
+        v13 = (uint8_t*)&ships_197F9C[v21];
+        v23 = ships_197F9C[v21].owner;
         v25 = 3753;
         v20 -= 4;
         --v12;
@@ -2387,7 +2387,7 @@ void sub_EE0B0(int a1, int a2)
             }
           }
           v16 = *(_DWORD *)(v19 + dword_1AA3F0);
-          v25 = (*(uint8_t *)(v21 + (uint8_t*)ships_197F9C + 16) + 1) * v3;
+          v25 = (ships_197F9C[v21].design.size + 1) * v3;
           *(_DWORD *)(v19 + dword_1AA3F0) = v16 / v25;
         }
       }
@@ -2537,9 +2537,9 @@ int sub_EEB3A()
   v2 = 0;
   while ( v1 < numPlayers_199998 )
   {
-    if ( !*(_BYTE *)(v2 + (uint8_t*)players_197F98 + 36) )
+    if ( !players_197F98[v2].eliminated )
       ++v0;
-    v2 += 3753;
+    ++v2;
     ++v1;
   }
   memset(byte_1AA40C, 0, sizeof(byte_1AA40C));
