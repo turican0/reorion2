@@ -6330,13 +6330,13 @@ void sub_995D1()
   while ( 1 )
   {
     v20 = v19 + (uint16_t)dword_1975C4->unknown12;
-    if ( *(char *)(28 * v20 + dword_19C5A0 + 26) >= 0 )
+    if ( dword_19C5A0[v20].unknown26[0] >= 0 )
     {
       v21 = 2 * v19;
       sub_9953F((_WORD *)((uint8_t*)dword_19C598 + v21 + 92), v19);
       byte_199F09 = *(_BYTE *)((uint8_t*)dword_19C598 + v21 + 92);
     }
-    if ( *(char *)(dword_19C5A0 + 28 * v20 + 27) >= 0 )
+    if ( dword_19C5A0[v20].unknown26[1] >= 0 )
       sub_9958B((_WORD *)((uint8_t*)dword_19C598 + 108 + 2 * v19), v19);
     if ( ++v19 >= 8 )
     {
@@ -6423,8 +6423,8 @@ int sub_999BF(int a1)
 //----- (00099A6F) --------------------------------------------------------
 int sub_99A6F()
 {
-  dword_19C5A0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10080);
-  memset(dword_19C5A0, -1, 10080);
+  dword_19C5A0 = (type_rec_19C5A0 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10080);
+  memset(((int)(intptr_t)dword_19C5A0), -1, 10080);
   dword_19C598 = (type_rec_19C598 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 277);
   memset(((int)(intptr_t)dword_19C598), 0, 277);
   dword_19C5A4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 4000);
@@ -6738,7 +6738,7 @@ void sub_9A125()
     v5 = dword_1975C4->unknown12;
     if ( i >= v6 - v5 )
       break;
-    v3 = *(int16_t *)(dword_19C5A0 + 28 * (i + v5) + 10);
+    v3 = (int16_t)dword_19C5A0[i + v5].unknown10;
     if ( v3 != -1 )
     {
       /* vlna 98: tabulka `dword_19C594` drzi ukazatele ve CTYRBAJTOVYCH slotech

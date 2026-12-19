@@ -1567,7 +1567,7 @@ LABEL_22:
   {
     if ( (uint16_t)*(_DWORD *)(a4 - 4) != *ecx0 )
     {
-      qmemcpy((void *)dword_19C5A0, a5, 0x2760u);
+      qmemcpy((void *)((int)(intptr_t)dword_19C5A0), a5, 0x2760u);
       sub_9BBED();
       word_1999BC = -1;
     }
@@ -1586,7 +1586,7 @@ LABEL_22:
 // 19999A: using guessed type int dword_19999A;
 // 1999A2: using guessed type int16_t numPlanets_1999A2;
 // 1999BC: using guessed type int16_t word_1999BC;
-// 19C5A0: using guessed type int dword_19C5A0;
+// 19C5A0: using guessed type int ((int)(intptr_t)dword_19C5A0);
 
 //----- (001E4234) --------------------------------------------------------
 void sub_1E4234(int a1, int a2)

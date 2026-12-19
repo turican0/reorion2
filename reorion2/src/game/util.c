@@ -2314,7 +2314,7 @@ void sub_100D19(type_player *a1)
       }
     }
   }
-  if ( v2 || *(int16_t *)(dword_1AA204 + 58 * ((int)(a1 - players_197F98)) + 10) <= 0 || stardate_192FD8 <= 35030 )
+  if ( v2 || dword_1AA204[(int)(a1 - players_197F98)].unknown10 <= 0 || stardate_192FD8 <= 35030 )
     goto LABEL_33;
   if ( difficulty_199CB0 == 4 )
   {

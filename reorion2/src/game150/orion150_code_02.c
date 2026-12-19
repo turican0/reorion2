@@ -657,7 +657,7 @@ void sub_1E1630(unsigned int a1, int a2, int a3, int a4)
   *(_DWORD *)(a3 + 98) = v16 + v17 + 4;
   PrintCentered_1210FD(v18 + 311, v16, *(&dword_192BF4 + *(int16_t *)(a3 + 90)));
   SetFontStyle_120BB5(1, a3 + 54);
-  v23 = *(int16_t *)(v14 + dword_19C5A0 + 4);
+  v23 = *(int16_t *)(v14 + ((int)(intptr_t)dword_19C5A0) + 4);
   v19 = (char *)GetHString_7A990(0x152u);
   sprintf(a3 - 178, v19, v23);
   PrintCentered_1210FD(v18 + 311, *(_WORD *)(a3 + 98), a3 - 178);
@@ -667,15 +667,15 @@ void sub_1E1630(unsigned int a1, int a2, int a3, int a4)
   v21 = *(_DWORD *)(a3 + 118) + 386;
   PrintCentered_1210FD(v21, v16, *(&dword_192BE0 + *(uint8_t *)(17 * *(int16_t *)(a3 + 110) + ((int)(intptr_t)planets_1930D4) + 5)));
   SetFontStyle_120BB5(1, a3 + 54);
-  v24 = *(int16_t *)(v14 + dword_19C5A0);
+  v24 = *(int16_t *)(v14 + ((int)(intptr_t)dword_19C5A0));
   v22 = (char *)GetHString_7A990(0x143u);
   sprintf(a3 - 178, v22, v24);
   PrintCentered_1210FD(v21, *(_WORD *)(a3 + 98), a3 - 178);
-  if ( *(char *)(v14 + dword_19C5A0 + 26) >= 0 )
+  if ( *(char *)(v14 + ((int)(intptr_t)dword_19C5A0) + 26) >= 0 )
     FlicDraw_12A478(102 - *((_WORD *)(uintptr_t)*(uint32_t *)(((int)(intptr_t)dword_19C598) + 52)),
       word_1822B8[*(int16_t *)(a3 + 122)] + 84 - *(_WORD *)(*(_DWORD *)(((int)(intptr_t)dword_19C598) + 52) + 2),
       *(_DWORD *)(((int)(intptr_t)dword_19C598) + 52));
-  if ( *(char *)(dword_19C5A0 + 28 * *(int16_t *)(a3 + 106) + 27) >= 0 )
+  if ( *(char *)(((int)(intptr_t)dword_19C5A0) + 28 * *(int16_t *)(a3 + 106) + 27) >= 0 )
     FlicDraw_12A478(18,
       word_1822B8[*(int16_t *)(a3 + 122)] + 84 - *(_WORD *)(*(_DWORD *)(((int)(intptr_t)dword_19C598) + 52) + 2),
       *(_DWORD *)(((int)(intptr_t)dword_19C598) + 52));
@@ -694,7 +694,7 @@ void sub_1E1630(unsigned int a1, int a2, int a3, int a4)
 // 192C74: using guessed type int dword_192C74[];
 // 1975C4: using guessed type int ((int)(intptr_t)dword_1975C4);
 // 19999A: using guessed type int dword_19999A;
-// 19C5A0: using guessed type int dword_19C5A0;
+// 19C5A0: using guessed type int ((int)(intptr_t)dword_19C5A0);
 
 //----- (001E1651) --------------------------------------------------------
 void sub_1E1651(int a1, int a2, int a3)

@@ -340,7 +340,7 @@ void ShowResearchCompleted_10D1FC( int a1)
 {
   type_player *v2; // edx
   uint16_t v3; // si
-  int v4; // ecx
+  type_player *v4; // ecx
   uint16_t v5; // dx
   char *v6; // eax
   int v7; // ebx
@@ -359,17 +359,17 @@ void ShowResearchCompleted_10D1FC( int a1)
 
   v2 = &players_197F98[a1];
   v3 = 0;
-  curPlayerPtr_192BD8 = ((int)(intptr_t)v2);
+  curPlayerPtr_192BD8 = v2;
   if ( v2->researchTopic )
   {
     GetResearchFieldName_10F772(v2->researchTopic);
     v4 = curPlayerPtr_192BD8;
     v5 = 0;
-    v16 = (char *)&off_17D904 + 23 * *(uint8_t *)(curPlayerPtr_192BD8 + 801) + 10;
+    v16 = (char *)&off_17D904 + 23 * curPlayerPtr_192BD8->researchTopic + 10;
     do
     {
       v6 = &v16[2 * v5];
-      if ( *(int16_t *)v6 > 0 && *(_BYTE *)(v4 + *(int16_t *)v6 + 279) == 3 )
+      if ( *(int16_t *)v6 > 0 && *(_BYTE *)(((int)(intptr_t)v4) + *(int16_t *)v6 + 279) == 3 )
       {
         v7 = v3++;
         *(_WORD *)&v15[2 * v7 + 64] = *(_WORD *)v6;
@@ -381,7 +381,7 @@ void ShowResearchCompleted_10D1FC( int a1)
   if ( v3 )
   {
     LoadLbxMessage_249F9(aBilltextLbx_2, 1, (char *)v9, 250);
-    DecodeMsgField_24E3E((char *)v9, *(uint8_t *)(curPlayerPtr_192BD8 + 801), 250);   /* wave 182: 0x10D2B9 */
+    DecodeMsgField_24E3E((char *)v9, curPlayerPtr_192BD8->researchTopic, 250);   /* wave 182: 0x10D2B9 */
   }
   else
   {
@@ -804,9 +804,9 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   }
   while ( (int16_t)v9 < 8 );
   sub_113E92();
-  curPlayerPtr_192BD8 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
+  curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
   byte_1AD6BA = v64;
-  v63 = *(uint8_t *)(curPlayerPtr_192BD8 + 801);
+  v63 = curPlayerPtr_192BD8->researchTopic;
   v58 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3136);
   dword_192BC8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
   ServiceAudioTick_FE8BE(dword_192BC8, 1404, v10, a4);
@@ -867,18 +867,18 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   if ( v64 == 1 )
   {
     v24 = (int)AddButtonField_1151B0(word_1AD6B4 + 189, word_1AD6B6 + 452, (int)&unk_17A3A4, v55, byte_17A3A2, 40);
-    *(_BYTE *)(curPlayerPtr_192BD8 + 801) = 0;
+    curPlayerPtr_192BD8->researchTopic = 0;
     sub_10EFC3(v58);
-    v61 = DrawResearchStatus_10F089((int)v58, *(int *)(curPlayerPtr_192BD8 + 491));   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
+    v61 = DrawResearchStatus_10F089((int)v58, (int32_t)curPlayerPtr_192BD8->researchProgress);   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
     /* vlna 144: navratovou hodnotu ted bere primo volani vyse */
-    *(_BYTE *)(curPlayerPtr_192BD8 + 801) = v63;
+    curPlayerPtr_192BD8->researchTopic = v63;
   }
   else
   {
     sub_10EFC3(v58);
     v24 = -1;
-    if ( *(_BYTE *)(curPlayerPtr_192BD8 + 801) >= 0x4Bu )
-      *(_BYTE *)(curPlayerPtr_192BD8 + 801) = 0;
+    if ( curPlayerPtr_192BD8->researchTopic >= 0x4Bu )
+      curPlayerPtr_192BD8->researchTopic = 0;
     v61 = DrawResearchStatus_10F089((int)v58, 0);   /* vlna 144: asm `xor edx, edx` */
   }
   word_1AD6B2 = GetFieldCount_113E65();
@@ -1077,8 +1077,8 @@ LABEL_53:
       }
       while ( (_WORD)v37 );
       LODWORD(v30) = dword_1AD69C;
-      v35 = curPlayerPtr_192BD8;
-      *(_BYTE *)(curPlayerPtr_192BD8 + 801) = *(_BYTE *)(dword_1AD69C + 81);
+      v35 = ((int)(intptr_t)curPlayerPtr_192BD8);
+      curPlayerPtr_192BD8->researchTopic = *(_BYTE *)(dword_1AD69C + 81);
       LOBYTE(v30) = *(_BYTE *)((uint32_t)v30 + 2 * *(uint16_t *)((uint32_t)v30 + 7) + 382);   /* wave 182: eax only */
       HIDWORD(v30) = v24;
       *(_BYTE *)(v35 + 802) = v30;
@@ -1461,7 +1461,7 @@ void sub_10ED00(int a1)
 
   if ( a1 && *(_WORD *)(a1 + 81) )
   {
-    if ( *(_WORD *)(a1 + 81) == *(uint8_t *)(curPlayerPtr_192BD8 + 801) )
+    if ( *(_WORD *)(a1 + 81) == curPlayerPtr_192BD8->researchTopic )
     {
       v2 = &unk_1AD5B4;
       v8 = 1;
@@ -1477,7 +1477,7 @@ void sub_10ED00(int a1)
     v9 = 0;
     PrintRight_1210B7(*(_WORD *)a1 + 212, *(_WORD *)(a1 + 2) + 2, a1 + 87);
     if ( v8 == 1
-      && (*(_BYTE *)(curPlayerPtr_192BD8 + 2229) == 1
+      && (curPlayerPtr_192BD8->traits[22] == 1
        || *(_WORD *)(a1 + 81) == 55
        || *(_WORD *)(a1 + 81) == 57
        || *(_WORD *)(a1 + 81) == 29
@@ -1496,7 +1496,7 @@ void sub_10ED00(int a1)
         && (v9 == 1
          || !stricmp(
                v7 + (v3 << 6),
-               (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(uint8_t *)(curPlayerPtr_192BD8 + 802)))) )
+               (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * curPlayerPtr_192BD8->researchItem))) )
       {
         v4 = &unk_1AD5B4;
       }
@@ -1670,8 +1670,8 @@ int DrawResearchStatus_10F089(int a1, int a2)
     {
       v31 = v0;
       if ( !(_WORD)v0
-        || *(_BYTE *)((uint16_t)v31 + curPlayerPtr_192BD8 + 196) == 2
-        && (uint16_t)v31 != *(uint8_t *)(curPlayerPtr_192BD8 + 801) )
+        || curPlayerPtr_192BD8->researchTopics[(uint16_t)v31] == 2
+        && (uint16_t)v31 != curPlayerPtr_192BD8->researchTopic )
       {
         break;
       }
@@ -1704,7 +1704,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
         while ( (uint16_t)v30 < 4u && v33 < 4u )
         {
           v1 = *(int16_t *)((char *)word_17D90E + 23 * (uint16_t)v31 + 2 * (uint16_t)v30);
-          if ( *(_BYTE *)(curPlayerPtr_192BD8 + v1 + 279) == 1 )
+          if ( curPlayerPtr_192BD8->techs[v1] == 1 )
           {
             v2 = GetTechNameWithLevel_10F7A1(v1, currentPlayer_19999C);
             v3 = v33;
@@ -1735,7 +1735,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
       }
       v15 = v31;
       *(_WORD *)(v21 + 81) = v31;
-      v16 = GetResearchFieldCost_E1E96(curPlayerPtr_192BD8, v15) - v20;
+      v16 = GetResearchFieldCost_E1E96(((int)(intptr_t)curPlayerPtr_192BD8), v15) - v20;
       *(_DWORD *)(v21 + 83) = v16;
       if ( v16 < 0 )
         *(_DWORD *)(v21 + 83) = 0;
@@ -1840,14 +1840,14 @@ void sub_10F49B(int a1, unsigned int a2)
       *(_BYTE *)(v10 + 21) = v13;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10EFA3 je epilog funkce */
     }
-    v5 = *(_BYTE *)(v4 + curPlayerPtr_192BD8 + 196);
+    v5 = curPlayerPtr_192BD8->researchTopics[v4];
     *(_BYTE *)(v3 + 71) = v4;
     strcpy(v11, GetResearchFieldName_10F772((uint8_t)v4));
-    if ( *(uint8_t *)(curPlayerPtr_192BD8 + 801) == v4 )
+    if ( curPlayerPtr_192BD8->researchTopic == v4 )
     {
       v5 = 4;
     }
-    else if ( v4 >= 0x4Bu && *(_BYTE *)(v4 + curPlayerPtr_192BD8 + 465) > 0x14u )
+    else if ( v4 >= 0x4Bu && *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + v4 + 465) > 0x14u )
     {
       v5 = 3;
     }
@@ -1856,7 +1856,7 @@ void sub_10F49B(int a1, unsigned int a2)
       if ( !v5 )
       {
         v6 = 0;
-        while ( *(_BYTE *)(curPlayerPtr_192BD8 + *(int16_t *)((char *)word_17D90E + 23 * v4 + 2 * v6) + 279) != 3 )
+        while ( *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + *(int16_t *)((char *)word_17D90E + 23 * v4 + 2 * v6) + 279) != 3 )
         {
           if ( ++v6 >= 4u )
             goto LABEL_14;
@@ -1870,7 +1870,7 @@ LABEL_14:
         for ( i = 0; i < 4u; ++i )
         {
           v14 = *((_BYTE *)word_17D90E + 23 * v4 + 2 * i);
-          v8 = *(_BYTE *)(v14 + curPlayerPtr_192BD8 + 279);
+          v8 = curPlayerPtr_192BD8->techs[v14];
           v15 = v8;
           if ( v8 )
           {

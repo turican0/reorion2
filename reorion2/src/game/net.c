@@ -4043,7 +4043,7 @@ void sub_FC2D2(int16_t *a1)
   do
     v1 = sub_F55A4(v1, 11, 0, 0);
   while ( netState_1AB03F == 8 );
-  dword_1AA3E0 = (int)(intptr_t)v6;   /* wave 183: var_60..var_8 buffer, was 1 byte */
+  dword_1AA3E0 = (type_rec_1AA3E0 *)(intptr_t)v6;   /* wave 183: var_60..var_8 buffer, was 1 byte */
   v2 = &v8;
   dword_1AA3E4 = (int)&v8;
   while ( 1 )

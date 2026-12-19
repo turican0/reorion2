@@ -336,12 +336,12 @@ void sub_62C70(int a1, int16_t *a2)
   SetRandomSeed_124820(dword_199CB6);
   GetRandomSeed_12484C();
   MarkBlock_1112EC(mainPool_192ED4, 34048);
-  dword_19B888 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 34048);
+  dword_19B888 = (type_rec_19B888 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 34048);
   dword_19B884 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20736);
   dword_19B894 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 360);
   dword_19B890 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 72);
   dword_19B88C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 968);
-  memset(dword_19B888, 0, 34048);
+  memset(((int)(intptr_t)dword_19B888), 0, 34048);
   memset(dword_19B884, 0, 20736);
   memset(dword_19B894, -1, 360);
   memset(dword_19B890, -1, 72);
@@ -358,13 +358,13 @@ void sub_62C70(int a1, int16_t *a2)
     do
     {
       v7 = 10 * (int16_t)v6++;
-      *(_WORD *)(v7 + dword_19B888 + 4256 * (int16_t)i + 663) = -1;
+      *(_WORD *)((uint8_t*)dword_19B888 + v7 + 4256 * (int16_t)i + 663) = -1;
     }
     while ( (int16_t)v6 < 360 );
     v8 = 0;
     do
     {
-      v9 = 4256 * (int16_t)i + dword_19B888;
+      v9 = 4256 * (int16_t)i + ((int)(intptr_t)dword_19B888);
       v10 = (int16_t)v8;
       *(_WORD *)(v9 + 4 * (int16_t)v8++ + 370) = 9999;
       *(_WORD *)(v9 + 4 * v10 + 368) = -1;
@@ -419,7 +419,7 @@ void sub_62E98()
   v0 = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    *(_WORD *)(4256 * i + dword_19B888) = 0;
+    dword_19B888[i].unknown0 = 0;
     for ( j = 1; j < 72; ++j )
     {
       v3 = (int16_t *)(4 * j
@@ -429,7 +429,7 @@ void sub_62E98()
         v0 = *v3;
     }
     v4 = 1;
-    *(_WORD *)(dword_19B888 + 4256 * i + 6) = v0;
+    dword_19B888[i].unknown6 = v0;
     do
     {
       if ( v4 < numStars_19999A && stars_19306C[v4].special != 9 && sub_633FE(i, v4) )
@@ -439,10 +439,10 @@ void sub_62E98()
           v6 = *(_WORD *)(4 * k + dword_19B884 + 288 * v4);
           if ( v6 <= 9 && stars_19306C[k].special != 9 )
           {
-            v7 = *(_WORD *)(4 * k + 4256 * i + dword_19B888 + 370);
+            v7 = *(_WORD *)((uint8_t*)dword_19B888 + 4 * k + 4256 * i + 370);
             if ( v7 > v6 )
               v7 = *(_WORD *)(4 * k + dword_19B884 + 288 * v4);
-            v8 = 4 * k + 4256 * i + dword_19B888;
+            v8 = 4 * k + 4256 * i + ((int)(intptr_t)dword_19B888);
             *(_WORD *)(v8 + 370) = v7;
             *(_WORD *)(v8 + 368) = k;
           }
@@ -466,7 +466,7 @@ void sub_63035()
   _WORD *v2; // eax
   _WORD *v3; // edx
   int16_t v4; // ax
-  int v5; // edx
+  type_rec_19B888 *v5; // edx
   int16_t *v6; // eax
   int v7; // edi
   int v8; // eax
@@ -479,7 +479,7 @@ void sub_63035()
   {
     for ( j = 0; j < 72; ++j )
     {
-      v2 = (_WORD *)(4256 * i + dword_19B888);
+      v2 = (_WORD *)((uint8_t*)dword_19B888 + 4256 * i);
       v3 = &v2[2 * j];
       if ( (int16_t)v3[185] <= 9 )
       {
@@ -492,17 +492,17 @@ void sub_63035()
           {
             v4 = (uint16_t)stars_19306C[v11].planetIndex[v12];
             v10 = v4;
-            v5 = 4256 * i + dword_19B888;
+            v5 = &dword_19B888[i];
             v9 = 4256 * i;
             if ( v4 > -1 )
             {
               v6 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
-              if ( *((_BYTE *)v6 + 4) == 3 && !*(_BYTE *)(v5 + v10 + 8) && *v6 == -1 )
+              if ( *((_BYTE *)v6 + 4) == 3 && !*(_BYTE *)(((int)(intptr_t)v5) + v10 + 8) && *v6 == -1 )
               {
-                v7 = 10 * *(int16_t *)(v5 + 2);
-                memset(v7 + v5 + 656, 0, 10);
-                v8 = v9 + dword_19B888;
-                *(_WORD *)(v9 + dword_19B888 + v7 + 663) = v10;
+                v7 = 10 * v5->unknown2;
+                memset(v7 + ((int)(intptr_t)v5) + 656, 0, 10);
+                v8 = v9 + ((int)(intptr_t)dword_19B888);
+                *(_WORD *)((uint8_t*)dword_19B888 + v9 + v7 + 663) = v10;
                 ++*(_WORD *)(v8 + 2);
                 *(_BYTE *)(v10 + v8 + 8) = 1;
               }
@@ -536,24 +536,24 @@ void sub_63156()
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v1 = 4256 * i;
-    LOWORD(v1) = *(_WORD *)(dword_19B888 + v1 + 2);
+    LOWORD(v1) = *(_WORD *)((uint8_t*)dword_19B888 + v1 + 2);
     v2 = 0;
     v7 = v1;
     while ( v2 < (int16_t)v7 )
     {
-      v3 = *(_WORD *)(10 * v2 + 4256 * i + dword_19B888 + 663);
+      v3 = *(_WORD *)((uint8_t*)dword_19B888 + 10 * v2 + 4256 * i + 663);
       v6 = 0;
       v9[0] = 0;
       v8 = 0;
       if ( *(char *)(v3 + dword_19B894) == -1 )
         sub_63259(i, v3, &v6, v9, (int16_t *)&v8);
-      v4 = 4256 * i + dword_19B888 + 10 * v2;
+      v4 = 4256 * i + ((int)(intptr_t)dword_19B888) + 10 * v2;
       *(_DWORD *)(v4 + 659) = v6;
       *(_BYTE *)(v4 + 656) = v9[0];
       ++v2;
       *(_WORD *)(v4 + 657) = v8;
     }
-    v5 = dword_19B888 + 4256 * i + 656;
+    v5 = ((int)(intptr_t)dword_19B888) + 4256 * i + 656;
     // vlna 84: komparator je v asm navesti `loc_62BE1` UVNITR jine funkce
     // (IDA ho nepojmenovala jako proc), takze v portu zatim neexistuje -
     // toto volani zustava bez komparatoru a musi se dodelat rucne.
@@ -616,7 +616,7 @@ int sub_63312( int a1, int a2)
   result = 0;
   while ( v3 < numStars_19999A )
   {
-    v5 = *(_WORD *)(4256 * a1 + dword_19B888 + 4 * v3 + 368);
+    v5 = *(_WORD *)((uint8_t*)dword_19B888 + 4256 * a1 + 4 * v3 + 368);
     if ( *(char *)(dword_19B890 + v5) == a1 )
     {
       v6 = v7;
@@ -686,7 +686,7 @@ int sub_6341C( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v13 = planets_1930D4[players_197F98[a1].homePlayerId].star;
-  v3 = (_WORD *)(dword_19B888 + 4256 * a1);
+  v3 = (_WORD *)((uint8_t*)dword_19B888 + 4256 * a1);
   v4 = -1;
   if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)v3[2] )
   {
@@ -697,7 +697,7 @@ int sub_6341C( int a1, int a2)
     v11 = v5;
     for ( i = 0; i < v12 && v4 == -1; ++i )
     {
-      v7 = *(int16_t *)(4256 * a1 + dword_19B888 + 10 * i + 663);
+      v7 = *(int16_t *)((uint8_t*)dword_19B888 + 4256 * a1 + 10 * i + 663);
       if ( v7 > -1 && *(char *)(a2 + v7) == -1 )
       {
         v8 = &planets_1930D4[v7];
@@ -735,7 +735,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
   int v19; // eax
   int v20; // esi
   int v21; // ebx
-  int v22; // esi
+  type_rec_19B888 *v22; // esi
   int16_t m; // dx
   int16_t v24; // ax
   int16_t n; // ax
@@ -779,7 +779,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
         }
         else
         {
-          v28 = *(int16_t *)(10 * v29 + dword_19B888 + 4256 * v8 + 663);
+          v28 = *(int16_t *)((uint8_t*)dword_19B888 + 10 * v29 + 4256 * v8 + 663);
           v11 = planets_1930D4[v28].star;
           *(_WORD *)((char *)v26 + v6) = v10;
           *(_BYTE *)(v28 + dword_19B894) = v34;
@@ -807,9 +807,9 @@ void sub_63577(int a1, int a2, int a3, int a4)
         {
           v15 = 10 * (int16_t)v6;
           v28 = 4256 * k;
-          v16 = v28 + dword_19B888;
-          LOWORD(v15) = *(_WORD *)(v15 + v28 + dword_19B888 + 663);
-          LOWORD(v16) = *(_WORD *)(v28 + dword_19B888 + 2);
+          v16 = v28 + ((int)(intptr_t)dword_19B888);
+          LOWORD(v15) = *(_WORD *)((uint8_t*)dword_19B888 + v15 + v28 + 663);
+          LOWORD(v16) = *(_WORD *)((uint8_t*)dword_19B888 + v28 + 2);
           v32 = v16;
           v17 = (char *)(121 * k + dword_19B88C);
           v30 = v15;
@@ -818,10 +818,10 @@ void sub_63577(int a1, int a2, int a3, int a4)
           v18 = 121 * k + dword_19B88C + 6 * *v17;
           v28 = 121 * k + dword_19B88C;
           *(_WORD *)(v18 + 1) = v30;
-          *(_DWORD *)(v28 + 6 * (*v17)++ + 3) = *(_DWORD *)(dword_19B888 + 4256 * k + 10 * (int16_t)v33 + 659);
+          *(_DWORD *)(v28 + 6 * (*v17)++ + 3) = *(_DWORD *)((uint8_t*)dword_19B888 + 4256 * k + 10 * (int16_t)v33 + 659);
           if ( *v17 >= 20 )
             *v17 = 19;
-          v19 = dword_19B888 + 4256 * k;
+          v19 = ((int)(intptr_t)dword_19B888) + 4256 * k;
           v20 = v19 + 10 * (int16_t)v33;
           ++*(_WORD *)(v19 + 4);
           *(_BYTE *)(v20 + 665) = 1;
@@ -835,8 +835,8 @@ void sub_63577(int a1, int a2, int a3, int a4)
           }
           v6 = 4256 * k;
           v22 = dword_19B888;
-          --*(_WORD *)(dword_19B888 + v6 + 2);
-          if ( *(int16_t *)(v22 + v6 + 4) >= (int16_t)v31 )
+          --*(_WORD *)((uint8_t*)dword_19B888 + v6 + 2);
+          if ( *(int16_t *)(((int)(intptr_t)v22) + v6 + 4) >= (int16_t)v31 )
           {
             --a4;
             v27[k] = -1;
@@ -1102,7 +1102,7 @@ int sub_63CA0( int a1)
     }
   }
   /* wave 184: 63CEA - 10 * sum / [rec+4], rec = dword_193888 + 10A0h * a1 */
-  return 10 * v4 / *(int16_t *)(dword_19B888 + 4256 * (int16_t)a1 + 4);
+  return 10 * v4 / dword_19B888[(int16_t)a1].unknown4;
 }
 
 

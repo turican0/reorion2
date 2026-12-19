@@ -1505,7 +1505,7 @@ unsigned int sub_A1C74(
     }
     for ( i = 4; i > -1; --i )
     {
-      v11 = *(_WORD *)(dword_193184 + 14 * i);
+      v11 = dword_193184[i].unknown0;
       if ( v11 <= -1 || (v12 = &planets_1930D4[v11], v12->type == 1) )
       {
         word_1992D4[i] = -1000;

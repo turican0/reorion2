@@ -479,7 +479,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   v34 = a1;   /* wave 181: v34 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = &players_197F98[a1];
-  curPlayerPtr_192BD8 = ((int)(intptr_t)v3);
+  curPlayerPtr_192BD8 = v3;
   if ( v3->objective == 100 )
   {
     strcpy(v36, (char *)dword_197FA0[v3->personality]);
@@ -498,7 +498,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   sub_103AB7();
   sub_1172FC();
   ServiceAudioTick_FE8BE(0, (int)v46, a2, (int16_t *)a3);
-  v47 = LbxReload_126AFD((int)aRacesLbx_0, (int16_t)(*(uint8_t *)(curPlayerPtr_192BD8 + 37) + 32), mainPool_192ED4);
+  v47 = LbxReload_126AFD((int)aRacesLbx_0, (int16_t)(curPlayerPtr_192BD8->picture + 32), mainPool_192ED4);
   v5 = mainPool_192ED4;
   v6 = (int16_t)(players_197F98[v34].picture + 46);
   v7 = 0;
@@ -529,7 +529,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
     if ( (uint16_t)v13 == v34 )
       goto LABEL_20;
     a3 = (char *)(3753 * (uint16_t)v13);
-    v16 = *(char *)(curPlayerPtr_192BD8 + (uint16_t)v13 + 1575);
+    v16 = (int8_t)curPlayerPtr_192BD8->foreignPolicies[(uint16_t)v13];
     if ( v16 == 2 )
     {
       v17 = (char*)((uint8_t*)players_197F98 + 21 + (intptr_t)a3);
@@ -614,7 +614,7 @@ LABEL_20:
     DrawFrame_1297C3(71, 29, 74, 86, 1, (uint8_t)byte_1840BF[players_197F98[v27].color]);
     SetFontStyle_120BB5(3, (int)&unk_183F3A);
     /* vlna 122: asm 0x10AF0E - eax=2Ah, edx=87h, ebx=80h, ecx=1Ah */
-    sub_1031C6(42, 135, 128, 26, curPlayerPtr_192BD8 + 1, 2);
+    sub_1031C6(42, 135, 128, 26, ((int)(intptr_t)curPlayerPtr_192BD8) + 1, 2);
     SetFontStyle_120BB5(4, (int)&unk_183F3A);
     /* vlna 122: asm 0x10AF2E - eax=18h, edx=0A7h, ebx=0A4h, ecx=2Ah */
     sub_1031C6(24, 167, 164, 42, (int)v36, 2);
@@ -839,7 +839,7 @@ void RacesScreen_10ACBA(int16_t *a1)
 LABEL_88:
       word_19994C = 0;
       ServiceAudioTick_FE8BE(v31, v29, v28, a1);
-      curPlayerPtr_192BD8 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
+      curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
       dword_1AD330 = (int)v76;
       dword_1AD398 = (int)v82;
       dword_1AD39C = (int)v78;
@@ -1111,9 +1111,9 @@ LABEL_38:
     v84 = v29;
     if ( (_WORD)v99 == v98 )
     {
-      v31 = curPlayerPtr_192BD8;
+      v31 = ((int)(intptr_t)curPlayerPtr_192BD8);
       LOBYTE(v29) = 1 << *(_BYTE *)(v29 + 2);
-      *(_BYTE *)(curPlayerPtr_192BD8 + 3680) ^= v29;
+      curPlayerPtr_192BD8->unknown3680[0] ^= v29;
       goto LABEL_88;
     }
     if ( (_WORD)v99 == v92 )
@@ -1129,8 +1129,8 @@ LABEL_38:
     {
       sub_10C88D(v76);
       v31 = *(int16_t *)(v29 + 2);
-      v29 = curPlayerPtr_192BD8;
-      if ( *(char *)(curPlayerPtr_192BD8 + v31 + 1575) < 4 )
+      v29 = ((int)(intptr_t)curPlayerPtr_192BD8);
+      if ( (int8_t)curPlayerPtr_192BD8->foreignPolicies[v31] < 4 )
       {
         v53 = v84;
         v28 = 120;
@@ -1311,7 +1311,7 @@ void sub_10BA3D(int a1, int a2)
       v18 = (uint8_t)byte_199BA3[v25];
       v7 = &players_197F98[v6];
       v21 = 0;
-      v20 = *(char *)(curPlayerPtr_192BD8 + v6 + 1559) + 100;
+      v20 = curPlayerPtr_192BD8->playerRelations[v6] + 100;
       while ( v20 > (uint8_t)byte_183F7E[v21] )
         ++v21;
       *(_DWORD *)(v2 + 50) = (char *)&unk_1AD494 + 15 * v21;
@@ -1536,7 +1536,7 @@ void sub_10BFBD(int a1)
     HIWORD(a1) = HIWORD(v14);
     if ( *(_BYTE *)(v14 + 11) )
       goto LABEL_54;
-    v2 = *(char *)(*(int16_t *)(v14 + 2) + curPlayerPtr_192BD8 + 1575);
+    v2 = *(char *)((uint8_t*)curPlayerPtr_192BD8 + *(int16_t *)(v14 + 2) + 1575);
     v15[0] = byte_17A356;
     if ( v2 > 0 )
     {
@@ -1546,9 +1546,9 @@ void sub_10BFBD(int a1)
       strupr(v15);
     }
     v3 = *(int16_t *)(v14 + 2);
-    if ( *(_BYTE *)(v3 + curPlayerPtr_192BD8 + 1591) )
+    if ( curPlayerPtr_192BD8->researchTreaties[v3] )
     {
-      v4 = *(int16_t *)(curPlayerPtr_192BD8 + 2 * v3 + 1478);
+      v4 = *(int16_t *)((uint8_t*)curPlayerPtr_192BD8 + 2 * v3 + 1478);
       switch ( language_199CAE )
       {
         case 0:
@@ -1587,9 +1587,9 @@ LABEL_24:
       strcpy(v6, v16);
     }
     v7 = *(int16_t *)(v14 + 2);
-    if ( *(_BYTE *)(v7 + curPlayerPtr_192BD8 + 1583) )
+    if ( curPlayerPtr_192BD8->tradeTreaties[v7] )
     {
-      v8 = curPlayerPtr_192BD8 + 2 * v7;
+      v8 = ((int)(intptr_t)curPlayerPtr_192BD8) + 2 * v7;
       if ( language_199CAE == 1 )
         sprintf(v16, "\r%s%iMC", &unk_1AD454, *(int16_t *)(v8 + 1444));
       else
@@ -1600,7 +1600,7 @@ LABEL_24:
       while ( *v9 );
       strcpy(v9, v16);
     }
-    if ( *(_WORD *)(curPlayerPtr_192BD8 + 2 * *(int16_t *)(v14 + 2) + 1599) )
+    if ( curPlayerPtr_192BD8->unknown1599[*(int16_t *)(v14 + 2)] )
       break;
     if ( players_197F98[*(int16_t *)(v14 + 2)].unknown1599[currentPlayer_19999C] )
     {
@@ -1643,7 +1643,7 @@ LABEL_54:
   while ( *v10 );
   strcpy(v10, (char *)&off_17A37E);
   strcpy(v16, byte_1AD2D4);
-  if ( *(_WORD *)(curPlayerPtr_192BD8 + 2 * *(int16_t *)(v14 + 2) + 1599) == 1 )
+  if ( curPlayerPtr_192BD8->unknown1599[*(int16_t *)(v14 + 2)] == 1 )
     v11 = 5;
   else
     v11 = 10;
@@ -1863,7 +1863,7 @@ void DrawRacesScreen_10C8E0()
       SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
       PrintCentered_1210FD(word_18400D[2 * (uint16_t)v7] + 4, v0[23] + 1, *(_DWORD *)(v0 + 25));
     }
-    v4 = *(uint8_t *)(curPlayerPtr_192BD8 + 3680);
+    v4 = curPlayerPtr_192BD8->unknown3680[0];
     if ( ((1 << v0[1]) & v4) != 0 )
     {
       SetFontStyleOutline_120D79(1, (int)&unk_1840AF);

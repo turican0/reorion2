@@ -50,7 +50,7 @@ void InfoScreen_106CAC( int a1)
   int v35; // [esp+D8h] [ebp+7Ah]
   int v36; // [esp+DCh] [ebp+7Eh]
 
-  curPlayerPtr_192BD8 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
+  curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
   GetAutoFunction_107AF(&v32);
   SavePalette_131970();
   ClearFields_11C2F0();
@@ -237,7 +237,7 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
   PrintCentered_1210FD(42, 324, (int)v15);
   LoadLbxMessage_249F9(aBilltextLbx, 18, v16, 40);
   PrintCentered_1210FD(120, 324, (int)v16);
-  v11 = *(int16_t *)(curPlayerPtr_192BD8 + 174) - *(_DWORD *)(curPlayerPtr_192BD8 + 180);
+  v11 = (int16_t)curPlayerPtr_192BD8->bcProduced - curPlayerPtr_192BD8->totalMaintenance;
   if ( v11 < 0 )
     v12 = &unk_183B2E;
   else
@@ -383,7 +383,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     }
     else
     {
-      sprintf(v23, "%i", *(int16_t *)(curPlayerPtr_192BD8 + 174));
+      sprintf(v23, "%i", (int16_t)curPlayerPtr_192BD8->bcProduced);
       LoadLbxMessage_249F9(aBilltextLbx, 19, v21, 40);   /* vlna 129: asm 0x10744B `mov edx, 13h` */
       v15 = (char *)v23 - 1;   /* vlna 124: cil je sousedni buffer v23, ne &v22 */
       do
@@ -417,14 +417,14 @@ int sub_1075AB(int a1)
   _DWORD v7[8]; // [esp+0h] [ebp-24h]
   int v8; // [esp+20h] [ebp-4h]
 
-  v7[0] = *(int16_t *)(curPlayerPtr_192BD8 + 174);
-  v7[1] = *(int16_t *)(curPlayerPtr_192BD8 + 184);
-  v7[2] = *(int16_t *)(curPlayerPtr_192BD8 + 186);
-  v7[3] = *(int16_t *)(curPlayerPtr_192BD8 + 188);
-  v7[4] = *(int16_t *)(curPlayerPtr_192BD8 + 190);
-  v7[5] = *(int16_t *)(curPlayerPtr_192BD8 + 192);
+  v7[0] = (int16_t)curPlayerPtr_192BD8->bcProduced;
+  v7[1] = (int16_t)curPlayerPtr_192BD8->buildingMaintenance;
+  v7[2] = (int16_t)curPlayerPtr_192BD8->freighterMaintenance;
+  v7[3] = (int16_t)curPlayerPtr_192BD8->shipMaintenance;
+  v7[4] = (int16_t)curPlayerPtr_192BD8->spyMaintenance;
+  v7[5] = (int16_t)curPlayerPtr_192BD8->tributeCost;
   v2 = 0;
-  v7[6] = *(int16_t *)(curPlayerPtr_192BD8 + 194);
+  v7[6] = (int16_t)curPlayerPtr_192BD8->officerMaintenance;
   for ( i = 0; i <= 6u; ++i )
   {
     if ( v2 < v7[i] )
@@ -1306,8 +1306,8 @@ void sub_108611(int a1, int a2, int a3)
     }
     else
     {
-      a2 = curPlayerPtr_192BD8;
-      if ( *(_BYTE *)(curPlayerPtr_192BD8 + *v4 + 279) == 3 )
+      a2 = ((int)(intptr_t)curPlayerPtr_192BD8);
+      if ( curPlayerPtr_192BD8->techs[*v4] == 3 )
       {
         v6 = (uint16_t)a3;
         v7 = *v4;

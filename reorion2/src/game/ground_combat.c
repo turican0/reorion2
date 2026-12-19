@@ -239,7 +239,7 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   sub_EC831(a2, a3, a4, v13, (int)v10);
-  v5 = 11 * a1 + dword_1AA3E0;
+  v5 = 11 * a1 + ((int)(intptr_t)dword_1AA3E0);
   v15 = 0;
   if ( *(int16_t *)(v5 + 8) > 0 )
   {

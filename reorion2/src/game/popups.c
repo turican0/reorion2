@@ -1289,7 +1289,7 @@ _DWORD *sub_C8771(int a1, int a2)
 /* wave 171: `push offset word_1991C8 / jmp loc_C8373` - the body of
    sub_C836E with &word_1A11C8 instead of 0 as the last argument of
    sub_A4F1F. This is the call that loads the system view and allocates
-   dword_193184 for the COLONIZE screen. */
+   ((int)(intptr_t)dword_193184) for the COLONIZE screen. */
 unsigned int sub_C87C1()
 {
   _BYTE *v0; // eax

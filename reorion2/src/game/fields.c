@@ -2116,47 +2116,47 @@ int sub_11A2C8()
     result = (uint8_t)byte_1B3E1C;
     if ( (uint8_t)byte_1B3E1C <= (int16_t)i )
       break;
-    if ( *(_BYTE *)(intptr_t)*(uint32_t *)(dword_1B081C + 40 * (int16_t)i) )
+    if ( *(_BYTE *)(intptr_t)dword_1B081C[(int16_t)i].unknown0 )
     {
-      SetFontStyle_120BB5(*(uint8_t *)(40 * (int16_t)i + dword_1B081C + 37), 40 * (int16_t)i + dword_1B081C + 13);
+      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C) + 13);
       LOWORD(v1) = GetFontHeight_122259();
       v13 = v1;
-      v2 = 40 * (int16_t)i + dword_1B081C;
+      v2 = 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C);
       LOWORD(v2) = *(_WORD *)(v2 + 10) - *(_WORD *)(v2 + 6);
       v12 = v2 + 1;
       Print_1212B3(
-        word_184475 + *(_WORD *)(dword_1B081C + 40 * (int16_t)i + 4),
-        HIWORD(*(_DWORD *)(40 * (int16_t)i + dword_1B081C + 4)),
-        *(_DWORD *)(40 * (int16_t)i + dword_1B081C));
+        word_184475 + (uint16_t)dword_1B081C[(int16_t)i].unknown4,
+        HIWORD(*(_DWORD *)((uint8_t*)dword_1B081C + 40 * (int16_t)i + 4)),
+        dword_1B081C[(int16_t)i].unknown0);
     }
     if ( dword_1B3E02 >> 16 != -1
-      && *(_BYTE *)(40 * (dword_1B3E02 >> 16) + dword_1B081C + 39)
+      && dword_1B081C[dword_1B3E02 >> 16].unknown39
       && (_WORD)i == HIWORD(dword_1B3E02) )
     {
-      SetFontStyle_120BB5(*(uint8_t *)(40 * (int16_t)i + dword_1B081C + 37), 40 * (int16_t)i + dword_1B081C + 13);
+      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C) + 13);
       LOWORD(v3) = GetFontHeight_122259();
       v13 = v3;
-      v4 = dword_1B081C + 40 * (int16_t)i;
+      v4 = ((int)(intptr_t)dword_1B081C) + 40 * (int16_t)i;
       LOWORD(v4) = *(_WORD *)(v4 + 10) - *(_WORD *)(v4 + 6);
       v12 = v4 + 1;
-      if ( strlen(*(_DWORD *)(dword_1B081C + 40 * (dword_1B3E02 >> 16))) < 200 && (uint8_t)byte_1B3E1B < 0xC8u )
+      if ( strlen(dword_1B081C[dword_1B3E02 >> 16].unknown0) < 200 && (uint8_t)byte_1B3E1B < 0xC8u )
       {
-        strcpy(v7, *(_DWORD *)(dword_1B081C + 40 * (dword_1B3E02 >> 16)));
+        strcpy(v7, dword_1B081C[dword_1B3E02 >> 16].unknown0);
         v7[(uint8_t)byte_1B3E1B] = 0;
         v10 = GetStringWidth_12066F((int)v7);
       }
       else
       {
-        v10 = GetStringWidth_12066F(*(_DWORD *)(dword_1B081C + 40 * (dword_1B3E02 >> 16)));
+        v10 = GetStringWidth_12066F(dword_1B081C[dword_1B3E02 >> 16].unknown0);
       }
-      v5 = 40 * (dword_1B3E02 >> 16) + dword_1B081C;
+      v5 = 40 * (dword_1B3E02 >> 16) + ((int)(intptr_t)dword_1B081C);
       LOWORD(v5) = *(_WORD *)(v5 + 4);
       v8 = v10 + v5;
-      v6 = dword_1B081C + 40 * (dword_1B3E02 >> 16);
+      v6 = ((int)(intptr_t)dword_1B081C) + 40 * (dword_1B3E02 >> 16);
       LOWORD(v6) = *(_WORD *)(v6 + 6);
       v9 = v13 + v6;
       if ( byte_184479 )
-        sub_119D61(v8, v9, dword_1B081C + 40 * (dword_1B3E02 >> 16) + 13);
+        sub_119D61(v8, v9, ((int)(intptr_t)dword_1B081C) + 40 * (dword_1B3E02 >> 16) + 13);
     }
   }
   return result;
@@ -2225,13 +2225,13 @@ char sub_11A6C4( int a1, int a2, int16_t *a3, _BYTE *a4, _BYTE *a5)
   v8 = 0;
   for ( i = 0; (uint8_t)byte_1B3E1C > i && !v8; ++i )
   {
-    if ( a1 >= *(int16_t *)(40 * i + dword_1B081C + 4)
-      && a1 < *(int16_t *)(40 * i + dword_1B081C + 8)
-      && a2 >= *(int16_t *)(40 * i + dword_1B081C + 6)
-      && a2 < *(int16_t *)(40 * i + dword_1B081C + 10) )
+    if ( a1 >= dword_1B081C[i].unknown4
+      && a1 < dword_1B081C[i].unknown8
+      && a2 >= dword_1B081C[i].unknown6
+      && a2 < dword_1B081C[i].unknown10 )
     {
       *a3 = i;
-      *a4 = strlen(*(_DWORD *)(40 * i + dword_1B081C));
+      *a4 = strlen(dword_1B081C[i].unknown0);
       *a5 = i;
       v8 = 1;
     }
@@ -2251,10 +2251,10 @@ int sub_11A7B9()
     result = (uint8_t)byte_1B3E1C;
     if ( (uint8_t)byte_1B3E1C <= i )
       break;
-    if ( byte_1B3E1D == i && *(_BYTE *)(40 * i + dword_1B081C + 38) )
-      memcpy(40 * i + dword_1B081C + 13, 40 * i + dword_1B081C + 29, 8);
+    if ( byte_1B3E1D == i && dword_1B081C[i].unknown38 )
+      memcpy(40 * i + ((int)(intptr_t)dword_1B081C) + 13, 40 * i + ((int)(intptr_t)dword_1B081C) + 29, 8);
     else
-      memcpy(40 * i + dword_1B081C + 13, 40 * i + dword_1B081C + 21, 8);
+      memcpy(40 * i + ((int)(intptr_t)dword_1B081C) + 13, 40 * i + ((int)(intptr_t)dword_1B081C) + 21, 8);
   }
   return result;
 }

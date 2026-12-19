@@ -5923,7 +5923,7 @@ int sub_3FDB4( int a1, int a2)
   v6 = GetBestArmor_5685F(8);   /* wave 182: result was dropped */
   v17 = *(int16_t *)((char *)&word_17F642 + 15 * v6);
   v7 = sub_56D3A(8, a2);
-  v8 = dword_192844 + v3;
+  v8 = ((int)(intptr_t)dword_192844) + v3;
   *(_WORD *)(v8 + 17) = v7;
   *(_WORD *)(v8 + 9) = v16;
   *(_WORD *)(v8 + 2) = -1;
@@ -5939,7 +5939,7 @@ int sub_3FDB4( int a1, int a2)
   else
     v9 = word_180038[18 * a2] * (v17 + 100) / 100;
   *(_WORD *)(v8 + 29) = v9;
-  result = dword_192844 + 33 * a1;
+  result = ((int)(intptr_t)dword_192844) + 33 * a1;
   *(_WORD *)(result + 19) = 0;
   v11 = word_180036[18 * a2];
   *(_WORD *)(result + 27) = 0;
@@ -5978,16 +5978,16 @@ int sub_3FEF2()
     }
   }
   v2 = 33 * numCombatUnits_1998C0;
-  v3 = dword_192844;
-  *(_BYTE *)(v2 + dword_192844) = 8;
+  v3 = ((int)(intptr_t)dword_192844);
+  dword_192844[0].unknown0[v2] = 8;
   *(_WORD *)(v2 + v3 + 2) = -1;
   *(_BYTE *)(v2 + v3 + 1) = 8;
   *(_BYTE *)(v2 + v3 + 6) = 0;
   *(_WORD *)(v2 + v3 + 4) = -1;
   v4 = sub_56B26(8);   /* wave 182: result was dropped */
-  *(_WORD *)(dword_192844 + 33 * numCombatUnits_1998C0 + 11) = v4;
+  dword_192844[numCombatUnits_1998C0].unknown11 = v4;
   v6 = GetBestWeapon_568EB(8);   /* wave 182: result was dropped */
-  v5 = 33 * numCombatUnits_1998C0 + dword_192844;
+  v5 = 33 * numCombatUnits_1998C0 + ((int)(intptr_t)dword_192844);
   *(_WORD *)(v5 + 13) = v6;
   v7 = 1000 * word_180158 / 100;
   *(_WORD *)(v5 + 15) = 0;
@@ -5999,8 +5999,8 @@ int sub_3FEF2()
   *(_WORD *)(v5 + 19) = 0;
   LOWORD(v5) = GetPlayerComputerRating_5EB39(8);
   result = 33 * numCombatUnits_1998C0;
-  v9 = dword_192844;
-  *(_WORD *)(dword_192844 + result + 27) = 0;
+  v9 = ((int)(intptr_t)dword_192844);
+  *(_WORD *)((uint8_t*)dword_192844 + result + 27) = 0;
   ++word_1998BE;
   *(_WORD *)(v9 + result + 25) = 105;
   *(_WORD *)(v9 + result + 31) = 0;

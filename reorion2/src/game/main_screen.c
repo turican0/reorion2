@@ -5278,20 +5278,20 @@ int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _W
     for ( j = 0; j < 5; ++j )
     {
       v9 = (int16_t *)(a3 + 2 * j);
-      v21 = 14 * j;
+      v21 = j;
       if ( a2 == *v9 )
       {
         v8 = 0;
-        *a5 = WordArrayIndexOf_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + (uint8_t*)stars_19306C + 74, 5u);
+        *a5 = WordArrayIndexOf_C5AA7(dword_193184[v21].unknown0, 113 * word_1999C6 + (uint8_t*)stars_19306C + 74, 5u);
         break;
       }
       if ( a2 == -*v9 )
       {
         v8 = -1;
-        if ( planets_1930D4[*(int16_t *)(v21 + dword_193184)].type != 2 )
+        if ( planets_1930D4[(int16_t)dword_193184[v21].unknown0].type != 2 )
         {
           /* vlna 89: asm ma v EAX jeste `mov ax, [dword_18B184 + var_5C] / cwde` */
-          ShowColonyInfo_A453F(*(int16_t *)(v21 + dword_193184));
+          ShowColonyInfo_A453F((int16_t)dword_193184[v21].unknown0);
           word_19994C = 1;
         }
         return v8;
@@ -5299,7 +5299,7 @@ int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _W
       if ( a1 == *v9 )
       {
         v8 = 4;
-        *a4 = WordArrayIndexOf_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + (uint8_t*)stars_19306C + 74, 5u);
+        *a4 = WordArrayIndexOf_C5AA7(dword_193184[v21].unknown0, 113 * word_1999C6 + (uint8_t*)stars_19306C + 74, 5u);
       }
     }
   }
