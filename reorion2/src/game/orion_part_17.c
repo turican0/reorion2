@@ -787,7 +787,7 @@ int sub_1032FB(int result)
 
 
 //----- (00103313) --------------------------------------------------------
-int sub_103313(int a1, int a2)
+int CopyFile_103313(int a1, int a2)
 {
   int v1; // eax
   int v2; // esi
@@ -860,7 +860,7 @@ static char *ScientistLbx_103428(int a1, const char *a2, char *a3)
       DeleteFile_1117BF((int)(intptr_t)v4);
     strcpy(v3, byte_184544);
     strcat(v3, byte_1ACE98);
-    sub_103313((int)(intptr_t)v3, (int)(intptr_t)byte_1ACE98);   /* 1034B3: eax = source, edx = byte_1A4E98 */
+    CopyFile_103313((int)(intptr_t)v3, (int)(intptr_t)byte_1ACE98);   /* 1034B3: eax = source, edx = byte_1A4E98 */
   }
   return byte_1ACE98;
 }

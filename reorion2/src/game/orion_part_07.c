@@ -6319,7 +6319,7 @@ void sub_809AE( int a1)
 
 
 //----- (00080AE4) --------------------------------------------------------
-int sub_80AE4()
+int SetupMainMenuButtons_80AE4()
 {
   int64_t v0; // rax
   int16_t v2; // dx
@@ -7177,7 +7177,7 @@ LABEL_51:
     v11 = FlicDraw_12A478(0, 0, dword_19C08C);
     TogglePagesWithAudio_1077D(v11, 0, v10, a4);
   }
-  sub_80AE4();
+  SetupMainMenuButtons_80AE4();
   goto LABEL_13;
 }
 // 77433: using guessed type int sub_77433(_DWORD);

@@ -58,7 +58,7 @@ _UNKNOWN loc_BFFF4; // weak
    polozek { 1, 2, 3, 5, 8 } = Ultra Poor, Poor, Abundant, Rich, Ultra Rich.
    V portu byla jednoprvkova, takze `byte_DD4B5[2]` (Abundant) a `[3]` (Rich)
    cetly mimo pole - na PLANETS vychazelo 8 a 0 misto 3 a 5.
-   Indexuje se na ctyrech mistech (sub_9A2BA, sub_D27A7, sub_D2CAE). */
+   Indexuje se na ctyrech mistech (BuildPlanetsList_9A2BA, sub_D27A7, sub_D2CAE). */
 /* PORT (vlna 126): tabulky v kodovem segmentu, ktere IDA zkratila.
    Obsah nacten primo z obrazu hry: tools/compare/dumpdata.py 0xDD4E1 32
    (mapovani soubor = cseg01 + 0x85654). Vsechny se INDEXUJI, takze

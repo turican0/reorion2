@@ -2746,8 +2746,8 @@ extern void sub_80892();
 extern int sub_80918();
 // plna signatura: void sub_809AE( int a1);
 extern void sub_809AE();
-// plna signatura: int sub_80AE4();
-extern int sub_80AE4();
+// plna signatura: int SetupMainMenuButtons_80AE4();
+extern int SetupMainMenuButtons_80AE4();
 // plna signatura: int sub_80C6F( int a1, int a2);
 extern int sub_80C6F();
 // plna signatura: char sub_80C8A( int a1, int a2);
@@ -3540,8 +3540,8 @@ extern char sub_9A07B();
 extern void sub_9A125();
 // plna signatura: void sub_9A1F0();
 extern void sub_9A1F0();
-// plna signatura: void sub_9A2BA(int16_t *a1);
-void sub_9A2BA(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: void BuildPlanetsList_9A2BA(int16_t *a1);
+void BuildPlanetsList_9A2BA(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3);
 _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_9A5E8( int a1);
@@ -3784,8 +3784,8 @@ extern void DestroyShip_A163A();
 extern int sub_A16BF();
 // plna signatura: int sub_A1762( int a1, int a2, void *a3, int a4);
 int sub_A1762( int a1, int a2, void *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_A1A23( int a1, int a2, int a3);
-extern void sub_A1A23();
+// plna signatura: void SendMonsterToStar_A1A23( int a1, int a2, int a3);
+extern void SendMonsterToStar_A1A23();
 // plna signatura: int sub_A1AFA();
 extern int sub_A1AFA();
 // plna signatura: int sub_A1B8E( int a1, int a2, int a3);
@@ -6045,8 +6045,8 @@ void sub_F42CA(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny pro
 extern void sub_F44BB();
 // plna signatura: void sub_F45DB();
 extern void sub_F45DB();
-// plna signatura: int sub_F46E7();
-extern int sub_F46E7();
+// plna signatura: int InitModemSettings_F46E7();
+extern int InitModemSettings_F46E7();
 int CheckMultiplayerSave_F4760(int a1, int16_t *a2);
 // plna signatura: void sub_F4981();
 extern void sub_F4981();
@@ -6532,7 +6532,7 @@ int sub_103259(int a1, int a2, int a3, int a4, int a5);   /* wave 184 */
 int sub_1032D8(int a1, int a2, int a3, int a4, int a5);   /* wave 184 */
 // plna signatura: int sub_1032FB(int result);
 extern int sub_1032FB();
-int sub_103313(int a1, int a2);
+int CopyFile_103313(int a1, int a2);
 // plna signatura: _BYTE *sub_103421();
 char *sub_103428(int a1);
 _BYTE *sub_103421();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
@@ -11473,7 +11473,7 @@ int sub_8086D(void);
 void sub_80892();
 int sub_80918(char a1);
 void sub_809AE(int16_t a1);
-int sub_80AE4();
+int SetupMainMenuButtons_80AE4();
 int sub_80C6F(char a1, int a2);
 char sub_80C8A(int16_t a1, int a2);
 int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4);
@@ -11870,7 +11870,7 @@ char sub_9A04B(char *a1, _BYTE *a2, uint8_t a3);
 char sub_9A07B();
 void sub_9A125();
 void sub_9A1F0();
-void sub_9A2BA(int16_t *a1);
+void BuildPlanetsList_9A2BA(int16_t *a1);
 _WORD *sub_9A4F1(int16_t a1, _WORD *a2, _WORD *a3);
 int sub_9A5E8(int16_t a1);
 _DWORD *sub_9A66B(int16_t a1);
@@ -11990,7 +11990,7 @@ int sub_A162D(); // weak
 // void DestroyShip_A163A(int16_t a1, int a2);
 int sub_A16BF(int16_t a1, int16_t a2, uint8_t a3);
 int sub_A1762(int16_t a1, int16_t a2, void *a3, char a4);
-void sub_A1A23(int16_t a1, int16_t a2, char a3);
+void SendMonsterToStar_A1A23(int16_t a1, int16_t a2, char a3);
 int sub_A1AFA();
 int sub_A1B8E(int16_t a1, int16_t a2, char a3);
 char sub_A1BC9(int16_t a1, _BYTE *a2, _BYTE *a3);
@@ -13108,7 +13108,7 @@ int sub_F3E42(int a1);
 // void sub_F42CA(int a1, int a2, int a3, int16_t *a4);
 void sub_F44BB();
 void sub_F45DB();
-int sub_F46E7();
+int InitModemSettings_F46E7();
 void sub_F4981();
 int nullsub_13(_DWORD, _DWORD); // weak
 int sub_F4B41(char a1, int a2, int a3);

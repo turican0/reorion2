@@ -11935,7 +11935,7 @@ void sub_F45DB()
 
 
 //----- (000F46E7) --------------------------------------------------------
-int sub_F46E7()
+int InitModemSettings_F46E7()
 {
   int result; // eax
 

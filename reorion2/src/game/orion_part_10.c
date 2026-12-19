@@ -1937,7 +1937,7 @@ LABEL_8:
       v7 = sub_A1762(a2, v5, v10, a3);
       v8 = v7;
       if ( (int16_t)v7 > -1 )
-        sub_A1A23(v6, v7, a3);
+        SendMonsterToStar_A1A23(v6, v7, a3);
       result = v8;
       break;
     default:
@@ -2057,7 +2057,7 @@ LABEL_21:
 
 
 //----- (000A1A23) --------------------------------------------------------
-void sub_A1A23( int a1, int a2, int a3)
+void SendMonsterToStar_A1A23( int a1, int a2, int a3)
 {
   int v5; // esi
   int v6; // eax

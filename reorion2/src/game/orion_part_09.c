@@ -5915,7 +5915,7 @@ void sub_9A1F0()
 
 
 //----- (0009A2BA) --------------------------------------------------------
-void sub_9A2BA(int16_t *a1)
+void BuildPlanetsList_9A2BA(int16_t *a1)
 {
   int v2; // ebx
   int16_t v3; // si
@@ -8559,7 +8559,7 @@ void PlanetsScreen_9D252()
   *(_WORD *)(dword_19C5A0 + 23) = 0;
   *(_BYTE *)(v1 + 25) = 1;
   sub_9BB40();
-  sub_9A2BA((int16_t *)(dword_1975C4 + 8));
+  BuildPlanetsList_9A2BA((int16_t *)(dword_1975C4 + 8));
   v2 = (_WORD *)dword_1975C4;
   *(_WORD *)dword_1975C4 = 407;
   v2[5] = 8;
@@ -8631,7 +8631,7 @@ void PlanetsScreen_9D252()
       || (_WORD)v10 == *(_WORD *)(dword_19C598 + 68)
       || (_WORD)v10 == *(_WORD *)(dword_19C598 + 70) )
     {
-      sub_9A2BA((int16_t *)(dword_1975C4 + 8));
+      BuildPlanetsList_9A2BA((int16_t *)(dword_1975C4 + 8));
       v18 = (_WORD *)dword_1975C4;
       v31 = -1;
       if ( *(int16_t *)(dword_1975C4 + 8) >= (g_orion150 ? 1 : 8) )   /* 1.50 9D4B5: 1 */

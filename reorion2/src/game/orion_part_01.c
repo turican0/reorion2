@@ -2235,7 +2235,7 @@ int InitDefaultSettings_127E1()
     saveSlotInfo_199699[slot].name[0] = 0;
   v1 = j___clock(370, 0, 10);
   sprintf(&byte_199BF3, "MOX-%d", (unsigned int)(v1 % 0xA));
-  sub_F46E7();
+  InitModemSettings_F46E7();
   return WriteSettings_12937();
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
