@@ -239,10 +239,6 @@ int DrawLine_134D2D(int a1, int a2, int a3, int a4, int a5)
   }
   return result;
 }
-// 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00135357) --------------------------------------------------------
@@ -383,9 +379,6 @@ int sub_135357(int16_t *a1, int16_t *a2, int16_t *a3, int16_t *a4)
   }
   return v5;
 }
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (0013579C) --------------------------------------------------------
@@ -405,7 +398,6 @@ _BYTE *sub_13579C(_BYTE **a1, int a2, int a3, int a4)
   *a1 = &v7[HIDWORD(qword_184530)];
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00135806) --------------------------------------------------------
@@ -425,7 +417,6 @@ _BYTE *sub_135806(_BYTE **a1, int a2, int a3, int a4)
   *a1 = result;
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00135870) --------------------------------------------------------
@@ -664,10 +655,6 @@ int DrawPatternLine_135870(int a1, int a2, int a3, int a4, int a5, int a6)
   }
   return result;
 }
-// 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00135EDD) --------------------------------------------------------
@@ -687,7 +674,6 @@ _BYTE *sub_135EDD(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
   *a1 = &v8[HIDWORD(qword_184530)];
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00135F5D) --------------------------------------------------------
@@ -707,7 +693,6 @@ _BYTE *sub_135F5D(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
   *a1 = result;
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00136631) --------------------------------------------------------
@@ -730,7 +715,6 @@ _BYTE *sub_136631(_BYTE **a1, int a2, int a3, int a4, int a5)
   *a1 = &v9[HIDWORD(qword_184530)];
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (001366AC) --------------------------------------------------------
@@ -753,7 +737,6 @@ _BYTE *sub_1366AC(_BYTE **a1, int a2, int a3, int a4, int a5)
   *a1 = result;
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00136728) --------------------------------------------------------
@@ -1075,10 +1058,6 @@ int DrawLongPatternLine_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
   }
   return result;
 }
-// 184530: using guessed type int64_t qword_184530;
-// 1845D8: using guessed type int16_t clippingEnabled_1845D8;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (001370A3) --------------------------------------------------------
@@ -1098,7 +1077,6 @@ _BYTE *sub_1370A3(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
   *a1 = &v8[HIDWORD(qword_184530)];
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00137121) --------------------------------------------------------
@@ -1118,7 +1096,6 @@ _BYTE *sub_137121(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
   *a1 = result;
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (0013719F) --------------------------------------------------------
@@ -1221,7 +1198,6 @@ int sub_13719F(int a1, int a2, int a3)
   }
   return result;
 }
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (0013743E) --------------------------------------------------------
@@ -1324,7 +1300,6 @@ int sub_13743E(int a1, int a2)
   }
   return result;
 }
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001376CF) --------------------------------------------------------
@@ -1451,7 +1426,6 @@ int sub_137D86(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001380E0) --------------------------------------------------------
@@ -1475,7 +1449,5 @@ int sub_1380E0(int result, int a2)
   }
   return result;
 }
-// 1BC89C: using guessed type char byte_1BC89C;
-// 1BD09C: using guessed type int dword_1BD09C;
 
 

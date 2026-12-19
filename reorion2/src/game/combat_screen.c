@@ -30,12 +30,6 @@ void RedrawCombatScreen_2C601(int a1, int a2)
     TogglePagesWithAudio_1077D(v4, 0, 0, 0);
   }
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 1998D6: using guessed type int16_t word_1998D6;
-// 1998E0: using guessed type int16_t word_1998E0;
-// 1998F4: using guessed type int16_t word_1998F4;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (0002C6BA) --------------------------------------------------------
@@ -116,9 +110,9 @@ LABEL_11:
       v7 = 313 * curCombatUnit_1998F8 + combatUnits_192864;
       if ( *(_BYTE *)(v7 + 32) < 8u )
       {
-        v8 = 3753 * *(uint8_t *)(v7 + 32);
+        v8 = *(uint8_t *)(v7 + 32);
         v7 = (uint8_t*)players_197F98;
-        if ( *(_BYTE *)(v8 + (uint8_t*)players_197F98 + 40) == 100 )
+        if ( players_197F98[v8].objective == 100 )
           sub_34AB6();
       }
     }
@@ -186,34 +180,6 @@ LABEL_11:
 LABEL_36:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 192858: using guessed type int dword_192858;
-// 192864: using guessed type int combatUnits_192864;
-// 19286C: using guessed type int dword_19286C;
-// 192878: using guessed type int dword_192878;
-// 192880: using guessed type int dword_192880;
-// 192888: using guessed type int dword_192888;
-// 192B10: using guessed type int16_t word_192B10[];
-// 192B12: using guessed type int16_t word_192B12;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199880: using guessed type int16_t word_199880;
-// 199882: using guessed type int16_t word_199882;
-// 199884: using guessed type int16_t word_199884;
-// 199886: using guessed type int16_t word_199886;
-// 19988A: using guessed type int16_t word_19988A;
-// 19988C: using guessed type int16_t word_19988C;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
-// 1998CA: using guessed type int16_t word_1998CA;
-// 1998E0: using guessed type int16_t word_1998E0;
-// 1998E4: using guessed type int16_t word_1998E4;
-// 1998EE: using guessed type int16_t word_1998EE;
-// 1998F4: using guessed type int16_t word_1998F4;
-// 1998F6: using guessed type int16_t word_1998F6;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
-// 1998FC: using guessed type int16_t word_1998FC;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0002CBCC) --------------------------------------------------------
@@ -403,12 +369,6 @@ LABEL_27:
   }
   return result;
 }
-// 17F642: using guessed type int16_t word_17F642;
-// 180024: using guessed type int16_t word_180024[];
-// 192864: using guessed type int combatUnits_192864;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199878: using guessed type int16_t combatColony_199878;
-// 19988E: using guessed type int16_t combatDefender_19988E;
 
 
 //----- (0002D1ED) --------------------------------------------------------
@@ -882,20 +842,6 @@ LABEL_134:
   }
   return result;
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 17ED2B: using guessed type _UNKNOWN *off_17ED2B;
-// 17ED3E: using guessed type _UNKNOWN *off_17ED3E;
-// 17EE5B: using guessed type _UNKNOWN *off_17EE5B;
-// 17EEBA: using guessed type _UNKNOWN *off_17EEBA;
-// 18F4B0: using guessed type int dword_18F4B0[];
-// 18F4C0: using guessed type int dword_18F4C0[];
-// 192824: using guessed type int dword_192824;
-// 19283C: using guessed type int dword_19283C;
-// 192864: using guessed type int combatUnits_192864;
-// 19288C: using guessed type int dword_19288C;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199878: using guessed type int16_t combatColony_199878;
 
 
 //----- (0002E2CD) --------------------------------------------------------
@@ -1243,14 +1189,6 @@ LABEL_103:
   while ( (int16_t)v51 < 8 );
   return result;
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 17F803: using guessed type _UNKNOWN *off_17F803;
-// 17F807: using guessed type _UNKNOWN *off_17F807;
-// 17FD1E: using guessed type _UNKNOWN *off_17FD1E;
-// 17FD2D: using guessed type _UNKNOWN *off_17FD2D;
-// 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int combatMissiles_192B14;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (0002E98D) --------------------------------------------------------
@@ -1328,9 +1266,6 @@ void sub_2E98D()
     }
   }
 }
-// 17EEE0: using guessed type _UNKNOWN *off_17EEE0;
-// 192864: using guessed type int combatUnits_192864;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (0002EB0F) --------------------------------------------------------
@@ -1487,8 +1422,6 @@ int sub_2EF51()
   v4 = (int16_t)(3 * combatViewX_1998F0 / 2 + 549);
   return DrawLine_134D2D(v4, (int16_t)(3 * combatViewY_1998F2 / 2 + 392), v4, (int16_t)(3 * combatViewY_1998F2 / 2 + 385), 138);
 }
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
 
 
 //----- (0002F172) --------------------------------------------------------
@@ -1569,14 +1502,6 @@ void sub_2F172()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
   }
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1928A4: using guessed type int dword_1928A4;
-// 192B14: using guessed type int combatMissiles_192B14;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 199878: using guessed type int16_t combatColony_199878;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (0002F382) --------------------------------------------------------
@@ -1593,12 +1518,6 @@ int sub_2F382()
   FlicSetFrame_12B753(dword_19282C, word_1998E4);
   return FlicDraw_12A478(267, 450, dword_19282C);
 }
-// 19282C: using guessed type int dword_19282C;
-// 19987E: using guessed type int16_t word_19987E;
-// 1998C4: using guessed type int16_t word_1998C4;
-// 1998CC: using guessed type int16_t word_1998CC;
-// 1998E4: using guessed type int16_t word_1998E4;
-// 1998EE: using guessed type int16_t word_1998EE;
 
 
 //----- (0002F445) --------------------------------------------------------
@@ -1630,8 +1549,6 @@ int sub_2F445( int a1, int a2, int a3)
   }
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1928A8: using guessed type int dword_1928A8;
 
 
 //----- (0002F4EE) --------------------------------------------------------
@@ -2224,19 +2141,6 @@ LABEL_38:
 // 300FB: inconsistent variable size for '^F0.8'
 // 30174: inconsistent variable size for '^F8.8'
 // 30088: inconsistent variable size for '^100.8'
-// 19283C: using guessed type int dword_19283C;
-// 192840: using guessed type int dword_192840;
-// 19285C: using guessed type int dword_19285C;
-// 192864: using guessed type int combatUnits_192864;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19987A: using guessed type int16_t word_19987A;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199F3A: using guessed type char gameMode_199F3A;
 
 
 #pragma pop_macro("HIWORD")
@@ -3293,62 +3197,6 @@ LABEL_204:
 #undef v123
 #undef v124
 #undef v125
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
-// 17EEE0: using guessed type _UNKNOWN *off_17EEE0;
-// 17F638: using guessed type _UNKNOWN *off_17F638;
-// 17F642: using guessed type int16_t word_17F642;
-// 17F6A1: using guessed type _UNKNOWN *off_17F6A1;
-// 17F6C1: using guessed type int16_t word_17F6C1;
-// 17F803: using guessed type _UNKNOWN *off_17F803;
-// 17F807: using guessed type _UNKNOWN *off_17F807;
-// 17FD0F: using guessed type _UNKNOWN *off_17FD0F;
-// 17FE00: using guessed type int16_t word_17FE00[];
-// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
-// 180024: using guessed type int16_t word_180024[];
-// 192814: using guessed type int dword_192814;
-// 192864: using guessed type int combatUnits_192864;
-// 19292C: using guessed type int dword_19292C;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199878: using guessed type int16_t combatColony_199878;
-// 1998D2: using guessed type int16_t word_1998D2;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A32: using guessed type char byte_199A32;
-// 199A37: using guessed type char byte_199A37;
-// 199A38: using guessed type char byte_199A38;
-// 199A39: using guessed type int16_t word_199A39;
-// 199A43: using guessed type char byte_199A43;
-// 199A44: using guessed type char byte_199A44;
-// 199A45: using guessed type char byte_199A45;
-// 199A46: using guessed type int16_t word_199A46;
-// 199A48: using guessed type int16_t word_199A48;
-// 199A4A: using guessed type int16_t word_199A4A;
-// 199A4D: using guessed type int16_t word_199A4D;
-// 199A5E: using guessed type char byte_199A5E;
-// 199A64: using guessed type int16_t word_199A64;
-// 199A68: using guessed type int16_t word_199A68;
-// 199A6A: using guessed type int16_t word_199A6A;
-// 199ABC: using guessed type int16_t word_199ABC;
-// 199ABE: using guessed type char byte_199ABE;
-// 199ABF: using guessed type int16_t word_199ABF;
-// 199AC1: using guessed type char byte_199AC1;
-// 199AC2: using guessed type char byte_199AC2;
-// 199AC4: using guessed type char byte_199AC4;
-// 199AD2: using guessed type int16_t word_199AD2;
-// 199AD4: using guessed type int16_t word_199AD4;
-// 199ADC: using guessed type int16_t word_199ADC;
-// 199ADE: using guessed type int16_t word_199ADE;
-// 199B10: using guessed type int16_t word_199B10;
-// 199B12: using guessed type int16_t word_199B12;
-// 199B14: using guessed type int16_t word_199B14;
-// 199B46: using guessed type int16_t word_199B46;
-// 19B545: using guessed type char byte_19B545;
-// 19B546: using guessed type char byte_19B546;
-// 19B548: using guessed type char byte_19B548;
-// 19B549: using guessed type char byte_19B549;
-// 19B54A: using guessed type char byte_19B54A;
 
 
 //----- (00031F25) --------------------------------------------------------
@@ -3454,27 +3302,6 @@ void ShipInfoScreen_31F25( int a1)
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 192814: using guessed type int dword_192814;
-// 192824: using guessed type int dword_192824;
-// 19283C: using guessed type int dword_19283C;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 197F9C: using guessed type int ships_197F9C;
-// 19987A: using guessed type int16_t word_19987A;
-// 1998D2: using guessed type int16_t word_1998D2;
-// 199A32: using guessed type char byte_199A32;
-// 199A46: using guessed type int16_t word_199A46;
-// 199A48: using guessed type int16_t word_199A48;
-// 199A4A: using guessed type int16_t word_199A4A;
-// 199ABF: using guessed type int16_t word_199ABF;
-// 19B568: using guessed type int (*dword_19B568)(void);
-// 1A125C: using guessed type char byte_1A125C;
-// 1A125D: using guessed type char byte_1A125D;
-// 1A125E: using guessed type char byte_1A125E;
-// 1A125F: using guessed type char byte_1A125F;
-// 1A1260: using guessed type int dword_1A1260;
 
 
 //----- (00032243) --------------------------------------------------------
@@ -3732,19 +3559,6 @@ LABEL_12:
 #undef v46
 #undef v47
 #undef v48
-// 178CA1: using guessed type int16_t word_178CA1;
-// 178CA3: using guessed type int16_t word_178CA3;
-// 178CA5: using guessed type int16_t word_178CA5;
-// 178CA7: using guessed type int16_t word_178CA7;
-// 178CA9: using guessed type int16_t word_178CA9;
-// 178CAB: using guessed type int16_t word_178CAB;
-// 178CAD: using guessed type int16_t word_178CAD;
-// 178CAF: using guessed type int16_t word_178CAF;
-// 192864: using guessed type int combatUnits_192864;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (00032735) --------------------------------------------------------
@@ -3873,10 +3687,6 @@ void sub_32735()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (000329A4) --------------------------------------------------------
@@ -3905,7 +3715,6 @@ int sub_329A4( int a1, int a2, int a3)
     result += 360;
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00032A20) --------------------------------------------------------
@@ -3945,7 +3754,6 @@ int sub_32A20( int a1, int a2)
     result += 360;
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00032AD1) --------------------------------------------------------
@@ -4092,12 +3900,6 @@ LABEL_23:
     return sub_33DC3((int16_t *)dword_19283C, a4, v21, v4);
   return result;
 }
-// 19283C: using guessed type int dword_19283C;
-// 192840: using guessed type int dword_192840;
-// 192864: using guessed type int combatUnits_192864;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
 
 
 //----- (00032D94) --------------------------------------------------------
@@ -4275,17 +4077,6 @@ void sub_32D94( int a1)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 19283C: using guessed type int dword_19283C;
-// 192864: using guessed type int combatUnits_192864;
-// 193174: using guessed type int lbxCachePool_193174;
-// 19987E: using guessed type int16_t word_19987E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998CE: using guessed type int16_t word_1998CE;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
-// 1998FC: using guessed type int16_t word_1998FC;
 
 
 //----- (00033156) --------------------------------------------------------
@@ -4298,7 +4089,6 @@ _WORD *sub_33156( int a1, _WORD *a2, _WORD *a3)
   GetCombatUnitPicture_32B26(a1, 0, 0, 0);
   return sub_131528((_WORD *)dword_19283C, &v4, &v5, a2, a3);
 }
-// 19283C: using guessed type int dword_19283C;
 
 
 //----- (00033199) --------------------------------------------------------
@@ -4374,18 +4164,6 @@ LABEL_8:
   }
   return FlicDraw_12A478(a1, a2, dword_192824);
 }
-// 192824: using guessed type int dword_192824;
-// 19283C: using guessed type int dword_19283C;
-// 199A30: using guessed type int16_t word_199A30;
-// 199A38: using guessed type char byte_199A38;
-// 19B544: using guessed type char byte_19B544;
-// 19B545: using guessed type char byte_19B545;
-// 19B546: using guessed type char byte_19B546;
-// 19B547: using guessed type char byte_19B547;
-// 19B548: using guessed type char byte_19B548;
-// 19B549: using guessed type char byte_19B549;
-// 19B54A: using guessed type char byte_19B54A;
-// 19B54B: using guessed type char byte_19B54B;
 
 
 //----- (00033543) --------------------------------------------------------
@@ -4555,11 +4333,6 @@ LABEL_8:
   }
   return a3;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 199878: using guessed type int16_t combatColony_199878;
-// 19988E: using guessed type int16_t combatDefender_19988E;
 
 
 //----- (00033B19) --------------------------------------------------------
@@ -4631,11 +4404,6 @@ LABEL_7:
 LABEL_17:
   return v9;   /* wave 184: 33AFC mov eax, ebx */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 199878: using guessed type int16_t combatColony_199878;
-// 19988E: using guessed type int16_t combatDefender_19988E;
 
 
 //----- (00033C05) --------------------------------------------------------
@@ -4681,15 +4449,6 @@ int SelectCombatUnit_33C05( int a1)
   RedrawCombatScreen_2C601(0, 1);
   return AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 18C9A8: using guessed type int16_t word_18C9A8[4979];
-// 192864: using guessed type int combatUnits_192864;
-// 1998D2: using guessed type int16_t word_1998D2;
-// 1998D6: using guessed type int16_t word_1998D6;
-// 1998F4: using guessed type int16_t word_1998F4;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
-// 199B12: using guessed type int16_t word_199B12;
 
 
 //----- (00033CFA) --------------------------------------------------------
@@ -4726,8 +4485,6 @@ int16_t *sub_33CFA( int a1)
   }
   return &textBuffer_18FF78;
 }
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 18FF78: using guessed type int16_t textBuffer_18FF78;
 
 
 //----- (00033DC3) --------------------------------------------------------
@@ -4834,7 +4591,6 @@ LABEL_7:
   }
   return result;
 }
-// 192820: using guessed type int dword_192820;
 
 
 //----- (00033F60) --------------------------------------------------------
@@ -4950,15 +4706,6 @@ int sub_33F60( int a1, int a2, int a3, int a4)
   sub_A94A1();
   return sub_112C96(v16, 10);
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// AD7F5: using guessed type int sub_AD7F5(_DWORD, _DWORD, _DWORD);
-// 17F815: using guessed type int16_t word_17F815[];
-// 19285C: using guessed type int dword_19285C;
-// 192864: using guessed type int combatUnits_192864;
-// 193174: using guessed type int lbxCachePool_193174;
-// 19987E: using guessed type int16_t word_19987E;
-// 1998CE: using guessed type int16_t word_1998CE;
 
 
 //----- (00034286) --------------------------------------------------------
@@ -5195,10 +4942,6 @@ LABEL_19:
   }
   return v3;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 199878: using guessed type int16_t combatColony_199878;
 
 
 //----- (00034543) --------------------------------------------------------
@@ -5220,9 +4963,6 @@ int GetCombatUnitScreenPos_34543( int a1, _WORD *a2, _WORD *a3)
   *a3 = result + v7;
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
 
 
 //----- (0003459E) --------------------------------------------------------
@@ -5311,9 +5051,6 @@ void sub_3459E(int a1, int a2)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x2E981 je epilog funkce */
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 192864: using guessed type int combatUnits_192864;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (00034921) --------------------------------------------------------
@@ -5358,20 +5095,6 @@ int sub_34921()
   }
   return FlicDraw_12A478(v1, v0, v2);
 }
-// 192818: using guessed type int dword_192818;
-// 19281C: using guessed type int dword_19281C;
-// 192828: using guessed type int dword_192828;
-// 192830: using guessed type int dword_192830;
-// 192838: using guessed type int dword_192838;
-// 192848: using guessed type int dword_192848;
-// 192860: using guessed type int dword_192860;
-// 19286C: using guessed type int dword_19286C;
-// 192870: using guessed type int dword_192870;
-// 192874: using guessed type int dword_192874;
-// 199876: using guessed type int16_t word_199876;
-// 1998D4: using guessed type int16_t word_1998D4;
-// 1998D6: using guessed type int16_t word_1998D6;
-// 199900: using guessed type int16_t word_199900;
 
 
 //----- (00034AB6) --------------------------------------------------------
@@ -5433,12 +5156,6 @@ void sub_34AB6()
 }
 // 34BCB: v7 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 34BCD: v8 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 18C9A8: using guessed type int16_t word_18C9A8[4979];
-// 192864: using guessed type int combatUnits_192864;
-// 1998CA: using guessed type int16_t word_1998CA;
-// 1998F0: using guessed type int16_t combatViewX_1998F0;
-// 1998F2: using guessed type int16_t combatViewY_1998F2;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (00034C42) --------------------------------------------------------
@@ -5522,21 +5239,6 @@ void sub_34C42(int a1, int a2)
   RedrawCombatScreen_2C601(0, a2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 192818: using guessed type int dword_192818;
-// 19282C: using guessed type int dword_19282C;
-// 192848: using guessed type int dword_192848;
-// 19284C: using guessed type int dword_19284C;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199876: using guessed type int16_t word_199876;
-// 19987E: using guessed type int16_t word_19987E;
-// 1998C4: using guessed type int16_t word_1998C4;
-// 1998CC: using guessed type int16_t word_1998CC;
-// 1998D6: using guessed type int16_t word_1998D6;
-// 1998E4: using guessed type int16_t word_1998E4;
-// 1998EE: using guessed type int16_t word_1998EE;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
 
 
 //----- (00034EC8) --------------------------------------------------------
@@ -5557,12 +5259,6 @@ void DrawCombatSliderDialog_34EC8()
   DrawLine_134D2D((int16_t)(216 * (word_19B56E - word_19B570) / (word_19B56C - word_19B570) + 186), 253,
              (int16_t)(216 * (word_19B56E - word_19B570) / (word_19B56C - word_19B570) + 186), 263, 0);   /* wave 184: 34FBE jmp 2F166 */
 }
-// 103915: using guessed type _DWORD PrintWrappedTextEx_103915(int16_t);
-// 193174: using guessed type int lbxCachePool_193174;
-// 19B554: using guessed type int dword_19B554;
-// 19B56C: using guessed type int16_t word_19B56C;
-// 19B56E: using guessed type int16_t word_19B56E;
-// 19B570: using guessed type int16_t word_19B570;
 
 
 //----- (00034FC3) --------------------------------------------------------
@@ -5658,18 +5354,6 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   *a4 = word_19B56E;
   return v23;
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 192ED4: using guessed type int mainPool_192ED4;
-// 1998F8: using guessed type int16_t curCombatUnit_1998F8;
-// 19B554: using guessed type int dword_19B554;
-// 19B558: using guessed type int dword_19B558;
-// 19B55C: using guessed type int dword_19B55C;
-// 19B560: using guessed type int dword_19B560;
-// 19B564: using guessed type int dword_19B564;
-// 19B56C: using guessed type int16_t word_19B56C;
-// 19B56E: using guessed type int16_t word_19B56E;
-// 19B570: using guessed type int16_t word_19B570;
 
 
 //----- (00035251) --------------------------------------------------------
@@ -5974,10 +5658,6 @@ LABEL_72:
   }
   return v48;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
-// 1998CA: using guessed type int16_t word_1998CA;
-// 1998FE: using guessed type int16_t word_1998FE;
 
 
 //----- (00035821) --------------------------------------------------------
@@ -6163,12 +5843,6 @@ LABEL_24:
   *v8 = result;
   return result;
 }
-// 17F642: using guessed type int16_t word_17F642;
-// 180024: using guessed type int16_t word_180024[];
-// 1800FC: using guessed type int16_t word_1800FC;
-// 180120: using guessed type int16_t word_180120;
-// 180144: using guessed type int16_t word_180144;
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00035C3A) --------------------------------------------------------
@@ -6207,8 +5881,6 @@ int16_t sub_35C7F( int a1)
   else
     return 0;
 }
-// 17FE00: using guessed type int16_t word_17FE00[];
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00035CAD) --------------------------------------------------------
@@ -6217,8 +5889,6 @@ int16_t sub_35CAD( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return word_17D174[4 * *(uint8_t *)(combatUnits_192864 + 313 * a1 + 172)];
 }
-// 17D174: using guessed type int16_t word_17D174[];
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00035D0D) --------------------------------------------------------
@@ -6260,8 +5930,6 @@ int sub_35D0D( int a1, int a2)
     v18 = *(int8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2213);
   return v_di + v10 + v14 + v_bx + v18;   /* 35DFA */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00035E0C) --------------------------------------------------------
@@ -6290,8 +5958,6 @@ int sub_35E0C( int a1)
   }
   return v2;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00035E6A) --------------------------------------------------------
@@ -6311,7 +5977,6 @@ int sub_35E6A( int a1)
     return 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v1) + 1) / 2;
   return v3;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00035EAE) --------------------------------------------------------
@@ -6340,8 +6005,6 @@ int sub_35EAE( int a1)
   }
   return v2;   /* wave 181: tail loc_35E63 `mov     eax, ebx` */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00035F0A) --------------------------------------------------------
@@ -6360,9 +6023,6 @@ int sub_35F0A()
   word_199224[combatDefender_19988E] = v2 + 100;
   return result;
 }
-// 199224: using guessed type int16_t word_199224[15];
-// 19988E: using guessed type int16_t combatDefender_19988E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
 
 
 //----- (00035F4D) --------------------------------------------------------
@@ -6380,7 +6040,6 @@ int sub_35F4D( int a1)
     return 15 * ((int16_t)GetLeaderLevelForPlayer_94951(a1) + 1) / 2;
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00035F7E) --------------------------------------------------------
@@ -6409,8 +6068,6 @@ int sub_35F7E( int a1)
   }
   return v2;   /* wave 181: tail loc_35E63 `mov     eax, ebx` */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00035FDA) --------------------------------------------------------
@@ -6439,8 +6096,6 @@ int sub_35FDA( int a1)
   }
   return v2;   /* wave 181: tail loc_35E63 `mov     eax, ebx` */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00036036) --------------------------------------------------------
@@ -6457,7 +6112,6 @@ int sub_36036( int a1)
     return 3 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0003607A) --------------------------------------------------------
@@ -6475,7 +6129,6 @@ int sub_3607A( int a1)
     return 3 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000360AA) --------------------------------------------------------
@@ -6504,8 +6157,6 @@ int sub_360AA( int a1)
   }
   return v2;   /* wave 181: tail loc_35E63 `mov     eax, ebx` */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00036106) --------------------------------------------------------
@@ -6523,7 +6174,6 @@ int sub_36106( int a1)
     return 3 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00036139) --------------------------------------------------------
@@ -6581,8 +6231,6 @@ int sub_36139( int a1, int a2, int16_t *a3)
     return v3;
   }
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00036266) --------------------------------------------------------
@@ -6671,10 +6319,6 @@ int sub_36266(int a1)
   }
   return v13 + v2 + v0 + v1;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 19988E: using guessed type int16_t combatDefender_19988E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00036470) --------------------------------------------------------
@@ -6785,10 +6429,6 @@ void CalcDesignCombatStats_36470(int a1)
   qmemcpy((void *)(a1 + 256), (void *)(a1 + 202), 0x36u);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x3638A je epilog funkce */
 }
-// 17EEE8: using guessed type int16_t word_17EEE8;
-// 180028: using guessed type int16_t word_180028[];
-// 18002A: using guessed type int16_t word_18002A[];
-// 18002C: using guessed type int16_t word_18002C[];
 
 
 //----- (000366AF) --------------------------------------------------------
@@ -6805,7 +6445,6 @@ int sub_366AF( int a1, int a2)
     *(_BYTE *)(result + 175) -= a2;
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (000366DD) --------------------------------------------------------
@@ -6824,8 +6463,6 @@ int sub_366DD( int a1)
   v_ax = v_s[32] < 8u ? *(int8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2214) : 0;
   return v4 + v_di + v_si + v_dx + v_ax;   /* 3676D */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0003677D) --------------------------------------------------------
@@ -6843,7 +6480,6 @@ int sub_3677D( int a1)
     return 15 * ((int16_t)GetLeaderLevelForPlayer_94951(a1) + 1) / 2;
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000367AE) --------------------------------------------------------
@@ -6861,7 +6497,6 @@ int sub_367AE( int a1)
     return 15 * ((int16_t)GetLeaderLevelForPlayer_94951(a1) + 1) / 2;
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (000367DF) --------------------------------------------------------
@@ -6879,7 +6514,6 @@ int sub_367DF( int a1)
     return 15 * ((int16_t)GetLeaderLevelForPlayer_94951(a1) + 1) / 2;
   return 0;
 }
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (00036810) --------------------------------------------------------
@@ -7011,8 +6645,6 @@ int sub_36810( int a1, _WORD *a2, _WORD *a3, int a4, int a5, int a6, int a7)
   }
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00036A63) --------------------------------------------------------
@@ -7065,7 +6697,6 @@ int sub_36A63( int a1, int a2, _WORD *a3)
   }
   return v4;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00036B46) --------------------------------------------------------
@@ -7117,7 +6748,6 @@ int16_t sub_36B64( int a1)
   while ( (int16_t)v5 < 8 );
   return *(_WORD *)(v6 + 308) + v3;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00036BE2) --------------------------------------------------------
@@ -7149,7 +6779,6 @@ int16_t sub_36BE2( int a1)
   while ( (int16_t)v5 < 8 );
   return *(_WORD *)(v6 + 254) + v3;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00036C60) --------------------------------------------------------
@@ -7279,9 +6908,6 @@ LABEL_150_36E67:
   }
   return v7;
 }
-// 38B5E: using guessed type _DWORD sub_38B5E(_DWORD, _DWORD, int16_t);
-// 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int combatMissiles_192B14;
 
 
 //----- (00036ED1) --------------------------------------------------------
@@ -7400,8 +7026,6 @@ void sub_36ED1( int a1, int a2, int a3, int a4, int a5)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x3581B je epilog funkce */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00037173) --------------------------------------------------------
@@ -7457,8 +7081,6 @@ int sub_37173( int a1)
     }
   }
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00037254) --------------------------------------------------------
@@ -7491,7 +7113,6 @@ int sub_37254( int a1, int a2)
   }
   return v3 ? v4 : -1;   /* wave 184: 372B6 mov eax, ecx */
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (000372BD) --------------------------------------------------------
@@ -7503,7 +7124,6 @@ int sub_372BD( int a1, _WORD *a2)
   LoadKenText_58F1E(41, v4, 80);
   return CombatSliderDialog_34FC3(0, (*(uint8_t *)(313 * a1 + combatUnits_192864 + 175) + 1) / 2, (int)v4, a2);
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00037308) --------------------------------------------------------
@@ -7717,18 +7337,6 @@ void sub_37308(int a1, int a2, int a3, int a4)
 // 37391: inconsistent variable size for '^400.8'
 // 3751A: inconsistent variable size for '^400.8'
 // 37D92: inconsistent variable size for '^400.8'
-// A5EBC: using guessed type int sub_A5EBC(_DWORD, _DWORD, _DWORD);
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 178CE6: using guessed type _UNKNOWN *off_178CE6;
-// 17EEE0: using guessed type _UNKNOWN *off_17EEE0;
-// 17F803: using guessed type _UNKNOWN *off_17F803;
-// 17F807: using guessed type _UNKNOWN *off_17F807;
-// 192864: using guessed type int combatUnits_192864;
-// 192B10: using guessed type int16_t word_192B10[];
-// 192B12: using guessed type int16_t word_192B12;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 199900: using guessed type int16_t word_199900;
 
 
 //----- (00037DA8) --------------------------------------------------------
@@ -7856,13 +7464,6 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
 // 37EC7: inconsistent variable size for '^3A0.16'
 // 37EDF: inconsistent variable size for '^3B0.8'
 // 37EB9: inconsistent variable size for '^3B8.8'
-// A5EBC: using guessed type int sub_A5EBC(_DWORD, _DWORD, _DWORD);
-// 192864: using guessed type int combatUnits_192864;
-// 192B10: using guessed type int16_t word_192B10[];
-// 192B12: using guessed type int16_t word_192B12;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 199900: using guessed type int16_t word_199900;
 
 
 //----- (00038312) --------------------------------------------------------
@@ -7944,15 +7545,6 @@ int sub_38312( int a1, int a2, int a3)
   ++word_1998EA;
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 19296C: using guessed type int16_t word_19296C[];
-// 19296E: using guessed type int16_t word_19296E[209];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 197F9C: using guessed type int ships_197F9C;
-// 19988E: using guessed type int16_t combatDefender_19988E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998D8: using guessed type int16_t word_1998D8;
-// 1998EA: using guessed type int16_t word_1998EA;
 
 
 //----- (000384A8) --------------------------------------------------------
@@ -8064,8 +7656,6 @@ int sub_384A8( int a1, _WORD *a2, _WORD *a3)
   }
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00038656) --------------------------------------------------------
@@ -8089,8 +7679,6 @@ int16_t sub_38656( int a1)
     return 15 * word_18002A[18 * *(uint8_t *)(v1 + combatUnits_192864 + 37)];
   return result;
 }
-// 18002A: using guessed type int16_t word_18002A[];
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (0003868F) --------------------------------------------------------
@@ -8187,11 +7775,6 @@ LABEL_21:
   v16 = 0;
   goto LABEL_21;
 }
-// 180EC8: using guessed type int16_t word_180EC8[6];
-// 192844: using guessed type int dword_192844;
-// 192864: using guessed type int combatUnits_192864;
-// 1998A2: using guessed type int16_t word_1998A2;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (0003883A) --------------------------------------------------------
@@ -8200,7 +7783,6 @@ int sub_3883A( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return GetBit_1276F0(313 * a1 + combatUnits_192864 + 72, 2u);
 }
-// 192864: using guessed type int combatUnits_192864;
 
 
 //----- (00038858) --------------------------------------------------------
@@ -8209,6 +7791,5 @@ int sub_38858( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return SetBit_127712(313 * a1 + combatUnits_192864 + 72, 2u);
 }
-// 192864: using guessed type int combatUnits_192864;
 
 

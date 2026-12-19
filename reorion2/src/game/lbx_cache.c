@@ -25,8 +25,6 @@ int sub_1278A3()
   dword_184580 = 0;
   return 1;
 }
-// 184580: using guessed type int dword_184580;
-// 1BC28C: using guessed type int dword_1BC28C;
 
 
 //----- (00127969) --------------------------------------------------------
@@ -42,9 +40,6 @@ int sub_127969()
   }
   return result;
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 1BC280: using guessed type int dword_1BC280;
-// 1BC28C: using guessed type int dword_1BC28C;
 
 
 //----- (001279AF) --------------------------------------------------------
@@ -90,11 +85,6 @@ _DWORD *sub_1279AF(int a1, int a2)
   dword_1BC284 = v3;
   return v4 + 3;
 }
-// 1BC280: using guessed type int dword_1BC280;
-// 1BC284: using guessed type int dword_1BC284;
-// 1BC288: using guessed type int dword_1BC288;
-// 1BC28C: using guessed type int dword_1BC28C;
-// 1BC290: using guessed type int16_t word_1BC290;
 
 
 //----- (00127C27) --------------------------------------------------------
@@ -193,13 +183,6 @@ int LbxCacheLoad_127C27(int a1, int a2, int a3)
   }
 }
 // 127CDE: v10 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 13C896: using guessed type int stricmp(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184580: using guessed type int dword_184580;
-// 1BC284: using guessed type int dword_1BC284;
-// 1BC288: using guessed type int dword_1BC288;
-// 1BC28C: using guessed type int dword_1BC28C;
-// 1BC290: using guessed type int16_t word_1BC290;
 
 
 //----- (0012816C) --------------------------------------------------------
@@ -313,18 +296,6 @@ _DWORD *sub_12816C_131(int a1, int a2, int a3, int *a4)
   fread(v13, v11, 1, dword_1BC26C);
   return v13;
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13C896: using guessed type int stricmp(_DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184576: using guessed type int dword_184576;
-// 1BBA6E: using guessed type int16_t word_1BBA6E;
-// 1BBA74: using guessed type int dword_1BBA74[];
-// 1BBA78: using guessed type int dword_1BBA78[509];
-// 1BC26C: using guessed type int dword_1BC26C;
-// 1BC28C: using guessed type int dword_1BC28C;
 
 
 //----- (0012857C) --------------------------------------------------------
@@ -356,7 +327,6 @@ int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5)
   }
   return result;
 }
-// 1BC28C: using guessed type int dword_1BC28C;
 
 
 //----- (001286BB) --------------------------------------------------------
@@ -386,6 +356,5 @@ int sub_1286BB(int *a1, _DWORD *a2)
   }
   return result;
 }
-// 1BC28C: using guessed type int dword_1BC28C;
 
 

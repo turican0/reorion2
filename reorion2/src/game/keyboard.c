@@ -8,7 +8,6 @@ void MarkTime_12C2A0()
 {
   markedTime_1845DC = PortGr_Value(0, PortDos_BiosTick()); // vlna 15: drive MEMORY[0x46C] (BIOS tick); wave 183: GAMEPLAY point
 }
-// 1845DC: using guessed type int markedTime_1845DC;
 
 
 //----- (0012C2C6) --------------------------------------------------------
@@ -29,7 +28,6 @@ int ReleaseTime_12C2C6_131(int result)
     PortVga_WaitVsyncSlow();
   return result;
 }
-// 1845DC: using guessed type int markedTime_1845DC;
 
 
 //----- (0012C2E1) --------------------------------------------------------
@@ -42,10 +40,6 @@ int ReadKey_12C2E1()
   keyAvailable_1BC2E4 = keyBufferRead_1BC2E3 != keyBufferWrite_1BC2E2;
   return (int)PortGr_Value(17, (uint32_t)v1);   /* wave 183: GAMEPLAY point */
 }
-// 1BC2AC: using guessed type int keyBuffer_1BC2AC[10];
-// 1BC2E2: using guessed type char keyBufferWrite_1BC2E2;
-// 1BC2E3: using guessed type char keyBufferRead_1BC2E3;
-// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C35B) --------------------------------------------------------
@@ -53,8 +47,6 @@ int PeekKey_12C35B()
 {
   return (int)PortGr_Value(18, (uint32_t)keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3]);   /* wave 183: GAMEPLAY point */
 }
-// 1BC2AC: using guessed type int keyBuffer_1BC2AC[10];
-// 1BC2E3: using guessed type char keyBufferRead_1BC2E3;
 
 
 //----- (0012C392) --------------------------------------------------------
@@ -87,7 +79,6 @@ char KeyPressed_12C392()
   keyAvailable_1BC2E4 = 0;
   return (char)PortGr_Value(16, 1);
 }
-// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C3D3) --------------------------------------------------------
@@ -95,8 +86,6 @@ _BOOL1 sub_12C3D3()
 {
   return *(_WORD *)dword_1BC2D8 != *(_WORD *)dword_1BC2D4;
 }
-// 1BC2D4: using guessed type int dword_1BC2D4;
-// 1BC2D8: using guessed type int dword_1BC2D8;
 
 
 //----- (0012C420) --------------------------------------------------------
@@ -123,8 +112,6 @@ void InstallKeyboardIsr_12C420(int a1, int a2)
   dword_1BC2D4 = 1052;
   sub_144A48();
 }
-// 1BC2D4: using guessed type int dword_1BC2D4;
-// 1BC2D8: using guessed type int dword_1BC2D8;
 
 
 //----- (0012C493) --------------------------------------------------------
@@ -144,11 +131,7 @@ void KeyboardIsr_12C4D8()
   ((void (*)(void))_GETDS)();
 }
 // 1BC2DC: invalid function type '?' has been ignored
-// 1BC2D4: using guessed type int dword_1BC2D4;
-// 1BC2D8: using guessed type int dword_1BC2D8;
 // 1BC2DC: savedKeyboardVector_1BC2DC (puvodne guessed ukazatel na funkci)
-// 1BC2E2: using guessed type char keyBufferWrite_1BC2E2;
-// 1BC2E4: using guessed type char keyAvailable_1BC2E4;
 
 
 //----- (0012C574) --------------------------------------------------------

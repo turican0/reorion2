@@ -36,8 +36,6 @@ int LoadPalette_1205E6( int a1, int a2, int a3)
   dword_1BB900 = (int)(v4 + 256);
   return MarkPaletteChanged_1318D4(a2, a3);
 }
-// 1B3E78: using guessed type int dword_1B3E78;
-// 1BB900: using guessed type int dword_1BB900;
 
 
 //----- (0012066F) --------------------------------------------------------
@@ -66,7 +64,6 @@ int GetStringWidth_12066F(int a1)
   }
   return v5;
 }
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
 
 
 //----- (00120705) --------------------------------------------------------
@@ -98,18 +95,6 @@ int16_t sub_120705(int a1, int a2)
   }
   return result;
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B3EA4: using guessed type int16_t word_1B3EA4;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B3FA8: using guessed type int dword_1B3FA8[256];
-// 1B43A8: using guessed type int16_t word_1B43A8[8];
-// 1B43B8: using guessed type int16_t word_1B43B8[];
-// 1B43C8: using guessed type int16_t word_1B43C8[8];
-// 1B49D8: using guessed type int dword_1B49D8[406];
-// 1B61E4: using guessed type int fontIndex_1B61E4;
 
 
 //----- (00120940) --------------------------------------------------------
@@ -141,18 +126,6 @@ int16_t sub_120940(int a1, int a2)
   }
   return result;
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B3EA4: using guessed type int16_t word_1B3EA4;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B3FA8: using guessed type int dword_1B3FA8[256];
-// 1B43A8: using guessed type int16_t word_1B43A8[8];
-// 1B43B8: using guessed type int16_t word_1B43B8[];
-// 1B43C8: using guessed type int16_t word_1B43C8[8];
-// 1B49D8: using guessed type int dword_1B49D8[406];
-// 1B61E4: using guessed type int fontIndex_1B61E4;
 
 
 //----- (00120BB5) --------------------------------------------------------
@@ -204,19 +177,6 @@ int SetFontStyle_120BB5(int a1, int a2)
   // ne posun baze, ale uplne jina tabulka.
   return memcpy(dword_1B3FA8, &dword_1B49D8[256 * a1], 1024);
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B3EA4: using guessed type int16_t word_1B3EA4;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B3FA8: using guessed type int dword_1B3FA8[256];
-// 1B43A8: using guessed type int16_t word_1B43A8[8];
-// 1B43B8: using guessed type int16_t word_1B43B8[];
-// 1B43C8: using guessed type int16_t word_1B43C8[8];
-// 1B49D8: using guessed type int dword_1B49D8[406];
-// 1B61E4: using guessed type int fontIndex_1B61E4;
 
 
 //----- (00120CCB) --------------------------------------------------------
@@ -228,7 +188,6 @@ int SetFontStyleShadow_120CCB( int a1, int a2)
   fontEffect_1B3E86 = 1;
   return result;
 }
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120D05) --------------------------------------------------------
@@ -240,7 +199,6 @@ int sub_120D05( int a1, int a2)
   fontEffect_1B3E86 = 2;
   return result;
 }
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120D79) --------------------------------------------------------
@@ -252,7 +210,6 @@ int SetFontStyleOutline_120D79( int a1, int a2)
   fontEffect_1B3E86 = 4;
   return result;
 }
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120DB3) --------------------------------------------------------
@@ -264,7 +221,6 @@ int sub_120DB3( int a1, int a2)
   fontEffect_1B3E86 = 5;
   return result;
 }
-// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120DED) --------------------------------------------------------
@@ -277,8 +233,6 @@ int SetFontEffectColors_120DED( int a1, int a2)
   word_18450E = a2;
   return result;
 }
-// 18450C: using guessed type int16_t word_18450C;
-// 18450E: using guessed type int16_t word_18450E;
 
 
 //----- (00120E24) --------------------------------------------------------
@@ -294,9 +248,6 @@ int SetFontLineSpacing_120E24(int a1)
   HIWORD(fontHeight_1B3E82) = result;
   return result;
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
 
 
 //----- (00120E60) --------------------------------------------------------
@@ -305,7 +256,6 @@ char sub_120E60( int result)
   byte_1B3EC8 = result;
   return result;
 }
-// 1B3EC8: using guessed type char byte_1B3EC8;
 
 
 //----- (00120E8C) --------------------------------------------------------
@@ -314,7 +264,6 @@ int16_t SetFontCharSpacing_120E8C( int result)
   fontCharSpacing_1B3EA6 = result;
   return result;
 }
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
 
 
 //----- (00120EB9) --------------------------------------------------------
@@ -374,7 +323,6 @@ int PrintNumber_12102B(int a1, int a2, int a3, int a4)
   itoa(a3, v5, 10, a4);
   return Print_1212B3(v8, v7, (int)v5);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 
 
 //----- (001210B7) --------------------------------------------------------
@@ -417,7 +365,6 @@ int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
   itoa(a3, v5, 10, a4);
   return PrintRight_1210B7(v8, v7, (int)v5);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 
 
 //----- (00121199) --------------------------------------------------------
@@ -434,7 +381,6 @@ int PrintNumberCentered_121199(int a1, int a2, int a3, int a4)
   itoa(a3, v5, 10, a4);
   return PrintCentered_1210FD(v8, v7, (int)v5);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 
 
 //----- (0012126B) --------------------------------------------------------
@@ -605,14 +551,6 @@ int PrintDisplay_1212EB( int a1, int a2, int a3, int a4)
   return result;
 }
 // 1212EB: could not find valid save-restore pair for ebx
-// 18450C: using guessed type int16_t word_18450C;
-// 18450E: using guessed type int16_t word_18450E;
-// 184510: using guessed type int dword_184510;
-// 184532: using guessed type int dword_184532;
-// 184536: using guessed type int dword_184536;
-// 1845D4: using guessed type char *;
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00121814) --------------------------------------------------------
@@ -740,11 +678,6 @@ LABEL_66:
 // 121AE3: v11 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 121AF0: v8 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 121AF0: v9 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 184510: using guessed type int dword_184510;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B61E0: using guessed type int dword_1B61E0;
-// 1B61E4: using guessed type int fontIndex_1B61E4;
-// 1B61E8: using guessed type int dword_1B61E8;
 
 
 //----- (00121B40) --------------------------------------------------------
@@ -820,10 +753,6 @@ int16_t sub_121C24(int a1, int a2, int a3, int a4)
   DebugPrintAt_121F7B(v11 + v9 + 1, v6, (int)v5);
   return sub_120705(v13, v12);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1B61E0: using guessed type int dword_1B61E0;
-// 1B61E4: using guessed type int fontIndex_1B61E4;
-// 1B61E8: using guessed type int dword_1B61E8;
 
 
 //----- (00121CE5) --------------------------------------------------------
@@ -847,7 +776,6 @@ int16_t sub_121D19(int a1, int a2, int a3, int a4)
   itoa(a3, v5, 10, a4);
   return DebugPrintAt_121F7B(v6, v8, (int)v5);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 
 
 //----- (00121DEB) --------------------------------------------------------
@@ -880,11 +808,6 @@ int DrawChar_121DEB(int a1, int a2, unsigned int a3)
   WORD2(v3) = fontCharSpacing_1B3EA6;
   return a1 + (uint8_t)byte_1B3EA8[a3] + HIDWORD(v3);
 }
-// 184532: using guessed type int dword_184532;
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (00121E85) --------------------------------------------------------
@@ -906,11 +829,6 @@ int sub_121E85(int a1, int a2, unsigned int a3)
   WORD2(v3) = fontCharSpacing_1B3EA6;
   return a1 + (uint8_t)byte_1B3EA8[a3] + HIDWORD(v3);
 }
-// 184532: using guessed type int dword_184532;
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (00121F7B) --------------------------------------------------------
@@ -967,16 +885,6 @@ int16_t DebugPrintAt_121F7B( int a1, int a2, int a3)
   }
   return result;
 }
-// 184510: using guessed type int dword_184510;
-// 184530: using guessed type int64_t;
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B61E0: using guessed type int dword_1B61E0;
-// 1B61E4: using guessed type int fontIndex_1B61E4;
-// 1B61E8: using guessed type int dword_1B61E8;
-// 1B922A: using guessed type char byte_1B922A;
-// 1BBA28: using guessed type int dword_1BBA28;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
 
 
 //----- (00122119) --------------------------------------------------------
@@ -1015,7 +923,6 @@ int16_t GetFontIndex_122201()
 {
   return HIWORD(fontIndex_1B61E4);
 }
-// 1B61E4: using guessed type int fontIndex_1B61E4;
 
 
 //----- (0012222E) --------------------------------------------------------
@@ -1030,7 +937,6 @@ int16_t GetFontHeight_122259()
 {
   return HIWORD(fontHeight_1B3E82);
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
 
 
 //----- (00122286) --------------------------------------------------------
@@ -1038,7 +944,6 @@ int16_t sub_122286()
 {
   return word_1B3EA4;
 }
-// 1B3EA4: using guessed type int16_t word_1B3EA4;
 
 
 //----- (001222B3) --------------------------------------------------------
@@ -1181,13 +1086,6 @@ LABEL_60:
 // 1225DA: v11 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 1225E7: v8 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 1225E7: v9 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B61E0: using guessed type int dword_1B61E0;
-// 1B61E4: using guessed type int fontIndex_1B61E4;
-// 1B61E8: using guessed type int dword_1B61E8;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (0012260F) --------------------------------------------------------
@@ -1266,11 +1164,6 @@ int sub_12260F(int a1, int a2, unsigned int a3)
   }
   return a1;
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (001227EC) --------------------------------------------------------
@@ -1335,13 +1228,6 @@ int sub_1227EC(int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7)
   }
   return a1 + (uint8_t)byte_1B3EA8[a3];
 }
-// 184532: using guessed type int dword_184532;
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B3E78: using guessed type int dword_1B3E78;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B3FA8: using guessed type int dword_1B3FA8[256];
-// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (0012297B) --------------------------------------------------------
@@ -1438,11 +1324,6 @@ char PrintToBitmapDisplay_122AAB( int a1, int a2, int a3, int a4, int a5)
   return sub_122D8A(a1, a2, a3, 1, a4, (int16_t *)a5);
 }
 // 122AAB: could not find valid save-restore pair for ebx
-// 18450C: using guessed type int16_t word_18450C;
-// 18450E: using guessed type int16_t word_18450E;
-// 184510: using guessed type int dword_184510;
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00122D8A) --------------------------------------------------------
@@ -1570,11 +1451,6 @@ LABEL_56:
   return v6;
 }
 // 122FA5: conditional instruction was optimized away because %var_44.1==1
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B61E0: using guessed type int dword_1B61E0;
-// 1B61E4: using guessed type int fontIndex_1B61E4;
-// 1B61E8: using guessed type int dword_1B61E8;
 
 
 //----- (00123070) --------------------------------------------------------
@@ -1625,8 +1501,6 @@ int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4)
   }
   return result;
 }
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
 
 
 //----- (001231B1) --------------------------------------------------------
@@ -1748,12 +1622,6 @@ int sub_1231B1(
   }
   return a1 + (uint8_t)byte_1B3EA8[a3];
 }
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B3E78: using guessed type int dword_1B3E78;
-// 1B3EA0: using guessed type int16_t word_1B3EA0;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1B3FA8: using guessed type int dword_1B3FA8[256];
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00123387) --------------------------------------------------------
@@ -1762,6 +1630,5 @@ int16_t sub_123387( int result)
   HIWORD(dword_1B61E8) = result;
   return result;
 }
-// 1B61E8: using guessed type int dword_1B61E8;
 
 

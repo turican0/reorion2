@@ -41,7 +41,6 @@ void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vra
   InitMouse_123491();
   PortDebug_Checkpoint("RunGame.after_MouseInit", 0);
 }
-// 144906: using guessed type int atexit(_DWORD);
 
 
 //----- (00113DBD) --------------------------------------------------------
@@ -60,7 +59,6 @@ int ShutdownSystems_113DBD()
   dword_184460 = 1;
   return result;
 }
-// 184460: using guessed type int dword_184460;
 
 
 //----- (00113E08) --------------------------------------------------------
@@ -75,8 +73,5 @@ int sub_113E08(int a1, int a2)
   MemSet_127678((char *)(16 * dword_1B06F8), 0x2000u, 0);
   return result;
 }
-// 1B06F8: using guessed type int dword_1B06F8;
-// 1B06FC: using guessed type int dword_1B06FC;
-// 1B0700: using guessed type int16_t word_1B0700;
 
 

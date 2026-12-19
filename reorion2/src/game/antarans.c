@@ -24,10 +24,6 @@ void UpdateAntarans_63D92( int a1)
       dword_1991B1 = stardate_192FD8;
   }
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 199174: using guessed type int16_t word_199174;
-// 1991B1: using guessed type int dword_1991B1;
-// 19B89A: using guessed type char byte_19B89A;
 
 
 //----- (00063DDA) --------------------------------------------------------
@@ -49,7 +45,6 @@ int sub_63DDA()
   while ( (int16_t)v1 < 9 );
   return v0;
 }
-// 19917A: using guessed type int16_t word_19917A[4];
 
 
 //----- (00063E4C) --------------------------------------------------------
@@ -64,7 +59,6 @@ int sub_63E4C_131()
     return 100;
   return result;
 }
-// 199CB5: using guessed type char byte_199CB5;
 
 
 //----- (00063E73) --------------------------------------------------------
@@ -87,7 +81,6 @@ int sub_63E73()
   while ( (int16_t)v1 < 9 );
   return v0;
 }
-// 19918C: using guessed type int16_t word_19918C[9];
 
 
 //----- (00063E9E) --------------------------------------------------------
@@ -110,9 +103,6 @@ int16_t sub_63E9E()
   v3 = sub_63E73();
   return antaranDefensiveForce_199178 + antaranOffensiveForce_199176 + v0 + v3;
 }
-// 199176: using guessed type int16_t antaranOffensiveForce_199176;
-// 199178: using guessed type int16_t antaranDefensiveForce_199178;
-// 19917A: using guessed type int16_t word_19917A[4];
 
 
 //----- (00063EDD) --------------------------------------------------------
@@ -150,11 +140,6 @@ char sub_63EDD()
     v10 = 1;
   return v10;
 }
-// 199174: using guessed type int16_t word_199174;
-// 199176: using guessed type int16_t antaranOffensiveForce_199176;
-// 199178: using guessed type int16_t antaranDefensiveForce_199178;
-// 19918C: using guessed type int16_t word_19918C[9];
-// 19919E: using guessed type int16_t word_19919E[9];
 
 
 //----- (00063F9C) --------------------------------------------------------
@@ -163,9 +148,6 @@ int16_t BuildAntaranDefensiveForce_63F9C()
   strcpy((char *)&textBuffer_18FF78, "defensive");
   return BuildAntaranForce_63FF0(&antaranDefensiveForce_199178, (int)word_19917A, (int)byte_181746, 0);
 }
-// 18FF78: using guessed type int16_t textBuffer_18FF78;
-// 199178: using guessed type int16_t antaranDefensiveForce_199178;
-// 19917A: using guessed type int16_t word_19917A[4];
 
 
 //----- (00063FCB) --------------------------------------------------------
@@ -352,15 +334,6 @@ LABEL_2:
   }
   return v6;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 18FF78: using guessed type int16_t textBuffer_18FF78;
-// 192FD8: using guessed type int stardate_192FD8;
-// 19917A: using guessed type int16_t word_19917A[4];
-// 19918C: using guessed type int16_t word_19918C[9];
-// 19919E: using guessed type int16_t word_19919E[9];
-// 199CB0: using guessed type char difficulty_199CB0;
-// 199CB5: using guessed type char byte_199CB5;
-// 19B89A: using guessed type char byte_19B89A;
 
 
 //----- (00064311) --------------------------------------------------------
@@ -395,7 +368,6 @@ int sub_64311( int a1, int a2, int16_t *a3)
   }
   return result;
 }
-// 19999A: using guessed type int16_t numStars_19999A;
 
 
 //----- (00064395) --------------------------------------------------------
@@ -403,7 +375,6 @@ int sub_64395()
 {
   return stardate_192FD8 - 35000;
 }
-// 192FD8: using guessed type int stardate_192FD8;
 
 
 //----- (000643A0) --------------------------------------------------------
@@ -468,9 +439,9 @@ char LogAntaranShips_643A0(int a1)
       v11 = (int16_t)sub_A1762((int16_t)v29, 8, v21, 1);
       if ( v11 == -1 )
         return 0;
-      v12 = 129 * v11;
-      v27 = *(int16_t *)((uint8_t*)ships_197F9C + v12 + 103);
-      v28 = *(int16_t *)((uint8_t*)ships_197F9C + v12 + 105);
+      v12 = v11;
+      v27 = (int16_t)ships_197F9C[v12].x;
+      v28 = (int16_t)ships_197F9C[v12].y;
     }
     if ( v11 == -1 )
     {
@@ -497,13 +468,6 @@ char LogAntaranShips_643A0(int a1)
   }
   return 1;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 17D17E: using guessed type int16_t word_17D17E;
-// 18FF78: using guessed type int16_t textBuffer_18FF78;
-// 197F9C: using guessed type int ships_197F9C;
-// 19918C: using guessed type int16_t word_19918C[9];
-// 19919E: using guessed type int16_t word_19919E[9];
 
 
 //----- (000645A4) --------------------------------------------------------
@@ -578,9 +542,5 @@ char sub_645EC()
   }
   return v1;
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 199176: using guessed type int16_t antaranOffensiveForce_199176;
-// 199178: using guessed type int16_t antaranDefensiveForce_199178;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 

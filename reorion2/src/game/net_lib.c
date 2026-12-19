@@ -130,9 +130,6 @@ char sub_14C4C0(_DWORD *a1, unsigned int a2)
   return result;
 }
 // 189164: invalid function type '?' has been ignored
-// 189154: using guessed type int dword_189154;
-// 189158: using guessed type int dword_189158;
-// 189164: using guessed type int (*dword_189164)(_DWORD, _DWORD);
 
 
 //----- (0014C740) --------------------------------------------------------
@@ -490,8 +487,6 @@ unsigned int sub_14CAA0(int a1)
     }
   }
 }
-// 189154: using guessed type int dword_189154;
-// 1C3C30: using guessed type int (*dword_1C3C30)(_DWORD);
 
 
 //----- (0014CD10) --------------------------------------------------------
@@ -640,9 +635,6 @@ unsigned int sub_14CD50(int a1, char *a2, unsigned int a3)
   *(_DWORD *)(a1 + 1100) = v21;
   return result;
 }
-// 189154: using guessed type int dword_189154;
-// 18A5AC: using guessed type int (*dword_18A5AC)(_DWORD);
-// 1C3C34: using guessed type int (*dword_1C3C34)(void);
 
 
 //----- (0014D000) --------------------------------------------------------
@@ -701,7 +693,6 @@ int sub_14D000(_DWORD *a1)
   }
   return v13[0];
 }
-// 18A5AC: using guessed type int (*dword_18A5AC)(_DWORD);
 
 
 //----- (0014D110) --------------------------------------------------------
@@ -1236,7 +1227,6 @@ _BYTE *sub_14D762(uint8_t *a1, int a2)
   }
   return v4;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
 
 
 //----- (0014D7A5) --------------------------------------------------------
@@ -1525,8 +1515,6 @@ LABEL_41:
   sub_14D1C9(v6, a1);
   goto LABEL_42;
 }
-// 15C9DA: using guessed type int _FDFS(_DWORD, _DWORD, _DWORD);
-// 18A54C: using guessed type void (*off_18A54C)(void);
 
 
 //----- (0014DBB6) --------------------------------------------------------
@@ -1700,7 +1688,6 @@ int sub_14DDA6(int a1)
   else
     return v2 - 87;
 }
-// 13E238: using guessed type int tolower(void);
 
 
 //----- (0014DDCD) --------------------------------------------------------
@@ -1764,27 +1751,6 @@ int sub_14DDF3( unsigned int a1, char *a2, int a3, int (*a4)(_DWORD, _DWORD, _DW
     return 1;
   }
 }
-// 13C905: using guessed type int64_t time(_DWORD);
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 189174: using guessed type int dword_189174;
-// 189708: using guessed type int16_t word_189708;
-// 189712: using guessed type char byte_189712;
-// 1C0990: using guessed type int (*dword_1C0990)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1C3C4C: using guessed type int dword_1C3C4C;
-// 1C3C54: using guessed type int dword_1C3C54;
-// 1C3C5C: using guessed type int dword_1C3C5C;
-// 1C3C68: using guessed type int (*dword_1C3C68)(_DWORD, _DWORD, _DWORD);
-// 1C3C6C: using guessed type int dword_1C3C6C;
-// 1C3C70: using guessed type int dword_1C3C70;
-// 1C3C78: using guessed type int dword_1C3C78;
-// 1C3C7C: using guessed type int dword_1C3C7C;
-// 1C3C80: using guessed type int dword_1C3C80;
-// 1C3C84: using guessed type int16_t word_1C3C84;
-// 1C3C88: using guessed type char byte_1C3C88;
-// 1C3C92: using guessed type int dword_1C3C92;
-// 1C3C96: using guessed type int16_t word_1C3C96;
-// 1C40E4: using guessed type int dword_1C40E4;
 
 
 //----- (0014DF7A) --------------------------------------------------------
@@ -1810,18 +1776,6 @@ int sub_14DF7A()
   word_189708 = 0;
   return result;
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 189708: using guessed type int16_t word_189708;
-// 1C3C4C: using guessed type int dword_1C3C4C;
-// 1C3C5C: using guessed type int dword_1C3C5C;
-// 1C3C68: using guessed type int (*dword_1C3C68)(_DWORD, _DWORD, _DWORD);
-// 1C3C70: using guessed type int dword_1C3C70;
-// 1C3C78: using guessed type int dword_1C3C78;
-// 1C3C7C: using guessed type int dword_1C3C7C;
-// 1C3C80: using guessed type int dword_1C3C80;
-// 1C3C88: using guessed type char byte_1C3C88;
-// 1C3C92: using guessed type int dword_1C3C92;
-// 1C3C96: using guessed type int16_t word_1C3C96;
 
 
 //----- (0014E02A) --------------------------------------------------------
@@ -1892,13 +1846,6 @@ int sub_14E069(int a1, int a2, int a3, int a4, int a5, int a6)
     exit(1);
   return 1;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 184654: using guessed type char byte_184654;
-// 189708: using guessed type int16_t word_189708;
-// 1C3C48: using guessed type int dword_1C3C48;
-// 1C3C4C: using guessed type int dword_1C3C4C;
-// 1C3C50: using guessed type int dword_1C3C50;
-// 1C3C54: using guessed type int dword_1C3C54;
 
 
 //----- (0014E1F2) --------------------------------------------------------
@@ -1954,11 +1901,6 @@ LABEL_13:
   }
   return v3;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 138B90: using guessed type int strcmp(_DWORD, _DWORD);
-// 184654: using guessed type char byte_184654;
-// 189708: using guessed type int16_t word_189708;
-// 1C3C5C: using guessed type int dword_1C3C5C;
 
 
 //----- (0014E30F) --------------------------------------------------------
@@ -1973,10 +1915,6 @@ char sub_14E30F(uint16_t *a1)
     dword_1C3C68(a1[14], a1[1], dword_1C3C70);
   return 0;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 189708: using guessed type int16_t word_189708;
-// 1C3C68: using guessed type int (*dword_1C3C68)(_DWORD, _DWORD, _DWORD);
-// 1C3C70: using guessed type int dword_1C3C70;
 
 
 //----- (0014E46B) --------------------------------------------------------
@@ -2012,20 +1950,6 @@ int sub_14E46B(int a1, int a2, int a3)
   }
   return v3;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 184650: using guessed type int dword_184650;
-// 184654: using guessed type char byte_184654;
-// 18970E: using guessed type int dword_18970E;
-// 189714: using guessed type int dword_189714;
-// 189718: using guessed type int dword_189718;
-// 18971C: using guessed type int16_t word_18971C;
-// 1C3C48: using guessed type int dword_1C3C48;
-// 1C3C4C: using guessed type int dword_1C3C4C;
-// 1C3C50: using guessed type int dword_1C3C50;
-// 1C3C54: using guessed type int dword_1C3C54;
-// 1C3C6C: using guessed type int dword_1C3C6C;
-// 1C3C7C: using guessed type int dword_1C3C7C;
 
 
 //----- (0014E579) --------------------------------------------------------
@@ -2084,14 +2008,6 @@ int sub_14E579(int a1, int a2, int a3)
   }
   return result;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 138B90: using guessed type int strcmp(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184650: using guessed type int dword_184650;
-// 184654: using guessed type char byte_184654;
-// 189708: using guessed type int16_t word_189708;
-// 18970E: using guessed type int dword_18970E;
-// 1C3C7C: using guessed type int dword_1C3C7C;
 
 
 //----- (0014E6C8) --------------------------------------------------------
@@ -2121,10 +2037,6 @@ unsigned int sub_14E6C8(int a1, int a2, int a3)
   }
   return result;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 189174: using guessed type int dword_189174;
-// 189708: using guessed type int16_t word_189708;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014E7F3) --------------------------------------------------------
@@ -2139,7 +2051,6 @@ uint8_t *sub_14E7F3( int a1)
   }
   return 0;
 }
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014E853) --------------------------------------------------------
@@ -2165,8 +2076,6 @@ int sub_14E853( unsigned int a1, int a2, int a3)
   }
   return result;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014E8B0) --------------------------------------------------------
@@ -2186,15 +2095,6 @@ char sub_14E8B0(int a1, int a2, int a3, int a4)
   dword_1896FE = 0;
   return 1;
 }
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 18497C: using guessed type int dword_18497C;
-// 1896F8: using guessed type char byte_1896F8;
-// 1896FE: using guessed type int dword_1896FE;
-// 1C3CBC: using guessed type int dword_1C3CBC;
-// 1C3CC8: using guessed type int dword_1C3CC8;
-// 1C3CD4: using guessed type int dword_1C3CD4;
-// 1C3CD8: using guessed type int dword_1C3CD8;
-// 1C3CE0: using guessed type int dword_1C3CE0;
 
 
 //----- (0014E961) --------------------------------------------------------
@@ -2209,11 +2109,6 @@ int sub_14E961()
   byte_1896F8 = 0;
   return result;
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 1896F8: using guessed type char byte_1896F8;
-// 1C3CBC: using guessed type int dword_1C3CBC;
-// 1C3CC8: using guessed type int dword_1C3CC8;
-// 1C3CD8: using guessed type int dword_1C3CD8;
 
 
 //----- (0014E9AE) --------------------------------------------------------
@@ -2236,7 +2131,6 @@ int sub_14E9AE(int a1)
   v7 = a1;
   return VCALL(dword_18497C + 87, int (*)(int, char *, int))(dword_18497C, v2, 24);
 }
-// 18497C: using guessed type int dword_18497C;
 
 
 //----- (0014EA0E) --------------------------------------------------------
@@ -2259,7 +2153,6 @@ int sub_14EA0E(int a1)
   v7 = a1;
   return VCALL(dword_18497C + 87, int (*)(int, char *, int))(dword_18497C, v2, 24);
 }
-// 18497C: using guessed type int dword_18497C;
 
 
 //----- (0014EA6E) --------------------------------------------------------
@@ -2271,7 +2164,6 @@ int sub_14EA6E(int a1, unsigned int a2, int a3, unsigned int a4)
     return sub_14EAF4(a2, a3, a4);
   return result;
 }
-// 184980: using guessed type char byte_184980;
 
 
 //----- (0014EAB2) --------------------------------------------------------
@@ -2284,7 +2176,6 @@ int sub_14EAB2()
     return 6;
   return v1;
 }
-// 1896F9: using guessed type char byte_1896F9;
 
 
 //----- (0014EAF4) --------------------------------------------------------
@@ -2387,15 +2278,6 @@ int sub_14EAF4(int a1, int a2, int a3)
   }
   return 0;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 18497C: using guessed type int dword_18497C;
-// 1896FE: using guessed type int dword_1896FE;
-// 1C3CB4: using guessed type int dword_1C3CB4;
-// 1C3CB8: using guessed type int dword_1C3CB8;
-// 1C3CC8: using guessed type int dword_1C3CC8;
-// 1C3CCC: using guessed type int dword_1C3CCC;
-// 1C3CD0: using guessed type int dword_1C3CD0;
-// 1C3CE0: using guessed type int dword_1C3CE0;
 
 
 //----- (0014ED47) --------------------------------------------------------
@@ -2405,9 +2287,6 @@ bool sub_14ED47(int a1, int a2, int a3)
   sub_14EE75(a1, a2, a3);
   return byte_1C3C98 == 101 && dword_1C3CAC == dword_1896FE;
 }
-// 1896FE: using guessed type int dword_1896FE;
-// 1C3C98: using guessed type char byte_1C3C98;
-// 1C3CAC: using guessed type int dword_1C3CAC;
 
 
 //----- (0014EDD9) --------------------------------------------------------
@@ -2435,16 +2314,6 @@ void sub_14EDD9(int a1, int a2, int a3)
     }
   }
 }
-// 18497C: using guessed type int dword_18497C;
-// 184980: using guessed type char byte_184980;
-// 1896F8: using guessed type char byte_1896F8;
-// 1896FA: using guessed type int dword_1896FA;
-// 1BD150: using guessed type int dword_1BD150;
-// 1BF388: using guessed type int (*dword_1BF388)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1BF38C: using guessed type char byte_1BF38C;
-// 1C3CBC: using guessed type int dword_1C3CBC;
-// 1C3CC4: using guessed type int dword_1C3CC4;
-// 1C3CD8: using guessed type int dword_1C3CD8;
 
 
 //----- (0014EE75) --------------------------------------------------------
@@ -2570,28 +2439,6 @@ LABEL_17:
   }
 }
 // 14EEAB: conditional instruction was optimized away because %var_4.1==0
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 12697A: using guessed type int fclose(_DWORD);
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 18497C: using guessed type int dword_18497C;
-// 1896F9: using guessed type char byte_1896F9;
-// 1896FA: using guessed type int dword_1896FA;
-// 189702: using guessed type int dword_189702;
-// 1C3C98: using guessed type char byte_1C3C98;
-// 1C3C99: using guessed type char byte_1C3C99;
-// 1C3C9A: using guessed type int dword_1C3C9A;
-// 1C3C9E: using guessed type int dword_1C3C9E;
-// 1C3CA2: using guessed type int dword_1C3CA2;
-// 1C3CA6: using guessed type int dword_1C3CA6;
-// 1C3CAA: using guessed type int16_t word_1C3CAA;
-// 1C3CAC: using guessed type int dword_1C3CAC;
-// 1C3CB0: using guessed type int dword_1C3CB0;
-// 1C3CBC: using guessed type int dword_1C3CBC;
-// 1C3CC0: using guessed type int dword_1C3CC0;
-// 1C3CC4: using guessed type int dword_1C3CC4;
-// 1C3CD4: using guessed type int dword_1C3CD4;
-// 1C3CD8: using guessed type int dword_1C3CD8;
 
 
 //----- (0014F19F) --------------------------------------------------------
@@ -2634,14 +2481,6 @@ int sub_14F19F(int *a1, char *a2, int a3)
   byte_1C40EE = 0;
   return 0;
 }
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 189713: using guessed type char byte_189713;
-// 18AC7A: using guessed type int dword_18AC7A;
-// 18AC86: using guessed type int dword_18AC86;
-// 1C40E8: using guessed type int16_t word_1C40E8;
-// 1C40EA: using guessed type int dword_1C40EA;
-// 1C40EE: using guessed type char byte_1C40EE;
 
 
 //----- (0014F297) --------------------------------------------------------
@@ -2653,7 +2492,6 @@ int sub_14F297(int *a1, char *a2, int a3)
     return sub_14F19F(a1, a2, a3);
   return 0;
 }
-// 189712: using guessed type char byte_189712;
 
 
 //----- (0014F2F3) --------------------------------------------------------
@@ -2702,17 +2540,6 @@ int sub_14F2F3(_DWORD *a1, int a2, int a3)
   }
   return 0;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 138B90: using guessed type int strcmp(_DWORD, _DWORD);
-// 184654: using guessed type char byte_184654;
-// 189712: using guessed type char byte_189712;
-// 18AC86: using guessed type int dword_18AC86;
-// 18AC8A: using guessed type int dword_18AC8A;
-// 18AC8E: using guessed type int dword_18AC8E;
-// 18AC92: using guessed type int16_t word_18AC92;
-// 18ACBC: using guessed type int dword_18ACBC;
-// 18ACC0: using guessed type int dword_18ACC0;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014F435) --------------------------------------------------------
@@ -2731,9 +2558,6 @@ int sub_14F435(int a1)
   *(_DWORD *)(a1 + 8) = dword_18ACC0;
   return 3;
 }
-// 189712: using guessed type char byte_189712;
-// 18ACBC: using guessed type int dword_18ACBC;
-// 18ACC0: using guessed type int dword_18ACC0;
 
 
 //----- (0014F4CE) --------------------------------------------------------
@@ -2768,13 +2592,6 @@ int sub_14F4CE()
   dword_1C40EA = 0;
   return 0;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 189713: using guessed type char byte_189713;
-// 18AC84: using guessed type int16_t word_18AC84;
-// 18AC86: using guessed type int dword_18AC86;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014F591) --------------------------------------------------------
@@ -2897,11 +2714,6 @@ int sub_14F591(int a1, int a2, int a3)
   sub_14FB47(v13, dword_1C3C7C, 0, (int)&byte_184654);
   return v13;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 15DF24: using guessed type void _assert(_DWORD, _DWORD, _DWORD, _DWORD);
-// 184654: using guessed type char byte_184654;
-// 1C3C5C: using guessed type int dword_1C3C5C;
-// 1C3C7C: using guessed type int dword_1C3C7C;
 
 
 //----- (0014F887) --------------------------------------------------------
@@ -2925,12 +2737,6 @@ int sub_14F887(int a1)
     ;
   return 0;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 1C3C48: using guessed type int dword_1C3C48;
-// 1C3C4C: using guessed type int dword_1C3C4C;
-// 1C3C50: using guessed type int dword_1C3C50;
-// 1C3C54: using guessed type int dword_1C3C54;
-// 1C3C7C: using guessed type int dword_1C3C7C;
 
 
 //----- (0014F93A) --------------------------------------------------------
@@ -3030,11 +2836,6 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, in
   }
   return result;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 1C40E8: using guessed type int16_t word_1C40E8;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014FB47) --------------------------------------------------------
@@ -3111,15 +2912,6 @@ int sub_14FB47(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184650: using guessed type int dword_184650;
-// 18970E: using guessed type int dword_18970E;
-// 189714: using guessed type int dword_189714;
-// 189718: using guessed type int dword_189718;
-// 18971C: using guessed type int16_t word_18971C;
-// 1C40E8: using guessed type int16_t word_1C40E8;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014FCB0) --------------------------------------------------------
@@ -3150,9 +2942,6 @@ int sub_14FCB0( int a1)
   }
   return result;
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 1C40E8: using guessed type int16_t word_1C40E8;
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014FD3B) --------------------------------------------------------
@@ -3179,7 +2968,6 @@ int sub_14FD3B(int a1)
   }
   return i;
 }
-// 1C40EA: using guessed type int dword_1C40EA;
 
 
 //----- (0014FDC5) --------------------------------------------------------
@@ -3227,15 +3015,6 @@ int sub_14FDC5(_DWORD *a1, _DWORD *a2, _WORD *a3)
     ExitWithMessage_126487(aErrorGettingLo, v4);
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 1B06F8: using guessed type int dword_1B06F8;
-// 1B06FC: using guessed type int dword_1B06FC;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8F4: using guessed type int dword_1BB8F4;
-// 1BBA1C: using guessed type int16_t word_1BBA1C;
 
 
 //----- (0014FEE6) --------------------------------------------------------
@@ -3280,15 +3059,6 @@ int sub_14FEE6(int a1)
   byte_189713 = 1;
   return result;
 }
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 147449: using guessed type int ftell(_DWORD, _DWORD, _DWORD);
-// 189713: using guessed type char byte_189713;
-// 18AC7E: using guessed type int dword_18AC7E;
-// 18AC82: using guessed type int16_t word_18AC82;
-// 18AC84: using guessed type int16_t word_18AC84;
 
 
 //----- (0015001F) --------------------------------------------------------
@@ -3323,12 +3093,6 @@ int sub_15001F(int a1)
   LOWORD(dword_1C83BC) = v6;
   return fclose(v3);
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 129CAB: using guessed type int fwrite(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 1C83BC: using guessed type int dword_1C83BC;
 
 
 //----- (00151D1F) --------------------------------------------------------
@@ -3365,8 +3129,6 @@ int sub_151D54(char *a1, int a2)
   while ( v7 );
   return j__nfree(v3);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 15E134: using guessed type int j__nfree(_DWORD);
 
 
 //----- (00151DA8) --------------------------------------------------------
@@ -3449,9 +3211,6 @@ int sub_151DA8(int a1, int a2, int a3)
     return 0;
   return v19;
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 17C21C: using guessed type int dword_17C21C;
 
 
 //----- (00151EC8) --------------------------------------------------------
@@ -3606,8 +3365,6 @@ int sub_151FF8(int a1, char *a2)
     return 0;
   return v9;
 }
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 17C238: using guessed type int dword_17C238;
 
 
 //----- (00152088) --------------------------------------------------------
@@ -3685,8 +3442,6 @@ int sub_1520A4(int a1, char *a2)
     return 0;
   return v13;
 }
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 17C238: using guessed type int dword_17C238;
 
 
 //----- (0015215C) --------------------------------------------------------
@@ -3752,8 +3507,6 @@ int sub_15215C(int a1, char *a2)
     return 0;
   return v13;
 }
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 17C238: using guessed type int dword_17C238;
 
 
 //----- (00152214) --------------------------------------------------------
@@ -3822,8 +3575,6 @@ int sub_152230(int a1, char *a2, int a3)
   else
     return 0;
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 15E134: using guessed type int j__nfree(_DWORD);
 
 
 //----- (001522D8) --------------------------------------------------------
@@ -3917,8 +3668,6 @@ int sub_1523D8(int a1, char *a2)
   dword_1897C0 = result;
   return result;
 }
-// 1897C0: using guessed type int dword_1897C0;
-// 1897C4: using guessed type char *off_1897C4;
 
 
 //----- (001523EC) --------------------------------------------------------
@@ -3927,7 +3676,6 @@ int sub_1523EC(int result)
   dword_1897C8 = result;
   return result;
 }
-// 1897C8: using guessed type int dword_1897C8;
 
 
 //----- (001523F4) --------------------------------------------------------
@@ -3936,7 +3684,6 @@ int sub_1523F4(int result)
   dword_1897CC = result;
   return result;
 }
-// 1897CC: using guessed type int dword_1897CC;
 
 
 //----- (001523FC) --------------------------------------------------------
@@ -3995,10 +3742,6 @@ LABEL_4:
   j__nfree(v5);
   return v4;
 }
-// 138B90: using guessed type int strcmp(_DWORD, _DWORD);
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 1897C0: using guessed type int dword_1897C0;
-// 1897C4: using guessed type char *off_1897C4;
 
 
 //----- (001524D0) --------------------------------------------------------
@@ -4113,9 +3856,6 @@ int sub_1524FC(int a1, int a2)
   j__nfree(v2);
   return v11;
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 15E134: using guessed type int j__nfree(_DWORD);
-// 17C21C: using guessed type int dword_17C21C;
 
 
 //----- (00152690) --------------------------------------------------------
@@ -4188,9 +3928,6 @@ int sub_152690(int a1, int a2, int a3, int a4)
 }
 // 18ACD4: invalid function type '?' has been ignored
 // 1897C8: invalid function type '?' has been ignored
-// 1897C8: using guessed type int (*dword_1897C8)(_DWORD);
-// 18ACD4: using guessed type int (*off_18ACD4[2])();
-// 18ACD8: using guessed type int (*off_18ACD8)();
 
 
 //----- (00152754) --------------------------------------------------------
@@ -4261,8 +3998,6 @@ int sub_152840(int result, int a2)
   dword_1897D4 = a2;
   return result;
 }
-// 1897D0: using guessed type int dword_1897D0;
-// 1897D4: using guessed type int dword_1897D4;
 
 
 //----- (00152850) --------------------------------------------------------
@@ -5049,7 +4784,6 @@ LABEL_23:
   sub_168560(v10 + 3, v11);
   return 0;
 }
-// 13E22A: using guessed type int toupper(_DWORD, _DWORD);
 
 
 //----- (00153800) --------------------------------------------------------
@@ -5114,8 +4848,6 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
     return sub_15E3F0(v19, (int)sub_168577, v10, v9, a5, a6, 0, 32, v11, 1 << v9);
   }
 }
-// 168130: using guessed type char byte_168130;
-// 1C9CAC: using guessed type int dword_1C9CAC;
 
 
 //----- (0015396C) --------------------------------------------------------
@@ -5234,12 +4966,6 @@ int sub_15396C(int *a1, int a2, unsigned int a3, int a4, unsigned int a5)
   }
   return result;
 }
-// 1897D8: using guessed type int dword_1897D8[8];
-// 1897F8: using guessed type int dword_1897F8[8];
-// 189818: using guessed type int dword_189818[8];
-// 189838: using guessed type int dword_189838[8];
-// 189858: using guessed type char byte_189858;
-// 18985C: using guessed type int dword_18985C;
 
 
 //----- (00153BD8) --------------------------------------------------------
@@ -5337,10 +5063,6 @@ int sub_153D54(unsigned int a1, int *a2, int *a3)
   }
   return 0;
 }
-// 1897D8: using guessed type int dword_1897D8[8];
-// 1897F8: using guessed type int dword_1897F8[8];
-// 189818: using guessed type int dword_189818[8];
-// 189838: using guessed type int dword_189838[8];
 
 
 //----- (00153DF4) --------------------------------------------------------
@@ -5349,7 +5071,6 @@ int sub_153DF4(int result)
   dword_18985C = result;
   return result;
 }
-// 18985C: using guessed type int dword_18985C;
 
 
 //----- (00153E1B) --------------------------------------------------------
@@ -5360,7 +5081,6 @@ char *sub_153E1B()
   return (char *)&retaddr - dword_184A04;
 }
 // 153E1D: returning address of temporary local variable '%__return_address'
-// 184A04: using guessed type int dword_184A04;
 
 
 //----- (00153FD7) --------------------------------------------------------
@@ -5377,9 +5097,6 @@ int sub_153FD7(int a1, int a2, int a3, int a4, int a5)
   }
   return a5 + a2;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 14748B: using guessed type int lseek(_DWORD, _DWORD, _DWORD);
-// 15FF11: using guessed type int read(_DWORD, _DWORD, _DWORD);
 
 
 //----- (001540A6) --------------------------------------------------------
@@ -5392,8 +5109,6 @@ unsigned int sub_1540A6(int a1)
     sub_1543A1(v2, a1);
   return v2;
 }
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 189864: using guessed type int (*off_189864)(_DWORD);
 
 
 //----- (001540EC) --------------------------------------------------------
@@ -5408,8 +5123,6 @@ int sub_1540EC(unsigned int a1, int a2)
   }
   return result;
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 189868: using guessed type int (*off_189868)(_DWORD);
 
 
 //----- (00154124) --------------------------------------------------------
@@ -5445,7 +5158,6 @@ int sub_154124(int a1, _DWORD *a2, _DWORD *a3, _DWORD *a4)
   }
   return v9;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (001541D2) --------------------------------------------------------
@@ -5458,7 +5170,6 @@ int sub_1541D2(int a1, int a2, unsigned int a3)
   v5[3] = a3;
   return int386(49, v5, v4);
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (0015421D) --------------------------------------------------------
@@ -5492,7 +5203,6 @@ bool sub_15421D(unsigned int a1, unsigned int a2)
   int386(49, v5, v6);
   return v7 == 0;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (001542DF) --------------------------------------------------------
@@ -5526,7 +5236,6 @@ bool sub_1542DF(unsigned int a1, unsigned int a2)
   int386(49, v5, v6);
   return v7 == 0;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (001543A1) --------------------------------------------------------
@@ -5591,8 +5300,6 @@ int sub_154409(int a1, int a2)
     return 0;
   }
 }
-// 138B90: using guessed type int strcmp(_DWORD, _DWORD);
-// 16000C: using guessed type int close(_DWORD);
 
 
 //----- (00154A9A) --------------------------------------------------------
@@ -5617,9 +5324,6 @@ int sub_154A9A(int a1)
     return v3;
   }
 }
-// 16000C: using guessed type int close(_DWORD);
-// 16002C: using guessed type int filelength(_DWORD);
-// 189860: using guessed type int dword_189860;
 
 
 //----- (00154B18) --------------------------------------------------------
@@ -5670,11 +5374,6 @@ int sub_154B18(int a1, int a2)
     }
   }
 }
-// 15FF11: using guessed type int read(_DWORD, _DWORD, _DWORD);
-// 16000C: using guessed type int close(_DWORD);
-// 189860: using guessed type int dword_189860;
-// 189864: using guessed type int (*off_189864)(_DWORD);
-// 189868: using guessed type int (*off_189868)(_DWORD);
 
 
 //----- (00154D80) --------------------------------------------------------
@@ -5682,7 +5381,6 @@ void sub_154D80()
 {
   ++dword_189A02;
 }
-// 189A02: using guessed type int dword_189A02;
 
 
 //----- (00154D8D) --------------------------------------------------------
@@ -5690,7 +5388,6 @@ void sub_154D8D()
 {
   --dword_189A02;
 }
-// 189A02: using guessed type int dword_189A02;
 
 
 //----- (00154D9A) --------------------------------------------------------
@@ -5780,21 +5477,6 @@ int sub_154D9A(
 // 154D9A: could not find valid save-restore pair for ebp
 // 154D9A: could not find valid save-restore pair for edi
 // 154D9A: could not find valid save-restore pair for esi
-// 18986C: using guessed type int dword_18986C[];
-// 1898AC: using guessed type int dword_1898AC[];
-// 1898EC: using guessed type int dword_1898EC[];
-// 18992C: using guessed type int dword_18992C[];
-// 18996C: using guessed type int dword_18996C[];
-// 1899A8: using guessed type int dword_1899A8;
-// 1899AC: using guessed type int dword_1899AC[];
-// 1899EC: using guessed type int dword_1899EC;
-// 1899F0: using guessed type int16_t word_1899F0;
-// 1899FA: using guessed type int dword_1899FA;
-// 1899FE: using guessed type int dword_1899FE;
-// 189A02: using guessed type int dword_189A02;
-// 189A06: using guessed type int16_t word_189A06;
-// 18A414: using guessed type int16_t word_18A414;
-// 18A418: using guessed type int dword_18A418;
 
 
 //----- (00154EC0) --------------------------------------------------------
@@ -5821,7 +5503,6 @@ char sub_154EC0(int a1)
   hr_writeeflags(v1);
   return result;
 }
-// 1899F6: using guessed type int dword_1899F6;
 
 
 //----- (00154EF0) --------------------------------------------------------
@@ -5857,10 +5538,6 @@ void sub_154F23()
   }
   sub_13F94E();
 }
-// 1898AC: using guessed type int dword_1898AC[];
-// 1898EC: using guessed type int dword_1898EC[];
-// 18992C: using guessed type int dword_18992C[];
-// 1899FA: using guessed type int dword_1899FA;
 
 
 //----- (00154F88) --------------------------------------------------------
@@ -5897,18 +5574,5 @@ void sub_154F88(int a1, unsigned int a2)
     _enable();
   hr_writeeflags(v2);
 }
-// 1898AC: using guessed type int dword_1898AC[];
-// 1898E8: using guessed type int dword_1898E8;
-// 1898EC: using guessed type int dword_1898EC[];
-// 18992C: using guessed type int dword_18992C[];
-// 18996C: using guessed type int dword_18996C[];
-// 1899EC: using guessed type int dword_1899EC;
-// 1899F0: using guessed type int16_t word_1899F0;
-// 1899F2: using guessed type int dword_1899F2;
-// 1899FA: using guessed type int dword_1899FA;
-// 1899FE: using guessed type int dword_1899FE;
-// 189A02: using guessed type int dword_189A02;
-// 189A06: using guessed type int16_t word_189A06;
-// 189A08: using guessed type int dword_189A08;
 
 

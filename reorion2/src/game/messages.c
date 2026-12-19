@@ -37,9 +37,6 @@ char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4)
   strcpy(v12, v11);
   return result;
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (00024ACA) --------------------------------------------------------
@@ -180,12 +177,6 @@ LABEL_12:
   strcpy(v53, v54);
   return result;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 192FD8: using guessed type int stardate_192FD8;
-// 19306C: using guessed type int stars_19306C;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (00024D30) --------------------------------------------------------
@@ -196,7 +187,6 @@ int DecodeMsgPlayer_24D30(char *a1, int a2, int a3)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D30) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, -1, -1, -1, a3);
 }
-
 
 
 //----- (00024D4C) --------------------------------------------------------
@@ -210,7 +200,6 @@ int DecodeMsgPlayerNum_24D4C(char *a1, int a2, int a3, int a4)
 }
 
 
-
 //----- (00024D6A) --------------------------------------------------------
 int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4)
 {
@@ -220,7 +209,6 @@ int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D6A) */
   return DecodeMessage_24ACA(a1, a2, a3, -1, -1, -1, -1, -1, a4);
 }
-
 
 
 //----- (00024D83) --------------------------------------------------------
@@ -234,7 +222,6 @@ int DecodeMsgPlayerTech_24D83(char *a1, int a2, int a3, int a4)
 }
 
 
-
 //----- (00024D9C) --------------------------------------------------------
 int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5)
 {
@@ -245,7 +232,6 @@ int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D9C) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, a3, a4, -1, a5);
 }
-
 
 
 //----- (00024DC5) --------------------------------------------------------
@@ -261,7 +247,6 @@ int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int a2, int a3, int a4, int a5, int 
 }
 
 
-
 //----- (00024DF0) --------------------------------------------------------
 int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4)
 {
@@ -270,7 +255,6 @@ int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24DF0) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, a3, -1, -1, a4);
 }
-
 
 
 //----- (00024E08) --------------------------------------------------------
@@ -292,7 +276,6 @@ int DecodeMsgNum_24E08(char *a1, int a2, int a3)
 }
 
 
-
 //----- (00024E27) --------------------------------------------------------
 int DecodeMsgStar_24E27(char *a1, int a2, int a3)
 {
@@ -301,7 +284,6 @@ int DecodeMsgStar_24E27(char *a1, int a2, int a3)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E27) */
   return DecodeMessage_24ACA(a1, -1, a2, -1, -1, -1, -1, -1, a3);
 }
-
 
 
 //----- (00024E3E) --------------------------------------------------------
@@ -314,7 +296,6 @@ int DecodeMsgField_24E3E(char *a1, int a2, int a3)
 }
 
 
-
 //----- (00024E54) --------------------------------------------------------
 int DecodeMsgPlain_24E54(char *a1, int a2)
 {
@@ -322,7 +303,6 @@ int DecodeMsgPlain_24E54(char *a1, int a2)
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E54) */
   return DecodeMessage_24ACA(a1, -1, -1, -1, -1, -1, -1, -1, a2);
 }
-
 
 
 //----- (00024E73) --------------------------------------------------------
@@ -337,7 +317,6 @@ int DecodeMsgPlayerTechPlayer_24E73(char *a1, int a2, int a3, int a4, int a5)
 }
 
 
-
 //----- (00024E96) --------------------------------------------------------
 int16_t sub_24E96(int a1)
 {
@@ -346,6 +325,5 @@ int16_t sub_24E96(int a1)
   sub_12E1E0(0, 0, (int16_t *)dword_19F7C4, 0);
   return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
-// 19F7C4: using guessed type int dword_19F7C4;
 
 

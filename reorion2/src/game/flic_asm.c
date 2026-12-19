@@ -45,8 +45,6 @@ int sub_14801C(int *a1, int a2, int a3, int a4, int a5)
   while ( v7 );
   return result;
 }
-// 18901C: using guessed type int dword_18901C;
-// 189020: using guessed type int dword_189020;
 
 
 //----- (00148086) --------------------------------------------------------
@@ -72,7 +70,6 @@ void sub_148086(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     }
   }
 }
-// 10000: using guessed type void sub_10000();
 
 
 //----- (001480C8) --------------------------------------------------------
@@ -98,7 +95,6 @@ void sub_1480C8(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     }
   }
 }
-// 10000: using guessed type void sub_10000();
 
 
 //----- (0014810A) --------------------------------------------------------
@@ -124,7 +120,6 @@ void sub_14810A(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     }
   }
 }
-// 10000: using guessed type void sub_10000();
 
 
 //----- (0014814C) --------------------------------------------------------
@@ -150,7 +145,6 @@ void sub_14814C(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     }
   }
 }
-// 10000: using guessed type void sub_10000();
 
 
 //----- (0014818E) --------------------------------------------------------
@@ -212,7 +206,6 @@ int sub_1481C2(int a1, int a2)
   while ( dword_189020 );
   return a1;
 }
-// 189020: using guessed type int dword_189020;
 
 
 //----- (0014852C) --------------------------------------------------------
@@ -319,8 +312,6 @@ void sub_14852C(int x, int y, int a2)
   }
 }
 // 14852C: could not find valid save-restore pair for ebx
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001485B3) --------------------------------------------------------
@@ -356,8 +347,6 @@ void sub_1485B3(int x, int y, char *a2)
   }
 }
 // 1485B3: could not find valid save-restore pair for ebx
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00148605) --------------------------------------------------------
@@ -446,10 +435,6 @@ int sub_14861D( int a1, int a2, char *a3)
   return result;
 }
 // 14861D: could not find valid save-restore pair for ebx
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001487E0) --------------------------------------------------------
@@ -519,10 +504,6 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
   }
   return result;
 }
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001489F4) --------------------------------------------------------
@@ -618,10 +599,6 @@ int sub_1489F4(int a1, int a2, int *a3)
   }
   return result;
 }
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00148C33) --------------------------------------------------------
@@ -747,10 +724,6 @@ int sub_148C33(int a1, int a2, int *a3)
   }
   return result;
 }
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00148F57) --------------------------------------------------------
@@ -895,11 +868,5 @@ int sub_148F57( int a1, int a2, int a3)
   }
   return result;
 }
-// 184530: using guessed type int64_t qword_184530;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 

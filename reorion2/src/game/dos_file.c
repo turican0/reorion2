@@ -23,9 +23,6 @@ int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2)
     return 1;
   }
 }
-// 139A4C: using guessed type int unknown_libname_1(_DWORD, _DWORD, _DWORD);
-// 139A69: using guessed type int unknown_libname_2(_DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
 
 
 //----- (00111610) --------------------------------------------------------
@@ -36,8 +33,6 @@ int GetFileSize_111610(int a1)
   else
     return fileSizeInfo_1AD828.size;
 }
-// 139A4C: using guessed type int unknown_libname_1(_DWORD, _DWORD, _DWORD);
-// 1AD842: using guessed type int dword_1AD842;
 
 
 //----- (00111660) --------------------------------------------------------
@@ -56,18 +51,6 @@ int *GetFileDateTime_111660(int a1)
   dword_1AD824 = 0;
   return &dword_1AD804;
 }
-// 139A4C: using guessed type int unknown_libname_1(_DWORD, _DWORD, _DWORD);
-// 1AD804: using guessed type int dword_1AD804;
-// 1AD808: using guessed type int dword_1AD808;
-// 1AD80C: using guessed type int dword_1AD80C;
-// 1AD810: using guessed type int dword_1AD810;
-// 1AD814: using guessed type int dword_1AD814;
-// 1AD818: using guessed type int dword_1AD818;
-// 1AD81C: using guessed type int dword_1AD81C;
-// 1AD820: using guessed type int dword_1AD820;
-// 1AD824: using guessed type int dword_1AD824;
-// 1AD83E: using guessed type int16_t fileSizeInfo_1AD828.time;
-// 1AD840: using guessed type int16_t fileSizeInfo_1AD828.date;
 
 
 //----- (00111763) --------------------------------------------------------
@@ -94,7 +77,6 @@ int DeleteFile_1117BF(int a1)
 {
   return j_unlink(a1);
 }
-// 13F3F9: using guessed type int j_unlink(_DWORD);
 
 
 //----- (0011181C) --------------------------------------------------------
@@ -106,7 +88,6 @@ bool FileExists_11181C(int a1)
   v3 = a1;
   return unknown_libname_1(a1, 0, v2) == 0;
 }
-// 139A4C: using guessed type int unknown_libname_1(_DWORD, _DWORD, _DWORD);
 
 
 //----- (0011190B) --------------------------------------------------------
@@ -114,7 +95,6 @@ int SetSoundLbxName_11190B(int a1)
 {
   return strcpy(aSoundLbx, a1);
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
 
 
 //----- (00111932) --------------------------------------------------------
@@ -122,6 +102,5 @@ int SetMusicLbxName_111932(int a1)
 {
   return strcpy(aMusicLbx, a1);
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
 
 

@@ -107,8 +107,6 @@ void sub_6F95F(int a1)
     }
   }
 }
-// 181C7C: using guessed type _UNKNOWN *off_181C7C;
-// 19BA38: using guessed type int16_t word_19BA38[78];
 
 
 //----- (0006F9BD) --------------------------------------------------------
@@ -164,8 +162,6 @@ void sub_6F9BD(int a1, int a2)
     }
   }
 }
-// 181D1C: using guessed type _UNKNOWN *off_181D1C;
-// 19BC94: using guessed type int16_t word_19BC94[163];
 
 
 //----- (0006FAC0) --------------------------------------------------------
@@ -273,7 +269,6 @@ _DWORD *GetHelpEntryTitle_6FBEA(char *a1, int a2)
   strcpy(a1, (char *)LbxReloadNextRecords_126C37((int)v5, 0, (int)v3, a2, 1u, 1403) + 103);
   return ReleaseBlock_1113CC(mainPool_192ED4, 0);
 }
-// 192ED4: using guessed type int mainPool_192ED4;
 
 
 //----- (0006FC59) --------------------------------------------------------
@@ -291,7 +286,6 @@ void sub_6FC59(int a1, int a2)
   strcpy((char *)(intptr_t)a2, (char *)LbxReloadNextRecords_126C37((int)(intptr_t)v2, 0, v3, (int16_t)a1, 1u, 1403) + 103);
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
 }
-// 192ED4: using guessed type int mainPool_192ED4;
 
 
 //----- (0006FC7E) --------------------------------------------------------
@@ -324,12 +318,6 @@ int SaveHelpList_6FCAB()
   savedHelpList_19BC8C = helpList_1B0838;
   return result;
 }
-// 1844D8: using guessed type int16_t helpListActive_1844D8;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 19BC8C: using guessed type int savedHelpList_19BC8C;
-// 19BEB6: using guessed type int16_t savedHelpListActive_19BEB6;
-// 19BEB8: using guessed type int16_t savedHelpListCount_19BEB8;
-// 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (0006FCCE) --------------------------------------------------------
@@ -343,12 +331,6 @@ void RestoreHelpList_6FCCE()
   else
     DeactivateHelpList_1196F7();
 }
-// 1844D8: using guessed type int16_t helpListActive_1844D8;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 19BC8C: using guessed type int savedHelpList_19BC8C;
-// 19BEB6: using guessed type int16_t savedHelpListActive_19BEB6;
-// 19BEB8: using guessed type int16_t savedHelpListCount_19BEB8;
-// 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (0006FD10) --------------------------------------------------------
@@ -435,30 +417,5 @@ int sub_6FD24( int a1, int a2)
   }
   return result;
 }
-// 193024: using guessed type int16_t word_193024;
-// 1931B8: using guessed type int dword_1931B8;
-// 193278: using guessed type int dword_193278;
-// 193280: using guessed type int dword_193280;
-// 193284: using guessed type int dword_193284;
-// 193288: using guessed type int dword_193288;
-// 193290: using guessed type int dword_193290;
-// 19329C: using guessed type int dword_19329C;
-// 1932A0: using guessed type int dword_1932A0;
-// 1932B4: using guessed type int dword_1932B4;
-// 1932B8: using guessed type int dword_1932B8;
-// 1932C0: using guessed type int dword_1932C0;
-// 1932C4: using guessed type int dword_1932C4;
-// 1999CC: using guessed type int16_t word_1999CC;
-// 1999CE: using guessed type int16_t word_1999CE;
-// 1999D4: using guessed type int16_t word_1999D4;
-// 1999D6: using guessed type int16_t word_1999D6;
-// 1999DA: using guessed type int16_t word_1999DA;
-// 199BB8: using guessed type int16_t word_199BB8;
-// 199BBA: using guessed type int16_t word_199BBA;
-// 199BC8: using guessed type char byte_199BC8;
-// 199BC9: using guessed type char byte_199BC9;
-// 199BCA: using guessed type char byte_199BCA;
-// 199BCB: using guessed type char byte_199BCB;
-// 199BCC: using guessed type char byte_199BCC;
 
 

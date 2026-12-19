@@ -94,26 +94,6 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
 }
-// 17C07: using guessed type int ShowDiplomatGreeting_17C07(void);
-// 178A64: using guessed type char byte_178A64;
-// 180EB4: using guessed type int16_t word_180EB4;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A484: using guessed type int16_t byte_19A484[50];
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA44: using guessed type int16_t word_19AA44;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA52: using guessed type int16_t word_19AA52;
-// 19AA65: using guessed type char byte_19AA65;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
-// 19AA67: using guessed type char byte_19AA67;
-// 19AA68: using guessed type char byte_19AA68;
-// 1AB04A: using guessed type char byte_1AB04A;
-// 1AB066: using guessed type char byte_1AB066;
 
 
 //----- (00016F00) --------------------------------------------------------
@@ -251,22 +231,6 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
     sub_11C817();
   return SetFontEffectColors_120DED(248, 248);
 }
-// 24D4C: using guessed type int DecodeMsgPlayerNum_24D4C(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19994C: using guessed type int16_t word_19994C;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199BE2: using guessed type char byte_199BE2;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A298: using guessed type int dword_19A298;
-// 19A2A0: using guessed type int dword_19A2A0;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA44: using guessed type int16_t word_19AA44;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA65: using guessed type char byte_19AA65;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00017227) --------------------------------------------------------
@@ -425,19 +389,6 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
   return sub_117174(1);
 }
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A0E8: using guessed type int dword_19A0E8[];
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19A1E8: using guessed type int dword_19A1E8[];
-// 19A2D4: using guessed type int dword_19A2D4;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
 
 
 //----- (0001758C) --------------------------------------------------------
@@ -559,16 +510,6 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
   sub_117174(1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A248: using guessed type int dword_19A248[];
-// 19A2D4: using guessed type int dword_19A2D4;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA4C: using guessed type int16_t word_19AA4C;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00017847) --------------------------------------------------------
@@ -627,8 +568,6 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
     a3[6] = 1;
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19AA4C: using guessed type int16_t word_19AA4C;
 
 
 //----- (000179F4) --------------------------------------------------------
@@ -684,14 +623,6 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
   }
   return v1;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (00017B51) --------------------------------------------------------
@@ -707,9 +638,6 @@ void *PlayDiplomatAnimation_17B51()
   DrawFileAnimationFrame_12C7CC();
   return CopyOffToBack_124DEC();
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19994C: using guessed type int16_t word_19994C;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00017BB2) --------------------------------------------------------
@@ -730,9 +658,6 @@ int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4)
     return DrawNextFileAnimationFrame_12CD2D();
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199BE2: using guessed type char byte_199BE2;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00017C07) --------------------------------------------------------
@@ -780,7 +705,6 @@ int DrawDiplomatGreeting_17D1D()
   DrawNextFileAnimationFrame_12CD2D();
   return PlayMusic_24677((int16_t)(word_19AA44 + 100), -1, 1);
 }
-// 19AA44: using guessed type int16_t word_19AA44;
 
 
 //----- (00017D5B) --------------------------------------------------------
@@ -899,13 +823,6 @@ LABEL_18:
   if ( v7 == 1 && players_197F98[a2].objective != 100 )
     sub_26D19(a1, a2, &word_19AA4C, (int)&byte_19A2DC, (int)&byte_19A3B0);
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A19C: using guessed type int dword_19A19C;
-// 19A1A0: using guessed type int dword_19A1A0[];
-// 19A2DC: using guessed type char byte_19A2DC;
-// 19A3B0: using guessed type char byte_19A3B0;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA4C: using guessed type int16_t word_19AA4C;
 
 
 //----- (000180D4) --------------------------------------------------------
@@ -1014,10 +931,6 @@ LABEL_24:
   }
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A1FC: using guessed type int dword_19A1FC;
-// 19A200: using guessed type int dword_19A200[];
-// 19AA36: using guessed type int16_t word_19AA36;
 
 
 //----- (00018309) --------------------------------------------------------
@@ -1101,15 +1014,6 @@ LABEL_26:
       sub_5360F(a1, a2, &diplomacyMessageId_19AA40);
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (00018560) --------------------------------------------------------
@@ -1119,7 +1023,6 @@ void FormatSurrenderedMessage_18560(int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   DecodeMsgPlayer_24D30(&diplomacyText_19A64A, (int16_t)a1, 250);   /* wave 182: 0x18589 edx = a1 */
 }
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (00018596) --------------------------------------------------------
@@ -1166,8 +1069,6 @@ LABEL_8:
       return;
   }
 }
-// 24D4C: using guessed type int DecodeMsgPlayerNum_24D4C(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (000186D3) --------------------------------------------------------
@@ -1223,8 +1124,6 @@ LABEL_13:
       return;
   }
 }
-// 24D4C: using guessed type int DecodeMsgPlayerNum_24D4C(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (0001883A) --------------------------------------------------------
@@ -1267,7 +1166,6 @@ LABEL_15:
     goto LABEL_15;
   }
 }
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (000188E0) --------------------------------------------------------
@@ -1325,7 +1223,6 @@ char sub_188E0(int a1, int a2, unsigned int a3, int a4)
   }
   return result;
 }
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (000189EC) --------------------------------------------------------
@@ -1369,7 +1266,6 @@ LABEL_17:
   }
   return a1;
 }
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (00018A97) --------------------------------------------------------
@@ -1380,8 +1276,6 @@ int FormatTradeOfferMessage_18A97(int a1, int a2, int a3, int a4)
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   return DecodeMsgPlayerTwoTechs_24DC5(&diplomacyText_19A64A, (int16_t)a1, (int16_t)a2, (int16_t)a4, (int16_t)a3, 250);   /* wave 182: 0x18AD1 */
 }
-// 24DC5: using guessed type _DWORD DecodeMsgPlayerTwoTechs_24DC5(int16_t, int16_t);
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (00018AE2) --------------------------------------------------------
@@ -1392,8 +1286,6 @@ int FormatTechRequestMessage_18AE2(int a1, int a2, int a3)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   return DecodeMsgTwoPlayersTech_24D9C(&diplomacyText_19A64A, (int16_t)a1, (int16_t)a2, (int16_t)a3, 250);   /* wave 182: 0x18B1A */
 }
-// 24D9C: using guessed type _DWORD DecodeMsgTwoPlayersTech_24D9C(int16_t);
-// 19A64A: using guessed type char diplomacyText_19A64A;
 
 
 //----- (00018B27) --------------------------------------------------------
@@ -1555,12 +1447,6 @@ void sub_18B79(int a1, int a2)
   if ( type != 5 && accepted == 1 )
     sub_1B487(p1, p2, item, type, ediArg);   /* 19195 */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A1BC: using guessed type int dword_19A1BC[];
-// 19A228: using guessed type int dword_19A228;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (000194C5) --------------------------------------------------------
@@ -1685,17 +1571,6 @@ void sub_194C5(int a1, int a2)
       break;
   }
 }
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A198: using guessed type int dword_19A198;
-// 19A22C: using guessed type int dword_19A22C[];
-// 19A2DC: using guessed type char byte_19A2DC;
-// 19A3B0: using guessed type char byte_19A3B0;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA4C: using guessed type int16_t word_19AA4C;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00019919) --------------------------------------------------------
@@ -1726,7 +1601,6 @@ void DiplomacyWaitForClick_19919(int16_t *a1)
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
 }
-// 178A64: using guessed type char byte_178A64;
 
 
 //----- (00019997) --------------------------------------------------------
@@ -1822,8 +1696,6 @@ int sub_19997(int a1, int a2, unsigned int a3)
     diplomacyMessageId_19AA40 = 138;
   return v8;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (00019B78) --------------------------------------------------------
@@ -1902,10 +1774,6 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
   }
   return 1;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A21C: using guessed type int dword_19A21C[];
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (00019D5F) --------------------------------------------------------
@@ -2009,7 +1877,6 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
     return -1;
   return result;
 }
-// 178A64: using guessed type char byte_178A64;
 
 
 //----- (00019F26) --------------------------------------------------------
@@ -2112,7 +1979,6 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
   }
   return (int16_t)result;
 }
-// 178A64: using guessed type char byte_178A64;
 
 
 //----- (0001A1FD) --------------------------------------------------------
@@ -2181,24 +2047,6 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
     return -1;
   return result;
 }
-// 24E08: using guessed type int DecodeMsgNum_24E08(_DWORD, _DWORD, _DWORD);
-// 178A64: using guessed type char byte_178A64;
-// 182ACE: using guessed type char byte_182ACE;
-// 192ED0: using guessed type int dword_192ED0;
-// 199960: using guessed type int16_t selectedStar_199960;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199F0A: using guessed type char byte_199F0A;
-// 19A2AC: using guessed type int dword_19A2AC;
-// 19A2B4: using guessed type int dword_19A2B4;
-// 19A2C8: using guessed type int dword_19A2C8;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19A7A8: using guessed type char byte_19A7A8;
-// 19AA34: using guessed type int16_t word_19AA34;
-// 19AA3A: using guessed type int16_t word_19AA3A;
-// 19AA3E: using guessed type int16_t word_19AA3E;
-// 19AA42: using guessed type int16_t word_19AA42;
-// 19AA63: using guessed type char byte_19AA63;
-// 19AA64: using guessed type char byte_19AA64;
 
 
 //----- (0001A42D) --------------------------------------------------------
@@ -2208,8 +2056,6 @@ void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int a5)
   sub_1C873(a5);
   sub_1C8D9(word_19AA34, word_19AA3E);
 }
-// 19AA34: using guessed type int16_t word_19AA34;
-// 19AA3E: using guessed type int16_t word_19AA3E;
 
 
 //----- (0001A44D) --------------------------------------------------------
@@ -2255,8 +2101,6 @@ LABEL_18:
     }
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (0001A507) --------------------------------------------------------
@@ -2277,9 +2121,6 @@ int sub_1A507(int16_t *a1, int a2)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0001ABBE) --------------------------------------------------------
@@ -2303,7 +2144,6 @@ int sub_1ABBE( int a1, int a2)
   *(_BYTE *)(3753 * v2 + ((int)(intptr_t)v5) + v3 + 1823) = 0;
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0001AC12) --------------------------------------------------------
@@ -2419,12 +2259,6 @@ LABEL_14:
     return -1;
   return v5;
 }
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A7A8: using guessed type char byte_19A7A8;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (0001AEB5) --------------------------------------------------------
@@ -2482,7 +2316,6 @@ void sub_1AEB5( int a1, int a2)
   }
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0001AFA0) --------------------------------------------------------
@@ -2490,7 +2323,6 @@ int sub_1AFA0(__int16 a1, __int16 a2)
 {
   return sub_1AFA6(a1, 1, a2, 0);
 }
-// 1AFA6: using guessed type int sub_1AFA6(_DWORD, _DWORD);
 
 
 //----- (0001AFA6) --------------------------------------------------------
@@ -2766,16 +2598,6 @@ LABEL_27:
   }
   return result;
 }
-// 17C07: using guessed type int ShowDiplomatGreeting_17C07(void);
-// 180EB4: using guessed type int16_t word_180EB4;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA65: using guessed type char byte_19AA65;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
-// 19ABA0: using guessed type int dword_19ABA0;
 
 
 //----- (0001B06B) --------------------------------------------------------
@@ -2843,15 +2665,6 @@ int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
   }
   return v4;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
 
 
 //----- (0001B1A7) --------------------------------------------------------
@@ -2937,9 +2750,6 @@ int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3)
   }
   return v3;
 }
-// 178A64: using guessed type char byte_178A64;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (0001B35A) --------------------------------------------------------
@@ -2962,7 +2772,6 @@ int sub_1B35A( int a1, int a2)
     return 1;
   return 0;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0001B3B5) --------------------------------------------------------
@@ -2993,7 +2802,6 @@ int AskAcceptDemand_1B3B5( int a1, int a2, int a3, int a4)
     return 1;
   return v4;
 }
-// 178A64: using guessed type char byte_178A64;
 
 
 //----- (0001B487) --------------------------------------------------------
@@ -3042,7 +2850,6 @@ LABEL_6:
       return;
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0001B5B8) --------------------------------------------------------
@@ -3110,16 +2917,6 @@ void sub_1B5B8( int a1, int a2, int a3, int a4,
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x19D59 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
 
 
 //----- (0001B724) --------------------------------------------------------
@@ -3173,15 +2970,6 @@ void sub_1B724( int a1, int a2, int a3, int a4, int16_t *a5)
       return;
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (0001B7FB) --------------------------------------------------------
@@ -3198,7 +2986,6 @@ _BOOL2 sub_1B7FB()
   DeactivateHelpList_1196F7();
   return (uint16_t)DiplomacyChoiceList_19DE8(2, (int)v1, 0, (int)v3) == 0;
 }
-// 178A64: using guessed type char byte_178A64;
 
 
 //----- (0001B881) --------------------------------------------------------
@@ -3214,20 +3001,18 @@ int OpenDiplomatAnimation_1B881(int a1)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  v2 = 3753 * (int16_t)a1;
+  v2 = (int16_t)a1;
   DrawDiplomatPortrait_1B92E((int16_t *)(int16_t)a1);
-  OpenFileAnimation_12C607((int)aDiplomatLbx_0, (int16_t)(2 * *(uint8_t *)(v2 + (uint8_t*)players_197F98 + 37) + 13), a1, v2);
+  OpenFileAnimation_12C607((int)aDiplomatLbx_0, (int16_t)(2 * players_197F98[v2].picture + 13), a1, 3753 * v2);
   SetPageOff_124D41();
   DrawFileAnimationFrame_12C7CC();
   CopyOffToBack_124DEC();
-  v3 = (int16_t)(2 * *(uint8_t *)(v2 + (uint8_t*)players_197F98 + 37) + 14);
+  v3 = (int16_t)(2 * players_197F98[v2].picture + 14);
   diplomacyPartner_19AA66 = a1;
-  OpenFileAnimation_12C607((int)aDiplomatLbx_0, v3, a1, v2);
+  OpenFileAnimation_12C607((int)aDiplomatLbx_0, v3, a1, 3753 * v2);
   SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   return DrawNextFileAnimationFrame_12CD2D();
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (0001B92E) --------------------------------------------------------
@@ -3390,43 +3175,6 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   word_19AA46 = Random_1247A0(3u) + 13;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17205 je epilog funkce */
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 1932E0: using guessed type int dword_1932E0[11];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A0E8: using guessed type int dword_19A0E8[];
-// 19A198: using guessed type int dword_19A198;
-// 19A19C: using guessed type int dword_19A19C;
-// 19A1A0: using guessed type int dword_19A1A0[];
-// 19A1BC: using guessed type int dword_19A1BC[];
-// 19A1E8: using guessed type int dword_19A1E8[];
-// 19A1FC: using guessed type int dword_19A1FC;
-// 19A200: using guessed type int dword_19A200[];
-// 19A21C: using guessed type int dword_19A21C[];
-// 19A228: using guessed type int dword_19A228;
-// 19A22C: using guessed type int dword_19A22C[];
-// 19A248: using guessed type int dword_19A248[];
-// 19A26C: using guessed type int dword_19A26C[];
-// 19A298: using guessed type int dword_19A298;
-// 19A29C: using guessed type int dword_19A29C;
-// 19A2A0: using guessed type int dword_19A2A0;
-// 19A2A4: using guessed type int dword_19A2A4;
-// 19A2A8: using guessed type int dword_19A2A8;
-// 19A2AC: using guessed type int dword_19A2AC;
-// 19A2B0: using guessed type int dword_19A2B0;
-// 19A2B4: using guessed type int dword_19A2B4;
-// 19A2B8: using guessed type int dword_19A2B8;
-// 19A2BC: using guessed type int dword_19A2BC;
-// 19A2C0: using guessed type int dword_19A2C0;
-// 19A2C4: using guessed type int dword_19A2C4;
-// 19A2C8: using guessed type int dword_19A2C8;
-// 19A2CC: using guessed type int dword_19A2CC;
-// 19A2D0: using guessed type int dword_19A2D0;
-// 19A2D4: using guessed type int dword_19A2D4;
-// 19A2D8: using guessed type int dword_19A2D8;
-// 19A4E8: using guessed type int dword_19A4E8;
-// 19AA3C: using guessed type int16_t word_19AA3C;
-// 19AA44: using guessed type int16_t word_19AA44;
-// 19AA46: using guessed type int16_t word_19AA46;
 
 
 //----- (0001BD5B) --------------------------------------------------------
@@ -3617,23 +3365,6 @@ int NegotiateOffer_1BD5B( int a1, int a2)
   }
   return v_esi;   /* 1C410 mov eax, esi */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 178A64: using guessed type char byte_178A64;
-// 19306C: using guessed type int stars_19306C;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19A198: using guessed type int dword_19A198;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
-// 19AA69: using guessed type char byte_19AA69;
 
 
 //----- (0001C417) --------------------------------------------------------
@@ -3653,8 +3384,6 @@ int sub_1C417( int a1, int a2)
   }
   return v3 >= 1;   /* wave 183: 1C469 cmp di, 1 / setge al / movzx ax, al */
 }
-// 19306C: using guessed type int stars_19306C;
-// 19999A: using guessed type int16_t numStars_19999A;
 
 
 //----- (0001C479) --------------------------------------------------------
@@ -3807,27 +3536,6 @@ LABEL_20:
   dword_192ED0 = v19;
   return v23;
 }
-// 24E08: using guessed type int DecodeMsgNum_24E08(_DWORD, _DWORD, _DWORD);
-// 178A64: using guessed type char byte_178A64;
-// 182ACE: using guessed type char byte_182ACE;
-// 192ED0: using guessed type int dword_192ED0;
-// 199960: using guessed type int16_t selectedStar_199960;
-// 19999A: using guessed type int16_t numStars_19999A;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199F0A: using guessed type char byte_199F0A;
-// 19A0FC: using guessed type int dword_19A0FC;
-// 19A100: using guessed type int16_t word_19A100[72];
-// 19A2AC: using guessed type int dword_19A2AC;
-// 19A2B4: using guessed type int dword_19A2B4;
-// 19A2C8: using guessed type int dword_19A2C8;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA34: using guessed type int16_t word_19AA34;
-// 19AA3A: using guessed type int16_t word_19AA3A;
-// 19AA3E: using guessed type int16_t word_19AA3E;
-// 19AA42: using guessed type int16_t word_19AA42;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA63: using guessed type char byte_19AA63;
-// 19AA64: using guessed type char byte_19AA64;
 
 
 //----- (0001C7E8) --------------------------------------------------------
@@ -3846,10 +3554,6 @@ void DrawStarSystemChoice_1C7E8(int a1, int a2, int a3, int a4, int a5)
   if ( word_19AA34 != -1 )
     sub_1C8D9(word_19AA34 - 1, word_19AA3E);
 }
-// 19A2A4: using guessed type int dword_19A2A4;
-// 19A2BC: using guessed type int dword_19A2BC;
-// 19AA34: using guessed type int16_t word_19AA34;
-// 19AA3E: using guessed type int16_t word_19AA3E;
 
 
 //----- (0001C873) --------------------------------------------------------
@@ -3942,17 +3646,6 @@ void sub_1C8D9( int a1, int a2)
   }
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 18F990: using guessed type int dword_18F990[];
-// 192BE0: using guessed type int dword_192BE0[];
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 19A29C: using guessed type int dword_19A29C;
-// 19A2A8: using guessed type int dword_19A2A8;
-// 19A2AC: using guessed type int dword_19A2AC;
-// 19A2C8: using guessed type int dword_19A2C8;
-// 19AA3A: using guessed type int16_t word_19AA3A;
-// 19AA63: using guessed type char byte_19AA63;
-// 19AA64: using guessed type char byte_19AA64;
 
 
 //----- (0001CA7C) --------------------------------------------------------
@@ -3994,9 +3687,6 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
   }
   return stars_19306C[v8].owner;   /* wave 184: 1CB3D movsx ax, [star+14h] */
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 19306C: using guessed type int stars_19306C;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (0001CB4D) --------------------------------------------------------
@@ -4166,11 +3856,11 @@ LABEL_25:
   if ( (_WORD)v50 == 1 )
   {
     AddRelationEvent_4E3B5(12, v24, v22, 0, 0, 0);
-    v20 = 3753 * (int16_t)v22;
+    v20 = (int16_t)v22;
     v48 = 3753 * (int16_t)v24;
     GivePlayerTech_E4204(v48 + (uint8_t*)players_197F98, v52, (int16_t)v24);
-    GivePlayerTech_E4204(v20 + (uint8_t*)players_197F98, v51, (int16_t)v24);
-    if ( *(_BYTE *)(v20 + (uint8_t*)players_197F98 + 40) != 100 )
+    GivePlayerTech_E4204((uint8_t*)&players_197F98[v20], v51, (int16_t)v24);
+    if ( players_197F98[v20].objective != 100 )
     {
       sub_26D19(v24, v22, &word_19AA4C, (int)byte_19A2DC, (int)byte_19A3B0);
       LowerRelations_524C3(v24, v22);
@@ -4180,20 +3870,6 @@ LABEL_25:
 LABEL_28:
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19A21C: using guessed type int dword_19A21C[];
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA4C: using guessed type int16_t word_19AA4C;
 
 
 //----- (0001CFB1) --------------------------------------------------------
@@ -4282,14 +3958,6 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
   }
   return result;   /* wave 183: JUMPOUT 17B44 = mov eax, esi + epilog of ConfirmDeclareWar_179F4 */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (0001D237) --------------------------------------------------------
@@ -4397,12 +4065,6 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
   }
   return v26;   /* wave 181: tail loc_1C7E0 `mov     eax, [ebp+var_C]` */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 178A64: using guessed type char byte_178A64;
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 #undef v18
@@ -4788,22 +4450,6 @@ LABEL_90:
 }
 #undef a28
 
-// 24E08: using guessed type int DecodeMsgNum_24E08(_DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
-// 192FD8: using guessed type int stardate_192FD8;
-// 19306C: using guessed type int stars_19306C;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199150: using guessed type int dword_199150[];
-// 199CAE: using guessed type char language_199CAE;
-// 19A2B8: using guessed type int dword_19A2B8;
-// 19A2C0: using guessed type int dword_19A2C0;
-// 19A2C4: using guessed type int dword_19A2C4;
-// 19A2CC: using guessed type int dword_19A2CC;
-// 19AA3C: using guessed type int16_t word_19AA3C;
-// 19AA44: using guessed type int16_t word_19AA44;
-// 19AA46: using guessed type int16_t word_19AA46;
-
 
 //----- (0001DE17) --------------------------------------------------------
 char *sub_1DE17(_BYTE *a1)
@@ -4825,9 +4471,6 @@ char *sub_1DE17(_BYTE *a1)
   }
   return (char *)aAcg;
 }
-// 178A64: using guessed type char byte_178A64;
-// 178B20: using guessed type wchar_t aAcg[4];
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0001DEF8) --------------------------------------------------------
@@ -5320,33 +4963,6 @@ LABEL_56:
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
-// 1DE96: using guessed type int16_t word_1DE96;
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 178A64: using guessed type char byte_178A64;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19A26C: using guessed type int dword_19A26C[];
-// 19A2D4: using guessed type int dword_19A2D4;
-// 19A4EC: using guessed type char byte_19A4EC;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA4A: using guessed type int16_t word_19AA4A;
-// 19AA4E: using guessed type int16_t word_19AA4E;
-// 19AA52: using guessed type int16_t word_19AA52;
-// 19AA56: using guessed type int16_t word_19AA56;
-// 19AA58: using guessed type int16_t word_19AA58;
-// 19AA5A: using guessed type int16_t word_19AA5A;
-// 19AA5C: using guessed type int16_t word_19AA5C;
-// 19AA67: using guessed type char byte_19AA67;
-// 19AA68: using guessed type char byte_19AA68;
-// 19AA69: using guessed type char byte_19AA69;
 
 
 //----- (0001ED17) --------------------------------------------------------
@@ -5370,15 +4986,6 @@ void sub_1ED17(int16_t *a1)
   diplomacyMessageId_19AA40 = 0;
   word_19AA36 = 0;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA67: using guessed type char byte_19AA67;
-// 19AA68: using guessed type char byte_19AA68;
 
 
 //----- (0001ED9C) --------------------------------------------------------
@@ -5396,11 +5003,6 @@ void sub_1ED9C( int a1, int a2, int16_t *a3)
   v4 = NetSendMessage_F6816(v3, 2000, (int)&byte_19A190, 8u);
   ServiceAudioTick_FE8BE(v4, 2000, (int)&byte_19A190, a3);
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
 
 
 //----- (0001EDE9) --------------------------------------------------------
@@ -5460,19 +5062,6 @@ LABEL_6:
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 178B20: using guessed type wchar_t aAcg[4];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA54: using guessed type int16_t word_19AA54;
-// 19AA56: using guessed type int16_t word_19AA56;
-// 19AA58: using guessed type int16_t word_19AA58;
-// 19AA5A: using guessed type int16_t word_19AA5A;
-// 19AA5C: using guessed type int16_t word_19AA5C;
-// 19AA69: using guessed type char byte_19AA69;
 
 
 //----- (0001EF5B) --------------------------------------------------------
@@ -5527,22 +5116,6 @@ char sub_1EF5B( int a1, int a2, int a3, int a4)
   }
   return v5;
 }
-// 178A64: using guessed type char byte_178A64;
-// 1844C6: using guessed type int dword_1844C6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CE: using guessed type int dword_1844CE;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A484: using guessed type int16_t byte_19A484[50];
-// 19A4EC: using guessed type char byte_19A4EC;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA50: using guessed type int16_t word_19AA50;
-// 19AA54: using guessed type int16_t word_19AA54;
-// 19AA56: using guessed type int16_t word_19AA56;
-// 19AA58: using guessed type int16_t word_19AA58;
-// 19AA5A: using guessed type int16_t word_19AA5A;
-// 19AA5C: using guessed type int16_t word_19AA5C;
-// 19AA69: using guessed type char byte_19AA69;
-// 1B3E18: using guessed type char byte_1B3E18;
 
 
 //----- (0001F0BC) --------------------------------------------------------
@@ -5570,11 +5143,6 @@ int sub_1F0BC(int a1, int a2, int a3, int a4)
   }
   return Print_1212B3(v5, v4, v6);
 }
-// 19A288: using guessed type int dword_19A288;
-// 19A2B0: using guessed type int dword_19A2B0;
-// 19A2D8: using guessed type int dword_19A2D8;
-// 19A4E8: using guessed type int dword_19A4E8;
-// 19AA69: using guessed type char byte_19AA69;
 
 
 //----- (0001F12F) --------------------------------------------------------
@@ -5593,8 +5161,6 @@ int sub_1F12F(int a1, int a2, int16_t *a3)
   ReleaseTime_12C2C6(2);
   return AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
 }
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (0001F17D) --------------------------------------------------------
@@ -5630,9 +5196,6 @@ char sub_1F17D()
   }
   return sub_188E0((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19AA4E, 3);
 }
-// 19AA4E: using guessed type int16_t word_19AA4E;
-// 19AA67: using guessed type char byte_19AA67;
-// 19AA68: using guessed type char byte_19AA68;
 
 
 //----- (0001F230) --------------------------------------------------------
@@ -5688,22 +5251,6 @@ char sub_1F230(int a1, unsigned int a2, int a3, int a4)
   }
   return result;
 }
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 178A64: using guessed type char byte_178A64;
-// 19A190: using guessed type char byte_19A190;
-// 19A191: using guessed type char byte_19A191;
-// 19A192: using guessed type int16_t word_19A192;
-// 19A194: using guessed type int16_t word_19A194;
-// 19A196: using guessed type int16_t word_19A196;
-// 19A484: using guessed type char byte_19A484;
-// 19A550: using guessed type char byte_19A550;
-// 19A64A: using guessed type char diplomacyText_19A64A;
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
-// 19AA48: using guessed type int16_t word_19AA48;
-// 19AA52: using guessed type int16_t word_19AA52;
-// 19AA67: using guessed type char byte_19AA67;
-// 19AA68: using guessed type char byte_19AA68;
 
 
 //----- (0001F34B) --------------------------------------------------------
@@ -5719,8 +5266,6 @@ int ShowWaitingForPlayer_1F34B(int a1)
   DecodeMsgPlayer_24D30(&diplomacyText_19A64A, (int16_t)a1, 250);
   return 0;
 }
-// 19AA36: using guessed type int16_t word_19AA36;
-// 19AA40: using guessed type int16_t diplomacyMessageId_19AA40;
 
 
 //----- (0001F37C) --------------------------------------------------------
@@ -5940,93 +5485,6 @@ void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4)
   ServiceAudioTick_FE8BE(0, 11, v55, v58);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17205 je epilog funkce */
 }
-// 178A64: using guessed type char byte_178A64;
-// 19A0E8: using guessed type int dword_19A0E8;
-// 19A0EC: using guessed type int dword_19A0EC;
-// 19A0F0: using guessed type int dword_19A0F0;
-// 19A0F4: using guessed type int dword_19A0F4;
-// 19A0F8: using guessed type int dword_19A0F8;
-// 19A0FC: using guessed type int dword_19A0FC;
-// 19A198: using guessed type int dword_19A198;
-// 19A19C: using guessed type int dword_19A19C;
-// 19A1A0: using guessed type int dword_19A1A0;
-// 19A1A4: using guessed type int dword_19A1A4;
-// 19A1A8: using guessed type int dword_19A1A8;
-// 19A1AC: using guessed type int dword_19A1AC;
-// 19A1B0: using guessed type int dword_19A1B0;
-// 19A1B4: using guessed type int dword_19A1B4;
-// 19A1B8: using guessed type int dword_19A1B8;
-// 19A1BC: using guessed type int dword_19A1BC;
-// 19A1C0: using guessed type int dword_19A1C0;
-// 19A1C4: using guessed type int dword_19A1C4;
-// 19A1C8: using guessed type int dword_19A1C8;
-// 19A1CC: using guessed type int dword_19A1CC;
-// 19A1D0: using guessed type int dword_19A1D0;
-// 19A1D4: using guessed type int dword_19A1D4;
-// 19A1D8: using guessed type int dword_19A1D8;
-// 19A1DC: using guessed type int dword_19A1DC;
-// 19A1E0: using guessed type int dword_19A1E0;
-// 19A1E4: using guessed type int dword_19A1E4;
-// 19A1E8: using guessed type int dword_19A1E8;
-// 19A1EC: using guessed type int dword_19A1EC;
-// 19A1F0: using guessed type int dword_19A1F0;
-// 19A1F4: using guessed type int dword_19A1F4;
-// 19A1F8: using guessed type int dword_19A1F8;
-// 19A1FC: using guessed type int dword_19A1FC;
-// 19A200: using guessed type int dword_19A200;
-// 19A204: using guessed type int dword_19A204;
-// 19A208: using guessed type int dword_19A208;
-// 19A20C: using guessed type int dword_19A20C;
-// 19A210: using guessed type int dword_19A210;
-// 19A214: using guessed type int dword_19A214;
-// 19A218: using guessed type int dword_19A218;
-// 19A21C: using guessed type int dword_19A21C;
-// 19A220: using guessed type int dword_19A220;
-// 19A224: using guessed type int dword_19A224;
-// 19A228: using guessed type int dword_19A228;
-// 19A22C: using guessed type int dword_19A22C;
-// 19A230: using guessed type int dword_19A230;
-// 19A234: using guessed type int dword_19A234;
-// 19A238: using guessed type int dword_19A238;
-// 19A23C: using guessed type int dword_19A23C;
-// 19A240: using guessed type int dword_19A240;
-// 19A244: using guessed type int dword_19A244;
-// 19A248: using guessed type int dword_19A248;
-// 19A24C: using guessed type int dword_19A24C;
-// 19A250: using guessed type int dword_19A250;
-// 19A254: using guessed type int dword_19A254;
-// 19A258: using guessed type int dword_19A258;
-// 19A25C: using guessed type int dword_19A25C;
-// 19A260: using guessed type int dword_19A260;
-// 19A264: using guessed type int dword_19A264;
-// 19A268: using guessed type int dword_19A268;
-// 19A26C: using guessed type int dword_19A26C;
-// 19A270: using guessed type int dword_19A270;
-// 19A274: using guessed type int dword_19A274;
-// 19A278: using guessed type int dword_19A278;
-// 19A27C: using guessed type int dword_19A27C;
-// 19A280: using guessed type int dword_19A280;
-// 19A284: using guessed type int dword_19A284;
-// 19A288: using guessed type int dword_19A288;
-// 19A28C: using guessed type int dword_19A28C;
-// 19A290: using guessed type int dword_19A290;
-// 19A294: using guessed type int dword_19A294;
-// 19A298: using guessed type int dword_19A298;
-// 19A29C: using guessed type int dword_19A29C;
-// 19A2A0: using guessed type int dword_19A2A0;
-// 19A2A4: using guessed type int dword_19A2A4;
-// 19A2A8: using guessed type int dword_19A2A8;
-// 19A2AC: using guessed type int dword_19A2AC;
-// 19A2B0: using guessed type int dword_19A2B0;
-// 19A2B8: using guessed type int dword_19A2B8;
-// 19A2BC: using guessed type int dword_19A2BC;
-// 19A2C0: using guessed type int dword_19A2C0;
-// 19A2C4: using guessed type int dword_19A2C4;
-// 19A2C8: using guessed type int dword_19A2C8;
-// 19A2CC: using guessed type int dword_19A2CC;
-// 19A2D4: using guessed type int dword_19A2D4;
-// 19A2D8: using guessed type int dword_19A2D8;
-// 19A4E8: using guessed type int dword_19A4E8;
 
 
 //----- (0001FC13) --------------------------------------------------------
@@ -6075,14 +5533,6 @@ void SetDiplomacyListHelp_1FC13( int a1, int a2)
   }
   return;   /* wave 184: 17F39 is the epilogue */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A5B4: using guessed type int16_t word_19A5B4[];
-// 19A5B6: using guessed type int16_t word_19A5B6[];
-// 19A5B8: using guessed type int16_t word_19A5B8[];
-// 19A5BA: using guessed type int16_t word_19A5BA[];
-// 19A5BC: using guessed type int16_t word_19A5BC[];
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (0001FD06) --------------------------------------------------------
@@ -6104,14 +5554,6 @@ int SetDiplomacyScreenHelp_1FD06( int a1)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199F3A: using guessed type char gameMode_199F3A;
-// 19A5B4: using guessed type int16_t word_19A5B4;
-// 19A5B6: using guessed type int16_t word_19A5B6;
-// 19A5B8: using guessed type int16_t word_19A5B8;
-// 19A5BA: using guessed type int16_t word_19A5BA;
-// 19A5BC: using guessed type int16_t word_19A5BC;
-// 19AA66: using guessed type char diplomacyPartner_19AA66;
 
 
 //----- (0001FD80) --------------------------------------------------------
@@ -6136,14 +5578,14 @@ void sub_1FD80()
     for ( j = 0; j < numPlayers_199998; ++j )
     {
       v8 = i;
-      v10 = 3753 * i;
-      if ( *(_BYTE *)(v10 + (uint8_t*)players_197F98 + 36)
-        || *(_BYTE *)(v10 + (uint8_t*)players_197F98 + 40) == 100
+      v10 = i;
+      if ( players_197F98[v10].eliminated
+        || players_197F98[v10].objective == 100
         || IsEvent9Active_233FA()
         || (v9 = j, v2 = &players_197F98[j], v2->objective != 100)
         || i == j
         || v2->eliminated
-        || (v3 = v9 + (uint8_t*)players_197F98 + v10, *(_BYTE *)(v3 + 1412) != 1)
+        || (v3 = v9 + (uint8_t*)&players_197F98[v10], *(_BYTE *)(v3 + 1412) != 1)
         || *(_BYTE *)(v3 + 1429) != 1 )
       {
         v6 = 3753 * i + (uint8_t*)players_197F98;
@@ -6158,7 +5600,7 @@ void sub_1FD80()
         v7 = 0;
         sub_DBC5C(v8, v9, 100, (int16_t *)&v12, &v11, &v7);
         v4 = v9;
-        v5 = v10 + (uint8_t*)players_197F98;
+        v5 = (uint8_t*)&players_197F98[v10];
         *(_WORD *)(v5 + 2 * v9 + 2103) = v12;
         *(_WORD *)(v5 + 2 * v4 + 2119) = v11;
         *(_DWORD *)(v5 + 4 * v4 + 2135) = v7;
@@ -6167,8 +5609,6 @@ void sub_1FD80()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (0001FEF5) --------------------------------------------------------
@@ -6218,9 +5658,6 @@ void sub_1FEF5()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (0001FFED) --------------------------------------------------------
@@ -6267,8 +5704,6 @@ void sub_1FFED()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17205 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (000200C3) --------------------------------------------------------
@@ -6299,12 +5734,6 @@ char sub_200C3(int16_t *a1, int a2, int a3, int a4)
   while ( byte_19AA69 == 1 );
   return result;
 }
-// 19A2B0: using guessed type int dword_19A2B0;
-// 19AA56: using guessed type int16_t word_19AA56;
-// 19AA58: using guessed type int16_t word_19AA58;
-// 19AA5A: using guessed type int16_t word_19AA5A;
-// 19AA5C: using guessed type int16_t word_19AA5C;
-// 19AA69: using guessed type char byte_19AA69;
 
 
 //----- (00020162) --------------------------------------------------------
@@ -6344,12 +5773,6 @@ int sub_201A4()
   while ( (int16_t)v0 < 36 );
   return result;
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 19ABA7: using guessed type int16_t randomEventTarget_19ABA7;
-// 19ABA9: using guessed type int16_t word_19ABA9;
-// 19ABAB: using guessed type int16_t word_19ABAB;
-// 19ACE8: using guessed type int dword_19ACE8;
-// 19ACEC: using guessed type int16_t word_19ACEC;
 
 
 //----- (000201F9) --------------------------------------------------------
@@ -6369,7 +5792,6 @@ int sub_201F9()
   }
   return result;
 }
-// 192FD8: using guessed type int stardate_192FD8;
 
 
 //----- (0002023F) --------------------------------------------------------
@@ -6421,10 +5843,5 @@ int sub_2027E(int a1)
   byte_199F2D = 1;
   return sub_201F9();
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 199BE5: using guessed type char byte_199BE5;
-// 199F2D: using guessed type char byte_199F2D;
-// 19ABA0: using guessed type int dword_19ABA0;
-// 19ACF0: using guessed type char byte_19ACF0;
 
 

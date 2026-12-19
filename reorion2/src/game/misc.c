@@ -22,10 +22,6 @@ int16_t CountPlayerColonies_C5560( int a1)
   }
   return v2;
 }
-// 183198: using guessed type char byte_183198;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 199996: using guessed type int16_t numColonies_199996;
-// 1A0694: using guessed type int16_t word_1A0694[8];
 
 
 //----- (000C56BB) --------------------------------------------------------
@@ -57,9 +53,6 @@ void sub_C56BB()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC56B5 je epilog funkce */
 }
-// 18315A: using guessed type int16_t word_18315A;
-// 18315C: using guessed type int16_t word_18315C;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (000C5800) --------------------------------------------------------
@@ -103,15 +96,7 @@ void sub_C5800()
   v5 = GetMouseX_123ABA();
   sub_B9B49(v5, v4);
 }
-// 182976: using guessed type char byte_182976;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 18315A: using guessed type int16_t word_18315A;
-// 18315C: using guessed type int16_t word_18315C;
-// 183188: using guessed type int dword_183188;
-// 193174: using guessed type int lbxCachePool_193174;
 // 1A08B0: vlna 89: uint8_t *dword_1A08B0 (byl int - orez adresy)
-// 1A08C0: using guessed type int16_t word_1A08C0[12];
-// 1A08F0: using guessed type int (*dword_1A08F0)(void);
 
 
 //----- (000C58D1) --------------------------------------------------------
@@ -141,9 +126,6 @@ int sub_C58D1()
   }
   return result;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 199996: using guessed type int16_t numColonies_199996;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1A08B0: vlna 89: uint8_t *dword_1A08B0 (byl int - orez adresy)
 
 
@@ -221,17 +203,7 @@ int sub_C5934(int a1, int a2, int a3)
     return v6;   /* wave 184: C5A7D mov eax, edx */
   }
 }
-// C5102: using guessed type int16_t word_C5102;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 18315A: using guessed type int16_t word_18315A;
-// 19994C: using guessed type int16_t word_19994C;
-// 1A06A6: using guessed type int16_t word_1A06A6;
-// 1A06A8: using guessed type int16_t word_1A06A8;
-// 1A06AA: using guessed type int16_t word_1A06AA;
 // 1A08B0: vlna 89: uint8_t *dword_1A08B0 (byl int - orez adresy)
-// 1A08C0: using guessed type int16_t word_1A08C0[12];
-// 1A08E4: using guessed type int16_t word_1A08E4[];
-// 1A08F0: using guessed type int (*dword_1A08F0)(void);
 
 
 //----- (000C5A84) --------------------------------------------------------
@@ -332,7 +304,6 @@ char SetFadeStep_C5B85( int result)
   fadeStep_18319D = result;
   return result;
 }
-// 18319D: using guessed type char fadeStep_18319D;
 
 
 //----- (000C5B94) --------------------------------------------------------
@@ -344,7 +315,6 @@ int16_t SetFadeStart_C5B94( int result)
     return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   return result;
 }
-// 18319C: using guessed type char fadeStart_18319C;
 
 
 //----- (000C5BB0) --------------------------------------------------------
@@ -352,7 +322,6 @@ int16_t GetFadeStart_C5BB0()
 {
   return (uint8_t)fadeStart_18319C;
 }
-// 18319C: using guessed type char fadeStart_18319C;
 
 
 //----- (000C5BB9) --------------------------------------------------------
@@ -386,10 +355,6 @@ void FadeOut_C5BB9()
     sub_124C08();
   }
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 18319C: using guessed type char fadeStart_18319C;
-// 18319D: using guessed type char fadeStep_18319D;
 
 
 //----- (000C5C44) --------------------------------------------------------
@@ -410,8 +375,6 @@ void FadeIn_C5C44()
   }
   sub_124C08();
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 18319C: using guessed type char fadeStart_18319C;
 
 
 //----- (000C5C7F) --------------------------------------------------------
@@ -420,7 +383,6 @@ char sub_C5C7F( int result)
   byte_18319E = result;
   return result;
 }
-// 18319E: using guessed type char byte_18319E;
 
 
 //----- (000C5C85) --------------------------------------------------------
@@ -466,8 +428,5 @@ LABEL_13:
   }
   return 1;
 }
-// 18319E: using guessed type char byte_18319E;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199F19: using guessed type char lastScreen_199F19;
 
 

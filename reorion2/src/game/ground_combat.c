@@ -144,9 +144,6 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
   while ( (int16_t)v29 < 3 );
   return result;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000CF0AC) --------------------------------------------------------
@@ -155,8 +152,6 @@ unsigned int sub_CF0AC()
   CountPlayerColonies_C5560(currentPlayer_19999C);
   return AddHiddenField_11438B(0, 0, 639, 479, byte_179F46, 0);
 }
-// 179F46: using guessed type _BYTE byte_179F46[2];
-// 19999C: using guessed type int16_t currentPlayer_19999C;
 
 
 //----- (000CF0D9) --------------------------------------------------------
@@ -189,14 +184,6 @@ void *DrawGroundCombatInfo_CF0D9()
   }
   return result;
 }
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 183550: using guessed type int dword_183550;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199830: using guessed type int16_t word_199830;
-// 199832: using guessed type int16_t word_199832;
-// 1A722C: using guessed type int (*dword_1A722C[2])(void);
 
 
 //----- (000CF1E0) --------------------------------------------------------
@@ -233,8 +220,6 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   DeactivateAutoFunction_119281();
   return SetAutoFunction_107BA((int *)dword_1A722C);
 }
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 1A722C: using guessed type int (*dword_1A722C[2])(void);
 
 
 //----- (000CF26E) --------------------------------------------------------
@@ -286,7 +271,6 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
   }
   return v15;
 }
-// 1AA3E0: using guessed type int dword_1AA3E0;
 
 
 //----- (000CF34C) --------------------------------------------------------
@@ -304,6 +288,5 @@ char sub_CF34C(int a1, int16_t *a2, int a3, int a4)
     return 1;
   return v7;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
 
 

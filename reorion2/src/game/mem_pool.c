@@ -224,20 +224,6 @@ int sub_1101F0(int a1, int a2, int a3, int a4)
 #undef v22
 #undef v23
 }
-// 10000: using guessed type void sub_10000();
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 129CAB: using guessed type int fwrite(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 17A40A: using guessed type int16_t word_17A40A;
-// 1B9208: using guessed type int (*dword_1B9208)(void);
-// 1B922A: using guessed type char byte_1B922A;
-// 1BB8A8: using guessed type int (*dword_1BB8A8)(_DWORD);
-// 1BB910: using guessed type int videoPage_1BB910[];
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (00110AFC) --------------------------------------------------------
@@ -249,9 +235,6 @@ int Beep_110AFC()
   v0 = j___delay(250);
   return nosound(v0);
 }
-// 13F270: using guessed type int sound(_DWORD);
-// 13F2BA: using guessed type int nosound(_DWORD);
-// 13F2CC: using guessed type int j___delay(_DWORD);
 
 
 //----- (00110B34) --------------------------------------------------------
@@ -259,7 +242,6 @@ void MarkMemPoolReady_110B34()
 {
   flagMemPoolReady_184374 = 1;
 }
-// 184374: using guessed type int16_t flagMemPoolReady_184374;
 
 
 //----- (00110B5C) --------------------------------------------------------
@@ -267,7 +249,6 @@ int16_t IsMemPoolReady_110B5C()
 {
   return flagMemPoolReady_184374;
 }
-// 184374: using guessed type int16_t flagMemPoolReady_184374;
 
 
 //----- (00110B89) --------------------------------------------------------
@@ -419,7 +400,6 @@ void PoolAllocAbort_110EC3(int size)
   printf("Dos space remaining %d bytes\n", GetDosSpaceFree_111090());
   exit(1);
 }
-// 13F2D1: using guessed type _DWORD printf(char *, ...);
 
 
 //----- (00110F3A) --------------------------------------------------------
@@ -429,7 +409,6 @@ void AbortBlockTooSmall_110F3A(int a1, int a2, int a3)
   printf("Unable to Allocate %d bytes (short by %d bytes) in a block size of %d!\n\n", a1, a2, a3);
   exit(1);
 }
-// 13F2D1: using guessed type _DWORD printf(char *, ...);
 
 
 //----- (00110F89) --------------------------------------------------------
@@ -448,9 +427,6 @@ unsigned int GetFreeMemoryKb_110F89()
   v1 = memavl(v0);
   return (unsigned int)(v3[0] + v1) >> 10;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 13F322: using guessed type int memavl(_DWORD);
 
 
 //----- (00110FE7) --------------------------------------------------------
@@ -480,9 +456,6 @@ int GetLinearSpaceFree_110FE7()
   PortDebug_Checkpoint("GetLinearSpaceFree_110FE7.enter", 0); // = jsme v chybove vetvi!
   return memavl();
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F322: using guessed type int memavl(_DWORD);
 
 
 //----- (00111090) --------------------------------------------------------
@@ -511,7 +484,6 @@ int GetDosSpaceFree_111090()
   }
   return (i - 1 - (__CFSHL__((i - 1) >> 31, 6) + ((i - 1) >> 31 << 6))) >> 6;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (00111131) --------------------------------------------------------
@@ -592,9 +564,6 @@ int MarkBlock_1112EC(int a1, int a2)
   dword_1AD6C8[2 * dword_184378++] = *(_DWORD *)(a1 - 12);
   return result;
 }
-// 184378: using guessed type int dword_184378;
-// 1AD6C4: using guessed type int dword_1AD6C4[];
-// 1AD6C8: using guessed type int dword_1AD6C8[79];
 
 
 //----- (001113CC) --------------------------------------------------------
@@ -609,9 +578,6 @@ _DWORD *ReleaseBlock_1113CC(int a1, int a2)
   *result = dword_1AD6C8[2 * dword_184378];
   return result;
 }
-// 184378: using guessed type int dword_184378;
-// 1AD6C4: using guessed type int dword_1AD6C4[];
-// 1AD6C8: using guessed type int dword_1AD6C8[79];
 
 
 //----- (00111499) --------------------------------------------------------

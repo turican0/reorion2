@@ -93,10 +93,6 @@ void sub_252D5()
     }
   }
 }
-// 180CDC: using guessed type int16_t word_180CDC[];
-// 180CE8: using guessed type int16_t word_180CE8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (0002552D) --------------------------------------------------------
@@ -151,17 +147,17 @@ LABEL_72:
       ++v0;
       goto LABEL_72;
     }
-    v28 = 3753 * v0;
-    if ( *(_BYTE *)((uint8_t*)players_197F98 + v28 + 40) != 100 )
+    v28 = v0;
+    if ( players_197F98[v28].objective != 100 )
     {
       v2 = &players_197F98[i];
       if ( v2->objective != 100
-        && !*(_BYTE *)((uint8_t*)players_197F98 + v28 + 2226)
+        && !players_197F98[v28].traits[19]
         && !v2->traits[19]
         && v0 != i
         && Random_1247A0(250 - 40 * (uint8_t)difficulty_199CB0) == 1 )
       {
-        v3 = (_BYTE *)(v28 + (uint8_t*)players_197F98 + i);
+        v3 = (_BYTE *)((uint8_t*)&players_197F98[v28] + i);
         if ( v3[1412] == 1 )
           break;
       }
@@ -169,7 +165,7 @@ LABEL_72:
 LABEL_69:
     ;
   }
-  if ( (char)v3[1575] >= 4 || *(int16_t *)(v28 + (uint8_t*)players_197F98 + 2 * i + 1679) < -30 )
+  if ( (char)v3[1575] >= 4 || *(int16_t *)((uint8_t*)&players_197F98[v28] + 2 * i + 1679) < -30 )
   {
 LABEL_68:
     sub_25AD2(v0, i);
@@ -301,10 +297,6 @@ LABEL_51:
   }
   goto LABEL_68;
 }
-// 180CCC: using guessed type int16_t word_180CCC[6];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00025AD2) --------------------------------------------------------
@@ -341,8 +333,6 @@ int sub_25AD2( int a1, int a2)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (00025BC6) --------------------------------------------------------
@@ -380,8 +370,6 @@ void sub_25BC6()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (00025C7C) --------------------------------------------------------
@@ -403,8 +391,8 @@ void sub_25C7C()
       {
         if ( i != j )
         {
-          v2 = 3753 * i;
-          if ( *(_BYTE *)((uint8_t*)players_197F98 + v2 + 40) != 100 )
+          v2 = i;
+          if ( players_197F98[v2].objective != 100 )
           {
             v3 = &players_197F98[j];
             if ( v3->objective != 100 && *(int16_t *)(((int)(intptr_t)v3) + 1548) > 0 )
@@ -412,13 +400,13 @@ void sub_25C7C()
               v4 = i + ((int)(intptr_t)v3);
               if ( *(_BYTE *)(v4 + 1575) != 2
                 && *(_BYTE *)(v4 + 1575) != 3
-                && *(int16_t *)((uint8_t*)players_197F98 + v2 + 1548) > 3 * ((uint8_t)galaxySize_199CB2 + 1)
+                && *(int16_t *)((uint8_t*)&players_197F98[v2] + 1548) > 3 * ((uint8_t)galaxySize_199CB2 + 1)
                 && Random_1247A0(4u) == 1 )
               {
-                v5 = (3 * ((uint8_t)galaxySize_199CB2 + 1) - *(int16_t *)(v2 + (uint8_t*)players_197F98 + 1548))
+                v5 = (3 * ((uint8_t)galaxySize_199CB2 + 1) - *(int16_t *)((uint8_t*)&players_197F98[v2] + 1548))
                    / ((uint8_t)galaxySize_199CB2 + 6 - (uint8_t)difficulty_199CB0);
                 v6 = 4 * ((int)(v5 * Random_1247A0(4u)) / 3);
-                if ( *(_BYTE *)((uint8_t*)players_197F98 + v2 + 40) != 100 )
+                if ( players_197F98[v2].objective != 100 )
                   v6 /= 2;
                 AddRelationEvent_4E3B5(v6, i, j, 8, 0, 0);
               }
@@ -430,11 +418,6 @@ void sub_25C7C()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
-// 199CB2: using guessed type char galaxySize_199CB2;
 
 
 //----- (00025DF1) --------------------------------------------------------
@@ -512,10 +495,10 @@ void sub_25DF1()
 
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = 3753 * i;
-    if ( *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 40) != 100
-      && !*(_BYTE *)(v1 + (uint8_t*)players_197F98 + 36)
-      && (!IsEvent9Active_233FA() || IsEvent9Active_233FA() && *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 2236) == 1) )
+    v1 = i;
+    if ( players_197F98[v1].objective != 100
+      && !players_197F98[v1].eliminated
+      && (!IsEvent9Active_233FA() || IsEvent9Active_233FA() && players_197F98[v1].traits[29] == 1) )
     {
       for ( j = 0; j < numPlayers_199998; ++j )
       {
@@ -535,12 +518,12 @@ void sub_25DF1()
           v6 = k + (uint8_t*)players_197F98 + 3753 * i;
           if ( *(_BYTE *)(v6 + 1429) == 1 && *(char *)(v6 + 1839) < 1 )
           {
-            v60 = 3753 * k;
-            if ( !*(_BYTE *)(v60 + ((int)(intptr_t)v59) + 36) && !v54[k] && i != k )
+            v60 = k;
+            if ( !*(_BYTE *)(3753 * v60 + ((int)(intptr_t)v59) + 36) && !v54[k] && i != k )
             {
               v7 = sub_500CF(i, k);   /* wave 184: the result was dropped */
               if ( v7 >= 100
-                && *(_BYTE *)(v60 + (uint8_t*)players_197F98 + 40) != 100
+                && players_197F98[v60].objective != 100
                 && Random_1247A0(30 * ((uint8_t)difficulty_199CB0 * (uint8_t)difficulty_199CB0 + 1)) == 1 )
               {
                 v54[k] = 1;
@@ -685,9 +668,9 @@ void sub_25DF1()
               for ( i1 = 0; i1 < numPlayers_199998; ++i1 )
               {
                 v55 = i1;
-                v56 = 3753 * i1;
-                v38 = v56 + (uint8_t*)players_197F98;
-                if ( *(_BYTE *)(v56 + (uint8_t*)players_197F98 + 40) == 100
+                v56 = i1;
+                v38 = (uint8_t*)&players_197F98[v56];
+                if ( players_197F98[v56].objective == 100
                   && !*(_BYTE *)(v38 + 36)
                   && i1 != nn
                   && i1 != i
@@ -786,11 +769,6 @@ void sub_25DF1()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 180CCC: using guessed type int16_t word_180CCC[6];
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (0002670A) --------------------------------------------------------
@@ -861,9 +839,6 @@ void sub_2670A()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (0002689D) --------------------------------------------------------
@@ -902,8 +877,6 @@ void sub_2689D( int a1, int a2)
     }
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (00026BBD) --------------------------------------------------------
@@ -929,8 +902,8 @@ int sub_26BBD( int a1, int a2, int a3)
     v7 += 50;
   if ( players_197F98[a1].techs[200] == 3 )
     v7 += 50;
-  v14 = 3753 * a2;
-  if ( *(_BYTE *)(v14 + (uint8_t*)players_197F98 + 39) == 4 && *(_BYTE *)(a1 + v14 + (uint8_t*)players_197F98 + 1831) == 1 )
+  v14 = a2;
+  if ( players_197F98[v14].personality == 4 && *(_BYTE *)(a1 + (uint8_t*)&players_197F98[v14] + 1831) == 1 )
     v8 = word_180CD8;
   else
     v8 = word_180CCC[players_197F98[a2].personality];
@@ -944,10 +917,6 @@ int sub_26BBD( int a1, int a2, int a3)
   else
     return v10 + 100;
 }
-// 180CCC: using guessed type int16_t word_180CCC[6];
-// 180CD8: using guessed type int16_t word_180CD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00026D0D) --------------------------------------------------------
@@ -1088,10 +1057,6 @@ LABEL_2:
     *a3 = 0;
   }
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19ACF8: using guessed type int dword_19ACF8;
-// 19B117: using guessed type int dword_19B117;
-// 19B11C: using guessed type int dword_19B11C;
 
 
 //----- (00026FBA) --------------------------------------------------------
@@ -1121,8 +1086,6 @@ int sub_26FBA(int a1, int a2)
     return v_eax + 100;
   return 10000 / (100 - v_eax);   /* 27080 */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00027094) --------------------------------------------------------
@@ -1184,8 +1147,6 @@ _DWORD *GetTradeableTechs_27094( int a1, int a2,
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19ACF8: using guessed type int dword_19ACF8;
 
 
 //----- (0002720F) --------------------------------------------------------
@@ -1270,8 +1231,6 @@ char *sub_2720F( int a1, int a2)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19ACF8: using guessed type int dword_19ACF8;
 
 
 //----- (0002736E) --------------------------------------------------------
@@ -1310,8 +1269,6 @@ int sub_2736E( int a1, int a2)
   d = v * v / 50 + 1;
   return (int)Random_1247A0(0x64u) > w / d ? 0 : 1;   /* 274F2 cmp eax, ebx / jg */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00027507) --------------------------------------------------------
@@ -1334,7 +1291,6 @@ int sub_27507( int a1, int a2)
   *(_WORD *)(v7 + ((int)(intptr_t)v5) + 2 * v4 + 2071) = 0;
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0002755F) --------------------------------------------------------
@@ -1405,7 +1361,6 @@ LABEL_26:
   }
   return v4;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000276E6) --------------------------------------------------------
@@ -1479,7 +1434,6 @@ LABEL_12:
   *(_WORD *)(((int)(intptr_t)v9) + 2 * a1 + 2087) = result;
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000277CF) --------------------------------------------------------
@@ -1549,9 +1503,6 @@ void sub_277CF()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00027A3D) --------------------------------------------------------
@@ -1601,9 +1552,9 @@ int sub_27A3D( int a1)
     {
       if ( i != a1 )
       {
-        v3 = 3753 * i;
-        if ( !*(_BYTE *)(v3 + (uint8_t*)players_197F98 + 36) && *(int16_t *)(v3 + (uint8_t*)players_197F98 + 166) > v31 )
-          v31 = *(int16_t *)(v3 + (uint8_t*)players_197F98 + 166);
+        v3 = i;
+        if ( !players_197F98[v3].eliminated && players_197F98[v3].totalPop > v31 )
+          v31 = players_197F98[v3].totalPop;
       }
     }
     for ( j = 0; j < numPlayers_199998; ++j )
@@ -1612,10 +1563,10 @@ int sub_27A3D( int a1)
       {
         if ( j != a1 && k != a1 && j != k )
         {
-          v6 = 3753 * j;
-          if ( !*(_BYTE *)((uint8_t*)players_197F98 + v6 + 36) && !players_197F98[k].eliminated )
+          v6 = j;
+          if ( !players_197F98[v6].eliminated && !players_197F98[k].eliminated )
           {
-            v7 = 4 * k + (uint8_t*)players_197F98 + v6;
+            v7 = 4 * k + (uint8_t*)&players_197F98[v6];
             if ( *(_DWORD *)(v7 + 1516) > v26 )
               v26 = *(_DWORD *)(v7 + 1516);
           }
@@ -1669,15 +1620,15 @@ int sub_27A3D( int a1)
         v27 = 3753 * a1;
         if ( *(_BYTE *)(ii + v27 + (uint8_t*)players_197F98 + 1412) == 1 && ii != a1 )
         {
-          v24 = 3753 * ii;
-          if ( !*(_BYTE *)(v24 + (uint8_t*)players_197F98 + 36)
+          v24 = ii;
+          if ( !players_197F98[v24].eliminated
             && IsIndependentOf_E4CD2(a1, ii)
-            && *(_BYTE *)(v24 + (uint8_t*)players_197F98 + 40) != 100
+            && players_197F98[v24].objective != 100
             && *(char *)(v27 + (uint8_t*)players_197F98 + ii + 1575) < 4
-            && *(int16_t *)(v24 + (uint8_t*)players_197F98 + 166) >= v35 )
+            && players_197F98[v24].totalPop >= v35 )
           {
             v17 = ii;
-            v35 = *(_WORD *)(v24 + (uint8_t*)players_197F98 + 166);
+            v35 = (uint16_t)players_197F98[v24].totalPop;
           }
         }
       }
@@ -1691,11 +1642,11 @@ int sub_27A3D( int a1)
             v20 = &players_197F98[jj];
             if ( !v20->eliminated && v20->objective != 100 && IsIndependentOf_E4CD2(a1, jj) )
             {
-              v28 = 3753 * jj;
-              if ( *(int16_t *)(v28 + (uint8_t*)players_197F98 + 166) < v33 )
+              v28 = jj;
+              if ( players_197F98[v28].totalPop < v33 )
               {
                 v17 = jj;
-                v33 = *(_WORD *)(v28 + (uint8_t*)players_197F98 + 166);
+                v33 = (uint16_t)players_197F98[v28].totalPop;
               }
             }
           }
@@ -1713,11 +1664,11 @@ int sub_27A3D( int a1)
             && IsIndependentOf_E4CD2(a1, kk)
             && *(char *)((uint8_t*)players_197F98 + v23 + kk + 1575) < 4 )
           {
-            v25 = 3753 * kk;
-            if ( *(int16_t *)(v25 + (uint8_t*)players_197F98 + 166) < v34 )
+            v25 = kk;
+            if ( players_197F98[v25].totalPop < v34 )
             {
               v17 = kk;
-              v34 = *(_WORD *)(v25 + (uint8_t*)players_197F98 + 166);
+              v34 = (uint16_t)players_197F98[v25].totalPop;
             }
           }
         }
@@ -1732,11 +1683,11 @@ int sub_27A3D( int a1)
             && !players_197F98[mm].eliminated
             && IsIndependentOf_E4CD2(a1, mm) )
           {
-            v29 = 3753 * mm;
-            if ( *(int16_t *)(v29 + (uint8_t*)players_197F98 + 166) > v32 )
+            v29 = mm;
+            if ( players_197F98[v29].totalPop > v32 )
             {
               v17 = mm;   /* wave 184: 27F0E mov ecx, esi */
-              v32 = *(_WORD *)(v29 + (uint8_t*)players_197F98 + 166);
+              v32 = (uint16_t)players_197F98[v29].totalPop;
             }
           }
         }
@@ -1745,10 +1696,6 @@ int sub_27A3D( int a1)
   }
   return v17;   /* wave 184: 27F1F mov eax, esi */
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (00027F26) --------------------------------------------------------
@@ -1775,8 +1722,6 @@ char sub_27F26(int a1)
   }
   return v4;   /* wave 184: 27F97 mov al, [var_4] */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int combatMissiles_192B14;
 
 
 //----- (00027F9F) --------------------------------------------------------
@@ -1869,9 +1814,6 @@ char sub_27F9F(int a1)
     return 0;
   return 1;   /* wave 184: 27F97 mov al, [var_4] */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int combatMissiles_192B14;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (00028168) --------------------------------------------------------
@@ -2140,13 +2082,6 @@ LABEL_28:
   }
   goto LABEL_29;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int combatMissiles_192B14;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19988E: using guessed type int16_t combatDefender_19988E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (000285C6) --------------------------------------------------------
@@ -2182,8 +2117,6 @@ int sub_285C6(int a1)
     return sub_3AFB3(v0);
   return result;
 }
-// 192864: using guessed type int combatUnits_192864;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (0002864A) --------------------------------------------------------
@@ -2213,10 +2146,6 @@ int sub_2864A( int a1)
     sub_285C6(v9);   /* wave 184: 286D6 movsx eax, [var_4] */
   return v6 - v5;   /* wave 184: 286DF mov eax, edx; sub eax, esi */
 }
-// 192864: using guessed type int combatUnits_192864;
-// 19988E: using guessed type int16_t combatDefender_19988E;
-// 1998AC: using guessed type int16_t combatAttacker_1998AC;
-// 1998C0: using guessed type int16_t numCombatUnits_1998C0;
 
 
 //----- (000286E8) --------------------------------------------------------
@@ -2311,6 +2240,5 @@ int sub_286E8( int a1, int a2, int a3)
   }
   return ((int16_t)ApproxDistance_134637(v12, v13, v16, v9) + 2) / 3;
 }
-// 192864: using guessed type int combatUnits_192864;
 
 

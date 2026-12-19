@@ -327,24 +327,6 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
   }
   return result * 4;
 }
-// 17D8ED: using guessed type int dword_17D8ED;
-// 17D904: using guessed type _UNKNOWN *off_17D904;
-// 17E06C: using guessed type int dword_17E06C;
-// 17EB2A: using guessed type int dword_17EB2A;
-// 17EEB1: using guessed type _UNKNOWN *off_17EEB1;
-// 17F629: using guessed type int dword_17F629;
-// 17F665: using guessed type _UNKNOWN *;
-// 17F7E7: using guessed type int dword_17F7E7[];
-// 17F7EB: using guessed type int dword_17F7EB[];
-// 17FCFC: using guessed type int dword_17FCFC;
-// 17FD00: using guessed type int dword_17FD00;
-// 17FDD6: using guessed type int dword_17FDD6;
-// 17FFA6: using guessed type int dword_17FFA6[];
-// 17FFD6: using guessed type _UNKNOWN *;
-// 180014: using guessed type _UNKNOWN *;
-// 18001A: using guessed type int dword_18001A[];
-// 193178: using guessed type int dword_193178;
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0005E1E3) --------------------------------------------------------
@@ -488,17 +470,6 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
     v27 = LoadTechNames_5DF0A(v20, a3, a4);
   ServiceAudioTick_FE8BE(v27, v20, a3, a4);
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 17D90E: using guessed type int16_t word_17D90E[4];
-// 17E07F: using guessed type int16_t word_17E07F;
-// 17EB43: using guessed type int16_t word_17EB43;
-// 17EEE6: using guessed type int16_t word_17EEE6;
-// 17F63E: using guessed type int16_t word_17F63E;
-// 17F6A7: using guessed type int16_t word_17F6A7;
-// 17F80D: using guessed type int16_t word_17F80D[];
-// 17FDF2: using guessed type int16_t word_17FDF2[];
-// 17FE76: using guessed type int16_t word_17FE76[];
-// 17FFE8: using guessed type int16_t word_17FFE8[];
 
 
 //----- (0005E3FF) --------------------------------------------------------
@@ -519,7 +490,6 @@ int sub_5E3FF( int a1, int a2, int a3)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0005E481) --------------------------------------------------------
@@ -530,9 +500,9 @@ int sub_5E481( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v3 = 3753 * a1;
+  v3 = a1;
   LOWORD(result) = 1;
-  if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 2207) == 6 && (a2 == 86 || a2 == 195 || a2 == 141) )
+  if ( players_197F98[v3].traits[0] == 6 && (a2 == 86 || a2 == 195 || a2 == 141) )
     LOWORD(result) = 0;
   if ( g_orion150 && players_197F98[a1].traits[17] && (int16_t)a2 == 4 )   /* 1.50 05E4C9: sub_1E22E1 */
     LOWORD(result) = 0;
@@ -549,9 +519,6 @@ int sub_5E481( int a1, int a2)
     LOWORD(result) = 0;
   return (int16_t)result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CAF: using guessed type char byte_199CAF;
-// 199CB4: using guessed type char byte_199CB4;
 
 
 //----- (0005E55F) --------------------------------------------------------
@@ -725,11 +692,11 @@ void sub_5E55F( int a1)
               *(_BYTE *)(v18 + 196) = 1;
             if ( ++v17 >= 83 )
             {
-              v19 = 3753 * a1;
-              if ( *(_BYTE *)(v19 + (uint8_t*)players_197F98 + 40) == 100 )
+              v19 = a1;
+              if ( players_197F98[v19].objective == 100 )
               {
                 v34 = 1;
-                *(_BYTE *)(v19 + (uint8_t*)players_197F98 + 40) = 1;
+                players_197F98[v19].objective = 1;
               }
               for ( k = 0; k < v30; ++k )
               {
@@ -778,9 +745,9 @@ void sub_5E55F( int a1)
               }
               if ( v34 )
                 players_197F98[a1].objective = 100;
-              v28 = 3753 * a1;
-              *(_BYTE *)(v28 + (uint8_t*)players_197F98 + 1439) = GetBestDrive_56726(a1);
-              *(_BYTE *)(v28 + (uint8_t*)players_197F98 + 1440) = GetPlayerDriveSpeed_57597(a1);
+              v28 = a1;
+              players_197F98[v28].unknown1420[19] = GetBestDrive_56726(a1);
+              players_197F98[v28].unknown1420[20] = GetPlayerDriveSpeed_57597(a1);
               return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x5E3F8 je epilog funkce */
             }
           }
@@ -790,15 +757,6 @@ void sub_5E55F( int a1)
   }
 }
 // 5EA83: v30 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 17D90C: using guessed type int16_t word_17D90C;
-// 17D90E: using guessed type int16_t word_17D90E[];
-// 17D916: using guessed type int dword_17D916;
-// 17D998: using guessed type int16_t word_17D998[];
-// 17E07F: using guessed type int16_t word_17E07F;
-// 18111C: using guessed type int16_t word_18111C[6];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CAF: using guessed type char byte_199CAF;
-// 199CB5: using guessed type char byte_199CB5;
 
 
 //----- (0005EAE9) --------------------------------------------------------
@@ -824,6 +782,5 @@ int sub_5EAE9(int a1)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 

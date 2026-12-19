@@ -72,11 +72,6 @@ int ComputeScoreBreakdown_9D977( int a1)
   v16[87] = result;
   return result;
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB2: using guessed type char galaxySize_199CB2;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DB21) --------------------------------------------------------
@@ -85,7 +80,6 @@ char sub_9DB21( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[1];
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009DB39) --------------------------------------------------------
@@ -94,7 +88,6 @@ char sub_9DB39( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[0];
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009DB51) --------------------------------------------------------
@@ -110,8 +103,6 @@ int sub_9DB51( int a1)
   ReleaseBlock_1113CC((uint8_t*)dword_192EE8, v2);
   return v2;
 }
-// 192EE8: using guessed type int (uint8_t*)dword_192EE8;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DB96) --------------------------------------------------------
@@ -122,8 +113,6 @@ int DrawScoreAntaranHomeworld_9DB96()
   v0 = GetHString_7A990(0x153u);
   return DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 105), v0, 0, 0);
 }
-// 9E207: using guessed type int DrawScoreLine_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DBBB) --------------------------------------------------------
@@ -131,7 +120,6 @@ int sub_9DBBB()
 {
   return sub_9E3D1(1, 2, *(_WORD *)(scoreScreenState_19C7C0 + 138));
 }
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DBDB) --------------------------------------------------------
@@ -151,9 +139,6 @@ int sub_9DBDB()
   sprintf(v4, v1, v3);
   return DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 108), v4, sub_9DBBB, 360);
 }
-// 9E207: using guessed type int DrawScoreLine_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DC3F) --------------------------------------------------------
@@ -170,8 +155,6 @@ int DrawScoreCouncilVote_9DC3F()
   }
   return result;
 }
-// 9E207: using guessed type int DrawScoreLine_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DC76) --------------------------------------------------------
@@ -264,9 +247,6 @@ void DrawTotalScore_9DC76()
   Print_1212B3(v11, v9, (int)v13);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 179BCB: using guessed type int16_t word_179BCB;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009DEF7) --------------------------------------------------------
@@ -379,10 +359,6 @@ void sub_9DEF7(int a1, int a2)
     *(_WORD *)(scoreScreenState_19C7C0 + 178) += v26 + 4;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E17C) --------------------------------------------------------
@@ -410,9 +386,6 @@ void DrawScorePlayersEliminated_9E17C()
   DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 118), v3, sub_9DEF7, 360);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
-// 9E207: using guessed type int DrawScoreLine_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E207) --------------------------------------------------------
@@ -477,10 +450,6 @@ void DrawScoreBreakdown_9E27A()
   DrawTotalScore_9DC76();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9DB1B je epilog funkce */
 }
-// 9E207: using guessed type int DrawScoreLine_9E207(_DWORD, _DWORD, _DWORD, _DWORD);
-// 9E68B: using guessed type int DrawScoreTime_9E68B(_DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E3AD) --------------------------------------------------------
@@ -497,7 +466,6 @@ int DrawScoreCapturedOrion_9E3AD(void)
   r3 = DrawScoreLine_9E207(t2, r1, 0, 0);
   return r3;
 }
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E3D1) --------------------------------------------------------
@@ -614,7 +582,6 @@ int sub_9E3D1( int a1, int a2, int a3)
     *(_WORD *)(scoreScreenState_19C7C0 + 178) = v6 + v3 + 28;
   return result;
 }
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E601) --------------------------------------------------------
@@ -629,8 +596,6 @@ void DrawScorePopulation_9E601()
   sprintf(v2, v0, v1);
   DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 164), (int)(intptr_t)v2, (int (*)(void))sub_9E64A, 360);   /* wave 184: 9E645 jmp 9DC35 */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E64A) --------------------------------------------------------
@@ -661,7 +626,6 @@ int DrawScoreTechnology_9E664(void)
   r3 = DrawScoreLine_9E207(t2, r1, 0, 360);
   return r3;
 }
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E68B) --------------------------------------------------------
@@ -698,9 +662,6 @@ int sub_9E735( int a1)
   *(_WORD *)(scoreScreenState_19C7C0 + 140) = v1;
   return 2 * v1 / ((uint8_t)galaxySize_199CB2 + 1);
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB2: using guessed type char galaxySize_199CB2;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E76D) --------------------------------------------------------
@@ -716,8 +677,6 @@ void sub_9E76D()
   *(_BYTE *)(v0 + 186) = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
-// 199F34: using guessed type char byte_199F34;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E7C0) --------------------------------------------------------
@@ -729,8 +688,6 @@ void sub_9E7C0()
   qmemcpy((void *)(scoreScreenState_19C7C0 + 120), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
-// 199F34: using guessed type char byte_199F34;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E84C) --------------------------------------------------------
@@ -753,9 +710,6 @@ int sub_9E84C( int a1)
   }
   return v1;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E8C7) --------------------------------------------------------
@@ -775,9 +729,6 @@ int sub_9E8C7( int a1)
   *(_WORD *)(scoreScreenState_19C7C0 + 160) = v2;
   return v2;   /* wave 181: tail loc_9E89C `mov     eax, ebx` */
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 199996: using guessed type int16_t numColonies_199996;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E90B) --------------------------------------------------------
@@ -806,7 +757,6 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
   while ( (int16_t)result < 8 );
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009E973) --------------------------------------------------------
@@ -829,10 +779,6 @@ int sub_9E993()
   else
     return 0;
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB2: using guessed type char galaxySize_199CB2;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009E9DA) --------------------------------------------------------
@@ -854,8 +800,6 @@ int sub_9E9DA( int a1)
   }
   return v2;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 199996: using guessed type int16_t numColonies_199996;
 
 
 //----- (0009EA3B) --------------------------------------------------------
@@ -913,9 +857,6 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   DeactivateAutoFunction_119281();
   return *(_WORD *)(scoreScreenState_19C7C0 + 174);
 }
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009EB42) --------------------------------------------------------
@@ -958,11 +899,6 @@ int sub_9EB42()
   while ( (int16_t)v6 < 13 );
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 182314: using guessed type char *off_182314;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19C150: using guessed type int dword_19C150;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009EC32) --------------------------------------------------------
@@ -971,7 +907,6 @@ char sub_9EC32( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[2];
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (0009EC4A) --------------------------------------------------------
@@ -1096,9 +1031,6 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
 #undef a25
 }
 // 9ECDF: inconsistent variable size for '^144.16'
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 179BCB: using guessed type int16_t word_179BCB;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 #pragma pop_macro("HIWORD")
@@ -1116,9 +1048,6 @@ int16_t CalcPlayerScore_9ED88( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return *(_WORD *)(scoreScreenState_19C7C0 + 174);
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009EDE1) --------------------------------------------------------
@@ -1139,9 +1068,6 @@ int LoadScoreGraphics_9EDE1()
   *(_DWORD *)scoreScreenState_19C7C0 = v2;
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009EE43) --------------------------------------------------------
@@ -1293,11 +1219,6 @@ LABEL_41:
   *(_BYTE *)(scoreScreenState_19C7C0 + 107) = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
-// 19994C: using guessed type int16_t word_19994C;
-// 199CAE: using guessed type char language_199CAE;
-// 19C6C6: using guessed type int16_t word_19C6C6[];
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
-// 19C7C4: using guessed type int16_t word_19C7C4;
 
 
 //----- (0009F286) --------------------------------------------------------
@@ -1388,12 +1309,6 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
     TogglePagesWithAudio_1077D(0, v7, v4, word_19C802);
   }
 }
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
-// 19C5FC: using guessed type int16_t word_19C5FC;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
-// 19C7C4: using guessed type int16_t word_19C7C4;
-// 19C802: using guessed type int16_t word_19C802[8];
 
 
 //----- (0009F447) --------------------------------------------------------
@@ -1481,10 +1396,6 @@ int8_t LoadHallOfFame_9F4AD()
   }
   return 0;   /* wave 182: 0x9F4CA xor al, al */
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19C5FC: using guessed type int16_t word_19C5FC;
 
 
 //----- (0009F505) --------------------------------------------------------
@@ -1502,10 +1413,6 @@ int sub_9F505()
   }
   return result;
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 129CAB: using guessed type int fwrite(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19C5FC: using guessed type int16_t word_19C5FC;
 
 
 //----- (0009F540) --------------------------------------------------------
@@ -1604,14 +1511,6 @@ void ResetHallOfFame_9F540()
     }
   }
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 129CAB: using guessed type int fwrite(_DWORD, _DWORD, _DWORD, _DWORD);
-// 192630: using guessed type int dword_192630[];
-// 192644: using guessed type int dword_192644[];
-// 19C5FC: using guessed type int16_t word_19C5FC;
-// 19C6C6: using guessed type int16_t word_19C6C6[];
 
 
 //----- (0009F712) --------------------------------------------------------
@@ -1671,8 +1570,8 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
         {
           if ( (int16_t)v3 > -1 )
           {
-            v8 = 3753 * (int16_t)v2;
-            if ( *(_BYTE *)(v8 + (uint8_t*)players_197F98 + 3689) )
+            v8 = (int16_t)v2;
+            if ( players_197F98[v8].unknown3680[9] )
             {
               v3 = -1;
               CopyHString_8F6DF(0x17u, v18);
@@ -1683,7 +1582,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
             }
             else
             {
-              v17 = v8 + (uint8_t*)players_197F98 + 1;
+              v17 = (uint8_t*)&players_197F98[v8] + 1;
               if ( v5 > (int16_t)v25 )
               {
                 v10 = GetHString_7A990(0x28u);
@@ -1740,19 +1639,6 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
     }
   }
 }
-// 77433: using guessed type int sub_77433(_DWORD);
-// FE8D4: using guessed type int nullsub_15(_DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199CB0: using guessed type char difficulty_199CB0;
-// 199F19: using guessed type char lastScreen_199F19;
-// 19C6C6: using guessed type int16_t word_19C6C6[];
-// 19C6C8: using guessed type int16_t word_19C6C8[9];
-// 19C6DA: using guessed type int16_t word_19C6DA[];
-// 19C6DC: using guessed type int16_t word_19C6DC[9];
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009F981) --------------------------------------------------------
@@ -1847,10 +1733,6 @@ void DrawHallOfFameList_9F981()
   FlicUnpackIfNeeded_12B79D(*(_DWORD *)(scoreScreenState_19C7C0 + 72));
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
-// 199F34: using guessed type char byte_199F34;
-// 19C6C6: using guessed type int16_t word_19C6C6[];
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
-// 19C802: using guessed type int16_t word_19C802[8];
 
 
 //----- (0009FBE9) --------------------------------------------------------
@@ -1881,7 +1763,6 @@ int sub_9FBE9(int a1)
         (int (*)(const void *, const void *))sub_9F47A);
   return a1;
 }
-// 19C6C6: using guessed type int16_t word_19C6C6[];
 
 
 //----- (0009FC27) --------------------------------------------------------
@@ -1929,9 +1810,6 @@ char sub_9FC27(int a1)
   qmemcpy(&word_19C5FC, v7, 0x1C4u);
   return 0;
 }
-// 19C5FC: using guessed type int16_t word_19C5FC;
-// 19C6C6: using guessed type int16_t word_19C6C6[];
-// 19C6DA: using guessed type int16_t word_19C6DA[];
 
 
 //----- (0009FCF0) --------------------------------------------------------
@@ -1969,9 +1847,9 @@ void sub_9FCF0( int a1)
   v3 = 0;
   for ( i = 0; i < numColonies_199996; ++i )
   {
-    v25 = 361 * i;
-    v5 = v25 + (uint8_t*)colonies_192B18;
-    if ( a1 == *(char *)(v25 + (uint8_t*)colonies_192B18) )
+    v25 = i;
+    v5 = (uint8_t*)&colonies_192B18[v25];
+    if ( a1 == colonies_192B18[v25].owner )
     {
       LOWORD(v5) = *(uint8_t *)(v5 + 10);
       v3 += v5;
@@ -2060,12 +1938,6 @@ void sub_9FCF0( int a1)
     }
   }
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199996: using guessed type int16_t numColonies_199996;
-// 19C7C0: using guessed type int scoreScreenState_19C7C0;
 
 
 //----- (0009FF36) --------------------------------------------------------
@@ -2179,6 +2051,5 @@ int sub_A0040(int a1)
   }
   return v1;
 }
-// 1975C4: using guessed type int dword_1975C4;
 
 

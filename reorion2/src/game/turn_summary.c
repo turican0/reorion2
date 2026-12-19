@@ -16,10 +16,6 @@ void DrawTurnSummaryScreen_10FAAC()
   sub_10A3AD((int)&unk_184324, dword_1AD6BC);
   off_184350[0] = (uint32_t)(uintptr_t)aNrqqqrrsnutstt;   /* wave 179: 32-bit pointer slot */
 }
-// 184350: using guessed type char *off_184350[5];
-// 1AD1FC: using guessed type int16_t word_1AD1FC;
-// 1AD200: using guessed type int16_t word_1AD200;
-// 1AD6BC: using guessed type int dword_1AD6BC;
 
 
 //----- (0010FB02) --------------------------------------------------------
@@ -152,17 +148,6 @@ LABEL_7:
     currentScreen_199A08 = 39;
   return v0;
 }
-// 18433A: using guessed type int dword_18433A;
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19994C: using guessed type int16_t word_19994C;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
-// 1AA414: using guessed type _BYTE byte_1AA414[1800];
-// 1AD1FC: using guessed type int16_t word_1AD1FC;
-// 1AD200: using guessed type int16_t word_1AD200;
-// 1AD6BC: using guessed type int dword_1AD6BC;
-// 1AD6C0: using guessed type char byte_1AD6C0;
 
 
 //----- (0010FE41) --------------------------------------------------------
@@ -180,14 +165,6 @@ int16_t SaveInputContext_10FE41(int a1)
   maxFields_18447E -= numFields_1B3E0E;
   return ClearFields_11C2F0();
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1844A6: using guessed type int16_t word_1844A6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CE: using guessed type int dword_1844CE;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (0010FEC1) --------------------------------------------------------
@@ -208,13 +185,5 @@ int16_t RestoreInputContext_10FEC1(int a1)
   maxFields_18447E = result;
   return result;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1844A6: using guessed type int16_t word_1844A6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CE: using guessed type int dword_1844CE;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 

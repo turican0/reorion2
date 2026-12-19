@@ -110,7 +110,6 @@ void sub_164200(unsigned int *a2, unsigned int **a3)
 // 164226: conditional instruction was optimized away because %0x4.4==FFFFFFFE
 // 16423B: conditional instruction was optimized away because %0x4.4==FFFFFFFE
 // 164286: conditional instruction was optimized away because %0x4.4==FFFFFFFE
-// 18A6C0: using guessed type char byte_18A6C0;
 
 
 //----- (001642A0) --------------------------------------------------------
@@ -455,12 +454,6 @@ char sub_1642A0(
   g_smkBitAccum = v43;
   return a1;
 }
-// 18A68C: using guessed type int dword_18A68C;
-// 18A690: using guessed type int dword_18A690;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A7E0: using guessed type int16_t word_18A7E0;
-// 18A7E2: using guessed type int16_t word_18A7E2;
-// 18A7E4: using guessed type int16_t word_18A7E4;
 
 
 //----- (00164590) --------------------------------------------------------
@@ -522,10 +515,6 @@ int sub_164590(int a1, int a2)
   while ( v10 != 1 );
   return result;
 }
-// 18A678: using guessed type int dword_18A678;
-// 18A6A4: using guessed type int dword_18A6A4;
-// 18A6B0: using guessed type int dword_18A6B0;
-// 18A6B4: using guessed type int dword_18A6B4;
 
 
 //----- (00164600) --------------------------------------------------------
@@ -597,9 +586,6 @@ int sub_164600(
   return result;
 }
 // 164600: could not find valid save-restore pair for edi
-// 18A68C: using guessed type int dword_18A68C;
-// 18A690: using guessed type int dword_18A690;
-// 18A6C0: using guessed type char byte_18A6C0;
 
 
 //----- (00164690) --------------------------------------------------------
@@ -710,19 +696,6 @@ unsigned int sub_1646A0(int a1, int a2, int a3, int a4, int a5, int a6)
            *(_DWORD *)(dword_18AC04 + 12),
            *(_DWORD *)(dword_18AC04 + 8) + *(_DWORD *)(dword_18AC04 + 4) + *(_DWORD *)dword_18AC04 + dword_18AC04);
 }
-// 18A68C: using guessed type int dword_18A68C;
-// 18A690: using guessed type int dword_18A690;
-// 18A6A4: using guessed type int dword_18A6A4;
-// 18A6B0: using guessed type int dword_18A6B0;
-// 18A6B4: using guessed type int dword_18A6B4;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A6D0: using guessed type int dword_18A6D0;
-// 18AC00: using guessed type int dword_18AC00;
-// 18AC04: using guessed type int dword_18AC04;
-// 18AC08: using guessed type int dword_18AC08;
-// 18AC0C: using guessed type int dword_18AC0C;
-// 18AC10: using guessed type int dword_18AC10;
-// 18AC14: using guessed type int dword_18AC14;
 
 
 //----- (00164920) --------------------------------------------------------
@@ -790,17 +763,6 @@ int sub_164920(int a1)
   dword_18A6A0 = a1 + 32;
   return result;
 }
-// 10000: using guessed type void sub_10000();
-// 18A660: using guessed type int dword_18A660;
-// 18A668: using guessed type int dword_18A668;
-// 18A66C: using guessed type int dword_18A66C;
-// 18A670: using guessed type int dword_18A670;
-// 18A674: using guessed type int dword_18A674;
-// 18A680: using guessed type int dword_18A680;
-// 18A684: using guessed type int dword_18A684;
-// 18A688: using guessed type int dword_18A688;
-// 18A69C: using guessed type int (*dword_18A69C)(_DWORD);
-// 18A6A0: using guessed type int dword_18A6A0;
 
 
 //----- (001649E0) --------------------------------------------------------
@@ -854,7 +816,6 @@ unsigned int sub_164A10(unsigned int a1, int a2)
   while ( result );
   return result;
 }
-// 18A6D0: using guessed type int dword_18A6D0;
 
 
 //----- (00164A40) --------------------------------------------------------
@@ -1109,27 +1070,6 @@ LABEL_45:
     JUMPOUT(0x1676C0);
   return sub_164920(dword_18A6A0);
 }
-// 18A600: using guessed type int dword_18A600;
-// 18A604: using guessed type int dword_18A604;
-// 18A660: using guessed type int dword_18A660;
-// 18A664: using guessed type int dword_18A664;
-// 18A668: using guessed type int dword_18A668;
-// 18A66C: using guessed type int dword_18A66C;
-// 18A670: using guessed type int dword_18A670;
-// 18A674: using guessed type int dword_18A674;
-// 18A678: using guessed type int dword_18A678;
-// 18A684: using guessed type int dword_18A684;
-// 18A688: using guessed type int dword_18A688;
-// 18A69C: using guessed type int (*dword_18A69C)(_DWORD);
-// 18A6A0: using guessed type int dword_18A6A0;
-// 18A6A4: using guessed type int dword_18A6A4;
-// 18A6AC: using guessed type int dword_18A6AC;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A6D0: using guessed type int dword_18A6D0;
-// 18A7F0: using guessed type int dword_18A7F0;
-// 18A7F4: using guessed type int dword_18A7F4;
-// 18A7F8: using guessed type int dword_18A7F8;
-// 18A800: using guessed type int (*funcs_164C45[256])();
 
 
 //----- (00165760) --------------------------------------------------------
@@ -4794,27 +4734,6 @@ LABEL_45:
   sub_164920(dword_18A6A0);
   return SmkFrame_Done;
 }
-// 18A600: using guessed type int dword_18A600;
-// 18A604: using guessed type int dword_18A604;
-// 18A660: using guessed type int dword_18A660;
-// 18A664: using guessed type int dword_18A664;
-// 18A668: using guessed type int dword_18A668;
-// 18A66C: using guessed type int dword_18A66C;
-// 18A670: using guessed type int dword_18A670;
-// 18A674: using guessed type int dword_18A674;
-// 18A678: using guessed type int dword_18A678;
-// 18A684: using guessed type int dword_18A684;
-// 18A688: using guessed type int dword_18A688;
-// 18A69C: using guessed type int (*dword_18A69C)(_DWORD);
-// 18A6A0: using guessed type int dword_18A6A0;
-// 18A6A4: using guessed type int dword_18A6A4;
-// 18A6AC: using guessed type int dword_18A6AC;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A6D0: using guessed type int dword_18A6D0;
-// 18A7F0: using guessed type int dword_18A7F0;
-// 18A7F4: using guessed type int dword_18A7F4;
-// 18A7F8: using guessed type int dword_18A7F8;
-// 18A800: using guessed type int (*funcs_164C45[256])();
 
 
 //----- (00167320) --------------------------------------------------------
@@ -5092,40 +5011,6 @@ LABEL_19:
   *result = 0;
   return result;
 }
-// 164DA0: using guessed type int sub_164DA0();
-// 1655B0: using guessed type int sub_1655B0();
-// 166830: using guessed type int sub_166830();
-// 167040: using guessed type int sub_167040();
-// 167190: using guessed type int sub_167190();
-// 18A600: using guessed type int dword_18A600;
-// 18A604: using guessed type int dword_18A604;
-// 18A608: using guessed type int dword_18A608;
-// 18A60C: using guessed type int dword_18A60C;
-// 18A650: using guessed type int dword_18A650;
-// 18A654: using guessed type int dword_18A654;
-// 18A658: using guessed type int dword_18A658;
-// 18A65C: using guessed type int dword_18A65C;
-// 18A660: using guessed type int dword_18A660;
-// 18A664: using guessed type int dword_18A664;
-// 18A668: using guessed type int dword_18A668;
-// 18A66C: using guessed type int dword_18A66C;
-// 18A670: using guessed type int dword_18A670;
-// 18A674: using guessed type int dword_18A674;
-// 18A678: using guessed type int dword_18A678;
-// 18A680: using guessed type int dword_18A680;
-// 18A684: using guessed type int dword_18A684;
-// 18A688: using guessed type int dword_18A688;
-// 18A69C: using guessed type int (*dword_18A69C)(_DWORD);
-// 18A6A0: using guessed type int dword_18A6A0;
-// 18A6A4: using guessed type int dword_18A6A4;
-// 18A6A8: using guessed type int dword_18A6A8;
-// 18A6AC: using guessed type int dword_18A6AC;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A6D0: using guessed type int dword_18A6D0;
-// 18A6E0: using guessed type int dword_18A6E0;
-// 18A7F0: using guessed type int dword_18A7F0;
-// 18A7F4: using guessed type int dword_18A7F4;
-// 18A7F8: using guessed type int dword_18A7F8;
 
 
 //----- (001676F0) --------------------------------------------------------
@@ -5761,17 +5646,6 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
   }
   PortDebug_Checkpoint("1676F0.RETURNED", 1);
 }
-// 18A68C: using guessed type int dword_18A68C;
-// 18A690: using guessed type int dword_18A690;
-// 18A694: using guessed type int dword_18A694;
-// 18A698: using guessed type int dword_18A698;
-// 18A6C0: using guessed type char byte_18A6C0;
-// 18A7FC: using guessed type int dword_18A7FC;
-// 18AC20: using guessed type int dword_18AC20;
-// 18AC24: using guessed type int dword_18AC24;
-// 18AC28: using guessed type int dword_18AC28;
-// 18AC2C: using guessed type int dword_18AC2C;
-// 18AC30: using guessed type int dword_18AC30;
 
 
 //----- (00167F20) --------------------------------------------------------
@@ -5975,7 +5849,6 @@ int sub_168060(int a1, _BYTE *a2)
   }
   return result;
 }
-// 18A6D0: using guessed type int dword_18A6D0;
 
 
 //----- (00168541) --------------------------------------------------------
@@ -6002,7 +5875,6 @@ int sub_168549(int a1)
   v1 = hr_inbyte(a1);
   return (uint8_t)nullsub_22(v1, a1);
 }
-// 168692: using guessed type int nullsub_22(_DWORD, _DWORD);
 
 
 //----- (00168560) --------------------------------------------------------
@@ -6011,7 +5883,6 @@ int sub_168560(int a1, int a2)
   hr_outbyte(a1, a2);
   return (uint8_t)nullsub_22(a2, a1);
 }
-// 168692: using guessed type int nullsub_22(_DWORD, _DWORD);
 
 
 //----- (00168577) --------------------------------------------------------
@@ -6067,7 +5938,6 @@ char sub_168577(int a1, int a2)
   while ( a1 );
   return v9;
 }
-// 168692: using guessed type int nullsub_22(_DWORD, _DWORD);
 
 
 //----- (001685E9) --------------------------------------------------------
@@ -6362,12 +6232,6 @@ int sub_1693B6()
   }
   return result;
 }
-// 19997C: using guessed type int16_t mapZoomMax_19997C;
-// 199992: using guessed type int16_t mapScale_199992;
-// 19999E: using guessed type int16_t mapZoom_19999E;
-// 1999A0: using guessed type int16_t mapScaleMax_1999A0;
-// 199A0A: using guessed type int16_t mapMaxY_199A0A;
-// 199A0C: using guessed type int16_t mapMaxX_199A0C;
 
 
 //----- (00169410) --------------------------------------------------------
@@ -6382,7 +6246,6 @@ int sub_169410(int a1, int a2)
   GetGameFlagsTable_F4B81();
   return 0;
 }
-// 12479: using guessed type _DWORD InitNewGame_12479(_DWORD, _DWORD);
 
 
 //----- (0016945B) --------------------------------------------------------

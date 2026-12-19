@@ -21,8 +21,6 @@ int SelectResourceModule_111959(int a1)
   }
   return sub_1121BA();
 }
-// 184394: using guessed type int dword_184394;
-// 184398: using guessed type int dword_184398;
 
 
 //----- (001119BE) --------------------------------------------------------
@@ -61,9 +59,6 @@ LABEL_2:
   }
   return result;
 }
-// 18445B: using guessed type int dword_18445B;
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00111A82) --------------------------------------------------------
@@ -80,8 +75,6 @@ int sub_111A82()
   }
   return result;
 }
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
 
 
 //----- (00111ACD) --------------------------------------------------------
@@ -89,7 +82,6 @@ void sub_111ACD()
 {
   ++dword_1843A0;
 }
-// 1843A0: using guessed type int dword_1843A0;
 
 
 //----- (00111AE2) --------------------------------------------------------
@@ -137,7 +129,6 @@ int sub_111AE2()
   }
   return j;
 }
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00111B77) --------------------------------------------------------
@@ -157,8 +148,6 @@ int sub_111B77()
   }
   return i;
 }
-// 1AE0CC: using guessed type int dword_1AE0CC[];
-// 1AE0D0: using guessed type int dword_1AE0D0[];
 
 
 //----- (00111BD6) --------------------------------------------------------
@@ -191,9 +180,6 @@ int sub_111BD6()
   }
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0CC: using guessed type int dword_1AE0CC[];
 
 
 //----- (00111CA3) --------------------------------------------------------
@@ -226,9 +212,6 @@ int sub_111CA3()
   }
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0CC: using guessed type int dword_1AE0CC[];
 
 
 //----- (00111D70) --------------------------------------------------------
@@ -284,14 +267,6 @@ int sub_111D70( int a1, int a2, int a3)
   }
   return 0;
 }
-// 184394: using guessed type int dword_184394;
-// 184398: using guessed type int dword_184398;
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B0: using guessed type int dword_1AE0B0[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1AE0C8: using guessed type int dword_1AE0C8[];
-// 1AE0CC: using guessed type int dword_1AE0CC[];
-// 1AE0D0: using guessed type int dword_1AE0D0[];
 
 
 //----- (00111F3E) --------------------------------------------------------
@@ -392,23 +367,6 @@ void sub_111F3E()
     dword_1AE0F8 = 0;
   }
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13F2D1: using guessed type _DWORD printf(char *, ...);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184388: using guessed type int dword_184388;
-// 184394: using guessed type int dword_184394;
-// 184398: using guessed type int dword_184398;
-// 18439C: using guessed type int dword_18439C;
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1AE0C8: using guessed type int dword_1AE0C8[];
-// 1AE0CC: using guessed type int dword_1AE0CC[];
-// 1AE0D0: using guessed type int dword_1AE0D0[];
-// 1AE0D8: using guessed type int dword_1AE0D8;
-// 1AE0F8: using guessed type int dword_1AE0F8;
-// 1AE5D4: using guessed type int16_t word_1AE5D4[2086];
-// 1B0670: using guessed type int dword_1B0670[17];
-// 1B06B4: using guessed type int dword_1B06B4[17];
 
 
 //----- (0011215B) --------------------------------------------------------
@@ -429,9 +387,6 @@ int sub_11215B()
   }
   return result;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 18439C: using guessed type int dword_18439C;
 
 
 //----- (001121BA) --------------------------------------------------------
@@ -457,16 +412,6 @@ int sub_1121BA()
   dword_1AE0F8 = 0;
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 184394: using guessed type int dword_184394;
-// 184398: using guessed type int dword_184398;
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1AE0C8: using guessed type int dword_1AE0C8[];
-// 1AE0CC: using guessed type int dword_1AE0CC[];
-// 1AE0D0: using guessed type int dword_1AE0D0[];
-// 1AE0D8: using guessed type int dword_1AE0D8;
-// 1AE0F8: using guessed type int dword_1AE0F8;
 
 
 //----- (00112269) --------------------------------------------------------
@@ -478,9 +423,6 @@ void EnableSoundFx_112269()
       soundFxEnabled_184380 = 1;
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184388: using guessed type int dword_184388;
-// 18439C: using guessed type int dword_18439C;
 
 
 //----- (0011229C) --------------------------------------------------------
@@ -492,7 +434,6 @@ int DisableSoundFx_11229C()
   soundFxEnabled_184380 = 0;
   return result;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
 
 
 //----- (001122C0) --------------------------------------------------------
@@ -533,10 +474,6 @@ int sub_1122C0(int a1)
   AilStartSample_141073((_DWORD *)dword_1B0670[v4]);
   return v4;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843A4: using guessed type char byte_1843A4;
-// 1843A5: using guessed type char byte_1843A5;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112399) --------------------------------------------------------
@@ -628,16 +565,6 @@ LABEL_21:
   PortDebug_Checkpoint("zvuk.112399_spusteno", a1);
   return v7;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184394: using guessed type int dword_184394;
-// 184398: using guessed type int dword_184398;
-// 1843A4: using guessed type char byte_1843A4;
-// 1843A5: using guessed type char byte_1843A5;
-// 184457: using guessed type int dword_184457;
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1AE0C8: using guessed type int dword_1AE0C8[];
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112656) --------------------------------------------------------
@@ -645,7 +572,6 @@ int sub_112656()
 {
   return 100 * dword_1843A7 / 127;
 }
-// 1843A7: using guessed type int dword_1843A7;
 
 
 //----- (00112686) --------------------------------------------------------
@@ -679,9 +605,6 @@ char sub_112686(int a1)
   }
   return result;
 }
-// 1843A4: using guessed type char byte_1843A4;
-// 1843A7: using guessed type int dword_1843A7;
-// 184447: using guessed type int dword_184447;
 
 
 //----- (0011275E) --------------------------------------------------------
@@ -690,8 +613,6 @@ void sub_11275E(int a1)
   if ( soundFxEnabled_184380 && a1 > 0 && a1 < 33 )
     AilStartSample_141073((_DWORD *)dword_1B0670[a1]);
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (001127A3) --------------------------------------------------------
@@ -714,10 +635,6 @@ int StopSoundFx_1127A3(int result)
   }
   return result;
 }
-// 112816: using guessed type int StopAllSoundFx_112816(void);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184447: using guessed type int dword_184447;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112816) --------------------------------------------------------
@@ -736,7 +653,6 @@ int StopAllSoundFx_112816()
   }
   return result;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
 
 
 //----- (00112857) --------------------------------------------------------
@@ -755,8 +671,6 @@ void sub_112857(int a1)
     }
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (001128A9) --------------------------------------------------------
@@ -775,8 +689,6 @@ int sub_1128A9()
   }
   return result;
 }
-// 112857: using guessed type int sub_112857(_DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
 
 
 //----- (001128EA) --------------------------------------------------------
@@ -802,8 +714,6 @@ int sub_1128EA(int a1)
   }
   return 0;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1AE0B4: using guessed type int dword_1AE0B4[];
 
 
 //----- (0011299D) --------------------------------------------------------
@@ -833,8 +743,6 @@ int sub_11299D(int a1)
   }
   return AilSampleVolume_1415D5(dword_1B0670[a1]);
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (001129FA) --------------------------------------------------------
@@ -852,8 +760,6 @@ void sub_1129FA(int a1, int a2)
     }
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112A5C) --------------------------------------------------------
@@ -891,11 +797,6 @@ char sub_112A5C(int a1)
   return a1;
 }
 // 112A9A: conditional instruction was optimized away because %var_8.4<80u
-// 1129FA: using guessed type int sub_1129FA(_DWORD, _DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843A4: using guessed type char byte_1843A4;
-// 1843A7: using guessed type int dword_1843A7;
-// 184447: using guessed type int dword_184447;
 
 
 //----- (00112B06) --------------------------------------------------------
@@ -908,8 +809,6 @@ int sub_112B06(int a1)
   v1 = AilSamplePan_1416BA(dword_1B0670[a1]);   /* 112B44 */
   return v1;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112B5C) --------------------------------------------------------
@@ -927,8 +826,6 @@ void sub_112B5C(int a1, int a2)
     }
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112BBE) --------------------------------------------------------
@@ -959,9 +856,6 @@ char sub_112BBE(int a1)
   }
   return a1;
 }
-// 112B5C: using guessed type int sub_112B5C(_DWORD, _DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843A5: using guessed type char byte_1843A5;
 
 
 //----- (00112C29) --------------------------------------------------------
@@ -978,8 +872,6 @@ void sub_112C29(int a1, int a2)
       AilSetSampleLoopCount_141389(dword_1B0670[a1], v3);
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112C96) --------------------------------------------------------
@@ -998,8 +890,6 @@ int sub_112C96(int result, int a2)
   }
   return result;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B06B4: using guessed type int dword_1B06B4[17];
 
 
 //----- (00112CD9) --------------------------------------------------------
@@ -1017,8 +907,6 @@ void sub_112CD9(int a1, int a2)
     AilSetSamplePlaybackRate_141227(dword_1B0670[a1], v4);
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00112D4F) --------------------------------------------------------
@@ -1030,9 +918,6 @@ void EnableMidiMusic_112D4F()
       midiMusicEnabled_184384 = 1;
   }
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 18438C: using guessed type int dword_18438C;
-// 18439C: using guessed type int dword_18439C;
 
 
 //----- (00112D82) --------------------------------------------------------
@@ -1041,7 +926,6 @@ void DisableMidiMusic_112D82()
   sub_112FD4();
   midiMusicEnabled_184384 = 0;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
 
 
 //----- (00112DA6) --------------------------------------------------------
@@ -1059,9 +943,6 @@ void sub_112DA6(int a1)
     }
   }
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1843A6: using guessed type char byte_1843A6;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (00112E0F) --------------------------------------------------------
@@ -1111,13 +992,6 @@ LABEL_16:
     }
   }
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 184394: using guessed type int dword_184394;
-// 1843A6: using guessed type char byte_1843A6;
-// 1AE0AC: using guessed type int dword_1AE0AC[];
-// 1AE0B4: using guessed type int dword_1AE0B4[];
-// 1AE0C8: using guessed type int dword_1AE0C8[];
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (00112FD4) --------------------------------------------------------
@@ -1126,8 +1000,6 @@ void sub_112FD4()
   if ( midiMusicEnabled_184384 )
     AilEndSequence_142911((_DWORD *)dword_1B066C);
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (00113000) --------------------------------------------------------
@@ -1136,8 +1008,6 @@ void sub_113000()
   if ( midiMusicEnabled_184384 )
     AilResumeSequence_1428A4((_DWORD *)dword_1B066C);
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (0011302C) --------------------------------------------------------
@@ -1153,9 +1023,6 @@ unsigned int sub_11302C(unsigned int result)
   }
   return result;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1843A6: using guessed type char byte_1843A6;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (0011307E) --------------------------------------------------------
@@ -1168,8 +1035,6 @@ int sub_11307E()
   v0 = AilSequenceVolume_142CC2(dword_1B066C);   /* 1130AC */
   return v0;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (001130BB) --------------------------------------------------------
@@ -1178,8 +1043,6 @@ void sub_1130BB(int a1)
   if ( midiMusicEnabled_184384 )
     AilSetSequenceLoopCount_142A82(dword_1B066C, a1);
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (001130F0) --------------------------------------------------------
@@ -1189,8 +1052,6 @@ int sub_1130F0(int result)
     return AilSetSequenceVolume_142A00((_DWORD *)dword_1B066C, 0, 1000 * result);
   return result;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (0011312B) --------------------------------------------------------
@@ -1200,8 +1061,6 @@ int sub_11312B(int result)
     return AilSetSequenceVolume_142A00((_DWORD *)dword_1B066C, 127, 1000 * result);
   return result;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (00113166) --------------------------------------------------------
@@ -1214,8 +1073,6 @@ bool sub_113166()
   v0 = AilSequenceStatus_142AF8(dword_1B066C);   /* 113197 */
   return v0 == 4;
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (001131BB) --------------------------------------------------------
@@ -1224,8 +1081,6 @@ void sub_1131BB(int a1)
   if ( midiMusicEnabled_184384 )
     AilRegisterSequenceCallback_14390B(dword_1B066C, a1);
 }
-// 184384: using guessed type int midiMusicEnabled_184384;
-// 1B066C: using guessed type int dword_1B066C;
 
 
 //----- (001131F0) --------------------------------------------------------
@@ -1370,23 +1225,6 @@ int sub_1131F0(int a1, int a2)
   }
   return r;
 }
-// 113765: using guessed type int PlayStreamMusic_113765(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843AB: using guessed type int dword_1843AB;
-// 18442B: using guessed type int streamMusicSample_18442B;
-// 18442F: using guessed type int dword_18442F;
-// 184433: using guessed type int dword_184433;
-// 184437: using guessed type int dword_184437;
-// 18443B: using guessed type int streamMusicLoops_18443B;
-// 18443F: using guessed type int dword_18443F;
-// 184443: using guessed type int dword_184443;
-// 184447: using guessed type int dword_184447;
-// 18444B: using guessed type int streamMusicVolume_18444B;
-// 18444F: using guessed type int dword_18444F;
-// 1AE0A4: using guessed type int dword_1AE0A4[];
-// 1B06B4: using guessed type int dword_1B06B4[17];
 
 
 //----- (00113475) --------------------------------------------------------
@@ -1460,28 +1298,6 @@ int sub_113475(char *a1, int a2)
   ((void (*)())(void*)sub_1131F0)();
   return v6;
 }
-// 1131F0: using guessed type int sub_1131F0(void);
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184388: using guessed type int dword_184388;
-// 184427: using guessed type int dword_184427;
-// 18442B: using guessed type int streamMusicSample_18442B;
-// 18442F: using guessed type int dword_18442F;
-// 184433: using guessed type int dword_184433;
-// 184437: using guessed type int dword_184437;
-// 18443F: using guessed type int dword_18443F;
-// 184443: using guessed type int dword_184443;
-// 184453: using guessed type int streamMusicEnabled_184453;
-// 1AE0A4: using guessed type int dword_1AE0A4;
-// 1AE0A8: using guessed type int dword_1AE0A8;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (001136CA) --------------------------------------------------------
@@ -1490,7 +1306,6 @@ int sub_1136CA(int result)
   streamMusicLoops_18443B = result;
   return result;
 }
-// 18443B: using guessed type int streamMusicLoops_18443B;
 
 
 //----- (001136EC) --------------------------------------------------------
@@ -1510,9 +1325,6 @@ int SetStreamLbxName_1136EC(_BYTE *a1)
   }
   return strcat(a1, aLbx);
 }
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 14432F: using guessed type int strlen(_DWORD);
 
 
 //----- (00113765) --------------------------------------------------------
@@ -1603,27 +1415,6 @@ int PlayStreamMusic_113765(int a1, int a2)
   PortDebug_Checkpoint("hudba.113765_hotovo_handle", streamMusicSample_18442B);
   return v9;
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13CB78: using guessed type int nmalloc(_DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 184388: using guessed type int dword_184388;
-// 184427: using guessed type int dword_184427;
-// 18442B: using guessed type int streamMusicSample_18442B;
-// 18442F: using guessed type int dword_18442F;
-// 184433: using guessed type int dword_184433;
-// 184437: using guessed type int dword_184437;
-// 18443F: using guessed type int dword_18443F;
-// 184443: using guessed type int dword_184443;
-// 184447: using guessed type int dword_184447;
-// 184453: using guessed type int streamMusicEnabled_184453;
-// 1AE0A4: using guessed type int dword_1AE0A4[];
-// 1AE0A8: using guessed type int dword_1AE0A8;
-// 1B0670: using guessed type int dword_1B0670[17];
 
 
 //----- (00113A20) --------------------------------------------------------
@@ -1631,7 +1422,6 @@ int PlayStreamMusicDefaultVolume_113A20(int a1)
 {
   return PlayStreamMusic_113765(a1, streamMusicVolume_18444B);
 }
-// 18444B: using guessed type int streamMusicVolume_18444B;
 
 
 //----- (00113A4E) --------------------------------------------------------
@@ -1656,16 +1446,6 @@ int StopStreamMusic_113A4E()
   }
   return result;
 }
-// 12697A: using guessed type int fclose(_DWORD);
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843AB: using guessed type int dword_1843AB;
-// 18442B: using guessed type int streamMusicSample_18442B;
-// 18442F: using guessed type int dword_18442F;
-// 184437: using guessed type int dword_184437;
-// 18443B: using guessed type int streamMusicLoops_18443B;
-// 184447: using guessed type int dword_184447;
-// 18444F: using guessed type int dword_18444F;
-// 1B06B4: using guessed type int dword_1B06B4[17];
 
 
 //----- (00113AF2) --------------------------------------------------------
@@ -1684,9 +1464,6 @@ void SetStreamMusicSampleVolume_113AF2(int a1)
       AilSetSampleVolume_14129D(streamMusicSample_18442B, v2);
   }
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 18442B: using guessed type int streamMusicSample_18442B;
-// 18444B: using guessed type int streamMusicVolume_18444B;
 
 
 //----- (00113B56) --------------------------------------------------------
@@ -1699,7 +1476,6 @@ int GetStreamMusicSampleVolume_113B56()
   v0 = AilSampleVolume_1415D5(streamMusicSample_18442B);   /* 113B7B mov [var_8], eax */
   return 100 * v0 / 127;
 }
-// 18442B: using guessed type int streamMusicSample_18442B;
 
 
 //----- (00113BAC) --------------------------------------------------------
@@ -1708,7 +1484,6 @@ int SetStreamMusicLoops_113BAC(int result)
   streamMusicLoops_18443B = result;
   return result;
 }
-// 18443B: using guessed type int streamMusicLoops_18443B;
 
 
 //----- (00113BCE) --------------------------------------------------------
@@ -1733,8 +1508,6 @@ bool sub_113BCE()
   }
   return v2;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 18442B: using guessed type int streamMusicSample_18442B;
 
 
 //----- (00113C28) --------------------------------------------------------
@@ -1750,9 +1523,6 @@ int FadeOutStreamMusic_113C28(int result)
   }
   return result;
 }
-// 184380: using guessed type int soundFxEnabled_184380;
-// 1843AB: using guessed type int dword_1843AB;
-// 184447: using guessed type int dword_184447;
 
 
 //----- (00113C6B) --------------------------------------------------------
@@ -1762,7 +1532,6 @@ unsigned int SetStreamMusicVolume_113C6B(unsigned int result)
     streamMusicVolume_18444B = result;
   return result;
 }
-// 18444B: using guessed type int streamMusicVolume_18444B;
 
 
 //----- (00113C9B) --------------------------------------------------------
@@ -1770,7 +1539,6 @@ int GetStreamMusicVolume_113C9B()
 {
   return streamMusicVolume_18444B;
 }
-// 18444B: using guessed type int streamMusicVolume_18444B;
 
 
 //----- (00113CBD) --------------------------------------------------------
@@ -1785,10 +1553,6 @@ int FadeInStreamMusic_113CBD(int result)
   dword_1843AB = 1;
   return result;
 }
-// 1843AB: using guessed type int dword_1843AB;
-// 184447: using guessed type int dword_184447;
-// 18444F: using guessed type int dword_18444F;
-// 1B06B4: using guessed type int dword_1B06B4[17];
 
 
 //----- (00113CFB) --------------------------------------------------------
@@ -1797,8 +1561,6 @@ void EnableStreamMusic_113CFB()
   if ( dword_18439C )
     streamMusicEnabled_184453 = 1;
 }
-// 18439C: using guessed type int dword_18439C;
-// 184453: using guessed type int streamMusicEnabled_184453;
 
 
 //----- (00113D23) --------------------------------------------------------
@@ -1810,6 +1572,5 @@ int DisableStreamMusic_113D23()
   streamMusicEnabled_184453 = 0;
   return result;
 }
-// 184453: using guessed type int streamMusicEnabled_184453;
 
 

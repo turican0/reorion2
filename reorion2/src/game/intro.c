@@ -174,9 +174,6 @@ void PlayIntro_24ED3(int16_t *a1)
     PortDebug_Checkpoint("24ED3.after_14DF7", 0);
   }
 }
-// 180EB4: using guessed type int16_t word_180EB4;
-// 192EF4: using guessed type int dword_192EF4;
-// 19ACF4: using guessed type int16_t word_19ACF4;
 
 
 //----- (0002518F) --------------------------------------------------------
@@ -200,7 +197,6 @@ void sub_2518F(int a1, int a2, int16_t *a3)
   TogglePagesWithAudio_1077D(v4, 255, 639, a3);
   sub_124C08();
 }
-// 19ACF4: using guessed type int16_t word_19ACF4;
 
 
 //----- (000251EF) --------------------------------------------------------
@@ -238,7 +234,6 @@ int sub_251EF(int16_t *a1)
     word_19ACF4 = v1;
   return v2;
 }
-// 19ACF4: using guessed type int16_t word_19ACF4;
 
 
 //----- (00025259) --------------------------------------------------------
@@ -250,7 +245,6 @@ bool FindSimtexLbx_25259()
   sprintf(v1, "%ssimtex.lbx", byte_184544);
   return FindMoxSetPath_1114D7(aSimtexLbx, v2) || FindMoxSetPath_1114D7(v1, v2);
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 
 
 //----- (000252A7) --------------------------------------------------------
@@ -367,11 +361,5 @@ void sub_252A7(int a1)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x25526 je epilog funkce */
 }
-// 17D916: using guessed type int dword_17D916;
-// 17E07F: using guessed type int16_t word_17E07F;
-// 192FD8: using guessed type int stardate_192FD8;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 

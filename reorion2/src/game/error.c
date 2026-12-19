@@ -16,7 +16,6 @@ void ExitWithMemoryInfo_12643D(int a1, int a2)
   PortDebug_Backtrace("exit ExitWithMemoryInfo_12643D", 10);   /* PORT: who ended the game */
   exit(1);
 }
-// 13F2D1: using guessed type _DWORD printf(char *, ...);
 
 
 //----- (00126487) --------------------------------------------------------
@@ -42,7 +41,5 @@ void ExitWithMessage_126487(char *a1, int a2)
   printf("%s\n", a1);
   exit(1);
 }
-// 113DBD: using guessed type int ShutdownSystems_113DBD(void);
-// 13F2D1: using guessed type _DWORD printf(char *, ...);
 
 

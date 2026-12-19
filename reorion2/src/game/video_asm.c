@@ -193,23 +193,6 @@ void sub_14529D()
 }
 // 14529D: could not find valid save-restore pair for edi
 // 14529D: could not find valid save-restore pair for esi
-// 10000: using guessed type void sub_10000();
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7A: using guessed type int dword_188D7A;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D82: using guessed type int16_t word_188D82;
-// 188D84: using guessed type int dword_188D84;
-// 188D8C: using guessed type int dword_188D8C;
-// 188D90: using guessed type int dword_188D90;
-// 188D94: using guessed type char byte_188D94;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BBA18: using guessed type int dword_1BBA18;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (00145719) --------------------------------------------------------
@@ -251,20 +234,6 @@ void sub_145719()
 }
 // 145719: could not find valid save-restore pair for edi
 // 145719: could not find valid save-restore pair for esi
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D84: using guessed type int dword_188D84;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
 
 
 //----- (00145850) --------------------------------------------------------
@@ -304,18 +273,6 @@ void sub_145850()
 }
 // 145850: could not find valid save-restore pair for edi
 // 145850: could not find valid save-restore pair for esi
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D84: using guessed type int dword_188D84;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
 
 
 //----- (0014595F) --------------------------------------------------------
@@ -361,18 +318,6 @@ void sub_14595F()
 }
 // 14595F: could not find valid save-restore pair for edi
 // 14595F: could not find valid save-restore pair for esi
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D84: using guessed type int dword_188D84;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BBA18: using guessed type int dword_1BBA18;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
 
 
 //----- (00145ADA) --------------------------------------------------------
@@ -687,14 +632,6 @@ bool sub_145FD2()
   (void)v1.status;   /* 1.50 14609F: cmp byte (AL = 4Fh) - no effect, VESA is forced */
   return true;
 }
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 1B06F8: using guessed type int dword_1B06F8;
-// 1B06FC: using guessed type int dword_1B06FC;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8F4: using guessed type int dword_1BB8F4;
-// 1BBA1C: using guessed type int16_t word_1BBA1C[6];
 
 
 //----- (001460C1) --------------------------------------------------------
@@ -733,16 +670,6 @@ int sub_1460C1()
   (void)v4;   /* 1.50 1461C6: cmp byte (AL = 4Fh) - no effect, the value is forced */
   return 2048;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 1B06F8: using guessed type int dword_1B06F8;
-// 1B06FC: using guessed type int dword_1B06FC;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BB8F4: using guessed type int dword_1BB8F4;
-// 1BBA1C: using guessed type int16_t word_1BBA1C[6];
 
 
 //----- (001461F0) --------------------------------------------------------
@@ -784,16 +711,6 @@ int sub_1461F0()
   // which is fine for the port's linear framebuffer.)
   return 64;
 }
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 1B06F8: using guessed type int dword_1B06F8;
-// 1B06FC: using guessed type int dword_1B06FC;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8F4: using guessed type int dword_1BB8F4;
-// 1BBA1C: using guessed type int16_t word_1BBA1C[6];
-// 1BBA58: using guessed type int16_t word_1BBA58;
-// 1BBA5E: using guessed type int16_t word_1BBA5E;
 
 
 //----- (00146348) --------------------------------------------------------
@@ -805,8 +722,5 @@ int sub_146348()
   dword_1BB8E4 = 257;
   return int386(16, &dword_1BB8E0, byte_1BB8C4);
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
 
 

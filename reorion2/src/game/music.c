@@ -90,12 +90,6 @@ LABEL_27:
   }
   return result;
 }
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 180EB4: using guessed type int16_t word_180EB4;
-// 180EB6: using guessed type int16_t word_180EB6;
-// 180EB8: using guessed type int16_t word_180EB8;
-// 180EBA: using guessed type int16_t word_180EBA;
-// 199BEF: using guessed type char optMusic_199BEF;
 
 
 //----- (00024831) --------------------------------------------------------
@@ -106,8 +100,6 @@ int StopStreamMusicReset_24831()
   SetStreamMusicSampleVolume_113AF2(0);
   return StopStreamMusic_113A4E();
 }
-// 180EB4: using guessed type int16_t word_180EB4;
-// 180EB8: using guessed type int16_t word_180EB8;
 
 
 //----- (0002484F) --------------------------------------------------------
@@ -147,11 +139,6 @@ int PlayRandomMapMusic_2484F()
   }
   return result;
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 180EB4: using guessed type int16_t word_180EB4;
-// 180EB8: using guessed type int16_t word_180EB8;
-// 199BEF: using guessed type char optMusic_199BEF;
 
 
 //----- (0002490D) --------------------------------------------------------
@@ -179,9 +166,6 @@ int sub_2490D(int16_t *a1)
   }
   return result;
 }
-// 180EB4: using guessed type int16_t word_180EB4;
-// 180EB8: using guessed type int16_t word_180EB8;
-// 199BEF: using guessed type char optMusic_199BEF;
 
 
 //----- (0002496C) --------------------------------------------------------
@@ -213,10 +197,5 @@ int PlayRandomCombatMusic_2496C()
   }
   return result;
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 129FE4: using guessed type int64_t j___clock(_DWORD, _DWORD, _DWORD);
-// 180EB4: using guessed type int16_t word_180EB4;
-// 180EB8: using guessed type int16_t word_180EB8;
-// 199BEF: using guessed type char optMusic_199BEF;
 
 

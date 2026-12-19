@@ -119,17 +119,6 @@ LABEL_28:
       return v14;
   }
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13C896: using guessed type int stricmp(_DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184576: using guessed type int dword_184576;
-// 1BBA6E: using guessed type int16_t word_1BBA6E;
-// 1BBA74: using guessed type int dword_1BBA74[];
-// 1BBA78: using guessed type int dword_1BBA78[509];
-// 1BC26C: using guessed type int dword_1BC26C;
 
 
 //----- (00126F3B) --------------------------------------------------------
@@ -228,17 +217,6 @@ _DWORD *sub_126F3B_131(int a1, int a2, int a3, int a4, unsigned int a5, unsigned
   fread(v17, v15, 1, dword_1BC26C);
   return v17;
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13C896: using guessed type int stricmp(_DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184576: using guessed type int dword_184576;
-// 1BBA6E: using guessed type int16_t word_1BBA6E;
-// 1BBA74: using guessed type int dword_1BBA74[];
-// 1BBA78: using guessed type int dword_1BBA78[509];
-// 1BC26C: using guessed type int dword_1BC26C;
 
 
 //----- (00127233) --------------------------------------------------------
@@ -287,16 +265,6 @@ int sub_127233_131(int a1, int a2, int a3, int a4)
   fread(&v11, 2, 1, dword_1BC26C);
   return v11;
 }
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288DB: using guessed type int fread(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13C896: using guessed type int stricmp(_DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184576: using guessed type int dword_184576;
-// 1BBA6E: using guessed type int16_t word_1BBA6E;
-// 1BBA74: using guessed type int dword_1BBA74[];
-// 1BBA78: using guessed type int dword_1BBA78[509];
-// 1BC26C: using guessed type int dword_1BC26C;
 
 
 //----- (001273DC) --------------------------------------------------------
@@ -380,9 +348,6 @@ void LbxError_1273DC(int a1, unsigned int a2, int a3, int a4)
   }
   ExitWithMessage_126487(v5, (int)v4);   /* 1.50 127588: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
 
 
 //----- (00127593) --------------------------------------------------------
@@ -399,9 +364,6 @@ int sub_127593(int a1)
     return strcat(byte_184544, asc_17A7E7);
   return result;
 }
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184540: using guessed type int dword_184540;
 
 
 //----- (0012760B) --------------------------------------------------------

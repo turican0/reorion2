@@ -66,7 +66,6 @@ int TrimString_13303E(int a1)
   }
   return result;
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
 
 
 //----- (001330D2) --------------------------------------------------------
@@ -226,9 +225,6 @@ char sub_13372A()
   dword_1BBA14 = (int)&unk_1BB857;
   return result;
 }
-// 1BB910: using guessed type int videoPage_1BB910[];
-// 1BB914: using guessed type int dword_1BB914[64];
-// 1BBA14: using guessed type int dword_1BBA14;
 
 
 //----- (001338C9) --------------------------------------------------------
@@ -348,6 +344,5 @@ int sub_1338C9( unsigned int a1, unsigned int a2, unsigned int a3)
   return 0;
 }
 // 133927: conditional instruction was optimized away because %var_8.1==0
-// 1BB914: using guessed type int dword_1BB914[64];
 
 

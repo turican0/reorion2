@@ -11,7 +11,6 @@ int16_t GetFieldCount_113E65()
 {
   return numFields_1B3E0E;
 }
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00113E92) --------------------------------------------------------
@@ -19,7 +18,6 @@ void sub_113E92()
 {
   word_1844B0 = 1;
 }
-// 1844B0: using guessed type int16_t word_1844B0;
 
 
 //----- (00113EE2) --------------------------------------------------------
@@ -27,7 +25,6 @@ void sub_113EE2()
 {
   LOWORD(off_1844B2) = 1;
 }
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
 
 
 //----- (00113F0A) --------------------------------------------------------
@@ -35,7 +32,6 @@ void sub_113F0A()
 {
   LOWORD(off_1844B2) = 0;
 }
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
 
 
 //----- (00113F32) --------------------------------------------------------
@@ -43,7 +39,6 @@ int16_t sub_113F32()
 {
   return word_1844DE;
 }
-// 1844DE: using guessed type int16_t word_1844DE;
 
 
 //----- (00113F5F) --------------------------------------------------------
@@ -51,7 +46,6 @@ int16_t sub_113F5F()
 {
   return word_1844E0;
 }
-// 1844E0: using guessed type int16_t word_1844E0;
 
 
 //----- (00113F8C) --------------------------------------------------------
@@ -59,7 +53,6 @@ int16_t sub_113F8C()
 {
   return word_1844A6;
 }
-// 1844A6: using guessed type int16_t word_1844A6;
 
 
 //----- (00113FB9) --------------------------------------------------------
@@ -94,10 +87,6 @@ int GetFieldUnderMouse_113FB9()
   }
   return v6;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
-// 1B3E14: using guessed type int dword_1B3E14;
 
 
 //----- (00114177) --------------------------------------------------------
@@ -140,9 +129,6 @@ char *GetHoverField_114177()
     return 0;
   }
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1B3E14: using guessed type int dword_1B3E14;
 
 
 /* 1.50: every call but EFB34 goes through sub_1E02A2 (the text through sub_1E6D6F first) */
@@ -189,10 +175,6 @@ unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a
   LOWORD(v6) = ++numFields_1B3E0E;
   return v6 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (001146FD) --------------------------------------------------------
@@ -249,13 +231,6 @@ int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, int a5)
   LOWORD(v6) = ++numFields_1B3E0E;
   return v6 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (00114A00) --------------------------------------------------------
@@ -301,13 +276,6 @@ int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, int
   LOWORD(v6) = ++numFields_1B3E0E;
   return v6 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (00114C72) --------------------------------------------------------
@@ -336,10 +304,6 @@ unsigned int AddHotKey_114C72(_BYTE *a1, int a2)
   LOWORD(v2) = ++numFields_1B3E0E;
   return v2 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00114DCA) --------------------------------------------------------
@@ -373,10 +337,6 @@ unsigned int sub_114DCA( int a1, int a2, int a3, int a4, int a5, int a6,
   LOWORD(v8) = ++numFields_1B3E0E;
   return v8 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00114FBA) --------------------------------------------------------
@@ -413,8 +373,6 @@ unsigned int InitPictureField_114FBA( int a1, int a2, int a3, _WORD *a4, _BYTE *
   }
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
 
 
 //----- (001151B0) --------------------------------------------------------
@@ -432,10 +390,6 @@ char *AddButtonField_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a
   return v6 - 1;
 }
 // 1151B0: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011523B) --------------------------------------------------------
@@ -454,10 +408,6 @@ int AddToggleButtonField_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYT
   return v7 - 1;
 }
 // 11523B: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (001152DF) --------------------------------------------------------
@@ -476,10 +426,6 @@ int AddLockableButtonField_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _B
   return v7 - 1;
 }
 // 1152DF: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00115383) --------------------------------------------------------
@@ -499,10 +445,6 @@ int AddMultiButtonField_115383( int a1, int a2, int a3, _WORD *a4, int a5, int a
   return v8 - 1;
 }
 // 115383: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00115478) --------------------------------------------------------
@@ -544,10 +486,6 @@ unsigned int sub_115478( int a1, int a2, int a3, int a4, int a5, int a6, int a7,
   LOWORD(v11) = ++numFields_1B3E0E;
   return v11 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (001156E2) --------------------------------------------------------
@@ -629,8 +567,6 @@ int sub_1156E2( int a1)
   *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * a1 + 32) = v11;
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E14: using guessed type int dword_1B3E14;
 
 
 //----- (00115994) --------------------------------------------------------
@@ -671,7 +607,6 @@ char *sub_115994( int a1)
   *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * a1 + 32) = (_WORD)v6;
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
 
 
 //----- (00115AC0) --------------------------------------------------------
@@ -710,7 +645,6 @@ char *sub_115AC0( int a1)
   *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * a1 + 32) = (_WORD)v6;
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
 
 
 //----- (00115BEA) --------------------------------------------------------
@@ -754,10 +688,6 @@ char *sub_115BEA( int a1, int a2, int a3, int a4,
   LOWORD(v10) = ++numFields_1B3E0E;
   return v10 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00115E3B) --------------------------------------------------------
@@ -797,10 +727,6 @@ char *sub_115E3B( int a1, int a2, int a3,
   LOWORD(v11) = ++numFields_1B3E0E;
   return v11 - 1;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (001160AE) --------------------------------------------------------
@@ -1057,11 +983,6 @@ LABEL_105:
   LOWORD(dword_1844C6) = 0;
   return result;
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1844C2: using guessed type int dword_1844C2;
-// 1844C6: using guessed type int dword_1844C6;
 
 
 //----- (001166F5) --------------------------------------------------------
@@ -1212,11 +1133,6 @@ int sub_1166F5(int a1, int a2)
   TogglePages_124ECB();
   return ReleaseTime_12C2C6((int)off_184496 >> 16);
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 184496: using guessed type _UNKNOWN *off_184496;
-// 1844C2: using guessed type int dword_1844C2;
-// 1844C6: using guessed type int dword_1844C6;
 
 
 //----- (00117174) --------------------------------------------------------
@@ -1226,7 +1142,6 @@ int16_t sub_117174( int a1)
   sub_123C48();
   return sub_123C84();
 }
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (001171AB) --------------------------------------------------------
@@ -1266,9 +1181,6 @@ int GetInput_1171AB(int a1, int a2, int a3, int a4)
     return 0;
   }
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (00117262) --------------------------------------------------------
@@ -1280,9 +1192,6 @@ int16_t sub_117262()
   word_1844B0 = 0;
   return ClearFields_11C2F0();
 }
-// 18448E: using guessed type int dword_18448E;
-// 1844B0: using guessed type int16_t word_1844B0;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (001172B0) --------------------------------------------------------
@@ -1297,7 +1206,6 @@ void sub_1172D4()
 {
   LOWORD(dword_1844E6) = 0;
 }
-// 1844E6: using guessed type int dword_1844E6;
 
 
 //----- (001172FC) --------------------------------------------------------
@@ -1305,7 +1213,6 @@ void sub_1172FC()
 {
   LOWORD(dword_1844E6) = 1;
 }
-// 1844E6: using guessed type int dword_1844E6;
 
 
 //----- (00117324) --------------------------------------------------------
@@ -1338,7 +1245,6 @@ char *sub_117324( int a1)
   }
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
 
 
 //----- (001173DC) --------------------------------------------------------
@@ -1372,7 +1278,6 @@ int16_t sub_1173DC( int a1)
   }
   return (int16_t)v1;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
 
 
 //----- (00117493) --------------------------------------------------------
@@ -1385,7 +1290,6 @@ int sub_117493()
   *(int *)((char *)&dword_1844E6 + 2) = 0;
   return result;
 }
-// 1844E6: using guessed type int dword_1844E6;
 
 
 //----- (001174CB) --------------------------------------------------------
@@ -1816,23 +1720,6 @@ LABEL_5:
   }
   return SetWindow_128AB6(v15, SHIWORD(v0), v0, v16);
 }
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 184492: using guessed type int dword_184492;
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
-// 1844B6: using guessed type int16_t word_1844B6;
-// 1844C2: using guessed type int dword_1844C2;
-// 1844C6: using guessed type int dword_1844C6;
-// 1844CC: using guessed type int16_t word_1844CC;
-// 1844CE: using guessed type int dword_1844CE;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 1844E6: using guessed type int dword_1844E6;
-// 1B0838: using guessed type int helpList_1B0838;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (00118FD4) --------------------------------------------------------
@@ -1903,8 +1790,6 @@ LABEL_23:
   }
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
 
 
 //----- (0011919E) --------------------------------------------------------
@@ -1913,7 +1798,6 @@ int sub_11919E(int result)
   dword_184488 = result;
   return result;
 }
-// 184488: using guessed type int dword_184488;
 
 
 //----- (001191CA) --------------------------------------------------------
@@ -1932,9 +1816,6 @@ int AssignAutoFunction_1191CA(int result, int a2)
   }
   return result;
 }
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
-// 184496: using guessed type _UNKNOWN *off_184496;
-// 1B0840: using guessed type int autoFunction_1B0840;
 
 
 //----- (00119226) --------------------------------------------------------
@@ -1946,8 +1827,6 @@ int SaveAutoFunction_119226()
   savedAutoFunction_1B0844 = autoFunction_1B0840;
   return result;
 }
-// 1B0840: using guessed type int autoFunction_1B0840;
-// 1B0844: using guessed type int savedAutoFunction_1B0844;
 
 
 //----- (0011924F) --------------------------------------------------------
@@ -1960,9 +1839,6 @@ int RestoreAutoFunction_11924F()
   autoFunctionActive_18448C = 1;
   return result;
 }
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
-// 1B0840: using guessed type int autoFunction_1B0840;
-// 1B0844: using guessed type int savedAutoFunction_1B0844;
 
 
 //----- (00119281) --------------------------------------------------------
@@ -1970,7 +1846,6 @@ void DeactivateAutoFunction_119281()
 {
   autoFunctionActive_18448C = 0;
 }
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
 
 
 //----- (001192A9) --------------------------------------------------------
@@ -1978,7 +1853,6 @@ void ActivateAutoFunction_1192A9()
 {
   autoFunctionActive_18448C = 1;
 }
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
 
 
 //----- (001192D1) --------------------------------------------------------
@@ -1991,8 +1865,6 @@ int CallAutoFunction_1192D1()
   return result;
 }
 // 1B0840: invalid function type '?' has been ignored
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
-// 1B0840: using guessed type int (*autoFunction_1B0840)(void);
 
 
 //----- (00119300) --------------------------------------------------------
@@ -2001,7 +1873,6 @@ int sub_119300()
   return savedAutoFunction_1B0844();
 }
 // 1B0844: invalid function type '?' has been ignored
-// 1B0844: using guessed type int (*savedAutoFunction_1B0844)(void);
 
 
 //----- (00119325) --------------------------------------------------------
@@ -2030,8 +1901,6 @@ int sub_119325()
   return result;
 }
 // 184488: invalid function type '?' has been ignored
-// 184488: using guessed type int (*dword_184488)(_DWORD);
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
 
 
 //----- (001193A0) --------------------------------------------------------
@@ -2055,9 +1924,6 @@ int sub_1193A0()
     return dword_184488(result);
   return result;
 }
-// 184488: using guessed type int (*dword_184488)(_DWORD);
-// 18448C: using guessed type int16_t autoFunctionActive_18448C;
-// 184496: using guessed type _UNKNOWN *off_184496;
 
 
 //----- (00119400) --------------------------------------------------------
@@ -2068,8 +1934,6 @@ int16_t RestoreFieldCount_119400( int a1)
   sub_123C48();
   return sub_123C84();
 }
-// 18448E: using guessed type int dword_18448E;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (00119441) --------------------------------------------------------
@@ -2086,7 +1950,6 @@ int16_t sub_11946A( int result)
   HIWORD(off_1844B2) = result;
   return result;
 }
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
 
 
 //----- (001194C4) --------------------------------------------------------
@@ -2096,7 +1959,6 @@ int16_t sub_1194C4()
   sub_123C48();
   return sub_123C84();
 }
-// 1844E4: using guessed type int16_t word_1844E4;
 
 
 //----- (001194F6) --------------------------------------------------------
@@ -2104,7 +1966,6 @@ void sub_1194F6()
 {
   word_1844E4 = 0;
 }
-// 1844E4: using guessed type int16_t word_1844E4;
 
 
 //----- (0011951E) --------------------------------------------------------
@@ -2125,7 +1986,6 @@ int16_t ClearKeyboardBuffer_11951E()
   sub_123C48();
   return sub_123C84();
 }
-// 1844A6: using guessed type int16_t word_1844A6;
 
 
 //----- (001196B8) --------------------------------------------------------
@@ -2139,9 +1999,6 @@ int SetHelpList_1196B8(int a1, int a2)
   helpListCount_1844DA = a2;
   return result;
 }
-// 1844D8: using guessed type int16_t helpListActive_1844D8;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (001196F7) --------------------------------------------------------
@@ -2151,9 +2008,6 @@ void DeactivateHelpList_1196F7()
   helpListCount_1844DA = 0;
   helpList_1B0838 = 0;
 }
-// 1844D8: using guessed type int16_t helpListActive_1844D8;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (00119732) --------------------------------------------------------
@@ -2185,8 +2039,6 @@ int sub_119732()
   ShowHelpPage_A59A1(*(int16_t *)(2 * v5 + helpList_1B0838));   /* 119821 [dword_1A8838 + 2 * var_8] */
   return 0;
 }
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (00119861) --------------------------------------------------------
@@ -2202,20 +2054,6 @@ int16_t SaveFieldState_119861()
   maxFields_18447E -= numFields_1B3E0E;
   return ClearFields_11C2F0();
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1844C6: using guessed type int dword_1844C6;
-// 1844CE: using guessed type int dword_1844CE;
-// 1B0820: using guessed type int dword_1B0820;
-// 1B0824: using guessed type int dword_1B0824;
-// 1B0828: using guessed type int dword_1B0828;
-// 1B082C: using guessed type int dword_1B082C;
-// 1B0830: using guessed type int dword_1B0830;
-// 1B0834: using guessed type int dword_1B0834;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (001198F9) --------------------------------------------------------
@@ -2234,21 +2072,6 @@ void *RestoreFieldState_1198F9()
   maxFields_18447E = 250;
   return result;
 }
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 184484: using guessed type _UNKNOWN *off_184484;
-// 18448E: using guessed type int dword_18448E;
-// 1844A6: using guessed type int16_t word_1844A6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CE: using guessed type int dword_1844CE;
-// 1B0820: using guessed type int dword_1B0820;
-// 1B0824: using guessed type int dword_1B0824;
-// 1B0828: using guessed type int dword_1B0828;
-// 1B082C: using guessed type int dword_1B082C;
-// 1B0830: using guessed type int dword_1B0830;
-// 1B0834: using guessed type int dword_1B0834;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (00119D61) --------------------------------------------------------
@@ -2338,14 +2161,6 @@ int sub_11A2C8()
   }
   return result;
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 14432F: using guessed type int strlen(_DWORD);
-// 184475: using guessed type int16_t word_184475;
-// 184479: using guessed type char byte_184479;
-// 1B081C: using guessed type int dword_1B081C;
-// 1B3E02: using guessed type int dword_1B3E02;
-// 1B3E1B: using guessed type char byte_1B3E1B;
-// 1B3E1C: using guessed type char byte_1B3E1C;
 
 
 //----- (0011A558) --------------------------------------------------------
@@ -2399,11 +2214,6 @@ int sub_11A5D0( int a1, int a2)
   }
   return v4;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E02: using guessed type int dword_1B3E02;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E1B: using guessed type char byte_1B3E1B;
-// 1B3E1D: using guessed type char byte_1B3E1D;
 
 
 //----- (0011A6C4) --------------------------------------------------------
@@ -2428,9 +2238,6 @@ char sub_11A6C4( int a1, int a2, int16_t *a3, _BYTE *a4, _BYTE *a5)
   }
   return v8;
 }
-// 14432F: using guessed type int strlen(_DWORD);
-// 1B081C: using guessed type int dword_1B081C;
-// 1B3E1C: using guessed type char byte_1B3E1C;
 
 
 //----- (0011A7B9) --------------------------------------------------------
@@ -2451,10 +2258,6 @@ int sub_11A7B9()
   }
   return result;
 }
-// 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
-// 1B081C: using guessed type int dword_1B081C;
-// 1B3E1C: using guessed type char byte_1B3E1C;
-// 1B3E1D: using guessed type char byte_1B3E1D;
 
 
 //----- (0011A92E) --------------------------------------------------------
@@ -2510,12 +2313,6 @@ int sub_11A92E(
   LOWORD(v10) = ++numFields_1B3E0E;
   return v10 - 1;
 }
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 18447A: using guessed type int dword_18447A;
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011AB8A) --------------------------------------------------------
@@ -2656,13 +2453,6 @@ int sub_11ADB4(int a1, int a2)
   LOWORD(v2) = ++numFields_1B3E0E;
   return v2 - 1;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 14432F: using guessed type int strlen(_DWORD);
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1844DC: using guessed type int16_t word_1844DC;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011AEF7) --------------------------------------------------------
@@ -2681,8 +2471,6 @@ int sub_11AEF7()
   }
   return result;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011AF64) --------------------------------------------------------
@@ -2704,8 +2492,6 @@ int sub_11AF64( int a1)
   }
   return v3;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011B05A) --------------------------------------------------------
@@ -2988,12 +2774,6 @@ LABEL_65:
   }
   return (int16_t)a1;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 184492: using guessed type int dword_184492;
-// 1844E6: using guessed type int dword_1844E6;
-// 1B3E10: using guessed type int dword_1B3E10;
-// 1B3E14: using guessed type int dword_1B3E14;
 
 
 //----- (0011C2F0) --------------------------------------------------------
@@ -3009,13 +2789,6 @@ int16_t ClearFields_11C2F0()
   Hook150_1E700F();   /* 1.50 11C347 */
   return sub_123C84();
 }
-// 18448E: using guessed type int dword_18448E;
-// 1844A6: using guessed type int16_t word_1844A6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CE: using guessed type int dword_1844CE;
-// 1844DC: using guessed type int16_t word_1844DC;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
 
 
 //----- (0011C358) --------------------------------------------------------
@@ -3036,9 +2809,6 @@ char sub_11C358( int a1, int a2, int a3)
   }
   return a1;
 }
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (0011C3C5) --------------------------------------------------------
@@ -3082,13 +2852,6 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
   return (int)(v6 - 1);
 }
 // 11C3C5: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t maxFields_18447E;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1845D4: using guessed type char *off_1845D4;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
 
 
 //----- (0011C4C1) --------------------------------------------------------
@@ -3223,11 +2986,6 @@ int RunListMenu_11C4C1( int a1, int a2, int a3,
 }
 // 11C4C1: could not find valid save-restore pair for ebx
 // 11C71C: conditional instruction was optimized away because %var_4C.4==0
-// 184474: using guessed type char byte_184474;
-// 18447A: using guessed type int dword_18447A;
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 184496: using guessed type _UNKNOWN *off_184496;
-// 1844A8: using guessed type int16_t word_1844A8;
 
 
 //----- (0011C817) --------------------------------------------------------
@@ -3235,7 +2993,6 @@ void sub_11C817()
 {
   byte_184474 = 1;
 }
-// 184474: using guessed type char byte_184474;
 
 
 //----- (0011C83D) --------------------------------------------------------
@@ -3276,10 +3033,6 @@ char *sub_11C83D( int a1, int a2, int a3,
   LOWORD(v13) = ++numFields_1B3E0E;
   return v13 - 1;
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1B0714: using guessed type char byte_1B0714;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
 
 
 //----- (0011CACE) --------------------------------------------------------
@@ -3400,13 +3153,6 @@ int sub_11CACE(int16_t *a1)
     return v6;
   }
 }
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 1844CE: using guessed type int dword_1844CE;
-// 1844DC: using guessed type int16_t word_1844DC;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E14: using guessed type int dword_1B3E14;
 
 
 //----- (0011CEF5) --------------------------------------------------------
@@ -4195,30 +3941,6 @@ LABEL_325:
 }
 // 11D0CE: conditional instruction was optimized away because %var_14.2!=0
 // 11D491: conditional instruction was optimized away because %var_44.2!=0
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 184496: using guessed type _UNKNOWN *off_184496;
-// 1844A6: using guessed type int16_t word_1844A6;
-// 1844B0: using guessed type int16_t word_1844B0;
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
-// 1844C6: using guessed type int dword_1844C6;
-// 1844CA: using guessed type int16_t word_1844CA;
-// 1844CC: using guessed type int16_t word_1844CC;
-// 1844CE: using guessed type int dword_1844CE;
-// 1844D8: using guessed type int16_t helpListActive_1844D8;
-// 1844DC: using guessed type int16_t word_1844DC;
-// 1844DE: using guessed type int16_t word_1844DE;
-// 1844E0: using guessed type int16_t word_1844E0;
-// 1844E2: using guessed type int16_t word_1844E2;
-// 1844E4: using guessed type int16_t word_1844E4;
-// 1B3E06: using guessed type int16_t word_1B3E06;
-// 1B3E08: using guessed type int16_t word_1B3E08;
-// 1B3E0A: using guessed type int dword_1B3E0A;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1B3E10: using guessed type int dword_1B3E10;
-// 1B3E14: using guessed type int dword_1B3E14;
-// 1B3E18: using guessed type char byte_1B3E18;
 
 
 //----- (0011E718) --------------------------------------------------------
@@ -4716,25 +4438,6 @@ LABEL_5:
   }
   return SetWindow_128AB6(v22, SHIWORD(v0), v0, v23);
 }
-// 13F220: using guessed type int strcat(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 18448E: using guessed type int dword_18448E;
-// 184492: using guessed type int dword_184492;
-// 1844B2: using guessed type _UNKNOWN *off_1844B2;
-// 1844B6: using guessed type int16_t word_1844B6;
-// 1844C2: using guessed type int dword_1844C2;
-// 1844C6: using guessed type int dword_1844C6;
-// 1844CC: using guessed type int16_t word_1844CC;
-// 1844CE: using guessed type int dword_1844CE;
-// 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 1844E6: using guessed type int dword_1844E6;
-// 1B0704: using guessed type char byte_1B0704;
-// 1B0714: using guessed type char byte_1B0714;
-// 1B0838: using guessed type int helpList_1B0838;
-// 1B3E0E: using guessed type int16_t numFields_1B3E0E;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA4E: using guessed type int dword_1BBA4E;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (001203E4) --------------------------------------------------------
@@ -4749,9 +4452,6 @@ int sub_1203E4()
   byte_1B071C[i] = 0;
   return strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24), byte_1B071C);
 }
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184480: using guessed type _UNKNOWN *fields_184480;
-// 1844CE: using guessed type int dword_1844CE;
 
 
 //----- (00120486) --------------------------------------------------------
@@ -4821,10 +4521,5 @@ int sub_120526(int a1)
   dword_1B3E74 = (int)(v4 + 9052);
   return strcpy(&unk_1B3E20, a1);
 }
-// 13CAF6: using guessed type int nfree(_DWORD);
-// 13F37F: using guessed type int strcpy(_DWORD, _DWORD);
-// 184514: using guessed type int dword_184514;
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B3E78: using guessed type int dword_1B3E78;
 
 

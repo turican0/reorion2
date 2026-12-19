@@ -41,11 +41,6 @@ void ShowEnemyShipsBomb_B4800()
       DrawBombingResults_B4B51();
   }
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 19DEBC: using guessed type int16_t word_19DEBC;
-// 19F7A8: using guessed type int curColony_19F7A8;
 
 
 //----- (000B48EB) --------------------------------------------------------
@@ -72,10 +67,6 @@ int sub_B48EB(int a1)
   }
   return result;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 19DEB8: using guessed type int dword_19DEB8;
-// 19DEBC: using guessed type int16_t word_19DEBC;
-// 19F7A8: using guessed type int curColony_19F7A8;
 
 
 //----- (000B494B) --------------------------------------------------------
@@ -191,11 +182,6 @@ int16_t ShowColonyBombed_B494B()
   v16 = GetEString_CDF5C(498);
   return Hook150_1E23CA(v16, (int)v28);   /* 1.50 0B4B46 */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 199CAE: using guessed type char language_199CAE;
-// 19DEB4: using guessed type int dword_19DEB4;
 
 
 //----- (000B4B51) --------------------------------------------------------
@@ -265,11 +251,6 @@ void DrawBombingResults_B4B51()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB44D9 je epilog funkce */
   }
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19DEB4: using guessed type int dword_19DEB4;
 
 
 //----- (000B4D02) --------------------------------------------------------
@@ -287,10 +268,6 @@ int16_t sub_B4D02(_BYTE *a1)
   currentScreen_199A08 = returnScreen_199A10;
   return result;
 }
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
-// 19DEB4: using guessed type int dword_19DEB4;
-// 19DEB8: using guessed type int dword_19DEB8;
 
 
 //----- (000B4E64) --------------------------------------------------------
@@ -328,7 +305,6 @@ int sub_B4E64( int a1, int a2, int a3, int a4)
     word_182AB9 = a4 - result;
   return result;
 }
-// 182AB9: using guessed type int16_t word_182AB9;
 
 
 //----- (000B4EF6) --------------------------------------------------------
@@ -419,15 +395,15 @@ int sub_B4EF6( int a1,
         {
           for ( n = 0; ; ++n )
           {
-            v31 = 361 * a1;
-            if ( n >= *(uint8_t *)(v31 + (uint8_t*)colonies_192B18 + 10) )
+            v31 = a1;
+            if ( n >= colonies_192B18[v31].population )
               break;
-            v28 = *(_DWORD *)(4 * n + v31 + (uint8_t*)colonies_192B18 + 12) & 0xF;
+            v28 = colonies_192B18[v31].colonists[n] & 0xF;
             v13 = *((int16_t *)v25 + (int16_t)m);
             v30 = 4 * n;
             if ( v13 == v28 && (uint16_t)GetColonistKind_BCACF(a1, n) == (_WORD)i )
             {
-              v14 = v30 + v31 + (uint8_t*)colonies_192B18;
+              v14 = v30 + (uint8_t*)&colonies_192B18[v31];
               v28 = *(_DWORD *)(v14 + 12) << 23 >> 30;
               v29 = (int16_t)k;
               if ( v28 == (int16_t)k
@@ -531,15 +507,6 @@ LABEL_54:
   }
   return -1;
 }
-// B4D48: using guessed type int[4];
-// 182978: using guessed type char byte_182978;
-// 182AB7: using guessed type int16_t word_182AB7;
-// 182AB9: using guessed type int16_t word_182AB9;
-// 182ABC: using guessed type int16_t word_182ABC;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (000B53B6) --------------------------------------------------------
@@ -583,15 +550,15 @@ int sub_B53CC( int a1, int a2, int a3, int a4, int a5)
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v6 = a2;
-  v16 = 361 * a1;
-  v18 = *(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2;
+  v16 = a1;
+  v18 = colonies_192B18[v16].morale / 2;
   v7 = abs16(v18);
   v20 = v7;
-  if ( (int8_t)players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0] >= 6 )
-    v20 = v7 - abs16(*(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2);
+  if ( (int8_t)players_197F98[colonies_192B18[v16].owner].traits[0] >= 6 )
+    v20 = v7 - abs16(colonies_192B18[v16].morale / 2);
   if ( !a5 )
   {
-    v8 = sub_BBB8A((int8_t)players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0]);   /* wave 182 */
+    v8 = sub_BBB8A((int8_t)players_197F98[colonies_192B18[v16].owner].traits[0]);   /* wave 182 */
     v6 = a2 + 30;
     FlicDraw_12A478(a2, a3 - 1, v8);
   }
@@ -641,9 +608,6 @@ LABEL_15:
   }
   return result;
 }
-// 182AB9: using guessed type int16_t word_182AB9;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000B55A3) --------------------------------------------------------
@@ -762,9 +726,9 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   }
   else
   {
-    v10 = 361 * v58;
-    v64 = abs16(*(_WORD *)(v10 + (uint8_t*)colonies_192B18 + 245)) / 10;
-    v11 = abs16(*(_WORD *)(v10 + (uint8_t*)colonies_192B18 + 245));
+    v10 = v58;
+    v64 = abs16(colonies_192B18[v10].industryConsumed) / 10;
+    v11 = abs16(colonies_192B18[v10].industryConsumed);
   }
   v66 = v11 % 10;
 LABEL_8:
@@ -926,8 +890,6 @@ LABEL_8:
   }
   DisableClipping_12B65C();
 }
-// 182AB9: using guessed type int16_t word_182AB9;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
 
 
 //----- (000B5ED2) --------------------------------------------------------
@@ -998,8 +960,6 @@ uint8_t sub_B5FBE()
   }
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 19E574: using guessed type int16_t word_19E574;
 
 
 //----- (000B6099) --------------------------------------------------------
@@ -1071,7 +1031,6 @@ void sub_B6099()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
   }
 }
-// 182AFD: using guessed type int dword_182AFD[];
 
 
 //----- (000B6227) --------------------------------------------------------
@@ -1087,7 +1046,6 @@ int16_t sub_B6227( int a1, _WORD *a2, _WORD *a3)
   *a3 = result;
   return result;
 }
-// B4D5B: using guessed type char byte_B4D5B;
 
 
 //----- (000B6255) --------------------------------------------------------
@@ -1121,8 +1079,6 @@ void DrawColonyRoads_B6255()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
   }
 }
-// 193174: using guessed type int lbxCachePool_193174;
-// 19E574: using guessed type int16_t word_19E574[4];
 
 
 //----- (000B62D3) --------------------------------------------------------
@@ -1149,7 +1105,6 @@ void sub_B62D3()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
   }
 }
-// 182AFD: using guessed type int dword_182AFD[];
 
 
 //----- (000B634B) --------------------------------------------------------
@@ -1231,9 +1186,6 @@ int sub_B6352( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int a7)
     byte_19E580[203 * a1 + 29 * a2] = 0;
   return v27;   /* wave 184: B65D0 mov al, [var_8] */
 }
-// 182AFD: using guessed type int dword_182AFD[];
-// B4DC4: using guessed type int dword_B4DC4[9];
-// 182AFD: using guessed type int dword_182AFD[];
 
 
 //----- (000B65D8) --------------------------------------------------------
@@ -1241,7 +1193,6 @@ int GetColonyVegetationPicture_B65D8( int a1, int a2)
 {
   return LbxCacheLoad_127C27((int)aColveggiLbx, (int16_t)(8 * a2 + a1), lbxCachePool_193174);
 }
-// 193174: using guessed type int lbxCachePool_193174;
 
 
 //----- (000B6647) --------------------------------------------------------
@@ -1333,8 +1284,6 @@ LABEL_19:
   }
   return result;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 
 
 //----- (000B67E4) --------------------------------------------------------
@@ -1452,7 +1401,6 @@ int sub_B6932()
   }
   return result;
 }
-// 19E048: using guessed type int16_t word_19E048[632];
 
 
 //----- (000B6977) --------------------------------------------------------
@@ -1524,15 +1472,6 @@ void sub_B6977()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
   }
 }
-// 182AFD: using guessed type int dword_182AFD[];
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 193174: using guessed type int lbxCachePool_193174;
-// 199830: using guessed type int16_t word_199830;
-// 199832: using guessed type int16_t word_199832;
-// 19E040: using guessed type int16_t word_19E040[];
-// 19E044: using guessed type int16_t word_19E044[];
-// 19E046: using guessed type int16_t word_19E046[];
-// 19E048: using guessed type int16_t word_19E048[632];
 
 
 //----- (000B6B95) --------------------------------------------------------
@@ -1568,11 +1507,6 @@ void sub_B6B95( int a1, int a2, unsigned int a3)
     }
   }
 }
-// 193174: using guessed type int lbxCachePool_193174;
-// 19E040: using guessed type int16_t word_19E040[];
-// 19E044: using guessed type int16_t word_19E044[];
-// 19E046: using guessed type int16_t word_19E046[];
-// 19E048: using guessed type int16_t word_19E048[632];
 
 
 //----- (000B6D05) --------------------------------------------------------
@@ -1589,8 +1523,6 @@ unsigned int sub_B6D05()
   word_19F382 = result;
   return result;
 }
-// 19F380: using guessed type int16_t word_19F380;
-// 19F382: using guessed type int16_t word_19F382;
 
 
 //----- (000B6D47) --------------------------------------------------------
@@ -1677,48 +1609,6 @@ _DWORD *sub_B6D51()
   dword_19F36C = (int)result;
   return result;
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19EB08: using guessed type int dword_19EB08;
-// 19EB0C: using guessed type int dword_19EB0C;
-// 19EB10: using guessed type int dword_19EB10;
-// 19EB14: using guessed type int dword_19EB14;
-// 19EB18: using guessed type int dword_19EB18;
-// 19EB1C: using guessed type int dword_19EB1C;
-// 19EB20: using guessed type int dword_19EB20;
-// 19EB24: using guessed type int dword_19EB24;
-// 19EB28: using guessed type int dword_19EB28;
-// 19EB2C: using guessed type int dword_19EB2C;
-// 19EB30: using guessed type int dword_19EB30;
-// 19EB34: using guessed type int dword_19EB34;
-// 19EB38: using guessed type int dword_19EB38;
-// 19EB3C: using guessed type int dword_19EB3C;
-// 19EB40: using guessed type int dword_19EB40;
-// 19EB44: using guessed type int dword_19EB44;
-// 19EB48: using guessed type int dword_19EB48;
-// 19EB4C: using guessed type int dword_19EB4C;
-// 19EB50: using guessed type int dword_19EB50;
-// 19EB54: using guessed type int dword_19EB54;
-// 19EB58: using guessed type int dword_19EB58;
-// 19EB5C: using guessed type int dword_19EB5C;
-// 19EB60: using guessed type int dword_19EB60;
-// 19EB64: using guessed type int dword_19EB64;
-// 19EB68: using guessed type int dword_19EB68;
-// 19EB6C: using guessed type int dword_19EB6C;
-// 19EB70: using guessed type int dword_19EB70;
-// 19EB74: using guessed type int dword_19EB74;
-// 19EB78: using guessed type int dword_19EB78;
-// 19EB7C: using guessed type int dword_19EB7C;
-// 19EB80: using guessed type int dword_19EB80;
-// 19EB84: using guessed type int dword_19EB84;
-// 19EB88: using guessed type int dword_19EB88;
-// 19EB8C: using guessed type int dword_19EB8C;
-// 19EB90: using guessed type int dword_19EB90;
-// 19F364: using guessed type int dword_19F364;
-// 19F368: using guessed type int dword_19F368;
-// 19F36C: using guessed type int dword_19F36C;
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B7185) --------------------------------------------------------
@@ -1728,7 +1618,6 @@ unsigned int sub_B7185( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return sub_C6CAE(a1, a2, dword_19F364, 1, 1);
 }
-// 19F364: using guessed type int dword_19F364;
 
 
 //----- (000B71A0) --------------------------------------------------------
@@ -1766,11 +1655,6 @@ int sub_B71B9()
   sprintf(v7, v3, v5, v6);
   return PrintCentered_1210FD(319, 10, (int)v7);
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F378: using guessed type int dword_19F378;
-// 19F7A8: using guessed type int curColony_19F7A8;
 
 
 //----- (000B7289) --------------------------------------------------------
@@ -1858,17 +1742,6 @@ char DrawColonyAttacked_B7289()
   while ( *(_BYTE *)(dword_19F37C + 22) < 4u );
   return v4;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1828CC: using guessed type int16_t word_1828CC;
-// 1828D0: using guessed type char byte_1828D0;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
-// 19F384: using guessed type int16_t word_19F384;
-// 19F388: using guessed type int16_t word_19F388;
-// 19F7A8: using guessed type int curColony_19F7A8;
 
 
 //----- (000B7491) --------------------------------------------------------
@@ -1973,28 +1846,6 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
   currentScreen_199A08 = returnScreen_199A10;
   return result;
 }
-// 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
-// BB9FD: using guessed type int nullsub_7(_DWORD, _DWORD);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 1828CE: using guessed type char byte_1828CE;
-// 1828CF: using guessed type char byte_1828CF;
-// 1828D0: using guessed type char byte_1828D0;
-// 182AC8: using guessed type char byte_182AC8;
-// 182AC9: using guessed type char byte_182AC9;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 182ACE: using guessed type char byte_182ACE;
-// 19994C: using guessed type int16_t word_19994C;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
-// 199F39: using guessed type char byte_199F39;
-// 19EB94: using guessed type int16_t word_19EB94[];
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
-// 19F384: using guessed type int16_t word_19F384;
-// 19F388: using guessed type int16_t word_19F388;
-// 19F7A8: using guessed type int curColony_19F7A8;
-// 19F7B8: using guessed type int curColonyStar_19F7B8;
-// 19F82C: using guessed type int dword_19F82C;
 
 
 //----- (000B771D) --------------------------------------------------------
@@ -2022,8 +1873,6 @@ int16_t sub_B774D()
   v1[1] = dword_B6CB0[1];
   return *((_WORD *)v1 + word_19F386);
 }
-// B6CB0: using guessed type int dword_B6CB0[2];
-// 19F386: using guessed type int16_t word_19F386;
 
 
 //----- (000B776D) --------------------------------------------------------
@@ -2043,8 +1892,6 @@ _BYTE *sub_B7786()
   sub_B77A6();
   return sub_B7825();
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B77A6) --------------------------------------------------------
@@ -2074,16 +1921,6 @@ int sub_B77A6()
   word_19F386 = result;
   return result;
 }
-// 182AFD: using guessed type int dword_182AFD[];
-// 182B01: using guessed type int dword_182B01;
-// 182B05: using guessed type int dword_182B05;
-// 182B15: using guessed type int dword_182B15;
-// 182B19: using guessed type int dword_182B19;
-// 182B1D: using guessed type int dword_182B1D;
-// 182B2D: using guessed type int dword_182B2D;
-// 182B31: using guessed type int dword_182B31;
-// 182B35: using guessed type int dword_182B35;
-// 19F386: using guessed type int16_t word_19F386;
 
 
 //----- (000B7825) --------------------------------------------------------
@@ -2126,8 +1963,6 @@ _BYTE *sub_B7825()
   }
   return result;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
-// 19EB96: using guessed type int16_t word_19EB96[];
 
 
 //----- (000B78BE) --------------------------------------------------------
@@ -2146,7 +1981,6 @@ char *sub_B78BE( unsigned int a1)
   }
   return 0;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B7908) --------------------------------------------------------
@@ -2177,8 +2011,6 @@ char *sub_B7908( unsigned int a1, int a2, int a3)
   return v5;
 }
 // B7956: conditional instruction was optimized away because %var_4.1!=0
-// 19EB94: using guessed type int16_t word_19EB94[];
-// 19EBA1: using guessed type int dword_19EBA1;
 
 
 //----- (000B7990) --------------------------------------------------------
@@ -2205,8 +2037,6 @@ int sub_B7990()
   }
   return result;
 }
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B7A12) --------------------------------------------------------
@@ -2243,7 +2073,6 @@ void sub_B7A12()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB748B je epilog funkce */
   }
 }
-// 19F364: using guessed type int dword_19F364;
 
 
 //----- (000B7ACC) --------------------------------------------------------
@@ -2270,7 +2099,6 @@ _BYTE *sub_B7ACC()
   }
   return result;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B7B1C) --------------------------------------------------------
@@ -2290,7 +2118,6 @@ int sub_B7B1C(_BYTE *a1)
   while ( v1 < (unsigned int)&word_19EB94[500 * (char)a1[7] + 500] );
   return v2;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B7B57) --------------------------------------------------------
@@ -2310,7 +2137,6 @@ int sub_B7B57(unsigned int a1)
       return v2;   /* wave 181: tail loc_B7B51 `mov     eax, ebx` */
   }
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B7B92) --------------------------------------------------------
@@ -2369,8 +2195,6 @@ _BYTE *sub_B7B92( unsigned int a1)
   while ( (int16_t)v16 < 40 );
   return result;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
-// 19EB96: using guessed type int16_t word_19EB96;
 
 
 //----- (000B7C8D) --------------------------------------------------------
@@ -2424,8 +2248,6 @@ LABEL_11:
   }
   return v6;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B7D48) --------------------------------------------------------
@@ -2486,8 +2308,6 @@ LABEL_9:
   *a3 = 14;
   return v6;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B7E22) --------------------------------------------------------
@@ -2511,7 +2331,6 @@ char *sub_B7E22( unsigned int a1)
   }
   return 0;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B7E84) --------------------------------------------------------
@@ -2669,11 +2488,6 @@ LABEL_21:
   }
   sub_B861F(a1);
 }
-// 1828CC: using guessed type int16_t word_1828CC;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B81F7) --------------------------------------------------------
@@ -2707,12 +2521,6 @@ int sub_B81F7( unsigned int a1, int a2, unsigned int a3)
   }
   return result;
 }
-// 19EAF4: using guessed type int dword_19EAF4[];
-// 19EAF8: using guessed type int dword_19EAF8[];
-// 19EAFC: using guessed type int dword_19EAFC[];
-// 19EB00: using guessed type int dword_19EB00[];
-// 19EB04: using guessed type int dword_19EB04[];
-// 19F364: using guessed type int dword_19F364;
 
 
 //----- (000B828C) --------------------------------------------------------
@@ -2795,9 +2603,6 @@ LABEL_5:
       goto LABEL_24;
   }
 }
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B83ED) --------------------------------------------------------
@@ -2922,10 +2727,6 @@ void sub_B861F(int a1)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB7C86 je epilog funkce */
 }
-// B6CC4: using guessed type int[3];
-// B6CD0: using guessed type int[2];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B86B4) --------------------------------------------------------
@@ -2963,7 +2764,6 @@ char *sub_B86F6( unsigned int a1)
   }
   return 0;
 }
-// 19EB94: using guessed type int16_t word_19EB94[];
 
 
 //----- (000B8732) --------------------------------------------------------
@@ -3009,8 +2809,6 @@ int sub_B877D( unsigned int a1)
   }
   return -1;
 }
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B87CD) --------------------------------------------------------
@@ -3214,12 +3012,6 @@ int sub_B896D(int a1, int a2, int16_t *a3)
   }
   return result;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 1828D1: using guessed type int16_t word_1828D1;
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CAE: using guessed type char language_199CAE;
-// 19F378: using guessed type int dword_19F378;
 
 
 //----- (000B8BC7) --------------------------------------------------------
@@ -3241,9 +3033,6 @@ void DrawAttackSummary_B8BC7()
     sub_B896D(1, (int16_t)(11 * (v1 + 1) + 50), (int16_t *)dword_19F378);
   }
 }
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 19F36C: using guessed type int dword_19F36C;
-// 19F378: using guessed type int dword_19F378;
 
 
 //----- (000B8C8B) --------------------------------------------------------
@@ -3265,9 +3054,6 @@ void DrawDefenseSummary_B8C8B()
     sub_B896D(378, (int16_t)(11 * (v1 + 1) + 50), (int16_t *)dword_19F37C);
   }
 }
-// 182ACA: using guessed type char redrawBackground_182ACA;
-// 19F36C: using guessed type int dword_19F36C;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B8D4A) --------------------------------------------------------
@@ -3291,8 +3077,6 @@ int PrintGroundCombatLine_B8D4A(int a1, int a2, _WORD *a3, int a4)
   ++*a3;
   return result;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 19F378: using guessed type int dword_19F378;
 
 
 //----- (000B8DBE) --------------------------------------------------------
@@ -3311,8 +3095,6 @@ int sub_B8DBE(int result, _WORD *a2)
     return PrintGroundCombatLine_B8D4A(*(int *)((char *)&off_17E079 + 13 * v2[45]), v2[46], a2, (int)v2);
   return result;
 }
-// 17E079: using guessed type _UNKNOWN *off_17E079;
-// 17E0EE: using guessed type _UNKNOWN *off_17E0EE;
 
 
 //----- (000B8E43) --------------------------------------------------------
@@ -3368,16 +3150,15 @@ int sub_B8EFB(int a1, int a2)
   int result; // eax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = 3753 * a2;
-  result = v3 + (uint8_t*)players_197F98;
-  if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 38) != 2 )
+  v3 = a2;
+  result = (uint8_t*)&players_197F98[v3];
+  if ( players_197F98[v3].color != 2 )
   {
     sub_137D86(a1, (int)&unk_1828D3 + 8 * *(uint8_t *)(result + 38), 192, 8);
-    return sub_137D86(a1, (int)&unk_182913 + 8 * *(uint8_t *)(v3 + (uint8_t*)players_197F98 + 38), 232, 4);
+    return sub_137D86(a1, (int)&unk_182913 + 8 * players_197F98[v3].color, 232, 4);
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000B8F5F) --------------------------------------------------------
@@ -3602,8 +3383,6 @@ LABEL_26:
 // B9299: v17 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // B9299: v18 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // B9299: v11 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B92A4) --------------------------------------------------------
@@ -3639,8 +3418,6 @@ int sub_B92A4( int a1, int a2)
     return 70;
   return 1;
 }
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B92F8) --------------------------------------------------------
@@ -3698,8 +3475,6 @@ int sub_B92F8(int a1, int a2, int a3, int a4)
   *(_DWORD *)(a1 + 17) = result;
   return result;
 }
-// 19F378: using guessed type int dword_19F378;
-// 19F37C: using guessed type int dword_19F37C;
 
 
 //----- (000B937B) --------------------------------------------------------
@@ -3713,7 +3488,6 @@ unsigned int sub_B937B()
   word_19F3A0 = result;
   return result;
 }
-// 19F3A0: using guessed type int16_t word_19F3A0;
 
 
 //----- (000B93A8) --------------------------------------------------------
@@ -3725,8 +3499,6 @@ _DWORD *sub_B93A8()
   dword_19F394 = (int)result;
   return result;
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19F394: using guessed type int dword_19F394;
 
 
 //----- (000B93C7) --------------------------------------------------------

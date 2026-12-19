@@ -15,8 +15,6 @@ void FatalError_163233(int a1, int a2)
   v3 = 0;
   ExitWithMessage_126487(v2, a1);   /* 1.50 16327C: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
-// 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
-// 13C8F0: using guessed type int vsprintf(_DWORD, _DWORD, _DWORD);
 
 
 //----- (001632B0) --------------------------------------------------------
@@ -34,8 +32,6 @@ int sub_1632B0(int a1, int a2)
   }
   return result;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD68: using guessed type int dword_18AD68;
 
 
 //----- (001632E8) --------------------------------------------------------
@@ -68,13 +64,6 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 15E3F0: using guessed type _DWORD sub_15E3F0(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
-// 18AD5C: using guessed type int dword_18AD5C;
-// 18AD64: using guessed type int dword_18AD64;
-// 18AD68: using guessed type int dword_18AD68;
-// 18AD6C: using guessed type int dword_18AD6C;
-// 18AD70: using guessed type int dword_18AD70;
 
 
 //----- (001633C4) --------------------------------------------------------
@@ -116,11 +105,6 @@ bool sub_163400(int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD60: using guessed type int dword_18AD60;
 
 
 //----- (00163484) --------------------------------------------------------
@@ -136,8 +120,6 @@ int sub_163484()
   }
   return result;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD5C: using guessed type int dword_18AD5C;
 
 
 //----- (001634AC) --------------------------------------------------------
@@ -174,13 +156,6 @@ int sub_1634AC(int a1, int a2)
   }
   return LOWORD(v3[0]);
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD5C: using guessed type int dword_18AD5C;
-// 18AD60: using guessed type int dword_18AD60;
 
 
 //----- (0016356C) --------------------------------------------------------
@@ -217,13 +192,6 @@ bool sub_16356C(int a1, int a2)
   }
   return v4;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD5C: using guessed type int dword_18AD5C;
-// 18AD60: using guessed type int dword_18AD60;
 
 
 //----- (00163608) --------------------------------------------------------
@@ -254,13 +222,6 @@ int sub_163608(int a1, int a2)
   }
   return v3[0];
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD5C: using guessed type int dword_18AD5C;
-// 18AD60: using guessed type int dword_18AD60;
 
 
 //----- (001636A0) --------------------------------------------------------
@@ -285,12 +246,6 @@ int sub_1636A0(int a1, int a2)
   int386(22, v3, v3);
   return v3[0];
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD60: using guessed type int dword_18AD60;
 
 
 //----- (0016371C) --------------------------------------------------------
@@ -344,14 +299,6 @@ int sub_16371C(int a1, int a2, int a3, int a4, unsigned int a5)
   int386(33, v6, v6);
   return v7;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18AD4C: using guessed type int dword_18AD4C;
-// 18AD50: using guessed type int dword_18AD50;
-// 18AD54: using guessed type char byte_18AD54;
-// 18AD58: using guessed type char byte_18AD58;
-// 18AD5C: using guessed type int dword_18AD5C;
-// 18AD60: using guessed type int dword_18AD60;
-// 18AD64: using guessed type int dword_18AD64;
 
 
 //----- (00163800) --------------------------------------------------------
@@ -421,13 +368,6 @@ void sub_163B9E()
     sub_163C58();
   }
 }
-// 163EB8: using guessed type int _Phar_hook_init(void);
-// 163FA8: using guessed type int _DOS4G_hook_init(void);
-// 163FEE: using guessed type int _Ergo_hook_init(void);
-// 164046: using guessed type int _Intel_hook_init(void);
-// 184A22: using guessed type char byte_184A22;
-// 18ADA8: using guessed type int16_t word_18ADA8;
-// 18AFD0: using guessed type char byte_18AFD0;
 
 
 //----- (00163BFB) --------------------------------------------------------
@@ -456,12 +396,6 @@ void sub_163BFB()
     }
   }
 }
-// 163F7B: using guessed type int _Phar_hook_fini(void);
-// 163FD5: using guessed type int _DOS4G_hook_fini(void);
-// 16402C: using guessed type int _Ergo_hook_fini(void);
-// 16409E: using guessed type int _Intel_hook_fini(void);
-// 184A22: using guessed type char byte_184A22;
-// 18ADA8: using guessed type int16_t word_18ADA8;
 
 
 //----- (00163C58) --------------------------------------------------------
@@ -479,8 +413,6 @@ void sub_163C6D()
   hr_outbyte(0xF0u, 0);
   sub_163C7A();
 }
-// 163C6D: using guessed type void sub_163C6D();
-// 163C7A: using guessed type void sub_163C7A(void);
 
 
 //----- (00163C7A) --------------------------------------------------------
@@ -570,8 +502,6 @@ double sub_163E5F( int a1, int a2, int a3, double a4)
     return -result;
   return result;
 }
-// 18ADBE: using guessed type double dbl_18ADBE;
-// 18ADC6: using guessed type float flt_18ADC6;
 
 
 //----- (00163E85) --------------------------------------------------------

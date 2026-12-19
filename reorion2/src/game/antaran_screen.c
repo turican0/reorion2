@@ -31,8 +31,6 @@ unsigned int sub_14A27()
   while ( v0 < 500 );
   return result;
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (00014AAC) --------------------------------------------------------
@@ -88,9 +86,6 @@ int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
   sub_FE8C8(mainPool_192ED4, 1);
   return SetAutoFunction_107BA(&dword_19ABA0);
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 199F2D: using guessed type char byte_199F2D;
-// 19ABA0: using guessed type int dword_19ABA0;
 
 
 //----- (00014BFD) --------------------------------------------------------
@@ -106,10 +101,6 @@ int DrawAntaranMessageScreen_14BFD()
   PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, dword_19A014, 550)), dword_19A014, 550);
   return PlayMusic_24677(120, -1, 1);
 }
-// 103915: using guessed type _DWORD PrintWrappedTextEx_103915(int16_t);
-// 103952: using guessed type int MeasureTextHeight_103952(_DWORD, _DWORD, _DWORD);
-// 199BE2: using guessed type char byte_199BE2;
-// 19A014: using guessed type int dword_19A014;
 
 
 //----- (00014C83) --------------------------------------------------------
@@ -141,9 +132,6 @@ int16_t LoadAntaranRoom_14C83()
   sub_12E1E0(0, 0, (int16_t *)dword_19A010, 0);
   return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19A010: using guessed type int dword_19A010;
-// 19A014: using guessed type int dword_19A014;
 
 
 //----- (00014D7C) --------------------------------------------------------
@@ -158,8 +146,6 @@ char GetAntaranMessage_14D7C( int a1)
   strcpy((char *)dword_19A014, v4);
   return result;
 }
-// 199CAE: using guessed type char language_199CAE;
-// 19A014: using guessed type int dword_19A014;
 
 
 //----- (00014DF7) --------------------------------------------------------
@@ -277,15 +263,6 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
   }
   sub_124C08();
 }
-// FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
-// 180EB4: using guessed type int16_t word_180EB4;
-// 193170: using guessed type int dword_193170;
-// 193174: using guessed type int lbxCachePool_193174;
-// 19994C: using guessed type int16_t word_19994C;
-// 199BEF: using guessed type char optMusic_199BEF;
-// 19A018: using guessed type int dword_19A018;
-// 19A01C: using guessed type int16_t word_19A01C;
-// 19A01E: using guessed type int16_t word_19A01E;
 
 
 //----- (00015085) --------------------------------------------------------
@@ -331,8 +308,6 @@ void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4)
 {
   sub_132869(word_19A01E, word_19A01C, a3, a4);
 }
-// 19A01C: using guessed type int16_t word_19A01C;
-// 19A01E: using guessed type int16_t word_19A01E;
 
 
 //----- (000150FB) --------------------------------------------------------
@@ -383,7 +358,5 @@ int sub_150FB(int result)
   }
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 

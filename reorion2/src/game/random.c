@@ -16,7 +16,6 @@ unsigned int Random_1247A0(unsigned int a1)
   return randomSeed_1B9E34 / (0xFFFFFFFF / a1) + 1;
 }
 // 1247D6: conditional instruction was optimized away because eax.4!=0
-// 1B9E34: using guessed type int randomSeed_1B9E34;
 
 
 /* Wave 183: main game structures for the record / replay state check
@@ -43,7 +42,6 @@ int SetRandomSeed_124820(int result)
   randomSeed_1B9E34 = result;
   return result;
 }
-// 1B9E34: using guessed type int randomSeed_1B9E34;
 
 
 //----- (0012484C) --------------------------------------------------------
@@ -51,7 +49,6 @@ int GetRandomSeed_12484C()
 {
   return randomSeed_1B9E34;
 }
-// 1B9E34: using guessed type int randomSeed_1B9E34;
 
 
 //----- (00124878) --------------------------------------------------------
@@ -62,6 +59,5 @@ int RandomizeSeedFromTime_124878()
   v1 = time(0);
   return SetRandomSeed_124820(v1);
 }
-// 13C905: using guessed type int64_t time(_DWORD);
 
 

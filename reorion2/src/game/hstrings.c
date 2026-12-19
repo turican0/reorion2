@@ -81,10 +81,6 @@ void LoadHStrings_7A816()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x78F45 je epilog funkce */
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 1992FC: using guessed type int16_t hStringOffsets_1992FC[462];
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007A990) --------------------------------------------------------
@@ -98,7 +94,6 @@ char *GetHString_7A990( unsigned int a1)
     v1 = hStringOffsets_1992FC[(int16_t)a1];
   return &hStringsData_19341C[v1];
 }
-// 1992FC: using guessed type int16_t hStringOffsets_1992FC[462];
 
 
 //----- (0007A9B1) --------------------------------------------------------
@@ -125,7 +120,6 @@ void sub_7A9B1(int a1, char *a2, int16_t *a3)
   LoadTechNames_5DF0A(a1, (int)a2, a3);
   TranslateShipNames_56484();
 }
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007AA05) --------------------------------------------------------
@@ -183,7 +177,6 @@ LABEL_6:
   }
   return result;
 }
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007AA79) --------------------------------------------------------
@@ -203,11 +196,6 @@ int SaveLanguageIni_7AA79()
   }
   return result;
 }
-// 12685D: using guessed type int fopen(_DWORD, _DWORD);
-// 12697A: using guessed type int fclose(_DWORD);
-// 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
-// 138EB6: using guessed type int fputs(_DWORD, _DWORD);
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007AAD3) --------------------------------------------------------
@@ -252,7 +240,6 @@ int GetHeroDataLbxName_7AAD3(_DWORD *a1)
   *((_BYTE *)v5 + 4) = v6[4];
   return result;
 }
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007AB13) --------------------------------------------------------
@@ -281,8 +268,6 @@ void sub_7AB13(int a1, int a2)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x78F44 je epilog funkce */
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 1930DC: using guessed type int leaders_1930DC;
 
 
 //----- (0007ABA6) --------------------------------------------------------
@@ -314,7 +299,6 @@ int sub_7ABA6(int a1)
   *(_BYTE *)(v1 + 2) = v4[2];
   return result;
 }
-// 199CAE: using guessed type char language_199CAE;
 
 
 //----- (0007ABD7) --------------------------------------------------------
@@ -330,9 +314,6 @@ void sub_7ABD7()
       strcpy(((_BYTE *)v1) + 21, (char *)dword_192630[(uint8_t)v1->picture]);
   }
 }
-// 192630: using guessed type int dword_192630[];
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (0007AC30) --------------------------------------------------------
@@ -352,6 +333,5 @@ int sub_7AC30( int a1, int a2, _WORD *a3)
   while ( (int16_t)result < 5 );
   return result;
 }
-// 19306C: using guessed type int stars_19306C;
 
 

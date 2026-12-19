@@ -472,86 +472,6 @@ LABEL_67:
   }
   return a1;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 17E079: using guessed type _UNKNOWN *off_17E079;
-// 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
-// 18003A: using guessed type _UNKNOWN *off_18003A;
-// 19306C: using guessed type int stars_19306C;
-// 1930DC: using guessed type int leaders_1930DC;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 197F9C: using guessed type int ships_197F9C;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999A: using guessed type int16_t numStars_19999A;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199CAE: using guessed type char language_199CAE;
-// 1AA3F4: using guessed type int dword_1AA3F4[];
-// 1AA404: using guessed type int dword_1AA404[];
-// 1AAB2C: using guessed type int dword_1AAB2C;
-// 1AAB30: using guessed type int dword_1AAB30;
-// 1AAB34: using guessed type int dword_1AAB34;
-// 1AAB38: using guessed type int dword_1AAB38;
-// 1AAB3C: using guessed type int dword_1AAB3C;
-// 1AAB40: using guessed type int dword_1AAB40;
-// 1AAB44: using guessed type int dword_1AAB44;
-// 1AAB48: using guessed type int dword_1AAB48[];
-// 1AAB5C: using guessed type int dword_1AAB5C[];
-// 1AAB68: using guessed type int dword_1AAB68;
-// 1AAB6C: using guessed type int dword_1AAB6C;
-// 1AAB70: using guessed type int dword_1AAB70[];
-// 1AAB7C: using guessed type int dword_1AAB7C;
-// 1AAB80: using guessed type int dword_1AAB80;
-// 1AAB84: using guessed type int dword_1AAB84;
-// 1AAB88: using guessed type int dword_1AAB88;
-// 1AAB8C: using guessed type int dword_1AAB8C;
-// 1AAB90: using guessed type int dword_1AAB90;
-// 1AAB94: using guessed type int dword_1AAB94;
-// 1AAB98: using guessed type int dword_1AAB98;
-// 1AAB9C: using guessed type int dword_1AAB9C;
-// 1AABA0: using guessed type int dword_1AABA0;
-// 1AABA4: using guessed type int dword_1AABA4;
-// 1AABA8: using guessed type int dword_1AABA8;
-// 1AABAC: using guessed type int dword_1AABAC;
-// 1AABB0: using guessed type int dword_1AABB0;
-// 1AABB4: using guessed type int dword_1AABB4;
-// 1AABB8: using guessed type int dword_1AABB8;
-// 1AABBC: using guessed type int dword_1AABBC;
-// 1AABC0: using guessed type int dword_1AABC0;
-// 1AABC4: using guessed type int dword_1AABC4;
-// 1AABC8: using guessed type int dword_1AABC8;
-// 1AABCC: using guessed type int dword_1AABCC;
-// 1AABD0: using guessed type int dword_1AABD0;
-// 1AABD4: using guessed type int dword_1AABD4;
-// 1AABD8: using guessed type int dword_1AABD8;
-// 1AABDC: using guessed type int dword_1AABDC;
-// 1AABE0: using guessed type int dword_1AABE0;
-// 1AABE4: using guessed type int dword_1AABE4;
-// 1AABE8: using guessed type int dword_1AABE8;
-// 1AABEC: using guessed type int dword_1AABEC;
-// 1AABF0: using guessed type int dword_1AABF0;
-// 1AABF4: using guessed type int dword_1AABF4;
-// 1AABF8: using guessed type int dword_1AABF8;
-// 1AABFC: using guessed type int dword_1AABFC;
-// 1AAC00: using guessed type int dword_1AAC00;
-// 1AAC04: using guessed type int dword_1AAC04;
-// 1AAC08: using guessed type int dword_1AAC08;
-// 1AAC0C: using guessed type int dword_1AAC0C;
-// 1AAC10: using guessed type int dword_1AAC10;
-// 1AAC14: using guessed type int dword_1AAC14;
-// 1AAC18: using guessed type int dword_1AAC18;
-// 1AAC1C: using guessed type int dword_1AAC1C;
-// 1AAC20: using guessed type int dword_1AAC20;
-// 1AAC24: using guessed type int dword_1AAC24;
-// 1AAC28: using guessed type int dword_1AAC28;
-// 1AAC2C: using guessed type int dword_1AAC2C;
-// 1AAC30: using guessed type int dword_1AAC30;
-// 1AAC34: using guessed type int dword_1AAC34;
-// 1AAC38: using guessed type int dword_1AAC38;
-// 1AAC3C: using guessed type int dword_1AAC3C;
-// 1AAC40: using guessed type int dword_1AAC40;
-// 1AAC44: using guessed type int dword_1AAC44;
-// 1AAC48: using guessed type int dword_1AAC48;
-// 1AAC4C: using guessed type int dword_1AAC4C;
-// 1AAC50: using guessed type int dword_1AAC50;
 
 
 #undef sprintf
@@ -624,7 +544,6 @@ uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int a5)
     --i;
   return result;
 }
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (000EF6F0) --------------------------------------------------------
@@ -658,13 +577,6 @@ char sub_EF6F0(_BYTE *a1)
   }
   return v1;
 }
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 199830: using guessed type int16_t word_199830;
-// 199832: using guessed type int16_t word_199832;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199A08: using guessed type int16_t currentScreen_199A08;
-// 199A10: using guessed type int16_t returnScreen_199A10;
 
 
 //----- (000EF766) --------------------------------------------------------
@@ -715,9 +627,6 @@ LABEL_8:
 #undef v10
 #undef v11
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (000EF7FD) --------------------------------------------------------
@@ -904,13 +813,6 @@ void sub_EF827()
 #undef v19
 #undef v20
 }
-// 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 13C905: using guessed type int64_t time(_DWORD);
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 192FD8: using guessed type int stardate_192FD8;
-// 199996: using guessed type int16_t numColonies_199996;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999A: using guessed type int16_t numStars_19999A;
 
 
 //----- (000EFABA) --------------------------------------------------------
@@ -941,9 +843,6 @@ int sub_EFABA( int a1, int a2)
   *(_WORD *)(netScreenState_192680 + 2 * v2 + 167) = v6;
   return result;
 }
-// 192680: using guessed type int netScreenState_192680;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (000EFB50) --------------------------------------------------------
@@ -1021,10 +920,6 @@ int sub_EFB50()
   }
   return result;
 }
-// 192680: using guessed type int netScreenState_192680;
-// 193174: using guessed type int lbxCachePool_193174;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
 
 
 //----- (000EFCEA) --------------------------------------------------------
@@ -1085,12 +980,5 @@ int sub_EFCEA(int a1, int a2)
   *(_WORD *)(netScreenState_192680 + 189) = v6;
   return result;
 }
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 17A06B: using guessed type _UNKNOWN *off_17A06B;
-// 192680: using guessed type int netScreenState_192680;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199F34: using guessed type char byte_199F34;
-// 1AAC54: using guessed type char byte_1AAC54;
 
 

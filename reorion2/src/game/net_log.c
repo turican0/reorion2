@@ -21,10 +21,6 @@ int NetLog_13E186(int a1, int a2)
   dword_1849E6 = result;
   return result;
 }
-// 12697A: using guessed type int fclose(_DWORD);
-// 13C8F0: using guessed type int vsprintf(_DWORD, _DWORD, _DWORD);
-// 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1849E6: using guessed type int dword_1849E6;
 
 
 //----- (0013E47F) --------------------------------------------------------
@@ -166,19 +162,6 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   }
   return 0;
 }
-// 1849EE: using guessed type int16_t word_1849EE;
-// 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
-// 1B3EA6: using guessed type int16_t fontCharSpacing_1B3EA6;
-// 1C0AF4: using guessed type int16_t word_1C0AF4[4];
-// 1C0AFC: using guessed type int16_t word_1C0AFC[3];
-// 1C0B04: using guessed type int16_t word_1C0B04[3];
-// 1C0B0C: using guessed type int16_t word_1C0B0C[3];
-// 1C0B12: using guessed type int dword_1C0B12;
-// 1C0BDA: using guessed type int dword_1C0BDA;
-// 1C0CA2: using guessed type int dword_1C0CA2;
-// 1C0D6A: using guessed type int dword_1C0D6A;
-// 1C0E34: using guessed type int16_t word_1C0E34;
 
 
 //----- (0013EBFE) --------------------------------------------------------
@@ -229,7 +212,6 @@ void sub_13F1D8()
 {
   word_184A34 = __SS__;
 }
-// 184A34: using guessed type int16_t word_184A34;
 
 
 //----- (0013F486) --------------------------------------------------------
@@ -252,15 +234,6 @@ bool sub_13F486()
   }
   return result;
 }
-// 184A54: using guessed type int dword_184A54;
-// 1C0E38: using guessed type int dword_1C0E38;
-// 1C0E3C: using guessed type int dword_1C0E3C;
-// 1C0E44: using guessed type int dword_1C0E44;
-// 1C0E48: using guessed type int dword_1C0E48;
-// 1C0E4C: using guessed type int dword_1C0E4C;
-// 1C0E50: using guessed type int ailLogFile_1C0E50;
-// 1C0E54: using guessed type int ailLogEnabled_1C0E54;
-// 1C0E58: using guessed type int ailLogNested_1C0E58;
 
 
 //----- (0013F52E) --------------------------------------------------------
@@ -285,10 +258,6 @@ int sub_13F52E()
   }
   return result;
 }
-// 1C0E38: using guessed type int dword_1C0E38;
-// 1C0E44: using guessed type int dword_1C0E44;
-// 1C0E48: using guessed type int dword_1C0E48;
-// 1C0E4C: using guessed type int dword_1C0E4C;
 
 
 //----- (0013F59A) --------------------------------------------------------
@@ -320,12 +289,5 @@ int sub_13F59A()
     fprintf(ailLogFile_1C0E50, &unk_17B145);
   return 1;
 }
-// 153DFA: using guessed type _DWORD fprintf(_DWORD, _DWORD, ...);
-// 1C0E38: using guessed type int dword_1C0E38;
-// 1C0E40: using guessed type int ailCallDepth_1C0E40;
-// 1C0E44: using guessed type int dword_1C0E44;
-// 1C0E48: using guessed type int dword_1C0E48;
-// 1C0E4C: using guessed type int dword_1C0E4C;
-// 1C0E50: using guessed type int ailLogFile_1C0E50;
 
 

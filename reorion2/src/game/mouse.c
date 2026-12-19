@@ -19,14 +19,6 @@ int GetMouseSensitivity_1233B4()
   dword_1B91F4 = dword_1BB8EC;
   return result;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1B91F0: using guessed type int dword_1B91F0;
-// 1B91F4: using guessed type int dword_1B91F4;
-// 1B91F8: using guessed type int dword_1B91F8;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
 
 
 //----- (00123437) --------------------------------------------------------
@@ -38,14 +30,6 @@ int RestoreMouseSensitivity_123437()
   dword_1BB8EC = dword_1B91F4;
   return int386(51, &dword_1BB8E0, &dword_1BB8E0);
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1B91F0: using guessed type int dword_1B91F0;
-// 1B91F4: using guessed type int dword_1B91F4;
-// 1B91F8: using guessed type int dword_1B91F8;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
 
 
 //----- (00123491) --------------------------------------------------------
@@ -112,21 +96,6 @@ void InitMouse_123491()
   word_184518 = 1;
   LOWORD(dword_18451A) = 0;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 184518: using guessed type int16_t word_184518;
-// 18451A: using guessed type int dword_18451A;
-// 184530: using guessed type int64_t qword_184530;
-// 1B9220: using guessed type int16_t word_1B9220;
-// 1B9228: using guessed type int16_t word_1B9228;
-// 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BB8B8: using guessed type int dword_1BB8B8;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA46: using guessed type int dword_1BBA46;
 
 
 //----- (001236D1) --------------------------------------------------------
@@ -192,19 +161,6 @@ void MouseIsr_1236D1(int a1_eventMask, int a2_buttons, int a3_x, int a4_y)
 // 1236D1: could not find valid save-restore pair for ebp
 // 1236D1: could not find valid save-restore pair for edi
 // 1236D1: could not find valid save-restore pair for esi
-// 184514: using guessed type int dword_184514;
-// 18451A: using guessed type int dword_18451A;
-// 18451E: using guessed type int16_t word_18451E;
-// 184520: using guessed type int16_t word_184520;
-// 1B9208: using guessed type int (*dword_1B9208)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1B920C: using guessed type int (*dword_1B920C)(_DWORD);
-// 1B9210: using guessed type int (*dword_1B9210)(_DWORD);
-// 1B921A: using guessed type int16_t word_1B921A;
-// 1B922A: using guessed type char byte_1B922A;
-// 1B9E2B: using guessed type int dword_1B9E2B;
-// 1B9E2F: using guessed type int16_t word_1B9E2F;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (001237F3) --------------------------------------------------------
@@ -218,11 +174,6 @@ void InstallMouseHandler_1237F3()
   int386x(51, &dword_1BB8E0);
   sub_144A48();
 }
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BBA1C: using guessed type int16_t word_1BBA1C;
 
 
 //----- (0012386C) --------------------------------------------------------
@@ -242,14 +193,6 @@ void SetMouseHandlerMoveButtons_12386C()
   int386(51, &dword_1BB8E0, &dword_1BB8E0);
   sub_144A48();
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 184518: using guessed type int16_t word_184518;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BBA1C: using guessed type int16_t word_1BBA1C;
 
 
 //----- (00123926) --------------------------------------------------------
@@ -269,14 +212,6 @@ void SetMouseHandlerMove_123926()
   int386(51, &dword_1BB8E0, &dword_1BB8E0);
   sub_144A48();
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 144A4A: using guessed type int int386x(_DWORD, _DWORD);
-// 184518: using guessed type int16_t word_184518;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BBA1C: using guessed type int16_t word_1BBA1C;
 
 
 //----- (001239E0) --------------------------------------------------------
@@ -284,7 +219,6 @@ void sub_1239E0()
 {
   word_184518 = 1;
 }
-// 184518: using guessed type int16_t word_184518;
 
 
 //----- (00123A08) --------------------------------------------------------
@@ -292,7 +226,6 @@ void sub_123A08()
 {
   word_184518 = 0;
 }
-// 184518: using guessed type int16_t word_184518;
 
 
 //----- (00123A30) --------------------------------------------------------
@@ -305,8 +238,6 @@ int16_t sub_123A30()
   word_184518 = 0;
   return result;
 }
-// 184518: using guessed type int16_t word_184518;
-// 1B9226: using guessed type int16_t word_1B9226;
 
 
 //----- (00123A64) --------------------------------------------------------
@@ -318,8 +249,6 @@ int16_t sub_123A64()
   word_184518 = word_1B9226;
   return result;
 }
-// 184518: using guessed type int16_t word_184518;
-// 1B9226: using guessed type int16_t word_1B9226;
 
 
 //----- (00123ABA) --------------------------------------------------------
@@ -327,7 +256,6 @@ int16_t GetMouseX_123ABA()
 {
   return (int16_t)PortGr_Value(8, (uint16_t)mouseX_1BBA38);   /* wave 183: GAMEPLAY point */
 }
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (00123AE7) --------------------------------------------------------
@@ -335,7 +263,6 @@ int16_t GetMouseY_123AE7()
 {
   return (int16_t)PortGr_Value(9, (uint16_t)HIWORD(mouseY_1BBA34));   /* wave 183: GAMEPLAY point */
 }
-// 1BBA34: using guessed type int mouseY_1BBA34;
 
 
 //----- (00123B14) --------------------------------------------------------
@@ -345,8 +272,6 @@ void SetMousePosition_123B14( int a1, int a2)
   HIWORD(mouseY_1BBA34) = a2;
   SetMouseDriverPosition_123B58(a1, a2);
 }
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (00123B58) --------------------------------------------------------
@@ -360,11 +285,6 @@ void SetMouseDriverPosition_123B58( int a1, int a2)
   int386(51, &dword_1BB8E0, &dword_1BB8E0);
   sub_144A48();
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
 
 
 //----- (00123BC1) --------------------------------------------------------
@@ -372,7 +292,6 @@ int16_t GetClickX_123BC1()
 {
   return (int16_t)PortGr_Value(10, (uint16_t)clickX_1B921C);   /* wave 183: GAMEPLAY point */
 }
-// 1B921C: using guessed type int16_t clickX_1B921C;
 
 
 //----- (00123BEE) --------------------------------------------------------
@@ -380,7 +299,6 @@ int16_t GetClickY_123BEE()
 {
   return (int16_t)PortGr_Value(11, (uint16_t)clickY_1B921E);   /* wave 183: GAMEPLAY point */
 }
-// 1B921E: using guessed type int16_t clickY_1B921E;
 
 
 //----- (00123C1B) --------------------------------------------------------
@@ -388,7 +306,6 @@ int16_t sub_123C1B()
 {
   return (int16_t)PortGr_Value(12, (uint16_t)dword_1B9222);   /* wave 183: GAMEPLAY point */
 }
-// 1B9222: using guessed type int dword_1B9222;
 
 
 //----- (00123C48) --------------------------------------------------------
@@ -400,7 +317,6 @@ int16_t sub_123C48()
   word_1B9228 = 0;
   return (int16_t)PortGr_Value(13, (uint16_t)result);   /* wave 183: GAMEPLAY point */
 }
-// 1B9228: using guessed type int16_t word_1B9228;
 
 
 //----- (00123C84) --------------------------------------------------------
@@ -412,7 +328,6 @@ int16_t sub_123C84()
   word_1B9220 = 0;
   return (int16_t)PortGr_Value(14, (uint16_t)result);   /* wave 183: GAMEPLAY point */
 }
-// 1B9220: using guessed type int16_t word_1B9220;
 
 
 //----- (00123D53) --------------------------------------------------------
@@ -434,18 +349,6 @@ int16_t sub_123D53()
   ++dword_1B91EC;
   return result;
 }
-// 18451A: using guessed type int dword_18451A;
-// 18451E: using guessed type int16_t word_18451E;
-// 184520: using guessed type int16_t word_184520;
-// 1B91EC: using guessed type int dword_1B91EC;
-// 1B921A: using guessed type int16_t word_1B921A;
-// 1B921C: using guessed type int16_t clickX_1B921C;
-// 1B921E: using guessed type int16_t clickY_1B921E;
-// 1B9220: using guessed type int16_t word_1B9220;
-// 1B9222: using guessed type int dword_1B9222;
-// 1B9228: using guessed type int16_t word_1B9228;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (00123DD9) --------------------------------------------------------
@@ -465,14 +368,6 @@ void ShutdownMouse_123DD9()
   RestoreMouseSensitivity_123437();
   sub_144A48();
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1B9220: using guessed type int16_t word_1B9220;
-// 1B9228: using guessed type int16_t word_1B9228;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
-// 1BBA46: using guessed type int dword_1BBA46;
 
 
 //----- (00123E6C) --------------------------------------------------------
@@ -482,8 +377,6 @@ int16_t SetMouseList_123E6C(int a1, int a2)
   HIWORD(dword_1B9222) = a2;
   return FindMouseRegion_123EA7();
 }
-// 1B9204: using guessed type int mouseList_1B9204;
-// 1B9222: using guessed type int dword_1B9222;
 
 
 //----- (00123EA7) --------------------------------------------------------
@@ -515,11 +408,6 @@ int16_t FindMouseRegion_123EA7()
   }
   return v0;
 }
-// 1B9204: using guessed type int mouseList_1B9204;
-// 1B9222: using guessed type int dword_1B9222;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3C: using guessed type int16_t word_1BBA3C;
 
 
 //----- (00123FFB) --------------------------------------------------------
@@ -528,8 +416,6 @@ int sub_123FFB()
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
   return (int)PortGr_Value(25, (uint32_t)(*(int *)(12 * (mouseX_1BBA38 >> 16) + mouseList_1B9204) >> 16));
 }
-// 1B9204: using guessed type int mouseList_1B9204;
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (00124039) --------------------------------------------------------
@@ -538,8 +424,6 @@ int sub_124039()
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
   return (int)PortGr_Value(24, (uint32_t)*(int16_t *)(12 * (mouseX_1BBA38 >> 16) + mouseList_1B9204));
 }
-// 1B9204: using guessed type int mouseList_1B9204;
-// 1BBA38: using guessed type int mouseX_1BBA38;
 
 
 //----- (00124075) --------------------------------------------------------
@@ -557,14 +441,6 @@ int16_t GetMouseButtons_124075()
   else
     return (int16_t)PortGr_Value(15, (uint16_t)(dword_1BB8E4 & 3));
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 18451A: using guessed type int dword_18451A;
-// 18451E: using guessed type int16_t word_18451E;
-// 184520: using guessed type int16_t word_184520;
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
 
 
 //----- (00124105) --------------------------------------------------------
@@ -583,11 +459,6 @@ int WaitMouseRelease_124105()
   }
   return dword_1BB8E4 & 3;
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
-// 1BB8E0: using guessed type int dword_1BB8E0;
-// 1BB8E4: using guessed type int dword_1BB8E4;
-// 1BB8E8: using guessed type int dword_1BB8E8;
-// 1BB8EC: using guessed type int dword_1BB8EC;
 
 
 //----- (0012435C) --------------------------------------------------------
@@ -603,10 +474,6 @@ int sub_12435C()
   }
   return result;
 }
-// 1BB900: using guessed type int dword_1BB900;
-// 1BBA18: using guessed type int dword_1BBA18;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3C: using guessed type int16_t word_1BBA3C;
 
 
 //----- (0012439D) --------------------------------------------------------
@@ -623,9 +490,5 @@ int sub_12439D()
   }
   return result;
 }
-// 1BB900: using guessed type int dword_1BB900;
-// 1BBA18: using guessed type int dword_1BBA18;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3C: using guessed type int16_t word_1BBA3C;
 
 

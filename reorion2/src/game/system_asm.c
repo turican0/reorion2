@@ -147,17 +147,6 @@ _DWORD *sub_144348(int a1, int a2)
   }
   return result;
 }
-// 10000: using guessed type void sub_10000();
-// 184A5C: using guessed type int dword_184A5C[19];
-// 184AA8: using guessed type int dword_184AA8[19];
-// 184B00: using guessed type int dword_184B00[4096];
-// 1B3E74: using guessed type int dword_1B3E74;
-// 1B43A8: using guessed type int16_t word_1B43A8[8];
-// 1B43B8: using guessed type int16_t word_1B43B8[];
-// 1B43C8: using guessed type int16_t word_1B43C8[8];
-// 1B49D8: using guessed type int dword_1B49D8[406];
-// 1BB900: using guessed type int dword_1BB900;
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (0014475C) --------------------------------------------------------
@@ -199,8 +188,6 @@ int16_t sub_14475C()
   }
   return SetMouseList_123E6C((int)unk_184AF4, 1);
 }
-// 184A58: using guessed type int dword_184A58;
-// 1BB900: using guessed type int dword_1BB900;
 
 
 //----- (001449CC) --------------------------------------------------------
@@ -257,7 +244,6 @@ LABEL_7:
 }
 // 1449CC: could not find valid save-restore pair for edi
 // 1449CC: could not find valid save-restore pair for esi
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00144A06) --------------------------------------------------------
@@ -310,7 +296,6 @@ LABEL_9:
 }
 // 144A06: could not find valid save-restore pair for edi
 // 144A06: could not find valid save-restore pair for esi
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00144A46) --------------------------------------------------------
@@ -514,26 +499,6 @@ void sub_144A91()
 }
 // 144A91: could not find valid save-restore pair for edi
 // 144A91: could not find valid save-restore pair for esi
-// 10000: using guessed type void sub_10000();
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7A: using guessed type int dword_188D7A;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D82: using guessed type int16_t word_188D82;
-// 188D84: using guessed type int dword_188D84;
-// 188D8C: using guessed type int dword_188D8C;
-// 188D90: using guessed type int dword_188D90;
-// 188D94: using guessed type char byte_188D94;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (00144EAC) --------------------------------------------------------
@@ -717,24 +682,5 @@ void sub_144EAC()
 }
 // 144EAC: could not find valid save-restore pair for edi
 // 144EAC: could not find valid save-restore pair for esi
-// 10000: using guessed type void sub_10000();
-// 184530: using guessed type int64_t qword_184530;
-// 188D78: using guessed type int16_t word_188D78;
-// 188D7A: using guessed type int dword_188D7A;
-// 188D7E: using guessed type int dword_188D7E;
-// 188D82: using guessed type int16_t word_188D82;
-// 188D84: using guessed type int dword_188D84;
-// 188D8C: using guessed type int dword_188D8C;
-// 188D90: using guessed type int dword_188D90;
-// 188D94: using guessed type char byte_188D94;
-// 188D95: using guessed type char byte_188D95;
-// 188D96: using guessed type char byte_188D96;
-// 188D97: using guessed type int dword_188D97;
-// 188D9B: using guessed type int dword_188D9B;
-// 1BB8AC: using guessed type int dword_1BB8AC;
-// 1BB8B0: using guessed type int dword_1BB8B0;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA42: using guessed type int dword_1BBA42;
-// 1BBA64: using guessed type int dword_1BBA64;
 
 

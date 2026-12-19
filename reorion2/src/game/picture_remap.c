@@ -28,8 +28,6 @@ _BYTE *GetPictureColor_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
   *a5 = *(_BYTE *)(v9 + v10 + 3);
   return result;
 }
-// 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00133C9C) --------------------------------------------------------
@@ -41,8 +39,6 @@ int RemapPicture_133C9C(int a1, int a2)
   dword_1BC2A4 = 4 * (*(int *)(curFlic_1BC2A8 + 4) >> 16) + curFlic_1BC2A8 + 16;
   return sub_133D16(dword_1BC2A4 + 4, (int)byte_1BC79C);
 }
-// 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (00133D16) --------------------------------------------------------
@@ -67,7 +63,6 @@ int sub_133D16(int a1, int a2)
   }
   return result;
 }
-// 1BC2A4: using guessed type int dword_1BC2A4;
 
 
 //----- (00133DE1) --------------------------------------------------------
@@ -134,7 +129,6 @@ int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
   }
   return (int16_t)a1;
 }
-// 14D139: using guessed type int64_t abs(_DWORD);
 
 
 //----- (001344B0) --------------------------------------------------------

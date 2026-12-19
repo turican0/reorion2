@@ -8,7 +8,6 @@ int sub_14736A()
 {
   return dword_184A00;
 }
-// 184A00: using guessed type int dword_184A00;
 
 
 //----- (0014759C) --------------------------------------------------------
@@ -26,7 +25,6 @@ char sub_14759C( int result, char *a2, unsigned int a3, int a4)
   while ( a4 );
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (001475BB) --------------------------------------------------------
@@ -54,7 +52,6 @@ int sub_1475BB(int a1, char *a2, int a3, int a4)
   while ( a4 );
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (001475EB) --------------------------------------------------------
@@ -76,7 +73,6 @@ char sub_1475EB( int a1, char *a2, unsigned int a3, int a4)
   while ( a4 );
   return a1;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (0014760C) --------------------------------------------------------
@@ -115,8 +111,6 @@ int sub_14760C(int a1, char *a2, int a3, int a4)
   while ( a4 );
   return result;
 }
-// 184532: using guessed type int dword_184532;
-// 188FC4: using guessed type int dword_188FC4;
 
 
 //----- (0014765E) --------------------------------------------------------
@@ -151,7 +145,6 @@ int sub_14765E(int result, char *a2, unsigned int a3, int a4)
   while ( a4 );
   return result;
 }
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00147698) --------------------------------------------------------
@@ -206,8 +199,6 @@ int sub_147698(int result, char *a2, int a3, int a4)
   while ( v5 );
   return result;
 }
-// 184532: using guessed type int dword_184532;
-// 188FC4: using guessed type int dword_188FC4;
 
 
 //----- (00147723) --------------------------------------------------------
@@ -243,9 +234,6 @@ char sub_147723(int a1, _BYTE *a2, int a3, int a4)
   while ( dword_188FBC );
   return v8;
 }
-// 184532: using guessed type int dword_184532;
-// 188FBC: using guessed type int dword_188FBC;
-// 188FC0: using guessed type int dword_188FC0;
 
 
 //----- (00147760) --------------------------------------------------------
@@ -295,9 +283,6 @@ char sub_147760(int a1, _BYTE *a2, int a3, int a4)
   while ( dword_188FBC );
   return v9;
 }
-// 184532: using guessed type int dword_184532;
-// 188FBC: using guessed type int dword_188FBC;
-// 188FC0: using guessed type int dword_188FC0;
 
 
 //----- (001477B4) --------------------------------------------------------
@@ -567,7 +552,6 @@ char *sub_14791B(char *result, unsigned int a2, int a3, char *a4)
 }
 // 14791B: could not find valid save-restore pair for edi
 // 14791B: could not find valid save-restore pair for esi
-// 184532: using guessed type int dword_184532;
 
 
 //----- (00147935) --------------------------------------------------------
@@ -626,12 +610,6 @@ unsigned int sub_147935(int a1, int a2, int a3, int a4, int a5, unsigned int a6,
   while ( a8 );
   return result;
 }
-// 188FC8: using guessed type int16_t word_188FC8;
-// 188FCE: using guessed type int16_t word_188FCE;
-// 188FD4: using guessed type int dword_188FD4;
-// 188FD8: using guessed type int dword_188FD8;
-// 188FE0: using guessed type int dword_188FE0;
-// 188FE4: using guessed type int dword_188FE4;
 
 
 //----- (00147A12) --------------------------------------------------------
@@ -679,12 +657,6 @@ int16_t sub_147A12(int a1, int a2, int a3, _BYTE *a4, int a5, int a6, int a7, in
   while ( a8 );
   return v14;
 }
-// 188FC8: using guessed type int16_t word_188FC8;
-// 188FCE: using guessed type int16_t word_188FCE;
-// 188FD4: using guessed type int dword_188FD4;
-// 188FD8: using guessed type int dword_188FD8;
-// 188FE0: using guessed type int dword_188FE0;
-// 188FE4: using guessed type int dword_188FE4;
 
 
 //----- (00147ABC) --------------------------------------------------------
@@ -750,11 +722,6 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
   while ( v9 );
   return result;
 }
-// 188FDC: using guessed type int dword_188FDC;
-// 188FE8: using guessed type int dword_188FE8;
-// 188FEC: using guessed type int dword_188FEC;
-// 188FF0: using guessed type int dword_188FF0;
-// 189024: using guessed type int dword_189024;
 
 
 //----- (00147B89) --------------------------------------------------------
@@ -844,10 +811,6 @@ char sub_147B89(char *a1, int a2, _BYTE *a3, int a4)
   while ( v13 );
   return result;
 }
-// 188FF4: using guessed type int dword_188FF4;
-// 188FF8: using guessed type int dword_188FF8;
-// 188FFC: using guessed type int dword_188FFC;
-// 189000: using guessed type int dword_189000;
 
 
 //----- (00147C6A) --------------------------------------------------------
@@ -937,10 +900,6 @@ uint8_t sub_147C6A(uint8_t *a1, int a2, _BYTE *a3, int a4)
   while ( v13 );
   return result;
 }
-// 188FF4: using guessed type int dword_188FF4;
-// 188FF8: using guessed type int dword_188FF8;
-// 188FFC: using guessed type int dword_188FFC;
-// 189000: using guessed type int dword_189000;
 
 
 //----- (00147D53) --------------------------------------------------------
@@ -978,9 +937,6 @@ char sub_147D53(char *a1, int a2, int a3, _BYTE *a4, int a5, int a6, int a7)
   while ( v11 );
   return result;
 }
-// 188FF4: using guessed type int dword_188FF4;
-// 188FF8: using guessed type int dword_188FF8;
-// 189004: using guessed type int dword_189004;
 
 
 //----- (00147DB0) --------------------------------------------------------
@@ -1011,7 +967,6 @@ int sub_147DB0(_BYTE *a1, int a2, int a3, int a4)
   while ( v6 );
   return result;
 }
-// 188FF8: using guessed type int dword_188FF8;
 
 
 //----- (00147DE7) --------------------------------------------------------
@@ -1042,7 +997,6 @@ int sub_147DE7(_BYTE *a1, int a2, int a3, int a4)
   while ( v7 );
   return result;
 }
-// 188FF8: using guessed type int dword_188FF8;
 
 
 //----- (00147E23) --------------------------------------------------------
@@ -1070,8 +1024,6 @@ char sub_147E23(char *a1, int a2, _BYTE *a3, int a4, int a5)
   while ( v7 );
   return result;
 }
-// 188FF8: using guessed type int dword_188FF8;
-// 189004: using guessed type int dword_189004;
 
 
 //----- (00147E61) --------------------------------------------------------
@@ -1107,9 +1059,6 @@ char sub_147E61(char *a1, int a2, int a3, int a4, int a5)
   while ( a5 );
   return result;
 }
-// 188FD8: using guessed type int dword_188FD8;
-// 189004: using guessed type int dword_189004;
-// 189008: using guessed type int dword_189008;
 
 
 //----- (00147E9F) --------------------------------------------------------
@@ -1153,11 +1102,6 @@ int64_t sub_147E9F(int a1, int a2, int a3, int a4, int a5, int a6)
   while ( --v6 );
   return v11;
 }
-// 188FDC: using guessed type int dword_188FDC;
-// 188FF0: using guessed type int dword_188FF0;
-// 18900C: using guessed type int dword_18900C;
-// 189010: using guessed type int dword_189010;
-// 189024: using guessed type int dword_189024;
 
 
 //----- (00147F3E) --------------------------------------------------------
@@ -1192,8 +1136,6 @@ char sub_147F3E(char *a1, int a2, int a3, _BYTE *a4, int a5, int a6)
   while ( a6 );
   return result;
 }
-// 189014: using guessed type int dword_189014;
-// 189018: using guessed type int dword_189018;
 
 
 //----- (00147F7B) --------------------------------------------------------
@@ -1231,10 +1173,6 @@ char sub_147F7B(char *a1, int a2, int a3, _BYTE *a4, int a5, int a6)
   while ( a6 );
   return result;
 }
-// 1845E8: using guessed type int dword_1845E8;
-// 189014: using guessed type int dword_189014;
-// 189018: using guessed type int dword_189018;
-// 1BC358: using guessed type int dword_1BC358;
 
 
 //----- (00147FDF) --------------------------------------------------------
@@ -1269,7 +1207,5 @@ char sub_147FDF(char *a1, int a2, int a3, _BYTE *a4, int a5, int a6)
   while ( a6 );
   return result;
 }
-// 189014: using guessed type int dword_189014;
-// 189018: using guessed type int dword_189018;
 
 

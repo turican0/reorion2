@@ -66,14 +66,6 @@ void CouncilScreen_15239(int16_t *a1)
   SetAutoFunction_107BA(&dword_19ABA0);
   BeginScreen_8F1C4((void (*)(int, int))DrawMainScreenView_84555, &byte_199F28, 0);
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199F28: using guessed type char byte_199F28;
-// 19A0C8: using guessed type int16_t word_19A0C8[];
-// 19A0CA: using guessed type int16_t word_19A0CA;
-// 19A0DE: using guessed type char byte_19A0DE;
-// 19A0E2: using guessed type int16_t word_19A0E2;
-// 19ABA0: using guessed type int dword_19ABA0;
 
 
 //----- (000153A0) --------------------------------------------------------
@@ -102,7 +94,6 @@ void CouncilWaitForClick_153A0()
   DeactivateAutoFunction_119281();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x156CE je epilog funkce */
 }
-// 178A24: using guessed type char byte_178A24;
 
 
 //----- (00015421) --------------------------------------------------------
@@ -218,24 +209,6 @@ void DrawCouncilScreen_15421()
   v13 = PlayMusic_24677(119, -1, 1);
   ServiceAudioTick_FE8BE(v13, -1, 1, v11);
 }
-// 24D4C: using guessed type int DecodeMsgPlayerNum_24D4C(_DWORD, _DWORD, _DWORD, _DWORD);
-// 103915: using guessed type _DWORD PrintWrappedTextEx_103915(int16_t);
-// 103952: using guessed type int MeasureTextHeight_103952(_DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 199BE2: using guessed type char byte_199BE2;
-// 19A058: using guessed type int dword_19A058[];
-// 19A060: using guessed type int dword_19A060[];
-// 19A080: using guessed type int dword_19A080[];
-// 19A0B8: using guessed type int dword_19A0B8;
-// 19A0BC: using guessed type int dword_19A0BC;
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0C8: using guessed type int16_t word_19A0C8[];
-// 19A0CC: using guessed type int dword_19A0CC;
-// 19A0D0: using guessed type int dword_19A0D0;
-// 19A0D6: using guessed type int16_t word_19A0D6;
-// 19A0DA: using guessed type char byte_19A0DA;
-// 19A0DB: using guessed type char byte_19A0DB;
-// 19A0DE: using guessed type char byte_19A0DE;
 
 
 //----- (000156D4) --------------------------------------------------------
@@ -425,27 +398,6 @@ void CouncilSession_156D4(int a1)
   byte_19A0DA = -1;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x156CE je epilog funkce */
 }
-// 192ED4: using guessed type int mainPool_192ED4;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19A020: using guessed type int16_t word_19A020[];
-// 19A022: using guessed type int16_t word_19A022[];
-// 19A058: using guessed type int dword_19A058[];
-// 19A05C: using guessed type int dword_19A05C;
-// 19A060: using guessed type int dword_19A060[];
-// 19A080: using guessed type int dword_19A080[];
-// 19A0B4: using guessed type int16_t word_19A0B4;
-// 19A0B6: using guessed type int16_t word_19A0B6;
-// 19A0B8: using guessed type int dword_19A0B8;
-// 19A0BC: using guessed type int dword_19A0BC;
-// 19A0C0: using guessed type int dword_19A0C0;
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0CC: using guessed type int dword_19A0CC;
-// 19A0D0: using guessed type int dword_19A0D0;
-// 19A0D6: using guessed type int16_t word_19A0D6;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DA: using guessed type char byte_19A0DA;
-// 19A0DB: using guessed type char byte_19A0DB;
 
 
 //----- (00015B90) --------------------------------------------------------
@@ -460,7 +412,6 @@ int sub_15B90( unsigned int a1)
     ++result;
   return result;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00015BE9) --------------------------------------------------------
@@ -521,14 +472,6 @@ LABEL_3:
   }
   return;   /* wave 184: 156CD is the epilogue */
 }
-// 24D4C: using guessed type int DecodeMsgPlayerNum_24D4C(_DWORD, _DWORD, _DWORD, _DWORD);
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0D4: using guessed type int16_t word_19A0D4;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DA: using guessed type char byte_19A0DA;
-// 19A0DD: using guessed type char byte_19A0DD;
-// 19A0DE: using guessed type char byte_19A0DE;
-// 19A0E2: using guessed type int16_t word_19A0E2;
 
 
 //----- (00015DF8) --------------------------------------------------------
@@ -588,14 +531,6 @@ LABEL_9:
   }
   return result;
 }
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A0C8: using guessed type int16_t word_19A0C8[];
-// 19A0CA: using guessed type int16_t word_19A0CA;
-// 19A0D6: using guessed type int16_t word_19A0D6;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DD: using guessed type char byte_19A0DD;
-// 19A0DE: using guessed type char byte_19A0DE;
-// 19A0E2: using guessed type int16_t word_19A0E2;
 
 
 //----- (00015EBC) --------------------------------------------------------
@@ -650,14 +585,6 @@ void sub_15EBC()
   CouncilVoteDialog_1633C();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x156CE je epilog funkce */
 }
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A020: using guessed type int16_t word_19A020[];
-// 19A0B4: using guessed type int16_t word_19A0B4;
-// 19A0B6: using guessed type int16_t word_19A0B6;
-// 19A0D4: using guessed type int16_t word_19A0D4;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DA: using guessed type char byte_19A0DA;
-// 19A0DB: using guessed type char byte_19A0DB;
 
 
 //----- (00016021) --------------------------------------------------------
@@ -710,8 +637,6 @@ _BOOL2 sub_16021( int a1, int a2, int a3)
   }
   return (int)Random_1247A0(0xC8u) <= (int16_t)v8;
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199CB0: using guessed type char difficulty_199CB0;
 
 
 //----- (000161E4) --------------------------------------------------------
@@ -760,13 +685,6 @@ LABEL_9:
   ShowCouncilResult_15BE9();
   CouncilWaitForClick_153A0();
 }
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19A0C8: using guessed type int16_t word_19A0C8[];
-// 19A0CA: using guessed type int16_t word_19A0CA;
-// 19A0D4: using guessed type int16_t word_19A0D4;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DD: using guessed type char byte_19A0DD;
-// 19A0DE: using guessed type char byte_19A0DE;
 
 
 //----- (0001633C) --------------------------------------------------------
@@ -860,16 +778,6 @@ LABEL_21:
   DeactivateAutoFunction_119281();
   byte_19A0DA = -1;
 }
-// 24E08: using guessed type int DecodeMsgNum_24E08(_DWORD, _DWORD, _DWORD);
-// 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
-// 178A24: using guessed type char byte_178A24;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0D4: using guessed type int16_t word_19A0D4;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DA: using guessed type char byte_19A0DA;
-// 19A0DC: using guessed type char byte_19A0DC;
 
 
 //----- (0001660B) --------------------------------------------------------
@@ -977,17 +885,6 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
   DeactivateAutoFunction_119281();
   return ClearFields_11C2F0();
 }
-// 178A24: using guessed type char byte_178A24;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0D9: using guessed type char byte_19A0D9;
-// 19A0DC: using guessed type char byte_19A0DC;
-// 19A0DD: using guessed type char byte_19A0DD;
-// 19A0DE: using guessed type char byte_19A0DE;
-// 19A0E0: using guessed type int16_t word_19A0E0;
-// 19A0E2: using guessed type int16_t word_19A0E2;
 
 
 //----- (000168AF) --------------------------------------------------------
@@ -1026,13 +923,6 @@ int CheckCouncilMeeting_168AF(int16_t *a1)
   }
   return result;
 }
-// 192FD8: using guessed type int stardate_192FD8;
-// 19306C: using guessed type int stars_19306C;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 199998: using guessed type int16_t numPlayers_199998;
-// 19999A: using guessed type int16_t numStars_19999A;
-// 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 
 
 //----- (0001695A) --------------------------------------------------------
@@ -1043,10 +933,6 @@ char DrawCouncilVotes_1695A()
   LoadLbxMessage_249F9(aJimtextLbx, 13, (char *)dword_19A0CC, 30);
   return LoadLbxMessage_249F9(aJimtextLbx, 14, (char *)dword_19A0D0, 30);
 }
-// 19A0B8: using guessed type int dword_19A0B8;
-// 19A0BC: using guessed type int dword_19A0BC;
-// 19A0CC: using guessed type int dword_19A0CC;
-// 19A0D0: using guessed type int dword_19A0D0;
 
 
 //----- (000169C9) --------------------------------------------------------
@@ -1078,8 +964,6 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
   }
   return result;
 }
-// 19A0DB: using guessed type char byte_19A0DB;
-// 19A0DD: using guessed type char byte_19A0DD;
 
 
 //----- (00016A3F) --------------------------------------------------------
@@ -1110,8 +994,6 @@ void CouncilRaceSpeech_16A3F( int a1, int a2, int16_t *a3)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x16338 je epilog funkce */
 }
-// 178A24: using guessed type char byte_178A24;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
 //----- (00016AD2) --------------------------------------------------------
@@ -1155,12 +1037,6 @@ void DrawCouncilRulingScreen_16AD2(int16_t *a1)
   v2 = PlayMusic_24677(119, -1, 1);
   ServiceAudioTick_FE8BE(v2, -1, 1, a1);
 }
-// 103915: using guessed type _DWORD PrintWrappedTextEx_103915(int16_t);
-// 103952: using guessed type int MeasureTextHeight_103952(_DWORD, _DWORD, _DWORD);
-// 199BE2: using guessed type char byte_199BE2;
-// 19A080: using guessed type int dword_19A080[];
-// 19A0C4: using guessed type int dword_19A0C4;
-// 19A0DB: using guessed type char byte_19A0DB;
 
 
 //----- (00016BFC) --------------------------------------------------------
@@ -1174,7 +1050,5 @@ _DWORD *GetRandomCouncilMessage_16BFC()
   byte_19A0A0[v0] = v0;
   return LbxLoadRecordsTo_126C91((int)aCouncmsgLbx, (int16_t)(14 * (uint8_t)language_199CAE + v0), dword_19A0C4, 0, 1u, 200);
 }
-// 199CAE: using guessed type char language_199CAE;
-// 19A0C4: using guessed type int dword_19A0C4;
 
 

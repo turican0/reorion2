@@ -17,7 +17,6 @@ bool ShipHasWorkingSpecial_5D393( int a1, int a2)
     return (uint16_t)GetBit_1276F0(v2 + (uint8_t*)ships_197F9C + 118, a2) == 0;
   return v3;
 }
-// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (0005D3DB) --------------------------------------------------------
@@ -112,16 +111,6 @@ void RebuildShipList_5D41E()
     sub_5DDE0(fleetHeads_192248[n]);
 }
 // 5D52B: v14 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 192EE8: using guessed type int (uint8_t*)dword_192EE8;
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 197F9C: using guessed type int ships_197F9C;
-// 199994: using guessed type int16_t numShips_199994;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 1999F6: using guessed type int16_t word_1999F6;
-// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 
 //----- (0005D618) --------------------------------------------------------
@@ -155,10 +144,6 @@ void sub_5D618()
   DebugPause_6497C();
   return;   /* vlna 75: loc_5D612 = pop edi/esi/edx/ecx/ebx / retn */
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 
 //----- (0005D689) --------------------------------------------------------
@@ -260,9 +245,6 @@ LABEL_3:
   }
   return numFleetHeads_199A02++;
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 
 //----- (0005D87C) --------------------------------------------------------
@@ -279,10 +261,6 @@ void sub_5D87C( int a1, int a2)
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x5D615 je epilog funkce */
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (0005D953) --------------------------------------------------------
@@ -341,21 +319,21 @@ LABEL_61:
   v1 = -300;
   for ( j = 0; j < numColonies_199996; ++j )
   {
-    v17 = 361 * j;
-    if ( *(char *)(v17 + (uint8_t*)colonies_192B18) == currentPlayer_19999C )
+    v17 = j;
+    if ( colonies_192B18[v17].owner == currentPlayer_19999C )
     {
-      v2 = 113 * planets_1930D4[*(int16_t *)(v17 + (uint8_t*)colonies_192B18 + 2)].star;
+      v2 = planets_1930D4[colonies_192B18[v17].planet].star;
       v3 = ((int16_t)ApproxDistance_134637(
                        ships_197F9C[v23].x,
                        ships_197F9C[v23].y,
-                       *(_WORD *)((uint8_t*)stars_19306C + v2 + 15),
-                       *(_WORD *)((uint8_t*)stars_19306C + v2 + 17))
+                       stars_19306C[v2].x,
+                       stars_19306C[v2].y)
           + 29)
          / 30;
       if ( (_WORD)v3 )
       {
         v4 = v20;
-        if ( *(_BYTE *)(v17 + (uint8_t*)colonies_192B18 + 350) )
+        if ( colonies_192B18[v17].buildings[40] )
           v4 = v20 + (g_orion150 ? *(uint16_t *)Hook150_Eseg(0x23CC0C) : 2);   /* 1.50 05D9D0: sub_1E0465 */
         if ( colonies_192B18[j].buildings[8] )
           v4 += 4;
@@ -420,13 +398,13 @@ LABEL_61:
       v13 = Hook150_1E0455(v18);
       goto LABEL_5DD1E;
     }
-    v12 = 129 * v18;
-    if ( *(_BYTE *)(v12 + (uint8_t*)ships_197F9C + 99) == 8 )
+    v12 = v18;
+    if ( (uint8_t)ships_197F9C[v12].owner == 8 )
     {
       LOWORD(v13) = -5;
     }
-    else if ( *(char *)(v12 + (uint8_t*)ships_197F9C + 99) < 8   /* 1.50 5DC67, 5DC6D: loc_F4D5C / 169357 - not reached */
-           && (players_197F98[*(char *)(v12 + (uint8_t*)ships_197F9C + 99)].traits[28] == 1
+    else if ( ships_197F9C[v12].owner < 8   /* 1.50 5DC67, 5DC6D: loc_F4D5C / 169357 - not reached */
+           && (players_197F98[ships_197F9C[v12].owner].traits[28] == 1
             || (v16 = &ships_197F9C[v18], (char)v16->design.specials[3] < 0)
             || (v16->design.specials[0] & 0x40) != 0
             || (char)v16->design.specials[2] < 0) )
@@ -468,18 +446,6 @@ LABEL_40:
     sub_5DDA9(i, v22, m);
   goto LABEL_40;
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 192B18: using guessed type int (uint8_t*)colonies_192B18;
-// 19306C: using guessed type int stars_19306C;
-// 1930D4: using guessed type int (uint8_t*)planets_1930D4;
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 197F98: using guessed type int (uint8_t*)players_197F98;
-// 197F9C: using guessed type int ships_197F9C;
-// 199994: using guessed type int16_t numShips_199994;
-// 199996: using guessed type int16_t numColonies_199996;
-// 19999C: using guessed type int16_t currentPlayer_19999C;
-// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 
 //----- (0005DD84) --------------------------------------------------------
@@ -492,8 +458,6 @@ _BYTE *RemoveFleetHead_5DD84( int a1)
   --numFleetHeads_199A02;
   return result;
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 
 //----- (0005DDA9) --------------------------------------------------------
@@ -513,8 +477,6 @@ int16_t sub_5DDA9( int result, int a2, int a3)
   }
   return result;
 }
-// 192248: using guessed type int16_t fleetHeads_192248[500];
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
 
 
 //----- (0005DDE0) --------------------------------------------------------
@@ -543,9 +505,6 @@ int sub_5DDE0( int a1)
   }
   return result;
 }
-// 133EF4: using guessed type int qsort(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
 
 
 //----- (0005DE49) --------------------------------------------------------
@@ -600,9 +559,6 @@ int sub_5DE49( int a1, int a2, int16_t *a3)
   while ( a1 > 0 && a1 < 500 );
   return result;
 }
-// 1975D4: using guessed type int16_t shipList_1975D4;
-// 1975D6: using guessed type int16_t shipListNext_1975D6;
-// 197F9C: using guessed type int ships_197F9C;
 
 
 //----- (0005DEFD) --------------------------------------------------------

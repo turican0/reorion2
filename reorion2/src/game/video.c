@@ -83,20 +83,6 @@ int16_t SetVideoMode_1248AB( int a1)
   PortDebug_Checkpoint("1248AB.before_128BE7", 0);
   return ResetWindow_128BE7();
 }
-// 184530: using guessed type int64_t qword_184530;
-// 18453C: using guessed type int dword_18453C;
-// 1BB880: using guessed type int dword_1BB880;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB910: using guessed type int videoPage_1BB910[];
-// 1BBA28: using guessed type int dword_1BBA28;
-// 1BBA4A: using guessed type int dword_1BBA4A;
-// 1BBA52: using guessed type int dword_1BBA52;
-// 1BBA56: using guessed type int16_t word_1BBA56;
-// 1BBA5C: using guessed type int16_t word_1BBA5C;
-// 1BBA62: using guessed type int16_t word_1BBA62;
-// 1BBA64: using guessed type int dword_1BBA64;
-// 1BBA68: using guessed type int16_t word_1BBA68;
 
 
 //----- (00124AA2) --------------------------------------------------------
@@ -104,7 +90,6 @@ char GetDrawPage_124AA2()
 {
   return drawPageId_1BBA6B;
 }
-// 1BBA6B: using guessed type char drawPageId_1BBA6B;
 
 
 //----- (00124ACE) --------------------------------------------------------
@@ -116,7 +101,6 @@ int SetTextMode_124ACE()
   v1[0] = 3;
   return int386(16, v1, v2);
 }
-// 13F253: using guessed type int int386(_DWORD, _DWORD, _DWORD);
 
 
 //----- (00124B65) --------------------------------------------------------
@@ -125,8 +109,6 @@ void sub_124B65()
   dword_1BBA28 = 0;
   dword_184540 = 0;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00124B98) --------------------------------------------------------
@@ -139,9 +121,6 @@ int16_t sub_124B98()
   LOWORD(dword_1BBA2C) = dword_184540;
   return result;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
-// 1BBA2C: using guessed type int dword_1BBA2C;
 
 
 //----- (00124BCF) --------------------------------------------------------
@@ -154,9 +133,6 @@ int sub_124BCF()
   dword_184540 = *(int *)((char *)&dword_1BBA28 + 2) >> 16;
   return result;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
-// 1BBA2C: using guessed type int dword_1BBA2C;
 
 
 //----- (00124C08) --------------------------------------------------------
@@ -165,8 +141,6 @@ void sub_124C08()
   dword_1BBA28 = 3;
   dword_184540 = 0;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00124C3B) --------------------------------------------------------
@@ -174,7 +148,6 @@ int16_t sub_124C3B()
 {
   return dword_1BBA28;
 }
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00124C9B) --------------------------------------------------------
@@ -183,8 +156,6 @@ void sub_124C9B()
   dword_1BBA28 = 2;
   dword_184540 = 0;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00124CCE) --------------------------------------------------------
@@ -193,8 +164,6 @@ void sub_124CCE()
   dword_1BBA28 = 2;
   dword_184540 = 2;
 }
-// 184540: using guessed type int dword_184540;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00124D41) --------------------------------------------------------
@@ -208,10 +177,6 @@ int SetPageOff_124D41()
   HIWORD(dword_1BBA42) = 0;
   return result;
 }
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BBA42: using guessed type int dword_1BBA42;
-// 1BBA6B: using guessed type char drawPageId_1BBA6B;
 
 
 //----- (00124D7A) --------------------------------------------------------
@@ -225,10 +190,6 @@ int SetPageBack_124D7A()
   HIWORD(dword_1BBA42) = 0;
   return result;
 }
-// 1BB8FC: using guessed type int backPage_1BB8FC;
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BBA42: using guessed type int dword_1BBA42;
-// 1BBA6B: using guessed type char drawPageId_1BBA6B;
 
 
 //----- (00124DEC) --------------------------------------------------------
@@ -245,9 +206,6 @@ void *CopyOffToBack_124DEC()
            (void *)offPage_1BB90C,
            (dword_18453C - (__CFSHL__(dword_18453C >> 31, 10) + (dword_18453C >> 31 << 10))) >> 10);
 }
-// 18453C: using guessed type int dword_18453C;
-// 1BB8FC: using guessed type int backPage_1BB8FC;
-// 1BB90C: using guessed type int offPage_1BB90C;
 
 
 //----- (00124E36) --------------------------------------------------------
@@ -261,9 +219,6 @@ void *CopyBackToOff_124E36()
            (void *)backPage_1BB8FC,
            (dword_18453C - (__CFSHL__(dword_18453C >> 31, 10) + (dword_18453C >> 31 << 10))) >> 10);
 }
-// 18453C: using guessed type int dword_18453C;
-// 1BB8FC: using guessed type int backPage_1BB8FC;
-// 1BB90C: using guessed type int offPage_1BB90C;
 
 
 //----- (00124E80) --------------------------------------------------------
@@ -276,8 +231,6 @@ int sub_124E80(int a1, int a2, int a3, int a4)
   byte_1B922A = 0;
   return result;
 }
-// 1B922A: using guessed type char byte_1B922A;
-// 1BB888: using guessed type int (*dword_1BB888)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
 
 
 //----- (00124ECB) --------------------------------------------------------
@@ -342,23 +295,6 @@ int TogglePages_124ECB()
   byte_1B922A = 0;
   return result;
 }
-// 11E718: using guessed type int sub_11E718(void);
-// 184540: using guessed type int dword_184540;
-// 1B920C: using guessed type int (*dword_1B920C)(void);
-// 1B9210: using guessed type int (*dword_1B9210)(_DWORD);
-// 1B922A: using guessed type char byte_1B922A;
-// 1BB894: using guessed type int (*dword_1BB894)(void);
-// 1BB898: using guessed type int (*dword_1BB898)(_DWORD);
-// 1BB89C: using guessed type int (*dword_1BB89C)(void);
-// 1BB8A0: using guessed type int (*dword_1BB8A0)(_DWORD);
-// 1BB8C0: using guessed type int dword_1BB8C0;
-// 1BB908: using guessed type int dword_1BB908;
-// 1BBA28: using guessed type int dword_1BBA28;
-// 1BBA34: using guessed type int mouseY_1BBA34;
-// 1BBA38: using guessed type int mouseX_1BBA38;
-// 1BBA3E: using guessed type int dword_1BBA3E;
-// 1BBA46: using guessed type int dword_1BBA46;
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (00125064) --------------------------------------------------------
@@ -437,20 +373,6 @@ int sub_125064(int a1)
   }
   return result;
 }
-// 1B9208: using guessed type int (*dword_1B9208)(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1B920C: using guessed type int (*dword_1B920C)(_DWORD);
-// 1B9210: using guessed type int (*dword_1B9210)(_DWORD);
-// 1BB884: using guessed type int dword_1BB884;
-// 1BB888: using guessed type int (*dword_1BB888)(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD);
-// 1BB88C: using guessed type int (*dword_1BB88C)(void);
-// 1BB890: using guessed type int dword_1BB890;
-// 1BB894: using guessed type int (*dword_1BB894)(void);
-// 1BB898: using guessed type int (*dword_1BB898)(_DWORD);
-// 1BB89C: using guessed type int (*dword_1BB89C)(void);
-// 1BB8A0: using guessed type int (*dword_1BB8A0)(_DWORD);
-// 1BB8A4: using guessed type int (*dword_1BB8A4)(_DWORD);
-// 1BB8A8: using guessed type int (*dword_1BB8A8)(_DWORD);
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (001252C2) --------------------------------------------------------
@@ -487,7 +409,6 @@ void sub_125300()
       return;
   }
 }
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (0012537D) --------------------------------------------------------
@@ -507,11 +428,6 @@ int AllocScreenBuffers_12537D(int a1, int a2)
   MemSet_127678((char *)dword_1BB8C0, 4 * a2, 0);
   return result;
 }
-// 18453C: using guessed type int dword_18453C;
-// 1BB8C0: using guessed type int dword_1BB8C0;
-// 1BB8FC: using guessed type int backPage_1BB8FC;
-// 1BB908: using guessed type int dword_1BB908;
-// 1BB90C: using guessed type int offPage_1BB90C;
 
 
 //----- (0012542A) --------------------------------------------------------
@@ -542,7 +458,6 @@ int sub_12542A()
   }
   return v1;
 }
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (001254C0) --------------------------------------------------------
@@ -573,7 +488,6 @@ int sub_1254C0()
   }
   return v1;
 }
-// 1BBA52: using guessed type int dword_1BBA52;
 
 
 //----- (001255DF) --------------------------------------------------------
@@ -589,8 +503,6 @@ void *CopyOffPageToVideo_1255DF()
   // "result=0, src=0xCD..." znamena volani pred initem nebo prepsany globall
   return MemCopyKb_138CE0((void *)videoPage_1BB910[0], (void *)offPage_1BB90C, 300);
 }
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB910: using guessed type int videoPage_1BB910[];
 
 
 //----- (0012567F) --------------------------------------------------------
@@ -629,9 +541,6 @@ _DWORD *sub_12567F()
   }
   return result;
 }
-// 1BB8BC: using guessed type int dword_1BB8BC;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB910: using guessed type int videoPage_1BB910[];
 
 
 //----- (00125814) --------------------------------------------------------
@@ -690,9 +599,6 @@ void *sub_125814()
   PortVga_CaptureBlit((const void *)(uintptr_t)v18);
   return result;
 }
-// 1BB908: using guessed type int dword_1BB908;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB910: using guessed type int videoPage_1BB910[];
 
 
 //----- (00125CE1) --------------------------------------------------------
@@ -704,7 +610,6 @@ int sub_125CE1()
   MemSet_127678((char *)dword_1BB908, 4 * screenHeight_184538, -1);
   return result;
 }
-// 1BB908: using guessed type int dword_1BB908;
 
 
 //----- (00125D18) --------------------------------------------------------
@@ -716,7 +621,6 @@ int sub_125D18()
   MemSet_127678((char *)dword_1BB8C0, 4 * screenHeight_184538, -1);
   return result;
 }
-// 1BB8C0: using guessed type int dword_1BB8C0;
 
 
 //----- (00125D4F) --------------------------------------------------------
@@ -782,11 +686,6 @@ int sub_125D4F()
   }
   return result;
 }
-// 184530: using guessed type int64_t qword_184530;
-// 1BB8C0: using guessed type int dword_1BB8C0;
-// 1BB8FC: using guessed type int backPage_1BB8FC;
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB904: using guessed type int drawPage_1BB904;
 
 
 //----- (00125E13) --------------------------------------------------------
@@ -864,9 +763,6 @@ int sub_125E13(int a1, int a2)
   }
   return result;
 }
-// 1BB8C0: using guessed type int dword_1BB8C0;
-// 1BB908: using guessed type int dword_1BB908;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00125FFB) --------------------------------------------------------
@@ -952,11 +848,6 @@ int sub_125FFB(int a1, int a2, int a3)
   }
   return result;
 }
-// 184532: using guessed type int dword_184532;
-// 184536: using guessed type int dword_184536;
-// 1BB8C0: using guessed type int dword_1BB8C0;
-// 1BB908: using guessed type int dword_1BB908;
-// 1BBA28: using guessed type int dword_1BBA28;
 
 
 //----- (00126224) --------------------------------------------------------
@@ -1033,12 +924,6 @@ int sub_126224( int a1, int a2, int a3, int a4)
   }
   return result;
 }
-// 184532: using guessed type int dword_184532;
-// 184536: using guessed type int dword_184536;
-// 1BB8A4: using guessed type int (*dword_1BB8A4)(_DWORD);
-// 1BB90C: using guessed type int offPage_1BB90C;
-// 1BB910: using guessed type int videoPage_1BB910;
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (001263FF) --------------------------------------------------------
@@ -1046,7 +931,6 @@ int sub_1263FF()
 {
   return dword_1BB88C();
 }
-// 1BB88C: using guessed type int (*dword_1BB88C)(void);
 
 
 //----- (0012641A) --------------------------------------------------------
@@ -1054,7 +938,5 @@ int sub_12641A()
 {
   return dword_1BB8A4(*(int *)((char *)&dword_1BBA2C + 2) >> 16);
 }
-// 1BB8A4: using guessed type int (*dword_1BB8A4)(_DWORD);
-// 1BBA2C: using guessed type int dword_1BBA2C;
 
 

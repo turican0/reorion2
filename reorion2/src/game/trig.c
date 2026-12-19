@@ -18,8 +18,6 @@ int ShiftPaletteRange_1381B5(int a1, int a2)
   *(_WORD *)dword_1BC2A4 = a2;
   return result;
 }
-// 1BC2A4: using guessed type int dword_1BC2A4;
-// 1BC2A8: using guessed type int curFlic_1BC2A8;
 
 
 //----- (001382BF) --------------------------------------------------------
@@ -40,8 +38,6 @@ int sub_1382BF( int a1, int a2, int a3, int a4, int a5)
     *(_BYTE *)(dword_1BD09C + i) += (uint8_t)a3;
   return sub_1481C2(drawPage_1BB904 + 640, dword_1BD09C);
 }
-// 1BB904: using guessed type int drawPage_1BB904;
-// 1BD09C: using guessed type int dword_1BD09C;
 
 
 //----- (001384B9) --------------------------------------------------------
@@ -177,7 +173,6 @@ int SinScale_138615( int a1, int a2)
     return (v4 * (unsigned int)(uint16_t)word_138405[v5] + 0x8000) >> 16;
   }
 }
-// 138405: using guessed type int16_t word_138405[];
 
 
 //----- (00138776) --------------------------------------------------------
@@ -322,7 +317,6 @@ int sub_1387B2( int a1, int *a2, int *a3)
 // 138B13: v8 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 138B1C: v12 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 // 138B1C: v9 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// 138405: using guessed type int16_t word_138405[];
 
 
 //----- (00138C34) --------------------------------------------------------
@@ -352,7 +346,6 @@ void sub_138C87()
 {
   /* asm: int     10h; - VIDEO - VESA SuperVGA BIOS -  VESA SuperVGA BIOS 1.1 - GET/SET DISPLAY START - DOS/BIOS level, not needed in the port (wave 184) */;
 }
-// 1BBA64: using guessed type int dword_1BBA64;
 
 
 //----- (00138CB0) --------------------------------------------------------
@@ -369,8 +362,5 @@ int sub_138CB0(int a1, int a2)
   return 0;
 }
 // 138CD4: write access to memory at 138CAC has been detected
-// 138CAC: using guessed type int dword_138CAC;
-// 1BBA30: using guessed type int16_t word_1BBA30;
-// 1BBA5C: using guessed type int16_t word_1BBA5C;
 
 
