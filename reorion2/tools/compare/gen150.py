@@ -163,7 +163,7 @@ for c in chunks:
 
 # port: address -> function name (renamed ones like ServiceAudioTick_FE8BE included)
 portname = {}
-for p in glob.glob(os.path.join(GAME, 'orion_part_*.c')):
+for p in glob.glob(os.path.join(GAME, '*.c')):
     lines = open(p, encoding='latin1').read().split('\n')
     for i, l in enumerate(lines):
         m = re.match(r'^//----- \(([0-9A-F]{8})\)', l)
