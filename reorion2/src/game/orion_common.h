@@ -617,15 +617,15 @@ int sub_238A8( int a1, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (
 extern int sub_23988();
 // plna signatura: int sub_239E8( int a1, int a2);
 extern int sub_239E8();
-int sub_23A5F();
+int PickRandomColonyStar_23A5F();
 // plna signatura: int sub_23B28( int a1);
 extern int sub_23B28();
 // plna signatura: int16_t sub_23B64( int a1);
 extern int16_t sub_23B64();
 int sub_23B7D(int a1);   /* wave 184: random pick */
-int sub_23BEC(int a1);   /* wave 184: random pick */
+int PickRandomPlayerStar_23BEC(int a1);   /* wave 184: random pick */
 int sub_23CA1(int a1);   /* wave 184: random pick, no caller */
-int sub_23CED(int a1);   /* wave 184: random pick */
+int PickRandomShip_23CED(int a1);   /* wave 184: random pick */
 // plna signatura: int PickRandomColony_23D44( int a1);
 extern int PickRandomColony_23D44();
 int sub_23DA0(int a1);
@@ -637,8 +637,8 @@ extern int GetColonyEvent_23E60();
 extern void EndColonyEvents_2401F();
 // plna signatura: bool IsEvent25AtStar_242CF( int a1);
 extern bool IsEvent25AtStar_242CF();
-// plna signatura: int sub_242FC( int a1);
-extern int sub_242FC();
+// plna signatura: int GetStarEvent_242FC( int a1);
+extern int GetStarEvent_242FC();
 // plna signatura: int16_t sub_2448F( int a1);
 extern int16_t sub_2448F();
 // plna signatura: int sub_24511();
@@ -10453,7 +10453,7 @@ bool sub_23DFE(int16_t a1);
 int GetColonyEvent_23E60(int16_t a1);
 void EndColonyEvents_2401F(int16_t a1);
 bool IsEvent25AtStar_242CF(int16_t a1);
-int sub_242FC(int16_t a1);
+int GetStarEvent_242FC(int16_t a1);
 int16_t sub_2448F(int16_t a1);
 int sub_24511();
 void sub_245C4();

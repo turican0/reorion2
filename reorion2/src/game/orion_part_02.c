@@ -201,7 +201,7 @@ int sub_239E8( int a1, int a2)
 
 
 //----- (00023A5F) --------------------------------------------------------
-int sub_23A5F()
+int PickRandomColonyStar_23A5F()
 {
   int16_t v0; // di
   int16_t v1; // si
@@ -309,7 +309,7 @@ int sub_23B7D( int a1)
 
 
 //----- (00023BEC) --------------------------------------------------------
-int sub_23BEC( int a1)
+int PickRandomPlayerStar_23BEC( int a1)
 {
   int16_t v1; // si
   int16_t i; // dx
@@ -376,7 +376,7 @@ int sub_23CA1( int a1)
 
 
 //----- (00023CED) --------------------------------------------------------
-int sub_23CED( int a1)
+int PickRandomShip_23CED( int a1)
 {
   int v2; // ebx
   int16_t i; // dx
@@ -624,7 +624,7 @@ bool IsEvent25AtStar_242CF( int a1)
 
 
 //----- (000242FC) --------------------------------------------------------
-int sub_242FC( int a1)
+int GetStarEvent_242FC( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( (byte_19ABB7 == 2 || byte_19ABB7 == 4 || byte_19ABB7 == 6)

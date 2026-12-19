@@ -1879,7 +1879,7 @@ int sub_1E2EE7(int a1, int a2, int a3, int a4, int a5)
   }
   if ( a2 == 8 )
   {
-    sub_23CED(*(_WORD *)(a3 - 16));
+    PickRandomShip_23CED(*(_WORD *)(a3 - 16));
     *(_DWORD *)(a3 - 4) = v10;
     if ( (int16_t)v10 == -1 )
       a2 = -1;
@@ -1957,7 +1957,7 @@ LABEL_63:
   }
   if ( a2 == 26 || a2 == 27 )
   {
-    sub_23CED(*(_WORD *)(a3 - 16));
+    PickRandomShip_23CED(*(_WORD *)(a3 - 16));
     *(_DWORD *)(a3 - 4) = v21;
     if ( (int16_t)v21 == -1 )
       a2 = -1;
@@ -2056,9 +2056,9 @@ LABEL_92:
         *(int16_t *)((char *)&word_19ABA9 + 9 * a2) = a1;
         break;
       case 14:
-        v33 = sub_23BEC(*(_WORD *)(a3 - 16));
+        v33 = PickRandomPlayerStar_23BEC(*(_WORD *)(a3 - 16));
         *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = v33;
-        if ( v33 == -1 || (int16_t)sub_242FC(v33) != -1 )
+        if ( v33 == -1 || (int16_t)GetStarEvent_242FC(v33) != -1 )
           goto LABEL_85;
         v34 = sub_2448F(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2));
         *(int16_t *)((char *)&word_19ABA9 + 9 * a2) = v34;
@@ -2074,7 +2074,7 @@ LABEL_113:
         goto LABEL_86;
       case 15:
         a1 = *(int16_t *)(a3 - 16);
-        v35 = sub_23BEC(*(_WORD *)(a3 - 16));
+        v35 = PickRandomPlayerStar_23BEC(*(_WORD *)(a3 - 16));
         *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = v35;
         if ( v35 == -1 )
           goto LABEL_106;
@@ -2109,7 +2109,7 @@ LABEL_106:
       case 21:
       case 22:
       case 23:
-        v39 = sub_23BEC(*(_WORD *)(a3 - 16));
+        v39 = PickRandomPlayerStar_23BEC(*(_WORD *)(a3 - 16));
         *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = v39;
         if ( v39 == -1 )
         {
@@ -2118,9 +2118,9 @@ LABEL_106:
         }
         goto LABEL_113;
       case 24:
-        sub_23A5F();
+        PickRandomColonyStar_23A5F();
         *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = v40;
-        if ( v40 == -1 || (int16_t)sub_242FC(v40) != -1 )
+        if ( v40 == -1 || (int16_t)GetStarEvent_242FC(v40) != -1 )
           goto LABEL_85;
         v41 = Random_1247A0(5);
         *(int16_t *)((char *)&word_19ABA9 + 9 * a2) = 0;
@@ -2146,10 +2146,10 @@ LABEL_106:
         *(int16_t *)((char *)&word_19ABAB + v44) = a1;
         break;
       case 25:
-        *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = sub_23BEC(*(_WORD *)(a3 - 16));
+        *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2) = PickRandomPlayerStar_23BEC(*(_WORD *)(a3 - 16));
         v45 = *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2);
         byte_19ABA6[9 * a2] = 0;
-        if ( v45 != -1 && (int16_t)sub_242FC(v45) == -1 )
+        if ( v45 != -1 && (int16_t)GetStarEvent_242FC(v45) == -1 )
           break;
 LABEL_85:
         v27 = 9 * a2;

@@ -13616,7 +13616,7 @@ LABEL_2257F:
     }
     if ( v7 == 8 )
     {
-      v13 = sub_23CED(v59);   /* wave 184: 22623 result */
+      v13 = PickRandomShip_23CED(v59);   /* wave 184: 22623 result */
       v62 = v13;
       if ( (int16_t)v13 == -1 )
         v7 = -1;
@@ -13684,7 +13684,7 @@ LABEL_108:
     }
     if ( v7 == 26 || v7 == 27 )
     {
-      v23 = sub_23CED(v59);   /* wave 184: 227C2 result */
+      v23 = PickRandomShip_23CED(v59);   /* wave 184: 227C2 result */
       v62 = v23;
       if ( (int16_t)v23 == -1 )
         v7 = -1;
@@ -13768,9 +13768,9 @@ LABEL_138:
           *(int16_t *)((char *)&word_19ABA9 + 9 * v7) = v57;
           continue;
         case 14:
-          v35 = sub_23BEC(v59);   /* wave 184: 22AEE result */
+          v35 = PickRandomPlayerStar_23BEC(v59);   /* wave 184: 22AEE result */
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = v35;
-          if ( v35 == -1 || (int16_t)sub_242FC(v35) != -1 )
+          if ( v35 == -1 || (int16_t)GetStarEvent_242FC(v35) != -1 )
             goto LABEL_131;
           v36 = sub_2448F(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7));
           *(int16_t *)((char *)&word_19ABA9 + 9 * v7) = v36;
@@ -13786,7 +13786,7 @@ LABEL_159:
           goto LABEL_132;
         case 15:
           v37 = v59;
-          v38 = sub_23BEC(v59);   /* wave 184: 22B3C result */
+          v38 = PickRandomPlayerStar_23BEC(v59);   /* wave 184: 22B3C result */
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = v38;
           if ( v38 == -1 )
             goto LABEL_152;
@@ -13822,7 +13822,7 @@ LABEL_152:
         case 21:
         case 22:
         case 23:
-          v43 = sub_23BEC(v59);   /* wave 184: 22BFC result */
+          v43 = PickRandomPlayerStar_23BEC(v59);   /* wave 184: 22BFC result */
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = v43;
           if ( v43 == -1 )
           {
@@ -13831,9 +13831,9 @@ LABEL_152:
           }
           goto LABEL_159;
         case 24:
-          v44 = sub_23A5F();
+          v44 = PickRandomColonyStar_23A5F();
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = v44;
-          if ( v44 == -1 || (int16_t)sub_242FC(v44) != -1 )
+          if ( v44 == -1 || (int16_t)GetStarEvent_242FC(v44) != -1 )
             goto LABEL_131;
           v45 = Random_1247A0(5u);
           *(int16_t *)((char *)&word_19ABA9 + 9 * v7) = 0;
@@ -13857,11 +13857,11 @@ LABEL_152:
           *(int16_t *)((char *)&word_19ABAB + v48) = v49;
           continue;
         case 25:
-          v50 = sub_23BEC(v59);   /* wave 184: 22CEC result */
+          v50 = PickRandomPlayerStar_23BEC(v59);   /* wave 184: 22CEC result */
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = v50;
           v51 = *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7);
           byte_19ABA6[9 * v7] = 0;
-          if ( v51 != -1 && (int16_t)sub_242FC(v51) == -1 )
+          if ( v51 != -1 && (int16_t)GetStarEvent_242FC(v51) == -1 )
             continue;
 LABEL_131:
           v29 = 9 * v7;
