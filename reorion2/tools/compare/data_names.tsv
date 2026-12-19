@@ -90,6 +90,9 @@ word_19BEB8	savedHelpListCount_19BEB8
 byte_19BFE8	monthNames_19BFE8
 dword_19C7C0	scoreScreenState_19C7C0
 dword_19F7A8	curColony_19F7A8
+dword_19F7B8	curColonyStar_19F7B8
+dword_19F7BC	curColonyPlanet_19F7BC
+dword_19F7C8	curColonyOrbit_19F7C8
 word_1A122E	taxRateChoice_1A122E
 word_1A123A	popupX_1A123A
 word_1A123C	popupY_1A123C

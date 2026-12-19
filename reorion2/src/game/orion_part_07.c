@@ -1750,7 +1750,7 @@ void sub_7B631_131()
             v13 = 113 * *(uint8_t *)(v10 + 2);
             v24 = v11;
             numPlanets_1999A2 = v16[v9];
-            v14 = sub_C5AA7(numPlanets_1999A2, v13 + stars_19306C + 74, 5u);
+            v14 = WordArrayIndexOf_C5AA7(numPlanets_1999A2, v13 + stars_19306C + 74, 5u);
             CreatePlanetAtOrbit_7C3C4(v12, numPlanets_1999A2, v14, 1);
             *(_BYTE *)(17 * (int16_t)v16[v9] + (uint8_t*)planets_1930D4 + 15) = v24;
             v0 = v12;

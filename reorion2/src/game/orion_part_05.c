@@ -3142,7 +3142,7 @@ void sub_67FFC( int a1)
     if ( !v4 )
       word_19B972 = -1;
     if ( IsBeamWeapon_6EDAE(*(_WORD *)(shipDesignState_1927A8 + 2 * a1 + 53)) )
-      word_19B978 = sub_C5AA7(*(uint8_t *)(a1 + shipDesignState_1927A8 + 173), (int)v8, 5u);
+      word_19B978 = WordArrayIndexOf_C5AA7(*(uint8_t *)(a1 + shipDesignState_1927A8 + 173), (int)v8, 5u);
     else
       word_19B978 = 1;
   }

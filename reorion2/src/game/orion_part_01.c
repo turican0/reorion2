@@ -3315,7 +3315,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
     DebugPause_6497C();
   }
   sub_12D75(v3, a1, a2);
-  sub_BB16A(v3);
+  SetCurrentColony_BB16A(v3);
   v5 = (uint8_t*)planets_1930D4 + 17 * a1;
   v6 = 113 * *(uint8_t *)(v5 + 2) + stars_19306C;
   v7 = 361 * v3;

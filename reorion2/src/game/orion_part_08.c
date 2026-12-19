@@ -905,7 +905,7 @@ int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _W
       if ( a2 == *v9 )
       {
         v8 = 0;
-        *a5 = sub_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + stars_19306C + 74, 5u);
+        *a5 = WordArrayIndexOf_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + stars_19306C + 74, 5u);
         break;
       }
       if ( a2 == -*v9 )
@@ -922,7 +922,7 @@ int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _W
       if ( a1 == *v9 )
       {
         v8 = 4;
-        *a4 = sub_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + stars_19306C + 74, 5u);
+        *a4 = WordArrayIndexOf_C5AA7(*(_WORD *)(v21 + dword_193184), 113 * word_1999C6 + stars_19306C + 74, 5u);
       }
     }
   }

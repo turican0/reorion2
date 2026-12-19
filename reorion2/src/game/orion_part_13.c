@@ -7218,7 +7218,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v24 = v19;
     PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, (int)v20);
     /* wave 182: 0xCF06D - edi = 3 after the text line */
-    sub_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
+    DrawPictureBottomCenter_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
     v18 = v10[5];
     v12 = (char *)GetEString_CDF5C(124);
     ++v30;

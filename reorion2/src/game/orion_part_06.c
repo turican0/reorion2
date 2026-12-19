@@ -3076,7 +3076,7 @@ int16_t sub_7563F( int a1)
   for ( j = 0; j < word_19992E; ++j )
   {
     v11 = 13 * j;
-    if ( sub_C5A84(*(_WORD *)(v11 + dword_192B24 + 11), (int)v13, v1) )
+    if ( WordArrayContains_C5A84(*(_WORD *)(v11 + dword_192B24 + 11), (int)v13, v1) )
       *(_BYTE *)(v11 + dword_192B24 + 4) = 1;
   }
   if ( (int16_t)v15 != -1 && word_19992E > 1 )

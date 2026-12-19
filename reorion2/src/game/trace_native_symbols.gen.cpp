@@ -2155,11 +2155,11 @@ static unsigned int read_word_19F3A0() { return (unsigned int)word_19F3A0; }
 static unsigned int read_dword_19F7A8() { return (unsigned int)curColony_19F7A8; }
 static unsigned int read_dword_19F7B0() { return (unsigned int)dword_19F7B0; }
 static unsigned int read_dword_19F7B4() { return (unsigned int)dword_19F7B4; }
-static unsigned int read_dword_19F7B8() { return (unsigned int)dword_19F7B8; }
-static unsigned int read_dword_19F7BC() { return (unsigned int)dword_19F7BC; }
+static unsigned int read_dword_19F7B8() { return (unsigned int)curColonyStar_19F7B8; }
+static unsigned int read_dword_19F7BC() { return (unsigned int)curColonyPlanet_19F7BC; }
 static unsigned int read_dword_19F7C0() { return (unsigned int)dword_19F7C0; }
 static unsigned int read_dword_19F7C4() { return (unsigned int)dword_19F7C4; }
-static unsigned int read_dword_19F7C8() { return (unsigned int)dword_19F7C8; }
+static unsigned int read_dword_19F7C8() { return (unsigned int)curColonyOrbit_19F7C8; }
 static unsigned int read_dword_19F7CC() { return (unsigned int)dword_19F7CC; }
 static unsigned int read_dword_19F828() { return (unsigned int)dword_19F828; }
 static unsigned int read_dword_19F82C() { return (unsigned int)dword_19F82C; }
