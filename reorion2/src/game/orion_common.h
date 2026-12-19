@@ -661,30 +661,30 @@ extern int PlayRandomCombatMusic_2496C();
 char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char DecodeMessage_24ACA( unsigned int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int64_t a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37);
 char DecodeMessage_24ACA(char *bufEax, int16_t regEdx, int16_t regEbx, int16_t regEcx, int16_t s1, int16_t s2, int16_t s3, int16_t s4, int16_t s5);   /* vlna 139: skutecna signatura podle asm */
-// plna signatura: void sub_24D30();
-int sub_24D30(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-// plna signatura: int sub_24D4C(_DWORD _p0, _DWORD _p1, _DWORD _p2, _DWORD _p3);
-int sub_24D4C(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-// plna signatura: void sub_24D6A();
-int sub_24D6A(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-// plna signatura: void sub_24D83();
-int sub_24D83(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-// plna signatura: _DWORD sub_24D9C( int _p0);
-int sub_24D9C(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
-// plna signatura: _DWORD sub_24DC5( int _p0, int _p1);
-int sub_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6);   /* wave 182: text template thunk */
-// plna signatura: void sub_24DF0();
-int sub_24DF0(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-// plna signatura: int DecodeMessageSimple_24E08(_DWORD _p0, _DWORD _p1, _DWORD _p2);
-int DecodeMessageSimple_24E08(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-// plna signatura: void sub_24E27();
-int sub_24E27(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-// plna signatura: void sub_24E3E();
-int sub_24E3E(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-// plna signatura: int sub_24E54(_DWORD _p0, _DWORD _p1);
-int sub_24E54(char *a1, int a2);   /* wave 182: text template thunk */
-// plna signatura: void sub_24E73( int a1);
-int sub_24E73(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgPlayer_24D30();
+int DecodeMsgPlayer_24D30(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+// plna signatura: int DecodeMsgPlayerNum_24D4C(_DWORD _p0, _DWORD _p1, _DWORD _p2, _DWORD _p3);
+int DecodeMsgPlayerNum_24D4C(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgPlayerStar_24D6A();
+int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgPlayerTech_24D83();
+int DecodeMsgPlayerTech_24D83(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+// plna signatura: _DWORD DecodeMsgTwoPlayersTech_24D9C( int _p0);
+int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
+// plna signatura: _DWORD DecodeMsgPlayerTwoTechs_24DC5( int _p0, int _p1);
+int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgTwoPlayers_24DF0();
+int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+// plna signatura: int DecodeMsgNum_24E08(_DWORD _p0, _DWORD _p1, _DWORD _p2);
+int DecodeMsgNum_24E08(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgStar_24E27();
+int DecodeMsgStar_24E27(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgField_24E3E();
+int DecodeMsgField_24E3E(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+// plna signatura: int DecodeMsgPlain_24E54(_DWORD _p0, _DWORD _p1);
+int DecodeMsgPlain_24E54(char *a1, int a2);   /* wave 182: text template thunk */
+// plna signatura: void DecodeMsgPlayerTechPlayer_24E73( int a1);
+int DecodeMsgPlayerTechPlayer_24E73(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
 // plna signatura: int16_t sub_24E96(int a1);
 extern int16_t sub_24E96();
 // plna signatura: void PlayIntro_24ED3(int16_t *a1);
@@ -6502,16 +6502,16 @@ char *sub_102D3D(char *result);   /* vlna 105: skutecny prototyp (ukazatelove ar
 char *sub_102D7D(char *result, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t sub_102D94( int result, int a2);
 extern int16_t sub_102D94();
-// plna signatura: void sub_102DAB( int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7);
-extern void sub_102DAB();
-// plna signatura: void sub_102F10( int a1, int a2, int a3, int a4);
-extern void sub_102F10();
-// plna signatura: void sub_102F4F( int a1, int a2, int a3, int a4);
-extern void sub_102F4F();
-// plna signatura: void sub_102F78( int a1, int a2, int a3, int a4, int a5);
-extern void sub_102F78();
-// plna signatura: void sub_102FA8(int a1, int a2, int a3, int a4);
-extern void sub_102FA8(int a1, int a2, int a3, int a4);
+// plna signatura: void PrintTextShrinkToFit_102DAB( int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7);
+extern void PrintTextShrinkToFit_102DAB();
+// plna signatura: void PrintShrinkToFit_102F10( int a1, int a2, int a3, int a4);
+extern void PrintShrinkToFit_102F10();
+// plna signatura: void PrintShrinkToFitCentered_102F4F( int a1, int a2, int a3, int a4);
+extern void PrintShrinkToFitCentered_102F4F();
+// plna signatura: void PrintShrinkToFitCenteredEx_102F78( int a1, int a2, int a3, int a4, int a5);
+extern void PrintShrinkToFitCenteredEx_102F78();
+// plna signatura: void PrintShrinkToFitAlign2_102FA8(int a1, int a2, int a3, int a4);
+extern void PrintShrinkToFitAlign2_102FA8(int a1, int a2, int a3, int a4);
 // plna signatura: _DWORD PrintFittedText_102FD8(_DWORD _p0, int _p1, _DWORD _p2, int _p3, int _p4);
 _DWORD PrintFittedText_102FD8(_DWORD _p0, int _p1, _DWORD _p2, int _p3, int _p4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_10315D(int x, int y, int w, int h, int str, int a_word);
@@ -6915,8 +6915,8 @@ void sub_10F409(int a1, _WORD **a2);   /* vlna 105: skutecny prototyp (ukazatelo
 extern void sub_10F49B();
 // plna signatura: void DrawResearchCost_10F62F(int a1, int a2);
 extern void DrawResearchCost_10F62F();
-// plna signatura: char *sub_10F772( int a1);
-char *sub_10F772( int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: char *GetResearchFieldName_10F772( int a1);
+char *GetResearchFieldName_10F772( int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char *GetTechNameWithLevel_10F7A1( int a1, int a2);
 char *GetTechNameWithLevel_10F7A1( int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_10F884( int a1);
@@ -10465,18 +10465,18 @@ int PlayRandomMapMusic_2484F();
 int PlayRandomCombatMusic_2496C();
 char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4);
 // char DecodeMessage_24ACA(unsigned int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int64_t a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37);
-int sub_24D30(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-int sub_24D4C(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-int sub_24D6A(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-int sub_24D83(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-int sub_24D9C(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
-int sub_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6);   /* wave 182: text template thunk */
-int sub_24DF0(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
-int DecodeMessageSimple_24E08(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-int sub_24E27(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-int sub_24E3E(char *a1, int a2, int a3);   /* wave 182: text template thunk */
-int sub_24E54(char *a1, int a2);   /* wave 182: text template thunk */
-int sub_24E73(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
+int DecodeMsgPlayer_24D30(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+int DecodeMsgPlayerNum_24D4C(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+int DecodeMsgPlayerTech_24D83(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
+int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6);   /* wave 182: text template thunk */
+int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4);   /* wave 182: text template thunk */
+int DecodeMsgNum_24E08(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+int DecodeMsgStar_24E27(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+int DecodeMsgField_24E3E(char *a1, int a2, int a3);   /* wave 182: text template thunk */
+int DecodeMsgPlain_24E54(char *a1, int a2);   /* wave 182: text template thunk */
+int DecodeMsgPlayerTechPlayer_24E73(char *a1, int a2, int a3, int a4, int a5);   /* wave 182: text template thunk */
 int16_t sub_24E96(int a1);
 // void PlayIntro_24ED3(int16_t *a1);
 // void sub_2518F(int a1, int a2, int16_t *a3);
@@ -13335,11 +13335,11 @@ int16_t sub_102D1B();
 char *sub_102D3D(char *result);
 char *sub_102D7D(char *result, int16_t a2);
 int16_t sub_102D94(int16_t result, int16_t a2);
-void sub_102DAB(int16_t a1, int16_t a2, int a3, int16_t a4, int a5, uint16_t a6, char a7);
-void sub_102F10(int16_t a1, int16_t a2, int a3, int16_t a4);
-void sub_102F4F(int16_t a1, int16_t a2, int a3, int16_t a4);
-void sub_102F78(int16_t a1, int16_t a2, int a3, int16_t a4, int a5);
-void sub_102FA8(int a1, int a2, int a3, int a4);
+void PrintTextShrinkToFit_102DAB(int16_t a1, int16_t a2, int a3, int16_t a4, int a5, uint16_t a6, char a7);
+void PrintShrinkToFit_102F10(int16_t a1, int16_t a2, int a3, int16_t a4);
+void PrintShrinkToFitCentered_102F4F(int16_t a1, int16_t a2, int a3, int16_t a4);
+void PrintShrinkToFitCenteredEx_102F78(int16_t a1, int16_t a2, int a3, int16_t a4, int a5);
+void PrintShrinkToFitAlign2_102FA8(int a1, int a2, int a3, int a4);
 _DWORD PrintFittedText_102FD8(_DWORD, int16_t, _DWORD, char, char); // weak
 int sub_10315D(int a1, int16_t a2);
 int sub_103183(int a1, int16_t a2, int a3);
@@ -13541,7 +13541,7 @@ int sub_10F089(int a1, int a2);   /* vlna 144: dva registrove argumenty + navrat
 void sub_10F409(int a1, _WORD **a2);
 void sub_10F49B(int a1, uint16_t a2);
 void DrawResearchCost_10F62F(int a1, int16_t a2);
-char *sub_10F772(int16_t a1);
+char *GetResearchFieldName_10F772(int16_t a1);
 char *GetTechNameWithLevel_10F7A1(int16_t a1, int16_t a2);
 int sub_10F884(int16_t a1);
 char sub_10F8B7(int16_t a1);

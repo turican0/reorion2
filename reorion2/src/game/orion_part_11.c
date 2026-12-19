@@ -79,7 +79,7 @@ LABEL_15:
     v9 = GetBuildItemName_B2FFA(word_1827CE[v1]);
     v10 = v1 * (19 - word_182AB9) + 20;
     ++v1;
-    sub_102F10(13, v10, (int)v9, 171);
+    PrintShrinkToFit_102F10(13, v10, (int)v9, 171);
   }
 }
 // 1827CE: using guessed type int16_t word_1827CE[];
@@ -154,7 +154,7 @@ void sub_B0663()
     v11 = GetBuildItemName_B2FFA(word_18283C[v1]);
     v12 = v1 * (19 - word_182AB9) + 20;
     ++v1;
-    sub_102F10(485, v12, (int)v11, 138);
+    PrintShrinkToFit_102F10(485, v12, (int)v11, 138);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAFDE3 je epilog funkce */
 }
@@ -303,7 +303,7 @@ void sub_B0AE3(int a1)
     return;
   SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
   v1 = 0;
-  sub_102F10(306, (int16_t)(13 * v1 + 21), (int)(intptr_t)GetTechName_BB40D((int16_t)a1), 156);
+  PrintShrinkToFit_102F10(306, (int16_t)(13 * v1 + 21), (int)(intptr_t)GetTechName_BB40D((int16_t)a1), 156);
   v1 = 2;
   SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
   PrintBuildItemCosts_B3B56((int16_t)curColony_19F7A8, a1, (_WORD *)&v1);
@@ -2201,7 +2201,7 @@ void sub_B306F()
       v5 = GetBuildItemName_B2FFA(word_1828AC[v1]);
       WORD2(v4) = v0;
     }
-    sub_102F4F(332, v0, (int)v5, 251);   /* edx = the row in both branches */
+    PrintShrinkToFitCentered_102F4F(332, v0, (int)v5, 251);   /* edx = the row in both branches */
     ++v1;
     v0 += 20;
     if ( v1 >= 7 )
@@ -2350,7 +2350,7 @@ void DrawBuildItemInfo_B3328()
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v28 = GetBuildItemName_B2FFA(v0);
       v29 = 13 * v70++ + 21;
-      sub_102F10(306, v29, (int)v28, 156);
+      PrintShrinkToFit_102F10(306, v29, (int)v28, 156);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
@@ -2360,7 +2360,7 @@ void DrawBuildItemInfo_B3328()
     case -16:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v27 = GetBuildItemName_B2FFA(v0);
-      sub_102F10(306, 13 * v70 + 21, (int)v27, 156);
+      PrintShrinkToFit_102F10(306, 13 * v70 + 21, (int)v27, 156);
       v70 += 2;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       v26 = -55;
@@ -2385,7 +2385,7 @@ void DrawBuildItemInfo_B3328()
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v31 = GetBuildItemName_B2FFA(v0);
       v32 = 13 * v70++ + 21;
-      sub_102F10(306, v32, (int)v31, 156);
+      PrintShrinkToFit_102F10(306, v32, (int)v31, 156);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
@@ -2408,7 +2408,7 @@ LABEL_17:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v9 = GetBuildItemName_B2FFA(v0);
       v10 = 13 * v70++ + 21;
-      sub_102F10(306, v10, (int)v9, 156);
+      PrintShrinkToFit_102F10(306, v10, (int)v9, 156);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       v40 = GetEString_CDF5C(490);
@@ -2459,7 +2459,7 @@ LABEL_17:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v14 = GetBuildItemName_B2FFA(v0);
       v15 = 13 * v70++ + 21;
-      sub_102F10(306, v15, (int)v14, 156);
+      PrintShrinkToFit_102F10(306, v15, (int)v14, 156);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
@@ -2473,7 +2473,7 @@ LABEL_10:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v7 = GetBuildItemName_B2FFA(v0);
       v8 = 13 * v70++ + 21;
-      sub_102F10(306, v8, (int)v7, 156);
+      PrintShrinkToFit_102F10(306, v8, (int)v7, 156);
       ++v70;
       v5 = 13;
       if ( !g_orion150 )   /* 1.50 B344B: nop */
@@ -2485,7 +2485,7 @@ LABEL_10:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v2 = GetBuildItemName_B2FFA(v0);
       v3 = 13 * v70++ + 21;
-      sub_102F10(306, v3, (int)v2, 156);
+      PrintShrinkToFit_102F10(306, v3, (int)v2, 156);
       ++v70;
       v4 = sub_BBC46(3, 1, 0);
       FlicDraw_12A478(235, 54, v4);
@@ -2576,7 +2576,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   v13 = (int16_t)sub_BDBB9(a1, a2);
   v7 = (char *)GetEString_CDF5C(211);
   sprintf(v15, v7, v13);
-  sub_102F10(306, 13 * *a3 + 21, (int)v15, 156);
+  PrintShrinkToFit_102F10(306, 13 * *a3 + 21, (int)v15, 156);
   v8 = (uint8_t*)colonies_192B18 + 361 * v17;
   ++*a3;
   if ( (int16_t)a2 == *(int16_t *)(v8 + 277) )
@@ -2593,7 +2593,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   }
   v10 = (char *)GetEString_CDF5C(v9);
   sprintf(v15, v10, v14);
-  sub_102F10(306, 13 * *a3 + 21, (int)v15, 156);
+  PrintShrinkToFit_102F10(306, 13 * *a3 + 21, (int)v15, 156);
   ++*a3;
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);

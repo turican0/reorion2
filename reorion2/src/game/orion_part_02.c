@@ -1163,7 +1163,7 @@ LABEL_5:
         goto LABEL_11;
       case -119:
         v54[v37] = 0;
-        v42 = sub_10F772(s4);
+        v42 = GetResearchFieldName_10F772(s4);
         goto LABEL_10;
       case -118:
         v54[v37] = 0;
@@ -1207,7 +1207,7 @@ LABEL_12:
 
 
 //----- (00024D30) --------------------------------------------------------
-int sub_24D30(char *a1, int a2, int a3)
+int DecodeMsgPlayer_24D30(char *a1, int a2, int a3)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1218,7 +1218,7 @@ int sub_24D30(char *a1, int a2, int a3)
 
 
 //----- (00024D4C) --------------------------------------------------------
-int sub_24D4C(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerNum_24D4C(char *a1, int a2, int a3, int a4)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1230,7 +1230,7 @@ int sub_24D4C(char *a1, int a2, int a3, int a4)
 
 
 //----- (00024D6A) --------------------------------------------------------
-int sub_24D6A(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1242,7 +1242,7 @@ int sub_24D6A(char *a1, int a2, int a3, int a4)
 
 
 //----- (00024D83) --------------------------------------------------------
-int sub_24D83(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerTech_24D83(char *a1, int a2, int a3, int a4)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1254,7 +1254,7 @@ int sub_24D83(char *a1, int a2, int a3, int a4)
 
 
 //----- (00024D9C) --------------------------------------------------------
-int sub_24D9C(char *a1, int a2, int a3, int a4, int a5)
+int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5)
 {
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
@@ -1267,7 +1267,7 @@ int sub_24D9C(char *a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00024DC5) --------------------------------------------------------
-int sub_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6)
+int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6)
 {
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
@@ -1281,7 +1281,7 @@ int sub_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (00024DF0) --------------------------------------------------------
-int sub_24DF0(char *a1, int a2, int a3, int a4)
+int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4)
 {
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
@@ -1303,7 +1303,7 @@ int sub_24DF0(char *a1, int a2, int a3, int a4)
    Posledni `push` lezi nejnize, je to tedy argument 1; sedi to i vyznamove -
    argument 1 jde do `itoa` a argument 5 do kontroly delky bufferu.
    Registrove argumenty: eax = buffer (nemeni se), edx = ebx = ecx = -1. */
-int DecodeMessageSimple_24E08(char *a1, int a2, int a3)
+int DecodeMsgNum_24E08(char *a1, int a2, int a3)
 {
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E08) */
   return DecodeMessage_24ACA(a1, -1, -1, -1, a2, -1, -1, -1, a3);
@@ -1312,7 +1312,7 @@ int DecodeMessageSimple_24E08(char *a1, int a2, int a3)
 
 
 //----- (00024E27) --------------------------------------------------------
-int sub_24E27(char *a1, int a2, int a3)
+int DecodeMsgStar_24E27(char *a1, int a2, int a3)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1323,7 +1323,7 @@ int sub_24E27(char *a1, int a2, int a3)
 
 
 //----- (00024E3E) --------------------------------------------------------
-int sub_24E3E(char *a1, int a2, int a3)
+int DecodeMsgField_24E3E(char *a1, int a2, int a3)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1334,7 +1334,7 @@ int sub_24E3E(char *a1, int a2, int a3)
 
 
 //----- (00024E54) --------------------------------------------------------
-int sub_24E54(char *a1, int a2)
+int DecodeMsgPlain_24E54(char *a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E54) */
@@ -1344,7 +1344,7 @@ int sub_24E54(char *a1, int a2)
 
 
 //----- (00024E73) --------------------------------------------------------
-int sub_24E73(char *a1, int a2, int a3, int a4, int a5)
+int DecodeMsgPlayerTechPlayer_24E73(char *a1, int a2, int a3, int a4, int a5)
 {
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
@@ -7144,7 +7144,7 @@ LABEL_11:
     SetFontStyleShadow_120CCB(2, (int)&unk_17D879);
     SetFontEffectColors_120DED(0, 0);
     strcpy(v23, (char *)(313 * curCombatUnit_1998F8 + combatUnits_192864));
-    sub_102F4F(59, 362, (int)v23, 88);
+    PrintShrinkToFitCentered_102F4F(59, 362, (int)v23, 88);
     sub_2D1ED(14, 376, curCombatUnit_1998F8, 88);
     DrawCombatInfoPanel_2CBCC(14, 376, curCombatUnit_1998F8);
     v15 = sub_2F445(curCombatUnit_1998F8, 15, 379);
@@ -8711,7 +8711,7 @@ int CombatAnimationTick_2F4EE(void)
     sub_128EDE(401, 362, 489, 374, 0, 199);
     SetFontStyleShadow_120CCB(1, (int)&unk_17D879);
     SetFontEffectColors_120DED(0, 0);
-    sub_102F4F(445, 365, (int)(intptr_t)WEAPON_NAME(0x7803, *(int16_t *)(intptr_t)(combatMissiles_192B14 + 26 * v_di)), 89);
+    PrintShrinkToFitCentered_102F4F(445, 365, (int)(intptr_t)WEAPON_NAME(0x7803, *(int16_t *)(intptr_t)(combatMissiles_192B14 + 26 * v_di)), 89);
     sub_3C539(401, 379, v_di, 89);
     word_1998F4 = -1;
     goto LABEL_2FAA7;
@@ -8748,7 +8748,7 @@ LABEL_2F916:
   v_to = v4C;
   while ( (*v_to++ = *v_from++) != 0 )
     ;
-  sub_102F4F(445, 362, (int)(intptr_t)v4C, 89);
+  PrintShrinkToFitCentered_102F4F(445, 362, (int)(intptr_t)v4C, 89);
   sub_2D1ED(400, 376, v24, 89);
   DrawCombatInfoPanel_2CBCC(400, 376, v24);
   sub_2F445(v24, 401, 379);

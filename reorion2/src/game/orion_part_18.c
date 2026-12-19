@@ -138,7 +138,7 @@ int ShowTechStolen_10D041(int a1, int a2)
   MarkBlock_1112EC(mainPool_192ED4, 0x7C830);
   SetAnimBuffer_12D7B7((int)(intptr_t)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 0x7C830));
   LoadLbxMessage_249F9(aBilltextLbx_2, 2, v3, 256);
-  sub_24E73(v3, currentPlayer_19999C, v2, (int16_t)a2, 256);
+  DecodeMsgPlayerTechPlayer_24E73(v3, currentPlayer_19999C, v2, (int16_t)a2, 256);
   ShowTechBreakthrough_10D31C(GetSpyReportLbxName_1034CB(), 1, &v2, v3);
   SetAnimBufferToBackPage_12D78E();
   ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -155,7 +155,7 @@ int ShowTechTaken_10D0DA(int16_t *a1, int a2, int a3)
   MarkBlock_1112EC(mainPool_192ED4, 0x7C830);
   SetAnimBuffer_12D7B7((int)(intptr_t)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 0x7C830));
   LoadLbxMessage_249F9(aBilltextLbx_2, 3, v3, 256);
-  sub_24E27(v3, (int16_t)a3, 256);
+  DecodeMsgStar_24E27(v3, (int16_t)a3, 256);
   ShowTechBreakthrough_10D31C(GetTheftReportLbxName_103521(), (uint16_t)a2, a1, v3);
   SetAnimBufferToBackPage_12D78E();
   ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -176,13 +176,13 @@ int ShowTechCaptured_10D167(int a1, int a2)
   if ( g_orion150 && *Hook150_Eseg(0x23F0DA) != 1 )   /* 1.50 10D1A3: sub_1E2A9D - record 3, the value dword 1E2A5E */
   {
     LoadLbxMessage_249F9(aBilltextLbx_2, 3, v2, 256);
-    sub_24E27(v2, *(int32_t *)Hook150_Ecode(0x1E2A5E), 100);
+    DecodeMsgStar_24E27(v2, *(int32_t *)Hook150_Ecode(0x1E2A5E), 100);
     ShowTechBreakthrough_10D31C(GetTheftReportLbxName_103521(), 1, &v3, v2);
   }
   else
   {
   LoadLbxMessage_249F9(aBilltextLbx_2, 0, v2, 256);
-  sub_24D83(v2, currentPlayer_19999C, v3, 256);
+  DecodeMsgPlayerTech_24D83(v2, currentPlayer_19999C, v3, 256);
   ShowTechBreakthrough_10D31C(sub_103428((int16_t)a1), 1, &v3, v2);
   }
   SetAnimBufferToBackPage_12D78E();
@@ -219,7 +219,7 @@ void ShowResearchCompleted_10D1FC( int a1)
   curPlayerPtr_192BD8 = v2;
   if ( *(_BYTE *)(v2 + 801) )
   {
-    sub_10F772(*(uint8_t *)(v2 + 801));
+    GetResearchFieldName_10F772(*(uint8_t *)(v2 + 801));
     v4 = curPlayerPtr_192BD8;
     v5 = 0;
     v16 = (char *)&off_17D904 + 23 * *(uint8_t *)(curPlayerPtr_192BD8 + 801) + 10;
@@ -238,7 +238,7 @@ void ShowResearchCompleted_10D1FC( int a1)
   if ( v3 )
   {
     LoadLbxMessage_249F9(aBilltextLbx_2, 1, (char *)v9, 250);
-    sub_24E3E((char *)v9, *(uint8_t *)(curPlayerPtr_192BD8 + 801), 250);   /* wave 182: 0x10D2B9 */
+    DecodeMsgField_24E3E((char *)v9, *(uint8_t *)(curPlayerPtr_192BD8 + 801), 250);   /* wave 182: 0x10D2B9 */
   }
   else
   {
@@ -538,7 +538,7 @@ void sub_10DB17(int a1, int a2, unsigned int a3)
     ++v4;
   while ( *v4 );
   strcpy(v4, v3);
-  sub_102F10(v5, a2, (int)v7, 213);
+  PrintShrinkToFit_102F10(v5, a2, (int)v7, 213);
 }
 // 17A3A0: using guessed type int16_t word_17A3A0;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
@@ -1379,7 +1379,7 @@ void sub_10ED00(int a1)
       v8 = 0;
     }
     SetFontStyle_120BB5(4, (int)v2);
-    sub_102F10(*(_WORD *)a1, *(_WORD *)(a1 + 2) + 21, a1 + 9, 218);
+    PrintShrinkToFit_102F10(*(_WORD *)a1, *(_WORD *)(a1 + 2) + 21, a1 + 9, 218);
     SetFontStyle_120BB5(3, (int)v2);
     v9 = 0;
     PrintRight_1210B7(*(_WORD *)a1 + 212, *(_WORD *)(a1 + 2) + 2, a1 + 87);
@@ -1410,7 +1410,7 @@ void sub_10ED00(int a1)
       SetFontStyle_120BB5(3, (int)v4);
       v5 = *(_WORD *)(a1 + 2 * v3 + 366);
       v6 = v7 + (v3++ << 6);
-      sub_102F10(*(_WORD *)(a1 + 364), v5, v6, 208);
+      PrintShrinkToFit_102F10(*(_WORD *)(a1 + 364), v5, v6, 208);
     }
     while ( v3 < (int)*(uint8_t *)(a1 + 107) );
   }
@@ -1431,12 +1431,12 @@ int sub_10EE6F(int result)
   if ( result && *(_BYTE *)(result + 6) && *(_WORD *)(result + 81) )
   {
     SetFontStyle_120BB5(4, (int)&unk_1AD5AC);
-    sub_102F10(*(_WORD *)v1, *(_WORD *)(v1 + 2) + 21, v1 + 9, 218);
+    PrintShrinkToFit_102F10(*(_WORD *)v1, *(_WORD *)(v1 + 2) + 21, v1 + 9, 218);
     SetFontStyle_120BB5(3, (int)&unk_1AD5AC);
     PrintRight_1210B7(*(_WORD *)v1 + 212, *(_WORD *)(v1 + 2) + 2, v1 + 87);
     v2 = *(uint16_t *)(v1 + 7);
     if ( v2 < *(uint8_t *)(v1 + 107) )
-      sub_102F10(*(_WORD *)(v1 + 364), *(_WORD *)(v1 + 2 * v2 + 366), v1 + 108 + (v2 << 6), 208);
+      PrintShrinkToFit_102F10(*(_WORD *)(v1 + 364), *(_WORD *)(v1 + 2 * v2 + 366), v1 + 108 + (v2 << 6), 208);
     return DrawFrame_1297C3(*(_WORD *)v1 - 2, *(_WORD *)(v1 + 2) + 18, 218, 82, 1, (uint8_t)byte_1AD6BB);
   }
   return result;
@@ -1676,7 +1676,7 @@ int sub_10F089(int a1, int a2)
       memcpy(v23, v17, 6);   /* 10F3A4: movsd / movsw - the 6-byte format into one buffer */
       sprintf(v27, v23, *(_DWORD *)(v21 + 83));
       v18 = v26;
-      v19 = sub_10F772(v31);
+      v19 = GetResearchFieldName_10F772(v31);
       ++v32;
       strcpy(v18, v19);
     }
@@ -1771,7 +1771,7 @@ void sub_10F49B(int a1, unsigned int a2)
     }
     v5 = *(_BYTE *)(v4 + curPlayerPtr_192BD8 + 196);
     *(_BYTE *)(v3 + 71) = v4;
-    strcpy(v11, sub_10F772((uint8_t)v4));
+    strcpy(v11, GetResearchFieldName_10F772((uint8_t)v4));
     if ( *(uint8_t *)(curPlayerPtr_192BD8 + 801) == v4 )
     {
       v5 = 4;
@@ -1898,7 +1898,7 @@ void DrawResearchCost_10F62F(int a1, int a2)
 
 
 //----- (0010F772) --------------------------------------------------------
-char *sub_10F772( int a1)
+char *GetResearchFieldName_10F772( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 < 75 )
