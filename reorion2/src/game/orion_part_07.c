@@ -3646,7 +3646,7 @@ void sub_7DA13()
   SetPageOff_124D41();
   DrawMainScreen_84E9D();
   sub_12E148(22, 22, 527, 421, dword_19C150);
-  sub_90006(22, 22, 527, 421);
+  ShadeRectClipped_90006(22, 22, 527, 421);
   CopyOffToBack_124DEC();
   sub_124C08();
 }
@@ -11563,7 +11563,7 @@ LABEL_207:
         i = 421;
         v5 = 527;
         ReleaseBlock_1113CC(mainPool_192ED4, 22);
-        sub_90006(22, 22, 527, 421);
+        ShadeRectClipped_90006(22, 22, 527, 421);
         CopyOffToBack_124DEC();
         sub_124C08();
         AssignAutoFunction_1191CA((int)sub_84BCE, 1);

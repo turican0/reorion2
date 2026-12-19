@@ -1012,7 +1012,7 @@ void sub_65539(int a1, int a2, int16_t *a3)
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
   SetPageOff_124D41();
-  sub_90006(0, 0, a2, 0);   /* wave 184: 6557A - ebx = a2; ecx comes from the (unknown) caller */
+  ShadeRectClipped_90006(0, 0, a2, 0);   /* wave 184: 6557A - ebx = a2; ecx comes from the (unknown) caller */
   CopyOffToBack_124DEC();
 }
 
@@ -1577,7 +1577,7 @@ void sub_6603E(int16_t *a1)
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
   SetPageOff_124D41();
-  sub_90006(0, 0, 639, 479);
+  ShadeRectClipped_90006(0, 0, 639, 479);
   CopyOffToBack_124DEC();
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
@@ -2987,7 +2987,7 @@ void *sub_67E50()
   DisableClipping_12B65C();
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
-  sub_90006(0, 0, 639, 479);
+  ShadeRectClipped_90006(0, 0, 639, 479);
   return CopyOffToBack_124DEC();
 }
 
@@ -3549,7 +3549,7 @@ int16_t sub_68755(int16_t *a1)
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
   SetPageOff_124D41();
-  sub_90006(0, 0, 639, 479);
+  ShadeRectClipped_90006(0, 0, 639, 479);
   CopyOffToBack_124DEC();
   sub_68413();
   v3 = GetScrollThumbPos_A00F1((_WORD *)dword_1975C4);
@@ -4307,7 +4307,7 @@ void ChooseWeaponArc_69583()
   v8 = 639;
   MarkPaletteChanged_1318D4(0, 255);
   SetPageOff_124D41();
-  sub_90006(0, 0, 639, 479);
+  ShadeRectClipped_90006(0, 0, 639, 479);
   CopyOffToBack_124DEC();
   ClearFields_11C2F0();
   sub_64B94((int)&v42, (int)&v47, 639);

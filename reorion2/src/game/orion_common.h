@@ -3182,8 +3182,8 @@ void sub_8FE88(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int16_t *
 void sub_8FF08( int a1, int a2, int a3, int a4, int a5, int a6, int16_t *a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_8FF7E( int a1, int a2, int a3, int a4, int a5, int a6, unsigned int a7, unsigned int a8, int16_t *a9);
 void sub_8FF7E( int a1, int a2, int a3, int a4, int a5, int a6, unsigned int a7, unsigned int a8, int16_t *a9);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_90006( int a1, int a2, int a3, int a4);
-extern char sub_90006();
+// plna signatura: char ShadeRectClipped_90006( int a1, int a2, int a3, int a4);
+extern char ShadeRectClipped_90006();
 // plna signatura: int sub_90089( int a1, int a2, int a3, int a4);
 extern int sub_90089();
 // plna signatura: int sub_900CE(int a1, int a2, int a3, int a4);
@@ -7654,10 +7654,10 @@ extern char sub_129399();
 extern char PutPixel_12972D();
 // plna signatura: int DrawFrame_1297C3( int a1, int a2, int a3, int a4, int a5, int a6);
 extern int DrawFrame_1297C3();
-// plna signatura: char sub_1298DE( int a1, int a2, int a3, int a4);
-extern char sub_1298DE();
-// plna signatura: char sub_12991D(int a1, int a2, int a3, int a4, int a5);
-extern char sub_12991D();
+// plna signatura: char ShadeRect_1298DE( int a1, int a2, int a3, int a4);
+extern char ShadeRect_1298DE();
+// plna signatura: char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5);
+extern char RemapRect_12991D();
 // plna signatura: char sub_129B84( int a1, int a2, int a3, int a4, unsigned int a5, uint8_t *a6, int a7, int a8, int a9);
 char sub_129B84( int a1, int a2, int a3, int a4, unsigned int a5, uint8_t *a6, int a7, int a8, int a9);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *sub_129C88();
@@ -11691,7 +11691,7 @@ unsigned int sub_8FE65(char *a1, const char *a2);
 void sub_8FE88(int a1, int16_t a2, int a3, int16_t a4, int a5, int a6, int16_t a7, int16_t *a8);
 void sub_8FF08(int16_t a1, int16_t a2, int16_t a3, int16_t a4, char a5, char a6, int16_t *a7);
 void sub_8FF7E(int16_t a1, int16_t a2, int16_t a3, int16_t a4, char a5, char a6, uint8_t a7, uint8_t a8, int16_t *a9);
-char sub_90006(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
+char ShadeRectClipped_90006(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
 int sub_90089(int16_t a1, int16_t a2, char a3, int a4);
 int sub_900CE(int a1, int a2, char a3, int a4);
 void sub_90184(int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint8_t a5, uint8_t a6, uint8_t a7);
@@ -13907,8 +13907,8 @@ int sub_129130(int a1, int a2, int a3, int a4, int16_t a5, int16_t a6, int16_t a
 char sub_129399(int a1, int a2, int a3, int a4, int a5, int16_t a6, int16_t a7);
 char PutPixel_12972D(int16_t a1, int16_t a2, char a3);
 int DrawFrame_1297C3(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6);
-char sub_1298DE(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
-char sub_12991D(int a1, int a2, int a3, int a4, int16_t a5);
+char ShadeRect_1298DE(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
+char RemapRect_12991D(int a1, int a2, int a3, int a4, int16_t a5);
 char sub_129B84(int16_t a1, int16_t a2, int16_t a3, int16_t a4, unsigned int a5, uint8_t *a6, int16_t a7, int a8, int a9);
 // int memset(_DWORD, _DWORD, _DWORD); weak
 void *sub_129C88();

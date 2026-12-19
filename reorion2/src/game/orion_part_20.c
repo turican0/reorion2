@@ -1673,7 +1673,7 @@ char sub_12E8D4(int16_t *a1, int16_t *a2, int a3)
     v6 = a1 + 8;
     sub_12E0B2((int)a1, a2);
   }
-  return sub_147E23(v5, (int)&byte_1BA358[256 * a3], v6, v7, v8);
+  return sub_147E23(v5, (int)&remapTables_1BA358[256 * a3], v6, v7, v8);
 }
 // 1BC2A8: using guessed type int curFlic_1BC2A8;
 
@@ -3412,7 +3412,7 @@ _DWORD *sub_132065(int a1)
 //----- (0013209C) --------------------------------------------------------
 _BYTE *sub_13209C(_BYTE *a1)
 {
-  MemCopy_12779E(a1, byte_1BA358, 0x1000u);
+  MemCopy_12779E(a1, remapTables_1BA358, 0x1000u);
   return MemCopy_12779E(a1 + 4096, byte_1BA318, 0x40u);
 }
 
@@ -3420,7 +3420,7 @@ _BYTE *sub_13209C(_BYTE *a1)
 //----- (001320E9) --------------------------------------------------------
 _BYTE *sub_1320E9(_BYTE *a1)
 {
-  MemCopy_12779E(byte_1BA358, a1, 0x1000u);
+  MemCopy_12779E(remapTables_1BA358, a1, 0x1000u);
   return MemCopy_12779E(byte_1BA318, a1 + 4096, 0x40u);
 }
 
@@ -4139,7 +4139,7 @@ char sub_133237()
                ((uint8_t)byte_1BA318[4 * j] * (uint8_t)byte_1BA31A[4 * j]
               + (100 - (uint8_t)byte_1BA318[4 * j]) * (uint8_t)byte_1BB35A[4 * i])
              / 100);
-        byte_1BA358[256 * j + i] = sub_1338C9(
+        remapTables_1BA358[256 * j + i] = sub_1338C9(
                                      ((uint8_t)byte_1BA318[4 * j] * (uint8_t)byte_1BA319[4 * j]
                                     + (100 - (uint8_t)byte_1BA318[4 * j]) * (uint8_t)byte_1BB359[4 * i])
                                    / 100,
@@ -4151,9 +4151,9 @@ char sub_133237()
       else
       {
         if ( !byte_1BA318[4 * j] )
-          byte_1BA358[256 * j + i] = i;
+          remapTables_1BA358[256 * j + i] = i;
         if ( byte_1BA318[4 * j] == 100 )
-          byte_1BA358[256 * j + i] = sub_1338C9(byte_1BA319[4 * j], byte_1BA31A[4 * j], byte_1BA31B[4 * j]);
+          remapTables_1BA358[256 * j + i] = sub_1338C9(byte_1BA319[4 * j], byte_1BA31A[4 * j], byte_1BA31B[4 * j]);
       }
     }
     result = i;

@@ -1629,7 +1629,7 @@ int (*dword_1B9210)(_DWORD); // weak
 // + byte_1BA31B[61], takze `byte_1BA318[4*j]` pro j>0 cetlo mimo objekt.
 // ZMERENO: sub_133237 pak volalo sub_1338C9 s a1 = 139 misto <= 63, coz
 // v sub_1338C9 dalo `dword_1BB914[129]` = daleko za 65prvkovou tabulkou kosu.
-// VLNA 89: 4096, ne 4092 - indexuje se `byte_1BA358[256 * j + i]` pro j < 16
+// VLNA 89: 4096, ne 4092 - indexuje se `remapTables_1BA358[256 * j + i]` pro j < 16
 // a i < 256, tedy az na prvek 4095. Blok konci az na 0x1BB358 (paleta).
 // VLNA 15: puvodne "char byte_1BB358[]" (nedokoncene pole). LoadPalette_1205E6
 // do nej kopiruje 1024 bajtu (paletova/barevna tabulka 0x1BB358..0x1BB758).

@@ -7588,14 +7588,14 @@ int DrawFrame_1297C3( int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (001298DE) --------------------------------------------------------
-char sub_1298DE( int a1, int a2, int a3, int a4)
+char ShadeRect_1298DE( int a1, int a2, int a3, int a4)
 {
-  return sub_12991D(a1, a2, a3, a4, 0);
+  return RemapRect_12991D(a1, a2, a3, a4, 0);
 }
 
 
 //----- (0012991D) --------------------------------------------------------
-char sub_12991D(int a1, int a2, int a3, int a4, int a5)
+char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5)
 {
   int v5 = 0; // eax
   int v6 = 0; // eax
@@ -7658,7 +7658,7 @@ char sub_12991D(int a1, int a2, int a3, int a4, int a5)
              + 4 * ((uint64_t)(int16_t)v19 >> 32))) >> 2;
   if ( v10 == v11 )
     return sub_147723(
-             (int)&byte_1BA358[256 * a5],
+             (int)&remapTables_1BA358[256 * a5],
              (_BYTE *)((int16_t)v17 + HIDWORD(qword_184530) * (int16_t)v16 + drawPage_1BB904),
              (int16_t)v19 - (int16_t)v17 + 1,
              (int16_t)v18 - (int16_t)v16 + 1);
@@ -7670,15 +7670,15 @@ char sub_12991D(int a1, int a2, int a3, int a4, int a5)
   if ( v12 == 4 )
   {
     if ( v11 - v10 != 1 )
-      result = sub_147760((int)byte_1BA358, (_BYTE *)(v14 + 4 * v10 + drawPage_1BB904), v11 - v10, v15);
+      result = sub_147760((int)remapTables_1BA358, (_BYTE *)(v14 + 4 * v10 + drawPage_1BB904), v11 - v10, v15);
   }
   else
   {
-    sub_147723((int)byte_1BA358, (_BYTE *)(drawPage_1BB904 + v14 + (int16_t)v17), v12, v15);
-    result = sub_147760((int)byte_1BA358, (_BYTE *)(v14 + 4 * v10 + 4 + drawPage_1BB904), v11 - v10 - 1, v15);
+    sub_147723((int)remapTables_1BA358, (_BYTE *)(drawPage_1BB904 + v14 + (int16_t)v17), v12, v15);
+    result = sub_147760((int)remapTables_1BA358, (_BYTE *)(v14 + 4 * v10 + 4 + drawPage_1BB904), v11 - v10 - 1, v15);
   }
   if ( v13 )
-    return sub_147723((int)byte_1BA358, (_BYTE *)(v14 + 4 * v11 + drawPage_1BB904), v13, v15);
+    return sub_147723((int)remapTables_1BA358, (_BYTE *)(v14 + 4 * v11 + drawPage_1BB904), v13, v15);
   return result;
 }
 // 184530: using guessed type int64_t qword_184530;
@@ -7704,13 +7704,13 @@ char sub_129B84( int a1, int a2, int a3, int a4,
   }
   else if ( a5 <= 3 )
   {
-    LOBYTE(a1) = sub_12991D(a1, a2, a3, a4, 0);
+    LOBYTE(a1) = RemapRect_12991D(a1, a2, a3, a4, 0);
   }
   else if ( a5 >= 0xF )
   {
     if ( a5 <= 0xF )
     {
-      LOBYTE(a1) = sub_12991D(a1, a2, a3, a4, *a6);
+      LOBYTE(a1) = RemapRect_12991D(a1, a2, a3, a4, *a6);
     }
     else if ( a5 == 16 )
     {

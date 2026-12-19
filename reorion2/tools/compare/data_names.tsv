@@ -112,6 +112,7 @@ dword_1B9204	mouseList_1B9204
 word_1B921C	clickX_1B921C
 word_1B921E	clickY_1B921E
 dword_1B9E34	randomSeed_1B9E34
+byte_1BA358	remapTables_1BA358
 dword_1BB8FC	backPage_1BB8FC
 dword_1BB904	drawPage_1BB904
 dword_1BB90C	offPage_1BB90C

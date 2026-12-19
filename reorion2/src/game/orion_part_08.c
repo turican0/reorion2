@@ -1813,14 +1813,14 @@ void sub_8AB6D()
   DrawMainScreenFrame_84A95(0);
   MarkPaletteChanged_1318D4(0, 255);
   sub_133237();
-  sub_90006(0, 0, 21, 479);
-  sub_90006(0, 0, 639, 21);
-  sub_90006(527, 0, 639, 479);
+  ShadeRectClipped_90006(0, 0, 21, 479);
+  ShadeRectClipped_90006(0, 0, 639, 21);
+  ShadeRectClipped_90006(527, 0, 639, 479);
   v1 = 479;
   v2 = 527;
   i = 421;
   v4 = 0;
-  sub_90006(21, 421, 527, 479);
+  ShadeRectClipped_90006(21, 421, 527, 479);
   CopyOffToBack_124DEC();
   byte_199F09 = -1;
   while ( !v4 )
@@ -5841,7 +5841,7 @@ int sub_8F055( int a1, int a2, int a3, int a4, unsigned int a5)
   v5 = a1 + 2;
   v8[0] = a5;
   v8[3] = a5 + 3;
-  sub_90006(a1 + 3, a2 + 3, a1 + 2 + v7 - 1, a2 + 2 + a4 - 1);
+  ShadeRectClipped_90006(a1 + 3, a2 + 3, a1 + 2 + v7 - 1, a2 + 2 + a4 - 1);
   return sub_8F0BD(v5, a2 + 2, v7, a4, v8);
 }
 
@@ -6967,7 +6967,7 @@ void sub_8FF7E( int a1, int a2, int a3, int a4, int a5, int a6, unsigned int a7,
 
 
 //----- (00090006) --------------------------------------------------------
-char sub_90006( int a1, int a2, int a3, int a4)
+char ShadeRectClipped_90006( int a1, int a2, int a3, int a4)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
@@ -6984,7 +6984,7 @@ char sub_90006( int a1, int a2, int a3, int a4)
     if ( a4 > (int16_t)dword_1BBA52 )
       a4 = dword_1BBA52;
   }
-  return sub_12991D(a1, a2, a3, a4, 0);
+  return RemapRect_12991D(a1, a2, a3, a4, 0);
 }
 // 1845D8: using guessed type int16_t clippingEnabled_1845D8;
 // 1BBA4A: using guessed type int dword_1BBA4A;

@@ -7258,7 +7258,7 @@ void *sub_CF0D9()
     redrawBackground_182ACA = 1;
     CallStoredFunction_107C2(dword_1A722C);
     v1 = (_WORD *)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
-    sub_1298DE(3, 330, *v1 + 1, 473);
+    ShadeRect_1298DE(3, 330, *v1 + 1, 473);
     dword_183550 = LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
     FlicDraw_12A478(2, 329, dword_183550);
     v4 = 0;

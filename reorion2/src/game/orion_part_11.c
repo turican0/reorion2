@@ -2623,7 +2623,7 @@ void DrawBuildListScreen_B3CF7()
     FlicUnpackIfNeeded_12B79D(dword_19DD98[0]);
     MarkPaletteChanged_1318D4(0, 255);
     sub_133237();
-    sub_1298DE(202, 304, 463, 470);
+    ShadeRect_1298DE(202, 304, 463, 470);
     FlicDraw_12A478(0, 0, dword_19DD98[0]);
     v3 = GetPlanetName_77B28(*(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2));
     v1 = (char *)GetEString_CDF5C(210);
@@ -6453,7 +6453,7 @@ void DrawAttackSummary_B8BC7()
   v1 = 0;
   if ( redrawBackground_182ACA )
   {
-    sub_1298DE(2, 41, 259, 184);
+    ShadeRect_1298DE(2, 41, 259, 184);
     FlicDraw_12A478(1, 40, dword_19F36C);
     SetPlayerColorFont_BAF3C(2u, *(_BYTE *)dword_19F378);
     v0 = GetEString_CDF5C(187);
@@ -6477,7 +6477,7 @@ void DrawDefenseSummary_B8C8B()
   v1 = 0;
   if ( redrawBackground_182ACA )
   {
-    sub_1298DE(379, 41, 638, 184);
+    ShadeRect_1298DE(379, 41, 638, 184);
     FlicDraw_12A478(378, 40, dword_19F36C);
     SetPlayerColorFont_BAF3C(2u, *(_BYTE *)dword_19F37C);
     v0 = GetEString_CDF5C(256);

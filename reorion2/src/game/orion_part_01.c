@@ -9533,7 +9533,7 @@ void DrawStarSystemChoice_1C7E8(int a1, int a2, int a3, int a4, int a5)
 void sub_1C873( int a1)
 {
   DrawFrame_1297C3(9, 170, 182, 112, 1, 251);
-  sub_1298DE(10, 171, 190, 280);
+  ShadeRect_1298DE(10, 171, 190, 280);
   DrawGalaxyMinimap_90C4F(171, 10, a1, 180, 110, 0, 0, 0, 0, 4, 0, 0);
 }
 
@@ -11130,7 +11130,7 @@ LABEL_6:
   {
     v6 = word_19AA58;
     a4 = (int16_t)(word_19AA56 + word_19AA5A);
-    LOBYTE(v10) = sub_1298DE(word_19AA5A, word_19AA58, a4, word_19AA5C + word_19AA58 - 1);
+    LOBYTE(v10) = ShadeRect_1298DE(word_19AA5A, word_19AA58, a4, word_19AA5C + word_19AA58 - 1);
   }
   TogglePagesWithAudio_1077D(0, v6, a4, a5);
   ReleaseTime_12C2C6(2);
@@ -11968,7 +11968,7 @@ char sub_200C3(int16_t *a1, int a2, int a3, int a4)
       a4 = (int16_t)(word_19AA5C + word_19AA58 - 1);
       v7 = word_19AA58;
       a3 = (int16_t)(word_19AA56 + word_19AA5A);
-      LOBYTE(v8) = sub_1298DE(word_19AA5A, word_19AA58, a3, a4);
+      LOBYTE(v8) = ShadeRect_1298DE(word_19AA5A, word_19AA58, a3, a4);
       TogglePagesWithAudio_1077D(0, v7, a3, a1);
       result = ReleaseTime_12C2C6(2);
     }

@@ -1280,7 +1280,7 @@ int sub_BD26C()
     v3 = leaders_1930DC + 59 * *(char *)(currentPlayer_19999C + 113 * dword_19F7B8 + stars_19306C + 66);
     if ( *(char *)(v3 + 55) <= 0 )
     {
-      sub_1298DE(550, 433, 623, 442);
+      ShadeRect_1298DE(550, 433, 623, 442);
       v5 = (_BYTE *)(59 * *(char *)(113 * dword_19F7B8 + stars_19306C + currentPlayer_19999C + 66) + leaders_1930DC);
     }
     else
@@ -1319,7 +1319,7 @@ void sub_BD3E3()
 
   if ( redrawBackground_182ACA )
   {
-    sub_1298DE(0, 0, 640, 150);
+    ShadeRect_1298DE(0, 0, 640, 150);
     if ( (int16_t)FindPickedColonist_B9AD7(curColony_19F7A8) == -1 )
       v0 = 3;
     else
@@ -1465,7 +1465,7 @@ int PrintBottomMessage_BD727(int a1)
   SetFontEffectColors_120DED(80, 80);
   SetColonyFont_BB04E(3u);
   v2 = MeasureTextWidth_103971(640, a1, 0);
-  sub_1298DE(319 - v2 / 2 - 10, 463, v2 / 2 + 329, 478);
+  ShadeRect_1298DE(319 - v2 / 2 - 10, 463, v2 / 2 + 329, 478);
   return PrintCentered_1210FD(319, 467, a1);
 }
 // 103971: using guessed type int MeasureTextWidth_103971(_DWORD, _DWORD, _DWORD);
