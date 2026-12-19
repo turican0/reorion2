@@ -2090,7 +2090,7 @@ LABEL_113:
         *(_DWORD *)(a3 - 8) = 2 * v24;
         v37 = *(_DWORD *)(a3 - 8);
         a1 = Random_1247A0(8) + v37;
-        v38 = a1 * sub_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2));
+        v38 = a1 * GetColonyResearch_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a2));
         *(int16_t *)((char *)&word_19ABA9 + 9 * a2) = v38;
         *(int16_t *)((char *)&word_19ABAB + 9 * a2) = v38;
         if ( v38 < 1 )
@@ -2135,7 +2135,7 @@ LABEL_106:
             HIWORD(a1) = HIWORD(((int)(intptr_t)planets_1930D4));
             v43 = *(int16_t *)(((int)(intptr_t)planets_1930D4) + 17 * v42);
             if ( v43 != -1 )
-              *(int16_t *)((char *)&word_19ABA9 + 9 * a2) += sub_23B64(v43);
+              *(int16_t *)((char *)&word_19ABA9 + 9 * a2) += GetColonyResearch_23B64(v43);
           }
           ++a4;
         }
@@ -2522,7 +2522,7 @@ LABEL_45:
         case 16:
           if ( randomEventStatus_19ABA5[9 * a4] == 6 )
             continue;
-          *(int16_t *)((char *)&word_19ABA9 + 9 * a4) -= sub_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4));
+          *(int16_t *)((char *)&word_19ABA9 + 9 * a4) -= GetColonyResearch_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4));
           UpdateColony_E2A70(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4), 9 * a4);
           if ( *(int16_t *)((char *)&word_19ABA9 + 9 * a4) > 0 )
             JUMPOUT(0x20E7B);
@@ -2612,7 +2612,7 @@ LABEL_94:
               v30 = v29;
               if ( v29 != -1 )
               {
-                *(int16_t *)((char *)&word_19ABA9 + 9 * a4) -= sub_23B64(v29);
+                *(int16_t *)((char *)&word_19ABA9 + 9 * a4) -= GetColonyResearch_23B64(v29);
                 UpdateColony_E2A70(v30, a3);
               }
             }

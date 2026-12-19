@@ -2132,7 +2132,7 @@ void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   sub_10011B();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
-  sub_E5408();
+  UpdateAllStarSummaries_E5408();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   sub_101E77();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -12453,7 +12453,7 @@ LABEL_41:
         case 16:
           if ( randomEventStatus_19ABA5[9 * i] == 6 )
             continue;
-          *(int16_t *)((char *)&word_19ABA9 + 9 * i) -= sub_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i));
+          *(int16_t *)((char *)&word_19ABA9 + 9 * i) -= GetColonyResearch_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i));
           UpdateColony_E2A70(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i), a1);
           if ( *(int16_t *)((char *)&word_19ABA9 + 9 * i) <= 0 )
           {
@@ -12561,7 +12561,7 @@ LABEL_93:
               v32 = v31;
               if ( v31 != -1 )
               {
-                *(int16_t *)((char *)&word_19ABA9 + 9 * i) -= sub_23B64(v31);
+                *(int16_t *)((char *)&word_19ABA9 + 9 * i) -= GetColonyResearch_23B64(v31);
                 UpdateColony_E2A70(v32, a1);
               }
             }
@@ -13803,7 +13803,7 @@ LABEL_159:
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7) = a1;
           v61 = 2 * v26;
           v41 = Random_1247A0(8u) + 2 * v26;
-          v42 = v41 * sub_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7));
+          v42 = v41 * GetColonyResearch_23B64(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * v7));
           *(int16_t *)((char *)&word_19ABA9 + 9 * v7) = v42;
           *(int16_t *)((char *)&word_19ABAB + 9 * v7) = v42;
           if ( v42 < 1 )
@@ -13846,7 +13846,7 @@ LABEL_152:
             {
               v47 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v46);
               if ( v47 != -1 )
-                *(int16_t *)((char *)&word_19ABA9 + 9 * v7) += sub_23B64(v47);
+                *(int16_t *)((char *)&word_19ABA9 + 9 * v7) += GetColonyResearch_23B64(v47);
             }
             ++i;
           }

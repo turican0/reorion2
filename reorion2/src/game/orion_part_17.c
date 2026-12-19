@@ -1522,7 +1522,7 @@ int MeasureTextHeightAlt_103CAF( int a1, int a2)
 
 
 //----- (00103CD6) --------------------------------------------------------
-int sub_103CD6( int a1, int a2, int a3)
+int MeasureWrappedTextHeight_103CD6( int a1, int a2, int a3)
 {
   int v3; // eax
 

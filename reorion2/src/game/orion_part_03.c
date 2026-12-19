@@ -6196,7 +6196,7 @@ int16_t sub_3FCD8(int a1, int a2, int a3, _BYTE *a4)
 
 
 //----- (0003FDAA) --------------------------------------------------------
-int16_t sub_3FDAA(int a1, int a2)
+int16_t ShowMessageBoxSimple_3FDAA(int a1, int a2)
 {
   return ShowMessageBox_A5EBF(a1, a2, 0);
 }

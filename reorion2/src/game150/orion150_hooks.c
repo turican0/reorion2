@@ -1700,7 +1700,7 @@ int Hook150_1E17F0(int16_t *a1, int16_t *a2)
 }
 
 //----- (001E4AC3) --------------------------------------------------------
-/* AFF78: the qsort comparator sub_AFEE0 becomes sub_1EAFEB */
+/* AFF78: the qsort comparator CompareTechNames_AFEE0 becomes sub_1EAFEB */
 int Hook150_1E4AC3(int16_t *a1, int16_t *a2)
 {
   return sub_1E4AC3(a1, a2);

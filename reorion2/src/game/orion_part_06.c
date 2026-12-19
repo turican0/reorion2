@@ -5605,7 +5605,7 @@ _BOOL1 sub_78457( int a1, int a2)
 
 
 //----- (00078477) --------------------------------------------------------
-int16_t *sub_78477( int a1)
+int16_t *GetPlayerNameStr_78477( int a1)
 {
   char v2[20]; // [esp+0h] [ebp-14h] BYREF
 

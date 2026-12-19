@@ -52,7 +52,7 @@ int sub_79E8D( int a1)
 
 
 //----- (00079F05) --------------------------------------------------------
-int sub_79F05(unsigned int a1)
+int RandomPreserveSeed_79F05(unsigned int a1)
 {
   int v2; // edx
 
@@ -8105,7 +8105,7 @@ int sub_82D9B()
 
 
 //----- (00082DC8) --------------------------------------------------------
-int sub_82DC8(_WORD *a1, _WORD *a2)
+int WorldToMapCoords_82DC8(_WORD *a1, _WORD *a2)
 {
   int result; // eax
 
@@ -12004,7 +12004,7 @@ void sub_879BC(int a1, int a2, unsigned int a3)
   else
   {
     sub_7A00A(v5, 0, a3);
-    v6 = sub_78477(v4);
+    v6 = GetPlayerNameStr_78477(v4);
     sprintf(v9, "%s (%s)", (char *)(stars_19306C + 113 * selectedStar_199960), (char *)v6);
   }
   SetFontStyle_120BB5(2, (int)v10);

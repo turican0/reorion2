@@ -4664,7 +4664,7 @@ LABEL_81:
 
 
 //----- (00069E2F) --------------------------------------------------------
-int sub_69E2F( int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawFrameRect_69E2F( int a1, int a2, int a3, int a4, int a5, int a6)
 {
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */

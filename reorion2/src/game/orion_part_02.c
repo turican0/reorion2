@@ -275,7 +275,7 @@ int sub_23B28( int a1)
 
 
 //----- (00023B64) --------------------------------------------------------
-int16_t sub_23B64( int a1)
+int16_t GetColonyResearch_23B64( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 235);
@@ -442,7 +442,7 @@ int sub_23DA0( int a1)
 
 
 //----- (00023DFE) --------------------------------------------------------
-bool sub_23DFE( int a1)
+bool IsColonyResearchBlocked_23DFE( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC35 == 2 || byte_19AC35 == 6) && a1 == word_19AC37

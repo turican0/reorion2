@@ -108,9 +108,9 @@ char sub_93D8E( int a1, _WORD *a2, _WORD *a3)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = a1;
-  v6 = sub_97A2D(currentPlayer_19999C, a1);   /* 93DAA */
+  v6 = GetLeaderHireCost_97A2D(currentPlayer_19999C, a1);   /* 93DAA */
   *a2 = v6;
-  *a3 = sub_94A9D(currentPlayer_19999C, v5);
+  *a3 = GetLeaderUpkeep_94A9D(currentPlayer_19999C, v5);
   result = (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0;
   if ( (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0 || (result = LeaderHasSkill_9467D(currentPlayer_19999C, a1, 29)) != 0 )
     *a3 = 0;
@@ -876,7 +876,7 @@ char sub_949A7( int a1, int a2)
 
 
 //----- (00094A9D) --------------------------------------------------------
-int sub_94A9D( int a1, int a2)
+int GetLeaderUpkeep_94A9D( int a1, int a2)
 {
   int16_t v3; // ax
   int v4; // edi
@@ -884,7 +884,7 @@ int sub_94A9D( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v3 = sub_97A2D(a1, a2);
+  v3 = GetLeaderHireCost_97A2D(a1, a2);
   v4 = (v3 + 99) / 100;
   if ( (*(_DWORD *)(59 * a2 + leaders_1930DC + 38) & dword_17D411) != 0 || (v5 = LeaderHasSkill_9467D(a1, a2, 29)) )
     v5 = 1;
@@ -3235,7 +3235,7 @@ char sub_97529( int a1, int a2, int a3)
 
 
 //----- (00097565) --------------------------------------------------------
-char *sub_97565(char *a1, int a2, int a3)
+char *CopyLeaderTitle_97565(char *a1, int a2, int a3)
 {
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   strcpy(a1, (char *)FormatLeaderTitle_97588(a3, 0));
@@ -3395,7 +3395,7 @@ int16_t CountPlayerColonyLeaders_977AF( int a1)
 
 
 //----- (000977F9) --------------------------------------------------------
-_BOOL1 sub_977F9( int a1)
+_BOOL1 CanHireMoreLeaders_977F9( int a1)
 {
   int16_t v2; // ax
   int16_t v3; // bx
@@ -3522,13 +3522,13 @@ int sub_97A29( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_97A2D(a1, a2);
+  return GetLeaderHireCost_97A2D(a1, a2);
 }
-// 97A2D: using guessed type int sub_97A2D(_DWORD, _DWORD);
+// 97A2D: using guessed type int GetLeaderHireCost_97A2D(_DWORD, _DWORD);
 
 
 //----- (00097A2D) --------------------------------------------------------
-int sub_97A2D( int a1, int a2)
+int GetLeaderHireCost_97A2D( int a1, int a2)
 {
   int16_t v2; // ax - level
   int16_t v3; // cx - cost
@@ -3745,7 +3745,7 @@ int sub_97C64( int a1, int a2, int a3)
     {
       v12 = *(int16_t *)(v11 + 53);
       if ( v12 != -1 )
-        sub_E2AB1(v12, a1, v6);
+        RecalcPlayerColoniesAtStar_E2AB1(v12, a1, v6);
     }
     result = leaders_1930DC;
     *(_BYTE *)(59 * a2 + leaders_1930DC + 56) = 1;
@@ -3994,7 +3994,7 @@ int16_t TryHireLeader_98062( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  v2 = sub_97A2D(currentPlayer_19999C, a1);   /* 9807C */
+  v2 = GetLeaderHireCost_97A2D(currentPlayer_19999C, a1);   /* 9807C */
   v3 = v2;
   SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v4 = 0;
@@ -5972,7 +5972,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
     }
     if ( word_182310 )   /* vlna 127 */
     {
-      LOBYTE(v6) = sub_9AAC1(v3);
+      LOBYTE(v6) = IsPlanetWithinExtendedRange_9AAC1(v3);
       if ( !(_BYTE)v6 )
         LOBYTE(v2) = 0;
     }
@@ -6390,10 +6390,10 @@ int sub_9AA83( int a1)
 
 
 //----- (0009AAC1) --------------------------------------------------------
-char sub_9AAC1( int a1)
+char IsPlanetWithinExtendedRange_9AAC1( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_FF68A(stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 2), currentPlayer_19999C);
+  return IsStarWithinExtendedRange_FF68A(stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 2), currentPlayer_19999C);
 }
 // 19306C: using guessed type int stars_19306C;
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -8550,7 +8550,7 @@ void PlanetsScreen_9D252()
     byte_19C5E2 = 1;
   AssignAutoFunction_1191CA((int)DrawPlanetsScreen_9D0C6, 1);
   ClearFields_11C2F0();
-  sub_8F26E(0);
+  FadeOutAndClear_8F26E(0);
   LoadPalette_1205E6(6, 0, 254);
   sub_99A6F();
   sub_9A709(0);
@@ -8595,7 +8595,7 @@ void PlanetsScreen_9D252()
       sub_1172D4();
       sub_124C08();
       SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
-      sub_8F26E((int16_t *)v0);
+      FadeOutAndClear_8F26E((int16_t *)v0);
       sub_1172FC();
       dword_1975C4 = 0;
       if ( sub_918D5(2) && word_19C5AA != -1 )

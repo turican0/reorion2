@@ -84,7 +84,7 @@ void sub_D61E7(uint8_t *a1)
   else
   {
 LABEL_D62C4:
-    if ( sub_23DFE(*a1) )
+    if ( IsColonyResearchBlocked_23DFE(*a1) )
       v4 = 2;
     else
       v4 = 1;
@@ -214,7 +214,7 @@ void sub_D652C(uint8_t *a1)
   sub_D5FE1(a1);
   dword_1AA224 = v2;
   qsort(v2 + 12 + 4 * a1[3], *(uint8_t *)(v2 + 10) - a1[3], 4, sub_D63A6);   /* vlna 84: komparator z asm */
-  if ( sub_23DFE(*a1) )
+  if ( IsColonyResearchBlocked_23DFE(*a1) )
     v5 = 0;
   v3 = (char *)v2;
   while ( 1 )
@@ -563,7 +563,7 @@ void sub_D6AD4()
         *(_DWORD *)((char *)v16 + v5) = v1;
       }
     }
-    sub_E2D09(word_1AA234, v0);
+    RecalcPlayerColonies_E2D09(word_1AA234, v0);
     while ( (*(int16_t *)(dword_1AA21C + 176) < 0 || *(int16_t *)(dword_1AA21C + 56) < 0) && v0 > 0 && !v21 )
     {
       if ( *(int16_t *)(dword_1AA21C + 56) <= 0 )
@@ -652,7 +652,7 @@ void sub_D6D80(int a1)
   {
     v1 -= 13;
     v2 = 361 * *v1 + (uint8_t*)colonies_192B18;
-    if ( *(int16_t *)(v2 + 277) == -2 && !*(_BYTE *)(dword_1AA21C + 1437) || sub_23DFE(*v1) )
+    if ( *(int16_t *)(v2 + 277) == -2 && !*(_BYTE *)(dword_1AA21C + 1437) || IsColonyResearchBlocked_23DFE(*v1) )
     {
       v3 = v1[6] - 1;
       for ( i = v2 + 4 * v3; v1[3] <= v3 && (*(_DWORD *)(i + 12) & 0x180) == 0x80; *(_BYTE *)(i + 17) |= 1u )
@@ -692,7 +692,7 @@ void sub_D6E1D(int16_t *a1)
   }
   sub_D6D80((int)a1);
   if ( word_1AA236 <= 0 )
-    sub_E2D09(word_1AA234, (int)a1);
+    RecalcPlayerColonies_E2D09(word_1AA234, (int)a1);
   else
     sub_D6AD4();
 }
@@ -6088,7 +6088,7 @@ char sub_DCC31(int a1, int a2)
     if ( *(_BYTE *)(--v3 + a1 + 1583) )
       v5 += *(_WORD *)(2 * v3 + a1 + 1444);
   }
-  if ( v5 >= 0 && (int16_t)sub_101B3C(a1, a2) < *(int16_t *)(a1 + 178) )
+  if ( v5 >= 0 && (int16_t)CalcTradeTreatyBase_101B3C(a1, a2) < *(int16_t *)(a1 + 178) )
     return 1;
   return v4;
 }
@@ -8742,14 +8742,14 @@ LABEL_42:
       v28 = 361 * (int16_t)v32[j];
       v29 = v28 + (uint8_t*)colonies_192B18;
       sub_E1839((char *)(v28 + (uint8_t*)colonies_192B18));
-      sub_E1E1F(v29);
+      UpdateColonyMainOutput_E1E1F(v29);
       if ( (char *)(v28 + (uint8_t*)colonies_192B18) == a2 )
         v26 = 1;
     }
     if ( !v26 )
     {
       sub_E1839(a2);
-      sub_E1E1F((int)a2);
+      UpdateColonyMainOutput_E1E1F((int)a2);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
@@ -10561,7 +10561,7 @@ void RecalculateColony_E1D59(char *a1)
 
 
 //----- (000E1E1F) --------------------------------------------------------
-char sub_E1E1F(int a1)
+char UpdateColonyMainOutput_E1E1F(int a1)
 {
   int16_t v2; // dx
   int16_t v3; // cx
@@ -10601,7 +10601,7 @@ char sub_E1E1F(int a1)
 
 
 //----- (000E1E84) --------------------------------------------------------
-void sub_E1E84(char *a1, int a2)
+void RecalculateColonyFull_E1E84(char *a1, int a2)
 {
   RecalculateColony_E1D59(a1);
   sub_DF8F0(*a1, a1, a2);
@@ -10709,7 +10709,7 @@ _BOOL1 sub_E1F9E(int a1)
 
 
 //----- (000E1FC7) --------------------------------------------------------
-int sub_E1FC7(int a1, int a2)
+int CalcTribute_E1FC7(int a1, int a2)
 {
   int result; // eax
 
@@ -10724,7 +10724,7 @@ int sub_E1FC7(int a1, int a2)
 
 
 //----- (000E2000) --------------------------------------------------------
-void sub_E2000(int a1, int a2)
+void CalcPlayerExpenses_E2000(int a1, int a2)
 {
   int v4; // eax
   unsigned int v5; // ebx
@@ -10788,7 +10788,7 @@ void sub_E2000(int a1, int a2)
     if ( v6 == (_WORD)v49 && *(_BYTE *)(v5 + 57) < 3u && !sub_E1F9E(v5) )
     {
       v47 = 59;
-      *(_WORD *)(a1 + 194) += sub_94A9D(v49, (int)(v5 - leaders_1930DC) / 59);
+      *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - leaders_1930DC) / 59);
       v47 = 59;
       v7 = (int)(v5 - leaders_1930DC) / 59;
       v8 = 0;
@@ -11021,7 +11021,7 @@ void sub_E2000(int a1, int a2)
     v34 -= 2;
     --v32;
     if ( *(_WORD *)(v34 + 1599) )
-      *(_WORD *)(a1 + 192) += sub_E1FC7(v32, ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
+      *(_WORD *)(a1 + 192) += CalcTribute_E1FC7(v32, ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
   }
   v35 = 6;
   *(_DWORD *)(a1 + 180) = 0;
@@ -11067,7 +11067,7 @@ void sub_E2644(int a1)
 {
   _BYTE v1[3000]; // [esp+0h] [ebp-BB8h] BYREF
 
-  sub_E2000(3753 * a1 + (uint8_t*)players_197F98, (int)v1);
+  CalcPlayerExpenses_E2000(3753 * a1 + (uint8_t*)players_197F98, (int)v1);
   ShowTitledMessage_A5EB2(dword_1AA25C, (int)(intptr_t)v1);   /* wave 184: E266C jmp DDF24 */
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -11174,7 +11174,7 @@ void RecalcPlayerTotals_E2710(int a1)
         v27 += (uint8_t)v3[239];
       }
       v28 += *(_WORD *)(v3 + 233);
-      if ( !sub_23DFE((int)((uint8_t*)v3 - (uint8_t*)colonies_192B18) / 361) )
+      if ( !IsColonyResearchBlocked_23DFE((int)((uint8_t*)v3 - (uint8_t*)colonies_192B18) / 361) )
         v29 += *(int16_t *)(v3 + 235);
       v2 += *(int16_t *)(v3 + 237);
     }
@@ -11222,7 +11222,7 @@ void RecalcPlayerTotals_E2710(int a1)
           }
           v23 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
           if ( *(_WORD *)((uint8_t*)players_197F98 + v21 + 2 * v23 + 1599) )
-            *(_DWORD *)(a1 + 3704) += sub_E1FC7(v23, v12);
+            *(_DWORD *)(a1 + 3704) += CalcTribute_E1FC7(v23, v12);
         }
         *(_WORD *)(a1 + 166) = v19;
         *(_WORD *)(a1 + 168) = v20;
@@ -11243,7 +11243,7 @@ void RecalcPlayerTotals_E2710(int a1)
         if ( v17 > 0x7FFF )
           LOWORD(v17) = 0x7FFF;
         *(_WORD *)(a1 + 174) = v17;
-        sub_E2000(a1, 0);
+        CalcPlayerExpenses_E2000(a1, 0);
         *(_WORD *)(a1 + 178) = v17 - *(_WORD *)(a1 + 180);
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
       }
@@ -11305,7 +11305,7 @@ void UpdateColony_E2A70( int a1, int a2)
 
 
 //----- (000E2AB1) --------------------------------------------------------
-void sub_E2AB1( int a1, int a2, int a3)
+void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
 {
   int v5; // ebx
   int v6; // edx
@@ -11376,7 +11376,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
     if ( *v4 != -1 && !v4[6] )
     {
       sub_E1839(v4);
-      sub_E1E1F((int)v4);
+      UpdateColonyMainOutput_E1E1F((int)v4);
     }
   }
   for ( j = 0; j < numPlayers_199998; ++j )
@@ -11430,7 +11430,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
 
 
 //----- (000E2D09) --------------------------------------------------------
-void sub_E2D09( int a1, int a2)
+void RecalcPlayerColonies_E2D09( int a1, int a2)
 {
   char *v3; // edx
   int v4 = 0; // eax
@@ -11444,7 +11444,7 @@ void sub_E2D09( int a1, int a2)
     if ( *v3 == a1 && !v3[6] )
     {
       sub_E1839(v3);
-      LOBYTE(v4) = sub_E1E1F((int)v3);
+      LOBYTE(v4) = UpdateColonyMainOutput_E1E1F((int)v3);
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
     }
   }
@@ -11478,7 +11478,7 @@ int UpdatePlayerColonies_E2D72(int a1, int a2)
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
     }
   }
-  sub_E2D09(v2, a2);
+  RecalcPlayerColonies_E2D09(v2, a2);
   return ServiceAudioTick_FE8BE(0, 0, 0, 0);
 }
 // FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
@@ -11801,7 +11801,7 @@ LABEL_88:
                   v25 = 1;
                 }
               }
-              if ( v25 == -1 && sub_23DFE((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+              if ( v25 == -1 && IsColonyResearchBlocked_23DFE((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
                 v25 = 2;
               if ( v25 == -1 )
               {
@@ -12161,7 +12161,7 @@ LABEL_99:
     v11 = 361 * (int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
     if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
-      sub_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
+      RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
     RecalcPlayerTotals_E2710(3753 * *v12 + (uint8_t*)players_197F98);
     v13 = CanColonyBuild_E11BC(v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
@@ -13111,7 +13111,7 @@ int sub_E481F(char *a1, int a2, int a3)
   v8 = 361 * (int16_t)((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
   v9 = (char *)(v8 + (uint8_t*)colonies_192B18);
   if ( !*(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 6) )
-    sub_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
+    RecalculateColonyFull_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
   RecalcPlayerTotals_E2710(3753 * *v9 + (uint8_t*)players_197F98);
   v10 = 17 * *((int16_t *)a1 + 1);
   v11 = (uint8_t*)planets_1930D4;
@@ -13795,7 +13795,7 @@ int sub_E53CD(int a1)
 
 
 //----- (000E5408) --------------------------------------------------------
-void sub_E5408()
+void UpdateAllStarSummaries_E5408()
 {
   _BYTE *i; // edx
 

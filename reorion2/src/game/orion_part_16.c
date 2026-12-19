@@ -9074,7 +9074,7 @@ char IsStarInPlayerRange_FF666(int a1, int a2)
 
 
 //----- (000FF68A) --------------------------------------------------------
-char sub_FF68A(int a1, int a2)
+char IsStarWithinExtendedRange_FF68A(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   int v = *(int16_t *)((uint8_t*)players_197F98 + 3753 * a2 + 804);
@@ -11347,7 +11347,7 @@ char *sub_101A42()
 
 
 //----- (00101B3C) --------------------------------------------------------
-int sub_101B3C(int a1, int a2)
+int CalcTradeTreatyBase_101B3C(int a1, int a2)
 {
   int v3; // ebx
   int v4; // eax
@@ -11369,7 +11369,7 @@ int sub_101B3C(int a1, int a2)
 //----- (00101BA4) --------------------------------------------------------
 /* wave 184: returns AX (101C7B..101C8C) - IDA dropped the result and the
    race / leader multiplier behind the shared epilog 101F7C */
-int sub_101BA4(int a1, int a2)
+int CalcTradeTreatyIncome_101BA4(int a1, int a2)
 {
   unsigned int v3; // ebx
   int v4; // edx
@@ -11381,7 +11381,7 @@ int sub_101BA4(int a1, int a2)
   int mult; // esi
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  base_v = (int16_t)sub_101B3C(a1, a2);   /* 101BB6 movsx edi, ax */
+  base_v = (int16_t)CalcTradeTreatyBase_101B3C(a1, a2);   /* 101BB6 movsx edi, ax */
   mult = 100;
   if ( *(uint8_t *)(a1 + 2207) == 4 )   /* 101BB9 [ecx+89Fh] */
     mult = 150;
@@ -11440,7 +11440,7 @@ int16_t sub_101C93(int a1, int a2)
 
 
 //----- (00101CC5) --------------------------------------------------------
-int sub_101CC5(int a1, int a2)
+int CalcResearchTreatyBonus_101CC5(int a1, int a2)
 {
   int v3; // ecx
   int v4 = 0; // eax
@@ -11493,7 +11493,7 @@ void sub_101D53(int a1, int a2)
   bool v8; // [esp+0h] [ebp-8h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = sub_101BA4(a1, a2);   /* wave 184: 101D64 call / mov ecx, eax - result was dropped */
+  v4 = CalcTradeTreatyIncome_101BA4(a1, a2);   /* wave 184: 101D64 call / mov ecx, eax - result was dropped */
   v5 = *(_WORD *)(a1 + 2 * a2 + 1444);
   v6 = v4;
   if ( v5 >= v4 )
@@ -11526,7 +11526,7 @@ void sub_101DE5(int a1, int a2)
   bool v8; // [esp+0h] [ebp-8h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = sub_101CC5(a1, a2);
+  v4 = CalcResearchTreatyBonus_101CC5(a1, a2);
   v5 = *(_WORD *)(a1 + 2 * a2 + 1478);
   v6 = v4;
   if ( v5 >= v4 )
@@ -11585,17 +11585,17 @@ void StartTradeTreaty_101EE3(int a1, int a2)
   int v8; // [esp+4h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = sub_101B3C(a1, a2);
+  v3 = CalcTradeTreatyBase_101B3C(a1, a2);
   v8 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
   *(_BYTE *)(a2 + a1 + 1583) = 1;
   v7 = -v3;
   v4 = 3753 * a2 + (uint8_t*)players_197F98;
   *(_WORD *)(a1 + 2 * a2 + 1444) = -(int16_t)v3;
-  v5 = sub_101BA4(a1, a2);   /* wave 184: result was dropped */
+  v5 = CalcTradeTreatyIncome_101BA4(a1, a2);   /* wave 184: result was dropped */
   *(_WORD *)(a1 + 2 * a2 + 1460) = v5;
   *(_BYTE *)((int16_t)v8 + v4 + 1583) = 1;
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1444) = v7;
-  v6 = sub_101BA4(v4, v8);   /* wave 184: result was dropped */
+  v6 = CalcTradeTreatyIncome_101BA4(v4, v8);   /* wave 184: result was dropped */
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1460) = v6;
   RecalcPlayerTotals_E2710(a1);
   RecalcPlayerTotals_E2710(v4);
@@ -11631,10 +11631,10 @@ void StartResearchTreaty_101F82(int a1, int a2)
   v8 = v3;
   v9 = v6 + 3753 * v3;
   *(_WORD *)(a1 + 2 * v8 + 1478) = v7;
-  *(_WORD *)(a1 + 2 * v8 + 1494) = sub_101CC5(a1, v8);
+  *(_WORD *)(a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5(a1, v8);
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
-  *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = sub_101CC5(v9, (int16_t)v10);
+  *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, (int16_t)v10);
   RecalcPlayerTotals_E2710(a1);
   RecalcPlayerTotals_E2710(v9);   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
 }

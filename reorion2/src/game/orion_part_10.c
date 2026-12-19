@@ -4551,7 +4551,7 @@ LABEL_24:
       break;
   }
   v19 = v30 + 2;
-  v20 = sub_103CD6(v30 + 2, (int)v28, 0);
+  v20 = MeasureWrappedTextHeight_103CD6(v30 + 2, (int)v28, 0);
   v21 = MeasureTextHeightAlt_103CAF(v19, (int)v28);
   v22 = v31;
   v23 = v21;
@@ -4725,7 +4725,7 @@ int64_t sub_A4E93( int a1, int a2, int a3, _BYTE *a4)
   *a4 = 0;
   sub_A432F_131(a1, a2, a3, &v10, &v12, &v13, &v11, (int)v9);   /* 1.50 A4EB9: not hooked */
   v4 = v10 - (v13 + v11 + v12);
-  strcpy(v8, (char *)sub_78477(a3));
+  strcpy(v8, (char *)GetPlayerNameStr_78477(a3));
   v7 = (int16_t)v10;
   v5 = GetHString_7A990(0x17Du);
   return sprintf(a4, v5, v7, v8, v4);
@@ -13136,7 +13136,7 @@ int sub_AFE6E( int a1)
 
 
 //----- (000AFEE0) --------------------------------------------------------
-int sub_AFEE0(int16_t *a1, int16_t *a2)
+int CompareTechNames_AFEE0(int16_t *a1, int16_t *a2)
 {
   char *v3; // edx   /* vlna 89d: retezce, ne inty */
   char *v4; // eax
@@ -13175,7 +13175,7 @@ int sub_AFEFC(int a1, int a2, int a3)
     ++a3;
   }
   while ( a3 < 49 );
-  return qsort(g_orion150 ? (void *)word_1827CE : (void *)&unk_1827D2, g_orion150 ? word_18283A : word_18283A - 2, 2, g_orion150 ? Hook150_1E4AC3 : sub_AFEE0);   /* vlna 84: komparator z asm; 1.50 AFF78, AFF89, AFF8E */
+  return qsort(g_orion150 ? (void *)word_1827CE : (void *)&unk_1827D2, g_orion150 ? word_18283A : word_18283A - 2, 2, g_orion150 ? Hook150_1E4AC3 : CompareTechNames_AFEE0);   /* vlna 84: komparator z asm; 1.50 AFF78, AFF89, AFF8E */
 }
 // 1827CE: using guessed type int16_t word_1827CE[];
 // 1827D0: using guessed type int16_t word_1827D0;

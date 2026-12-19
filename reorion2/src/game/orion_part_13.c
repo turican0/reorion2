@@ -1394,7 +1394,7 @@ LABEL_15:
     {
       case 0:
         sub_C760E(word_1831B0, word_1831C6, (char *)&v9);   /* wave 182: 0xC77E1 ebx = var_3E8 */
-        v6 = (int16_t)sub_94A9D(word_1831B0, word_1831C6);
+        v6 = (int16_t)GetLeaderUpkeep_94A9D(word_1831B0, word_1831C6);
         v5 = (int16_t)sub_97A29(word_1831B0, word_1831C6);
         v4 = FormatLeaderTitle_97588(word_1831C6, 0);
         v0 = (char *)Hook150_1E4346(2);   /* 1.50 0C782B */
@@ -7132,7 +7132,7 @@ int16_t PrintGroundCombatBonuses_CED9B(int16_t *a1, _WORD *a2)
   }
   if ( *((char *)v2 + 54) > 0 )
   {
-    sub_97565(v13, *v2, *((char *)v2 + 54));
+    CopyLeaderTitle_97565(v13, *v2, *((char *)v2 + 54));
     LOWORD(a1) = sub_CEC99((int)v13, v2[26], a2);
   }
   return (int16_t)a1;

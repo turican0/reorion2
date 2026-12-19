@@ -1524,7 +1524,7 @@ void sub_1E421B(int a1, int16_t *ecx0, int a3, int a4, _WORD *a5, int a6)
   *(_DWORD *)(a4 - 12) = a1;
   if ( LOWORD(off_18230E) && !(uint16_t)GetBit_1276F0((int)byte_19C5B2, a1) )
     goto LABEL_22;
-  if ( a3 && HIWORD(off_18230E) && !sub_9AAC1(*(_DWORD *)(a4 - 12)) )
+  if ( a3 && HIWORD(off_18230E) && !IsPlanetWithinExtendedRange_9AAC1(*(_DWORD *)(a4 - 12)) )
     a3 = 0;
   if ( a3 && word_182308 && sub_9A98A(a6, SHIWORD(dword_19999A)) )
     a3 = 0;
@@ -2138,7 +2138,7 @@ LABEL_26:
         v16 = 1;
       }
     }
-    if ( v16 == -1 && sub_23DFE((a1 - ((int)(intptr_t)colonies_192B18)) / 361) )
+    if ( v16 == -1 && IsColonyResearchBlocked_23DFE((a1 - ((int)(intptr_t)colonies_192B18)) / 361) )
       v16 = 2;
     if ( v16 == -1 )
     {

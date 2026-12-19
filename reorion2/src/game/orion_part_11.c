@@ -6576,7 +6576,7 @@ void PrintGroundCombatBonuses_B8E43(int16_t *a1, _WORD *a2)
   }
   if ( *((char *)a1 + 54) > 0 )
   {
-    sub_97565(v13, *a1, *((char *)a1 + 54));
+    CopyLeaderTitle_97565(v13, *a1, *((char *)a1 + 54));
     PrintGroundCombatLine_B8D4A((int)v13, a1[26], a2, (int)a1);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB8777 je epilog funkce */

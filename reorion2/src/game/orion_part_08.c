@@ -5921,7 +5921,7 @@ void BeginScreen_8F1C4(void (*a1)(int, int), _BYTE *a2, int a3)
 
 
 //----- (0008F26E) --------------------------------------------------------
-int sub_8F26E(int16_t *a1)
+int FadeOutAndClear_8F26E(int16_t *a1)
 {
   int v1 = 0; // eax
 
@@ -6287,7 +6287,7 @@ int sub_8F76D(int a1)
 
 
 //----- (0008F7D7) --------------------------------------------------------
-void sub_8F7D7()
+void ClearScreen_8F7D7()
 {
   /* wave 184: 8F7DA jmp 8F276 */
   SetPageOff_124D41();
@@ -9735,7 +9735,7 @@ void sub_92F8A(int a1)
     {
       v3 = (int16_t *)(2 * i + dword_1930EC);
       if ( *(_WORD *)(v2 + 53) != *v3 && !*(_BYTE *)(v2 + 57) )
-        sub_E2AB1(*v3, currentPlayer_19999C, a1);
+        RecalcPlayerColoniesAtStar_E2AB1(*v3, currentPlayer_19999C, a1);
     }
   }
 }
@@ -10052,7 +10052,7 @@ void UpdateLeaderTimers_934CF(int a1)
            && (*(_BYTE *)(v2 + 55))-- == 1
            && *(_BYTE *)(v2 + 35) == 1 )
     {
-      sub_E2AB1(*(_WORD *)(v2 + 53), *(char *)(v2 + 58), a1);
+      RecalcPlayerColoniesAtStar_E2AB1(*(_WORD *)(v2 + 53), *(char *)(v2 + 58), a1);
     }
   }
 }

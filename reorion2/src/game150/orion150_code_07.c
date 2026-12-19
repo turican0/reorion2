@@ -14693,7 +14693,7 @@ _BOOL1 sub_20338C(int a1, int a2)
   if ( !(uint8_t)GetBit_1276F0(a2 + 23, 11) || (uint8_t)GetBit_1276F0(a2 + 118, 11) )
     return IsStarInPlayerRange_FF666(a1, *(char *)(a2 + 99)) != 0;
   else
-    return sub_FF68A(a1, *(char *)(a2 + 99)) != 0;
+    return IsStarWithinExtendedRange_FF68A(a1, *(char *)(a2 + 99)) != 0;
 }
 
 //----- (002033E7) --------------------------------------------------------

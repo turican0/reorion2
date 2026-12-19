@@ -1482,7 +1482,7 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
        || v11 < 8 && *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v11 + 40) == 100) )
     {
       UpdateStarDisplayOwners_8A4C4();
-      sub_3FDAA((int)(intptr_t)(a10 + 0x281), (int)(intptr_t)(a10 + 0x2E5));
+      ShowMessageBoxSimple_3FDAA((int)(intptr_t)(a10 + 0x281), (int)(intptr_t)(a10 + 0x2E5));
       UpdateStarDisplayOwners_8A4C4();
       byte_183578 = 1;
     }
@@ -2443,7 +2443,7 @@ int sub_E859D(int a1)
 {
   PlaySoundEffect_147D7(51);
   UpdateStarDisplayOwners_8A4C4();
-  sub_3FDAA(a1 + 641, a1 + 741);
+  ShowMessageBoxSimple_3FDAA(a1 + 641, a1 + 741);
   if ( *(_WORD *)(a1 + 639) )
   {
     PlayOrionFinale_C6650();
@@ -4553,7 +4553,7 @@ int16_t sub_EB192(int a1)
           v25 = *v4;
           v10 = stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * v9 + 2);
           v30 = 0;
-          if ( sub_FF68A(v10, v25) )
+          if ( IsStarWithinExtendedRange_FF68A(v10, v25) )
           {
             v25 = *v4;
             v11 = stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *((int16_t *)v8 + 1) + 2);
@@ -4561,7 +4561,7 @@ int16_t sub_EB192(int a1)
             if ( IsStarInPlayerRange_FF666(v11, v25) )
               *(_BYTE *)(v6 + *v8 + 1429) = 1;
           }
-          if ( sub_FF68A(v7, *v8) )
+          if ( IsStarWithinExtendedRange_FF68A(v7, *v8) )
           {
             v12 = *v8;
             v30 = 1;
@@ -7086,7 +7086,7 @@ void sub_EDCBF(int a1)
       v7 += 3753;
       ++v8;
     }
-    sub_E2D09(v6, v2);
+    RecalcPlayerColonies_E2D09(v6, v2);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xED9E5 je epilog funkce */
 }
@@ -7213,7 +7213,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
       v12 = v22;
       if ( g_orion150 )   /* 1.50 0EDF1E: sub_1E39A1 */
         *(_BYTE *)(v6 + 100) = 7;
-      sub_E2D09(v22, (int16_t)v22);
+      RecalcPlayerColonies_E2D09(v22, (int16_t)v22);
       v16 = v17 = v18 = v19 = v20 = 0;   /* wave 184: was memset(&v16, 0, 18) - the 18-byte message is 5 separate locals here */
       LOBYTE(v16) = 6;
       HIWORD(v16) = *(_WORD *)(v6 + 101);
@@ -7316,7 +7316,7 @@ LABEL_2:
       if ( v4 == v8 )
       {
         v5 = v9;
-        if ( (int16_t)sub_94A9D(v3, v9) > 0 )
+        if ( (int16_t)GetLeaderUpkeep_94A9D(v3, v9) > 0 )
           break;
       }
     }
@@ -9775,7 +9775,7 @@ void sub_F1075(int a1, int a2)
       Print_1212B3(v10, v14, (uint8_t*)players_197F98 + 3753 * v12 + 1);
       if ( (int16_t)GetStringWidth_12066F((uint8_t*)players_197F98 + 3753 * (int16_t)i + 1) < 152 )
       {
-        v15 = sub_78477(v12);
+        v15 = GetPlayerNameStr_78477(v12);
         PrintRight_1210B7(v10 + 205, v14, (int)v15);
       }
       ++v38;
@@ -9991,7 +9991,7 @@ void DrawConfirmStartNetGame_F166E()
         v16 = *(uint8_t *)(netScreenState_192680 + 270);
       }
       SetFontStyle_120BB5(v16, (int)v15);
-      v22 = sub_78477(v11);
+      v22 = GetPlayerNameStr_78477(v11);
       sprintf(v23, "%s (%s)", (char *)((uint8_t*)players_197F98 + 3753 * v11 + 1), (char *)v22);
       v10 = v23;
       v31 = (int16_t)v31 + (29 - GetFontHeight_122259()) / 2;
@@ -11410,7 +11410,7 @@ int sub_F3A27( int a1, int a2, int a3, int a4)
 
 
 //----- (000F3AC8) --------------------------------------------------------
-char sub_F3AC8()
+char ClearScreenBlack_F3AC8()
 {
   return Fill_128C32(0, 0, 639, 479, 0);
 }
@@ -11436,7 +11436,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
 
   v1 = 0;
   v13[0] = 0;
-  BeginScreen_8F1C4((void (*)(int, int))sub_F3AC8, v13, 0);
+  BeginScreen_8F1C4((void (*)(int, int))ClearScreenBlack_F3AC8, v13, 0);
   v2 = 2;
   AssignAutoFunction_1191CA((int)DrawNetGameScreen_F34EA, 2);
   ClearFields_11C2F0();
