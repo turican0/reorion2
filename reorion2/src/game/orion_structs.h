@@ -1,0 +1,280 @@
+// orion_structs.h - game records (savegame layout, packed, no pointers).
+// Field order from the openorion2 savegame loader; sizes match ORION150.EXE.
+// The records hold no pointers, so the same layout is used at runtime and in files.
+#pragma once
+#include <stdint.h>
+
+#pragma pack(push, 1)
+
+typedef struct {
+    int16_t type;            // weapon id
+    uint8_t maxCount;
+    uint8_t workingCount;
+    uint8_t arc;
+    uint16_t mods;
+    uint8_t ammo;
+} type_ship_weapon;          // 8 B
+
+typedef struct {
+    char name[16];
+    uint8_t size;            // +16
+    uint8_t type;            // +17
+    uint8_t shield;          // +18
+    uint8_t drive;           // +19
+    uint8_t speed;           // +20
+    uint8_t computer;        // +21
+    uint8_t armor;           // +22
+    uint8_t specials[5];     // +23 bitset
+    type_ship_weapon weapons[8];  // +28
+    uint8_t picture;         // +92
+    uint8_t builder;         // +93
+    uint16_t cost;           // +94
+    uint8_t baseCombatSpeed; // +96
+    uint16_t buildDate;      // +97
+} type_ship_design;          // 99 B
+
+typedef struct {
+    uint8_t owner;                   // +0
+    int8_t unknown1;                 // +1
+    int16_t planet;                  // +2
+    int16_t unknown2;                // +4
+    uint8_t isOutpost;               // +6
+    int8_t morale;                   // +7
+    uint16_t pollution;              // +8
+    uint8_t population;              // +10
+    uint8_t colonyType;              // +11
+    uint32_t colonists[42];          // +12 race:4 loyalty:3 job:2 flags
+    uint16_t racePopulation[10];     // +180
+    int16_t popGrowth[10];           // +200
+    uint8_t age;                     // +220
+    uint8_t foodPerFarmer;           // +221
+    uint8_t industryPerWorker;       // +222
+    uint8_t researchPerScientist;    // +223
+    int8_t maxFarms;                 // +224
+    uint8_t maxPopulation;           // +225
+    uint8_t climate;                 // +226
+    uint16_t groundStrength;         // +227
+    uint16_t spaceStrength;          // +229
+    uint16_t totalFood;              // +231
+    uint16_t netIndustry;            // +233
+    uint16_t totalResearch;          // +235
+    uint16_t totalRevenue;           // +237
+    uint8_t foodConsumption;         // +239
+    uint8_t industryConsumption;     // +240
+    uint8_t researchConsumption;     // +241
+    uint8_t upkeep;                  // +242
+    int16_t foodImported;            // +243
+    uint16_t industryConsumed;       // +245
+    int16_t researchImported;        // +247
+    int16_t budgetDeficit;           // +249
+    uint8_t recycledIndustry;        // +251
+    uint8_t foodConsCitizens;        // +252
+    uint8_t foodConsAliens;          // +253
+    uint8_t foodConsPrisoners;       // +254
+    uint8_t foodConsNatives;         // +255
+    uint8_t indConsCitizens;         // +256
+    uint8_t indConsAndroids;         // +257
+    uint8_t indConsAliens;           // +258
+    uint8_t indConsPrisoners;        // +259
+    uint8_t foodConsRaces[8];        // +260
+    uint8_t indConsRaces[8];         // +268
+    uint8_t replicatedFood;          // +276
+    int16_t buildQueue[7];           // +277
+    int16_t finishedProduction;      // +291
+    uint16_t buildProgress;          // +293
+    uint16_t taxRevenue;             // +295
+    uint8_t autobuild;               // +297
+    uint16_t unknown3;               // +298
+    uint16_t boughtProgress;         // +300
+    uint8_t assimilationProgress;    // +302
+    uint8_t prisonerPolicy;          // +303
+    uint16_t soldiers;               // +304
+    uint16_t tanks;                  // +306
+    uint8_t tankProgress;            // +308
+    uint8_t soldierProgress;         // +309
+    uint8_t buildings[49];           // +310
+    uint16_t status;                 // +359
+} type_colony;                       // 361 B
+
+typedef struct {
+    int16_t colony;          // +0
+    uint8_t star;            // +2
+    uint8_t orbit;           // +3
+    uint8_t type;            // +4 1 asteroids, 2 gas giant, 3 habitable
+    uint8_t size;            // +5
+    uint8_t gravity;         // +6
+    uint8_t unknown1;        // +7
+    uint8_t climate;         // +8
+    uint8_t bg;              // +9
+    uint8_t minerals;        // +10
+    uint8_t foodbase;        // +11
+    uint8_t terraforms;      // +12
+    uint8_t unknown2;        // +13
+    uint8_t maxPop;          // +14
+    uint8_t special;         // +15
+    uint8_t flags;           // +16
+} type_planet;               // 17 B
+
+typedef struct {
+    char name[15];           // +0
+    char title[20];          // +15
+    uint8_t type;            // +35 0 captain, 1 administrator
+    uint16_t experience;     // +36
+    uint32_t commonSkills;   // +38
+    uint32_t specialSkills;  // +42
+    uint8_t techs[3];        // +46
+    uint8_t picture;         // +49
+    uint16_t skillValue;     // +50
+    uint8_t level;           // +52
+    int16_t location;        // +53
+    uint8_t eta;             // +55
+    uint8_t displayLevelUp;  // +56
+    int8_t status;           // +57
+    int8_t playerIndex;      // +58
+} type_leader;               // 59 B
+
+typedef struct {
+    char name[15];                   // +0
+    uint16_t x;                      // +15
+    uint16_t y;                      // +17
+    uint8_t size;                    // +19
+    int8_t owner;                    // +20
+    uint8_t pictureType;             // +21
+    uint8_t spectralClass;           // +22 6 = black hole
+    uint8_t lastPlanetSelected[8];   // +23
+    uint8_t blackHoleBlocks[9];      // +31
+    uint8_t special;                 // +40
+    int8_t wormhole;                 // +41
+    uint8_t blockaded;               // +42
+    uint8_t blockadedBy[8];          // +43
+    uint8_t visited;                 // +51
+    uint8_t justVisited;             // +52
+    uint8_t ignoreColonyShips;       // +53
+    uint8_t ignoreCombatShips;       // +54
+    int8_t colonizePlayer;           // +55
+    uint8_t hasColony;               // +56
+    uint8_t hasWarpFieldInterdictor; // +57
+    uint8_t nextWFIInList;           // +58
+    uint8_t hasTachyon;              // +59
+    uint8_t hasSubspace;             // +60
+    uint8_t hasStargate;             // +61
+    uint8_t hasJumpgate;             // +62
+    uint8_t hasArtemisNet;           // +63
+    uint8_t hasDimensionalPortal;    // +64
+    uint8_t isStagepoint;            // +65
+    int8_t officerIndex[8];          // +66
+    int16_t planetIndex[5];          // +74
+    uint16_t relocateShipTo[8];      // +84
+    uint8_t unknown100[3];           // +100
+    int8_t surrenderTo[8];           // +103
+    uint8_t inNebula;                // +111
+    uint8_t artifactsGaveApp;        // +112
+} type_star;                         // 113 B
+
+typedef struct {
+    type_ship_design design;         // +0
+    int8_t owner;                    // +99
+    uint8_t status;                  // +100
+    int16_t star;                    // +101
+    uint16_t x;                      // +103
+    uint16_t y;                      // +105
+    uint8_t groupHasNavigator;       // +107
+    uint8_t warpSpeed;               // +108
+    uint8_t eta;                     // +109
+    uint8_t shieldDamage;            // +110
+    uint8_t driveDamage;             // +111
+    uint8_t computerDamage;          // +112
+    uint8_t crewLevel;               // +113
+    uint16_t crewExp;                // +114
+    int16_t officer;                 // +116
+    uint8_t damagedSpecials[5];      // +118
+    uint16_t armorDamage;            // +123
+    uint16_t structureDamage;        // +125
+    uint8_t mission;                 // +127
+    uint8_t justBuilt;               // +128
+} type_ship;                         // 129 B
+
+typedef struct {
+    uint32_t bits;           // source colony:8 dest planet:8 player:4 eta:4 job:2
+} type_settler;              // 4 B
+
+typedef struct {
+    uint8_t unknown0;                // +0
+    char name[20];                   // +1
+    char race[15];                   // +21
+    uint8_t eliminated;              // +36
+    uint8_t picture;                 // +37
+    uint8_t color;                   // +38
+    uint8_t personality;             // +39
+    uint8_t objective;               // +40
+    uint16_t homePlayerId;           // +41
+    uint16_t networkPlayerId;        // +43
+    uint8_t playerDoneFlags;         // +45
+    uint16_t deadField;              // +46
+    uint8_t researchBreakthrough;    // +48
+    uint8_t taxRate;                 // +49
+    int32_t bc;                      // +50
+    uint16_t totalFreighters;        // +54
+    int16_t surplusFreighters;       // +56
+    uint16_t commandPoints;          // +58
+    int16_t usedCommandPoints;       // +60
+    uint16_t foodFreighted;          // +62
+    uint16_t settlersFreighted;      // +64
+    type_settler settlers[25];       // +66
+    uint16_t totalPop;               // +166
+    int16_t foodProduced;            // +168
+    int16_t industryProduced;        // +170
+    int16_t researchProduced;        // +172
+    int16_t bcProduced;              // +174
+    int16_t surplusFood;             // +176
+    int16_t surplusBc;               // +178
+    int32_t totalMaintenance;        // +180
+    uint16_t buildingMaintenance;    // +184
+    uint16_t freighterMaintenance;   // +186
+    uint16_t shipMaintenance;        // +188
+    uint16_t spyMaintenance;         // +190
+    uint16_t tributeCost;            // +192
+    uint16_t officerMaintenance;     // +194
+    uint8_t researchTopics[83];      // +196
+    uint8_t techs[212];              // +279
+    uint32_t researchProgress;       // +491
+    uint8_t unknown495[45];          // +495
+    uint8_t hyperTechLevels[8];      // +540
+    uint8_t unknown548[253];         // +548
+    uint8_t researchTopic;           // +801
+    uint8_t researchItem;            // +802
+    uint8_t unknown803[3];           // +803
+    type_ship_design blueprints[5];  // +806
+    type_ship_design selectedBlueprint; // +1301
+    uint8_t unknown1400[12];         // +1400
+    uint8_t playerContacts[8];       // +1412
+    uint8_t unknown1420[139];        // +1420
+    int8_t playerRelations[8];       // +1559
+    uint8_t unknown1567[8];          // +1567
+    uint8_t foreignPolicies[8];      // +1575
+    uint8_t tradeTreaties[8];        // +1583
+    uint8_t researchTreaties[8];     // +1591
+    uint8_t unknown1599[608];        // +1599
+    int8_t traits[31];               // +2207
+    uint8_t unknown2238[33];         // +2238
+    uint8_t fleetHistory[350];       // +2271
+    uint8_t techHistory[350];        // +2621
+    uint8_t populationHistory[350];  // +2971
+    uint8_t buildingHistory[350];    // +3321
+    uint8_t spies[8];                // +3671
+    uint8_t infoPanel;               // +3679
+    uint8_t unknown3680[21];         // +3680
+    uint8_t galaxyCharted;           // +3701
+    uint8_t unknown3702[51];         // +3702
+} type_player;                       // 3753 B
+
+#pragma pack(pop)
+
+typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
+typedef char type_ship_design_size_check[(sizeof(type_ship_design) == 99) ? 1 : -1];
+typedef char type_colony_size_check[(sizeof(type_colony) == 361) ? 1 : -1];
+typedef char type_planet_size_check[(sizeof(type_planet) == 17) ? 1 : -1];
+typedef char type_leader_size_check[(sizeof(type_leader) == 59) ? 1 : -1];
+typedef char type_star_size_check[(sizeof(type_star) == 113) ? 1 : -1];
+typedef char type_ship_size_check[(sizeof(type_ship) == 129) ? 1 : -1];
+typedef char type_player_size_check[(sizeof(type_player) == 3753) ? 1 : -1];

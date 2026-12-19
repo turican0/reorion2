@@ -2041,9 +2041,7 @@ LABEL_156:
         }
         if ( word_18283C[ii] == 11 )
         {
-          v48 = sub_AFE6E(*(uint8_t *)((uint8_t*)planets_1930D4
-                                             + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)
-                                             + 2));
+          v48 = sub_AFE6E(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star);
           v49 = sub_AFDE9(11);
           if ( v48 <= v49 )
           {
@@ -2588,7 +2586,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   {
     if ( a2 != 25 )
       return;
-    v14 = dword_192C74[*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v8 + 2) + 6)];
+    v14 = dword_192C74[planets_1930D4[*(int16_t *)(v8 + 2)].gravity];
     v9 = 314;
   }
   v10 = (char *)GetEString_CDF5C(v9);
@@ -2781,7 +2779,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   curColonyOrbit_19F7C8 = word_199832;
   curColonyPlanet_19F7BC = GetStarPlanet_79C54(word_199830, word_199832);
   word_1828BA = -1;
-  v3 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * curColonyPlanet_19F7BC);
+  v3 = planets_1930D4[curColonyPlanet_19F7BC].colony;
   byte_182ACE = 1;
   curColony_19F7A8 = v3;
   if ( byte_199CB4 )
@@ -4490,7 +4488,7 @@ int sub_B66D0( int a1)
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  switch ( *(_BYTE *)(17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2) + (uint8_t*)planets_1930D4 + 8) )
+  switch ( planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].climate )
   {
     case 0:
       if ( Random_1247A0(2u) == 1 )
@@ -4699,7 +4697,7 @@ void sub_B6977()
 
   v0 = GetStarPlanet_79C54(word_199830, word_199832);
   v15 = 0;
-  sub_BA96D(*(_WORD *)((uint8_t*)planets_1930D4 + 17 * v0));
+  sub_BA96D((uint16_t)planets_1930D4[v0].colony);
   sub_B6932();
   while ( 1 )
   {
@@ -4709,7 +4707,7 @@ void sub_B6977()
       {
         v1 = sub_B67E4(v15, i);
         v2 = GetStarPlanet_79C54(word_199830, word_199832);
-        v3 = sub_BA96D(*(_WORD *)((uint8_t*)planets_1930D4 + 17 * v2));
+        v3 = sub_BA96D((uint16_t)planets_1930D4[v2].colony);
         if ( (int)(Random_1247A0(7u) - 2) < v1 || !v1 && Random_1247A0(v3 + 2) )
         {
           v4 = 29 * i + 203 * v15;
@@ -4724,7 +4722,7 @@ void sub_B6977()
               if ( v8 )
               {
                 v9 = GetStarPlanet_79C54(word_199830, word_199832);
-                v10 = sub_B6647(*(_WORD *)((uint8_t*)planets_1930D4 + 17 * v9), v15, i);
+                v10 = sub_B6647((uint16_t)planets_1930D4[v9].colony, v15, i);
                 v11 = lbxCachePool_193174;
                 *(int16_t *)((char *)&word_19E040[j] + v6) = v10;
                 v12 = (int16_t *)LbxCacheLoad_127C27((int)aColveggiLbx, v10, v11);
@@ -7063,7 +7061,7 @@ int DrawColonyBuiltInfo_B953E( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   SetColonyFont_BB04E(4u);
-  v2 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * a1);
+  v2 = planets_1930D4[a1].colony;
   if ( v2 == -1 )
   {
     v20 = GetPlanetName_77B28(a1);
@@ -7174,7 +7172,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   curColonyPlanet_19F7BC = GetStarPlanet_79C54(word_199830, word_199832);
   byte_182AC9 = 1;
   v4 = mainPool_192ED4;
-  curColony_19F7A8 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * curColonyPlanet_19F7BC);
+  curColony_19F7A8 = planets_1930D4[curColonyPlanet_19F7BC].colony;
   dword_19F82C = curColonyStar_19F7B8;
   byte_182AC8 = 0;
   dword_19F394 = (int)LbxReloadNext_126B42((int)aColonyLbx, 6, mainPool_192ED4);
@@ -7234,12 +7232,10 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   sub_112C96(dword_19F390, 10);
   sub_112C96(dword_19F38C, 10);
   sub_112C96(dword_19F39C, 10);
-  if ( (uint16_t)sub_BA8BF(*(uint8_t *)((uint8_t*)planets_1930D4
-                                                      + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)
-                                                      + 2)) == 1
+  if ( (uint16_t)sub_BA8BF(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star) == 1
     && byte_199BE2 )
   {
-    v7 = *(uint8_t *)(17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2) + (uint8_t*)planets_1930D4 + 2);
+    v7 = planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star;
     v8 = sub_923C4();
     v9 = sub_923BE();
     EnterStarName_92281(v9, v8, v7, 1);
@@ -7889,7 +7885,7 @@ int sub_BA8BF( int a1)
   for ( i = 0; i < 5; ++i )
   {
     v4 = *(int16_t *)(113 * a1 + stars_19306C + 2 * i + 74);
-    if ( v4 > -1 && *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v4) > -1 )
+    if ( v4 > -1 && planets_1930D4[v4].colony > -1 )
       ++v2;
   }
   return v2;
@@ -8391,7 +8387,7 @@ int sub_BB082( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
-  v3 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * a1);
+  v3 = planets_1930D4[a1].colony;
   if ( v3 == -1 )
   {
     v4 = numColonies_199996++;
@@ -9048,7 +9044,7 @@ int LoadColonyGraphic_BBA8E(int a1)
   {
     case 0:
       v4 = lbxCachePool_193174;
-      v2 = (int16_t)(*(uint8_t *)(17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2) + (uint8_t*)planets_1930D4 + 9)
+      v2 = (int16_t)(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].bg
                    + 3 * *(uint8_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 226));
       v3 = aPlanetsLbx;
       goto LABEL_21;

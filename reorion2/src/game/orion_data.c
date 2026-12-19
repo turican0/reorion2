@@ -1330,7 +1330,7 @@ PoolMemType* dword_192EF4; // weak
 /* vlna 156: prvek 56 bloku word_192FDC - makro v orion_common.h */
 uint8_t* dword_193068; // weak
 uint8_t* stars_19306C; // weak
-uint8_t* planets_1930D4; // weak
+type_planet* planets_1930D4;
 uint8_t* dword_193178; // weak
 /* vlna 116: SOUVISLE POLE, ne sest skalaru. Adresy 1931AC/AE/B0/B2/B4/B6
    jdou po dvou bajtech a `dword_1931B8` za nimi blok ukoncuje, takze je to

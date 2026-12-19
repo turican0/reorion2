@@ -9,6 +9,7 @@ extern "C" {
 #endif
 
 #include "decomp_compat.h"
+#include "orion_structs.h"
 
 #pragma pack(push, 1)
 typedef struct
@@ -15674,7 +15675,7 @@ extern PoolMemType* dword_192EF4;
 #define word_19304C  (word_192FDC[56])   /* vlna 156 */
 extern uint8_t* dword_193068;
 extern uint8_t* stars_19306C;
-extern uint8_t* planets_1930D4;
+extern type_planet* planets_1930D4;
 extern uint8_t* dword_193178;
 #define word_1931AE word_1931AC[1]
 #define word_1931B0 word_1931AC[2]

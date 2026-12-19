@@ -9805,7 +9805,7 @@ LABEL_61:
     v17 = 361 * j;
     if ( *(char *)(v17 + (uint8_t*)colonies_192B18) == currentPlayer_19999C )
     {
-      v2 = 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v17 + (uint8_t*)colonies_192B18 + 2) + 2);
+      v2 = 113 * planets_1930D4[*(int16_t *)(v17 + (uint8_t*)colonies_192B18 + 2)].star;
       v3 = ((int16_t)ApproxDistance_134637(
                        *(_WORD *)(ships_197F9C + 129 * v23 + 103),
                        *(_WORD *)(ships_197F9C + 129 * v23 + 105),
@@ -14172,7 +14172,7 @@ void sub_62E98()
     for ( j = 1; j < 72; ++j )
     {
       v3 = (int16_t *)(4 * j
-                     + 288 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)players_197F98 + 3753 * i + 41) + 2)
+                     + 288 * planets_1930D4[*(int16_t *)((uint8_t*)players_197F98 + 3753 * i + 41)].star
                      + dword_19B884);
       if ( v0 < *(_DWORD *)v3 )
         v0 = *v3;
@@ -14379,7 +14379,7 @@ int sub_63312( int a1, int a2)
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = 0;
-  v7 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a2 + 2);
+  v7 = planets_1930D4[a2].star;
   result = 0;
   while ( v3 < numStars_19999A )
   {
@@ -14459,7 +14459,7 @@ int sub_6341C( int a1, int a2)
   _BOOL1 v14; // [esp+18h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v13 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(3753 * a1 + (uint8_t*)players_197F98 + 41) + 2);
+  v13 = planets_1930D4[*(int16_t *)(3753 * a1 + (uint8_t*)players_197F98 + 41)].star;
   v3 = (_WORD *)(dword_19B888 + 4256 * a1);
   v4 = -1;
   if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)v3[2] )
@@ -14562,7 +14562,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
         else
         {
           v28 = *(int16_t *)(10 * v29 + dword_19B888 + 4256 * v8 + 663);
-          v11 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * v28 + 2);
+          v11 = planets_1930D4[v28].star;
           *(_WORD *)((char *)v26 + v6) = v10;
           *(_BYTE *)(v28 + dword_19B894) = v34;
           v6 = dword_19B890 + v11;
@@ -14739,7 +14739,7 @@ void sub_638A9()
     {
       if ( *(char *)(j + dword_19B894) == i )
       {
-        v5 = *(char *)((uint8_t*)planets_1930D4 + 17 * j + 15);
+        v5 = (int8_t)planets_1930D4[j].special;
         if ( v5 == 5 || v5 == 4 || v5 == 10 )
           ++v17[i];
       }
@@ -14777,7 +14777,7 @@ void sub_638A9()
             {
               do
               {
-                sub_8C840(*(uint8_t *)(17 * m + (uint8_t*)planets_1930D4 + 2), &v23, v25, 0, 0);
+                sub_8C840(planets_1930D4[m].star, &v23, v25, 0, 0);
                 if ( v25[0] == 5 || v25[0] == 4 || v25[0] == 10 )
                   v22 = 100;
                 else
@@ -14800,7 +14800,7 @@ void sub_638A9()
           for ( n = 0; n < 6 && !v27 && !v26; ++n )
           {
             v26 = sub_63B8F(m, (int)v20);
-            sub_8C6C0(*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * m + 2), m);
+            sub_8C6C0(planets_1930D4[m].star, m);
             v16 = sub_63CA0(k);   /* 63AFC */
             v19 = 100;
             if ( v16 >= 90 * (int16_t)v21 / 100 )
@@ -14854,11 +14854,11 @@ char sub_63B8F( int a1, int a2)
   {
     if ( v3 <= 1u )
     {
-      if ( *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1 + 8) + 1 <= 9 )
-        v8 = *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a1 + 8) + 1;
+      if ( planets_1930D4[a1].climate + 1 <= 9 )
+        v8 = planets_1930D4[a1].climate + 1;
       else
         v8 = 9;
-      *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a1 + 8) = v8;
+      planets_1930D4[a1].climate = v8;
     }
     else
     {
@@ -14869,7 +14869,7 @@ char sub_63B8F( int a1, int a2)
         v9 = *(_BYTE *)(v6 + (uint8_t*)planets_1930D4 + 10) + 1;
       else
         v9 = 4;
-      *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a1 + 10) = v9;
+      planets_1930D4[a1].minerals = v9;
     }
   }
   else
@@ -14879,7 +14879,7 @@ char sub_63B8F( int a1, int a2)
       v7 = *(_BYTE *)(v5 + (uint8_t*)planets_1930D4 + 5) + 1;
     else
       v7 = 4;
-    *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a1 + 5) = v7;
+    planets_1930D4[a1].size = v7;
   }
   --*(_BYTE *)(a2 + (int16_t)v3);
   return 0;

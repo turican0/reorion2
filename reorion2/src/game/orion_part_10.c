@@ -2284,7 +2284,7 @@ unsigned int sub_A1C74(
         v13 = *(uint8_t *)(v12 + 5);
         if ( *(_BYTE *)(v12 + 4) == 2 )
           v13 = 4;
-        sub_EBEEB(v37, *(uint8_t *)(17 * v11 + (uint8_t*)planets_1930D4 + 3), &v39, &v38, &v40);
+        sub_EBEEB(v37, planets_1930D4[v11].orbit, &v39, &v38, &v40);
         v14 = (uint8_t)byte_199EC2[v13];
         v15 = (uint8_t)byte_199EC2[v13];
         v41 = a3;
@@ -2537,7 +2537,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   loc_36 = 1;
   loc_46 = 0;
   if ( byte_199F26
-    || HasColonyAtStar_79D1C(currentPlayer_19999C, *(uint8_t *)(17 * a5 + (uint8_t*)planets_1930D4 + 2))
+    || HasColonyAtStar_79D1C(currentPlayer_19999C, planets_1930D4[a5].star)
     || (v25 = Hook150_1E507C(currentPlayer_19999C)) )   /* 1.50 A217E */
   {
     v25 = 1;
@@ -2547,7 +2547,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   *a9 = 12;
   dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
   qmemcpy(buf_2E, BuildColorRamp_8E5C5((uint16_t)loc_3A, 60, 67), 8u);
-  v26 = *(_WORD *)((uint8_t*)planets_1930D4 + 17 * a5);
+  v26 = (uint16_t)planets_1930D4[a5].colony;
   if ( v26 <= -1 )
     v27 = -1;
   else
@@ -2557,7 +2557,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   loc_52 = GetFontHeight_122259() + 1;
   loc_42 = a6 + v59 + v61 + 6;
   loc_3E = a7 + v58 + v60 + 7;
-  loc_4E = *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a5 + 4) == 2;
+  loc_4E = planets_1930D4[a5].type == 2;
   if ( loc_4E )
   {
     strcpy(vars2, GetHString_7A990(0x15Fu));
@@ -2573,7 +2573,7 @@ LABEL_11:
     }
     goto LABEL_12;
   }
-  if ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a5 + 4) == 1 )
+  if ( planets_1930D4[a5].type == 1 )
   {
     strcpy(vars2, GetHString_7A990(0x160u));
     if ( a10 )
@@ -2586,7 +2586,7 @@ LABEL_12:
     goto LABEL_61;
   }
   if ( v26 <= -1 )
-    v33 = *(_BYTE *)(17 * a5 + (uint8_t*)planets_1930D4 + 8);
+    v33 = planets_1930D4[a5].climate;
   else
     v33 = *(_BYTE *)(361 * v26 + (uint8_t*)colonies_192B18 + 226);
   loc_4A = v33;
@@ -2633,7 +2633,7 @@ LABEL_12:
   v41 = sprintf(
           var4E,
           "%s, %s",
-          (char *)dword_192BE0[*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * a5 + 5)],
+          (char *)dword_192BE0[planets_1930D4[a5].size],
           (char *)dword_18F990[loc_4A]);
   if ( a10 )
   {
@@ -2723,12 +2723,12 @@ LABEL_12:
     if ( a10 )
     {
       v28 = (uint16_t)loc_3E;
-      v30 = (char *)dword_18F9B8[*(char *)(17 * a5 + (uint8_t*)planets_1930D4 + 15)];
+      v30 = (char *)dword_18F9B8[(int8_t)planets_1930D4[a5].special];
       v29 = (uint16_t)loc_42;
       goto LABEL_11;
     }
     v31 = a8;
-    v32 = GetStringWidth_12066F(dword_18F9B8[*(char *)(17 * a5 + (uint8_t*)planets_1930D4 + 15)]);
+    v32 = GetStringWidth_12066F(dword_18F9B8[(int8_t)planets_1930D4[a5].special]);
     if ( v32 <= *v31 )
       goto LABEL_62;
 LABEL_61:
@@ -3269,7 +3269,7 @@ void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
     v10 = *((uint8_t *)v8 + 7);
     if ( *v8 > -1 )
     {
-      v11 = *(uint8_t *)(17 * v9 + (uint8_t*)planets_1930D4 + 4);
+      v11 = planets_1930D4[v9].type;
       if ( v11 == 3 || v11 == 2 )
       {
         sub_A2D7C(v9, v7, a1, a2, a3, a4, a5, a6);
@@ -3604,7 +3604,7 @@ LABEL_29:
         v44 = v40;
         LOWORD(v44) = (uint8_t)byte_199EC2[v40];
         v94 = v44;
-        if ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * v38 + 4) != 1 )
+        if ( planets_1930D4[v38].type != 1 )
           sub_A3A15(v38, v94, v94, v90, v43);
         DrawPlanetDescription_A2123(0, 0, 0, 0, (int16_t)v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
         /* wave 174: asm 0xA38E5 `mov eax,[var_24] / add eax,4 / movsx ecx, ax` -
@@ -3676,7 +3676,7 @@ int sub_A3A15( int a1, int a2, int a3, int a4, int a5)
   a2 = (int16_t)a2;   /* edx spilled to var_18 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v6 = *(_WORD *)((uint8_t*)planets_1930D4 + 17 * a1);
+  v6 = (uint16_t)planets_1930D4[a1].colony;
   v26 = 0;
   dword_193190 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 75, lbxCachePool_193174);
   v25 = *(_WORD *)dword_193190;
@@ -3853,7 +3853,7 @@ int sub_A3D84(int *a1, int a2)
     if ( !*(_BYTE *)(v8 + 6) )
       v4 = *(uint8_t *)(v8 + 226);
   }
-  if ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * a2 + 4) == 2 )
+  if ( planets_1930D4[a2].type == 2 )
     v9 = 50;
   else
     v9 = v7 + 5 * v4;
@@ -4054,7 +4054,7 @@ void sub_A404E( int a1)
       v30 = v12;
       if ( *(_BYTE *)(v13 + 4) == 2 )
         v30 = 4;
-      sub_EBEEB(a1, *(uint8_t *)(17 * v11 + (uint8_t*)planets_1930D4 + 3), &v26, &v25, &v24);
+      sub_EBEEB(a1, planets_1930D4[v11].orbit, &v26, &v25, &v24);
       v14 = (uint8_t)byte_199EC2[(int16_t)v30];
       v15 = v25 - v14 / 2;
       if ( !v29 && ((unsigned int)v24 <= 2 || v24 >= 12 && v24 <= 15) )
@@ -7429,7 +7429,7 @@ LABEL_51:
         }
         else
         {
-          v61 = sub_A9AC8(*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5));   /* A8C55 */
+          v61 = sub_A9AC8(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2)].size);   /* A8C55 */
           v62 = (uint8_t)byte_182477[v61];
           v86 = word_18247F;
           v84 = GetAngleBetweenCombatUnits_A956C(v112, 0);
@@ -8284,7 +8284,7 @@ void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     {
       v9 = combatUnits_192864;
       v41 = *(uint8_t *)(combatUnits_192864 + 37) + 6;
-      v10 = sub_A9AC8(*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5));   /* A9B8A */
+      v10 = sub_A9AC8(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2)].size);   /* A9B8A */
     }
     v46 = v10;
     v11 = (int16_t)v10;
@@ -8379,7 +8379,7 @@ LABEL_21:
     else
     {
       HIWORD(v30) = HIWORD(planets_1930D4);
-      v31 = sub_A9AC8(*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5));   /* A9E8E */
+      v31 = sub_A9AC8(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2)].size);   /* A9E8E */
       LOWORD(v30) = (uint8_t)byte_182477[v31];
       v32 = (uint8_t)byte_182477[v31];
       v40 = v30;
@@ -13119,11 +13119,11 @@ int sub_AFE6E( int a1)
     v4 = *(_WORD *)(113 * a1 + stars_19306C + 2 * i + 74);
     if ( v4 != -1 )
     {
-      v5 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
+      v5 = planets_1930D4[v4].colony;
       if ( (v5 == -1 || *(_BYTE *)((uint8_t*)colonies_192B18 + 361 * v5 + 6)
                         && (!g_orion150   /* 1.50 0AFEB8: sub_1E2619 - only the colonies of the current owner */
                          || *((uint8_t*)colonies_192B18 + 361 * v5) == *((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8)))
-        && *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * v4 + 4) == 3 )
+        && planets_1930D4[v4].type == 3 )
         ++result;
     }
   }
@@ -13217,7 +13217,7 @@ void sub_AFF9E()
   char v26; // al
   int v27; // eax
 
-  v0 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2) + 2);
+  v0 = planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star;
   word_1828A8 = 0;
   v1 = sub_AFE6E(v0);
   v2 = sub_AFDE9(11);

@@ -8386,7 +8386,7 @@ void sub_4267B(int a1)
   v3 = 0;
   while ( 1 )
   {
-    v4 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * *(uint8_t *)(a1 + 1) + 2) + 2);
+    v4 = planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * *(uint8_t *)(a1 + 1) + 2)].star;
     v9 = 129 * v2;
     v5 = (_BYTE *)(v9 + ships_197F9C);
     if ( v4 == *(_WORD *)(v9 + ships_197F9C + 101) && !v5[17] && !v5[100] && v5[99] == *(_BYTE *)a1 )
@@ -11644,7 +11644,7 @@ void sub_46CC8( int a1, int a2)
           {
             if ( combatColony_199878 != -1 )
             {
-              switch ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5) )
+              switch ( planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2)].size )
               {
                 case 0:
                   LOWORD(a2) = 3;
@@ -13315,7 +13315,7 @@ char sub_48F49( int a1, int a2, int a3, int a4)
   v6 = 1;
   if ( combatColony_199878 != -1 )
   {
-    switch ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5) )
+    switch ( planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2)].size )
     {
       case 0:
         a4 = 3;
@@ -14293,7 +14293,7 @@ LABEL_4:
       WORD2(v5) = v5;
       goto LABEL_17;
     }
-    switch ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(361 * combatColony_199878 + (uint8_t*)colonies_192B18 + 2) + 5) )
+    switch ( planets_1930D4[*(int16_t *)(361 * combatColony_199878 + (uint8_t*)colonies_192B18 + 2)].size )
     {
       case 0:
         LODWORD(v5) = 30;
@@ -17346,7 +17346,7 @@ void sub_4DD6B()
         sub_DBCC8(j, v20, (int)&v57, &v56, &v54);
         if ( v54 != -1 )
         {
-          v21 = *(int16_t *)(17 * v54 + (uint8_t*)planets_1930D4);
+          v21 = planets_1930D4[v54].colony;
           if ( v21 != -1 )
           {
             v22 = 361 * v21;

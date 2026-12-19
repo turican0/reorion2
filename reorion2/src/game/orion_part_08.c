@@ -911,7 +911,7 @@ int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _W
       if ( a2 == -*v9 )
       {
         v8 = -1;
-        if ( *(_BYTE *)(17 * *(int16_t *)(v21 + dword_193184) + (uint8_t*)planets_1930D4 + 4) != 2 )
+        if ( planets_1930D4[*(int16_t *)(v21 + dword_193184)].type != 2 )
         {
           /* vlna 89: asm ma v EAX jeste `mov ax, [dword_18B184 + var_5C] / cwde` */
           ShowColonyInfo_A453F(*(int16_t *)(v21 + dword_193184));
@@ -2652,7 +2652,7 @@ void TrimPlanets_8BC39_131(int a1)
     for ( i = 0; i < 8; ++i )
     {
       if ( i < numPlayers_199998 )
-        v11[*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41) + 2)] = 1;
+        v11[planets_1930D4[*(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41)].star] = 1;
     }
     if ( !IsMemPoolReady_110B5C() )
     {
@@ -2841,7 +2841,7 @@ char sub_8BFA3( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a1;
   if ( IsNormalStar_792A9(a1) || *(_BYTE *)(113 * v3 + stars_19306C + 40) == 11 )
-    return byte_17D81C[*(uint8_t *)(17 * a2 + (uint8_t*)planets_1930D4 + 8)];
+    return byte_17D81C[planets_1930D4[a2].climate];
   else
     return 0;
 }
@@ -2874,7 +2874,7 @@ char sub_8C01E( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a1;
   if ( IsNormalStar_792A9(a1) || *(_BYTE *)(113 * v3 + stars_19306C + 40) == 11 )
-    return byte_17D7FC[*(uint8_t *)(17 * a2 + (uint8_t*)planets_1930D4 + 5)];
+    return byte_17D7FC[planets_1930D4[a2].size];
   else
     return 0;
 }
@@ -3272,22 +3272,22 @@ int GeneratePlanetAttributes_8C5D7( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
-  *(_BYTE *)(17 * numPlanets_1999A2 + (uint8_t*)planets_1930D4 + 2) = a1;
-  *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * numPlanets_1999A2 + 5) = RollPlanetSize_8C7D1();
+  planets_1930D4[numPlanets_1999A2].star = a1;
+  planets_1930D4[numPlanets_1999A2].size = RollPlanetSize_8C7D1();
   v2 = v1;
   v3 = RollPlanetMinerals_8C05B(v1);
-  *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * numPlanets_1999A2 + 10) = v3;
+  planets_1930D4[numPlanets_1999A2].minerals = v3;
   GetClimateMineralModifier_8CD02(v3);
   LOBYTE(v1) = GetPlanetGravity_8BFE0(numPlanets_1999A2);
   v4 = numPlanets_1999A2;
-  *(_BYTE *)(17 * numPlanets_1999A2 + (uint8_t*)planets_1930D4 + 6) = v1;
+  planets_1930D4[numPlanets_1999A2].gravity = v1;
   v9 = RollPlanetClimate_8CD55(v4);
-  *(_BYTE *)(17 * numPlanets_1999A2 + (uint8_t*)planets_1930D4 + 7) = v9;
+  planets_1930D4[numPlanets_1999A2].unknown1 = v9;
   v5 = PickPlanetPicture_8BEAB(v9);   /* vlna 89i: asm `call PickPlanetPicture_8BEAB / mov dl, al` */
-  *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * numPlanets_1999A2 + 8) = v5;
+  planets_1930D4[numPlanets_1999A2].climate = v5;
   v6 = Random_1247A0(3u);
   v7 = numPlanets_1999A2;
-  *(_BYTE *)(17 * numPlanets_1999A2 + (uint8_t*)planets_1930D4 + 9) = v6 - 1;
+  planets_1930D4[numPlanets_1999A2].bg = v6 - 1;
   return sub_8C6C0(v2, v7);
 }
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -3584,7 +3584,7 @@ LABEL_49:
           {
             v14 = stars_19306C + 113 * a1;
             v21 = *a3;
-            *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v14 + 2 * v20 + 74) + 15) = *a3;
+            planets_1930D4[*(int16_t *)(v14 + 2 * v20 + 74)].special = *a3;
             *(_BYTE *)(v14 + 40) = v21;
           }
           goto LABEL_56;
@@ -3668,7 +3668,7 @@ int16_t sub_8CC15()
   memset(v7, 0, sizeof(v7));
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = *(uint8_t *)(17 * *(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41) + (uint8_t*)planets_1930D4 + 2);
+    v1 = planets_1930D4[*(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41)].star;
     v7[v1] = 1;
   }
   for ( j = 0; ; ++j )
@@ -8939,7 +8939,7 @@ char StarHasNoPlanets_9222A( int a1)
   while ( v3 < 5 && !v4 )
   {
     v5 = *(int16_t *)(stars_19306C + 113 * a1 + 2 * v3 + 74);
-    if ( v5 > -1 && *(int16_t *)(17 * v5 + (uint8_t*)planets_1930D4) > -1 )
+    if ( v5 > -1 && planets_1930D4[v5].colony > -1 )
     {
       v2 = 0;
       v4 = 1;

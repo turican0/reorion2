@@ -2946,7 +2946,7 @@ void sub_F8C8E(char *a1)
         }
         qmemcpy((void *)(17 * v9 + (uint8_t*)planets_1930D4), v16, 2u);
         v16 += 2;
-        v7 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v9);
+        v7 = planets_1930D4[v9].colony;
         if ( v7 != -1 )
         {
           v7 *= 361;
@@ -7247,7 +7247,7 @@ char *sub_FDA3F( int a1, int a2)
     v5 = *(int16_t *)(113 * a2 + stars_19306C + 2 * --v4 + 74);
     if ( v5 != -1 )
     {
-      v6 = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v5);
+      v6 = planets_1930D4[v5].colony;
       if ( v6 != -1 )
       {
         result = (char *)(361 * v6 + (uint8_t*)colonies_192B18);
@@ -7379,7 +7379,7 @@ char sub_FDB01( int a1, int a2)
       {
         LOWORD(v6) = sub_9952D(v26);
         v30 = v6;
-        if ( *(int16_t *)((uint8_t*)planets_1930D4 + 17 * (int16_t)v6) == -1 )
+        if ( planets_1930D4[(int16_t)v6].colony == -1 )
         {
           v7 = GetPlanetName_77B28(v6);
           sprintf(v23, (char *)dword_1AB138, v7);
@@ -7424,7 +7424,7 @@ LABEL_25:
     {
       LOWORD(v13) = sub_9952D(v28);
       v30 = v13;
-      if ( (int16_t)v13 == -1 || *(int16_t *)((uint8_t*)planets_1930D4 + 17 * (int16_t)v13) != -1 )
+      if ( (int16_t)v13 == -1 || planets_1930D4[(int16_t)v13].colony != -1 )
       {
         v30 = sub_C8D49((int16_t)a2);   /* wave 184: FDD54 movsx eax, di - di = the star (FDB13) */
       }
@@ -8595,7 +8595,7 @@ _BOOL1 sub_FED77_131(char *a1, int a2, int a3)
     v7 = v11 + 4 * v6;
     while ( v6 > 0 )
     {
-      v9 = *(int16_t *)(17 * (*(_DWORD *)(v7 + 62) << 16 >> 24) + (uint8_t*)planets_1930D4);
+      v9 = planets_1930D4[*(_DWORD *)(v7 + 62) << 16 >> 24].colony;
       v7 -= 4;
       --v6;
       if ( (int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361 == v9
@@ -8621,8 +8621,8 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
   int16_t v8; // [esp+10h] [ebp-4h]
 
   v6 = 3753 * *a1 + (uint8_t*)players_197F98;
-  v7 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *((int16_t *)a1 + 1) + 2);
-  v8 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(a3 + 2) + 2);
+  v7 = planets_1930D4[*((int16_t *)a1 + 1)].star;
+  v8 = planets_1930D4[*(int16_t *)(a3 + 2)].star;
   memset(a4, 0, 15);
   if ( *a1 == *(_BYTE *)a3 )
   {
@@ -8775,8 +8775,8 @@ char *sub_FF116(char *result, int a2, int a3, int a4)
   if ( result != (char *)a3 )
   {
     v5 = (uint8_t*)players_197F98 + 3753 * *result;
-    v11 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *((int16_t *)result + 1) + 2);
-    v6 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(a3 + 2) + 2);
+    v11 = planets_1930D4[*((int16_t *)result + 1)].star;
+    v6 = planets_1930D4[*(int16_t *)(a3 + 2)].star;
     v7 = ((uint8_t)(*(_DWORD *)&v4[4 * a2 + 12] << 23 >> 24) >> 6 << 24)
        | ((*(_DWORD *)&v4[4 * a2 + 12] & 0xF) << 16) & 0xFCFFFFFF
        | a4 & 0xFCF0FFFF;
@@ -10263,7 +10263,7 @@ void sub_10087D()
     --v3;
     if ( *(char *)(v4 + (uint8_t*)colonies_192B18) != -1 )
     {
-      v6 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v5 + 2) + 2);
+      v6 = planets_1930D4[*(int16_t *)(v5 + 2)].star;
       v10[v6] |= 1 << *(_BYTE *)v5;
     }
   }

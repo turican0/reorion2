@@ -8007,7 +8007,7 @@ int16_t sub_6E091( int a1)
       if ( returnScreen_199A10 == 25 )
       {
         v4 = GetStarPlanet_79C54(word_199830, word_199832);
-        v5 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * *(int16_t *)(17 * v4 + (uint8_t*)planets_1930D4) + 2));
+        v5 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * planets_1930D4[v4].colony + 2));
         v3 = 1;
         sprintf(v10, (char *)v5);
       }
@@ -10093,7 +10093,7 @@ _BOOL1 sub_7022D( int a1)
   _BOOL1 v2; // al
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = a1 > -1 && *(int16_t *)((uint8_t*)planets_1930D4 + 17 * a1) == -1;
+  v2 = a1 > -1 && planets_1930D4[a1].colony == -1;
   return v2 && !sub_79C1D(a1);
 }
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;

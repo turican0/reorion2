@@ -55,7 +55,9 @@
 #endif
 
 extern "C" uint8_t dseg[];
-extern "C" uint8_t *players_197F98, *stars_19306C, *planets_1930D4, *colonies_192B18, *ships_197F9C;   // wave 184: .game dumps
+extern "C" uint8_t *players_197F98, *stars_19306C, *colonies_192B18, *ships_197F9C;   // wave 184: .game dumps
+#include "../game/orion_structs.h"
+extern "C" type_planet *planets_1930D4;
 extern "C" void PortRec_GameRegions(const uint8_t* ptr[10], uint32_t size[10]);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
 extern "C" void PortDebug_CrashLog(const char* fmt, ...);
@@ -987,7 +989,7 @@ void GrDump(const std::string& path)
         if (FILE* d = std::fopen((path + ".game").c_str(), "wb")) {
             // five of them are real C pointers (orion_data.c), the leaders sit in dseg
             const struct { const uint8_t* p; uint32_t size; } arr[] = {
-                { players_197F98, 8 * 3753 }, { stars_19306C, 72 * 113 }, { planets_1930D4, 360 * 17 },
+                { players_197F98, 8 * 3753 }, { stars_19306C, 72 * 113 }, { (const uint8_t*)planets_1930D4, 360 * 17 },
                 { colonies_192B18, 250 * 361 }, { ships_197F9C, 500 * 129 },
                 { reinterpret_cast<const uint8_t*>((uintptr_t)*reinterpret_cast<uint32_t*>(dseg + 0x1B0DC)), 67 * 59 } };
             for (const auto& a : arr) {
