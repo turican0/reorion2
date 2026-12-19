@@ -7943,7 +7943,7 @@ void sub_91099( int a1)
       }
       else
       {
-        sub_A4FBE(v2 * 2, 0, v1);
+        ShowStarSystemPanel_A4FBE(v2 * 2, 0, v1);
       }
     }
   }
@@ -9528,7 +9528,7 @@ LABEL_13:
 
 
 //----- (00092C25) --------------------------------------------------------
-int sub_92C25( int a1, int a2, int a3)
+int ShowLeaderAlreadyHired_92C25( int a1, int a2, int a3)
 {
   int16_t *v4; // edi
   char *v5; // esi
@@ -9590,7 +9590,7 @@ void sub_92C87()
 
 
 //----- (00092CF8) --------------------------------------------------------
-int64_t sub_92CF8(int a1, int a2)
+int64_t ShowCannotAffordLeader_92CF8(int a1, int a2)
 {
   int16_t *v3; // edi
   char *v4; // esi
@@ -9834,7 +9834,7 @@ LABEL_29:
     byte_199F15 = v36;
     if ( !byte_19C544 || byte_19C544 == -1 && *(_BYTE *)(leaders_1930DC + 59 * (char)v36 + 57) == 4 )
     {
-      sub_98062(byte_199F15);
+      TryHireLeader_98062(byte_199F15);
       byte_199F11 = 1;
       if ( !byte_19C544 )
         return;

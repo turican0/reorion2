@@ -1892,8 +1892,8 @@ extern int sub_6AB4E();
 extern void sub_6AB9A();
 // plna signatura: _BOOL1 sub_6AD3E();
 extern _BOOL1 sub_6AD3E();
-// plna signatura: int sub_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);
-int sub_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);
+int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_6AE96( int a1);
 extern char sub_6AE96();
 // plna signatura: int16_t sub_6AF9B( int a1, _WORD *a2, int16_t *a3);
@@ -3289,12 +3289,12 @@ _DWORD *sub_92619(int a1, int a2, int a3, int a4);   /* vlna 105: skutecny proto
 int64_t sub_9264E( _WORD *a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, int a6, int a7, uint16_t *a8, uint16_t *a9, uint16_t *a10, _WORD *a11, int16_t *a12);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_92A92( int a1, int a2, int a3, int a4, int a5);
 extern char sub_92A92();
-// plna signatura: int sub_92C25( int a1, int a2, int a3);
-extern int sub_92C25();
+// plna signatura: int ShowLeaderAlreadyHired_92C25( int a1, int a2, int a3);
+extern int ShowLeaderAlreadyHired_92C25();
 // plna signatura: void sub_92C87();
 extern void sub_92C87();
-// plna signatura: int64_t sub_92CF8(int a1, int a2);
-extern int64_t sub_92CF8();
+// plna signatura: int64_t ShowCannotAffordLeader_92CF8(int a1, int a2);
+extern int64_t ShowCannotAffordLeader_92CF8();
 int OfferLeaderHire_92D72(int a1);
 // plna signatura: int16_t sub_92E72();
 extern int16_t sub_92E72();
@@ -3464,8 +3464,8 @@ extern int sub_97C64();
 void LocateLeader_97D59( int a1, int16_t *a2, char *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_97F8D(int16_t *a1, int a2, int a3);
 char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4);   /* wave 175: a4 = spilled EAX */
-// plna signatura: int16_t sub_98062( int a1);
-extern int16_t sub_98062();
+// plna signatura: int16_t TryHireLeader_98062( int a1);
+extern int16_t TryHireLeader_98062();
 // plna signatura: int sub_980DB( int a1, int a2, _WORD *a3);
 int sub_980DB( int a1, int a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_981D1(char *a1, int a2, int a3);
@@ -3811,10 +3811,10 @@ extern void sub_A200E(int a1);
 extern int sub_A20CD();
 // plna signatura: int sub_A20EC();
 extern int sub_A20EC();
-// plna signatura: int sub_A2123( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, hr_int128_t a14, int64_t a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, hr_int128_t a24, int a25);
-extern int sub_A2123(int a1, int a2, int a3, int a4, int16_t a5, int a6, int a7, int16_t *a8, int16_t *a9, char a10);   /* wave 174 */
-// plna signatura: int16_t sub_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8);
-int16_t sub_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int DrawPlanetDescription_A2123( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, hr_int128_t a14, int64_t a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, hr_int128_t a24, int a25);
+extern int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int a6, int a7, int16_t *a8, int16_t *a9, char a10);   /* wave 174 */
+// plna signatura: int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8);
+int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_A2C11( int a1, int a2, int a3);
 extern int sub_A2C11();
 // plna signatura: char sub_A2C66( int a1, int a2, int a3, int a4, int a5, int a6);
@@ -3876,8 +3876,8 @@ int64_t sub_A4E93( int a1, int a2, int a3, _BYTE *a4);   /* vlna 105: skutecny p
 unsigned int sub_A4F1F( int a1, int a2, int a3, int a4, int a5, _WORD *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_A4F58();
 extern void sub_A4F58();
-// plna signatura: void sub_A4FBE(int a1, int a2, int a3);
-extern void sub_A4FBE();
+// plna signatura: void ShowStarSystemPanel_A4FBE(int a1, int a2, int a3);
+extern void ShowStarSystemPanel_A4FBE();
 // plna signatura: int sub_A5045(int a1, int a2);
 extern int sub_A5045();
 // plna signatura: void sub_A5050();
@@ -11048,7 +11048,7 @@ int sub_6AB1B();
 int sub_6AB4E();
 void sub_6AB9A();
 _BOOL1 sub_6AD3E();
-// int sub_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);
+// int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4);
 char sub_6AE96(int16_t a1);
 // int16_t sub_6AF9B(int16_t a1, _WORD *a2, int16_t *a3);
 void sub_6B0EF(int16_t a1, int a2, _WORD *a3);
@@ -11745,9 +11745,9 @@ _DWORD *sub_925AE(int a1, int16_t a2, int a3, char a4, uint16_t a5);
 _DWORD *sub_92619(int a1, int16_t a2, int a3, char a4);
 int64_t sub_9264E(_WORD *a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, int a6, int a7, uint16_t *a8, uint16_t *a9, uint16_t *a10, _WORD *a11, int16_t *a12);
 char sub_92A92(int16_t a1, int a2, int a3, int16_t a4, int a5);
-int sub_92C25(int16_t a1, int a2, int a3);
+int ShowLeaderAlreadyHired_92C25(int16_t a1, int a2, int a3);
 void sub_92C87();
-int64_t sub_92CF8(int a1, int a2);
+int64_t ShowCannotAffordLeader_92CF8(int a1, int a2);
 int16_t sub_92E72();
 // void sub_92F8A(int a1);
 int sub_92FDA();
@@ -11832,7 +11832,7 @@ _BOOL1 sub_97C2D(int16_t a1);
 int sub_97C64(int16_t a1, int16_t a2, int16_t a3);
 // void LocateLeader_97D59(int16_t a1, int16_t *a2, char *a3);
 // char sub_97F8D(int16_t *a1, int16_t a2, int a3);
-int16_t sub_98062(int16_t a1);
+int16_t TryHireLeader_98062(int16_t a1);
 int sub_980DB(int16_t a1, int a2, _WORD *a3);
 char sub_981D1(char *a1, int a2, int16_t a3);
 void sub_98282(int a1, int a2, int16_t a3);
@@ -12000,8 +12000,8 @@ unsigned int sub_A1C74(unsigned int result, int16_t a2, int16_t a3, int16_t a4, 
 void sub_A200E(int a1);
 int sub_A20CD();
 int sub_A20EC();
-// int sub_A2123(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, __int128 a14, int64_t a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, __int128 a24, int a25);
-int16_t sub_A26E3(int a1, int a2, int a3, int a4, int16_t a5, int16_t *a6, int16_t *a7, char a8);
+// int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, __int128 a14, int64_t a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, __int128 a24, int a25);
+int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int16_t a5, int16_t *a6, int16_t *a7, char a8);
 int sub_A2C11(int16_t a1, int16_t a2, int16_t a3);
 char sub_A2C66(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6);
 void sub_A2D2D(int a1, int a2, int16_t a3);
@@ -12032,7 +12032,7 @@ void sub_A4E1B(int16_t a1);
 int64_t sub_A4E93(int16_t a1, int16_t a2, int16_t a3, _BYTE *a4);
 unsigned int sub_A4F1F(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, _WORD *a6);
 void sub_A4F58();
-void sub_A4FBE(int a1, int a2, int a3);
+void ShowStarSystemPanel_A4FBE(int a1, int a2, int a3);
 int sub_A5045(int a1, int a2);
 void sub_A5050();
 void DrawRemappedPicture_A512E(int16_t a1, int16_t a2, int16_t *a3, int a4);

@@ -2476,7 +2476,7 @@ int sub_A20EC()
      var_52/56/5A/5E = spilled eax/edx/ebx/ecx; arg_2E..arg_56 = locals.
    HIWORD/SHIWORD of the 16-byte phantom meant IDA word 7 = arg_42 (x),
    not word 1 as the port macro reads. */
-int sub_A2123(int a1, int a2, int a3, int a4, int16_t a5, int a6, int a7, int16_t *a8, int16_t *a9, char a10)
+int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int a6, int a7, int16_t *a8, int16_t *a9, char a10)
 {
   char buf_2E[8];     /* arg_2E - colour ramp from BuildColorRamp_8E5C5 */
   int loc_36;         /* arg_36 */
@@ -2765,7 +2765,7 @@ LABEL_62:
 
 
 //----- (000A26E3) --------------------------------------------------------
-int16_t sub_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8)
+int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *a7, int a8)
 {
   int v8; // edx
   int v9; // eax
@@ -3606,11 +3606,11 @@ LABEL_29:
         v94 = v44;
         if ( *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * v38 + 4) != 1 )
           sub_A3A15(v38, v94, v94, v90, v43);
-        sub_A2123(0, 0, 0, 0, (int16_t)v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
+        DrawPlanetDescription_A2123(0, 0, 0, 0, (int16_t)v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
         /* wave 174: asm 0xA38E5 `mov eax,[var_24] / add eax,4 / movsx ecx, ax` -
            the height is narrowed to 16 bits; v96 only has its low word written. */
         sub_8F055(v97, v88, (int16_t)(v95 + 9), (int16_t)(v96 + 4), 0x3Fu);
-        sub_A2123((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)v38, (int16_t)a8, (int16_t)a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
+        DrawPlanetDescription_A2123((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)v38, (int16_t)a8, (int16_t)a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
       }
     }
     ++v37;
@@ -3774,9 +3774,9 @@ void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int a6)
       if ( word_1999C0 > 999 && word_1999C0 - 1000 == v7 )
       {
         v16 = word_1931C2[6 * v6];
-        sub_A26E3(v15, v14, v13, (int16_t)a4, v16, (int16_t *)&v26, (int16_t *)&v21, 0);
+        DrawFleetDescription_A26E3(v15, v14, v13, (int16_t)a4, v16, (int16_t *)&v26, (int16_t *)&v21, 0);
         sub_8F055(v17, v23, (int16_t)(v26 + 9), v21 + 4, 0x3Fu);
-        sub_A26E3(v15, v14, v13, (int16_t)a4, v16, &v20, &v19, 1);
+        DrawFleetDescription_A26E3(v15, v14, v13, (int16_t)a4, v16, &v20, &v19, 1);
         v9 = v25;
         v10 = sub_A5844(v6);
         dword_1931C4[3 * v6] = v10;
@@ -3911,7 +3911,7 @@ int16_t sub_A3EFC( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_A26E3(a1, a2, a3, a4, a5, a6, a7, 0);
+  return DrawFleetDescription_A26E3(a1, a2, a3, a4, a5, a6, a7, 0);
 }
 
 
@@ -4143,7 +4143,7 @@ void sub_A432F_131( int a1, int a2, int a3, _WORD *a4, _WORD *a5, _WORD *a6, _WO
     if ( i >= numShips_199994 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA301F je epilog funkce */
     /* wave 182: 0xA437B/0xA43A0/0xA43AE compare 16-bit words; the caller
-       passes a2 with the upper half of a pointer (sub_A26E3 v57) */
+       passes a2 with the upper half of a pointer (DrawFleetDescription_A26E3 v57) */
     if ( (uint16_t)GetShipOwner_77FF5(i) == (uint16_t)a3 )
     {
       v9 = 129 * i + ships_197F9C;
@@ -4568,7 +4568,7 @@ LABEL_24:
 
 
 //----- (000A4C0F) --------------------------------------------------------
-/* wave 184: from asm (Hex-Rays failed) - sub_A2123 with the two outputs in locals and flag 1;
+/* wave 184: from asm (Hex-Rays failed) - DrawPlanetDescription_A2123 with the two outputs in locals and flag 1;
    eax, edx, ebx, ecx and three stack words (retn 0Ch) */
 int sub_A4C0F(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
@@ -4582,7 +4582,7 @@ int sub_A4C0F(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  return sub_A2123((int16_t)a1, (int16_t)a2, (int16_t)a3, (int16_t)a4, (int16_t)a5, (int16_t)a6, (int16_t)a7, &v8, &v9, 1);
+  return DrawPlanetDescription_A2123((int16_t)a1, (int16_t)a2, (int16_t)a3, (int16_t)a4, (int16_t)a5, (int16_t)a6, (int16_t)a7, &v8, &v9, 1);
 }
 
 
@@ -4657,7 +4657,7 @@ int16_t sub_A4DB1( int a1, int a2, int a3, int a4, int a5)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_A26E3(a1, a2, a3, a4, a5, &v6, &v7, 1);
+  return DrawFleetDescription_A26E3(a1, a2, a3, a4, a5, &v6, &v7, 1);
 }
 
 
@@ -4779,7 +4779,7 @@ void sub_A4F58()
 
 
 //----- (000A4FBE) --------------------------------------------------------
-void sub_A4FBE(int a1, int a2, int a3)
+void ShowStarSystemPanel_A4FBE(int a1, int a2, int a3)
 {
   int v3; // esi
   int16_t v4; // cx

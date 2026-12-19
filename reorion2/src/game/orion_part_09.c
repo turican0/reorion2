@@ -1216,7 +1216,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
       }
       else
       {
-        sub_98062(byte_199F15);
+        TryHireLeader_98062(byte_199F15);
       }
     }
     v16 = (int16_t)v41;
@@ -3984,7 +3984,7 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
 
 
 //----- (00098062) --------------------------------------------------------
-int16_t sub_98062( int a1)
+int16_t TryHireLeader_98062( int a1)
 {
   int v1; // ebx
   int16_t v2; // ax
@@ -4007,12 +4007,12 @@ int16_t sub_98062( int a1)
     }
     else
     {
-      sub_92CF8(v1, v3);
+      ShowCannotAffordLeader_92CF8(v1, v3);
     }
   }
   else
   {
-    sub_92C25(v1, leaders_1930DC, v1);
+    ShowLeaderAlreadyHired_92C25(v1, leaders_1930DC, v1);
   }
   return v4;
 }

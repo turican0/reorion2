@@ -5398,7 +5398,7 @@ _BOOL1 sub_6AD3E()
 
 
 //----- (0006AD7C) --------------------------------------------------------
-int sub_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
+int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
 {
   int16_t v4; // cx
   int v5; // eax
@@ -6324,7 +6324,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
       sprintf(v31, "cstdes%d.log", *(int16_t *)(shipDesignState_1927A8 + 229));
     a1 = v13;
     v37 = 0;
-    sub_6AD7C(v13, &v37, &v38, a3);
+    DesignComputerClick_6AD7C(v13, &v37, &v38, a3);
     sub_6B0EF(v13, (int)&v37, &v38);
     v7 = (int)&v38;
     sub_6AF9B(v13, &v38, a3);
@@ -7700,7 +7700,7 @@ void DrawDesignInfo_6D29C()
      hodnoty sprintf. asm ma `mov edx, 89h` (=137) PRED volanim sprintf_ a EDX
      prezije az k `mov eax, 26Ah / call PrintRight_1210B7`, takze jde o y = 137 -
      tentyz radek jako popisek `Print_1212B3(437, 137, ...)` o kus vyse.
-     Tataz trida jako oprava v sub_A2123 (vlna 89). */
+     Tataz trida jako oprava v DrawPlanetDescription_A2123 (vlna 89). */
   PrintRight_1210B7(618, 137, (int)v65);
   SetFontCharSpacing_120E8C(2);
   SetWindow_128AB6(16, 155, 626, 284);
