@@ -6031,7 +6031,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
         v9 = &unk_180E0C;
         v10 = 5;
       }
-      sub_1FC13(v10, (int)v9);
+      SetDiplomacyListHelp_1FC13(v10, (int)v9);
       v28 = 0;
       v14 = RunListMenu_11C4C1(10, 118, 245, dword_19A2D4, byte_19A744, 50, (int16_t *)&v28, (int)v26, 17, 0, 0, 0, 0);
       v15 = v14;
@@ -6167,7 +6167,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
       SetFontColors2_120EB9((int)&unk_180DD4);
       SetFontColors3_120F07((int)&unk_180DDC);
       SetFontLineSpacing_120E24(4);
-      sub_1FC13(9, (int)&unk_180DE4);
+      SetDiplomacyListHelp_1FC13(9, (int)&unk_180DE4);
       v11 = 0;
       switch ( (uint16_t)RunListMenu_11C4C1(
                                    10,
@@ -6323,7 +6323,7 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
   a2 = (int16_t)a2;   /* edx spilled to var_1E8 (word ptr): read as a word */
   v6 = (int16_t)a1;   /* wave 183: push eax -> ebp-1E4h (sub ebp frame, Hex-Rays left it unset) */
   v5 = (int16_t)a2;   /* wave 183: push edx -> ebp-1E8h */
-  sub_1FD06(614);
+  SetDiplomacyScreenHelp_1FD06(614);
   LoadLbxMessage_249F9(aJimtext2Lbx, 59, v7, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 60, v8, 80);
   v1 = 0;
@@ -6502,7 +6502,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  sub_1FC13(7, (int)&unk_180E22);
+  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E22);
   v7 = 0;
   v13 = 0;
   switch ( (uint16_t)RunListMenu_11C4C1(
@@ -6635,7 +6635,7 @@ void BreakTreatyMenu_180D4( int a1, int a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  sub_1FC13(7, (int)&unk_180E30);
+  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E30);
   v15 = 0;
   switch ( (uint16_t)RunListMenu_11C4C1(
                                10,
@@ -7173,7 +7173,7 @@ void sub_18B79(int a1, int a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  sub_1FC13(11, (int)&unk_180E3E);
+  SetDiplomacyListHelp_1FC13(11, (int)&unk_180E3E);
   sel = 0;
   r = (int16_t)RunListMenu_11C4C1(10, 118, 245, dword_19A228, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
@@ -7294,7 +7294,7 @@ void sub_194C5(int a1, int a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  sub_1FC13(7, (int)&unk_180E54);
+  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E54);
   sel = 0;
   r = (int16_t)RunListMenu_11C4C1(10, 118, 245, dword_19A198, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
@@ -7654,7 +7654,7 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
   while ( (int16_t)v4 < 10 );
   ClearFields_11C2F0();
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
-  sub_1FD06(694);
+  SetDiplomacyScreenHelp_1FD06(694);
   v6 = 0;
   sub_117174(1);
   while ( v6 < v13 )
@@ -7763,7 +7763,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
     byte_19A744[50 * (n + 1)] = byte_178A64;
     ids[n] = 0x265;
     SetFontLineSpacing_120E24(4);
-    sub_1FC13((int16_t)(n + 2), (int)ids);
+    SetDiplomacyListHelp_1FC13((int16_t)(n + 2), (int)ids);
     sel = 0;
     r = (int16_t)RunListMenu_11C4C1(10, 118, 245, a3, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
     if ( r == -1 || r == n )
@@ -8049,7 +8049,7 @@ LABEL_14:
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  sub_1FD06(694);
+  SetDiplomacyScreenHelp_1FD06(694);
   if ( diplomacyMessageId_19AA40 == 101 )
   {
     sub_27094(
@@ -9373,7 +9373,7 @@ int ChooseStarSystem_1C479( int a1, int a2, int a3)
     v3 = 609;
   else
     v3 = 616;
-  sub_1FD06(v3);
+  SetDiplomacyScreenHelp_1FD06(v3);
   ClearFields_11C2F0();
   AssignAutoFunction_1191CA((int)DrawStarSystemChoice_1C7E8, 2);
   if ( a3 == 1 )
@@ -9927,7 +9927,7 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
 
   v4 = (int16_t)a1;   /* wave 183: push eax -> ebp-1E4h */
   v3 = (int16_t)a2;   /* wave 183: push edx -> ebp-1E8h */
-  sub_1FD06(612);
+  SetDiplomacyScreenHelp_1FD06(612);
   LoadLbxMessage_249F9(aJimtext2Lbx, 6, v5, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 7, v6, 80);
   if ( (int16_t)DiplomacyChoiceList_19DE8(1, (int)v5, 1, (int)v6) != -1 )
@@ -10003,7 +10003,7 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
   v28 = a3;
   v26 = -1;
   v3 = byte_178A64;
-  sub_1FD06(615);
+  SetDiplomacyScreenHelp_1FD06(615);
   v4 = 0;
   do
   {
@@ -10643,7 +10643,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
         SetFontColors2_120EB9((int)&unk_180DD4);
         SetFontColors3_120F07((int)&unk_180DDC);
         SetFontLineSpacing_120E24(4);
-        sub_1FC13(11, (int)&unk_180DF6);
+        SetDiplomacyListHelp_1FC13(11, (int)&unk_180DF6);
         v2 = 245;
         v1 = dword_19A2D4;
         v47 = 0;
@@ -11098,7 +11098,7 @@ void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
     goto LABEL_6;
   word_19AA54 = -1000;
   ClearFields_11C2F0();
-  sub_1FD06(694);
+  SetDiplomacyScreenHelp_1FD06(694);
   a3 = 188;
   v5 = AddHiddenField_11438B(15, 139, 157, 162, &aAcg[1], 0);
   a4 = AddHiddenField_11438B(15, 165, 157, 188, &aAcg[2], 0);
@@ -11178,7 +11178,7 @@ char sub_1EF5B( int a1, int a2, int a3, int a4)
   }
   else
   {
-    sub_1FD06(694);
+    SetDiplomacyScreenHelp_1FD06(694);
     ClearFields_11C2F0();
     byte_19AA69 = 1;
     SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
@@ -11707,7 +11707,7 @@ void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (0001FC13) --------------------------------------------------------
-void sub_1FC13( int a1, int a2)
+void SetDiplomacyListHelp_1FC13( int a1, int a2)
 {
   int v3 = 0; // eax
   int v4; // edx
@@ -11763,7 +11763,7 @@ void sub_1FC13( int a1, int a2)
 
 
 //----- (0001FD06) --------------------------------------------------------
-int sub_1FD06( int a1)
+int SetDiplomacyScreenHelp_1FD06( int a1)
 {
   int result; // eax
 

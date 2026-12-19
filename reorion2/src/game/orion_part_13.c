@@ -2107,7 +2107,7 @@ void ShowScoutsArrive_C8556( int a1, int a2)
   AssignAutoFunction_1191CA((int)DrawScoutsArrive_C83C5, 1);
   DeactivateHelpList_1196F7();
   PushInputContext_C6E7E();
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_C836E();
   word_1A1240 = word_1A11C6;
   DrawScoutsArrive_C83C5();
@@ -2352,7 +2352,7 @@ LABEL_15:
     if ( inputContextDepth_1831C2 > 0 )
       RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
     PushInputContext_C6E7E();
-    sub_BF500();
+    ResetStarPopupFields_BF500();
     sub_C87C1();
     sub_CDC18();
     CopyBackToOff_124E36();
@@ -2393,7 +2393,7 @@ LABEL_29:
   if ( inputContextDepth_1831C2 > 0 )
     RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
   PushInputContext_C6E7E();
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_C87C1();
   sub_CDC18();
   CopyBackToOff_124E36();
@@ -2452,7 +2452,7 @@ int HandleStarSystemPopupClick_C8BE0(int16_t *a1, int16_t *a2, _WORD *a3)
       if ( inputContextDepth_1831C2 > 0 )
         RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
       PushInputContext_C6E7E();
-      sub_BF500();
+      ResetStarPopupFields_BF500();
       sub_C87C1();
       sub_CDC18();
       CopyBackToOff_124E36();
@@ -2593,7 +2593,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
   DeactivateAutoFunction_119281();
   AssignAutoFunction_1191CA((int)DrawStarSystemPopup_C87DE, 1);
   PushInputContext_C6E7E();
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_C87C1();
   sub_CDC18();
   DrawStarSystemPopup_C87DE();
@@ -2662,7 +2662,7 @@ void sub_C8F6B()
 {
   SaveInputContext_10FE41((int)&unk_1A11F8 + 18 * inputContextDepth_1831C2);
   ++inputContextDepth_1831C2;
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   /* wave 184: C8F93 push offset word_1991CE, tail loc_C8FA7 (ecx = 0Dh from C8F7D) */
   sub_A4F1F((int16_t)dword_19F82C, popupX_1A123A, popupY_1A123C, 13, 47, (_WORD *)&word_1A11CE);
 }
@@ -2747,7 +2747,7 @@ LABEL_11:
     RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
 LABEL_13:
   PushInputContext_C6E7E();
-  v9 = sub_BF500();
+  v9 = ResetStarPopupFields_BF500();
   sub_C8F9A();
   CopyBackToOff_124E36();
   DrawSelectPlanetTarget_C8FC7();
@@ -2802,7 +2802,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
   v5 = 1;
   AssignAutoFunction_1191CA((int)DrawSelectPlanetTarget_C8FC7, 1);
   PushInputContext_C6E7E();
-  v6 = sub_BF500();
+  v6 = ResetStarPopupFields_BF500();
   sub_C8F9A();
   word_1A1240 = word_1A11C6;
   DrawSelectPlanetTarget_C8FC7();
@@ -2865,7 +2865,7 @@ void sub_C9303()
 {
   SaveInputContext_10FE41((int)&unk_1A11F8 + 18 * inputContextDepth_1831C2);
   ++inputContextDepth_1831C2;
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_A4F1F(dword_19F82C, popupX_1A123A, popupY_1A123C, 13, 47, (_WORD *)&word_1A11D0);   /* wave 184: C9330 jmp C8FA7 */
 }
 // 1831C2: using guessed type int16_t inputContextDepth_1831C2;
@@ -2940,7 +2940,7 @@ int CheckFleetAttackable_C93B5(int16_t *a1, int16_t *a2, _WORD *a3)
     if ( inputContextDepth_1831C2 > 0 )
       RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
     PushInputContext_C6E7E();
-    sub_BF500();
+    ResetStarPopupFields_BF500();
     sub_C9335();
     CopyBackToOff_124E36();
     DrawSelectFleetTarget_C9342();
@@ -2981,7 +2981,7 @@ int CheckFleetAttackable_C93B5(int16_t *a1, int16_t *a2, _WORD *a3)
     RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
 LABEL_19:
     PushInputContext_C6E7E();
-    sub_BF500();
+    ResetStarPopupFields_BF500();
     sub_C9335();
     CopyBackToOff_124E36();
     DrawSelectFleetTarget_C9342();
@@ -3014,7 +3014,7 @@ LABEL_28:
     RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
 LABEL_29:
   PushInputContext_C6E7E();
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_C9335();
   CopyBackToOff_124E36();
   DrawSelectFleetTarget_C9342();
@@ -3073,7 +3073,7 @@ int SelectFleetTarget_C9676( int a1, int a2)
   v6 = 1;
   AssignAutoFunction_1191CA((int)DrawSelectFleetTarget_C9342, 1);
   PushInputContext_C6E7E();
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   sub_C9335();
   word_1A1240 = word_1A11C6;
   DrawSelectFleetTarget_C9342();

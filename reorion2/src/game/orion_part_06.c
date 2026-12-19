@@ -428,7 +428,7 @@ int sub_724E8(int a1, int a2)
   *(_WORD *)(a1 + 14) = 102;
   *(_WORD *)(a1 + 12) = 0;
   *(_WORD *)(a1 + 8) = a2;
-  v3 = sub_A00F1((_WORD *)a1);
+  v3 = GetScrollThumbPos_A00F1((_WORD *)a1);
   *(_WORD *)(a1 + 6) = v3;
   result = v3 / 2;
   *(_WORD *)(a1 + 2) = -1;
@@ -932,7 +932,7 @@ int sub_72EA6(int a1)
 
   *(_WORD *)(a1 + 10) = 5;
   *(_WORD *)(a1 + 14) = 234;
-  v2 = sub_A00F1((_WORD *)a1);
+  v2 = GetScrollThumbPos_A00F1((_WORD *)a1);
   *(_WORD *)(a1 + 6) = v2;
   result = v2 / 2;
   *(_WORD *)(a1 + 2) = -1;
@@ -1585,7 +1585,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
   v4 = dword_1975C4;
   *(_WORD *)(dword_1975C4 + 10) = 5;
   *(_WORD *)(v4 + 14) = 234;
-  v5 = sub_A00F1((_WORD *)v4);
+  v5 = GetScrollThumbPos_A00F1((_WORD *)v4);
   *(_WORD *)(v4 + 6) = v5;
   *(_WORD *)(v4 + 2) = -1;
   *(_BYTE *)(v4 + 24) = 0;
@@ -1634,7 +1634,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
         if ( word_1999D8 == -1 )
         {
           sub_77BF1();
-          sub_91A40();
+          ResetMapFields_91A40();
         }
       }
       SetMouseList_123E6C((int)unk_17CF00, 1);
@@ -1822,7 +1822,7 @@ LABEL_53:
         selectedStar_199960 = -1;
         v25 = 305;
         v24 = 52;
-        sub_A0305();
+        BuildFleetMarkers_A0305();
         sub_77048(15, 52, 305, 182);
         sub_772C4(0);
       }
@@ -1947,7 +1947,7 @@ LABEL_53:
       v25 = dword_1975C4;
       *(_WORD *)(dword_1975C4 + 10) = 5;
       *(_WORD *)(v25 + 14) = 234;
-      v35 = sub_A00F1((_WORD *)v25);
+      v35 = GetScrollThumbPos_A00F1((_WORD *)v25);
       *(_WORD *)(v25 + 6) = v35;
       *(_WORD *)(v25 + 2) = -1;
       *(_BYTE *)(v25 + 24) = 0;
@@ -2338,7 +2338,7 @@ int sub_749F0(int a1, int a2, _WORD *a3, _WORD *a4)
   v7 = 0;
   for ( i = 0; (int16_t)i < word_1999F8 && !v7; ++i )
   {
-    if ( a2 == word_1906C0[6 * (int16_t)i] )
+    if ( a2 == fleetMarkers_1906C0[6 * (int16_t)i] )
     {
       sub_A0FA8((int16_t *)&i, 7, 4);
       v8 = i;
@@ -2356,7 +2356,7 @@ int sub_749F0(int a1, int a2, _WORD *a3, _WORD *a4)
     v9 = 0;
     while ( (int16_t)i < word_1999F8 && !v9 )
     {
-      if ( v11 == word_1906C0[6 * (int16_t)i] )
+      if ( v11 == fleetMarkers_1906C0[6 * (int16_t)i] )
       {
         v6 = 4;
         v9 = 1;
@@ -2367,7 +2367,7 @@ int sub_749F0(int a1, int a2, _WORD *a3, _WORD *a4)
   }
   return v6;
 }
-// 1906C0: using guessed type int16_t word_1906C0[];
+// 1906C0: using guessed type int16_t fleetMarkers_1906C0[];
 // 1999BE: using guessed type int16_t word_1999BE;
 // 1999D8: using guessed type int16_t word_1999D8;
 // 1999F8: using guessed type int16_t word_1999F8;
@@ -2997,7 +2997,7 @@ void sub_755D2_131()
   {
     v1 = 6 * i;
     sub_773B7(i, &v3, &v2);
-    word_1906C0[v1] = AddHiddenField_11438B(
+    fleetMarkers_1906C0[v1] = AddHiddenField_11438B(
                         word_1906C8[v1],
                         word_1906CA[v1],
                         v3 + word_1906C8[v1],
@@ -3007,7 +3007,7 @@ void sub_755D2_131()
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B59 je epilog funkce */
 }
-// 1906C0: using guessed type int16_t word_1906C0[];
+// 1906C0: using guessed type int16_t fleetMarkers_1906C0[];
 // 1906C8: using guessed type int16_t word_1906C8[];
 // 1906CA: using guessed type int16_t word_1906CA[3427];
 // 1999F8: using guessed type int16_t word_1999F8;
@@ -3437,7 +3437,7 @@ void SendFleetToStar_75D48( int a1)
     CalcFleetTravel_FF799((int16_t *)dword_192B6C, a1, &byte_1992A8);
     if ( byte_1992AD )
     {
-      sub_FFD08((int16_t *)dword_192B6C, a1, &byte_1992A8);
+      SetShipsDestination_FFD08((int16_t *)dword_192B6C, a1, &byte_1992A8);
       Hook150_1E373F();   /* 1.50 075DAE */
       sub_77048(15, 52, 305, 182);
       word_1999BE = -1;
@@ -5533,7 +5533,7 @@ int16_t sub_7836A( int a1)
     return 0;   /* asm `xor eax, eax` */
   if ( (int16_t)a1 > word_199A02 )
   {
-    sub_91A40();
+    ResetMapFields_91A40();
     return 0;
   }
   if ( (int16_t)a1 == word_199A02 )
@@ -5860,7 +5860,7 @@ int16_t sub_78770( int a1)
   result = word_1999B8;
   if ( word_1999B8 == -1 )
   {
-    sub_91A40();
+    ResetMapFields_91A40();
     result = word_1992C4;
     byte_199BD5 = 0;
     word_199BD3 = word_1992C4;

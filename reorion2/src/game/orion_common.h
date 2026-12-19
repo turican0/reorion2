@@ -528,10 +528,10 @@ int ShowWaitingForPlayer_1F34B(int a1);
 extern int ShowWaitingForPlayer_1F34B(int a1);
 // plna signatura: void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4);
 void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_1FC13( int a1, int a2);
-extern void sub_1FC13();
-// plna signatura: int sub_1FD06( int a1);
-extern int sub_1FD06();
+// plna signatura: void SetDiplomacyListHelp_1FC13( int a1, int a2);
+extern void SetDiplomacyListHelp_1FC13();
+// plna signatura: int SetDiplomacyScreenHelp_1FD06( int a1);
+extern int SetDiplomacyScreenHelp_1FD06();
 // plna signatura: void sub_1FD80();
 extern void sub_1FD80();
 // plna signatura: void sub_1FEF5();
@@ -2012,8 +2012,8 @@ extern int sub_6EC74();
 extern _BOOL2 IsBeamWeapon_6EDAE();
 // plna signatura: int sub_6EDC6( int a1);
 extern int sub_6EDC6();
-// plna signatura: int sub_6EE8E(int a1, int a2, int a3, int a4, unsigned int a5, int a6);
-extern int sub_6EE8E();
+// plna signatura: int CalcWeaponDamage_6EE8E(int a1, int a2, int a3, int a4, unsigned int a5, int a6);
+extern int CalcWeaponDamage_6EE8E();
 // plna signatura: int16_t GetWeaponType_6EFEB( int a1);
 extern int16_t GetWeaponType_6EFEB();
 // plna signatura: char sub_6EFF8( int result, _BYTE *a2);
@@ -2946,8 +2946,8 @@ extern int sub_897CC(int a1, int a2);
 int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _WORD *a7, int16_t *a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void CenterMapOnPoint_89DF9( int a1, int a2);
 extern void CenterMapOnPoint_89DF9();
-// plna signatura: int sub_89F8A();
-extern int sub_89F8A();
+// plna signatura: int ResetMainScreenFields_89F8A();
+extern int ResetMainScreenFields_89F8A();
 // plna signatura: void sub_8A0B7( int a1);
 extern void sub_8A0B7();
 // plna signatura: void sub_8A159();
@@ -3245,8 +3245,8 @@ extern int sub_9191D();
 extern int sub_91999();
 // plna signatura: void sub_919A4();
 extern void sub_919A4();
-// plna signatura: int sub_91A40();
-extern int sub_91A40();
+// plna signatura: int ResetMapFields_91A40();
+extern int ResetMapFields_91A40();
 // plna signatura: int sub_91ABC();
 extern int sub_91ABC();
 // plna signatura: char sub_91B0B();
@@ -3735,8 +3735,8 @@ int sub_9FFEC(uint8_t *a1, uint8_t *a2);   /* vlna 105: skutecny prototyp (ukaza
 extern int sub_9FFF5();
 // plna signatura: int sub_A0040(int a1);
 extern int sub_A0040();
-// plna signatura: int16_t sub_A00F1(_WORD *a1);
-int16_t sub_A00F1(_WORD *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int16_t GetScrollThumbPos_A00F1(_WORD *a1);
+int16_t GetScrollThumbPos_A00F1(_WORD *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 char sub_A0125(int16_t *a1);   /* wave 184: 1 = clamped */
 // plna signatura: int16_t sub_A015D(int16_t *a1);
 int16_t sub_A015D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
@@ -3744,8 +3744,8 @@ int16_t sub_A015D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove ar
 int16_t sub_A01C6(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BOOL1 sub_A0226(int16_t *a1, void (*a2)(_DWORD));
 _BOOL1 sub_A0226(int16_t *a1, void (*a2)(_DWORD));   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_A0305();
-extern int sub_A0305();
+// plna signatura: int BuildFleetMarkers_A0305();
+extern int BuildFleetMarkers_A0305();
 // plna signatura: void sub_A070F( int a1);
 extern void sub_A070F();
 // plna signatura: int sub_A07C8();
@@ -3754,8 +3754,8 @@ extern int sub_A07C8();
 extern void sub_A080D();
 // plna signatura: void sub_A09D8();
 extern void sub_A09D8();
-// plna signatura: int16_t sub_A0A5C( int a1, _WORD *a2, int16_t *a3);
-int16_t sub_A0A5C( int a1, _WORD *a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int16_t GetFleetMarkerPos_A0A5C( int a1, _WORD *a2, int16_t *a3);
+int16_t GetFleetMarkerPos_A0A5C( int a1, _WORD *a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _WORD *sub_A0BB0(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8);
 _WORD *sub_A0BB0(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_A0CD5( int a1, _WORD *a2, _WORD *a3);
@@ -4661,8 +4661,8 @@ extern unsigned int sub_BF01B();
 char *sub_BF399();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: unsigned int sub_BF456();
 extern unsigned int sub_BF456();
-// plna signatura: int sub_BF500();
-extern int sub_BF500();
+// plna signatura: int ResetStarPopupFields_BF500();
+extern int ResetStarPopupFields_BF500();
 // plna signatura: int sub_BF52F();
 extern int sub_BF52F();
 // plna signatura: char sub_BF55A();
@@ -5588,8 +5588,8 @@ extern void sub_E2644();
 extern void sub_E2671();
 // plna signatura: _BOOL1 sub_E26E0(int a1, int a2);
 extern _BOOL1 sub_E26E0();
-// plna signatura: void sub_E2710(int a1);
-extern void sub_E2710();
+// plna signatura: void RecalcPlayerTotals_E2710(int a1);
+extern void RecalcPlayerTotals_E2710();
 // plna signatura: void UpdateColony_E2A70( int a1, int a2);
 extern void UpdateColony_E2A70();
 // plna signatura: void sub_E2AB1( int a1, int a2, int a3);
@@ -6365,8 +6365,8 @@ extern char sub_FF6BE();
 char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_FFBD6( int a1, int a2, int a3);
 extern int sub_FFBD6();
-// plna signatura: int sub_FFD08(int16_t *a1, int a2, _BYTE *a3);
-int sub_FFD08(int16_t *a1, int a2, _BYTE *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int SetShipsDestination_FFD08(int16_t *a1, int a2, _BYTE *a3);
+int SetShipsDestination_FFD08(int16_t *a1, int a2, _BYTE *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_FFDDA(int a1, int a2);
 extern int sub_FFDDA();
 // plna signatura: void sub_FFEEA();
@@ -10404,8 +10404,8 @@ char sub_1F17D();
 char sub_1F230(int a1, uint16_t a2, int a3, int a4);
 int ShowWaitingForPlayer_1F34B(int a1);
 // void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4);
-void sub_1FC13(int16_t a1, int a2);
-int sub_1FD06(int16_t a1);
+void SetDiplomacyListHelp_1FC13(int16_t a1, int a2);
+int SetDiplomacyScreenHelp_1FD06(int16_t a1);
 void sub_1FD80();
 void sub_1FEF5();
 void sub_1FFED();
@@ -11107,7 +11107,7 @@ void sub_6EA48(int16_t a1, int16_t a2);
 int sub_6EC74(int16_t a1, int a2, int16_t a3, uint16_t a4, int16_t a5);
 _BOOL2 IsBeamWeapon_6EDAE(int16_t a1);
 int sub_6EDC6(int16_t a1);
-int sub_6EE8E(int a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
+int CalcWeaponDamage_6EE8E(int a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
 int16_t GetWeaponType_6EFEB(int16_t a1);
 char sub_6EFF8(char result, _BYTE *a2);
 int sub_6F07F(int16_t a1, char *a2);
@@ -11574,7 +11574,7 @@ void sub_896A7(int16_t a1, int16_t a2);
 int sub_897CC();
 int sub_899AB(int16_t a1, int16_t a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _WORD *a7, int16_t *a8);
 void CenterMapOnPoint_89DF9(int16_t a1, int a2);
-int sub_89F8A();
+int ResetMainScreenFields_89F8A();
 void sub_8A0B7(int16_t a1);
 void sub_8A159();
 char sub_8A16A(int16_t a1);
@@ -11723,7 +11723,7 @@ int sub_9191D();
 int sub_91999(int16_t a1);
 int nullsub_5(_DWORD); // weak
 void sub_919A4();
-int sub_91A40();
+int ResetMapFields_91A40();
 int sub_91ABC();
 char sub_91B0B();
 // void DrawInboxScreen_91B89(int64_t a1, int a2, int16_t *a3);
@@ -11965,16 +11965,16 @@ int16_t sub_9FF36(int a1, int16_t a2, int16_t a3, _WORD *a4, int16_t *a5);
 int sub_9FFEC(uint8_t *a1, uint8_t *a2);
 int sub_9FFF5(int a1);
 int sub_A0040(int a1);
-int16_t sub_A00F1(_WORD *a1);
+int16_t GetScrollThumbPos_A00F1(_WORD *a1);
 int16_t sub_A015D(int16_t *a1);
 int16_t sub_A01C6(int16_t *a1);
 _BOOL1 sub_A0226(int16_t *a1, void (*a2)(_DWORD));
-int sub_A0305();
+int BuildFleetMarkers_A0305();
 void sub_A070F(char a1);
 int sub_A07C8();
 void sub_A080D();
 void sub_A09D8();
-int16_t sub_A0A5C(int16_t a1, _WORD *a2, int16_t *a3);
+int16_t GetFleetMarkerPos_A0A5C(int16_t a1, _WORD *a2, int16_t *a3);
 _WORD *sub_A0BB0(int a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8);
 int sub_A0CD5(int16_t a1, _WORD *a2, _WORD *a3);
 int LoadFleetIcon_A0D78(int16_t a1, char a2);
@@ -12418,7 +12418,7 @@ _BOOL1 sub_BEFA8(int16_t a1);
 unsigned int sub_BF01B(int a1, int a2);
 char *sub_BF399();
 unsigned int sub_BF456();
-int sub_BF500();
+int ResetStarPopupFields_BF500();
 int sub_BF52F();
 char sub_BF55A();
 void sub_BF581();
@@ -12881,7 +12881,7 @@ void sub_E2000(int a1, int a2);
 void sub_E2644(int a1);
 void sub_E2671(int a1);
 _BOOL1 sub_E26E0(int a1, int a2);
-void sub_E2710(int a1);
+void RecalcPlayerTotals_E2710(int a1);
 // void UpdateColony_E2A70(int16_t a1, int a2);
 // void sub_E2AB1(int16_t a1, int16_t a2, int a3);
 // _BYTE *RecalculateAllColonies_E2B31(int a1, int a2);
@@ -13268,7 +13268,7 @@ char sub_FF68A(int a1, int16_t a2);
 char sub_FF6BE(int a1);
 char CalcFleetTravel_FF799(int16_t *a1, int16_t a2, _BYTE *a3);
 int sub_FFBD6(int16_t a1, int16_t a2, int16_t a3);
-int sub_FFD08(int16_t *a1, int16_t a2, _BYTE *a3);
+int SetShipsDestination_FFD08(int16_t *a1, int16_t a2, _BYTE *a3);
 int sub_FFDDA(int a1, int a2);
 void sub_FFEEA();
 int sub_100010(int a1, void *a2, int16_t a3, int16_t a4);
@@ -15542,11 +15542,11 @@ extern void *dword_190298[48];   /* vlna 85 */
 #define dword_19045C dword_190448[5]
 /* vlna 103: souvisly blok zaznamu po 12 B od 0x1906C0 (asm 0x1886C0..0x18A190).
    Kod indexuje vsechna pole jako `6 * i`, takze musi jit o JEDNO pole. */
-#define word_1906C2  (word_1906C0 + 1)
-#define word_1906C4  (word_1906C0 + 2)
-#define word_1906C6  (word_1906C0 + 3)
-#define word_1906C8  (word_1906C0 + 4)
-#define word_1906CA  (word_1906C0 + 5)
+#define word_1906C2  (fleetMarkers_1906C0 + 1)
+#define word_1906C4  (fleetMarkers_1906C0 + 2)
+#define word_1906C6  (fleetMarkers_1906C0 + 3)
+#define word_1906C8  (fleetMarkers_1906C0 + 4)
+#define word_1906CA  (fleetMarkers_1906C0 + 5)
 #define dword_19220C (dword_192190[31])
 #define dword_192214 (dword_192210[1])
 #define dword_192218 (dword_192210[2])

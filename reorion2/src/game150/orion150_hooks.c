@@ -1836,13 +1836,13 @@ int Hook150_1E395F(uint8_t *a1, int a2, int a3)
 }
 
 //----- (001E373F) --------------------------------------------------------
-/* replaces sub_A0305: eax = dword_192B6C, sub_1FD44F(eax) */
+/* replaces BuildFleetMarkers_A0305: eax = dword_192B6C, sub_1FD44F(eax) */
 int Hook150_1E373F(void)
 {
   int v;
 
   if ( !g_orion150 )
-    return sub_A0305();
+    return BuildFleetMarkers_A0305();
   v = dword_192B6C;
   sub_1FD44F((int16_t *)(intptr_t)v);
   return v;
@@ -2285,7 +2285,7 @@ void Hook150_1E096A(int v23)
 }
 
 //----- (001E3719) --------------------------------------------------------
-/* 868E0 replaces sub_A0305: sub_1FD44F(lea [ebp-64Ah] = the ship list v65 of MainScreen_86188) */
+/* 868E0 replaces BuildFleetMarkers_A0305: sub_1FD44F(lea [ebp-64Ah] = the ship list v65 of MainScreen_86188) */
 void Hook150_1E3719(int16_t *v65)
 {
   sub_1FD44F(v65);

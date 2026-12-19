@@ -8242,7 +8242,7 @@ int sub_BAE88()
   int result; // eax
   int v9; // edx
 
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   v0 = 0;
   do
   {

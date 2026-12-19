@@ -1093,7 +1093,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
   if ( byte_199F1F == -1 )
     byte_199F1F = 0;
   sub_968D1(a2, a3);
-  sub_A0305();
+  BuildFleetMarkers_A0305();
   v4 = /* vlna 101: eax=132h, edx=0EBh, ebx=13Eh, ecx=0A9h (asm 0x94D63) */
   v4 = sub_77048(306, 235, 318, 169);
   if ( byte_199F1F )
@@ -1126,7 +1126,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
   v5 = dword_1975C4;
   *(_WORD *)(dword_1975C4 + 10) = 3;
   *(_WORD *)(v5 + 14) = 121;
-  v6 = sub_A00F1((_WORD *)v5);
+  v6 = GetScrollThumbPos_A00F1((_WORD *)v5);
   *(_WORD *)(v5 + 6) = v6;
   byte_199F13 = 1;
   byte_199F15 = -1;
@@ -1463,7 +1463,7 @@ LABEL_100:
         v12 = dword_1975C4;
         *(_WORD *)(dword_1975C4 + 10) = 3;
         *(_WORD *)(v12 + 14) = 121;
-        LOWORD(v11) = sub_A00F1((_WORD *)v12);
+        LOWORD(v11) = GetScrollThumbPos_A00F1((_WORD *)v12);
         *(_WORD *)(v12 + 6) = v11;
         *(_WORD *)(v12 + 2) = -1;
         *(_BYTE *)(v12 + 24) = 2;
@@ -2991,7 +2991,7 @@ int sub_97156(int a1)
 
   *(_WORD *)(a1 + 10) = 3;
   *(_WORD *)(a1 + 14) = 121;
-  v2 = sub_A00F1((_WORD *)a1);
+  v2 = GetScrollThumbPos_A00F1((_WORD *)a1);
   *(_WORD *)(a1 + 6) = v2;
   result = v2 / 2;
   *(_WORD *)(a1 + 2) = -1;
@@ -6946,7 +6946,7 @@ void SendColonyShipToPlanet_9B2C7(int a1)
   int v47; // [esp-4h] [ebp-4Eh]
   _BYTE v48[120]; // [esp+0h] [ebp-4Ah] BYREF
   char v49[20]; // [esp+78h] [ebp+2Eh] BYREF
-  _BYTE v50[16]; // [esp+8Ch] [ebp+42h] BYREF - the 16-byte record of CalcFleetTravel_FF799 / sub_FFD08 (v51, v52, v53 = its bytes 4, 5, 13)
+  _BYTE v50[16]; // [esp+8Ch] [ebp+42h] BYREF - the 16-byte record of CalcFleetTravel_FF799 / SetShipsDestination_FFD08 (v51, v52, v53 = its bytes 4, 5, 13)
 #define v51 (*(uint8_t *)(v50 + 4))
 #define v52 (*(char *)(v50 + 5))
 #define v53 (*(char *)(v50 + 13))
@@ -7110,7 +7110,7 @@ LABEL_38:
   if ( v23 )
   {
     v28 = (int16_t)v61;
-    sub_FFD08((int16_t *)&v54, v61, v50);
+    SetShipsDestination_FFD08((int16_t *)&v54, v61, v50);
     v29 = 113 * v28;
     if ( v51 == 1 )
     {
@@ -8335,7 +8335,7 @@ LABEL_20:
       v14 = ConfirmDialog_77658((int)v21);   /* wave 182: YES/NO answer was dropped */
       if ( v14 )
       {
-        sub_FFD08((int16_t *)&v24, v25, &byte_1992A8);
+        SetShipsDestination_FFD08((int16_t *)&v24, v25, &byte_1992A8);
         sub_9CFA8();
         sub_A1BF4(129 * v0 + ships_197F9C);
       }
@@ -8564,7 +8564,7 @@ void PlanetsScreen_9D252()
   *(_WORD *)dword_1975C4 = 407;
   v2[5] = 8;
   v2[7] = 407;
-  v3 = sub_A00F1(v2);
+  v3 = GetScrollThumbPos_A00F1(v2);
   v4 = dword_1975C4;
   *(_WORD *)(dword_1975C4 + 6) = v3;
   *(_WORD *)(v4 + 2) = -1;

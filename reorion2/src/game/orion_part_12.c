@@ -2915,7 +2915,7 @@ unsigned int sub_BF456()
   int v0; // eax
   int v1; // edx
 
-  sub_BF500();
+  ResetStarPopupFields_BF500();
   word_19F9EA[0] = -1000;
   word_19997A = -1000;
   v0 = 0;
@@ -2967,7 +2967,7 @@ unsigned int sub_BF456()
 
 
 //----- (000BF500) --------------------------------------------------------
-int sub_BF500()
+int ResetStarPopupFields_BF500()
 {
   int v0; // eax
   int v1; // edx

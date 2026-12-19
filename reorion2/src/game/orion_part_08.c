@@ -148,7 +148,7 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
     if ( !result )
       return result;
     if ( !sub_780D3() )
-      return sub_91A40();
+      return ResetMapFields_91A40();
     v6 = GetShipListOwner_77FE9(word_192248[word_1999B8]);
     return sub_71B0E(v6, v6 != currentPlayer_19999C);
   }
@@ -161,7 +161,7 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
     if ( result )
     {
       if ( !sub_780D3() )
-        return sub_91A40();
+        return ResetMapFields_91A40();
       v8 = GetShipListOwner_77FE9(word_192248[word_1999B8]);
       v9 = v8;
       v10 = v8;
@@ -454,7 +454,7 @@ void sub_89183(int a1, int a2, int a3, int16_t *a4, char *a5)
         sub_702C5();
         byte_199F28 = 1;
 LABEL_9:
-        sub_91A40();
+        ResetMapFields_91A40();
         goto LABEL_67;
       }
       word_192FDE[14 * v27] = word_1992C0[v27];
@@ -609,7 +609,7 @@ LABEL_66:
             word_199A06 = -1;
             v49 = v48;
             UpdateStarDisplayOwners2_8A503();
-            sub_A0305();
+            BuildFleetMarkers_A0305();
             sub_A07C8();
             sub_7229E(0, 0);
             sub_77BF1();
@@ -1099,7 +1099,7 @@ void CenterMapOnPoint_89DF9( int a1, int a2)
 
 
 //----- (00089F8A) --------------------------------------------------------
-int sub_89F8A()
+int ResetMainScreenFields_89F8A()
 {
   int16_t i; // ax
   int v1; // edx
@@ -1388,7 +1388,7 @@ int UpdateStarDisplayOwners_8A4C4()
     v2 = 113 * i;
     *(_BYTE *)(stars_19306C + v2 + 20) = v1;
   }
-  sub_A0305();
+  BuildFleetMarkers_A0305();
   return sub_A07C8();
 }
 // 19306C: using guessed type int stars_19306C;
@@ -1634,16 +1634,16 @@ void sub_8A84B(char *a1, int16_t *a2)
     word_19995C = -1;
     word_1999F2 = -1;
     word_1999F4 = -1;
-    sub_89F8A();
+    ResetMainScreenFields_89F8A();
     UpdateStarDisplayOwners2_8A503();
-    sub_A0305();
+    BuildFleetMarkers_A0305();
     if ( gameMode_199F3A != 1 && ((uint8_t)sub_91999(2) || sub_918D5(2)) )
     {
       v2 = sub_789D4();   /* vlna 158 */
       word_1999B8 = v2;
       if ( v2 == -1 )
       {
-        sub_91A40();
+        ResetMapFields_91A40();
         byte_199BD5 = 0;
         word_199BD3 = word_1992C4;
       }
@@ -1709,7 +1709,7 @@ int sub_8A97A(int16_t *a1)
     byte_199BE0 = 0;
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
   ClearFields_11C2F0();
-  sub_91A40();
+  ResetMapFields_91A40();
   sub_1172D4();
   SetPageOff_124D41();
   v1 = 639;
@@ -1750,12 +1750,12 @@ int sub_8A97A(int16_t *a1)
     TogglePagesWithAudio_1077D(0, i, v1, v4);
     LoadShipColorPalette_585E0(currentPlayer_19999C, i);
     word_193016 = 1;
-    sub_A0305();
+    BuildFleetMarkers_A0305();
     word_19995C = -1;
     v7 = sub_789D4();   /* vlna 158 */
     word_1999B8 = v7;
     if ( v7 == -1 )
-      sub_91A40();
+      ResetMapFields_91A40();
   }
   byte_199BE0 = v10;
   currentScreen_199A08 = returnScreen_199A10;
@@ -1797,7 +1797,7 @@ void sub_8AB6D()
   int16_t v10; // [esp+4h] [ebp-4h]
 
   ClearFields_11C2F0();
-  sub_89F8A();
+  ResetMainScreenFields_89F8A();
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_822AF();
@@ -2135,7 +2135,7 @@ void sub_8B2DE()
     byte_199BE0 = 0;
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
   ClearFields_11C2F0();
-  sub_91A40();
+  ResetMapFields_91A40();
   sub_1172D4();
   SetPageOff_124D41();
   v2 = 479;
@@ -2190,11 +2190,11 @@ void sub_8B2DE()
     TogglePagesWithAudio_1077D(0, i, v3, v1);
     LoadShipColorPalette_585E0(currentPlayer_19999C, i);
     word_193016 = 1;
-    sub_A0305();
+    BuildFleetMarkers_A0305();
     v10 = sub_789D4();   /* vlna 158 */
     word_1999B8 = v10;
     if ( v10 == -1 )
-      sub_91A40();
+      ResetMapFields_91A40();
   }
   /* wave 173: tail loc_8AB1C shared with sub_8A97A - restores the game state.
      Without it currentScreen_199A08 stayed 30 and the COLONIZE window reopened. */
@@ -2362,7 +2362,7 @@ int sub_8B7A5(int16_t *a1)
     byte_199BE0 = 0;
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
   ClearFields_11C2F0();
-  sub_91A40();
+  ResetMapFields_91A40();
   sub_1172D4();
   SetPageOff_124D41();
   v3 = 639;
@@ -2402,7 +2402,7 @@ int sub_8B7A5(int16_t *a1)
     v10 = sub_789D4();   /* vlna 158 */
     word_1999B8 = v10;
     if ( v10 == -1 )
-      sub_91A40();
+      ResetMapFields_91A40();
   }
   byte_199BE0 = v13;
   currentScreen_199A08 = returnScreen_199A10;
@@ -2471,9 +2471,9 @@ LABEL_14:
     byte_199F39 = 0;
     AllocMainScreenBuffers_82348();
     ClearFields_11C2F0();
-    sub_89F8A();
+    ResetMainScreenFields_89F8A();
     UpdateStarDisplayOwners2_8A503();
-    sub_A0305();
+    BuildFleetMarkers_A0305();
     FadeOut_C5BB9();
     sub_81D73();
     sub_8A6C2();
@@ -7220,7 +7220,7 @@ void sub_90430()
     {
       v1 = sub_7836A(word_1999B8);   /* vlna 158 */
       if ( v1 == -1 )
-        sub_91A40();
+        ResetMapFields_91A40();
       else
         sub_6FF08(v1, word_192FDC[34] == 0);   /* 904D9 setz dl - word_193020 */
     }
@@ -8398,7 +8398,7 @@ int sub_9191D()
         if ( i )
         {
           if ( i == 2 && !sub_780D3() )
-            sub_91A40();
+            ResetMapFields_91A40();
         }
         else
         {
@@ -8450,7 +8450,7 @@ void sub_919A4()
     if ( v0 || !v2 )
     {
       if ( v0 == 2 && v2 )
-        sub_91A40();
+        ResetMapFields_91A40();
     }
     else
     {
@@ -8473,7 +8473,7 @@ void sub_919A4()
 
 
 //----- (00091A40) --------------------------------------------------------
-int sub_91A40()
+int ResetMapFields_91A40()
 {
   int16_t i; // ax
   int v1; // edx

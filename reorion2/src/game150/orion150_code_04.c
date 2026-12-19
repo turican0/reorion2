@@ -66,7 +66,7 @@ int sub_1E36C9(int a1)
 int sub_1E36DD(int a1, int a2, int a3)
 {
   a2 = (int16_t)a2;
-  return sub_FFD08(a1, a2, a3);
+  return SetShipsDestination_FFD08(a1, a2, a3);
 }
 
 //----- (001E36F1) --------------------------------------------------------
@@ -672,7 +672,7 @@ void sub_1E3C37(unsigned int a1, int a2, int a3, unsigned int a4, int a5)
   *(_DWORD *)(a3 - 12) = v9;
   v10 = v9;
   v5 = sub_1E3CB3();
-  v6 = 225 / sub_6EE8E(v5, a4, 1, 1, 1u, v10);
+  v6 = 225 / CalcWeaponDamage_6EE8E(v5, a4, 1, 1, 1u, v10);
   v7 = combatUnits_192864 + 11 * a5;
   *(_BYTE *)(v7 + 85) = 15;
   *(_WORD *)(v7 + 88) = -1;
@@ -756,7 +756,7 @@ int sub_1E3CCB(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   a4 = (int16_t)a4;
   a5 = (uint16_t)a5;
   a6 = (int16_t)a6;
-  return sub_6EE8E(a1, a2, a3, a4, a5, a6);
+  return CalcWeaponDamage_6EE8E(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (001E3CEB) --------------------------------------------------------
@@ -1008,7 +1008,7 @@ void sub_1E3E42(int a1, int a2, int a3)
   a1 = (char)a1;
   if ( a1 || (*(_BYTE *)(28 * *(int16_t *)(a3 + a2 - 118) + ((int)(intptr_t)(dseg + 0x781D))) & 2) == 0 )
     JUMPOUT(0x612F9);
-  v3 = sub_6EE8E(*(int16_t *)(a2 - 162), *(_WORD *)(a3 + a2 - 118), 1, 1, 1u, 2);
+  v3 = CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 162), *(_WORD *)(a3 + a2 - 118), 1, 1, 1u, 2);
   if ( (word_17F815[14 * *(int16_t *)(a3 + a2 - 118)] & 0x100) != 0 )
     v4 = 3 * word_17F819[14 * *(int16_t *)(a3 + a2 - 118)] / 2;
   else
@@ -2289,7 +2289,7 @@ LABEL_12:
         {
           v13 = DecodeShipLocation_78E07(*(int16_t *)(v11 + ((int)(intptr_t)ships_197F9C) + 101));
           GetStarMapPosition_85B93(v13, (_WORD *)(a3 - 20), (_WORD *)(a3 - 8));
-          sub_A0A5C(a5, (_WORD *)(a3 - 24), (int16_t *)(a3 - 16));
+          GetFleetMarkerPos_A0A5C(a5, (_WORD *)(a3 - 24), (int16_t *)(a3 - 16));
           if ( v8 || a2 )
             sub_A1299(*(_WORD *)(a3 - 20),
               *(_WORD *)(a3 - 8),

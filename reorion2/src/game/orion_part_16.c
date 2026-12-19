@@ -8128,7 +8128,7 @@ char sub_FE793(int a1)
             v8[1] = -1;
             LOBYTE(v2) = CalcFleetTravel_FF799(v8, v5, v7);
             if ( v7[5] )
-              LOBYTE(v2) = sub_FFD08(v8, v5, v7);
+              LOBYTE(v2) = SetShipsDestination_FFD08(v8, v5, v7);
           }
         }
       }
@@ -9447,7 +9447,7 @@ int sub_FFBD6( int a1, int a2, int a3)
 
 
 //----- (000FFD08) --------------------------------------------------------
-int sub_FFD08(int16_t *a1, int a2, _BYTE *a3)
+int SetShipsDestination_FFD08(int16_t *a1, int a2, _BYTE *a3)
 {
   int16_t v4; // si
   int v5; // eax
@@ -11597,8 +11597,8 @@ void sub_101EE3(int a1, int a2)
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1444) = v7;
   v6 = sub_101BA4(v4, v8);   /* wave 184: result was dropped */
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1460) = v6;
-  sub_E2710(a1);
-  sub_E2710(v4);
+  RecalcPlayerTotals_E2710(a1);
+  RecalcPlayerTotals_E2710(v4);
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 
@@ -11635,8 +11635,8 @@ void sub_101F82(int a1, int a2)
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = sub_101CC5(v9, (int16_t)v10);
-  sub_E2710(a1);
-  sub_E2710(v9);   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
+  RecalcPlayerTotals_E2710(a1);
+  RecalcPlayerTotals_E2710(v9);   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 

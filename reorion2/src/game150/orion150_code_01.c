@@ -604,7 +604,7 @@ int sub_1E04B4(int a1, int a2)
 //----- (001E04C4) --------------------------------------------------------
 void sub_1E04C4()
 {
-  sub_E2710(((int)(intptr_t)players_197F98) + 3753 * SHIWORD(dword_19999A));
+  RecalcPlayerTotals_E2710(((int)(intptr_t)players_197F98) + 3753 * SHIWORD(dword_19999A));
 }
 // 19999A: using guessed type int dword_19999A;
 

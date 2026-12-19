@@ -571,25 +571,25 @@ int sub_1E4CD8(int16_t *a1, int a2, int16_t *a3, int a4, int a5, int a6)
       break;
     }
     *a1 = 5;
-    v6 = *(int16_t *)(a2 + 138) / sub_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
+    v6 = *(int16_t *)(a2 + 138) / CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
     result = *(int16_t *)(a2 + 106);
     if ( (int16_t)v6 >= word_1812A4[result] )
       return result;
     a1 = ((int16_t *)(uintptr_t)*(uint32_t *)(a2 + 142));
   }
-  v8 = *(int16_t *)(a2 + 138) / sub_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
+  v8 = *(int16_t *)(a2 + 138) / CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
   result = *(int16_t *)(a2 + 106);
   if ( (int16_t)v8 < word_1812A4[result] )
   {
     if ( (*(_BYTE *)(a4 + 1) & 8) != 0 )
       *(_BYTE *)(a4 + 1) ^= 8u;
-    v9 = *(int16_t *)(a2 + 138) / sub_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
+    v9 = *(int16_t *)(a2 + 138) / CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
     result = *(int16_t *)(a2 + 106);
     if ( (int16_t)v9 < word_1812A4[result] )
     {
       if ( (*(_BYTE *)(a4 + 1) & 0x10) != 0 )
         *(_BYTE *)(a4 + 1) ^= 0x10u;
-      return sub_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
+      return CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 50), *a3, 1, 1, *((_WORD *)(uintptr_t)*(uint32_t *)(a2 + 142)), *(_WORD *)a4);
     }
   }
   return result;

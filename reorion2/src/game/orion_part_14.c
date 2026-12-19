@@ -1421,7 +1421,7 @@ int16_t sub_D7B48(_WORD *a1, int a2, int a3, int a4)
     v5 = v9;
     v8[0] = *v4;
     CalcFleetTravel_FF799(v8, v9, v7);
-    sub_FFD08(v8, v5, v7);
+    SetShipsDestination_FFD08(v8, v5, v7);
     result = *(_WORD *)(v6 + 2 * (int16_t)--*a1);
     *v4 = result;
   }
@@ -2034,7 +2034,7 @@ LABEL_85:
     {
       v46 = v75;
       CalcFleetTravel_FF799(v50, v75, v54);
-      sub_FFD08(v50, v46, v54);
+      SetShipsDestination_FFD08(v50, v46, v54);
     }
     v47 = *(_WORD *)(2 * --*a2 + v49);
     v87 = 1;
@@ -2280,7 +2280,7 @@ LABEL_37:
         if ( v24[5] )
         {
           --v13;
-          sub_FFD08(v25, v32, v24);
+          SetShipsDestination_FFD08(v25, v32, v24);
           LOBYTE(v6) = v23[v13];
           v23[v17] = v6;
           goto LABEL_37;
@@ -2874,7 +2874,7 @@ void sub_D94B3(int a1, int a2, int a3, int a4)
             v36 = *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(361 * v34 + (uint8_t*)colonies_192B18 + 2) + 2);
             *(_WORD *)(dword_1AA1C8 + 146 * word_1AA24C + 2 * v40) = -1;
             CalcFleetTravel_FF799(v41, v36, (_BYTE *)&a19 + 2);
-            sub_FFD08(v41, v36, (_BYTE *)&a19 + 2);
+            SetShipsDestination_FFD08(v41, v36, (_BYTE *)&a19 + 2);
             while ( SWORD1(a26) > 0 )
             {
               --*(_DWORD *)((char *)&a26 + 2);
@@ -3217,7 +3217,7 @@ void sub_D9A7E(int a1, int a2, int a3, int a4)
   int v26; // edx
   int v27; // [esp+0h] [ebp-1672h]
   /* [ebp-166Eh..ebp+0Eh] is one block: v28 (2880), v29 (1000, the ship list), v30 (1000), v31 (788), v32 (72),
-     v33 (the 16-byte record of CalcFleetTravel_FF799 / sub_FFD08, v34 = its byte 4). D9F2E reads the ships as
+     v33 (the 16-byte record of CalcFleetTravel_FF799 / SetShipsDestination_FFD08, v34 = its byte 4). D9F2E reads the ships as
      v28[j + 2878] = v29[j - 2], so they must be adjacent (were separate locals) */
   _BYTE blkD9A7E[2880 + 1000 + 1000 + 788 + 72 + 16];
 #define v28 (blkD9A7E)
@@ -3472,7 +3472,7 @@ LABEL_20:
               if ( v5 != -1 )
               {
                 v5 = (int)v33;
-                sub_FFD08(v40, (char)v30[v40[0]], v33);
+                SetShipsDestination_FFD08(v40, (char)v30[v40[0]], v33);
                 a2 = 146 * word_1AA24C + dword_1AA1C8;
                 v6 = v49;
                 *(_WORD *)(a2 + 2 * v49) = -1;
@@ -3931,7 +3931,7 @@ void sub_DA485()
         *(_BYTE *)(v17 + 127) = 3;
         CalcFleetTravel_FF799(v41, v52, v36);
         if ( v36[4] <= 1u || !v61 )
-          sub_FFD08(v41, v52, v36);
+          SetShipsDestination_FFD08(v41, v52, v36);
       }
     }
     goto LABEL_67;
@@ -3986,7 +3986,7 @@ LABEL_67:
                 v30 = v29;
                 v31 = 5 * v46;
                 v1 = (int)v37;
-                sub_FFD08(v43, v30, v37);
+                SetShipsDestination_FFD08(v43, v30, v37);
                 v18 = (int16_t)v39;
                 v32 = sub_D7D53(v43[0], v39);   /* wave 182: result was dropped */
                 --v2;
@@ -4178,7 +4178,7 @@ void sub_DA99C(int a1)
                 v2 = v41;
                 v1 = (int)v24;
 LABEL_39:
-                v7 = sub_FFD08(v31, v2, (_BYTE *)v1);
+                v7 = SetShipsDestination_FFD08(v31, v2, (_BYTE *)v1);
               }
               v46 = 0;
 LABEL_41:
@@ -4262,7 +4262,7 @@ LABEL_41:
                         v1 = (int)v23;
                         v2 = *(char *)(dword_1AA248 + 1438);
                         v48 = 1;
-                        sub_FFD08(v31, v2, v23);
+                        SetShipsDestination_FFD08(v31, v2, v23);
                       }
                     }
                   }
@@ -4314,7 +4314,7 @@ LABEL_41:
                   v1 = (int)v26;
 LABEL_83:
                   v2 = v12;
-                  sub_FFD08(v31, v12, (_BYTE *)v1);
+                  SetShipsDestination_FFD08(v31, v12, (_BYTE *)v1);
                 }
               }
             }
@@ -4577,7 +4577,7 @@ void sub_DAFD4()
         CalcFleetTravel_FF799(v19, v12, v18);
         *(_BYTE *)(ships_197F9C + 129 * v19[0] + 127) = 7;
         --v0;
-        sub_FFD08(v19, v12, v18);
+        SetShipsDestination_FFD08(v19, v12, v18);
       }
     }
   }
@@ -4635,7 +4635,7 @@ void sub_DB257()
             v7 = 129 * v9[(i - 2) / 2]   /* wave 181: [ebp-3FEh + i] */;
             *(_BYTE *)(ships_197F9C + v7 + 127) = 6;
           }
-          sub_FFD08(v9, v4, v10);
+          SetShipsDestination_FFD08(v9, v4, v10);
           *(_WORD *)(dword_1AA1C8 + 146 * word_1AA24C + 2 * v3) = -1;
         }
       }
@@ -5054,7 +5054,7 @@ void sub_DB8D8()
             v29[0] = v32;
             v29[1] = -1;
             CalcFleetTravel_FF799(v29, v10, v28);
-            sub_FFD08(v29, v12, v28);
+            SetShipsDestination_FFD08(v29, v12, v28);
           }
         }
       }
@@ -11117,7 +11117,7 @@ _BOOL1 sub_E26E0(int a1, int a2)
 
 
 //----- (000E2710) --------------------------------------------------------
-void sub_E2710(int a1)
+void RecalcPlayerTotals_E2710(int a1)
 {
   int v2; // edi
   char *v3; // esi
@@ -11298,7 +11298,7 @@ void UpdateColony_E2A70( int a1, int a2)
     RecalculateColony_E1D59((char *)(v2 + (uint8_t*)colonies_192B18));
     sub_DF8F0(*v3, v3, a2);
   }
-  sub_E2710((uint8_t*)players_197F98 + 3753 * *v3);
+  RecalcPlayerTotals_E2710((uint8_t*)players_197F98 + 3753 * *v3);
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -11334,7 +11334,7 @@ void sub_E2AB1( int a1, int a2, int a3)
     }
   }
   while ( v5 );
-  sub_E2710(3753 * a2 + (uint8_t*)players_197F98);
+  RecalcPlayerTotals_E2710(3753 * a2 + (uint8_t*)players_197F98);
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 19306C: using guessed type int stars_19306C;
@@ -11382,7 +11382,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   for ( j = 0; j < numPlayers_199998; ++j )
   {
     v6 = (uint8_t*)players_197F98 + 3753 * j;
-    sub_E2710(v6);
+    RecalcPlayerTotals_E2710(v6);
   }
   for ( k = 0; k < numPlayers_199998; ++k )
   {
@@ -11448,9 +11448,9 @@ void sub_E2D09( int a1, int a2)
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
     }
   }
-  /* wave 183: E2D6D jmp loc_E2AA9 = call sub_E2710(player) - the player totals
+  /* wave 183: E2D6D jmp loc_E2AA9 = call RecalcPlayerTotals_E2710(player) - the player totals
      (command points +60 etc.) were never recomputed after scrapping a ship */
-  sub_E2710((int)((uint8_t *)players_197F98 + 3753 * (int16_t)a1));
+  RecalcPlayerTotals_E2710((int)((uint8_t *)players_197F98 + 3753 * (int16_t)a1));
 }
 // FE8BE: using guessed type int ServiceAudioTick_FE8BE(_DWORD);
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
@@ -12162,7 +12162,7 @@ LABEL_99:
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
     if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
       sub_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
-    sub_E2710(3753 * *v12 + (uint8_t*)players_197F98);
+    RecalcPlayerTotals_E2710(3753 * *v12 + (uint8_t*)players_197F98);
     v13 = CanColonyBuild_E11BC(v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
 LABEL_25:
@@ -13112,7 +13112,7 @@ int sub_E481F(char *a1, int a2, int a3)
   v9 = (char *)(v8 + (uint8_t*)colonies_192B18);
   if ( !*(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 6) )
     sub_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
-  sub_E2710(3753 * *v9 + (uint8_t*)players_197F98);
+  RecalcPlayerTotals_E2710(3753 * *v9 + (uint8_t*)players_197F98);
   v10 = 17 * *((int16_t *)a1 + 1);
   v11 = (uint8_t*)planets_1930D4;
   a1[220] = 0;
@@ -13543,7 +13543,7 @@ void sub_E4F49(int16_t *a1)
     {
       sub_EE0B0(v9 + (uint8_t*)players_197F98, (int)a1);
       *(_DWORD *)(v1 + 50) += *(int16_t *)(v1 + 178);
-      sub_E2710(v1);
+      RecalcPlayerTotals_E2710(v1);
       sub_E44E0(v1, (int)a1);
       sub_E4535(v1);
       if ( *(int16_t *)(v1 + 178) < 0 && *(int *)(v1 + 50) < 50 )

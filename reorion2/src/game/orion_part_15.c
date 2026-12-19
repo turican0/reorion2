@@ -1363,7 +1363,7 @@ LABEL_28:
           {
             v19 = v42;
             v31[a1] = -1;
-            sub_FFD08(v31, v19, v37);
+            SetShipsDestination_FFD08(v31, v19, v37);
             for ( i = 2 * a1; i > 0; i -= 2 )
             {
               v21 = 129 * *(int16_t *)&v30[i + 2302];
@@ -3466,7 +3466,7 @@ int sub_E9CD3(int a1, int a2, int a3)
   }
   v7 = v12;
   CalcFleetTravel_FF799(v11, v12, v10);
-  sub_FFD08(v11, v7, v10);
+  SetShipsDestination_FFD08(v11, v7, v10);
   result = (uint8_t*)players_197F98 + 3753 * a1;
   v9 = dword_1AA3B4;
   *(_DWORD *)(result + 50) -= 500;
@@ -6648,7 +6648,7 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
     ++a2;
     *((_WORD *)a1 + 152) += 4;
   }
-  sub_E2710((uint8_t*)players_197F98 + 3753 * *a1);
+  RecalcPlayerTotals_E2710((uint8_t*)players_197F98 + 3753 * *a1);
   return v6;
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;

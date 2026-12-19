@@ -17,6 +17,7 @@ word_1844DA	helpListCount_1844DA
 word_1845D8	clippingEnabled_1845D8
 dword_1845DC	markedTime_1845DC
 word_18FF78	textBuffer_18FF78
+word_1906C0	fleetMarkers_1906C0
 dword_192680	netScreenState_192680
 dword_1927A8	shipDesignState_1927A8
 dword_192864	combatUnits_192864

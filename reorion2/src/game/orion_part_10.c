@@ -677,7 +677,7 @@ int sub_A0040(int a1)
 
 
 //----- (000A00F1) --------------------------------------------------------
-int16_t sub_A00F1(_WORD *a1)
+int16_t GetScrollThumbPos_A00F1(_WORD *a1)
 {
   *(_WORD *)((char *)a1 + 27) = *a1;
   if ( a1[4] >= a1[5] )
@@ -799,7 +799,7 @@ _BOOL1 sub_A0226(int16_t *a1, void (*a2)(_DWORD))
     v7 = *a1 - a1[2];
     if ( (int)((HIDWORD(v7) ^ v7) - HIDWORD(v7)) > a1[3] / 2 )
     {
-      a1[3] = sub_A00F1(a1);
+      a1[3] = GetScrollThumbPos_A00F1(a1);
       sub_A0125(a1);
       a1[6] = sub_A0040((int)a1);
 LABEL_8:
@@ -824,7 +824,7 @@ LABEL_8:
 
 
 //----- (000A0305) --------------------------------------------------------
-int sub_A0305()
+int BuildFleetMarkers_A0305()
 {
   _DWORD *v0; // ecx
   int16_t v1; // bx
@@ -868,7 +868,7 @@ int sub_A0305()
   RestoreBlockUsage_1112B4((uint8_t*)dword_192EE8);
   memset(v0, 2, 288);
   v33 = 0;
-  memset(&word_1906C0, -1, 6864);
+  memset(&fleetMarkers_1906C0, -1, 6864);
   v27 = 0;
   memset(v24, -1, 360);
   word_1999F8 = 0;
@@ -1004,14 +1004,14 @@ LABEL_43:
   if ( word_1999F8 > 0 )
   {
     if ( v33 )
-      return qsort(&word_1906C0, word_1999F8, 12, sub_A162D);
+      return qsort(&fleetMarkers_1906C0, word_1999F8, 12, sub_A162D);
   }
   return result;
 }
 // A162D: using guessed type int sub_A162D();
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
 // 133EF4: using guessed type int qsort(_DWORD, _DWORD, _DWORD, _DWORD);
-// 1906C0: using guessed type int16_t word_1906C0;
+// 1906C0: using guessed type int16_t fleetMarkers_1906C0;
 // 1906C2: using guessed type int16_t word_1906C2[];
 // 1906C4: using guessed type int16_t word_1906C4[];
 // 1906C6: using guessed type int16_t word_1906C6[];
@@ -1050,7 +1050,7 @@ void sub_A070F( int a1)
   v3 = word_1999F8;
   while ( --v3 > -1 )
   {
-    sub_A0A5C(v3, &v8, (int16_t *)&v7);
+    GetFleetMarkerPos_A0A5C(v3, &v8, (int16_t *)&v7);
     v4 = sub_78879(v3);
     v5 = 6 * v3;
     v6 = LoadFleetIcon_A0D78(v4, 0);
@@ -1082,7 +1082,7 @@ int sub_A07C8()
 
   for ( i = word_1999F8 - 1; i > -1; --i )
   {
-    sub_A0A5C(i, &v4, (int16_t *)&v3);
+    GetFleetMarkerPos_A0A5C(i, &v4, (int16_t *)&v3);
     v1 = 6 * i;
     word_1906C8[v1] = v4;
     result = v3;
@@ -1152,7 +1152,7 @@ void sub_A080D()
       {
         v12 = DecodeShipLocation_78E07(*(int16_t *)(v10 + ships_197F9C + 101));
         GetStarMapPosition_85B93(v12, &v17, &v20);
-        sub_A0A5C(v0, &v16, &v18);
+        GetFleetMarkerPos_A0A5C(v0, &v16, &v18);
         if ( v7 || v4 )
           sub_A1299(v17, v20, v16, v18, (int)&unk_18213D);
         else
@@ -1189,20 +1189,20 @@ void sub_A09D8()
 
   for ( i = 0; i < word_1999F8; ++i )
   {
-    sub_A0A5C(i, &v4, (int16_t *)&v5);
+    GetFleetMarkerPos_A0A5C(i, &v4, (int16_t *)&v5);
     v1 = 6 * i;
     v2 = sub_78879(i);
     v3 = (_WORD *)LoadFleetIcon_A0D78(v2, 0);
-    word_1906C0[v1] = AddHiddenFieldClipped_114A00(v4, v5, *v3 + v4, v3[1] + v5, &unk_179BE0, 0);
+    fleetMarkers_1906C0[v1] = AddHiddenFieldClipped_114A00(v4, v5, *v3 + v4, v3[1] + v5, &unk_179BE0, 0);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA0708 je epilog funkce */
 }
-// 1906C0: using guessed type int16_t word_1906C0[];
+// 1906C0: using guessed type int16_t fleetMarkers_1906C0[];
 // 1999F8: using guessed type int16_t word_1999F8;
 
 
 //----- (000A0A5C) --------------------------------------------------------
-int16_t sub_A0A5C( int a1, _WORD *a2, int16_t *a3)
+int16_t GetFleetMarkerPos_A0A5C( int a1, _WORD *a2, int16_t *a3)
 {
   _WORD *v3; // esi
   int v4; // ecx
@@ -1531,15 +1531,15 @@ int sub_A0FA8(int16_t *a1, int a2, int a3)
         v12 = 2 * (int16_t)v23;
         v13 = *(int16_t *)((char *)v17 + v12 + 2);
         v14 = *(int16_t *)((char *)v17 + v12);
-        /* vlna 152: asm prohodi 12bajtovy zaznam flotily v word_1906C0:
+        /* vlna 152: asm prohodi 12bajtovy zaznam flotily v fleetMarkers_1906C0:
              movsx edx, word ptr [esi+ebp-76h] / imul edx, 0Ch
              movsx eax, word ptr [esi+ebp-78h] / imul eax, 0Ch
              mov ebx, 0Ch / add edx/eax, offset word_1886C0 / call MemSwap_1277DE
            Port sem posilal prvnich osm bajtu razeneho bufferu, takze se
            zaznam flotily neprohodil vubec. Cteni v13/v14 je presunute pred
-           volani (v asm je az za nim) - prohazuje se word_1906C0 a
+           volani (v asm je az za nim) - prohazuje se fleetMarkers_1906C0 a
            word_192248, nikoli buffer v17, ze ktereho se ctou. */
-        MemSwap_1277DE((char *)word_1906C0 + 12 * v14, (char *)word_1906C0 + 12 * v13, 12);
+        MemSwap_1277DE((char *)fleetMarkers_1906C0 + 12 * v14, (char *)fleetMarkers_1906C0 + 12 * v13, 12);
         v15 = word_192248[v13];
         word_192248[v13] = word_192248[v14];
         ++v23;
@@ -2076,7 +2076,7 @@ void sub_A1A23( int a1, int a2, int a3)
     CalcFleetTravel_FF799(v10, a1, v9);
     if ( v9[5] )
     {
-      sub_FFD08(v10, v5, v9);
+      SetShipsDestination_FFD08(v10, v5, v9);
     }
     else
     {
@@ -2131,7 +2131,7 @@ int sub_A1AFA()
     }
   }
   CalcFleetTravel_FF799(v4, numStars_19999A, v5);
-  sub_FFD08(v4, numStars_19999A, v5);
+  SetShipsDestination_FFD08(v4, numStars_19999A, v5);
   return v0;
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
@@ -4085,7 +4085,7 @@ void sub_A404E( int a1)
         sub_A5050();
         if ( !currentScreen_199A08 && !byte_19D32C && sub_918D5(2) )
         {
-          sub_91A40();
+          ResetMapFields_91A40();
           sub_1172D4();
           v21 = SetPageOff_124D41();
           v22 = DrawMainScreen_84E9D(v21);

@@ -9683,7 +9683,7 @@ int sub_1FD44F(int16_t *a1)
   int16_t v13; // [esp+8h] [ebp-424h]
   uint8_t frame150[0x3F8] = { 0 };   // 32-bit stack frame from [ebp-412h]
 
-  sub_A0305();
+  BuildFleetMarkers_A0305();
   if ( currentScreen_199A08 == 4 )
     sub_1E3727(15, 52, 182, 305);
   v1 = ((int)(intptr_t)ships_197F9C);
@@ -9748,11 +9748,11 @@ int sub_1FD44F(int16_t *a1)
       }
 LABEL_6:
       if ( word_199A02 <= ++v2 )
-        return sub_A0305();
+        return BuildFleetMarkers_A0305();
       v1 = ((int)(intptr_t)ships_197F9C);
     }
   }
-  return sub_A0305();
+  return BuildFleetMarkers_A0305();
 }
 // 199A02: using guessed type int16_t word_199A02;
 // 199A08: using guessed type int16_t currentScreen_199A08;

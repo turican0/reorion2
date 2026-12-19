@@ -7386,7 +7386,7 @@ unsigned int sub_81D73()
 
   if ( byte_199F0C == 1 )
   {
-    sub_89F8A();
+    ResetMainScreenFields_89F8A();
     v0 = 0;
     do
     {
@@ -7637,7 +7637,7 @@ int sub_8249C(int16_t *a1)
   v3 = sub_923CA();
   EnterHomeStarName_922A2(v3, v2, v1);
   ClearFields_11C2F0();
-  v4 = sub_89F8A();
+  v4 = ResetMainScreenFields_89F8A();
   InitCheatCodes_81D15(v4, v2);
   sub_81D73();
   SetPageOff_124D41();
@@ -8427,7 +8427,7 @@ void sub_831B1(int a1, int a2, int a3, int16_t *a4)
   word_1999B8 = sub_78ABA((int16_t)v16);
   if ( word_1999B8 == -1 )
   {
-    sub_91A40();
+    ResetMapFields_91A40();
   }
   else
   {
@@ -8450,7 +8450,7 @@ void sub_831B1(int a1, int a2, int a3, int16_t *a4)
       else
       {
         sub_1172D4();
-        sub_91A40();
+        ResetMapFields_91A40();
         sub_88D39(0, v10, v12, a4);
         sub_1172FC();
       }
@@ -8468,7 +8468,7 @@ void sub_831B1(int a1, int a2, int a3, int16_t *a4)
       v14 = word_19301E;
       v18 = v4 + v13;
       v15 = word_193018;
-      sub_A0A5C(v16, &v17, &v19);
+      GetFleetMarkerPos_A0A5C(v16, &v17, &v19);
       if ( sub_8FAF6(v4, v14, v18, v14 + v15, v17, v19, v17 + 10, v17 + 13) )
       {
         word_19301C = 619;
@@ -8552,7 +8552,7 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
   {
     byte_19C196 = 0;
     ClearFields_11C2F0();
-    result = sub_89F8A();
+    result = ResetMainScreenFields_89F8A();
     if ( !byte_199BDD )
     {
       result = AddHiddenField_11438B(0, 0, 639, 479, (_BYTE *)&off_17972D + 2, 41);
@@ -8602,7 +8602,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   uint16_t v16; // [esp+Ch] [ebp-4h] BYREF
 
   ClearFields_11C2F0();
-  sub_89F8A();
+  ResetMainScreenFields_89F8A();
   SetPageOff_124D41();
   DrawMainScreen_84E9D();
   CopyOffToBack_124DEC();
@@ -8611,7 +8611,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   LOBYTE(textBuffer_18FF78) = 0;
   word_199830 = a1;
   ClearFields_11C2F0();
-  sub_89F8A();
+  ResetMainScreenFields_89F8A();
   sub_86111();
   sub_821A6(&v14, &v16, &v13, &v15);
   AssignAutoFunction_1191CA((int)DrawAudienceRequest_853D3, 1);
@@ -8677,7 +8677,7 @@ void sub_83669( int a1)
   word_192FDE[0] = a1;
   if ( sub_918D5(2) )
   {
-    sub_91A40();
+    ResetMapFields_91A40();
     sub_A20CD();
     v6 = 1;
   }
@@ -8691,7 +8691,7 @@ void sub_83669( int a1)
   else if ( v6 )
   {
     ClearFields_11C2F0();
-    sub_89F8A();
+    ResetMainScreenFields_89F8A();
     sub_1172D4();
     v2 = SetPageOff_124D41();
     v3 = DrawMainScreen_84E9D(v2);
@@ -9070,8 +9070,8 @@ void sub_83DEA()
     LOWORD(v0) = 0;
   v1 = v0;
   v2 = sub_7836A(word_1999B8);   /* vlna 158 */
-  v3 = sub_78800(v2);   /* vlna 147: asm `cwde` -> prvni argument sub_A0A5C */
-  sub_A0A5C(v3, &v9, (int16_t *)&v8);
+  v3 = sub_78800(v2);   /* vlna 147: asm `cwde` -> prvni argument GetFleetMarkerPos_A0A5C */
+  GetFleetMarkerPos_A0A5C(v3, &v9, (int16_t *)&v8);
   sub_A1BC9(v1, &byte_192E80[v1], &byte_192ECC[v1]);
   v9 = (int16_t)v9 + (uint8_t)byte_192E80[v1] / 2;
   v8 = (int16_t)v8 + (uint8_t)byte_192ECC[v1] / 2;
@@ -9357,7 +9357,7 @@ void sub_843B3()
   v2 = v1;
   v3 = sub_78879(v1);
   v4 = LoadFleetIcon_A0D78(v3, 1);
-  sub_A0A5C(v2, &v5, &v6);
+  GetFleetMarkerPos_A0A5C(v2, &v5, &v6);
   FlicDraw_12A478(word_1906C8[6 * v2], word_1906CA[6 * v2], v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8373B je epilog funkce */
 }
@@ -10101,7 +10101,7 @@ int sub_854C0()
 
   v0 = sub_78879(word_19C180);
   v1 = LoadFleetIcon_A0D78(v0, 1);
-  sub_A0A5C(word_19C180, &v5, (int16_t *)&v6);
+  GetFleetMarkerPos_A0A5C(word_19C180, &v5, (int16_t *)&v6);
   v2 = 6 * word_19C180;
   LOWORD(v3) = word_1906C8[v2];
   v5 = v3;
@@ -10925,7 +10925,7 @@ void MainScreen_86188(char *a1)
   if ( gameMode_199F3A != 1 && sub_918D5(2) )
   {
     if ( !sub_780D3() )
-      sub_91A40();
+      ResetMapFields_91A40();
     word_199966 = -1;
   }
   sub_124C08();
@@ -10934,7 +10934,7 @@ void MainScreen_86188(char *a1)
   v74 = 0;
   mapZoom_19999E = GetMapZoomIndex_79917();
   ClearFields_11C2F0();
-  v6 = sub_89F8A();
+  v6 = ResetMainScreenFields_89F8A();
   InitCheatCodes_81D15(v6, v3);
   if ( !v87 && lastScreen_199F19 == 39 && sub_918D5(0) && byte_199F2C )
     byte_19D32C = 1;
@@ -10945,7 +10945,7 @@ void MainScreen_86188(char *a1)
     v5 = stars_19306C;
     *(_BYTE *)(stars_19306C + 113 * v8 + 20) = v3;
   }
-  sub_A0305();
+  BuildFleetMarkers_A0305();
   sub_A07C8();
   if ( byte_19C18F )
   {
@@ -11031,7 +11031,7 @@ void MainScreen_86188(char *a1)
       v3 = 1;
       AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
       ClearFields_11C2F0();
-      v10 = sub_89F8A();
+      v10 = ResetMainScreenFields_89F8A();
       InitCheatCodes_81D15(v10, 1);
       FadeOut_C5BB9();
       sub_81D73();
@@ -11174,7 +11174,7 @@ LABEL_97:
             goto LABEL_74;
           }
           v28 = sub_712E1();
-          sub_FFD08((int16_t *)v65, v73, &byte_1992A8);
+          SetShipsDestination_FFD08((int16_t *)v65, v73, &byte_1992A8);
           word_19995C = -1;
           if ( v28 == word_199BB8 )
             byte_199F33 = 1;
@@ -11183,7 +11183,7 @@ LABEL_97:
           if ( g_orion150 )   /* 1.50 868E0 */
             Hook150_1E3719(v65);
           else
-            sub_A0305();
+            BuildFleetMarkers_A0305();
           sub_A07C8();
           if ( v28 == word_199BB8 )
             v29 = 0;
@@ -11195,7 +11195,7 @@ LABEL_97:
           sub_7229E(0, 0);
           sub_77BF1();
           if ( word_1999B8 == -1 )
-            sub_91A40();
+            ResetMapFields_91A40();
           byte_199F28 = 1;
           word_199A06 = -1;
         }
@@ -11389,7 +11389,7 @@ LABEL_115:
     {
       byte_199F37 = 1;
       ClearFields_11C2F0();
-      sub_89F8A();
+      ResetMainScreenFields_89F8A();
       SetPageOff_124D41();
       DrawMainScreen_84E9D();
       v41 = CopyOffToBack_124DEC();
@@ -11430,7 +11430,7 @@ LABEL_197:
     if ( (_WORD)v85 == word_19C15A )
     {
       ClearFields_11C2F0();
-      sub_89F8A();
+      ResetMainScreenFields_89F8A();
       AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
       SetPageOff_124D41();
       DrawMainScreen_84E9D();
@@ -11590,7 +11590,7 @@ LABEL_207:
         word_199976 = 0;
         sub_1172D4();
         ClearFields_11C2F0();
-        v62 = sub_89F8A();
+        v62 = ResetMainScreenFields_89F8A();
         InitCheatCodes_81D15(v62, v3);
       }
       else

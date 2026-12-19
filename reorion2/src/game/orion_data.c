@@ -1256,7 +1256,7 @@ void *dword_190298[48]; // weak
 // symboly 2 B od sebe; `word_1906CA` uz mel spravnych 3427 prvku, ale
 // `word_1906C8` zustal neurcity (1 prvek) a v `link_stubs.c` byl navic
 // jako FUNKCE. Zapis `word_1906C8[6*i]` proto letel mimo.
-/* vlna 103: `word_1906C8` je ted makro do `word_1906C0` (+4 slova). */
+/* vlna 103: `word_1906C8` je ted makro do `fleetMarkers_1906C0` (+4 slova). */
 /* vlna 85: makro do word_1906C8 (+2 B) - viz orion_common.h */
 // PORT (vlna 73): tri souvisle bloky, ktere IDA rozdelila na skalary.
 // Rozvrzeni z asm: 18A190 + 4*31 = 18A20C (dword_19220C je prvek 31),
@@ -1393,7 +1393,7 @@ TypeSaveSlotInfo_199699 saveSlotInfo_199699[11];   /* vlna 111: 11 slotu (0..10)
    v sousednim objektu (naposledy byte_199EC2 - odsazeni stredu spritu
    planety -> pad v sub_147F3E pri kresleni LEADERS).
    word_199EC7/EC9/ECB/ECD a byte_199ECF jsou ted pohledy do nej. */
-/* vlna 157: 0x199ED0 je ZACATEK STRUKTURY posuvniku (v originale si jeji adresu bere sub_6FF08 a sub_A00F1 z ni cte az +27), ne skalar. */
+/* vlna 157: 0x199ED0 je ZACATEK STRUKTURY posuvniku (v originale si jeji adresu bere sub_6FF08 a GetScrollThumbPos_A00F1 z ni cte az +27), ne skalar. */
 int16_t word_199ED0_block[15]; // weak - 30 B, makra viz orion_common.h
 /* vlna 157: bajt 2 struktury word_199ED0_block */
 /* vlna 157: bajt 6 struktury word_199ED0_block */

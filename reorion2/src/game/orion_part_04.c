@@ -3217,7 +3217,7 @@ int sub_56A3A( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v2 = 14 * a1;
   v3 = 100 * word_17F819[v2];
-  return word_17F819[v2] + v3 / sub_6EE8E(a2, a1, 1, 1, 1u, 4);
+  return word_17F819[v2] + v3 / CalcWeaponDamage_6EE8E(a2, a1, 1, 1, 1u, 4);
 }
 // 17F819: using guessed type int16_t word_17F819[];
 
@@ -10989,10 +10989,10 @@ int sub_5EB72( int a1, int a2, int a3)
         int h = SWORD2(v12) / 2;
         int t;
 
-        v27 = (int)Hook150_1EA2DF(h, 1) / sub_6EE8E(v4, v6, 1, 16, 0, 0);
-        v31 = (int)Hook150_1EA2DF(h, 0) / sub_6EE8E(v4, v6, 1, 16, 0, 2);
+        v27 = (int)Hook150_1EA2DF(h, 1) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 0);
+        v31 = (int)Hook150_1EA2DF(h, 0) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 2);
         t = (int)Hook150_1EA2DF((int16_t)v25, 3);
-        LODWORD(v12) = sub_6EE8E(v4, v29, 1, 16, 0x14u, 0);
+        LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 16, 0x14u, 0);
         v9 = t % (int)v12;
         v10 = t / (int)v12;
       }
@@ -11001,9 +11001,9 @@ int sub_5EB72( int a1, int a2, int a3)
       v27 = ((int)(SWORD2(v12) / 2
                  - (__CFSHL__((uint64_t)(SWORD2(v12) / 2) >> 32, 2)
                   + 4 * ((uint64_t)(SWORD2(v12) / 2) >> 32))) >> 2)
-          / sub_6EE8E(v4, v6, 1, 15, 0, 0);
-      v31 = SWORD2(v12) / 2 / 2 / sub_6EE8E(v4, v6, 1, 15, 0, 2);
-      LODWORD(v12) = sub_6EE8E(v4, v29, 1, 15, 0x14u, 0);
+          / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 0);
+      v31 = SWORD2(v12) / 2 / 2 / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 2);
+      LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 15, 0x14u, 0);
       v9 = (int16_t)v25 % (int)v12;
       v10 = (int16_t)v25 / (int)v12;
       }
@@ -11504,7 +11504,7 @@ int sub_5F524(int a1, int a2)
     return 90;
   a1 = (int16_t)a1;
   v2 = sub_56BFA(a1);
-  v3 = 300 / sub_6EE8E(a1, v2, 1, 16, 5u, 0);
+  v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
   v4 = word_17F819[14 * v2] - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
   if ( v4 < 0 )
@@ -11529,7 +11529,7 @@ int sub_5F5A3(int a1, int a2)
     return 120;
   a1 = (int16_t)a1;
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
-  v3 = sub_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
+  v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
   v5 = 3 * word_17F819[14 * v2] / 2 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
@@ -11966,7 +11966,7 @@ int sub_5FE14(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
         }
         if ( *(_BYTE *)(3753 * a3 + (uint8_t*)players_197F98 + v9 + 279) == 3 && !v23 )
         {
-          v11 = (int16_t)a5 / sub_6EE8E(a3, v27, 1, 16, 1u, 0);
+          v11 = (int16_t)a5 / CalcWeaponDamage_6EE8E(a3, v27, 1, 16, 1u, 0);
           if ( v27 == 33 && (int16_t)v11 > 10 * *(uint8_t *)(a4 + 16) )
           {
             LOWORD(v11) = *(uint8_t *)(a4 + 16);
@@ -12004,8 +12004,8 @@ LABEL_17:
             }
             ++*a6;
           }
-          v22 += v26 * sub_6EE8E(a3, v27, 1, 16, 1u, 0);
-          a5 -= v26 * sub_6EE8E(a3, v27, 1, 16, 1u, 0);
+          v22 += v26 * CalcWeaponDamage_6EE8E(a3, v27, 1, 16, 1u, 0);
+          a5 -= v26 * CalcWeaponDamage_6EE8E(a3, v27, 1, 16, 1u, 0);
         }
       }
     }
@@ -12109,11 +12109,11 @@ int sub_601AC( int a1, int a2, int16_t *a3, int a4)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v9 = 0;
   v10 = 0;
-  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 362) == 3 && a4 / sub_6EE8E(a1, 29, 1, 16, 1u, 0) > 0 )
+  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 362) == 3 && a4 / CalcWeaponDamage_6EE8E(a1, 29, 1, 16, 1u, 0) > 0 )
   {
     v11 = 29;
   }
-  else if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v8 + 310) == 3 && a4 / sub_6EE8E(v8, 30, 1, 16, 1u, 0) > 0 )
+  else if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v8 + 310) == 3 && a4 / CalcWeaponDamage_6EE8E(v8, 30, 1, 16, 1u, 0) > 0 )
   {
     v11 = 30;
   }
@@ -12121,7 +12121,7 @@ int sub_601AC( int a1, int a2, int16_t *a3, int a4)
   {
     v11 = 31;
   }
-  v5 = a4 / sub_6EE8E(v8, v11, 1, 16, 1u, 0);
+  v5 = a4 / CalcWeaponDamage_6EE8E(v8, v11, 1, 16, 1u, 0);
   if ( (int16_t)v5 > 0 && *a3 < 8 )
   {
     *(_WORD *)(a2 + 8 * *a3 + 28) = v11;
@@ -12153,7 +12153,7 @@ LABEL_11:
       *(_BYTE *)(a2 + 8 * *a3 + 31) = v5;
     }
     ++*a3;
-    return sub_6EE8E(v8, g_orion150 ? v11 : 31, 1, 16, 1u, 0) * v9;   /* 1.50 60345: edx = [ebp-8] */
+    return CalcWeaponDamage_6EE8E(v8, g_orion150 ? v11 : 31, 1, 16, 1u, 0) * v9;   /* 1.50 60345: edx = [ebp-8] */
   }
   return v10;
 }
@@ -12312,7 +12312,7 @@ int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6)
         {
           if ( v36[v41 / 2] )
           {
-            v27 = sub_6EE8E(v34, v36[v41 / 2], 1, 1, 5u, 0);
+            v27 = CalcWeaponDamage_6EE8E(v34, v36[v41 / 2], 1, 1, 5u, 0);
             v28 = 10 * (word_17F819[14 * (int16_t)v36[v41 / 2]] - (int16_t)v46) / v27;
             if ( v28 > v39 )
             {
@@ -12329,7 +12329,7 @@ int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6)
       }
       *(_WORD *)a3 = v26;
 LABEL_6066B:
-      v30 = a5 / sub_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
+      v30 = a5 / CalcWeaponDamage_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
       LOWORD(v9) = v45;
       if ( (int16_t)v30 < word_1812A4[(int16_t)v45] )
       {
@@ -12341,19 +12341,19 @@ LABEL_6066B:
         }
         else if ( g_orion150 && (int16_t)*a6 == 5 && *Hook150_Eseg(0x23F079) == 1 )
           *a6 = 3;
-        v31 = a5 / sub_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
+        v31 = a5 / CalcWeaponDamage_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
         LOWORD(v9) = v45;
         if ( (int16_t)v31 < word_1812A4[(int16_t)v45] )
         {
           if ( (*(_BYTE *)(a3 + 1) & 8) != 0 )
             *(_BYTE *)(a3 + 1) ^= 8u;
-          v32 = a5 / sub_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
+          v32 = a5 / CalcWeaponDamage_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
           LOWORD(v9) = v45;
           if ( (int16_t)v32 < word_1812A4[(int16_t)v45] )
           {
             if ( (*(_BYTE *)(a3 + 1) & 0x10) != 0 )
               *(_BYTE *)(a3 + 1) ^= 0x10u;
-            LOWORD(v9) = sub_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
+            LOWORD(v9) = CalcWeaponDamage_6EE8E(v34, *a2, 1, 1, *a6, *(_WORD *)a3);
           }
         }
       }
@@ -12400,7 +12400,7 @@ int sub_60779(int a1, int a2, int16_t *a3, int a4, unsigned int a5)
   sub_60362(v9, (int16_t *)&v12, (int)&v11, v6, a4, &a5);
   if ( !(_WORD)v12 )
     return 0;
-  v7 = a4 / sub_6EE8E(v9, v12, 1, 1, a5, v11);
+  v7 = a4 / CalcWeaponDamage_6EE8E(v9, v12, 1, 1, a5, v11);
   if ( (int16_t)v7 <= 0 || *a3 >= 8 )
     return 0;
   *(_WORD *)(a2 + 8 * *a3 + 28) = v12;
@@ -12428,7 +12428,7 @@ LABEL_5:
     *(_BYTE *)(a2 + 8 * *a3 + 31) = v7;
   }
   ++*a3;
-  return v10 * sub_6EE8E(v9, v12, 1, 1, a5, v11);
+  return v10 * CalcWeaponDamage_6EE8E(v9, v12, 1, 1, a5, v11);
 }
 
 
@@ -12565,7 +12565,7 @@ int sub_60A5D( int a1, int a2, int16_t *a3, int a4)
   v13 = 0;
   v12 = a1;
   sub_608AF(a1, &v13);
-  v6 = sub_6EE8E(v12, v13, 1, 1, 0, 0);
+  v6 = CalcWeaponDamage_6EE8E(v12, v13, 1, 1, 0, 0);
   v16 = 0;
   v15 = 99;
   v7 = (int16_t)v14 / v6;
@@ -12596,7 +12596,7 @@ LABEL_4:
     }
     ++*a3;
   }
-  return v16 * sub_6EE8E(v11, v13, 1, 1, 0, 0);
+  return v16 * CalcWeaponDamage_6EE8E(v11, v13, 1, 1, 0, 0);
 }
 
 
@@ -12897,7 +12897,7 @@ signed int sub_60B59(
           {
             if ( v69[v48] )
             {
-              v49 = sub_6EE8E(v67, v69[v48], 1, 1, 1u, 0);
+              v49 = CalcWeaponDamage_6EE8E(v67, v69[v48], 1, 1, 1u, 0);
               if ( (word_17F815[14 * (int16_t)v69[v48]] & 0x100) != 0 )
                 v50 = word_17F819[14 * (int16_t)v69[v48]];
               else
@@ -12950,7 +12950,7 @@ signed int sub_60B59(
         {
           if ( v69[v53] && (!g_orion150 || (word_17F81D[14 * (int16_t)v69[v53]] & 2)) )   /* 1.50 061224: sub_1E3E42 */
           {
-            v54 = sub_6EE8E(v67, v69[v53], 1, 1, 1u, 2);
+            v54 = CalcWeaponDamage_6EE8E(v67, v69[v53], 1, 1, 1u, 2);
             if ( (word_17F815[14 * (int16_t)v69[v53]] & 0x100) != 0 )
               v55 = 3 * word_17F819[14 * (int16_t)v69[v53]] / 2;
             else
@@ -13093,7 +13093,7 @@ int sub_6147F( int a1, int a2, int16_t *a3, int a4, int a5)
 {
   a4 = (int16_t)a4;   /* ecx spilled to var_30 (word ptr): read as a word */
   /* wave 183: rewritten from asm 6147F-61680; ebp-18/-20/-10 are 3-word arrays (movsd+movsw),
-     the result (sub_6EE8E * used) is subtracted by sub_616A5 */
+     the result (CalcWeaponDamage_6EE8E * used) is subtracted by sub_616A5 */
   int16_t w18[3] = { 0, 0, 0 };
   int16_t w20[3] = { 0, 0, 0 };
   int16_t w10[3] = { 0, 0, 0 };
@@ -13107,7 +13107,7 @@ int sub_6147F( int a1, int a2, int16_t *a3, int a4, int a5)
             (_WORD *)&w18[1], (int16_t *)&w20[1], (_WORD *)&w10[1], &w18[2], &w20[2], &w10[2]);
   *(uint8_t *)&w20[0] |= 4;   /* 614E5 or byte ptr [ebp+var_20], 4 */
   *(uint8_t *)&w20[2] |= 2;   /* 614E9 or byte ptr [ebp+var_1C], 2 */
-  left = (int16_t)(a4 / sub_6EE8E(a1, w18[a5], 1, w10[a5], 0, w20[a5]));
+  left = (int16_t)(a4 / CalcWeaponDamage_6EE8E(a1, w18[a5], 1, w10[a5], 0, w20[a5]));
   if ( left <= 0 || *a3 >= 8 || !w18[a5] )
     return 0;   /* loc_608A7 xor eax, eax */
   slot = (uint8_t *)a2 + 8 * *a3;
@@ -13140,7 +13140,7 @@ int sub_6147F( int a1, int a2, int16_t *a3, int a4, int a5)
     used += left;
   }
   ++*a3;   /* loc_61652 */
-  return sub_6EE8E(a1, w18[a5], 1, w10[a5], 0, w20[a5]) * used;
+  return CalcWeaponDamage_6EE8E(a1, w18[a5], 1, w10[a5], 0, w20[a5]) * used;
 }
 
 
