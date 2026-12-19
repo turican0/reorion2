@@ -666,7 +666,7 @@ _BOOL2 sub_2AED2(int a1, int a2)
 }
 
 //----- (001E2F08) --------------------------------------------------------
-/* 021785 in ShowEventMessage_21371 (eax = 9 * event): byte 1E30E9 = 1, the colony word_19ABA7 is returned and cleared -
+/* 021785 in ShowEventMessage_21371 (eax = 9 * event): byte 1E30E9 = 1, the colony randomEventTarget_19ABA7 is returned and cleared -
    with gameMode_199F3A == 1 only later (dword 1E2FE3, sub_1E2FE7) */
 int Hook150_1E2F08(int off)
 {
@@ -2292,7 +2292,7 @@ void Hook150_1E3719(int16_t *v65)
 }
 
 //----- (001E4D9E) --------------------------------------------------------
-/* 87CEC before sub_233FA: with sub_234E5 a frame for the text 0C6h (CopyColorRamp_8F6F8 colours, DrawLine_134D2D lines);
+/* 87CEC before IsEvent9Active_233FA: with sub_234E5 a frame for the text 0C6h (CopyColorRamp_8F6F8 colours, DrawLine_134D2D lines);
    [ebp-16h] (2 colour bytes) and [ebp-36h] (the text) are scratch space of the caller */
 _BOOL1 Hook150_1E4D9E(void)
 {
@@ -2317,7 +2317,7 @@ _BOOL1 Hook150_1E4D9E(void)
       DrawLine_134D2D(x, (int16_t)(GetFontHeight_122259() + 26), 0x19, c, (uint8_t)col[0]);
     }
   }
-  return sub_233FA();
+  return IsEvent9Active_233FA();
 }
 
 //----- (001E4B3B) --------------------------------------------------------

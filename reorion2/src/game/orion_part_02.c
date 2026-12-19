@@ -458,7 +458,7 @@ bool sub_23DFE( int a1)
 
 
 //----- (00023E60) --------------------------------------------------------
-int sub_23E60( int a1)
+int GetColonyEvent_23E60( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( (byte_19ABB7 == 2 || byte_19ABB7 == 4 || byte_19ABB7 == 6) && a1 == word_19ABB9 )
@@ -501,7 +501,7 @@ int sub_23E60( int a1)
 
 
 //----- (0002401F) --------------------------------------------------------
-void sub_2401F( int a1)
+void EndColonyEvents_2401F( int a1)
 {
   int16_t v5; // bx
   int16_t i; // dx
@@ -614,7 +614,7 @@ void sub_2401F( int a1)
 
 
 //----- (000242CF) --------------------------------------------------------
-bool sub_242CF( int a1)
+bool IsEvent25AtStar_242CF( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC86 == 2 || byte_19AC86 == 4 || byte_19AC86 == 6) && a1 == word_19AC88;
@@ -2251,7 +2251,7 @@ void sub_25DF1()
     v1 = 3753 * i;
     if ( *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 40) != 100
       && !*(_BYTE *)(v1 + (uint8_t*)players_197F98 + 36)
-      && (!sub_233FA() || sub_233FA() && *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 2236) == 1) )
+      && (!IsEvent9Active_233FA() || IsEvent9Active_233FA() && *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 2236) == 1) )
     {
       for ( j = 0; j < numPlayers_199998; ++j )
       {

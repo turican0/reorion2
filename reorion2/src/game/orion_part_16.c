@@ -1803,7 +1803,7 @@ void sub_F74CD( int a1, int a2, int a3)
   v29 += 2;
   qmemcpy(v29, byte_1AB14C, 0x3B6u);
   v29 += 950;
-  qmemcpy(v29, byte_19ABA4, 0x144u);
+  qmemcpy(v29, randomEventPlayer_19ABA4, 0x144u);
   v29 += 324;
   qmemcpy(v29, byte_1AA40C, numPlayers_199998);
   v29 += numPlayers_199998;
@@ -2069,7 +2069,7 @@ char sub_F79F6(char *a1, int16_t *a2, int a3)
   v22 += 950;
   v16 = v22;
   sub_FD7EA();
-  qmemcpy(byte_19ABA4, v16, 0x144u);
+  qmemcpy(randomEventPlayer_19ABA4, v16, 0x144u);
   v22 += 324;
   qmemcpy(byte_1AA40C, v22, numPlayers_199998);
   v22 += numPlayers_199998;
@@ -8630,7 +8630,7 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
     {
       a4[2] = 1;
     }
-    else if ( sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+    else if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
     {
       a4[3] = 1;
     }
@@ -8663,7 +8663,7 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
           a4[9] = 1;
         if ( (((int)*(uint8_t *)(113 * v8 + stars_19306C + 42) >> *(_BYTE *)a3) & 1) != 0 )
           a4[11] = 1;
-        if ( sub_2341E(((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361) )
+        if ( IsEvent25AtColony_2341E(((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361) )
           a4[12] = 1;
         v5 = sub_FED3F(v6, v7, v8);   /* wave 182: result was dropped */
         *a4 = 1;
@@ -8887,7 +8887,7 @@ int sub_FF212()
         v22 = *(uint8_t *)(v4 + 2);
         v19 = *(uint8_t *)(113 * v22 + stars_19306C + 42);
         v26 = 1;
-        if ( ((v19 >> ((int)((uint8_t*)v18 - (uint8_t*)players_197F98) / 3753)) & 1) == 0 && !sub_242CF(v22) )
+        if ( ((v19 >> ((int)((uint8_t*)v18 - (uint8_t*)players_197F98) / 3753)) & 1) == 0 && !IsEvent25AtStar_242CF(v22) )
         {
           v5 = *(int16_t *)(v20 + (uint8_t*)planets_1930D4);
           if ( v5 != -1 )
@@ -9207,7 +9207,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
     && !(g_orion150 && *(uint8_t *)(ships_197F9C + v5 + 100) == 1)   /* 1.50 0FF830, FF82E: sub_1E3786 */
     && v35 < 8 && !*(_BYTE *)((uint8_t*)players_197F98 + 3753 * v35 + 2236) )
   {
-    LOWORD(v9) = sub_233FA();
+    LOWORD(v9) = IsEvent9Active_233FA();
     if ( (_WORD)v9 )
     {
       a3[13] = 1;

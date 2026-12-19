@@ -5795,7 +5795,7 @@ char sub_9A07B()
   byte_19C5E2 = 0;
   if ( *(int16_t *)(dword_1975C4 + 8) > 0 )
   {
-    v0 = sub_233FA();
+    v0 = IsEvent9Active_233FA();
     if ( !v0 )
     {
       if ( byte_19C5E9 && sub_9B281() )
@@ -8698,7 +8698,7 @@ void PlanetsScreen_9D252()
     sub_9B04D((int16_t)v30, (int16_t)v10, &v31);
     if ( (_WORD)v10 == *(_WORD *)(dword_19C598 + 72) && byte_19C5E0 )
     {
-      if ( sub_233FA() )
+      if ( IsEvent9Active_233FA() )
       {
         v24 = GetHString_7A990(0x13Fu);
         sub_77433(v24);
@@ -8716,7 +8716,7 @@ void PlanetsScreen_9D252()
 LABEL_55:
     if ( (_WORD)v10 == *(_WORD *)(dword_19C598 + 74) && byte_19C5E2 )
     {
-      if ( sub_233FA() )
+      if ( IsEvent9Active_233FA() )
       {
         v25 = GetHString_7A990(0x13Fu);
         sub_77433(v25);

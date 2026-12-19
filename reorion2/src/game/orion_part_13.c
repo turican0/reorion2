@@ -9777,7 +9777,7 @@ LABEL_247:
         {
           v165 = 361;
           v6 = v9 % 361;
-          v12 = sub_2341E(v9 / 361);
+          v12 = IsEvent25AtColony_2341E(v9 / 361);
           if ( !v12 )
             break;
         }
@@ -12395,7 +12395,7 @@ int sub_D5795()
   while ( (unsigned int)v0 > (uint8_t*)colonies_192B18 )
   {
     v0 -= 361;
-    if ( *v0 == word_1AA234 && !sub_2341E((int)((uint8_t*)v0 - (uint8_t*)colonies_192B18) / 361) && !v0[6] )
+    if ( *v0 == word_1AA234 && !IsEvent25AtColony_2341E((int)((uint8_t*)v0 - (uint8_t*)colonies_192B18) / 361) && !v0[6] )
     {
       *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (int)((uint8_t*)v0 - (uint8_t*)colonies_192B18) / 361;
       if ( (uint8_t)IsColonyBlockaded_DF8C1((int)v0) )

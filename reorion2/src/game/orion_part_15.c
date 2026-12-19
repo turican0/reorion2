@@ -1095,7 +1095,7 @@ LABEL_8:
   else
   {
     v8 = a2 < 8 && !*(_BYTE *)(3753 * a2 + (uint8_t*)players_197F98 + 2236);
-    if ( v8 && sub_233FA() )
+    if ( v8 && IsEvent9Active_233FA() )
     {
       v9 = 129 * numShips_199994 + ships_197F9C;
       while ( v9 > ships_197F9C )
@@ -3541,7 +3541,7 @@ void sub_E9D62(int a1, int16_t *a2)
       word_1AA3E8 = 0;
       for ( i = 0; i <= numStars_19999A + 1; ++i )
       {
-        if ( *(_WORD *)(dword_1AA3AC + 2 * i) && !sub_242CF(i) )
+        if ( *(_WORD *)(dword_1AA3AC + 2 * i) && !IsEvent25AtStar_242CF(i) )
         {
           v10 = (_BYTE *)(dword_1AA37C + word_1AA3E8++);
           *v10 = i;
@@ -8547,7 +8547,7 @@ void sub_EF827()
   int v28; // [esp+90h] [ebp+7Ah]
   int v29; // [esp+94h] [ebp+7Eh] BYREF
 
-  if ( sub_233FA() )
+  if ( IsEvent9Active_233FA() )
   {
     memset(v21, 0, 18);
     LOBYTE(v21[0]) = 8;
@@ -8571,7 +8571,7 @@ void sub_EF827()
         HIBYTE(v7[0]) = 6;
         AddTurnMessage_EF629(v7[0], v7[1], v7[2], v7[3], v8, v27);
       }
-      if ( sub_23509(v1) )
+      if ( IsEvent17AtColony_23509(v1) )
       {
         memset(v23, 0, 18);
         LOBYTE(v23[0]) = 0;
@@ -8592,7 +8592,7 @@ void sub_EF827()
   v2 = numStars_19999A;
   while ( v2 > 0 )
   {
-    if ( sub_242CF(--v2) )
+    if ( IsEvent25AtStar_242CF(--v2) )
     {
       memset(v19, 0, 18);
       LOBYTE(v19[0]) = 16;

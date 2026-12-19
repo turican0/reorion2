@@ -5091,7 +5091,7 @@ void sub_DBB29(int16_t *a1)
       if ( *(_BYTE *)(v3 + 1440) )
       {
         ServiceAudioTick_FE8BE(v3, v1, v2, a1);
-        if ( *(_BYTE *)(v2 + (uint8_t*)players_197F98 + 2236) || !sub_233FA() )
+        if ( *(_BYTE *)(v2 + (uint8_t*)players_197F98 + 2236) || !IsEvent9Active_233FA() )
           sub_DB47E((int16_t)v1, v2, a1);
       }
     }
@@ -5153,7 +5153,7 @@ void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6)
 {
   *a4 = -1;
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( dword_1AA1C8 && (*(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) || !sub_233FA()) )
+  if ( dword_1AA1C8 && (*(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) || !IsEvent9Active_233FA()) )
     sub_DBB9F(a1, a2, a3, *(char *)(3753 * a1 + (uint8_t*)players_197F98 + 1438), a4, a5, a6);
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -5177,7 +5177,7 @@ void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5)
 
   v12 = a4;
   *a5 = -1;
-  if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) || !sub_233FA() )
+  if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) || !IsEvent9Active_233FA() )
   {
     v10 = 320 * a1;
     v13 = 40 * a2;
@@ -6191,7 +6191,7 @@ void DestroyColony_DCDAC(char *a1, int a2)
   int v10; // [esp+14h] [ebp-4h]
 
   v10 = 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *((int16_t *)a1 + 1) + 2) + stars_19306C;
-  sub_2401F((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+  EndColonyEvents_2401F((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
   v3 = sub_DCCCC(a1);
   if ( a2 != -1 )
   {
@@ -7542,7 +7542,7 @@ char sub_DE664(int a1, char *a2)
   v2 = a1;
   if ( *(_BYTE *)(a1 + 10) )
   {
-    a1 = sub_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+    a1 = IsEvent25AtColony_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
     if ( (_WORD)a1 )
     {
       *(_WORD *)(v2 + 231) = 0;
@@ -7774,7 +7774,7 @@ void sub_DEB4B(uint8_t *a1)
   int16_t v7; // [esp+4h] [ebp-4h]
 
   v7 = (char)*a1;
-  if ( sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     a1[239] = 0;
   }
@@ -8002,7 +8002,7 @@ char sub_DEE1B(char *a1, char *a2)
   a1[251] = 0;
   if ( v4 )
   {
-    LOWORD(a1) = sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+    LOWORD(a1) = IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
     if ( (_WORD)a1 )
     {
       *(_WORD *)(v2 + 233) = 0;
@@ -8313,7 +8313,7 @@ void sub_DF546(uint8_t *a1)
   int16_t v6; // [esp+0h] [ebp-8h]
 
   v6 = (char)*a1;
-  if ( sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     a1[240] = 0;
   }
@@ -8569,7 +8569,7 @@ void sub_DF8F0( int a1, char *a2, int a3)
     {
       v36 = 361;
       v8 = 361 * (int16_t)v46 % 361;
-      v9 = sub_2341E(361 * (int16_t)v46 / 361);
+      v9 = IsEvent25AtColony_2341E(361 * (int16_t)v46 / 361);
       if ( !(_WORD)v9 )
       {
         LOWORD(v9) = (uint8_t)v7[239];
@@ -8925,7 +8925,7 @@ void sub_DFF74(int a1, char *a2)
 
   if ( *(_BYTE *)(a1 + 10) )
   {
-    if ( sub_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+    if ( IsEvent25AtColony_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
     {
       *(_WORD *)(a1 + 235) = 0;
       if ( a2 )
@@ -9160,7 +9160,7 @@ void sub_E03F1(char *a1, char *a2)
     *(_WORD *)(a1 + 237) = 0;
     goto LABEL_76;
   }
-  if ( sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     *(_WORD *)(a1 + 237) = 0;
     if ( a2 )
@@ -9383,7 +9383,7 @@ void sub_E094F(int a1)
 
   if ( *(_BYTE *)(a1 + 10) )
   {
-    if ( sub_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+    if ( IsEvent25AtColony_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
     {
       *(_BYTE *)(a1 + 242) = 0;
     }
@@ -10298,12 +10298,12 @@ LABEL_3:
 LABEL_88:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
   }
-  if ( sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     v2 = a1 + 200;
     goto LABEL_3;
   }
-  v45 = sub_23509((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+  v45 = IsEvent17AtColony_23509((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
   v3 = sub_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
   v4 = *(int16_t *)(a1 + 231) + *(int16_t *)(a1 + 243);
   v5 = (uint8_t)a1[252];
@@ -10703,7 +10703,7 @@ _BOOL1 sub_E1F9E(int a1)
 
   v1 = 0;
   if ( *(_BYTE *)(a1 + 57) == 1 && !*(_BYTE *)(a1 + 55) && *(_BYTE *)(a1 + 35) == 1 )
-    return sub_242CF(*(_WORD *)(a1 + 53));
+    return IsEvent25AtStar_242CF(*(_WORD *)(a1 + 53));
   return v1;
 }
 
@@ -11556,7 +11556,7 @@ void sub_E2DCA(char *a1)
   int16_t v62; // [esp+9Ch] [ebp+7Ah]
   char v63; // [esp+A0h] [ebp+7Eh]
 
-  if ( !sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[10] )
+  if ( !IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[10] )
   {
     if ( !a1[303] )
     {
@@ -11887,7 +11887,7 @@ void sub_E3456(char *a1)
   unsigned int v20; // [esp+1Ch] [ebp-8h]
   int v21; // [esp+20h] [ebp-4h]
 
-  if ( !sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[303] == 3 )
+  if ( !IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[303] == 3 )
   {
     v20 = (uint8_t)a1[302];
     v2 = *(char *)((uint8_t*)players_197F98 + 3753 * *a1 + 2207);
@@ -12089,7 +12089,7 @@ void sub_E36DF_131(char *a1, int a2)
   v41 = a1;   /* wave 181: v41 saved by the prologue (push eax) */
   v2 = 3753 * *a1 + (uint8_t*)players_197F98;
   v62 = 0;
-  if ( sub_2341E((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361) )
     goto LABEL_102;
   if ( v41[297] && *(_WORD *)(v41 + 277) >= 0xFFFDu )
     sub_D2783(v41, a2);
@@ -12487,7 +12487,7 @@ void sub_E3E9A(int a1)
 //----- (000E3F6E) --------------------------------------------------------
 void sub_E3F6E(char *a1, int a2)
 {
-  if ( !sub_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( !IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     if ( a1[303] == 4 )
       a1[303] = 3;

@@ -84,6 +84,9 @@ word_19A0E4	nextCouncilStardate_19A0E4
 byte_19A64A	diplomacyText_19A64A
 word_19AA40	diplomacyMessageId_19AA40
 byte_19AA66	diplomacyPartner_19AA66
+byte_19ABA4	randomEventPlayer_19ABA4
+byte_19ABA5	randomEventStatus_19ABA5
+word_19ABA7	randomEventTarget_19ABA7
 dword_19BC8C	savedHelpList_19BC8C
 word_19BEB6	savedHelpListActive_19BEB6
 word_19BEB8	savedHelpListCount_19BEB8

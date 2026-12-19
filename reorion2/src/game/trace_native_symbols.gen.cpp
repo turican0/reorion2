@@ -1725,7 +1725,7 @@ static unsigned int read_byte_19AA69() { return (unsigned int)byte_19AA69; }
 static unsigned int read_dword_19AA6C() { return (unsigned int)dword_19AA6C; }
 static unsigned int read_dword_19AA70() { return (unsigned int)dword_19AA70; }
 static unsigned int read_dword_19ABA0() { return (unsigned int)dword_19ABA0; }
-static unsigned int read_word_19ABA7() { return (unsigned int)word_19ABA7; }
+static unsigned int read_word_19ABA7() { return (unsigned int)randomEventTarget_19ABA7; }
 static unsigned int read_word_19ABA9() { return (unsigned int)word_19ABA9; }
 static unsigned int read_word_19ABAB() { return (unsigned int)word_19ABAB; }
 static unsigned int read_byte_19ABB6() { return (unsigned int)byte_19ABB6; }

@@ -4903,7 +4903,7 @@ void PortRec_GameRegions(const uint8_t *ptr[10], uint32_t size[10])
   ptr[5] = (const uint8_t *)ships_197F9C;
   ptr[6] = (const uint8_t *)&byte_1AB14C;
   ptr[7] = (const uint8_t *)&byte_1AA414;
-  ptr[8] = (const uint8_t *)&byte_19ABA4;
+  ptr[8] = (const uint8_t *)&randomEventPlayer_19ABA4;
   ptr[9] = (const uint8_t *)&numShips_199994;
   memcpy(size, sz, sizeof(sz));
 }

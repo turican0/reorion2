@@ -542,9 +542,9 @@ int sub_1E3B10(int a1, int a2, int a3, int a4, int a5)
   {
     if ( --byte_19ABA6[9 * a5] > 0 )
       goto LABEL_6;
-    sub_23780(*(int16_t *)((char *)&word_19ABA7 + 9 * a5));
+    sub_23780(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a5));
   }
-  byte_19ABA5[9 * a5] = 5;
+  randomEventStatus_19ABA5[9 * a5] = 5;
 LABEL_6:
   result = Random_1247A0(20);
   if ( (int16_t)(a5 + 1) < 36 )
@@ -554,7 +554,7 @@ LABEL_6:
 // 212E0: positive sp value 10 has been found
 // 212D6: control flows out of bounds to 206B8
 // 1E3B10: could not find valid save-restore pair for ebx
-// 19ABA7: using guessed type int16_t word_19ABA7;
+// 19ABA7: using guessed type int16_t randomEventTarget_19ABA7;
 
 //----- (001E3B28) --------------------------------------------------------
 int sub_1E3B28(int result, int a2, int a3)

@@ -1403,7 +1403,7 @@ LABEL_10:
     v7 = 415;
     goto LABEL_10;
   }
-  if ( sub_23509(curColony_19F7A8) )
+  if ( IsEvent17AtColony_23509(curColony_19F7A8) )
   {
     SetFontEffectColors_120DED(80, 80);
     SetFontStyleShadow_120CCB(4, (int)&unk_182C2E);
@@ -6087,7 +6087,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   SetFontEffectColors_120DED(80, 80);
   if ( v3 == word_182AB7 )
     sub_C28A8(a1_idx);
-  v5 = sub_23E60(v3);
+  v5 = GetColonyEvent_23E60(v3);
   sub_BAF84(2u, v3 == word_182AB7);
   if ( v5 == -1 )
   {

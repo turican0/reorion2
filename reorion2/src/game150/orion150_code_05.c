@@ -1325,7 +1325,7 @@ char sub_1E4D9E(int a1)
     v6 = GetFontHeight_122259();
     DrawLine_134D2D(v2, (int16_t)(v6 + 26), 25, v5, v9);
   }
-  return sub_233FA();
+  return IsEvent9Active_233FA();
 }
 // 1E4D9E: could not find valid save-restore pair for edi
 // 1E4DA6: variable 'v1' was only partly set (gen150: widened)
