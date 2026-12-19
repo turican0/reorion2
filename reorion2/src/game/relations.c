@@ -3109,7 +3109,7 @@ void SignResearchTreaty_52150( int a1, int a2)
     v10 = players_197F98[a2].personality;
   v9 = players_197F98;
   players_197F98[a2].unknown1839[a1] += LOBYTE(word_18105C[v10]);
-  StartResearchTreaty_101F82(((int)(intptr_t)v9) + 3753 * a1, a2);
+  StartResearchTreaty_101F82((type_player *)(uintptr_t)(((int)(intptr_t)v9) + 3753 * a1), a2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
 }
 
@@ -3142,7 +3142,7 @@ void SignTradeTreaty_5223F( int a1, int a2)
     v10 = players_197F98[a2].personality;
   v9 = players_197F98;
   players_197F98[a2].unknown1839[a1] += LOBYTE(word_18105C[v10]);
-  StartTradeTreaty_101EE3(((int)(intptr_t)v9) + 3753 * a1, a2);
+  StartTradeTreaty_101EE3((type_player *)(uintptr_t)(((int)(intptr_t)v9) + 3753 * a1), a2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
 }
 

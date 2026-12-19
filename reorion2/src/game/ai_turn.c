@@ -1193,7 +1193,7 @@ void sub_D2754(type_colony *a1)
     {
       v1 = (uint16_t)a1->buildQueue[0];
       if ( v1 >= 0xFFDAu && (v1 <= 0xFFDAu || v1 >= 0xFFFDu) )
-        sub_D0B08((char *)((int)(intptr_t)a1));
+        sub_D0B08((char *)a1);
     }
   }
 }
@@ -3885,7 +3885,7 @@ void sub_D5E19()
         && (~(1 << word_1AA234) & stars_19306C[v3].hasColony) == 0 )
       {
         if ( v2->design.size >= 5u )
-          sub_56460(word_1AA234, (char *)((int)(intptr_t)v2));
+          sub_56460(word_1AA234, (char *)v2);
         else
           qmemcpy((void *)((int)(intptr_t)v2), (void *)(99 * v2->design.size + dword_1AA21C + 806), 0x63u);
         --*v9;
@@ -4466,7 +4466,7 @@ void sub_D6A00(uint8_t *a1)
   *(_WORD *)(((int)(intptr_t)v2) + 4 * a1[4] + 12) &= 0xFE7Fu;
   *(_BYTE *)(((int)(intptr_t)v2) + 4 * a1[4]++ + 13) |= 2u;
   ++a1[1];
-  RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)((int)(intptr_t)v2)));
+  RecalculateColony_E1D59(v2);
   if ( v2->pollution < v3 )
   {
     dword_1AA224 = 361 * *a1 + (uint8_t*)colonies_192B18;

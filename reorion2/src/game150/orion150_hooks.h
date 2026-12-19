@@ -74,7 +74,7 @@ int16_t AddRandomPlanet_8E280_131(int a1);
 char sub_C4343_131(int16_t *a1, int16_t *a2, int a3);
 void sub_ECBF7_131(int a1, int a2);
 void sub_EAAA1_131(int a1, int a2, int a3);
-void sub_E9927_131(uint8_t *a1);
+void sub_E9927_131(type_star *a1);
 void sub_E4B5F_131(int a1, int a2);
 void sub_C2E4D_131(void);
 char sub_BA5DA_131(int a1, int a2, int a3);

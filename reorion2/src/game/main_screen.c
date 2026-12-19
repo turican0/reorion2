@@ -1015,7 +1015,7 @@ void sub_83741( int a1)
   int v3; // eax
   int16_t v4; // si
   int16_t v5; // di
-  int v6; // edx
+  type_star *v6; // edx
   char v7; // al
   int16_t v8; // cx
   int v9; // eax
@@ -1077,12 +1077,12 @@ void sub_83741( int a1)
   sub_79D68(currentPlayer_19999C, v1);
   v25 = 3753 * currentPlayer_19999C;
   v40 = sub_79CF9((type_player *)(uintptr_t)(v25 + (uint8_t*)players_197F98), &stars_19306C[v1]);
-  v6 = 113 * v1 + (uint8_t*)stars_19306C;
+  v6 = &stars_19306C[v1];
   /* vlna 146: asm `call sub_79D50` + `mov [ebp+var_C], al` - navratova
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */
-  v39 = sub_79D50(v25 + (uint8_t*)players_197F98, (type_star *)(uintptr_t)(v6));
+  v39 = sub_79D50(v25 + (uint8_t*)players_197F98, v6);
   v8 = 0;
-  MarkBlock_1112EC(mainPool_192ED4, v6);
+  MarkBlock_1112EC(mainPool_192ED4, ((int)(intptr_t)v6));
   do
   {
     v9 = GetPictureBufferSize_12DAA4(18, 18);

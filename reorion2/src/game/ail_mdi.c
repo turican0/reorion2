@@ -1927,18 +1927,18 @@ int sub_15CBEE(int a1, uint16_t *a2)
   word_1C9C4A += v4 * *a2 / a2[2];
   while ( 1 )
   {
-    if ( (word_1C9C48 & 0x8000) == (word_1C9C4A & 0x8000) )
-      goto LABEL_7;
-    result = word_1C9C4A & 0x4000;
-    if ( result != 0x4000 )
-      return result;
-    result = word_1C9C48 & 0x4000;
-    if ( (word_1C9C48 & 0x4000) != 0 )
-      return result;
-    byte_1C9C4D ^= 0x40u;
-    HIBYTE(word_1C9C4A) &= 0x3Fu;
-    HIBYTE(word_1C9C48) |= 0x40u;
-LABEL_7:
+    if ( (word_1C9C48 & 0x8000) != (word_1C9C4A & 0x8000) )
+    {
+      result = word_1C9C4A & 0x4000;
+      if ( result != 0x4000 )
+        return result;
+      result = word_1C9C48 & 0x4000;
+      if ( (word_1C9C48 & 0x4000) != 0 )
+        return result;
+      byte_1C9C4D ^= 0x40u;
+      HIBYTE(word_1C9C4A) &= 0x3Fu;
+      HIBYTE(word_1C9C48) |= 0x40u;
+    }
     word_1C9C4A *= 2;
     word_1C9C48 *= 2;
     LOBYTE(word_1C9C48) = word_1C9C48 | 1;
@@ -2233,18 +2233,18 @@ int sub_15D98E(_DWORD *a1, uint16_t *a2)
   while ( 1 )
   {
     v2 = word_1C9C48 & 0x8000;
-    if ( v2 == (word_1C9C4A & 0x8000) )
-      goto LABEL_7;
-    result = word_1C9C4A & 0x4000;
-    if ( result != 0x4000 )
-      return result;
-    result = word_1C9C48 & 0x4000;
-    if ( (word_1C9C48 & 0x4000) != 0 )
-      return result;
-    byte_1C9C4D ^= 0x40u;
-    HIBYTE(word_1C9C4A) &= 0x3Fu;
-    HIBYTE(word_1C9C48) |= 0x40u;
-LABEL_7:
+    if ( v2 != (word_1C9C4A & 0x8000) )
+    {
+      result = word_1C9C4A & 0x4000;
+      if ( result != 0x4000 )
+        return result;
+      result = word_1C9C48 & 0x4000;
+      if ( (word_1C9C48 & 0x4000) != 0 )
+        return result;
+      byte_1C9C4D ^= 0x40u;
+      HIBYTE(word_1C9C4A) &= 0x3Fu;
+      HIBYTE(word_1C9C48) |= 0x40u;
+    }
     word_1C9C4A *= 2;
     word_1C9C48 *= 2;
     LOBYTE(word_1C9C48) = word_1C9C48 | 1;

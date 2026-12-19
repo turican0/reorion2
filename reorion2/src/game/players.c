@@ -267,32 +267,32 @@ LABEL_21:
 
 
 //----- (000E44E0) --------------------------------------------------------
-void sub_E44E0(int a1, int a2)
+void sub_E44E0(type_player *a1, int a2)
 {
   signed int v3; // edx
   int v4; // eax
 
-  v3 = *(uint8_t *)(a1 + 801);
+  v3 = a1->researchTopic;
   if ( g_orion150 && !v3 )   /* 1.50 0E44E5: sub_1E1DCD - the points are kept without a target */
-    *(_DWORD *)(a1 + 491) += *(int16_t *)(a1 + 172);
-  if ( *(_BYTE *)(a1 + 801) )
+    a1->researchProgress += a1->researchProduced;
+  if ( a1->researchTopic )
   {
-    v4 = sub_E1EF4((type_player *)(uintptr_t)(a1));
+    v4 = sub_E1EF4(a1);
     if ( !g_orion150 )   /* 1.50 E44F5: nop */
-      *(_BYTE *)(a1 + 48) = 0;
-    *(_DWORD *)(a1 + 491) += *(int16_t *)(a1 + 172);
+      a1->researchBreakthrough = 0;
+    a1->researchProgress += a1->researchProduced;
     if ( v3 > 0 && (int)Random_1247A0(0x64u) <= v4 )
     {
-      *(_BYTE *)(a1 + 48) = 1;
+      a1->researchBreakthrough = 1;
       if ( g_orion150 && *Hook150_Eseg(0x23F0DD) )   /* 1.50 0E4522: sub_1E28A8 - the rest is kept */
       {
-        int rest = *(int32_t *)(a1 + 491) - 2 * GetResearchFieldCost_E1E96(a1, v3);
+        int rest = (int32_t)a1->researchProgress - 2 * GetResearchFieldCost_E1E96(((int)(intptr_t)a1), v3);
 
-        *(_DWORD *)(a1 + 491) = rest < 0 ? 0 : rest;
+        a1->researchProgress = rest < 0 ? 0 : rest;
       }
       else
-      *(_DWORD *)(a1 + 491) = 0;
-      sub_E4410(a1, v3, 0, a2);
+      a1->researchProgress = 0;
+      sub_E4410(((int)(intptr_t)a1), v3, 0, a2);
     }
   }
 }
@@ -870,7 +870,7 @@ void sub_E4F49(int16_t *a1)
       sub_EE0B0(v9 + (uint8_t*)players_197F98, (int)a1);
       *(_DWORD *)(v1 + 50) += *(int16_t *)(v1 + 178);
       RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v1));
-      sub_E44E0(v1, (int)a1);
+      sub_E44E0((type_player *)(uintptr_t)(v1), (int)a1);
       sub_E4535(v1);
       if ( *(int16_t *)(v1 + 178) < 0 && *(int *)(v1 + 50) < 50 )
       {
@@ -1210,7 +1210,7 @@ LABEL_28:
 
 
 //----- (000E55BE) --------------------------------------------------------
-void sub_E55BE(char *a1, int16_t *a2)
+void sub_E55BE(type_colony *a1, int16_t *a2)
 {
   char *v3; // edx
   int v4; // esi
@@ -1231,59 +1231,59 @@ void sub_E55BE(char *a1, int16_t *a2)
   int v19; // edx
   int v20; // esi
 
-  v3 = a1 + 12;
-  v4 = (uint8_t)a1[10];
-  ServiceAudioTick_FE8BE((int)a1, (int)(a1 + 12), (int)a1, a2);
+  v3 = ((char *)a1) + 12;
+  v4 = (uint8_t)(int8_t)a1->population;
+  ServiceAudioTick_FE8BE((int)((char *)a1), (int)(((char *)a1) + 12), (int)((char *)a1), a2);
   v5 = (int)v3;
   v6 = (unsigned int)&v3[4 * v4];
-  for ( i = &v3[4 * (uint8_t)a1[10]]; v3 < i; i[1] |= 1u )
+  for ( i = &v3[4 * (uint8_t)(int8_t)a1->population]; v3 < i; i[1] |= 1u )
   {
     i -= 4;
     *(_WORD *)i &= 0xFE7Fu;
   }
-  v8 = &stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star];
-  v8->ignoreColonyShips |= 1 << *a1;
-  RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
-  v9 = a1;
-  v10 = *a1;
+  v8 = &stars_19306C[planets_1930D4[a1->planet].star];
+  v8->ignoreColonyShips |= 1 << a1->owner;
+  RecalculateColony_E1D59(a1);
+  v9 = ((char *)a1);
+  v10 = a1->owner;
   for ( j = (_WORD *)v5; ; j += 2 )
   {
     sub_DF8F0(v10, v9, v5);
-    if ( (unsigned int)j >= v6 || (uint8_t)a1[240] <= *(int16_t *)(a1 + 233) )
+    if ( (unsigned int)j >= v6 || (uint8_t)(int8_t)a1->industryConsumption <= (int16_t)a1->netIndustry )
       break;
     *j &= 0xFE7Fu;
-    v9 = a1;
+    v9 = ((char *)a1);
     *(_BYTE *)j |= 0x80u;
-    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
-    v10 = *a1;
+    RecalculateColony_E1D59(a1);
+    v10 = a1->owner;
   }
-  if ( a1[221] )
+  if ( (int8_t)a1->foodPerFarmer )
   {
-    while ( (unsigned int)j < v6 && (uint8_t)a1[239] > *(int16_t *)(a1 + 231) )
+    while ( (unsigned int)j < v6 && (uint8_t)(int8_t)a1->foodConsumption > (int16_t)a1->totalFood )
     {
       *j &= 0xFE7Fu;
-      RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
+      RecalculateColony_E1D59(a1);
       j += 2;
-      sub_DF8F0(*a1, a1, v5);
+      sub_DF8F0(a1->owner, ((char *)a1), v5);
     }
   }
-  while ( (unsigned int)j < v6 && *(_WORD *)(a1 + 233) < *(_WORD *)(a1 + 235) )
+  while ( (unsigned int)j < v6 && a1->netIndustry < a1->totalResearch )
   {
     *j &= 0xFE7Fu;
     *(_BYTE *)j |= 0x80u;
-    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
+    RecalculateColony_E1D59(a1);
     j += 2;
-    sub_DF8F0(*a1, a1, v5);
+    sub_DF8F0(a1->owner, ((char *)a1), v5);
   }
-  if ( *(_WORD *)(a1 + 235) <= *(_WORD *)(a1 + 233) )
+  if ( a1->totalResearch <= a1->netIndustry )
   {
     v12 = j - 2;
     *v12 &= 0xFE7Fu;
     *((_BYTE *)v12 + 1) |= 1u;
-    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
-    sub_DF8F0(*a1, a1, v5);
+    RecalculateColony_E1D59(a1);
+    sub_DF8F0(a1->owner, ((char *)a1), v5);
   }
-  v13 = planets_1930D4[*((int16_t *)a1 + 1)].star;
+  v13 = planets_1930D4[a1->planet].star;
   v14 = &stars_19306C[v13];
   v15 = v14->special;
   if ( v15 < 6u )
@@ -1385,7 +1385,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   LOWORD(v4) = sub_EB192(a1);
   ServiceAudioTick_FE8BE(0, a2, a3, a4);
   v22 = 30000;
-  for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE(i, a4) )
+  for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)(uintptr_t)(i), a4) )
     i -= 361;
   LOWORD(v6) = UpdatePlayerDriveSpeeds_10038C();
   RecalculateAllColonies_E2B31(0, (int)a4);

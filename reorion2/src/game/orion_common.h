@@ -5215,7 +5215,7 @@ extern int16_t sub_CFAE5();   /* wave 182 */
 // plna signatura: int sub_CFCB6(int a1, int a2, int a3, int16_t *a4);
 int sub_CFCB6(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void BuildCanBuildTable_CFEAB(char *a1, int a2);
-void BuildCanBuildTable_CFEAB(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void BuildCanBuildTable_CFEAB(type_colony *a1, int a2);
 // plna signatura: int sub_CFEDC(int a1);
 extern int sub_CFEDC();
 // plna signatura: char sub_CFF02(char *a1);
@@ -5630,7 +5630,7 @@ char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3);
 // plna signatura: void sub_E4410(int a1, unsigned int a2, int a3, int a4);
 extern void sub_E4410();
 // plna signatura: void sub_E44E0(int a1, int a2);
-extern void sub_E44E0();
+void sub_E44E0(type_player *a1, int a2);
 // plna signatura: void sub_E4535(int a1);
 extern void sub_E4535();
 // plna signatura: void sub_E45FF(int a1);
@@ -5674,7 +5674,7 @@ extern void UpdateAllStarSummaries_E5408();
 // plna signatura: uint8_t sub_E5430(_BYTE *a1, _BYTE *a2, _WORD *a3);
 uint8_t sub_E5430(type_player *a1, _BYTE *a2, _WORD *a3);
 // plna signatura: void sub_E55BE(char *a1, int16_t *a2);
-void sub_E55BE(char *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E55BE(type_colony *a1, int16_t *a2);
 // plna signatura: void sub_E57D0(int a1);
 extern void sub_E57D0();
 // plna signatura: char sub_E57F4(int a1);
@@ -6435,9 +6435,9 @@ extern void sub_101DE5();
 // plna signatura: char *sub_101E77();
 char *sub_101E77();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void StartTradeTreaty_101EE3(int a1, int a2);
-extern void StartTradeTreaty_101EE3();
+void StartTradeTreaty_101EE3(type_player *a1, int a2);
 // plna signatura: void StartResearchTreaty_101F82(int a1, int a2);
-extern void StartResearchTreaty_101F82();
+void StartResearchTreaty_101F82(type_player *a1, int a2);
 // plna signatura: void sub_102037();
 extern void sub_102037();
 // plna signatura: unsigned int sub_10206E();

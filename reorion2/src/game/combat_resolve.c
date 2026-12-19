@@ -2868,7 +2868,7 @@ int sub_E98F2(int result)
 
 
 //----- (000E9927) --------------------------------------------------------
-void sub_E9927_131(_BYTE *a1)
+void sub_E9927_131(type_star *a1)
 {
   int16_t v2; // di
   int16_t v3; // ax
@@ -2899,13 +2899,13 @@ void sub_E9927_131(_BYTE *a1)
   int v28; // [esp+24h] [ebp-18h]
   int v29; // [esp+28h] [ebp-14h]
   int v30; // [esp+2Ch] [ebp-10h]
-  int v31; // [esp+30h] [ebp-Ch]
+  type_player *v31; // [esp+30h] [ebp-Ch]
   int16_t v32; // [esp+34h] [ebp-8h]
   int v33; // [esp+38h] [ebp-4h]
 
-  v30 = (int)(a1 - (uint8_t*)stars_19306C) / 113;
-  sub_E98F2((int)a1);
-  if ( a1[40] && !*(_BYTE *)(v30 + dword_1AA3B4) )
+  v30 = (int)(a1 - stars_19306C);
+  sub_E98F2((int)((_BYTE *)a1));
+  if ( a1->special && !*(_BYTE *)(v30 + dword_1AA3B4) )
   {
     memset(v25, 0, sizeof(v25));
     v2 = 0;
@@ -2923,7 +2923,7 @@ void sub_E9927_131(_BYTE *a1)
     {
       v4 = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v25, numPlayers_199998);
       v32 = v4;
-      v5 = a1[40];
+      v5 = a1->special;
       if ( v5 < 7u )
       {
         if ( v5 < 2u )
@@ -2946,10 +2946,10 @@ void sub_E9927_131(_BYTE *a1)
       {
         if ( v5 > 8u )
         {
-          if ( v5 == 10 && !a1[112] )
+          if ( v5 == 10 && !a1->artifactsGaveApp )
           {
-            a1[40] = v32 + 90;
-            a1[112] = 1;
+            a1->special = v32 + 90;
+            a1->artifactsGaveApp = 1;
             v18 = Random_1247A0(4u);
             v19 = ((v18 - (__CFSHL__(v18 >> 31, 2) + 4 * (v18 >> 31))) >> 2) + 1;
             /* wave 184: E9C0B - the original leaves bytes 1, 5..17 of the message as stack
@@ -2968,10 +2968,10 @@ void sub_E9927_131(_BYTE *a1)
               do
               {
                 v29 = *(int16_t *)((char *)&word_17E07F + v21);
-                v31 = 3753 * v32 + (uint8_t*)players_197F98;
-                if ( *(_BYTE *)(v29 + v31 + 196) == 2 )
+                v31 = &players_197F98[v32];
+                if ( *(_BYTE *)(v29 + ((int)(intptr_t)v31) + 196) == 2 )
                 {
-                  if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v31), v20) )
+                  if ( IsTechAvailable_E412B(v31, v20) )
                   {
                     if ( Random_1247A0(++v22) == 1 )
                       *((_BYTE *)v23 + v19 + 3) = v20;
@@ -2994,23 +2994,23 @@ void sub_E9927_131(_BYTE *a1)
         }
         v6 = v32 + 80;
 LABEL_18:
-        a1[40] = v6;
+        a1->special = v6;
         return;
       }
-      a1[40] = v32 + 70;
+      a1->special = v32 + 70;
       v7 = 11 * v4;
       v8 = colonies_192B18;
-      *(_BYTE *)(88 * ((int)(a1 - (uint8_t*)stars_19306C) / 113) + dword_1AA3B0 + v7 + 7) = 1;
+      *(_BYTE *)(88 * ((int)(a1 - stars_19306C)) + dword_1AA3B0 + v7 + 7) = 1;
       for ( i = 0; i < numColonies_199996 && v8->planet != -1; ++i )
         ++v8;
       if ( i >= numColonies_199996 )
         numColonies_199996 = i + 1;
-      v33 = sub_E9871((int)a1, (uint8_t (*)(int))sub_E9869, 113, (int)a1);
+      v33 = sub_E9871((int)((_BYTE *)a1), (uint8_t (*)(int))sub_E9869, 113, (int)((_BYTE *)a1));
       v27 = (int16_t)v33;
       v26 = v32;
       sub_12D75((v8 - colonies_192B18), (int16_t)v33, v32);
       v10 = ((int)(intptr_t)v8);
-      v11 = sub_E0C1D((char *)((int)(intptr_t)v8), v26);
+      v11 = sub_E0C1D((char *)v8, v26);
       v8->population = v11;
       if ( v11 > 3u )
         v8->population = 3;
@@ -3046,7 +3046,7 @@ LABEL_18:
           *(_DWORD *)j |= (v17 & 3) << 7;
         }
       }
-      UpdateStarSummary_E5296((type_star *)(uintptr_t)(a1));
+      UpdateStarSummary_E5296(a1);
       UpdateColony_E2A70(((uint8_t*)v10 - (uint8_t*)colonies_192B18) / 361, v10);
       *(_WORD *)(v10 + 291) = -39;
     }

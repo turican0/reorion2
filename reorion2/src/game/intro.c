@@ -259,9 +259,9 @@ void sub_252A7(int a1)
   int v6; // edx
   signed int v7; // edx
   int v8; // esi
-  int v9; // eax
+  type_player *v9; // eax
   unsigned int v10; // edi
-  int v11; // eax
+  type_player *v11; // eax
   unsigned int v12; // edi
   int v13; // edi
   int v14; // edx
@@ -302,10 +302,10 @@ void sub_252A7(int a1)
                   {
                     if ( players_197F98[i].techs[(int16_t)v8] == 3 )
                     {
-                      v9 = 3753 * j + (uint8_t*)players_197F98;
-                      if ( *(_BYTE *)((int16_t)v8 + v9 + 279) != 3 )
+                      v9 = &players_197F98[j];
+                      if ( *(_BYTE *)((int16_t)v8 + ((int)(intptr_t)v9) + 279) != 3 )
                       {
-                        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v9), (int16_t)v8) )
+                        if ( IsTechAvailable_E412B(v9, (int16_t)v8) )
                         {
                           v10 = *(int *)((char *)&dword_17D916
                                        + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));
@@ -321,10 +321,10 @@ void sub_252A7(int a1)
                     }
                     if ( players_197F98[j].techs[(int16_t)v8] == 3 )
                     {
-                      v11 = 3753 * i + (uint8_t*)players_197F98;
-                      if ( *(_BYTE *)((int16_t)v8 + v11 + 279) != 3 )
+                      v11 = &players_197F98[i];
+                      if ( *(_BYTE *)((int16_t)v8 + ((int)(intptr_t)v11) + 279) != 3 )
                       {
-                        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v11), (int16_t)v8) )
+                        if ( IsTechAvailable_E412B(v11, (int16_t)v8) )
                         {
                           v12 = *(int *)((char *)&dword_17D916
                                        + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));

@@ -3858,7 +3858,7 @@ LABEL_25:
     AddRelationEvent_4E3B5(12, v24, v22, 0, 0, 0);
     v20 = (int16_t)v22;
     v48 = (int16_t)v24;
-    GivePlayerTech_E4204((type_player *)(uintptr_t)((uint8_t*)&players_197F98[v48]), v52, (int16_t)v24);
+    GivePlayerTech_E4204(&players_197F98[v48], v52, (int16_t)v24);
     GivePlayerTech_E4204(&players_197F98[v20], v51, (int16_t)v24);
     if ( players_197F98[v20].objective != 100 )
     {

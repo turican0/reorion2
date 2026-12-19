@@ -462,7 +462,7 @@ void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
     {
       a4[14] = 1;
     }
-    else if ( a1 == (char *)((int)(intptr_t)a3) )
+    else if ( a1 == (char *)a3 )
     {
       *a4 = 1;
     }
@@ -471,7 +471,7 @@ void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
       if ( v7 == v8 || (g_orion150 ? (uint16_t)v6->settlersFreighted < *(uint16_t *)Hook150_Eseg(0x23CC4E)   /* 1.50 0FEF89, FEF8E: sub_1E4B85 - word 23CC4E */
                                    : (uint16_t)v6->settlersFreighted != 25) )
       {
-        if ( !sub_FED77((char *)((int)(intptr_t)a3), *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
+        if ( !sub_FED77((char *)a3, *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
           a4[9] = 1;
         if ( (((int)stars_19306C[v8].blockaded >> (uint8_t)a3->owner) & 1) != 0 )
           a4[11] = 1;
@@ -579,7 +579,7 @@ char *sub_FF116(char *result, int a2, type_colony *a3, int a4)
   int16_t v11; // [esp+Ch] [ebp-4h]
 
   v4 = result;
-  if ( result != (char *)((int)(intptr_t)a3) )
+  if ( result != (char *)a3 )
   {
     v5 = &players_197F98[*result];
     v11 = planets_1930D4[*((int16_t *)result + 1)].star;

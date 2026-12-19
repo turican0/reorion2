@@ -398,7 +398,7 @@ LABEL_16:
 //----- (000E0F95) --------------------------------------------------------
 int GetCurrentBuildCost_E0F95(type_colony *a1)
 {
-  return GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)((char *)((int)(intptr_t)a1)), (uint16_t)a1->buildQueue[0]);
+  return GetBuildItemCost_E0DD6(a1, (uint16_t)a1->buildQueue[0]);
 }
 
 
@@ -409,7 +409,7 @@ int CanCompleteBuildItem_E0FA4(type_colony *a1)
   int result; // eax
   int16_t v4; // cx
 
-  v2 = GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)((char *)((int)(intptr_t)a1)), (uint16_t)a1->buildQueue[0]);
+  v2 = GetBuildItemCost_E0DD6(a1, (uint16_t)a1->buildQueue[0]);
   if ( v2 <= (int16_t)a1->buildProgress )
     return 1;
   v4 = a1->netIndustry - a1->industryConsumption;
@@ -462,7 +462,7 @@ int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
 //----- (000E1085) --------------------------------------------------------
 int GetColonyBuyCost_E1085(type_colony *a1)
 {
-  return CalcBuyCost_E1002((char *)((int)(intptr_t)a1), a1->buildQueue[0], (int16_t)a1->buildProgress);   /* wave 182: eax passes through */
+  return CalcBuyCost_E1002((char *)a1, a1->buildQueue[0], (int16_t)a1->buildProgress);   /* wave 182: eax passes through */
 }
 
 

@@ -5239,7 +5239,7 @@ int BuyProduction_BFC0B( int a1)
   }
   if ( !sub_E10EA(a1) )
   {
-    v15 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)((uint8_t*)&colonies_192B18[v3])));   /* wave 182: 0xBFD2D */
+    v15 = GetColonyBuyCost_E1085(&colonies_192B18[v3]);   /* wave 182: 0xBFD2D */
     v19 = (int16_t)(v15 - *(_WORD *)(3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98 + 50));
     v16 = (char *)GetEString_CDF5C(564);
     sprintf(v20, v16, v19);
@@ -5261,7 +5261,7 @@ LABEL_20:
   }
   v8 = (int16_t)colonies_192B18[v3].buildProgress;
   v18 = (int16_t)GetCurrentBuildCost_E0F95(&colonies_192B18[v3]) - v8;
-  v9 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)((uint8_t*)&colonies_192B18[v3])));   /* wave 182: 0xBFCCE */
+  v9 = GetColonyBuyCost_E1085(&colonies_192B18[v3]);   /* wave 182: 0xBFCCE */
   v17 = v9;
   v10 = (char *)GetEString_CDF5C(269);
   v11 = sprintf(v20, v10, v17, v18);

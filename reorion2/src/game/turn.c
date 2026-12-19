@@ -1176,7 +1176,7 @@ void sub_ECE05(
   v19 = a4 - 1;
   v15 = &colonies_192B18[SHIWORD(a7)];
   v16 = (int16_t *)(a8 + 2 * a9);
-  v17 = sub_ED59D((char *)((int)(intptr_t)v15));
+  v17 = sub_ED59D((char *)v15);
   v15->soldiers = 1;
   v18 = v17;
   while ( v14 > 0 )
@@ -1218,7 +1218,7 @@ void sub_ECECA(
   int v15; // ebx
 
   v14 = &colonies_192B18[SHIWORD(a7)];
-  v15 = (int16_t)sub_ED59D((char *)((int)(intptr_t)v14));
+  v15 = (int16_t)sub_ED59D((char *)v14);
   if ( a5 >= 4 )
     v14->soldiers = 4;
   else

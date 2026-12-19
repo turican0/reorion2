@@ -614,7 +614,7 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
   planets_1930D4[a1->planet].colony = -1;
   memset(((char *)a1), 0, 361);
   a1->owner = -1;
-  v4 = (_BYTE *)((int)(intptr_t)v10);
+  v4 = (_BYTE *)v10;
   a1->planet = -1;
   UpdateStarSummary_E5296((type_star *)(uintptr_t)(v4));
 #undef v5

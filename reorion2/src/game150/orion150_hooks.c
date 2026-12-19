@@ -463,7 +463,7 @@ void sub_E9927(uint8_t *a1)
 {
   if ( g_orion150 )
     *(uint32_t *)ECODE150(0x1E2A1C) = (uint32_t)(uintptr_t)a1;
-  sub_E9927_131(a1);
+  sub_E9927_131((type_star *)(uintptr_t)(a1));
   if ( g_orion150 )
     *(uint32_t *)ECODE150(0x1E2A1C) = 0xFFFFFFFF;
 }

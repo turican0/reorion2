@@ -922,7 +922,7 @@ void sub_713CE(char *a1)
       }
       v4 = &ships_197F9C[v2];
     }
-    strcpy(a1, (char *)((int)(intptr_t)v4));
+    strcpy(a1, (char *)v4);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7086F je epilog funkce */
 }

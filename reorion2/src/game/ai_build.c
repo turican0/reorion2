@@ -462,14 +462,14 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (000CFEAB) --------------------------------------------------------
-void BuildCanBuildTable_CFEAB(char *a1, int a2)
+void BuildCanBuildTable_CFEAB(type_colony *a1, int a2)
 {
   int16_t i; // bx
   char v4; // al
 
   for ( i = 1; i < 49; ++i )
   {
-    v4 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(a1), i);   /* wave 182: result in al */
+    v4 = CanColonyBuild_E11BC(a1, i);   /* wave 182: result in al */
     if ( v4 == 1 )
       *(_WORD *)(a2 + 2 * i) = 1;
   }

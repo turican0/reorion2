@@ -4381,7 +4381,7 @@ static int sub_FC845_body(int a1, unsigned int a2)
   unsigned int v31; // [esp+2Ch] [ebp-8h]
 
   v3 = a1;
-  if ( !IsTechAvailable_E412B((type_player *)(uintptr_t)((uint8_t*)&players_197F98[v3]), (int16_t)a2)
+  if ( !IsTechAvailable_E412B(&players_197F98[v3], (int16_t)a2)
     || players_197F98[v3].techs[(int16_t)a2] == 3
     || players_197F98[v3].objective != 100 && a2 == 52 )
   {
