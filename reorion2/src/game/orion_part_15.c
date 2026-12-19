@@ -1338,7 +1338,7 @@ LABEL_28:
               v15 -= 2;
               if ( v18 != -1 )
               {
-                if ( *(char *)(leaders_1930DC + 59 * v18 + 55) <= 0 )
+                if ( (int8_t)leaderTable_1930DC[v18].eta <= 0 )
                 {
                   DetachLeader_941C6(v18, a1);
                   v16 = 288 * *(char *)(v1 + 99) + 4 * *(int16_t *)(v1 + 101);

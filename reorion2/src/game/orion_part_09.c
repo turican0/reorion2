@@ -111,8 +111,8 @@ char GetLeaderCosts_93D8E( int a1, _WORD *a2, _WORD *a3)
   v6 = GetLeaderHireCost_97A2D(currentPlayer_19999C, a1);   /* 93DAA */
   *a2 = v6;
   *a3 = GetLeaderUpkeep_94A9D(currentPlayer_19999C, v5);
-  result = (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0;
-  if ( (*(_DWORD *)(leaders_1930DC + 59 * v5 + 38) & dword_17D411) != 0 || (result = LeaderHasSkill_9467D(currentPlayer_19999C, a1, 29)) != 0 )
+  result = (leaderTable_1930DC[v5].commonSkills & dword_17D411) != 0;
+  if ( (leaderTable_1930DC[v5].commonSkills & dword_17D411) != 0 || (result = LeaderHasSkill_9467D(currentPlayer_19999C, a1, 29)) != 0 )
     *a3 = 0;
   return result;
 }
@@ -249,7 +249,7 @@ void sub_9402B( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   HIWORD(v1) = HIWORD(leaders_1930DC);
   v2 = 0;
-  LOWORD(v1) = *(char *)(59 * a1 + leaders_1930DC + 58);
+  LOWORD(v1) = leaderTable_1930DC[a1].playerIndex;
   v3 = 0;
   v11 = v1;
   while ( 1 )
@@ -259,7 +259,7 @@ void sub_9402B( int a1)
       if ( (uint8_t)byte_17D21D[18 * v3] <= 2u )
       {
         v9 = v7;
-        if ( (*(_DWORD *)(leaders_1930DC + 59 * v7 + 42) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
+        if ( (leaderTable_1930DC[v7].specialSkills & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
         {
           v6 = GetLeaderSkillValue_94BB2((int16_t)v11, v9, v3);
           sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v6);
@@ -272,7 +272,7 @@ void sub_9402B( int a1)
     else
     {
       v10 = v7;
-      if ( (*(_DWORD *)(leaders_1930DC + 59 * v7 + 38) & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
+      if ( (leaderTable_1930DC[v7].commonSkills & *(int *)((char *)dword_17D219 + 18 * v3)) != 0 )
       {
         v4 = GetLeaderSkillValue_94BB2((int16_t)v11, v10, v3);
         sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v4);
@@ -305,7 +305,7 @@ void sub_9412B(int a1, int a2)
   GetLeaderCosts_93D8E(a2, &v5, &v6);
   players_197F98[(int16_t)a1].bc -= v5;
   sub_9718F(a2, a1, 1, a1);
-  if ( !*(_BYTE *)(leaders_1930DC + 59 * a2 + 35) )
+  if ( !leaderTable_1930DC[a2].type )
   {
     /* wave 182: 0x94184 / 0x94196 (eax = player, edx = leader) */
     if ( LeaderHasSkill2_9469E((int16_t)a1, a2, 18) || LeaderHasSkill2_9469E((int16_t)a1, a2, 19) )
@@ -363,7 +363,7 @@ int DetachLeader_941C6( int a1, int a2)
 _BOOL1 sub_94254( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(leaders_1930DC + 59 * a1 + 57) <= 2u;
+  return (uint8_t)leaderTable_1930DC[a1].status <= 2u;
 }
 // 1930DC: using guessed type int leaders_1930DC;
 
@@ -379,8 +379,8 @@ char sub_9427B()
   v0 = 0;
   for ( i = 0; i < 67 && !v0; ++i )
   {
-    v2 = !byte_199F1F && !*(_BYTE *)(leaders_1930DC + 59 * i + 35)
-      || byte_199F1F && *(_BYTE *)(leaders_1930DC + 59 * i + 35) == 1;
+    v2 = !byte_199F1F && !leaderTable_1930DC[i].type
+      || byte_199F1F && leaderTable_1930DC[i].type == 1;
     v3 = leaders_1930DC + 59 * i;
     if ( *(_BYTE *)(v3 + 57) == 4 && *(char *)(v3 + 58) == currentPlayer_19999C && v2 )
       v0 = 1;
@@ -634,7 +634,7 @@ _BOOL1 LeaderHasSkill_9467D(int a1, int a2, int a3)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  return (*(_DWORD *)(leaders_1930DC + 59 * a2 + 38) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
+  return (leaderTable_1930DC[a2].commonSkills & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
 }
 // 17D219: using guessed type int dword_17D219;
 // 1930DC: using guessed type int leaders_1930DC;
@@ -647,7 +647,7 @@ _BOOL1 LeaderHasSkill2_9469E(int a1, int a2, int a3)
      (the empty JUMPOUT(0x94694) returned nothing) */
   a2 = (int16_t)a2;
   a3 = (int16_t)a3;
-  return (*(_DWORD *)(leaders_1930DC + 59 * a2 + 42) & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
+  return (leaderTable_1930DC[a2].specialSkills & *(int *)((char *)&dword_17D219 + 18 * a3)) != 0;
 }
 // 1930DC: using guessed type int leaders_1930DC;
 
@@ -676,7 +676,7 @@ int sub_946B7( int a1)
       LOWORD(v3) = (uint8_t)byte_17D221[18 * i];
       if ( i == 2 || i == 3 )
       {
-        v3 = *(_BYTE *)(leaders_1930DC + 59 * a1 + 35) ? 1 : 3;
+        v3 = leaderTable_1930DC[a1].type ? 1 : 3;
         if ( i == 3 )
           v3 *= 2;
       }
@@ -815,8 +815,8 @@ int GetLeaderLevelForPlayer_94951(int a1)
   }
   else
   {
-    v2 = (uint8_t)players_197F98[*(char *)(59 * a1 + leaders_1930DC + 58)].traits[30];
-    v1 = *(_WORD *)(59 * a1 + leaders_1930DC + 36);
+    v2 = (uint8_t)players_197F98[leaderTable_1930DC[a1].playerIndex].traits[30];
+    v1 = leaderTable_1930DC[a1].experience;
   }
   LOWORD(result) = GetLeaderLevel_93D4B(v1, v2);
   if ( (int16_t)result <= 5 )
@@ -843,7 +843,7 @@ char sub_949A7( int a1, int a2)
   {
     v5 = 59 * i;
     if ( *(_BYTE *)(v5 + leaders_1930DC + 57) == 1 && *(int16_t *)(v5 + leaders_1930DC + 53) != -1
-      || !*(_BYTE *)(leaders_1930DC + 59 * i + 57) )
+      || !(uint8_t)leaderTable_1930DC[i].status )
     {
       v7 = 59 * i + leaders_1930DC;
       if ( *(char *)(v7 + 58) == a1 )
@@ -862,7 +862,7 @@ char sub_949A7( int a1, int a2)
                 v8 = -1;
             }
             sub_C8209(v8, i);
-            *(_BYTE *)(leaders_1930DC + 59 * i + 56) = 0;
+            leaderTable_1930DC[i].displayLevelUp = 0;
           }
           v3 = 1;
         }
@@ -886,7 +886,7 @@ int GetLeaderUpkeep_94A9D( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = GetLeaderHireCost_97A2D(a1, a2);
   v4 = (v3 + 99) / 100;
-  if ( (*(_DWORD *)(59 * a2 + leaders_1930DC + 38) & dword_17D411) != 0 || (v5 = LeaderHasSkill_9467D(a1, a2, 29)) )
+  if ( (leaderTable_1930DC[a2].commonSkills & dword_17D411) != 0 || (v5 = LeaderHasSkill_9467D(a1, a2, 29)) )
     v5 = 1;
   if ( a2 == 65 || v5 )
     return 0;
@@ -1564,7 +1564,7 @@ int DrawLeaderEta_956E2( int a1, int a2, int a3, int a4)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = *(char *)(59 * a1 + leaders_1930DC + 55);
+  v5 = (int8_t)leaderTable_1930DC[a1].eta;
   sub_120DB3(2, (int)&unk_18227C);
   SetFontEffectColors_120DED(0, 0);
   LOWORD(v6) = GetFontHeight_122259();
@@ -2006,7 +2006,7 @@ LABEL_24:
       GetLeaderCosts_93D8E(v78, &v70, &v69);
       if ( currentScreen_199A08 == 29 )
       {
-        v47 = 30 - *(char *)(leaders_1930DC + 59 * v28 + 55);
+        v47 = 30 - (int8_t)leaderTable_1930DC[v28].eta;
         v29 = GetHString_7A990(0x10Du);
         sprintf(v51, v29, v47);
       }
@@ -2182,7 +2182,7 @@ int16_t sub_9636D( int a1, int a2, int a3)
   v17 = a2;
   v4 = FormatLeaderTitle_97588(a3, 1);
   sprintf(v15, "%s", (char *)v4);
-  if ( language_199CAE != 4 && *(_BYTE *)(leaders_1930DC + 59 * a3 + 15) )
+  if ( language_199CAE != 4 && (uint8_t)leaderTable_1930DC[a3].title[0] )
   {
     v5 = (char *)v15 - 1;   /* vlna 124: cil je sousedni buffer v15, ne &v14 */
     do
@@ -3067,11 +3067,11 @@ int sub_9718F( int a1, int a2, int a3, int a4)
     v11 = 0;
   else
     v11 = 4;
-  *(_BYTE *)(leaders_1930DC + 59 * a1 + 57) = v11;
+  leaderTable_1930DC[a1].status = v11;
   if ( a3 )
     sub_99223(a1, a2);
   result = leaders_1930DC;
-  if ( *(_BYTE *)(59 * a1 + leaders_1930DC + 35) == 1 )
+  if ( leaderTable_1930DC[a1].type == 1 )
     return UpdatePlayerColonies_E2D72(a2, a4);
   return result;
 }
@@ -3275,7 +3275,7 @@ int16_t *FormatLeaderTitle_97588( int a1, int a2)
     v5 = GetLeaderLevelForPlayer_94951(v3);
   }
   LOBYTE(textBuffer_18FF78) = 0;
-  if ( *(_BYTE *)(59 * a1 + leaders_1930DC + 35) )
+  if ( leaderTable_1930DC[a1].type )
     v6 = (char *)dword_190448[v5];
   else
     v6 = (char *)dword_190430[v5];
@@ -3538,12 +3538,12 @@ int GetLeaderHireCost_97A2D( int a1, int a2)
   /* wave 182: rewritten from the asm (0x97A2D + tail 0x94807..0x94872) */
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v2 = (int16_t)GetLeaderLevel_93D4B(*(int16_t *)(leaders_1930DC + 59 * a2 + 36), 0);
+  v2 = (int16_t)GetLeaderLevel_93D4B((int16_t)leaderTable_1930DC[a2].experience, 0);
   if ( v2 > 5 )
     v2 = 5;
-  v3 = (int16_t)(*(int16_t *)(leaders_1930DC + 59 * a2 + 50) * (10 * ((uint8_t)v2 + 1)));
+  v3 = (int16_t)((int16_t)leaderTable_1930DC[a2].skillValue * (10 * ((uint8_t)v2 + 1)));
   v4 = sub_9488F(a1);
-  if ( (*(_DWORD *)(leaders_1930DC + 59 * a2 + 38) & dword_17D411) != 0 || LeaderHasSkill_9467D(a1, a2, 29) )
+  if ( (leaderTable_1930DC[a2].commonSkills & dword_17D411) != 0 || LeaderHasSkill_9467D(a1, a2, 29) )
     v3 *= 2;
   v5 = v3 - v4;
   return v5 > 0 ? v5 : 0;
@@ -3601,7 +3601,7 @@ int sub_97AD4( int a1)
   if ( (char)v3 > -1 )
   {
     *(_WORD *)(v5 + 3690) = stardate_192FD8;
-    *(_BYTE *)(59 * v3 + leaders_1930DC + 58) = v7;
+    leaderTable_1930DC[v3].playerIndex = v7;
   }
   return v4;
 }
@@ -3656,7 +3656,7 @@ int sub_97B2D( int a1)
   {
     v9 = Random_1247A0(v11) - 1;
     v10 = 0;
-    if ( !*(_BYTE *)(59 * v9 + leaders_1930DC + 35) && v13 < 4 || *(_BYTE *)(59 * v9 + leaders_1930DC + 35) == 1 && v12 < 4 )
+    if ( !leaderTable_1930DC[v9].type && v13 < 4 || leaderTable_1930DC[v9].type == 1 && v12 < 4 )
       v10 = 1;
     if ( v10 && sub_97C2D(v9) )
     {
@@ -3748,7 +3748,7 @@ int sub_97C64( int a1, int a2, int a3)
         RecalcPlayerColoniesAtStar_E2AB1(v12, a1, v6);
     }
     result = leaders_1930DC;
-    *(_BYTE *)(59 * a2 + leaders_1930DC + 56) = 1;
+    leaderTable_1930DC[a2].displayLevelUp = 1;
   }
   return result;
 }
@@ -3968,7 +3968,7 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
     if ( v9 != -1 )
     {
       v10 = leaders_1930DC;
-      *(_BYTE *)(leaders_1930DC + 59 * v9 + 58) = a2;
+      leaderTable_1930DC[v9].playerIndex = a2;
       *(_WORD *)(v10 + 59 * *a1 + 53) = -1;
       sub_9718F(*a1, a2, 1, a3);
       UnassignLeader_944A3(*a1, a3);
@@ -3998,7 +3998,7 @@ int16_t TryHireLeader_98062( int a1)
   v3 = v2;
   SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v4 = 0;
-  if ( *(_BYTE *)(leaders_1930DC + 59 * v1 + 57) == 4 )
+  if ( (uint8_t)leaderTable_1930DC[v1].status == 4 )
   {
     if ( v3 <= (uint32_t)players_197F98[currentPlayer_19999C].bc )
     {
@@ -4603,7 +4603,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
         v41 = *(char *)(v40 + 66);
         if ( v41 != -1 )
         {
-          if ( *(char *)(leaders_1930DC + 59 * v41 + 55) <= 0 )
+          if ( (int8_t)leaderTable_1930DC[v41].eta <= 0 )
             v42 = 283;
           else
             v42 = 282;
@@ -4683,7 +4683,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
           && !(g_orion150 && *(int16_t *)(v19 + ((uint8_t*)ships_197F9C) + 116) == v57) )   /* 1.50 098963: sub_1E38F4 */
         {
           v20 = *(int16_t *)(v19 + ((uint8_t*)ships_197F9C) + 116);
-          if ( *(char *)(leaders_1930DC + 59 * v20 + 55) <= 0 )
+          if ( (int8_t)leaderTable_1930DC[v20].eta <= 0 )
           {
             v25 = v58;
             v22 = GetHString_7A990(0x11Bu);
@@ -4872,7 +4872,7 @@ char sub_98E4B( int a1, int a2, int a3)
   if ( dword_19C4C8 )
     v6 = *(_WORD *)(dword_19C4C8 + 5 * a2 + 1);
   else
-    v6 = DecodeShipLocation_78E07(*(int16_t *)(59 * a2 + leaders_1930DC + 53));
+    v6 = DecodeShipLocation_78E07(leaderTable_1930DC[a2].location);
   v11 = planets_1930D4[(int16_t)players_197F98[a1].homePlayerId].star;
   if ( v6 != -1 )
     v5 = sub_97287(v6, v4);
@@ -4921,7 +4921,7 @@ char sub_98F42( int a1, int a2, int a3)
   if ( dword_19C4C8 )
     v5 = *(_WORD *)(dword_19C4C8 + 5 * a2 + 1);
   else
-    v5 = *(_WORD *)(leaders_1930DC + 59 * a2 + 53);
+    v5 = (uint16_t)leaderTable_1930DC[a2].location;
   if ( dword_19C4C8 )
   {
     v6 = 5 * a2 + dword_19C4C8;
@@ -4936,7 +4936,7 @@ LABEL_13:
       LOBYTE(a3) = 0;
     }
   }
-  else if ( v3 == v4 && !*(_BYTE *)(leaders_1930DC + 59 * a2 + 57) )
+  else if ( v3 == v4 && !(uint8_t)leaderTable_1930DC[a2].status )
   {
     goto LABEL_13;
   }
@@ -5119,7 +5119,7 @@ void sub_99223( int a1, int a2)
       }
     }
   }
-  if ( !*(_BYTE *)(59 * a1 + leaders_1930DC + 35) )
+  if ( !leaderTable_1930DC[a1].type )
   {
     /* wave 182: 0x99320 / 0x99332 (eax = player, edx = leader) */
     v8 = LeaderHasSkill2_9469E((int16_t)a2, (int16_t)a1, 18);
@@ -5228,7 +5228,7 @@ char sub_9946D( int a1, char *a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   *a2 = 0;
-  result = sub_8F8DC(*(_BYTE *)(59 * a1 + leaders_1930DC + 15));
+  result = sub_8F8DC((uint8_t)leaderTable_1930DC[a1].title[0]);
   if ( result )
   {
     v4 = 390;

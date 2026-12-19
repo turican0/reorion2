@@ -16149,6 +16149,8 @@ extern int nfree(unsigned int);
 extern void _no_support_loaded(void);
 
 #include "orion_dseg.h"   /* wave 180 */
+/* typed view of the leader table (the slot itself is a 32-bit address in dseg) */
+#define leaderTable_1930DC ((type_leader *)(uintptr_t)(uint32_t)leaders_1930DC)
 #include "orion_cseg.h"   /* wave 182 */
 #include "orion_blocks.h"   /* wave 179 */
 #include "../game150/orion150_hooks.h"   /* wave 185 */

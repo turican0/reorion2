@@ -820,7 +820,7 @@ char sub_D7078(int a1, int a2)
   int v7; // [esp+0h] [ebp-10h]
   int v8; // [esp+Ch] [ebp-4h]
 
-  v8 = *(int16_t *)(59 * a2 + leaders_1930DC + 53);
+  v8 = leaderTable_1930DC[a2].location;
   v3 = 129 * numShips_199994;
   v7 = ((uint8_t*)ships_197F9C) + 129 * v8;
   v4 = v7;
@@ -893,7 +893,7 @@ void sub_D7171(int a1, int a2)
   int v15; // [esp+130h] [ebp-4h]
 
   v11 = a1;
-  v2 = *(_DWORD *)(59 * a2 + leaders_1930DC + 42);
+  v2 = leaderTable_1930DC[a2].specialSkills;
   memset(v12, 0, sizeof(v12));
   v14 = 6 * v11;
   v3 = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996);
@@ -6156,7 +6156,7 @@ int sub_DCCCC(char *a1)
     while ( v5 != v9 );
     if ( !v12 )
     {
-      if ( *(char *)(leaders_1930DC + 59 * v4 + 55) <= 0 )
+      if ( (int8_t)leaderTable_1930DC[v4].eta <= 0 )
       {
         DetachLeader_941C6(v4, v3);
         v10 = v4;
@@ -6743,7 +6743,7 @@ int GetColonyLeader_DD9F2(char *a1)
   result = *(char *)(113 * planets_1930D4[*((int16_t *)a1 + 1)].star + ((uint8_t*)stars_19306C) + *a1 + 66);
   if ( result != -1 )
   {
-    if ( *(_BYTE *)(59 * result + leaders_1930DC + 55) )
+    if ( leaderTable_1930DC[result].eta )
       return -1;
   }
   return result;

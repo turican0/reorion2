@@ -6687,7 +6687,7 @@ LABEL_91:
       v64 = v37;
       if ( v37 > -1 )
       {
-        if ( *(char *)(leaders_1930DC + 59 * v37 + 55) <= 0 )
+        if ( (int8_t)leaderTable_1930DC[v37].eta <= 0 )
         {
           if ( players_197F98[*v36].techs[179] == 3 )
           {
@@ -13976,7 +13976,7 @@ int sub_4954A( int a1, int a2)
   v23 = 129 * v41 + ((uint8_t*)ships_197F9C);
   *(_BYTE *)(v21 + 172) = g_orion150 ? Hook150_1E2D19(v23) : *(_BYTE *)(v23 + 113);   /* 1.50 04978C */
   v24 = *(int16_t *)(v23 + 116);
-  if ( v24 <= -1 || *(_BYTE *)(59 * v24 + leaders_1930DC + 55) )
+  if ( v24 <= -1 || leaderTable_1930DC[v24].eta )
     *(_WORD *)(combatUnits_192864 + 313 * (int16_t)a2 + 173) = -1;
   else
     *(_WORD *)(v21 + 173) = *(_WORD *)(v23 + 116);
@@ -15482,7 +15482,7 @@ void sub_4B184( int a1, int a2, int a3)
           v58 = v16;
           if ( v16 > -1 )
           {
-            if ( *(char *)(leaders_1930DC + 59 * v16 + 55) <= 0 )
+            if ( (int8_t)leaderTable_1930DC[v16].eta <= 0 )
             {
               if ( players_197F98[*(uint8_t *)(v15 + 32)].techs[179] == 3 )
               {
@@ -15607,7 +15607,7 @@ LABEL_13:
           }
         }
       }
-      if ( ((_WORD)v70 || (_WORD)v69) && *(char *)(59 * (int16_t)v53[(int16_t)k] + leaders_1930DC + 58) == v4 )
+      if ( ((_WORD)v70 || (_WORD)v69) && leaderTable_1930DC[(int16_t)v53[(int16_t)k]].playerIndex == v4 )
       {
         if ( v4 == combatAttacker_1998AC )
           v38 = (int16_t)v3;

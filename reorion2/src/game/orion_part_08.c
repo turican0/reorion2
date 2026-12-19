@@ -2562,7 +2562,7 @@ void sub_8BB51()
       do
       {
         v3 = Random_1247A0(0x26u) - 1;
-        if ( (_WORD)v3 == 65 || *(char *)(leaders_1930DC + 59 * (int16_t)v3 + 57) != -1 )
+        if ( (_WORD)v3 == 65 || leaderTable_1930DC[(int16_t)v3].status != -1 )
         {
           ++v2;
         }
@@ -9225,7 +9225,7 @@ _DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5)
   int16_t v7; // ax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = *(uint8_t *)(leaders_1930DC + 59 * a2 + 49);
+  v5 = leaderTable_1930DC[a2].picture;
   v6 = 0;
   if ( a5 )
   {
@@ -9258,7 +9258,7 @@ _DWORD *sub_92619(int a1, int a2, int a3, int a4)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v4 = *(uint8_t *)(leaders_1930DC + 59 * a2 + 49) + 143;
+  v4 = leaderTable_1930DC[a2].picture + 143;
   if ( a4 )
     return LbxReload_126AFD((int)off_182278, v4, a3);
   else
@@ -9446,7 +9446,7 @@ char sub_92A92( int a1, int a2, int a3, int a4, int a5)
   _BOOL1 v23; // [esp+24h] [ebp-4h]
 
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  v21 = *(uint8_t *)(leaders_1930DC + 59 * a4 + 35);
+  v21 = leaderTable_1930DC[a4].type;
   v19 = a1 + 190;
   v20 = a2 - 1;
   v5 = 0;
@@ -9827,7 +9827,7 @@ LABEL_29:
     if ( v36 <= -1 )
       return;
     byte_199F15 = v36;
-    if ( !byte_19C544 || byte_19C544 == -1 && *(_BYTE *)(leaders_1930DC + 59 * (char)v36 + 57) == 4 )
+    if ( !byte_19C544 || byte_19C544 == -1 && (uint8_t)leaderTable_1930DC[(char)v36].status == 4 )
     {
       TryHireLeader_98062(byte_199F15);
       byte_199F11 = 1;
@@ -9919,7 +9919,7 @@ LABEL_931A4:
         }
         goto LABEL_29;
       }
-      if ( *(_BYTE *)(59 * byte_199F15 + leaders_1930DC + 57) == 4 )
+      if ( (uint8_t)leaderTable_1930DC[byte_199F15].status == 4 )
       {
         v23 = v32;
         v17 = GetHString_7A990(0x127u);

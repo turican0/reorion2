@@ -2902,7 +2902,7 @@ void sub_F8C8E(char *a1)
       qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * --v3 + 279), v16, 0xD4u);
       v16 += 212;
     }
-    for ( i = 67; (int16_t)i > 0; *(_BYTE *)(leaders_1930DC + 59 * (int16_t)i + 58) = -1 )
+    for ( i = 67; (int16_t)i > 0; leaderTable_1930DC[(int16_t)i].playerIndex = -1 )
       --i;
     do
     {
@@ -3236,7 +3236,7 @@ void sub_F93E3(char *a1)
     {
       v2 = *(char *)(59 * (int16_t)--v8 + leaders_1930DC + 58);
       if ( v2 == v12 || v2 == v1 )
-        *(_BYTE *)(leaders_1930DC + 59 * (int16_t)v8 + 58) = -1;
+        leaderTable_1930DC[(int16_t)v8].playerIndex = -1;
     }
     do
     {
@@ -10136,7 +10136,7 @@ LABEL_35:
     goto LABEL_36;
   }
   UnassignLeader_944A3(v19, a2);
-  if ( *(char *)(leaders_1930DC + 59 * v19 + 55) > 0 )
+  if ( (int8_t)leaderTable_1930DC[v19].eta > 0 )
     goto LABEL_12;
   if ( players_197F98[*(char *)(v2 + 99)].techs[179] == 3 )
   {

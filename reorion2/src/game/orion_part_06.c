@@ -2051,7 +2051,7 @@ _DWORD *sub_744CD(int a1, int a2, int a3, int a4)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v4 = *(uint8_t *)(leaders_1930DC + 59 * a2 + 49) + 45;
+  v4 = leaderTable_1930DC[a2].picture + 45;
   if ( a4 )
     return LbxReload_126AFD((int)off_181FE4, v4, a3);
   else
@@ -3305,7 +3305,7 @@ char sub_759D9( int a1)
     FlicDraw_12A478(v8, v16, *(_DWORD *)(v15 + dword_193108));
     v17 = v18 + 2;
     v20 = v23 + 1;
-    if ( *(char *)(leaders_1930DC + 59 * v3 + 55) <= 0 )
+    if ( (int8_t)leaderTable_1930DC[v3].eta <= 0 )
     {
       v9 = (uint8_t *)&v14[1];
       v11 = v17;
