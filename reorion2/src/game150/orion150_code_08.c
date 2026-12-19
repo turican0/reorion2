@@ -1233,7 +1233,7 @@ int sub_21AB17(_DWORD *a1)
   int v2; // esi
 
   v1 = sub_2162DF((int)a1, ((int)(intptr_t)(eseg + 0x1D7B9)));
-  v2 = combatUnits_192864 + 313 * v1;
+  v2 = ((int)(intptr_t)combatUnits_192864) + 313 * v1;
   sub_21A1C3((int *)v1, a1, 0, 0);
   sub_21AA87((int)a1, v2);
   return 1;
@@ -1249,7 +1249,7 @@ int sub_21AB63(_DWORD *a1)
 
   v1 = a1;
   v2 = sub_2162DF((int)a1, ((int)(intptr_t)(eseg + 0x1D7D2)));
-  v3 = combatUnits_192864 + 313 * v2;
+  v3 = ((int)(intptr_t)combatUnits_192864) + 313 * v2;
   sub_21A1C3((int *)v2, v1, 0, 0);
   (*(uint32_t *)(frame150 + 0x14)) = (uint32_t)(uintptr_t)((int *)&a1);
   (*(int *)(frame150 + 0x0)) = v3;
@@ -1630,7 +1630,7 @@ int sub_21EC47(int *a1, _DWORD *a2, int a3)
 
   if ( a3 || HIWORD(dword_199876) != 0xFFFF )
   {
-    v3 = (char *)(combatUnits_192864 + 313 * a3);
+    v3 = (char *)(((int)(intptr_t)combatUnits_192864) + 313 * a3);
     sub_21A1C3(a1, a2, 0, 41);
     return sub_21DB9B((int)a1, (int)a2, v3, a3);
   }
@@ -1662,7 +1662,7 @@ int sub_21EC93(int *a1, int a2, int a3)
   if ( HIWORD(dword_199876) != 0xFFFF && SLOWORD(dword_1998C0) > 0 )
   {
 LABEL_5:
-    v6 = (char *)(combatUnits_192864 + 313 * result);
+    v6 = (char *)(((int)(intptr_t)combatUnits_192864) + 313 * result);
     sub_21A1C3(a1, (_DWORD *)v3, 0, 43);
     sub_21DB9B((int)a1, v3, v6, v5);
     sub_21AA87(v3, (int)v6);

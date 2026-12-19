@@ -1104,7 +1104,7 @@ LABEL_1:
           *(_DWORD *)(a1 - 76) = *(_DWORD *)(a1 - 72);
           *(_DWORD *)(a1 - 108) = a2;
           sub_3A0B9(0, 0);
-          v23 = (_WORD *)(combatMissiles_192B14 + 26 * *(_DWORD *)(a1 - 108));
+          v23 = (_WORD *)(((int)(intptr_t)combatMissiles_192B14) + 26 * *(_DWORD *)(a1 - 108));
           if ( *(int16_t *)((char *)v23 + 15) <= 0 || !*v23 )
             *(_DWORD *)(a1 - 16) = 0;
           v24 = *(_DWORD *)(a1 - 76);
@@ -1172,7 +1172,7 @@ void sub_1E0943(int a1, int a2, int16_t *a3, int a4, int a5, int16_t *a6, int a7
     {
       *(_DWORD *)(a4 - 48) = a5;
       *(_DWORD *)(a4 - 44) = 313 * a5;
-      *a6 -= *(int16_t *)((char *)&word_17F6C1 + 59 * *(uint8_t *)(*(_DWORD *)(a4 - 44) + combatUnits_192864 + 38));
+      *a6 -= *(int16_t *)((char *)&word_17F6C1 + 59 * *(uint8_t *)(*(_DWORD *)(a4 - 44) + ((int)(intptr_t)combatUnits_192864) + 38));
       v12 = (uint8_t)(CombatUnitHasWorkingSystem_4B0D3(*(_DWORD *)(a4 - 48), 13));
       if ( v12 )
         *a6 -= 3;
@@ -1187,7 +1187,7 @@ void sub_1E0943(int a1, int a2, int16_t *a3, int a4, int a5, int16_t *a6, int a7
   }
   if ( a2 <= *a6 )
   {
-    v15 = combatUnits_192864;
+    v15 = ((int)(intptr_t)combatUnits_192864);
     *a6 -= a2;
     v16 = *(int16_t *)(a4 - 12);
     *a3 = a2;
@@ -1195,7 +1195,7 @@ void sub_1E0943(int a1, int a2, int16_t *a3, int a4, int a5, int16_t *a6, int a7
   }
   else
   {
-    v14 = 313 * a5 + combatUnits_192864 + 2 * *(int16_t *)(a4 - 12);
+    v14 = 313 * a5 + ((int)(intptr_t)combatUnits_192864) + 2 * *(int16_t *)(a4 - 12);
     *(_WORD *)(v14 + 41) -= *a6;
     *a3 = *a6;
     *a6 = 0;
@@ -1205,7 +1205,7 @@ void sub_1E0943(int a1, int a2, int16_t *a3, int a4, int a5, int16_t *a6, int a7
   if ( (*(_BYTE *)(a4 + 20) & 0x10) != 0 )
   {
     v17 = (uint8_t)(CombatUnitHasWorkingSystem_4B0D3(a5, 7));
-    if ( !v17 && *(_BYTE *)(combatUnits_192864 + 313 * a5 + 175) != 0xFF )
+    if ( !v17 && *(_BYTE *)(((int)(intptr_t)combatUnits_192864) + 313 * a5 + 175) != 0xFF )
       sub_366AF(a5, *a6 / 5);
   }
   sub_1E11E3(*(_WORD *)(a4 + 24) == 0, a6);
@@ -1214,14 +1214,14 @@ void sub_1E0943(int a1, int a2, int16_t *a3, int a4, int a5, int16_t *a6, int a7
   v18 = *(_DWORD *)(a4 + 20);
   LOWORD(v18) = v18 & 8;
   *(_DWORD *)(a4 - 16) = v18;
-  if ( (_BYTE)v18 && *(_BYTE *)(combatUnits_192864 + 313 * a5 + 32) > 9u )
+  if ( (_BYTE)v18 && *(_BYTE *)(((int)(intptr_t)combatUnits_192864) + 313 * a5 + 32) > 9u )
     *a6 = (int16_t)(*a6 - (__CFSHL__(*a6 >> 15, 2) + 4 * (*a6 >> 15))) >> 2;
   if ( *a6 <= 0 )
     JUMPOUT(0x39DD1);
   *(_BYTE *)(a4 - 20) |= 2u;
   if ( (*(_BYTE *)(a4 + 20) & 0x20) == 0 )
     JUMPOUT(0x39CFF);
-  sub_1E1207(*a6, 313 * a5 + combatUnits_192864, a4);
+  sub_1E1207(*a6, 313 * a5 + ((int)(intptr_t)combatUnits_192864), a4);
 }
 // 39C6D: control flows out of bounds to 39DD1
 // 39C7B: control flows out of bounds to 39CFF
@@ -1302,7 +1302,7 @@ int sub_1E0A32(int a1, int a2, int a3)
   if ( !byte_23E1E8[6] )
   {
     a1 *= 313;
-    if ( *(_BYTE *)(combatUnits_192864 + a1 + 64) == 1 )
+    if ( *(_BYTE *)(((int)(intptr_t)combatUnits_192864) + a1 + 64) == 1 )
     {
       a1 = Random_1247A0(100);
       if ( a1 <= 50 )
@@ -1867,7 +1867,7 @@ void sub_1E0AF7(int a1)
   v17 = *(_DWORD *)(a1 + 98) + 3;
   if ( *(_WORD *)(a1 + 90) )
   {
-    v20 = GetBestArmor_5685F(*(uint8_t *)(combatUnits_192864 + 32));
+    v20 = GetBestArmor_5685F(*(uint8_t *)(((int)(intptr_t)combatUnits_192864) + 32));
     v21 = sub_1E4AD9(*(int16_t *)((char *)&word_17F642 + 15 * v20));
     itoa((int16_t)(v21 / 100), a1 - 38, 10);
     strcpy((char *)(a1 - 250), "^ ");
@@ -2670,8 +2670,8 @@ int sub_1E0CB6(int a1, int a2, int a3, int a4)
   LOWORD(dword_1998CC) = 0;
   if ( word_18C9A8[v4 + v8] == 2000 )
   {
-    HIWORD(v5) = HIWORD(combatUnits_192864);
-    v6 = combatUnits_192864 + 313 * a4;
+    HIWORD(v5) = HIWORD(((int)(intptr_t)combatUnits_192864));
+    v6 = ((int)(intptr_t)combatUnits_192864) + 313 * a4;
     LOWORD(v5) = *(uint8_t *)(v6 + 33);
     LOWORD(v6) = *(uint8_t *)(v6 + 34);
     *(_DWORD *)(a3 - 28) = 20 * v5;
@@ -2724,7 +2724,7 @@ int64_t sub_1E0CEE(int a1, int64_t a2, int a3)
   if ( a1 )
     *(_BYTE *)(a2 + 66) = -1;
   v4 = a2;
-  LODWORD(a2) = 313 * a3 + combatUnits_192864;
+  LODWORD(a2) = 313 * a3 + ((int)(intptr_t)combatUnits_192864);
   *(_BYTE *)(a2 + 66) = -1;
   if ( *(uint8_t *)(a2 + 311) == WORD2(a2) )
   {

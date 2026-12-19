@@ -6359,7 +6359,7 @@ char sub_1F9B9B(int a1)
   v3 = SLOWORD(dword_1998C0);
   if ( v2 < 0 || v2 >= v3 )
     sub_1ECCDF(1, "failed check '%s', %s%d is out of range [0, %d)", &byte_24666B[216], byte_246953, v2, v3);
-  v4 = (uint8_t *)(combatUnits_192864 + 313 * v2);
+  v4 = (uint8_t *)(((int)(intptr_t)combatUnits_192864) + 313 * v2);
   *(_WORD *)(2 * v2 + ((int)(intptr_t)(eseg + 0x15ABE))) = sub_1E7EC3(v2, (int)v4) - v4[59];
   LOBYTE(v5) = sub_37173(v2);
   v4[177] = (uint8_t)v5;
@@ -6377,7 +6377,7 @@ char sub_1F9B9B(int a1)
     v6 = SLOWORD(dword_1998C0);
     if ( (int16_t)v6 > 0 )
     {
-      v7 = combatUnits_192864;
+      v7 = ((int)(intptr_t)combatUnits_192864);
       v8 = 0;
       do
       {
@@ -6385,7 +6385,7 @@ char sub_1F9B9B(int a1)
           ++v8;
         v7 += 313;
       }
-      while ( v7 != combatUnits_192864 + 313 * v6 );
+      while ( v7 != ((int)(intptr_t)combatUnits_192864) + 313 * v6 );
       v5 = v4 + 91;
       v9 = v4 + 179;
       while ( v8 > 0 )
@@ -6436,7 +6436,7 @@ int sub_1F9CE3(int a1, char *a2)
   uint8_t v16; // [esp+8h] [ebp-24h]
   int v17; // [esp+8h] [ebp-24h]
 
-  v2 = a1 - combatUnits_192864;
+  v2 = a1 - ((int)(intptr_t)combatUnits_192864);
   v3 = 960535817 * v2;
   v4 = SLOWORD(dword_1998C0);
   if ( v2 < 0 || v3 >= v4 )
@@ -6540,14 +6540,14 @@ int sub_1F9EC7(int a1)
 int sub_1F9ED9(int a1, char *a2)
 {
   a1 = (int16_t)a1;
-  return sub_1F9CE3(combatUnits_192864 + 313 * a1, a2);
+  return sub_1F9CE3(((int)(intptr_t)combatUnits_192864) + 313 * a1, a2);
 }
 
 //----- (001F9EFF) --------------------------------------------------------
 int sub_1F9EFF(int a1)
 {
   a1 = (int16_t)a1;
-  return sub_1F9CE3(combatUnits_192864 + 313 * a1, byte_251699);
+  return sub_1F9CE3(((int)(intptr_t)combatUnits_192864) + 313 * a1, byte_251699);
 }
 // 251699: using guessed type _BYTE byte_251699[36];
 
@@ -6570,8 +6570,8 @@ char sub_1F9F2B(int a1, int a2, int a3, int16_t *a4)
 
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v19 = combatUnits_192864;
-  v18 = combatUnits_192864 + 313 * a1;
+  v19 = ((int)(intptr_t)combatUnits_192864);
+  v18 = ((int)(intptr_t)combatUnits_192864) + 313 * a1;
   v5 = a2;
   v6 = v18 + 2 * a2;
   v7 = *(int16_t *)(v6 + 260) % (unsigned int)*(int16_t *)(v6 + 222);
@@ -6759,7 +6759,7 @@ char sub_1FA20F(int a1, int a2)
         sub_1ECCDF(1, "failed check '%s', %s%d is out of range [0, %d)", &byte_24666B[216], &byte_24696F[132], v2, v4);
       if ( !byte_2400A6[0] )
       {
-        v5 = combatUnits_192864 + 313 * v2;
+        v5 = ((int)(intptr_t)combatUnits_192864) + 313 * v2;
         if ( (unsigned int)(a2 - 2) <= 1 || *(_BYTE *)(*(char *)(v5 + 32) + ((int)(intptr_t)(eseg + 0x157AE))) )
         {
           v6 = *(uint16_t *)(v5 + 61);
@@ -7222,8 +7222,8 @@ LABEL_21:
   else
   {
     v4 = dword_1998AC;
-    a1 = (char *)combatUnits_192864;
-    a2 = (char *)(combatUnits_192864 + 313 * v2);
+    a1 = (char *)((int)(intptr_t)combatUnits_192864);
+    a2 = (char *)(((int)(intptr_t)combatUnits_192864) + 313 * v2);
     do
     {
       if ( a1[36] != 5 && !a1[176] )
@@ -7270,11 +7270,11 @@ LABEL_12:
       sub_1ECCDF(1, "failed check '%s', %d >= %d", &byte_24666B[287], v7, numPlanets_1999A2);
     if ( *(_BYTE *)(((int)(intptr_t)players_197F98) + 3753 * v7 + 40) == 100 )
     {
-      v8 = combatMissiles_192B14;
+      v8 = ((int)(intptr_t)combatMissiles_192B14);
       while ( *(int16_t *)v8 <= 0 || !*(_WORD *)(v8 + 15) || *(uint16_t *)(v8 + 2) == v7 )
       {
         v8 += 26;
-        if ( combatMissiles_192B14 + 7800 == v8 )
+        if ( ((int)(intptr_t)combatMissiles_192B14) + 7800 == v8 )
           return 1;
       }
       return 0;
@@ -7327,7 +7327,7 @@ int sub_1FACCB(char *a1, int a2, int a3)
       v8 = (uint8_t)(sub_42A27(v7));
       if ( !v8 )
         break;
-      v9 = combatUnits_192864 + 313 * v7;
+      v9 = ((int)(intptr_t)combatUnits_192864) + 313 * v7;
       a2 = *(char *)(v9 + 32);
       if ( *(_WORD *)(2 * a2 + ((int)(intptr_t)(dseg + 0x21206))) )
       {
@@ -7383,7 +7383,7 @@ LABEL_48:
             if ( !(_WORD)i )
               goto LABEL_33;
           }
-          v15 = combatUnits_192864 + 313 * v13;
+          v15 = ((int)(intptr_t)combatUnits_192864) + 313 * v13;
           i = *(char *)(v15 + 32);
           if ( (unsigned int)i > 7 )
             goto LABEL_38;
@@ -7496,7 +7496,7 @@ LABEL_3:
     a1 = SLOWORD(dword_1998F8);
     if ( (a1 & 0x8000u) != 0 )
       sub_1ECCDF(1, "failed check '%s', invalid cur_ship when handling all-wait", &byte_246A65[146]);
-    *(_BYTE *)(*(char *)(combatUnits_192864 + 313 * a1 + 32) + ((int)(intptr_t)(eseg + 0x157AE))) = 1;
+    *(_BYTE *)(*(char *)(((int)(intptr_t)combatUnits_192864) + 313 * a1 + 32) + ((int)(intptr_t)(eseg + 0x157AE))) = 1;
     v3 = 3;
     if ( *(_BYTE *)&unk_23CF00 != 2 )
       goto LABEL_5;

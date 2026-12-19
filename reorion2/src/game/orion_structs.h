@@ -310,6 +310,102 @@ typedef struct {
     uint8_t unknown3702[51];         // +3702
 } type_player;                       // 3753 B
 
+/* combat unit weapon slot; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint8_t unknown2;                // +2
+    uint8_t unknown3;                // +3
+    int16_t unknown4;                // +4
+    int16_t unknown6;                // +6
+    uint8_t unknown8;                // +8
+    uint8_t unknown9;                // +9
+    uint8_t unknown10;               // +10
+} type_combat_weapon;                // 11 B
+
+/* ship in combat (combatUnits_192864); layout from the access widths */
+typedef struct {
+    char name[30];                   // +0
+    int16_t unknown30;               // +30
+    uint8_t unknown32;               // +32
+    uint8_t unknown33;               // +33
+    uint8_t unknown34;               // +34
+    uint8_t unknown35;               // +35
+    uint8_t unknown36;               // +36
+    uint8_t unknown37;               // +37
+    uint8_t unknown38;               // +38
+    uint16_t unknown39;               // +39
+    int16_t unknown41[4];            // +41
+    uint8_t unknown49;               // +49
+    uint8_t unknown50;               // +50
+    uint8_t unknown51;               // +51
+    int16_t unknown52;               // +52
+    int16_t unknown54;               // +54
+    int16_t unknown56;               // +56
+    uint8_t unknown58;               // +58
+    int16_t unknown59;               // +59
+    int16_t unknown61;               // +61
+    uint8_t unknown63;               // +63
+    uint8_t unknown64;               // +64
+    uint8_t unknown65;               // +65
+    uint8_t unknown66;               // +66
+    int16_t unknown67;               // +67
+    int16_t unknown69;               // +69
+    uint8_t unknown71;               // +71
+    uint8_t unknown72;               // +72
+    uint8_t unknown73;               // +73
+    uint8_t unknown74;               // +74
+    uint8_t unknown75;               // +75
+    uint8_t unknown76[3];            // +76
+    uint8_t unknown79;               // +79
+    uint8_t unknown80[2];            // +80
+    type_combat_weapon weapons[8];   // +82
+    int16_t unknown170;              // +170
+    uint8_t unknown172;              // +172
+    int16_t unknown173;              // +173
+    uint8_t unknown175;              // +175
+    uint8_t unknown176;              // +176
+    uint8_t unknown177;              // +177
+    uint8_t unknown178[6];           // +178
+    uint8_t unknown184[8];           // +184
+    int16_t unknown192;              // +192
+    int16_t unknown194;              // +194
+    int16_t unknown196;              // +196
+    int32_t unknown198;              // +198
+    int16_t unknown202;              // +202
+    int16_t unknown204;              // +204
+    int16_t unknown206[24];          // +206
+    uint16_t unknown254;              // +254
+    int16_t unknown256;              // +256
+    uint16_t unknown258;              // +258
+    uint16_t unknown260[16];          // +260
+    int16_t unknown292;              // +292
+    uint8_t unknown294[14];          // +294
+    int16_t unknown308;              // +308
+    uint8_t unknown310;              // +310
+    uint8_t unknown311;              // +311
+    uint8_t unknown312;              // +312
+} type_combat_unit;                  // 313 B
+
+/* missile in combat (combatMissiles_192B14); layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint16_t unknown2;                // +2
+    int16_t unknown4;                // +4
+    uint16_t unknown6;                // +6
+    uint8_t unknown8;                // +8
+    uint16_t unknown9;                // +9
+    uint16_t unknown11;               // +11
+    int16_t unknown13;               // +13
+    int16_t unknown15;               // +15
+    int16_t unknown17;               // +17
+    int16_t unknown19;               // +19
+    uint8_t unknown21;               // +21
+    uint8_t unknown22;               // +22
+    uint8_t unknown23;               // +23
+    uint8_t unknown24;               // +24
+    uint8_t unknown25;               // +25
+} type_combat_missile;               // 26 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -320,3 +416,6 @@ typedef char type_leader_size_check[(sizeof(type_leader) == 59) ? 1 : -1];
 typedef char type_star_size_check[(sizeof(type_star) == 113) ? 1 : -1];
 typedef char type_ship_size_check[(sizeof(type_ship) == 129) ? 1 : -1];
 typedef char type_player_size_check[(sizeof(type_player) == 3753) ? 1 : -1];
+typedef char type_combat_weapon_size_check[(sizeof(type_combat_weapon) == 11) ? 1 : -1];
+typedef char type_combat_unit_size_check[(sizeof(type_combat_unit) == 313) ? 1 : -1];
+typedef char type_combat_missile_size_check[(sizeof(type_combat_missile) == 26) ? 1 : -1];

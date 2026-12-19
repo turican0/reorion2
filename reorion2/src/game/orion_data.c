@@ -1331,6 +1331,8 @@ PoolMemType* dword_192EF4; // weak
 uint8_t* dword_193068; // weak
 type_star* stars_19306C;
 type_planet* planets_1930D4;
+type_combat_missile* combatMissiles_192B14;   /* was an int dseg slot */
+type_combat_unit* combatUnits_192864;   /* was an int dseg slot */
 uint8_t* dword_193178; // weak
 /* vlna 116: SOUVISLE POLE, ne sest skalaru. Adresy 1931AC/AE/B0/B2/B4/B6
    jdou po dvou bajtech a `dword_1931B8` za nimi blok ukoncuje, takze je to

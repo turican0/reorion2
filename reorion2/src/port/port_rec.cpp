@@ -59,6 +59,7 @@ extern "C" uint8_t dseg[];
 extern "C" type_player *players_197F98; extern "C" type_star *stars_19306C;
 extern "C" type_colony *colonies_192B18; extern "C" type_ship *ships_197F9C;   // wave 184: .game dumps
 extern "C" type_planet *planets_1930D4;
+extern "C" type_combat_unit *combatUnits_192864; extern "C" type_combat_missile *combatMissiles_192B14;
 extern "C" void PortRec_GameRegions(const uint8_t* ptr[10], uint32_t size[10]);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
 extern "C" void PortDebug_CrashLog(const char* fmt, ...);
@@ -1000,11 +1001,11 @@ void GrDump(const std::string& path)
             std::fclose(d);
             // the combat arrays too (<frame>.comb): combat ships combatUnits_192864 (10 x 313), missiles combatMissiles_192B14 (100 x 26)
             if (FILE* c = std::fopen((path + ".comb").c_str(), "wb")) {
-                const struct { uint32_t off; uint32_t size; } cb[] = { { 0x1A864, 10 * 313 }, { 0x1AB14, 100 * 26 } };
+                const struct { const uint8_t* p; uint32_t size; } cb[] = {
+                    { (const uint8_t*)combatUnits_192864, 10 * 313 }, { (const uint8_t*)combatMissiles_192B14, 100 * 26 } };
                 for (const auto& a : cb) {
-                    const uint32_t p = *reinterpret_cast<uint32_t*>(dseg + a.off);
                     std::vector<uint8_t> z(a.size, 0);
-                    std::fwrite(p ? reinterpret_cast<const uint8_t*>((uintptr_t)p) : z.data(), 1, a.size, c);
+                    std::fwrite(a.p ? a.p : z.data(), 1, a.size, c);
                 }
                 std::fclose(c);
             }
