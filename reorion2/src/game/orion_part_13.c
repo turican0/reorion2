@@ -1605,7 +1605,7 @@ char HireLeaderDialog_C7ADA(int a1)
   do
   {
     v1 = GetInput_1171AB(v10, v8, v1, v4);
-    sub_114177();
+    GetHoverField_114177();
     v8 = (int16_t)v5;
     sub_9733E(v1, (int16_t)v5);
     if ( word_1A1238 )
@@ -1922,7 +1922,7 @@ void sub_C8209( int a1, int a2)
   do
   {
     v5 = GetInput_1171AB(v7, v5, v4, 0);
-    sub_114177();
+    GetHoverField_114177();
     sub_C8020();
     v7 = TogglePagesWithAudio_1077D(0, v5, v4, (int16_t *)savedregs);
   }
@@ -2117,7 +2117,7 @@ void ShowScoutsArrive_C8556( int a1, int a2)
     ReleaseTime_12C2C6(2);
     MarkTime_12C2A0();
     v16 = GetInput_1171AB(0, v7, v5, a1);
-    v18 = sub_114177();
+    v18 = GetHoverField_114177();
     if ( byte_1831AE )
     {
       if ( byte_1831AE == 8 )
@@ -2604,7 +2604,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
     ReleaseTime_12C2C6(2);
     MarkTime_12C2A0();
     v14 = GetInput_1171AB(0, (int)&v15, (int)&v13, v2);
-    v15 = sub_114177();
+    v15 = GetHoverField_114177();
     v2 = HandleStarSystemPopupClick_C8BE0((int16_t *)&v14, (int16_t *)&v15, &v13);
     DrawStarSystemPopup_C87DE();
     TogglePagesWithAudio_1077D(0, (int)&v15, (int)&v13, (int16_t *)&v13);
@@ -2812,7 +2812,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
     ReleaseTime_12C2C6(2);
     MarkTime_12C2A0();
     v13 = GetInput_1171AB(0, v5, (int)v3, v2);
-    v15 = sub_114177();
+    v15 = GetHoverField_114177();
     if ( (_WORD)v13 == word_1A11CE )
     {
       v14 = 1;
@@ -3083,7 +3083,7 @@ int SelectFleetTarget_C9676( int a1, int a2)
     ReleaseTime_12C2C6(2);
     MarkTime_12C2A0();
     v15 = GetInput_1171AB(0, v6, (int)v4, v2);
-    v14 = sub_114177();
+    v14 = GetHoverField_114177();
     if ( (_WORD)v15 == word_1A11D0 )
     {
       v13 = 1;
@@ -3419,7 +3419,7 @@ int16_t sub_C9EB0( int a1, int a2,
   {
     v7 = __PAIR64__(&v10, GetInput_1171AB(v7, SHIDWORD(v7), (int)v6, a3));
     v10 = v7;
-    LODWORD(v7) = sub_114177();
+    LODWORD(v7) = GetHoverField_114177();
     sub_C9C3D(v7, (int)&v10, (int)v6, a3);
     TogglePagesWithAudio_1077D(v7, (int)&v10, (int)v6, a5);
     WORD1(v7) = HIWORD(v10);
@@ -4740,7 +4740,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
     PushInputContext_C6E7E();
     sub_CADC8(a2, &v25);
     v26 = GetInput_1171AB(0, (int)&v25, v5, (int)a4);
-    v24 = sub_114177();
+    v24 = GetHoverField_114177();
     if ( a2 == 2 )
     {
       if ( *(int16_t *)(dword_1A11AC + 21) <= 0 )
@@ -5052,7 +5052,7 @@ void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4)
     a3 = &v11;
     v4 = (int)&v10;
     v12 = v7;
-    v10 = sub_114177();
+    v10 = GetHoverField_114177();
     v8 = (void *)sub_CC198((int)&v12, &v11, (int)&v10);
     if ( redrawBackground_182ACA || word_19994C )
     {
@@ -5303,7 +5303,7 @@ int ChooseMonsterAttackStar_CC735( int a1, int a2, int *a3, int a4)
     a4 = a2;
     a3 = &v11;
     v13 = v7;
-    v12 = sub_114177();
+    v12 = GetHoverField_114177();
     v4 = ValidateMonsterAttackStar_CC64B((int16_t *)&v13, (int16_t *)&v12, &v11, a2);
     v8 = DrawChooseMonsterAttackStar_CC491((int16_t)PushInputContext_C6E7E);
     v6 = TogglePagesWithAudio_1077D(v8, v4, (int)&v11, (int16_t *)&v11);

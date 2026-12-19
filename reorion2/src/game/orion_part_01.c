@@ -6526,7 +6526,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
       LowerRelations_524C3(a1, a2);
       *(_WORD *)(2 * a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1695) -= 20;
       if ( v7 == 1 )
-        sub_5223F(a1, a2);
+        SignTradeTreaty_5223F(a1, a2);
       break;
     case 1u:
       word_19AA36 = -1;
@@ -6534,7 +6534,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
       LowerRelations_524C3(a1, a2);
       *(_WORD *)(2 * a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1695) -= 20;
       if ( v7 == 1 )
-        sub_52150(a1, a2);
+        SignResearchTreaty_52150(a1, a2);
       break;
     case 2u:
       word_19AA36 = -1;
@@ -8272,7 +8272,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
         if ( (uint16_t)diplomacyMessageId_19AA40 <= 0x63u )
         {
           v15 = (uint8_t)diplomacyPartner_19AA66;
-          sub_5223F(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
+          SignTradeTreaty_5223F(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
           goto LABEL_85;
         }
         if ( (uint16_t)diplomacyMessageId_19AA40 >= 0x67u )
@@ -8310,7 +8310,7 @@ LABEL_64:
         if ( (uint16_t)diplomacyMessageId_19AA40 < 0x65u )
         {
           v15 = (uint8_t)diplomacyPartner_19AA66;
-          sub_52150(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
+          SignResearchTreaty_52150(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
           goto LABEL_85;
         }
         if ( (uint16_t)diplomacyMessageId_19AA40 > 0x65u )
@@ -9402,7 +9402,7 @@ int ChooseStarSystem_1C479( int a1, int a2, int a3)
     MarkTime_12C2A0();
     word_19AA34 = -1;
     v12 = (int16_t *)GetInput_1171AB(0, v10, v9, v8);
-    v13 = sub_114177();
+    v13 = GetHoverField_114177();
     selectedStar_199960 = -1;
     word_19AA34 = (int16_t)v13;
     if ( (int16_t)v13 <= 0 )
@@ -11298,11 +11298,11 @@ char sub_1F17D()
   {
     if ( (uint16_t)word_19AA4E <= 7u )
     {
-      sub_5223F((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
+      SignTradeTreaty_5223F((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
     }
     else if ( word_19AA4E == 8 )
     {
-      sub_52150((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
+      SignResearchTreaty_52150((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
     }
   }
   return sub_188E0((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19AA4E, 3);
@@ -13658,7 +13658,7 @@ LABEL_99:
     }
     if ( v7 == 17 )
     {
-      v18 = sub_23D44(v59);
+      v18 = PickRandomColony_23D44(v59);
       a1 = v18;
       if ( v18 == -1 )
         goto LABEL_108;
@@ -14176,7 +14176,7 @@ int sub_2310C( int a1)
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
-    v4 = sub_23D44(a1);
+    v4 = PickRandomColony_23D44(a1);
     if ( v4 != -1 && *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * v4 + 2) + 8) < 8u )
       v2 = v4;
   }
@@ -14261,7 +14261,7 @@ int sub_232BB( int a1)
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
-    v4 = sub_23D44(a1);
+    v4 = PickRandomColony_23D44(a1);
     if ( v4 != -1 && *(_BYTE *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * v4 + 2) + 10) < 4u )
       v2 = v4;
   }

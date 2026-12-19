@@ -1186,7 +1186,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
     v14 = Hook150_1E3103(0, SHIDWORD(v11), v12, (int)v13);   /* 1.50 094F73 */
     v15 = v14;
     v55 = v14;
-    v41 = sub_114177();
+    v41 = GetHoverField_114177();
     if ( v15 == v57 )
     {
       SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
@@ -8608,7 +8608,7 @@ void PlanetsScreen_9D252()
     v14 = GetInput_1171AB(0, v9, (int)v8, (int)v10);
     v15 = v14;
     v10 = (_DWORD *)v14;
-    v16 = sub_114177();
+    v16 = GetHoverField_114177();
     v17 = dword_19C598;
     *(_WORD *)(dword_19C598 + 275) = (_WORD)v16;
     v30 = v16;
@@ -10208,7 +10208,7 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
     LOWORD(v7) = *(_WORD *)(scoreScreenState_19C7C0 + 78);
     *(_WORD *)(scoreScreenState_19C7C0 + 82) = v7;
     v9 = GetInput_1171AB(v8, v7, v4, a4);
-    v10 = (uint16_t)sub_114177();
+    v10 = (uint16_t)GetHoverField_114177();
     v11 = scoreScreenState_19C7C0;
     *(_WORD *)(scoreScreenState_19C7C0 + 78) = v10;
     if ( v10 != *(_WORD *)(v11 + 82) )

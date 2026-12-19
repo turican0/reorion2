@@ -299,7 +299,7 @@ LABEL_30:
   if ( v9 > 0 )
     --v9;
   if ( !v2 )
-    v2 = (uint16_t)sub_114177();
+    v2 = (uint16_t)GetHoverField_114177();
   if ( v2 == *(int16_t *)(a1 + 28) + 2 && *(int16_t *)(a1 + 10) >= 0 )
   {
     v12 = GetMouseY_123AE7();
@@ -5776,7 +5776,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   v41 = 0;
   v38 = LbxReloadNext_126B42((int)aAppPicsLbx, 0, mainPool_192ED4);
   v9 = 0;
-  AssignAutoFunction_1191CA((int)sub_10852A, 2);
+  AssignAutoFunction_1191CA((int)DrawTechReviewHover_10852A, 2);
   do
   {
     v29 = (int16_t)v9;
@@ -5863,7 +5863,7 @@ LABEL_10:
     {
       if ( !(_WORD)v26 )
       {
-        LOBYTE(v27) = sub_10852A();
+        LOBYTE(v27) = DrawTechReviewHover_10852A();
         TogglePagesWithAudio_1077D(0, v17, v16, v13);
         ReleaseTime_12C2C6(2);
       }
@@ -5912,12 +5912,12 @@ LABEL_10:
 
 
 //----- (0010852A) --------------------------------------------------------
-char sub_10852A()
+char DrawTechReviewHover_10852A()
 {
   int16_t v0; // bx
   unsigned int v1; // eax
 
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( GetMouseButtons_124075() || byte_1AD206 || v0 < word_1AD1FC || v0 > word_1AD200 || v0 == word_1AD202 )
   {
     if ( *(_BYTE *)(dword_1AD1E0 + 21) )
@@ -6709,7 +6709,7 @@ void sub_1092BD()
   int16_t v0; // ax
 
   off_183ECF = (uint32_t)(uintptr_t)&unk_183B26;   /* wave 179: 32-bit pointer slot */
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( v0 >= word_1AD1FC && v0 <= word_1AD200 )
     sub_10A5E3((int)&unk_183EA3, v0);
   dword_1ACFE8 = sub_10A659((int)&unk_183EA3);
@@ -6887,7 +6887,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     AddHiddenField_11438B(421, SWORD2(v13), 611, v1, &unk_17A28B, 0);
   }
   CopyOffToBack_124DEC();
-  AssignAutoFunction_1191CA((int)sub_1096D9, 2);
+  AssignAutoFunction_1191CA((int)DrawReferenceCategoriesHover_1096D9, 2);
   sub_109DB5(v2, v9);
   if ( language_199CAE == 1 || language_199CAE == 2 )
   {
@@ -6911,7 +6911,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     if ( !(_WORD)v16 )
     {
       MarkTime_12C2A0();
-      sub_1096D9();
+      DrawReferenceCategoriesHover_1096D9();
       TogglePagesWithAudio_1077D(0, (int)v14, v2, v9);
       v16 = ReleaseTime_12C2C6(2);
     }
@@ -6947,7 +6947,7 @@ LABEL_31:
 
 
 //----- (001096D9) --------------------------------------------------------
-void sub_1096D9()
+void DrawReferenceCategoriesHover_1096D9()
 {
   int16_t v0; // ax
   int16_t v1; // ax
@@ -6956,7 +6956,7 @@ void sub_1096D9()
   int16_t v4; // ax
   int16_t v5; // ax
 
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( v0 < word_1AD1F4 )
   {
     if ( v0 < word_1AD1F6 )
@@ -7158,7 +7158,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   v12 = (int16_t *)AddButtonField_1151B0(398, 96, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 56), asc_17A289, 40);
   v13 = (_WORD *)(intptr_t)*(uint32_t *)(v25 + 60);
   v38 = AddButtonField_1151B0(398, 396, (int)&unk_17A28B, v13, asc_17A289, 40);
-  AssignAutoFunction_1191CA((int)sub_109D25, 2);
+  AssignAutoFunction_1191CA((int)DrawReferenceCategoryHover_109D25, 2);
   byte_1AD207 = 0;
   v30 = byte_183D95;
   while ( 1 )
@@ -7180,7 +7180,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     word_1AD1FC = GetFieldCount_113E65();
     word_1AD200 = sub_10A188((int)&unk_183EE7);   /* wave 183: mov word_1A5200, ax */
     sub_10A689((int)&unk_183EE7, (int16_t)v12, v16);
-    v18 = (uint16_t)sub_114177();
+    v18 = (uint16_t)GetHoverField_114177();
     word_1AD202 = v18;
     if ( v18 < word_1AD1FC || v18 > word_1AD200 )
       word_1AD202 = word_1AD1FC;
@@ -7227,7 +7227,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       }
       else
       {
-        sub_109D25();
+        DrawReferenceCategoryHover_109D25();
         TogglePagesWithAudio_1077D(0, v19, v16, v12);
         ReleaseTime_12C2C6(2);
       }
@@ -7252,12 +7252,12 @@ int16_t ReferenceCategoryPage_10988E(int a1)
 
 
 //----- (00109D25) --------------------------------------------------------
-void sub_109D25()
+void DrawReferenceCategoryHover_109D25()
 {
   int16_t v0; // bx
   unsigned int v1; // eax
 
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( GetMouseButtons_124075() || byte_1AD206 || v0 < word_1AD1FC || v0 > word_1AD200 || v0 == word_1AD202 )
   {
     byte_1AD206 = 0;
@@ -9385,7 +9385,7 @@ void DrawRacesScreen_10C8E0()
 
   v0 = (uint16_t *)dword_1AD330;
   v6 = dword_1AD330 + 84 * word_199934;
-  v9 = sub_114177();
+  v9 = GetHoverField_114177();
   v1 = GetMouseX_123ABA();   /* only ax is set (GetMouseX_123ABA) - no junk high word in the port */
   v2 = (int16_t *)(v0 + 6);
   v8 = v1;

@@ -3979,7 +3979,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
       LOBYTE(v16) = DrawColonyScreen_BED21(v2, v3);
       v17 = TogglePagesWithAudio_1077D(v16, v15, 639, a2);
       v20 = GetInput_1171AB(v17, v15, 639, 479);
-      v21 = sub_114177();
+      v21 = GetHoverField_114177();
       v15 = (int)&v21;
       v22 = (_WORD)v20 != 0;
       if ( !sub_C02F9((int16_t *)&v20, (int16_t *)&v21, a2) )
@@ -4824,7 +4824,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
   do
   {
     v7 = GetInput_1171AB(0, v1, 639, 479);
-    v8 = sub_114177();
+    v8 = GetHoverField_114177();
     DrawChooseRefitShip_C14E8();
     v1 = RefitListClick_C1576(&v7, &v8);
     v2 = TogglePagesWithAudio_1077D(v1, v1, 639, a1);
@@ -5242,7 +5242,7 @@ int ChooseCustomRefitShip_C20AF( int a1, int16_t *a2)
   do
   {
     v12 = GetInput_1171AB(0, v6, 639, 479);
-    v13 = sub_114177();
+    v13 = GetHoverField_114177();
     DrawChooseCustomRefitShip_C1D6B();
     v8 = QuickRefitPopup_C1E74((int16_t *)&v12, (_WORD *)&v13);   /* C21D9 mov edx, eax */
     v6 = v8;
@@ -7256,7 +7256,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
     v7 = GetInput_1171AB(0, v5, 255, a1);
     v5 = (int)&v11;
     v12 = v7;
-    v11 = sub_114177();
+    v11 = GetHoverField_114177();
     if ( !sub_C4343((int16_t *)&v12, (int16_t *)&v11, a3) )
     {
       sub_C683E();

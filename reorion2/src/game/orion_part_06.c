@@ -1170,7 +1170,7 @@ int sub_732D6( int a1, int a2, int a3)
   for ( i = a2 * a3; (int16_t)i < word_19992E && !v23; ++i )
   {
     v13 = 13 * (int16_t)i;
-    v6 = (_WORD *)sub_58678(*(_WORD *)(v13 + dword_192B24 + 11));
+    v6 = (_WORD *)GetShipPictureOf_58678(*(_WORD *)(v13 + dword_192B24 + 11));
     v7 = *v6;
     LOWORD(v6) = v6[1];
     v15 = v6;
@@ -1197,7 +1197,7 @@ int sub_732D6( int a1, int a2, int a3)
       FlicDraw_12A478(v10, v9, dword_192B28);
     }
     v11 = 13 * (int16_t)v19;
-    v12 = sub_58678(*(_WORD *)(v11 + dword_192B24 + 11));
+    v12 = GetShipPictureOf_58678(*(_WORD *)(v11 + dword_192B24 + 11));
     FlicDraw_12A478(v21 + v14 + 1, v16 + v22 + 2, v12);
     if ( sub_78182(*(_WORD *)(v11 + dword_192B24 + 11)) )
       sub_702EA(v14, (int16_t)v22, (int16_t)v18, (int16_t)v17, v20, *(_WORD *)(v11 + dword_192B24 + 11));
@@ -1653,7 +1653,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
     LODWORD(v11) = GetInput_1171AB(0, SHIDWORD(v11), (int)&v82, (int)&v93);
     v12 = v11;
     v91 = v11;
-    v90 = sub_114177();
+    v90 = GetHoverField_114177();
     if ( v12 < 0 && byte_19BED1 == 1 )
       break;
     if ( (int16_t)v91 != -1105 )

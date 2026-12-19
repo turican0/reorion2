@@ -11575,7 +11575,7 @@ char *sub_101E77()
 
 
 //----- (00101EE3) --------------------------------------------------------
-void sub_101EE3(int a1, int a2)
+void StartTradeTreaty_101EE3(int a1, int a2)
 {
   int v3; // eax
   int v4; // edi
@@ -11604,7 +11604,7 @@ void sub_101EE3(int a1, int a2)
 
 
 //----- (00101F82) --------------------------------------------------------
-void sub_101F82(int a1, int a2)
+void StartResearchTreaty_101F82(int a1, int a2)
 {
   int16_t v3; // cx
   int v4 = 0; // eax

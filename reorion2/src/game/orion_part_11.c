@@ -2842,7 +2842,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
     v13 = GetInput_1171AB(v12, v10, a1, v2);
     v10 = (int)&v16;
     v15 = v13;
-    v16 = sub_114177();
+    v16 = GetHoverField_114177();
     HandleBuildListClick_B2542((int16_t *)&v15, (int16_t *)&v16, (int)a2);
   }
   while ( (_WORD)v15 != word_19DE96
@@ -5165,7 +5165,7 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
     LOBYTE(v8) = DrawColonyAttacked_B7289();
     v9 = TogglePagesWithAudio_1077D(v8, 0, 0, 0);
     v10 = GetInput_1171AB(v9, -1, 1, 479);
-    sub_114177();
+    GetHoverField_114177();
     if ( v10 )
     {
       if ( word_19F384 || *(_BYTE *)(a1 + 22) >= 4u || *(_BYTE *)(a2 + 22) >= 4u )
@@ -7223,7 +7223,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
     LOWORD(v5) = *(_WORD *)(dword_19F394 + 4);
     v6 = TogglePagesWithAudio_1077D(dword_19F394, v5, v4, a3);
     v5 = GetInput_1171AB(v6, v5, v4, a2);
-    sub_114177();
+    GetHoverField_114177();
     ReleaseTime_12C2C6(1);
   }
   while ( !(_WORD)v5 );

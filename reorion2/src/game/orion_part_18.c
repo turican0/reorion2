@@ -987,7 +987,7 @@ char DrawResearchScreen_10E4B2(int a1)
   int v3; // eax
   int v4; // edx
 
-  v1 = (uint16_t)sub_114177();
+  v1 = (uint16_t)GetHoverField_114177();
   v2 = v1;
   if ( v1 >= word_1AD6B2 && v1 <= word_1AD6B8 )
   {
@@ -1210,7 +1210,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   LOWORD(v22) = GetFieldCount_113E65();
   v23 = v22;
   v53 = v22;
-  AssignAutoFunction_1191CA((int)sub_10EC96, 4);
+  AssignAutoFunction_1191CA((int)DrawResearchCategoriesHover_10EC96, 4);
   v57 = v52 + 267;
   v55 = v23 - 1;
   v54 = v52 + 134;
@@ -1256,7 +1256,7 @@ LABEL_12:
       if ( (v34 & 0x8000u) == 0 || (v33 = (int16_t)v34, v31 = -(int16_t)v32, (int16_t)v34 == v31) )
       {
         MarkTime_12C2A0();
-        sub_10EC96();
+        DrawResearchCategoriesHover_10EC96();
         TogglePagesWithAudio_1077D(0, v33, v31, v32);
         v34 = ReleaseTime_12C2C6(4);
       }
@@ -1320,11 +1320,11 @@ LABEL_12:
 
 
 //----- (0010EC96) --------------------------------------------------------
-void sub_10EC96()
+void DrawResearchCategoriesHover_10EC96()
 {
   int16_t v0; // ax
 
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( v0 > 0 )
     sub_10A5E3((int)&word_184297, v0);
   dword_1AD694 = sub_10A659((int)&word_184297);
@@ -2132,7 +2132,7 @@ void DrawTurnSummaryScreen_10FAAC()
   int16_t v0; // ax
 
   off_184350[0] = (uint32_t)(uintptr_t)&aNrqqqrrsnutstt[8];   /* wave 179: 32-bit pointer slot */
-  v0 = (uint16_t)sub_114177();
+  v0 = (uint16_t)GetHoverField_114177();
   if ( v0 >= word_1AD1FC && v0 <= word_1AD200 )
     sub_10A5E3((int)&unk_184324, v0);
   dword_1AD6BC = sub_10A659((int)&unk_184324);
@@ -5063,7 +5063,7 @@ int GetFieldUnderMouse_113FB9()
 
 
 //----- (00114177) --------------------------------------------------------
-char *sub_114177()
+char *GetHoverField_114177()
 {
   char *v0; // eax
   int v1; // ebx

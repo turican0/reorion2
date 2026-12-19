@@ -9482,7 +9482,7 @@ int sub_F0C8E(int16_t *a1)
     sub_EFF87();
     MarkTime_12C2A0();
     v2 = GetInput_1171AB(0, i, v2, v1);
-    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)sub_114177();
+    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)GetHoverField_114177();
     v8 = sub_139659() >= 10 ? 10 : sub_139659();
     v14 = v8;
     for ( i = 0; (int16_t)i < (int16_t)v14; ++i )
@@ -9580,11 +9580,11 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   *(_BYTE *)(v9 + 489) = 1;
   *(_WORD *)(v9 + 245) = v10;
   sub_EFB50();
-  AssignAutoFunction_1191CA((int)sub_F166E, 1);
+  AssignAutoFunction_1191CA((int)DrawConfirmStartNetGame_F166E, 1);
   i = 11;
   v12 = v27;
   *(_BYTE *)(netScreenState_192680 + 270) = 4;
-  BeginScreen_8F1C4((void (*)(int, int))sub_F166E, v27, 11);
+  BeginScreen_8F1C4((void (*)(int, int))DrawConfirmStartNetGame_F166E, v27, 11);
   LOBYTE(v12) = v28;
   v13 = (void *)(netScreenState_192680 + 260);
   *(_BYTE *)(netScreenState_192680 + 259) = v28;
@@ -9594,7 +9594,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   {
     MarkTime_12C2A0();
     v12 = (_BYTE *)GetInput_1171AB(0, (int)v12, i, v14);
-    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)sub_114177();
+    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)GetHoverField_114177();
     for ( i = 0; (int16_t)i < numPlayers_199998 && !(_WORD)v25; ++i )
     {
       v16 = 2 * (int16_t)i + netScreenState_192680;
@@ -9629,7 +9629,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
     if ( !(_WORD)v25 )
     {
       SetPageOff_124D41();
-      sub_F166E();
+      DrawConfirmStartNetGame_F166E();
       TogglePagesWithAudio_1077D(0, (int)v12, i, (int16_t *)v13);
     }
     ReleaseTime_12C2C6(2);
@@ -9850,7 +9850,7 @@ void sub_F1075(int a1, int a2)
 
 
 //----- (000F166E) --------------------------------------------------------
-void sub_F166E()
+void DrawConfirmStartNetGame_F166E()
 {
   int16_t v0; // di
   int16_t v1; // cx
@@ -10348,7 +10348,7 @@ LABEL_14:
 
 
 //----- (000F2082) --------------------------------------------------------
-int sub_F2082()
+int DrawNetLoadGameScreen_F2082()
 {
   int v0; // edx
   int v1; // eax
@@ -11476,7 +11476,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
   while ( !(_WORD)v6 )
   {
     v11 = GetInput_1171AB(v4, v2, v1, v6);
-    v2 = (int)sub_114177();
+    v2 = (int)GetHoverField_114177();
     v4 = netScreenState_192680;
     v1 = 0;
     *(_WORD *)(netScreenState_192680 + 257) = v2;
@@ -12011,7 +12011,7 @@ int CheckMultiplayerSave_F4760(int a1, int16_t *a2)
   {
     MarkTime_12C2A0();
     v7 = (int16_t *)GetInput_1171AB(0, 0, v5, v2);
-    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)sub_114177();
+    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)GetHoverField_114177();
     for ( j = 0; j < 10; ++j )   /* F4867 */
     {
       if ( (int16_t)v7 <= 0 || (_WORD)v7 != *(_WORD *)(2 * j + netScreenState_192680 + 167) )
@@ -12236,7 +12236,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   v4 = *(_DWORD *)(netScreenState_192680 + 15);
   FlicDraw_12A478(0, 0, v4);
   CopyBackToOff_124E36();
-  AssignAutoFunction_1191CA((int)sub_F2082, 1);
+  AssignAutoFunction_1191CA((int)DrawNetLoadGameScreen_F2082, 1);
   HIDWORD(v6) = 1;
   v5 = 0;
   SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
@@ -12294,14 +12294,14 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
       if ( *(_WORD *)(netScreenState_192680 + 251) )
       {
         SetPageOff_124D41();
-        LODWORD(v6) = sub_F2082();
+        LODWORD(v6) = DrawNetLoadGameScreen_F2082();
         TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), SHIDWORD(v6), a1);
         byte_199BF2 = 3;
         HIDWORD(v6) = 1;
         sub_F520A(v4, (int)a1);
 LABEL_20:
         sub_F42CA(v6, 1, v4, a1);
-        AssignAutoFunction_1191CA((int)sub_F2082, 1);
+        AssignAutoFunction_1191CA((int)DrawNetLoadGameScreen_F2082, 1);
         ClearFields_11C2F0();
         sub_F009A();
         sub_6FAD5();
@@ -12310,7 +12310,7 @@ LABEL_20:
       if ( *(_WORD *)(netScreenState_192680 + 249) )
       {
         SetPageOff_124D41();
-        LODWORD(v6) = sub_F2082();
+        LODWORD(v6) = DrawNetLoadGameScreen_F2082();
         v6 = (unsigned int)TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), SHIDWORD(v6), a1) | 0x100000000LL;
         byte_199BF2 = 2;
         LODWORD(v6) = nullsub_13(v6, 1);
@@ -12391,7 +12391,7 @@ LABEL_44:
     {
       sub_F009A();
       SetPageOff_124D41();
-      LODWORD(v6) = sub_F2082();
+      LODWORD(v6) = DrawNetLoadGameScreen_F2082();
       TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), v4, a1);
     }
     ReleaseTime_12C2C6(2);
@@ -12455,7 +12455,7 @@ void sub_F520A(int j, int a2)
     ClearFields_11C2F0();
     v4 = sub_F0943(a2);
     v2 = GetInput_1171AB(v4, v2, j, v3);
-    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)sub_114177();
+    *(_WORD *)(netScreenState_192680 + 257) = (uint16_t)GetHoverField_114177();
     for ( i = 0; i < 8 && *(_WORD *)(netScreenState_192680 + 251) == 1; ++i )
     {
       a2 = i;

@@ -19873,7 +19873,7 @@ int sub_52049( int a1, int a2, int a3)
 
 
 //----- (00052150) --------------------------------------------------------
-void sub_52150( int a1, int a2)
+void SignResearchTreaty_52150( int a1, int a2)
 {
   int v4; // eax
   int16_t v5; // cx
@@ -19900,7 +19900,7 @@ void sub_52150( int a1, int a2)
     v10 = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * a2 + 39);
   v9 = (uint8_t*)players_197F98;
   *(_BYTE *)(a1 + (uint8_t*)players_197F98 + 3753 * a2 + 1839) += LOBYTE(word_18105C[v10]);
-  sub_101F82(v9 + 3753 * a1, a2);
+  StartResearchTreaty_101F82(v9 + 3753 * a1, a2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
 }
 // 18105C: using guessed type int16_t word_18105C[10];
@@ -19908,7 +19908,7 @@ void sub_52150( int a1, int a2)
 
 
 //----- (0005223F) --------------------------------------------------------
-void sub_5223F( int a1, int a2)
+void SignTradeTreaty_5223F( int a1, int a2)
 {
   int v4; // eax
   int16_t v5; // cx
@@ -19935,7 +19935,7 @@ void sub_5223F( int a1, int a2)
     v10 = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * a2 + 39);
   v9 = (uint8_t*)players_197F98;
   *(_BYTE *)(a1 + (uint8_t*)players_197F98 + 3753 * a2 + 1839) += LOBYTE(word_18105C[v10]);
-  sub_101EE3(v9 + 3753 * a1, a2);
+  StartTradeTreaty_101EE3(v9 + 3753 * a1, a2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
 }
 // 18105C: using guessed type int16_t word_18105C[10];

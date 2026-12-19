@@ -398,7 +398,7 @@ int sub_23CED( int a1)
 
 
 //----- (00023D44) --------------------------------------------------------
-int sub_23D44( int a1)
+int PickRandomColony_23D44( int a1)
 {
   int v2; // esi
   int v3; // ebx
@@ -8653,7 +8653,7 @@ int CombatAnimationTick_2F4EE(void)
   v8 = GetMouseX_123ABA();
   v14 = GetMouseY_123AE7();
   v18 = sub_124039();
-  v_di = (int16_t)(intptr_t)sub_114177();
+  v_di = (int16_t)(intptr_t)GetHoverField_114177();
   if ( v_di > 0 && v_di <= word_1998FA )
   {
     v_si = 0;
@@ -11292,7 +11292,7 @@ int sub_33199( int a1, int a2)
   int v3; // eax
   int16_t v4; // bx
 
-  v3 = sub_58678(word_199A30);
+  v3 = GetShipPictureOf_58678(word_199A30);
   DrawPictureToBitmap_12F578(dword_19283C, v3);
   CreateBlankPicture_12D8F5(98, 98, dword_192824);
   AddPictureToBitmap_12F7E6(16, 11, (int16_t *)dword_19283C, (int16_t *)dword_192824);
@@ -12609,7 +12609,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   {
     v9 = (void *)GetInput_1171AB(0, v11, (int)v9, (int)v10);
     v11 = (int)v9;
-    sub_114177();
+    GetHoverField_114177();
     if ( (_WORD)v9 == (_WORD)v10 )
     {
       v8 = 1;

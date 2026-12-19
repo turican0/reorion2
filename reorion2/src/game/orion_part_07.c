@@ -7092,7 +7092,7 @@ LABEL_13:
         }
         v12 = GetInput_1171AB(0, v17, v13, v12);
         v13 = v12;
-        word_1999BC = (uint16_t)sub_114177();
+        word_1999BC = (uint16_t)GetHoverField_114177();
         MarkTime_12C2A0();
         if ( (_WORD)v12 == *(_WORD *)(dword_19C090 + 12) || v7 == 67 && *(int16_t *)(dword_19C090 + 12) != -1000 )
           break;
@@ -9517,7 +9517,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     sub_A070F(0);
     if ( GetMouseButtons_124075() == 1 && sub_918D5(2) && sub_72651(0) && sub_91B0B() )
     {
-      v5 = sub_114177();
+      v5 = GetHoverField_114177();
       v1 = (int)v5;
       if ( (_WORD)v5 != word_193022 )
       {
@@ -11077,7 +11077,7 @@ void MainScreen_86188(char *a1)
       LOWORD(v16) = word_19C162;
       v85 = v16;
     }
-    v76 = sub_114177();
+    v76 = GetHoverField_114177();
     if ( (_WORD)v85 == word_1999C8 || (int16_t)v85 == -word_1999C8 )
     {
       v17 = GetMouseX_123ABA();

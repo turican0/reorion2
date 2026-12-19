@@ -1928,7 +1928,7 @@ LABEL_54:
   }
   if ( a2 == 17 )
   {
-    sub_23D44(*(_WORD *)(a3 - 16));
+    PickRandomColony_23D44(*(_WORD *)(a3 - 16));
     a1 = v16;
     a5 = v16;
     if ( v16 == -1 )

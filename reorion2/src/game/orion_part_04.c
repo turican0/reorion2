@@ -4900,7 +4900,7 @@ LABEL_7:
 
 
 //----- (00058678) --------------------------------------------------------
-int sub_58678( int a1)
+int GetShipPictureOf_58678( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return GetShipPicture_5869B(*(char *)(ships_197F9C + 129 * a1 + 93), *(char *)(ships_197F9C + 129 * a1 + 92));
@@ -8851,7 +8851,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
       return 1;   /* vlna 75: asm `mov edx, 1` -> `mov eax, edx` */
     }
     v61 = GetInput_1171AB(v12, v10, v7, v6);
-    word_19B85A = (uint16_t)sub_114177() - v50[0];
+    word_19B85A = (uint16_t)GetHoverField_114177() - v50[0];
     if ( (uint16_t)word_19B85A >= 0xEu )
       word_19B85A = word_19B858;
     LOWORD(v60) = 0;

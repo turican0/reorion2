@@ -859,7 +859,7 @@ int RunListMenu_11C4C1( int a1, int a2, int a3,
     CallAutoFunction_1192D1();
     if ( word_1844A8 )
     {
-      v30 = (int16_t)sub_114177();
+      v30 = (int16_t)GetHoverField_114177();
       if ( v30 != v27 && v30 > 0 )
       {
         a2 = *((uint8_t *)fields_184480 + 55 * v30 + 28);

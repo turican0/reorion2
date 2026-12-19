@@ -1827,7 +1827,7 @@ void sub_8AB6D()
   {
     MarkTime_12C2A0();
     v2 = GetInput_1171AB(0, i, v2, v1);
-    word_1999BC = (uint16_t)sub_114177();
+    word_1999BC = (uint16_t)GetHoverField_114177();
     if ( word_199836 == -1 )
       v6 = &unk_1821CC;
     else
