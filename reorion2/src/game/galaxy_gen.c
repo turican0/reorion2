@@ -2031,7 +2031,7 @@ _BOOL1 sub_7D036()
 
   v0 = 1;
   if ( (uint16_t)byte_199BF1 <= 9u )
-    return *(int32_t *)(dword_19C038 + 4 * byte_199BF1) <= 0;   /* wave 182: signed (jle) */
+    return dword_19C038->unknown0[byte_199BF1] <= 0;   /* wave 182: signed (jle) */
   return v0;
 }
 

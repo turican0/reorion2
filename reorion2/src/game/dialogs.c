@@ -342,7 +342,7 @@ int sub_76F22( int a1, int a2, int16_t *a3, int16_t *a4)
   int16_t v13; // [esp+Ch] [ebp-8h]
   int16_t v14; // [esp+10h] [ebp-4h]
 
-  v12 = (uint8_t)byte_199F14 * *(_WORD *)(dword_1975C4 + 12);
+  v12 = (uint8_t)byte_199F14 * (uint16_t)dword_1975C4->unknown12;
   v4 = word_19992E;
   if ( v12 + 20 <= word_19992E )
     v4 = v12 + 20;

@@ -10,13 +10,13 @@ int ComputeScoreBreakdown_9D977( int a1)
   int16_t v4; // dx
   int16_t v6; // ax
   int16_t v7; // cx
-  int v8; // ebx
+  type_score_screen_state *v8; // ebx
   uint16_t v9; // dx
   int v10; // esi
   int16_t v11; // dx
-  int v12; // eax
+  type_score_screen_state *v12; // eax
   int16_t v13; // dx
-  int v14; // eax
+  type_score_screen_state *v14; // eax
   int16_t v15; // ax
   int16_t *v16; // ebx
   int result; // eax
@@ -24,50 +24,50 @@ int ComputeScoreBreakdown_9D977( int a1)
   int v19; // [esp+4h] [ebp-4h] BYREF
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  *(_WORD *)(scoreScreenState_19C7C0 + 118) = sub_9E84C(a1);
+  scoreScreenState_19C7C0->unknown118 = sub_9E84C(a1);
   sub_9E90B(a1, &v18, &v19);
-  *(_WORD *)(scoreScreenState_19C7C0 + 168) = 5 * v19 + 3 * v18;
+  scoreScreenState_19C7C0->unknown168 = 5 * v19 + 3 * v18;
   if ( sub_9DB21(a1) )
     v3 = 250;
   else
     v3 = 0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 105) = v3;
+  scoreScreenState_19C7C0->unknown105 = v3;
   if ( sub_9DB39(a1) )
     v4 = 100;
   else
     v4 = 0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 162) = v4;
+  scoreScreenState_19C7C0->unknown162 = v4;
   if ( sub_9EC32(a1) )
     v6 = 100;
   else
     v6 = 0;
   v7 = a1;
   v8 = scoreScreenState_19C7C0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 176) = v6;
+  scoreScreenState_19C7C0->unknown176 = v6;
   v9 = *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 514);
   v10 = (uint8_t)galaxySize_199CB2 + 1;
-  *(_WORD *)(v8 + 140) = v9;
-  *(_WORD *)(v8 + 108) = 2 * v9 / v10;
+  v8->unknown140 = v9;
+  v8->unknown108 = 2 * v9 / v10;
   v11 = sub_9E9DA(v7);
   v12 = scoreScreenState_19C7C0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 160) = v11;
-  *(_WORD *)(v12 + 164) = v11;
+  scoreScreenState_19C7C0->unknown160 = v11;
+  v12->unknown164 = v11;
   v13 = numPlayers_199998 * (20 * ((uint8_t)galaxySize_199CB2 + 1) + 80) - (stardate_192FD8 + 30536);
-  if ( !*(_WORD *)(v12 + 160) )
+  if ( !v12->unknown160 )
     v13 = 0;
   v14 = scoreScreenState_19C7C0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 172) = v13;
-  *(_WORD *)(v14 + 170) = *(_WORD *)(v14 + 164)
-                        + *(_WORD *)(v14 + 108)
-                        + *(_WORD *)(v14 + 176)
-                        + *(_WORD *)(v14 + 105)
-                        + *(_WORD *)(v14 + 168)
-                        + *(_WORD *)(v14 + 118)
+  scoreScreenState_19C7C0->unknown172 = v13;
+  v14->unknown170 = v14->unknown164
+                        + v14->unknown108
+                        + v14->unknown176
+                        + v14->unknown105
+                        + v14->unknown168
+                        + v14->unknown118
                         + v13
-                        + *(_WORD *)(v14 + 162);
-  v15 = sub_58F4A(*(uint8_t *)(v14 + 104));
+                        + v14->unknown162;
+  v15 = sub_58F4A(v14->unknown104);
   v16 = (int16_t *)scoreScreenState_19C7C0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 182) = v15;
+  scoreScreenState_19C7C0->unknown182 = v15;
   result = (v16[91] * v16[85] + 50) / 100;
   v16[87] = result;
   return result;
@@ -97,9 +97,9 @@ int sub_9DB51( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   MarkBlock_1112EC((uint8_t*)dword_192EE8, 293);
-  scoreScreenState_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(dword_192EE8, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(dword_192EE8, 293);
   ComputeScoreBreakdown_9D977(a1);
-  v2 = *(_WORD *)(scoreScreenState_19C7C0 + 174);
+  v2 = (uint16_t)scoreScreenState_19C7C0->unknown174;
   ReleaseBlock_1113CC((uint8_t*)dword_192EE8, v2);
   return v2;
 }
@@ -111,14 +111,14 @@ int DrawScoreAntaranHomeworld_9DB96()
   char *v0; // eax
 
   v0 = GetHString_7A990(0x153u);
-  return DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 105), v0, 0, 0);
+  return DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown105, v0, 0, 0);
 }
 
 
 //----- (0009DBBB) --------------------------------------------------------
 int sub_9DBBB()
 {
-  return sub_9E3D1(1, 2, *(_WORD *)(scoreScreenState_19C7C0 + 138));
+  return sub_9E3D1(1, 2, (uint16_t)scoreScreenState_19C7C0->unknown138);
 }
 
 
@@ -130,14 +130,14 @@ int sub_9DBDB()
   int v3; // [esp-4h] [ebp-54h]
   _BYTE v4[80]; // [esp+0h] [ebp-50h] BYREF
 
-  v3 = *(int16_t *)(scoreScreenState_19C7C0 + 140);
-  if ( *(_WORD *)(scoreScreenState_19C7C0 + 140) == 1 )
+  v3 = scoreScreenState_19C7C0->unknown140;
+  if ( (uint16_t)scoreScreenState_19C7C0->unknown140 == 1 )
     v0 = 340;
   else
     v0 = 341;
   v1 = GetHString_7A990(v0);
   sprintf(v4, v1, v3);
-  return DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 108), v4, sub_9DBBB, 360);
+  return DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown108, v4, sub_9DBBB, 360);
 }
 
 
@@ -147,11 +147,11 @@ int DrawScoreCouncilVote_9DC3F()
   int result; // eax
   char *v1; // edx
 
-  result = scoreScreenState_19C7C0;
-  if ( *(int16_t *)(scoreScreenState_19C7C0 + 176) > 0 )
+  result = ((int)(intptr_t)scoreScreenState_19C7C0);
+  if ( scoreScreenState_19C7C0->unknown176 > 0 )
   {
     v1 = GetHString_7A990(0x156u);
-    return DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 176), v1, 0, 0);
+    return DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown176, v1, 0, 0);
   }
   return result;
 }
@@ -186,29 +186,29 @@ void DrawTotalScore_9DC76()
   int v23; // [esp+D0h] [ebp+7Ah]
   int i; // [esp+D4h] [ebp+7Eh]
 
-  v0 = *(int16_t *)(scoreScreenState_19C7C0 + 178) + 6;
+  v0 = scoreScreenState_19C7C0->unknown178 + 6;
   v16 = v0;
   v18 = v0;
-  LOWORD(v0) = *(_WORD *)(scoreScreenState_19C7C0 + 178);
+  LOWORD(v0) = (uint16_t)scoreScreenState_19C7C0->unknown178;
   v19 = v0 + 6;
-  SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 110);
+  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
   SetFontCharSpacing_120E8C(1);
   strcpy(v12, GetHString_7A990(0x157u));
   v23 = GetStringWidth_12066F((int)v12);
   v17 = 498;
-  v1 = *(_WORD *)(scoreScreenState_19C7C0 + 174);
+  v1 = (uint16_t)scoreScreenState_19C7C0->unknown174;
   i = 140;
-  if ( v1 == *(_WORD *)(scoreScreenState_19C7C0 + 170) )
+  if ( v1 == (uint16_t)scoreScreenState_19C7C0->unknown170 )
   {
     sprintf(v13, "%d", v1);
   }
   else
   {
-    if ( *(int16_t *)(scoreScreenState_19C7C0 + 182) >= 100 )
-      sprintf(v14, "%d.%d", *(int16_t *)(scoreScreenState_19C7C0 + 182) / 100, *(int16_t *)(scoreScreenState_19C7C0 + 182) % 100);
+    if ( scoreScreenState_19C7C0->unknown182 >= 100 )
+      sprintf(v14, "%d.%d", scoreScreenState_19C7C0->unknown182 / 100, scoreScreenState_19C7C0->unknown182 % 100);
     else
-      sprintf(v14, ".%d", *(int16_t *)(scoreScreenState_19C7C0 + 182));
-    sprintf(v13, "(%d x %s) %d", *(int16_t *)(scoreScreenState_19C7C0 + 170), v14, *(int16_t *)(scoreScreenState_19C7C0 + 174));
+      sprintf(v14, ".%d", scoreScreenState_19C7C0->unknown182);
+    sprintf(v13, "(%d x %s) %d", scoreScreenState_19C7C0->unknown170, v14, scoreScreenState_19C7C0->unknown174);
   }
   v2 = (int16_t)v18;
   v3 = GetStringWidth_12066F((int)v13);
@@ -225,7 +225,7 @@ void DrawTotalScore_9DC76()
   v20 = v6;
   v7 = GetStringWidth_12066F((int)&v20);
   v21 = v7;
-  SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 110);
+  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
   LOWORD(v4) = v19;
   v8 = i;
   SetFontCharSpacing_120E8C(1);
@@ -242,7 +242,7 @@ void DrawTotalScore_9DC76()
       break;
     Print_1212B3(i, v9, (int)&v20);
   }
-  SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 110);
+  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(v11, v9, (int)v13);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
@@ -283,16 +283,16 @@ void sub_9DEF7(int a1, int a2)
   int v30; // [esp+5Ch] [ebp-8h]
   char v31; // [esp+60h] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(scoreScreenState_19C7C0);
-  LOWORD(a2) = *(uint8_t *)(scoreScreenState_19C7C0 + 104);
+  HIWORD(v2) = HIWORD(((int)(intptr_t)scoreScreenState_19C7C0));
+  LOWORD(a2) = scoreScreenState_19C7C0->unknown104;
   v3 = 142;
   v28 = a2;
-  LOWORD(a2) = *(_WORD *)(scoreScreenState_19C7C0 + 178);
+  LOWORD(a2) = (uint16_t)scoreScreenState_19C7C0->unknown178;
   v31 = 0;
   v4 = a2 + 2;
   v27 = 0;
   v29 = v4;
-  LOWORD(v4) = *(_WORD *)(scoreScreenState_19C7C0 + 178);
+  LOWORD(v4) = (uint16_t)scoreScreenState_19C7C0->unknown178;
   LOWORD(v2) = v4;
   v30 = v2;
   v24 = v4 + 1;
@@ -303,8 +303,8 @@ void sub_9DEF7(int a1, int a2)
     v20 = 2 * (int16_t)v27;
     if ( *(_WORD *)(v20 + (uint8_t*)players_197F98 + v21 + 498) )
     {
-      HIWORD(v5) = HIWORD(scoreScreenState_19C7C0);
-      v6 = (int16_t *)(intptr_t)*(uint32_t *)(scoreScreenState_19C7C0 + 4 * players_197F98[(int16_t)v27].picture + 12);
+      HIWORD(v5) = HIWORD(((int)(intptr_t)scoreScreenState_19C7C0));
+      v6 = (int16_t *)(intptr_t)(uint32_t)scoreScreenState_19C7C0->unknown12[players_197F98[(int16_t)v27].picture];
       LOWORD(v5) = v6[1];
       v19 = 3753 * (int16_t)v27;
       v26 = v5;
@@ -315,7 +315,7 @@ void sub_9DEF7(int a1, int a2)
       v25 = v26 + v29;
       SetWindow_128AB6(v22, v17, v7 + v3, (int16_t)(v26 + v29));
       EnableClipping_12B634();
-      SetFontStyleOutline_120D79(1, scoreScreenState_19C7C0 + 110);
+      SetFontStyleOutline_120D79(1, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
       SetFontEffectColors_120DED(2, 1);
       SetFontCharSpacing_120E8C(1);
       sprintf(
@@ -326,7 +326,7 @@ void sub_9DEF7(int a1, int a2)
       v17 = (int16_t)v23;
       v8 = v22 + v7 / 2;
       PrintCentered_1210FD(v8, v23, (int)v16);
-      SetFontStyleOutline_120D79(1, scoreScreenState_19C7C0 + 110);
+      SetFontStyleOutline_120D79(1, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
       SetFontEffectColors_120DED(2, 1);
       v31 = 1;
       if ( (int16_t)GetStringWidth_12066F(v19 + (uint8_t*)players_197F98 + 1) <= v7 )
@@ -345,7 +345,7 @@ void sub_9DEF7(int a1, int a2)
       }
       ResetWindow_128BE7();
       DisableClipping_12B65C();
-      v15 = *(_DWORD *)(scoreScreenState_19C7C0 + 68);
+      v15 = (uint32_t)scoreScreenState_19C7C0->unknown12[14];
       v17 = (int16_t)v24;
       v18 = (int16_t)(v3 - 1);
       FlicDraw_12A478(v3 - 1, v24, v15);
@@ -356,7 +356,7 @@ void sub_9DEF7(int a1, int a2)
     ++v27;
   }
   if ( v31 )
-    *(_WORD *)(scoreScreenState_19C7C0 + 178) += v26 + 4;
+    scoreScreenState_19C7C0->unknown178 += v26 + 4;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 
@@ -369,10 +369,10 @@ void DrawScorePlayersEliminated_9E17C()
   int v2; // [esp-4h] [ebp-54h]
   char v3[80]; // [esp+0h] [ebp-50h] BYREF
 
-  if ( *(_WORD *)(scoreScreenState_19C7C0 + 136) )
+  if ( (uint16_t)scoreScreenState_19C7C0->unknown136 )
   {
-    v2 = *(int16_t *)(scoreScreenState_19C7C0 + 136);
-    if ( *(_WORD *)(scoreScreenState_19C7C0 + 136) == 1 )
+    v2 = scoreScreenState_19C7C0->unknown136;
+    if ( (uint16_t)scoreScreenState_19C7C0->unknown136 == 1 )
       v0 = 345;
     else
       v0 = 346;
@@ -383,7 +383,7 @@ void DrawScorePlayersEliminated_9E17C()
   {
     strcpy(v3, GetHString_7A990(0x158u));
   }
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 118), v3, sub_9DEF7, 360);
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown118, v3, sub_9DEF7, 360);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 
@@ -398,13 +398,13 @@ int DrawScoreLine_9E207(int a1, int a2, int (*a3)(void), int a4)
   int v6;     // [var_8]
   int v7;     // eax
 
-  SetFontStyle_120BB5(4, (int)(intptr_t)(scoreScreenState_19C7C0 + 0x6E));
+  SetFontStyle_120BB5(4, (int)(intptr_t)(((int)(intptr_t)scoreScreenState_19C7C0) + 0x6E));
   SetFontCharSpacing_120E8C(1);
-  v5 = *(int16_t *)(scoreScreenState_19C7C0 + 0xB2);
+  v5 = *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2);
   v6 = v5 + GetFontHeight_122259();   /* 9E23D lea edx, [ebx+eax] */
   sub_9EC4A(140, v5, (int16_t)a1, a2);
-  *(int16_t *)(scoreScreenState_19C7C0 + 0xB2) = v6 + 2;
-  v7 = (int)scoreScreenState_19C7C0;
+  *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2) = v6 + 2;
+  v7 = (int)((int)(intptr_t)scoreScreenState_19C7C0);
   if ( a3 )
     v7 = a3();
   return v7;
@@ -423,29 +423,29 @@ void DrawScoreBreakdown_9E27A()
   int v6; // [esp-4h] [ebp-54h]
   _BYTE v7[80]; // [esp+0h] [ebp-50h] BYREF
 
-  if ( *(_BYTE *)(scoreScreenState_19C7C0 + 107) )
+  if ( scoreScreenState_19C7C0->unknown107 )
   {
     Fill_128C32(0, 0, 639, 479, 0);
-    *(_BYTE *)(scoreScreenState_19C7C0 + 107) = 0;
+    scoreScreenState_19C7C0->unknown107 = 0;
   }
-  v0 = FlicDraw_12A478(0, 0, *(_DWORD *)(scoreScreenState_19C7C0 + 4));
+  v0 = FlicDraw_12A478(0, 0, (uint32_t)scoreScreenState_19C7C0->unknown4);
   DrawScoreTime_9E68B();
-  v6 = *(int16_t *)(scoreScreenState_19C7C0 + 160);
+  v6 = scoreScreenState_19C7C0->unknown160;
   v1 = GetHString_7A990(0x15Cu);
   sprintf(v7, v1, v6);
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 164), v7, sub_9E64A, 360);
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown164, v7, sub_9E64A, 360);
   DrawScorePlayersEliminated_9E17C();
   sub_9DBDB();
   v2 = GetHString_7A990(0x15Du);
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 168), v2, 0, 360);
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown168, v2, 0, 360);
   v3 = GetHString_7A990(0x15Bu);
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 162), v3, 0, 0);
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown162, v3, 0, 0);
   v4 = GetHString_7A990(0x153u);
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 105), v4, 0, 0);
-  if ( *(int16_t *)(scoreScreenState_19C7C0 + 176) > 0 )
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown105, v4, 0, 0);
+  if ( scoreScreenState_19C7C0->unknown176 > 0 )
   {
     v5 = GetHString_7A990(0x156u);
-    DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 176), v5, 0, 0);
+    DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown176, v5, 0, 0);
   }
   DrawTotalScore_9DC76();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9DB1B je epilog funkce */
@@ -486,7 +486,7 @@ int sub_9E3D1( int a1, int a2, int a3)
   int16_t v15; // [esp+2Ch] [ebp-8h]
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v3 = *(_WORD *)(scoreScreenState_19C7C0 + 178);
+  v3 = (uint16_t)scoreScreenState_19C7C0->unknown178;
   v4 = LoadColonyGraphic_BBA8E(13);
   RemapPicture_133C9C(v4, a2);
   v12 = 0;
@@ -537,9 +537,9 @@ int sub_9E3D1( int a1, int a2, int a3)
     if ( i < 97 * a2 )
     {
       if ( a1 )
-        sub_BB53E(*(uint8_t *)(scoreScreenState_19C7C0 + i + 142));
+        sub_BB53E(scoreScreenState_19C7C0->unknown142[i]);
       else
-        v7 = (_WORD *)GetColonistIcon_BB4A9(*(_WORD *)(scoreScreenState_19C7C0 + 4 * i + 189), *(_WORD *)(scoreScreenState_19C7C0 + 4 * i + 191));
+        v7 = (_WORD *)GetColonistIcon_BB4A9(*(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 189), *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 191));
       if ( a3 > 27 * a2 )
       {
         if ( v10 % 2 )
@@ -575,11 +575,11 @@ int sub_9E3D1( int a1, int a2, int a3)
       ++v10;
     }
   }
-  result = scoreScreenState_19C7C0;
+  result = ((int)(intptr_t)scoreScreenState_19C7C0);
   if ( a3 <= 0 )
-    *(_WORD *)(scoreScreenState_19C7C0 + 178) += 3;
+    scoreScreenState_19C7C0->unknown178 += 3;
   else
-    *(_WORD *)(scoreScreenState_19C7C0 + 178) = v6 + v3 + 28;
+    scoreScreenState_19C7C0->unknown178 = v6 + v3 + 28;
   return result;
 }
 
@@ -591,10 +591,10 @@ void DrawScorePopulation_9E601()
   int v1; // [esp-4h] [ebp-54h]
   _BYTE v2[80]; // [esp+0h] [ebp-50h] BYREF
 
-  v1 = *(int16_t *)(scoreScreenState_19C7C0 + 160);
+  v1 = scoreScreenState_19C7C0->unknown160;
   v0 = GetHString_7A990(0x15Cu);
   sprintf(v2, v0, v1);
-  DrawScoreLine_9E207(*(int16_t *)(scoreScreenState_19C7C0 + 164), (int)(intptr_t)v2, (int (*)(void))sub_9E64A, 360);   /* wave 184: 9E645 jmp 9DC35 */
+  DrawScoreLine_9E207(scoreScreenState_19C7C0->unknown164, (int)(intptr_t)v2, (int (*)(void))sub_9E64A, 360);   /* wave 184: 9E645 jmp 9DC35 */
 }
 
 
@@ -639,16 +639,16 @@ int DrawScoreTime_9E68B(void)
   int16_t v3; // esi
   _BYTE v4[80]; // [var_50]
 
-  v1 = *(int16_t *)(scoreScreenState_19C7C0 + 0xAC);
+  v1 = *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xAC);
   v2 = (int16_t)stardate_192FD8;
-  SetFontStyle_120BB5(4, (int)(intptr_t)(scoreScreenState_19C7C0 + 0x6E));
+  SetFontStyle_120BB5(4, (int)(intptr_t)(((int)(intptr_t)scoreScreenState_19C7C0) + 0x6E));
   SetFontCharSpacing_120E8C(1);
   v2 -= 35000;   /* 9E6B8 sub ebx, 88B8h */
   v3 = GetFontHeight_122259();
   sprintf(v4, GetHString_7A990(0x15Eu), (int)v2);
   sub_9EC4A(140, 139, v1, (int)(intptr_t)v4);
-  *(int16_t *)(scoreScreenState_19C7C0 + 0xB2) = v3 + 146;
-  return (int)scoreScreenState_19C7C0;
+  *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2) = v3 + 146;
+  return (int)((int)(intptr_t)scoreScreenState_19C7C0);
 }
 
 
@@ -659,7 +659,7 @@ int sub_9E735( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * a1 + 514);
-  *(_WORD *)(scoreScreenState_19C7C0 + 140) = v1;
+  scoreScreenState_19C7C0->unknown140 = v1;
   return 2 * v1 / ((uint8_t)galaxySize_199CB2 + 1);
 }
 
@@ -667,14 +667,14 @@ int sub_9E735( int a1)
 //----- (0009E76D) --------------------------------------------------------
 void sub_9E76D()
 {
-  int v0; // eax
+  type_score_screen_state *v0; // eax
 
   byte_199F34 = -16;
-  qmemcpy((void *)(scoreScreenState_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 239, 244), 8u);
+  qmemcpy((void *)((uint8_t*)scoreScreenState_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 239, 244), 8u);
   v0 = scoreScreenState_19C7C0;
-  *(_BYTE *)(scoreScreenState_19C7C0 + 184) = 3;
-  *(_BYTE *)(v0 + 185) = 1;
-  *(_BYTE *)(v0 + 186) = 0;
+  scoreScreenState_19C7C0->unknown184 = 3;
+  v0->unknown185[0] = 1;
+  v0->unknown186 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
 
@@ -682,10 +682,10 @@ void sub_9E76D()
 //----- (0009E7C0) --------------------------------------------------------
 void sub_9E7C0()
 {
-  qmemcpy((void *)(scoreScreenState_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
-  qmemcpy((void *)(scoreScreenState_19C7C0 + 128), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)((uint8_t*)scoreScreenState_19C7C0 + 110), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)((uint8_t*)scoreScreenState_19C7C0 + 128), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
   byte_199F34 = -13;
-  qmemcpy((void *)(scoreScreenState_19C7C0 + 120), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
+  qmemcpy((void *)((uint8_t*)scoreScreenState_19C7C0 + 120), BuildColorRamp_8E5C5(4u, 208, 210), 8u);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
 }
 
@@ -698,13 +698,13 @@ int sub_9E84C( int a1)
 
   v1 = 0;
   v2 = 0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 136) = 0;
+  scoreScreenState_19C7C0->unknown136 = 0;
   while ( v2 < numPlayers_199998 )
   {
     if ( *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 2 * v2 + 498) )
     {
       v1 += 50;
-      ++*(_WORD *)(scoreScreenState_19C7C0 + 136);
+      ++scoreScreenState_19C7C0->unknown136;
     }
     ++v2;
   }
@@ -726,7 +726,7 @@ int sub_9E8C7( int a1)
     if ( v4->owner == a1 )
       v2 += (uint8_t)(int8_t)v4->population;
   }
-  *(_WORD *)(scoreScreenState_19C7C0 + 160) = v2;
+  scoreScreenState_19C7C0->unknown160 = v2;
   return v2;   /* wave 181: tail loc_9E89C `mov     eax, ebx` */
 }
 
@@ -774,7 +774,7 @@ int sub_9E973( int a1)
 //----- (0009E993) --------------------------------------------------------
 int sub_9E993()
 {
-  if ( *(_WORD *)(scoreScreenState_19C7C0 + 160) )
+  if ( (uint16_t)scoreScreenState_19C7C0->unknown160 )
     return (20 * (int16_t)((uint8_t)galaxySize_199CB2 + 1) + 80) * numPlayers_199998 - (int16_t)(stardate_192FD8 + 30536);
   else
     return 0;
@@ -822,10 +822,10 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   AssignAutoFunction_1191CA((int)DrawScoreBreakdown_9E27A, 1);
   ClearFields_11C2F0();
   sub_9EB42();
-  *(_BYTE *)(scoreScreenState_19C7C0 + 104) = a1;
+  scoreScreenState_19C7C0->unknown104 = a1;
   v5 = a1;
   ComputeScoreBreakdown_9D977(a1);
-  *(_BYTE *)(scoreScreenState_19C7C0 + 187) = -1;
+  scoreScreenState_19C7C0->unknown187 = -1;
   sub_9E7C0();
   sub_9D7EA();
   sub_9E9DA(a1);
@@ -833,14 +833,14 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   sub_9FCF0(v5);
   SetRandomSeed_124820(v6);
   sub_9D816(v5);
-  v7 = scoreScreenState_19C7C0 + 107;
-  BeginScreen_8F1C4((void (*)(int, int))DrawScoreBreakdown_9E27A, (_BYTE *)(scoreScreenState_19C7C0 + 107), 12);
+  v7 = ((int)(intptr_t)scoreScreenState_19C7C0) + 107;
+  BeginScreen_8F1C4((void (*)(int, int))DrawScoreBreakdown_9E27A, (_BYTE *)((uint8_t*)scoreScreenState_19C7C0 + 107), 12);
   LOBYTE(v8) = sub_133237();
   while ( 1 )
   {
     v9 = GetInput_1171AB(0, v7, 12, v3);
-    v7 = scoreScreenState_19C7C0;
-    if ( v9 == *(_WORD *)(scoreScreenState_19C7C0 + 76) )
+    v7 = ((int)(intptr_t)scoreScreenState_19C7C0);
+    if ( v9 == (uint16_t)scoreScreenState_19C7C0->unknown76 )
       v3 = 1;
     if ( (_WORD)v3 )
       break;
@@ -855,7 +855,7 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   currentScreen_199A08 = returnScreen_199A10;
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
-  return *(_WORD *)(scoreScreenState_19C7C0 + 174);
+  return (uint16_t)scoreScreenState_19C7C0->unknown174;
 }
 
 
@@ -874,27 +874,27 @@ int sub_9EB42()
   int result; // eax
   int v10; // ebx
 
-  scoreScreenState_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
-  memset(scoreScreenState_19C7C0, 0, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
   v0 = GetPictureBufferSize_12DAA4(600, 300);
   v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
-  *(_DWORD *)(scoreScreenState_19C7C0 + 8) = v1;
+  scoreScreenState_19C7C0->unknown8 = v1;
   CreateBlankPicture_12D8F5(600, 300, (int)v1);
   v2 = GetPictureBufferSize_12DAA4(50, 50);
   dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
   v3 = LbxReloadNext_126B42((int)off_182314, 0, mainPool_192ED4);
   v4 = mainPool_192ED4;
-  *(_DWORD *)(scoreScreenState_19C7C0 + 4) = v3;
+  scoreScreenState_19C7C0->unknown4 = v3;
   v5 = 2;
   v6 = 0;
-  *(_DWORD *)(scoreScreenState_19C7C0 + 68) = LbxReloadNext_126B42((int)off_182314, 1, v4);
+  scoreScreenState_19C7C0->unknown12[14] = LbxReloadNext_126B42((int)off_182314, 1, v4);
   do
   {
     v7 = LbxReloadNext_126B42((int)off_182314, v5++, mainPool_192ED4);
     v8 = v7;
-    result = scoreScreenState_19C7C0;
+    result = ((int)(intptr_t)scoreScreenState_19C7C0);
     v10 = 4 * (int16_t)v6++;
-    *(_DWORD *)(v10 + scoreScreenState_19C7C0 + 12) = v8;
+    *(_DWORD *)((uint8_t*)scoreScreenState_19C7C0 + v10 + 12) = v8;
   }
   while ( (int16_t)v6 < 13 );
   return result;
@@ -997,7 +997,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
   sprintf(num9EC4A, "%d", v31);
   *(_DWORD *)((char *)&a25 + 14) = GetStringWidth_12066F((int)num9EC4A) + 3;
   v27 = v32 + 4;
-  SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 110);
+  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(v33 + 4, v32 + 4, (int)v35);
   SetFontStyle_120BB5(4, (int)&a23 + 2);
@@ -1005,7 +1005,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
   SetFontCharSpacing_120E8C(1);
   for ( i = v28; i < 499 - SHIWORD(a25); i += WORD5(a25) )
     Print_1212B3(i, v27, (int)&a25 + 6);
-  SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 110);
+  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
   SetFontCharSpacing_120E8C(1);
   return PrintRight_1210B7(499, v27, (int)num9EC4A);
 #undef a5
@@ -1040,13 +1040,13 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
 int16_t CalcPlayerScore_9ED88( int a1)
 {
   MarkBlock_1112EC(mainPool_192ED4, 293);
-  scoreScreenState_19C7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 293);
-  memset(scoreScreenState_19C7C0, 0, 293);
-  *(_BYTE *)(scoreScreenState_19C7C0 + 104) = a1;
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 293);
+  memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
+  scoreScreenState_19C7C0->unknown104 = a1;
   ComputeScoreBreakdown_9D977(a1);
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  return *(_WORD *)(scoreScreenState_19C7C0 + 174);
+  return (uint16_t)scoreScreenState_19C7C0->unknown174;
 }
 
 
@@ -1058,13 +1058,13 @@ int LoadScoreGraphics_9EDE1()
   _DWORD *v2; // edx
   int result; // eax
 
-  scoreScreenState_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
-  memset(scoreScreenState_19C7C0, 0, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
   v0 = LbxReloadNext_126B42((int)aScoreLbx, 15, mainPool_192ED4);
   v1 = mainPool_192ED4;
-  *(_DWORD *)(scoreScreenState_19C7C0 + 72) = v0;
+  scoreScreenState_19C7C0->unknown12[15] = v0;
   v2 = LbxReloadNext_126B42((int)aScoreLbx, 16, v1);
-  result = scoreScreenState_19C7C0;
+  result = ((int)(intptr_t)scoreScreenState_19C7C0);
   *(_DWORD *)scoreScreenState_19C7C0 = v2;
   return result;
 }
@@ -1077,7 +1077,7 @@ void DrawHallOfFameScreen_9EE43()
   int16_t i; // si
   int16_t v2; // si
   int v3; // ebx
-  int v4; // edx
+  type_score_screen_state *v4; // edx
   int v5; // eax
   char v6; // cl
   int16_t v7; // ax
@@ -1087,7 +1087,7 @@ void DrawHallOfFameScreen_9EE43()
   int16_t v11; // cx
   int16_t v12; // ax
   int16_t v13; // si
-  _BYTE *v14; // ebx
+  type_score_screen_state *v14; // ebx
   int16_t v15; // [esp+Ch] [ebp-24h]
   char v16; // [esp+10h] [ebp-20h]
   int16_t v17; // [esp+14h] [ebp-1Ch]
@@ -1101,23 +1101,23 @@ void DrawHallOfFameScreen_9EE43()
   v18 = 2;
   for ( i = 0; i < 10; ++i )
   {
-    v15 = *(_WORD *)(scoreScreenState_19C7C0 + 4 * i + 255);
-    FitFontToWidth_8FDA1((int)&byte_19C6F8[20 * v15], scoreScreenState_19C7C0 + 110, 4, 2, -1, 67, 1);
+    v15 = *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 255);
+    FitFontToWidth_8FDA1((int)&byte_19C6F8[20 * v15], ((int)(intptr_t)scoreScreenState_19C7C0) + 110, 4, 2, -1, 67, 1);
     if ( GetFontStyle_8F64C() < v0 )
       v0 = GetFontStyle_8F64C();
     if ( GetFontCharSpacing_8F645() < v17 )
       v17 = GetFontCharSpacing_8F645();
-    FitFontToWidth_8FDA1((int)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v15], scoreScreenState_19C7C0 + 110, 4, 2, -1, 86, 1);
+    FitFontToWidth_8FDA1((int)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v15], ((int)(intptr_t)scoreScreenState_19C7C0) + 110, 4, 2, -1, 86, 1);
     if ( GetFontStyle_8F64C() < v0 )
       v0 = GetFontStyle_8F64C();
     if ( GetFontCharSpacing_8F645() < v18 )
       v18 = GetFontCharSpacing_8F645();
   }
-  if ( *(_BYTE *)(scoreScreenState_19C7C0 + 107) || *(char *)(scoreScreenState_19C7C0 + 187) < -2 )
+  if ( scoreScreenState_19C7C0->unknown107 || (int8_t)scoreScreenState_19C7C0->unknown187 < -2 )
   {
-    *(_BYTE *)(scoreScreenState_19C7C0 + 187) = -1;
+    scoreScreenState_19C7C0->unknown187 = -1;
     Fill_128C32(0, 0, 639, 479, 0);
-    FlicDraw_12A478(0, 0, *(_DWORD *)(scoreScreenState_19C7C0 + 72));
+    FlicDraw_12A478(0, 0, (uint32_t)scoreScreenState_19C7C0->unknown12[15]);
     word_19994C = 0;
   }
   v20 = 0;
@@ -1125,29 +1125,29 @@ void DrawHallOfFameScreen_9EE43()
   do
   {
     v2 = v19;
-    v21 = *(_WORD *)(scoreScreenState_19C7C0 + 4 * v20 + 255);
+    v21 = *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * v20 + 255);
     if ( v21 == word_19C7C4 )
-      v16 = *(_BYTE *)(scoreScreenState_19C7C0 + 184);
+      v16 = scoreScreenState_19C7C0->unknown184;
     else
       v16 = 0;
     v3 = 1;
-    *(_BYTE *)(scoreScreenState_19C7C0 + 120) = *(_BYTE *)(scoreScreenState_19C7C0 + 110);
+    scoreScreenState_19C7C0->unknown120[0] = scoreScreenState_19C7C0->unknown110;
     do
     {
       v4 = scoreScreenState_19C7C0;
       v5 = (int16_t)v3;
-      v6 = v16 + *(_BYTE *)(scoreScreenState_19C7C0 + (int16_t)v3++ + 110);
-      *(_BYTE *)(scoreScreenState_19C7C0 + v5 + 120) = v6;
+      v6 = v16 + *(_BYTE *)(((int)(intptr_t)scoreScreenState_19C7C0) + (int16_t)v3++ + 110);
+      scoreScreenState_19C7C0->unknown120[v5] = v6;
     }
     while ( (int16_t)v3 < 8 );
-    SetFontStyle_120BB5(4, v4 + 120);
+    SetFontStyle_120BB5(4, ((int)(intptr_t)v4) + 120);
     SetFontCharSpacing_120E8C(1);
     SetWindow_128AB6(164, v19, 281, (int16_t)(v19 + 20));
     EnableClipping_12B634();
     Print_1212B3(164, v19, (int)&byte_19C5FE[20 * v21]);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(v0, scoreScreenState_19C7C0 + 120);
+      SetFontStyle_120BB5(v0, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
       SetFontCharSpacing_120E8C(v17);
     }
     SetWindow_128AB6(292, v19, 354, (int16_t)(v19 + 20));
@@ -1156,7 +1156,7 @@ void DrawHallOfFameScreen_9EE43()
     Print_1212B3(292, v19 + 16 - v7, (int)&byte_19C6F8[20 * v21]);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(v0, scoreScreenState_19C7C0 + 120);
+      SetFontStyle_120BB5(v0, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
       SetFontCharSpacing_120E8C(v18);
     }
     SetWindow_128AB6(364, v19, 449, (int16_t)(v19 + 20));
@@ -1166,7 +1166,7 @@ void DrawHallOfFameScreen_9EE43()
     Print_1212B3(364, v19 + 16 - v9, (int)v8);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(4, scoreScreenState_19C7C0 + 120);
+      SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
       SetFontCharSpacing_120E8C(1);
     }
     v10 = (int16_t)(v19 + 20);
@@ -1179,7 +1179,7 @@ void DrawHallOfFameScreen_9EE43()
   while ( v20 < 10 );
   ResetWindow_128BE7();
   DisableClipping_12B65C();
-  if ( !*(_BYTE *)(scoreScreenState_19C7C0 + 107) )
+  if ( !scoreScreenState_19C7C0->unknown107 )
   {
     SetWindow_128AB6(0, 0, 640, 480);
     EnableClipping_12B634();
@@ -1196,27 +1196,27 @@ void DrawHallOfFameScreen_9EE43()
   }
   if ( word_19C7C4 > -1 && word_19C7C4 < 10 )
   {
-    v14 = (_BYTE *)scoreScreenState_19C7C0;
-    ++*(_BYTE *)(scoreScreenState_19C7C0 + 186);
-    if ( !((uint8_t)v14[186] % 6) )
+    v14 = scoreScreenState_19C7C0;
+    ++scoreScreenState_19C7C0->unknown186;
+    if ( !((uint8_t)v14->unknown186 % 6) )
     {
-      v14[184] += v14[185];
-      if ( (char)v14[184] == -1 )
+      v14->unknown184 += v14->unknown185[0];
+      if ( (char)v14->unknown184 == -1 )
       {
-        v14[185] = 1;
+        v14->unknown185[0] = 1;
 LABEL_40:
-        v14[186] = 0;
+        v14->unknown186 = 0;
         goto LABEL_41;
       }
-      if ( v14[184] == 6 )
+      if ( v14->unknown184 == 6 )
       {
-        v14[185] = -1;
+        v14->unknown185[0] = -1;
         goto LABEL_40;
       }
     }
   }
 LABEL_41:
-  *(_BYTE *)(scoreScreenState_19C7C0 + 107) = 0;
+  scoreScreenState_19C7C0->unknown107 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 
@@ -1228,10 +1228,10 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
   char v5; // al
   int16_t v6; // ax
   int v7 = 0; // edx
-  int v8; // eax
+  type_score_screen_state *v8; // eax
   int16_t v9; // cx
   uint16_t v10; // dx
-  int v11; // eax
+  type_score_screen_state *v11; // eax
   int16_t v12; // si
   int v13; // eax
 
@@ -1255,39 +1255,39 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
   AssignAutoFunction_1191CA((int)DrawHallOfFameScreen_9EE43, 1);
   LoadScoreGraphics_9EDE1();
   DrawHallOfFameList_9F981();
-  *(_WORD *)(scoreScreenState_19C7C0 + 78) = -1000;
+  scoreScreenState_19C7C0->unknown78 = -1000;
   while ( 1 )
   {
     v8 = scoreScreenState_19C7C0;
-    LOWORD(v7) = *(_WORD *)(scoreScreenState_19C7C0 + 78);
-    *(_WORD *)(scoreScreenState_19C7C0 + 82) = v7;
-    v9 = GetInput_1171AB(v8, v7, v4, a4);
+    LOWORD(v7) = (uint16_t)scoreScreenState_19C7C0->unknown78;
+    scoreScreenState_19C7C0->unknown82 = v7;
+    v9 = GetInput_1171AB(((int)(intptr_t)v8), v7, v4, a4);
     v10 = (uint16_t)GetHoverField_114177();
     v11 = scoreScreenState_19C7C0;
-    *(_WORD *)(scoreScreenState_19C7C0 + 78) = v10;
-    if ( v10 != *(_WORD *)(v11 + 82) )
-      *(_BYTE *)(v11 + 187) = -1;
-    if ( v9 == *(_WORD *)(scoreScreenState_19C7C0 + 76) )
+    scoreScreenState_19C7C0->unknown78 = v10;
+    if ( v10 != v11->unknown82 )
+      v11->unknown187 = -1;
+    if ( v9 == (uint16_t)scoreScreenState_19C7C0->unknown76 )
     {
       v4 = 1;
     }
-    else if ( v9 == *(_WORD *)(scoreScreenState_19C7C0 + 80) )
+    else if ( v9 == (uint16_t)scoreScreenState_19C7C0->unknown80 )
     {
       ResetHallOfFame_9F540();
       word_19C7C4 = -1;
-      *(_WORD *)(scoreScreenState_19C7C0 + 180) = 0;
+      scoreScreenState_19C7C0->unknown180 = 0;
       DrawHallOfFameList_9F981();
     }
     v7 = 0;
     do
     {
       a4 = 2 * (int16_t)v7;
-      v12 = *(_WORD *)(scoreScreenState_19C7C0 + 78);
-      if ( v12 == *(_WORD *)(a4 + scoreScreenState_19C7C0 + 84)
-        && v12 == *(_WORD *)(scoreScreenState_19C7C0 + 82)
-        && *(int16_t *)(scoreScreenState_19C7C0 + 180) > 1000 )
+      v12 = (uint16_t)scoreScreenState_19C7C0->unknown78;
+      if ( v12 == *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + a4 + 84)
+        && v12 == (uint16_t)scoreScreenState_19C7C0->unknown82
+        && scoreScreenState_19C7C0->unknown180 > 1000 )
       {
-        *(_BYTE *)(scoreScreenState_19C7C0 + 187) = v7;
+        scoreScreenState_19C7C0->unknown187 = v7;
       }
       ++v7;
     }
@@ -1550,7 +1550,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
   v26 = 0;
   AssignAutoFunction_1191CA((int)nullsub_15, 1);
   v5 = 0;
-  scoreScreenState_19C7C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
   v6 = 0;
   while ( 1 )
   {
@@ -1559,12 +1559,12 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
     if ( ++v6 >= 10 )
     {
       HIDWORD(v7) = 0;
-      sub_9FBE9(scoreScreenState_19C7C0 + 253);
+      sub_9FBE9(((int)(intptr_t)scoreScreenState_19C7C0) + 253);
       while ( 1 )
       {
         v23 = 4 * SWORD2(v7);
-        if ( (int16_t)v25 >= *(int16_t *)(v23 + scoreScreenState_19C7C0 + 253) )
-          LOWORD(v3) = *(_WORD *)(v23 + scoreScreenState_19C7C0 + 255);
+        if ( (int16_t)v25 >= *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + v23 + 253) )
+          LOWORD(v3) = *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + v23 + 255);
         ++HIDWORD(v7);
         if ( SWORD2(v7) >= 10 )
         {
@@ -1644,7 +1644,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
 //----- (0009F981) --------------------------------------------------------
 void DrawHallOfFameList_9F981()
 {
-  int v0; // eax
+  type_score_screen_state *v0; // eax
   int v1; // edx
   int v2; // eax
   int v3; // ecx
@@ -1658,7 +1658,7 @@ void DrawHallOfFameList_9F981()
   int16_t v11; // ax
   char *v12; // eax
   int16_t *v13; // edi
-  int v14; // eax
+  type_score_screen_state *v14; // eax
   int v15 = 0; // eax
   void *v16; // eax
   int v17; // [esp-4h] [ebp-8h]
@@ -1666,15 +1666,15 @@ void DrawHallOfFameList_9F981()
 
   ClearFields_11C2F0();
   v0 = scoreScreenState_19C7C0;
-  *(_BYTE *)(scoreScreenState_19C7C0 + 187) = -2;
+  scoreScreenState_19C7C0->unknown187 = -2;
   v1 = 0;
-  *(_BYTE *)(v0 + 107) = 1;
+  v0->unknown107 = 1;
   do
   {
     v2 = (int16_t)v1;
-    v3 = scoreScreenState_19C7C0;
+    v3 = ((int)(intptr_t)scoreScreenState_19C7C0);
     v4 = word_19C6C6[(int16_t)v1];
-    *(_WORD *)(scoreScreenState_19C7C0 + 4 * (int16_t)v1 + 255) = v1;
+    *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * (int16_t)v1 + 255) = v1;
     ++v1;
     *(_WORD *)(v3 + 4 * v2 + 253) = v4;
   }
@@ -1693,21 +1693,21 @@ void DrawHallOfFameList_9F981()
     v5 += 29;
     v9 = v8;
     v10 = (int16_t)v6++;
-    *(_WORD *)(scoreScreenState_19C7C0 + 2 * v10 + 84) = v9;
+    scoreScreenState_19C7C0->unknown84[v10] = v9;
   }
   while ( (int16_t)v6 < 10 );
   v11 = AddHiddenField_11438B(0, 0, 639, 479, asc_179BAA, 41);
   byte_199F34 = -16;
-  *(_WORD *)(scoreScreenState_19C7C0 + 76) = v11;
+  scoreScreenState_19C7C0->unknown76 = v11;
   v12 = BuildColorRamp_8E5C5(4u, 239, 244);
-  v17 = scoreScreenState_19C7C0 + 110;
-  qmemcpy((void *)(scoreScreenState_19C7C0 + 110), v12, 8u);
+  v17 = ((int)(intptr_t)scoreScreenState_19C7C0) + 110;
+  qmemcpy((void *)((uint8_t*)scoreScreenState_19C7C0 + 110), v12, 8u);
   v13 = (int16_t *)v17;
   v14 = scoreScreenState_19C7C0;
-  *(_BYTE *)(scoreScreenState_19C7C0 + 184) = 3;
-  *(_BYTE *)(v14 + 185) = 1;
-  *(_BYTE *)(v14 + 186) = 0;
-  *(_WORD *)(scoreScreenState_19C7C0 + 80) = sub_11ADB4((int)aC_3, 239);
+  scoreScreenState_19C7C0->unknown184 = 3;
+  v14->unknown185[0] = 1;
+  v14->unknown186 = 0;
+  scoreScreenState_19C7C0->unknown80 = sub_11ADB4((int)aC_3, 239);
   sub_1172D4();
   SetMouseList_123E6C((int)unk_17CF4A, 1);
   FadeOut_C5BB9();
@@ -1730,7 +1730,7 @@ void DrawHallOfFameList_9F981()
   v16 = CopyOffToBack_124DEC();
   TogglePagesWithAudio_1077D((int)v16, 255, 255, word_19C802);
   sub_1172FC();
-  FlicUnpackIfNeeded_12B79D(*(_DWORD *)(scoreScreenState_19C7C0 + 72));
+  FlicUnpackIfNeeded_12B79D((uint32_t)scoreScreenState_19C7C0->unknown12[15]);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D945 je epilog funkce */
 }
 
@@ -1917,18 +1917,18 @@ void sub_9FCF0( int a1)
     if ( (int16_t)v22[v18] > 0 )
     {
       v19 = (160 * (int16_t)v22[v18] / (int16_t)v27 + 5) / 10;
-      v20 = *(int16_t *)(scoreScreenState_19C7C0 + 158);
+      v20 = scoreScreenState_19C7C0->unknown158;
       v9 = v20 + v19;
       if ( v20 + v19 > 16 && v19 > 1 )
         v19 = 16 - v20;
       j = 0;
-      while ( j < v19 && *(int16_t *)(scoreScreenState_19C7C0 + 158) < 16 )
+      while ( j < v19 && scoreScreenState_19C7C0->unknown158 < 16 )
       {
-        v21 = (_WORD *)(scoreScreenState_19C7C0 + 189 + 4 * *(int16_t *)(scoreScreenState_19C7C0 + 158));
+        v21 = (_WORD *)(((int)(intptr_t)scoreScreenState_19C7C0) + 189 + 4 * scoreScreenState_19C7C0->unknown158);
         v9 = v18;
         sub_9FF36((int)v26, v18, v27, v21, v21 + 1);
         ++j;
-        ++*(_WORD *)(scoreScreenState_19C7C0 + 158);
+        ++scoreScreenState_19C7C0->unknown158;
       }
     }
     if ( ++v18 >= 14 )
@@ -2039,7 +2039,7 @@ int sub_A0040(int a1)
        / (int16_t)(10 * v3 * *(uint8_t *)(a1 + 26) / *(int16_t *)(a1 + 8));
     if ( (int16_t)v1 + *(int16_t *)(a1 + 10) > *(int16_t *)(a1 + 8)
       || *(_WORD *)(a1 + 8) > *(_WORD *)(a1 + 10)
-      && (int16_t)(*(_WORD *)(dword_1975C4 + 14) - (*(int16_t *)(dword_1975C4 + 6) / 2 + *(_WORD *)dword_1975C4))
+      && (int16_t)((uint16_t)dword_1975C4->unknown14 - (dword_1975C4->unknown6 / 2 + *(_WORD *)dword_1975C4))
        + *(int16_t *)(a1 + 6) >= v3 )
     {
       LOWORD(v1) = *(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 10);

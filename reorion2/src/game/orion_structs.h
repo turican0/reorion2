@@ -480,6 +480,261 @@ typedef struct {
     uint8_t unknown490;              // +490
 } type_net_screen_state;             // 491 B
 
+/* scoreScreenState_19C7C0; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint8_t unknown2[2];             // +2
+    int32_t unknown4;                // +4
+    int32_t unknown8;                // +8
+    int32_t unknown12[16];           // +12
+    int16_t unknown76;               // +76
+    int16_t unknown78;               // +78
+    int16_t unknown80;               // +80
+    uint16_t unknown82;               // +82
+    int16_t unknown84[10];           // +84
+    uint8_t unknown104;              // +104
+    uint16_t unknown105;              // +105
+    uint8_t unknown107;              // +107
+    uint16_t unknown108;              // +108
+    uint8_t unknown110;              // +110
+    uint8_t unknown111[7];           // +111
+    uint16_t unknown118;              // +118
+    uint8_t unknown120[16];          // +120
+    int16_t unknown136;              // +136
+    int16_t unknown138;              // +138
+    int16_t unknown140;              // +140
+    uint8_t unknown142[16];          // +142
+    int16_t unknown158;              // +158
+    uint16_t unknown160;              // +160
+    uint16_t unknown162;              // +162
+    uint16_t unknown164;              // +164
+    uint8_t unknown166[2];           // +166
+    uint16_t unknown168;              // +168
+    int16_t unknown170;              // +170
+    int16_t unknown172;              // +172
+    int16_t unknown174;              // +174
+    uint16_t unknown176;              // +176
+    int16_t unknown178;              // +178
+    int16_t unknown180;              // +180
+    int16_t unknown182;              // +182
+    uint8_t unknown184;              // +184
+    uint8_t unknown185[1];           // +185
+    uint8_t unknown186;              // +186
+    uint8_t unknown187;              // +187
+    uint8_t unknown188[1];           // +188
+    int16_t unknown189;              // +189
+    int16_t unknown191;              // +191
+    uint8_t unknown193[60];          // +193
+    int16_t unknown253;              // +253
+    int16_t unknown255;              // +255
+} type_score_screen_state;           // 257 B
+
+/* shipDesignState_1927A8; layout from the access widths */
+typedef struct {
+    uint8_t unknown0;                // +0
+    uint8_t unknown1[16];            // +1
+    int16_t unknown17;               // +17
+    int16_t unknown19;               // +19
+    int16_t unknown21;               // +21
+    uint8_t unknown23[4];            // +23
+    int16_t unknown27;               // +27
+    uint8_t unknown29[2];            // +29
+    int16_t unknown31;               // +31
+    int16_t unknown33;               // +33
+    uint8_t unknown35[2];            // +35
+    int16_t unknown37;               // +37
+    uint8_t unknown39[2];            // +39
+    int16_t unknown41;               // +41
+    int16_t unknown43;               // +43
+    int16_t unknown45;               // +45
+    int16_t unknown47;               // +47
+    int16_t unknown49;               // +49
+    int16_t unknown51;               // +51
+    int16_t unknown53[8];            // +53
+    int16_t unknown69[8];            // +69
+    uint8_t unknown85[8];            // +85
+    int16_t unknown93[8];            // +93
+    int32_t unknown109[8];           // +109
+    int32_t unknown141[8];           // +141
+    uint8_t unknown173[6];           // +173
+    int16_t unknown179;              // +179
+    int16_t unknown181[8];           // +181
+    int16_t unknown197;              // +197
+    uint8_t unknown199[14];          // +199
+    int16_t unknown213;              // +213
+    uint8_t unknown215[14];          // +215
+    int16_t unknown229;              // +229
+    int16_t unknown231;              // +231
+    int32_t unknown233;              // +233
+    int32_t unknown237;              // +237
+    int32_t unknown241;              // +241
+    uint8_t unknown245;              // +245
+    int16_t unknown246;              // +246
+    int16_t unknown248;              // +248
+    uint8_t unknown250[41];          // +250
+    int16_t unknown291;              // +291
+} type_ship_design_state;            // 293 B
+
+/* dword_1975C4; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    int16_t unknown2;                // +2
+    uint8_t unknown4[2];             // +4
+    int16_t unknown6;                // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+    int16_t unknown12;               // +12
+    int16_t unknown14;               // +14
+    int16_t unknown16;               // +16
+    int16_t unknown18;               // +18
+    uint8_t unknown20[6];            // +20
+    uint8_t unknown26;               // +26
+} type_rec_1975C4;                   // 27 B
+
+/* dword_19C044; layout from the access widths */
+typedef struct {
+    int32_t unknown0;                // +0
+    int32_t unknown4;                // +4
+    int32_t unknown8;                // +8
+    int32_t unknown12;               // +12
+    int32_t unknown16;               // +16
+    int32_t unknown20;               // +20
+    int32_t unknown24;               // +24
+    int32_t unknown28;               // +28
+    uint32_t unknown32;               // +32
+    int32_t unknown36;               // +36
+    int32_t unknown40;               // +40
+    uint32_t unknown44;               // +44
+    int32_t unknown48;               // +48
+    int32_t unknown52;               // +52
+    uint32_t unknown56;               // +56
+    int32_t unknown60;               // +60
+    int32_t unknown64;               // +64
+    int32_t unknown68;               // +68
+    int32_t unknown72;               // +72
+    int32_t unknown76;               // +76
+    uint8_t unknown80[12];           // +80
+    int32_t unknown92;               // +92
+    int32_t unknown96;               // +96
+    uint8_t unknown100;              // +100
+} type_rec_19C044;                   // 101 B
+
+/* dword_19C038; layout from the access widths */
+typedef struct {
+    int32_t unknown0[10];            // +0
+    int16_t unknown40;               // +40
+    int16_t unknown42;               // +42
+    int16_t unknown44;               // +44
+    int16_t unknown46;               // +46
+    int16_t unknown48;               // +48
+    int16_t unknown50;               // +50
+    uint8_t unknown52[4];            // +52
+    int16_t unknown56[13];           // +56
+    int16_t unknown82;               // +82
+    uint8_t unknown84[24];           // +84
+    int16_t unknown108;              // +108
+    int16_t unknown110;              // +110
+    int16_t unknown112;              // +112
+    int16_t unknown114;              // +114
+    int16_t unknown116;              // +116
+    int16_t unknown118;              // +118
+    int16_t unknown120;              // +120
+    int16_t unknown122;              // +122
+    int16_t unknown124[11];          // +124
+    uint8_t unknown146;              // +146
+    uint8_t unknown147[1];           // +147
+    int16_t unknown148;              // +148
+    uint8_t unknown150;              // +150
+    uint8_t unknown151[1];           // +151
+    uint8_t unknown152;              // +152
+    uint8_t unknown153[1];           // +153
+    uint8_t unknown154;              // +154
+    uint8_t unknown155[1];           // +155
+    uint8_t unknown156;              // +156
+    uint8_t unknown157[1];           // +157
+    uint8_t unknown158;              // +158
+    uint8_t unknown159[1];           // +159
+    uint8_t unknown160;              // +160
+    uint8_t unknown161[1];           // +161
+    uint8_t unknown162;              // +162
+    uint8_t unknown163[1];           // +163
+    uint8_t unknown164;              // +164
+    uint8_t unknown165[1];           // +165
+    uint8_t unknown166;              // +166
+    uint8_t unknown167[1];           // +167
+    uint8_t unknown168;              // +168
+    uint8_t unknown169[1];           // +169
+    uint8_t unknown170[390];         // +170
+    int16_t unknown560;              // +560
+    int16_t unknown562;              // +562
+    uint8_t unknown564[16];          // +564
+    int16_t unknown580;              // +580
+    uint8_t unknown582[24];          // +582
+    uint8_t unknown606;              // +606
+    uint8_t unknown607[1];           // +607
+    int16_t unknown608;              // +608
+    uint8_t unknown610[10];          // +610
+    int16_t unknown620;              // +620
+} type_rec_19C038;                   // 622 B
+
+/* dword_19C598; layout from the access widths */
+typedef struct {
+    int32_t unknown0;                // +0
+    int32_t unknown4;                // +4
+    int32_t unknown8;                // +8
+    int32_t unknown12;               // +12
+    int32_t unknown16;               // +16
+    uint32_t unknown20;               // +20
+    int32_t unknown24;               // +24
+    int32_t unknown28;               // +28
+    int32_t unknown32;               // +32
+    uint32_t unknown36;               // +36
+    int32_t unknown40;               // +40
+    int32_t unknown44;               // +44
+    int32_t unknown48;               // +48
+    int32_t unknown52;               // +52
+    int16_t unknown56;               // +56
+    int16_t unknown58;               // +58
+    int16_t unknown60;               // +60
+    int16_t unknown62;               // +62
+    int16_t unknown64;               // +64
+    int16_t unknown66;               // +66
+    int16_t unknown68;               // +68
+    int16_t unknown70;               // +70
+    int16_t unknown72;               // +72
+    int16_t unknown74;               // +74
+    int16_t unknown76[8];            // +76
+    int16_t unknown92;               // +92
+    uint8_t unknown94[30];           // +94
+    uint16_t unknown124;              // +124
+    uint16_t unknown126;              // +126
+    uint16_t unknown128;              // +128
+    int16_t unknown130[72];          // +130
+    uint8_t unknown274;              // +274
+    int16_t unknown275;              // +275
+} type_rec_19C598;                   // 277 B
+
+/* dword_1A11AC; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint8_t unknown2;                // +2
+    uint8_t unknown3[2];             // +3
+    int16_t unknown5;                // +5
+    uint8_t unknown7[4];             // +7
+    uint8_t unknown11;               // +11
+    uint8_t unknown12;               // +12
+    int16_t unknown13;               // +13
+    uint8_t unknown15[6];            // +15
+    int16_t unknown21;               // +21
+    int16_t unknown23;               // +23
+    int16_t unknown25;               // +25
+    uint32_t unknown27;               // +27
+    uint32_t unknown31;               // +31
+    uint32_t unknown35;               // +35
+    uint32_t unknown39;               // +39
+    int16_t unknown43;               // +43
+} type_rec_1A11AC;                   // 45 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -494,3 +749,10 @@ typedef char type_combat_weapon_size_check[(sizeof(type_combat_weapon) == 11) ? 
 typedef char type_combat_unit_size_check[(sizeof(type_combat_unit) == 313) ? 1 : -1];
 typedef char type_combat_missile_size_check[(sizeof(type_combat_missile) == 26) ? 1 : -1];
 typedef char type_net_screen_state_size_check[(sizeof(type_net_screen_state) == 491) ? 1 : -1];
+typedef char type_score_screen_state_size_check[(sizeof(type_score_screen_state) == 257) ? 1 : -1];
+typedef char type_ship_design_state_size_check[(sizeof(type_ship_design_state) == 293) ? 1 : -1];
+typedef char type_rec_1975C4_size_check[(sizeof(type_rec_1975C4) == 27) ? 1 : -1];
+typedef char type_rec_19C044_size_check[(sizeof(type_rec_19C044) == 101) ? 1 : -1];
+typedef char type_rec_19C038_size_check[(sizeof(type_rec_19C038) == 622) ? 1 : -1];
+typedef char type_rec_19C598_size_check[(sizeof(type_rec_19C598) == 277) ? 1 : -1];
+typedef char type_rec_1A11AC_size_check[(sizeof(type_rec_1A11AC) == 45) ? 1 : -1];
