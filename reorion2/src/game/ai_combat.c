@@ -150,13 +150,13 @@ static int sub_1E4028(int a3, int avg, int def)
 
 unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // eax
+  type_combat_weapon *v5; // eax
   int16_t v6; // di
   int16_t v7; // dx
   unsigned int v8; // esi
   int16_t v9; // ax
   int16_t v10; // ax
-  int v11; // eax
+  type_combat_weapon *v11; // eax
   int v12; // eax
   int v13; // edx
   int v14; // eax
@@ -168,10 +168,10 @@ unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
   int16_t v24; // [esp+38h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = 313 * a1 + ((int)(intptr_t)combatUnits_192864) + 11 * a2;
-  v6 = *(_WORD *)(v5 + 82);
-  v7 = *(_WORD *)(v5 + 86);
-  v23 = *(uint8_t *)(v5 + 84);
+  v5 = &combatUnits_192864[a1].weapons[a2];
+  v6 = (uint16_t)v5->unknown0;
+  v7 = (uint16_t)v5->unknown4;
+  v23 = v5->unknown2;
   v8 = 0;
   v22 = (uint8_t)byte_17F80F[28 * v6];
   if ( v6 <= 0 || !(uint16_t)sub_389E8(v6, v7, a3, a4) )
@@ -193,9 +193,9 @@ unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
     v23 = 0;
     if ( sub_4584C(a1, a2) )
     {
-      v11 = ((int)(intptr_t)combatUnits_192864) + 313 * a1 + 11 * a2;
-      if ( (v21 & *(uint8_t *)(v11 + 85)) != 0
-        && (v22 != 2 && *(_WORD *)(v11 + 88) || v22 == 2 && !(uint16_t)combatUnits_192864[a1].weapons[a2].unknown6) )
+      v11 = &combatUnits_192864[a1].weapons[a2];
+      if ( (v21 & v11->unknown3) != 0
+        && (v22 != 2 && (uint16_t)v11->unknown6 || v22 == 2 && !(uint16_t)combatUnits_192864[a1].weapons[a2].unknown6) )
       {
         if ( (uint16_t)sub_39F1D(a2, a1, a3, a4, v24) )
           v23 = combatUnits_192864[a1].weapons[a2].unknown9;
@@ -1926,7 +1926,7 @@ int sub_2B1FD(int a1, _WORD *a2)
   uint8_t *v6; // eax
   int16_t v7; // si
   int v8; // ecx
-  int v9; // edi
+  type_combat_weapon *v9; // edi
   int16_t v10; // si
   int v11; // edx
   int v12 = 0; // eax
@@ -2140,25 +2140,25 @@ LABEL_45:
       {
         if ( (uint16_t)v7 <= 0xFu )
         {
-          v9 = 11 * (int16_t)v6 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-          v28a[1] += *(uint8_t *)(v9 + 84);
+          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
+          v28a[1] += v9->unknown2;
         }
         else
         {
-          v9 = 11 * (int16_t)v6 + ((int)(intptr_t)combatUnits_192864) + 313 * i;
+          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
           if ( (uint16_t)v7 <= 0x10u )
-            v28a[2] += *(uint8_t *)(v9 + 84);
+            v28a[2] += v9->unknown2;
           else
-            v28a[3] += *(uint8_t *)(v9 + 84);
+            v28a[3] += v9->unknown2;
         }
         goto LABEL_43;
       }
       if ( v7 == 14 )
       {
-        v9 = 11 * (int16_t)v6 + ((int)(intptr_t)combatUnits_192864) + 313 * i;
-        v28a[0] += *(uint8_t *)(v9 + 84);
+        v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
+        v28a[0] += v9->unknown2;
 LABEL_43:
-        v4 += *(uint8_t *)(v9 + 84);
+        v4 += v9->unknown2;
       }
     }
     else
@@ -2173,20 +2173,20 @@ LABEL_43:
         }
         if ( (uint16_t)v7 <= 0x1Du )
         {
-          v9 = 11 * (int16_t)v6 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-          v28a[4] += 4 * *(uint8_t *)(v9 + 84);
+          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
+          v28a[4] += 4 * v9->unknown2;
         }
         else if ( (uint16_t)v7 <= 0x1Eu )
         {
-          v9 = 11 * (int16_t)v6 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-          v28a[5] += 4 * *(uint8_t *)(v9 + 84);
+          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
+          v28a[5] += 4 * v9->unknown2;
         }
         else
         {
           if ( v7 != 31 )
             goto LABEL_44;
-          v9 = 11 * (int16_t)v6 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-          v28a[6] += 4 * *(uint8_t *)(v9 + 84);
+          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
+          v28a[6] += 4 * v9->unknown2;
         }
         goto LABEL_43;
       }
@@ -2202,7 +2202,7 @@ LABEL_44:
 //----- (0002B7CC) --------------------------------------------------------
 int sub_2B7CC( int a1, int a2, int a3, int a4, int16_t *a5, int a6)
 {
-  int v8; // eax
+  type_combat_weapon *v8; // eax
   int16_t v9; // dx
   int v10; // ebx
   int v11; // ebx
@@ -2222,9 +2222,9 @@ int sub_2B7CC( int a1, int a2, int a3, int a4, int16_t *a5, int a6)
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v8 = ((int)(intptr_t)combatUnits_192864) + 313 * a1 + 11 * a2;
-  v22 = *(_WORD *)(v8 + 86);
-  v20 = *(_WORD *)(v8 + 82);
+  v8 = &combatUnits_192864[a1].weapons[a2];
+  v22 = (uint16_t)v8->unknown4;
+  v20 = (uint16_t)v8->unknown0;
   if ( a6 <= -1 )
     v25 = 2;
   else

@@ -870,7 +870,7 @@ int sub_2E2CD(int a1, int a2)
   int v21; // eax
   char *v22; // esi
   char *v23; // edi
-  int v24; // esi
+  type_combat_weapon *v24; // esi
   char *v25; // esi
   char *v26; // edi
   _BYTE *v27; // edx
@@ -1049,11 +1049,11 @@ LABEL_43:
     }
     v44[0] = 0;
 LABEL_49:
-    v24 = 11 * (int16_t)v51 + 313 * curCombatUnit_1998F8 + ((int)(intptr_t)combatUnits_192864);
-    if ( *(_BYTE *)(v24 + 91) == 1 )
-      v25 = (char *)WEAPON_NAME(0x7803, *(int16_t *)(v24 + 82));
+    v24 = &combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51];
+    if ( v24->unknown9 == 1 )
+      v25 = (char *)WEAPON_NAME(0x7803, v24->unknown0);
     else
-      v25 = (char *)WEAPON_NAME(0x7807, *(int16_t *)(v24 + 82));
+      v25 = (char *)WEAPON_NAME(0x7807, v24->unknown0);
     v26 = (char *)v44 - 1;   /* vlna 124: cil je sousedni buffer v44, ne &v43 */
     do
       ++v26;
@@ -5377,7 +5377,7 @@ int16_t sub_35251( int a1, int16_t *a2, int a3, int a4, int a5)
   int16_t v24; // dx
   int v25; // eax
   int16_t v26; // bx
-  int v27; // eax
+  type_combat_weapon *v27; // eax
   int16_t v28; // dx
   int16_t i; // bx
   type_combat_unit *v30; // eax
@@ -5515,10 +5515,10 @@ LABEL_72:
             ++v26;
           }
         }
-        v27 = ((int)(intptr_t)combatUnits_192864) + 313 * a1 + 11 * a4;
-        if ( *(_WORD *)(v27 + 82) == 37 )
+        v27 = &combatUnits_192864[a1].weapons[a4];
+        if ( (uint16_t)v27->unknown0 == 37 )
         {
-          v28 = *(uint8_t *)(v27 + 84);
+          v28 = v27->unknown2;
           if ( v28 != v58 )
           {
             for ( i = 1; i < numCombatUnits_1998C0; ++i )
@@ -6800,7 +6800,7 @@ int16_t sub_36C9C( int a1, int a2, int a3, int a4)
   int v6; // ebx
   int v7 = 0; // eax
   int v8; // ebx
-  int v9; // eax
+  type_combat_weapon *v9; // eax
   int16_t i; // di
   int16_t v11; // bx
   int v12; // ecx
@@ -6811,7 +6811,7 @@ int16_t sub_36C9C( int a1, int a2, int a3, int a4)
   int v17; // eax
   type_combat_unit *v18; // ebx
   int v19; // eax
-  int v20; // ecx
+  type_combat_weapon *v20; // ecx
   char v21; // dl
   _WORD v23[8]; // [esp+0h] [ebp-40h]
   int v24; // [esp+10h] [ebp-30h]
@@ -6842,9 +6842,9 @@ int16_t sub_36C9C( int a1, int a2, int a3, int a4)
       v8 = 0;
       do
       {
-        v9 = 313 * a1 + ((int)(intptr_t)combatUnits_192864) + 11 * (int16_t)v8;
-        v23[(int16_t)v8++] = *(char *)(v9 + 90);
-        *(_BYTE *)(v9 + 90) = -1;
+        v9 = &combatUnits_192864[a1].weapons[(int16_t)v8];
+        v23[(int16_t)v8++] = (int8_t)v9->unknown8;
+        v9->unknown8 = -1;
       }
       while ( (int16_t)v8 < 8 );
       for ( i = 0; i < 8 && combatMissiles_192B14[(int16_t)v31].unknown0 > 0; ++i )
@@ -6896,10 +6896,10 @@ LABEL_150_36E67:
       LOWORD(v7) = 0;
       do
       {
-        v20 = 11 * (int16_t)v7 + ((int)(intptr_t)combatUnits_192864) + 313 * a1;
+        v20 = &combatUnits_192864[a1].weapons[(int16_t)v7];
         v21 = v23[(int16_t)v7];
         LOWORD(v7) = v7 + 1;
-        *(_BYTE *)(v20 + 90) = v21;
+        v20->unknown8 = v21;
       }
       while ( (int16_t)v7 < 8 );
     }
@@ -6920,7 +6920,7 @@ void sub_36ED1( int a1, int a2, int a3, int a4, int a5)
   int v11; // eax
   char v12; // al
   int v13; // eax
-  int v14; // edx
+  type_combat_weapon *v14; // edx
   char v15; // bl
   _WORD v19[8]; // [esp+10h] [ebp-30h]
   int v20; // [esp+20h] [ebp-20h]
@@ -7011,9 +7011,9 @@ void sub_36ED1( int a1, int a2, int a3, int a4, int a5)
               do
               {
                 v22 = i;
-                v14 = 313 * v22 + ((int)(intptr_t)combatUnits_192864) + 11 * (int16_t)v13;
+                v14 = &combatUnits_192864[v22].weapons[(int16_t)v13];
                 v15 = v19[(int16_t)v13++];
-                *(_BYTE *)(v14 + 90) = v15;
+                v14->unknown8 = v15;
               }
               while ( (int16_t)v13 < 8 );
             }

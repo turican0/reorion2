@@ -57,7 +57,7 @@ void sub_4D18E()
   int v28; // eax
   int16_t v29; // si
   int v30; // ebx
-  int v31; // eax
+  type_combat_weapon *v31; // eax
   int v32; // esi
   type_combat_unit *v33; // eax
   int v34; // ebx
@@ -206,10 +206,10 @@ void sub_4D18E()
   v41 = v6 / 2 / CalcWeaponDamage_6EE8E(combatDefender_19988E, *(_WORD *)(v30 + 82), 1, 1, 0, 2);
   if ( v41 > 99 )
     LOBYTE(v41) = 99;
-  v31 = 313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864) + 11 * v29;
-  *(_BYTE *)(v31 + 84) = v41;
+  v31 = &combatUnits_192864[numCombatUnits_1998C0].weapons[v29];
+  v31->unknown2 = v41;
   v32 = 0;
-  *(_BYTE *)(v31 + 91) = v41;
+  v31->unknown9 = v41;
   do
   {
     v33 = &combatUnits_192864[numCombatUnits_1998C0];

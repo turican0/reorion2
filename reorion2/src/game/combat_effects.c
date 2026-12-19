@@ -1170,7 +1170,7 @@ int sub_39E15( int a1, int a2, int a3, int a4)
 //----- (00039F1D) --------------------------------------------------------
 int sub_39F1D( int a1, int a2, int a3, int a4, int a5)
 {
-  int v6; // esi
+  type_combat_weapon *v6; // esi
   int16_t v7; // si
   int16_t v8; // ax
   int16_t v9; // bx
@@ -1179,9 +1179,9 @@ int sub_39F1D( int a1, int a2, int a3, int a4, int a5)
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v6 = ((int)(intptr_t)combatUnits_192864) + 313 * a2 + 11 * a1;
-  v12 = *(_WORD *)(v6 + 86);
-  v7 = *(_WORD *)(v6 + 82);
+  v6 = &combatUnits_192864[a2].weapons[a1];
+  v12 = (uint16_t)v6->unknown4;
+  v7 = (uint16_t)v6->unknown0;
   if ( g_orion150 && v7 == 39 && (int8_t)combatUnits_192864[a2].unknown66 == (int16_t)a3 )   /* 1.50 039F41: sub_1E0DD1 */
     return 0;
   if ( a5 )
@@ -3724,7 +3724,7 @@ int sub_3D2DF(int a1, int a2, int a3)
   type_combat_missile *v5; // eax
   int v6 = 0; // edx
   int16_t v7; // bx
-  int v8; // edx
+  type_combat_weapon *v8; // edx
   int16_t v9; // ax
   int16_t v10; // ax
   int16_t i; // dx
@@ -3805,15 +3805,15 @@ int sub_3D2DF(int a1, int a2, int a3)
                          + 4 * ((uint64_t)v5->unknown15 >> 32))) >> 2;
       while ( (_WORD)v51 && v4 < 8 )
       {
-        v8 = 11 * v4 + ((int)(intptr_t)combatUnits_192864) + 313 * v7;
-        if ( *(_WORD *)(v8 + 82) == WORD6(v53) && !*(_WORD *)(v8 + 88) )
+        v8 = &combatUnits_192864[v7].weapons[v4];
+        if ( (uint16_t)v8->unknown0 == WORD6(v53) && !(uint16_t)v8->unknown6 )
         {
-          *(_WORD *)(v8 + 88) = 1;
-          *(_BYTE *)(v8 + 91) = 0;
-          v9 = *(uint8_t *)(v8 + 84);
+          v8->unknown6 = 1;
+          v8->unknown9 = 0;
+          v9 = v8->unknown2;
           if ( v9 > (int16_t)v51 )
           {
-            *(_BYTE *)(v8 + 84) = v51;
+            v8->unknown2 = v51;
             LOWORD(v51) = 0;
           }
           else
