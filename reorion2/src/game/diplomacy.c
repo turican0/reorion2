@@ -1532,7 +1532,7 @@ void sub_194C5(int a1, int a2)
       }
       item = (uint8_t)techList[i];
       word_19AA36 = -1;
-      GivePlayerTech_E4204(base + 3753 * p2, item, p1);
+      GivePlayerTech_E4204((type_player *)(uintptr_t)(base + 3753 * p2), item, p1);
       if ( *(_BYTE *)(base + 3753 * p2 + 40) == 100 )
       {
         sub_1B724(p1, p2, item, 3, (int16_t *)(intptr_t)p1);
@@ -1767,7 +1767,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
       *(_WORD *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 2 * (uint8_t)diplomacyPartner_19AA66 + 1599) = a5;
       break;
     case 4:
-      GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66, a2, v11);
+      GivePlayerTech_E4204(&players_197F98[(uint8_t)diplomacyPartner_19AA66], a2, v11);
       break;
     default:
       return 1;
@@ -2231,9 +2231,9 @@ LABEL_14:
     v24 = -1;
     if ( (int16_t)v4 != -1 )
     {
-      GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, (uint8_t)v19[(int16_t)v4], (int)a1);
+      GivePlayerTech_E4204(&players_197F98[currentPlayer_19999C], (uint8_t)v19[(int16_t)v4], (int)a1);
       GivePlayerTech_E4204(
-        (uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66,
+        &players_197F98[(uint8_t)diplomacyPartner_19AA66],
         *(uint8_t *)(currentPlayer_19999C + (uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 1967),
         (int)a1);
     }
@@ -2294,7 +2294,7 @@ void sub_1AEB5( int a1, int a2)
     v7 = &players_197F98[v3];
     if ( *(_BYTE *)(v5 + 1895) )
     {
-      GivePlayerTech_E4204(((int)(intptr_t)v7), *(uint8_t *)(v5 + 1895), 3753 * v3);
+      GivePlayerTech_E4204(v7, *(uint8_t *)(v5 + 1895), 3753 * v3);
     }
     else
     {
@@ -2834,7 +2834,7 @@ LABEL_6:
       sub_52049(a2, a1, v7);
       break;
     case 6:
-      GivePlayerTech_E4204(3753 * a1 + (uint8_t*)players_197F98, a3, a5);
+      GivePlayerTech_E4204(&players_197F98[a1], a3, a5);
       break;
     case 7:
       v8 = a1;
@@ -3289,7 +3289,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         if ( (int16_t)v8 != -1 )
         {
           v_esi = 1;   /* 1C16F */
-          GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * v204, (int16_t)v10, 3753 * v204);
+          GivePlayerTech_E4204(&players_197F98[v204], (int16_t)v10, 3753 * v204);
         }
         OpenDiplomatAnimation_1B881(v204);
       }
@@ -3310,7 +3310,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
           word_19A196 = 0;
         v_esi = word_19A196;   /* 1C23A */
         if ( (int16_t)v_esi == 1 )
-          GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * v204, (int16_t)v10, (uint8_t*)players_197F98);
+          GivePlayerTech_E4204(&players_197F98[v204], (int16_t)v10, (uint8_t*)players_197F98);
       }
     }
   }
@@ -3858,8 +3858,8 @@ LABEL_25:
     AddRelationEvent_4E3B5(12, v24, v22, 0, 0, 0);
     v20 = (int16_t)v22;
     v48 = 3753 * (int16_t)v24;
-    GivePlayerTech_E4204(v48 + (uint8_t*)players_197F98, v52, (int16_t)v24);
-    GivePlayerTech_E4204((uint8_t*)&players_197F98[v20], v51, (int16_t)v24);
+    GivePlayerTech_E4204((type_player *)(uintptr_t)(v48 + (uint8_t*)players_197F98), v52, (int16_t)v24);
+    GivePlayerTech_E4204(&players_197F98[v20], v51, (int16_t)v24);
     if ( players_197F98[v20].objective != 100 )
     {
       sub_26D19(v24, v22, &word_19AA4C, (int)byte_19A2DC, (int)byte_19A3B0);
@@ -4803,7 +4803,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
                 break;
               case 3:
                 v2 = (uint8_t*)players_197F98;
-                GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * (uint8_t)byte_19AA68, word_19A196, (int)a1);
+                GivePlayerTech_E4204(&players_197F98[(uint8_t)byte_19AA68], word_19A196, (int)a1);
                 break;
               case 4:
                 v2 = (uint8_t)byte_19AA68;
@@ -4870,7 +4870,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             }
             else
             {
-              GivePlayerTech_E4204(3753 * (uint8_t)byte_19AA68 + (uint8_t*)players_197F98, word_19A192, (int)a1);
+              GivePlayerTech_E4204(&players_197F98[(uint8_t)byte_19AA68], word_19A192, (int)a1);
               sub_1F17D();
               v23 = 1;
             }
@@ -4913,9 +4913,9 @@ LABEL_87:
             }
             else
             {
-              GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * (uint8_t)byte_19AA67, word_19AA4A, (int)a1);
+              GivePlayerTech_E4204(&players_197F98[(uint8_t)byte_19AA67], word_19AA4A, (int)a1);
               v2 = (uint8_t*)players_197F98;
-              GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * (uint8_t)byte_19AA68, word_19A196, (int)a1);
+              GivePlayerTech_E4204(&players_197F98[(uint8_t)byte_19AA68], word_19A196, (int)a1);
               FormatExchangeAgreedMessage_18B27();
             }
             goto LABEL_56;

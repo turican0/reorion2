@@ -1295,7 +1295,7 @@ void DrawSelectedColonyInfo_C3B3C()
       sum = (w125 & 0xFFFF0000) | (uint16_t)(w125 + *(uint16_t *)(col + 300));
       k = sB4 + v0;
       sprintf(v19, v10, v11, v12, v13, v14, v15, v16, v17, v18, sub_1E7E53(), (int)sB4, (int)v0,
-              k / 1000 - (k < 0), sum, GetCurrentBuildCost_E0F95((int)(intptr_t)col), diff, a0_1);
+              k / 1000 - (k < 0), sum, GetCurrentBuildCost_E0F95((type_colony *)(uintptr_t)((int)(intptr_t)col)), diff, a0_1);
     }
     else
     sprintf(v19, v10, v11, v12, v13, v14, v15, v16, v17, v18, v0, a0_0);

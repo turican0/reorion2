@@ -582,7 +582,7 @@ int sub_DCCCC(char *a1)
 
 
 //----- (000DCDAC) --------------------------------------------------------
-void DestroyColony_DCDAC(char *a1, int a2)
+void DestroyColony_DCDAC(type_colony *a1, int a2)
 {
   int16_t v3; // si
   _BYTE *v4; // eax
@@ -595,27 +595,27 @@ void DestroyColony_DCDAC(char *a1, int a2)
 #define v9 (*(int16_t *)(blkDCDAC_v5 + 16))
   type_star *v10; // [esp+14h] [ebp-4h]
 
-  v10 = &stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star];
-  EndColonyEvents_2401F((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  v3 = sub_DCCCC(a1);
+  v10 = &stars_19306C[planets_1930D4[a1->planet].star];
+  EndColonyEvents_2401F((int)(a1 - colonies_192B18));
+  v3 = sub_DCCCC(((char *)a1));
   if ( a2 != -1 )
   {
     v5 = v6 = v7 = v8 = v9 = 0;   /* wave 184: was memset(&v5, 0, 18) - the 18-byte message is 5 separate locals here */
     LOBYTE(v5) = 7;
-    HIWORD(v5) = *((_WORD *)a1 + 1);
+    HIWORD(v5) = (uint16_t)a1->planet;
     LOWORD(v6) = a2;
     HIWORD(v6) = v3;
-    LOBYTE(v7) = a1[6];
-    AddTurnMessage_EF629(v5, v6, v7, v8, v9, *a1);
+    LOBYTE(v7) = a1->isOutpost;
+    AddTurnMessage_EF629(v5, v6, v7, v8, v9, a1->owner);
   }
-  if ( (uint16_t)players_197F98[*a1].homePlayerId == *((_WORD *)a1 + 1) )
-    sub_ECB65(*a1, (int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  ClearBuildQueue_B20A1((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  planets_1930D4[*((int16_t *)a1 + 1)].colony = -1;
-  memset(a1, 0, 361);
-  *a1 = -1;
+  if ( (uint16_t)players_197F98[*((char *)a1)].homePlayerId == (uint16_t)a1->planet )
+    sub_ECB65(a1->owner, (int)(a1 - colonies_192B18));
+  ClearBuildQueue_B20A1((int)(a1 - colonies_192B18));
+  planets_1930D4[a1->planet].colony = -1;
+  memset(((char *)a1), 0, 361);
+  a1->owner = -1;
   v4 = (_BYTE *)((int)(intptr_t)v10);
-  *((_WORD *)a1 + 1) = -1;
+  a1->planet = -1;
   UpdateStarSummary_E5296(v4);
 #undef v5
 #undef v6
@@ -2708,9 +2708,9 @@ void sub_DF66F(int a1)
 
 
 //----- (000DF8C1) --------------------------------------------------------
-int IsColonyBlockaded_DF8C1(int a1)
+int IsColonyBlockaded_DF8C1(type_colony *a1)
 {
-  return ((int)stars_19306C[planets_1930D4[*(int16_t *)(a1 + 2)].star].blockaded >> *(_BYTE *)a1)
+  return ((int)stars_19306C[planets_1930D4[a1->planet].star].blockaded >> (uint8_t)a1->owner)
        & 1;
 }
 

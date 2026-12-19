@@ -2290,7 +2290,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
   if ( v5[6] )
   {
     a4[12] = 1;
-    DestroyColony_DCDAC(v5, 1);
+    DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
     --*(_BYTE *)(dword_1AA3E0 + 11 * v7 + 7);
     goto LABEL_END;
   }
@@ -2341,7 +2341,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         sub_B4D02((_BYTE *)(a4 + 15));
     }
     if ( a4[81] )
-      DestroyColony_DCDAC(v5, 1);
+      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
     goto LABEL_END;
   }
   if ( PL_E87D2(v6)[40] != 100 )
@@ -2371,7 +2371,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
       case 1:   /* E8AD1 */
         v14 = *(uint8_t *)(v5 + 10);
         a4[0x276] = 1;
-        DestroyColony_DCDAC(v5, 2);
+        DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 2);
         PlayPlanetDestroyedFinale_C6513();
         --*(_BYTE *)(dword_1AA3E0 + 11 * v7 + 7);
         v27 = (uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v5 + 2);
@@ -2396,7 +2396,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(int16_t *)(a4 + 27));
         if ( a4[81] )
         {
-          DestroyColony_DCDAC(v5, 1);
+          DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
           v13 = 1;
           --*(_BYTE *)(dword_1AA3E0 + 11 * v7 + 7);
         }
@@ -2521,7 +2521,7 @@ LABEL_AI:   /* E8DFE: an AI attacker */
       {
         v18 = 1;
         a4[0x276] = 1;
-        DestroyColony_DCDAC(v5, 2);
+        DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 2);
       }
       else
       {
@@ -2562,7 +2562,7 @@ LABEL_AI:   /* E8DFE: an AI attacker */
     if ( a4[81] )
     {
       v18 = 1;
-      DestroyColony_DCDAC(v5, 1);
+      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
     }
   }
 LABEL_91B8:
@@ -2980,7 +2980,7 @@ void sub_E9927_131(_BYTE *a1)
                 v31 = 3753 * v32 + (uint8_t*)players_197F98;
                 if ( *(_BYTE *)(v29 + v31 + 196) == 2 )
                 {
-                  if ( IsTechAvailable_E412B(v31, v20) )
+                  if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v31), v20) )
                   {
                     if ( Random_1247A0(++v22) == 1 )
                       *((_BYTE *)v23 + v19 + 3) = v20;
@@ -2992,7 +2992,7 @@ void sub_E9927_131(_BYTE *a1)
               while ( v20 < 204 );
               if ( v22 )
               {
-                GivePlayerTech_E4204(3753 * v32 + (uint8_t*)players_197F98, *((uint8_t *)v23 + v19 + 3), v21);
+                GivePlayerTech_E4204(&players_197F98[v32], *((uint8_t *)v23 + v19 + 3), v21);
                 Hook150_1E2A20((int16_t)v32, *((uint8_t *)v23 + v19 + 3));   /* 1.50 E9CA2 */
               }
             }

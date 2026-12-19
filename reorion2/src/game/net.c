@@ -2129,7 +2129,7 @@ void sub_F9C58(char *a1)
       if ( v19 == -1 )
       {
         if ( v4 != -1 )
-          DestroyColony_DCDAC((char *)((uint8_t*)colonies_192B18 + 361 * v4), 1);
+          DestroyColony_DCDAC(&colonies_192B18[v4], 1);
       }
       else
       {
@@ -4383,7 +4383,7 @@ static int sub_FC845_body(int a1, unsigned int a2)
   unsigned int v31; // [esp+2Ch] [ebp-8h]
 
   v3 = 3753 * a1;
-  if ( !IsTechAvailable_E412B(v3 + (uint8_t*)players_197F98, (int16_t)a2)
+  if ( !IsTechAvailable_E412B((type_player *)(uintptr_t)(v3 + (uint8_t*)players_197F98), (int16_t)a2)
     || *(_BYTE *)((int16_t)a2 + v3 + (uint8_t*)players_197F98 + 279) == 3
     || *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 40) != 100 && a2 == 52 )
   {

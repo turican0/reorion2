@@ -305,7 +305,7 @@ void sub_252A7(int a1)
                       v9 = 3753 * j + (uint8_t*)players_197F98;
                       if ( *(_BYTE *)((int16_t)v8 + v9 + 279) != 3 )
                       {
-                        if ( IsTechAvailable_E412B(v9, (int16_t)v8) )
+                        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v9), (int16_t)v8) )
                         {
                           v10 = *(int *)((char *)&dword_17D916
                                        + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));
@@ -324,7 +324,7 @@ void sub_252A7(int a1)
                       v11 = 3753 * i + (uint8_t*)players_197F98;
                       if ( *(_BYTE *)((int16_t)v8 + v11 + 279) != 3 )
                       {
-                        if ( IsTechAvailable_E412B(v11, (int16_t)v8) )
+                        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v11), (int16_t)v8) )
                         {
                           v12 = *(int *)((char *)&dword_17D916
                                        + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));
@@ -347,8 +347,8 @@ void sub_252A7(int a1)
                     v14 = (int16_t)v_bp[2];
                     if ( v14 != -1 )
                     {
-                      GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * i, v14, v13);
-                      GivePlayerTech_E4204(3753 * j + (uint8_t*)players_197F98, v13, v13);
+                      GivePlayerTech_E4204(&players_197F98[i], v14, v13);
+                      GivePlayerTech_E4204(&players_197F98[j], v13, v13);
                     }
                   }
                 }

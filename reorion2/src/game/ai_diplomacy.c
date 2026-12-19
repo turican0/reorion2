@@ -970,7 +970,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
   v9 = 0;
   do
   {
-    if ( players_197F98[a1].techs[v25] == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a2, v25) == 1 )
+    if ( players_197F98[a1].techs[v25] == 3 && IsTechAvailable_E412B(&players_197F98[a2], v25) == 1 )
     {
       v10 = sub_FC845(a2, v25);   /* wave 182: 0x26D9D */
       if ( v10 )
@@ -1000,7 +1000,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
   sub_FD219(a1);
   do
   {
-    if ( players_197F98[a2].techs[v27] == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a1, v27) == 1 )
+    if ( players_197F98[a2].techs[v27] == 3 && IsTechAvailable_E412B(&players_197F98[a1], v27) == 1 )
     {
       v14 = sub_FC845(a1, v27);   /* wave 182: 0x26E6C */
       if ( v14 )
@@ -1122,7 +1122,7 @@ _DWORD *GetTradeableTechs_27094( int a1, int a2,
         v11 = 0;
       if ( i == 77 && players_197F98[a1].traits[0] != 6 )
         v11 = 0;
-      if ( !IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a1, i) )
+      if ( !IsTechAvailable_E412B(&players_197F98[a1], i) )
         v11 = 0;
       if ( v11 && v11 >= a3 && v11 <= a4 )
       {

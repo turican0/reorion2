@@ -396,9 +396,9 @@ LABEL_16:
 
 
 //----- (000E0F95) --------------------------------------------------------
-int GetCurrentBuildCost_E0F95(int a1)
+int GetCurrentBuildCost_E0F95(type_colony *a1)
 {
-  return GetBuildItemCost_E0DD6((char *)a1, *(_WORD *)(a1 + 277));
+  return GetBuildItemCost_E0DD6((char *)((int)(intptr_t)a1), (uint16_t)a1->buildQueue[0]);
 }
 
 
@@ -460,9 +460,9 @@ int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
 
 
 //----- (000E1085) --------------------------------------------------------
-int GetColonyBuyCost_E1085(int a1)
+int GetColonyBuyCost_E1085(type_colony *a1)
 {
-  return CalcBuyCost_E1002((char *)a1, *(int16_t *)(a1 + 277), *(int16_t *)(a1 + 293));   /* wave 182: eax passes through */
+  return CalcBuyCost_E1002((char *)((int)(intptr_t)a1), a1->buildQueue[0], (int16_t)a1->buildProgress);   /* wave 182: eax passes through */
 }
 
 
@@ -479,7 +479,7 @@ int BuyColonyProduction_E109D( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &colonies_192B18[a1];
   v2 = 3753 * v1->owner + (uint8_t*)players_197F98;
-  v3 = GetColonyBuyCost_E1085((int)(intptr_t)v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
+  v3 = GetColonyBuyCost_E1085(v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
   *(_DWORD *)(v2 + 50) -= v3;
   v4 = v1->buildQueue[0];
   v5 = GetBuildItemCost_E0DD6(((char *)v1), v4);
@@ -1619,7 +1619,7 @@ _BOOL1 sub_E26E0(int a1, int a2)
 
 
 //----- (000E2710) --------------------------------------------------------
-void RecalcPlayerTotals_E2710(int a1)
+void RecalcPlayerTotals_E2710(type_player *a1)
 {
   int v2; // edi
   type_colony *v3; // esi
@@ -1656,7 +1656,7 @@ void RecalcPlayerTotals_E2710(int a1)
   v2 = 0;
   v29 = 0;
   v24 = 0;
-  v22 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
+  v22 = (a1 - players_197F98);
   v27 = 0;
   v3 = &colonies_192B18[numColonies_199996];
   while ( v3 > colonies_192B18 )
@@ -1699,10 +1699,10 @@ void RecalcPlayerTotals_E2710(int a1)
       {
         v12 = numPlayers_199998;
         v13 = 2 * numPlayers_199998;
-        v26 = numPlayers_199998 + a1;
+        v26 = numPlayers_199998 + ((int)(intptr_t)a1);
         v14 = 3753 * numPlayers_199998;
-        *(_DWORD *)(a1 + 3704) = 0;
-        v15 = a1 + v13;
+        *(_DWORD *)(((int)(intptr_t)a1) + 3704) = 0;
+        v15 = ((int)(intptr_t)a1) + v13;
         v21 = v14;
         while ( v12 > 0 )
         {
@@ -1720,36 +1720,36 @@ void RecalcPlayerTotals_E2710(int a1)
             else
               v29 += v16;
           }
-          v23 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
+          v23 = (a1 - players_197F98);
           if ( *(_WORD *)((uint8_t*)players_197F98 + v21 + 2 * v23 + 1599) )
-            *(_DWORD *)(a1 + 3704) += CalcTribute_E1FC7(v23, v12);
+            *(_DWORD *)(((int)(intptr_t)a1) + 3704) += CalcTribute_E1FC7(v23, v12);
         }
-        *(_WORD *)(a1 + 166) = v19;
-        *(_WORD *)(a1 + 168) = v20;
-        v17 = *(_DWORD *)(a1 + 3704) + v2;
-        *(_WORD *)(a1 + 170) = v28;
+        a1->totalPop = v19;
+        a1->foodProduced = v20;
+        v17 = *(_DWORD *)(((int)(intptr_t)a1) + 3704) + v2;
+        a1->industryProduced = v28;
         if ( v29 <= 0x7FFF )
-          *(_WORD *)(a1 + 172) = v29;
+          a1->researchProduced = v29;
         else
-          *(_WORD *)(a1 + 172) = 0x7FFF;
+          a1->researchProduced = 0x7FFF;
         v18 = v24 - v27;
-        *(_WORD *)(a1 + 176) = v24 - v27;
+        a1->surplusFood = v24 - v27;
         if ( (int16_t)(v24 - v27) > 0 )
         {
-          if ( !*(_BYTE *)(a1 + 2231) )
+          if ( !a1->traits[24] )
             v18 /= 2;
           v17 += v18;
         }
         if ( v17 > 0x7FFF )
           LOWORD(v17) = 0x7FFF;
-        *(_WORD *)(a1 + 174) = v17;
-        CalcPlayerExpenses_E2000(a1, 0);
-        *(_WORD *)(a1 + 178) = v17 - *(_WORD *)(a1 + 180);
+        a1->bcProduced = v17;
+        CalcPlayerExpenses_E2000(((int)(intptr_t)a1), 0);
+        a1->surplusBc = v17 - *(_WORD *)(((int)(intptr_t)a1) + 180);
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
       }
       v8 = *(char *)(v7 - 1);
       v7 -= 59;
-      v9 = v8 == ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 && *(_BYTE *)(v7 + 57) <= 1u;
+      v9 = v8 == (a1 - players_197F98) && *(_BYTE *)(v7 + 57) <= 1u;
     }
     while ( !v9 || IsLeaderBlockedByEvent_E1F9E(v7) );
     if ( (*(_BYTE *)(v7 + 39) & 2) != 0 )
@@ -1789,7 +1789,7 @@ void UpdateColony_E2A70( int a1, int a2)
     RecalculateColony_E1D59((char *)(v2 + (uint8_t*)colonies_192B18));
     sub_DF8F0(*v3, v3, a2);
   }
-  RecalcPlayerTotals_E2710((uint8_t*)players_197F98 + 3753 * *v3);
+  RecalcPlayerTotals_E2710(&players_197F98[*v3]);
 }
 
 
@@ -1823,7 +1823,7 @@ void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
     }
   }
   while ( v5 );
-  RecalcPlayerTotals_E2710(3753 * a2 + (uint8_t*)players_197F98);
+  RecalcPlayerTotals_E2710(&players_197F98[a2]);
 }
 
 
@@ -1867,7 +1867,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   for ( j = 0; j < numPlayers_199998; ++j )
   {
     v6 = &players_197F98[j];
-    RecalcPlayerTotals_E2710(((int)(intptr_t)v6));
+    RecalcPlayerTotals_E2710(v6);
   }
   for ( k = 0; k < numPlayers_199998; ++k )
   {
@@ -1928,7 +1928,7 @@ void RecalcPlayerColonies_E2D09( int a1, int a2)
   }
   /* wave 183: E2D6D jmp loc_E2AA9 = call RecalcPlayerTotals_E2710(player) - the player totals
      (command points +60 etc.) were never recomputed after scrapping a ship */
-  RecalcPlayerTotals_E2710((int)((uint8_t *)players_197F98 + 3753 * (int16_t)a1));
+  RecalcPlayerTotals_E2710(&players_197F98[(int16_t)a1]);
 }
 
 
@@ -2624,7 +2624,7 @@ LABEL_99:
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
     if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
       RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
-    RecalcPlayerTotals_E2710(3753 * *v12 + (uint8_t*)players_197F98);
+    RecalcPlayerTotals_E2710(&players_197F98[*v12]);
     v13 = CanColonyBuild_E11BC(v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
 LABEL_25:
@@ -2925,7 +2925,7 @@ void sub_E3E9A(int a1)
           }
         }
         if ( !v5 )
-          DestroyColony_DCDAC((char *)a1, 3);
+          DestroyColony_DCDAC((type_colony *)(uintptr_t)((char *)a1), 3);
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
     }

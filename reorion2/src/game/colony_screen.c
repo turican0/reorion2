@@ -3576,7 +3576,7 @@ int sub_BD8F6( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 361 * a1;
-  v2 = GetCurrentBuildCost_E0F95(v1 + (uint8_t*)colonies_192B18);
+  v2 = GetCurrentBuildCost_E0F95((type_colony *)(uintptr_t)(v1 + (uint8_t*)colonies_192B18));
   v3 = v1 + (uint8_t*)colonies_192B18;
   v4 = *(_WORD *)(v1 + (uint8_t*)colonies_192B18 + 293);
   if ( !v4 )
@@ -3597,7 +3597,7 @@ int sub_BD947( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  v2 = GetCurrentBuildCost_E0F95((uint8_t*)&colonies_192B18[v1]);
+  v2 = GetCurrentBuildCost_E0F95(&colonies_192B18[v1]);
   v3 = colonies_192B18[v1].netIndustry;
   if ( v3 <= 1 )
     v4 = 1;
@@ -3639,7 +3639,7 @@ void sub_BDA57()
   int16_t v0; // dx
   int16_t v1; // cx
 
-  v0 = GetCurrentBuildCost_E0F95((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8);
+  v0 = GetCurrentBuildCost_E0F95(&colonies_192B18[curColony_19F7A8]);
   v1 = colonies_192B18[curColony_19F7A8].buildProgress;
   if ( colonies_192B18[curColony_19F7A8].boughtProgress )
     v1 = v0;
@@ -4640,7 +4640,7 @@ _BOOL1 sub_BEFA8( int a1)
                             + 42,
                               currentPlayer_19999C) )
     {
-      v3 = GetColonyBuyCost_E1085((int)(361 * v1 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBF006 */
+      v3 = GetColonyBuyCost_E1085(&colonies_192B18[v1]);   /* wave 182: 0xBF006 */
       if ( v3 > 0 )
         return 1;
     }
@@ -5231,7 +5231,7 @@ int BuyProduction_BFC0B( int a1)
     v13 = 568;
     goto LABEL_12;
   }
-  v7 = GetColonyBuyCost_E1085((int)v4);   /* wave 182: 0xBFC89 */
+  v7 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)v4));   /* wave 182: 0xBFC89 */
   if ( v7 <= 0 )
   {
     if ( colonies_192B18[v3].buildQueue[0] == -1 )
@@ -5242,7 +5242,7 @@ int BuyProduction_BFC0B( int a1)
   }
   if ( !sub_E10EA(a1) )
   {
-    v15 = GetColonyBuyCost_E1085((int)((uint8_t*)&colonies_192B18[v3]));   /* wave 182: 0xBFD2D */
+    v15 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)((uint8_t*)&colonies_192B18[v3])));   /* wave 182: 0xBFD2D */
     v19 = (int16_t)(v15 - *(_WORD *)(3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98 + 50));
     v16 = (char *)GetEString_CDF5C(564);
     sprintf(v20, v16, v19);
@@ -5263,8 +5263,8 @@ LABEL_20:
     return SetColonyScreenHelp_CDB01();
   }
   v8 = (int16_t)colonies_192B18[v3].buildProgress;
-  v18 = (int16_t)GetCurrentBuildCost_E0F95((uint8_t*)&colonies_192B18[v3]) - v8;
-  v9 = GetColonyBuyCost_E1085((int)((uint8_t*)&colonies_192B18[v3]));   /* wave 182: 0xBFCCE */
+  v18 = (int16_t)GetCurrentBuildCost_E0F95(&colonies_192B18[v3]) - v8;
+  v9 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)((uint8_t*)&colonies_192B18[v3])));   /* wave 182: 0xBFCCE */
   v17 = v9;
   v10 = (char *)GetEString_CDF5C(269);
   v11 = sprintf(v20, v10, v17, v18);
@@ -5442,7 +5442,7 @@ LABEL_42:
         v9 = (int16_t)curColony_19F7A8;
         goto LABEL_42;
       }
-      colonies_192B18[curColony_19F7A8].buildProgress = GetCurrentBuildCost_E0F95((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8);
+      colonies_192B18[curColony_19F7A8].buildProgress = GetCurrentBuildCost_E0F95(&colonies_192B18[curColony_19F7A8]);
     }
     sub_8A552(currentPlayer_19999C, 6);
     PlaySoundEffect_147D7(51);

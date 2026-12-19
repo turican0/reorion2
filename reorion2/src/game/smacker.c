@@ -6004,7 +6004,7 @@ int sub_1690F9(int a1, int a2, uint16_t *a3, int a4)
     {
       v7 = v4;
       v6 = a2;
-      GivePlayerTech_E4204(v4, *a3, a4);
+      GivePlayerTech_E4204((type_player *)(uintptr_t)(v4), *a3, a4);
       v4 = v7;
       ++a3;
       LOBYTE(a2) = a2 - 1;

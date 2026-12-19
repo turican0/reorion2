@@ -4,13 +4,13 @@
 /* techs, players, star summaries (0xE412B - 0xE5CD4) */
 
 //----- (000E412B) --------------------------------------------------------
-char IsTechAvailable_E412B(int a1, unsigned int a2)
+char IsTechAvailable_E412B(type_player *a1, unsigned int a2)
 {
   _BOOL1 v2; // bl
   _BOOL1 v3; // zf
 
-  v2 = *(_BYTE *)(a2 + a1 + 279) != 3;
-  if ( *(_BYTE *)(a2 + a1 + 279) == 3 )
+  v2 = *(_BYTE *)(a2 + ((int)(intptr_t)a1) + 279) != 3;
+  if ( *(_BYTE *)(a2 + ((int)(intptr_t)a1) + 279) == 3 )
     return v2;
   if ( a2 < 0x34 )
   {
@@ -23,7 +23,7 @@ char IsTechAvailable_E412B(int a1, unsigned int a2)
     {
       if ( a2 == 42 )
       {
-        v3 = *(_BYTE *)(a1 + 2207) == 0;
+        v3 = a1->traits[0] == 0;
         goto LABEL_17;
       }
       goto LABEL_23;
@@ -36,7 +36,7 @@ char IsTechAvailable_E412B(int a1, unsigned int a2)
   {
     if ( a2 == 65 )
     {
-      v3 = *(_BYTE *)(a1 + 2207) == 4;
+      v3 = a1->traits[0] == 4;
       goto LABEL_17;
     }
 LABEL_23:
@@ -46,13 +46,13 @@ LABEL_23:
   }
   if ( a2 <= 0x4D )
   {
-    v3 = *(_BYTE *)(a1 + 2207) == 6;
+    v3 = a1->traits[0] == 6;
   }
   else
   {
     if ( a2 != 92 )
       goto LABEL_23;
-    v3 = *(_BYTE *)(a1 + 2207) == 2;
+    v3 = a1->traits[0] == 2;
   }
 LABEL_17:
   if ( !v3 )
@@ -75,7 +75,7 @@ char sub_E41DB(unsigned int a1)
 
 
 //----- (000E4204) --------------------------------------------------------
-char GivePlayerTech_E4204(int a1, unsigned int a2, int a3)
+char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3)
 {
   _BOOL1 v5; // zf
   _BYTE *i; // edx
@@ -85,13 +85,13 @@ char GivePlayerTech_E4204(int a1, unsigned int a2, int a3)
   int v11; // [esp+0h] [ebp-8h]
   char v12; // [esp+4h] [ebp-4h]
 
-  *(_BYTE *)(a1 + (int16_t)a2 + 279) = 3;
-  *(_BYTE *)(a1 + 803) = 1;
+  *(_BYTE *)(((int)(intptr_t)a1) + (int16_t)a2 + 279) = 3;
+  a1->unknown803[0] = 1;
   if ( a2 >= 0x5Cu )
   {
     if ( a2 <= 0x5Cu )
     {
-      *(_BYTE *)(a1 + 2207) = 3;
+      a1->traits[0] = 3;
       goto LABEL_29;
     }
     if ( a2 < 0xAAu )
@@ -119,7 +119,7 @@ LABEL_23:
       goto LABEL_23;
     }
 LABEL_28:
-    sub_57112(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
+    sub_57112((a1 - players_197F98));
     UpdatePlayerDriveSpeeds_10038C();
     goto LABEL_29;
   }
@@ -134,69 +134,69 @@ LABEL_28:
   {
     if ( a2 <= 0x2Au )
     {
-      *(_BYTE *)(a1 + 2207) = 1;
+      a1->traits[0] = 1;
       goto LABEL_29;
     }
     if ( a2 < 0x41u )
       goto LABEL_28;
     if ( a2 <= 0x41u )
     {
-      *(_BYTE *)(a1 + 2207) = 5;
+      a1->traits[0] = 5;
     }
     else
     {
       if ( a2 != 77 )
         goto LABEL_28;
-      *(_BYTE *)(a1 + 2207) = 7;
+      a1->traits[0] = 7;
     }
   }
 LABEL_29:
-  UpdatePlayerColonies_E2D72((int16_t)(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753), a3);
-  LOWORD(j) = *(uint8_t *)(a1 + 802);
-  if ( a2 == (_WORD)j && (v8 = *(uint8_t *)(a1 + 801), *(_BYTE *)(a1 + v8 + 196) == 2) )
+  UpdatePlayerColonies_E2D72((int16_t)((a1 - players_197F98)), a3);
+  LOWORD(j) = a1->researchItem;
+  if ( a2 == (_WORD)j && (v8 = a1->researchTopic, *(_BYTE *)(((int)(intptr_t)a1) + v8 + 196) == 2) )
   {
     v12 = 1;
-    if ( g_orion150 && (*(_BYTE *)(a1 + 2229) || *Hook150_Eseg(0x23F0DC)) )   /* 1.50 0E4351: sub_1E2876 */
+    if ( g_orion150 && (a1->traits[22] || *Hook150_Eseg(0x23F0DC)) )   /* 1.50 0E4351: sub_1E2876 */
     {
-      if ( *(_BYTE *)(a1 + 2228) )
-        sub_E408F(a1, v8);
+      if ( a1->traits[21] )
+        sub_E408F(((int)(intptr_t)a1), v8);
       j = 1;
     }
-    if ( g_orion150 ? (*(_BYTE *)(a1 + 2229) || *Hook150_Eseg(0x23F0DC) || (LOBYTE(j) = sub_E41DB(v8), (_BYTE)j))
-                    : (*(_BYTE *)(a1 + 2229) || (LOBYTE(j) = sub_E41DB(v8), (_BYTE)j)) )
+    if ( g_orion150 ? (a1->traits[22] || *Hook150_Eseg(0x23F0DC) || (LOBYTE(j) = sub_E41DB(v8), (_BYTE)j))
+                    : (a1->traits[22] || (LOBYTE(j) = sub_E41DB(v8), (_BYTE)j)) )
     {
       for ( j = 0; j != 8; j += 2 )
       {
-        v11 = *(int16_t *)((char *)&word_17D90E + 23 * *(uint8_t *)(a1 + 801) + j);
-        if ( (int16_t)a2 != v11 && *(_BYTE *)(a1 + v11 + 279) == 1 )
+        v11 = *(int16_t *)((char *)&word_17D90E + 23 * a1->researchTopic + j);
+        if ( (int16_t)a2 != v11 && *(_BYTE *)(((int)(intptr_t)a1) + v11 + 279) == 1 )
         {
           v12 = 0;
-          *(_BYTE *)(a1 + 802) = v11;
+          a1->researchItem = v11;
         }
       }
     }
-    if ( v12 && g_orion150 )   /* 1.50 0E43B9, 0E43BE: sub_1E4833 / 1E285E - a1[801] is kept */
+    if ( v12 && g_orion150 )   /* 1.50 0E43B9, 0E43BE: sub_1E4833 / 1E285E - ((int)(intptr_t)a1)[801] is kept */
     {
-      if ( *(uint8_t *)(a1 + 801) )
-        LOBYTE(j) = sub_E401D(a1, *(uint8_t *)(a1 + 801), 1);
-      *(_BYTE *)(a1 + 48) = 1;
+      if ( a1->researchTopic )
+        LOBYTE(j) = sub_E401D(((int)(intptr_t)a1), a1->researchTopic, 1);
+      a1->researchBreakthrough = 1;
       if ( !*Hook150_Eseg(0x23F0DC) )
-        *(_DWORD *)(a1 + 491) = 0;
+        a1->researchProgress = 0;
     }
     else if ( v12 )
     {
-      LOBYTE(j) = sub_E401D(a1, *(uint8_t *)(a1 + 801), 1);
-      *(_BYTE *)(a1 + 801) = 0;
-      *(_DWORD *)(a1 + 491) = 0;
+      LOBYTE(j) = sub_E401D(((int)(intptr_t)a1), a1->researchTopic, 1);
+      a1->researchTopic = 0;
+      a1->researchProgress = 0;
     }
   }
   else
   {
     v9 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2);
-    if ( *(_BYTE *)(a1 + 2228) )
-      LOBYTE(j) = sub_E408F(a1, *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2));
-    if ( *(_BYTE *)(a1 + v9 + 196) == 2 )
-      LOBYTE(j) = sub_E401D(a1, v9, 1);
+    if ( a1->traits[21] )
+      LOBYTE(j) = sub_E408F(((int)(intptr_t)a1), *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2));
+    if ( *(_BYTE *)(((int)(intptr_t)a1) + v9 + 196) == 2 )
+      LOBYTE(j) = sub_E401D(((int)(intptr_t)a1), v9, 1);
   }
   return j;
 }
@@ -252,7 +252,7 @@ LABEL_21:
     {
       v9 = *(int16_t *)((char *)&word_17D90E + v7);
       if ( v9 > 0 && *(_BYTE *)(a1 + v9 + 279) == 1 )
-        GivePlayerTech_E4204(a1, v9, v8);
+        GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), v9, v8);
       v7 += 2;
     }
     while ( v7 != v8 );
@@ -261,7 +261,7 @@ LABEL_21:
   }
   else
   {
-    GivePlayerTech_E4204(a1, *(uint8_t *)(a1 + 802), a4);
+    GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), *(uint8_t *)(a1 + 802), a4);
   }
 }
 
@@ -373,7 +373,7 @@ void sub_E45FF(int a1)
   {
     v5 -= 361;
     if ( *v5 == (_WORD)v2 && v5[6] )
-      DestroyColony_DCDAC(v5, -1);
+      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), -1);
   }
   v6 = 3953;
   while ( 1 )
@@ -478,7 +478,7 @@ int sub_E481F(char *a1, int a2, int a3)
   v9 = (char *)(v8 + (uint8_t*)colonies_192B18);
   if ( !*(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 6) )
     RecalculateColonyFull_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
-  RecalcPlayerTotals_E2710(3753 * *v9 + (uint8_t*)players_197F98);
+  RecalcPlayerTotals_E2710(&players_197F98[*v9]);
   v10 = 17 * *((int16_t *)a1 + 1);
   v11 = planets_1930D4;
   a1[220] = 0;
@@ -660,8 +660,8 @@ void sub_E4B5F_131( int a1, int a2)
   {
     --v8;
     --v7;
-    if ( *(_BYTE *)(v8 + 279) == 3 && IsTechAvailable_E412B(((int)(intptr_t)v3), v7) )
-      GivePlayerTech_E4204(((int)(intptr_t)v3), v7, v8);
+    if ( *(_BYTE *)(v8 + 279) == 3 && IsTechAvailable_E412B(v3, v7) )
+      GivePlayerTech_E4204(v3, v7, v8);
     if ( v7 <= 0 )
     {
       v9 = &colonies_192B18[numColonies_199996];
@@ -869,7 +869,7 @@ void sub_E4F49(int16_t *a1)
     {
       sub_EE0B0(v9 + (uint8_t*)players_197F98, (int)a1);
       *(_DWORD *)(v1 + 50) += *(int16_t *)(v1 + 178);
-      RecalcPlayerTotals_E2710(v1);
+      RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v1));
       sub_E44E0(v1, (int)a1);
       sub_E4535(v1);
       if ( *(int16_t *)(v1 + 178) < 0 && *(int *)(v1 + 50) < 50 )

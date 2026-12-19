@@ -193,9 +193,9 @@ void UpdateRandomEvents_206A2(int a1)
       switch ( i )
       {
         case 0:
-          GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * randomEventPlayer_19ABA4[9 * i], *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i), a1);
+          GivePlayerTech_E4204(&players_197F98[randomEventPlayer_19ABA4[9 * i]], *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i), a1);
           if ( *(int16_t *)((char *)&word_19ABA9 + 9 * i) )
-            GivePlayerTech_E4204(3753 * randomEventPlayer_19ABA4[9 * i] + (uint8_t*)players_197F98, *(int16_t *)((char *)&word_19ABA9 + 9 * i), a1);
+            GivePlayerTech_E4204(&players_197F98[randomEventPlayer_19ABA4[9 * i]], *(int16_t *)((char *)&word_19ABA9 + 9 * i), a1);
           goto LABEL_54;
         case 1:
           v2 = &planets_1930D4[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)];
@@ -473,7 +473,7 @@ LABEL_93:
                 }
                 v38 = *(int16_t *)(((int)(intptr_t)v37) + 17 * v36);
                 if ( v38 != -1 )
-                  DestroyColony_DCDAC((char *)((uint8_t*)colonies_192B18 + 361 * v38), -1);
+                  DestroyColony_DCDAC(&colonies_192B18[v38], -1);
               }
             }
             v33 = 9 * i;

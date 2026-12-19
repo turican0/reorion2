@@ -430,7 +430,7 @@ LABEL_91:
       v51 = v53;
     }
     if ( !v51 )
-      DestroyColony_DCDAC((char *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878), 1);
+      DestroyColony_DCDAC(&colonies_192B18[combatColony_199878], 1);
   }
   v14 = v79;
   SetAutoFunction_107BA(&v58);
@@ -8705,7 +8705,7 @@ LABEL_13:
         v48 = v50;
       }
       if ( !v48 )
-        DestroyColony_DCDAC((char *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878), 1);
+        DestroyColony_DCDAC(&colonies_192B18[combatColony_199878], 1);
     }
   }
 }

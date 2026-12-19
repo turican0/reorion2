@@ -606,8 +606,8 @@ void StartTradeTreaty_101EE3(int a1, int a2)
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1444) = v7;
   v6 = CalcTradeTreatyIncome_101BA4(v4, v8);   /* wave 184: result was dropped */
   *(_WORD *)(v4 + 2 * (int16_t)v8 + 1460) = v6;
-  RecalcPlayerTotals_E2710(a1);
-  RecalcPlayerTotals_E2710(v4);
+  RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(a1));
+  RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v4));
 }
 
 
@@ -643,8 +643,8 @@ void StartResearchTreaty_101F82(int a1, int a2)
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, (int16_t)v10);
-  RecalcPlayerTotals_E2710(a1);
-  RecalcPlayerTotals_E2710(v9);   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
+  RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(a1));
+  RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v9));   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
 }
 
 

@@ -1157,7 +1157,7 @@ void sub_D0D2F(int16_t *a1)
           & 1) == 0
         && *(uint16_t *)((char *)v8 + 277) < 0xFFFDu )
       {
-        v9 = GetColonyBuyCost_E1085((int)((uint8_t*)colonies_192B18 + 361 * (int16_t)v7));   /* wave 182: 0xD0E2F */
+        v9 = GetColonyBuyCost_E1085(&colonies_192B18[(int16_t)v7]);   /* wave 182: 0xD0E2F */
         v21 = v9;
         v19 = v9;
         if ( v9 > 0 )

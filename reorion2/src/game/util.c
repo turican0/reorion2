@@ -2381,7 +2381,7 @@ LABEL_42:
               v24 = (int16_t)v31;
               if ( *(_BYTE *)(v10 + 279) == 3 )
               {
-                if ( IsTechAvailable_E412B((int)a1, (int16_t)v31) )
+                if ( IsTechAvailable_E412B((type_player *)(uintptr_t)((int)a1), (int16_t)v31) )
                 {
                   v10 = 13 * v24;
                   LOWORD(v10) = *(int16_t *)((char *)&word_17E07F + 13 * v24);
@@ -2514,7 +2514,7 @@ char sub_10119C(int a1, int a2, int a3)
     LOBYTE(v6) = v18;
     if ( *(_BYTE *)((int16_t)v25 + v18 + 279) == 3 )
     {
-      LOBYTE(v6) = IsTechAvailable_E412B(a1, (int16_t)v25);
+      LOBYTE(v6) = IsTechAvailable_E412B((type_player *)(uintptr_t)(a1), (int16_t)v25);
       if ( (_BYTE)v6 )
       {
         v6 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v25);
@@ -2542,7 +2542,7 @@ char sub_10119C(int a1, int a2, int a3)
   if ( v5 >= 0 )
   {
     v24 = v4;
-    GivePlayerTech_E4204(a1, v5, v4);
+    GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), v5, v4);
     if ( v26 )
       sub_100BC5(v4, v20, &v24, v5);
     v8 = v24;

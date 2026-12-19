@@ -5447,7 +5447,7 @@ char sub_DCC83(int a1, int a2);
 // plna signatura: int sub_DCCCC(char *a1);
 int sub_DCCCC(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void DestroyColony_DCDAC(char *a1, int a2);
-void DestroyColony_DCDAC(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void DestroyColony_DCDAC(type_colony *a1, int a2);
 // plna signatura: int sub_DCEBD(char *a1, char *a2, int a3);
 int sub_DCEBD(char *a1, char *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_DD13E(char *a1, char *a2);
@@ -5502,7 +5502,7 @@ void sub_DF546(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argum
 // plna signatura: void sub_DF66F(int a1);
 extern void sub_DF66F();
 // plna signatura: int IsColonyBlockaded_DF8C1(int a1);
-extern int IsColonyBlockaded_DF8C1();
+int IsColonyBlockaded_DF8C1(type_colony *a1);
 // plna signatura: void sub_DF8F0( int a1, char *a2, int a3);
 void sub_DF8F0( int a1, char *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_DFDC6(int a1, int a2, int a3);
@@ -5542,13 +5542,13 @@ extern int sub_E0D98();
 // plna signatura: int GetBuildItemCost_E0DD6(char *a1, int a2);
 int GetBuildItemCost_E0DD6(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int GetCurrentBuildCost_E0F95(int a1);
-extern int GetCurrentBuildCost_E0F95();
+int GetCurrentBuildCost_E0F95(type_colony *a1);
 // plna signatura: int CanCompleteBuildItem_E0FA4(int a1);
 extern int CanCompleteBuildItem_E0FA4();
 // plna signatura: void CalcBuyCost_E1002(char *a1, unsigned int a2, int a3);
 int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty); wave 182: returns ebx */
 // plna signatura: int GetColonyBuyCost_E1085(int a1);
-extern int GetColonyBuyCost_E1085(int a1);
+int GetColonyBuyCost_E1085(type_colony *a1);
 // plna signatura: int BuyColonyProduction_E109D( int a1);
 extern int BuyColonyProduction_E109D();
 // plna signatura: _BOOL1 sub_E10EA( int a1);
@@ -5590,7 +5590,7 @@ extern void sub_E2671();
 // plna signatura: _BOOL1 sub_E26E0(int a1, int a2);
 extern _BOOL1 sub_E26E0();
 // plna signatura: void RecalcPlayerTotals_E2710(int a1);
-extern void RecalcPlayerTotals_E2710();
+void RecalcPlayerTotals_E2710(type_player *a1);
 // plna signatura: void UpdateColony_E2A70( int a1, int a2);
 extern void UpdateColony_E2A70();
 // plna signatura: void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3);
@@ -5622,11 +5622,11 @@ extern int sub_E401D();
 // plna signatura: unsigned int sub_E408F(int a1, int a2);
 extern unsigned int sub_E408F();
 // plna signatura: char IsTechAvailable_E412B(int a1, unsigned int a2);
-extern char IsTechAvailable_E412B();
+char IsTechAvailable_E412B(type_player *a1, unsigned int a2);
 // plna signatura: char sub_E41DB(unsigned int a1);
 extern char sub_E41DB();
 // plna signatura: char GivePlayerTech_E4204(int a1, unsigned int a2, int a3);
-extern char GivePlayerTech_E4204();
+char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3);
 // plna signatura: void sub_E4410(int a1, unsigned int a2, int a3, int a4);
 extern void sub_E4410();
 // plna signatura: void sub_E44E0(int a1, int a2);

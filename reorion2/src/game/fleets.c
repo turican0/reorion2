@@ -2182,7 +2182,7 @@ char sub_72B33(int a1, int a2, int a3)
       if ( v35[(int16_t)k] && !(g_orion150 && Hook150_InList(v35, (int16_t)k, v35[(int16_t)k])) )   /* 1.50 072D79: sub_1E2E7E - no doubles */
       {
         v24 = 13 * (int16_t)v35[(int16_t)k];
-        GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * (int16_t)v38, v35[(int16_t)k], (int)v32);
+        GivePlayerTech_E4204(&players_197F98[(int16_t)v38], v35[(int16_t)k], (int)v32);
         v31 = (int16_t *)v32;
         v25 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
         do

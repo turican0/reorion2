@@ -2826,10 +2826,10 @@ void sub_85FF2_131(int a1)
   v2 = 0;
   while ( 1 )
   {
-    if ( IsTechAvailable_E412B(3753 * currentPlayer_19999C + (uint8_t*)players_197F98, v1) )
+    if ( IsTechAvailable_E412B(&players_197F98[currentPlayer_19999C], v1) )
     {
       ++v2;
-      GivePlayerTech_E4204(3753 * currentPlayer_19999C + (uint8_t*)players_197F98, v1, a1);
+      GivePlayerTech_E4204(&players_197F98[currentPlayer_19999C], v1, a1);
     }
     if ( ++v1 >= 204 )
     {

@@ -470,7 +470,7 @@ LABEL_50:
             if ( v51 <= 0 )
               break;
             v50 = (uint8_t*)colonies_192B18;
-            v51 = IsColonyBlockaded_DF8C1((uint8_t*)colonies_192B18 + 361 * v120[v48]);
+            v51 = IsColonyBlockaded_DF8C1(&colonies_192B18[v120[v48]]);
             if ( !(_BYTE)v51 )
             {
               v10 = (uint8_t*)colonies_192B18;
@@ -522,7 +522,7 @@ LABEL_50:
                 if ( v54 <= 0 )
                   break;
                 v50 = 361 * v120[v48];
-                v54 = IsColonyBlockaded_DF8C1(v50 + (uint8_t*)colonies_192B18);
+                v54 = IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)(v50 + (uint8_t*)colonies_192B18));
                 if ( !(_BYTE)v54 )
                 {
                   v49 = 361 * v120[v48] + (uint8_t*)colonies_192B18;
@@ -925,7 +925,7 @@ LABEL_203:
               v122 = 0;
               goto LABEL_249;
             case 1:
-              if ( (uint8_t)IsColonyBlockaded_DF8C1((int)v147) || (int16_t)sub_CFEDC((int)v147) < 12 )
+              if ( (uint8_t)IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)((int)v147)) || (int16_t)sub_CFEDC((int)v147) < 12 )
               {
                 v123 = 0;
               }
@@ -1021,7 +1021,7 @@ LABEL_203:
                 v124 = 0;
               goto LABEL_249;
             case 3:
-              if ( (uint8_t)IsColonyBlockaded_DF8C1((int)v147) || (int16_t)sub_CFEDC((int)v147) < 15 )
+              if ( (uint8_t)IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)((int)v147)) || (int16_t)sub_CFEDC((int)v147) < 15 )
               {
                 v125 = 0;
               }
@@ -1041,7 +1041,7 @@ LABEL_203:
               }
               goto LABEL_249;
             case 4:
-              if ( (uint8_t)IsColonyBlockaded_DF8C1((int)v147) || (int16_t)sub_CFEDC((int)v147) < 14 )
+              if ( (uint8_t)IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)((int)v147)) || (int16_t)sub_CFEDC((int)v147) < 14 )
                 goto LABEL_247;
               if ( v147[332] )
               {
@@ -1111,7 +1111,7 @@ LABEL_247:
       }
     }
     ServiceAudioTick_FE8BE(v12, v6, v8, (int16_t *)v10);
-    if ( (uint8_t)IsColonyBlockaded_DF8C1(v11) || *(_BYTE *)(v10 + dword_1AA1EC + 5) || v184 )
+    if ( (uint8_t)IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)(v11)) || *(_BYTE *)(v10 + dword_1AA1EC + 5) || v184 )
       break;
 LABEL_28:
     v15 = *(_WORD *)(v11 + 277);
@@ -3573,8 +3573,8 @@ int CompareColoniesByBlockade_D5761(uint8_t *a1, uint8_t *a2)
   int v3; // edx
 
   v2 = &colonies_192B18[*a1];
-  v3 = (uint8_t)IsColonyBlockaded_DF8C1(361 * *a2 + (uint8_t*)colonies_192B18);
-  return v3 - (uint8_t)IsColonyBlockaded_DF8C1(((int)(intptr_t)v2));
+  v3 = (uint8_t)IsColonyBlockaded_DF8C1(&colonies_192B18[*a2]);
+  return v3 - (uint8_t)IsColonyBlockaded_DF8C1(v2);
 }
 
 
@@ -3595,7 +3595,7 @@ int sub_D5795()
     if ( v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !v0->isOutpost )
     {
       *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (int)(v0 - colonies_192B18);
-      if ( (uint8_t)IsColonyBlockaded_DF8C1((int)(intptr_t)v0) )
+      if ( (uint8_t)IsColonyBlockaded_DF8C1(v0) )
         ++word_1AA23A;
       else
         ++word_1AA236;

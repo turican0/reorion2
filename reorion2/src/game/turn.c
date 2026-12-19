@@ -1299,7 +1299,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
       if ( *(_BYTE *)(v7 + 310) )
       {
         v35 = *(int16_t *)((char *)&word_17EB43 + v6);
-        if ( IsTechAvailable_E412B(v33 + (uint8_t*)players_197F98, v35) )
+        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v33 + (uint8_t*)players_197F98), v35) )
         {
           v34 = v36 + 1;
           v9 = v30 / (v36 + 1);
@@ -1310,7 +1310,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
             v25 = players_197F98;
             v36 = v34;
             v8 += 2;
-            GivePlayerTech_E4204(v33 + (uint8_t*)players_197F98, v10, v8);
+            GivePlayerTech_E4204((type_player *)(uintptr_t)(v33 + (uint8_t*)players_197F98), v10, v8);
             if ( v34 == 4 )
               break;
           }
@@ -1333,7 +1333,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
         --v13;
         v29 = players_197F98;
         --v12;
-        if ( *(_BYTE *)(v13 + v28 + (uint8_t*)players_197F98 + 279) == 3 && IsTechAvailable_E412B(v26 + ((int)(intptr_t)v29), v13) )
+        if ( *(_BYTE *)(v13 + v28 + (uint8_t*)players_197F98 + 279) == 3 && IsTechAvailable_E412B((type_player *)(uintptr_t)(v26 + ((int)(intptr_t)v29)), v13) )
           v22[v12] = 1;
       }
       while ( v13 > 0 );
@@ -1356,7 +1356,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
             *(_WORD *)&v23[v14] = v17;
             v14 += 2;
             v36 = v15;
-            GivePlayerTech_E4204(v27 + (uint8_t*)players_197F98, v17, v11);
+            GivePlayerTech_E4204((type_player *)(uintptr_t)(v27 + (uint8_t*)players_197F98), v17, v11);
           }
         }
         --v11;
@@ -1632,7 +1632,7 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
     ++a2;
     *((_WORD *)a1 + 152) += 4;
   }
-  RecalcPlayerTotals_E2710((uint8_t*)players_197F98 + 3753 * *a1);
+  RecalcPlayerTotals_E2710(&players_197F98[*a1]);
   return v6;
 }
 
