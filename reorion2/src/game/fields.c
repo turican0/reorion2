@@ -4116,7 +4116,7 @@ LABEL_234:
           // vyberu rasy (typ 1), zatimco ACCEPT (typ 0) fungoval, protoze
           // tudy vubec nechodi.
           /* wave 183: 11E66C mov word ptr [eax], 1 (sub_16937A was an IDA artifact) */
-          /* 1.50 11E66C: jmp sub_16937A (cave) - word_1998D4 stays 0 while bit 1 of [((uint8_t*)stars_19306C) + 0Eh] is set */
+          /* 1.50 11E66C: jmp sub_16937A (cave) - word_1998D4 stays 0 while bit 1 of [(uint8_t*)stars_19306C + 0Eh] is set */
           *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v47 + 32) =
             !(g_orion150 && (*((uint8_t *)stars_19306C + 14) & 2)
               && PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v47 + 32) == (uint16_t *)(dseg + 0x218D4));

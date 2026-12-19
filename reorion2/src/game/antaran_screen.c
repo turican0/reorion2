@@ -16,7 +16,7 @@ unsigned int sub_14A27()
   sub_14915((int)v3);
   do
   {
-    result = ((uint8_t*)ships_197F9C) + 129 * v0;
+    result = (uint8_t*)ships_197F9C + 129 * v0;
     if ( *(char *)(result + 100) < 5 )
     {
       result = *(char *)(result + 99);
@@ -339,7 +339,7 @@ void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4)
 int sub_150FB(int result)
 {
   int16_t v1; // bx
-  int v2; // eax
+  type_player *v2; // eax
   int v3; // esi
   int16_t v4; // dx
   int16_t v5; // di
@@ -355,9 +355,9 @@ int sub_150FB(int result)
   v1 = result;
   if ( (uint8_t)difficulty_199CB0 >= 3u )
   {
-    v2 = 3753 * (int16_t)result + (uint8_t*)players_197F98;
-    v3 = v2 + 2207;
-    v12 = *(uint8_t *)(v2 + 37);
+    v2 = &players_197F98[(int16_t)result];
+    v3 = ((int)(intptr_t)v2) + 2207;
+    v12 = v2->picture;
     v11 = (uint8_t)difficulty_199CB0 - 3;
     v4 = 0;
     v5 = Hook150_1E053C() - 1;   /* 1.50 01513D */

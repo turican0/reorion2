@@ -17,7 +17,7 @@ int sub_101483(int a1)
 //----- (001014A4) --------------------------------------------------------
 void sub_1014A4(int a1)
 {
-  int v1; // esi
+  type_player *v1; // esi
   int v2; // edi
   int v3; // esi
   int v4; // ebx
@@ -72,9 +72,9 @@ void sub_1014A4(int a1)
     v33 -= 4;
     if ( v29 != v27 )
     {
-      v1 = (uint8_t*)players_197F98;
+      v1 = players_197F98;
       v2 = sub_1026CF(v29, v27);
-      v3 = v32 + v1;
+      v3 = v32 + ((int)(intptr_t)v1);
       v4 = sub_101483(v2);
       v23 = v4;
       if ( v2 )
@@ -267,7 +267,7 @@ void sub_10192B()
   int16_t v0; // cx
   _BYTE *v1; // eax
   int16_t v2; // cx
-  _BYTE *v3; // eax
+  type_player *v3; // eax
   int16_t v4; // cx
   _BYTE v5[8]; // [esp+0h] [ebp-Ch] BYREF
   uint8_t v6; // [esp+8h] [ebp-4h]
@@ -288,9 +288,9 @@ void sub_10192B()
   ShuffleByteArray_FE9B5(v5, v6);
   while ( v2 > 0 )
   {
-    v3 = (_BYTE *)(3753 * (uint8_t)v5[--v2] + (uint8_t*)players_197F98);
-    if ( v3[40] != 100 )
-      sub_100D19(v3);
+    v3 = &players_197F98[(uint8_t)v5[--v2]];
+    if ( v3->objective != 100 )
+      sub_100D19(((_BYTE *)v3));
   }
   v4 = v6;
   ShuffleByteArray_FE9B5(v5, v6);
@@ -332,7 +332,7 @@ char *sub_101A42()
   int16_t v3; // si
   int v4; // ecx
   char *v5; // edx
-  int v6; // edi
+  type_player *v6; // edi
   unsigned int v7; // [esp+4h] [ebp-8h]
 
   for ( i = (uint8_t*)players_197F98 + 3753 * numPlayers_199998; i > (uint8_t*)players_197F98; i -= 3753 )
@@ -366,9 +366,9 @@ char *sub_101A42()
           ++v4;
         }
       }
-      v6 = (uint8_t*)players_197F98;
+      v6 = players_197F98;
       *(_WORD *)(3753 * *result + (uint8_t*)players_197F98 + 1442) += v3;
-      *(_WORD *)(3753 * *result + v6 + 1476) += v4;
+      *(_WORD *)(3753 * *result + ((int)(intptr_t)v6) + 1476) += v4;
     }
   }
   return result;
@@ -642,7 +642,7 @@ void StartResearchTreaty_101F82(int a1, int a2)
   int16_t v3; // cx
   int v4 = 0; // eax
   int v5; // edi
-  int v6; // eax
+  type_player *v6; // eax
   int v7; // edi
   int v8; // esi
   int v9; // ecx
@@ -658,11 +658,11 @@ void StartResearchTreaty_101F82(int a1, int a2)
   LOWORD(v4) = (int16_t)v4 / 2;
   v10 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
   v5 = v4;
-  v6 = (uint8_t*)players_197F98;
+  v6 = players_197F98;
   v7 = -v5;
   *(_BYTE *)(v3 + a1 + 1591) = 1;
   v8 = v3;
-  v9 = v6 + 3753 * v3;
+  v9 = ((int)(intptr_t)v6) + 3753 * v3;
   *(_WORD *)(a1 + 2 * v8 + 1478) = v7;
   *(_WORD *)(a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5(a1, v8);
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
@@ -723,9 +723,9 @@ int sub_10208A()
   uint16_t v1; // si
   uint16_t v2; // di
   int16_t i; // dx
-  _BYTE *v4; // eax
+  type_ship *v4; // eax
   int16_t j; // cx
-  int v6; // ebx
+  type_player *v6; // ebx
   int16_t k; // cx
   int v8; // ebx
   unsigned int v9; // eax
@@ -764,16 +764,16 @@ int sub_10208A()
   memset(v20, 0, 1400);
   for ( i = 0; i < numShips_199994; ++i )
   {
-    v4 = (_BYTE *)(129 * i + ((uint8_t*)ships_197F9C));
-    if ( (char)v4[100] <= 1 )
-      v20[(char)v4[99]] += 10 * (1 << (v4[16] + 1));
+    v4 = &ships_197F9C[i];
+    if ( (char)v4->status <= 1 )
+      v20[(char)(uint8_t)v4->owner] += 10 * (1 << (v4->design.size + 1));
   }
   for ( j = 0; j < numPlayers_199998; ++j )
   {
-    v6 = (uint8_t*)players_197F98 + 3753 * j;
-    v20[j + 700] = *(int16_t *)(v6 + 166) + (g_orion150 ? *(int16_t *)(v6 + 64) : 0);   /* 1.50 102171: sub_1E511C */
+    v6 = &players_197F98[j];
+    v20[j + 700] = (int16_t)v6->totalPop + (g_orion150 ? (int16_t)v6->settlersFreighted : 0);   /* 1.50 102171: sub_1E511C */
     v20[j + 350] = v21[j];
-    v19[j] = *(_DWORD *)(v6 + 548);
+    v19[j] = *(_DWORD *)(((int)(intptr_t)v6) + 548);
     while ( v20[j + 700] / (unsigned int)(uint16_t)v23 > 0xFA )
       ++v23;
     while ( v20[j + 350] / (unsigned int)v1 > 0xFA )

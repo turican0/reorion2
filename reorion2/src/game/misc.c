@@ -8,7 +8,7 @@ int16_t CountPlayerColonies_C5560( int a1)
 {
   int16_t v2; // si
   int16_t i; // dx
-  char *v5; // eax
+  type_colony *v5; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
@@ -16,8 +16,8 @@ int16_t CountPlayerColonies_C5560( int a1)
     return word_1A0694[a1];
   for ( i = 0; i < numColonies_199996; ++i )
   {
-    v5 = (char *)(361 * i + (uint8_t*)colonies_192B18);
-    if ( *v5 == a1 && !v5[6] )
+    v5 = &colonies_192B18[i];
+    if ( (int8_t)v5->owner == a1 && !(int8_t)v5->isOutpost )
       ++v2;
   }
   return v2;
@@ -119,7 +119,7 @@ int sub_C58D1()
 {
   int v0; // ebx
   int16_t i; // dx
-  char *v2; // eax
+  type_colony *v2; // eax
   int v3; // eax
   int result; // eax
   int v5; // edx
@@ -127,8 +127,8 @@ int sub_C58D1()
   v0 = 0;
   for ( i = 0; i < numColonies_199996; ++i )
   {
-    v2 = (char *)((uint8_t*)colonies_192B18 + 361 * i);
-    if ( *v2 == currentPlayer_19999C && !v2[6] )
+    v2 = &colonies_192B18[i];
+    if ( (int8_t)v2->owner == currentPlayer_19999C && !(int8_t)v2->isOutpost )
     {
       v3 = (int16_t)v0++;
       *(_WORD *)(dword_1A08B0 + 2 * v3) = i;

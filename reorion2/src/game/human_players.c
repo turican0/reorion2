@@ -630,7 +630,7 @@ void sub_63156()
 //----- (00063259) --------------------------------------------------------
 int sub_63259(int result, int a2, int *a3, _BYTE *a4, int16_t *a5)
 {
-  int v5; // eax
+  type_planet *v5; // eax
   int16_t v6; // ax
   int v7; // edi
   int16_t v8; // [esp+8h] [ebp-8h]
@@ -647,9 +647,9 @@ int sub_63259(int result, int a2, int *a3, _BYTE *a4, int16_t *a5)
   }
   else
   {
-    v5 = 17 * a2 + (uint8_t*)planets_1930D4;
-    v8 = *(uint8_t *)(v5 + 2);
-    *a3 = (uint16_t)sub_D27A7(v5, (_BYTE *)(3753 * v9 + (uint8_t*)players_197F98));
+    v5 = &planets_1930D4[a2];
+    v8 = v5->star;
+    *a3 = (uint16_t)sub_D27A7(((int)(intptr_t)v5), (_BYTE *)(3753 * v9 + (uint8_t*)players_197F98));
     v6 = sub_63312(v9, a2);
     v7 = dword_19B890;
     *a5 = *a3 * v6 / 100;
@@ -751,7 +751,7 @@ int sub_6341C( int a1, int a2)
   int v5; // eax
   int16_t i; // dx
   int v7; // eax
-  int v8; // eax
+  type_planet *v8; // eax
   int v9; // esi
   int16_t v11; // [esp+4h] [ebp-18h]
   int16_t v12; // [esp+8h] [ebp-14h]
@@ -774,11 +774,11 @@ int sub_6341C( int a1, int a2)
       v7 = *(int16_t *)(4256 * a1 + dword_19B888 + 10 * i + 663);
       if ( v7 > -1 && *(char *)(a2 + v7) == -1 )
       {
-        v8 = 17 * v7 + (uint8_t*)planets_1930D4;
-        v9 = *(uint8_t *)(v8 + 2);
+        v8 = &planets_1930D4[v7];
+        v9 = v8->star;
         v14 = 0;
         if ( *(char *)(dword_19B890 + v9) > -1 )
-          v14 = *(char *)(dword_19B890 + *(uint8_t *)(v8 + 2)) != a1;
+          v14 = *(char *)(dword_19B890 + v8->star) != a1;
         if ( !v14 && *(int16_t *)(288 * v13 + dword_19B884 + 4 * v9) <= v11 )
           v4 = i;
       }
@@ -996,12 +996,12 @@ void sub_638A9()
   int16_t v5; // ax
   int16_t k; // di
   int16_t m; // si
-  int v8; // eax
+  type_planet *v8; // eax
   int v9; // edx
   char v10; // al
-  uint8_t *v11; // eax
-  int v12; // eax
-  int v13; // edx
+  type_planet *v11; // eax
+  type_player *v12; // eax
+  type_planet *v13; // edx
   int16_t v14; // ax
   int16_t n; // cx
   int16_t v16; // ax
@@ -1054,22 +1054,22 @@ void sub_638A9()
       {
         if ( *(char *)(m + dword_19B894) == k )
         {
-          v8 = 17 * m + (uint8_t*)planets_1930D4;
-          v20[0] = 4 - *(_BYTE *)(v8 + 5);
-          v9 = 8 - *(uint8_t *)(v8 + 8);
+          v8 = &planets_1930D4[m];
+          v20[0] = 4 - v8->size;
+          v9 = 8 - v8->climate;
           v26 = 0;
           v10 = v9;
           if ( v9 <= 0 )
             v10 = 0;
           v20[1] = v10;
-          v11 = (uint8_t *)(17 * m + (uint8_t*)planets_1930D4);
-          v20[2] = 4 - v11[10];
+          v11 = &planets_1930D4[m];
+          v20[2] = 4 - v11->minerals;
           v18 = k;
-          if ( v17[k] < v17[(int16_t)v24] && !v11[15] && !stars_19306C[v11[2]].special )
+          if ( v17[k] < v17[(int16_t)v24] && !v11->special && !stars_19306C[v11->star].special )
           {
-            v12 = 3753 * v18 + (uint8_t*)players_197F98;
+            v12 = &players_197F98[v18];
             v22 = 0;
-            if ( m == *(_WORD *)(v12 + 41) && *(_BYTE *)(v12 + 2223) )
+            if ( m == v12->homePlayerId && (uint8_t)v12->traits[16] )
             {
               v25[0] = 0;
             }
@@ -1088,10 +1088,10 @@ void sub_638A9()
             }
             if ( v25[0] > 0 )
             {
-              v13 = (uint8_t*)planets_1930D4 + 17 * m;
-              *(_BYTE *)(v13 + 15) = v25[0];
+              v13 = &planets_1930D4[m];
+              v13->special = v25[0];
               ++v17[k];
-              stars_19306C[*(uint8_t *)(v13 + 2)].special = v25[0];
+              stars_19306C[v13->star].special = v25[0];
             }
             v14 = sub_63CA0(k);   /* 63AAE */
             if ( v14 >= 90 * (int16_t)v21 / 100 )

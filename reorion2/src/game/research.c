@@ -351,7 +351,7 @@ int ShowTechCaptured_10D167(int a1, int a2)
 //----- (0010D1FC) --------------------------------------------------------
 void ShowResearchCompleted_10D1FC( int a1)
 {
-  int v2; // edx
+  type_player *v2; // edx
   uint16_t v3; // si
   int v4; // ecx
   uint16_t v5; // dx
@@ -370,12 +370,12 @@ void ShowResearchCompleted_10D1FC( int a1)
   _BYTE v15[72]; // [esp+100h] [ebp-4Ch] BYREF
   char *v16; // [esp+148h] [ebp-4h]
 
-  v2 = 3753 * a1 + (uint8_t*)players_197F98;
+  v2 = &players_197F98[a1];
   v3 = 0;
-  curPlayerPtr_192BD8 = v2;
-  if ( *(_BYTE *)(v2 + 801) )
+  curPlayerPtr_192BD8 = ((int)(intptr_t)v2);
+  if ( v2->researchTopic )
   {
-    GetResearchFieldName_10F772(*(uint8_t *)(v2 + 801));
+    GetResearchFieldName_10F772(v2->researchTopic);
     v4 = curPlayerPtr_192BD8;
     v5 = 0;
     v16 = (char *)&off_17D904 + 23 * *(uint8_t *)(curPlayerPtr_192BD8 + 801) + 10;

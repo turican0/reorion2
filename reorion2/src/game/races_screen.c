@@ -434,7 +434,7 @@ int16_t sub_10A689(int a1, int a2, int a3)
 //----- (0010A6C0) --------------------------------------------------------
 int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
 {
-  int v3; // edx
+  type_player *v3; // edx
   int v4; // eax
   int v5; // ebx
   int v6; // edx
@@ -483,11 +483,11 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
 
   v34 = a1;   /* wave 181: v34 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = 3753 * a1 + (uint8_t*)players_197F98;
-  curPlayerPtr_192BD8 = v3;
-  if ( *(_BYTE *)(v3 + 40) == 100 )
+  v3 = &players_197F98[a1];
+  curPlayerPtr_192BD8 = ((int)(intptr_t)v3);
+  if ( v3->objective == 100 )
   {
-    strcpy(v36, (char *)dword_197FA0[*(uint8_t *)(v3 + 39)]);
+    strcpy(v36, (char *)dword_197FA0[v3->personality]);
     a3 = v36;
   }
   else
@@ -495,8 +495,8 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
     sprintf(
       v36,
       "%s\r%s",
-      (char *)dword_197FA0[*(uint8_t *)(v3 + 39)],
-      (char *)dword_192210[*(uint8_t *)(v3 + 40)]);
+      (char *)dword_197FA0[v3->personality],
+      (char *)dword_192210[v3->objective]);
   }
   sub_103C23(0, (int)v46);
   ClearFields_11C2F0();
@@ -1311,7 +1311,7 @@ void sub_10BA3D(int a1, int a2)
   int v4; // esi
   int v5; // edx
   int v6; // eax
-  int v7; // ebx
+  type_player *v7; // ebx
   int16_t v8; // ax
   char *v9; // eax
   _DWORD *v10; // eax
@@ -1352,21 +1352,21 @@ void sub_10BA3D(int a1, int a2)
     {
       v6 = (uint8_t)byte_199BA3[v25];
       v18 = (uint8_t)byte_199BA3[v25];
-      v7 = (uint8_t*)players_197F98 + 3753 * v6;
+      v7 = &players_197F98[v6];
       v21 = 0;
       v20 = *(char *)(curPlayerPtr_192BD8 + v6 + 1559) + 100;
       while ( v20 > (uint8_t)byte_183F7E[v21] )
         ++v21;
       *(_DWORD *)(v2 + 50) = (char *)&unk_1AD494 + 15 * v21;
       v8 = (uint8_t)byte_183F64[(int16_t)(v20 - (__CFSHL__(v20 >> 15, 3) + 8 * (v20 >> 15))) >> 3];
-      *(_DWORD *)(v2 + 4) = v7;
+      *(_DWORD *)(v2 + 4) = ((int)(intptr_t)v7);
       *(_WORD *)v2 = v25;
       *(_WORD *)(v2 + 2) = v18;
-      *(_DWORD *)(v2 + 56) = v7 + 1;
-      *(_WORD *)(v2 + 8) = *(uint8_t *)(v7 + 37);
+      *(_DWORD *)(v2 + 56) = ((int)(intptr_t)v7) + 1;
+      *(_WORD *)(v2 + 8) = v7->picture;
       *(_WORD *)(v2 + 46) = v8 + word_18400F[2 * v25] - 6;
       *(_DWORD *)(v2 + 68) = v15;
-      if ( *(_BYTE *)(v7 + 36) )
+      if ( v7->eliminated )
       {
         *(_BYTE *)(v2 + 11) = 1;
       }

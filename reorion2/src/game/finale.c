@@ -222,15 +222,15 @@ char sub_C6052( int a1, int a2, int a3)
 char sub_C60E9( int a1, int a2, int a3)
 {
   int16_t i; // dx
-  int v6; // eax
+  type_ship *v6; // eax
 
   for ( i = 0; i < 500; ++i )
   {
-    v6 = ((uint8_t*)ships_197F9C) + 129 * i;
-    if ( a3 == *(_WORD *)(v6 + 101)
-      && !*(_BYTE *)(v6 + 100)
-      && a1 == *(char *)(v6 + 99)
-      && *(uint8_t *)(v6 + 16) >= a2 )
+    v6 = &ships_197F9C[i];
+    if ( a3 == (uint16_t)v6->star
+      && !v6->status
+      && a1 == v6->owner
+      && v6->design.size >= a2 )
     {
       return 1;
     }

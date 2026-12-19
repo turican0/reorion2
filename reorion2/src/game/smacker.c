@@ -6163,7 +6163,7 @@ int sub_16915C(int result, int a2)
 //----- (00169169) --------------------------------------------------------
 /* vlna 160: a1 je UKAZATEL (volajici predava byte_1975D8), ne int - na x64
    se adresa orezavala. A `*(_DWORD *)(a1 + 2500)` spolehalo na to, ze hned
-   za blokem blk_1975D4 lezi `((uint8_t*)ships_197F9C)` (0x1975D4 + 4 + 2500 = 0x197F9C);
+   za blokem blk_1975D4 lezi `(uint8_t*)ships_197F9C` (0x1975D4 + 4 + 2500 = 0x197F9C);
    v portu jsou to samostatne objekty, takze se cetla smetim. */
 int sub_169169(char *a1, int a2)
 {
@@ -6388,7 +6388,7 @@ int sub_169410(int a1, int a2)
 //----- (0016945B) --------------------------------------------------------
 int sub_16945B(int a1)
 {
-  return (int)(intptr_t)stars_19306C;   /* 0x1784DD + 109455 = ((uint8_t*)stars_19306C) */
+  return (int)(intptr_t)stars_19306C;   /* 0x1784DD + 109455 = (uint8_t*)stars_19306C */
 }
 
 

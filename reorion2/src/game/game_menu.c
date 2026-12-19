@@ -4353,7 +4353,7 @@ void sub_822AF()
 {
   int16_t i; // si
   int16_t v1; // bx
-  int v2; // eax
+  type_star *v2; // eax
   int16_t v3; // ax
   int16_t v4; // dx
   int16_t v5; // bx
@@ -4368,14 +4368,14 @@ void sub_822AF()
   {
     GetStarMapPosition_85B93(i, &v9, &v8);
     v1 = GetMapZoomIndex_79917();
-    v2 = ((uint8_t*)stars_19306C) + 113 * i;
-    if ( *(_BYTE *)(v2 + 22) == 6 )
+    v2 = &stars_19306C[i];
+    if ( v2->spectralClass == 6 )
     {
       v3 = *((_WORD *)v7 + v1);
     }
     else
     {
-      v4 = *(uint8_t *)(v2 + 19);
+      v4 = v2->size;
       v3 = word_1931AC[(int16_t)(v4 + GetMapZoomIndex_79917())];
     }
     v5 = AddCircleField_1146FD(v9, v8, v3 / 2 - 2, &unk_179716, 0);

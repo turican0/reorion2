@@ -780,7 +780,7 @@ void CouncilVoteDialog_1633C()
   int v5; // eax
   int v6; // ebx
   uint16_t v7; // ax
-  int v8; // eax
+  type_player *v8; // eax
   char v9; // dl
   char v10[25]; // [esp+0h] [ebp-1Eh] BYREF
   char v11[25]; // [esp+19h] [ebp-5h] BYREF
@@ -834,17 +834,17 @@ void CouncilVoteDialog_1633C()
   if ( !v7 )
   {
     byte_19A0DC = byte_19A0D8[0];
-    v8 = (uint8_t*)players_197F98 + 3753 * byte_19A0DA;
+    v8 = &players_197F98[byte_19A0DA];
     v9 = byte_19A0D8[0];
     v16 = 1;
 LABEL_18:
-    *(_BYTE *)(v8 + 3697) = v9;
+    v8->unknown3680[17] = v9;
     goto LABEL_21;
   }
   if ( v7 <= 1u )
   {
     byte_19A0DC = byte_19A0D9;
-    v8 = (uint8_t*)players_197F98 + 3753 * byte_19A0DA;
+    v8 = &players_197F98[byte_19A0DA];
     v9 = byte_19A0D9;
     v16 = 2;
     goto LABEL_18;

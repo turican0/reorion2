@@ -17,11 +17,11 @@ void DrawGalaxyMinimap_90C4F(
   int16_t v18; // dx
   char *v19; // eax
   int16_t k; // cx
-  int v21; // ebx
+  type_star *v21; // ebx
   int v22; // eax
   int v23; // eax
   int v24; // edx
-  int v25; // eax
+  type_star *v25; // eax
   int v26; // ebx
   int16_t v27; // dx
   int16_t v28; // ax
@@ -128,34 +128,34 @@ void DrawGalaxyMinimap_90C4F(
 LABEL_61:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9036B je epilog funkce */
     }
-    v21 = 113 * k + ((uint8_t*)stars_19306C);
-    v22 = v41 * *(int16_t *)(v21 + 15);
+    v21 = &stars_19306C[k];
+    v22 = v41 * (int16_t)v21->x;
     v35 = mapScaleMax_1999A0;
     v33 = v22 / mapScaleMax_1999A0;
-    v32 = v41 * *(int16_t *)(v21 + 17) / mapScaleMax_1999A0;
+    v32 = v41 * (int16_t)v21->y / mapScaleMax_1999A0;
     v37 = 10 * v33 / v36 + v15 + a6;
     v35 = a7 + (int16_t)v45;
     v23 = 10 * v32 / v34;
     v24 = v23 + v35;
-    LOWORD(v23) = *(char *)(v21 + 20);
+    LOWORD(v23) = v21->owner;
     v43 = v24;
     v44 = v23;
-    if ( *(_BYTE *)(v21 + 22) == 6 && byte_182ACE )
+    if ( v21->spectralClass == 6 && byte_182ACE )
     {
       a3 = 9;
       goto LABEL_35;
     }
-    v25 = ((uint8_t*)stars_19306C) + 113 * k;
-    if ( *(_BYTE *)(v25 + 22) == 6 )
+    v25 = &stars_19306C[k];
+    if ( v25->spectralClass == 6 )
     {
       a3 = 10;
       goto LABEL_35;
     }
-    if ( !g_orion150 && *(_BYTE *)(v25 + 22) == 5 )   /* 1.50 90EB0: nop */
+    if ( !g_orion150 && v25->spectralClass == 5 )   /* 1.50 90EB0: nop */
       goto LABEL_34;
     if ( (int16_t)v44 > -1 && (int16_t)v44 < 8 )
     {
-      a3 = players_197F98[*(char *)(v25 + 20)].color;
+      a3 = players_197F98[v25->owner].color;
       goto LABEL_35;
     }
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, k) || (unsigned int)(int16_t)v44 >= 0xFFFFFFFE )
@@ -318,7 +318,7 @@ int sub_911D5( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
         _WORD *a9,
         _WORD *a10)
 {
-  int v10; // ebx
+  type_star *v10; // ebx
   int v11; // esi
   int v12; // ecx
   int v13; // ebx
@@ -352,9 +352,9 @@ int sub_911D5( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
     return 0;
   }
   v16 = 506000 / a4 + 1;
-  v10 = 113 * a1 + ((uint8_t*)stars_19306C);
-  v11 = 1000 * *(int16_t *)(v10 + 15) / mapScaleMax_1999A0;
-  v12 = 1000 * *(int16_t *)(v10 + 17) / mapScaleMax_1999A0;
+  v10 = &stars_19306C[a1];
+  v11 = 1000 * (int16_t)v10->x / mapScaleMax_1999A0;
+  v12 = 1000 * (int16_t)v10->y / mapScaleMax_1999A0;
   if ( a8 )
     v13 = 6;
   else

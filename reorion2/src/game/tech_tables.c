@@ -563,7 +563,7 @@ void sub_5E55F( int a1)
   int v5; // edx
   int16_t i; // ax
   int v7; // edx
-  _BYTE *v8; // eax
+  type_player *v8; // eax
   uint8_t v9; // cl
   int16_t v10; // cx
   int v11; // eax
@@ -654,29 +654,29 @@ void sub_5E55F( int a1)
         v7 = word_17D998[i];
         *(_BYTE *)(v7 + 3753 * a1 + (uint8_t*)players_197F98 + 279) = 0;
       }
-      v8 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * a1);
-      v9 = v8[2207];
+      v8 = &players_197F98[a1];
+      v9 = (uint8_t)v8->traits[0];
       if ( v9 < 2u )
       {
         if ( !v9 )
-          v8[321] = 1;
+          v8->techs[42] = 1;
       }
       else if ( v9 <= 2u )
       {
-        v8[371] = 1;
+        v8->techs[92] = 1;
       }
       else if ( v9 >= 4u )
       {
         if ( v9 <= 4u )
         {
-          v8[344] = 1;
+          v8->techs[65] = 1;
         }
         else if ( v9 == 6 )
         {
-          v8[356] = 1;
-          v8[365] = 0;
-          v8[420] = 0;
-          v8[474] = 0;
+          v8->techs[77] = 1;
+          v8->techs[86] = 0;
+          v8->techs[141] = 0;
+          v8->techs[195] = 0;
         }
       }
       v10 = 1;

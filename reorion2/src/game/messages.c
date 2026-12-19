@@ -103,7 +103,7 @@ char DecodeMessage_24ACA(
         goto LABEL_12;
       case -127:
         v54[v37] = 0;
-        v38 = (char *)(113 * v51 + ((uint8_t*)stars_19306C));
+        v38 = (char *)(113 * v51 + (uint8_t*)stars_19306C);
         goto LABEL_12;
       case -126:
         v38 = scratch;

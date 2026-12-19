@@ -2120,14 +2120,14 @@ int sub_9070A( int a1, int a2, int a3, int a4)
 //----- (000907CE) --------------------------------------------------------
 void sub_907CE()
 {
-  int v0; // ebx
+  type_star *v0; // ebx
   int v1; // ecx
   int v2; // ebx
 
   /* wave 184: 9082E jmp 906EA */
-  v0 = ((uint8_t*)stars_19306C) + 113 * selectedStar_199960;
-  v1 = 1000 * *(int16_t *)(v0 + 15) / mapScaleMax_1999A0;
-  v2 = 1000 * *(int16_t *)(v0 + 17) / mapScaleMax_1999A0;
+  v0 = &stars_19306C[selectedStar_199960];
+  v1 = 1000 * (int16_t)v0->x / mapScaleMax_1999A0;
+  v2 = 1000 * (int16_t)v0->y / mapScaleMax_1999A0;
   DrawFrame_1297C3((int16_t)(10 * v1 / 1591 + 306 - 5), (int16_t)(10 * v2 / 2366 + 235 - 5), 11, 12, 1, 113);
 }
 // 19306C: using guessed type int stars_19306C;
@@ -2304,7 +2304,7 @@ int sub_909AF()
 int sub_909FA( int a1, int a2, int a3, int a4)
 {
   int result; // eax
-  int v5; // eax
+  type_star *v5; // eax
   int16_t v6; // ax
   int16_t v7; // bx
   int16_t v8; // dx
@@ -2314,7 +2314,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
   uint16_t v12; // ax
   char *v13; // eax
   char *v14; // esi
-  int v15; // [esp-Ch] [ebp-58h]
+  type_star *v15; // [esp-Ch] [ebp-58h]
   int v16; // [esp-8h] [ebp-54h]
   int v17; // [esp-4h] [ebp-50h]
   char v21[40]; // [esp+10h] [ebp-3Ch] BYREF
@@ -2331,17 +2331,17 @@ int sub_909FA( int a1, int a2, int a3, int a4)
   result = selectedStar_199960;
   if ( selectedStar_199960 > -1 )
   {
-    v5 = ((uint8_t*)stars_19306C) + 113 * selectedStar_199960;
+    v5 = &stars_19306C[selectedStar_199960];
     v24 = 466;
     v23 = 418;
-    if ( *(char *)(v5 + 20) <= -1 || *(char *)(v5 + 20) >= 8 )
+    if ( v5->owner <= -1 || v5->owner >= 8 )
     {
       v7 = 38;
       v8 = 33;
     }
     else
     {
-      v6 = (uint8_t)byte_10010[players_197F98[*(char *)(v5 + 20)].color];
+      v6 = (uint8_t)byte_10010[players_197F98[v5->owner].color];
       if ( v6 == 32 )
       {
         v7 = 22;
@@ -2358,7 +2358,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     SetFontStyle_120BB5(3, (int)v22);
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, selectedStar_199960) || IsPlayerOmniscient_79E06(currentPlayer_19999C) || StarHasContactedColony_78F4B(selectedStar_199960) )
     {
-      v9 = ((uint8_t*)stars_19306C) + 113 * selectedStar_199960;
+      v9 = (uint8_t*)stars_19306C + 113 * selectedStar_199960;
       v10 = *(char *)(currentPlayer_19999C + v9 + 66);
       if ( *(char *)(currentPlayer_19999C + v9 + 66) != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
       {
@@ -2368,24 +2368,24 @@ int sub_909FA( int a1, int a2, int a3, int a4)
           sprintf(
             v21,
             "%s (%s)",
-            (char *)(((uint8_t*)stars_19306C) + 113 * selectedStar_199960),
+            (char *)((uint8_t*)stars_19306C + 113 * selectedStar_199960),
             (char *)(leaders_1930DC + 59 * v10));
         }
         else
         {
           v17 = *(char *)(v11 + 55);
           v16 = leaders_1930DC + 59 * v10;
-          v15 = ((uint8_t*)stars_19306C) + 113 * selectedStar_199960;
+          v15 = &stars_19306C[selectedStar_199960];
           if ( *(_BYTE *)(v11 + 55) == 1 )
             v12 = 146;
           else
             v12 = 147;
           v13 = GetHString_7A990(v12);
-          sprintf(v21, v13, v15, v16, v17);
+          sprintf(v21, v13, ((int)(intptr_t)v15), v16, v17);
         }
         goto LABEL_22;
       }
-      v14 = (char *)(113 * selectedStar_199960 + ((uint8_t*)stars_19306C));
+      v14 = (char *)(113 * selectedStar_199960 + (uint8_t*)stars_19306C);
     }
     else
     {

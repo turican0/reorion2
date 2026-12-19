@@ -321,13 +321,13 @@ int sub_7ABA6(int a1)
 void sub_7ABD7()
 {
   int16_t i; // dx
-  _BYTE *v1; // eax
+  type_player *v1; // eax
 
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * i);
-    if ( v1[40] != 100 && (uint8_t)v1[37] < 0x14u )
-      strcpy(v1 + 21, (char *)dword_192630[(uint8_t)v1[37]]);
+    v1 = &players_197F98[i];
+    if ( v1->objective != 100 && (uint8_t)v1->picture < 0x14u )
+      strcpy(((_BYTE *)v1) + 21, (char *)dword_192630[(uint8_t)v1->picture]);
   }
 }
 // 192630: using guessed type int dword_192630[];

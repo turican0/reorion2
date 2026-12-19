@@ -1493,7 +1493,7 @@ int sub_3A3C3(int16_t *a1, int a2, int a3)
   int16_t v6; // si
   int16_t v7; // bx
   int16_t v8; // di
-  int v9; // eax
+  type_player *v9; // eax
   int16_t v10; // ax
   int v11; // ebx
   int v12; // eax
@@ -1535,14 +1535,14 @@ int sub_3A3C3(int16_t *a1, int a2, int a3)
     byte_199B5F = 1;
     if ( *(_BYTE *)(combatUnits_192864 + 38) == 23 )
       goto LABEL_47;
-    v9 = 3753 * combatDefender_19988E + (uint8_t*)players_197F98;
-    if ( *(_BYTE *)(v9 + 386) == 3 )
+    v9 = &players_197F98[combatDefender_19988E];
+    if ( v9->techs[107] == 3 )
     {
       v10 = *a1 / 2;
     }
     else
     {
-      if ( *(_BYTE *)(v9 + 472) != 3 )
+      if ( v9->techs[193] != 3 )
       {
 LABEL_8:
         if ( (int)Random_1247A0(0x64u) <= *a1 )
@@ -3927,7 +3927,7 @@ int sub_3D2DF(int a1, int a2, int a3)
   int16_t v13; // ax
   int v14; // eax
   int16_t v15; // ax
-  _BYTE *v16; // eax
+  type_player *v16; // eax
   int v17; // ebx
   int16_t v18; // ax
   int v19; // ecx
@@ -4066,8 +4066,8 @@ int sub_3D2DF(int a1, int a2, int a3)
       }
       if ( (int16_t)v49 < 8 )
       {
-        v16 = (_BYTE *)(3753 * (int16_t)v49 + (uint8_t*)players_197F98);
-        if ( v16[439] == 3 )
+        v16 = &players_197F98[(int16_t)v49];
+        if ( v16->techs[160] == 3 )
         {
           v4 -= 70;
 LABEL_35:
@@ -4301,9 +4301,9 @@ LABEL_116:
           }
           return 0;
         }
-        if ( v16[395] != 3 )
+        if ( v16->techs[116] != 3 )
         {
-          if ( v16[460] == 3 )
+          if ( v16->techs[181] == 3 )
             v4 -= 20;
           goto LABEL_35;
         }

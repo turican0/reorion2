@@ -1481,7 +1481,7 @@ void sub_18B79(int a1, int a2)
   GetTradeableTechs_27094(p1, p2, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
   if ( techCnt > 0 && !(g_orion150 && *Hook150_Eseg(0x23F191) == 1) )   /* 1.50 018CC3 */
     flags[6] = 1;
-  if ( g_orion150 && (*(uint8_t *)(((uint8_t*)stars_19306C) + 14) & 4) )   /* 1.50 018CD8: sub_1692C7 */
+  if ( g_orion150 && (*(uint8_t *)((uint8_t*)stars_19306C + 14) & 4) )   /* 1.50 018CD8: sub_1692C7 */
     flags[6] = 0;
   if ( (int16_t)sub_1C417(p2, p1) == 1 )   /* 18CD7 */
     flags[7] = 1;
@@ -1837,7 +1837,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
   char *v10; // edi
   int v11; // edi
   int16_t v12; // ax
-  int v14; // ebx
+  type_player *v14; // ebx
   char *v15; // [esp-4h] [ebp-50h]
   char v20[40]; // [esp+10h] [ebp-3Ch] BYREF
   _BYTE v21[16]; // [esp+38h] [ebp-14h] BYREF
@@ -1883,9 +1883,9 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
   switch ( a1 )
   {
     case 1:
-      v14 = (uint8_t*)players_197F98;
+      v14 = players_197F98;
       players_197F98[currentPlayer_19999C].bc -= a3;
-      *(_DWORD *)(v14 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 50) += a3;
+      *(_DWORD *)(((int)(intptr_t)v14) + 3753 * (uint8_t)diplomacyPartner_19AA66 + 50) += a3;
       break;
     case 2:
       if ( CanGiveStarSystem_E4A09(a4, currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66) == 1 )
@@ -2288,7 +2288,7 @@ int sub_1ABBE( int a1, int a2)
   int v2; // edi
   int v3; // esi
   int16_t v4; // ax
-  int v5; // edx
+  type_player *v5; // edx
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
@@ -2297,10 +2297,10 @@ int sub_1ABBE( int a1, int a2)
   v3 = a1;
   v4 = Random_1247A0(0xDu);
   AddRelationEvent_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
-  v5 = (uint8_t*)players_197F98;
+  v5 = players_197F98;
   result = (uint8_t*)players_197F98 + 3753 * v3;
   *(_BYTE *)(v2 + result + 1823) = 0;
-  *(_BYTE *)(3753 * v2 + v5 + v3 + 1823) = 0;
+  *(_BYTE *)(3753 * v2 + ((int)(intptr_t)v5) + v3 + 1823) = 0;
   return result;
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -2435,7 +2435,7 @@ void sub_1AEB5( int a1, int a2)
   int v4; // eax
   int v5; // edx
   int16_t v6; // bx
-  int v7; // ebx
+  type_player *v7; // ebx
   int v8; // edx
   int v9; // eax
   int v10; // [esp+0h] [ebp-4h]
@@ -2457,17 +2457,17 @@ void sub_1AEB5( int a1, int a2)
   }
   else
   {
-    v7 = 3753 * v3 + (uint8_t*)players_197F98;
+    v7 = &players_197F98[v3];
     if ( *(_BYTE *)(v5 + 1895) )
     {
-      GivePlayerTech_E4204(v7, *(uint8_t *)(v5 + 1895), 3753 * v3);
+      GivePlayerTech_E4204(((int)(intptr_t)v7), *(uint8_t *)(v5 + 1895), 3753 * v3);
     }
     else
     {
       v8 = v4 + 2 * v3;
       if ( *(_WORD *)(v8 + 1911) )
       {
-        *(_DWORD *)(v7 + 50) += *(int16_t *)(v8 + 1911);
+        v7->bc += *(int16_t *)(v8 + 1911);
         *(_DWORD *)(v4 + 50) -= *(int16_t *)(v8 + 1911);
         if ( *(int *)(v4 + 50) < 1 )
           *(_DWORD *)(v4 + 50) = 0;
@@ -3469,7 +3469,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
     LoadLbxMessage_249F9(aJimtext2Lbx, 53, &v1FC[40 * v_di], 40);
     ++v_di;
   }
-  if ( *(int *)(intptr_t)(((uint8_t*)players_197F98) + 3753 * v200 + 50) > 100 )   /* 1BE32 */
+  if ( *(int *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v200 + 50) > 100 )   /* 1BE32 */
   {
     v1C = v_di;
     LoadLbxMessage_249F9(aJimtext2Lbx, 64, &v1FC[40 * v_di], 40);
@@ -3489,7 +3489,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
     v8 = v_r;
     if ( (int16_t)v_r != -1 )
     {
-      sprintf(v1FC, "  %s", (char *)(intptr_t)(((uint8_t*)stars_19306C) + 113 * (int16_t)v_r));
+      sprintf(v1FC, "  %s", (char *)(intptr_t)((uint8_t*)stars_19306C + 113 * (int16_t)v_r));
       if ( gameMode_199F3A == 1 )   /* 1BF26 hot seat */
       {
         OpenDiplomatAnimation_1B881(v204);
@@ -3508,7 +3508,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A192 = (int16_t)v_r;   /* 1BFB2 mov word_192192, dx */
         word_19A194 = 1007;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)(((uint8_t*)players_197F98) + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         ShowWaitingForPlayer_1F34B(v204);
         word_19A196 = -1;
         do
@@ -3541,7 +3541,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         if ( (int16_t)v8 != -1 )
         {
           v_esi = 1;   /* 1C16F */
-          GivePlayerTech_E4204(((uint8_t*)players_197F98) + 3753 * v204, (int16_t)v10, 3753 * v204);
+          GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * v204, (int16_t)v10, 3753 * v204);
         }
         OpenDiplomatAnimation_1B881(v204);
       }
@@ -3552,7 +3552,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         word_19A192 = (int16_t)v10;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1008;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)(((uint8_t*)players_197F98) + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         word_19A196 = -1;
         ShowWaitingForPlayer_1F34B(v204);
         do
@@ -3562,7 +3562,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
           word_19A196 = 0;
         v_esi = word_19A196;   /* 1C23A */
         if ( (int16_t)v_esi == 1 )
-          GivePlayerTech_E4204(((uint8_t*)players_197F98) + 3753 * v204, (int16_t)v10, ((uint8_t*)players_197F98));
+          GivePlayerTech_E4204((uint8_t*)players_197F98 + 3753 * v204, (int16_t)v10, (uint8_t*)players_197F98);
       }
     }
   }
@@ -3597,7 +3597,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         byte_19A191 = (char)v204;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1013;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)(((uint8_t*)players_197F98) + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         word_19A196 = -1;
         ShowWaitingForPlayer_1F34B(v204);
         do
@@ -3868,7 +3868,7 @@ void sub_1C8D9( int a1, int a2)
   char *v4; // edi
   void *v5; // edx
   int v6; // ecx
-  int v7; // eax
+  type_planet *v7; // eax
   int64_t v8; // rax
   char *v9; // edi
   char *v10; // [esp-4h] [ebp-64h] BYREF
@@ -3918,12 +3918,12 @@ void sub_1C8D9( int a1, int a2)
   v15 = 323;
   while ( (int16_t)v12 < word_19AA3A )
   {
-    v7 = (uint8_t*)planets_1930D4 + 17 * (uint8_t)byte_19AA5E[(int16_t)v12];
+    v7 = &planets_1930D4[(uint8_t)byte_19AA5E[(int16_t)v12]];
     v8 = sprintf(
            v11,
            "%s, %s",
-           (char *)dword_192BE0[*(uint8_t *)(v7 + 5)],
-           (char *)dword_18F990[*(uint8_t *)(v7 + 8)]);
+           (char *)dword_192BE0[v7->size],
+           (char *)dword_18F990[v7->climate]);
     if ( (uint8_t)byte_19AA5E[HIDWORD(v8)] == (_WORD)v14 )
     {
       /* vlna 73: puvodne `v10 = v11; v9 = (char *)&v10 + 3;` -
@@ -3959,7 +3959,7 @@ void sub_1C8D9( int a1, int a2)
 int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
 {
   int v6; // edx
-  char *v7; // edx
+  type_colony *v7; // edx
   int16_t v8; // [esp+0h] [ebp-14h]
   int16_t v9; // [esp+Ch] [ebp-8h]
   int16_t i; // [esp+10h] [ebp-4h]
@@ -3979,11 +3979,11 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
         v6 = planets_1930D4[v9].colony;
         if ( v6 != -1 )
         {
-          v7 = (char *)((uint8_t*)colonies_192B18 + 361 * v6);
-          if ( *v7 == a2 )
+          v7 = &colonies_192B18[v6];
+          if ( (int8_t)v7->owner == a2 )
           {
             *(_BYTE *)(a5 + *a4) = v9;
-            if ( v7[319] )
+            if ( (int8_t)v7->buildings[9] )
               *a3 = v9;
             ++*a4;
           }
@@ -4728,7 +4728,7 @@ LABEL_45:
         v43 = *(int16_t *)(3753 * a25 + (uint8_t*)players_197F98 + 2 * a26 + 1663);
 LABEL_38:
         v36 = a24;
-        v37 = (char *)(113 * v43 + ((uint8_t*)stars_19306C));
+        v37 = (char *)(113 * v43 + (uint8_t*)stars_19306C);
         goto LABEL_90;
       case 0x94:
         a24[(int16_t)outlen] = 0;
@@ -4856,14 +4856,14 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   int v21; // eax
   char *v22; // eax
   int16_t v23; // ax
-  int v24; // edx
+  type_player *v24; // edx
   int16_t v25; // dx
   int16_t v26; // ax
   int16_t v27; // si
   int v28; // eax
   int v29; // eax
   int16_t v30; // ax
-  int v31; // edx
+  type_player *v31; // edx
   int16_t *v32; // [esp-4h] [ebp-5FCh]
   int v33[15]; // [esp+0h] [ebp-5F8h] BYREF
   hr_int128_t v34; // [esp+3Ch] [ebp-5BCh]
@@ -5149,10 +5149,10 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             switch ( word_19A192 )
             {
               case 1:
-                v31 = (uint8_t*)players_197F98;
+                v31 = players_197F98;
                 v2 = word_19A196;
                 players_197F98[(uint8_t)byte_19AA67].bc -= word_19A196;
-                *(_DWORD *)(v31 + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A196;
+                *(_DWORD *)(((int)(intptr_t)v31) + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A196;
                 break;
               case 2:
                 v2 = word_19A196;
@@ -5292,9 +5292,9 @@ LABEL_87:
             }
             else
             {
-              v24 = (uint8_t*)players_197F98;
+              v24 = players_197F98;
               players_197F98[(uint8_t)byte_19AA67].bc -= word_19A192;
-              *(_DWORD *)(v24 + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A192;
+              *(_DWORD *)(((int)(intptr_t)v24) + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A192;
               sub_1F17D();
               v25 = 1;
             }
@@ -6119,7 +6119,7 @@ void sub_1FD80()
 {
   int16_t i; // si
   int16_t j; // di
-  int v2; // eax
+  type_player *v2; // eax
   int v3; // eax
   int v4; // edx
   int v5; // ebx
@@ -6140,9 +6140,9 @@ void sub_1FD80()
       if ( *(_BYTE *)(v10 + (uint8_t*)players_197F98 + 36)
         || *(_BYTE *)(v10 + (uint8_t*)players_197F98 + 40) == 100
         || IsEvent9Active_233FA()
-        || (v9 = j, v2 = (uint8_t*)players_197F98 + 3753 * j, *(_BYTE *)(v2 + 40) != 100)
+        || (v9 = j, v2 = &players_197F98[j], v2->objective != 100)
         || i == j
-        || *(_BYTE *)(v2 + 36)
+        || v2->eliminated
         || (v3 = v9 + (uint8_t*)players_197F98 + v10, *(_BYTE *)(v3 + 1412) != 1)
         || *(_BYTE *)(v3 + 1429) != 1 )
       {
@@ -6228,7 +6228,7 @@ void sub_1FFED()
 {
   int16_t i; // cx
   int16_t j; // bx
-  int v2; // edi
+  type_player *v2; // edi
   uint8_t v3; // al
 
   for ( i = 0; i < numPlayers_199998; ++i )
@@ -6237,10 +6237,10 @@ void sub_1FFED()
     {
       if ( i != j && !players_197F98[j].eliminated )
       {
-        v2 = 3753 * i + (uint8_t*)players_197F98;
-        if ( !*(_BYTE *)(v2 + 36) )
+        v2 = &players_197F98[i];
+        if ( !v2->eliminated )
         {
-          v3 = *(_BYTE *)(j + v2 + 2199);
+          v3 = *(_BYTE *)(j + ((int)(intptr_t)v2) + 2199);
           if ( v3 )
           {
             if ( v3 <= 1u )

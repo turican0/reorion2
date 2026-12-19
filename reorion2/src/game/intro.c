@@ -258,9 +258,9 @@ void sub_252A7(int a1)
 {
   int v_bp[4] = { 0 };   /* 252A7 enter 10h: [ebp-10h..-4] - Hex-Rays took ebp for a1 */
   int16_t i; // bx
-  int v2; // eax
+  type_player *v2; // eax
   int16_t j; // cx
-  int v4; // eax
+  type_player *v4; // eax
   int v5; // eax
   int v6; // edx
   signed int v7; // edx
@@ -280,15 +280,15 @@ void sub_252A7(int a1)
   sub_2670A();
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v2 = 3753 * i + (uint8_t*)players_197F98;
-    if ( *(_BYTE *)(v2 + 40) != 100 && !*(_BYTE *)(v2 + 2226) && stardate_192FD8 % numPlayers_199998 == i )
+    v2 = &players_197F98[i];
+    if ( v2->objective != 100 && !(uint8_t)v2->traits[19] && stardate_192FD8 % numPlayers_199998 == i )
     {
       for ( j = 0; j < numPlayers_199998; ++j )
       {
         if ( j != i )
         {
-          v4 = (uint8_t*)players_197F98 + 3753 * j;
-          if ( *(_BYTE *)(v4 + 40) != 100 && !*(_BYTE *)(v4 + 2226) )
+          v4 = &players_197F98[j];
+          if ( v4->objective != 100 && !(uint8_t)v4->traits[19] )
           {
             v5 = j + (uint8_t*)players_197F98 + 3753 * i;
             if ( *(_BYTE *)(v5 + 1412) )

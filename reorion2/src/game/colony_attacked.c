@@ -345,11 +345,11 @@ int sub_B4EF6( int a1,
   int v14; // eax
   int v15; // eax
   int v16; // eax
-  int v17; // eax
+  type_colony *v17; // eax
   int v18; // ebx
   int16_t v19; // ax
   _BYTE *v20; // eax
-  int v21; // eax
+  type_colony *v21; // eax
   int v23; // [esp-8h] [ebp-58h]
   _WORD v25[10]; // [esp+10h] [ebp-40h] - 10 words (B4F08: movsd x5 from byte_B4D47)
   int v28; // [esp+24h] [ebp-2Ch]
@@ -489,8 +489,8 @@ LABEL_39:
       {
         if ( !(_WORD)a2 )
         {
-          v17 = 361 * a1 + (uint8_t*)colonies_192B18;
-          if ( *(_BYTE *)(v17 + 224) != 0xFF && (int16_t)v11 < *(uint8_t *)(v17 + 224) )
+          v17 = &colonies_192B18[a1];
+          if ( (uint8_t)v17->maxFarms != 0xFF && (int16_t)v11 < (uint8_t)v17->maxFarms )
           {
             sub_C0B09();
             while ( (int16_t)v11 < (uint8_t)colonies_192B18[a1].maxFarms )
@@ -514,9 +514,9 @@ LABEL_39:
       {
         if ( !(_WORD)a2 )
         {
-          v21 = (uint8_t*)colonies_192B18 + 361 * a1;
-          if ( *(_BYTE *)(v21 + 224) != 0xFF )
-            LOWORD(v11) = *(uint8_t *)(v21 + 224);
+          v21 = &colonies_192B18[a1];
+          if ( (uint8_t)v21->maxFarms != 0xFF )
+            LOWORD(v11) = (uint8_t)v21->maxFarms;
         }
       }
       sub_B4E64(a4, a6, v11, 30);
@@ -678,7 +678,7 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   int v10; // ebx
   int v11; // eax
   int16_t v12; // ax
-  int v13; // eax
+  type_colony *v13; // eax
   int v14; // eax
   int v15 = 0; // edx
   int v16; // ecx
@@ -775,8 +775,8 @@ LABEL_8:
     v12 = 0;
   v59 = abs16(v12) / 10;
   v61 = abs16(v12) % 10;
-  v13 = 361 * v58 + (uint8_t*)colonies_192B18;
-  if ( *(char *)(v13 + 2 * a2 + 243) >= 0 && (*(_BYTE *)(v13 + 240) && a2 == 1 ? (v14 = 0) : (v14 = 1), v14) )
+  v13 = &colonies_192B18[v58];
+  if ( *(char *)(((int)(intptr_t)v13) + 2 * a2 + 243) >= 0 && (v13->industryConsumption && a2 == 1 ? (v14 = 0) : (v14 = 1), v14) )
   {
     LOWORD(v63) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) / 10;
     LOWORD(v15) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) % 10;

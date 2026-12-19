@@ -242,7 +242,7 @@ unsigned int CalcShipFirepowerVsShields_5EF17( int a1, int a2)
 unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
 {
   int v3; // edi
-  int v4; // eax
+  type_ship *v4; // eax
   int v5; // esi
   int16_t v6; // bx
   int v7 = 0; // eax
@@ -281,13 +281,13 @@ unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
   v29 = a2;
   v3 = a1;
   HIWORD(a2) = HIWORD(ships_197F9C);
-  v4 = ((uint8_t*)ships_197F9C) + 129 * a1;
+  v4 = &ships_197F9C[a1];
   v5 = 0;
-  v31 = v4;
-  v6 = *(char *)(v4 + 99);
+  v31 = ((int)(intptr_t)v4);
+  v6 = v4->owner;
   if ( byte_199CB4 )
   {
-    LOWORD(a2) = word_17FE00[11 * (int16_t)GetBestComputer_5680D(*(char *)(v4 + 99))];
+    LOWORD(a2) = word_17FE00[11 * (int16_t)GetBestComputer_5680D(v4->owner)];
     if ( v6 < 8 )
     {
       HIWORD(v7) = HIWORD(players_197F98);
@@ -364,9 +364,9 @@ LABEL_43:
       {
         v25 = 129 * a1;
         v26 = sub_5F2F6(a1, v23, 100, v25);
-        LOWORD(v26) = v26 - *(_WORD *)(v25 + ((uint8_t*)ships_197F9C) + 125);
+        LOWORD(v26) = v26 - *(_WORD *)(v25 + (uint8_t*)ships_197F9C + 125);
         if ( !byte_199CB4 )
-          LOWORD(v26) = v26 - *(_WORD *)(v25 + ((uint8_t*)ships_197F9C) + 123);
+          LOWORD(v26) = v26 - *(_WORD *)(v25 + (uint8_t*)ships_197F9C + 123);
         v37 = v26;
         if ( (int16_t)v26 > 100 )
           v27 = (((int16_t)v26 - 100 - (__CFSHL__(((int16_t)v26 - 100) >> 31, 2) + 4 * (((int16_t)v26 - 100) >> 31))) >> 2)
@@ -451,7 +451,7 @@ int sub_5F2C3( int a1, int a2, int a3, int a4)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 129 * a1;
   v5 = sub_5F2F6(a1, v4, a3, a4);
-  v6 = v4 + ((uint8_t*)ships_197F9C);
+  v6 = v4 + (uint8_t*)ships_197F9C;
   HIWORD(v7) = HIWORD(v5);
   LOWORD(v7) = v5 - *(_WORD *)(v6 + 125);
   if ( !byte_199CB4 )
@@ -475,16 +475,16 @@ int sub_5F2F6( int a1, int a2, int a3, int a4)
   if ( byte_199CB4 )
   {
     v4 = 129 * a1;
-    v5 = 36 * *(uint8_t *)(v4 + ((uint8_t*)ships_197F9C) + 16);
+    v5 = 36 * *(uint8_t *)(v4 + (uint8_t*)ships_197F9C + 16);
     LOWORD(v5) = *(int16_t *)((char *)word_180038 + v5);
     /* PORT (vlna 101): asm dela `call GetBestArmor_5685F / test ax, ax` a o kus dal
        `call GetBestArmor_5685F / ... 15 * ax`. IDA obe navratove hodnoty ZAHODILA a
        nechala neinicializovane `v6`/`v7`; s nimi vychazelo `v20 = 0` a
        volajici `sub_702EA` pak delil nulou (obrazovka FLEETS). */
-    v6 = GetBestArmor_5685F(*(char *)(v4 + ((uint8_t*)ships_197F9C) + 99));
+    v6 = GetBestArmor_5685F(*(char *)(v4 + (uint8_t*)ships_197F9C + 99));
     if ( v6 > 0 )
     {
-      v7 = GetBestArmor_5685F(*(char *)(v4 + ((uint8_t*)ships_197F9C) + 99));
+      v7 = GetBestArmor_5685F(*(char *)(v4 + (uint8_t*)ships_197F9C + 99));
       return (int16_t)v5 + (int16_t)v5 * *(int16_t *)((char *)&word_17F642 + 15 * v7) / 100;
     }
   }
@@ -557,17 +557,17 @@ _WORD *sub_5F379(int a1, int a2)
   {
     for ( i = 0; i < 8; ++i )
     {
-      v10 = 8 * i + ((uint8_t*)ships_197F9C) + 129 * (int16_t)a1;
+      v10 = 8 * i + (uint8_t*)ships_197F9C + 129 * (int16_t)a1;
       if ( *(int16_t *)(v10 + 28) > 0 )
       {
         v11 = 28 * *(int16_t *)(v10 + 28);
         if ( byte_17F80F[v11] && byte_17F80F[v11] != 2 )
           v12 = word_17F819[v11 / 2];
         else
-          v12 = word_17F819[14 * *(int16_t *)(129 * (int16_t)a1 + ((uint8_t*)ships_197F9C) + 8 * i + 28)] / 2;
+          v12 = word_17F819[14 * *(int16_t *)(129 * (int16_t)a1 + (uint8_t*)ships_197F9C + 8 * i + 28)] / 2;
         for ( j = 0; j < 4; ++j )
         {
-          v24 = *(uint8_t *)(129 * (int16_t)a1 + ((uint8_t*)ships_197F9C) + 8 * i + 31);
+          v24 = *(uint8_t *)(129 * (int16_t)a1 + (uint8_t*)ships_197F9C + 8 * i + 31);
           if ( v24 * (v12 - *((int16_t *)v20 + j)) <= 0 )
             v25 = 0;
           else
@@ -707,27 +707,27 @@ int sub_5F64C(int a1, int a2)
 //----- (0005F747) --------------------------------------------------------
 int sub_5F747( int a1, int a2)
 {
-  char *v3; // eax
+  type_colony *v3; // eax
   int v4; // ebx
   int v5; // eax
-  char *v6; // eax
+  type_colony *v6; // eax
   int v7; // eax
-  char *v8; // eax
+  type_colony *v8; // eax
   int v9; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v3 = (char *)((uint8_t*)colonies_192B18 + 361 * a1);
+  v3 = &colonies_192B18[a1];
   v4 = 0;
-  if ( v3[336] )
+  if ( (int8_t)v3->buildings[26] )
   {
-    v5 = sub_5F524(*v3, a2);   /* wave 182: result was dropped */
+    v5 = sub_5F524((int8_t)v3->owner, a2);   /* wave 182: result was dropped */
     v4 = v5;
   }
-  v6 = (char *)(361 * a1 + (uint8_t*)colonies_192B18);
-  if ( v6[337] )
+  v6 = &colonies_192B18[a1];
+  if ( (int8_t)v6->buildings[27] )
   {
-    v7 = sub_5F5A3(*v6, a2);   /* wave 182: result was dropped */
+    v7 = sub_5F5A3((int8_t)v6->owner, a2);   /* wave 182: result was dropped */
     v4 += v7;
   }
   if ( colonies_192B18[a1].buildings[42] )
@@ -737,10 +737,10 @@ int sub_5F747( int a1, int a2)
     else
       v4 += 500;
   }
-  v8 = (char *)((uint8_t*)colonies_192B18 + 361 * a1);
-  if ( v8[357] )
+  v8 = &colonies_192B18[a1];
+  if ( (int8_t)v8->buildings[47] )
   {
-    v9 = sub_5F64C(*v8, a2);   /* wave 182: result was dropped */
+    v9 = sub_5F64C((int8_t)v8->owner, a2);   /* wave 182: result was dropped */
     v4 += v9;
   }
   if ( (uint16_t)v4 > 0xFA00u )
@@ -754,22 +754,22 @@ int sub_5F747( int a1, int a2)
 //----- (0005F804) --------------------------------------------------------
 int sub_5F804( int a1, int a2)
 {
-  _BYTE *v2; // eax
+  type_colony *v2; // eax
   int16_t v3; // dx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 184: edx -> ecx -> ebx of sub_5EB72 */
-  v2 = (_BYTE *)(361 * a1 + (uint8_t*)colonies_192B18);
+  v2 = &colonies_192B18[a1];
   v3 = -1;
-  if ( v2[350] )
+  if ( v2->buildings[40] )
   {
     v3 = 1;
   }
-  else if ( v2[318] )
+  else if ( v2->buildings[8] )
   {
     v3 = 2;
   }
-  else if ( v2[351] )
+  else if ( v2->buildings[41] )
   {
     v3 = 3;
   }
@@ -855,13 +855,13 @@ _BOOL1 sub_5F927()
 //----- (0005F968) --------------------------------------------------------
 int sub_5F968( int a1)
 {
-  _BYTE *v1; // eax
+  type_player *v1; // eax
   int v2; // edx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * a1);
+  v1 = &players_197F98[a1];
   v2 = 0;
-  if ( v1[345] == 3 || v1[310] == 3 || v1[362] == 3 )
+  if ( v1->techs[66] == 3 || v1->techs[31] == 3 || v1->techs[83] == 3 )
     return 1;
   return v2;
 }
@@ -871,13 +871,13 @@ int sub_5F968( int a1)
 //----- (0005F9A0) --------------------------------------------------------
 int sub_5F9A0( int a1)
 {
-  _BYTE *v1; // eax
+  type_player *v1; // eax
   int v2; // edx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * a1);
+  v1 = &players_197F98[a1];
   v2 = 0;
-  if ( v1[359] == 3 || v1[339] == 3 || v1[309] == 3 || v1[453] == 3 || v1[419] == 3 )
+  if ( v1->techs[80] == 3 || v1->techs[60] == 3 || v1->techs[30] == 3 || v1->techs[174] == 3 || v1->techs[140] == 3 )
     return 1;
   return v2;
 }

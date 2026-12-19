@@ -64,7 +64,7 @@ int sub_AF7B4(int a1, int a2, int a3)
 {
   int v3; // eax
   int16_t v4; // cx
-  int v5; // eax
+  type_ship *v5; // eax
   int v6; // esi
   int v7; // eax
   int v8; // edx
@@ -100,8 +100,8 @@ int sub_AF7B4(int a1, int a2, int a3)
   v4 = *(uint8_t *)((uint8_t*)planets_1930D4 + v3 + 2);
   while ( (int16_t)v21 < 500 )
   {
-    v5 = 129 * (int16_t)v21 + ((uint8_t*)ships_197F9C);
-    if ( *(char *)(v5 + 99) == v18 && (*(_BYTE *)(v5 + 100) == 5 || numShips_199994 <= (int16_t)v21) )
+    v5 = &ships_197F9C[(int16_t)v21];
+    if ( v5->owner == v18 && (v5->status == 5 || numShips_199994 <= (int16_t)v21) )
       break;
     ++v21;
   }
@@ -114,15 +114,15 @@ int sub_AF7B4(int a1, int a2, int a3)
   if ( numShips_199994 <= (int16_t)v21 )
     numShips_199994 = v21 + 1;
   v6 = 129 * (int16_t)v21;
-  memset(v6 + ((uint8_t*)ships_197F9C), 0, 129);
+  memset(v6 + (uint8_t*)ships_197F9C, 0, 129);
   v20 = 3753 * v18;
-  Hook150_1E0F84((_BYTE *)(v6 + ((uint8_t*)ships_197F9C)), (_BYTE *)(v20 + (uint8_t*)players_197F98 + 806 + 99 * a2), 0x63u, v20);   /* 1.50 AF895 */
-  v7 = v6 + ((uint8_t*)ships_197F9C);
+  Hook150_1E0F84((_BYTE *)(v6 + (uint8_t*)ships_197F9C), (_BYTE *)(v20 + (uint8_t*)players_197F98 + 806 + 99 * a2), 0x63u, v20);   /* 1.50 AF895 */
+  v7 = v6 + (uint8_t*)ships_197F9C;
   *(_BYTE *)(v7 + 99) = v18;
   *(_BYTE *)(v7 + 93) = v18;
   v8 = 113 * v4;
   *(_WORD *)(v7 + 101) = v4;
-  v9 = ((uint8_t*)stars_19306C);
+  v9 = (uint8_t*)stars_19306C;
   *(_BYTE *)(v7 + 100) = 0;
   *(_WORD *)(v7 + 103) = *(_WORD *)(v9 + v8 + 15);
   LOWORD(v8) = *(_WORD *)(v9 + v8 + 17);
@@ -136,16 +136,16 @@ int sub_AF7B4(int a1, int a2, int a3)
     sprintf(v19, v10, (char *)(intptr_t)v14, v16);
     if ( strlen(v19) >= 0xF )
     {
-      v17 = *(int16_t *)(v20 + (uint8_t*)players_197F98 + 2 * *(uint8_t *)(v6 + ((uint8_t*)ships_197F9C) + 16) + 1400);
-      v15 = v6 + ((uint8_t*)ships_197F9C);
+      v17 = *(int16_t *)(v20 + (uint8_t*)players_197F98 + 2 * *(uint8_t *)(v6 + (uint8_t*)ships_197F9C + 16) + 1400);
+      v15 = v6 + (uint8_t*)ships_197F9C;
       v11 = (char *)GetEString_CDF5C(72);
       sprintf(v19, v11, (char *)(intptr_t)v15, v17);
       if ( strlen(v19) >= 0xF )
-        strcpy(v19, (char *)(((uint8_t*)ships_197F9C) + v6));
+        strcpy(v19, (char *)((uint8_t*)ships_197F9C + v6));
     }
     v12 = 129 * (int16_t)v21;
-    strcpy((char *)(v12 + ((uint8_t*)ships_197F9C)), v19);
-    ++*(_WORD *)((uint8_t*)players_197F98 + 3753 * v18 + 2 * *(uint8_t *)(v12 + ((uint8_t*)ships_197F9C) + 16) + 1400);
+    strcpy((char *)(v12 + (uint8_t*)ships_197F9C), v19);
+    ++*(_WORD *)((uint8_t*)players_197F98 + 3753 * v18 + 2 * *(uint8_t *)(v12 + (uint8_t*)ships_197F9C + 16) + 1400);
   }
   return v21;
 }
@@ -529,7 +529,7 @@ void sub_AFF9E()
   int v4; // eax
   char v5; // al
   int v6; // eax
-  int v7; // eax
+  type_player *v7; // eax
   int v8; // eax
   int v9; // eax
   char *v10; // eax
@@ -573,10 +573,10 @@ void sub_AFF9E()
       word_18283C[v6] = -15;
     }
   }
-  v7 = (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner;
-  if ( *(int16_t *)(v7 + 804) > 0 && *(_BYTE *)(v7 + 1440) )
+  v7 = &players_197F98[(int8_t)colonies_192B18[curColony_19F7A8].owner];
+  if ( *(int16_t *)(((int)(intptr_t)v7) + 804) > 0 && v7->unknown1420[20] )
   {
-    if ( *(_BYTE *)(v7 + 320) == 3 )
+    if ( v7->techs[41] == 3 )
     {
       v8 = word_1828A8++;
       word_18283C[v8] = -12;
@@ -874,7 +874,7 @@ void sub_B0663()
   int v0; // eax
   int16_t v1; // si
   int v2; // eax
-  _BYTE *v3; // eax
+  type_colony *v3; // eax
   int v4; // eax
   int v5; // edx
   char v6; // al
@@ -904,7 +904,7 @@ void sub_B0663()
     v2 = word_18283C[v1];
     if ( v2 > -100
       && v2 <= -50
-      && ((v3 = (_BYTE *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18), v3[350]) || v3[351] || v3[318] ? (v4 = 0) : (v4 = 1),
+      && ((v3 = &colonies_192B18[curColony_19F7A8], v3->buildings[40]) || v3->buildings[41] || v3->buildings[8] ? (v4 = 0) : (v4 = 1),
           v4
        && *(_BYTE *)(-99 * (word_18283C[v1] + 50) + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 822) >= 2u
        && byte_1827BF != 1)
@@ -1226,7 +1226,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
     if ( *(int16_t *)(a1 + 116) > (g_orion150 ? -1 : 0) )   /* 1.50 B0D61: jge */
     {
       strcpy(v64, (char *)FormatLeaderTitle_97588(*(_WORD *)(a1 + 116), 0));
-      strcpy(v63, (char *)sub_753F2((a1 - ((uint8_t*)ships_197F9C)) / 129));
+      strcpy(v63, (char *)sub_753F2((a1 - (uint8_t*)ships_197F9C) / 129));
       v52 = v63;
       v49 = (int16_t *)v64;
       v48 = a1;
@@ -1235,7 +1235,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
     else
     {
       v52 = (char *)&unk_179D8A;
-      v49 = sub_753F2((a1 - ((uint8_t*)ships_197F9C)) / 129);
+      v49 = sub_753F2((a1 - (uint8_t*)ships_197F9C) / 129);
       v48 = a1;
       v8 = 79;
     }
@@ -1472,13 +1472,13 @@ void sub_B13A0(int a1)
   {
     v3 = 129 * (int16_t)v1;
     SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
-    Print_1212B3(306, 21, v3 + ((uint8_t*)ships_197F9C));
+    Print_1212B3(306, 21, v3 + (uint8_t*)ships_197F9C);
     v4 = 2;
     SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
     SetFontCharSpacing_120E8C(1);
     sub_120E60(2);
     PrintBuildItemCosts_B3B56(curColony_19F7A8, v2, &v4);
-    sub_B124A(v3 + ((uint8_t*)ships_197F9C));
+    sub_B124A(v3 + (uint8_t*)ships_197F9C);
   }
   sub_BAAC5(244, 56, v1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAFDE3 je epilog funkce */
@@ -1883,7 +1883,7 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
 {
   int16_t result; // ax
   int v4; // eax
-  int v5; // ecx
+  type_ship *v5; // ecx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
@@ -1893,9 +1893,9 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
     if ( result <= -100 )
     {
       v4 = 129 * (int16_t)-(int16_t)(result + 100);
-      v5 = ((uint8_t*)ships_197F9C);
-      *(_BYTE *)(((uint8_t*)ships_197F9C) + v4 + 100) = 5;
-      *(_WORD *)(v5 + v4 + 101) = -1;
+      v5 = ships_197F9C;
+      *(_BYTE *)((uint8_t*)ships_197F9C + v4 + 100) = 5;
+      *(_WORD *)(((int)(intptr_t)v5) + v4 + 101) = -1;
     }
     return sub_B20ED(a1, a2);
   }
@@ -1914,14 +1914,14 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
   int v4; // eax
   int16_t v5; // ax
   int v6; // eax
-  int v7; // edx
+  type_ship *v7; // edx
   int v8; // eax
   int v9; // eax
   int16_t v10; // si
   int v11; // eax
   int16_t v12; // ax
   int v13; // edx
-  int v14; // eax
+  type_ship *v14; // eax
   int v15; // eax
   int16_t v16; // ax
 
@@ -1933,7 +1933,7 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
   {
     if ( result <= -100 )
     {
-      if ( *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (result + 100) + 100) == 4 )
+      if ( *(_BYTE *)((uint8_t*)ships_197F9C - 129 * (result + 100) + 100) == 4 )
       {
         v4 = GetEString_CDF5C(531);
         v5 = ConfirmDialog_77658(v4);   /* wave 182: YES/NO answer was dropped */
@@ -1943,9 +1943,9 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
       if ( !WordArrayContains_C5A84(word_1828AC[v1], 361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 277, 0xEu) )
       {
         v6 = 129 * (int16_t)-(int16_t)(word_1828AC[v1] + 100);
-        v7 = ((uint8_t*)ships_197F9C);
-        *(_BYTE *)(((uint8_t*)ships_197F9C) + v6 + 100) = 5;
-        *(_WORD *)(v7 + v6 + 101) = -1;
+        v7 = ships_197F9C;
+        *(_BYTE *)((uint8_t*)ships_197F9C + v6 + 100) = 5;
+        *(_WORD *)(((int)(intptr_t)v7) + v6 + 101) = -1;
       }
       DeactivateAutoFunction_119281();
       v9 = AssignAutoFunction_1191CA((int)DrawBuildListScreen_B3CF7, 1);
@@ -1957,14 +1957,14 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
       v10 = word_1828AC[--v1];
       if ( v10 <= -100 )
       {
-        if ( *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), (int16_t)v12) )   /* wave 184: B1EC0 test ax, ax */
+        if ( *(_BYTE *)((uint8_t*)ships_197F9C - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), (int16_t)v12) )   /* wave 184: B1EC0 test ax, ax */
         {
           if ( !WordArrayContains_C5A84(v10, (uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 277, 0xEu) )
           {
             v13 = 129 * (int16_t)-(int16_t)(v10 + 100);
-            v14 = ((uint8_t*)ships_197F9C);
-            *(_BYTE *)(v13 + ((uint8_t*)ships_197F9C) + 100) = 5;
-            *(_WORD *)(v13 + v14 + 101) = -1;
+            v14 = ships_197F9C;
+            *(_BYTE *)(v13 + (uint8_t*)ships_197F9C + 100) = 5;
+            *(_WORD *)(v13 + ((int)(intptr_t)v14) + 101) = -1;
           }
           DeactivateAutoFunction_119281();
           v15 = AssignAutoFunction_1191CA((int)DrawBuildListScreen_B3CF7, 1);
@@ -2056,7 +2056,7 @@ int sub_B20ED( int a1, int a2)
 {
   int16_t i; // cx
   int v4; // eax
-  int v5; // eax
+  type_colony *v5; // eax
   int result; // eax
 
   do
@@ -2066,9 +2066,9 @@ int sub_B20ED( int a1, int a2)
       v4 = 2 * i;
       *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + v4 + 277) = *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + v4 + 279);
     }
-    v5 = 361 * a1 + (uint8_t*)colonies_192B18;
-    *(_WORD *)(v5 + 289) = -1;
-    result = *(int16_t *)(v5 + 2 * a2 + 277);
+    v5 = &colonies_192B18[a1];
+    v5->buildQueue[6] = -1;
+    result = *(int16_t *)(((int)(intptr_t)v5) + 2 * a2 + 277);
   }
   while ( result == -10 );
   return result;
@@ -2110,7 +2110,7 @@ void QueueShipRefit_B2190()
   int v1; // ecx
   int v2; // eax
   int v3; // eax
-  int v4; // eax
+  type_ship *v4; // eax
   int64_t v5; // rax
   int v6; // eax
   int64_t v7; // rax
@@ -2121,7 +2121,7 @@ void QueueShipRefit_B2190()
 
   v0 = word_19DEA8;
   v1 = 129 * word_19DEA8;
-  v8 = *(_WORD *)(v1 + ((uint8_t*)ships_197F9C) + 94);
+  v8 = *(_WORD *)(v1 + (uint8_t*)ships_197F9C + 94);
   byte_199EF1 = 0;
   ok = AddToBuildQueue_B1715(-(int16_t)(word_19DEA8 + 100));
   src = (_BYTE *)((uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301);
@@ -2130,12 +2130,12 @@ void QueueShipRefit_B2190()
   if ( ok )
   {
     MemCopy_12779E(
-      (_BYTE *)(v1 + ((uint8_t*)ships_197F9C)),
+      (_BYTE *)(v1 + (uint8_t*)ships_197F9C),
       src,
       0x63u);
-    v4 = ((uint8_t*)ships_197F9C);
-    *(_BYTE *)(v1 + ((uint8_t*)ships_197F9C) + 100) = 4;
-    v5 = word_18001E[18 * *(uint8_t *)(v1 + v4 + 16)];
+    v4 = ships_197F9C;
+    *(_BYTE *)(v1 + (uint8_t*)ships_197F9C + 100) = 4;
+    v5 = word_18001E[18 * *(uint8_t *)(v1 + ((int)(intptr_t)v4) + 16)];
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
@@ -2150,7 +2150,7 @@ void QueueShipRefit_B2190()
                                                                                      + 1301)
                                                                           - v8) )
     {
-      v7 = word_18001E[18 * *(uint8_t *)(v1 + ((uint8_t*)ships_197F9C) + 16)];
+      v7 = word_18001E[18 * *(uint8_t *)(v1 + (uint8_t*)ships_197F9C + 16)];
       v6 = (int)(v7 - (__CFSHL__(HIDWORD(v7), 2) + 4 * HIDWORD(v7))) >> 2;
     }
     else
@@ -2276,14 +2276,14 @@ int sub_B23FA( int a1, int a2, int a3)
         {
           a3 = -(v5 + 100);
           v7 = 129 * (int16_t)a3;
-          v8 = *(int16_t *)(v7 + ((uint8_t*)ships_197F9C) + 116);
+          v8 = *(int16_t *)(v7 + (uint8_t*)ships_197F9C + 116);
           if ( v8 != -1 )
           {
             UnassignLeader_944A3(v8, a2);
-            *(_WORD *)(v7 + ((uint8_t*)ships_197F9C) + 116) = -1;
+            *(_WORD *)(v7 + (uint8_t*)ships_197F9C + 116) = -1;
           }
           result = 129 * (int16_t)a3;
-          v9 = ((uint8_t*)ships_197F9C);
+          v9 = (uint8_t*)ships_197F9C;
 LABEL_13:
           *(_BYTE *)(v9 + result + 100) = 5;
           *(_WORD *)(v9 + result + 101) = -1;
@@ -2302,14 +2302,14 @@ LABEL_13:
         {
           v10 = -(a3 + 100);
           a3 = 129 * (int16_t)v10;
-          v11 = *(int16_t *)(a3 + ((uint8_t*)ships_197F9C) + 116);
+          v11 = *(int16_t *)(a3 + (uint8_t*)ships_197F9C + 116);
           if ( v11 != -1 )
           {
             UnassignLeader_944A3(v11, a2);
-            *(_WORD *)(a3 + ((uint8_t*)ships_197F9C) + 116) = -1;
+            *(_WORD *)(a3 + (uint8_t*)ships_197F9C + 116) = -1;
           }
           v9 = 129 * (int16_t)v10;
-          result = ((uint8_t*)ships_197F9C);
+          result = (uint8_t*)ships_197F9C;
           goto LABEL_13;
         }
       }
@@ -2368,12 +2368,12 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
   int16_t v18; // ax
   int v19; // eax
   int v20; // eax
-  int v21; // eax
+  type_player *v21; // eax
   int16_t v22; // ax
   int16_t v23; // bx
   int v24; // eax
   int16_t v25; // ax
-  _BYTE *v26; // edx
+  type_ship *v26; // edx
   int v27; // eax
   int v28; // eax
   int v29; // eax
@@ -2515,7 +2515,7 @@ LABEL_30:
         v16 = word_1828AC[(int16_t)k];
         if ( v16 <= -100
           && !WordArrayContains_C5A84(v16, (uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 277, 0xEu)
-          && *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (word_1828AC[(int16_t)k] + 100) + 100) == 4 )
+          && *(_BYTE *)((uint8_t*)ships_197F9C - 129 * (word_1828AC[(int16_t)k] + 100) + 100) == 4 )
         {
           v17 = GetEString_CDF5C(476);
           v18 = ConfirmDialog_77658(v17);   /* wave 182: YES/NO answer was dropped */
@@ -2563,8 +2563,8 @@ LABEL_30:
     {
       if ( v6 == word_19DE98 )
       {
-        v21 = (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner;
-        if ( *(_BYTE *)(v21 + 218) == 3 && *(_BYTE *)(v21 + (g_orion150 ? 251 : 219)) == 3 )   /* 1.50 B28D5: +0FBh */
+        v21 = &players_197F98[(int8_t)colonies_192B18[curColony_19F7A8].owner];
+        if ( v21->researchTopics[22] == 3 && *(_BYTE *)(((int)(intptr_t)v21) + (g_orion150 ? 251 : 219)) == 3 )   /* 1.50 B28D5: +0FBh */
         {
           byte_1827BF = 0;
           ResetMouseCursor_C0AF4();
@@ -2587,12 +2587,12 @@ LABEL_30:
             }
             else if ( v25 == -2 )
             {
-              v26 = (_BYTE *)(((uint8_t*)ships_197F9C) + 129 * a3);
+              v26 = &ships_197F9C[a3];
               v27 = 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner;
               a3 = (uint8_t*)players_197F98;
               word_19DEA8 = v23;
               byte_199EF1 = 1;
-              Hook150_1E10DC((_BYTE *)((uint8_t*)players_197F98 + v27 + 1301), v26, 0x63u);   /* 1.50 0B2998 */
+              Hook150_1E10DC((_BYTE *)((uint8_t*)players_197F98 + v27 + 1301), ((_BYTE *)v26), 0x63u);   /* 1.50 0B2998 */
               byte_1827BD = 1;
               word_199838 = 5;
             }
@@ -2910,7 +2910,7 @@ _BYTE *GetBuildItemName_B2FFA( int a1)
     return (_BYTE *)GetTechName_BB40D(a1);   /* vlna 89d: uz je to skutecny ukazatel */
   if ( a1 > -100 )
     return (_BYTE *)GetSpecialBuildItemName_AFC6D(a1);
-  result = (_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (a1 + 100));
+  result = (_BYTE *)((uint8_t*)ships_197F9C - 129 * (a1 + 100));
   if ( result[100] == 4 )
   {
     word_1828BC = -1;
@@ -3321,7 +3321,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   char *v5; // eax
   char *v6; // eax
   char *v7; // eax
-  int v8; // eax
+  type_colony *v8; // eax
   int16_t v9; // ax
   char *v10; // eax
   int v11; // [esp-4h] [ebp+7Ah]
@@ -3353,9 +3353,9 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   v7 = (char *)GetEString_CDF5C(211);
   sprintf(v15, v7, v13);
   PrintShrinkToFit_102F10(306, 13 * *a3 + 21, (int)v15, 156);
-  v8 = (uint8_t*)colonies_192B18 + 361 * v17;
+  v8 = &colonies_192B18[v17];
   ++*a3;
-  if ( (int16_t)a2 == *(int16_t *)(v8 + 277) )
+  if ( (int16_t)a2 == v8->buildQueue[0] )
   {
     v14 = (int16_t)GetColonyBuildTurns_BDC93(v17);
     v9 = 544;
@@ -3364,7 +3364,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   {
     if ( a2 != 25 )
       return;
-    v14 = dword_192C74[planets_1930D4[*(int16_t *)(v8 + 2)].gravity];
+    v14 = dword_192C74[planets_1930D4[v8->planet].gravity];
     v9 = 314;
   }
   v10 = (char *)GetEString_CDF5C(v9);

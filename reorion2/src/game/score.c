@@ -280,7 +280,7 @@ void sub_9DEF7(int a1, int a2)
   int16_t v7; // di
   int16_t v8; // cx
   int16_t v9; // dx
-  int v10; // ebx
+  type_player *v10; // ebx
   int16_t v11; // ax
   int v12; // ebx
   int16_t v13; // dx
@@ -359,9 +359,9 @@ void sub_9DEF7(int a1, int a2)
       else
       {
         v9 = v25;
-        v10 = (uint8_t*)players_197F98;
+        v10 = players_197F98;
         v11 = GetFontHeight_122259();
-        Print_1212B3(v3 + 1, v9 - v11 - 1, v19 + v10 + 1);
+        Print_1212B3(v3 + 1, v9 - v11 - 1, v19 + ((int)(intptr_t)v10) + 1);
       }
       ResetWindow_128BE7();
       DisableClipping_12B65C();
@@ -763,14 +763,14 @@ int sub_9E8C7( int a1)
 {
   int16_t v2; // bx
   int16_t i; // dx
-  char *v4; // eax
+  type_colony *v4; // eax
 
   v2 = 0;
   for ( i = 0; i < numColonies_199996; ++i )
   {
-    v4 = (char *)(361 * i + (uint8_t*)colonies_192B18);
-    if ( *v4 == a1 )
-      v2 += (uint8_t)v4[10];
+    v4 = &colonies_192B18[i];
+    if ( (int8_t)v4->owner == a1 )
+      v2 += (uint8_t)(int8_t)v4->population;
   }
   *(_WORD *)(scoreScreenState_19C7C0 + 160) = v2;
   return v2;   /* wave 181: tail loc_9E89C `mov     eax, ebx` */

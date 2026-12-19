@@ -419,7 +419,7 @@ char LogAntaranShips_643A0(int a1)
   int16_t v8; // si
   int16_t v11; // cx
   int v12; // edx
-  uint8_t *v16; // eax
+  type_ship *v16; // eax
   _BYTE v21[100]; // [ebp-B8h] BYREF
   char v22[20]; // [ebp-54h] BYREF
   char v23[20]; // [ebp-40h] BYREF
@@ -469,8 +469,8 @@ char LogAntaranShips_643A0(int a1)
       if ( v11 == -1 )
         return 0;
       v12 = 129 * v11;
-      v27 = *(int16_t *)(((uint8_t*)ships_197F9C) + v12 + 103);
-      v28 = *(int16_t *)(((uint8_t*)ships_197F9C) + v12 + 105);
+      v27 = *(int16_t *)((uint8_t*)ships_197F9C + v12 + 103);
+      v28 = *(int16_t *)((uint8_t*)ships_197F9C + v12 + 105);
     }
     if ( v11 == -1 )
     {
@@ -484,11 +484,11 @@ char LogAntaranShips_643A0(int a1)
       if ( v24[5] )
       {
         SetShipsDestination_FFD08(v25, (int16_t)v29, v24);
-        v16 = ((uint8_t*)ships_197F9C) + 129 * v11;
-        *(_BYTE *)(v16 + 100) = 1;
-        *(_WORD *)(v16 + 101) = v26;
-        *(_BYTE *)(v16 + 113) = 2;
-        *(_WORD *)(v16 + 114) = word_17D17E + 1;
+        v16 = &ships_197F9C[v11];
+        v16->status = 1;
+        v16->star = v26;
+        v16->crewLevel = 2;
+        v16->crewExp = word_17D17E + 1;
       }
     }
     if ( (int16_t)v30 >= 5 || v11 == -1 )

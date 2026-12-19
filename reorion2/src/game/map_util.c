@@ -52,9 +52,9 @@ void ValidatePlanetOrbits_78E67()
   int16_t j; // cx
   int16_t k; // dx
   int v3; // eax
-  int v4; // eax
+  type_planet *v4; // eax
   _WORD v5[6]; // [esp+0h] [ebp-10h] BYREF
-  int v6; // [esp+Ch] [ebp-4h]
+  type_star *v6; // [esp+Ch] [ebp-4h]
 
   for ( i = 0; i < numPlanets_1999A2; ++i )
     GetPlanetIndexInSystem_79C6B(i);
@@ -63,21 +63,21 @@ void ValidatePlanetOrbits_78E67()
     memset(v5, 0, 10);
     for ( k = 0; k < 5; ++k )
     {
-      v6 = 113 * j + ((uint8_t*)stars_19306C);
-      v3 = *(int16_t *)(v6 + 2 * k + 74);
+      v6 = &stars_19306C[j];
+      v3 = *(int16_t *)(((int)(intptr_t)v6) + 2 * k + 74);
       if ( v3 != -1 )
       {
-        v4 = (uint8_t*)planets_1930D4 + 17 * v3;
-        if ( v5[*(uint8_t *)(v4 + 3)] )
+        v4 = &planets_1930D4[v3];
+        if ( v5[v4->orbit] )
         {
           _wcpp_1_unwind_leave(
             0,
             1,
             "orbit %d of star %d has more than 1 planet in it",
-            *(uint8_t *)(v4 + 3),
+            v4->orbit,
             j);
           _wcpp_1_unwind_leave(0, 2, aRelateGameCond);
-          _wcpp_1_unwind_leave(0, 3, "(%s)", (char *)(((uint8_t*)stars_19306C) + 113 * j));
+          _wcpp_1_unwind_leave(0, 3, "(%s)", (char *)((uint8_t*)stars_19306C + 113 * j));
           DebugPause_6497C();
         }
         v5[k] = 1;
@@ -251,7 +251,7 @@ int sub_79138( int a1, unsigned int a2, char *a3, int a4)
   int16_t v6; // ax
   int16_t v7; // bx
   int16_t v8; // bx
-  int v9; // eax
+  type_player *v9; // eax
   int16_t v10; // cx
   int16_t i; // bx
   int v12; // eax
@@ -279,8 +279,8 @@ LABEL_7:
     CopyColorRamp_8F6F8(a2, v8, v6, a3);
     goto LABEL_14;
   }
-  v9 = (uint8_t*)players_197F98 + 3753 * a1;
-  if ( *(_BYTE *)(v9 + 38) == 3 )
+  v9 = &players_197F98[a1];
+  if ( v9->color == 3 )
   {
     v8 = 12;
     v6 = 22;
@@ -289,10 +289,10 @@ LABEL_7:
   }
   if ( a1 < 8 )
   {
-    v10 = (uint8_t)byte_10010[*(uint8_t *)(v9 + 38)];
+    v10 = (uint8_t)byte_10010[v9->color];
     v7 = v10 + 1;
     v17 = v10 + 6;
-    if ( *(_BYTE *)(v9 + 38) == 4 )
+    if ( v9->color == 4 )
       v17 = v10 + 5;
   }
   CopyColorRamp_8F6F8(a2, v7, v17, a3);
@@ -1080,7 +1080,7 @@ char GetPlanetIndexInSystem_79C6B( int a1)
   v4 = 0;
   while ( v3 < 5 && !v2 )
   {
-    v5 = 113 * v6 + ((uint8_t*)stars_19306C) + 2 * v3;
+    v5 = 113 * v6 + (uint8_t*)stars_19306C + 2 * v3;
     if ( a1 == *(_WORD *)(v5 + 74) )
     {
       v2 = 1;
@@ -1121,7 +1121,7 @@ _BOOL1 HasColonyAtStar_79D1C( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (uint16_t)GetBit_1276F0(((uint8_t*)stars_19306C) + 113 * a2 + 56, a1) != 0;
+  return (uint16_t)GetBit_1276F0((uint8_t*)stars_19306C + 113 * a2 + 56, a1) != 0;
 }
 // 19306C: using guessed type int stars_19306C;
 
@@ -1340,7 +1340,7 @@ int sub_79FDB()
 
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    result = 113 * i + ((uint8_t*)stars_19306C);
+    result = 113 * i + (uint8_t*)stars_19306C;
     *(_BYTE *)(result + 51) |= 1 << currentPlayer_19999C;
   }
   return result;
@@ -1434,7 +1434,7 @@ int16_t sub_7A0D9( int a1)
 _BOOL1 IsOrionStar_7A115( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return strcmp(((uint8_t*)stars_19306C) + 113 * a1, aOrion) == 0;
+  return strcmp((uint8_t*)stars_19306C + 113 * a1, aOrion) == 0;
 }
 // 138B90: using guessed type int strcmp(_DWORD, _DWORD);
 // 19306C: using guessed type int stars_19306C;
@@ -1599,7 +1599,7 @@ int sub_7A371(int result, int a2, int16_t *a3)
 {
   int16_t v3; // si
   int16_t i; // cx
-  int v5; // edx
+  type_star *v5; // edx
 
   v3 = *a3;
   if ( *a3 < 1 || v3 > numShips_199994 )
@@ -1607,8 +1607,8 @@ int sub_7A371(int result, int a2, int16_t *a3)
   *a3 = 0;
   for ( i = 0; i < numShips_199994 && v3 >= *a3; ++i )
   {
-    v5 = 113 * i + ((uint8_t*)stars_19306C);
-    if ( *(_WORD *)(v5 + 15) == *(_WORD *)(result + 15) && *(_WORD *)(v5 + 17) == *(_WORD *)(result + 17) )
+    v5 = &stars_19306C[i];
+    if ( v5->x == *(_WORD *)(result + 15) && v5->y == *(_WORD *)(result + 17) )
       *(_WORD *)(a2 + 2 * (*a3)++) = i;
   }
   return result;
@@ -1623,14 +1623,14 @@ int FindStarAt_7A3E3( int a1, int a2)
   int v3; // ebx
   int16_t v4; // si
   int i; // edx
-  int v6; // eax
+  type_star *v6; // eax
 
   v3 = -1;
   v4 = 0;
   for ( i = 0; (int16_t)i < numStars_19999A + 1 && !v4; ++i )
   {
-    v6 = ((uint8_t*)stars_19306C) + 113 * (int16_t)i;
-    if ( a1 == *(_WORD *)(v6 + 15) && *(_WORD *)(v6 + 17) == a2 )
+    v6 = &stars_19306C[(int16_t)i];
+    if ( a1 == v6->x && v6->y == a2 )
     {
       v4 = 1;
       v3 = i;
@@ -1674,7 +1674,7 @@ char sub_7A47A( int a1, _WORD *a2)
   char v2; // cl
   int16_t i; // si
   int16_t v4; // bx
-  int v5; // eax
+  type_ship *v5; // eax
   int16_t j; // [esp+4h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
@@ -1687,15 +1687,15 @@ char sub_7A47A( int a1, _WORD *a2)
     v4 = fleetHeads_192248[i];
     for ( j = *(int16_t *)((char *)&shipList_1975D4 + 5 * v4); ; j = *(int16_t *)((char *)&shipList_1975D4 + 5 * v4) )
     {
-      v5 = ((uint8_t*)ships_197F9C) + 129 * j;
-      if ( !*(_BYTE *)(v5 + 100) && *(char *)(v5 + 99) >= 8 && *(_WORD *)(v5 + 101) == a1 )
+      v5 = &ships_197F9C[j];
+      if ( !v5->status && v5->owner >= 8 && (uint16_t)v5->star == a1 )
         break;
       v4 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * v4);
       if ( v4 == -1 )
         goto LABEL_9;
     }
     v2 = 1;
-    *a2 = *(char *)(v5 + 99);
+    *a2 = v5->owner;
 LABEL_9:
     ;
   }
@@ -1730,13 +1730,13 @@ int sub_7A54F()
 {
   int v0; // edx
   int16_t i; // bx
-  int v2; // eax
+  type_player *v2; // eax
 
   v0 = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v2 = (uint8_t*)players_197F98 + 3753 * i;
-    if ( *(_BYTE *)(v2 + 40) == 100 && !*(_BYTE *)(v2 + 36) )
+    v2 = &players_197F98[i];
+    if ( v2->objective == 100 && !v2->eliminated )
       ++v0;
   }
   return v0;

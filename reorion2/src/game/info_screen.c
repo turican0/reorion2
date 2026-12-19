@@ -26,7 +26,7 @@ void InfoScreen_106CAC( int a1)
   int v18; // edx
   int v19; // ebx
   int16_t v20; // ax
-  int v21; // eax
+  type_player *v21; // eax
   char v22; // dl
   int v23; // [esp-Ch] [ebp-6Ah]
   /* PORT (vlna 122): v originale je tohle JEDNO pole 26 ctyrbajtovych handlu
@@ -172,10 +172,10 @@ LABEL_17:
     DeactivateHelpList_1196F7();
     if ( a1 == word_1AD204 )
     {
-      v21 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
+      v21 = &players_197F98[currentPlayer_19999C];
       v22 = v33 & 7;
-      *(_BYTE *)(v21 + 3679) &= 0x8Fu;
-      *(_BYTE *)(v21 + 3679) |= 16 * v22;
+      v21->infoPanel &= 0x8Fu;
+      v21->infoPanel |= 16 * v22;
       ClearFields_11C2F0();
       DeactivateAutoFunction_119281();
       currentScreen_199A08 = 0;

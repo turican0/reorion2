@@ -839,7 +839,7 @@ void sub_F1075(int a1, int a2)
   int v6; // eax
   int v7; // ebx
   int v8; // eax
-  int v9; // eax
+  type_player *v9; // eax
   int v10; // edi
   int v11; // ecx
   int16_t v12; // si
@@ -934,8 +934,8 @@ void sub_F1075(int a1, int a2)
     qmemcpy(v22, BuildColorRamp_8E5C5(v25, (uint8_t)v40[0], v39[0]), sizeof(v22));
     byte_199F34 = v41[0] + 3;
     qmemcpy(v20, BuildColorRamp_8E5C5(v25, (uint8_t)v40[0] + 1, v39[0] + 4), sizeof(v20));
-    v9 = 3753 * v24 + (uint8_t*)players_197F98;
-    if ( *(_BYTE *)(v9 + 40) == 100 && !*(_BYTE *)(v9 + 36) )
+    v9 = &players_197F98[v24];
+    if ( v9->objective == 100 && !v9->eliminated )
     {
       v10 = *(int16_t *)(netScreenState_192680 + 243) + 92 + 294 * (v24 % 2);
       v11 = 36 * (v24 / 2) + 63 + *(int16_t *)(netScreenState_192680 + 245);
@@ -1045,7 +1045,7 @@ void DrawConfirmStartNetGame_F166E()
   int v9; // eax
   _BYTE *v10; // ebx
   int16_t v11; // si
-  _BYTE *v12; // eax
+  type_player *v12; // eax
   int v13 = 0; // edx
   int16_t v14; // ax
   char *v15; // edx
@@ -1114,12 +1114,12 @@ void DrawConfirmStartNetGame_F166E()
   v30 = 36 * v29 + 64;
   while ( v11 < numPlayers_199998 )
   {
-    v12 = (_BYTE *)(3753 * v11 + (uint8_t*)players_197F98);
-    if ( v12[40] == 100 && !v12[36] )
+    v12 = &players_197F98[v11];
+    if ( v12->objective == 100 && !v12->eliminated )
     {
       HIWORD(v13) = HIWORD(netScreenState_192680);
       LOWORD(v10) = *(_WORD *)(netScreenState_192680 + 243);
-      v14 = (uint8_t)v12[38];
+      v14 = (uint8_t)v12->color;
       LOWORD(v13) = *(_WORD *)(netScreenState_192680 + 245);
       v28 = v10 + 106;
       v31 = v30 + v13;
@@ -2187,7 +2187,7 @@ char *sub_F3119( int a1, char *a2, char *a3, char *a4)
 //----- (000F31BB) --------------------------------------------------------
 int sub_F31BB()
 {
-  int v0; // eax
+  type_player *v0; // eax
   char *v1; // esi
   int result; // eax
   int v3; // [esp+4h] [ebp-10h]
@@ -2199,10 +2199,10 @@ int sub_F31BB()
     result = i;
     if ( (int16_t)i >= numPlayers_199998 )
       break;
-    v0 = (uint8_t*)players_197F98 + 3753 * (int16_t)i;
+    v0 = &players_197F98[(int16_t)i];
     v3 = 8 * (int16_t)i;
-    v4 = (uint8_t)byte_10010[*(uint8_t *)(v0 + 38)];
-    if ( *(_BYTE *)(v0 + 38) == 3 )
+    v4 = (uint8_t)byte_10010[v0->color];
+    if ( v0->color == 3 )
     {
       byte_199F34 = 12;
       qmemcpy((void *)(netScreenState_192680 + 280 + v3), BuildColorRamp_8E5C5(*(uint8_t *)(netScreenState_192680 + 270), 10, 16), 8u);
@@ -2260,7 +2260,7 @@ void sub_F33EE()
 {
   int v0; // edi
   int16_t i; // si
-  int v2; // eax
+  type_player *v2; // eax
   int v3; // eax
   int16_t v4; // bx
   int16_t v5; // [esp+Ch] [ebp-8h]
@@ -2269,10 +2269,10 @@ void sub_F33EE()
   v0 = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v2 = (uint8_t*)players_197F98 + 3753 * i;
-    if ( *(_BYTE *)(v2 + 40) == 100 )
+    v2 = &players_197F98[i];
+    if ( v2->objective == 100 )
     {
-      if ( *(_BYTE *)(v2 + 36) )
+      if ( v2->eliminated )
       {
         v3 = netScreenState_192680;
         *(_WORD *)(netScreenState_192680 + 2 * i + 187) = -1000;
@@ -2609,7 +2609,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
   int v7; // eax
   int v8; // eax
   int v9; // eax
-  int v10; // eax
+  type_star *v10; // eax
   int16_t v11; // [esp+0h] [ebp-10h]
   int v12; // [esp+4h] [ebp-Ch]
   _BYTE v13[4]; // [esp+8h] [ebp-8h] BYREF
@@ -2721,9 +2721,8 @@ void NetGameScreen_F3AE4(int16_t *a1)
     currentScreen_199A08 = 39;
     returnScreen_199A10 = 17;
     sub_88E5A();
-    v10 = 113 * planets_1930D4[(int16_t)players_197F98[currentPlayer_19999C].homePlayerId].star
-        + ((uint8_t*)stars_19306C);
-    sub_8238B(*(_WORD *)(v10 + 15), *(_WORD *)(v10 + 17));
+    v10 = &stars_19306C[planets_1930D4[(int16_t)players_197F98[currentPlayer_19999C].homePlayerId].star];
+    sub_8238B(v10->x, v10->y);
   }
   if ( sub_FE86B(currentPlayer_19999C, a1) )
   {
@@ -2753,7 +2752,7 @@ int sub_F3D67()
   int16_t v0; // si
   int16_t i; // dx
   int v2; // eax
-  int v3; // ebx
+  type_player *v3; // ebx
   int result; // eax
   char v5; // [esp+0h] [ebp-4h]
 
@@ -2765,8 +2764,8 @@ int sub_F3D67()
       v5 = sub_F3E09(i);
       v2 = netScreenState_192680;
       *(_BYTE *)(i + netScreenState_192680 + 272) = v5;
-      v3 = (uint8_t*)players_197F98 + 3753 * i;
-      if ( *(_BYTE *)(v3 + 40) == 100 && !*(_BYTE *)(v3 + 36) )
+      v3 = &players_197F98[i];
+      if ( v3->objective == 100 && !v3->eliminated )
       {
         *(_WORD *)(v2 + 485) = i;
         ++*(_WORD *)(v2 + 483);
@@ -2787,15 +2786,15 @@ int sub_F3D67()
 //----- (000F3E09) --------------------------------------------------------
 int sub_F3E09( int a1)
 {
-  _BYTE *v1; // eax
+  type_player *v1; // eax
   int v2; // edx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * a1);
+  v1 = &players_197F98[a1];
   v2 = 0;
-  if ( v1[40] == 100 && !v1[36] )
+  if ( v1->objective == 100 && !v1->eliminated )
   {
-    if ( v1[45] )
+    if ( v1->playerDoneFlags )
       return 1;
     return 2;
   }
@@ -3321,11 +3320,10 @@ void *GetGameFlagsTable_F4B81()
 //----- (000F4C45) --------------------------------------------------------
 char sub_F4C45(int a1)
 {
-  int v1; // ecx
+  type_player *v1; // ecx
 
-  v1 = (uint8_t*)players_197F98
-     + 3753 * (uint8_t)stars_19306C[planets_1930D4[a1].star].owner;
-  return *(_BYTE *)(v1 + 2218) + 1 - *(_BYTE *)(v1 + 2217);
+  v1 = &players_197F98[(uint8_t)stars_19306C[planets_1930D4[a1].star].owner];
+  return (uint8_t)v1->traits[11] + 1 - (uint8_t)v1->traits[10];
 }
 // 19306C: using guessed type int stars_19306C;
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -4075,7 +4073,7 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
   char v38; // al
   char v39; // al
   char v40; // al
-  int v41; // edx
+  type_player *v41; // edx
   int v42; // esi
   char *v43; // ecx
   int j; // edi
@@ -4242,7 +4240,7 @@ LABEL_32:
           v30 = v29[3756];
           --v29;
           --v27;
-          *(_BYTE *)(v28 + ((uint8_t*)stars_19306C) + v26 + 103) = v30;
+          *(_BYTE *)(v28 + (uint8_t*)stars_19306C + v26 + 103) = v30;
         }
         v31 = 12 * v51;
         byte_1AAF96[v31] = -1;
@@ -4343,7 +4341,7 @@ LABEL_57:
           v37 = v36[3752];
           --v36;
           --v34;
-          *(_BYTE *)(v51 + v35 + ((uint8_t*)stars_19306C) + 103) = v37;
+          *(_BYTE *)(v51 + v35 + (uint8_t*)stars_19306C + 103) = v37;
         }
         if ( netState_1AB03F == 41 && byte_1AB04A == v51 )
         {
@@ -4420,12 +4418,12 @@ LABEL_81:
         dword_1AAF59 = -1;
         return;
       case 34:
-        v41 = (uint8_t*)players_197F98;
+        v41 = players_197F98;
         qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * *(_DWORD *)a5), a5 + 4, 0xEA9u);
-        qmemcpy((void *)(v41 + 3753 * *(_DWORD *)(a5 + 3829)), a5 + 3833, 0xEA9u);
+        qmemcpy((void *)(((int)(intptr_t)v41) + 3753 * *(_DWORD *)(a5 + 3829)), a5 + 3833, 0xEA9u);
         v42 = numStars_19999A;
         v43 = &a5[numStars_19999A];
-        for ( j = 113 * numStars_19999A; j > 0; v43[3757] = *(_BYTE *)(*(_DWORD *)a5 + j + ((uint8_t*)stars_19306C) + 103) )
+        for ( j = 113 * numStars_19999A; j > 0; v43[3757] = *(_BYTE *)(*(_DWORD *)a5 + j + (uint8_t*)stars_19306C + 103) )
         {
           j -= 113;
           --v43;
@@ -4681,7 +4679,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
   int v6; // eax
   int v7; // eax
   int v8; // eax
-  unsigned int v9; // esi
+  type_player *v9; // esi
   int v10; // ecx
   int v11; // eax
   unsigned int v12; // esi
@@ -4727,12 +4725,12 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
     if ( v18 == 32766 )
     {
       v19 = -1;
-      v9 = 3753 * numPlayers_199998 + (uint8_t*)players_197F98;
-      while ( v9 > (uint8_t*)players_197F98 )
+      v9 = &players_197F98[numPlayers_199998];
+      while ( v9 > players_197F98 )
       {
-        v10 = *(int16_t *)(v9 - 3710);
-        v9 -= 3753;
-        if ( v10 != -1 && *(_WORD *)(v9 + 43) != word_1AAF5E )
+        v10 = *(int16_t *)(((unsigned int)(intptr_t)v9) - 3710);
+        --v9;
+        if ( v10 != -1 && v9->networkPlayerId != word_1AAF5E )
         {
           ++v7;
           v19 = v10;
@@ -4827,7 +4825,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
   int v15; // eax
   int v16; // eax
   int v17; // eax
-  int v18; // ebx
+  type_player *v18; // ebx
   int v19; // eax
   int v20; // eax
   int v21; // eax
@@ -4921,7 +4919,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             while ( v12 > 0 )
             {
               v13 -= 113;
-              v25[--v12 + 3753] = *(_BYTE *)(v33 + v13 + ((uint8_t*)stars_19306C) + 103);
+              v25[--v12 + 3753] = *(_BYTE *)(v33 + v13 + (uint8_t*)stars_19306C + 103);
             }
             if ( currentPlayer_19999C != v31
               && (uint8_t)byte_1AB05D[v33] != v31
@@ -4971,14 +4969,14 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           v5 = currentPlayer_19999C;
           if ( currentPlayer_19999C != v31 )
           {
-            v18 = (uint8_t*)players_197F98 + 3753 * v31;
-            if ( *(_BYTE *)(v18 + 40) == 100 && byte_1AB07A[v31] != byte_1AAF76[currentPlayer_19999C] )
+            v18 = &players_197F98[v31];
+            if ( v18->objective == 100 && byte_1AB07A[v31] != byte_1AAF76[currentPlayer_19999C] )
             {
               v29 = byte_1AAF76[currentPlayer_19999C];
               v30 = byte_1AAF7E[currentPlayer_19999C];
               byte_1AB07A[v31] = v29;
               v5 = 4;
-              v19 = *(int16_t *)(v18 + 43);
+              v19 = (int16_t)v18->networkPlayerId;
               v40 = 1;
               NetSendMessage_F6816(v19, 4, (int)&v29, 5u);
             }
