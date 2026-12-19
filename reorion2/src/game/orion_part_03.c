@@ -17264,7 +17264,7 @@ void sub_4DD6B()
         {
           v2 = v1 + v61 + (uint8_t*)players_197F98;
           if ( *(char *)(v2 + 1559) < -50 && *(char *)(v2 + 1839) > 0 )
-            sub_4E3B5(1, i, v1, 0, 0, 0);
+            AddRelationEvent_4E3B5(1, i, v1, 0, 0, 0);
         }
         v3 = v1 + v61 + (uint8_t*)players_197F98;
         if ( *(_BYTE *)(v3 + 1575) == 1 )
@@ -17273,7 +17273,7 @@ void sub_4DD6B()
           if ( (int)Random_1247A0(0x64u) <= v4 )
           {
             v5 = Random_1247A0(3u);
-            sub_4E3B5(v5, i, v1, 0, 0, 0);
+            AddRelationEvent_4E3B5(v5, i, v1, 0, 0, 0);
           }
         }
         v6 = v1 + v61 + (uint8_t*)players_197F98;
@@ -17283,7 +17283,7 @@ void sub_4DD6B()
           if ( (int)Random_1247A0(0x64u) <= v7 )
           {
             v8 = Random_1247A0(3u);
-            sub_4E3B5(v8, i, v1, 12, 0, 0);
+            AddRelationEvent_4E3B5(v8, i, v1, 12, 0, 0);
           }
         }
         v9 = v1 + v61 + (uint8_t*)players_197F98;
@@ -17293,13 +17293,13 @@ void sub_4DD6B()
           if ( (int)Random_1247A0(0x64u) <= v10 )
           {
             v11 = Random_1247A0(3u);
-            sub_4E3B5(v11, i, v1, 13, 0, 0);
+            AddRelationEvent_4E3B5(v11, i, v1, 13, 0, 0);
           }
         }
         if ( *(_BYTE *)(v1 + v61 + (uint8_t*)players_197F98 + 1575) == 2 )
         {
           v12 = Random_1247A0(5u);
-          sub_4E3B5(v12, i, v1, 0, 0, 0);
+          AddRelationEvent_4E3B5(v12, i, v1, 0, 0, 0);
         }
         if ( *(_WORD *)(v61 + (uint8_t*)players_197F98 + v50 + 1599) == 1 )
         {
@@ -17307,7 +17307,7 @@ void sub_4DD6B()
           if ( (int)Random_1247A0(0x64u) <= v13 )
           {
             v14 = Random_1247A0(3u);
-            sub_4E3B5(v14, i, v1, 14, 0, 0);
+            AddRelationEvent_4E3B5(v14, i, v1, 14, 0, 0);
           }
         }
         if ( *(_WORD *)(v61 + (uint8_t*)players_197F98 + v50 + 1599) == 2 )
@@ -17316,7 +17316,7 @@ void sub_4DD6B()
           if ( (int)Random_1247A0(0x64u) <= v15 )
           {
             v16 = Random_1247A0(8u);
-            sub_4E3B5(v16, i, v1, 14, 0, 0);
+            AddRelationEvent_4E3B5(v16, i, v1, 14, 0, 0);
           }
         }
         v17 = v1 + v61 + (uint8_t*)players_197F98;
@@ -17351,7 +17351,7 @@ void sub_4DD6B()
           {
             v22 = 361 * v21;
             if ( v57 != -1 && *(uint8_t *)((uint8_t*)colonies_192B18 + v22 + 10) > 4u && v56 > 100 )
-              sub_4E3B5(
+              AddRelationEvent_4E3B5(
                 (int16_t)-(int16_t)(*(uint8_t *)((uint8_t*)colonies_192B18 + v22 + 10) - 4 + v56 / 50),
                 j,
                 v20,
@@ -17502,7 +17502,7 @@ LABEL_61:
 
 
 //----- (0004E3B5) --------------------------------------------------------
-char sub_4E3B5(int a1, int a2, int a3, int a4, int a5, int a6)
+char AddRelationEvent_4E3B5(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int v8; // ebx
   int v9; // ebx
@@ -17738,11 +17738,11 @@ void sub_4EA03(int a1, int a2, int a3, int a4, int a5)
     {
       v6 = (uint8_t*)players_197F98 + 3753 * i + a2;
       if ( *(char *)(v6 + 2020) == a3 )
-        ((char (*)())(void*)sub_4E3B5)(a4, *(char *)(v6 + 2020));
+        ((char (*)())(void*)AddRelationEvent_4E3B5)(a4, *(char *)(v6 + 2020));
     }
   }
 }
-// 4E3B5: using guessed type _DWORD sub_4E3B5(_DWORD, _DWORD);
+// 4E3B5: using guessed type _DWORD AddRelationEvent_4E3B5(_DWORD, _DWORD);
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 // 199998: using guessed type int16_t numPlayers_199998;
 
@@ -19079,7 +19079,7 @@ void sub_50B57()
               }
               else
               {
-                sub_4E3B5(-10000, i, j, 18, 0, 0);
+                AddRelationEvent_4E3B5(-10000, i, j, 18, 0, 0);
               }
             }
           }
@@ -19111,7 +19111,7 @@ void sub_50B57()
             }
             else
             {
-              sub_4E3B5(-10000, i, j, 17, 0, 0);
+              AddRelationEvent_4E3B5(-10000, i, j, 17, 0, 0);
             }
           }
         }

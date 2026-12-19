@@ -3120,7 +3120,7 @@ void sub_BF627(int16_t *a1, _WORD *a2)
           byte_182ABB = 1;
           PickUpColonists_B9C3D(curColony_19F7A8, v5, v4);
           redrawBackground_182ACA = 1;
-          sub_BB1A6(curColony_19F7A8, v4);
+          UpdateColonyScreen_BB1A6(curColony_19F7A8, v4);
           *a1 = 0;
         }
       }
@@ -3154,7 +3154,7 @@ int sub_BF72C(_WORD *a1, _WORD *a2, int16_t *a3)
     sub_BB0C4();
     ++*(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2 * word_182AC6 + 304);
     sub_BB1FA();
-    sub_BB1A6(curColony_19F7A8, (int)a3);
+    UpdateColonyScreen_BB1A6(curColony_19F7A8, (int)a3);
     AbortColonistDrag_BB2CB((int)a3);
     *a1 = 0;
   }
@@ -3437,7 +3437,7 @@ LABEL_20:
   LOWORD(v11) = ConfirmDialog_77658((int)v20);   /* wave 182: YES/NO answer was dropped */
   if ( (_WORD)v11 )
     sub_E109D((int16_t)a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
-  return sub_BB1A6(a1, (int16_t)a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
+  return UpdateColonyScreen_BB1A6(a1, (int16_t)a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 182ACA: using guessed type char redrawBackground_182ACA;
@@ -3630,7 +3630,7 @@ LABEL_3:
   AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
   SetColonyScreenHelp_CDB01();
 LABEL_4:
-  sub_BB1A6(curColony_19F7A8, a3);
+  UpdateColonyScreen_BB1A6(curColony_19F7A8, a3);
   return 1;
 }
 // 182AC8: using guessed type char byte_182AC8;
@@ -3776,7 +3776,7 @@ int ShowPlaceOrdersPrompt_C035E(int a1)
     && (sub_BC972(curColony_19F7A8, -1, -1, -1, -1, 1) > 0 || sub_BC932(curColony_19F7A8)) )
   {
     ConfirmAnnihilateConquered_CD969();
-    sub_BB1A6(curColony_19F7A8, a1);
+    UpdateColonyScreen_BB1A6(curColony_19F7A8, a1);
     word_19994C = 0;
     DeactivateAutoFunction_119281();
     redrawBackground_182ACA = 1;
@@ -4249,7 +4249,7 @@ int HandleColonyDebugKeys_C0B87()
         }
         else
         {
-          return sub_BB1A6(curColony_19F7A8, (int)v0);
+          return UpdateColonyScreen_BB1A6(curColony_19F7A8, (int)v0);
         }
       }
     }

@@ -13614,7 +13614,7 @@ int CountAliveHumans_E505E()
 
 
 //----- (000E5097) --------------------------------------------------------
-void UpdateStarFleetPresence_E5097()
+void CheckFleetsThreateningColonies_E5097()
 {
   unsigned int v0; // esi
   unsigned int v1; // ecx
@@ -13695,7 +13695,7 @@ void UpdateStarFleetPresence_E5097()
             {
               v10 = (int)(v7 - stars_19306C) / 113;
               v9 = Random_1247A0(5u);
-              sub_4E3B5((int16_t)-v9, v12, v13, 7, v10, 0);
+              AddRelationEvent_4E3B5((int16_t)-v9, v12, v13, 7, v10, 0);
             }
           }
         }

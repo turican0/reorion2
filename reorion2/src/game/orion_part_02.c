@@ -2031,7 +2031,7 @@ LABEL_51:
         Random_1247A0(4u);
         sub_52049(v0, i, 2);
         v23 = Random_1247A0(3u);
-        sub_4E3B5((int16_t)(v23 + 3), v0, i, 14, 0, 0);
+        AddRelationEvent_4E3B5((int16_t)(v23 + 3), v0, i, 14, 0, 0);
       }
     }
   }
@@ -2068,7 +2068,7 @@ int sub_25AD2( int a1, int a2)
         if ( (char)v6[1575] < 4 && v6[1412] == 1 && v6[1429] == 1 )
         {
           if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * (int16_t)v7 + 40) == 100 )
-            sub_4E3B5(-10000, v7, a1, 19, 0, 0);
+            AddRelationEvent_4E3B5(-10000, v7, a1, 19, 0, 0);
           *(_BYTE *)(a2 + 3753 * a1 + (uint8_t*)players_197F98 + 1927) = v7;
           DeclareWar_51078(a1, v7);
         }
@@ -2156,7 +2156,7 @@ void sub_25C7C()
                 v6 = 4 * ((int)(v5 * Random_1247A0(4u)) / 3);
                 if ( *(_BYTE *)((uint8_t*)players_197F98 + v2 + 40) != 100 )
                   v6 /= 2;
-                sub_4E3B5(v6, i, j, 8, 0, 0);
+                AddRelationEvent_4E3B5(v6, i, j, 8, 0, 0);
               }
             }
           }
@@ -2478,7 +2478,7 @@ void sub_25DF1()
           if ( *(char *)(i4 + (uint8_t*)players_197F98 + 3753 * i + 1839) < 1 && i4 != i )
           {
             if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * i4 + 40) == 100 )
-              sub_4E3B5(-10000, i4, v57, v54[i4 + 8], 0, 0);
+              AddRelationEvent_4E3B5(-10000, i4, v57, v54[i4 + 8], 0, 0);
             DeclareWar_51078(i, i4);
           }
         }
@@ -2510,7 +2510,7 @@ void sub_25DF1()
           if ( v54[(int16_t)v68] == 1 && i != (_WORD)v68 && !--v52 )
           {
             if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * (int16_t)v68 + 40) == 100 )
-              sub_4E3B5(-10000, v68, i, v54[(int16_t)v68 + 8], 0, 0);
+              AddRelationEvent_4E3B5(-10000, v68, i, v54[(int16_t)v68 + 8], 0, 0);
             DeclareWar_51078(i, v68);
             LOWORD(v53) = numPlayers_199998;
             v68 = v53;

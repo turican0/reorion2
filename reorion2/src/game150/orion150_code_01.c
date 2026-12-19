@@ -790,7 +790,7 @@ char sub_1E0793(int a1, int a2, int a3, int a4, int a5, int a6)
   a4 = (int16_t)a4;
   a5 = (int16_t)a5;
   a6 = (int16_t)a6;
-  return sub_4E3B5(a1, a3, a2, a4, a5, a6);
+  return AddRelationEvent_4E3B5(a1, a3, a2, a4, a5, a6);
 }
 
 //----- (001E079A) --------------------------------------------------------
@@ -1405,7 +1405,7 @@ void sub_1E0AB0(int a1, int a2)
   int v51; // eax
   int v53; // [esp-4h] [ebp-4h]
 
-  if ( (uint8_t)sub_6B7FF(shipDesignState_1927A8, 5) )
+  if ( (uint8_t)DesignHasSpecial_6B7FF(shipDesignState_1927A8, 5) )
     v51 = byte_23E20C[0] + a1;
   else
     v51 = a1;

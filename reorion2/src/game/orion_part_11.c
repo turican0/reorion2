@@ -7211,7 +7211,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
     if ( sub_BC972(curColony_19F7A8, -1, -1, -1, -1, 1) )
     {
       ConfirmAnnihilateConquered_CD969();
-      sub_BB1A6(curColony_19F7A8, (int)a3);
+      UpdateColonyScreen_BB1A6(curColony_19F7A8, (int)a3);
     }
   }
   do
@@ -7777,9 +7777,9 @@ LABEL_72:
     if ( v5 != -1 )
       v5 = FindPickedColonist_B9AD7(word_182974);
   }
-  sub_BB1A6(word_182974, v1);
+  UpdateColonyScreen_BB1A6(word_182974, v1);
   if ( word_182974 != v57 )
-    sub_BB1A6(v57, v1);
+    UpdateColonyScreen_BB1A6(v57, v1);
   if ( (int16_t)v71 > 0 )
   {
     strcpy(v60, (char *)GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * word_182974 + 2)));
@@ -8482,7 +8482,7 @@ int sub_BB16A( int a1)
 
 
 //----- (000BB1A6) --------------------------------------------------------
-int sub_BB1A6( int a1, int a2)
+int UpdateColonyScreen_BB1A6( int a1, int a2)
 {
   int result; // eax
   int v4; // edx
@@ -8540,10 +8540,10 @@ int AbortColonistDrag_BB2CB(int a1)
       sub_BB0C4();
       ++*(_WORD *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2 * word_182AC6 + 304);
       sub_BB1FA();
-      v3 = sub_BB1A6(curColony_19F7A8, a1);
+      v3 = UpdateColonyScreen_BB1A6(curColony_19F7A8, a1);
       AbortColonistDrag_BB2CB(v3);
     }
-    result = sub_BB1A6(curColony_19F7A8, a1);
+    result = UpdateColonyScreen_BB1A6(curColony_19F7A8, a1);
   }
   byte_182ABB = 0;
   return result;

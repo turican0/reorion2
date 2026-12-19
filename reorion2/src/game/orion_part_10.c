@@ -1709,7 +1709,7 @@ char sub_A1341( int a1)
     if ( *(_BYTE *)(v3 + 100) )
     {
       v4 = DecodeShipLocation_78E07(*(int16_t *)(v3 + 101));
-      if ( sub_79D1C(currentPlayer_19999C, v4) || sub_79D86(currentPlayer_19999C, v4) )
+      if ( HasColonyAtStar_79D1C(currentPlayer_19999C, v4) || sub_79D86(currentPlayer_19999C, v4) )
         return 1;
     }
   }
@@ -2537,7 +2537,7 @@ int sub_A2123(int a1, int a2, int a3, int a4, int16_t a5, int a6, int a7, int16_
   loc_36 = 1;
   loc_46 = 0;
   if ( byte_199F26
-    || sub_79D1C(currentPlayer_19999C, *(uint8_t *)(17 * a5 + (uint8_t*)planets_1930D4 + 2))
+    || HasColonyAtStar_79D1C(currentPlayer_19999C, *(uint8_t *)(17 * a5 + (uint8_t*)planets_1930D4 + 2))
     || (v25 = Hook150_1E507C(currentPlayer_19999C)) )   /* 1.50 A217E */
   {
     v25 = 1;

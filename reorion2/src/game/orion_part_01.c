@@ -3094,7 +3094,7 @@ int16_t ProcessTurn_136B3(
   v10 = RecalculateAllColonies_E2B31(v10, (uint16_t)a5);   /* 1376F */
   sub_E4F49(a5);   /* wave 181: asm order - after RecalculateAllColonies_E2B31, not after sub_10192B */
 LABEL_E5097:
-  UpdateStarFleetPresence_E5097();
+  CheckFleetsThreateningColonies_E5097();
   v11 = sub_FF212();
   RecalculateAllColonies_E2B31(v11, (uint16_t)a5);
   sub_10011B();
@@ -5230,8 +5230,8 @@ void sub_161E4( unsigned int a1, unsigned int a2)
       byte_19A0DE = 2;
       word_19A0C8[0] += word_19A0D4;
       byte_19A0DD = 0;
-      sub_4E3B5(24, a2, (uint8_t)byte_19A0D8[0], 16, 0, 0);
-      sub_4E3B5(-12, a2, (uint8_t)byte_19A0D9, 9, 0, 0);
+      AddRelationEvent_4E3B5(24, a2, (uint8_t)byte_19A0D8[0], 16, 0, 0);
+      AddRelationEvent_4E3B5(-12, a2, (uint8_t)byte_19A0D9, 9, 0, 0);
       v2 = 3753 * a2;
       v3 = (uint8_t*)players_197F98;
       v4 = byte_19A0D8[0];
@@ -5243,9 +5243,9 @@ void sub_161E4( unsigned int a1, unsigned int a2)
       byte_19A0DE = 2;
       word_19A0CA += word_19A0D4;
       byte_19A0DD = 1;
-      sub_4E3B5(24, a2, (uint8_t)byte_19A0D9, 16, 0, 0);
+      AddRelationEvent_4E3B5(24, a2, (uint8_t)byte_19A0D9, 16, 0, 0);
       v3 = 3753 * a2;
-      sub_4E3B5(-12, a2, (uint8_t)byte_19A0D8[0], 9, 0, 0);
+      AddRelationEvent_4E3B5(-12, a2, (uint8_t)byte_19A0D8[0], 9, 0, 0);
       v2 = (uint8_t*)players_197F98;
       v4 = byte_19A0D9;
     }
@@ -5254,8 +5254,8 @@ void sub_161E4( unsigned int a1, unsigned int a2)
   else
   {
     byte_19A0DE = 3;
-    sub_4E3B5(-6, a2, (uint8_t)byte_19A0D9, 0, 0, 0);
-    sub_4E3B5(-6, a2, (uint8_t)byte_19A0D8[0], 0, 0, 0);
+    AddRelationEvent_4E3B5(-6, a2, (uint8_t)byte_19A0D9, 0, 0, 0);
+    AddRelationEvent_4E3B5(-6, a2, (uint8_t)byte_19A0D8[0], 0, 0, 0);
     *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a2 + 3697) = -1;
   }
 LABEL_9:
@@ -7973,7 +7973,7 @@ int sub_1ABBE( int a1, int a2)
   v2 = a2;
   v3 = a1;
   v4 = Random_1247A0(0xDu);
-  sub_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
+  AddRelationEvent_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
   v5 = (uint8_t*)players_197F98;
   result = (uint8_t*)players_197F98 + 3753 * v3;
   *(_BYTE *)(v2 + result + 1823) = 0;
@@ -8416,7 +8416,7 @@ LABEL_27:
       if ( (uint16_t)diplomacyMessageId_19AA40 <= 0x69u )
       {
         v15 = (uint8_t)diplomacyPartner_19AA66;
-        sub_4E3B5(-50, (uint8_t)diplomacyPartner_19AA66, currentPlayer_19999C, 0, 0, 0);
+        AddRelationEvent_4E3B5(-50, (uint8_t)diplomacyPartner_19AA66, currentPlayer_19999C, 0, 0, 0);
         diplomacyMessageId_19AA40 = 37;
       }
       else
@@ -9842,7 +9842,7 @@ LABEL_11:
 LABEL_25:
   if ( (_WORD)v50 == 1 )
   {
-    sub_4E3B5(12, v24, v22, 0, 0, 0);
+    AddRelationEvent_4E3B5(12, v24, v22, 0, 0, 0);
     v20 = 3753 * (int16_t)v22;
     v48 = 3753 * (int16_t)v24;
     GivePlayerTech_E4204(v48 + (uint8_t*)players_197F98, v52, (int16_t)v24);
@@ -12359,7 +12359,7 @@ LABEL_22:
           Hook150_1E0793(-100, byte_19ABA4[9 * i], *(int16_t *)((char *)&word_19ABA7 + 9 * i), 0, 0, 0);   /* 1.50 209E7 */
           goto LABEL_54;
         case 5:
-          sub_4E3B5(100, byte_19ABA4[9 * i], *(int16_t *)((char *)&word_19ABA7 + 9 * i), 0, 0, 0);
+          AddRelationEvent_4E3B5(100, byte_19ABA4[9 * i], *(int16_t *)((char *)&word_19ABA7 + 9 * i), 0, 0, 0);
           goto LABEL_54;
         case 6:
           v11 = (uint8_t*)players_197F98 + 3753 * byte_19ABA4[9 * i];

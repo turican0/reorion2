@@ -1227,10 +1227,10 @@ int Hook150_1E1ECB(int handle)
 }
 
 //----- (001E0793) --------------------------------------------------------
-/* 209E7: xchg ebx, edx / jmp sub_4E3B5 */
+/* 209E7: xchg ebx, edx / jmp AddRelationEvent_4E3B5 */
 char Hook150_1E0793(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  return g_orion150 ? sub_4E3B5(a1, a3, a2, a4, a5, a6) : sub_4E3B5(a1, a2, a3, a4, a5, a6);
+  return g_orion150 ? AddRelationEvent_4E3B5(a1, a3, a2, a4, a5, a6) : AddRelationEvent_4E3B5(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (001E25C8) --------------------------------------------------------

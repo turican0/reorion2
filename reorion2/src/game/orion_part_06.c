@@ -2419,7 +2419,7 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
   v10 = (uint8_t *)ships_197F9C + 129 * a2[0];
   v8 = 1;
   v11 = (int16_t)FindStarAt_7A3E3(*(int16_t *)(v10 + 103), *(int16_t *)(v10 + 105));
-  if ( v11 == -1 || !sub_79D1C(a1, v11) )
+  if ( v11 == -1 || !HasColonyAtStar_79D1C(a1, v11) )
   {
     v8 = 0;
     if ( (char)a4 )
@@ -3824,7 +3824,7 @@ LABEL_34:
           }
           v15 = 113 * (int16_t)v37;
           v16 = *(char *)(currentPlayer_19999C + v15 + stars_19306C + 66);
-          if ( *(char *)(currentPlayer_19999C + v15 + stars_19306C + 66) == -1 || !sub_79D1C(currentPlayer_19999C, v37) )
+          if ( *(char *)(currentPlayer_19999C + v15 + stars_19306C + 66) == -1 || !HasColonyAtStar_79D1C(currentPlayer_19999C, v37) )
           {
             strcpy(v30, (char *)(113 * (int16_t)v37 + stars_19306C));
           }
@@ -5191,7 +5191,7 @@ _BOOL1 sub_77EED()
     if ( GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_192248[i])) != currentPlayer_19999C )
     {
       v3 = DecodeShipLocation_78E07(*(int16_t *)(129 * v2 + ships_197F9C + 101));
-      v0 = sub_79D1C(currentPlayer_19999C, v3);
+      v0 = HasColonyAtStar_79D1C(currentPlayer_19999C, v3);
     }
   }
   return v0;
@@ -6253,7 +6253,7 @@ _BOOL1 sub_78D71( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_79D1C(a1, a2);
+  return HasColonyAtStar_79D1C(a1, a2);
 }
 
 
@@ -6272,7 +6272,7 @@ int sub_78D86(int a1)
   v7 = -1;
   for ( i = 0; (int16_t)i < numStars_19999A; ++i )
   {
-    if ( sub_79D1C(i, currentPlayer_19999C)
+    if ( HasColonyAtStar_79D1C(i, currentPlayer_19999C)
       && (((int)*(uint8_t *)(113 * (int16_t)i + stars_19306C + 42) >> currentPlayer_19999C) & 1) == 0 )
     {
       CalcFleetTravel_FF799(v2, i, v3);
@@ -7408,7 +7408,7 @@ int sub_79CF9(int a1, int a2)
 
 
 //----- (00079D1C) --------------------------------------------------------
-_BOOL1 sub_79D1C( int a1, int a2)
+_BOOL1 HasColonyAtStar_79D1C( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */

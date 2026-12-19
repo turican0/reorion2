@@ -1176,7 +1176,7 @@ int sub_1E2B0B(int eax0, int a2, int a3)
 {
   int result; // eax
 
-  if ( *(_BYTE *)&unk_23CDEB == 1 || !(uint8_t)sub_6B7FF(a3, 4) )
+  if ( *(_BYTE *)&unk_23CDEB == 1 || !(uint8_t)DesignHasSpecial_6B7FF(a3, 4) )
     return 100 * *(_DWORD *)(a3 + 237);
   result = 100 * (*(_DWORD *)(a3 + 237) - *(int16_t *)(2 * a2 + ((int)(intptr_t)(dseg + 0x6FA4))));
   if ( result < 0 )

@@ -8271,7 +8271,7 @@ LABEL_9:
     result = a3 ? (int16_t)v6 > -1 : (int16_t)v6 < numStars_19999A;
     if ( !result || v10 )
       break;
-    if ( sub_79D1C(a2, v6) )
+    if ( HasColonyAtStar_79D1C(a2, v6) )
     {
       v10 = 1;
       *a1 = v6;
@@ -8300,7 +8300,7 @@ LABEL_9:
       }
       if ( !v9 || v10 )
         break;
-      if ( sub_79D1C(a2, v8) )
+      if ( HasColonyAtStar_79D1C(a2, v8) )
       {
         v10 = 1;
         *a1 = v8;
@@ -10490,13 +10490,13 @@ int16_t sub_85BDD()
   v1 = -1;
   if ( sub_918D5(0) )
     v1 = word_192FDE[0];
-  if ( v1 == -1 || !sub_79D1C(currentPlayer_19999C, v1) )
+  if ( v1 == -1 || !HasColonyAtStar_79D1C(currentPlayer_19999C, v1) )
   {
     v2 = 0;
     v1 = *(uint8_t *)(17 * v0 + (uint8_t*)planets_1930D4 + 2);
     do
     {
-      if ( sub_79D1C(currentPlayer_19999C, v1) )
+      if ( HasColonyAtStar_79D1C(currentPlayer_19999C, v1) )
         break;
       ++v2;
       v1 = (int16_t)(v1 + 1) % numStars_19999A;

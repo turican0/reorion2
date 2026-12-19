@@ -7620,7 +7620,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     {
       v9 = stars_19306C + 113 * selectedStar_199960;
       v10 = *(char *)(currentPlayer_19999C + v9 + 66);
-      if ( *(char *)(currentPlayer_19999C + v9 + 66) != -1 && sub_79D1C(currentPlayer_19999C, selectedStar_199960) )
+      if ( *(char *)(currentPlayer_19999C + v9 + 66) != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
       {
         v11 = leaders_1930DC + 59 * v10;
         if ( *(char *)(v11 + 55) <= 0 )
@@ -9912,7 +9912,7 @@ LABEL_931A4:
       v20 = v33;
       goto LABEL_28;
     }
-    if ( word_19C540 > -1 && sub_79D1C(currentPlayer_19999C, word_19C540) )
+    if ( word_19C540 > -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, word_19C540) )
     {
       if ( sub_94254(byte_199F15) )
       {

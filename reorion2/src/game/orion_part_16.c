@@ -857,7 +857,7 @@ LABEL_51:
           byte_1AB0C1 = 0;
         return;
       case 65:
-        sub_4E3B5(
+        AddRelationEvent_4E3B5(
           *(int16_t *)a5,
           *((_WORD *)a5 + 1),
           *((_WORD *)a5 + 2),
@@ -3331,7 +3331,7 @@ char sub_F975C( int a1, int a2, int a3, int a4, int a5, int a6)
   _WORD v7[6]; // [esp+0h] [ebp-Ch] BYREF
 
   if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
-    return sub_4E3B5(a1, a2, a3, a4, a5, a6);
+    return AddRelationEvent_4E3B5(a1, a2, a3, a4, a5, a6);
   v7[0] = a1;
   v7[1] = a2;
   v7[2] = a3;
@@ -10842,7 +10842,7 @@ char sub_10119C(int a1, int a2, int a3)
     v21 = (int16_t)v20;
     v23 = -Random_1247A0(0xFu);
     v10 = (int16_t)(v23 - Random_1247A0(5u));
-    sub_4E3B5(v10, v8, v20, v9, 0, v5);
+    AddRelationEvent_4E3B5(v10, v8, v20, v9, 0, v5);
     v13 = 1;
     HIBYTE(v16) = v20;
     v11 = v24;
@@ -10941,7 +10941,7 @@ int sub_10130A( int a1, int a2, int a3)
     v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);
-    sub_4E3B5((int16_t)(v28 - v27), a3, a2, (a3 != a1) + 3, v12, v23);
+    AddRelationEvent_4E3B5((int16_t)(v28 - v27), a3, a2, (a3 != a1) + 3, v12, v23);
     v16 = a1;
     v15 = 1;
     HIBYTE(v18) = a2;
