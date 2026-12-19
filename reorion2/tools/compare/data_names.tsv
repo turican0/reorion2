@@ -1,4 +1,5 @@
 # listing name -> port name of renamed game globals (written by apply_data.py, read by gen150.py)
+word_18248E	numLineEffects_18248E
 byte_182ACA	redrawBackground_182ACA
 byte_18319C	fadeStart_18319C
 byte_18319D	fadeStep_18319D

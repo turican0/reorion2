@@ -7522,7 +7522,7 @@ LABEL_113:
           }
         }
       }
-      sub_A9223();
+      UpdateLineEffects_A9223();
       v79 = ReleaseTime_12C2C6(1);
       TogglePagesWithAudio_1077D(v79, 0, 0, 0);
       DisableClipping_12B65C();
@@ -7625,9 +7625,9 @@ char sub_A9033(int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (000A916F) --------------------------------------------------------
 void sub_A916F()
 {
-  word_18248E = 0;
+  numLineEffects_18248E = 0;
 }
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 
 
 //----- (000A9179) --------------------------------------------------------
@@ -7638,21 +7638,21 @@ int sub_A9179(int result, int a2, int a3, int a4, int a5, int a6)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   v6 = result;
-  if ( word_18248E < 35 && (a3 > 0 || a4 > 0 || a5 > 0) )
+  if ( numLineEffects_18248E < 35 && (a3 > 0 || a4 > 0 || a5 > 0) )
   {
-    result = 13 * word_18248E;
+    result = 13 * numLineEffects_18248E;
     *(int16_t *)((char *)&word_19D5DE + result) = 0;
     *(int16_t *)((char *)&word_19D5D4 + result) = v6;
     *(int16_t *)((char *)&word_19D5D6 + result) = a2;
     *(int16_t *)((char *)&word_19D5D8 + result) = a3;
     *(int16_t *)((char *)&word_19D5DA + result) = a4;
     *(int16_t *)((char *)&word_19D5DC + result) = a5;
-    ++word_18248E;
+    ++numLineEffects_18248E;
     byte_19D5E0[result] = a6;
   }
   return result;
 }
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 // 19D5D4: using guessed type int16_t word_19D5D4;
 // 19D5D6: using guessed type int16_t word_19D5D6;
 // 19D5D8: using guessed type int16_t word_19D5D8;
@@ -7662,7 +7662,7 @@ int sub_A9179(int result, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (000A91E8) --------------------------------------------------------
-int sub_A91E8(int result)
+int RemoveLineEffect_A91E8(int result)
 {
   char *v1; // esi
   char *v2; // edi
@@ -7673,23 +7673,23 @@ int sub_A91E8(int result)
     v2 = (char *)&word_19D5D4 + 13 * (int16_t)result++;
     qmemcpy(v2, v1, 0xDu);
   }
-  --word_18248E;
+  --numLineEffects_18248E;
   return result;
 }
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 // 19D5D4: using guessed type int16_t word_19D5D4;
 
 
 //----- (000A9223) --------------------------------------------------------
-void sub_A9223()
+void UpdateLineEffects_A9223()
 {
   int16_t i; // di
   int v1; // esi
 
-  for ( i = 0; i < word_18248E; ++i )
+  for ( i = 0; i < numLineEffects_18248E; ++i )
   {
     v1 = 13 * i;
-    sub_A92A6(
+    DrawLineEffect_A92A6(
       *(int16_t *)((char *)&word_19D5D4 + v1),
       *(int16_t *)((char *)&word_19D5D6 + v1),
       *(int16_t *)((char *)&word_19D5D8 + v1),
@@ -7698,11 +7698,11 @@ void sub_A9223()
       byte_19D5E0[v1],
       *(int16_t *)((char *)&word_19D5DE + v1));
     if ( ++*(int16_t *)((char *)&word_19D5DE + v1) >= 9 )
-      sub_A91E8(i);
+      RemoveLineEffect_A91E8(i);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA9FC4 je epilog funkce */
 }
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 // 19D5D4: using guessed type int16_t word_19D5D4;
 // 19D5D6: using guessed type int16_t word_19D5D6;
 // 19D5D8: using guessed type int16_t word_19D5D8;
@@ -7714,13 +7714,13 @@ void sub_A9223()
 //----- (000A929A) --------------------------------------------------------
 _BOOL1 sub_A929A()
 {
-  return word_18248E == 0;
+  return numLineEffects_18248E == 0;
 }
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 
 
 //----- (000A92A6) --------------------------------------------------------
-void sub_A92A6( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void DrawLineEffect_A92A6( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
   int16_t v7; // di
   int16_t v8; // si
@@ -7840,19 +7840,19 @@ _BOOL1 sub_A94A1()
     CombatAnimationTick_2F4EE();
     SetWindow_128AB6(0, 0, 639, 350);
     EnableClipping_12B634();
-    sub_A9223();
+    UpdateLineEffects_A9223();
     v1 = ReleaseTime_12C2C6(1);
     TogglePagesWithAudio_1077D(v1, 0, 0, 0);
     DisableClipping_12B65C();
     ResetWindow_128BE7();
-    result = word_18248E == 0;
+    result = numLineEffects_18248E == 0;
   }
-  while ( word_18248E );
+  while ( numLineEffects_18248E );
   return result;
 }
 // 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
 // 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
-// 18248E: using guessed type int16_t word_18248E;
+// 18248E: using guessed type int16_t numLineEffects_18248E;
 
 
 //----- (000A94FC) --------------------------------------------------------
@@ -8124,7 +8124,7 @@ void sub_A9867(int a1, int a2, int a3, int a4)
       DrawCombatUnit_30062(v5, (int16_t)(a3 - v9), (int16_t)(a4 - v8), 0);
     sub_A9618(&v12);
     sub_A9AED(v10, v11, v5, 0, 0, (int16_t)a2, v12);
-    sub_A9223();
+    UpdateLineEffects_A9223();
     ReleaseTime_12C2C6(1);
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
     DisableClipping_12B65C();
@@ -8573,7 +8573,7 @@ void sub_AA127(int a1, int a2, int a3, int a4)
     EnableClipping_12B634();
     sub_A9FFC(&v18);
     sub_AA38D(v8, vC, v_si, v10, v18);   /* AA238 */
-    sub_A9223();
+    UpdateLineEffects_A9223();
     ReleaseTime_12C2C6(1);
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
     DisableClipping_12B65C();
@@ -9818,7 +9818,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
     FlicDraw_12A478((int16_t)(v10 - 12), (int16_t)(v11 - 12), v17);
     DisableClipping_12B65C();
     ResetWindow_128BE7();
-    sub_A9223();
+    UpdateLineEffects_A9223();
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
     ReleaseTime_12C2C6(1);
   }
@@ -10016,7 +10016,7 @@ void sub_AC136(int a1, int a2, int a3)
   v_di = 0;
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
-    if ( !(int16_t)sub_339A7(v_si, 0, 0) )   /* AC166 */
+    if ( !(int16_t)GetCombatUnitScreenPos_339A7(v_si, 0, 0) )   /* AC166 */
     {
       v_s = (uint8_t *)(intptr_t)(combatUnits_192864 + 313 * v_si);
       CenterCombatView_49D09(v_s[33], v_s[34]);
@@ -10118,7 +10118,7 @@ void sub_AC472(int a1, int a2, int a3, int a4)
   GetCombatUnitSize_49ED1(v30, (_WORD *)&vC, (_WORD *)&v2C);
   v8 = v28 - vC;
   v4 = v10 - v2C;
-  if ( !(int16_t)sub_339A7(v30, 0, 0) )   /* AC4A5 */
+  if ( !(int16_t)GetCombatUnitScreenPos_339A7(v30, 0, 0) )   /* AC4A5 */
   {
     v_s = (uint8_t *)(intptr_t)(combatUnits_192864 + 313 * v30);
     CenterCombatView_49D09(v_s[33], v_s[34]);
@@ -10317,7 +10317,7 @@ void sub_AC87A(int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( word_1998F6 != 1 || word_1998E0 )
     return;
-  if ( !(int16_t)sub_339A7(v_di, 0, 0) )   /* AC8A6 - the target */
+  if ( !(int16_t)GetCombatUnitScreenPos_339A7(v_di, 0, 0) )   /* AC8A6 - the target */
   {
     v_s = (uint8_t *)(intptr_t)(combatUnits_192864 + 313 * v_di);
     CenterCombatView_49D09(v_s[33], v_s[34]);
@@ -10688,7 +10688,7 @@ int sub_ACF83( int a1, int a2, int a3)
   v33 = v4;
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
-    if ( !(uint16_t)sub_339A7(a2, v5, a2) )
+    if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a2, v5, a2) )
       CenterCombatView_49D09(*(uint8_t *)(combatUnits_192864 + 313 * a2 + 33), *(uint8_t *)(combatUnits_192864 + 313 * a2 + 34));
     v6 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 14, lbxCachePool_193174);
     v7 = (int16_t *)v6;
@@ -11176,7 +11176,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
   v28 = a3;
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
-    if ( !(uint16_t)sub_339A7(a2, a2, (int16_t)a2) )
+    if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a2, a2, (int16_t)a2) )
       CenterCombatView_49D09(
         *(uint8_t *)(combatUnits_192864 + 313 * (int16_t)a2 + 33),
         *(uint8_t *)(combatUnits_192864 + 313 * (int16_t)a2 + 34));
@@ -11476,7 +11476,7 @@ void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
     v6 = (int16_t)a1;
-    if ( !(uint16_t)sub_339A7(a1, a2, (int16_t)a1) )
+    if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a1, a2, (int16_t)a1) )
       CenterCombatView_49D09(*(uint8_t *)(combatUnits_192864 + 313 * v6 + 33), *(uint8_t *)(combatUnits_192864 + 313 * v6 + 34));
   }
   v7 = &v99;
@@ -12092,7 +12092,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
   HIDWORD(v61) = a4;
   LODWORD(v66) = 0;
   LODWORD(v67) = 0;
-  if ( !(uint16_t)sub_339A7(a1, a2, a4) )
+  if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a1, a2, a4) )
   {
     MarkTime_12C2A0();
     v58 = 20;

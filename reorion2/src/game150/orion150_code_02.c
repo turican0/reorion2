@@ -1054,7 +1054,7 @@ int sub_1E179E(int a1, int a2)
   else
   {
     if ( (_WORD)dword_17D853
-      || (LOWORD(v8) = HIWORD(dword_1998D6), !(uint16_t)sub_339A7(dword_1998F8, a1, v8)) && word_19B578 )
+      || (LOWORD(v8) = HIWORD(dword_1998D6), !(uint16_t)GetCombatUnitScreenPos_339A7(dword_1998F8, a1, v8)) && word_19B578 )
     {
       v2 = combatUnits_192864 + 313 * (int16_t)dword_1998F8;
       a1 = *(uint8_t *)(v2 + 34);

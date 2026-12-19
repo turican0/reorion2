@@ -294,7 +294,7 @@ static unsigned int read_word_182483() { return (unsigned int)word_182483; }
 static unsigned int read_word_182489() { return (unsigned int)word_182489; }
 static unsigned int read_word_18248B() { return (unsigned int)word_18248B; }
 static unsigned int read_byte_18248D() { return (unsigned int)byte_18248D; }
-static unsigned int read_word_18248E() { return (unsigned int)word_18248E; }
+static unsigned int read_word_18248E() { return (unsigned int)numLineEffects_18248E; }
 static unsigned int read_dword_182760() { return (unsigned int)dword_182760; }
 static unsigned int read_byte_1827BD() { return (unsigned int)byte_1827BD; }
 static unsigned int read_byte_1827BE() { return (unsigned int)byte_1827BE; }

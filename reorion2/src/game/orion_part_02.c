@@ -4934,7 +4934,7 @@ void sub_29837(void)
   v4 = 0;
   if ( sub_3E563(curCombatUnit_1998F8) )
     return;
-  if ( !(int16_t)sub_339A7(curCombatUnit_1998F8, 0, 0) )
+  if ( !(int16_t)GetCombatUnitScreenPos_339A7(curCombatUnit_1998F8, 0, 0) )
     CenterCombatView_49D09(SHIP_29837(curCombatUnit_1998F8)[33], SHIP_29837(curCombatUnit_1998F8)[34]);
   if ( (int16_t)sub_294DF(curCombatUnit_1998F8) || byte_199B4B[SHIP_29837(curCombatUnit_1998F8)[32]] == -1 )   /* 2988B */
   {
@@ -11468,7 +11468,7 @@ void DrawCombatBackground_33543(void)
 
 
 //----- (000339A7) --------------------------------------------------------
-int sub_339A7( int a1, int a2, int a3)
+int GetCombatUnitScreenPos_339A7( int a1, int a2, int a3)
 {
   int v4; // eax
   int16_t v5; // cx
@@ -11864,7 +11864,7 @@ int sub_33F60( int a1, int a2, int a3, int a4)
     v32 = 12;
   else
     v32 = 6;
-  if ( !(uint16_t)sub_339A7(a1, 35, a1) )
+  if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a1, 35, a1) )
     CenterCombatView_49D09(*(uint8_t *)(combatUnits_192864 + 313 * a1 + 33), *(uint8_t *)(combatUnits_192864 + 313 * a1 + 34));
   sub_34543(v27, &v29, &v33);
   if ( v6 )
@@ -11927,7 +11927,7 @@ int sub_33F60( int a1, int a2, int a3, int a4)
     v20 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_2, 7, lbxCachePool_193174);
     FlicSetFrame_12B753(v20, v18);
     FlicDraw_12A478(v29 - 12, v33 - 12, v20);
-    sub_A9223();
+    UpdateLineEffects_A9223();
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
     ++v18;
     ReleaseTime_12C2C6(1);

@@ -389,7 +389,7 @@ int sub_38B5E(int a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, 
               if ( word_1998F6 == 1 && !word_1998E0 )
               {
                 if ( a7 && (v15 = a6 / 20, v13 = 20, v16 = v15, !IsInCombatView_3D259(a5 / 20, v15))
-                  || !a7 && !(uint16_t)sub_339A7(a4, v16, v15) )
+                  || !a7 && !(uint16_t)GetCombatUnitScreenPos_339A7(a4, v16, v15) )
                 {
                   if ( !(_WORD)v75 )
                   {
@@ -2333,7 +2333,7 @@ void sub_3B077(int a1, int a2)
   v34 = sub_3897A(a2);
   if ( word_1998F6 && !word_1998E0 )
   {
-    if ( !(uint16_t)sub_339A7(a2, v8, v7) )
+    if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a2, v8, v7) )
       CenterCombatView_49D09(*(uint8_t *)(313 * a2 + combatUnits_192864 + 33), *(uint8_t *)(313 * a2 + combatUnits_192864 + 34));
     HIDWORD(v14) = 65582;
     LOWORD(v15) = (v35 & 2) != 0;
@@ -4218,7 +4218,7 @@ LABEL_41:
           }
           if ( SWORD4(v53) + SWORD2(v53) > 0 && !(_WORD)v56 && word_1998F6 == 1 && !word_1998E0 )
           {
-            if ( !(uint16_t)sub_339A7(v54, SWORD4(v53), v17) )
+            if ( !(uint16_t)GetCombatUnitScreenPos_339A7(v54, SWORD4(v53), v17) )
               CenterCombatView_49D09(SWORD4(v52) / 20, SWORD2(v56) / 20);
             v27 = (int16_t)v54;
             GetCombatUnitSize_49ED1(v54, &v55, &v44);
@@ -4244,7 +4244,7 @@ LABEL_41:
                   GetCombatUnitSize_49ED1(v54, &v45, &v47);
                   DrawCombatUnit_30062(v29, (int16_t)(DWORD2(v52) - 20 * combatViewX_1998F0 - v45), (int16_t)(HIDWORD(v56) - 20 * combatViewY_1998F2 - v47), 0);   /* 3DA44: edx = var_30 - 20 * combatViewX_1998F0 - var_54, ebx = var_4 - 20 * combatViewY_1998F2 - var_4C */
                 }
-                sub_A9223();
+                UpdateLineEffects_A9223();
                 TogglePagesWithAudio_1077D(0, 0, 0, 0);
                 ReleaseTime_12C2C6(1);
                 DisableClipping_12B65C();
@@ -4807,7 +4807,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
   else
   {
     v12 = v7;
-    v13 = sub_339A7(v7, a2, v7);
+    v13 = GetCombatUnitScreenPos_339A7(v7, a2, v7);
     if ( !(_WORD)v13 )
       CenterCombatView_49D09(*(uint8_t *)(combatUnits_192864 + 313 * v7 + 33), *(uint8_t *)(combatUnits_192864 + 313 * v7 + 34));
     LOWORD(v13) = 20 * combatViewX_1998F0;
@@ -4898,7 +4898,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
         GetCombatUnitSize_49ED1(v7, (_WORD *)&v51 + 2, &v56);
         DrawCombatUnit_30062(v7, (int16_t)(v55 - v53), (int16_t)(v54 - v57), 0);   /* 3E51E: the same var_24 - var_2C, var_28 - var_1C (not the slots GetCombatUnitSize_49ED1 just wrote) */
       }
-      sub_A9223();
+      UpdateLineEffects_A9223();
       TogglePagesWithAudio_1077D(0, 0, 0, 0);
       ReleaseTime_12C2C6(1);
       DisableClipping_12B65C();
@@ -10699,7 +10699,7 @@ int sub_455A4(int a1, int a2)
     }
     else
     {
-      if ( word_17D853 || !(uint16_t)sub_339A7(curCombatUnit_1998F8, a2, v2) && word_19B578 )
+      if ( word_17D853 || !(uint16_t)GetCombatUnitScreenPos_339A7(curCombatUnit_1998F8, a2, v2) && word_19B578 )
       {
         v6 = combatUnits_192864 + 313 * curCombatUnit_1998F8;
         a2 = *(uint8_t *)(v6 + 34);
@@ -14730,7 +14730,7 @@ void sub_4A5CE(int a1)
       while ( (int16_t)v8 < 4 );
       if ( word_1998F6 == 1 && !word_1998E0 )
       {
-        if ( !(uint16_t)sub_339A7(i, (int)&v7, (int)&v10) )
+        if ( !(uint16_t)GetCombatUnitScreenPos_339A7(i, (int)&v7, (int)&v10) )
           CenterCombatView_49D09(
             *(uint8_t *)(313 * i + combatUnits_192864 + 33),
             *(uint8_t *)(313 * i + combatUnits_192864 + 34));
