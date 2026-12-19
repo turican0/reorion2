@@ -1357,7 +1357,7 @@ int sub_C760E(int a1, int a2, char *a3)
 
 
 //----- (000C76FA) --------------------------------------------------------
-void sub_C76FA()
+void DrawHireLeaderDialog_C76FA()
 {
   char *v0; // eax
   int16_t v1; // ax
@@ -1400,7 +1400,7 @@ LABEL_15:
         v0 = (char *)Hook150_1E4346(2);   /* 1.50 0C782B */
         sprintf(v11, v0, v4, v5, v6, &v9);
 LABEL_14:
-        /* vlna 122: asm sub_C76FA - eax=popupX_1A123A+0Eh, edx=popupY_1A123C+95h,
+        /* vlna 122: asm DrawHireLeaderDialog_C76FA - eax=popupX_1A123A+0Eh, edx=popupY_1A123C+95h,
            ebx=119h, ecx=3Eh */
         sub_1031C6((int16_t)(popupX_1A123A + 14), (int16_t)(popupY_1A123C + 149),
                    281, 62, (int)v11, 2);
@@ -1594,13 +1594,13 @@ char HireLeaderDialog_C7ADA(int a1)
   OpenStarPopup_C702E(v26, (int16_t *)dword_1A113C);
   DeactivateAutoFunction_119281();
   v8 = 1;
-  AssignAutoFunction_1191CA((int)sub_C76FA, 1);
+  AssignAutoFunction_1191CA((int)DrawHireLeaderDialog_C76FA, 1);
   PushInputContext_C6E7E();
   sub_C754A();
   word_1A1240 = word_1A11C6;
   sub_124C08();
   SetPageOff_124D41();
-  sub_C76FA();
+  DrawHireLeaderDialog_C76FA();
   v10 = TogglePagesWithAudio_1077D(0, 1, v1, v5);
   do
   {
@@ -1686,7 +1686,7 @@ LABEL_24:
       ShowTitledMessage_A5EB2(v14, (int)v24);
       DeactivateAutoFunction_119281();
       v8 = 1;
-      AssignAutoFunction_1191CA((int)sub_C76FA, 1);
+      AssignAutoFunction_1191CA((int)DrawHireLeaderDialog_C76FA, 1);
       if ( inputContextDepth_1831C2 > 0 )
         RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
       PushInputContext_C6E7E();
@@ -1694,7 +1694,7 @@ LABEL_24:
       redrawBackground_182ACA = 1;
     }
 LABEL_40:
-    sub_C76FA();
+    DrawHireLeaderDialog_C76FA();
     v10 = TogglePagesWithAudio_1077D(0, v8, v1, v5);
     /* PORT (wave 182): the loop has no timing - every pass redraws the galaxy
        behind the dialog (RedrawStoredScreen_C7F84) and steps its animation. In DOSBox a pass
@@ -7088,7 +7088,7 @@ int sub_CED16(int result, _WORD *a2)
 
 
 //----- (000CED9B) --------------------------------------------------------
-int16_t sub_CED9B(int16_t *a1, _WORD *a2)
+int16_t PrintGroundCombatBonuses_CED9B(int16_t *a1, _WORD *a2)
 {
   int16_t *v2; // esi
   int16_t v4; // dx
@@ -7244,7 +7244,7 @@ unsigned int sub_CF0AC()
 
 
 //----- (000CF0D9) --------------------------------------------------------
-void *sub_CF0D9()
+void *DrawGroundCombatInfo_CF0D9()
 {
   void *result; // eax
   _WORD *v1; // eax
@@ -7265,7 +7265,7 @@ void *sub_CF0D9()
     v2 = GetStarPlanet_79C54(word_199830, word_199832);
     sub_ED713((char *)(361 * *(int16_t *)(17 * v2 + (uint8_t*)planets_1930D4) + (uint8_t*)colonies_192B18), (int)v3);
     sub_CED16((int)v3, &v4);
-    sub_CED9B(v3, &v4);
+    PrintGroundCombatBonuses_CED9B(v3, &v4);
     sub_CEE50(2, (int16_t)(11 * ++v4 + 339), v3);
     ++v4;
     result = CopyOffToBack_124DEC();
@@ -7296,9 +7296,9 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   v3 = 1;
   GetAutoFunction_107AF(dword_1A722C);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)sub_CF0D9, 1);
+  AssignAutoFunction_1191CA((int)DrawGroundCombatInfo_CF0D9, 1);
   sub_CDB4E();
-  sub_CF0D9();
+  DrawGroundCombatInfo_CF0D9();
   sub_124C08();
   ClearFields_11C2F0();
   v4 = sub_CF0AC();
@@ -7306,7 +7306,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   do
   {
     v3 = GetInput_1171AB(v5, v3, a2, a1);
-    sub_CF0D9();
+    DrawGroundCombatInfo_CF0D9();
     ClearFields_11C2F0();
     v6 = sub_CF0AC();
     v5 = TogglePagesWithAudio_1077D(v6, v3, a2, a3);

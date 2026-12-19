@@ -11122,7 +11122,7 @@ void sub_F33EE()
 
 
 //----- (000F34EA) --------------------------------------------------------
-int sub_F34EA()
+int DrawNetGameScreen_F34EA()
 {
   int16_t v0; // si
   int16_t v1; // cx
@@ -11417,7 +11417,7 @@ char sub_F3AC8()
 
 
 //----- (000F3AE4) --------------------------------------------------------
-void sub_F3AE4(int16_t *a1)
+void NetGameScreen_F3AE4(int16_t *a1)
 {
   int v1; // ebx
   int v2; // edx
@@ -11438,7 +11438,7 @@ void sub_F3AE4(int16_t *a1)
   v13[0] = 0;
   BeginScreen_8F1C4((void (*)(int, int))sub_F3AC8, v13, 0);
   v2 = 2;
-  AssignAutoFunction_1191CA((int)sub_F34EA, 2);
+  AssignAutoFunction_1191CA((int)DrawNetGameScreen_F34EA, 2);
   ClearFields_11C2F0();
   LOWORD(v3) = sub_117174(3);
   sub_F390E(v3, 2);
@@ -11471,7 +11471,7 @@ void sub_F3AE4(int16_t *a1)
     sub_F33EE();
     v1 = 11;
     v2 = (int)v13;
-    BeginScreen_8F1C4((void (*)(int, int))sub_F34EA, v13, 11);
+    BeginScreen_8F1C4((void (*)(int, int))DrawNetGameScreen_F34EA, v13, 11);
   }
   while ( !(_WORD)v6 )
   {
@@ -11518,7 +11518,7 @@ void sub_F3AE4(int16_t *a1)
     if ( !(_WORD)v6 )
     {
       SetPageOff_124D41();
-      v9 = sub_F34EA();
+      v9 = DrawNetGameScreen_F34EA();
       v4 = TogglePagesWithAudio_1077D(v9, v2, v1, a1);
     }
   }
@@ -12197,7 +12197,7 @@ void sub_F4D53()
 
 
 //----- (000F4D99) --------------------------------------------------------
-void sub_F4D99(int16_t *a1)
+void NetLoadGameScreen_F4D99(int16_t *a1)
 {
   int v1 = 0; // eax
   int v2; // ebx

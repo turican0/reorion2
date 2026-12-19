@@ -1552,7 +1552,7 @@ int16_t sub_103D0C()
    UKAZATEL NA RETEZEC (`v20 = a4`), ktery `LayoutFormattedText_103F5D` dereferencuje.
    V portu to byly samostatne lokalky s rozlozenim podle prekladace, takze
    `*(_DWORD *)(fmtTextState_1ACF14 + 2)` cetlo smeti - zmereno padem na cteni z
-   0xFFFFFFFFF2400000 v `LayoutFormattedText_103F5D` (zasobnik sub_C3B3C -> sub_1031AA ->
+   0xFFFFFFFFF2400000 v `LayoutFormattedText_103F5D` (zasobnik DrawSelectedColonyInfo_C3B3C -> sub_1031AA ->
    PrintFittedText_102FD8 -> MeasureTextHeightAlt_103CAF -> PrintWrappedTextAlt_103D53 -> LayoutFormattedText_103F5D). Zapisy na offsety
    25 a 29 navic prepisovaly sousedni lokalky.
    Offsety odpovidaji IDA komentarum `[ebp-XXh]` u puvodnich deklaraci. */

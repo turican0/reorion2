@@ -1333,7 +1333,7 @@ void sub_BD3E3()
 
 
 //----- (000BD434) --------------------------------------------------------
-int sub_BD434()
+int DrawColonyTitle_BD434()
 {
   int v0; // esi
   int v1; // edi
@@ -1539,8 +1539,8 @@ int sub_BD840()
   sub_BCB07(2);
   sub_BCD8B();   /* wave 182: call loc_BCD8B */
   sub_B53B6(curColony_19F7A8, 310, 33, 510);
-  sub_BD434();
-  sub_BDD2F();
+  DrawColonyTitle_BD434();
+  DrawColonyBuildItem_BDD2F();
   if ( byte_182AC8 )
   {
     if ( byte_182AC8 == 1 )
@@ -1773,7 +1773,7 @@ int sub_BDC93( int a1)
 
 
 //----- (000BDCD8) --------------------------------------------------------
-int sub_BDCD8()
+int PrintBuildTurns_BDCD8()
 {
   int16_t v0; // bx
   char *v1; // eax
@@ -1796,7 +1796,7 @@ int sub_BDCD8()
 
 
 //----- (000BDD2F) --------------------------------------------------------
-int sub_BDD2F()
+int DrawColonyBuildItem_BDD2F()
 {
   int16_t v0; // si
   int16_t v1; // bx
@@ -1907,7 +1907,7 @@ LABEL_33:
     v8 = GetEString_CDF5C(189);
     PrintCentered_1210FD(578, 28, v8);
   }
-  return sub_BDCD8();
+  return PrintBuildTurns_BDCD8();
 }
 // FE8D5: using guessed type int _wcpp_1_unwind_leave(_DWORD, _DWORD, char *, ...);
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
@@ -2653,8 +2653,8 @@ char DrawColonyScreen_BED21(int a1, int a2)
     sub_BCE5E();
     sub_BCD70();
     sub_BD3C1();
-    sub_BD434();
-    sub_BDD2F();
+    DrawColonyTitle_BD434();
+    DrawColonyBuildItem_BDD2F();
     sub_BF581();
     sub_BD7F2();
   }
@@ -4651,7 +4651,7 @@ void DrawChooseRefitShip_C14E8()
 
 
 //----- (000C1576) --------------------------------------------------------
-int sub_C1576(_WORD *a1, _WORD *a2)
+int RefitListClick_C1576(_WORD *a1, _WORD *a2)
 {
   int i; // edi
   int v4; // ebx
@@ -4826,7 +4826,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
     v7 = GetInput_1171AB(0, v1, 639, 479);
     v8 = sub_114177();
     DrawChooseRefitShip_C14E8();
-    v1 = sub_C1576(&v7, &v8);
+    v1 = RefitListClick_C1576(&v7, &v8);
     v2 = TogglePagesWithAudio_1077D(v1, v1, 639, a1);
   }
   while ( !word_1830D0 );
@@ -5174,7 +5174,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
       ShowTitledMessage_A5EB2(v13, v12);
     }
   }
-  if ( word_19994C )   /* C1856: shared tail of sub_C1576 */
+  if ( word_19994C )   /* C1856: shared tail of RefitListClick_C1576 */
   {
     redrawBackground_182ACA = 1;
     word_19994C = 0;
@@ -6591,7 +6591,7 @@ void sub_C3B0F( int a1)
 
 
 //----- (000C3B3C) --------------------------------------------------------
-void sub_C3B3C()
+void DrawSelectedColonyInfo_C3B3C()
 {
   int16_t v0; // si
   int v1; // eax
@@ -6718,7 +6718,7 @@ int sub_C3CFB()
 {
   int result; // eax
 
-  sub_C3B3C();
+  DrawSelectedColonyInfo_C3B3C();
   result = SetColonyFont_BB04E(1u);
   if ( selectedStar_199960 != -1 )
     return PrintCentered_1210FD(444, 431, stars_19306C + 113 * selectedStar_199960);
@@ -6783,7 +6783,7 @@ void DrawColoniesScreen_C3D34( int a1)
         }
         CopyOffToBack_124DEC();
       }
-      sub_C3B3C();
+      DrawSelectedColonyInfo_C3B3C();
       SetColonyFont_BB04E(1u);
       if ( selectedStar_199960 != -1 )
         PrintCentered_1210FD(444, 431, 113 * selectedStar_199960 + stars_19306C);

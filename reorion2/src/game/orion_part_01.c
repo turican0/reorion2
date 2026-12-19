@@ -343,7 +343,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         lastScreen_199F19 = 14;
         break;
       case 15:
-        sub_F4D99((int16_t *)a6);
+        NetLoadGameScreen_F4D99((int16_t *)a6);
         lastScreen_199F19 = 15;
         break;
       case 16:
@@ -351,7 +351,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         lastScreen_199F19 = 16;
         break;
       case 17:
-        sub_F3AE4((int16_t *)a6);
+        NetGameScreen_F3AE4((int16_t *)a6);
         lastScreen_199F19 = 17;
         break;
       case 18:

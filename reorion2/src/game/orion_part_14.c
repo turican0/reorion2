@@ -9544,7 +9544,7 @@ int sub_E0B4F_131(int16_t *a1, int a2)
     //   call sub_E0A93 / movsx ecx, ax
     //   imul eax, esi, 0EA9h / cmp byte [dword_18FF98+eax+11Ah], 3
     //   jnz loc_E0C16 / add ecx, 5      ; loc_E0C16: mov eax, ecx / retn
-    // Volajici `sub_C3B3C` z ni bere `%d` do hlasky o kolonii - do vlny 91
+    // Volajici `DrawSelectedColonyInfo_C3B3C` z ni bere `%d` do hlasky o kolonii - do vlny 91
     // tam sla neinicializovana lokalka (`variable 'v7' is possibly undefined`).
     result = (int16_t)sub_E0A93(*((uint8_t *)a1 + 5), *((uint8_t *)a1 + 8), a2);
     if ( *((uint8_t*)players_197F98 + 3753 * a2 + 282) == 3 )
