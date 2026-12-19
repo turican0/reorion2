@@ -60,7 +60,7 @@ int sub_F54A0()
 
 
 //----- (000F54BE) --------------------------------------------------------
-void sub_F54BE()
+void ResetNetScreenState_F54BE()
 {
   byte_1AAE9F = 0;
   InitNetScreenState_F53D7(25);
@@ -1349,7 +1349,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (000F6F90) --------------------------------------------------------
-int sub_F6F90(int a1, int a2, int a3)
+int StreamSeek_F6F90(int a1, int a2, int a3)
 {
   if ( *(_BYTE *)a1 )
   {
@@ -1468,7 +1468,7 @@ _BYTE *sub_F70EB(int a1, uint8_t *a2, int16_t *a3, char *a4, int a5)
   v7 = 0;
   v20 = &a4[a5];
   v24 = 0;
-  if ( sub_F6F90(v15, 0, 0) )
+  if ( StreamSeek_F6F90(v15, 0, 0) )
     ExitWithMessage_126487((char *)dword_1AAEA4, 0);
   v19 = (uint8_t *)a3 + (_DWORD)a2;
   v22 = v23 - 8;
@@ -1613,7 +1613,7 @@ int sub_F72D1(char *a1, char *a2, int a3, _BYTE *a4, int a5)
   v5 = 0;
   v12 = (unsigned int)&a4[a5];
   v15 = a4;
-  if ( sub_F6F90((int)a1, 0, 0) )
+  if ( StreamSeek_F6F90((int)a1, 0, 0) )
   {
     v6 = aFseekModemFile;
     goto LABEL_3;
@@ -1644,7 +1644,7 @@ int sub_F72D1(char *a1, char *a2, int a3, _BYTE *a4, int a5)
         break;
       v13 = (uint8_t)*v15 - 245;
       v5 = v13;
-      if ( sub_F6F90((int)a1, v13, 1) )
+      if ( StreamSeek_F6F90((int)a1, v13, 1) )
       {
         v6 = aFseekAheadMode;
         goto LABEL_3;
@@ -1712,7 +1712,7 @@ char *sub_F73C2(int a1, int a2, int16_t *a3)
 void sub_F747B(char *a1, void *a2, int16_t *a3)
 {
   ServiceAudioTick_FE8BE((int)a1, (int)a2, (int)a3, a3);
-  if ( sub_F6F90((int)a1, 0, 0) )
+  if ( StreamSeek_F6F90((int)a1, 0, 0) )
     ExitWithMessage_126487((char *)dword_1AAEA4, 0);
   ServiceAudioTick_FE8BE(0, 0, 0, a3);
   if ( sub_F707D(a2, (int)a3, 1, a1) != 1 )
@@ -4742,7 +4742,7 @@ char sub_FAEDB(int16_t *a1)
 
   netState_1AB03F = 5;
   sub_FC6A5();
-  sub_F54BE();
+  ResetNetScreenState_F54BE();
   AssignAutoFunction_1191CA((int)sub_F19C7, 1);
   v16 = 0;
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v15, 11);
@@ -4956,7 +4956,7 @@ void sub_FB27B(int16_t *a1)
 
   netState_1AB03F = 36;
   sub_FC6A5();
-  sub_F54BE();
+  ResetNetScreenState_F54BE();
   AssignAutoFunction_1191CA((int)sub_F19C7, 1);
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v38, 11);
   v1 = sub_F19C7();
@@ -5270,7 +5270,7 @@ char sub_FB7E5(int16_t *a1)
 
   netState_1AB03F = 1;
   sub_FC6A5();
-  sub_F54BE();
+  ResetNetScreenState_F54BE();
   AssignAutoFunction_1191CA((int)sub_F19C7, 1);
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v58, 11);
   v1 = sub_F19C7();
@@ -8320,7 +8320,7 @@ _BYTE *sub_FE9B5(_BYTE *result, int a2)
 
 
 //----- (000FE9F5) --------------------------------------------------------
-void sub_FE9F5(int a1, int a2)
+void ShuffleWordArray_FE9F5(int a1, int a2)
 {
   int i; // ebx
   int16_t v5; // dx
@@ -8380,7 +8380,7 @@ void sub_FEA82(_BYTE *a1, unsigned int a2, int a3)
   {
     if ( a2 <= 2u )
     {
-      sub_FE9F5((int)a1, a3);
+      ShuffleWordArray_FE9F5((int)a1, a3);
       return;
     }
     if ( a2 == 4 )

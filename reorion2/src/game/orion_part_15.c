@@ -5484,7 +5484,7 @@ char sub_EC2AF(char *a1, int a2)
   int v3; // eax
   int v4; // ecx
 
-  v3 = sub_DD9F2(a1);
+  v3 = GetColonyLeader_DD9F2(a1);
   if ( v3 == -1 )
     return v3;
   v4 = 59 * v3 + leaders_1930DC;
@@ -5502,7 +5502,7 @@ char sub_EC2AF(char *a1, int a2)
 LABEL_7:
   if ( *(int16_t *)(a2 + 16) > 0 )
   {
-    LOBYTE(v3) = g_orion150 ? (char)sub_DD9F2(a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
+    LOBYTE(v3) = g_orion150 ? (char)GetColonyLeader_DD9F2(a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
     *(_BYTE *)(a2 + 18) = v3;
   }
   return v3;

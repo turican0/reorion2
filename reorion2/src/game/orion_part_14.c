@@ -3937,7 +3937,7 @@ void sub_DA485()
     goto LABEL_67;
   }
   v18 = (int16_t)v2;
-  sub_FE9F5((int)v33, v2);
+  ShuffleWordArray_FE9F5((int)v33, v2);
 LABEL_37:
   if ( (int16_t)v2 <= 0 || v56 <= 0 )
 LABEL_67:
@@ -6736,7 +6736,7 @@ unsigned int sub_DD4FD(char *a1)
 
 
 //----- (000DD9F2) --------------------------------------------------------
-int sub_DD9F2(char *a1)
+int GetColonyLeader_DD9F2(char *a1)
 {
   int result; // eax
 
@@ -6866,7 +6866,7 @@ void sub_DDB25(char *a1, char *a2)
   a1[7] = byte_DD4C4[*(char *)(v4 + 2207)];
   if ( v5 == 3 )
     goto LABEL_31;
-  v6 = sub_DD9F2(a1);
+  v6 = GetColonyLeader_DD9F2(a1);
   if ( v6 != -1 )
   {
     v7 = 59 * v6 + leaders_1930DC;
@@ -7270,7 +7270,7 @@ int sub_DE280(char *a1, int a2, void *a3)
                                  + stars_19306C
                                  + 42) >> *a1)
       & 1;
-  v4 = sub_DD9F2(a1);
+  v4 = GetColonyLeader_DD9F2(a1);
   v39 = *(char *)((uint8_t*)players_197F98 + 3753 * *a1 + 2207);
   v5 = 598;
   v6 = (int)v39 / 2 == 3;
@@ -8058,7 +8058,7 @@ char sub_DEE1B(char *a1, char *a2)
       }
       else
       {
-        v63 = sub_DD9F2(v2);
+        v63 = GetColonyLeader_DD9F2(v2);
         v58 = (uint8_t)byte_DD4E1[*(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *((int16_t *)v2 + 1) + 5)];
         v10 = v65 + v6;
         if ( g_orion150 )   /* 1.50 0DEFD0: sub_1E116C - byte 23D106, words 23D104 / 23D102 */
@@ -9170,7 +9170,7 @@ void sub_E03F1(char *a1, char *a2)
   v3 = 0;
   v4 = 3753 * *a1 + (uint8_t*)players_197F98;
   v30 = 0;
-  v25 = sub_DD9F2(a1);
+  v25 = GetColonyLeader_DD9F2(a1);
   v27 = 0;
   v24 = 0;
   v26 = 0;
@@ -10436,7 +10436,7 @@ LABEL_88:
       v30 = 0;
       continue;
     }
-    v39 = sub_DD9F2(a1);
+    v39 = GetColonyLeader_DD9F2(a1);
     v23 = *(char *)((uint8_t*)players_197F98 + v38 + 2208) + 100;
     v24 = (uint8_t*)players_197F98 + 3753 * *a1;
     v31 = 0;
@@ -11714,7 +11714,7 @@ void sub_E2DCA(char *a1)
       v21 = v35[0];
       v35[0] = v35[*a1];
       v35[*a1] = v21;
-      sub_FE9F5((int)v36, numPlayers_199998 - 1);
+      ShuffleWordArray_FE9F5((int)v36, numPlayers_199998 - 1);
       v52 = a1 + 12;
       v61 = 0;
       v49 = a1 + 361;
