@@ -2430,7 +2430,7 @@ int sub_D8E52(int a1, int a2, int a3)
     if ( ((v6 >> a2) & 1) != 0 )
     {
       v11 = *(int16_t *)(v10 + (uint8_t*)players_197F98 + 804);
-      v7 = sub_EBEB7(v3, a3);   /* wave 182: result was dropped */
+      v7 = CalcStarDistance_EBEB7(v3, a3);   /* wave 182: result was dropped */
       if ( v7 <= v11 && !(uint16_t)GetBit_1276F0(v5 + stars_19306C + 31, a3) )
         ++v4;
     }
@@ -4901,7 +4901,7 @@ int sub_DB6D2(int a1, int a2)
         }
         v15 = v24;
         v22[12 * v10] = v10;
-        v16 = sub_EBEB7(v15, v10);   /* wave 182: result was dropped */
+        v16 = CalcStarDistance_EBEB7(v15, v10);   /* wave 182: result was dropped */
         v22[12 * v10 + 1] = v16;
       }
     }
@@ -5026,7 +5026,7 @@ void sub_DB8D8()
                 v9 = *(_BYTE *)(v31 + ships_197F9C + 101);
                 LOBYTE(v23) = 18;
                 BYTE2(v23) = v9;
-                sub_EF6BE(v23, v24, v25, v26, v27);
+                AddTurnMessageAllPlayers_EF6BE(v23, v24, v25, v26, v27);
                 *(_WORD *)(v8 + ships_197F9C + 97) = 0;
               }
               ++v30;
@@ -5045,7 +5045,7 @@ void sub_DB8D8()
             v11 = *(_BYTE *)(v31 + ships_197F9C + 101);
             LOBYTE(v18) = 19;
             BYTE2(v18) = v11;
-            sub_EF6BE(v18, v19, v20, v21, v22);
+            AddTurnMessageAllPlayers_EF6BE(v18, v19, v20, v21, v22);
             DestroyShip_A163A(v32, (int)&v13);
           }
           else
@@ -5430,7 +5430,7 @@ LABEL_30:
               v21 = *(uint8_t *)(stars_19306C + 113 * --v14 + 56);
               if ( (~(1 << v19) & v21) != 0 )
               {
-                v15 = sub_EBEB7(v12, v14);   /* wave 182: result was dropped */
+                v15 = CalcStarDistance_EBEB7(v12, v14);   /* wave 182: result was dropped */
                 if ( v15 <= (int16_t)v28 )
                 {
                   v16 = (unsigned int *)(dword_1AA210 + 32 * v12 + 4 * v19);
@@ -10697,7 +10697,7 @@ int sub_E1F24(int a1)
 
 
 //----- (000E1F9E) --------------------------------------------------------
-_BOOL1 sub_E1F9E(int a1)
+_BOOL1 IsLeaderBlockedByEvent_E1F9E(int a1)
 {
   char v1; // dl
 
@@ -10785,7 +10785,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   {
     v6 = *(char *)(v5 - 1);
     v5 -= 59;
-    if ( v6 == (_WORD)v49 && *(_BYTE *)(v5 + 57) < 3u && !sub_E1F9E(v5) )
+    if ( v6 == (_WORD)v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
       v47 = 59;
       *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - leaders_1930DC) / 59);
@@ -11251,7 +11251,7 @@ void RecalcPlayerTotals_E2710(int a1)
       v7 -= 59;
       v9 = v8 == ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 && *(_BYTE *)(v7 + 57) <= 1u;
     }
-    while ( !v9 || sub_E1F9E(v7) );
+    while ( !v9 || IsLeaderBlockedByEvent_E1F9E(v7) );
     if ( (*(_BYTE *)(v7 + 39) & 2) != 0 )
     {
       v2 += 15;

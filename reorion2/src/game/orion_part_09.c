@@ -1587,7 +1587,7 @@ int DrawLeaderEta_956E2( int a1, int a2, int a3, int a4)
 
 
 //----- (000957E3) --------------------------------------------------------
-void sub_957E3( int a1)
+void DrawFleetInfoPanel_957E3( int a1)
 {
   int16_t v1; // bx
   int v2; // edx

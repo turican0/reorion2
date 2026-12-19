@@ -1117,7 +1117,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   v37 = sub_103421();
   ServiceAudioTick_FE8BE((int)v37, v34, 1, (int16_t *)0xFBF4);
   if ( byte_199F0D )
-    sub_8DA07(v34, 1, (int16_t *)0xFBF4);
+    LoadStarBackgrounds_8DA07(v34, 1, (int16_t *)0xFBF4);
   UpdateStarDisplayOwners_8A4C4();
   LOWORD(v38) = sub_918D5(2);
   if ( (_WORD)v38 )
@@ -2149,7 +2149,7 @@ void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   sub_11BE4();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
-  sub_8DA07(0, 0, 0);
+  LoadStarBackgrounds_8DA07(0, 0, 0);
   sub_1279F(0);
   if ( !gameMode_199F3A )
     nullsub_1();
@@ -5571,7 +5571,7 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
   v3 = (uint8_t)byte_19A0D8[byte_19A0DD == 0];
   for ( i = 0; ; ++i )
   {
-    sub_16A3F(v3, 0, a1);
+    CouncilRaceSpeech_16A3F(v3, 0, a1);
     result = (uint8_t)byte_19A0DB;
     if ( i >= (uint8_t)byte_19A0DB )
       break;
@@ -5585,7 +5585,7 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
 
 
 //----- (00016A3F) --------------------------------------------------------
-void sub_16A3F( int a1, int a2, int16_t *a3)
+void CouncilRaceSpeech_16A3F( int a1, int a2, int16_t *a3)
 {
   int v4; // edx
   _BOOL2 v5; // si

@@ -10612,7 +10612,7 @@ void sub_70875()
   word_199A06 = v46;
   if ( !byte_199F23 )
   {
-    sub_71506();
+    DrawFleetDestinationInfo_71506();
     if ( word_199BB8 > 9 )
       sub_A0226(&word_199ED0, (void (*)(_DWORD))sub_7078B);
   }
@@ -11044,7 +11044,7 @@ char sub_714A1( int a1)
 
 
 //----- (00071506) --------------------------------------------------------
-void sub_71506()
+void DrawFleetDestinationInfo_71506()
 {
   int16_t v0; // si
   int v1 = 0; // eax

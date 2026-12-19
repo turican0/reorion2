@@ -1989,7 +1989,7 @@ void sub_8AF4E(int a1)
         v1 = (int16_t)v12;
         GetStarMapPosition_85B93(v12, &v8, &v9);
         GetStarMapPosition_85B93(word_199838, &v13, &v10);
-        v2 = sub_EBEB7(v1, word_199838);   /* wave 182: result was dropped */
+        v2 = CalcStarDistance_EBEB7(v1, word_199838);   /* wave 182: result was dropped */
         v3 = v2;
         if ( (uint16_t)GetBit_1276F0(113 * v1 + stars_19306C + 31, word_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
         {
@@ -3117,7 +3117,7 @@ void sub_8C099(int a1, unsigned int a2)
 LABEL_40:
         ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
         ReleaseBlock_1113CC(mainPool_192ED4, v10);
-        sub_8DA07(v10, v13, (int16_t *)a2);
+        LoadStarBackgrounds_8DA07(v10, v13, (int16_t *)a2);
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8BBFD je epilog funkce */
       }
       ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
@@ -4142,7 +4142,7 @@ char sub_8D43D( int a1, int a2, int a3, int a4)
     v10 = v9 - (int16_t)ScaleToMapScale_7926C(*(_WORD *)(v15 + stars_19306C + 17));
     if ( *(_BYTE *)(v6 + stars_19306C + 22) == 6 || *(_BYTE *)(v15 + stars_19306C + 22) == 6 )
     {
-      v11 = sub_EBEB7(a1, v5);   /* wave 182: result was dropped */
+      v11 = CalcStarDistance_EBEB7(a1, v5);   /* wave 182: result was dropped */
       if ( v11 < 5 )
         v22 = 1;
     }
@@ -4279,7 +4279,7 @@ int sub_8D6D6( int a1, int a2)
   v3 = 0;
   for ( i = 0; i < numStars_19999A && !v3; ++i )
   {
-    v5 = sub_EBEB7(a1, i);   /* wave 182: result was dropped */
+    v5 = CalcStarDistance_EBEB7(a1, i);   /* wave 182: result was dropped */
     if ( v5 > (unsigned int)(uint8_t)galaxySize_199CB2 + 3 && !*(_BYTE *)(i + a2) )
     {
       v6 = (_BYTE *)(stars_19306C + 113 * i);
@@ -4434,7 +4434,7 @@ void sub_8D8A1( int a1)
 
 
 //----- (0008DA07) --------------------------------------------------------
-void sub_8DA07(int a1, int a2, int16_t *a3)
+void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
 {
   int16_t j; // si
   int v4 = 0; // eax
@@ -10118,7 +10118,7 @@ void DrawLeadersScreen_93550( int a1)
   sub_734F1(29);
   sub_737A2();
   if ( word_19990E > -1 )
-    sub_957E3(word_19990E);
+    DrawFleetInfoPanel_957E3(word_19990E);
   if ( word_1999D8 > -1 && v28 )
     sub_72F19();
   if ( word_19991C > -1 && v28 )

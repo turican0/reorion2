@@ -1698,7 +1698,7 @@ void sub_7B631_131()
       {
         if ( (_WORD)v4 != (_WORD)v21 )
         {
-          v5 = sub_EBEB7(v21, v4);   /* wave 182: result was dropped */
+          v5 = CalcStarDistance_EBEB7(v21, v4);   /* wave 182: result was dropped */
           if ( (int16_t)v5 < (int16_t)v17 )
           {
             v17 = v5;
@@ -2073,7 +2073,7 @@ int PickOrionSwapStar_7BD87()   /* wave 184: returns the star Orion swaps places
       if ( !v11[j] && !sub_798C4(j) && !sub_7C396(j) )
       {
         v12 = 113 * j;
-        v2 = sub_EBE79(*(_WORD *)(v12 + stars_19306C + 15), *(_WORD *)(v12 + stars_19306C + 17), v18, v16);   /* wave 182: result was dropped */
+        v2 = CalcDistanceParsecs_EBE79(*(_WORD *)(v12 + stars_19306C + 15), *(_WORD *)(v12 + stars_19306C + 17), v18, v16);   /* wave 182: result was dropped */
         if ( v2 < (int16_t)v13 )
         {
           v3 = v2;
@@ -2243,7 +2243,7 @@ void sub_7C107( int a1, int a2, int a3)
     {
       v7 = 4 * i;
       *(_WORD *)(dword_19BFE4 + v7 + 2) = i;
-      v8 = sub_EBEB7(a1, i);   /* wave 182: result was dropped */
+      v8 = CalcStarDistance_EBEB7(a1, i);   /* wave 182: result was dropped */
       *(_WORD *)(dword_19BFE4 + v7) = v8;
       if ( sub_7C8E6(i) && *(int16_t *)(v7 + dword_19BFE4) <= a2 )
         v31 = 1;
@@ -2349,7 +2349,7 @@ LABEL_7C320:
         v23 = 113 * v12 + stars_19306C;
         *(_WORD *)(v23 + 15) += v29;
         *(_WORD *)(v23 + 17) += v30;
-        v24 = sub_EBEB7(a1, v12);   /* wave 182: result was dropped */
+        v24 = CalcStarDistance_EBEB7(a1, v12);   /* wave 182: result was dropped */
       }
       while ( v24 > a2 );
     }
@@ -3178,7 +3178,7 @@ _BOOL1 sub_7D036()
 
 
 //----- (0007D061) --------------------------------------------------------
-int sub_7D061(_WORD *a1, _WORD *a2)
+int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
 {
   int *v2; // eax
   int v3; // eax
@@ -3592,7 +3592,7 @@ void sub_7D954(int a1)
   int v10; // [esp+2Ch] [ebp-4h]
 
   /* vlna 111: `v7` je SPILLNUTY prvni argument (asm `enter 2Ch,0` + `push eax`,
-     pak `mov ebx, [ebp+var_30]`). Volajici sub_7D061 predava dword_19C038+0xAA
+     pak `mov ebx, [ebp+var_30]`). Volajici DrawSaveSlotList_7D061 predava dword_19C038+0xAA
      - bajtove pole priznaku po slotech, do ktereho se pise `*v3 = 0`. */
   v7 = a1;
   v0 = 0;
@@ -3695,7 +3695,7 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
   AssignAutoFunction_1191CA((int)DrawGameMenuScreen_7F206, 1);
   ClearFields_11C2F0();
   v4 = (int)&v17;
-  v5 = (_WORD *)sub_7D061(&v18, &v17);
+  v5 = (_WORD *)DrawSaveSlotList_7D061(&v18, &v17);
   byte_199F09 = 0;
   while ( 1 )
   {
@@ -4047,7 +4047,7 @@ void GameSettingsScreen_7E00F(_WORD *a1)
   AssignAutoFunction_1191CA((int)DrawGameSettingsScreen_7FA28, 1);
   i = &v9;
   v4 = 0;
-  v5 = sub_7D061(&v10, &v9);
+  v5 = DrawSaveSlotList_7D061(&v10, &v9);
   byte_199F09 = 0;
   while ( 1 )
   {
@@ -4153,7 +4153,7 @@ void ChooseSaveSlot_7E154(int a1)
   v21 = 0;
   AssignAutoFunction_1191CA((int)DrawGameMenuScreen_7F206, 1);
   v17 = -1;
-  v3 = __PAIR64__(&v18, sub_7D061(&v16, &v18));
+  v3 = __PAIR64__(&v18, DrawSaveSlotList_7D061(&v16, &v18));
   byte_199F09 = 0;
   while ( 1 )
   {
@@ -5807,7 +5807,7 @@ void LoadSaveScreen_8012F(int a1, int a2)
     }
     ClearFields_11C2F0();
     v4 = (int)&v9;
-    sub_7D061(&v12, &v9);
+    DrawSaveSlotList_7D061(&v12, &v9);
     switch ( word_199830 )
     {
       case 0:
@@ -7758,7 +7758,7 @@ LABEL_26:
         else
         {
 LABEL_25:
-          sub_8310E(v11, a2);
+          TryOpenColonyScreen_8310E(v11, a2);
         }
         break;
       case 6:
@@ -8319,7 +8319,7 @@ LABEL_9:
 
 
 //----- (0008310E) --------------------------------------------------------
-int16_t sub_8310E(char *a1, _WORD *a2)
+int16_t TryOpenColonyScreen_8310E(char *a1, _WORD *a2)
 {
   int16_t v2; // bx
   char *v3; // eax
@@ -9565,7 +9565,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       LOWORD(v10) = selectedStar_199960;
       if ( selectedStar_199960 < numStars_19999A )
-        sub_879BC(v10, v1, k);
+        DrawSelectedStarLabel_879BC(v10, v1, k);
     }
     DisableClipping_12B65C();
     ResetWindow_128BE7();
@@ -11208,7 +11208,7 @@ LABEL_97:
         if ( v26 == -1 )
           sub_83669(v73);
         else
-          sub_8310E((char *)v26, &v74);
+          TryOpenColonyScreen_8310E((char *)v26, &v74);
       }
     }
 LABEL_115:
@@ -11240,7 +11240,7 @@ LABEL_115:
         {
           v36 = *(_WORD *)((uint8_t*)planets_1930D4 + 17 * GetStarPlanet_79C54(word_192FDE[0], v79));
           if ( v36 > -1 && v36 < numColonies_199996 && *(char *)(361 * v36 + (uint8_t*)colonies_192B18) == currentPlayer_19999C )
-            sub_8310E((char *)v36, &v74);
+            TryOpenColonyScreen_8310E((char *)v36, &v74);
         }
         else
         {
@@ -11962,7 +11962,7 @@ int sub_87768( int a1, int a2, int a3, int a4)
 
 
 //----- (000879BC) --------------------------------------------------------
-void sub_879BC(int a1, int a2, unsigned int a3)
+void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
 {
   int v3; // edx
   int16_t v4; // cx

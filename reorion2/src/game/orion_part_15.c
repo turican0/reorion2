@@ -5206,7 +5206,7 @@ char sub_EBD80()
         if ( *(_BYTE *)(stars_19306C + 113 * v4 + 22) != 6 && !(uint16_t)GetBit_1276F0(v9, v4) )
         {
           v10 = i;
-          v5 = sub_EBEB7(i, v4);   /* wave 182: result was dropped */
+          v5 = CalcStarDistance_EBEB7(i, v4);   /* wave 182: result was dropped */
           if ( v5 <= 8 )
             sub_EBCB2(v10, v4, 1);
         }
@@ -5229,7 +5229,7 @@ char sub_EBD80()
 
 
 //----- (000EBE79) --------------------------------------------------------
-int sub_EBE79( int a1, int a2, int a3, int a4)
+int CalcDistanceParsecs_EBE79( int a1, int a2, int a3, int a4)
 {
   unsigned int v4; // ebx
   int i; // eax
@@ -5246,11 +5246,11 @@ int sub_EBE79( int a1, int a2, int a3, int a4)
 
 
 //----- (000EBEB7) --------------------------------------------------------
-int sub_EBEB7( int a1, int a2)
+int CalcStarDistance_EBEB7( int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  return sub_EBE79(   /* wave 182: tail call, result in eax */
+  return CalcDistanceParsecs_EBE79(   /* wave 182: tail call, result in eax */
     *(_WORD *)(stars_19306C + 113 * a1 + 15),
     *(_WORD *)(stars_19306C + 113 * a1 + 17),
     *(_WORD *)(stars_19306C + 113 * a2 + 15),
@@ -8343,7 +8343,7 @@ uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (000EF6BE) --------------------------------------------------------
-uint8_t sub_EF6BE(int a1, int a2, int a3, int a4, int a5)
+uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int a5)
 {
   int i; // edx
   uint8_t result; // al

@@ -8390,7 +8390,7 @@ LABEL_88:
       sub_10BFBD((int)v76);
       ServiceAudioTick_FE8BE(0, 0, (int)v70, v70);
       sub_10248B(0, 0);
-      v42 = sub_10BD50((int)v76);
+      v42 = LoadRacesScreenGraphics_10BD50((int)v76);
       ServiceAudioTick_FE8BE((int)v42, 0, (int)v70, v70);
       CopyOffToBack_124DEC();
       v43 = sub_10C4E9((int)&v94, &v93, &v86, &v92, &v91, &v98, &v95, &v89, &v88);
@@ -8901,7 +8901,7 @@ void sub_10BA3D(int a1, int a2)
 
 
 //----- (0010BD50) --------------------------------------------------------
-_DWORD *sub_10BD50(int a1)
+_DWORD *LoadRacesScreenGraphics_10BD50(int a1)
 {
   uint16_t v2; // di
   int v3; // ebx

@@ -2711,7 +2711,7 @@ void Hook150_1E07E8(uint32_t *ptr)
 }
 
 //----- (001E0802) --------------------------------------------------------
-/* F7E89 in sub_F79F6 (load): sub_1FA623(&[ebp-8]) reads the data of 1.50 at the read pointer (v22) */
+/* F7E89 in DecodeNetBroadcast_F79F6 (load): sub_1FA623(&[ebp-8]) reads the data of 1.50 at the read pointer (v22) */
 void Hook150_1E0802(uint32_t *ptr)
 {
   sub_1FA623((int *)ptr);

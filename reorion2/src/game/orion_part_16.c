@@ -1947,7 +1947,7 @@ void sub_F74CD( int a1, int a2, int a3)
 
 
 //----- (000F79F6) --------------------------------------------------------
-char sub_F79F6(char *a1, int16_t *a2, int a3)
+char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3)
 {
   int16_t *v3; // edi
   char *v4; // ebx
@@ -4540,7 +4540,7 @@ char sub_FAAD8(int16_t *a1)
     v5 = sprintf(&textBuffer_18FF78, (char *)dword_1AB100, word_1AAF6E + 1, word_1AAF70);
     LODWORD(v5) = sub_F2C8B();
   }
-  sub_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
+  DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
   memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
   dword_1AAF72 = 0;
   v6 = ReleaseBlock_1113CC(mainPool_192ED4, 0);
@@ -4631,7 +4631,7 @@ char sub_FAC85(int16_t *a1)
     LODWORD(v6) = sub_F2C8B();
     TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), (int)&v11, v4);
   }
-  sub_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
+  DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
   memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
   dword_1AAF72 = 0;
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
@@ -5859,7 +5859,7 @@ void sub_FC2D2(int16_t *a1)
       sub_F55A4(v4, SHIDWORD(v4), 0, 0);
     }
     v5 = dword_1AAF6A;
-    LOBYTE(v5) = sub_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, v7 > 0);
+    LOBYTE(v5) = DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, v7 > 0);
     if ( !(_BYTE)v5 )
       ExitWithMessage_126487(aCraziness, v5);
     memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
@@ -8556,7 +8556,7 @@ int sub_FED3F(int a1, int a2, int a3)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   /* wave 182: rewritten from the asm - turns to fly, speed at player +5A0h */
-  v3 = sub_EBEB7((int16_t)a2, (int16_t)a3);
+  v3 = CalcStarDistance_EBEB7((int16_t)a2, (int16_t)a3);
   if ( !v3 )
     return 0;
   v4 = *(uint8_t *)(a1 + 1440);
@@ -9116,7 +9116,7 @@ char sub_FF6BE(int a1)
           v5 = *(_WORD *)(v4 - 96);
           v6 = *(_WORD *)(v4 - 98);
           v4 -= 113;
-          v7 = sub_EBE79(v6, v5, *(_WORD *)(a1 + 103), *(_WORD *)(a1 + 105));   /* wave 182: result was dropped */
+          v7 = CalcDistanceParsecs_EBE79(v6, v5, *(_WORD *)(a1 + 103), *(_WORD *)(a1 + 105));   /* wave 182: result was dropped */
           if ( v7 <= Hook150_CodeByte(0xFF767, 5) && ((v9 & *(_BYTE *)(v4 + 60)) != 0 || v7 <= Hook150_CodeByte(0xFF778, 2) && (v9 & *(_BYTE *)(v4 + 59)) != 0) )
             return 1;
         }
@@ -9277,7 +9277,7 @@ LABEL_21:
     v18 = sub_E6BCD(*(char *)(ships_197F9C + 129 * *a1 + 99), a2);   /* 1E37C3 eax = ship owner, FF9E4 edx = ebx (star) */
     if ( v18 != -1 )
     {
-      v19 = sub_EBEB7(v18, a2);   /* wave 182: result was dropped */
+      v19 = CalcStarDistance_EBEB7(v18, a2);   /* wave 182: result was dropped */
       a3[9] = v19;
     }
     a3[6] = 1;
@@ -10379,7 +10379,7 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
   {
     v7 = (char)*(v6 - 1);
     v6 -= 59;
-    if ( v7 == (int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 && v6[57] < 3u && !sub_E1F9E((int)v6) )
+    if ( v7 == (int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 && v6[57] < 3u && !IsLeaderBlockedByEvent_E1F9E((int)v6) )
     {
       v8 = (int)&v6[-leaders_1930DC] / 59;
       v9 = 0;

@@ -14036,7 +14036,7 @@ int sub_62BEA(int a1)
         }
         else
         {
-          v5 = sub_EBEB7(i, j);   /* wave 182: result was dropped */
+          v5 = CalcStarDistance_EBEB7(i, j);   /* wave 182: result was dropped */
           v6 = v5;
           result = a1 + 288 * i;
           *(_DWORD *)(result + 4 * j) = v6;

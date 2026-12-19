@@ -2100,7 +2100,7 @@ void SendMonsterToStar_A1A23( int a1, int a2, int a3)
     *(_BYTE *)(ships_197F9C + v7 + 100) = 0;
     *(_WORD *)(v8 + v7 + 101) = a1;
   }
-  sub_EBE79(
+  CalcDistanceParsecs_EBE79(
     *(_WORD *)(stars_19306C + 113 * a1 + 15),
     *(_WORD *)(stars_19306C + 113 * a1 + 17),
     *(_WORD *)(129 * a2 + ships_197F9C + 103),

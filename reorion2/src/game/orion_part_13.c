@@ -10114,13 +10114,13 @@ char sub_D2AA9( int a1, int a2, int a3)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v5 = 0;
-  v6 = sub_EBEB7(a2, a1);   /* wave 182: result was dropped */
+  v6 = CalcStarDistance_EBEB7(a2, a1);   /* wave 182: result was dropped */
   if ( v6 <= a3 )
     return 1;
   v7 = *(char *)(stars_19306C + 113 * a2 + 41);
   if ( v7 != -1 )
   {
-    v8 = sub_EBEB7(v7, a1);   /* wave 182: result was dropped */
+    v8 = CalcStarDistance_EBEB7(v7, a1);   /* wave 182: result was dropped */
     if ( v8 <= a3 )
       return 1;
   }
@@ -10658,7 +10658,7 @@ int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5)
         && *(char *)(stars_19306C + 113 * v6 + 41) == -1
         && *(_BYTE *)(a1 + 8 * v6 + 576 * a2 + dword_1AA1E8) != 0xFF )
       {
-        v9 = sub_EBEB7(a2, v6);   /* wave 182: result was dropped */
+        v9 = CalcStarDistance_EBEB7(a2, v6);   /* wave 182: result was dropped */
         v10 = (v9 + *(uint8_t *)(3753 * a1 + (uint8_t*)players_197F98 + 1440) - 1)
             / *(uint8_t *)(3753 * a1 + (uint8_t*)players_197F98 + 1440);
         if ( *(uint8_t *)(a1 + 8 * v6 + 576 * a2 + dword_1AA1E8) <= v10 )

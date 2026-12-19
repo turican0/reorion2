@@ -375,8 +375,8 @@ int CheckCouncilMeeting_168AF(int16_t *a1);   /* vlna 105: skutecny prototyp (uk
 extern char DrawCouncilVotes_1695A();
 // plna signatura: int16_t CouncilRulingScreen_169C9(int16_t *a1);
 int16_t CouncilRulingScreen_169C9(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_16A3F( int a1, int a2, int16_t *a3);
-void sub_16A3F( int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: void CouncilRaceSpeech_16A3F( int a1, int a2, int16_t *a3);
+void CouncilRaceSpeech_16A3F( int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void DrawCouncilRulingScreen_16AD2(int16_t *a1);
 void DrawCouncilRulingScreen_16AD2(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *GetRandomCouncilMessage_16BFC();
@@ -2115,8 +2115,8 @@ void sub_713CE(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argument
 extern int sub_71465();
 // plna signatura: char sub_714A1( int a1);
 extern char sub_714A1();
-// plna signatura: void sub_71506();
-extern void sub_71506();
+// plna signatura: void DrawFleetDestinationInfo_71506();
+extern void DrawFleetDestinationInfo_71506();
 // plna signatura: int16_t sub_71A17();
 extern int16_t sub_71A17();
 // plna signatura: int16_t sub_71A37( int a1);
@@ -2269,8 +2269,8 @@ int sub_76028( int a1, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (
 extern int sub_760D1();
 // plna signatura: char sub_76127( int a1);
 extern char sub_76127();
-// plna signatura: void sub_761A5();
-extern void sub_761A5();
+// plna signatura: void DrawFleetLocationInfo_761A5();
+extern void DrawFleetLocationInfo_761A5();
 // plna signatura: void DrawShipDetails_7670E( int a1);
 extern void DrawShipDetails_7670E();
 // plna signatura: int sub_76F22( int a1, int a2, int16_t *a3, int16_t *a4);
@@ -2669,8 +2669,8 @@ int sub_7CDC0(_DWORD *a1, _DWORD *a2);   /* vlna 105: skutecny prototyp (ukazate
 extern void sub_7CDC5();
 // plna signatura: _BOOL1 sub_7D036();
 extern _BOOL1 sub_7D036();
-// plna signatura: int sub_7D061(_WORD *a1, _WORD *a2);
-int sub_7D061(_WORD *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2);
+int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *sub_7D892();
 _DWORD *sub_7D892();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_7D8F3( unsigned int a1, int a2, int16_t *a3);
@@ -2814,8 +2814,8 @@ int WorldToMapCoords_82DC8(_WORD *a1, _WORD *a2);   /* vlna 105: skutecny protot
 int16_t sub_82DFF(int16_t *a1, int16_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BOOL1 sub_8302C(int16_t *a1, int a2, int a3);
 _BOOL1 sub_8302C(int16_t *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_8310E(char *a1, _WORD *a2);
-int16_t sub_8310E(char *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int16_t TryOpenColonyScreen_8310E(char *a1, _WORD *a2);
+int16_t TryOpenColonyScreen_8310E(char *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_831B1(int a1, int a2, int a3, int16_t *a4);
 void sub_831B1(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t sub_83411(_WORD *a1, int a2, int a3);
@@ -2914,8 +2914,8 @@ extern void sub_876DB();
 extern void sub_87720();
 // plna signatura: int sub_87768( int a1, int a2, int a3, int a4);
 extern int sub_87768();
-// plna signatura: void sub_879BC(int a1, int a2, unsigned int a3);
-extern void sub_879BC();
+// plna signatura: void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3);
+extern void DrawSelectedStarLabel_879BC();
 // plna signatura: void sub_87AF9( int a1);
 extern void sub_87AF9();
 // plna signatura: void sub_87BAE();
@@ -3062,8 +3062,8 @@ void LoadNData_8D687(int a1);
 extern int sub_8D6D6();
 // plna signatura: void sub_8D8A1( int a1);
 extern void sub_8D8A1();
-// plna signatura: void sub_8DA07(int a1, int a2, int16_t *a3);
-void sub_8DA07(int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3);
+void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 int sub_8DAE8(int a1, int a2, int a3, int a4);   /* wave 184: the frame is a struct */
 // plna signatura: int16_t AddRandomPlanet_8E280( int a1);
 extern int16_t AddRandomPlanet_8E280();
@@ -3376,8 +3376,8 @@ extern int sub_94BB2();
 void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int DrawLeaderEta_956E2( int a1, int a2, int a3, int a4);
 extern int DrawLeaderEta_956E2();
-// plna signatura: void sub_957E3( int a1);
-extern void sub_957E3();
+// plna signatura: void DrawFleetInfoPanel_957E3( int a1);
+extern void DrawFleetInfoPanel_957E3();
 // plna signatura: _BOOL1 DrawLeaderEntry_95BAA( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
 extern _BOOL1 DrawLeaderEntry_95BAA();
 // plna signatura: int16_t sub_9636D( int a1, int a2, int a3);
@@ -4577,8 +4577,8 @@ extern int sub_BCEA2();
 extern int sub_BD1FB();
 // plna signatura: int sub_BD236();
 extern int sub_BD236();
-// plna signatura: int sub_BD26C();
-extern int sub_BD26C();
+// plna signatura: int DrawColonyLeaderInfo_BD26C();
+extern int DrawColonyLeaderInfo_BD26C();
 // plna signatura: int sub_BD3C1();
 extern int sub_BD3C1();
 // plna signatura: void sub_BD3E3();
@@ -4713,8 +4713,8 @@ extern int HandleColonyDebugKeys_C0B87();
 extern int sub_C0DBC(int a1);
 // plna signatura: void sub_C0E1D( int a1, int a2, int a3);
 extern void sub_C0E1D();
-// plna signatura: _DWORD *sub_C0ED4();
-_DWORD *sub_C0ED4();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: _DWORD *LoadRefitGraphics_C0ED4();
+_DWORD *LoadRefitGraphics_C0ED4();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_C0F3E(int16_t *a1, int16_t *a2);
 int sub_C0F3E(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_C0FBD();
@@ -4737,8 +4737,8 @@ extern void DrawChooseRefitShip_C14E8();
 int RefitListClick_C1576(_WORD *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int ChooseRefitShip_C187B(int16_t *a1);
 int ChooseRefitShip_C187B(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_C19BA(void);
-extern int sub_C19BA(void);
+int LoadCustomRefitGraphics_C19BA(void);
+extern int LoadCustomRefitGraphics_C19BA(void);
 // plna signatura: void sub_C19D6();
 extern void sub_C19D6();
 // plna signatura: void sub_C1B2F(int a1);
@@ -5576,8 +5576,8 @@ extern int sub_E1EC6();
 extern int sub_E1EF4();
 // plna signatura: int sub_E1F24(int a1);
 extern int sub_E1F24();
-// plna signatura: _BOOL1 sub_E1F9E(int a1);
-extern _BOOL1 sub_E1F9E();
+// plna signatura: _BOOL1 IsLeaderBlockedByEvent_E1F9E(int a1);
+extern _BOOL1 IsLeaderBlockedByEvent_E1F9E();
 // plna signatura: int CalcTribute_E1FC7(int a1, int a2);
 extern int CalcTribute_E1FC7();
 // plna signatura: void CalcPlayerExpenses_E2000(int a1, int a2);
@@ -5830,10 +5830,10 @@ _BOOL1 sub_EBB0C( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int16_t *
 // plna signatura: _BOOL1 sub_EBCB2( int a1, int a2, int a3);
 extern _BOOL1 sub_EBCB2();
 char sub_EBD80();
-// plna signatura: void sub_EBE79( int a1, int a2, int a3, int a4);
-extern int sub_EBE79();   /* wave 182 */
-// plna signatura: void sub_EBEB7( int a1, int a2);
-extern int sub_EBEB7();   /* wave 182 */
+// plna signatura: void CalcDistanceParsecs_EBE79( int a1, int a2, int a3, int a4);
+extern int CalcDistanceParsecs_EBE79();   /* wave 182 */
+// plna signatura: void CalcStarDistance_EBEB7( int a1, int a2);
+extern int CalcStarDistance_EBEB7();   /* wave 182 */
 // plna signatura: int sub_EBEEB(int a1, int a2, int *a3, int *a4, int *a5);
 int sub_EBEEB(int a1, int a2, int *a3, int *a4, int *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 int sub_EBFCB(int a1, int a2);   /* wave 184: returns the orbit index or -1 */
@@ -5929,8 +5929,8 @@ extern int16_t sub_EEC02();
 extern char sub_EEC98();
 // plna signatura: uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6);
 extern uint8_t AddTurnMessage_EF629();
-// plna signatura: uint8_t sub_EF6BE(int a1, int a2, int a3, int a4, int a5);
-extern uint8_t sub_EF6BE();
+// plna signatura: uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int a5);
+extern uint8_t AddTurnMessageAllPlayers_EF6BE();
 // plna signatura: char sub_EF6F0(_BYTE *a1);
 char sub_EF6F0(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: uint8_t sub_EF766(int a1, int a2, int a3);
@@ -6123,8 +6123,8 @@ char *sub_F73C2(int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (
 void sub_F747B(char *a1, void *a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_F74CD( int a1, int a2, int a3);
 extern void sub_F74CD();
-// plna signatura: char sub_F79F6(char *a1, int16_t *a2, int a3);
-char sub_F79F6(char *a1, int16_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3);
+char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_F7E95();
 extern void sub_F7E95();
 // plna signatura: void sub_F83D8(char *a1, int a2, int a3);
@@ -6833,8 +6833,8 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3);   /* vlna 105: skutecny
 void RacesScreen_10ACBA(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_10BA3D(int a1, int a2);
 extern void sub_10BA3D();
-// plna signatura: _DWORD *sub_10BD50(int a1);
-_DWORD *sub_10BD50(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: _DWORD *LoadRacesScreenGraphics_10BD50(int a1);
+_DWORD *LoadRacesScreenGraphics_10BD50(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_10BDED(int a1);
 extern void sub_10BDED();
 // plna signatura: void sub_10BFBD(int a1);
@@ -10329,7 +10329,7 @@ void CouncilVoteDialog_1633C();
 // int CheckCouncilMeeting_168AF(int16_t *a1);
 char DrawCouncilVotes_1695A();
 // int16_t CouncilRulingScreen_169C9(int16_t *a1);
-// void sub_16A3F(int16_t a1, int a2, int16_t *a3);
+// void CouncilRaceSpeech_16A3F(int16_t a1, int a2, int16_t *a3);
 // void DrawCouncilRulingScreen_16AD2(int16_t *a1);
 _DWORD *GetRandomCouncilMessage_16BFC();
 // void DiplomacyScreen_16C4E(char a1, int16_t *a2);
@@ -11158,7 +11158,7 @@ int sub_7139F(int16_t a1, _WORD *a2, _WORD *a3);
 void sub_713CE(char *a1);
 int sub_71465(int16_t a1);
 char sub_714A1(int16_t a1);
-void sub_71506();
+void DrawFleetDestinationInfo_71506();
 int16_t sub_71A17();
 int16_t sub_71A37(int16_t a1);
 int sub_71B0E(int16_t a1, int a2);
@@ -11234,7 +11234,7 @@ int sub_75FE2();
 int sub_76028(int16_t a1, _WORD *a2, _WORD *a3);
 int sub_760D1(int16_t a1, int a2, int a3, int a4);
 char sub_76127(int16_t a1);
-void sub_761A5();
+void DrawFleetLocationInfo_761A5();
 void DrawShipDetails_7670E(int16_t a1);
 int sub_76F22(int16_t a1, int16_t a2, int16_t *a3, int16_t *a4);
 int sub_77048(int a1, int a2, int a3, int a4);   /* vlna 101 */
@@ -11435,7 +11435,7 @@ int sub_7CDA3(_WORD *a1, _WORD *a2);
 int sub_7CDC0(_DWORD *a1, _DWORD *a2);
 void sub_7CDC5();
 _BOOL1 sub_7D036();
-int sub_7D061(_WORD *a1, _WORD *a2);
+int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2);
 _DWORD *sub_7D892();
 // int sub_7D8F3(uint16_t a1, int16_t a2, int16_t *a3);
 void sub_7D954(int a1);
@@ -11508,7 +11508,7 @@ int sub_82D9B();
 int WorldToMapCoords_82DC8(_WORD *a1, _WORD *a2);
 int16_t sub_82DFF(int16_t *a1, int16_t *a2, int16_t a3);
 _BOOL1 sub_8302C(int16_t *a1, int16_t a2, int16_t a3);
-int16_t sub_8310E(char *a1, _WORD *a2);
+int16_t TryOpenColonyScreen_8310E(char *a1, _WORD *a2);
 // void sub_831B1(int a1, char a2, int16_t a3, int16_t *a4);
 int16_t sub_83411(_WORD *a1, char a2, int a3);
 // int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3);
@@ -11558,7 +11558,7 @@ _DWORD *sub_86111();
 void sub_876DB();
 void sub_87720();
 int sub_87768(int16_t a1, char a2, int a3, int a4);
-void sub_879BC(int a1, int a2, uint8_t a3);
+void DrawSelectedStarLabel_879BC(int a1, int a2, uint8_t a3);
 void sub_87AF9(int16_t a1);
 void sub_87BAE();
 void sub_88B0A(int16_t a1, int16_t a2);
@@ -11632,7 +11632,7 @@ void sub_8D602(int a1);
 void sub_8D65D();
 int sub_8D6D6(int16_t a1, int a2);
 void sub_8D8A1(int16_t a1);
-// void sub_8DA07(int a1, int a2, int16_t *a3);
+// void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3);
 int16_t AddRandomPlanet_8E280(int16_t a1);
 char sub_8E304(_WORD *a1, _WORD *a2);
 int16_t sub_8E341(int a1, int a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int a7, int a8, int16_t *a9, int16_t a10);
@@ -11788,7 +11788,7 @@ int GetLeaderUpkeep_94A9D(int16_t a1, int16_t a2);
 int sub_94BB2(int a1, int16_t a2, int16_t a3);
 // void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int16_t a4);
 int DrawLeaderEta_956E2(int16_t a1, int16_t a2, int a3, int16_t a4);
-void sub_957E3(int16_t a1);
+void DrawFleetInfoPanel_957E3(int16_t a1);
 _BOOL1 DrawLeaderEntry_95BAA(int16_t a1, int a2, int a3, int a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8, int a9, int a10);
 int16_t sub_9636D(int16_t a1, int a2, int16_t a3);
 void sub_964BB();
@@ -12376,7 +12376,7 @@ void sub_BCE7E(int a1);
 int sub_BCEA2(int a1, int a2, int a3, unsigned int a4);
 int sub_BD1FB();
 int sub_BD236();
-int sub_BD26C();
+int DrawColonyLeaderInfo_BD26C();
 int sub_BD3C1();
 void sub_BD3E3();
 int DrawColonyTitle_BD434();
@@ -12445,7 +12445,7 @@ int sub_C0B81();
 int HandleColonyDebugKeys_C0B87();
 int sub_C0DBC(int a1);
 void sub_C0E1D(int16_t a1, int16_t a2, int a3);
-_DWORD *sub_C0ED4();
+_DWORD *LoadRefitGraphics_C0ED4();
 int sub_C0F3E(int16_t *a1, int16_t *a2);
 void sub_C0FBD();
 unsigned int sub_C10EA();
@@ -12457,7 +12457,7 @@ void sub_C1499();
 void DrawChooseRefitShip_C14E8();
 int RefitListClick_C1576(_WORD *a1, _WORD *a2);
 // int ChooseRefitShip_C187B(int16_t *a1);
-int sub_C19BA(void);
+int LoadCustomRefitGraphics_C19BA(void);
 void sub_C19D6();
 void sub_C1B2F(int a1);
 void PickRefitDesign_C1B68();
@@ -12875,7 +12875,7 @@ int GetResearchFieldCost_E1E96(int a1, int16_t a2);
 int sub_E1EC6(int a1, int a2, int a3);
 int sub_E1EF4(int a1);
 int sub_E1F24(int a1);
-_BOOL1 sub_E1F9E(int a1);
+_BOOL1 IsLeaderBlockedByEvent_E1F9E(int a1);
 int CalcTribute_E1FC7(int a1, int a2);
 void CalcPlayerExpenses_E2000(int a1, int a2);
 void sub_E2644(int a1);
@@ -13002,8 +13002,8 @@ int sub_EBA96();
 _BOOL1 sub_EBAC3(int16_t a1, int16_t a2, char a3, int a4);
 _BOOL1 sub_EBB0C(char a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t *a6, int16_t *a7, _BYTE *a8, _BYTE *a9);
 _BOOL1 sub_EBCB2(int16_t a1, int16_t a2, char a3);
-int sub_EBE79(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
-int sub_EBEB7(int16_t a1, int16_t a2);
+int CalcDistanceParsecs_EBE79(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
+int CalcStarDistance_EBEB7(int16_t a1, int16_t a2);
 int sub_EBEEB(int a1, int a2, int *a3, int *a4, int *a5);
 char sub_EC15C(int a1, _BYTE *a2, char a3);
 char sub_EC2AF(char *a1, int a2);
@@ -13050,7 +13050,7 @@ int16_t sub_EEBF8(int16_t a1);
 int16_t sub_EEC02(int16_t a1);
 char sub_EEC98(int64_t a1);
 uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int16_t a5, int16_t a6);
-uint8_t sub_EF6BE(int a1, int a2, int a3, int a4, int16_t a5);
+uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int16_t a5);
 char sub_EF6F0(_BYTE *a1);
 uint8_t sub_EF766(int a1, int a2, int a3);
 uint8_t sub_EF7FD(int a1, int a2);
@@ -13147,7 +13147,7 @@ _BYTE *sub_F70EB(int a1, uint8_t *a2, int16_t *a3, char *a4, int a5);
 // char *sub_F73C2(int a1, int a2, int16_t *a3);
 void sub_F747B(char *a1, void *a2, int16_t *a3);
 void sub_F74CD(char a1, int a2, int a3);
-char sub_F79F6(char *a1, int16_t *a2, char a3);
+char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, char a3);
 void sub_F7E95();
 void sub_F83D8(char *a1, int a2, int a3);
 _DWORD *sub_F88D8(int a1, int a2, void *a3);
@@ -13499,7 +13499,7 @@ int16_t sub_10A689(int a1, int16_t a2, int16_t a3);
 // int DrawRaceRelations_10A6C0(int16_t a1, int a2, char *a3);
 // void RacesScreen_10ACBA(int16_t *a1);
 void sub_10BA3D(int a1, int a2);
-_DWORD *sub_10BD50(int a1);
+_DWORD *LoadRacesScreenGraphics_10BD50(int a1);
 void sub_10BDED(int a1);
 void sub_10BFBD(int a1);
 int sub_10C4E9(int a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8, _WORD *a9);

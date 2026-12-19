@@ -1017,7 +1017,7 @@ int DrawFleetsScreen_72F92( int a1)
       word_19994C = 0;
   }
   if ( selectedStar_199960 > -1 )
-    sub_761A5();
+    DrawFleetLocationInfo_761A5();
   if ( word_19991C > -1 && word_19991C < 250 && currentScreen_199A08 == 4 )
   {
     SetWindow_128AB6(15, 282, 320, 465);
@@ -1056,7 +1056,7 @@ int DrawFleetsScreen_72F92( int a1)
     }
   }
   if ( word_19990E > -1 )
-    sub_957E3(word_19990E);
+    DrawFleetInfoPanel_957E3(word_19990E);
   if ( word_1999D8 > -1 )
     sub_72F19();
   if ( word_19992E > 0 )
@@ -3640,7 +3640,7 @@ char sub_76127( int a1)
 
 
 //----- (000761A5) --------------------------------------------------------
-void sub_761A5()
+void DrawFleetLocationInfo_761A5()
 {
   int v0; // eax
   char *v1; // eax

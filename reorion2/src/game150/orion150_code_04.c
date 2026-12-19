@@ -142,7 +142,7 @@ void sub_1E37A6(int a1, int a2, int a3, int a4, int a5, _BYTE *a6)
     v6 = sub_E6BCD(a3, (int)a6);
     if ( v6 != -1 )
     {
-      sub_EBEB7(v6, a3);
+      CalcStarDistance_EBEB7(v6, a3);
       a6[9] = v7;
     }
     a6[6] = 1;
