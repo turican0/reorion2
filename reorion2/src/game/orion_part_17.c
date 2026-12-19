@@ -853,7 +853,7 @@ static char *ScientistLbx_103428(int a1, const char *a2, char *a3)
   char v3[128]; // [ebp-0B4h]
   _BYTE v4[52]; // [ebp-34h]
 
-  sprintf(byte_1ACE98, a2, *(uint8_t *)(3753 * (int16_t)a1 + (uint8_t*)players_197F98 + 37));
+  sprintf(byte_1ACE98, a2, players_197F98[(int16_t)a1].picture);
   if ( !FindMoxSetPath_1114D7((_BYTE *)byte_1ACE98, v4) )
   {
     if ( FindMoxSetPath_1114D7((_BYTE *)a3, v4) )
@@ -4692,7 +4692,7 @@ void InfoScreen_106CAC( int a1)
   FlicUnpackIfNeeded_12B79D(v25);
   ResetPaletteDarkness_102CDF();
   sub_24E96(v25);
-  v33 = (*(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 3679) & 0x70) >> 4;
+  v33 = (players_197F98[currentPlayer_19999C].infoPanel & 0x70) >> 4;
   v12 = 0;
   word_1AD204 = (uint16_t)AddButtonField_1151B0(535, 434, (int)&unk_17A28B, v26, asc_17A289, 40);
   do
@@ -5214,7 +5214,7 @@ int sub_1078A9(int a1)
   do
   {
     HIWORD(v3) = HIWORD(players_197F98);
-    LOWORD(v3) = *(uint8_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 3679);
+    LOWORD(v3) = players_197F98[currentPlayer_19999C].infoPanel;
     v4 = v3 & (1 << result);
     v5 = (int16_t)result++;
     *(_WORD *)(a1 + 2 * v5) = v4;
@@ -5235,9 +5235,9 @@ int sub_1078ED(int a1)
   do
   {
     if ( *(_WORD *)(a1 + 2 * (int16_t)result) )
-      *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 3679) |= 1 << result;
+      players_197F98[currentPlayer_19999C].infoPanel |= 1 << result;
     else
-      *(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 3679) &= ~(1 << result);
+      players_197F98[currentPlayer_19999C].infoPanel &= ~(1 << result);
     ++result;
   }
   while ( (int16_t)result < 4 );
@@ -5309,7 +5309,7 @@ void sub_10794C(int a1)
   do
   {
     HIWORD(v2) = HIWORD(players_197F98);
-    LOWORD(v2) = *(uint8_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 3679);
+    LOWORD(v2) = players_197F98[currentPlayer_19999C].infoPanel;
     v3 = (1 << v1) & v2;
     v4 = (int16_t)v1++;
     *(_WORD *)&v38[2 * v4] = v3;
@@ -5620,7 +5620,7 @@ int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
   v4 = 0;
   do
   {
-    LOWORD(a3) = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 3679);
+    LOWORD(a3) = players_197F98[currentPlayer_19999C].infoPanel;
     a3 &= 1 << v4;
     v5 = (int16_t)v4++;
     *(v16a + v5) = a3;
@@ -6364,7 +6364,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
       FlicDraw_12A478(v39, v38, v15);
       v16 = (uint8_t)byte_199BA3[(uint16_t)v12];
       v36 = 3753 * v16;
-      if ( *(_BYTE *)(3753 * v16 + (uint8_t*)players_197F98 + 36) )
+      if ( players_197F98[v16].eliminated )
       {
         v16 = (int)v33;
         v9 = FlicDraw_12A478(v34, v38 + 11, (int)v33);
@@ -7407,7 +7407,7 @@ int sub_109FBA(int a1)
   FlicUnpackIfNeeded_12B79D(*(_DWORD *)(a1 + 4));
   for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
   {
-    v3 = (char *)&unk_183BE7 + 8 * *(uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)result + 38);
+    v3 = (char *)&unk_183BE7 + 8 * players_197F98[(int16_t)result].color;
     v4 = (int16_t)result;
     dword_1ACFC0[v4] = (int)v3;
   }
@@ -7960,7 +7960,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   ServiceAudioTick_FE8BE(0, (int)v46, a2, (int16_t *)a3);
   v47 = LbxReload_126AFD((int)aRacesLbx_0, (int16_t)(*(uint8_t *)(curPlayerPtr_192BD8 + 37) + 32), mainPool_192ED4);
   v5 = mainPool_192ED4;
-  v6 = (int16_t)(*(uint8_t *)((uint8_t*)players_197F98 + 3753 * v34 + 37) + 46);
+  v6 = (int16_t)(players_197F98[v34].picture + 46);
   v7 = 0;
   v8 = LbxReloadNext_126B42((int)aRacesLbx_0, v6, mainPool_192ED4);
   ServiceAudioTick_FE8BE((int)v8, v6, v5, (int16_t *)a3);
@@ -8627,14 +8627,14 @@ LABEL_38:
       sub_10C88D(v76);
       v29 = (uint8_t*)players_197F98;
       LOBYTE(v29) = ~(1 << *(_BYTE *)(v84 + 2));
-      *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 3680) &= v29;
+      players_197F98[currentPlayer_19999C].unknown3680[0] &= v29;
       if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
       {
         DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2), a1);
         goto LABEL_88;
       }
       v29 = (uint8_t*)players_197F98;
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(v84 + 2) + 40) == 100 )
+      if ( players_197F98[*(int16_t *)(v84 + 2)].objective == 100 )
       {
         v102 = 0;
         v101 = 0;
@@ -8793,7 +8793,7 @@ void sub_10BA3D(int a1, int a2)
   v23 = 17;
   v17 = LbxReloadNext_126B42(
           (int)aRacesLbx,
-          (int16_t)(*(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 37) + 46),
+          (int16_t)(players_197F98[currentPlayer_19999C].picture + 46),
           mainPool_192ED4);
   v19 = 10;
   v16 = LbxReloadNext_126B42((int)aRacesLbx, 2, mainPool_192ED4);
@@ -8956,27 +8956,27 @@ void sub_10BDED(int a1)
       76,
       88,
       1,
-      (uint8_t)byte_1840B7[*(uint8_t *)(3753 * *(int16_t *)(a1 + 2) + (uint8_t*)players_197F98 + 38)]);
+      (uint8_t)byte_1840B7[players_197F98[*(int16_t *)(a1 + 2)].color]);
     DrawFrame_1297C3(
       word_183FF1[v2] + 1,
       word_183FF3[v2] + 1,
       74,
       86,
       1,
-      (uint8_t)byte_1840BF[*(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(a1 + 2) + 38)]);
+      (uint8_t)byte_1840BF[players_197F98[*(int16_t *)(a1 + 2)].color]);
     PutPixel_12972D(
       word_183FF1[v2],
       word_183FF3[v2],
-      byte_1840C7[*(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(a1 + 2) + 38)]);
+      byte_1840C7[players_197F98[*(int16_t *)(a1 + 2)].color]);
     PutPixel_12972D(
       word_183FF1[v2] + 75,
       word_183FF3[v2],
-      byte_1840C7[*(uint8_t *)(3753 * *(int16_t *)(a1 + 2) + (uint8_t*)players_197F98 + 38)]);
+      byte_1840C7[players_197F98[*(int16_t *)(a1 + 2)].color]);
     PutPixel_12972D(
       word_183FF1[v2],
       word_183FF3[v2] + 87,
-      byte_1840C7[*(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(a1 + 2) + 38)]);
-    v3 = byte_1840C7[*(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)(a1 + 2) + 38)];
+      byte_1840C7[players_197F98[*(int16_t *)(a1 + 2)].color]);
+    v3 = byte_1840C7[players_197F98[*(int16_t *)(a1 + 2)].color];
     a1 += 84;
     PutPixel_12972D(word_183FF1[v2] + 75, word_183FF3[v2] + 87, v3);
   }

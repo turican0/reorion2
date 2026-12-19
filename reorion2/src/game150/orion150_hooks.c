@@ -253,7 +253,7 @@ void sub_13FD9(int a1, unsigned int a2)
 {
   sub_13FD9_131(a1, a2);
   if ( g_orion150 )
-    UpdateColonyClimate_E1CED((char *)(colonies_192B18 + 361 * a1));
+    UpdateColonyClimate_E1CED((char *)(((uint8_t*)colonies_192B18) + 361 * a1));
 }
 
 //----- (001E43D8) --------------------------------------------------------
@@ -794,7 +794,7 @@ void sub_85FF2(int a1)
   sub_85FF2_131(a1);
   if ( g_orion150 )
   {
-    uint8_t *p = players_197F98 + 3753 * currentPlayer_19999C;
+    uint8_t *p = ((uint8_t*)players_197F98) + 3753 * currentPlayer_19999C;
 
     p[0x30] = 0;
     p[0x321] = 0;
@@ -922,7 +922,7 @@ void ResearchScreen_10DC12(int a1, int a2, int a3, int16_t *a4)
     ResearchScreen_10DC12_131(a1, a2, a3, a4);
     return;
   }
-  p = players_197F98 + 3753 * currentPlayer_19999C;
+  p = ((uint8_t*)players_197F98) + 3753 * currentPlayer_19999C;
   c = p[0x321];
   ResearchScreen_10DC12_131(1, a2, a3, a4);
   if ( p[0x321] != c )
@@ -1452,7 +1452,7 @@ int Hook150_1E3285(int rec)
   {
     leader = *(int16_t *)(rec + 30);
     if ( leader >= 0 )
-      *(uint8_t *)(ships_197F9C + 129 * leader + 0x14) = 0;
+      *(uint8_t *)(((uint8_t*)ships_197F9C) + 129 * leader + 0x14) = 0;
     else
       Dbg150("1E3285: leader %d of an owner 11 ship - the original writes before dword_197F9C\n", leader);
   }

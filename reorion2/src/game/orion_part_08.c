@@ -1202,7 +1202,7 @@ void sub_8A0B7( int a1)
     if ( a1 == *(int16_t *)((char *)&word_197FC1 + 9 * i) )
     {
       v5 = 5 * *(int16_t *)((char *)&word_197FC3 + 9 * word_1996AC[v3]);   /* wave 183: 8A0FF word_1996AC[si], not a save slot */
-      if ( sub_7843D(currentPlayer_19999C, ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + v5)) )
+      if ( sub_7843D(currentPlayer_19999C, ((uint8_t*)ships_197F9C) + 129 * *(int16_t *)((char *)&shipList_1975D4 + v5)) )
         byte_1975D8[v5] = byte_19C199;
     }
     ++v3;
@@ -1235,7 +1235,7 @@ void sub_8A159()
 char sub_8A16A( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_7843D(currentPlayer_19999C, 129 * a1 + ships_197F9C);
+  return sub_7843D(currentPlayer_19999C, 129 * a1 + ((uint8_t*)ships_197F9C));
 }
 // 197F9C: using guessed type int ships_197F9C;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
@@ -1468,7 +1468,7 @@ void sub_8A571()
       v0 = 3753 * (int16_t)v6;
       if ( *(_BYTE *)((uint8_t*)players_197F98 + v0 + 3703) )
       {
-        if ( (((int)*(uint8_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 3702) >> v6) & 1) == 0 )
+        if ( (((int)players_197F98[currentPlayer_19999C].unknown3702[0] >> v6) & 1) == 0 )
         {
           strcpy(v4, (char *)((uint8_t*)players_197F98 + v0 + 1));
           strcpy((char *)v5, (char *)(v0 + (uint8_t*)players_197F98 + 21));
@@ -1481,14 +1481,14 @@ void sub_8A571()
           SetPageOff_124D41();
           LOWORD(v1) = DrawMainScreen_84E9D();
           TogglePagesWithAudio_1077D(0, (int)v2, 3, v5);
-          *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 3702) |= 1 << v6;
+          players_197F98[currentPlayer_19999C].unknown3702[0] |= 1 << v6;
         }
       }
     }
     LOWORD(v6) = v6 + 1;
   }
   if ( !g_orion150 )   /* 1.50 8A6B5: nop */
-    *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 3703) = 0;
+    players_197F98[currentPlayer_19999C].unknown3702[1] = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x83CFF je epilog funkce */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
@@ -1725,7 +1725,7 @@ int sub_8A97A(int16_t *a1)
     for ( i = 0; (int16_t)i < word_199BB8 && !(_BYTE)v1; ++i )
     {
       v5 = GetFleetFirstShip_78013(i);
-      if ( *(_BYTE *)(129 * v5 + ships_197F9C + 17) == 4 )
+      if ( ships_197F9C[v5].design.type == 4 )
       {
         LOBYTE(v1) = 1;
         v9 = v5;
@@ -1734,8 +1734,8 @@ int sub_8A97A(int16_t *a1)
     if ( (_BYTE)v1 )
     {
       v9 = sub_E607F((int16_t)(intptr_t)v4, currentPlayer_19999C);   /* 8AA8E */
-      i = ships_197F9C;
-      *(_BYTE *)(ships_197F9C + 129 * v9 + 100) = 5;
+      i = ((uint8_t*)ships_197F9C);
+      ships_197F9C[v9].status = 5;
       if ( word_199BB8 == 1 )
         v11 = 1;
       word_199A06 = -1;
@@ -2152,7 +2152,7 @@ void sub_8B2DE()
     for ( i = 0; (int16_t)i < word_199BB8 && !(_BYTE)v2; ++i )
     {
       v8 = GetFleetFirstShip_78013(i);
-      v3 = 129 * v8 + ships_197F9C;
+      v3 = 129 * v8 + ((uint8_t*)ships_197F9C);
       if ( *(_BYTE *)(v3 + 17) == 1 )
       {
         LOBYTE(v2) = 1;
@@ -2165,8 +2165,8 @@ void sub_8B2DE()
         v12 = 1;
       i = currentPlayer_19999C;
       sub_E6071(v7, currentPlayer_19999C);
-      v3 = ships_197F9C;
-      *(_BYTE *)(ships_197F9C + 129 * v11 + 100) = 5;
+      v3 = ((uint8_t*)ships_197F9C);
+      ships_197F9C[v11].status = 5;
       if ( word_199BB8 == 1 )
         v13 = 1;
       word_199A06 = -1;
@@ -2281,12 +2281,12 @@ void ScrapFreightersDialog_8B519()
         else
           v7 = 241;
         v19 = GetHString_7A990(v7);
-        if ( *(_WORD *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 56) == 1 )
+        if ( (uint16_t)players_197F98[currentPlayer_19999C].surplusFreighters == 1 )
           v8 = 240;
         else
           v8 = 241;
         v18 = GetHString_7A990(v8);
-        v17 = *(int16_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 56);
+        v17 = players_197F98[currentPlayer_19999C].surplusFreighters;
         v9 = GetHString_7A990(0xEEu);
         sprintf(v22, v9, v17, v18, v4, v19);
         v0 = ShowMessageByType_7A25F(&byte_199F28, (int)v22, 1);
@@ -2302,13 +2302,13 @@ void ScrapFreightersDialog_8B519()
       v11 = GetHString_7A990(0xEFu);
       v12 = sprintf(v21, v11, v5, v20);
       ShowMessageByType_7A25F(&byte_199F28, (int)(intptr_t)v21, 0);
-      v13 = *(int16_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 54) - v5;
+      v13 = (int16_t)players_197F98[currentPlayer_19999C].totalFreighters - v5;
       if ( v13 <= 0 )
         LOWORD(v13) = 0;
       v14 = v13;
       v15 = currentPlayer_19999C;
       v16 = (uint8_t*)players_197F98;
-      *(_WORD *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 54) = v14;
+      players_197F98[currentPlayer_19999C].totalFreighters = v14;
       UpdatePlayerColonies_E2D72(v15, v16);
     }
   }
@@ -2652,7 +2652,7 @@ void TrimPlanets_8BC39_131(int a1)
     for ( i = 0; i < 8; ++i )
     {
       if ( i < numPlayers_199998 )
-        v11[planets_1930D4[*(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41)].star] = 1;
+        v11[planets_1930D4[(int16_t)players_197F98[i].homePlayerId].star] = 1;
     }
     if ( !IsMemPoolReady_110B5C() )
     {
@@ -2692,7 +2692,7 @@ void TrimPlanets_8BC39_131(int a1)
       {
         v8 = sub_8CEAC(j);
         if ( v8 != -1 )
-          *(_WORD *)((uint8_t*)players_197F98 + 3753 * v8 + 41) = v6;
+          players_197F98[v8].homePlayerId = v6;
         _wcpp_1_unwind_leave(0, 10, "Moving planet %d to planet %d", j, v6);
         v9 = 17 * v6;
         qmemcpy((void *)(v9 + (uint8_t*)planets_1930D4), (void *)(dword_19C2D0 + 17 * j), 0x11u);
@@ -3665,7 +3665,7 @@ int16_t sub_8CC15()
   memset(v7, 0, sizeof(v7));
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = planets_1930D4[*(int16_t *)(3753 * i + (uint8_t*)players_197F98 + 41)].star;
+    v1 = planets_1930D4[(int16_t)players_197F98[i].homePlayerId].star;
     v7[v1] = 1;
   }
   for ( j = 0; ; ++j )
@@ -3836,7 +3836,7 @@ int sub_8CEAC( int a1)
   v3 = 0;
   for ( i = 0; (int16_t)i < numPlayers_199998 && !v3; ++i )
   {
-    if ( a1 == *(_WORD *)(3753 * (int16_t)i + (uint8_t*)players_197F98 + 41) )
+    if ( a1 == players_197F98[(int16_t)i].homePlayerId )
     {
       v3 = 1;
       v2 = i;
@@ -7596,7 +7596,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     }
     else
     {
-      v6 = (uint8_t)byte_10010[*(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(char *)(v5 + 20) + 38)];
+      v6 = (uint8_t)byte_10010[players_197F98[*(char *)(v5 + 20)].color];
       if ( v6 == 32 )
       {
         v7 = 22;
@@ -7820,7 +7820,7 @@ LABEL_61:
       goto LABEL_34;
     if ( (int16_t)v44 > -1 && (int16_t)v44 < 8 )
     {
-      a3 = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * *(char *)(v25 + 20) + 38);
+      a3 = players_197F98[*(char *)(v25 + 20)].color;
       goto LABEL_35;
     }
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, k) || (unsigned int)(int16_t)v44 >= 0xFFFFFFFE )
@@ -9606,7 +9606,7 @@ int64_t ShowCannotAffordLeader_92CF8(int a1, int a2)
   }
   while ( v5 );
   v6 = FormatLeaderTitle_97588(a1, 1);
-  sprintf(v8, (char *)v9, *(_DWORD *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 50), v6, a2);
+  sprintf(v8, (char *)v9, (uint32_t)players_197F98[currentPlayer_19999C].bc, v6, a2);
   result = (unsigned int)ShowLeaderDialog_94B3A((int)v8, 0, a1, v9, (int16_t)v4);
   byte_199F15 = -1;
   return result;
@@ -10011,8 +10011,8 @@ int sub_933F2( int a1)
     if ( v7 != -1 && GetShipOwner_77FF5(v7) == v3 )
     {
       v9 = 129 * v8;
-      if ( a1 == *(_WORD *)(v9 + ships_197F9C + 116) )
-        *(_WORD *)(v9 + ships_197F9C + 116) = -1;
+      if ( a1 == *(_WORD *)(v9 + ((uint8_t*)ships_197F9C) + 116) )
+        *(_WORD *)(v9 + ((uint8_t*)ships_197F9C) + 116) = -1;
     }
   }
   result = 59 * a1;

@@ -446,7 +446,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
     if ( *(int16_t *)(a1 + 116) > (g_orion150 ? -1 : 0) )   /* 1.50 B0D61: jge */
     {
       strcpy(v64, (char *)FormatLeaderTitle_97588(*(_WORD *)(a1 + 116), 0));
-      strcpy(v63, (char *)sub_753F2((a1 - ships_197F9C) / 129));
+      strcpy(v63, (char *)sub_753F2((a1 - ((uint8_t*)ships_197F9C)) / 129));
       v52 = v63;
       v49 = (int16_t *)v64;
       v48 = a1;
@@ -455,7 +455,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
     else
     {
       v52 = (char *)&unk_179D8A;
-      v49 = sub_753F2((a1 - ships_197F9C) / 129);
+      v49 = sub_753F2((a1 - ((uint8_t*)ships_197F9C)) / 129);
       v48 = a1;
       v8 = 79;
     }
@@ -692,13 +692,13 @@ void sub_B13A0(int a1)
   {
     v3 = 129 * (int16_t)v1;
     SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
-    Print_1212B3(306, 21, v3 + ships_197F9C);
+    Print_1212B3(306, 21, v3 + ((uint8_t*)ships_197F9C));
     v4 = 2;
     SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
     SetFontCharSpacing_120E8C(1);
     sub_120E60(2);
     PrintBuildItemCosts_B3B56(curColony_19F7A8, v2, &v4);
-    sub_B124A(v3 + ships_197F9C);
+    sub_B124A(v3 + ((uint8_t*)ships_197F9C));
   }
   sub_BAAC5(244, 56, v1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAFDE3 je epilog funkce */
@@ -840,14 +840,14 @@ LABEL_17:
   {
     if ( a1 != -7 )
     {
-      v5 = *(uint8_t *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 10);
+      v5 = colonies_192B18[curColony_19F7A8].population;
       v6 = sub_AFDE9(-6);
       v7 = v6;
       v8 = sub_AFDE9(-4);
       v9 = v8 + v5 + v7;
       v10 = sub_AFDE9(-5);
       v11 = v9 + v10;
-      v12 = sub_E0B4F((int16_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)), currentPlayer_19999C);
+      v12 = sub_E0B4F((int16_t *)((uint8_t*)planets_1930D4 + 17 * colonies_192B18[curColony_19F7A8].planet), currentPlayer_19999C);
       if ( v11 + 1 >= v12 )
       {
         v13 = GetEString_CDF5C(520);
@@ -874,10 +874,10 @@ LABEL_17:
     if ( !v25 )
     {
       if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C - 99 * (a1 + 50) + 822) != 4
-        || *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18) + 465) == 3 )
+        || players_197F98[(int8_t)colonies_192B18[curColony_19F7A8].owner].techs[186] == 3 )
       {
         if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C - 99 * (a1 + 50) + 822) != 5
-          || *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8) + 334) == 3 )
+          || players_197F98[(int8_t)colonies_192B18[curColony_19F7A8].owner].techs[55] == 3 )
         {
           v26 = 567;
         }
@@ -910,24 +910,24 @@ LABEL_17:
   {
     v15 = 5;
     CreateColonyShipDesign_564CD(
-      *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8),
-      (uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8) + 1301);
+      (int8_t)colonies_192B18[curColony_19F7A8].owner,
+      (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) == 4 )
   {
     v15 = 5;
     CreateOutpostShipDesign_56586(
-      *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8),
-      (uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8) + 1301);
+      (int8_t)colonies_192B18[curColony_19F7A8].owner,
+      (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) == 2 )
   {
     v15 = 5;
     CreateTransportDesign_5663E(
-      *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8),
-      (uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8) + 1301);
+      (int8_t)colonies_192B18[curColony_19F7A8].owner,
+      (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) )
@@ -1031,7 +1031,7 @@ int FindBuildQueueItem_B1C5D( int a1, int a2)
         if ( a2 < 49 )
         {
           if ( (a2 == -6 || a2 == -4 || a2 == -5 || a2 == -7 || a2 == -3 || a2 == -2 || a2 == -10 || a2 == -15)
-            && a2 == *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2 * (int16_t)result + 277) )
+            && a2 == colonies_192B18[a1].buildQueue[(int16_t)result] )
           {
             return result;
           }
@@ -1046,7 +1046,7 @@ int FindBuildQueueItem_B1C5D( int a1, int a2)
         return result;
       }
     }
-    else if ( a2 == *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2 * (int16_t)result + 277) )
+    else if ( a2 == colonies_192B18[a1].buildQueue[(int16_t)result] )
     {
       return result;
     }
@@ -1107,14 +1107,14 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  result = *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 2 * a2 + 277);
+  result = (uint16_t)colonies_192B18[a1].buildQueue[a2];
   if ( a2 != -1 )
   {
     if ( result <= -100 )
     {
       v4 = 129 * (int16_t)-(int16_t)(result + 100);
-      v5 = ships_197F9C;
-      *(_BYTE *)(ships_197F9C + v4 + 100) = 5;
+      v5 = ((uint8_t*)ships_197F9C);
+      *(_BYTE *)(((uint8_t*)ships_197F9C) + v4 + 100) = 5;
       *(_WORD *)(v5 + v4 + 101) = -1;
     }
     return sub_B20ED(a1, a2);
@@ -1153,7 +1153,7 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
   {
     if ( result <= -100 )
     {
-      if ( *(_BYTE *)(ships_197F9C - 129 * (result + 100) + 100) == 4 )
+      if ( *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (result + 100) + 100) == 4 )
       {
         v4 = GetEString_CDF5C(531);
         v5 = ConfirmDialog_77658(v4);   /* wave 182: YES/NO answer was dropped */
@@ -1163,8 +1163,8 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
       if ( !WordArrayContains_C5A84(word_1828AC[v1], 361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 277, 0xEu) )
       {
         v6 = 129 * (int16_t)-(int16_t)(word_1828AC[v1] + 100);
-        v7 = ships_197F9C;
-        *(_BYTE *)(ships_197F9C + v6 + 100) = 5;
+        v7 = ((uint8_t*)ships_197F9C);
+        *(_BYTE *)(((uint8_t*)ships_197F9C) + v6 + 100) = 5;
         *(_WORD *)(v7 + v6 + 101) = -1;
       }
       DeactivateAutoFunction_119281();
@@ -1177,13 +1177,13 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
       v10 = word_1828AC[--v1];
       if ( v10 <= -100 )
       {
-        if ( *(_BYTE *)(ships_197F9C - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), (int16_t)v12) )   /* wave 184: B1EC0 test ax, ax */
+        if ( *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), (int16_t)v12) )   /* wave 184: B1EC0 test ax, ax */
         {
           if ( !WordArrayContains_C5A84(v10, (uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 277, 0xEu) )
           {
             v13 = 129 * (int16_t)-(int16_t)(v10 + 100);
-            v14 = ships_197F9C;
-            *(_BYTE *)(v13 + ships_197F9C + 100) = 5;
+            v14 = ((uint8_t*)ships_197F9C);
+            *(_BYTE *)(v13 + ((uint8_t*)ships_197F9C) + 100) = 5;
             *(_WORD *)(v13 + v14 + 101) = -1;
           }
           DeactivateAutoFunction_119281();
@@ -1341,49 +1341,47 @@ void QueueShipRefit_B2190()
 
   v0 = word_19DEA8;
   v1 = 129 * word_19DEA8;
-  v8 = *(_WORD *)(v1 + ships_197F9C + 94);
+  v8 = *(_WORD *)(v1 + ((uint8_t*)ships_197F9C) + 94);
   byte_199EF1 = 0;
   ok = AddToBuildQueue_B1715(-(int16_t)(word_19DEA8 + 100));
-  src = (_BYTE *)((uint8_t*)players_197F98 + 3753 * *(char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18) + 1301);
+  src = (_BYTE *)((uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301);
   if ( g_orion150 )   /* 1.50 B21CF, B2238: jmp sub_1E104F (edi = ok, on at B2205), jmp sub_1E0FFA */
     *(uint32_t *)Hook150_Ecode(0x1E0FF6) = (uint32_t)(uintptr_t)src;
   if ( ok )
   {
     MemCopy_12779E(
-      (_BYTE *)(v1 + ships_197F9C),
+      (_BYTE *)(v1 + ((uint8_t*)ships_197F9C)),
       src,
       0x63u);
-    v4 = ships_197F9C;
-    *(_BYTE *)(v1 + ships_197F9C + 100) = 4;
+    v4 = ((uint8_t*)ships_197F9C);
+    *(_BYTE *)(v1 + ((uint8_t*)ships_197F9C) + 100) = 4;
     v5 = word_18001E[18 * *(uint8_t *)(v1 + v4 + 16)];
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
-             (int16_t)sub_6B577(*(char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18), (int)(intptr_t)src),
+             (int16_t)sub_6B577((int8_t)colonies_192B18[curColony_19F7A8].owner, (int)(intptr_t)src),
              v8);
     else if ( (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2 >= 2
                                                                          * ((int16_t)sub_6B577(
-                                                                                       *(char *)(361 * curColony_19F7A8
-                                                                                               + (uint8_t*)colonies_192B18),
+                                                                                       (int8_t)colonies_192B18[curColony_19F7A8].owner,
                                                                                        3753
-                                                                                     * *(char *)(361 * curColony_19F7A8
-                                                                                               + (uint8_t*)colonies_192B18)
+                                                                                     * (int8_t)colonies_192B18[curColony_19F7A8].owner
                                                                                      + (uint8_t*)players_197F98
                                                                                      + 1301)
                                                                           - v8) )
     {
-      v7 = word_18001E[18 * *(uint8_t *)(v1 + ships_197F9C + 16)];
+      v7 = word_18001E[18 * *(uint8_t *)(v1 + ((uint8_t*)ships_197F9C) + 16)];
       v6 = (int)(v7 - (__CFSHL__(HIDWORD(v7), 2) + 4 * HIDWORD(v7))) >> 2;
     }
     else
     {
       v6 = 2
          * ((int16_t)sub_6B577(
-                       *(char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18),
-                       (uint8_t*)players_197F98 + 3753 * *(char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18) + 1301)
+                       (int8_t)colonies_192B18[curColony_19F7A8].owner,
+                       (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner + 1301)
           - v8);
     }
-    *(_WORD *)(129 * v0 + ships_197F9C + 94) = v6;
+    ships_197F9C[v0].design.cost = v6;
   }
   else
   {
@@ -1489,7 +1487,7 @@ int sub_B23FA( int a1, int a2, int a3)
     if ( a1 )
     {
       v5 = i;
-      LOWORD(v5) = *(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2 * i + 277);
+      LOWORD(v5) = (uint16_t)colonies_192B18[curColony_19F7A8].buildQueue[i];
       result = (int16_t)v5;
       if ( (int16_t)v5 <= -100 )
       {
@@ -1498,14 +1496,14 @@ int sub_B23FA( int a1, int a2, int a3)
         {
           a3 = -(v5 + 100);
           v7 = 129 * (int16_t)a3;
-          v8 = *(int16_t *)(v7 + ships_197F9C + 116);
+          v8 = *(int16_t *)(v7 + ((uint8_t*)ships_197F9C) + 116);
           if ( v8 != -1 )
           {
             UnassignLeader_944A3(v8, a2);
-            *(_WORD *)(v7 + ships_197F9C + 116) = -1;
+            *(_WORD *)(v7 + ((uint8_t*)ships_197F9C) + 116) = -1;
           }
           result = 129 * (int16_t)a3;
-          v9 = ships_197F9C;
+          v9 = ((uint8_t*)ships_197F9C);
 LABEL_13:
           *(_BYTE *)(v9 + result + 100) = 5;
           *(_WORD *)(v9 + result + 101) = -1;
@@ -1524,14 +1522,14 @@ LABEL_13:
         {
           v10 = -(a3 + 100);
           a3 = 129 * (int16_t)v10;
-          v11 = *(int16_t *)(a3 + ships_197F9C + 116);
+          v11 = *(int16_t *)(a3 + ((uint8_t*)ships_197F9C) + 116);
           if ( v11 != -1 )
           {
             UnassignLeader_944A3(v11, a2);
-            *(_WORD *)(a3 + ships_197F9C + 116) = -1;
+            *(_WORD *)(a3 + ((uint8_t*)ships_197F9C) + 116) = -1;
           }
           v9 = 129 * (int16_t)v10;
-          result = ships_197F9C;
+          result = ((uint8_t*)ships_197F9C);
           goto LABEL_13;
         }
       }
@@ -1676,7 +1674,7 @@ LABEL_7:
   {
     byte_1827BF = 0;
     ResetMouseCursor_C0AF4();
-    *(_BYTE *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 297) = word_19DEAC;
+    colonies_192B18[curColony_19F7A8].autobuild = word_19DEAC;
     while ( 1 )
     {
       if ( !Hook150_1E1EFC() )   /* 1.50 0B25E9 */
@@ -1737,7 +1735,7 @@ LABEL_30:
         v16 = word_1828AC[(int16_t)k];
         if ( v16 <= -100
           && !WordArrayContains_C5A84(v16, (uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 277, 0xEu)
-          && *(_BYTE *)(ships_197F9C - 129 * (word_1828AC[(int16_t)k] + 100) + 100) == 4 )
+          && *(_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (word_1828AC[(int16_t)k] + 100) + 100) == 4 )
         {
           v17 = GetEString_CDF5C(476);
           v18 = ConfirmDialog_77658(v17);   /* wave 182: YES/NO answer was dropped */
@@ -1785,7 +1783,7 @@ LABEL_30:
     {
       if ( v6 == word_19DE98 )
       {
-        v21 = (uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8);
+        v21 = (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner;
         if ( *(_BYTE *)(v21 + 218) == 3 && *(_BYTE *)(v21 + (g_orion150 ? 251 : 219)) == 3 )   /* 1.50 B28D5: +0FBh */
         {
           byte_1827BF = 0;
@@ -1809,8 +1807,8 @@ LABEL_30:
             }
             else if ( v25 == -2 )
             {
-              v26 = (_BYTE *)(ships_197F9C + 129 * a3);
-              v27 = 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8);
+              v26 = (_BYTE *)(((uint8_t*)ships_197F9C) + 129 * a3);
+              v27 = 3753 * (int8_t)colonies_192B18[curColony_19F7A8].owner;
               a3 = (uint8_t*)players_197F98;
               word_19DEA8 = v23;
               byte_199EF1 = 1;
@@ -1855,7 +1853,7 @@ LABEL_30:
           v32 = v31;
           ResetMouseCursor_C0AF4();
           a3 = (uint8_t*)colonies_192B18;
-          *(_BYTE *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 297) = word_19DEAC;
+          colonies_192B18[curColony_19F7A8].autobuild = word_19DEAC;
           sub_B2501(a3, (int)a2);
           if ( v32 != curColony_19F7A8 )
             sub_C0257(v32, a3);
@@ -1867,7 +1865,7 @@ LABEL_30:
             sub_C0257(v33, a3);
           byte_1827BF = 0;
           ResetMouseCursor_C0AF4();
-          *(_BYTE *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 297) = word_19DEAC;
+          colonies_192B18[curColony_19F7A8].autobuild = word_19DEAC;
           sub_B2501(a3, (int)a2);
         }
         else
@@ -1920,7 +1918,7 @@ LABEL_90:
           v43 = sub_B1D57(v70);
           v69 = v43;
           v67 = 361 * curColony_19F7A8;
-          if ( *(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 300) && !(_WORD)v43 )
+          if ( colonies_192B18[curColony_19F7A8].boughtProgress && !(_WORD)v43 )
           {
 LABEL_95:
             v44 = GetEString_CDF5C(570);
@@ -2041,7 +2039,7 @@ LABEL_156:
         }
         if ( word_18283C[ii] == 11 )
         {
-          v48 = sub_AFE6E(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star);
+          v48 = sub_AFE6E(planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star);
           v49 = sub_AFDE9(11);
           if ( v48 <= v49 )
           {
@@ -2132,7 +2130,7 @@ _BYTE *GetBuildItemName_B2FFA( int a1)
     return (_BYTE *)GetTechName_BB40D(a1);   /* vlna 89d: uz je to skutecny ukazatel */
   if ( a1 > -100 )
     return (_BYTE *)GetSpecialBuildItemName_AFC6D(a1);
-  result = (_BYTE *)(ships_197F9C - 129 * (a1 + 100));
+  result = (_BYTE *)(((uint8_t*)ships_197F9C) - 129 * (a1 + 100));
   if ( result[100] == 4 )
   {
     word_1828BC = -1;
@@ -2448,7 +2446,7 @@ LABEL_17:
       v70 += 2;
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       sub_AFB0D(209, 119, 248, 166);   /* wave 182: text id = ecx */
-      v18 = (int16_t *)(intptr_t)sub_BB382(*(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 37));   /* wave 182 */
+      v18 = (int16_t *)(intptr_t)sub_BB382(players_197F98[currentPlayer_19999C].picture);   /* wave 182 */
       FlicDrawCentered_C5CFF(244, 56, v18);
       break;
     case -6:
@@ -2461,7 +2459,7 @@ LABEL_17:
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
-      v16 = (int16_t *)GetColonistPicture_BB54D(0, 4u, *(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 37));
+      v16 = (int16_t *)GetColonistPicture_BB54D(0, 4u, players_197F98[currentPlayer_19999C].picture);
       FlicDrawCentered_C5CFF(244, 56, v16);
 LABEL_10:
       sub_AFB0D(209, 119, 248, v0 == -11 ? 189 : v0 == -6 ? 7 : v0 == -5 ? 8 : 6);   /* wave 182: text id = ecx */
@@ -2623,7 +2621,7 @@ void DrawBuildListScreen_B3CF7()
     sub_133237();
     ShadeRect_1298DE(202, 304, 463, 470);
     FlicDraw_12A478(0, 0, dword_19DD98[0]);
-    v3 = GetPlanetName_77B28(*(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2));
+    v3 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v1 = (char *)GetEString_CDF5C(210);
     v2 = sprintf(v4, v1, v3);
     SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
@@ -2784,7 +2782,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   curColony_19F7A8 = v3;
   if ( byte_199CB4 )
   {
-    v4 = *(char *)(361 * v3 + (uint8_t*)colonies_192B18);
+    v4 = (int8_t)colonies_192B18[v3].owner;
     a1 = 3753 * v4;
     sub_56460(v4, (char *)(3753 * v4 + (uint8_t*)players_197F98 + 1301));
   }
@@ -2816,7 +2814,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   sub_AFEFC(0, (int)v5, a1);
   sub_AFF9E();
   if ( !byte_1827BD )
-    word_19DEAC = *(uint8_t *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 297);
+    word_19DEAC = colonies_192B18[curColony_19F7A8].autobuild;
   sub_BC30B((int16_t)curColony_19F7A8, 0);
   if ( sub_C5C85() )
   {
@@ -3242,7 +3240,7 @@ void ShowEnemyShipsBomb_B4800()
     v1 = LoadColonyGraphic_BBA8E(0);
     FlicDraw_12A478(0, 0, v1);
     SetColonyFont_BB04E(4u);
-    v4 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2));
+    v4 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v2 = (char *)GetEString_CDF5C(283);
     v3 = sprintf(v5, v2, v4);
     PrintCentered_1210FD(319, (int16_t)(10), (int)v5);
@@ -3333,7 +3331,7 @@ int16_t ShowColonyBombed_B494B()
 
   SetColonyFont_BB04E(4u);
   GetPlayerName_784A0(*(char *)dword_19DEB4, v29);
-  v18 = GetPlanetName_77B28(*(_WORD *)(361 * *(uint8_t *)(dword_19DEB4 + 1) + (uint8_t*)colonies_192B18 + 2));
+  v18 = GetPlanetName_77B28((uint16_t)colonies_192B18[*(uint8_t *)(dword_19DEB4 + 1)].planet);
   v0 = (char *)GetEString_CDF5C(51);
   v1 = sprintf(v28, v0, v18, v29);
   v2 = v1 + (int)(intptr_t)v28;
@@ -3398,12 +3396,12 @@ int16_t ShowColonyBombed_B494B()
   {
     if ( language_199CAE == 4 )
     {
-      v26 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * *(uint8_t *)(dword_19DEB4 + 1) + 2));
+      v26 = GetPlanetName_77B28((uint16_t)colonies_192B18[*(uint8_t *)(dword_19DEB4 + 1)].planet);
       sprintf(v2, "Perdita di:%s", v26);
     }
     else
     {
-      v27 = GetPlanetName_77B28(*(_WORD *)(361 * *(uint8_t *)(dword_19DEB4 + 1) + (uint8_t*)colonies_192B18 + 2));
+      v27 = GetPlanetName_77B28((uint16_t)colonies_192B18[*(uint8_t *)(dword_19DEB4 + 1)].planet);
       v20 = (char *)GetEString_CDF5C(55);
       sprintf(v2, v20, v27);
     }
@@ -3443,7 +3441,7 @@ void DrawBombingResults_B4B51()
 
   SetColonyFont_BB04E(4u);
   v12 = 3753 * *(char *)dword_19DEB4 + (uint8_t*)players_197F98 + 21;
-  v11 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * *(uint8_t *)(dword_19DEB4 + 1) + 2));
+  v11 = GetPlanetName_77B28((uint16_t)colonies_192B18[*(uint8_t *)(dword_19DEB4 + 1)].planet);
   v0 = (char *)GetEString_CDF5C(50);
   sprintf(v18, v0, v11, (char *)(intptr_t)v12);
   Print_1212B3(20, 40, (int)v18);
@@ -3622,7 +3620,7 @@ int sub_B4EF6( int a1,
     v37 = a2;
     v36 = a2 + 1;
   }
-  if ( !a3 && !(_WORD)a2 && !*(_BYTE *)((uint8_t*)colonies_192B18 + 361 * a1 + 224) )
+  if ( !a3 && !(_WORD)a2 && !(uint8_t)colonies_192B18[a1].maxFarms )
   {
     SetColonyFont_BB04E(3u);
     v23 = GetEString_CDF5C(387);
@@ -3713,7 +3711,7 @@ LABEL_39:
           if ( *(_BYTE *)(v17 + 224) != 0xFF && (int16_t)v11 < *(uint8_t *)(v17 + 224) )
           {
             sub_C0B09();
-            while ( (int16_t)v11 < *(uint8_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 224) )
+            while ( (int16_t)v11 < (uint8_t)colonies_192B18[a1].maxFarms )
             {
               v18 = sub_C0B81();
               v19 = a4 + v11 * (30 - word_182AB9);
@@ -3807,16 +3805,16 @@ int sub_B53CC( int a1, int a2, int a3, int a4, int a5)
   v18 = *(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2;
   v7 = abs16(v18);
   v20 = v7;
-  if ( *(char *)((uint8_t*)players_197F98 + 3753 * *(char *)(v16 + (uint8_t*)colonies_192B18) + 2207) >= 6 )
+  if ( players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0] >= 6 )
     v20 = v7 - abs16(*(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2);
   if ( !a5 )
   {
-    v8 = sub_BBB8A(*(char *)((uint8_t*)players_197F98 + 3753 * *(char *)(v16 + (uint8_t*)colonies_192B18) + 2207));   /* wave 182 */
+    v8 = sub_BBB8A(players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0]);   /* wave 182 */
     v6 = a2 + 30;
     FlicDraw_12A478(a2, a3 - 1, v8);
   }
   sub_B4E64(v6, a4, v20, 30);
-  result = 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * a1);
+  result = 3753 * (int8_t)colonies_192B18[a1].owner;
   if ( *(char *)((uint8_t*)players_197F98 + result + 2207) < 6 )
   {
     v10 = 0;
@@ -3977,8 +3975,8 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   {
     if ( a2 != 1 )
       goto LABEL_8;
-    LOWORD(v64) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 8) / 10;
-    v11 = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 8);
+    LOWORD(v64) = (int16_t)colonies_192B18[v58].pollution / 10;
+    v11 = (int16_t)colonies_192B18[v58].pollution;
   }
   else
   {
@@ -4003,11 +4001,11 @@ LABEL_8:
   }
   else if ( a2 == 1 )
   {
-    v18 = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 233) - *(uint8_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 240);
+    v18 = (int16_t)colonies_192B18[v58].netIndustry - colonies_192B18[v58].industryConsumption;
     if ( v18 <= 0 )
       v18 = 0;
     v63 = v18 / 10;
-    v19 = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 233) - *(uint8_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 240);
+    v19 = (int16_t)colonies_192B18[v58].netIndustry - colonies_192B18[v58].industryConsumption;
     if ( v19 <= 0 )
       v19 = 0;
     v15 = v19 % 10;
@@ -4488,7 +4486,7 @@ int sub_B66D0( int a1)
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  switch ( planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].climate )
+  switch ( planets_1930D4[colonies_192B18[a1].planet].climate )
   {
     case 0:
       if ( Random_1247A0(2u) == 1 )
@@ -4869,7 +4867,7 @@ _DWORD *sub_B6D51()
   dword_19EB88 = dword_19EB60;
   dword_19EB90 = dword_19EB68;
   dword_19EB84 = dword_19EB5C;
-  if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F37C + 303) == 3 )
+  if ( players_197F98[*(int16_t *)dword_19F37C].techs[24] == 3 )
   {
     dword_19EB50 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 15, mainPool_192ED4);
     dword_19EB44 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 16, mainPool_192ED4);
@@ -4977,7 +4975,7 @@ int sub_B71B9()
   }
   SetColonyFont_BB04E(4u);
   v6 = 3753 * *(int16_t *)dword_19F378 + (uint8_t*)players_197F98 + 21;
-  v5 = GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2));
+  v5 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
   if ( v0 )
     v2 = 61;
   else
@@ -5030,7 +5028,7 @@ char DrawColonyAttacked_B7289()
   if ( *(_BYTE *)(dword_19F378 + 22) < 4u && *(_BYTE *)(dword_19F37C + 22) < 4u )
   {
     v7 = (uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F378 + 21;
-    v6 = GetPlanetName_77B28(*(_WORD *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2));
+    v6 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v3 = (char *)GetEString_CDF5C(47);
     sprintf(v8, v3, v6, (char *)(intptr_t)v7);
     PrintCentered_1210FD(319, 10, (int)v8);
@@ -5624,7 +5622,7 @@ char sub_B7C8D(int a1, _WORD *a2, _WORD *a3)
     if ( !(_BYTE)v6 )
     {
       LOBYTE(v6) = (uint8_t*)players_197F98;
-      if ( *(_BYTE *)(3753 * *(int16_t *)dword_19F37C + (uint8_t*)players_197F98 + 303) == 3 )
+      if ( players_197F98[*(int16_t *)dword_19F37C].techs[24] == 3 )
       {
         *a2 = v5 - 9;
 LABEL_9:
@@ -5696,7 +5694,7 @@ LABEL_11:
     goto LABEL_22;
   }
   LOBYTE(v6) = (uint8_t*)players_197F98;
-  if ( *(_BYTE *)(3753 * *(int16_t *)dword_19F37C + (uint8_t*)players_197F98 + 303) != 3 )
+  if ( players_197F98[*(int16_t *)dword_19F37C].techs[24] != 3 )
   {
     *a2 = v5 - 22;
     goto LABEL_11;
@@ -5880,10 +5878,10 @@ LABEL_21:
     && (*(int16_t *)a1 < 310 || *(int16_t *)a1 > 330)
     && (*(char *)(a1 + 6) >= 1 && !(*(char *)(a1 + 8) % 2)
      || !*(_BYTE *)(a1 + 6)
-     && *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F37C + 303) == 3
+     && players_197F98[*(int16_t *)dword_19F37C].techs[24] == 3
      && !(*(char *)(a1 + 8) % 2)
      && *(char *)(a1 + 8) > 1
-     || *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F37C + 303) != 3) )
+     || players_197F98[*(int16_t *)dword_19F37C].techs[24] != 3) )
   {
     *(_WORD *)a1 += 1 - 2 * *(char *)(a1 + 7);
   }
@@ -6134,7 +6132,7 @@ void sub_B861F(int a1)
   v3 = 0;
   if ( *(_BYTE *)(a1 + 5) == 4
     && !*(_BYTE *)(a1 + 6)
-    && *(_BYTE *)((uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F37C + 303) != 3
+    && players_197F98[*(int16_t *)dword_19F37C].techs[24] != 3
     && *(char *)(a1 + 8) % 3 == 2
     || *(_BYTE *)(a1 + 5) == 4 && *((_WORD *)v2 + *(char *)(a1 + 8)) == 1 )
   {
@@ -6382,7 +6380,7 @@ int sub_B896D(int a1, int a2, int16_t *a3)
     if ( *(int16_t *)((char *)a3 + result + 10) )
     {
       v26 = *a3;
-      v28 = GetJobIcon_BB723(v26, v31, *(uint8_t *)(3753 * v26 + (uint8_t*)players_197F98 + 37));
+      v28 = GetJobIcon_BB723(v26, v31, players_197F98[v26].picture);
       SetPlayerColorFont_BAF3C(1u, *(_BYTE *)dword_19F378);
       v19 = *((int16_t *)v29 + 1) - (g_orion150 ? 0 : *((char *)a3 + 51));   /* 1.50 B89EF: nop */
       v8 = (char *)GetEString_CDF5C(13);
@@ -7070,7 +7068,7 @@ int DrawColonyBuiltInfo_B953E( int a1)
   }
   else
   {
-    v21 = (uint8_t*)players_197F98 + 3753 * *(char *)((uint8_t*)colonies_192B18 + 361 * v2) + 21;
+    v21 = (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[v2].owner + 21;
     v18 = GetPlanetName_77B28(a1);
     v4 = (char *)GetEString_CDF5C(40);
     sprintf(v27, v4, v18, (char *)(intptr_t)v21);
@@ -7201,7 +7199,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   FadeIn_C5C44();
   sub_124C08();
   HIWORD(v5) = HIWORD(colonies_192B18);
-  if ( *(_BYTE *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 303) == 4 )
+  if ( colonies_192B18[curColony_19F7A8].prisonerPolicy == 4 )
   {
     a2 = -1;
     v4 = -1;
@@ -7232,10 +7230,10 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   sub_112C96(dword_19F390, 10);
   sub_112C96(dword_19F38C, 10);
   sub_112C96(dword_19F39C, 10);
-  if ( (uint16_t)sub_BA8BF(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star) == 1
+  if ( (uint16_t)sub_BA8BF(planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star) == 1
     && byte_199BE2 )
   {
-    v7 = planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].star;
+    v7 = planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star;
     v8 = sub_923C4();
     v9 = sub_923BE();
     EnterStarName_92281(v9, v8, v7, 1);
@@ -7385,7 +7383,7 @@ void PickUpColonists_B9C3D( int a1, int a2, int a3)
   int v6; // [esp+4h] [ebp-8h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( (*(_DWORD *)((uint8_t*)colonies_192B18 + 361 * a1 + 4 * (int16_t)a2 + 12) & 0xF) == 9 )
+  if ( (colonies_192B18[a1].colonists[(int16_t)a2] & 0xF) == 9 )
   {
     v4 = GetEString_CDF5C(382);
     sub_C5B5F(v4);
@@ -7464,7 +7462,7 @@ int64_t sub_B9DA2( int a1, int a2, int a3)
      order depends on language_199CAE (language, 4 = other word order) */
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v3 = *(uint32_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 4 * a2 + 12);
+  v3 = colonies_192B18[a1].colonists[a2];
   if ( language_199CAE == 4 )
   {
     v4 = sub_BB147((int16_t)GetColonistKind_BCACF(a1, a2));
@@ -7643,7 +7641,7 @@ LABEL_28:
       {
         if ( v64 )
           v72 = 1;
-        v14 = *(_DWORD *)(4 * v5 + 361 * word_182974 + (uint8_t*)colonies_192B18 + 12);
+        v14 = colonies_192B18[word_182974].colonists[v5];
         v70 = 4 * v5;
         if ( (unsigned int)(v14 << 23) >> 30 != v56 && v56 != -1 )
         {
@@ -7778,8 +7776,8 @@ LABEL_72:
     UpdateColonyScreen_BB1A6(v57, v1);
   if ( (int16_t)v71 > 0 )
   {
-    strcpy(v60, (char *)GetPlanetName_77B28(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * word_182974 + 2)));
-    strcpy(v61, (char *)GetPlanetName_77B28(*(_WORD *)(361 * v57 + (uint8_t*)colonies_192B18 + 2)));
+    strcpy(v60, (char *)GetPlanetName_77B28((uint16_t)colonies_192B18[word_182974].planet));
+    strcpy(v61, (char *)GetPlanetName_77B28((uint16_t)colonies_192B18[v57].planet));
     v1 = (int)v61;
     v35 = v71;
     v28 = GetEString_CDF5C(465);
@@ -7844,11 +7842,11 @@ char sub_BA5DA_131( int a1, int a2, int a3)
   {
     v5 = 522;
   }
-  else if ( v4 != 4 || a3 == *(_DWORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) << 23 >> 30 )
+  else if ( v4 != 4 || a3 == colonies_192B18[a1].colonists[a2] << 23 >> 30 )
   {
     if ( sub_BC972(a1, a3, -1, -1, 0, -1) < 42 )
     {
-      v7 = *(uint8_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 224);
+      v7 = (uint8_t)colonies_192B18[a1].maxFarms;
       if ( sub_BC972(a1, a3, -1, -1, 0, -1) < v7
         || g_orion150 && *Hook150_Ecode(0x1E1265) == 1   /* 1.50 0BA6B0: sub_1E127A */
         || a3 )
@@ -7941,7 +7939,7 @@ int RemoveEmptyBuildQueueItems_BA9A5( int a1)
   for ( i = 0; i < 7; ++i )
   {
     result = a1;
-    if ( *(int16_t *)(361 * a1 + (uint8_t*)colonies_192B18 + 2 * i + 277) == -1 )
+    if ( colonies_192B18[a1].buildQueue[i] == -1 )
       result = RemoveBuildQueueItem_BA9EC(a1, i);
   }
   return result;
@@ -7972,7 +7970,7 @@ void PurgeColonyBuildQueue_BAA3B( int a1)
 {
   RemoveEmptyBuildQueueItems_BA9A5(a1);
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  while ( *(int16_t *)(361 * a1 + (uint8_t*)colonies_192B18 + 277) == -10 )
+  while ( colonies_192B18[a1].buildQueue[0] == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xBA9E8 je epilog funkce */
 }
@@ -7986,7 +7984,7 @@ int PurgeColonyBuildQueueAlt_BAA6B( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   RemoveEmptyBuildQueueItems_BA9A5(a1);
-  while ( *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 277) == -10 )
+  while ( colonies_192B18[a1].buildQueue[0] == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
   result = (uint8_t*)colonies_192B18 + 361 * a1;
   if ( *(int16_t *)(result + 277) == -1 )
@@ -8014,8 +8012,8 @@ int sub_BAAC5( int a1, int a2, int a3)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = 129 * a3;
   qmemcpy(v12, &byte_BA6FB, 0x1Fu);
-  v4 = *(char *)(ships_197F9C + v3 + 92);
-  v5 = *(char *)(ships_197F9C + v3 + 93);
+  v4 = *(char *)(((uint8_t*)ships_197F9C) + v3 + 92);
+  v5 = *(char *)(((uint8_t*)ships_197F9C) + v3 + 93);
   if ( v4 != word_182C1D || v5 != dword_182C96 )
   {
     v13 = 208;
@@ -8145,7 +8143,7 @@ LABEL_15:
   {
     word_182C9A = v11;
     v2 = lbxCachePool_193174;
-    v3 = 50 * *(uint8_t *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 38) + 49;
+    v3 = 50 * players_197F98[currentPlayer_19999C].color + 49;
     v4 = GetEString_CDF5C(477);
     v5 = LbxCacheLoad_127C27(v4, v3, v2);
     RemapPicture_133C9C(v5, v3);
@@ -8189,7 +8187,7 @@ int16_t GetColonistOwner_BADCC( int a1, int a2)
   v4 = (char *)((uint8_t*)colonies_192B18 + 361 * a1);
   v5 = *(_DWORD *)&v4[4 * a2 + 12] & 0xF;
   if ( v5 < 8 || v5 > 9 )
-    return *(_DWORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) & 0xF;
+    return colonies_192B18[a1].colonists[a2] & 0xF;
   else
     LOWORD(v4) = *v4;
   return (int16_t)v4;
@@ -8205,9 +8203,9 @@ int sub_BAE1A( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = *(_DWORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) & 0xF;
+  v3 = colonies_192B18[a1].colonists[a2] & 0xF;
   if ( v3 < 8 )
-    return (uint8_t*)players_197F98 + 3753 * (*(_DWORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) & 0xF) + 21;
+    return (uint8_t*)players_197F98 + 3753 * (colonies_192B18[a1].colonists[a2] & 0xF) + 21;
   if ( v3 <= 8 )
   {
     v4 = 179;
@@ -8218,7 +8216,7 @@ int sub_BAE1A( int a1, int a2)
     v4 = 597;
     return GetEString_CDF5C(v4);
   }
-  return (uint8_t*)players_197F98 + 3753 * (*(_DWORD *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) & 0xF) + 21;
+  return (uint8_t*)players_197F98 + 3753 * (colonies_192B18[a1].colonists[a2] & 0xF) + 21;
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -8298,7 +8296,7 @@ int SetColonyShadowFont_BAEFE()
 void SetPlayerColorFont_BAF3C( unsigned int a1, unsigned int a2)
 {
   SetFontEffectColors_120DED(80, 80);
-  SetFontStyleShadow_120CCB(a1, (int)&unk_182C56 + 8 * *(uint8_t *)((uint8_t*)players_197F98 + 3753 * a2 + 38));
+  SetFontStyleShadow_120CCB(a1, (int)&unk_182C56 + 8 * players_197F98[a2].color);
   SetFontColors2_120EB9((int)&unk_182C26);
   SetFontColors3_120F07((int)&unk_182C46);   /* wave 184: BAF82 jmp BAFC2 */
 }
@@ -8461,7 +8459,7 @@ int SetCurrentColony_BB16A( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   curColony_19F7A8 = a1;
-  curColonyPlanet_19F7BC = *(int16_t *)(361 * a1 + (uint8_t*)colonies_192B18 + 2);
+  curColonyPlanet_19F7BC = colonies_192B18[a1].planet;
   v1 = (uint8_t*)planets_1930D4 + 17 * curColonyPlanet_19F7BC;
   v2 = *(uint8_t *)(v1 + 2);
   result = *(uint8_t *)(v1 + 3);
@@ -8665,7 +8663,7 @@ int GetColonistIcon_BB4A9( int a1, int a2)
   v4 = a2;
   v7 = *(_DWORD *)(v3 + (uint8_t*)colonies_192B18 + 4 * a2 + 12) << 23 >> 30;
   v8 = GetColonistKind_BCACF(a1, a2);
-  v5 = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * GetColonistOwner_BADCC(a1, a2) + 37);
+  v5 = players_197F98[GetColonistOwner_BADCC(a1, a2)].picture;
   if ( (*(_BYTE *)(v3 + (uint8_t*)colonies_192B18 + 4 * v4 + 13) & 4) != 0 )
     return LbxCacheLoad_127C27((int)aRaceiconLbx, (int16_t)(13 * v5 + 12), lbxCachePool_193174);
   else
@@ -8753,7 +8751,7 @@ int GetCurrentPlayerJobIcon_BB5DB( int a1, int a2)
   {
     if ( a1 == 1 )
     {
-      if ( *(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 303) == 3 )
+      if ( players_197F98[currentPlayer_19999C].techs[24] == 3 )
         v5 = v4 + 10;
       else
         v5 = v4 + 9;
@@ -8763,7 +8761,7 @@ int GetCurrentPlayerJobIcon_BB5DB( int a1, int a2)
       v5 = a1 + 6 + v4;
     }
   }
-  else if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 423) == 3 )
+  else if ( players_197F98[currentPlayer_19999C].techs[144] == 3 )
   {
     v5 = v4 + 8;
   }
@@ -8797,13 +8795,13 @@ int GetTroopTypeName_BB695( int a1, int a2)
   switch ( a2 )
   {
     case 0:
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 303) == 3 )
+      if ( players_197F98[a1].techs[24] == 3 )
         result = GetEString_CDF5C(195);
       else
         result = GetEString_CDF5C(504);
       break;
     case 1:
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 423) == 3 )
+      if ( players_197F98[a1].techs[144] == 3 )
         result = GetEString_CDF5C(428);
       else
         result = GetEString_CDF5C(333);
@@ -8839,13 +8837,13 @@ int GetJobIcon_BB723( int a1, int a2, int a3)
   switch ( a2 )
   {
     case 0:
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 303) == 3 )
+      if ( players_197F98[a1].techs[24] == 3 )
         v6 = v4 + 10;
       else
         v6 = v4 + 9;
       goto LABEL_4;
     case 1:
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 423) != 3 )
+      if ( players_197F98[a1].techs[144] != 3 )
         goto LABEL_9;
       v6 = v4 + 8;
 LABEL_4:
@@ -9044,8 +9042,8 @@ int LoadColonyGraphic_BBA8E(int a1)
   {
     case 0:
       v4 = lbxCachePool_193174;
-      v2 = (int16_t)(planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2)].bg
-                   + 3 * *(uint8_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 226));
+      v2 = (int16_t)(planets_1930D4[colonies_192B18[curColony_19F7A8].planet].bg
+                   + 3 * colonies_192B18[curColony_19F7A8].climate);
       v3 = aPlanetsLbx;
       goto LABEL_21;
     case 1:

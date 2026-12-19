@@ -246,7 +246,7 @@ void ShowResearchCompleted_10D1FC( int a1)
   }
   if ( v3 )
   {
-    sprintf(v15, "SR_R%x_SC.LBX", *(uint8_t *)((uint8_t*)players_197F98 + 3753 * a1 + 37));
+    sprintf(v15, "SR_R%x_SC.LBX", players_197F98[a1].picture);
     ShowTechBreakthrough_10D31C((char *)v15, v3, (int16_t *)(v15 + 64), (char *)v9);   /* wave 182: ebx = var_C, ecx = var_14C */
   }
   else
@@ -790,7 +790,7 @@ LABEL_63:
   v62 = v33 - 1;
   AddHiddenField_11438B(0, 0, 639, 479, &unk_17A3A4, 0);
   dword_1AD698 = (int)v58;
-  v30 = sprintf(v45, "SR_R%x_SC.LBX", *(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 37));
+  v30 = sprintf(v45, "SR_R%x_SC.LBX", players_197F98[currentPlayer_19999C].picture);
   ServiceAudioTick_FE8BE(v30, SHIDWORD(v30), 639, (int16_t *)v24);
   if ( !v64 )
   {
@@ -807,7 +807,7 @@ LABEL_19:
   {
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
-    if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 37) == 7 )
+    if ( players_197F98[currentPlayer_19999C].picture == 7 )
       v34 = 17;
     else
       v34 = 0;
@@ -1036,7 +1036,7 @@ int sub_10E563(int result, int a2)
   {
     LOWORD(a2) = *(_WORD *)(result + 7);
     v7 = a2 + 1;
-    if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 2229) == 1
+    if ( (uint8_t)players_197F98[currentPlayer_19999C].traits[22] == 1
       || *(_WORD *)(result + 81) == 55
       || *(_WORD *)(result + 81) == 57
       || *(_WORD *)(result + 81) == 29

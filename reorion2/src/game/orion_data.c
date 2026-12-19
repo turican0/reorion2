@@ -11,7 +11,7 @@
 // declarations that moved to dseg - read them as history.
 
 /* vlna 117: TABULKA ZAKLADU BAREVNE RAMPY, indexovana rasou hrace
-   (`byte_10010[*(uint8_t *)(players_197F98 + 3753*hrac + 38)]`).
+   (`byte_10010[*(uint8_t *)(((uint8_t*)players_197F98) + 3753*hrac + 38)]`).
    V portu tu byl JEN PRVNI BAJT ('I' = 0x49), takze kazda rasa != 0
    cetla za koncem pole - popisky hvezd, lodi a dalsi texty mely barvu
    podle smeti. Skutecny obsah z obrazu hry (Orion2.exe.lst, cseg01:10010:
@@ -1273,7 +1273,7 @@ void *dword_190298[48]; // weak
 // rozsekala na 20 samostatnych globalu, takze v portu vracelo
 // dword_192630[i] pro i>0 nulu -> strcpy z NULL v ResetHallOfFame_9F540
 // (pad HALL OF FAME). Ostatni jmena jsou makra v orion_common.h.
-uint8_t* colonies_192B18; // weak
+type_colony* colonies_192B18;
 /* vlna 154: drzi UKAZATEL z alokatoru (asm cseg01:00072A7B `mov dword_18AB24, eax`),
    ne cislo. Jako `int` se na x64 adresa orizla na 32 bitu a vsechna cteni
    `*(_WORD *)(dword_192B24 + 13 * i + N)` sla mimo - pad pri RELOCATE.
@@ -1352,8 +1352,8 @@ uint8_t* dword_193178; // weak
 // pro i > 0 slo mimo a hra hlasila vlastni kontrolou
 // "Memory Corruption! val == ..., ship_id == ..." (GetShipOwner_77FF5, ktera prave
 // overuje rozsah 0..499).
-uint8_t* players_197F98; // weak
-uint8_t* ships_197F9C; // weak
+type_player* players_197F98;
+type_ship* ships_197F9C;
 // PORT (vlna 159): 500 ZAZNAMU PO 9 B (0x197FBC..), zaznam je
 // bajt + ctyri int16. Port sam to prozrazuje: `memset(&unk_197FBC, 0, 4500)`
 // v orion_part_05.c. Kod indexuje pres `(char *)&word_197FC3 + 9 * i`.

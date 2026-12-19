@@ -15581,7 +15581,7 @@ extern void *dword_190298[48];   /* vlna 85 */
 #define dword_192674 (dword_192630[17])
 #define dword_192678 (dword_192630[18])
 #define dword_19267C (dword_192630[19])
-extern uint8_t* colonies_192B18;
+extern type_colony* colonies_192B18;
 extern intptr_t dword_192B24;   /* vlna 154: drzi ukazatel */
 /* PORT (vlna 91): souvisly blok ukazatelu na retezce, ktery plni InitEStringTables_CE0E5.
    V IDA dumpu je anotovany jako `; int dword_92BE0[]`, ale prvky 1..N-1 mely v portu
@@ -15692,8 +15692,8 @@ extern uint8_t* dword_193178;
 #define shipList_1975D4  (*(int16_t *)(blk_1975D4 + 0))
 #define shipListNext_1975D6  (*(int16_t *)(blk_1975D4 + 2))
 #define byte_1975D8  ((char *)(blk_1975D4 + 4))
-extern uint8_t* players_197F98;
-extern uint8_t* ships_197F9C;
+extern type_player* players_197F98;
+extern type_ship* ships_197F9C;
 /* PORT (vlna 91): souvisly blok ukazatelu na retezce, ktery plni InitEStringTables_CE0E5.
    V IDA dumpu je anotovany jako `; int dword_97FA0[]`, ale prvky 1..N-1 mely v portu
    vlastni symboly, takze indexovane cteni `dword_197FA0[i]` slo mimo. */
