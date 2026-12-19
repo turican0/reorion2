@@ -6442,7 +6442,7 @@ int sub_1F9CE3(int a1, char *a2)
   if ( v2 < 0 || v3 >= v4 )
     sub_1ECCDF(1, "failed check '%s', %s%d is out of range [0, %d)", &byte_24666B[216], a2, 960535817 * v2, v4);
   v16 = *(_BYTE *)(a1 + 59);
-  v5 = sub_4528F(v3);
+  v5 = GetCombatUnitSpeed_4528F(v3);
   v6 = v5;
   v7 = v5;
   *(_BYTE *)(a1 + 59) = v5;
@@ -7270,11 +7270,11 @@ LABEL_12:
       sub_1ECCDF(1, "failed check '%s', %d >= %d", &byte_24666B[287], v7, numPlanets_1999A2);
     if ( *(_BYTE *)(((int)(intptr_t)players_197F98) + 3753 * v7 + 40) == 100 )
     {
-      v8 = dword_192B14;
+      v8 = combatMissiles_192B14;
       while ( *(int16_t *)v8 <= 0 || !*(_WORD *)(v8 + 15) || *(uint16_t *)(v8 + 2) == v7 )
       {
         v8 += 26;
-        if ( dword_192B14 + 7800 == v8 )
+        if ( combatMissiles_192B14 + 7800 == v8 )
           return 1;
       }
       return 0;

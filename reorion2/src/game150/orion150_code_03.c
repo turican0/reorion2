@@ -227,14 +227,14 @@ int sub_1E2502(int a1, int a2, int a3, int a4, int a5, int a6)
           *(_WORD *)(a4 - 28),
           *(int16_t *)(a4 - 32),
           *(_WORD *)(a4 - 20),
-          *(_WORD *)(26 * *(int16_t *)(a4 - 20) + dword_192B14 + 9),
-          *(_WORD *)(26 * *(int16_t *)(a4 - 20) + dword_192B14 + 11),
+          *(_WORD *)(26 * *(int16_t *)(a4 - 20) + combatMissiles_192B14 + 9),
+          *(_WORD *)(26 * *(int16_t *)(a4 - 20) + combatMissiles_192B14 + 11),
           1);
       }
     }
     v10 = 11 * a5++;
     *(_BYTE *)(313 * a6 + combatUnits_192864 + v10 + 90) = -1;
-    if ( a5 >= 8 || *(int16_t *)(dword_192B14 + 26 * *(int16_t *)(a4 - 20)) <= 0 )
+    if ( a5 >= 8 || *(int16_t *)(combatMissiles_192B14 + 26 * *(int16_t *)(a4 - 20)) <= 0 )
       break;
     a3 = *(_WORD *)(11 * a5 + combatUnits_192864 + 313 * a6 + 82);
     *(_BYTE *)(a4 - 4) = a3 == 13;
@@ -688,7 +688,7 @@ LABEL_95:
       }
       else
       {
-        v5 = sub_329A4(dword_1998F8, *(_WORD *)(dword_192B14 + 26 * v4 + 9), *(_WORD *)(dword_192B14 + 26 * v4 + 11));
+        v5 = sub_329A4(dword_1998F8, *(_WORD *)(combatMissiles_192B14 + 26 * v4 + 9), *(_WORD *)(combatMissiles_192B14 + 26 * v4 + 11));
         v6 = *(_BYTE *)(a1 + 126);
         if ( ((uint8_t)sub_32AD1(v5) & v6) != 0 )
         {
@@ -773,7 +773,7 @@ int sub_1E2672(int a1, int a2, int a3)
 
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v3 = *(_WORD *)(dword_192B14 + 26 * *(int16_t *)(a3 - 40) + 2);
+  v3 = *(_WORD *)(combatMissiles_192B14 + 26 * *(int16_t *)(a3 - 40) + 2);
   v4 = sub_1E9377(a1, v3);
   sub_1E9377(a2, v3);
   result = v4;
@@ -945,7 +945,7 @@ int sub_1E28A8(int eax0, int result, int a3, int a4)
   if ( *(_BYTE *)&unk_23F0DD )
   {
     v5 = result;
-    v4 = *(_DWORD *)(a4 + 491) - 2 * sub_E1E96(a4, result);
+    v4 = *(_DWORD *)(a4 + 491) - 2 * GetResearchFieldCost_E1E96(a4, result);
     if ( v4 < 0 )
       v4 = 0;
     *(_DWORD *)(a4 + 491) = v4;
@@ -1204,7 +1204,7 @@ void sub_1E2B6E(int a1, int a2)
     if ( *(int16_t *)(v2 + combatUnits_192864 + 59) < 1 )
     {
       ++*(_WORD *)(v3 + 256);
-      *(_WORD *)(v2 + combatUnits_192864 + 59) = sub_4528F(a1);
+      *(_WORD *)(v2 + combatUnits_192864 + 59) = GetCombatUnitSpeed_4528F(a1);
       JUMPOUT(0x4BA0B);
     }
     if ( *(_WORD *)(v3 + 256) <= *(_WORD *)(v3 + 202) )

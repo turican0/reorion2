@@ -7998,7 +7998,7 @@ int sub_82BE8(int result, int a2, int a3)
   for ( i = 0; i < word_1999F8 && !v8; ++i )
   {
     v5 = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * i]));
-    result = sub_A0D78(v5, 0);
+    result = LoadFleetIcon_A0D78(v5, 0);
     if ( v3 >= word_1906C8[6 * i] && v3 <= *(int16_t *)result + word_1906C8[6 * i] && a2 >= word_1906CA[6 * i] )
     {
       v6 = *(int16_t *)(result + 2) + word_1906CA[6 * i];
@@ -9356,7 +9356,7 @@ void sub_843B3()
   v1 = sub_78800(v0);   /* vlna 147: asm `movsx ecx, ax; mov eax, ecx` */
   v2 = v1;
   v3 = sub_78879(v1);
-  v4 = sub_A0D78(v3, 1);
+  v4 = LoadFleetIcon_A0D78(v3, 1);
   sub_A0A5C(v2, &v5, &v6);
   FlicDraw_12A478(word_1906C8[6 * v2], word_1906CA[6 * v2], v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8373B je epilog funkce */
@@ -10100,7 +10100,7 @@ int sub_854C0()
   int v6; // [esp+4h] [ebp-4h] BYREF
 
   v0 = sub_78879(word_19C180);
-  v1 = sub_A0D78(v0, 1);
+  v1 = LoadFleetIcon_A0D78(v0, 1);
   sub_A0A5C(word_19C180, &v5, (int16_t *)&v6);
   v2 = 6 * word_19C180;
   LOWORD(v3) = word_1906C8[v2];

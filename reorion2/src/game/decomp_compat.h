@@ -454,7 +454,7 @@ typedef int64_t  __int64;
 #define SBYTE7(x) (*((signed char*)&(x)+7))
 
 /* abs16/abs32 jsou funkce (ne makra) schvalne - argument byva volani funkce
-   (`abs32((int16_t)sub_3F5F1(...) - v13)`) a makro by ho vyhodnotilo dvakrat. */
+   (`abs32((int16_t)GetDirection16_3F5F1(...) - v13)`) a makro by ho vyhodnotilo dvakrat. */
 static __inline int abs32(int v) { return v < 0 ? -v : v; }
 static __inline int abs16(short v) { return v < 0 ? -(int)v : (int)v; }
 

@@ -496,7 +496,7 @@ int sub_53146( int a1, int a2, int a3, int a4)
     default:
       break;
   }
-  sub_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
   v10 = 2 * a2;
   v11 = 3753 * a1;
   switch ( a4 )
@@ -910,11 +910,11 @@ LABEL_16:
     default:
       break;
   }
-  sub_524C3(a1, a2);
-  sub_524C3(a1, a2);
-  sub_524C3(a1, a2);
-  sub_524C3(a1, a2);
-  sub_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
+  LowerRelations_524C3(a1, a2);
   v21 = a2 + 3753 * a1 + (uint8_t*)players_197F98;
   if ( *(_BYTE *)(v21 + 1575) == 1 || *(_BYTE *)(v21 + 1575) == 2 )
   {
@@ -1177,7 +1177,7 @@ LABEL_67:
                     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * j + 40) != 100
                       && *(char *)(j + 3753 * i + (uint8_t*)players_197F98 + 1575) >= 4 )
                     {
-                      sub_524FB(i, j);
+                      MakePeace_524FB(i, j);
                     }
                   }
                 }
@@ -1195,7 +1195,7 @@ LABEL_67:
                   if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * k + 40) != 100
                     && *(char *)(k + (uint8_t*)players_197F98 + 3753 * i + 1575) >= 4 )
                   {
-                    sub_524FB(i, k);
+                    MakePeace_524FB(i, k);
                   }
                 }
               }
@@ -1649,7 +1649,7 @@ int sub_54D4D( int a1, int a2)
 /* wave 182: the original gets the 99-byte ship record by value (25 stack
    dwords, fields at &a6 + 3 = byte 23 ...); on x64 the arguments are not one
    block, so the port passes the record's address. */
-int16_t *sub_54D80(const uint8_t *a1, int16_t *a26, _WORD *a27, int16_t *a28)
+int16_t *CalcDesignCombatRatings_54D80(const uint8_t *a1, int16_t *a26, _WORD *a27, int16_t *a28)
 {
   int16_t v28; // si
   int16_t v29; // bx
@@ -1691,7 +1691,7 @@ int16_t *sub_54D80(const uint8_t *a1, int16_t *a26, _WORD *a27, int16_t *a28)
 
 
 //----- (00054E5B) --------------------------------------------------------
-int sub_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4)
+int CalcShipCombatRatings_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4)
 {
   int v4; // ebx
   int v5; // eax
@@ -1720,7 +1720,7 @@ int sub_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4)
   v18 = 0;
   v19 = 0;
   qmemcpy(v12, (void *)(v4 + ships_197F9C), 0x63u);
-  sub_54D80((const uint8_t *)v12, (int16_t *)&v19, (_WORD *)&v17, (int16_t *)&v18);   /* wave 182 */
+  CalcDesignCombatRatings_54D80((const uint8_t *)v12, (int16_t *)&v19, (_WORD *)&v17, (int16_t *)&v18);   /* wave 182 */
   v5 = *(int16_t *)(v4 + ships_197F9C + 116);
   if ( v5 > -1 )
   {
@@ -3115,7 +3115,7 @@ int16_t GetBestArmor_5685F(int a1)
 
 
 //----- (000568EB) --------------------------------------------------------
-int16_t sub_568EB(int a1)
+int16_t GetBestWeapon_568EB(int a1)
 {
   int16_t i;
   int16_t v2;
@@ -3955,7 +3955,7 @@ void AddDefaultWeapons_57675(int a1, int a2, int a3)
   int16_t v26; // [esp+10h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v7 = sub_568EB(a2);   /* wave 182: result was dropped */
+  v7 = GetBestWeapon_568EB(a2);   /* wave 182: result was dropped */
   v26 = v7;
   v8 = 0;
   v9 = sub_57617(a2, a3);
@@ -4070,7 +4070,7 @@ int16_t InitShipDesign_57871( int a1, int a2, int a3)
 
 
 //----- (0005794B) --------------------------------------------------------
-void sub_5794B( int a1)
+void UpgradeShipToBestParts_5794B( int a1)
 {
   int v1; // ebx
   int16_t v2; // cx
@@ -4659,7 +4659,7 @@ int sub_58270( int a1, int a2)
 //----- (000582BF) --------------------------------------------------------
 /* The original gets the 99-byte ship record by value (25 stack dwords, flag bits
    at &a6 + 3 = byte 23); on x64 the arguments are not one block, so the port
-   passes the record's address (same as sub_54D80). */
+   passes the record's address (same as CalcDesignCombatRatings_54D80). */
 int16_t sub_582BF(const uint8_t *a1)
 {
   int16_t v25; // cx
@@ -5113,7 +5113,7 @@ _WORD *sub_58853( int a1, int a2, int16_t *a3)
     v5 = GetBestShield_5679E(i);
     if ( v5 > v16 )
       v16 = v5;
-    v6 = sub_568EB(i);   /* wave 182: result was dropped */
+    v6 = GetBestWeapon_568EB(i);   /* wave 182: result was dropped */
     if ( word_17F819[14 * v6] > word_17F819[14 * v3] )
       v3 = v6;
   }
@@ -10964,7 +10964,7 @@ int sub_5EB72( int a1, int a2, int a3)
     if ( v30 > 100 )
       v30 = 100;
     v4 = a2;
-    v5 = sub_568EB(a2);   /* wave 182: result was dropped */
+    v5 = GetBestWeapon_568EB(a2);   /* wave 182: result was dropped */
     v6 = v5;
     v28 = v5;
     v7 = sub_56BFA(a2);   /* wave 182: result was dropped */
@@ -11008,7 +11008,7 @@ int sub_5EB72( int a1, int a2, int a3)
       v10 = (int16_t)v25 / (int)v12;
       }
     }
-    v13 = sub_5F871(v23, (uint16_t)v9);
+    v13 = GetPlayerShieldStrength_5F871(v23, (uint16_t)v9);
     v14 = word_17F819[14 * v28] - v13;
     if ( v14 < 0 )
       v14 = 0;
@@ -11108,32 +11108,32 @@ int sub_5EED4( int a1)
 
 
 //----- (0005EF09) --------------------------------------------------------
-/* wave 181: movsx edx, dx / cwde, returns the result of sub_5EF4B. */
-unsigned int sub_5EF09( int a1, int a2)
+/* wave 181: movsx edx, dx / cwde, returns the result of CalcShipFirepower_5EF4B. */
+unsigned int CalcShipRawFirepower_5EF09( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_5EF4B((int16_t)a1, (int16_t)a2, 0);
+  return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, 0);
 }
 
 
 //----- (0005EF17) --------------------------------------------------------
-/* wave 181: movsx edx, dx / movsx eax, cx, returns the result of sub_5EF4B. */
-unsigned int sub_5EF17( int a1, int a2)
+/* wave 181: movsx edx, dx / movsx eax, cx, returns the result of CalcShipFirepower_5EF4B. */
+unsigned int CalcShipFirepowerVsShields_5EF17( int a1, int a2)
 {
   int16_t v3; // ax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = sub_5F871((int16_t)a2, (int16_t)a2);
-  return sub_5EF4B((int16_t)a1, (int16_t)a2, v3);
+  v3 = GetPlayerShieldStrength_5F871((int16_t)a2, (int16_t)a2);
+  return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, v3);
 }
 
 
 //----- (0005EF4B) --------------------------------------------------------
 /* wave 181: returns min(value, 0xFA00) - shared tail loc_5EE11 / loc_5EE13
    of sub_5EB72 (`mov esi, eax; cmp esi, 0FA00h; ...; mov eax, esi`). */
-unsigned int sub_5EF4B( int a1, int a2, int a3)
+unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
 {
   int v3; // edi
   int v4; // eax
@@ -11189,11 +11189,11 @@ unsigned int sub_5EF4B( int a1, int a2, int a3)
       a2 += v7;
     }
     v33 = a2;
-    sub_5794B(a1);
+    UpgradeShipToBestParts_5794B(a1);
   }
   else
   {
-    sub_54E5B(v3, &v32, &v34, &v33);
+    CalcShipCombatRatings_54E5B(v3, &v32, &v34, &v33);
   }
   v8 = 0;
   v36 = sub_5EAE9(v29);
@@ -11505,8 +11505,8 @@ int sub_5F524(int a1, int a2)
   a1 = (int16_t)a1;
   v2 = sub_56BFA(a1);
   v3 = 300 / sub_6EE8E(a1, v2, 1, 16, 5u, 0);
-  /* 0x5F57D: edx survives sub_5F871, so the factor is the quotient */
-  v4 = word_17F819[14 * v2] - (int16_t)sub_5F871((int16_t)a2, v3);
+  /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
+  v4 = word_17F819[14 * v2] - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
   if ( v4 < 0 )
     v4 = 0;
   v4 = 2 * v4 * (int16_t)v3;
@@ -11531,7 +11531,7 @@ int sub_5F5A3(int a1, int a2)
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
   v3 = sub_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
-  v5 = 3 * word_17F819[14 * v2] / 2 - (int16_t)sub_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
+  v5 = 3 * word_17F819[14 * v2] / 2 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
     v5 = 0;
   v5 *= (int16_t)v4;
@@ -11562,7 +11562,7 @@ int sub_5F64C(int a1, int a2)
   a1 = (int16_t)a1;
   v2 = sub_5699C(a1);
   v3 = sub_56CA2(a1);
-  v4 = sub_5F871((int16_t)a2, a1);   /* 0x5F674 edx = a1 */
+  v4 = GetPlayerShieldStrength_5F871((int16_t)a2, a1);   /* 0x5F674 edx = a1 */
   if ( byte_199CB4 == 1 )
     return 120;
   v5 = 0;
@@ -11673,7 +11673,7 @@ int sub_5F804( int a1, int a2)
 
 
 //----- (0005F871) --------------------------------------------------------
-int sub_5F871( int a1, int a2)
+int GetPlayerShieldStrength_5F871( int a1, int a2)
 {
   int v2; // edx
 
@@ -12259,7 +12259,7 @@ int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6)
       if ( !*(_BYTE *)((uint8_t*)players_197F98 + 3753 * k + 36) )
         break;
     }
-    v46 = sub_5F871(k, 28);
+    v46 = GetPlayerShieldStrength_5F871(k, 28);
     v42 = sub_5F8D1(v19, 28);
     for ( m = 0; m < (int16_t)v43; ++m )
     {
@@ -12759,7 +12759,7 @@ signed int sub_60B59(
   }
   else
   {
-    v82 = sub_5F871(v21, v21);
+    v82 = GetPlayerShieldStrength_5F871(v21, v21);
     v27 = 46 * (int16_t)GetBestDrive_56726(v21);
     LOWORD(v27) = byte_17FE92[v27];
     v28 = v76 + (uint8_t*)players_197F98;

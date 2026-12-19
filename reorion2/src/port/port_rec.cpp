@@ -995,7 +995,7 @@ void GrDump(const std::string& path)
                 std::fwrite(a.p ? a.p : z.data(), 1, a.size, d);
             }
             std::fclose(d);
-            // the combat arrays too (<frame>.comb): combat ships combatUnits_192864 (10 x 313), missiles dword_192B14 (100 x 26)
+            // the combat arrays too (<frame>.comb): combat ships combatUnits_192864 (10 x 313), missiles combatMissiles_192B14 (100 x 26)
             if (FILE* c = std::fopen((path + ".comb").c_str(), "wb")) {
                 const struct { uint32_t off; uint32_t size; } cb[] = { { 0x1A864, 10 * 313 }, { 0x1AB14, 100 * 26 } };
                 for (const auto& a : cb) {

@@ -1555,9 +1555,9 @@ int sub_D7D53( int a1, int a2)
   {
     /* wave 182: 0xD7EB7 - the known garrison caps the estimate */
     if ( v16 )
-      v7 = (uint16_t)sub_5EF09(a1, *(uint8_t *)(a2 + dword_1AA23C));
+      v7 = (uint16_t)CalcShipRawFirepower_5EF09(a1, *(uint8_t *)(a2 + dword_1AA23C));
     else
-      v7 = (uint16_t)sub_5EF17(a1, *(uint8_t *)(a2 + dword_1AA23C));
+      v7 = (uint16_t)CalcShipFirepowerVsShields_5EF17(a1, *(uint8_t *)(a2 + dword_1AA23C));
     if ( v7 < v4 )
       v4 = v7;
     return v4;
@@ -1624,9 +1624,9 @@ int sub_D7F34(int a1, unsigned int a2, int a3)
       if ( (((int)a2 >> i) & 1) != 0 )
       {
         if ( v14 )
-          v10 = ((int (*)(_DWORD, _DWORD))sub_5EF09)(v3, (int16_t)i);
+          v10 = ((int (*)(_DWORD, _DWORD))CalcShipRawFirepower_5EF09)(v3, (int16_t)i);
         else
-          v10 = ((int (*)(_DWORD, _DWORD))sub_5EF17)(v3, (int16_t)i);
+          v10 = ((int (*)(_DWORD, _DWORD))CalcShipFirepowerVsShields_5EF17)(v3, (int16_t)i);
         if ( v10 < (int16_t)v4 )
           v4 = v10;
       }
@@ -2565,7 +2565,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
             v22 = v21;
             if ( v21 <= v43 )
             {
-              v23 = (uint16_t)sub_5EF17(v41, word_1AA24C);   /* wave 181: asm 0xD9188 movzx eax, ax */
+              v23 = (uint16_t)CalcShipFirepowerVsShields_5EF17(v41, word_1AA24C);   /* wave 181: asm 0xD9188 movzx eax, ax */
               v43 -= v22;
               v45 += v23;
               v18 = 0;
@@ -2574,7 +2574,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
           }
           else
           {
-            v20 = (uint16_t)sub_5EF17(v41, word_1AA24C);   /* wave 181: asm 0xD914F movzx eax, ax */
+            v20 = (uint16_t)CalcShipFirepowerVsShields_5EF17(v41, word_1AA24C);   /* wave 181: asm 0xD914F movzx eax, ax */
             v45 += v20;
             ++v44;
             v18 -= *(int16_t *)(-129 * (v19 + 100) + ships_197F9C + 94);
@@ -3672,7 +3672,7 @@ LABEL_19:
           if ( (((int)*(uint8_t *)(113 * v25 + stars_19306C + 56) >> word_1AA24C) & 1) != 0 )
           {
             v26 = &v39[35 * v25 - 40 + 5 * *(char *)(v19 + 99)];
-            v27 = (uint16_t)sub_5EF17((int)(v19 - ships_197F9C) / 129, word_1AA24C);   /* wave 181: movzx eax, ax */
+            v27 = (uint16_t)CalcShipFirepowerVsShields_5EF17((int)(v19 - ships_197F9C) / 129, word_1AA24C);   /* wave 181: movzx eax, ax */
             v24 = v27 + *(_DWORD *)(v26 + 1) == 0;
             *(_DWORD *)(v26 + 1) += v27;
             if ( v24 )
@@ -3690,7 +3690,7 @@ LABEL_19:
         if ( (((int)*(uint8_t *)(113 * v21 + stars_19306C + 56) >> word_1AA24C) & 1) != 0 )
         {
           v22 = &v39[35 * v21 - 40 + 5 * *(char *)(v19 + 99)];
-          v23 = (uint16_t)sub_5EF17((int)(v19 - ships_197F9C) / 129, word_1AA24C);   /* wave 181: movzx eax, ax */
+          v23 = (uint16_t)CalcShipFirepowerVsShields_5EF17((int)(v19 - ships_197F9C) / 129, word_1AA24C);   /* wave 181: movzx eax, ax */
           v24 = v23 + *(_DWORD *)(v22 + 1) == 0;
           *(_DWORD *)(v22 + 1) += v23;
           if ( v24 )
@@ -10609,7 +10609,7 @@ void sub_E1E84(char *a1, int a2)
 
 
 //----- (000E1E96) --------------------------------------------------------
-int sub_E1E96(int a1, int a2)
+int GetResearchFieldCost_E1E96(int a1, int a2)
 {
   int result; // eax
 
@@ -10654,7 +10654,7 @@ int sub_E1EF4(int a1)
 {
   int v2; // eax
 
-  v2 = sub_E1E96(a1, *(uint8_t *)(a1 + 801));
+  v2 = GetResearchFieldCost_E1E96(a1, *(uint8_t *)(a1 + 801));
   return sub_E1EC6(*(int16_t *)(a1 + 172) + *(_DWORD *)(a1 + 491), *(int16_t *)(a1 + 172), v2);
 }
 
@@ -10674,7 +10674,7 @@ int sub_E1F24(int a1)
   if ( *(_BYTE *)(v2 + a1 + 196) == 3 )
     return 0;
   v4 = *(int16_t *)(a1 + 172);
-  v5 = sub_E1E96(a1, v2);
+  v5 = GetResearchFieldCost_E1E96(a1, v2);
   v8 = v5;
   v6 = *(_DWORD *)(a1 + 491);
   if ( !v4 && v6 <= v5 )
@@ -12909,7 +12909,7 @@ void sub_E44E0(int a1, int a2)
       *(_BYTE *)(a1 + 48) = 1;
       if ( g_orion150 && *Hook150_Eseg(0x23F0DD) )   /* 1.50 0E4522: sub_1E28A8 - the rest is kept */
       {
-        int rest = *(int32_t *)(a1 + 491) - 2 * sub_E1E96(a1, v3);
+        int rest = *(int32_t *)(a1 + 491) - 2 * GetResearchFieldCost_E1E96(a1, v3);
 
         *(_DWORD *)(a1 + 491) = rest < 0 ? 0 : rest;
       }
@@ -13614,7 +13614,7 @@ int CountAliveHumans_E505E()
 
 
 //----- (000E5097) --------------------------------------------------------
-void sub_E5097()
+void UpdateStarFleetPresence_E5097()
 {
   unsigned int v0; // esi
   unsigned int v1; // ecx

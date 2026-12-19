@@ -1053,7 +1053,7 @@ void sub_A070F( int a1)
     sub_A0A5C(v3, &v8, (int16_t *)&v7);
     v4 = sub_78879(v3);
     v5 = 6 * v3;
-    v6 = sub_A0D78(v4, 0);
+    v6 = LoadFleetIcon_A0D78(v4, 0);
     word_1906C8[v5] = v8;
     word_1906CA[v5] = v7;
     if ( v3 != (_WORD)v9 && v3 != word_19C180 || v10 )
@@ -1192,7 +1192,7 @@ void sub_A09D8()
     sub_A0A5C(i, &v4, (int16_t *)&v5);
     v1 = 6 * i;
     v2 = sub_78879(i);
-    v3 = (_WORD *)sub_A0D78(v2, 0);
+    v3 = (_WORD *)LoadFleetIcon_A0D78(v2, 0);
     word_1906C0[v1] = AddHiddenFieldClipped_114A00(v4, v5, *v3 + v4, v3[1] + v5, &unk_179BE0, 0);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA0708 je epilog funkce */
@@ -1290,7 +1290,7 @@ _WORD *sub_A0BB0(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WO
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v19 = a1;
-  v11 = *(int16_t *)sub_A0D78(a2, 0);
+  v11 = *(int16_t *)LoadFleetIcon_A0D78(a2, 0);
   v18 = GetMapZoomIndex_79917();
   v20 = 1 - v18;
   v12 = v19;
@@ -1349,7 +1349,7 @@ int sub_A0CD5( int a1, _WORD *a2, _WORD *a3)
 
 
 //----- (000A0D78) --------------------------------------------------------
-int sub_A0D78( int a1, int a2)
+int LoadFleetIcon_A0D78( int a1, int a2)
 {
   int16_t v3; // dx
   int16_t v4; // cx
@@ -1743,7 +1743,7 @@ int sub_A13B0( int a1, int a2, int a3, int a4)
   LOWORD(a2) = *(int16_t *)((char *)&shipList_1975D4 + 5 * a1);
   v5 = GetShipListOwner_77FE9(a1);
   v17 = a2;
-  v6 = (uint16_t *)sub_A0D78(v5, 0);
+  v6 = (uint16_t *)LoadFleetIcon_A0D78(v5, 0);
   v7 = *v6;
   LOWORD(v6) = v6[1];
   v15 = v7;
@@ -7490,10 +7490,10 @@ LABEL_113:
                   SWORD1(a14),
                   1,
                   *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8));
-                v78 = dword_192B14 + 26 * v109;
+                v78 = combatMissiles_192B14 + 26 * v109;
                 *(_WORD *)(v78 + 15) -= *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8);
                 if ( *(int16_t *)(v78 + 15) <= 0 )
-                  sub_3BC80(v109);
+                  RemoveMissile_3BC80(v109);
                 if ( *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8) )
                   PlaySoundEffect_147D7(28);
                 *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8) = -1;
@@ -7576,7 +7576,7 @@ LABEL_113:
 // 18248D: using guessed type char byte_18248D;
 // 192864: using guessed type int combatUnits_192864;
 // 192950: using guessed type int dword_192950;
-// 192B14: using guessed type int dword_192B14;
+// 192B14: using guessed type int combatMissiles_192B14;
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
 // 199878: using guessed type int16_t combatColony_199878;
@@ -8353,7 +8353,7 @@ LABEL_21:
     }
     if ( a3 )
     {
-      sub_32B26(a3, 0, 0, 0);
+      GetCombatUnitPicture_32B26(a3, 0, 0, 0);
       HIWORD(v21) = HIWORD(combatUnits_192864);
       v22 = sub_A9AAD(*(uint8_t *)(combatUnits_192864 + 313 * a3 + 37));
       LOWORD(v21) = (uint8_t)byte_182477[v22];
@@ -9697,7 +9697,7 @@ void sub_AB850( int a1, int a2)
 
 //----- (000AB8BF) --------------------------------------------------------
 /* wave 184: from asm (Hex-Rays failed) - moves the combat view from ship a1's point (a2, a3)
-   towards the record a4 of dword_192B14 (26 bytes, x +9, y +0Bh) until it is reached.
+   towards the record a4 of combatMissiles_192B14 (26 bytes, x +9, y +0Bh) until it is reached.
    The epilogue is locret_AEBED (retn 4): a5 is a stack argument the body does not read. */
 void sub_AB8BF(int a1, int a2, int a3, int a4, int a5)
 {
@@ -9718,7 +9718,7 @@ void sub_AB8BF(int a1, int a2, int a3, int a4, int a5)
   v6 = (int16_t)a1;
   v7 = 20 * combatViewX_1998F0;
   v8 = 20 * combatViewY_1998F2;
-  v18 = (uint8_t *)(intptr_t)dword_192B14 + 26 * (int16_t)a4;
+  v18 = (uint8_t *)(intptr_t)combatMissiles_192B14 + 26 * (int16_t)a4;
   v9 = *(int16_t *)(v18 + 9) - v7;
   v10 = *(int16_t *)(v18 + 11) - v8;
   v11 = 0;
@@ -9751,9 +9751,9 @@ void sub_AB8BF(int a1, int a2, int a3, int a4, int a5)
 
 //----- (000ABA09) --------------------------------------------------------
 /* wave 184: from asm (Hex-Rays failed) - ship a1 (eax, at the point a2 / a3 = edx / ebx) fires
-   its weapon slot a5 (stack arg_0) at the target record a4 (ecx) of dword_192B14; a6 (arg_4)
+   its weapon slot a5 (stack arg_0) at the target record a4 (ecx) of combatMissiles_192B14; a6 (arg_4)
    sets the hit chance 70 - ((a6 + 2) * 10 / 3 - 1). Every shot takes rng(100); a hit lowers
-   the target's word +0Fh, at 0 sub_3BC80 removes it. Then the explosion animation (retn 8). */
+   the target's word +0Fh, at 0 RemoveMissile_3BC80 removes it. Then the explosion animation (retn 8). */
 void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int16_t v7;   // si - the ship
@@ -9775,7 +9775,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
   v7 = (int16_t)a1;
   v8 = 20 * combatViewX_1998F0;
   v9 = 20 * combatViewY_1998F2;
-  v18 = (uint8_t *)(intptr_t)dword_192B14 + 26 * (int16_t)a4;
+  v18 = (uint8_t *)(intptr_t)combatMissiles_192B14 + 26 * (int16_t)a4;
   v15 = 0;
   v10 = *(int16_t *)(v18 + 9) - v8;
   v11 = *(int16_t *)(v18 + 11) - v9;
@@ -9785,7 +9785,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
   v13 = *((uint8_t *)(intptr_t)combatUnits_192864 + 313 * v7 + 11 * (int16_t)a5 + 0x5B);
   for ( v14 = 0; v14 < v13; ++v14 )
   {
-    v18 = (uint8_t *)(intptr_t)dword_192B14 + 26 * (int16_t)a4;
+    v18 = (uint8_t *)(intptr_t)combatMissiles_192B14 + 26 * (int16_t)a4;
     if ( !*(int16_t *)v18 )
       break;
     v17 = Random_1247A0(100);
@@ -9795,7 +9795,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
     if ( (int16_t)v17 < v12 )
     {
       if ( --*(int16_t *)(v18 + 15) <= 0 )
-        sub_3BC80((int16_t)a4);
+        RemoveMissile_3BC80((int16_t)a4);
       ++v15;
     }
   }
@@ -10125,7 +10125,7 @@ void sub_AC472(int a1, int a2, int a3, int a4)
   }
   v_cy = (int16_t)(20 * combatViewY_1998F2);   /* AC4CA */
   v_cx = (int16_t)(20 * combatViewX_1998F0);
-  v_m = (int16_t *)(intptr_t)(dword_192B14 + 26 * (int16_t)a2);
+  v_m = (int16_t *)(intptr_t)(combatMissiles_192B14 + 26 * (int16_t)a2);
   v4 -= v_cy;
   v8 -= v_cx;
   v14 = *(int16_t *)((char *)v_m + 9) - v_cx;
@@ -10444,7 +10444,7 @@ LABEL_12:
       MarkTime_12C2A0();
       v8 = SetPageOff_124D41();
       CombatAnimationTick_2F4EE();
-      sub_32B26(a1, 0, (int16_t)a2, v16);
+      GetCombatUnitPicture_32B26(a1, 0, (int16_t)a2, v16);
       sub_34454(a1, &v18, &v12);
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
@@ -10915,7 +10915,7 @@ void sub_AD3CA( int a1, int a2)
     ReleaseBlock_1113CC(mainPool_192ED4, v10);
   }
   *(_BYTE *)(313 * a1 + combatUnits_192864 + 66) = a2;
-  v13 = sub_4528F(a2);   /* wave 184: AD54E result */
+  v13 = GetCombatUnitSpeed_4528F(a2);   /* wave 184: AD54E result */
   if ( g_orion150 )   /* 1.50 0AD561: sub_1E0DA9 - sub_1F9EC7(ship) with byte 2400A7 instead of the store */
     Hook150_1E0DA9(combatUnits_192864 + 313 * a2);
   else
@@ -11331,7 +11331,7 @@ void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
     CreateBlankPicture_12D8F5(98, 98, dword_192824);
     CreateBlankPicture_12D8F5(98, 98, dword_19283C);
     *(_BYTE *)(313 * a1 + combatUnits_192864 + 35) += a5;
-    sub_32B26(a1, 0, 0, 0);
+    GetCombatUnitPicture_32B26(a1, 0, 0, 0);
     *(_BYTE *)(313 * a1 + combatUnits_192864 + 35) -= a5;
     sub_12E374((int16_t *)dword_192824, (int16_t *)dword_19283C, v6, v6);
     GetCombatUnitSize_49ED1(a1, v7, &v9);
@@ -11763,15 +11763,15 @@ LABEL_103:
   v38 = 0;
   do
   {
-    v39 = dword_192B14;
-    v40 = (int16_t *)(dword_192B14 + 26 * (int16_t)v38);
+    v39 = combatMissiles_192B14;
+    v40 = (int16_t *)(combatMissiles_192B14 + 26 * (int16_t)v38);
     if ( *v40 <= 0 )
       goto LABEL_133;
     v41 = 28 * *v40;
     if ( byte_17F80F[v41] == 2 || byte_17F80F[v41] == 4 && Random_1247A0(2u) == 1 )
       goto LABEL_133;
     v42 = 26 * (int16_t)v38;
-    v43 = v42 + dword_192B14;
+    v43 = v42 + combatMissiles_192B14;
     LOWORD(v42) = 20 * combatViewX_1998F0;
     LOWORD(v24) = *(_WORD *)(v43 + 9);
     v44 = v24 - v42;
@@ -11825,24 +11825,24 @@ LABEL_114:
 LABEL_126:
     v53 = (100 - (int16_t)v49) * v50 / 100;
     v96 = 26 * (int16_t)v38;
-    v54 = *(_WORD *)(v96 + dword_192B14 + 17);
+    v54 = *(_WORD *)(v96 + combatMissiles_192B14 + 17);
     v55 = sub_3BB3D(v38);
-    v114 = 25 * (int16_t)v53 / (int16_t)sub_3E095(*(_WORD *)(v96 + dword_192B14), v55, v38, SHIBYTE(v54));
-    v56 = v96 + dword_192B14;
-    LOWORD(v56) = *(_WORD *)(v96 + dword_192B14 + 15);
+    v114 = 25 * (int16_t)v53 / (int16_t)sub_3E095(*(_WORD *)(v96 + combatMissiles_192B14), v55, v38, SHIBYTE(v54));
+    v56 = v96 + combatMissiles_192B14;
+    LOWORD(v56) = *(_WORD *)(v96 + combatMissiles_192B14 + 15);
     v57 = 0;
     v108 = v56;
     while ( v57 < (int16_t)v108 )
     {
       v58 = (int16_t)v114;
       if ( (int)Random_1247A0(0x64u) <= v58 )
-        --*(_WORD *)(26 * (int16_t)v38 + dword_192B14 + 15);
+        --*(_WORD *)(26 * (int16_t)v38 + combatMissiles_192B14 + 15);
       ++v57;
     }
     v24 = 26 * (int16_t)v38;
-    v39 = dword_192B14;
-    if ( !*(_WORD *)(dword_192B14 + v24 + 15) )
-      sub_3BC80(v38);
+    v39 = combatMissiles_192B14;
+    if ( !*(_WORD *)(combatMissiles_192B14 + v24 + 15) )
+      RemoveMissile_3BC80(v38);
 LABEL_133:
     ++v38;
   }
@@ -11976,7 +11976,7 @@ LABEL_153:
 // 1928C4: using guessed type int dword_1928C4;
 // 192928: using guessed type int dword_192928;
 // 192950: using guessed type int dword_192950;
-// 192B14: using guessed type int dword_192B14;
+// 192B14: using guessed type int combatMissiles_192B14;
 // 192ED4: using guessed type int mainPool_192ED4;
 // 193174: using guessed type int lbxCachePool_193174;
 // 199224: using guessed type int16_t word_199224[15];
@@ -12433,21 +12433,21 @@ void sub_AF37E( int a1, int a2, int a3, int a4)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v15 = 8;
-  v18 = *(_WORD *)(dword_192B14 + 26 * a1 + 6);
+  v18 = *(_WORD *)(combatMissiles_192B14 + 26 * a1 + 6);
   v5 = 0;
   if ( word_19987E == 1 || word_1998CE )
     v16 = 9;
   else
     v16 = 3;
-  v6 = (_WORD *)(26 * a1 + dword_192B14);
+  v6 = (_WORD *)(26 * a1 + combatMissiles_192B14);
   if ( *v6 == 19 || *v6 == 40 )
   {
     v15 = 10000;
-    *(_WORD *)(26 * a1 + dword_192B14 + 19) = 10000;
+    *(_WORD *)(26 * a1 + combatMissiles_192B14 + 19) = 10000;
   }
   if ( !word_1998E0 )
   {
-    switch ( *(_WORD *)(dword_192B14 + 26 * a1) )
+    switch ( *(_WORD *)(combatMissiles_192B14 + 26 * a1) )
     {
       case 0xE:
         v7 = 500;
@@ -12491,17 +12491,17 @@ LABEL_19:
     }
     if ( a4 == 1 )
     {
-      if ( *(int16_t *)(dword_192B14 + 26 * v18 + 15) > 0 )
+      if ( *(int16_t *)(combatMissiles_192B14 + 26 * v18 + 15) > 0 )
         goto LABEL_29;
       v13 = a1;
     }
     else
     {
-      if ( !*(_BYTE *)(combatUnits_192864 + 313 * *(int16_t *)(dword_192B14 + 26 * a1 + 6) + 36) )
+      if ( !*(_BYTE *)(combatUnits_192864 + 313 * *(int16_t *)(combatMissiles_192B14 + 26 * a1 + 6) + 36) )
         goto LABEL_29;
       v13 = a1;
     }
-    sub_3DDD8(v13);
+    RetargetMissile_3DDD8(v13);
     v5 = 0;
 LABEL_29:
     if ( v5 )
@@ -12511,7 +12511,7 @@ LABEL_29:
 // 1077D: using guessed type int TogglePagesWithAudio_1077D(_DWORD);
 // 2F4EE: using guessed type int CombatAnimationTick_2F4EE(_DWORD);
 // 192864: using guessed type int combatUnits_192864;
-// 192B14: using guessed type int dword_192B14;
+// 192B14: using guessed type int combatMissiles_192B14;
 // 19987E: using guessed type int16_t word_19987E;
 // 1998CE: using guessed type int16_t word_1998CE;
 // 1998E0: using guessed type int16_t word_1998E0;

@@ -936,7 +936,7 @@ int16_t sub_1E3D80(int a1)
   int16_t result; // ax
 
   algn_1E3D7F = 1;
-  result = sub_568EB(a1);
+  result = GetBestWeapon_568EB(a1);
   algn_1E3D7F = 0;
   return result;
 }
@@ -1791,8 +1791,8 @@ int sub_1E4370(int a1)
 {
   int result; // eax
 
-  result = dword_192B14;
-  *(_BYTE *)(a1 + dword_192B14 + 23) = 0;
+  result = combatMissiles_192B14;
+  *(_BYTE *)(a1 + combatMissiles_192B14 + 23) = 0;
   return result;
 }
 

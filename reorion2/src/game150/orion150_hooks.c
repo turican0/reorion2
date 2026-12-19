@@ -1286,7 +1286,7 @@ int Hook150_1E3E95(void)
 }
 
 //----- (001E19E2) --------------------------------------------------------
-/* sub_3897A; 0 and sub_4528F > 0 and byte +4Bh of record eax (combatUnits_192864, 139h) == 1 -> 0; else
+/* sub_3897A; 0 and GetCombatUnitSpeed_4528F > 0 and byte +4Bh of record eax (combatUnits_192864, 139h) == 1 -> 0; else
    (byte +3Dh = 0 unless the 0 case reached +4Bh) word +4Bh = 0 -> 1 */
 int Hook150_1E19E2(int a1)
 {
@@ -1297,7 +1297,7 @@ int Hook150_1E19E2(int a1)
     return sub_3897A(a1);
   p = (uint8_t *)(combatUnits_192864 + 0x139 * a1);
   r = sub_3897A(a1);
-  if ( !(int16_t)r && sub_4528F(a1) > 0 )
+  if ( !(int16_t)r && GetCombatUnitSpeed_4528F(a1) > 0 )
   {
     if ( p[0x4B] == 1 )
       return 0;
@@ -1584,7 +1584,7 @@ void Hook150_1E21D7(int ship)
 }
 
 //----- (001E84FB) --------------------------------------------------------
-/* 04CE57 in sub_4CB1E: word_199A39 of the combat record 199A12 - the crew table by level byte_199A38 times word
+/* 04CE57 in PrepareShipInfoUnit_4CB1E: word_199A39 of the combat record 199A12 - the crew table by level byte_199A38 times word
    table 23CF08 by size byte_199A37; with byte_199CB4 only the crew value + byte 23E2B2 for special 13 */
 void Hook150_1E84FB(void)
 {
@@ -1741,15 +1741,15 @@ unsigned int Hook150_1E0238(uint8_t *a1, int a2)
 }
 
 //----- (001E3D80) --------------------------------------------------------
-/* byte 1E3D7F = 1 during sub_568EB */
+/* byte 1E3D7F = 1 during GetBestWeapon_568EB */
 int16_t Hook150_1E3D80(int a1)
 {
   int16_t r;
 
   if ( !g_orion150 )
-    return sub_568EB(a1);
+    return GetBestWeapon_568EB(a1);
   *ECODE150(0x1E3D7F) = 1;
-  r = sub_568EB(a1);
+  r = GetBestWeapon_568EB(a1);
   *ECODE150(0x1E3D7F) = 0;
   return r;
 }
@@ -2113,7 +2113,7 @@ void Hook150_1E1FF4(int a1, int a2, int a3, int *var)
 }
 
 //----- (001E20C4) --------------------------------------------------------
-/* 3FADF in sub_3FA61 before sub_3F5F1: [ebp-4] = a2 * 20 (v16), [ebp-10h] = a3 * 20, [ebp-14h] = byte +23h of
+/* 3FADF in sub_3FA61 before GetDirection16_3F5F1: [ebp-4] = a2 * 20 (v16), [ebp-10h] = a3 * 20, [ebp-14h] = byte +23h of
    record a1; sub_3EAA5(a1, &[ebp-4], &[ebp-10h], &[ebp-14h]) == 1 -> word_1998DA = 1 and dword 1E20BF =
    word [ebp-14h]; [ebp-14h] is set back to 313 * a1 afterwards (v14) */
 void Hook150_1E20C4(int a1, int a2, int a3, int16_t *v16)

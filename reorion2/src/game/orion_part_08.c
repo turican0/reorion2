@@ -533,7 +533,7 @@ LABEL_22:
         {
           DeactivateHelpList_1196F7();
           v37 = sub_78013(word_1999FC + word_19C186);
-          sub_31F25(v37);
+          ShipInfoScreen_31F25(v37);
           sub_6F280();
           byte_199F28 = 1;
         }
@@ -690,7 +690,7 @@ void sub_896A7( int a1, int a2)
   for ( i = 0; i < word_1999F8 && !v12; ++i )
   {
     v3 = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * i]));
-    v4 = (int16_t *)sub_A0D78(v3, 0);
+    v4 = (int16_t *)LoadFleetIcon_A0D78(v3, 0);
     v5 = v4;
     if ( word_1844CC == 1 )
     {
@@ -8774,7 +8774,7 @@ char sub_91F14(char *a1, int a2, int a3, char *a4, int a5, int a6, int a7)
   int v23; // [esp+78h] [ebp-4h]
 
   a7 = (int8_t)a7;   /* wave 185: the stack byte arg_8 is read as a byte */
-  sub_6FCAB();
+  SaveHelpList_6FCAB();
   SaveAutoFunction_119226();
   sub_6FB5E();
   v23 = 0;
@@ -8894,7 +8894,7 @@ LABEL_29:
   ReleaseBlock_1113CC(mainPool_192ED4, v9);
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
-  sub_6FCCE();
+  RestoreHelpList_6FCCE();
   RestoreAutoFunction_11924F();
   word_19994C = 1;
   return v12;

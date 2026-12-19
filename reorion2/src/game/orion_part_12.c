@@ -5507,7 +5507,7 @@ int DrawEmpireSummary_C26F4()
       val += *(int32_t *)(base + 0x1EB);
       if ( mode != 1 )
       {
-        int cost = sub_E1E96((int)(intptr_t)base, *(uint8_t *)(base + 0x321));
+        int cost = GetResearchFieldCost_E1E96((int)(intptr_t)base, *(uint8_t *)(base + 0x321));
         val = mode == 4 ? cost - val : 2 * cost - val;
       }
     }

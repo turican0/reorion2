@@ -532,7 +532,7 @@ void sub_10DB17(int a1, int a2, unsigned int a3)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
   v7[0] = word_17A3A0;
-  v3 = sub_10F7A1(a3, currentPlayer_19999C);
+  v3 = GetTechNameWithLevel_10F7A1(a3, currentPlayer_19999C);
   v4 = (char *)v7 - 1;   /* vlna 124: cil je sousedni buffer v7, ne &v6 */
   do
     ++v4;
@@ -1602,7 +1602,7 @@ int sub_10F089(int a1, int a2)
         v11 = (int16_t)v31;
         v12 = currentPlayer_19999C;
         v13 = sub_1032FB((int16_t)v31);
-        strcpy(v28, sub_10F7A1(v13, v12));
+        strcpy(v28, GetTechNameWithLevel_10F7A1(v13, v12));
         *(_WORD *)(v21 + 382) = sub_1032FB(v11);
         v14 = AddHiddenField_11438B(
                 *(_WORD *)v21,
@@ -1623,7 +1623,7 @@ int sub_10F089(int a1, int a2)
           v1 = *(int16_t *)((char *)word_17D90E + 23 * (uint16_t)v31 + 2 * (uint16_t)v30);
           if ( *(_BYTE *)(curPlayerPtr_192BD8 + v1 + 279) == 1 )
           {
-            v2 = sub_10F7A1(v1, currentPlayer_19999C);
+            v2 = GetTechNameWithLevel_10F7A1(v1, currentPlayer_19999C);
             v3 = v33;
             strcpy(&v25[64 * v33], v2);
             v4 = 2 * v3 + v21;
@@ -1652,7 +1652,7 @@ int sub_10F089(int a1, int a2)
       }
       v15 = v31;
       *(_WORD *)(v21 + 81) = v31;
-      v16 = sub_E1E96(curPlayerPtr_192BD8, v15) - v20;
+      v16 = GetResearchFieldCost_E1E96(curPlayerPtr_192BD8, v15) - v20;
       *(_DWORD *)(v21 + 83) = v16;
       if ( v16 < 0 )
         *(_DWORD *)(v21 + 83) = 0;
@@ -1850,7 +1850,7 @@ void DrawResearchCost_10F62F(int a1, int a2)
   v2 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v11);
   v12 = LbxReloadRecords_126BDD((int)v11, 0, (int)v2, a2, 1u, 1403);
-  v3 = sub_E1E96((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, *(int16_t *)((char *)&word_17E07F + 13 * a2));
+  v3 = GetResearchFieldCost_E1E96((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, *(int16_t *)((char *)&word_17E07F + 13 * a2));
   LoadLbxMessage_249F9(aBilltextLbx_3, 61, v9, 80);
   itoa(v3, v10, 10, 80);
   v4 = (char *)v9 - 1;   /* vlna 124: cil je sousedni buffer v9, ne &v8 */
@@ -1911,7 +1911,7 @@ char *sub_10F772( int a1)
 
 
 //----- (0010F7A1) --------------------------------------------------------
-char *sub_10F7A1( int a1, int a2)
+char *GetTechNameWithLevel_10F7A1( int a1, int a2)
 {
   int16_t v3; // dx
   char *v4; // edi

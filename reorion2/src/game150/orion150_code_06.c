@@ -349,7 +349,7 @@ uint16_t sub_1E8587(unsigned int a1)
   int v7; // edx
 
   a1 = (uint16_t)a1;
-  v1 = dword_192B14 + 26 * a1;
+  v1 = combatMissiles_192B14 + 26 * a1;
   result = *(_WORD *)(v1 + 15);
   if ( *(_BYTE *)&unk_23F0E7 != 1 )
   {
@@ -650,7 +650,7 @@ int16_t sub_1E89BF(int a1)
 {
   int i; // edx
 
-  for ( i = a1; *(_BYTE *)(i + 8); i = dword_192B14 + 26 * *(int16_t *)(i + 6) )
+  for ( i = a1; *(_BYTE *)(i + 8); i = combatMissiles_192B14 + 26 * *(int16_t *)(i + 6) )
     ;
   return *(_WORD *)(i + 6);
 }
@@ -1358,7 +1358,7 @@ int sub_1E9557(int a1, int a2, int a3, int a4)
       return -1;
     v4 = dword_23CF1C[3];
 LABEL_6:
-    v5 = dword_192B14 + 26 * a2;
+    v5 = combatMissiles_192B14 + 26 * a2;
     v6 = *(int16_t *)(v5 + 11);
     v7 = *(int16_t *)(v5 + 9);
     v12 = combatUnits_192864 + 313 * a1;
@@ -2321,7 +2321,7 @@ char sub_1EA36F(int a1, int a2)
 
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v4 = (int16_t *)(dword_192B14 + 26 * a2);
+  v4 = (int16_t *)(combatMissiles_192B14 + 26 * a2);
   v3 = v4;
   LOWORD(v4) = *v4;
   if ( (int16_t)v4 <= 20 )
@@ -2971,8 +2971,8 @@ void sub_1EAE8B(unsigned int a1)
   v1 = a1;
   if ( word_1998F6 )
   {
-    v2 = dword_192B14;
-    v3 = dword_192B14 + 26 * v1;
+    v2 = combatMissiles_192B14;
+    v3 = combatMissiles_192B14 + 26 * v1;
     if ( *(int16_t *)v3 <= 0 )
       return;
     v4 = v2 + 7800;
@@ -2992,7 +2992,7 @@ void sub_1EAE8B(unsigned int a1)
     }
     *(_WORD *)(v2 + 15) += *(_WORD *)(v3 + 15);
   }
-  sub_3BC80(v1);
+  RemoveMissile_3BC80(v1);
 }
 // 1998F6: using guessed type int16_t word_1998F6;
 // 23DD99: using guessed type _BYTE byte_23DD99[3];

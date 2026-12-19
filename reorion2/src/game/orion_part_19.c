@@ -2904,7 +2904,7 @@ int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
 
 
 //----- (00121199) --------------------------------------------------------
-int sub_121199(int a1, int a2, int a3, int a4)
+int PrintNumberCentered_121199(int a1, int a2, int a3, int a4)
 {
   _BYTE v5[12]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+Ch] [ebp-10h]

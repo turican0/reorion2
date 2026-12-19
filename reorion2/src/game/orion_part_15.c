@@ -752,7 +752,7 @@ void sub_E65F8( int a1)
 
 
 //----- (000E67F6) --------------------------------------------------------
-void sub_E67F6()
+void UpdateAIPlayers_E67F6()
 {
   int16_t v0; // dx
 
@@ -1603,7 +1603,7 @@ int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5)
             if ( *(_BYTE *)(v8 + 6) || *(_BYTE *)(v8 + 7) )
             {
               v23 = 129;
-              v9 = (uint16_t)sub_5EF17((int)(v6 - ships_197F9C) / 129, v7);   /* wave 181: movzx eax, ax */
+              v9 = (uint16_t)CalcShipFirepowerVsShields_5EF17((int)(v6 - ships_197F9C) / 129, v7);   /* wave 181: movzx eax, ax */
               a2[v7] += v9;
             }
           }
@@ -1619,7 +1619,7 @@ int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5)
             v23 = 2 * v19;
             if ( (((int)*(uint16_t *)(2 * v19 + dword_1AA3AC) >> i) & 1) == 0 )
             {
-              v11 = (uint16_t)sub_5EF17(v21, i);   /* wave 181: movzx eax, ax */
+              v11 = (uint16_t)CalcShipFirepowerVsShields_5EF17(v21, i);   /* wave 181: movzx eax, ax */
               a2[i] += v11;
             }
           }
@@ -1637,7 +1637,7 @@ int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5)
       {
         v23 = 129;
         v13 = (_DWORD *)(v17 + 4 * (char)v6[99]);
-        v5 = sub_5EF17((int)(v6 - ships_197F9C) / 129, a5);   /* wave 181: movzx eax, ax */
+        v5 = CalcShipFirepowerVsShields_5EF17((int)(v6 - ships_197F9C) / 129, a5);   /* wave 181: movzx eax, ax */
         *v13 += (uint16_t)v5;
       }
     }
@@ -2824,7 +2824,7 @@ LABEL_AI:   /* E8DFE: an AI attacker */
     if ( v19 )
     {
       *(_BYTE *)(stars_19306C + 113 * v8 + v7 + 103) = v6 + 8;
-      sub_524FB(v7, v6);
+      MakePeace_524FB(v7, v6);
       goto LABEL_91B8;
     }
     if ( v20 )
@@ -7439,7 +7439,7 @@ void sub_EE0B0(int a1, int a2)
             if ( v18[--v14] )
             {
               v25 = dword_1AA3F0 + v19;
-              v15 = (uint16_t)sub_5EF17(v12, v14);   /* wave 181: movzx eax, ax */
+              v15 = (uint16_t)CalcShipFirepowerVsShields_5EF17(v12, v14);   /* wave 181: movzx eax, ax */
               *(_DWORD *)v25 += v15;
             }
           }
@@ -12528,9 +12528,9 @@ LABEL_19:
 int sub_F53CB()
 {
   byte_1AAE9F = 1;
-  return sub_F53D7(30);
+  return InitNetScreenState_F53D7(30);
 }
-// F53D7: using guessed type int sub_F53D7(_DWORD);
+// F53D7: using guessed type int InitNetScreenState_F53D7(_DWORD);
 // 1AAE9F: using guessed type char byte_1AAE9F;
 
 

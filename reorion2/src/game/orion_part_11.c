@@ -8158,7 +8158,7 @@ LABEL_15:
     sub_137D86(dword_19F7CC, (int)v10, 1, 31);
     for ( i = 192; i < 256; ++i )
     {
-      v8 = sub_133DE1(i);
+      v8 = GetRemapColor_133DE1(i);
       v9 = i;
       sub_13719F(dword_19F7CC, v9, v8);
     }

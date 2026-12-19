@@ -1702,7 +1702,7 @@ LABEL_19:
       if ( v17 == 1 )
       {
         DeactivateHelpList_1196F7();
-        sub_31F25(*(_WORD *)(dword_192B24 + 13 * v78 + 11));
+        ShipInfoScreen_31F25(*(_WORD *)(dword_192B24 + 13 * v78 + 11));
         sub_6F88F(word_19992C);
         byte_199EFE = 1;
       }
@@ -4028,7 +4028,7 @@ void DrawShipDetails_7670E( int a1)
   strcpy(v62, GetHString_7A990(0x96u));
   strcpy(v63, GetHString_7A990(0x97u));
   strcpy(v64, GetHString_7A990(0x98u));
-  sub_54E5B(v71, &v78, &v77, &v73);
+  CalcShipCombatRatings_54E5B(v71, &v78, &v77, &v73);
   if ( v84 || v86 || v85 )
   {
     v1 = *(_BYTE *)(ships_197F9C + 129 * v59 + 17);

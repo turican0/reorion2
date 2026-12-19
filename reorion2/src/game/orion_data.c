@@ -1505,8 +1505,8 @@ int (*dword_1A11BC)(void); // weak
 // dalsi tri bajty samostatne globaly a bajty 4..7 patrily uz `dword_1A1260`,
 // takze se osmibajtove cteni skladalo ze smeti -> TEXT MEL SPATNOU BARVU
 // (popisky v NEW GAME vychazely ruzove, index palety 161, misto zelene 123).
-// Ze jde o souvislou tabulku, potvrzuje i sub_31F25 (orion_part_02.c), ktere
-// tech osm bajtu plni po sobe volanimi sub_133DE1.
+// Ze jde o souvislou tabulku, potvrzuje i ShipInfoScreen_31F25 (orion_part_02.c), ktere
+// tech osm bajtu plni po sobe volanimi GetRemapColor_133DE1.
 // Zbytek bloku (0x1A1260..0x1A1274) je tabulka ukazatelu z vlny 58.
 // dword_1A1260 je ted makro do colorBlock_1A125C (vlna 66).
 // PORT (wave 24): Hex-Rays declared this as a single-byte placeholder
@@ -1541,9 +1541,9 @@ int (*dword_1A11BC)(void); // weak
 int (*dword_1A722C[2])(void); // weak
 // PORT (wave 23b, x64 fix): these six hold ADDRESSES of local stack buffers
 // from sub_104C31's "edit field" parser context (orion_part_17.c ~1300-1353:
-// dword_1ACF14=&v19, dword_1ACF08=v15, dword_1ACF00=v16, dword_1ACEFC/1ACF04
+// fmtTextState_1ACF14=&v19, dword_1ACF08=v15, dword_1ACF00=v16, dword_1ACEFC/1ACF04
 // =v18, dword_1ACF0C=&v17), then read back byte-offset-into-struct style
-// (`*(WORD*)(dword_1ACF14+N)`) by dozens of functions across the whole file.
+// (`*(WORD*)(fmtTextState_1ACF14+N)`) by dozens of functions across the whole file.
 // Declared `int` they truncated a real 64-bit stack address on x64 (the
 // stack, unlike the LAA:NO-constrained heap, is NOT guaranteed under 4GB) -
 // crashed in sub_12760B reading through a garbage (sign-extended -1) pointer.
@@ -1555,7 +1555,7 @@ intptr_t dword_1ACF04; // weak
 intptr_t dword_1ACF08; // weak
 intptr_t dword_1ACF0C; // weak
 intptr_t dword_1ACF10; // weak
-intptr_t dword_1ACF14; // weak
+intptr_t fmtTextState_1ACF14; // weak
 int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD); // weak
    /* vlna 122: barevna rampa (v obrazu neinicializovana) */
    /* vlna 122: barevna rampa (v obrazu neinicializovana) */

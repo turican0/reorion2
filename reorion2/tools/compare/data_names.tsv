@@ -20,6 +20,7 @@ word_18FF78	textBuffer_18FF78
 dword_192680	netScreenState_192680
 dword_1927A8	shipDesignState_1927A8
 dword_192864	combatUnits_192864
+dword_192B14	combatMissiles_192B14
 dword_192B18	colonies_192B18
 dword_192BD8	curPlayerPtr_192BD8
 dword_192ED4	mainPool_192ED4
@@ -72,9 +73,13 @@ byte_199CB2	galaxySize_199CB2
 byte_199CB3	galaxyAge_199CB3
 byte_199F19	lastScreen_199F19
 byte_199F3A	gameMode_199F3A
+word_19A0E4	nextCouncilStardate_19A0E4
 byte_19A64A	diplomacyText_19A64A
 word_19AA40	diplomacyMessageId_19AA40
 byte_19AA66	diplomacyPartner_19AA66
+dword_19BC8C	savedHelpList_19BC8C
+word_19BEB6	savedHelpListActive_19BEB6
+word_19BEB8	savedHelpListCount_19BEB8
 byte_19BFE8	monthNames_19BFE8
 dword_19C7C0	scoreScreenState_19C7C0
 dword_19F7A8	curColony_19F7A8
@@ -88,6 +93,7 @@ byte_1AB069	audienceRequests_1AB069
 byte_1AB510	rStringsData_1AB510
 word_1ACEB8	textBlockHeight_1ACEB8
 word_1ACEBA	textBlockWidth_1ACEBA
+dword_1ACF14	fmtTextState_1ACF14
 dword_1B0838	helpList_1B0838
 dword_1B0840	autoFunction_1B0840
 dword_1B0844	savedAutoFunction_1B0844

@@ -1104,7 +1104,7 @@ LABEL_1:
           *(_DWORD *)(a1 - 76) = *(_DWORD *)(a1 - 72);
           *(_DWORD *)(a1 - 108) = a2;
           sub_3A0B9(0, 0);
-          v23 = (_WORD *)(dword_192B14 + 26 * *(_DWORD *)(a1 - 108));
+          v23 = (_WORD *)(combatMissiles_192B14 + 26 * *(_DWORD *)(a1 - 108));
           if ( *(int16_t *)((char *)v23 + 15) <= 0 || !*v23 )
             *(_DWORD *)(a1 - 16) = 0;
           v24 = *(_DWORD *)(a1 - 76);

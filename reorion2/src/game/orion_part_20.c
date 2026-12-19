@@ -4413,7 +4413,7 @@ int sub_133D16(int a1, int a2)
 
 
 //----- (00133DE1) --------------------------------------------------------
-char sub_133DE1( unsigned int a1)
+char GetRemapColor_133DE1( unsigned int a1)
 {
   return byte_1BC79C[a1];
 }

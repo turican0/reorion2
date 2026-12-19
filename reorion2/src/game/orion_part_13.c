@@ -3337,9 +3337,9 @@ void sub_C9C3D(int a1, int a2, int a3, int a4)
     CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
   }
-  sub_121199((int16_t)(popupX_1A123A + 32), (int16_t)(popupY_1A123C + 132), word_1A1236, a4);
-  sub_121199((int16_t)(popupX_1A123A + 145), (int16_t)(popupY_1A123C + 130), word_1A1234, a4);
-  sub_121199((int16_t)(popupX_1A123A + 257), (int16_t)(popupY_1A123C + 132), word_1A1232, a4);
+  PrintNumberCentered_121199((int16_t)(popupX_1A123A + 32), (int16_t)(popupY_1A123C + 132), word_1A1236, a4);
+  PrintNumberCentered_121199((int16_t)(popupX_1A123A + 145), (int16_t)(popupY_1A123C + 130), word_1A1234, a4);
+  PrintNumberCentered_121199((int16_t)(popupX_1A123A + 257), (int16_t)(popupY_1A123C + 132), word_1A1232, a4);
   v4 = 207 * (word_1A1234 - word_1A1236) / (word_1A1232 - word_1A1236) + 37;
   DrawLine_134D2D(
     (int16_t)(v4 + popupX_1A123A),
@@ -11403,12 +11403,12 @@ void sub_D3D34(int a1, int a2)
             {
               v164 = (int16_t)a2;
               v165 = (int16_t)v255;
-              v11 = sub_5EF17((int16_t)v255, a2);   /* wave 181: asm 0xD4181 mov edx, eax */
+              v11 = CalcShipFirepowerVsShields_5EF17((int16_t)v255, a2);   /* wave 181: asm 0xD4181 mov edx, eax */
               v207 = 16 * (int16_t)v255;
               v12 = (_WORD *)(v158 + v207 + dword_1AA1DC);
               *v12 = v11;
               *(_DWORD *)(v222 + v166 + dword_1AA204 + 26) += (uint16_t)*v12;
-              v13 = sub_5EF09(v165, v164);   /* wave 181: asm 0xD41C6 mov edx, eax */
+              v13 = CalcShipRawFirepower_5EF09(v165, v164);   /* wave 181: asm 0xD41C6 mov edx, eax */
               *(_WORD *)(v158 + v207 + dword_1AA1F4) = v13;
               v4 = dword_1AA1FC + 8 * v165;
               v14 = sub_5F379(v165, v4);

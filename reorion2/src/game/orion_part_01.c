@@ -1091,7 +1091,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   fread(&byte_1AB50F, 1, 1, v10);
   fread(&byte_1AB50E, 1, 1, v10);
   fread(&word_19A0E2, 2, 1, v10);
-  v33 = fread(&word_19A0E4, 2, 1, v10);
+  v33 = fread(&nextCouncilStardate_19A0E4, 2, 1, v10);
   ServiceAudioTick_FE8BE(v33, 2, 1, (int16_t *)0xFBF4);
   fread(&unk_19994A, 2, 1, v10);
   fread(&unk_1999B6, 2, 1, v10);
@@ -1213,7 +1213,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
 // 199F0D: using guessed type char byte_199F0D;
 // 199F3A: using guessed type char gameMode_199F3A;
 // 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t word_19A0E4;
+// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 // 19ACE8: using guessed type int dword_19ACE8;
 // 19ACEC: using guessed type int16_t word_19ACEC;
 // 1AB502: using guessed type int16_t word_1AB502;
@@ -1341,7 +1341,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
     v22 = fwrite(&byte_1AB50E, 1, 1, v7);
     ServiceAudioTick_FE8BE(v22, 1, 1, v7);
     fwrite(&word_19A0E2, 2, 1, v7);
-    fwrite(&word_19A0E4, 2, 1, v7);
+    fwrite(&nextCouncilStardate_19A0E4, 2, 1, v7);
     fwrite(&unk_19994A, 2, 1, v7);
     fwrite(&unk_1999B6, 2, 1, v7);
     fwrite(&word_1999E4, 2, 1, v7);
@@ -1413,7 +1413,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
 // 199F0D: using guessed type char byte_199F0D;
 // 199F3A: using guessed type char gameMode_199F3A;
 // 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t word_19A0E4;
+// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 // 19ACE8: using guessed type int dword_19ACE8;
 // 19ACEC: using guessed type int16_t word_19ACEC;
 // 1AB502: using guessed type int16_t word_1AB502;
@@ -3044,7 +3044,7 @@ int16_t ProcessTurn_136B3(
     v8 = sub_CFCB6(0, a1, a3, a5);
     sub_D6F67(v8, a5);
     sub_DBB29(a5);
-    sub_E67F6();
+    UpdateAIPlayers_E67F6();
     sub_DCA69();
     DestroyScrappedShips_EDF92((uint16_t)a5);
     sub_FD81C();
@@ -3076,7 +3076,7 @@ int16_t ProcessTurn_136B3(
   v8 = sub_CFCB6(0, a1, a3, a5);
   sub_D6F67(v8, a5);
   sub_DBB29(a5);
-  sub_E67F6();
+  UpdateAIPlayers_E67F6();
   sub_DCA69();
   DestroyScrappedShips_EDF92((uint16_t)a5);
   sub_FD81C();
@@ -3094,7 +3094,7 @@ int16_t ProcessTurn_136B3(
   v10 = RecalculateAllColonies_E2B31(v10, (uint16_t)a5);   /* 1376F */
   sub_E4F49(a5);   /* wave 181: asm order - after RecalculateAllColonies_E2B31, not after sub_10192B */
 LABEL_E5097:
-  sub_E5097();
+  UpdateStarFleetPresence_E5097();
   v11 = sub_FF212();
   RecalculateAllColonies_E2B31(v11, (uint16_t)a5);
   sub_10011B();
@@ -3109,7 +3109,7 @@ LABEL_E5097:
   sub_4EB06();
   sub_4DAB2();
   if ( !gameMode_199F3A && !byte_1ACE74 )
-    sub_168AF(a5);
+    CheckCouncilMeeting_168AF(a5);
   for ( i = 0; i < numPlayers_199998; ++i )
     RollLeaderOffer_97A66(i);
   sub_EF827();
@@ -5309,7 +5309,7 @@ void CouncilVoteDialog_1633C()
   }
   while ( (int16_t)v3 < 4 );
   LoadLbxMessage_249F9(aJimtextLbx, 23, v13, 45);
-  sub_24E08(v13, word_19A0D4, 45);
+  DecodeMessageSimple_24E08(v13, word_19A0D4, 45);
   if ( (uint8_t)byte_19A0D8[0] == currentPlayer_19999C )
     LoadLbxMessage_249F9(aJimtextLbx, 24, v10, 25);
   else
@@ -5362,7 +5362,7 @@ LABEL_21:
   DeactivateAutoFunction_119281();
   byte_19A0DA = -1;
 }
-// 24E08: using guessed type int sub_24E08(_DWORD, _DWORD, _DWORD);
+// 24E08: using guessed type int DecodeMessageSimple_24E08(_DWORD, _DWORD, _DWORD);
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 178A24: using guessed type char byte_178A24;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -5493,7 +5493,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
 
 
 //----- (000168AF) --------------------------------------------------------
-int sub_168AF(int16_t *a1)
+int CheckCouncilMeeting_168AF(int16_t *a1)
 {
   int16_t v1; // dx
   int16_t v2; // bx
@@ -5515,7 +5515,7 @@ int sub_168AF(int16_t *a1)
       ++v2;
   }
   result = stardate_192FD8 - 35000;
-  if ( stardate_192FD8 - 35000 >= 25 && (result >= word_19A0E4 || !word_19A0E2) && v1 > 2 )
+  if ( stardate_192FD8 - 35000 >= 25 && (result >= nextCouncilStardate_19A0E4 || !word_19A0E2) && v1 > 2 )
   {
     result = numStars_19999A / 2;
     if ( v2 >= result )
@@ -5523,7 +5523,7 @@ int sub_168AF(int16_t *a1)
       CouncilScreen_15239(a1);
       LOWORD(v6) = stardate_192FD8;
       result = v6 - 34975;
-      word_19A0E4 = result;
+      nextCouncilStardate_19A0E4 = result;
     }
   }
   return result;
@@ -5534,7 +5534,7 @@ int sub_168AF(int16_t *a1)
 // 199998: using guessed type int16_t numPlayers_199998;
 // 19999A: using guessed type int16_t numStars_19999A;
 // 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t word_19A0E4;
+// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 
 
 //----- (0001695A) --------------------------------------------------------
@@ -6060,9 +6060,9 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
           diplomacyText_19A64A = byte_178A64;
           word_19AA36 = -1;
           a4 = (int16_t *)sub_19997(a1, a2, 3u);
-          sub_524C3(a1, a2);
+          LowerRelations_524C3(a1, a2);
           if ( (_WORD)a4 == 1 )
-            sub_524FB(a1, a2);
+            MakePeace_524FB(a1, a2);
           break;
         case 2u:
           v19 = ConfirmDeclareWar_179F4(a1, a2, a4);
@@ -6357,7 +6357,7 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
       sub_536BC(v6, v5, &diplomacyMessageId_19AA40);
     }
     DeclareWar_51078(v6, v5);
-    sub_524C3(v6, v5);
+    LowerRelations_524C3(v6, v5);
   }
   return v1;
 }
@@ -6523,7 +6523,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
     case 0u:
       word_19AA36 = -1;
       v7 = sub_19997(a1, a2, 7u);
-      sub_524C3(a1, a2);
+      LowerRelations_524C3(a1, a2);
       *(_WORD *)(2 * a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1695) -= 20;
       if ( v7 == 1 )
         sub_5223F(a1, a2);
@@ -6531,7 +6531,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
     case 1u:
       word_19AA36 = -1;
       v7 = sub_19997(a1, a2, 8u);
-      sub_524C3(a1, a2);
+      LowerRelations_524C3(a1, a2);
       *(_WORD *)(2 * a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1695) -= 20;
       if ( v7 == 1 )
         sub_52150(a1, a2);
@@ -6539,16 +6539,16 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
     case 2u:
       word_19AA36 = -1;
       v7 = sub_19997(a1, a2, 3u);
-      sub_524C3(a1, a2);
+      LowerRelations_524C3(a1, a2);
       v12 = 3753 * a1;
       *(_WORD *)(2 * a2 + v12 + (uint8_t*)players_197F98 + 1727) -= 20;
       if ( v7 == 1 )
-        sub_524FB(a1, a2);
+        MakePeace_524FB(a1, a2);
       break;
     case 3u:
       word_19AA36 = -1;
       v7 = sub_19997(a1, a2, 1u);
-      sub_524C3(a1, a2);
+      LowerRelations_524C3(a1, a2);
       *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 2 * a2 + 1679) -= 20;
       if ( v7 == 1 )
       {
@@ -6560,7 +6560,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
     case 4u:
       word_19AA36 = -1;
       v7 = sub_19997(a1, a2, 2u);
-      sub_524C3(a1, a2);
+      LowerRelations_524C3(a1, a2);
       *(_WORD *)(3753 * a1 + (uint8_t*)players_197F98 + 2 * a2 + 1679) -= 20;
       if ( v7 == 1 )
       {
@@ -7228,7 +7228,7 @@ void sub_18B79(int a1, int a2)
     sub_1B5B8(p1, p2, item, type, 0, 0, &accepted);
   else
     sub_539D9(p1, p2, type, item, &accepted, (_WORD *)&diplomacyMessageId_19AA40);
-  sub_524C3(p1, p2);
+  LowerRelations_524C3(p1, p2);
   if ( type != 5 && accepted == 1 )
     sub_1B487(p1, p2, item, type, ediArg);   /* 19195 */
 }
@@ -7748,7 +7748,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
     {
       item = (uint8_t)a4[off + si];
       row = si + e;
-      sprintf(&byte_19A744[50 * row], "  %s", sub_10F7A1(item, (int16_t)a1));
+      sprintf(&byte_19A744[50 * row], "  %s", GetTechNameWithLevel_10F7A1(item, (int16_t)a1));
       ids[row] = item;
     }
     if ( next != -1 )
@@ -7825,7 +7825,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   v4 = GetPopulationAtStar_E5B69(a2, selectedStar_199960);   /* 1A291 mov word_192A42, ax */
   word_19AA42 = v4;
   LoadLbxMessage_249F9(aJimtext2Lbx, 56, (char *)dword_19A2AC, 30);
-  sub_24E08((char *)dword_19A2AC, word_19AA42, 30);
+  DecodeMessageSimple_24E08((char *)dword_19A2AC, word_19AA42, 30);
   LoadLbxMessage_249F9(aJimtext2Lbx, 58, (char *)dword_19A2C8, 35);
   v5 = 0;
   sub_24E27((char *)(intptr_t)dword_19A2C8, selectedStar_199960, 35);
@@ -7858,7 +7858,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
     return -1;
   return result;
 }
-// 24E08: using guessed type int sub_24E08(_DWORD, _DWORD, _DWORD);
+// 24E08: using guessed type int DecodeMessageSimple_24E08(_DWORD, _DWORD, _DWORD);
 // 178A64: using guessed type char byte_178A64;
 // 182ACE: using guessed type char byte_182ACE;
 // 192ED0: using guessed type int dword_192ED0;
@@ -8343,7 +8343,7 @@ LABEL_85:
         if ( (uint16_t)diplomacyMessageId_19AA40 > 0x53u )
         {
           sub_1AEB5(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
-          sub_524FB(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
+          MakePeace_524FB(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
           v15 = (uint8_t)diplomacyPartner_19AA66;
           sub_1ABBE(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
           goto LABEL_85;
@@ -8375,7 +8375,7 @@ LABEL_84:
         sub_1AEB5((uint8_t)diplomacyPartner_19AA66, currentPlayer_19999C);
       }
       v15 = (uint8_t)diplomacyPartner_19AA66;
-      sub_524FB(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
+      MakePeace_524FB(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
       goto LABEL_85;
     }
     v15 = currentPlayer_19999C;
@@ -9204,12 +9204,12 @@ int sub_1BD5B( int a1, int a2)
     if ( v4 > 8 )
       v4 = 8;
     for ( v_cx = 0; v_cx < v4; ++v_cx )
-      sprintf(&v1FC[40 * v_cx], "  %s", sub_10F7A1(v44[v_cx], currentPlayer_19999C));
+      sprintf(&v1FC[40 * v_cx], "  %s", GetTechNameWithLevel_10F7A1(v44[v_cx], currentPlayer_19999C));
     v8 = DiplomacyChoiceList_19DE8(v4, (int)(intptr_t)v1FC, 1, dword_19A198);
     if ( (int16_t)v8 != -1 )
     {
       v10 = v44[(int16_t)v8];
-      sprintf(v1FC, "  %s", sub_10F7A1(v44[(int16_t)v8], v200));
+      sprintf(v1FC, "  %s", GetTechNameWithLevel_10F7A1(v44[(int16_t)v8], v200));
       if ( gameMode_199F3A == 1 )
       {
         OpenDiplomatAnimation_1B881(v200);
@@ -9430,7 +9430,7 @@ LABEL_19:
       word_19AA42 = v14;
       LoadLbxMessage_249F9(aJimtext2Lbx, 56, (char *)dword_19A2AC, 30);
       v8 = 35;
-      sub_24E08((char *)dword_19A2AC, word_19AA42, 30);
+      DecodeMessageSimple_24E08((char *)dword_19A2AC, word_19AA42, 30);
       LoadLbxMessage_249F9(aJimtext2Lbx, 58, (char *)dword_19A2C8, 35);
       v9 = 35;
       v10 = selectedStar_199960;
@@ -9484,7 +9484,7 @@ LABEL_20:
   dword_192ED0 = v19;
   return v23;
 }
-// 24E08: using guessed type int sub_24E08(_DWORD, _DWORD, _DWORD);
+// 24E08: using guessed type int DecodeMessageSimple_24E08(_DWORD, _DWORD, _DWORD);
 // 178A64: using guessed type char byte_178A64;
 // 182ACE: using guessed type char byte_182ACE;
 // 192ED0: using guessed type int dword_192ED0;
@@ -9850,7 +9850,7 @@ LABEL_25:
     if ( *(_BYTE *)(v20 + (uint8_t*)players_197F98 + 40) != 100 )
     {
       sub_26D19(v24, v22, &word_19AA4C, (int)byte_19A2DC, (int)byte_19A3B0);
-      sub_524C3(v24, v22);
+      LowerRelations_524C3(v24, v22);
       *(_WORD *)(v48 + (uint8_t*)players_197F98 + 2 * (int16_t)v22 + 1711) -= 20;
     }
   }
@@ -10245,7 +10245,7 @@ LABEL_30:
       case 0x89:
         a24[(int16_t)outlen] = 0;
         v36 = a24;
-        v42 = sub_10F7A1(*(uint8_t *)(a26 + 3753 * a25 + (uint8_t*)players_197F98 + 1967), a25);
+        v42 = GetTechNameWithLevel_10F7A1(*(uint8_t *)(a26 + 3753 * a25 + (uint8_t*)players_197F98 + 1967), a25);
 LABEL_35:
         v37 = v42;
         goto LABEL_90;
@@ -10332,13 +10332,13 @@ LABEL_64:
             v53 = 5;
           else
             v53 = 10;
-          sub_24E08(tmp52, v53, 40);
+          DecodeMessageSimple_24E08(tmp52, v53, 40);
           goto LABEL_80;
         }
         if ( *(_BYTE *)(v52 + 1895) )
         {
           v45 = a24;
-          v46 = sub_10F7A1(*(uint8_t *)(v52 + 1895), a25);
+          v46 = GetTechNameWithLevel_10F7A1(*(uint8_t *)(v52 + 1895), a25);
         }
         else
         {
@@ -10465,7 +10465,7 @@ LABEL_90:
 }
 #undef a28
 
-// 24E08: using guessed type int sub_24E08(_DWORD, _DWORD, _DWORD);
+// 24E08: using guessed type int DecodeMessageSimple_24E08(_DWORD, _DWORD, _DWORD);
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 17EB3D: using guessed type _UNKNOWN *off_17EB3D;
 // 192FD8: using guessed type int stardate_192FD8;
@@ -10894,7 +10894,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             goto LABEL_54;
           case 9:
             diplomacyMessageId_19AA40 = word_19AA36;
-            v22 = sub_10F7A1(word_19A192, (uint8_t)byte_19AA67);
+            v22 = GetTechNameWithLevel_10F7A1(word_19A192, (uint8_t)byte_19AA67);
             sprintf(v42, "  %s", v22);
             LoadLbxMessage_249F9(aJimtext2Lbx, 9, v44, 40);
             if ( (int16_t)DiplomacyChoiceList_19DE8(1, (int)v42, 1, (int)v44) == -1 )
@@ -11292,7 +11292,7 @@ char sub_1F17D()
   }
   else if ( (uint16_t)word_19AA4E <= 3u )
   {
-    sub_524FB((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
+    MakePeace_524FB((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);
   }
   else if ( (uint16_t)word_19AA4E >= 7u )
   {
@@ -11922,7 +11922,7 @@ void sub_1FFED()
           {
             if ( v3 <= 1u )
             {
-              sub_524FB(i, j);
+              MakePeace_524FB(i, j);
             }
             else if ( v3 == 2 )
             {

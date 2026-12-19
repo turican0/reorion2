@@ -3,7 +3,7 @@
 /* Adresni rozsah: 0xF53D7 - 0x102776  (200 funkci) */
 
 //----- (000F53D7) --------------------------------------------------------
-int sub_F53D7( int a1)
+int InitNetScreenState_F53D7( int a1)
 {
   int v2; // eax
   int v3; // edi
@@ -50,7 +50,7 @@ int sub_F54A0()
   int result; // eax
 
   byte_1AAE9F = 0;
-  sub_F53D7(31);
+  InitNetScreenState_F53D7(31);
   result = netScreenState_192680;
   *(_BYTE *)(netScreenState_192680 + 271) = 1;
   return result;
@@ -63,7 +63,7 @@ int sub_F54A0()
 void sub_F54BE()
 {
   byte_1AAE9F = 0;
-  sub_F53D7(25);
+  InitNetScreenState_F53D7(25);
 }
 // 1AAE9F: using guessed type char byte_1AAE9F;
 
@@ -72,7 +72,7 @@ void sub_F54BE()
 void sub_F54CF()
 {
   byte_1AAE9F = 1;   /* wave 184: F54D4 jmp F53D0 */
-  sub_F53D7(23);
+  InitNetScreenState_F53D7(23);
 }
 
 
@@ -84,7 +84,7 @@ void sub_F54D9()
   v0[0] = 0;
   byte_1AAE9F = 0;
   ClearFields_11C2F0();
-  sub_F53D7(26);
+  InitNetScreenState_F53D7(26);
   *(_BYTE *)(netScreenState_192680 + 271) = 0;
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v0, 11);
 }
@@ -97,7 +97,7 @@ void sub_F551B()
 {
   ClearFields_11C2F0();
   byte_1AAE9F = 1;   /* wave 184: F5525 jmp F53D0 */
-  sub_F53D7(24);
+  InitNetScreenState_F53D7(24);
 }
 
 
@@ -110,7 +110,7 @@ int sub_F552A()
 
   ClearFields_11C2F0();
   byte_1AAE9F = 1;
-  sub_F53D7(15);
+  InitNetScreenState_F53D7(15);
   v0 = mainPool_192ED4;
   *(_BYTE *)(netScreenState_192680 + 270) = 4;
   v1 = LbxReload_126AFD((int)aMultigmLbx, 16, v0);
@@ -1815,7 +1815,7 @@ void sub_F74CD( int a1, int a2, int a3)
   v29 += 1800;
   qmemcpy(v29, &word_19A0E2, 2u);
   v29 += 2;
-  qmemcpy(v29, &word_19A0E4, 2u);
+  qmemcpy(v29, &nextCouncilStardate_19A0E4, 2u);
   v29 += 2;
   qmemcpy(v29, &word_199174, 0x42u);
   v29 += 66;
@@ -1937,7 +1937,7 @@ void sub_F74CD( int a1, int a2, int a3)
 // 199CB5: using guessed type char byte_199CB5;
 // 199F0D: using guessed type char byte_199F0D;
 // 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t word_19A0E4;
+// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 // 19ACE8: using guessed type int dword_19ACE8;
 // 19ACEC: using guessed type int16_t word_19ACEC;
 // 1AAEA4: using guessed type int dword_1AAEA4;
@@ -2083,7 +2083,7 @@ char sub_F79F6(char *a1, int16_t *a2, int a3)
   ServiceAudioTick_FE8BE(numPlayers_199998, (int)v20, (int)v3, &word_19A0E2);
   qmemcpy(&word_19A0E2, v17, sizeof(word_19A0E2));
   v22 += 2;
-  qmemcpy(&word_19A0E4, v22, sizeof(word_19A0E4));
+  qmemcpy(&nextCouncilStardate_19A0E4, v22, sizeof(nextCouncilStardate_19A0E4));
   v22 += 2;
   qmemcpy(&word_199174, v22, 0x42u);
   v22 += 66;
@@ -2132,7 +2132,7 @@ char sub_F79F6(char *a1, int16_t *a2, int a3)
 // 199CB5: using guessed type char byte_199CB5;
 // 199F0D: using guessed type char byte_199F0D;
 // 19A0E2: using guessed type int16_t word_19A0E2;
-// 19A0E4: using guessed type int16_t word_19A0E4;
+// 19A0E4: using guessed type int16_t nextCouncilStardate_19A0E4;
 // 19ACE8: using guessed type int dword_19ACE8;
 // 19ACEC: using guessed type int16_t word_19ACEC;
 // 1AAEA4: using guessed type int dword_1AAEA4;

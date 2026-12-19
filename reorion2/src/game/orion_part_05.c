@@ -714,7 +714,7 @@ void sub_64B94(int a1, int a2, int a3)
     {
       v14 = v55;
       v15 = GetWeaponType_6EFEB(v55);
-      if ( sub_6EDAE(v14) )
+      if ( IsBeamWeapon_6EDAE(v14) )
       {
         v16 = (int16_t)v64;
         v17 = sub_6EE8E(currentPlayer_19999C, v14, 1, word_19B976, v47[(int16_t)v64], word_19B966);
@@ -1454,7 +1454,7 @@ void sub_65CFA()
   if ( word_19B964 != -1000 )
     sub_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_65F33);
   FlicDraw_12A478(word_19B96C, v0 + v1 + word_19B96E, dword_1927C8);
-  if ( word_19B972 > -1 && (v2 = sub_69529(word_19B972), sub_6EDAE(v2)) )
+  if ( word_19B972 > -1 && (v2 = sub_69529(word_19B972), IsBeamWeapon_6EDAE(v2)) )
     sub_65C32(word_19B96C, v0 + v1 + word_19B96E);
   else
     sub_65A2B(word_19B96C, (int16_t)(v0 + v1 + word_19B96E));
@@ -2199,12 +2199,12 @@ void DesignComputerPopup_668FD(int a1, int a2)
       v7 = v31;
       v8 = GetHString_7A990(0x2Du);
       Print_1212B3(v7, v17, (int)v8);
-      sub_121199((int16_t)(v19 + 225 + (int16_t)v30 / 2), v6, 0, v6);
+      PrintNumberCentered_121199((int16_t)(v19 + 225 + (int16_t)v30 / 2), v6, 0, v6);
       v9 = 0;
       v10 = v19 + 405 + (int16_t)v29 / 2;
       v11 = (int16_t)v17;
     }
-    sub_121199(v10, v11, v9, v6);
+    PrintNumberCentered_121199(v10, v11, v9, v6);
     v17 = v32;
 LABEL_17:
     ++v1;
@@ -2318,7 +2318,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
     {
       if ( word_19B972 > -1 && (int16_t)v6 > 0 && (_WORD)v47 == word_19B972 )
       {
-        v7 = sub_6EDAE(v6);
+        v7 = IsBeamWeapon_6EDAE(v6);
         if ( v7 )
           v7 = *((_WORD *)v33 + word_19B978);
         v8 = v48;
@@ -2331,7 +2331,7 @@ LABEL_13:
       }
       if ( (int16_t)v48 > 0 )
       {
-        v11 = sub_6EDAE(v48);
+        v11 = IsBeamWeapon_6EDAE(v48);
         if ( v11 )
           v11 = Hook150_CodeDw(0x66EDB, 5);
         v12 = v48;
@@ -2429,7 +2429,7 @@ LABEL_14:
       v25 = v48;
       v24 = word_17F80D[14 * (int16_t)v48];
       TechLevel_6E70A(currentPlayer_19999C, v24);
-      if ( sub_6EDAE(v25) > 0 )
+      if ( IsBeamWeapon_6EDAE(v25) > 0 )
         sub_6F1CC(2u);
     }
     if ( (_WORD)v48 )
@@ -2625,7 +2625,7 @@ void DesignShieldPopup_67312(int a1, int a2)
       v26 = 59 * word_18B0E0[v1];
       v13 = sub_6B519(*(int16_t *)((char *)&word_17F6B5[*(int16_t *)(shipDesignState_1927A8 + 229)] + v26), v12);
       v27 = (int16_t)v19;
-      sub_121199((int16_t)(v19 + 220 + (int16_t)v31 / 2), (int16_t)v17, v13, v6);
+      PrintNumberCentered_121199((int16_t)(v19 + 220 + (int16_t)v31 / 2), (int16_t)v17, v13, v6);
       v14 = TechLevel_6E70A(currentPlayer_19999C, *(int16_t *)((char *)&word_17F6A7 + 59 * word_18B0E0[v1]));   /* wave 182: result was dropped */
       v9 = (int16_t)sub_6E60E(
                       *(int16_t *)((char *)&word_17F6A9 + 59 * word_18B0E0[v1] + 2 * *(int16_t *)(shipDesignState_1927A8 + 229)),
@@ -2640,12 +2640,12 @@ void DesignShieldPopup_67312(int a1, int a2)
       v7 = v30;
       v8 = GetHString_7A990(0x36u);
       Print_1212B3(v7, v17, (int)v8);
-      sub_121199((int16_t)(v19 + 220 + (int16_t)v31 / 2), v6, 0, v6);
+      PrintNumberCentered_121199((int16_t)(v19 + 220 + (int16_t)v31 / 2), v6, 0, v6);
       v9 = 0;
       v10 = (int16_t)v17;
       v11 = (int16_t)(v19 + 350 + (int16_t)v29 / 2);
     }
-    sub_121199(v11, v10, v9, v6);
+    PrintNumberCentered_121199(v11, v10, v9, v6);
     v17 = v28;
 LABEL_17:
     ++v1;
@@ -3141,7 +3141,7 @@ void sub_67FFC( int a1)
     }
     if ( !v4 )
       word_19B972 = -1;
-    if ( sub_6EDAE(*(_WORD *)(shipDesignState_1927A8 + 2 * a1 + 53)) )
+    if ( IsBeamWeapon_6EDAE(*(_WORD *)(shipDesignState_1927A8 + 2 * a1 + 53)) )
       word_19B978 = sub_C5AA7(*(uint8_t *)(a1 + shipDesignState_1927A8 + 173), (int)v8, 5u);
     else
       word_19B978 = 1;
@@ -3285,7 +3285,7 @@ int16_t sub_6831F( int a1, int a2, int a3)
   if ( a1 > 0 )
   {
     v3 = 14 * a1;
-    if ( sub_6EDAE(a1) )
+    if ( IsBeamWeapon_6EDAE(a1) )
     {
       v4 = sub_6F11C(word_17F80D[v3]);
       v5 = TechLevel_6E70A(currentPlayer_19999C, word_17F80D[v3]);   /* wave 182: result was dropped */
@@ -3882,7 +3882,7 @@ LABEL_18:
     sub_67F5C((_WORD *)(v5 + v7 + 93));
     *(_BYTE *)(v15 + shipDesignState_1927A8 + 85) = word_19B976;
     GetWeaponType_6EFEB(*(_WORD *)(6 * a2 + dword_192694));
-    if ( sub_6EDAE(*(_WORD *)(v5 + shipDesignState_1927A8 + 53)) )
+    if ( IsBeamWeapon_6EDAE(*(_WORD *)(v5 + shipDesignState_1927A8 + 53)) )
       *(_BYTE *)(v15 + shipDesignState_1927A8 + 173) = *((_BYTE *)v18 + 2 * word_19B978);
     else
       *(_BYTE *)(v15 + shipDesignState_1927A8 + 173) = 0;
@@ -4071,7 +4071,7 @@ LABEL_26:
       while ( v12 < *(int16_t *)(dword_1975C4 + 8) )
       {
         v14 = 14 * *(int16_t *)(dword_192694 + 6 * v12);
-        if ( sub_6EDAE(*(_WORD *)(dword_192694 + 6 * v12)) )
+        if ( IsBeamWeapon_6EDAE(*(_WORD *)(dword_192694 + 6 * v12)) )
         {
           v15 = sub_6F11C(word_17F80D[v14]);
           v16 = TechLevel_6E70A(currentPlayer_19999C, word_17F80D[v14]);   /* wave 182: result was dropped */
@@ -4196,7 +4196,7 @@ int sub_6953B( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( a1 > -1 )
-    v1 = sub_6EDAE(*(_WORD *)(dword_192694 + 6 * a1));
+    v1 = IsBeamWeapon_6EDAE(*(_WORD *)(dword_192694 + 6 * a1));
   return sub_6F5C1(*(_WORD *)(dword_1975C4 + 8), word_19B96C, word_19B96E, v1);
 }
 // 192694: using guessed type int dword_192694;
@@ -5193,7 +5193,7 @@ int sub_6A7C8( int a1, int a2)
     v14 = shipDesignState_1927A8;
     *(_BYTE *)(v32 + shipDesignState_1927A8 + 173) = v13;
     v15 = *(int16_t *)(v14 + v31 + 53);
-    if ( byte_17F80F[28 * v15] == 2 || sub_6EDAE(v15) && (*(_BYTE *)(v32 + shipDesignState_1927A8 + 85) & 0xF) == 0 )
+    if ( byte_17F80F[28 * v15] == 2 || IsBeamWeapon_6EDAE(v15) && (*(_BYTE *)(v32 + shipDesignState_1927A8 + 85) & 0xF) == 0 )
     {
       v16 = v32 + shipDesignState_1927A8;
       if ( *(_BYTE *)(v16 + 85) != 16 )
@@ -7581,7 +7581,7 @@ void DrawDesignInfo_6D29C()
 
   sub_6A6A1((int)v64);
   qmemcpy(v61, v64, 0x63u);
-  sub_54D80((const uint8_t *)v61, &v75, &v78, &v80);   /* wave 182 */
+  CalcDesignCombatRatings_54D80((const uint8_t *)v61, &v75, &v78, &v80);   /* wave 182 */
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   SetFontEffectColors_120DED(0, 0);
@@ -8795,7 +8795,7 @@ int sub_6EC74( int a1, int a2, int a3, unsigned int a4, int a5)
 
 
 //----- (0006EDAE) --------------------------------------------------------
-_BOOL2 sub_6EDAE( int a1)
+_BOOL2 IsBeamWeapon_6EDAE( int a1)
 {
   a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return byte_17F80F[28 * a1] == 1;
@@ -9782,40 +9782,40 @@ int sub_6FC7E(int result, int a2, int a3, int a4)
 
 
 //----- (0006FCAB) --------------------------------------------------------
-int sub_6FCAB()
+int SaveHelpList_6FCAB()
 {
   int result; // eax
 
-  word_19BEB8 = helpListCount_1844DA;
-  word_19BEB6 = helpListActive_1844D8;
+  savedHelpListCount_19BEB8 = helpListCount_1844DA;
+  savedHelpListActive_19BEB6 = helpListActive_1844D8;
   result = helpList_1B0838;
-  dword_19BC8C = helpList_1B0838;
+  savedHelpList_19BC8C = helpList_1B0838;
   return result;
 }
 // 1844D8: using guessed type int16_t helpListActive_1844D8;
 // 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 19BC8C: using guessed type int dword_19BC8C;
-// 19BEB6: using guessed type int16_t word_19BEB6;
-// 19BEB8: using guessed type int16_t word_19BEB8;
+// 19BC8C: using guessed type int savedHelpList_19BC8C;
+// 19BEB6: using guessed type int16_t savedHelpListActive_19BEB6;
+// 19BEB8: using guessed type int16_t savedHelpListCount_19BEB8;
 // 1B0838: using guessed type int helpList_1B0838;
 
 
 //----- (0006FCCE) --------------------------------------------------------
-void sub_6FCCE()
+void RestoreHelpList_6FCCE()
 {
-  helpListCount_1844DA = word_19BEB8;
-  helpListActive_1844D8 = word_19BEB6;
-  helpList_1B0838 = dword_19BC8C;
-  if ( word_19BEB6 )
-    SetHelpList_1196B8(dword_19BC8C, word_19BEB8);
+  helpListCount_1844DA = savedHelpListCount_19BEB8;
+  helpListActive_1844D8 = savedHelpListActive_19BEB6;
+  helpList_1B0838 = savedHelpList_19BC8C;
+  if ( savedHelpListActive_19BEB6 )
+    SetHelpList_1196B8(savedHelpList_19BC8C, savedHelpListCount_19BEB8);
   else
     DeactivateHelpList_1196F7();
 }
 // 1844D8: using guessed type int16_t helpListActive_1844D8;
 // 1844DA: using guessed type int16_t helpListCount_1844DA;
-// 19BC8C: using guessed type int dword_19BC8C;
-// 19BEB6: using guessed type int16_t word_19BEB6;
-// 19BEB8: using guessed type int16_t word_19BEB8;
+// 19BC8C: using guessed type int savedHelpList_19BC8C;
+// 19BEB6: using guessed type int16_t savedHelpListActive_19BEB6;
+// 19BEB8: using guessed type int16_t savedHelpListCount_19BEB8;
 // 1B0838: using guessed type int helpList_1B0838;
 
 
