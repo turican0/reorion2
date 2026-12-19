@@ -11437,7 +11437,7 @@ LABEL_197:
       CopyOffToBack_124DEC();
       sub_124C08();
       v43 = TogglePagesWithAudio_1077D(0, 1, v5, (int16_t *)a1);
-      sub_CC20B(v43, 1, (int *)v5, i);
+      TaxRatePopup_CC20B(v43, 1, (int *)v5, i);
       v85 = -1;
       UpdatePlayerColonies_E2D72(currentPlayer_19999C, (int)a1);
       v74 = 1;

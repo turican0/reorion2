@@ -13751,7 +13751,7 @@ void *sub_6264E(int16_t *a1)
 
 
 //----- (000626D6) --------------------------------------------------------
-int16_t sub_626D6()
+int16_t DrawHumanPlayersScreen_626D6()
 {
   int v0; // eax
   int v1; // ebx
@@ -13829,7 +13829,7 @@ int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3)
     *a1 = (uint16_t)AddButtonField_1151B0(v6 + 125, v4 + 99, (int)&unk_178FD8, (_WORD *)dword_19B878, &unk_178FD8, 40);
   *a2 = (uint16_t)AddButtonField_1151B0(v6 + 125, v7 + 136, (int)&unk_178FD8, (_WORD *)dword_19B86C, &unk_178FD8, 40);
   *a3 = (uint16_t)AddButtonField_1151B0(v6 + 140, v7 + 200, (int)&unk_178FD8, (_WORD *)dword_19B870, asc_178FD9, 40);
-  return AssignAutoFunction_1191CA((int)sub_626D6, 2);
+  return AssignAutoFunction_1191CA((int)DrawHumanPlayersScreen_626D6, 2);
 }
 // 19B86C: using guessed type int dword_19B86C;
 // 19B870: using guessed type int dword_19B870;
@@ -13971,7 +13971,7 @@ LABEL_17:
     if ( !(_WORD)v3 )
     {
       SetPageOff_124D41();
-      LOWORD(v4) = sub_626D6();
+      LOWORD(v4) = DrawHumanPlayersScreen_626D6();
       LODWORD(v4) = TogglePagesWithAudio_1077D(v4, SHIDWORD(v4), (int)v1, a1);
     }
   }

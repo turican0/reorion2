@@ -200,7 +200,7 @@ _BOOL1 sub_C622A( int a1, int a2)
 
 
 //----- (000C6313) --------------------------------------------------------
-int sub_C6313()
+int DrawFinaleBackground_C6313()
 {
   int v0; // esi
   int v1; // kr04_4
@@ -243,8 +243,8 @@ void *PrepareFinale_C63BB()
     word_1831A1 = 0;
   }
   SetMouseList_123E6C((int)unk_17CF4A, 1);
-  sub_C6313();
-  AssignAutoFunction_1191CA((int)sub_C6313, 1);
+  DrawFinaleBackground_C6313();
+  AssignAutoFunction_1191CA((int)DrawFinaleBackground_C6313, 1);
   MarkBlock_1112EC(mainPool_192ED4, 1);
   return CopyOffToBack_124DEC();
 }
@@ -4878,7 +4878,7 @@ _DWORD *sub_CBEBB()
 
 
 //----- (000CBFB5) --------------------------------------------------------
-int sub_CBFB5()
+int AddTaxRateButtons_CBFB5()
 {
   _WORD *v0; // ecx
   int v1; // eax
@@ -4910,27 +4910,27 @@ int sub_CBFB5()
   v16 = (_BYTE *)GetEString_CDF5C(142);
   v2 = (_WORD *)dword_1A1180;
   v3 = GetEString_CDF5C(12);
-  word_1A11EA = AddMultiButtonField_115383(147, 198, v3, v2, (int)&word_1A122E, 0, v16, 41);
+  word_1A11EA = AddMultiButtonField_115383(147, 198, v3, v2, (int)&taxRateChoice_1A122E, 0, v16, 41);
   v17 = (_BYTE *)GetEString_CDF5C(147);
   v4 = (_WORD *)dword_1A1184;
   v5 = GetEString_CDF5C(12);
-  word_1A11EC = AddMultiButtonField_115383(193, 198, v5, v4, (int)&word_1A122E, 10, v17, 41);
+  word_1A11EC = AddMultiButtonField_115383(193, 198, v5, v4, (int)&taxRateChoice_1A122E, 10, v17, 41);
   v18 = (_BYTE *)GetEString_CDF5C(149);
   v6 = (_WORD *)dword_1A1188;
   v7 = GetEString_CDF5C(12);
-  word_1A11EE = AddMultiButtonField_115383(234, 198, v7, v6, (int)&word_1A122E, 20, v18, 41);
+  word_1A11EE = AddMultiButtonField_115383(234, 198, v7, v6, (int)&taxRateChoice_1A122E, 20, v18, 41);
   v19 = (_BYTE *)GetEString_CDF5C(151);
   v8 = (_WORD *)dword_1A118C;
   v9 = GetEString_CDF5C(12);
-  word_1A11F0 = AddMultiButtonField_115383(275, 198, v9, v8, (int)&word_1A122E, 30, v19, 41);
+  word_1A11F0 = AddMultiButtonField_115383(275, 198, v9, v8, (int)&taxRateChoice_1A122E, 30, v19, 41);
   v20 = (_BYTE *)GetEString_CDF5C(153);
   v10 = (_WORD *)dword_1A1190;
   v11 = GetEString_CDF5C(12);
-  word_1A11F2 = AddMultiButtonField_115383(316, 198, v11, v10, (int)&word_1A122E, 40, v20, 41);
+  word_1A11F2 = AddMultiButtonField_115383(316, 198, v11, v10, (int)&taxRateChoice_1A122E, 40, v20, 41);
   v21 = (_BYTE *)GetEString_CDF5C(155);
   v12 = (_WORD *)dword_1A1194;
   v13 = GetEString_CDF5C(12);
-  result = AddMultiButtonField_115383(357, 198, v13, v12, (int)&word_1A122E, 50, v21, 41);
+  result = AddMultiButtonField_115383(357, 198, v13, v12, (int)&taxRateChoice_1A122E, 50, v21, 41);
   word_1A11F4 = result;
   return result;
 }
@@ -4948,11 +4948,11 @@ int sub_CBFB5()
 // 1A11F2: using guessed type int16_t word_1A11F2;
 // 1A11F4: using guessed type int16_t word_1A11F4;
 // 1A11F6: using guessed type int16_t word_1A11F6;
-// 1A122E: using guessed type int16_t word_1A122E;
+// 1A122E: using guessed type int16_t taxRateChoice_1A122E;
 
 
 //----- (000CC152) --------------------------------------------------------
-void *sub_CC152()
+void *DrawTaxRatePopup_CC152()
 {
   void *result; // eax
 
@@ -4984,12 +4984,12 @@ int sub_CC198(int result, _WORD *a2, int a3)
     v3 = 3753 * currentPlayer_19999C;
     *a2 = 1;
     result = (uint8_t*)players_197F98 + v3;
-    *(_BYTE *)(result + 49) = word_1A122E;
+    *(_BYTE *)(result + 49) = taxRateChoice_1A122E;
   }
   else if ( *(_WORD *)result )
   {
     v4 = currentPlayer_19999C;
-    *(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 49) = word_1A122E;
+    *(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 49) = taxRateChoice_1A122E;
     result = UpdatePlayerColonies_E2D72(v4, a3);
     redrawBackground_182ACA = 1;
   }
@@ -5002,11 +5002,11 @@ int sub_CC198(int result, _WORD *a2, int a3)
 // 19994C: using guessed type int16_t word_19994C;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
 // 1A11F6: using guessed type int16_t word_1A11F6;
-// 1A122E: using guessed type int16_t word_1A122E;
+// 1A122E: using guessed type int16_t taxRateChoice_1A122E;
 
 
 //----- (000CC20B) --------------------------------------------------------
-void sub_CC20B(int a1, int a2, int *a3, int a4)
+void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4)
 {
   int v4; // edx
   void *v5; // eax
@@ -5022,7 +5022,7 @@ void sub_CC20B(int a1, int a2, int *a3, int a4)
   v11 = 0;
   v9[0] = -1566465889;
   v9[1] = 0;
-  word_1A122E = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 49);
+  taxRateChoice_1A122E = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 49);
   word_1A1240 = -1;
   SetFontStyleShadow_120CCB(1, (int)v9);
   sub_CBEBB();
@@ -5030,9 +5030,9 @@ void sub_CC20B(int a1, int a2, int *a3, int a4)
   sub_CDBEE();
   DeactivateAutoFunction_119281();
   v4 = 1;
-  AssignAutoFunction_1191CA((int)sub_CC152, 1);
+  AssignAutoFunction_1191CA((int)DrawTaxRatePopup_CC152, 1);
   PushInputContext_C6E7E();
-  v5 = (void *)sub_CBFB5();
+  v5 = (void *)AddTaxRateButtons_CBFB5();
   if ( redrawBackground_182ACA || word_19994C )
   {
     byte_199F28 = 1;
@@ -5076,7 +5076,7 @@ void sub_CC20B(int a1, int a2, int *a3, int a4)
 // 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199F28: using guessed type char byte_199F28;
 // 1A11A4: using guessed type int dword_1A11A4;
-// 1A122E: using guessed type int16_t word_1A122E;
+// 1A122E: using guessed type int16_t taxRateChoice_1A122E;
 // 1A1240: using guessed type int16_t word_1A1240;
 
 

@@ -341,8 +341,8 @@ extern char GetAntaranMessage_14D7C();
 extern void PlayFinaleAnimation_14DF7();
 // plna signatura: int16_t sub_15085( int a1);
 extern int16_t sub_15085();
-// plna signatura: void sub_150E5(int a1, int a2, int a3, int a4);
-extern void sub_150E5();
+// plna signatura: void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4);
+extern void DrawFinaleFrame_150E5();
 // plna signatura: int sub_150FB(int result);
 extern int sub_150FB();
 // plna signatura: void CouncilScreen_15239(int16_t *a1);
@@ -399,8 +399,8 @@ void *PlayDiplomatAnimation_17B51();   /* vlna 105: skutecny prototyp (ukazatelo
 extern int OpenDiplomatGreetingAnim_17BB2();
 // plna signatura: int ShowDiplomatGreeting_17C07(void);
 int ShowDiplomatGreeting_17C07(void);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_17D1D();
-extern int sub_17D1D();
+// plna signatura: int DrawDiplomatGreeting_17D1D();
+extern int DrawDiplomatGreeting_17D1D();
 // plna signatura: void ProposeTreatyMenu_17D5B( int a1, int a2);
 extern void ProposeTreatyMenu_17D5B();
 // plna signatura: void BreakTreatyMenu_180D4( int a1, int a2);
@@ -447,8 +447,8 @@ extern int DiplomacyChoiceList_19DE8();
 int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6);   /* wave 183: eax, edx, ebx, ecx + 2 stack */
 // plna signatura: int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4);
 extern int ChooseSystemOffer_1A1FD();
-// plna signatura: void sub_1A42D(int a1, int a2, int a3, int a4, int a5);
-extern void sub_1A42D();
+// plna signatura: void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int a5);
+extern void DrawChooseSystemOffer_1A42D();
 // plna signatura: void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5);
 void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1A507(int16_t *a1, int a2);
@@ -1682,8 +1682,8 @@ extern int16_t sub_616A5();
 _DWORD *LoadHumanPlayersGraphics_625CA();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *sub_6264E(int16_t *a1);
 void *sub_6264E(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_626D6();
-extern int16_t sub_626D6();
+// plna signatura: int16_t DrawHumanPlayersScreen_626D6();
+extern int16_t DrawHumanPlayersScreen_626D6();
 // plna signatura: int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3);
 int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void HumanPlayersScreen_628E2(int16_t *a1);
@@ -1795,8 +1795,8 @@ extern void sub_65A2B();
 extern void sub_65B25();
 // plna signatura: void sub_65C32( int a1, int a2);
 extern void sub_65C32();
-// plna signatura: void sub_65CFA();
-extern void sub_65CFA();
+// plna signatura: void DrawChooseWeaponArc_65CFA();
+extern void DrawChooseWeaponArc_65CFA();
 // plna signatura: void sub_65F33();
 extern void sub_65F33();
 // plna signatura: void sub_6603E(int16_t *a1);
@@ -4915,8 +4915,8 @@ extern char sub_C60E9();
 extern char sub_C613B();
 // plna signatura: _BOOL1 sub_C622A( int a1, int a2);
 extern _BOOL1 sub_C622A();
-// plna signatura: int sub_C6313();
-extern int sub_C6313();
+// plna signatura: int DrawFinaleBackground_C6313();
+extern int DrawFinaleBackground_C6313();
 // plna signatura: void *PrepareFinale_C63BB();
 void *PrepareFinale_C63BB();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: uint8_t PlayAmoebaFinale_C64AB();
@@ -5105,14 +5105,14 @@ int SetBombardHelp_CB88C(int16_t *a1, int a2, _WORD *a3, _WORD *a4);   /* vlna 1
 int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4);   /* wave 184: returns the dialog answer */
 // plna signatura: _DWORD *sub_CBEBB();
 _DWORD *sub_CBEBB();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_CBFB5();
-extern int sub_CBFB5();
-// plna signatura: void *sub_CC152();
-void *sub_CC152();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int AddTaxRateButtons_CBFB5();
+extern int AddTaxRateButtons_CBFB5();
+// plna signatura: void *DrawTaxRatePopup_CC152();
+void *DrawTaxRatePopup_CC152();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_CC198(int result, _WORD *a2, int a3);
 int sub_CC198(int result, _WORD *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_CC20B(int a1, int a2, int *a3, int a4);
-void sub_CC20B(int a1, int a2, int *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4);
+void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_CC359();
 extern int sub_CC359();
 // plna signatura: int16_t sub_CC3DB();
@@ -10312,7 +10312,7 @@ int16_t LoadAntaranRoom_14C83();
 char GetAntaranMessage_14D7C(int16_t a1);
 void PlayFinaleAnimation_14DF7(int a1, int a2, char a3);
 int16_t sub_15085(int16_t a1);
-void sub_150E5(int a1, int a2, int a3, int a4);
+void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4);
 int sub_150FB(int result);
 // void CouncilScreen_15239(int16_t *a1);
 void CouncilWaitForClick_153A0();
@@ -10341,7 +10341,7 @@ _BOOL1 sub_17847(int16_t a1, int16_t a2, _BYTE *a3);
 void *PlayDiplomatAnimation_17B51();
 int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4);
 int ShowDiplomatGreeting_17C07(void); // weak
-int sub_17D1D();
+int DrawDiplomatGreeting_17D1D();
 void ProposeTreatyMenu_17D5B(int16_t a1, int16_t a2);
 void BreakTreatyMenu_180D4(int16_t a1, int16_t a2);
 // void ApplyBreakTreaty_18309(int16_t a1, int16_t a2, uint16_t a3, int16_t *a4);
@@ -10365,7 +10365,7 @@ int sub_19D5F(int a1, int a2, _WORD *a3, int a4);
 int DiplomacyChoiceList_19DE8(int16_t a1, int a2, char a3, int a4);
 // int DiplomacyPagedList_19F26(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, __int128 a18, int64_t a19, int64_t a20, int64_t a21, int a22, int a23, int a24, int64_t a25);
 int ChooseSystemOffer_1A1FD(int16_t a1, int16_t a2, int16_t a3, int a4);
-// void sub_1A42D(int a1, int a2, int a3, int a4, int16_t a5);
+// void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int16_t a5);
 void sub_1A44D(int16_t a1, int16_t a2, uint16_t a3, _WORD *a4, int a5);
 // int sub_1A507(int16_t *a1, int16_t a2);
 int sub_1ABBE(int16_t a1, int16_t a2);
@@ -10948,7 +10948,7 @@ int sub_6147F(int16_t a1, int a2, int16_t *a3, int16_t a4, int16_t a5);
 int16_t sub_616A5(int16_t a1, int a2, int16_t a3);
 _DWORD *LoadHumanPlayersGraphics_625CA();
 // void *sub_6264E(int16_t *a1);
-int16_t sub_626D6();
+int16_t DrawHumanPlayersScreen_626D6();
 int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3);
 // void HumanPlayersScreen_628E2(int16_t *a1);
 int sub_62BB7();
@@ -11003,7 +11003,7 @@ void sub_65923(int a1);
 void sub_65A2B(int a1, int a2);
 void sub_65B25(int16_t a1, int16_t a2);
 void sub_65C32(int16_t a1, int16_t a2);
-void sub_65CFA();
+void DrawChooseWeaponArc_65CFA();
 void sub_65F33();
 // void sub_6603E(int16_t *a1);
 int16_t sub_6626E();
@@ -12548,7 +12548,7 @@ char sub_C6052(int16_t a1, int16_t a2, int16_t a3);
 char sub_C60E9(int16_t a1, int16_t a2, int16_t a3);
 char sub_C613B(int16_t a1, int16_t a2);
 _BOOL1 sub_C622A(int16_t a1, int16_t a2);
-int sub_C6313();
+int DrawFinaleBackground_C6313();
 void *PrepareFinale_C63BB();
 uint8_t PlayAmoebaFinale_C64AB();
 uint8_t PlayPlanetDestroyedFinale_C6513();
@@ -12642,10 +12642,10 @@ void DrawOrbitalAttackScreen_CB23C();
 int SetBombardHelp_CB88C(int16_t *a1, int a2, _WORD *a3, _WORD *a4);
 
 _DWORD *sub_CBEBB();
-int sub_CBFB5();
-void *sub_CC152();
+int AddTaxRateButtons_CBFB5();
+void *DrawTaxRatePopup_CC152();
 // int sub_CC198(int result, _WORD *a2, int a3);
-void sub_CC20B(int a1, int a2, int *a3, int a4);
+void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4);
 int sub_CC359();
 int16_t sub_CC3DB();
 // int DrawChooseMonsterAttackStar_CC491(int16_t a1);

@@ -2290,7 +2290,7 @@ static unsigned int read_word_1A11F0() { return (unsigned int)word_1A11F0; }
 static unsigned int read_word_1A11F2() { return (unsigned int)word_1A11F2; }
 static unsigned int read_word_1A11F4() { return (unsigned int)word_1A11F4; }
 static unsigned int read_word_1A11F6() { return (unsigned int)word_1A11F6; }
-static unsigned int read_word_1A122E() { return (unsigned int)word_1A122E; }
+static unsigned int read_word_1A122E() { return (unsigned int)taxRateChoice_1A122E; }
 static unsigned int read_word_1A1230() { return (unsigned int)word_1A1230; }
 static unsigned int read_word_1A1232() { return (unsigned int)word_1A1232; }
 static unsigned int read_word_1A1234() { return (unsigned int)word_1A1234; }

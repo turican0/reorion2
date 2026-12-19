@@ -4308,7 +4308,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     CopyOffToBack_124DEC();
   }
   sub_124C9B();
-  AssignAutoFunction_1191CA((int)sub_150E5, 0);
+  AssignAutoFunction_1191CA((int)DrawFinaleFrame_150E5, 0);
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
   SetWindow_128AB6(0, 0, 639, 479);
@@ -4445,7 +4445,7 @@ int16_t sub_15085( int a1)
 
 
 //----- (000150E5) --------------------------------------------------------
-void sub_150E5(int a1, int a2, int a3, int a4)
+void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4)
 {
   sub_132869(word_19A01E, word_19A01C, a3, a4);
 }
@@ -6426,7 +6426,7 @@ int ShowDiplomatGreeting_17C07(void)
   r = SetMouseList_123E6C((int)&defaultMouseList_17CF00, 1);
   if ( !byte_19AA65 )
     return r;   /* 17C52 jz loc_17205 (eax = SetMouseList_123E6C) */
-  AssignAutoFunction_1191CA((int)sub_17D1D, 2);
+  AssignAutoFunction_1191CA((int)DrawDiplomatGreeting_17D1D, 2);
   SetFileAnimationFrame_12D6B2(1);
   if ( !byte_199BE2 )
     done = 1;
@@ -6451,7 +6451,7 @@ int ShowDiplomatGreeting_17C07(void)
 
 
 //----- (00017D1D) --------------------------------------------------------
-int sub_17D1D()
+int DrawDiplomatGreeting_17D1D()
 {
   SetPageOff_124D41();
   DrawNextFileAnimationFrame_12CD2D();
@@ -7844,7 +7844,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   LoadLbxMessage_249F9(aJimtextLbx_0, 80, byte_19A776, 50);
   byte_19A7A8 = byte_178A64;
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)sub_1A42D, 2);
+  AssignAutoFunction_1191CA((int)DrawChooseSystemOffer_1A42D, 2);
   sub_117174(1);
   SetFontStyle_120BB5(4, (int)&unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
@@ -7879,7 +7879,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
 
 
 //----- (0001A42D) --------------------------------------------------------
-void sub_1A42D(int a1, int a2, int a3, int a4, int a5)
+void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int a5)
 {
   DrawDiplomacyScreen_16F00(a1, a2, a4, a3);
   sub_1C873(a5);

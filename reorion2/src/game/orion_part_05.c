@@ -1425,7 +1425,7 @@ LABEL_8:
 
 
 //----- (00065CFA) --------------------------------------------------------
-void sub_65CFA()
+void DrawChooseWeaponArc_65CFA()
 {
   int16_t v0; // di
   int16_t v1; // si
@@ -4312,7 +4312,7 @@ void ChooseWeaponArc_69583()
   ClearFields_11C2F0();
   sub_64B94((int)&v42, (int)&v47, 639);
   HIDWORD(v9) = 1;
-  AssignAutoFunction_1191CA((int)sub_65CFA, 1);
+  AssignAutoFunction_1191CA((int)DrawChooseWeaponArc_65CFA, 1);
   sub_6667C();
   sub_67FFC((int16_t)v1);
   v40 = 1;
@@ -4613,7 +4613,7 @@ LABEL_81:
     if ( !(_WORD)v38 )
     {
       SetPageOff_124D41();
-      sub_65CFA();
+      DrawChooseWeaponArc_65CFA();
       if ( (_WORD)v40 )
         v40 = 0;
       else
