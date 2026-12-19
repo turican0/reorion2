@@ -1580,7 +1580,7 @@ char sub_21C3DB(int a1, int a2)
   {
     if ( !*(_BYTE *)(v4 + 8) )
       return v3;
-    LOBYTE(v3) = sub_A44FC(v3, HIWORD(dword_19999A));
+    LOBYTE(v3) = CanShowStarPlanets_A44FC(v3, HIWORD(dword_19999A));
     if ( !(_BYTE)v3 )
       return v3;
     v2 = 17 * a2 + ((int)(intptr_t)planets_1930D4);

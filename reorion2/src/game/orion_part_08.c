@@ -1242,7 +1242,7 @@ char sub_8A16A( int a1)
 
 
 //----- (0008A188) --------------------------------------------------------
-_BOOL1 sub_8A188( int a1)
+_BOOL1 IsStarOnMapView_8A188( int a1)
 {
   int16_t v2; // [esp+0h] [ebp-8h] BYREF
   int16_t v3; // [esp+4h] [ebp-4h] BYREF
@@ -2130,7 +2130,7 @@ void sub_8B2DE()
   LOWORD(v0) = sub_78B93(word_192248[word_1999B8]);
   v1 = v0;
   v12 = 0;
-  sub_9222A((int16_t)v0);
+  StarHasNoPlanets_9222A((int16_t)v0);
   if ( byte_199BE0 )
     byte_199BE0 = 0;
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
@@ -6825,7 +6825,7 @@ int sub_8FE0A(int a1)
 
 
 //----- (0008FE2E) --------------------------------------------------------
-int16_t sub_8FE2E()
+int16_t ResetFontCharSpacing_8FE2E()
 {
   int16_t result; // ax
 
@@ -7756,7 +7756,7 @@ void DrawGalaxyMinimap_90C4F(
           v18 = v45;
           v19 = GetHString_7A990(0xF3u);
           PrintCentered_1210FD(v15 + 87, v18 + 13, (int)v19);
-          sub_8FE2E();
+          ResetFontCharSpacing_8FE2E();
         }
       }
       else
@@ -8926,7 +8926,7 @@ LABEL_29:
 
 
 //----- (0009222A) --------------------------------------------------------
-char sub_9222A( int a1)
+char StarHasNoPlanets_9222A( int a1)
 {
   char v2; // dl
   int16_t v3; // ax

@@ -10123,7 +10123,7 @@ void sub_85550()
   word_19C164 = 0;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    if ( *(_BYTE *)(stars_19306C + 113 * i + 22) != 6 && sub_8A188(i) )
+    if ( *(_BYTE *)(stars_19306C + 113 * i + 22) != 6 && IsStarOnMapView_8A188(i) )
       sub_83B02(i);
   }
 }
@@ -10673,7 +10673,7 @@ void sub_85F2F()
   {
     if ( mapScale_199992 != mapScaleMax_1999A0 || *(char *)(stars_19306C + 113 * i + 100) >= 0 )
     {
-      if ( !sub_8A188(i) )
+      if ( !IsStarOnMapView_8A188(i) )
         continue;
       v2 = 113 * i + stars_19306C;
       if ( *(_BYTE *)(v2 + 22) == 6 || *(char *)(v2 + 100) >= 0 )

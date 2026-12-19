@@ -2405,7 +2405,7 @@ LABEL_14:
     SetFontCharSpacing_120E8C(1);
     v19 = v47;
     Print_1212B3(v44 + 9, v18, (int)v30);
-    sub_8FE2E();
+    ResetFontCharSpacing_8FE2E();
     sub_6C47E((int16_t)v48, v30, word_19B972, v19);
     v20 = GetHString_7A990(0x65u);
     v21 = strcmp(v30, v20);
@@ -2440,7 +2440,7 @@ LABEL_14:
       v24 = (int16_t)v43;
       SetFontCharSpacing_120E8C(1);
       Print_1212B3(v41, v24, (int)v30);
-      sub_8FE2E();
+      ResetFontCharSpacing_8FE2E();
     }
     else
     {
@@ -2802,14 +2802,14 @@ void DesignSpecialPopup_6767F(int a1, int a2)
             sprintf(v24, "%d", (int16_t)v30);
             SetFontCharSpacing_120E8C(1);
             Print_1212B3(v39, v17, (int)v23);
-            sub_8FE2E();
+            ResetFontCharSpacing_8FE2E();
             PrintRight_1210B7(v34, v17, (int)v24);
             PrintRight_1210B7(v35, v17, (int)v25);
             GetFontCurrentColors_8F625((int)v28);
             SetFontStyle_120BB5((int16_t)v41, (int)v28);
             SetFontCharSpacing_120E8C(1);
             Print_1212B3(v36, v17, (int)v22);
-            sub_8FE2E();
+            ResetFontCharSpacing_8FE2E();
           }
           else
           {

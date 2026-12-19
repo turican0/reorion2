@@ -7386,7 +7386,7 @@ char sub_FDB01( int a1, int a2)
           v8 = ConfirmDialog_77658((int)v23);   /* wave 182: YES/NO answer was dropped */
           if ( v8 )
           {
-            if ( sub_9222A(a2) && !byte_199BE2 )
+            if ( StarHasNoPlanets_9222A(a2) && !byte_199BE2 )
             {
               v9 = sub_923C4();
               v10 = sub_923BE();
@@ -7435,7 +7435,7 @@ LABEL_25:
         v15 = ConfirmDialog_77658((int)v22);   /* wave 182: YES/NO answer was dropped */
         if ( v15 )
         {
-          if ( sub_9222A(a2) && !byte_199BE2 )
+          if ( StarHasNoPlanets_9222A(a2) && !byte_199BE2 )
           {
             v16 = sub_923C4();
             v17 = sub_923BE();

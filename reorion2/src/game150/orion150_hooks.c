@@ -2365,11 +2365,11 @@ int Hook150_1E3906(int a1, unsigned int a2, int a3, int16_t *a4, int a5, int ecx
 }
 
 //----- (001E41EE) --------------------------------------------------------
-/* 9BB72 replaces sub_A44FC(byte, player): sub_1E4204(player) (byte +8BAh of the player) or IsStarExploredBy_79E32 */
+/* 9BB72 replaces CanShowStarPlanets_A44FC(byte, player): sub_1E4204(player) (byte +8BAh of the player) or IsStarExploredBy_79E32 */
 _BOOL1 Hook150_1E41EE(int a1, int a2)
 {
   if ( !g_orion150 )
-    return sub_A44FC(a1, a2);
+    return CanShowStarPlanets_A44FC(a1, a2);
   if ( sub_1E4204(a2) )
     return 1;
   return IsStarExploredBy_79E32(a2, a1);

@@ -3214,7 +3214,7 @@ unsigned int sub_97478( int a1)
 void sub_974A6( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( a1 > -1 && sub_A44FC(a1, currentPlayer_19999C) )
+  if ( a1 > -1 && CanShowStarPlanets_A44FC(a1, currentPlayer_19999C) )
     sub_A3FE6(a1);
   DrawStarSystemInfo_A31DA(a1, 0, (int)&unk_179AEA, 306, 17, 0, 0, 3, 3);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */

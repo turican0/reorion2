@@ -2304,7 +2304,7 @@ unsigned int sub_A1C74(
       {
         v18 = word_1931BC[6 * j];
         v19 = word_1931BE[6 * j];
-        v20 = (_WORD *)sub_A5844(j);
+        v20 = (_WORD *)LoadFleetBanner_A5844(j);
         dword_1931C4[3 * j] = (int)v20;
         v21 = a5 + a3 + v19;
         v22 = v21 + v20[1];
@@ -3397,7 +3397,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
      IDA z toho slotu udelala lokalky `v50` a `v51`, ktere uz nikdo
      neinicializoval ("variable v50/v51 is possibly undefined") - do slotu se
      v cele funkci jen cte. Je to index hvezdy; bez nej se hned prvni vetveni
-     (`sub_A44FC(v50, ...)`) rozhodovalo podle obsahu zasobniku a panel
+     (`CanShowStarPlanets_A44FC(v50, ...)`) rozhodovalo podle obsahu zasobniku a panel
      soustavy na LEADERS zustaval prazdny. */
   v50 = (int16_t)a1;
   v51 = (int16_t)a1;
@@ -3416,7 +3416,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
   if ( !byte_199F18 )
   {
     v80 = (int16_t)v50;
-    if ( !sub_A44FC(v50, currentPlayer_19999C) )
+    if ( !CanShowStarPlanets_A44FC(v50, currentPlayer_19999C) )
     {
       if ( sub_79E4D(currentPlayer_19999C, v80) )
       {
@@ -3778,14 +3778,14 @@ void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int a6)
         sub_8F055(v17, v23, (int16_t)(v26 + 9), v21 + 4, 0x3Fu);
         DrawFleetDescription_A26E3(v15, v14, v13, (int16_t)a4, v16, &v20, &v19, 1);
         v9 = v25;
-        v10 = sub_A5844(v6);
+        v10 = LoadFleetBanner_A5844(v6);
         dword_1931C4[3 * v6] = v10;
         v11 = v24;
       }
       else
       {
         v9 = v25;
-        v12 = sub_A5844(v6);
+        v12 = LoadFleetBanner_A5844(v6);
         dword_1931C4[3 * v6] = v12;
         sub_12B726(v12);
         v11 = v24;
@@ -3879,7 +3879,7 @@ void sub_A3E3D(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5)
   dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
   if ( currentScreen_199A08 == 29 )
   {
-    dword_1931C4[3 * a2] = sub_A5844(a2);
+    dword_1931C4[3 * a2] = LoadFleetBanner_A5844(a2);
     *a3 = *a5 + 5;
     *a4 = 180 - *(_WORD *)(dword_1931C4[3 * a2] + 2) - 3;
     v6 = (_WORD *)dword_1931C4[3 * a2];
@@ -3887,7 +3887,7 @@ void sub_A3E3D(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5)
   else
   {
     v7 = 3 * a2;
-    v8 = sub_A5844(a2);
+    v8 = LoadFleetBanner_A5844(a2);
     dword_1931C4[v7] = v8;
     v9 = *(_WORD *)(v8 + 2);
     *a3 = *a5 + 18;
@@ -4097,7 +4097,7 @@ void sub_A404E( int a1)
       byte_199F1D = 0;
       ServiceAudioTick_FE8BE(v23, 0, 0, 0);
       qsort(dword_193184, 5, 14, sub_A5045);
-      if ( !byte_199F18 && !sub_A44FC(a1, currentPlayer_19999C) )
+      if ( !byte_199F18 && !CanShowStarPlanets_A44FC(a1, currentPlayer_19999C) )
         CopyHString_8F6DF(*(uint8_t *)(113 * a1 + stars_19306C + 22) + 15, byte_19D228);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C6 je epilog funkce */
     }
@@ -4226,7 +4226,7 @@ void sub_A449A( int a1)
 
 
 //----- (000A44FC) --------------------------------------------------------
-_BOOL1 sub_A44FC( int a1, int a2)
+_BOOL1 CanShowStarPlanets_A44FC( int a1, int a2)
 {
   int v2; // ecx
   char v4; // dl
@@ -5288,7 +5288,7 @@ void sub_A573B(
 
 
 //----- (000A5844) --------------------------------------------------------
-int sub_A5844( int a1)
+int LoadFleetBanner_A5844( int a1)
 {
   int16_t v1; // ax
   int v2; // ebx

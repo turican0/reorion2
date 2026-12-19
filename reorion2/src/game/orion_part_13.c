@@ -1096,13 +1096,13 @@ void OpenStarPopup_C702E( int a1, int16_t *a2)
   DisableClipping_12B65C();
   CopyOffToBack_124DEC();
   SetPageOff_124D41();
-  if ( byte_1831C4 && sub_8A188(a1) )
+  if ( byte_1831C4 && IsStarOnMapView_8A188(a1) )
     sub_8238B(*(_WORD *)(stars_19306C + 113 * a1 + 15), *(_WORD *)(stars_19306C + 113 * a1 + 17));
   if ( !word_1831C0 )
   {
     GetAutoFunction_107AF(&dword_1A11C0);
     CallStoredFunction_107C2((int (**)(void))&dword_1A11C0);
-    v5 = !byte_1831C4 || !sub_8A188(a1);
+    v5 = !byte_1831C4 || !IsStarOnMapView_8A188(a1);
     if ( v5 && !byte_1831B6 )
     {
       TogglePagesWithAudio_1077D(v5, 0, 0, 0);
@@ -1129,7 +1129,7 @@ LABEL_20:
     {
       if ( inputContextDepth_1831C2 < 1 )
       {
-        if ( mapScale_199992 != mapScaleMax_1999A0 && !sub_8A188(a1) )
+        if ( mapScale_199992 != mapScaleMax_1999A0 && !IsStarOnMapView_8A188(a1) )
         {
           sub_8238B(*(_WORD *)(stars_19306C + 113 * a1 + 15), *(_WORD *)(stars_19306C + 113 * a1 + 17));
           GetStarMapPosition_85B93(a1, &v7, &v6);
@@ -2610,7 +2610,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
     TogglePagesWithAudio_1077D(0, (int)&v15, (int)&v13, (int16_t *)&v13);
   }
   while ( !(_WORD)v13 );
-  LOBYTE(v9) = sub_9222A(v11);
+  LOBYTE(v9) = StarHasNoPlanets_9222A(v11);
   if ( (_BYTE)v9 )
   {
     if ( !byte_199BE2 )

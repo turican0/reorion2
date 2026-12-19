@@ -14657,7 +14657,7 @@ char sub_2032D5(int a1, unsigned int a2)
   {
     result = *(_BYTE *)(v2 + 8);
     if ( result )
-      return sub_A44FC(a2, HIWORD(dword_19999A)) != 0;
+      return CanShowStarPlanets_A44FC(a2, HIWORD(dword_19999A)) != 0;
   }
   return result;
 }
