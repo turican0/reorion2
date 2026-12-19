@@ -3108,7 +3108,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v16 = a2;
-  v11 = (int16_t)GetBuildItemCost_E0DD6((char *)((uint8_t*)colonies_192B18 + 361 * a1), a2);
+  v11 = (int16_t)GetBuildItemCost_E0DD6(&colonies_192B18[a1], a2);
   v5 = (char *)GetEString_CDF5C(242);
   sprintf(v15, v5, v11);
   Print_1212B3(306, 13 * *a3 + 21, (int)v15);

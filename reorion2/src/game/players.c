@@ -277,7 +277,7 @@ void sub_E44E0(int a1, int a2)
     *(_DWORD *)(a1 + 491) += *(int16_t *)(a1 + 172);
   if ( *(_BYTE *)(a1 + 801) )
   {
-    v4 = sub_E1EF4(a1);
+    v4 = sub_E1EF4((type_player *)(uintptr_t)(a1));
     if ( !g_orion150 )   /* 1.50 E44F5: nop */
       *(_BYTE *)(a1 + 48) = 0;
     *(_DWORD *)(a1 + 491) += *(int16_t *)(a1 + 172);
@@ -1091,10 +1091,10 @@ void UpdateStarSummary_E5296(type_star *a1)
 
 
 //----- (000E53CD) --------------------------------------------------------
-int sub_E53CD(int a1)
+int sub_E53CD(type_colony *a1)
 {
-  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[*(int16_t *)(a1 + 2)].star]);
-  if ( *(_BYTE *)(a1 + 355) )
+  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[a1->planet].star]);
+  if ( a1->buildings[45] )
     sub_10041C(-1);
   return nullsub_12();
 }

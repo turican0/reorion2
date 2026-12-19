@@ -1512,7 +1512,7 @@ char sub_7843D(int a1, type_ship *a2)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a2->owner == a1 )
-    return sub_FF6BE(((int)(intptr_t)a2));
+    return sub_FF6BE(a2);
   else
     return 0;
 }

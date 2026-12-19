@@ -1894,7 +1894,7 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
       while ( v14 < numPlayers_199998 )
       {
         /* vlna 146: asm 0xA4B30 - eax = (uint8_t*)players_197F98 + 3753*bx, edx = (uint8_t*)stars_19306C + 113*var_E0 */
-        v15 = sub_79D50(3753 * v14 + (uint8_t*)players_197F98, 113 * v25 + (uint8_t*)stars_19306C);
+        v15 = sub_79D50(3753 * v14 + (uint8_t*)players_197F98, &stars_19306C[v25]);
         if ( v15 )
         {
           v16 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
@@ -1927,7 +1927,7 @@ LABEL_3:
       while ( v10 < numPlayers_199998 )
       {
         v11 = 3753 * v10;
-        if ( (uint8_t)sub_79CF9(v11 + (uint8_t*)players_197F98, &stars_19306C[v25]) )
+        if ( (uint8_t)sub_79CF9((type_player *)(uintptr_t)(v11 + (uint8_t*)players_197F98), &stars_19306C[v25]) )
         {
           v12 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
           do

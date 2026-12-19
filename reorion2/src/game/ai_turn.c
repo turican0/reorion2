@@ -718,7 +718,7 @@ LABEL_116:
                     if ( *(_BYTE *)(v142 + 448) == 3 )
                     {
                       v57 = v69 * v156;
-                      if ( (int16_t)GetBuildItemCost_E0DD6((char *)colonies_192B18, 41) <= v57 )
+                      if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 41) <= v57 )
                       {
                         v136 = 8 * *(uint8_t *)(v159 + dword_1AA1EC + 5)
                              + 8 * *(uint8_t *)(v48 + 2)
@@ -736,7 +736,7 @@ LABEL_116:
                       if ( *(_BYTE *)(v142 + 306) == 3 )
                       {
                         v57 = v69 * v157;
-                        if ( (int16_t)GetBuildItemCost_E0DD6((char *)colonies_192B18, 8) <= v57 )
+                        if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 8) <= v57 )
                         {
                           v135 = 10 * *(uint8_t *)(v159 + dword_1AA1EC + 5)
                                + 10 * *(uint8_t *)(v48 + 2)
@@ -752,7 +752,7 @@ LABEL_116:
                       if ( !v147[350] && *(_BYTE *)(v142 + 447) == 3 )
                       {
                         v57 = v69 * v158;
-                        if ( (int16_t)GetBuildItemCost_E0DD6((char *)colonies_192B18, 40) <= v57 )
+                        if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 40) <= v57 )
                         {
                           v134 = 10 * *(uint8_t *)(v159 + dword_1AA1EC + 5)
                                + 10 * *(uint8_t *)(v48 + 2)
@@ -2897,7 +2897,7 @@ void sub_D3D34(int a1, int a2)
       v42 = v188 + v230 + dword_1AA1B4;
       LOBYTE(v41) = *(_BYTE *)(v44 + (uint8_t*)ships_197F9C + 109);
       *(_BYTE *)v42 = (_BYTE)v41;
-      LOBYTE(v45) = sub_FF6BE(v46);
+      LOBYTE(v45) = sub_FF6BE((type_ship *)(uintptr_t)(v46));
       if ( (_BYTE)v45 )
       {
         v47 = *(_BYTE *)((uint8_t*)ships_197F9C + v44 + 99);
@@ -5107,7 +5107,7 @@ LABEL_11:
     {
       v4 = *(char *)(((unsigned int)(intptr_t)v3) - 30);
       --v3;
-      if ( v4 == word_1AA24C && v3->design.type == 1 && v3->status == 1 && !sub_FF6BE(((unsigned int)(intptr_t)v3)) )
+      if ( v4 == word_1AA24C && v3->design.type == 1 && v3->status == 1 && !sub_FF6BE((type_ship *)(uintptr_t)(((unsigned int)(intptr_t)v3))) )
       {
         v8 = *a2;
         do
@@ -6047,7 +6047,7 @@ char sub_D896F(int a1, int16_t *a2)
     --v4;
     if ( v4->design.type == 1 )
     {
-      if ( (char)(uint8_t)v4->owner == word_1AA24C && sub_FF6BE((int)(intptr_t)v4) )
+      if ( (char)(uint8_t)v4->owner == word_1AA24C && sub_FF6BE(v4) )
       {
         v5 = (int16_t)v27++;
         v21[v5] = (int)(v4 - ships_197F9C);
@@ -6957,7 +6957,7 @@ int sub_D99D8(int a1, _DWORD *a2, int a3)
     --v8;
     if ( *(char *)(result + 99) == word_1AA24C )
     {
-      if ( sub_FF6BE(result) )
+      if ( sub_FF6BE((type_ship *)(uintptr_t)(result)) )
       {
         result = (uint8_t*)ships_197F9C;
         LOBYTE(result) = ships_197F9C[v5].mission;
@@ -7230,7 +7230,7 @@ LABEL_20:
         if ( a2 != -1 )
         {
           a2 = (uint8_t*)ships_197F9C;
-          LOBYTE(v6) = sub_FF6BE((uint8_t*)ships_197F9C + 129 * v40[0]);
+          LOBYTE(v6) = sub_FF6BE(&ships_197F9C[v40[0]]);
           if ( (_BYTE)v6 )
           {
             CalcFleetTravel_FF799(v40, (char)v30[v40[0]], v33);
@@ -7671,7 +7671,7 @@ void sub_DA485()
       && v11[127] != 6
       && v11[127] != 7 )
     {
-      if ( sub_FF6BE((int)v11) )
+      if ( sub_FF6BE((type_ship *)(uintptr_t)((int)v11)) )
       {
         v1 = 129;
         v7 = (int)(v11 - (uint8_t*)ships_197F9C) / 129;
@@ -9170,26 +9170,26 @@ LABEL_30:
 
 
 //----- (000DC288) --------------------------------------------------------
-char sub_DC288(uint8_t *a1)
+char sub_DC288(type_player *a1)
 {
   int v2; // eax
   char v3; // dl
 
-  v2 = a1[801];
+  v2 = a1->researchTopic;
   v3 = 0;
-  if ( a1[v2 + 196] == 3 || a1[803] )
+  if ( ((uint8_t *)a1)[v2 + 196] == 3 || a1->unknown803[0] )
     v3 = 1;
-  a1[803] = 0;
+  a1->unknown803[0] = 0;
   if ( v3 )
   {
-    LOBYTE(v2) = sub_FD335((int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
-    a1[802] = v2;
+    LOBYTE(v2) = sub_FD335((int)(a1 - players_197F98));
+    a1->researchItem = v2;
     if ( g_orion150 )   /* 1.50 0DC2CC: sub_1E293A */
-      a1[48] = 0;
+      a1->researchBreakthrough = 0;
     LOBYTE(v2) = *((_BYTE *)&word_17E07F + 13 * (uint8_t)v2);
-    a1[801] = v2;
+    a1->researchTopic = v2;
     if ( (uint8_t)v2 >= 0x4Bu && !g_orion150 )   /* 1.50 DC2E6: jmp */
-      a1[1437] = 1;
+      a1->unknown1420[17] = 1;
   }
   return v2;
 }

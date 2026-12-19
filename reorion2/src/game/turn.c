@@ -1080,7 +1080,7 @@ void sub_ECBF7_131(int a1, int a2)
   if ( (uint16_t)players_197F98[v7].homePlayerId == (uint16_t)v4->planet )
     sub_ECB65(v7, a1);
   v4->owner = a2;
-  sub_E53CD((int)(intptr_t)v4);
+  sub_E53CD(v4);
   v8 = &players_197F98[a2];
   if ( v8->homePlayerId == -1 )
     v8->homePlayerId = (uint16_t)v4->planet;

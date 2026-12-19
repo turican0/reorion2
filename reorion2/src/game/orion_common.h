@@ -2507,7 +2507,7 @@ extern char GetPlanetIndexInSystem_79C6B(int a1);
 // plna signatura: int16_t sub_79CD2( int a1, int a2);
 extern int16_t sub_79CD2();
 // plna signatura: int sub_79CF9(int a1, int a2);
-int sub_79CF9(int a1, type_star *a2);
+int sub_79CF9(type_player *a1, type_star *a2);
 // plna signatura: _BOOL1 HasColonyAtStar_79D1C( int a1, int a2);
 extern _BOOL1 HasColonyAtStar_79D1C();
 // plna signatura: _BOOL1 sub_79D40(int a1);
@@ -2515,7 +2515,7 @@ _BOOL1 sub_79D40(type_star *a1);
 // plna signatura: _BOOL1 sub_79D48(int a1);
 _BOOL1 sub_79D48(type_star *a1);
 // plna signatura: int sub_79D50(int a1, int a2);   /* vlna 146 */
-int sub_79D50(int a1, int a2);   /* vlna 146: sourozenec sub_79CF9, bajt +40h */
+int sub_79D50(int a1, type_star *a2);
 // plna signatura: int sub_79D68( int a1, int a2);
 extern int sub_79D68();
 // plna signatura: _BOOL1 sub_79D86(int a1, int a2);
@@ -5414,7 +5414,7 @@ int sub_DBDB8(int a1, int a2);   /* wave 184: count */
 // plna signatura: int sub_DBE84( int a1);
 extern int sub_DBE84();
 // plna signatura: char sub_DC288(uint8_t *a1);
-char sub_DC288(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+char sub_DC288(type_player *a1);
 // plna signatura: int sub_DC2F3(int a1);
 extern int sub_DC2F3();
 // plna signatura: int sub_DC323(int a1);
@@ -5540,7 +5540,7 @@ extern int8_t sub_E0C9B(int a1, int a2);
 // plna signatura: int sub_E0D98(unsigned int a1, int a2);
 extern int sub_E0D98();
 // plna signatura: int GetBuildItemCost_E0DD6(char *a1, int a2);
-int GetBuildItemCost_E0DD6(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int GetBuildItemCost_E0DD6(type_colony *a1, int a2);
 // plna signatura: int GetCurrentBuildCost_E0F95(int a1);
 int GetCurrentBuildCost_E0F95(type_colony *a1);
 // plna signatura: int CanCompleteBuildItem_E0FA4(int a1);
@@ -5560,13 +5560,13 @@ extern void sub_E116F();
 // plna signatura: void CanColonyBuild_E11BC(char *a1, int a2);
 int8_t CanColonyBuild_E11BC(type_colony *a1, int a2);
 // plna signatura: void sub_E1839(char *a1);
-void sub_E1839(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E1839(type_colony *a1);
 // plna signatura: int UpdateColonyClimate_E1CED(char *a1);
 int UpdateColonyClimate_E1CED(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void RecalculateColony_E1D59(char *a1);
 void RecalculateColony_E1D59(type_colony *a1);
 // plna signatura: char UpdateColonyMainOutput_E1E1F(int a1);
-extern char UpdateColonyMainOutput_E1E1F();
+char UpdateColonyMainOutput_E1E1F(type_colony *a1);
 // plna signatura: void RecalculateColonyFull_E1E84(char *a1, int a2);
 void RecalculateColonyFull_E1E84(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int GetResearchFieldCost_E1E96(int a1, int a2);
@@ -5574,7 +5574,7 @@ extern int GetResearchFieldCost_E1E96();
 // plna signatura: int sub_E1EC6(int a1, int a2, int a3);
 extern int sub_E1EC6();
 // plna signatura: int sub_E1EF4(int a1);
-extern int sub_E1EF4();
+int sub_E1EF4(type_player *a1);
 // plna signatura: int sub_E1F24(int a1);
 int sub_E1F24(type_player *a1);
 // plna signatura: _BOOL1 IsLeaderBlockedByEvent_E1F9E(int a1);
@@ -5668,7 +5668,7 @@ _BOOL1 sub_E5275(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukazatelove argum
 // plna signatura: void UpdateStarSummary_E5296(_BYTE *a1);
 void UpdateStarSummary_E5296(type_star *a1);
 // plna signatura: int sub_E53CD(int a1);
-extern int sub_E53CD();
+int sub_E53CD(type_colony *a1);
 // plna signatura: void UpdateAllStarSummaries_E5408();
 extern void UpdateAllStarSummaries_E5408();
 // plna signatura: uint8_t sub_E5430(_BYTE *a1, _BYTE *a2, _WORD *a3);
@@ -6361,7 +6361,7 @@ extern char IsStarInPlayerRange_FF666();
 // plna signatura: char IsStarWithinExtendedRange_FF68A(int a1, int a2);
 extern char IsStarWithinExtendedRange_FF68A();
 // plna signatura: char sub_FF6BE(int a1);
-extern char sub_FF6BE();
+char sub_FF6BE(type_ship *a1);
 // plna signatura: char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3);
 char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_FFBD6( int a1, int a2, int a3);

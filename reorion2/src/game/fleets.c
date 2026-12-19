@@ -1484,8 +1484,8 @@ char sub_71CE7()
         }
       }
       if ( v0 )
-        result = g_orion150   /* 1.50 071DBC, 71DCA: sub_1E15F8 edi = the player of leader v5, sub_1E1611 = sub_79D50(edi, eax) */
-               ? sub_79D50((int)(intptr_t)((uint8_t*)players_197F98 + 3753 * ships_197F9C[v5].owner), 113 * v4 + (uint8_t*)stars_19306C)
+        result = g_orion150   /* 1.50 071DBC, 71DCA: sub_1E15F8 edi = the player of leader v5, sub_1E1611 = sub_79D50(edi, (type_star *)(uintptr_t)(eax)) */
+               ? sub_79D50((int)(intptr_t)((uint8_t*)players_197F98 + 3753 * ships_197F9C[v5].owner), &stars_19306C[v4])
                : sub_79D40(&stars_19306C[v4]);   /* asm `mov ch, al` */
     }
   }

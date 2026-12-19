@@ -3706,7 +3706,7 @@ int sub_BDBB9( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
-  v3 = GetBuildItemCost_E0DD6((char *)((uint8_t*)&colonies_192B18[v2]), a2);
+  v3 = GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)((char *)((uint8_t*)&colonies_192B18[v2])), a2);
   v4 = colonies_192B18[v2].netIndustry;
   if ( v4 >= v3 )
     return 1;

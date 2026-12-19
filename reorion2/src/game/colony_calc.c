@@ -282,7 +282,7 @@ int sub_E0D98(unsigned int a1, int a2)
 
 
 //----- (000E0DD6) --------------------------------------------------------
-int GetBuildItemCost_E0DD6(char *a1, int a2)
+int GetBuildItemCost_E0DD6(type_colony *a1, int a2)
 {
   int v2; // ebx
   int16_t v3; // ax
@@ -299,14 +299,14 @@ int GetBuildItemCost_E0DD6(char *a1, int a2)
     if ( a2 <= -100 )
       return *(int16_t *)(-129 * (a2 + 100) + (uint8_t*)ships_197F9C + 94);
     if ( a2 <= -50 )
-      return *(int16_t *)(-99 * (a2 + 50) + 3753 * *a1 + (uint8_t*)players_197F98 + 900);
+      return *(int16_t *)(-99 * (a2 + 50) + 3753 * a1->owner + (uint8_t*)players_197F98 + 900);
     if ( (uint16_t)a2 < 0xFFF4u )
     {
       if ( (uint16_t)a2 < 0xFFEFu )
         return v2;
       if ( (uint16_t)a2 <= 0xFFEFu )
       {
-        v5 = *a1;
+        v5 = a1->owner;
         v9 = 100;
         sub_6E1A0(v5, &v9);
         return v9;
@@ -318,7 +318,7 @@ int GetBuildItemCost_E0DD6(char *a1, int a2)
     {
       if ( (uint16_t)a2 <= 0xFFF4u )
       {
-        v4 = *a1;
+        v4 = a1->owner;
         v8 = 500;
         sub_6E1A0(v4, &v8);
         return v8;
@@ -327,7 +327,7 @@ int GetBuildItemCost_E0DD6(char *a1, int a2)
       {
         if ( a2 == -11 )
         {
-          v3 = *a1;
+          v3 = a1->owner;
           v7 = 100;
           sub_6E1A0(v3, &v7);
           return v7;
@@ -346,7 +346,7 @@ int GetBuildItemCost_E0DD6(char *a1, int a2)
       int v10 = *(uint16_t *)Hook150_Eseg(0x23E1D8);
 
       if ( *Hook150_Eseg(0x23F095) == 1 )
-        sub_1E88EF(*a1, (_DWORD *)&v10);
+        sub_1E88EF(a1->owner, (_DWORD *)&v10);
       return v10;
     }
     return 50;
@@ -357,13 +357,13 @@ int GetBuildItemCost_E0DD6(char *a1, int a2)
     if ( a2 != 8 )
       return v2;
 LABEL_16:
-    if ( a1[350] )
+    if ( (int8_t)a1->buildings[40] )
       v2 -= dword_17EE3D;
     return v2;
   }
   if ( (uint16_t)a2 <= 0x17u )
   {
-    if ( a1[334] )
+    if ( (int8_t)a1->buildings[24] )
     {
       v2 -= dword_17ED0D;
       return v2;
@@ -376,10 +376,10 @@ LABEL_16:
       if ( (uint16_t)a2 > 0x29u )
       {
         if ( a2 == 44 )
-          v2 += 250 * planets_1930D4[*((int16_t *)a1 + 1)].terraforms;
+          v2 += 250 * planets_1930D4[a1->planet].terraforms;
         return v2;
       }
-      if ( a1[318] )
+      if ( (int8_t)a1->buildings[8] )
       {
         v2 -= dword_17EBDD;
         return v2;
@@ -389,7 +389,7 @@ LABEL_16:
     if ( a2 != 24 )
       return v2;
   }
-  if ( a1[338] )
+  if ( (int8_t)a1->buildings[28] )
     v2 -= dword_17ED59;
   return v2;
 }
@@ -398,7 +398,7 @@ LABEL_16:
 //----- (000E0F95) --------------------------------------------------------
 int GetCurrentBuildCost_E0F95(type_colony *a1)
 {
-  return GetBuildItemCost_E0DD6((char *)((int)(intptr_t)a1), (uint16_t)a1->buildQueue[0]);
+  return GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)((char *)((int)(intptr_t)a1)), (uint16_t)a1->buildQueue[0]);
 }
 
 
@@ -409,7 +409,7 @@ int CanCompleteBuildItem_E0FA4(type_colony *a1)
   int result; // eax
   int16_t v4; // cx
 
-  v2 = GetBuildItemCost_E0DD6((char *)((int)(intptr_t)a1), (uint16_t)a1->buildQueue[0]);
+  v2 = GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)((char *)((int)(intptr_t)a1)), (uint16_t)a1->buildQueue[0]);
   if ( v2 <= (int16_t)a1->buildProgress )
     return 1;
   v4 = a1->netIndustry - a1->industryConsumption;
@@ -436,7 +436,7 @@ int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
   result = 0;
   if ( a2 < 0xFFFFFFDA || a2 > 0xFFFFFFDB && a2 < 0xFFFFFFFD )
   {
-    v3 = (int16_t)GetBuildItemCost_E0DD6(a1, (int16_t)a2);
+    v3 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)(a1), (int16_t)a2);
     half = v3 / 2;
     tenth = v3 / 10;
     if ( v3 > a3 )
@@ -482,7 +482,7 @@ int BuyColonyProduction_E109D( int a1)
   v3 = GetColonyBuyCost_E1085(v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
   *(_DWORD *)(v2 + 50) -= v3;
   v4 = v1->buildQueue[0];
-  v5 = GetBuildItemCost_E0DD6(((char *)v1), v4);
+  v5 = GetBuildItemCost_E0DD6(v1, v4);
   LOWORD(v4) = v1->buildProgress;
   result = v5 - v4;
   v1->boughtProgress = result;
@@ -790,7 +790,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
 
 
 //----- (000E1839) --------------------------------------------------------
-void sub_E1839(char *a1)
+void sub_E1839(type_colony *a1)
 {
   char *v2; // eax
   _BOOL1 v3; // al
@@ -837,37 +837,37 @@ void sub_E1839(char *a1)
   _BOOL1 v44; // [esp+50h] [ebp-8h]
   _BOOL1 v45; // [esp+54h] [ebp-4h]
 
-  v43 = (uint8_t)a1[10];
+  v43 = (uint8_t)(int8_t)a1->population;
   if ( !v43 )
   {
-    memset(a1 + 200, 0, 20);
-    v2 = a1 + 180;
+    memset(((char *)a1) + 200, 0, 20);
+    v2 = ((char *)a1) + 180;
 LABEL_3:
     memset(v2, 0, 20);
 LABEL_88:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
   }
-  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)(a1 - colonies_192B18)) )
   {
-    v2 = a1 + 200;
+    v2 = ((char *)a1) + 200;
     goto LABEL_3;
   }
-  v45 = IsEvent17AtColony_23509((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  v3 = IsEvent16AtColony_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  v4 = *(int16_t *)(a1 + 231) + *(int16_t *)(a1 + 243);
-  v5 = (uint8_t)a1[252];
+  v45 = IsEvent17AtColony_23509((int)(a1 - colonies_192B18));
+  v3 = IsEvent16AtColony_234B8((int)(a1 - colonies_192B18));
+  v4 = (int16_t)a1->totalFood + a1->foodImported;
+  v5 = (uint8_t)(int8_t)a1->foodConsCitizens;
   v44 = v3;
   v33 = v5;
-  v6 = (uint8_t)a1[256];
-  v32 = (uint8_t)a1[253];
-  v7 = (uint8_t)a1[257];
-  v40 = (uint8_t)a1[254];
-  v8 = *(int16_t *)(a1 + 233);
-  v34 = (uint8_t)a1[255];
+  v6 = (uint8_t)(int8_t)a1->indConsCitizens;
+  v32 = (uint8_t)(int8_t)a1->foodConsAliens;
+  v7 = (uint8_t)(int8_t)a1->indConsAndroids;
+  v40 = (uint8_t)(int8_t)a1->foodConsPrisoners;
+  v8 = (int16_t)a1->netIndustry;
+  v34 = (uint8_t)(int8_t)a1->foodConsNatives;
   v9 = 2 * v4;
-  v42 = (uint8_t)a1[258];
+  v42 = (uint8_t)(int8_t)a1->indConsAliens;
   v10 = 2 * v8;
-  v41 = (uint8_t)a1[259];
+  v41 = (uint8_t)(int8_t)a1->indConsPrisoners;
   while ( v9 > 0 && v33 > 0 )
   {
     --v33;
@@ -909,39 +909,39 @@ LABEL_88:
     --v10;
   }
   v11 = v33 + v6;
-  memset(a1 + 200, 0, 20);
+  memset(((char *)a1) + 200, 0, 20);
   if ( v11 <= 0 )
-    *(_WORD *)&a1[2 * *a1 + 200] = 0;
+    *(_WORD *)&((char *)a1)[2 * a1->owner + 200] = 0;
   else
-    *(_WORD *)&a1[2 * *a1 + 200] = -25 * v11;
+    *(_WORD *)&((char *)a1)[2 * a1->owner + 200] = -25 * v11;
   if ( v7 <= 0 )
-    *((_WORD *)a1 + 108) = 0;
+    a1->popGrowth[8] = 0;
   else
-    *((_WORD *)a1 + 108) = -500 * v7;
+    a1->popGrowth[8] = -500 * v7;
   v12 = v42 + v41 + v32 + v40;
   if ( v12 <= 0 )
   {
-    v16 = a1;
+    v16 = ((char *)a1);
     for ( i = 0; i < numPlayers_199998; ++i )
     {
-      if ( i != *a1 )
+      if ( i != a1->owner )
         *((_WORD *)v16 + 100) = 0;
       v16 += 2;
     }
   }
   else
   {
-    v13 = a1;
-    v14 = a1;
+    v13 = ((char *)a1);
+    v14 = ((char *)a1);
     v15 = 0;
     v37 = -25 * v12;
     while ( v15 < numPlayers_199998 )
     {
-      if ( v15 != *a1 )
+      if ( v15 != a1->owner )
       {
         v36 = v37
             * ((uint8_t)v13[260] + (uint8_t)v13[268])
-            / ((uint8_t)a1[258] + (uint8_t)a1[259] + (uint8_t)a1[253] + (uint8_t)a1[254]);
+            / ((uint8_t)(int8_t)a1->indConsAliens + (uint8_t)(int8_t)a1->indConsPrisoners + (uint8_t)(int8_t)a1->foodConsAliens + (uint8_t)(int8_t)a1->foodConsPrisoners);
         *((_WORD *)v14 + 100) += v36;
       }
       ++v13;
@@ -950,13 +950,13 @@ LABEL_88:
     }
   }
   if ( v34 <= 0 )
-    *((_WORD *)a1 + 109) = 0;
+    a1->popGrowth[9] = 0;
   else
-    *((_WORD *)a1 + 109) = -25 * v34;
+    a1->popGrowth[9] = -25 * v34;
   memset(v28, 0, 10);
   v18 = v43;
   memset(v29, 0, 10);
-  v19 = &a1[4 * v18];
+  v19 = &((char *)a1)[4 * v18];
   while ( v18 > 0 )
   {
     v20 = *((_DWORD *)v19 + 2) & 0xF;
@@ -968,7 +968,7 @@ LABEL_88:
   }
   v21 = numPlayers_199998;
   v38 = numPlayers_199998;
-  for ( j = &a1[2 * numPlayers_199998]; ; *((_WORD *)j + 100) += v30 )
+  for ( j = &((char *)a1)[2 * numPlayers_199998]; ; *((_WORD *)j + 100) += v30 )
   {
     do
     {
@@ -979,15 +979,15 @@ LABEL_88:
       j -= 2;
     }
     while ( !v28[v21] );
-    v35 = (int16_t)sub_E0C1D(a1, v21);
+    v35 = (int16_t)sub_E0C1D(((char *)a1), v21);
     if ( v35 <= v43 )
     {
       v30 = 0;
       continue;
     }
-    v39 = GetColonyLeader_DD9F2(a1);
+    v39 = GetColonyLeader_DD9F2(((char *)a1));
     v23 = (int8_t)players_197F98[v38].traits[1] + 100;
-    v24 = &players_197F98[*a1];
+    v24 = &players_197F98[*((char *)a1)];
     v31 = 0;
     /* wave 183: sub_16946E() removed - IDA artifact, not in the original */
     if ( g_orion150 )   /* 1.50 E1B98: call sub_16946E (cave) - add esi, imm at 169482 set by the config (1F689E) */
@@ -1017,24 +1017,24 @@ LABEL_69:
       }
     }
 LABEL_70:
-    if ( a1[320] )
+    if ( (int8_t)a1->buildings[10] )
       v31 += 100 * (uint8_t)v28[v21] / v43;
     if ( v45 )
       v23 += 100;
     if ( v44 )
       v23 -= 200;
-    if ( *(int16_t *)(a1 + 277) == -3 )
+    if ( a1->buildQueue[0] == -3 )
     {
-      v36 = *(int16_t *)(a1 + 233);
-      v23 += 40 * (v36 - (uint8_t)a1[240]) / v43;
+      v36 = (int16_t)a1->netIndustry;
+      v23 += 40 * (v36 - (uint8_t)(int8_t)a1->industryConsumption) / v43;
     }
-    if ( v21 == *a1 || !v29[v21] )
+    if ( v21 == a1->owner || !v29[v21] )
     {
-      v36 = 3753 * *a1;
+      v36 = 3753 * a1->owner;
       if ( *(_BYTE *)(v36 + (uint8_t*)players_197F98 + 40) != 100 )
         v23 += (uint8_t)difficulty_199CB0;
     }
-    else if ( v23 > 0 && !a1[303] )
+    else if ( v23 > 0 && !(int8_t)a1->prisonerPolicy )
     {
       v36 = (uint8_t)v28[v21];
       v23 = v23 * (v36 - (uint8_t)v29[v21]) / v36;
@@ -1102,7 +1102,7 @@ void RecalculateColony_E1D59(type_colony *a1)
 
 
 //----- (000E1E1F) --------------------------------------------------------
-char UpdateColonyMainOutput_E1E1F(int a1)
+char UpdateColonyMainOutput_E1E1F(type_colony *a1)
 {
   int16_t v2; // dx
   int16_t v3; // cx
@@ -1117,12 +1117,12 @@ char UpdateColonyMainOutput_E1E1F(int a1)
   v8 = 0;
   do
   {
-    v5 = *(_WORD *)(a1 + 2 * v4 + 231);
+    v5 = *(_WORD *)(((int)(intptr_t)a1) + 2 * v4 + 231);
     v2 += v5;
     if ( v3 < v5 )
     {
       v8 = v4;
-      v3 = *(_WORD *)(a1 + 2 * v4 + 231);
+      v3 = *(_WORD *)(((int)(intptr_t)a1) + 2 * v4 + 231);
     }
     ++v4;
   }
@@ -1130,12 +1130,12 @@ char UpdateColonyMainOutput_E1E1F(int a1)
   v6 = v2 / 2;
   if ( v6 >= v3 )
   {
-    *(_BYTE *)(a1 + 11) = -1;
+    a1->colonyType = -1;
   }
   else
   {
     LOBYTE(v6) = v8;
-    *(_BYTE *)(a1 + 11) = v8;
+    a1->colonyType = v8;
   }
   return v6;
 }
@@ -1190,12 +1190,12 @@ int sub_E1EC6(int a1, int a2, int a3)
 
 
 //----- (000E1EF4) --------------------------------------------------------
-int sub_E1EF4(int a1)
+int sub_E1EF4(type_player *a1)
 {
   int v2; // eax
 
-  v2 = GetResearchFieldCost_E1E96(a1, *(uint8_t *)(a1 + 801));
-  return sub_E1EC6(*(int16_t *)(a1 + 172) + *(_DWORD *)(a1 + 491), *(int16_t *)(a1 + 172), v2);
+  v2 = GetResearchFieldCost_E1E96(((int)(intptr_t)a1), a1->researchTopic);
+  return sub_E1EC6(a1->researchProduced + a1->researchProgress, a1->researchProduced, v2);
 }
 
 
@@ -1860,8 +1860,8 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
     --v4;
     if ( v4->owner != -1 && !v4->isOutpost )
     {
-      sub_E1839(((char *)v4));
-      UpdateColonyMainOutput_E1E1F((int)(intptr_t)v4);
+      sub_E1839(v4);
+      UpdateColonyMainOutput_E1E1F(v4);
     }
   }
   for ( j = 0; j < numPlayers_199998; ++j )
@@ -1921,8 +1921,8 @@ void RecalcPlayerColonies_E2D09( int a1, int a2)
     --v3;
     if ( v3->owner == a1 && !v3->isOutpost )
     {
-      sub_E1839(((char *)v3));
-      LOBYTE(v4) = UpdateColonyMainOutput_E1E1F((int)(intptr_t)v3);
+      sub_E1839(v3);
+      LOBYTE(v4) = UpdateColonyMainOutput_E1E1F(v3);
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
     }
   }
@@ -2555,7 +2555,7 @@ void sub_E36DF_131(char *a1, int a2)
     goto LABEL_102;
   if ( v41[297] && *(_WORD *)(v41 + 277) >= 0xFFFDu )
     sub_D2783(v41, a2);
-  v58 = (int16_t)GetBuildItemCost_E0DD6(v41, *(_WORD *)(v41 + 277));
+  v58 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)(v41), *(_WORD *)(v41 + 277));
   v3 = v41;
   *(_WORD *)(v41 + 291) = -1;
   v4 = *(_WORD *)(v3 + 277);

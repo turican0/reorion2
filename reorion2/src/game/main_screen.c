@@ -1077,11 +1077,11 @@ LABEL_30:
   sub_79DEA(currentPlayer_19999C, v1);   /* vlna 148: asm eax=currentPlayer_19999C, edx=index hvezdy */
   sub_79D68(currentPlayer_19999C, v1);
   v25 = 3753 * currentPlayer_19999C;
-  v40 = sub_79CF9(v25 + (uint8_t*)players_197F98, &stars_19306C[v1]);
+  v40 = sub_79CF9((type_player *)(uintptr_t)(v25 + (uint8_t*)players_197F98), &stars_19306C[v1]);
   v6 = 113 * v1 + (uint8_t*)stars_19306C;
   /* vlna 146: asm `call sub_79D50` + `mov [ebp+var_C], al` - navratova
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */
-  v39 = sub_79D50(v25 + (uint8_t*)players_197F98, v6);
+  v39 = sub_79D50(v25 + (uint8_t*)players_197F98, (type_star *)(uintptr_t)(v6));
   v8 = 0;
   MarkBlock_1112EC(mainPool_192ED4, v6);
   do
@@ -4370,7 +4370,7 @@ void sub_87BAE()
       {
         if ( v47 >= 0 )
         {
-          v62 = sub_E1EF4((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C);
+          v62 = sub_E1EF4(&players_197F98[currentPlayer_19999C]);
           v94 = v98 - 12;
           sprintf(v76, "%d%%", v62);
           v86 = (int16_t)v102;
@@ -4402,7 +4402,7 @@ void sub_87BAE()
       }
       else
       {
-        v49 = sub_E1EF4((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C);
+        v49 = sub_E1EF4(&players_197F98[currentPlayer_19999C]);
         if ( v49 > 0 )
         {
           sprintf(v76, "%d%%", v49);

@@ -922,9 +922,9 @@ int16_t sub_79CD2( int a1, int a2)
 
 
 //----- (00079CF9) --------------------------------------------------------
-int sub_79CF9(int a1, type_star *a2)
+int sub_79CF9(type_player *a1, type_star *a2)
 {
-  return ((int)a2->hasArtemisNet >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
+  return ((int)a2->hasArtemisNet >> ((a1 - players_197F98))) & 1;
 }
 
 
@@ -958,9 +958,9 @@ _BOOL1 sub_79D48(type_star *a1)
    IDA z nej udelala `JUMPOUT(0x79D0F)`, coz je v portu NO-OP: funkce nic
    nevracela a oba volajici cetli neinicializovanou promennou. Dusledek:
    na galakticke mape se kreslil znak, ktery original nema. */
-int sub_79D50(int a1, int a2)
+int sub_79D50(int a1, type_star *a2)
 {
-  return ((int)*(uint8_t *)(a2 + 64) >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
+  return ((int)a2->hasDimensionalPortal >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
 }
 
 

@@ -873,7 +873,7 @@ char IsStarWithinExtendedRange_FF68A(int a1, int a2)
 
 
 //----- (000FF6BE) --------------------------------------------------------
-char sub_FF6BE(int a1)
+char sub_FF6BE(type_ship *a1)
 {
   uint8_t v2; // al
   type_player *v3; // edi
@@ -885,26 +885,26 @@ char sub_FF6BE(int a1)
   char v10; // [esp+4h] [ebp-4h]
 
   v10 = 0;
-  if ( *(char *)(a1 + 99) < numPlayers_199998 )
+  if ( a1->owner < numPlayers_199998 )
   {
-    v2 = *(_BYTE *)(a1 + 100);
+    v2 = a1->status;
     if ( !v2 )
       return 1;
     if ( v2 <= 1u )
     {
-      v3 = &players_197F98[*(char *)(a1 + 99)];
+      v3 = &players_197F98[a1->owner];
       if ( v3->techs[91] == 3 )
         return 1;
       if ( v3->techs[180] == 3 || v3->techs[176] == 3 )
       {
-        v9 = 1 << *(_BYTE *)(a1 + 99);
+        v9 = 1 << (uint8_t)a1->owner;
         v4 = &stars_19306C[numStars_19999A];
         while ( v4 > stars_19306C )
         {
           v5 = *(_WORD *)(((unsigned int)(intptr_t)v4) - 96);
           v6 = *(_WORD *)(((unsigned int)(intptr_t)v4) - 98);
           --v4;
-          v7 = CalcDistanceParsecs_EBE79(v6, v5, *(_WORD *)(a1 + 103), *(_WORD *)(a1 + 105));   /* wave 182: result was dropped */
+          v7 = CalcDistanceParsecs_EBE79(v6, v5, a1->x, a1->y);   /* wave 182: result was dropped */
           if ( v7 <= Hook150_CodeByte(0xFF767, 5) && ((v9 & v4->hasSubspace) != 0 || v7 <= Hook150_CodeByte(0xFF778, 2) && (v9 & v4->hasTachyon) != 0) )
             return 1;
         }

@@ -198,7 +198,7 @@ int DrawEmpireSummary_C26F4()
     }
     if ( mode == 3 || mode == 4 )
     {
-      pct = sub_E1EF4((int)(intptr_t)base);
+      pct = sub_E1EF4((type_player *)(uintptr_t)((int)(intptr_t)base));
       if ( pct > 0 )
       {
         v5 = GetEString_CDF5C(126);

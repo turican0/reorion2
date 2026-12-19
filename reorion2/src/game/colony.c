@@ -389,7 +389,7 @@ void sub_DCA69()
     --v0;
     if ( !v0->eliminated && v0->objective != 100 )
     {
-      sub_DC288(((uint8_t *)v0));
+      sub_DC288(v0);
       if ( v0->techs[62] == 3 && !v0->unknown2238[31] )
         sub_5B0AA((int)(v0 - players_197F98));
     }
@@ -2950,15 +2950,15 @@ LABEL_42:
     {
       v28 = 361 * (int16_t)v32[j];
       v29 = v28 + (uint8_t*)colonies_192B18;
-      sub_E1839((char *)(v28 + (uint8_t*)colonies_192B18));
-      UpdateColonyMainOutput_E1E1F(v29);
+      sub_E1839((type_colony *)(uintptr_t)((char *)(v28 + (uint8_t*)colonies_192B18)));
+      UpdateColonyMainOutput_E1E1F((type_colony *)(uintptr_t)(v29));
       if ( (char *)(v28 + (uint8_t*)colonies_192B18) == a2 )
         v26 = 1;
     }
     if ( !v26 )
     {
-      sub_E1839(a2);
-      UpdateColonyMainOutput_E1E1F((int)a2);
+      sub_E1839((type_colony *)(uintptr_t)(a2));
+      UpdateColonyMainOutput_E1E1F((type_colony *)(uintptr_t)((int)a2));
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
