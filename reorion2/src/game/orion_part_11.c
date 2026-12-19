@@ -5149,7 +5149,7 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
   v7 = ClearPaletteChanged_131922(0, 255);
   TogglePagesWithAudio_1077D(v7, 0, 0, 0);
   FadeIn_C5C44();
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_124C08();
   sub_119441();
   sub_117174(5);
@@ -8512,7 +8512,7 @@ int UpdateColonyScreen_BB1A6( int a1, int a2)
 void sub_BB1FA()
 {
   word_182AC6 = -1;
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_1172FC();
   sub_1172FC();
 }

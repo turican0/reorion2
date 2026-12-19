@@ -12223,7 +12223,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_6FAD5();
   SetPageOff_124D41();
   v2 = LbxCacheLoad_127C27((int)aMultigmLbx, 0, lbxCachePool_193174);
@@ -12239,7 +12239,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   AssignAutoFunction_1191CA((int)sub_F2082, 1);
   HIDWORD(v6) = 1;
   v5 = 0;
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_F009A();
   while ( 1 )
   {

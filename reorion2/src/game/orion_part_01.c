@@ -89,7 +89,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     if ( g_orion150 )
       Hook150_VideoReady();                   // 1.50 010125: call sub_1E2BDA
     PortDebug_Checkpoint("tail.after_1205E6", 0);
-    SetMouseList_123E6C((int)unk_17CF00, 1);          // 010134 (eax=unk_17CF00,edx=1)
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);          // 010134 (eax=defaultMouseList_17CF00,edx=1)
     sub_123387(2);                            // 01013E
     gameMode_199F3A = 0;                          // 010143
     ApplySoundSettings_7A06C();                              // 01014A
@@ -108,7 +108,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
       PortDebug_Checkpoint("tail.after_intro", 0);
       sub_11919E((int)ServiceAudioTick_FE8BE);             // 010173
       LoadPalette_1205E6(5, 0, 255);                  // 01017F
-      SetMouseList_123E6C((int)unk_17CF00, 1);        // 01018E
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);        // 01018E
     }
     PortDebug_Checkpoint("tail.before_2484F", (uint8_t)optMusic_199BEF);
     PlayRandomMapMusic_2484F();                              // 010193
@@ -116,8 +116,8 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     ServiceAudioTick_FE8BE(0, 0, 0, 0);                    // 010198 (registers are leftovers)
     PortDebug_Checkpoint("tail.after_FE8BE", 0);
     IsMemPoolReady_110B5C();                  // 01019D
-    if ( dword_19327C )                       // 0101A2
-      SetRandomSeed_124820(dword_19327C);               // 0101B0
+    if ( fixedRandomSeed_19327C )                       // 0101A2
+      SetRandomSeed_124820(fixedRandomSeed_19327C);               // 0101B0
     else
       RandomizeSeedFromTime_124878();                           // 0101B7
     PortDebug_Checkpoint("tail.after_124878", 0);
@@ -227,7 +227,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
 // 12479: using guessed type _DWORD InitNewGame_12479(_DWORD, _DWORD);
 // 586D3: using guessed type int nullsub_3(_DWORD);
 // 18FF78: using guessed type int16_t textBuffer_18FF78;
-// 19327C: using guessed type int dword_19327C;
+// 19327C: using guessed type int fixedRandomSeed_19327C;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 // 19916C: using guessed type int dword_19916C;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
@@ -503,12 +503,12 @@ int (**CallStoredFunction_107C2(int (**result)(void)))(void)
 int InitRandomSeed_107CA()
 {
   IsMemPoolReady_110B5C();
-  if ( dword_19327C )
-    return SetRandomSeed_124820(dword_19327C);
+  if ( fixedRandomSeed_19327C )
+    return SetRandomSeed_124820(fixedRandomSeed_19327C);
   else
     return RandomizeSeedFromTime_124878();
 }
-// 19327C: using guessed type int dword_19327C;
+// 19327C: using guessed type int fixedRandomSeed_19327C;
 
 
 //----- (000107E6) --------------------------------------------------------
@@ -527,7 +527,7 @@ void ParseCommandLine_107E6(int argCount_a1, char** argValues_a2)
 
   byte_19A007 = 0;
   byte_19A004 = 0;
-  dword_19327C = 0;
+  fixedRandomSeed_19327C = 0;
   byte_199F2A = 0;
   strcpy(nosavesPrefix_v18, "/nosaves=");
   word_1999E4 = 0;
@@ -545,7 +545,7 @@ void ParseCommandLine_107E6(int argCount_a1, char** argValues_a2)
     {
       if ( strstr(currentArg_v17, aSeed) )
       {
-        dword_19327C = sub_10A0E(aSeed, currentArg_v17);
+        fixedRandomSeed_19327C = sub_10A0E(aSeed, currentArg_v17);
       }
       else if ( strstr(currentArg_v17, aNolog) )
       {
@@ -625,7 +625,7 @@ void ParseCommandLine_107E6(int argCount_a1, char** argValues_a2)
 }
 // 178440: using guessed type _BYTE[10];
 // 178463: using guessed type _BYTE[11];
-// 19327C: using guessed type int dword_19327C;
+// 19327C: using guessed type int fixedRandomSeed_19327C;
 // 1999E0: using guessed type int16_t word_1999E0;
 // 1999E4: using guessed type int16_t word_1999E4;
 // 199F2A: using guessed type char byte_199F2A;
@@ -3108,7 +3108,7 @@ LABEL_E5097:
   sub_10087D();
   sub_4EB06();
   sub_4DAB2();
-  if ( !gameMode_199F3A && !byte_1ACE74 )
+  if ( !gameMode_199F3A && !cheatUsed_1ACE74 )
     CheckCouncilMeeting_168AF(a5);
   for ( i = 0; i < numPlayers_199998; ++i )
     RollLeaderOffer_97A66(i);
@@ -3118,7 +3118,7 @@ LABEL_E5097:
   result = sub_10208A();
   ++stardate_192FD8;
   if ( !byte_19C196 )
-    return SetMouseList_123E6C((int)unk_17CF00, 1);
+    return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   return result;
 }
 // FE8D4: using guessed type int nullsub_15(_DWORD, _DWORD);
@@ -3128,7 +3128,7 @@ LABEL_E5097:
 // 199CAF: using guessed type char byte_199CAF;
 // 199F3A: using guessed type char gameMode_199F3A;
 // 19C196: using guessed type char byte_19C196;
-// 1ACE74: using guessed type char byte_1ACE74;
+// 1ACE74: using guessed type char cheatUsed_1ACE74;
 
 
 //----- (00013822) --------------------------------------------------------
@@ -3174,7 +3174,7 @@ int EndTurn_13870(
   ValidatePlanetOrbits_78E67();
   ProcessTurn_136B3(a2, a3, a4, a5, a6, a7);
   currentScreen_199A08 = returnScreen_199A10;
-  if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 && !byte_1ACE74 )
+  if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 && !cheatUsed_1ACE74 )
   {
     if ( (int16_t)CountAliveHumans_E505E() < 1 )
     {
@@ -3237,7 +3237,7 @@ LABEL_20:
 // 199A10: using guessed type int16_t returnScreen_199A10;
 // 199F3A: using guessed type char gameMode_199F3A;
 // 19A0E0: using guessed type int16_t word_19A0E0;
-// 1ACE74: using guessed type char byte_1ACE74;
+// 1ACE74: using guessed type char cheatUsed_1ACE74;
 
 
 //----- (000139E8) --------------------------------------------------------
@@ -4257,7 +4257,7 @@ int16_t LoadAntaranRoom_14C83()
   ApplyPaletteChanges_131F7B();
   CopyOffToBack_124DEC();
   sub_12E1E0(0, 0, (int16_t *)dword_19A010, 0);
-  return SetMouseList_123E6C((int)unk_17CF00, 1);
+  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
 // 192ED4: using guessed type int mainPool_192ED4;
 // 19A010: using guessed type int dword_19A010;
@@ -4921,7 +4921,7 @@ void CouncilSession_156D4(int a1)
   sub_12D408(0);
   v25 = CopyOffToBack_124DEC();
   ServiceAudioTick_FE8BE((int)v25, 1, 0, (int16_t *)v13);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   LOBYTE(v26) = DrawCouncilVotes_1695A();
   ServiceAudioTick_FE8BE(0, 1, 0, (int16_t *)v13);
   byte_19A0DA = -1;
@@ -6423,7 +6423,7 @@ int ShowDiplomatGreeting_17C07(void)
   DrawDiplomatPortrait_1B92E((int16_t *)(intptr_t)(uint8_t)diplomacyPartner_19AA66);
   FormatDiplomacyMessage_1D565(diplomacyMessageId_19AA40, currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66, (char *)&diplomacyText_19A64A);
   PlayDiplomatAnimation_17B51();
-  r = SetMouseList_123E6C((int)&unk_17CF00, 1);
+  r = SetMouseList_123E6C((int)&defaultMouseList_17CF00, 1);
   if ( !byte_19AA65 )
     return r;   /* 17C52 jz loc_17205 (eax = SetMouseList_123E6C) */
   AssignAutoFunction_1191CA((int)sub_17D1D, 2);
@@ -8900,7 +8900,7 @@ int OpenDiplomatAnimation_1B881(int a1)
   v3 = (int16_t)(2 * *(uint8_t *)(v2 + (uint8_t*)players_197F98 + 37) + 14);
   diplomacyPartner_19AA66 = a1;
   OpenFileAnimation_12C607((int)aDiplomatLbx_0, v3, a1, v2);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   return DrawNextFileAnimationFrame_12CD2D();
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -12235,7 +12235,7 @@ int16_t LoadEventsBackground_20538()
   DrawFileAnimationFrame_12C7CC();
   CopyOffToBack_124DEC();
   sub_12E1E0(0, 0, (int16_t *)dword_19AA6C, 0);
-  return SetMouseList_123E6C((int)unk_17CF00, 1);
+  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
 // 192ED4: using guessed type int mainPool_192ED4;
 // 19AA6C: using guessed type int dword_19AA6C;

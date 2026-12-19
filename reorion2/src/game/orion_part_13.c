@@ -265,7 +265,7 @@ uint8_t PlayAmoebaFinale_C64AB()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aAmebafinLbx, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -292,7 +292,7 @@ uint8_t PlayPlanetDestroyedFinale_C6513()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aPlntdfinLbx, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -319,7 +319,7 @@ uint8_t PlayDimensionalFinale_C657B()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aDimtvfinLbx, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -348,7 +348,7 @@ uint8_t PlayAntaranAttackFinale_C65E3()
   PrepareFinale_C63BB();
   v0 = GetEString_CDF5C(174);
   PlayFinaleAnimation_14DF7(v0, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -377,7 +377,7 @@ uint8_t PlayOrionFinale_C6650()
   PrepareFinale_C63BB();
   v0 = GetEString_CDF5C(404);
   PlayFinaleAnimation_14DF7(v0, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -409,7 +409,7 @@ int16_t PlayWinFinale_C66BD()
   SetMouseList_123E6C((int)unk_17CF4A, 1);
   v1 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(v1, 0, 1);
-  return SetMouseList_123E6C((int)unk_17CF00, 1);
+  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
 
 
@@ -425,7 +425,7 @@ int PlayGenericWinFinale_C671B(void)
   r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
   r2 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(r2, 1024, 1);
-  r3 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF00, 1);
+  r3 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
   return r3;
 }
 
@@ -447,7 +447,7 @@ int PlayAntaranWinFinale_C673D(void)
   r3 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
   r4 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(r4, 0, 1);
-  r5 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF00, 1);
+  r5 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
   return r5;
 }
 
@@ -464,7 +464,7 @@ int PlayLoserFinale_C6762(void)
   r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
   r2 = GetEString_CDF5C(363);
   PlayFinaleAnimation_14DF7(r2, 0, 1);
-  r3 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF00, 1);
+  r3 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
   return r3;
 }
 
@@ -1091,7 +1091,7 @@ void OpenStarPopup_C702E( int a1, int16_t *a2)
   dword_19F82C = a1;
   sub_119441();
   sub_117174(3);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   CopyOffToBack_124DEC();
@@ -5941,7 +5941,7 @@ int sub_CD435_131(int16_t *a1)
   FadeIn_C5C44();
   v8 = 1;
   v9 = 0;
-  LOWORD(v10) = SetMouseList_123E6C((int)unk_17CF00, 1);
+  LOWORD(v10) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   while ( !v9 )
   {
     v8 = GetInput_1171AB(0, v8, v3, v5);

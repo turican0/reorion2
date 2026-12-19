@@ -1362,7 +1362,7 @@ int16_t sub_24E96(int a1)
   DrawPictureToBitmap_12F578(dword_19F7C4, a1);
   ClearCursorImage_12E332(0);
   sub_12E1E0(0, 0, (int16_t *)dword_19F7C4, 0);
-  return SetMouseList_123E6C((int)unk_17CF00, 1);
+  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
 }
 // 19F7C4: using guessed type int dword_19F7C4;
 
@@ -9711,7 +9711,7 @@ LABEL_28:
       SetFontStyleShadow_120CCB(1, (int)&v118);
       if ( (uint8_t)byte_199A32 <= 9u )
       {
-        itoa(Hook150_1E0A60(word_17FE9C[23 * (uint8_t)byte_199A43], v150), v109, 10, v36);   /* 1.50 310F9 */
+        itoa(Hook150_1E0A60(driveSpeedTable_17FE9C[23 * (uint8_t)byte_199A43], v150), v109, 10, v36);   /* 1.50 310F9 */
         strcpy(v105, "^ ");
         /* vlna 73: puvodne `v104 = v105; v37 = (char *)&v104 + 3;` -
            v asm lezi v104 tesne pred bufferem v105, takze &v104+4 je
@@ -10290,7 +10290,7 @@ LABEL_204:
 // 17F807: using guessed type _UNKNOWN *off_17F807;
 // 17FD0F: using guessed type _UNKNOWN *off_17FD0F;
 // 17FE00: using guessed type int16_t word_17FE00[];
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 180024: using guessed type int16_t word_180024[];
 // 192814: using guessed type int dword_192814;
 // 192864: using guessed type int combatUnits_192864;
@@ -11649,7 +11649,7 @@ int SelectCombatUnit_33C05( int a1)
   CombatAnimationTick_2F4EE();
   v4 = CopyOffToBack_124DEC();
   TogglePagesWithAudio_1077D(v4, 0, 0, 0);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   for ( i = 0; i < 81; ++i )
   {
     v6 = 0;
@@ -12604,7 +12604,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   SetPageOff_124D41();
   DrawCombatSliderDialog_34EC8();
   TogglePagesWithAudio_1077D(0, 0, 0, 0);
-  LOWORD(v13) = SetMouseList_123E6C((int)unk_17CF00, 1);
+  LOWORD(v13) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   while ( 1 )
   {
     v9 = (void *)GetInput_1171AB(0, v11, (int)v9, (int)v10);

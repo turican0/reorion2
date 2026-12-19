@@ -3963,7 +3963,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
     FadeIn_C5C44();
     sub_124C08();
     v15 = 1;
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     ShowPlaceOrdersPrompt_C035E((uint16_t)a2);
     do
     {
@@ -4147,7 +4147,7 @@ int ResetMouseCursor_C0AF4(void)
 {
   int r1;
 
-  r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF00, 1);
+  r1 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
   sub_1172FC();
   return 0 /* eax after void sub_1172FC */;
 }
@@ -7247,7 +7247,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   redrawBackground_182ACA = 0;
   v5 = 1;
   FadeIn_C5C44();
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_124C08();
   sub_C3996();
   do
@@ -8270,7 +8270,7 @@ int16_t SetFadeStart_C5B94( int result)
   fadeStart_18319C = result;
   result = (int16_t)result;   /* wave 185: the original reads only the low word */
   if ( !result )
-    return SetMouseList_123E6C((int)unk_17CF00, 1);
+    return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   return result;
 }
 // 18319C: using guessed type char fadeStart_18319C;

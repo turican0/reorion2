@@ -11756,7 +11756,7 @@ void sub_46F42()
   if ( word_199876 != 1 )
   {
     v0 = 1;
-    v1 = (int16_t *)unk_17CF00;
+    v1 = (int16_t *)defaultMouseList_17CF00;
     goto LABEL_69;
   }
   v41 = 1;
@@ -12987,7 +12987,7 @@ LABEL_107:
   v130 = sub_4545B(v98, v95);   /* wave 184: 48A48 result */
   *(_DWORD *)((char *)&a7 + 2) = v130;
   AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
-  LOWORD(v131) = SetMouseList_123E6C((int)unk_17CF00, 1);
+  LOWORD(v131) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   if ( combatDefender_19988E == 8 )
   {
     LOWORD(v95) = 8;

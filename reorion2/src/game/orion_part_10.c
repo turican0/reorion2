@@ -173,7 +173,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
               HIDWORD(v7) = 1;
               sub_77433(v18);
               v26 = 1;
-              SetMouseList_123E6C((int)unk_17CF00, 1);
+              SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
             }
             else
             {
@@ -5764,7 +5764,7 @@ int ShowTextBox_A62E0(int a1)
   int v3; // eax
 
   sub_7A795();
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   word_19D364 = helpListActive_1844D8;
   helpListActive_1844D8 = 0;
   GetAutoFunction_107AF(&dword_19D358);

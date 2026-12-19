@@ -1531,8 +1531,8 @@ extern int sub_58F4A();
 int LoadCustomRaceGraphics_58FC3(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_59053(int a1, int a2, int a3);
 extern void sub_59053();
-// plna signatura: int sub_59105();
-extern int sub_59105();
+// plna signatura: int DrawCustomRacePicks_59105();
+extern int DrawCustomRacePicks_59105();
 // plna signatura: void DrawCustomRaceScreen_596A5();
 extern void DrawCustomRaceScreen_596A5();
 // plna signatura: int sub_59FA1();
@@ -10874,7 +10874,7 @@ char LoadKenText_58F1E(int a1, char *a2, int16_t a3);
 int sub_58F4A(int16_t a1);
 // int LoadCustomRaceGraphics_58FC3(int16_t *a1);
 void sub_59053(int a1, int a2, int16_t a3);
-int sub_59105();
+int DrawCustomRacePicks_59105();
 void DrawCustomRaceScreen_596A5();
 int sub_59FA1();
 int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4); // vlna 70: vraci 0/1
@@ -15907,7 +15907,7 @@ extern intptr_t dword_1ACF0C;
 extern intptr_t dword_1ACF10;
 extern intptr_t fmtTextState_1ACF14;
 extern int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD);
-extern struct DosDta unk_1AD828; /* PORT: DTA pro FINDFIRST, viz orion_data.c */
+extern struct DosDta fileSizeInfo_1AD828; /* PORT: DTA pro FINDFIRST, viz orion_data.c */
 #define dword_1AE0A8 dword_1AE0A4[1] /* PORT: prvek [1] tehoz pole, viz orion_data.c */
 // VLNA 12: tabulka zvukovych slotu - jeden souvisly blok 1320 B, puvodni
 // IDA symboly jsou PREKRYVY do nej (viz komentar v orion_data.c). Makra

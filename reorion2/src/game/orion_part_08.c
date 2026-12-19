@@ -1555,7 +1555,7 @@ void sub_8A6C2()
     ServiceAudioTick_FE8BE(v9, 0, 0, 0);
     v10 = ClearPaletteChanged_131922(0, 255);
     TogglePagesWithAudio_1077D(v10, 0, 0, 0);
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     if ( byte_199F38 && !sub_918D5(2) )
     {
       SetFadeStart_C5B94(0);
@@ -1861,7 +1861,7 @@ void sub_8AB6D()
     }
     ReleaseTime_12C2C6(1);
   }
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   currentScreen_199A08 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8AB3C je epilog funkce */
 }
@@ -1900,7 +1900,7 @@ void sub_8AD82(int16_t *a1)
   if ( byte_199BDD || v13[0] || byte_1AB124[currentPlayer_19999C] || !byte_19C198 || gameMode_199F3A || v1 )
   {
     byte_19C194 = 0;
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     byte_19C198 = 0;
     ClearFields_11C2F0();
   }
@@ -2440,7 +2440,7 @@ void sub_8B956(int16_t *a1)
   v2 = v1;
   v3 = 0;
   if ( v1 )
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   sub_124C08();
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
   if ( !dword_1975B8 )
@@ -2859,7 +2859,7 @@ char GetPlanetGravity_8BFE0( int a1)
   if ( *(uint8_t *)(v1 + 10) >= 5u )
     return 0;
   else
-    return byte_17D72A[5 * *(uint8_t *)(v1 + 10) + *(uint8_t *)(v1 + 5)];
+    return gravityTable_17D72A[5 * *(uint8_t *)(v1 + 10) + *(uint8_t *)(v1 + 5)];
 }
 // 8BFFE: conditional instruction was optimized away because eax.4<100u
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -3721,7 +3721,7 @@ char GetClimateMineralModifier_8CD02( int a1)
   v1 = 0;
   if ( a1 > -1 && a1 < 5 )
   {
-    v1 = byte_17D817[a1];
+    v1 = mineralModTable_17D817[a1];
     if ( v1 > 0 )
       _wcpp_1_unwind_leave(0, 0, "------CLIMATE modifier is %d  Planet: %d  Mineral: %d", v1, numPlanets_1999A2, a1);
   }
@@ -4703,7 +4703,7 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   v29 = memset(&word_19C204, 0, 8);
   ServiceAudioTick_FE8BE(v29, 0, 8, (int16_t *)&a17 + 1);
 LABEL_2:
-  dword_19C2E8 = (int)byte_17D817;
+  dword_19C2E8 = (int)mineralModTable_17D817;
   byte_19C31A = 0;
   dword_19C2CC = 1;
   ++byte_19C318;
@@ -5899,7 +5899,7 @@ void BeginScreen_8F1C4(void (*a1)(int, int), _BYTE *a2, int a3)
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v3 = SetPageOff_124D41();
   a1(v3, 1);
   ClearPaletteChanged_131922(0, 255);
@@ -9851,7 +9851,7 @@ LABEL_29:
         v9 = (int16_t *)((char *)v9 + 1);
       }
       while ( v11 );
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       v12 = FormatLeaderTitle_97588(byte_199F15, 1);
       sprintf(v33, (char *)v32, v12);
       if ( (uint16_t)Hook150_1E38B2((int)v33, 1u, v7, v32, (int16_t)v10) )   /* 1.50 09313C */
@@ -9880,7 +9880,7 @@ LABEL_15:
       }
 LABEL_931A4:
       byte_199F15 = -1;
-      v13 = unk_17CF00;
+      v13 = defaultMouseList_17CF00;
       byte_19C544 = -1;
       goto LABEL_15;
     }

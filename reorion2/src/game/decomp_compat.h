@@ -159,7 +159,7 @@ void PortGr_FrameWait(void);
    je v src/port/port_file.cpp - logicky tam patri vic nez do port_dos.cpp,
    protoze jde primo o adresarove hledani souboru.
    DosDta layout je OVEREN primo z volajicich mist v orion_part_18.c
-   (pevne bytove offsety na `unk_1AD828` odpovidaji presne standardnimu
+   (pevne bytove offsety na `fileSizeInfo_1AD828` odpovidaji presne standardnimu
    DOS DTA formatu - viz komentar u struktury nize a v port_file.h). */
 #pragma pack(push, 1)
 struct DosDta {

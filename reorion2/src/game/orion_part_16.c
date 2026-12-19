@@ -8511,7 +8511,7 @@ int16_t CheatGiveCurrentPlayer_FEC99(int a1)
   if ( gameMode_199F3A )
     return ShowMessage_77423((int)aThisIsnTASingl);
   result = currentPlayer_19999C;
-  byte_1ACE74 = 1;
+  cheatUsed_1ACE74 = 1;
   if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 40) == 100 )
     return sub_FEC20(currentPlayer_19999C, a1);
   return result;
@@ -8519,7 +8519,7 @@ int16_t CheatGiveCurrentPlayer_FEC99(int a1)
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
 // 199F3A: using guessed type char gameMode_199F3A;
-// 1ACE74: using guessed type char byte_1ACE74;
+// 1ACE74: using guessed type char cheatUsed_1ACE74;
 
 
 //----- (000FECDA) --------------------------------------------------------

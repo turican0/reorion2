@@ -5157,7 +5157,7 @@ int sub_6A7C8( int a1, int a2)
   v4 = GetBestDrive_56726(a1);
   v5 = shipDesignState_1927A8;
   *(_WORD *)(shipDesignState_1927A8 + 27) = v4;
-  *(_WORD *)(v5 + 29) = word_17FE9C[23 * v4];
+  *(_WORD *)(v5 + 29) = driveSpeedTable_17FE9C[23 * v4];
   v6 = sub_77D13(a1, a2);
   *(_WORD *)(shipDesignState_1927A8 + 229) = v6;
   v7 = word_180020[18 * v6];
@@ -5239,7 +5239,7 @@ int sub_6A7C8( int a1, int a2)
   return sub_6E8DA(a1);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 180020: using guessed type int16_t word_180020[];
 // 1927A8: using guessed type int shipDesignState_1927A8;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -5707,7 +5707,7 @@ int sub_6B247()
   v0 = GetBestDrive_56726(currentPlayer_19999C);
   v1 = shipDesignState_1927A8;
   *(_WORD *)(shipDesignState_1927A8 + 27) = v0;
-  *(_WORD *)(v1 + 29) = word_17FE9C[23 * v0];
+  *(_WORD *)(v1 + 29) = driveSpeedTable_17FE9C[23 * v0];
   *(_WORD *)(shipDesignState_1927A8 + 43) = GetBestComputer_5680D(currentPlayer_19999C);
   v2 = GetBestArmor_5685F(currentPlayer_19999C);   /* wave 182: result was dropped */
   *(_WORD *)(shipDesignState_1927A8 + 49) = v2;
@@ -5739,7 +5739,7 @@ int sub_6B247()
   while ( (int16_t)v7 < 8 );
   return sub_6E8DA(currentPlayer_19999C);
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 1927A8: using guessed type int shipDesignState_1927A8;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
 
@@ -5914,7 +5914,7 @@ int sub_6B577(int a1, int a2)
   v3 = shipDesignState_1927A8;
   v4 = *(uint8_t *)(a2 + 19);
   *(_WORD *)(shipDesignState_1927A8 + 27) = v4;
-  *(_WORD *)(v3 + 29) = word_17FE9C[23 * v4];
+  *(_WORD *)(v3 + 29) = driveSpeedTable_17FE9C[23 * v4];
   v5 = *(uint8_t *)(a2 + 16);
   *(_WORD *)(v3 + 229) = v5;
   if ( g_orion150 )   /* 1.50 06B5D2: sub_1E0A21 */
@@ -5979,7 +5979,7 @@ int sub_6B577(int a1, int a2)
   return *(_DWORD *)(shipDesignState_1927A8 + 241);
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 180020: using guessed type int16_t word_180020[];
 // 1927A8: using guessed type int shipDesignState_1927A8;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -6270,7 +6270,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     v10 = PlayMusic_24677(8, -1, 1);
     TogglePagesWithAudio_1077D(v10, -1, 1, a3);
   }
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v11 = *(int16_t *)(shipDesignState_1927A8 + 248);
   sub_6F544(*(_WORD *)(shipDesignState_1927A8 + 246), v11);
   v38 = 0;
@@ -7603,7 +7603,7 @@ void DrawDesignInfo_6D29C()
   Print_1212B3(236, 56, *(int *)((char *)&off_17FE70 + 46 * *(int16_t *)(shipDesignState_1927A8 + 27)));
   SetFontStyle_120BB5(2, (int)v70);
   SetFontCharSpacing_120E8C(1);
-  v62 = (char *)word_17FE9C[23 * *(int16_t *)(shipDesignState_1927A8 + 27)];
+  v62 = (char *)driveSpeedTable_17FE9C[23 * *(int16_t *)(shipDesignState_1927A8 + 27)];
   v2 = GetHString_7A990(0x17Eu);
   sprintf(v65, v2, (int)(intptr_t)v62);
   Print_1212B3(251, 71, (int)v65);
@@ -7955,7 +7955,7 @@ void DrawDesignInfo_6D29C()
 // 17FDEC: using guessed type _UNKNOWN *off_17FDEC;
 // 17FE00: using guessed type int16_t word_17FE00[];
 // 17FE70: using guessed type _UNKNOWN *off_17FE70;
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 19269C: using guessed type int dword_19269C[39];
 // 1927A8: using guessed type int shipDesignState_1927A8;
 // 19999C: using guessed type int16_t currentPlayer_19999C;

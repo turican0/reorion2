@@ -835,7 +835,7 @@ _UNKNOWN *off_184496 = (_UNKNOWN *)0x20000; // weak (was &loc_20000 - see sub_10
 // 71 ohlaseni a 76 posunu hodnoty na JEDNO kliknuti).
 // U spravne hodnoty 0xE0000 je dolni pulka 0, takze se smycka nepreursi.
 /* PORT (vlna 26 pokr. 41): stejna 12bajtova tabulka oblasti kurzoru jako
-   unk_17CF00 & spol. (viz komentar tam), jen se plni az za behu - InitMouse_123491
+   defaultMouseList_17CF00 & spol. (viz komentar tam), jen se plni az za behu - InitMouse_123491
    do ni ulozi rozmery obrazovky. IDA z ni udelala 1bajtovy `_UNKNOWN` plus
    dve samostatne promenne word_18452A/word_18452C, coz jsou ve skutecnosti
    jeji pole +8 (x1) a +10 (y1); v portu na sebe nemusely navazovat. */
@@ -1567,13 +1567,13 @@ int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD); // weak
    globalu - zmereno hlidacem v PortDebug_Checkpoint, ze takhle prisel o obsah
    `dword_1B06FC` (buffer pro hlavicku LBX) a hra pak pri kliknuti v menu
    spadla ve `fread`. Vytknuto do jedne struktury, at je rozlozeni jiste. */
-struct DosDta unk_1AD828; // weak
+struct DosDta fileSizeInfo_1AD828; // weak
 /* PORT (vlna 26 pokr. 46): hlavicka STREAM.LBX. `PlayStreamMusic_113765` do ni cte
    `fread(&unk_1AD854, 2048, 1, ...)`, ale IDA z nej udelala jednobajtovy
    `_UNKNOWN` -> kazde spusteni hudby menu prepsalo 2047 bajtu sousednich
    globalu. Skutecna velikost je 0x800 = 2048 B (vzdalenost k dalsimu
    symbolu byte_1AE054: 0x1AE054 - 0x1AD854). Stejna trida chyby jako u
-   DTA `unk_1AD828` o par radku vyse. */
+   DTA `fileSizeInfo_1AD828` o par radku vyse. */
 // vlna 12: tentativni "int dword_1AE0A4[]" nevytvarel definici (LNK2001
 // po odstraneni duplikatu z link_stubs.c). V puvodnich datech ma symbol
 // 4 bajty (0x1AE0A4..0x1AE0A8); two elements, see wave 26 below.

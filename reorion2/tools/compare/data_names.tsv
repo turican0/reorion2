@@ -1,4 +1,8 @@
 # listing name -> port name of renamed game globals (written by apply_data.py, read by gen150.py)
+unk_17CF00	defaultMouseList_17CF00
+byte_17D72A	gravityTable_17D72A
+byte_17D817	mineralModTable_17D817
+word_17FE9C	driveSpeedTable_17FE9C
 word_18248E	numLineEffects_18248E
 byte_182ACA	redrawBackground_182ACA
 byte_18319C	fadeStart_18319C
@@ -31,6 +35,7 @@ dword_19306C	stars_19306C
 dword_1930D4	planets_1930D4
 dword_1930DC	leaders_1930DC
 dword_193174	lbxCachePool_193174
+dword_19327C	fixedRandomSeed_19327C
 byte_19341C	hStringsData_19341C
 word_1975D4	shipList_1975D4
 dword_197F98	players_197F98
@@ -93,9 +98,11 @@ unk_1AA414	turnMessages_1AA414
 byte_1AB03F	netState_1AB03F
 byte_1AB069	audienceRequests_1AB069
 byte_1AB510	rStringsData_1AB510
+byte_1ACE74	cheatUsed_1ACE74
 word_1ACEB8	textBlockHeight_1ACEB8
 word_1ACEBA	textBlockWidth_1ACEBA
 dword_1ACF14	fmtTextState_1ACF14
+unk_1AD828	fileSizeInfo_1AD828
 dword_1B0838	helpList_1B0838
 dword_1B0840	autoFunction_1B0840
 dword_1B0844	savedAutoFunction_1B0844
@@ -125,6 +132,7 @@ dword_1BC2AC	keyBuffer_1BC2AC
 byte_1BC2E2	keyBufferWrite_1BC2E2
 byte_1BC2E3	keyBufferRead_1BC2E3
 byte_1BC2E4	keyAvailable_1BC2E4
+dword_1BC324	animBuffer_1BC324
 dword_1C0E40	ailCallDepth_1C0E40
 dword_1C0E50	ailLogFile_1C0E50
 dword_1C0E54	ailLogEnabled_1C0E54

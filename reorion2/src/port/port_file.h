@@ -58,7 +58,7 @@ int    PortFile_Access(const char* path, int mode);
 // DOS DTA (Disk Transfer Area) - vysledek INT 21h AH=4Eh/4Fh (FINDFIRST/
 // FINDNEXT ASCIZ). Layout OVEREN primo z volajicich mist v dekompilaci
 // (orion_part_18.c) - hra cte jednotlive polozky primo na pevnych
-// bytovych offsetech od zacatku DTA bufferu `unk_1AD828`:
+// bytovych offsetech od zacatku DTA bufferu `fileSizeInfo_1AD828`:
 //   dword_1AD842 (+0x1A) = velikost, word_1AD840 (+0x18) = datum,
 //   word_1AD83E (+0x16) = cas, unk_1AD846 (+0x1E) = jmeno (13 bajtu).
 // Presne odpovida standardnimu DOS DTA formatu (reserved 21B, attr 1B,

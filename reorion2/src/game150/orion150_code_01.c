@@ -1849,7 +1849,7 @@ void sub_1E0AF7(int a1)
   SetFontStyleShadow_120CCB(1, a1 - 18);
   if ( (uint8_t)byte_199A32 <= 9u )
   {
-    sub_1E0A60(word_17FE9C[23 * (uint8_t)byte_199A43], a1 - 38, 10, a1);
+    sub_1E0A60(driveSpeedTable_17FE9C[23 * (uint8_t)byte_199A43], a1 - 38, 10, a1);
     strcpy((char *)(a1 - 250), "^ ");
     v15 = (char *)(a1 - 251);
     do
@@ -2074,7 +2074,7 @@ void sub_1E0AF7(int a1)
 // 17F6A1: using guessed type _UNKNOWN *off_17F6A1;
 // 17F6C1: using guessed type int16_t word_17F6C1;
 // 17FE00: using guessed type int16_t word_17FE00[];
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 180024: using guessed type int16_t word_180024[];
 // 199876: using guessed type int dword_199876;
 // 199A30: using guessed type int16_t word_199A30;

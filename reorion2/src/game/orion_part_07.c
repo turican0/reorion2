@@ -1584,7 +1584,7 @@ uint8_t *sub_7B4DA( int a1, int a2)
       *(_BYTE *)(113 * v10 + stars_19306C + 22) = RollStarColor_8C807((uint8_t)galaxyAge_199CB3);
   }
   result = (uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1);
-  result[6] = byte_17D72A[5 * result[10] + result[5]];
+  result[6] = gravityTable_17D72A[5 * result[10] + result[5]];
   return result;
 }
 // 19306C: using guessed type int stars_19306C;
@@ -7776,7 +7776,7 @@ LABEL_37:
         }
         else if ( byte_19C19C )
         {
-          SetMouseList_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
           byte_19C19C = 0;
         }
         else
@@ -8542,7 +8542,7 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
     if ( (_BYTE)result )
     {
       byte_19C194 = 0;
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       byte_19C198 = 0;
       result = ClearFields_11C2F0();
       currentScreen_199A08 = 0;
@@ -11054,13 +11054,13 @@ void MainScreen_86188(char *a1)
     if ( (v85 & 0x8000u) != 0 && byte_199F0C == 1 )
     {
       byte_199F0C = 0;
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       v3 = 1;
       v82 = 0;
       AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
       sub_6F280();
     }
-    if ( byte_1ACE74 )
+    if ( cheatUsed_1ACE74 )
     {
       SetPageOff_124D41();
       DrawMainScreenView_84555(a1);
@@ -11114,7 +11114,7 @@ void MainScreen_86188(char *a1)
       if ( !v21 && *(_BYTE *)(stars_19306C + 113 * v73 + 22) != 6 && byte_19C19C )
       {
         byte_19C19C = 0;
-        SetMouseList_123E6C((int)unk_17CF00, 1);
+        SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
         RedirectAllRelocations_785EC(v73, currentPlayer_19999C);
         v64 = stars_19306C + 113 * v73;
         v23 = GetHString_7A990(0xDDu);
@@ -11469,7 +11469,7 @@ LABEL_207:
         {
           v82 = v47;
           byte_199F0C = 0;
-          SetMouseList_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
           sub_6F280();
         }
@@ -11481,7 +11481,7 @@ LABEL_207:
           sub_9191D();
           byte_199F0C = 0;
           sub_6F280();
-          SetMouseList_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
           v57 = ScaleFromMapScale_7927F((int16_t)(word_19C15E - 21));   /* wave 182: 0x87425 */
           mapOriginX_19998C += v57;
@@ -11744,7 +11744,7 @@ LABEL_207:
 // 19C1A0: using guessed type char byte_19C1A0;
 // 19C1A2: using guessed type char byte_19C1A2;
 // 19D32C: using guessed type char byte_19D32C;
-// 1ACE74: using guessed type char byte_1ACE74;
+// 1ACE74: using guessed type char cheatUsed_1ACE74;
 
 
 //----- (00087644) --------------------------------------------------------

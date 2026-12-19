@@ -331,7 +331,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   CreateBlankPicture_12D8F5(30, 30, dword_1AD598);
   DrawPictureToBitmap_12F578(dword_1AD598, v19);
   sub_12E1E0(0, 0, (int16_t *)(intptr_t)dword_1AD598, 0);
-  SetMouseList_123E6C((int)(intptr_t)unk_17CF00, 1);
+  SetMouseList_123E6C((int)(intptr_t)defaultMouseList_17CF00, 1);
   LoadLbxMessage_249F9(aBilltextLbx_2, 4, v6, 80);
   LbxCacheLoad_127C27((int)(intptr_t)aScienceLbx, 1, lbxCachePool_193174);
   MarkPaletteChanged_1318D4(0, 255);
@@ -2965,9 +2965,9 @@ int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2)
   int v3; // [esp+8h] [ebp-8h]
 
   if ( *a1 )
-    v3 = unknown_libname_1(a1, 0, &unk_1AD828);
+    v3 = unknown_libname_1(a1, 0, &fileSizeInfo_1AD828);
   else
-    v3 = unknown_libname_2(&unk_1AD828);
+    v3 = unknown_libname_2(&fileSizeInfo_1AD828);
   if ( v3 )
   {
     *a2 = 0;
@@ -2975,7 +2975,7 @@ int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2)
   }
   else
   {
-    strcpy(a2, unk_1AD828.name);
+    strcpy(a2, fileSizeInfo_1AD828.name);
     return 1;
   }
 }
@@ -2987,10 +2987,10 @@ int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2)
 //----- (00111610) --------------------------------------------------------
 int GetFileSize_111610(int a1)
 {
-  if ( unknown_libname_1(a1, 0, &unk_1AD828) )
+  if ( unknown_libname_1(a1, 0, &fileSizeInfo_1AD828) )
     return 0;
   else
-    return unk_1AD828.size;
+    return fileSizeInfo_1AD828.size;
 }
 // 139A4C: using guessed type int unknown_libname_1(_DWORD, _DWORD, _DWORD);
 // 1AD842: using guessed type int dword_1AD842;
@@ -2999,14 +2999,14 @@ int GetFileSize_111610(int a1)
 //----- (00111660) --------------------------------------------------------
 int *GetFileDateTime_111660(int a1)
 {
-  if ( unknown_libname_1(a1, 0, &unk_1AD828) )
+  if ( unknown_libname_1(a1, 0, &fileSizeInfo_1AD828) )
     return 0;
-  dword_1AD818 = ((unk_1AD828.date & 0xFE00) >> 9) + 1980;
-  dword_1AD814 = ((unk_1AD828.date & 0x1E0) >> 5) - 1;
-  dword_1AD810 = unk_1AD828.date & 0x1F;
-  dword_1AD80C = (unk_1AD828.time & 0xF800) >> 11;
-  dword_1AD808 = (unk_1AD828.time & 0x7E0) >> 5;
-  dword_1AD804 = 2 * (unk_1AD828.time & 0x1F);
+  dword_1AD818 = ((fileSizeInfo_1AD828.date & 0xFE00) >> 9) + 1980;
+  dword_1AD814 = ((fileSizeInfo_1AD828.date & 0x1E0) >> 5) - 1;
+  dword_1AD810 = fileSizeInfo_1AD828.date & 0x1F;
+  dword_1AD80C = (fileSizeInfo_1AD828.time & 0xF800) >> 11;
+  dword_1AD808 = (fileSizeInfo_1AD828.time & 0x7E0) >> 5;
+  dword_1AD804 = 2 * (fileSizeInfo_1AD828.time & 0x1F);
   dword_1AD81C = 0;
   dword_1AD820 = 0;
   dword_1AD824 = 0;
@@ -3022,8 +3022,8 @@ int *GetFileDateTime_111660(int a1)
 // 1AD81C: using guessed type int dword_1AD81C;
 // 1AD820: using guessed type int dword_1AD820;
 // 1AD824: using guessed type int dword_1AD824;
-// 1AD83E: using guessed type int16_t unk_1AD828.time;
-// 1AD840: using guessed type int16_t unk_1AD828.date;
+// 1AD83E: using guessed type int16_t fileSizeInfo_1AD828.time;
+// 1AD840: using guessed type int16_t fileSizeInfo_1AD828.date;
 
 
 //----- (00111763) --------------------------------------------------------

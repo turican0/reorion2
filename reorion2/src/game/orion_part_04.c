@@ -2862,13 +2862,13 @@ char CreateColonyShipDesign_564CD( int a1, int a2)
   Hook150_1E0E59(a2 + 23, 0xBu, a1, 0x23F0ED);   /* 1.50 56541 */
   v6 = 23 * *(uint8_t *)(a2 + 19);
   *(_BYTE *)(a2 + 92) = 45;
-  *(_BYTE *)(a2 + 20) = word_17FE9C[v6];
+  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v6];
   *(_WORD *)(a2 + 94) = sub_E0D98(1u, a1);
   result = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
   *(_BYTE *)(a2 + 96) = result;
   return result;
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 199CAE: using guessed type char language_199CAE;
 
 
@@ -2895,12 +2895,12 @@ void CreateOutpostShipDesign_56586( int a1, int a2)
   Hook150_1E0E59(a2 + 23, 0xBu, a1, 0x23F0EE);   /* 1.50 565FA */
   v6 = 23 * *(uint8_t *)(a2 + 19);
   *(_BYTE *)(a2 + 92) = 46;
-  *(_BYTE *)(a2 + 20) = word_17FE9C[v6];
+  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v6];
   *(_BYTE *)(a2 + 96) = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
   *(_WORD *)(a2 + 94) = sub_E0D98(4u, a1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56580 je epilog funkce */
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 199CAE: using guessed type char language_199CAE;
 
 
@@ -2947,7 +2947,7 @@ int CreateTransportDesign_5663E( int a1, int a2)
     SetBit_127712(a2 + 23, 11);
   v9 = 23 * *(uint8_t *)(a2 + 19);
   *(_BYTE *)(a2 + 92) = 47;
-  *(_BYTE *)(a2 + 20) = word_17FE9C[v9];
+  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v9];
   *(_BYTE *)(a2 + 96) = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
   if ( g_orion150 && *Hook150_Eseg(0x23F0EF) == 1 )   /* 1.50 0566F7: sub_1E0E6F */
     Hook150_1E0E8B(a2 + 23, a1);
@@ -2955,7 +2955,7 @@ int CreateTransportDesign_5663E( int a1, int a2)
   *(_WORD *)(a2 + 94) = result;
   return result;
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 199CAE: using guessed type char language_199CAE;
 
 
@@ -3870,13 +3870,13 @@ int16_t sub_57597( int a1)
   result = 1;
   if ( a1 < 8 )
   {
-    result = word_17FE9C[23 * (int16_t)GetBestDrive_56726(a1)];
+    result = driveSpeedTable_17FE9C[23 * (int16_t)GetBestDrive_56726(a1)];
     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) )
       result += g_orion150 ? *Hook150_Eseg(0x23DD63) : 2;   /* 1.50 0575C7: sub_1E043F */
   }
   return result;
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
@@ -3888,12 +3888,12 @@ int16_t GetDriveSpeed_575D6( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( a1 >= 8 )
     return a2 > 0;
-  result = word_17FE9C[23 * a2];
+  result = driveSpeedTable_17FE9C[23 * a2];
   if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + 2236) )
     result += g_orion150 ? *Hook150_Eseg(0x23DD63) : 2;   /* 1.50 0575FD: sub_1E043F */
   return result;
 }
-// 17FE9C: using guessed type int16_t word_17FE9C[];
+// 17FE9C: using guessed type int16_t driveSpeedTable_17FE9C[];
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 
 
@@ -5638,7 +5638,7 @@ void sub_59053(int a1, int a2, int a3)
 
 
 //----- (00059105) --------------------------------------------------------
-int sub_59105()
+int DrawCustomRacePicks_59105()
 {
   int v0; // ecx
   int v1; // eax
@@ -5970,7 +5970,7 @@ void DrawCustomRaceScreen_596A5()
   char *v50; // [esp-4h] [ebp-46h] BYREF
   char v51[80]; // [esp+0h] [ebp-42h] BYREF
   char v52[12]; // [esp+50h] [ebp+Eh] BYREF
-  // PORT (vlna 73): stejne jako v sub_59105 - v53..v56 je jedno pole peti
+  // PORT (vlna 73): stejne jako v DrawCustomRacePicks_59105 - v53..v56 je jedno pole peti
   // wordu se svislymi souradnicemi radku (72, 147, 222, 297, 372).
   _WORD v53[5]; // [esp+5Ch] [ebp+1Ah]
   _BYTE v57[8]; // [esp+68h] [ebp+26h] BYREF
@@ -6691,7 +6691,7 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   sub_5AAD4();
   ServiceAudioTick_FE8BE(0, (int)v8, v9, word_19B772);
   SetPageBack_124D7A();
-  sub_59105();
+  DrawCustomRacePicks_59105();
   CopyBackToOff_124E36();
   SetPageOff_124D41();
   DrawCustomRaceScreen_596A5();
@@ -6734,7 +6734,7 @@ LABEL_76:
     if ( word_19994C )
     {
       SetPageBack_124D7A();
-      sub_59105();
+      DrawCustomRacePicks_59105();
       v13 = (int16_t *)CopyBackToOff_124E36();
     }
     if ( !(_WORD)v57 )
@@ -6758,7 +6758,7 @@ LABEL_76:
         LoadKenText_58F1E(73, v47, 120);
         sub_77433(v47);
         SetPageBack_124D7A();
-        sub_59105();
+        DrawCustomRacePicks_59105();
         CopyBackToOff_124E36();
         SetPageOff_124D41();
         DrawCustomRaceScreen_596A5();
@@ -6794,7 +6794,7 @@ LABEL_76:
           LoadKenText_58F1E(74, v47, 80);
           sub_77433(v47);
           SetPageBack_124D7A();
-          sub_59105();
+          DrawCustomRacePicks_59105();
           CopyBackToOff_124E36();
           SetPageOff_124D41();
           DrawCustomRaceScreen_596A5();
@@ -6829,7 +6829,7 @@ LABEL_19:
             LoadKenText_58F1E(74, v47, 80);
             sub_77433(v47);
             SetPageBack_124D7A();
-            sub_59105();
+            DrawCustomRacePicks_59105();
             CopyBackToOff_124E36();
             SetPageOff_124D41();
             DrawCustomRaceScreen_596A5();
@@ -6863,7 +6863,7 @@ LABEL_19:
               LoadKenText_58F1E(74, v47, 80);
               sub_77433(v47);
               SetPageBack_124D7A();
-              sub_59105();
+              DrawCustomRacePicks_59105();
               CopyBackToOff_124E36();
               SetPageOff_124D41();
               DrawCustomRaceScreen_596A5();
@@ -7006,7 +7006,7 @@ LABEL_19:
           LoadKenText_58F1E(75, v47, 80);
           sub_77433(v47);
           SetPageBack_124D7A();
-          sub_59105();
+          DrawCustomRacePicks_59105();
           CopyBackToOff_124E36();
           SetPageOff_124D41();
           DrawCustomRaceScreen_596A5();
@@ -7089,7 +7089,7 @@ void sub_5AAD4()
   int16_t v20; // ax
   int16_t v21; // dx
   int v22; // eax
-  // PORT (vlna 73): stejny vzorec jako v sub_59105 a DrawCustomRaceScreen_596A5 - v23..v26 je
+  // PORT (vlna 73): stejny vzorec jako v DrawCustomRacePicks_59105 a DrawCustomRaceScreen_596A5 - v23..v26 je
   // jedno pole peti svislych souradnic radku a v27 + v28 pole ctyr vodorovnych
   // souradnic sloupcu. Tady se z nich pocitaji OBDELNIKY prvku (AddHiddenField_11438B),
   // takze rozbite hodnoty znamenaly spatne registrovana zaskrtavatka.
@@ -7885,7 +7885,7 @@ void sub_5B649(int a1)
       }
       while ( (int16_t)v8 < 10 );
       SetPageBack_124D7A();
-      sub_59105();
+      DrawCustomRacePicks_59105();
       CopyBackToOff_124E36();
       SetPageOff_124D41();
       DrawCustomRaceScreen_596A5();
@@ -7907,7 +7907,7 @@ void sub_5B649(int a1)
       v38 = 0;
       ShowMessage_77423((int)v32);
       SetPageBack_124D7A();
-      sub_59105();
+      DrawCustomRacePicks_59105();
       CopyBackToOff_124E36();
       SetPageOff_124D41();
       DrawCustomRaceScreen_596A5();
@@ -7927,7 +7927,7 @@ void sub_5B649(int a1)
               LoadKenText_58F1E(73, (char *)v32, 120);
               sub_77433(v32);
               SetPageBack_124D7A();
-              sub_59105();
+              DrawCustomRacePicks_59105();
               CopyBackToOff_124E36();
               SetPageOff_124D41();
               DrawCustomRaceScreen_596A5();
@@ -7958,7 +7958,7 @@ void sub_5B649(int a1)
                 LoadKenText_58F1E(74, (char *)v32, 80);
                 sub_77433(v32);
                 SetPageBack_124D7A();
-                sub_59105();
+                DrawCustomRacePicks_59105();
                 CopyBackToOff_124E36();
                 SetPageOff_124D41();
                 DrawCustomRaceScreen_596A5();
@@ -8008,7 +8008,7 @@ void sub_5B649(int a1)
                 LoadKenText_58F1E(74, (char *)v32, 80);
                 sub_77433(v32);
                 SetPageBack_124D7A();
-                sub_59105();
+                DrawCustomRacePicks_59105();
                 CopyBackToOff_124E36();
                 SetPageOff_124D41();
                 DrawCustomRaceScreen_596A5();
@@ -8064,7 +8064,7 @@ void sub_5B649(int a1)
             LoadKenText_58F1E(75, (char *)v32, 80);
             sub_77433(v32);
             SetPageBack_124D7A();
-            sub_59105();
+            DrawCustomRacePicks_59105();
             CopyBackToOff_124E36();
             SetPageOff_124D41();
             DrawCustomRaceScreen_596A5();
@@ -8076,7 +8076,7 @@ void sub_5B649(int a1)
         if ( word_19994C )
         {
           SetPageBack_124D7A();
-          sub_59105();
+          DrawCustomRacePicks_59105();
           v17 = (int)CopyBackToOff_124E36();
         }
         if ( !(_WORD)v38 )
@@ -13736,7 +13736,7 @@ void *sub_6264E(int16_t *a1)
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   SetPageOff_124D41();
   v1 = dword_19B87C;
   FlicDraw_12A478(0, 0, dword_19B87C);

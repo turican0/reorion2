@@ -1621,7 +1621,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
   }
   v10 = ClearPaletteChanged_131922(0, 255);
   TogglePagesWithAudio_1077D(v10, 255, v9, a2);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   FadeIn_C5C44();
   sub_1172FC();
   while ( 1 )
@@ -1637,7 +1637,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
           ResetMapFields_91A40();
         }
       }
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       byte_199F38 = 0;
       mapScale_199992 = v89;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x734A3 je epilog funkce */
@@ -1664,7 +1664,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
       {
         byte_19BED1 = 0;
         v13 = 1;
-        v14 = unk_17CF00;
+        v14 = defaultMouseList_17CF00;
         byte_19BED0 = 0;
       }
       else
@@ -1722,7 +1722,7 @@ LABEL_19:
       if ( byte_19BED0 )
       {
         byte_19BED0 = 0;
-        SetMouseList_123E6C((int)unk_17CF00, 1);
+        SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
         byte_19BED1 = 0;
         RedirectAllRelocations_785EC(v73, currentPlayer_19999C);
         v39 = 113 * v73 + stars_19306C;
@@ -1869,7 +1869,7 @@ LABEL_53:
         if ( byte_19BED1 == 1 )
         {
           v24 = 1;
-          SetMouseList_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
           byte_19BED1 = 0;
           v77 = -1;
           v74 = -1;
@@ -1983,7 +1983,7 @@ LABEL_53:
   v77 = -1;
   v74 = -1;
   v13 = 1;
-  v14 = unk_17CF00;
+  v14 = defaultMouseList_17CF00;
   byte_19BED1 = 0;
 LABEL_18:
   SetMouseList_123E6C((int)v14, v13);
@@ -2719,7 +2719,7 @@ LABEL_4:
   if ( v6 )
   {
     GetPlayerName_784A0(v15, v14);
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     if ( a2 )
     {
       v10 = v3 + stars_19306C;
@@ -2775,7 +2775,7 @@ char SelectRelocationStar_75180(int16_t *a1, int16_t *a2, int a3)
     if ( result )
     {
       *a2 = a3;
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       if ( *a2 == *a1 )
         CancelShipRelocation_7522B(*a2);
       else
@@ -4793,7 +4793,7 @@ LABEL_6:
 void sub_77961()
 {
   sub_7A795();
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   FadeIn_C5C44();
   MarkBlock_1112EC(mainPool_192ED4, 1);
   GetAutoFunction_107AF(&dword_19BED8);

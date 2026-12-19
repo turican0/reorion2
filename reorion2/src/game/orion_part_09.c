@@ -26,7 +26,7 @@ void sub_93BB0(int16_t *a1, int a2)
   DrawLeadersScreen_93550(a2);
   v3 = ClearPaletteChanged_131922(0, 255);
   TogglePagesWithAudio_1077D(v3, 255, 255, a1);
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   FadeIn_C5C44();
   sub_1172FC();
 }
@@ -486,7 +486,7 @@ void MoveLeaderToPool_943A0( int a1)
   {
     v8 = *(_WORD *)(v3 + 53);
     v9 = *(char *)(v3 + 58);
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     if ( byte_199F1F )
     {
       if ( v8 > -1 )
@@ -1171,7 +1171,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
     {
       ClearFields_11C2F0();
       DeactivateAutoFunction_119281();
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       sub_94376();
       sub_92F8A((int)a3);
       UpdatePlayerColonies_E2D72(currentPlayer_19999C, (int)a3);
@@ -1189,7 +1189,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
     v41 = sub_114177();
     if ( v15 == v57 )
     {
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       byte_19C544 = -1;
       word_19991A = -1;
       byte_199F15 = -1;
@@ -1208,7 +1208,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
         }
         else
         {
-          SetMouseList_123E6C((int)unk_17CF00, 1);
+          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
           byte_19C544 = -1;
           word_19991A = -1;
           byte_199F11 = 1;
@@ -1398,7 +1398,7 @@ LABEL_57:
     {
       if ( byte_19C544 == 2 )
       {
-        v30 = unk_17CF00;
+        v30 = defaultMouseList_17CF00;
         byte_19C544 = -1;
       }
       else
@@ -1412,7 +1412,7 @@ LABEL_57:
     {
       if ( byte_19C544 == 1 )
       {
-        v31 = unk_17CF00;
+        v31 = defaultMouseList_17CF00;
         byte_19C544 = -1;
 LABEL_99:
         SetMouseList_123E6C((int)v31, 1);
@@ -3996,7 +3996,7 @@ int16_t TryHireLeader_98062( int a1)
   v1 = a1;
   v2 = sub_97A2D(currentPlayer_19999C, a1);   /* 9807C */
   v3 = v2;
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v4 = 0;
   if ( *(_BYTE *)(leaders_1930DC + 59 * v1 + 57) == 4 )
   {
@@ -7004,7 +7004,7 @@ void SendColonyShipToPlanet_9B2C7(int a1)
     v42 = stars_19306C + 113 * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * (int16_t)a1 + 2);
     v12 = GetHString_7A990(0x134u);
     sprintf(v48, v12, v42);
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     v13 = ConfirmDialog_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
     v64 = v13;
     *(_BYTE *)(dword_19C598 + 274) = 1;
@@ -7068,7 +7068,7 @@ LABEL_55:
     sprintf(v48, v18, v39, v45);
   }
 LABEL_35:
-  SetMouseList_123E6C((int)unk_17CF00, 1);
+  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
   v20 = ConfirmDialog_77658((int)v48);   /* wave 182: YES/NO answer was dropped */
   v64 = v20;
   *(_BYTE *)(dword_19C598 + 274) = 1;
@@ -7096,7 +7096,7 @@ LABEL_38:
   if ( v24 )
   {
     GetPlayerName_784A0(v60, v49);
-    SetMouseList_123E6C((int)unk_17CF00, 1);
+    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
     v40 = stars_19306C + 113 * v22;
     if ( word_19C5AC )
       v25 = 315;
@@ -8594,7 +8594,7 @@ void PlanetsScreen_9D252()
       ClearFields_11C2F0();
       sub_1172D4();
       sub_124C08();
-      SetMouseList_123E6C((int)unk_17CF00, 1);
+      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
       sub_8F26E((int16_t *)v0);
       sub_1172FC();
       dword_1975C4 = 0;
