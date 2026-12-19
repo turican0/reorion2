@@ -8466,7 +8466,7 @@ LABEL_10:
           }
           goto LABEL_37;
         }
-        if ( (stars_19306C[14] & 4) == 0 )
+        if ( (stars_19306C[0].name[14] & 4) == 0 )
         {
           v86 = 0;
 LABEL_31:

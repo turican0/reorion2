@@ -15674,7 +15674,7 @@ extern PoolMemType* dword_192EF4;
 #define word_19304A  (word_192FDC[55])   /* vlna 156 */
 #define word_19304C  (word_192FDC[56])   /* vlna 156 */
 extern uint8_t* dword_193068;
-extern uint8_t* stars_19306C;
+extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
 extern uint8_t* dword_193178;
 #define word_1931AE word_1931AC[1]

@@ -7884,7 +7884,7 @@ int sub_BA8BF( int a1)
   v2 = 0;
   for ( i = 0; i < 5; ++i )
   {
-    v4 = *(int16_t *)(113 * a1 + stars_19306C + 2 * i + 74);
+    v4 = stars_19306C[a1].planetIndex[i];
     if ( v4 > -1 && planets_1930D4[v4].colony > -1 )
       ++v2;
   }
@@ -8940,7 +8940,7 @@ int LoadColonyLeaderPicture_BB8DD()
   int v1; // edx
 
   result = currentPlayer_19999C;
-  v1 = *(char *)(113 * curColonyStar_19F7B8 + stars_19306C + currentPlayer_19999C + 66);
+  v1 = *(char *)(113 * curColonyStar_19F7B8 + ((uint8_t*)stars_19306C) + currentPlayer_19999C + 66);
   if ( v1 != -1 )
   {
     result = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, v1, mainPool_192ED4, 0, 1u);

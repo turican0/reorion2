@@ -935,7 +935,7 @@ LABEL_4:
       v15 = (char *)v24 + 5 * v5;
       if ( *v15 == -1
         || (v16 = *v15, v16 == v26)
-        || v26 != *(char *)(stars_19306C + 113 * v5 + 20)
+        || v26 != stars_19306C[v5].owner
         || v16 != currentPlayer_19999C
         || v26 == v16 )
       {
@@ -1448,7 +1448,7 @@ int16_t sub_A0F2A(int16_t *a1, int a2, int16_t *a3)
   {
     v8 = fleetHeads_192248[i];
     a1 = (int16_t *)(ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v8));
-    v5 = stars_19306C + 113 * v3;
+    v5 = ((uint8_t*)stars_19306C) + 113 * v3;
     if ( *(int16_t *)((char *)a1 + 103) == *(_WORD *)(v5 + 15) )
     {
       LOWORD(a1) = *(int16_t *)((char *)a1 + 105);
@@ -1975,15 +1975,15 @@ int sub_A1762( int a1, int a2, void *a3, int a4)
   v23 = ScaleToMapScale_7926C(30);
   v22 = Random_1247A0(5u) + 1;
   v18 = 113 * a1;
-  v21 = ScaleToMapScale_7926C(*(_WORD *)(v18 + stars_19306C + 15));
-  v5 = ScaleToMapScale_7926C(*(_WORD *)(v18 + stars_19306C + 17));
+  v21 = ScaleToMapScale_7926C(*(_WORD *)(v18 + ((uint8_t*)stars_19306C) + 15));
+  v5 = ScaleToMapScale_7926C(*(_WORD *)(v18 + ((uint8_t*)stars_19306C) + 17));
   v6 = 0;
   v7 = 0;
   v8 = v22 * v23 + 10;
   if ( !a4 )
   {
-    v9 = *(_WORD *)(v18 + stars_19306C + 15);
-    v10 = *(_WORD *)(v18 + stars_19306C + 17);
+    v9 = *(_WORD *)(v18 + ((uint8_t*)stars_19306C) + 15);
+    v10 = *(_WORD *)(v18 + ((uint8_t*)stars_19306C) + 17);
     return sub_100010(a2, a3, v9, v10);
   }
   v25 = v8 + v5 < 420;
@@ -2085,7 +2085,7 @@ void SendMonsterToStar_A1A23( int a1, int a2, int a3)
         1,
         "Monster (ship id: %d) cannot move to %s (%d)!",
         a2,
-        (char *)(113 * v5 + stars_19306C),
+        (char *)(113 * v5 + ((uint8_t*)stars_19306C)),
         v5);
       DebugPause_6497C();
     }
@@ -2101,8 +2101,8 @@ void SendMonsterToStar_A1A23( int a1, int a2, int a3)
     *(_WORD *)(v8 + v7 + 101) = a1;
   }
   CalcDistanceParsecs_EBE79(
-    *(_WORD *)(stars_19306C + 113 * a1 + 15),
-    *(_WORD *)(stars_19306C + 113 * a1 + 17),
+    stars_19306C[a1].x,
+    stars_19306C[a1].y,
     *(_WORD *)(129 * a2 + ships_197F9C + 103),
     *(_WORD *)(129 * a2 + ships_197F9C + 105));
 }
@@ -2327,13 +2327,13 @@ unsigned int sub_A1C74(
       v25 = a4 + a2 + 293;
       v26 = a5 + a3 + 167;
     }
-    if ( sub_79D48(113 * v37 + stars_19306C) )
+    if ( sub_79D48(113 * v37 + ((uint8_t*)stars_19306C)) )
     {
       v27 = v25 + 3;
       v25 -= 12;
       word_190496 = AddHiddenField_11438B(v25, v26, v27, v26 + 15, &unk_179C1E, 0);
     }
-    if ( sub_79D40(113 * v37 + stars_19306C) )
+    if ( sub_79D40(113 * v37 + ((uint8_t*)stars_19306C)) )
       word_190490[0] = AddHiddenField_11438B(v25 - 12, v26, v25 + 3, v26 + 15, &unk_179C1E, 0);
     v28 = a4 + a2;
     v29 = a5 + a3;
@@ -3077,13 +3077,13 @@ char sub_A2C66( int a1, int a2, int a3, int a4, int a5, int a6)
     v7 += 60;
     v8 = a5 + a3 + 167;
   }
-  if ( sub_79D48(113 * a1 + stars_19306C) )
+  if ( sub_79D48(113 * a1 + ((uint8_t*)stars_19306C)) )
   {
     v7 -= 12;
     dword_1904D0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 33, lbxCachePool_193174);
     FlicDraw_12A478(v7, v8, dword_1904D0);
   }
-  result = sub_79D40(113 * a1 + stars_19306C);
+  result = sub_79D40(113 * a1 + ((uint8_t*)stars_19306C));
   if ( result )
   {
     dword_1904A0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 21, lbxCachePool_193174);
@@ -3211,7 +3211,7 @@ int sub_A3025( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
   a7 = (int16_t)a7;   /* wave 185: the stack word arg_0 is read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v9 = (_WORD *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, *(uint8_t *)(stars_19306C + 113 * a1 + 22) + 83, lbxCachePool_193174);
+  v9 = (_WORD *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, stars_19306C[a1].spectralClass + 83, lbxCachePool_193174);
   dword_19D218 = (int)v9;
   if ( currentScreen_199A08 == 29 )
   {
@@ -3441,7 +3441,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
         else
         {
           sub_C6FF3(v9 + 5, v89 + a7 + a5 + a9, 9, v50);
-          v46 = 113 * (int16_t)v50 + stars_19306C;
+          v46 = 113 * (int16_t)v50 + ((uint8_t*)stars_19306C);
           v10 = GetHString_7A990(0x16Au);
           sprintf(&v52, v10, v46);
           sub_A4C41(v102, a5, a6, a7, (int)&v52);
@@ -3460,7 +3460,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
           sub_A30C5((int16_t)v102, v81, v82, (int16_t)a7, v84, v72, 1);   /* wave 170: asm 0xA3408 */
           if ( StarHasContactedColony_78F4B(v80) )
           {
-            v47 = stars_19306C + 113 * v80;
+            v47 = ((uint8_t*)stars_19306C) + 113 * v80;
             v12 = GetHString_7A990(0x16Au);
             v13 = v82;
             sprintf(&v52, v12, v47);
@@ -3485,7 +3485,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
   if ( v104 )
     sub_A30C5((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
-  v16 = 113 * (int16_t)v50 + stars_19306C;
+  v16 = 113 * (int16_t)v50 + ((uint8_t*)stars_19306C);
   if ( *(char *)(v16 + 41) > -1 )
   {
     LOWORD(v16) = *(char *)(v16 + 41);
@@ -3505,18 +3505,18 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
     }
     v20 = 113 * (int16_t)v50;
     v70[0] = 0;
-    if ( *(char *)(v20 + stars_19306C + 41) <= -1 )
+    if ( *(char *)(v20 + ((uint8_t*)stars_19306C) + 41) <= -1 )
     {
       if ( !IsStarExploredBy_79E32(currentPlayer_19999C, v50) )
         goto LABEL_29;
-      v23 = (char *)dword_18F9B8[*(char *)(v20 + stars_19306C + 40)];
+      v23 = (char *)dword_18F9B8[*(char *)(v20 + ((uint8_t*)stars_19306C) + 40)];
     }
     else
     {
       v21 = (int16_t)v92;
       if ( IsStarExploredBy_79E32(currentPlayer_19999C, v92) )
       {
-        v49 = 113 * v21 + stars_19306C;
+        v49 = 113 * v21 + ((uint8_t*)stars_19306C);
         v22 = GetHString_7A990(0x16Cu);
         sprintf(v70, v22, v49);
         goto LABEL_29;
@@ -4024,11 +4024,11 @@ void sub_A404E( int a1)
   v4 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v5 = *v4;
   word_192FE0[0] = v4[1];
-  v6 = *(uint8_t *)(v2 + stars_19306C + 22);
+  v6 = *(uint8_t *)(v2 + ((uint8_t*)stars_19306C) + 22);
   word_192FE2[0] = v5;
   v7 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v6 + 83, lbxCachePool_193174);
-  v8 = stars_19306C;
-  dword_190470[*(uint8_t *)(v2 + stars_19306C + 22)] = v7;
+  v8 = ((uint8_t*)stars_19306C);
+  dword_190470[*(uint8_t *)(v2 + ((uint8_t*)stars_19306C) + 22)] = v7;
   v9 = *(uint8_t *)(v2 + v8 + 22);
   v29 = 0;
   v10 = 0;
@@ -4037,7 +4037,7 @@ void sub_A404E( int a1)
   byte_19D32D = 1;
   while ( 1 )
   {
-    v11 = *(_WORD *)(113 * a1 + stars_19306C + 2 * v29 + 74);
+    v11 = (uint16_t)stars_19306C[a1].planetIndex[v29];
     if ( v11 <= -1 )
     {
       v19 = 14 * v29;
@@ -4098,7 +4098,7 @@ void sub_A404E( int a1)
       ServiceAudioTick_FE8BE(v23, 0, 0, 0);
       qsort(dword_193184, 5, 14, sub_A5045);
       if ( !byte_199F18 && !CanShowStarPlanets_A44FC(a1, currentPlayer_19999C) )
-        CopyHString_8F6DF(*(uint8_t *)(113 * a1 + stars_19306C + 22) + 15, byte_19D228);
+        CopyHString_8F6DF(stars_19306C[a1].spectralClass + 15, byte_19D228);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C6 je epilog funkce */
     }
   }
@@ -4195,7 +4195,7 @@ _BOOL1 sub_A4426( int a1)
   char v3[120]; // [esp+0h] [ebp-78h] BYREF
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sprintf(v3, "%d> %s", a1, (char *)(stars_19306C + 113 * a1));
+  sprintf(v3, "%d> %s", a1, (char *)(((uint8_t*)stars_19306C) + 113 * a1));
   if ( strlen(v3) >= 0x14 )
     v3[20] = 0;
   v1 = strlen(v3) + 1;
@@ -4213,7 +4213,7 @@ void sub_A449A( int a1)
   char v1[120]; // [esp+0h] [ebp-78h] BYREF
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sprintf(v1, "%d> %s", a1, (char *)(stars_19306C + 113 * a1));
+  sprintf(v1, "%d> %s", a1, (char *)(((uint8_t*)stars_19306C) + 113 * a1));
   if ( strlen(v1) >= 0x14 )
     v1[20] = 0;
   strncmp(v1, dword_193274, (int16_t)strlen(v1));
@@ -4238,8 +4238,8 @@ _BOOL1 CanShowStarPlanets_A44FC( int a1, int a2)
   v2 = a1;
   v4 = IsStarExploredBy_79E32(a2, a1);
   v5 = IsPlayerOmniscient_79E06(a2);
-  result = *(_BYTE *)(stars_19306C + 113 * v2 + 22) == 6;
-  if ( *(_BYTE *)(stars_19306C + 113 * v2 + 22) == 6 )
+  result = stars_19306C[v2].spectralClass == 6;
+  if ( stars_19306C[v2].spectralClass == 6 )
     return 0;
   if ( v4 || v5 )
     return 1;
@@ -4490,8 +4490,8 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
       v30 = GetStringWidth_12066F((int)v28);
       while ( v14 < numPlayers_199998 )
       {
-        /* vlna 146: asm 0xA4B30 - eax = players_197F98 + 3753*bx, edx = stars_19306C + 113*var_E0 */
-        v15 = sub_79D50(3753 * v14 + (uint8_t*)players_197F98, 113 * v25 + stars_19306C);
+        /* vlna 146: asm 0xA4B30 - eax = players_197F98 + 3753*bx, edx = ((uint8_t*)stars_19306C) + 113*var_E0 */
+        v15 = sub_79D50(3753 * v14 + (uint8_t*)players_197F98, 113 * v25 + ((uint8_t*)stars_19306C));
         if ( v15 )
         {
           v16 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
@@ -4524,7 +4524,7 @@ LABEL_3:
       while ( v10 < numPlayers_199998 )
       {
         v11 = 3753 * v10;
-        if ( (uint8_t)sub_79CF9(v11 + (uint8_t*)players_197F98, 113 * v25 + stars_19306C) )
+        if ( (uint8_t)sub_79CF9(v11 + (uint8_t*)players_197F98, 113 * v25 + ((uint8_t*)stars_19306C)) )
         {
           v12 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
           do
@@ -4693,7 +4693,7 @@ void sub_A4E1B( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   dword_193274 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)dword_19D214, 20);
   memset(dword_193274, 0, 20);
-  sprintf(v2, "%d> %s", a1, (char *)(stars_19306C + 113 * a1));
+  sprintf(v2, "%d> %s", a1, (char *)(((uint8_t*)stars_19306C) + 113 * a1));
   if ( strlen(v2) >= 0x14 )
     v2[20] = 0;
   sprintf(dword_193274, v2);
@@ -4795,7 +4795,7 @@ void ShowStarSystemPanel_A4FBE(int a1, int a2, int a3)
   v10 = a3;
   v4 = word_192FF4[0];   /* wave 169: value, asm 0xA4FE9 */
   v9 = a2;
-  v7 = stars_19306C + 113 * word_192FDE[0];
+  v7 = ((uint8_t*)stars_19306C) + 113 * word_192FDE[0];
   v5 = GetHString_7A990(0x16Au);
   sprintf(v8, v5, v7);
   sub_A3FE6(v3);
@@ -12788,7 +12788,7 @@ int sub_AF7B4(int a1, int a2, int a3)
   *(_BYTE *)(v7 + 93) = v18;
   v8 = 113 * v4;
   *(_WORD *)(v7 + 101) = v4;
-  v9 = stars_19306C;
+  v9 = ((uint8_t*)stars_19306C);
   *(_BYTE *)(v7 + 100) = 0;
   *(_WORD *)(v7 + 103) = *(_WORD *)(v9 + v8 + 15);
   LOWORD(v8) = *(_WORD *)(v9 + v8 + 17);
@@ -13116,7 +13116,7 @@ int sub_AFE6E( int a1)
   result = 0;
   for ( i = 0; i < 5; ++i )
   {
-    v4 = *(_WORD *)(113 * a1 + stars_19306C + 2 * i + 74);
+    v4 = (uint16_t)stars_19306C[a1].planetIndex[i];
     if ( v4 != -1 )
     {
       v5 = planets_1930D4[v4].colony;
@@ -13157,7 +13157,7 @@ int sub_AFEFC(int a1, int a2, int a3)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   word_1827CE[0] = -2;
   word_1827D0 = -3;
-  if ( g_orion150 && (stars_19306C[14] & 8) )   /* 1.50 AFF11..AFF14: call sub_16948F (cave) - dword 1827CE = 0FFFEFFFFh */
+  if ( g_orion150 && (stars_19306C[0].name[14] & 8) )   /* 1.50 AFF11..AFF14: call sub_16948F (cave) - dword 1827CE = 0FFFEFFFFh */
   {
     word_1827CE[0] = -1;
     word_1827D0 = -2;

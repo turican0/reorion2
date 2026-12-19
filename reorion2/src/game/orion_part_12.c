@@ -1264,7 +1264,7 @@ int DrawColonyLeaderInfo_BD26C()
   int v6; // [esp-4h] [ebp-1F8h]
   _BYTE v7[500]; // [esp+0h] [ebp-1F4h] BYREF
 
-  result = *(char *)(stars_19306C + 113 * curColonyStar_19F7B8 + currentPlayer_19999C + 66);
+  result = *(char *)(((uint8_t*)stars_19306C) + 113 * curColonyStar_19F7B8 + currentPlayer_19999C + 66);
   if ( result != -1 )
   {
     dword_192EE4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_5, 0, lbxCachePool_193174);
@@ -1277,11 +1277,11 @@ int DrawColonyLeaderInfo_BD26C()
     SetFontStyleShadow_120CCB(2, (int)&unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
-    v3 = leaders_1930DC + 59 * *(char *)(currentPlayer_19999C + 113 * curColonyStar_19F7B8 + stars_19306C + 66);
+    v3 = leaders_1930DC + 59 * *(char *)(currentPlayer_19999C + 113 * curColonyStar_19F7B8 + ((uint8_t*)stars_19306C) + 66);
     if ( *(char *)(v3 + 55) <= 0 )
     {
       ShadeRect_1298DE(550, 433, 623, 442);
-      v5 = (_BYTE *)(59 * *(char *)(113 * curColonyStar_19F7B8 + stars_19306C + currentPlayer_19999C + 66) + leaders_1930DC);
+      v5 = (_BYTE *)(59 * *(char *)(113 * curColonyStar_19F7B8 + ((uint8_t*)stars_19306C) + currentPlayer_19999C + 66) + leaders_1930DC);
     }
     else
     {
@@ -1380,7 +1380,7 @@ int DrawColonyTitle_BD434()
   PrintCentered_1210FD(320, 0, (int)v19);
   if ( (((int)*(uint8_t *)(113
                                  * planets_1930D4[*(int16_t *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18 + 2)].star
-                                 + stars_19306C
+                                 + ((uint8_t*)stars_19306C)
                                  + 42) >> currentPlayer_19999C)
       & 1) != 0 )
   {
@@ -2710,7 +2710,7 @@ _BOOL1 sub_BEFA8( int a1)
     if ( !*(_WORD *)(v2 + 300)
       && !(uint16_t)GetBit_1276F0(
                               113 * planets_1930D4[*(int16_t *)(v2 + 2)].star
-                            + stars_19306C
+                            + ((uint8_t*)stars_19306C)
                             + 42,
                               currentPlayer_19999C) )
     {
@@ -2781,7 +2781,7 @@ unsigned int sub_BF01B(int a1, int a2)
   word_182AD1 = (uint16_t)AddButtonField_1151B0(556, 459, v8, v7, v29, 40);
   v9 = (_BYTE *)GetEString_CDF5C(213);
   word_182AD9 = AddHotKey_114C72(v9, 459);
-  if ( *(char *)(113 * curColonyStar_19F7B8 + stars_19306C + currentPlayer_19999C + 66) == -1 )
+  if ( *(char *)(113 * curColonyStar_19F7B8 + ((uint8_t*)stars_19306C) + currentPlayer_19999C + 66) == -1 )
   {
     v30 = (_BYTE *)GetEString_CDF5C(344);
     v12 = (_WORD *)LoadColonyGraphic_BBA8E(32);
@@ -3033,7 +3033,7 @@ void sub_BF581()
   {
     if ( byte_182AC8 == 1 && word_19F9F0 != -1 )
     {
-      sub_BADA0(stars_19306C + 113 * word_19F9F0);
+      sub_BADA0(((uint8_t*)stars_19306C) + 113 * word_19F9F0);
       sub_BEF4D(word_19F9F0);
     }
   }
@@ -3056,7 +3056,7 @@ int sub_BF5D4()
   result = word_19F9F0;
   if ( word_19F9F0 != -1 )
   {
-    v1 = 113 * word_19F9F0 + stars_19306C;
+    v1 = 113 * word_19F9F0 + ((uint8_t*)stars_19306C);
     SetColonyShadowFont_BAEFE();
     PrintCentered_1210FD(61, 135, v1);
     return sub_BEF4D(word_19F9F0);
@@ -3382,7 +3382,7 @@ int BuyProduction_BFC0B( int a1)
     v14 = (_BYTE *)GetEString_CDF5C(586);
     goto LABEL_20;
   }
-  v21 = *(uint8_t *)(stars_19306C + 113 * planets_1930D4[*(int16_t *)(v4 + 2)].star + 42);
+  v21 = stars_19306C[planets_1930D4[*(int16_t *)(v4 + 2)].star].blockaded;
   v5 = v21 >> currentPlayer_19999C;
   if ( ((v21 >> currentPlayer_19999C) & 1) != 0 )
   {
@@ -6089,7 +6089,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   sub_BAF84(2u, v3 == word_182AB7);
   if ( v5 == -1 )
   {
-    if ( (((int)*(uint8_t *)(stars_19306C
+    if ( (((int)*(uint8_t *)(((uint8_t*)stars_19306C)
                                    + 113
                                    * planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * v3 + 2)].star
                                    + 42) >> currentPlayer_19999C)
@@ -6717,7 +6717,7 @@ int sub_C3CFB()
   DrawSelectedColonyInfo_C3B3C();
   result = SetColonyFont_BB04E(1u);
   if ( selectedStar_199960 != -1 )
-    return PrintCentered_1210FD(444, 431, stars_19306C + 113 * selectedStar_199960);
+    return PrintCentered_1210FD(444, 431, ((uint8_t*)stars_19306C) + 113 * selectedStar_199960);
   return result;
 }
 // 19306C: using guessed type int stars_19306C;
@@ -6782,7 +6782,7 @@ void DrawColoniesScreen_C3D34( int a1)
       DrawSelectedColonyInfo_C3B3C();
       SetColonyFont_BB04E(1u);
       if ( selectedStar_199960 != -1 )
-        PrintCentered_1210FD(444, 431, 113 * selectedStar_199960 + stars_19306C);
+        PrintCentered_1210FD(444, 431, 113 * selectedStar_199960 + ((uint8_t*)stars_19306C));
       v9 = word_182974;
       if ( word_182974 != -1 && word_182AB7 != -1 )
       {
@@ -7373,7 +7373,7 @@ int sub_C48EF( int a1, int a2)
   int v7; // ebx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = 113 * a1 + stars_19306C;
+  v3 = 113 * a1 + ((uint8_t*)stars_19306C);
   LOWORD(a2) = *(char *)(v3 + currentPlayer_19999C + 23);
   if ( *(char *)(v3 + currentPlayer_19999C + 23) == -1
     || (v4 = planets_1930D4[*(char *)(v3 + currentPlayer_19999C + 23)].colony, v4 == -1)
@@ -7381,7 +7381,7 @@ int sub_C48EF( int a1, int a2)
   {
     for ( i = 0; i < 5; ++i )
     {
-      v6 = 113 * a1 + stars_19306C;
+      v6 = 113 * a1 + ((uint8_t*)stars_19306C);
       LOWORD(v6) = *(_WORD *)(v6 + 2 * i + 74);
       if ( (int16_t)v6 != -1 )
       {
@@ -7449,7 +7449,7 @@ int sub_C49C9(int a1, int a2)
   v20 = a2 + 7;
   do
   {
-    v4 = *(_WORD *)(113 * (int16_t)v17 + stars_19306C + 2 * (int16_t)v21 + 74);
+    v4 = (uint16_t)stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
     if ( v4 == -1 )
       goto LABEL_14;
     v5 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
@@ -7651,7 +7651,7 @@ unsigned int sub_C4ED1( int a1, int a2, int a3)
   v14 = dword_19F82C;
   for ( i = 0; i < 5; ++i )
   {
-    result = *(int16_t *)(2 * i + stars_19306C + 113 * v14 + 74);
+    result = stars_19306C[v14].planetIndex[i];
     if ( result == -1 )
     {
       ++v3;
@@ -7855,7 +7855,7 @@ int sub_C5426( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   word_1A08C0[a2] = a1;
-  if ( (((int)*(uint8_t *)(stars_19306C
+  if ( (((int)*(uint8_t *)(((uint8_t*)stars_19306C)
                                  + 113
                                  * planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].star
                                  + 42) >> currentPlayer_19999C)

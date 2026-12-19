@@ -4591,7 +4591,7 @@ void UpgradeShipDrives_580F5()
       v12 = *(int16_t *)(v11 + 101);
       if ( v12 <= -1
         || *(_BYTE *)(v11 + 17)
-        || !(uint16_t)GetBit_1276F0(113 * v12 + stars_19306C + 56, *(char *)(v11 + 99)) )
+        || !(uint16_t)GetBit_1276F0(113 * v12 + ((uint8_t*)stars_19306C) + 56, *(char *)(v11 + 99)) )
       {
         continue;
       }
@@ -9809,8 +9809,8 @@ LABEL_61:
       v3 = ((int16_t)ApproxDistance_134637(
                        *(_WORD *)(ships_197F9C + 129 * v23 + 103),
                        *(_WORD *)(ships_197F9C + 129 * v23 + 105),
-                       *(_WORD *)(stars_19306C + v2 + 15),
-                       *(_WORD *)(stars_19306C + v2 + 17))
+                       *(_WORD *)(((uint8_t*)stars_19306C) + v2 + 15),
+                       *(_WORD *)(((uint8_t*)stars_19306C) + v2 + 17))
           + 29)
          / 30;
       if ( (_WORD)v3 )
@@ -14181,12 +14181,12 @@ void sub_62E98()
     *(_WORD *)(dword_19B888 + 4256 * i + 6) = v0;
     do
     {
-      if ( v4 < numStars_19999A && *(_BYTE *)(113 * v4 + stars_19306C + 40) != 9 && sub_633FE(i, v4) )
+      if ( v4 < numStars_19999A && stars_19306C[v4].special != 9 && sub_633FE(i, v4) )
       {
         for ( k = 1; k < numStars_19999A; ++k )
         {
           v6 = *(_WORD *)(4 * k + dword_19B884 + 288 * v4);
-          if ( v6 <= 9 && *(_BYTE *)(stars_19306C + 113 * k + 40) != 9 )
+          if ( v6 <= 9 && stars_19306C[k].special != 9 )
           {
             v7 = *(_WORD *)(4 * k + 4256 * i + dword_19B888 + 370);
             if ( v7 > v6 )
@@ -14246,7 +14246,7 @@ void sub_63035()
           ++*v2;
           do
           {
-            v4 = *(_WORD *)(113 * v11 + stars_19306C + 2 * v12 + 74);
+            v4 = (uint16_t)stars_19306C[v11].planetIndex[v12];
             v10 = v4;
             v5 = 4256 * i + dword_19B888;
             v9 = 4256 * i;
@@ -14765,7 +14765,7 @@ void sub_638A9()
           v11 = (uint8_t *)(17 * m + (uint8_t*)planets_1930D4);
           v20[2] = 4 - v11[10];
           v18 = k;
-          if ( v17[k] < v17[(int16_t)v24] && !v11[15] && !*(_BYTE *)(113 * v11[2] + stars_19306C + 40) )
+          if ( v17[k] < v17[(int16_t)v24] && !v11[15] && !stars_19306C[v11[2]].special )
           {
             v12 = 3753 * v18 + (uint8_t*)players_197F98;
             v22 = 0;
@@ -14791,7 +14791,7 @@ void sub_638A9()
               v13 = (uint8_t*)planets_1930D4 + 17 * m;
               *(_BYTE *)(v13 + 15) = v25[0];
               ++v17[k];
-              *(_BYTE *)(113 * *(uint8_t *)(v13 + 2) + stars_19306C + 40) = v25[0];
+              stars_19306C[*(uint8_t *)(v13 + 2)].special = v25[0];
             }
             v14 = sub_63CA0(k);   /* 63AAE */
             if ( v14 >= 90 * (int16_t)v21 / 100 )

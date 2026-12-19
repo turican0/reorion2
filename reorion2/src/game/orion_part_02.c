@@ -184,7 +184,7 @@ int sub_239E8( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = 113 * planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].star + stars_19306C;
+  v2 = 113 * planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].star + ((uint8_t*)stars_19306C);
   v3 = *(_WORD *)(v2 + 15);
   v4 = *(_WORD *)(v2 + 17);
   v5 = ships_197F9C + 129 * a2;
@@ -216,11 +216,11 @@ int PickRandomColonyStar_23A5F()
   v2 = Random_1247A0(numStars_19999A) - 1;
   while ( !v0 && v1 < 1000 )
   {
-    if ( *(_BYTE *)(stars_19306C + 113 * v2 + 56) )
+    if ( stars_19306C[v2].hasColony )
     {
       for ( i = 0; i < 5; ++i )
       {
-        v4 = *(int16_t *)(113 * v2 + stars_19306C + 2 * i + 74);
+        v4 = stars_19306C[v2].planetIndex[i];
         if ( v4 != -1 )
         {
           v5 = planets_1930D4[v4].colony;
@@ -324,11 +324,11 @@ int PickRandomPlayerStar_23BEC( int a1)
   v1 = 0;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    if ( *(char *)(stars_19306C + 113 * i + 20) == a1 )
+    if ( stars_19306C[i].owner == a1 )
     {
       for ( j = 0; j < 5; ++j )
       {
-        v4 = *(int16_t *)(113 * i + stars_19306C + 2 * j + 74);
+        v4 = stars_19306C[i].planetIndex[j];
         if ( v4 != -1 )
         {
           v5 = planets_1930D4[v4].colony;
@@ -533,7 +533,7 @@ void EndColonyEvents_2401F( int a1)
     v5 = 0;
     for ( i = 0; i < numPlayers_199998; ++i )
     {
-      if ( (((int)*(uint8_t *)(stars_19306C
+      if ( (((int)*(uint8_t *)(((uint8_t*)stars_19306C)
                                      + 113
                                      * planets_1930D4[*(int16_t *)(361 * a1 + (uint8_t*)colonies_192B18 + 2)].star
                                      + 56) >> i)
@@ -552,7 +552,7 @@ void EndColonyEvents_2401F( int a1)
     v7 = 0;
     for ( j = 0; j < numPlayers_199998; ++j )
     {
-      if ( (((int)*(uint8_t *)(stars_19306C
+      if ( (((int)*(uint8_t *)(((uint8_t*)stars_19306C)
                                      + 113
                                      * planets_1930D4[*(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2)].star
                                      + 56) >> j)
@@ -573,7 +573,7 @@ void EndColonyEvents_2401F( int a1)
       v10 = 0;
       for ( k = 0; k < numPlayers_199998; ++k )
       {
-        if ( (((int)*(uint8_t *)(113 * v9 + stars_19306C + 56) >> k) & 1) != 0 )
+        if ( (((int)stars_19306C[v9].hasColony >> k) & 1) != 0 )
           ++v10;
       }
       if ( v10 < 2 )
@@ -671,7 +671,7 @@ int16_t sub_2448F( int a1)
   LOWORD(v2) = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    if ( (((int)*(uint8_t *)(113 * a1 + stars_19306C + 56) >> i) & 1) != 0 )
+    if ( (((int)stars_19306C[a1].hasColony >> i) & 1) != 0 )
       LOWORD(v2) = *(_WORD *)((uint8_t*)players_197F98 + 3753 * i + 60) + v2;
   }
   switch ( difficulty_199CB0 )
@@ -1117,7 +1117,7 @@ char DecodeMessage_24ACA(
         goto LABEL_12;
       case -127:
         v54[v37] = 0;
-        v38 = (char *)(113 * v51 + stars_19306C);
+        v38 = (char *)(113 * v51 + ((uint8_t*)stars_19306C));
         goto LABEL_12;
       case -126:
         v38 = scratch;

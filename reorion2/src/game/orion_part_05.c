@@ -11148,7 +11148,7 @@ LABEL_44:
         sub_713CE(v28);
         goto LABEL_71;
       case 1:
-        v24 = stars_19306C + 113 * (int16_t)v31;
+        v24 = ((uint8_t*)stars_19306C) + 113 * (int16_t)v31;
         v8 = 103;
         goto LABEL_47;
       case 2:
@@ -11160,7 +11160,7 @@ LABEL_59:
         }
         else
         {
-          v25 = stars_19306C + 113 * (int16_t)v32;
+          v25 = ((uint8_t*)stars_19306C) + 113 * (int16_t)v32;
           if ( (_WORD)v31 == 1 )
           {
             v22 = 1;
@@ -11224,7 +11224,7 @@ LABEL_47:
         v13 = 110;
         goto LABEL_58;
       case 6:
-        v26 = stars_19306C + 113 * (int16_t)v32;
+        v26 = ((uint8_t*)stars_19306C) + 113 * (int16_t)v32;
         if ( (_WORD)v31 == 1 )
         {
           v23 = 1;

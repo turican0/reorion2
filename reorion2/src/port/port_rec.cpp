@@ -989,7 +989,7 @@ void GrDump(const std::string& path)
         if (FILE* d = std::fopen((path + ".game").c_str(), "wb")) {
             // five of them are real C pointers (orion_data.c), the leaders sit in dseg
             const struct { const uint8_t* p; uint32_t size; } arr[] = {
-                { players_197F98, 8 * 3753 }, { stars_19306C, 72 * 113 }, { (const uint8_t*)planets_1930D4, 360 * 17 },
+                { players_197F98, 8 * 3753 }, { ((uint8_t*)stars_19306C), 72 * 113 }, { (const uint8_t*)planets_1930D4, 360 * 17 },
                 { colonies_192B18, 250 * 361 }, { ships_197F9C, 500 * 129 },
                 { reinterpret_cast<const uint8_t*>((uintptr_t)*reinterpret_cast<uint32_t*>(dseg + 0x1B0DC)), 67 * 59 } };
             for (const auto& a : arr) {
