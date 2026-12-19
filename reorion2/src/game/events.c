@@ -2868,10 +2868,7 @@ void EndColonyEvents_2401F( int a1)
     v5 = 0;
     for ( i = 0; i < numPlayers_199998; ++i )
     {
-      if ( (((int)*(uint8_t *)((uint8_t*)stars_19306C
-                                     + 113
-                                     * planets_1930D4[colonies_192B18[a1].planet].star
-                                     + 56) >> i)
+      if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star].hasColony >> i)
           & 1) != 0 )
         ++v5;
     }
@@ -2887,10 +2884,7 @@ void EndColonyEvents_2401F( int a1)
     v7 = 0;
     for ( j = 0; j < numPlayers_199998; ++j )
     {
-      if ( (((int)*(uint8_t *)((uint8_t*)stars_19306C
-                                     + 113
-                                     * planets_1930D4[colonies_192B18[a1].planet].star
-                                     + 56) >> j)
+      if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star].hasColony >> j)
           & 1) != 0 )
         ++v7;
     }

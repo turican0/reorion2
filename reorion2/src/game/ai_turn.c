@@ -6711,12 +6711,7 @@ void sub_D94B3(int a1, int a2, int a3, int a4)
         v27 -= 2;
         if ( v28 != -1 && (v39 || sub_D7669(word_1AA24C, v28)) && (!v39 || *v39 == v28) )
         {
-          *(_DWORD *)((char *)&a23 + 14) = *(uint8_t *)(17
-                                                              * *(int16_t *)(*(_DWORD *)((char *)&a24 + 2)
-                                                                           + (uint8_t*)colonies_192B18
-                                                                           + 2)
-                                                              + (uint8_t*)planets_1930D4
-                                                              + 2);
+          *(_DWORD *)((char *)&a23 + 14) = planets_1930D4[*(int16_t *)(*(_DWORD *)((char *)&a24 + 2) + (uint8_t*)colonies_192B18 + 2)].star;
           if ( !v43[*(_DWORD *)((char *)&a23 + 14)]
             && (((int)*(uint8_t *)(*(_DWORD *)((char *)&a23 + 14) + dword_1AA214) >> word_1AA24C) & 1) != 0 )
           {

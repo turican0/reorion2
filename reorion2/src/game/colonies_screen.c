@@ -724,10 +724,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   sub_BAF84(2u, v3 == word_182AB7);
   if ( v5 == -1 )
   {
-    if ( (((int)*(uint8_t *)((uint8_t*)stars_19306C
-                                   + 113
-                                   * planets_1930D4[colonies_192B18[v3].planet].star
-                                   + 42) >> currentPlayer_19999C)
+    if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[v3].planet].star].blockaded >> currentPlayer_19999C)
         & 1) != 0 )
     {
       v11 = (char *)GetEString_CDF5C(70);
@@ -2304,10 +2301,7 @@ int sub_C5426( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   word_1A08C0[a2] = a1;
-  if ( (((int)*(uint8_t *)((uint8_t*)stars_19306C
-                                 + 113
-                                 * planets_1930D4[colonies_192B18[a1].planet].star
-                                 + 42) >> currentPlayer_19999C)
+  if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star].blockaded >> currentPlayer_19999C)
       & 1) != 0
     || IsEvent16AtColony_234B8(a1) )
   {

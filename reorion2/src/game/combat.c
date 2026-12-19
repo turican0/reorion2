@@ -7649,8 +7649,7 @@ void sub_4A12A(int a1)
       else
       {
         strcpy(v29, "cmbtshp.lbx");
-        v19 = *(_WORD *)(v18 + 196) + 45 * *(uint8_t *)((uint8_t*)players_197F98 + 3753
-            * (g_orion150 && (int16_t)v25 > 8 ? *(int8_t *)(v18 + 312) : (int16_t)v25) + 38);   /* 1.50 04A37D: sub_1E32CD */
+        v19 = *(_WORD *)(v18 + 196) + 45 * players_197F98[g_orion150 && (int16_t)v25 > 8 ? *(int8_t *)(v18 + 312) : (int16_t)v25].color;   /* 1.50 04A37D: sub_1E32CD */
       }
       v21 = 313 * (int16_t)v30;
       if ( v26[*(int16_t *)(v21 + combatUnits_192864 + 196)] )

@@ -341,18 +341,9 @@ char sub_E6170()
     --v14;
     if ( (char)*((uint8_t *)v14) != -1 && v14->buildings[11] )
     {
-      LOBYTE(v13) = *(_BYTE *)((uint8_t*)stars_19306C
-                             + 113
-                             * *(uint8_t *)((uint8_t*)planets_1930D4
-                                                  + 17
-                                                  * colonies_192B18[(int)(v14 - colonies_192B18)].planet
-                                                  + 2)
-                             + 55) != (uint8_t)v14->owner;
+      LOBYTE(v13) = stars_19306C[planets_1930D4[v14->planet].star].colonizePlayer != (uint8_t)v14->owner;
       v15 = v13;
-      if ( *(_BYTE *)((uint8_t*)stars_19306C
-                    + 113
-                    * planets_1930D4[colonies_192B18[(int)(v14 - colonies_192B18)].planet].star
-                    + 55) == (uint8_t)v14->owner )
+      if ( stars_19306C[planets_1930D4[v14->planet].star].colonizePlayer == (uint8_t)v14->owner )
       {
         v13 = sub_E60C8(
                 (uint8_t*)stars_19306C + 113 * planets_1930D4[v14->planet].star,
@@ -4091,7 +4082,7 @@ int16_t sub_EB192(int a1)
     {
       v6 = 3753 * v4->owner + (uint8_t*)players_197F98;
       v7 = 113 * planets_1930D4[v5].star + (uint8_t*)stars_19306C;
-      v8 = &colonies_192B18[(int)(v4 - colonies_192B18)];
+      v8 = v4;
       while ( v8 > colonies_192B18 )
       {
         v9 = *(int16_t *)(((char *)v8) - 359);

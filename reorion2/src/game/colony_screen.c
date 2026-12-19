@@ -3410,10 +3410,7 @@ int DrawColonyTitle_BD434()
   }
   SetFontCharSpacing_120E8C(2);
   PrintCentered_1210FD(320, 0, (int)v19);
-  if ( (((int)*(uint8_t *)(113
-                                 * planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star
-                                 + (uint8_t*)stars_19306C
-                                 + 42) >> currentPlayer_19999C)
+  if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star].blockaded >> currentPlayer_19999C)
       & 1) != 0 )
   {
     v6 = sub_C5D97(30, 2);
