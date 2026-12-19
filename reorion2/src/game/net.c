@@ -2135,7 +2135,7 @@ void sub_F9C58(char *a1)
       {
         qmemcpy((void *)(361 * v19 + (uint8_t*)colonies_192B18), v11, 0x169u);
         v11 += 361;
-        UpdateStarSummary_E5296((_BYTE *)(113 * v16 + (uint8_t*)stars_19306C));
+        UpdateStarSummary_E5296(&stars_19306C[v16]);
       }
     }
     ServiceAudioTick_FE8BE(0, 0, 0, 0);

@@ -46,7 +46,7 @@ int sub_EBA96()
 
 
 //----- (000EBAC3) --------------------------------------------------------
-_BOOL1 sub_EBAC3( int a1, int a2, int a3, int a4)
+_BOOL1 sub_EBAC3(int a1, int a2, int a3, type_star *a4)
 {
   char v5; // bh
   int v6; // edx
@@ -55,10 +55,10 @@ _BOOL1 sub_EBAC3( int a1, int a2, int a3, int a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v5 = 0;
-  if ( (*(_BYTE *)(a4 + 57) & (uint8_t)~(1 << a3)) != 0 )
+  if ( (a4->hasWarpFieldInterdictor & (uint8_t)~(1 << a3)) != 0 )
   {
-    v6 = a1 - *(int16_t *)(a4 + 15);
-    v7 = a2 - *(int16_t *)(a4 + 17);
+    v6 = a1 - (int16_t)a4->x;
+    v7 = a2 - (int16_t)a4->y;
     return v6 * v6 + v7 * v7 <= 8100;
   }
   return v5;
@@ -139,7 +139,7 @@ LABEL_13:
     }
     else
     {
-      result = sub_EBAC3(*a6, *a7, a1, 113 * a4 + (uint8_t*)stars_19306C);
+      result = sub_EBAC3(*a6, *a7, a1, &stars_19306C[a4]);
       if ( result )
       {
         result = (char)a9;
@@ -1117,7 +1117,7 @@ void sub_ECBF7_131(int a1, int a2)
       v4[303] = 4;
       v15 = planets_1930D4;
       v4[321] = 0;
-      UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * *(uint8_t *)(v14 + ((int)(intptr_t)v15) + 2)));
+      UpdateStarSummary_E5296(&stars_19306C[*(uint8_t *)(v14 + ((int)(intptr_t)v15) + 2)]);
       v4[220] = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xECBF1 je epilog funkce */
     }
@@ -1194,7 +1194,7 @@ void sub_ECE05(
   v15->soldiers += v19;
   if ( v15->soldiers >= v18 )
     v15->soldiers = v18;
-  UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * planets_1930D4[v15->planet].star));
+  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[v15->planet].star]);
 }
 
 
@@ -1225,7 +1225,7 @@ void sub_ECECA(
     v14->soldiers = a5;
   if ( v15 <= v14->soldiers )
     v14->soldiers = v15;
-  UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * planets_1930D4[v14->planet].star));
+  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[v14->planet].star]);
 }
 
 
@@ -1638,29 +1638,29 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
 
 
 //----- (000ED713) --------------------------------------------------------
-int sub_ED713(char *a1, int a2)
+int sub_ED713(type_colony *a1, int a2)
 {
   int16_t v3; // ax
 
   memset(a2, 0, 55);
-  *(_WORD *)a2 = *a1;
-  v3 = (int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361;
+  *(_WORD *)a2 = a1->owner;
+  v3 = (int)(a1 - colonies_192B18);
   *(_WORD *)(a2 + 34) = -1;
   *(_DWORD *)(a2 + 28) = 0;
   *(_WORD *)(a2 + 32) = 0;
   *(_WORD *)(a2 + 26) = v3;
-  *(_WORD *)(a2 + 10) = *((_WORD *)a1 + 153);
-  *(_WORD *)(a2 + 12) = *((_WORD *)a1 + 152);
-  *(_WORD *)(a2 + 14) = sub_EC61E((int)a1);
+  *(_WORD *)(a2 + 10) = (uint16_t)a1->tanks;
+  *(_WORD *)(a2 + 12) = (uint16_t)a1->soldiers;
+  *(_WORD *)(a2 + 14) = sub_EC61E((int)((char *)a1));
   if ( g_orion150 )   /* 1.50 ED77D..ED790: sub_EC15C before sub_EC2AF */
   {
-    sub_EC15C(*a1, (_BYTE *)(a2 + 36), 1);
-    sub_EC2AF(a1, a2 + 36);
+    sub_EC15C(a1->owner, (_BYTE *)(a2 + 36), 1);
+    sub_EC2AF(((char *)a1), a2 + 36);
   }
   else
   {
-  sub_EC2AF(a1, a2 + 36);
-  sub_EC15C(*a1, (_BYTE *)(a2 + 36), 1);
+  sub_EC2AF(((char *)a1), a2 + 36);
+  sub_EC15C(a1->owner, (_BYTE *)(a2 + 36), 1);
   }
   return sub_EC3CE(a2, (uint8_t *)(a2 + 36), 0);
 }
@@ -1798,7 +1798,7 @@ int sub_ED908(int a1, int a2)
 
 
 //----- (000ED9EC) --------------------------------------------------------
-int sub_ED9EC(char *a1, unsigned int a2)
+int sub_ED9EC(type_colony *a1, unsigned int a2)
 {
   int v3; // ebx
   int v4; // eax
@@ -1827,10 +1827,10 @@ LABEL_26:
     if ( a2 != 2 )
       return v3;
 LABEL_19:
-    if ( (unsigned int)((int8_t)players_197F98[*a1].traits[0] / 2) > 1 )
+    if ( (unsigned int)((int8_t)players_197F98[*((char *)a1)].traits[0] / 2) > 1 )
       return v3;
     v4 = 8 * v3;
-    if ( !(a2 == 22 ? a1[312] == 0 : a1[332] == 0) )
+    if ( !(a2 == 22 ? (int8_t)a1->buildings[2] == 0 : (int8_t)a1->buildings[22] == 0) )
       return v3;
     return v4;
   }
@@ -1857,7 +1857,7 @@ LABEL_19:
     goto LABEL_19;
   }
 LABEL_25:
-  if ( (int8_t)players_197F98[*a1].traits[0] / 2 != 3 )
+  if ( (int8_t)players_197F98[*((char *)a1)].traits[0] / 2 != 3 )
     goto LABEL_26;
   return v3;
 }
@@ -1952,7 +1952,7 @@ LABEL_15:
           --v6;
           if ( !v19[310] || !v17((int16_t)v6) )
             goto LABEL_14;
-          v7 = sub_ED9EC(((char *)v5), v6);
+          v7 = sub_ED9EC(v5, v6);
           if ( v7 >= v16 )
           {
             if ( v7 != v16 )
@@ -2082,12 +2082,12 @@ LABEL_6:
 
 
 //----- (000EDDD8) --------------------------------------------------------
-int GetShipScrapValue_EDDD8(int a1)
+int GetShipScrapValue_EDDD8(type_ship *a1)
 {
-  if ( IsShipScrappable_EDD73(a1) )
-    return (int)(*(int16_t *)(a1 + 94)
-               - (__CFSHL__((uint64_t)*(int16_t *)(a1 + 94) >> 32, 2)
-                + 4 * ((uint64_t)*(int16_t *)(a1 + 94) >> 32))) >> 2;
+  if ( IsShipScrappable_EDD73(((int)(intptr_t)a1)) )
+    return (int)((int16_t)a1->design.cost
+               - (__CFSHL__((uint64_t)(int16_t)a1->design.cost >> 32, 2)
+                + 4 * ((uint64_t)(int16_t)a1->design.cost >> 32))) >> 2;
   else
     return 0;
 }

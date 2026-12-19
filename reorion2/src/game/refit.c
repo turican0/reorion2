@@ -185,7 +185,7 @@ void sub_C132A( int a1, int a2)
   v3 = a1;
   sub_BAAC5(60 * (a2 % 5) + 188, 61 * (a2 / 5) + 77, a1);
   v4 = GetStarPlanet_79C54(word_199830, word_199832);
-  v5 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * planets_1930D4[v4].colony), -(int16_t)(a1 + 100));   /* wave 182: result in al */
+  v5 = CanColonyBuild_E11BC(&colonies_192B18[planets_1930D4[v4].colony], -(int16_t)(a1 + 100));   /* wave 182: result in al */
   if ( v5 )
   {
     v7 = &ships_197F9C[v3];
@@ -322,7 +322,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
       {
         v20 = (int16_t)-(int16_t)(v4 + 100);
         v19 = GetStarPlanet_79C54(word_199830, word_199832);
-        v7 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * planets_1930D4[v19].colony), v20);   /* wave 182: result in al */
+        v7 = CanColonyBuild_E11BC(&colonies_192B18[planets_1930D4[v19].colony], v20);   /* wave 182: result in al */
         if ( v7 )
         {
           if ( (int8_t)ships_197F9C[v5].design.builder == currentPlayer_19999C )

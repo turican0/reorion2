@@ -1558,13 +1558,13 @@ unsigned int sub_A1C74(
       v25 = a4 + a2 + 293;
       v26 = a5 + a3 + 167;
     }
-    if ( sub_79D48(113 * v37 + (uint8_t*)stars_19306C) )
+    if ( sub_79D48(&stars_19306C[v37]) )
     {
       v27 = v25 + 3;
       v25 -= 12;
       word_190496 = AddHiddenField_11438B(v25, v26, v27, v26 + 15, &unk_179C1E, 0);
     }
-    if ( sub_79D40(113 * v37 + (uint8_t*)stars_19306C) )
+    if ( sub_79D40(&stars_19306C[v37]) )
       word_190490[0] = AddHiddenField_11438B(v25 - 12, v26, v25 + 3, v26 + 15, &unk_179C1E, 0);
     v28 = a4 + a2;
     v29 = a5 + a3;

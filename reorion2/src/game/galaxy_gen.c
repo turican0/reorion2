@@ -1636,7 +1636,7 @@ int16_t PickRandomStarPlanet_7C94E( int a1)
 
 
 //----- (0007C9EE) --------------------------------------------------------
-char UpgradeGuardedPlanet_7C9EE(uint8_t *a1, int a2)
+char UpgradeGuardedPlanet_7C9EE(type_planet *a1, int a2)
 {
   int v4; // eax
   int v5; // edx
@@ -1671,7 +1671,7 @@ char UpgradeGuardedPlanet_7C9EE(uint8_t *a1, int a2)
       v16 = 1;
       v18 = 1;
       v19 = 1;
-      if ( a1[4] == 3 )
+      if ( a1->type == 3 )
         goto LABEL_3;
       v4 = 0;
       do
@@ -1699,7 +1699,7 @@ LABEL_8:
       v16 = 1;
       v18 = 1;
       v19 = 1;
-      if ( a1[4] == 3 )
+      if ( a1->type == 3 )
       {
 LABEL_3:
         v20 = 0;
@@ -1718,21 +1718,21 @@ LABEL_3:
     default:
       break;
   }
-  a1[4] = 3;
+  a1->type = 3;
   v8 = RandomWeightedIndex_FE92D((const uint16_t *)v13, 5);
-  if ( v8 > (int)a1[5] )
-    a1[5] = v8;
+  if ( v8 > (int)a1->size )
+    a1->size = v8;
   v9 = RandomWeightedIndex_FE92D((const uint16_t *)v17, 5);
-  if ( v9 > (int)a1[10] )
-    a1[10] = v9;
+  if ( v9 > (int)a1->minerals )
+    a1->minerals = v9;
   if ( v20 )
   {
     v10 = RandomWeightedIndex_FE92D((const uint16_t *)v12, 10);
-    if ( v10 > (int)a1[8] )
-      a1[8] = v10;
+    if ( v10 > (int)a1->climate )
+      a1->climate = v10;
   }
-  sub_8C6C0(a1[2], (int)((uint8_t*)a1 - (uint8_t*)planets_1930D4) / 17);
-  return sub_7CB7C((uint8_t*)stars_19306C + 113 * a1[2], a2);
+  sub_8C6C0(a1->star, (int)(a1 - planets_1930D4));
+  return sub_7CB7C(&stars_19306C[a1->star], a2);
 #undef v13
 #undef v14
 #undef v15
@@ -1744,7 +1744,7 @@ LABEL_3:
 
 
 //----- (0007CB7C) --------------------------------------------------------
-char sub_7CB7C(uint8_t* a1, int a2)
+char sub_7CB7C(type_star *a1, int a2)
 {
   _BOOL1 v3; // ch
   int v4; // edi
@@ -1763,7 +1763,7 @@ char sub_7CB7C(uint8_t* a1, int a2)
   v3 = 0;
   v12 = -1;
   v4 = 2;
-  v13 = (a1 - (uint8_t*)stars_19306C) / 113;
+  v13 = (a1 - stars_19306C);
   v15 = 0;
   GetPlayerName_784A0(a2, v10);
   if ( a2 == 12 )
@@ -1783,7 +1783,7 @@ char sub_7CB7C(uint8_t* a1, int a2)
       v3 = planets_1930D4[v6].special > 0;
     LOWORD(v5) = v5 + 1;
   }
-  if ( v3 && (v5 = v4 >> *(_BYTE *)(a1 + 40), (v5 & 1) != 0) )
+  if ( v3 && (v5 = v4 >> a1->special, (v5 & 1) != 0) )
   {
     v15 = 1;
     if ( (int16_t)v12 == -1 )
@@ -1810,7 +1810,7 @@ char sub_7CB7C(uint8_t* a1, int a2)
   }
   if ( v15 )
   {
-    v8 = (char *)(a1 + 40);
+    v8 = (char *)(((uint8_t *)a1) + 40);
     do
       LOBYTE(v5) = sub_F4D46(v13, &v14, v8, 1, v4);   /* 1.50 7CCA0: call sub_F4D46 - the 1.40 source already has it */
     while ( *v8 <= 0 );

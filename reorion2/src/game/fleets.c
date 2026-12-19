@@ -66,7 +66,7 @@ void sub_6FF08(int a1, int a2)
     if ( word_1992E8[0] == 2
       && v12
       && (v11 = v10, GetShipOwner_77FF5(v10) == currentPlayer_19999C)
-      && sub_7843D(currentPlayer_19999C, 129 * v11 + (uint8_t*)ships_197F9C) )
+      && sub_7843D(currentPlayer_19999C, &ships_197F9C[v11]) )
     {
       word_199982 = sub_11C3C5(
                       v3 + 16 + (byte_199BC6 == 1),
@@ -1486,7 +1486,7 @@ char sub_71CE7()
       if ( v0 )
         result = g_orion150   /* 1.50 071DBC, 71DCA: sub_1E15F8 edi = the player of leader v5, sub_1E1611 = sub_79D50(edi, eax) */
                ? sub_79D50((int)(intptr_t)((uint8_t*)players_197F98 + 3753 * ships_197F9C[v5].owner), 113 * v4 + (uint8_t*)stars_19306C)
-               : sub_79D40(113 * v4 + (uint8_t*)stars_19306C);   /* asm `mov ch, al` */
+               : sub_79D40(&stars_19306C[v4]);   /* asm `mov ch, al` */
     }
   }
   return result;   /* wave 163: asm `mov al, ch` at loc_71DD1 */
@@ -2231,7 +2231,7 @@ int GetSelectedShipsScrapValue_72E61()
   {
     v2 = 13 * i;
     if ( *(_BYTE *)(v2 + dword_192B24 + 4) )
-      v0 += GetShipScrapValue_EDDD8((uint8_t*)ships_197F9C + 129 * *(int16_t *)(v2 + dword_192B24 + 11));
+      v0 += GetShipScrapValue_EDDD8(&ships_197F9C[*(int16_t *)(v2 + dword_192B24 + 11)]);
   }
   return v0;
 }
@@ -2987,7 +2987,7 @@ LABEL_19:
       {
         v21 = sub_74ED8();
         v22 = v21;
-        if ( v21 > -1 && sub_7843D(currentPlayer_19999C, 129 * v21 + (uint8_t*)ships_197F9C) )
+        if ( v21 > -1 && sub_7843D(currentPlayer_19999C, &ships_197F9C[v21]) )
         {
           SendFleetToStar_75D48(v73);
         }

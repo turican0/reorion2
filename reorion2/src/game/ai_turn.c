@@ -321,7 +321,7 @@ LABEL_253:
             || sub_CFF02((char *)v8) )
           {
             v30 = v139;
-            v32 = CanColonyBuild_E11BC((char *)v8, 26);   /* wave 182: result in al */
+            v32 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 26);   /* wave 182: result in al */
             v31 = v30 - 1;
             if ( v32 )
             {
@@ -333,7 +333,7 @@ LABEL_253:
               colonies_192B18[v33].buildQueue[0] = 26;
               goto LABEL_58;
             }
-            v21 = CanColonyBuild_E11BC((char *)v8, 27);   /* wave 182: result in al */
+            v21 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 27);   /* wave 182: result in al */
             if ( v21 )
             {
               v22 = (int16_t)v20;
@@ -349,7 +349,7 @@ LABEL_58:
               v28 = (uint8_t *)(v22 + 1);
               goto LABEL_50;
             }
-            v25 = CanColonyBuild_E11BC((char *)v8, 40);   /* wave 182: result in al */
+            v25 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 40);   /* wave 182: result in al */
             if ( v25 )
             {
               v26 = (int16_t)v20;
@@ -358,7 +358,7 @@ LABEL_58:
               colonies_192B18[*v23].buildQueue[0] = 40;
               goto LABEL_49;
             }
-            v35 = CanColonyBuild_E11BC((char *)v8, 8);   /* wave 182: result in al */
+            v35 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 8);   /* wave 182: result in al */
             if ( v35 )
             {
               v26 = (int16_t)v20;
@@ -367,7 +367,7 @@ LABEL_58:
               *(_WORD *)(v165 + (uint8_t*)colonies_192B18 + 277) = 8;
               goto LABEL_49;
             }
-            v36 = CanColonyBuild_E11BC((char *)v8, 41);   /* wave 182: result in al */
+            v36 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 41);   /* wave 182: result in al */
             if ( v36 )
             {
               v23 = &v120[(int16_t)v20];
@@ -380,7 +380,7 @@ LABEL_58:
               v40 = v120;
               goto LABEL_63;
             }
-            v41 = CanColonyBuild_E11BC((char *)v8, 28);   /* wave 182: result in al */
+            v41 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 28);   /* wave 182: result in al */
             if ( v41 )
             {
               v23 = &v120[(int16_t)v20];
@@ -397,7 +397,7 @@ LABEL_51:
               memmove(v23, v6, v8);
               continue;
             }
-            v42 = CanColonyBuild_E11BC((char *)v8, 24);   /* wave 182: result in al */
+            v42 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 24);   /* wave 182: result in al */
             if ( v42 )
             {
               v26 = (int16_t)v20;
@@ -407,7 +407,7 @@ LABEL_51:
               goto LABEL_49;
             }
             v6 = 23;
-            v43 = CanColonyBuild_E11BC((char *)v8, 23);   /* wave 182: result in al */
+            v43 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)v8), 23);   /* wave 182: result in al */
             if ( v43 )
             {
               v26 = (int16_t)v20;
@@ -1184,17 +1184,17 @@ LABEL_26:
 
 
 //----- (000D2754) --------------------------------------------------------
-void sub_D2754(int a1)
+void sub_D2754(type_colony *a1)
 {
   uint16_t v1; // dx
 
-  if ( !*(_BYTE *)(a1 + 6) )
+  if ( !(uint8_t)a1->isOutpost )
   {
-    if ( *(_BYTE *)(a1 + 10) )
+    if ( a1->population )
     {
-      v1 = *(_WORD *)(a1 + 277);
+      v1 = (uint16_t)a1->buildQueue[0];
       if ( v1 >= 0xFFDAu && (v1 <= 0xFFDAu || v1 >= 0xFFFDu) )
-        sub_D0B08((char *)a1);
+        sub_D0B08((char *)((int)(intptr_t)a1));
     }
   }
 }
@@ -1210,7 +1210,7 @@ void sub_D2783(char *a1, int a2)
 
 
 //----- (000D27A7) --------------------------------------------------------
-int sub_D27A7(int a1, _BYTE *a2)
+int sub_D27A7(int a1, type_player *a2)
 {
   int v4; // ebx
   int16_t v5; // di
@@ -1240,13 +1240,13 @@ int sub_D27A7(int a1, _BYTE *a2)
   v4 = 0;
   if ( *(_BYTE *)(a1 + 4) != 3 )
     goto LABEL_58;
-  if ( a2[282] == 3 )
+  if ( a2->techs[3] == 3 )
     v5 = 5;
   else
     v5 = 0;
-  v6 = (int16_t)sub_E0B4F((int16_t *)a1, (int)((uint8_t*)a2 - (uint8_t*)players_197F98) / 3753);   /* wave 182: 0xD27E8 cwde / add edi, eax */
+  v6 = (int16_t)sub_E0B4F((int16_t *)a1, (int)(a2 - players_197F98));   /* wave 182: 0xD27E8 cwde / add edi, eax */
   v7 = v6 + v5;
-  if ( a2[2220] || g_orion150 )   /* 1.50 D27F7: jmp */
+  if ( a2->traits[13] || g_orion150 )   /* 1.50 D27F7: jmp */
     v8 = sub_E0A14(*(uint8_t *)(a1 + 5));
   else
     v8 = 0;
@@ -1257,12 +1257,12 @@ int sub_D27A7(int a1, _BYTE *a2)
   v11 = *(_BYTE *)(a1 + 8) == 5 || *(_BYTE *)(a1 + 8) == 6;
   v28 = v11;
   v12 = *(uint8_t *)(a1 + 11);
-  v27 = a2[410] == 3;
+  v27 = a2->techs[131] == 3;
   if ( !*(_BYTE *)(a1 + 11) )
-    v12 = a2[308] == 3;
+    v12 = a2->techs[29] == 3;
   if ( g_orion150 && v12 && !*(_BYTE *)(a1 + 11) )   /* 1.50 0D286A: sub_1E2C61 - byte 23CDDD */
     v12 = *Hook150_Eseg(0x23CDDD);
-  v13 = a2[2208];
+  v13 = a2->traits[1];
   if ( v13 >= 0x32u )
   {
     if ( v13 <= 0x32u )
@@ -1298,9 +1298,9 @@ LABEL_26:
     goto LABEL_26;
   }
 LABEL_27:
-  if ( !a2[2225] )
+  if ( !a2->traits[18] )
   {
-    if ( a2[2224] )
+    if ( a2->traits[17] )
       v16 = (g_orion150 ? 38 : 75) * v12;   /* 1.50 D28DC: 26h */
     else
       v16 = (g_orion150 ? 75 : 150) * v12;   /* 1.50 D28E4: 4Bh */
@@ -1330,7 +1330,7 @@ LABEL_27:
   }
   v18 = v26 * v4 * ((uint8_t)byte_DD4B5[*(uint8_t *)(a1 + 10)] + 7) / 10;
   v4 = v18;
-  if ( !v28 || !a2[2219] )
+  if ( !v28 || !a2->traits[12] )
   {
     v19 = v18 * (100 - ((int)*((uint8_t *)&word_DD4BA + *(uint8_t *)(a1 + 8)) >> 2)) / 100;
     v4 = v19;
@@ -1340,7 +1340,7 @@ LABEL_27:
   v20 = *(_BYTE *)(a1 + 6);
   if ( !v20 )
   {
-    if ( a2[2217] )
+    if ( a2->traits[10] )
       goto LABEL_58;
 LABEL_52:
     v21 = v4 * (v27 + 18);
@@ -1351,11 +1351,11 @@ LABEL_57:
   }
   if ( v20 <= 1u )
   {
-    if ( !a2[2217] )
+    if ( !a2->traits[10] )
       goto LABEL_58;
     goto LABEL_52;
   }
-  if ( v20 == 2 && !a2[2218] )
+  if ( v20 == 2 && !a2->traits[11] )
   {
     v21 = v4 * (v27 + 4);
     v22 = 6;
@@ -1625,7 +1625,7 @@ void sub_D302E()
         if ( (int16_t)v3 == -1 )
         {
           v4 = 720 * (int16_t)v0;
-          v5 = sub_D27A7(v8 + (uint8_t*)planets_1930D4, (_BYTE *)(3753 * (int16_t)v0 + (uint8_t*)players_197F98));
+          v5 = sub_D27A7(v8 + (uint8_t*)planets_1930D4, &players_197F98[(int16_t)v0]);
           v6 = (int)off_183554;
         }
         else
@@ -3617,7 +3617,7 @@ void sub_D589B()
 
   for ( i = (uint8_t *)(13 * word_1AA238 + dword_1AA22C);
         (unsigned int)i > dword_1AA22C;
-        sub_D2754(361 * *i + (uint8_t*)colonies_192B18) )
+        sub_D2754(&colonies_192B18[*i]) )
   {
     i -= 13;
   }
@@ -4053,7 +4053,7 @@ void sub_D61E7(uint8_t *a1)
   {
     while ( 1 )
     {
-      RecalculateColony_E1D59((char *)v2);
+      RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)v2));
       if ( a1[4] >= a1[5] )
         break;
       if ( 2 * *(int16_t *)(v2 + 231) >= *(uint8_t *)(v2 + 254)
@@ -4097,7 +4097,7 @@ LABEL_D62C4:
       *(_BYTE *)(v2 + 4 * a1[4]++ + 13) |= 2u;
     }
   }
-  RecalculateColony_E1D59((char *)v2);
+  RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)v2));
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE8 je epilog funkce */
 }
 
@@ -4212,7 +4212,7 @@ void sub_D652C(uint8_t *a1)
   v3 = (char *)v2;
   while ( 1 )
   {
-    RecalculateColony_E1D59(v3);
+    RecalculateColony_E1D59((type_colony *)(uintptr_t)(v3));
     if ( a1[4] >= a1[6]
       || a1[2] >= v5
       && 2 * *(int16_t *)(v2 + 233) >= *(uint8_t *)(v2 + 259)
@@ -4467,7 +4467,7 @@ void sub_D6A00(uint8_t *a1)
   *(_WORD *)(((int)(intptr_t)v2) + 4 * a1[4] + 12) &= 0xFE7Fu;
   *(_BYTE *)(((int)(intptr_t)v2) + 4 * a1[4]++ + 13) |= 2u;
   ++a1[1];
-  RecalculateColony_E1D59((char *)((int)(intptr_t)v2));
+  RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)((int)(intptr_t)v2)));
   if ( v2->pollution < v3 )
   {
     dword_1AA224 = 361 * *a1 + (uint8_t*)colonies_192B18;
@@ -4651,7 +4651,7 @@ void sub_D6E1D(int16_t *a1)
   sub_D10EE(word_1AA234, a1);
   for ( k = (uint8_t *)(13 * word_1AA238 + dword_1AA22C);
         (unsigned int)k > dword_1AA22C;
-        sub_D2754(361 * *k + (uint8_t*)colonies_192B18) )
+        sub_D2754(&colonies_192B18[*k]) )
   {
     k -= 13;
   }
@@ -4750,7 +4750,7 @@ unsigned int sub_D6FDA(int a1, int a2)
     }
   }
   if ( v4 )
-    return sub_98C23(3753 * a1 + (uint8_t*)players_197F98, leaders_1930DC + 59 * a2, v4);
+    return sub_98C23(&players_197F98[a1], leaders_1930DC + 59 * a2, v4);
   return result;
 }
 
@@ -4810,7 +4810,7 @@ char sub_D7078(int a1, int a2)
     }
   }
   if ( v4 != v7 )
-    LOBYTE(v3) = sub_98C23((uint8_t*)players_197F98 + 3753 * a1, leaders_1930DC + 59 * a2, v4);
+    LOBYTE(v3) = sub_98C23(&players_197F98[a1], leaders_1930DC + 59 * a2, v4);
   return v3;
 }
 
@@ -4887,7 +4887,7 @@ void sub_D7171(int a1, int a2)
     if ( --v8 < 0 )
     {
       if ( v12[v7] )
-        sub_98C87((uint8_t*)players_197F98 + 3753 * v11, 59 * a2 + leaders_1930DC, (uint8_t*)stars_19306C + 113 * v7);
+        sub_98C87(&players_197F98[v11], 59 * a2 + leaders_1930DC, &stars_19306C[v7]);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD716B je epilog funkce */
     }
   }

@@ -1668,7 +1668,7 @@ char sub_122CC()
       *(_BYTE *)(v1 + 40) = *(_BYTE *)(v1 + 100);
       v4 = &planets_1930D4[v3];
       *(_BYTE *)(v1 + 100) = 0;
-      result = UpgradeGuardedPlanet_7C9EE(((uint8_t *)v4), v2);
+      result = UpgradeGuardedPlanet_7C9EE(v4, v2);
     }
   }
   for ( i = 0; i < numStars_19999A && !v6; ++i )
@@ -3014,7 +3014,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
       v35 = 1;
       goto LABEL_56;
     }
-    v21 = CanColonyBuild_E11BC((char *)((uint8_t*)&colonies_192B18[v31]), v20);   /* wave 182: result in al */
+    v21 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)((uint8_t*)&colonies_192B18[v31])), v20);   /* wave 182: result in al */
     if ( v21 )
     {
       v22 = 1;
@@ -3450,8 +3450,7 @@ LABEL_95:
     ((char *)v4)[(int16_t)a2 + 310] = 1;
   if ( v38 )
   {
-    UpdateStarSummary_E5296((_BYTE *)(113 * planets_1930D4[colonies_192B18[a1].planet].star
-                      + (uint8_t*)stars_19306C));
+    UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star]);
     if ( a2 == 45 )
       sub_10041C(v4->owner);
   }
@@ -3519,8 +3518,7 @@ LABEL_20:
         }
 LABEL_26:
         v10 = a1;
-        UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C
-                          + 113 * planets_1930D4[colonies_192B18[v10].planet].star));
+        UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[colonies_192B18[v10].planet].star]);
         if ( a2 == 45 )
           sub_10041C(colonies_192B18[v10].owner);
         goto LABEL_38;

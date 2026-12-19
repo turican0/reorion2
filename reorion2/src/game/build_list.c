@@ -456,7 +456,7 @@ int sub_AFEFC(int a1, int a2, int a3)
   word_18283A = 2;
   do
   {
-    v3 = CanColonyBuild_E11BC((char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18), a3);   /* wave 182: result in al */
+    v3 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], a3);   /* wave 182: result in al */
     if ( (word_18283A <= 54 && v3 == 1 || byte_182ACB) && a3 != 11 )
     {
       v4 = word_18283A++;
@@ -507,7 +507,7 @@ void sub_AFF9E()
   v2 = sub_AFDE9(11);
   if ( v1 > v2 )
   {
-    v3 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), 11);   /* wave 182: result in al */
+    v3 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], 11);   /* wave 182: result in al */
     if ( v3 )
     {
       v4 = word_1828A8++;
@@ -516,7 +516,7 @@ void sub_AFF9E()
   }
   if ( players_197F98[currentPlayer_19999C].techs[69] == 3 )
   {
-    v5 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), -15);   /* wave 182: result in al */
+    v5 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -15);   /* wave 182: result in al */
     if ( v5 )
     {
       v6 = word_1828A8++;
@@ -578,25 +578,25 @@ void sub_AFF9E()
     v19 = word_1828A8++;
     word_18283C[v19] = -9;
   }
-  v20 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), -4);   /* wave 182: result in al */
+  v20 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -4);   /* wave 182: result in al */
   if ( v20 )
   {
     v21 = word_1828A8++;
     word_18283C[v21] = -4;
   }
-  v22 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), -5);   /* wave 182: result in al */
+  v22 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -5);   /* wave 182: result in al */
   if ( v22 )
   {
     v23 = word_1828A8++;
     word_18283C[v23] = -5;
   }
-  v24 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), -6);   /* wave 182: result in al */
+  v24 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -6);   /* wave 182: result in al */
   if ( v24 )
   {
     v25 = word_1828A8++;
     word_18283C[v25] = -6;
   }
-  v26 = CanColonyBuild_E11BC((char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18), -7);   /* wave 182: result in al */
+  v26 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -7);   /* wave 182: result in al */
   if ( v26 )
   {
     v27 = word_1828A8++;
@@ -845,12 +845,12 @@ void sub_B0663()
       && (uint16_t)sub_C5D97(30, 2)
       || (v5 = word_18283C[v1], v5 > -100)
       && v5 <= -50
-      && !(v6 = CanColonyBuild_E11BC((char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18), v5))
+      && !(v6 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], v5))
       && byte_1827BF != 1
       || ((v7 = word_18283C[v1], v7 == -11) || v7 == -12 || v7 == -13 || v7 == -17 || v7 == -16)
       && !(uint16_t)sub_B16F0(word_18283C[v1])
       && word_18283C[v1] == -16
-      && !(v8 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), -55)) )
+      && !(v8 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], -55)) )
     {
       v9 = 4 - v13;
       v10 = &unk_1827B5;
@@ -1534,7 +1534,7 @@ LABEL_17:
       redrawBackground_182ACA = 1;
       return 0;
     }
-    v25 = CanColonyBuild_E11BC((char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8), a1);   /* wave 182: result in al */
+    v25 = CanColonyBuild_E11BC(&colonies_192B18[curColony_19F7A8], a1);   /* wave 182: result in al */
     if ( !v25 )
     {
       if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C - 99 * (a1 + 50) + 822) != 4
@@ -1600,7 +1600,7 @@ LABEL_17:
   if ( a1 == -16 )
   {
     v15 = 5;
-    v17 = CanColonyBuild_E11BC((char *)((uint8_t*)&colonies_192B18[v16]), -55);   /* wave 182: result in al */
+    v17 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)((char *)((uint8_t*)&colonies_192B18[v16])), -55);   /* wave 182: result in al */
     if ( !v17 )
     {
       v18 = GetEString_CDF5C(581);

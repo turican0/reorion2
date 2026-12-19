@@ -403,19 +403,19 @@ int GetCurrentBuildCost_E0F95(type_colony *a1)
 
 
 //----- (000E0FA4) --------------------------------------------------------
-int CanCompleteBuildItem_E0FA4(int a1)
+int CanCompleteBuildItem_E0FA4(type_colony *a1)
 {
   int16_t v2; // ax
   int result; // eax
   int16_t v4; // cx
 
-  v2 = GetBuildItemCost_E0DD6((char *)a1, *(_WORD *)(a1 + 277));
-  if ( v2 <= *(int16_t *)(a1 + 293) )
+  v2 = GetBuildItemCost_E0DD6((char *)((int)(intptr_t)a1), (uint16_t)a1->buildQueue[0]);
+  if ( v2 <= (int16_t)a1->buildProgress )
     return 1;
-  v4 = *(_WORD *)(a1 + 233) - *(uint8_t *)(a1 + 240);
+  v4 = a1->netIndustry - a1->industryConsumption;
   if ( v4 <= 0 )
     return -1;
-  result = (v4 + v2 - *(int16_t *)(a1 + 293) - 1) / v4;
+  result = (v4 + v2 - (int16_t)a1->buildProgress - 1) / v4;
   if ( (int16_t)result <= 0 )
     return 1;
   return result;
@@ -565,15 +565,15 @@ void sub_E116F(int a1)
 
 
 //----- (000E11BC) --------------------------------------------------------
-int8_t CanColonyBuild_E11BC(char *a1, int a2)
+int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  /* wave 182: rewritten from the asm (0xE11BC..0xE1834). Can colony a1 build
+  /* wave 182: rewritten from the asm (0xE11BC..0xE1834). Can colony ((char *)a1) build
      item a2: 0 = no, 1 = yes, 2 = not now (already there / not needed).
      Hex-Rays had lost the whole decision tree and the result (al). */
   int16_t id = (int16_t)a2;
-  uint8_t *pl = (uint8_t *)players_197F98 + 3753 * a1[0];
-  uint8_t *p17 = (uint8_t *)planets_1930D4 + 17 * *(int16_t *)(a1 + 2);
+  uint8_t *pl = (uint8_t *)players_197F98 + 3753 * a1->owner;
+  uint8_t *p17 = (uint8_t *)planets_1930D4 + 17 * a1->planet;
   uint8_t *star;
   int8_t r = 0;
   int i;
@@ -583,15 +583,15 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
     /* 0xE11ED: the technology must be known and the building not built yet */
     if ( pl[*(int16_t *)((char *)&word_17EB43 + 19 * id) + 0x117] != 3 )
       return 0;
-    if ( a1[id + 0x136] )
+    if ( ((char *)a1)[id + 0x136] )
       return 0;
     switch ( id )
     {
       case 1:   /* 0xE15F9: all population units of one race */
       {
-        uint32_t *p = (uint32_t *)(a1 + 12) + (uint8_t)a1[10];
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)(int8_t)a1->population;
         int first = -1;
-        while ( p > (uint32_t *)(a1 + 12) )
+        while ( p > (uint32_t *)(((char *)a1) + 12) )
         {
           --p;
           if ( ((uint8_t *)p)[1] & 4 )
@@ -602,8 +602,8 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
             first = *p & 0xF;
           else if ( first != (int)(*p & 0xF)
                  && !(g_orion150 && *Hook150_Eseg(0x23F0D9) == 1   /* 1.50 0E164B: sub_1E4EB2 */
-                      && *((char *)players_197F98 + 3753 * a1[0] + 0x89F) == 5)
-                 && *((char *)players_197F98 + 3753 * a1[0] + 0x89F) / 2 != 3 )
+                      && *((char *)players_197F98 + 3753 * a1->owner + 0x89F) == 5)
+                 && *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 != 3 )
             return 1;
         }
         return 2;
@@ -626,7 +626,7 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
           if ( col == -1 )
             continue;
           other = (uint8_t *)colonies_192B18 + 361 * col;
-          if ( other[0] != (uint8_t)a1[0] )
+          if ( other[0] != (uint8_t)a1->owner )
             continue;
           if ( other[id + 0x136] || (int16_t)sub_AFE0C(col, g_orion150 ? id : 3) >= 1 )   /* 1.50 0E1504, E1550: edx = id */
             r = 2;
@@ -634,11 +634,11 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
         return r;
       case 5:
       case 32:  /* 0xE14D2 */
-        return a1[0x143] ? 0 : 1;
+        return ((char *)a1)[0x143] ? 0 : 1;
       case 8:   /* 0xE14AD */
-        return a1[0x15F] ? 0 : 1;
+        return ((char *)a1)[0x15F] ? 0 : 1;
       case 9:   /* 0xE1330 */
-        if ( *((char *)players_197F98 + 3753 * a1[0] + 0x89F) / 2 == 3 )
+        if ( *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 == 3 )
           return 0;
         if ( g_orion150 && *(int16_t *)(pl + 0x29) == -1 )   /* 1.50 0E1355: sub_1E4BCB */
           return 1;
@@ -663,20 +663,20 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
         return seen ? 2 : 0;
       }
       case 17:  /* 0xE1425 */
-        return (uint8_t)a1[0xE2] == 8 ? 1 : 0;
+        return (uint8_t)((char *)a1)[0xE2] == 8 ? 1 : 0;
       case 18:  /* 0xE12E6 */
         return 0;
       case 20:
       case 31:  /* 0xE1477 */
-        return *((char *)players_197F98 + 3753 * a1[0] + 0x89F) / 2 == 3 ? 0 : 1;
+        return *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 == 3 ? 0 : 1;
       case 24:  /* 0xE14C6 */
-        return a1[0x14D] ? 0 : 1;
+        return ((char *)a1)[0x14D] ? 0 : 1;
       case 25:  /* 0xE156D: a race of the population that needs it */
       {
-        uint32_t *p = (uint32_t *)(a1 + 12) + (uint8_t)a1[10];
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)(int8_t)a1->population;
         uint8_t kind = p17[6];
         r = 2;
-        while ( p > (uint32_t *)(a1 + 12) )
+        while ( p > (uint32_t *)(((char *)a1) + 12) )
         {
           uint8_t *race;
           --p;
@@ -693,31 +693,31 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
         return r;
       }
       case 28:  /* 0xE14B9 */
-        if ( a1[0x14E] )
+        if ( ((char *)a1)[0x14E] )
           return 0;
-        return a1[0x14D] ? 0 : 1;
+        return ((char *)a1)[0x14D] ? 0 : 1;
       case 37:  /* 0xE1432 */
         if ( p17[0x10] & 2 )
           return 0;
-        return (uint8_t)a1[0xE2] >= 3 && (uint8_t)a1[0xE2] <= 9 ? 1 : 0;
+        return (uint8_t)((char *)a1)[0xE2] >= 3 && (uint8_t)((char *)a1)[0xE2] <= 9 ? 1 : 0;
       case 40:  /* 0xE14A0 */
-        if ( a1[0x13E] )
+        if ( ((char *)a1)[0x13E] )
           return 0;
-        return a1[0x15F] ? 0 : 1;
+        return ((char *)a1)[0x15F] ? 0 : 1;
       case 44:  /* 0xE1465 */
-        return (uint8_t)a1[0xE2] >= 2 && (uint8_t)a1[0xE2] <= 7 ? 1 : 0;
+        return (uint8_t)((char *)a1)[0xE2] >= 2 && (uint8_t)((char *)a1)[0xE2] <= 7 ? 1 : 0;
       case 46:  /* 0xE1386 */
         if ( g_orion150 )   /* 1.50 0E1386: sub_1E2EAF - byte 23F0D8 is the climate limit */
         {
           int8_t lim = *(int8_t *)Hook150_Eseg(0x23F0D8);
 
-          if ( !a1[0xDD] )
+          if ( !((char *)a1)[0xDD] )
             return 2;
           if ( lim == 1 )
-            return (int8_t)a1[0xE2] == lim ? 2 : 1;
-          return (int8_t)a1[0xE2] < lim ? 2 : 1;
+            return (int8_t)((char *)a1)[0xE2] == lim ? 2 : 1;
+          return (int8_t)((char *)a1)[0xE2] < lim ? 2 : 1;
         }
-        return a1[0xDD] ? 1 : 2;
+        return ((char *)a1)[0xDD] ? 1 : 2;
       case 48:  /* 0xE1407 */
         return sub_E112B(p17[2]);
       default:  /* 0xE137F */
@@ -739,7 +739,7 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
       case 0:   /* 0xE16F0 */
         if ( rec[0x10] < 2 )
           return 1;
-        if ( !a1[0x15E] && !a1[0x13E] && !a1[0x15F] )
+        if ( !((char *)a1)[0x15E] && !((char *)a1)[0x13E] && !((char *)a1)[0x15F] )
           return 0;
         if ( rec[0x10] == 4 )
           return pl[0x1D1] == 3;
@@ -749,7 +749,7 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
       case 1:   /* 0xE1757 */
         return pl[0x140] == 3;
       case 2:   /* 0xE1760 */
-        return a1[0x14C] && pl[0x1D4] == 3 ? 1 : 0;
+        return ((char *)a1)[0x14C] && pl[0x1D4] == 3 ? 1 : 0;
       case 4:   /* 0xE177D */
         return pl[0x184] == 3;
       default:
@@ -774,15 +774,15 @@ int8_t CanColonyBuild_E11BC(char *a1, int a2)
     case -6:   /* 0xE1813 */
       if ( pl[0x11E] != 3 )
         return 0;
-      return sub_E0C9B((int)a1, 8) ? 1 : 2;
+      return sub_E0C9B((int)((char *)a1), 8) ? 1 : 2;
     case -5:   /* 0xE180A */
       if ( pl[0x11F] != 3 )
         return 0;
-      return sub_E0C9B((int)a1, 8) ? 1 : 2;
+      return sub_E0C9B((int)((char *)a1), 8) ? 1 : 2;
     case -4:   /* 0xE17EB */
       if ( pl[0x11D] != 3 )
         return 0;
-      return sub_E0C9B((int)a1, 8) ? 1 : 2;
+      return sub_E0C9B((int)((char *)a1), 8) ? 1 : 2;
     default:
       return 0;
   }
@@ -1071,33 +1071,33 @@ int UpdateColonyClimate_E1CED(char *a1)
 
 
 //----- (000E1D59) --------------------------------------------------------
-void RecalculateColony_E1D59(char *a1)
+void RecalculateColony_E1D59(type_colony *a1)
 {
   char v2; // al
   int v3; // edx
   int16_t v4; // ax
 
-  memset(a1 + 239, 0, 4);
-  a1[221] = sub_DE03E((int)a1, *a1, 0);
-  UpdateColonyClimate_E1CED(a1);
-  v2 = sub_DEC95((int)a1, *a1, 0);
-  v3 = *a1;
-  a1[222] = v2;
-  a1[223] = sub_DFDC6((int)a1, v3, 0);
-  sub_DDB25(a1, 0);
-  sub_DF546((uint8_t *)a1);
-  sub_DEE1B(a1, 0);
-  sub_DE664((int)a1, 0);
-  sub_DEB4B((uint8_t *)a1);
-  sub_DF66F((int)a1);
-  v4 = (uint8_t)a1[240];
-  if ( v4 >= *(int16_t *)(a1 + 233) )
-    v4 = *(_WORD *)(a1 + 233);
-  *(_WORD *)(a1 + 245) = v4;
-  sub_DFF74((int)a1, 0);
-  sub_E08F6(a1);
-  sub_E03F1(a1, 0);
-  sub_E094F((int)a1);
+  memset(((char *)a1) + 239, 0, 4);
+  a1->foodPerFarmer = sub_DE03E((int)((char *)a1), a1->owner, 0);
+  UpdateColonyClimate_E1CED(((char *)a1));
+  v2 = sub_DEC95((int)((char *)a1), a1->owner, 0);
+  v3 = a1->owner;
+  a1->industryPerWorker = v2;
+  a1->researchPerScientist = sub_DFDC6((int)((char *)a1), v3, 0);
+  sub_DDB25(((char *)a1), 0);
+  sub_DF546((uint8_t *)((char *)a1));
+  sub_DEE1B(((char *)a1), 0);
+  sub_DE664((int)((char *)a1), 0);
+  sub_DEB4B((uint8_t *)((char *)a1));
+  sub_DF66F((int)((char *)a1));
+  v4 = (uint8_t)(int8_t)a1->industryConsumption;
+  if ( v4 >= (int16_t)a1->netIndustry )
+    v4 = a1->netIndustry;
+  a1->industryConsumed = v4;
+  sub_DFF74((int)((char *)a1), 0);
+  sub_E08F6(((char *)a1));
+  sub_E03F1(((char *)a1), 0);
+  sub_E094F((int)((char *)a1));
 }
 
 
@@ -1144,7 +1144,7 @@ char UpdateColonyMainOutput_E1E1F(int a1)
 //----- (000E1E84) --------------------------------------------------------
 void RecalculateColonyFull_E1E84(char *a1, int a2)
 {
-  RecalculateColony_E1D59(a1);
+  RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
   sub_DF8F0(*a1, a1, a2);
 }
 
@@ -1200,7 +1200,7 @@ int sub_E1EF4(int a1)
 
 
 //----- (000E1F24) --------------------------------------------------------
-int sub_E1F24(int a1)
+int sub_E1F24(type_player *a1)
 {
   int v2; // edx
   int v3; // esi
@@ -1210,13 +1210,13 @@ int sub_E1F24(int a1)
   int v8; // [esp+0h] [ebp-8h]
   int v9; // [esp+4h] [ebp-4h]
 
-  v2 = *(uint8_t *)(a1 + 801);
-  if ( *(_BYTE *)(v2 + a1 + 196) == 3 )
+  v2 = a1->researchTopic;
+  if ( *(_BYTE *)(v2 + ((int)(intptr_t)a1) + 196) == 3 )
     return 0;
-  v4 = *(int16_t *)(a1 + 172);
-  v5 = GetResearchFieldCost_E1E96(a1, v2);
+  v4 = a1->researchProduced;
+  v5 = GetResearchFieldCost_E1E96(((int)(intptr_t)a1), v2);
   v8 = v5;
-  v6 = *(_DWORD *)(a1 + 491);
+  v6 = a1->researchProgress;
   if ( !v4 && v6 <= v5 )
     return -1;
   v9 = 0;
@@ -1786,7 +1786,7 @@ void UpdateColony_E2A70( int a1, int a2)
   v3 = (char *)(v2 + (uint8_t*)colonies_192B18);
   if ( !*(_BYTE *)(v2 + (uint8_t*)colonies_192B18 + 6) )
   {
-    RecalculateColony_E1D59((char *)(v2 + (uint8_t*)colonies_192B18));
+    RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)(v2 + (uint8_t*)colonies_192B18)));
     sub_DF8F0(*v3, v3, a2);
   }
   RecalcPlayerTotals_E2710(&players_197F98[*v3]);
@@ -1816,7 +1816,7 @@ void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
         v8 = &colonies_192B18[v7];
         if ( v8->owner == a2 && !v8->isOutpost )
         {
-          RecalculateColony_E1D59(((char *)v8));
+          RecalculateColony_E1D59(v8);
           sub_DF8F0(v8->owner, ((char *)v8), a3);
         }
       }
@@ -1850,7 +1850,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   {
     --v2;
     if ( v2->owner != -1 && !v2->isOutpost )
-      RecalculateColony_E1D59(((char *)v2));
+      RecalculateColony_E1D59(v2);
   }
   for ( i = 0; i < numPlayers_199998; ++i )
     sub_DF8F0(i, 0, a2);
@@ -1948,7 +1948,7 @@ int UpdatePlayerColonies_E2D72(int a1, int a2)
     --v3;
     if ( v3->owner == v2 && !v3->isOutpost )
     {
-      RecalculateColony_E1D59(((char *)v3));
+      RecalculateColony_E1D59(v3);
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
     }
   }
@@ -2625,7 +2625,7 @@ LABEL_99:
     if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
       RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
     RecalcPlayerTotals_E2710(&players_197F98[*v12]);
-    v13 = CanColonyBuild_E11BC(v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
+    v13 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v41), *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
 LABEL_25:
       *(_WORD *)(v41 + 277) = -1;
@@ -2633,7 +2633,7 @@ LABEL_25:
     {
       if ( v10 <= 0x2C )
       {
-        v14 = CanColonyBuild_E11BC(v41, 44);   /* wave 182: result in al */
+        v14 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v41), 44);   /* wave 182: result in al */
         if ( !v14 )
           RemoveBuildItemFromQueue_B206F((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361, 44);
       }

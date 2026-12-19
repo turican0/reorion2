@@ -922,9 +922,9 @@ int16_t sub_79CD2( int a1, int a2)
 
 
 //----- (00079CF9) --------------------------------------------------------
-int sub_79CF9(int a1, int a2)
+int sub_79CF9(int a1, type_star *a2)
 {
-  return ((int)*(uint8_t *)(a2 + 63) >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
+  return ((int)a2->hasArtemisNet >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
 }
 
 
@@ -938,16 +938,16 @@ _BOOL1 HasColonyAtStar_79D1C( int a1, int a2)
 
 
 //----- (00079D40) --------------------------------------------------------
-_BOOL1 sub_79D40(int a1)
+_BOOL1 sub_79D40(type_star *a1)
 {
-  return *(_BYTE *)(a1 + 64) != 0;
+  return a1->hasDimensionalPortal != 0;
 }
 
 
 //----- (00079D48) --------------------------------------------------------
-_BOOL1 sub_79D48(int a1)
+_BOOL1 sub_79D48(type_star *a1)
 {
-  return *(_BYTE *)(a1 + 63) != 0;
+  return a1->hasArtemisNet != 0;
 }
 
 

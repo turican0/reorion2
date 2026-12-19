@@ -139,7 +139,7 @@ int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, in
   word_1998A2 = numCombatUnits_1998C0 - 1;
   if ( combatDefender_19988E < 8 && a5 < numStars_19999A )
   {
-    if ( (uint8_t)sub_79CF9((uint8_t*)players_197F98 + 3753 * combatDefender_19988E, (uint8_t*)stars_19306C + 113 * a5) )
+    if ( (uint8_t)sub_79CF9((uint8_t*)players_197F98 + 3753 * combatDefender_19988E, &stars_19306C[a5]) )
     {
       v16 = Hook150_1E011D(&v79);   /* 1.50 40378: call sub_1E011D; 4037D mov [var_8], al */
       v84 = v16;
@@ -5747,7 +5747,7 @@ LABEL_36:
   }
   if ( combatDefender_19988E < 8
     && (int16_t)a29 < numStars_19999A
-    && (uint8_t)sub_79CF9((uint8_t*)players_197F98 + 3753 * combatDefender_19988E, 113 * (int16_t)a29 + (uint8_t*)stars_19306C) )
+    && (uint8_t)sub_79CF9((uint8_t*)players_197F98 + 3753 * combatDefender_19988E, &stars_19306C[(int16_t)a29]) )
   {
     v42 = sub_3868F(0);   /* wave 184: 47D4D mov [arg_62], al */
     v186 = v42;

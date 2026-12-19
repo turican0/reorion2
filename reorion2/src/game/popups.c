@@ -2407,7 +2407,7 @@ char FormatColonyBonuses_C9FC4( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   sub_CDBD9();
-  sub_E5430((_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C), (_BYTE *)(17 * v2 + (uint8_t*)planets_1930D4), v29);
+  sub_E5430(&players_197F98[currentPlayer_19999C], (_BYTE *)(17 * v2 + (uint8_t*)planets_1930D4), v29);
   v20 = GetPlanetName_77B28(v2);
   v3 = (char *)GetEString_CDF5C(209);
   v4 = &v28[sprintf(v28, v3, v20)];
@@ -2551,7 +2551,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       goto LABEL_13;
     }
     v85 = &players_197F98[currentPlayer_19999C];
-    sub_E5430(((_BYTE *)v85), (_BYTE *)((uint8_t*)&planets_1930D4[v4]), v81);
+    sub_E5430(v85, (_BYTE *)((uint8_t*)&planets_1930D4[v4]), v81);
     v58 = GetPlanetName_77B28(a1);
     v5 = (char *)GetEString_CDF5C(82);
     v6 = v2 + sprintf(v2, v5, &unk_179E6E, v58);

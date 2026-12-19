@@ -589,13 +589,13 @@ char sub_A2C66( int a1, int a2, int a3, int a4, int a5, int a6)
     v7 += 60;
     v8 = a5 + a3 + 167;
   }
-  if ( sub_79D48(113 * a1 + (uint8_t*)stars_19306C) )
+  if ( sub_79D48(&stars_19306C[a1]) )
   {
     v7 -= 12;
     dword_1904D0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 33, lbxCachePool_193174);
     FlicDraw_12A478(v7, v8, dword_1904D0);
   }
-  result = sub_79D40(113 * a1 + (uint8_t*)stars_19306C);
+  result = sub_79D40(&stars_19306C[a1]);
   if ( result )
   {
     dword_1904A0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 21, lbxCachePool_193174);
@@ -1712,7 +1712,7 @@ void ShowColonyInfo_A453F( int16_t a1)
   v0 = 17 * v32;
   strcpy(v40, GetHString_7A990(0x16Eu));
   strcpy(v41, GetHString_7A990(0x16Fu));
-  sub_E5430((_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C), (_BYTE *)(v0 + (uint8_t*)planets_1930D4), v42);
+  sub_E5430(&players_197F98[currentPlayer_19999C], (_BYTE *)(v0 + (uint8_t*)planets_1930D4), v42);
   v1 = GetHString_7A990(0x170u);
   sprintf(v36, aM2530, v1);
   v2 = (char *)v36 - 1;   /* vlna 124: cil je sousedni buffer v36, ne &v35 */
@@ -1927,7 +1927,7 @@ LABEL_3:
       while ( v10 < numPlayers_199998 )
       {
         v11 = 3753 * v10;
-        if ( (uint8_t)sub_79CF9(v11 + (uint8_t*)players_197F98, 113 * v25 + (uint8_t*)stars_19306C) )
+        if ( (uint8_t)sub_79CF9(v11 + (uint8_t*)players_197F98, &stars_19306C[v25]) )
         {
           v12 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
           do

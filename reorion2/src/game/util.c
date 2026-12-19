@@ -363,7 +363,7 @@ unsigned int LoadRStrings_FECDA()
 
 
 //----- (000FED3F) --------------------------------------------------------
-int sub_FED3F(int a1, int a2, int a3)
+int sub_FED3F(type_player *a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -374,7 +374,7 @@ int sub_FED3F(int a1, int a2, int a3)
   v3 = CalcStarDistance_EBEB7((int16_t)a2, (int16_t)a3);
   if ( !v3 )
     return 0;
-  v4 = *(uint8_t *)(a1 + 1440);
+  v4 = a1->unknown1420[20];
   if ( v4 < 2 )
     v4 = 2;
   v3 = (v3 + v4 - 1) / v4;
@@ -425,7 +425,7 @@ _BOOL1 sub_FED77_131(char *a1, int a2, int a3)
 
 
 //----- (000FEE4C) --------------------------------------------------------
-void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
+void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
 {
   char v5; // al
   type_player *v6; // [esp+0h] [ebp-14h]
@@ -434,9 +434,9 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
 
   v6 = &players_197F98[*a1];
   v7 = planets_1930D4[*((int16_t *)a1 + 1)].star;
-  v8 = planets_1930D4[*(int16_t *)(a3 + 2)].star;
+  v8 = planets_1930D4[a3->planet].star;
   memset(a4, 0, 15);
-  if ( *a1 == *(_BYTE *)a3 )
+  if ( *a1 == (uint8_t)a3->owner )
   {
     if ( (((int)stars_19306C[v7].blockaded >> *a1) & 1) != 0 )
     {
@@ -450,7 +450,7 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
     {
       a4[8] = 1;
     }
-    else if ( *(_BYTE *)(a3 + 6) )
+    else if ( (uint8_t)a3->isOutpost )
     {
       a4[4] = 1;
     }
@@ -462,7 +462,7 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
     {
       a4[14] = 1;
     }
-    else if ( a1 == (char *)a3 )
+    else if ( a1 == (char *)((int)(intptr_t)a3) )
     {
       *a4 = 1;
     }
@@ -471,13 +471,13 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
       if ( v7 == v8 || (g_orion150 ? (uint16_t)v6->settlersFreighted < *(uint16_t *)Hook150_Eseg(0x23CC4E)   /* 1.50 0FEF89, FEF8E: sub_1E4B85 - word 23CC4E */
                                    : (uint16_t)v6->settlersFreighted != 25) )
       {
-        if ( !sub_FED77((char *)a3, *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
+        if ( !sub_FED77((char *)((int)(intptr_t)a3), *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
           a4[9] = 1;
-        if ( (((int)stars_19306C[v8].blockaded >> *(_BYTE *)a3) & 1) != 0 )
+        if ( (((int)stars_19306C[v8].blockaded >> (uint8_t)a3->owner) & 1) != 0 )
           a4[11] = 1;
-        if ( IsEvent25AtColony_2341E(((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361) )
+        if ( IsEvent25AtColony_2341E((a3 - colonies_192B18)) )
           a4[12] = 1;
-        v5 = sub_FED3F(((int)(intptr_t)v6), v7, v8);   /* wave 182: result was dropped */
+        v5 = sub_FED3F(v6, v7, v8);   /* wave 182: result was dropped */
         *a4 = 1;
         a4[13] = v5;
       }
@@ -567,7 +567,7 @@ _BOOL1 sub_FF015(unsigned int a1, int a2)
 
 
 //----- (000FF116) --------------------------------------------------------
-char *sub_FF116(char *result, int a2, int a3, int a4)
+char *sub_FF116(char *result, int a2, type_colony *a3, int a4)
 {
   char *v4; // esi
   type_player *v5; // edi
@@ -579,32 +579,32 @@ char *sub_FF116(char *result, int a2, int a3, int a4)
   int16_t v11; // [esp+Ch] [ebp-4h]
 
   v4 = result;
-  if ( result != (char *)a3 )
+  if ( result != (char *)((int)(intptr_t)a3) )
   {
     v5 = &players_197F98[*result];
     v11 = planets_1930D4[*((int16_t *)result + 1)].star;
-    v6 = planets_1930D4[*(int16_t *)(a3 + 2)].star;
+    v6 = planets_1930D4[a3->planet].star;
     v7 = ((uint8_t)(*(_DWORD *)&v4[4 * a2 + 12] << 23 >> 24) >> 6 << 24)
        | ((*(_DWORD *)&v4[4 * a2 + 12] & 0xF) << 16) & 0xFCFFFFFF
        | a4 & 0xFCF0FFFF;
     if ( v6 == v11 )
     {
-      sub_FF015(v7, a3);
+      sub_FF015(v7, ((int)(intptr_t)a3));
     }
     else
     {
-      v8 = sub_FED3F(((int)(intptr_t)v5), v11, v6);   /* wave 182: result was dropped */
+      v8 = sub_FED3F(v5, v11, v6);   /* wave 182: result was dropped */
       v9 = ((v8 & 0xF) << 20) | v7 & 0xFF0FFFFF;
       LOBYTE(v9) = 0;
       v10 = (uint8_t)((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361) | v9;
       BYTE1(v10) = 0;
       if ( g_orion150 )   /* 1.50 0FF1F1: sub_1E4B5A - the list is in the table 23F9FE (sub_1FA3DB) */
       {
-        sub_1FA3DB(((int)(intptr_t)v5), v5->settlersFreighted, ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10);
+        sub_1FA3DB(((int)(intptr_t)v5), v5->settlersFreighted, ((uint8_t)(uint16_t)a3->planet << 8) | v10);
         ++v5->settlersFreighted;
       }
       else
-      *(_DWORD *)(((int)(intptr_t)v5) + 4 * (int16_t)((uint16_t)v5->settlersFreighted)++ + 66) = ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10;
+      *(_DWORD *)(((int)(intptr_t)v5) + 4 * (int16_t)((uint16_t)v5->settlersFreighted)++ + 66) = ((uint8_t)(uint16_t)a3->planet << 8) | v10;
     }
     result = *(char **)&v4[4 * (uint8_t)--v4[10] + 12];
     *(_DWORD *)&v4[4 * a2 + 12] = result;
@@ -2246,7 +2246,7 @@ LABEL_25:
 
 
 //----- (00100D19) --------------------------------------------------------
-void sub_100D19(_BYTE *a1)
+void sub_100D19(type_player *a1)
 {
   int v2; // esi
   int v3 = 0; // eax
@@ -2285,9 +2285,9 @@ void sub_100D19(_BYTE *a1)
   int v36; // [esp+5Ch] [ebp-8h]
   int v37; // [esp+60h] [ebp-4h]
 
-  if ( a1[36] || !difficulty_199CB0 )
+  if ( a1->eliminated || !difficulty_199CB0 )
     return;
-  v33 = (int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
+  v33 = (int)(a1 - players_197F98);
   v28 = numPlayers_199998;
   v2 = 0;
   v25 = 0;
@@ -2314,21 +2314,21 @@ void sub_100D19(_BYTE *a1)
       }
     }
   }
-  if ( v2 || *(int16_t *)(dword_1AA204 + 58 * ((int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753) + 10) <= 0 || stardate_192FD8 <= 35030 )
+  if ( v2 || *(int16_t *)(dword_1AA204 + 58 * ((int)(a1 - players_197F98)) + 10) <= 0 || stardate_192FD8 <= 35030 )
     goto LABEL_33;
   if ( difficulty_199CB0 == 4 )
   {
-    if ( a1[40] )
+    if ( a1->objective )
       Random_1247A0(8u);
-    if ( (char)a1[2216] > 0 )
+    if ( (char)a1->traits[9] > 0 )
       Random_1247A0(5u);
   }
   else if ( difficulty_199CB0 == 3 )
   {
-    if ( (a1[40] || Random_1247A0(7u) != 1) && Random_1247A0(0x19u) != 1 && ((char)a1[2216] <= 0 || Random_1247A0(6u) != 1) )
+    if ( (a1->objective || Random_1247A0(7u) != 1) && Random_1247A0(0x19u) != 1 && ((char)a1->traits[9] <= 0 || Random_1247A0(6u) != 1) )
       goto LABEL_33;
   }
-  else if ( difficulty_199CB0 != 2 || (a1[40] || Random_1247A0(0xDu) != 1) && ((char)a1[2216] <= 0 || Random_1247A0(0xDu) != 1) )
+  else if ( difficulty_199CB0 != 2 || (a1->objective || Random_1247A0(0xDu) != 1) && ((char)a1->traits[9] <= 0 || Random_1247A0(0xDu) != 1) )
   {
     goto LABEL_33;
   }
@@ -2381,7 +2381,7 @@ LABEL_42:
               v24 = (int16_t)v31;
               if ( *(_BYTE *)(v10 + 279) == 3 )
               {
-                if ( IsTechAvailable_E412B((type_player *)(uintptr_t)((int)a1), (int16_t)v31) )
+                if ( IsTechAvailable_E412B((type_player *)(uintptr_t)((int)((_BYTE *)a1)), (int16_t)v31) )
                 {
                   v10 = 13 * v24;
                   LOWORD(v10) = *(int16_t *)((char *)&word_17E07F + 13 * v24);

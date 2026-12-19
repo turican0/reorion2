@@ -1077,7 +1077,7 @@ LABEL_30:
   sub_79DEA(currentPlayer_19999C, v1);   /* vlna 148: asm eax=currentPlayer_19999C, edx=index hvezdy */
   sub_79D68(currentPlayer_19999C, v1);
   v25 = 3753 * currentPlayer_19999C;
-  v40 = sub_79CF9(v25 + (uint8_t*)players_197F98, 113 * v1 + (uint8_t*)stars_19306C);
+  v40 = sub_79CF9(v25 + (uint8_t*)players_197F98, &stars_19306C[v1]);
   v6 = 113 * v1 + (uint8_t*)stars_19306C;
   /* vlna 146: asm `call sub_79D50` + `mov [ebp+var_C], al` - navratova
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */
@@ -4364,7 +4364,7 @@ void sub_87BAE()
   {
     if ( v40->researchTopic )
     {
-      v47 = sub_E1F24(((int)(intptr_t)v40));
+      v47 = sub_E1F24(v40);
       v48 = v47;
       if ( v47 <= 0 )
       {
@@ -5533,7 +5533,7 @@ void sub_8A0B7( int a1)
     if ( a1 == *(int16_t *)((char *)&word_197FC1 + 9 * i) )
     {
       v5 = 5 * *(int16_t *)((char *)&word_197FC3 + 9 * word_1996AC[v3]);   /* wave 183: 8A0FF word_1996AC[si], not a save slot */
-      if ( sub_7843D(currentPlayer_19999C, (uint8_t*)ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + v5)) )
+      if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + v5)]) )
         byte_1975D8[v5] = byte_19C199;
     }
     ++v3;
@@ -5554,7 +5554,7 @@ void sub_8A159()
 char sub_8A16A( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return sub_7843D(currentPlayer_19999C, 129 * a1 + (uint8_t*)ships_197F9C);
+  return sub_7843D(currentPlayer_19999C, &ships_197F9C[a1]);
 }
 
 

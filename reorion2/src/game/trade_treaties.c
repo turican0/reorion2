@@ -15,7 +15,7 @@ int sub_101483(int a1)
 
 
 //----- (001014A4) --------------------------------------------------------
-void sub_1014A4(int a1)
+void sub_1014A4(type_player *a1)
 {
   type_player *v1; // esi
   int v2; // edi
@@ -56,8 +56,8 @@ void sub_1014A4(int a1)
   unsigned int v33; // [esp+54h] [ebp-8h]
   int v34; // [esp+58h] [ebp-4h] BYREF
 
-  v18 = a1;   /* wave 181: v18 saved by the prologue (push eax) */
-  v27 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
+  v18 = ((int)(intptr_t)a1);   /* wave 181: v18 saved by the prologue (push eax) */
+  v27 = (a1 - players_197F98);
   v30 = sub_1026CF(v27, v27);
   v24 = sub_101483(v30);
   v29 = numPlayers_199998;
@@ -280,12 +280,12 @@ void sub_10192B()
   {
     v3 = &players_197F98[(uint8_t)v5[--v2]];
     if ( v3->objective != 100 )
-      sub_100D19(((_BYTE *)v3));
+      sub_100D19(v3);
   }
   v4 = v6;
   ShuffleByteArray_FE9B5(v5, v6);
   while ( v4 > 0 )
-    sub_1014A4(3753 * (uint8_t)v5[--v4] + (uint8_t*)players_197F98);
+    sub_1014A4(&players_197F98[(uint8_t)v5[--v4]]);
 }
 
 

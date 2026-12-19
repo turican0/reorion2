@@ -128,7 +128,7 @@ void sub_E5EB3( int a1, int a2, int a3)
     *(_WORD *)(i + 291) = -39;
   }
   *(_WORD *)(i + 277) = -1;
-  UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * v4[2]));
+  UpdateStarSummary_E5296(&stars_19306C[v4[2]]);
 }
 
 
@@ -489,7 +489,7 @@ void sub_E65F8( int a1)
             v6 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v5);
             if ( *v6 == -1 )
             {
-              v7 = sub_D27A7((int)v6, (_BYTE *)(3753 * a1 + (uint8_t*)players_197F98));
+              v7 = sub_D27A7((int)v6, &players_197F98[a1]);
               if ( v7 > v12 )
               {
                 v12 = v7;
@@ -3055,7 +3055,7 @@ LABEL_18:
           *(_DWORD *)j |= (v17 & 3) << 7;
         }
       }
-      UpdateStarSummary_E5296(a1);
+      UpdateStarSummary_E5296((type_star *)(uintptr_t)(a1));
       UpdateColony_E2A70(((uint8_t*)v10 - (uint8_t*)colonies_192B18) / 361, v10);
       *(_WORD *)(v10 + 291) = -39;
     }

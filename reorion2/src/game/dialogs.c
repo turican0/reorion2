@@ -1508,11 +1508,11 @@ int16_t sub_783ED( int a1)
 
 
 //----- (0007843D) --------------------------------------------------------
-char sub_7843D( int a1, int a2)
+char sub_7843D(int a1, type_ship *a2)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( *(char *)(a2 + 99) == a1 )
-    return sub_FF6BE(a2);
+  if ( a2->owner == a1 )
+    return sub_FF6BE(((int)(intptr_t)a2));
   else
     return 0;
 }

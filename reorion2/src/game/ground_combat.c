@@ -174,7 +174,7 @@ void *DrawGroundCombatInfo_CF0D9()
     FlicDraw_12A478(2, 329, dword_183550);
     v4 = 0;
     v2 = GetStarPlanet_79C54(word_199830, word_199832);
-    sub_ED713((char *)(361 * planets_1930D4[v2].colony + (uint8_t*)colonies_192B18), (int)v3);
+    sub_ED713(&colonies_192B18[planets_1930D4[v2].colony], (int)v3);
     sub_CED16((int)v3, &v4);
     PrintGroundCombatBonuses_CED9B(v3, &v4);
     sub_CEE50(2, (int16_t)(11 * ++v4 + 339), v3);

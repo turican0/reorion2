@@ -105,7 +105,7 @@ LABEL_8:
     if ( a2 <= 0xAAu )
     {
 LABEL_23:
-      for ( i = (_BYTE *)(113 * numStars_19999A + (uint8_t*)stars_19306C); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296(i) )
+      for ( i = (_BYTE *)(113 * numStars_19999A + (uint8_t*)stars_19306C); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)(uintptr_t)(i)) )
         i -= 113;
       goto LABEL_29;
     }
@@ -441,7 +441,7 @@ void sub_E45FF(int a1)
 
 
 //----- (000E481F) --------------------------------------------------------
-int sub_E481F(char *a1, int a2, int a3)
+int sub_E481F(type_colony *a1, int a2, int a3)
 {
   int v5; // esi
   int v6; // eax
@@ -452,14 +452,14 @@ int sub_E481F(char *a1, int a2, int a3)
   type_planet *v11; // edx
   int result; // eax
 
-  v5 = *a1;
-  if ( a1[319] )
-    a1[319] = 0;
-  a1[297] = 0;
-  v6 = (uint8_t)a1[10];
-  *a1 = a2;
-  v7 = &a1[4 * v6 + 12];
-  while ( v7 > a1 + 12 )
+  v5 = a1->owner;
+  if ( (int8_t)a1->buildings[9] )
+    a1->buildings[9] = 0;
+  a1->autobuild = 0;
+  v6 = (uint8_t)(int8_t)a1->population;
+  a1->owner = a2;
+  v7 = &((char *)a1)[4 * v6 + 12];
+  while ( v7 > ((char *)a1) + 12 )
   {
     v7 -= 4;
     if ( *(_DWORD *)v7 << 25 >> 29 == v5 )
@@ -468,20 +468,20 @@ int sub_E481F(char *a1, int a2, int a3)
       *(_DWORD *)v7 |= 16 * (a2 & 7);
     }
   }
-  UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * planets_1930D4[*((int16_t *)a1 + 1)].star));
-  if ( a1[355] )
+  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[a1->planet].star]);
+  if ( (int8_t)a1->buildings[45] )
     sub_10041C(-1);
-  UpdateColonyClimate_E1CED(a1);
-  UpdateColonyRaces_EC97C(a1);
-  ClearBuildQueue_B20A1((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  v8 = 361 * (int16_t)((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+  UpdateColonyClimate_E1CED(((char *)a1));
+  UpdateColonyRaces_EC97C(((char *)a1));
+  ClearBuildQueue_B20A1((int)(a1 - colonies_192B18));
+  v8 = 361 * (int16_t)((int)(a1 - colonies_192B18));
   v9 = (char *)(v8 + (uint8_t*)colonies_192B18);
   if ( !*(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 6) )
     RecalculateColonyFull_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
   RecalcPlayerTotals_E2710(&players_197F98[*v9]);
-  v10 = 17 * *((int16_t *)a1 + 1);
+  v10 = 17 * a1->planet;
   v11 = planets_1930D4;
-  a1[220] = 0;
+  a1->age = 0;
   result = (uint8_t*)stars_19306C + 113 * *(uint8_t *)(((int)(intptr_t)v11) + v10 + 2);
   *(_BYTE *)(result + 51) |= 1 << a2;
   return result;
@@ -516,7 +516,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
       {
         v8 = &colonies_192B18[v7];
         if ( v8->owner == a2 )
-          sub_E481F(((char *)v8), a3, a4);
+          sub_E481F(v8, a3, a4);
       }
     }
   }
@@ -527,7 +527,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
   v11 = 1 << a3;
   v10[56] |= v11;
   v10[51] |= v11;
-  UpdateStarSummary_E5296(v10);
+  UpdateStarSummary_E5296((type_star *)(uintptr_t)(v10));
   v12 = v9 + (uint8_t*)stars_19306C;
   *(_BYTE *)(v12 + 55) = -1;
   v13 = *(char *)(a2 + v12 + 66);
@@ -670,8 +670,8 @@ void sub_E4B5F_131( int a1, int a2)
         --v9;
         if ( v9->owner == a1 )
         {
-          sub_E481F(((char *)v9), a2, v8);
-          UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * planets_1930D4[v9->planet].star));
+          sub_E481F(v9, a2, v8);
+          UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[v9->planet].star]);
         }
       }
       v16 = 0;
@@ -1033,7 +1033,7 @@ _BOOL1 sub_E5275(_BYTE *a1)
 
 
 //----- (000E5296) --------------------------------------------------------
-void UpdateStarSummary_E5296(_BYTE *a1)
+void UpdateStarSummary_E5296(type_star *a1)
 {
   int16_t v1; // si
   int v2; // edx
@@ -1043,18 +1043,18 @@ void UpdateStarSummary_E5296(_BYTE *a1)
   _BYTE *v6; // edx
   int16_t v7; // [esp+4h] [ebp-4h]
 
-  a1[56] = 0;
-  a1[57] = 0;
-  a1[62] = 0;
-  a1[61] = 0;
-  a1[59] = 0;
-  a1[60] = 0;
-  a1[63] = 0;
+  a1->hasColony = 0;
+  a1->hasWarpFieldInterdictor = 0;
+  a1->hasJumpgate = 0;
+  a1->hasStargate = 0;
+  a1->hasTachyon = 0;
+  a1->hasSubspace = 0;
+  a1->hasArtemisNet = 0;
   v1 = 5;
-  a1[64] = 0;
+  a1->hasDimensionalPortal = 0;
   while ( 1 )
   {
-    v2 = *(int16_t *)&a1[2 * --v1 + 74];
+    v2 = *(int16_t *)&((_BYTE *)a1)[2 * --v1 + 74];
     if ( v2 != -1 )
     {
       v3 = planets_1930D4[v2].colony;
@@ -1064,24 +1064,24 @@ void UpdateStarSummary_E5296(_BYTE *a1)
         v7 = v4->owner;
         v5 = 1 << v7;
         v6 = ((char *)v4) + 310;
-        a1[56] |= 1 << v7;
+        a1->hasColony |= 1 << v7;
         if ( v6[45] )
-          a1[57] |= v5;
+          a1->hasWarpFieldInterdictor |= v5;
         if ( v6[40] || v6[8] || v6[41] )
         {
           if ( players_197F98[v7].techs[180] == 3 )
-            a1[59] |= v5;
+            a1->hasTachyon |= v5;
           if ( players_197F98[v7].techs[176] == 3 )
-            a1[60] |= v5;
+            a1->hasSubspace |= v5;
         }
         if ( v6[3] )
-          a1[63] |= v5;
+          a1->hasArtemisNet |= v5;
         if ( v6[14] )
-          a1[64] |= v5;
+          a1->hasDimensionalPortal |= v5;
         if ( players_197F98[v7].techs[99] == 3 )
-          a1[62] |= v5;
+          a1->hasJumpgate |= v5;
         if ( players_197F98[v7].techs[170] == 3 )
-          a1[61] |= v5;
+          a1->hasStargate |= v5;
       }
     }
     if ( v1 <= 0 )
@@ -1093,7 +1093,7 @@ void UpdateStarSummary_E5296(_BYTE *a1)
 //----- (000E53CD) --------------------------------------------------------
 int sub_E53CD(int a1)
 {
-  UpdateStarSummary_E5296((_BYTE *)(113 * planets_1930D4[*(int16_t *)(a1 + 2)].star + (uint8_t*)stars_19306C));
+  UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[*(int16_t *)(a1 + 2)].star]);
   if ( *(_BYTE *)(a1 + 355) )
     sub_10041C(-1);
   return nullsub_12();
@@ -1105,13 +1105,13 @@ void UpdateAllStarSummaries_E5408()
 {
   _BYTE *i; // edx
 
-  for ( i = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296(i) )
+  for ( i = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)(uintptr_t)(i)) )
     i -= 113;
 }
 
 
 //----- (000E5430) --------------------------------------------------------
-uint8_t sub_E5430(_BYTE *a1, _BYTE *a2, _WORD *a3)
+uint8_t sub_E5430(type_player *a1, _BYTE *a2, _WORD *a3)
 {
   uint8_t v4; // al
   int16_t v5; // ax
@@ -1119,13 +1119,13 @@ uint8_t sub_E5430(_BYTE *a1, _BYTE *a2, _WORD *a3)
   uint8_t result; // al
 
   memset(a3, 0, 14);
-  *a3 = (char)a1[2208];
-  if ( g_orion150 || !a1[2230] )   /* 1.50 E5459: nop */
+  *a3 = (char)a1->traits[1];
+  if ( g_orion150 || !a1->traits[23] )   /* 1.50 E5459: nop */
     a3[1] += *((uint8_t *)&word_DD4BA + (uint8_t)a2[8]);
   v4 = a2[6];
   if ( !v4 )
   {
-    if ( a1[2217] )
+    if ( a1->traits[10] )
       goto LABEL_13;
 LABEL_8:
     a3[3] = -25;
@@ -1133,22 +1133,22 @@ LABEL_8:
   }
   if ( v4 <= 1u )
   {
-    if ( !a1[2217] )
+    if ( !a1->traits[10] )
       goto LABEL_13;
     goto LABEL_8;
   }
-  if ( v4 == 2 && !a1[2218] )
+  if ( v4 == 2 && !a1->traits[11] )
     a3[3] = -50;
 LABEL_13:
   v5 = (uint8_t)a2[11];
   a3[4] = g_orion150 ? v5 : 2 * v5;   /* 1.50 E54AE: nop */
   /* without the add 1.50 E54B5 tests the zero flag left by the cmp of a2[6] above */
-  if ( (g_orion150 ? (v4 <= 1u ? !a1[2217] : v4 == 2 && !a1[2218]) : !(2 * v5)) && a1[308] == 3 )
+  if ( (g_orion150 ? (v4 <= 1u ? !a1->traits[10] : v4 == 2 && !a1->traits[11]) : !(2 * v5)) && a1->techs[29] == 3 )
     a3[4] = g_orion150 ? a3[4] + *Hook150_Eseg(0x23CDDD) : 2;   /* 1.50 0E54C0: sub_1E2C69 */
   if ( (int16_t)a3[4] > 0 )
   {
-    a3[4] += (char)a1[2209];
-    if ( !a1[2219] )
+    a3[4] += (char)a1->traits[2];
+    if ( !a1->traits[12] )
       goto LABEL_26;
     v6 = a2[8];
     if ( v6 < 5u )
@@ -1184,14 +1184,14 @@ LABEL_25:
   }
 LABEL_28:
   a3[5] = (uint8_t)byte_DD4B5[(uint8_t)a2[10]];
-  if ( a1[387] == 3 )
+  if ( a1->techs[108] == 3 )
     a3[5] += g_orion150 ? *Hook150_Eseg(0x23CDCE) : 1;   /* 1.50 0E555D: sub_1E2DA5 */
-  a3[5] += (char)a1[2210];
+  a3[5] += (char)a1->traits[3];
   if ( (int16_t)a3[5] <= 0 )
     a3[5] = 1;
   a3[6] = 3;
-  a3[6] += (char)a1[2211];
-  if ( a1[363] == 3 )
+  a3[6] += (char)a1->traits[4];
+  if ( a1->techs[84] == 3 )
     a3[6] += g_orion150 ? *Hook150_Eseg(0x23CDD8) : 1;   /* 1.50 0E5595: sub_1E2CDF */
   result = a2[15];
   if ( result >= 0xAu )
@@ -1243,7 +1243,7 @@ void sub_E55BE(char *a1, int16_t *a2)
   }
   v8 = &stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star];
   v8->ignoreColonyShips |= 1 << *a1;
-  RecalculateColony_E1D59(a1);
+  RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
   v9 = a1;
   v10 = *a1;
   for ( j = (_WORD *)v5; ; j += 2 )
@@ -1254,7 +1254,7 @@ void sub_E55BE(char *a1, int16_t *a2)
     *j &= 0xFE7Fu;
     v9 = a1;
     *(_BYTE *)j |= 0x80u;
-    RecalculateColony_E1D59(a1);
+    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
     v10 = *a1;
   }
   if ( a1[221] )
@@ -1262,7 +1262,7 @@ void sub_E55BE(char *a1, int16_t *a2)
     while ( (unsigned int)j < v6 && (uint8_t)a1[239] > *(int16_t *)(a1 + 231) )
     {
       *j &= 0xFE7Fu;
-      RecalculateColony_E1D59(a1);
+      RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
       j += 2;
       sub_DF8F0(*a1, a1, v5);
     }
@@ -1271,7 +1271,7 @@ void sub_E55BE(char *a1, int16_t *a2)
   {
     *j &= 0xFE7Fu;
     *(_BYTE *)j |= 0x80u;
-    RecalculateColony_E1D59(a1);
+    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
     j += 2;
     sub_DF8F0(*a1, a1, v5);
   }
@@ -1280,7 +1280,7 @@ void sub_E55BE(char *a1, int16_t *a2)
     v12 = j - 2;
     *v12 &= 0xFE7Fu;
     *((_BYTE *)v12 + 1) |= 1u;
-    RecalculateColony_E1D59(a1);
+    RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
     sub_DF8F0(*a1, a1, v5);
   }
   v13 = planets_1930D4[*((int16_t *)a1 + 1)].star;

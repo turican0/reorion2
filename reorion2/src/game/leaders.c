@@ -5723,22 +5723,22 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
 
 
 //----- (00098C23) --------------------------------------------------------
-int sub_98C23(int a1, int a2, uint8_t* a3)
+int sub_98C23(type_player *a1, int a2, uint8_t* a3)
 {
   char v4; // al
 
-  v4 = sub_98E4B(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753, (a2 - leaders_1930DC) / 59, (a3 - (uint8_t*)ships_197F9C) / 129);
-  return sub_98DAD(a1, a2, a3, v4);
+  v4 = sub_98E4B((a1 - players_197F98), (a2 - leaders_1930DC) / 59, (a3 - (uint8_t*)ships_197F9C) / 129);
+  return sub_98DAD(((int)(intptr_t)a1), a2, a3, v4);
 }
 
 
 //----- (00098C87) --------------------------------------------------------
-char sub_98C87(int a1, int a2, uint8_t* a3)
+char sub_98C87(type_player *a1, int a2, type_star *a3)
 {
   char v4; // al
 
-  v4 = sub_98F42(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753, (a2 - leaders_1930DC) / 59, (a3 - (uint8_t*)stars_19306C) / 113);
-  return sub_98CEB(a1, a2, a3, v4);
+  v4 = sub_98F42((a1 - players_197F98), (a2 - leaders_1930DC) / 59, (a3 - stars_19306C));
+  return sub_98CEB(((int)(intptr_t)a1), a2, ((uint8_t *)a3), v4);
 }
 
 
@@ -6468,7 +6468,7 @@ void sub_99AFA()
   while ( v0 < numFleetHeads_199A02 )
   {
     v1 = fleetHeads_192248[v0];
-    if ( sub_7843D(currentPlayer_19999C, (uint8_t*)ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v1)) && v1 != -1 )
+    if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * v1)]) && v1 != -1 )
     {
       v20 = 0;
       while ( !v20 )
@@ -6560,7 +6560,7 @@ void sub_99E07()
     {
       v4 = 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v3);
       v8 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v3);
-      v5 = sub_7843D(currentPlayer_19999C, v4 + (uint8_t*)ships_197F9C);
+      v5 = sub_7843D(currentPlayer_19999C, (type_ship *)(uintptr_t)(v4 + (uint8_t*)ships_197F9C));
       v6 = v4 + (uint8_t*)ships_197F9C;
       if ( *(_BYTE *)(v4 + (uint8_t*)ships_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
       {

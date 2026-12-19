@@ -469,7 +469,7 @@ void BuildCanBuildTable_CFEAB(char *a1, int a2)
 
   for ( i = 1; i < 49; ++i )
   {
-    v4 = CanColonyBuild_E11BC(a1, i);   /* wave 182: result in al */
+    v4 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(a1), i);   /* wave 182: result in al */
     if ( v4 == 1 )
       *(_WORD *)(a2 + 2 * i) = 1;
   }
@@ -1012,7 +1012,7 @@ void sub_D0B08(char *a1)
   v18 = v14;
   while ( 1 )
   {
-    v4 = CanColonyBuild_E11BC(v17, v3);   /* wave 182: result in al */
+    v4 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v17), v3);   /* wave 182: result in al */
     if ( v4 == 1 )
       v18[v3] = 1;
     if ( ++v3 >= 49 )
@@ -1167,7 +1167,7 @@ void sub_D0D2F(int16_t *a1)
           if ( (int16_t)v24 + v21 < (uint32_t)v10->bc
             && (*(_BYTE *)(dword_1AA1EC + 7 * (int16_t)v7 + 5) || v6 <= (uint32_t)v10->bc - v21 - v20) )
           {
-            v11 = (int16_t)CanCompleteBuildItem_E0FA4((uint8_t*)colonies_192B18 + 361 * (int16_t)v7);
+            v11 = (int16_t)CanCompleteBuildItem_E0FA4(&colonies_192B18[(int16_t)v7]);
             if ( (unsigned int)(int16_t)v11 > 0x32 )
               v11 = 50;
             v12 = 1000 * v11 * v11 / (v19 * v19);

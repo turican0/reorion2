@@ -573,7 +573,7 @@ char MovePickedColonists_B9E94( int a1, int a2)
     if ( word_182974 != v57 )
     {
       v68 = (uint8_t*)colonies_192B18 + 361 * word_182974;
-      sub_FEE4C((char *)v68, v5, (uint8_t*)colonies_192B18 + 361 * v57, v62);
+      sub_FEE4C((char *)v68, v5, &colonies_192B18[v57], v62);
       if ( v62[0] && (v66 || v63) )
       {
         if ( v66 && !v63 && (_WORD)v1 != 1 )
@@ -644,7 +644,7 @@ LABEL_28:
           *(_BYTE *)(v70 + (uint8_t*)colonies_192B18 + 361 * word_182974 + 13) &= ~2u;
         }
         ++v71;
-        sub_FF116((char *)(361 * word_182974 + (uint8_t*)colonies_192B18), v5, (uint8_t*)colonies_192B18 + 361 * v57, 361 * word_182974);
+        sub_FF116((char *)(361 * word_182974 + (uint8_t*)colonies_192B18), v5, &colonies_192B18[v57], 361 * word_182974);
       }
       else
       {
@@ -3741,7 +3741,7 @@ int sub_BDC18( int a1, int a2)
   if ( a2 != v4 )
     v3->boughtProgress = 0;
   v6 = 361 * a1;
-  v7 = CanCompleteBuildItem_E0FA4(v6 + (uint8_t*)colonies_192B18);
+  v7 = CanCompleteBuildItem_E0FA4((type_colony *)(uintptr_t)(v6 + (uint8_t*)colonies_192B18));
   v8 = v7;
   v9 = v7;
   v10 = colonies_192B18;
@@ -3761,7 +3761,7 @@ int GetColonyBuildTurns_BDC93( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  result = CanCompleteBuildItem_E0FA4((uint8_t*)&colonies_192B18[v1]);
+  result = CanCompleteBuildItem_E0FA4(&colonies_192B18[v1]);
   if ( colonies_192B18[v1].boughtProgress )
     return 1;
   if ( (int16_t)result == -1 )
