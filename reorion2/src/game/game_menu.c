@@ -2877,7 +2877,7 @@ void sub_809AE( int a1)
     {
       v5 = dword_19C038;
       *(_WORD *)((uint8_t*)dword_19C038 + 2 * v1 + 620) = -1000;
-      *(_WORD *)(((int)(intptr_t)v5) + 2 * v1 + 608) = -1000;
+      *(_WORD *)((uint8_t*)v5 + 2 * v1 + 608) = -1000;
     }
     else
     {

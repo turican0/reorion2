@@ -369,7 +369,7 @@ void ShowResearchCompleted_10D1FC( int a1)
     do
     {
       v6 = &v16[2 * v5];
-      if ( *(int16_t *)v6 > 0 && *(_BYTE *)(((int)(intptr_t)v4) + *(int16_t *)v6 + 279) == 3 )
+      if ( *(int16_t *)v6 > 0 && v4->techs[*(int16_t *)v6] == 3 )
       {
         v7 = v3++;
         *(_WORD *)&v15[2 * v7 + 64] = *(_WORD *)v6;
@@ -729,7 +729,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   char v7; // bl
   int16_t v8; // cx
   int v9; // edx
-  int v10; // ebx
+  type_player *v10; // ebx
   int v11; // eax
   int v12; // ebx
   _DWORD *v13; // eax
@@ -798,9 +798,9 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   if ( !g_orion150 )   /* 1.50 10DC7D: jmp loc_10DCA1 */
   do
   {
-    v10 = 3753 * v8 + (uint8_t*)players_197F98;
+    v10 = &players_197F98[v8];
     v11 = (int16_t)v9++;
-    ++*(_BYTE *)(v10 + v11 + 540);
+    ++v10->hyperTechLevels[v11];
   }
   while ( (int16_t)v9 < 8 );
   sub_113E92();
@@ -809,7 +809,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   v63 = curPlayerPtr_192BD8->researchTopic;
   v58 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3136);
   dword_192BC8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
-  ServiceAudioTick_FE8BE(dword_192BC8, 1404, v10, a4);
+  ServiceAudioTick_FE8BE(dword_192BC8, 1404, ((int)(intptr_t)v10), a4);
   if ( v64 == 1 )
   {
     word_1AD6B4 = 80;

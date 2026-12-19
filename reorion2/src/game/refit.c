@@ -679,7 +679,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
   _BYTE v16[500]; // [esp+0h] [ebp-200h] BYREF
   int v17; // [esp+1F4h] [ebp-Ch]
   int v18; // [esp+1F8h] [ebp-8h]
-  int v19; // [esp+1FCh] [ebp-4h]
+  type_player *v19; // [esp+1FCh] [ebp-4h]
 
   word_1830E4 = -1;
   word_1830E6 = -1000;
@@ -693,10 +693,10 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
     if ( word_19FA06[i] == *a1 )
     {
       v18 = 99 * i;
-      v19 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
-      if ( ships_197F9C[word_19FA26].design.size == *(_BYTE *)(v18 + v19 + 822) )
+      v19 = &players_197F98[currentPlayer_19999C];
+      if ( ships_197F9C[word_19FA26].design.size == *(_BYTE *)((uint8_t*)v19 + v18 + 822) )
       {
-        Hook150_1E10DC((_BYTE *)(v19 + 1301), (_BYTE *)(v18 + v19 + 806), 0x63u);   /* 1.50 0C1F25 */
+        Hook150_1E10DC((_BYTE *)((uint8_t*)v19 + 1301), (_BYTE *)((uint8_t*)v19 + v18 + 806), 0x63u);   /* 1.50 0C1F25 */
         word_199838 = 5;
         word_1830D0 = 1;
         return -3;   /* wave 184: C1F3C mov eax, 0FFFFFFFDh */

@@ -1145,7 +1145,7 @@ void DestroyShip_A163A( int a1, int a2)
   v6 = a1;
   v7 = ships_197F9C;
   ships_197F9C[v6].star = -1;
-  *(_BYTE *)(((int)(intptr_t)v7) + 129 * v6 + 100) = 5;
+  v7[v6].status = 5;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA0807 je epilog funkce */
 }
 
@@ -1341,7 +1341,7 @@ void SendMonsterToStar_A1A23( int a1, int a2, int a3)
     v7 = a2;
     v8 = ships_197F9C;
     ships_197F9C[v7].status = 0;
-    *(_WORD *)(((int)(intptr_t)v8) + 129 * v7 + 101) = a1;
+    v8[v7].star = a1;
   }
   CalcDistanceParsecs_EBE79(
     stars_19306C[a1].x,

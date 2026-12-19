@@ -1140,7 +1140,7 @@ LABEL_38:
     sub_9CFA8();
     v33 = ships_197F9C;
     ships_197F9C[v32].design.weapons[1].type = 1;
-    *(_WORD *)(129 * v32 + ((int)(intptr_t)v33) + 28) = a1;
+    v33[v32].design.weapons[0].type = a1;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A69 je epilog funkce */
 }
@@ -1523,7 +1523,7 @@ void DrawPlanetsListRow_9BF70()
   _BOOL1 v12; // cl
   type_star *v13; // eax
   int16_t v14; // ax
-  char *v15; // esi
+  type_ship *v15; // esi
   char *v16; // eax
   int16_t v17; // cx
   int16_t v18; // ax
@@ -1651,15 +1651,15 @@ LABEL_12:
         if ( v14 == -1 )
         {
           if ( v5 == 10 )
-            v15 = GetHString_7A990(0x140u);
+            v15 = (type_ship *)(GetHString_7A990(0x140u));
           else
-            v15 = (char *)dword_18F9B8[v5];
+            v15 = (type_ship *)((char *)dword_18F9B8[v5]);
         }
         else
         {
-          v15 = (char *)(129 * v14 + (uint8_t*)ships_197F9C);
+          v15 = &ships_197F9C[v14];
         }
-        strcpy(v50, v15);
+        strcpy(v50, ((char *)v15));
         goto LABEL_27;
       }
       if ( v12 && (int8_t)planets_1930D4[(int16_t)v66].special == v5 )
@@ -2289,7 +2289,7 @@ void sub_9CFA8()
     v1 = 28 * i;
     v2 = dword_19C5A0;
     dword_19C5A0[0].unknown26[v1] = -1;
-    *(_BYTE *)(((int)(intptr_t)v2) + v1 + 27) = -1;
+    *(_BYTE *)((uint8_t*)v2 + v1 + 27) = -1;
   }
   for ( j = 0; j < numShips_199994; ++j )
   {

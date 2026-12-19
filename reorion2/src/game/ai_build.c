@@ -147,7 +147,7 @@ int sub_CF40D( int a1)
     v41 = 1;
   v6 = players_197F98;
   byte_1A7275[2 * a1] = 0;
-  if ( *(_BYTE *)(((int)(intptr_t)v6) + 3753 * a1 + 468) == 3 && dword_1A72C8[14 * a1] > 1 )
+  if ( v6[a1].techs[189] == 3 && dword_1A72C8[14 * a1] > 1 )
   {
     v30 = (dword_1AA204[a1].unknown0 + 2) / 3;
     v7 = (v34 + v27 / v41 + 1) / 2;
@@ -503,7 +503,7 @@ char sub_CFF02(char *a1)
       v4 = &players_197F98[v3];
       if ( !v4->eliminated )
       {
-        v5 = *(_BYTE *)(*a1 + ((int)(intptr_t)v4) + 1575);
+        v5 = v4->foreignPolicies[*a1];
         if ( v5 >= 4u && v5 <= 6u )
           break;
       }
@@ -1126,7 +1126,7 @@ void sub_D0D2F(int16_t *a1)
 
   HIWORD(v2) = HIWORD(players_197F98);
   v3 = &players_197F98[(int16_t)a1];
-  LOWORD(v2) = *(_WORD *)(((int)(intptr_t)v3) + 180);
+  LOWORD(v2) = *(_WORD *)((uint8_t*)v3 + 180);
   v4 = 3 * (uint32_t)v3->bc;
   v24 = v2;
   v5 = (v4 - (__CFSHL__(v4 >> 31, 2) + 4 * (v4 >> 31))) >> 2;
@@ -1204,7 +1204,7 @@ void sub_D0D2F(int16_t *a1)
         {
           if ( v25 )
           {
-            if ( !*(_BYTE *)(((int)(intptr_t)v14) + 7 * (int16_t)v7 + 5)
+            if ( !v14[(int16_t)v7].unknown4[1]
               || 4 * (uint16_t)v17[(int16_t)v7] < 3 * (uint16_t)v23 )
             {
               v17[(int16_t)v7] = 0;

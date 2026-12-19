@@ -60,7 +60,7 @@ int sub_AF7B4(int a1, int a2, int a3)
   int v6; // esi
   int v7; // eax
   int v8; // edx
-  int v9; // ecx
+  type_star *v9; // ecx
   char *v10; // eax
   char *v11; // eax
   int v12; // edx
@@ -114,10 +114,10 @@ int sub_AF7B4(int a1, int a2, int a3)
   *(_BYTE *)(v7 + 93) = v18;
   v8 = 113 * v4;
   *(_WORD *)(v7 + 101) = v4;
-  v9 = (uint8_t*)stars_19306C;
+  v9 = stars_19306C;
   *(_BYTE *)(v7 + 100) = 0;
-  *(_WORD *)(v7 + 103) = *(_WORD *)(v9 + v8 + 15);
-  LOWORD(v8) = *(_WORD *)(v9 + v8 + 17);
+  *(_WORD *)(v7 + 103) = *(_WORD *)((uint8_t*)v9 + v8 + 15);
+  LOWORD(v8) = *(_WORD *)((uint8_t*)v9 + v8 + 17);
   *(_WORD *)(v7 + 116) = -1;
   *(_WORD *)(v7 + 105) = v8;
   if ( byte_199CB4 )
@@ -319,7 +319,7 @@ void sub_AFD42(int a1)
   bool v6; // [esp-4h] [ebp-200h]
   int16_t v7; // [esp+0h] [ebp-1FCh]
   char v8[500]; // [esp+4h] [ebp-1F8h] BYREF
-  int v9; // [esp+1F8h] [ebp-4h]
+  type_player *v9; // [esp+1F8h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* eax spilled to var_1FC (word ptr): read as a word */
   v7 = a1;   /* wave 184: spilled by `push eax` after enter */
@@ -327,11 +327,11 @@ void sub_AFD42(int a1)
   WORD2(v1) = 0;
   while ( 1 )
   {
-    v9 = 3753 * v7 + (uint8_t*)players_197F98;
-    LODWORD(v1) = SWORD2(v1) + v9;
+    v9 = &players_197F98[v7];
+    LODWORD(v1) = SWORD2(v1) + ((int)(intptr_t)v9);
     if ( *(_BYTE *)((uint32_t)v1 + 279) == 3 )
     {
-      v6 = *(_BYTE *)(v9 + *(int16_t *)((char *)&word_17EB43 + 19 * SWORD2(v1)) + 279) == 3;
+      v6 = *(_BYTE *)((uint8_t*)v9 + *(int16_t *)((char *)&word_17EB43 + 19 * SWORD2(v1)) + 279) == 3;
       v4 = *(int *)((char *)&off_17E079 + 13 * SWORD2(v1));
       v3 = *(uint8_t *)((uint32_t)v1 + 279);
       v2 = (char *)GetEString_CDF5C(15);
@@ -524,7 +524,7 @@ void sub_AFF9E()
     }
   }
   v7 = &players_197F98[colonies_192B18[curColony_19F7A8].owner];
-  if ( *(int16_t *)(((int)(intptr_t)v7) + 804) > 0 && v7->unknown1420[20] )
+  if ( *(int16_t *)((uint8_t*)v7 + 804) > 0 && v7->unknown1420[20] )
   {
     if ( v7->techs[41] == 3 )
     {
@@ -1764,7 +1764,7 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
       v4 = 129 * (int16_t)-(int16_t)(result + 100);
       v5 = ships_197F9C;
       *(_BYTE *)((uint8_t*)ships_197F9C + v4 + 100) = 5;
-      *(_WORD *)(((int)(intptr_t)v5) + v4 + 101) = -1;
+      *(_WORD *)((uint8_t*)v5 + v4 + 101) = -1;
     }
     return sub_B20ED(a1, a2);
   }
@@ -1812,7 +1812,7 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
         v6 = 129 * (int16_t)-(int16_t)(word_1828AC[v1] + 100);
         v7 = ships_197F9C;
         *(_BYTE *)((uint8_t*)ships_197F9C + v6 + 100) = 5;
-        *(_WORD *)(((int)(intptr_t)v7) + v6 + 101) = -1;
+        *(_WORD *)((uint8_t*)v7 + v6 + 101) = -1;
       }
       DeactivateAutoFunction_119281();
       v9 = AssignAutoFunction_1191CA((int)DrawBuildListScreen_B3CF7, 1);
@@ -1831,7 +1831,7 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
             v13 = 129 * (int16_t)-(int16_t)(v10 + 100);
             v14 = ships_197F9C;
             *(_BYTE *)(v13 + (uint8_t*)ships_197F9C + 100) = 5;
-            *(_WORD *)(v13 + ((int)(intptr_t)v14) + 101) = -1;
+            *(_WORD *)((uint8_t*)v14 + v13 + 101) = -1;
           }
           DeactivateAutoFunction_119281();
           v15 = AssignAutoFunction_1191CA((int)DrawBuildListScreen_B3CF7, 1);
@@ -1927,7 +1927,7 @@ int sub_B20ED( int a1, int a2)
     }
     v5 = &colonies_192B18[a1];
     v5->buildQueue[6] = -1;
-    result = *(int16_t *)(((int)(intptr_t)v5) + 2 * a2 + 277);
+    result = v5->buildQueue[a2];
   }
   while ( result == -10 );
   return result;
@@ -1990,7 +1990,7 @@ void QueueShipRefit_B2190()
       0x63u);
     v4 = ships_197F9C;
     ships_197F9C[v1].status = 4;
-    v5 = word_18001E[18 * *(uint8_t *)(129 * v1 + ((int)(intptr_t)v4) + 16)];
+    v5 = word_18001E[18 * v4[v1].design.size];
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
@@ -2399,7 +2399,7 @@ LABEL_30:
       if ( v6 == word_19DE98 )
       {
         v21 = &players_197F98[colonies_192B18[curColony_19F7A8].owner];
-        if ( v21->researchTopics[22] == 3 && *(_BYTE *)(((int)(intptr_t)v21) + (g_orion150 ? 251 : 219)) == 3 )   /* 1.50 B28D5: +0FBh */
+        if ( v21->researchTopics[22] == 3 && *(_BYTE *)((uint8_t*)v21 + (g_orion150 ? 251 : 219)) == 3 )   /* 1.50 B28D5: +0FBh */
         {
           byte_1827BF = 0;
           ResetMouseCursor_C0AF4();

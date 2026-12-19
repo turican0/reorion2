@@ -525,7 +525,7 @@ int sub_5E481( int a1, int a2)
 void sub_5E55F( int a1)
 {
   int v2; // edx
-  int v3; // eax
+  type_player *v3; // eax
   int16_t v4; // cx
   int v5; // edx
   int16_t i; // ax
@@ -543,11 +543,11 @@ void sub_5E55F( int a1)
   int v18; // eax
   int v19; // edx
   int16_t k; // si
-  int v21; // edx
+  type_player *v21; // edx
   int16_t v22; // di
   int v23; // ecx
   int v24; // edi
-  int v25; // eax
+  type_player *v25; // eax
   int16_t m; // di
   int v27; // ecx
   int v28; // edx
@@ -560,15 +560,15 @@ void sub_5E55F( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 3753 * a1;
-  v3 = (uint8_t*)players_197F98;
+  v3 = players_197F98;
   *(_BYTE *)(v2 + (uint8_t*)players_197F98 + 214) = 2;
-  *(_BYTE *)(v2 + v3 + 251) = 2;
-  *(_BYTE *)(v2 + v3 + 253) = 2;
-  *(_BYTE *)(v2 + v3 + 225) = 2;
-  *(_BYTE *)(v2 + v3 + 203) = 2;
-  *(_BYTE *)(v2 + v3 + 218) = 2;
-  *(_BYTE *)(v2 + v3 + 224) = 2;
-  *(_BYTE *)(v2 + v3 + 206) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 251) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 253) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 225) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 203) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 218) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 224) = 2;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 206) = 2;
   v34 = 0;
   if ( byte_199CB5 )
   {
@@ -704,10 +704,10 @@ void sub_5E55F( int a1)
                 {
                   v24 = (int16_t)sub_FD335(a1);
                   v31 = *(int16_t *)((char *)&word_17E07F + 13 * v24);
-                  v25 = (uint8_t*)players_197F98 + 3753 * a1;
-                  *(_BYTE *)(v31 + v25 + 196) = 3;
-                  *(_BYTE *)(*(int16_t *)((char *)&word_17D90C + 23 * v31) + v25 + 196) = 2;
-                  if ( *(_BYTE *)(v25 + 2229) )
+                  v25 = &players_197F98[a1];
+                  v25->researchTopics[v31] = 3;
+                  *(_BYTE *)((uint8_t*)v25 + *(int16_t *)((char *)&word_17D90C + 23 * v31) + 196) = 2;
+                  if ( v25->traits[22] )
                   {
                     for ( m = 0; m < 4; ++m )
                     {
@@ -720,7 +720,7 @@ void sub_5E55F( int a1)
                   }
                   else
                   {
-                    *(_BYTE *)(v24 + v25 + 279) = 3;
+                    v25->techs[v24] = 3;
                   }
                   if ( v31 == 6 )
                     ++players_197F98[a1].traits[0];
@@ -728,10 +728,10 @@ void sub_5E55F( int a1)
                 else
                 {
                   v32 = word_18111C[k];
-                  v21 = 3753 * a1 + (uint8_t*)players_197F98;
-                  *(_BYTE *)(v21 + v32 + 196) = 3;
+                  v21 = &players_197F98[a1];
+                  v21->researchTopics[v32] = 3;
                   v22 = 0;
-                  *(_BYTE *)(v21 + *(int16_t *)((char *)&word_17D90C + 23 * v32) + 196) = 2;
+                  *(_BYTE *)((uint8_t*)v21 + *(int16_t *)((char *)&word_17D90C + 23 * v32) + 196) = 2;
                   while ( v22 < 4 )
                   {
                     v23 = 2 * v22 + 23 * v32;

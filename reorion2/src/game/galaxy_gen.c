@@ -527,7 +527,7 @@ uint8_t *sub_7B4DA( int a1, int a2)
   v5 = planets_1930D4;
   planets_1930D4[v4].minerals = a2;
   v9 = 0;
-  v10 = *(uint8_t *)(((int)(intptr_t)v5) + 17 * v4 + 2);
+  v10 = v5[v4].star;
   while ( !v9 )
   {
     v6 = 0;
@@ -889,7 +889,7 @@ int sub_7BBBC()
   int v9; // edx
   type_star *v10; // eax
   int v11; // esi
-  int v12; // eax
+  type_planet *v12; // eax
   int v13; // edx
   _BYTE v15[128]; // [esp+0h] [ebp-6h] BYREF
   int v16; // [esp+80h] [ebp+7Ah]
@@ -938,17 +938,17 @@ int sub_7BBBC()
   v11 = 17 * v4;
   *(_DWORD *)(v9 + 15) = *(_DWORD *)&v15[15];
   memset(v11 + (uint8_t*)planets_1930D4, 0, 17);
-  v12 = (uint8_t*)planets_1930D4;
+  v12 = planets_1930D4;
   *(_WORD *)(v11 + (uint8_t*)planets_1930D4) = -1;
-  *(_BYTE *)(v11 + v12 + 4) = 3;
-  *(_BYTE *)(v11 + v12 + 5) = 4;
-  *(_BYTE *)(v11 + v12 + 6) = 1;
-  *(_BYTE *)(v11 + v12 + 7) = 2;
-  *(_BYTE *)(v11 + v12 + 8) = 9;
-  *(_BYTE *)(v11 + v12 + 10) = 4;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 4) = 3;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 5) = 4;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 6) = 1;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 7) = 2;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 8) = 9;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 10) = 4;
   LOBYTE(v9) = v17;
-  *(_BYTE *)(v11 + v12 + 15) = 11;
-  *(_BYTE *)(v11 + v12 + 3) = v9;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 15) = 11;
+  *(_BYTE *)((uint8_t*)v12 + v11 + 3) = v9;
   *(_BYTE *)(v11 + (uint8_t*)planets_1930D4 + 11) = sub_8BFA3(0, v4);
   *(_BYTE *)((uint8_t*)planets_1930D4 + v11 + 13) = sub_8C01E(0, v4);
   v13 = 0;
@@ -1307,7 +1307,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   memset(v7 + (uint8_t*)planets_1930D4, 0, 17);
   v8 = planets_1930D4;
   *(_BYTE *)(v7 + (uint8_t*)planets_1930D4 + 4) = 3;
-  *(_BYTE *)(v7 + ((int)(intptr_t)v8) + 3) = a3;
+  *(_BYTE *)((uint8_t*)v8 + v7 + 3) = a3;
   GeneratePlanetAttributes_8C5D7(a1);
   byte_19C31A = 0;
   if ( a2 == numPlanets_1999A2 && (v9 = (uint8_t*)stars_19306C + 113 * a1 + 2 * a3, *(int16_t *)(v9 + 74) >= 0) )
@@ -1342,7 +1342,7 @@ void SetupHomeSystems_7C4AF()
 {
   int v0; // esi
   int16_t v1; // cx
-  int v2; // edx
+  type_star *v2; // edx
   int v3; // eax
   int v4; // eax
   int i; // ecx
@@ -1372,11 +1372,11 @@ void SetupHomeSystems_7C4AF()
   memset(v25, -1, sizeof(v25));
   v0 = 0;
   v1 = 0;
-  v2 = (uint8_t*)stars_19306C;
+  v2 = stars_19306C;
   while ( v1 < numStars_19999A )
   {
     v3 = 113 * v1;
-    if ( *(char *)(v2 + v3 + 20) > -1 && *(char *)(v2 + v3 + 20) < 8 )
+    if ( *(char *)((uint8_t*)v2 + v3 + 20) > -1 && *(char *)((uint8_t*)v2 + v3 + 20) < 8 )
     {
       v4 = (int16_t)v0++;
       v25[v4] = v1;
@@ -1411,7 +1411,7 @@ LABEL_32:
   v19 = &stars_19306C[i];
   for ( j = 0; ; ++j )
   {
-    v21 = *(int16_t *)(((int)(intptr_t)v19) + 2 * j + 74);
+    v21 = v19->planetIndex[j];
     if ( (_WORD)v21 != 0xFFFF && v21 != v26 )
     {
       v22 = &planets_1930D4[v21];
@@ -1543,7 +1543,7 @@ int sub_7C73D( int a1)
   v2 = a1;
   v3 = stars_19306C;
   stars_19306C[v2].special = 0;
-  *(_BYTE *)(113 * v2 + ((int)(intptr_t)v3) + 41) = -1;
+  v3[v2].wormhole = -1;
   result = 0;
   do
   {
@@ -2006,7 +2006,7 @@ LABEL_44:
         v15 = stars_19306C;
         v16 = stars_19306C[v14].special;
         stars_19306C[v14].special = 9;
-        *(_BYTE *)(113 * v14 + ((int)(intptr_t)v15) + 100) = v16;
+        v15[v14].unknown100[0] = v16;
         ++v24;
         v20[v10] = 1;
         v19[v10] = 0;

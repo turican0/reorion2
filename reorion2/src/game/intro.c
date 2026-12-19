@@ -303,7 +303,7 @@ void sub_252A7(int a1)
                     if ( players_197F98[i].techs[(int16_t)v8] == 3 )
                     {
                       v9 = &players_197F98[j];
-                      if ( *(_BYTE *)((int16_t)v8 + ((int)(intptr_t)v9) + 279) != 3 )
+                      if ( v9->techs[(int16_t)v8] != 3 )
                       {
                         if ( IsTechAvailable_E412B(v9, (int16_t)v8) )
                         {
@@ -322,7 +322,7 @@ void sub_252A7(int a1)
                     if ( players_197F98[j].techs[(int16_t)v8] == 3 )
                     {
                       v11 = &players_197F98[i];
-                      if ( *(_BYTE *)((int16_t)v8 + ((int)(intptr_t)v11) + 279) != 3 )
+                      if ( v11->techs[(int16_t)v8] != 3 )
                       {
                         if ( IsTechAvailable_E412B(v11, (int16_t)v8) )
                         {

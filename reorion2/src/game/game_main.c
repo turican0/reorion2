@@ -1623,18 +1623,18 @@ char LoadOrResetSettings_12227()
 void ClearShips_12268()
 {
   int v0; // edx
-  int v1; // eax
+  type_ship *v1; // eax
 
   memset((uint8_t*)ships_197F9C, 0, 64500);
   numShips_199994 = 0;
   do
   {
     v0 = 129 * numShips_199994;
-    v1 = (uint8_t*)ships_197F9C;
+    v1 = ships_197F9C;
     *(_BYTE *)(v0 + (uint8_t*)ships_197F9C + 100) = 5;
-    *(_WORD *)(v0 + v1 + 101) = -1;
+    *(_WORD *)((uint8_t*)v1 + v0 + 101) = -1;
     ++numShips_199994;
-    *(_WORD *)(v0 + v1 + 116) = -1;
+    *(_WORD *)((uint8_t*)v1 + v0 + 116) = -1;
   }
   while ( numShips_199994 < 500 );
   numShips_199994 = 0;
@@ -1711,18 +1711,18 @@ void sub_123CE()
 int ClearColonies_1241A()
 {
   int result; // eax
-  int v1; // edx
+  type_colony *v1; // edx
 
   memset((uint8_t*)colonies_192B18, 0, 90250); // cely buffer 250x361 B, viz vlna 10
   numColonies_199996 = 0;
   do
   {
     result = 361 * numColonies_199996;
-    v1 = (uint8_t*)colonies_192B18;
+    v1 = colonies_192B18;
     *(_WORD *)((uint8_t*)colonies_192B18 + result + 2) = -1;
-    *(_BYTE *)(v1 + result) = -1;
+    *(_BYTE *)((uint8_t*)v1 + result) = -1;
     ++numColonies_199996;
-    *(_WORD *)(v1 + result + 4) = -1;
+    *(_WORD *)((uint8_t*)v1 + result + 4) = -1;
   }
   while ( numColonies_199996 < 250 );
   numColonies_199996 = 0;
@@ -2018,7 +2018,7 @@ void sub_12983(int16_t *a1)
   int v5; // ebx
   _DWORD *v6; // eax
   int v7; // eax
-  _BYTE *v8; // eax
+  type_player *v8; // eax
   int16_t v9; // dx
   int16_t j; // ax
   int v11; // eax
@@ -2048,8 +2048,8 @@ void sub_12983(int16_t *a1)
   int16_t v35; // ax
   type_player *v36; // eax
   int v37; // eax
-  int v38; // ebx
-  int v39; // edx
+  type_player *v38; // ebx
+  type_player *v39; // edx
   int v40; // eax
   int v41; // eax
   int16_t *v42; // [esp-4h] [ebp-14h]
@@ -2076,12 +2076,12 @@ void sub_12983(int16_t *a1)
   Hook150_1E12FB(0, 7, v5, v4);   /* 1.50 0129E7 */
   for ( i = 0; (int16_t)i < numPlayers_199998; ++i )
   {
-    v8 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * (int16_t)i);
-    if ( v8[40] == 100 )
+    v8 = &players_197F98[(int16_t)i];
+    if ( v8->objective == 100 )
     {
-      v3 = (int)(v8 + 2207);
+      v3 = (int)(((_BYTE *)v8) + 2207);
       v5 = 31;
-      MemCopy_12779E(v8 + 2238, v8 + 2207, 0x1Fu);
+      MemCopy_12779E(((_BYTE *)v8) + 2238, ((_BYTE *)v8) + 2207, 0x1Fu);
     }
     else
     {
@@ -2204,17 +2204,17 @@ void sub_12983(int16_t *a1)
     HIWORD(v5) = HIWORD(players_197F98);
     v36 = &players_197F98[(int16_t)n];
     LOWORD(v5) = *(int16_t *)((char *)word_17FFEA + v2);
-    *(_WORD *)(((int)(intptr_t)v36) + 804) = v5;
+    *(_WORD *)((uint8_t*)v36 + 804) = v5;
   }
   v37 = currentPlayer_19999C;
-  v38 = (uint8_t*)players_197F98;
-  v39 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
-  *(_BYTE *)(v39 + currentPlayer_19999C + 1412) = 1;
-  ServiceAudioTick_FE8BE(v37, v39, v38, v4);
+  v38 = players_197F98;
+  v39 = &players_197F98[currentPlayer_19999C];
+  v39->playerContacts[currentPlayer_19999C] = 1;
+  ServiceAudioTick_FE8BE(v37, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
   AssignHomeStarNames_7AC71();
-  ServiceAudioTick_FE8BE(0, v39, v38, v4);
+  ServiceAudioTick_FE8BE(0, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
   v41 = sub_4D78E(v2);
-  ServiceAudioTick_FE8BE(v41, v39, v38, v4);
+  ServiceAudioTick_FE8BE(v41, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x123C7 je epilog funkce */
 }
 
@@ -2257,7 +2257,7 @@ int sub_12D75(int a1, int a2, int a3)
 //----- (00012E08) --------------------------------------------------------
 int sub_12E08( int a1, int a2)
 {
-  char *v2; // eax
+  type_ship *v2; // eax
   char *v3; // edi
   type_ship *v4; // eax
   char v5; // bl
@@ -2268,9 +2268,9 @@ int sub_12E08( int a1, int a2)
   int16_t v10; // dx
   char v11; // dl
   int v12; // eax
-  int v13; // ebx
+  type_ship *v13; // ebx
   int v14; // edx
-  int v15; // eax
+  type_ship *v15; // eax
   int v16; // ebx
   int v17; // eax
   int v18; // ebx
@@ -2285,9 +2285,9 @@ int sub_12E08( int a1, int a2)
   a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   itoa(numShips_199994, v26, 10, a2);
-  v2 = (char *)((uint8_t*)ships_197F9C + 129 * numShips_199994);
-  strcpy(v2, "Ship No:");
-  v3 = v2 - 1;
+  v2 = &ships_197F9C[numShips_199994];
+  strcpy(((char *)v2), "Ship No:");
+  v3 = ((char *)v2) - 1;
   do
     ++v3;
   while ( *v3 );
@@ -2315,31 +2315,31 @@ int sub_12E08( int a1, int a2)
   }
   v11 = sub_75999(ships_197F9C[numShips_199994].crewExp, (uint8_t*)ships_197F9C);
   v12 = 129 * numShips_199994;
-  v13 = (uint8_t*)ships_197F9C;
+  v13 = ships_197F9C;
   *(_BYTE *)((uint8_t*)ships_197F9C + v12 + 18) = 1;
-  *(_BYTE *)(v13 + v12 + 19) = 2;
-  *(_BYTE *)(v13 + v12 + 21) = 1;
-  *(_BYTE *)(v13 + v12 + 22) = 1;
-  *(_WORD *)(v13 + v12 + 116) = -1;
-  *(_WORD *)(v13 + v12 + 28) = 3;
-  *(_BYTE *)(v13 + v12 + 30) = 3;
-  *(_BYTE *)(v13 + v12 + 32) = 1;
-  *(_WORD *)(v13 + v12 + 33) = 64;
-  *(_WORD *)(v13 + v12 + 36) = 14;
-  *(_BYTE *)(v13 + v12 + 38) = 5;
-  *(_BYTE *)(v13 + v12 + 43) = 5;
-  *(_BYTE *)(v13 + v12 + 40) = 15;
-  *(_WORD *)(v13 + v12 + 41) = 0;
-  *(_BYTE *)(v13 + v12 + 113) = v11;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 19) = 2;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 21) = 1;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 22) = 1;
+  *(_WORD *)((uint8_t*)v13 + v12 + 116) = -1;
+  *(_WORD *)((uint8_t*)v13 + v12 + 28) = 3;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 30) = 3;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 32) = 1;
+  *(_WORD *)((uint8_t*)v13 + v12 + 33) = 64;
+  *(_WORD *)((uint8_t*)v13 + v12 + 36) = 14;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 38) = 5;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 43) = 5;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 40) = 15;
+  *(_WORD *)((uint8_t*)v13 + v12 + 41) = 0;
+  *(_BYTE *)((uint8_t*)v13 + v12 + 113) = v11;
   v14 = 2;
   do
   {
-    v15 = 129 * numShips_199994 + (uint8_t*)ships_197F9C;
+    v15 = &ships_197F9C[numShips_199994];
     v16 = (int16_t)v14;
-    *(_WORD *)(v15 + 8 * (int16_t)v14 + 28) = 0;
-    *(_BYTE *)(v15 + 8 * (int16_t)v14 + 30) = 0;
-    *(_BYTE *)(v15 + 8 * (int16_t)v14++ + 32) = 1;
-    *(_WORD *)(v15 + 8 * v16 + 33) = 64;
+    v15->design.weapons[(int16_t)v14].type = 0;
+    v15->design.weapons[(int16_t)v14].maxCount = 0;
+    *(_BYTE *)(((int)(intptr_t)v15) + 8 * (int16_t)v14++ + 32) = 1;
+    v15->design.weapons[v16].mods = 64;
   }
   while ( (int16_t)v14 < 8 );
   v17 = 0;
@@ -2354,7 +2354,7 @@ int sub_12E08( int a1, int a2)
   {
     v20 = &ships_197F9C[numShips_199994];
     v21 = (int16_t)v19++;
-    *(_BYTE *)(v21 + ((int)(intptr_t)v20) + 118) = 0;
+    v20->damagedSpecials[v21] = 0;
   }
   while ( (int16_t)v19 < 5 );
   v20->armorDamage = 0;
@@ -2919,7 +2919,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
   _BOOL1 v24; // zf
   int v25; // esi
   int v26; // eax
-  int v27; // ecx
+  type_planet *v27; // ecx
   int v28; // edx
   int v31; // [esp+Ch] [ebp-18h]
   int v32; // [esp+10h] [ebp-14h]
@@ -3099,12 +3099,12 @@ LABEL_56:
   }
   v25 = 361 * v3;
   v26 = v25 + (uint8_t*)colonies_192B18;
-  v27 = (uint8_t*)planets_1930D4;
+  v27 = planets_1930D4;
   *(_BYTE *)(v26 + 221) = planets_1930D4[*(int16_t *)(v25 + (uint8_t*)colonies_192B18 + 2)].foodbase;
-  *(_BYTE *)(v26 + 224) = *(_BYTE *)(v27 + 17 * *(int16_t *)(v26 + 2) + 13);
+  *(_BYTE *)(v26 + 224) = v27[*(int16_t *)(v26 + 2)].unknown2;
   v28 = 17 * *(int16_t *)(v26 + 2);
   v26 += 231;
-  *(_BYTE *)(v26 - 5) = *(_BYTE *)(v27 + v28 + 8);
+  *(_BYTE *)(v26 - 5) = *(_BYTE *)((uint8_t*)v27 + v28 + 8);
   *(_WORD *)(v26 + 73) = 3;
   memset(v26, 0, 8);
   return (unsigned int)memset(v25 + (uint8_t*)colonies_192B18 + 239, 0, 4);
@@ -3148,9 +3148,9 @@ void sub_13FD9_131( int a1, unsigned int a2)
   int v14; // edx
   int v15; // edx
   int v16; // ecx
-  int v17; // edx
+  type_planet *v17; // edx
   char v18; // al
-  int v19; // edx
+  type_planet *v19; // edx
   char v20; // al
   int v21; // eax
   int v22; // eax
@@ -3160,7 +3160,7 @@ void sub_13FD9_131( int a1, unsigned int a2)
   int v26; // eax
   int v27; // [esp+8h] [ebp-3Ch]
   int v28; // [esp+Ch] [ebp-38h]
-  int v29; // [esp+10h] [ebp-34h]
+  type_star *v29; // [esp+10h] [ebp-34h]
   int v30; // [esp+14h] [ebp-30h]
   int v31; // [esp+1Ch] [ebp-28h]
   int v32; // [esp+20h] [ebp-24h]
@@ -3392,8 +3392,8 @@ LABEL_77:
   {
     v28 = -1;
     v32 = 5;
-    v29 = 113 * planets_1930D4[v4->planet].star + (uint8_t*)stars_19306C;
-    v30 = v29 + 10;
+    v29 = &stars_19306C[planets_1930D4[v4->planet].star];
+    v30 = ((int)(intptr_t)v29) + 10;
     while ( v32 > 0 )
     {
       v30 -= 2;
@@ -3409,7 +3409,7 @@ LABEL_77:
     if ( v28 == -1 )
     {
       v33 = 5;
-      v13 = v29 + 10;
+      v13 = ((int)(intptr_t)v29) + 10;
       while ( v33 > 0 )
       {
         --v33;
@@ -3426,22 +3426,22 @@ LABEL_77:
     if ( v28 != -1 )
     {
       v16 = 17 * v28;
-      v17 = (uint8_t*)planets_1930D4;
+      v17 = planets_1930D4;
       *(_BYTE *)(v16 + (uint8_t*)planets_1930D4 + 4) = 3;
-      *(_BYTE *)(v16 + v17 + 6) = 1;
-      *(_BYTE *)(v16 + v17 + 7) = 0;
-      *(_BYTE *)(v16 + v17 + 5) = v34;
-      *(_BYTE *)(v16 + v17 + 8) = 2;
+      *(_BYTE *)((uint8_t*)v17 + v16 + 6) = 1;
+      *(_BYTE *)((uint8_t*)v17 + v16 + 7) = 0;
+      *(_BYTE *)((uint8_t*)v17 + v16 + 5) = v34;
+      *(_BYTE *)((uint8_t*)v17 + v16 + 8) = 2;
       v18 = Random_1247A0(3u);
-      v19 = (uint8_t*)planets_1930D4;
+      v19 = planets_1930D4;
       *(_BYTE *)(v16 + (uint8_t*)planets_1930D4 + 10) = 2;
-      *(_BYTE *)(v16 + v19 + 11) = g_orion150 ? byte_17D81C[2] : 0;   /* 1.50 0143F9 */
-      *(_BYTE *)(v16 + v19 + 9) = v18 - 1;
-      *(_BYTE *)(v16 + v19 + 12) = 0;
-      *(_BYTE *)(v16 + v19 + 13) = byte_17D7FC[v34];
+      *(_BYTE *)((uint8_t*)v19 + v16 + 11) = g_orion150 ? byte_17D81C[2] : 0;   /* 1.50 0143F9 */
+      *(_BYTE *)((uint8_t*)v19 + v16 + 9) = v18 - 1;
+      *(_BYTE *)((uint8_t*)v19 + v16 + 12) = 0;
+      *(_BYTE *)((uint8_t*)v19 + v16 + 13) = byte_17D7FC[v34];
       v20 = byte_17D806[v34];
-      *(_BYTE *)(v16 + v19 + 16) = 0;
-      *(_BYTE *)(v16 + v19 + 14) = v20;
+      *(_BYTE *)((uint8_t*)v19 + v16 + 16) = 0;
+      *(_BYTE *)((uint8_t*)v19 + v16 + 14) = v20;
     }
     v39 = 0;
   }

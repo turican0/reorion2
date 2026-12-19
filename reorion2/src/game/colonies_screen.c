@@ -1857,17 +1857,17 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
 //----- (000C48EF) --------------------------------------------------------
 int sub_C48EF( int a1, int a2)
 {
-  int v3; // ebx
+  type_star *v3; // ebx
   int v4; // eax
   int16_t i; // ax
   int v6; // esi
   int v7; // ebx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = 113 * a1 + (uint8_t*)stars_19306C;
-  LOWORD(a2) = *(char *)(v3 + currentPlayer_19999C + 23);
-  if ( *(char *)(v3 + currentPlayer_19999C + 23) == -1
-    || (v4 = planets_1930D4[*(char *)(v3 + currentPlayer_19999C + 23)].colony, v4 == -1)
+  v3 = &stars_19306C[a1];
+  LOWORD(a2) = (int8_t)v3->lastPlanetSelected[currentPlayer_19999C];
+  if ( (int8_t)v3->lastPlanetSelected[currentPlayer_19999C] == -1
+    || (v4 = planets_1930D4[(int8_t)v3->lastPlanetSelected[currentPlayer_19999C]].colony, v4 == -1)
     || (uint8_t)colonies_192B18[v4].owner )
   {
     for ( i = 0; i < 5; ++i )

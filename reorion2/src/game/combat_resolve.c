@@ -120,7 +120,7 @@ void sub_E5EB3( int a1, int a2, int a3)
       v10 = 113 * v4->star;
       v11 = stars_19306C;
       v4->special = 0;
-      *(_BYTE *)(((int)(intptr_t)v11) + v10 + 40) = 0;
+      *(_BYTE *)((uint8_t*)v11 + v10 + 40) = 0;
     }
     if ( v13 )
       *(_BYTE *)(i + 332) = 1;
@@ -357,7 +357,7 @@ char sub_E6170()
         v17 = 3753 * (char)*((uint8_t *)v14);
         v18 = players_197F98;
         v14->buildings[11] = 0;
-        *(_DWORD *)(((int)(intptr_t)v18) + v17 + 50) += v16;
+        *(_DWORD *)((uint8_t*)v18 + v17 + 50) += v16;
         v20 = (char)*((uint8_t *)v14);
         LOBYTE(v23) = 0;
         HIBYTE(v23) = 0;
@@ -1029,7 +1029,7 @@ LABEL_13:
               *(_WORD *)(v1 + 101) = (char)v38[v4];
               v5 = stars_19306C;
               *(_WORD *)(v1 + 103) = stars_19306C[(char)v38[*(char *)(v1 + 99)]].x;
-              v6 = *(_WORD *)(((int)(intptr_t)v5) + 113 * (char)v38[*(char *)(v1 + 99)] + 17);
+              v6 = v5[(char)v38[*(char *)(v1 + 99)]].y;
               *(_BYTE *)(v1 + 100) = 0;
               *(_WORD *)(v1 + 105) = v6;
             }
@@ -1113,7 +1113,7 @@ LABEL_28:
               v21 = 129 * *(int16_t *)&v30[i + 2302];
               v22 = ships_197F9C;
               *(_BYTE *)((uint8_t*)ships_197F9C + v21 + 100) = 1;
-              *(_WORD *)(((int)(intptr_t)v22) + v21 + 101) -= 500;
+              *(_WORD *)((uint8_t*)v22 + v21 + 101) -= 500;
             }
           }
         }
@@ -1396,7 +1396,7 @@ int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5)
 //----- (000E78A7) --------------------------------------------------------
 void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t *a7, int a8)
 {
-  _BYTE *v8; // ebx
+  type_colony *v8; // ebx
   int16_t v9; // ax
   unsigned int v10; // ecx
   int v11; // esi
@@ -1426,9 +1426,9 @@ void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t
   while ( v29 > 0 )
   {
     v27 = word_1AA380[--v29];
-    v8 = (_BYTE *)((uint8_t*)colonies_192B18 + 361 * v27);
-    v9 = sub_E5AE7(v8);
-    v26 = (char)*v8;
+    v8 = &colonies_192B18[v27];
+    v9 = sub_E5AE7(((_BYTE *)v8));
+    v26 = (char)*((_BYTE *)v8);
     v10 = *(_DWORD *)(a2 + 4 * v26);
     v11 = *(_DWORD *)(a1 + 4 * v26);
     v12 = *(_DWORD *)(a3 + 4 * v9);
@@ -1567,7 +1567,7 @@ char sub_E7B79(int a1, int a2)
       v5 += (int)v10;   /* wave 183: add edx, eax (edx = buffer) */
     }
     v14 = &players_197F98[a2];
-    if ( *(_WORD *)(((int)(intptr_t)v14) + 2 * a1 + 1599) )
+    if ( v14->unknown1599[a1] )
     {
       ++v6;
       v11 = sprintf(v5, (char *)&off_17A034, dword_1AA3D4);
@@ -1689,11 +1689,11 @@ unsigned int sub_E7DCA(int a1, int a2, _WORD *a3, _WORD *a4, _BYTE *a5)
   if ( word_1AA38A[0] > 0 || word_1AA3AA > 0 )
   {
     v7 = &players_197F98[v17];
-    v8 = *(int16_t *)(((int)(intptr_t)v7) + 1991);
+    v8 = v7->unknown1991;
     v28 = -1;
     if ( v8 != -1 && planets_1930D4[v8].star == (_WORD)v18 )
     {
-      *(_WORD *)(((int)(intptr_t)v7) + 1991) = -1;
+      v7->unknown1991 = -1;
       v9 = v7->unknown1993[1];
       v7->unknown2070[0] = 0;
       v28 = v9;
@@ -1936,8 +1936,8 @@ _BOOL1 sub_E8231(int a1, int a2)
   v4 = &players_197F98[a1];
   if ( v4->objective == 100 )
     return 1;
-  v5 = (_BYTE *)(((int)(intptr_t)v4) + a2);
-  v6 = *(_BYTE *)(((int)(intptr_t)v4) + a2 + 1575);
+  v5 = (_BYTE *)((uint8_t*)v4 + a2);
+  v6 = v4->foreignPolicies[a2];
   if ( !v6 )
   {
     if ( v5[2062] )
@@ -2603,7 +2603,7 @@ int sub_E9358(int a1)
   v1 = a1;
   v2 = dword_1AA3E0;
   dword_1AA3E0[0].unknown0[11 * v1] = 0;
-  *(_BYTE *)(11 * v1 + ((int)(intptr_t)v2) + 6) = 0;
+  v2[v1].unknown0[6] = 0;
   result = 5;
   do
   {
@@ -2969,7 +2969,7 @@ void sub_E9927_131(type_star *a1)
               {
                 v29 = *(int16_t *)((char *)&word_17E07F + v21);
                 v31 = &players_197F98[v32];
-                if ( *(_BYTE *)(v29 + ((int)(intptr_t)v31) + 196) == 2 )
+                if ( v31->researchTopics[v29] == 2 )
                 {
                   if ( IsTechAvailable_E412B(v31, v20) )
                   {
@@ -3015,7 +3015,7 @@ LABEL_18:
       if ( v11 > 3u )
         v8->population = 3;
       memset(((int)(intptr_t)v8) + 310, 0, 49);
-      v12 = (_WORD *)(((int)(intptr_t)v8) + 12);
+      v12 = (_WORD *)((uint8_t*)v8 + 12);
       memset(v10 + 12, 0, 168);
       for ( j = &v12[2 * *(uint8_t *)(v10 + 10)]; v12 < (_WORD *)j; j[1] |= 2u )
       {
@@ -4011,7 +4011,7 @@ LABEL_32:
         netState_1AB03F = 33;
         v19 = players_197F98;
         byte_1AAF8B[12 * v51] = 32;
-        v14 = *(int16_t *)(((int)(intptr_t)v19) + 3753 * v3 + 43);
+        v14 = v19[v3].networkPlayerId;
         a2 = 49;
         goto LABEL_22;
       default:
@@ -4031,7 +4031,7 @@ int16_t sub_EB192(int a1)
   type_colony *v4; // ecx
   int v5; // eax
   int v6; // edi
-  int v7; // esi
+  type_star *v7; // esi
   type_colony *v8; // ebx
   int v9; // eax
   type_star *v10; // eax
@@ -4080,7 +4080,7 @@ int16_t sub_EB192(int a1)
     if ( v5 != -1 )
     {
       v6 = 3753 * v4->owner + (uint8_t*)players_197F98;
-      v7 = 113 * planets_1930D4[v5].star + (uint8_t*)stars_19306C;
+      v7 = &stars_19306C[planets_1930D4[v5].star];
       v8 = v4;
       while ( v8 > colonies_192B18 )
       {
@@ -4101,11 +4101,11 @@ int16_t sub_EB192(int a1)
             if ( IsStarInPlayerRange_FF666(((int)(intptr_t)v11), v25) )
               *(_BYTE *)(v6 + v8->owner + 1429) = 1;
           }
-          if ( IsStarWithinExtendedRange_FF68A(v7, v8->owner) )
+          if ( IsStarWithinExtendedRange_FF68A(((int)(intptr_t)v7), v8->owner) )
           {
             v12 = v8->owner;
             v30 = 1;
-            if ( IsStarInPlayerRange_FF666(v7, v12) )
+            if ( IsStarInPlayerRange_FF666(((int)(intptr_t)v7), v12) )
               *(_BYTE *)(v26 + v4->owner + 1429) = 1;
           }
           if ( v30 )
@@ -4136,7 +4136,7 @@ int16_t sub_EB192(int a1)
         {
           v19 = &players_197F98[v28];
           v19->unknown1420[0] |= 1 << v15;
-          ++*(_BYTE *)(v15 + ((int)(intptr_t)v19) + 1421);
+          ++*(_BYTE *)((uint8_t*)v19 + v15 + 1421);
         }
         break;
       }

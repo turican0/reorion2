@@ -740,7 +740,7 @@ LABEL_8:
   v59 = abs16(v12) / 10;
   v61 = abs16(v12) % 10;
   v13 = &colonies_192B18[v58];
-  if ( *(char *)(((int)(intptr_t)v13) + 2 * a2 + 243) >= 0 && (v13->industryConsumption && a2 == 1 ? (v14 = 0) : (v14 = 1), v14) )
+  if ( *(char *)((uint8_t*)v13 + 2 * a2 + 243) >= 0 && (v13->industryConsumption && a2 == 1 ? (v14 = 0) : (v14 = 1), v14) )
   {
     LOWORD(v63) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) / 10;
     LOWORD(v15) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) % 10;

@@ -9,8 +9,8 @@ char IsTechAvailable_E412B(type_player *a1, unsigned int a2)
   _BOOL1 v2; // bl
   _BOOL1 v3; // zf
 
-  v2 = *(_BYTE *)(a2 + ((int)(intptr_t)a1) + 279) != 3;
-  if ( *(_BYTE *)(a2 + ((int)(intptr_t)a1) + 279) == 3 )
+  v2 = a1->techs[a2] != 3;
+  if ( a1->techs[a2] == 3 )
     return v2;
   if ( a2 < 0x34 )
   {
@@ -85,7 +85,7 @@ char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3)
   int v11; // [esp+0h] [ebp-8h]
   char v12; // [esp+4h] [ebp-4h]
 
-  *(_BYTE *)(((int)(intptr_t)a1) + (int16_t)a2 + 279) = 3;
+  a1->techs[(int16_t)a2] = 3;
   a1->unknown803[0] = 1;
   if ( a2 >= 0x5Cu )
   {
@@ -153,7 +153,7 @@ LABEL_28:
 LABEL_29:
   UpdatePlayerColonies_E2D72((int16_t)((a1 - players_197F98)), a3);
   LOWORD(j) = a1->researchItem;
-  if ( a2 == (_WORD)j && (v8 = a1->researchTopic, *(_BYTE *)(((int)(intptr_t)a1) + v8 + 196) == 2) )
+  if ( a2 == (_WORD)j && (v8 = a1->researchTopic, a1->researchTopics[v8] == 2) )
   {
     v12 = 1;
     if ( g_orion150 && (a1->traits[22] || *Hook150_Eseg(0x23F0DC)) )   /* 1.50 0E4351: sub_1E2876 */
@@ -168,7 +168,7 @@ LABEL_29:
       for ( j = 0; j != 8; j += 2 )
       {
         v11 = *(int16_t *)((char *)&word_17D90E + 23 * a1->researchTopic + j);
-        if ( (int16_t)a2 != v11 && *(_BYTE *)(((int)(intptr_t)a1) + v11 + 279) == 1 )
+        if ( (int16_t)a2 != v11 && a1->techs[v11] == 1 )
         {
           v12 = 0;
           a1->researchItem = v11;
@@ -195,7 +195,7 @@ LABEL_29:
     v9 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2);
     if ( a1->traits[21] )
       LOBYTE(j) = sub_E408F(((int)(intptr_t)a1), *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2));
-    if ( *(_BYTE *)(((int)(intptr_t)a1) + v9 + 196) == 2 )
+    if ( a1->researchTopics[v9] == 2 )
       LOBYTE(j) = sub_E401D(((int)(intptr_t)a1), v9, 1);
   }
   return j;
@@ -368,7 +368,7 @@ void sub_E45FF(int a1)
   v3 = 361 * numColonies_199996;
   v4 = colonies_192B18;
   *(_BYTE *)(a1 + 36) = 1;
-  v5 = (char *)(v3 + ((int)(intptr_t)v4));
+  v5 = (char *)((uint8_t*)v4 + v3);
   while ( (unsigned int)v5 > (uint8_t*)colonies_192B18 )
   {
     v5 -= 361;
@@ -482,7 +482,7 @@ int sub_E481F(type_colony *a1, int a2, int a3)
   v10 = 17 * a1->planet;
   v11 = planets_1930D4;
   a1->age = 0;
-  result = (uint8_t*)stars_19306C + 113 * *(uint8_t *)(((int)(intptr_t)v11) + v10 + 2);
+  result = (uint8_t*)stars_19306C + 113 * *(uint8_t *)((uint8_t*)v11 + v10 + 2);
   *(_BYTE *)(result + 51) |= 1 << a2;
   return result;
 }
@@ -586,7 +586,7 @@ void sub_E4AB3( int a1, int a2, int a3)
   int v5; // edx
   int v6; // eax
   int v7; // esi
-  int v8; // edi
+  type_star *v8; // edi
   int16_t i; // ax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
@@ -605,9 +605,9 @@ void sub_E4AB3( int a1, int a2, int a3)
     while ( v7 > 0 )
     {
       --v7;
-      v8 = 113 * a1 + (uint8_t*)stars_19306C;
-      if ( a3 == *(char *)(v8 + v7 + 103) )
-        *(_BYTE *)(v8 + v7 + 103) = *(_BYTE *)(*(char *)(v8 + v7 + 103) + v8 + 103);
+      v8 = &stars_19306C[a1];
+      if ( a3 == v8->surrenderTo[v7] )
+        v8->surrenderTo[v7] = *(_BYTE *)((uint8_t*)v8 + v8->surrenderTo[v7] + 103);
     }
   }
   for ( i = numPlayers_199998; i > 0; --i )

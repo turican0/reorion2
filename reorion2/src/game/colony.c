@@ -45,7 +45,7 @@ int sub_DC449(int a1)
 //----- (000DC47C) --------------------------------------------------------
 int sub_DC47C(int a1)
 {
-  _BYTE *v2; // esi
+  type_player *v2; // esi
   int v3; // edi
   int v4; // edx
   char v5; // al
@@ -102,29 +102,29 @@ int sub_DC47C(int a1)
   int16_t v56; // [esp+48h] [ebp-4h]
 
   memset(a1, 0, 168);
-  v2 = (_BYTE *)(3753 * numPlayers_199998 + (uint8_t*)players_197F98);
-  while ( (unsigned int)v2 > (uint8_t*)players_197F98 )
+  v2 = &players_197F98[numPlayers_199998];
+  while ( v2 > players_197F98 )
   {
-    v2 -= 3753;
-    if ( !v2[36] )
+    --v2;
+    if ( !v2->eliminated )
     {
-      v3 = (int)((uint8_t*)v2 - (uint8_t*)players_197F98) / 3753;
+      v3 = (int)(v2 - players_197F98);
       v4 = 21 * (int16_t)v3;
-      *(_BYTE *)(a1 + v4) = sub_DC2F3((int)v2);
-      v5 = sub_DC323((int)v2);
+      *(_BYTE *)(a1 + v4) = sub_DC2F3((int)(intptr_t)v2);
+      v5 = sub_DC323((int)(intptr_t)v2);
       *(_BYTE *)(a1 + v4 + 2) = v5;
-      v6 = sub_DC34F((int)v2);
+      v6 = sub_DC34F((int)(intptr_t)v2);
       *(_BYTE *)(a1 + v4 + 4) = v6;
-      v7 = sub_DC37B((int)v2);
+      v7 = sub_DC37B((int)(intptr_t)v2);
       *(_BYTE *)(a1 + v4 + 6) = v7;
-      *(_BYTE *)(a1 + v4 + 7) = sub_DC3AA(v2);
+      *(_BYTE *)(a1 + v4 + 7) = sub_DC3AA(((_BYTE *)v2));
       v8 = 1;
-      v9 = sub_DC3E3((int)v2);
+      v9 = sub_DC3E3((int)(intptr_t)v2);
       *(_BYTE *)(a1 + v4 + 11) = v9;
       do
       {
         v10 = word_17F80D[14 * v8];
-        if ( v2[v10 + 279] == 3 )
+        if ( ((_BYTE *)v2)[v10 + 279] == 3 )
         {
           v11 = *(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * v10));
           v44 = 100;
@@ -139,7 +139,7 @@ int sub_DC47C(int a1)
       for ( i = 14; i <= 20; ++i )
       {
         v15 = word_17F80D[14 * i];
-        if ( v2[v15 + 279] == 3 )
+        if ( ((_BYTE *)v2)[v15 + 279] == 3 )
         {
           v16 = *(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * v15));
           v44 = 100;
@@ -885,21 +885,21 @@ void sub_DD2F2(int a1)
   int v2; // edi
   int v3; // esi
   int v4; // eax
-  char *v5; // [esp+0h] [ebp-4h]
+  type_colony *v5; // [esp+0h] [ebp-4h]
 
   v2 = *(int16_t *)(a1 + 6);
-  v5 = (char *)(361 * *(uint8_t *)(a1 + 1) + (uint8_t*)colonies_192B18);
+  v5 = &colonies_192B18[*(uint8_t *)(a1 + 1)];
   v3 = *(int16_t *)(a1 + 3);
   while ( v3 + v2 > 0 )
   {
     if ( v2 )
     {
-      sub_DD13E(v5, (char *)a1);
+      sub_DD13E(((char *)v5), (char *)a1);
       --v2;
     }
     else
     {
-      v4 = sub_DCEBD(v5, (char *)a1, v3);
+      v4 = sub_DCEBD(((char *)v5), (char *)a1, v3);
       if ( v4 )
       {
         v3 -= v4;
@@ -1153,7 +1153,7 @@ void sub_DDB25(char *a1, char *a2)
   type_player *v4; // ecx
   unsigned int v5; // esi
   int v6; // eax
-  int v7; // edx
+  type_leader *v7; // edx
   int v8; // eax
   int v9; // eax
   int v10; // eax
@@ -1191,15 +1191,15 @@ void sub_DDB25(char *a1, char *a2)
   v6 = GetColonyLeader_DD9F2(a1);
   if ( v6 != -1 )
   {
-    v7 = 59 * v6 + leaders_1930DC;
-    if ( *(char *)(v7 + 43) < 0 )
+    v7 = &leaderTable_1930DC[v6];
+    if ( *(char *)((uint8_t*)v7 + 43) < 0 )
     {
       v8 = (3 * (int16_t)GetLeaderLevelForPlayer_94951(v6) + 4) / 2;
 LABEL_7:
       v25 = v8;
       goto LABEL_8;
     }
-    if ( (*(_BYTE *)(v7 + 43) & 0x40) != 0 )
+    if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x40) != 0 )
     {
       v8 = (int16_t)GetLeaderLevelForPlayer_94951(v6) + 1;
       goto LABEL_7;
@@ -1513,7 +1513,7 @@ int sub_DE280(char *a1, int a2, void *a3)
   int v4; // edi
   int v5; // ebx
   _BOOL1 v6; // cl
-  int v7; // eax
+  type_leader *v7; // eax
   int v8; // eax
   _BOOL1 v9; // zf
   int v10; // edi
@@ -1566,12 +1566,12 @@ int sub_DE280(char *a1, int a2, void *a3)
   memset(v36, 0, 598);
   if ( v4 == -1 )
     goto LABEL_17;
-  v7 = 59 * v4 + leaders_1930DC;
+  v7 = &leaderTable_1930DC[v4];
   if ( !(_WORD)v42 )
   {
-    if ( (*(_BYTE *)(v7 + 42) & 8) == 0 )
+    if ( (*(_BYTE *)((uint8_t*)v7 + 42) & 8) == 0 )
     {
-      v9 = (*(_BYTE *)(v7 + 42) & 4) == 0;
+      v9 = (*(_BYTE *)((uint8_t*)v7 + 42) & 4) == 0;
       goto LABEL_9;
     }
 LABEL_7:
@@ -1582,9 +1582,9 @@ LABEL_16:
   }
   if ( (uint16_t)v42 <= 1u )
   {
-    if ( (*(_BYTE *)(v7 + 43) & 2) == 0 )
+    if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 2) == 0 )
     {
-      v9 = (*(_BYTE *)(v7 + 43) & 1) == 0;
+      v9 = (*(_BYTE *)((uint8_t*)v7 + 43) & 1) == 0;
 LABEL_9:
       if ( !v9 )
         goto LABEL_15;
@@ -1594,9 +1594,9 @@ LABEL_9:
   }
   if ( (_WORD)v42 != 2 )
     goto LABEL_17;
-  if ( (*(_BYTE *)(v7 + 43) & 0x20) != 0 )
+  if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x20) != 0 )
     goto LABEL_7;
-  if ( (*(_BYTE *)(v7 + 43) & 0x10) != 0 )
+  if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x10) != 0 )
   {
 LABEL_15:
     v8 = 2 * (GetLeaderLevelForPlayer_94951(v4) + 1);
@@ -2188,7 +2188,7 @@ char sub_DEE1B(char *a1, char *a2)
   int v8; // eax
   int v9; // eax
   int v10; // ebx
-  int v11; // eax
+  type_leader *v11; // eax
   int v12; // edx
   int v13; // ebx
   int v14; // eax
@@ -2329,13 +2329,13 @@ char sub_DEE1B(char *a1, char *a2)
         if ( v63 != -1 )
         {
           v66 = 59 * v63;
-          v11 = 59 * v63 + leaders_1930DC;
+          v11 = &leaderTable_1930DC[v63];
           v12 = 0;
-          if ( (*(_BYTE *)(v11 + 42) & 2) != 0 )
+          if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 2) != 0 )
           {
             v12 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v63) + 1);
           }
-          else if ( (*(_BYTE *)(v11 + 42) & 1) != 0 )
+          else if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 1) != 0 )
           {
             v12 = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(v63) + 1);
           }
@@ -3306,7 +3306,7 @@ void sub_E03F1(char *a1, char *a2)
   int v9; // ebx
   uint8_t v10; // al
   int v11; // eax
-  int v12; // eax
+  type_leader *v12; // eax
   int v13; // eax
   int v14; // ebx
   char *v15; // edi
@@ -3443,15 +3443,15 @@ LABEL_26:
 LABEL_46:
   if ( v25 == -1 )
     goto LABEL_52;
-  v12 = leaders_1930DC + 59 * v25;
-  if ( (*(_BYTE *)(v12 + 42) & 0x20) != 0 )
+  v12 = &leaderTable_1930DC[v25];
+  if ( (*(_BYTE *)((uint8_t*)v12 + 42) & 0x20) != 0 )
   {
     v13 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951(v25) + 1) * v9 + 10;
     v14 = 20;
   }
   else
   {
-    if ( (*(_BYTE *)(v12 + 42) & 0x10) == 0 )
+    if ( (*(_BYTE *)((uint8_t*)v12 + 42) & 0x10) == 0 )
       goto LABEL_52;
     v13 = v9 * ((int16_t)GetLeaderLevelForPlayer_94951(v25) + 1) + 5;
     v14 = 10;

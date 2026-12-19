@@ -542,7 +542,7 @@ void CreateAntaranRaider_55161( int a1)
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    *(_BYTE *)(v4 + ((int)(intptr_t)v5) + 178) = 0;
+    v5->unknown178[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
@@ -630,7 +630,7 @@ void CreateAntaranMarauder_5542C( int a1)
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    *(_BYTE *)(v4 + ((int)(intptr_t)v5) + 178) = 0;
+    v5->unknown178[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
@@ -738,7 +738,7 @@ void CreateAntaranIntruder_55738( int a1)
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    *(_BYTE *)(v4 + ((int)(intptr_t)v5) + 178) = 0;
+    v5->unknown178[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
@@ -868,7 +868,7 @@ void CreateAntaranInterdictor_55B12( int a1)
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    *(_BYTE *)(v4 + ((int)(intptr_t)v5) + 178) = 0;
+    v5->unknown178[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
@@ -2835,7 +2835,7 @@ void UpgradeShipDrives_580F5()
 int sub_581F3( int a1)
 {
   int v2; // eax
-  int v3; // ebx
+  type_ship *v3; // ebx
   int v4; // ebx
   int v5; // eax
   int result; // eax
@@ -2843,12 +2843,12 @@ int sub_581F3( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 129 * a1;
-  v3 = (uint8_t*)ships_197F9C;
+  v3 = ships_197F9C;
   *(_WORD *)((uint8_t*)ships_197F9C + v2 + 125) = 0;
-  *(_BYTE *)(v3 + v2 + 111) = 0;
-  *(_BYTE *)(v3 + v2 + 110) = 0;
-  *(_BYTE *)(v3 + v2 + 112) = 0;
-  *(_WORD *)(v3 + v2 + 123) = 0;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 111) = 0;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 110) = 0;
+  *(_BYTE *)((uint8_t*)v3 + v2 + 112) = 0;
+  *(_WORD *)((uint8_t*)v3 + v2 + 123) = 0;
   v4 = 0;
   do
   {
@@ -3443,7 +3443,7 @@ int sub_589D6()
     v31[14] = 1;
     v31[15] = 2;
     v31[16] = 3;
-    if ( *(_BYTE *)(3753 * i + ((int)(intptr_t)v4) + 2208) == 50 )
+    if ( v4[i].traits[1] == 50 )
     {
       v46 = 11;
       v43 = 11;

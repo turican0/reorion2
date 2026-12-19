@@ -2184,12 +2184,12 @@ int sub_909FA( int a1, int a2, int a3, int a4)
   int16_t v6; // ax
   int16_t v7; // bx
   int16_t v8; // dx
-  int v9; // eax
+  type_star *v9; // eax
   int16_t v10; // si
   type_leader *v11; // eax
   uint16_t v12; // ax
   char *v13; // eax
-  char *v14; // esi
+  type_star *v14; // esi
   type_star *v15; // [esp-Ch] [ebp-58h]
   type_leader *v16; // [esp-8h] [ebp-54h]
   int v17; // [esp-4h] [ebp-50h]
@@ -2234,9 +2234,9 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     SetFontStyle_120BB5(3, (int)v22);
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, selectedStar_199960) || IsPlayerOmniscient_79E06(currentPlayer_19999C) || StarHasContactedColony_78F4B(selectedStar_199960) )
     {
-      v9 = (uint8_t*)stars_19306C + 113 * selectedStar_199960;
-      v10 = *(char *)(currentPlayer_19999C + v9 + 66);
-      if ( *(char *)(currentPlayer_19999C + v9 + 66) != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
+      v9 = &stars_19306C[selectedStar_199960];
+      v10 = v9->officerIndex[currentPlayer_19999C];
+      if ( v9->officerIndex[currentPlayer_19999C] != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
       {
         v11 = &leaderTable_1930DC[v10];
         if ( v11->eta <= 0 )
@@ -2261,13 +2261,13 @@ int sub_909FA( int a1, int a2, int a3, int a4)
         }
         goto LABEL_22;
       }
-      v14 = (char *)(113 * selectedStar_199960 + (uint8_t*)stars_19306C);
+      v14 = &stars_19306C[selectedStar_199960];
     }
     else
     {
-      v14 = GetHString_7A990(0x94u);
+      v14 = (type_star *)(GetHString_7A990(0x94u));
     }
-    strcpy(v21, v14);
+    strcpy(v21, ((char *)v14));
 LABEL_22:
     FitFontToWidth_8FDA1((int)v21, (int)v22, 3, 2, 0, 203, 1);
     result = PrintCentered_1210FD(v24, v23, (int)v21);

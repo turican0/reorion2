@@ -355,7 +355,7 @@ char *sub_101A42()
       }
       v6 = players_197F98;
       *(_WORD *)(3753 * *result + (uint8_t*)players_197F98 + 1442) += v3;
-      *(_WORD *)(3753 * *result + ((int)(intptr_t)v6) + 1476) += v4;
+      *(_WORD *)((uint8_t*)v6 + 3753 * *result + 1476) += v4;
     }
   }
   return result;
@@ -563,20 +563,20 @@ void sub_101DE5(int a1, int a2)
 //----- (00101E77) --------------------------------------------------------
 char *sub_101E77()
 {
-  unsigned int v0; // ebx
+  type_player *v0; // ebx
   int16_t v1; // cx
 
-  v0 = 3753 * numPlayers_199998 + (uint8_t*)players_197F98;
-  while ( v0 > (uint8_t*)players_197F98 )
+  v0 = &players_197F98[numPlayers_199998];
+  while ( v0 > players_197F98 )
   {
     v1 = numPlayers_199998;
-    v0 -= 3753;
+    --v0;
     while ( v1 > 0 )
     {
-      if ( *(_BYTE *)(--v1 + v0 + 1583) )
-        sub_101D53(v0, v1);
-      if ( *(_BYTE *)(v1 + v0 + 1591) )
-        sub_101DE5(v0, v1);
+      if ( *(_BYTE *)(--v1 + ((unsigned int)(intptr_t)v0) + 1583) )
+        sub_101D53(((unsigned int)(intptr_t)v0), v1);
+      if ( *(_BYTE *)(v1 + ((unsigned int)(intptr_t)v0) + 1591) )
+        sub_101DE5(((unsigned int)(intptr_t)v0), v1);
     }
   }
   return sub_101A42();
@@ -587,7 +587,7 @@ char *sub_101E77()
 void StartTradeTreaty_101EE3(type_player *a1, int a2)
 {
   int v3; // eax
-  int v4; // edi
+  type_player *v4; // edi
   int16_t v5; // ax
   int16_t v6; // ax
   int v7; // [esp+0h] [ebp-8h]
@@ -596,18 +596,18 @@ void StartTradeTreaty_101EE3(type_player *a1, int a2)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = CalcTradeTreatyBase_101B3C(((int)(intptr_t)a1), a2);
   v8 = (a1 - players_197F98);
-  *(_BYTE *)(a2 + ((int)(intptr_t)a1) + 1583) = 1;
+  a1->tradeTreaties[a2] = 1;
   v7 = -v3;
-  v4 = 3753 * a2 + (uint8_t*)players_197F98;
-  *(_WORD *)(((int)(intptr_t)a1) + 2 * a2 + 1444) = -(int16_t)v3;
+  v4 = &players_197F98[a2];
+  *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1444) = -(int16_t)v3;
   v5 = CalcTradeTreatyIncome_101BA4(((int)(intptr_t)a1), a2);   /* wave 184: result was dropped */
-  *(_WORD *)(((int)(intptr_t)a1) + 2 * a2 + 1460) = v5;
-  *(_BYTE *)((int16_t)v8 + v4 + 1583) = 1;
-  *(_WORD *)(v4 + 2 * (int16_t)v8 + 1444) = v7;
-  v6 = CalcTradeTreatyIncome_101BA4(v4, v8);   /* wave 184: result was dropped */
-  *(_WORD *)(v4 + 2 * (int16_t)v8 + 1460) = v6;
+  *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1460) = v5;
+  v4->tradeTreaties[(int16_t)v8] = 1;
+  *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1444) = v7;
+  v6 = CalcTradeTreatyIncome_101BA4(((int)(intptr_t)v4), v8);   /* wave 184: result was dropped */
+  *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1460) = v6;
   RecalcPlayerTotals_E2710(a1);
-  RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v4));
+  RecalcPlayerTotals_E2710(v4);
 }
 
 
@@ -625,7 +625,7 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = a2;
-  LOWORD(a2) = *(_WORD *)(((int)(intptr_t)a1) + 1476);
+  LOWORD(a2) = *(_WORD *)((uint8_t*)a1 + 1476);
   HIWORD(v4) = HIWORD(players_197F98);
   LOWORD(v4) = *(_WORD *)(3753 * v3 + (uint8_t*)players_197F98 + 1476);
   if ( (int16_t)a2 < (int16_t)v4 )
@@ -635,11 +635,11 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
   v5 = v4;
   v6 = players_197F98;
   v7 = -v5;
-  *(_BYTE *)(v3 + ((int)(intptr_t)a1) + 1591) = 1;
+  a1->researchTreaties[v3] = 1;
   v8 = v3;
   v9 = ((int)(intptr_t)v6) + 3753 * v3;
-  *(_WORD *)(((int)(intptr_t)a1) + 2 * v8 + 1478) = v7;
-  *(_WORD *)(((int)(intptr_t)a1) + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5(((int)(intptr_t)a1), v8);
+  *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1478) = v7;
+  *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5(((int)(intptr_t)a1), v8);
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, (int16_t)v10);
@@ -737,7 +737,7 @@ int sub_10208A()
     v6 = &players_197F98[j];
     v20[j + 700] = v6->totalPop + (g_orion150 ? v6->settlersFreighted : 0);   /* 1.50 102171: sub_1E511C */
     v20[j + 350] = v21[j];
-    v19[j] = *(_DWORD *)(((int)(intptr_t)v6) + 548);
+    v19[j] = *(_DWORD *)((uint8_t*)v6 + 548);
     while ( v20[j + 700] / (unsigned int)(uint16_t)v23 > 0xFA )
       ++v23;
     while ( v20[j + 350] / (unsigned int)v1 > 0xFA )
@@ -838,7 +838,7 @@ int sub_10244D( int a1, int a2)
 int sub_10248B(int a1, int a2)
 {
   int result; // eax
-  int v4; // esi
+  type_player *v4; // esi
   int v5; // edx
 
   for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
@@ -852,12 +852,12 @@ int sub_10248B(int a1, int a2)
   }
   if ( a2 )
   {
-    v4 = (uint8_t*)players_197F98;
+    v4 = players_197F98;
     for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
     {
-      if ( (_WORD)result != currentPlayer_19999C && !*(_BYTE *)(3753 * (int16_t)result + v4 + 36) )
+      if ( (_WORD)result != currentPlayer_19999C && !v4[(int16_t)result].eliminated )
       {
-        v5 = (int16_t)result + v4 + 3753 * currentPlayer_19999C;
+        v5 = (int16_t)result + ((int)(intptr_t)v4) + 3753 * currentPlayer_19999C;
         if ( !*(_BYTE *)(v5 + 1412) )
         {
           if ( *(_BYTE *)(v5 + 1421) )
@@ -1019,15 +1019,15 @@ int sub_102776()
 //----- (0010278D) --------------------------------------------------------
 int sub_10278D( int a1, int a2, int a3)
 {
-  int v3; // ecx
+  type_player *v3; // ecx
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = (uint8_t*)players_197F98 + 3753 * a1;
+  v3 = &players_197F98[a1];
   result = a2;
-  *(_BYTE *)(v3 + a2 + 3671) &= 0xC0u;
-  *(_BYTE *)(v3 + a2 + 3671) |= a3 & 0x3F;
+  v3->spies[a2] &= 0xC0u;
+  v3->spies[a2] |= a3 & 0x3F;
   return result;
 }
 

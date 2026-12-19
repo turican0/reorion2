@@ -1210,7 +1210,7 @@ void sub_F83D8(char *a1, int a2, int a3)
 //----- (000F88D8) --------------------------------------------------------
 _DWORD *sub_F88D8(int a1, int a2, void *a3)
 {
-  int v3; // ebx
+  type_star *v3; // ebx
   int v4; // edx
   int v5; // edx
   int v6; // eax
@@ -1244,7 +1244,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v28 = a1;
   v27 = a2;
-  v3 = 113 * (int16_t)a2 + (uint8_t*)stars_19306C;
+  v3 = &stars_19306C[(int16_t)a2];
   MarkBlock_1112EC(mainPool_192ED4, a2);
   if ( (_WORD)v28 == currentPlayer_19999C )
     v4 = 20;
@@ -1295,12 +1295,12 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
     v29 += 2;
     LOWORD(v9) = numPlayers_199998;
     while ( (int16_t)v9 > 0 )
-      qmemcpy(v29++, (void *)(v3 + 66 + (int16_t)--v9), sizeof(char));
+      qmemcpy(v29++, (void *)(((int)(intptr_t)v3) + 66 + (int16_t)--v9), sizeof(char));
     ServiceAudioTick_FE8BE(v9, 0, 0, 0);
     qmemcpy(v29, &numColonies_199996, 2u);
-    v11 = v3 + 10;
+    v11 = ((int)(intptr_t)v3) + 10;
     v29 += 2;
-    v30 = v3;
+    v30 = ((int)(intptr_t)v3);
     do
     {
       v12 = *(int16_t *)(v11 + 72);
@@ -1474,7 +1474,7 @@ void sub_F8C8E(char *a1)
         {
           v12 = colonies_192B18;
           colonies_192B18[v11].owner = -1;
-          *(_WORD *)(((int)(intptr_t)v12) + 361 * *v10 + 2) = -1;
+          v12[*v10].planet = -1;
         }
         qmemcpy((void *)(17 * v9 + (uint8_t*)planets_1930D4), v16, 2u);
         v16 += 2;
@@ -1518,7 +1518,7 @@ void sub_F8C8E(char *a1)
 //----- (000F8F98) --------------------------------------------------------
 void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // ebx
+  type_star *v5; // ebx
   int v6; // edx
   int v7; // edx
   void **v8; // eax
@@ -1552,7 +1552,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   v26 = a2;
   v25 = a3;
   v24 = a4;
-  v5 = 113 * a5 + (uint8_t*)stars_19306C;
+  v5 = &stars_19306C[a5];
   MarkBlock_1112EC(mainPool_192ED4, a2);
   if ( (_WORD)v27 == currentPlayer_19999C )
     v6 = 30;
@@ -1604,11 +1604,11 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
     v28 += 2;
     if ( (int16_t)v26 < 8 )
     {
-      v10 = v5 + 66;
-      qmemcpy(v28++, (void *)(v5 + 66 + (int16_t)v26), sizeof(char));
+      v10 = ((int)(intptr_t)v5) + 66;
+      qmemcpy(v28++, (void *)((uint8_t*)v5 + 66 + (int16_t)v26), sizeof(char));
     }
     if ( (int16_t)v27 < 8 )
-      qmemcpy(v28++, (void *)(v5 + 66 + (int16_t)v27), sizeof(char));
+      qmemcpy(v28++, (void *)((uint8_t*)v5 + 66 + (int16_t)v27), sizeof(char));
     ServiceAudioTick_FE8BE(v10, 0, 0, 0);
     v11 = (int16_t)v24;
     if ( (int16_t)v24 != -1 )
@@ -1702,7 +1702,7 @@ void sub_F93E3(char *a1)
   int v3; // eax
   int16_t v4; // ax
   char *v5; // [esp+0h] [ebp-24h] BYREF
-  int v6; // [esp+4h] [ebp-20h]
+  type_star *v6; // [esp+4h] [ebp-20h]
   int i; // [esp+8h] [ebp-1Ch] BYREF
   int v8; // [esp+Ch] [ebp-18h] BYREF
   int16_t v9; // [esp+10h] [ebp-14h] BYREF
@@ -1713,7 +1713,7 @@ void sub_F93E3(char *a1)
 
   v1 = currentPlayer_19999C;
   qmemcpy(&v11, a1, sizeof(v11));
-  v6 = 113 * v11 + (uint8_t*)stars_19306C;
+  v6 = &stars_19306C[v11];
   byte_1AB040 = v11;
   qmemcpy(&v12, a1 + 2, sizeof(v12));
   byte_1AB048 = v12;
@@ -1754,9 +1754,9 @@ void sub_F93E3(char *a1)
     }
     while ( (int16_t)v8 != -1 );
     if ( v12 < 8 )
-      qmemcpy((void *)(v12 + v6 + 66), v5++, 1u);
+      qmemcpy((void *)((uint8_t*)v6 + v12 + 66), v5++, 1u);
     if ( v1 < 8 )
-      qmemcpy((void *)(v6 + 66 + v1), v5++, 1u);
+      qmemcpy((void *)((uint8_t*)v6 + 66 + v1), v5++, 1u);
     v3 = v10;
     if ( v10 != -1 )
     {
@@ -2576,7 +2576,7 @@ void sub_FA623(int a1, int16_t *a2)
 {
   char v2; // cl
   char v3; // al
-  int v4; // ebx
+  type_player *v4; // ebx
   int v5; // eax
   int v6; // eax
   char v8; // [esp+4h] [ebp-4h]
@@ -2594,12 +2594,12 @@ void sub_FA623(int a1, int16_t *a2)
   byte_1AB0CB = v2;
   byte_1AB054 &= v3;
   audienceRequests_1AB069 &= v3;
-  v4 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
+  v4 = &players_197F98[currentPlayer_19999C];
   v5 = players_197F98[a1].networkPlayerId;
   byte_1AB066 = 0;
-  v6 = NetSendMessage_F6816(v5, 28, v4, 0xEA9u);
+  v6 = NetSendMessage_F6816(v5, 28, ((int)(intptr_t)v4), 0xEA9u);
   while ( netState_1AB03F == 41 || netState_1AB03F == 46 )
-    ServiceAudioTick_FE8BE(0, 28, v4, a2);
+    ServiceAudioTick_FE8BE(0, 28, ((int)(intptr_t)v4), a2);
   if ( (uint8_t)netState_1AB03F < 0x29u )
   {
     if ( netState_1AB03F != 4 )
@@ -2865,7 +2865,7 @@ int sub_FAAC3()
 char sub_FAAD8(int16_t *a1)
 {
   int v1; // eax
-  int v2; // ebx
+  type_player *v2; // ebx
   int v3; // eax
   int v4; // eax
   int64_t v5; // rax
@@ -2881,23 +2881,23 @@ char sub_FAAD8(int16_t *a1)
   v1 = sub_F19C7();
   TogglePagesWithAudio_1077D(v1, (int)v9, 11, a1);
   word_1AAF70 = 0;
-  v2 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
+  v2 = &players_197F98[currentPlayer_19999C];
   netState_1AB03F = 7;
-  v3 = NetSendMessage_F6816(word_1AAF68, 1, v2, 0xEA9u);
+  v3 = NetSendMessage_F6816(word_1AAF68, 1, ((int)(intptr_t)v2), 0xEA9u);
   while ( !word_1AAF70 )
   {
-    GetInput_1171AB(v3, 1, v2, 3753);
+    GetInput_1171AB(v3, 1, ((int)(intptr_t)v2), 3753);
     v4 = sub_F19C7();
-    v3 = TogglePagesWithAudio_1077D(v4, 1, v2, a1);
+    v3 = TogglePagesWithAudio_1077D(v4, 1, ((int)(intptr_t)v2), a1);
   }
   sub_F54A0();
   HIDWORD(v5) = 2;
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
   SetPageOff_124D41();
   DrawNetBackground_F2C8B();
-  for ( LODWORD(v5) = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), v2, 3753) )
+  for ( LODWORD(v5) = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), ((int)(intptr_t)v2), 3753) )
   {
-    TogglePagesWithAudio_1077D(v5, SHIDWORD(v5), v2, &textBuffer_18FF78);
+    TogglePagesWithAudio_1077D(v5, SHIDWORD(v5), ((int)(intptr_t)v2), &textBuffer_18FF78);
     if ( word_1AAF6E >= word_1AAF70 )
       break;
     v5 = sprintf(&textBuffer_18FF78, (char *)dword_1AB100, word_1AAF6E + 1, word_1AAF70);
@@ -3867,7 +3867,7 @@ int sub_FBFE2(int a1, int a2, int a3, int a4)
   int i; // eax
   int v15; // esi
   int v16; // edi
-  int v17; // eax
+  type_player *v17; // eax
   int result; // eax
   int v19; // esi
   int j; // eax
@@ -3968,11 +3968,11 @@ int sub_FBFE2(int a1, int a2, int a3, int a4)
           v12 = 59;
           v11 = 0;
           NetSendMessage_F6816(v21, 59, 0, 0);
-          v17 = (uint8_t*)players_197F98;
+          v17 = players_197F98;
           players_197F98[v16].objective = 0;
-          *(_WORD *)(3753 * v16 + v17 + 43) = -1;
+          v17[v16].networkPlayerId = -1;
           --byte_1AAF5D;
-          ServiceAudioTick_FE8BE(v17, 59, 0, (int16_t *)(3753 * v16));
+          ServiceAudioTick_FE8BE(((int)(intptr_t)v17), 59, 0, (int16_t *)(3753 * v16));
         }
       }
     }
@@ -4924,7 +4924,7 @@ int sub_FD335( int a1)
   int v20; // [esp+6A4h] [ebp-20h]
   unsigned int v21; // [esp+6A8h] [ebp-1Ch]
   _BYTE *v22; // [esp+6ACh] [ebp-18h]
-  _BYTE *v23; // [esp+6B0h] [ebp-14h]
+  type_player *v23; // [esp+6B0h] [ebp-14h]
   int v24; // [esp+6B4h] [ebp-10h]
   char v25; // [esp+6B8h] [ebp-Ch]
   _BOOL1 v26; // [esp+6BCh] [ebp-8h]
@@ -4933,8 +4933,8 @@ int sub_FD335( int a1)
   v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v25 = 0;
-  v23 = (_BYTE *)(3753 * a1 + (uint8_t*)players_197F98);
-  v26 = sub_FD2F9(v23);
+  v23 = &players_197F98[a1];
+  v26 = sub_FD2F9(((_BYTE *)v23));
   sub_FD219(a1);
   v2 = 1;
   memset(v18, 0, sizeof(v18));
@@ -4942,13 +4942,13 @@ int sub_FD335( int a1)
   memset(v19, 0, sizeof(v19));
   v24 = 4;
   v4 = 0;
-  v22 = v23 + 1;
+  v22 = ((_BYTE *)v23) + 1;
   do
   {
     if ( v22[279] == 1 && (!byte_199CB4 || byte_17E084[v3]) )
     {
       v5 = *(int16_t *)((char *)&word_17E07F + v3);
-      if ( (int)v5 < 75 && v23[v5 + 196] == 2 )
+      if ( (int)v5 < 75 && ((_BYTE *)v23)[v5 + 196] == 2 )
       {
         v6 = sub_FC845(v17, v2);   /* wave 182: 0xFD3F8 */
         if ( v26 )
@@ -5065,7 +5065,7 @@ LABEL_63:
   if ( v4 )
     return (int16_t)sub_FE96F((int)v19, 212);
   else
-    return Hook150_1E40BC((int)(intptr_t)v23);   /* 1.50 FD5DE: call sub_1E40BC */
+    return Hook150_1E40BC((int)(intptr_t)((_BYTE *)v23));   /* 1.50 FD5DE: call sub_1E40BC */
 }
 
 
@@ -5278,7 +5278,7 @@ char sub_FD911( int a1, int a2, int16_t *a3)
   {
     v5 = &players_197F98[a1];
     v6 = v5->researchTopic;
-    if ( *(_BYTE *)(v6 + ((int)(intptr_t)v5) + 196) == 3 && !v5->researchTopic )
+    if ( v5->researchTopics[v6] == 3 && !v5->researchTopic )
     {
       if ( a2 )
         sub_10DB69(v6, a3);

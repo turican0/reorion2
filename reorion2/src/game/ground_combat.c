@@ -225,7 +225,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
 //----- (000CF26E) --------------------------------------------------------
 _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
 {
-  int v5; // eax
+  type_rec_1AA3E0 *v5; // eax
   uint8_t *v6; // edi
   uint8_t *v7; // esi
   int16_t v8; // bx
@@ -239,11 +239,11 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   sub_EC831(a2, a3, a4, v13, (int)v10);
-  v5 = 11 * a1 + ((int)(intptr_t)dword_1AA3E0);
+  v5 = &dword_1AA3E0[a1];
   v15 = 0;
-  if ( *(int16_t *)(v5 + 8) > 0 )
+  if ( *(int16_t *)((uint8_t*)v5 + 8) > 0 )
   {
-    v13[6] += 4 * *(_WORD *)(v5 + 8);
+    v13[6] += 4 * *(_WORD *)((uint8_t*)v5 + 8);
     LOBYTE(v13[11]) = 1;
     v13[6] -= 2;
   }

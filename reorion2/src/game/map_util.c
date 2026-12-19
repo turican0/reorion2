@@ -64,7 +64,7 @@ void ValidatePlanetOrbits_78E67()
     for ( k = 0; k < 5; ++k )
     {
       v6 = &stars_19306C[j];
-      v3 = *(int16_t *)(((int)(intptr_t)v6) + 2 * k + 74);
+      v3 = v6->planetIndex[k];
       if ( v3 != -1 )
       {
         v4 = &planets_1930D4[v3];

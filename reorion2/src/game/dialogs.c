@@ -1345,7 +1345,7 @@ _BOOL1 sub_78182( int a1)
 //----- (0007819E) --------------------------------------------------------
 int sub_7819E( int a1, int a2)
 {
-  int v4; // esi
+  type_star *v4; // esi
   int v5; // eax
   int v6; // edx
   int v7; // eax
@@ -1353,13 +1353,13 @@ int sub_7819E( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = 113 * a1 + (uint8_t*)stars_19306C;
-  v5 = v4 + a2;
+  v4 = &stars_19306C[a1];
+  v5 = ((int)(intptr_t)v4) + a2;
   v9 = -1;
   v6 = -1;
   if ( *(char *)(v5 + 23) > -1 && *(char *)(v5 + 23) < 5 )
   {
-    v7 = v4 + 2 * *(char *)(v5 + 23);
+    v7 = ((int)(intptr_t)v4) + 2 * *(char *)(v5 + 23);
     LOWORD(v7) = *(_WORD *)(v7 + 74);
     v9 = v7;
   }
@@ -1587,7 +1587,7 @@ void sub_78507()
   int v1; // eax
   _BOOL1 v2; // cl
   int16_t j; // bx
-  int v4; // esi
+  type_star *v4; // esi
   int v5; // eax
   int v6; // eax
   int16_t *v7; // eax
@@ -1602,8 +1602,8 @@ void sub_78507()
       v2 = (uint16_t)planets_1930D4[v1].colony == (uint16_t)currentPlayer_19999C;
     for ( j = 0; j < 5 && !v2; ++j )
     {
-      v4 = (uint8_t*)stars_19306C + 113 * i;
-      v5 = v4 + 2 * j;
+      v4 = &stars_19306C[i];
+      v5 = ((int)(intptr_t)v4) + 2 * j;
       if ( *(int16_t *)(v5 + 74) > -1 )
       {
         v6 = *(int16_t *)(v5 + 74);
@@ -1617,9 +1617,9 @@ void sub_78507()
             {
               v9 = v8->owner;
               if ( v9 == currentPlayer_19999C )
-                *(_BYTE *)(v4 + v9 + 23) = j;
+                v4->lastPlanetSelected[v9] = j;
               else
-                *(_BYTE *)(v4 + currentPlayer_19999C + 23) = -1;
+                v4->lastPlanetSelected[currentPlayer_19999C] = -1;
             }
           }
         }
@@ -1688,7 +1688,7 @@ int sub_7862B(int a1, int a2, _WORD *a3)
           else
           {
             v13 = 1;
-            *(_BYTE *)(((int)(intptr_t)v12) + a2 + 23) = v5;
+            v12->lastPlanetSelected[a2] = v5;
           }
         }
       }

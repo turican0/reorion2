@@ -592,7 +592,7 @@ void sub_70875()
     v22 = ships_197F9C;
     *(int16_t *)((char *)&word_197FBF + v17) = v21;
     v45 = 2;
-    if ( *(_BYTE *)(((int)(intptr_t)v22) + v19 + 16) == 5 )
+    if ( *(_BYTE *)((uint8_t*)v22 + v19 + 16) == 5 )
       v45 = 0;
     v23 = (int16_t)v52;
     if ( sub_77F5D(v52) == 1 )

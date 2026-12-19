@@ -515,7 +515,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
 //----- (00017847) --------------------------------------------------------
 _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
 {
-  int v3; // ecx
+  type_player *v3; // ecx
   _BYTE *v4; // eax
   _BOOL1 result; // al
   int16_t v6; // [esp+0h] [ebp+76h]
@@ -549,10 +549,10 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
     a3[2] = 0;
     a3[4] = 0;
   }
-  v3 = 3753 * v7 + (uint8_t*)players_197F98;
-  v4 = (_BYTE *)(v3 + v6);
+  v3 = &players_197F98[v7];
+  v4 = (_BYTE *)((uint8_t*)v3 + v6);
   a3[1] = 0;
-  if ( v4[1583] == 1 || v4[1591] == 1 || *(int16_t *)(v3 + 2 * v6 + 1599) > 0 || v4[1575] == 1 || v4[1575] == 2 )
+  if ( v4[1583] == 1 || v4[1591] == 1 || (int16_t)v3->unknown1599[v6] > 0 || v4[1575] == 1 || v4[1575] == 2 )
     a3[1] = 1;
   if ( !(uint16_t)CanProposeTreaty_5265E(v7, v6, 7u)
     && !(uint16_t)CanProposeTreaty_5265E(v7, v6, 8u)
@@ -1757,7 +1757,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
     case 1:
       v14 = players_197F98;
       players_197F98[currentPlayer_19999C].bc -= a3;
-      *(_DWORD *)(((int)(intptr_t)v14) + 3753 * (uint8_t)diplomacyPartner_19AA66 + 50) += a3;
+      v14[(uint8_t)diplomacyPartner_19AA66].bc += a3;
       break;
     case 2:
       if ( CanGiveStarSystem_E4A09(a4, currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66) == 1 )
@@ -2063,7 +2063,7 @@ void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5)
 {
   int v6; // ebx
   int16_t i; // dx
-  int v8; // edi
+  type_player *v8; // edi
   int v9; // eax
 
   a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
@@ -2075,9 +2075,9 @@ void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5)
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x19D59 je epilog funkce */
     if ( i != a2 && i != a1 )
     {
-      v8 = 3753 * i + (uint8_t*)players_197F98;
-      v9 = v8 + a2;
-      if ( *(_BYTE *)(v9 + 1412) == 1 && *(_BYTE *)(v6 + v8 + 1412) == 1 )
+      v8 = &players_197F98[i];
+      v9 = ((int)(intptr_t)v8) + a2;
+      if ( *(_BYTE *)(v9 + 1412) == 1 && v8->playerContacts[v6] == 1 )
       {
         if ( a3 < 3u )
         {
@@ -2141,7 +2141,7 @@ int sub_1ABBE( int a1, int a2)
   v5 = players_197F98;
   result = (uint8_t*)players_197F98 + 3753 * v3;
   *(_BYTE *)(v2 + result + 1823) = 0;
-  *(_BYTE *)(3753 * v2 + ((int)(intptr_t)v5) + v3 + 1823) = 0;
+  v5[v2].unknown1823[v3] = 0;
   return result;
 }
 
@@ -2585,7 +2585,7 @@ LABEL_27:
         {
           LOWORD(v15) = *(_WORD *)(v15 + 2103);
           v12->unknown1991 = v15;
-          LOBYTE(v15) = *(_BYTE *)(v11 + ((int)(intptr_t)v12) + 2183);
+          LOBYTE(v15) = *(_BYTE *)((uint8_t*)v12 + v11 + 2183);
           v12->unknown1993[0] = v15;
           goto LABEL_85;
         }
@@ -3972,7 +3972,7 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
   int64_t v10; // rax
   int v11; // eax
   int v12; // esi
-  int v13; // ecx
+  type_player *v13; // ecx
   int v14; // eax
   char v17[40]; // [esp+8h] [ebp-60h] BYREF
   a2 = (int16_t)a2;   /* edx spilled to var_68 (word ptr): read as a word */
@@ -4044,13 +4044,13 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
     v26 = v11;
     if ( v28 == 1 )
     {
-      v13 = (uint8_t*)players_197F98;
+      v13 = players_197F98;
       players_197F98[a1].bc -= (int16_t)v26;
       v24 = a2;
       v14 = 3753 * a2;
-      *(_DWORD *)(v13 + v14 + 50) += *(int16_t *)((char *)&v18 + v12);
+      *(_DWORD *)((uint8_t*)v13 + v14 + 50) += *(int16_t *)((char *)&v18 + v12);
       word_19AA36 = -1;
-      if ( *(_BYTE *)(v13 + v14 + 40) == 100 )
+      if ( *(_BYTE *)((uint8_t*)v13 + v14 + 40) == 100 )
       {
         sub_1B724(a1, v24, *(int16_t *)((char *)&v18 + v12), 1, (int16_t *)a1);
       }
@@ -4101,7 +4101,7 @@ int16_t FormatDiplomacyMessage_1D565(int msg, int player, int other, char *out)
   _BYTE *v34; // esi
   int v35; // eax
   char *v36; // edi
-  char *v37; // esi
+  type_star *v37; // esi
   int v38; // eax
   int v39; // eax
   int v40; // edx
@@ -4115,7 +4115,7 @@ int16_t FormatDiplomacyMessage_1D565(int msg, int player, int other, char *out)
   char *v48; // edi
   uint8_t v49; // al
   int v50; // edx
-  int v51; // ebx
+  type_player *v51; // ebx
   int v52; // eax
   int v53; // edx
   int v54; // eax
@@ -4231,7 +4231,7 @@ LABEL_30:
         v36 = a24;
         v42 = GetTechNameWithLevel_10F7A1(players_197F98[a25].unknown1967[a26], a25);
 LABEL_35:
-        v37 = v42;
+        v37 = (type_star *)(v42);
         goto LABEL_90;
       case 0x8A:
         a24[(int16_t)outlen] = 0;
@@ -4257,7 +4257,7 @@ LABEL_35:
         v35 = players_197F98[a25].unknown1927[a26];
 LABEL_28:
         v36 = a24;
-        v37 = (char *)((uint8_t*)players_197F98 + 3753 * v35 + 1);
+        v37 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v35 + 1));
         goto LABEL_90;
       case 0x8C:
         a24[(int16_t)outlen] = 0;
@@ -4288,7 +4288,7 @@ LABEL_64:
       case 0x8D:
         a24[(int16_t)outlen] = 0;
         v36 = a24;
-        v37 = TECHNAME_AT(19 * players_197F98[a25].unknown1647[a26]);
+        v37 = (type_star *)(TECHNAME_AT(19 * players_197F98[a25].unknown1647[a26]));
         goto LABEL_90;
       case 0x8E:
         a24[(int16_t)outlen] = 0;
@@ -4296,7 +4296,7 @@ LABEL_64:
           sprintf(tmp52, "%d,%d", stardate_192FD8 / 10, stardate_192FD8 % 10);
         else
           sprintf(tmp52, "%d.%d", stardate_192FD8 / 10, stardate_192FD8 % 10);
-        v37 = tmp52;
+        v37 = (type_star *)(tmp52);
         v36 = a24;
         goto LABEL_90;
       case 0x8F:
@@ -4306,9 +4306,9 @@ LABEL_64:
       case 0x90:
       case 0x95:
         a24[(int16_t)outlen] = 0;
-        v51 = 3753 * a25 + (uint8_t*)players_197F98;
+        v51 = &players_197F98[a25];
         race3753 = 3753 * a25;
-        v52 = v51 + a26;
+        v52 = ((int)(intptr_t)v51) + a26;
         if ( *(_BYTE *)(v52 + 1887) )
         {
           strcpy(tmp52, (char *)dword_19A2CC);
@@ -4326,7 +4326,7 @@ LABEL_64:
         }
         else
         {
-          v54 = v51 + 2 * a26;
+          v54 = ((int)(intptr_t)v51) + 2 * a26;
           if ( *(_WORD *)(v54 + 1911) )
           {
             sprintf(tmp52, "%d BC", *(int16_t *)(v54 + 1911));
@@ -4389,7 +4389,7 @@ LABEL_45:
         v43 = players_197F98[a25].unknown1663[a26];
 LABEL_38:
         v36 = a24;
-        v37 = (char *)(113 * v43 + (uint8_t*)stars_19306C);
+        v37 = &stars_19306C[v43];
         goto LABEL_90;
       case 0x94:
         a24[(int16_t)outlen] = 0;
@@ -4399,14 +4399,14 @@ LABEL_88:
         v39 = 3753 * v55;
 LABEL_89:
         v36 = a24;
-        v37 = (char *)(v40 + v39 + 21);
+        v37 = (type_star *)((char *)(v40 + v39 + 21));
 LABEL_90:
         v61 = v36;
         v56 = (char *)(v36 - 1);
         do
           ++v56;
         while ( *v56 );
-        strcpy(v56, v37);
+        strcpy(v56, ((char *)v37));
         v48 = v61;
         goto LABEL_93;
       default:
@@ -4794,7 +4794,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
                 v31 = players_197F98;
                 v2 = word_19A196;
                 players_197F98[(uint8_t)byte_19AA67].bc -= word_19A196;
-                *(_DWORD *)(((int)(intptr_t)v31) + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A196;
+                v31[(uint8_t)byte_19AA68].bc += word_19A196;
                 break;
               case 2:
                 v2 = word_19A196;
@@ -4936,7 +4936,7 @@ LABEL_87:
             {
               v24 = players_197F98;
               players_197F98[(uint8_t)byte_19AA67].bc -= word_19A192;
-              *(_DWORD *)(((int)(intptr_t)v24) + 3753 * (uint8_t)byte_19AA68 + 50) += word_19A192;
+              v24[(uint8_t)byte_19AA68].bc += word_19A192;
               sub_1F17D();
               v25 = 1;
             }
@@ -5564,7 +5564,7 @@ void sub_1FD80()
   int v3; // eax
   int v4; // edx
   int v5; // ebx
-  int v6; // ebx
+  type_player *v6; // ebx
   int v7; // [esp+0h] [ebp-18h] BYREF
   int v8; // [esp+4h] [ebp-14h]
   int v9; // [esp+8h] [ebp-10h]
@@ -5587,10 +5587,10 @@ void sub_1FD80()
         || (v3 = v9 + (uint8_t*)&players_197F98[v10], *(_BYTE *)(v3 + 1412) != 1)
         || *(_BYTE *)(v3 + 1429) != 1 )
       {
-        v6 = 3753 * i + (uint8_t*)players_197F98;
-        *(_WORD *)(v6 + 2 * j + 2103) = -1;
-        *(_WORD *)(v6 + 2 * j + 2119) = 0;
-        *(_DWORD *)(v6 + 4 * j + 2135) = 0;
+        v6 = &players_197F98[i];
+        v6->unknown2103[j] = -1;
+        *(_WORD *)((uint8_t*)v6 + 2 * j + 2119) = 0;
+        v6->unknown2135[j] = 0;
       }
       else
       {
@@ -5615,7 +5615,7 @@ void sub_1FEF5()
 {
   int16_t i; // bx
   int16_t v1; // si
-  int v2; // edx
+  type_player *v2; // edx
   int v3; // eax
 
   for ( i = 0; i < numPlayers_199998; ++i )
@@ -5625,8 +5625,8 @@ void sub_1FEF5()
     {
       if ( i != v1 && !players_197F98[v1].eliminated && !players_197F98[i].eliminated )
       {
-        v2 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
-        if ( *(_BYTE *)(v2 + v1 + 1412) == 1 || *(_BYTE *)(v2 + i + 1412) == 1 )
+        v2 = &players_197F98[currentPlayer_19999C];
+        if ( v2->playerContacts[v1] == 1 || v2->playerContacts[i] == 1 )
         {
           v3 = v1 + 3753 * i + (uint8_t*)players_197F98;
           if ( *(_BYTE *)(v3 + 1871) != *(_BYTE *)(v3 + 1575) )
@@ -5676,7 +5676,7 @@ void sub_1FFED()
         v2 = &players_197F98[i];
         if ( !v2->eliminated )
         {
-          v3 = *(_BYTE *)(j + ((int)(intptr_t)v2) + 2199);
+          v3 = v2->unknown2199[j];
           if ( v3 )
           {
             if ( v3 <= 1u )

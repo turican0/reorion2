@@ -323,7 +323,7 @@ void sub_62C70(int a1, int16_t *a2)
   int v6; // eax
   int v7; // esi
   int v8; // ebx
-  int v9; // esi
+  type_rec_19B888 *v9; // esi
   int v10; // eax
   int v11; // eax
   int v12; // eax
@@ -364,21 +364,21 @@ void sub_62C70(int a1, int16_t *a2)
     v8 = 0;
     do
     {
-      v9 = 4256 * (int16_t)i + ((int)(intptr_t)dword_19B888);
+      v9 = &dword_19B888[(int16_t)i];
       v10 = (int16_t)v8;
-      *(_WORD *)(v9 + 4 * (int16_t)v8++ + 370) = 9999;
-      *(_WORD *)(v9 + 4 * v10 + 368) = -1;
+      *(_WORD *)(((int)(intptr_t)v9) + 4 * (int16_t)v8++ + 370) = 9999;
+      *(_WORD *)((uint8_t*)v9 + 4 * v10 + 368) = -1;
     }
     while ( (int16_t)v8 < 72 );
     v2 = (int16_t)v17;
     a2 = v17;
-    *(_WORD *)(v9 + 4 * (int16_t)v17 + 368) = (_WORD)v17;
+    *(_WORD *)((uint8_t*)v9 + 4 * (int16_t)v17 + 368) = (_WORD)v17;
     *(_BYTE *)((int16_t)v17 + dword_19B890) = i;
     v3 = 10 * (int16_t)a1;
-    *(_BYTE *)(v9 + v3 + 656) = 1;
-    *(_BYTE *)(v9 + v3 + 665) = 1;
-    *(_DWORD *)(v9 + v3 + 659) = -32766;
-    *(_WORD *)(v9 + v3 + 663) = a1;
+    *(_BYTE *)((uint8_t*)v9 + v3 + 656) = 1;
+    v9->unknown665[v3] = 1;
+    *(_DWORD *)((uint8_t*)v9 + v3 + 659) = -32766;
+    *(_WORD *)((uint8_t*)v9 + v3 + 663) = a1;
   }
   ServiceAudioTick_FE8BE(v3, i, v2, a2);
   v11 = sub_62BEA(dword_19B884);
@@ -497,7 +497,7 @@ void sub_63035()
             if ( v4 > -1 )
             {
               v6 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
-              if ( *((_BYTE *)v6 + 4) == 3 && !*(_BYTE *)(((int)(intptr_t)v5) + v10 + 8) && *v6 == -1 )
+              if ( *((_BYTE *)v6 + 4) == 3 && !v5->unknown8[v10] && *v6 == -1 )
               {
                 v7 = 10 * v5->unknown2;
                 memset(v7 + ((int)(intptr_t)v5) + 656, 0, 10);
@@ -732,7 +732,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
   int v16; // eax
   char *v17; // eax
   int v18; // ebx
-  int v19; // eax
+  type_rec_19B888 *v19; // eax
   int v20; // esi
   int v21; // ebx
   type_rec_19B888 *v22; // esi
@@ -821,22 +821,22 @@ void sub_63577(int a1, int a2, int a3, int a4)
           *(_DWORD *)(v28 + 6 * (*v17)++ + 3) = *(_DWORD *)((uint8_t*)dword_19B888 + 4256 * k + 10 * (int16_t)v33 + 659);
           if ( *v17 >= 20 )
             *v17 = 19;
-          v19 = ((int)(intptr_t)dword_19B888) + 4256 * k;
-          v20 = v19 + 10 * (int16_t)v33;
-          ++*(_WORD *)(v19 + 4);
+          v19 = &dword_19B888[k];
+          v20 = ((int)(intptr_t)v19) + 10 * (int16_t)v33;
+          ++v19->unknown4;
           *(_BYTE *)(v20 + 665) = 1;
           *(_DWORD *)(v20 + 659) = -32766;
           if ( (int16_t)v32 > 1 )
           {
             v21 = 10 * ((int16_t)v32 - 1);
-            *(_DWORD *)(v20 + 656) = *(_DWORD *)(v21 + v19 + 656);
-            *(_DWORD *)(v20 + 660) = *(_DWORD *)(v21 + v19 + 660);
-            *(_WORD *)(v20 + 664) = *(_WORD *)(v21 + v19 + 664);
+            *(_DWORD *)(v20 + 656) = *(_DWORD *)((uint8_t*)v19 + v21 + 656);
+            *(_DWORD *)(v20 + 660) = *(_DWORD *)((uint8_t*)v19 + v21 + 660);
+            *(_WORD *)(v20 + 664) = *(_WORD *)((uint8_t*)v19 + v21 + 664);
           }
           v6 = 4256 * k;
           v22 = dword_19B888;
           --*(_WORD *)((uint8_t*)dword_19B888 + v6 + 2);
-          if ( *(int16_t *)(((int)(intptr_t)v22) + v6 + 4) >= (int16_t)v31 )
+          if ( *(int16_t *)((uint8_t*)v22 + v6 + 4) >= (int16_t)v31 )
           {
             --a4;
             v27[k] = -1;

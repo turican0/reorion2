@@ -262,7 +262,7 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
       a1 = 3753 * currentPlayer_19999C;
       v5 = players_197F98;
       *(_BYTE *)((uint8_t*)players_197F98 + a1 + 3689) = 1;
-      *(_BYTE *)(((int)(intptr_t)v5) + a1 + 3703) = 1;
+      *(_BYTE *)((uint8_t*)v5 + a1 + 3703) = 1;
     }
     else
     {
@@ -285,8 +285,8 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
     v7 = players_197F98;
     v8 = 2;
 LABEL_12:
-    *(_BYTE *)(((int)(intptr_t)v7) + a1 + 3689) = 1;
-    *(_BYTE *)(((int)(intptr_t)v7) + a1 + 3703) = v8;
+    *(_BYTE *)((uint8_t*)v7 + a1 + 3689) = 1;
+    *(_BYTE *)((uint8_t*)v7 + a1 + 3703) = v8;
     return a1;
   }
   if ( v2 == word_182159 )
@@ -467,7 +467,7 @@ int sub_82D9B()
     v2 = stars_19306C;
     stars_19306C[0].unknown100[result] = -1;
     ++v0;
-    *(_BYTE *)(((int)(intptr_t)v2) + result + 101) = -1;
+    *(_BYTE *)((uint8_t*)v2 + result + 101) = -1;
   }
   while ( (int16_t)v0 < 72 );
   word_19C164 = 0;
@@ -1218,7 +1218,7 @@ void sub_83B02( int a1)
       v10 = a1;
       v11 = stars_19306C;
       stars_19306C[v10].unknown100[0] = -1;
-      *(_BYTE *)(113 * v10 + ((int)(intptr_t)v11) + 101) = -1;
+      v11[v10].unknown100[1] = -1;
     }
     FlicSetFrame_12B753(v4, (int16_t)v8);
     v7 = v4;
@@ -5738,7 +5738,7 @@ int sub_8A552( int a1, int a2)
   result = 3753 * a1;
   v3 = players_197F98;
   *(_BYTE *)((uint8_t*)players_197F98 + result + 3689) = 1;
-  *(_BYTE *)(((int)(intptr_t)v3) + result + 3703) = a2;
+  *(_BYTE *)((uint8_t*)v3 + result + 3703) = a2;
   return result;
 }
 
@@ -6733,7 +6733,7 @@ void sub_8BB51()
         v4 = (int16_t)v3;
         v5 = leaderTable_1930DC;
         leaderTable_1930DC[v4].status = 5;
-        *(_WORD *)(59 * v4 + ((int)(intptr_t)v5) + 53) = i;
+        v5[v4].location = i;
       }
     }
   }

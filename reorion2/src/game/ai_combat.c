@@ -444,7 +444,7 @@ int sub_28EAE( int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (000290DA) --------------------------------------------------------
 int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  int v8; // edx
+  type_combat_unit *v8; // edx
   int v9; // eax
   int16_t v10; // cx
   int16_t v11; // bx
@@ -471,12 +471,12 @@ int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v8 = 313 * a1 + ((int)(intptr_t)combatUnits_192864);
+  v8 = &combatUnits_192864[a1];
   v9 = 11 * a2;
   v10 = 0;
   v33 = 0;
-  v11 = *(_WORD *)(v8 + v9 + 86);
-  LOWORD(v9) = *(_WORD *)(v8 + v9 + 82);
+  v11 = *(_WORD *)((uint8_t*)v8 + v9 + 86);
+  LOWORD(v9) = *(_WORD *)((uint8_t*)v8 + v9 + 82);
   v32 = 0;
   v30 = v9;
   v31 = 0;
@@ -2614,7 +2614,7 @@ int sub_2C129_131( int a1, int a2)
   int v21; // edx
   _BYTE v23[56]; // [esp+0h] [ebp-2Ah] BYREF - the 55-byte record sub_EC767 fills (a7); v24 = its dword 1
   _BYTE v25[56]; // [esp+38h] [ebp+Eh] BYREF - the other record (a8); v26 = its dword 1
-  int v27; // [esp+70h] [ebp+46h]
+  type_combat_unit *v27; // [esp+70h] [ebp+46h]
   int v28; // [esp+74h] [ebp+4Ah]
   int v29; // [esp+78h] [ebp+4Eh]
   type_combat_unit *v30; // [esp+7Ch] [ebp+52h]
@@ -2649,12 +2649,12 @@ int sub_2C129_131( int a1, int a2)
     else
       v40 = Hook150_CodeDw(0x2C192, 1);
     v37 = a2;
-    v27 = ((int)(intptr_t)combatUnits_192864);
+    v27 = combatUnits_192864;
     if ( combatUnits_192864[v37].unknown32 > 8u )
       goto LABEL_21;
     v33 = a1;
     v29 = 313 * a1;
-    if ( *(_BYTE *)(v29 + v27 + 32) > 8u )
+    if ( *(_BYTE *)((uint8_t*)v27 + v29 + 32) > 8u )
       goto LABEL_21;
     if ( !sub_42A27(a2) )
       goto LABEL_21;

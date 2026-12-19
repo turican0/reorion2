@@ -61,7 +61,7 @@ char DecodeMessage_24ACA(
         int16_t s5)        /* 5 (arg_92) - velikost ciloveho bufferu */
 {
   int16_t v37; // di
-  char *v38; // esi
+  type_star *v38; // esi
   int v39; // eax
   int16_t v40; // dx
   int16_t v41; // ax
@@ -96,14 +96,14 @@ char DecodeMessage_24ACA(
     {
       case -128:
         v54[v37] = 0;
-        v38 = (char *)((uint8_t*)players_197F98 + 3753 * v52 + 1);
+        v38 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v52 + 1));
         goto LABEL_12;
       case -127:
         v54[v37] = 0;
-        v38 = (char *)(113 * v51 + (uint8_t*)stars_19306C);
+        v38 = &stars_19306C[v51];
         goto LABEL_12;
       case -126:
-        v38 = scratch;
+        v38 = (type_star *)(scratch);
         v54[v37] = 0;
         itoa(s1, scratch, 10, a1);
         goto LABEL_12;
@@ -114,7 +114,7 @@ char DecodeMessage_24ACA(
         goto LABEL_9;
       case -124:
         v54[v37] = 0;
-        v38 = (char *)(3753 * s2 + (uint8_t*)players_197F98 + 1);
+        v38 = (type_star *)((char *)(3753 * s2 + (uint8_t*)players_197F98 + 1));
         goto LABEL_12;
       case -123:
         v40 = s2;
@@ -131,7 +131,7 @@ LABEL_9:
         v54[v37] = 0;
         v39 = s2;
 LABEL_5:
-        v38 = (char *)((uint8_t*)players_197F98 + 3753 * v39 + 21);
+        v38 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v39 + 21));
         goto LABEL_12;
       case -120:
         v54[v37] = 0;
@@ -150,13 +150,13 @@ LABEL_5:
 LABEL_10:
         strcpy(scratch, v42);
 LABEL_11:
-        v38 = scratch;
+        v38 = (type_star *)(scratch);
 LABEL_12:
         v43 = (char *)v54 - 1;   /* vlna 124: cil je sousedni buffer v54, ne &v53 */
         do
           ++v43;
         while ( *v43 );
-        strcpy(v43, v38);
+        strcpy(v43, ((char *)v38));
         v44 = strlen(v54) + 1;
         a1 = v44 - 1;
         v37 = v44 - 1;

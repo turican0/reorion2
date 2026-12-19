@@ -650,9 +650,9 @@ _DWORD *sub_A2D7C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a
   v8 = a1;
   v9 = &dword_193184[a2];
   v28 = v9->unknown2[5];
-  v21 = *(_WORD *)(((int)(intptr_t)v9) + 2);
+  v21 = *(_WORD *)((uint8_t*)v9 + 2);
   HIWORD(v10) = HIWORD(planets_1930D4);
-  v22 = *(_WORD *)(((int)(intptr_t)v9) + 4);
+  v22 = *(_WORD *)((uint8_t*)v9 + 4);
   v24 = v9->unknown2[4];
   LOWORD(v10) = planets_1930D4[v8].type;
   MarkBlock_1112EC(mainPool_192ED4, v10);
@@ -797,7 +797,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
   int16_t v25; // dx
   int v26; // eax
   int16_t v27; // di
-  char *v28; // eax
+  type_rec_193184 *v28; // eax
   int16_t v29; // si
   int16_t v30; // bx
   int16_t *v31; // eax
@@ -1037,9 +1037,9 @@ LABEL_29:
       v27 = planets_1930D4[v26].size;
       if ( planets_1930D4[v26].type == 2 )
         v27 = 4;
-      v28 = ((int)(intptr_t)dword_193184) + 14 * v24;
-      v29 = *(_WORD *)(v28 + 2) + v101;
-      v30 = *(_WORD *)(v28 + 4) + v103;
+      v28 = &dword_193184[v24];
+      v29 = *(_WORD *)(((char *)v28) + 2) + v101;
+      v30 = *(_WORD *)(((char *)v28) + 4) + v103;
       v31 = (int16_t *)(17 * v25 + (uint8_t*)planets_1930D4);
       v32 = v29 - 2;
       v33 = *v31;
@@ -1080,9 +1080,9 @@ LABEL_29:
         v40 = 4;
       v41 = &dword_193184[v37];
       HIWORD(v42) = HIWORD(v98);
-      LOWORD(v42) = *(_WORD *)(((int)(intptr_t)v41) + 2) + v98;
+      LOWORD(v42) = *(_WORD *)((uint8_t*)v41 + 2) + v98;
       v90 = v42 - 2;
-      v43 = *(_WORD *)(((int)(intptr_t)v41) + 4) + v93 - 2;
+      v43 = *(_WORD *)((uint8_t*)v41 + 4) + v93 - 2;
       if ( v41->unknown2[5] == word_1999C0 )
       {
         v44 = v40;
@@ -1443,7 +1443,7 @@ void sub_A404E( int a1)
   int v17; // edx
   int v18; // eax
   int v19; // eax
-  int v20; // edx
+  type_rec_193184 *v20; // edx
   int v21; // eax
   int v22; // eax
   int v23; // eax
@@ -1468,7 +1468,7 @@ void sub_A404E( int a1)
   v7 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v6 + 83, lbxCachePool_193174);
   v8 = stars_19306C;
   dword_190470[stars_19306C[v2].spectralClass] = v7;
-  v9 = *(uint8_t *)(113 * v2 + ((int)(intptr_t)v8) + 22);
+  v9 = v8[v2].spectralClass;
   v29 = 0;
   v10 = 0;
   dword_19D218 = dword_190470[v9];
@@ -1480,10 +1480,10 @@ void sub_A404E( int a1)
     if ( v11 <= -1 )
     {
       v19 = 14 * v29;
-      v20 = ((int)(intptr_t)dword_193184);
+      v20 = dword_193184;
       *(_WORD *)((uint8_t*)dword_193184 + v19) = -1;
-      *(_WORD *)(v20 + v19 + 2) = 999;
-      *(_WORD *)(v20 + v19 + 4) = 999;
+      *(_WORD *)((uint8_t*)v20 + v19 + 2) = 999;
+      *(_WORD *)((uint8_t*)v20 + v19 + 4) = 999;
     }
     else
     {

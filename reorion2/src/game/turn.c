@@ -511,19 +511,19 @@ char sub_EC15C(int a1, _BYTE *a2, int a3)
 char sub_EC2AF(char *a1, int a2)
 {
   int v3; // eax
-  int v4; // ecx
+  type_leader *v4; // ecx
 
   v3 = GetColonyLeader_DD9F2(a1);
   if ( v3 == -1 )
     return v3;
-  v4 = 59 * v3 + leaders_1930DC;
-  if ( (*(_BYTE *)(v4 + 38) & 8) != 0 )
+  v4 = &leaderTable_1930DC[v3];
+  if ( (*(_BYTE *)((uint8_t*)v4 + 38) & 8) != 0 )
   {
     v3 = 3 * (Hook150_1E490B(v3) + 1);   /* 1.50 0EC2CF */
   }
   else
   {
-    if ( (*(_BYTE *)(v4 + 38) & 4) == 0 )
+    if ( (*(_BYTE *)((uint8_t*)v4 + 38) & 4) == 0 )
       goto LABEL_7;
     v3 = 2 * (Hook150_1E48F4(v3) + 1);   /* 1.50 0EC2E0 */
   }
@@ -1087,7 +1087,7 @@ void sub_ECBF7_131(int a1, int a2)
   v9 = a2;
   v10 = players_197F98;
   v4->autobuild = 0;
-  if ( *(char *)(3753 * a2 + ((int)(intptr_t)v10) + 2207) / 2 == 3 )
+  if ( (int8_t)v10[a2].traits[0] / 2 == 3 )
   {
     if ( (int8_t)v4->buildings[20] )
     {
@@ -1117,7 +1117,7 @@ void sub_ECBF7_131(int a1, int a2)
       v4->prisonerPolicy = 4;
       v15 = planets_1930D4;
       v4->buildings[11] = 0;
-      UpdateStarSummary_E5296(&stars_19306C[*(uint8_t *)(v14 + ((int)(intptr_t)v15) + 2)]);
+      UpdateStarSummary_E5296(&stars_19306C[*(uint8_t *)((uint8_t*)v15 + v14 + 2)]);
       v4->age = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xECBF1 je epilog funkce */
     }
@@ -1333,7 +1333,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
         --v13;
         v29 = players_197F98;
         --v12;
-        if ( players_197F98[v28].techs[v13] == 3 && IsTechAvailable_E412B((type_player *)(uintptr_t)(v26 + ((int)(intptr_t)v29)), v13) )
+        if ( players_197F98[v28].techs[v13] == 3 && IsTechAvailable_E412B((type_player *)((uint8_t*)v29 + v26), v13) )
           v22[v12] = 1;
       }
       while ( v13 > 0 );
@@ -2352,7 +2352,7 @@ void sub_EE0B0(int a1, int a2)
         {
           --v9;
           v11 -= 3753;
-          if ( v9 != v22 && !*(_BYTE *)(v11 + ((int)(intptr_t)v10) + 36) )
+          if ( v9 != v22 && !*(_BYTE *)((uint8_t*)v10 + v11 + 36) )
           {
             ++v3;
             v18[v9] = 1;

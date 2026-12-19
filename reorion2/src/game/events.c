@@ -143,7 +143,7 @@ void UpdateRandomEvents_206A2(int a1)
   int16_t v7; // bx
   int v8; // eax
   int v9; // edx
-  int v10; // ecx
+  type_player *v10; // ecx
   type_player *v11; // eax
   int v12; // edx
   int v13 = 0; // eax
@@ -158,7 +158,7 @@ void UpdateRandomEvents_206A2(int a1)
   int16_t v22; // ax
   type_player *v23; // eax
   int16_t v24; // dx
-  int v25; // edx
+  type_player *v25; // edx
   int v26; // eax
   int16_t v27; // dx
   int16_t v28; // ax
@@ -239,10 +239,10 @@ LABEL_22:
             v7 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * randomEventPlayer_19ABA4[9 * i] + 491);
           v8 = 9 * i;
           v9 = 3753 * randomEventPlayer_19ABA4[v8];
-          v10 = (uint8_t*)players_197F98;
+          v10 = players_197F98;
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + v8) = v7;
-          *(int16_t *)((char *)&word_19ABA9 + v8) = *(uint8_t *)(v10 + v9 + 801);
-          *(_DWORD *)(v10 + 3753 * randomEventPlayer_19ABA4[v8] + 491) -= v7;
+          *(int16_t *)((char *)&word_19ABA9 + v8) = *(uint8_t *)((uint8_t*)v10 + v9 + 801);
+          v10[randomEventPlayer_19ABA4[v8]].researchProgress -= v7;
           goto LABEL_93;
         case 4:
           Hook150_1E0793(-100, randomEventPlayer_19ABA4[9 * i], *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i), 0, 0, 0);   /* 1.50 209E7 */
@@ -301,7 +301,7 @@ LABEL_22:
 LABEL_52:
           v17 = planets_1930D4;
           planets_1930D4[*(int16_t *)((char *)&randomEventTarget_19ABA7 + v15)].minerals = v16;
-          v13 = *(int16_t *)(((int)(intptr_t)v17) + 17 * *(int16_t *)((char *)&randomEventTarget_19ABA7 + v15));
+          v13 = v17[*(int16_t *)((char *)&randomEventTarget_19ABA7 + v15)].colony;
           if ( v13 != -1 )
 LABEL_53:
             UpdateColony_E2A70(v13, a1);
@@ -363,13 +363,13 @@ LABEL_43:
           v24 = players_197F98[randomEventPlayer_19ABA4[9 * i]].researchTopic;
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i) = v24;
           sub_E4410((uint8_t*)players_197F98 + 3753 * randomEventPlayer_19ABA4[9 * i], v24, 1, a1);
-          v25 = (uint8_t*)players_197F98;
-          if ( !(g_orion150 && *Hook150_Eseg(0x23F0DD) == 1 && *(_BYTE *)(v25 + 3753 * randomEventPlayer_19ABA4[9 * i] + 48) == 1) )   /* 1.50 020F3A */
+          v25 = players_197F98;
+          if ( !(g_orion150 && *Hook150_Eseg(0x23F0DD) == 1 && v25[randomEventPlayer_19ABA4[9 * i]].researchBreakthrough == 1) )   /* 1.50 020F3A */
             players_197F98[randomEventPlayer_19ABA4[9 * i]].researchProgress = 0;
           if ( g_orion150 )   /* 1.50 020F59 */
-            *(_BYTE *)(v25 + 3753 * randomEventPlayer_19ABA4[9 * i] + 48) = 1;
+            v25[randomEventPlayer_19ABA4[9 * i]].researchBreakthrough = 1;
           else
-          *(_BYTE *)(v25 + 3753 * randomEventPlayer_19ABA4[9 * i] + 801) = 0;
+          v25[randomEventPlayer_19ABA4[9 * i]].researchTopic = 0;
           goto LABEL_54;
         case 19:
           if ( randomEventStatus_19ABA5[9 * i] != 6 )
@@ -471,7 +471,7 @@ LABEL_93:
                   planets_1930D4[v36].flags = 0;
                   planets_1930D4[v36].foodbase = byte_17D81C[1];
                 }
-                v38 = *(int16_t *)(((int)(intptr_t)v37) + 17 * v36);
+                v38 = v37[v36].colony;
                 if ( v38 != -1 )
                   DestroyColony_DCDAC(&colonies_192B18[v38], -1);
               }
@@ -1842,7 +1842,7 @@ int sub_22D57( int a1)
         v6 = v1;
         v7 = players_197F98;
         v30[v1++ + 8] = m;
-        v30[v6] = *(_WORD *)(((int)(intptr_t)v7) + 3753 * v5 + 166);
+        v30[v6] = (uint16_t)v7[v5].totalPop;
       }
     }
     v8 = 32000;
@@ -2371,7 +2371,7 @@ LABEL_29:
       for ( k = 0; k < 5; ++k )
       {
         v13 = &stars_19306C[i];
-        v7 = *(int16_t *)(((int)(intptr_t)v13) + 2 * k + 74);
+        v7 = v13->planetIndex[k];
         if ( v7 != -1 )
         {
           v8 = planets_1930D4[v7].colony;
@@ -3042,7 +3042,7 @@ void sub_245C4()
   {
     v1 = &players_197F98[i];
     if ( !v1->eliminated && v1->traits[26] == 1 )
-      ++*(_WORD *)(((int)(intptr_t)v1) + 3699);
+      ++*(_WORD *)((uint8_t*)v1 + 3699);
   }
 }
 

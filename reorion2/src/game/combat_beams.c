@@ -3138,7 +3138,7 @@ void sub_ABFF3( int a1, int a2)
   int v10; // esi
   int *v11; // edx
   int v12 = 0; // eax
-  int v13; // eax
+  type_combat_unit *v13; // eax
   char v14; // [esp+0h] [ebp-24h]
   int16_t v15; // [esp+4h] [ebp-20h]
   int v16; // [esp+Ch] [ebp-18h] BYREF
@@ -3187,10 +3187,10 @@ void sub_ABFF3( int a1, int a2)
         sub_AD7F5(a1, (int16_t)v17, (int16_t)v16);
         v14 = v20;
         sub_3E598(v9, (int16_t)v20, v15);
-        v13 = ((int)(intptr_t)combatUnits_192864);
+        v13 = combatUnits_192864;
         combatUnits_192864[v10].unknown33 = v14;
         word_1998FC = -1;
-        *(_BYTE *)(313 * v10 + v13 + 34) = v15;
+        v13[v10].unknown34 = v15;
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xABFED je epilog funkce */
     }

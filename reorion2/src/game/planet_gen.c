@@ -804,7 +804,7 @@ char sub_8C840( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
     v29 = v9;
     if ( (int16_t)v9 > -1 )
     {
-      v10 = (_BYTE *)(((int)(intptr_t)v8) + 17 * (int16_t)v9);
+      v10 = (_BYTE *)((uint8_t*)v8 + 17 * (int16_t)v9);
       if ( v10[4] == 3 && !v10[15] )
       {
         v26[(int16_t)v31] = 1;
@@ -2324,7 +2324,7 @@ int16_t AddRandomPlanet_8E280_131( int a1)
     v8 = v7;
     v9 = planets_1930D4;
     planets_1930D4[v8].orbit = v4;
-    *(_BYTE *)(((int)(intptr_t)v9) + 17 * v8 + 4) = v6;
+    v9[v8].type = v6;
     result = GeneratePlanetAttributes_8C5D7(a1);
     ++numPlanets_1999A2;
     ++dword_19C2C4;

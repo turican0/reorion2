@@ -1647,7 +1647,7 @@ void DrawHallOfFameList_9F981()
   type_score_screen_state *v0; // eax
   int v1; // edx
   int v2; // eax
-  int v3; // ecx
+  type_score_screen_state *v3; // ecx
   int16_t v4; // bx
   int16_t v5; // di
   int v6; // esi
@@ -1672,18 +1672,18 @@ void DrawHallOfFameList_9F981()
   do
   {
     v2 = (int16_t)v1;
-    v3 = ((int)(intptr_t)scoreScreenState_19C7C0);
+    v3 = scoreScreenState_19C7C0;
     v4 = word_19C6C6[(int16_t)v1];
     *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * (int16_t)v1 + 255) = v1;
     ++v1;
-    *(_WORD *)(v3 + 4 * v2 + 253) = v4;
+    *(_WORD *)((uint8_t*)v3 + 4 * v2 + 253) = v4;
   }
   while ( (int16_t)v1 < 10 );
   v5 = 153;
   v18 = 131;
   v6 = 0;
   // vlna 58: dohledany komparator (asm DrawHallOfFameList_9F981: `mov ecx, offset sub_9F447`)
-  qsort((void *)(uintptr_t)(v3 + 253), 10, 4,
+  qsort((void *)((uint8_t*)v3 + 253), 10, 4,
         (int (*)(const void *, const void *))sub_9F447);
   do
   {

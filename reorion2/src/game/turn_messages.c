@@ -36,7 +36,7 @@ char sub_EEC98(int64_t a1)
   int v25; // [esp-4h] [ebp-52h]
   int v26; // [esp-4h] [ebp-52h]
   type_leader *v27; // [esp-4h] [ebp-52h]
-  int v28; // [esp-4h] [ebp-52h]
+  type_star *v28; // [esp-4h] [ebp-52h]
   char *v29; // [esp+0h] [ebp-4Eh]
   _BYTE v30[200]; // [esp+4h] [ebp-4Ah] BYREF
   char v31[52]; // [esp+CCh] [ebp+7Eh] BYREF
@@ -371,12 +371,12 @@ LABEL_88:
       LODWORD(a1) = *(char *)(v1 + 4);
       goto LABEL_94;
     case 0xE:
-      v28 = (uint8_t*)stars_19306C + 113 * *(uint8_t *)(HIDWORD(a1) + 2);
+      v28 = &stars_19306C[*(uint8_t *)(HIDWORD(a1) + 2)];
       v20 = *(uint16_t *)(HIDWORD(a1) + 4);
       if ( *(_WORD *)(HIDWORD(a1) + 4) == 1 )
-        v13 = sprintf(v29, (char *)dword_1AAB84, v20, v28);
+        v13 = sprintf(v29, (char *)dword_1AAB84, v20, ((int)(intptr_t)v28));
       else
-        v13 = sprintf(v29, (char *)dword_1AAB38, v20, v28);
+        v13 = sprintf(v29, (char *)dword_1AAB38, v20, ((int)(intptr_t)v28));
       LODWORD(a1) = sprintf(&v29[v13], "  %s", (char *)dword_1AAB5C[*(uint8_t *)(v1 + 3)]);
       HIDWORD(a1) = v13 + (int)LODWORD(a1);   /* EF3EC mov edx, eax / EF40F add edx, eax */
       if ( !*(_BYTE *)(v1 + 6) )
@@ -879,7 +879,7 @@ int sub_EFB50()
       v4 = netScreenState_192680;
       v5 = 2 * v2;
       *(_WORD *)((uint8_t*)netScreenState_192680 + v5 + 187) = -1000;
-      *(_WORD *)(v5 + ((int)(intptr_t)v4) + 167) = -1000;
+      *(_WORD *)((uint8_t*)v4 + v5 + 167) = -1000;
     }
     else
     {

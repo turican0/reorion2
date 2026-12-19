@@ -220,7 +220,7 @@ void CouncilSession_156D4(int a1)
   int16_t i; // cx
   int v5; // ebx
   int16_t j; // cx
-  int v7; // edx
+  type_player *v7; // edx
   int16_t k; // cx
   int16_t m; // cx
   int v10; // esi
@@ -290,11 +290,11 @@ void CouncilSession_156D4(int a1)
     }
   }
   byte_19A0DB = 0;
-  v7 = (uint8_t*)players_197F98;
+  v7 = players_197F98;
   for ( k = 0; k < numPlayers_199998; ++k )
   {
     v2 = 3753 * k;
-    if ( !*(_BYTE *)(v7 + v2 + 36) )
+    if ( !*(_BYTE *)((uint8_t*)v7 + v2 + 36) )
     {
       LOWORD(v2) = (uint8_t)byte_19A0D8[0];
       if ( k != (uint8_t)byte_19A0D8[0] )
@@ -308,7 +308,7 @@ void CouncilSession_156D4(int a1)
       }
     }
   }
-  ServiceAudioTick_FE8BE(v2, v7, v5, (int16_t *)a1);
+  ServiceAudioTick_FE8BE(v2, ((int)(intptr_t)v7), v5, (int16_t *)a1);
   word_19A0D6 = 0;
   for ( m = 0; m < (uint8_t)byte_19A0DB; ++m )
   {
@@ -590,16 +590,16 @@ void sub_15EBC()
 //----- (00016021) --------------------------------------------------------
 _BOOL2 sub_16021( int a1, int a2, int a3)
 {
-  int v6; // ebx
+  type_player *v6; // ebx
   char *v7; // eax
   int v8 = 0; // edx
   int v10; // [esp+0h] [ebp-Ch]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v6 = (uint8_t*)players_197F98 + 3753 * a2;
+  v6 = &players_197F98[a2];
   v10 = a1;
-  v7 = (char *)(v6 + a1);
+  v7 = (char *)((uint8_t*)v6 + a1);
   if ( v7[1575] < 4 )
   {
     if ( v7[1575] == 2 )
@@ -608,8 +608,8 @@ _BOOL2 sub_16021( int a1, int a2, int a3)
     }
     else
     {
-      LOWORD(v8) = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * *(_WORD *)(v6 + 2 * v10 + 2087);
-      if ( *(char *)(a3 + v6 + 1575) >= 4 )
+      LOWORD(v8) = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * (uint16_t)v6->unknown2087[v10];
+      if ( (int8_t)v6->foreignPolicies[a3] >= 4 )
         LOWORD(v8) = v8 + 100;
       if ( sub_78398() == a1 )
         LOWORD(v8) = v8 + 40;

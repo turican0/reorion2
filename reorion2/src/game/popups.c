@@ -2779,11 +2779,11 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
   int v26; // [esp+8h] [ebp-20h]
   int16_t v27; // [esp+Ch] [ebp-1Ch]
   int16_t v28; // [esp+Ch] [ebp-1Ch]
-  char *v29; // [esp+10h] [ebp-18h]
+  type_colony *v29; // [esp+10h] [ebp-18h]
   int16_t v31; // [esp+1Ch] [ebp-Ch]
   char v32; // [esp+24h] [ebp-4h]
 
-  v29 = (char *)(361 * *(uint8_t *)(a1 + 1) + (uint8_t*)colonies_192B18);
+  v29 = &colonies_192B18[*(uint8_t *)(a1 + 1)];
   result = *a2 != 1 && *a2 != 3;
   if ( result )
   {
@@ -2805,7 +2805,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
         {
           if ( *a4 )
           {
-            sub_DD13E(v29, (char *)a1);
+            sub_DD13E(((char *)v29), (char *)a1);
             v15 = dword_1A11AC;
             --*a4;
             v16 = dword_1A1120;
@@ -2820,7 +2820,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
           }
           else
           {
-            v6 = sub_DCEBD(v29, (char *)a1, *a3);
+            v6 = sub_DCEBD(((char *)v29), (char *)a1, *a3);
             v7 = v6;
             if ( v6 )
             {
@@ -2866,7 +2866,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
           dword_1A11AC->unknown27 = (uint32_t)dword_1A11AC->unknown27;
           sub_CA6FB((int16_t *)((int)(intptr_t)v21), ((_BYTE *)(uintptr_t)v21->unknown31), ((_BYTE *)(uintptr_t)v21->unknown35), v21->unknown39, v31, v22, v32);
           v23 = ((int)(intptr_t)dword_1A11AC);
-          *(_WORD *)(((int)(intptr_t)v21) + 15) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 8);
+          *(_WORD *)((uint8_t*)v21 + 15) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 8);
           LOWORD(v23) = *(_WORD *)(*(_DWORD *)(v23 + 27) + 10);
           redrawBackground_182ACA = 1;
           v21->unknown13 -= v23;
