@@ -1769,13 +1769,13 @@ void sub_5B0AA( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = 3753 * a1;
-  v2 = *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 2207);
+  v2 = players_197F98[0].traits[v3];
   if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 40) == 100 )
   {
     MemCopy_12779E((_BYTE *)(v3 + (uint8_t*)players_197F98 + 2239), (_BYTE *)(v3 + (uint8_t*)players_197F98 + 2208), 0x1Eu);
-    *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 2238) = v2 & 0xE;
+    players_197F98[0].unknown2238[v3] = v2 & 0xE;
     sub_5B649((int)(intptr_t)(v3 + (uint8_t*)players_197F98 + 2238));   /* 5B0FF add eax, 8BEh */
-    *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 2207) = v2;
+    players_197F98[0].traits[v3] = v2;
   }
   else
   {

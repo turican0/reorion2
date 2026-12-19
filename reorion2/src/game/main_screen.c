@@ -465,7 +465,7 @@ int sub_82D9B()
   {
     result = 113 * (int16_t)v0;
     v2 = stars_19306C;
-    *(_BYTE *)((uint8_t*)stars_19306C + result + 100) = -1;
+    stars_19306C[0].unknown100[result] = -1;
     ++v0;
     *(_BYTE *)(((int)(intptr_t)v2) + result + 101) = -1;
   }

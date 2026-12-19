@@ -780,7 +780,7 @@ int sub_5F8D1(int a1, int a2)
   v3 = 0;
   for ( i = 0; i < 212; ++i )
   {
-    if ( a2 == (uint8_t)byte_17E082[13 * i] && *(_BYTE *)((uint8_t*)players_197F98 + i + 279) == 3 )
+    if ( a2 == (uint8_t)byte_17E082[13 * i] && players_197F98[0].techs[i] == 3 )
     {
       v5 = 23 * *(int16_t *)((char *)&word_17E07F + 13 * i);
       LOWORD(v5) = (uint8_t)byte_17D91A[v5];

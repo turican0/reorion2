@@ -587,7 +587,7 @@ int Hook150_1E9377(int a1, int a2)
 /* sub_3A3C3: the points of one damage step of the planet - word 23E2B4[GetBestArmor_5685F(the owner of record 0)] */
 int Hook150_1E42BC(void)
 {
-  int r = (uint8_t)GetBestArmor_5685F(*(uint8_t *)(((int)(intptr_t)combatUnits_192864) + 32));
+  int r = (uint8_t)GetBestArmor_5685F(*(uint8_t *)((uint8_t*)combatUnits_192864 + 32));
 
   return *(uint16_t *)ESEG150(0x23E2B4 + 2 * r);
 }
@@ -1295,7 +1295,7 @@ int Hook150_1E19E2(int a1)
 
   if ( !g_orion150 )
     return sub_3897A(a1);
-  p = (uint8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * a1);
+  p = (uint8_t *)((uint8_t*)combatUnits_192864 + 0x139 * a1);
   r = sub_3897A(a1);
   if ( !(int16_t)r && GetCombatUnitSpeed_4528F(a1) > 0 )
   {
@@ -1567,7 +1567,7 @@ int Hook150_1E3D13(int16_t v, int *state, int16_t *cx)
 /* 04C993 in sub_4BBD5: special 7 -> byte +26h = 0; size byte +25h - 4 (+ 1 with byte 23F09F) */
 void Hook150_1E142B(int ship)
 {
-  uint8_t *s = (uint8_t *)(intptr_t)(((int)(intptr_t)combatUnits_192864) + 313 * (int16_t)ship);
+  uint8_t *s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * (int16_t)ship);
 
   if ( (int16_t)CombatUnitHasWorkingSystem_4B0D3((int16_t)ship, 7) )
     s[38] = 0;
@@ -1998,7 +1998,7 @@ static void Hook150_1E50BF(int di, int bx, int16_t *var1C)
     return;
   m = (int16_t)sub_494A8((int16_t)di, bx);
   *var1C = m;
-  rec = (uint8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * (int16_t)di);
+  rec = (uint8_t *)((uint8_t*)combatUnits_192864 + 0x139 * (int16_t)di);
   for ( b = 0; b < 4; ++b )
     if ( *(int16_t *)(rec + 2 * b + 0x29) > m )
       *(int16_t *)(rec + 2 * b + 0x29) = m;
@@ -2087,7 +2087,7 @@ _BOOL1 Hook150_1E1AAF(int a1, int di)
     return 1;
   if ( word_17D853 )
     return 0;
-  return *(uint8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * a1 + 0x20) != (uint16_t)di;
+  return *(uint8_t *)((uint8_t*)combatUnits_192864 + 0x139 * a1 + 0x20) != (uint16_t)di;
 }
 
 //----- (001E512C) --------------------------------------------------------
@@ -2107,7 +2107,7 @@ void Hook150_1E1FF4(int a1, int a2, int a3, int *var)
   {
     int v = 0x139 * (int16_t)a1;
 
-    *var = (v & 0xFFFF0000) | *(uint8_t *)(((int)(intptr_t)combatUnits_192864) + v + 0x20);
+    *var = (v & 0xFFFF0000) | *(uint8_t *)((uint8_t*)combatUnits_192864 + v + 0x20);
   }
   sub_3FA61(a1, a2, a3);
 }
@@ -2129,7 +2129,7 @@ void Hook150_1E20C4(int a1, int a2, int a3, int16_t *v16)
   *v16 = (int16_t)(20 * (int16_t)a2);
   var10 = 20 * (int16_t)a3;
   var14 = (int32_t)(((uint32_t)(uintptr_t)combatUnits_192864 & 0xFFFF0000) |
-                    *(uint8_t *)(((int)(intptr_t)combatUnits_192864) + 313 * (int16_t)a1 + 0x23));
+                    *(uint8_t *)((uint8_t*)combatUnits_192864 + 313 * (int16_t)a1 + 0x23));
   if ( (int16_t)sub_3EAA5((int16_t)a1, (_WORD *)v16, (_WORD *)&var10, (_WORD *)&var14) == 1 )
   {
     word_1998DA = 1;
@@ -2408,7 +2408,7 @@ unsigned int Hook150_1E4CFD(unsigned int a1, int v89)
 
   if ( !g_orion150 )
     return Random_1247A0(a1);
-  b = *(int8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * (int8_t)v89 + 0xAD);
+  b = *(int8_t *)((uint8_t*)combatUnits_192864 + 0x139 * (int8_t)v89 + 0xAD);
   return b > -1 ? 1 : b;
 }
 
@@ -2418,7 +2418,7 @@ int Hook150_1E4D69(int a1, int di)
 {
   int r = PlaySoundEffect_147D7(a1);
 
-  if ( g_orion150 && *ESEG150(0x23F077) == 1 && *(int8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * (int16_t)di + 0xAD) > -1 )
+  if ( g_orion150 && *ESEG150(0x23F077) == 1 && *(int8_t *)((uint8_t*)combatUnits_192864 + 0x139 * (int16_t)di + 0xAD) > -1 )
     r = PlaySoundEffect_147D7(0x21);
   return r;
 }
@@ -2767,7 +2767,7 @@ int Hook150_1E3F2E(int a1, int a2, int a3, int a4, int a5, int w)
 void Hook150_1E24A8(void)
 {
   if ( g_orion150 )
-    *(uint8_t *)(((int)(intptr_t)combatUnits_192864) + 0x139 * curCombatUnit_1998F8 + 0xB1) = *ECODE150(0x1E248C);
+    *(uint8_t *)((uint8_t*)combatUnits_192864 + 0x139 * curCombatUnit_1998F8 + 0xB1) = *ECODE150(0x1E248C);
 }
 
 //----- (001E0DF8) --------------------------------------------------------

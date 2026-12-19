@@ -900,7 +900,7 @@ int sub_7BBBC()
   v16 = v0;
   for ( i = 0; i < 5; ++i )
   {
-    v2 = *(_WORD *)((uint8_t*)stars_19306C + 2 * i + 74);
+    v2 = (uint16_t)stars_19306C[0].planetIndex[i];
     *(_WORD *)&v15[2 * i + 116] = v2;
     if ( v2 > -1 && i > 2 && Random_1247A0(i - 1) == 1 )
       v17 = i;
@@ -926,14 +926,14 @@ int sub_7BBBC()
   }
   v7 = stars_19306C;
   v8 = stars_19306C;
-  *(_BYTE *)((uint8_t*)stars_19306C + 40) = 11;
+  stars_19306C[0].special = 11;
   strcpy(((char *)v8), "Orion");
   if ( v7->spectralClass == 6 )
-    *(_BYTE *)((uint8_t*)stars_19306C + 22) = Hook150_1E41B8(6u) - 1;   /* 1.50 07BCAF */
+    stars_19306C[0].spectralClass = Hook150_1E41B8(6u) - 1;   /* 1.50 07BCAF */
   v9 = (uint8_t*)stars_19306C;
   v10 = &stars_19306C[(int16_t)v16];
   qmemcpy(v15, (void *)((int)(intptr_t)v10), 0x71u);
-  v10->x = *(_WORD *)((uint8_t*)stars_19306C + 15);
+  v10->x = stars_19306C[0].x;
   v10->y = *(_WORD *)(v9 + 17);
   v11 = 17 * v4;
   *(_DWORD *)(v9 + 15) = *(_DWORD *)&v15[15];

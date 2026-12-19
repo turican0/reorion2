@@ -564,7 +564,7 @@ int sub_B53CC( int a1, int a2, int a3, int a4, int a5)
   }
   sub_B4E64(v6, a4, v20, 30);
   result = 3753 * colonies_192B18[a1].owner;
-  if ( *(char *)((uint8_t*)players_197F98 + result + 2207) < 6 )
+  if ( (int8_t)players_197F98[0].traits[result] < 6 )
   {
     v10 = 0;
     for ( i = 0; ; ++i )

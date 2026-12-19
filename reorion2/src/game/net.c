@@ -3642,7 +3642,7 @@ char sub_FB7E5(int16_t *a1)
           if ( currentPlayer_19999C == -1 )
           {
             v18 = word_1AAF5E;
-            *(_WORD *)((uint8_t*)players_197F98 + 43) = word_1AAF5E;
+            players_197F98[0].networkPlayerId = word_1AAF5E;
             currentPlayer_19999C = 0;
             v45[0] = v18;
           }
@@ -4991,7 +4991,7 @@ LABEL_28:
   if ( v25 )
   {
     v7 = 15;
-    v21 = *(int16_t *)((uint8_t*)players_197F98 + 172);
+    v21 = players_197F98[0].researchProduced;
     if ( !v21 )
       v21 = 1;
     v27 = 0;

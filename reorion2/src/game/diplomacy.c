@@ -1373,7 +1373,7 @@ void sub_18B79(int a1, int a2)
   GetTradeableTechs_27094(p1, p2, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
   if ( techCnt > 0 && !(g_orion150 && *Hook150_Eseg(0x23F191) == 1) )   /* 1.50 018CC3 */
     flags[6] = 1;
-  if ( g_orion150 && (*(uint8_t *)((uint8_t*)stars_19306C + 14) & 4) )   /* 1.50 018CD8: sub_1692C7 */
+  if ( g_orion150 && ((uint8_t)stars_19306C[0].name[14] & 4) )   /* 1.50 018CD8: sub_1692C7 */
     flags[6] = 0;
   if ( (int16_t)sub_1C417(p2, p1) == 1 )   /* 18CD7 */
     flags[7] = 1;

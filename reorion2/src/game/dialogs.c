@@ -1483,7 +1483,7 @@ char sub_78398()
   v0 = -1;
   for ( i = 0; i < 5; ++i )
   {
-    v2 = *(int16_t *)((uint8_t*)stars_19306C + 2 * i + 74);
+    v2 = stars_19306C[0].planetIndex[i];
     if ( v2 != -1 )
     {
       v3 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v2);

@@ -4618,7 +4618,7 @@ int sub_CD435_131(int16_t *a1)
         {
           v10 = (uint8_t*)players_197F98;
           v9 = v5;
-          *(_BYTE *)((uint8_t*)players_197F98 + 40) = 100;
+          players_197F98[0].objective = 100;
         }
         else
         {

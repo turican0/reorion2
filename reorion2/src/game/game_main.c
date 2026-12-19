@@ -2396,8 +2396,8 @@ void LoadLeaders_1307F()
         sub_93EB2((_DWORD *)(leaders_1930DC + 3110), (_DWORD *)(leaders_1930DC + 3106), 1, 5, 1);
         break;
       case 'A':
-        *(_BYTE *)(leaders_1930DC + 3881) = g_orion150 ? Random_1247A0(0x65u) : Random_1247A0(0x66u) - 1;   /* 1.50 013118, 013128 */
-        *(_BYTE *)(leaders_1930DC + 3882) = Random_1247A0(0x66u) + 101;
+        leaderTable_1930DC[65].techs[0] = g_orion150 ? Random_1247A0(0x65u) : Random_1247A0(0x66u) - 1;   /* 1.50 013118, 013128 */
+        leaderTable_1930DC[65].techs[1] = Random_1247A0(0x66u) + 101;
         break;
     }
     v3 = v2;

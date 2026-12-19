@@ -2052,7 +2052,7 @@ int GetLeaderLevelForPlayer_94951(int a1)
 
   if ( a1 == 66 )
   {
-    v1 = *(_WORD *)(leaders_1930DC + 3930);
+    v1 = leaderTable_1930DC[66].experience;
     v2 = 0;
   }
   else
@@ -5051,7 +5051,7 @@ int sub_980DB_131( int a1, int a2, _WORD *a3)
   if ( v13 )
   {
     v8 = leaders_1930DC;
-    *(_WORD *)(leaders_1930DC + 3888) = -1;
+    leaderTable_1930DC[65].location = -1;
     *(_BYTE *)(v8 + 3893) = -1;
     *(_BYTE *)(v8 + 3892) = 6;
     ships_197F9C[v6].officer = -1;
@@ -5059,7 +5059,7 @@ int sub_980DB_131( int a1, int a2, _WORD *a3)
   else if ( v6 != -1 )
   {
     v9 = leaders_1930DC;
-    *(_BYTE *)(leaders_1930DC + 3892) = 1;
+    leaderTable_1930DC[65].status = 1;
     *(_WORD *)(v9 + 3888) = v6;
     *(_BYTE *)(v9 + 3893) = a1;
     sub_99223(65, a1);
@@ -5090,7 +5090,7 @@ char sub_981D1(char *a1, int a2, int a3)
   char *v11; // edi
   char *v12; // [esp-4h] [ebp-8h]
 
-  if ( *(_BYTE *)(leaders_1930DC + 3892) == 6 )
+  if ( leaderTable_1930DC[65].status == 6 )
     v4 = 37;
   else
     v4 = 38;
@@ -5227,8 +5227,8 @@ int sub_983B8( int a1)
     *(_WORD *)((char *)&v2[50] + 1) = 0;
     HIBYTE(v2[49]) = v1;
     HIBYTE(v2[46]) = v1;
-    *(_WORD *)((char *)&v2[51] + 1) = *(_WORD *)((uint8_t*)stars_19306C + 15);
-    *(_WORD *)((char *)&v2[52] + 1) = *(_WORD *)((uint8_t*)stars_19306C + 17);
+    *(_WORD *)((char *)&v2[51] + 1) = stars_19306C[0].x;
+    *(_WORD *)((char *)&v2[52] + 1) = stars_19306C[0].y;
     v2[58] = 65;
     LOBYTE(v2[50]) = 0;
     qmemcpy((void *)(129 * v4 + (uint8_t*)ships_197F9C), v2, 0x81u);
