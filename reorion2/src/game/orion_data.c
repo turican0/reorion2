@@ -767,7 +767,7 @@ uint8_t *off_183B0E[4] = { unk_183938, unk_1839AC, unk_183A16, unk_183A6E }; // 
        `SetFontStyle_120BB5`/`SetFontStyleOutline_120D79`, ktere z nich ctou 8 B),
      - `off_183B77` a `off_183BCB` jsou TABULKY SEDMI CTYRBAJTOVYCH UKAZATELU
        (asm: `dd offset unk_17BB46` a dalsich sest), ne jeden ukazatel;
-       `sub_107214` je indexuje `(char *)&off_183B77 + 4*i`, takze uz prvek 1
+       `DrawIncomeChart_107214` je indexuje `(char *)&off_183B77 + 4*i`, takze uz prvek 1
        cetl mimo a `sub_10A064` sahala na adresu 0 - pad na INFO.
    Obsah primo z obrazu hry (dseg02:0017BB1E a dal, C jmeno = asm + 0x8000).
    `byte_183B24` a `byte_183B36` zustavaji samostatne - ctou se jen jako

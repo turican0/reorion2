@@ -395,8 +395,8 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3);   /* vlna 105: skutecny prototyp (
 int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3);   /* wave 183: eax, edx, edi; vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *PlayDiplomatAnimation_17B51();
 void *PlayDiplomatAnimation_17B51();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_17BB2(int a1, int a2, int a3, int a4);
-extern int sub_17BB2();
+// plna signatura: int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4);
+extern int OpenDiplomatGreetingAnim_17BB2();
 // plna signatura: int ShowDiplomatGreeting_17C07(void);
 int ShowDiplomatGreeting_17C07(void);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_17D1D();
@@ -455,8 +455,8 @@ void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5);   /* vlna 1
 int sub_1A507(int16_t *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1ABBE( int a1, int a2);
 extern int sub_1ABBE();
-// plna signatura: int sub_1AC12(int16_t *a1);
-int sub_1AC12(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int AskAcceptExchange_1AC12(int16_t *a1);
+int AskAcceptExchange_1AC12(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_1AEB5( int a1, int a2);
 extern void sub_1AEB5();
 // plna signatura: int sub_1AFA0(__int16 a1, __int16 a2);
@@ -465,12 +465,12 @@ extern int sub_1AFA0(__int16 a1, __int16 a2);
 int sub_1AFA6( int a1, int a2, int16_t *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4);
 int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_1B1A7(int a1, int a2, unsigned int a3);
-extern int sub_1B1A7();
+// plna signatura: int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3);
+extern int AskAcceptCounterOffer_1B1A7();
 // plna signatura: void sub_1B35A( int a1, int a2);
 extern int sub_1B35A();   /* wave 183: returns ax */
-// plna signatura: int sub_1B3B5( int a1, int a2, int a3, int a4);
-extern int sub_1B3B5();
+// plna signatura: int AskAcceptDemand_1B3B5( int a1, int a2, int a3, int a4);
+extern int AskAcceptDemand_1B3B5();
 // plna signatura: void sub_1B487( int a1, int a2, int a3, int a4, int a5);
 extern void sub_1B487();
 // plna signatura: void sub_1B5B8( int a1, int a2, int a3, int a4, int a5, int a6, _WORD *a7);
@@ -483,7 +483,7 @@ extern _BOOL2 sub_1B7FB();
 extern int OpenDiplomatAnimation_1B881();
 // plna signatura: void DrawDiplomatPortrait_1B92E(int16_t *a1);
 void DrawDiplomatPortrait_1B92E(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_1BD5B(int a1, int a2);   /* wave 184: rewritten from asm, returns esi */
+int NegotiateOffer_1BD5B(int a1, int a2);   /* wave 184: rewritten from asm, returns esi */
 // plna signatura: void sub_1C417( int a1, int a2);
 extern int sub_1C417();
 // plna signatura: int ChooseStarSystem_1C479( int a1, int a2, int a3);
@@ -6729,10 +6729,10 @@ extern int16_t sub_106A6E();
 extern char sub_106AF3();
 // plna signatura: void InfoScreen_106CAC( int a1);
 extern void InfoScreen_106CAC();
-// plna signatura: int sub_10709A(int *a1, int a2, int a3);
-int sub_10709A(int *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *sub_107214(int a1, int a2, int a3, int a4);
-_DWORD *sub_107214(int a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3);
+int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+// plna signatura: _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4);
+_DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1075AB(int a1);
 extern int sub_1075AB();
 // plna signatura: void sub_10766E();
@@ -6907,8 +6907,8 @@ extern int sub_10EE6F();
 extern int sub_10EF45();
 // plna signatura: void sub_10EFC3(int16_t *a1);
 void sub_10EFC3(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10F089();
-int sub_10F089(int a1, int a2);   /* vlna 144: dva registrove argumenty + navratova hodnota */
+// plna signatura: void DrawResearchStatus_10F089();
+int DrawResearchStatus_10F089(int a1, int a2);   /* vlna 144: dva registrove argumenty + navratova hodnota */
 // plna signatura: void sub_10F409(int a1, _WORD **a2);
 void sub_10F409(int a1, _WORD **a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_10F49B(int a1, unsigned int a2);
@@ -10339,7 +10339,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4);
 _BOOL1 sub_17847(int16_t a1, int16_t a2, _BYTE *a3);
 // int ConfirmDeclareWar_179F4(int16_t *a1);
 void *PlayDiplomatAnimation_17B51();
-int sub_17BB2(int a1, int a2, int a3, int a4);
+int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4);
 int ShowDiplomatGreeting_17C07(void); // weak
 int sub_17D1D();
 void ProposeTreatyMenu_17D5B(int16_t a1, int16_t a2);
@@ -10369,14 +10369,14 @@ int ChooseSystemOffer_1A1FD(int16_t a1, int16_t a2, int16_t a3, int a4);
 void sub_1A44D(int16_t a1, int16_t a2, uint16_t a3, _WORD *a4, int a5);
 // int sub_1A507(int16_t *a1, int16_t a2);
 int sub_1ABBE(int16_t a1, int16_t a2);
-// int sub_1AC12(int16_t *a1);
+// int AskAcceptExchange_1AC12(int16_t *a1);
 void sub_1AEB5(int16_t a1, int16_t a2);
 int sub_1AFA0(int16_t a1);
 // int sub_1AFA6(int16_t a1, char a2, int16_t *a3, int16_t a4);
 // int sub_1B06B(int16_t a1, int16_t a2, uint16_t a3, int16_t *a4);
-int sub_1B1A7(int a1, int a2, uint16_t a3);
+int AskAcceptCounterOffer_1B1A7(int a1, int a2, uint16_t a3);
 int sub_1B35A(int16_t a1, int16_t a2);
-int sub_1B3B5(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
+int AskAcceptDemand_1B3B5(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
 // void sub_1B487(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5);
 // void sub_1B5B8(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a6, _WORD *a7);
 // void sub_1B724(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a5);
@@ -13444,8 +13444,8 @@ int sub_1069EE(int result, int a2);
 int16_t sub_106A6E();
 char sub_106AF3();   /* vlna 121: vraci al, viz orion_part_17.c */
 // void InfoScreen_106CAC(int16_t a1);
-int sub_10709A(int *a1, int a2, int16_t a3);
-_DWORD *sub_107214(int a1, int a2, int a3, int a4);
+int DrawIncomeBreakdown_10709A(int *a1, int a2, int16_t a3);
+_DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4);
 int sub_1075AB(int a1);
 int sub_10766E();
 int sub_1078A9(int a1);
@@ -13537,7 +13537,7 @@ void sub_10ED00(int a1);
 int sub_10EE6F(int result);
 int sub_10EF45(int a1, int16_t a2);
 void sub_10EFC3(int16_t *a1);
-int sub_10F089(int a1, int a2);   /* vlna 144: dva registrove argumenty + navratova hodnota */
+int DrawResearchStatus_10F089(int a1, int a2);   /* vlna 144: dva registrove argumenty + navratova hodnota */
 void sub_10F409(int a1, _WORD **a2);
 void sub_10F49B(int a1, uint16_t a2);
 void DrawResearchCost_10F62F(int a1, int16_t a2);

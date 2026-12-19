@@ -5815,7 +5815,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   if ( word_19994C == 1 )
   {
     PlayDiplomatAnimation_17B51();
-    sub_17BB2(1, a2, a3, a4);
+    OpenDiplomatGreetingAnim_17BB2(1, a2, a3, a4);
   }
   if ( byte_19AA65 )
   {
@@ -6390,7 +6390,7 @@ void *PlayDiplomatAnimation_17B51()
 
 
 //----- (00017BB2) --------------------------------------------------------
-int sub_17BB2(int a1, int a2, int a3, int a4)
+int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4)
 {
   int16_t v4; // bx
   int result; // eax
@@ -6446,7 +6446,7 @@ int ShowDiplomatGreeting_17C07(void)
       ReleaseTime_12C2C6(2);
     }
   }
-  return sub_17BB2(done, 0, 0, 0);
+  return OpenDiplomatGreetingAnim_17BB2(done, 0, 0, 0);
 }
 
 
@@ -7439,7 +7439,7 @@ int sub_19997(int a1, int a2, unsigned int a3)
   else
   {
     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * (int16_t)a2 + 40) == 100 )
-      v4 = sub_1BD5B(v7, a2);   /* wave 184: 19A5C mov edx, eax */
+      v4 = NegotiateOffer_1BD5B(v7, a2);   /* wave 184: 19A5C mov edx, eax */
     else
       v4 = sub_19B78(v9, v12, v11, v10, v13);
     if ( (_WORD)v4 == 1 )
@@ -7984,7 +7984,7 @@ int sub_1ABBE( int a1, int a2)
 
 
 //----- (0001AC12) --------------------------------------------------------
-int sub_1AC12(int16_t *a1)
+int AskAcceptExchange_1AC12(int16_t *a1)
 {
   int v1; // eax
   int v2; // edx
@@ -8263,7 +8263,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 40) != 100 )
       DiplomacyWaitForClick_19919(a3);
     diplomacyMessageId_19AA40 = a4;
-    if ( !(uint16_t)sub_1AC12(a3) )
+    if ( !(uint16_t)AskAcceptExchange_1AC12(a3) )
     {
       v15 = currentPlayer_19999C;
       sub_276E6((uint8_t)diplomacyPartner_19AA66, currentPlayer_19999C, 1);
@@ -8493,7 +8493,7 @@ int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
   if ( gameMode_199F3A == 1 )
   {
     OpenDiplomatAnimation_1B881(a1);
-    v4 = sub_1B1A7(a1, a2, a3);
+    v4 = AskAcceptCounterOffer_1B1A7(a1, a2, a3);
     OpenDiplomatAnimation_1B881(a2);
   }
   else
@@ -8532,7 +8532,7 @@ int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
 
 
 //----- (0001B1A7) --------------------------------------------------------
-int sub_1B1A7(int a1, int a2, unsigned int a3)
+int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3)
 {
   int v3; // edi
   int16_t v4; // ax
@@ -8643,7 +8643,7 @@ int sub_1B35A( int a1, int a2)
 
 
 //----- (0001B3B5) --------------------------------------------------------
-int sub_1B3B5( int a1, int a2, int a3, int a4)
+int AskAcceptDemand_1B3B5( int a1, int a2, int a3, int a4)
 {
   int v4; // esi
   char v6[40]; // [esp+0h] [ebp-1B8h] BYREF
@@ -8757,7 +8757,7 @@ void sub_1B5B8( int a1, int a2, int a3, int a4,
     word_19AA36 = diplomacyMessageId_19AA40;
     FormatDemandMessage_186D3(a1, a2, a4, a3);
     OpenDiplomatAnimation_1B881(a1);
-    v7 = sub_1B3B5(a2, a1, a4, a3);
+    v7 = AskAcceptDemand_1B3B5(a2, a1, a4, a3);
     word_19AA36 = -1;
     *a7 = v7;
     if ( v7 == 1 )
@@ -9109,7 +9109,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
 //----- (0001BD5B) --------------------------------------------------------
 /* wave 184: rewritten from asm 1BD5B-1C412 - the gift menu of the diplomacy screen: a1 = eax
    giving player, a2 = edx receiver. Returns esi (1 = accepted, else 0 or the answer word). */
-int sub_1BD5B( int a1, int a2)
+int NegotiateOffer_1BD5B( int a1, int a2)
 {
   int16_t v200 = (int16_t)a1;   // [ebp-200h]
   int16_t v204 = (int16_t)a2;   // [ebp-204h]
@@ -10760,7 +10760,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
           case 2:
             diplomacyMessageId_19AA40 = word_19A196;
             word_19AA4E = word_19A192;
-            v16 = sub_1B1A7((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19A192);
+            v16 = AskAcceptCounterOffer_1B1A7((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19A192);
             word_19AA36 = diplomacyMessageId_19AA40;
             byte_19A190 = byte_19AA67;
             byte_19A191 = byte_19AA68;
@@ -10855,7 +10855,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             diplomacyMessageId_19AA40 = 0;
             word_19AA36 = 0;
             FormatDemandMessage_186D3((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19A192, word_19A196);
-            v26 = sub_1B3B5((uint8_t)byte_19AA68, (uint8_t)byte_19AA67, word_19A192, word_19A196);
+            v26 = AskAcceptDemand_1B3B5((uint8_t)byte_19AA68, (uint8_t)byte_19AA67, word_19A192, word_19A196);
             diplomacyMessageId_19AA40 = 168;
             v27 = v26;
             if ( v26 == 1 )

@@ -4631,7 +4631,7 @@ void InfoScreen_106CAC( int a1)
      IDA ho rozsekala na v24 (`_DWORD *`), v25, v26 a v27[23] (1+1+1+23 = 26).
      V portu to znamenalo dvoji chybu naraz: zapisy sly mimo `v24` (samostatna
      lokalka) a jeste s krokem 8 B misto 4 B, protoze `v24` mela typ ukazatele.
-     sub_107214 pak cetla `*(uint32_t *)(a1 + 92)` = prvek 20, tedy nulu, a hra
+     DrawIncomeChart_107214 pak cetla `*(uint32_t *)(a1 + 92)` = prvek 20, tedy nulu, a hra
      na obrazovce INFO padla. Drzeno jako jedno pole. */
   uint32_t v24[26]; // [esp+0h] [ebp-5Eh] BYREF
 #define v25 (v24[1])
@@ -4687,7 +4687,7 @@ void InfoScreen_106CAC( int a1)
   }
   while ( (uint16_t)v8 < 7u );
   v36 = sub_1075AB((int)v30);
-  sub_107214((int)(intptr_t)v24, (int)v28, (int)v29, (int)v30);
+  DrawIncomeChart_107214((int)(intptr_t)v24, (int)v28, (int)v29, (int)v30);
   MarkPaletteChanged_1318D4(0, 255);
   FlicUnpackIfNeeded_12B79D(v25);
   ResetPaletteDarkness_102CDF();
@@ -4724,7 +4724,7 @@ void InfoScreen_106CAC( int a1)
     FlicDraw_12A478(0, 0, (int)v24[0]);
     SetFontStyle_120BB5(4, (int)&unk_183B1E);
     PrintCentered_1210FD(151, 27, (int)v31);
-    sub_10709A(v28, (int)v29, v34);
+    DrawIncomeBreakdown_10709A(v28, (int)v29, v34);
     v18 = (int)&unk_183B1E;
     MarkBlock_1112EC(mainPool_192ED4, (int)&unk_183B1E);
     v19 = dword_184378;
@@ -4802,7 +4802,7 @@ LABEL_17:
 
 
 //----- (0010709A) --------------------------------------------------------
-int sub_10709A(int *a1, int a2, int a3)
+int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
 {
   uint16_t v4; // si
   int v5; // edi
@@ -4865,7 +4865,7 @@ int sub_10709A(int *a1, int a2, int a3)
 
 
 //----- (00107214) --------------------------------------------------------
-_DWORD *sub_107214(int a1, int a2, int a3, int a4)
+_DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
 {
   int v5; // eax
   int v6; // eax

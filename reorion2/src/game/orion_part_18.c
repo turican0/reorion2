@@ -740,7 +740,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     v24 = (int)AddButtonField_1151B0(word_1AD6B4 + 189, word_1AD6B6 + 452, (int)&unk_17A3A4, v55, byte_17A3A2, 40);
     *(_BYTE *)(curPlayerPtr_192BD8 + 801) = 0;
     sub_10EFC3(v58);
-    v61 = sub_10F089((int)v58, *(int *)(curPlayerPtr_192BD8 + 491));   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
+    v61 = DrawResearchStatus_10F089((int)v58, *(int *)(curPlayerPtr_192BD8 + 491));   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
     /* vlna 144: navratovou hodnotu ted bere primo volani vyse */
     *(_BYTE *)(curPlayerPtr_192BD8 + 801) = v63;
   }
@@ -750,7 +750,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     v24 = -1;
     if ( *(_BYTE *)(curPlayerPtr_192BD8 + 801) >= 0x4Bu )
       *(_BYTE *)(curPlayerPtr_192BD8 + 801) = 0;
-    v61 = sub_10F089((int)v58, 0);   /* vlna 144: asm `xor edx, edx` */
+    v61 = DrawResearchStatus_10F089((int)v58, 0);   /* vlna 144: asm `xor edx, edx` */
   }
   word_1AD6B2 = GetFieldCount_113E65();
   v27 = 0;
@@ -1534,7 +1534,7 @@ void sub_10EFC3(int16_t *a1)
    lokalky v21 a v20 - odtud pad "cteni na 0x14" pri kliknuti na VYZKUM.
    Funkce navic VRACI `v32` (asm: `mov eax, [ebp+82h+var_8]`), coz IDA
    zahodila. Overeno proti Orion2.exe.lst. */
-int sub_10F089(int a1, int a2)
+int DrawResearchStatus_10F089(int a1, int a2)
 {
   int v0; // eax
   uint16_t v1; // bx
