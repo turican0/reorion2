@@ -827,8 +827,8 @@ int sub_EFABA( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
-  v3 = *(_WORD *)(netScreenState_192680 + 243);
-  v4 = 36 * a2 + 65 + *(_WORD *)(netScreenState_192680 + 245);
+  v3 = (uint16_t)netScreenState_192680->unknown243;
+  v4 = 36 * a2 + 65 + (uint16_t)netScreenState_192680->unknown245;
   v5 = (_WORD *)LbxCacheLoad_127C27(
                   (int)aMultigmLbx,
                   (int16_t)(8 * players_197F98[a1].picture
@@ -840,7 +840,7 @@ int sub_EFABA( int a1, int a2)
   else
     v6 = AddHiddenField_11438B(v3 + 40, v4, v3 + 40 + *v5, v4 + v5[1], &unk_17A061, 41);
   result = v2;
-  *(_WORD *)(netScreenState_192680 + 2 * v2 + 167) = v6;
+  netScreenState_192680->unknown167[v2] = v6;
   return result;
 }
 
@@ -852,7 +852,7 @@ int sub_EFB50()
   int v1; // edx
   int16_t v2; // di
   type_player *v3; // edx
-  int v4; // eax
+  type_net_screen_state *v4; // eax
   int v5; // edx
   int v6; // edx
   int result; // eax
@@ -866,7 +866,7 @@ int sub_EFB50()
   do
   {
     v1 = (int16_t)v0++;
-    *(_WORD *)(netScreenState_192680 + 2 * v1 + 187) = -1000;
+    netScreenState_192680->unknown187[v1] = -1000;
   }
   while ( (int16_t)v0 < 8 );
   v2 = 0;
@@ -874,20 +874,20 @@ int sub_EFB50()
   while ( v2 < numPlayers_199998 )
   {
     v3 = &players_197F98[v2];
-    if ( v3->objective != 100 || *(_BYTE *)(v2 + netScreenState_192680 + 260) || v3->eliminated )
+    if ( v3->objective != 100 || netScreenState_192680->unknown260[v2] || v3->eliminated )
     {
       v4 = netScreenState_192680;
       v5 = 2 * v2;
-      *(_WORD *)(v5 + netScreenState_192680 + 187) = -1000;
-      *(_WORD *)(v5 + v4 + 167) = -1000;
+      *(_WORD *)((uint8_t*)netScreenState_192680 + v5 + 187) = -1000;
+      *(_WORD *)(v5 + ((int)(intptr_t)v4) + 167) = -1000;
     }
     else
     {
-      *(_WORD *)(netScreenState_192680 + 2 * v2 + 187) = AddHiddenField_11438B(
-                                                  *(_WORD *)(netScreenState_192680 + 243) + 106,
-                                                  v9 + *(_WORD *)(netScreenState_192680 + 245),
-                                                  *(_WORD *)(netScreenState_192680 + 243) + 435,
-                                                  v9 + *(_WORD *)(netScreenState_192680 + 245) + 29,
+      netScreenState_192680->unknown187[v2] = AddHiddenField_11438B(
+                                                  (uint16_t)netScreenState_192680->unknown243 + 106,
+                                                  v9 + (uint16_t)netScreenState_192680->unknown245,
+                                                  (uint16_t)netScreenState_192680->unknown243 + 435,
+                                                  v9 + (uint16_t)netScreenState_192680->unknown245 + 29,
                                                   &unk_17A061,
                                                   41);
       v9 += 36;
@@ -896,8 +896,8 @@ int sub_EFB50()
     ++v2;
   }
   v6 = LbxCacheLoad_127C27((int)aMultigmLbx, 27, lbxCachePool_193174);
-  result = netScreenState_192680;
-  *(_DWORD *)(netScreenState_192680 + 35) = v6;
+  result = ((int)(intptr_t)netScreenState_192680);
+  netScreenState_192680->unknown35 = v6;
   if ( *(_BYTE *)(result + 259) )
   {
     v8 = (uint16_t)AddButtonField_1151B0(
@@ -911,8 +911,8 @@ int sub_EFB50()
                              ((_WORD *)(uintptr_t)*(uint32_t *)(result + 143)),
                              aS_21,
                              40);
-    result = netScreenState_192680;
-    *(_WORD *)(netScreenState_192680 + 237) = v8;
+    result = ((int)(intptr_t)netScreenState_192680);
+    netScreenState_192680->unknown237 = v8;
   }
   else
   {
@@ -940,31 +940,31 @@ int sub_EFCEA(int a1, int a2)
   _BYTE v14[4]; // [esp+6Ch] [ebp-8h] BYREF
   char v15[4]; // [esp+70h] [ebp-4h] BYREF
 
-  HIWORD(v2) = HIWORD(netScreenState_192680);
-  LOWORD(a2) = *(_WORD *)(netScreenState_192680 + 243);
-  LOWORD(v2) = *(_WORD *)(netScreenState_192680 + 245);
+  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
+  LOWORD(a2) = (uint16_t)netScreenState_192680->unknown243;
+  LOWORD(v2) = (uint16_t)netScreenState_192680->unknown245;
   v11 = v2;
   ClearFields_11C2F0();
   v12 = a2;
   HIWORD(v3) = HIWORD(v11);
-  LOWORD(v3) = *(_WORD *)(netScreenState_192680 + 191) + v11;
+  LOWORD(v3) = (uint16_t)netScreenState_192680->unknown187[2] + v11;
   v11 = v3 + 187;
   sub_F30B9(currentPlayer_19999C, v15, v14, v13);
   byte_199F34 = v14[0] + 1;
   qmemcpy(
     v10,
-    BuildColorRamp_8E5C5(*(uint8_t *)(netScreenState_192680 + 270), (uint8_t)v15[0] + 1, v13[0] + 2),
+    BuildColorRamp_8E5C5(netScreenState_192680->unknown270, (uint8_t)v15[0] + 1, v13[0] + 2),
     sizeof(v10));
   byte_199F34 = v14[0] + 3;
-  v4 = BuildColorRamp_8E5C5(*(uint8_t *)(netScreenState_192680 + 270), (uint8_t)v15[0] + 1, v13[0] + 4);
+  v4 = BuildColorRamp_8E5C5(netScreenState_192680->unknown270, (uint8_t)v15[0] + 1, v13[0] + 4);
   v12 += 25;
   qmemcpy(v9, v4, sizeof(v9));
-  SetFontStyle_120BB5(*(uint8_t *)(netScreenState_192680 + 270), (int)v10);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v10);
   SetFontColors3_120F07((int)v9);
   sprintf(v8, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
   v5 = GetStringWidth_12066F((int)v8);
   byte_1AAC54 = 0;
-  *(_WORD *)(netScreenState_192680 + 187) = (uint16_t)sub_115BEA(
+  netScreenState_192680->unknown187[0] = (uint16_t)sub_115BEA(
                                                        v12 + v5,
                                                        v11,
                                                        570 - v5 - 3,
@@ -976,8 +976,8 @@ int sub_EFCEA(int a1, int a2)
                                                        41,
                                                        0);
   v6 = AddHiddenField_11438B(0, 0, 639, 479, &off_17A06B, 41);
-  result = netScreenState_192680;
-  *(_WORD *)(netScreenState_192680 + 189) = v6;
+  result = ((int)(intptr_t)netScreenState_192680);
+  netScreenState_192680->unknown187[1] = v6;
   return result;
 }
 

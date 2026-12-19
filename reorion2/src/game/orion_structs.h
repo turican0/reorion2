@@ -406,6 +406,80 @@ typedef struct {
     uint8_t unknown25;               // +25
 } type_combat_missile;               // 26 B
 
+/* netScreenState_192680; layout from the access widths */
+typedef struct {
+    int32_t unknown0;                // +0
+    uint8_t unknown4[11];            // +4
+    int32_t unknown15;               // +15
+    uint32_t unknown19;               // +19
+    uint8_t unknown23[4];            // +23
+    uint32_t unknown27;               // +27
+    int32_t unknown31;               // +31
+    uint32_t unknown35;               // +35
+    uint32_t unknown39;               // +39
+    uint32_t unknown43;               // +43
+    uint32_t unknown47;               // +47
+    int32_t unknown51;               // +51
+    uint8_t unknown55[28];           // +55
+    int32_t unknown83;               // +83
+    int32_t unknown87;               // +87
+    uint8_t unknown91[4];            // +91
+    int32_t unknown95;               // +95
+    uint32_t unknown99;               // +99
+    uint32_t unknown103;              // +103
+    uint32_t unknown107;              // +107
+    int32_t unknown111;              // +111
+    uint32_t unknown115;              // +115
+    uint8_t unknown119[4];           // +119
+    int32_t unknown123;              // +123
+    int32_t unknown127;              // +127
+    int32_t unknown131;              // +131
+    int32_t unknown135;              // +135
+    int32_t unknown139;              // +139
+    int32_t unknown143;              // +143
+    int32_t unknown147;              // +147
+    uint8_t unknown151[16];          // +151
+    int16_t unknown167[10];          // +167
+    int16_t unknown187[8];           // +187
+    uint8_t unknown203[10];          // +203
+    int16_t unknown213;              // +213
+    int16_t unknown215;              // +215
+    int16_t unknown217;              // +217
+    int16_t unknown219;              // +219
+    int16_t unknown221;              // +221
+    int16_t unknown223;              // +223
+    int16_t unknown225;              // +225
+    int16_t unknown227;              // +227
+    int16_t unknown229;              // +229
+    int16_t unknown231;              // +231
+    int16_t unknown233;              // +233
+    uint8_t unknown235[2];           // +235
+    int16_t unknown237;              // +237
+    uint8_t unknown239[2];           // +239
+    int16_t unknown241;              // +241
+    uint16_t unknown243;              // +243
+    uint16_t unknown245;              // +245
+    uint16_t unknown247;              // +247
+    uint16_t unknown249;              // +249
+    uint16_t unknown251;              // +251
+    uint16_t unknown253;              // +253
+    int16_t unknown255;              // +255
+    int16_t unknown257;              // +257
+    uint8_t unknown259;              // +259
+    uint8_t unknown260[8];           // +260
+    int16_t unknown268;              // +268
+    uint8_t unknown270;              // +270
+    uint8_t unknown271;              // +271
+    uint8_t unknown272[209];         // +272
+    uint16_t unknown481;              // +481
+    int16_t unknown483;              // +483
+    uint8_t unknown485[2];           // +485
+    uint8_t unknown487;              // +487
+    int8_t  unknown488;              // +488
+    uint8_t unknown489;              // +489
+    uint8_t unknown490;              // +490
+} type_net_screen_state;             // 491 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -419,3 +493,4 @@ typedef char type_player_size_check[(sizeof(type_player) == 3753) ? 1 : -1];
 typedef char type_combat_weapon_size_check[(sizeof(type_combat_weapon) == 11) ? 1 : -1];
 typedef char type_combat_unit_size_check[(sizeof(type_combat_unit) == 313) ? 1 : -1];
 typedef char type_combat_missile_size_check[(sizeof(type_combat_missile) == 26) ? 1 : -1];
+typedef char type_net_screen_state_size_check[(sizeof(type_net_screen_state) == 491) ? 1 : -1];

@@ -1331,6 +1331,7 @@ PoolMemType* dword_192EF4; // weak
 uint8_t* dword_193068; // weak
 type_star* stars_19306C;
 type_planet* planets_1930D4;
+type_net_screen_state* netScreenState_192680;   /* was an int dseg slot */
 type_combat_missile* combatMissiles_192B14;   /* was an int dseg slot */
 type_combat_unit* combatUnits_192864;   /* was an int dseg slot */
 uint8_t* dword_193178; // weak

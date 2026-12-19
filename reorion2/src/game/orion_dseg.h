@@ -2033,7 +2033,6 @@ void InitDataSegment(void);
 #define dword_192228 (*(int (*)[8])(dseg + 0x1A228))
 #define fleetHeads_192248 (*(int16_t (*)[500])(dseg + 0x1A248))
 #define dword_192630 (*(int (*)[20])(dseg + 0x1A630))
-#define netScreenState_192680 (*(int *)(dseg + 0x1A680))
 #define dword_192688 (*(int *)(dseg + 0x1A688))
 #define dword_19268C (*(int *)(dseg + 0x1A68C))
 #define dword_192694 (*(int *)(dseg + 0x1A694))

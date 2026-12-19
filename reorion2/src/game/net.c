@@ -3460,8 +3460,8 @@ LABEL_4:
       v18 = sub_139294(0);
       if ( v11 == v18 )
       {
-        v12 = netScreenState_192680;
-        v18 = GetInput_1171AB(v18, netScreenState_192680, v13, v11);
+        v12 = ((int)(intptr_t)netScreenState_192680);
+        v18 = GetInput_1171AB(v18, ((int)(intptr_t)netScreenState_192680), v13, v11);
         if ( (_WORD)v18 == *(_WORD *)(v12 + 237) )
           break;
       }

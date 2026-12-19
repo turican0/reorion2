@@ -15676,6 +15676,7 @@ extern PoolMemType* dword_192EF4;
 extern uint8_t* dword_193068;
 extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
+extern type_net_screen_state* netScreenState_192680;
 extern type_combat_missile* combatMissiles_192B14;
 extern type_combat_unit* combatUnits_192864;
 extern uint8_t* dword_193178;
