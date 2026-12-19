@@ -68,8 +68,8 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
     if ( byte_19AA65 == 1 )
     {
       v4 = (uint8_t*)players_197F98;
-      if ( (uint8_t)players_197F98[currentPlayer_19999C].traits[19] == 1
-        || (uint8_t)players_197F98[(uint8_t)diplomacyPartner_19AA66].traits[19] == 1 )
+      if ( players_197F98[currentPlayer_19999C].traits[19] == 1
+        || players_197F98[(uint8_t)diplomacyPartner_19AA66].traits[19] == 1 )
       {
         v4 = (uint8_t)diplomacyPartner_19AA66;
         sub_17227(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66, 0, a2);
@@ -373,7 +373,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
             byte_19A191 = a2;
             word_19AA48 = 1;
             word_19A194 = 130;
-            v17 = (int16_t)players_197F98[a2].networkPlayerId;
+            v17 = players_197F98[a2].networkPlayerId;
             word_19A196 = -1;
             v18 = NetSendMessage_F6816(v17, 2000, (int)&byte_19A190, 8u);
             ServiceAudioTick_FE8BE(v18, 2000, (int)&byte_19A190, a4);
@@ -668,7 +668,7 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
         byte_19A191 = v5;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A192 = 0;
-        v2 = (int16_t)players_197F98[v5].networkPlayerId;
+        v2 = players_197F98[v5].networkPlayerId;
         word_19A194 = 1002;
         v3 = NetSendMessage_F6816(v2, 2000, (int)&byte_19A190, 8u);
         ServiceAudioTick_FE8BE(v3, 2000, (int)&byte_19A190, a3);
@@ -1045,7 +1045,7 @@ void ApplyBreakTreaty_18309( int a1, int a2, unsigned int a3, int16_t *a4)
       byte_19A191 = a2;
       word_19A196 = diplomacyMessageId_19AA40;
       word_19A194 = 1001;
-      v4 = (int16_t)players_197F98[a2].networkPlayerId;
+      v4 = players_197F98[a2].networkPlayerId;
       word_19A192 = a3;
       v5 = NetSendMessage_F6816(v4, 2000, (int)&byte_19A190, 8u);
       ServiceAudioTick_FE8BE(v5, 2000, (int)&byte_19A190, a4);
@@ -2825,7 +2825,7 @@ int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
     byte_19A191 = a2;
     word_19A196 = diplomacyMessageId_19AA40;
     word_19A192 = a3;
-    v5 = (int16_t)players_197F98[a2].networkPlayerId;
+    v5 = players_197F98[a2].networkPlayerId;
     word_19A194 = 1000;
     v6 = NetSendMessage_F6816(v5, 2000, (int)&byte_19A190, 8u);
     ServiceAudioTick_FE8BE(v6, 2000, (int)&byte_19A190, a4);
@@ -3095,7 +3095,7 @@ void sub_1B5B8( int a1, int a2, int a3, int a4,
     byte_19A191 = a2;
     word_19A192 = a4;
     word_19A196 = a3;
-    v8 = (int16_t)players_197F98[a2].networkPlayerId;
+    v8 = players_197F98[a2].networkPlayerId;
     word_19A194 = 1005;
     v9 = NetSendMessage_F6816(v8, 2000, (int)&byte_19A190, 8u);
     ServiceAudioTick_FE8BE(v9, 2000, (int)&byte_19A190, (int16_t *)a5);
@@ -3150,7 +3150,7 @@ void sub_1B724( int a1, int a2, int a3, int a4, int16_t *a5)
     byte_19A190 = a1;
     word_19A192 = a4;
     byte_19A191 = a2;
-    v8 = (int16_t)players_197F98[a2].networkPlayerId;
+    v8 = players_197F98[a2].networkPlayerId;
     word_19A194 = 1004;
     v9 = NetSendMessage_F6816(v8, 2000, (int)&byte_19A190, 8u);
     ServiceAudioTick_FE8BE(v9, 2000, (int)&byte_19A190, a5);
@@ -3980,7 +3980,7 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
         if ( v6 != -1 )
         {
           v7 = &colonies_192B18[v6];
-          if ( (int8_t)v7->owner == a2 )
+          if ( v7->owner == a2 )
           {
             *(_BYTE *)(a5 + *a4) = v9;
             if ( (int8_t)v7->buildings[9] )
@@ -4273,7 +4273,7 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
         byte_19A191 = v3;
         word_19A192 = 0;
         word_19A196 = diplomacyMessageId_19AA40;
-        v1 = (int16_t)players_197F98[v3].networkPlayerId;
+        v1 = players_197F98[v3].networkPlayerId;
         word_19A194 = 1003;
         v2 = NetSendMessage_F6816(v1, 2000, (int)&byte_19A190, 8u);
         ServiceAudioTick_FE8BE(v2, 2000, (int)&byte_19A190, a3);
@@ -4899,7 +4899,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
     byte_19A191 = byte_19AA67;
     v2 = (unsigned int)&byte_19A190;
     word_19A194 = 1012;
-    v3 = (int16_t)players_197F98[(uint8_t)byte_19AA68].networkPlayerId;
+    v3 = players_197F98[(uint8_t)byte_19AA68].networkPlayerId;
     word_19A196 = -1;
     v4 = NetSendMessage_F6816(v3, 2000, (int)&byte_19A190, 8u);
     ServiceAudioTick_FE8BE(v4, 2000, (int)&byte_19A190, a1);
@@ -4915,7 +4915,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
     byte_19A191 = byte_19AA68;
     v2 = (unsigned int)&byte_19A190;
     word_19A194 = 1012;
-    v5 = (int16_t)players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
+    v5 = players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
     word_19A196 = -1;
     v6 = NetSendMessage_F6816(v5, 2000, (int)&byte_19A190, 8u);
     ServiceAudioTick_FE8BE(v6, 2000, (int)&byte_19A190, a1);
@@ -4936,8 +4936,8 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
     if ( (uint8_t)byte_19AA67 == currentPlayer_19999C )
     {
       byte_19AA69 = 0;
-      if ( (uint8_t)players_197F98[(uint8_t)byte_19AA67].traits[19] == 1
-        || (uint8_t)players_197F98[(uint8_t)byte_19AA68].traits[19] == 1 )
+      if ( players_197F98[(uint8_t)byte_19AA67].traits[19] == 1
+        || players_197F98[(uint8_t)byte_19AA68].traits[19] == 1 )
       {
         v2 = 1;
         sub_17227((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, 1, a1);
@@ -4993,7 +4993,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             word_19A194 = 130;
             v1 = 8;
             v2 = (unsigned int)&byte_19A190;
-            v12 = (int16_t)players_197F98[(uint8_t)byte_19AA68].networkPlayerId;
+            v12 = players_197F98[(uint8_t)byte_19AA68].networkPlayerId;
             word_19A196 = -1;
             v13 = NetSendMessage_F6816(v12, 2000, (int)&byte_19A190, 8u);
             ServiceAudioTick_FE8BE(v13, 2000, (int)&byte_19A190, a1);
@@ -5093,7 +5093,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             v2 = (unsigned int)&byte_19A190;
             word_19A196 = v16;
             v17 = NetSendMessage_F6816(
-                    (int16_t)players_197F98[(uint8_t)byte_19AA67].networkPlayerId,
+                    players_197F98[(uint8_t)byte_19AA67].networkPlayerId,
                     2000,
                     (int)&byte_19A190,
                     8u);
@@ -5192,7 +5192,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             word_19A194 = diplomacyMessageId_19AA40;
             v1 = 8;
             v2 = (unsigned int)&byte_19A190;
-            v28 = (int16_t)players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
+            v28 = players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
             word_19A196 = v27;
             goto LABEL_86;
           case 8:
@@ -5254,7 +5254,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             word_19A196 = v30;
             v1 = 8;
             v2 = (unsigned int)&byte_19A190;
-            v28 = (int16_t)players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
+            v28 = players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
 LABEL_86:
             v29 = NetSendMessage_F6816(v28, 2000, (int)&byte_19A190, 8u);
             ServiceAudioTick_FE8BE(v29, 2000, (int)&byte_19A190, a1);
@@ -5363,7 +5363,7 @@ void sub_1ED17(int16_t *a1)
   byte_19A191 = v1;
   word_19AA36 = -1;
   word_19A194 = 1011;
-  v2 = (int16_t)players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
+  v2 = players_197F98[(uint8_t)byte_19AA67].networkPlayerId;
   word_19A196 = -1;
   v3 = NetSendMessage_F6816(v2, 2000, (int)&byte_19A190, 8u);
   ServiceAudioTick_FE8BE(v3, 2000, (int)&byte_19A190, a1);
@@ -5391,7 +5391,7 @@ void sub_1ED9C( int a1, int a2, int16_t *a3)
   byte_19A190 = a1;
   word_19A194 = 1012;
   byte_19A191 = a2;
-  v3 = (int16_t)players_197F98[a1].networkPlayerId;
+  v3 = players_197F98[a1].networkPlayerId;
   word_19A196 = -1;
   v4 = NetSendMessage_F6816(v3, 2000, (int)&byte_19A190, 8u);
   ServiceAudioTick_FE8BE(v4, 2000, (int)&byte_19A190, a3);
@@ -5435,7 +5435,7 @@ void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
     word_19A194 = 1006;
     a3 = 8;
     a4 = (unsigned int)&byte_19A190;
-    v8 = (int16_t)players_197F98[a1].networkPlayerId;
+    v8 = players_197F98[a1].networkPlayerId;
     v6 = 2000;
     word_19A196 = -1;
     v9 = NetSendMessage_F6816(v8, 2000, (int)&byte_19A190, 8u);
@@ -5493,7 +5493,7 @@ char sub_1EF5B( int a1, int a2, int a3, int a4)
       ClearFields_11C2F0();
       byte_19AA69 = 0;
       strcpy((char *)byte_19A484, &byte_19A4EC);
-      v6 = NetSendMessage_F6816((int16_t)players_197F98[a1].networkPlayerId, 2100, (int)byte_19A484, 0x64u);
+      v6 = NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 2100, (int)byte_19A484, 0x64u);
       ServiceAudioTick_FE8BE(v6, 2100, (int)byte_19A484, byte_19A484);
       LOBYTE(v5) = byte_178A64;
       LOBYTE(byte_19A484[0]) = byte_178A64;

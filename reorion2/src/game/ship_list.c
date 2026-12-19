@@ -106,7 +106,7 @@ void RebuildShipList_5D41E()
       }
     }
   }
-  if ( !(uint8_t)players_197F98[currentPlayer_19999C].traits[27] )
+  if ( !players_197F98[currentPlayer_19999C].traits[27] )
     sub_5D953();
   for ( n = 0; n < numFleetHeads_199A02; ++n )
     sub_5DDE0(fleetHeads_192248[n]);
@@ -426,7 +426,7 @@ LABEL_61:
       LOWORD(v13) = -5;
     }
     else if ( *(char *)(v12 + (uint8_t*)ships_197F9C + 99) < 8   /* 1.50 5DC67, 5DC6D: loc_F4D5C / 169357 - not reached */
-           && ((uint8_t)players_197F98[*(char *)(v12 + (uint8_t*)ships_197F9C + 99)].traits[28] == 1
+           && (players_197F98[*(char *)(v12 + (uint8_t*)ships_197F9C + 99)].traits[28] == 1
             || (v16 = &ships_197F9C[v18], (char)v16->design.specials[3] < 0)
             || (v16->design.specials[0] & 0x40) != 0
             || (char)v16->design.specials[2] < 0) )

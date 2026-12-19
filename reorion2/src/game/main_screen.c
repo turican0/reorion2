@@ -70,7 +70,7 @@ int sub_8249C(int16_t *a1)
   int v4; // eax
   int v5 = 0; // eax
 
-  v1 = planets_1930D4[(int16_t)players_197F98[currentPlayer_19999C].homePlayerId].star;
+  v1 = planets_1930D4[players_197F98[currentPlayer_19999C].homePlayerId].star;
   v2 = (int16_t)sub_923D0();
   v3 = sub_923CA();
   EnterHomeStarName_922A2(v3, v2, v1);
@@ -276,7 +276,7 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
   if ( (_WORD)a1 == word_182153 && (LOWORD(a1) = IsMemPoolReady_110B5C(), !(_WORD)a1) || v2 == word_18215D )
   {
     v3 = &players_197F98[currentPlayer_19999C];
-    v4 = (uint8_t)v3->traits[27] == 0;
+    v4 = v3->traits[27] == 0;
     v3->traits[27] = v4;
     if ( v4 )
     {
@@ -2924,7 +2924,7 @@ int16_t sub_85BDD()
   int16_t v1; // bx  (v IDA rozdeleno na v1 a v3)
   int v2; // ecx
 
-  v0 = players_197F98[currentPlayer_19999C].homePlayerId;
+  v0 = (uint16_t)players_197F98[currentPlayer_19999C].homePlayerId;
   v1 = -1;
   if ( sub_918D5(0) )
     v1 = word_192FDE[0];
@@ -3677,7 +3677,7 @@ LABEL_115:
         if ( v77 <= -1 )
         {
           v36 = (uint16_t)planets_1930D4[GetStarPlanet_79C54(word_192FDE[0], v79)].colony;
-          if ( v36 > -1 && v36 < numColonies_199996 && (int8_t)colonies_192B18[v36].owner == currentPlayer_19999C )
+          if ( v36 > -1 && v36 < numColonies_199996 && colonies_192B18[v36].owner == currentPlayer_19999C )
             TryOpenColonyScreen_8310E((char *)v36, &v74);
         }
         else
@@ -3840,7 +3840,7 @@ LABEL_115:
     }
     if ( (_WORD)v85 == word_19C166 )
     {
-      if ( (int16_t)players_197F98[currentPlayer_19999C].totalFreighters <= 0 )
+      if ( players_197F98[currentPlayer_19999C].totalFreighters <= 0 )
       {
         v5 = 3;
         strcpy(v70, GetHString_7A990(0xDFu));
@@ -4733,7 +4733,7 @@ void sub_87BAE()
     v23 = asc_179714;
   sprintf(v76, "%s%d", v23, v19);
   v24 = GetStringWidth_12066F((int)v76);
-  v69 = (int16_t)players_197F98[currentPlayer_19999C].commandPoints;
+  v69 = players_197F98[currentPlayer_19999C].commandPoints;
   v25 = v24 + 4;
   v108 = v96;
   sprintf(v77, "(%d)", v69);
@@ -4786,7 +4786,7 @@ void sub_87BAE()
   }
   PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v93, (int)v76);
   v30 = &players_197F98[currentPlayer_19999C];
-  v72 = (int16_t)v30->totalFreighters;
+  v72 = v30->totalFreighters;
   v65 = v30->surplusFreighters;
   if ( v30->surplusFreighters < 0 )
     v31 = (char *)&unk_179716;
@@ -7256,7 +7256,7 @@ void ScrapFreightersDialog_8B519()
     if ( v4 >= 0 )
     {
       v6 = &players_197F98[currentPlayer_19999C];
-      if ( (int16_t)v6->totalFreighters - v4 <= 0 || v6->surplusFreighters - v4 <= 0 )
+      if ( v6->totalFreighters - v4 <= 0 || v6->surplusFreighters - v4 <= 0 )
       {
         if ( v4 == 1 )
           v7 = 240;
@@ -7284,7 +7284,7 @@ void ScrapFreightersDialog_8B519()
       v11 = GetHString_7A990(0xEFu);
       v12 = sprintf(v21, v11, v5, v20);
       ShowMessageByType_7A25F(&byte_199F28, (int)(intptr_t)v21, 0);
-      v13 = (int16_t)players_197F98[currentPlayer_19999C].totalFreighters - v5;
+      v13 = players_197F98[currentPlayer_19999C].totalFreighters - v5;
       if ( v13 <= 0 )
         LOWORD(v13) = 0;
       v14 = v13;
@@ -7544,7 +7544,7 @@ void sub_8BB51()
       do
       {
         v3 = Random_1247A0(0x26u) - 1;
-        if ( (_WORD)v3 == 65 || leaderTable_1930DC[(int16_t)v3].status != -1 )
+        if ( (_WORD)v3 == 65 || (int8_t)leaderTable_1930DC[(int16_t)v3].status != -1 )
         {
           ++v2;
         }

@@ -281,14 +281,14 @@ void sub_252A7(int a1)
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v2 = &players_197F98[i];
-    if ( v2->objective != 100 && !(uint8_t)v2->traits[19] && stardate_192FD8 % numPlayers_199998 == i )
+    if ( v2->objective != 100 && !v2->traits[19] && stardate_192FD8 % numPlayers_199998 == i )
     {
       for ( j = 0; j < numPlayers_199998; ++j )
       {
         if ( j != i )
         {
           v4 = &players_197F98[j];
-          if ( v4->objective != 100 && !(uint8_t)v4->traits[19] )
+          if ( v4->objective != 100 && !v4->traits[19] )
           {
             v5 = j + (uint8_t*)players_197F98 + 3753 * i;
             if ( *(_BYTE *)(v5 + 1412) )

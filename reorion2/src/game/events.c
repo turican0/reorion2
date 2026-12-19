@@ -274,10 +274,10 @@ LABEL_22:
           UpdateColony_E2A70(*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i), a1);
           continue;
         case 8:
-          if ( ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer != -1 )
+          if ( (int16_t)ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer != -1 )
           {
-            *(int16_t *)((char *)&word_19ABA9 + 9 * i) = (uint16_t)ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer;
-            DetachLeader_941C6((uint16_t)ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer, a1);
+            *(int16_t *)((char *)&word_19ABA9 + 9 * i) = ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer;
+            DetachLeader_941C6(ships_197F9C[*(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * i)].officer, a1);
           }
           v12 = 9 * i;
           DestroyShip_A163A(*(int16_t *)((char *)&randomEventTarget_19ABA7 + v12), a1);
@@ -327,7 +327,7 @@ LABEL_53:
                     & 1) != 0 )
                 {
                   v21 = &players_197F98[j];
-                  if ( (int16_t)v21->totalFreighters > 0 )
+                  if ( v21->totalFreighters > 0 )
                     --v21->totalFreighters;
                 }
               }
@@ -1519,7 +1519,7 @@ LABEL_2257F:
     }
     if ( v7 == 10 )
     {
-      if ( (uint8_t)players_197F98[v59].traits[23] == 1 || (v14 = sub_231B4(v59), a1 = v14, v14 == -1) )
+      if ( players_197F98[v59].traits[23] == 1 || (v14 = sub_231B4(v59), a1 = v14, v14 == -1) )
         v7 = -1;
     }
     if ( v7 == 11 )
@@ -1536,7 +1536,7 @@ LABEL_2257F:
       if ( v16 == -1 )
         v7 = -1;
     }
-    if ( v7 == 14 && (int16_t)players_197F98[v59].totalFreighters < 4 )
+    if ( v7 == 14 && players_197F98[v59].totalFreighters < 4 )
       v7 = -1;
     if ( v7 == 13 )
       v7 = -1;
@@ -1863,17 +1863,17 @@ int sub_22D57( int a1)
       {
         v20 = v1;
         v30[v1++ + 8] = i;
-        v30[v20] = v19->totalPop;
+        v30[v20] = (uint16_t)v19->totalPop;
       }
     }
     v21 = 0;
     for ( j = 0; (int16_t)j < v1; ++j )
     {
       v23 = &players_197F98[(int16_t)v30[(int16_t)j + 8]];
-      if ( v21 < (int16_t)v23->totalPop )
+      if ( v21 < v23->totalPop )
       {
         v31 = j;
-        v21 = v23->totalPop;
+        v21 = (uint16_t)v23->totalPop;
       }
     }
     v24 = v31;
@@ -1980,7 +1980,7 @@ int16_t sub_22F5C( int a1)
     if ( !v5->eliminated )
     {
       v19[v1] = i;
-      LOWORD(v6) = v5->totalPop;
+      LOWORD(v6) = (uint16_t)v5->totalPop;
       if ( v5->objective == 100 )
       {
         switch ( difficulty_199CB0 )
@@ -2005,7 +2005,7 @@ LABEL_8:
             break;
         }
       }
-      if ( (uint8_t)players_197F98[i].traits[26] == 1 )
+      if ( players_197F98[i].traits[26] == 1 )
         LOWORD(v6) = (int16_t)v6 / 3;
       v8 = v1++;
       v20[v8] = v6;
@@ -2015,10 +2015,10 @@ LABEL_8:
   for ( j = 0; j < v1; ++j )
   {
     v11 = &players_197F98[(int16_t)v19[j]];
-    if ( v9 > (int16_t)v11->totalPop )
+    if ( v9 > v11->totalPop )
     {
       a1 = j;
-      v9 = v11->totalPop;
+      v9 = (uint16_t)v11->totalPop;
     }
   }
   v12 = a1;
@@ -2081,7 +2081,7 @@ int sub_2310C( int a1)
     for ( j = 0; j < numColonies_199996 && v2 == -1; ++j )
     {
       v6 = &colonies_192B18[j];
-      if ( (int8_t)v6->owner == a1 && planets_1930D4[v6->planet].climate < 8u )
+      if ( v6->owner == a1 && planets_1930D4[v6->planet].climate < 8u )
         v2 = j;
     }
   }
@@ -2114,7 +2114,7 @@ int sub_231B4( int a1)
     for ( j = 0; j < numColonies_199996 && v2 == -1; ++j )
     {
       v6 = &colonies_192B18[j];
-      if ( (int8_t)v6->owner == a1 && planets_1930D4[v6->planet].climate > 1u )
+      if ( v6->owner == a1 && planets_1930D4[v6->planet].climate > 1u )
         v2 = j;
     }
   }
@@ -2480,7 +2480,7 @@ LABEL_29:
         if ( v7 != -1 )
         {
           v8 = planets_1930D4[v7].colony;
-          if ( v8 != -1 && !colonies_192B18[v8].isOutpost )
+          if ( v8 != -1 && !(uint8_t)colonies_192B18[v8].isOutpost )
             v14 = 1;
         }
       }
@@ -2653,7 +2653,7 @@ int sub_23988( int a1, int a2)
   v4 = -1;
   while ( (int16_t)v3 < numColonies_199996 )
   {
-    if ( (int8_t)colonies_192B18[(int16_t)v3].owner == a1 )
+    if ( colonies_192B18[(int16_t)v3].owner == a1 )
     {
       v5 = sub_239E8(v3, a2);
       if ( v5 < v2 || v2 == -1 )
@@ -2726,7 +2726,7 @@ int PickRandomColonyStar_23A5F()
           if ( v5 != -1 )
           {
             v6 = &colonies_192B18[v5];
-            if ( !v6->isOutpost && !v6->buildings[9] )
+            if ( !(uint8_t)v6->isOutpost && !v6->buildings[9] )
               v0 = 1;
           }
         }
@@ -2834,7 +2834,7 @@ int PickRandomPlayerStar_23BEC( int a1)
           if ( v5 != -1 )
           {
             v6 = &colonies_192B18[v5];
-            if ( !(int8_t)v6->isOutpost && (int8_t)v6->owner == a1 )
+            if ( !v6->isOutpost && v6->owner == a1 )
             {
               if ( !++v1 || Random_1247A0(v1) == 1 )   /* wave 184: 23C72 inc si; jz */
                 v7 = i;
@@ -2931,7 +2931,7 @@ int sub_23DA0( int a1)
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v4 = &colonies_192B18[i];
-    if ( (int16_t)a1 == (int8_t)v4->owner && !(int8_t)v4->buildings[9] && !(int8_t)v4->isOutpost && Random_1247A0((int16_t)++v2) == 1 )
+    if ( (int16_t)a1 == v4->owner && !(int8_t)v4->buildings[9] && !v4->isOutpost && Random_1247A0((int16_t)++v2) == 1 )
       v5 = i;   /* 23DF0 mov esi, edx */
   }
   return v5;   /* wave 184: 23DFC jmp 23D97 (mov eax, esi) */
@@ -3171,7 +3171,7 @@ int16_t sub_2448F( int a1)
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     if ( (((int)stars_19306C[a1].hasColony >> i) & 1) != 0 )
-      LOWORD(v2) = (uint16_t)players_197F98[i].usedCommandPoints + v2;
+      LOWORD(v2) = players_197F98[i].usedCommandPoints + v2;
   }
   switch ( difficulty_199CB0 )
   {
@@ -3259,7 +3259,7 @@ void sub_245C4()
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v1 = &players_197F98[i];
-    if ( !v1->eliminated && (uint8_t)v1->traits[26] == 1 )
+    if ( !v1->eliminated && v1->traits[26] == 1 )
       ++*(_WORD *)(((int)(intptr_t)v1) + 3699);
   }
 }

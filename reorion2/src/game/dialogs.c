@@ -216,7 +216,7 @@ void DrawShipDetails_7670E( int a1)
         while ( (int16_t)v24 < 8 );
         SetFontStyle_120BB5(2, (int)v66);
         if ( v23
-          || (uint8_t)players_197F98[currentPlayer_19999C].traits[27]
+          || players_197F98[currentPlayer_19999C].traits[27]
           || GetPlayerSeeAllFlag_94877(currentPlayer_19999C)
           || (v27 = StarHasContactedColony_78F4B(v22)) )
         {
@@ -1506,7 +1506,7 @@ int sub_7819E( int a1, int a2)
     HIWORD(v6) = HIWORD(planets_1930D4);
     LOWORD(v6) = (uint16_t)planets_1930D4[(int16_t)v9].colony;
   }
-  if ( (int16_t)v6 == -1 || (int8_t)colonies_192B18[(int16_t)v6].owner != a2 )
+  if ( (int16_t)v6 == -1 || colonies_192B18[(int16_t)v6].owner != a2 )
   {
     sub_7862B(a1, a2, &v9);
     if ( (int16_t)v9 <= -1 || (int16_t)v9 >= numPlanets_1999A2 )
@@ -1547,7 +1547,7 @@ char sub_7826A( int a1, int a2)
       if ( v7 != -1 )
       {
         v8 = &colonies_192B18[v7];
-        if ( !(int8_t)v8->isOutpost && ((int8_t)v8->owner == a2 || a2 == -1) )
+        if ( !v8->isOutpost && (v8->owner == a2 || a2 == -1) )
           ++v4;
       }
     }
@@ -1568,7 +1568,7 @@ char sub_782ED( int a1)
   v2 = 0;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    if ( (int16_t)stars_19306C[i].relocateShipTo[a1] != -1 )
+    if ( stars_19306C[i].relocateShipTo[a1] != -1 )
       ++v2;
   }
   return v2;
@@ -1640,7 +1640,7 @@ char sub_78398()
       {
         v4 = *v3;
         if ( v4 != -1 )
-          return colonies_192B18[v4].owner;
+          return (uint8_t)colonies_192B18[v4].owner;
       }
     }
   }
@@ -1734,7 +1734,7 @@ int16_t sub_784F0( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return stars_19306C[a1].relocateShipTo[a2];
+  return (uint16_t)stars_19306C[a1].relocateShipTo[a2];
 }
 // 19306C: using guessed type int stars_19306C;
 
@@ -1772,9 +1772,9 @@ void sub_78507()
           if ( *v7 > -1 )
           {
             v8 = &colonies_192B18[*v7];
-            if ( !(int8_t)v8->isOutpost )
+            if ( !v8->isOutpost )
             {
-              v9 = (int8_t)v8->owner;
+              v9 = v8->owner;
               if ( v9 == currentPlayer_19999C )
                 *(_BYTE *)(v4 + v9 + 23) = j;
               else
@@ -1847,7 +1847,7 @@ int sub_7862B(int a1, int a2, _WORD *a3)
         {
           v4 = *v8;
           v9 = &colonies_192B18[*v8];
-          if ( (int8_t)v9->isOutpost || (int8_t)v9->owner != a2 )
+          if ( v9->isOutpost || v9->owner != a2 )
           {
             v4 = -1;
           }
@@ -2265,7 +2265,7 @@ _BOOL1 sub_78C94( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (int16_t)stars_19306C[a1].relocateShipTo[a2] != -1;
+  return stars_19306C[a1].relocateShipTo[a2] != -1;
 }
 // 19306C: using guessed type int stars_19306C;
 

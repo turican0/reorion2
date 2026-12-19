@@ -320,7 +320,7 @@ int sub_FEC20(int a1, int a2)
   while ( v3 > colonies_192B18 )
   {
     --v3;
-    if ( (int8_t)v3->owner == a1 )
+    if ( v3->owner == a1 )
       ClearBuildQueue_B20A1((int)(v3 - colonies_192B18));
   }
   return UpdatePlayerColonies_E2D72((int16_t)a1, a2);
@@ -418,7 +418,7 @@ _BOOL1 sub_FED77_131(char *a1, int a2, int a3)
   }
   if ( a3 )
   {
-    v6 = (int16_t)v11->settlersFreighted;
+    v6 = v11->settlersFreighted;
     v7 = ((int)(intptr_t)v11) + 4 * v6;
     while ( v6 > 0 )
     {
@@ -481,10 +481,10 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
     {
       *a4 = 1;
     }
-    else if ( v7 == v8 || (int16_t)v6->totalFreighters >= 5 * ((int16_t)v6->settlersFreighted + 1) )
+    else if ( v7 == v8 || v6->totalFreighters >= 5 * (v6->settlersFreighted + 1) )
     {
-      if ( v7 == v8 || (g_orion150 ? v6->settlersFreighted < *(uint16_t *)Hook150_Eseg(0x23CC4E)   /* 1.50 0FEF89, FEF8E: sub_1E4B85 - word 23CC4E */
-                                   : v6->settlersFreighted != 25) )
+      if ( v7 == v8 || (g_orion150 ? (uint16_t)v6->settlersFreighted < *(uint16_t *)Hook150_Eseg(0x23CC4E)   /* 1.50 0FEF89, FEF8E: sub_1E4B85 - word 23CC4E */
+                                   : (uint16_t)v6->settlersFreighted != 25) )
       {
         if ( !sub_FED77((char *)a3, *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
           a4[9] = 1;
@@ -620,11 +620,11 @@ char *sub_FF116(char *result, int a2, int a3, int a4)
       BYTE1(v10) = 0;
       if ( g_orion150 )   /* 1.50 0FF1F1: sub_1E4B5A - the list is in the table 23F9FE (sub_1FA3DB) */
       {
-        sub_1FA3DB(((int)(intptr_t)v5), (int16_t)v5->settlersFreighted, ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10);
+        sub_1FA3DB(((int)(intptr_t)v5), v5->settlersFreighted, ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10);
         ++v5->settlersFreighted;
       }
       else
-      *(_DWORD *)(((int)(intptr_t)v5) + 4 * (int16_t)(v5->settlersFreighted)++ + 66) = ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10;
+      *(_DWORD *)(((int)(intptr_t)v5) + 4 * (int16_t)((uint16_t)v5->settlersFreighted)++ + 66) = ((uint8_t)*(_WORD *)(a3 + 2) << 8) | v10;
     }
     result = *(char **)&v4[4 * (uint8_t)--v4[10] + 12];
     *(_DWORD *)&v4[4 * a2 + 12] = result;
@@ -691,7 +691,7 @@ int sub_FF212()
       v1 = v17 - 66;
       v23 = v17 + 4;
     }
-    while ( v0 < (int16_t)v18->settlersFreighted )
+    while ( v0 < v18->settlersFreighted )
     {
       v2 = ((*(_DWORD *)(v1 + 66) << 8 >> 28) - 1) & 0xF;
       *(_BYTE *)(v1 + 68) &= 0xFu;
@@ -720,9 +720,9 @@ int sub_FF212()
           if ( v5 != -1 )
           {
             v6 = &colonies_192B18[v5];
-            if ( !(int8_t)v6->isOutpost )
+            if ( !v6->isOutpost )
             {
-              v19 = (int8_t)v6->owner;
+              v19 = v6->owner;
               v21 = 3753;
               if ( (int)(v18 - players_197F98) == v19 && !sub_FF015(*(_DWORD *)(v1 + 66), (int)(intptr_t)v6) )
                 ++v10[v3];
@@ -778,7 +778,7 @@ int sub_FF212()
 int sub_FF477( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return (int16_t)players_197F98[a1].totalFreighters - 5 * (int16_t)players_197F98[a1].settlersFreighted;
+  return players_197F98[a1].totalFreighters - 5 * players_197F98[a1].settlersFreighted;
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 
@@ -1032,7 +1032,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
   v37 = 0;
   if ( a2 != numStars_19999A
     && !(g_orion150 && *(uint8_t *)((uint8_t*)ships_197F9C + v5 + 100) == 1)   /* 1.50 0FF830, FF82E: sub_1E3786 */
-    && v35 < 8 && !(uint8_t)players_197F98[v35].traits[29] )
+    && v35 < 8 && !players_197F98[v35].traits[29] )
   {
     LOWORD(v9) = IsEvent9Active_233FA();
     if ( (_WORD)v9 )
@@ -1963,7 +1963,7 @@ LABEL_35:
     goto LABEL_36;
   }
   UnassignLeader_944A3(v19, a2);
-  if ( (int8_t)leaderTable_1930DC[v19].eta > 0 )
+  if ( leaderTable_1930DC[v19].eta > 0 )
     goto LABEL_12;
   if ( players_197F98[*(char *)(v2 + 99)].techs[179] == 3 )
   {

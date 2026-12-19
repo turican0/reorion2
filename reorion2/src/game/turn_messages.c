@@ -643,7 +643,7 @@ char sub_EF6F0(_BYTE *a1)
     if ( v2 != -1 )
     {
       v3 = &colonies_192B18[v2];
-      if ( (int8_t)v3->owner == currentPlayer_19999C )
+      if ( v3->owner == currentPlayer_19999C )
       {
         v1 = 1;
         v4 = (uint8_t*)planets_1930D4 + 17 * v3->planet;

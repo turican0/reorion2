@@ -109,7 +109,7 @@ _BOOL1 StarHasContactedColony_78F4B( int a1)
     {
       v5 = planets_1930D4[v4].colony;
       if ( v5 > -1 )
-        v2 = HasContactWith_78FB8(currentPlayer_19999C, (int8_t)colonies_192B18[v5].owner) != 0;
+        v2 = HasContactWith_78FB8(currentPlayer_19999C, colonies_192B18[v5].owner) != 0;
     }
   }
   return v2;
@@ -176,7 +176,7 @@ _BOOL1 sub_79037( int a1)
     {
       v5 = planets_1930D4[v4].colony;
       if ( v5 > -1 )
-        v2 = (int8_t)colonies_192B18[v5].owner != currentPlayer_19999C;
+        v2 = colonies_192B18[v5].owner != currentPlayer_19999C;
     }
   }
   return v2;
@@ -849,10 +849,10 @@ int sub_79979( int a1)
     if ( v4 > -1 )
     {
       v5 = planets_1930D4[v4].colony;
-      if ( v5 > -1 && !v6[(int8_t)colonies_192B18[v5].owner] )
+      if ( v5 > -1 && !v6[colonies_192B18[v5].owner] )
       {
         ++v2;
-        v6[(int8_t)colonies_192B18[v5].owner] = 1;
+        v6[colonies_192B18[v5].owner] = 1;
       }
     }
     if ( ++v3 >= 5 )
@@ -1042,7 +1042,7 @@ _BOOL1 sub_79C1D( int a1)
   {
     v2 = planets_1930D4[a1].colony;
     if ( v2 != -1 )
-      return colonies_192B18[v2].isOutpost != 0;
+      return (uint8_t)colonies_192B18[v2].isOutpost != 0;
   }
   return v1;
 }
@@ -1180,7 +1180,7 @@ _BOOL1 sub_79D86(int a1, int a2)
     {
       v6 = planets_1930D4[v5].colony;
       if ( v6 > -1 )
-        v3 = colonies_192B18[v6].isOutpost != 0;
+        v3 = (uint8_t)colonies_192B18[v6].isOutpost != 0;
     }
   }
   return v3;
@@ -1212,7 +1212,7 @@ _BOOL1 IsPlayerOmniscient_79E06( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  return GetPlayerSeeAllFlag_94877(a1) || (uint8_t)players_197F98[v1].traits[27];
+  return GetPlayerSeeAllFlag_94877(a1) || players_197F98[v1].traits[27];
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 
@@ -1254,7 +1254,7 @@ int sub_79E8D( int a1)
     {
       for ( j = 0; (int16_t)j < numPlayers_199998; ++j )
       {
-        if ( players_197F98[(int16_t)j].homePlayerId == v6 )
+        if ( (uint16_t)players_197F98[(int16_t)j].homePlayerId == v6 )
           v2 = j;
       }
     }
@@ -1460,7 +1460,7 @@ _BOOL1 sub_7A133( int a1)
       v6 = planets_1930D4[v5].colony;
       if ( v6 != -1 )
       {
-        if ( colonies_192B18[v6].isOutpost )
+        if ( (uint8_t)colonies_192B18[v6].isOutpost )
           ++v2;
         else
           ++v4;
@@ -1489,7 +1489,7 @@ int GetStarDisplayOwner_7A1A8( int a1, int a2)
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = -1;
-  v4 = GetPlayerSeeAllFlag_94877(a2) || (uint8_t)players_197F98[a2].traits[27];
+  v4 = GetPlayerSeeAllFlag_94877(a2) || players_197F98[a2].traits[27];
   sub_799F7(a1, (int)v9, &v10, !v4);
   if ( (int16_t)v9[currentPlayer_19999C] <= 0 )
   {

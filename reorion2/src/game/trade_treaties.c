@@ -771,7 +771,7 @@ int sub_10208A()
   for ( j = 0; j < numPlayers_199998; ++j )
   {
     v6 = &players_197F98[j];
-    v20[j + 700] = (int16_t)v6->totalPop + (g_orion150 ? (int16_t)v6->settlersFreighted : 0);   /* 1.50 102171: sub_1E511C */
+    v20[j + 700] = v6->totalPop + (g_orion150 ? v6->settlersFreighted : 0);   /* 1.50 102171: sub_1E511C */
     v20[j + 350] = v21[j];
     v19[j] = *(_DWORD *)(((int)(intptr_t)v6) + 548);
     while ( v20[j + 700] / (unsigned int)(uint16_t)v23 > 0xFA )

@@ -1757,7 +1757,7 @@ LABEL_22:
           {
             v16 += *(uint16_t *)((char *)off_183554 + 2 * (_DWORD)v7 + v0);
           }
-          else if ( (int8_t)colonies_192B18[v8].owner == v19 )
+          else if ( colonies_192B18[v8].owner == v19 )
           {
             ++v14;
             v15 += *(uint16_t *)((char *)off_183554 + 2 * (_DWORD)v7 + v0);
@@ -3038,7 +3038,7 @@ void sub_D3D34(int a1, int a2)
       *v53 = v55;
       v53[1] = sub_E0C1D((char *)v50, v55);
       v44 = (uint8_t*)players_197F98 + 3753 * *v53;
-      if ( !*(_BYTE *)(v44 + 2225) || !(uint8_t)players_197F98[(char)*v50].traits[18] )
+      if ( !*(_BYTE *)(v44 + 2225) || !players_197F98[(char)*v50].traits[18] )
         v53[2] = 1;
       if ( !*(_BYTE *)(v44 + 2230) )
         v53[4] = 1;
@@ -3218,16 +3218,16 @@ LABEL_136:
   while ( v76 > colonies_192B18 )
   {
     --v76;
-    v75 = (int8_t)v76->owner;
+    v75 = v76->owner;
     if ( v75 != -1 )
     {
       v77 = dword_1AA204;
       ++*(_WORD *)(58 * v75 + dword_1AA204);
       v69 = (uint8_t*)stars_19306C;
-      v75 = (int)stars_19306C[planets_1930D4[v76->planet].star].blockaded >> (int8_t)v76->owner;
+      v75 = (int)stars_19306C[planets_1930D4[v76->planet].star].blockaded >> v76->owner;
       if ( (v75 & 1) != 0 )
       {
-        v75 = 58 * (int8_t)v76->owner;
+        v75 = 58 * v76->owner;
         ++*(_WORD *)(v75 + v77 + 4);
       }
     }
@@ -3409,7 +3409,7 @@ LABEL_136:
         v110 = planets_1930D4[(int16_t)v111].colony;
         if ( v110 != -1 )
         {
-          v109 = (int8_t)colonies_192B18[v110].owner;
+          v109 = colonies_192B18[v110].owner;
           v110 = (int)off_183554 + 720 * v109 + 2 * (int16_t)v111;
           LOWORD(v110) = *(_WORD *)v110;
           *(_WORD *)(dword_1AA1BC + 16 * (int16_t)v111 + 2 * v109) = v110;
@@ -3476,7 +3476,7 @@ LABEL_136:
               v123 = planets_1930D4[v122].colony;
               if ( v123 != -1 )
               {
-                v124 = 2 * (int8_t)colonies_192B18[v123].owner;
+                v124 = 2 * colonies_192B18[v123].owner;
                 v125 = v124 + 16 * (int16_t)v115;
                 v207 = *(int16_t *)((char *)v145 + v125);
                 v206 = 16 * v122;
@@ -3723,7 +3723,7 @@ int sub_D5795()
   while ( v0 > colonies_192B18 )
   {
     --v0;
-    if ( (int8_t)v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !(int8_t)v0->isOutpost )
+    if ( v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !v0->isOutpost )
     {
       *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (int)(v0 - colonies_192B18);
       if ( (uint8_t)IsColonyBlockaded_DF8C1((int)(intptr_t)v0) )
@@ -3847,9 +3847,9 @@ int16_t sub_D58D4( int a1)
       if ( *(_BYTE *)(dword_1AA21C + 415) == 3 && !v3->buildings[30] )
         v12 = 10;
     }
-    if ( players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2 != 3 )
+    if ( (int8_t)players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2 != 3 )
     {
-      if ( (unsigned int)(players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2) <= 1 )
+      if ( (unsigned int)((int8_t)players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2) <= 1 )
       {
         if ( *(_BYTE *)(dword_1AA21C + 382) == 3 && !v3->buildings[22] && !v3->buildings[2] )
           v9[22] = 37;
@@ -3863,12 +3863,12 @@ int16_t sub_D58D4( int a1)
     }
     if ( *(_BYTE *)(dword_1AA21C + 340) == 3 && !v3->buildings[15] )
       v9[15] = 30;
-    if ( (int16_t)v3->pollution >= 5 && !v2[12] )
+    if ( v3->pollution >= 5 && !v2[12] )
     {
       if ( *(_BYTE *)(dword_1AA21C + 329) == 3 && !v3->buildings[13] )
-        v9[13] = ISqrt_134C92((int16_t)v3->pollution) + 8;
+        v9[13] = ISqrt_134C92(v3->pollution) + 8;
       if ( *(_BYTE *)(dword_1AA21C + 298) == 3 && !v3->buildings[5] )
-        v9[5] = ISqrt_134C92((int16_t)v3->pollution) + 8;
+        v9[5] = ISqrt_134C92(v3->pollution) + 8;
       if ( *(_BYTE *)(dword_1AA21C + 421) == 3 && !v3->buildings[32] )
         v14 = 10;
     }
@@ -4027,7 +4027,7 @@ void sub_D5E19()
     v1 = 2 * (*(_DWORD *)&v0[3 * *v0 - 1] + (uint8_t)byte_D575C[(uint8_t)difficulty_199CB0]);
     v7 = Random_1247A0(0x384u) <= v1;
     if ( *(int16_t *)(58 * word_1AA234 + dword_1AA204) < 2
-      || (int)Random_1247A0((int16_t)players_197F98[word_1AA234].totalPop) <= 8 )
+      || (int)Random_1247A0(players_197F98[word_1AA234].totalPop) <= 8 )
     {
       v7 = 0;
     }
@@ -4113,7 +4113,7 @@ void sub_D5FE1(uint8_t *a1)
       if ( 2 * v4 < (uint8_t)v2[10] )
       {
         v10 = &players_197F98[*v2];
-        if ( (uint8_t)v10->traits[18] )
+        if ( v10->traits[18] )
         {
           if ( v10->surplusFood >= 0 )
             a1[12] = 1;
@@ -4150,7 +4150,7 @@ void sub_D5FE1(uint8_t *a1)
     *(_BYTE *)(v5 + 1) &= ~2u;
 LABEL_12:
     v8 = *(_DWORD *)v5 & 0xF;
-    if ( v8 < 8 && !(uint8_t)players_197F98[v8].traits[23] )
+    if ( v8 < 8 && !players_197F98[v8].traits[23] )
     {
       if ( (*(_BYTE *)(v5 + 1) & 4) == 0 || (v9 = v2[303], (uint8_t)v9 >= 2u) && (uint8_t)v9 <= 3u )
         ++v4;
@@ -4583,7 +4583,7 @@ int sub_D682A(uint8_t *a1, _DWORD *a2)
     v5 = sub_DDFD3((char *)(361 * *a1 + (uint8_t*)colonies_192B18), (int)a2, 1);
     v6 = v4 - v5;
     result = v6;
-    if ( a1[7] < (int16_t)colonies_192B18[*a1].pollution )
+    if ( a1[7] < colonies_192B18[*a1].pollution )
       return v6 + 1000;
   }
   else
@@ -4655,12 +4655,12 @@ void sub_D6A00(uint8_t *a1)
   int v5; // edx
 
   v2 = &colonies_192B18[*a1];
-  v3 = (int16_t)v2->pollution;
+  v3 = v2->pollution;
   *(_WORD *)(((int)(intptr_t)v2) + 4 * a1[4] + 12) &= 0xFE7Fu;
   *(_BYTE *)(((int)(intptr_t)v2) + 4 * a1[4]++ + 13) |= 2u;
   ++a1[1];
   RecalculateColony_E1D59((char *)((int)(intptr_t)v2));
-  if ( (int16_t)v2->pollution < v3 )
+  if ( v2->pollution < v3 )
   {
     dword_1AA224 = 361 * *a1 + (uint8_t*)colonies_192B18;
     v4 = a1[4];
@@ -4668,7 +4668,7 @@ void sub_D6A00(uint8_t *a1)
     dword_1AA228 = (int)a1;
     qsort(dword_1AA224 + 12 + 4 * v4, v5, 4, sub_D68CB);   /* vlna 84: komparator z asm */
   }
-  if ( a1[1] >= (uint8_t)v2->maxFarms || a1[4] >= v2->population )
+  if ( a1[1] >= v2->maxFarms || a1[4] >= v2->population )
     *((_WORD *)a1 + 4) = -32767;
   else
     *((_WORD *)a1 + 4) = sub_D682A(a1, (_DWORD *)((uint8_t*)colonies_192B18 + 361 * *a1 + 12 + 4 * a1[4]));
@@ -4720,7 +4720,7 @@ void sub_D6AD4()
       v2 = &colonies_192B18[*v1];
       v1[4] = v1[3];
       v1[5] = v1[6];
-      if ( v1[4] < v1[5] && v1[1] < (uint8_t)v2->maxFarms && v2->foodPerFarmer )
+      if ( v1[4] < v1[5] && v1[1] < v2->maxFarms && v2->foodPerFarmer )
       {
         v3 = v1[5];
         v4 = v1[4];
@@ -4788,7 +4788,7 @@ void sub_D6AD4()
         v14 = (uint8_t *)v16[v8];
         sub_D6A00(v14);
         UpdateColony_E2A70(*v14, v0);
-        if ( v14[4] >= v14[5] || v14[1] >= (uint8_t)colonies_192B18[*v14].maxFarms )
+        if ( v14[4] >= v14[5] || v14[1] >= colonies_192B18[*v14].maxFarms )
           memmove(&v16[v8], &v16[v8 + 1], 4 * (--v0 - v8));
       }
     }
@@ -5383,7 +5383,7 @@ LABEL_11:
     while ( v6 > colonies_192B18 )
     {
       --v6;
-      if ( (int8_t)v6->owner == word_1AA24C && (uint16_t)v6->buildQueue[0] == 11 )
+      if ( v6->owner == word_1AA24C && (uint16_t)v6->buildQueue[0] == 11 )
       {
         v10 = planets_1930D4[v6->planet].star;
         v11 = 0;
@@ -5473,7 +5473,7 @@ LABEL_22:
   while ( (uint8_t*)colonies_192B18 < (unsigned int)((char *)v22) )
   {
     --v22;
-    if ( (int8_t)v22->owner == word_1AA24C )
+    if ( v22->owner == word_1AA24C )
     {
       v9 = 17 * v22->planet;
       LOWORD(v9) = *(uint8_t *)((uint8_t*)planets_1930D4 + v9 + 2);
@@ -6717,7 +6717,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
       if ( v9 < v17 )
         v9 = v17;
     }
-    v46 = *(_DWORD *)(40 * word_1AA24C + dword_1AA208 + 2560 * v54 + 320 * (int8_t)colonies_192B18[a1].owner + 4 * a3);
+    v46 = *(_DWORD *)(40 * word_1AA24C + dword_1AA208 + 2560 * v54 + 320 * colonies_192B18[a1].owner + 4 * a3);
     v45 = 0;
     v42 = 0;
     v44 = 0;
@@ -8793,7 +8793,7 @@ void sub_DB257()
   {
     v1 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v0);
     v2 = *v1;
-    if ( v2 != -1 && (int8_t)colonies_192B18[v2].owner == *(char *)(dword_1AA248 + 1994) )
+    if ( v2 != -1 && colonies_192B18[v2].owner == *(char *)(dword_1AA248 + 1994) )
     {
       v3 = (int8_t)players_197F98[word_1AA24C].unknown1420[18];
       if ( *(int16_t *)(146 * word_1AA24C + dword_1AA1C8 + 2 * v3) != -1 )
@@ -9058,7 +9058,7 @@ int sub_DB6D2(int a1, int a2)
       {
         v11 = &players_197F98[v9];
         v12 = 4 * v9;
-        if ( (uint8_t)v11->traits[26] )
+        if ( v11->traits[26] )
         {
           v13 = *(_DWORD *)&v22[12 * v10 + 4];
           v22[12 * v10 + 2] = 1;
@@ -9326,7 +9326,7 @@ void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6)
 {
   *a4 = -1;
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( dword_1AA1C8 && ((uint8_t)players_197F98[a1].traits[29] || !IsEvent9Active_233FA()) )
+  if ( dword_1AA1C8 && (players_197F98[a1].traits[29] || !IsEvent9Active_233FA()) )
     sub_DBB9F(a1, a2, a3, (int8_t)players_197F98[a1].unknown1420[18], a4, a5, a6);
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -9350,7 +9350,7 @@ void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5)
 
   v12 = a4;
   *a5 = -1;
-  if ( (uint8_t)players_197F98[a1].traits[29] || !IsEvent9Active_233FA() )
+  if ( players_197F98[a1].traits[29] || !IsEvent9Active_233FA() )
   {
     v10 = 320 * a1;
     v13 = 40 * a2;

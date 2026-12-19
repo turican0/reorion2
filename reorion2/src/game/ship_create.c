@@ -97,7 +97,7 @@ int CalcShipCombatRatings_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4)
     v9 = 3753 * v8->owner;
     LOWORD(v9) = *(char *)((uint8_t*)players_197F98 + v9 + 2213);
     v17 += v9;
-    v18 = players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + (int16_t)v18;   /* 1.50 54F62: nop */
+    v18 = (int8_t)players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + (int16_t)v18;   /* 1.50 54F62: nop */
     v10 = 3753 * v8->owner;
     LOWORD(v10) = *(char *)((uint8_t*)players_197F98 + v10 + 2214);
     v19 += v10;
@@ -108,7 +108,7 @@ int CalcShipCombatRatings_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4)
     }
     else if ( g_orion150 && byte_199CB4 == 1 )
       v17 += 10 * (GetBestDrive_56726(v8->owner) - 1) + word_180036[18 * (int8_t)v8->design.size];
-    else if ( (uint8_t)players_197F98[v8->owner].traits[29] )
+    else if ( players_197F98[v8->owner].traits[29] )
       v17 += 20;
   }
   *v15 = v17;
@@ -2229,7 +2229,7 @@ int16_t GetPlayerDriveSpeed_57597( int a1)
   if ( a1 < 8 )
   {
     result = driveSpeedTable_17FE9C[23 * (int16_t)GetBestDrive_56726(a1)];
-    if ( (uint8_t)players_197F98[a1].traits[29] )
+    if ( players_197F98[a1].traits[29] )
       result += g_orion150 ? *Hook150_Eseg(0x23DD63) : 2;   /* 1.50 0575C7: sub_1E043F */
   }
   return result;
@@ -2247,7 +2247,7 @@ int16_t GetDriveSpeed_575D6( int a1, int a2)
   if ( a1 >= 8 )
     return a2 > 0;
   result = driveSpeedTable_17FE9C[23 * a2];
-  if ( (uint8_t)players_197F98[a1].traits[29] )
+  if ( players_197F98[a1].traits[29] )
     result += g_orion150 ? *Hook150_Eseg(0x23DD63) : 2;   /* 1.50 0575FD: sub_1E043F */
   return result;
 }

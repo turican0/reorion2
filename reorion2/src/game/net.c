@@ -1464,7 +1464,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
     v34 = (v29 - v31 + 30719) / 30720;
     v18 = 2;
     v19 = &v34;
-    v20 = (int16_t)players_197F98[(int16_t)v28].networkPlayerId;
+    v20 = players_197F98[(int16_t)v28].networkPlayerId;
     v17 = 46;
     for ( i = v31; ; i += 30720 )
     {
@@ -1483,14 +1483,14 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
       while ( v23 );
       v18 = (uint16_t)v22;
       v19 = (int *)i;
-      v20 = (int16_t)players_197F98[(int16_t)v28].networkPlayerId;
+      v20 = players_197F98[(int16_t)v28].networkPlayerId;
       v17 = 47;
     }
   }
   else
   {
     v17 = 16;
-    NetSendMessage_F6816((int16_t)players_197F98[(int16_t)v28].networkPlayerId, 16, (int)v31, (_WORD)v29 - (_WORD)v31);
+    NetSendMessage_F6816(players_197F98[(int16_t)v28].networkPlayerId, 16, (int)v31, (_WORD)v29 - (_WORD)v31);
   }
   return ReleaseBlock_1113CC(mainPool_192ED4, v17);
 }
@@ -1800,7 +1800,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
     v32 = (v28 - v29 + 30719) / 30720;
     v17 = 2;
     v18 = &v32;
-    v19 = (int16_t)players_197F98[(int16_t)v27].networkPlayerId;
+    v19 = players_197F98[(int16_t)v27].networkPlayerId;
     v16 = 52;
     for ( i = v29; ; i += 30720 )
     {
@@ -1819,14 +1819,14 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
       while ( v22 );
       v17 = (uint16_t)v21;
       v18 = (int *)i;
-      v19 = (int16_t)players_197F98[(int16_t)v27].networkPlayerId;
+      v19 = players_197F98[(int16_t)v27].networkPlayerId;
       v16 = 53;
     }
   }
   else
   {
     v16 = 18;
-    NetSendMessage_F6816((int16_t)players_197F98[(int16_t)v27].networkPlayerId, 18, (int)v29, (_WORD)v28 - (_WORD)v29);
+    NetSendMessage_F6816(players_197F98[(int16_t)v27].networkPlayerId, 18, (int)v29, (_WORD)v28 - (_WORD)v29);
   }
   ReleaseBlock_1113CC(mainPool_192ED4, v16);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xF72CB je epilog funkce */
@@ -2419,7 +2419,7 @@ int sub_FA104(int a1)
   int v2; // [esp+0h] [ebp-4h] BYREF
 
   v2 = a1;
-  return NetSendMessage_F6816((int16_t)players_197F98[(int8_t)colonies_192B18[a1].owner].networkPlayerId, 35, (int)&v2, 4u);
+  return NetSendMessage_F6816(players_197F98[colonies_192B18[a1].owner].networkPlayerId, 35, (int)&v2, 4u);
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -2671,7 +2671,7 @@ int sub_FA3F6( int a1)
     audienceRequests_1AB069 &= v1;
     byte_1AB066 = 0;
     /* wave 184: FA492 jmp FA383 */
-    return NetSendMessage_F6816((int16_t)players_197F98[a1].networkPlayerId, 28,
+    return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 28,
                      (int)(intptr_t)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C), 3753);
   }
   else
@@ -2687,7 +2687,7 @@ int sub_FA3F6( int a1)
       v4[--v2 + 3753] = *(_BYTE *)((uint8_t*)stars_19306C + v3 + currentPlayer_19999C + 103);
     }
   }
-  return NetSendMessage_F6816((int16_t)players_197F98[a1].networkPlayerId, 27, (int)(intptr_t)v4, 0xEF1);   /* wave 184: FA51C jmp FA383 */
+  return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 27, (int)(intptr_t)v4, 0xEF1);   /* wave 184: FA51C jmp FA383 */
 }
 // 19306C: using guessed type int stars_19306C;
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -2743,7 +2743,7 @@ char sub_FA556()
   if ( (uint8_t)gameMode_199F3A >= 2u && (uint8_t)gameMode_199F3A <= 3u )
   {
     netState_1AB03F = 4;
-    v0 = (int16_t)players_197F98[byte_1AB04A].networkPlayerId;
+    v0 = players_197F98[byte_1AB04A].networkPlayerId;
     byte_1AB04A = -1;
     if ( v0 != -1 )
       LOBYTE(v0) = NetSendMessage_F6816(v0, 31, 0, 0);
@@ -2842,7 +2842,7 @@ void sub_FA623(int a1, int16_t *a2)
   byte_1AB054 &= v3;
   audienceRequests_1AB069 &= v3;
   v4 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
-  v5 = (int16_t)players_197F98[a1].networkPlayerId;
+  v5 = players_197F98[a1].networkPlayerId;
   byte_1AB066 = 0;
   v6 = NetSendMessage_F6816(v5, 28, v4, 0xEA9u);
   while ( netState_1AB03F == 41 || netState_1AB03F == 46 )
@@ -2901,7 +2901,7 @@ void sub_FA728( int a1)
   v1 = ~(1 << a1);
   byte_1AB054 &= v1;
   audienceRequests_1AB069 &= v1;
-  NetSendMessage_F6816((int16_t)players_197F98[a1].networkPlayerId, 29, 0, 0);   /* wave 184: FA76F jmp FA598 */
+  NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 29, 0, 0);   /* wave 184: FA76F jmp FA598 */
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
 // 19999C: using guessed type int16_t currentPlayer_19999C;
@@ -3035,7 +3035,7 @@ void sub_FA8A2(int a1, char *a2)
   char *v5; // eax
   char v6; // cl
 
-  if ( word_1AB09C == players_197F98[a1].networkPlayerId )
+  if ( word_1AB09C == (uint16_t)players_197F98[a1].networkPlayerId )
     word_1AB09C = -1;
   sub_FEC20(a1, 3753 * a1);
   v3 = numStars_19999A;
@@ -4341,7 +4341,7 @@ int sub_FBFE2(int a1, int a2, int a3, int a4)
     if ( byte_1AAF88[0] != -1 )
     {
       a4 = 0;
-      v8 = (int16_t)players_197F98[byte_1AAF88[0]].networkPlayerId;
+      v8 = players_197F98[byte_1AAF88[0]].networkPlayerId;
       netState_1AB03F = 10;
       v9 = NetSendMessage_F6816(v8, 12, 0, 0);
       while ( netState_1AB03F == 10 )
@@ -4993,9 +4993,9 @@ LABEL_73:
               {
                 if ( v5 <= 2 )
                 {
-                  if ( players_197F98[a1].traits[4] >= 0 )
+                  if ( (int8_t)players_197F98[a1].traits[4] >= 0 )
                   {
-                    v14 = players_197F98[a1].traits[4] <= 0;   /* wave 184: FCC68 signed (jle) */
+                    v14 = (int8_t)players_197F98[a1].traits[4] <= 0;   /* wave 184: FCC68 signed (jle) */
 LABEL_117:
                     if ( v14 )
                       goto LABEL_137;
@@ -5003,9 +5003,9 @@ LABEL_117:
                 }
                 else if ( v5 < 4 )
                 {
-                  if ( players_197F98[a1].traits[5] >= 0 )
+                  if ( (int8_t)players_197F98[a1].traits[5] >= 0 )
                   {
-                    if ( players_197F98[a1].traits[5] <= 0 )
+                    if ( (int8_t)players_197F98[a1].traits[5] <= 0 )
                       goto LABEL_137;
                     goto LABEL_108;
                   }
@@ -5014,15 +5014,15 @@ LABEL_117:
                 {
                   if ( v5 <= 4 )
                   {
-                    if ( players_197F98[a1].traits[3] > 0 )
+                    if ( (int8_t)players_197F98[a1].traits[3] > 0 )
                       v6 = 100;
-                    if ( (uint8_t)players_197F98[a1].traits[23] )
+                    if ( players_197F98[a1].traits[23] )
                       goto LABEL_136;
                     goto LABEL_137;
                   }
                   if ( v5 != 6 )
                     goto LABEL_137;
-                  if ( (uint8_t)players_197F98[a1].traits[13] )
+                  if ( players_197F98[a1].traits[13] )
                     v6 = 20;
                   v26 = 3753 * a1;
                   if ( *(char *)(v26 + (uint8_t*)players_197F98 + 2208) >= 0 )
@@ -5038,15 +5038,15 @@ LABEL_118:
               }
               if ( v5 )
               {
-                v13 = players_197F98[a1].traits[3] < 0;
+                v13 = (int8_t)players_197F98[a1].traits[3] < 0;
 LABEL_109:
                 if ( !v13 )
                   goto LABEL_137;
                 goto LABEL_118;
               }
-              if ( players_197F98[a1].traits[2] >= 0 )
+              if ( (int8_t)players_197F98[a1].traits[2] >= 0 )
               {
-                if ( players_197F98[a1].traits[2] > 0 )
+                if ( (int8_t)players_197F98[a1].traits[2] > 0 )
                   v6 = 10;
               }
               else
@@ -5054,18 +5054,18 @@ LABEL_109:
                 v6 = 100;
               }
               v12 = &players_197F98[a1];
-              if ( (uint8_t)v12->traits[18] )
+              if ( v12->traits[18] )
                 goto LABEL_136;
-              if ( !(uint8_t)v12->traits[17] )
+              if ( !v12->traits[17] )
                 goto LABEL_137;
             }
             else
             {
               if ( v5 <= 0xC )
               {
-                if ( (uint8_t)players_197F98[a1].traits[9] )
+                if ( players_197F98[a1].traits[9] )
                   v6 = 50;
-                if ( players_197F98[a1].traits[0] / 2 != 2 )
+                if ( (int8_t)players_197F98[a1].traits[0] / 2 != 2 )
                   goto LABEL_137;
                 goto LABEL_123;
               }
@@ -5073,7 +5073,7 @@ LABEL_109:
               {
                 if ( v5 <= 0x1B )
                 {
-                  v14 = players_197F98[a1].traits[7] <= 0;   /* wave 184: FCD29 signed (jle) */
+                  v14 = (int8_t)players_197F98[a1].traits[7] <= 0;   /* wave 184: FCD29 signed (jle) */
                 }
                 else
                 {
@@ -5081,11 +5081,11 @@ LABEL_109:
                   {
                     if ( v5 <= 0x25 )
                     {
-                      if ( !(uint8_t)players_197F98[a1].traits[28] )
+                      if ( !players_197F98[a1].traits[28] )
                         goto LABEL_137;
                       goto LABEL_136;
                     }
-                    if ( v5 == 40 && players_197F98[a1].traits[0] / 2 == 3 )
+                    if ( v5 == 40 && (int8_t)players_197F98[a1].traits[0] / 2 == 3 )
 LABEL_136:
                       v6 = 1;
 LABEL_137:
@@ -5093,7 +5093,7 @@ LABEL_137:
                       goto LABEL_145;
                     if ( a2 <= 5u )
                     {
-                      if ( !(uint8_t)players_197F98[a1].traits[25] )
+                      if ( !players_197F98[a1].traits[25] )
                         goto LABEL_145;
                     }
                     else
@@ -5101,9 +5101,9 @@ LABEL_137:
                       if ( a2 != 131 )
                         goto LABEL_145;
                       v15 = &players_197F98[a1];
-                      if ( !(uint8_t)v15->traits[11] )
+                      if ( !v15->traits[11] )
                       {
-                        if ( (uint8_t)v15->traits[10] )
+                        if ( v15->traits[10] )
                           v6 = 50;
 LABEL_145:
                         if ( players_197F98[a1].objective == 100 )
@@ -5229,7 +5229,7 @@ LABEL_212:
                   }
                   if ( v5 != 28 )
                     goto LABEL_137;
-                  v14 = players_197F98[a1].traits[6] <= 0;   /* wave 184: FCCEF signed (jle) */
+                  v14 = (int8_t)players_197F98[a1].traits[6] <= 0;   /* wave 184: FCCEF signed (jle) */
                 }
                 goto LABEL_117;
               }
@@ -5239,16 +5239,16 @@ LABEL_212:
                 {
                   if ( v5 != 25 )
                     goto LABEL_137;
-                  v13 = players_197F98[a1].traits[7] < 0;
+                  v13 = (int8_t)players_197F98[a1].traits[7] < 0;
                   goto LABEL_109;
                 }
-                if ( players_197F98[a1].traits[6] >= 0 )
+                if ( (int8_t)players_197F98[a1].traits[6] >= 0 )
                   goto LABEL_137;
 LABEL_123:
                 v6 = 50;
                 goto LABEL_137;
               }
-              if ( v5 != 16 || players_197F98[a1].traits[8] >= 0 )
+              if ( v5 != 16 || (int8_t)players_197F98[a1].traits[8] >= 0 )
                 goto LABEL_137;
             }
 LABEL_108:
@@ -5994,7 +5994,7 @@ char sub_FDB01( int a1, int a2)
         return 0;
       v29 = (int16_t)--a2;
     }
-    while ( stars_19306C[(int16_t)a2].colonizePlayer != v21
+    while ( (int8_t)stars_19306C[(int16_t)a2].colonizePlayer != v21
          || (uint16_t)GetBit_1276F0((int)&unk_1AB504, v29) );
     v25 = v21;
     v2 = sub_FDA3F(v21, v29);
@@ -6195,7 +6195,7 @@ char sub_FDF93( int a1, int a2)
       return 0;
     --v3;
   }
-  while ( (int8_t)v3->owner != v2 || (int8_t)v3->isOutpost || v3->buildQueue[0] != -1 );
+  while ( v3->owner != v2 || v3->isOutpost || v3->buildQueue[0] != -1 );
   if ( (_BYTE)a1 )
   {
     nullsub_5(a1);

@@ -1379,7 +1379,7 @@ void DrawSelectedColonyInfo_C3B3C()
     do
     {
       v5 = (int16_t)v4++;
-      v0 += (uint16_t)colonies_192B18[word_182AB7].popGrowth[v5];
+      v0 += colonies_192B18[word_182AB7].popGrowth[v5];
     }
     while ( (int16_t)v4 < 10 );
     sub_BC972(word_182AB7, -1, -1, -1, -1, -1);
@@ -2110,7 +2110,7 @@ int sub_C48EF( int a1, int a2)
   LOWORD(a2) = *(char *)(v3 + currentPlayer_19999C + 23);
   if ( *(char *)(v3 + currentPlayer_19999C + 23) == -1
     || (v4 = planets_1930D4[*(char *)(v3 + currentPlayer_19999C + 23)].colony, v4 == -1)
-    || colonies_192B18[v4].owner )
+    || (uint8_t)colonies_192B18[v4].owner )
   {
     for ( i = 0; i < 5; ++i )
     {
@@ -2119,7 +2119,7 @@ int sub_C48EF( int a1, int a2)
       if ( (int16_t)v6 != -1 )
       {
         v7 = planets_1930D4[(int16_t)v6].colony;
-        if ( v7 != -1 && (int8_t)colonies_192B18[v7].owner == currentPlayer_19999C )
+        if ( v7 != -1 && colonies_192B18[v7].owner == currentPlayer_19999C )
           a2 = v6;
       }
     }
@@ -2314,7 +2314,7 @@ int FormatPlanetSummary_C4B98(int a1, int a2, int a3)
     else
     {
       if ( v33 != -1 )
-        SetPlayerColorFont_BAF3C(v33, colonies_192B18[v5].owner);
+        SetPlayerColorFont_BAF3C(v33, (uint8_t)colonies_192B18[v5].owner);
       v9 = 361 * v5;
       v10 = *(char *)(v9 + (uint8_t*)colonies_192B18);
       v31 = 17 * a2;
@@ -2335,7 +2335,7 @@ int FormatPlanetSummary_C4B98(int a1, int a2, int a3)
     }
     else
     {
-      v20 = 3753 * (int8_t)colonies_192B18[v5].owner + (uint8_t*)players_197F98 + 21;
+      v20 = 3753 * colonies_192B18[v5].owner + (uint8_t*)players_197F98 + 21;
       v14 = (char *)GetEString_CDF5C(41);
       return sprintf(v26, v14, (char *)(intptr_t)v20, (char *)(intptr_t)v22, (char *)(intptr_t)v24, v27);
     }
@@ -2650,7 +2650,7 @@ int16_t sub_C5512( int a1)
     return word_1A0694[a1];
   for ( i = 0; i < numColonies_199996; ++i )
   {
-    if ( (int8_t)colonies_192B18[i].owner == a1 )
+    if ( colonies_192B18[i].owner == a1 )
       ++v2;
   }
   return v2;

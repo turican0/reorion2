@@ -157,7 +157,7 @@ LABEL_72:
       v2 = &players_197F98[i];
       if ( v2->objective != 100
         && !*(_BYTE *)((uint8_t*)players_197F98 + v28 + 2226)
-        && !(uint8_t)v2->traits[19]
+        && !v2->traits[19]
         && v0 != i
         && Random_1247A0(250 - 40 * (uint8_t)difficulty_199CB0) == 1 )
       {
@@ -287,7 +287,7 @@ LABEL_51:
   if ( (int)(word_180CCC[players_197F98[v0].personality] + v18) > 150 && !v20 )
   {
     v21 = sub_500CF(v0, i);   /* wave 184: the result was dropped */
-    if ( v21 < 100 && (uint16_t)players_197F98[v0].bcProduced < (uint16_t)players_197F98[i].bcProduced )
+    if ( v21 < 100 && players_197F98[v0].bcProduced < players_197F98[i].bcProduced )
     {
       v22 = (uint8_t)difficulty_199CB0 + 1;
       if ( (int)Random_1247A0(0x14u) <= v22 )
@@ -1151,13 +1151,13 @@ _DWORD *GetTradeableTechs_27094( int a1, int a2,
     {
       v10 = sub_FC845(a1, i);   /* wave 182: 0x270DD */
       v11 = v10;
-      if ( i == 42 && (uint8_t)players_197F98[a1].traits[0] )
+      if ( i == 42 && players_197F98[a1].traits[0] )
         v11 = 0;
-      if ( i == 92 && (uint8_t)players_197F98[a1].traits[0] != 2 )
+      if ( i == 92 && players_197F98[a1].traits[0] != 2 )
         v11 = 0;
-      if ( i == 65 && (uint8_t)players_197F98[a1].traits[0] != 4 )
+      if ( i == 65 && players_197F98[a1].traits[0] != 4 )
         v11 = 0;
-      if ( i == 77 && (uint8_t)players_197F98[a1].traits[0] != 6 )
+      if ( i == 77 && players_197F98[a1].traits[0] != 6 )
         v11 = 0;
       if ( !IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a1, i) )
         v11 = 0;
@@ -1638,7 +1638,7 @@ int sub_27A3D( int a1)
     }
     if ( v9 > 0 )
       v8 /= v9;
-    v11 = 100 * (int16_t)players_197F98[a1].totalPop / v31;
+    v11 = 100 * players_197F98[a1].totalPop / v31;
     v12 = 100 * v8 / v31;
     v13 = 0;
     if ( v11 < 26 || v12 < 26 )
@@ -1649,7 +1649,7 @@ int sub_27A3D( int a1)
       if ( v12 < 26 )
         v13 = v13 * (26 - v12) / 12;
     }
-    v14 = players_197F98[a1].totalPop;
+    v14 = (uint16_t)players_197F98[a1].totalPop;
     if ( v14 < 1 )
       v14 = 1;
     v15 = 0;
@@ -2077,7 +2077,7 @@ char sub_28168( int a1)
         if ( v3 > v26 )
         {
           v27 = v3 - v26;
-          if ( (uint8_t)players_197F98[(int16_t)v45].traits[25] )
+          if ( players_197F98[(int16_t)v45].traits[25] )
             v28 = 10 * v27;
           else
             v28 = 5 * v27;

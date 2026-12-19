@@ -3640,7 +3640,7 @@ LABEL_20:
   if ( a1 <= 0x1Cu )
   {
     v4 = 6;
-    if ( a3 < 8 && (uint8_t)players_197F98[a3].traits[29] )
+    if ( a3 < 8 && players_197F98[a3].traits[29] )
       v4 = 10;
     goto LABEL_29;
   }
@@ -3671,7 +3671,7 @@ LABEL_19:
     goto LABEL_7;
   }
   v4 = 10;
-  if ( a3 < 8 && (uint8_t)players_197F98[a3].traits[29] )
+  if ( a3 < 8 && players_197F98[a3].traits[29] )
     v4 = 14;
 LABEL_29:
   if ( v3 )
@@ -4569,7 +4569,7 @@ int sub_3DF8D( int a1)
   if ( a1 < 8 )
   {
     v4 = 3753 * v2;
-    LOWORD(v4) = players_197F98[v2].traits[7];
+    LOWORD(v4) = (int8_t)players_197F98[v2].traits[7];
     v3 += v4;
   }
   v5 = sub_35EAE(a1);
@@ -4601,7 +4601,7 @@ int sub_3DFE0( int a1, int a2)
     if ( a2 < 8 && v4 != -1 )
     {
       v8 = 3753 * v4;
-      LOWORD(v8) = players_197F98[v4].traits[6];
+      LOWORD(v8) = (int8_t)players_197F98[v4].traits[6];
       v6 = v7 + v8;
     }
   }
@@ -6095,7 +6095,7 @@ int sub_3FBFE(int a1)
   v9 = a1;
   v2 = (char *)&v9;
   v3 = 1004;
-  result = NetSendMessage_F6816((int16_t)players_197F98[(int16_t)a1].networkPlayerId, 1004, (int)&v9, 2u);
+  result = NetSendMessage_F6816(players_197F98[(int16_t)a1].networkPlayerId, 1004, (int)&v9, 2u);
   while ( !byte_199F16 )
   {
     if ( v1 )
@@ -6345,25 +6345,25 @@ int sub_40034(int result, int a2, int16_t *a3, int16_t *a4, int16_t *a5, int16_t
   v7 = result;
   for ( i = 0; i < a2; ++i )
   {
-    result = ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer;
+    result = (int16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer;
     if ( result != -1 )
     {
       result *= 59;
       if ( !*(_BYTE *)(result + leaders_1930DC + 55) )
       {
-        v9 = sub_3677D((uint16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
+        v9 = sub_3677D(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( v9 > *a3 )
           *a3 = v9;
-        v10 = sub_35F4D((uint16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
+        v10 = sub_35F4D(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( v10 > *a4 )
           *a4 = v10;
-        v11 = sub_3607A((uint16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
+        v11 = sub_3607A(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( v11 > *a5 )
           *a5 = v11;
-        v12 = sub_367AE((uint16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
+        v12 = sub_367AE(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( v12 > *a6 )
           *a6 = v12;
-        result = sub_367DF((uint16_t)ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
+        result = sub_367DF(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( (int16_t)result > *a7 )
           *a7 = result;
       }

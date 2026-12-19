@@ -433,7 +433,7 @@ _BOOL1 sub_9A9F8( int a1)
   v1 = planets_1930D4[a1].colony;
   v2 = -1;
   if ( v1 != -1 )
-    v2 = (int8_t)colonies_192B18[v1].owner;
+    v2 = colonies_192B18[v1].owner;
   return v2 == currentPlayer_19999C;
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
@@ -512,7 +512,7 @@ _BOOL1 sub_9AAED( int a1)
     {
       v4 = planets_1930D4[v3].colony;
       if ( v4 > -1 )
-        v1 = (int8_t)colonies_192B18[v4].owner != currentPlayer_19999C;
+        v1 = colonies_192B18[v4].owner != currentPlayer_19999C;
     }
   }
   if ( !v1 )
@@ -572,7 +572,7 @@ char sub_9AC0D( int a1)
   if ( v1 <= -1 )
     return 0;
   else
-    return colonies_192B18[v1].isOutpost;
+    return (uint8_t)colonies_192B18[v1].isOutpost;
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -755,8 +755,8 @@ int sub_9AF07( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &players_197F98[a1];
-  v3 = (uint8_t)v2->traits[10];
-  v4 = (uint8_t)v2->traits[11];
+  v3 = v2->traits[10];
+  v4 = v2->traits[11];
   v5 = !v3 && !v4;
   if ( v3 && a2 == 2 || v5 && a2 == 2 || v4 && !a2 && !g_orion150 )   /* 1.50 9AF46: jmp */
     return 50;
@@ -1808,7 +1808,7 @@ LABEL_27:
     PrintCentered_1210FD(v68 + 61, v19 - 2 * v18, (int)v51);
     if ( v70 )
     {
-      v21 = (char *)(3753 * (int8_t)colonies_192B18[planets_1930D4[v54].colony].owner
+      v21 = (char *)(3753 * colonies_192B18[planets_1930D4[v54].colony].owner
                          + (uint8_t*)players_197F98
                          + 21);
     }
@@ -2374,7 +2374,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
       v25 = v6;
       if ( (int16_t)v6 != -1 )
         goto LABEL_20;
-      v6 = 17 * (int16_t)players_197F98[currentPlayer_19999C].homePlayerId;
+      v6 = 17 * players_197F98[currentPlayer_19999C].homePlayerId;
       LOWORD(v6) = *(uint8_t *)((uint8_t*)planets_1930D4 + v6 + 2);
     }
     v25 = v6;

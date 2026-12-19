@@ -402,7 +402,7 @@ int sub_B4EF6( int a1,
     v37 = a2;
     v36 = a2 + 1;
   }
-  if ( !a3 && !(_WORD)a2 && !(uint8_t)colonies_192B18[a1].maxFarms )
+  if ( !a3 && !(_WORD)a2 && !colonies_192B18[a1].maxFarms )
   {
     SetColonyFont_BB04E(3u);
     v23 = GetEString_CDF5C(387);
@@ -490,10 +490,10 @@ LABEL_39:
         if ( !(_WORD)a2 )
         {
           v17 = &colonies_192B18[a1];
-          if ( (uint8_t)v17->maxFarms != 0xFF && (int16_t)v11 < (uint8_t)v17->maxFarms )
+          if ( v17->maxFarms != 0xFF && (int16_t)v11 < v17->maxFarms )
           {
             sub_C0B09();
-            while ( (int16_t)v11 < (uint8_t)colonies_192B18[a1].maxFarms )
+            while ( (int16_t)v11 < colonies_192B18[a1].maxFarms )
             {
               v18 = sub_C0B81();
               v19 = a4 + v11 * (30 - word_182AB9);
@@ -515,8 +515,8 @@ LABEL_39:
         if ( !(_WORD)a2 )
         {
           v21 = &colonies_192B18[a1];
-          if ( (uint8_t)v21->maxFarms != 0xFF )
-            LOWORD(v11) = (uint8_t)v21->maxFarms;
+          if ( v21->maxFarms != 0xFF )
+            LOWORD(v11) = v21->maxFarms;
         }
       }
       sub_B4E64(a4, a6, v11, 30);
@@ -587,16 +587,16 @@ int sub_B53CC( int a1, int a2, int a3, int a4, int a5)
   v18 = *(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2;
   v7 = abs16(v18);
   v20 = v7;
-  if ( players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0] >= 6 )
+  if ( (int8_t)players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0] >= 6 )
     v20 = v7 - abs16(*(char *)(v16 + (uint8_t*)colonies_192B18 + 7) / 2);
   if ( !a5 )
   {
-    v8 = sub_BBB8A(players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0]);   /* wave 182 */
+    v8 = sub_BBB8A((int8_t)players_197F98[*(char *)(v16 + (uint8_t*)colonies_192B18)].traits[0]);   /* wave 182 */
     v6 = a2 + 30;
     FlicDraw_12A478(a2, a3 - 1, v8);
   }
   sub_B4E64(v6, a4, v20, 30);
-  result = 3753 * (int8_t)colonies_192B18[a1].owner;
+  result = 3753 * colonies_192B18[a1].owner;
   if ( *(char *)((uint8_t*)players_197F98 + result + 2207) < 6 )
   {
     v10 = 0;
@@ -757,8 +757,8 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   {
     if ( a2 != 1 )
       goto LABEL_8;
-    LOWORD(v64) = (int16_t)colonies_192B18[v58].pollution / 10;
-    v11 = (int16_t)colonies_192B18[v58].pollution;
+    LOWORD(v64) = colonies_192B18[v58].pollution / 10;
+    v11 = colonies_192B18[v58].pollution;
   }
   else
   {

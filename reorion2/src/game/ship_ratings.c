@@ -13,7 +13,7 @@ int16_t GetPlayerComputerRating_5EB39( int a1)
   v2 = a1;
   result = word_17FE00[11 * (int16_t)GetBestComputer_5680D(a1)];
   if ( a1 < 8 )
-    result += players_197F98[v2].traits[7];
+    result += (int8_t)players_197F98[v2].traits[7];
   return result;
 }
 // 17FE00: using guessed type int16_t word_17FE00[];
@@ -63,7 +63,7 @@ int sub_5EB72( int a1, int a2, int a3)
   {
     v3 = word_17FE00[11 * (int16_t)GetBestComputer_5680D(a2)];
     if ( a2 < 8 )
-      v3 += players_197F98[a2].traits[7];
+      v3 += (int8_t)players_197F98[a2].traits[7];
     v30 = v3 + 100 - sub_5EAE9(v23);
     if ( v30 < 10 )
       v30 = 10;
@@ -291,7 +291,7 @@ unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
     if ( v6 < 8 )
     {
       HIWORD(v7) = HIWORD(players_197F98);
-      LOWORD(v7) = players_197F98[v6].traits[7];
+      LOWORD(v7) = (int8_t)players_197F98[v6].traits[7];
       a2 += v7;
     }
     v33 = a2;
@@ -721,13 +721,13 @@ int sub_5F747( int a1, int a2)
   v4 = 0;
   if ( (int8_t)v3->buildings[26] )
   {
-    v5 = sub_5F524((int8_t)v3->owner, a2);   /* wave 182: result was dropped */
+    v5 = sub_5F524(v3->owner, a2);   /* wave 182: result was dropped */
     v4 = v5;
   }
   v6 = &colonies_192B18[a1];
   if ( (int8_t)v6->buildings[27] )
   {
-    v7 = sub_5F5A3((int8_t)v6->owner, a2);   /* wave 182: result was dropped */
+    v7 = sub_5F5A3(v6->owner, a2);   /* wave 182: result was dropped */
     v4 += v7;
   }
   if ( colonies_192B18[a1].buildings[42] )
@@ -740,7 +740,7 @@ int sub_5F747( int a1, int a2)
   v8 = &colonies_192B18[a1];
   if ( (int8_t)v8->buildings[47] )
   {
-    v9 = sub_5F64C((int8_t)v8->owner, a2);   /* wave 182: result was dropped */
+    v9 = sub_5F64C(v8->owner, a2);   /* wave 182: result was dropped */
     v4 += v9;
   }
   if ( (uint16_t)v4 > 0xFA00u )
@@ -773,7 +773,7 @@ int sub_5F804( int a1, int a2)
   {
     v3 = 3;
   }
-  return sub_5EB72(v3, (int8_t)colonies_192B18[a1].owner, a2);   /* 5F85D mov ebx, ecx */
+  return sub_5EB72(v3, colonies_192B18[a1].owner, a2);   /* 5F85D mov ebx, ecx */
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 
@@ -1122,7 +1122,7 @@ LABEL_17:
       v24 = *(int16_t *)((char *)&word_17EEE6 + 47 * v14);
       if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a3 + v24 + 279) == 3
         && (uint16_t)sub_5FD8C(a4, v14)
-        && (!(uint8_t)players_197F98[a3].traits[28] || v13 != 31) )
+        && (!players_197F98[a3].traits[28] || v13 != 31) )
       {
         v19 = sub_6F11C(v24);
         v15 = v13;

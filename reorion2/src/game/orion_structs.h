@@ -34,23 +34,23 @@ typedef struct {
 } type_ship_design;          // 99 B
 
 typedef struct {
-    uint8_t owner;                   // +0
+    int8_t  owner;                   // +0
     int8_t unknown1;                 // +1
     int16_t planet;                  // +2
     int16_t unknown2;                // +4
-    uint8_t isOutpost;               // +6
+    int8_t  isOutpost;               // +6
     int8_t morale;                   // +7
-    uint16_t pollution;              // +8
+    int16_t  pollution;              // +8
     uint8_t population;              // +10
     uint8_t colonyType;              // +11
     uint32_t colonists[42];          // +12 race:4 loyalty:3 job:2 flags
     uint16_t racePopulation[10];     // +180
-    int16_t popGrowth[10];           // +200
+    uint16_t popGrowth[10];           // +200
     uint8_t age;                     // +220
     uint8_t foodPerFarmer;           // +221
     uint8_t industryPerWorker;       // +222
     uint8_t researchPerScientist;    // +223
-    int8_t maxFarms;                 // +224
+    uint8_t maxFarms;                 // +224
     uint8_t maxPopulation;           // +225
     uint8_t climate;                 // +226
     uint16_t groundStrength;         // +227
@@ -62,7 +62,7 @@ typedef struct {
     uint8_t foodConsumption;         // +239
     uint8_t industryConsumption;     // +240
     uint8_t researchConsumption;     // +241
-    uint8_t upkeep;                  // +242
+    int8_t  upkeep;                  // +242
     int16_t foodImported;            // +243
     uint16_t industryConsumed;       // +245
     int16_t researchImported;        // +247
@@ -88,8 +88,8 @@ typedef struct {
     uint16_t boughtProgress;         // +300
     uint8_t assimilationProgress;    // +302
     uint8_t prisonerPolicy;          // +303
-    uint16_t soldiers;               // +304
-    uint16_t tanks;                  // +306
+    int16_t  soldiers;               // +304
+    int16_t  tanks;                  // +306
     uint8_t tankProgress;            // +308
     uint8_t soldierProgress;         // +309
     uint8_t buildings[49];           // +310
@@ -124,12 +124,12 @@ typedef struct {
     uint32_t specialSkills;  // +42
     uint8_t techs[3];        // +46
     uint8_t picture;         // +49
-    uint16_t skillValue;     // +50
+    int16_t  skillValue;     // +50
     uint8_t level;           // +52
     int16_t location;        // +53
-    uint8_t eta;             // +55
+    int8_t  eta;             // +55
     uint8_t displayLevelUp;  // +56
-    int8_t status;           // +57
+    uint8_t status;           // +57
     int8_t playerIndex;      // +58
 } type_leader;               // 59 B
 
@@ -151,7 +151,7 @@ typedef struct {
     uint8_t justVisited;             // +52
     uint8_t ignoreColonyShips;       // +53
     uint8_t ignoreCombatShips;       // +54
-    int8_t colonizePlayer;           // +55
+    uint8_t colonizePlayer;           // +55
     uint8_t hasColony;               // +56
     uint8_t hasWarpFieldInterdictor; // +57
     uint8_t nextWFIInList;           // +58
@@ -164,7 +164,7 @@ typedef struct {
     uint8_t isStagepoint;            // +65
     int8_t officerIndex[8];          // +66
     int16_t planetIndex[5];          // +74
-    uint16_t relocateShipTo[8];      // +84
+    int16_t  relocateShipTo[8];      // +84
     uint8_t unknown100[3];           // +100
     int8_t surrenderTo[8];           // +103
     uint8_t inNebula;                // +111
@@ -186,7 +186,7 @@ typedef struct {
     uint8_t computerDamage;          // +112
     uint8_t crewLevel;               // +113
     uint16_t crewExp;                // +114
-    int16_t officer;                 // +116
+    uint16_t officer;                 // +116
     uint8_t damagedSpecials[5];      // +118
     uint16_t armorDamage;            // +123
     uint16_t structureDamage;        // +125
@@ -207,28 +207,28 @@ typedef struct {
     uint8_t color;                   // +38
     uint8_t personality;             // +39
     uint8_t objective;               // +40
-    uint16_t homePlayerId;           // +41
-    uint16_t networkPlayerId;        // +43
+    int16_t  homePlayerId;           // +41
+    int16_t  networkPlayerId;        // +43
     uint8_t playerDoneFlags;         // +45
     uint16_t deadField;              // +46
     uint8_t researchBreakthrough;    // +48
     uint8_t taxRate;                 // +49
-    int32_t bc;                      // +50
-    uint16_t totalFreighters;        // +54
+    int32_t  bc;                      // +50
+    int16_t  totalFreighters;        // +54
     int16_t surplusFreighters;       // +56
-    uint16_t commandPoints;          // +58
-    int16_t usedCommandPoints;       // +60
+    int16_t  commandPoints;          // +58
+    uint16_t usedCommandPoints;       // +60
     uint16_t foodFreighted;          // +62
-    uint16_t settlersFreighted;      // +64
+    int16_t  settlersFreighted;      // +64
     type_settler settlers[25];       // +66
-    uint16_t totalPop;               // +166
+    int16_t  totalPop;               // +166
     int16_t foodProduced;            // +168
     int16_t industryProduced;        // +170
     int16_t researchProduced;        // +172
-    int16_t bcProduced;              // +174
+    uint16_t bcProduced;              // +174
     int16_t surplusFood;             // +176
     int16_t surplusBc;               // +178
-    int32_t totalMaintenance;        // +180
+    uint32_t totalMaintenance;        // +180
     uint16_t buildingMaintenance;    // +184
     uint16_t freighterMaintenance;   // +186
     uint16_t shipMaintenance;        // +188
@@ -255,7 +255,7 @@ typedef struct {
     uint8_t tradeTreaties[8];        // +1583
     uint8_t researchTreaties[8];     // +1591
     uint8_t unknown1599[608];        // +1599
-    int8_t traits[31];               // +2207
+    uint8_t traits[31];               // +2207
     uint8_t unknown2238[33];         // +2238
     uint8_t fleetHistory[350];       // +2271
     uint8_t techHistory[350];        // +2621

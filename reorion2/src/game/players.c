@@ -540,7 +540,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
       if ( v7 != -1 )
       {
         v8 = &colonies_192B18[v7];
-        if ( (int8_t)v8->owner == a2 )
+        if ( v8->owner == a2 )
           sub_E481F(((char *)v8), a3, a4);
       }
     }
@@ -583,7 +583,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
   char v11; // [esp+0h] [ebp-4h]
 
   v11 = a2;
-  v4 = (int16_t)players_197F98[a2].homePlayerId;
+  v4 = players_197F98[a2].homePlayerId;
   if ( v4 != -1 && planets_1930D4[v4].star == a1 )
     return 0;
   v6 = 113 * a1;
@@ -679,7 +679,7 @@ void sub_E4B5F_131( int a1, int a2)
     if ( v5 == a1 )
     {
       v4->owner = a2;
-      v6 = v4->officer;
+      v6 = (int16_t)v4->officer;
       if ( v6 != -1 )
       {
         sub_933F2(v6);
@@ -702,7 +702,7 @@ void sub_E4B5F_131( int a1, int a2)
       while ( v9 > colonies_192B18 )
       {
         --v9;
-        if ( (int8_t)v9->owner == a1 )
+        if ( v9->owner == a1 )
         {
           sub_E481F(((char *)v9), a2, v8);
           UpdateStarSummary_E5296((_BYTE *)((uint8_t*)stars_19306C + 113 * planets_1930D4[v9->planet].star));
@@ -718,7 +718,7 @@ void sub_E4B5F_131( int a1, int a2)
       if ( v13 >= 63 )
         LOBYTE(v13) = 63;
       sub_10278D(a2, a2, v13);
-      v3->totalFreighters += v2->totalFreighters;
+      v3->totalFreighters += (uint16_t)v2->totalFreighters;
       v3->bc += (uint32_t)v2->bc;
       v2->unknown3680[18] = -1;
       sub_E45FF(((int)(intptr_t)v2));
@@ -1134,7 +1134,7 @@ void UpdateStarSummary_E5296(_BYTE *a1)
       if ( v3 != -1 )
       {
         v4 = &colonies_192B18[v3];
-        v7 = (int8_t)v4->owner;
+        v7 = v4->owner;
         v5 = 1 << v7;
         v6 = ((char *)v4) + 310;
         a1[56] |= 1 << v7;
@@ -1484,9 +1484,9 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   while ( v7 > players_197F98 )
   {
     --v7;
-    stars_19306C[planets_1930D4[(int16_t)v7->homePlayerId].star].colonizePlayer = (int)(v7 - players_197F98);
-    if ( (int16_t)v7->commandPoints < v22 )
-      v22 = (int16_t)v7->commandPoints;
+    stars_19306C[planets_1930D4[v7->homePlayerId].star].colonizePlayer = (int)(v7 - players_197F98);
+    if ( v7->commandPoints < v22 )
+      v22 = v7->commandPoints;
   }
   if ( byte_199CB5 == 2 )
   {
@@ -1499,8 +1499,8 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
       v23 = (int)(v8 - players_197F98);
       ServiceAudioTick_FE8BE(v23, (int)((uint8_t*)((unsigned int)(intptr_t)v8) - (uint8_t*)players_197F98) % 3753, 3753, a4);
       v10 = stars_19306C;
-      stars_19306C[planets_1930D4[(int16_t)v8->homePlayerId].star].colonizePlayer = v23;
-      v11 = 400 * (v8->traits[5] + 2);
+      stars_19306C[planets_1930D4[v8->homePlayerId].star].colonizePlayer = v23;
+      v11 = 400 * ((int8_t)v8->traits[5] + 2);
       v8->bc = (int)(v11 - (__CFSHL__(HIDWORD(v11), 2) + 4 * HIDWORD(v11))) >> 2;
       v12 = 113 * numStars_19999A + ((int)(intptr_t)v10);
       while ( v12 > (uint8_t*)stars_19306C )
@@ -1607,7 +1607,7 @@ int sub_E5B17( int a1)
   while ( v3 > colonies_192B18 )
   {
     --v3;
-    if ( (int8_t)v3->owner == a1 && !(int8_t)v3->isOutpost )
+    if ( v3->owner == a1 && !v3->isOutpost )
       v2 += (int16_t)sub_E0C1D(((char *)v3), a1);
   }
   return v2;
@@ -1638,7 +1638,7 @@ int GetPopulationAtStar_E5B69( int a1, int a2)
       if ( v7 != -1 )
       {
         v8 = &colonies_192B18[v7];
-        if ( (int16_t)a1 == (int8_t)v8->owner )
+        if ( (int16_t)a1 == v8->owner )
           v5 += v8->population;   /* E5BC6: only ax is used by the callers */
       }
     }
@@ -1751,7 +1751,7 @@ int sub_E5CD4( int a1, int a2, int a3)
             if ( v9 != -1 )
             {
               v10 = &colonies_192B18[v9];
-              if ( (int8_t)v10->owner == a1 )
+              if ( v10->owner == a1 )
               {
                 if ( (int8_t)v10->buildings[9] )
                   v7 = 1;

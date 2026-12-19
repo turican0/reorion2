@@ -923,7 +923,7 @@ LABEL_30:
   if ( !players_197F98[a3].personality && v33 > 0 )
     v33 = (3 * v33 - (__CFSHL__((3 * v33) >> 31, 2) + 4 * ((3 * v33) >> 31))) >> 2;
   v36 = v33;
-  if ( (uint8_t)players_197F98[a2].traits[20] == 1 )
+  if ( players_197F98[a2].traits[20] == 1 )
   {
     if ( v33 <= 0 )
       v33 /= 2;
@@ -1131,7 +1131,7 @@ LABEL_77:
       || (v21 = i + 3753 * v0 + (uint8_t*)players_197F98, *(_BYTE *)(v21 + 1623) >= 0x56u) && *(_BYTE *)(v21 + 1623) <= 0x6Bu
       || (v22 = i + (uint8_t*)players_197F98 + 3753 * v0, *(_BYTE *)(v22 + 1623) >= 0x7Cu) && *(_BYTE *)(v22 + 1623) <= 0x7Du )
     {
-      if ( (uint8_t)players_197F98[v0].traits[19] == 1 || (uint8_t)players_197F98[i].traits[19] == 1 )
+      if ( players_197F98[v0].traits[19] == 1 || players_197F98[i].traits[19] == 1 )
       {
         v23 = players_197F98;
         *(_BYTE *)(i + (uint8_t*)players_197F98 + 3753 * v0 + 1623) = 0;
@@ -1296,7 +1296,7 @@ char sub_4F0DC(int a1, int a2)
   {
     if ( *(char *)(v5 + a2 + 1575) < 4 )
     {
-      if ( (uint8_t)players_197F98[a2].traits[19] != 1 && *(_BYTE *)(v5 + 2226) != 1
+      if ( players_197F98[a2].traits[19] != 1 && *(_BYTE *)(v5 + 2226) != 1
         || (a1 = *(int16_t *)(3753 * v2 + (uint8_t*)players_197F98 + 2 * a2 + 1631), a1 == -10000) )
       {
         v6 = 3753 * v2;
@@ -1620,7 +1620,7 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   }
   if ( a6 == 1 )
   {
-    v11 = (uint32_t)players_197F98[a1].totalMaintenance;
+    v11 = players_197F98[a1].totalMaintenance;
     if ( v11 < 0xA )
       v11 = 10;
     v12 = 3753 * (int16_t)v32;
@@ -1692,7 +1692,7 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     }
     return 0;
   }
-  v16 = (uint32_t)players_197F98[a1].totalMaintenance;
+  v16 = players_197F98[a1].totalMaintenance;
   if ( v16 < 0xA )
     v16 = 10;
   v17 = 10 * v8 * v16;
@@ -1932,8 +1932,8 @@ unsigned int sub_5019E(int a1, int a2)
 {
   /* wave 184: 501AD imul ebx, [rec+0B4h], 64h; jmp 50196 (div ecx; inc eax) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  return (unsigned int)(100 * players_197F98[(int16_t)a1].totalMaintenance)
-       / (unsigned int)(players_197F98[(int16_t)a2].totalMaintenance + 1)
+  return (unsigned int)(100 * (int32_t)players_197F98[(int16_t)a1].totalMaintenance)
+       / (unsigned int)((int32_t)players_197F98[(int16_t)a2].totalMaintenance + 1)
        + 1;
 }
 // 197F98: using guessed type int (uint8_t*)players_197F98;
@@ -2094,9 +2094,9 @@ LABEL_50:
         if ( v4 != 1 )
           goto LABEL_77;
         v17 = &players_197F98[a1];
-        v29 = 100 * (uint32_t)v17->totalMaintenance;
+        v29 = 100 * v17->totalMaintenance;
         v28 = a2;
-        v30 = (uint32_t)players_197F98[a2].totalMaintenance + 1;
+        v30 = players_197F98[a2].totalMaintenance + 1;
         v29 = v29 / v30 + 1;
         v18 = v29 + 50 * (uint8_t)difficulty_199CB0 - 2 * word_180CCC[v17->personality];
         if ( *(_BYTE *)(a2 + ((int)(intptr_t)v17) + 1575) == 1 )
@@ -3047,9 +3047,9 @@ int sub_51E98( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &players_197F98[a1];
-  if ( !v2->totalPop )
+  if ( !(uint16_t)v2->totalPop )
     return 300;
-  result = 100 * ((int16_t)v2->totalPop - (int16_t)players_197F98[a2].totalPop) / (int16_t)v2->totalPop;
+  result = 100 * (v2->totalPop - players_197F98[a2].totalPop) / v2->totalPop;
   if ( result > 300 )
     result = 300;
   if ( result < -300 )
@@ -3889,15 +3889,15 @@ int sub_53146( int a1, int a2, int a3, int a4)
       break;
   }
   v16 = &players_197F98[a2];
-  if ( (uint8_t)v16->traits[20] )
+  if ( v16->traits[20] )
   {
     LOWORD(v9) = (_WORD)v9 + 50;
   }
-  else if ( (uint8_t)v16->traits[19] )
+  else if ( v16->traits[19] )
   {
     LOWORD(v9) = (_WORD)v9 - 50;
   }
-  if ( (uint8_t)players_197F98[a2].traits[25] )
+  if ( players_197F98[a2].traits[25] )
     LOWORD(v9) = (_WORD)v9 + 25;
   if ( players_197F98[a2].techs[200] == 3 )
     LOWORD(v9) = (_WORD)v9 + 30;
@@ -4267,7 +4267,7 @@ void sub_539D9( int a1, int a2, int a3, int a4, _WORD *a5, _WORD *a6)
       v18 = 100 * v19 / (int16_t)sub_DCAEE(a1);
       goto LABEL_16;
     case 7:
-      v31 = (int16_t)players_197F98[a2].totalPop;
+      v31 = players_197F98[a2].totalPop;
       v20 = (int16_t)GetPopulationAtStar_E5B69(a2, a4);   /* 53BFA cwde */
       v18 = 1000 * v20 / v31;
       if ( (int16_t)v18 > 300 )
@@ -4733,7 +4733,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
   v12 = &players_197F98[a1];
   if ( v12->unknown1420[130] == 1 )
   {
-    if ( v12->objective == 2 || (v13 = (int16_t)v12->totalPop, v13 > (int16_t)sub_E5B17(a2) / 2) )
+    if ( v12->objective == 2 || (v13 = v12->totalPop, v13 > (int16_t)sub_E5B17(a2) / 2) )
     {
       LOWORD(v53) = -150;
       v10 = -150;
@@ -4799,7 +4799,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
   }
   v22 = v21 + v10;
   v23 = sub_500CF(a1, a2);   /* wave 184: the result was dropped */
-  if ( v23 >= 300 || (v24 = (int16_t)players_197F98[a1].totalPop, 2 * v24 >= 3 * v24) )
+  if ( v23 >= 300 || (v24 = players_197F98[a1].totalPop, 2 * v24 >= 3 * v24) )
   {
     if ( players_197F98[a1].personality != 5 )
     {
@@ -4822,11 +4822,11 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
     if ( v28->objective != 100 && !v28->eliminated )
     {
       ++v60;
-      if ( i != a1 && v52 < (int16_t)v28->totalPop )
-        v52 = v28->totalPop;
+      if ( i != a1 && v52 < v28->totalPop )
+        v52 = (uint16_t)v28->totalPop;
     }
   }
-  if ( v60 < 3 && (int16_t)players_197F98[a1].totalPop > v52 || v60 == 1 )
+  if ( v60 < 3 && players_197F98[a1].totalPop > v52 || v60 == 1 )
   {
     if ( (int16_t)v53 > -10 )
     {
@@ -4867,7 +4867,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
   LOWORD(v22) = word_181080[v33] + v22;
   if ( players_197F98[a2].techs[200] == 3 )
     v22 += 5;
-  if ( (uint8_t)players_197F98[a2].traits[20] == 1 )
+  if ( players_197F98[a2].traits[20] == 1 )
     v22 += 10;
   v34 = sub_E5E09(a2);
   v35 = v34 + v22;
@@ -4907,7 +4907,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
     v55 = 1;
     for ( j = 0; j < numPlayers_199998; ++j )
     {
-      if ( players_197F98[a1].totalPop < players_197F98[j].totalPop && j != a1 )
+      if ( (uint16_t)players_197F98[a1].totalPop < (uint16_t)players_197F98[j].totalPop && j != a1 )
         v55 = 0;
     }
     if ( (int)Random_1247A0(4u) <= 3 && v55 == 1 && word_19A0E2 == 1 && (int16_t)v58 > 3 )
@@ -4920,7 +4920,7 @@ LABEL_106:
       *v43 = v44;
       goto LABEL_107;
     }
-    if ( !(uint8_t)players_197F98[a1].traits[19] && !(uint8_t)players_197F98[a2].traits[19] )
+    if ( !players_197F98[a1].traits[19] && !players_197F98[a2].traits[19] )
     {
       v45 = Random_1247A0(4u);
       if ( v45 <= ISqrt_134C92((int16_t)v58 + 4) )

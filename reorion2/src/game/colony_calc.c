@@ -23,7 +23,7 @@ int sub_E0A49(int a1, unsigned int a2)
   int result; // eax
 
   result = a2;
-  if ( a1 < 8 && (uint8_t)players_197F98[a1].traits[12] )
+  if ( a1 < 8 && players_197F98[a1].traits[12] )
   {
     if ( a2 < 5 )
     {
@@ -58,10 +58,10 @@ int sub_E0A93(int a1, unsigned int a2, int a3)
   uint8_t v10; // [esp+0h] [ebp-4h]
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v5 = a3 < 8 && (uint8_t)players_197F98[a3].traits[23] || a3 == 8;
+  v5 = a3 < 8 && players_197F98[a3].traits[23] || a3 == 8;
   v10 = v5;
   v6 = a2;
-  if ( a3 < 8 && (uint8_t)players_197F98[a3].traits[12] )
+  if ( a3 < 8 && players_197F98[a3].traits[12] )
   {
     if ( a2 >= 5 )
     {
@@ -91,7 +91,7 @@ LABEL_14:
 LABEL_16:
   v7 = sub_E0A18(a1, v6, v10);
   v8 = v7;
-  if ( a3 < 8 && (uint8_t)players_197F98[a3].traits[13] )
+  if ( a3 < 8 && players_197F98[a3].traits[13] )
     return v7 + (g_orion150 ? (int16_t)Hook150_Eseg(0x23CD44)[a1]   /* 1.50 0E0B3E: sub_1E432A */
                             : (int16_t)(2 * (a1 + 1)));
   return v8;
@@ -494,7 +494,7 @@ int BuyColonyProduction_E109D( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &colonies_192B18[a1];
-  v2 = 3753 * (int8_t)v1->owner + (uint8_t*)players_197F98;
+  v2 = 3753 * v1->owner + (uint8_t*)players_197F98;
   v3 = GetColonyBuyCost_E1085((int)(intptr_t)v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
   *(_DWORD *)(v2 + 50) -= v3;
   v4 = v1->buildQueue[0];
@@ -1292,7 +1292,7 @@ int CalcTribute_E1FC7(int a1, int a2)
 {
   int result; // eax
 
-  result = (players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t*)players_197F98 + 3753 * a2 + 3704))
+  result = ((int16_t)players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t*)players_197F98 + 3753 * a2 + 3704))
          * *(int16_t *)((uint8_t*)players_197F98 + 3753 * a2 + 2 * a1 + 1599)
          / 20;
   if ( result < 0 )
@@ -1398,9 +1398,9 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   while ( v11 > colonies_192B18 )
   {
     --v11;
-    if ( (int8_t)v11->owner == (_WORD)v49 && !(int8_t)v11->isOutpost )
+    if ( v11->owner == (_WORD)v49 && !v11->isOutpost )
     {
-      *(_WORD *)(a1 + 184) += (uint8_t)(int8_t)v11->upkeep;
+      *(_WORD *)(a1 + 184) += (uint8_t)v11->upkeep;
       if ( *(_BYTE *)(a1 + 2237) )
         v44 += 2;
       if ( (int8_t)v11->buildings[40] )
@@ -1665,7 +1665,7 @@ void sub_E2671(int a1)
   while ( v2 > colonies_192B18 )
   {
     --v2;
-    if ( (int8_t)v2->owner != -1 && !(int8_t)v2->isOutpost )
+    if ( v2->owner != -1 && !v2->isOutpost )
     {
       v3 = 931;
       v4 = ((char *)v2) + 49;
@@ -1674,7 +1674,7 @@ void sub_E2671(int a1)
         --v4;
         v3 -= 19;
         if ( v4[310] )
-          *(_DWORD *)(a1 + 4 * (int8_t)v2->owner) += *(int *)((char *)&dword_17EB45 + v3);
+          *(_DWORD *)(a1 + 4 * v2->owner) += *(int *)((char *)&dword_17EB45 + v3);
       }
       while ( v3 > 0 );
     }
@@ -1739,12 +1739,12 @@ void RecalcPlayerTotals_E2710(int a1)
   while ( v3 > colonies_192B18 )
   {
     --v3;
-    if ( (int8_t)v3->owner == v22 && !(int8_t)v3->isOutpost )
+    if ( v3->owner == v22 && !v3->isOutpost )
     {
       v19 += (uint8_t)(int8_t)v3->population;
       v4 = v3->totalFood;
       v20 += v4;
-      if ( (((int)stars_19306C[planets_1930D4[v3->planet].star].blockaded >> (int8_t)v3->owner)
+      if ( (((int)stars_19306C[planets_1930D4[v3->planet].star].blockaded >> v3->owner)
           & 1) == 0 )
       {
         v24 += v4;
@@ -1902,10 +1902,10 @@ void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
       if ( v7 != -1 )
       {
         v8 = &colonies_192B18[v7];
-        if ( (int8_t)v8->owner == a2 && !(int8_t)v8->isOutpost )
+        if ( v8->owner == a2 && !v8->isOutpost )
         {
           RecalculateColony_E1D59(((char *)v8));
-          sub_DF8F0((int8_t)v8->owner, ((char *)v8), a3);
+          sub_DF8F0(v8->owner, ((char *)v8), a3);
         }
       }
     }
@@ -1941,7 +1941,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   while ( v2 > colonies_192B18 )
   {
     --v2;
-    if ( (int8_t)v2->owner != -1 && !(int8_t)v2->isOutpost )
+    if ( v2->owner != -1 && !v2->isOutpost )
       RecalculateColony_E1D59(((char *)v2));
   }
   for ( i = 0; i < numPlayers_199998; ++i )
@@ -1950,7 +1950,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   while ( v4 > colonies_192B18 )
   {
     --v4;
-    if ( (int8_t)v4->owner != -1 && !(int8_t)v4->isOutpost )
+    if ( v4->owner != -1 && !v4->isOutpost )
     {
       sub_E1839(((char *)v4));
       UpdateColonyMainOutput_E1E1F((int)(intptr_t)v4);
@@ -1982,8 +1982,8 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   while ( v12 > colonies_192B18 )
   {
     --v12;
-    if ( (int8_t)v12->owner >= 0 && (uint8_t)(int8_t)v12->population >= 5u )
-      ++*(_WORD *)(3753 * (int8_t)v12->owner + (uint8_t*)players_197F98 + 1548);
+    if ( v12->owner >= 0 && (uint8_t)(int8_t)v12->population >= 5u )
+      ++*(_WORD *)(3753 * v12->owner + (uint8_t*)players_197F98 + 1548);
   }
   result = (_BYTE *)((uint8_t*)ships_197F9C + 129 * numShips_199994);
   while ( (unsigned int)result > (uint8_t*)ships_197F9C )
@@ -2018,7 +2018,7 @@ void RecalcPlayerColonies_E2D09( int a1, int a2)
   while ( v3 > colonies_192B18 )
   {
     --v3;
-    if ( (int8_t)v3->owner == a1 && !(int8_t)v3->isOutpost )
+    if ( v3->owner == a1 && !v3->isOutpost )
     {
       sub_E1839(((char *)v3));
       LOBYTE(v4) = UpdateColonyMainOutput_E1E1F((int)(intptr_t)v3);
@@ -2049,7 +2049,7 @@ int UpdatePlayerColonies_E2D72(int a1, int a2)
   while ( v3 > colonies_192B18 )
   {
     --v3;
-    if ( (int8_t)v3->owner == v2 && !(int8_t)v3->isOutpost )
+    if ( v3->owner == v2 && !v3->isOutpost )
     {
       RecalculateColony_E1D59(((char *)v3));
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -2327,7 +2327,7 @@ void sub_E2DCA(char *a1)
                    + (uint8_t)a1[254]
                    - 2 * *(int16_t *)(a1 + 231) > 0
                   || (uint8_t)a1[253] + v54 + (uint8_t)a1[255] + (uint8_t)a1[254] == 2 * *(int16_t *)(a1 + 231)
-                  && !(uint8_t)players_197F98[v22].traits[18] )
+                  && !players_197F98[v22].traits[18] )
                 {
                   goto LABEL_88;
                 }
@@ -2338,12 +2338,12 @@ void sub_E2DCA(char *a1)
                    - 2 * *(int16_t *)(a1 + 231) == -1 )
                 {
                   v26 = &players_197F98[v22];
-                  if ( !(uint8_t)v26->traits[18] && !(uint8_t)v26->traits[17] )
+                  if ( !v26->traits[18] && !v26->traits[17] )
                     goto LABEL_88;
                 }
                 if ( v55->surplusFood < 0 )
                   goto LABEL_88;
-                if ( !(uint16_t)v55->surplusFood && !(uint8_t)v55->traits[18] )
+                if ( !(uint16_t)v55->surplusFood && !v55->traits[18] )
                 {
                   v27 = v49;
                   v28 = 0;
@@ -2368,7 +2368,7 @@ LABEL_88:
                 v29 = (uint8_t)a1[240];
                 if ( v29 > *(int16_t *)(a1 + 233)
                   || v29 == *(_WORD *)(a1 + 233)
-                  && (uint8_t)players_197F98[v22].traits[17]
+                  && players_197F98[v22].traits[17]
                   && !(((uint8_t)a1[259]
                       + (uint8_t)a1[257]
                       + (uint8_t)a1[256]
@@ -2467,7 +2467,7 @@ void sub_E3456(char *a1)
   if ( !IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[303] == 3 )
   {
     v20 = (uint8_t)a1[302];
-    v2 = players_197F98[*a1].traits[0];
+    v2 = (int8_t)players_197F98[*a1].traits[0];
     v3 = (uint8_t)a1[10];
     v18 = a1 + 12;
     v4 = (uint8_t)byte_DD4F5[v2];
@@ -2475,7 +2475,7 @@ void sub_E3456(char *a1)
     while ( v5 > v18 )
     {
       v5 -= 4;
-      if ( !(uint8_t)players_197F98[*(_DWORD *)v5 << 25 >> 29].traits[0] )
+      if ( !players_197F98[*(_DWORD *)v5 << 25 >> 29].traits[0] )
       {
         v6 = *a1 & 7;
         *v5 &= 0x8Fu;
@@ -2485,11 +2485,11 @@ void sub_E3456(char *a1)
     if ( a1[311] )
       v4 = 120;
     v7 = &players_197F98[*a1];
-    if ( (uint8_t)v7->traits[20] )
+    if ( v7->traits[20] )
     {
       v4 *= 2;
     }
-    else if ( (uint8_t)v7->traits[19] )
+    else if ( v7->traits[19] )
     {
       v4 /= 2;
     }

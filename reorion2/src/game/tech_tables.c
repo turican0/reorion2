@@ -534,11 +534,11 @@ int sub_5E481( int a1, int a2)
   LOWORD(result) = 1;
   if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 2207) == 6 && (a2 == 86 || a2 == 195 || a2 == 141) )
     LOWORD(result) = 0;
-  if ( g_orion150 && (uint8_t)players_197F98[a1].traits[17] && (int16_t)a2 == 4 )   /* 1.50 05E4C9: sub_1E22E1 */
+  if ( g_orion150 && players_197F98[a1].traits[17] && (int16_t)a2 == 4 )   /* 1.50 05E4C9: sub_1E22E1 */
     LOWORD(result) = 0;
-  if ( (uint8_t)players_197F98[a1].traits[23] && (a2 == 142 || a2 == 19 || a2 == 50 || a2 == 113) )
+  if ( players_197F98[a1].traits[23] && (a2 == 142 || a2 == 19 || a2 == 50 || a2 == 113) )
     LOWORD(result) = 0;
-  if ( (uint8_t)players_197F98[a1].traits[18]
+  if ( players_197F98[a1].traits[18]
     && (a2 == 6 || a2 == 29 || a2 == 68 || a2 == 87 || a2 == 162 || a2 == 178) )
   {
     LOWORD(result) = 0;
@@ -626,7 +626,7 @@ void sub_5E55F( int a1)
     {
       if ( *(int16_t *)((char *)&word_17E07F + 13 * v4) )
       {
-        if ( (!(uint8_t)players_197F98[a1].traits[21]
+        if ( (!players_197F98[a1].traits[21]
            || g_orion150 && sub_E41DB(*(int16_t *)((char *)&word_17E07F + 13 * v4)) == 1   /* 1.50 05E652: sub_1E27C6 */
            || (v5 = *(int16_t *)((char *)&word_17E07F + 13 * v4), v5 == -1)
            || *(int *)((char *)&dword_17D916 + 23 * v5) == 50
@@ -655,7 +655,7 @@ void sub_5E55F( int a1)
         *(_BYTE *)(v7 + 3753 * a1 + (uint8_t*)players_197F98 + 279) = 0;
       }
       v8 = &players_197F98[a1];
-      v9 = (uint8_t)v8->traits[0];
+      v9 = v8->traits[0];
       if ( v9 < 2u )
       {
         if ( !v9 )
@@ -817,9 +817,9 @@ int sub_5EAE9(int a1)
   result = 5 * v3;
   if ( (int16_t)v1 < 8 )
   {
-    LOWORD(v1) = players_197F98[v2].traits[6];
+    LOWORD(v1) = (int8_t)players_197F98[v2].traits[6];
     result += v1;
-    if ( (uint8_t)players_197F98[v2].traits[29] )
+    if ( players_197F98[v2].traits[29] )
       result += 20;
   }
   return result;

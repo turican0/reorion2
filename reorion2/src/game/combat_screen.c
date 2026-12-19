@@ -815,7 +815,7 @@ LABEL_134:
       strcpy(v10, asc_178C4F);
       if ( combatColony_199878 != -1 )
       {
-        if ( (int16_t)colonies_192B18[combatColony_199878].tanks > 0 )
+        if ( colonies_192B18[combatColony_199878].tanks > 0 )
         {
           LoadKenText_58F1E(1, v42, 80);
           v11 = (char *)v41 - 1;   /* vlna 124: cil je sousedni buffer v41, ne &v40 */
@@ -823,7 +823,7 @@ LABEL_134:
             ++v11;
           while ( *v11 );
           strcpy(v11, v42);
-          itoa((int16_t)colonies_192B18[combatColony_199878].tanks, v43, 10, a4);
+          itoa(colonies_192B18[combatColony_199878].tanks, v43, 10, a4);
           v12 = (char *)v41 - 1;   /* vlna 124: cil je sousedni buffer v41, ne &v40 */
           do
             ++v12;
@@ -835,7 +835,7 @@ LABEL_134:
           while ( *v13 );
           strcpy(v13, asc_178C4F);
         }
-        if ( (int16_t)colonies_192B18[combatColony_199878].soldiers > 0 )
+        if ( colonies_192B18[combatColony_199878].soldiers > 0 )
         {
           LoadKenText_58F1E(2, v42, 80);
           v14 = (char *)v41 - 1;   /* vlna 124: cil je sousedni buffer v41, ne &v40 */
@@ -843,7 +843,7 @@ LABEL_134:
             ++v14;
           while ( *v14 );
           strcpy(v14, v42);
-          itoa((int16_t)colonies_192B18[combatColony_199878].soldiers, v43, 10, a4);
+          itoa(colonies_192B18[combatColony_199878].soldiers, v43, 10, a4);
           v15 = (char *)v41 - 1;   /* vlna 124: cil je sousedni buffer v41, ne &v40 */
           do
             ++v15;
@@ -7888,8 +7888,8 @@ int sub_38312( int a1, int a2, int a3)
       DetachLeader_941C6(*(_WORD *)(v5 + combatUnits_192864 + 173), a2);
     *(_WORD *)(v5 + combatUnits_192864 + 173) = -1;
     v7 = *(int16_t *)(v5 + combatUnits_192864 + 30);
-    if ( v7 != -1 && ships_197F9C[v7].officer != -1 )
-      UnassignLeader_944A3(ships_197F9C[v7].officer, 0);
+    if ( v7 != -1 && (int16_t)ships_197F9C[v7].officer != -1 )
+      UnassignLeader_944A3((int16_t)ships_197F9C[v7].officer, 0);
   }
   else
   if ( *(int16_t *)(v5 + combatUnits_192864 + 173) > -1 )
@@ -7912,7 +7912,7 @@ int sub_38312( int a1, int a2, int a3)
   sub_3891E(a1);
   if ( !g_orion150 )   /* 1.50 03840C: nop - sub_4588C comes in sub_1E0E0D below */
     sub_4588C(a1);
-  if ( v9 >= 8 || !(uint8_t)players_197F98[v9].traits[25] )
+  if ( v9 >= 8 || !players_197F98[v9].traits[25] )
     *(_BYTE *)(combatUnits_192864 + 313 * a1 + 176) = 1;
   else if ( g_orion150 && *Hook150_Eseg(0x23F07F) == 1 )   /* 1.50 038425, 03842A: sub_1E4C95 */
     *(_BYTE *)(combatUnits_192864 + 313 * a1 + 176) = 0;

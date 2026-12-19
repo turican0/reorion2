@@ -472,7 +472,7 @@ void sub_62E98()
     for ( j = 1; j < 72; ++j )
     {
       v3 = (int16_t *)(4 * j
-                     + 288 * planets_1930D4[(int16_t)players_197F98[i].homePlayerId].star
+                     + 288 * planets_1930D4[players_197F98[i].homePlayerId].star
                      + dword_19B884);
       if ( v0 < *(_DWORD *)v3 )
         v0 = *v3;
@@ -759,7 +759,7 @@ int sub_6341C( int a1, int a2)
   _BOOL1 v14; // [esp+18h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v13 = planets_1930D4[(int16_t)players_197F98[a1].homePlayerId].star;
+  v13 = planets_1930D4[players_197F98[a1].homePlayerId].star;
   v3 = (_WORD *)(dword_19B888 + 4256 * a1);
   v4 = -1;
   if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)v3[2] )
@@ -1069,7 +1069,7 @@ void sub_638A9()
           {
             v12 = &players_197F98[v18];
             v22 = 0;
-            if ( m == v12->homePlayerId && (uint8_t)v12->traits[16] )
+            if ( m == (uint16_t)v12->homePlayerId && v12->traits[16] )
             {
               v25[0] = 0;
             }

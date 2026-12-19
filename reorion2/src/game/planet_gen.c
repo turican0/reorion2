@@ -39,7 +39,7 @@ void TrimPlanets_8BC39_131(int a1)
     for ( i = 0; i < 8; ++i )
     {
       if ( i < numPlayers_199998 )
-        v11[planets_1930D4[(int16_t)players_197F98[i].homePlayerId].star] = 1;
+        v11[planets_1930D4[players_197F98[i].homePlayerId].star] = 1;
     }
     if ( !IsMemPoolReady_110B5C() )
     {
@@ -1052,7 +1052,7 @@ int16_t sub_8CC15()
   memset(v7, 0, sizeof(v7));
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = planets_1930D4[(int16_t)players_197F98[i].homePlayerId].star;
+    v1 = planets_1930D4[players_197F98[i].homePlayerId].star;
     v7[v1] = 1;
   }
   for ( j = 0; ; ++j )
@@ -1223,7 +1223,7 @@ int sub_8CEAC( int a1)
   v3 = 0;
   for ( i = 0; (int16_t)i < numPlayers_199998 && !v3; ++i )
   {
-    if ( a1 == players_197F98[(int16_t)i].homePlayerId )
+    if ( a1 == (uint16_t)players_197F98[(int16_t)i].homePlayerId )
     {
       v3 = 1;
       v2 = i;

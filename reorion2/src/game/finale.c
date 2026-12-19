@@ -134,7 +134,7 @@ int PickRandomPlayerColony_C5F5C( int a1)
   v3 = 0;
   for ( i = 0; (int16_t)i < numColonies_199996; ++i )
   {
-    if ( (int8_t)colonies_192B18[(int16_t)i].owner == a1 && Random_1247A0((int16_t)++v3) == 1 )
+    if ( colonies_192B18[(int16_t)i].owner == a1 && Random_1247A0((int16_t)++v3) == 1 )
       v2 = i;
   }
   return v2;
@@ -248,7 +248,7 @@ char sub_C613B( int a1, int a2)
   int v5; // ecx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  if ( !(uint8_t)players_197F98[a1].traits[25] )
+  if ( !players_197F98[a1].traits[25] )
   {
     v2 = 563;
 LABEL_3:
@@ -274,7 +274,7 @@ LABEL_3:
     v2 = 512;
     goto LABEL_3;
   }
-  if ( (uint8_t)players_197F98[*(char *)(v5 + (uint8_t*)colonies_192B18)].traits[25] )
+  if ( players_197F98[*(char *)(v5 + (uint8_t*)colonies_192B18)].traits[25] )
   {
     v2 = 513;
     goto LABEL_3;
@@ -296,7 +296,7 @@ _BOOL1 sub_C622A( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 0;
-  if ( (uint8_t)players_197F98[a1].traits[25] )
+  if ( players_197F98[a1].traits[25] )
   {
     v2 = 361 * a2;
     if ( sub_C60E9(a1, 2, planets_1930D4[*(int16_t *)(v2 + (uint8_t*)colonies_192B18 + 2)].star) )
@@ -309,7 +309,7 @@ _BOOL1 sub_C622A( int a1, int a2)
               *(char *)(v2 + (uint8_t*)colonies_192B18),
               g_orion150 ? 0x31 : 0,
               planets_1930D4[*(int16_t *)(v2 + (uint8_t*)colonies_192B18 + 2)].star);
-      if ( v3 && !(uint8_t)players_197F98[(int8_t)colonies_192B18[a2].owner].traits[25] )
+      if ( v3 && !players_197F98[colonies_192B18[a2].owner].traits[25] )
         return 1;
     }
   }

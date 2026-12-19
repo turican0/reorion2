@@ -261,7 +261,7 @@ char sub_C6EBF( int a1, int a2)
     if ( v5 != -1 )
     {
       v6 = planets_1930D4[v5].colony;
-      if ( v6 != -1 && (int8_t)colonies_192B18[v6].owner == a1 )
+      if ( v6 != -1 && colonies_192B18[v6].owner == a1 )
         return 1;
     }
   }
@@ -366,10 +366,10 @@ void OpenStarPopup_C702E( int a1, int16_t *a2)
   if ( a1 == -1 )
   {
     v4 = &players_197F98[currentPlayer_19999C];
-    if ( (int16_t)v4->homePlayerId <= 0 )
+    if ( v4->homePlayerId <= 0 )
       a1 = 0;
     else
-      a1 = planets_1930D4[(int16_t)v4->homePlayerId].star;
+      a1 = planets_1930D4[v4->homePlayerId].star;
   }
   word_1831AC = a1;
   dword_19F82C = a1;
@@ -1622,11 +1622,11 @@ int TryBuildArtificialPlanet_C8981(int16_t *a1, int16_t *a2, _WORD *a3)
   v5 = v4;
   if ( !byte_1831CA
     && ((v6 = 17 * (int16_t)v4, *(_BYTE *)(v6 + (uint8_t*)planets_1930D4 + 4) != 3)
-     || (v7 = *(int16_t *)(v6 + (uint8_t*)planets_1930D4), v7 != -1) && !colonies_192B18[v7].isOutpost)
+     || (v7 = *(int16_t *)(v6 + (uint8_t*)planets_1930D4), v7 != -1) && !(uint8_t)colonies_192B18[v7].isOutpost)
     || byte_1831CA == 1 && planets_1930D4[(int16_t)v5].colony != -1
     || byte_1831CA == 1
     && (v8 = planets_1930D4[(int16_t)v5].colony, v8 != -1)
-    && !colonies_192B18[v8].isOutpost )
+    && !(uint8_t)colonies_192B18[v8].isOutpost )
   {
     v9 = 566;
 LABEL_15:
@@ -1647,7 +1647,7 @@ LABEL_15:
   if ( byte_1831CA == 2 )
   {
     v11 = planets_1930D4[(int16_t)v5].colony;
-    if ( v11 == -1 || (v12 = &colonies_192B18[v11], (int8_t)v12->isOutpost) || (int8_t)v12->owner != currentPlayer_19999C )
+    if ( v11 == -1 || (v12 = &colonies_192B18[v11], v12->isOutpost) || v12->owner != currentPlayer_19999C )
     {
       v9 = 571;
       goto LABEL_15;
@@ -2011,7 +2011,7 @@ int16_t CheckPlanetAttackable_C9058(int16_t *a1, int16_t *a2, _WORD *a3)
   v5 = *(int16_t *)v4;
   if ( v5 != -1 && v4[4] == 3 )
   {
-    if ( (int8_t)colonies_192B18[v5].owner != word_1831B0 )
+    if ( colonies_192B18[v5].owner != word_1831B0 )
     {
       *a3 = 1;
       return *(_WORD *)v4;
@@ -2250,7 +2250,7 @@ int CheckFleetAttackable_C93B5(int16_t *a1, int16_t *a2, _WORD *a3)
     }
     else
     {
-      if ( (int8_t)colonies_192B18[v6].owner != word_1831B0 )
+      if ( colonies_192B18[v6].owner != word_1831B0 )
       {
         *a3 = 1;
         LOWORD(v5) = *v5;
@@ -3522,7 +3522,7 @@ void sub_CADC8( int a1, _WORD *a2)
     word_1A11DC = (uint16_t)AddButtonField_1151B0(popupX_1A123A + 221, v19, v18, v17, v32, 40);
   }
   v20 = *(char *)(dword_1A11AC + 2);
-  if ( !(uint8_t)players_197F98[v20].traits[25] || a1 == 2 || *(int16_t *)(dword_1A11AC + 21) <= 0 )
+  if ( !players_197F98[v20].traits[25] || a1 == 2 || *(int16_t *)(dword_1A11AC + 21) <= 0 )
   {
     word_1A11E2 = -1000;
   }
@@ -5406,11 +5406,11 @@ void *ConfirmAnnihilateConquered_CD969()
   DeactivateAutoFunction_119281();
   v0 = *(_BYTE *)((uint8_t*)players_197F98
                 + 3753
-                * (int8_t)colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner
+                * colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner
                 + 2207) != 4
     && *(_BYTE *)((uint8_t*)players_197F98
                 + 3753
-                * (int8_t)colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner
+                * colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner
                 + 2207) != 5;
   if ( v0 && (v1 = GetEString_CDF5C(180), v2 = ConfirmDialog_77658(v1), (int16_t)v2) )   /* wave 184: CDA81 test ax, ax */
     word_1A136C = 0;

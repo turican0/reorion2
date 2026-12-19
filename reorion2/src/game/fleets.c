@@ -1106,7 +1106,7 @@ char sub_714A1( int a1)
     if ( *((_BYTE *)v2 + 4) == 3 )
     {
       v3 = *v2;
-      if ( v3 == -1 || colonies_192B18[v3].isOutpost )
+      if ( v3 == -1 || (uint8_t)colonies_192B18[v3].isOutpost )
         return 1;
     }
   }
@@ -1748,7 +1748,7 @@ char sub_71DD8( int a1)
     v6 = v4 > 1000 && v4 < 1072;
     if ( v6 )
       v4 -= 1000;
-    if ( v3 == currentPlayer_19999C && (v10 || v6 && !g_orion150) && stars_19306C[v4].colonizePlayer == currentPlayer_19999C )   /* 1.50 71E78: nop / jmp */
+    if ( v3 == currentPlayer_19999C && (v10 || v6 && !g_orion150) && (int8_t)stars_19306C[v4].colonizePlayer == currentPlayer_19999C )   /* 1.50 71E78: nop / jmp */
     {
       for ( i = 0; i < a1 && !v12 && v1 > -1; ++i )
       {
@@ -1811,7 +1811,7 @@ char sub_71F35( int a1)
     v7 = v4 > 1000 && v4 < 1072;
     if ( v7 )
       v4 -= 1000;
-    if ( v3 == currentPlayer_19999C && (v6 || v7) && stars_19306C[v4].colonizePlayer == currentPlayer_19999C )
+    if ( v3 == currentPlayer_19999C && (v6 || v7) && (int8_t)stars_19306C[v4].colonizePlayer == currentPlayer_19999C )
     {
       for ( i = 0; i < a1 && !v13 && v1 > -1; ++i )
       {
@@ -2046,7 +2046,7 @@ char sub_72346( int a1)
             if ( v10 != -1 )
             {
               v11 = (int16_t *)(17 * v10 + (uint8_t*)planets_1930D4);
-              if ( *v11 != -1 && (int8_t)colonies_192B18[*v11].owner == currentPlayer_19999C )
+              if ( *v11 != -1 && colonies_192B18[*v11].owner == currentPlayer_19999C )
               {
                 v15 = 1;
                 v13 = 1;
@@ -4968,7 +4968,7 @@ char sub_759D9( int a1)
     FlicDraw_12A478(v8, v16, *(_DWORD *)(v15 + dword_193108));
     v17 = v18 + 2;
     v20 = v23 + 1;
-    if ( (int8_t)leaderTable_1930DC[v3].eta <= 0 )
+    if ( leaderTable_1930DC[v3].eta <= 0 )
     {
       v9 = (uint8_t *)&v14[1];
       v11 = v17;
@@ -5367,7 +5367,7 @@ void DrawFleetLocationInfo_761A5()
   {
     v0 = memset(&byte_1992A8, 0, 14);
     if ( v40
-      || (v0 = currentPlayer_19999C, (uint8_t)players_197F98[currentPlayer_19999C].traits[27])
+      || (v0 = currentPlayer_19999C, players_197F98[currentPlayer_19999C].traits[27])
       || GetPlayerSeeAllFlag_94877(currentPlayer_19999C)
       || StarHasContactedColony_78F4B(selectedStar_199960) )
     {

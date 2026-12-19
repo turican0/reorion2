@@ -2721,7 +2721,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
     currentScreen_199A08 = 39;
     returnScreen_199A10 = 17;
     sub_88E5A();
-    v10 = &stars_19306C[planets_1930D4[(int16_t)players_197F98[currentPlayer_19999C].homePlayerId].star];
+    v10 = &stars_19306C[planets_1930D4[players_197F98[currentPlayer_19999C].homePlayerId].star];
     sub_8238B(v10->x, v10->y);
   }
   if ( sub_FE86B(currentPlayer_19999C, a1) )
@@ -3323,7 +3323,7 @@ char sub_F4C45(int a1)
   type_player *v1; // ecx
 
   v1 = &players_197F98[(uint8_t)stars_19306C[planets_1930D4[a1].star].owner];
-  return (uint8_t)v1->traits[11] + 1 - (uint8_t)v1->traits[10];
+  return v1->traits[11] + 1 - v1->traits[10];
 }
 // 19306C: using guessed type int stars_19306C;
 // 1930D4: using guessed type int (uint8_t*)planets_1930D4;
@@ -3843,7 +3843,7 @@ int sub_F5573()
   result = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    if ( (int16_t)players_197F98[i].networkPlayerId != -1 )
+    if ( players_197F98[i].networkPlayerId != -1 )
       ++result;
   }
   return result;
@@ -4730,7 +4730,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
       {
         v10 = *(int16_t *)(((unsigned int)(intptr_t)v9) - 3710);
         --v9;
-        if ( v10 != -1 && v9->networkPlayerId != word_1AAF5E )
+        if ( v10 != -1 && (uint16_t)v9->networkPlayerId != word_1AAF5E )
         {
           ++v7;
           v19 = v10;
@@ -4879,7 +4879,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           {
             v5 = 3753 * v31;
             byte_1AB09F[v31] = 1;
-            v7 = (int16_t)players_197F98[v6].networkPlayerId;
+            v7 = players_197F98[v6].networkPlayerId;
             if ( v7 != -1 )
             {
               v5 = 54;
@@ -4892,7 +4892,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
         {
           v38[0] = byte_1AAF96[12 * v31];
           byte_1AB050 &= ~(1 << v31);
-          v8 = (int16_t)players_197F98[v31].networkPlayerId;
+          v8 = players_197F98[v31].networkPlayerId;
           v5 = 7;
           v40 = 1;
           NetSendMessage_F6816(v8, 7, (int)v38, 1u);
@@ -4941,7 +4941,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           if ( (((int)(uint8_t)byte_1AB055[v42[0]] >> v31) & 1) == 0 )
           {
             byte_1AB051 &= ~(1 << v31);
-            v15 = (int16_t)players_197F98[v31].networkPlayerId;
+            v15 = players_197F98[v31].networkPlayerId;
             v5 = 6;
             v40 = 1;
             NetSendMessage_F6816(v15, 6, (int)v42, 1u);
@@ -4951,7 +4951,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
         {
           v39[0] = byte_1AAF96[12 * v31];
           byte_1AB052 &= ~(1 << v31);
-          v16 = (int16_t)players_197F98[v31].networkPlayerId;
+          v16 = players_197F98[v31].networkPlayerId;
           v5 = 9;
           v40 = 1;
           NetSendMessage_F6816(v16, 9, (int)v39, 1u);
@@ -4959,7 +4959,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
         if ( !v40 && (((int)(uint8_t)byte_1AB053 >> v31) & 1) != 0 )
         {
           byte_1AB053 &= ~(1 << v31);
-          v17 = (int16_t)players_197F98[v31].networkPlayerId;
+          v17 = players_197F98[v31].networkPlayerId;
           v5 = 29;
           v40 = 1;
           NetSendMessage_F6816(v17, 29, 0, 0);
@@ -4976,7 +4976,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
               v30 = byte_1AAF7E[currentPlayer_19999C];
               byte_1AB07A[v31] = v29;
               v5 = 4;
-              v19 = (int16_t)v18->networkPlayerId;
+              v19 = v18->networkPlayerId;
               v40 = 1;
               NetSendMessage_F6816(v19, 4, (int)&v29, 5u);
             }
@@ -5020,14 +5020,14 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           if ( byte_1AB0B7[v31] )
           {
             byte_1AB0B7[v31] = 0;
-            v22 = (int16_t)players_197F98[v21].networkPlayerId;
+            v22 = players_197F98[v21].networkPlayerId;
             v40 = 1;
             NetSendMessage_F6816(v22, 63, 0, 0);
           }
         }
         if ( !v40 && byte_1AB0CB != -1 )
         {
-          v23 = (int16_t)players_197F98[byte_1AB04A].networkPlayerId;
+          v23 = players_197F98[byte_1AB04A].networkPlayerId;
           byte_1AB0CB = -1;
           NetSendMessage_F6816(v23, 68, (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, 0xEA9u);
         }

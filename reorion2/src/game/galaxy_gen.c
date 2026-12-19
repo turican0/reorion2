@@ -21,7 +21,7 @@ void AssignHomeStarNames_7AC71()
     if ( !v3[v1->picture] )
     {
       strcpy(
-        (char *)(113 * planets_1930D4[(int16_t)v1->homePlayerId].star + (uint8_t*)stars_19306C),
+        (char *)(113 * planets_1930D4[v1->homePlayerId].star + (uint8_t*)stars_19306C),
         &v4[15 * v1->picture]);
       v3[v2] = 1;
     }
@@ -509,7 +509,7 @@ int sub_7B45C( int a1, unsigned int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 17 * a1 + (uint8_t*)planets_1930D4;
   *(_BYTE *)(result + 6) = a2;
-  if ( *(_BYTE *)(result + 10) == 4 && !(uint8_t)players_197F98[a3].traits[11] )
+  if ( *(_BYTE *)(result + 10) == 4 && !players_197F98[a3].traits[11] )
   {
     v4 = RollPlanetMinerals_8C05B(*(uint8_t *)(result + 2));
     result = 17 * a3;
@@ -671,7 +671,7 @@ void sub_7B631_131()
     v1 = *((_WORD *)v2 + 1);
     LOWORD(v2) = *v2;
     v22 = v2;
-    if ( v1 > -1 && !(uint8_t)players_197F98[(int16_t)v2].traits[18] )
+    if ( v1 > -1 && !players_197F98[(int16_t)v2].traits[18] )
     {
       v3 = 17 * v1;
       v27 = 0;
@@ -754,7 +754,7 @@ void sub_7B631_131()
       }
       v15 = (int16_t)v22;
       word_19BFC8[(int16_t)v22] = v0;
-      if ( v0 == -1 && !(uint8_t)players_197F98[v15].traits[18] )
+      if ( v0 == -1 && !players_197F98[v15].traits[18] )
         v26 = 0;
     }
     ++v23;
@@ -1486,7 +1486,7 @@ LABEL_32:
   }
   EnsureHomeSystemPlanets_7B11A(i);
   v8 = 8;
-  if ( (uint8_t)players_197F98[v7].traits[12] )
+  if ( players_197F98[v7].traits[12] )
     v8 = 5;
   EnforceMinSatellites_7B22B(i, v8, (int16_t *)&v26, i);
   sub_7C73D(i);   /* 1.50 7C577: jmp loc_F4B94 - the 1.40 source already has the code after it */
@@ -1533,7 +1533,7 @@ LABEL_50:
       v9 = &players_197F98[v24];
       v10 = v26;
       v9->homePlayerId = v26;
-      if ( (uint8_t)v9->traits[14] )
+      if ( v9->traits[14] )
         planets_1930D4[v10].size = 3;
       else
         sub_7B4B4(v10);
@@ -1547,17 +1547,17 @@ LABEL_50:
         if ( *(char *)(v12 + (uint8_t*)players_197F98 + 2222) >= 0 )
         {
 LABEL_23:
-          if ( (uint8_t)players_197F98[v24].traits[16] )
+          if ( players_197F98[v24].traits[16] )
           {
             planets_1930D4[(int16_t)v26].special = 10;
             stars_19306C[(int16_t)v23].special = 10;
           }
           v15 = &players_197F98[v24];
-          if ( (uint8_t)v15->traits[10] )
+          if ( v15->traits[10] )
           {
             v16 = 0;
           }
-          else if ( (uint8_t)v15->traits[11] )
+          else if ( v15->traits[11] )
           {
             v16 = 2;
           }

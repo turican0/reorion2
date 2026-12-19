@@ -88,7 +88,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   if ( v26 <= -1 )
     v27 = -1;
   else
-    v27 = (int8_t)colonies_192B18[v26].owner;
+    v27 = colonies_192B18[v26].owner;
   SetFontStyle_120BB5((int16_t)loc_3A, (int)buf_2E);
   SetFontCharSpacing_120E8C((int16_t)loc_36);
   loc_52 = GetFontHeight_122259() + 1;
@@ -1108,10 +1108,10 @@ LABEL_29:
           v34 += v35;
         }
         v36 = &colonies_192B18[(int16_t)v91];
-        if ( (int8_t)v36->isOutpost )
-          sub_A2D2D(v32, v34, (int8_t)v36->owner);
+        if ( v36->isOutpost )
+          sub_A2D2D(v32, v34, v36->owner);
         else
-          sub_A2C11(v32, v34, (int8_t)v36->owner);
+          sub_A2C11(v32, v34, v36->owner);
       }
     }
     ++v24;
@@ -1230,7 +1230,7 @@ int sub_A3A15( int a1, int a2, int a3, int a4, int a5)
   }
   else
   {
-    v7 = 3753 * (int8_t)colonies_192B18[v6].owner;
+    v7 = 3753 * colonies_192B18[v6].owner;
     v8 = *(uint8_t *)(v7 + (uint8_t*)players_197F98 + 38);
     if ( *(_BYTE *)(v7 + (uint8_t*)players_197F98 + 38) )
     {
@@ -1387,7 +1387,7 @@ int sub_A3D84(int *a1, int a2)
   if ( v5 > -1 && v5 < numColonies_199996 && !v12 )
   {
     v8 = &colonies_192B18[v5];
-    if ( !v8->isOutpost )
+    if ( !(uint8_t)v8->isOutpost )
       v4 = v8->climate;
   }
   if ( planets_1930D4[a2].type == 2 )

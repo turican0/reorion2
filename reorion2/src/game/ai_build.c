@@ -181,7 +181,7 @@ int sub_CF40D( int a1)
       byte_1A7275[2 * a1] = 0;
     }
     if ( (uint8_t)byte_1A7275[2 * a1] > 1u
-      && players_197F98[a1].commandPoints < (uint16_t)players_197F98[a1].usedCommandPoints )
+      && (uint16_t)players_197F98[a1].commandPoints < players_197F98[a1].usedCommandPoints )
     {
       byte_1A7275[2 * a1] = 1;
     }
@@ -198,7 +198,7 @@ int sub_CF40D( int a1)
     if ( !*(_WORD *)(58 * a1 + dword_1AA204 + 12) )
       dword_1A745C[3 * a1] /= 2;
   }
-  if ( dword_1A745C[3 * a1] && (v15 = &players_197F98[a1], v15->commandPoints <= (uint16_t)v15->usedCommandPoints) )
+  if ( dword_1A745C[3 * a1] && (v15 = &players_197F98[a1], (uint16_t)v15->commandPoints <= v15->usedCommandPoints) )
   {
     if ( v15->bc >= 50 && v15->surplusBc >= 50 )
     {
@@ -235,7 +235,7 @@ LABEL_68:
   else if ( dword_1A745C[3 * a1] < 10 && dword_1A72C4[14 * a1] )
   {
     v19 = dword_1A7458[3 * a1] / dword_1A72C4[14 * a1];
-    v26 = (int16_t)v18->commandPoints;
+    v26 = v18->commandPoints;
     if ( dword_1A72C0[14 * a1] >= v26 )
       v20 = v18->surplusBc * v19 / 15;
     else
@@ -252,7 +252,7 @@ LABEL_68:
         byte_1A7285[2 * a1] = v40 - byte_1A7284[2 * a1];
       if ( (uint8_t)byte_1A7284[2 * a1] < v40 + 2 )
       {
-        v22 = players_197F98[a1].traits[9];
+        v22 = (int8_t)players_197F98[a1].traits[9];
         if ( (int)Random_1247A0(0x64u) <= v22 )
           ++byte_1A7285[2 * a1];
       }
@@ -261,11 +261,11 @@ LABEL_68:
       if ( byte_1A7285[2 * a1] )
       {
         v23 = &players_197F98[a1];
-        if ( *(int16_t *)(58 * a1 + dword_1AA204 + 10) * (2 * ((uint8_t)v23->traits[9] > 0) + 2) < (uint8_t)byte_1A7284[2 * a1] )
+        if ( *(int16_t *)(58 * a1 + dword_1AA204 + 10) * (2 * (v23->traits[9] > 0) + 2) < (uint8_t)byte_1A7284[2 * a1] )
         {
           if ( (uint8_t)byte_1A7285[2 * a1] <= 1u )
           {
-            v24 = v23->traits[9] > 0 || Random_1247A0(4u) == 1;
+            v24 = (int8_t)v23->traits[9] > 0 || Random_1247A0(4u) == 1;
             byte_1A7285[2 * a1] = v24;
           }
           else
@@ -619,7 +619,7 @@ int sub_D0036(char *a1, int a2)
   v47 = 0;
   if ( v45 > 10 )
     v45 = 10;
-  if ( (unsigned int)(players_197F98[v41].traits[0] / 2) <= 1
+  if ( (unsigned int)((int8_t)players_197F98[v41].traits[0] / 2) <= 1
     && (!a1[332] && v3->techs[103] == 3 || !a1[312] && v3->techs[14] == 3) )
   {
     v47 = 1;
@@ -635,7 +635,7 @@ int sub_D0036(char *a1, int a2)
         if ( v5 )
           v5 += v43;
       }
-      if ( !a1[332] && (unsigned int)(players_197F98[v41].traits[0] / 2) <= 1 )
+      if ( !a1[332] && (unsigned int)((int8_t)players_197F98[v41].traits[0] / 2) <= 1 )
         v5 += 6;
       if ( sub_CFF02(a1) )
         ++v5;
@@ -669,13 +669,13 @@ int sub_D0036(char *a1, int a2)
       v10 = 12 * v7[2];
       goto LABEL_25;
     case 9:
-      if ( players_197F98[v41].traits[0] / 2 != 3 && v3->homePlayerId == *((_WORD *)a1 + 1) )
+      if ( (int8_t)players_197F98[v41].traits[0] / 2 != 3 && (uint16_t)v3->homePlayerId == *((_WORD *)a1 + 1) )
         v5 = 100;
       goto LABEL_61;
     case 10:
       if ( v9 )
         goto LABEL_61;
-      if ( v3->traits[1] < 0 )
+      if ( (int8_t)v3->traits[1] < 0 )
         v5 = v44;
       goto LABEL_87;
     case 12:
@@ -717,7 +717,7 @@ LABEL_116:
         v5 = 11;
       goto LABEL_61;
     case 20:
-      if ( players_197F98[v41].traits[0] / 2 != 3
+      if ( (int8_t)players_197F98[v41].traits[0] / 2 != 3
         && ((uint8_t)a1[10] >= 3u || v45 && (uint8_t)a1[10] >= 2u) )
       {
         v5 = 10;
@@ -757,7 +757,7 @@ LABEL_116:
         if ( v5 )
           v5 += v43;
       }
-      if ( !a1[312] && (unsigned int)(players_197F98[v41].traits[0] / 2) <= 1 )
+      if ( !a1[312] && (unsigned int)((int8_t)players_197F98[v41].traits[0] / 2) <= 1 )
         v5 += 12;
       if ( sub_CFF02(a1) )
         v5 += 3;
@@ -777,13 +777,13 @@ LABEL_116:
     case 25:
       v26 = 17 * *((int16_t *)a1 + 1);
       v27 = *(uint8_t *)(v26 + (uint8_t*)planets_1930D4 + 6);
-      if ( (uint8_t)v3->traits[11] )
+      if ( v3->traits[11] )
       {
         if ( *(_BYTE *)(v26 + (uint8_t*)planets_1930D4 + 6) )
           goto LABEL_61;
         goto LABEL_144;
       }
-      if ( (uint8_t)v3->traits[10] )
+      if ( v3->traits[10] )
         v28 = v27 == 1;
       else
         v28 = v27 == 0;
@@ -836,7 +836,7 @@ LABEL_55:
         v5 = 3 * v37 + 8;
       goto LABEL_61;
     case 31:
-      if ( players_197F98[v41].traits[0] / 2 != 3
+      if ( (int8_t)players_197F98[v41].traits[0] / 2 != 3
         && ((uint8_t)a1[10] >= 3u || v45 && (uint8_t)a1[10] >= 2u) )
       {
         v5 = 16;
@@ -894,8 +894,8 @@ LABEL_155:
       v11 = 12 * v7[2];
 LABEL_25:
       v5 = 3 * v7[3] + v11 + v10;
-      if ( v3->commandPoints <= (uint16_t)v3->usedCommandPoints )
-        v5 += v3->usedCommandPoints + 1 - (int16_t)v3->commandPoints;
+      if ( (uint16_t)v3->commandPoints <= v3->usedCommandPoints )
+        v5 += (int16_t)v3->usedCommandPoints + 1 - v3->commandPoints;
       v12 = v5 == 0;
       goto LABEL_79;
     case 43:
@@ -938,16 +938,16 @@ LABEL_25:
         case 7:
           goto LABEL_198;
         case 4:
-          if ( (uint8_t)v3->traits[12] )
+          if ( v3->traits[12] )
 LABEL_198:
             v5 = 1;
           break;
         case 5:
-          if ( !(uint8_t)v3->traits[12] )
+          if ( !v3->traits[12] )
             v5 = 4;
           break;
         case 6:
-          if ( !(uint8_t)v3->traits[12] )
+          if ( !v3->traits[12] )
             v5 = 6;
           break;
         default:

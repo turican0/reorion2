@@ -97,7 +97,7 @@ void sub_E5EB3( int a1, int a2, int a3)
   {
     *(_BYTE *)(i + 10) = 1;
     v7 = (_WORD *)(i + 12);
-    if ( !v4[11] || (v8 = &players_197F98[(int16_t)a2], (uint8_t)v8->traits[18]) || (uint8_t)v8->traits[17] )
+    if ( !v4[11] || (v8 = &players_197F98[(int16_t)a2], v8->traits[18]) || v8->traits[17] )
     {
       *v7 &= 0xFE7Fu;
       *(_BYTE *)v7 |= 0x80u;
@@ -204,7 +204,7 @@ int sub_E60C8(int a1, int a2)
       if ( *((_BYTE *)v7 + 4) == 3 )
       {
         v8 = *v7;
-        if ( v8 == -1 || (v9 = &colonies_192B18[v8], (int8_t)v9->isOutpost) && (int8_t)v9->owner == a2 )
+        if ( v8 == -1 || (v9 = &colonies_192B18[v8], v9->isOutpost) && v9->owner == a2 )
           ++v5;
       }
     }
@@ -280,8 +280,8 @@ char sub_E6170()
     {
       v2 = stars_19306C;
       v3 = &stars_19306C[v1->star];
-      if ( (uint8_t)v3->colonizePlayer == 8
-        || g_orion150 && (uint8_t)v3->colonizePlayer == (uint8_t)v1->owner )   /* 1.50 E6247: jz loc_E6211 */
+      if ( v3->colonizePlayer == 8
+        || g_orion150 && v3->colonizePlayer == (uint8_t)v1->owner )   /* 1.50 E6247: jz loc_E6211 */
       {
         v3->colonizePlayer = (uint8_t)v1->owner;
         v4 = (((int)(intptr_t)v3) - ((int)(intptr_t)v2)) / 113;
@@ -290,7 +290,7 @@ char sub_E6170()
         else
           v22[v4] |= 1 << (uint8_t)v1->owner;
       }
-      else if ( (uint8_t)v3->colonizePlayer != (uint8_t)v1->owner )
+      else if ( v3->colonizePlayer != (uint8_t)v1->owner )
       {
         v3->colonizePlayer = -1;
       }
@@ -304,13 +304,13 @@ char sub_E6170()
     {
       v6 = stars_19306C;
       v7 = &stars_19306C[planets_1930D4[*((int16_t *)v5 + 1)].star];
-      if ( (uint8_t)v7->colonizePlayer == 8
-        || g_orion150 && (uint8_t)v7->colonizePlayer == (uint8_t)*v5 )   /* 1.50 E62C6: jz loc_E62A6 */
+      if ( v7->colonizePlayer == 8
+        || g_orion150 && v7->colonizePlayer == (uint8_t)*v5 )   /* 1.50 E62C6: jz loc_E62A6 */
       {
         v7->colonizePlayer = *v5;
         v22[(((int)(intptr_t)v7) - ((int)(intptr_t)v6)) / 113] |= 1 << *v5;
       }
-      else if ( (uint8_t)v7->colonizePlayer != *v5 )
+      else if ( v7->colonizePlayer != *v5 )
       {
         v7->colonizePlayer = -1;
       }
@@ -336,8 +336,8 @@ char sub_E6170()
     if ( !v9->status && !v9->design.type && v9->star < 72 )
     {
       v10 = &stars_19306C[v9->star];
-      v11 = v10->colonizePlayer;
-      if ( v11 < 8 && (uint8_t)v10->colonizePlayer != (uint8_t)v9->owner )
+      v11 = (int8_t)v10->colonizePlayer;
+      if ( v11 < 8 && v10->colonizePlayer != (uint8_t)v9->owner )
       {
         if ( v9->owner >= 8
           || (v12 = *(_BYTE *)(3753 * v11 + (uint8_t*)players_197F98 + v9->owner + 1575), v12 >= 4u) && v12 <= 6u )
@@ -927,7 +927,7 @@ LABEL_8:
   }
   else
   {
-    v8 = a2 < 8 && !(uint8_t)players_197F98[a2].traits[29];
+    v8 = a2 < 8 && !players_197F98[a2].traits[29];
     if ( v8 && IsEvent9Active_233FA() )
     {
       v9 = 129 * numShips_199994 + (uint8_t*)ships_197F9C;
@@ -1171,11 +1171,11 @@ LABEL_28:
             while ( v15 > 0 )
             {
               a1 = *(int16_t *)&v30[v15 + 2302];
-              v18 = ships_197F9C[a1].officer;
+              v18 = (int16_t)ships_197F9C[a1].officer;
               v15 -= 2;
               if ( v18 != -1 )
               {
-                if ( (int8_t)leaderTable_1930DC[v18].eta <= 0 )
+                if ( leaderTable_1930DC[v18].eta <= 0 )
                 {
                   DetachLeader_941C6(v18, a1);
                   v16 = 288 * *(char *)(v1 + 99) + 4 * *(int16_t *)(v1 + 101);
@@ -1339,12 +1339,12 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
     if ( v18 && v16 && (gameMode_199F3A == 2 || gameMode_199F3A == 3) )
     {
       int16_t v19 = v11 == currentPlayer_19999C ? v12 : v11;   /* E75A4 mov esi, edi */
-      NetSendMessage_F6816((int16_t)players_197F98[v19].networkPlayerId, 64, 0, 0);
+      NetSendMessage_F6816(players_197F98[v19].networkPlayerId, 64, 0, 0);
       while ( !byte_1AB0C0 )
         ServiceAudioTick_FE8BE(0, 0, 0, 0);
       v13 = (int16_t)sub_47939(
               (int)(intptr_t)a2, (int16_t)a3, (int)(intptr_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (uint8_t)v14);
-      NetSendMessage_F6816((int16_t)players_197F98[v19].networkPlayerId, 65, 0, 0);
+      NetSendMessage_F6816(players_197F98[v19].networkPlayerId, 65, 0, 0);
       while ( byte_1AB0C0 == 1 )
         ServiceAudioTick_FE8BE(0, 0, 0, 0);
       byte_1AB0C0 = 0;
@@ -1542,13 +1542,13 @@ void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t
     v13 = v23 + v11;
     v21 = (uint16_t)sub_5F747(v27, a5);
     v31 = 0;
-    v14 = (uint8_t)players_197F98[a5].traits[25] && !(uint8_t)players_197F98[v26].traits[25];
+    v14 = players_197F98[a5].traits[25] && !players_197F98[v26].traits[25];
     v30 = v14;
     if ( (v10
        || v12
        || *(_BYTE *)(11 * a5 + 88 * a4 + dword_1AA3B0 + 5)
        || v14
-       || colonies_192B18[v27].isOutpost)
+       || (uint8_t)colonies_192B18[v27].isOutpost)
       && v13 < v10
       && v12 > v21 )
     {
@@ -1752,7 +1752,7 @@ void sub_E7CDB_131(int16_t *a1, int a2, _WORD *a3, _WORD *a4)
         {
           v9 = v8 - 15;
           *a4 = v9;
-          v7 = (int8_t)colonies_192B18[v9].owner;
+          v7 = colonies_192B18[v9].owner;
         }
       }
       if ( v7 == -1 )
@@ -1908,7 +1908,7 @@ LABEL_31:
     {
       v16 = v29;
       *a4 = v29;
-      result = (int8_t)colonies_192B18[v16].owner;
+      result = colonies_192B18[v16].owner;
       if ( result == v28 )
       {
 LABEL_36:
@@ -1970,7 +1970,7 @@ int sub_E8029(int result, int a2, _WORD *a3, _WORD *a4)
         {
           --v15;
           v9 = word_1AA38A[i];
-          if ( v9 >= 8 || (uint8_t)players_197F98[v9].traits[26] )
+          if ( v9 >= 8 || players_197F98[v9].traits[26] )
           {
             if ( Random_1247A0(++v7) == 1 )
               v11 = v9;
@@ -1998,7 +1998,7 @@ int sub_E8029(int result, int a2, _WORD *a3, _WORD *a4)
       {
         v12 = *(int16_t *)((char *)&dword_1AA37C + j + 2);
         --v16;
-        if ( (uint8_t)players_197F98[(int8_t)colonies_192B18[v12].owner].traits[26] )
+        if ( players_197F98[colonies_192B18[v12].owner].traits[26] )
         {
           if ( Random_1247A0(++v4) == 1 )
             v10 = v12;
@@ -2130,7 +2130,7 @@ void sub_E82B4( int a1, int a2)
       if ( v4 >= 0 )
       {
         v5 = (uint16_t)planets_1930D4[v4].colony;
-        if ( v5 >= 0 && sub_E8231(a2, (int8_t)colonies_192B18[v5].owner) )
+        if ( v5 >= 0 && sub_E8231(a2, colonies_192B18[v5].owner) )
           word_1AA380[word_1AA38A[0]++] = v5;
       }
     }
@@ -2845,7 +2845,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
     v8 = planets_1930D4[(int16_t)a4].colony;
   v35 = v8;
   if ( a3 == -1 )
-    v9 = (int8_t)colonies_192B18[(int16_t)v8].owner;
+    v9 = colonies_192B18[(int16_t)v8].owner;
   else
     v9 = a3;
   LOWORD(v39) = v9;
@@ -2949,7 +2949,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
         else
           *(_BYTE *)dword_1AA3E4 &= ~(1 << (v37 - 8));
       }
-      if ( (int16_t)v36 != -1 && (int8_t)colonies_192B18[(int16_t)v36].owner != -1 )
+      if ( (int16_t)v36 != -1 && colonies_192B18[(int16_t)v36].owner != -1 )
         DestroyColonyInCombat_E87D2(&v24[v38], v31, (int16_t)v36, (char *)v6);   /* wave 184: E9859 - ebx = the colony, ecx = esi */
     }
   }
@@ -3234,9 +3234,9 @@ LABEL_18:
         *j &= 0x8Fu;
         *(_DWORD *)j |= 16 * (v14 & 7);
         if ( planets_1930D4[(int16_t)v33].foodbase
-          && (v16 = &players_197F98[v32], !(uint8_t)v16->traits[18]) )
+          && (v16 = &players_197F98[v32], !v16->traits[18]) )
         {
-          if ( (uint8_t)v16->traits[17] && j == (_BYTE *)v12 )
+          if ( v16->traits[17] && j == (_BYTE *)v12 )
           {
             *v12 &= 0xFE7Fu;
             *(_BYTE *)v12 |= 0x80u;
@@ -3423,8 +3423,8 @@ void sub_E9D62(int a1, int16_t *a2)
             }
             else
             {
-              v12 = (int8_t)colonies_192B18[(int16_t)v25].owner;
-              players_197F98[(int8_t)colonies_192B18[(int16_t)v25].owner].unknown495[21] = v24;
+              v12 = colonies_192B18[(int16_t)v25].owner;
+              players_197F98[colonies_192B18[(int16_t)v25].owner].unknown495[21] = v24;
             }
             if ( v24 == 12 && (int16_t)v25 != -1 )
             {
@@ -3651,7 +3651,7 @@ void sub_EA2F1(int a1, int16_t *a2)
         netState_1AB03F = 17;
         if ( v33 != -1 )
         {
-          v6 = (int8_t)colonies_192B18[v33].owner;
+          v6 = colonies_192B18[v33].owner;
 LABEL_10:
           word_1AB045 = v6;
           goto LABEL_14;
@@ -3701,7 +3701,7 @@ LABEL_5:
         a2 = (int16_t *)v26;
         *(_WORD *)&v26[1] = word_1AB043;
         BYTE2(v25) = ResolveCombatAtStar_E938C(byte_1AB040, currentPlayer_19999C, word_1AB041, word_1AB043, v24, 0);
-        v8 = NetSendMessage_F6816((int16_t)players_197F98[word_1AB045].networkPlayerId, 24, (int)v24, 0x6CEu);
+        v8 = NetSendMessage_F6816(players_197F98[word_1AB045].networkPlayerId, 24, (int)v24, 0x6CEu);
         while ( netState_1AB03F != 14 )
           ServiceAudioTick_FE8BE(0, 24, (int)v24, (int16_t *)v26);
         a1 = word_1AB041;
@@ -3720,7 +3720,7 @@ LABEL_5:
         while ( netState_1AB03F != 26 )
           ServiceAudioTick_FE8BE(0, v11, v10, a2);
         sub_E85F7(dword_1AB04C);
-        NetSendMessage_F6816((int16_t)players_197F98[byte_1AB048].networkPlayerId, 25, 0, 0);
+        NetSendMessage_F6816(players_197F98[byte_1AB048].networkPlayerId, 25, 0, 0);
         a1 = word_1AB041;
         v2 = currentPlayer_19999C;
         v23 = v13;
@@ -3756,7 +3756,7 @@ LABEL_27:
         {
           v17 = &players_197F98[word_1AB045];
           if ( v17->objective == 100 )
-            NetSendMessage_F6816((int16_t)v17->networkPlayerId, 22, (int)v28, 0x6CEu);
+            NetSendMessage_F6816(v17->networkPlayerId, 22, (int)v28, 0x6CEu);
         }
         v15 = SBYTE2(v29);
         a1 = word_1AB041;
@@ -3914,7 +3914,7 @@ void sub_EA91B(int a1)
     byte_1AB04B = 0;
     byte_1AAF94[12 * v13] = -1;
     byte_1AAF8B[v11] = 25;
-    NetSendMessage_F6816((int16_t)players_197F98[v6].networkPlayerId, 22, (int)&v7, 0x6CEu);
+    NetSendMessage_F6816(players_197F98[v6].networkPlayerId, 22, (int)&v7, 0x6CEu);
   }
   else
   {
@@ -4058,8 +4058,8 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 {
                   HIWORD(v30) = HIWORD(colonies_192B18);
                   v31 = &colonies_192B18[(int16_t)v48];
-                  LOWORD(v30) = (int8_t)v31->owner;
-                  v32 = 3753 * (int8_t)v31->owner;
+                  LOWORD(v30) = v31->owner;
+                  v32 = 3753 * v31->owner;
                   v50 = v30;
                   *(_BYTE *)(v32 + (uint8_t*)players_197F98 + 516) = v49;
                 }
@@ -4372,7 +4372,7 @@ int16_t sub_EB192(int a1)
     --v4;
     if ( v5 != -1 )
     {
-      v6 = 3753 * (int8_t)v4->owner + (uint8_t*)players_197F98;
+      v6 = 3753 * v4->owner + (uint8_t*)players_197F98;
       v7 = 113 * planets_1930D4[v5].star + (uint8_t*)stars_19306C;
       v8 = &colonies_192B18[(int)(v4 - colonies_192B18)];
       while ( v8 > colonies_192B18 )
@@ -4381,30 +4381,30 @@ int16_t sub_EB192(int a1)
         --v8;
         if ( v9 != -1 )
         {
-          v25 = 3753 * (int8_t)v8->owner;
+          v25 = 3753 * v8->owner;
           v26 = v25 + (uint8_t*)players_197F98;
-          v25 = (int8_t)v4->owner;
+          v25 = v4->owner;
           v10 = &stars_19306C[planets_1930D4[v9].star];
           v30 = 0;
           if ( IsStarWithinExtendedRange_FF68A(((int)(intptr_t)v10), v25) )
           {
-            v25 = (int8_t)v4->owner;
+            v25 = v4->owner;
             v11 = &stars_19306C[planets_1930D4[v8->planet].star];
             v30 = 1;
             if ( IsStarInPlayerRange_FF666(((int)(intptr_t)v11), v25) )
-              *(_BYTE *)(v6 + (int8_t)v8->owner + 1429) = 1;
+              *(_BYTE *)(v6 + v8->owner + 1429) = 1;
           }
-          if ( IsStarWithinExtendedRange_FF68A(v7, (int8_t)v8->owner) )
+          if ( IsStarWithinExtendedRange_FF68A(v7, v8->owner) )
           {
-            v12 = (int8_t)v8->owner;
+            v12 = v8->owner;
             v30 = 1;
             if ( IsStarInPlayerRange_FF666(v7, v12) )
-              *(_BYTE *)(v26 + (int8_t)v4->owner + 1429) = 1;
+              *(_BYTE *)(v26 + v4->owner + 1429) = 1;
           }
           if ( v30 )
           {
-            *(_BYTE *)(v6 + (int8_t)v8->owner + 1412) = 1;
-            *(_BYTE *)(v26 + (int8_t)v4->owner + 1412) = 1;
+            *(_BYTE *)(v6 + v8->owner + 1412) = 1;
+            *(_BYTE *)(v26 + v4->owner + 1412) = 1;
           }
         }
       }

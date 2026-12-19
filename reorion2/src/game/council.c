@@ -284,8 +284,8 @@ void CouncilSession_156D4(int a1)
     v2 = 3753 * i;
     if ( !*(_BYTE *)((uint8_t*)players_197F98 + v2 + 36) )
     {
-      a1 = (int16_t)players_197F98[(uint8_t)i].totalPop % 10;
-      v2 = (int16_t)players_197F98[(uint8_t)i].totalPop / 10;
+      a1 = players_197F98[(uint8_t)i].totalPop % 10;
+      v2 = players_197F98[(uint8_t)i].totalPop / 10;
       if ( a1 )
         ++v2;
       if ( (int16_t)v2 > v3 )
@@ -304,8 +304,8 @@ void CouncilSession_156D4(int a1)
       LOWORD(v2) = (uint8_t)byte_19A0D8[0];
       if ( j != (uint8_t)byte_19A0D8[0] )
       {
-        a1 = (int16_t)players_197F98[(uint8_t)j].totalPop % 10;
-        v2 = (int16_t)players_197F98[(uint8_t)j].totalPop / 10;
+        a1 = players_197F98[(uint8_t)j].totalPop % 10;
+        v2 = players_197F98[(uint8_t)j].totalPop / 10;
         if ( a1 )
           ++v2;
         if ( (int16_t)v2 > (int16_t)v5 )
@@ -344,14 +344,14 @@ void CouncilSession_156D4(int a1)
     word_19A0D6 += v11;
     word_19A020[v10] = v11;
   }
-  v12 = (int16_t)players_197F98[(uint8_t)byte_19A0D8[0]].totalPop / 10;
-  if ( (int16_t)players_197F98[(uint8_t)byte_19A0D8[0]].totalPop % 10 )
+  v12 = players_197F98[(uint8_t)byte_19A0D8[0]].totalPop / 10;
+  if ( players_197F98[(uint8_t)byte_19A0D8[0]].totalPop % 10 )
     ++v12;
   word_19A0B4 = v12;
   word_19A0D6 += v12;
   v13 = 10;
-  ii = (int16_t)players_197F98[(uint8_t)byte_19A0D9].totalPop % 10;
-  v15 = (int16_t)players_197F98[(uint8_t)byte_19A0D9].totalPop / 10;
+  ii = players_197F98[(uint8_t)byte_19A0D9].totalPop % 10;
+  v15 = players_197F98[(uint8_t)byte_19A0D9].totalPop / 10;
   v16 = ii;
   if ( ii )
     ++v15;
@@ -454,8 +454,8 @@ int sub_15B90( unsigned int a1)
   int v1; // ecx
   int result; // eax
 
-  v1 = (int16_t)players_197F98[a1].totalPop % 10;
-  result = (int16_t)players_197F98[a1].totalPop / 10;
+  v1 = players_197F98[a1].totalPop % 10;
+  result = players_197F98[a1].totalPop / 10;
   if ( v1 )
     ++result;
   return result;
@@ -686,9 +686,9 @@ _BOOL2 sub_16021( int a1, int a2, int a3)
         LOWORD(v8) = v8 + 100;
       if ( sub_78398() == a1 )
         LOWORD(v8) = v8 + 40;
-      if ( (uint8_t)players_197F98[a1].traits[20] == 1 )
+      if ( players_197F98[a1].traits[20] == 1 )
         LOWORD(v8) = v8 + 40;
-      if ( (uint8_t)players_197F98[a1].traits[19] == 1 )
+      if ( players_197F98[a1].traits[19] == 1 )
         LOWORD(v8) = v8 - 100;
       if ( players_197F98[a1].techs[200] == 3 )
         LOWORD(v8) = v8 + 30;
@@ -791,8 +791,8 @@ void CouncilVoteDialog_1633C()
   int16_t v16; // [esp+9Ch] [ebp+7Eh]
 
   AssignAutoFunction_1191CA((int)DrawCouncilScreen_15421, 2);
-  v0 = (int16_t)players_197F98[(uint8_t)currentPlayer_19999C].totalPop % 10;
-  v1 = (int16_t)players_197F98[(uint8_t)currentPlayer_19999C].totalPop / 10;
+  v0 = players_197F98[(uint8_t)currentPlayer_19999C].totalPop % 10;
+  v1 = players_197F98[(uint8_t)currentPlayer_19999C].totalPop / 10;
   v16 = 0;
   if ( v0 )
     ++v1;

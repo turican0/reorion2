@@ -116,7 +116,7 @@ int DrawColonyBuiltInfo_B953E( int a1)
   }
   else
   {
-    v21 = (uint8_t*)players_197F98 + 3753 * (int8_t)colonies_192B18[v2].owner + 21;
+    v21 = (uint8_t*)players_197F98 + 3753 * colonies_192B18[v2].owner + 21;
     v18 = GetPlanetName_77B28(a1);
     v4 = (char *)GetEString_CDF5C(40);
     sprintf(v27, v4, v18, (char *)(intptr_t)v21);
@@ -894,7 +894,7 @@ char sub_BA5DA_131( int a1, int a2, int a3)
   {
     if ( sub_BC972(a1, a3, -1, -1, 0, -1) < 42 )
     {
-      v7 = (uint8_t)colonies_192B18[a1].maxFarms;
+      v7 = colonies_192B18[a1].maxFarms;
       if ( sub_BC972(a1, a3, -1, -1, 0, -1) < v7
         || g_orion150 && *Hook150_Ecode(0x1E1265) == 1   /* 1.50 0BA6B0: sub_1E127A */
         || a3 )
@@ -5549,9 +5549,9 @@ LABEL_4:
       if ( byte_182ABB != 1 )
       {
         if ( planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony == -1
-          || colonies_192B18[planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony].isOutpost == 1
+          || (uint8_t)colonies_192B18[planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony].isOutpost == 1
           || planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony == curColony_19F7A8
-          || (int8_t)colonies_192B18[planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony].owner != currentPlayer_19999C )
+          || colonies_192B18[planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].colony].owner != currentPlayer_19999C )
         {
           return 1;
         }
@@ -5964,7 +5964,7 @@ int sub_C01FC(int result, int a2)
     }
     v4 = &colonies_192B18[(int16_t)result];
   }
-  while ( (colonies_192B18[v2].owner != v4->owner || v4->isOutpost) && (_WORD)result != v2 );
+  while ( ((uint8_t)colonies_192B18[v2].owner != (uint8_t)v4->owner || (uint8_t)v4->isOutpost) && (_WORD)result != v2 );
   return result;
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
@@ -6186,7 +6186,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
   SetColonyScreenHelp_CDB01();
   v5 = (uint8_t*)colonies_192B18;
   LOWORD(a2) = currentPlayer_19999C;
-  currentPlayer_19999C = (int8_t)colonies_192B18[curColony_19F7A8].owner;
+  currentPlayer_19999C = colonies_192B18[curColony_19F7A8].owner;
   v6 = LoadColonyBuildingGraphics_B0A24();
   ServiceAudioTick_FE8BE((int)v6, v5, a1, a2);
   v7 = LoadColonyPopupPictures2_C52F6();

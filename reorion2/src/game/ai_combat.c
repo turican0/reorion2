@@ -777,7 +777,7 @@ int sub_29616()
       word_1998E0 = 0;
       if ( !word_1998CE )
         return result;
-      v2 = (int16_t)players_197F98[combatDefender_19988E].networkPlayerId;
+      v2 = players_197F98[combatDefender_19988E].networkPlayerId;
       v3 = &v7;
       return NetSendMessage_F6816(v2, 1002, (int)v3, 2u);
     }
@@ -807,7 +807,7 @@ LABEL_8:
   word_1998E0 = 0;
   if ( !word_1998CE )
     return result;
-  v2 = (int16_t)players_197F98[*(uint8_t *)(result + 32)].networkPlayerId;
+  v2 = players_197F98[*(uint8_t *)(result + 32)].networkPlayerId;
   v3 = &v7;
   return NetSendMessage_F6816(v2, 1002, (int)v3, 2u);
 }
@@ -2842,7 +2842,7 @@ LABEL_21:
         v34 = (int16_t)(*(int *)&v25[4] + v21 + sub_35CAD(a2));
         if ( (int16_t)v39 > v34 - 20 )
         {
-          if ( (uint8_t)players_197F98[v28].traits[25] )
+          if ( players_197F98[v28].traits[25] )
             return 2;
           v7 = 1;
           if ( *(_BYTE *)(313 * v35 + combatUnits_192864 + 175) >= *(_BYTE *)(combatUnits_192864 + 313 * a2 + 175)

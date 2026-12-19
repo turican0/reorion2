@@ -769,7 +769,7 @@ int sub_9E8C7( int a1)
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v4 = &colonies_192B18[i];
-    if ( (int8_t)v4->owner == a1 )
+    if ( v4->owner == a1 )
       v2 += (uint8_t)(int8_t)v4->population;
   }
   *(_WORD *)(scoreScreenState_19C7C0 + 160) = v2;
@@ -1989,7 +1989,7 @@ void sub_9FCF0( int a1)
   while ( v8 < numColonies_199996 && !v29 )
   {
     v9 = (uint8_t*)colonies_192B18;
-    if ( (int8_t)colonies_192B18[v8].owner == a1 )
+    if ( colonies_192B18[v8].owner == a1 )
     {
       for ( j = 0; ; ++j )
       {

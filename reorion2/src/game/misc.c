@@ -17,7 +17,7 @@ int16_t CountPlayerColonies_C5560( int a1)
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v5 = &colonies_192B18[i];
-    if ( (int8_t)v5->owner == a1 && !(int8_t)v5->isOutpost )
+    if ( v5->owner == a1 && !v5->isOutpost )
       ++v2;
   }
   return v2;
@@ -128,7 +128,7 @@ int sub_C58D1()
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v2 = &colonies_192B18[i];
-    if ( (int8_t)v2->owner == currentPlayer_19999C && !(int8_t)v2->isOutpost )
+    if ( v2->owner == currentPlayer_19999C && !v2->isOutpost )
     {
       v3 = (int16_t)v0++;
       *(_WORD *)(dword_1A08B0 + 2 * v3) = i;

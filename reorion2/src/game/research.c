@@ -1192,7 +1192,7 @@ int sub_10E563(int result, int a2)
   {
     LOWORD(a2) = *(_WORD *)(result + 7);
     v7 = a2 + 1;
-    if ( (uint8_t)players_197F98[currentPlayer_19999C].traits[22] == 1
+    if ( players_197F98[currentPlayer_19999C].traits[22] == 1
       || *(_WORD *)(result + 81) == 55
       || *(_WORD *)(result + 81) == 57
       || *(_WORD *)(result + 81) == 29
