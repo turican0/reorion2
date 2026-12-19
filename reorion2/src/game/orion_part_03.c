@@ -175,7 +175,7 @@ int sub_389E8( int a1, int a2, int a3, int a4)
       return 0;
     return v6;
   }
-  if ( sub_3E563(a3) )
+  if ( IsCombatUnitPresent_3E563(a3) )
     goto LABEL_31;
   if ( (word_17F815[14 * a1] & 8) != 0 )
   {
@@ -329,7 +329,7 @@ int sub_38B5E(int a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, 
   if ( !word_1998F6 )
     v78 = 15;
   sub_3B332(v44, a4, a7);
-  if ( (a7 == 1 || !sub_3E563(a4))
+  if ( (a7 == 1 || !IsCombatUnitPresent_3E563(a4))
     && (a7 && *(int16_t *)(26 * a4 + combatMissiles_192B14 + 15) > 0 || !a7 && !(uint16_t)sub_3897A(a4)) )
   {
     for ( i = 0; (int16_t)i < 8; ++i )
@@ -4231,7 +4231,7 @@ LABEL_41:
               SWORD4(v53));
             if ( SWORD4(v53) <= 0 )
             {
-              while ( !sub_A929A() )
+              while ( !NoLineEffects_A929A() )
               {
                 MarkTime_12C2A0();
                 v28 = SetPageOff_124D41();
@@ -4510,7 +4510,7 @@ void RetargetMissile_3DDD8( int a1)
         if ( *(uint8_t *)(v6 + combatUnits_192864 + 32) == v13
           && !*(_BYTE *)(v7 + 176)
           && *(_BYTE *)(v7 + 64) != 4
-          && !sub_3E563(i)
+          && !IsCombatUnitPresent_3E563(i)
           && !*(_BYTE *)(v6 + combatUnits_192864 + 36)
           && (_WORD)i != *(_WORD *)(26 * a1 + combatMissiles_192B14 + 6) )
         {
@@ -4885,7 +4885,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
     sub_A93AA((int16_t)(v55 - v53), (int16_t)(v54 - v57), *(_WORD *)(v26 + combatMissiles_192B14 + 6), 1, v61, a5);
     while ( 1 )
     {
-      result = sub_A929A();
+      result = NoLineEffects_A929A();
       if ( result )
         break;
       MarkTime_12C2A0();
@@ -4918,7 +4918,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (0003E563) --------------------------------------------------------
-_BOOL1 sub_3E563( int a1)
+_BOOL1 IsCombatUnitPresent_3E563( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return *(_BYTE *)(313 * a1 + combatUnits_192864 + 74) != 0xFF;
@@ -6227,9 +6227,9 @@ int sub_3FDB4( int a1, int a2)
   v15 = v4;
   v5 = GetBestWeapon_568EB(8);   /* wave 182: result was dropped */
   v12 = v5;
-  v13 = sub_56CA2(8);
+  v13 = GetBestKnownWeapon_56CA2(8);
   v16 = GetBestShield_5679E(8);
-  v14 = sub_5EB39(8);
+  v14 = GetPlayerComputerRating_5EB39(8);
   v6 = GetBestArmor_5685F(8);   /* wave 182: result was dropped */
   v17 = *(int16_t *)((char *)&word_17F642 + 15 * v6);
   v7 = sub_56D3A(8, a2);
@@ -6311,7 +6311,7 @@ int sub_3FEF2()
   *(_WORD *)(v5 + 9) = 7;
   *(_WORD *)(v5 + 21) = v7 + 45;
   *(_WORD *)(v5 + 19) = 0;
-  LOWORD(v5) = sub_5EB39(8);
+  LOWORD(v5) = GetPlayerComputerRating_5EB39(8);
   result = 33 * numCombatUnits_1998C0;
   v9 = dword_192844;
   *(_WORD *)(dword_192844 + result + 27) = 0;
@@ -6712,8 +6712,8 @@ LABEL_91:
   if ( combatAttacker_1998AC < 8 && combatDefender_19988E < 8 )
   {
     if ( combatColony_199878 != -1 )
-      sub_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, a5, 1);
-    sub_F975C(-15 * v70, combatAttacker_1998AC, combatDefender_19988E, 11, a5, 0);
+      AddRelationEventOrSend_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, a5, 1);
+    AddRelationEventOrSend_F975C(-15 * v70, combatAttacker_1998AC, combatDefender_19988E, 11, a5, 0);
   }
   if ( (_WORD)v66 )
   {
@@ -7638,9 +7638,9 @@ char *sub_416CF(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
   v59 = v8;
   v9 = GetBestWeapon_568EB(v7);   /* wave 182: result was dropped */
   v10 = v9;
-  v57 = sub_56CA2(v7);
+  v57 = GetBestKnownWeapon_56CA2(v7);
   v58 = GetBestShield_5679E(v7);
-  LOWORD(v11) = sub_5EB39(v7);
+  LOWORD(v11) = GetPlayerComputerRating_5EB39(v7);
   v56 = v11;
   v55 = 10 * (GetBestDrive_56726(v7) - 1);
   if ( v7 < 8 )
@@ -8581,7 +8581,7 @@ bool sub_42A27( int a1)
   v2 = 313 * a1 + combatUnits_192864;
   v3 = 0;
   if ( !*(_BYTE *)(v2 + 36) && !*(_BYTE *)(v2 + 176) )
-    return !sub_3E563(a1);
+    return !IsCombatUnitPresent_3E563(a1);
   return v3;
 }
 // 192864: using guessed type int combatUnits_192864;
@@ -9179,7 +9179,7 @@ void TacticalCombatLoop_42F7F(int a1, int a2, int a3)
     v157 = 0;
     if ( !*(_BYTE *)(v6 + 36) && !*(_BYTE *)(v6 + 176) )
     {
-      LOBYTE(v6) = sub_3E563(i);
+      LOBYTE(v6) = IsCombatUnitPresent_3E563(i);
       v157 = (_BYTE)v6 == 0 || g_orion150 && word_17D853;   /* 1.50 0430B7: sub_1E1775 */
     }
     if ( v157 )
@@ -9201,7 +9201,7 @@ void TacticalCombatLoop_42F7F(int a1, int a2, int a3)
   for ( j = 0; (int16_t)j < numCombatUnits_1998C0; ++j )
   {
     if ( !*(_BYTE *)(combatUnits_192864 + 313 * (int16_t)j + 36)
-      && !sub_3E563(j)
+      && !IsCombatUnitPresent_3E563(j)
       && (!(_WORD)v148 || CombatUnitHasWorkingSystem_4B0D3(j, 34))
       && (word_17D853 || *(uint8_t *)(combatUnits_192864 + 313 * (int16_t)j + 32) == (_WORD)a1) )
     {
@@ -9339,7 +9339,7 @@ void TacticalCombatLoop_42F7F(int a1, int a2, int a3)
           }
         }
         curCombatUnit_1998F8 = word_19296C[word_1998D8];
-        if ( sub_3E563(curCombatUnit_1998F8) )
+        if ( IsCombatUnitPresent_3E563(curCombatUnit_1998F8) )
         {
           word_19296C[word_1998D8] = -1;
           v103 = Hook150_1E17BD((int16_t)a1, v22);   /* 1.50 044B6B; wave 184: 455A4 result -> var_38 */
@@ -10050,7 +10050,7 @@ LABEL_311:
               }
               else
               {
-                if ( sub_3E563(SWORD2(v145)) )
+                if ( IsCombatUnitPresent_3E563(SWORD2(v145)) )
                 {
                   LoadKenText_58F1E(61, (char *)&v130, 80);
                   j = 0;
@@ -11874,7 +11874,7 @@ LABEL_30:
           goto LABEL_36;
         goto LABEL_30;
       }
-      if ( sub_3E563(*(int16_t *)((char *)word_18C9A8 + v15)) )
+      if ( IsCombatUnitPresent_3E563(*(int16_t *)((char *)word_18C9A8 + v15)) )
       {
 LABEL_36:
         v18 = dword_19287C;
@@ -12701,7 +12701,7 @@ LABEL_36:
     v66 = v65;
     v67 = combatAttacker_1998AC;
     word_199254[combatAttacker_1998AC] = v66;
-    v68 = sub_56CA2(v67);
+    v68 = GetBestKnownWeapon_56CA2(v67);
     v62 = combatAttacker_1998AC;
     word_199242[combatAttacker_1998AC] = v68;
   }
@@ -12711,7 +12711,7 @@ LABEL_36:
     v70 = v69;
     v71 = combatDefender_19988E;
     word_199254[combatDefender_19988E] = v70;
-    v72 = sub_56CA2(v71);
+    v72 = GetBestKnownWeapon_56CA2(v71);
     v62 = combatDefender_19988E;
     word_199242[combatDefender_19988E] = v72;
   }
@@ -13997,7 +13997,7 @@ int sub_4954A( int a1, int a2)
   v29 = 129 * v41;
   *(_WORD *)(v28 + combatUnits_192864 + 170) = sub_58387(v41, v29, a2, v41);
   v30 = ships_197F9C;
-  LOWORD(v30) = sub_58425(v41) - *(_WORD *)(v29 + v30 + 123);
+  LOWORD(v30) = CalcShipArmorPoints_58425(v41) - *(_WORD *)(v29 + v30 + 123);
   v31 = v28 + combatUnits_192864;
   v32 = v29 + ships_197F9C;
   *(_WORD *)(v31 + 194) = v30;
@@ -14014,7 +14014,7 @@ int sub_4954A( int a1, int a2)
   v42 = 313 * (int16_t)a2;
   v34 = v42 + combatUnits_192864;
   *(_BYTE *)(v34 + 75) = 0;
-  sub_36470(v34);
+  CalcDesignCombatStats_36470(v34);
   v35 = (uint8_t *)(129 * v41 + ships_197F9C);
   v36 = (int16_t *)(v42 + combatUnits_192864);
   v36[154] = *(int16_t *)(v42 + combatUnits_192864 + 254) * (100 - v35[110]) / 100;
@@ -14623,7 +14623,7 @@ void sub_4A4E4( int a1)
     v2 = 313 * i;
     if ( !*(_BYTE *)(v2 + combatUnits_192864 + 36)
       && *(uint8_t *)(v2 + combatUnits_192864 + 32) == a1
-      && !sub_3E563(i)
+      && !IsCombatUnitPresent_3E563(i)
       && sub_3E57C(i) )
     {
       v3 = (uint8_t *)(v2 + combatUnits_192864);
@@ -14888,7 +14888,7 @@ int SetupAntaresCombatPlanet_4A8D3()
     *(_BYTE *)(v6 + v7 + 178) = 0;
   }
   while ( (int16_t)v5 < 5 );
-  sub_36470(v6);
+  CalcDesignCombatStats_36470(v6);
   v8 = combatUnits_192864;
   *(_WORD *)(combatUnits_192864 + 254) = 0;
   v9 = lbxCachePool_193174;
@@ -15224,7 +15224,7 @@ void sub_4AA36( int a1, int a2)
   *(_BYTE *)(v46 + 175) = 0;
   *(_WORD *)(v46 + 192) = 0;
   *(_WORD *)(v46 + 59) = 0;
-  sub_36470(v46);
+  CalcDesignCombatStats_36470(v46);
   v47 = combatUnits_192864;
   *(_WORD *)(combatUnits_192864 + 254) = 0;
   *(_WORD *)(v47 + 308) = 0;
@@ -15322,7 +15322,7 @@ char sub_4B11E( int a1, int a2, int a3)
       if ( *(_BYTE *)(3753 * i + (uint8_t*)players_197F98 + 40) != 100 && i != v3 )
       {
         v5 = Random_1247A0(0xAu);
-        LOBYTE(a1) = sub_F975C(-v5, v3, i, 6, a2, a3);
+        LOBYTE(a1) = AddRelationEventOrSend_F975C(-v5, v3, i, 6, a2, a3);
       }
     }
   }
@@ -15452,7 +15452,7 @@ void sub_4B184( int a1, int a2, int a3)
           *(_WORD *)(v20 + 192) = 0;
           v22 = *(int16_t *)(v20 + 30);
           if ( g_orion150 ? v22 > -1 : v22 != -1 )   /* 1.50 4B48B: jle */
-            *(_WORD *)(v59 + combatUnits_192864 + 194) = sub_58425(v22);
+            *(_WORD *)(v59 + combatUnits_192864 + 194) = CalcShipArmorPoints_58425(v22);
         }
         sub_4B9E1(i);
       }
@@ -15544,9 +15544,9 @@ LABEL_13:
       if ( (int16_t)v3 <= 0 )
         v3 = 1;
       if ( a2 > 0 && byte_19B57C )
-        sub_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, a1, a2);
+        AddRelationEventOrSend_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, a1, a2);
       if ( byte_19B57C )
-        sub_F975C(-15 * v3, combatAttacker_1998AC, combatDefender_19988E, 11, a1, 0);
+        AddRelationEventOrSend_F975C(-15 * v3, combatAttacker_1998AC, combatDefender_19988E, 11, a1, 0);
     }
   }
   for ( j = 1; (int16_t)j < numCombatUnits_1998C0; ++j )
@@ -15766,7 +15766,7 @@ void sub_4B9E1( int a1)
     }
     while ( (int16_t)v19 < 5 );
     *(_WORD *)(v10 + 125) = *(_WORD *)(v9 + 192);
-    v13 = sub_58425(v2) - *(_WORD *)(v9 + 194);
+    v13 = CalcShipArmorPoints_58425(v2) - *(_WORD *)(v9 + 194);
     v14 = v18 + ships_197F9C;
     *(_WORD *)(v14 + 123) = v13;
     if ( g_orion150 )   /* 1.50 04BB4B: sub_1E1DE9 - sub_1E8CC7(ship, leader) instead of the bytes +70h..+6Fh */
@@ -16256,7 +16256,7 @@ LABEL_40:
       *(_WORD *)(v66 + 192) = 0;
       *(_BYTE *)(v66 + 75) = 0;
       *(_BYTE *)(v66 + 175) = v68;
-      sub_36470(v66);
+      CalcDesignCombatStats_36470(v66);
       v69 = 313 * numCombatUnits_1998C0;
       if ( g_orion150 )   /* 1.50 04C993: sub_1E142B */
         Hook150_1E142B(numCombatUnits_1998C0);
@@ -16501,7 +16501,7 @@ void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
       v19 = 129 * (int16_t)a1;
       word_199ABC = Hook150_1E1526(a1, (int16_t)a1, a1, a4);   /* 1.50 04CD7A */
       v20 = ships_197F9C;
-      word_199AD4 = sub_58425(a1) - *(_WORD *)(v20 + v19 + 123);
+      word_199AD4 = CalcShipArmorPoints_58425(a1) - *(_WORD *)(v20 + v19 + 123);
       byte_199A45 = *(_BYTE *)(v19 + ships_197F9C + 22);
       word_199AD2 = *(_WORD *)(v19 + ships_197F9C + 125);
       if ( byte_199A37 == 5 )
@@ -16509,7 +16509,7 @@ void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
       else
         word_199AD6 = *(char *)(v19 + ships_197F9C + 92);
       byte_199A5D = 0;
-      sub_36470((int)byte_199A12);
+      CalcDesignCombatStats_36470((int)byte_199A12);
       v21 = (uint8_t *)(129 * (int16_t)a1 + ships_197F9C);
       word_199B46 = word_199B10 * (100 - v21[110]) / 100;
       word_199B12 = word_199ADC * (100 - v21[111]) / 100;
@@ -16920,7 +16920,7 @@ void sub_4D18E()
   v35 = byte_180142;
   *(_BYTE *)(v33 + 75) = 0;
   *(_BYTE *)(v33 + 175) = v35;
-  sub_36470(v33);
+  CalcDesignCombatStats_36470(v33);
   *(_WORD *)(combatUnits_192864 + 313 * numCombatUnits_1998C0 + 39) = 0;
   if ( g_orion150 )   /* 1.50 04D739: sub_1E145B */
     *(_BYTE *)(combatUnits_192864 + 313 * numCombatUnits_1998C0 + 37) = *Hook150_Eseg(0x23F09F) ? 5 : 4;
@@ -18285,7 +18285,7 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   {
     v26 = 1;
     v25 = 1;
-    sub_27094(a1, v32, 0, 0xC343CB00, v24, v22, (int16_t *)&v27, 1);
+    GetTradeableTechs_27094(a1, v32, 0, 0xC343CB00, v24, v22, (int16_t *)&v27, 1);
     v9 = 0;
     v10 = 0;
     do

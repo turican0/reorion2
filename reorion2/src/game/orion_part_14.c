@@ -2266,7 +2266,7 @@ char sub_D896F(int a1, int16_t *a2)
 LABEL_37:
     while ( (int16_t)v28 > 0 )
     {
-      sub_FE9B5(v23, v13);
+      ShuffleByteArray_FE9B5(v23, v13);
       --v28;
       v6 = qsort(v23, v13, 1, sub_D8847);   /* vlna 84: komparator z asm */
       v17 = v13;
@@ -2561,7 +2561,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
         {
           if ( *(int16_t *)(-129 * (v19 + 100) + ships_197F9C + 94) > v18 )
           {
-            v21 = sub_E1002(v7, v19, v18);   /* wave 182: result was dropped */
+            v21 = CalcBuyCost_E1002(v7, v19, v18);   /* wave 182: result was dropped */
             v22 = v21;
             if ( v21 <= v43 )
             {
@@ -9860,7 +9860,7 @@ int CanCompleteBuildItem_E0FA4(int a1)
 
 
 //----- (000E1002) --------------------------------------------------------
-int sub_E1002(char *a1, unsigned int a2, int a3)
+int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
 {
   int v3; // esi
   int half; // edi
@@ -9897,14 +9897,14 @@ int sub_E1002(char *a1, unsigned int a2, int a3)
 
 
 //----- (000E1085) --------------------------------------------------------
-int sub_E1085(int a1)
+int GetColonyBuyCost_E1085(int a1)
 {
-  return sub_E1002((char *)a1, *(int16_t *)(a1 + 277), *(int16_t *)(a1 + 293));   /* wave 182: eax passes through */
+  return CalcBuyCost_E1002((char *)a1, *(int16_t *)(a1 + 277), *(int16_t *)(a1 + 293));   /* wave 182: eax passes through */
 }
 
 
 //----- (000E109D) --------------------------------------------------------
-int sub_E109D( int a1)
+int BuyColonyProduction_E109D( int a1)
 {
   char *v1; // ebx
   int v2; // edx
@@ -9916,7 +9916,7 @@ int sub_E109D( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = (char *)(361 * a1 + (uint8_t*)colonies_192B18);
   v2 = 3753 * *v1 + (uint8_t*)players_197F98;
-  v3 = sub_E1085((int)v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
+  v3 = GetColonyBuyCost_E1085((int)v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
   *(_DWORD *)(v2 + 50) -= v3;
   v4 = *(int16_t *)(v1 + 277);
   v5 = GetBuildItemCost_E0DD6(v1, v4);
@@ -9937,7 +9937,7 @@ _BOOL1 sub_E10EA( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = (char *)(361 * a1 + (uint8_t*)colonies_192B18);
-  v2 = sub_E1002(v1, *(int16_t *)(v1 + 277), *(int16_t *)(v1 + 293));   /* wave 184: E1120 cmp eax - the cost was dropped */
+  v2 = CalcBuyCost_E1002(v1, *(int16_t *)(v1 + 277), *(int16_t *)(v1 + 293));   /* wave 184: E1120 cmp eax - the cost was dropped */
   return v2 <= *(int *)((uint8_t*)players_197F98 + 3753 * *v1 + 50);
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
@@ -10304,7 +10304,7 @@ LABEL_88:
     goto LABEL_3;
   }
   v45 = IsEvent17AtColony_23509((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-  v3 = sub_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
+  v3 = IsEvent16AtColony_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
   v4 = *(int16_t *)(a1 + 231) + *(int16_t *)(a1 + 243);
   v5 = (uint8_t)a1[252];
   v44 = v3;
@@ -12108,7 +12108,7 @@ void sub_E36DF_131(char *a1, int a2)
         v7 = v41;
         *(_WORD *)(v41 + 291) = -3;
         *(_WORD *)(v7 + 277) = -1;
-        sub_BAA3B((int)((uint8_t*)v7 - (uint8_t*)colonies_192B18) / 361);
+        PurgeColonyBuildQueue_BAA3B((int)((uint8_t*)v7 - (uint8_t*)colonies_192B18) / 361);
       }
     }
 LABEL_102:
@@ -12184,7 +12184,7 @@ LABEL_25:
     }
 LABEL_95:
     v56 -= v58;
-    sub_BAA3B((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
+    PurgeColonyBuildQueue_BAA3B((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     if ( *(int16_t *)(v41 + 277) == -1 && v41[297] )
     {
       sub_D2783(v41, a2);
@@ -12736,7 +12736,7 @@ LABEL_23:
     }
 LABEL_28:
     sub_57112(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
-    sub_10038C();
+    UpdatePlayerDriveSpeeds_10038C();
     goto LABEL_29;
   }
   if ( a2 < 0x2Au )
@@ -13350,7 +13350,7 @@ void sub_E4B5F_131( int a1, int a2)
 
 
 //----- (000E4CD2) --------------------------------------------------------
-_BOOL1 sub_E4CD2(int a1, int a2)
+_BOOL1 IsIndependentOf_E4CD2(int a1, int a2)
 {
   return *(char *)(3753 * a2 + (uint8_t*)players_197F98 + 3698) != a1 && *(char *)((uint8_t*)players_197F98 + 3753 * a1 + 3698) == -1;
 }
@@ -14093,7 +14093,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   v22 = 30000;
   for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE(i, a4) )
     i -= 361;
-  LOWORD(v6) = sub_10038C();
+  LOWORD(v6) = UpdatePlayerDriveSpeeds_10038C();
   RecalculateAllColonies_E2B31(0, (int)a4);
   v7 = (uint8_t*)players_197F98 + 3753 * numPlayers_199998;
   while ( v7 > (uint8_t*)players_197F98 )

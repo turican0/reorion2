@@ -561,7 +561,7 @@ int sub_BC30B(int a1, int a2)
 
 
 //----- (000BC5D8) --------------------------------------------------------
-int16_t sub_BC5D8( int a1, int a2, int a3)
+int16_t GetColonyGridPoint_BC5D8( int a1, int a2, int a3)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
@@ -572,7 +572,7 @@ int16_t sub_BC5D8( int a1, int a2, int a3)
 
 
 //----- (000BC5F2) --------------------------------------------------------
-int16_t sub_BC5F2( int a1, int a2, int16_t *a3, int16_t *a4)
+int16_t GetColonyGridCell_BC5F2( int a1, int a2, int16_t *a3, int16_t *a4)
 {
   int16_t v4; // di
   int16_t result; // ax
@@ -580,14 +580,14 @@ int16_t sub_BC5F2( int a1, int a2, int16_t *a3, int16_t *a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = a1 + 1;
-  *a3 = sub_BC5D8(a1, a2, 0);
-  a3[1] = sub_BC5D8(v4, a2, 0);
-  a3[2] = sub_BC5D8(v4, a2 + 1, 0);
-  a3[3] = sub_BC5D8(a1, a2 + 1, 0);
-  *a4 = sub_BC5D8(a1, a2, 1);
-  a4[1] = sub_BC5D8(v4, a2, 1);
-  a4[2] = sub_BC5D8(v4, a2 + 1, 1);
-  result = sub_BC5D8(a1, a2 + 1, 1);
+  *a3 = GetColonyGridPoint_BC5D8(a1, a2, 0);
+  a3[1] = GetColonyGridPoint_BC5D8(v4, a2, 0);
+  a3[2] = GetColonyGridPoint_BC5D8(v4, a2 + 1, 0);
+  a3[3] = GetColonyGridPoint_BC5D8(a1, a2 + 1, 0);
+  *a4 = GetColonyGridPoint_BC5D8(a1, a2, 1);
+  a4[1] = GetColonyGridPoint_BC5D8(v4, a2, 1);
+  a4[2] = GetColonyGridPoint_BC5D8(v4, a2 + 1, 1);
+  result = GetColonyGridPoint_BC5D8(a1, a2 + 1, 1);
   a4[3] = result;
   return result;
 }
@@ -662,7 +662,7 @@ _BOOL1 sub_BC768( int a1, int a2, int a3, int a4)
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 0;
   v5 = 0;
-  sub_BC5F2(a3, a4, v8, v9);
+  GetColonyGridCell_BC5F2(a3, a4, v8, v9);
   do
   {
     if ( sub_EB4DD(a1, a2, v8[v5], v9[v5], v8[(v5 + 1) % 4], v9[(v5 + 1) % 4], v8[(v5 + 2) % 4], v9[(v5 + 2) % 4]) > 0 )
@@ -706,7 +706,7 @@ void sub_BC811( int a1, int a2)
 
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
-  sub_BC5F2(a1, a2, v4, v3);
+  GetColonyGridCell_BC5F2(a1, a2, v4, v3);
   sub_C5E2D((int)v4, (int)v3, 1, 2);
   DisableClipping_12B65C();   /* wave 184: BC856 -> BC85B */
 }
@@ -1395,7 +1395,7 @@ LABEL_10:
     Print_1212B3(0, 0, v9);
     goto LABEL_11;
   }
-  if ( sub_234B8(curColony_19F7A8) )
+  if ( IsEvent16AtColony_234B8(curColony_19F7A8) )
   {
     v8 = sub_C5D97(30, 2);
     sub_BB012(4u, v8);
@@ -1619,8 +1619,8 @@ int sub_BD988( int a1, int a2, int a3, int a4, int a5)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v5 = (int16_t *)GetBuildingPicture_AF6DC(a4, a5, a3);
-  v9 = sub_BC5D8(a4, a5, 0) - 60;
-  v6 = sub_BC5D8(a4, a5, 1) - 120;
+  v9 = GetColonyGridPoint_BC5D8(a4, a5, 0) - 60;
+  v6 = GetColonyGridPoint_BC5D8(a4, a5, 1) - 120;
   CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
   AddPictureToBitmap_12F7E6((int16_t)-v9, (int16_t)-v6, v5, (int16_t *)dword_19DD8C);
   sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
@@ -1755,7 +1755,7 @@ int sub_BDC18( int a1, int a2)
 
 
 //----- (000BDC93) --------------------------------------------------------
-int sub_BDC93( int a1)
+int GetColonyBuildTurns_BDC93( int a1)
 {
   int v1; // edx
   int result; // eax
@@ -1780,7 +1780,7 @@ int PrintBuildTurns_BDCD8()
   int64_t v2; // rax
   _BYTE v4[500]; // [esp+0h] [ebp-1F4h] BYREF
 
-  v0 = sub_BDC93(curColony_19F7A8);
+  v0 = GetColonyBuildTurns_BDC93(curColony_19F7A8);
   SetFontStyleShadow_120CCB(0, (int)&unk_182C2E);
   if ( g_orion150 )   /* 1.50 0BDCFB: sub_1EE5AF, the rest nop */
   {
@@ -2359,8 +2359,8 @@ void sub_BE896( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = (int16_t *)GetBuildingPicture_AF6DC(a1, a2, dword_182AFD[6 * a1 + a2]);
-  v5 = sub_BC5D8(a1, a2, 0) - 60;
-  v4 = sub_BC5D8(a1, a2, 1) - 120;
+  v5 = GetColonyGridPoint_BC5D8(a1, a2, 0) - 60;
+  v4 = GetColonyGridPoint_BC5D8(a1, a2, 1) - 120;
   CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
   AddPictureToBitmap_12F7E6((int16_t)-v5, (int16_t)-v4, v3, (int16_t *)dword_19DD8C);
   sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
@@ -2397,9 +2397,9 @@ void sub_BE960( int a1, int a2, int a3, int a4, int a5)
   v7 = a1;
   v8 = a3;
   v9 = (int16_t *)GetBuildingPicture_AF6DC(a2, a3, v7);
-  LOWORD(v10) = sub_BC5D8(a2, v8, 0);
+  LOWORD(v10) = GetColonyGridPoint_BC5D8(a2, v8, 0);
   v13 = v10 - 60;
-  v11 = sub_BC5D8(a2, v8, 1) - 120;
+  v11 = GetColonyGridPoint_BC5D8(a2, v8, 1) - 120;
   CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
   AddPictureToBitmap_12F7E6((int16_t)-(int16_t)v13, (int16_t)-v11, v9, (int16_t *)dword_19DD8C);
   sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
@@ -2716,7 +2716,7 @@ _BOOL1 sub_BEFA8( int a1)
                             + 42,
                               currentPlayer_19999C) )
     {
-      v3 = sub_E1085((int)(361 * v1 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBF006 */
+      v3 = GetColonyBuyCost_E1085((int)(361 * v1 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBF006 */
       if ( v3 > 0 )
         return 1;
     }
@@ -3285,7 +3285,7 @@ LABEL_4:
         word_199832 = i;
         word_199834 = *(_WORD *)((uint8_t*)planets_1930D4 + 17 * GetStarPlanet_79C54(dword_19F82C, i));
         v4 = (int16_t)curColony_19F7A8;
-        sub_BAA3B(curColony_19F7A8);
+        PurgeColonyBuildQueue_BAA3B(curColony_19F7A8);
         v5 = (uint8_t*)colonies_192B18 + 361 * v4;
         if ( *(int16_t *)(v5 + 277) == -1 )
           *(_WORD *)(v5 + 277) = -2;
@@ -3397,7 +3397,7 @@ int BuyProduction_BFC0B( int a1)
     v13 = 568;
     goto LABEL_12;
   }
-  v7 = sub_E1085((int)v4);   /* wave 182: 0xBFC89 */
+  v7 = GetColonyBuyCost_E1085((int)v4);   /* wave 182: 0xBFC89 */
   if ( v7 <= 0 )
   {
     if ( *(int16_t *)(v3 + (uint8_t*)colonies_192B18 + 277) == -1 )
@@ -3408,7 +3408,7 @@ int BuyProduction_BFC0B( int a1)
   }
   if ( !sub_E10EA(a1) )
   {
-    v15 = sub_E1085((int)(v3 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBFD2D */
+    v15 = GetColonyBuyCost_E1085((int)(v3 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBFD2D */
     v19 = (int16_t)(v15 - *(_WORD *)(3753 * *(char *)(v3 + (uint8_t*)colonies_192B18) + (uint8_t*)players_197F98 + 50));
     v16 = (char *)GetEString_CDF5C(564);
     sprintf(v20, v16, v19);
@@ -3430,13 +3430,13 @@ LABEL_20:
   }
   v8 = *(int16_t *)(v3 + (uint8_t*)colonies_192B18 + 293);
   v18 = (int16_t)GetCurrentBuildCost_E0F95(v3 + (uint8_t*)colonies_192B18) - v8;
-  v9 = sub_E1085((int)(v3 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBFCCE */
+  v9 = GetColonyBuyCost_E1085((int)(v3 + (uint8_t*)colonies_192B18));   /* wave 182: 0xBFCCE */
   v17 = v9;
   v10 = (char *)GetEString_CDF5C(269);
   v11 = sprintf(v20, v10, v17, v18);
   LOWORD(v11) = ConfirmDialog_77658((int)v20);   /* wave 182: YES/NO answer was dropped */
   if ( (_WORD)v11 )
-    sub_E109D((int16_t)a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
+    BuyColonyProduction_E109D((int16_t)a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
   return UpdateColonyScreen_BB1A6(a1, (int16_t)a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
 }
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
@@ -3707,7 +3707,7 @@ int sub_C0257( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = (int16_t)curColony_19F7A8;
-  sub_BAA3B(curColony_19F7A8);
+  PurgeColonyBuildQueue_BAA3B(curColony_19F7A8);
   v4 = (uint8_t*)colonies_192B18 + 361 * v3;
   if ( *(int16_t *)(v4 + 277) == -1 )
     *(_WORD *)(v4 + 277) = -2;
@@ -3921,7 +3921,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
   ServiceAudioTick_FE8BE((int)v8, v5, a1, a2);
   v9 = sub_BB7BB();
   ServiceAudioTick_FE8BE((int)v9, v5, a1, a2);
-  v10 = sub_BB8DD();
+  v10 = LoadColonyLeaderPicture_BB8DD();
   ServiceAudioTick_FE8BE(v10, v5, a1, a2);
   sub_B5FBE();
   v11 = sub_AF74F();
@@ -3998,7 +3998,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
     if ( !v23 )
     {
       v18 = (int16_t)curColony_19F7A8;
-      sub_BAA3B(curColony_19F7A8);
+      PurgeColonyBuildQueue_BAA3B(curColony_19F7A8);
       v19 = (uint8_t*)colonies_192B18 + 361 * v18;
       if ( *(int16_t *)(v19 + 277) == -1 )
         *(_WORD *)(v19 + 277) = -2;
@@ -4130,7 +4130,7 @@ int16_t PictureToMouseSimple_C0A5F(int16_t *a1)
 
 
 //----- (000C0ABC) --------------------------------------------------------
-void sub_C0ABC()
+void CancelColonistPick_C0ABC()
 {
   ClearCursorImage_12E332(19);
   SetMouseList_123E6C((int)unk_17CF0C, 1);
@@ -6143,7 +6143,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   {
     SetFontStyleShadow_120CCB(0, (int)&unk_182C2E);
     sub_C28A8(a1_idx);
-    v15 = sub_BDC93(v3);
+    v15 = GetColonyBuildTurns_BDC93(v3);
     SetColonyFont_BB04E(1u);
     v16 = (uint8_t*)colonies_192B18 + 361 * v3;
     v17 = *(int16_t *)(v16 + 277);
@@ -6317,8 +6317,8 @@ int sub_C3614( int a1, int a2)
   v8 = strcmp(v10, v9);
   if ( (_WORD)v8 )
     return -v8;
-  v11 = sub_BDC93(a1);
-  v12 = sub_BDC93(a2);
+  v11 = GetColonyBuildTurns_BDC93(a1);
+  v12 = GetColonyBuildTurns_BDC93(a2);
   if ( v11 >= v12 )
     return v11 > v12;
   else
@@ -7864,7 +7864,7 @@ int sub_C5426( int a1, int a2)
                                  * *(uint8_t *)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 2) + 2)
                                  + 42) >> currentPlayer_19999C)
       & 1) != 0
-    || sub_234B8(a1) )
+    || IsEvent16AtColony_234B8(a1) )
   {
     sub_BB012(4u, 0);
   }
@@ -8277,7 +8277,7 @@ int16_t SetFadeStart_C5B94( int result)
 
 
 //----- (000C5BB0) --------------------------------------------------------
-int16_t sub_C5BB0()
+int16_t GetFadeStart_C5BB0()
 {
   return (uint8_t)fadeStart_18319C;
 }
@@ -8485,7 +8485,7 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 
 
 //----- (000C5ED3) --------------------------------------------------------
-int sub_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6)
+int PrintWrappedCenteredVEx_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
@@ -8499,7 +8499,7 @@ int sub_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (000C5F14) --------------------------------------------------------
-int sub_C5F14(int a1, int a2, int a3, int a4, int a5)
+int PrintWrappedCenteredV_C5F14(int a1, int a2, int a3, int a4, int a5)
 {
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */

@@ -2439,7 +2439,7 @@ void sub_E84A5(int16_t *a1, int16_t *a2, int a3)
 
 
 //----- (000E859D) --------------------------------------------------------
-int sub_E859D(int a1)
+int ShowCombatResultMessage_E859D(int a1)
 {
   PlaySoundEffect_147D7(51);
   UpdateStarDisplayOwners_8A4C4();
@@ -2722,7 +2722,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
           *(_BYTE *)(stars_19306C + 113 * v27[2] + 40) = 0;
         }
         v13 = 1;
-        sub_F975C(-10000, v6, v7, 10, v9, (int16_t)v14);
+        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, (int16_t)v14);
         break;
       case 2:   /* E8B5A */
         v15 = GetRandomSeed_12484C();
@@ -2733,7 +2733,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         sub_EC831(a1, (int16_t)a2, v5, (int16_t *)(a4 + 0x58), (int)(intptr_t)(a4 + 0x8F));
         v12 = sub_CAB21((int)(intptr_t)(a4 + 15), (_BYTE *)(a4 + 0x58), (_BYTE *)(a4 + 0x8F), (int *)(intptr_t)v15,
                         (int16_t)a3, v10, (uint8_t)v11);
-        sub_F975C(-10000, v6, v7, 10, v9, *(int16_t *)(a4 + 27));
+        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(int16_t *)(a4 + 27));
         if ( a4[81] )
         {
           DestroyColony_DCDAC(v5, 1);
@@ -2745,7 +2745,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
           v13 = 1;
         }
         v10 = -1;
-        v14 = 10;   /* ecx of sub_F975C, kept by the callees */
+        v14 = 10;   /* ecx of AddRelationEventOrSend_F975C, kept by the callees */
         break;
       case 3:   /* E8C3D */
         sub_ED48B(a1, (int16_t)a2, (int16_t)a3, a4 + 0x58);   /* wave 184: E8C50 eax = ships, edx = count, ebx = colony */
@@ -2756,7 +2756,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         SetRandomSeed_124820(v15);
         if ( *(int16_t *)(a4 + 0x272) )
           ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), *(int16_t *)(a4 + 0x274));
-        sub_F975C(-10000, v6, v7, 10, v9, 0);
+        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, 0);
         if ( *v5 == v6 )
         {
           ++*(_BYTE *)(dword_1AA3E0 + 11 * v6 + 7);
@@ -2770,7 +2770,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         a4[0x6CD] = 1;
         if ( *(int16_t *)(a4 + 0x272) )
           ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), *(int16_t *)(v5 + 2));
-        sub_F975C(-10000, v6, v7, 10, v9, *(uint8_t *)(v5 + 10));
+        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(uint8_t *)(v5 + 10));
         ++*(_BYTE *)(dword_1AA3E0 + 11 * v6 + 7);
         v13 = 1;
         --*(_BYTE *)(dword_1AA3E0 + 11 * v7 + 7);
@@ -2898,7 +2898,7 @@ LABEL_AI:   /* E8DFE: an AI attacker */
       && (!byte_199CB4 || gameMode_199F3A != 2 && gameMode_199F3A != 3 || *(int16_t *)(PL_E87D2(v7) + 43) == word_1AAF86)
       && (uint8_t)a4[80] )
       sub_B4D02((_BYTE *)(a4 + 15));
-    sub_F975C(-10000, v6, v7, 10, v16, *(int16_t *)(a4 + 27));
+    AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v16, *(int16_t *)(a4 + 27));
     if ( a4[81] )
     {
       v18 = 1;
@@ -2918,7 +2918,7 @@ LABEL_91B8:
     sub_C5C7F(0);
     SetRandomSeed_124820(v15);
   }
-  sub_F975C(-10000, v6, v7, 10, v16, 0);
+  AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v16, 0);
   if ( *v5 == v6 )
   {
     ++*(_BYTE *)(dword_1AA3E0 + 11 * v6 + 7);
@@ -3500,7 +3500,7 @@ void sub_E9D62(int a1, int16_t *a2)
   _BYTE v17[6424]; // [esp+0h] [ebp-1A1Eh] BYREF
   _BYTE v18[148]; // [esp+1918h] [ebp-106h] BYREF
   _BYTE v19[76]; // [esp+19ACh] [ebp-72h] BYREF
-  char v20[76]; // [esp+19F8h] [ebp-26h] BYREF - wave 182: var_A8, the star list for sub_FE9B5 (was one char)
+  char v20[76]; // [esp+19F8h] [ebp-26h] BYREF - wave 182: var_A8, the star list for ShuffleByteArray_FE9B5 (was one char)
   _BYTE v21[64]; // [esp+1A44h] [ebp+26h] BYREF
   int v22; // [esp+1A84h] [ebp+66h] BYREF
   int v23; // [esp+1A88h] [ebp+6Ah]
@@ -3547,7 +3547,7 @@ void sub_E9D62(int a1, int16_t *a2)
           *v10 = i;
         }
       }
-      sub_FE9B5((_BYTE *)dword_1AA37C, word_1AA3E8);
+      ShuffleByteArray_FE9B5((_BYTE *)dword_1AA37C, word_1AA3E8);
       if ( (uint8_t)gameMode_199F3A <= 1u )
       {
         memset(v21, 0, sizeof(v21));
@@ -3938,7 +3938,7 @@ LABEL_35:
         continue;
       case 13:
         v3 = 23;
-        sub_E859D(dword_1AB04C);
+        ShowCombatResultMessage_E859D(dword_1AB04C);
         a1 = 0;
         sub_E85F7(dword_1AB04C);
         v2 = 0;
@@ -4018,7 +4018,7 @@ LABEL_43:
 
 
 //----- (000EA8CA) --------------------------------------------------------
-void sub_EA8CA(int a1, int a2)
+void AddBattleReport_EA8CA(int a1, int a2)
 {
   int v3; // ecx
   int v4; // eax
@@ -4063,7 +4063,7 @@ void sub_EA91B(int a1)
   v11 = 12 * a1;
   v13 = byte_1AAF94[12 * a1];
   v12 = byte_1AAF8C[12 * a1];
-  sub_EA8CA(v13, v6);
+  AddBattleReport_EA8CA(v13, v6);
   if ( byte_199CB4 )
   {
     v2 = v11;
@@ -4378,7 +4378,7 @@ LABEL_89:
             }
           }
           a3 = v51;
-          sub_EA8CA(v51, v45);
+          AddBattleReport_EA8CA(v51, v45);
           v44 = 3753 * v51;
           if ( byte_199CB4 )
           {
@@ -8563,7 +8563,7 @@ void sub_EF827()
     v27 = *(char *)(v28 + (uint8_t*)colonies_192B18);
     if ( v27 >= 0 )
     {
-      if ( sub_234B8(v1) )
+      if ( IsEvent16AtColony_234B8(v1) )
       {
         memset(v7, 0, 18);
         LOBYTE(v7[0]) = 0;
@@ -10027,7 +10027,7 @@ int sub_F19C7()
   int16_t v6; // bx
 
   SetPageOff_124D41();
-  if ( sub_C5BB0() <= 0 )
+  if ( GetFadeStart_C5BB0() <= 0 )
   {
     if ( *(_BYTE *)(netScreenState_192680 + 480) )
     {
@@ -10773,7 +10773,7 @@ int sub_F28B4(int a1, int a2)
 
 
 //----- (000F2C8B) --------------------------------------------------------
-int16_t *sub_F2C8B()
+int16_t *DrawNetBackground_F2C8B()
 {
   int v0; // eax
   int v1; // ebx

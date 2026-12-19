@@ -36,7 +36,7 @@ LABEL_19:
     *(_BYTE *)(v4 + 175) = 0;
     *(_WORD *)(v4 + 192) = 0;
     *(_WORD *)(v4 + 59) = 0;
-    sub_36470(v4);
+    CalcDesignCombatStats_36470(v4);
     v5 = combatUnits_192864;
     *(_WORD *)(combatUnits_192864 + 254) = 0;
     *(_WORD *)(v5 + 308) = 0;
@@ -762,12 +762,12 @@ LABEL_15:
           while ( v8 < (int16_t)dword_1998C0 )
           {
             v9 = 313 * v8;
-            if ( !*(_BYTE *)(v9 + combatUnits_192864 + 36) && !sub_3E563(v8) && v8 != *(_WORD *)(a1 - 760) )
+            if ( !*(_BYTE *)(v9 + combatUnits_192864 + 36) && !IsCombatUnitPresent_3E563(v8) && v8 != *(_WORD *)(a1 - 760) )
             {
               sub_1E12E1(combatUnits_192864, v9);
               if ( !v10 )
               {
-                sub_34543(v8, (_WORD *)(a1 - 24), (_WORD *)(a1 - 48));
+                GetCombatUnitScreenPos_34543(v8, (_WORD *)(a1 - 24), (_WORD *)(a1 - 48));
                 v11 = *(int16_t *)(a1 - 24) - *(int16_t *)(a1 - 72);
                 v12 = (int16_t)((WORD2(v11) ^ v11) - WORD2(v11)) * (int16_t)((WORD2(v11) ^ v11) - WORD2(v11));
                 sub_1E2716(a1, v8);
@@ -3976,7 +3976,7 @@ char sub_1E6EFF()
       result = sub_B09CE();
       if ( !result )
         break;
-      sub_B2150(i);
+      ShiftBuildListItems_B2150(i);
     }
   }
   return result;

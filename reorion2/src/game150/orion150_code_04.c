@@ -851,7 +851,7 @@ int16_t sub_1E3CF5(int a1, int a2, int a3, int a4)
   *(_WORD *)(v19 + 192) = 0;
   *(_BYTE *)(v19 + 75) = 0;
   *(_BYTE *)(v19 + 175) = v20;
-  sub_36470(v19);
+  CalcDesignCombatStats_36470(v19);
   v21 = (int16_t)dword_1998C0;
   v22 = 313 * (int16_t)dword_1998C0;
   v23 = sub_1E142B(combatUnits_192864, v22, dword_1998C0);
@@ -1711,7 +1711,7 @@ int sub_1E4282(int result)
     v1 = sub_5699C((int16_t)result);
     v2 = SLOWORD(dword_1998AC);
     *(_WORD *)(2 * v2 + ((int)(intptr_t)(dseg + 0x21254))) = v1;
-    v3 = sub_56CA2(v2);
+    v3 = GetBestKnownWeapon_56CA2(v2);
     result = SLOWORD(dword_1998AC);
     *(_WORD *)(2 * result + ((int)(intptr_t)(dseg + 0x21242))) = v3;
   }
@@ -2275,7 +2275,7 @@ LABEL_12:
       v10 = 0;
       if ( sub_918D5(2) )
       {
-        sub_7836A(word_1999B8);
+        GetFleetHead_7836A(word_1999B8);
         if ( v9 == *(_WORD *)(a3 - 12) )
           v10 = 1;
       }

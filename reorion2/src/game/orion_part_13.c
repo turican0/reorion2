@@ -3,7 +3,7 @@
 /* Adresni rozsah: 0xC5F5C - 0xD6125  (200 funkci) */
 
 //----- (000C5F5C) --------------------------------------------------------
-int sub_C5F5C( int a1)
+int PickRandomPlayerColony_C5F5C( int a1)
 {
   int v2; // ebx
   int v3; // ecx
@@ -34,14 +34,14 @@ int sub_C5FB0( int a1)
     if ( *(_BYTE *)(v2 + (uint8_t*)colonies_192B18 + 319) && *(char *)(v2 + (uint8_t*)colonies_192B18) == a1 )
       return i;
   }
-  return sub_C5F5C(a1);
+  return PickRandomPlayerColony_C5F5C(a1);
 }
 // 192B18: using guessed type int (uint8_t*)colonies_192B18;
 // 199996: using guessed type int16_t numColonies_199996;
 
 
 //----- (000C5FF7) --------------------------------------------------------
-int sub_C5FF7()
+int PickRandomAlivePlayer_C5FF7()
 {
   int v0; // ebx
   int v1; // esi
@@ -1383,10 +1383,10 @@ void DrawHireLeaderDialog_C76FA()
     FlicDraw_12A478(popupX_1A123A + 13, popupY_1A123C + 55, dword_1A1140);
     if ( byte_1831C5 && !g_orion150 )   /* 1.50 C7790: jmp */
     {
-      sub_C5F14(popupX_1A123A + 14, popupY_1A123C + 149, 281, 62, dword_1A11B8);
+      PrintWrappedCenteredV_C5F14(popupX_1A123A + 14, popupY_1A123C + 149, 281, 62, dword_1A11B8);
 LABEL_15:
       v3 = FormatLeaderTitle_97588(word_1831C6, 1);
-      sub_C5F14(popupX_1A123A + 11, popupY_1A123C + 12, 285, 33, (int)v3);
+      PrintWrappedCenteredV_C5F14(popupX_1A123A + 11, popupY_1A123C + 12, 285, 33, (int)v3);
       CopyOffToBack_124DEC();
       return;
     }
@@ -1452,7 +1452,7 @@ void sub_C7965()
   dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 48, mainPool_192ED4);
   dword_1A1144 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 49, mainPool_192ED4);
   dword_1A1148 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 50, mainPool_192ED4);
-  dword_1A1140 = (int)sub_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
+  dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
   sub_96CE5(mainPool_192ED4);
 }
 // 1831B0: using guessed type int16_t word_1831B0;
@@ -1471,7 +1471,7 @@ void sub_C79F0()
   dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 57, mainPool_192ED4);
   dword_1A1144 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 58, mainPool_192ED4);
   dword_1A1148 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 59, mainPool_192ED4);
-  dword_1A1140 = (int)sub_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
+  dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
   if ( !byte_1831C5 )
     sub_96CE5(mainPool_192ED4);
 }
@@ -1579,7 +1579,7 @@ char HireLeaderDialog_C7ADA(int a1)
     word_1A1238 = 2;
   if ( (int16_t)v26 == -1 )
   {
-    v7 = 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * (int16_t)sub_C5F5C(v1) + 2);
+    v7 = 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * (int16_t)PickRandomPlayerColony_C5F5C(v1) + 2);
     LOWORD(v7) = *(uint8_t *)((uint8_t*)planets_1930D4 + v7 + 2);
     v26 = v7;
   }
@@ -1849,9 +1849,9 @@ void sub_C8020()
     v2 = (char *)GetEString_CDF5C(v1);
     sprintf(v5, v2, v4);
 LABEL_11:
-    sub_C5F14(popupX_1A123A + 14, popupY_1A123C + 149, 281, 62, (int)v5);
+    PrintWrappedCenteredV_C5F14(popupX_1A123A + 14, popupY_1A123C + 149, 281, 62, (int)v5);
     v3 = FormatLeaderTitle_97588(word_1831C6, 1);
-    sub_C5F14(popupX_1A123A + 11, popupY_1A123C + 12, 285, 33, (int)v3);
+    PrintWrappedCenteredV_C5F14(popupX_1A123A + 11, popupY_1A123C + 12, 285, 33, (int)v3);
     CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
   }
@@ -1873,7 +1873,7 @@ void sub_C81C5()
 {
   MarkBlock_1112EC(mainPool_192ED4, 51);
   dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 51, mainPool_192ED4);
-  dword_1A1140 = (int)(intptr_t)sub_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);   /* wave 184: C8204 jmp C79D8 */
+  dword_1A1140 = (int)(intptr_t)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);   /* wave 184: C8204 jmp C79D8 */
   sub_96CE5(mainPool_192ED4);
 }
 // 1831C6: using guessed type int16_t word_1831C6;
@@ -1906,7 +1906,7 @@ void sub_C8209( int a1, int a2)
   v3 = LbxReloadNext_126B42((int)aMainpupsLbx, 51, mainPool_192ED4);
   v4 = mainPool_192ED4;
   dword_1A113C = (int)v3;
-  dword_1A1140 = (int)sub_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);
+  dword_1A1140 = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);
   sub_96CE5(mainPool_192ED4);
   OpenStarPopup_C702E(a1, (int16_t *)dword_1A113C);
   DeactivateAutoFunction_119281();
@@ -3225,7 +3225,7 @@ int ShowCombatInSystem_C97DB(int a1, int a2, int a3, int a4)
 
 
 //----- (000C99DB) --------------------------------------------------------
-_DWORD *sub_C99DB()
+_DWORD *LoadSliderPopupGraphics_C99DB()
 {
   _DWORD *result; // eax
 
@@ -3251,7 +3251,7 @@ int sub_C9A6C()
 {
   SaveInputContext_10FE41((int)&unk_1A11F8 + 18 * inputContextDepth_1831C2);
   ++inputContextDepth_1831C2;
-  return sub_C9AA4(word_1A1236, word_1A1232, (int)&word_1A1234);
+  return AddSliderPopupFields_C9AA4(word_1A1236, word_1A1232, (int)&word_1A1234);
 }
 // 1831C2: using guessed type int16_t inputContextDepth_1831C2;
 // 1A1232: using guessed type int16_t word_1A1232;
@@ -3260,7 +3260,7 @@ int sub_C9A6C()
 
 
 //----- (000C9AA4) --------------------------------------------------------
-int64_t sub_C9AA4( int a1, int a2, int a3)
+int64_t AddSliderPopupFields_C9AA4( int a1, int a2, int a3)
 {
   _BYTE *v4; // eax
   _WORD *v5; // ecx
@@ -3317,7 +3317,7 @@ int64_t sub_C9AA4( int a1, int a2, int a3)
 
 
 //----- (000C9C3D) --------------------------------------------------------
-void sub_C9C3D(int a1, int a2, int a3, int a4)
+void DrawSliderPopup_C9C3D(int a1, int a2, int a3, int a4)
 {
   int v4; // esi
   _DWORD v5[2]; // [esp+0h] [ebp-8h] BYREF
@@ -3388,7 +3388,7 @@ void sub_C9C3D(int a1, int a2, int a3, int a4)
 
 
 //----- (000C9EB0) --------------------------------------------------------
-int16_t sub_C9EB0( int a1, int a2,
+int16_t SliderPopup_C9EB0( int a1, int a2,
         int a3, int a4,
         int16_t *a5, int a6)
 {
@@ -3405,22 +3405,22 @@ int16_t sub_C9EB0( int a1, int a2,
   word_1A1232 = a2;
   word_1A1234 = a4;
   dword_1A11B4 = a3;
-  sub_C99DB();
+  LoadSliderPopupGraphics_C99DB();
   OpenStarPopup_C702E(a6, (int16_t *)dword_1A114C);
   RemapPicture_133C9C(dword_1A114C, 1);
   DeactivateAutoFunction_119281();
   v6 = &word_1A1234;
-  AssignAutoFunction_1191CA((int)sub_C9C3D, 1);
+  AssignAutoFunction_1191CA((int)DrawSliderPopup_C9C3D, 1);
   PushInputContext_C6E7E();
-  v7 = sub_C9AA4(word_1A1236, word_1A1232, (int)&word_1A1234);
-  sub_C9C3D(v7, SHIDWORD(v7), (int)&word_1A1234, a3);
+  v7 = AddSliderPopupFields_C9AA4(word_1A1236, word_1A1232, (int)&word_1A1234);
+  DrawSliderPopup_C9C3D(v7, SHIDWORD(v7), (int)&word_1A1234, a3);
   LODWORD(v7) = TogglePagesWithAudio_1077D(v7, SHIDWORD(v7), (int)&word_1A1234, a5);
   do
   {
     v7 = __PAIR64__(&v10, GetInput_1171AB(v7, SHIDWORD(v7), (int)v6, a3));
     v10 = v7;
     LODWORD(v7) = GetHoverField_114177();
-    sub_C9C3D(v7, (int)&v10, (int)v6, a3);
+    DrawSliderPopup_C9C3D(v7, (int)&v10, (int)v6, a3);
     TogglePagesWithAudio_1077D(v7, (int)&v10, (int)v6, a5);
     WORD1(v7) = HIWORD(v10);
     v6 = (int16_t *)&v9;
@@ -7881,7 +7881,7 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (000CFEAB) --------------------------------------------------------
-void sub_CFEAB(char *a1, int a2)
+void BuildCanBuildTable_CFEAB(char *a1, int a2)
 {
   int16_t i; // bx
   char v4; // al
@@ -8591,7 +8591,7 @@ void sub_D0D2F(int16_t *a1)
           & 1) == 0
         && *(uint16_t *)((char *)v8 + 277) < 0xFFFDu )
       {
-        v9 = sub_E1085((int)((uint8_t*)colonies_192B18 + 361 * (int16_t)v7));   /* wave 182: 0xD0E2F */
+        v9 = GetColonyBuyCost_E1085((int)((uint8_t*)colonies_192B18 + 361 * (int16_t)v7));   /* wave 182: 0xD0E2F */
         v21 = v9;
         v19 = v9;
         if ( v9 > 0 )
@@ -8656,7 +8656,7 @@ void sub_D0D2F(int16_t *a1)
     v15 = RandomWeightedIndex_FE92D((const uint16_t *)v17, numColonies_199996);
     v16 = (int16_t)v15;
     if ( (int16_t)v15 != -1 )
-      v16 = sub_E109D(v15);
+      v16 = BuyColonyProduction_E109D(v15);
     ServiceAudioTick_FE8BE(v16, v15, v7, a1);
     if ( (int16_t)v15 == -1 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xCFADE je epilog funkce */
@@ -12369,7 +12369,7 @@ _DWORD *sub_D574D(int a1, int a2)
 
 
 //----- (000D5761) --------------------------------------------------------
-int sub_D5761(uint8_t *a1, uint8_t *a2)
+int CompareColoniesByBlockade_D5761(uint8_t *a1, uint8_t *a2)
 {
   int v2; // ebx
   int v3; // edx
@@ -12405,7 +12405,7 @@ int sub_D5795()
       ++word_1AA238;
     }
   }
-  qsort(dword_1AA22C, word_1AA238, 13, sub_D5761);   /* vlna 84: komparator z asm */
+  qsort(dword_1AA22C, word_1AA238, 13, CompareColoniesByBlockade_D5761);   /* vlna 84: komparator z asm */
   dword_1AA220 = dword_1AA22C;
   result = 13 * word_1AA23A + dword_1AA22C;
   dword_1AA230 = result;

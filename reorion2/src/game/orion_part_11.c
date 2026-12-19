@@ -1203,12 +1203,12 @@ LABEL_7:
     else if ( v1 >= 6 || word_1828AE[v1] != -10 )
     {
       v16 = v1;
-      return sub_B2150(v16);
+      return ShiftBuildListItems_B2150(v16);
     }
 LABEL_20:
-    sub_B2150(v1 + 1);
+    ShiftBuildListItems_B2150(v1 + 1);
     v16 = v1;
-    return sub_B2150(v16);
+    return ShiftBuildListItems_B2150(v16);
   }
   return result;
 }
@@ -1261,7 +1261,7 @@ int sub_B20BD()
     {
       result = word_1828AC[i];
       if ( result == -1 )
-        result = sub_B2150(i);
+        result = ShiftBuildListItems_B2150(i);
     }
     ++v0;
   }
@@ -1297,7 +1297,7 @@ int sub_B20ED( int a1, int a2)
 
 
 //----- (000B2150) --------------------------------------------------------
-int sub_B2150( int a1)
+int ShiftBuildListItems_B2150( int a1)
 {
   int16_t i; // bx
   int v3; // eax
@@ -1438,7 +1438,7 @@ void sub_B230D_131( int a1, int a2)
     v12 = word_1828AE[(int16_t)(a1 - 1)];
   }
   v4 = 5;
-  sub_B2150(v2);
+  ShiftBuildListItems_B2150(v2);
   while ( v4 >= a2 )
   {
     v5 = v4;
@@ -1450,7 +1450,7 @@ void sub_B230D_131( int a1, int a2)
   {
     v7 = a2 <= v2;
     v8 = 5;
-    sub_B2150(v2 + v7);
+    ShiftBuildListItems_B2150(v2 + v7);
     while ( 1 )
     {
       v11 = v7 + a2;
@@ -1712,7 +1712,7 @@ LABEL_18:
         if ( v13 == -3 || v13 == -2 || v13 == -10 )
         {
           if ( sub_B09CE() )
-            sub_B2150(j);
+            ShiftBuildListItems_B2150(j);
         }
       }
       DeactivateAutoFunction_119281();
@@ -2581,7 +2581,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   ++*a3;
   if ( (int16_t)a2 == *(int16_t *)(v8 + 277) )
   {
-    v14 = (int16_t)sub_BDC93(v17);
+    v14 = (int16_t)GetColonyBuildTurns_BDC93(v17);
     v9 = 544;
   }
   else
@@ -7409,7 +7409,7 @@ void PickUpColonists_B9C3D( int a1, int a2, int a3)
       ++v5;
     }
     UpdateColony_E2A70(a1, v5);
-    sub_C0ABC();
+    CancelColonistPick_C0ABC();
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB9C37 je epilog funkce */
 }
@@ -7640,7 +7640,7 @@ LABEL_28:
           v13 = ConfirmDialog_77658((int)v58);   /* wave 182: YES/NO answer was dropped */
           redrawBackground_182ACA = 1;
           v62[0] = v13;
-          sub_C0ABC();
+          CancelColonistPick_C0ABC();
         }
       }
       if ( v62[0] )
@@ -7758,7 +7758,7 @@ LABEL_28:
           v26 = GetEString_CDF5C(470);
           ShowTitledMessage_A5EB2(v26, (int)v58);
         }
-        sub_C0ABC();
+        CancelColonistPick_C0ABC();
       }
       goto LABEL_72;
     }
@@ -7810,7 +7810,7 @@ LABEL_72:
     ResetMouseCursor_C0AF4();
     v33 = GetEString_CDF5C(469);
     ShowTitledMessage_A5EB2(v33, (int)v58);
-    sub_C0ABC();
+    CancelColonistPick_C0ABC();
     UpdateColony_E2A70(word_182974, (int)v61);
     UpdateColony_E2A70(v57, (int)v61);
   }
@@ -7936,7 +7936,7 @@ int sub_BA96D( int a1)
 
 
 //----- (000BA9A5) --------------------------------------------------------
-int sub_BA9A5( int a1)
+int RemoveEmptyBuildQueueItems_BA9A5( int a1)
 {
   int16_t i; // bx
   int result; // eax
@@ -7972,9 +7972,9 @@ int RemoveBuildQueueItem_BA9EC( int a1, int a2)
 
 
 //----- (000BAA3B) --------------------------------------------------------
-void sub_BAA3B( int a1)
+void PurgeColonyBuildQueue_BAA3B( int a1)
 {
-  sub_BA9A5(a1);
+  RemoveEmptyBuildQueueItems_BA9A5(a1);
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   while ( *(int16_t *)(361 * a1 + (uint8_t*)colonies_192B18 + 277) == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
@@ -7984,12 +7984,12 @@ void sub_BAA3B( int a1)
 
 
 //----- (000BAA6B) --------------------------------------------------------
-int sub_BAA6B( int a1)
+int PurgeColonyBuildQueueAlt_BAA6B( int a1)
 {
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  sub_BA9A5(a1);
+  RemoveEmptyBuildQueueItems_BA9A5(a1);
   while ( *(int16_t *)((uint8_t*)colonies_192B18 + 361 * a1 + 277) == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
   result = (uint8_t*)colonies_192B18 + 361 * a1;
@@ -8938,7 +8938,7 @@ _DWORD *LoadColonyPopupPictures_BB822()
 
 
 //----- (000BB8DD) --------------------------------------------------------
-int sub_BB8DD()
+int LoadColonyLeaderPicture_BB8DD()
 {
   int result; // eax
   int v1; // edx
@@ -8947,7 +8947,7 @@ int sub_BB8DD()
   v1 = *(char *)(113 * curColonyStar_19F7B8 + stars_19306C + currentPlayer_19999C + 66);
   if ( v1 != -1 )
   {
-    result = (int)sub_925AE(currentPlayer_19999C, v1, mainPool_192ED4, 0, 1u);
+    result = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, v1, mainPool_192ED4, 0, 1u);
     dword_182C05 = result;
   }
   return result;
@@ -9011,7 +9011,7 @@ int sub_BB954(int a1, int a2)
   word_182C1F = -1;
   dword_19DD8C = (int)v5;
   ServiceAudioTick_FE8BE(v5, 0, 0, 0);
-  v6 = sub_BB8DD();
+  v6 = LoadColonyLeaderPicture_BB8DD();
   ServiceAudioTick_FE8BE(v6, 0, 0, 0);
   sub_B5FBE();
   v7 = sub_AF74F();

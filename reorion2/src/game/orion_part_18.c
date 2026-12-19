@@ -326,7 +326,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   v16 = AddHotKey_114C72((_BYTE *)&off_17A39A, 2);
   SetPageOff_124D41();
   AssignAutoFunction_1191CA((int)(intptr_t)nullsub_19, 2);
-  sub_C0ABC();
+  CancelColonistPick_C0ABC();
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_1AD598);
   DrawPictureToBitmap_12F578(dword_1AD598, v19);

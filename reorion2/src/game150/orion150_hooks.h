@@ -23,7 +23,7 @@ uint8_t *Hook150_Eseg(uint32_t addr);
 /* a byte of the game code 1.50 rewrites at run time (an immediate operand): from the ccode image,
    the 1.31 value without the patch */
 int Hook150_CodeByte(uint32_t addr, int value131);
-/* 1E33D1: word_19990E = sub_74F51(word_192248[word_1999D8]), selectedStar_199960 = -1 (after sub_82DFF) */
+/* 1E33D1: word_19990E = sub_74F51(fleetHeads_192248[word_1999D8]), selectedStar_199960 = -1 (after sub_82DFF) */
 void Hook150_1E33D1(void);
 /* text of the draw calls: NULL / "" -> "", one letter -> lower case (sub_1E02A2, 1E02CE, 1E028A, 1E02E6,
    1E02FE). No effect, so not wired: 1E0276 (AddHotKey_114C72) and 1E02BA (AddCircleField_1146FD) drop the result,

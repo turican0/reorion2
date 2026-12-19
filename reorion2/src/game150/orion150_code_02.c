@@ -993,7 +993,7 @@ int sub_1E1775(int a1, int a2)
   {
     if ( !*(_BYTE *)(combatUnits_192864 + 313 * a1 + 36) )
     {
-      sub_3E563(a1);
+      IsCombatUnitPresent_3E563(a1);
       JUMPOUT(0x430B6);
     }
   }
@@ -1345,7 +1345,7 @@ void sub_1E193B(int a1, int a2, int a3, int a4, int a5, int a6)
         v22 = *(int16_t *)(v21 + 30);
         if ( v22 > -1 )
         {
-          a2 = sub_58425(v22);
+          a2 = CalcShipArmorPoints_58425(v22);
           *(_WORD *)(*(_DWORD *)(a4 - 48) + combatUnits_192864 + 194) = a2;
         }
       }
@@ -1451,12 +1451,12 @@ LABEL_42:
         if ( *(int16_t *)(a4 - 92) > 0 && byte_19B57C )
         {
           a2 = (int16_t)dword_1998AC;
-          sub_F975C(-10000, dword_1998AC, dword_19988E, 10, *(_WORD *)(a4 - 88), *(_WORD *)(a4 - 92));
+          AddRelationEventOrSend_F975C(-10000, dword_1998AC, dword_19988E, 10, *(_WORD *)(a4 - 88), *(_WORD *)(a4 - 92));
         }
         if ( byte_19B57C )
         {
           a2 = (int16_t)dword_1998AC;
-          sub_F975C(-15 * a5, dword_1998AC, dword_19988E, 11, *(_WORD *)(a4 - 88), 0);
+          AddRelationEventOrSend_F975C(-15 * a5, dword_1998AC, dword_19988E, 11, *(_WORD *)(a4 - 88), 0);
         }
       }
     }
@@ -1695,7 +1695,7 @@ char sub_1E1A7F(int a1)
   int16_t v3; // ax
 
   a1 = (int16_t)a1;
-  result = sub_3E563(a1);
+  result = IsCombatUnitPresent_3E563(a1);
   if ( !result )
   {
     if ( byte_1E1B04 )
@@ -1716,7 +1716,7 @@ char sub_1E1AAF(int a1, int a2)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;
-  result = sub_3E563(a1);
+  result = IsCombatUnitPresent_3E563(a1);
   if ( !result )
   {
     if ( byte_1E1B04 )
@@ -1764,7 +1764,7 @@ char sub_1E1B65(int a1, int a2)
 
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  result = sub_3E563(a1);
+  result = IsCombatUnitPresent_3E563(a1);
   if ( !result && byte_1E1B04 == 1 )
     return CombatUnitHasWorkingSystem_4B0D3(a2, 34) ^ 1;
   return result;
@@ -2934,7 +2934,7 @@ char sub_1E22FC(int a1, int a2)
 {
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  if ( sub_3E563(a1) )
+  if ( IsCombatUnitPresent_3E563(a1) )
     return 0;
   else
     return CombatUnitHasWorkingSystem_4B0D3(a1, a2);
@@ -2951,7 +2951,7 @@ int sub_1E2318(int a1, int a2, int a3, int a4, int a5, int a6)
   char v12; // al
 
   a3 = (int16_t)a3;
-  if ( sub_3E563(a3) )
+  if ( IsCombatUnitPresent_3E563(a3) )
   {
     *(_DWORD *)(a4 - 16) = 313 * a3;
     v7 = *(_DWORD *)(a4 - 16) + combatUnits_192864;

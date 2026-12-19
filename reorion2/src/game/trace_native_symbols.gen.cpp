@@ -1431,7 +1431,7 @@ static unsigned int read_word_1999F8() { return (unsigned int)word_1999F8; }
 static unsigned int read_word_1999FC() { return (unsigned int)word_1999FC; }
 static unsigned int read_word_1999FE() { return (unsigned int)word_1999FE; }
 static unsigned int read_word_199A00() { return (unsigned int)word_199A00; }
-static unsigned int read_word_199A02() { return (unsigned int)word_199A02; }
+static unsigned int read_word_199A02() { return (unsigned int)numFleetHeads_199A02; }
 static unsigned int read_word_199A04() { return (unsigned int)word_199A04; }
 static unsigned int read_word_199A06() { return (unsigned int)word_199A06; }
 static unsigned int read_word_199A08() { return (unsigned int)currentScreen_199A08; }

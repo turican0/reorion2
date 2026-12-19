@@ -7287,7 +7287,7 @@ void sub_109DB5(int a1, int16_t *a2)
 {
   int v2; // eax
 
-  if ( sub_C5BB0() )
+  if ( GetFadeStart_C5BB0() )
   {
     v2 = ClearPaletteChanged_131922(0, 255);
     TogglePagesWithAudio_1077D(v2, 255, a1, a2);
@@ -8380,7 +8380,7 @@ LABEL_88:
       Fill_128C32(0, 0, 639, 479, 0);
       v38 = FlicDraw_12A478(0, 0, (int)v70);
       ServiceAudioTick_FE8BE(v38, 0, (int)v70, v70);
-      if ( sub_C5BB0() > 0 )
+      if ( GetFadeStart_C5BB0() > 0 )
         ResetPaletteDarkness_102CDF();
       sub_131B34();
       ServiceAudioTick_FE8BE(0, 177, (int)v70, v70);
@@ -9030,7 +9030,7 @@ void sub_10BFBD(int a1)
     LOWORD(a1) = word_184039[2 * (uint16_t)v20];
     v21 = a1;
     if ( *(_BYTE *)(v14 + 10)
-      || sub_79E06(currentPlayer_19999C) && !*(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
+      || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !*(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
     {
       SetFontStyle_120BB5(4, (int)&unk_1840A7);
       v1 = (uint16_t)v20;
@@ -9039,7 +9039,7 @@ void sub_10BFBD(int a1)
       if ( v1 < word_199934 )
       {
         a1 = currentPlayer_19999C;
-        if ( sub_79E06(currentPlayer_19999C) )
+        if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) )
         {
           a1 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
           if ( !*(_BYTE *)(*(int16_t *)(v14 + 2) + a1 + 1412) )
@@ -9515,7 +9515,7 @@ void sub_10CC4D(int16_t *a1)
     itoa(word_1AD492, v3, 10, v2);
     PrintToBitmap_122A6E(8, 4, (int)v3, *(_DWORD *)(dword_1AD39C + 24));
   }
-  sub_C0ABC();
+  CancelColonistPick_C0ABC();
 }
 // 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 // 1AD39C: using guessed type int dword_1AD39C;

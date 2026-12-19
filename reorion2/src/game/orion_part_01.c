@@ -376,7 +376,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         lastScreen_199F19 = 25;
         break;
       case 28:
-        sub_8AB6D();
+        ChooseStarOnMap_8AB6D();
         lastScreen_199F19 = 28;
         currentScreen_199A08 = returnScreen_199A10;
         break;
@@ -1111,7 +1111,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   }
   else
   v35 = fclose(v10);
-  sub_1279F(v35);
+  InitMainScreenState_1279F(v35);
   v36 = SetRandomSeed_124820(v57);
   ServiceAudioTick_FE8BE(v36, v34, 1, (int16_t *)0xFBF4);
   v37 = sub_103421();
@@ -2150,7 +2150,7 @@ void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
   sub_11BE4();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   LoadStarBackgrounds_8DA07(0, 0, 0);
-  sub_1279F(0);
+  InitMainScreenState_1279F(0);
   if ( !gameMode_199F3A )
     nullsub_1();
     if ( g_orion150 )
@@ -2161,7 +2161,7 @@ void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (0001279F) --------------------------------------------------------
-unsigned int sub_1279F(int a1)
+unsigned int InitMainScreenState_1279F(int a1)
 {
   int v1; // eax
   unsigned int result; // eax
@@ -4087,7 +4087,7 @@ int sub_14915(int a1)
             goto LABEL_12;
           v6 = 23;
         }
-        v9 = sub_94BB2(v4, i, v6);
+        v9 = GetLeaderSkillValue_94BB2(v4, i, v6);
 LABEL_12:
         result = a1 + 2 * v3;
         if ( v9 > *(int16_t *)result )
@@ -4417,14 +4417,14 @@ int16_t sub_15085( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 == 3 )
   {
-    result = sub_C5BB0();
+    result = GetFadeStart_C5BB0();
     v2 = -10;
     v3 = 100;
     v4 = result == 0;
   }
   else
   {
-    result = sub_C5BB0();
+    result = GetFadeStart_C5BB0();
     v2 = 10;
     v3 = 0;
     v4 = result == 100;
@@ -5450,7 +5450,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
           if ( i != (uint8_t)byte_19A0DC
             && i != currentPlayer_19999C
             && !*(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + 36)
-            && sub_E4CD2(i, (uint8_t)byte_19A0DC) )
+            && IsIndependentOf_E4CD2(i, (uint8_t)byte_19A0DC) )
           {
             SubmitToPlayer_E4D06(i, (uint8_t)byte_19A0DC);
           }
@@ -5989,7 +5989,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
       v26[0] = 0;
     else
       v26[1] = 0;
-    v26[2] = sub_E4CD2(a1, a2);
+    v26[2] = IsIndependentOf_E4CD2(a1, a2);
     if ( v29 || (int16_t)GetPlayerRelation_50FDF(a1, a2) > -100 )
     {
       if ( word_19AA48 == 1 )
@@ -6270,9 +6270,9 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
     {
       v9 = v7;
       word_19AA4C = 0;
-      sub_27094(v6, v7, 0, 0xC343CB00, byte_19A2DC, v8, &v10, 1);
+      GetTradeableTechs_27094(v6, v7, 0, 0xC343CB00, byte_19A2DC, v8, &v10, 1);
       if ( v10 > 0 )
-        sub_27094(v9, v6, 0, 0xC343CB00, byte_19A2DC, v8, &word_19AA4C, 1);
+        GetTradeableTechs_27094(v9, v6, 0, 0xC343CB00, byte_19A2DC, v8, &word_19AA4C, 1);
     }
     a3[4] = 0;
     if ( word_19AA4C > 0 && !(g_orion150 && *Hook150_Eseg(0x23F191) == 1) )   /* 1.50 017911 */
@@ -6299,7 +6299,7 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
     *a3 = 0;
   }
   a3[6] = 0;
-  result = sub_E4CD2(v7, v6);
+  result = IsIndependentOf_E4CD2(v7, v6);
   if ( result )
     a3[6] = 1;
   return result;
@@ -7155,7 +7155,7 @@ void sub_18B79(int a1, int a2)
     flags[4] = 0;
   }
   flags[5] = 1;
-  sub_27094(p1, p2, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
+  GetTradeableTechs_27094(p1, p2, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
   if ( techCnt > 0 && !(g_orion150 && *Hook150_Eseg(0x23F191) == 1) )   /* 1.50 018CC3 */
     flags[6] = 1;
   if ( g_orion150 && (*(uint8_t *)(stars_19306C + 14) & 4) )   /* 1.50 018CD8: sub_1692C7 */
@@ -7278,7 +7278,7 @@ void sub_194C5(int a1, int a2)
     flags[1] = 0;
   }
   techCnt = 0;
-  sub_27094(p2, p1, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
+  GetTradeableTechs_27094(p2, p1, 0, 0xC343CB00, techList, (_DWORD *)techAux, &techCnt, 1);
   if ( techCnt > 0 && !(g_orion150 && *Hook150_Eseg(0x23F191) == 1) )   /* 1.50 019586 */
     flags[2] = 1;
   if ( (int16_t)sub_1C417(p1, p2) == 1 )   /* 1959E */
@@ -7609,7 +7609,7 @@ int sub_19D5F(int a1, int a2, _WORD *a3, int a4)
   }
   while ( (int16_t)v4 < 10 );
   sub_DCAEE(v10);
-  sub_27094(v9, v10, 0, 0xC343CB00, v12, v11, (int16_t *)&v13, 1);
+  GetTradeableTechs_27094(v9, v10, 0, 0xC343CB00, v12, v11, (int16_t *)&v13, 1);
   if ( (int16_t)v13 > 10 )
     v13 = 10;
   v6 = (unsigned int)v13;
@@ -8052,7 +8052,7 @@ LABEL_14:
   SetDiplomacyScreenHelp_1FD06(694);
   if ( diplomacyMessageId_19AA40 == 101 )
   {
-    sub_27094(
+    GetTradeableTechs_27094(
       currentPlayer_19999C,
       (uint8_t)diplomacyPartner_19AA66,
       0,
@@ -9766,7 +9766,7 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
         v49 = (int16_t)v52;
         FormatTechRequestMessage_18AE2(v8, v7, v49);
         LoadLbxMessage_249F9(aJimtext2Lbx, 4, v47, 40);
-        sub_27094(v7, v8, 0, 0xC343CB00, byte_19A2DC, &v25, &word_19AA4C, 1);
+        GetTradeableTechs_27094(v7, v8, 0, 0xC343CB00, byte_19A2DC, &v25, &word_19AA4C, 1);
         v12 = DiplomacyPagedList_19F26(v7, v8, (int)v47, byte_19A2DC, word_19AA4C, 0);   /* wave 183: 1CCA2 */
         OpenDiplomatAnimation_1B881(v7);
         if ( (int16_t)v12 == -1 )
@@ -9890,14 +9890,14 @@ int sub_1CFB1(int a1, int a2, int16_t *a3, int16_t *a4, int16_t *a5)
   v_si = 0;
   if ( (int16_t)sub_DCAEE((int16_t)a2) < 1 )
     return 0;   /* 1CFD0 */
-  sub_27094((int16_t)a2, (int16_t)a1, 0, 0xC343CB00, v_ids, v486, &v62, 1);
+  GetTradeableTechs_27094((int16_t)a2, (int16_t)a1, 0, 0xC343CB00, v_ids, v486, &v62, 1);
   if ( v62 < 1 )
     return 0;
   if ( v62 > 10 )
     v62 = 10;
   for ( v_di = 0; v_di < v62; ++v_di )   /* 1D019 */
   {
-    sub_27094((int16_t)a1, (int16_t)a2, v486[v_di], 0xC343CB00, v136, v7D6, &v66, 1);
+    GetTradeableTechs_27094((int16_t)a1, (int16_t)a2, v486[v_di], 0xC343CB00, v136, v7D6, &v66, 1);
     if ( v66 > 10 )
       v66 = 10;
     if ( v66 <= 0 )
@@ -9932,7 +9932,7 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
   LoadLbxMessage_249F9(aJimtext2Lbx, 7, v6, 80);
   if ( (int16_t)DiplomacyChoiceList_19DE8(1, (int)v5, 1, (int)v6) != -1 )
   {
-    if ( sub_E4CD2(v4, v3) )
+    if ( IsIndependentOf_E4CD2(v4, v3) )
       SubmitToPlayer_E4D06(v4, v3);
     result = 1;   /* 1D18E mov esi, 1 */
     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v3 + 40) == 100 )
@@ -10921,7 +10921,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             FormatTechRequestMessage_18AE2((uint8_t)byte_19AA67, (uint8_t)byte_19AA68, word_19A192);
             word_19AA4A = word_19A192;
             LoadLbxMessage_249F9(aJimtext2Lbx, 4, v44, 40);
-            sub_27094((uint8_t)byte_19AA68, (uint8_t)byte_19AA67, 0, 0xC343CB00, v43, v33, &v46, 1);
+            GetTradeableTechs_27094((uint8_t)byte_19AA68, (uint8_t)byte_19AA67, 0, 0xC343CB00, v43, v33, &v46, 1);
             v30 = DiplomacyPagedList_19F26((uint8_t)byte_19AA68, (uint8_t)byte_19AA67, (int)v44, v43, v46, 0);   /* wave 183: 1E5E0 */
             byte_19A190 = byte_19AA67;
             byte_19A191 = byte_19AA68;
@@ -14418,7 +14418,7 @@ bool sub_2346E( int a1)
 
 
 //----- (000234B8) --------------------------------------------------------
-bool sub_234B8( int a1)
+bool IsEvent16AtColony_234B8( int a1)
 {
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC35 == 2 || byte_19AC35 == 4 || byte_19AC35 == 6) && a1 == word_19AC37;

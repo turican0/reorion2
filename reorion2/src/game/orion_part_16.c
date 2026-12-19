@@ -3326,7 +3326,7 @@ int sub_F9711(int a1, int a2, int a3)
 
 
 //----- (000F975C) --------------------------------------------------------
-char sub_F975C( int a1, int a2, int a3, int a4, int a5, int a6)
+char AddRelationEventOrSend_F975C( int a1, int a2, int a3, int a4, int a5, int a6)
 {
   _WORD v7[6]; // [esp+0h] [ebp-Ch] BYREF
 
@@ -4531,14 +4531,14 @@ char sub_FAAD8(int16_t *a1)
   HIDWORD(v5) = 2;
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
   SetPageOff_124D41();
-  sub_F2C8B();
-  for ( LODWORD(v5) = AssignAutoFunction_1191CA((int)sub_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), v2, 3753) )
+  DrawNetBackground_F2C8B();
+  for ( LODWORD(v5) = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), v2, 3753) )
   {
     TogglePagesWithAudio_1077D(v5, SHIDWORD(v5), v2, &textBuffer_18FF78);
     if ( word_1AAF6E >= word_1AAF70 )
       break;
     v5 = sprintf(&textBuffer_18FF78, (char *)dword_1AB100, word_1AAF6E + 1, word_1AAF70);
-    LODWORD(v5) = sub_F2C8B();
+    LODWORD(v5) = DrawNetBackground_F2C8B();
   }
   DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
   memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
@@ -4551,7 +4551,7 @@ char sub_FAAD8(int16_t *a1)
   DeactivateAutoFunction_119281();
   SetGalaxySize_8CF09((uint8_t)galaxySize_199CB2, 0);
   sub_7962C();
-  sub_1279F(0);
+  InitMainScreenState_1279F(0);
   byte_19C1A0 = 1;
   UpdateStarDisplayOwners_8A4C4();
   return 1;
@@ -4612,7 +4612,7 @@ char sub_FAC85(int16_t *a1)
   v11 = v12;
   netState_1AB03F = 7;
   NetSendMessage_F6816(word_1AAF68, 33, (int)&v11, 4u);
-  AssignAutoFunction_1191CA((int)sub_F2C8B, 2);
+  AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
   v3 = sub_F54A0();
   v9 = &textBuffer_18FF78;
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
@@ -4621,14 +4621,14 @@ char sub_FAC85(int16_t *a1)
   {
     GetInput_1171AB(0, 2, (int)&v11, 4);
     SetPageOff_124D41();
-    v5 = sub_F2C8B();
+    v5 = DrawNetBackground_F2C8B();
     v3 = TogglePagesWithAudio_1077D((int)v5, 2, (int)&v11, v4);
   }
   while ( word_1AAF6E < word_1AAF70 )
   {
     v6 = sprintf(&textBuffer_18FF78, (char *)dword_1AB100, word_1AAF6E + 1, word_1AAF70);
     GetInput_1171AB(v6, SHIDWORD(v6), (int)&v11, 4);
-    LODWORD(v6) = sub_F2C8B();
+    LODWORD(v6) = DrawNetBackground_F2C8B();
     TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), (int)&v11, v4);
   }
   DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
@@ -4660,7 +4660,7 @@ char sub_FAC85(int16_t *a1)
   DeactivateAutoFunction_119281();
   SetGalaxySize_8CF09((uint8_t)galaxySize_199CB2, 0);
   sub_7962C();
-  sub_1279F(0);
+  InitMainScreenState_1279F(0);
   byte_19C1A0 = 1;
   UpdateStarDisplayOwners_8A4C4();
   return 1;   /* FAC7C mov al, 1 */
@@ -5088,8 +5088,8 @@ LABEL_4:
       LOBYTE(textBuffer_18FF78) = 0;
       sub_F54D9();
       SetPageOff_124D41();
-      sub_F2C8B();
-      v25 = AssignAutoFunction_1191CA((int)sub_F2C8B, 2);
+      DrawNetBackground_F2C8B();
+      v25 = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
       TogglePagesWithAudio_1077D(v25, 2, j, a1);
       v26 = numPlayers_199998;
       for ( m = 12 * numPlayers_199998; m > 0; m -= 12 )
@@ -5122,7 +5122,7 @@ LABEL_4:
       SetGalaxySize_8CF09((uint8_t)galaxySize_199CB2, 0);
       sub_7962C();
       byte_19C1A0 = 1;
-      sub_1279F(0);
+      InitMainScreenState_1279F(0);
       UpdateStarDisplayOwners_8A4C4();
 LABEL_66:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xFB1EC je epilog funkce */
@@ -5467,8 +5467,8 @@ char sub_FB7E5(int16_t *a1)
           }
           sub_F54D9();
           SetPageOff_124D41();
-          sub_F2C8B();
-          v37 = AssignAutoFunction_1191CA((int)sub_F2C8B, 2);
+          DrawNetBackground_F2C8B();
+          v37 = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
           TogglePagesWithAudio_1077D(v37, 2, v30, v34);
           if ( !byte_1AB0C1 )
             byte_199F0D = 0;
@@ -5489,7 +5489,7 @@ char sub_FB7E5(int16_t *a1)
           DeactivateAutoFunction_119281();
           SetGalaxySize_8CF09((uint8_t)galaxySize_199CB2, 0);
           sub_7962C();
-          sub_1279F(0);
+          InitMainScreenState_1279F(0);
           byte_19C1A0 = 1;
           UpdateStarDisplayOwners_8A4C4();
           return 1;   /* wave 184: FBE63 mov al, 1 */
@@ -8299,7 +8299,7 @@ int sub_FE96F(int a1, int a2)
 
 
 //----- (000FE9B5) --------------------------------------------------------
-_BYTE *sub_FE9B5(_BYTE *result, int a2)
+_BYTE *ShuffleByteArray_FE9B5(_BYTE *result, int a2)
 {
   _BYTE *v2; // esi
   int i; // ebx
@@ -8338,7 +8338,7 @@ void ShuffleWordArray_FE9F5(int a1, int a2)
 
 
 //----- (000FEA3C) --------------------------------------------------------
-void sub_FEA3C(int a1, int a2)
+void ShuffleDwordArray_FEA3C(int a1, int a2)
 {
   int i; // ebx
   int v4; // [esp+0h] [ebp-8h]
@@ -8372,7 +8372,7 @@ void sub_FEA82(_BYTE *a1, unsigned int a2, int a3)
   {
     if ( a2 == 1 )
     {
-      sub_FE9B5(a1, a3);
+      ShuffleByteArray_FE9B5(a1, a3);
       return;
     }
   }
@@ -8385,7 +8385,7 @@ void sub_FEA82(_BYTE *a1, unsigned int a2, int a3)
     }
     if ( a2 == 4 )
     {
-      sub_FEA3C((int)a1, a3);
+      ShuffleDwordArray_FEA3C((int)a1, a3);
       return;
     }
   }
@@ -8634,7 +8634,7 @@ void sub_FEE4C(char *a1, int a2, int a3, _BYTE *a4)
     {
       a4[3] = 1;
     }
-    else if ( sub_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+    else if ( IsEvent16AtColony_234B8((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
     {
       a4[8] = 1;
     }
@@ -9907,7 +9907,7 @@ int16_t sub_10034D(int a1)
 
 
 //----- (0010038C) --------------------------------------------------------
-int16_t sub_10038C()
+int16_t UpdatePlayerDriveSpeeds_10038C()
 {
   int v0; // eax
   unsigned int i; // ebx
@@ -9918,7 +9918,7 @@ int16_t sub_10038C()
     i -= 3753;
     sub_10034D(i);
     *(_BYTE *)(i + 1439) = GetBestDrive_56726((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
-    LOWORD(v0) = sub_57597((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
+    LOWORD(v0) = GetPlayerDriveSpeed_57597((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
   }
   return v0;
 }
@@ -11252,7 +11252,7 @@ void sub_10192B()
     }
   }
   v2 = v6;
-  sub_FE9B5(v5, v6);
+  ShuffleByteArray_FE9B5(v5, v6);
   while ( v2 > 0 )
   {
     v3 = (_BYTE *)(3753 * (uint8_t)v5[--v2] + (uint8_t*)players_197F98);
@@ -11260,7 +11260,7 @@ void sub_10192B()
       sub_100D19(v3);
   }
   v4 = v6;
-  sub_FE9B5(v5, v6);
+  ShuffleByteArray_FE9B5(v5, v6);
   while ( v4 > 0 )
     sub_1014A4(3753 * (uint8_t)v5[--v4] + (uint8_t*)players_197F98);
 }
@@ -11930,7 +11930,7 @@ int sub_102597(int a1, int a2)
   {
     if ( i != currentPlayer_19999C )
     {
-      if ( sub_79E06(currentPlayer_19999C) || (result = 3753 * i, *(_BYTE *)((uint8_t*)players_197F98 + result + 36)) )
+      if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) || (result = 3753 * i, *(_BYTE *)((uint8_t*)players_197F98 + result + 36)) )
       {
         v4 = 0;
         for ( result = 0; (int16_t)result < word_199934 && !v4; ++result )
@@ -11967,7 +11967,7 @@ int sub_102633(int a1, int a2)
     if ( i != currentPlayer_19999C )
     {
       result = currentPlayer_19999C;
-      LOBYTE(result) = sub_79E06(currentPlayer_19999C);
+      LOBYTE(result) = IsPlayerOmniscient_79E06(currentPlayer_19999C);
       if ( (_BYTE)result == 1 )
       {
         result = 3753 * i;

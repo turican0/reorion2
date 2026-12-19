@@ -23,6 +23,7 @@ word_1845D8	clippingEnabled_1845D8
 dword_1845DC	markedTime_1845DC
 word_18FF78	textBuffer_18FF78
 word_1906C0	fleetMarkers_1906C0
+word_192248	fleetHeads_192248
 dword_192680	netScreenState_192680
 dword_1927A8	shipDesignState_1927A8
 dword_192864	combatUnits_192864
@@ -38,6 +39,7 @@ dword_193174	lbxCachePool_193174
 dword_19327C	fixedRandomSeed_19327C
 byte_19341C	hStringsData_19341C
 word_1975D4	shipList_1975D4
+word_1975D6	shipListNext_1975D6
 dword_197F98	players_197F98
 dword_197F9C	ships_197F9C
 word_199176	antaranOffensiveForce_199176
@@ -64,6 +66,7 @@ word_19999C	currentPlayer_19999C
 word_19999E	mapZoom_19999E
 word_1999A0	mapScaleMax_1999A0
 word_1999A2	numPlanets_1999A2
+word_199A02	numFleetHeads_199A02
 word_199A08	currentScreen_199A08
 word_199A0A	mapMaxY_199A0A
 word_199A0C	mapMaxX_199A0C

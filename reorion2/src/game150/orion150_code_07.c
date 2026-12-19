@@ -7396,7 +7396,7 @@ LABEL_48:
             if ( *(_BYTE *)(v13 + ((int)(intptr_t)(eseg + 0x159DE))) )
               goto LABEL_30;
 LABEL_43:
-            LOBYTE(i) = sub_3E563(v13);
+            LOBYTE(i) = IsCombatUnitPresent_3E563(v13);
             if ( !(_BYTE)i )
             {
 LABEL_33:
@@ -7415,7 +7415,7 @@ LABEL_38:
             {
               if ( (_BYTE)a2 )
                 goto LABEL_33;
-              LOBYTE(i) = sub_3E563(v13);
+              LOBYTE(i) = IsCombatUnitPresent_3E563(v13);
               if ( !(_BYTE)i )
                 goto LABEL_33;
               goto LABEL_30;
@@ -9688,7 +9688,7 @@ int sub_1FD44F(int16_t *a1)
     sub_1E3727(15, 52, 182, 305);
   v1 = ((int)(intptr_t)ships_197F9C);
   v11 = ((int)(intptr_t)ships_197F9C) + 129 * *a1;
-  if ( word_199A02 > 0 )
+  if ( numFleetHeads_199A02 > 0 )
   {
     v2 = 0;
     while ( 1 )
@@ -9747,14 +9747,14 @@ int sub_1FD44F(int16_t *a1)
           sub_1FD223(v13, (int)((_BYTE *)(frame150 + 0xE)), (int)((_BYTE *)(frame150 + 0x0)), v6);
       }
 LABEL_6:
-      if ( word_199A02 <= ++v2 )
+      if ( numFleetHeads_199A02 <= ++v2 )
         return BuildFleetMarkers_A0305();
       v1 = ((int)(intptr_t)ships_197F9C);
     }
   }
   return BuildFleetMarkers_A0305();
 }
-// 199A02: using guessed type int16_t word_199A02;
+// 199A02: using guessed type int16_t numFleetHeads_199A02;
 // 199A08: using guessed type int16_t currentScreen_199A08;
 
 //----- (001FD613) --------------------------------------------------------
@@ -10473,7 +10473,7 @@ LABEL_112:
                 {
 LABEL_20:
                   if ( *(_DWORD *)(((int)(intptr_t)players_197F98) + 3753 * *a1 + 50) >= sub_1E7937((int)a1) )
-                    sub_E109D(-24871 * ((_WORD)a1 - v52));
+                    BuyColonyProduction_E109D(-24871 * ((_WORD)a1 - v52));
                   if ( *((_WORD *)a1 + 150) )
                     LOBYTE((*(int *)(frame150 + 0x0))) = 0;
                   goto LABEL_24;
@@ -14626,7 +14626,7 @@ _BYTE * sub_20326F(int a1, int a2, _BYTE *a3)
   result = ((_BYTE *)(uintptr_t)*(uint32_t *)(*(_DWORD *)(a1 + 16) + 4));
   if ( !result[9] && result[8] )
   {
-    if ( word_199A02 > 0 )
+    if ( numFleetHeads_199A02 > 0 )
     {
       v4 = 0;
       do
@@ -14635,14 +14635,14 @@ _BYTE * sub_20326F(int a1, int a2, _BYTE *a3)
           *(_BYTE *)(a2 + *(int16_t *)(5 * i + ((int)(intptr_t)(dseg + 0x1F5D4)))) = 1;
         ++v4;
       }
-      while ( v4 < word_199A02 );
+      while ( v4 < numFleetHeads_199A02 );
     }
     result = a3;
     *a3 = 1;
   }
   return result;
 }
-// 199A02: using guessed type int16_t word_199A02;
+// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 //----- (002032D5) --------------------------------------------------------
 char sub_2032D5(int a1, unsigned int a2)

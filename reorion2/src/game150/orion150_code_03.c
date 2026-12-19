@@ -3109,7 +3109,7 @@ int sub_1E3273(int a1, int a2, int a3)
   *(_DWORD *)(a3 - 8) = 313 * a2;
   v3 = *(_DWORD *)(a3 - 8) + combatUnits_192864;
   *(_BYTE *)(v3 + 75) = 0;
-  sub_36470(v3);
+  CalcDesignCombatStats_36470(v3);
   v4 = (uint8_t *)(129 * *(int16_t *)(a3 - 16) + ((int)(intptr_t)ships_197F9C));
   v5 = (int16_t *)(*(_DWORD *)(a3 - 8) + combatUnits_192864);
   v5[154] = v5[127] * (100 - v4[110]) / 100;
@@ -3567,18 +3567,18 @@ int sub_1E3430()
 //----- (001E3448) --------------------------------------------------------
 void sub_1E3448()
 {
-  if ( word_199A02 )
+  if ( numFleetHeads_199A02 )
     sub_74502_131();
 }
-// 199A02: using guessed type int16_t word_199A02;
+// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 //----- (001E3457) --------------------------------------------------------
 void sub_1E3457(int eax0, unsigned int a1)
 {
-  if ( word_199A02 )
+  if ( numFleetHeads_199A02 )
     sub_745A5_131(eax0, a1);
 }
-// 199A02: using guessed type int16_t word_199A02;
+// 199A02: using guessed type int16_t numFleetHeads_199A02;
 
 //----- (001E3466) --------------------------------------------------------
 int sub_1E3466(int a1)

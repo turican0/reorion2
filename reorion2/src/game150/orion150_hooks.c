@@ -26,7 +26,7 @@ int Hook150_CodeByte(uint32_t addr, int value131)
 
 void Hook150_1E33D1(void)
 {
-  word_19990E = (int16_t)sub_74F51(word_192248[word_1999D8]);
+  word_19990E = (int16_t)sub_74F51(fleetHeads_192248[word_1999D8]);
   selectedStar_199960 = -1;
 }
 
@@ -278,10 +278,10 @@ void sub_B230D(int a1, int a2)
 }
 
 //----- (001E3448) --------------------------------------------------------
-/* cmp word_199A02, 0 / jnz sub_74502 / retn */
+/* cmp numFleetHeads_199A02, 0 / jnz sub_74502 / retn */
 void sub_74502(void)
 {
-  if ( !g_orion150 || word_199A02 )
+  if ( !g_orion150 || numFleetHeads_199A02 )
     sub_74502_131();
 }
 
@@ -513,14 +513,14 @@ void Hook150_1E0E28(int a1, int a4, int16_t *a2)
 }
 
 //----- (001E4282) --------------------------------------------------------
-/* 042808 in sub_42781: combatAttacker_1998AC = ax; for a player also word_199254 / word_199242 of it (sub_5699C, sub_56CA2) */
+/* 042808 in sub_42781: combatAttacker_1998AC = ax; for a player also word_199254 / word_199242 of it (sub_5699C, GetBestKnownWeapon_56CA2) */
 void Hook150_1E4282(int ax)
 {
   combatAttacker_1998AC = (int16_t)ax;
   if ( (int16_t)ax > 8 )
     return;
   word_199254[(int16_t)ax] = (int16_t)sub_5699C((int16_t)ax);
-  word_199242[combatAttacker_1998AC] = (int16_t)sub_56CA2(combatAttacker_1998AC);
+  word_199242[combatAttacker_1998AC] = (int16_t)GetBestKnownWeapon_56CA2(combatAttacker_1998AC);
 }
 
 //----- (001E2D82) --------------------------------------------------------
@@ -838,10 +838,10 @@ void sub_755D2(void)
 }
 
 //----- (001E3457) --------------------------------------------------------
-/* only with word_199A02 */
+/* only with numFleetHeads_199A02 */
 void sub_745A5(int a1, int a2)
 {
-  if ( !g_orion150 || word_199A02 )
+  if ( !g_orion150 || numFleetHeads_199A02 )
     sub_745A5_131(a1, a2);
 }
 
@@ -1309,10 +1309,10 @@ int Hook150_1E19E2(int a1)
 }
 
 //----- (001E22FC) --------------------------------------------------------
-/* sub_3E563(eax) -> 0, else CombatUnitHasWorkingSystem_4B0D3 */
+/* IsCombatUnitPresent_3E563(eax) -> 0, else CombatUnitHasWorkingSystem_4B0D3 */
 _BOOL1 Hook150_1E22FC(int a1, int a2)
 {
-  if ( g_orion150 && sub_3E563(a1) )
+  if ( g_orion150 && IsCombatUnitPresent_3E563(a1) )
     return 0;
   return CombatUnitHasWorkingSystem_4B0D3(a1, a2);
 }
@@ -1344,10 +1344,10 @@ int Hook150_1E0249(int a1, int a2, int a3, int a4)
 }
 
 //----- (001E1A7F) --------------------------------------------------------
-/* sub_3E563 0 and byte 1E1B04 -> CombatUnitHasWorkingSystem_4B0D3(eax, 34) == 0 */
+/* IsCombatUnitPresent_3E563 0 and byte 1E1B04 -> CombatUnitHasWorkingSystem_4B0D3(eax, 34) == 0 */
 _BOOL1 Hook150_1E1A7F(int a1)
 {
-  _BOOL1 r = sub_3E563(a1);
+  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
 
   if ( g_orion150 && !r && *ECODE150(0x1E1B04) )
     r = !CombatUnitHasWorkingSystem_4B0D3(a1, 34);
@@ -1599,7 +1599,7 @@ void Hook150_1E84FB(void)
     return;
   }
   word_199A39 = *(int16_t *)((char *)&word_17F6C1 + 59 * b);
-  if ( sub_5D393(word_199A30, 13) )
+  if ( ShipHasWorkingSpecial_5D393(word_199A30, 13) )
     word_199A39 += *ESEG150(0x23E2B2);
 }
 
@@ -1886,10 +1886,10 @@ void Hook150_1E04DF(void)
 }
 
 //----- (001E38B2) --------------------------------------------------------
-/* call sub_94B3A; ax -> sub_1FD613(byte_199F15, -1) */
+/* call ShowLeaderDialog_94B3A; ax -> sub_1FD613(byte_199F15, -1) */
 int Hook150_1E38B2(int a1, unsigned int a2, int a3, int16_t *a4, int a5)
 {
-  int r = sub_94B3A(a1, a2, a3, a4, a5);
+  int r = ShowLeaderDialog_94B3A(a1, a2, a3, a4, a5);
 
   if ( g_orion150 && (int16_t)r )
     sub_1FD613((int8_t)byte_199F15, -1);
@@ -2075,11 +2075,11 @@ int Hook150_1E1788(int a1, int a2, int a3, int16_t *a4, uint8_t *var4A)
 }
 
 //----- (001E1AAF) --------------------------------------------------------
-/* 4321A: sub_3E563; 0 -> (byte 1E1B04 and CombatUnitHasWorkingSystem_4B0D3(a1, 34) == 0) or (!word_17D853 and byte +20h of
+/* 4321A: IsCombatUnitPresent_3E563; 0 -> (byte 1E1B04 and CombatUnitHasWorkingSystem_4B0D3(a1, 34) == 0) or (!word_17D853 and byte +20h of
    record a1 != di) */
 _BOOL1 Hook150_1E1AAF(int a1, int di)
 {
-  _BOOL1 r = sub_3E563(a1);
+  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
 
   if ( !g_orion150 || r )
     return r;
@@ -2138,10 +2138,10 @@ void Hook150_1E20C4(int a1, int a2, int a3, int16_t *v16)
 }
 
 //----- (001E1B65) --------------------------------------------------------
-/* 4A623, 4A7BE, 4D093 (si = eax there): sub_3E563 0 and byte 1E1B04 == 1 -> CombatUnitHasWorkingSystem_4B0D3(si, 34) ^ 1 */
+/* 4A623, 4A7BE, 4D093 (si = eax there): IsCombatUnitPresent_3E563 0 and byte 1E1B04 == 1 -> CombatUnitHasWorkingSystem_4B0D3(si, 34) ^ 1 */
 _BOOL1 Hook150_1E1B65(int a1)
 {
-  _BOOL1 r = sub_3E563(a1);
+  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
 
   if ( g_orion150 && !r && *ECODE150(0x1E1B04) == 1 )
     r = (CombatUnitHasWorkingSystem_4B0D3((int16_t)a1, 34) ^ 1) & 1;
@@ -2354,10 +2354,10 @@ int Hook150_1E3A6B(int a2, uint16_t *a3)
 }
 
 //----- (001E3906) --------------------------------------------------------
-/* 9893F, 989F7 (1E3923): call sub_94B3A; ax -> sub_1FD613(ecx, word [ebp+14Eh] / -1) */
+/* 9893F, 989F7 (1E3923): call ShowLeaderDialog_94B3A; ax -> sub_1FD613(ecx, word [ebp+14Eh] / -1) */
 int Hook150_1E3906(int a1, unsigned int a2, int a3, int16_t *a4, int a5, int ecx, int arg)
 {
-  int r = sub_94B3A(a1, a2, a3, a4, a5);
+  int r = ShowLeaderDialog_94B3A(a1, a2, a3, a4, a5);
 
   if ( g_orion150 && (int16_t)r )
     sub_1FD613(ecx, arg);
@@ -2385,10 +2385,10 @@ char Hook150_1E4544(int a1)
 }
 
 //----- (001E507C) --------------------------------------------------------
-/* A217E replaces sub_79E06(player): byte +8BAh of the player != 0 */
+/* A217E replaces IsPlayerOmniscient_79E06(player): byte +8BAh of the player != 0 */
 _BOOL1 Hook150_1E507C(int a1)
 {
-  return g_orion150 ? sub_1E4204(a1) : sub_79E06(a1);
+  return g_orion150 ? sub_1E4204(a1) : IsPlayerOmniscient_79E06(a1);
 }
 
 //----- (001E3DB6) --------------------------------------------------------

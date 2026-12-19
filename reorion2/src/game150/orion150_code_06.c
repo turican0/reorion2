@@ -316,7 +316,7 @@ char sub_1E84FB()
   if ( byte_199CB4 )
   {
     word_199A39 = *(_WORD *)(59 * v0 + ((int)(intptr_t)(dseg + 0x76C1)));
-    LOBYTE(v1) = sub_5D393(word_199A30, 13);
+    LOBYTE(v1) = ShipHasWorkingSpecial_5D393(word_199A30, 13);
     if ( (_BYTE)v1 )
     {
       v1 = byte_23E2B2[0];
@@ -718,7 +718,7 @@ _BYTE * sub_1E8A58()
     do
     {
       v3 = combatUnits_192864;
-      if ( !sub_3E563(v2) )
+      if ( !IsCombatUnitPresent_3E563(v2) )
       {
         v4 = v3 + v1;
         if ( !*(_BYTE *)(v3 + v1 + 36) && sub_3E57C(v2) && (byte_1E1B04 != 1 || CombatUnitHasWorkingSystem_4B0D3(v2, 34)) )
@@ -1082,7 +1082,7 @@ int sub_1E901F(int a1)
   (*(int *)(frame150 + 0x14)) = word_23DD4C[3];
   v4 = &(*(char *)(frame150 + 0x0));
   v5 = 0;
-  if ( !sub_5D393(a1, 31) )
+  if ( !ShipHasWorkingSpecial_5D393(a1, 31) )
     goto LABEL_6;
   while ( 1 )
   {
@@ -1091,7 +1091,7 @@ LABEL_6:
     v4 += 8;
     if ( v4 == ((_BYTE *)(frame150 + 0x18)) )
       break;
-    while ( !sub_5D393(a1, *(_DWORD *)v4) )
+    while ( !ShipHasWorkingSpecial_5D393(a1, *(_DWORD *)v4) )
     {
       v4 += 8;
       if ( v4 == ((_BYTE *)(frame150 + 0x18)) )
@@ -2068,9 +2068,9 @@ void sub_1EA007()
   byte_23FF6E[0] = 1;
   RebuildShipList_5D41E();
   byte_23FF6E[0] = 0;
-  if ( word_199A02 > 0 )
+  if ( numFleetHeads_199A02 > 0 )
   {
-    for ( i = 0; word_199A02 > i; ++i )
+    for ( i = 0; numFleetHeads_199A02 > i; ++i )
     {
       while ( 1 )
       {
@@ -2081,7 +2081,7 @@ void sub_1EA007()
         if ( (uint8_t)(v4 - 1) <= 1u )
           break;
 LABEL_3:
-        if ( word_199A02 <= ++i )
+        if ( numFleetHeads_199A02 <= ++i )
           return;
       }
       v5 = *(_WORD *)(v3 + 101);
@@ -2127,7 +2127,7 @@ LABEL_3:
     }
   }
 }
-// 199A02: using guessed type int16_t word_199A02;
+// 199A02: using guessed type int16_t numFleetHeads_199A02;
 // 23FF6E: using guessed type _BYTE byte_23FF6E[112];
 
 //----- (001EA15B) --------------------------------------------------------
