@@ -1831,7 +1831,7 @@ void sub_100618(int a1, int a2)
   int v5; // eax
   uint8_t* v6; // edx
   char v7; // cl
-  unsigned int v8; // eax
+  type_ship *v8; // eax
   int v9; // ecx
   int v10; // eax
   type_leader *v11; // edx
@@ -1886,26 +1886,26 @@ LABEL_35:
     a2 = (uint8_t*)ships_197F9C;
     v6 = 0;
     v7 = 0;
-    v8 = (uint8_t*)ships_197F9C + 129 * numShips_199994;
-    while ( v8 > (uint8_t*)ships_197F9C )
+    v8 = &ships_197F9C[numShips_199994];
+    while ( v8 > ships_197F9C )
     {
-      a2 = *(char *)(v8 - 30);
-      v8 -= 129;
-      if ( a2 == v13 && *(_BYTE *)(v8 + 100) == *(_BYTE *)(v2 + 100) )
+      a2 = *(char *)(((unsigned int)(intptr_t)v8) - 30);
+      --v8;
+      if ( a2 == v13 && v8->status == *(_BYTE *)(v2 + 100) )
       {
-        a2 = *(int16_t *)(v8 + 103);
+        a2 = (int16_t)v8->x;
         if ( a2 == *(int16_t *)(v2 + 103) )
         {
-          a2 = *(int16_t *)(v8 + 105);
-          if ( a2 == *(int16_t *)(v2 + 105) && v8 != v2 )
+          a2 = (int16_t)v8->y;
+          if ( a2 == *(int16_t *)(v2 + 105) && ((unsigned int)(intptr_t)v8) != v2 )
           {
-            a2 = *(int16_t *)(v8 + 101);
-            if ( a2 == *(int16_t *)(v2 + 101) && *(_BYTE *)(v8 + 108) == *(_BYTE *)(v2 + 108) )
+            a2 = v8->star;
+            if ( a2 == *(int16_t *)(v2 + 101) && v8->warpSpeed == *(_BYTE *)(v2 + 108) )
             {
-              a2 = *(int16_t *)(v8 + 116);
+              a2 = (int16_t)v8->officer;
               v7 = 1;
-              if ( a2 == -1 && (!v6 || *(_BYTE *)(v6 + 16) < *(_BYTE *)(v8 + 16)) && !*(_BYTE *)(v8 + 17) )
-                v6 = v8;
+              if ( a2 == -1 && (!v6 || *(_BYTE *)(v6 + 16) < v8->design.size) && !v8->design.type )
+                v6 = ((unsigned int)(intptr_t)v8);
             }
           }
         }

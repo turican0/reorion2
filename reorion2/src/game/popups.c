@@ -1727,7 +1727,7 @@ void DrawSelectPlanetTarget_C8FC7()
 int16_t CheckPlanetAttackable_C9058(int16_t *a1, int16_t *a2, _WORD *a3)
 {
   int16_t v3; // ax
-  _BYTE *v4; // eax
+  type_planet *v4; // eax
   int v5; // edx
   int v6; // eax
   int v7; // eax
@@ -1744,14 +1744,14 @@ int16_t CheckPlanetAttackable_C9058(int16_t *a1, int16_t *a2, _WORD *a3)
     word_1999C0 = v11;
   if ( v3 || v14 <= -1 )
     return -1;
-  v4 = (_BYTE *)(17 * sub_78CDB(dword_19F82C, v14) + (uint8_t*)planets_1930D4);
-  v5 = *(int16_t *)v4;
-  if ( v5 != -1 && v4[4] == 3 )
+  v4 = &planets_1930D4[sub_78CDB(dword_19F82C, v14)];
+  v5 = v4->colony;
+  if ( v5 != -1 && v4->type == 3 )
   {
     if ( colonies_192B18[v5].owner != word_1831B0 )
     {
       *a3 = 1;
-      return *(_WORD *)v4;
+      return (uint16_t)v4->colony;
     }
     v7 = GetEString_CDF5C(593);
     sub_C5B5F(v7);

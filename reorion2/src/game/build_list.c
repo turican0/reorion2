@@ -482,7 +482,7 @@ void sub_AFF9E()
   type_player *v7; // eax
   int v8; // eax
   int v9; // eax
-  char *v10; // eax
+  type_colony *v10; // eax
   int v11; // eax
   int v12; // eax
   int16_t v13; // bx
@@ -536,8 +536,8 @@ void sub_AFF9E()
       v9 = word_1828A8++;
       word_18283C[v9] = -17;
     }
-    v10 = (char *)(361 * curColony_19F7A8 + (uint8_t*)colonies_192B18);
-    if ( players_197F98[*v10].techs[189] == 3 && v10[332] )
+    v10 = &colonies_192B18[curColony_19F7A8];
+    if ( players_197F98[*((char *)v10)].techs[189] == 3 && (int8_t)v10->buildings[22] )
     {
       v11 = word_1828A8++;
       word_18283C[v11] = -11;

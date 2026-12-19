@@ -1543,7 +1543,7 @@ int sub_8D6D6( int a1, int a2)
   _BOOL2 v3; // di
   int16_t i; // bx
   unsigned int v5; // eax
-  _BYTE *v6; // eax
+  type_star *v6; // eax
   int v7; // eax
   int16_t v8; // si
   int16_t j; // bx
@@ -1572,8 +1572,8 @@ int sub_8D6D6( int a1, int a2)
     v5 = CalcStarDistance_EBEB7(a1, i);   /* wave 182: result was dropped */
     if ( v5 > (unsigned int)(uint8_t)galaxySize_199CB2 + 3 && !*(_BYTE *)(i + a2) )
     {
-      v6 = (_BYTE *)((uint8_t*)stars_19306C + 113 * i);
-      if ( (char)v6[41] == -1 && v6[22] != 6 && !v6[40] && i != a1 )
+      v6 = &stars_19306C[i];
+      if ( (char)(uint8_t)v6->wormhole == -1 && v6->spectralClass != 6 && !v6->special && i != a1 )
       {
         v7 = v2++;
         v23[v7] = i;

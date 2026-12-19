@@ -550,7 +550,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
   int v6; // ecx
   int v7; // eax
   char v8; // dl
-  unsigned int v9; // eax
+  type_star *v9; // eax
   int v10; // ebx
   char v11; // [esp+0h] [ebp-4h]
 
@@ -566,12 +566,12 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
   if ( result )
   {
     v8 = 0;
-    v9 = (uint8_t*)stars_19306C + 113 * numStars_19999A;
-    while ( v9 > (uint8_t*)stars_19306C )
+    v9 = &stars_19306C[numStars_19999A];
+    while ( v9 > stars_19306C )
     {
-      v10 = (int)*(uint8_t *)(v9 - 57) >> v11;
-      v9 -= 113;
-      if ( (v10 & 1) != 0 && v9 != v6 + (uint8_t*)stars_19306C )
+      v10 = (int)*(uint8_t *)(((unsigned int)(intptr_t)v9) - 57) >> v11;
+      --v9;
+      if ( (v10 & 1) != 0 && ((unsigned int)(intptr_t)v9) != v6 + (uint8_t*)stars_19306C )
         v8 = 1;
     }
     return v8;

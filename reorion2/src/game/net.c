@@ -982,7 +982,7 @@ void sub_F83D8(char *a1, int a2, int a3)
   int v30; // eax
   int16_t *v31; // edi
   int v32; // edi
-  int v33; // ebx
+  type_leader *v33; // ebx
   void *v34; // esi
   int i; // ebx
   int16_t *v36; // [esp-4h] [ebp-6E8h]
@@ -1168,13 +1168,13 @@ void sub_F83D8(char *a1, int a2, int a3)
       v32 = v30;
       while ( v30 < v41 )
       {
-        v33 = 59 * v32 + leaders_1930DC;
+        v33 = &leaderTable_1930DC[v32];
         if ( leaderTable_1930DC[v32].playerIndex == (uint8_t)v46[0] )
         {
-          *(_BYTE *)(v33 + 55) = 0;
-          *(_BYTE *)(v33 + 57) = -1;
-          *(_WORD *)(v33 + 53) = -1;
-          *(_BYTE *)(v33 + 58) = -1;
+          v33->eta = 0;
+          v33->status = -1;
+          v33->location = -1;
+          v33->playerIndex = -1;
         }
         ++v32;
         ++v30;
@@ -5643,22 +5643,22 @@ char sub_FDF93( int a1, int a2)
 //----- (000FE02C) --------------------------------------------------------
 char sub_FE02C( int a1, int a2, int16_t *a3)
 {
-  char *v5; // edx
+  type_colony *v5; // edx
   unsigned int v6; // ebx
   unsigned int v7; // eax
   type_planet *v9; // edx
   int16_t v10; // ax
   int16_t v11; // ax
 
-  v5 = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996);
-  v6 = (unsigned int)(v5 + 12);
-  while ( (unsigned int)v5 > (uint8_t*)colonies_192B18 )
+  v5 = &colonies_192B18[numColonies_199996];
+  v6 = (unsigned int)(((char *)v5) + 12);
+  while ( v5 > colonies_192B18 )
   {
-    v5 -= 361;
+    --v5;
     v6 -= 361;
-    if ( *v5 == a1 && v5[303] == 4 )
+    if ( v5->owner == a1 && (int8_t)v5->prisonerPolicy == 4 )
     {
-      v7 = v6 + 4 * (uint8_t)v5[10];
+      v7 = v6 + 4 * (uint8_t)(int8_t)v5->population;
       while ( v7 > v6 )
       {
         v7 -= 4;
@@ -5667,7 +5667,7 @@ char sub_FE02C( int a1, int a2, int16_t *a3)
           if ( a2 )
           {
             nullsub_5(v7);
-            v9 = &planets_1930D4[*((int16_t *)v5 + 1)];
+            v9 = &planets_1930D4[v5->planet];
             v10 = v9->star;
             currentScreen_199A08 = 1;
             word_199830 = v10;

@@ -1054,7 +1054,7 @@ int sub_ECB65(int a1, int a2)
 void sub_ECBF7_131(int a1, int a2)
 {
   int v3; // edi
-  char *v4; // ebx
+  type_colony *v4; // ebx
   int v5; // eax
   int v6; // edi
   int v7; // eax
@@ -1068,57 +1068,57 @@ void sub_ECBF7_131(int a1, int a2)
   type_planet *v15; // eax
 
   v3 = a1;
-  v4 = (char *)(361 * a1 + (uint8_t*)colonies_192B18);
-  sub_DCCCC(v4);
+  v4 = &colonies_192B18[a1];
+  sub_DCCCC(((char *)v4));
   v6 = 3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98;
   v5 = v6 + 2 * a2;
-  LOWORD(v6) = (uint8_t)v4[10];
+  LOWORD(v6) = (uint8_t)(int8_t)v4->population;
   *(_WORD *)(v5 + 1791) += v6;
-  if ( v4[319] )
+  if ( (int8_t)v4->buildings[9] )
     RemoveColonyBuilding_145EA(a1, 9u, v6);
-  v7 = *v4;
-  if ( (uint16_t)players_197F98[v7].homePlayerId == *((_WORD *)v4 + 1) )
+  v7 = v4->owner;
+  if ( (uint16_t)players_197F98[v7].homePlayerId == (uint16_t)v4->planet )
     sub_ECB65(v7, a1);
-  *v4 = a2;
-  sub_E53CD((int)v4);
+  v4->owner = a2;
+  sub_E53CD((int)(intptr_t)v4);
   v8 = &players_197F98[a2];
   if ( v8->homePlayerId == -1 )
-    v8->homePlayerId = *((_WORD *)v4 + 1);
+    v8->homePlayerId = (uint16_t)v4->planet;
   v9 = a2;
   v10 = players_197F98;
-  v4[297] = 0;
+  v4->autobuild = 0;
   if ( *(char *)(3753 * a2 + ((int)(intptr_t)v10) + 2207) / 2 == 3 )
   {
-    if ( v4[330] )
+    if ( (int8_t)v4->buildings[20] )
     {
       RemoveColonyBuilding_145EA(a1, 0x14u, 3753 * v9);
       players_197F98[v9].bc += dword_17ECC1 / 2;
     }
-    if ( v4[341] )
+    if ( (int8_t)v4->buildings[31] )
     {
       RemoveColonyBuilding_145EA(a1, 0x1Fu, 3753 * a2);
       players_197F98[a2].bc += dword_17ED92 / 2;
     }
   }
-  v11 = (unsigned int)&v4[4 * (uint8_t)v4[10] + 12];
+  v11 = (unsigned int)&((char *)v4)[4 * (uint8_t)(int8_t)v4->population + 12];
   while ( 1 )
   {
-    if ( v11 <= (unsigned int)(v4 + 12) )
+    if ( v11 <= (unsigned int)(((char *)v4) + 12) )
     {
-      UpdateColonyClimate_E1CED(v4);
-      UpdateColonyRaces_EC97C(v4);
+      UpdateColonyClimate_E1CED(((char *)v4));
+      UpdateColonyRaces_EC97C(((char *)v4));
       ClearBuildQueue_B20A1(a1);
-      v14 = 17 * *((int16_t *)v4 + 1);
-      *(_WORD *)(v4 + 293) = 0;
-      *(_WORD *)(v4 + 291) = -40;
-      v4[302] = 0;
+      v14 = 17 * v4->planet;
+      v4->buildProgress = 0;
+      v4->finishedProduction = -40;
+      v4->assimilationProgress = 0;
       if ( g_orion150 )   /* 1.50 0ECDCA: sub_1E1A74 - dword +12Ch = 0 */
-        *(_WORD *)(v4 + 300) = 0;
-      v4[303] = 4;
+        v4->boughtProgress = 0;
+      v4->prisonerPolicy = 4;
       v15 = planets_1930D4;
-      v4[321] = 0;
+      v4->buildings[11] = 0;
       UpdateStarSummary_E5296(&stars_19306C[*(uint8_t *)(v14 + ((int)(intptr_t)v15) + 2)]);
-      v4[220] = 0;
+      v4->age = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xECBF1 je epilog funkce */
     }
     v11 -= 4;

@@ -3335,7 +3335,7 @@ void sub_7464A()
 {
   int v0; // edi
   int16_t v1; // si
-  _BYTE *v2; // eax
+  type_leader *v2; // eax
   int v3; // ebx
   int16_t v4; // si
   int v5; // ecx
@@ -3369,8 +3369,8 @@ void sub_7464A()
   sub_72A65();
   while ( 1 )
   {
-    v2 = (_BYTE *)(59 * v1 + leaders_1930DC);
-    if ( (char)v2[58] == currentPlayer_19999C && v2[57] == 1 && !v2[35] )
+    v2 = &leaderTable_1930DC[v1];
+    if ( (char)(uint8_t)v2->playerIndex == currentPlayer_19999C && v2->status == 1 && !v2->type )
     {
       v3 = (int16_t)v0;
       *(_DWORD *)(4 * (int16_t)v0++ + dword_193108) = sub_744CD(currentPlayer_19999C, v1, mainPool_192ED4, 0);

@@ -980,7 +980,7 @@ int sub_933F2( int a1)
 {
   int v2; // esi
   int16_t v3; // cx
-  int v4; // eax
+  type_leader *v4; // eax
   int16_t v5; // bx
   int v6; // eax
   int16_t v7; // ax
@@ -993,13 +993,13 @@ int sub_933F2( int a1)
   v2 = a1;
   v3 = leaderTable_1930DC[v2].playerIndex;
   sub_979A0(a1);
-  v4 = 59 * v2 + leaders_1930DC;
+  v4 = &leaderTable_1930DC[v2];
   if ( leaderTable_1930DC[v2].type == 1 )
   {
-    v5 = *(_WORD *)(v4 + 53);
+    v5 = (uint16_t)v4->location;
     if ( v5 != -1 )
     {
-      if ( *(_BYTE *)(v4 + 57) == 5 )
+      if ( v4->status == 5 )
         stars_19306C[v5].special = 0;
       if ( v3 != -1 )
       {
@@ -1009,9 +1009,9 @@ int sub_933F2( int a1)
       }
     }
   }
-  else if ( !*(_BYTE *)(v4 + 35) && v3 != -1 )
+  else if ( !v4->type && v3 != -1 )
   {
-    v7 = *(_WORD *)(v4 + 53);
+    v7 = (uint16_t)v4->location;
     v8 = v7;
     if ( v7 != -1 && GetShipOwner_77FF5(v7) == v3 )
     {
