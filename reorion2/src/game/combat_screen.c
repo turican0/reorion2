@@ -60,7 +60,7 @@ void DrawCombatScreen_2C6BA(int a1)
   char v23[32]; // [esp+0h] [ebp-20h] BYREF
 
   if ( !word_1998F6 || word_1998E0 )
-    goto LABEL_36;
+    return;
   if ( !word_1998CA )
     LOBYTE(a1) = Fill_128C32(0, 0, 639, 479, 0);
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -177,7 +177,6 @@ LABEL_11:
   ServiceAudioTick_FE8BE(v16, 0, 0, 0);
   sub_2F172();
   word_1998F4 = -2;
-LABEL_36:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
 }
 
@@ -4379,7 +4378,7 @@ int sub_33B19( int a1)
         v6 = v2 + 7;
         goto LABEL_7;
       default:
-        goto LABEL_17;
+        return v9;
     }
   }
   v7 = *(_BYTE *)(v8 + combatUnits_192864 + 37);
@@ -4393,7 +4392,7 @@ int sub_33B19( int a1)
     else
     {
       if ( v7 > 5u )
-        goto LABEL_17;
+        return v9;
 LABEL_6:
       v5 = v3 + 2;
       v6 = v2 + 2;
@@ -4401,7 +4400,6 @@ LABEL_6:
 LABEL_7:
     v9 |= (uint8_t)IsInCombatView_3D259(v6, v5);   /* wave 184: 33BBA or ebx, eax */
   }
-LABEL_17:
   return v9;   /* wave 184: 33AFC mov eax, ebx */
 }
 

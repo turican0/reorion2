@@ -2548,7 +2548,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       v29 = sprintf(v2, v28, v69) + v2;
       v30 = (char *)GetEString_CDF5C(307);
       sprintf(v29, v30);
-      goto LABEL_13;
+      return;
     }
     v85 = &players_197F98[currentPlayer_19999C];
     sub_E5430(v85, (_BYTE *)((uint8_t*)&planets_1930D4[v4]), v81);
@@ -2645,7 +2645,6 @@ void FormatColonyInfo_CA16D( int a1, int a2)
     v52 = (char *)GetEString_CDF5C(80);
     sprintf(v50, v52, &unk_179E6E, (char *)(intptr_t)v79);
   }
-LABEL_13:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC97B9 je epilog funkce */
 }
 

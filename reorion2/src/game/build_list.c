@@ -2357,7 +2357,7 @@ LABEL_30:
           if ( !v18 )
           {
             *a1 = 0;
-            goto LABEL_156;
+            return;
           }
           DeactivateAutoFunction_119281();
           v72 = 1;
@@ -2545,7 +2545,7 @@ LABEL_95:
             word_1828AA[0] = -1;
 LABEL_96:
             ResetMouseCursor_C0AF4();
-            goto LABEL_156;
+            return;
           }
           RemoveRefitFromQueue_B1E77(v69);
           if ( word_1828AA[0] >= 49 && word_1828AA[0] - 49 == (_WORD)v69 )
@@ -2586,7 +2586,7 @@ LABEL_96:
               v62 = AssignAutoFunction_1191CA((int)DrawBuildListScreen_B3CF7, 1);
               sub_B3E75(v62);
               redrawBackground_182ACA = 1;
-              goto LABEL_156;
+              return;
             }
             word_1828AA[0] = jj + 49   /* 1.50 0B2F76: sub_1E2571 */
                            - (g_orion150 && jj && word_1828AC[jj] == -10 ? 1 : 0);
@@ -2636,7 +2636,6 @@ LABEL_96:
         word_19994C = 0;
       }
       UpdateColony_E2A70(curColony_19F7A8, a3);
-LABEL_156:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAFC1F je epilog funkce */
     }
     if ( *a2 == word_19DE20[ii] && word_18283C[ii] != -9 )

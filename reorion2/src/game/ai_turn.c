@@ -294,7 +294,6 @@ void sub_D10EE( int a1, int16_t *a2)
         if ( v185 )
           UpdatePlayerColonies_E2D72((int16_t)v119, v10);
         if ( v139 <= 0 )
-LABEL_253:
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xCFADF je epilog funkce */
         v18 = !*(_WORD *)(v142 + 804) || !*(_BYTE *)(v142 + 1440);
         v186 = v18;
@@ -585,7 +584,7 @@ LABEL_50:
         {
 LABEL_116:
           if ( v139 <= 0 )
-            goto LABEL_253;
+            return;
           v150 = v139;
           v149 = v139 - 1;
           v148 = v120[v139 - 1];
@@ -7691,7 +7690,7 @@ void sub_DA485()
     }
   }
   if ( !v56 )
-    goto LABEL_67;
+    return;
   if ( v56 == 1 )
   {
     LOWORD(v10) = v34[0];
@@ -7717,13 +7716,12 @@ void sub_DA485()
           SetShipsDestination_FFD08(v41, v52, v36);
       }
     }
-    goto LABEL_67;
+    return;
   }
   v18 = (int16_t)v2;
   ShuffleWordArray_FE9F5((int)v33, v2);
 LABEL_37:
   if ( (int16_t)v2 <= 0 || v56 <= 0 )
-LABEL_67:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDA478 je epilog funkce */
   v46 = -1;
   v42 = -1;
@@ -8891,7 +8889,7 @@ void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5)
     while ( 1 )
     {
       if ( v6 <= 0 )
-        goto LABEL_8;
+        return;
       v14 -= 2560;
       --v6;
       if ( *(_DWORD *)(v8 + v11 + dword_1AA204 + 26) >> 2 <= *(_DWORD *)(v13 + v10 + v14 + dword_1AA208) / 0xAu )
@@ -8905,7 +8903,6 @@ void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5)
     *v12 = v7;
     *a5 = v16;
   }
-LABEL_8:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD99B2 je epilog funkce */
 }
 

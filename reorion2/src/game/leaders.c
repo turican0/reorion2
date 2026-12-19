@@ -4916,7 +4916,7 @@ void LocateLeader_97D59( int a1, int16_t *a2, char *a3)
   else
   {
     if ( !v31[0] )
-      goto LABEL_30;
+      return;
     if ( difficulty_199CB0 )
       byte_199F09 = 15;
     else
@@ -4925,7 +4925,6 @@ void LocateLeader_97D59( int a1, int16_t *a2, char *a3)
     v21 = v31;
   }
   ShowLeaderDialog_94B3A((int)v21, v20, v6, a2, (int16_t)a3);
-LABEL_30:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x92E6C je epilog funkce */
 }
 
@@ -5980,7 +5979,6 @@ LABEL_5:
           sprintf(v18, v17, v12, v15);
 LABEL_6:
           ShowMessageByType_7A25F(&byte_199F28, (int)v18, 3);
-LABEL_22:
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x92E6C je epilog funkce */
         }
       }
@@ -5998,7 +5996,7 @@ LABEL_22:
     if ( v19 )
     {
       word_19994C = 1;
-      goto LABEL_22;
+      return;
     }
   }
 }

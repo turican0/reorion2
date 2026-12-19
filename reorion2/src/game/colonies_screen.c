@@ -778,7 +778,7 @@ void DrawColoniesRow_C3111( int a1_idx)
     if ( v17 == -1 )
     {
       if ( !v16->autobuild )
-        goto LABEL_26;
+        return;
       v32 = GetBuildItemName_B2FFA((uint16_t)v16->buildQueue[0]);
       v23 = (char *)GetEString_CDF5C(93);
       sprintf(v35, v23, a1, a0_0, v32);
@@ -822,7 +822,6 @@ void DrawColoniesRow_C3111( int a1_idx)
     }
     SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
   }
-LABEL_26:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC267F je epilog funkce */
 }
 

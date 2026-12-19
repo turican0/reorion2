@@ -1376,7 +1376,6 @@ LABEL_18:
       v2 = 1;
   }
   if ( !v2 )
-LABEL_174:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x23D99 je epilog funkce */
   v7 = -1;
   for ( i = 0; ; ++i )
@@ -1389,7 +1388,7 @@ LABEL_174:
         byte_19ACBC = 6;
         word_19ACC0 = Random_1247A0(4u) - 1;
       }
-      goto LABEL_174;
+      return;
     }
     v7 = Random_1247A0(0x1Du) - 1;
     if ( !difficulty_199CB0 && !byte_180E84[v7] )
@@ -2269,7 +2268,7 @@ void sub_23563()
   int16_t v15; // [esp+18h] [ebp-4h]
 
   if ( word_19ACB7 > 2 )
-    goto LABEL_51;
+    return;
   v0 = numStars_19999A / 2;
   v1 = 0;
   do
@@ -2300,7 +2299,6 @@ void sub_23563()
         word_19ACB5 = v9;
         byte_19ACB2 = v15;
       }
-LABEL_51:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x23D99 je epilog funkce */
     }
     v4 = stars_19306C[i].hasColony;

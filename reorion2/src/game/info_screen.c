@@ -693,7 +693,6 @@ void sub_10794C(int a1)
   }
   while ( v5 < 4 );
   if ( !v6 )
-LABEL_72:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x107667 je epilog funkce */
   v47 = *(_DWORD *)v38;
   v52 = *(_DWORD *)&v38[2];
@@ -824,7 +823,7 @@ LABEL_72:
             v51 = v48;
           }
         }
-        goto LABEL_72;
+        return;
       }
       if ( v19 >= v23 )
         break;
@@ -1358,7 +1357,6 @@ void sub_1086D6(int a1, int a2, int a3, int a4)
   v39 = (int16_t)a2;
   v38 = a4;
   if ( (uint16_t)a3 >= numPlayers_199998 )
-LABEL_40:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x1075A1 je epilog funkce */
   v45 = 0;
   v44 = 3753 * (uint16_t)a3 + (uint8_t*)players_197F98 + 2207;
@@ -1456,7 +1454,7 @@ LABEL_38:
 LABEL_39:
     ++v45;
     if ( (uint16_t)v45 >= 0x1Fu )
-      goto LABEL_40;
+      return;
   }
 }
 
@@ -2168,7 +2166,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     v16 = GetInput_1171AB(v16, (int)v14, v2, v1);
     v14 = (void *)v16;
     if ( word_19994C )
-      goto LABEL_31;
+      return 0;
     if ( (int16_t)v16 >= v20 )
       break;
     if ( !(_WORD)v16 )
@@ -2192,7 +2190,6 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     byte_1AD207 = 2;
   }
   word_1AD1F8 = v17;
-LABEL_31:
   return 0;   /* wave 178: asm 0x10969E -> loc_10964D `xor eax, eax` */
 }
 

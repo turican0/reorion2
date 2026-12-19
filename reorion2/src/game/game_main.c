@@ -3485,7 +3485,7 @@ void RemoveColonyBuilding_145EA( int a1, unsigned int a2, int a3)
       if ( a2 < 0x1Cu )
       {
         if ( a2 < 0x16u )
-          goto LABEL_38;
+          return;
         if ( a2 <= 0x16u )
         {
           for ( i = 0; (int16_t)i < 7; ++i )
@@ -3494,16 +3494,15 @@ void RemoveColonyBuilding_145EA( int a1, unsigned int a2, int a3)
             if ( v12 <= -100 && *(_BYTE *)(-129 * (v12 + 100) + (uint8_t*)ships_197F9C + 17) == 2 )
               RemoveBuildQueueItem_B1E19(a1, i--);
           }
-LABEL_38:
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x145E4 je epilog funkce */
         }
         if ( a2 > 0x18u )
-          goto LABEL_38;
+          return;
       }
       else if ( a2 > 0x1Cu )
       {
         if ( a2 < 0x28u )
-          goto LABEL_38;
+          return;
         if ( a2 > 0x29u )
         {
           v7 = a2 == 45;
@@ -3521,7 +3520,7 @@ LABEL_26:
         UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[colonies_192B18[v10].planet].star]);
         if ( a2 == 45 )
           sub_10041C(colonies_192B18[v10].owner);
-        goto LABEL_38;
+        return;
       }
       if ( planets_1930D4[colonies_192B18[a1].planet].climate < 2u )
         RemoveBuildItemFromQueue_B206F(a1, 44);
@@ -3530,7 +3529,7 @@ LABEL_26:
     UpdateColonyClimate_E1CED((char *)(v13 + (uint8_t*)colonies_192B18));
     UpdateColonyRaces_EC97C((char *)(v13 + (uint8_t*)colonies_192B18));
     UpdateColony_E2A70(a1, a3);
-    goto LABEL_38;
+    return;
   }
   if ( a2 < 8u )
   {
@@ -3543,13 +3542,13 @@ LABEL_26:
     if ( a2 <= 9u )
     {
       sub_ECB65(v6->owner, v5);
-      goto LABEL_38;
+      return;
     }
     v7 = a2 == 14;
   }
 LABEL_8:
   if ( !v7 )
-    goto LABEL_38;
+    return;
   goto LABEL_26;
 }
 

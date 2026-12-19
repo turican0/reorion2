@@ -192,7 +192,7 @@ void sub_C132A( int a1, int a2)
     if ( (int8_t)v7->design.builder == currentPlayer_19999C )
     {
       if ( v7->design.picture != 44 )
-        goto LABEL_8;
+        return;
       sub_BB012(1u, 1u);
       v6 = 362;
     }
@@ -210,7 +210,6 @@ void sub_C132A( int a1, int a2)
   v8 = GetEString_CDF5C(v6);
   /* wave 185: C141E eax = cx = edi + 0A1h (C13A3), edx = bx = var_8 + 31h (C13B5), ebx = 37h, ecx = 38h */
   sub_1031C6((int16_t)(60 * (a2 % 5) + 161), (int16_t)(61 * (a2 / 5) + 49), 55, 56, v8, 2);
-LABEL_8:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC1875 je epilog funkce */
 }
 

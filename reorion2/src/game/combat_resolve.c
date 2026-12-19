@@ -2927,7 +2927,7 @@ void sub_E9927_131(_BYTE *a1)
       if ( v5 < 7u )
       {
         if ( v5 < 2u )
-          goto LABEL_53;
+          return;
         if ( v5 <= 2u )
         {
           players_197F98[v4].bc += 50;
@@ -2936,7 +2936,7 @@ void sub_E9927_131(_BYTE *a1)
         else
         {
           if ( v5 != 3 )
-            goto LABEL_53;
+            return;
           players_197F98[v4].bc += 100;
           v6 = v32 + 60;
         }
@@ -2990,12 +2990,12 @@ void sub_E9927_131(_BYTE *a1)
             if ( HIBYTE(v23[0]) )
               AddTurnMessage_EF629(v23[0], v23[1], v23[2], v23[3], v24, v32);
           }
-          goto LABEL_53;
+          return;
         }
         v6 = v32 + 80;
 LABEL_18:
         a1[40] = v6;
-        goto LABEL_53;
+        return;
       }
       a1[40] = v32 + 70;
       v7 = 11 * v4;
@@ -3051,7 +3051,6 @@ LABEL_18:
       *(_WORD *)(v10 + 291) = -39;
     }
   }
-LABEL_53:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xEA8C3 je epilog funkce */
 }
 

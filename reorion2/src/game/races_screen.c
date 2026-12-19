@@ -305,7 +305,7 @@ void sub_10A554(int a1, int a2)
   while ( 1 )
   {
     if ( v4 >= (int)*(uint8_t *)(a1 + 21) )
-      goto LABEL_8;
+      return;
     if ( *(_BYTE *)(v3 + 4) )
     {
       v6 = v3;
@@ -318,7 +318,6 @@ void sub_10A554(int a1, int a2)
   }
   *(_BYTE *)(a1 + 31) = v5;
   *(_DWORD *)(a1 + 26) = v6;
-LABEL_8:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10A33F je epilog funkce */
 }
 // 10A589: v6 (stack slot) is unset on one path - the original reads the same uninitialized slot there

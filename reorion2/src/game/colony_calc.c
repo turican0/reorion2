@@ -844,7 +844,6 @@ void sub_E1839(type_colony *a1)
     v2 = ((char *)a1) + 180;
 LABEL_3:
     memset(v2, 0, 20);
-LABEL_88:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
   }
   if ( IsEvent25AtColony_2341E((int)(a1 - colonies_192B18)) )
@@ -973,7 +972,7 @@ LABEL_88:
     do
     {
       if ( v21 <= 0 )
-        goto LABEL_88;
+        return;
       --v21;
       --v38;
       j -= 2;
@@ -2552,7 +2551,7 @@ void sub_E36DF_131(char *a1, int a2)
   v2 = &players_197F98[*a1];
   v62 = 0;
   if ( IsEvent25AtColony_2341E((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361) )
-    goto LABEL_102;
+    return;
   if ( v41[297] && *(_WORD *)(v41 + 277) >= 0xFFFDu )
     sub_D2783(v41, a2);
   v58 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)(v41), *(_WORD *)(v41 + 277));
@@ -2573,7 +2572,6 @@ void sub_E36DF_131(char *a1, int a2)
         PurgeColonyBuildQueue_BAA3B((int)((uint8_t*)v7 - (uint8_t*)colonies_192B18) / 361);
       }
     }
-LABEL_102:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
   }
   v56 = *((int16_t *)v41 + 150) + *(int16_t *)(v41 + 293);
@@ -2590,7 +2588,7 @@ LABEL_99:
       *(_WORD *)(v41 + 293) = v56;
     else
       *(_WORD *)(v41 + 293) = 0x7FFF;
-    goto LABEL_102;
+    return;
   }
   v49 = v50 = v51 = v52 = v53 = 0;   /* wave 184: was memset(&v49, 0, 18) - the 18-byte message is 5 separate locals here */
   LOBYTE(v49) = 0;

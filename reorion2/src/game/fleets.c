@@ -918,13 +918,12 @@ void sub_713CE(char *a1)
       if ( v3 <= 8 && sub_78182(v2) )
       {
         sprintf(a1, "%s", shipSizeNameA_18003A[v5]);   /* vlna 81 */
-        goto LABEL_8;
+        return;
       }
       v4 = &ships_197F9C[v2];
     }
     strcpy(a1, (char *)((int)(intptr_t)v4));
   }
-LABEL_8:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7086F je epilog funkce */
 }
 
@@ -4484,7 +4483,7 @@ void SendFleetToStar_75D48( int a1)
       word_1999BE = -1;
       byte_199EFE = 1;
       sub_74E04(0);
-      goto LABEL_14;
+      return;
     }
     if ( byte_1992A8 )
     {
@@ -4508,12 +4507,11 @@ void SendFleetToStar_75D48( int a1)
     else
     {
       if ( !byte_1992B5 )
-        goto LABEL_14;
+        return;
       strcpy((char *)v5, GetHString_7A990(0x24u));
     }
     ShowMessageByType_7A25F(&byte_199EFE, (int)v5, 3);
   }
-LABEL_14:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B58 je epilog funkce */
 }
 

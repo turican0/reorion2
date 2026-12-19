@@ -1787,7 +1787,7 @@ void sub_3A82F( int a1, int a2, int a3, int a4, int a5, int a6)
     if ( v12 < 0x21u )
     {
       if ( v12 < 0xDu )
-        goto LABEL_61;
+        return;
       if ( v12 <= 0xDu )
       {
         if ( word_1998F6 == 1 )
@@ -1803,7 +1803,7 @@ void sub_3A82F( int a1, int a2, int a3, int a4, int a5, int a6)
         Hook150_1E21E5(a4);   /* 1.50 3A97B */
         --*(_BYTE *)(11 * a5 + 313 * a1 + combatUnits_192864 + 91);
       }
-      goto LABEL_61;
+      return;
     }
     if ( v12 <= 0x21u )
     {
@@ -1815,12 +1815,11 @@ void sub_3A82F( int a1, int a2, int a3, int a4, int a5, int a6)
         if ( sub_3BB3D(a4) != v13 )
           sub_ABA09(a1, (int16_t)v22, (int16_t)v23, (int16_t)a4, (int16_t)a5, (int16_t)v20);   /* wave 184: 3AA10 */
       }
-      goto LABEL_61;
+      return;
     }
     if ( v12 > 0x22u )
       goto LABEL_33;
     if ( !a4 || a6 )
-LABEL_61:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x394F1 je epilog funkce */
     sub_AC136(a1, a4, *(uint8_t *)(v11 + 91));
   }
@@ -1839,7 +1838,7 @@ LABEL_61:
       if ( v12 > 0x27u )
       {
         if ( v12 < 0x2Cu )
-          goto LABEL_61;
+          return;
         if ( v12 <= 0x2Cu )
         {
           if ( word_1998F6 == 1 )
@@ -1853,7 +1852,7 @@ LABEL_37:
           goto LABEL_60;
         }
         if ( v12 != 45 )
-          goto LABEL_61;
+          return;
 LABEL_33:
         if ( a4 )
         {
@@ -1862,10 +1861,10 @@ LABEL_33:
           v15 = 11 * a5;
 LABEL_60:
           *(_BYTE *)(v14 + v15 + 91) = 0;
-          goto LABEL_61;
+          return;
         }
         if ( word_1998F6 )
-          goto LABEL_61;
+          return;
         goto LABEL_36;
       }
       if ( a4 && !a6 && *(uint8_t *)(v10 + combatUnits_192864 + 66) != a4 && *(_BYTE *)(v11 + 91) )
@@ -1882,12 +1881,12 @@ LABEL_60:
         v16 = combatUnits_192864;
         goto LABEL_37;
       }
-      goto LABEL_61;
+      return;
     }
     if ( v12 <= 0x25u )
     {
       if ( !a4 || a6 )
-        goto LABEL_61;
+        return;
       sub_3B627(a1, a4);
       if ( g_orion150 )   /* 1.50 03ABBC: jmp loc_3A980 - one less instead of 0 */
       {
@@ -1898,12 +1897,12 @@ LABEL_60:
     else
     {
       if ( a6 )
-        goto LABEL_61;
+        return;
       sub_AD98A(a1, a4, *(uint8_t *)(v11 + 91));
     }
   }
   *(_BYTE *)(v18 + v10 + combatUnits_192864 + 91) = 0;
-  goto LABEL_61;
+  return;
 }
 
 
@@ -4316,7 +4315,7 @@ void RetargetMissile_3DDD8( int a1)
     if ( byte_17F80F[28 * *v9] != 4 || *(_BYTE *)(combatUnits_192864 + 313 * v9[2] + 36) )
     {
       RemoveMissile_3BC80(a1);
-      goto LABEL_28;
+      return;
     }
     v10 = v9[2];
   }
@@ -4327,7 +4326,6 @@ void RetargetMissile_3DDD8( int a1)
   }
   *((_BYTE *)v9 + 8) = 0;
   v9[3] = v10;
-LABEL_28:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x3C87C je epilog funkce */
 }
 

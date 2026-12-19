@@ -6000,7 +6000,7 @@ void sub_6C704()
   for ( j = 0; ; ++j )
   {
     if ( j >= 6 )
-      goto LABEL_19;
+      return;
     if ( byte_199EF1 )
     {
       if ( j == *(_WORD *)(shipDesignState_1927A8 + 229) )
@@ -6008,7 +6008,6 @@ void sub_6C704()
         sub_6C8F9(j, &v4, &v3, &v9, &v10);
         sub_12B726(dword_18B230[j]);
         FlicDraw_12A478(v4, v3, dword_18B230[j]);
-LABEL_19:
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x6A3DE je epilog funkce */
       }
     }

@@ -55,7 +55,7 @@ void DrawGalaxyMinimap_90C4F(
   v15 = a8 + a2;
   v34 = 400 * v41 / a5;
   if ( a11 == 1 )
-    goto LABEL_61;
+    return;
   if ( a11 > -1 )
   {
     if ( byte_182ACE )
@@ -125,7 +125,6 @@ void DrawGalaxyMinimap_90C4F(
           sub_909FA(a6, a7, v36, v34);
         }
       }
-LABEL_61:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9036B je epilog funkce */
     }
     v21 = &stars_19306C[k];

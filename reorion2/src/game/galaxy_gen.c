@@ -1952,7 +1952,7 @@ void sub_7CDC5()
   }
   byte_19C319 = v6;
   if ( !(_BYTE)v6 )
-    goto LABEL_48;
+    return;
   memset(v19, 0, sizeof(v19));
   memset(v20, 0, sizeof(v20));
   memset(v18, -1, sizeof(v18));
@@ -1971,7 +1971,6 @@ void sub_7CDC5()
   v24 = 0;
 LABEL_47:
   if ( (uint8_t)byte_19C319 <= (int16_t)v24 )
-LABEL_48:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7BD7A je epilog funkce */
   v25 = 0;
   v8 = 0;
@@ -2015,7 +2014,7 @@ LABEL_44:
         v18[v17] = v10;
         goto LABEL_47;
       }
-      goto LABEL_48;
+      return;
     }
   }
   v10 = v26;

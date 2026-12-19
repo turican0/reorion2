@@ -818,7 +818,7 @@ void sub_DD13E(char *a1, char *a2)
         ++*(_WORD *)(a2 + 63);
         *(_DWORD *)&a1[4 * v14 + 12] = *(_DWORD *)&a1[4 * (uint8_t)--a1[10] + 12];
         ++players_197F98[*a1].unknown1791[*a2];
-        goto LABEL_25;
+        return;
       }
       if ( *((_WORD *)a1 + 152) )
       {
@@ -829,7 +829,7 @@ void sub_DD13E(char *a1, char *a2)
 LABEL_13:
       --*((_WORD *)a1 + 153);
       ++*((_WORD *)a2 + 5);
-      goto LABEL_25;
+      return;
     }
     if ( *((_WORD *)a1 + 152) )
     {
@@ -839,7 +839,7 @@ LABEL_13:
 LABEL_12:
         --*((_WORD *)a1 + 152);
         ++*((_WORD *)a2 + 4);
-        goto LABEL_25;
+        return;
       }
     }
     if ( *((_WORD *)a1 + 153) )
@@ -875,7 +875,6 @@ LABEL_20:
       }
     }
   }
-LABEL_25:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDCEB7 je epilog funkce */
 }
 
@@ -3331,14 +3330,14 @@ void sub_E03F1(char *a1, char *a2)
   if ( !a1[10] )
   {
     *(_WORD *)(a1 + 237) = 0;
-    goto LABEL_76;
+    return;
   }
   if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     *(_WORD *)(a1 + 237) = 0;
     if ( a2 )
       strcpy(a2, (char *)dword_1AA31C);
-    goto LABEL_76;
+    return;
   }
   v3 = 0;
   v4 = &players_197F98[*a1];
@@ -3490,7 +3489,6 @@ LABEL_52:
     sprintf(v16, "\t%+d\t%s\r", *(int16_t *)(a1 + 237), (char *)(intptr_t)dword_1AA2DC);   /* wave 184: E08C3 jmp DEB08 (aDS_6) */
     return;
   }
-LABEL_76:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
 }
 

@@ -3760,7 +3760,7 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
   }
   v50 = 0;
   if ( word_19AA4C <= 0 )
-    goto LABEL_28;
+    return;
   v7 = (int16_t)a2;
   v8 = (int16_t)a1;
   LoadLbxMessage_249F9(aJimtext2Lbx, 3, v47, 40);
@@ -3867,7 +3867,6 @@ LABEL_25:
       players_197F98[v48].unknown1711[(int16_t)v22] -= 20;
     }
   }
-LABEL_28:
   return;   /* wave 184: 17F39 is the epilogue */
 }
 

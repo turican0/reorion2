@@ -1063,7 +1063,6 @@ void sub_83741( int a1)
   v1 = a1;
   v29 = 0;
   if ( !IsStarExploredBy_79E32(currentPlayer_19999C, a1) )
-LABEL_30:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x83CFF je epilog funkce */
   v2 = stars_19306C[v1].size;
   v3 = (int16_t)(v2 + GetMapZoomIndex_79917());
@@ -1170,7 +1169,7 @@ LABEL_30:
   }
 LABEL_29:
   ReleaseBlock_1113CC(mainPool_192ED4, v11);
-  goto LABEL_30;
+  return;
 }
 
 
@@ -1364,13 +1363,12 @@ void sub_83DEA()
   else
   {
     if ( !byte_1992A8 && !byte_1992B5 && (!byte_1992AE || byte_1992AA) )
-LABEL_12:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x83CFF je epilog funkce */
     v4 = &unk_18213D;
   }
   qmemcpy(v5, v4, sizeof(v5));
   sub_A11C0(v9, v8, v7, v6, (int)v5, mapAnimFrame_19995E);
-  goto LABEL_12;
+  return;
 }
 
 
@@ -2557,14 +2555,13 @@ int sub_85AEC()
   v0 = 0;
   v3 = fleetHeads_192248[0];   /* 85AEF mov ax, word_18A248 */
   if ( v3 <= -1 )
-LABEL_7:
     return v3;   /* wave 184: 85AFD/85B2F jmp 8558F - eax = the last loaded word_18A248 entry */
   for ( i = ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * fleetHeads_192248[0])].owner;
         ;
         i = ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * v3)].owner )
   {
     if ( i == currentPlayer_19999C )
-      goto LABEL_7;
+      return v3;
     if ( v0 >= numFleetHeads_199A02 )
       break;
     v3 = fleetHeads_192248[v0++];

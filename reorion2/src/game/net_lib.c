@@ -1429,13 +1429,12 @@ LABEL_42:
             {
               *v18 = v25;
               v18[1] = v26;
-              goto LABEL_60;
+              return;
             }
             v22 = _FDFS(v25, v26, v18);
           }
           *v18 = v22;
         }
-LABEL_60:
         return;   /* wave 184: 14D5DB is the epilogue */
       }
 LABEL_17:

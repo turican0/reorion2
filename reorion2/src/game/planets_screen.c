@@ -1014,7 +1014,7 @@ void SendColonyShipToPlanet_9B2C7(int a1)
     v64 = v13;
     *(_BYTE *)(dword_19C598 + 274) = 1;
     if ( !v13 )
-      goto LABEL_56;
+      return;
   }
   if ( v6 <= -1 || (v55 = v6, ships_197F9C[v55].star < 500) )
   {
@@ -1035,7 +1035,7 @@ void SendColonyShipToPlanet_9B2C7(int a1)
     ShowMessage_77423((int)v48);
 LABEL_55:
     *(_BYTE *)(dword_19C598 + 274) = 1;
-    goto LABEL_56;
+    return;
   }
   if ( v63 || v14 && v65 )
   {
@@ -1079,7 +1079,7 @@ LABEL_35:
   *(_BYTE *)(dword_19C598 + 274) = 1;
 LABEL_38:
   if ( !v64 )
-    goto LABEL_56;
+    return;
   if ( word_19C5AC == 1 )
     v21 = *(_WORD *)(dword_19C5A0 + 28 * (int16_t)v59 + 18);
   else
@@ -1091,7 +1091,7 @@ LABEL_38:
   if ( !v52 )
   {
     if ( !v53 )
-      goto LABEL_56;
+      return;
     v34 = GetHString_7A990(0x13Fu);
     sub_77433(v34);
     goto LABEL_55;
@@ -1142,7 +1142,6 @@ LABEL_38:
     ships_197F9C[v32].design.weapons[1].type = 1;
     *(_WORD *)(129 * v32 + ((int)(intptr_t)v33) + 28) = a1;
   }
-LABEL_56:
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A69 je epilog funkce */
 }
 #undef v51
@@ -1846,13 +1845,12 @@ void DrawPlanetEta_9C600()
     v6 = 533;
 LABEL_55:
     PrintCentered_1210FD(v6, v5, (int)v28);
-LABEL_56:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9B7E5 je epilog funkce */
   }
   if ( v0 < 1000 || v1 >= numStars_19999A + 1000 )
   {
     if ( (uint16_t)word_19C5AC > 1u )
-      goto LABEL_56;
+      return;
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, v0) || (v17 = IsPlayerOmniscient_79E06(currentPlayer_19999C)) )
       v17 = 1;
     if ( byte_1992AD )

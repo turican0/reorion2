@@ -4687,7 +4687,7 @@ LABEL_27:
       if ( !--dword_18A668 )
         break;
       if ( !--dword_18A664 )
-        goto LABEL_44;
+        return SmkFrame_Continue;
     }
     if ( !--dword_18A670 )
       break;
@@ -4695,11 +4695,10 @@ LABEL_27:
 LABEL_34:
     dword_18A668 = dword_18A674;
     if ( !--dword_18A664 )
-LABEL_44:
       return SmkFrame_Continue;
   }
   if ( (dword_18A6AC & 1) == 0 )
-    goto LABEL_45;
+    return SmkFrame_Done;
   while ( 2 )
   {
     v44 = dword_18A6A0;
@@ -4729,7 +4728,6 @@ LABEL_42:
   if ( (_WORD)v42 == 0xFFFE )
     goto LABEL_42;
   if ( (_WORD)v42 == 0xFFFF )
-LABEL_45:
     return SmkFrame_Done;
   sub_164920(dword_18A6A0);
   return SmkFrame_Done;

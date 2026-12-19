@@ -3280,7 +3280,7 @@ LABEL_4:
       ShowMessage_77423(v3);
       netState_1AB03F = 0;
       currentScreen_199A08 = 15;
-      goto LABEL_66;
+      return;
     }
   }
   v4 = &dword_1AAEC4;
@@ -3308,7 +3308,7 @@ LABEL_4:
       for ( i = (uint8_t*)players_197F98 + 30024; i > (uint8_t*)players_197F98; i -= 3753 )
         *(_WORD *)(i - 3710) = -1;
       byte_1AB09E = 0;
-      goto LABEL_66;
+      return;
     }
   }
   if ( byte_1AAF58 == 2 || byte_1AAF58 == 1 )
@@ -3318,7 +3318,7 @@ LABEL_4:
     {
       currentScreen_199A08 = 15;
       netState_1AB03F = 0;
-      goto LABEL_66;
+      return;
     }
   }
   ClearFields_11C2F0();
@@ -3336,7 +3336,7 @@ LABEL_4:
   {
     netState_1AB03F = 0;
     currentScreen_199A08 = 15;
-    goto LABEL_66;
+    return;
   }
   v10 = (int16_t)v37;
   v36[(int16_t)v37] = 1;
@@ -3433,7 +3433,6 @@ LABEL_4:
       byte_19C1A0 = 1;
       InitMainScreenState_1279F(0);
       UpdateStarDisplayOwners_8A4C4();
-LABEL_66:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xFB1EC je epilog funkce */
     }
     if ( dword_1AAF59 == -1 )
@@ -3783,7 +3782,6 @@ char sub_FB7E5(int16_t *a1)
           *(_WORD *)(ii - 3710) = -1;
         byte_1AB09E = 0;
       }
-LABEL_78:
       return 0;   /* wave 184: FB85C xor al, al / FB957 xor dl, dl */
     }
     netState_1AB03F = 0;
@@ -3795,7 +3793,7 @@ LABEL_78:
     netState_1AB03F = 0;
   }
   currentScreen_199A08 = 15;
-  goto LABEL_78;
+  return 0;
 }
 
 
@@ -5308,7 +5306,7 @@ char sub_FD95A(int a1, int a2)
   do
   {
     if ( v2 <= (uint8_t*)stars_19306C )
-      goto LABEL_13;
+      return 0;
     v3 = *(_BYTE *)(v2 - 73);
     v2 -= 113;
     v4 = 0;
@@ -5334,7 +5332,6 @@ char sub_FD95A(int a1, int a2)
   {
     *(_BYTE *)(v2 + 52) &= ~(1 << v7);
   }
-LABEL_13:
   return 0;   /* FD989 */
 }
 
@@ -5698,7 +5695,7 @@ char sub_FE0EA( int a1, int a2)
   char v7; // dl
 
   if ( (((int)(uint8_t)byte_1AB50F >> a1) & 1) != 0 || sub_EEC02(a1) <= 0 || !settings_199BDC )
-    goto LABEL_36;
+    return v4 ? 4 : 0;
   v3 = sub_EEC02(a1);
   v4 = 0;
   v5 = (uint8_t *)&turnMessages_1AA414 + 18 * v3 + 18 * sub_EEBF8(a1);
@@ -5746,7 +5743,6 @@ LABEL_31:
           byte_1AB50F |= 1 << a1;
         }
       }
-LABEL_36:
       return v4 ? 4 : 0;   /* FE21B mov ch, 4 */
     }
   }

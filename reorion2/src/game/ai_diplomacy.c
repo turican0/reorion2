@@ -1881,7 +1881,7 @@ char sub_28168( int a1)
   if ( *(_BYTE *)(v2 + 32) > 8u
     || g_orion150 && sub_3E57C(a1) && *Hook150_Eseg(0x23DD80) != 1   /* 1.50 0281C3, 0281C8: sub_1E397E */
     || !a1 || !*(_BYTE *)(v2 + 49) )
-    goto LABEL_74;
+    return v52;
   if ( *(uint8_t *)(v2 + 32) == combatAttacker_1998AC )
     LOWORD(v2) = combatDefender_19988E;
   else
@@ -2025,7 +2025,6 @@ char sub_28168( int a1)
       }
       if ( v24 > 0 && (int)Random_1247A0(0x64u) < v24 && !*(_WORD *)(313 * a1 + combatUnits_192864 + 59) )
         v52 = 1;
-LABEL_74:
       return v52;   /* wave 184: 285B7 mov al, [var_4] */
     }
     v39 = 313 * i;

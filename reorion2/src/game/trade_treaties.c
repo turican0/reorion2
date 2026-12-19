@@ -1215,7 +1215,6 @@ void sub_1029FA(int a1)
   }
   *(_WORD *)(*(_DWORD *)a1 + 2 * *(int16_t *)(a1 + 8)) = 0;
   if ( !*(_WORD *)(a1 + 8) )
-LABEL_70:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x102421 je epilog funkce */
   v2 = sub_113F8C();
   if ( v2 == *(_WORD *)(a1 + 28) && *(int16_t *)(a1 + 16) > 0 )
@@ -1330,7 +1329,7 @@ LABEL_30:
   }
   if ( *(int16_t *)(a1 + 10) < 0 )
     *(_WORD *)(a1 + 10) = 0;
-  goto LABEL_70;
+  return;
 }
 
 

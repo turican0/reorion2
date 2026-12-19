@@ -1930,7 +1930,6 @@ void sub_501CA( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( (int8_t)players_197F98[a1].foreignPolicies[a2] >= 4 || (v5 = sub_2736E(a1, a2), v4 = 0, !v5) )   /* wave 184: 501F6 call / test ax, ax */
-LABEL_74:
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
   v6 = 0;
   do
@@ -2103,7 +2102,7 @@ LABEL_77:
                 v25[2020] = v47;
                 sub_27507(v42, v44);
                 sub_54CC0(v42, v44);
-                goto LABEL_74;
+                return;
               }
             }
           }
@@ -2119,7 +2118,7 @@ LABEL_77:
   v12 = v10;
 LABEL_73:
   sub_27507(v12, v11);
-  goto LABEL_74;
+  return;
 }
 
 
@@ -4783,7 +4782,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
       v44 = v54;
 LABEL_106:
       *v43 = v44;
-      goto LABEL_107;
+      return v_ret;
     }
     if ( !players_197F98[a1].traits[19] && !players_197F98[a2].traits[19] )
     {
@@ -4805,7 +4804,6 @@ LABEL_106:
       goto LABEL_106;
     }
   }
-LABEL_107:
   return v_ret;   /* wave 184: 54CB9 mov eax, ebx */
 }
 
