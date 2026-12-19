@@ -2186,12 +2186,12 @@ int sub_909FA( int a1, int a2, int a3, int a4)
   int16_t v8; // dx
   int v9; // eax
   int16_t v10; // si
-  int v11; // eax
+  type_leader *v11; // eax
   uint16_t v12; // ax
   char *v13; // eax
   char *v14; // esi
   type_star *v15; // [esp-Ch] [ebp-58h]
-  int v16; // [esp-8h] [ebp-54h]
+  type_leader *v16; // [esp-8h] [ebp-54h]
   int v17; // [esp-4h] [ebp-50h]
   char v21[40]; // [esp+10h] [ebp-3Ch] BYREF
   char v22[8]; // [esp+38h] [ebp-14h] BYREF
@@ -2238,8 +2238,8 @@ int sub_909FA( int a1, int a2, int a3, int a4)
       v10 = *(char *)(currentPlayer_19999C + v9 + 66);
       if ( *(char *)(currentPlayer_19999C + v9 + 66) != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
       {
-        v11 = leaders_1930DC + 59 * v10;
-        if ( *(char *)(v11 + 55) <= 0 )
+        v11 = &leaderTable_1930DC[v10];
+        if ( v11->eta <= 0 )
         {
           sprintf(
             v21,
@@ -2249,15 +2249,15 @@ int sub_909FA( int a1, int a2, int a3, int a4)
         }
         else
         {
-          v17 = *(char *)(v11 + 55);
-          v16 = leaders_1930DC + 59 * v10;
+          v17 = v11->eta;
+          v16 = &leaderTable_1930DC[v10];
           v15 = &stars_19306C[selectedStar_199960];
-          if ( *(_BYTE *)(v11 + 55) == 1 )
+          if ( (uint8_t)v11->eta == 1 )
             v12 = 146;
           else
             v12 = 147;
           v13 = GetHString_7A990(v12);
-          sprintf(v21, v13, ((int)(intptr_t)v15), v16, v17);
+          sprintf(v21, v13, ((int)(intptr_t)v15), ((int)(intptr_t)v16), v17);
         }
         goto LABEL_22;
       }

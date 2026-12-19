@@ -31,12 +31,12 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
   DeactivateAutoFunction_119281();
   if ( (int16_t)GetPlayerRelation_50FDF(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66) <= -100 || word_19A0E2 == 2 || word_19A0E2 == 3 )
   {
-    v3 = (*(_BYTE *)((uint8_t)diplomacyPartner_19AA66 + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1575) < 4) + 126;
+    v3 = (players_197F98[currentPlayer_19999C].foreignPolicies[(uint8_t)diplomacyPartner_19AA66] < 4) + 126;
     byte_19AA65 = 0;
   }
   else
   {
-    v3 = (*(char *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + (uint8_t)diplomacyPartner_19AA66 + 1559) < -12) + 128;
+    v3 = (players_197F98[currentPlayer_19999C].playerRelations[(uint8_t)diplomacyPartner_19AA66] < -12) + 128;
     byte_19AA65 = 1;
   }
   diplomacyMessageId_19AA40 = v3;
@@ -272,7 +272,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
       v26[v5] = 1;
     }
     while ( (int16_t)v4 < 5 );
-    if ( *(char *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1575) < 4 )
+    if ( (int8_t)players_197F98[a1].foreignPolicies[a2] < 4 )
       v26[0] = 0;
     else
       v26[1] = 0;
@@ -528,7 +528,7 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v7 = a1;   /* wave 183: push eax -> ebp-35Ch (sub ebp frame, Hex-Rays left it unset) */
   v6 = a2;   /* wave 183: push edx -> ebp-360h */
-  if ( *(char *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1575) < 4 )
+  if ( (int8_t)players_197F98[a1].foreignPolicies[a2] < 4 )
   {
     if ( players_197F98[a2].objective == 100 )
     {
@@ -848,15 +848,15 @@ void BreakTreatyMenu_180D4( int a1, int a2)
     v14[v3] = 0;
   }
   while ( (int16_t)v2 < 7 );
-  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 1583) == 1 )
+  if ( players_197F98[a1].tradeTreaties[a2] == 1 )
     v14[0] = 1;
-  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 1591) == 1 )
+  if ( players_197F98[a1].researchTreaties[a2] == 1 )
     v14[1] = 1;
   if ( *(int16_t *)(3753 * a1 + (uint8_t*)players_197F98 + 2 * a2 + 1599) > 0 )
     v14[2] = 1;
-  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 1575) == 1 )
+  if ( players_197F98[a1].foreignPolicies[a2] == 1 )
     v14[3] = 1;
-  if ( *(_BYTE *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1575) == 2 )
+  if ( players_197F98[a1].foreignPolicies[a2] == 2 )
     v14[4] = 1;
   v14[5] = 1;
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
@@ -4236,19 +4236,19 @@ LABEL_35:
         goto LABEL_90;
       case 0x8A:
         a24[(int16_t)outlen] = 0;
-        if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a25 + a26 + 1575) == 1
-          || *(_BYTE *)(3753 * a25 + (uint8_t*)players_197F98 + a26 + 1575) == 2 )
+        if ( players_197F98[a25].foreignPolicies[a26] == 1
+          || players_197F98[a25].foreignPolicies[a26] == 2 )
         {
-          v44 = *(char *)(a26 + (uint8_t*)players_197F98 + 3753 * a25 + 1575);
+          v44 = (int8_t)players_197F98[a25].foreignPolicies[a26];
           goto LABEL_45;
         }
-        if ( *(_BYTE *)(3753 * a25 + (uint8_t*)players_197F98 + a26 + 1583) )
+        if ( players_197F98[a25].tradeTreaties[a26] )
         {
           v45 = a24;
           v46 = (char *)dword_19A2C4;
           goto LABEL_46;
         }
-        if ( !*(_BYTE *)(a26 + (uint8_t*)players_197F98 + 3753 * a25 + 1591) )
+        if ( !players_197F98[a25].researchTreaties[a26] )
           goto LABEL_49;
         v45 = a24;
         v46 = (char *)dword_19A2B8;

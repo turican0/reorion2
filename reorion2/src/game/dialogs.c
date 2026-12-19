@@ -1523,7 +1523,7 @@ _BOOL1 sub_78457( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a2 + (uint8_t*)players_197F98 + a1 + 279) == 3;
+  return players_197F98[a2].techs[a1] == 3;
 }
 
 
@@ -1596,7 +1596,7 @@ void sub_78507()
 
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    v1 = *(char *)(currentPlayer_19999C + (uint8_t*)stars_19306C + 113 * i + 23);
+    v1 = (int8_t)stars_19306C[i].lastPlanetSelected[currentPlayer_19999C];
     v2 = 0;
     if ( v1 != -1 )
       v2 = (uint16_t)planets_1930D4[v1].colony == (uint16_t)currentPlayer_19999C;

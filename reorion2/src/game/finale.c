@@ -180,16 +180,16 @@ char *sub_C603D( int a1)
 char sub_C6052( int a1, int a2, int a3)
 {
   int16_t i; // cx
-  int v5; // eax
-  int v6; // eax
+  type_leader *v5; // eax
+  type_leader *v6; // eax
 
   for ( i = 0; i < 67; ++i )
   {
-    v5 = leaders_1930DC + 59 * i;
-    if ( *(char *)(v5 + 58) == a1 && *(_BYTE *)(v5 + 57) == 1 && !*(_BYTE *)(v5 + 55) )
+    v5 = &leaderTable_1930DC[i];
+    if ( v5->playerIndex == a1 && v5->status == 1 && !(uint8_t)v5->eta )
     {
-      if ( !*(_BYTE *)(v5 + 35) && a3 == (uint16_t)ships_197F9C[*(int16_t *)(v5 + 53)].star
-        || (v6 = leaders_1930DC + 59 * i, *(_BYTE *)(v6 + 35) == 1) && a3 == *(_WORD *)(v6 + 53) )
+      if ( !v5->type && a3 == (uint16_t)ships_197F9C[v5->location].star
+        || (v6 = &leaderTable_1930DC[i], v6->type == 1) && a3 == (uint16_t)v6->location )
       {
         if ( LeaderHasSkill_9467D(a1, i, a2) )
           return 1;

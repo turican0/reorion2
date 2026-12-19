@@ -1699,7 +1699,7 @@ void sub_123CE()
     do
     {
       v2 = (int16_t)v1++;
-      *(_BYTE *)(v2 + 113 * i + (uint8_t*)stars_19306C + 23) = -1;
+      stars_19306C[i].lastPlanetSelected[v2] = -1;
     }
     while ( (int16_t)v1 < 8 );
     sub_7862B(i, currentPlayer_19999C, &v3);
@@ -2346,7 +2346,7 @@ int sub_12E08( int a1, int a2)
   do
   {
     v18 = (int16_t)v17++;
-    *(_BYTE *)((uint8_t*)ships_197F9C + 129 * numShips_199994 + v18 + 23) = 0;
+    ships_197F9C[numShips_199994].design.specials[v18] = 0;
   }
   while ( (int16_t)v17 < 5 );
   v19 = 0;
@@ -2375,15 +2375,15 @@ void LoadLeaders_1307F()
   int16_t v2; // si
   int v3; // edx
   int v4; // ebx
-  int v5; // eax
-  int v6; // [esp-4h] [ebp-18h]
+  type_leader *v5; // eax
+  type_leader *v6; // [esp-4h] [ebp-18h]
   _DWORD v7[5]; // [esp+0h] [ebp-14h] BYREF
 
   GetHeroDataLbxName_7AAD3(v7);
   v0 = LbxReloadRecords_126BDD((int)v7, 0, mainPool_192ED4, 0, 0x43u, 59);
-  v6 = leaders_1930DC;
+  v6 = leaderTable_1930DC;
   qmemcpy((void *)leaders_1930DC, v0, 0xF71u);
-  v1 = (int16_t *)v6;
+  v1 = (int16_t *)((int)(intptr_t)v6);
   v2 = 0;
   while ( 1 )
   {
@@ -2400,12 +2400,12 @@ void LoadLeaders_1307F()
         *(_BYTE *)(leaders_1930DC + 3882) = Random_1247A0(0x66u) + 101;
         break;
     }
-    v3 = 59 * v2;
+    v3 = v2;
     v4 = sub_946B7(v2);
-    v5 = leaders_1930DC;
+    v5 = leaderTable_1930DC;
     ++v2;
-    *(_WORD *)(v3 + leaders_1930DC + 50) = v4;
-    ServiceAudioTick_FE8BE(v5, v3, v4, v1);
+    leaderTable_1930DC[v3].skillValue = v4;
+    ServiceAudioTick_FE8BE(((int)(intptr_t)v5), 59 * v3, v4, v1);
     // PORT (vlna 79): `JUMPOUT(0x123C7)` byl NO-OP, takze se `while (1)`
     // nikdy neukoncil a nacitani tabulky technologii se zatocilo donekonecna
     // (zmereno: hra po vyberu barvy vlajky zamrzla prave tady).

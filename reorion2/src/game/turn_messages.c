@@ -35,7 +35,7 @@ char sub_EEC98(int64_t a1)
   int v24; // [esp-4h] [ebp-52h]
   int v25; // [esp-4h] [ebp-52h]
   int v26; // [esp-4h] [ebp-52h]
-  int v27; // [esp-4h] [ebp-52h]
+  type_leader *v27; // [esp-4h] [ebp-52h]
   int v28; // [esp-4h] [ebp-52h]
   char *v29; // [esp+0h] [ebp-4Eh]
   _BYTE v30[200]; // [esp+4h] [ebp-4Ah] BYREF
@@ -339,10 +339,10 @@ LABEL_8:
       LODWORD(a1) = *(char *)(v1 + 5);
       if ( (_DWORD)a1 != -1 )
       {
-        v27 = leaders_1930DC + 59 * a1;
+        v27 = &leaderTable_1930DC[a1];
         LODWORD(a1) = *(char *)(v1 + 6);
 LABEL_94:
-        LOBYTE(a1) = sprintf(&v29[HIDWORD(a1)], (char *)dword_1AAB70[(_DWORD)a1], v27);
+        LOBYTE(a1) = sprintf(&v29[HIDWORD(a1)], (char *)dword_1AAB70[(_DWORD)a1], ((int)(intptr_t)v27));
       }
       return a1;
     case 0xA:
@@ -367,7 +367,7 @@ LABEL_88:
       goto LABEL_67;
     case 0xD:
       HIDWORD(a1) = sprintf(v29, (char *)dword_1AABA0, (uint8_t*)stars_19306C + 113 * *(char *)(HIDWORD(a1) + 2));
-      v27 = leaders_1930DC + 59 * *(char *)(v1 + 3);
+      v27 = &leaderTable_1930DC[*(char *)(v1 + 3)];
       LODWORD(a1) = *(char *)(v1 + 4);
       goto LABEL_94;
     case 0xE:

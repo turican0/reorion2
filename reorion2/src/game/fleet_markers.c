@@ -1126,7 +1126,7 @@ void DestroyShip_A163A( int a1, int a2)
 {
   char v3; // cl
   int16_t i; // dx
-  int v5; // eax
+  type_leader *v5; // eax
   int v6; // eax
   type_ship *v7; // esi
 
@@ -1135,8 +1135,8 @@ void DestroyShip_A163A( int a1, int a2)
   v3 = 0;
   for ( i = 0; i < 67 && !v3; ++i )
   {
-    v5 = 59 * i + leaders_1930DC;
-    if ( !*(_BYTE *)(v5 + 35) && a1 == *(_WORD *)(v5 + 53) && *(char *)(v5 + 55) > 0 )
+    v5 = &leaderTable_1930DC[i];
+    if ( !v5->type && a1 == (uint16_t)v5->location && v5->eta > 0 )
     {
       v3 = 1;
       UnassignLeader_944A3(i, a2);

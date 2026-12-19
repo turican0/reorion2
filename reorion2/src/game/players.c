@@ -388,7 +388,7 @@ void sub_E45FF(int a1)
       if ( v8 != -1 )
       {
         if ( *(_BYTE *)(v7 + 35) )
-          *(_BYTE *)((uint8_t*)stars_19306C + 113 * v8 + (int16_t)v2 + 66) = -1;
+          stars_19306C[v8].officerIndex[(int16_t)v2] = -1;
         else
           ships_197F9C[v8].officer = -1;
         *(_WORD *)(v6 + leaders_1930DC + 53) = -1;
@@ -537,7 +537,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
     *(_BYTE *)(a2 + v9 + (uint8_t*)stars_19306C + 66) = -1;
   }
   result = a2;
-  *(_BYTE *)((uint8_t*)stars_19306C + 113 * a1 + a2 + 103) = -1;
+  stars_19306C[a1].surrenderTo[a2] = -1;
   return result;
 }
 
@@ -591,7 +591,7 @@ void sub_E4AB3( int a1, int a2, int a3)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  *(_BYTE *)(a2 + (uint8_t*)stars_19306C + 113 * a1 + 103) = a3;
+  stars_19306C[a1].surrenderTo[a2] = a3;
   v5 = numPlayers_199998;
   while ( v5 > 0 )
   {
@@ -599,7 +599,7 @@ void sub_E4AB3( int a1, int a2, int a3)
     if ( a2 == *(char *)(v6 + 103) )
       *(_BYTE *)(v6 + 103) = a3;
   }
-  if ( *(char *)(a3 + 113 * a1 + (uint8_t*)stars_19306C + 103) != -1 )
+  if ( stars_19306C[a1].surrenderTo[a3] != -1 )
   {
     v7 = numPlayers_199998;
     while ( v7 > 0 )
@@ -981,7 +981,7 @@ void UpdateStarBlockades_E5097()
           --v5;
           if ( v4 != v11 && (((int)v3->hasColony >> v4) & 1) != 0 )
           {
-            v6 = *(_BYTE *)(3753 * v11 + (uint8_t*)players_197F98 + v4 + 1575);
+            v6 = players_197F98[v11].foreignPolicies[v4];
             if ( v6 >= 4u && v6 <= 6u )
             {
               v3->blockaded |= 1 << v4;

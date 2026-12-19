@@ -846,7 +846,7 @@ int sub_5F9EA( int a1)
   {
     if ( word_1811DE[2 * i] )
     {
-      if ( *(_BYTE *)(word_17F80D[14 * word_1811DC[2 * i]] + (uint8_t*)players_197F98 + 3753 * a1 + 279) != 3 )
+      if ( players_197F98[a1].techs[word_17F80D[14 * word_1811DC[2 * i]]] != 3 )
         continue;
     }
     else if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + *(int16_t *)((char *)&word_17EEE6 + 47 * word_1811DC[2 * i]) + 279) != 3 )
@@ -1013,7 +1013,7 @@ int sub_5FE14(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
               v23 = 1;
           }
         }
-        if ( *(_BYTE *)(3753 * a3 + (uint8_t*)players_197F98 + v9 + 279) == 3 && !v23 )
+        if ( players_197F98[a3].techs[v9] == 3 && !v23 )
         {
           v11 = (int16_t)a5 / CalcWeaponDamage_6EE8E(a3, v27, 1, 16, 1u, 0);
           if ( v27 == 33 && (int16_t)v11 > 10 * *(uint8_t *)(a4 + 16) )
@@ -1063,7 +1063,7 @@ LABEL_17:
       v13 = *v7;
       v14 = *v7;
       v24 = *(int16_t *)((char *)&word_17EEE6 + 47 * v14);
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a3 + v24 + 279) == 3
+      if ( players_197F98[a3].techs[v24] == 3
         && (uint16_t)sub_5FD8C(a4, v14)
         && (!players_197F98[a3].traits[28] || v13 != 31) )
       {
@@ -1731,7 +1731,7 @@ signed int sub_60B59(
     if ( !byte_17F80F[28 * i] )
     {
       v13 = word_17F80D[14 * i];
-      if ( *(_BYTE *)(v13 + (uint8_t*)players_197F98 + 3753 * v67 + 279) == 3 )
+      if ( players_197F98[v67].techs[v13] == 3 )
       {
         v14 = 23 * *(int16_t *)((char *)&word_17E07F + 13 * v13);
         v15 = (int16_t)v79++;

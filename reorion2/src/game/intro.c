@@ -300,7 +300,7 @@ void sub_252A7(int a1)
                   v8 = 1;
                   do
                   {
-                    if ( *(_BYTE *)((int16_t)v8 + (uint8_t*)players_197F98 + 3753 * i + 279) == 3 )
+                    if ( players_197F98[i].techs[(int16_t)v8] == 3 )
                     {
                       v9 = 3753 * j + (uint8_t*)players_197F98;
                       if ( *(_BYTE *)((int16_t)v8 + v9 + 279) != 3 )
@@ -319,7 +319,7 @@ void sub_252A7(int a1)
                         }
                       }
                     }
-                    if ( *(_BYTE *)((int16_t)v8 + (uint8_t*)players_197F98 + 3753 * j + 279) == 3 )
+                    if ( players_197F98[j].techs[(int16_t)v8] == 3 )
                     {
                       v11 = 3753 * i + (uint8_t*)players_197F98;
                       if ( *(_BYTE *)((int16_t)v8 + v11 + 279) != 3 )

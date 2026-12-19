@@ -621,11 +621,11 @@ _BOOL2 sub_16021( int a1, int a2, int a3)
         LOWORD(v8) = v8 + 30;
       if ( (int8_t)players_197F98[a2].unknown3680[17] == a1 )
         LOWORD(v8) = v8 + 50;
-      if ( *(_BYTE *)(a1 + 3753 * a2 + (uint8_t*)players_197F98 + 1575) == 1 )
+      if ( players_197F98[a2].foreignPolicies[a1] == 1 )
         LOWORD(v8) = v8 + 50;
-      if ( *(_BYTE *)(a1 + 3753 * a2 + (uint8_t*)players_197F98 + 1583) )
+      if ( players_197F98[a2].tradeTreaties[a1] )
         LOWORD(v8) = v8 + 25;
-      if ( *(_BYTE *)(a1 + (uint8_t*)players_197F98 + 3753 * a2 + 1591) )
+      if ( players_197F98[a2].researchTreaties[a1] )
         LOWORD(v8) = v8 + 25;
       if ( players_197F98[a1].objective == 100 && (uint8_t)difficulty_199CB0 > 2u )
         v8 = 6 * (int16_t)v8 / ((uint8_t)difficulty_199CB0 + 6);

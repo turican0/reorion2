@@ -3707,14 +3707,14 @@ _BOOL1 sub_74F14()
 {
   _BOOL1 v0; // dl
   int16_t i; // bx
-  int v2; // eax
+  type_leader *v2; // eax
 
   v0 = 0;
   for ( i = 0; i < 67 && !v0; ++i )
   {
-    v2 = 59 * i + leaders_1930DC;
-    if ( *(char *)(v2 + 58) == currentPlayer_19999C )
-      v0 = *(_BYTE *)(v2 + 57) >= 0;
+    v2 = &leaderTable_1930DC[i];
+    if ( v2->playerIndex == currentPlayer_19999C )
+      v0 = v2->status >= 0;
   }
   return v0;
 }
@@ -4298,7 +4298,7 @@ char sub_759D9( int a1)
   int16_t v2; // bx
   int16_t v3; // si
   int v4; // edx
-  int v5; // eax
+  type_leader *v5; // eax
   _WORD *v6; // eax
   int16_t *v7; // eax
   int16_t v8; // di
@@ -4330,10 +4330,10 @@ char sub_759D9( int a1)
   qmemcpy(v14, "LMNO?@AB", sizeof(v14));
   while ( (int16_t)v4 < 67 && !v25 )
   {
-    v5 = leaders_1930DC + 59 * (int16_t)v4;
-    if ( *(char *)(v5 + 58) == currentPlayer_19999C && *(_BYTE *)(v5 + 57) == 1 && !*(_BYTE *)(v5 + 35) )
+    v5 = &leaderTable_1930DC[(int16_t)v4];
+    if ( v5->playerIndex == currentPlayer_19999C && v5->status == 1 && !v5->type )
     {
-      if ( a1 == *(_WORD *)(v5 + 53) )
+      if ( a1 == (uint16_t)v5->location )
       {
         v25 = 1;
         v3 = v4;
@@ -4677,13 +4677,13 @@ void DrawFleetLocationInfo_761A5()
   int v14; // eax
   int v15; // esi
   int16_t v16; // di
-  int v17; // eax
+  type_leader *v17; // eax
   uint16_t v18; // ax
   char *v19; // eax
   int v20; // [esp-Ch] [ebp-88h]
   int v21; // [esp-8h] [ebp-84h]
   int v22; // [esp-8h] [ebp-84h]
-  int v23; // [esp-8h] [ebp-84h]
+  type_leader *v23; // [esp-8h] [ebp-84h]
   type_star *v24; // [esp-4h] [ebp-80h]
   type_star *v25; // [esp-4h] [ebp-80h]
   int v26; // [esp-4h] [ebp-80h]
@@ -4848,22 +4848,22 @@ LABEL_34:
           }
           else
           {
-            v17 = leaders_1930DC + 59 * v16;
-            if ( *(char *)(v17 + 55) <= 0 )
+            v17 = &leaderTable_1930DC[v16];
+            if ( v17->eta <= 0 )
             {
               sprintf(v30, "%s (%s)", (char *)(v15 + (uint8_t*)stars_19306C), (char *)(leaders_1930DC + 59 * v16));
             }
             else
             {
-              v29 = *(char *)(v17 + 55);
-              v23 = leaders_1930DC + 59 * v16;
+              v29 = v17->eta;
+              v23 = &leaderTable_1930DC[v16];
               v20 = (uint8_t*)stars_19306C + v15;
-              if ( *(_BYTE *)(v17 + 55) == 1 )
+              if ( (uint8_t)v17->eta == 1 )
                 v18 = 146;
               else
                 v18 = 147;
               v19 = GetHString_7A990(v18);
-              sprintf(v30, v19, v20, v23, v29);
+              sprintf(v30, v19, v20, ((int)(intptr_t)v23), v29);
             }
           }
           break;

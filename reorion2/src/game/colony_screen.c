@@ -903,7 +903,7 @@ int sub_BA96D( int a1)
   result = 0;
   do
   {
-    if ( *(_BYTE *)(v2 + 361 * a1 + (uint8_t*)colonies_192B18 + 310) )
+    if ( colonies_192B18[a1].buildings[v2] )
       ++result;
     ++v2;
   }
@@ -1835,7 +1835,7 @@ int LoadColonyLeaderPicture_BB8DD()
   int v1; // edx
 
   result = currentPlayer_19999C;
-  v1 = *(char *)(113 * curColonyStar_19F7B8 + (uint8_t*)stars_19306C + currentPlayer_19999C + 66);
+  v1 = stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C];
   if ( v1 != -1 )
   {
     result = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, v1, mainPool_192ED4, 0, 1u);
@@ -2546,7 +2546,7 @@ int sub_BC30B(int a1, int a2)
   memset(word_19F99C, -1, 20);
   do
   {
-    if ( *(_BYTE *)(v3 + (uint8_t*)colonies_192B18 + 361 * v18 + 310) && (v28 && v2 < 18 || !v28) )
+    if ( colonies_192B18[v18].buildings[v3] && (v28 && v2 < 18 || !v28) )
     {
       if ( byte_17EB4B[19 * v3] == 7 )
       {
@@ -3300,13 +3300,13 @@ int DrawColonyLeaderInfo_BD26C()
   int result; // eax
   int v1; // eax
   int v2; // eax
-  int v3; // eax
+  type_leader *v3; // eax
   char *v4; // eax
   _BYTE *v5; // ebx
   int v6; // [esp-4h] [ebp-1F8h]
   _BYTE v7[500]; // [esp+0h] [ebp-1F4h] BYREF
 
-  result = *(char *)((uint8_t*)stars_19306C + 113 * curColonyStar_19F7B8 + currentPlayer_19999C + 66);
+  result = stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C];
   if ( result != -1 )
   {
     dword_192EE4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_5, 0, lbxCachePool_193174);
@@ -3319,15 +3319,15 @@ int DrawColonyLeaderInfo_BD26C()
     SetFontStyleShadow_120CCB(2, (int)&unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
-    v3 = leaders_1930DC + 59 * *(char *)(currentPlayer_19999C + 113 * curColonyStar_19F7B8 + (uint8_t*)stars_19306C + 66);
-    if ( *(char *)(v3 + 55) <= 0 )
+    v3 = &leaderTable_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
+    if ( v3->eta <= 0 )
     {
       ShadeRect_1298DE(550, 433, 623, 442);
-      v5 = (_BYTE *)(59 * *(char *)(113 * curColonyStar_19F7B8 + (uint8_t*)stars_19306C + currentPlayer_19999C + 66) + leaders_1930DC);
+      v5 = (_BYTE *)(59 * stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C] + leaders_1930DC);
     }
     else
     {
-      v6 = *(char *)(v3 + 55);
+      v6 = v3->eta;
       v4 = (char *)GetEString_CDF5C(285);
       v5 = v7;
       sprintf(v7, v4, v6);
@@ -4703,7 +4703,7 @@ unsigned int sub_BF01B(int a1, int a2)
   word_182AD1 = (uint16_t)AddButtonField_1151B0(556, 459, v8, v7, v29, 40);
   v9 = (_BYTE *)GetEString_CDF5C(213);
   word_182AD9 = AddHotKey_114C72(v9, 459);
-  if ( *(char *)(113 * curColonyStar_19F7B8 + (uint8_t*)stars_19306C + currentPlayer_19999C + 66) == -1 )
+  if ( stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C] == -1 )
   {
     v30 = (_BYTE *)GetEString_CDF5C(344);
     v12 = (_WORD *)LoadColonyGraphic_BBA8E(32);

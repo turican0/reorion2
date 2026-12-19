@@ -178,17 +178,17 @@ LABEL_68:
   v5 = v4 + (char)v3[1559];
   if ( v3[1575] == 1 )
     v5 = v4 + (char)v3[1559] + 20;
-  if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 3753 * v0 + 1575) == 2 )
+  if ( players_197F98[v0].foreignPolicies[i] == 2 )
     v5 += 40;
-  if ( *(_BYTE *)(3753 * v0 + (uint8_t*)players_197F98 + i + 1583) )
+  if ( players_197F98[v0].tradeTreaties[i] )
     v5 += 20;
   for ( j = 0; j < numPlayers_199998; ++j )
   {
     if ( j != v0 && j != i )
     {
-      if ( *(char *)((uint8_t*)players_197F98 + 3753 * v0 + j + 1575) >= 4 )
+      if ( (int8_t)players_197F98[v0].foreignPolicies[j] >= 4 )
         v5 += 10;
-      if ( *(char *)((uint8_t*)players_197F98 + 3753 * i + j + 1575) >= 4 )
+      if ( (int8_t)players_197F98[i].foreignPolicies[j] >= 4 )
         v5 += 20;
       if ( *(char *)((uint8_t*)players_197F98 + 3753 * i + j + 1823) > 0 )
         v5 += 5;
@@ -202,14 +202,14 @@ LABEL_68:
   {
     if ( v7 != v0 && v7 != i )
     {
-      if ( *(char *)((uint8_t*)players_197F98 + 3753 * i + v7 + 1575) >= 4 )
+      if ( (int8_t)players_197F98[i].foreignPolicies[v7] >= 4 )
       {
         if ( *(_BYTE *)(v31 + (uint8_t*)players_197F98 + 40) == 100 )
           ++v33;
         else
           ++v32;
       }
-      if ( *(char *)((uint8_t*)players_197F98 + 3753 * v0 + v7 + 1575) >= 4 )
+      if ( (int8_t)players_197F98[v0].foreignPolicies[v7] >= 4 )
       {
         if ( *(_BYTE *)(v31 + (uint8_t*)players_197F98 + 40) == 100 )
           ++v33;
@@ -318,7 +318,7 @@ int sub_25AD2( int a1, int a2)
       result = v7;
       if ( (int16_t)v7 >= numPlayers_199998 )
         break;
-      if ( a1 != (_WORD)v7 && *(char *)((int16_t)v7 + (uint8_t*)players_197F98 + 3753 * a2 + 1575) >= 4 )
+      if ( a1 != (_WORD)v7 && (int8_t)players_197F98[a2].foreignPolicies[(int16_t)v7] >= 4 )
       {
         v6 = (_BYTE *)((int16_t)v7 + (uint8_t*)players_197F98 + 3753 * a1);
         if ( (char)v6[1575] < 4 && v6[1412] == 1 && v6[1429] == 1 )
@@ -653,13 +653,13 @@ void sub_25DF1()
               v36 = 25 * (uint8_t)difficulty_199CB0 + Random_1247A0(0xC8u) + 125 + v35;
               if ( *(_BYTE *)(nn + v65 + (uint8_t*)players_197F98 + 1575) == 1 )
                 v36 += 50;
-              if ( *(_BYTE *)(3753 * i + (uint8_t*)players_197F98 + nn + 1575) == 2 )
+              if ( players_197F98[i].foreignPolicies[nn] == 2 )
                 v36 += 100;
-              if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + nn + 1575) == 3 )
+              if ( players_197F98[i].foreignPolicies[nn] == 3 )
                 v36 += 200;
-              if ( *(_BYTE *)(3753 * i + (uint8_t*)players_197F98 + nn + 1583) )
+              if ( players_197F98[i].tradeTreaties[nn] )
                 v36 += 50;
-              if ( *(_BYTE *)(3753 * i + (uint8_t*)players_197F98 + nn + 1591) )
+              if ( players_197F98[i].researchTreaties[nn] )
                 v36 += 50;
               if ( *(_WORD *)(3753 * i + (uint8_t*)players_197F98 + 2 * nn + 1599) == 1 )
                 v36 += 50;
@@ -799,7 +799,7 @@ void sub_2670A()
           {
             v4 = j + (uint8_t*)players_197F98 + 3753 * i;
             if ( (*(_BYTE *)(v4 + 1575) == 4 || *(_BYTE *)(v4 + 1575) == 5)
-              && *(_BYTE *)(j + (uint8_t*)players_197F98 + 3753 * i + 1412) == 1 )
+              && players_197F98[i].playerContacts[j] == 1 )
             {
               v5 = 0;
               for ( k = 0; k < numPlayers_199998; ++k )
@@ -809,7 +809,7 @@ void sub_2670A()
                   && !v7->eliminated
                   && k != i
                   && k != j
-                  && *(char *)(k + (uint8_t*)players_197F98 + 3753 * i + 1575) >= 4 )
+                  && (int8_t)players_197F98[i].foreignPolicies[k] >= 4 )
                 {
                   ++v5;
                 }
@@ -852,7 +852,7 @@ void sub_2689D( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 1575) == 2 && Random_1247A0(0xAu) == 1 )
+  if ( players_197F98[a1].foreignPolicies[a2] == 2 && Random_1247A0(0xAu) == 1 )
   {
     v8 = -1;
     for ( i = 0; i < numPlayers_199998; ++i )
@@ -970,7 +970,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
   v9 = 0;
   do
   {
-    if ( *(_BYTE *)(v25 + (uint8_t*)players_197F98 + 3753 * a1 + 279) == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a2, v25) == 1 )
+    if ( players_197F98[a1].techs[v25] == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a2, v25) == 1 )
     {
       v10 = sub_FC845(a2, v25);   /* wave 182: 0x26D9D */
       if ( v10 )
@@ -1000,7 +1000,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
   sub_FD219(a1);
   do
   {
-    if ( *(_BYTE *)(v27 + (uint8_t*)players_197F98 + 3753 * a2 + 279) == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a1, v27) == 1 )
+    if ( players_197F98[a2].techs[v27] == 3 && IsTechAvailable_E412B((uint8_t*)players_197F98 + 3753 * a1, v27) == 1 )
     {
       v14 = sub_FC845(a1, v27);   /* wave 182: 0x26E6C */
       if ( v14 )
@@ -1110,7 +1110,7 @@ _DWORD *GetTradeableTechs_27094( int a1, int a2,
   sub_FD219(a1);
   for ( i = 0; i < 204; ++i )
   {
-    if ( *(_BYTE *)(i + 3753 * a2 + (uint8_t*)players_197F98 + 279) == 3 )
+    if ( players_197F98[a2].techs[i] == 3 )
     {
       v10 = sub_FC845(a1, i);   /* wave 182: 0x270DD */
       v11 = v10;
@@ -1462,11 +1462,11 @@ void sub_277CF()
           {
             if ( *(_BYTE *)(v3 + 1575) == 1 )
               v1 += 100;
-            if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + j + 1575) == 2 )
+            if ( players_197F98[i].foreignPolicies[j] == 2 )
               v1 += 200;
-            if ( *(_BYTE *)(3753 * i + (uint8_t*)players_197F98 + j + 1583) )
+            if ( players_197F98[i].tradeTreaties[j] )
               v1 += 50;
-            if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + j + 1591) )
+            if ( players_197F98[i].researchTreaties[j] )
               v1 += 50;
           }
         }
@@ -1488,11 +1488,11 @@ void sub_277CF()
                 {
                   v6[1559] -= (int16_t)v1 / 100;
                   if ( (int)Random_1247A0(0x64u) <= (int16_t)v1 % 100 )
-                    --*(_BYTE *)(k + 3753 * i + (uint8_t*)players_197F98 + 1559);
+                    --players_197F98[i].playerRelations[k];
                   v7 = 3753 * i + (uint8_t*)players_197F98 + k;
                   if ( *(char *)(v7 + 1559) <= -100 )
                     *(_BYTE *)(v7 + 1559) = -100;
-                  *(_BYTE *)(i + 3753 * k + (uint8_t*)players_197F98 + 1559) = *(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + k + 1559);
+                  players_197F98[k].playerRelations[i] = (uint8_t)players_197F98[i].playerRelations[k];
                 }
               }
             }
@@ -1637,7 +1637,7 @@ int sub_27A3D( int a1)
         v33 = 0;
         for ( jj = 0; jj < numPlayers_199998; ++jj )
         {
-          if ( *(_BYTE *)(jj + (uint8_t*)players_197F98 + 3753 * a1 + 1412) == 1 && jj != a1 )
+          if ( players_197F98[a1].playerContacts[jj] == 1 && jj != a1 )
           {
             v20 = &players_197F98[jj];
             if ( !v20->eliminated && v20->objective != 100 && IsIndependentOf_E4CD2(a1, jj) )
@@ -1678,7 +1678,7 @@ int sub_27A3D( int a1)
         v32 = 0;
         for ( mm = 0; mm < numPlayers_199998; ++mm )
         {
-          if ( *(_BYTE *)(mm + (uint8_t*)players_197F98 + 3753 * a1 + 1412) == 1
+          if ( players_197F98[a1].playerContacts[mm] == 1
             && mm != a1
             && !players_197F98[mm].eliminated
             && IsIndependentOf_E4CD2(a1, mm) )

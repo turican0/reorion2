@@ -845,7 +845,7 @@ int sub_10248B(int a1, int a2)
   {
     if ( (_WORD)result != currentPlayer_19999C
       && !players_197F98[(int16_t)result].eliminated
-      && *(_BYTE *)((int16_t)result + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 1412) )
+      && players_197F98[currentPlayer_19999C].playerContacts[(int16_t)result] )
     {
       byte_199BA2[++a1] = result;
     }
@@ -969,7 +969,7 @@ int16_t sub_1026CF( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 3671) & 0x3F;
+  return players_197F98[a1].spies[a2] & 0x3F;
 }
 
 
@@ -978,7 +978,7 @@ int sub_1026F1( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (int)*(uint8_t *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 3671) >> 6;
+  return (int)players_197F98[a1].spies[a2] >> 6;
 }
 
 
@@ -986,7 +986,7 @@ int sub_1026F1( int a1, int a2)
 int16_t sub_102711( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + a1 + 3671) & 0x3F;
+  return players_197F98[currentPlayer_19999C].spies[a1] & 0x3F;
 }
 
 
@@ -994,7 +994,7 @@ int16_t sub_102711( int a1)
 int sub_102739( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return (int)*(uint8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + a1 + 3671) >> 6;
+  return (int)players_197F98[currentPlayer_19999C].spies[a1] >> 6;
 }
 
 

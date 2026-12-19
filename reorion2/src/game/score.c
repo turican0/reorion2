@@ -742,7 +742,7 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
   *a3 = 0;
   do
   {
-    if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + v4 + 196) == 3 )
+    if ( players_197F98[a1].researchTopics[v4] == 3 )
       ++*a2;
     ++v4;
   }
@@ -750,7 +750,7 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
   result = 0;
   do
   {
-    if ( *(_BYTE *)((int16_t)result + 3753 * a1 + (uint8_t*)players_197F98 + 540) )
+    if ( players_197F98[a1].hyperTechLevels[(int16_t)result] )
       ++*a3;
     ++result;
   }

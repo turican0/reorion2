@@ -600,16 +600,16 @@ void sub_5E55F( int a1)
            || *(int16_t *)((char *)&word_17E07F + 13 * v4) == 23)
           && sub_5E481(a1, v4) )
         {
-          *(_BYTE *)(v4 + (uint8_t*)players_197F98 + 3753 * a1 + 279) = 1;
+          players_197F98[a1].techs[v4] = 1;
         }
         else
         {
-          *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + v4 + 279) = 0;
+          players_197F98[a1].techs[v4] = 0;
         }
       }
       else
       {
-        *(_BYTE *)(v4 + (uint8_t*)players_197F98 + 3753 * a1 + 279) = 3;
+        players_197F98[a1].techs[v4] = 3;
       }
       if ( v4 == 52 && !byte_199CAF )
         players_197F98[a1].techs[52] = 0;
@@ -619,7 +619,7 @@ void sub_5E55F( int a1)
       for ( i = 0; i < 4 && word_17D998[i] > 0; ++i )
       {
         v7 = word_17D998[i];
-        *(_BYTE *)(v7 + 3753 * a1 + (uint8_t*)players_197F98 + 279) = 0;
+        players_197F98[a1].techs[v7] = 0;
       }
       v8 = &players_197F98[a1];
       v9 = v8->traits[0];
@@ -659,7 +659,7 @@ void sub_5E55F( int a1)
         for ( j = 0; j < 4 && v12; ++j )
         {
           v12 = *(int16_t *)((char *)word_17D90E + 23 * v10 + 2 * j);
-          if ( *(_BYTE *)(v12 + (uint8_t*)players_197F98 + 3753 * a1 + 279) )
+          if ( players_197F98[a1].techs[v12] )
           {
             v33 = 1;
           }
@@ -679,7 +679,7 @@ void sub_5E55F( int a1)
             v16 = *(int16_t *)((char *)&word_17D90E[v15] + v14);
           }
           while ( !sub_5E481(a1, *(int16_t *)((char *)&word_17D90E[v15] + v14)) );
-          *(_BYTE *)(v16 + 3753 * a1 + (uint8_t*)players_197F98 + 279) = 1;
+          players_197F98[a1].techs[v16] = 1;
         }
         if ( ++v10 >= 74 )
         {

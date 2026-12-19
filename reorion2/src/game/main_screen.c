@@ -6701,7 +6701,7 @@ void sub_8BB51()
   int16_t v2; // si
   unsigned int v3; // eax
   int v4; // ebx
-  int v5; // eax
+  type_leader *v5; // eax
   int16_t v6; // [esp+0h] [ebp-4h]
 
   for ( i = 0; i < numStars_19999A; ++i )
@@ -6733,10 +6733,10 @@ void sub_8BB51()
       }
       else
       {
-        v4 = 59 * (int16_t)v3;
-        v5 = leaders_1930DC;
-        *(_BYTE *)(v4 + leaders_1930DC + 57) = 5;
-        *(_WORD *)(v4 + v5 + 53) = i;
+        v4 = (int16_t)v3;
+        v5 = leaderTable_1930DC;
+        leaderTable_1930DC[v4].status = 5;
+        *(_WORD *)(59 * v4 + ((int)(intptr_t)v5) + 53) = i;
       }
     }
   }

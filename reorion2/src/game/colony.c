@@ -413,7 +413,7 @@ int sub_DCAEE( int a1)
   {
     --v2;
     v3 -= 23;
-    if ( *(_BYTE *)(v2 + 3753 * a1 + (uint8_t*)players_197F98 + 196) == 3 && v4 < *(int *)((char *)&dword_17D916 + v3) )
+    if ( players_197F98[a1].researchTopics[v2] == 3 && v4 < *(int *)((char *)&dword_17D916 + v3) )
       v4 = *(int *)((char *)&dword_17D916 + v3);
   }
   while ( v2 > 0 );
@@ -1068,7 +1068,7 @@ int GetColonyLeader_DD9F2(char *a1)
 {
   int result; // eax
 
-  result = *(char *)(113 * planets_1930D4[*((int16_t *)a1 + 1)].star + (uint8_t*)stars_19306C + *a1 + 66);
+  result = stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star].officerIndex[*a1];
   if ( result != -1 )
   {
     if ( (uint8_t)leaderTable_1930DC[result].eta )

@@ -115,7 +115,7 @@ char HasContactWith_78FB8( int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 0 && a2 < numPlayers_199998 )
-    return *(_BYTE *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1412);
+    return players_197F98[a1].playerContacts[a2];
   else
     return 0;
 }
@@ -740,7 +740,7 @@ int sub_799F7(int a1, int a2, _WORD *a3, int a4)
           if ( a4 && (_WORD)result != currentPlayer_19999C )
           {
             if ( (result & 0x8000u) == 0 && (int16_t)result < numPlayers_199998 )
-              v9 = *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + (int16_t)result + 1412);
+              v9 = players_197F98[currentPlayer_19999C].playerContacts[(int16_t)result];
             else
               v9 = 0;
           }

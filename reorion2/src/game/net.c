@@ -1165,18 +1165,18 @@ void sub_F83D8(char *a1, int a2, int a3)
     v23 += 2;
     if ( v41 != -1 )
     {
-      v32 = 59 * v30;
+      v32 = v30;
       while ( v30 < v41 )
       {
-        v33 = v32 + leaders_1930DC;
-        if ( *(char *)(v32 + leaders_1930DC + 58) == (uint8_t)v46[0] )
+        v33 = 59 * v32 + leaders_1930DC;
+        if ( leaderTable_1930DC[v32].playerIndex == (uint8_t)v46[0] )
         {
           *(_BYTE *)(v33 + 55) = 0;
           *(_BYTE *)(v33 + 57) = -1;
           *(_WORD *)(v33 + 53) = -1;
           *(_BYTE *)(v33 + 58) = -1;
         }
-        v32 += 59;
+        ++v32;
         ++v30;
       }
       v34 = (void *)v23;
@@ -4318,7 +4318,7 @@ unsigned int sub_FC7AC( int a1, int a2)
   do
   {
     if ( (uint8_t)byte_17E082[v5] == a2
-      && *(_BYTE *)(v4 + 3753 * a1 + (uint8_t*)players_197F98 + 279) == 3
+      && players_197F98[a1].techs[v4] == 3
       && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)] > v3 )
     {
       v3 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)];
@@ -4640,7 +4640,7 @@ LABEL_145:
                         do
                         {
                           if ( v5 == (uint8_t)byte_17E082[v25]
-                            && *(_BYTE *)(v30 + 3753 * a1 + (uint8_t*)players_197F98 + 279) == 3 )
+                            && players_197F98[a1].techs[v30] == 3 )
                           {
                             v28 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v25)];
                           }
@@ -4724,14 +4724,14 @@ LABEL_212:
                         if ( !v18 )
                         {
                           v27 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2);
-                          if ( *(_BYTE *)(v27 + 3753 * a1 + (uint8_t*)players_197F98 + 196) == 2 )
+                          if ( players_197F98[a1].researchTopics[v27] == 2 )
                           {
                             v29 = 0;
                             v24 = 0;
                             for ( i = 0; i < 204 && !v29; ++i )
                             {
                               if ( i != (int16_t)a2 && *(int16_t *)((char *)&word_17E07F + v24) == v27 )
-                                v29 = *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + i + 279) != 3;
+                                v29 = players_197F98[a1].techs[i] != 3;
                               v24 += 13;
                             }
                             if ( !v29 )

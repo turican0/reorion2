@@ -1350,7 +1350,7 @@ int16_t sub_6626E()
       *(_WORD *)(dword_1975C4 + 8) = 6;
       for ( result = 0; result < *(int16_t *)(dword_1975C4 + 8); ++result )
       {
-        if ( result && *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + word_17FDF2[11 * result] + 279) != 3 )
+        if ( result && players_197F98[currentPlayer_19999C].techs[word_17FDF2[11 * result]] != 3 )
         {
           word_18B0E0[result] = -1;
         }
@@ -2740,7 +2740,7 @@ void sub_6828D()
     v1 = *(_WORD *)(dword_192694 + 6 * v0);
     *(_BYTE *)(v0 + shipDesignState_1927A8 + 250) = 0;
     if ( v1 > -1
-      && *(_BYTE *)(word_17F80D[14 * v1] + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 279) == 3
+      && players_197F98[currentPlayer_19999C].techs[word_17F80D[14 * v1]] == 3
       && sub_6831F(v1, v0, v0) <= *(_DWORD *)(shipDesignState_1927A8 + 233) )
     {
       *(_BYTE *)(v0 + shipDesignState_1927A8 + 250) = 1;
@@ -3512,7 +3512,7 @@ LABEL_26:
     }
     *(_BYTE *)(shipDesignState_1927A8 + v4 + 250) = 0;
     v26 = word_17F80D[14 * v4];
-    if ( *(_BYTE *)(v26 + 3753 * a1 + (uint8_t*)players_197F98 + 279) == 3 )
+    if ( players_197F98[a1].techs[v26] == 3 )
       break;
 LABEL_24:
     ++v4;
@@ -6397,7 +6397,7 @@ LABEL_2:
     {
       if ( v6 < 75 )
       {
-        if ( *(_BYTE *)(v6 + 3753 * a1 + (uint8_t*)players_197F98 + 196) == 3 )
+        if ( players_197F98[a1].researchTopics[v6] == 3 )
         {
           v3 = 23 * v6;
           ++v5;
@@ -6407,7 +6407,7 @@ LABEL_2:
       else
       {
         v7 = (int16_t)(v6 - 75);
-        LOWORD(v7) = *(uint8_t *)((uint8_t*)players_197F98 + 3753 * a1 + v7 + 540);
+        LOWORD(v7) = players_197F98[a1].hyperTechLevels[v7];
         v5 += v7;
       }
     }
@@ -7122,7 +7122,7 @@ int sub_6E1DC( int a1)
   v3 = 0;
   while ( 1 )
   {
-    if ( *(_BYTE *)(v3 + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 279) == 3 && sub_654DD(v3) == a1 )
+    if ( players_197F98[currentPlayer_19999C].techs[v3] == 3 && sub_654DD(v3) == a1 )
       ++v2;
     if ( ++v3 >= 212 )
       return (int16_t)v2 > 0;   /* wave 184: 6E231 test cx, cx; setnle al */
@@ -7269,7 +7269,7 @@ char sub_6E42E()
   v0 = 0;
   for ( i = 0; i < 212 && !v0; ++i )
   {
-    if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + i + 279) == 3 && sub_654DD(i) == 9 )
+    if ( players_197F98[currentPlayer_19999C].techs[i] == 3 && sub_654DD(i) == 9 )
     {
       v8 = 0;
       for ( j = 1; j < 39 && !v8; ++j )
@@ -7309,7 +7309,7 @@ _BOOL2 sub_6E571()
   v0 = 0;
   for ( i = 0; i < 212 && !v0; ++i )
   {
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 279) == 3 && sub_654DD(i) == 3 )
+    if ( players_197F98[currentPlayer_19999C].techs[i] == 3 && sub_654DD(i) == 3 )
     {
       v2 = sub_6E69E(i, 3u);
       v0 = (int16_t)sub_6EDC6(v2) <= dword_19B9A4;
@@ -7432,7 +7432,7 @@ int16_t TechLevel_6E70A( int a1, int a2)
     }
     if ( a2 )
     {
-      if ( *(_BYTE *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 279) != 1 )
+      if ( players_197F98[a1].techs[a2] != 1 )
         return CountKnownTechPrereqs_6D048(a1, a2);   /* wave 182: 0x6E76F tail call */
     }
     return 0;

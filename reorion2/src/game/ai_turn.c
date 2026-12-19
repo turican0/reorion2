@@ -4846,7 +4846,7 @@ void sub_D7171(int a1, int a2)
     if ( *v3 == v11 && !v3[6] )
     {
       v5 = planets_1930D4[*((int16_t *)v3 + 1)].star;
-      if ( *(char *)(v11 + (uint8_t*)stars_19306C + 113 * v5 + 66) == -1 )
+      if ( stars_19306C[v5].officerIndex[v11] == -1 )
       {
         if ( (v2 & 1) != 0 || (v2 & 2) != 0 )
         {
@@ -6223,7 +6223,7 @@ char sub_D8DE1(int a1, int a2)
   char result; // al
   uint8_t v5; // dl
 
-  v3 = *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + a2 + 1575);
+  v3 = players_197F98[a1].foreignPolicies[a2];
   result = 2;
   if ( v3 >= 4u && v3 <= 6u )
     result = 1;

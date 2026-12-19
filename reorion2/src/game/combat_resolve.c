@@ -822,7 +822,7 @@ unsigned int sub_E6CAA( int a1, int a2, int a3)
   uint8_t* v9; // ebx
   int16_t v10; // ax
   int v11; // eax
-  int v12; // edi
+  type_leader *v12; // edi
   type_ship *v13; // eax
   int16_t v14; // bx
 
@@ -865,11 +865,11 @@ LABEL_8:
           v11 = *(int16_t *)(v9 + 116);
           if ( v11 != -1 )
           {
-            v12 = leaders_1930DC + 59 * v11;
-            if ( *(char *)(v12 + 55) <= 0 )
-              DetachLeader_941C6(v11, v12);
+            v12 = &leaderTable_1930DC[v11];
+            if ( v12->eta <= 0 )
+              DetachLeader_941C6(v11, ((int)(intptr_t)v12));
             else
-              UnassignLeader_944A3(v11, v12);
+              UnassignLeader_944A3(v11, ((int)(intptr_t)v12));
           }
           DestroyShip_A163A((int)(v9 - (uint8_t*)ships_197F9C) / 129, 129);
         }
@@ -903,7 +903,7 @@ void sub_E6E52(int a1)
   type_star *v5; // edx
   int16_t v6; // ax
   int v7; // edx
-  int v8; // eax
+  type_leader *v8; // eax
   int v9; // eax
   int v10; // edx
   int v11; // eax
@@ -1012,10 +1012,10 @@ void sub_E6E52(int a1)
               v7 = *(int16_t *)(v1 + 116);
               if ( v7 != -1 )
               {
-                v8 = leaders_1930DC + 59 * v7;
-                if ( *(char *)(v8 + 55) <= 0 )
+                v8 = &leaderTable_1930DC[v7];
+                if ( v8->eta <= 0 )
                 {
-                  *(_WORD *)(v8 + 53) = -1;
+                  v8->location = -1;
                   *(_WORD *)(v1 + 116) = -1;
                   DetachLeader_941C6(v7, a1);
                   v9 = 288 * *(char *)(v1 + 99) + 4 * numStars_19999A;
@@ -1554,7 +1554,7 @@ char sub_E7B79(int a1, int a2)
     v5 = v4 + (int)(intptr_t)v13;
     v15 = 3753 * a1;
     v6 = 0;
-    v7 = *(_BYTE *)(a2 + 3753 * a1 + (uint8_t*)players_197F98 + 1575);
+    v7 = players_197F98[a1].foreignPolicies[a2];
     if ( v7 && v7 <= 3u )
     {
       v6 = 1;
@@ -1563,13 +1563,13 @@ char sub_E7B79(int a1, int a2)
       v8 = sprintf(v5, (char *)&off_17A034, (char *)(intptr_t)dword_199150[(char)v7]);
       v5 += (int)v8;   /* wave 183: add edx, eax (edx = buffer) */
     }
-    if ( *(_BYTE *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1583) )
+    if ( players_197F98[a1].tradeTreaties[a2] )
     {
       ++v6;
       v9 = sprintf(v5, (char *)&off_17A034, dword_1AA3C8);
       v5 += (int)v9;   /* wave 183: add edx, eax (edx = buffer) */
     }
-    if ( *(_BYTE *)(a2 + (uint8_t*)players_197F98 + 3753 * a1 + 1591) )
+    if ( players_197F98[a1].researchTreaties[a2] )
     {
       ++v6;
       v10 = sprintf(v5, (char *)&off_17A034, dword_1AA3C0);
@@ -2483,7 +2483,7 @@ LABEL_AI:   /* E8DFE: an AI attacker */
       v19 = 1;
     if ( v19 )
     {
-      *(_BYTE *)((uint8_t*)stars_19306C + 113 * v8 + v7 + 103) = v6 + 8;
+      stars_19306C[v8].surrenderTo[v7] = v6 + 8;
       MakePeace_524FB(v7, v6);
       goto LABEL_91B8;
     }

@@ -359,9 +359,9 @@ LABEL_91:
           if ( v56 != -1 )
           {
             v41 = (int16_t)ii;
-            v42 = 59 * (int16_t)v55[v41 + 20];
+            v42 = (int16_t)v55[v41 + 20];
             v57 = leaders_1930DC;
-            if ( *(char *)(leaders_1930DC + v42 + 58) == *v40 )
+            if ( leaderTable_1930DC[v42].playerIndex == *v40 )
             {
               if ( *(int16_t *)(v40 + 7) == -1 )
               {
@@ -426,7 +426,7 @@ LABEL_91:
     v51 = 0;
     for ( mm = 0; mm < 49 && !v51; ++mm )
     {
-      v53 = *(uint8_t *)(361 * combatColony_199878 + (uint8_t*)colonies_192B18 + mm + 310);
+      v53 = colonies_192B18[combatColony_199878].buildings[mm];
       v51 = v53;
     }
     if ( !v51 )
@@ -1807,7 +1807,7 @@ int sub_42371(int a1, int a2)
              + colonies_192B18[combatColony_199878].population;
   for ( i = 0; i < 49; ++i )
   {
-    if ( *(_BYTE *)(361 * combatColony_199878 + (uint8_t*)colonies_192B18 + i + 310) )
+    if ( colonies_192B18[combatColony_199878].buildings[i] )
     {
       v3 = (_BYTE)i == 8;
       if ( (_BYTE)i == 40 )
@@ -8609,9 +8609,9 @@ LABEL_13:
           if ( g_orion150 ? v61 > -1 : v61 != -1 )   /* 1.50 4B6C7: jle */
           {
             v32 = (int16_t)k;
-            v33 = 59 * (int16_t)v53[v32];
+            v33 = (int16_t)v53[v32];
             v62 = leaders_1930DC;
-            if ( *(char *)(leaders_1930DC + v33 + 58) == *(uint8_t *)(v31 + 32) )
+            if ( leaderTable_1930DC[v33].playerIndex == *(uint8_t *)(v31 + 32) )
             {
               v34 = &ships_197F9C[v61];
               v57 = ships_197F9C;
@@ -8701,7 +8701,7 @@ LABEL_13:
       v48 = 0;
       for ( ii = 0; ii < 49 && !v48; ++ii )
       {
-        v50 = *(uint8_t *)(361 * combatColony_199878 + (uint8_t*)colonies_192B18 + ii + 310);
+        v50 = colonies_192B18[combatColony_199878].buildings[ii];
         v48 = v50;
       }
       if ( !v48 )
@@ -8737,7 +8737,7 @@ void sub_4B9E1( int a1)
   v2 = *(_WORD *)(313 * a1 + combatUnits_192864 + 30);
   if ( g_orion150 ? v2 > -1 : v2 != -1 )   /* 1.50 4BA05: jle */
   {
-    if ( g_orion150 && !*(_BYTE *)((uint8_t*)ships_197F9C + 129 * v2 + 0x60) )   /* 1.50 04BA0E: sub_1E2B6E */
+    if ( g_orion150 && !(uint8_t)ships_197F9C[v2].design.name[0x60] )   /* 1.50 04BA0E: sub_1E2B6E */
     {
       v4 = 313 * a1 + combatUnits_192864;
       *(_WORD *)(v4 + 256) = *(_WORD *)(v4 + 202);

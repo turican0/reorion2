@@ -844,7 +844,7 @@ char IsStarWithinRange_FF5F8(int a1, int a2, int a3)
   v5 = numPlayers_199998;
   while ( v5 > 0 )
   {
-    if ( --v5 != a2 && *(_BYTE *)(v5 + (uint8_t*)players_197F98 + 3753 * a2 + 1575) == 2 )
+    if ( --v5 != a2 && players_197F98[a2].foreignPolicies[v5] == 2 )
     {
       if ( IsStarInOwnRange_FF593(a1, v5, a3) )
         return 1;
@@ -931,7 +931,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
   int16_t *v11; // ebx
   int v12; // eax
   int v13; // edx
-  int v14; // eax
+  type_leader *v14; // eax
   int v15; // eax
   int16_t v16; // ax
   int v17; // eax
@@ -1012,17 +1012,17 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
     v40 = v12;
     if ( v13 != -1 )
     {
-      v14 = leaders_1930DC + 59 * v13;
-      if ( !*(_BYTE *)(v14 + 55) )
+      v14 = &leaderTable_1930DC[v13];
+      if ( !(uint8_t)v14->eta )
       {
         v41 = 0;
-        if ( (*(_BYTE *)(v14 + 43) & 2) != 0 )
+        if ( (*(_BYTE *)(((int)(intptr_t)v14) + 43) & 2) != 0 )
         {
           v15 = (int16_t)GetLeaderLevelForPlayer_94951(v13) / 3;
         }
         else
         {
-          if ( (*(_BYTE *)(v14 + 43) & 1) == 0 )
+          if ( (*(_BYTE *)(((int)(intptr_t)v14) + 43) & 1) == 0 )
             goto LABEL_21;
           v16 = GetLeaderLevelForPlayer_94951(v13);
           v15 = (int)(v16 - (__CFSHL__((uint64_t)v16 >> 32, 2) + 4 * ((uint64_t)v16 >> 32))) >> 2;
@@ -1834,7 +1834,7 @@ void sub_100618(int a1, int a2)
   unsigned int v8; // eax
   int v9; // ecx
   int v10; // eax
-  int v11; // edx
+  type_leader *v11; // edx
   int i; // edx
   int v13; // [esp+0h] [ebp-28h]
   int v14 = 0; // [esp+4h] [ebp-24h]
@@ -1915,11 +1915,11 @@ LABEL_35:
     {
       *(_WORD *)(v6 + 116) = v19;
       v9 = (int)(v6 - (uint8_t*)ships_197F9C) / 129;
-      v10 = 59 * v19;
-      v11 = leaders_1930DC;
-      *(_BYTE *)(leaders_1930DC + v10 + 57) = 1;
+      v10 = v19;
+      v11 = leaderTable_1930DC;
+      leaderTable_1930DC[v10].status = 1;
       BYTE2(v15) = 2;
-      *(_WORD *)(v11 + v10 + 53) = v9;
+      *(_WORD *)(((int)(intptr_t)v11) + 59 * v10 + 53) = v9;
     }
     else
     {
@@ -2187,7 +2187,7 @@ _BOOL1 sub_100BC5( int a1, int a2, _WORD *a3, int a4)
         {
           if ( *(_BYTE *)(v6 + v21 + 1412) && (a4 == -1 || *(_BYTE *)(v6 + a4 + 279) != 3) )
           {
-            v7 = *(uint8_t *)(3753 * a1 + (uint8_t*)players_197F98 + v5 + 1575);
+            v7 = players_197F98[a1].foreignPolicies[v5];
             v8 = (uint8_t)++v13[v7];
             ++v23;
             if ( Random_1247A0(v8) == 1 )

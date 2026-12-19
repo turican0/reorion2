@@ -1467,7 +1467,7 @@ LABEL_2257F:
       v11 = v59;
       v12 = sub_23B7D(v59);   /* wave 184: 225EE result */
       v57 = v12;
-      if ( (int16_t)v12 == -1 || *(char *)((uint8_t*)players_197F98 + 3753 * v11 + (int16_t)v12 + 1575) >= 4 )
+      if ( (int16_t)v12 == -1 || (int8_t)players_197F98[v11].foreignPolicies[(int16_t)v12] >= 4 )
         v7 = -1;
     }
     if ( v7 == 8 )
@@ -2411,7 +2411,7 @@ void sub_23780( int a1)
   v2 = 0;
   for ( i = 0; i < 49; ++i )
   {
-    if ( *(_BYTE *)(i + 361 * a1 + (uint8_t*)colonies_192B18 + 310) )
+    if ( colonies_192B18[a1].buildings[i] )
       ++v2;
   }
   v4 = colonies_192B18[a1].population + v2;
@@ -2720,7 +2720,7 @@ int sub_23CA1( int a1)
 {
   int v2; // esi
   int16_t v3; // dx
-  int v4; // eax
+  type_leader *v4; // eax
   int v5; // ebx - the picked index (no caller in the original)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
@@ -2728,8 +2728,8 @@ int sub_23CA1( int a1)
   v5 = -1;
   for ( v3 = 0; v3 < 67; ++v3 )
   {
-    v4 = leaders_1930DC + 59 * v3;
-    if ( (int16_t)a1 == *(char *)(v4 + 58) && *(char *)(v4 + 57) >= 0 && Random_1247A0((int16_t)++v2) == 1 )
+    v4 = &leaderTable_1930DC[v3];
+    if ( (int16_t)a1 == v4->playerIndex && (int8_t)v4->status >= 0 && Random_1247A0((int16_t)++v2) == 1 )
       v5 = v3;   /* wave 184: 23CDD mov ebx, edx */
   }
   return v5;   /* wave 184: 23CE6 mov eax, ebx */
@@ -3074,7 +3074,7 @@ int16_t sub_245FD(int16_t *a1)
         for ( j = 0; j < numPlayers_199998; ++j )
         {
           v4 = j;
-          *(_BYTE *)(v4 + 3753 * i + (uint8_t*)players_197F98 + 1412) = 1;
+          players_197F98[i].playerContacts[v4] = 1;
         }
       }
     }

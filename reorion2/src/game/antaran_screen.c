@@ -345,7 +345,7 @@ int sub_150FB(int result)
       v7 = byte_180186[v6];
       *(_BYTE *)(v3 + (uint8_t)byte_180185[v6]) = v7;
       ++v4;
-      *(_BYTE *)((uint8_t)byte_180185[v6] + 3753 * v1 + (uint8_t*)players_197F98 + 2238) = v7;
+      players_197F98[v1].unknown2238[(uint8_t)byte_180185[v6]] = v7;
     }
     for ( i = 0; ; ++i )
     {
@@ -353,7 +353,7 @@ int sub_150FB(int result)
       if ( i >= (uint8_t)byte_180A26[result] )
         break;
       v10 = 2 * i + result;
-      *(_BYTE *)((uint8_t)byte_180A27[v10] + (uint8_t*)players_197F98 + 3753 * v1 + 2238) = byte_180A28[v10];
+      players_197F98[v1].unknown2238[(uint8_t)byte_180A27[v10]] = byte_180A28[v10];
     }
   }
   return result;

@@ -535,7 +535,7 @@ int sub_C760E(int a1, int a2, char *a3)
   v6 = 0;
   for ( i = 0; i < 3; ++i )
   {
-    v4 = *(uint8_t *)(leaders_1930DC + 59 * a2 + i + 46);
+    v4 = leaderTable_1930DC[a2].techs[i];
     if ( v4 )
     {
       if ( i )
@@ -714,8 +714,8 @@ char HireLeaderDialog_C7ADA(int a1)
   int v16; // eax
   int v18; // [esp-Ch] [ebp-210h]
   int v19; // [esp-Ch] [ebp-210h]
-  int v20; // [esp-8h] [ebp-20Ch]
-  int v21; // [esp-8h] [ebp-20Ch]
+  type_leader *v20; // [esp-8h] [ebp-20Ch]
+  type_leader *v21; // [esp-8h] [ebp-20Ch]
   int v22; // [esp-4h] [ebp-208h]
   int v23; // [esp-4h] [ebp-208h]
   _BYTE v24[500]; // [esp+0h] [ebp-204h] BYREF
@@ -837,10 +837,10 @@ LABEL_24:
       if ( (int16_t)v1 == -word_1A11D4 )
       {
         v22 = (int16_t)sub_97A29(word_1831B0, word_1831C6);
-        v20 = 59 * word_1831C6 + leaders_1930DC;
-        v18 = dword_190430[*(uint8_t *)(v20 + 52)];
+        v20 = &leaderTable_1930DC[word_1831C6];
+        v18 = dword_190430[v20->level];
         v12 = (char *)GetEString_CDF5C(507);
-        sprintf(v24, v12, (char *)(intptr_t)v18, (char *)(intptr_t)v20, v22);
+        sprintf(v24, v12, (char *)(intptr_t)v18, (char *)(intptr_t)((int)(intptr_t)v20), v22);
         v13 = 447;
       }
       else
@@ -848,10 +848,10 @@ LABEL_24:
         if ( (int16_t)v1 != -word_1A11D2 )
           goto LABEL_40;
         v23 = (int16_t)sub_97A29(word_1831B0, word_1831C6);
-        v21 = 59 * word_1831C6 + leaders_1930DC;
-        v19 = dword_190430[*(uint8_t *)(v21 + 52)];
+        v21 = &leaderTable_1930DC[word_1831C6];
+        v19 = dword_190430[v21->level];
         v15 = (char *)GetEString_CDF5C(506);
-        sprintf(v24, v15, (char *)(intptr_t)v19, (char *)(intptr_t)v21, v23);
+        sprintf(v24, v15, (char *)(intptr_t)v19, (char *)(intptr_t)((int)(intptr_t)v21), v23);
         v13 = 321;
       }
       v14 = GetEString_CDF5C(v13);

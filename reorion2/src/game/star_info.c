@@ -2686,7 +2686,7 @@ int16_t sub_A58CE( int a1, int a2, int16_t *a3, int16_t *a4, _WORD *a5, int a6, 
   while ( 1 )
   {
     v8 = *((_WORD *)v12 + v7);
-    if ( *(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 361 * a1 + 310) )
+    if ( colonies_192B18[a1].buildings[v8] )
     {
       if ( !(_WORD)v14 )
       {
