@@ -10,7 +10,7 @@ for i, l in enumerate(lst):
         idx.setdefault(int(m.group(1), 16), i)
 func = sys.argv[1]
 src = None
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read().replace('\r\n', '\n')
     m = re.search(r'\n[^\n/]*\b%s\s*\([^\n]*\)\n(//[^\n]*\n)*\{\n.*?\n\}\n' % func, t, re.S)
     if m:

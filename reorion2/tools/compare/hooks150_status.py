@@ -60,7 +60,7 @@ from inlsite import LST131, LST150, load, index_of   # noqa: E402
 l131, l150 = load(LST131), load(LST150)
 # calls 1.50 redirects to a function of its own that the port handles inside the called function
 COVERED_CALLS = {
-    ('sub_126487', 'sub_16957E'),   # sub_126487 (orion_part_19.c) -> Hook150_Exit
+    ('sub_126487', 'sub_16957E'),   # sub_126487 (error.c) -> Hook150_Exit
 }
 COVERED_RANGES = {
     '10018-1001B',   # main_ -> the loader of the block: Start150 (reorion2.cpp)
@@ -69,7 +69,7 @@ COVERED_RANGES = {
 }
 # 1.31 functions 1.50 overwrote as a whole (caves, ported at the jump site)
 COVERED_FUNCS = {
-    'sub_F4AC8',     # F4ACA..F4D09: the 1.40 switches from sub_107E6 (109A9), orion_part_01.c
+    'sub_F4AC8',     # F4ACA..F4D09: the 1.40 switches from sub_107E6 (109A9), game_main.c
 }
 
 

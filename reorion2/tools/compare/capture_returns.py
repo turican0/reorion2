@@ -19,7 +19,7 @@ callees = [a for a in sys.argv[1:] if a.startswith('sub_')]
 
 FUNC = re.compile(r'^[A-Za-z_][^\n;=]*?\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{', re.M)
 total = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     raw = open(p, 'rb').read()
     crlf = CRLF in raw
     t = raw.replace(CRLF, LF).decode('latin-1')

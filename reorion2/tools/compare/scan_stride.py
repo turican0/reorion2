@@ -12,7 +12,7 @@ one = {}
 for m in re.finditer(r'^[A-Za-z_][\w ]*?\b([a-z]+_[0-9A-F]{5,6})\[(1)?\](?: = \{\s*[^,}\n]*\})?;', src, re.M):
     one[m.group(1)] = True
 hits = {}
-for p in glob.glob('src/game/orion_part_*.c'):
+for p in glob.glob('src/game/*.c'):
     for n, line in enumerate(open(p, encoding='latin-1'), 1):
         if line.lstrip().startswith('//'):
             continue

@@ -4,7 +4,7 @@ import re, glob, os, sys
 os.chdir(r'C:\prenos\reorion2\reorion2')
 flt = sys.argv[1] if len(sys.argv) > 1 else None
 total = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read().replace('\r\n', '\n')
     for m in re.finditer(r'//----- \(([0-9A-F]{8})\) -+\n(.*?)(?=//----- \(|\Z)', t, re.S):
         addr, blk = m.group(1), m.group(2)

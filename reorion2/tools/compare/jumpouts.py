@@ -25,7 +25,7 @@ def tail(a):
     return out
 EPI = re.compile(r'^(leave|pop\s+\w+|retn.*|lea\s+esp, \[ebp\+\w+\]|add\s+esp, \w+)$')
 verbose = '-v' in sys.argv
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     lines = open(p, encoding='latin-1').read().replace('\r\n', '\n').split('\n')
     func = '?'
     for n, l in enumerate(lines, 1):

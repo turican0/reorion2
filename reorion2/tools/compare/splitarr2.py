@@ -4,7 +4,7 @@ os.chdir(r'C:\prenos\reorion2\reorion2')
 SZ = {'char': 1, '_BYTE': 1, 'uint8_t': 1, 'int8_t': 1, '_BOOL1': 1, 'int16_t': 2, '_WORD': 2, 'uint16_t': 2,
       'int': 4, '_DWORD': 4, 'unsigned int': 4, 'int32_t': 4, 'uint32_t': 4, 'signed int': 4, '__int16': 2,
       'int64_t': 8, '_QWORD': 8, 'double': 8, 'float': 4}
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read().replace('\r\n', '\n')
     for m in re.finditer(r'//----- \(([0-9A-F]{8})\) -+\n(.*?)(?=//----- \(|\Z)', t, re.S):
         blk = m.group(2)

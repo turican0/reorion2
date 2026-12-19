@@ -25,7 +25,7 @@ for k, (a, ins) in enumerate(code):
     index.setdefault(a, k)
 
 n = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read()
     for m in re.finditer(r'^[^\n;]*\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{\n((?:  [^\n]*\n)*?)  JUMPOUT\(0x([0-9A-F]+)\);\n\}\n', t, re.M):
         pre = [x.strip() for x in m.group(2).splitlines() if x.strip() and not x.strip().startswith(('//', '/*'))]

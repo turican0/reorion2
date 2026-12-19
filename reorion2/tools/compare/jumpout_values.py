@@ -25,7 +25,7 @@ LF, CRLF = b'\n', b'\r\n'
 done, skipped = 0, []
 retypes = {}
 
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     raw = open(p, 'rb').read()
     crlf = CRLF in raw
     t = raw.replace(CRLF, LF).decode('latin-1')

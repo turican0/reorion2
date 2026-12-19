@@ -8077,7 +8077,7 @@ extern int sub_13D39C();
 extern int sub_13D44F();
 // plna signatura: int sub_13D5CB(int a1, int a2, int a3);
 extern int sub_13D5CB();
-// plna signatura: int sub_13D6D8(int a1, int a2, int a3);
+// plna signatura: int sub_13D6D8(void);
 extern int sub_13D6D8();
 // plna signatura: int sub_13D75B();
 extern int sub_13D75B();
@@ -14142,7 +14142,7 @@ int sub_13D344();
 int sub_13D39C(int a1);
 int sub_13D44F(int a1);
 int sub_13D5CB(int a1, int a2, int a3);
-int sub_13D6D8(int a1, int a2, int a3);
+int sub_13D6D8(void);
 int sub_13D75B();
 int sub_13D805();
 int sub_13D867(uint8_t a1, int a2, int a3);
@@ -16151,6 +16151,9 @@ extern void _no_support_loaded(void);
 #include "orion_dseg.h"   /* wave 180 */
 /* typed view of the leader table (the slot itself is a 32-bit address in dseg) */
 #define leaderTable_1930DC ((type_leader *)(uintptr_t)(uint32_t)leaders_1930DC)
+/* 1.50 126D2B, 126D56, 126DA1, 126F7B, 126FA6, 126FF4, 12726F, 12729A, 1272E5, 1281AC, 1281D7, 128225: the last LBX
+   name moved from a 16 byte buffer to 261 bytes at 1E068E, the names returned by sub_1EC7CF can be longer */
+#define LBX_LAST_NAME (g_orion150 ? (char *)Hook150_Ecode(0x1E068E) : (char *)unk_1BC270)
 #include "orion_cseg.h"   /* wave 182 */
 #include "orion_blocks.h"   /* wave 179 */
 #include "../game150/orion150_hooks.h"   /* wave 185 */

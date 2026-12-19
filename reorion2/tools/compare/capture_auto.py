@@ -38,13 +38,13 @@ for line in open(LST, encoding='utf-8', errors='replace'):
 
 # functions of the port that return a value
 returns = {}
-for p in glob.glob('src/game/orion_part_*.c'):
+for p in glob.glob('src/game/*.c'):
     for m in re.finditer(r'^([A-Za-z_][^\n;=(]*?)\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{', open(p, encoding='latin-1').read(), re.M):
         returns[m.group(2)] = not re.match(r'^\s*(static\s+)?void\s*$', m.group(1))
 
 FUNC = re.compile(r'^[A-Za-z_][^\n;=]*?\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{', re.M)
 done = need = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     raw = open(p, 'rb').read()
     crlf = CRLF in raw
     t = raw.replace(CRLF, LF).decode('latin-1')

@@ -13,7 +13,7 @@ import re
 
 FUNC = re.compile(r'^[A-Za-z_][^\n;=]*?\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{', re.M)
 n = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read()
     for m in FUNC.finditer(t):
         e = t.index('\n}\n', m.end())

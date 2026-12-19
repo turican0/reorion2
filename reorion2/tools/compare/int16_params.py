@@ -97,7 +97,7 @@ def first_use(body, full, word, byte, idx):
 fix = '--fix' in sys.argv
 LF, CRLF = b'\n', b'\r\n'
 found = 0
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     raw = open(p, 'rb').read()
     crlf = CRLF in raw
     t = raw.replace(CRLF, LF).decode('latin-1')

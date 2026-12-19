@@ -65,7 +65,7 @@ def classify(t):
 
 def main():
     rows = []
-    for p in sorted(glob.glob('src/game/orion_part_*.c')):
+    for p in sorted(glob.glob('src/game/*.c')):
         func = '?'
         for n, line in enumerate(open(p, encoding='latin-1'), 1):
             m = re.match(r'^[A-Za-z_][^\n;=]*?\b(sub_[0-9A-F]+)\s*\(', line)

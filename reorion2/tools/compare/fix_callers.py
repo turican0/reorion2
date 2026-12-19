@@ -128,7 +128,7 @@ def main():
     callees = sorted(set(re.findall(r'error C2198: [\w ]+?\*? ?(sub_[0-9A-F]+)\(', log)))
     byfile = {}
     import glob
-    for p in sorted(glob.glob('src/game/orion_part_*.c')):
+    for p in sorted(glob.glob('src/game/*.c')):
         t = open(p, encoding='latin-1').read()
         for c in callees:
             for cm in re.finditer(r'\b%s\(\s*\)' % c, t):

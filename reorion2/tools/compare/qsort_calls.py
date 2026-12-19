@@ -28,7 +28,7 @@ for line in open(LST, encoding='utf-8', errors='replace'):
     if cur and ins:
         body.append(ins)
 
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     t = open(p, encoding='latin-1').read()
     for m in re.finditer(r'^[A-Za-z_][^\n;]*\b(sub_[0-9A-F]+)\s*\([^;{]*\)\s*\n\{', t, re.M):
         e = t.index('\n}\n', m.end())

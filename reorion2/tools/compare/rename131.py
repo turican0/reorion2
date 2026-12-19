@@ -7,7 +7,7 @@ import glob
 import re
 import sys
 
-files = sorted(glob.glob('src/game/orion_part_*.c')) + ['src/game/link_stubs.c']
+files = sorted(glob.glob('src/game/*.c')) + ['src/game/link_stubs.c']
 for name in sys.argv[1:]:
     done = False
     for p in files:

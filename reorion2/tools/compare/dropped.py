@@ -4,7 +4,7 @@ import re, sys, glob, os
 os.chdir(r'C:\prenos\reorion2\reorion2')
 names = sys.argv[1].split(',')
 apply = '--fix' in sys.argv
-for p in sorted(glob.glob('src/game/orion_part_*.c')):
+for p in sorted(glob.glob('src/game/*.c')):
     d = open(p, 'rb').read()
     crlf = b'\r\n' in d
     lines = d.replace(b'\r\n', b'\n').decode('latin-1').split('\n')

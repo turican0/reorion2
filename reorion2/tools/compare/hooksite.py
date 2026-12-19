@@ -14,7 +14,7 @@ DISS = 'C:/prenos/reorion2Data/diss150_ida91/'
 L131 = open('C:/prenos/reorion2Data/diss/Orion2.exe.lst', encoding='latin-1').read().split('\n')
 rows = {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(DISS + 'hooks.tsv', encoding='latin-1')
         if l[:1] != 's' and l.strip()}
-files = sorted(glob.glob('src/game/orion_part_*.c'))
+files = sorted(glob.glob('src/game/*.c'))
 dry = '--dry' in sys.argv or '--show' in sys.argv
 show = '--show' in sys.argv
 args = [a for a in sys.argv[1:] if a not in ('--dry', '--show')]
