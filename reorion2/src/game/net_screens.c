@@ -3019,12 +3019,12 @@ int CheckMultiplayerSave_F4760(int a1, int16_t *a2)
         {
           gameMode_199F3A = v5;
           v8 = 0;
-          for ( i = 0; ; *(_WORD *)(i + (uint8_t*)players_197F98 - 3710) = -1 )
+          for ( i = 0; ; players_197F98[i - 1].networkPlayerId = -1 )
           {
             v5 = numPlayers_199998;
             if ( v8 >= numPlayers_199998 )
               break;
-            i += 3753;
+            ++i;
             ++v8;
           }
           v2 = 1;
@@ -4153,9 +4153,9 @@ LABEL_81:
         qmemcpy((void *)(((int)(intptr_t)v41) + 3753 * *(_DWORD *)(a5 + 3829)), a5 + 3833, 0xEA9u);
         v42 = numStars_19999A;
         v43 = &a5[numStars_19999A];
-        for ( j = 113 * numStars_19999A; j > 0; v43[3757] = *(_BYTE *)(*(_DWORD *)a5 + j + (uint8_t*)stars_19306C + 103) )
+        for ( j = numStars_19999A; 113 * j > 0; v43[3757] = (uint8_t)stars_19306C[j].surrenderTo[*(_DWORD *)a5] )
         {
-          j -= 113;
+          --j;
           --v43;
           --v42;
         }

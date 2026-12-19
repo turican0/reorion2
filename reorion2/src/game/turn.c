@@ -2548,12 +2548,12 @@ int sub_EEB3A()
   memset(&byte_1AAB1C, 0, 8);
   v4 = 0;
   v5 = 0;
-  for ( i = 0; ; i += 3753 )
+  for ( i = 0; ; ++i )
   {
     result = numPlayers_199998;
     if ( v4 >= numPlayers_199998 )
       break;
-    if ( !*(_BYTE *)(i + (uint8_t*)players_197F98 + 36) )
+    if ( !players_197F98[i].eliminated )
     {
       byte_1AA40C[v4] = v5 / v0;
       v6 = v3 / v0;

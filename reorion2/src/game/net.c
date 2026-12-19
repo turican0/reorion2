@@ -2938,12 +2938,12 @@ char sub_FAC85(int16_t *a1)
   int16_t v12; // [esp+Ch] [ebp-4h]
 
   v11 = numPlayers_199998;
-  v1 = 3753 * numPlayers_199998;
+  v1 = numPlayers_199998;
   while ( v11 > 0 )
   {
     --v11;
-    v2 = *(int16_t *)(v1 + (uint8_t*)players_197F98 - 3710);
-    v1 -= 3753;
+    v2 = players_197F98[v1 - 1].networkPlayerId;
+    --v1;
     v10[v11] = v2 != -1;
   }
   if ( (int16_t)ConfirmStartNetGame_F0E17(v10, 1, 0, a1) == -1 )
@@ -3627,12 +3627,12 @@ char sub_FB7E5(int16_t *a1)
           v13 = (uint8_t)byte_1AAF5D;
           currentPlayer_19999C = -1;
           v14 = (uint8_t)byte_1AAF5D;
-          v15 = 3753 * (uint8_t)byte_1AAF5D;
+          v15 = (uint8_t)byte_1AAF5D;
           while ( v13 > 0 )
           {
-            *(_WORD *)((uint8_t*)players_197F98 + v15 - 3710) = (uint8_t)v42[v13 - 1];
+            players_197F98[v15 - 1].networkPlayerId = (uint8_t)v42[v13 - 1];
             --v14;
-            v15 -= 3753;
+            --v15;
             v45[v14] = (uint8_t)v42[v13 - 1];
             v16 = (uint8_t)v42[--v13];
             if ( v16 == word_1AAF5E )
@@ -3667,9 +3667,9 @@ char sub_FB7E5(int16_t *a1)
           memset(byte_1AB08B, 0, sizeof(byte_1AB08B));
           v20 = numPlayers_199998;
           netState_1AB03F = 3;
-          for ( m = 3753 * numPlayers_199998; m > 0; *(_BYTE *)((uint8_t*)players_197F98 + m + 38) = 8 )
+          for ( m = numPlayers_199998; 3753 * m > 0; players_197F98[m].color = 8 )
           {
-            m -= 3753;
+            --m;
             --v20;
           }
           /* vlna 69: asm: `movsx eax, word_19199C / imul eax, 0EA9h / add eax, dword_18FF98` */
@@ -3704,12 +3704,12 @@ char sub_FB7E5(int16_t *a1)
                      (uint8_t)galaxyAge_199CB3, (uint8_t)optNumPlayers_199CB1,
                      (uint8_t)byte_199CB4, (uint8_t)byte_199CB5);
           v28 = (uint8_t)byte_1AAF5D;
-          v29 = 3753 * (uint8_t)byte_1AAF5D;
+          v29 = (uint8_t)byte_1AAF5D;
           while ( v28 < numPlayers_199998 )
           {
-            v29 += 3753;
+            ++v29;
             ++v28;
-            *(_WORD *)((uint8_t*)players_197F98 + v29 - 3710) = -1;
+            players_197F98[v29 - 1].networkPlayerId = -1;
           }
           v30 = 8;
           memset(v57, 0, sizeof(v57));

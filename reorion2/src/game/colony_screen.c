@@ -1055,7 +1055,7 @@ void sub_BAC4C( int a1, int a2, int a3)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  sub_BABA4(a1, a2, *(char *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 99 * a3 + 898));
+  sub_BABA4(a1, a2, (int8_t)players_197F98[currentPlayer_19999C].blueprints[a3].picture);
 }
 
 

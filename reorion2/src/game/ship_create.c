@@ -1148,12 +1148,12 @@ void TranslateShipNames_56484()
 {
   int i; // edx
 
-  for ( i = 0; i != 64500; i += 129 )
+  for ( i = 0; 129 * i != 64500; ++i )
   {
-    if ( *(_BYTE *)(i + (uint8_t*)ships_197F9C + 17) )
+    if ( ships_197F9C[i].design.type )
       strcpy(
-        (char *)(i + (uint8_t*)ships_197F9C),
-        &aCombatShips[96 * *(uint8_t *)(i + (uint8_t*)ships_197F9C + 17) + 16 * (uint8_t)language_199CAE]);
+        (char *)((uint8_t*)&ships_197F9C[i]),
+        &aCombatShips[96 * ships_197F9C[i].design.type + 16 * (uint8_t)language_199CAE]);
   }
 }
 
@@ -2290,7 +2290,7 @@ int16_t InitShipDesign_57871( int a1, int a2, int a3)
   *(_BYTE *)(a3 + 21) = GetBestComputer_5680D(a1);
   v3 = GetBestArmor_5685F(a1);
   *(_BYTE *)(a3 + 22) = v3;
-  v7 = 3 * word_18001E[18 * *(uint8_t *)(99 * a2 + (uint8_t*)players_197F98 + 3753 * a1 + 806 + 16)] / 2;
+  v7 = 3 * word_18001E[18 * players_197F98[a1].blueprints[a2].size] / 2;
   sub_6E1A0(a1, &v7);
   *(_WORD *)(a3 + 94) = v7;
   AddDefaultWeapons_57675(a3, a1, a2);
@@ -2875,7 +2875,7 @@ int sub_58270( int a1, int a2)
 
   v4 = 0;
   for ( i = 0; i < 8 && !v4; ++i )
-    v4 = (int16_t)a2 == *(int16_t *)((uint8_t*)ships_197F9C + 129 * (int16_t)a1 + 8 * i + 28);
+    v4 = (int16_t)a2 == ships_197F9C[(int16_t)a1].design.weapons[i].type;
   return v4;   /* wave 184: 582B8 mov eax, edx */
 }
 
@@ -3408,7 +3408,7 @@ int sub_589D6()
   _DWORD savedregs[6]; // [esp+68h] [ebp+0h] BYREF
 
   v0 = 0;
-  for ( i = 0; ; *(_BYTE *)(i + (uint8_t*)players_197F98 - 3235) = v27 )
+  for ( i = 0; ; players_197F98[i - 1].unknown495[23] = v27 )
   {
     result = numPlayers_199998;
     if ( v0 >= numPlayers_199998 )
@@ -3425,7 +3425,7 @@ int sub_589D6()
       v3 = 0;
     }
     v4 = players_197F98;
-    *(_BYTE *)(i + (uint8_t*)players_197F98 + 39) = byte_181090[10 * *(uint8_t *)(i + (uint8_t*)players_197F98 + 37) + v3];
+    players_197F98[i].personality = byte_181090[10 * players_197F98[i].picture + v3];
     v41 = 1;
     v42 = 2;
     v43 = 1;
@@ -3443,143 +3443,143 @@ int sub_589D6()
     v31[14] = 1;
     v31[15] = 2;
     v31[16] = 3;
-    if ( *(_BYTE *)(i + ((int)(intptr_t)v4) + 2208) == 50 )
+    if ( *(_BYTE *)(3753 * i + ((int)(intptr_t)v4) + 2208) == 50 )
     {
       v46 = 11;
       v43 = 11;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2208) == 100 )
+    if ( players_197F98[i].traits[1] == 100 )
     {
       v46 += 100;
       v43 += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2209) == Hook150_CodeByte(0x58ADA, 1) )
+    if ( players_197F98[i].traits[2] == Hook150_CodeByte(0x58ADA, 1) )
     {
       v46 += 3;
       v45 += 3;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2209) == Hook150_CodeByte(0x58AF5, 2) )
+    if ( players_197F98[i].traits[2] == Hook150_CodeByte(0x58AF5, 2) )
     {
       v46 += 100;
       v45 += 100;
       v44 += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2210) == 1 )
+    if ( players_197F98[i].traits[3] == 1 )
     {
       v46 += 3;
       v45 += 3;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2210) == 2 )
+    if ( players_197F98[i].traits[3] == 2 )
     {
       v46 += 10;
       v45 += 10;
       v44 += 10;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2211) == 1 )
+    if ( players_197F98[i].traits[4] == 1 )
     {
       v45 += 3;
       v44 += 10;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2211) == 2 )
+    if ( players_197F98[i].traits[4] == 2 )
     {
       v45 += 10;
       v44 += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2213) == Hook150_CodeByte(0x58B74, 20) )
+    if ( players_197F98[i].traits[6] == Hook150_CodeByte(0x58B74, 20) )
     {
       v42 += 10;
       v31[13] += 100;
       v31[1 + 0] += 10;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2213) == Hook150_CodeByte(0x58B8F, 40) )
+    if ( players_197F98[i].traits[6] == Hook150_CodeByte(0x58B8F, 40) )
     {
       v42 += 100;
       v31[13] += 1000;
       v31[1 + 0] += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2214) == Hook150_CodeByte(0x58BAD, 25) )
+    if ( players_197F98[i].traits[7] == Hook150_CodeByte(0x58BAD, 25) )
     {
       v42 += 10;
       v31[14] += 3;
       v31[0] += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2214) == 50 )
+    if ( players_197F98[i].traits[7] == 50 )
     {
       v42 += 100;
       v31[14] += 10;
       v31[0] += 1000;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2215) == 10 )
+    if ( players_197F98[i].traits[8] == 10 )
     {
       v43 += 10;
       v31[11] += 100;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2215) == 20 )
+    if ( players_197F98[i].traits[8] == 20 )
     {
       v43 += 100;
       v31[11] += 1000;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2216) == 10 )
+    if ( players_197F98[i].traits[9] == 10 )
       v41 += 3;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2216) == 20 )
+    if ( players_197F98[i].traits[9] == 20 )
       v41 += 10;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2217) == 1 )
+    if ( players_197F98[i].traits[10] == 1 )
     {
       v45 += 10;
       v46 += 3;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2218) == 1 )
+    if ( players_197F98[i].traits[11] == 1 )
     {
       v43 += 10;
       v31[11] += 1000;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2219) == 1 )
+    if ( players_197F98[i].traits[12] == 1 )
     {
       v45 += 3;
       v46 += 3;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2220) == 1 )
+    if ( players_197F98[i].traits[13] == 1 )
     {
       v45 += 10;
       v46 += 3;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2221) == 1 )
+    if ( players_197F98[i].traits[14] == 1 )
     {
       v45 += 3;
       v46 += 10;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2222) == 1 )
+    if ( players_197F98[i].traits[15] == 1 )
       v45 += 10;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2224) == 1 )
+    if ( players_197F98[i].traits[17] == 1 )
     {
       v45 += 3;
       v31[15] += 1000;
       v31[0] += 10;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2225) == 1 )
+    if ( players_197F98[i].traits[18] == 1 )
     {
       v45 += 3;
       v43 += 10;
       v44 += 3;
     }
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2227) == 1 )
+    if ( players_197F98[i].traits[20] == 1 )
       v41 += 100;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2229) == 1 )
+    if ( players_197F98[i].traits[22] == 1 )
       v44 += 1000;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2230) == 1 )
+    if ( players_197F98[i].traits[23] == 1 )
       v45 += 100;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2231) == 1 )
+    if ( players_197F98[i].traits[24] == 1 )
       v41 += 100;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2235) == 1 )
+    if ( players_197F98[i].traits[28] == 1 )
       v42 += 100;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2237) == 1 )
+    if ( players_197F98[i].traits[30] == 1 )
       v43 += 10;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 2236) == 1 )
+    if ( players_197F98[i].traits[29] == 1 )
     {
       v43 += 10;
       v42 += 13;
@@ -3597,7 +3597,7 @@ int sub_589D6()
       v43 += 10;
       v44 += 10;
     }
-    if ( !*(_BYTE *)(i + (uint8_t*)players_197F98 + 39) )
+    if ( !players_197F98[i].personality )
       v31[12] += 3;
     v5 = 0;
     for ( j = 0; j != 24; v5 += *(_DWORD *)&v40[j] )
@@ -3620,8 +3620,8 @@ int sub_589D6()
       ++v10;
       v11 -= *(int *)((char *)&v42 + m);
     }
-    v13 = i + (uint8_t*)players_197F98;
-    if ( *(_BYTE *)(i + (uint8_t*)players_197F98 + 40) == 100 )
+    v13 = (uint8_t*)&players_197F98[i];
+    if ( players_197F98[i].objective == 100 )
       *(_BYTE *)(v13 + 40) = 100;
     else
       *(_BYTE *)(v13 + 40) = v10;
@@ -3646,7 +3646,7 @@ int sub_589D6()
       v20 -= v31[1 + jj];
     }
     v22 = 0;
-    *(_BYTE *)(i + (uint8_t*)players_197F98 + 517) = v19;
+    players_197F98[i].unknown495[22] = v19;
     for ( kk = 0; kk != 7; v22 += v31[1 + kk + 8] )
       ++kk;
     while ( v22 > 1000 )
@@ -3667,7 +3667,7 @@ int sub_589D6()
       ++v27;
       v28 -= *(int *)((char *)&v31[11] + nn);
     }
-    i += 3753;
+    ++i;
     ++v0;
   }
   return result;

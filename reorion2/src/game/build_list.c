@@ -555,8 +555,8 @@ void sub_AFF9E()
       if ( strcmp(v16, v15)
         && (!byte_199CB4
          || (g_orion150   /* 1.50 B01CE: jl */
-             ? *(int8_t *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 99 * i + 822) < 4
-             : *(_BYTE *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 99 * i + 822) != 4)
+             ? (int8_t)players_197F98[currentPlayer_19999C].blueprints[i].size < 4
+             : players_197F98[currentPlayer_19999C].blueprints[i].size != 4)
          || players_197F98[colonies_192B18[curColony_19F7A8].owner].techs[186] == 3
          || g_orion150   /* 1.50 0B01F1: sub_1E0F06 - +14Eh too */
             && players_197F98[colonies_192B18[curColony_19F7A8].owner].techs[55] == 3) )

@@ -6263,17 +6263,17 @@ int sub_D8E52(int a1, int a2, int a3)
   v3 = numStars_19999A;
   v4 = 0;
   v10 = 3753 * a1;
-  v5 = 113 * numStars_19999A;
+  v5 = numStars_19999A;
   while ( v3 > 0 )
   {
-    v6 = *(uint8_t *)((uint8_t*)stars_19306C + v5 - 57);
-    v5 -= 113;
+    v6 = stars_19306C[v5 - 1].hasColony;
+    --v5;
     --v3;
     if ( ((v6 >> a2) & 1) != 0 )
     {
       v11 = *(int16_t *)(v10 + (uint8_t*)players_197F98 + 804);
       v7 = CalcStarDistance_EBEB7(v3, a3);   /* wave 182: result was dropped */
-      if ( v7 <= v11 && !(uint16_t)GetBit_1276F0(v5 + (uint8_t*)stars_19306C + 31, a3) )
+      if ( v7 <= v11 && !(uint16_t)GetBit_1276F0((uint8_t*)&stars_19306C[v5] + 31, a3) )
         ++v4;
     }
   }

@@ -532,10 +532,10 @@ _WORD *sub_5F379(int a1, int a2)
         if ( byte_17F80F[v11] && byte_17F80F[v11] != 2 )
           v12 = word_17F819[v11 / 2];
         else
-          v12 = word_17F819[14 * *(int16_t *)(129 * (int16_t)a1 + (uint8_t*)ships_197F9C + 8 * i + 28)] / 2;
+          v12 = word_17F819[14 * ships_197F9C[(int16_t)a1].design.weapons[i].type] / 2;
         for ( j = 0; j < 4; ++j )
         {
-          v24 = *(uint8_t *)(129 * (int16_t)a1 + (uint8_t*)ships_197F9C + 8 * i + 31);
+          v24 = ships_197F9C[(int16_t)a1].design.weapons[i].workingCount;
           if ( v24 * (v12 - *((int16_t *)v20 + j)) <= 0 )
             v25 = 0;
           else

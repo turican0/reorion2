@@ -279,7 +279,7 @@ void DrawShipDetails_7670E( int a1)
           v47 = (char *)WEAPON_NAME(0x7803, *(int16_t *)(v46 + 28));
         else
           v47 = (char *)WEAPON_NAME(0x7807, *(int16_t *)(v46 + 28));
-        sprintf(v60, "%d %s (%s)", *(uint8_t *)((uint8_t*)ships_197F9C + 129 * v59 + 8 * v42 + 30), v47, v68);
+        sprintf(v60, "%d %s (%s)", ships_197F9C[v59].design.weapons[v42].maxCount, v47, v68);
         Print_1212B3(v75, v43 + v82, (int)v60);
         v48 = GetFontHeight_122259();
         ++v81;
@@ -985,7 +985,7 @@ char sub_77C59( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 828);
+  return players_197F98[a1].blueprints[a2].armor;
 }
 
 
@@ -994,7 +994,7 @@ char sub_77C78( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 827);
+  return players_197F98[a1].blueprints[a2].computer;
 }
 
 
@@ -1012,7 +1012,7 @@ char sub_77CB6( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 825);
+  return players_197F98[a1].blueprints[a2].drive;
 }
 
 
@@ -1021,7 +1021,7 @@ char sub_77CD5( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 898);
+  return players_197F98[a1].blueprints[a2].picture;
 }
 
 
@@ -1030,7 +1030,7 @@ char sub_77CF4( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 824);
+  return players_197F98[a1].blueprints[a2].shield;
 }
 
 
@@ -1039,7 +1039,7 @@ char sub_77D13( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 822);
+  return players_197F98[a1].blueprints[a2].size;
 }
 
 

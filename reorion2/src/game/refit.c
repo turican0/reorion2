@@ -577,14 +577,8 @@ void PickRefitDesign_C1B68()
   {
     v2 = 0;
     if ( word_19FA06[v1] == word_1830E6 )
-      v2 = ships_197F9C[word_19FA26].design.size == *(_BYTE *)(3753 * currentPlayer_19999C
-                                                                         + (uint8_t*)players_197F98
-                                                                         + 99 * v1
-                                                                         + 822);
-    if ( ships_197F9C[word_19FA26].design.size == *(_BYTE *)(99 * v1
-                                                                       + (uint8_t*)players_197F98
-                                                                       + 3753 * currentPlayer_19999C
-                                                                       + 822) )
+      v2 = ships_197F9C[word_19FA26].design.size == players_197F98[currentPlayer_19999C].blueprints[v1].size;
+    if ( ships_197F9C[word_19FA26].design.size == players_197F98[currentPlayer_19999C].blueprints[v1].size )
       ++v2;
     sub_BAFC9(4u, v2);
     v3 = GetBuildItemName_B2FFA(v0);
@@ -598,7 +592,7 @@ void PickRefitDesign_C1B68()
       PrintRight_1210B7(
         457,
         v6,
-        (int)shipSizeNameA_18003A[*(uint8_t *)(99 * v1 + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 822)]);
+        (int)shipSizeNameA_18003A[players_197F98[currentPlayer_19999C].blueprints[v1].size]);
       PrintCentered_1210FD(320, v6, (int)asc_179DFD);
     }
     ++v1;
@@ -784,7 +778,7 @@ int ChooseCustomRefitShip_C20AF( int a1, int16_t *a2)
   dword_19FA20 = (int)(intptr_t)v10;
   for ( i = 0; i < (g_orion150 ? 6 : 5); ++i )   /* 1.50 C2138: 6 */
   {
-    if ( ships_197F9C[word_19FA26].design.size == *(_BYTE *)(99 * i + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 822) )
+    if ( ships_197F9C[word_19FA26].design.size == players_197F98[currentPlayer_19999C].blueprints[i].size )
       ++v3;
   }
   if ( !v3 )

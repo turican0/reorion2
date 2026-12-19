@@ -1334,7 +1334,7 @@ void sub_E57D0(int a1)
   int i; // ebx
 
   v2 = 0;
-  for ( i = 0; *(char *)((uint8_t*)colonies_192B18 + i) != a1; i += 361 )
+  for ( i = 0; colonies_192B18[i].owner != a1; ++i )
     ++v2;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE4F45 je epilog funkce */
 }
