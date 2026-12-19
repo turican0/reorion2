@@ -10451,7 +10451,7 @@ LABEL_112:
             continue;
           goto LABEL_25;
         }
-        if ( !*((_WORD *)a1 + 150) && !(uint8_t)sub_DF8C1((int)a1) )
+        if ( !*((_WORD *)a1 + 150) && !(uint8_t)IsColonyBlockaded_DF8C1((int)a1) )
         {
           v5 = word_1828AC[0];
           if ( (unsigned int)(v5 + 3) > 1 && v5 != -1 && v5 != -10 )

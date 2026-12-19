@@ -5463,7 +5463,7 @@ void sub_DD42A(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argument
 unsigned int sub_DD4FD(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_DD9F2(char *a1);
 int sub_DD9F2(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-char *sub_DDA36(int a1, int a2);
+char *FormatSignedFraction_DDA36(int a1, int a2);
 // plna signatura: int sub_DDAD4(int a1);
 extern int sub_DDAD4();
 // plna signatura: void sub_DDB25(char *a1, char *a2);
@@ -5500,8 +5500,8 @@ extern void sub_DF518();
 void sub_DF546(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_DF66F(int a1);
 extern void sub_DF66F();
-// plna signatura: int sub_DF8C1(int a1);
-extern int sub_DF8C1();
+// plna signatura: int IsColonyBlockaded_DF8C1(int a1);
+extern int IsColonyBlockaded_DF8C1();
 // plna signatura: void sub_DF8F0( int a1, char *a2, int a3);
 void sub_DF8F0( int a1, char *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_DFDC6(int a1, int a2, int a3);
@@ -5542,8 +5542,8 @@ extern int sub_E0D98();
 int GetBuildItemCost_E0DD6(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int GetCurrentBuildCost_E0F95(int a1);
 extern int GetCurrentBuildCost_E0F95();
-// plna signatura: int sub_E0FA4(int a1);
-extern int sub_E0FA4();
+// plna signatura: int CanCompleteBuildItem_E0FA4(int a1);
+extern int CanCompleteBuildItem_E0FA4();
 // plna signatura: void sub_E1002(char *a1, unsigned int a2, int a3);
 int sub_E1002(char *a1, unsigned int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty); wave 182: returns ebx */
 // plna signatura: int sub_E1085(int a1);
@@ -5646,8 +5646,8 @@ extern void sub_E4AB3();
 extern void sub_E4B5F();
 // plna signatura: _BOOL1 sub_E4CD2(int a1, int a2);
 extern _BOOL1 sub_E4CD2();
-// plna signatura: void sub_E4D06( int a1, int a2);
-extern void sub_E4D06();
+// plna signatura: void SubmitToPlayer_E4D06( int a1, int a2);
+extern void SubmitToPlayer_E4D06();
 // plna signatura: void sub_E4DC9();
 extern void sub_E4DC9();
 // plna signatura: int sub_E4E54();
@@ -5660,8 +5660,8 @@ void sub_E4F49(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argum
 extern int CountAlivePlayers_E502A();
 // plna signatura: int CountAliveHumans_E505E();
 extern int CountAliveHumans_E505E();
-// plna signatura: void CheckFleetsThreateningColonies_E5097();
-extern void CheckFleetsThreateningColonies_E5097();
+// plna signatura: void UpdateStarBlockades_E5097();
+extern void UpdateStarBlockades_E5097();
 // plna signatura: _BOOL1 sub_E5275(_BYTE *a1);
 _BOOL1 sub_E5275(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void UpdateStarSummary_E5296(_BYTE *a1);
@@ -12837,7 +12837,7 @@ char sub_DEE1B(char *a1, char *a2);
 void sub_DF518(int16_t a1);
 void sub_DF546(uint8_t *a1);
 void sub_DF66F(int a1);
-int sub_DF8C1(int a1);
+int IsColonyBlockaded_DF8C1(int a1);
 // void sub_DF8F0(int16_t a1, char *a2, int a3);
 int sub_DFDC6(int a1, int a2, int a3);
 int sub_DFE77(char *a1, int16_t a2, int16_t a3, int a4);
@@ -12858,7 +12858,7 @@ int8_t sub_E0C9B(int a1, int a2);
 int sub_E0D98(unsigned int a1, int16_t a2);
 int GetBuildItemCost_E0DD6(char *a1, int16_t a2);
 int GetCurrentBuildCost_E0F95(int a1);
-int sub_E0FA4(int a1);
+int CanCompleteBuildItem_E0FA4(int a1);
 int sub_E1002(char *a1, unsigned int a2, int a3);
 int sub_E1085(int a1);
 int sub_E109D(int16_t a1);
@@ -12910,14 +12910,14 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3);
 void sub_E4AB3(int16_t a1, int16_t a2, int16_t a3);
 void sub_E4B5F(int16_t a1, int16_t a2);
 _BOOL1 sub_E4CD2(int a1, int a2);
-void sub_E4D06(int16_t a1, int16_t a2);
+void SubmitToPlayer_E4D06(int16_t a1, int16_t a2);
 void sub_E4DC9();
 int sub_E4E54();
 char sub_E4EB3();
 // void sub_E4F49(int16_t *a1);
 int CountAlivePlayers_E502A();
 int CountAliveHumans_E505E();
-void CheckFleetsThreateningColonies_E5097();
+void UpdateStarBlockades_E5097();
 _BOOL1 sub_E5275(_BYTE *a1);
 void UpdateStarSummary_E5296(_BYTE *a1);
 int sub_E53CD(int a1);

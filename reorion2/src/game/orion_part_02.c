@@ -2585,7 +2585,7 @@ void sub_2670A()
                 }
                 else
                 {
-                  sub_E4D06(i, v8);
+                  SubmitToPlayer_E4D06(i, v8);
                   sub_233D2(i, v9);
                 }
               }

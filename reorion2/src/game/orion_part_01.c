@@ -3094,7 +3094,7 @@ int16_t ProcessTurn_136B3(
   v10 = RecalculateAllColonies_E2B31(v10, (uint16_t)a5);   /* 1376F */
   sub_E4F49(a5);   /* wave 181: asm order - after RecalculateAllColonies_E2B31, not after sub_10192B */
 LABEL_E5097:
-  CheckFleetsThreateningColonies_E5097();
+  UpdateStarBlockades_E5097();
   v11 = sub_FF212();
   RecalculateAllColonies_E2B31(v11, (uint16_t)a5);
   sub_10011B();
@@ -5452,7 +5452,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
             && !*(_BYTE *)((uint8_t*)players_197F98 + 3753 * i + 36)
             && sub_E4CD2(i, (uint8_t)byte_19A0DC) )
           {
-            sub_E4D06(i, (uint8_t)byte_19A0DC);
+            SubmitToPlayer_E4D06(i, (uint8_t)byte_19A0DC);
           }
         }
         sub_E4DC9();
@@ -9933,7 +9933,7 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
   if ( (int16_t)DiplomacyChoiceList_19DE8(1, (int)v5, 1, (int)v6) != -1 )
   {
     if ( sub_E4CD2(v4, v3) )
-      sub_E4D06(v4, v3);
+      SubmitToPlayer_E4D06(v4, v3);
     result = 1;   /* 1D18E mov esi, 1 */
     if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v3 + 40) == 100 )
     {

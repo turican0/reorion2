@@ -1741,7 +1741,7 @@ int sub_BDC18( int a1, int a2)
   if ( a2 != v4 )
     *(_WORD *)(v3 + 300) = 0;
   v6 = 361 * a1;
-  v7 = sub_E0FA4(v6 + (uint8_t*)colonies_192B18);
+  v7 = CanCompleteBuildItem_E0FA4(v6 + (uint8_t*)colonies_192B18);
   v8 = v7;
   v9 = v7;
   v10 = (uint8_t*)colonies_192B18;
@@ -1762,7 +1762,7 @@ int sub_BDC93( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 361 * a1;
-  result = sub_E0FA4(v1 + (uint8_t*)colonies_192B18);
+  result = CanCompleteBuildItem_E0FA4(v1 + (uint8_t*)colonies_192B18);
   if ( *(_WORD *)((uint8_t*)colonies_192B18 + v1 + 300) )
     return 1;
   if ( (int16_t)result == -1 )
