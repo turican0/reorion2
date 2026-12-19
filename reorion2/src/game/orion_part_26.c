@@ -3314,7 +3314,7 @@ int sub_1693B6()
 
 
 //----- (00169410) --------------------------------------------------------
-// PORT (vlna 79): jediny volajici (sub_1049B) v asm vola `sub_12479` PRIMO
+// PORT (vlna 79): jediny volajici (MainGameLoop_1049B) v asm vola `InitNewGame_12479` PRIMO
 // se sesti argumenty - tenhle wrapper je artefakt IDA v neprelozene oblasti
 // orion_part_26 (adresa 0x169410 v asm dumpu vubec neni). Zustava jen jako
 // zaslepka, aby se nezmenil seznam symbolu; nikdo ho uz nevola.
@@ -3325,7 +3325,7 @@ int sub_169410(int a1, int a2)
   GetGameFlagsTable_F4B81();
   return 0;
 }
-// 12479: using guessed type _DWORD sub_12479(_DWORD, _DWORD);
+// 12479: using guessed type _DWORD InitNewGame_12479(_DWORD, _DWORD);
 
 
 //----- (0016945B) --------------------------------------------------------

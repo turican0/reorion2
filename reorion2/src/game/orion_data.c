@@ -38,7 +38,7 @@ _UNKNOWN loc_70002; // weak
 _UNKNOWN loc_7C830; // weak
 _UNKNOWN loc_80000; // weak
 // VLNA 89c: NENI to retezec, ale tabulka CTYR int16_t (velikost hvezdneho
-// spritu podle urovne priblizeni, index = sub_79917()). asm 0x81C68:
+// spritu podle urovne priblizeni, index = GetMapZoomIndex_79917()). asm 0x81C68:
 //   text "UTF-16LE", 27h,'!!'   -> 27 00 21 00 21 00
 //   dw 18h                      -> 18 00
 // tedy 8 B = { 0x27, 0x21, 0x21, 0x18 } = { 39, 33, 33, 24 }, ktere
@@ -64,7 +64,7 @@ _UNKNOWN loc_BFFF4; // weak
    (mapovani soubor = cseg01 + 0x85654). Vsechny se INDEXUJI, takze
    zkraceni znamenalo cteni mimo pole. */
    /* velikost planety -> pocet (sub_DEE1B) */
-   /* obtiznost -> bonus (sub_E03F1, index byte_199CB0) */
+   /* obtiznost -> bonus (sub_E03F1, index difficulty_199CB0) */
    /* klima -> obyvatelnost v % (sub_E0A18, index 0..9) */
    /* sub_E3456 */
 _UNKNOWN loc_E0002; // weak
@@ -214,7 +214,7 @@ char a5[2] = "5"; // weak
    /* vlna 140: znacka u hvezdy - kolonie */
 // VLNA 89: 0x179E00 a 0x179E03 jsou DVA TRIBAJTOVE RETEZCE s ridicim kodem
 // 1Ah (prepnuti barvy textu): 1A '1' 00 a 1A '0' 00. V portu unk_179E00 uplne
-// chybel a unk_179E03 byl prazdny _UNKNOWN, takze sub_C26F4 predaval do
+// chybel a unk_179E03 byl prazdny _UNKNOWN, takze DrawEmpireSummary_C26F4 predaval do
 // sprintf %s ukazatel na neinicializovany bajt. Bajty z Orion2.exe.asm.
 wchar_t aFs[3] = L"fs "; // weak
 char a1[3] = "\x1B""1"; // weak
@@ -499,7 +499,7 @@ char IsTable[256] =
 char *off_17CF22 = "MULTIGM.LBX"; // weak
 // PORT (vlna 73): 17D1F9..17D218 je JEDNA souvisla 32bajtova tabulka - v asm
 // jdou byte_1751F9, byte_1751FA, byte_1751FB a byte_1751FC[29] tesne za sebou.
-// sub_5BD97 z ni cte jako byte_17D1F9[3*atribut + hodnota] cisla do popisu
+// DrawRaceSelectScreen_5BD97 z ni cte jako byte_17D1F9[3*atribut + hodnota] cisla do popisu
 // rasy; dokud byl byte_17D1F9 jen jeden nulovy bajt, vypisovaly se same nuly
 // (zmereno: "Ship Defense:0" misto "Ship Defense:+50").
 // byte_17D1FA/FB/FC jsou ted makra na offsety do teto tabulky.
@@ -551,8 +551,8 @@ char *off_17D5E4[20] =
   "XX"
 }; // weak
 // PORT (vlna 83): TABULKA POCTU PLANET, 10 radku (hod kostkou 1..10) krat
-// 6 typu hvezdy. V portu to byl JEDEN nulovy bajt, takze `sub_8C527` vracela
-// pro skoro kazdou hvezdu 0 planet, `sub_8E280` nemela co zapsat do pole
+// 6 typu hvezdy. V portu to byl JEDEN nulovy bajt, takze `RollStarPlanetCount_8C527` vracela
+// pro skoro kazdou hvezdu 0 planet, `AddRandomPlanet_8E280` nemela co zapsat do pole
 // satelitu a hra skoncila vlastni hlaskou "Found no satellites after 3_MIN
 // enforcement". Bajty vytazene z Debug/diss/Orion2.exe.lst
 // (0x17D680..0x17D6BB, dalsi symbol je byte_17D6BC).
@@ -564,26 +564,26 @@ char *off_17D5E4[20] =
 // polozky pojmenovala zvlast. Cteni indexu 8/9 pak v portu spadlo na
 // byte_17D826 (0x40), takze planeta[+11] vychazela az 64 misto 0..3.
    /* vlna 122: barevna rampa z obrazu hry */
-// PORT (vlna 59): pole nazvu v tabulce zaznamu po 23 bajtech. sub_5DF0A do
+// PORT (vlna 59): pole nazvu v tabulce zaznamu po 23 bajtech. LoadTechNames_5DF0A do
 // nej pise ukazatele na retezce z TECHNAME.LBX vyrazem
 // `*(int *)((char *)&dword_17D8ED + v4) = v7` pro v4 = 46, 69, ... 1909,
 // tedy skoro 2 kB ZA konec skalaru. Prepisovalo to sousedni globaly (mimo
 // jine `language_199CAE` = jazyk) - viz komentar u word_17D90E.
 // PORT (vlna 59): NENI to ctyrprvkove pole, ale ZACATEK tabulky zaznamu po
-// 23 bajtech - sub_5E1E3 do ni pise `*(int16_t *)((char *)&word_17D90E[v23]
+// 23 bajtech - InitTechTables_5E1E3 do ni pise `*(int16_t *)((char *)&word_17D90E[v23]
 // + 23 * techId) = v21`. V asm blok bezi od 0x17590E az k dalsimu skutecnemu
 // symbolu dword_17606C (jmena dword_175916 / byte_17591A / word_175998 uvnitr
 // jsou jen odkazy do jeho stredu), tedy 0x17E06C - 0x17D90E = 0x75E = 1886 B
 // = 23 * 82 zaznamu. Se ctyrmi prvky zapisy odchazely DALEKO za konec a
 // prepisovaly sousedni globaly - mimo jine `language_199CAE` (jazyk). Zmereno
-// kontrolnimi body: pred sub_5E1E3 je jazyk 0, po nem 81/108/110/112/244/252
+// kontrolnimi body: pred InitTechTables_5E1E3 je jazyk 0, po nem 81/108/110/112/244/252
 // (= hodnoty citace v21). Clamp `>= 6 -> 0` to vetsinou zamaskoval, ale kdyz
 // smeti padlo do 0..5, hra sahla po cizim jazyce a spadla na chybejicim
 // HISTRNGS.LBX / HFSTRNGS.LBX (asi 1 beh ze 6).
 // PORT (vlna 80): STROM TECHNOLOGII - JEDEN souvisly blok 0x17E06C..0x17EB3C
 // (13 B hlavicka + 212 zaznamu po 13 B). Do teto vlny byl v portu rozsekany na
 // sedm promennych a hlavne CELY VYNULOVANY - obsah se nikdy neprenesl. Kvuli
-// tomu `sub_5E1E3` nemel co zapsat do `word_17D90E` a `sub_5E55F` pak volal
+// tomu `InitTechTables_5E1E3` nemel co zapsat do `word_17D90E` a `sub_5E55F` pak volal
 // `Random_1247A0(0)` -> deleni nulou hned po vyberu barvy vlajky.
 //
 // Bajty vytazene z `Debug/diss/Orion2.exe.lst` (listing MA u kazdeho radku
@@ -591,10 +591,10 @@ char *off_17D5E4[20] =
 // id+slot jako `dd offset jpt_D01BF+0A8h` misto cisla - hodnota je adresa
 // toho navesti). Kontrola: pole +4 vyslo u vsech 212 zaznamu rovno jejich
 // poradi 0..211 a pole +6 (slot) je v rozsahu 0..74 s jedinou -1, presne jak
-// to `sub_5E1E3` ceka (`!= -1 && != 74`).
+// to `InitTechTables_5E1E3` ceka (`!= -1 && != 74`).
 //
 // Ukazatel na nazev (+0) je tu jen jako staticky placeholder 0x00170A04 -
-// za behu ho prepisuje `sub_5DF0A`. Na x64 se 8bajtovy ukazatel do
+// za behu ho prepisuje `LoadTechNames_5DF0A`. Na x64 se 8bajtovy ukazatel do
 // 13bajtoveho zaznamu nevejde, takze nazvy drzi dal samostatne
 // `off_17E079` / `off_17E0EE` / `off_17E7F0` / `off_17EA60` (stejne rozbite
 // jako pred touhle vlnou - viz PROGRESS.md, vlna 80).
@@ -604,17 +604,17 @@ char *off_17D5E4[20] =
 // techBlk_17E06C (orion_common.h).
 // VLNA 89d: 0x17EB2A je zacatek tabulky 19bajtovych zaznamu technologii;
 // na +0 kazdeho zaznamu je CTYRBAJTOVY ukazatel na nazev, ktery za behu plni
-// sub_5DF0A (orion_part_04.c) smyckou `for (j = 0; j != 931; ...) j += 19`,
+// LoadTechNames_5DF0A (orion_part_04.c) smyckou `for (j = 0; j != 931; ...) j += 19`,
 // tedy 49 zaznamu od dword_17EB2A. Ctenari ale indexuji od off_17EB3D, coz je
 // 0x17EB2A + 19, tedy zaznam c. 1. V originale je to jeden souvisly blok,
 // v portu to byly DVA ruzne objekty - ctenari dostavali smeti (zmereno: do
-// %s v sub_C3111 sel ukazatel -1 a hra padla uvnitr sprintf).
+// %s v DrawColoniesRow_C3111 sel ukazatel -1 a hra padla uvnitr sprintf).
 // Na x64 se 8bajtovy ukazatel do 19bajtoveho kroku nevejde, takze stejne jako
 // u nazvu technologii (vlna 80) a velikosti lodi (vlna 81) drzime ukazatele
 // v POSTRANNIM poli. Index = bajtovy offset od &off_17EB3D deleny 19, plus 1.
 char *techName_17EB2A[64]; // weak
 // PORT (wave 23): Hex-Rays declared word_17EB43/17EEE6/17F63E/17F6A7/17F80D/
-// 17FDF2/17FE76/17FFE8 as single int16 scalars, but sub_5E1E3 (and several
+// 17FDF2/17FE76/17FFE8 as single int16 scalars, but InitTechTables_5E1E3 (and several
 // other functions in orion_part_04.c) index them via raw byte-offset casts
 // `*(int16_t*)((char*)&word_X + STRIDE*i)` with STRIDE 15-59 and i up to ~45 -
 // i.e. each is really the head of a multi-record lookup table. The 1-element
@@ -636,15 +636,15 @@ char *techName_17EB2A[64]; // weak
 #define OFF_PRAZDNY64  OFF_PRAZDNY8, OFF_PRAZDNY8, OFF_PRAZDNY8, OFF_PRAZDNY8, \
                        OFF_PRAZDNY8, OFF_PRAZDNY8, OFF_PRAZDNY8, OFF_PRAZDNY8
 /* wave 182: the arrays are gone - the names are read from dseg
-   (WEAPON_NAME in orion_common.h); sub_5DF0A does write them. */
+   (WEAPON_NAME in orion_common.h); LoadTechNames_5DF0A does write them. */
 // PORT (vlna 81): NAZVY VELIKOSTI LODI. V originale jsou to dva 4bajtove
 // ukazatele UVNITR 36bajtoveho zaznamu (+0 a +4, zaznamy 1..9), ktere za behu
-// plni `sub_5DF0A` z retezcoveho blobu. Na x64 ma ukazatel 8 B, takze
+// plni `LoadTechNames_5DF0A` z retezcoveho blobu. Na x64 ma ukazatel 8 B, takze
 // - zapis `*(_UNKNOWN **)((char *)&off_180014 + i4 + 2) = v35` prepisoval
 //   navic 4 sousedni bajty zaznamu a
 // - cteni `*(&off_18003A + 9 * i)` se posouvalo po 8 B misto po 36 B a mimo
 //   objekt `off_18003A` (ktery je v portu samostatna promenna).
-// Dusledek: `sub_57871` volal `strcpy` z adresy 0xC8 a hra padla hned po
+// Dusledek: `InitShipDesign_57871` volal `strcpy` z adresy 0xC8 a hra padla hned po
 // dokonceni generovani vesmiru (zmereno: SEH 0xC0000005, cteni z 0xC8).
 // Reseni: ukazatele se drzi v postrannich polich, krok 36 B tim odpada.
 // Zapisove smycky i vsech 15 ctecich mist jsou prepsana na indexy.
@@ -668,13 +668,13 @@ char *off_182278 = "OFFICER.LBX"; // weak
    /* vlna 122: barevna rampa z obrazu hry */
    /* vlna 136: barevna rampa fontu z obrazu hry */
 /* PORT (vlna 125): v originale je tohle JEDNA souvisla tabulka - `word_17A2B8 dw 0`
-   a hned za ni `word_17A2BA[32]`. `sub_9BF70` indexuje OBE cislem radku:
+   a hned za ni `word_17A2BA[32]`. `DrawPlanetsListRow_9BF70` indexuje OBE cislem radku:
    `word_1822B8[v69]` je horni okraj radku (+39) a `word_1822BA[v69]` spodni,
    takze prvek i+1 prvni tabulky musi byt prvek i te druhe. V portu bylo
    `word_1822B8[] = { 0 }`, tedy JEDNOPRVKOVE pole - uz radek 1 cetl mimo a
    vsechny radky na obrazovce PLANETS se kreslily na stejne y.
    Zmereno zespoda: sonda na `PrintCentered_1210FD` v dosboxu i v portu vede do
-   `sub_9BF70`, y radku vychazi z teto tabulky. */
+   `DrawPlanetsListRow_9BF70`, y radku vychazi z teto tabulky. */
 /* word_1822BA je druhy prvek te same tabulky - viz orion_common.h */
 char *off_1822FA = "PLNTSUM.LBX"; // weak
 /* PORT (vlna 127): v originale jsou to DVA nezavisle 16bitove priznaky
@@ -687,7 +687,7 @@ char *off_1822FA = "PLNTSUM.LBX"; // weak
 char *off_182314 = "SCORE.LBX"; // weak
 // PORT (vlna 58): NENI to sesti bajtovy retezec, ale TABULKA 10 jmen po 20
 // bajtech (jen prvni je predvyplnene "Moise", zbytek je v originale nulovy).
-// sub_9F540 (Hall of Fame) do ni indexuje `&aMoise[20 * idx]` pro idx az 8 a
+// ResetHallOfFame_9F540 (Hall of Fame) do ni indexuje `&aMoise[20 * idx]` pro idx az 8 a
 // dela mezi sloty `strcpy` - s [6] to cetlo a PSALO daleko za konec.
 // Velikost overena vzdalenosti k dalsimu symbolu v asm
 // (aMoise -> byte_1823E0 = 200 bajtu = 10 * 20).
@@ -702,7 +702,7 @@ char *off_182314 = "SCORE.LBX"; // weak
    byte_1823E1..E9 jsou ted makra do nej (orion_common.h). */
    /* vlna 122: barevna rampa z obrazu hry */
 /* PORT (vlna 121): SEST BAREVNYCH RAMP TEXTU byla kazda jen JEDEN nulovy bajt.
-   `SetFontStyle_120BB5`/`sub_120CCB` z nich kopiruji 8 B do `fontColors1_1B3E88` (a odtud se
+   `SetFontStyle_120BB5`/`SetFontStyleShadow_120CCB` z nich kopiruji 8 B do `fontColors1_1B3E88` (a odtud se
    po stinovem pruchodu obnovuje `byte_1B3E7C`), takze VSECHEN text kresleny
    pres ne mel barvu 0 = cernou na cernem podkladu - "prazdne" spodni panely
    na COLONIES. Obsah je primo z obrazu hry (Orion2.exe.asm, cseg01:0017AC26
@@ -764,7 +764,7 @@ uint8_t *off_183B0E[4] = { unk_183938, unk_1839AC, unk_183A16, unk_183A6E }; // 
 /* PORT (vlna 122): datovy blok obrazovky INFO. V portu z nej byly same
    jednobajtove/ctyrbajtove pahyly:
      - `unk_183B1E/26/2E/3E` jsou OSMIBAJTOVE BAREVNE RAMPY (jdou do
-       `SetFontStyle_120BB5`/`sub_120D79`, ktere z nich ctou 8 B),
+       `SetFontStyle_120BB5`/`SetFontStyleOutline_120D79`, ktere z nich ctou 8 B),
      - `off_183B77` a `off_183BCB` jsou TABULKY SEDMI CTYRBAJTOVYCH UKAZATELU
        (asm: `dd offset unk_17BB46` a dalsich sest), ne jeden ukazatel;
        `sub_107214` je indexuje `(char *)&off_183B77 + 4*i`, takze uz prvek 1
@@ -777,7 +777,7 @@ char *off_183B77[7] = { unk_183B46, unk_183B4D, unk_183B54, unk_183B5B,
 char *off_183BCB[7] = { unk_183B93, unk_183B9B, unk_183BA3, unk_183BAB,
                         unk_183BB3, unk_183BBB, unk_183BC3 };
 /* vlna 129: v obraze hry je souvisla tabulka peti dvojic (x, y) pro tlacitka
-   na obrazovce INFO (sub_106CAC): 15 32 15 4D 15 66 15 80 15 9A. IDA ji
+   na obrazovce INFO (InfoScreen_106CAC): 15 32 15 4D 15 66 15 80 15 9A. IDA ji
    rozsekala na jednoprvkovy byte_183C27 a byte_183C28[9], takze
    `byte_183C27[2*i]` (x) cetlo mimo pole - tlacitka mela x 21, 40, 8, 26, 27
    misto petkrat 21. byte_183C28 je proto uz jen makro na +1 (orion_common.h).
@@ -791,7 +791,7 @@ char *off_183BCB[7] = { unk_183B93, unk_183B9B, unk_183BA3, unk_183BAB,
 /* vlna 123: zaznam ma 17 B, ne 16 - posledni bajt (0xB0) chybel */
 /* vlna 123: DVA zaznamy po 17 B, dseg02:0017BD73 */
 // wave 179: row tables of the first INFO descriptor (block_183E15 +8/+12/+16),
-// measured with DUMPMEM at the entry of sub_106CAC. IDA shows the first dword
+// measured with DUMPMEM at the entry of InfoScreen_106CAC. IDA shows the first dword
 // of off_183DC9 as `dd offset unk_1B8000`, but the game holds 0x001B0000 there:
 // no relocation, just the words 0 and 27.
    /* vlna 122: barevna rampa z obrazu hry */
@@ -1261,17 +1261,17 @@ void *dword_190298[48]; // weak
 // PORT (vlna 73): tri souvisle bloky, ktere IDA rozdelila na skalary.
 // Rozvrzeni z asm: 18A190 + 4*31 = 18A20C (dword_19220C je prvek 31),
 // 18A210..18A224 je sest dwordu a 18A228..18A244 osm dwordu (vsechny je
-// plni sub_CE0E5 za sebou retezci 623..628 a 636..643).
+// plni InitEStringTables_CE0E5 za sebou retezci 623..628 a 636..643).
 // Plnici smycka pro dword_192190 v sub_1D6DE jde do 32, takze zapis
 // posledniho prvku koncil mimo pole; dword_192228 se indexuje typem
 // vlady rasy (0..7) a mel jen jeden prvek - to shodilo strcpy v
-// sub_5BD97 pri vypisu popisu rasy.
+// DrawRaceSelectScreen_5BD97 pri vypisu popisu rasy.
 // PORT (vlna 58): 0x192630..0x192680 je JEDNA souvisla tabulka 20
-// ukazatelu na retezce; sub_CE0E5 ji plni po sobe jdoucimi zapisy
-// (asm sub_CE0E5+1BD az +2CB) a ctenari do ni indexuji jak pres
+// ukazatelu na retezce; InitEStringTables_CE0E5 ji plni po sobe jdoucimi zapisy
+// (asm InitEStringTables_CE0E5+1BD az +2CB) a ctenari do ni indexuji jak pres
 // dword_192630[i], tak pres dword_192644[i] (= offset 5). IDA ji
 // rozsekala na 20 samostatnych globalu, takze v portu vracelo
-// dword_192630[i] pro i>0 nulu -> strcpy z NULL v sub_9F540
+// dword_192630[i] pro i>0 nulu -> strcpy z NULL v ResetHallOfFame_9F540
 // (pad HALL OF FAME). Ostatni jmena jsou makra v orion_common.h.
 uint8_t* colonies_192B18; // weak
 /* vlna 154: drzi UKAZATEL z alokatoru (asm cseg01:00072A7B `mov dword_18AB24, eax`),
@@ -1285,7 +1285,7 @@ PoolMemType* dword_192EF4; // weak
 // zacinala o 2 B pozdeji). Je to 5 ZAZNAMU PO 28 B = 140 B
 // (0x192FDC..0x193067) - `sub_797DD` dela `memset(word_192FDC, 0, 140)` a
 // ulozena hra `fread(word_192FDC, 28, 5, ...)`. Jako jednoprvkove pole to
-// pretekalo a v portu pritom prepsalo horni pulku `dword_192FD8`
+// pretekalo a v portu pritom prepsalo horni pulku `stardate_192FD8`
 // (hvezdne datum), takze se na mape zobrazovalo -3053.-6 misto 3500.0
 // (0x88B8 = 35000, po prepsani 0xFFFF88B8 = -30536).
 /* vlna 88: makro do word_192FDC (+2 B) - viz vyse */
@@ -1347,10 +1347,10 @@ uint8_t* dword_193178; // weak
    a sub_A3BC4 nenakreslila ikonu flotily v pohledu na soustavu (LEADERS). */
 // PORT (vlna 86): SEZNAM LODI - 500 zaznamu po 5 B (0x1975D4..0x197F97,
 // dalsi symbol je players_197F98). Zaznam: int16 id planety, int16 dalsi
-// v seznamu, byte priznak. Kod indexuje pres `(char *)&word_1975D4 + 5*i`
+// v seznamu, byte priznak. Kod indexuje pres `(char *)&shipList_1975D4 + 5*i`
 // a `byte_1975D8[5*i]`. V portu byly prvni dva symboly SKALARY, takze cteni
 // pro i > 0 slo mimo a hra hlasila vlastni kontrolou
-// "Memory Corruption! val == ..., ship_id == ..." (sub_77FF5, ktera prave
+// "Memory Corruption! val == ..., ship_id == ..." (GetShipOwner_77FF5, ktera prave
 // overuje rozsah 0..499).
 uint8_t* players_197F98; // weak
 uint8_t* ships_197F9C; // weak
@@ -1358,7 +1358,7 @@ uint8_t* ships_197F9C; // weak
 // bajt + ctyri int16. Port sam to prozrazuje: `memset(&unk_197FBC, 0, 4500)`
 // v orion_part_05.c. Kod indexuje pres `(char *)&word_197FC3 + 9 * i`.
 // IDA pojmenovala jen pet poli PRVNIHO zaznamu a zbytek nechala jako
-// nepojmenovane bajty, takze cteni pro i > 0 slo mimo - pad v sub_77FF5
+// nepojmenovane bajty, takze cteni pro i > 0 slo mimo - pad v GetShipOwner_77FF5
 // pri otevirani panelu flotily. Stejny vzor jako blk_1975D4 (vlna 86).
 PoolMemHeader* dword_19916C; // weak
 // PORT (vlna 85): pet po sobe jdoucich int16 (0x1992C0..0x1992C9), ktere
@@ -1387,7 +1387,7 @@ TypeSaveSlotInfo_199699 saveSlotInfo_199699[11];   /* vlna 111: 11 slotu (0..10)
    pole a zbyle ctyri jako samostatne skalary, takze `byte_199EC2[velikost]`
    cetlo pro velikost>0 mimo pole a planeta se v pohledu na soustavu kreslila
    posunuta. byte_199EC3..EC6 jsou ted makra do nej. */
-/* vlna 135: 0x199EC7..0x199ED0 je JEDEN devitibajtovy blok - sub_86188 ho
+/* vlna 135: 0x199EC7..0x199ED0 je JEDEN devitibajtovy blok - MainScreen_86188 ho
    maze jednim `memset(&word_199EC7, -1, 9)`. IDA z nej udelala pet
    samostatnych symbolu, takze v portu memset prepisoval sedm bajtu
    v sousednim objektu (naposledy byte_199EC2 - odsazeni stredu spritu
@@ -1410,7 +1410,7 @@ uint8_t* dword_19A00C; // weak
 int (*dword_19B568)(void); // weak
 // PORT (vlna 73): 19B688..19B68F je osmibajtova barevna rampa pisma
 // (v asm byte_193688/89/8A a pak `align 10h` az k dword_193690).
-// sub_5A3BC ji plni smyckou az do indexu 7, takze jako jednobajtovy
+// CustomRaceScreen_5A3BC ji plni smyckou az do indexu 7, takze jako jednobajtovy
 // symbol koncil zapis mimo a nadpisy na obrazovce vlastnosti rasy se
 // kreslily sedive misto zelene.
 // PORT (vlna 74): 19B6A8..19B707 je JEDNA oblast 48 wordu. `sub_5AAD4`
@@ -1425,17 +1425,17 @@ int (*dword_19B568)(void); // weak
 // PORT (vlna 73): obe pole maji 14 prvku, ne 13. IDA odstepila posledni prvek
 // jako samostatny symbol (dword_19B7D8 = dword_19B7A4[13], dword_19B810 =
 // dword_19B7DC[13]) - v asm je 1937A4 + 52 = 1937D8 a 1937DC + 52 = 193810.
-// Plnici smycka v sub_5BC74 jde do 14, takze zapis indexu 13 koncil mimo pole
+// Plnici smycka v LoadRacePresets_5BC74 jde do 14, takze zapis indexu 13 koncil mimo pole
 // a tlacitko CUSTOM nemelo obrazek (na obrazovce vyberu rasy chybelo).
-// PORT (vlna 67): pole ma 14 prvku, ne 3. sub_5C510 ho na dvou mistech nuluje
+// PORT (vlna 67): pole ma 14 prvku, ne 3. RaceSelectScreen_5C510 ho na dvou mistech nuluje
 // smyckou pres indexy 0..13 (asm: `mov word_193820[ebx*2], 0 / cmp ax, 0Eh`),
 // takze blok je 0x19B820..0x19B83C. IDA ho orezala na 3 prvky, protoze na
 // 0x19B826 nasla dalsi jmeno - to je ale prvek [3] tehoz pole; a `unk_19B83A`
-// je prvek [13] (kurzor, predava se jako `&unk_19B83A` do sub_11523B).
+// je prvek [13] (kurzor, predava se jako `&unk_19B83A` do AddToggleButtonField_11523B).
 // S tremi prvky zapis pretekl a chytil ho az RangeChecks pri ACCEPT v NEW GAME.
 // PORT (vlna 75): 19B85C..19B86B je 16bajtovy buffer (v asm `unk_19385C`
 // nasledovany 15 db az k dword_19386C) - jmeno naposledy ulozene vlastni
-// rasy. `sub_5BC74` do nej dela `fread(..., 15, 1, ...)`; jako jednobajtovy
+// rasy. `LoadRacePresets_5BC74` do nej dela `fread(..., 15, 1, ...)`; jako jednobajtovy
 // _UNKNOWN to prepsalo sousedni promenne, mimo jine `word_19B85A` (index
 // zvyraznene rasy), a hra pak sahla na neexistujici polozku RACESEL.LBX.
 // Projevi se to az kdyz existuje LASTRACE.RAC.
@@ -1469,23 +1469,23 @@ int (*dword_19BED8)(void); // weak
 // bylo poskozene. Rozlozeni: +0 magic, +2 jmena 10x20, +202 skore 10x2,
 // +222 rasa 10x2, +242 obtiznost 10x1, +252 nazev rasy 10x20.
 // PORT (vlna 58): ctyri nazvy obtiznosti po 15 B lezi za sebou a
-// sub_9EE43 do nich indexuje `&unk_19C7C6 + 15 * idx`. `unk_19C7C6` byl
+// DrawHallOfFameScreen_9EE43 do nich indexuje `&unk_19C7C6 + 15 * idx`. `unk_19C7C6` byl
 // pritom v portu SAMOSTATNY jednobajtovy _UNKNOWN (stejna past jako
 // unk_1AE5D4 ve vlne 54: dve jmena IDA pro tutez adresu), takze treti
 // sloupec tabulky zustaval prazdny. Souvisly blok + makra nize.
 // Poznamka: `idx` muze byt 0..4 (v12 % 5), pate slovo uz v originale
 // zasahuje do nasledujiciho symbolu - proto 75 B, aby to nebylo UB.
-// vlna 58: PATY slot tabulky obtiznosti (sub_9F286 do nej dela
+// vlna 58: PATY slot tabulky obtiznosti (HallOfFameScreen_9F286 do nej dela
 // `strcpy(word_19C802, GetEString_CDF5C(328))`), lezi tesne za byte_19C7F3 -
 // proto je ted makro do bloku byte_19C7C6, ne samostatne pole.
 int (*dword_19D358)(void); // weak
 int (*dword_19FA1C)(void); // weak
 // VLNA 89e: seznam zobrazenych kolonii ma DESET prvku, ne devet. Smycky
-// v sub_C3D34 pracuji s indexy 0..9 (`do { word_1A0534[v2] = -1; } while (v1
+// v DrawColoniesScreen_C3D34 pracuji s indexy 0..9 (`do { word_1A0534[v2] = -1; } while (v1
 // < 10)` i `if (word_1A0534[v3] != -1) ... while (++v3 < 10)`), a prvek 9 lezi
 // presne na 0x1A0546, coz je `word_1A0546` (asm: word_198534 + 2*9 =
 // word_198546). Jako [9] + samostatny skalar zapisovala clear-smycka mimo pole
-// a `word_1A0546` nikdy nedostalo -1, ktere na nej sub_C4562 testuje.
+// a `word_1A0546` nikdy nedostalo -1, ktere na nej ColoniesScreen_C4562 testuje.
 uint8_t *dword_1A08B0; // weak  /* vlna 89: skutecny ukazatel, viz orion_common.h */
 int (*dword_1A08F0)(void); // weak
 // PORT (vlna 58): 0x1A09FE az 0x1A0C40 je JEDNO pole zaznamu po 23 bajtech
@@ -1511,16 +1511,16 @@ int (*dword_1A11BC)(void); // weak
 // dword_1A1260 je ted makro do colorBlock_1A125C (vlna 66).
 // PORT (wave 24): Hex-Rays declared this as a single-byte placeholder
 // (`_UNKNOWN` = `char`), but LoadEStrings_CDF65 (orion_part_13.c) reads the
-// localized "estrings.lbx" record DIRECTLY into it via sub_126C91's mode-3
+// localized "estrings.lbx" record DIRECTLY into it via LbxLoadRecordsTo_126C91's mode-3
 // path (destination buffer supplied by the caller, no fresh allocation) with
 // an explicit 21000-byte size argument at every one of its 6 call sites (one
 // per language). A 1-byte buffer receiving an LBX record up to ~21000 bytes
 // overflowed massively into whatever followed it in BSS - traced empirically
 // (checkpoint bisection) to flipping byte_19A005 from 1 to 0 mid-write,
-// which in turn made the main menu (sub_816F2) skip its one-time init
+// which in turn made the main menu (MainMenuScreen_816F2) skip its one-time init
 // (sub_81ABE, which sets dword_19C08C) and read that global uninitialized ->
 // crash in FlicDraw_12A478. Almost certainly also corrupts other neighbors in a
-// real build (dword_1A6578, dword_1A6B38, ... - the very buffers LoadEStrings_CDF65
+// real build (eStrings_1A6578, dword_1A6B38, ... - the very buffers LoadEStrings_CDF65
 // itself sets up right after this call). Sized to the 21000 the call sites
 // already specify.
 // PORT (wave 23): Hex-Rays sized this at 368 (the gap to the next BSS symbol

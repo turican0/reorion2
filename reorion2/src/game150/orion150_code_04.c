@@ -73,14 +73,14 @@ int sub_1E36DD(int a1, int a2, int a3)
 char sub_1E36F1(int a1, int a2, int a3)
 {
   a2 = (int16_t)a2;
-  return sub_FF799(a1, a2, a3);
+  return CalcFleetTravel_FF799(a1, a2, a3);
 }
 
 //----- (001E3705) --------------------------------------------------------
 int sub_1E3705(int a1, int a2, int a3)
 {
   a3 = (int16_t)a3;
-  return sub_7A25F(a1, a2, a3);
+  return ShowMessageByType_7A25F(a1, a2, a3);
 }
 
 //----- (001E3719) --------------------------------------------------------
@@ -371,7 +371,7 @@ int sub_1E395F(int a1, int a2, int a3)
   int result; // eax
 
   a3 = (int16_t)a3;
-  result = sub_7A25F(a1, a2, a3);
+  result = ShowMessageByType_7A25F(a1, a2, a3);
   if ( (_BYTE)result )
     return sub_1FD613(*(uint16_t *)byte_1E3951, -1);
   return result;
@@ -416,7 +416,7 @@ char sub_1E39CC(int a1, int a2)
   if ( algn_1E39AB )
   {
     algn_1E39AB = 0;
-    return sub_944A3(a1, a1);
+    return UnassignLeader_944A3(a1, a1);
   }
   return result;
 }
@@ -436,24 +436,24 @@ int sub_1E3A0A(int a1, int a2, int a3)
     *v4++ = 0;
     --v3;
   }
-  if ( byte_199CB4 != 1 || byte_199F3A <= 1 )
+  if ( byte_199CB4 != 1 || gameMode_199F3A <= 1 )
     a2 = ((int)(intptr_t)(ecode + 0x39FE));
   return sub_980DB_131(a1, a2, a3);
 }
 // 199CB4: using guessed type char byte_199CB4;
-// 199F3A: using guessed type char byte_199F3A;
+// 199F3A: using guessed type char gameMode_199F3A;
 // 1E39F8: using guessed type int dword_1E39F8[4];
 
 //----- (001E3A3A) --------------------------------------------------------
 void sub_1E3A3A(int a1, int a2, int a3)
 {
   a3 = (int16_t)a3;
-  if ( byte_199CB4 != 1 || byte_199F3A <= 1 )
+  if ( byte_199CB4 != 1 || gameMode_199F3A <= 1 )
     a2 = ((int)(intptr_t)(ecode + 0x39FE));
   sub_98282_131(a1, a2, a3);
 }
 // 199CB4: using guessed type char byte_199CB4;
-// 199F3A: using guessed type char byte_199F3A;
+// 199F3A: using guessed type char gameMode_199F3A;
 
 //----- (001E3A57) --------------------------------------------------------
 int sub_1E3A57(int a1, int a2, int a3)
@@ -470,7 +470,7 @@ int sub_1E3A6B(_WORD *a1, int a2, int a3)
 {
   int16_t v3; // dx
 
-  if ( byte_199CB4 != 1 || byte_199F3A <= 1 )
+  if ( byte_199CB4 != 1 || gameMode_199F3A <= 1 )
   {
     for ( *(_BYTE *)(a2 - 4) = 0; *(uint8_t *)(a2 - 4) <= 2u; ++*(_BYTE *)(a2 - 4) )
     {
@@ -479,10 +479,10 @@ int sub_1E3A6B(_WORD *a1, int a2, int a3)
         *(_WORD *)(a3 + 2 * (int16_t)(*a1)++) = v3;
     }
   }
-  return sub_8A4C4();
+  return UpdateStarDisplayOwners_8A4C4();
 }
 // 199CB4: using guessed type char byte_199CB4;
-// 199F3A: using guessed type char byte_199F3A;
+// 199F3A: using guessed type char gameMode_199F3A;
 
 //----- (001E3AAD) --------------------------------------------------------
 void sub_1E3AAD(int a1, int a2, int a3)
@@ -954,7 +954,7 @@ int sub_1E3DB6(int a1, int a2)
   int result; // eax
 
   a1 = (int16_t)a1;
-  result = sub_103CAF(a1, a2);
+  result = MeasureTextHeightAlt_103CAF(a1, a2);
   if ( (int16_t)result > 374 )
     return 374;
   return result;
@@ -1156,7 +1156,7 @@ void sub_1E3EC4(int a1, int a2, int a3, int a4, int a5, int a6)
         / 100;
   if ( !*(_WORD *)(a4 - 8) )
     JUMPOUT(0x293BC);
-  v13 = sub_5679E(dword_19988E);
+  v13 = GetBestShield_5679E(dword_19988E);
   sub_1E407B(v13, v10, v11, a4, v11, v12);
 }
 // 29344: control flows out of bounds to 293BC
@@ -1431,7 +1431,7 @@ int sub_1E415C(int a1, int a2)
   if ( *(_BYTE *)&unk_23F0B3 )
     return (uint8_t)sub_77C78(a1, *(_WORD *)(a2 - 24));
   else
-    return sub_5680D(a1);
+    return GetBestComputer_5680D(a1);
 }
 
 //----- (001E4178) --------------------------------------------------------
@@ -1441,7 +1441,7 @@ int sub_1E4178(int a1, int a2)
   if ( *(_BYTE *)&unk_23F0B2 )
     return (uint8_t)sub_77CF4(a1, *(_WORD *)(a2 - 24));
   else
-    return sub_5679E(a1);
+    return GetBestShield_5679E(a1);
 }
 
 //----- (001E4194) --------------------------------------------------------
@@ -1457,9 +1457,9 @@ void sub_1E419C(int a1)
   char i; // dl
 
   a1 = (int16_t)a1;
-  v2 = sub_8C527(a1);
+  v2 = RollStarPlanetCount_8C527(a1);
   for ( i = 0; i < v2; ++i )
-    sub_8E280_131(a1);
+    AddRandomPlanet_8E280_131(a1);
 }
 
 //----- (001E41B8) --------------------------------------------------------
@@ -1468,17 +1468,17 @@ char sub_1E41B8()
   char v0; // al
 
   do
-    v0 = sub_8C807((uint8_t)byte_199CB3);
+    v0 = RollStarColor_8C807((uint8_t)galaxyAge_199CB3);
   while ( v0 >= 6 );
   return v0 + 1;
 }
-// 199CB3: using guessed type char byte_199CB3;
+// 199CB3: using guessed type char galaxyAge_199CB3;
 
 //----- (001E41CB) --------------------------------------------------------
 int sub_1E41CB(int result, int a2, int a3)
 {
   a3 = (int16_t)a3;
-  if ( !(uint16_t)sub_792A9(a3) )
+  if ( !(uint16_t)IsNormalStar_792A9(a3) )
   {
     *(_BYTE *)(a2 + result + 22) = sub_1E41B8() - 1;
     sub_1E419C(a3);
@@ -1594,7 +1594,7 @@ void sub_1E4234(int a1, int a2)
   int16_t v2; // ax
 
   a2 = (int16_t)a2;
-  v2 = (uint8_t)(sub_79B2D(a2));
+  v2 = (uint8_t)(CountStarPlanets_79B2D(a2));
   *(_DWORD *)(a1 - 16) = v2;
   if ( *(int16_t *)(a1 - 16) >= 2 )
     JUMPOUT(0x7C320);
@@ -1621,7 +1621,7 @@ void sub_1E4247(int a1, int a2)
   v5 = ((int)(intptr_t)stars_19306C) + *(_DWORD *)(a1 - 12) + 2 * v2;
   if ( *(int16_t *)(v5 + 74) == -1 )
   {
-    sub_7C3C4(a2, numPlanets_1999A2, v3, 0);
+    CreatePlanetAtOrbit_7C3C4(a2, numPlanets_1999A2, v3, 0);
     ++numPlanets_1999A2;
   }
   else
@@ -1631,7 +1631,7 @@ void sub_1E4247(int a1, int a2)
     v7 = ((int)(intptr_t)planets_1930D4) + 17 * numPlanets_1999A2;
     *(_BYTE *)(v7 + 4) = 3;
     *(_BYTE *)(v7 + 3) = v4;
-    sub_8C5D7(a2);
+    GeneratePlanetAttributes_8C5D7(a2);
     numPlanets_1999A2 = v6;
   }
   ++*(_DWORD *)(a1 - 4);
@@ -1672,7 +1672,7 @@ void sub_1E4253(int a1, int a2, int a3, int a4)
     v7 = ((int)(intptr_t)stars_19306C) + *(_DWORD *)(a3 - 12) + 2 * v4;
     if ( *(int16_t *)(v7 + 74) == -1 )
     {
-      sub_7C3C4(a4, numPlanets_1999A2, v5, 0);
+      CreatePlanetAtOrbit_7C3C4(a4, numPlanets_1999A2, v5, 0);
       ++numPlanets_1999A2;
     }
     else
@@ -1682,7 +1682,7 @@ void sub_1E4253(int a1, int a2, int a3, int a4)
       v9 = ((int)(intptr_t)planets_1930D4) + 17 * numPlanets_1999A2;
       *(_BYTE *)(v9 + 4) = 3;
       *(_BYTE *)(v9 + 3) = v6;
-      sub_8C5D7(a4);
+      GeneratePlanetAttributes_8C5D7(a4);
       numPlanets_1999A2 = v8;
     }
     ++*(_DWORD *)(a3 - 4);
@@ -1721,7 +1721,7 @@ int sub_1E4282(int result)
 //----- (001E42BC) --------------------------------------------------------
 int sub_1E42BC()
 {
-  return *(uint16_t *)(2 * (uint8_t)sub_5685F(*(uint8_t *)(combatUnits_192864 + 32)) + ((int)(intptr_t)(eseg + 0x13CB4)));
+  return *(uint16_t *)(2 * (uint8_t)GetBestArmor_5685F(*(uint8_t *)(combatUnits_192864 + 32)) + ((int)(intptr_t)(eseg + 0x13CB4)));
 }
 
 //----- (001E42D6) --------------------------------------------------------
@@ -2285,9 +2285,9 @@ LABEL_12:
         v12 = v11 + ((int)(intptr_t)ships_197F9C);
         if ( *(int16_t *)(v11 + ((int)(intptr_t)ships_197F9C) + 101) >= 500
           && *(int16_t *)(v12 + 101) < 1500
-          && (uint16_t)sub_78E07(*(int16_t *)(v12 + 101)) != (_WORD)dword_19999A )
+          && (uint16_t)DecodeShipLocation_78E07(*(int16_t *)(v12 + 101)) != (_WORD)dword_19999A )
         {
-          v13 = sub_78E07(*(int16_t *)(v11 + ((int)(intptr_t)ships_197F9C) + 101));
+          v13 = DecodeShipLocation_78E07(*(int16_t *)(v11 + ((int)(intptr_t)ships_197F9C) + 101));
           GetStarMapPosition_85B93(v13, (_WORD *)(a3 - 20), (_WORD *)(a3 - 8));
           sub_A0A5C(a5, (_WORD *)(a3 - 24), (int16_t *)(a3 - 16));
           if ( v8 || a2 )
@@ -2306,7 +2306,7 @@ LABEL_12:
           if ( *(int16_t *)(v14 + 101) >= 500 && *(int16_t *)(v14 + 101) < 1000 )
           {
             v15 = *(_WORD *)(a3 - 24);
-            v16 = sub_79917();
+            v16 = GetMapZoomIndex_79917();
             sub_A13B0(word_1906C2[6 * a5], v16, v15, 0);
           }
         }
@@ -2316,11 +2316,11 @@ LABEL_12:
       v5 = 12 * a5;
       a4 = sub_78889(a5);
       LOWORD(v5) = *(int16_t *)((char *)((int)(intptr_t)word_1906C2) + v5);
-      v6 = sub_77FF5(a4);
+      v6 = GetShipOwner_77FF5(a4);
       *(_DWORD *)(a3 - 12) = v5;
       a2 = v6 != HIWORD(dword_19999A);
-      v7 = sub_77FF5(a4) == HIWORD(dword_19999A)
-        && (uint16_t)sub_78E07(*(int16_t *)(((int)(intptr_t)ships_197F9C) + 129 * a4 + 101)) != (_WORD)dword_19999A;
+      v7 = GetShipOwner_77FF5(a4) == HIWORD(dword_19999A)
+        && (uint16_t)DecodeShipLocation_78E07(*(int16_t *)(((int)(intptr_t)ships_197F9C) + 129 * a4 + 101)) != (_WORD)dword_19999A;
       *(_BYTE *)(a3 - 4) = v7;
     }
     while ( !a2 || !*(_BYTE *)(((int)(intptr_t)ships_197F9C) + 129 * a4 + 100) );
@@ -2342,7 +2342,7 @@ int sub_1E4561(int a1, int a2, int a3)
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
   Print_1212B3(a1, a2, a3);
-  return sub_120CCB(3, ((int)(intptr_t)(dseg + 0xA7AD)));
+  return SetFontStyleShadow_120CCB(3, ((int)(intptr_t)(dseg + 0xA7AD)));
 }
 
 //----- (001E4576) --------------------------------------------------------
@@ -2459,7 +2459,7 @@ void sub_1E469C(int a1, int a2, int a3)
   v10 = *(int16_t *)((char *)v7 + 293);
   LOWORD(v10) = v7[150] + v10;
   v21 = v8;
-  v20 = sub_E0F95((int)v7);
+  v20 = GetCurrentBuildCost_E0F95((int)v7);
   v19 = sub_1E7E53();
   if ( a3 < 0 )
     v3 = a2_1;

@@ -139,7 +139,7 @@ int sub_11A92E(
   v14 = a2;
   v15 = a3;
   v16 = a4;
-  if ( numFields_1B3E0E > word_18447E )
+  if ( numFields_1B3E0E > maxFields_18447E )
   {
     sprintf(v12, "Maximum number of button fields exceeded (%d)", *(int *)((char *)&dword_18447A + 2) >> 16);
     ExitWithMessage_126487(v12, a2);
@@ -170,7 +170,7 @@ int sub_11A92E(
 }
 // 1265F2: using guessed type _DWORD sprintf(_DWORD, char *, ...);
 // 18447A: using guessed type int dword_18447A;
-// 18447E: using guessed type int16_t word_18447E;
+// 18447E: using guessed type int16_t maxFields_18447E;
 // 184480: using guessed type _UNKNOWN *fields_184480;
 // 1B3E0A: using guessed type int dword_1B3E0A;
 // 1B3E0E: using guessed type int16_t numFields_1B3E0E;
@@ -298,7 +298,7 @@ int sub_11ADB4(int a1, int a2)
 {
   int v2; // eax
 
-  if ( numFields_1B3E0E >= word_18447E )
+  if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aYouExceededThe, a2);
   memset((char *)fields_184480 + 55 * numFields_1B3E0E, 0, 55);
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = -1;
@@ -316,7 +316,7 @@ int sub_11ADB4(int a1, int a2)
 }
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
 // 14432F: using guessed type int strlen(_DWORD);
-// 18447E: using guessed type int16_t word_18447E;
+// 18447E: using guessed type int16_t maxFields_18447E;
 // 184480: using guessed type _UNKNOWN *fields_184480;
 // 1844DC: using guessed type int16_t word_1844DC;
 // 1B3E0A: using guessed type int dword_1B3E0A;
@@ -716,7 +716,7 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
   // portu je `off_1845D4` samostatny OSMIbajtovy ukazatel, takze se cetla
   // jeho horni pulka (= 0) a orezavaci vetev se NIKDY nepouzila.
   // Zmereno v dosboxu (SAVE10.GAM pres CONTINUE, DUMPMEM 0x452044 pred a po
-  // volani PrintRight_1210B7(639, 0, "Stardate: 3500.0") v sub_84555): original ten
+  // volani PrintRight_1210B7(639, 0, "Stardate: 3500.0") v DrawMainScreenView_84555): original ten
   // text opravdu kresli, ale do framebufferu nezapise ANI JEDEN pixel -
   // sub_122309 ho zahodi uz na vstupni podmince (y=0 lezi nad orezem 22..421).
   if ( clippingEnabled_1845D8 == 1 )
@@ -731,16 +731,16 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
     if ( a2 > (int16_t)dword_1BBA52 )
       return -1000;
   }
-  if ( numFields_1B3E0E >= word_18447E )
+  if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, (uint16_t)a2);
-  sub_114FBA(a1, v8, a3, a4, a5, a6);
+  InitPictureField_114FBA(a1, v8, a3, a4, a5, a6);
   v6 = (char *)fields_184480 + 55 * numFields_1B3E0E;
   *((_WORD *)v6 + 4) = 0;
   LOWORD(v6) = ++numFields_1B3E0E;
   return (int)(v6 - 1);
 }
 // 11C3C5: could not find valid save-restore pair for ebx
-// 18447E: using guessed type int16_t word_18447E;
+// 18447E: using guessed type int16_t maxFields_18447E;
 // 184480: using guessed type _UNKNOWN *fields_184480;
 // 1845D4: using guessed type char *off_1845D4;
 // 1B3E0A: using guessed type int dword_1B3E0A;
@@ -750,7 +750,7 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
 
 
 //----- (0011C4C1) --------------------------------------------------------
-int sub_11C4C1( int a1, int a2, int a3,
+int RunListMenu_11C4C1( int a1, int a2, int a3,
         int a4,
         _BYTE *a5,
         int a6,
@@ -1405,7 +1405,7 @@ LABEL_167:
       {
         if ( v15 == -1 )
         {
-          sub_120CCB(
+          SetFontStyleShadow_120CCB(
             HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 8)),
             *(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 12));
           goto LABEL_135;
@@ -2174,7 +2174,7 @@ LABEL_46:
             {
               if ( v7 == -1 )
               {
-                sub_120CCB(
+                SetFontStyleShadow_120CCB(
                   HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
                   *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
                 SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 20));
@@ -2261,7 +2261,7 @@ LABEL_84:
                 *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
               goto LABEL_85;
             }
-            sub_120CCB(
+            SetFontStyleShadow_120CCB(
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
               *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
           }
@@ -2567,7 +2567,7 @@ int16_t sub_120705(int a1, int a2)
     byte_1B3E7C[i] = byte_1844EC[2 * a2];
   }
   word_1B3EA0 = word_1B43A8[a1];
-  word_1B3E86 = 0;
+  fontEffect_1B3E86 = 0;
   word_1B3EA4 = word_1B43C8[a1];
   fontCharSpacing_1B3EA6 = word_1B43B8[a1];
   HIWORD(fontHeight_1B3E82) = word_1B3EA0;
@@ -2582,7 +2582,7 @@ int16_t sub_120705(int a1, int a2)
   return result;
 }
 // 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 // 1B3EA0: using guessed type int16_t word_1B3EA0;
 // 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
 // 1B3EA4: using guessed type int16_t word_1B3EA4;
@@ -2611,7 +2611,7 @@ int16_t sub_120940(int a1, int a2)
   }
   word_1B3EA0 = word_1B43A8[a1];
   HIWORD(fontHeight_1B3E82) = word_1B43A8[a1];
-  word_1B3E86 = 0;
+  fontEffect_1B3E86 = 0;
   word_1B3EA4 = word_1B43C8[a1];
   fontCharSpacing_1B3EA6 = word_1B43B8[a1];
   result = word_1B3EA4 + HIWORD(fontHeight_1B3E82);
@@ -2625,7 +2625,7 @@ int16_t sub_120940(int a1, int a2)
   return result;
 }
 // 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 // 1B3EA0: using guessed type int16_t word_1B3EA0;
 // 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
 // 1B3EA4: using guessed type int16_t word_1B3EA4;
@@ -2669,7 +2669,7 @@ int SetFontStyle_120BB5(int a1, int a2)
   HIWORD(fontIndex_1B61E4) = a1;
   word_1B3EA0 = word_1B43A8[a1];
   HIWORD(fontHeight_1B3E82) = word_1B43A8[a1];
-  word_1B3E86 = 0;
+  fontEffect_1B3E86 = 0;
   word_1B3EA4 = word_1B43C8[a1];
   fontCharSpacing_1B3EA6 = word_1B43B8[a1];
   fontLineSpacing_1B3EA2 = word_1B3EA4 + HIWORD(fontHeight_1B3E82);
@@ -2689,7 +2689,7 @@ int SetFontStyle_120BB5(int a1, int a2)
 }
 // 13F35A: using guessed type int memcpy(_DWORD, _DWORD, _DWORD);
 // 1B3E82: using guessed type int fontHeight_1B3E82;
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 // 1B3EA0: using guessed type int16_t word_1B3EA0;
 // 1B3EA2: using guessed type int16_t fontLineSpacing_1B3EA2;
 // 1B3EA4: using guessed type int16_t word_1B3EA4;
@@ -2703,15 +2703,15 @@ int SetFontStyle_120BB5(int a1, int a2)
 
 
 //----- (00120CCB) --------------------------------------------------------
-int sub_120CCB( int a1, int a2)
+int SetFontStyleShadow_120CCB( int a1, int a2)
 {
   int result; // eax
 
   result = SetFontStyle_120BB5(a1, a2);
-  word_1B3E86 = 1;
+  fontEffect_1B3E86 = 1;
   return result;
 }
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120D05) --------------------------------------------------------
@@ -2720,22 +2720,22 @@ int sub_120D05( int a1, int a2)
   int result; // eax
 
   result = SetFontStyle_120BB5(a1, a2);
-  word_1B3E86 = 2;
+  fontEffect_1B3E86 = 2;
   return result;
 }
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120D79) --------------------------------------------------------
-int sub_120D79( int a1, int a2)
+int SetFontStyleOutline_120D79( int a1, int a2)
 {
   int result; // eax
 
   result = SetFontStyle_120BB5(a1, a2);
-  word_1B3E86 = 4;
+  fontEffect_1B3E86 = 4;
   return result;
 }
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120DB3) --------------------------------------------------------
@@ -2744,14 +2744,14 @@ int sub_120DB3( int a1, int a2)
   int result; // eax
 
   result = SetFontStyle_120BB5(a1, a2);
-  word_1B3E86 = 5;
+  fontEffect_1B3E86 = 5;
   return result;
 }
-// 1B3E86: using guessed type int16_t word_1B3E86;
+// 1B3E86: using guessed type int16_t fontEffect_1B3E86;
 
 
 //----- (00120DED) --------------------------------------------------------
-int sub_120DED( int a1, int a2)
+int SetFontEffectColors_120DED( int a1, int a2)
 {
   int result; // eax
 
@@ -2887,7 +2887,7 @@ int PrintCentered_1210FD( int a1, int a2, int a3)
 
 
 //----- (00121153) --------------------------------------------------------
-int sub_121153(int a1, int a2, int a3, int a4)
+int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
 {
   _BYTE v5[12]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+Ch] [ebp-10h]
@@ -3297,10 +3297,10 @@ int16_t sub_121C24(int a1, int a2, int a3, int a4)
   v13 = fontIndex_1B61E4 >> 16;
   v12 = (int16_t)fontIndex_1B61E4;
   sub_120705(dword_1B61E8 >> 16, 15);
-  sub_121F7B(v9, v6, v8);
+  DebugPrintAt_121F7B(v9, v6, v8);
   v11 = ((int16_t)GetStringWidth_12066F(v8) + 2) / 10;
   itoa(v7, v5, 10, a4);
-  sub_121F7B(v11 + v9 + 1, v6, (int)v5);
+  DebugPrintAt_121F7B(v11 + v9 + 1, v6, (int)v5);
   return sub_120705(v13, v12);
 }
 // 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
@@ -3310,9 +3310,9 @@ int16_t sub_121C24(int a1, int a2, int a3, int a4)
 
 
 //----- (00121CE5) --------------------------------------------------------
-int16_t sub_121CE5( int a1, int a2, int a3)
+int16_t DebugPrint_121CE5( int a1, int a2, int a3)
 {
-  return sub_121F7B(a1, a2, a3);
+  return DebugPrintAt_121F7B(a1, a2, a3);
 }
 
 
@@ -3328,7 +3328,7 @@ int16_t sub_121D19(int a1, int a2, int a3, int a4)
   v8 = a2;
   v7 = a3;
   itoa(a3, v5, 10, a4);
-  return sub_121F7B(v6, v8, (int)v5);
+  return DebugPrintAt_121F7B(v6, v8, (int)v5);
 }
 // 1288C0: using guessed type int itoa(_DWORD, _DWORD, _DWORD, _DWORD);
 
@@ -3397,7 +3397,7 @@ int sub_121E85(int a1, int a2, unsigned int a3)
 
 
 //----- (00121F7B) --------------------------------------------------------
-int16_t sub_121F7B( int a1, int a2, int a3)
+int16_t DebugPrintAt_121F7B( int a1, int a2, int a3)
 {
   int16_t result; // ax
   int v4; // ecx
@@ -4213,7 +4213,7 @@ int sub_1231B1(
           //     mov al, byte ptr (dword_1ABE78+3)[eax]
           // tedy adresa 0x1ABE78 + 3 + k, v C jmenech 0x1B3E7B + k, coz je
           // `byte_1B3E7C[k - 1]` = OSMIPRVKOVA TABULKA BAREV FONTU (plni ji
-          // PrintToBitmapDisplay_122AAB z word_18450E/word_18450C, resp. sub_120D79).
+          // PrintToBitmapDisplay_122AAB z word_18450E/word_18450C, resp. SetFontStyleOutline_120D79).
           // `dword_1B3E78` je ale v portu SAMOSTATNY globál, ne soused
           // prekryvoveho bloku fontBlock_1B3E7C, takze se barva cetla ze
           // smeti za nim - glyfy vychazely jako "rozsypany cas".
@@ -4891,7 +4891,7 @@ unsigned int Random_1247A0(unsigned int a1)
 
 
 /* Wave 183: main game structures for the record / replay state check
-   (port_rec.cpp) - what the save writer sub_1049B stores. */
+   (port_rec.cpp) - what the save writer MainGameLoop_1049B stores. */
 void PortRec_GameRegions(const uint8_t *ptr[10], uint32_t size[10])
 {
   static const uint32_t sz[10] = { 361 * 250, 17 * 360, 113 * 72, 59 * 67, 3753 * 8, 129 * 500, 950, 1800, 9 * 36, 0x10 };
@@ -5259,7 +5259,7 @@ int TogglePages_124ECB()
     v0 = ((int(*)())(void*)dword_1B920C)();
     dword_1B9210(v0);
   }
-  sub_131F7B();
+  ApplyPaletteChanges_131F7B();
   sub_1239E0();
   if ( dword_1BBA28 == 3 )
   {
@@ -6070,7 +6070,7 @@ _DWORD *LbxReloadNextRecords_126C37(int a1, int a2, int a3, unsigned int a4, uns
 
 
 //----- (00126C91) --------------------------------------------------------
-_DWORD *sub_126C91(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxLoadRecordsTo_126C91(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 3, a4, a5, a6);
 }

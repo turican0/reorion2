@@ -145,8 +145,8 @@ void sub_14852C(int x, int y, int a2)
          klesne na nulu, a `v4` se zmensuje vyhradne tady - o `rc`. Kdyz prijde
          vadny sprite (typicky same nuly, tj. neinicializovane okno), je v6==0
          i rc==0, smycka nedela zadny pokrok a proces zamrzne. Zmereno na RACES:
-         hlidac ukazal zaseknuti presne tady, retez sub_1049B -> sub_10ACBA ->
-         sub_10C8E0 -> sub_10CFD7 -> FlicDraw_12A478. Nahlasit a skoncit je lepsi nez
+         hlidac ukazal zaseknuti presne tady, retez MainGameLoop_1049B -> RacesScreen_10ACBA ->
+         DrawRacesScreen_10C8E0 -> sub_10CFD7 -> FlicDraw_12A478. Nahlasit a skoncit je lepsi nez
          viset - a hlaska rovnou rekne, ktery sprite je spatne. */
       if ( !rc )
       {

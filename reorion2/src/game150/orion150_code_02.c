@@ -5,7 +5,7 @@
 //----- (001E1144) --------------------------------------------------------
 void sub_1E1144(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-  sub_12479_131(a1, a2, a3, a4, a5, a6);
+  InitNewGame_12479_131(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (001E1164) --------------------------------------------------------
@@ -36,11 +36,11 @@ void sub_1E116C(int a1, int a2, int a3, int a4, int a5)
     v6 = 0;
     if ( (*(_BYTE *)(v5 + 42) & 2) != 0 )
     {
-      v6 = 15 * ((int16_t)sub_94951(*(_DWORD *)(a4 + 114)) + 1);
+      v6 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(*(_DWORD *)(a4 + 114)) + 1);
     }
     else if ( (*(_BYTE *)(v5 + 42) & 1) != 0 )
     {
-      v6 = 10 * ((int16_t)sub_94951(*(_DWORD *)(a4 + 114)) + 1);
+      v6 = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(*(_DWORD *)(a4 + 114)) + 1);
     }
     *(_DWORD *)(a4 + 126) = 100;
     a3 -= a3 * v6 / *(_DWORD *)(a4 + 126);
@@ -430,7 +430,7 @@ int sub_1E14CC(int a1, int a2, int a3, int a4, int a5)
 int sub_1E14FF(int a1, int a2, int a3)
 {
   a1 = (int16_t)a1;
-  return sub_49ED1(a1, a2, a3);
+  return GetCombatUnitSize_49ED1(a1, a2, a3);
 }
 
 //----- (001E1513) --------------------------------------------------------
@@ -516,7 +516,7 @@ int sub_1E157B(int a1, int a2, int a3, int a4)
   }
   else if ( byte_199CB4 == 1 )
   {
-    *(_DWORD *)(a4 - 12) += *(int16_t *)(36 * *(char *)(a3 + 16) + ((int)(intptr_t)(dseg + 0x8036))) + 10 * (sub_56726(a1) - 1);
+    *(_DWORD *)(a4 - 12) += *(int16_t *)(36 * *(char *)(a3 + 16) + ((int)(intptr_t)(dseg + 0x8036))) + 10 * (GetBestDrive_56726(a1) - 1);
   }
   else if ( *(_BYTE *)(a2 + 3753 * a1 + 2236) )
   {
@@ -565,8 +565,8 @@ void sub_1E15E6(int a1, int a2, int a3)
   v3 = 129 * *(int16_t *)(313 * a3 + combatUnits_192864 + 30);
   v4 = *(int16_t *)(v3 + ((int)(intptr_t)ships_197F9C) + 116);
   if ( v4 > -1 )
-    sub_944A3(v4, v3);
-  sub_A163A(*(int16_t *)(313 * a3 + combatUnits_192864 + 30), 313 * a3);
+    UnassignLeader_944A3(v4, v3);
+  DestroyShip_A163A(*(int16_t *)(313 * a3 + combatUnits_192864 + 30), 313 * a3);
   JUMPOUT(0x4B94B);
 }
 // 4B8D1: control flows out of bounds to 4B94B
@@ -743,14 +743,14 @@ int sub_1E16C4(int a1)
 
   result = sub_CD435_131(a1);
   byte_23FF6E[1] = 0;
-  if ( byte_199CB1 == 9 )
+  if ( optNumPlayers_199CB1 == 9 )
   {
-    byte_199CB1 = 8;
+    optNumPlayers_199CB1 = 8;
     byte_23FF6E[1] = 1;
   }
   return result;
 }
-// 199CB1: using guessed type char byte_199CB1;
+// 199CB1: using guessed type char optNumPlayers_199CB1;
 // 23FF6E: using guessed type _BYTE byte_23FF6E[112];
 
 //----- (001E16F3) --------------------------------------------------------
@@ -869,7 +869,7 @@ LABEL_50:
 LABEL_51:
   if ( *(_BYTE *)(((int)(intptr_t)players_197F98) + 3753 * *v20 + 40) != 100 )
   {
-    v14 = *((char *)((int)(intptr_t)dword_DD4D4) + (uint8_t)byte_199CB0 + 3);
+    v14 = *((char *)((int)(intptr_t)dword_DD4D4) + (uint8_t)difficulty_199CB0 + 3);
     *(_DWORD *)(a3 - 646) = v14;
     *(_DWORD *)(a3 - 46) += v14;
   }
@@ -966,7 +966,7 @@ LABEL_51:
 // 1E1730: variable 'v21' is possibly undefined
 // DD4D4: using guessed type int dword_DD4D4[2];
 // 129C70: using guessed type int memset(_DWORD, _DWORD, _DWORD);
-// 199CB0: using guessed type char byte_199CB0;
+// 199CB0: using guessed type char difficulty_199CB0;
 
 //----- (001E1741) --------------------------------------------------------
 int sub_1E1741(int a1, int a2, int a3)
@@ -1058,12 +1058,12 @@ int sub_1E179E(int a1, int a2)
     {
       v2 = combatUnits_192864 + 313 * (int16_t)dword_1998F8;
       a1 = *(uint8_t *)(v2 + 34);
-      sub_49D09(*(uint8_t *)(v2 + 33), a1);
+      CenterCombatView_49D09(*(uint8_t *)(v2 + 33), a1);
     }
     sub_465D0();
     sub_46CC8(dword_1998F8, a1);
     v3 = (int16_t)(0);
-    sub_2C601(v3, a1);
+    RedrawCombatScreen_2C601(v3, a1);
     v4 = 313 * (int16_t)dword_1998F8;
     if ( *(uint8_t *)(combatUnits_192864 + v4 + 32) == (_WORD)dword_1998AC )
       LOWORD(v4) = dword_192B10;
@@ -1080,7 +1080,7 @@ int sub_1E179E(int a1, int a2)
       if ( *(uint8_t *)(combatUnits_192864 + 313 * (int16_t)dword_1998F8 + 32) == HIWORD(dword_19999A) )
       {
         LOWORD(dword_1998C4) = dword_199906;
-        sub_F6816(*(int16_t *)(3753 * SHIWORD(dword_199906) + ((int)(intptr_t)players_197F98) + 43), 1003, (int)&dword_1998C4, 2u);
+        NetSendMessage_F6816(*(int16_t *)(3753 * SHIWORD(dword_199906) + ((int)(intptr_t)players_197F98) + 43), 1003, (int)&dword_1998C4, 2u);
       }
       v4 = sub_3FBFE(1);
     }
@@ -1145,7 +1145,7 @@ uint64_t sub_1E17F8(uint64_t a1, int a2, int a3)
   *(_BYTE *)(a3 + a1 + 64) = 4;
   *(_BYTE *)(a3 + a1 + 66) = -1;
   v4 = sub_1E180F(a1, a2, a3);
-  sub_2C601(v4, SHIDWORD(v4));
+  RedrawCombatScreen_2C601(v4, SHIDWORD(v4));
   return v4;
 }
 
@@ -1391,12 +1391,12 @@ void sub_1E193B(int a1, int a2, int a3, int a4, int a5, int a6)
             }
             else
             {
-              sub_941C6(*(_DWORD *)(a4 - 52), a2);
+              DetachLeader_941C6(*(_DWORD *)(a4 - 52), a2);
             }
           }
           else
           {
-            sub_944A3(*(_DWORD *)(a4 - 52), a2);
+            UnassignLeader_944A3(*(_DWORD *)(a4 - 52), a2);
           }
         }
       }
@@ -1554,9 +1554,9 @@ LABEL_42:
         if ( !*(_WORD *)(a4 - 4) )
         {
           if ( *(_WORD *)(a4 - 8) == 1 )
-            sub_944A3(*(int16_t *)(a4 + 2 * *(int16_t *)(a4 - 24) - 84), a2);
+            UnassignLeader_944A3(*(int16_t *)(a4 + 2 * *(int16_t *)(a4 - 24) - 84), a2);
           else
-            sub_941C6(*(int16_t *)(a4 + 2 * *(int16_t *)(a4 - 24) - 84), a2);
+            DetachLeader_941C6(*(int16_t *)(a4 + 2 * *(int16_t *)(a4 - 24) - 84), a2);
         }
       }
     }
@@ -1586,7 +1586,7 @@ void sub_1E1971(int a1, int a2, int a3)
     *(_DWORD *)&algn_1E1932[1] = a1;
     *(int *)((char *)&dword_1E1934 + 3) = a2;
   }
-  sub_145EA(a1, a2, a3);
+  RemoveColonyBuilding_145EA(a1, a2, a3);
 }
 // 1E1932: using guessed type _BYTE algn_1E1932[2];
 // 1E1934: using guessed type int dword_1E1934;
@@ -1611,11 +1611,11 @@ char sub_1E19B1(int a1, int a2, int a3, int a4)
   if ( *(_BYTE *)&unk_23F0E3 == 1 )
   {
     v5 = a1;
-    sub_56586(a1, a2);
+    CreateOutpostShipDesign_56586(a1, a2);
     sub_AF7B4(a4, 5, a3);
     a1 = v5;
   }
-  return sub_564CD(a1, a2);
+  return CreateColonyShipDesign_564CD(a1, a2);
 }
 
 //----- (001E19D3) --------------------------------------------------------
@@ -1941,7 +1941,7 @@ void sub_1E1C33(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
       }
       else
       {
-        sub_49ED1(a2, a5 - 4, a5 - 24);
+        GetCombatUnitSize_49ED1(a2, a5 - 4, a5 - 24);
         HIWORD(v8) = HIWORD(combatUnits_192864);
         v9 = combatUnits_192864 + 313 * a2;
         LOWORD(v8) = *(uint8_t *)(v9 + 33);
@@ -1982,7 +1982,7 @@ LABEL_21:
       if ( *(_WORD *)(a5 - 28) )
       {
         v16 = SetPageOff_124D41();
-        v17 = sub_2F4EE();
+        v17 = CombatAnimationTick_2F4EE();
         TogglePagesWithAudio_1077D(v17, SHIDWORD(v17), a4, a3);
       }
       JUMPOUT(0x450FB);
@@ -1993,7 +1993,7 @@ LABEL_21:
 }
 // 450B8: control flows out of bounds to 450FB
 // 4509A: control flows out of bounds to 44ED8
-// 2F4EE: using guessed type int64_t sub_2F4EE();
+// 2F4EE: using guessed type int64_t CombatAnimationTick_2F4EE();
 // 17D853: using guessed type int dword_17D853;
 // 19988E: using guessed type int dword_19988E;
 // 1E1C32: using guessed type char byte_1E1C32;
@@ -2068,7 +2068,7 @@ void sub_1E1C76(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
     }
     else
     {
-      sub_49ED1(a2, a5 - 4, a5 - 24);
+      GetCombatUnitSize_49ED1(a2, a5 - 4, a5 - 24);
       HIWORD(v6) = HIWORD(combatUnits_192864);
       v7 = combatUnits_192864 + 313 * a2;
       LOWORD(v6) = *(uint8_t *)(v7 + 33);
@@ -2108,7 +2108,7 @@ void sub_1E1C76(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
   if ( *(_WORD *)(a5 - 28) )
   {
     v14 = SetPageOff_124D41();
-    v15 = sub_2F4EE();
+    v15 = CombatAnimationTick_2F4EE();
     TogglePagesWithAudio_1077D(v15, SHIDWORD(v15), a4, a3);
   }
   for ( i = 0; ; ++i )
@@ -2126,7 +2126,7 @@ void sub_1E1C76(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
 }
 // 4509A: control flows out of bounds to 44ED8
 // 450FF: control flows out of bounds to 44EB6
-// 2F4EE: using guessed type int64_t sub_2F4EE();
+// 2F4EE: using guessed type int64_t CombatAnimationTick_2F4EE();
 // 1E1B04: using guessed type char byte_1E1B04;
 
 //----- (001E1CB2) --------------------------------------------------------
@@ -2191,7 +2191,7 @@ void sub_1E1CD2(int a1, int a2, int a3, int a4, int a5)
         v10 = a5;
         v11 = 313 * a5;
         v12 = a4 - 4;
-        sub_49ED1(v10, a4 - 4, a4 - 24);
+        GetCombatUnitSize_49ED1(v10, a4 - 4, a4 - 24);
         v13 = combatUnits_192864;
         LOWORD(v12) = *(uint8_t *)(v11 + combatUnits_192864 + 33);
         *(_DWORD *)(a4 - 4) += 20 * v12;
@@ -2829,7 +2829,7 @@ void sub_1E21BF(int a1, int a2, int a3, int a4)
       ShowTitledMessage_A5EB2(a3 - 102, a3 - 682);
   }
   v4 = sub_112C96(a4, 10);
-  sub_2C601(v4, 10);
+  RedrawCombatScreen_2C601(v4, 10);
   JUMPOUT(0x38309);
 }
 // 38304: control flows out of bounds to 38309
@@ -2844,7 +2844,7 @@ int sub_1E21E5(int a1, int a2, int a3)
   a3 = (int16_t)a3;
   sub_3891E(a1);
   v4 = sub_4588C(a3);
-  sub_2C601(v4, a2);
+  RedrawCombatScreen_2C601(v4, a2);
   return v4;
 }
 

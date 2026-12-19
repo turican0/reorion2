@@ -23,7 +23,7 @@ uint8_t *Hook150_Eseg(uint32_t addr);
 /* a byte of the game code 1.50 rewrites at run time (an immediate operand): from the ccode image,
    the 1.31 value without the patch */
 int Hook150_CodeByte(uint32_t addr, int value131);
-/* 1E33D1: word_19990E = sub_74F51(word_192248[word_1999D8]), word_199960 = -1 (after sub_82DFF) */
+/* 1E33D1: word_19990E = sub_74F51(word_192248[word_1999D8]), selectedStar_199960 = -1 (after sub_82DFF) */
 void Hook150_1E33D1(void);
 /* text of the draw calls: NULL / "" -> "", one letter -> lower case (sub_1E02A2, 1E02CE, 1E028A, 1E02E6,
    1E02FE). No effect, so not wired: 1E0276 (AddHotKey_114C72) and 1E02BA (AddCircleField_1146FD) drop the result,
@@ -38,10 +38,10 @@ char sub_6F11C_131(int a1);
 int sub_E0B4F_131(int16_t *a1, int a2);
 int sub_E0C1D_131(char *a1, int a2);
 int GetLeaderLevel_93D4B_131(int a1, int a2);
-int16_t sub_E938C_131(int a1, int a2, int a3, int a4, uint8_t *a5, int a6);
+int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, uint8_t *a5, int a6);
 int sub_6E1A0_131(int a1, int *a2);
 char sub_34454_131(int a1, uint16_t *a2, uint16_t *a3);
-int16_t sub_B1E19_131(int a1, int a2);
+int16_t RemoveBuildQueueItem_B1E19_131(int a1, int a2);
 int sub_3E095_131(unsigned int a1, int a2, int a3, int a4);
 char sub_11BE4_131(void);
 int16_t sub_56BFA_131(int a1);
@@ -70,7 +70,7 @@ int16_t sub_82DFF_131(int16_t *a1, int16_t *a2, int a3);
 void sub_FC470_131(int a1, int a2, int a3, int a4);
 int sub_47939_131(int a1, int a2, int a3, int a4, int a29, int a30, int a31);
 _BOOL1 sub_132646_131(int a1, int a2, int a3);
-int16_t sub_8E280_131(int a1);
+int16_t AddRandomPlanet_8E280_131(int a1);
 char sub_C4343_131(int16_t *a1, int16_t *a2, int a3);
 void sub_ECBF7_131(int a1, int a2);
 void sub_EAAA1_131(int a1, int a2, int a3);
@@ -79,7 +79,7 @@ void sub_E4B5F_131(int a1, int a2);
 void sub_C2E4D_131(void);
 char sub_BA5DA_131(int a1, int a2, int a3);
 int sub_B094C_131(void);
-void sub_8BC39_131(int a1);
+void TrimPlanets_8BC39_131(int a1);
 void sub_85FF2_131(int a1);
 void sub_7B631_131(void);
 char sub_79AE8_131(int a1);
@@ -92,18 +92,18 @@ void sub_44EA4_131(int a1);
 int sub_3E7A9_131(int a1, uint16_t *a2);
 int sub_35C3A_131(int result);
 int sub_35821_131(int a1, int a2, int a3, int a4);
-void sub_10DC12_131(int a1, int a2, int a3, int16_t *a4);
+void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4);
 char sub_1088A0_131(int a1, int a2, unsigned int a3);
 int sub_3CD21_131(unsigned int a1, int a2, int a3);
 void sub_A432F_131(int a1, int a2, int a3, uint16_t *a4, uint16_t *a5, uint16_t *a6, uint16_t *a7, int a8);
-int sub_5C510_131(int base, int16_t *a1);
-void sub_12479_131(int a1, int a2, int a3, int a4, int a5, int a6);
+int RaceSelectScreen_5C510_131(int base, int16_t *a1);
+void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6);
 int sub_D108B_131(int a1, int a2, int a3);
 int16_t sub_92E72_131(void);
 int sub_5AEF4_131(void);
-void sub_B2542_131(int16_t *a1, int16_t *a2, int a3);
-void sub_97A66_131(int a1);
-int16_t sub_82809_131(int a1, char *a2);
+void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3);
+void RollLeaderOffer_97A66_131(int a1);
+int16_t ApplyCheatCode_82809_131(int a1, char *a2);
 void sub_E36DF_131(char *a1, int a2);
 char *sub_E3616_131(char *result);
 _BOOL1 sub_EB9C8_131(int a1, int a2, int a3);
@@ -315,9 +315,9 @@ void Hook150_1EA783(void);
 void Hook150_1E4282(int ax);
 int Hook150_1E300F(int off);
 void Hook150_1E2A62(int value, int tech);
-/* 1318A sub_13174: call sub_5E1E3 -> sub_1E0622 (the tech table rebuilt with byte 1E0621 set) */
+/* 1318A sub_13174: call InitTechTables_5E1E3 -> sub_1E0622 (the tech table rebuilt with byte 1E0621 set) */
 void sub_1E0622(int a1, int a2, int a3, int a4);
-/* 5E3EE sub_5E1E3: call sub_5DF0A -> sub_1E0638 (RACESTUF.LBX only while byte 1E0621 is set) */
+/* 5E3EE InitTechTables_5E1E3: call LoadTechNames_5DF0A -> sub_1E0638 (RACESTUF.LBX only while byte 1E0621 is set) */
 int Hook150_1E0638(void);
 
 #ifdef __cplusplus

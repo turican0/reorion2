@@ -179,7 +179,7 @@ static int PollKeyPressLive(void)
     // ohlasilo preruseni. Obdoba prikazu SENDKEY v dosbox-x z vlny 53 -
     // synteticky vstup pres SetCursorPos/mouse_event se do SDL okna
     // nedostane, takze bez tohohle nejde projit menu automatizovane.
-    // Zkratky hlavniho menu (sub_816F2, porovnava ASCII v `v7`):
+    // Zkratky hlavniho menu (MainMenuScreen_816F2, porovnava ASCII v `v7`):
     //   'C' 67 continue, 'N' 78 new game, 'L' 76 load, 'M' 77 multiplayer,
     //   'H' 72 hall of fame, 'Q' 81 quit.
     // Format: REORION2_SENDKEY=<kod>[:<ms>[:<perioda_ms>]]

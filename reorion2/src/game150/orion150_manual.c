@@ -327,10 +327,10 @@ int sub_1E090B()
 }
 
 //----- (001E136E) --------------------------------------------------------
-/* cdecl -> register wrapper: eax..ecx = arg_0..arg_C, call sub_F6816 */
+/* cdecl -> register wrapper: eax..ecx = arg_0..arg_C, call NetSendMessage_F6816 */
 int sub_1E136E(int a1, int a2, int a3, int a4)
 {
-  return sub_F6816(a1, a2, a3, a4);
+  return NetSendMessage_F6816(a1, a2, a3, a4);
 }
 
 //----- (001E3727) --------------------------------------------------------
@@ -379,7 +379,7 @@ int sub_1F8F2B()
   /* 1F9040: every second byte of 0x23D121 -> 0x17D1FD..0x17D218 */
   for ( k = 0; k < 0x17D218 - 0x17D1FD; ++k )
     dseg[0x17D1FD - 0x178000 + k] = eseg[0x23D121 - 0x22A600 + 2 * k];
-  sub_1E6CD3(0, 0, 0, 0);   /* register pass-through to sub_5E1E3, no effect */
+  sub_1E6CD3(0, 0, 0, 0);   /* register pass-through to InitTechTables_5E1E3, no effect */
   if ( *(uint32_t *)(eseg + 0x13DE8) )   /* dword 23E3E8 */
   {
     sub_1F8EB3((int)(intptr_t)(eseg + 0x13DE8));
@@ -474,7 +474,7 @@ int sub_1E1307(int a1, int a2)
 }
 
 //----- (001E1313) --------------------------------------------------------
-/* hook stub: 1E1313 call sub_1FC7FB, then jmp loc_5C187 back into sub_5BD97 with ecx = eax,
+/* hook stub: 1E1313 call sub_1FC7FB, then jmp loc_5C187 back into DrawRaceSelectScreen_5BD97 with ecx = eax,
    eax = 2, edx = ebp+66h - the game function continues there (wired at the hook site) */
 int sub_1E1313(int a1, int a2)
 {
@@ -530,7 +530,7 @@ int sub_1EC8EC(char *a1, char *a2)
 }
 
 //----- (001EC97B) --------------------------------------------------------
-/* Hex-Rays lost the result of sub_E0DD6 (1EC990 movzx edx, ax). Refund of the bought production
+/* Hex-Rays lost the result of GetBuildItemCost_E0DD6 (1EC990 movzx edx, ax). Refund of the bought production
    (+12Ch) to the owner's treasury (+32h) - first half at 2 BC, then up to a tenth at 5, the rest at 10 */
 int sub_1EC97B(char *a1)
 {
@@ -538,7 +538,7 @@ int sub_1EC97B(char *a1)
   int half, cnt, rest, refund;
   uint8_t *result;
 
-  v3 = (uint16_t)sub_E0DD6(a1, *(int16_t *)(a1 + 277));
+  v3 = (uint16_t)GetBuildItemCost_E0DD6(a1, *(int16_t *)(a1 + 277));
   w12C = *(uint16_t *)(a1 + 300);
   w125 = *(uint16_t *)(a1 + 293);
   if ( v3 != w12C + w125 )
@@ -583,8 +583,8 @@ int sub_1EC97B(char *a1)
 }
 
 //----- (001EE5AF) --------------------------------------------------------
-/* Hex-Rays lost the result of sub_E0DD6 (1EE5DF movzx edi, ax). Two texts (23DD14, 23DD1E) with the
-   keys 24683A = a1, 24682C = +125h, 24681E = +12Ch, 246811 = sum, 246802 = sub_E0DD6 */
+/* Hex-Rays lost the result of GetBuildItemCost_E0DD6 (1EE5DF movzx edi, ax). Two texts (23DD14, 23DD1E) with the
+   keys 24683A = a1, 24682C = +125h, 24681E = +12Ch, 246811 = sum, 246802 = GetBuildItemCost_E0DD6 */
 int *sub_1EE5AF(unsigned int a1)
 {
   uint8_t *v2;
@@ -593,7 +593,7 @@ int *sub_1EE5AF(unsigned int a1)
 
   a1 = (uint16_t)a1;
   v2 = (uint8_t *)colonies_192B18 + 361 * curColony_19F7A8;
-  v3 = (uint16_t)sub_E0DD6((char *)v2, *(int16_t *)(v2 + 277));
+  v3 = (uint16_t)GetBuildItemCost_E0DD6((char *)v2, *(int16_t *)(v2 + 277));
   w125 = *(uint16_t *)(v2 + 293);
   w12C = *(uint16_t *)(v2 + 300);
   sub_1EE50F((_BYTE *)v6, (_BYTE *)0x64, (uint32_t *)dword_23DD14,

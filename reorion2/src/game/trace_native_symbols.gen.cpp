@@ -326,7 +326,7 @@ static unsigned int read_word_182AC4() { return (unsigned int)word_182AC4; }
 static unsigned int read_word_182AC6() { return (unsigned int)word_182AC6; }
 static unsigned int read_byte_182AC8() { return (unsigned int)byte_182AC8; }
 static unsigned int read_byte_182AC9() { return (unsigned int)byte_182AC9; }
-static unsigned int read_byte_182ACA() { return (unsigned int)byte_182ACA; }
+static unsigned int read_byte_182ACA() { return (unsigned int)redrawBackground_182ACA; }
 static unsigned int read_byte_182ACB() { return (unsigned int)byte_182ACB; }
 static unsigned int read_word_182ACC() { return (unsigned int)word_182ACC; }
 static unsigned int read_byte_182ACE() { return (unsigned int)byte_182ACE; }
@@ -413,8 +413,8 @@ static unsigned int read_dword_18318C() { return (unsigned int)dword_18318C; }
 static unsigned int read_dword_183190() { return (unsigned int)dword_183190; }
 static unsigned int read_dword_183194() { return (unsigned int)dword_183194; }
 static unsigned int read_byte_183198() { return (unsigned int)byte_183198; }
-static unsigned int read_byte_18319C() { return (unsigned int)byte_18319C; }
-static unsigned int read_byte_18319D() { return (unsigned int)byte_18319D; }
+static unsigned int read_byte_18319C() { return (unsigned int)fadeStart_18319C; }
+static unsigned int read_byte_18319D() { return (unsigned int)fadeStep_18319D; }
 static unsigned int read_byte_18319E() { return (unsigned int)byte_18319E; }
 static unsigned int read_word_18319F() { return (unsigned int)word_18319F; }
 static unsigned int read_word_1831A1() { return (unsigned int)word_1831A1; }
@@ -427,7 +427,7 @@ static unsigned int read_word_1831B0() { return (unsigned int)word_1831B0; }
 static unsigned int read_dword_1831B2() { return (unsigned int)dword_1831B2; }
 static unsigned int read_byte_1831B6() { return (unsigned int)byte_1831B6; }
 static unsigned int read_word_1831C0() { return (unsigned int)word_1831C0; }
-static unsigned int read_word_1831C2() { return (unsigned int)word_1831C2; }
+static unsigned int read_word_1831C2() { return (unsigned int)inputContextDepth_1831C2; }
 static unsigned int read_byte_1831C4() { return (unsigned int)byte_1831C4; }
 static unsigned int read_byte_1831C5() { return (unsigned int)byte_1831C5; }
 static unsigned int read_word_1831C6() { return (unsigned int)word_1831C6; }
@@ -513,7 +513,7 @@ static unsigned int read_byte_184474() { return (unsigned int)byte_184474; }
 static unsigned int read_word_184475() { return (unsigned int)word_184475; }
 static unsigned int read_byte_184479() { return (unsigned int)byte_184479; }
 static unsigned int read_dword_18447A() { return (unsigned int)dword_18447A; }
-static unsigned int read_word_18447E() { return (unsigned int)word_18447E; }
+static unsigned int read_word_18447E() { return (unsigned int)maxFields_18447E; }
 static unsigned int read_word_18448C() { return (unsigned int)autoFunctionActive_18448C; }
 static unsigned int read_dword_18448E() { return (unsigned int)dword_18448E; }
 static unsigned int read_dword_184492() { return (unsigned int)dword_184492; }
@@ -830,7 +830,7 @@ static unsigned int read_dword_18F980() { return (unsigned int)dword_18F980; }
 static unsigned int read_dword_18F984() { return (unsigned int)dword_18F984; }
 static unsigned int read_dword_18F988() { return (unsigned int)dword_18F988; }
 static unsigned int read_dword_18F98C() { return (unsigned int)dword_18F98C; }
-static unsigned int read_word_18FF78() { return (unsigned int)word_18FF78; }
+static unsigned int read_word_18FF78() { return (unsigned int)textBuffer_18FF78; }
 static unsigned int read_word_190460() { return (unsigned int)word_190460; }
 static unsigned int read_word_190462() { return (unsigned int)word_190462; }
 static unsigned int read_dword_190464() { return (unsigned int)dword_190464; }
@@ -841,7 +841,7 @@ static unsigned int read_word_19046E() { return (unsigned int)word_19046E; }
 static unsigned int read_word_190496() { return (unsigned int)word_190496; }
 static unsigned int read_dword_1904A0() { return (unsigned int)dword_1904A0; }
 static unsigned int read_dword_1904D0() { return (unsigned int)dword_1904D0; }
-static unsigned int read_dword_192680() { return (unsigned int)dword_192680; }
+static unsigned int read_dword_192680() { return (unsigned int)netScreenState_192680; }
 static unsigned int read_dword_192688() { return (unsigned int)dword_192688; }
 static unsigned int read_dword_19268C() { return (unsigned int)dword_19268C; }
 static unsigned int read_dword_192694() { return (unsigned int)dword_192694; }
@@ -857,7 +857,7 @@ static unsigned int read_dword_192788() { return (unsigned int)dword_192788; }
 static unsigned int read_dword_19279C() { return (unsigned int)dword_19279C; }
 static unsigned int read_dword_1927A0() { return (unsigned int)dword_1927A0; }
 static unsigned int read_dword_1927A4() { return (unsigned int)dword_1927A4; }
-static unsigned int read_dword_1927A8() { return (unsigned int)dword_1927A8; }
+static unsigned int read_dword_1927A8() { return (unsigned int)shipDesignState_1927A8; }
 static unsigned int read_dword_1927C4() { return (unsigned int)dword_1927C4; }
 static unsigned int read_dword_1927C8() { return (unsigned int)dword_1927C8; }
 static unsigned int read_dword_1927CC() { return (unsigned int)dword_1927CC; }
@@ -943,7 +943,7 @@ static unsigned int read_dword_192B64() { return (unsigned int)dword_192B64; }
 static unsigned int read_dword_192B68() { return (unsigned int)dword_192B68; }
 static unsigned int read_dword_192B6C() { return (unsigned int)dword_192B6C; }
 static unsigned int read_dword_192BC8() { return (unsigned int)dword_192BC8; }
-static unsigned int read_dword_192BD8() { return (unsigned int)dword_192BD8; }
+static unsigned int read_dword_192BD8() { return (unsigned int)curPlayerPtr_192BD8; }
 static unsigned int read_word_192C8A() { return (unsigned int)word_192C8A; }
 static unsigned int read_word_192C8C() { return (unsigned int)word_192C8C; }
 static unsigned int read_word_192C8E() { return (unsigned int)word_192C8E; }
@@ -1088,7 +1088,7 @@ static unsigned int read_dword_192EF8() { return (unsigned int)dword_192EF8; }
 static unsigned int read_dword_192F00() { return (unsigned int)dword_192F00; }
 static unsigned int read_dword_192F08() { return (unsigned int)dword_192F08; }
 static unsigned int read_dword_192F10() { return (unsigned int)dword_192F10; }
-static unsigned int read_dword_192FD8() { return (unsigned int)dword_192FD8; }
+static unsigned int read_dword_192FD8() { return (unsigned int)stardate_192FD8; }
 static unsigned int read_word_192FF8() { return (unsigned int)word_192FF8; }
 static unsigned int read_word_192FFC() { return (unsigned int)word_192FFC; }
 static unsigned int read_word_192FFE() { return (unsigned int)word_192FFE; }
@@ -1265,7 +1265,7 @@ static unsigned int read_word_199862() { return (unsigned int)word_199862; }
 static unsigned int read_word_199864() { return (unsigned int)word_199864; }
 static unsigned int read_word_199866() { return (unsigned int)word_199866; }
 static unsigned int read_word_199876() { return (unsigned int)word_199876; }
-static unsigned int read_word_199878() { return (unsigned int)word_199878; }
+static unsigned int read_word_199878() { return (unsigned int)combatColony_199878; }
 static unsigned int read_word_19987A() { return (unsigned int)word_19987A; }
 static unsigned int read_word_19987C() { return (unsigned int)word_19987C; }
 static unsigned int read_word_19987E() { return (unsigned int)word_19987E; }
@@ -1276,7 +1276,7 @@ static unsigned int read_word_199886() { return (unsigned int)word_199886; }
 static unsigned int read_word_199888() { return (unsigned int)word_199888; }
 static unsigned int read_word_19988A() { return (unsigned int)word_19988A; }
 static unsigned int read_word_19988C() { return (unsigned int)word_19988C; }
-static unsigned int read_word_19988E() { return (unsigned int)word_19988E; }
+static unsigned int read_word_19988E() { return (unsigned int)combatDefender_19988E; }
 static unsigned int read_word_199890() { return (unsigned int)word_199890; }
 static unsigned int read_word_199892() { return (unsigned int)word_199892; }
 static unsigned int read_word_199894() { return (unsigned int)word_199894; }
@@ -1291,7 +1291,7 @@ static unsigned int read_word_1998A4() { return (unsigned int)word_1998A4; }
 static unsigned int read_word_1998A6() { return (unsigned int)word_1998A6; }
 static unsigned int read_word_1998A8() { return (unsigned int)word_1998A8; }
 static unsigned int read_word_1998AA() { return (unsigned int)word_1998AA; }
-static unsigned int read_word_1998AC() { return (unsigned int)word_1998AC; }
+static unsigned int read_word_1998AC() { return (unsigned int)combatAttacker_1998AC; }
 static unsigned int read_word_1998AE() { return (unsigned int)word_1998AE; }
 static unsigned int read_word_1998B0() { return (unsigned int)word_1998B0; }
 static unsigned int read_word_1998B2() { return (unsigned int)word_1998B2; }
@@ -1301,7 +1301,7 @@ static unsigned int read_word_1998B8() { return (unsigned int)word_1998B8; }
 static unsigned int read_word_1998BA() { return (unsigned int)word_1998BA; }
 static unsigned int read_word_1998BC() { return (unsigned int)word_1998BC; }
 static unsigned int read_word_1998BE() { return (unsigned int)word_1998BE; }
-static unsigned int read_word_1998C0() { return (unsigned int)word_1998C0; }
+static unsigned int read_word_1998C0() { return (unsigned int)numCombatUnits_1998C0; }
 static unsigned int read_word_1998C2() { return (unsigned int)word_1998C2; }
 static unsigned int read_word_1998C4() { return (unsigned int)word_1998C4; }
 static unsigned int read_word_1998C6() { return (unsigned int)word_1998C6; }
@@ -1325,8 +1325,8 @@ static unsigned int read_word_1998E8() { return (unsigned int)word_1998E8; }
 static unsigned int read_word_1998EA() { return (unsigned int)word_1998EA; }
 static unsigned int read_word_1998EC() { return (unsigned int)word_1998EC; }
 static unsigned int read_word_1998EE() { return (unsigned int)word_1998EE; }
-static unsigned int read_word_1998F0() { return (unsigned int)word_1998F0; }
-static unsigned int read_word_1998F2() { return (unsigned int)word_1998F2; }
+static unsigned int read_word_1998F0() { return (unsigned int)combatViewX_1998F0; }
+static unsigned int read_word_1998F2() { return (unsigned int)combatViewY_1998F2; }
 static unsigned int read_word_1998F4() { return (unsigned int)word_1998F4; }
 static unsigned int read_word_1998F6() { return (unsigned int)word_1998F6; }
 static unsigned int read_word_1998F8() { return (unsigned int)curCombatUnit_1998F8; }
@@ -1358,8 +1358,8 @@ static unsigned int read_word_199954() { return (unsigned int)word_199954; }
 static unsigned int read_word_199956() { return (unsigned int)word_199956; }
 static unsigned int read_word_19995A() { return (unsigned int)word_19995A; }
 static unsigned int read_word_19995C() { return (unsigned int)word_19995C; }
-static unsigned int read_word_19995E() { return (unsigned int)word_19995E; }
-static unsigned int read_word_199960() { return (unsigned int)word_199960; }
+static unsigned int read_word_19995E() { return (unsigned int)mapAnimFrame_19995E; }
+static unsigned int read_word_199960() { return (unsigned int)selectedStar_199960; }
 static unsigned int read_word_199962() { return (unsigned int)word_199962; }
 static unsigned int read_word_199964() { return (unsigned int)word_199964; }
 static unsigned int read_word_199966() { return (unsigned int)word_199966; }
@@ -1379,9 +1379,9 @@ static unsigned int read_word_199984() { return (unsigned int)word_199984; }
 static unsigned int read_word_199986() { return (unsigned int)word_199986; }
 static unsigned int read_word_199988() { return (unsigned int)word_199988; }
 static unsigned int read_word_19998A() { return (unsigned int)word_19998A; }
-static unsigned int read_word_19998C() { return (unsigned int)word_19998C; }
+static unsigned int read_word_19998C() { return (unsigned int)mapOriginX_19998C; }
 static unsigned int read_word_19998E() { return (unsigned int)word_19998E; }
-static unsigned int read_word_199990() { return (unsigned int)word_199990; }
+static unsigned int read_word_199990() { return (unsigned int)mapOriginY_199990; }
 static unsigned int read_word_199992() { return (unsigned int)mapScale_199992; }
 static unsigned int read_word_199994() { return (unsigned int)numShips_199994; }
 static unsigned int read_word_199996() { return (unsigned int)numColonies_199996; }
@@ -1434,11 +1434,11 @@ static unsigned int read_word_199A00() { return (unsigned int)word_199A00; }
 static unsigned int read_word_199A02() { return (unsigned int)word_199A02; }
 static unsigned int read_word_199A04() { return (unsigned int)word_199A04; }
 static unsigned int read_word_199A06() { return (unsigned int)word_199A06; }
-static unsigned int read_word_199A08() { return (unsigned int)word_199A08; }
+static unsigned int read_word_199A08() { return (unsigned int)currentScreen_199A08; }
 static unsigned int read_word_199A0A() { return (unsigned int)mapMaxY_199A0A; }
 static unsigned int read_word_199A0C() { return (unsigned int)mapMaxX_199A0C; }
 static unsigned int read_word_199A0E() { return (unsigned int)word_199A0E; }
-static unsigned int read_word_199A10() { return (unsigned int)word_199A10; }
+static unsigned int read_word_199A10() { return (unsigned int)returnScreen_199A10; }
 static unsigned int read_word_199A30() { return (unsigned int)word_199A30; }
 static unsigned int read_byte_199A32() { return (unsigned int)byte_199A32; }
 static unsigned int read_byte_199A36() { return (unsigned int)byte_199A36; }
@@ -1548,7 +1548,7 @@ static unsigned int read_byte_199F15() { return (unsigned int)byte_199F15; }
 static unsigned int read_byte_199F16() { return (unsigned int)byte_199F16; }
 static unsigned int read_byte_199F17() { return (unsigned int)byte_199F17; }
 static unsigned int read_byte_199F18() { return (unsigned int)byte_199F18; }
-static unsigned int read_byte_199F19() { return (unsigned int)byte_199F19; }
+static unsigned int read_byte_199F19() { return (unsigned int)lastScreen_199F19; }
 static unsigned int read_byte_199F1A() { return (unsigned int)byte_199F1A; }
 static unsigned int read_byte_199F1B() { return (unsigned int)byte_199F1B; }
 static unsigned int read_byte_199F1C() { return (unsigned int)byte_199F1C; }
@@ -1576,7 +1576,7 @@ static unsigned int read_byte_199F36() { return (unsigned int)byte_199F36; }
 static unsigned int read_byte_199F37() { return (unsigned int)byte_199F37; }
 static unsigned int read_byte_199F38() { return (unsigned int)byte_199F38; }
 static unsigned int read_byte_199F39() { return (unsigned int)byte_199F39; }
-static unsigned int read_byte_199F3A() { return (unsigned int)byte_199F3A; }
+static unsigned int read_byte_199F3A() { return (unsigned int)gameMode_199F3A; }
 static unsigned int read_byte_19A004() { return (unsigned int)byte_19A004; }
 static unsigned int read_byte_19A005() { return (unsigned int)byte_19A005; }
 static unsigned int read_byte_19A006() { return (unsigned int)byte_19A006; }
@@ -1693,14 +1693,14 @@ static unsigned int read_dword_19A2D4() { return (unsigned int)dword_19A2D4; }
 static unsigned int read_dword_19A2D8() { return (unsigned int)dword_19A2D8; }
 static unsigned int read_dword_19A4E8() { return (unsigned int)dword_19A4E8; }
 static unsigned int read_byte_19A4EC() { return (unsigned int)byte_19A4EC; }
-static unsigned int read_byte_19A64A() { return (unsigned int)byte_19A64A; }
+static unsigned int read_byte_19A64A() { return (unsigned int)diplomacyText_19A64A; }
 static unsigned int read_byte_19A7A8() { return (unsigned int)byte_19A7A8; }
 static unsigned int read_word_19AA34() { return (unsigned int)word_19AA34; }
 static unsigned int read_word_19AA36() { return (unsigned int)word_19AA36; }
 static unsigned int read_word_19AA3A() { return (unsigned int)word_19AA3A; }
 static unsigned int read_word_19AA3C() { return (unsigned int)word_19AA3C; }
 static unsigned int read_word_19AA3E() { return (unsigned int)word_19AA3E; }
-static unsigned int read_word_19AA40() { return (unsigned int)word_19AA40; }
+static unsigned int read_word_19AA40() { return (unsigned int)diplomacyMessageId_19AA40; }
 static unsigned int read_word_19AA42() { return (unsigned int)word_19AA42; }
 static unsigned int read_word_19AA44() { return (unsigned int)word_19AA44; }
 static unsigned int read_word_19AA46() { return (unsigned int)word_19AA46; }
@@ -1718,7 +1718,7 @@ static unsigned int read_word_19AA5C() { return (unsigned int)word_19AA5C; }
 static unsigned int read_byte_19AA63() { return (unsigned int)byte_19AA63; }
 static unsigned int read_byte_19AA64() { return (unsigned int)byte_19AA64; }
 static unsigned int read_byte_19AA65() { return (unsigned int)byte_19AA65; }
-static unsigned int read_byte_19AA66() { return (unsigned int)byte_19AA66; }
+static unsigned int read_byte_19AA66() { return (unsigned int)diplomacyPartner_19AA66; }
 static unsigned int read_byte_19AA67() { return (unsigned int)byte_19AA67; }
 static unsigned int read_byte_19AA68() { return (unsigned int)byte_19AA68; }
 static unsigned int read_byte_19AA69() { return (unsigned int)byte_19AA69; }
@@ -2037,7 +2037,7 @@ static unsigned int read_byte_19C5E7() { return (unsigned int)byte_19C5E7; }
 static unsigned int read_byte_19C5E8() { return (unsigned int)byte_19C5E8; }
 static unsigned int read_byte_19C5E9() { return (unsigned int)byte_19C5E9; }
 static unsigned int read_byte_19C5EA() { return (unsigned int)byte_19C5EA; }
-static unsigned int read_dword_19C7C0() { return (unsigned int)dword_19C7C0; }
+static unsigned int read_dword_19C7C0() { return (unsigned int)scoreScreenState_19C7C0; }
 static unsigned int read_word_19C7C4() { return (unsigned int)word_19C7C4; }
 static unsigned int read_dword_19D214() { return (unsigned int)dword_19D214; }
 static unsigned int read_dword_19D218() { return (unsigned int)dword_19D218; }
@@ -2296,8 +2296,8 @@ static unsigned int read_word_1A1232() { return (unsigned int)word_1A1232; }
 static unsigned int read_word_1A1234() { return (unsigned int)word_1A1234; }
 static unsigned int read_word_1A1236() { return (unsigned int)word_1A1236; }
 static unsigned int read_word_1A1238() { return (unsigned int)word_1A1238; }
-static unsigned int read_word_1A123A() { return (unsigned int)word_1A123A; }
-static unsigned int read_word_1A123C() { return (unsigned int)word_1A123C; }
+static unsigned int read_word_1A123A() { return (unsigned int)popupX_1A123A; }
+static unsigned int read_word_1A123C() { return (unsigned int)popupY_1A123C; }
 static unsigned int read_word_1A123E() { return (unsigned int)word_1A123E; }
 static unsigned int read_word_1A1240() { return (unsigned int)word_1A1240; }
 static unsigned int read_dword_1A1244() { return (unsigned int)dword_1A1244; }
@@ -2555,7 +2555,7 @@ static unsigned int read_dword_1AAF72() { return (unsigned int)dword_1AAF72; }
 static unsigned int read_word_1AAF86() { return (unsigned int)word_1AAF86; }
 static unsigned int read_byte_1AAF89() { return (unsigned int)byte_1AAF89; }
 static unsigned int read_byte_1AB024() { return (unsigned int)byte_1AB024; }
-static unsigned int read_byte_1AB03F() { return (unsigned int)byte_1AB03F; }
+static unsigned int read_byte_1AB03F() { return (unsigned int)netState_1AB03F; }
 static unsigned int read_byte_1AB040() { return (unsigned int)byte_1AB040; }
 static unsigned int read_word_1AB041() { return (unsigned int)word_1AB041; }
 static unsigned int read_word_1AB043() { return (unsigned int)word_1AB043; }
@@ -2572,7 +2572,7 @@ static unsigned int read_byte_1AB054() { return (unsigned int)byte_1AB054; }
 static unsigned int read_byte_1AB066() { return (unsigned int)byte_1AB066; }
 static unsigned int read_byte_1AB067() { return (unsigned int)byte_1AB067; }
 static unsigned int read_byte_1AB068() { return (unsigned int)byte_1AB068; }
-static unsigned int read_byte_1AB069() { return (unsigned int)byte_1AB069; }
+static unsigned int read_byte_1AB069() { return (unsigned int)audienceRequests_1AB069; }
 static unsigned int read_byte_1AB087() { return (unsigned int)byte_1AB087; }
 static unsigned int read_byte_1AB093() { return (unsigned int)byte_1AB093; }
 static unsigned int read_word_1AB09C() { return (unsigned int)word_1AB09C; }
@@ -2626,8 +2626,8 @@ static unsigned int read_byte_1AB50D() { return (unsigned int)byte_1AB50D; }
 static unsigned int read_byte_1AB50E() { return (unsigned int)byte_1AB50E; }
 static unsigned int read_byte_1AB50F() { return (unsigned int)byte_1AB50F; }
 static unsigned int read_byte_1ACE74() { return (unsigned int)byte_1ACE74; }
-static unsigned int read_word_1ACEB8() { return (unsigned int)word_1ACEB8; }
-static unsigned int read_word_1ACEBA() { return (unsigned int)word_1ACEBA; }
+static unsigned int read_word_1ACEB8() { return (unsigned int)textBlockHeight_1ACEB8; }
+static unsigned int read_word_1ACEBA() { return (unsigned int)textBlockWidth_1ACEBA; }
 static unsigned int read_dword_1ACEFC() { return (unsigned int)dword_1ACEFC; }
 static unsigned int read_dword_1ACF00() { return (unsigned int)dword_1ACF00; }
 static unsigned int read_dword_1ACF04() { return (unsigned int)dword_1ACF04; }

@@ -431,7 +431,7 @@ typedef int64_t  __int64;
        byly `return 0;` -> ~200 mist tise pocitalo s nulou;
      - SWORD2 (144 pouziti) a __PAIR64__ (15) byly dokonce DATOVE symboly
        (`int SWORD2;`), takze se na ne SKAKALO. Presne tohle byl pad NEW GAME:
-       "0xC0000005 pri PROVEDENI", zasobnik #0 = SWORD2+0x0, #1 = sub_CC81C
+       "0xC0000005 pri PROVEDENI", zasobnik #0 = SWORD2+0x0, #1 = DrawNewGameScreen_CC81C
        (`dword_1A124C[SWORD2(v3)]`).
    Stejna trida jako no-op __ROL4__/__ROR4__ z vlny 25q - viz katalog v
    PROGRESS.md. Semantika podle IDA defs.h: SWORDn(x) = *((int16*)&x + n),

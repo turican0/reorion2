@@ -680,7 +680,7 @@ int WaitForKey_12C574()
 {
   // PORT (vlna 59): cekani na klavesu bylo CISTY busy-wait bez jedineho
   // Present(). V DOSu to stacilo - CRT scanuje plochu porad dokola, takze
-  // hlaska nakreslena tesne pred tim (sub_121CE5 v DebugPause_6497C) byla videt.
+  // hlaska nakreslena tesne pred tim (DebugPrint_121CE5 v DebugPause_6497C) byla videt.
   // V portu se do okna nic nedostane, takze hra vypadala "zaseknuta v smycce,
   // ktera nic nekresli" - presne tenhle projev mel CONTINUE v menu, kdyz
   // nesel otevrit sav ("File read error"). Stejne reseni jako u busy-wait
@@ -706,7 +706,7 @@ int sub_12C5AE()
 
 
 //----- (0012C607) --------------------------------------------------------
-int sub_12C607(int a1, int a2, int a3, int a4)
+int OpenFileAnimation_12C607(int a1, int a2, int a3, int a4)
 {
   int v4; // ecx
   _BYTE v6[68]; // [esp+0h] [ebp-88h] BYREF
@@ -768,7 +768,7 @@ int sub_12C607(int a1, int a2, int a3, int a4)
 
 
 //----- (0012C7CC) --------------------------------------------------------
-int sub_12C7CC()
+int DrawFileAnimationFrame_12C7CC()
 {
   _DWORD *v0; // edx
   int v1; // edx
@@ -790,7 +790,7 @@ int sub_12C7CC()
   // per-frame table is RELATIVE to this animation record's base offset
   // dword_1BC328 (the record's start in the .LBX file, set in sub_12C6xx from
   // the archive directory). The original adds them: file_pos = dword_1BC328 + *v0
-  // (Orion2.exe.asm sub_12C7CC: `mov eax, dword_1B4328; add eax, [edx]`). Wave 07
+  // (Orion2.exe.asm DrawFileAnimationFrame_12C7CC: `mov eax, dword_1B4328; add eax, [edx]`). Wave 07
   // reconstructed the fseek but dropped the base, so the fread landed at the
   // wrong file position and the RLE decode in sub_14852C ran off into garbage.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
@@ -915,7 +915,7 @@ int sub_12CAD6( int a1)
   // dword_1BC348[a1]. The original adds them (Orion2.exe.asm sub_12CAD6:
   // `mov eax, dword_1B4348[eax]; add eax, [edx]`); wave 07 dropped the base, so
   // the fread landed at the wrong position and sub_12A914 decoded garbage
-  // (v13 ran negative). Same class as sub_12C7CC.
+  // (v13 ran negative). Same class as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC310[a1], dword_1BC348[a1] + *v2, SEEK_SET);
   v3 = v5;
   fread(v6, v5, 1, dword_1BC310[a1]);
@@ -976,7 +976,7 @@ int sub_12CAD6( int a1)
 
 
 //----- (0012CD2D) --------------------------------------------------------
-int sub_12CD2D()
+int DrawNextFileAnimationFrame_12CD2D()
 {
   _DWORD *v0; // edx
   int result; // eax
@@ -996,8 +996,8 @@ int sub_12CD2D()
   if ( GetBlockRequestedSize_110C29((PoolMemType*)dword_1BC324) < v3 )
     ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
   v4 = dword_1BC324;
-  // frame offset *v0 is relative to the record base dword_1BC328 (asm sub_12CD2D:
-  // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as sub_12C7CC.
+  // frame offset *v0 is relative to the record base dword_1BC328 (asm DrawNextFileAnimationFrame_12CD2D:
+  // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
   fread(v4, v3, 1, dword_1BC338);
   if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
@@ -1209,7 +1209,7 @@ int sub_12D408( int a1)
 
 
 //----- (0012D6B2) --------------------------------------------------------
-int sub_12D6B2(int a1)
+int SetFileAnimationFrame_12D6B2(int a1)
 {
   int v1 = 0; // eax
   int result; // eax
@@ -1252,7 +1252,7 @@ int16_t sub_12D745( int a1)
 
 
 //----- (0012D78E) --------------------------------------------------------
-int sub_12D78E()
+int SetAnimBufferToBackPage_12D78E()
 {
   int result; // eax
 
@@ -1265,7 +1265,7 @@ int sub_12D78E()
 
 
 //----- (0012D7B7) --------------------------------------------------------
-int sub_12D7B7(int result)
+int SetAnimBuffer_12D7B7(int result)
 {
   dword_1BC324 = result;
   return result;
@@ -1507,7 +1507,7 @@ int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
 
 
 //----- (0012E332) --------------------------------------------------------
-char *sub_12E332( int a1)
+char *ClearCursorImage_12E332( int a1)
 {
   char *result; // eax
 
@@ -2346,7 +2346,7 @@ int sub_12FDFF( int a1, int a2, int a3,
 
 
 //----- (00130098) --------------------------------------------------------
-int sub_130098(int a1, int a2, int a3, int a4, int a5)
+int DrawBeamLine_130098(int a1, int a2, int a3, int a4, int a5)
 {
   int result; // eax
   int16_t v6; // ax
@@ -2394,7 +2394,7 @@ int sub_130098(int a1, int a2, int a3, int a4, int a5)
   v13 = 0;
   v14 = 0;
   v33 = drawPage_1BB904;
-  v25 = sub_134C92(
+  v25 = ISqrt_134C92(
           ((int16_t)a3 - (int16_t)a1) * ((int16_t)a3 - (int16_t)a1)
         + ((int16_t)v37 - (int16_t)a2) * ((int16_t)v37 - (int16_t)a2));
   v27 = (int *)a5;
@@ -2413,7 +2413,7 @@ int sub_130098(int a1, int a2, int a3, int a4, int a5)
       --v23;
     while ( v24 - v22 >= *v27 >> 16 )
       --v24;
-    v6 = sub_1384B9((int16_t)v36 - (int16_t)v38, (int16_t)v37 - (int16_t)v35);
+    v6 = GetAngleDegrees_1384B9((int16_t)v36 - (int16_t)v38, (int16_t)v37 - (int16_t)v35);
     v31 = -v6;
     v29 = v21 - (v25 - *(int16_t *)v27) / 2;
     v30 = (v25 - *(int16_t *)v27) / 2 + v23;
@@ -3374,7 +3374,7 @@ int sub_131E6B(int16_t *a1, int16_t *a2)
 // "active" flag) to the DAC in runs of consecutive active entries (<=128 each).
 // PORT: the index was an int64_t whose HIGH dword IDA used as the counter (the
 // low dword was the fused-away SetDacPalette_132AF8 pointer arg); it is now a plain int.
-int sub_131F7B()
+int ApplyPaletteChanges_131F7B()
 {
   int index; // start of the current run
   int count;
@@ -3828,7 +3828,7 @@ void CalibrateCpuTick_132AA4()
 // edx = start index) and streamed them to the VGA DAC ports 0x3C6/0x3C8/0x3C9
 // (Orion2.exe.asm SetDacPalette_132AF8: `mov esi,eax; mov ecx,ebx; mov ebx,edx; ...
 // out dx,al; lodsd; ...`). IDA fused eax:edx into a fake `int64_t a1`, whose
-// low half (the data pointer) the single caller sub_131F7B never set -> the
+// low half (the data pointer) the single caller ApplyPaletteChanges_131F7B never set -> the
 // pointer read 0xCCCCCCCC and crashed. The args are now explicit, and the DAC
 // port I/O is replaced by PortVga_SetPaletteEntry (the ports are no-ops in the
 // port). 6-bit DAC values are scaled to 8 bits for SDL: (v<<2)|(v>>4).
@@ -3916,7 +3916,7 @@ int SetPaletteDarkness_132C80(int a1)
   // and passed the result straight to PortVga_SetPaletteEntry, which
   // expects 8-bit (0-255) channels - so every fade step topped out at 63
   // (~25% brightness) instead of 255, making the ramp look dim/slow, then
-  // "jump" the instant something else (sub_131F7B/SetDacPalette_132AF8, which DOES
+  // "jump" the instant something else (ApplyPaletteChanges_131F7B/SetDacPalette_132AF8, which DOES
   // do the 6-to-8 scaling) next wrote the real palette. Fixed: apply the
   // same `(v<<2)|(v>>4)` widening as SetDacPalette_132AF8, AFTER scaling by the fade
   // percentage (so the widening always sees the intended 0-63 range).
@@ -4346,7 +4346,7 @@ int sub_1338C9( unsigned int a1, unsigned int a2, unsigned int a3)
 
 
 //----- (00133BAE) --------------------------------------------------------
-_BYTE *sub_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
+_BYTE *GetPictureColor_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
 {
   int v5; // edx
   _BYTE *result; // eax
@@ -4375,7 +4375,7 @@ _BYTE *sub_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
 
 
 //----- (00133C9C) --------------------------------------------------------
-int sub_133C9C(int a1, int a2)
+int RemapPicture_133C9C(int a1, int a2)
 {
   curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
@@ -4437,9 +4437,9 @@ int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
       v10 = a4 - *a2;
       v5 = abs(v9);
       if ( v5 <= 255 && (int)abs(v10) <= 255 )
-        v11 = sub_1384B9(v9, v10);
+        v11 = GetAngleDegrees_1384B9(v9, v10);
       else
-        v11 = sub_1384B9(v9 / 2, v10 / 2);
+        v11 = GetAngleDegrees_1384B9(v9 / 2, v10 / 2);
       if ( *v7 >= a3 )
       {
         *v7 += CosScale_138776(v11, a5);
@@ -4562,7 +4562,7 @@ int ApproxDistance_134637( int a1, int a2, int a3, int a4)
 
 
 //----- (00134C92) --------------------------------------------------------
-int sub_134C92(unsigned int a1)
+int ISqrt_134C92(unsigned int a1)
 {
   int v2; // [esp+8h] [ebp-Ch]
   int v3; // [esp+Ch] [ebp-8h]
@@ -6109,7 +6109,7 @@ int sub_1382BF( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (001384B9) --------------------------------------------------------
-int sub_1384B9(int a1, int a2)
+int GetAngleDegrees_1384B9(int a1, int a2)
 {
   int v2; // eax
   int v4; // [esp+10h] [ebp-14h]
@@ -7800,7 +7800,7 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int16_t v48; // [esp+64h] [ebp-10h]
   int v49; // [esp+70h] [ebp-4h]
 
-  v49 = 2 * ((int16_t)(360 - sub_1384B9(a3 - a1, a4 - a2) + 11) % 360) / 45;
+  v49 = 2 * ((int16_t)(360 - GetAngleDegrees_1384B9(a3 - a1, a4 - a2) + 11) % 360) / 45;
   if ( (int16_t)v49 <= 15 )
   {
     if ( (v49 & 0x8000u) != 0 )

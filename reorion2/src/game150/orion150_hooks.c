@@ -27,7 +27,7 @@ int Hook150_CodeByte(uint32_t addr, int value131)
 void Hook150_1E33D1(void)
 {
   word_19990E = (int16_t)sub_74F51(word_192248[word_1999D8]);
-  word_199960 = -1;
+  selectedStar_199960 = -1;
 }
 
 //----- (001E0824) --------------------------------------------------------
@@ -136,18 +136,18 @@ int GetLeaderLevel_93D4B(int a1, int a2)
 
 //----- (001E4AE8) --------------------------------------------------------
 /* byte 1E1932 = 0; a second entry while byte 1E4AE7 is set is fatal (1EE073); nullsub_42; call E938C */
-int16_t sub_E938C(int a1, int a2, int a3, int a4, uint8_t *a5, int a6)
+int16_t ResolveCombatAtStar_E938C(int a1, int a2, int a3, int a4, uint8_t *a5, int a6)
 {
   int16_t r;
 
   if ( !g_orion150 )
-    return sub_E938C_131(a1, a2, a3, a4, a5, a6);
+    return ResolveCombatAtStar_E938C_131(a1, a2, a3, a4, a5, a6);
   *ECODE150(0x1E1932) = 0;
   if ( *ECODE150(0x1E4AE7) )
     sub_1ECCDF(1, (const char *)(intptr_t)EINT150(0x2467C1));
   *ECODE150(0x1E4AE7) = 1;
   nullsub_42();
-  r = sub_E938C_131(a1, a2, a3, a4, a5, a6);
+  r = ResolveCombatAtStar_E938C_131(a1, a2, a3, a4, a5, a6);
   *ECODE150(0x1E4AE7) = 0;
   return r;
 }
@@ -171,12 +171,12 @@ char sub_34454(int a1, uint16_t *a2, uint16_t *a3)
 }
 
 //----- (001E253A) --------------------------------------------------------
-/* pusha / call sub_1ECAC7 (eax, edx) / popa / jmp sub_B1E19 */
-int16_t sub_B1E19(int a1, int a2)
+/* pusha / call sub_1ECAC7 (eax, edx) / popa / jmp RemoveBuildQueueItem_B1E19 */
+int16_t RemoveBuildQueueItem_B1E19(int a1, int a2)
 {
   if ( g_orion150 )
     sub_1ECAC7(a1, a2);
-  return sub_B1E19_131(a1, a2);
+  return RemoveBuildQueueItem_B1E19_131(a1, a2);
 }
 
 //----- (001E4F03) --------------------------------------------------------
@@ -248,12 +248,12 @@ int16_t sub_56A78(int a1)
 }
 
 //----- (001E2E96) --------------------------------------------------------
-/* call 13FD9 / sub_E1CED(colonies_192B18 + 361 * eax) */
+/* call 13FD9 / UpdateColonyClimate_E1CED(colonies_192B18 + 361 * eax) */
 void sub_13FD9(int a1, unsigned int a2)
 {
   sub_13FD9_131(a1, a2);
   if ( g_orion150 )
-    sub_E1CED((char *)(colonies_192B18 + 361 * a1));
+    UpdateColonyClimate_E1CED((char *)(colonies_192B18 + 361 * a1));
 }
 
 //----- (001E43D8) --------------------------------------------------------
@@ -335,7 +335,7 @@ int sub_2C129(int a1, int a2)
 }
 
 //----- (001E16C4) --------------------------------------------------------
-/* call sub_CD435 / byte 23FF6F = 0; byte_199CB1 9 -> 8 with byte 23FF6F = 1 */
+/* call sub_CD435 / byte 23FF6F = 0; optNumPlayers_199CB1 9 -> 8 with byte 23FF6F = 1 */
 int sub_CD435(int16_t *a1)
 {
   int r = sub_CD435_131(a1);
@@ -343,9 +343,9 @@ int sub_CD435(int16_t *a1)
   if ( g_orion150 )
   {
     *ESEG150(0x23FF6F) = 0;
-    if ( byte_199CB1 == 9 )
+    if ( optNumPlayers_199CB1 == 9 )
     {
-      byte_199CB1 = 8;
+      optNumPlayers_199CB1 = 8;
       *ESEG150(0x23FF6F) = 1;
     }
   }
@@ -353,10 +353,10 @@ int sub_CD435(int16_t *a1)
 }
 
 //----- (001E3A3A) --------------------------------------------------------
-/* edx = buffer 1E39FE unless byte_199CB4 == 1 and byte_199F3A > 1 */
+/* edx = buffer 1E39FE unless byte_199CB4 == 1 and gameMode_199F3A > 1 */
 void sub_98282(int a1, int a2, int a3)
 {
-  if ( g_orion150 && !(byte_199CB4 == 1 && (int8_t)byte_199F3A > 1) )
+  if ( g_orion150 && !(byte_199CB4 == 1 && (int8_t)gameMode_199F3A > 1) )
     a2 = (int)(intptr_t)ECODE150(0x1E39FE);
   sub_98282_131(a1, a2, a3);
 }
@@ -368,7 +368,7 @@ int sub_980DB(int a1, int a2, uint16_t *a3)
   if ( g_orion150 )
   {
     memset(ECODE150(0x1E39F8), 0, 6);
-    if ( !(byte_199CB4 == 1 && (int8_t)byte_199F3A > 1) )
+    if ( !(byte_199CB4 == 1 && (int8_t)gameMode_199F3A > 1) )
       a2 = (int)(intptr_t)ECODE150(0x1E39FE);
   }
   return sub_980DB_131(a1, a2, a3);
@@ -409,25 +409,25 @@ int sub_47939(int a1, int a2, int a3, int a4, int a29, int a30, int a31)
 }
 
 //----- (001E0A4A) --------------------------------------------------------
-/* edx = byte_199BED unless byte_199BEF */
+/* edx = optSoundFx_199BED unless optMusic_199BEF */
 _BOOL1 sub_132646(int a1, int a2, int a3)
 {
-  if ( g_orion150 && !byte_199BEF )
-    a2 = (uint8_t)byte_199BED;
+  if ( g_orion150 && !optMusic_199BEF )
+    a2 = (uint8_t)optSoundFx_199BED;
   return sub_132646_131(a1, a2, a3);
 }
 
 //----- (001E419C) --------------------------------------------------------
-/* replaces sub_8E280 (not at 8E0E6): sub_8E280 as many times as sub_8C527 says; eax unchanged */
-int16_t sub_8E280(int a1)
+/* replaces AddRandomPlanet_8E280 (not at 8E0E6): AddRandomPlanet_8E280 as many times as RollStarPlanetCount_8C527 says; eax unchanged */
+int16_t AddRandomPlanet_8E280(int a1)
 {
   int8_t n, i;
 
   if ( !g_orion150 )
-    return sub_8E280_131(a1);
-  n = (int8_t)sub_8C527(a1);
+    return AddRandomPlanet_8E280_131(a1);
+  n = (int8_t)RollStarPlanetCount_8C527(a1);
   for ( i = 0; i < n; ++i )
-    sub_8E280_131(a1);
+    AddRandomPlanet_8E280_131(a1);
   return (int16_t)a1;
 }
 
@@ -469,7 +469,7 @@ void sub_E9927(uint8_t *a1)
 }
 
 //----- (001E2FE7) --------------------------------------------------------
-/* 0136BD in sub_136B3, byte_199F3A <= 1: al == 1 -> word [dword 1E2FE3 + 19ABA7h] = -1 once */
+/* 0136BD in ProcessTurn_136B3, gameMode_199F3A <= 1: al == 1 -> word [dword 1E2FE3 + 19ABA7h] = -1 once */
 void Hook150_1E2FE7(int al)
 {
   int32_t *p = (int32_t *)ECODE150(0x1E2FE3);
@@ -482,7 +482,7 @@ void Hook150_1E2FE7(int al)
 }
 
 //----- (001E3193) --------------------------------------------------------
-/* 014605 in sub_145EA: sub_1E9D23(the record, a2) */
+/* 014605 in RemoveColonyBuilding_145EA: sub_1E9D23(the record, a2) */
 void Hook150_1E3193(void *rec, int a2)
 {
   if ( g_orion150 )
@@ -513,18 +513,18 @@ void Hook150_1E0E28(int a1, int a4, int16_t *a2)
 }
 
 //----- (001E4282) --------------------------------------------------------
-/* 042808 in sub_42781: word_1998AC = ax; for a player also word_199254 / word_199242 of it (sub_5699C, sub_56CA2) */
+/* 042808 in sub_42781: combatAttacker_1998AC = ax; for a player also word_199254 / word_199242 of it (sub_5699C, sub_56CA2) */
 void Hook150_1E4282(int ax)
 {
-  word_1998AC = (int16_t)ax;
+  combatAttacker_1998AC = (int16_t)ax;
   if ( (int16_t)ax > 8 )
     return;
   word_199254[(int16_t)ax] = (int16_t)sub_5699C((int16_t)ax);
-  word_199242[word_1998AC] = (int16_t)sub_56CA2(word_1998AC);
+  word_199242[combatAttacker_1998AC] = (int16_t)sub_56CA2(combatAttacker_1998AC);
 }
 
 //----- (001E2D82) --------------------------------------------------------
-/* 040436 in sub_40148: with byte 23F088 == 1 sub_1EA783 (pusha / popa) */
+/* 040436 in RunTacticalCombat_40148: with byte 23F088 == 1 sub_1EA783 (pusha / popa) */
 void Hook150_1EA783(void)
 {
   if ( g_orion150 && *ESEG150(0x23F088) == 1 )
@@ -584,10 +584,10 @@ int Hook150_1E9377(int a1, int a2)
 }
 
 //----- (001E42BC) --------------------------------------------------------
-/* sub_3A3C3: the points of one damage step of the planet - word 23E2B4[sub_5685F(the owner of record 0)] */
+/* sub_3A3C3: the points of one damage step of the planet - word 23E2B4[GetBestArmor_5685F(the owner of record 0)] */
 int Hook150_1E42BC(void)
 {
-  int r = (uint8_t)sub_5685F(*(uint8_t *)(combatUnits_192864 + 32));
+  int r = (uint8_t)GetBestArmor_5685F(*(uint8_t *)(combatUnits_192864 + 32));
 
   return *(uint16_t *)ESEG150(0x23E2B4 + 2 * r);
 }
@@ -666,8 +666,8 @@ _BOOL2 sub_2AED2(int a1, int a2)
 }
 
 //----- (001E2F08) --------------------------------------------------------
-/* 021785 in sub_21371 (eax = 9 * event): byte 1E30E9 = 1, the colony word_19ABA7 is returned and cleared -
-   with byte_199F3A == 1 only later (dword 1E2FE3, sub_1E2FE7) */
+/* 021785 in ShowEventMessage_21371 (eax = 9 * event): byte 1E30E9 = 1, the colony word_19ABA7 is returned and cleared -
+   with gameMode_199F3A == 1 only later (dword 1E2FE3, sub_1E2FE7) */
 int Hook150_1E2F08(int off)
 {
   int16_t *w = (int16_t *)DSEG150(0x19ABA7 + off);
@@ -682,7 +682,7 @@ int Hook150_1E2F08(int off)
 }
 
 //----- (001E300F) --------------------------------------------------------
-/* 02181F in sub_21371: as sub_1E2F08, returns var_2C = byte_19ABA6 - 10 (- 20 more above 7) */
+/* 02181F in ShowEventMessage_21371: as sub_1E2F08, returns var_2C = byte_19ABA6 - 10 (- 20 more above 7) */
 int Hook150_1E300F(int off)
 {
   int v = *(int8_t *)DSEG150(0x19ABA6 + off) - 10;
@@ -708,18 +708,18 @@ uint8_t Hook150_Byte(uint32_t addr)
 }
 
 //----- (001E1345) --------------------------------------------------------
-/* 108B8B in sub_1089C6: the font of SetFontStyle_120BB5 (2 in 1.31) = sub_1E819B(bx) */
+/* 108B8B in InfoRaceStatisticsPage_1089C6: the font of SetFontStyle_120BB5 (2 in 1.31) = sub_1E819B(bx) */
 int Hook150_1E1345(int player)
 {
   return g_orion150 ? sub_1E819B(player) : 2;
 }
 
 //----- (001E2A62) --------------------------------------------------------
-/* FE3B0 in sub_FE359, message type 3: sub_10D167(currentPlayer_19999C, byte +5) with dword 1E2A5E = word +4 */
+/* FE3B0 in sub_FE359, message type 3: ShowTechCaptured_10D167(currentPlayer_19999C, byte +5) with dword 1E2A5E = word +4 */
 void Hook150_1E2A62(int value, int tech)
 {
   *(int32_t *)ECODE150(0x1E2A5E) = value;
-  sub_10D167((int16_t)currentPlayer_19999C, tech);
+  ShowTechCaptured_10D167((int16_t)currentPlayer_19999C, tech);
   *(int32_t *)ECODE150(0x1E2A5E) = -1;
 }
 
@@ -776,12 +776,12 @@ int sub_B094C(void)
 }
 
 //----- (001E4194) --------------------------------------------------------
-/* replaces sub_8BC39: sub_1EABAF */
-void sub_8BC39(int a1)
+/* replaces TrimPlanets_8BC39: sub_1EABAF */
+void TrimPlanets_8BC39(int a1)
 {
   if ( !g_orion150 )
   {
-    sub_8BC39_131(a1);
+    TrimPlanets_8BC39_131(a1);
     return;
   }
   sub_1EABAF();
@@ -910,21 +910,21 @@ int sub_35821(int a1, int a2, int a3, int a4)
 }
 
 //----- (001E2906) --------------------------------------------------------
-/* eax = 1 for sub_10DC12; a changed byte +321h of the current player's record clears byte +30h
+/* eax = 1 for ResearchScreen_10DC12; a changed byte +321h of the current player's record clears byte +30h
    (not at 10DB96) */
-void sub_10DC12(int a1, int a2, int a3, int16_t *a4)
+void ResearchScreen_10DC12(int a1, int a2, int a3, int16_t *a4)
 {
   uint8_t *p;
   uint8_t c;
 
   if ( !g_orion150 )
   {
-    sub_10DC12_131(a1, a2, a3, a4);
+    ResearchScreen_10DC12_131(a1, a2, a3, a4);
     return;
   }
   p = players_197F98 + 3753 * currentPlayer_19999C;
   c = p[0x321];
-  sub_10DC12_131(1, a2, a3, a4);
+  ResearchScreen_10DC12_131(1, a2, a3, a4);
   if ( p[0x321] != c )
     p[0x30] = 0;
 }
@@ -965,21 +965,21 @@ void sub_A432F(int a1, int a2, int a3, uint16_t *a4, uint16_t *a5, uint16_t *a6,
 }
 
 //----- (001E4BE0) --------------------------------------------------------
-/* pusha / call sub_22A3A7 / popa / jmp sub_5C510 (not at FAAF6) */
-int sub_5C510(int base, int16_t *a1)
+/* pusha / call sub_22A3A7 / popa / jmp RaceSelectScreen_5C510 (not at FAAF6) */
+int RaceSelectScreen_5C510(int base, int16_t *a1)
 {
   if ( g_orion150 )
     sub_22A3A7(0, 0, 0);
-  return sub_5C510_131(base, a1);
+  return RaceSelectScreen_5C510_131(base, a1);
 }
 
 //----- (001E113C) --------------------------------------------------------
-/* replaces sub_12479 (not at 1030F): call sub_22A267 / retn 8 */
-void sub_12479(int a1, int a2, int a3, int a4, int a5, int a6)
+/* replaces InitNewGame_12479 (not at 1030F): call sub_22A267 / retn 8 */
+void InitNewGame_12479(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   if ( !g_orion150 )
   {
-    sub_12479_131(a1, a2, a3, a4, a5, a6);
+    InitNewGame_12479_131(a1, a2, a3, a4, a5, a6);
     return;
   }
   sub_22A267(0, 0, 0);
@@ -1015,25 +1015,25 @@ int sub_5AEF4(void)
 }
 
 //----- (001E1313) --------------------------------------------------------
-/* 05BF41 in sub_5BD97: the race description string of 1.50 (sub_1FC7FB), its 32-bit address */
+/* 05BF41 in DrawRaceSelectScreen_5BD97: the race description string of 1.50 (sub_1FC7FB), its 32-bit address */
 int Hook150_1E1313(void)
 {
   return (int)(intptr_t)sub_1FC7FB();
 }
 
 //----- (001E419C) --------------------------------------------------------
-/* pusha / sub_8E280(star) sub_8C527(star) times / popa */
+/* pusha / AddRandomPlanet_8E280(star) RollStarPlanetCount_8C527(star) times / popa */
 void Hook150_1E419C(int star)
 {
-  int8_t n = (int8_t)sub_8C527((int16_t)star);
+  int8_t n = (int8_t)RollStarPlanetCount_8C527((int16_t)star);
   int8_t i;
 
   for ( i = 0; i < n; ++i )
-    sub_8E280((int16_t)star);
+    AddRandomPlanet_8E280((int16_t)star);
 }
 
 //----- (00169245) --------------------------------------------------------
-/* the LE cave of 1.50 at the end of sub_7B8CD: sub_1691A0 (sub_7BBBC unless byte 1784DD), then star 0 (the dword
+/* the LE cave of 1.50 at the end of GenerateGalaxy_7B8CD: sub_1691A0 (sub_7BBBC unless byte 1784DD), then star 0 (the dword
    at 1784DD + 1AB8Fh = stars_19306C) byte +0Eh = flags +2 | +2E4h & 2 | +2DBh & 4, byte +0Dh = 0 */
 void Hook150_169245(void)
 {
@@ -1129,18 +1129,18 @@ void Hook150_1FBD3B(void)
 }
 
 //----- (001E01E1) --------------------------------------------------------
-/* sub_2027EB(eax), call sub_B2542, sub_AFF9E; a changed word_1828A8 -> ClearFields_11C2F0, sub_B3E7A */
-void sub_B2542(int16_t *a1, int16_t *a2, int a3)
+/* sub_2027EB(eax), call HandleBuildListClick_B2542, sub_AFF9E; a changed word_1828A8 -> ClearFields_11C2F0, sub_B3E7A */
+void HandleBuildListClick_B2542(int16_t *a1, int16_t *a2, int a3)
 {
   int16_t w;
 
   if ( !g_orion150 )
   {
-    sub_B2542_131(a1, a2, a3);
+    HandleBuildListClick_B2542_131(a1, a2, a3);
     return;
   }
   sub_2027EB((int64_t)(uint32_t)(uintptr_t)a1, 0, 0, 0);
-  sub_B2542_131(a1, a2, a3);
+  HandleBuildListClick_B2542_131(a1, a2, a3);
   w = word_1828A8;
   sub_AFF9E();
   if ( w != word_1828A8 )
@@ -1151,25 +1151,25 @@ void sub_B2542(int16_t *a1, int16_t *a2, int a3)
 }
 
 //----- (001E43D0) --------------------------------------------------------
-/* replaces sub_97A66: pusha / sub_1EDF9F(eax) / popa */
-void sub_97A66(int a1)
+/* replaces RollLeaderOffer_97A66: pusha / sub_1EDF9F(eax) / popa */
+void RollLeaderOffer_97A66(int a1)
 {
   if ( !g_orion150 )
   {
-    sub_97A66_131(a1);
+    RollLeaderOffer_97A66_131(a1);
     return;
   }
   sub_1EDF9F(a1);
 }
 
 //----- (00229EC7) --------------------------------------------------------
-/* replaces sub_82809; edx comes back only in its tail jump to sub_82809 (229F50), which Hex-Rays
+/* replaces ApplyCheatCode_82809; edx comes back only in its tail jump to ApplyCheatCode_82809 (229F50), which Hex-Rays
    reads from a4 */
-int16_t sub_82809(int a1, char *a2)
+int16_t ApplyCheatCode_82809(int a1, char *a2)
 {
   if ( !g_orion150 )
-    return sub_82809_131(a1, a2);
-  sub_229EC7((char *)(intptr_t)a1, (int)(intptr_t)a2, 0, 0);   /* edx = the text, back to sub_82809 */
+    return ApplyCheatCode_82809_131(a1, a2);
+  sub_229EC7((char *)(intptr_t)a1, (int)(intptr_t)a2, 0, 0);   /* edx = the text, back to ApplyCheatCode_82809 */
   return 0;
 }
 
@@ -1426,17 +1426,17 @@ uint8_t Hook150_1E2D19(int rec)
 }
 
 //----- (001E193B) --------------------------------------------------------
-/* 04B1FB in sub_4B184 (si = v4): for the side word_1998AC the jump to 4B26F is gone, an own ship with byte
-   23F0E4 sets byte 1E1932 = 1 (sub_1E1971 then keeps the retreat for 13FD9); else owner == word_19988E */
+/* 04B1FB in sub_4B184 (si = v4): for the side combatAttacker_1998AC the jump to 4B26F is gone, an own ship with byte
+   23F0E4 sets byte 1E1932 = 1 (sub_1E1971 then keeps the retreat for 13FD9); else owner == combatDefender_19988E */
 int Hook150_1E193B(int owner, int v4)
 {
-  if ( (int16_t)v4 == word_1998AC )
+  if ( (int16_t)v4 == combatAttacker_1998AC )
   {
     if ( (int16_t)owner == (int16_t)v4 && *ESEG150(0x23F0E4) )
       *ECODE150(0x1E1932) = 1;
     return 0;
   }
-  return (int16_t)owner == word_19988E;
+  return (int16_t)owner == combatDefender_19988E;
 }
 
 //----- (001E3285) --------------------------------------------------------
@@ -1492,12 +1492,12 @@ unsigned int Hook150_1EA2DF(int v, int mode)
 }
 
 //----- (001EDE3B) --------------------------------------------------------
-/* the weapon mod bits of weapon w at the tech level of player word_19988E */
+/* the weapon mod bits of weapon w at the tech level of player combatDefender_19988E */
 int Hook150_1EDE3B(int w, int mode)
 {
   int16_t wi = (int16_t)w;
 
-  return Hook150_1EDD23(sub_6D048(word_19988E, word_17F80D[14 * wi]), wi, mode);
+  return Hook150_1EDD23(CountKnownTechPrereqs_6D048(combatDefender_19988E, word_17F80D[14 * wi]), wi, mode);
 }
 
 /* special id of the 47-byte record at 17EEE0: the player has its tech (byte 117h + word +6 == 3) */
@@ -1520,7 +1520,7 @@ int Hook150_1E4598(int player, int count)
     id = *ESEG150(0x23E1A3 + k);
     if ( Special150_Has(player, id) && (int16_t)count < 8 )
     {
-      SetBit_127712(combatUnits_192864 + 313 * word_1998C0 + 76, id);
+      SetBit_127712(combatUnits_192864 + 313 * numCombatUnits_1998C0 + 76, id);
       return count + 1;
     }
   }
@@ -1535,7 +1535,7 @@ int Hook150_1E4615(int player, int count)
 
   if ( Special150_Has(player, id) && (int16_t)count < 8 )
   {
-    SetBit_127712(combatUnits_192864 + 313 * word_1998C0 + 76, id);
+    SetBit_127712(combatUnits_192864 + 313 * numCombatUnits_1998C0 + 76, id);
     return count + 1;
   }
   return count;
@@ -1604,7 +1604,7 @@ void Hook150_1E84FB(void)
 }
 
 //----- (001E0E8B) --------------------------------------------------------
-/* 0566F7 in sub_5663E (byte 23F0EF): one special for the transport by the player's techs - 1Fh (word 23DD4E),
+/* 0566F7 in CreateTransportDesign_5663E (byte 23F0EF): one special for the transport by the player's techs - 1Fh (word 23DD4E),
    6 (word 23DD50) or 17h (word 23DD52); c starts as 3753 * player like in the original */
 void Hook150_1E0E8B(int specials, int player)
 {
@@ -1664,7 +1664,7 @@ int Hook150_1EDD23(int t, int w, int mode)
 void Hook150_1E4717(int design)
 {
   uint8_t *rec = (uint8_t *)colonies_192B18 + 361 * (int16_t)design;
-  uint8_t *pl = (uint8_t *)players_197F98 + 3753 * word_19988E;
+  uint8_t *pl = (uint8_t *)players_197F98 + 3753 * combatDefender_19988E;
   int sp = combatUnits_192864 + 76;
 
   if ( rec[0x151] == 1 )
@@ -1764,7 +1764,7 @@ void Hook150_1E1971(int a1, unsigned int a2, int a3)
     *(int32_t *)ECODE150(0x1E1933) = a1;
     *(uint32_t *)ECODE150(0x1E1937) = a2;
   }
-  sub_145EA(a1, a2, a3);
+  RemoveColonyBuilding_145EA(a1, a2, a3);
 }
 
 //----- (001E1526) --------------------------------------------------------
@@ -1777,12 +1777,12 @@ int Hook150_1E1526(int a1, int a2, int a3, int a4)
 }
 
 //----- (001E10F7) --------------------------------------------------------
-/* byte_199CB4 -> sub_57871(eax, 5, edx) (eax unchanged), else sub_616A5 */
+/* byte_199CB4 -> InitShipDesign_57871(eax, 5, edx) (eax unchanged), else sub_616A5 */
 int16_t Hook150_1E10F7(int a1, int a2, int a3)
 {
   if ( g_orion150 && byte_199CB4 )
   {
-    sub_57871(a1, 5, a2);
+    InitShipDesign_57871(a1, 5, a2);
     return (int16_t)a1;
   }
   return sub_616A5(a1, a2, a3);
@@ -1816,19 +1816,19 @@ int Hook150_1E01B0(int a1, int a2)
 }
 
 //----- (001E3488) --------------------------------------------------------
-/* only with word_199A08 == 4 (eax unchanged otherwise) */
+/* only with currentScreen_199A08 == 4 (eax unchanged otherwise) */
 int Hook150_1E3488(int a1, int a2, int a3)
 {
-  if ( g_orion150 && word_199A08 != 4 )
+  if ( g_orion150 && currentScreen_199A08 != 4 )
     return a1;
   return FlicDraw_12A478(a1, a2, a3);
 }
 
 //----- (001E395F) --------------------------------------------------------
-/* call sub_7A25F; al -> sub_1FD613(word 1E3951, -1) */
+/* call ShowMessageByType_7A25F; al -> sub_1FD613(word 1E3951, -1) */
 int Hook150_1E395F(uint8_t *a1, int a2, int a3)
 {
-  int r = sub_7A25F(a1, a2, a3);
+  int r = ShowMessageByType_7A25F(a1, a2, a3);
 
   if ( g_orion150 && (uint8_t)r )
     sub_1FD613(*(uint16_t *)ECODE150(0x1E3951), -1);
@@ -1849,7 +1849,7 @@ int Hook150_1E373F(void)
 }
 
 //----- (001E41B8) --------------------------------------------------------
-/* replaces Random_1247A0: sub_8C807(byte_199CB3) until below 6, then al + 1 */
+/* replaces Random_1247A0: RollStarColor_8C807(galaxyAge_199CB3) until below 6, then al + 1 */
 unsigned int Hook150_1E41B8(unsigned int a1)
 {
   int r;
@@ -1857,7 +1857,7 @@ unsigned int Hook150_1E41B8(unsigned int a1)
   if ( !g_orion150 )
     return Random_1247A0(a1);
   do
-    r = sub_8C807((uint8_t)byte_199CB3);
+    r = RollStarColor_8C807((uint8_t)galaxyAge_199CB3);
   while ( (int8_t)r >= 6 );
   return (r & ~0xFF) | (uint8_t)(r + 1);
 }
@@ -1949,24 +1949,24 @@ int Hook150_1E12FB(int a1, int a2, int a3, int16_t *a4)
 }
 
 //----- (001E19B1) --------------------------------------------------------
-/* 13F1F: byte 23F0E3 == 1 -> sub_56586(eax, edx), sub_AF7B4(ecx = eax, 5, ebx) before sub_564CD */
+/* 13F1F: byte 23F0E3 == 1 -> CreateOutpostShipDesign_56586(eax, edx), sub_AF7B4(ecx = eax, 5, ebx) before CreateColonyShipDesign_564CD */
 char Hook150_1E19B1(int a1, int a2, int ebx)
 {
   if ( g_orion150 && *ESEG150(0x23F0E3) == 1 )
   {
-    sub_56586(a1, a2);
+    CreateOutpostShipDesign_56586(a1, a2);
     sub_AF7B4(a1, 5, ebx);
   }
-  return sub_564CD(a1, a2);
+  return CreateColonyShipDesign_564CD(a1, a2);
 }
 
 //----- (001E0A60) --------------------------------------------------------
-/* 310F9: the number itoa gets is sub_575D6(byte_199A32, byte_199A43) when byte_199A32 < 8, word [ebp+5Ah]
+/* 310F9: the number itoa gets is GetDriveSpeed_575D6(byte_199A32, byte_199A43) when byte_199A32 < 8, word [ebp+5Ah]
    != 1 and word_199A30 != -1 */
 int Hook150_1E0A60(int value, int var5A)
 {
   if ( g_orion150 && (int8_t)byte_199A32 < 8 && (int16_t)var5A != 1 && word_199A30 != -1 )
-    return sub_575D6((uint8_t)byte_199A32, (uint8_t)byte_199A43);
+    return GetDriveSpeed_575D6((uint8_t)byte_199A32, (uint8_t)byte_199A43);
   return value;
 }
 
@@ -2045,12 +2045,12 @@ int16_t Hook150_1FB7E3(int a1, int a2)
 }
 
 //----- (001E21E5) --------------------------------------------------------
-/* 3A97B: call sub_3891E(si) / sub_4588C(si) / sub_2C601(its result, edx = a4) */
+/* 3A97B: call sub_3891E(si) / sub_4588C(si) / RedrawCombatScreen_2C601(its result, edx = a4) */
 void Hook150_1E21E5(int a4)
 {
   sub_3891E(a4);
   if ( g_orion150 )
-    sub_2C601(sub_4588C((int16_t)a4), a4);
+    RedrawCombatScreen_2C601(sub_4588C((int16_t)a4), a4);
 }
 
 //----- (001E1A24) --------------------------------------------------------
@@ -2179,7 +2179,7 @@ void Hook150_1E1B41(int si, int ebx)
 }
 
 //----- (001E07A4) --------------------------------------------------------
-/* 49AB3 in sub_49A41: with word 23DCE0 and sub_1E7E1F() == 0 back to the loop head (49CE0 jmp 49A51) */
+/* 49AB3 in ScrollCombatViewByMouse_49A41: with word 23DCE0 and sub_1E7E1F() == 0 back to the loop head (49CE0 jmp 49A51) */
 int Hook150_1E07A4(void)
 {
   return g_orion150 && *(int16_t *)ESEG150(0x23DCE0) && !sub_1E7E1F();
@@ -2250,30 +2250,30 @@ int Hook150_1E0A09(int a2)
 }
 
 //----- (001E415C) --------------------------------------------------------
-/* 6A890: byte 23F0B3 -> movzx sub_77C78(eax, word [ebp-18h] = a2 of sub_6A7C8) instead of sub_5680D */
+/* 6A890: byte 23F0B3 -> movzx sub_77C78(eax, word [ebp-18h] = a2 of sub_6A7C8) instead of GetBestComputer_5680D */
 int Hook150_1E415C(int a1, int a2)
 {
   if ( g_orion150 && *ESEG150(0x23F0B3) )
     return (uint8_t)sub_77C78(a1, (int16_t)a2);
-  return sub_5680D(a1);
+  return GetBestComputer_5680D(a1);
 }
 
 //----- (001E4178) --------------------------------------------------------
-/* 6A8E6: byte 23F0B2 -> movzx sub_77CF4(eax, word [ebp-18h]) instead of sub_5679E */
+/* 6A8E6: byte 23F0B2 -> movzx sub_77CF4(eax, word [ebp-18h]) instead of GetBestShield_5679E */
 int Hook150_1E4178(int a1, int a2)
 {
   if ( g_orion150 && *ESEG150(0x23F0B2) )
     return (uint8_t)sub_77CF4(a1, (int16_t)a2);
-  return sub_5679E(a1);
+  return GetBestShield_5679E(a1);
 }
 
 //----- (001E17D1) --------------------------------------------------------
-/* 46936: byte 23CF00 == 2 and byte 2400A6 -> ax = -1 instead of sub_1151B0 */
+/* 46936: byte 23CF00 == 2 and byte 2400A6 -> ax = -1 instead of AddButtonField_1151B0 */
 char *Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 {
   if ( g_orion150 && *ESEG150(0x23CF00) == 2 && *ESEG150(0x2400A6) )
     return (char *)(intptr_t)((a1 & 0xFFFF0000) | 0xFFFF);
-  return sub_1151B0(a1, a2, a3, a4, a5, a6);
+  return AddButtonField_1151B0(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (001E096A) --------------------------------------------------------
@@ -2285,14 +2285,14 @@ void Hook150_1E096A(int v23)
 }
 
 //----- (001E3719) --------------------------------------------------------
-/* 868E0 replaces sub_A0305: sub_1FD44F(lea [ebp-64Ah] = the ship list v65 of sub_86188) */
+/* 868E0 replaces sub_A0305: sub_1FD44F(lea [ebp-64Ah] = the ship list v65 of MainScreen_86188) */
 void Hook150_1E3719(int16_t *v65)
 {
   sub_1FD44F(v65);
 }
 
 //----- (001E4D9E) --------------------------------------------------------
-/* 87CEC before sub_233FA: with sub_234E5 a frame for the text 0C6h (sub_8F6F8 colours, DrawLine_134D2D lines);
+/* 87CEC before sub_233FA: with sub_234E5 a frame for the text 0C6h (CopyColorRamp_8F6F8 colours, DrawLine_134D2D lines);
    [ebp-16h] (2 colour bytes) and [ebp-36h] (the text) are scratch space of the caller */
 _BOOL1 Hook150_1E4D9E(void)
 {
@@ -2301,7 +2301,7 @@ _BOOL1 Hook150_1E4D9E(void)
 
   if ( g_orion150 && (int16_t)sub_234E5() )
   {
-    sub_8F6F8(3, 0x49, 0x4C, col);
+    CopyColorRamp_8F6F8(3, 0x49, 0x4C, col);
     SetFontStyle_120BB5(3, (int)(intptr_t)col);
     sub_8F7DF((int16_t)((uint8_t)byte_199F07 * 5 / 9));
     strcpy(text, (char *)(intptr_t)GetEString_CDF5C(0xC6));
@@ -2321,7 +2321,7 @@ _BOOL1 Hook150_1E4D9E(void)
 }
 
 //----- (001E4B3B) --------------------------------------------------------
-/* 95E3E: dword 1E4B35 = edx, word 1E4B39 = word [ebp+5Ah] (v78 of sub_95BAA), call Print_1212B3, sub_1EE677 */
+/* 95E3E: dword 1E4B35 = edx, word 1E4B39 = word [ebp+5Ah] (v78 of DrawLeaderEntry_95BAA), call Print_1212B3, sub_1EE677 */
 int Hook150_1E4B3B(int a1, int a2, int a3, int v78)
 {
   int r;
@@ -2336,13 +2336,13 @@ int Hook150_1E4B3B(int a1, int a2, int a3, int v78)
 }
 
 //----- (001E3A6B) --------------------------------------------------------
-/* 981C7 in sub_980DB: unless byte_199CB4 == 1 and byte_199F3A > 1, the positive words 1E39F8[0..2] are
-   appended to the list esi (a2) with the count [ecx] (a3); then sub_8A4C4 ([ebp-4] is the loop byte) */
+/* 981C7 in sub_980DB: unless byte_199CB4 == 1 and gameMode_199F3A > 1, the positive words 1E39F8[0..2] are
+   appended to the list esi (a2) with the count [ecx] (a3); then UpdateStarDisplayOwners_8A4C4 ([ebp-4] is the loop byte) */
 int Hook150_1E3A6B(int a2, uint16_t *a3)
 {
   int b;
 
-  if ( g_orion150 && !(byte_199CB4 == 1 && (int8_t)byte_199F3A > 1) )
+  if ( g_orion150 && !(byte_199CB4 == 1 && (int8_t)gameMode_199F3A > 1) )
     for ( b = 0; b <= 2; ++b )
     {
       int16_t w = *(int16_t *)ECODE150(0x1E39F8 + 2 * b);
@@ -2350,7 +2350,7 @@ int Hook150_1E3A6B(int a2, uint16_t *a3)
       if ( w > 0 )
         *(int16_t *)(intptr_t)(a2 + 2 * (int16_t)(*a3)++) = w;
     }
-  return sub_8A4C4();
+  return UpdateStarDisplayOwners_8A4C4();
 }
 
 //----- (001E3906) --------------------------------------------------------
@@ -2392,10 +2392,10 @@ _BOOL1 Hook150_1E507C(int a1)
 }
 
 //----- (001E3DB6) --------------------------------------------------------
-/* A5F53: call sub_103CAF / at most 176h */
+/* A5F53: call MeasureTextHeightAlt_103CAF / at most 176h */
 int Hook150_1E3DB6(int a1, int a2)
 {
-  int r = sub_103CAF(a1, a2);
+  int r = MeasureTextHeightAlt_103CAF(a1, a2);
 
   return g_orion150 && (int16_t)r > 0x176 ? 0x176 : r;
 }
@@ -2439,7 +2439,7 @@ int Hook150_ClassWeapon(int cls)
 }
 
 //----- (001E1062) --------------------------------------------------------
-/* 0B25A1 in sub_B2542 (no sub_B2190): byte 1E0F83 == 1 -> MemCopy_12779E(the colony owner's record + 515h, 1E0F1F,
+/* 0B25A1 in HandleBuildListClick_B2542 (no QueueShipRefit_B2190): byte 1E0F83 == 1 -> MemCopy_12779E(the colony owner's record + 515h, 1E0F1F,
    63h); the caller clears byte 1E0F83 */
 void Hook150_1E1062(void)
 {
@@ -2477,11 +2477,11 @@ _BYTE *Hook150_1E0F84(_BYTE *a1, _BYTE *a2, unsigned int a3, int v20)
 }
 
 //----- (001E4AB0) --------------------------------------------------------
-/* B0614 replaces sub_120CCB: sub_1EAF5B(eax, edx, ebx, ecx = word_1827CE[si]) */
+/* B0614 replaces SetFontStyleShadow_120CCB: sub_1EAF5B(eax, edx, ebx, ecx = word_1827CE[si]) */
 int Hook150_1E4AB0(int a1, int a2, int si)
 {
   if ( !g_orion150 )
-    return sub_120CCB(a1, a2);
+    return SetFontStyleShadow_120CCB(a1, a2);
   sub_1EAF5B(a1, a2, 0, word_1827CE[(int16_t)si]);
   return a1;
 }
@@ -2501,7 +2501,7 @@ int Hook150_1E25A0(int a1)
 }
 
 //----- (001E05D8) --------------------------------------------------------
-/* B2296 in sub_B2190: the new reserve of the ship (word +5Eh): m = a (the maximum) less sub_1E88EF's share;
+/* B2296 in QueueShipRefit_B2190: the new reserve of the ship (word +5Eh): m = a (the maximum) less sub_1E88EF's share;
    byte 23F186 < 1 -> max(2 * (x - v8), m), else max(x - v8, 0) + m */
 int Hook150_1E05D8(int a, int x, int v8)
 {
@@ -2526,7 +2526,7 @@ int Hook150_1E05D8(int a, int x, int v8)
 }
 
 //----- (001E1019) --------------------------------------------------------
-/* B2303 before sub_8A4C4: byte 1E0F83 == 1 -> MemCopy_12779E(dword 1E0FF6, 1E0F1F, 63h), dword 1E0FF6 = 0;
+/* B2303 before UpdateStarDisplayOwners_8A4C4: byte 1E0F83 == 1 -> MemCopy_12779E(dword 1E0FF6, 1E0F1F, 63h), dword 1E0FF6 = 0;
    byte 1E0F83 = 0 */
 void Hook150_1E1019(void)
 {
@@ -2562,12 +2562,12 @@ _BYTE *Hook150_1E10DC(_BYTE *a1, _BYTE *a2, unsigned int a3)
 }
 
 //----- (001E4561) --------------------------------------------------------
-/* B3731: call Print_1212B3 / sub_120CCB(3, 1827ADh) */
+/* B3731: call Print_1212B3 / SetFontStyleShadow_120CCB(3, 1827ADh) */
 int Hook150_1E4561(int a1, int a2, int a3)
 {
   int r = Print_1212B3(a1, a2, a3);
 
-  return g_orion150 ? sub_120CCB(3, (int)(intptr_t)unk_1827AD) : r;
+  return g_orion150 ? SetFontStyleShadow_120CCB(3, (int)(intptr_t)unk_1827AD) : r;
 }
 
 //----- (001E23CA) --------------------------------------------------------
@@ -2596,10 +2596,10 @@ int Hook150_1E4346(int a1)
 }
 
 //----- (001E490B) --------------------------------------------------------
-/* EC2CF: call sub_94951; byte 23F08B == 1 -> (r + 1) * 15 / 2 (sar), else (r + 1) * 3 */
+/* EC2CF: call GetLeaderLevelForPlayer_94951; byte 23F08B == 1 -> (r + 1) * 15 / 2 (sar), else (r + 1) * 3 */
 int Hook150_1E490B(int a1)
 {
-  int r = sub_94951(a1);
+  int r = GetLeaderLevelForPlayer_94951(a1);
 
   if ( !g_orion150 )
     return r;
@@ -2607,10 +2607,10 @@ int Hook150_1E490B(int a1)
 }
 
 //----- (001E48F4) --------------------------------------------------------
-/* EC2E0: call sub_94951; byte 23F08B == 1 -> (r + 1) * 5, else (r + 1) * 2 */
+/* EC2E0: call GetLeaderLevelForPlayer_94951; byte 23F08B == 1 -> (r + 1) * 5, else (r + 1) * 2 */
 int Hook150_1E48F4(int a1)
 {
-  int r = sub_94951(a1);
+  int r = GetLeaderLevelForPlayer_94951(a1);
 
   if ( !g_orion150 )
     return r;
@@ -2629,22 +2629,22 @@ PoolMemType *Hook150_1E0819(PoolMemType *a1, int a2)
 }
 
 //----- (001E1386) --------------------------------------------------------
-/* FBC37 replaces sub_F6816: sub_1FB4A3(eax, edx, ebx, ecx pushed); eax unchanged */
+/* FBC37 replaces NetSendMessage_F6816: sub_1FB4A3(eax, edx, ebx, ecx pushed); eax unchanged */
 int Hook150_1E1386(int a1, int a2, int a3, unsigned int a4)
 {
   if ( !g_orion150 )
-    return sub_F6816(a1, a2, a3, a4);
+    return NetSendMessage_F6816(a1, a2, a3, a4);
   sub_1FB4A3(a1, a2, (_BYTE *)(intptr_t)a3, (int)a4);
   return a1;
 }
 
 //----- (001E04EA) --------------------------------------------------------
-/* FDE7B, FDF60: sub_1E04C4 / call sub_8A4C4 */
+/* FDE7B, FDF60: sub_1E04C4 / call UpdateStarDisplayOwners_8A4C4 */
 int Hook150_1E04EA(void)
 {
   if ( g_orion150 )
     sub_1E04C4();
-  return sub_8A4C4();
+  return UpdateStarDisplayOwners_8A4C4();
 }
 
 //----- (001E1F26) --------------------------------------------------------
@@ -2666,12 +2666,12 @@ uint32_t *Hook150_1E1F37(int a1)
 }
 
 //----- (001E4C28) --------------------------------------------------------
-/* 10C5CD: byte 23F191 == 1 -> 0 instead of sub_11523B */
+/* 10C5CD: byte 23F191 == 1 -> 0 instead of AddToggleButtonField_11523B */
 int Hook150_1E4C28(int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
 {
   if ( g_orion150 && *ESEG150(0x23F191) == 1 )
     return 0;
-  return sub_11523B(a1, a2, a3, a4, a5, a6, a7);
+  return AddToggleButtonField_11523B(a1, a2, a3, a4, a5, a6, a7);
 }
 
 //----- (001E700F) --------------------------------------------------------
@@ -2728,7 +2728,7 @@ void Hook150_1E4BBB(void)
 /* ===== hooks that read the caller's frame or registers (one call site each) ===== */
 
 //----- (001E37E4) --------------------------------------------------------
-/* FFAA1 in sub_FF799: after sub_EB7FD, sub_1E9EAF([ebp-58h] = a1, word [ebp-5Ch] = a2) != 0 -> 0 and
+/* FFAA1 in CalcFleetTravel_FF799: after sub_EB7FD, sub_1E9EAF([ebp-58h] = a1, word [ebp-5Ch] = a2) != 0 -> 0 and
    byte [esi+0Bh] = 1 (esi = a3) */
 char Hook150_1E37E4(char r, int16_t *a1, int a2, uint8_t *a3)
 {
@@ -2788,7 +2788,7 @@ int Hook150_1E3259(int r, int esi)
 }
 
 //----- (001E011D) --------------------------------------------------------
-/* 40378 in sub_40148: sub_3868F with word_1998A2 kept; its change goes to [ebp+56h] */
+/* 40378 in RunTacticalCombat_40148: sub_3868F with word_1998A2 kept; its change goes to [ebp+56h] */
 int Hook150_1E011D(int *var56)
 {
   int16_t w = word_1998A2;
@@ -2811,7 +2811,7 @@ void Hook150_1E0CD0(int cx)
 }
 
 //----- (001E4308) --------------------------------------------------------
-/* 9C0F8 in sub_9BF70: si = 10 when byte +0Fh of record word [ebp+6Eh] (planets_1930D4, 17 bytes) is 10 */
+/* 9C0F8 in DrawPlanetsListRow_9BF70: si = 10 when byte +0Fh of record word [ebp+6Eh] (planets_1930D4, 17 bytes) is 10 */
 int Hook150_1E4308(int16_t v66, int si)
 {
   if ( g_orion150 && *(uint8_t *)((uint8_t *)planets_1930D4 + 17 * v66 + 0xF) == 10 )
@@ -2871,7 +2871,7 @@ int OpenStreamFile_13AD33(int16_t *a1, int a2)
 }
 
 //----- (001E0638) --------------------------------------------------------
-/* cmp byte 1E0621, 1 / jz sub_5DF0A / retn: the caller runs sub_5DF0A only when this returns 1 */
+/* cmp byte 1E0621, 1 / jz LoadTechNames_5DF0A / retn: the caller runs LoadTechNames_5DF0A only when this returns 1 */
 int Hook150_1E0638(void)
 {
   return ecode[0x1E0621 - 0x1E0000] == 1;

@@ -26,7 +26,7 @@
 //           0x42 PRESS   varint ms, varint mouse, varint CRC32 x regions, varint RNG,
 //                        varint waiting game function, varint its caller (IDA)
 //           0x43 RELEASE varint ms, varint mouse
-//           0x44 SYNC    varint ms (first entry of the main menu sub_816F2)
+//           0x44 SYNC    varint ms (first entry of the main menu MainMenuScreen_816F2)
 //           0x45 KEYMS   varint ms, varint key code
 //         (0x42..0x45 carry real time + structure state for the DOSBox
 //          comparison, tools/compare/r2rec.py)
@@ -92,7 +92,7 @@ std::vector<std::string> g_metaEnv;   // replay: REORION2_* names set in the rec
 
 uint32_t Rng() { return *reinterpret_cast<uint32_t*>(dseg + 0x41E34); }   // randomSeed_1B9E34
 
-// Main game structures (= what the save holds, sub_1049B writer). C address,
+// Main game structures (= what the save holds, MainGameLoop_1049B writer). C address,
 // pointer or not, size. The same table is in my DOSBox (engine.cpp STATE),
 // DOSBox address = C + 0x216000, dseg offset = C - 0x178000.
 struct Region { const char* name; uint32_t c; bool ptr; uint32_t size; };
@@ -1208,7 +1208,7 @@ uint32_t PortRec_Clock(void)
     return PortGr_Value(kGrClock, g_mode == 2 && !g_recClock ? live : PortRec_Value(8, live));
 }
 
-// First entry of the main menu (sub_816F2) = DOSBox after=0x002A56F2 anchor.
+// First entry of the main menu (MainMenuScreen_816F2) = DOSBox after=0x002A56F2 anchor.
 void PortRec_Sync(void)
 {
     if (g_mode == 1) Emit(0x44, SDL_GetTicks(), true);

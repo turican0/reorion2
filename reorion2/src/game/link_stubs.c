@@ -18,7 +18,7 @@ extern void sub_154D8D(void);
 extern unsigned int sub_1553B4(void);
 extern int sub_155536(void);
 extern int sub_77BF1(void);
-extern int sub_12C7CC(void);
+extern int DrawFileAnimationFrame_12C7CC(void);
 extern int16_t ShowWarningDialog_7743A(int a1);
 extern int16_t sub_772C4(int a1);
 extern int16_t ShowMessageBox_A5EBF(int a1, int a2, int a3);
@@ -399,8 +399,8 @@ int sub_702E5(void) { return sub_77BF1(); }   /* wave 177: asm `jmp sub_77BF1` *
 int sub_772BF(int a1, int a2, int a3, int a4) { return sub_772C4(1); }
 /* wave 177: asm `mov byte_193F08, 1` and no retn - falls into ShowWarningDialog_7743A(eax). */
 int sub_77433(int a1) { byte_19BF08 = 1; return ShowWarningDialog_7743A(a1); }
-int sub_8139F(void) { return sub_12C7CC(); }   /* wave 177: asm `jmp sub_12C7CC` */
-/* vlna 81: sub_8CF09 uz neni pahyl - rekonstruovano v orion_part_08.c */
+int sub_8139F(void) { return DrawFileAnimationFrame_12C7CC(); }   /* wave 177: asm `jmp DrawFileAnimationFrame_12C7CC` */
+/* vlna 81: SetGalaxySize_8CF09 uz neni pahyl - rekonstruovano v orion_part_08.c */
 /* wave 177: qsort comparator of the fleet table - descending by the word
    at +6 (asm `movsx edx,[edx+6] / movsx eax,[eax+6] / sub edx,eax`). */
 int sub_A162D(const void *a, const void *b)
@@ -430,7 +430,7 @@ int16_t sub_C5B5F(int a1) { return ShowMessage_77423(a1); }
 // PORT (wave 24): sized array, not a plain int placeholder - see
 // orion_common.h declaration comment (fields_184480/off_184484 both point at
 // this same "window slot table": 250 slots * 55 bytes, per the loop bounds
-// in sub_11E718/RestoreFieldState_1198F9 and the sibling constant word_18447E=250).
+// in sub_11E718/RestoreFieldState_1198F9 and the sibling constant maxFields_18447E=250).
 /* unknown_libname_1/2 (puvodni Watcom v9.x DOS runtime FINDFIRST/FINDNEXT,
    INT 21h AH=1Ah+4Eh/4Fh) UZ NEJSOU stubovane - skutecna implementace
    (case-insensitive, s * a ? wildcards) je v src/port/port_file.cpp,

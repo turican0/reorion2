@@ -277,7 +277,7 @@ extern "C" void PortInput_Log(const char* fmt, ...)
     std::fflush(s_f);
 }
 
-// First entry of a code point (main menu sub_816F2): replay times are
+// First entry of a code point (main menu MainMenuScreen_816F2): replay times are
 // relative to it, DOSBox arms after= on the same address.
 extern "C" void PortInput_Sync(const char* name)
 {

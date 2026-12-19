@@ -502,7 +502,7 @@ int PortFile_Flush(int handle)
 // fputc/fputs/fscanf/fprintf/setbuf s INT handlem (z PortFile_Open), ale
 // tyto funkce NEBYLY presmerovane - jako skutecne CRT funkce ocekavaji
 // FILE* a int handle predany jako FILE* je zpusobil pad (napr. cteni
-// ORIONCD.INI v sub_10A72 pres fgets). Presmerovano sem, stejny handle
+// ORIONCD.INI v CheckGameFiles_10A72 pres fgets). Presmerovano sem, stejny handle
 // system jako fread/fwrite. Prvni "stream" argument je vzdy int handle.
 char* PortFile_Gets(char* buffer, int n, int handle)
 {
