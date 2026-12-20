@@ -322,9 +322,9 @@ int ApplyPaletteChanges_131F7B()
 
 
 //----- (00132065) --------------------------------------------------------
-_DWORD *sub_132065(int a1)
+_DWORD *sub_132065(PoolMemType *a1)
 {
-  return (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)a1, 4160);
+  return (_DWORD*)AllocateNextBlock_110D3C(a1, 4160);
 }
 
 

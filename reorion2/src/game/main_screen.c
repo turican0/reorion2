@@ -1090,7 +1090,7 @@ void sub_83741( int a1)
     v23a[v8] = v10;
     v11 = 18;
     ++v8;
-    CreateBlankPicture_12D8F5(18, 18, (int)v10);
+    CreateBlankPicture_12D8F5(18, 18, v10);
   }
   while ( v8 < 4 );
   if ( v39 )
@@ -1150,7 +1150,7 @@ void sub_83741( int a1)
         v20 = GetPictureBufferSize_12DAA4(v34, v32);
         v26 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v20);
         v37 = 0;
-        CreateBlankPicture_12D8F5(v19, v18, (int)v26);
+        CreateBlankPicture_12D8F5(v19, v18, v26);
         while ( v41 > (int16_t)v37 )
         {
           v21 = (int16_t)v37;
@@ -1958,7 +1958,7 @@ void sub_84BCE()
     word_19C160 = 420 - v5;
   SetWindow_128AB6(word_19C15E, word_19C160, v7 + word_19C15E, (int16_t)(v5 + word_19C160));
   EnableClipping_12B634();
-  FlicDraw_12A478(22, 22, ((int)(intptr_t)dword_19C150));
+  FlicDraw_12A478(22, 22, dword_19C150);
   sub_7A5F7(
     word_19C15E,
     word_19C160,
@@ -4550,7 +4550,7 @@ char sub_88B5B( int a1, char *a2, int16_t **a3)
     v9 = GetPictureBufferSize_12DAA4(v23, v8);
     v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     *a3 = v10;
-    CreateBlankPicture_12D8F5(v17, v8, (int)v10);
+    CreateBlankPicture_12D8F5(v17, v8, v10);
     v11 = (int)*a3;
     v12 = 0;
     v28 = 0;

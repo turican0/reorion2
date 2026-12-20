@@ -851,7 +851,7 @@ LABEL_88:
       ServiceAudioTick_FE8BE(0, 25, v28, a1);
       v66 = GetPictureBufferSize_12DAA4(187, 25);
       v67 = (_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, v66);
-      v68 = CreateBlankPicture_12D8F5(187, 25, (int)v67);
+      v68 = CreateBlankPicture_12D8F5(187, 25, v67);
       ServiceAudioTick_FE8BE(v68, 25, (int)v67, a1);
       v69 = ((int)(intptr_t)mainPool_192ED4);
       v70 = (int16_t *)LbxReloadNext_126B42(aRacesLbx, 0, mainPool_192ED4);

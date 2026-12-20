@@ -292,15 +292,15 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   MarkBlock_1112EC(mainPool_192ED4, 9);
   v5 = GetPictureBufferSize_12DAA4(24, 9);
   v28 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5);
-  CreateBlankPicture_12D8F5(24, 9, (int)v28);
+  CreateBlankPicture_12D8F5(24, 9, v28);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 92), v28);
   v6 = GetPictureBufferSize_12DAA4(24, 6);
   v32 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v6);
-  CreateBlankPicture_12D8F5(24, 6, (int)v32);
+  CreateBlankPicture_12D8F5(24, 6, v32);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 100), v32);
   v7 = GetPictureBufferSize_12DAA4(24, 108);
   v27 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
-  CreateBlankPicture_12D8F5(24, 108, (int)v27);
+  CreateBlankPicture_12D8F5(24, 108, v27);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 88), v27);
   v8 = 0;
   v29 = (int16_t *)(intptr_t)*(uint32_t *)(a1 + 96);
@@ -316,7 +316,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
       v24 = 4 * v8;
       /* vlna 122: pole ctyrbajtovych handlu - na x64 se nesmi cist jako 8 B */
       v10 = (int16_t *)(intptr_t)*(uint32_t *)(v24 + v25);
-      CreateBlankPicture_12D8F5(24, 108, (int)v10);
+      CreateBlankPicture_12D8F5(24, 108, v10);
       AddPictureToBitmap_12F7E6(0, (int16_t)(100 - *(_WORD *)(v24 + v26)), v27, v10);
       sub_12EFBD(0, 99, v10, (int *)v28, 1);
       AddPictureToBitmap_12F7E6(0, 102, v32, v10);
@@ -335,7 +335,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     v11 = (uint16_t)v34;
     v30 = (int16_t *)(intptr_t)*(uint32_t *)(v31 + 4 * (uint16_t)v33);   /* vlna 122 */
     v12 = v30;
-    CreateBlankPicture_12D8F5(160, 20, (int)v30);
+    CreateBlankPicture_12D8F5(160, 20, v30);
     v13 = 4 * v11;
     AddPictureToBitmap_12F7E6(0, 0, v29, v12);
     sub_10A064(v30, (int)(intptr_t)off_183B77[v13 / 4], 1u, 7u);   /* vlna 122 */
@@ -344,7 +344,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     {
       v16 = v30;
       sprintf(v23, "%3i%%", *(_DWORD *)(v26 + v13));
-      PrintToBitmap_122A6E(27, 3, v23, (int)v16);
+      PrintToBitmap_122A6E(27, 3, v23, v16);
       v17 = 0;
       do
       {
@@ -1591,7 +1591,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   v0 = GetPictureBufferSize_12DAA4(183, 20);
   v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v0);
   v33 = v1;
-  CreateBlankPicture_12D8F5(183, 20, (int)v1);
+  CreateBlankPicture_12D8F5(183, 20, v1);
   SetFontStyleOutline_120D79(2, &unk_183B2E);
   v40 = 0;
   PrintToBitmapCentered_1229C5(91, 2, (int)v26, (int)v1);
@@ -1602,7 +1602,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
     v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
     v37 = 4 * v3;
     *(_DWORD *)&v32[v37 + 32] = v4;
-    CreateBlankPicture_12D8F5(183, 164, (int)v4);
+    CreateBlankPicture_12D8F5(183, 164, v4);
     if ( v3 >= word_199934 )
     {
       v8 = v37;

@@ -1268,21 +1268,21 @@ char sub_122A1F( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00122A6E) --------------------------------------------------------
-char PrintToBitmap_122A6E(int a1, int a2, const char *a3, int a4)
+char PrintToBitmap_122A6E(int a1, int a2, const char *a3, type_flic_header *a4)
 {
   return PrintToBitmapDisplay_122AAB(a1, a2, a3, 0, a4);
 }
 
 
 //----- (00122AAB) --------------------------------------------------------
-char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, int a5)
+char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, type_flic_header *a5)
 {
   int i; // [esp+4h] [ebp-2Ch]
   int j; // [esp+4h] [ebp-2Ch]
   int v8; // [esp+10h] [ebp-20h]
 
   curFlic_1BC2A8 = a5;
-  if ( (*(_BYTE *)(a5 + 11) & 3) != 1 )
+  if ( (a5->unknown11 & 3) != 1 )
     ExitWithMessage_126487(aPrintOnlyWorks, a2);
   v8 = *(int *)((char *)&fontHeight_1B3E82 + 2) >> 16;
   if ( *(int *)((char *)&fontHeight_1B3E82 + 2) >> 16 )

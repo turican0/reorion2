@@ -3300,7 +3300,7 @@ LABEL_10:
     (int16_t)(*(_WORD *)dword_1A1120 - 10),
     (int16_t)(*(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) - 10),
     0);
-  FlicDraw_12A478(popupX_1A123A, popupY_1A123C, ((int)(intptr_t)dword_1A1120));
+  FlicDraw_12A478(popupX_1A123A, popupY_1A123C, dword_1A1120);
   FlicDrawCentered_C5CFF(
     (2 * popupX_1A123A + *dword_1A1120) / 2,
     (*(int16_t *)(((int)(intptr_t)dword_1A1120) + 2) + 2 * popupY_1A123C) / 2,

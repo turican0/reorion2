@@ -678,7 +678,7 @@ _DWORD *sub_A2D7C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a
   v29 = v22 + v14 + 90 - 2;
   sub_A3D84((int *)((uint8_t*)&dword_193184[v23] + 10), dword_193184[v23].unknown0);
   RemapPicture_133C9C(dword_193184[v23].unknown10, 35);
-  CreateBlankPicture_12D8F5(35, 35, (int)v13);
+  CreateBlankPicture_12D8F5(35, 35, v13);
   /* PORT (vlna 131): pole na +10 je v herni strukture 32bitovy ukazatel -
      sousedni radky ho ctou `*(_DWORD *)`, jen tyhle dve mista mela
      `*(int16_t **)`, coz na x64 nacte 8 bajtu a vysledek je nesmysl

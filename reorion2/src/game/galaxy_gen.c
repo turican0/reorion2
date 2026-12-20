@@ -1585,12 +1585,12 @@ void PlaceHomeWorlds_7C78E()
   CopyBackToOff_124E36();
   v2 = GetPictureBufferSize_12DAA4(325, 30);
   dword_19C2E4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
-  CreateBlankPicture_12D8F5(325, 30, ((int)(intptr_t)dword_19C2E4));
+  CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
   word_19C2F0 = 0;
   strcpy(byte_19C2F4, GetHString_7A990(0xA1u));
   sub_120DB3(4, v4);
   SetFontEffectColors_120DED(2, 1);
-  PrintToBitmap_122A6E(0, 0, byte_19C2F4, ((int)(intptr_t)dword_19C2E4));
+  PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7BF57 je epilog funkce */
 }
 

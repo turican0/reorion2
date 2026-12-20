@@ -114,7 +114,7 @@ int16_t LoadEventsBackground_20538()
   v0 = LbxReloadNext_126B42(aEventsLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19AA6C);
-  DrawPictureToBitmap_12F578(dword_19AA6C, (int)v0);
+  DrawPictureToBitmap_12F578(dword_19AA6C, v0);
   byte_19ACEF = 1;
   v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 320000);
   SetAnimBuffer_12D7B7((int)v1);

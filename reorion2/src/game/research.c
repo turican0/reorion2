@@ -1286,7 +1286,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   v18 = GetPictureBufferSize_12DAA4(437, 400);
   v19 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v18);
   v49 = v19;
-  CreateBlankPicture_12D8F5(437, 400, (int)v19);
+  CreateBlankPicture_12D8F5(437, 400, v19);
   sub_12E148(84, 40, 519, 439, (int)v19);
   if ( (uint16_t)v52 - (uint16_t)word_1AD6B4 <= 6 )
   {

@@ -547,13 +547,13 @@ int sub_12D88F( int a1, int a2)
 
 
 //----- (0012D8F5) --------------------------------------------------------
-int CreateBlankPicture_12D8F5( int a1, int a2, int a3)
+int CreateBlankPicture_12D8F5(int a1, int a2, void *a3)
 {
   int result; // eax
 
   InitPictureHeader_12D943(a1, a2, (_WORD *)a3);
-  result = a3 + 16;
-  MemSet_127678((char *)(a3 + 16), a1 * a2, 0);
+  result = (int)(intptr_t)((uint8_t *)a3 + 16);   /* eax: the pixel data */
+  MemSet_127678((char *)a3 + 16, a1 * a2, 0);
   return result;
 }
 

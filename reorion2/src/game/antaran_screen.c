@@ -114,7 +114,7 @@ int16_t LoadAntaranRoom_14C83()
   v0 = LbxReloadNext_126B42(aAntaroomLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A010);
-  DrawPictureToBitmap_12F578(dword_19A010, (int)v0);
+  DrawPictureToBitmap_12F578(dword_19A010, v0);
   SetPageOff_124D41();
   FlicUnpackIfNeeded_12B79D((int)v0);
   MarkPaletteChanged_1318D4(0, 255);

@@ -7385,8 +7385,8 @@ extern char PrintToBitmapRight_12297B();
 extern char PrintToBitmapCentered_1229C5();
 // plna signatura: char sub_122A1F( int a1, int a2, int a3, int a4, int a5);
 extern char sub_122A1F();
-char PrintToBitmap_122A6E(int a1, int a2, const char *a3, int a4);
-char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, int a5);
+char PrintToBitmap_122A6E(int a1, int a2, const char *a3, type_flic_header *a4);
+char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, type_flic_header *a5);
 char sub_122D8A(int a1, int a2, const char *a3, int a4, int a5, int16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4);
 int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
@@ -7698,8 +7698,7 @@ extern int SetAnimBuffer_12D7B7();
 extern int sub_12D7E3();
 // plna signatura: int sub_12D88F( int a1, int a2);
 extern int sub_12D88F();
-// plna signatura: int CreateBlankPicture_12D8F5( int a1, int a2, int a3);
-extern int CreateBlankPicture_12D8F5();
+int CreateBlankPicture_12D8F5(int a1, int a2, void *a3);
 // plna signatura: int InitPictureHeader_12D943( int a1, int a2, _WORD *a3);
 int InitPictureHeader_12D943( int a1, int a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int GetPictureBufferSize_12DAA4( int a1, int a2);
@@ -7736,8 +7735,7 @@ char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5);   /* vlna 105: skut
 int sub_12F2A2(int16_t *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5);
 char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int DrawPictureToBitmap_12F578(int a1, int a2);
-extern int DrawPictureToBitmap_12F578();
+int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2);
 // plna signatura: int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4);
 int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_12FDFF( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, int16_t *a7, int16_t *a8, int16_t *a9, int16_t *a10, int16_t *a11);
@@ -7774,8 +7772,7 @@ extern char sub_131B5D();
 int sub_131E6B(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int ApplyPaletteChanges_131F7B();
 extern int ApplyPaletteChanges_131F7B();
-// plna signatura: _DWORD *sub_132065(int a1);
-_DWORD *sub_132065(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *sub_132065(PoolMemType *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BYTE *sub_13209C(_BYTE *a1);
 _BYTE *sub_13209C(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BYTE *sub_1320E9(_BYTE *a1);
@@ -7882,8 +7879,7 @@ extern int DrawLongPatternLine_136A2F();
 _BYTE *sub_1370A3(_BYTE **a1, int a2, int a3, int a4, _WORD *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BYTE *sub_137121(_BYTE **a1, int a2, int a3, int a4, _WORD *a5);
 _BYTE *sub_137121(_BYTE **a1, int a2, int a3, int a4, _WORD *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_13719F(int a1, int a2, int a3);
-extern int sub_13719F();
+int sub_13719F(type_flic_header *a1, int a2, int a3);
 // plna signatura: int sub_13743E(int a1, int a2);
 extern int sub_13743E();
 // plna signatura: void sub_1376CF(int a1, int a2);

@@ -2394,7 +2394,7 @@ _BYTE *sub_3B4C0( int a1, int a2, int a3)
     v9 = word_19987A / 2 % 8 + 8;
   }
   FlicSetFrame_12B753(v10, v9);
-  DrawPictureToBitmap_12F578((int)v7, v8);
+  DrawPictureToBitmap_12F578(v7, v8);
   sub_1320E9((_BYTE *)dword_1928DC);
   sub_12DAFC((int)v7);
   sub_131528(v7, &v18, &v13, &v15, &v14);
@@ -2463,7 +2463,7 @@ void sub_3B627( int a1, int a2)
       SetPageOff_124D41();
       FlicSetFrame_12B753(v2, v7 % (int16_t)v18);
       v2 = LbxCacheLoad_127C27(aCmbtsfxLbx, 47, lbxCachePool_193174);
-      DrawPictureToBitmap_12F578((int)v14, v2);
+      DrawPictureToBitmap_12F578(v14, v2);
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
       DrawBeamLine_130098((int16_t)v16, (int16_t)v15, (int16_t)v17, (int16_t)v19, (int)v14);

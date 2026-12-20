@@ -71,7 +71,7 @@ int16_t DrawHumanPlayersScreen_626D6()
     v9[v1] = -89;
   }
   while ( (int16_t)v0 < 8 );
-  FlicDraw_12A478(v14, v13, ((int)(intptr_t)dword_19B874));
+  FlicDraw_12A478(v14, v13, dword_19B874);
   qmemcpy(v11, BuildColorRamp_8E5C5(1u, 154, 156), sizeof(v11));
   qmemcpy(v10, BuildColorRamp_8E5C5(1u, 154, 159), sizeof(v10));
   v2 = v14;

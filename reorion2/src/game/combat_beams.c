@@ -1554,9 +1554,9 @@ void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v12 = (uint8_t)byte_182477[(int16_t)v10] * (uint8_t)byte_182477[(int16_t)v10] + 32;
     MarkBlock_1112EC(mainPool_192ED4, v9);
     v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v12);
-    CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], (int)v13);
+    CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], v13);
     v14 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v12);
-    CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], (int)v14);
+    CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], v14);
     if ( a7 || dword_18246B )
     {
       if ( a7 >= *(int16_t *)(sub_A97F7(v50, v46, a4, a5) + 6) - 1 || dword_18246B && !word_182483 )
@@ -1582,7 +1582,7 @@ void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v17 = sub_A97F7(v50, v46, a4, a5);
     FlicSetFrame_12B753(v17, v38);
     v18 = sub_A97F7(v50, v46, a4, a5);
-    DrawPictureToBitmap_12F578((int)v13, v18);
+    DrawPictureToBitmap_12F578(v13, v18);
     switch ( (int16_t)v42 )
     {
       case 0:
@@ -1654,7 +1654,7 @@ LABEL_21:
       sub_34454(0, &v49, &v53);
       v52 += v49;
       v51 += v53;
-      DrawPictureToBitmap_12F578((int)v14, ((int)(intptr_t)dword_19285C));
+      DrawPictureToBitmap_12F578(v14, dword_19285C);
       sub_131528(v14, &v39, &v48, &v43, &v47);
       sub_12EB23(v43 / 2 - (int16_t)v40 / 2, v47 / 2 - (int16_t)v40 / 2, v14, (int *)v13, 0xF0u);
       SetWindow_128AB6(0, 0, 639, 350);
@@ -1946,7 +1946,7 @@ _DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
     v13 = LbxCacheLoad_127C27(aBeamsLbx, v12, lbxCachePool_193174);
     FlicSetFrame_12B753(v13, (int16_t)v23);
     v9 = LbxCacheLoad_127C27(aBeamsLbx, v12, lbxCachePool_193174);
-    DrawPictureToBitmap_12F578((int)v8, v9);
+    DrawPictureToBitmap_12F578(v8, v9);
     switch ( v22 )
     {
       case 0:
@@ -3450,7 +3450,7 @@ LABEL_11:
   }
   v15 = GetEString_CDF5C(224);
   v16 = LbxCacheLoad_127C27(v15, v14, v13);
-  DrawPictureToBitmap_12F578((int)v10, v16);
+  DrawPictureToBitmap_12F578(v10, v16);
 LABEL_21:
   if ( combatUnits_192864[a1].unknown35 > 4u
     && combatUnits_192864[a1].unknown35 < 9u )
@@ -3472,7 +3472,7 @@ LABEL_24:
     v18 = (int)v9;
     goto LABEL_24;
   }
-  DrawPictureToBitmap_12F578((int)v9, (int)v10);
+  DrawPictureToBitmap_12F578(v9, v10);
 LABEL_31:
   if ( a2 == 100 )
   {
@@ -3645,7 +3645,7 @@ LABEL_12:
       sub_34454(a1, &v18, &v12);
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
-      FlicDraw_12A478(v18 + v14, v12 + v13, ((int)(intptr_t)dword_19283C));
+      FlicDraw_12A478(v18 + v14, v12 + v13, dword_19283C);
       DisableClipping_12B65C();
       LOWORD(v9) = ResetWindow_128BE7();
       TogglePagesWithAudio_1077D(0, 0, 0, 0);
@@ -3703,7 +3703,7 @@ _DWORD *sub_ACCDB( int a1)
   MarkBlock_1112EC(mainPool_192ED4, 6);
   v8 = GetRemainingBlockSpace_111499(mainPool_192ED4);
   v9 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v8 - 100);
-  DrawPictureToBitmap_12F578((int)v9, dword_192948);
+  DrawPictureToBitmap_12F578(v9, dword_192948);
   sub_12DAFC((int)v9);
   SetWindow_128AB6(0, 0, 639, 350);
   EnableClipping_12B634();
@@ -3790,7 +3790,7 @@ _BYTE *sub_ACE08( int a1, int a2, int a3)
   MarkBlock_1112EC(mainPool_192ED4, v16);
   v17 = GetRemainingBlockSpace_111499(mainPool_192ED4);
   v18 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v17 - 100);
-  DrawPictureToBitmap_12F578((int)v18, dword_192948);
+  DrawPictureToBitmap_12F578(v18, dword_192948);
   sub_12DAFC((int)v18);
   v19 = (int16_t)v24;
   DrawBeamLine_130098((int16_t)v25, (int16_t)v24, (int16_t)v23, (int16_t)v22, (int)v18);
@@ -4054,7 +4054,7 @@ void sub_AD3CA( int a1, int a2)
       MarkTime_12C2A0();
       SetPageOff_124D41();
       FlicSetFrame_12B753(dword_192948, v9);
-      DrawPictureToBitmap_12F578((int)v2, dword_192948);
+      DrawPictureToBitmap_12F578(v2, dword_192948);
       sub_12DAFC((int)v2);
       sub_1320E9(dword_192944);
       SetWindow_128AB6(0, 0, 639, 350);
@@ -4189,7 +4189,7 @@ LABEL_22:
         v15 = GetEString_CDF5C(224);
         v16 = LbxCacheLoad_127C27(v15, v9, v10);
         FlicSetFrame_12B753(v16, word_19987A % *(int16_t *)(v16 + 6));
-        DrawPictureToBitmap_12F578((int)v4, v16);
+        DrawPictureToBitmap_12F578(v4, v16);
         goto LABEL_23;
       }
       if ( (((int)v7->unknown35 >> 2) & 1) != 0 )
@@ -4359,7 +4359,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
       CombatAnimationTick_2F4EE();
       v12 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 40, lbxCachePool_193174);
       FlicSetFrame_12B753(v12, v10);
-      DrawPictureToBitmap_12F578((int)v20, v12);
+      DrawPictureToBitmap_12F578(v20, v12);
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
       DrawBeamLine_130098((int16_t)v24, (int16_t)v27, (int16_t)v22, (int16_t)v26, (int)v20);
@@ -4453,8 +4453,8 @@ void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
     v6 = 99;
   if ( v6 > 1 )
   {
-    CreateBlankPicture_12D8F5(98, 98, ((int)(intptr_t)dword_192824));
-    CreateBlankPicture_12D8F5(98, 98, ((int)(intptr_t)dword_19283C));
+    CreateBlankPicture_12D8F5(98, 98, dword_192824);
+    CreateBlankPicture_12D8F5(98, 98, dword_19283C);
     combatUnits_192864[a1].unknown35 += a5;
     GetCombatUnitPicture_32B26(a1, 0, 0, 0);
     combatUnits_192864[a1].unknown35 -= a5;
@@ -5320,7 +5320,7 @@ LABEL_54:
       {
         case 0:
           FlicSetFrame_12B753(a5, 16 * SWORD2(v67) + (int16_t)v65);
-          DrawPictureToBitmap_12F578(((int)(intptr_t)dword_19283C), a5);
+          DrawPictureToBitmap_12F578(dword_19283C, a5);
           break;
         case 1:
           FlicSetFrame_12B753(a5, 16 * (8 - SWORD2(v67)) + (int16_t)v65);
@@ -5330,7 +5330,7 @@ LABEL_54:
           goto LABEL_86;
         case 2:
           FlicSetFrame_12B753(a5, 16 * SWORD2(v67) - 128 + (int16_t)v65);
-          DrawPictureToBitmap_12F578(((int)(intptr_t)dword_19283C), a5);
+          DrawPictureToBitmap_12F578(dword_19283C, a5);
           sub_12DFB2(((int)(intptr_t)dword_192840), dword_19283C, 0);
           v54 = 3;
           goto LABEL_87;
@@ -5350,7 +5350,7 @@ LABEL_87:
       if ( combatUnits_192864[a1].unknown32 == combatDefender_19988E )
         sub_137D86(((int)(intptr_t)dword_19283C), (int)v55, 32, 32);
       v14 = (int16_t)LODWORD(v61);
-      FlicDraw_12A478(SWORD4(v61),(int)LODWORD(v61), ((int)(intptr_t)dword_19283C));
+      FlicDraw_12A478(SWORD4(v61),(int)LODWORD(v61), dword_19283C);
       DisableClipping_12B65C();
       LOWORD(v48) = ResetWindow_128BE7();
       TogglePagesWithAudio_1077D(0, 0, 0, 0);

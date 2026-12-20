@@ -3057,7 +3057,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   v2 = LbxReloadNext_126B42(aDiplomatLbx_0, players_197F98[(int16_t)a1].picture, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A2D0);
-  DrawPictureToBitmap_12F578(dword_19A2D0, (int)v2);
+  DrawPictureToBitmap_12F578(dword_19A2D0, v2);
   SetPageOff_124D41();
   Fill_128C32(0, 0, 639, 479, 0);
   FlicUnpackIfNeeded_12B79D((int)v2);

@@ -1099,7 +1099,7 @@ _BYTE *sub_137121(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
 
 
 //----- (0013719F) --------------------------------------------------------
-int sub_13719F(int a1, int a2, int a3)
+int sub_13719F(type_flic_header *a1, int a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax

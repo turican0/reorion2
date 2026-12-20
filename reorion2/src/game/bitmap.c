@@ -515,7 +515,7 @@ char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5)
 
 
 //----- (0012F578) --------------------------------------------------------
-int DrawPictureToBitmap_12F578(int a1, int a2)
+int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
 {
   int result; // eax
   int16_t v3; // ax
@@ -533,13 +533,13 @@ int DrawPictureToBitmap_12F578(int a1, int a2)
   int16_t v16; // [esp+A8h] [ebp-4h]
 
   curFlic_1BC2A8 = a2;
-  v13 = *(_WORD *)a2;
-  v14 = *(_WORD *)(a2 + 2);
-  CreateBlankPicture_12D8F5(*(_WORD *)a2, v14, a1);
+  v13 = a2->unknown0;
+  v14 = (int16_t)a2->unknown2;
+  CreateBlankPicture_12D8F5((uint16_t)a2->unknown0, v14, a1);
   curFlic_1BC2A8 = a2;
-  if ( (*(_BYTE *)(a2 + 11) & 3) == 1 )
+  if ( (a2->unknown11 & 3) == 1 )
     return (int)MemCopy_12779E(
-                  (_BYTE *)(a1 + 16),
+                  (_BYTE *)a1 + 16,
                   (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16))),
                   v14 * v13);
   if ( curFlic_1BC2A8->unknown9 )
@@ -570,7 +570,7 @@ int DrawPictureToBitmap_12F578(int a1, int a2)
         v11 = v16 + v10;
         while ( v10 < v11 )
         {
-          *(_BYTE *)(v10 + a1 + 16) = *(_BYTE *)(v9 + v7);
+          *((_BYTE *)a1 + v10 + 16) = *(_BYTE *)(v9 + v7);
           ++v9;
           ++v10;
         }

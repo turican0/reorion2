@@ -5944,7 +5944,7 @@ LABEL_36:
     word_199242[combatDefender_19988E] = v72;
   }
   ServiceAudioTick_FE8BE(v62, 0, 0, 0);
-  vars6 = sub_132065(((int)(intptr_t)mainPool_192ED4));
+  vars6 = sub_132065(mainPool_192ED4);
   v73 = sub_13209C(vars6);
   ServiceAudioTick_FE8BE(v73, 0, 0, 0);
   if ( (uint16_t)a29 == numStars_19999A )
@@ -6036,7 +6036,7 @@ LABEL_107:
   v82 = 1;
   LoadCombatBeamGraphics_A7518(v165);
   v175 = 23;
-  dword_192950 = (_BYTE *)sub_132065(((int)(intptr_t)mainPool_192ED4));
+  dword_192950 = (_BYTE *)sub_132065(mainPool_192ED4);
   ServiceAudioTick_FE8BE(((int)(intptr_t)dword_192950), 0, 0, 0);
   do
   {
@@ -6057,7 +6057,7 @@ LABEL_107:
   v87 = 1;
   v88 = sub_13209C(dword_192950);
   ServiceAudioTick_FE8BE(v88, 0, 0, 0);
-  dword_192928 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+  dword_192928 = (int)sub_132065(mainPool_192ED4);
   v182 = 53;
   v89 = LbxCacheLoad_127C27(aCmbtsfxLbx_1, 52, lbxCachePool_193174);
   v90 = FlicUnpackIfNeeded_12B79D(v89);
@@ -6076,7 +6076,7 @@ LABEL_107:
   MarkPaletteChanged_1318D4(0, 255);
   sub_133237();
   sub_13209C((_BYTE *)dword_192928);
-  dword_1928C4 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+  dword_1928C4 = (int)sub_132065(mainPool_192ED4);
   v95 = 1;
   v96 = LbxCacheLoad_127C27(aSphersfxLbx_0, 0, lbxCachePool_193174);
   ServiceAudioTick_FE8BE(v96, 0, 0, 0);
@@ -6103,7 +6103,7 @@ LABEL_107:
     dword_192948 = (int)LbxReloadNext_126B42(aCmbtsfxLbx_1, 2, mainPool_192ED4);
     ServiceAudioTick_FE8BE(dword_192948, 0, 0, 0);
     v184 = 23;
-    dword_192944 = (_BYTE *)sub_132065(((int)(intptr_t)mainPool_192ED4));
+    dword_192944 = (_BYTE *)sub_132065(mainPool_192ED4);
     do
     {
       v152 = v184;
@@ -6125,7 +6125,7 @@ LABEL_107:
   if ( v167 )
   {
     v185 = 60;
-    dword_1928DC = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+    dword_1928DC = (int)sub_132065(mainPool_192ED4);
     v95 = 0;
     v106 = LbxCacheLoad_127C27(aCmbtsfxLbx_1, 46, lbxCachePool_193174);
     FlicUnpackIfNeeded_12B79D(v106);
@@ -6150,7 +6150,7 @@ LABEL_107:
   if ( v166 )
   {
     v95 = 1;
-    dword_192954 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+    dword_192954 = (int)sub_132065(mainPool_192ED4);
     do
     {
       v112 = 6 * (int16_t)v95 + 30;
@@ -6172,7 +6172,7 @@ LABEL_107:
   if ( v32 )
   {
     v95 = 1;
-    dword_1928AC = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+    dword_1928AC = (int)sub_132065(mainPool_192ED4);
     ServiceAudioTick_FE8BE(dword_1928AC, 0, 0, 0);
     v117 = 53;
     v118 = LbxCacheLoad_127C27(aCmbtsfxLbx_1, 40, lbxCachePool_193174);
