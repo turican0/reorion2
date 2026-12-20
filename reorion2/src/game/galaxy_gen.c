@@ -88,7 +88,7 @@ char sub_7AD13(int a1, int a2)
     else
     {
       SetFontStyle_120BB5(4, v32);
-      v27 = (int16_t *)dword_19C2E4;
+      v27 = dword_19C2E4;
       v8 = GetStringWidth_12066F(byte_19C2F4);
       v9 = (int16_t)dword_19BFD8;
       v4 = (int)&word_19C2F0;
@@ -809,7 +809,7 @@ int GenerateGalaxy_7B8CD()
     if ( word_19C2F0 < dword_19BFD8 )
     {
       SetFontStyle_120BB5(4, v27);
-      v23 = (int16_t *)dword_19C2E4;
+      v23 = dword_19C2E4;
       v13 = GetStringWidth_12066F(byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
       v11 = (int)&word_19C2F0;
@@ -821,7 +821,7 @@ int GenerateGalaxy_7B8CD()
     if ( word_19C2F0 < dword_19BFD8 )
     {
       SetFontStyle_120BB5(4, v27);
-      v24 = (int16_t *)dword_19C2E4;
+      v24 = dword_19C2E4;
       v15 = GetStringWidth_12066F(byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
       v16 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v15) / 2, 215, byte_19C2F4, v24, 0);
@@ -849,7 +849,7 @@ int GenerateGalaxy_7B8CD()
     stars_19306C[(int16_t)v26[k]].owner = k;
   SetupHomeSystems_7C4AF();
   SetFontStyle_120BB5(4, v27);
-  v25 = (int16_t *)dword_19C2E4;
+  v25 = dword_19C2E4;
   v20 = GetStringWidth_12066F(byte_19C2F4);
   v21 = (int16_t)dword_19BFD8;
   v22 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v20) / 2, 215, byte_19C2F4, v25, 1);
@@ -1584,13 +1584,13 @@ void PlaceHomeWorlds_7C78E()
   FlicDraw_12A478(0, 0, v1);
   CopyBackToOff_124E36();
   v2 = GetPictureBufferSize_12DAA4(325, 30);
-  dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
-  CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
+  dword_19C2E4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
+  CreateBlankPicture_12D8F5(325, 30, ((int)(intptr_t)dword_19C2E4));
   word_19C2F0 = 0;
   strcpy(byte_19C2F4, GetHString_7A990(0xA1u));
   sub_120DB3(4, v4);
   SetFontEffectColors_120DED(2, 1);
-  PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
+  PrintToBitmap_122A6E(0, 0, byte_19C2F4, ((int)(intptr_t)dword_19C2E4));
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7BF57 je epilog funkce */
 }
 

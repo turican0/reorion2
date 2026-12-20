@@ -282,10 +282,10 @@ unsigned int sub_64A02(uint16_t *a1, _WORD *a2, _WORD *a3)
     ++v4;
   }
   v5 = (uint16_t)AddButtonField_1151B0(
-                           word_19B974 + word_19B96C - *(_WORD *)dword_192788 - 35,
-                           word_19B97A + word_19B96E - *(_WORD *)(dword_192788 + 2) - 16,
+                           word_19B974 + word_19B96C - *dword_192788 - 35,
+                           word_19B97A + word_19B96E - *(_WORD *)(((int)(intptr_t)dword_192788) + 2) - 16,
                            (int)&unk_1791B0,
-                           (_WORD *)dword_192788,
+                           dword_192788,
                            asc_1791B1,
                            40);
   v6 = (_WORD *)dword_1927C4;
@@ -643,10 +643,10 @@ int16_t sub_65288(_WORD *a1, _WORD *a2)
                                       40);
   }
   *a1 = (uint16_t)AddButtonField_1151B0(
-                            word_19B974 + word_19B96C - *(_WORD *)dword_192788 - 35,
-                            word_19B97A + word_19B96E - *(_WORD *)(dword_192788 + 2) - 16,
+                            word_19B974 + word_19B96C - *dword_192788 - 35,
+                            word_19B97A + word_19B96E - *(_WORD *)(((int)(intptr_t)dword_192788) + 2) - 16,
                             (int)&unk_1791B0,
-                            (_WORD *)dword_192788,
+                            dword_192788,
                             asc_1791B1,
                             40);
   AddHiddenField_11438B(word_19B96C, word_19B96E, word_19B974 + word_19B96C, word_19B97A + word_19B96E, &unk_1791B0, 0);
@@ -1385,7 +1385,7 @@ int sub_663B8()
   else
     v2 = 10;
   v3 = *v0;
-  word_19B96A = *(_WORD *)(dword_192788 + 2) + 16 * v2;
+  word_19B96A = *(_WORD *)(((int)(intptr_t)dword_192788) + 2) + 16 * v2;
   word_19B974 = v3;
   word_19B97A = *(_WORD *)(dword_19277C + 2) + v1 + word_19B96A;
   word_19B96C = (640 - v3) / 2;
@@ -2926,7 +2926,7 @@ int sub_686CB(int a1, int a2)
     v4 = a2;
   else
     v4 = 10;
-  word_19B96A = *(_WORD *)(dword_192788 + 2) + 16 * v4 + 20;
+  word_19B96A = *(_WORD *)(((int)(intptr_t)dword_192788) + 2) + 16 * v4 + 20;
   word_19B97A = v3 + v2 + word_19B96A;
   word_19B974 = *(_WORD *)dword_19275C;
   word_19B96C = (640 - word_19B974) / 2;
@@ -6346,7 +6346,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v82 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
   dword_192780 = (int)v82;
   dword_19277C = (int)LbxReloadNext_126B42(off_18175C, v59, mainPool_192ED4);
-  dword_192788 = (int)LbxReloadNext_126B42(off_18175C, (int16_t)(v59 + 1), mainPool_192ED4);
+  dword_192788 = (_WORD *)LbxReloadNext_126B42(off_18175C, (int16_t)(v59 + 1), mainPool_192ED4);
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   shipDesignState_1927A8 = (type_ship_design_state *)AllocateFirstBlock_110CEE(dword_192EE8, 293);
   dword_192694 = (type_rec_192694 *)AllocateNextBlock_110D3C(dword_192EE8, 240);

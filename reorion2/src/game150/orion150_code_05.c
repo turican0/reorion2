@@ -927,7 +927,7 @@ LABEL_78:
               v41 = *(int16_t *)(a1 - 52);
               FlicDrawCentered_C5CFF(*(_WORD *)(a1 - 72), v41, (int16_t *)v22);
               if ( *(_WORD *)(a1 - 772) != 2 )
-                sub_1320E9(dword_192950);
+                sub_1320E9(((int)(intptr_t)dword_192950));
               if ( *(_BYTE *)(a1 - 4) )
               {
                 v42 = *(int16_t *)(a1 - 760);
@@ -1266,7 +1266,7 @@ LABEL_14:
 // 17FC09: using guessed type int16_t word_17FC09;
 // 17FCE7: using guessed type int16_t word_17FCE7;
 // 17FCE9: using guessed type int16_t word_17FCE9;
-// 192950: using guessed type int dword_192950;
+// 192950: using guessed type int ((int)(intptr_t)dword_192950);
 // 193174: using guessed type int lbxCachePool_193174;
 // 199224: using guessed type int16_t word_199224[15];
 // 19987E: using guessed type int dword_19987E;

@@ -6949,7 +6949,7 @@ char * sub_1FA583(unsigned int a1)
   int v6; // eax
   _DWORD v8[4]; // [esp+Ch] [ebp-10h] BYREF
 
-  v2 = (char *)(dword_1AAF72 + 350000);
+  v2 = (char *)(((int)(intptr_t)dword_1AAF72) + 350000);
   if ( (unsigned int)&v2[-a1] <= 3 )
     sub_1ECCDF(1, "failed check '%s', unpack short read in %s", &byte_24666B[151], byte_246A53);
   if ( a1 < (unsigned int)v8 )
@@ -6975,7 +6975,7 @@ char * sub_1FA583(unsigned int a1)
       v8[0]);
   return sub_1FA513(v4, v2, &byte_246A65[18]);
 }
-// 1AAF72: using guessed type int dword_1AAF72;
+// 1AAF72: using guessed type int ((int)(intptr_t)dword_1AAF72);
 // 23E5E4: using guessed type _DWORD dword_23E5E4[7];
 // 24666B: using guessed type _BYTE byte_24666B[314];
 // 246A53: using guessed type _BYTE byte_246A53[18];

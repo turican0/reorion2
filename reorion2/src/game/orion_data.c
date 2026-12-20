@@ -1331,6 +1331,44 @@ PoolMemType* dword_192EF4; // weak
 uint8_t* dword_193068; // weak
 type_star* stars_19306C;
 type_planet* planets_1930D4;
+_BYTE* dword_192944;   /* was an int dseg slot */
+char* dword_1AA31C;   /* was an int dseg slot */
+char* dword_1AA2E4;   /* was an int dseg slot */
+char* dword_1AA2F8;   /* was an int dseg slot */
+char* dword_1AA330;   /* was an int dseg slot */
+char* dword_1AA338;   /* was an int dseg slot */
+char* dword_19A2C8;   /* was an int dseg slot */
+_WORD* dword_192788;   /* was an int dseg slot */
+int16_t* dword_19B874;   /* was an int dseg slot */
+PoolMemType* animBuffer_1BC324;   /* was an int dseg slot */
+_BYTE* dword_1AA3E4;   /* was an int dseg slot */
+int* dword_18A690;   /* was an int dseg slot */
+int16_t* dword_19285C;   /* was an int dseg slot */
+int16_t* dword_192840;   /* was an int dseg slot */
+unsigned int* dword_18AC24;   /* was an int dseg slot */
+char* dword_1AA2D0;   /* was an int dseg slot */
+char* dword_1AA300;   /* was an int dseg slot */
+char* dword_1AA30C;   /* was an int dseg slot */
+char* dword_1AA334;   /* was an int dseg slot */
+char* dword_1AA340;   /* was an int dseg slot */
+char* dword_19A2AC;   /* was an int dseg slot */
+int* dword_18A68C;   /* was an int dseg slot */
+int16_t* dword_19F7C4;   /* was an int dseg slot */
+int16_t* dword_1A1120;   /* was an int dseg slot */
+char* dword_1AA328;   /* was an int dseg slot */
+int16_t* dword_19F7B0;   /* was an int dseg slot */
+char* dword_19A0C4;   /* was an int dseg slot */
+_WORD* dword_18A6A0;   /* was an int dseg slot */
+int16_t* dword_19C2E4;   /* was an int dseg slot */
+char* dword_1AAF72;   /* was an int dseg slot */
+int16_t* dword_19C034;   /* was an int dseg slot */
+char* dword_1AAEA4;   /* was an int dseg slot */
+int16_t* dword_19C150;   /* was an int dseg slot */
+_BYTE* dword_192950;   /* was an int dseg slot */
+int16_t* dword_19DD8C;   /* was an int dseg slot */
+uint8_t* dword_1C40EA;   /* was an int dseg slot */
+_DWORD* dword_1B066C;   /* was an int dseg slot */
+int16_t* dword_19283C;   /* was an int dseg slot */
 int16_t* dword_192824;   /* was an int dseg slot */
 PoolMemType* mainPool_192ED4;   /* was an int dseg slot */
 type_leader* leaders_1930DC;   /* was an int dseg slot */

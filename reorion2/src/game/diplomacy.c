@@ -2013,9 +2013,9 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   sub_1CA7C(a1, a2, &word_19AA3E, &word_19AA3A, (int)byte_19AA5E);
   v4 = GetPopulationAtStar_E5B69(a2, selectedStar_199960);   /* 1A291 mov word_192A42, ax */
   word_19AA42 = v4;
-  LoadLbxMessage_249F9(aJimtext2Lbx, 56, (char *)dword_19A2AC, 30);
-  DecodeMsgNum_24E08((char *)dword_19A2AC, word_19AA42, 30);
-  LoadLbxMessage_249F9(aJimtext2Lbx, 58, (char *)dword_19A2C8, 35);
+  LoadLbxMessage_249F9(aJimtext2Lbx, 56, dword_19A2AC, 30);
+  DecodeMsgNum_24E08(dword_19A2AC, word_19AA42, 30);
+  LoadLbxMessage_249F9(aJimtext2Lbx, 58, dword_19A2C8, 35);
   v5 = 0;
   DecodeMsgStar_24E27((char *)(intptr_t)dword_19A2C8, selectedStar_199960, 35);
   do
@@ -3154,9 +3154,9 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   while ( (int16_t)v31 < 3 );
   dword_19A2BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
   dword_19A2A4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20);
-  dword_19A2AC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A2AC = (char *)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   dword_19A29C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
-  dword_19A2C8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 35);
+  dword_19A2C8 = (char *)AllocateNextBlock_110D3C(mainPool_192ED4, 35);
   dword_19A2A0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
   dword_19A298 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
   dword_19A2C0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
@@ -3480,10 +3480,10 @@ LABEL_19:
       selectedStar_199960 = word_19AA34 - 1;
       v14 = GetPopulationAtStar_E5B69(a1, word_19AA34 - 1);   /* 1C694 mov word_192A42, ax */
       word_19AA42 = v14;
-      LoadLbxMessage_249F9(aJimtext2Lbx, 56, (char *)dword_19A2AC, 30);
+      LoadLbxMessage_249F9(aJimtext2Lbx, 56, dword_19A2AC, 30);
       v8 = 35;
-      DecodeMsgNum_24E08((char *)dword_19A2AC, word_19AA42, 30);
-      LoadLbxMessage_249F9(aJimtext2Lbx, 58, (char *)dword_19A2C8, 35);
+      DecodeMsgNum_24E08(dword_19A2AC, word_19AA42, 30);
+      LoadLbxMessage_249F9(aJimtext2Lbx, 58, dword_19A2C8, 35);
       v9 = 35;
       v10 = selectedStar_199960;
       DecodeMsgStar_24E27((char *)(intptr_t)dword_19A2C8, selectedStar_199960, 35);
@@ -3596,7 +3596,7 @@ void sub_1C8D9( int a1, int a2)
   }
   SetFontStyleShadow_120CCB(4, v3);
   v10 = v11;
-  strcpy(v11, (char *)dword_19A2C8);
+  strcpy(v11, dword_19A2C8);
   if ( !CanGiveStarSystem_E4A09(a1, (uint8_t)byte_19AA63, (uint8_t)byte_19AA64) )
   {
     SetFontStyleShadow_120CCB(4, &unk_180DDC);
@@ -3617,7 +3617,7 @@ void sub_1C8D9( int a1, int a2)
     v5 = &unk_180DDC;
   SetFontStyleShadow_120CCB(3, v5);
   v6 = 32;
-  Print_1212B3(10, 309, dword_19A2AC);
+  Print_1212B3(10, 309, ((int)(intptr_t)dword_19A2AC));
   v12 = 0;
   v15 = 323;
   while ( (int16_t)v12 < word_19AA3A )
@@ -5465,11 +5465,11 @@ void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4)
   LOBYTE(v52) = LoadLbxMessage_249F9(aJimtext2Lbx, 2, (char *)dword_19A2BC, 40);
   ServiceAudioTick_FE8BE(0, 2, v51, v58);
   LoadLbxMessage_249F9(aJimtextLbx_0, 46, (char *)dword_19A2A4, 20);
-  v53 = dword_19A2AC;
-  LOBYTE(v54) = LoadLbxMessage_249F9(aJimtext2Lbx, 56, (char *)dword_19A2AC, 30);
+  v53 = ((int)(intptr_t)dword_19A2AC);
+  LOBYTE(v54) = LoadLbxMessage_249F9(aJimtext2Lbx, 56, dword_19A2AC, 30);
   ServiceAudioTick_FE8BE(0, 56, v53, v58);
   LoadLbxMessage_249F9(aJimtext2Lbx, 57, (char *)dword_19A29C, 30);
-  LoadLbxMessage_249F9(aJimtext2Lbx, 58, (char *)dword_19A2C8, 35);
+  LoadLbxMessage_249F9(aJimtext2Lbx, 58, dword_19A2C8, 35);
   LoadLbxMessage_249F9(aJimtext2Lbx, 67, (char *)dword_19A2A0, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 68, (char *)dword_19A298, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 69, (char *)dword_19A2C0, 40);

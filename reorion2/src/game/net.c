@@ -121,7 +121,7 @@ _BYTE *sub_F70EB(int a1, uint8_t *a2, int16_t *a3, char *a4, int a5)
   v20 = &a4[a5];
   v24 = 0;
   if ( StreamSeek_F6F90(v15, 0, 0) )
-    ExitWithMessage_126487((char *)dword_1AAEA4, 0);
+    ExitWithMessage_126487(dword_1AAEA4, 0);
   v19 = (uint8_t *)a3 + (_DWORD)a2;
   v22 = v23 - 8;
   v16 = v23 - a2;
@@ -129,7 +129,7 @@ _BYTE *sub_F70EB(int a1, uint8_t *a2, int16_t *a3, char *a4, int a5)
   {
     v8 = sub_F6FD9(v15);
     if ( v8 == -1 && v23 != v19 )
-      ExitWithMessage_126487((char *)dword_1AAEA4, v7);
+      ExitWithMessage_126487(dword_1AAEA4, v7);
     v9 = v6;
     v10 = v7;
     v17 = &v23[-(int)v18];   /* 32-bit wrap = step back */
@@ -342,7 +342,7 @@ char *sub_F73C2(int a1, int a2, int16_t *a3)
     {
     dword_1AB0CF = fopen(aModemTmp, (char *)(intptr_t)a1);   /* F7422 edx = ebx = a1 (mode) */
       if ( !dword_1AB0CF )
-        ExitWithMessage_126487((char *)dword_1AAEA4, 0);   /* F7437 */
+        ExitWithMessage_126487(dword_1AAEA4, 0);   /* F7437 */
       byte_1AB0CE = 1;
     }
   }
@@ -355,10 +355,10 @@ void sub_F747B(char *a1, void *a2, int16_t *a3)
 {
   ServiceAudioTick_FE8BE((int)a1, (int)a2, (int)a3, a3);
   if ( StreamSeek_F6F90((int)a1, 0, 0) )
-    ExitWithMessage_126487((char *)dword_1AAEA4, 0);
+    ExitWithMessage_126487(dword_1AAEA4, 0);
   ServiceAudioTick_FE8BE(0, 0, 0, a3);
   if ( sub_F707D(a2, (int)a3, 1, a1) != 1 )
-    ExitWithMessage_126487((char *)dword_1AAEA4, (int)a3);
+    ExitWithMessage_126487(dword_1AAEA4, (int)a3);
   ServiceAudioTick_FE8BE(1, (int)a3, 1, a3);
 }
 
@@ -503,7 +503,7 @@ void sub_F74CD( int a1, int a2, int a3)
     if ( *v13 == 1 )
     {
       if ( fclose(*(_DWORD *)(v13 + 1)) )
-        ExitWithMessage_126487((char *)dword_1AAEA4, v14);
+        ExitWithMessage_126487(dword_1AAEA4, v14);
       *v13 = 0;
       *(_DWORD *)(v13 + 1) = 0;
     }
@@ -518,7 +518,7 @@ void sub_F74CD( int a1, int a2, int a3)
   if ( *v10 == 1 )
   {
     if ( fclose(*(_DWORD *)(v10 + 1)) )
-      ExitWithMessage_126487((char *)dword_1AAEA4, v9);
+      ExitWithMessage_126487(dword_1AAEA4, v9);
     *v10 = 0;
     *(_DWORD *)(v10 + 1) = 0;
   }
@@ -590,7 +590,7 @@ char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3)
     if ( *v6 == 1 )
     {
       if ( fclose(*(_DWORD *)(v6 + 1)) )
-        ExitWithMessage_126487((char *)dword_1AAEA4, (int)v23);
+        ExitWithMessage_126487(dword_1AAEA4, (int)v23);
       *v6 = 0;
       *(_DWORD *)(v6 + 1) = 0;
     }
@@ -606,7 +606,7 @@ char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3)
   {
     v10 = fclose(*(_DWORD *)(v8 + 1));
     if ( v10 )
-      ExitWithMessage_126487((char *)dword_1AAEA4, (int)v20);
+      ExitWithMessage_126487(dword_1AAEA4, (int)v20);
     *v8 = 0;
     *(_DWORD *)(v8 + 1) = 0;
   }
@@ -2903,7 +2903,7 @@ char sub_FAAD8(int16_t *a1)
     v5 = sprintf(&textBuffer_18FF78, (char *)dword_1AB100, word_1AAF6E + 1, word_1AAF70);
     LODWORD(v5) = DrawNetBackground_F2C8B();
   }
-  DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
+  DecodeNetBroadcast_F79F6(dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
   memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
   dword_1AAF72 = 0;
   v6 = ReleaseBlock_1113CC(mainPool_192ED4, 0);
@@ -2976,7 +2976,7 @@ char sub_FAC85(int16_t *a1)
     LODWORD(v6) = DrawNetBackground_F2C8B();
     TogglePagesWithAudio_1077D(v6, SHIDWORD(v6), (int)&v11, v4);
   }
-  DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
+  DecodeNetBroadcast_F79F6(dword_1AAF72, (int16_t *)dword_1AAF6A, 1);
   memset(byte_1AB09F, 0, sizeof(byte_1AB09F));
   dword_1AAF72 = 0;
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
@@ -3924,7 +3924,7 @@ int sub_FBFE2(int a1, int a2, int a3, int a4)
       while ( netState_1AB03F == 10 )
         v9 = sub_F55A4(v9, 12, 0, 0);
       a2 = dword_1AAF6A;
-      sub_F83D8((char *)dword_1AAF72, dword_1AAF6A, 0);
+      sub_F83D8(dword_1AAF72, dword_1AAF6A, 0);
       dword_1AAF72 = 0;
       ReleaseBlock_1113CC(mainPool_192ED4, a2);
       v5 = byte_1AAF88[0];
@@ -4045,7 +4045,7 @@ void sub_FC2D2(int16_t *a1)
   while ( netState_1AB03F == 8 );
   dword_1AA3E0 = (type_rec_1AA3E0 *)(intptr_t)v6;   /* wave 183: var_60..var_8 buffer, was 1 byte */
   v2 = &v8;
-  dword_1AA3E4 = (int)&v8;
+  dword_1AA3E4 = (_BYTE *)&v8;
   while ( 1 )
   {
     LOBYTE(v2) = sub_FC299();
@@ -4073,7 +4073,7 @@ void sub_FC2D2(int16_t *a1)
       sub_F55A4(v4, SHIDWORD(v4), 0, 0);
     }
     v5 = dword_1AAF6A;
-    LOBYTE(v5) = DecodeNetBroadcast_F79F6((char *)dword_1AAF72, (int16_t *)dword_1AAF6A, v7 > 0);
+    LOBYTE(v5) = DecodeNetBroadcast_F79F6(dword_1AAF72, (int16_t *)dword_1AAF6A, v7 > 0);
     if ( !(_BYTE)v5 )
       ExitWithMessage_126487(aCraziness, v5);
     memset(byte_1AB09F, 0, sizeof(byte_1AB09F));

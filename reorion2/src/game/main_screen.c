@@ -1958,7 +1958,7 @@ void sub_84BCE()
     word_19C160 = 420 - v5;
   SetWindow_128AB6(word_19C15E, word_19C160, v7 + word_19C15E, (int16_t)(v5 + word_19C160));
   EnableClipping_12B634();
-  FlicDraw_12A478(22, 22, dword_19C150);
+  FlicDraw_12A478(22, 22, ((int)(intptr_t)dword_19C150));
   sub_7A5F7(
     word_19C15E,
     word_19C160,
@@ -3652,8 +3652,8 @@ LABEL_207:
         DrawMainScreen_84E9D();
         MarkBlock_1112EC(mainPool_192ED4, 401);
         v46 = GetPictureBufferSize_12DAA4(507, 401);
-        dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v46);
-        sub_12E148(22, 22, 527, 421, dword_19C150);
+        dword_19C150 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v46);
+        sub_12E148(22, 22, 527, 421, ((int)(intptr_t)dword_19C150));
         i = 421;
         v5 = 527;
         ReleaseBlock_1113CC(mainPool_192ED4, 22);

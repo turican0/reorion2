@@ -881,7 +881,7 @@ int sub_9EB42()
   scoreScreenState_19C7C0->unknown8 = v1;
   CreateBlankPicture_12D8F5(600, 300, (int)v1);
   v2 = GetPictureBufferSize_12DAA4(50, 50);
-  dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
+  dword_19C150 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
   v3 = LbxReloadNext_126B42(off_182314, 0, mainPool_192ED4);
   v4 = ((int)(intptr_t)mainPool_192ED4);
   scoreScreenState_19C7C0->unknown4 = v3;

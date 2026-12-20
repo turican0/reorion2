@@ -1267,7 +1267,7 @@ LABEL_11:
         if ( dword_19C2CC == 1 )
         {
           SetFontStyle_120BB5(4, v38);
-          v33 = (int16_t *)dword_19C2E4;
+          v33 = dword_19C2E4;
           v9 = GetStringWidth_12066F(byte_19C2F4);
           v10 = (int16_t)(2 * numStars_19999A);
           v11 = sub_8EFE1(4u, &word_19C2F0, v10, v38, (int)v37, (640 - v9) / 2, 215, byte_19C2F4, v33, 0);
@@ -2021,14 +2021,14 @@ LABEL_2:
     strcpy(byte_19C2F4, GetHString_7A990(0xF2u));
     v26 = (int16_t *)byte_19C2F4;
     v38 = GetPictureBufferSize_12DAA4(325, 30);
-    dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v38);
-    v39 = dword_19C2E4;
-    v40 = CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
+    dword_19C2E4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v38);
+    v39 = ((int)(intptr_t)dword_19C2E4);
+    v40 = CreateBlankPicture_12D8F5(325, 30, ((int)(intptr_t)dword_19C2E4));
     word_19C2F0 = 0;
     ServiceAudioTick_FE8BE(v40, (int)&a19 + 2, v39, (int16_t *)byte_19C2F4);
     sub_120DB3(4, (int)&a19 + 2);
     SetFontEffectColors_120DED(2, 1);
-    LOBYTE(v41) = PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
+    LOBYTE(v41) = PrintToBitmap_122A6E(0, 0, byte_19C2F4, ((int)(intptr_t)dword_19C2E4));
     ServiceAudioTick_FE8BE(v41, 0, (int)byte_19C2F4, (int16_t *)byte_19C2F4);
   }
   if ( byte_182246 )
@@ -2104,7 +2104,7 @@ LABEL_13:
       if ( (_BYTE)v43 )
       {
         SetFontStyle_120BB5(4, (int)&a19 + 2);
-        v66 = (int16_t *)dword_19C2E4;
+        v66 = dword_19C2E4;
         v45 = GetStringWidth_12066F(byte_19C2F4);
         v28 = &word_19C2F0;
         v46 = (int16_t)(2 * numStars_19999A);
@@ -2150,7 +2150,7 @@ LABEL_13:
         if ( dword_19C2CC == 1 && (int16_t)v26 < 1 )
         {
           SetFontStyle_120BB5(4, (int)&a19 + 2);
-          v67 = (int16_t *)dword_19C2E4;
+          v67 = dword_19C2E4;
           v52 = GetStringWidth_12066F(byte_19C2F4);
           v53 = (int16_t)(2 * numStars_19999A);
           v54 = sub_8EFE1(

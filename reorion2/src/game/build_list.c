@@ -959,7 +959,7 @@ _DWORD *LoadColonyBuildingGraphics_B0A24()
     }
     dword_19DD98[v1] = (int)v2;
   }
-  dword_19DD8C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 8100);
+  dword_19DD8C = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, 8100);
   result = LbxReloadNext_126B42(aColsumLbx, 21, mainPool_192ED4);
   dword_19DD90 = (int)result;
   return result;

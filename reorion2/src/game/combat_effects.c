@@ -2401,7 +2401,7 @@ _BYTE *sub_3B4C0( int a1, int a2, int a3)
   v11 = (int16_t)(v17 - v14 / 2);
   FlicDraw_12A478(v16 - v15 / 2, v11, v7);
   ReleaseBlock_1113CC(mainPool_192ED4, v11);
-  return sub_1320E9((_BYTE *)dword_192950);
+  return sub_1320E9(dword_192950);
 }
 
 
@@ -4774,10 +4774,10 @@ int16_t sub_3E598( int a1, int a2, int a3)
       EnableClipping_12B634();
       GetCombatUnitPicture_32B26(a1, 0, 0, 0);
       v17 = 10 * v25;
-      sub_12E550(v10, (int16_t *)dword_19283C, 10 * v25);
+      sub_12E550(v10, dword_19283C, 10 * v25);
       FlicDraw_12A478(v22, v21, v10);
       GetCombatUnitPicture_32B26(a1, 0, 0, 0);
-      sub_12E550(v10, (int16_t *)dword_19283C, 100 - v17);
+      sub_12E550(v10, dword_19283C, 100 - v17);
       FlicDraw_12A478(v24, v23, v10);
       DisableClipping_12B65C();
       LOWORD(v14) = ResetWindow_128BE7();

@@ -886,10 +886,10 @@ int sub_BA90B( int a1, int a2, int a3, int a4)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v5 = (int16_t *)GetColonistIcon_BB4A9(a3, a4);
-  CreateBlankPicture_12D8F5(30, 30, dword_19F7B0);
-  AddPictureToBitmap_12F7E6(0, 0, v5, (int16_t *)dword_19F7B0);
-  sub_12E8D4((int16_t *)dword_19F7B0, (int16_t *)dword_19F7B0, 2);
-  return FlicDraw_12A478(a1, a2, dword_19F7B0);
+  CreateBlankPicture_12D8F5(30, 30, ((int)(intptr_t)dword_19F7B0));
+  AddPictureToBitmap_12F7E6(0, 0, v5, dword_19F7B0);
+  sub_12E8D4(dword_19F7B0, dword_19F7B0, 2);
+  return FlicDraw_12A478(a1, a2, ((int)(intptr_t)dword_19F7B0));
 }
 
 
@@ -1791,7 +1791,7 @@ _DWORD *sub_BB7BB()
 
   result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 14432);
   word_182C1F = -1;
-  dword_19DD8C = (int)result;
+  dword_19DD8C = (int16_t *)result;
   return result;
 }
 
@@ -1893,7 +1893,7 @@ int sub_BB954(int a1, int a2)
   ServiceAudioTick_FE8BE(v4, 0, 0, 0);
   v5 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 14432);
   word_182C1F = -1;
-  dword_19DD8C = (int)v5;
+  dword_19DD8C = (int16_t *)v5;
   ServiceAudioTick_FE8BE(v5, 0, 0, 0);
   v6 = LoadColonyLeaderPicture_BB8DD();
   ServiceAudioTick_FE8BE(v6, 0, 0, 0);
@@ -2060,9 +2060,9 @@ int sub_BBBBA( unsigned int a1)
 //----- (000BBC16) --------------------------------------------------------
 int sub_BBC16()
 {
-  dword_19F7B0 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, 932);
-  dword_19F7C4 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, 932);
-  return nullsub_9(dword_19F7C4);
+  dword_19F7B0 = (int16_t *)AllocateNextBlock_110D3C(dword_192EF4, 932);
+  dword_19F7C4 = (int16_t *)AllocateNextBlock_110D3C(dword_192EF4, 932);
+  return nullsub_9(((int)(intptr_t)dword_19F7C4));
 }
 
 
@@ -2111,10 +2111,10 @@ int sub_BBC8B( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v1 = (int16_t *)(intptr_t)sub_BBC6F(a1, a2, a3);
-  CreateBlankPicture_12D8F5(30, 30, dword_19F7B0);
-  AddPictureToBitmap_12F7E6(1, 1, v1, (int16_t *)dword_19F7B0);
-  sub_12E64F((int16_t *)dword_19F7B0, (int16_t *)dword_19F7B0, 237, 0);
-  return dword_19F7B0;
+  CreateBlankPicture_12D8F5(30, 30, ((int)(intptr_t)dword_19F7B0));
+  AddPictureToBitmap_12F7E6(1, 1, v1, dword_19F7B0);
+  sub_12E64F(dword_19F7B0, dword_19F7B0, 237, 0);
+  return ((int)(intptr_t)dword_19F7B0);
 }
 
 
@@ -3622,11 +3622,11 @@ int sub_BD988( int a1, int a2, int a3, int a4, int a5)
   v5 = (int16_t *)GetBuildingPicture_AF6DC(a4, a5, a3);
   v9 = GetColonyGridPoint_BC5D8(a4, a5, 0) - 60;
   v6 = GetColonyGridPoint_BC5D8(a4, a5, 1) - 120;
-  CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
-  AddPictureToBitmap_12F7E6((int16_t)-v9, (int16_t)-v6, v5, (int16_t *)dword_19DD8C);
-  sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
+  CreateBlankPicture_12D8F5(120, 120, ((int)(intptr_t)dword_19DD8C));
+  AddPictureToBitmap_12F7E6((int16_t)-v9, (int16_t)-v6, v5, dword_19DD8C);
+  sub_12F2A2(dword_19DD8C, 240, 255);
   sub_131528((_WORD *)dword_19DD8C, &v10, (int16_t *)&v11, &v12, &v13);
-  return FlicDraw_12A478(a1 - v12 / 2 - v10, a2 - v11 - v13, dword_19DD8C);
+  return FlicDraw_12A478(a1 - v12 / 2 - v10, a2 - v11 - v13, ((int)(intptr_t)dword_19DD8C));
 }
 
 
@@ -4035,13 +4035,13 @@ void sub_BE271( int a1, int a2, unsigned int a3)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = sub_BBBBA(a3);
   v4 = (int16_t *)sub_BBB9F(v3);
-  CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
-  AddPictureToBitmap_12F7E6(0, 0, v4, (int16_t *)dword_19DD8C);
-  sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
-  sub_12E8D4((int16_t *)dword_19DD8C, (int16_t *)dword_19DD8C, 2);
+  CreateBlankPicture_12D8F5(120, 120, ((int)(intptr_t)dword_19DD8C));
+  AddPictureToBitmap_12F7E6(0, 0, v4, dword_19DD8C);
+  sub_12F2A2(dword_19DD8C, 240, 255);
+  sub_12E8D4(dword_19DD8C, dword_19DD8C, 2);
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
-  FlicDraw_12A478(a1, a2, dword_19DD8C);
+  FlicDraw_12A478(a1, a2, ((int)(intptr_t)dword_19DD8C));
   DisableClipping_12B65C();
 }
 
@@ -4310,13 +4310,13 @@ void sub_BE896( int a1, int a2)
   v3 = (int16_t *)GetBuildingPicture_AF6DC(a1, a2, dword_182AFD[6 * a1 + a2]);
   v5 = GetColonyGridPoint_BC5D8(a1, a2, 0) - 60;
   v4 = GetColonyGridPoint_BC5D8(a1, a2, 1) - 120;
-  CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
-  AddPictureToBitmap_12F7E6((int16_t)-v5, (int16_t)-v4, v3, (int16_t *)dword_19DD8C);
-  sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
-  sub_12E8D4((int16_t *)dword_19DD8C, (int16_t *)dword_19DD8C, 2);
+  CreateBlankPicture_12D8F5(120, 120, ((int)(intptr_t)dword_19DD8C));
+  AddPictureToBitmap_12F7E6((int16_t)-v5, (int16_t)-v4, v3, dword_19DD8C);
+  sub_12F2A2(dword_19DD8C, 240, 255);
+  sub_12E8D4(dword_19DD8C, dword_19DD8C, 2);
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
-  FlicDraw_12A478(v5, v4, dword_19DD8C);
+  FlicDraw_12A478(v5, v4, ((int)(intptr_t)dword_19DD8C));
   DisableClipping_12B65C();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xBC860 je epilog funkce */
 }
@@ -4347,12 +4347,12 @@ void sub_BE960( int a1, int a2, int a3, int a4, int a5)
   LOWORD(v10) = GetColonyGridPoint_BC5D8(a2, v8, 0);
   v13 = v10 - 60;
   v11 = GetColonyGridPoint_BC5D8(a2, v8, 1) - 120;
-  CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
-  AddPictureToBitmap_12F7E6((int16_t)-(int16_t)v13, (int16_t)-v11, v9, (int16_t *)dword_19DD8C);
-  sub_12F2A2((int16_t *)dword_19DD8C, 240, 255);
+  CreateBlankPicture_12D8F5(120, 120, ((int)(intptr_t)dword_19DD8C));
+  AddPictureToBitmap_12F7E6((int16_t)-(int16_t)v13, (int16_t)-v11, v9, dword_19DD8C);
+  sub_12F2A2(dword_19DD8C, 240, 255);
   sub_131528((_WORD *)dword_19DD8C, &v16, &v15, &v14, &v12);
   EnableClipping_12B634();
-  FlicDraw_12A478(v17 - v14 / 2, a5 - v12, dword_19DD8C);
+  FlicDraw_12A478(v17 - v14 / 2, a5 - v12, ((int)(intptr_t)dword_19DD8C));
   DisableClipping_12B65C();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xBDA51 je epilog funkce */
 }
@@ -5813,7 +5813,7 @@ void PictureToMouse_C097A(int16_t *a1)
   int16_t *v6; // eax
 
   ClearCursorImage_12E332(19);
-  CreateBlankPicture_12D8F5(30, 30, dword_19F7C4);
+  CreateBlankPicture_12D8F5(30, 30, ((int)(intptr_t)dword_19F7C4));
   if ( (unsigned int)a1 < 0xFFFFFFFE )
   {
     if ( a1 != (int16_t *)-3 )
@@ -5827,16 +5827,16 @@ void PictureToMouse_C097A(int16_t *a1)
         }
         WaitForKey_12C574();
       }
-      DrawPictureToBitmap_12F578(dword_19F7C4, (int)a1);
+      DrawPictureToBitmap_12F578(((int)(intptr_t)dword_19F7C4), (int)a1);
 LABEL_14:
-      v5 = (int16_t *)dword_19F7C4;
+      v5 = dword_19F7C4;
       v6 = (int16_t *)LoadColonyGraphic_BBA8E(15);
       AddPictureToBitmap_12F7E6(0, 0, v6, v5);
       sub_12E1E0(0, 0, 0, 0);   /* wave 184: C0A45 xor eax, eax */
       SetMouseList_123E6C(unk_17CF0C, 1);
       return;
     }
-    v2 = dword_19F7C4;
+    v2 = ((int)(intptr_t)dword_19F7C4);
     v3 = (char *)GetEString_CDF5C(535);
   }
   else
@@ -5844,7 +5844,7 @@ LABEL_14:
     if ( a1 == (int16_t *)-1 )
       goto LABEL_14;
     v3 = aWho;
-    v2 = dword_19F7C4;
+    v2 = ((int)(intptr_t)dword_19F7C4);
   }
   PrintToBitmap_122A6E(0, 0, v3, v2);
   goto LABEL_14;
@@ -5865,9 +5865,9 @@ int16_t PictureToMouseSimple_C0A5F(int16_t *a1)
     }
     WaitForKey_12C574();
   }
-  DrawPictureToBitmap_12F578(dword_19F7C4, (int)a1);
+  DrawPictureToBitmap_12F578(((int)(intptr_t)dword_19F7C4), (int)a1);
   ClearCursorImage_12E332(19);
-  sub_12E1E0(0, 0, (int16_t *)dword_19F7C4, 19);
+  sub_12E1E0(0, 0, dword_19F7C4, 19);
   return SetMouseList_123E6C(unk_17CF0C, 1);
 }
 
@@ -5900,19 +5900,19 @@ char sub_C0B09()
 {
   int v0; // eax
 
-  CreateBlankPicture_12D8F5(30, 30, dword_19F7C4);
+  CreateBlankPicture_12D8F5(30, 30, ((int)(intptr_t)dword_19F7C4));
   v0 = GetColonistPicture_BB54D(0, 2u, players_197F98[currentPlayer_19999C].picture);
-  DrawPictureToBitmap_12F578(dword_19F7C4, v0);
-  sub_13743E(dword_19F7C4, 240);
-  sub_12DAFC(dword_19F7C4);
-  return sub_12E64F((int16_t *)dword_19F7C4, (int16_t *)dword_19F7C4, 229, 0);
+  DrawPictureToBitmap_12F578(((int)(intptr_t)dword_19F7C4), v0);
+  sub_13743E(((int)(intptr_t)dword_19F7C4), 240);
+  sub_12DAFC(((int)(intptr_t)dword_19F7C4));
+  return sub_12E64F(dword_19F7C4, dword_19F7C4, 229, 0);
 }
 
 
 //----- (000C0B81) --------------------------------------------------------
 int sub_C0B81()
 {
-  return dword_19F7C4;
+  return ((int)(intptr_t)dword_19F7C4);
 }
 
 

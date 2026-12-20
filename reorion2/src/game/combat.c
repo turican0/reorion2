@@ -5832,9 +5832,9 @@ LABEL_36:
   }
   while ( v49 < 3 );
   v53 = GetPictureBufferSize_12DAA4(98, 98);
-  dword_192840 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v53);
+  dword_192840 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v53);
   v54 = GetPictureBufferSize_12DAA4(98, 98);
-  dword_19283C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v54);
+  dword_19283C = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v54);
   v55 = GetPictureBufferSize_12DAA4(98, 98);
   dword_192824 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v55);
   ServiceAudioTick_FE8BE(((int)(intptr_t)dword_192824), 0, 0, 0);
@@ -6036,8 +6036,8 @@ LABEL_107:
   v82 = 1;
   LoadCombatBeamGraphics_A7518(v165);
   v175 = 23;
-  dword_192950 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
-  ServiceAudioTick_FE8BE(dword_192950, 0, 0, 0);
+  dword_192950 = (_BYTE *)sub_132065(((int)(intptr_t)mainPool_192ED4));
+  ServiceAudioTick_FE8BE(((int)(intptr_t)dword_192950), 0, 0, 0);
   do
   {
     v83 = v82;
@@ -6055,7 +6055,7 @@ LABEL_107:
   ServiceAudioTick_FE8BE(v86, 0, 0, 0);
   sub_133237();
   v87 = 1;
-  v88 = sub_13209C((_BYTE *)dword_192950);
+  v88 = sub_13209C(dword_192950);
   ServiceAudioTick_FE8BE(v88, 0, 0, 0);
   dword_192928 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
   v182 = 53;
@@ -6103,7 +6103,7 @@ LABEL_107:
     dword_192948 = (int)LbxReloadNext_126B42(aCmbtsfxLbx_1, 2, mainPool_192ED4);
     ServiceAudioTick_FE8BE(dword_192948, 0, 0, 0);
     v184 = 23;
-    dword_192944 = (int)sub_132065(((int)(intptr_t)mainPool_192ED4));
+    dword_192944 = (_BYTE *)sub_132065(((int)(intptr_t)mainPool_192ED4));
     do
     {
       v152 = v184;
@@ -6119,9 +6119,9 @@ LABEL_107:
     v105 = MarkPaletteChanged_1318D4(0, 255);
     ServiceAudioTick_FE8BE(v105, 0, 0, 0);
     sub_133237();
-    sub_13209C((_BYTE *)dword_192944);
+    sub_13209C(dword_192944);
   }
-  dword_19294C = dword_192950;
+  dword_19294C = ((int)(intptr_t)dword_192950);
   if ( v167 )
   {
     v185 = 60;
@@ -6202,7 +6202,7 @@ LABEL_107:
   sub_4A12A(combatDefender_19988E);   /* 489E8 movsx eax, word_19188E */
   ServiceAudioTick_FE8BE(v126, 0, 0, 0);
   v127 = 0;
-  sub_1320E9((_BYTE *)dword_192950);
+  sub_1320E9(dword_192950);
   while ( v127 < numCombatUnits_1998C0 )
     sub_4C9F6(v127++);
   v128 = sub_49043();
@@ -7950,8 +7950,8 @@ int SetupAntaresCombatPlanet_4A8D3()
   v10 = LbxCacheLoad_127C27(aCmbtplntLbx, 62, v9);
   FlicUnpackIfNeeded_12B79D(v10);
   ApplyPaletteChanges_131F7B();
-  dword_19285C = (int)LbxReloadNext_126B42(aCmbtplntLbx, 60, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19285C, 0, 0, 0);
+  dword_19285C = (int16_t *)LbxReloadNext_126B42(aCmbtplntLbx, 60, mainPool_192ED4);
+  ServiceAudioTick_FE8BE(((int)(intptr_t)dword_19285C), 0, 0, 0);
   dword_19288C = (int)LbxReloadNext_126B42(aCmbtplntLbx, 61, mainPool_192ED4);
   return ServiceAudioTick_FE8BE(dword_19288C, 0, 0, 0);
 }
@@ -8294,8 +8294,8 @@ int LoadCombatPlanetPicture_4B01A( int a1)
   v3 = LbxCacheLoad_127C27(aCmbtplntLbx, 6 * planets_1930D4[v1].climate + 5, lbxCachePool_193174);
   v4 = FlicUnpackIfNeeded_12B79D(v3);
   ServiceAudioTick_FE8BE(v4, 0, 0, 0);
-  dword_19285C = (int)LbxReloadNext_126B42(aCmbtplntLbx, v2, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19285C, 0, 0, 0);
+  dword_19285C = (int16_t *)LbxReloadNext_126B42(aCmbtplntLbx, v2, mainPool_192ED4);
+  ServiceAudioTick_FE8BE(((int)(intptr_t)dword_19285C), 0, 0, 0);
   if ( planets_1930D4[v1].size )
   {
     dword_19288C = (int)LbxReloadNext_126B42(
@@ -8306,8 +8306,8 @@ int LoadCombatPlanetPicture_4B01A( int a1)
   }
   else
   {
-    result = dword_19285C;
-    dword_19288C = dword_19285C;
+    result = ((int)(intptr_t)dword_19285C);
+    dword_19288C = ((int)(intptr_t)dword_19285C);
   }
   return result;
 }

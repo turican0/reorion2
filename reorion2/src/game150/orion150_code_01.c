@@ -898,7 +898,7 @@ int64_t sub_1E083D(int a1, int a2, int a3)
     v14 = GetEString_CDF5C(327);
     v3 = dword_1A1150;
     v4 = GetEString_CDF5C(12);
-    v5 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * a2++;
+    v5 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * a2++;
     word_1A11DC = AddButtonField_1151B0(popupX_1A123A + 221, v5, v4, v3, v14, 40);
   }
   v6 = *(char *)(((int)(intptr_t)dword_1A11AC) + 2);
@@ -914,7 +914,7 @@ int64_t sub_1E083D(int a1, int a2, int a3)
       v7 = dword_1A1168;
     v15 = GetEString_CDF5C(365);
     v8 = GetEString_CDF5C(12);
-    v9 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * a2++;
+    v9 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * a2++;
     word_1A11E2 = AddButtonField_1151B0(popupX_1A123A + 221, v9, v8, v7, v15, 40);
   }
   if ( !*(_BYTE *)(((int)(intptr_t)dword_1A11AC) + 11) || *(_WORD *)(a1 - 4) == 2 || *(int16_t *)(((int)(intptr_t)dword_1A11AC) + 21) <= 0 )
@@ -927,7 +927,7 @@ int64_t sub_1E083D(int a1, int a2, int a3)
     v10 = dword_1A1158;
     v11 = GetEString_CDF5C(12);
     word_1A11E0 = AddButtonField_1151B0(popupX_1A123A + 221,
-                    *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * a2,
+                    *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * a2,
                     v11,
                     v10,
                     v16,
@@ -938,7 +938,7 @@ int64_t sub_1E083D(int a1, int a2, int a3)
   word_1A11C4 = result;
   return result;
 }
-// 1A1120: using guessed type int dword_1A1120;
+// 1A1120: using guessed type int ((int)(intptr_t)dword_1A1120);
 // 1A1150: using guessed type int dword_1A1150;
 // 1A1158: using guessed type int dword_1A1158;
 // 1A1164: using guessed type int dword_1A1164;

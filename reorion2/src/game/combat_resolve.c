@@ -2038,7 +2038,7 @@ char sub_E841A( int a1)
       if ( (v3->unknown7 || v3->unknown6)
         && (byte_1AAF94[12 * v2] != -1
          || v2 == currentPlayer_19999C
-         && ((uint8_t)netState_1AB03F >= 0x21u && (uint8_t)netState_1AB03F <= 0x22u || dword_1AAF72)) )
+         && ((uint8_t)netState_1AB03F >= 0x21u && (uint8_t)netState_1AB03F <= 0x22u || ((int)(intptr_t)dword_1AAF72))) )
       {
         return 1;
       }
@@ -2725,7 +2725,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
   {
     if ( (int16_t)v39 >= 8 )
     {
-      *(_BYTE *)dword_1AA3E4 &= ~(1 << (v39 - 8));
+      *dword_1AA3E4 &= ~(1 << (v39 - 8));
     }
     else if ( dword_1AA3E0[(int16_t)v39].unknown0[0] || (int16_t)v36 != -1 )
     {
@@ -2764,7 +2764,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
         if ( (int16_t)v37 < 8 )
           sub_E9358(v30);
         else
-          *(_BYTE *)dword_1AA3E4 &= ~(1 << (v37 - 8));
+          *dword_1AA3E4 &= ~(1 << (v37 - 8));
       }
       if ( (int16_t)v36 != -1 && colonies_192B18[(int16_t)v36].owner != -1 )
         DestroyColonyInCombat_E87D2(&v24[v38], v31, (int16_t)v36, (char *)v6);   /* wave 184: E9859 - ebx = the colony, ecx = esi */
@@ -2773,7 +2773,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
   else
   {
     if ( (int16_t)v37 >= 8 )
-      *(_BYTE *)dword_1AA3E4 &= ~(1 << (v37 - 8));
+      *dword_1AA3E4 &= ~(1 << (v37 - 8));
     else
       sub_E6CAA(a1, v37, -1);
     if ( (_WORD)v37 == 9 )
@@ -2797,7 +2797,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
         if ( (int16_t)v39 < 8 )
           sub_E9358(v29);
         else
-          *(_BYTE *)dword_1AA3E4 &= ~(1 << (v39 - 8));
+          *dword_1AA3E4 &= ~(1 << (v39 - 8));
       }
     }
   }
@@ -3390,7 +3390,7 @@ void sub_EA2F1(int a1, int16_t *a2)
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
         }
         v3 = dword_1AAF6A;
-        sub_F8C8E((char *)dword_1AAF72);
+        sub_F8C8E(dword_1AAF72);
         goto LABEL_5;
       case 4:
         AssignAutoFunction_1191CA(nullsub_15, 1);
@@ -3438,7 +3438,7 @@ LABEL_44:
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
         }
         v3 = dword_1AAF6A;
-        sub_F93E3((char *)dword_1AAF72);
+        sub_F93E3(dword_1AAF72);
 LABEL_5:
         dword_1AAF72 = 0;
         v4 = ReleaseBlock_1113CC(mainPool_192ED4, v3);
@@ -3566,7 +3566,7 @@ LABEL_43:
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
         }
         v3 = dword_1AAF6A;
-        sub_F9C58((char *)dword_1AAF72);
+        sub_F9C58(dword_1AAF72);
         dword_1AAF72 = 0;
         v4 = ReleaseBlock_1113CC(mainPool_192ED4, v3);
         word_1AAF70 = 0;

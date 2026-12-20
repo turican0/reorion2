@@ -2016,8 +2016,8 @@ unsigned int sub_14E6C8(int a1, int a2, int a3)
   int v4; // edx
   uint8_t *v5; // [esp+0h] [ebp-4h]
 
-  v5 = (uint8_t *)dword_1C40EA;
-  result = j___clock(dword_1C40EA, a2, a3);
+  v5 = dword_1C40EA;
+  result = j___clock(((int)(intptr_t)dword_1C40EA), a2, a3);
   if ( result > dword_189174 + 3000 )
   {
     result = j___clock(result, dword_189174 + 3000, a3);
@@ -2043,7 +2043,7 @@ uint8_t *sub_14E7F3( int a1)
 {
   uint8_t *i; // [esp+0h] [ebp-Ch]
 
-  for ( i = (uint8_t *)dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
+  for ( i = dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
   {
     if ( *i == a1 )
       return i;
@@ -2060,8 +2060,8 @@ int sub_14E853( unsigned int a1, int a2, int a3)
   int v5; // edx
   uint8_t *i; // [esp+0h] [ebp-8h]
 
-  result = dword_1C40EA;
-  for ( i = (uint8_t *)dword_1C40EA; i; i = (uint8_t *)result )
+  result = ((int)(intptr_t)dword_1C40EA);
+  for ( i = dword_1C40EA; i; i = (uint8_t *)result )
   {
     v4 = *i;
     if ( v4 == a1 )
@@ -2510,7 +2510,7 @@ int sub_14F2F3(_DWORD *a1, int a2, int a3)
   if ( byte_189712 == 1 )
   {
     v5 = 0;
-    v6 = (uint8_t *)dword_1C40EA;
+    v6 = dword_1C40EA;
     dword_18AC8A = 0;
     dword_18AC8E = -1;
     word_18AC92 = -1;
@@ -2568,8 +2568,8 @@ int sub_14F4CE()
   int v4; // [esp+1Ch] [ebp-Ch]
   int v5; // [esp+20h] [ebp-8h]
 
-  v5 = dword_1C40EA;
-  v4 = dword_1C40EA;
+  v5 = ((int)(intptr_t)dword_1C40EA);
+  v4 = ((int)(intptr_t)dword_1C40EA);
   if ( byte_189713 )
   {
     dword_18AC86 = 3;
@@ -2755,10 +2755,10 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, in
 
   v17 = a1;
   v10 = a2;
-  v15 = dword_1C40EA;
-  if ( dword_1C40EA )
+  v15 = ((int)(intptr_t)dword_1C40EA);
+  if ( ((int)(intptr_t)dword_1C40EA) )
   {
-    for ( i = (uint8_t *)dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
+    for ( i = dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
     {
       a2 = *i;
       if ( a2 == a1 )
@@ -2817,10 +2817,10 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, in
   else
   {
     dword_1C40EA = nmalloc(34);
-    if ( !dword_1C40EA )
+    if ( !((int)(intptr_t)dword_1C40EA) )
       exit(1);
-    v16 = dword_1C40EA;
-    *(_DWORD *)(dword_1C40EA + 30) = 0;
+    v16 = ((int)(intptr_t)dword_1C40EA);
+    *(_DWORD *)(((int)(intptr_t)dword_1C40EA) + 30) = 0;
     *(_BYTE *)v16 = v17;
     *(_BYTE *)(v16 + 1) = a3;
     strcpy(v16 + 2, a4);
@@ -2852,7 +2852,7 @@ int sub_14FB47(int a1, int a2, int a3, int a4)
 
   v11 = a1;
   v10[1] = a3;
-  v9 = dword_1C40EA;
+  v9 = ((int)(intptr_t)dword_1C40EA);
   v7 = nmalloc(34);
   if ( !v7 )
     exit(1);
@@ -2920,8 +2920,8 @@ int sub_14FCB0( int a1)
   uint8_t *v2; // [esp+0h] [ebp-Ch]
   uint8_t *v3; // [esp+4h] [ebp-8h]
 
-  result = dword_1C40EA;
-  v2 = (uint8_t *)dword_1C40EA;
+  result = ((int)(intptr_t)dword_1C40EA);
+  v2 = dword_1C40EA;
   v3 = 0;
   while ( v2 )
   {
@@ -2952,8 +2952,8 @@ int sub_14FD3B(int a1)
 
   for ( i = a1 + 1; (uint16_t)i <= 0x40u; ++i )
   {
-    v2 = (uint8_t *)dword_1C40EA;
-    if ( !dword_1C40EA )
+    v2 = dword_1C40EA;
+    if ( !((int)(intptr_t)dword_1C40EA) )
       break;
     v3 = 0;
     while ( v2 )

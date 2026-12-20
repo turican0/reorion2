@@ -280,7 +280,7 @@ int sub_139294(_BYTE *a1)
   int v4; // [esp+8h] [ebp-8h]
 
   v3 = 0;
-  v4 = dword_1C40EA;
+  v4 = ((int)(intptr_t)dword_1C40EA);
   if ( dword_1BD150 )
   {
     if ( dword_1BD150 == 1 || dword_1BD150 == 2 )
@@ -348,7 +348,7 @@ int sub_139476()
   int v6; // [esp+24h] [ebp-8h]
   int v7; // [esp+28h] [ebp-4h]
 
-  v6 = dword_1C40EA;
+  v6 = ((int)(intptr_t)dword_1C40EA);
   dword_184668 = 0;
   while ( v6 )
   {
@@ -413,7 +413,7 @@ int sub_13974F(int a1)
   int i; // [esp+Ch] [ebp-Ch]
   uint8_t *v4; // [esp+10h] [ebp-8h]
 
-  v4 = (uint8_t *)dword_1C40EA;
+  v4 = dword_1C40EA;
   sub_139476();
   for ( i = 0; ; ++i )
   {
@@ -441,7 +441,7 @@ int sub_13982D(int a1, int a2, int a3, int a4, int a5)
   int i; // [esp+10h] [ebp-Ch]
   uint8_t *v7; // [esp+14h] [ebp-8h]
 
-  v7 = (uint8_t *)dword_1C40EA;
+  v7 = dword_1C40EA;
   sub_139476();
   for ( i = 0; i < dword_184668; ++i )
   {
@@ -1568,7 +1568,7 @@ int sub_13D39C(int a1)
   uint8_t *i; // [esp+Ch] [ebp-8h]
 
   v4 = 1;
-  for ( i = (uint8_t *)dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
+  for ( i = dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
   {
     if ( *i != word_189708 && !strcmp(i + 2, &byte_184654) )
     {
@@ -1589,7 +1589,7 @@ int sub_13D44F(int a1)
   int v6; // [esp+8h] [ebp-Ch]
   uint8_t *v7; // [esp+Ch] [ebp-8h]
 
-  v7 = (uint8_t *)dword_1C40EA;
+  v7 = dword_1C40EA;
   if ( a1 == 0x7FFF )
   {
     for ( i = 0; ; ++i )
@@ -1788,7 +1788,7 @@ int sub_13D919()
   int i; // [esp+4h] [ebp-8h]
 
   v1 = 0;
-  for ( i = dword_1C40EA; i; i = *(_DWORD *)(i + 30) )
+  for ( i = ((int)(intptr_t)dword_1C40EA); i; i = *(_DWORD *)(i + 30) )
   {
     if ( !strcmp(i + 2, &byte_184654) )
       ++v1;
@@ -1805,7 +1805,7 @@ bool sub_13D97D()
   uint8_t *v3; // [esp+8h] [ebp-Ch]
   int v4; // [esp+Ch] [ebp-8h]
 
-  v3 = (uint8_t *)dword_1C40EA;
+  v3 = dword_1C40EA;
   v4 = 1;
   if ( dword_184994 == 0x7FFF )
   {
@@ -1986,7 +1986,7 @@ int sub_13DFBF( int a1, int a2, unsigned int a3, unsigned int a4)
   int v7; // [esp+10h] [ebp-10h]
 
   v7 = 0;
-  v6 = dword_1C40EA;
+  v6 = ((int)(intptr_t)dword_1C40EA);
   if ( !dword_184984 || a3 > (uint16_t)word_18498C || dword_1849A0 || a3 > 0x8000u )
     return -204;
   if ( a4 == word_189708 || sub_13D919() == 1 )

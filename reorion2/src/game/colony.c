@@ -998,29 +998,29 @@ void sub_DD42A(char *a1)
 //----- (000DD4FD) --------------------------------------------------------
 unsigned int sub_DD4FD(char *a1)
 {
-  dword_1AA31C = (int)a1;
+  dword_1AA31C = (char *)a1;
   dword_1AA32C = (int)&a1[strlen(a1) + 1];
   dword_1AA2FC = strlen((char *)dword_1AA32C) + 1 + dword_1AA32C;
   dword_1AA308 = strlen((char *)dword_1AA2FC) + 1 + dword_1AA2FC;
   dword_1AA320 = strlen((char *)dword_1AA308) + 1 + dword_1AA308;
   dword_1AA314 = strlen((char *)dword_1AA320) + 1 + dword_1AA320;
   dword_1AA30C = strlen((char *)dword_1AA314) + 1 + dword_1AA314;
-  dword_1AA328 = strlen((char *)dword_1AA30C) + 1 + dword_1AA30C;
-  dword_1AA324 = strlen((char *)dword_1AA328) + 1 + dword_1AA328;
+  dword_1AA328 = strlen(dword_1AA30C) + 1 + ((int)(intptr_t)dword_1AA30C);
+  dword_1AA324 = strlen(dword_1AA328) + 1 + ((int)(intptr_t)dword_1AA328);
   dword_1AA310 = strlen((char *)dword_1AA324) + 1 + dword_1AA324;
   dword_1AA304 = strlen((char *)dword_1AA310) + 1 + dword_1AA310;
   dword_1AA33C = strlen((char *)dword_1AA304) + 1 + dword_1AA304;
   dword_1AA318 = strlen((char *)dword_1AA33C) + 1 + dword_1AA33C;
   dword_1AA300 = strlen((char *)dword_1AA318) + 1 + dword_1AA318;
-  dword_1AA2F4 = strlen((char *)dword_1AA300) + 1 + dword_1AA300;
+  dword_1AA2F4 = strlen(dword_1AA300) + 1 + ((int)(intptr_t)dword_1AA300);
   dword_1AA2F8 = strlen((char *)dword_1AA2F4) + 1 + dword_1AA2F4;
-  dword_1AA330 = strlen((char *)dword_1AA2F8) + 1 + dword_1AA2F8;
-  dword_1AA338 = strlen((char *)dword_1AA330) + 1 + dword_1AA330;
-  dword_1AA334 = strlen((char *)dword_1AA338) + 1 + dword_1AA338;
-  dword_1AA340 = strlen((char *)dword_1AA334) + 1 + dword_1AA334;
-  dword_1AA2D0 = strlen((char *)dword_1AA340) + 1 + dword_1AA340;
-  dword_1AA2E4 = strlen((char *)dword_1AA2D0) + 1 + dword_1AA2D0;
-  dword_1AA290 = strlen((char *)dword_1AA2E4) + 1 + dword_1AA2E4;
+  dword_1AA330 = strlen(dword_1AA2F8) + 1 + ((int)(intptr_t)dword_1AA2F8);
+  dword_1AA338 = strlen(dword_1AA330) + 1 + ((int)(intptr_t)dword_1AA330);
+  dword_1AA334 = strlen(dword_1AA338) + 1 + ((int)(intptr_t)dword_1AA338);
+  dword_1AA340 = strlen(dword_1AA334) + 1 + ((int)(intptr_t)dword_1AA334);
+  dword_1AA2D0 = strlen(dword_1AA340) + 1 + ((int)(intptr_t)dword_1AA340);
+  dword_1AA2E4 = strlen(dword_1AA2D0) + 1 + ((int)(intptr_t)dword_1AA2D0);
+  dword_1AA290 = strlen(dword_1AA2E4) + 1 + ((int)(intptr_t)dword_1AA2E4);
   dword_1AA2CC = strlen((char *)dword_1AA290) + 1 + dword_1AA290;
   dword_1AA2EC = strlen((char *)dword_1AA2CC) + 1 + dword_1AA2CC;
   dword_1AA294 = strlen((char *)dword_1AA2EC) + 1 + dword_1AA2EC;
@@ -1270,7 +1270,7 @@ LABEL_31:
       if ( v19 )
         v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v19, (char *)off_17ED8A);
       if ( v25 )
-        v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v25, (char *)dword_1AA328);
+        v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v25, dword_1AA328);
       v15 += sprintf(v15, asc_179F93);
       sprintf(v15, "\t%+d%%\t%s\r", 5 * *(char *)(a1 + 7), (char *)(intptr_t)dword_1AA324);   /* wave 184: DDEF6 jmp DEB0E (aDS_4) */
       return;
@@ -1829,7 +1829,7 @@ char sub_DE664(int a1, char *a2)
     {
       *(_WORD *)(v2 + 231) = 0;
       if ( a2 )
-        strcpy(a2, (char *)dword_1AA31C);
+        strcpy(a2, dword_1AA31C);
     }
     else
     {
@@ -1877,10 +1877,10 @@ char sub_DE664(int a1, char *a2)
                     "\t%+d\t%s %s\r",
                     *(int16_t *)((char *)&v33[1] + v6) / 2,
                     (char *)(v7 + (uint8_t*)players_197F98 + 21),
-                    (char *)dword_1AA30C);
+                    dword_1AA30C);
           if ( *(int16_t *)((char *)&v33[1] + v6) < 0 )
           {
-            v24 = (char *)dword_1AA30C;
+            v24 = dword_1AA30C;
             v23 = (char *)(v7 + (uint8_t*)players_197F98 + 21);
             v8 = FormatSignedFraction_DDA36(*(int16_t *)((char *)&v33[1] + v6), 2);   /* returns byte_1AA344 */
             v5 += sprintf(v5, "\t%s\t%s %s\r", v8, v23, v24);
@@ -1891,8 +1891,8 @@ char sub_DE664(int a1, char *a2)
           v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v35, 2), (char *)dword_1AA318)
                            : sprintf(v5, "\t%+d\t %s\r", v35 / 2, (char *)dword_1AA318);
         if ( v34 )
-          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v34, 2), (char *)dword_1AA300)
-                           : sprintf(v5, "\t%+d\t%s\r", v34 / 2, (char *)dword_1AA300);
+          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v34, 2), dword_1AA300)
+                           : sprintf(v5, "\t%+d\t%s\r", v34 / 2, dword_1AA300);
         v9 = 408;
         v10 = 2652;
         do
@@ -1923,49 +1923,49 @@ char sub_DE664(int a1, char *a2)
         while ( v11 );
         if ( v38 )
         {
-          v25 = (char *)dword_1AA2F8;
+          v25 = dword_1AA2F8;
           v13 = FormatSignedFraction_DDA36(v38, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v13, v25);
         }
         if ( v39 )
         {
-          v26 = (char *)dword_1AA330;
+          v26 = dword_1AA330;
           v14 = FormatSignedFraction_DDA36(v39, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v14, v26);
         }
         if ( v42 )
         {
-          v27 = (char *)dword_1AA338;
+          v27 = dword_1AA338;
           v15 = FormatSignedFraction_DDA36(v42, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v15, v27);
         }
         if ( v40 > 0 )
         {
-          v28 = (char *)dword_1AA334;
+          v28 = dword_1AA334;
           v16 = FormatSignedFraction_DDA36(v40, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v16, v28);
         }
         if ( v40 < 0 )
         {
-          v29 = (char *)dword_1AA340;
+          v29 = dword_1AA340;
           v17 = FormatSignedFraction_DDA36(v40, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v17, v29);
         }
         if ( v41 > 0 )
         {
-          v30 = (char *)dword_1AA2D0;
+          v30 = dword_1AA2D0;
           v18 = FormatSignedFraction_DDA36(v41, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v18, v30);
         }
         if ( v41 < 0 )
         {
-          v31 = (char *)dword_1AA2E4;
+          v31 = dword_1AA2E4;
           v19 = FormatSignedFraction_DDA36(v41, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v19, v31);
         }
         if ( v43 )
         {
-          v32 = (char *)dword_1AA328;
+          v32 = dword_1AA328;
           v20 = FormatSignedFraction_DDA36(v43, 40);   /* returns byte_1AA344 */
           v5 += sprintf(v5, "\t%s\t%s\r", v20, v32);
         }
@@ -2259,7 +2259,7 @@ char sub_DEE1B(char *a1, char *a2)
         *(_WORD *)(v2 + 243) = 0;
       }
       if ( a2 )
-        strcpy(a2, (char *)dword_1AA31C);
+        strcpy(a2, dword_1AA31C);
     }
     else
     {
@@ -2391,11 +2391,11 @@ char sub_DEE1B(char *a1, char *a2)
                      "\t%+d\t%s %s\r",
                      *(int16_t *)((char *)&v43[1] + v17),
                      (char *)(v18 + (uint8_t*)players_197F98 + 21),
-                     (char *)dword_1AA30C);
+                     dword_1AA30C);
         }
         while ( v17 );
         if ( v44 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v44, (char *)dword_1AA300);
+          v16 += sprintf(v16, "\t%+d\t%s\r", v44, dword_1AA300);
         v19 = 408;
         v20 = 2652;
         do
@@ -2418,49 +2418,49 @@ char sub_DEE1B(char *a1, char *a2)
         while ( v21 );
         if ( v46 )
         {
-          v34 = (char *)dword_1AA2F8;
+          v34 = dword_1AA2F8;
           v23 = FormatSignedFraction_DDA36(v46, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v23, v34);
         }
         if ( v47 )
         {
-          v35 = (char *)dword_1AA330;
+          v35 = dword_1AA330;
           v24 = FormatSignedFraction_DDA36(v47, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v24, v35);
         }
         if ( v51 )
         {
-          v36 = (char *)dword_1AA338;
+          v36 = dword_1AA338;
           v25 = FormatSignedFraction_DDA36(v51, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v25, v36);
         }
         if ( v49 > 0 )
         {
-          v37 = (char *)dword_1AA334;
+          v37 = dword_1AA334;
           v26 = FormatSignedFraction_DDA36(v49, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v26, v37);
         }
         if ( v49 < 0 )
         {
-          v38 = (char *)dword_1AA340;
+          v38 = dword_1AA340;
           v27 = FormatSignedFraction_DDA36(v49, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v27, v38);
         }
         if ( v50 > 0 )
         {
-          v39 = (char *)dword_1AA2D0;
+          v39 = dword_1AA2D0;
           v28 = FormatSignedFraction_DDA36(v50, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v28, v39);
         }
         if ( v50 < 0 )
         {
-          v40 = (char *)dword_1AA2E4;
+          v40 = dword_1AA2E4;
           v29 = FormatSignedFraction_DDA36(v50, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v29, v40);
         }
         if ( v52 )
         {
-          v41 = (char *)dword_1AA328;
+          v41 = dword_1AA328;
           v30 = FormatSignedFraction_DDA36(v52, 20);   /* returns byte_1AA344 */
           v16 += sprintf(v16, "\t%s\t%s\r", v30, v41);
         }
@@ -3127,7 +3127,7 @@ void sub_DFF74(int a1, char *a2)
     {
       *(_WORD *)(a1 + 235) = 0;
       if ( a2 )
-        strcpy(a2, (char *)dword_1AA31C);
+        strcpy(a2, dword_1AA31C);
     }
     else
     {
@@ -3178,11 +3178,11 @@ void sub_DFF74(int a1, char *a2)
                      "\t%+d\t%s %s\r",
                      *(int16_t *)((char *)&v34[1] + v12),
                      (char *)(v13 + (uint8_t*)players_197F98 + 21),
-                     (char *)dword_1AA30C);
+                     dword_1AA30C);
           if ( !v12 )
           {
             if ( v35 )
-              v11 += sprintf(v11, "\t%+d\t%s\r", v35, (char *)dword_1AA300);
+              v11 += sprintf(v11, "\t%+d\t%s\r", v35, dword_1AA300);
             v14 = 408;
             v15 = 2652;
             while ( 1 )
@@ -3209,49 +3209,49 @@ void sub_DFF74(int a1, char *a2)
                   {
                     if ( v39 )
                     {
-                      v26 = (char *)dword_1AA2F8;
+                      v26 = dword_1AA2F8;
                       v18 = FormatSignedFraction_DDA36(v39, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v18, v26);
                     }
                     if ( v40 )
                     {
-                      v27 = (char *)dword_1AA330;
+                      v27 = dword_1AA330;
                       v19 = FormatSignedFraction_DDA36(v40, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v19, v27);
                     }
                     if ( v43 )
                     {
-                      v28 = (char *)dword_1AA338;
+                      v28 = dword_1AA338;
                       v20 = FormatSignedFraction_DDA36(v43, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v20, v28);
                     }
                     if ( v41 > 0 )
                     {
-                      v29 = (char *)dword_1AA334;
+                      v29 = dword_1AA334;
                       v21 = FormatSignedFraction_DDA36(v41, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v21, v29);
                     }
                     if ( v41 < 0 )
                     {
-                      v30 = (char *)dword_1AA340;
+                      v30 = dword_1AA340;
                       v22 = FormatSignedFraction_DDA36(v41, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v22, v30);
                     }
                     if ( v42 > 0 )
                     {
-                      v31 = (char *)dword_1AA2D0;
+                      v31 = dword_1AA2D0;
                       v23 = FormatSignedFraction_DDA36(v42, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v23, v31);
                     }
                     if ( v42 < 0 )
                     {
-                      v32 = (char *)dword_1AA2E4;
+                      v32 = dword_1AA2E4;
                       v24 = FormatSignedFraction_DDA36(v42, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v24, v32);
                     }
                     if ( v44 )
                     {
-                      v33 = (char *)dword_1AA328;
+                      v33 = dword_1AA328;
                       v25 = FormatSignedFraction_DDA36(v44, 20);   /* returns byte_1AA344 */
                       v11 += sprintf(v11, "\t%s\t%s\r", v25, v33);
                     }
@@ -3336,7 +3336,7 @@ void sub_E03F1(char *a1, char *a2)
   {
     *(_WORD *)(a1 + 237) = 0;
     if ( a2 )
-      strcpy(a2, (char *)dword_1AA31C);
+      strcpy(a2, dword_1AA31C);
     return;
   }
   v3 = 0;
@@ -3466,13 +3466,13 @@ LABEL_52:
     if ( v17 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v17, (char *)dword_1AA2AC);
     if ( v3 > 0 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v3, (char *)dword_1AA334);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v3, dword_1AA334);
     if ( v3 < 0 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v3, (char *)dword_1AA340);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v3, dword_1AA340);
     if ( v31 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v31, (char *)dword_1AA2D8);
     if ( v28 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v28, (char *)dword_1AA328);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v28, dword_1AA328);
     if ( v27 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v27, (char *)off_17EC93);
     if ( v24 )
@@ -3480,7 +3480,7 @@ LABEL_52:
     if ( v26 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v26, (char *)off_17EE22);
     if ( v29 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v29, (char *)dword_1AA2D0);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v29, dword_1AA2D0);
     if ( v30 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v30, (char *)dword_1AA29C);
     if ( *(_WORD *)(a1 + 295) )

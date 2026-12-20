@@ -1329,13 +1329,13 @@ LABEL_22:
     if ( *(_DWORD *)(a4 - 64) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 64), (char *)dword_1AA2AC);
     if ( a2 > 0 )
-      v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)dword_1AA334);
+      v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)((int)(intptr_t)dword_1AA334));
     if ( a2 < 0 )
-      v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)dword_1AA340);
+      v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)((int)(intptr_t)dword_1AA340));
     if ( *(_DWORD *)(a4 - 4) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 4), (char *)dword_1AA2D8);
     if ( *(_DWORD *)(a4 - 16) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 16), (char *)dword_1AA328);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 16), (char *)((int)(intptr_t)dword_1AA328));
     if ( *(_DWORD *)(a4 - 20) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 20), (char *)off_17EC93);
     if ( *(_DWORD *)(a4 - 32) )
@@ -1343,7 +1343,7 @@ LABEL_22:
     if ( *(_DWORD *)(a4 - 24) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 24), (char *)off_17EE22);
     if ( *(_DWORD *)(a4 - 12) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 12), (char *)dword_1AA2D0);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 12), (char *)((int)(intptr_t)dword_1AA2D0));
     if ( *(_DWORD *)(a4 - 8) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 8), (char *)dword_1AA29C);
     if ( *(_WORD *)(a6 + 295) )
@@ -1361,12 +1361,12 @@ LABEL_22:
 // 1AA29C: using guessed type int dword_1AA29C;
 // 1AA2AC: using guessed type int dword_1AA2AC;
 // 1AA2C0: using guessed type int dword_1AA2C0;
-// 1AA2D0: using guessed type int dword_1AA2D0;
+// 1AA2D0: using guessed type int ((int)(intptr_t)dword_1AA2D0);
 // 1AA2D8: using guessed type int dword_1AA2D8;
 // 1AA2DC: using guessed type int dword_1AA2DC;
-// 1AA328: using guessed type int dword_1AA328;
-// 1AA334: using guessed type int dword_1AA334;
-// 1AA340: using guessed type int dword_1AA340;
+// 1AA328: using guessed type int ((int)(intptr_t)dword_1AA328);
+// 1AA334: using guessed type int ((int)(intptr_t)dword_1AA334);
+// 1AA340: using guessed type int ((int)(intptr_t)dword_1AA340);
 // 23CDE4: using guessed type wchar_t a2d2[3];
 
 //----- (001E2C4D) --------------------------------------------------------

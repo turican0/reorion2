@@ -3754,7 +3754,7 @@ void EnterNetGameName_F5777(int16_t *a1)
 //----- (000F5883) --------------------------------------------------------
 unsigned int sub_F5883(char *a1)
 {
-  dword_1AAEA4 = (int)a1;
+  dword_1AAEA4 = (char *)a1;
   dword_1AAEAC = (int)&a1[strlen(a1) + 1];
   dword_1AAEA8 = strlen((char *)dword_1AAEAC) + 1 + dword_1AAEAC;
   dword_1AAEB8 = strlen((char *)dword_1AAEA8) + 1 + dword_1AAEA8;
@@ -3895,14 +3895,14 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
         word_1AAF6E = 0;
         dword_1AAF6A = 0;
         MarkBlock_1112EC(mainPool_192ED4, 0xE1000);
-        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
+        dword_1AAF72 = (char *)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
         word_1AB09C = v50;
         sub_FC6A5();
         return;
       case 4:
       case 49:
         v18 = 30720 * word_1AAF6E;
-        v19 = dword_1AAF72;
+        v19 = ((int)(intptr_t)dword_1AAF72);
         goto LABEL_25;
       case 5:
         byte_1AAF76[v51] = *a5;
@@ -3994,7 +3994,7 @@ LABEL_32:
         qmemcpy(&word_1AAF70, a5, sizeof(word_1AAF70));
         goto LABEL_51;
       case 15:
-        qmemcpy((void *)(dword_1AAF72 + 30720 * word_1AAF6E++), a5, a4);
+        qmemcpy((void *)(((int)(intptr_t)dword_1AAF72) + 30720 * word_1AAF6E++), a5, a4);
         dword_1AAF6A += a4;
         if ( word_1AAF6E == word_1AAF70 )
         {
@@ -4224,7 +4224,7 @@ LABEL_111:
       case 45:
       case 51:
         v19 = 30720 * word_1AAF6E;
-        v18 = dword_1AAF72;
+        v18 = ((int)(intptr_t)dword_1AAF72);
 LABEL_25:
         qmemcpy((void *)(v19 + v18), a5, a4);
         ++word_1AAF6E;
@@ -4247,7 +4247,7 @@ LABEL_51:
         word_1AAF6E = 0;
         dword_1AAF6A = 0;
         MarkBlock_1112EC(mainPool_192ED4, 0xE1000);
-        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
+        dword_1AAF72 = (char *)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
         return;
       case 52:
         byte_1AB094[v51] = 1;

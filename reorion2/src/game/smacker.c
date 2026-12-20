@@ -310,9 +310,9 @@ char sub_1642A0(
     {
       s_dumpedInner = 1;
       for ( k = 0; k < 16; ++k )
-        PortDebug_Checkpoint("1642A0.innertree68C", *(int *)(dword_18A68C + 4 * k));
+        PortDebug_Checkpoint("1642A0.innertree68C", *(int *)(((int)(intptr_t)dword_18A68C) + 4 * k));
       for ( k = 0; k < 16; ++k )
-        PortDebug_Checkpoint("1642A0.innertree690", *(int *)(dword_18A690 + 4 * k));
+        PortDebug_Checkpoint("1642A0.innertree690", *(int *)(((int)(intptr_t)dword_18A690) + 4 * k));
     }
   }
   // PORT (wave 24d): the same "build tree via explicit push/pop stack" bug
@@ -368,7 +368,7 @@ char sub_1642A0(
     if ( marker == 0xFFFFFFFFu )
       break;
     v58 = (int *)marker;
-    v51 = (int *)dword_18A68C;
+    v51 = dword_18A68C;
     for ( i = *(_DWORD *)dword_18A68C; *v51 >= 0; i = *v51 )
     {
       if ( !--byte_18A6C0 )
@@ -384,7 +384,7 @@ char sub_1642A0(
     }
     LOWORD(a1) = i;
     v53 = a1 << 24;
-    v54 = (int *)dword_18A690;
+    v54 = dword_18A690;
     for ( j = *(_DWORD *)dword_18A690; *v54 >= 0; j = *v54 )
     {
       if ( !--byte_18A6C0 )
@@ -1039,9 +1039,9 @@ LABEL_44:
     goto LABEL_45;
   while ( 2 )
   {
-    v48 = dword_18A6A0;
-    LOWORD(v44) = *(_WORD *)dword_18A6A0;
-    if ( *(_WORD *)dword_18A6A0 < 0xFFFDu )
+    v48 = ((int)(intptr_t)dword_18A6A0);
+    LOWORD(v44) = *dword_18A6A0;
+    if ( *dword_18A6A0 < 0xFFFDu )
     {
       dword_18A69C(v44);
 LABEL_42:
@@ -1055,7 +1055,7 @@ LABEL_42:
       v50 += 5;
       dword_18A670 = v50[2];
       v44 = *(_DWORD **)v50;
-      dword_18A6A0 = (int)(v50 + 3);
+      dword_18A6A0 = (_WORD *)(v50 + 3);
       a3 = v44;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -1068,7 +1068,7 @@ LABEL_42:
   if ( (_WORD)v44 == 0xFFFF )
 LABEL_45:
     JUMPOUT(0x1676C0);
-  return sub_164920(dword_18A6A0);
+  return sub_164920(((int)(intptr_t)dword_18A6A0));
 }
 
 
@@ -4127,7 +4127,7 @@ LABEL_166880:
     uint16_t *p;
 
     // loc_166FA1
-    base = dword_18A6A0;
+    base = ((int)(intptr_t)dword_18A6A0);
     w = *(uint16_t *)(uintptr_t)base;
     if ( w > 0xFFFEu )
     {
@@ -4153,7 +4153,7 @@ LABEL_166880:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (int)(p + 3);
+      dword_18A6A0 = (_WORD *)(p + 3);
     }
     // loc_167023
     if ( dword_18A670 == 0 )
@@ -4288,7 +4288,7 @@ LABEL_1671EA:
     uint16_t *p;
 
     // loc_167281
-    base = dword_18A6A0;
+    base = ((int)(intptr_t)dword_18A6A0);
     w = *(uint16_t *)(uintptr_t)base;
     if ( w > 0xFFFEu )
     {
@@ -4314,7 +4314,7 @@ LABEL_1671EA:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (int)(p + 3);
+      dword_18A6A0 = (_WORD *)(p + 3);
     }
     // loc_167303
     if ( dword_18A670 == 0 )
@@ -4412,7 +4412,7 @@ SmkFrameStatus sub_167040(int a1)
       uint16_t *p;
 
       // loc_1670F1
-      base = dword_18A6A0;
+      base = ((int)(intptr_t)dword_18A6A0);
       w = *(uint16_t *)(uintptr_t)base;
       if ( w > 0xFFFEu ) // 0xFFFF -> loc_1676C0
       {
@@ -4439,7 +4439,7 @@ SmkFrameStatus sub_167040(int a1)
         dword_18A670 = p[2];
         // 32-bit stored pointer - widen explicitly (x64 pointer-width class)
         edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-        dword_18A6A0 = (int)(p + 3);
+        dword_18A6A0 = (_WORD *)(p + 3);
       }
       // loc_167173
       if ( dword_18A670 == 0 )
@@ -4701,9 +4701,9 @@ LABEL_34:
     return SmkFrame_Done;
   while ( 2 )
   {
-    v44 = dword_18A6A0;
-    LOWORD(v42) = *(_WORD *)dword_18A6A0;
-    if ( *(_WORD *)dword_18A6A0 < 0xFFFDu )
+    v44 = ((int)(intptr_t)dword_18A6A0);
+    LOWORD(v42) = *dword_18A6A0;
+    if ( *dword_18A6A0 < 0xFFFDu )
     {
       dword_18A69C(v42);
 LABEL_42:
@@ -4717,7 +4717,7 @@ LABEL_42:
       v46 += 5;
       dword_18A670 = v46[2];
       v42 = *(_DWORD **)v46;
-      dword_18A6A0 = (int)(v46 + 3);
+      dword_18A6A0 = (_WORD *)(v46 + 3);
       g_smkFrameOutput = v42;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -4729,7 +4729,7 @@ LABEL_42:
     goto LABEL_42;
   if ( (_WORD)v42 == 0xFFFF )
     return SmkFrame_Done;
-  sub_164920(dword_18A6A0);
+  sub_164920(((int)(intptr_t)dword_18A6A0));
   return SmkFrame_Done;
 }
 
@@ -4959,9 +4959,9 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
   v36 = v15;
   while ( 1 )
   {
-    v16 = dword_18A6A0;
-    LOWORD(v15) = *(_WORD *)dword_18A6A0;
-    if ( *(_WORD *)dword_18A6A0 < 0xFFFDu )
+    v16 = ((int)(intptr_t)dword_18A6A0);
+    LOWORD(v15) = *dword_18A6A0;
+    if ( *dword_18A6A0 < 0xFFFDu )
     {
       dword_18A69C(v15);
       goto LABEL_19;
@@ -4979,7 +4979,7 @@ LABEL_19:
     v18 += 5;
     dword_18A670 = v18[2];
     v15 = *(_DWORD *)v18;
-    dword_18A6A0 = (int)(v18 + 3);
+    dword_18A6A0 = (_WORD *)(v18 + 3);
     if ( dword_18A670 )
     {
       g_smkBlockTypeSymbol = (g_smkBlockTypeSymbol & 0xFFFF) | (HIWORD(v36) << 16);
@@ -5002,7 +5002,7 @@ LABEL_19:
     }
   }
   if ( (_WORD)v15 != 0xFFFF )
-    return (_BYTE *)sub_164920(dword_18A6A0);
+    return (_BYTE *)sub_164920(((int)(intptr_t)dword_18A6A0));
   if ( (dword_18A6AC & 1) != 0 )
     return (_BYTE *)v36;
   result = (_BYTE *)(dword_18A7F8 + ((unsigned int)dword_18A7F0 >> 4));
@@ -5169,40 +5169,40 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v67 = v45 >> 1;
-        dword_18A68C = dword_18AC24;
+        dword_18A68C = ((int)(intptr_t)dword_18AC24);
         // PORT (wave 25n): sub_164200 now consumes/reloads the persistent
         // g_smkBitAccum global internally - seed it with the locally-tracked
         // carry value before each call and read it back afterward instead of
         // trusting the pre-call local (which the call may have invalidated).
         g_smkBitAccum = v67;
-        sub_164200((unsigned int *)dword_18AC24, &v7);
+        sub_164200(dword_18AC24, &v7);
         if ( !--byte_18A6C0 )
         {
           g_smkBitAccum = *v7++;
           byte_18A6C0 = 32;
         }
         v68 = g_smkBitAccum >> 1;
-        dword_18A690 = dword_18AC24 + 2048;
+        dword_18A690 = ((int)(intptr_t)dword_18AC24) + 2048;
         g_smkBitAccum = v68;
-        sub_164200((unsigned int *)(dword_18AC24 + 2048), &v7);
+        sub_164200((unsigned int *)(((int)(intptr_t)dword_18AC24) + 2048), &v7);
         if ( !--byte_18A6C0 )
         {
           g_smkBitAccum = *v7++;
           byte_18A6C0 = 32;
         }
         v69 = g_smkBitAccum >> 1;
-        dword_18A694 = dword_18AC24 + 4096;
+        dword_18A694 = ((int)(intptr_t)dword_18AC24) + 4096;
         g_smkBitAccum = v69;
-        sub_164200((unsigned int *)(dword_18AC24 + 4096), &v7);
+        sub_164200((unsigned int *)(((int)(intptr_t)dword_18AC24) + 4096), &v7);
         if ( !--byte_18A6C0 )
         {
           g_smkBitAccum = *v7++;
           byte_18A6C0 = 32;
         }
         v70 = g_smkBitAccum >> 1;
-        dword_18A698 = dword_18AC24 + 6144;
+        dword_18A698 = ((int)(intptr_t)dword_18AC24) + 6144;
         g_smkBitAccum = v70;
-        sub_164200((unsigned int *)(dword_18AC24 + 6144), &v7);
+        sub_164200((unsigned int *)(((int)(intptr_t)dword_18AC24) + 6144), &v7);
         // PORT (wave 25n): the code below consumes further bits directly out
         // of the accumulator via the `(uint8_t)byte_18A6C0 < 9u` idiom
         // (no separate reload-check step) - it must read the persistent
@@ -5293,7 +5293,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
               break;
             if ( (_DWORD *)dword_18AC2C == v72 )
               v72 = (_DWORD *)dword_18AC28;
-            v98 = (int *)dword_18A68C;
+            v98 = dword_18A68C;
             for ( j = *(_DWORD *)dword_18A68C; *v98 >= 0; j = *v98 )
             {
               if ( !--byte_18A6C0 )
@@ -5310,7 +5310,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
             v8 = __CFADD__((_BYTE)j, (_BYTE)i);
             LOBYTE(i) = j + i;
             BYTE1(i) += v8;
-            v100 = (int *)dword_18A690;
+            v100 = dword_18A690;
             for ( k = *(_DWORD *)dword_18A690; *v100 >= 0; k = *v100 )
             {
               if ( !--byte_18A6C0 )
@@ -5369,20 +5369,20 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v46 = v45 >> 1;
-        dword_18A68C = dword_18AC24;
+        dword_18A68C = ((int)(intptr_t)dword_18AC24);
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v46;
-        sub_164200((unsigned int *)dword_18AC24, &v7);
+        sub_164200(dword_18AC24, &v7);
         if ( !--byte_18A6C0 )
         {
           g_smkBitAccum = *v7++;
           byte_18A6C0 = 32;
         }
         v47 = g_smkBitAccum >> 1;
-        dword_18A690 = dword_18AC24 + 2048;
+        dword_18A690 = ((int)(intptr_t)dword_18AC24) + 2048;
         g_smkBitAccum = v47;
-        sub_164200((unsigned int *)(dword_18AC24 + 2048), &v7);
+        sub_164200((unsigned int *)(((int)(intptr_t)dword_18AC24) + 2048), &v7);
         if ( dword_18AC20 )
         {
           v48 = (_WORD *)dword_18AC30;
@@ -5432,7 +5432,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
               break;
             if ( (_WORD *)dword_18AC2C == v48 )
               v48 = (_WORD *)dword_18AC28;
-            v63 = (int *)dword_18A68C;
+            v63 = dword_18A68C;
             for ( jj = *(_DWORD *)dword_18A68C; *v63 >= 0; jj = *v63 )
             {
               if ( !--byte_18A6C0 )
@@ -5447,7 +5447,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
               v63 = (int *)((char *)v63 + jj);
             }
             LOBYTE(ii) = jj + ii;
-            v65 = (int *)dword_18A690;
+            v65 = dword_18A690;
             for ( kk = *(_DWORD *)dword_18A690; *v65 >= 0; kk = *v65 )
             {
               if ( !--byte_18A6C0 )
@@ -5482,20 +5482,20 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v24 = v11 >> 1;
-        dword_18A68C = dword_18AC24;
+        dword_18A68C = ((int)(intptr_t)dword_18AC24);
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v24;
-        sub_164200((unsigned int *)dword_18AC24, &v7);
+        sub_164200(dword_18AC24, &v7);
         if ( !--byte_18A6C0 )
         {
           g_smkBitAccum = *v7++;
           byte_18A6C0 = 32;
         }
         v25 = g_smkBitAccum >> 1;
-        dword_18A690 = dword_18AC24 + 2048;
+        dword_18A690 = ((int)(intptr_t)dword_18AC24) + 2048;
         g_smkBitAccum = v25;
-        sub_164200((unsigned int *)(dword_18AC24 + 2048), &v7);
+        sub_164200((unsigned int *)(((int)(intptr_t)dword_18AC24) + 2048), &v7);
         if ( dword_18AC20 )
         {
           v26 = (_WORD *)dword_18AC30;
@@ -5545,7 +5545,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
               break;
             if ( (_WORD *)dword_18AC2C == v26 )
               v26 = (_WORD *)dword_18AC28;
-            v41 = (int *)dword_18A68C;
+            v41 = dword_18A68C;
             for ( nn = *(_DWORD *)dword_18A68C; *v41 >= 0; nn = *v41 )
             {
               if ( !--byte_18A6C0 )
@@ -5562,7 +5562,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
             v8 = __CFADD__((_BYTE)nn, (_BYTE)mm);
             LOBYTE(mm) = nn + mm;
             HIBYTE(mm) += v8;
-            v43 = (int *)dword_18A690;
+            v43 = dword_18A690;
             for ( i1 = *(_DWORD *)dword_18A690; *v43 >= 0; i1 = *v43 )
             {
               if ( !--byte_18A6C0 )
@@ -5587,11 +5587,11 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v12 = v11 >> 1;
-        dword_18A68C = dword_18AC24;
+        dword_18A68C = ((int)(intptr_t)dword_18AC24);
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v12;
-        sub_164200((unsigned int *)dword_18AC24, &v7);
+        sub_164200(dword_18AC24, &v7);
         if ( dword_18AC20 )
         {
           v13 = (_BYTE *)dword_18AC30;
@@ -5623,7 +5623,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
               break;
             if ( (_BYTE *)dword_18AC2C == v13 )
               v13 = (_BYTE *)dword_18AC28;
-            v22 = (int *)dword_18A68C;
+            v22 = dword_18A68C;
             for ( i3 = *(_DWORD *)dword_18A68C; *v22 >= 0; i3 = *v22 )
             {
               if ( !--byte_18A6C0 )

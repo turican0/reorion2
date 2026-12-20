@@ -69,9 +69,9 @@ int DrawFileAnimationFrame_12C7CC()
     sub_12AE00();
   v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
   v6 = v0[1] - *v0;
-  if ( GetBlockRequestedSize_110C29((PoolMemType*)animBuffer_1BC324) < v6 )
+  if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v6 )
     ExitWithMessage_126487(aFileAnimationF, (int)v0);
-  v5 = animBuffer_1BC324;
+  v5 = ((int)(intptr_t)animBuffer_1BC324);
   // Seek to the frame inside the LBX archive: the frame offset *v0 from the
   // per-frame table is RELATIVE to this animation record's base offset
   // dword_1BC328 (the record's start in the .LBX file, set in sub_12C6xx from
@@ -185,9 +185,9 @@ int sub_12CAD6( int a1)
     sub_12AE00();
   v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
   v5 = v2[1] - *v2;
-  if ( GetBlockRequestedSize_110C29((PoolMemType*)animBuffer_1BC324) < v5 )
+  if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v5 )
     ExitWithMessage_126487(aFileAnimationF_0, (int)v2);
-  v6 = animBuffer_1BC324;
+  v6 = ((int)(intptr_t)animBuffer_1BC324);
   // Multi-file animation: frame `a1` lives in file dword_1BC310[a1]; its frame
   // offset *v2 (from the per-frame table) is RELATIVE to that file's record base
   // dword_1BC348[a1]. The original adds them (Orion2.exe.asm sub_12CAD6:
@@ -265,9 +265,9 @@ int DrawNextFileAnimationFrame_12CD2D()
     sub_12AE00();
   v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
   v3 = v0[1] - *v0;
-  if ( GetBlockRequestedSize_110C29((PoolMemType*)animBuffer_1BC324) < v3 )
+  if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v3 )
     ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
-  v4 = animBuffer_1BC324;
+  v4 = ((int)(intptr_t)animBuffer_1BC324);
   // frame offset *v0 is relative to the record base dword_1BC328 (asm DrawNextFileAnimationFrame_12CD2D:
   // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
@@ -383,9 +383,9 @@ int sub_12D408( int a1)
   HIDWORD(v5) = ((int)(intptr_t)curFlic_1BC2A8) + 12;
   v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
   v7 = v2[1] - *v2;
-  if ( GetBlockRequestedSize_110C29((PoolMemType*)animBuffer_1BC324) < v7 )
+  if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v7 )
     ExitWithMessage_126487(aFileAnimationF_3, (int)v2);
-  v8 = animBuffer_1BC324;
+  v8 = ((int)(intptr_t)animBuffer_1BC324);
   // frame offset *v2 is relative to the per-file record base dword_1BC348[a1]
   // (asm sub_12D408: `mov eax, dword_1B4348[eax]; ... var_1C`); same dropped-base
   // bug as sub_12CAD6 (this function is its twin, the non-differential variant).

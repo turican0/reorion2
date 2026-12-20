@@ -1678,7 +1678,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
 void sub_C8F1C()
 {
   MarkBlock_1112EC(mainPool_192ED4, 2);
-  dword_1A1120 = (int)LbxReloadNext_126B42(aMainpupsLbx, 2, mainPool_192ED4);
+  dword_1A1120 = (int16_t *)LbxReloadNext_126B42(aMainpupsLbx, 2, mainPool_192ED4);
   dword_1A112C = (int)LbxReloadNext_126B42(aMainpupsLbx, 46, mainPool_192ED4);
   sub_A3FE6(dword_19F82C);
 }
@@ -2808,12 +2808,12 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
             sub_DD13E(((char *)v29), (char *)a1);
             v15 = dword_1A11AC;
             --*a4;
-            v16 = dword_1A1120;
+            v16 = ((int)(intptr_t)dword_1A1120);
             --v15->unknown43;
             v17 = (*(int16_t *)(v16 + 2) + 2 * popupY_1A123C - 30) / 2;
             v18 = dword_1A117C;
             v28 = v17 + Random_1247A0(0x28u) - 20;
-            v19 = (2 * popupX_1A123A + *(int16_t *)dword_1A1120 - 30) / 2;
+            v19 = (2 * popupX_1A123A + *dword_1A1120 - 30) / 2;
             v20 = Random_1247A0(0x28u);
             sub_C6CAE((int16_t)(v19 + v20 - 20), v28, v18, 1, 0);
             PlaySoundEffect_147D7(32);
@@ -2845,10 +2845,10 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
                 if ( v10 <= 0 )
                   break;
                 v26 = dword_1A1178;
-                v11 = (*(int16_t *)(dword_1A1120 + 2) + 2 * popupY_1A123C - 30) / 2;
-                v12 = *(int16_t *)dword_19285C / 2 - *(int16_t *)dword_1A1178;
+                v11 = (*(int16_t *)(((int)(intptr_t)dword_1A1120) + 2) + 2 * popupY_1A123C - 30) / 2;
+                v12 = *dword_19285C / 2 - *(int16_t *)dword_1A1178;
                 v27 = Random_1247A0(2 * abs32(v12)) + v11 - abs32(v12);
-                v13 = (2 * popupX_1A123A + *(int16_t *)dword_1A1120 - 30) / 2;
+                v13 = (2 * popupX_1A123A + *dword_1A1120 - 30) / 2;
                 v14 = Random_1247A0(2 * abs32(v12));
                 sub_C6CAE((int16_t)(v14 + v13 - abs32(v12)), v27, v26, 1, 0);
                 PlaySoundEffect_147D7(24);
@@ -2916,7 +2916,7 @@ char sub_CAB7F( int a1)
   v2 = (int16_t)(6 * planets_1930D4[v1].climate + planets_1930D4[v1].size);
   v3 = ((int)(intptr_t)mainPool_192ED4);
   v4 = GetEString_CDF5C(223);
-  dword_19285C = (int)LbxReloadNext_126B42(v4, v2, v3);
+  dword_19285C = (int16_t *)LbxReloadNext_126B42(v4, v2, v3);
   v5 = (int16_t)(6 * (planets_1930D4[v1].climate + 1) - 1);
   v6 = ((int)(intptr_t)mainPool_192ED4);
   v7 = GetEString_CDF5C(223);
@@ -2936,7 +2936,7 @@ char LoadOrbitalAttackGraphics_CAC18()
   dword_1A1150 = (int)LbxReloadNext_126B42(aMainpupsLbx, 54, mainPool_192ED4);
   dword_1A1154 = (int)LbxReloadNext_126B42(aMainpupsLbx, 55, mainPool_192ED4);
   dword_1A115C = (int)LbxReloadNext_126B42(aMainpupsLbx, 60, mainPool_192ED4);
-  dword_1A1120 = (int)LbxReloadNext_126B42(aMainpupsLbx, 78, mainPool_192ED4);
+  dword_1A1120 = (int16_t *)LbxReloadNext_126B42(aMainpupsLbx, 78, mainPool_192ED4);
   dword_1A1160 = (int)LbxReloadNext_126B42(aMainpupsLbx, 79, mainPool_192ED4);
   dword_1A1164 = (int)LbxReloadNext_126B42(aMainpupsLbx, 80, mainPool_192ED4);
   dword_1A1168 = (int)LbxReloadNext_126B42(aMainpupsLbx, 81, mainPool_192ED4);
@@ -3003,7 +3003,7 @@ void sub_CADC8( int a1, _WORD *a2)
   v5 = 1;
   word_1A11D0 = (uint16_t)AddButtonField_1151B0(
                                     popupX_1A123A + 221,
-                                    *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39,
+                                    *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39,
                                     v4,
                                     v3,
                                     v27,
@@ -3022,7 +3022,7 @@ void sub_CADC8( int a1, _WORD *a2)
       v5 = 2;
       word_1A11E8 = (uint16_t)AddButtonField_1151B0(
                                         popupX_1A123A + 221,
-                                        *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 64,
+                                        *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 64,
                                         v7,
                                         v6,
                                         v28,
@@ -3041,7 +3041,7 @@ void sub_CADC8( int a1, _WORD *a2)
       v29 = (_BYTE *)GetEString_CDF5C(316);
       v8 = (_WORD *)dword_1A115C;
       v9 = GetEString_CDF5C(12);
-      v10 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * v5++;
+      v10 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * v5++;
       word_1A11E6 = (uint16_t)AddButtonField_1151B0(popupX_1A123A + 221, v10, v9, v8, v29, 40);
     }
     if ( dword_1A11AC->unknown43 <= 0 || *a2 == 2 || *a2 == 3 || !g_orion150 && dword_1A11AC->unknown21 <= 0 )   /* 1.50 CAF63: nop */
@@ -3053,7 +3053,7 @@ void sub_CADC8( int a1, _WORD *a2)
       v30 = (_BYTE *)GetEString_CDF5C(166);
       v11 = (_WORD *)dword_1A1160;
       v12 = GetEString_CDF5C(12);
-      v13 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * v5++;
+      v13 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * v5++;
       word_1A11E4 = (uint16_t)AddButtonField_1151B0(popupX_1A123A + 221, v13, v12, v11, v30, 40);
     }
   }
@@ -3075,7 +3075,7 @@ void sub_CADC8( int a1, _WORD *a2)
     ++v5;
     word_1A11DE = (uint16_t)AddButtonField_1151B0(
                                       popupX_1A123A + 221,
-                                      *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - v14,
+                                      *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - v14,
                                       v16,
                                       v15,
                                       v31,
@@ -3095,7 +3095,7 @@ void sub_CADC8( int a1, _WORD *a2)
     v32 = (_BYTE *)GetEString_CDF5C(327);
     v17 = (_WORD *)dword_1A1150;
     v18 = GetEString_CDF5C(12);
-    v19 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * v5++;
+    v19 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * v5++;
     word_1A11DC = (uint16_t)AddButtonField_1151B0(popupX_1A123A + 221, v19, v18, v17, v32, 40);
   }
   v20 = (int8_t)dword_1A11AC->unknown2;
@@ -3111,7 +3111,7 @@ void sub_CADC8( int a1, _WORD *a2)
       v21 = (_WORD *)dword_1A1168;
     v33 = (_BYTE *)GetEString_CDF5C(365);
     v22 = GetEString_CDF5C(12);
-    v23 = *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * v5++;
+    v23 = *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * v5++;
     word_1A11E2 = (uint16_t)AddButtonField_1151B0(popupX_1A123A + 221, v23, v22, v21, v33, 40);
   }
   if ( !dword_1A11AC->unknown11 || a1 == 2 || dword_1A11AC->unknown21 <= 0 )
@@ -3125,7 +3125,7 @@ void sub_CADC8( int a1, _WORD *a2)
     v25 = GetEString_CDF5C(12);
     word_1A11E0 = (uint16_t)AddButtonField_1151B0(
                                       popupX_1A123A + 221,
-                                      *(_WORD *)(dword_1A1120 + 2) + popupY_1A123C - 39 - 25 * v5,
+                                      *(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) + popupY_1A123C - 39 - 25 * v5,
                                       v25,
                                       v24,
                                       v34,
@@ -3298,13 +3298,13 @@ LABEL_10:
     (int16_t)(popupX_1A123A + 5),
     (int16_t)(popupY_1A123C + 5),
     (int16_t)(*(_WORD *)dword_1A1120 - 10),
-    (int16_t)(*(_WORD *)(dword_1A1120 + 2) - 10),
+    (int16_t)(*(_WORD *)(((int)(intptr_t)dword_1A1120) + 2) - 10),
     0);
-  FlicDraw_12A478(popupX_1A123A, popupY_1A123C, dword_1A1120);
+  FlicDraw_12A478(popupX_1A123A, popupY_1A123C, ((int)(intptr_t)dword_1A1120));
   FlicDrawCentered_C5CFF(
-    (2 * popupX_1A123A + *(int16_t *)dword_1A1120) / 2,
-    (*(int16_t *)(dword_1A1120 + 2) + 2 * popupY_1A123C) / 2,
-    (int16_t *)dword_19285C);
+    (2 * popupX_1A123A + *dword_1A1120) / 2,
+    (*(int16_t *)(((int)(intptr_t)dword_1A1120) + 2) + 2 * popupY_1A123C) / 2,
+    dword_19285C);
   v0 = LoadColonyGraphic_BBA8E(13);
   RemapPicture_133C9C(v0, (int)v31);
   SetFontStyle_120BB5(3, v31);
@@ -3323,7 +3323,7 @@ LABEL_10:
   v2 = (char *)GetEString_CDF5C(v1);
   sprintf(v30, v2, v22);
 LABEL_9:
-  PrintCentered_1210FD((2 * popupX_1A123A + *(int16_t *)dword_1A1120) / 2, popupY_1A123C + 20, v30);
+  PrintCentered_1210FD((2 * popupX_1A123A + *dword_1A1120) / 2, popupY_1A123C + 20, v30);
   CopyOffToBack_124DEC();
   redrawBackground_182ACA = 0;
   goto LABEL_10;
@@ -3513,7 +3513,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
   v5 = (uint8_t*)planets_1930D4;
   OpenStarPopup_C702E(
     planets_1930D4[colonies_192B18[*(int16_t *)dword_1A11AC].planet].star,
-    (int16_t *)dword_1A1120);
+    dword_1A1120);
   DeactivateAutoFunction_119281();
   v29 = 0;
   AssignAutoFunction_1191CA(DrawOrbitalAttackScreen_CB23C, 1);

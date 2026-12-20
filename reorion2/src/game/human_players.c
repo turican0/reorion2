@@ -9,7 +9,7 @@ _DWORD *LoadHumanPlayersGraphics_625CA()
   _DWORD *result; // eax
 
   dword_19B87C = (int)LbxReload_126AFD(off_17CF22, 0, mainPool_192ED4);
-  dword_19B874 = (int)LbxReloadNext_126B42(off_17CF22, 11, mainPool_192ED4);
+  dword_19B874 = (int16_t *)LbxReloadNext_126B42(off_17CF22, 11, mainPool_192ED4);
   dword_19B878 = (int)LbxReloadNext_126B42(off_17CF22, 12, mainPool_192ED4);
   dword_19B86C = (int)LbxReloadNext_126B42(off_17CF22, 13, mainPool_192ED4);
   result = LbxReloadNext_126B42(off_17CF22, 14, mainPool_192ED4);
@@ -62,8 +62,8 @@ int16_t DrawHumanPlayersScreen_626D6()
   int v14; // [esp+20h] [ebp-8h]
   int v15; // [esp+24h] [ebp-4h]
 
-  v14 = (640 - *(int16_t *)dword_19B874) / 2;
-  v13 = (480 - *(int16_t *)(dword_19B874 + 2)) / 2;
+  v14 = (640 - *dword_19B874) / 2;
+  v13 = (480 - *(int16_t *)(((int)(intptr_t)dword_19B874) + 2)) / 2;
   v0 = 0;
   do
   {
@@ -71,7 +71,7 @@ int16_t DrawHumanPlayersScreen_626D6()
     v9[v1] = -89;
   }
   while ( (int16_t)v0 < 8 );
-  FlicDraw_12A478(v14, v13, dword_19B874);
+  FlicDraw_12A478(v14, v13, ((int)(intptr_t)dword_19B874));
   qmemcpy(v11, BuildColorRamp_8E5C5(1u, 154, 156), sizeof(v11));
   qmemcpy(v10, BuildColorRamp_8E5C5(1u, 154, 159), sizeof(v10));
   v2 = v14;
@@ -109,8 +109,8 @@ int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3)
   if ( word_19B880 > 0 )
     sub_6264E(a2);
   ClearFields_11C2F0();
-  v6 = (640 - *(int16_t *)dword_19B874) / 2;
-  v4 = (480 - *(int16_t *)(dword_19B874 + 2)) / 2;
+  v6 = (640 - *dword_19B874) / 2;
+  v4 = (480 - *(int16_t *)(((int)(intptr_t)dword_19B874) + 2)) / 2;
   v7 = v4;
   if ( word_19B880 >= 8 )
     *a1 = -1000;
@@ -152,9 +152,9 @@ void HumanPlayersScreen_628E2(int16_t *a1)
 
   word_1999AA = 3;
   sub_627DD(&v18, &v23, &v19);
-  v1 = (int16_t *)dword_19B874;
-  v20 = (640 - *(int16_t *)dword_19B874) / 2;
-  v2 = (480 - *(int16_t *)(dword_19B874 + 2)) / 2;
+  v1 = dword_19B874;
+  v20 = (640 - *dword_19B874) / 2;
+  v2 = (480 - *(int16_t *)(((int)(intptr_t)dword_19B874) + 2)) / 2;
   v21 = 0;
   word_19B880 = 0;
   v24 = v2;
