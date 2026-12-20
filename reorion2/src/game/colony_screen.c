@@ -775,7 +775,7 @@ LABEL_72:
     v28 = GetEString_CDF5C(465);
     v29 = 1;
     /* wave 183: BA4CB pushes count, v59 (people), v60 (from), v61 (to), v66 (ETA) - Hex-Rays kept only the count */
-    FormatString_C5AC8(v58, 0, v28, (int16_t)v35, v59, v60, v61, (uint8_t)v66);
+    FormatString_C5AC8(v58, 0, v28, (int16_t)v35, v59, v60, v61, v66);
     if ( v65 )
     {
       v30 = GetEString_CDF5C(132);
@@ -5228,7 +5228,7 @@ int BuyProduction_BFC0B( int a1)
     v13 = 568;
     goto LABEL_12;
   }
-  v7 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)((int)v4));   /* wave 182: 0xBFC89 */
+  v7 = GetColonyBuyCost_E1085((type_colony *)(uintptr_t)(v4));   /* wave 182: 0xBFC89 */
   if ( v7 <= 0 )
   {
     if ( colonies_192B18[v3].buildQueue[0] == -1 )

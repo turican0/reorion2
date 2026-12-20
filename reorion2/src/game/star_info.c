@@ -130,7 +130,7 @@ LABEL_12:
   /* vlna 89: asm `movsx eax, [arg_6A] / call GetPlanetNameRaw_77B42 / push eax` - arg_6A je
      tyz index jako o dva radky vyse (a5); IDA argument i navratovou
      hodnotu zahodila, v34 bylo neinicializovane */
-  v34 = GetPlanetNameRaw_77B42((int16_t)a5);
+  v34 = GetPlanetNameRaw_77B42(a5);
   sprintf(vars2, "%s ", v34);
   /* vlna 89: asm ma pred sprintf `movsx edx, cx` a po nem `cmp edx, -1 / jle ...`
      a dal `imul edx, 169h` - tedy podminka nad v26, ne nad navratovou hodnotou
@@ -1090,11 +1090,11 @@ LABEL_29:
         v94 = v44;
         if ( planets_1930D4[v38].type != 1 )
           sub_A3A15(v38, v94, v94, v90, v43);
-        DrawPlanetDescription_A2123(0, 0, 0, 0, (int16_t)v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
+        DrawPlanetDescription_A2123(0, 0, 0, 0, v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
         /* wave 174: asm 0xA38E5 `mov eax,[var_24] / add eax,4 / movsx ecx, ax` -
            the height is narrowed to 16 bits; v96 only has its low word written. */
         sub_8F055(v97, v88, (int16_t)(v95 + 9), (int16_t)(v96 + 4), 0x3Fu);
-        DrawPlanetDescription_A2123((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)v38, (int16_t)a8, (int16_t)a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
+        DrawPlanetDescription_A2123((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, v38, (int16_t)a8, (int16_t)a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
       }
     }
     ++v37;

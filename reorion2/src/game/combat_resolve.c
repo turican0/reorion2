@@ -2984,7 +2984,7 @@ void sub_E9927_131(type_star *a1)
               if ( v22 )
               {
                 GivePlayerTech_E4204(&players_197F98[v32], *((uint8_t *)v23 + v19 + 3), v21);
-                Hook150_1E2A20((int16_t)v32, *((uint8_t *)v23 + v19 + 3));   /* 1.50 E9CA2 */
+                Hook150_1E2A20(v32, *((uint8_t *)v23 + v19 + 3));   /* 1.50 E9CA2 */
               }
             }
             if ( HIBYTE(v23[0]) )
@@ -3806,7 +3806,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 {
                   LOWORD(v34) = byte_1AAF94[12 * --v36];
                   if ( (_WORD)v34 == v49
-                    && (!g_orion150 || byte_1AAF8C[12 * v36] == (int16_t)v46) )   /* 1.50 0EB04C: sub_1E242E - same star */
+                    && (!g_orion150 || byte_1AAF8C[12 * v36] == v46) )   /* 1.50 0EB04C: sub_1E242E - same star */
                   {
                     v34 = ServiceAudioTick_FE8BE(v34, 0, 0, 0);
                     byte_1AAF94[12 * v36] = -1;
@@ -3827,7 +3827,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                   {
                     LOWORD(v37) = byte_1AAF94[12 * v39];
                     if ( (_WORD)v37 == v49
-                      && (!g_orion150 || byte_1AAF8C[12 * v39] == (int16_t)v46) )   /* 1.50 0EB0B8: sub_1E240E - same star */
+                      && (!g_orion150 || byte_1AAF8C[12 * v39] == v46) )   /* 1.50 0EB0B8: sub_1E240E - same star */
                     {
                       v37 = ServiceAudioTick_FE8BE(v37, 0, 0, 0);
                       byte_1AAF94[12 * v39] = -1;

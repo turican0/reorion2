@@ -2478,7 +2478,7 @@ int sub_2BBA1( int a1, int a2, int a3, int a4)
         v16 = 100 * v23 / v20;
       else
         v16 = -1294967296;
-      if ( (unsigned int)v16 > (unsigned int)(5 * v15) )   /* wave 184: 2BE14 jbe */
+      if ( v16 > (unsigned int)(5 * v15) )   /* wave 184: 2BE14 jbe */
         v27 = 1;
     }
   }

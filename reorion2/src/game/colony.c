@@ -2030,7 +2030,7 @@ void sub_DEB4B(uint8_t *a1)
   int16_t v7; // [esp+4h] [ebp-4h]
 
   v7 = (char)*a1;
-  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)(a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     a1[239] = 0;
   }
@@ -2528,7 +2528,7 @@ void sub_DF546(uint8_t *a1)
   int16_t v6; // [esp+0h] [ebp-8h]
 
   v6 = (char)*a1;
-  if ( IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E((int)(a1 - (uint8_t*)colonies_192B18) / 361) )
   {
     a1[240] = 0;
   }

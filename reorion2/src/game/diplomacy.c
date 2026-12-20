@@ -597,7 +597,7 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
       if ( gameMode_199F3A == 1 )
       {
         OpenDiplomatAnimation_1B881(v6);
-        FormatDeclaredWarMessage_18596((int16_t)v6);
+        FormatDeclaredWarMessage_18596(v6);
         DiplomacyWaitForClick_19919(a3);
         OpenDiplomatAnimation_1B881(v5);
       }

@@ -2102,7 +2102,7 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
   {
     v7 = (char)*(v6 - 1);
     v6 -= 59;
-    if ( v7 == (int)((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 && v6[57] < 3u && !IsLeaderBlockedByEvent_E1F9E((int)v6) )
+    if ( v7 == (int)(a1 - (uint8_t*)players_197F98) / 3753 && v6[57] < 3u && !IsLeaderBlockedByEvent_E1F9E((int)v6) )
     {
       v8 = (int)&v6[-leaders_1930DC] / 59;
       v9 = 0;

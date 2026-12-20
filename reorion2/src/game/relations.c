@@ -947,7 +947,7 @@ LABEL_30:
       v20 = a2 + (uint8_t*)players_197F98 + 3753 * a3;
       if ( g_orion150 )   /* 1.50 4E810, 4E83B: the sum in 16 bits, clamped to -100..100 */
       {
-        int16_t r = (int16_t)(*(char *)(v20 + 1559) + (int16_t)v33);
+        int16_t r = (int16_t)(*(char *)(v20 + 1559) + v33);
 
         *(_BYTE *)(v20 + 1559) = (uint8_t)(r < -100 ? -100 : r > 100 ? 100 : r);
       }

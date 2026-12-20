@@ -2475,7 +2475,7 @@ int sub_732D6( int a1, int a2, int a3)
     v12 = GetShipPictureOf_58678(*(_WORD *)(v11 + dword_192B24 + 11));
     FlicDraw_12A478(v21 + v14 + 1, v16 + v22 + 2, v12);
     if ( sub_78182(*(_WORD *)(v11 + dword_192B24 + 11)) )
-      sub_702EA(v14, (int16_t)v22, (int16_t)v18, (int16_t)v17, v20, *(_WORD *)(v11 + dword_192B24 + 11));
+      sub_702EA(v14, v22, (int16_t)v18, (int16_t)v17, v20, *(_WORD *)(v11 + dword_192B24 + 11));
     result = (uint8_t)byte_199F10 * (uint8_t)byte_199F14;
     if ( ++v3 >= result )
       v23 = 1;
@@ -3590,7 +3590,7 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
   v13 = v12;
   if ( (char)a4 && v12 > 0 )
   {
-    sprintf(v5, GetHString_7A990(a3 == 1 ? 0x80u : 0x81u), (int)v12);
+    sprintf(v5, GetHString_7A990(a3 == 1 ? 0x80u : 0x81u), v12);
     if ( !(char)ShowMessageByType_7A25F((_BYTE *)&byte_199EFE, (int)(intptr_t)v5, 1) )
       goto LABEL_NO;
     if ( v8 )

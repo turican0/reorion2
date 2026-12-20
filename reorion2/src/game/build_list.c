@@ -1824,7 +1824,7 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
       v10 = word_1828AC[--v1];
       if ( v10 <= -100 )
       {
-        if ( *(_BYTE *)((uint8_t*)ships_197F9C - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), (int16_t)v12) )   /* wave 184: B1EC0 test ax, ax */
+        if ( *(_BYTE *)((uint8_t*)ships_197F9C - 129 * (v10 + 100) + 100) != 4 || (v11 = GetEString_CDF5C(531), v12 = ConfirmDialog_77658(v11), v12) )   /* wave 184: B1EC0 test ax, ax */
         {
           if ( !WordArrayContains_C5A84(v10, (uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 277, 0xEu) )
           {

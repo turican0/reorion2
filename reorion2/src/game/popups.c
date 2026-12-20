@@ -4715,7 +4715,7 @@ void *ConfirmAnnihilateConquered_CD969()
   DeactivateAutoFunction_119281();
   v0 = players_197F98[colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner].traits[0] != 4
     && players_197F98[colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].owner].traits[0] != 5;
-  if ( v0 && (v1 = GetEString_CDF5C(180), v2 = ConfirmDialog_77658(v1), (int16_t)v2) )   /* wave 184: CDA81 test ax, ax */
+  if ( v0 && (v1 = GetEString_CDF5C(180), v2 = ConfirmDialog_77658(v1), v2) )   /* wave 184: CDA81 test ax, ax */
     word_1A136C = 0;
   else
     word_1A136C = 3;

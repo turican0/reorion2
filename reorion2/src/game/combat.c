@@ -3075,7 +3075,7 @@ LABEL_107:
                       sub_37DA8(   /* wave 184: 43BCC eax = ship, edx = target, ebx = var_4 */
                         v52,
                         v22,
-                        (int16_t)v159,
+                        v159,
                         (int16_t)(20 * *(uint8_t *)(v54 + 33)),
                         (int16_t)(20 * *(uint8_t *)(v54 + 34)));
                     }

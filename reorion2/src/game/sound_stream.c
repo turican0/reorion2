@@ -1658,7 +1658,7 @@ LABEL_10:
         // posilame to nadvakrat.
         if ( v30 > 0 )
         {
-          unsigned int firstPart = ( (unsigned int)(v19 + v30) > (unsigned int)v21 )
+          unsigned int firstPart = ( (unsigned int)(v19 + v30) > v21 )
                                      ? (unsigned int)(v21 - v19)
                                      : (unsigned int)v30;
           PortSound_FeedStream((const void *)(uintptr_t)v19, (int)firstPart);

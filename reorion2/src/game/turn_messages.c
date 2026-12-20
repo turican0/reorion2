@@ -313,14 +313,14 @@ LABEL_8:
       v4 = &v3[v2];
       goto LABEL_65;
     case 8:
-      v11 = (char *)v29;
+      v11 = v29;
       v12 = (char *)dword_1AABB4;
       goto LABEL_88;
     case 9:
       LODWORD(a1) = *(int16_t *)(HIDWORD(a1) + 2);
       if ( (_DWORD)a1 == -1 )
       {
-        v11 = (char *)v29;
+        v11 = v29;
         v12 = (char *)dword_1AABD8;
         goto LABEL_88;
       }
@@ -356,7 +356,7 @@ LABEL_94:
         v19 = (char *)dword_1AABA4;
         goto LABEL_67;
       }
-      v11 = (char *)v29;
+      v11 = v29;
       v12 = (char *)dword_1AABCC;
 LABEL_88:
       strcpy(v11, v12);
@@ -460,7 +460,7 @@ LABEL_67:
                      (uint8_t*)stars_19306C + 113 * (unsigned int)*(uint8_t *)(v1 + 2));
       return a1;
     case 0x15:
-      v11 = (char *)v29;
+      v11 = v29;
       v12 = (char *)dword_1AAB2C;
       goto LABEL_88;
     case 0x16:

@@ -275,7 +275,7 @@ int sub_92457( int a1)
        cmp ax, [var_20] / jge locret                     ; -> eax
        mov eax, [var_20] / add eax, 5                    ; -> v9 + 5          */
   {
-    int edi_ = (int16_t)v1;
+    int edi_ = v1;
     int eax_;
     if ( (int16_t)edi_ < (int16_t)v9 )
       edi_ = v9;
@@ -3249,7 +3249,7 @@ LABEL_66:
       v37 = v79;
       v71 += 22;
       v38 = sprintf(v50, "%s ", v48);
-      Print_1212B3(v71, (int16_t)v37, (int)v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
+      Print_1212B3(v71, v37, (int)v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
       WORD2(v38) = v78;
       v39 = v57;
       GetStringWidth_12066F((int)v50);
@@ -3283,7 +3283,7 @@ LABEL_66:
       v44 = v79;
       v76 += 22;
       v45 = sprintf(v50, "%s ", v49);
-      Print_1212B3(v76, (int16_t)v44, (int)v50);   /* wave 182: y as in the first loop */
+      Print_1212B3(v76, v44, (int)v50);   /* wave 182: y as in the first loop */
       WORD2(v45) = v78;
       GetStringWidth_12066F((int)v50);
       LOWORD(v45) = GetLeaderSkillValue_94BB2(currentPlayer_19999C, SWORD2(v45), v42);
@@ -5073,7 +5073,7 @@ int sub_980DB_131( int a1, int a2, _WORD *a3)
     *(_WORD *)(a2 + 2 * (int16_t)(*a3)++) = 47;
   }
   sub_982B6(a1, 3, a2, a3);
-  return Hook150_1E3A6B(a2, (uint16_t *)a3);   /* 1.50 981C7 */
+  return Hook150_1E3A6B(a2, a3);   /* 1.50 981C7 */
 }
 
 

@@ -1360,7 +1360,7 @@ LABEL_25:
               ServiceAudioTick_FE8BE(0, v6, v5, v7);
               v29 = Random_1247A0(0x189u) + 20;
               v41 = Random_1247A0(0x155u) + 20;
-              v31 = ScaleFromMapScale_7927F((int16_t)v29);   /* wave 182: 0x8D3B8 */
+              v31 = ScaleFromMapScale_7927F(v29);   /* wave 182: 0x8D3B8 */
               v39 = (int16_t)i;
               v30 = (int16_t)i;
               stars_19306C[v30].x = v31;

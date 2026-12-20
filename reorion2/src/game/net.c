@@ -5561,7 +5561,7 @@ LABEL_57:
   }
   if ( !v31 )
   {
-    sub_E607F((int16_t)v30, (int16_t)v21);
+    sub_E607F((int16_t)v30, v21);
     DestroyShip_A163A((v28 - (uint8_t*)ships_197F9C) / 129, a2);
     v3 = Hook150_1E04EA();   /* 1.50 0FDE7B */
     goto LABEL_57;

@@ -4673,7 +4673,7 @@ LABEL_27:
         unsigned int rowEax0, rowEbx0, rowEax1, rowEbx1;
 
         Smk_ExpandMonoRows((uint8_t)v18, (unsigned int)v37, &rowEax0, &rowEbx0);
-        Smk_ExpandMonoRows((uint8_t)v38, (unsigned int)v37, &rowEax1, &rowEbx1);
+        Smk_ExpandMonoRows(v38, (unsigned int)v37, &rowEax1, &rowEbx1);
 
         *g_smkFrameOutput = rowEax0;
         v40 = (int **)((char *)g_smkFrameOutput + dword_18A660);

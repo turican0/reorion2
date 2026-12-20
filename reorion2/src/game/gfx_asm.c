@@ -680,7 +680,7 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
   dword_188FDC = a2;
   v7 = ((uint16_t)Random_1247A0(0x3E8u) - 1) & 0xFFFE;
   dword_188FF0 = v7;
-  LOWORD(a2) = ((uint16_t)a4 * (unsigned int)a5) >> 16;
+  LOWORD(a2) = ((uint16_t)a4 * a5) >> 16;
   LOWORD(v7) = a4 * a5;
   v8 = (a2 << 16) + v7;
   v9 = v8 >> 2;

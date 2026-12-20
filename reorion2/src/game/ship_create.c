@@ -2353,7 +2353,7 @@ int sub_57A02(uint8_t *a1, int a2)
   int result; // eax
   char v5; // dl
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192674);
   *(_BYTE *)(a1 + 17) = 0;
   *(_BYTE *)(a1 + 18) = 0;
@@ -2430,7 +2430,7 @@ int sub_57B1C(uint8_t *a1, int a2)
   char v7; // al
   int result; // eax
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_19267C);
   *(_BYTE *)(a1 + 17) = 0;
   *(_BYTE *)(a1 + 18) = 0;
@@ -2488,7 +2488,7 @@ int sub_57C0B(uint8_t *a1, int a2)
   int v5; // eax
   int result; // eax
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_19266C);
   if ( a2 )
   {
@@ -2561,7 +2561,7 @@ void sub_57D14(uint8_t *a1, int a2)
   int v5; // ecx
   char v6; // cl
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192678);
   *(_BYTE *)(a1 + 17) = 0;
   *(_BYTE *)(a1 + 18) = 0;
@@ -2621,7 +2621,7 @@ char sub_57E1B(uint8_t *a1, int a2)
   int v5; // eax
   char result; // al
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192670);
   *(_BYTE *)(a1 + 17) = 0;
   *(_BYTE *)(a1 + 18) = 0;
@@ -2690,7 +2690,7 @@ void sub_57F2C(uint8_t *a1)
 {
   int v_lvl;   /* wave 184: AX of GetBestDrive_56726(9) */
 
-  MemClear_127776((_BYTE *)a1, 0x63u);
+  MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192668);
   *(_BYTE *)(a1 + 17) = 0;
   *(_BYTE *)(a1 + 18) = 3;

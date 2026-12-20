@@ -6398,7 +6398,7 @@ void CalcDesignCombatStats_36470(int a1)
       {
         if ( g_orion150 )   /* 1.50 03661F, 036624: sub_1E1411; 036640: sub_1E0E3C */
         {
-          int c = (int16_t)v10;
+          int c = v10;
 
           if ( c >= 6 )
             c = c - 4 + (*Hook150_Eseg(0x23F09F) != 0);

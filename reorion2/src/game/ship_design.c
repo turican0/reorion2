@@ -367,7 +367,7 @@ void sub_64B94(int a1, int a2, int a3)
   v39 = a2;   /* wave 181: v39 saved by the prologue (push edx) */
   v41 = a1;   /* wave 181: v41 saved by the prologue (push eax) */
   v40 = (_WORD *)(intptr_t)a2;   /* 64B9D push edx = var_108 */
-  v42 = (uint16_t *)v41;   /* 64B9C push eax = var_104 (65184 mov edx, [var_104]) */
+  v42 = v41;   /* 64B9C push eax = var_104 (65184 mov edx, [var_104]) */
   v47[0] = 2; v47[1] = 5; v47[2] = 10; v47[3] = 15; v47[4] = 20;
   LOWORD(v3) = *(_WORD *)(dword_19280C + 2);
   if ( dword_1975C4->unknown8 >= 7 )
@@ -2330,7 +2330,7 @@ void DesignSpecialPopup_6767F(int a1, int a2)
           if ( (_WORD)v42 )
           {
             GetFontStyle_8F64C();
-            sprintf(v25, "%d", (int16_t)v31);   /* sub_68D3D sets the low word */
+            sprintf(v25, "%d", v31);   /* sub_68D3D sets the low word */
             v17 = i;
             sprintf(v24, "%d", (int16_t)v30);
             SetFontCharSpacing_120E8C(1);
