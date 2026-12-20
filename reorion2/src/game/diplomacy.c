@@ -200,7 +200,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   }
   v8 = (int)v13;
   v9 = 10;
-  PrintCentered_1210FD(320, 10, (int)v13);
+  PrintCentered_1210FD(320, 10, v13);
   if ( (uint8_t)gameMode_199F3A >= 2u )
   {
     v9 = (uint8_t*)players_197F98;
@@ -215,7 +215,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
         v8 = (int)v13;
         sprintf(v13, "%s sez: %s", (char *)((uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 1), byte_19A550);
         v9 = 29;
-        PrintCentered_1210FD(320, 29, (int)v13);
+        PrintCentered_1210FD(320, 29, v13);
       }
     }
   }
@@ -3610,7 +3610,7 @@ void sub_1C8D9( int a1, int a2)
       ++v4;
     strcpy(v4, (char *)dword_19A2A8);
   }
-  Print_1212B3(10, 287, (int)v11);
+  Print_1212B3(10, 287, v11);
   if ( (int16_t)v14 == -1 && (_WORD)v13 != 1 )
     v5 = &unk_180DCC;
   else
@@ -3640,7 +3640,7 @@ void sub_1C8D9( int a1, int a2)
       strcpy(v9, (char *)dword_19A29C);
     }
     ++v12;
-    Print_1212B3(10, v15, (int)v11);
+    Print_1212B3(10, v15, v11);
     v6 += 14;
     v15 += 14;
   }

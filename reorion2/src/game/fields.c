@@ -780,7 +780,7 @@ int16_t sub_1160AE(int a1)
     ++v13;
   while ( 1 )
   {
-    v3 = GetStringWidth_12066F((int)v12);
+    v3 = GetStringWidth_12066F(v12);
     if ( v3 <= (int16_t)v23 || (int16_t)v13 <= 0 )
       break;
     v13 = 0;
@@ -854,7 +854,7 @@ LABEL_76:
           v16 = 1;
           v12[(int16_t)v13] = v22;
           v12[(int16_t)v13 + 1] = 0;
-          if ( (int16_t)v13 < (int16_t)v15 && (v8 = GetStringWidth_12066F((int)v12), v8 <= (int16_t)v23) )
+          if ( (int16_t)v13 < (int16_t)v15 && (v8 = GetStringWidth_12066F(v12), v8 <= (int16_t)v23) )
           {
             v12[(int16_t)v13] = 0;
             if ( SHIWORD(dword_1844C2) >= (int16_t)v13 )
@@ -864,7 +864,7 @@ LABEL_76:
               v12[(int16_t)v13 + 1] = 0;
               if ( (int16_t)v13 < (int16_t)v15 )
               {
-                v9 = GetStringWidth_12066F((int)v12);
+                v9 = GetStringWidth_12066F(v12);
                 if ( v9 <= (int16_t)v23 )
                   ++HIWORD(dword_1844C2);
               }
@@ -944,7 +944,7 @@ LABEL_76:
         {
           v12[(int16_t)v13] = 32;
           v12[(int16_t)v13 + 1] = 0;
-          if ( SHIWORD(dword_1844C2) >= (int16_t)v15 || (v7 = GetStringWidth_12066F((int)v12), v7 > (int16_t)v23) )
+          if ( SHIWORD(dword_1844C2) >= (int16_t)v15 || (v7 = GetStringWidth_12066F(v12), v7 > (int16_t)v23) )
             --HIWORD(dword_1844C2);
           v12[(int16_t)v13] = 0;
         }
@@ -1044,13 +1044,13 @@ int sub_1166F5(int a1, int a2)
       v24[0] = v13[dword_1844C2 >> 16];
       v13[dword_1844C2 >> 16] = 0;
       v9 = (_WORD *)((char *)fields_184480 + 55 * (int16_t)v17);
-      v10 = GetStringWidth_12066F((int)v13);
+      v10 = GetStringWidth_12066F(v13);
       LOWORD(v9) = *v9;
       v18 = (char *)v9 + v10;
       v13[dword_1844C2 >> 16] = v24[0];
       if ( !v24[0] )
         v24[0] = 32;
-      v23 = GetStringWidth_12066F((int)v24);
+      v23 = GetStringWidth_12066F(v24);
       v22 = (*(int *)((char *)&dword_1844C2 + 2) >> 16) % 3;
       if ( (_WORD)v22 || HIWORD(dword_1844C6) )
       {
@@ -1078,13 +1078,13 @@ int sub_1166F5(int a1, int a2)
     v24[0] = v13[dword_1844C2 >> 16];
     v13[dword_1844C2 >> 16] = 0;
     v5 = (_WORD *)((char *)fields_184480 + 55 * (int16_t)v17);
-    v6 = GetStringWidth_12066F((int)v13);
+    v6 = GetStringWidth_12066F(v13);
     LOWORD(v5) = *v5;
     v18 = (char *)v5 + v6;
     v13[dword_1844C2 >> 16] = v24[0];
     if ( !v24[0] )
       v24[0] = 32;
-    v7 = GetStringWidth_12066F((int)v24);
+    v7 = GetStringWidth_12066F(v24);
     v23 = v7;
     if ( (int16_t)dword_1844C6 > 0 && (int16_t)dword_1844C6 <= (int16_t)v25 )
     {
@@ -1128,7 +1128,7 @@ int sub_1166F5(int a1, int a2)
   Print_1212B3(
     *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v19),
     HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v19)),
-    (int)v13);
+    v13);
   ApplyPaletteChanges_131F7B();
   TogglePages_124ECB();
   return ReleaseTime_12C2C6((int)off_184496 >> 16);
@@ -2143,7 +2143,7 @@ int sub_11A2C8()
       {
         strcpy(v7, dword_1B081C[dword_1B3E02 >> 16].unknown0);
         v7[(uint8_t)byte_1B3E1B] = 0;
-        v10 = GetStringWidth_12066F((int)v7);
+        v10 = GetStringWidth_12066F(v7);
       }
       else
       {

@@ -3192,7 +3192,7 @@ LABEL_10:
       v4 = (char *)GetEString_CDF5C(19);
       sprintf(v30, v4, v23);
       v3 = 1;
-      Print_1212B3(popupX_1A123A + 55, popupY_1A123C + 50, (int)v30);
+      Print_1212B3(popupX_1A123A + 55, popupY_1A123C + 50, v30);
     }
     if ( dword_1A11AC->unknown25 != -1 )
     {
@@ -3202,7 +3202,7 @@ LABEL_10:
       v6 = (char *)GetEString_CDF5C(70);
       sprintf(v30, v6, (char *)(intptr_t)v24);
       ++v3;
-      Print_1212B3(popupX_1A123A + 55, v5 + popupY_1A123C + 50, (int)v30);
+      Print_1212B3(popupX_1A123A + 55, v5 + popupY_1A123C + 50, v30);
     }
     if ( dword_1A11AC->unknown21 > 0 )
     {
@@ -3216,7 +3216,7 @@ LABEL_10:
       v9 = (char *)GetEString_CDF5C(20);
       sprintf(v30, v9, v25);
       ++v3;
-      Print_1212B3(popupX_1A123A + 55, popupY_1A123C + 50 + v7, (int)v30);
+      Print_1212B3(popupX_1A123A + 55, popupY_1A123C + 50 + v7, v30);
     }
     v10 = 3;
     v34 = 30 * v3;
@@ -3248,7 +3248,7 @@ LABEL_10:
           v12 = v34 + popupY_1A123C + 50;
           ++v3;
           v34 += 30;
-          Print_1212B3(popupX_1A123A + 55, v12, (int)v30);
+          Print_1212B3(popupX_1A123A + 55, v12, v30);
         }
       }
       if ( --v10 < 0 )
@@ -3266,7 +3266,7 @@ LABEL_10:
           v15 = (char *)GetEString_CDF5C(14);
           sprintf(v30, v15, v21, (char *)(intptr_t)v28);
           v13 = 1;
-          PrintRight_1210B7(*(_WORD *)dword_1A1120 + popupX_1A123A - 45, popupY_1A123C + 50, (int)v30);
+          PrintRight_1210B7(*(_WORD *)dword_1A1120 + popupX_1A123A - 45, popupY_1A123C + 50, v30);
         }
         if ( dword_1A11AC->unknown43 >= 0 )
         {
@@ -3286,7 +3286,7 @@ LABEL_10:
           }
           v17 = (char *)GetEString_CDF5C(v16);
           sprintf(v30, v17, v29);
-          PrintRight_1210B7(*(_WORD *)dword_1A1120 + popupX_1A123A - 45, 30 * v13 + popupY_1A123C + 50, (int)v30);
+          PrintRight_1210B7(*(_WORD *)dword_1A1120 + popupX_1A123A - 45, 30 * v13 + popupY_1A123C + 50, v30);
         }
         sub_C6CF7();
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC7EFD je epilog funkce */
@@ -3323,7 +3323,7 @@ LABEL_10:
   v2 = (char *)GetEString_CDF5C(v1);
   sprintf(v30, v2, v22);
 LABEL_9:
-  PrintCentered_1210FD((2 * popupX_1A123A + *(int16_t *)dword_1A1120) / 2, popupY_1A123C + 20, (int)v30);
+  PrintCentered_1210FD((2 * popupX_1A123A + *(int16_t *)dword_1A1120) / 2, popupY_1A123C + 20, v30);
   CopyOffToBack_124DEC();
   redrawBackground_182ACA = 0;
   goto LABEL_10;

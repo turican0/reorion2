@@ -1886,7 +1886,7 @@ LABEL_39:
           v25 = &saveSlotInfo_199699[1 + (int16_t)v36];
           v24 = v35;
         }
-        Print_1212B3(v24, v34, (int)v25);
+        Print_1212B3(v24, v34, v25);
       }
     }
 LABEL_54:
@@ -1906,7 +1906,7 @@ LABEL_54:
     }
     else if ( strcmp(&unk_19C048, &saveSlotInfo_199699[1 + (int16_t)v36]) )
     {
-      Print_1212B3(v35, v27, (int)v30);
+      Print_1212B3(v35, v27, v30);
     }
     qmemcpy(v30, (void *)(dword_19268C + (int16_t)v32), 0x19u);
     v28 = v34 + 14;
@@ -1914,7 +1914,7 @@ LABEL_54:
     if ( byte_19C062 )
       PrintToBitmap_122A6E(v29, v28, (int)v30, dword_19C034);
     else
-      Print_1212B3(v29, v28, (int)v30);
+      Print_1212B3(v29, v28, v30);
     v33 += 25;
     ++v36;
     v31 += 31;
@@ -2333,52 +2333,52 @@ void DrawGameSettingsScreen_7FA28()
     v48 = v8 + *(_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown36;
     v49 = GetHString_7A990(0xA6u);
     v50 = v48;
-    Print_1212B3(v48, v9, (int)v49);
+    Print_1212B3(v48, v9, v49);
     v48 += 150;
     Print_1212B3(v48, v9, (int)aAltF1_0);
     v51 = v91;
     v52 = GetHString_7A990(0xA7u);
-    Print_1212B3(v50, v51, (int)v52);
+    Print_1212B3(v50, v51, v52);
     Print_1212B3(v48, v51, (int)aAltF2_0);
     v53 = v98;
     v54 = GetHString_7A990(0xA8u);
-    Print_1212B3(v50, v53, (int)v54);
+    Print_1212B3(v50, v53, v54);
     Print_1212B3(v48, v53, (int)aAltF3_0);
     v55 = v94;
     v56 = GetHString_7A990(0xA9u);
-    Print_1212B3(v50, v55, (int)v56);
+    Print_1212B3(v50, v55, v56);
     v57 = v96;
     v58 = GetHString_7A990(0xAAu);
-    Print_1212B3(v50, v57, (int)v58);
+    Print_1212B3(v50, v57, v58);
     Print_1212B3(v48, v57, (int)aAltF4);
     v59 = v99;
     v60 = GetHString_7A990(0xABu);
-    Print_1212B3(v50, v59, (int)v60);
+    Print_1212B3(v50, v59, v60);
     Print_1212B3(v48, v59, (int)aAltF5_0);
     v61 = v97;
     v62 = GetHString_7A990(0xACu);
-    Print_1212B3(v50, v61, (int)v62);
+    Print_1212B3(v50, v61, v62);
     Print_1212B3(v48, v61, (int)aAltF6_0);
     v63 = v102;
     v64 = GetHString_7A990(0xADu);
-    Print_1212B3(v50, v63, (int)v64);
+    Print_1212B3(v50, v63, v64);
     Print_1212B3(v48, v63, (int)aAltF7_0);
     v65 = v105;
     v66 = GetHString_7A990(0xAEu);
-    Print_1212B3(v50, v65, (int)v66);
+    Print_1212B3(v50, v65, v66);
     Print_1212B3(v48, v65, (int)aAltF8_0);
     v67 = v103;
     v68 = GetHString_7A990(0xAFu);
-    Print_1212B3(v50, v67, (int)v68);
+    Print_1212B3(v50, v67, v68);
     v69 = v95;
     v70 = GetHString_7A990(0xB0u);
-    Print_1212B3(v50, v69, (int)v70);
+    Print_1212B3(v50, v69, v70);
     v71 = v104;
     v72 = GetHString_7A990(0xB1u);
-    Print_1212B3(v50, v71, (int)v72);
+    Print_1212B3(v50, v71, v72);
     v73 = v93;
     v74 = GetHString_7A990(0x187u);
-    Print_1212B3(v50, v73, (int)v74);
+    Print_1212B3(v50, v73, v74);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7E505 je epilog funkce */
 }
@@ -2989,7 +2989,7 @@ char sub_80C8A( int a1, int a2)
     // titulku kreslil daleko mimo obraz a v okne zbyl jen jeden blob.
     PrintToBitmap_122A6E((int16_t)v10, 0, (int)v9, a2);
     if ( v9[0] )
-      v3 = GetStringWidth_12066F((int)v9) + 4;
+      v3 = GetStringWidth_12066F(v9) + 4;
     else
       v3 = 0;
     v10 += v3;
@@ -3000,7 +3000,7 @@ char sub_80C8A( int a1, int a2)
       do
       {
         PrintToBitmap_122A6E((int16_t)v10, 0, (int)&aLnmhq[5], a2);   // asm: movsx eax, word ptr [ebp+var_8]
-        v5 = GetStringWidth_12066F((int)&aLnmhq[5]);
+        v5 = GetStringWidth_12066F(&aLnmhq[5]);
         v10 += v5;
         if ( (uint8_t)byte_19C09A <= (int16_t)v10 )
           v11 = 1;

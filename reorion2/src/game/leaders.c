@@ -1173,7 +1173,7 @@ LABEL_36:
         sprintf(v23, v5, v19);
       }
       FitFontToWidth_8FDA1((int)v23, (int)&unk_182284, 4, 2, 0, 132, 1);
-      Print_1212B3(315, 450, (int)v23);
+      Print_1212B3(315, 450, v23);
     }
   }
   if ( !v28 && word_19C53E != -1 )
@@ -1207,7 +1207,7 @@ LABEL_36:
       }
     }
     FitFontToWidth_8FDA1((int)v22, (int)&unk_182284, 3, 2, 0, 203, 1);
-    PrintCentered_1210FD(v25, v27, (int)v22);
+    PrintCentered_1210FD(v25, v27, v22);
   }
   if ( byte_199F09 == 99 )
   {
@@ -1562,7 +1562,7 @@ void sub_9402B( int a1)
         {
           v6 = GetLeaderSkillValue_94BB2((int16_t)v11, v9, v3);
           sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v6);
-          v5 = GetStringWidth_12066F((int)v8);
+          v5 = GetStringWidth_12066F(v8);
           if ( v5 > v2 )
             goto LABEL_10;
         }
@@ -1575,7 +1575,7 @@ void sub_9402B( int a1)
       {
         v4 = GetLeaderSkillValue_94BB2((int16_t)v11, v10, v3);
         sprintf(v8, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v3)), v4);
-        v5 = GetStringWidth_12066F((int)v8);
+        v5 = GetStringWidth_12066F(v8);
         if ( v5 > v2 )
 LABEL_10:
           v2 = v5;
@@ -2740,10 +2740,10 @@ int DrawLeaderEta_956E2( int a1, int a2, int a3, int a4)
   v15 = v6;
   v7 = GetHString_7A990(0x12Fu);
   v8 = sprintf(v13, v7, v5);
-  v9 = GetStringWidth_12066F((int)v13);
+  v9 = GetStringWidth_12066F(v13);
   v16 = a3 + 45 - (int16_t)v15 / 2;   /* 95724: edx survives sprintf_ */
   v10 = a4 / 2 + a2 - v9 / 2;
-  Print_1212B3(v10, (int16_t)v16, (int)v13);
+  Print_1212B3(v10, (int16_t)v16, v13);
   v11 = (int16_t)(v9 + v10);
   DrawLine_134D2D((int16_t)v10, (int16_t)(v16 - 4), v11, (int16_t)(v16 - 4), 129);
   DrawLine_134D2D((int16_t)v10, (int16_t)(v16 - 3), v11, (int16_t)(v16 - 3), 75);
@@ -2844,7 +2844,7 @@ LABEL_8:
     v26 = (int)v32;
     qmemcpy(v32, BuildColorRamp_8E5C5(4u, 76, 79), sizeof(v32));
     SetFontStyleOutline_120D79(4, v32);
-    PrintCentered_1210FD(v43 + 102, v41 + 5, (int)v28);
+    PrintCentered_1210FD(v43 + 102, v41 + 5, v28);
   }
   else
   {
@@ -3091,8 +3091,8 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
     sprintf(v50, "%s", (char *)v14);
     SetFontStyleOutline_120D79(3, v54);
     SetFontCharSpacing_120E8C(1);
-    v15 = GetStringWidth_12066F((int)v50);
-    Print_1212B3(v72 + (160 - v15) / 2 + 22, v79, (int)v50);
+    v15 = GetStringWidth_12066F(v50);
+    Print_1212B3(v72 + (160 - v15) / 2 + 22, v79, v50);
   }
   if ( currentScreen_199A08 == 29 && !byte_19C542 )
   {
@@ -3101,11 +3101,11 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
     if ( (_WORD)v58 == 4 )
     {
       v16 = GetHString_7A990(0x108u);
-      v17 = GetStringWidth_12066F((int)v16);
+      v17 = GetStringWidth_12066F(v16);
       sub_7ABA6((int)v52);
       v18 = a9 + v72 - 2;
       v19 = sprintf(v50, "%d %s", v59, v52);
-      PrintRight_1210B7(v18, (int16_t)v79, (int)v50);   /* 95D57 */
+      PrintRight_1210B7(v18, (int16_t)v79, v50);   /* 95D57 */
       v20 = GetHString_7A990(0x108u);
       v21 = v79 + GetFontHeight_122259();
       v22 = v18 - v17;
@@ -3113,7 +3113,7 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
     else
     {
       v23 = GetHString_7A990(0x109u);
-      v24 = GetStringWidth_12066F((int)v23);
+      v24 = GetStringWidth_12066F(v23);
       if ( v60 )
       {
         sub_7ABA6((int)v53);
@@ -3124,7 +3124,7 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
         strcpy(v50, GetHString_7A990(0x10Au));
       }
       v25 = a9 + v72 - 2 - v24;
-      Print_1212B3(v25, v79, (int)v50);
+      Print_1212B3(v25, v79, v50);
       v20 = GetHString_7A990(0x109u);
       v21 = v79 + GetFontHeight_122259();
       v22 = v25;
@@ -3196,7 +3196,7 @@ LABEL_24:
   }
   v31 = 12 - (GetFontHeight_122259() + 12) / 2;
 LABEL_47:
-  PrintCentered_1210FD(a5 + a7 / 2, v31 + a8 + a6 + 1, (int)v51);
+  PrintCentered_1210FD(a5 + a7 / 2, v31 + a8 + a6 + 1, v51);
 LABEL_48:
   v51[0] = 0;
   if ( (int16_t)v64 > 0 && (_WORD)v58 == 1 )
@@ -3207,7 +3207,7 @@ LABEL_48:
     v79 += 16;
   v81 = 0;
   strcpy(v56, " .");
-  GetStringWidth_12066F((int)v56);
+  GetStringWidth_12066F(v56);
   v32 = v72;
   sub_9402B(v78);
   v65 = v32 + 2;
@@ -3249,17 +3249,17 @@ LABEL_66:
       v37 = v79;
       v71 += 22;
       v38 = sprintf(v50, "%s ", v48);
-      Print_1212B3(v71, v37, (int)v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
+      Print_1212B3(v71, v37, v50);   /* wave 182: 0x961B4 mov edx, ecx (y) */
       WORD2(v38) = v78;
       v39 = v57;
-      GetStringWidth_12066F((int)v50);
+      GetStringWidth_12066F(v50);
       LOWORD(v38) = GetLeaderSkillValue_94BB2(currentPlayer_19999C, SWORD2(v38), v39);
       sprintf(v50, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + 18 * v33)), (int16_t)v38);
       if ( currentScreen_199A08 == 29 )
         v40 = v73;
       else
         v40 = v61;
-      PrintRight_1210B7(v40, v37, (int)v50);
+      PrintRight_1210B7(v40, v37, v50);
       SetFontCharSpacing_120E8C(v74);
       v79 += v68;
     }
@@ -3283,16 +3283,16 @@ LABEL_66:
       v44 = v79;
       v76 += 22;
       v45 = sprintf(v50, "%s ", v49);
-      Print_1212B3(v76, v44, (int)v50);   /* wave 182: y as in the first loop */
+      Print_1212B3(v76, v44, v50);   /* wave 182: y as in the first loop */
       WORD2(v45) = v78;
-      GetStringWidth_12066F((int)v50);
+      GetStringWidth_12066F(v50);
       LOWORD(v45) = GetLeaderSkillValue_94BB2(currentPlayer_19999C, SWORD2(v45), v42);
       sprintf(v50, ((char *)(intptr_t)*(int *)((char *)&off_17D226 + v43)), (int16_t)v45);
       if ( currentScreen_199A08 == 29 )
         v46 = v67;
       else
         v46 = v66;
-      PrintRight_1210B7(v46, v44, (int)v50);
+      PrintRight_1210B7(v46, v44, v50);
       SetFontCharSpacing_120E8C(v74);
       result = v68;
       v79 += v68;
@@ -3423,7 +3423,7 @@ void sub_964BB()
     }
   }
   FitFontToWidth_8FDA1((int)v9, (int)&unk_182284, 3, 2, 4, 204, 1);
-  PrintCentered_1210FD(v10, v11, (int)v9);
+  PrintCentered_1210FD(v10, v11, v9);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
 

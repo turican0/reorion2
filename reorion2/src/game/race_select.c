@@ -289,7 +289,7 @@ int DrawCustomRacePicks_59105()
       v12 = GetStringWidth_12066F(dword_19B588[v9]);
       LOWORD(v11) = v54[v10];
       LOWORD(v9) = v54[v10 - 1] + v12;
-      v13 = GetStringWidth_12066F((int)v46);
+      v13 = GetStringWidth_12066F(v46);
       v14 = (int16_t)v68;
       v15 = v9 - 1;
       v60 = v11 - 50 - v13;
@@ -304,7 +304,7 @@ int DrawCustomRacePicks_59105()
       v18 = v54[(int16_t)v69] - 50;
       v66 += 13;
       ++v4;
-      PrintRight_1210B7(v18, v17, (int)v46);
+      PrintRight_1210B7(v18, v17, v46);
     }
     while ( (_WORD)v66 != 39 );
     if ( (int16_t)++v68 >= 5 )
@@ -342,7 +342,7 @@ int DrawCustomRacePicks_59105()
     v25 = *(_WORD *)((char *)&v54[-1] + v24) + GetStringWidth_12066F(dword_19B588[v57]);
     LOWORD(v24) = *(_WORD *)((char *)v54 + v24);
     v26 = v25 - 1;
-    v59 = v24 - 50 - GetStringWidth_12066F((int)v46);
+    v59 = v24 - 50 - GetStringWidth_12066F(v46);
     v62 = v65;
     while ( v26 < (int16_t)v59 - 4 )
     {
@@ -357,7 +357,7 @@ int DrawCustomRacePicks_59105()
     v31 = v54[v29];
     v65 += 13;
     ++v22;
-    PrintRight_1210B7(v31 - 50, v30, (int)v46);
+    PrintRight_1210B7(v31 - 50, v30, v46);
   }
   while ( (_WORD)v65 != 52 );
   SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
@@ -385,7 +385,7 @@ int DrawCustomRacePicks_59105()
       v36 = *(_WORD *)((char *)&v54[-1] + v35) + GetStringWidth_12066F(dword_19B588[v56]);
       LOWORD(v35) = *(_WORD *)((char *)v54 + v35);
       v37 = v36 - 1;
-      v38 = v35 - 50 - GetStringWidth_12066F((int)v46);
+      v38 = v35 - 50 - GetStringWidth_12066F(v46);
       while ( v37 < v38 - 4 )
       {
         Print_1212B3(v37, v67, (int)asc_178F22);
@@ -400,7 +400,7 @@ int DrawCustomRacePicks_59105()
       v67 += 16;
       Print_1212B3(v43, v41, v42);
       ++v34;
-      PrintRight_1210B7(v54[v40] - 50, v39, (int)v46);
+      PrintRight_1210B7(v54[v40] - 50, v39, v46);
     }
     v67 += 9;
     ++v63;
@@ -591,7 +591,7 @@ LABEL_54:
         v28 = GetStringWidth_12066F(dword_19B588[v61]);
         LOWORD(v26) = v59[v27];
         v29 = v59[v27 - 1] + v28;
-        v30 = GetStringWidth_12066F((int)v51);
+        v30 = GetStringWidth_12066F(v51);
         v31 = (int16_t)v72;
         v32 = v29 - 1;
         v62 = &v26[-v30 - 50];
@@ -606,7 +606,7 @@ LABEL_54:
         v35 = (int16_t)v73;
         Print_1212B3(v59[(int16_t)v73 - 1], i + *((_WORD *)&v53 + (int16_t)v72), dword_19B588[(int16_t)v19]);
         v3 = v51;
-        PrintRight_1210B7(v59[v35] - 50, i + *((_WORD *)&v53 + v34), (int)v51);
+        PrintRight_1210B7(v59[v35] - 50, i + *((_WORD *)&v53 + v34), v51);
       }
       v67 += 13;
       ++v70;
@@ -674,7 +674,7 @@ LABEL_74:
               v44 = GetStringWidth_12066F(dword_19B588[v61]);
               v45 = v59[v43];
               v46 = v59[v43 - 1] + v44 - 1;
-              v47 = v45 - 50 - GetStringWidth_12066F((int)v51);
+              v47 = v45 - 50 - GetStringWidth_12066F(v51);
               while ( v46 < v47 - 4 )
               {
                 Print_1212B3(v46, v69, (int)asc_178F22);
@@ -683,7 +683,7 @@ LABEL_74:
               v48 = v69;
               v49 = (int16_t)v73;
               Print_1212B3(v59[(int16_t)v73 - 1], v69, dword_19B588[(int16_t)v36]);
-              PrintRight_1210B7(v59[v49] - 50, v48, (int)v51);
+              PrintRight_1210B7(v59[v49] - 50, v48, v51);
             }
             v69 += 16;
             ++v75;
@@ -796,7 +796,7 @@ LABEL_20:
       v16 = GetStringWidth_12066F(dword_19B588[v13]);
       LOWORD(v15) = v59[v14];
       v17 = v59[v14 - 1] + v16 - 1;
-      v63 = v15 - 50 - GetStringWidth_12066F((int)v51);
+      v63 = v15 - 50 - GetStringWidth_12066F(v51);
       v74 = v68;
       while ( v17 < (int16_t)v63 - 4 )
       {
@@ -805,7 +805,7 @@ LABEL_20:
         Print_1212B3(v18, v74 + *((_WORD *)&v53 + (int16_t)v72), (int)asc_178F22);
       }
       v3 = v51;
-      PrintRight_1210B7(v59[(int16_t)v73] - 50, v74 + *((_WORD *)&v53 + (int16_t)v72), (int)v51);
+      PrintRight_1210B7(v59[(int16_t)v73] - 50, v74 + *((_WORD *)&v53 + (int16_t)v72), v51);
     }
     v68 += 13;
     ++v71;

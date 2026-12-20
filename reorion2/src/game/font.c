@@ -39,10 +39,10 @@ int LoadPalette_1205E6( int a1, int a2, int a3)
 
 
 //----- (0012066F) --------------------------------------------------------
-int GetStringWidth_12066F(int a1)
+int GetStringWidth_12066F(const char *a1)
 {
   int v1; // eax
-  int v3; // [esp+0h] [ebp-18h]
+  const char *v3; // [esp+0h] [ebp-18h]
   int16_t v4; // [esp+4h] [ebp-14h]
   int v5; // [esp+8h] [ebp-10h]
   int v6; // [esp+10h] [ebp-8h]
@@ -50,8 +50,8 @@ int GetStringWidth_12066F(int a1)
   v3 = a1;
   v4 = 0;
   v5 = 0;
-  LOWORD(a1) = fontCharSpacing_1B3EA6;
-  v6 = a1;
+  v6 = (int)(intptr_t)a1;   /* the original reused the register: high word = address */
+  LOWORD(v6) = fontCharSpacing_1B3EA6;
   while ( *(_BYTE *)(v3 + v4) && *(_BYTE *)(v3 + v4) != 21 )
   {
     if ( *(uint8_t *)(v3 + v4) >= 0x20u )
@@ -323,14 +323,14 @@ int PrintNumber_12102B(int a1, int a2, int a3, int a4)
   v7 = a2;
   v6 = a3;
   itoa(a3, v5, 10, a4);
-  return Print_1212B3(v8, v7, (int)v5);
+  return Print_1212B3(v8, v7, v5);
 }
 
 
 //----- (001210B7) --------------------------------------------------------
 /* wave 165: x/y are 16-bit - the asm reloads the saved arguments as
    words (0x1210E6 `movsx edx, word ptr [ebp+var_8]`, 0x1210F0 `cwde`). */
-int PrintRight_1210B7( int a1, int a2, int a3)
+int PrintRight_1210B7(int a1, int a2, const char *a3)
 {
   int16_t v3; // ax
 
@@ -343,7 +343,7 @@ int PrintRight_1210B7( int a1, int a2, int a3)
 //----- (001210FD) --------------------------------------------------------
 /* wave 165: x/y are 16-bit - the asm reloads the saved arguments as
    words (0x12112B and 0x12113C `movsx ..., word ptr [ebp+var_N]`). */
-int PrintCentered_1210FD( int a1, int a2, int a3)
+int PrintCentered_1210FD(int a1, int a2, const char *a3)
 {
   int16_t v3; // ax
 
@@ -365,7 +365,7 @@ int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
   v7 = a2;
   v6 = a3;
   itoa(a3, v5, 10, a4);
-  return PrintRight_1210B7(v8, v7, (int)v5);
+  return PrintRight_1210B7(v8, v7, v5);
 }
 
 
@@ -381,7 +381,7 @@ int PrintNumberCentered_121199(int a1, int a2, int a3, int a4)
   v7 = a2;
   v6 = a3;
   itoa(a3, v5, 10, a4);
-  return PrintCentered_1210FD(v8, v7, (int)v5);
+  return PrintCentered_1210FD(v8, v7, v5);
 }
 
 
@@ -400,7 +400,7 @@ int sub_12126B( int a1, int a2, int a3, int a4)
 
 
 //----- (001212B3) --------------------------------------------------------
-int Print_1212B3( int a1, int a2, int a3)
+int Print_1212B3(int a1, int a2, const char *a3)
 {
   /* wave 165: 0x1212D7 / 0x1212DB `movsx ..., word ptr [ebp+var_N]` */
   return PrintDisplay_1212EB((int16_t)a1, (int16_t)a2, a3, 0);
@@ -410,7 +410,7 @@ int Print_1212B3( int a1, int a2, int a3)
 //----- (001212EB) --------------------------------------------------------
 
 
-int PrintDisplay_1212EB( int a1, int a2, int a3, int a4)
+int PrintDisplay_1212EB(int a1, int a2, const char *a3, int a4)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-30h]
@@ -556,7 +556,7 @@ int PrintDisplay_1212EB( int a1, int a2, int a3, int a4)
 
 
 //----- (00121814) --------------------------------------------------------
-unsigned int sub_121814( int a1, int a2, int a3, int a4, int a5)
+unsigned int sub_121814(int a1, int a2, const char *a3, int a4, int a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-38h]
@@ -963,7 +963,7 @@ char *sub_1222DE()
 
 
 //----- (00122309) --------------------------------------------------------
-int sub_122309( int a1, int a2, int a3, int a4, int a5)
+int sub_122309(int a1, int a2, const char *a3, int a4, int a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-3Ch]

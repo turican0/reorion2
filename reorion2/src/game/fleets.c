@@ -536,7 +536,7 @@ void sub_70875()
       SetFontEffectColors_120DED(2, 1);
       SetFontCharSpacing_120E8C(1);
     }
-    PrintCentered_1210FD(v51 + v47 + (int16_t)v54 / 2, v48 + v50 + 14, (int)v35);
+    PrintCentered_1210FD(v51 + v47 + (int16_t)v54 / 2, v48 + v50 + 14, v35);
   }
   if ( word_199A06 != (_WORD)v46 || word_199A06 == -1 )
   {
@@ -1122,9 +1122,9 @@ LABEL_71:
           sub_8FE0A((int)v30);
           if ( HIWORD(fontIndex_1B61E4) == 1 )
             v37 += 2;
-          v21 = GetStringWidth_12066F((int)v28);
+          v21 = GetStringWidth_12066F(v28);
           if ( v21 <= (int16_t)v38 )
-            PrintCentered_1210FD(v35, v37, (int)v28);
+            PrintCentered_1210FD(v35, v37, v28);
           else
             PrintWrappedCenteredV_C5F14((int16_t)v35 - (int16_t)v38 / 2, (int16_t)v37 - 6, v38, 20, (int)v28);
         }
@@ -4889,9 +4889,9 @@ LABEL_42:
         qmemcpy(v31, BuildColorRamp_8E5C5(HIWORD(fontIndex_1B61E4), v8, v8 + 6), sizeof(v31));
         sub_8FE0A((int)v31);
       }
-      v9 = 166 - (int16_t)GetStringWidth_12066F((int)v30) / 2;
+      v9 = 166 - (int16_t)GetStringWidth_12066F(v30) / 2;
       v10 = GetFontHeight_122259();
-      Print_1212B3(v9 + 3, (21 - v10 + 2) / 2 + 248, (int)v30);
+      Print_1212B3(v9 + 3, (21 - v10 + 2) / 2 + 248, v30);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B59 je epilog funkce */
     }
     v0 = (uint8_t*)stars_19306C + 113 * selectedStar_199960;

@@ -962,7 +962,7 @@ int sub_EFCEA(int a1, int a2)
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v10);
   SetFontColors3_120F07((int)v9);
   sprintf(v8, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
-  v5 = GetStringWidth_12066F((int)v8);
+  v5 = GetStringWidth_12066F(v8);
   byte_1AAC54 = 0;
   netScreenState_192680->unknown187[0] = (uint16_t)sub_115BEA(
                                                        v12 + v5,

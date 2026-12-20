@@ -111,7 +111,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v28 = (int16_t)v31 + 1;
     v22 = (int16_t)v30 + 1;
     v27 = v19;
-    PrintCentered_1210FD(v19 + (v30 + 1) * ((int)v6 / v28), 465, (int)v20);
+    PrintCentered_1210FD(v19 + (v30 + 1) * ((int)v6 / v28), 465, v20);
     v16 = *((uint8_t *)a3 + v4 + 18);
     if ( *((_BYTE *)a3 + v4 + 18) <= 1u )
       v7 = 22;
@@ -120,7 +120,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v8 = (char *)GetEString_CDF5C(v7);
     v9 = sprintf(v20, v8, v16);
     LODWORD(v9) = LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
-    PrintCentered_1210FD(v27 + v22 * (*(int16_t *)v9 / v28), 456, (int)v20);
+    PrintCentered_1210FD(v27 + v22 * (*(int16_t *)v9 / v28), 456, v20);
     v23 = *a3;
     v10 = &a3[(int16_t)v29];
     v17 = GetTroopTypeName_BB695(v23, v29);
@@ -132,7 +132,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v23 = (int16_t)v31 + 1;
     v21 = (int16_t)v30 + 1;
     v24 = v19;
-    PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, (int)v20);
+    PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, v20);
     /* wave 182: 0xCF06D - edi = 3 after the text line */
     DrawPictureBottomCenter_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
     v18 = v10[5];

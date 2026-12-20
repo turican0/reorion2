@@ -1184,7 +1184,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
     if ( *(_WORD *)(v23 + a1 + 28) )
     {
       sub_B0BAE((int16_t *)(v69 + v23), (int)v62, 0, *(_BYTE *)(v23 + a1 + 30));
-      if ( (int16_t)GetStringWidth_12066F((int)v62) <= 110 )
+      if ( (int16_t)GetStringWidth_12066F(v62) <= 110 )
       {
         v50 = *(uint8_t *)(v73 + 30);
         if ( (int16_t)v78 % 2 )
@@ -2925,7 +2925,7 @@ void DrawBuildItemInfo_B3328()
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v33 = GetBuildItemName_B2FFA(v0);
       v34 = 13 * v70++ + 21;
-      Print_1212B3(306, v34, (int)v33);
+      Print_1212B3(306, v34, v33);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
@@ -2954,7 +2954,7 @@ LABEL_17:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
       v35 = GetBuildItemName_B2FFA(v0);
       v36 = 13 * v70++ + 21;
-      Print_1212B3(306, v36, (int)v35);
+      Print_1212B3(306, v36, v35);
       ++v70;
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
@@ -2974,9 +2974,9 @@ LABEL_17:
       if ( !g_orion150 )   /* 1.50 B34DA: nop, the text stays unset */
         sprintf(&v42, v11, (char *)(intptr_t)v38, (char *)(intptr_t)v40);
       v12 = 13 * v70++ + 21;
-      Print_1212B3(306, v12, (int)&v42);
+      Print_1212B3(306, v12, &v42);
       v13 = GetBuildItemName_B2FFA(v0);
-      PrintCentered_1210FD(244, 56, (int)v13);
+      PrintCentered_1210FD(244, 56, v13);
       break;
     case -8:
       SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
@@ -2987,13 +2987,13 @@ LABEL_17:
       SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
       v21 = GetBuildItemName_B2FFA(v0);
       v22 = 13 * v70++ + 21;
-      Print_1212B3(306, v22, (int)v21);
+      Print_1212B3(306, v22, v21);
       v41 = GetEString_CDF5C(490);
       v39 = GetEString_CDF5C(243);
       v23 = (char *)GetEString_CDF5C(84);
       sprintf(&v42, v23, (char *)(intptr_t)v39, (char *)(intptr_t)v41);
       v24 = 13 * v70++ + 21;
-      Print_1212B3(306, v24, (int)&v42);
+      Print_1212B3(306, v24, &v42);
       SetFontStyleShadow_120CCB(5, (int)&unk_1827AD);
       v25 = GetEString_CDF5C(125);
       PrintCentered_1210FD(244, 56, v25);
@@ -3110,14 +3110,14 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   v11 = (int16_t)GetBuildItemCost_E0DD6(&colonies_192B18[a1], a2);
   v5 = (char *)GetEString_CDF5C(242);
   sprintf(v15, v5, v11);
-  Print_1212B3(306, 13 * *a3 + 21, (int)v15);
+  Print_1212B3(306, 13 * *a3 + 21, v15);
   ++*a3;
   if ( a2 > 0 && a2 < 49 )
   {
     v12 = *(int16_t *)((char *)&word_17EB49 + 19 * v16);
     v6 = (char *)GetEString_CDF5C(367);
     sprintf(v15, v6, v12);
-    Print_1212B3(306, 13 * *a3 + 21, (int)v15);
+    Print_1212B3(306, 13 * *a3 + 21, v15);
     ++*a3;
   }
   v17 = a1;

@@ -149,29 +149,29 @@ void DrawShipDetails_7670E( int a1)
     v7 = sub_753F2(v71);
     sprintf(v60, "%s (%d EP)", (char *)v7, v57);
     v6 += 2;
-    GetStringWidth_12066F((int)v60);
+    GetStringWidth_12066F(v60);
     v80 = 1;
     v83 = 18;
-    Print_1212B3(18, v6 + 287, (int)v60);
+    Print_1212B3(18, v6 + 287, v60);
     v8 = GetFontHeight_122259();
     v82 = 287;
     v9 = v8 + 2 + v6;
     Print_1212B3(18, v9 + 287, *(int *)((char *)&off_17F6A1 + 59 * ships_197F9C[v72].design.shield));
     v10 = GetFontHeight_122259() + 2 + v9;
     v11 = GetHString_7A990(0x99u);
-    Print_1212B3(18, v10 + 287, (int)v11);
+    Print_1212B3(18, v10 + 287, v11);
     if ( v73 < 0 )
       v12 = (char *)&unk_1792E8;
     else
       v12 = asc_17931F;
     sprintf(v60, "%s%d", v12, v73);
-    PrintRight_1210B7(v83 + 115, v10 + v82, (int)v60);
+    PrintRight_1210B7(v83 + 115, v10 + v82, v60);
     strcpy(v60, GetHString_7A990(0x9Au));
     if ( v87 )
     {
-      v13 = GetStringWidth_12066F((int)v60);
+      v13 = GetStringWidth_12066F(v60);
       v10 += GetFontHeight_122259() + 2;
-      Print_1212B3(v83, v10 + v82, (int)v60);
+      Print_1212B3(v83, v10 + v82, v60);
       if ( v78 < 0 )
         v14 = (char *)&unk_1792E8;
       else
@@ -184,10 +184,10 @@ void DrawShipDetails_7670E( int a1)
     }
     else
     {
-      v17 = GetStringWidth_12066F((int)v60);
+      v17 = GetStringWidth_12066F(v60);
       if ( v17 + 155 < 270 )
         v17 = 115;
-      Print_1212B3(v83 + 155, v10 + v82, (int)v60);
+      Print_1212B3(v83 + 155, v10 + v82, v60);
       if ( v78 < 0 )
         v18 = (char *)&unk_1792E8;
       else
@@ -196,7 +196,7 @@ void DrawShipDetails_7670E( int a1)
       v15 = v10 + v82;
       v16 = v17 + v83 + 155;
     }
-    Print_1212B3(v16, v15, (int)v60);
+    Print_1212B3(v16, v15, v60);
     v19 = GetFontHeight_122259() + 2 + v10;
     v20 = &ships_197F9C[v59];
     if ( v20->star >= 500 )
@@ -235,7 +235,7 @@ void DrawShipDetails_7670E( int a1)
           v31 = GetHString_7A990(0x9Bu);
           v28 = sprintf(v60, v31, ((int)(intptr_t)v58));
           v30 = v60;
-          GetStringWidth_12066F((int)v60);
+          GetStringWidth_12066F(v60);
           LOWORD(v28) = v83;
         }
         else
@@ -244,7 +244,7 @@ void DrawShipDetails_7670E( int a1)
           v30 = GetHString_7A990(0x9Cu);
           LOWORD(v28) = v32;
         }
-        Print_1212B3(v28, SWORD2(v28), (int)v30);
+        Print_1212B3(v28, SWORD2(v28), v30);
         SetFontStyle_120BB5(2, (int)byte_182078);
       }
     }
@@ -254,10 +254,10 @@ void DrawShipDetails_7670E( int a1)
     v36 = v35 + v82;
     v37 = GetHString_7A990(0x9Du);
     v38 = v36;
-    Print_1212B3(v34, v36, (int)v37);
+    Print_1212B3(v34, v36, v37);
     v39 = v83;
     v40 = GetHString_7A990(0x9Eu);
-    Print_1212B3(v39 + 155, v38, (int)v40);
+    Print_1212B3(v39 + 155, v38, v40);
     v41 = GetFontHeight_122259() + 1 + v35;
     v79 = 0;
     SetFontStyle_120BB5(1, (int)byte_182078);
@@ -280,7 +280,7 @@ void DrawShipDetails_7670E( int a1)
         else
           v47 = (char *)WEAPON_NAME(0x7807, *(int16_t *)(v46 + 28));
         sprintf(v60, "%d %s (%s)", ships_197F9C[v59].design.weapons[v42].maxCount, v47, v68);
-        Print_1212B3(v75, v43 + v82, (int)v60);
+        Print_1212B3(v75, v43 + v82, v60);
         v48 = GetFontHeight_122259();
         ++v81;
         v43 += v80 + v48;
@@ -295,7 +295,7 @@ void DrawShipDetails_7670E( int a1)
     {
       v49 = v83;
       v50 = GetHString_7A990(0x9Fu);
-      Print_1212B3(v49 + 5, v82 + v43, (int)v50);
+      Print_1212B3(v49 + 5, v82 + v43, v50);
     }
     v51 = v41;
     v52 = 0;
@@ -323,7 +323,7 @@ void DrawShipDetails_7670E( int a1)
     {
       v55 = v83;
       v56 = GetHString_7A990(0x9Fu);
-      Print_1212B3(v55 + 170, v82 + v51, (int)v56);
+      Print_1212B3(v55 + 170, v82 + v51, v56);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B52 je epilog funkce */

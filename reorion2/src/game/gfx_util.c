@@ -308,14 +308,14 @@ char sub_8EB08( unsigned int a1, unsigned int a2, int a3, char *a4, int a5)
   itoa(a3, v11, 10, a3);
   if ( a1 < 0x280u )
   {
-    v6 = GetStringWidth_12066F((int)v11);
+    v6 = GetStringWidth_12066F(v11);
     v13 = (int16_t)a1;
     if ( (int16_t)a1 + v6 <= 639 && a2 < 0x1E0u && (int16_t)a2 + GetFontHeight_122259() <= 479 )
       return PrintNumber_12102B(v13, (int16_t)a2, a3, a3);
   }
   v10 = v12;
   v9 = GetFontHeight_122259();
-  v7 = GetStringWidth_12066F((int)v11);
+  v7 = GetStringWidth_12066F(v11);
   _wcpp_1_unwind_leave(
     0,
     0,
@@ -721,7 +721,7 @@ int16_t *sub_8F399( int a1, int a2,
   int16_t v17; // [esp+8h] [ebp-8h]
 
   a8 = (int8_t)a8;   /* wave 185: the stack byte arg_C is read as a byte */
-  v8 = GetStringWidth_12066F((int)a7);
+  v8 = GetStringWidth_12066F(a7);
   v17 = v8;
   strlen(a7);
   v9 = GetFontHeight_122259();
@@ -783,7 +783,7 @@ int16_t *sub_8F4CA( int a1, int a2, int16_t *a3, _WORD *a4, int16_t *a5, int16_t
   int16_t v10; // ax
   int16_t *result; // eax
 
-  v7 = GetStringWidth_12066F((int)a7);
+  v7 = GetStringWidth_12066F(a7);
   strlen(a7);
   v8 = (10 * v7 / a2 + 9) / 10;
   v9 = GetFontHeight_122259();
@@ -2270,7 +2270,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     strcpy(v21, ((char *)v14));
 LABEL_22:
     FitFontToWidth_8FDA1((int)v21, (int)v22, 3, 2, 0, 203, 1);
-    result = PrintCentered_1210FD(v24, v23, (int)v21);
+    result = PrintCentered_1210FD(v24, v23, v21);
   }
   if ( !v25 )
   {

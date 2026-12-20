@@ -1016,7 +1016,7 @@ int sub_A13B0( int a1, int a2, int a3, int a4)
   v8 = GetHString_7A990(0x133u);
   v9 = v15 + a3;
   v10 = sprintf(v13, v8, v12);
-  return PrintRight_1210B7(v9, (int16_t)(a4 + (int)(intptr_t)v16), (int)v13);   /* A143E movsx edx, cx */
+  return PrintRight_1210B7(v9, (int16_t)(a4 + (int)(intptr_t)v16), v13);   /* A143E movsx edx, cx */
 }
 
 

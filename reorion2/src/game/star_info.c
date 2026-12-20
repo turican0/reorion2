@@ -105,7 +105,7 @@ LABEL_10:
       v29 = (uint16_t)loc_42;
       v30 = vars2;
 LABEL_11:
-      Print_1212B3(v29, v28, (int)v30);
+      Print_1212B3(v29, v28, v30);
       goto LABEL_62;
     }
     goto LABEL_12;
@@ -117,7 +117,7 @@ LABEL_11:
       goto LABEL_10;
 LABEL_12:
     v31 = a8;
-    v32 = GetStringWidth_12066F((int)vars2);
+    v32 = GetStringWidth_12066F(vars2);
     if ( v32 <= *v31 )
       goto LABEL_62;
     goto LABEL_61;
@@ -156,14 +156,14 @@ LABEL_12:
   }
   if ( a10 )
   {
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, (int)vars2);
+    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, vars2);
     SetFontStyle_120BB5((int16_t)loc_3A, buf_2E);
     SetFontCharSpacing_120E8C((int16_t)loc_36);
   }
   else
   {
     v39 = a8;
-    v40 = GetStringWidth_12066F((int)vars2);
+    v40 = GetStringWidth_12066F(vars2);
     if ( v40 > *v39 )
       *v39 = v40;
   }
@@ -176,13 +176,13 @@ LABEL_12:
   {
     LOWORD(v41) = loc_52;
     loc_3E += v41;
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, (int)var4E);
+    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
   }
   else
   {
     *a9 += loc_52;
     v42 = a8;
-    v43 = GetStringWidth_12066F((int)var4E);
+    v43 = GetStringWidth_12066F(var4E);
     if ( v43 > *v42 )
       *v42 = v43;
   }
@@ -202,13 +202,13 @@ LABEL_12:
   {
     LOWORD(v46) = loc_52;
     loc_3E += v46;
-    v48 = Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, (int)var4E);
+    v48 = Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
   }
   else
   {
     *a9 += loc_52;
     v49 = a8;
-    v48 = GetStringWidth_12066F((int)var4E);
+    v48 = GetStringWidth_12066F(var4E);
     if ( (int16_t)v48 > *v49 )
       *v49 = v48;
   }
@@ -226,12 +226,12 @@ LABEL_12:
       (char *)dword_192C74[v50->gravity]);
   if ( a10 )
   {
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, (int)var4E);
+    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
   }
   else
   {
     v51 = a8;
-    v52 = GetStringWidth_12066F((int)var4E);
+    v52 = GetStringWidth_12066F(var4E);
     if ( v52 > *v51 )
       *v51 = v52;
   }
@@ -387,11 +387,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
     GetFontHeight_122259();
     if ( a8 )
     {
-      return Print_1212B3(v60, v62, (int)v50);
+      return Print_1212B3(v60, v62, v50);
     }
     else
     {
-      v14 = GetStringWidth_12066F((int)v50);
+      v14 = GetStringWidth_12066F(v50);
       if ( v14 > *a6 )
         *a6 = v14;
       result = GetFontHeight_122259();
@@ -431,11 +431,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
     SetFontCharSpacing_120E8C(v63);
     if ( a8 )
     {
-      Print_1212B3(v60, v62, (int)v49);
+      Print_1212B3(v60, v62, v49);
     }
     else
     {
-      v24 = GetStringWidth_12066F((int)v49);
+      v24 = GetStringWidth_12066F(v49);
       if ( v24 > *a6 )
         *a6 = v24;
     }
@@ -454,11 +454,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
         v62 += v28;
         if ( a8 )
         {
-          Print_1212B3(v26, v62, (int)v49);
+          Print_1212B3(v26, v62, v49);
         }
         else
         {
-          v29 = GetStringWidth_12066F((int)v49);
+          v29 = GetStringWidth_12066F(v49);
           v30 = v61 + v29 + 1;
           if ( v30 > *a6 )
             *a6 = v30;
@@ -483,11 +483,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       v62 += v32;
       if ( a8 )
       {
-        Print_1212B3(v61 + v60 + 1, v62, (int)v49);
+        Print_1212B3(v61 + v60 + 1, v62, v49);
       }
       else
       {
-        v34 = GetStringWidth_12066F((int)v49);
+        v34 = GetStringWidth_12066F(v49);
         v35 = v61 + v34 + 1;
         if ( v35 > *a6 )
           *a6 = v35;
@@ -511,11 +511,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       v62 += v38;
       if ( a8 )
       {
-        Print_1212B3(v61 + v60 + 1, v62, (int)v49);
+        Print_1212B3(v61 + v60 + 1, v62, v49);
       }
       else
       {
-        v39 = GetStringWidth_12066F((int)v49);
+        v39 = GetStringWidth_12066F(v49);
         v40 = v61 + v39 + 1;
         if ( v40 > *a6 )
           *a6 = v40;
@@ -539,11 +539,11 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       v62 += v43;
       if ( a8 )
       {
-        Print_1212B3(v61 + v60 + 1, v62, (int)v49);
+        Print_1212B3(v61 + v60 + 1, v62, v49);
       }
       else
       {
-        v44 = GetStringWidth_12066F((int)v49);
+        v44 = GetStringWidth_12066F(v49);
         v45 = v61 + v44 + 1;
         if ( v45 > *a6 )
           *a6 = v45;
@@ -1010,7 +1010,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
     strcpy(v70, v23);
 LABEL_29:
     if ( v70[0] )
-      PrintRight_1210B7(v17, v18, (int)v70);
+      PrintRight_1210B7(v17, v18, v70);
   }
   if ( byte_19D32D )
     sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, (int16_t)a8);
@@ -1890,7 +1890,7 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
     case 0:
       strcpy(v28, GetHString_7A990(0x17Cu));
       v14 = 0;
-      v30 = GetStringWidth_12066F((int)v28);
+      v30 = GetStringWidth_12066F(v28);
       while ( v14 < numPlayers_199998 )
       {
         /* vlna 146: asm 0xA4B30 - eax = (uint8_t*)players_197F98 + 3753*bx, edx = (uint8_t*)stars_19306C + 113*var_E0 */
@@ -1918,12 +1918,12 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
       v9 = 377;
 LABEL_3:
       strcpy(v28, GetHString_7A990(v9));
-      v30 = GetStringWidth_12066F((int)v28);
+      v30 = GetStringWidth_12066F(v28);
       break;
     case 3:
       strcpy(v28, GetHString_7A990(0x17Bu));
       v10 = 0;
-      v30 = GetStringWidth_12066F((int)v28);
+      v30 = GetStringWidth_12066F(v28);
       while ( v10 < numPlayers_199998 )
       {
         v11 = 3753 * v10;

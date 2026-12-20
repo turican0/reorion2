@@ -135,7 +135,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     // switch1 (010203): lokalizovana hlaska "Loading..." -> Print_1212B3
     lang = (unsigned int)(uint8_t)language_199CAE <= 4u ? (uint8_t)language_199CAE : 0u;
     strcpy(loadingBuf, kLoadingMsg[lang]);
-    Print_1212B3(5, 10, (int)loadingBuf);       // 010271 (eax=5,edx=0xa,ebx=&buf)
+    Print_1212B3(5, 10, loadingBuf);       // 010271 (eax=5,edx=0xa,ebx=&buf)
     PortDebug_Checkpoint("tail.after_1212B3", 0);
 
     ServiceAudioTick_FE8BE(0, 0, 0, 0);                    // 010276

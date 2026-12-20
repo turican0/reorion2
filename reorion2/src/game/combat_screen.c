@@ -745,7 +745,7 @@ LABEL_134:
       while ( (int16_t)v36 < 8 );
       SetFontStyleShadow_120CCB(1, v44);
       LoadKenText_58F1E(71, v42, 80);
-      return PrintCentered_1210FD(v39 + 45, v38 + 70, (int)v42);
+      return PrintCentered_1210FD(v39 + 45, v38 + 70, v42);
     }
   }
   else
@@ -811,7 +811,7 @@ LABEL_134:
         }
       }
       v16 = v38 + 4;
-      Print_1212B3(v39 + 2, v38 + 72, (int)v41);
+      Print_1212B3(v39 + 2, v38 + 72, v41);
       result = combatColony_199878;
       v41[0] = 0;
       if ( combatColony_199878 != -1 )
@@ -1180,7 +1180,7 @@ LABEL_102:
     SetFontEffectColors_120DED(0, 0);
     v39 = v50;
     SetFontCharSpacing_120E8C(1);
-    result = Print_1212B3(131, v39, (int)v44);
+    result = Print_1212B3(131, v39, v44);
 LABEL_103:
     ++v51;
     v50 += 11;
@@ -1259,7 +1259,7 @@ void sub_2E98D()
         SetFontStyleShadow_120CCB(2, (int)&unk_17D879);
         SetFontEffectColors_120DED(0, 0);
         LoadKenText_58F1E(7, v9, 80);
-        PrintCentered_1210FD(187, 418, (int)v9);
+        PrintCentered_1210FD(187, 418, v9);
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
     }
@@ -1544,7 +1544,7 @@ int sub_2F445( int a1, int a2, int a3)
   if ( result > -1 )
   {
     LoadKenText_58F1E(86, v5, 80);
-    return PrintRight_1210B7(a2 + 87, a3 + 2, (int)v5);
+    return PrintRight_1210B7(a2 + 87, a3 + 2, v5);
   }
   return result;
 }
@@ -2455,13 +2455,13 @@ LABEL_28:
       v154 = v153 + 26;
       SetFontStyleShadow_120CCB(2, (int)&v110);
       LoadKenText_58F1E(8, v106, 80);
-      PrintCentered_1210FD(v144 + 167, v154, (int)v106);
+      PrintCentered_1210FD(v144 + 167, v154, v106);
       v16 = (int16_t)(v154 + 48);
       sub_128EDE(v144 + 106, v154 + 12, v144 + 219, v16, 0, v159);
       SetFontStyleShadow_120CCB(1, (int)&v118);
       v154 += 15;
       LoadKenText_58F1E(9, v106, 80);
-      Print_1212B3(v144 + 111, v154, (int)v106);
+      Print_1212B3(v144 + 111, v154, v106);
       itoa(word_199A46, v109, 10, v16);
       if ( word_199A46 <= 0 )
         v105[0] = 0;
@@ -2475,10 +2475,10 @@ LABEL_28:
       while ( *v17 )
         ++v17;
       strcpy(v17, v109);
-      PrintRight_1210B7(v144 + 214, v154, (int)v105);
+      PrintRight_1210B7(v144 + 214, v154, v105);
       v154 += 12;
       LoadKenText_58F1E(10, v106, 80);
-      Print_1212B3(v144 + 111, v154, (int)v106);
+      Print_1212B3(v144 + 111, v154, v106);
       itoa(word_199A48, v109, 10, v16);
       if ( word_199A48 <= 0 )
         v105[0] = 0;
@@ -2495,10 +2495,10 @@ LABEL_28:
       v19 = v154;
       v154 += 12;
       v128 = (int16_t)(v144 + 214);
-      PrintRight_1210B7(v144 + 214, v19, (int)v105);
+      PrintRight_1210B7(v144 + 214, v19, v105);
       v20 = (int16_t)v154;
       LoadKenText_58F1E(11, v106, 80);
-      Print_1212B3(v144 + 111, v20, (int)v106);
+      Print_1212B3(v144 + 111, v20, v106);
       itoa(word_199A4A, v109, 10, v20);
       strcpy(v105, v109);
       /* vlna 73: puvodne `v104 = v105; v21 = (char *)&v104 + 3;` -
@@ -2510,7 +2510,7 @@ LABEL_28:
         ++v21;
       strcpy(v21, "%");
       v154 += 18;
-      PrintRight_1210B7(v128, v20, (int)v105);
+      PrintRight_1210B7(v128, v20, v105);
       if ( (uint8_t)byte_199A32 < 9u )
       {
         SetFontStyleShadow_120CCB(2, (int)&v110);
@@ -2524,14 +2524,14 @@ LABEL_28:
             v105[v23] = 0;
           ++v23;
         }
-        PrintCentered_1210FD(v144 + 166, v154, (int)v105);
+        PrintCentered_1210FD(v144 + 166, v154, v105);
       }
       v154 += 14;
       if ( byte_199AC1 != -1 && !(g_orion150 && (int16_t)v150 == 1) )   /* 1.50 030D76: sub_1E0B7D */
       {
         v24 = (int16_t)v154;
         LoadKenText_58F1E(12, v106, 80);
-        Print_1212B3(v144 + 111, v24, (int)v106);
+        Print_1212B3(v144 + 111, v24, v106);
         PrintNumberRight_121153((int16_t)(v144 + 214), v24, (uint8_t)byte_199AC1, v24);
       }
       v139 = v153 + 118;
@@ -2543,8 +2543,8 @@ LABEL_28:
         SetFontEffectColors_120DED(0, 1);
         LoadKenText_58F1E(13, v106, 80);
         v25 = v153 + 3;
-        Print_1212B3(v155, v153 + 3, (int)v106);
-        PrintRight_1210B7(v144 + 323, v25, (int)v106);
+        Print_1212B3(v155, v153 + 3, v106);
+        PrintRight_1210B7(v144 + 323, v25, v106);
       }
       SetFontStyleShadow_120CCB(4, (int)&v110);
       SetFontEffectColors_120DED(0, 1);
@@ -2557,7 +2557,7 @@ LABEL_28:
       else
         v26 = 14;
       LoadKenText_58F1E(v26, v106, 80);
-      Print_1212B3(v155, v139, (int)v106);
+      Print_1212B3(v155, v139, v106);
       if ( !v150 && (g_orion150 ? byte_199CB4 != 1 && word_199A3B[0] != 1 && word_199A30 != -1   /* 1.50 030F13: sub_1E0AF7 */
                                 : byte_199A43 != 0) )
       {
@@ -2597,7 +2597,7 @@ LABEL_28:
         while ( *v30 )
           ++v30;
         strcpy(v30, asc_178C5E);
-        PrintRight_1210B7(v155 + 155, v139 + 3, (int)v105);
+        PrintRight_1210B7(v155 + 155, v139 + 3, v105);
       }
       SetFontStyleShadow_120CCB(2, (int)&v110);
       if ( (uint8_t)byte_199A32 > 9u )
@@ -2613,7 +2613,7 @@ LABEL_28:
         v32 = ((char *)(intptr_t)*(int *)((char *)&off_17F638 + 15 * (uint8_t)byte_199A45));
         v33 = v152;
       }
-      Print_1212B3(v33, v31, (int)v32);
+      Print_1212B3(v33, v31, v32);
       v34 = v139;
       v139 += 14;
       v142 = v152 + 155;
@@ -2648,7 +2648,7 @@ LABEL_28:
         while ( *v38 )
           ++v38;
         strcpy(v38, v106);
-        Print_1212B3(v155 + 3, v139, (int)v105);
+        Print_1212B3(v155 + 3, v139, v105);
       }
       v39 = v152 + 3;
       if ( v150 )
@@ -2690,7 +2690,7 @@ LABEL_28:
         v40 = v139;
         sprintf(v105, v106, word_199ABC - word_199AD2, word_199ABC);
       }
-      Print_1212B3(v39, v40, (int)v105);
+      Print_1212B3(v39, v40, v105);
       if ( (uint8_t)byte_199A32 <= 9u )
         v139 += 12;
       v45 = v139;
@@ -2713,7 +2713,7 @@ LABEL_28:
       while ( *v47 )
         ++v47;
       strcpy(v47, v106);
-      Print_1212B3(v155 + 3, v45, (int)v105);
+      Print_1212B3(v155 + 3, v45, v105);
       if ( (uint8_t)byte_199A32 <= 9u )
       {
         if ( v150 )
@@ -2751,7 +2751,7 @@ LABEL_28:
           sprintf(v105, v106, word_199AD4, (int16_t)v49);
           v51 = v152 + 3;
         }
-        Print_1212B3(v51, v50, (int)v105);
+        Print_1212B3(v51, v50, v105);
       }
       if ( (uint8_t)byte_199A32 > 9u )
         v139 += 12;
@@ -2761,7 +2761,7 @@ LABEL_28:
         SetFontStyleShadow_120CCB(2, (int)&v110);
         v53 = (int16_t)v139;
         LoadKenText_58F1E(21, v106, 80);
-        Print_1212B3(v155, v53, (int)v106);
+        Print_1212B3(v155, v53, v106);
         SetFontStyleShadow_120CCB(1, (int)&v118);
         strcpy(v105, "(");
         itoa(word_199B14, v109, 10, v53);
@@ -2800,7 +2800,7 @@ LABEL_28:
         strcpy(v57, asc_178C5E);
         v127 = (int16_t)(v139 + 3);
         if ( Hook150_1E0B25(v150) )   /* 1.50 31567 */
-          PrintRight_1210B7(v155 + 155, v139 + 3, (int)v105);
+          PrintRight_1210B7(v155 + 155, v139 + 3, v105);
         SetFontStyleShadow_120CCB(2, (int)&v110);
         if ( (uint8_t)byte_199A38 <= 6u )
         {
@@ -2844,7 +2844,7 @@ LABEL_28:
               ++v61;
             strcpy(v61, asc_178C5E);
             if ( Hook150_1E0B25(v150) )   /* 1.50 3168A */
-              PrintRight_1210B7(v152 + 155, v127, (int)v105);
+              PrintRight_1210B7(v152 + 155, v127, v105);
           }
         }
         else
@@ -2876,7 +2876,7 @@ LABEL_28:
           v69 = v105;
           sprintf(v105, v106, v104);
         }
-        Print_1212B3(v67, v68, (int)v69);
+        Print_1212B3(v67, v68, v69);
         if ( v150 )
         {
           LoadKenText_58F1E(24, v106, 80);
@@ -2902,18 +2902,18 @@ LABEL_28:
           sprintf(v105, v106, word_199A39);
           v71 = v152;
         }
-        Print_1212B3(v71 + 3, v70, (int)v105);
+        Print_1212B3(v71 + 3, v70, v105);
         v139 += 18;
       }
       v72 = v139;
       SetFontStyleShadow_120CCB(2, (int)&v110);
       v73 = v155;
       LoadKenText_58F1E(25, v106, 80);
-      Print_1212B3(v73, v72, (int)v106);
+      Print_1212B3(v73, v72, v106);
       LoadKenText_58F1E(26, v106, 80);
-      Print_1212B3(v155 + 150, v72, (int)v106);
+      Print_1212B3(v155 + 150, v72, v106);
       LoadKenText_58F1E(27, v106, 80);
-      Print_1212B3(v155 + 200, v72, (int)v106);
+      Print_1212B3(v155 + 200, v72, v106);
       sub_128EDE(v73, v139 + 13, v155 + 315, v139 + 102, 0, v159);
       v148 = v155 + 203;
       v133 = v155 + 153;
@@ -3021,7 +3021,7 @@ LABEL_169:
           strcpy(v83, v109);
         }
         v84 = v139;
-        Print_1212B3(v134, v139, (int)v105);
+        Print_1212B3(v134, v139, v105);
         v85 = byte_17F80F[28 * *(int16_t *)((char *)&word_199A64 + 11 * v156)];
         if ( v85 )
         {
@@ -3059,7 +3059,7 @@ LABEL_169:
               else
               {
                 LoadKenText_58F1E(28, v106, 80);
-                Print_1212B3(v133, v139, (int)v106);
+                Print_1212B3(v133, v139, v106);
               }
               v132 += 9;
               v147 += 9;
@@ -3120,7 +3120,7 @@ LABEL_190:
           v90 = v148;
           v91 = v106;
         }
-        v74 = Print_1212B3(v90, v89, (int)v91);
+        v74 = Print_1212B3(v90, v89, v91);
 LABEL_204:
         v145 += 11;
         v146 += 11;
@@ -3134,7 +3134,7 @@ LABEL_204:
           v96 = v155;
           LoadKenText_58F1E(30, v106, 80);
           v97 = 0;
-          Print_1212B3(v96, v139, (int)v106);
+          Print_1212B3(v96, v139, v106);
           v156 = 0;
           v98 = v139 + 59;
           v99 = v139 + 13;
@@ -3550,7 +3550,7 @@ LABEL_12:
       v20 = &v45[2 * i];
       v21 = v63 + v58[i] - 20 * combatViewY_1998F2;
       v22 = v61 + v58[i + 4] - 20 * combatViewX_1998F0;
-      Print_1212B3(v22, v21, (int)v20);
+      Print_1212B3(v22, v21, v20);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x33AFE je epilog funkce */
@@ -4986,7 +4986,7 @@ void sub_3459E(int a1, int a2)
     SetFontStyleShadow_120CCB(2, (int)&unk_17D879);
     SetFontEffectColors_120DED(0, 0);
     LoadKenText_58F1E(36, v10, 80);
-    PrintCentered_1210FD(445, 362, (int)v10);
+    PrintCentered_1210FD(445, 362, v10);
     SetFontStyleShadow_120CCB(1, (int)&unk_17D879);
     SetFontEffectColors_120DED(0, 0);
     v3 = a2 + 4;
@@ -4994,57 +4994,57 @@ void sub_3459E(int a1, int a2)
     if ( combatUnits_192864[curCombatUnit_1998F8].unknown49 )
     {
       LoadKenText_58F1E(14, v10, 80);
-      Print_1212B3(v13, v3, (int)v10);
+      Print_1212B3(v13, v3, v10);
       itoa(combatUnits_192864[curCombatUnit_1998F8].unknown256, v11, 10, v3);
-      PrintRight_1210B7(a1 + 85, v3, (int)v11);
+      PrintRight_1210B7(a1 + 85, v3, v11);
     }
     else
     {
       LoadKenText_58F1E(37, v10, 80);
-      Print_1212B3(v13, v3, (int)v10);
+      Print_1212B3(v13, v3, v10);
     }
     v4 = a2 + 14;
     v15 = a1 + 4;
     if ( combatUnits_192864[curCombatUnit_1998F8].unknown38 )
     {
       LoadKenText_58F1E(39, v10, 80);
-      Print_1212B3(v15, v4, (int)v10);
+      Print_1212B3(v15, v4, v10);
       itoa(combatUnits_192864[curCombatUnit_1998F8].unknown308, v11, 10, v4);
-      PrintRight_1210B7(a1 + 85, v4, (int)v11);
+      PrintRight_1210B7(a1 + 85, v4, v11);
     }
     else
     {
       LoadKenText_58F1E(38, v10, 80);
-      Print_1212B3(v15, v4, (int)v10);
+      Print_1212B3(v15, v4, v10);
     }
     LoadKenText_58F1E(21, v10, 80);
     v12 = (int16_t)(a2 + 24);
     v5 = a1 + 4;
-    Print_1212B3(a1 + 4, a2 + 24, (int)v10);
+    Print_1212B3(a1 + 4, a2 + 24, v10);
     v6 = (int16_t)(a1 + 85);
     itoa((int16_t)combatUnits_192864[curCombatUnit_1998F8].unknown258, v11, 10, a2 + 24);
-    PrintRight_1210B7(v6, v12, (int)v11);
+    PrintRight_1210B7(v6, v12, v11);
     LoadKenText_58F1E(16, v10, 80);
     v12 = (int16_t)(a2 + 34);
-    Print_1212B3(v5, a2 + 34, (int)v10);
+    Print_1212B3(v5, a2 + 34, v10);
     itoa(
       combatUnits_192864[curCombatUnit_1998F8].unknown170 - combatUnits_192864[curCombatUnit_1998F8].unknown192,
       v11,
       10,
       a2 + 34);
-    PrintRight_1210B7(v6, v12, (int)v11);
+    PrintRight_1210B7(v6, v12, v11);
     LoadKenText_58F1E(18, v10, 80);
     v7 = (int16_t)(a2 + 44);
-    Print_1212B3(v5, v7, (int)v10);
+    Print_1212B3(v5, v7, v10);
     itoa(combatUnits_192864[curCombatUnit_1998F8].unknown194, v11, 10, v7);
-    PrintRight_1210B7(v6, v7, (int)v11);
+    PrintRight_1210B7(v6, v7, v11);
     LoadKenText_58F1E(40, v10, 80);
     v8 = (int16_t)(v14 + 64);
-    Print_1212B3(v5, v14 + 64, (int)v10);
+    Print_1212B3(v5, v14 + 64, v10);
     PrintNumberRight_121153(v6, v8, combatUnits_192864[curCombatUnit_1998F8].unknown59, v8);
     LoadKenText_58F1E(90, v10, 80);
     v9 = (int16_t)(v14 + 75);
-    Print_1212B3(v5, v14 + 75, (int)v10);
+    Print_1212B3(v5, v14 + 75, v10);
     PrintNumberRight_121153(v6, v9, combatUnits_192864[curCombatUnit_1998F8].unknown61, v9);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x2E981 je epilog funkce */

@@ -674,7 +674,7 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
       v13 = &unk_179B92;
     }
   }
-  return Print_1212B3(v15, v14, (int)v13);
+  return Print_1212B3(v15, v14, v13);
 }
 #undef v28
 #undef v29
@@ -1666,7 +1666,7 @@ LABEL_12:
       {
         strcpy(v50, (char *)dword_18F9B8[v5]);
 LABEL_27:
-        PrintCentered_1210FD(v68 + 61, v57, (int)v50);
+        PrintCentered_1210FD(v68 + 61, v57, v50);
       }
     }
     SetFontStyle_120BB5(2, v53);
@@ -1681,7 +1681,7 @@ LABEL_27:
     v18 = GetFontHeight_122259();
     v19 = v17 + 50;
     v20 = v68 + 61;
-    PrintCentered_1210FD(v68 + 61, v19 - 2 * v18, (int)v51);
+    PrintCentered_1210FD(v68 + 61, v19 - 2 * v18, v51);
     if ( v70 )
     {
       v21 = (char *)(3753 * colonies_192B18[planets_1930D4[v54].colony].owner
@@ -1718,7 +1718,7 @@ LABEL_33:
           v26 = GetHString_7A990(0x141u);
           v27 = sprintf(v49, v26, v46);
         }
-        PrintCentered_1210FD(v25, (int16_t)(v67 + v70_fontH + 4), (int)v49);   /* vlna 127 */
+        PrintCentered_1210FD(v25, (int16_t)(v67 + v70_fontH + 4), v49);   /* vlna 127 */
         v28 = (int16_t)v58;
         v29 = (char *)dword_192C74[(int16_t)v58];
         v56 = v68 + 217;
@@ -1729,7 +1729,7 @@ LABEL_33:
         if ( v31 )
         {
           v34 = v56;
-          PrintCentered_1210FD(v56, v67, (int)v49);
+          PrintCentered_1210FD(v56, v67, v49);
           SetFontStyle_120BB5(1, v53);
           v35 = GetHString_7A990(0x142u);
           sprintf(v49, v35, v31);
@@ -1741,7 +1741,7 @@ LABEL_33:
           v32 = v67 + GetFontHeight_122259() / 2;
           v33 = v56;
         }
-        PrintCentered_1210FD(v33, v32, (int)v49);
+        PrintCentered_1210FD(v33, v32, v49);
         v36 = (int16_t)v65;
         v37 = v57;
         SetFontStyle_120BB5(2, v53);
@@ -1754,7 +1754,7 @@ LABEL_33:
         v47 = dword_19C5A0[v36].unknown4;
         v41 = GetHString_7A990(0x152u);
         sprintf(v49, v41, v47);
-        PrintCentered_1210FD(v40, v63, (int)v49);
+        PrintCentered_1210FD(v40, v63, v49);
         SetFontStyle_120BB5(2, v53);
         LOWORD(v42) = GetFontHeight_122259();
         v63 = v38 + v42 + 4;
@@ -1764,7 +1764,7 @@ LABEL_33:
         v48 = dword_19C5A0[v36].unknown0;
         v44 = GetHString_7A990(0x143u);
         sprintf(v49, v44, v48);
-        PrintCentered_1210FD(v43, v63, (int)v49);
+        PrintCentered_1210FD(v43, v63, v49);
         if ( dword_19C5A0[0].unknown26[28 * v36] >= 0 )
           FlicDraw_12A478(
             102 - *(_WORD *)(intptr_t)(uint32_t)dword_19C598->unknown52,
@@ -1783,7 +1783,7 @@ LABEL_33:
     sprintf(v49, "(%s)", v21);
     SetFontStyle_120BB5(1, v53);
     v23 = GetFontHeight_122259();
-    PrintCentered_1210FD(v20, v19 - v23 - 2, (int)v49);
+    PrintCentered_1210FD(v20, v19 - v23 - 2, v49);
     goto LABEL_33;
   }
   v8 = 1;
@@ -1844,7 +1844,7 @@ void DrawPlanetEta_9C600()
     v5 = GetFontHeight_122259() / 2 + 143;
     v6 = 533;
 LABEL_55:
-    PrintCentered_1210FD(v6, v5, (int)v28);
+    PrintCentered_1210FD(v6, v5, v28);
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9B7E5 je epilog funkce */
   }
   if ( v0 < 1000 || v1 >= numStars_19999A + 1000 )

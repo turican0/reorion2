@@ -443,7 +443,7 @@ void sub_F084F(int a1, int a2)
   byte_199F34 = -106;
   qmemcpy(v4, BuildColorRamp_8E5C5(4u, 146, 152), sizeof(v4));
   SetFontStyle_120BB5(4, v4);
-  Print_1212B3((int16_t)(v5 + 155), (int16_t)(v6 + 92), (int)(intptr_t)(dseg + 0x32F2F));   /* wave 184: F093E jmp F2F43 - byte_1AAF2F */
+  Print_1212B3((int16_t)(v5 + 155), (int16_t)(v6 + 92), dseg + 0x32F2F);   /* wave 184: F093E jmp F2F43 - byte_1AAF2F */
 }
 
 
@@ -919,7 +919,7 @@ void sub_F1075(int a1, int a2)
       if ( (int16_t)GetStringWidth_12066F((uint8_t*)players_197F98 + 3753 * (int16_t)i + 1) < 152 )
       {
         v15 = GetPlayerNameStr_78477(v12);
-        PrintRight_1210B7(v10 + 205, v14, (int)v15);
+        PrintRight_1210B7(v10 + 205, v14, v15);
       }
       ++v38;
     }
@@ -964,14 +964,14 @@ void sub_F1075(int a1, int a2)
     }
     v35 += 12;
     ++v32;
-    Print_1212B3(v30, v31, (int)v19);
+    Print_1212B3(v30, v31, v19);
   }
   v18 = sprintf(v19, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
   sub_F30B9(currentPlayer_19999C, (char *)HIDWORD(v18), v41, v39);
   qmemcpy(v21, BuildColorRamp_8E5C5(v29, (uint8_t)v40[0] + 1, v39[0] + 2), sizeof(v21));
   byte_199F34 = v41[0];
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v21);
-  Print_1212B3(v28 + 25, (uint16_t)netScreenState_192680->unknown187[2] + v37 + 190, (int)v19);
+  Print_1212B3(v28 + 25, (uint16_t)netScreenState_192680->unknown187[2] + v37 + 190, v19);
   if ( netScreenState_192680->unknown272[208] )
   {
     CopyOffToBack_124DEC();
@@ -1128,7 +1128,7 @@ void DrawConfirmStartNetGame_F166E()
       sprintf(v23, "%s (%s)", (char *)((uint8_t*)players_197F98 + 3753 * v11 + 1), (char *)v22);
       v10 = v23;
       v31 = (int16_t)v31 + (29 - GetFontHeight_122259()) / 2;
-      Print_1212B3((int16_t)v28, v31, (int)v23);
+      Print_1212B3((int16_t)v28, v31, v23);
       if ( v32 )
       {
         HIWORD(v10) = 0;
@@ -1283,7 +1283,7 @@ void sub_F1AF4()
         netScreenState_192680->unknown488 += netScreenState_192680->unknown489;
       }
       v11 = GetFontHeight_122259();
-      Print_1212B3((_WORD)v14 + 9, v15 + (22 - v11) / 2, (int)v12);
+      Print_1212B3((_WORD)v14 + 9, v15 + (22 - v11) / 2, v12);
     }
     v17 += 27;
     ++v18;
@@ -1418,13 +1418,13 @@ LABEL_14:
       v13 = &saveSlotInfo_199699[1 + v10/37];
     else
       v13 = GetHString_7A990(0x184u);
-    Print_1212B3(v11, v12, (int)v13);
+    Print_1212B3(v11, v12, v13);
     SetFontStyle_120BB5(1, v23);
     v14 = v27 + 243;
-    Print_1212B3(v27 + 243, v28, (int)v22);
+    Print_1212B3(v27 + 243, v28, v22);
     v15 = v28 + 2;
     v16 = GetFontHeight_122259();
-    Print_1212B3(v14, v15 + v16, (int)v21);
+    Print_1212B3(v14, v15 + v16, v21);
     v4 = (int16_t)v29;
     result = 37 * (int16_t)v29;
     if (saveSlotInfo_199699[1 + result/37].name[0])
@@ -1577,10 +1577,10 @@ void sub_F22D5(int a1, int a2)
   SetFontStyle_120BB5(4, v24);
   sprintf(v23, "COM%d", dword_1AAEC4 + 1);
   v5 = v33 + 63;
-  Print_1212B3(v34 + 130, v33 + 63, (int)v23);
+  Print_1212B3(v34 + 130, v33 + 63, v23);
   SetFontStyle_120BB5(4, v24);
   sprintf(v23, "%ld", dword_1AAEC8);
-  Print_1212B3(v34 + 300, v5, (int)v23);
+  Print_1212B3(v34 + 300, v5, v23);
   if ( byte_1AAF57 )
     v6 = 247;
   else
@@ -1591,7 +1591,7 @@ void sub_F22D5(int a1, int a2)
   v8 = GetFontStyle_8F64C();
   v9 = v33;
   v10 = v33;
-  PrintCentered_1210FD(v34 + 339, v33 + 158 + 5 - v8, (int)v23);
+  PrintCentered_1210FD(v34 + 339, v33 + 158 + 5 - v8, v23);
   v11 = v9 + 93;
   SetFontStyle_120BB5(4, v24);
   v12 = v33 + 81;
@@ -1628,7 +1628,7 @@ void sub_F22D5(int a1, int a2)
       v29 += 15;
       v30 += 15;
       v17 = sprintf(v23, "COM%d", (int16_t)v32++ + 1);
-      Print_1212B3(v37, (int16_t)(v30 - 15), (int)v23);   /* F25BF: var_20 before the add */
+      Print_1212B3(v37, (int16_t)(v30 - 15), v23);   /* F25BF: var_20 before the add */
     }
     while ( (int16_t)v32 < 8 );
   }
@@ -1664,7 +1664,7 @@ void sub_F22D5(int a1, int a2)
       v28 += 15;
       v36 += 15;
       v22 = &a1200[6 * (int16_t)v31++];
-      PrintRight_1210B7(v35, v21, (int)v22);
+      PrintRight_1210B7(v35, v21, v22);
     }
     while ( (int16_t)v31 < 8 );
   }
@@ -1786,9 +1786,9 @@ int sub_F28B4(int a1, int a2)
   SetFontStyle_120BB5(4, v19);
   sprintf(v18, "COM:%d", dword_1AAEC4 + 1);
   v5 = v26 + 83;
-  Print_1212B3(v27 + 119, v26 + 83, (int)v18);
+  Print_1212B3(v27 + 119, v26 + 83, v18);
   sprintf(v18, "%ld", dword_1AAEC8);
-  Print_1212B3(v27 + 293, v5, (int)v18);
+  Print_1212B3(v27 + 293, v5, v18);
   result = ((int)(intptr_t)netScreenState_192680);
   if ( (uint16_t)netScreenState_192680->unknown251 == 1 )
   {
@@ -1822,7 +1822,7 @@ int sub_F28B4(int a1, int a2)
       v24 += 15;
       v25 += 15;
       v11 = sprintf(v18, "COM:%d", (int16_t)v29++ + 1);
-      result = Print_1212B3(v31, (int16_t)(v25 - 15), (int)v18);   /* F2AFD: var_1C before the add */
+      result = Print_1212B3(v31, (int16_t)(v25 - 15), v18);   /* F2AFD: var_1C before the add */
     }
     while ( (int16_t)v29 < 8 );
   }
@@ -1859,7 +1859,7 @@ int sub_F28B4(int a1, int a2)
       v23 += 15;
       v22 += 15;
       v17 = &a1200[6 * (int16_t)v28++];
-      result = PrintRight_1210B7(v21, v16, (int)v17);
+      result = PrintRight_1210B7(v21, v16, v17);
     }
     while ( (int16_t)v28 < 8 );
   }
@@ -1967,7 +1967,7 @@ int sub_F2DE5()
   v8 = GetHString_7A990(v7);
   sprintf(v11, v8, v10);
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v12);
-  return Print_1212B3((uint16_t)netScreenState_192680->unknown243 + 120, (uint16_t)netScreenState_192680->unknown245 + 71, (int)v11);
+  return Print_1212B3((uint16_t)netScreenState_192680->unknown243 + 120, (uint16_t)netScreenState_192680->unknown245 + 71, v11);
 }
 
 
@@ -2022,7 +2022,7 @@ void DrawRaceSetupWait_F2F4E()
   v7 = GetHString_7A990(0xFBu);
   sprintf(v10, v7, v8, v9);
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v11);
-  Print_1212B3((int16_t)((uint16_t)netScreenState_192680->unknown243 + 118), (int16_t)((uint16_t)netScreenState_192680->unknown245 + 73), (int)v10);   /* wave 184: F30B4 jmp F2F40 */
+  Print_1212B3((int16_t)((uint16_t)netScreenState_192680->unknown243 + 118), (int16_t)((uint16_t)netScreenState_192680->unknown245 + 73), v10);   /* wave 184: F30B4 jmp F2F40 */
 }
 
 
@@ -2462,7 +2462,7 @@ int sub_F3A27( int a1, int a2, int a3, int a4)
   v6 = sub_8E6DE((int16_t)CalcPlayerScore_9ED88(a1));
   v7 = 36 * a2 + 64 + v5 + 8;
   sprintf(v9, v10, 3753 * a1 + (uint8_t*)players_197F98 + 1, 3753 * a1 + (uint8_t*)players_197F98 + 21, v6);
-  return Print_1212B3(v11 + 10, v7, (int)v9);
+  return Print_1212B3(v11 + 10, v7, v9);
 }
 
 

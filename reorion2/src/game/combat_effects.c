@@ -5816,7 +5816,7 @@ int sub_3FBFE(int a1)
       LoadKenText_58F1E(55, v8, 80);
       v2 = v8;
       v3 = 8;
-      v6 = Print_1212B3(20, 8, (int)v8);
+      v6 = Print_1212B3(20, 8, v8);
       TogglePagesWithAudio_1077D(v6, 0, 0, 0);
       v7 = ReleaseTime_12C2C6(1);
     }

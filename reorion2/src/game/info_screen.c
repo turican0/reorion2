@@ -126,7 +126,7 @@ void InfoScreen_106CAC( int a1)
     sub_129130(212, 23, 620, 457, 178, 179, 179);
     FlicDraw_12A478(0, 0, (int)v24[0]);
     SetFontStyle_120BB5(4, (int)&unk_183B1E);
-    PrintCentered_1210FD(151, 27, (int)v31);
+    PrintCentered_1210FD(151, 27, v31);
     DrawIncomeBreakdown_10709A(v28, (int)v29, v34);
     v18 = (int)&unk_183B1E;
     MarkBlock_1112EC(mainPool_192ED4, (int)&unk_183B1E);
@@ -234,9 +234,9 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
   }
   SetFontStyle_120BB5(1, (int)&unk_183B1E);
   LoadLbxMessage_249F9(aBilltextLbx, 17, v15, 40);
-  PrintCentered_1210FD(42, 324, (int)v15);
+  PrintCentered_1210FD(42, 324, v15);
   LoadLbxMessage_249F9(aBilltextLbx, 18, v16, 40);
-  PrintCentered_1210FD(120, 324, (int)v16);
+  PrintCentered_1210FD(120, 324, v16);
   v11 = (int16_t)curPlayerPtr_192BD8->bcProduced - curPlayerPtr_192BD8->totalMaintenance;
   if ( v11 < 0 )
     v12 = &unk_183B2E;
@@ -245,7 +245,7 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
   SetFontStyle_120BB5(2, v12);
   LoadLbxMessage_249F9(aBilltextLbx, 27, v14, 64);
   DecodeMsgNum_24E08(v14, (int16_t)v11, 64);
-  return PrintCentered_1210FD(105, 196, (int)v14);
+  return PrintCentered_1210FD(105, 196, v14);
 }
 
 
@@ -390,7 +390,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
         ++v15;
       while ( *v15 );
       strcpy(v15, v21);
-      if ( (int16_t)GetStringWidth_12066F((int)v23) > 126 )
+      if ( (int16_t)GetStringWidth_12066F(v23) > 126 )
         SetFontCharSpacing_120E8C(1);
       PrintToBitmapCentered_1229C5(92, 3, (int)v23, (int)v30);
       fontCharSpacing_1B3EA6 = word_1B43BC;
@@ -560,7 +560,7 @@ int sub_10766E()
               sprintf(v13, "%i.%i", v12 / 10, v12 % 10);
             }
             ++v17;
-            PrintCentered_1210FD(v15, 400, (int)v13);
+            PrintCentered_1210FD(v15, 400, v13);
             v15 += 50;
             v12 += (int16_t)v18;
             if ( (int16_t)v17 >= 8 )
@@ -797,7 +797,7 @@ void sub_10794C(int a1)
         SetFontStyle_120BB5(1, (int)&unk_183B1E);
         itoa(v23, v37, 10, v23);
         HIWORD(v29) = 0;
-        Print_1212B3(246, 138, (int)v37);
+        Print_1212B3(246, 138, v37);
         v30 = word_199934;
         --v43;
         while ( --v30 >= 0 )
@@ -964,7 +964,7 @@ int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
 
   v20 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 5, v15, 40);
-  PrintCentered_1210FD(416, 31, (int)v15);
+  PrintCentered_1210FD(416, 31, v15);
   sub_109FBA(a1);
   byte_199BA3[0] = currentPlayer_19999C;
   if ( g_orion150 )   /* 1.50 107EE7: call sub_102597 */
@@ -1134,7 +1134,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   v39 = AddButtonField_1151B0(410, 65, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 8), asc_17A289, 40);
   v13 = (int16_t *)AddButtonField_1151B0(410, 395, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 12), asc_17A289, 40);
   LoadLbxMessage_249F9(aBilltextLbx, 6, v35, 40);
-  PrintCentered_1210FD(416, 31, (int)v35);
+  PrintCentered_1210FD(416, 31, v35);
   /* wave 179: the original ends at word_183CA7 - here the end of word_183C63 (4 records) */
   for ( i = word_183C63; (char *)i < (char *)word_183C63 + sizeof(word_183C63); i = (int16_t *)((char *)i + 17) )
     sub_109E01(i);
@@ -1584,7 +1584,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   LoadLbxMessage_249F9(aBilltextLbx, 15, (char *)v29, 40);
   LoadLbxMessage_249F9(aBilltextLbx, 16, (char *)v28, 40);
   LoadLbxMessage_249F9(aBilltextLbx, 7, v31, 40);
-  PrintCentered_1210FD(416, 31, (int)v31);
+  PrintCentered_1210FD(416, 31, v31);
   sub_109FBA(v25);
   byte_199BA3[0] = currentPlayer_19999C;
   sub_102597(1, 1);
@@ -1856,7 +1856,7 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
   v21 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 16, v17, 40);
   LoadLbxMessage_249F9(aBilltextLbx, 8, v18, 40);
-  PrintCentered_1210FD(416, 31, (int)v18);
+  PrintCentered_1210FD(416, 31, v18);
   LoadLbxMessage_249F9(aBilltextLbx, 26, v16, 60);
   DecodeMsgPlain_24E54(v16, 60);
   LOWORD(v3) = sub_EEC02(currentPlayer_19999C);
@@ -1873,7 +1873,7 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
 LABEL_3:
   sub_109E01(word_183CEB);
   SetFontStyle_120BB5(4, (int)&unk_183B1E);
-  PrintCentered_1210FD(414, 66, (int)v16);
+  PrintCentered_1210FD(414, 66, v16);
   DrawLine_134D2D(238, 81, 580, 81, 184);
   FlicDraw_12A478(592, 84, *(_DWORD *)(a1 + 48));
   FlicDraw_12A478(592, 395, *(_DWORD *)(a1 + 52));
@@ -1947,7 +1947,7 @@ LABEL_3:
   {
     v5 = v17;
     SetFontStyle_120BB5(4, (int)&unk_183B1E);
-    PrintCentered_1210FD(414, 216, (int)v17);
+    PrintCentered_1210FD(414, 216, v17);
     v6 = 2;
     AssignAutoFunction_1191CA((int)nullsub_18, 2);
     CopyOffToBack_124DEC();
@@ -1996,7 +1996,7 @@ int16_t InfoReferencePage_109331(int a1, int a2)
   char v2[40]; // [esp+0h] [ebp-28h] BYREF
 
   LoadLbxMessage_249F9(aBilltextLbx, 9, v2, 40);
-  PrintCentered_1210FD(416, 31, (int)v2);
+  PrintCentered_1210FD(416, 31, v2);
   SetFontStyle_120BB5(4, (int)&unk_183B1E);
   if ( byte_1AD207 )
   {
@@ -2076,10 +2076,10 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
   }
   LoadLbxMessage_249F9(aBilltextLbx, 10, v23, 40);
   v1 = 40;
-  Print_1212B3(224, 67, (int)v23);
+  Print_1212B3(224, 67, v23);
   LoadLbxMessage_249F9(aBilltextLbx, 11, v23, 40);
   v2 = (int)v23;
-  Print_1212B3(424, 67, (int)v23);
+  Print_1212B3(424, 67, v23);
   if ( language_199CAE == 1 || language_199CAE == 2 )
     v3 = 3;
   else
@@ -2108,7 +2108,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
       int16_t y31 = (int16_t)v31;
       v8 = sprintf(v7, "^ %s", v19);
       v31 += 20;
-      Print_1212B3(221, y31, (int)v7);
+      Print_1212B3(221, y31, v7);
       v2 = 411;
       v6 += 20;
       AddHiddenField_11438B(221, v33, 411, v1, &unk_17A28B, 0);
@@ -2141,7 +2141,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     v1 = (int16_t)v28;
     v13 = sprintf(v12, "^ %s", v11);
     v28 += 20;
-    Print_1212B3(421, y30, (int)v12);
+    Print_1212B3(421, y30, v12);
     WORD2(v13) = v29;
     v2 = 611;
     v29 += 20;
@@ -2260,7 +2260,7 @@ int16_t ReferenceHowToPage_109762(int a1)
     ++v3;
   while ( *v3 );
   strcpy(v3, v2);
-  PrintCentered_1210FD(414, 67, (int)v9);
+  PrintCentered_1210FD(414, 67, v9);
   if ( language_199CAE == 1 || language_199CAE == 2 )
     SetFontStyle_120BB5(3, (int)&unk_183B1E);
   PrintWrappedTextAltEx_103BC4(0xE0u, 0x63u, 381, (int)(v11 + 103), 3);
@@ -2340,7 +2340,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     ++v0;
   while ( *v0 );
   strcpy(v0, (char *)dword_192C08[word_1AD1F8]);
-  PrintCentered_1210FD(416, 67, (int)v28);
+  PrintCentered_1210FD(416, 67, v28);
   dword_183EFD = (int)v26;
   v1 = GetPictureBufferSize_12DAA4(190, 314);
   v2 = mainPool_192ED4;

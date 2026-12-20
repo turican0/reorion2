@@ -587,7 +587,7 @@ void PickRefitDesign_C1B68()
       v5 = GetBuildItemName_B2FFA(v0);
       v14 = v1;
       v6 = ((179 * (v1 + 1) - (__CFSHL__((179 * (v1 + 1)) >> 31, 3) + 8 * ((179 * (v1 + 1)) >> 31))) >> 3) + 49;
-      Print_1212B3(183, v6, (int)v5);
+      Print_1212B3(183, v6, v5);
       PrintRight_1210B7(
         457,
         v6,
@@ -613,7 +613,7 @@ void PickRefitDesign_C1B68()
       v10 = (char *)GetEString_CDF5C(801);
       v11 = sprintf(v13, v10, (char *)(intptr_t)((int)(intptr_t)v12));
       sub_BAFC9(4u, 1);   /* C1D3A mov edx, 1 */
-      PrintCentered_1210FD(320, 20, (int)v13);
+      PrintCentered_1210FD(320, 20, v13);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC12A4 je epilog funkce */
     }
   }

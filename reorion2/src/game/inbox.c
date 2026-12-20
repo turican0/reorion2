@@ -85,7 +85,7 @@ void DrawGalaxyMinimap_90C4F(
           SetFontEffectColors_120DED(98, 101);
           v18 = v45;
           v19 = GetHString_7A990(0xF3u);
-          PrintCentered_1210FD(v15 + 87, v18 + 13, (int)v19);
+          PrintCentered_1210FD(v15 + 87, v18 + 13, v19);
           ResetFontCharSpacing_8FE2E();
         }
       }

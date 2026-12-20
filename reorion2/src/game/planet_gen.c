@@ -1302,7 +1302,7 @@ LABEL_11:
             while ( *v16 );
             strcpy(v16, aW);
           }
-          v7 = (int16_t *)GetStringWidth_12066F((int)v36);
+          v7 = (int16_t *)GetStringWidth_12066F(v36);
           if ( (uint8_t)byte_19C318 < 3u )
             goto LABEL_25;
           v17 = Random_1247A0(8u) + 32;

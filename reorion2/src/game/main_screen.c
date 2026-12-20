@@ -1736,7 +1736,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
       v3 = sprintf(v13, v2, v11, v12);
       SetFontStyle_120BB5(1, (int)(intptr_t)&v14);
       v1 = 0;
-      PrintRight_1210B7(639, 0, (int)v13);
+      PrintRight_1210B7(639, 0, v13);
     }
     sub_83BF9();
     for ( i = 0; i < numStars_19999A; ++i )
@@ -3967,7 +3967,7 @@ void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
   SetFontStyle_120BB5(2, v10);
   /* wave 184: 87AF4 jmp 854B5 - si/di = word_193000 + word_193010 / word_193002 + word_193012 */
   Print_1212B3((int16_t)(word_192FDC[18] + word_192FDC[26] + 15),
-             (int16_t)(word_192FFC + (int16_t)(word_192FDC[19] + word_192FDC[27]) - 25), (int)v9);
+             (int16_t)(word_192FFC + (int16_t)(word_192FDC[19] + word_192FDC[27]) - 25), v9);
 }
 
 
@@ -4142,17 +4142,17 @@ void sub_87BAE()
   qmemcpy(v82, BuildColorRamp_8E5C5(v1, 14, 23), sizeof(v82));
   SetFontEffectColors_120DED(2, 1);
   SetFontStyleOutline_120D79(v86, v82);
-  PrintCentered_1210FD(v104 + (int16_t)v100 / 2, v110 + 1, (int)v76);
+  PrintCentered_1210FD(v104 + (int16_t)v100 / 2, v110 + 1, v76);
   if ( Hook150_1E4D9E() )   /* 1.50 87CEC */
   {
     CopyColorRamp_8F6F8(3u, 73, 76, (char *)v79a);
     SetFontStyle_120BB5(3, v79a);
     sub_8F7DF(5 * (uint8_t)byte_199F07 / 9);
     strcpy(v78, GetHString_7A990(0xE0u));
-    v2 = (int16_t)(526 - GetStringWidth_12066F((int)v78));
+    v2 = (int16_t)(526 - GetStringWidth_12066F(v78));
     DrawLine_134D2D(v2, 21, 526, 21, v79a[0]);
     DrawLine_134D2D(v2, 22, 526, 22, v79a[1]);
-    PrintRight_1210B7(526, 24, (int)v78);
+    PrintRight_1210B7(526, 24, v78);
     v66 = v79a[1];
     v3 = (int16_t)(GetFontHeight_122259() + 25);
     v4 = GetFontHeight_122259();
@@ -4198,7 +4198,7 @@ void sub_87BAE()
     v13 = 73;
   }
   SetFontEffectColors_120DED(v13, v12);
-  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v95, (int)v76);
+  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v95, v76);
   v64 = sub_8E6DE(players_197F98[currentPlayer_19999C].surplusBc);   /* vlna 89e: asm +0B2h */
   if ( players_197F98[currentPlayer_19999C].surplusBc < 0 )
     v14 = (char *)&unk_179716;
@@ -4224,7 +4224,7 @@ void sub_87BAE()
     sub_8F7DF(4 * (uint8_t)byte_199F07 / 7);
   }
   v17 = GetFontHeight_122259();
-  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v92 + v17 - 1, (int)v76);
+  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v92 + v17 - 1, v76);
   v18 = currentPlayer_19999C;
   v19 = (uint16_t)players_197F98[v18].commandPoints - players_197F98[v18].usedCommandPoints;
   v68 = players_197F98[v18].commandPoints;
@@ -4245,12 +4245,12 @@ void sub_87BAE()
   else
     v23 = asc_179714;
   sprintf(v76, "%s%d", v23, v19);
-  v24 = GetStringWidth_12066F((int)v76);
+  v24 = GetStringWidth_12066F(v76);
   v69 = players_197F98[currentPlayer_19999C].commandPoints;
   v25 = v24 + 4;
   v108 = v96;
   sprintf(v77, "(%d)", v69);
-  v106 = GetStringWidth_12066F((int)v77) + v25;
+  v106 = GetStringWidth_12066F(v77) + v25;
   if ( v19 >= 0 )
   {
     SetFontStyleOutline_120D79(v21, v81);
@@ -4266,10 +4266,10 @@ void sub_87BAE()
   }
   v26 = v108;
   v86 = (int16_t)v100 / 2 + (int16_t)v99 + 2 - (int16_t)v106 / 2;
-  Print_1212B3((int16_t)v100 / 2 + v99 + 2 - (int16_t)v106 / 2, v108, (int)v76);
+  Print_1212B3((int16_t)v100 / 2 + v99 + 2 - (int16_t)v106 / 2, v108, v76);
   SetFontStyle_120BB5(v21, v81);
   SetFontCharSpacing_120E8C(v111);
-  Print_1212B3(v86 + v25, v26, (int)v77);
+  Print_1212B3(v86 + v25, v26, v77);
   LOWORD(v27) = GetFontHeight_122259();
   v109 = v27;
   if ( players_197F98[currentPlayer_19999C].surplusFood >= 0 )
@@ -4297,7 +4297,7 @@ void sub_87BAE()
     SetFontEffectColors_120DED(73, 73);
     sub_8F7DF(4 * (uint8_t)byte_199F07 / 7);
   }
-  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v93, (int)v76);
+  PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v93, v76);
   v30 = &players_197F98[currentPlayer_19999C];
   v72 = v30->totalFreighters;
   v65 = v30->surplusFreighters;
@@ -4311,7 +4311,7 @@ void sub_87BAE()
   CopyColorRamp_8F6F8(v32, 75, 77, (char *)v79a);
   CopyColorRamp_8F6F8(v32, 14, v112, v81);
   v33 = GetFontCharSpacing_8F645();
-  v107 = GetStringWidth_12066F((int)v76) + 4;
+  v107 = GetStringWidth_12066F(v76) + 4;
   v34 = &players_197F98[currentPlayer_19999C];
   v73 = v34->surplusFreighters;
   if ( v34->surplusFreighters < 0 )
@@ -4339,14 +4339,14 @@ void sub_87BAE()
   v85 = (int16_t)v100 / 2;
   v38 = v97;
   v87 = v85 + (int16_t)v99 + 2 - (int16_t)v107 / 2;
-  Print_1212B3(v85 + v99 + 2 - (int16_t)v107 / 2, v97, (int)v76);
+  Print_1212B3(v85 + v99 + 2 - (int16_t)v107 / 2, v97, v76);
   SetFontEffectColors_120DED(2, 1);
-  v39 = GetStringWidth_12066F((int)v76);
+  v39 = GetStringWidth_12066F(v76);
   v86 = 3753 * currentPlayer_19999C;
   sprintf(v76, "(%d)", *(int16_t *)(v86 + (uint8_t*)players_197F98 + 54));
   SetFontStyleOutline_120D79(v32, v81);
   SetFontCharSpacing_120E8C(v33);
-  Print_1212B3(v87 + v39 + 2, v38, (int)v76);
+  Print_1212B3(v87 + v39 + 2, v38, v76);
   sub_8A7FC((int)v83);
   v40 = &players_197F98[currentPlayer_19999C];
   v41 = v85 + v90;
@@ -4377,7 +4377,7 @@ void sub_87BAE()
           v89 = v112;
           sub_88B0A(14, v112);
           SetFontEffectColors_120DED(2, 1);
-          PrintCentered_1210FD(v41, v94, (int)v76);
+          PrintCentered_1210FD(v41, v94, v76);
           v94 += v109;
           sprintf(v76, "%d %s", players_197F98[currentPlayer_19999C].researchProduced, v83);
           FitFontToWidth_8FDA1((int)v76, (int)v81, v88, v87, 4, v86, 1);
@@ -4407,7 +4407,7 @@ void sub_87BAE()
           sub_88B0A(14, v112);
           SetFontEffectColors_120DED(2, 1);
           v50 = GetFontHeight_122259();
-          PrintCentered_1210FD(v41, v98 - 2 * v50, (int)v76);
+          PrintCentered_1210FD(v41, v98 - 2 * v50, v76);
         }
         if ( v48 == 1 )
         {
@@ -4427,8 +4427,8 @@ void sub_87BAE()
         sub_88B0A(14, v112);
         v54 = v53 - GetFontHeight_122259();
         SetFontEffectColors_120DED(2, 1);
-        GetStringWidth_12066F((int)v76);
-        v55 = GetStringWidth_12066F((int)v76);
+        GetStringWidth_12066F(v76);
+        v55 = GetStringWidth_12066F(v76);
         v56 = (int16_t)v99 + ((int16_t)v100 - v55) / 2;
         Print_1212B3(v99 + ((int16_t)v100 - v55) / 2, v54 + 3, (int)asc_1797AD);
         if ( v48 == 1 )
@@ -4444,7 +4444,7 @@ void sub_87BAE()
         v58 = GetHString_7A990(v57);
         sprintf(v76, v58, v75);
         v59 = GetStringWidth_12066F((int)asc_1797AD);
-        Print_1212B3(v56 + v59, v54, (int)v76);
+        Print_1212B3(v56 + v59, v54, v76);
         v60 = GetFontHeight_122259() + v54;
         v61 = sub_8E6DE(players_197F98[currentPlayer_19999C].researchProduced);   /* vlna 89e: asm +0ACh */
         sprintf(v76, "%s %s", (char *)v61, v83);
@@ -4456,7 +4456,7 @@ void sub_87BAE()
         v44 = v60;
       }
 LABEL_64:
-      PrintCentered_1210FD(v46, v44, (int)v45);
+      PrintCentered_1210FD(v46, v44, v45);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x87638 je epilog funkce */
     }
     SetFontEffectColors_120DED(2, 1);
@@ -5666,7 +5666,7 @@ int sub_8A3E7(int a1, _WORD *a2, _WORD *a3, int16_t *a4)
   SetFontCharSpacing_120E8C(1);
   sub_85C8A(v4, 0, v18, v9, &v10);
   GetStarMapPosition_85B93(v4, &v15, &v16);
-  v7 = GetStringWidth_12066F((int)v9);
+  v7 = GetStringWidth_12066F(v9);
   *a4 = v7;
   *v13 = v15 + 1 - v7 / 2;
   *v12 = v16 + (int16_t)v17 / 2 - stars_19306C[v11].size;
@@ -6162,13 +6162,13 @@ void sub_8AD82(int16_t *a1)
     v7 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 21;
     v2 = GetHString_7A990(0xE9u);
     sprintf(v10, v2, v7, v8, v9);
-    v3 = (int16_t)(GetStringWidth_12066F((int)v10) + 8);
+    v3 = (int16_t)(GetStringWidth_12066F(v10) + 8);
     v4 = (int16_t)(GetFontHeight_122259() + 4);
     MarkPaletteChanged_1318D4(0, 255);
     sub_133237();
     sub_8F055((506 - v3) / 2 + 21, (400 - v4) / 2 + 21, v3, v4, v11[1]);
     v5 = (int16_t *)((400 - v4) / 2 + 27);
-    v6 = Print_1212B3((506 - v3) / 2 + 29, (int16_t)v5, (int)v10);
+    v6 = Print_1212B3((506 - v3) / 2 + 29, (int16_t)v5, v10);
     TogglePagesWithAudio_1077D(v6, (int16_t)v5, (int)v10, v5);
     sub_1172FC();
     sub_83411(&v12, 1, (int)v10);
@@ -6236,11 +6236,11 @@ void DrawChooseStarOnMap_8AF4E(int a1)
           v4 = GetHString_7A990(0xEBu);
           sprintf(v6, v4, v3);
         }
-        v5 = GetStringWidth_12066F((int)v6);
+        v5 = GetStringWidth_12066F(v6);
         if ( (int16_t)v13 + 10 + v5 <= 522 )
-          Print_1212B3(v13 + 10, v10, (int)v6);
+          Print_1212B3(v13 + 10, v10, v6);
         else
-          PrintRight_1210B7(522, v10, (int)v6);
+          PrintRight_1210B7(522, v10, v6);
         sub_A11C0(v8, v9, v13, v10, (int)&unk_182135, mapAnimFrame_19995E);
       }
     }

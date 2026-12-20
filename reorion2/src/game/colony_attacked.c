@@ -25,7 +25,7 @@ void ShowEnemyShipsBomb_B4800()
     v4 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v2 = (char *)GetEString_CDF5C(283);
     v3 = sprintf(v5, v2, v4);
-    PrintCentered_1210FD(319, (int16_t)(10), (int)v5);
+    PrintCentered_1210FD(319, (int16_t)(10), v5);
   }
   sub_BEBDC();
   if ( redrawBackground_182ACA )
@@ -212,19 +212,19 @@ void DrawBombingResults_B4B51()
   v11 = GetPlanetName_77B28((uint16_t)colonies_192B18[dword_19DEB4->unknown1].planet);
   v0 = (char *)GetEString_CDF5C(50);
   sprintf(v18, v0, v11, (char *)(intptr_t)v12);
-  Print_1212B3(20, 40, (int)v18);
+  Print_1212B3(20, 40, v18);
   v13 = dword_19DEB4->unknown12;
   v1 = (char *)GetEString_CDF5C(28);
   sprintf(v18, v1, v13);
-  Print_1212B3(20, 60, (int)v18);
+  Print_1212B3(20, 60, v18);
   v14 = dword_19DEB4->unknown8;
   v2 = (char *)GetEString_CDF5C(34);
   sprintf(v18, v2, v14);
-  Print_1212B3(20, 80, (int)v18);
+  Print_1212B3(20, 80, v18);
   v15 = dword_19DEB4->unknown10;
   v3 = (char *)GetEString_CDF5C(33);
   sprintf(v18, v3, v15);
-  Print_1212B3(20, 100, (int)v18);
+  Print_1212B3(20, 100, v18);
   v4 = 4;
   if ( dword_19DEB4->unknown5 )
   {
@@ -232,7 +232,7 @@ void DrawBombingResults_B4B51()
     v5 = (char *)GetEString_CDF5C(26);
     v6 = sprintf(v18, v5, v16);
     v4 = 5;
-    Print_1212B3(20, (int16_t)(120), (int)v18);
+    Print_1212B3(20, (int16_t)(120), v18);
   }
   v7 = 0;
   v8 = 20 * v4 + 40;
@@ -245,7 +245,7 @@ void DrawBombingResults_B4B51()
       ++v4;
       v10 = sprintf(v18, v9, (char *)(intptr_t)v17);
       v8 += 20;
-      Print_1212B3(20, (int16_t)(v8 - 20), (int)v18);   /* B4CD7 movsx edx, di before add edi, 14h */
+      Print_1212B3(20, (int16_t)(v8 - 20), v18);   /* B4CD7 movsx edx, di before add edi, 14h */
     }
     if ( ++v7 >= 49 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB44D9 je epilog funkce */
@@ -1653,7 +1653,7 @@ int sub_B71B9()
     v2 = 62;
   v3 = (char *)GetEString_CDF5C(v2);
   sprintf(v7, v3, v5, v6);
-  return PrintCentered_1210FD(319, 10, (int)v7);
+  return PrintCentered_1210FD(319, 10, v7);
 }
 
 
@@ -1697,7 +1697,7 @@ char DrawColonyAttacked_B7289()
     v6 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v3 = (char *)GetEString_CDF5C(47);
     sprintf(v8, v3, v6, (char *)(intptr_t)v7);
-    PrintCentered_1210FD(319, 10, (int)v8);
+    PrintCentered_1210FD(319, 10, v8);
   }
   else
   {
@@ -2967,7 +2967,7 @@ int sub_B896D(int a1, int a2, int16_t *a3)
       v9 = (int16_t)v32;
       sprintf(v25, v8, v19);
       v30 = (int16_t)(v24 + (v4 + 1) * (261 / (v9 + 1)));
-      PrintCentered_1210FD(v30, 176, (int)v25);
+      PrintCentered_1210FD(v30, 176, v25);
       v20 = *((uint8_t *)a3 + v31 + 18);
       if ( *((_BYTE *)a3 + v31 + 18) <= 1u )
         v10 = 22;
@@ -2976,7 +2976,7 @@ int sub_B896D(int a1, int a2, int16_t *a3)
       v11 = (char *)GetEString_CDF5C(v10);
       v12 = sprintf(v25, v11, v20);
       v33 = 2;
-      PrintCentered_1210FD(v30, 167, (int)v25);   /* B8A71 */
+      PrintCentered_1210FD(v30, 167, v25);   /* B8A71 */
       if ( language_199CAE == 4 )
       {
         v21 = a3[i + 5];
@@ -2997,7 +2997,7 @@ int sub_B896D(int a1, int a2, int16_t *a3)
       v13 = (v4 + 1) * (261 / ((int16_t)v32 + 1));
       v26 = v13 + v24;
       v14 = 185 - 9 * ++v33;
-      PrintCentered_1210FD(v13 + v24, v14, (int)v25);
+      PrintCentered_1210FD(v13 + v24, v14, v25);
       DrawPictureBottomCenter_C5D55(v26, 185 - 9 * (v33 + 1) + 8, (int16_t *)(intptr_t)v28);   /* wave 182: 0xB8B77 */
       v23 = a3[i + 5];
       v15 = (char *)GetEString_CDF5C(124);

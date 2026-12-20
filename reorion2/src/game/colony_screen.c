@@ -26,7 +26,7 @@ int DrawColonyBuilt_B93D1()
     v5 = GetPlanetName_77B28(curColonyPlanet_19F7BC);
     v2 = (char *)GetEString_CDF5C(229);
     sprintf(v6, v2, v5);
-    PrintCentered_1210FD(319, 10, (int)v6);
+    PrintCentered_1210FD(319, 10, v6);
   }
   if ( redrawBackground_182ACA )
   {
@@ -113,7 +113,7 @@ int DrawColonyBuiltInfo_B953E( int a1)
     v4 = (char *)GetEString_CDF5C(40);
     sprintf(v27, v4, v18, (char *)(intptr_t)v21);
   }
-  Print_1212B3(20, 40, (int)v27);
+  Print_1212B3(20, 40, v27);
   v5 = &planets_1930D4[a1];
   v6 = v5->colony;
   if ( v6 == -1 )
@@ -122,7 +122,7 @@ int DrawColonyBuiltInfo_B953E( int a1)
     {
       v10 = (char *)GetEString_CDF5C(306);
       sprintf(v27, v10);
-      return Print_1212B3(20, 60, (int)v27);
+      return Print_1212B3(20, 60, v27);
     }
     if ( language_199CAE == 4 )
     {
@@ -158,11 +158,11 @@ LABEL_10:
   v14 = (char *)GetEString_CDF5C(31);
   sprintf(v27, v14, v24);
   v28 = 5;
-  Print_1212B3(20, 80, (int)v27);
+  Print_1212B3(20, 80, v27);
   v25 = dword_192BF4[planets_1930D4[v12].minerals];
   v15 = (char *)GetEString_CDF5C(374);
   sprintf(v27, v15, (char *)(intptr_t)v25);
-  Print_1212B3(20, 20 * v28, (int)v27);
+  Print_1212B3(20, 20 * v28, v27);
   Print_1212B3(20, 120, dword_192C74[planets_1930D4[v12].gravity]);
   result = (uint8_t*)&planets_1930D4[v12];
   if ( planets_1930D4[v12].special )
@@ -3161,7 +3161,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
       SetFontColors3_120F07((int)&unk_182C46);
       WORD2(v14) = 479 - *(_WORD *)(GetCurrentPlayerJobIcon_BB5DB(v22, players_197F98[v24].picture) + 2);
       v28 = 3;
-      Print_1212B3((30 - word_182AB9) * (a2 + 1), SWORD2(v14), (int)v23);
+      Print_1212B3((30 - word_182AB9) * (a2 + 1), SWORD2(v14), v23);
     }
   }
   else
@@ -3409,7 +3409,7 @@ int DrawColonyTitle_BD434()
     sub_BB012(4u, v5);
   }
   SetFontCharSpacing_120E8C(2);
-  PrintCentered_1210FD(320, 0, (int)v19);
+  PrintCentered_1210FD(320, 0, v19);
   if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[curColony_19F7A8].planet].star].blockaded >> currentPlayer_19999C)
       & 1) != 0 )
   {
@@ -3459,7 +3459,7 @@ LABEL_11:
   v13 = (char *)GetEString_CDF5C(424);
   v14 = sprintf(v19, v13, v12 + v0 / 1000, v0 % 1000, v1);
   SetFontStyleShadow_120CCB(2, (int)&unk_182C2E);
-  PrintRight_1210B7(638, 3, (int)v19);
+  PrintRight_1210B7(638, 3, v19);
   SetFontEffectColors_120DED(80, 80);
   return SetColonyFont_BB04E(3u);
 }
@@ -3784,7 +3784,7 @@ int PrintBuildTurns_BDCD8()
   }
   v1 = (char *)GetEString_CDF5C(32);
   v2 = sprintf(v4, v1, v0);
-  return PrintRight_1210B7(624, (int16_t)(103), (int)v4);
+  return PrintRight_1210B7(624, (int16_t)(103), v4);
 }
 
 

@@ -164,13 +164,13 @@ void DrawCouncilScreen_15421()
       DecodeMsgPlayer_24D30(v14, (uint8_t)byte_19A0D8[v0], 40);
     }
     ++v20;
-    Print_1212B3(v17, 30, (int)v14);
+    Print_1212B3(v17, 30, v14);
     v17 += 421;
   }
   while ( (int16_t)v20 < 2 );
   v3 = sprintf(v14, "%d %s", word_19A0D6, (char *)dword_19A0D0);
   v4 = 0;
-  v5 = PrintCentered_1210FD(320, (int16_t)(30), (int)v14);
+  v5 = PrintCentered_1210FD(320, (int16_t)(30), v14);
   while ( v4 < (uint8_t)byte_19A0DB )
   {
     if ( (byte_19A0DE == 2 || byte_19A0DE == 3) && byte_19A0DA == (uint8_t)byte_19A030[v4] )

@@ -1330,7 +1330,7 @@ LABEL_12:
   while ( *v25 );
   strcpy(v25, v41);
   SetFontStyle_120BB5(4, (int)&unk_1AD5A4);
-  PrintCentered_1210FD(v54, 47, (int)v47);
+  PrintCentered_1210FD(v54, 47, v47);
   v26 = (int16_t)v51;
   v27 = (int16_t)v50;
   sub_10A4A7((int)&word_184297);
