@@ -1299,7 +1299,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
       if ( *(_BYTE *)(v7 + 310) )
       {
         v35 = *(int16_t *)((char *)&word_17EB43 + v6);
-        if ( IsTechAvailable_E412B((type_player *)(uintptr_t)(v33 + (uint8_t*)players_197F98), v35) )
+        if ( IsTechAvailable_E412B((type_player *)(v33 + (uint8_t*)players_197F98), v35) )
         {
           v34 = v36 + 1;
           v9 = v30 / (v36 + 1);
@@ -1310,7 +1310,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
             v25 = players_197F98;
             v36 = v34;
             v8 += 2;
-            GivePlayerTech_E4204((type_player *)(uintptr_t)(v33 + (uint8_t*)players_197F98), v10, v8);
+            GivePlayerTech_E4204((type_player *)(v33 + (uint8_t*)players_197F98), v10, v8);
             if ( v34 == 4 )
               break;
           }
@@ -1356,7 +1356,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
             *(_WORD *)&v23[v14] = v17;
             v14 += 2;
             v36 = v15;
-            GivePlayerTech_E4204((type_player *)(uintptr_t)(v27 + (uint8_t*)players_197F98), v17, v11);
+            GivePlayerTech_E4204((type_player *)(v27 + (uint8_t*)players_197F98), v17, v11);
           }
         }
         --v11;
@@ -1510,7 +1510,7 @@ int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
   int16_t v_bx;
   int v_idx;
 
-  v_rec = (char *)(intptr_t)((uint8_t*)colonies_192B18 + 361 * (int16_t)a3);
+  v_rec = (char *)((uint8_t*)colonies_192B18 + 361 * (int16_t)a3);
   sub_EC831(a1, (int16_t)a2, v_rec, (int16_t *)v_A, (int)(intptr_t)v_B);   /* ED4C5 */
   memcpy(a4, v_A, 55);
   memcpy(a4 + 55, v_B, 55);
@@ -1544,7 +1544,7 @@ int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
     for ( v_bx = (int16_t)a2; v_bx > 0; )
     {
       v_idx = a1[--v_bx];
-      if ( *(uint8_t *)(intptr_t)((uint8_t*)ships_197F9C + 129 * v_idx + 17) == 2 )
+      if ( *(uint8_t *)((uint8_t*)ships_197F9C + 129 * v_idx + 17) == 2 )
         DestroyShip_A163A(v_idx, 0);   /* ED584 */
     }
   }

@@ -384,7 +384,7 @@ int sub_28EAE( int a1, int a2, int a3, int a4, int a5, int a6)
     v_dx = v_bx - 40;
     if ( v_arg < 8 )
     {
-      v_r = (uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_arg);
+      v_r = (uint8_t *)((uint8_t*)players_197F98 + 3753 * v_arg);
       if ( v_r[439] == 3 )   /* 2901A */
         v_bx -= 70;
       else if ( v_r[395] == 3 )

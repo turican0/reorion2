@@ -1068,13 +1068,13 @@ int sub_26FBA(int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v_rng = Random_1247A0(150);
-  v_rec = (uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * (int16_t)a1);
+  v_rec = (uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)a1);
   v_eax = (int8_t)v_rec[(int16_t)a2 + 1751] - 25 * (uint8_t)difficulty_199CB0 + v_rng;   /* 26FE4 */
   if ( v_rec[2227] )
     v_eax += 50;
   if ( v_rec[479] == 3 )
     v_eax += 50;
-  v_rec2 = (uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * (int16_t)a2);
+  v_rec2 = (uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)a2);
   if ( v_rec2[39] == 4 && v_rec2[(int16_t)a1 + 1831] == 1 )   /* 2703A */
     v_eax += word_180CD8;
   else

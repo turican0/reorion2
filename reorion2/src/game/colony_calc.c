@@ -436,7 +436,7 @@ int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
   result = 0;
   if ( a2 < 0xFFFFFFDA || a2 > 0xFFFFFFDB && a2 < 0xFFFFFFFD )
   {
-    v3 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)(a1), (int16_t)a2);
+    v3 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)a1, (int16_t)a2);
     half = v3 / 2;
     tenth = v3 / 10;
     if ( v3 > a3 )
@@ -1143,7 +1143,7 @@ char UpdateColonyMainOutput_E1E1F(type_colony *a1)
 //----- (000E1E84) --------------------------------------------------------
 void RecalculateColonyFull_E1E84(char *a1, int a2)
 {
-  RecalculateColony_E1D59((type_colony *)(uintptr_t)(a1));
+  RecalculateColony_E1D59((type_colony *)a1);
   sub_DF8F0(*a1, a1, a2);
 }
 
@@ -2554,7 +2554,7 @@ void sub_E36DF_131(char *a1, int a2)
     return;
   if ( v41[297] && *(_WORD *)(v41 + 277) >= 0xFFFDu )
     sub_D2783(v41, a2);
-  v58 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)(uintptr_t)(v41), *(_WORD *)(v41 + 277));
+  v58 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)v41, *(_WORD *)(v41 + 277));
   v3 = v41;
   *(_WORD *)(v41 + 291) = -1;
   v4 = *(_WORD *)(v3 + 277);
@@ -2623,7 +2623,7 @@ LABEL_99:
     if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
       RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
     RecalcPlayerTotals_E2710(&players_197F98[*v12]);
-    v13 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v41), *(_WORD *)(v41 + 277));   /* wave 182: result in al */
+    v13 = CanColonyBuild_E11BC((type_colony *)v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
 LABEL_25:
       *(_WORD *)(v41 + 277) = -1;
@@ -2631,7 +2631,7 @@ LABEL_25:
     {
       if ( v10 <= 0x2C )
       {
-        v14 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v41), 44);   /* wave 182: result in al */
+        v14 = CanColonyBuild_E11BC((type_colony *)v41, 44);   /* wave 182: result in al */
         if ( !v14 )
           RemoveBuildItemFromQueue_B206F((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361, 44);
       }

@@ -1872,7 +1872,7 @@ int sub_22D57( int a1)
     }
   }
   v1 = (int16_t)v30[(int16_t)sub_586D4(v30, v12) + 8];   /* wave 184: 22F12 mov ax, [var_18 + 2*r] */
-  if ( !v32 && *(_BYTE *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v1 + 2233) == 1 )
+  if ( !v32 && *(_BYTE *)((uint8_t*)players_197F98 + 3753 * v1 + 2233) == 1 )
     return -1;   /* wave 184: 22F3E */
   return v1;
 }

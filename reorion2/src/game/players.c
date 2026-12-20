@@ -105,7 +105,7 @@ LABEL_8:
     if ( a2 <= 0xAAu )
     {
 LABEL_23:
-      for ( i = (_BYTE *)(113 * numStars_19999A + (uint8_t*)stars_19306C); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)(uintptr_t)(i)) )
+      for ( i = (_BYTE *)(113 * numStars_19999A + (uint8_t*)stars_19306C); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)i) )
         i -= 113;
       goto LABEL_29;
     }
@@ -373,7 +373,7 @@ void sub_E45FF(int a1)
   {
     v5 -= 361;
     if ( *v5 == (_WORD)v2 && v5[6] )
-      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), -1);
+      DestroyColony_DCDAC((type_colony *)v5, -1);
   }
   v6 = 3953;
   while ( 1 )
@@ -527,7 +527,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
   v11 = 1 << a3;
   v10[56] |= v11;
   v10[51] |= v11;
-  UpdateStarSummary_E5296((type_star *)(uintptr_t)(v10));
+  UpdateStarSummary_E5296((type_star *)v10);
   v12 = v9 + (uint8_t*)stars_19306C;
   *(_BYTE *)(v12 + 55) = -1;
   v13 = *(char *)(a2 + v12 + 66);
@@ -1105,7 +1105,7 @@ void UpdateAllStarSummaries_E5408()
 {
   _BYTE *i; // edx
 
-  for ( i = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)(uintptr_t)(i)) )
+  for ( i = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)i) )
     i -= 113;
 }
 
@@ -1385,7 +1385,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   LOWORD(v4) = sub_EB192(a1);
   ServiceAudioTick_FE8BE(0, a2, a3, a4);
   v22 = 30000;
-  for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)(uintptr_t)(i), a4) )
+  for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)i, a4) )
     i -= 361;
   LOWORD(v6) = UpdatePlayerDriveSpeeds_10038C();
   RecalculateAllColonies_E2B31(0, (int)a4);
@@ -1578,13 +1578,13 @@ int sub_E5BE3(int a1, int a2, int a3)
     for ( v_k = 10; v_k > 0; )   /* E5C38: the five planet slots, +4Ah */
     {
       v_k -= 2;
-      v_pl = *(int16_t *)(intptr_t)((uint8_t*)stars_19306C + 113 * v_star + v_k + 74);
+      v_pl = *(int16_t *)((uint8_t*)stars_19306C + 113 * v_star + v_k + 74);
       if ( v_pl == -1 )
         continue;
-      v_col = *(int16_t *)(intptr_t)((uint8_t*)planets_1930D4 + 17 * v_pl);
+      v_col = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v_pl);
       if ( v_col == -1 )
         continue;
-      v_c = (char *)(intptr_t)((uint8_t*)colonies_192B18 + 361 * v_col);
+      v_c = (char *)((uint8_t*)colonies_192B18 + 361 * v_col);
       if ( (int16_t)*v_c == v62 )
         v_pairs[2 * v_i + 1] += (uint8_t)v_c[10];
     }

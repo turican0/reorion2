@@ -3573,7 +3573,7 @@ int sub_BD8F6( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 361 * a1;
-  v2 = GetCurrentBuildCost_E0F95((type_colony *)(uintptr_t)(v1 + (uint8_t*)colonies_192B18));
+  v2 = GetCurrentBuildCost_E0F95((type_colony *)(v1 + (uint8_t*)colonies_192B18));
   v3 = v1 + (uint8_t*)colonies_192B18;
   v4 = *(_WORD *)(v1 + (uint8_t*)colonies_192B18 + 293);
   if ( !v4 )

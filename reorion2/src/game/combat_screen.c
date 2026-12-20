@@ -1770,7 +1770,7 @@ LABEL_2FAD8:
   v_s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * curCombatUnit_1998F8);
   if ( word_1998DA > 0
     && v_s[32] < 8u
-    && *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s[32] + 40) == 100 )
+    && *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s[32] + 40) == 100 )
   {
     if ( word_1998DA != 1 )
     {
@@ -1804,7 +1804,7 @@ LABEL_2FAD8:
   }
   else
   {
-    v_b = *(uint8_t *)(intptr_t)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(intptr_t)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5);
+    v_b = *(uint8_t *)(intptr_t)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5);
     if ( !v_b )
     {
       sub_2EC55(v_x, v_y, 96, v_cx);   /* 2FF2B */
@@ -1822,7 +1822,7 @@ LABEL_2FAD8:
           v_w = 96;
         sub_13719F(v20, v10++, (int16_t)v_w);
       }
-      v_b = *(uint8_t *)(intptr_t)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)(intptr_t)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5);
+      v_b = *(uint8_t *)(intptr_t)((uint8_t*)planets_1930D4 + 17 * *(int16_t *)((uint8_t*)colonies_192B18 + 361 * combatColony_199878 + 2) + 5);
       v_y -= 7 - v_b;
       v_x -= 7 - v_b;
       FlicDraw_12A478(v_x, v_y, v20);
@@ -5925,7 +5925,7 @@ int sub_35D0D( int a1, int a2)
   else
     v_bx -= vC;
   if ( (g_orion150 ? v_s[31] != 0xFF : v_s[49] != 0) && v_s[32] < 8u )   /* 35DD2; 1.50 035DD4: byte +1Fh == -1 */
-    v18 = *(int8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2213);
+    v18 = *(int8_t *)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2213);
   return v_di + v10 + v14 + v_bx + v18;   /* 35DFA */
 }
 
@@ -6458,7 +6458,7 @@ int sub_366DD( int a1)
   v4 = word_17D170[4 * v_s[172]];   /* 36707 */
   v_si = (uint16_t)CombatUnitHasWorkingSystem_4B0D3((int16_t)a1, 5) ? 50 : 0;
   v_dx = sub_36266(v_s[32]);
-  v_ax = v_s[32] < 8u ? *(int8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2214) : 0;
+  v_ax = v_s[32] < 8u ? *(int8_t *)((uint8_t*)players_197F98 + 3753 * v_s[32] + 2214) : 0;
   return v4 + v_di + v_si + v_dx + v_ax;   /* 3676D */
 }
 
@@ -7304,11 +7304,11 @@ void sub_37308(int a1, int a2, int a3, int a4)
   }
   v_snd = PlaySoundEffect_147D7(67);   /* 37C6E */
   v_side = (int16_t)v_s1[32] == combatAttacker_1998AC ? word_192B12 : word_192B10;
-  if ( !v_side && v_s2[32] < 8u && *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) == 100 )
+  if ( !v_side && v_s2[32] < 8u && *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) == 100 )
     v_flag = 0;
   else if ( word_199900
          || v_s1[32] >= 8u
-         || *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )
+         || *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )
     v_flag = 1;
   else
     v_flag = 0;
@@ -7390,9 +7390,9 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
   strcat(v66s, (char *)v_s2);   /* 37F11: + the target ship name */
   if ( !g_orion150 )   /* 1.50 037F29: jmp loc_37FA7 */
   {
-  if ( v_s1[32] >= 8u || *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )
+  if ( v_s1[32] >= 8u || *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )
     *(int16_t *)&v_A[4] -= (int8_t)v_A[51];   /* 37F5B */
-  if ( v_s2[32] >= 8u || *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) != 100 )
+  if ( v_s2[32] >= 8u || *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) != 100 )
     *(int16_t *)&v_B[4] -= (int8_t)v_B[51];
   }
   sub_103C5B(0, (int)(intptr_t)&v62);   /* 37FA7 */
@@ -7416,11 +7416,11 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
   strcat(v2AA, vB6);   /* 38104: the same text again */
   strcat(v2AA, aX48X223);
   v_side = (int16_t)v_s2[32] == combatAttacker_1998AC ? word_192B10 : word_192B12;   /* 3813D */
-  if ( !v_side && v_s2[32] < 8u && *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) == 100 )
+  if ( !v_side && v_s2[32] < 8u && *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s2[32] + 40) == 100 )
     v_cx = 0;
   else if ( word_199900
          || v_s1[32] >= 8u
-         || *(uint8_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )   /* 381AB */
+         || *(uint8_t *)((uint8_t*)players_197F98 + 3753 * v_s1[32] + 40) != 100 )   /* 381AB */
     v_cx = 1;
   else
     v_cx = 0;

@@ -1012,7 +1012,7 @@ void sub_D0B08(char *a1)
   v18 = v14;
   while ( 1 )
   {
-    v4 = CanColonyBuild_E11BC((type_colony *)(uintptr_t)(v17), v3);   /* wave 182: result in al */
+    v4 = CanColonyBuild_E11BC((type_colony *)v17, v3);   /* wave 182: result in al */
     if ( v4 == 1 )
       v18[v3] = 1;
     if ( ++v3 >= 49 )

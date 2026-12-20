@@ -5787,8 +5787,8 @@ int sub_161336(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -5823,8 +5823,8 @@ int sub_161357(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -5857,8 +5857,8 @@ int sub_16137B(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -5899,8 +5899,8 @@ int sub_1613A7(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -5934,7 +5934,7 @@ int sub_1613D9(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -5975,8 +5975,8 @@ int sub_161405(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6009,8 +6009,8 @@ int16_t sub_161437(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6045,8 +6045,8 @@ int16_t sub_16145B(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6080,8 +6080,8 @@ int16_t sub_161482(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6119,8 +6119,8 @@ int16_t sub_1614B0(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6155,7 +6155,7 @@ int16_t sub_1614E4(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6193,8 +6193,8 @@ int16_t sub_161512(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6225,8 +6225,8 @@ int16_t sub_161546(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -6259,8 +6259,8 @@ int16_t sub_161562(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -6292,8 +6292,8 @@ int16_t sub_161581(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -6332,8 +6332,8 @@ int16_t sub_1615A2(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6366,7 +6366,7 @@ int16_t sub_1615C9(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -6405,8 +6405,8 @@ int16_t sub_1615EA(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6439,8 +6439,8 @@ int16_t sub_161611(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6475,8 +6475,8 @@ int16_t sub_161630(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6510,8 +6510,8 @@ int16_t sub_161652(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6549,8 +6549,8 @@ int16_t sub_161675(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6585,7 +6585,7 @@ int16_t sub_16169E(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6623,8 +6623,8 @@ int16_t sub_1616C1(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a2;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a1;
+  g_mixSrcAfter = (_BYTE *)a2;
+  g_mixDstAfter = a1;
   return result;
 }
 
@@ -6658,8 +6658,8 @@ int sub_1616EA(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6695,8 +6695,8 @@ int sub_161716(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6733,8 +6733,8 @@ int sub_161745(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6842,7 +6842,7 @@ int sub_1617BF(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -6887,8 +6887,8 @@ int sub_1617F9(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return result;
 }
 
@@ -6925,8 +6925,8 @@ int16_t sub_161839(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -6965,8 +6965,8 @@ int16_t sub_16186B(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7003,8 +7003,8 @@ int16_t sub_1618A0(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7045,8 +7045,8 @@ int16_t sub_1618DC(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7084,7 +7084,7 @@ int16_t sub_16191E(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7125,8 +7125,8 @@ int16_t sub_16195A(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7159,8 +7159,8 @@ int16_t sub_16199C(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -7195,8 +7195,8 @@ int16_t sub_1619C3(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -7232,8 +7232,8 @@ int16_t sub_1619ED(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -7276,8 +7276,8 @@ int16_t sub_161A1C(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return result;
 }
 
@@ -7314,7 +7314,7 @@ int16_t sub_161A51(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return result;
 }
 
@@ -7357,8 +7357,8 @@ int16_t sub_161A80(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return result;
 }
 
@@ -7395,8 +7395,8 @@ int16_t sub_161AB5(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7435,8 +7435,8 @@ int16_t sub_161AE2(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7473,8 +7473,8 @@ int16_t sub_161B12(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7515,8 +7515,8 @@ int16_t sub_161B43(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7554,7 +7554,7 @@ int16_t sub_161B7A(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7595,8 +7595,8 @@ int16_t sub_161BAB(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a3;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a2;
+  g_mixSrcAfter = (_BYTE *)a3;
+  g_mixDstAfter = a2;
   return result;
 }
 
@@ -7627,8 +7627,8 @@ char sub_161BE2(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7661,8 +7661,8 @@ char sub_161BFE(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7694,8 +7694,8 @@ char sub_161C24(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixSrcAfter = a4;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7730,8 +7730,8 @@ char sub_161C45(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -7764,7 +7764,7 @@ char sub_161C70(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7799,8 +7799,8 @@ char sub_161C91(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -7833,7 +7833,7 @@ char sub_161CBC(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7868,7 +7868,7 @@ char sub_161CDB(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7901,7 +7901,7 @@ char sub_161D04(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -7937,7 +7937,7 @@ char sub_161D26(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -7970,7 +7970,7 @@ char sub_161D52(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a4;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a3;
+  g_mixDstAfter = a3;
   return a1;
 }
 
@@ -8006,7 +8006,7 @@ char sub_161D74(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8039,8 +8039,8 @@ char sub_161DA0(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8075,8 +8075,8 @@ char sub_161DC7(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8112,8 +8112,8 @@ char sub_161DF8(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixSrcAfter = a5;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8152,8 +8152,8 @@ char sub_161E27(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a6;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a5;
+  g_mixSrcAfter = a6;
+  g_mixDstAfter = a5;
   return a1;
 }
 
@@ -8190,7 +8190,7 @@ char sub_161E60(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8229,8 +8229,8 @@ char sub_161E8F(
   // PORT (vlna 26 pokr. 51): posunuty zdroj (ESI) a cil (EDI) se v
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
-  g_mixSrcAfter = (_BYTE *)(uintptr_t)a6;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a5;
+  g_mixSrcAfter = a6;
+  g_mixDstAfter = a5;
   return a1;
 }
 
@@ -8267,7 +8267,7 @@ char sub_161EC8(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8306,7 +8306,7 @@ char sub_161EF5(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8343,7 +8343,7 @@ char sub_161F2C(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8383,7 +8383,7 @@ char sub_161F5C(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a6;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a5;
+  g_mixDstAfter = a5;
   return a1;
 }
 
@@ -8420,7 +8420,7 @@ char sub_161F96(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a5;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a4;
+  g_mixDstAfter = a4;
   return a1;
 }
 
@@ -8460,7 +8460,7 @@ char sub_161FC6(
   // originale VRACEJI v registrech (volajici hned za `call` dela
   // `mov eax, esi`), v portu chodi zpet pres tyto globaly.
   g_mixSrcAfter = (_BYTE *)(uintptr_t)a6;
-  g_mixDstAfter = (_DWORD *)(uintptr_t)a5;
+  g_mixDstAfter = a5;
   return a1;
 }
 

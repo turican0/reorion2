@@ -1076,7 +1076,7 @@ void sub_83741( int a1)
   sub_79DEA(currentPlayer_19999C, v1);   /* vlna 148: asm eax=currentPlayer_19999C, edx=index hvezdy */
   sub_79D68(currentPlayer_19999C, v1);
   v25 = 3753 * currentPlayer_19999C;
-  v40 = sub_79CF9((type_player *)(uintptr_t)(v25 + (uint8_t*)players_197F98), &stars_19306C[v1]);
+  v40 = sub_79CF9((type_player *)(v25 + (uint8_t*)players_197F98), &stars_19306C[v1]);
   v6 = &stars_19306C[v1];
   /* vlna 146: asm `call sub_79D50` + `mov [ebp+var_C], al` - navratova
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */

@@ -1927,7 +1927,7 @@ LABEL_3:
       while ( v10 < numPlayers_199998 )
       {
         v11 = 3753 * v10;
-        if ( (uint8_t)sub_79CF9((type_player *)(uintptr_t)(v11 + (uint8_t*)players_197F98), &stars_19306C[v25]) )
+        if ( (uint8_t)sub_79CF9((type_player *)(v11 + (uint8_t*)players_197F98), &stars_19306C[v25]) )
         {
           v12 = (char *)v28 - 1;   /* vlna 124: cil je sousedni buffer v28, ne &v27 */
           do

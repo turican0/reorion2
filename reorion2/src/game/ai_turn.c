@@ -521,7 +521,7 @@ LABEL_50:
                 if ( v54 <= 0 )
                   break;
                 v50 = 361 * v120[v48];
-                v54 = IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)(v50 + (uint8_t*)colonies_192B18));
+                v54 = IsColonyBlockaded_DF8C1((type_colony *)(v50 + (uint8_t*)colonies_192B18));
                 if ( !(_BYTE)v54 )
                 {
                   v49 = 361 * v120[v48] + (uint8_t*)colonies_192B18;
@@ -4211,7 +4211,7 @@ void sub_D652C(uint8_t *a1)
   v3 = (char *)v2;
   while ( 1 )
   {
-    RecalculateColony_E1D59((type_colony *)(uintptr_t)(v3));
+    RecalculateColony_E1D59((type_colony *)v3);
     if ( a1[4] >= a1[6]
       || a1[2] >= v5
       && 2 * (int16_t)v2->netIndustry >= v2->indConsPrisoners

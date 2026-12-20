@@ -3217,7 +3217,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
     LoadLbxMessage_249F9(aJimtext2Lbx, 53, &v1FC[40 * v_di], 40);
     ++v_di;
   }
-  if ( *(int *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v200 + 50) > 100 )   /* 1BE32 */
+  if ( *(int *)((uint8_t*)players_197F98 + 3753 * v200 + 50) > 100 )   /* 1BE32 */
   {
     v1C = v_di;
     LoadLbxMessage_249F9(aJimtext2Lbx, 64, &v1FC[40 * v_di], 40);
@@ -3237,7 +3237,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
     v8 = v_r;
     if ( (int16_t)v_r != -1 )
     {
-      sprintf(v1FC, "  %s", (char *)(intptr_t)((uint8_t*)stars_19306C + 113 * (int16_t)v_r));
+      sprintf(v1FC, "  %s", (char *)((uint8_t*)stars_19306C + 113 * (int16_t)v_r));
       if ( gameMode_199F3A == 1 )   /* 1BF26 hot seat */
       {
         OpenDiplomatAnimation_1B881(v204);
@@ -3256,7 +3256,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A192 = (int16_t)v_r;   /* 1BFB2 mov word_192192, dx */
         word_19A194 = 1007;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         ShowWaitingForPlayer_1F34B(v204);
         word_19A196 = -1;
         do
@@ -3300,7 +3300,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         word_19A192 = (int16_t)v10;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1008;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         word_19A196 = -1;
         ShowWaitingForPlayer_1F34B(v204);
         do
@@ -3345,7 +3345,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
         byte_19A191 = (char)v204;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1013;
-        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)(intptr_t)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
+        ServiceAudioTick_FE8BE(NetSendMessage_F6816(*(int16_t *)((uint8_t*)players_197F98 + 3753 * v204 + 43), 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         word_19A196 = -1;
         ShowWaitingForPlayer_1F34B(v204);
         do
