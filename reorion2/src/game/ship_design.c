@@ -1688,7 +1688,7 @@ void DesignComputerPopup_668FD(int a1, int a2)
   SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
   EnableClipping_12B634();
   v16 = v15 + 55;
-  SetFontStyle_120BB5(4, (int)v25);
+  SetFontStyle_120BB5(4, v25);
   CopyHString_8F6DF(0x29u, v22);
   CopyHString_8F6DF(0x2Au, v21);
   CopyHString_8F6DF(0x2Bu, v20);
@@ -1757,7 +1757,7 @@ void DesignComputerPopup_668FD(int a1, int a2)
     {
       v5 = v26;
     }
-    SetFontStyle_120BB5(3, (int)v5);
+    SetFontStyle_120BB5(3, v5);
     v32 = v17 + 14;
     if ( word_18B0E0[v1] )
     {
@@ -1854,7 +1854,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   v33[1] = 983050;
   v34 = *(_WORD *)((char *)&dword_649E0[1] + 3);
   qmemcpy(v35, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v35));
-  SetFontStyle_120BB5(3, (int)v35);
+  SetFontStyle_120BB5(3, v35);
   v0 = GetHString_7A990(0x2Eu);
   Print_1212B3(v29 + 28, v28 + 3, (int)v0);
   v1 = GetHString_7A990(0x2Fu);
@@ -1913,7 +1913,7 @@ LABEL_14:
     if ( word_19B97C == (_WORD)v46 && (int16_t)v47 > -1 && shipDesignState_1927A8->unknown250[(int16_t)v47] )
     {
       qmemcpy(v38, BuildColorRamp_8E5C5(2u, 85, 88), sizeof(v38));
-      SetFontStyle_120BB5(2, (int)v38);
+      SetFontStyle_120BB5(2, v38);
       sub_8F7DF(mapAnimFrame_19995E);
     }
     else
@@ -1943,7 +1943,7 @@ LABEL_14:
         v16 = v37;
       }
       qmemcpy(v14, v15, 8u);
-      SetFontStyle_120BB5(2, (int)v16);
+      SetFontStyle_120BB5(2, v16);
     }
     sprintf(v31, "%d", v39);
     sprintf(v32, "%d", v40);
@@ -2002,7 +2002,7 @@ LABEL_14:
     {
       strcpy(v30, (char *)dword_18B130[(int16_t)v48]);
       GetFontCurrentColors_8F625((int)v38);
-      SetFontStyle_120BB5(2, (int)v38);
+      SetFontStyle_120BB5(2, v38);
       v24 = (int16_t)v43;
       SetFontCharSpacing_120E8C(1);
       Print_1212B3(v41, v24, (int)v30);
@@ -2109,7 +2109,7 @@ void DesignShieldPopup_67312(int a1, int a2)
   SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
   EnableClipping_12B634();
   v16 = v15 + 55;
-  SetFontStyle_120BB5(4, (int)v23);
+  SetFontStyle_120BB5(4, v23);
   v19 = v18 + 20;
   CopyHString_8F6DF(0x34u, v21);
   CopyHString_8F6DF(0x35u, v20);
@@ -2160,7 +2160,7 @@ void DesignShieldPopup_67312(int a1, int a2)
     {
       v5 = v24;
     }
-    SetFontStyle_120BB5(3, (int)v5);
+    SetFontStyle_120BB5(3, v5);
     v6 = 2 * v1;
     v28 = v17 + 14;
     if ( *(int16_t *)((char *)word_18B0E0 + v6) )
@@ -2251,7 +2251,7 @@ void DesignSpecialPopup_6767F(int a1, int a2)
   v19 = a2;
   v20 = a2;   /* wave 184: eax/edx spilled by push after enter */
   qmemcpy(v27, BuildColorRamp_8E5C5(4u, 85, 92), sizeof(v27));
-  SetFontStyle_120BB5(4, (int)v27);
+  SetFontStyle_120BB5(4, v27);
   v0 = GetHString_7A990(0x37u);
   Print_1212B3(v21 + 68, v19 + 70, (int)v0);
   v1 = GetHString_7A990(0x30u);
@@ -2312,19 +2312,19 @@ void DesignSpecialPopup_6767F(int a1, int a2)
             && ((uint32_t)shipDesignState_1927A8->unknown237 + v11 > (uint32_t)shipDesignState_1927A8->unknown233
              || (v12 = sub_68613(word_18B0E0[(int16_t)v42], &v32))) )
           {
-            SetFontStyle_120BB5((int16_t)v41, (int)v29);
+            SetFontStyle_120BB5((int16_t)v41, v29);
             v13 = 0;
           }
           else
           {
-            SetFontStyle_120BB5((int16_t)v41, (int)v26);
+            SetFontStyle_120BB5((int16_t)v41, v26);
             v13 = 1;
           }
           if ( word_19B97C == (_WORD)v40 && v13 )
           {
             qmemcpy(v28, BuildColorRamp_8E5C5(2u, 85, 88), sizeof(v28));
             v4 = v28;
-            SetFontStyle_120BB5((int16_t)v41, (int)v28);
+            SetFontStyle_120BB5((int16_t)v41, v28);
             sub_8F7DF(mapAnimFrame_19995E);
           }
           if ( (_WORD)v42 )
@@ -2339,7 +2339,7 @@ void DesignSpecialPopup_6767F(int a1, int a2)
             PrintRight_1210B7(v34, v17, (int)v24);
             PrintRight_1210B7(v35, v17, (int)v25);
             GetFontCurrentColors_8F625((int)v28);
-            SetFontStyle_120BB5((int16_t)v41, (int)v28);
+            SetFontStyle_120BB5((int16_t)v41, v28);
             SetFontCharSpacing_120E8C(1);
             Print_1212B3(v36, v17, (int)v22);
             ResetFontCharSpacing_8FE2E();
@@ -4197,7 +4197,7 @@ unsigned int sub_69E62()
   word_199866 = (uint16_t)AddButtonField_1151B0(17, 82, (int)&byte_1791EB, (_WORD *)dword_192810, &byte_1791EB, 40);
   word_199852 = (uint16_t)AddButtonField_1151B0(94, 82, (int)&byte_1791EB, (_WORD *)dword_1927D0, &byte_1791EB, 40);
   CopyColorRamp_8F6F8(4u, 85, 89, v22);
-  SetFontStyle_120BB5(4, (int)v22);
+  SetFontStyle_120BB5(4, v22);
   v21 = shipDesignState_1927A8;
   v18 = GetFontHeight_122259() + 2;
   v19 = GetFontHeight_122259();
@@ -6674,10 +6674,10 @@ void DrawDesignInfo_6D29C()
     v67[v1] += 2;
   }
   while ( (int16_t)v0 < 8 );
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(236, 56, *(int *)((char *)&off_17FE70 + 46 * shipDesignState_1927A8->unknown27));
-  SetFontStyle_120BB5(2, (int)v70);
+  SetFontStyle_120BB5(2, v70);
   SetFontCharSpacing_120E8C(1);
   v62 = (char *)driveSpeedTable_17FE9C[23 * shipDesignState_1927A8->unknown27];
   v2 = GetHString_7A990(0x17Eu);
@@ -6687,10 +6687,10 @@ void DrawDesignInfo_6D29C()
   v3 = GetHString_7A990(0x54u);
   sprintf(v65, v3, (int)(intptr_t)v62);
   Print_1212B3(251, 86, (int)v65);
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(236, 107, *(int *)((char *)&off_17F638 + 15 * shipDesignState_1927A8->unknown49));
-  SetFontStyle_120BB5(2, (int)v70);
+  SetFontStyle_120BB5(2, v70);
   SetFontCharSpacing_120E8C(1);
   v4 = currentPlayer_19999C;
   v5 = DesignHasSpecial_6B7FF(((int)(intptr_t)shipDesignState_1927A8), 27);
@@ -6702,7 +6702,7 @@ void DrawDesignInfo_6D29C()
   v7 = GetHString_7A990(0x56u);
   sprintf(v65, v7, (int)(intptr_t)v62);
   Print_1212B3(251, 137, (int)v65);
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   SetFontCharSpacing_120E8C(1);
   if ( word_1999BC == word_19B9B4 )
     sub_6E240(3, 1);
@@ -6711,7 +6711,7 @@ void DrawDesignInfo_6D29C()
     strcpy(v65, ((char *)(intptr_t)*(int *)((char *)&off_17F6A1 + 59 * shipDesignState_1927A8->unknown17)));
     Print_1212B3(437, 56, (int)v65);
     GetStringWidth_12066F((int)v65);
-    SetFontStyle_120BB5(2, (int)v70);
+    SetFontStyle_120BB5(2, v70);
     LOWORD(v11) = SetFontCharSpacing_120E8C(1);
     v62 = (char *)(int16_t)sub_6E3D3(v11, (int)v70, (int)v65);
     v12 = GetHString_7A990(0x59u);
@@ -6734,19 +6734,19 @@ void DrawDesignInfo_6D29C()
   {
     v8 = GetHString_7A990(0x36u);
     Print_1212B3(437, 56, (int)v8);
-    SetFontStyle_120BB5(2, (int)v70);
+    SetFontStyle_120BB5(2, v70);
     v11 = SetFontCharSpacing_120E8C(1);   /* 6D5D7 */
     v9 = GetHString_7A990(0x57u);
     Print_1212B3(453, 71, (int)v9);
     v10 = GetHString_7A990(0x58u);
   }
   Print_1212B3(453, 85, (int)v10);
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   SetFontCharSpacing_120E8C(1);
   if ( word_1999BC == word_19B9B2 )
     sub_6E240(3, 1);
   Print_1212B3(437, 97, *(int *)((char *)&off_17FDEC + 22 * shipDesignState_1927A8->unknown43));
-  SetFontStyle_120BB5(2, (int)v70);
+  SetFontStyle_120BB5(2, v70);
   SetFontCharSpacing_120E8C(1);
   v62 = (char *)word_17FE00[11 * shipDesignState_1927A8->unknown43];
   {
@@ -6758,7 +6758,7 @@ void DrawDesignInfo_6D29C()
     sprintf(v65, v16, v);
   }
   Print_1212B3(453, 112, (int)v65);
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   SetFontCharSpacing_120E8C(1);
   v17 = GetHString_7A990(0x5Cu);
   Print_1212B3(437, 125, (int)v17);
@@ -6782,7 +6782,7 @@ void DrawDesignInfo_6D29C()
   SetWindow_128AB6(16, 155, 626, 284);
   EnableClipping_12B634();
   v77 = 19;
-  SetFontStyle_120BB5(3, (int)v71);
+  SetFontStyle_120BB5(3, v71);
   LODWORD(v20) = GetHString_7A990(0x5Eu);
   v82 = 13;
   Print_1212B3(83, 156, v20);
@@ -6799,7 +6799,7 @@ void DrawDesignInfo_6D29C()
   v87 = 0;
   Print_1212B3(479, 156, v20);
   v79 = 0;
-  v21 = SetFontStyle_120BB5(2, (int)v70);
+  v21 = SetFontStyle_120BB5(2, v70);
   while ( 1 )
   {
     LOWORD(v21) = (uint8_t)byte_199EF5;
@@ -6815,7 +6815,7 @@ void DrawDesignInfo_6D29C()
     }
     else
     {
-      v21 = SetFontStyle_120BB5(2, (int)v70);
+      v21 = SetFontStyle_120BB5(2, v70);
     }
     v22 = 2 * (int16_t)v84;
     if ( *(int16_t *)((uint8_t*)shipDesignState_1927A8 + v22 + 53) > 0 )
@@ -6908,7 +6908,7 @@ void DrawDesignInfo_6D29C()
           v81 = (127 - (int16_t)v82 * (uint8_t)byte_199EED) / 2 - 14 + (int16_t)v81;
         if ( sub_6E571() )
         {
-          SetFontStyle_120BB5(2, (int)v70);
+          SetFontStyle_120BB5(2, v70);
           sub_6E240(2, 2);
           v41 = 383;
         }
@@ -6917,7 +6917,7 @@ void DrawDesignInfo_6D29C()
           v42 = BuildColorRamp_8E5C5(2u, 73, 77);
           v62 = v73;
           qmemcpy(v73, v42, sizeof(v73));
-          SetFontStyle_120BB5(2, (int)v73);
+          SetFontStyle_120BB5(2, v73);
           sub_6E240(2, 2);
           if ( dword_19B9A4 > 0 )
             v41 = 24;
@@ -6932,7 +6932,7 @@ void DrawDesignInfo_6D29C()
       SetWindow_128AB6(17, 305, 626, 432);
       EnableClipping_12B634();
       v85 = 13;
-      SetFontStyle_120BB5(3, (int)v71);
+      SetFontStyle_120BB5(3, v71);
       v44 = GetHString_7A990(0x62u);
       v83 = 320;
       Print_1212B3(30, 306, (int)v44);
@@ -6940,13 +6940,13 @@ void DrawDesignInfo_6D29C()
       v86 = 0;
       Print_1212B3(280, 306, (int)v45);
       v46 = 0;
-      SetFontStyle_120BB5(2, (int)v70);
+      SetFontStyle_120BB5(2, v70);
       while ( 1 )
       {
         v47 = v46 + (uint8_t)byte_199EF4;
         if ( word_1999BC == v46 + 2000 && shipDesignState_1927A8->unknown181[v47] > 0 )
         {
-          SetFontStyle_120BB5(2, (int)v70);
+          SetFontStyle_120BB5(2, v70);
           sub_6E240(2, 2);
         }
         else if ( word_1999BC == v46 + 2000 && shipDesignState_1927A8->unknown181[v47] <= 0 )
@@ -6955,7 +6955,7 @@ void DrawDesignInfo_6D29C()
         }
         else
         {
-          SetFontStyle_120BB5(2, (int)v70);
+          SetFontStyle_120BB5(2, v70);
         }
         v48 = 2 * v47;
         if ( *(int16_t *)((uint8_t*)shipDesignState_1927A8 + v48 + 181) > 0 )
@@ -6975,7 +6975,7 @@ void DrawDesignInfo_6D29C()
             v51 = sub_6E42E();   /* 6DE9D test al, al */
             if ( v51 )
             {
-              SetFontStyle_120BB5(2, (int)v70);
+              SetFontStyle_120BB5(2, v70);
               sub_6E240(2, 2);
               v52 = 384;
             }
@@ -6984,7 +6984,7 @@ void DrawDesignInfo_6D29C()
               v53 = BuildColorRamp_8E5C5(2u, 73, 78);
               v62 = v74;
               qmemcpy(v74, v53, sizeof(v74));
-              SetFontStyle_120BB5(2, (int)v74);
+              SetFontStyle_120BB5(2, v74);
               sub_6E240(2, 2);
               if ( dword_19B9A4 > 0 )
                 v52 = 25;
@@ -6998,13 +6998,13 @@ void DrawDesignInfo_6D29C()
           ResetWindow_128BE7();
           v55 = (int16_t *)sub_58697(currentPlayer_19999C, (uint16_t)shipDesignState_1927A8->unknown231);
           FlicDraw_12A478((54 - *v55) / 2 + 39, (58 - v55[1]) / 2 + 58, (int)v55);
-          SetFontStyle_120BB5(3, (int)v71);
+          SetFontStyle_120BB5(3, v71);
           GetFontHeight_122259();
           v56 = GetHString_7A990(0x30u);
           Print_1212B3(25, 129, (int)v56);
           PrintNumberRight_121153(106, 129, (uint32_t)shipDesignState_1927A8->unknown233, (int)v69);
           CopyColorRamp_8F6F8(4u, 85, 89, v69);
-          SetFontStyle_120BB5(4, (int)v69);
+          SetFontStyle_120BB5(4, v69);
           v57 = (24 - GetFontHeight_122259()) / 2 + 444;
           v58 = GetHString_7A990(0x185u);
           Print_1212B3(24, v57, (int)v58);
@@ -7153,7 +7153,7 @@ int16_t sub_6E240( int a1, int a2)
     v7 = i;
     v9[v7] = v6;
   }
-  SetFontStyle_120BB5(a1, (int)v9);
+  SetFontStyle_120BB5(a1, v9);
   SetFontCharSpacing_120E8C(a2);
   mapAnimFrame_19995E += byte_19B995;
   result = -byte_19B995;

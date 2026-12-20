@@ -128,7 +128,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     byte_199F34 = 0x75;                       // 0101DF
     PortDebug_Checkpoint("tail.before_8E5C5", 0);
     resBuf = (_BYTE *)BuildColorRamp_8E5C5(4, 0xD3, 0xDC);   // 0101E6 (eax=4; edx=0xD3, ebx=0xDC set at 0x101C3 before sub_124B65) - colour ramp
-    SetFontStyle_120BB5(4, (int)resBuf);               // 0101F9 (cte 8 bajtu z bufferu)
+    SetFontStyle_120BB5(4, resBuf);               // 0101F9 (cte 8 bajtu z bufferu)
     SetPageOff_124D41();                             // 0101FE
     PortDebug_Checkpoint("tail.before_switch1", (uint8_t)language_199CAE);
 

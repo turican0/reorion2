@@ -77,7 +77,7 @@ char sub_922C2( int a1, int a2, int a3, int a4, char *a5)
   a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* edx spilled to var_24 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  SetFontStyle_120BB5(3, (int)v27);
+  SetFontStyle_120BB5(3, v27);
   v5 = GetStringWidth_12066F(113 * a3 + (uint8_t*)stars_19306C);
   v6 = GetStringWidth_12066F((int)aWwwwwww);
   // PORT (vlna 88): asm `call sub_92457 / mov edx, eax` - `v7` je navratova
@@ -2843,7 +2843,7 @@ LABEL_8:
     strcpy(v28, v29);
     v26 = (int)v32;
     qmemcpy(v32, BuildColorRamp_8E5C5(4u, 76, 79), sizeof(v32));
-    SetFontStyleOutline_120D79(4, (int)v32);
+    SetFontStyleOutline_120D79(4, v32);
     PrintCentered_1210FD(v43 + 102, v41 + 5, (int)v28);
   }
   else
@@ -2864,7 +2864,7 @@ LABEL_8:
     }
     while ( (int16_t)v8 < 8 );
     SetFontColors3_120F07((int)v31);
-    SetFontStyleOutline_120D79(v40, (int)v32);
+    SetFontStyleOutline_120D79(v40, v32);
     SetFontCharSpacing_120E8C(v34);
     GetPlayerName_784A0(v5, v29);
     v11 = GetHString_7A990(0x131u);
@@ -2957,7 +2957,7 @@ LABEL_8:
     if ( v25 > (int16_t)v39 )
     {
       SetFontColors3_120F07((int)v31);
-      SetFontStyleOutline_120D79(v40 - 1, (int)v32);
+      SetFontStyleOutline_120D79(v40 - 1, v32);
     }
     PrintWrappedCenteredV_C5F14((int16_t)v43, (int16_t)v41, v42, (uint16_t)(v39 + 1), (int)v27);
   }
@@ -3089,7 +3089,7 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
   {
     v14 = FormatLeaderTitle_97588(v78, 0);
     sprintf(v50, "%s", (char *)v14);
-    SetFontStyleOutline_120D79(3, (int)v54);
+    SetFontStyleOutline_120D79(3, v54);
     SetFontCharSpacing_120E8C(1);
     v15 = GetStringWidth_12066F((int)v50);
     Print_1212B3(v72 + (160 - v15) / 2 + 22, v79, (int)v50);
@@ -3097,7 +3097,7 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
   if ( currentScreen_199A08 == 29 && !byte_19C542 )
   {
     v54[0] = 59;
-    SetFontStyle_120BB5(0, (int)v54);
+    SetFontStyle_120BB5(0, v54);
     if ( (_WORD)v58 == 4 )
     {
       v16 = GetHString_7A990(0x108u);
@@ -3136,7 +3136,7 @@ _BOOL1 DrawLeaderEntry_95BAA( int a1,
   switch ( (_WORD)v58 )
   {
     case 0:
-      SetFontStyle_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, v54);
       v26 = 267;
 LABEL_23:
       v27 = (type_star *)(GetHString_7A990(v26));
@@ -3144,11 +3144,11 @@ LABEL_24:
       strcpy(v51, ((char *)v27));
       break;
     case 2:
-      SetFontStyle_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, v54);
       v26 = 268;
       goto LABEL_23;
     case 1:
-      SetFontStyle_120BB5(2, (int)v54);
+      SetFontStyle_120BB5(2, v54);
       if ( !(_WORD)v75 && (int16_t)v80 > -1 )
       {
         v27 = (type_star *)((char *)(129 * (int16_t)v80 + (uint8_t*)ships_197F9C));
@@ -3201,7 +3201,7 @@ LABEL_48:
   v51[0] = 0;
   if ( (int16_t)v64 > 0 && (_WORD)v58 == 1 )
     DrawLeaderEta_956E2(v78, a5, a6, a7);
-  SetFontStyleOutline_120D79(v62, (int)v54);
+  SetFontStyleOutline_120D79(v62, v54);
   SetFontCharSpacing_120E8C(v74);
   if ( currentScreen_199A08 == 29 && !byte_19C542 )
     v79 += 16;

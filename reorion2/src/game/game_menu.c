@@ -192,7 +192,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           v48 = v19 + 29;
           v24 = word_19983A + 24 + v50;
           v25 = (int16_t)v53;
-          SetFontStyle_120BB5((int16_t)v55, (int)v42);
+          SetFontStyle_120BB5((int16_t)v55, v42);
           if ( dword_19C038->unknown170[v25] == 2 )
             strcpy(&saveSlotInfo_199699[v25 + 1], "* INVALID *");
           v26 = (int16_t)v53;
@@ -2179,7 +2179,7 @@ void DrawGameSettingsScreen_7FA28()
   }
   if ( !byte_19C062 )
     FlicDraw_12A478(word_19983C, word_19983A, (uint32_t)dword_19C044->unknown32);
-  SetFontStyleOutline_120D79(2, (int)v75);
+  SetFontStyleOutline_120D79(2, v75);
   v0 = v75[0];
   v1 = 0;
   SetFontEffectColors_120DED(0, v75[0]);
@@ -3275,7 +3275,7 @@ void sub_81147()
         qmemcpy(v10, v8, sizeof(v10));
       }
       SetFontEffectColors_120DED(253, 253);
-      SetFontStyleOutline_120D79(word_19C094, (int)v10);
+      SetFontStyleOutline_120D79(word_19C094, v10);
       SetFontCharSpacing_120E8C((uint8_t)byte_19C09E);
       CreateBlankPicture_12D8F5(289, 14, dword_19C070);
       sub_80C8A(v15, dword_19C070);
@@ -3405,7 +3405,7 @@ LABEL_16:
   if ( byte_19C09D )
     sub_81147();
   qmemcpy(v6, BuildColorRamp_8E5C5(1u, 210, 215), sizeof(v6));
-  SetFontStyle_120BB5(1, (int)v6);
+  SetFontStyle_120BB5(1, v6);
   v5 = GetFontHeight_122259();
   Hook150_1EE553(517, 443 - (v5 + 1), (int)aVersion150);   /* 1.50 081521 */
   // PORT (vlna 26 pokr. 52): `locret_810C0` je SDILENY EPILOG PlayMainMenuAnimation_80DB4

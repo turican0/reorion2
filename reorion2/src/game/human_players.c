@@ -76,7 +76,7 @@ int16_t DrawHumanPlayersScreen_626D6()
   qmemcpy(v10, BuildColorRamp_8E5C5(1u, 154, 159), sizeof(v10));
   v2 = v14;
   v3 = v13;
-  SetFontStyleShadow_120CCB(1, (int)v10);
+  SetFontStyleShadow_120CCB(1, v10);
   v4 = 0;
   v5 = v2 + 14;
   for ( i = v3 + 70; ; i += 9 )
@@ -90,7 +90,7 @@ int16_t DrawHumanPlayersScreen_626D6()
       v7 = v11;
     else
       v7 = v10;
-    SetFontStyleShadow_120CCB(1, (int)v7);
+    SetFontStyleShadow_120CCB(1, v7);
     PrintNumber_12102B((int16_t)v15, (int16_t)v12, (int16_t)v4 + 1, v4);
     ++v4;
   }

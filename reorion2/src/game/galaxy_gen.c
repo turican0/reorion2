@@ -87,7 +87,7 @@ char sub_7AD13(int a1, int a2)
     }
     else
     {
-      SetFontStyle_120BB5(4, (int)v32);
+      SetFontStyle_120BB5(4, v32);
       v27 = (int16_t *)dword_19C2E4;
       v8 = GetStringWidth_12066F((int)byte_19C2F4);
       v9 = (int16_t)dword_19BFD8;
@@ -808,7 +808,7 @@ int GenerateGalaxy_7B8CD()
     v12 = word_19C2F0;
     if ( word_19C2F0 < dword_19BFD8 )
     {
-      SetFontStyle_120BB5(4, (int)v27);
+      SetFontStyle_120BB5(4, v27);
       v23 = (int16_t *)dword_19C2E4;
       v13 = GetStringWidth_12066F((int)byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
@@ -820,7 +820,7 @@ int GenerateGalaxy_7B8CD()
     sub_7B020(v1, v11, v2, (int16_t *)v1);
     if ( word_19C2F0 < dword_19BFD8 )
     {
-      SetFontStyle_120BB5(4, (int)v27);
+      SetFontStyle_120BB5(4, v27);
       v24 = (int16_t *)dword_19C2E4;
       v15 = GetStringWidth_12066F((int)byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
@@ -848,7 +848,7 @@ int GenerateGalaxy_7B8CD()
   for ( k = 0; k < numPlayers_199998; ++k )
     stars_19306C[(int16_t)v26[k]].owner = k;
   SetupHomeSystems_7C4AF();
-  SetFontStyle_120BB5(4, (int)v27);
+  SetFontStyle_120BB5(4, v27);
   v25 = (int16_t *)dword_19C2E4;
   v20 = GetStringWidth_12066F((int)byte_19C2F4);
   v21 = (int16_t)dword_19BFD8;
@@ -1588,7 +1588,7 @@ void PlaceHomeWorlds_7C78E()
   CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
   word_19C2F0 = 0;
   strcpy(byte_19C2F4, GetHString_7A990(0xA1u));
-  sub_120DB3(4, (int)v4);
+  sub_120DB3(4, v4);
   SetFontEffectColors_120DED(2, 1);
   PrintToBitmap_122A6E(0, 0, (int)byte_19C2F4, dword_19C2E4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7BF57 je epilog funkce */

@@ -2241,7 +2241,7 @@ void DrawAudienceRequest_853D3()
   DrawMainMapArea_8440E();
   FlicDraw_12A478(v7, v0 / 2 + 21, dword_1975CC);
   CopyColorRamp_8F6F8(4u, (uint8_t)byte_10010[v3], v8 + 3, v6);
-  SetFontStyle_120BB5(4, (int)v6);
+  SetFontStyle_120BB5(4, v6);
   v4 = (uint8_t*)&players_197F98[v2];
   v5 = GetHString_7A990(0xDBu);
   sprintf(&textBuffer_18FF78, v5, v4 + 1, v4 + 21);
@@ -2712,7 +2712,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
             v18[i] = 16;
         }
       }
-      SetFontStyle_120BB5((int16_t)v23, (int)v18);
+      SetFontStyle_120BB5((int16_t)v23, v18);
     }
     else
     {
@@ -2752,7 +2752,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
             v18[j] = 16;
         }
       }
-      SetFontStyle_120BB5((int16_t)v22, (int)v18);
+      SetFontStyle_120BB5((int16_t)v22, v18);
       v16 = v19;
       strcpy(v19, (char *)((uint8_t*)stars_19306C + 113 * v17));
       if ( v24 )
@@ -3863,7 +3863,7 @@ int sub_87768( int a1, int a2, int a3, int a4)
     v14 = sub_7A440();
     GetFontCurrentColors_8F625((int)v28);
     SetFontEffectColors_120DED(2, 1);
-    SetFontStyleOutline_120D79(v14, (int)v28);
+    SetFontStyleOutline_120D79(v14, v28);
     SetFontCharSpacing_120E8C(1);
     v33 = GetStringWidth_12066F(v31);
     v15 = v9 - (int16_t)v33 / 2;
@@ -3964,7 +3964,7 @@ void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
     v6 = GetPlayerNameStr_78477(v4);
     sprintf(v9, "%s (%s)", (char *)((uint8_t*)stars_19306C + 113 * selectedStar_199960), (char *)v6);
   }
-  SetFontStyle_120BB5(2, (int)v10);
+  SetFontStyle_120BB5(2, v10);
   /* wave 184: 87AF4 jmp 854B5 - si/di = word_193000 + word_193010 / word_193002 + word_193012 */
   Print_1212B3((int16_t)(word_192FDC[18] + word_192FDC[26] + 15),
              (int16_t)(word_192FFC + (int16_t)(word_192FDC[19] + word_192FDC[27]) - 25), (int)v9);
@@ -4133,7 +4133,7 @@ void sub_87BAE()
   v0 = 46;
   if ( language_199CAE == 1 || language_199CAE == 2 )
     v0 = 44;
-  SetFontStyle_120BB5(0, (int)v79a);
+  SetFontStyle_120BB5(0, v79a);
   GetFontHeight_122259();
   sprintf(v76, "%d%c%d", stardate_192FD8 / 10, v0, stardate_192FD8 % 10);
   FitFontToWidth_8FDA1((int)v76, (int)v82, v101, v103, -1, v102, 1);
@@ -4141,12 +4141,12 @@ void sub_87BAE()
   v86 = v1;
   qmemcpy(v82, BuildColorRamp_8E5C5(v1, 14, 23), sizeof(v82));
   SetFontEffectColors_120DED(2, 1);
-  SetFontStyleOutline_120D79(v86, (int)v82);
+  SetFontStyleOutline_120D79(v86, v82);
   PrintCentered_1210FD(v104 + (int16_t)v100 / 2, v110 + 1, (int)v76);
   if ( Hook150_1E4D9E() )   /* 1.50 87CEC */
   {
     CopyColorRamp_8F6F8(3u, 73, 76, (char *)v79a);
-    SetFontStyle_120BB5(3, (int)v79a);
+    SetFontStyle_120BB5(3, v79a);
     sub_8F7DF(5 * (uint8_t)byte_199F07 / 9);
     strcpy(v78, GetHString_7A990(0xE0u));
     v2 = (int16_t)(526 - GetStringWidth_12066F((int)v78));
@@ -4212,14 +4212,14 @@ void sub_87BAE()
   CopyColorRamp_8F6F8(v15, 14, v112, v81);
   if ( players_197F98[currentPlayer_19999C].surplusBc >= 0 )
   {
-    SetFontStyleOutline_120D79(v15, (int)v81);
+    SetFontStyleOutline_120D79(v15, v81);
     SetFontEffectColors_120DED(2, 1);
     SetFontCharSpacing_120E8C(v16);
   }
   else
   {
     SetFontEffectColors_120DED(73, 73);
-    SetFontStyleOutline_120D79(v15, (int)v79a);
+    SetFontStyleOutline_120D79(v15, v79a);
     SetFontCharSpacing_120E8C(v16);
     sub_8F7DF(4 * (uint8_t)byte_199F07 / 7);
   }
@@ -4253,13 +4253,13 @@ void sub_87BAE()
   v106 = GetStringWidth_12066F((int)v77) + v25;
   if ( v19 >= 0 )
   {
-    SetFontStyleOutline_120D79(v21, (int)v81);
+    SetFontStyleOutline_120D79(v21, v81);
     SetFontEffectColors_120DED(2, 1);
     SetFontCharSpacing_120E8C(v111);
   }
   else
   {
-    SetFontStyleOutline_120D79(v21, (int)v79a);
+    SetFontStyleOutline_120D79(v21, v79a);
     SetFontEffectColors_120DED(73, 73);
     SetFontCharSpacing_120E8C(v111);
     sub_8F7DF(4 * (uint8_t)byte_199F07 / 7);
@@ -4267,7 +4267,7 @@ void sub_87BAE()
   v26 = v108;
   v86 = (int16_t)v100 / 2 + (int16_t)v99 + 2 - (int16_t)v106 / 2;
   Print_1212B3((int16_t)v100 / 2 + v99 + 2 - (int16_t)v106 / 2, v108, (int)v76);
-  SetFontStyle_120BB5(v21, (int)v81);
+  SetFontStyle_120BB5(v21, v81);
   SetFontCharSpacing_120E8C(v111);
   Print_1212B3(v86 + v25, v26, (int)v77);
   LOWORD(v27) = GetFontHeight_122259();
@@ -4321,14 +4321,14 @@ void sub_87BAE()
   sprintf(v76, "%s%d", v35, v73);
   if ( players_197F98[currentPlayer_19999C].surplusFreighters >= 0 )
   {
-    SetFontStyleOutline_120D79(v32, (int)v81);
+    SetFontStyleOutline_120D79(v32, v81);
     v36 = 1;
     SetFontCharSpacing_120E8C(v33);
     v37 = 2;
   }
   else
   {
-    SetFontStyleOutline_120D79(v32, (int)v79a);
+    SetFontStyleOutline_120D79(v32, v79a);
     SetFontCharSpacing_120E8C(v33);
     v36 = 73;
     sub_8F7DF(4 * (uint8_t)byte_199F07 / 7);
@@ -4344,7 +4344,7 @@ void sub_87BAE()
   v39 = GetStringWidth_12066F((int)v76);
   v86 = 3753 * currentPlayer_19999C;
   sprintf(v76, "(%d)", *(int16_t *)(v86 + (uint8_t*)players_197F98 + 54));
-  SetFontStyleOutline_120D79(v32, (int)v81);
+  SetFontStyleOutline_120D79(v32, v81);
   SetFontCharSpacing_120E8C(v33);
   Print_1212B3(v87 + v39 + 2, v38, (int)v76);
   sub_8A7FC((int)v83);
@@ -4354,7 +4354,7 @@ void sub_87BAE()
   {
     SetFontEffectColors_120DED(2, 1);
     v42 = v41;
-    SetFontStyleOutline_120D79(0, (int)v81);
+    SetFontStyleOutline_120D79(0, v81);
     v43 = 387;
   }
   else
@@ -4484,7 +4484,7 @@ void sub_88B0A( int a1, int a2)
   v4 = GetFontCharSpacing_8F645();
   CopyColorRamp_8F6F8(v3, a1, a2, v5);
   SetFontEffectColors_120DED(2, 1);
-  SetFontStyleOutline_120D79(v3, (int)v5);
+  SetFontStyleOutline_120D79(v3, v5);
   SetFontCharSpacing_120E8C(v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x82ABB je epilog funkce */
 }
@@ -5193,7 +5193,7 @@ int sub_897CC(int a1, int a2)
       word_199EC9 = -1;
       word_199ECD = v17;
       byte_199ECF = 0;
-      SetFontStyle_120BB5(2, (int)v14);
+      SetFontStyle_120BB5(2, v14);
       SetFontCharSpacing_120E8C(1);
       v6 = GetStringWidth_12066F(v5 + (uint8_t*)stars_19306C);
       v18 = 1;
@@ -6156,7 +6156,7 @@ void sub_8AD82(int16_t *a1)
     SetPageOff_124D41();
     DrawMainScreen_84E9D();
     sub_79138(currentPlayer_19999C, 3u, v11, 0);
-    SetFontStyle_120BB5(3, (int)v11);
+    SetFontStyle_120BB5(3, v11);
     v9 = stardate_192FD8 % 10;
     v8 = stardate_192FD8 / 10;
     v7 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 21;
@@ -6225,14 +6225,14 @@ void DrawChooseStarOnMap_8AF4E(int a1)
         if ( (uint16_t)GetBit_1276F0(stars_19306C[v1].blackHoleBlocks, word_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
         {
           SetFontEffectColors_120DED(0, 0);
-          SetFontStyleOutline_120D79(2, (int)v7);
+          SetFontStyleOutline_120D79(2, v7);
           strcpy(v6, GetHString_7A990(0xEAu));
           sub_8EBBB(1);
         }
         else
         {
           SetFontEffectColors_120DED(0, 0);
-          SetFontStyleOutline_120D79(2, (int)&v7[8]);
+          SetFontStyleOutline_120D79(2, &v7[8]);
           v4 = GetHString_7A990(0xEBu);
           sprintf(v6, v4, v3);
         }

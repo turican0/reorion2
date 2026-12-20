@@ -185,7 +185,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   while ( (int16_t)v5 < 8 );
   LOBYTE(v13[0]) = 0;
   SetFontEffectColors_120DED(0, 0);
-  SetFontStyleShadow_120CCB(4, (int)v13);
+  SetFontStyleShadow_120CCB(4, v13);
   if ( players_197F98[(uint8_t)diplomacyPartner_19AA66].objective == 100 )
   {
     strcpy((char *)v13, (char *)dword_19A2A0);
@@ -3594,7 +3594,7 @@ void sub_1C8D9( int a1, int a2)
     v3 = &unk_180DDC;
     v13 = 1;
   }
-  SetFontStyleShadow_120CCB(4, (int)v3);
+  SetFontStyleShadow_120CCB(4, v3);
   v10 = v11;
   strcpy(v11, (char *)dword_19A2C8);
   if ( !CanGiveStarSystem_E4A09(a1, (uint8_t)byte_19AA63, (uint8_t)byte_19AA64) )
@@ -3615,7 +3615,7 @@ void sub_1C8D9( int a1, int a2)
     v5 = &unk_180DCC;
   else
     v5 = &unk_180DDC;
-  SetFontStyleShadow_120CCB(3, (int)v5);
+  SetFontStyleShadow_120CCB(3, v5);
   v6 = 32;
   Print_1212B3(10, 309, dword_19A2AC);
   v12 = 0;

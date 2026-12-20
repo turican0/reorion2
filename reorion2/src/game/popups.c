@@ -445,7 +445,7 @@ int sub_C7318( int a1, int a2, int a3, int a4, int a5)
     0);
   FlicDraw_12A478(a1, a2, dword_1A1114);
   FlicDraw_12A478(a1 + 4, a2 + 4, a3);
-  SetFontStyle_120BB5(1, (int)v7);
+  SetFontStyle_120BB5(1, v7);
   PrintCentered_1210FD(a1 + 222, a2 + 10, a4);
   return PrintWrappedTextEx_103915(2, (int16_t)(a1 + 120), (int16_t)(a2 + 23), a5, 205);   /* wave 182: 0xC73DA */
 }
@@ -756,7 +756,7 @@ char HireLeaderDialog_C7ADA(int a1)
     v26 = v7;
   }
   dword_19F82C = (int16_t)v26;
-  SetFontStyleShadow_120CCB(1, (int)v25);
+  SetFontStyleShadow_120CCB(1, v25);
   dword_1A113C = 0;
   dword_1831B2 = 0;
   if ( byte_1831C5 )
@@ -1027,7 +1027,7 @@ void sub_C8209( int a1, int a2)
   v9[0] = -1566465889;
   v9[1] = 0;
   dword_19F82C = a1;
-  SetFontStyleShadow_120CCB(1, (int)v9);
+  SetFontStyleShadow_120CCB(1, v9);
   dword_1A113C = 0;
   dword_1831B2 = 0;
   word_1831C6 = a2;
@@ -1187,7 +1187,7 @@ void ShowScoutsArrive_C8556( int a1, int a2)
   v15[0] = -1566465889;
   v15[1] = 0;
   v3 = (int16_t *)&v16;
-  SetFontStyleShadow_120CCB(1, (int)v15);
+  SetFontStyleShadow_120CCB(1, v15);
   MarkBlock_1112EC(mainPool_192ED4, (int)v15);
   dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
   v4 = LbxReloadNext_126B42((int)aMainpupsLbx, 1, mainPool_192ED4);
@@ -1620,7 +1620,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
   dword_19F82C = a1;
   v12[0] = -1566465889;
   v12[1] = 0;
-  SetFontStyleShadow_120CCB(1, (int)v12);
+  SetFontStyleShadow_120CCB(1, v12);
   MarkBlock_1112EC(mainPool_192ED4, (int)v12);
   dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
   sub_C8D56(v2);
@@ -1804,7 +1804,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
   dword_19F82C = a1;
   v12[0] = -1566465889;
   v12[1] = *(int *)((char *)&dword_C6E40[2] + 2);
-  SetFontStyleShadow_120CCB(1, (int)v12);
+  SetFontStyleShadow_120CCB(1, v12);
   sub_C8F1C();
   v3 = (int *)lbxCachePool_193174;
   v4 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
@@ -2036,7 +2036,7 @@ int SelectFleetTarget_C9676( int a1, int a2)
   dword_19F82C = a1;
   v12[0] = -1566465889;
   v12[1] = 0;
-  SetFontStyleShadow_120CCB(1, (int)v12);
+  SetFontStyleShadow_120CCB(1, v12);
   MarkBlock_1112EC(mainPool_192ED4, 2);
   dword_1A1134 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 2, mainPool_192ED4);
   v3 = LbxReloadNext_126B42((int)aMainpupsLbx, 47, mainPool_192ED4);
@@ -3183,7 +3183,7 @@ void DrawOrbitalAttackScreen_CB23C()
   if ( !redrawBackground_182ACA && !word_19994C )
   {
 LABEL_10:
-    SetFontStyle_120BB5(1, (int)v31);
+    SetFontStyle_120BB5(1, v31);
     v3 = 0;
     if ( dword_1A11AC->unknown23 > 0 )
     {
@@ -3307,7 +3307,7 @@ LABEL_10:
     (int16_t *)dword_19285C);
   v0 = LoadColonyGraphic_BBA8E(13);
   RemapPicture_133C9C(v0, (int)v31);
-  SetFontStyle_120BB5(3, (int)v31);
+  SetFontStyle_120BB5(3, v31);
   if ( (uint16_t)word_1A1230 < 2u )
   {
     v22 = GetPlanetName_77B28((uint16_t)colonies_192B18[*(int16_t *)dword_1A11AC].planet);
@@ -3505,7 +3505,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
   v22[1] = 0;
   LoadPalette_1205E6(0, 0, 255);
   ClearPaletteChanged_131922(0, 255);
-  SetFontStyleShadow_120CCB(1, (int)v22);
+  SetFontStyleShadow_120CCB(1, v22);
   LoadOrbitalAttackGraphics_CAC18();
   sub_C6CA4();
   v4 = LoadColonyGraphic_BBA8E(13);
@@ -3790,7 +3790,7 @@ void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4)
   v9[1] = 0;
   taxRateChoice_1A122E = players_197F98[currentPlayer_19999C].taxRate;
   word_1A1240 = -1;
-  SetFontStyleShadow_120CCB(1, (int)v9);
+  SetFontStyleShadow_120CCB(1, v9);
   sub_CBEBB();
   OpenStarPopup_C702E(-1, (int16_t *)dword_1A11A4);
   sub_CDBEE();
@@ -4010,7 +4010,7 @@ int ChooseMonsterAttackStar_CC735( int a1, int a2, int *a3, int a4)
   word_1831B0 = a1;
   v10[0] = -1566465889;
   v10[1] = 0;
-  SetFontStyleShadow_120CCB(1, (int)v10);
+  SetFontStyleShadow_120CCB(1, v10);
   sub_CC359();
   OpenStarPopup_C702E(a2, (int16_t *)dword_1A11A8);
   DeactivateAutoFunction_119281();
@@ -4708,7 +4708,7 @@ void *ConfirmAnnihilateConquered_CD969()
   v4[0] = -1566465889;
   v4[1] = 0;
   word_1A136C = colonies_192B18[planets_1930D4[GetStarPlanet_79C54(word_199830, word_199832)].colony].prisonerPolicy;
-  SetFontStyleShadow_120CCB(1, (int)v4);
+  SetFontStyleShadow_120CCB(1, v4);
   CopyOffToBack_124DEC();
   sub_CDB60();
   GetAutoFunction_107AF(&dword_1A1368);

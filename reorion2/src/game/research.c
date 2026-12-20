@@ -1471,9 +1471,9 @@ void sub_10ED00(int a1)
       v2 = &unk_1AD5A4;
       v8 = 0;
     }
-    SetFontStyle_120BB5(4, (int)v2);
+    SetFontStyle_120BB5(4, v2);
     PrintShrinkToFit_102F10(*(_WORD *)a1, *(_WORD *)(a1 + 2) + 21, a1 + 9, 218);
-    SetFontStyle_120BB5(3, (int)v2);
+    SetFontStyle_120BB5(3, v2);
     v9 = 0;
     PrintRight_1210B7(*(_WORD *)a1 + 212, *(_WORD *)(a1 + 2) + 2, a1 + 87);
     if ( v8 == 1
@@ -1500,7 +1500,7 @@ void sub_10ED00(int a1)
       {
         v4 = &unk_1AD5B4;
       }
-      SetFontStyle_120BB5(3, (int)v4);
+      SetFontStyle_120BB5(3, v4);
       v5 = *(_WORD *)(a1 + 2 * v3 + 366);
       v6 = v7 + (v3++ << 6);
       PrintShrinkToFit_102F10(*(_WORD *)(a1 + 364), v5, v6, 208);

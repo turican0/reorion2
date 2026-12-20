@@ -1266,7 +1266,7 @@ LABEL_11:
         ServiceAudioTick_FE8BE(i, v6, v5, v7);
         if ( dword_19C2CC == 1 )
         {
-          SetFontStyle_120BB5(4, (int)v38);
+          SetFontStyle_120BB5(4, v38);
           v33 = (int16_t *)dword_19C2E4;
           v9 = GetStringWidth_12066F((int)byte_19C2F4);
           v10 = (int16_t)(2 * numStars_19999A);

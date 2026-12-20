@@ -522,7 +522,7 @@ void sub_70875()
       CopyColorRamp_8F6F8(4u, 75, 78, v37);
       strcpy(v35, (char *)(129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * (int16_t)v46) + (uint8_t*)ships_197F9C));
       StrUpper_132F5C((int)v35);
-      SetFontStyleOutline_120D79(4, (int)v37);
+      SetFontStyleOutline_120D79(4, v37);
       SetFontEffectColors_120DED(2, 1);
     }
     else
@@ -532,7 +532,7 @@ void sub_70875()
       GetPlayerName_784A0(v40, v36);
       v9 = GetHString_7A990(0x66u);
       sprintf(v35, v9, v36);
-      SetFontStyleOutline_120D79(4, (int)v37);
+      SetFontStyleOutline_120D79(4, v37);
       SetFontEffectColors_120DED(2, 1);
       SetFontCharSpacing_120E8C(1);
     }

@@ -669,7 +669,7 @@ LABEL_11:
       v6 = 4 - *v1;
       v7 = &unk_1827AD;
 LABEL_22:
-      SetFontStyleShadow_120CCB(v6, (int)v7);
+      SetFontStyleShadow_120CCB(v6, v7);
       v10 = GetBuildItemName_B2FFA(word_1827CE[v2]);
       result = MeasureTextWidth_103971(640, v10, 0);
       v11 = result;
@@ -860,7 +860,7 @@ void sub_B0663()
       v9 = 4 - v13;
       v10 = &unk_1827AD;
     }
-    SetFontStyleShadow_120CCB(v9, (int)v10);
+    SetFontStyleShadow_120CCB(v9, v10);
     v11 = GetBuildItemName_B2FFA(word_18283C[v1]);
     v12 = v1 * (19 - word_182AB9) + 20;
     ++v1;

@@ -131,7 +131,7 @@ void DrawShipDetails_7670E( int a1)
     v4 = LbxReloadNextRecords_126C37((int)v65, 0, (int)v2, v3, 1u, 1403);
     byte_199F34 = 114;
     CopyColorRamp_8F6F8(3u, 111, 116, v67);
-    SetFontStyle_120BB5(3, (int)v67);
+    SetFontStyle_120BB5(3, v67);
     v5 = (int16_t)v76;
     PrintWrappedCenteredVEx_C5ED3(18, (int16_t)v76, 299, 183, (int)v4 + 103, 0);
     ReleaseBlock_1113CC(mainPool_192ED4, v5);
@@ -214,7 +214,7 @@ void DrawShipDetails_7670E( int a1)
           v66[v25] = v26;
         }
         while ( (int16_t)v24 < 8 );
-        SetFontStyle_120BB5(2, (int)v66);
+        SetFontStyle_120BB5(2, v66);
         if ( v23
           || players_197F98[currentPlayer_19999C].traits[27]
           || GetPlayerSeeAllFlag_94877(currentPlayer_19999C)
@@ -310,7 +310,7 @@ void DrawShipDetails_7670E( int a1)
           v54 = (char *)&unk_182080;
         else
           v54 = byte_182078;
-        SetFontStyle_120BB5(1, (int)v54);
+        SetFontStyle_120BB5(1, v54);
         SetFontCharSpacing_120E8C(1);
         Print_1212B3(v74, v51 + v82, *(int *)((char *)&off_17EEE0 + 47 * v53));
         ++v52;

@@ -623,7 +623,7 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
         Print_1212B3(v27, v25, (int)&unk_179B90);
         v12 = (int *)&v29[4];
       }
-      SetFontStyle_120BB5(0, (int)v12);
+      SetFontStyle_120BB5(0, v12);
       v13 = &unk_179B92;
       v14 = v9;
       v15 = v27 + GetStringWidth_12066F((int)&unk_179B90);
@@ -1635,7 +1635,7 @@ LABEL_12:
     v70 = planets_1930D4[v9].colony != -1;
     SetWindow_128AB6(v68 + 18, v57, v68 + 104, (int16_t)(word_1822BA[(int16_t)v69] + v57));
     EnableClipping_12B634();
-    SetFontStyle_120BB5(1, (int)v53);
+    SetFontStyle_120BB5(1, v53);
     v10 = &stars_19306C[(int16_t)v64];
     if ( (int8_t)v10->special > 0 && v10->special != 11 )
       v5 = (int8_t)v10->special;
@@ -1669,7 +1669,7 @@ LABEL_27:
         PrintCentered_1210FD(v68 + 61, v57, (int)v50);
       }
     }
-    SetFontStyle_120BB5(2, (int)v53);
+    SetFontStyle_120BB5(2, v53);
     v62 = (50 - 2 * GetFontHeight_122259()) / 2 - 4;
     v54 = (int16_t)v66;
     /* vlna 89: asm `movsx eax, word ptr [var_14] / mov [var_44], eax /
@@ -1709,7 +1709,7 @@ LABEL_33:
         v70_fontH = GetFontHeight_122259();
         v25 = v56;
         PrintCentered_1210FD(v56, v67, dword_18F990[v24]);
-        SetFontStyle_120BB5(1, (int)v53);
+        SetFontStyle_120BB5(1, v53);
         v46 = dword_19C5A0[(int16_t)v65].unknown2;
         if ( g_orion150 )   /* 1.50 09C34B: sub_1E1630 - sub_1E841B prints halves (x.5) */
           sub_1E841B((int)(intptr_t)v49, (uint16_t)v46);
@@ -1723,14 +1723,14 @@ LABEL_33:
         v29 = (char *)dword_192C74[(int16_t)v58];
         v56 = v68 + 217;
         strcpy(v49, v29);
-        SetFontStyle_120BB5(2, (int)v53);
+        SetFontStyle_120BB5(2, v53);
         v30 = v67 + GetFontHeight_122259() + 4;
         v31 = sub_9AF07(currentPlayer_19999C, v28);
         if ( v31 )
         {
           v34 = v56;
           PrintCentered_1210FD(v56, v67, (int)v49);
-          SetFontStyle_120BB5(1, (int)v53);
+          SetFontStyle_120BB5(1, v53);
           v35 = GetHString_7A990(0x142u);
           sprintf(v49, v35, v31);
           v32 = v30;
@@ -1744,23 +1744,23 @@ LABEL_33:
         PrintCentered_1210FD(v33, v32, (int)v49);
         v36 = (int16_t)v65;
         v37 = v57;
-        SetFontStyle_120BB5(2, (int)v53);
+        SetFontStyle_120BB5(2, v53);
         v38 = v62 + v37;
         LOWORD(v39) = GetFontHeight_122259();
         v63 = v38 + v39 + 4;
         v40 = v68 + 311;
         PrintCentered_1210FD(v68 + 311, v38, dword_192BF4[(int16_t)v61]);
-        SetFontStyle_120BB5(1, (int)v53);
+        SetFontStyle_120BB5(1, v53);
         v47 = dword_19C5A0[v36].unknown4;
         v41 = GetHString_7A990(0x152u);
         sprintf(v49, v41, v47);
         PrintCentered_1210FD(v40, v63, (int)v49);
-        SetFontStyle_120BB5(2, (int)v53);
+        SetFontStyle_120BB5(2, v53);
         LOWORD(v42) = GetFontHeight_122259();
         v63 = v38 + v42 + 4;
         v43 = v68 + 386;
         PrintCentered_1210FD(v68 + 386, v38, dword_192BE0[planets_1930D4[(int16_t)v66].size]);
-        SetFontStyle_120BB5(1, (int)v53);
+        SetFontStyle_120BB5(1, v53);
         v48 = dword_19C5A0[v36].unknown0;
         v44 = GetHString_7A990(0x143u);
         sprintf(v49, v44, v48);
@@ -1781,7 +1781,7 @@ LABEL_33:
       v21 = v52;
     }
     sprintf(v49, "(%s)", v21);
-    SetFontStyle_120BB5(1, (int)v53);
+    SetFontStyle_120BB5(1, v53);
     v23 = GetFontHeight_122259();
     PrintCentered_1210FD(v20, v19 - v23 - 2, (int)v49);
     goto LABEL_33;
@@ -1977,7 +1977,7 @@ LABEL_34:
     v16 = &unk_1822A0;
   }
 LABEL_54:
-  SetFontStyle_120BB5(2, (int)v16);
+  SetFontStyle_120BB5(2, v16);
   v5 = v32 + (GetFontHeight_122259() + 2) / 2;
   v6 = v31;
   goto LABEL_55;

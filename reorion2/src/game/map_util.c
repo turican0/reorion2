@@ -1161,7 +1161,7 @@ int SetMapLabelFont_7A00A( int a1, int a2, unsigned int a3)
       break;
   }
   sub_79138(a1, a3, v4, a2);
-  return SetFontStyle_120BB5(a3, (int)v4);
+  return SetFontStyle_120BB5(a3, v4);
 }
 
 

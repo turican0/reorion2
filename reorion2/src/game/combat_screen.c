@@ -743,7 +743,7 @@ LABEL_134:
         v44[v37] = 74;
       }
       while ( (int16_t)v36 < 8 );
-      SetFontStyleShadow_120CCB(1, (int)v44);
+      SetFontStyleShadow_120CCB(1, v44);
       LoadKenText_58F1E(71, v42, 80);
       return PrintCentered_1210FD(v39 + 45, v38 + 70, (int)v42);
     }
@@ -993,7 +993,7 @@ LABEL_23:
 LABEL_31:
       v17 = v46;
 LABEL_32:
-      SetFontStyleShadow_120CCB(1, (int)v17);
+      SetFontStyleShadow_120CCB(1, v17);
     }
     else
     {
@@ -1076,7 +1076,7 @@ LABEL_49:
     {
       v27 = &v48[8];
     }
-    SetFontStyleShadow_120CCB(1, (int)v27);
+    SetFontStyleShadow_120CCB(1, v27);
 LABEL_62:
     v28 = 11 * (int16_t)v51;
     v29 = v28 + 313 * curCombatUnit_1998F8 + ((int)(intptr_t)combatUnits_192864);
@@ -1244,7 +1244,7 @@ void sub_2E98D()
       {
         v7 = v11;
       }
-      SetFontStyleShadow_120CCB(1, (int)v7);
+      SetFontStyleShadow_120CCB(1, v7);
       SetFontEffectColors_120DED(0, 0);
       ++v5;
       SetFontCharSpacing_120E8C(1);
@@ -2539,7 +2539,7 @@ LABEL_28:
       v152 = v144 + 165;
       if ( byte_199AC2 == 1 )
       {
-        SetFontStyleShadow_120CCB(4, (int)v126);
+        SetFontStyleShadow_120CCB(4, v126);
         SetFontEffectColors_120DED(0, 1);
         LoadKenText_58F1E(13, v106, 80);
         v25 = v153 + 3;
@@ -3151,7 +3151,7 @@ LABEL_204:
                 v102 = v126;
               else
                 v102 = &v118;
-              SetFontStyleShadow_120CCB(1, (int)v102);
+              SetFontStyleShadow_120CCB(1, v102);
               SetFontCharSpacing_120E8C(1);
               if ( (v97 & 1) == 0 && v97 )
                 v139 += 11;

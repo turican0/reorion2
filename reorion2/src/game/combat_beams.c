@@ -1025,17 +1025,17 @@ void DrawLineEffect_A92A6( int a1, int a2, int a3, int a4, int a5, int a6, int a
     EnableClipping_12B634();
     if ( v9 > 0 )
     {
-      SetFontStyleShadow_120CCB(1, (int)&v11[3 * a7]);
+      SetFontStyleShadow_120CCB(1, &v11[3 * a7]);
       PrintNumber_12102B(v8, v7, v9, 350);
     }
     if ( a5 > 0 )
     {
-      SetFontStyleShadow_120CCB(1, (int)&v12[3 * a7]);
+      SetFontStyleShadow_120CCB(1, &v12[3 * a7]);
       PrintNumber_12102B((int16_t)(v8 - 10), v7, a5, 350);
     }
     if ( a4 > 0 )
     {
-      SetFontStyleShadow_120CCB(1, (int)&v10[3 * a7]);
+      SetFontStyleShadow_120CCB(1, &v10[3 * a7]);
       PrintNumber_12102B((int16_t)(v8 - 20), v7, a4, 350);
     }
     DisableClipping_12B65C();

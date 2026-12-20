@@ -2118,7 +2118,7 @@ int sub_11A2C8()
       break;
     if ( *(_BYTE *)(intptr_t)dword_1B081C[(int16_t)i].unknown0 )
     {
-      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C) + 13);
+      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, &dword_1B081C[(int16_t)i].unknown12[1]);
       LOWORD(v1) = GetFontHeight_122259();
       v13 = v1;
       v2 = 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C);
@@ -2133,7 +2133,7 @@ int sub_11A2C8()
       && dword_1B081C[dword_1B3E02 >> 16].unknown39
       && (_WORD)i == HIWORD(dword_1B3E02) )
     {
-      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C) + 13);
+      SetFontStyle_120BB5(dword_1B081C[(int16_t)i].unknown37, &dword_1B081C[(int16_t)i].unknown12[1]);
       LOWORD(v3) = GetFontHeight_122259();
       v13 = v3;
       v4 = ((int)(intptr_t)dword_1B081C) + 40 * (int16_t)i;
@@ -2926,7 +2926,7 @@ int RunListMenu_11C4C1( int a1, int a2, int a3,
   v33 = GetFontColors_12222E();
   v34 = sub_1222B3();
   v31 = sub_1222DE();
-  SetFontStyle_120BB5(v35, (int)v33);
+  SetFontStyle_120BB5(v35, v33);
   for ( i = 0; i < 8; ++i )
   {
     byte_1B070C[i] = v33[i];

@@ -129,9 +129,10 @@ int16_t sub_120940(int a1, int a2)
 
 
 //----- (00120BB5) --------------------------------------------------------
-int SetFontStyle_120BB5(int a1, int a2)
+int SetFontStyle_120BB5(int a1, const void *a2)
 {
   int i; // [esp+8h] [ebp-4h]
+  const uint8_t *ramp;
 
   /* PORT (vlna 108): `a2` je ukazatel na 8bajtovou barevnou rampu. Prichazi sem
      ze slotu okenni tabulky (`fields_184480 + 55*i + 12`, viz sub_11E718) a u
@@ -150,11 +151,12 @@ int SetFontStyle_120BB5(int a1, int a2)
     }
     return 0;
   }
+  ramp = a2;
   for ( i = 0; i < 8; ++i )
   {
-    fontColors1_1B3E88[i] = *(_BYTE *)(i + a2);
-    byte_1B3E7C[i] = *(_BYTE *)(i + a2);
-    byte_1B61D8[i] = *(_BYTE *)(i + a2);
+    fontColors1_1B3E88[i] = ramp[i];
+    byte_1B3E7C[i] = ramp[i];
+    byte_1B61D8[i] = ramp[i];
   }
   HIWORD(fontIndex_1B61E4) = a1;
   word_1B3EA0 = word_1B43A8[a1];
@@ -180,7 +182,7 @@ int SetFontStyle_120BB5(int a1, int a2)
 
 
 //----- (00120CCB) --------------------------------------------------------
-int SetFontStyleShadow_120CCB( int a1, int a2)
+int SetFontStyleShadow_120CCB(int a1, const void *a2)
 {
   int result; // eax
 
@@ -191,7 +193,7 @@ int SetFontStyleShadow_120CCB( int a1, int a2)
 
 
 //----- (00120D05) --------------------------------------------------------
-int sub_120D05( int a1, int a2)
+int sub_120D05(int a1, const void *a2)
 {
   int result; // eax
 
@@ -202,7 +204,7 @@ int sub_120D05( int a1, int a2)
 
 
 //----- (00120D79) --------------------------------------------------------
-int SetFontStyleOutline_120D79( int a1, int a2)
+int SetFontStyleOutline_120D79(int a1, const void *a2)
 {
   int result; // eax
 
@@ -213,7 +215,7 @@ int SetFontStyleOutline_120D79( int a1, int a2)
 
 
 //----- (00120DB3) --------------------------------------------------------
-int sub_120DB3( int a1, int a2)
+int sub_120DB3(int a1, const void *a2)
 {
   int result; // eax
 

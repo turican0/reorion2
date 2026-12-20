@@ -191,7 +191,7 @@ void DrawTotalScore_9DC76()
   v18 = v0;
   LOWORD(v0) = (uint16_t)scoreScreenState_19C7C0->unknown178;
   v19 = v0 + 6;
-  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+  SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   SetFontCharSpacing_120E8C(1);
   strcpy(v12, GetHString_7A990(0x157u));
   v23 = GetStringWidth_12066F((int)v12);
@@ -225,14 +225,14 @@ void DrawTotalScore_9DC76()
   v20 = v6;
   v7 = GetStringWidth_12066F((int)&v20);
   v21 = v7;
-  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+  SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   LOWORD(v4) = v19;
   v8 = i;
   SetFontCharSpacing_120E8C(1);
   v9 = v4 + 4;
   v8 += 4;
   Print_1212B3(v8, v9, (int)v12);
-  SetFontStyle_120BB5(4, (int)v15);
+  SetFontStyle_120BB5(4, v15);
   v10 = v7 + v23 + v8;
   SetFontCharSpacing_120E8C(1);
   for ( i = v10; ; i += v21 )
@@ -242,7 +242,7 @@ void DrawTotalScore_9DC76()
       break;
     Print_1212B3(i, v9, (int)&v20);
   }
-  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+  SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(v11, v9, (int)v13);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9D946 je epilog funkce */
@@ -315,7 +315,7 @@ void sub_9DEF7(int a1, int a2)
       v25 = v26 + v29;
       SetWindow_128AB6(v22, v17, v7 + v3, (int16_t)(v26 + v29));
       EnableClipping_12B634();
-      SetFontStyleOutline_120D79(1, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+      SetFontStyleOutline_120D79(1, &scoreScreenState_19C7C0->unknown110);
       SetFontEffectColors_120DED(2, 1);
       SetFontCharSpacing_120E8C(1);
       sprintf(
@@ -326,7 +326,7 @@ void sub_9DEF7(int a1, int a2)
       v17 = (int16_t)v23;
       v8 = v22 + v7 / 2;
       PrintCentered_1210FD(v8, v23, (int)v16);
-      SetFontStyleOutline_120D79(1, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+      SetFontStyleOutline_120D79(1, &scoreScreenState_19C7C0->unknown110);
       SetFontEffectColors_120DED(2, 1);
       v31 = 1;
       if ( (int16_t)GetStringWidth_12066F(v19 + (uint8_t*)players_197F98 + 1) <= v7 )
@@ -398,7 +398,7 @@ int DrawScoreLine_9E207(int a1, int a2, int (*a3)(void), int a4)
   int v6;     // [var_8]
   int v7;     // eax
 
-  SetFontStyle_120BB5(4, (int)(intptr_t)(((int)(intptr_t)scoreScreenState_19C7C0) + 0x6E));
+  SetFontStyle_120BB5(4, (uint8_t*)scoreScreenState_19C7C0 + 0x6E);
   SetFontCharSpacing_120E8C(1);
   v5 = *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2);
   v6 = v5 + GetFontHeight_122259();   /* 9E23D lea edx, [ebx+eax] */
@@ -641,7 +641,7 @@ int DrawScoreTime_9E68B(void)
 
   v1 = *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xAC);
   v2 = (int16_t)stardate_192FD8;
-  SetFontStyle_120BB5(4, (int)(intptr_t)(((int)(intptr_t)scoreScreenState_19C7C0) + 0x6E));
+  SetFontStyle_120BB5(4, (uint8_t*)scoreScreenState_19C7C0 + 0x6E);
   SetFontCharSpacing_120E8C(1);
   v2 -= 35000;   /* 9E6B8 sub ebx, 88B8h */
   v3 = GetFontHeight_122259();
@@ -997,7 +997,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
   sprintf(num9EC4A, "%d", v31);
   *(_DWORD *)((char *)&a25 + 14) = GetStringWidth_12066F((int)num9EC4A) + 3;
   v27 = v32 + 4;
-  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+  SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   SetFontCharSpacing_120E8C(1);
   Print_1212B3(v33 + 4, v32 + 4, (int)v35);
   SetFontStyle_120BB5(4, (int)&a23 + 2);
@@ -1005,7 +1005,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
   SetFontCharSpacing_120E8C(1);
   for ( i = v28; i < 499 - SHIWORD(a25); i += WORD5(a25) )
     Print_1212B3(i, v27, (int)&a25 + 6);
-  SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 110);
+  SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   SetFontCharSpacing_120E8C(1);
   return PrintRight_1210B7(499, v27, (int)num9EC4A);
 #undef a5
@@ -1140,14 +1140,14 @@ void DrawHallOfFameScreen_9EE43()
       scoreScreenState_19C7C0->unknown120[v5] = v6;
     }
     while ( (int16_t)v3 < 8 );
-    SetFontStyle_120BB5(4, ((int)(intptr_t)v4) + 120);
+    SetFontStyle_120BB5(4, v4->unknown120);
     SetFontCharSpacing_120E8C(1);
     SetWindow_128AB6(164, v19, 281, (int16_t)(v19 + 20));
     EnableClipping_12B634();
     Print_1212B3(164, v19, (int)&byte_19C5FE[20 * v21]);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(v0, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
+      SetFontStyle_120BB5(v0, scoreScreenState_19C7C0->unknown120);
       SetFontCharSpacing_120E8C(v17);
     }
     SetWindow_128AB6(292, v19, 354, (int16_t)(v19 + 20));
@@ -1156,7 +1156,7 @@ void DrawHallOfFameScreen_9EE43()
     Print_1212B3(292, v19 + 16 - v7, (int)&byte_19C6F8[20 * v21]);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(v0, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
+      SetFontStyle_120BB5(v0, scoreScreenState_19C7C0->unknown120);
       SetFontCharSpacing_120E8C(v18);
     }
     SetWindow_128AB6(364, v19, 449, (int16_t)(v19 + 20));
@@ -1166,7 +1166,7 @@ void DrawHallOfFameScreen_9EE43()
     Print_1212B3(364, v19 + 16 - v9, (int)v8);
     if ( language_199CAE )
     {
-      SetFontStyle_120BB5(4, ((int)(intptr_t)scoreScreenState_19C7C0) + 120);
+      SetFontStyle_120BB5(4, scoreScreenState_19C7C0->unknown120);
       SetFontCharSpacing_120E8C(1);
     }
     v10 = (int16_t)(v19 + 20);

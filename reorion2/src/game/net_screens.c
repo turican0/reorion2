@@ -356,7 +356,7 @@ int sub_F0678(int a1, int a2)
   LOWORD(v2) = (uint16_t)netScreenState_192680->unknown245;
   v8 = v2;
   qmemcpy(v6, BuildColorRamp_8E5C5(1u, 146, 152), sizeof(v6));
-  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v6);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, v6);
   v3 = v7 + 124;
   netScreenState_192680->unknown167[3] = (uint16_t)sub_115BEA(
                                                        v7 + 124,
@@ -393,7 +393,7 @@ int sub_F0678(int a1, int a2)
                                                        0);
   byte_199F34 = -106;
   qmemcpy(v6, BuildColorRamp_8E5C5(4u, 146, 152), sizeof(v6));
-  SetFontStyle_120BB5(4, (int)v6);
+  SetFontStyle_120BB5(4, v6);
   v4 = (uint16_t)sub_115BEA(v7 + 145, v8 + 91, 150, 16, (int)&unk_1AAF2F, 32, 0, 0, 41, 0);
   result = ((int)(intptr_t)netScreenState_192680);
   netScreenState_192680->unknown167[2] = v4;
@@ -435,14 +435,14 @@ void sub_F084F(int a1, int a2)
   LOWORD(v2) = (uint16_t)netScreenState_192680->unknown245;
   v6 = v2;
   qmemcpy(v4, BuildColorRamp_8E5C5(1u, 146, 152), sizeof(v4));
-  SetFontStyle_120BB5(1, (int)v4);
+  SetFontStyle_120BB5(1, v4);
   v3 = v5 + 134;
   Print_1212B3(v5 + 134, v6 + 133, (int)byte_1AAED5);
   Print_1212B3(v3, v6 + 157, (int)&unk_1AAEF3);
   Print_1212B3(v3, v6 + 181, (int)&unk_1AAF11);
   byte_199F34 = -106;
   qmemcpy(v4, BuildColorRamp_8E5C5(4u, 146, 152), sizeof(v4));
-  SetFontStyle_120BB5(4, (int)v4);
+  SetFontStyle_120BB5(4, v4);
   Print_1212B3((int16_t)(v5 + 155), (int16_t)(v6 + 92), (int)(intptr_t)(dseg + 0x32F2F));   /* wave 184: F093E jmp F2F43 - byte_1AAF2F */
 }
 
@@ -912,7 +912,7 @@ void sub_F1075(int a1, int a2)
         sub_F27B7(v24, v38, 1);
         v13 = v21;
       }
-      SetFontStyle_120BB5(4, (int)v13);
+      SetFontStyle_120BB5(4, v13);
       SetFontCharSpacing_120E8C(1);
       v14 = v11 + (29 - GetFontHeight_122259()) / 2;
       Print_1212B3(v10, v14, (uint8_t*)players_197F98 + 3753 * v12 + 1);
@@ -937,7 +937,7 @@ void sub_F1075(int a1, int a2)
     {
       byte_199F34 = 16;
       qmemcpy(v23, BuildColorRamp_8E5C5(netScreenState_192680->unknown270, 12, 23), sizeof(v23));
-      SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v23);
+      SetFontStyle_120BB5(netScreenState_192680->unknown270, v23);
       sprintf(v19, "( GNN )  %s", (char *)(v26 + dword_1AA250 + 1));
     }
     else
@@ -949,7 +949,7 @@ void sub_F1075(int a1, int a2)
         v21,
         BuildColorRamp_8E5C5(netScreenState_192680->unknown270, (uint8_t)v40[0] + 1, v39[0] + 2),
         sizeof(v21));
-      SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v21);
+      SetFontStyle_120BB5(netScreenState_192680->unknown270, v21);
       sprintf(v19, "(%s)  %s", (char *)((uint8_t*)players_197F98 + 3753 * v25 + 1), (char *)(v26 + dword_1AA250 + 1));
     }
     if ( !(_WORD)v32 )
@@ -970,7 +970,7 @@ void sub_F1075(int a1, int a2)
   sub_F30B9(currentPlayer_19999C, (char *)HIDWORD(v18), v41, v39);
   qmemcpy(v21, BuildColorRamp_8E5C5(v29, (uint8_t)v40[0] + 1, v39[0] + 2), sizeof(v21));
   byte_199F34 = v41[0];
-  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v21);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, v21);
   Print_1212B3(v28 + 25, (uint16_t)netScreenState_192680->unknown187[2] + v37 + 190, (int)v19);
   if ( netScreenState_192680->unknown272[208] )
   {
@@ -1123,7 +1123,7 @@ void DrawConfirmStartNetGame_F166E()
         v15 = v26;
         v16 = netScreenState_192680->unknown270;
       }
-      SetFontStyle_120BB5(v16, (int)v15);
+      SetFontStyle_120BB5(v16, v15);
       v22 = GetPlayerNameStr_78477(v11);
       sprintf(v23, "%s (%s)", (char *)((uint8_t*)players_197F98 + 3753 * v11 + 1), (char *)v22);
       v10 = v23;
@@ -1262,7 +1262,7 @@ void sub_F1AF4()
       }
       qmemcpy(v13, v9, sizeof(v13));
       v4 = v13;
-      SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v13);
+      SetFontStyle_120BB5(netScreenState_192680->unknown270, v13);
       if ( v19 )
       {
         sub_8F7DF((int8_t)netScreenState_192680->unknown488);
@@ -1390,7 +1390,7 @@ LABEL_14:
         qmemcpy(v23, BuildColorRamp_8E5C5(netScreenState_192680->unknown270, 144, 151), sizeof(v23));
       }
     }
-    SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v23);
+    SetFontStyle_120BB5(netScreenState_192680->unknown270, v23);
     if ( v30 )
     {
       sub_8F7DF((int8_t)netScreenState_192680->unknown488);
@@ -1419,7 +1419,7 @@ LABEL_14:
     else
       v13 = GetHString_7A990(0x184u);
     Print_1212B3(v11, v12, (int)v13);
-    SetFontStyle_120BB5(1, (int)v23);
+    SetFontStyle_120BB5(1, v23);
     v14 = v27 + 243;
     Print_1212B3(v27 + 243, v28, (int)v22);
     v15 = v28 + 2;
@@ -1574,11 +1574,11 @@ void sub_F22D5(int a1, int a2)
   qmemcpy(&unk_1BB598, &unk_183580, 0x40u);
   byte_199F34 = -106;
   qmemcpy(v24, BuildColorRamp_8E5C5(4u, 146, 152), sizeof(v24));
-  SetFontStyle_120BB5(4, (int)v24);
+  SetFontStyle_120BB5(4, v24);
   sprintf(v23, "COM%d", dword_1AAEC4 + 1);
   v5 = v33 + 63;
   Print_1212B3(v34 + 130, v33 + 63, (int)v23);
-  SetFontStyle_120BB5(4, (int)v24);
+  SetFontStyle_120BB5(4, v24);
   sprintf(v23, "%ld", dword_1AAEC8);
   Print_1212B3(v34 + 300, v5, (int)v23);
   if ( byte_1AAF57 )
@@ -1593,7 +1593,7 @@ void sub_F22D5(int a1, int a2)
   v10 = v33;
   PrintCentered_1210FD(v34 + 339, v33 + 158 + 5 - v8, (int)v23);
   v11 = v9 + 93;
-  SetFontStyle_120BB5(4, (int)v24);
+  SetFontStyle_120BB5(4, v24);
   v12 = v33 + 81;
   v13 = v10 + 96;
   v27 = v33 + 81;
@@ -1615,7 +1615,7 @@ void sub_F22D5(int a1, int a2)
       if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v32] )
       {
         qmemcpy(v24, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v24));
-        SetFontStyle_120BB5(3, (int)v24);
+        SetFontStyle_120BB5(3, v24);
         v16 = LbxCacheLoad_127C27((int)aMultigmLbx, 39, lbxCachePool_193174);
         netScreenState_192680->unknown87 = v16;
         FlicDraw_12A478(v25, v29, v16);
@@ -1623,7 +1623,7 @@ void sub_F22D5(int a1, int a2)
       else
       {
         qmemcpy(v24, BuildColorRamp_8E5C5(3u, 146, 151), sizeof(v24));
-        SetFontStyle_120BB5(3, (int)v24);
+        SetFontStyle_120BB5(3, v24);
       }
       v29 += 15;
       v30 += 15;
@@ -1650,7 +1650,7 @@ void sub_F22D5(int a1, int a2)
       if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v31] )
       {
         qmemcpy(v24, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v24));
-        SetFontStyle_120BB5(3, (int)v24);
+        SetFontStyle_120BB5(3, v24);
         v20 = LbxCacheLoad_127C27((int)aMultigmLbx, 39, lbxCachePool_193174);
         netScreenState_192680->unknown87 = v20;
         FlicDraw_12A478(v26, v28, v20);
@@ -1658,7 +1658,7 @@ void sub_F22D5(int a1, int a2)
       else
       {
         qmemcpy(v24, BuildColorRamp_8E5C5(3u, 146, 151), sizeof(v24));
-        SetFontStyle_120BB5(3, (int)v24);
+        SetFontStyle_120BB5(3, v24);
       }
       v21 = v36;
       v28 += 15;
@@ -1783,7 +1783,7 @@ int sub_F28B4(int a1, int a2)
   qmemcpy(&unk_1BB598, &unk_183580, 0x40u);
   byte_199F34 = -106;
   qmemcpy(v19, BuildColorRamp_8E5C5(4u, 146, 152), sizeof(v19));
-  SetFontStyle_120BB5(4, (int)v19);
+  SetFontStyle_120BB5(4, v19);
   sprintf(v18, "COM:%d", dword_1AAEC4 + 1);
   v5 = v26 + 83;
   Print_1212B3(v27 + 119, v26 + 83, (int)v18);
@@ -1809,7 +1809,7 @@ int sub_F28B4(int a1, int a2)
       if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v29] )
       {
         qmemcpy(v19, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v19));
-        SetFontStyle_120BB5(3, (int)v19);
+        SetFontStyle_120BB5(3, v19);
         v10 = LbxCacheLoad_127C27((int)aMultigmLbx, 39, lbxCachePool_193174);
         netScreenState_192680->unknown87 = v10;
         FlicDraw_12A478(v20, v24, v10);
@@ -1817,7 +1817,7 @@ int sub_F28B4(int a1, int a2)
       else
       {
         qmemcpy(v19, BuildColorRamp_8E5C5(3u, 146, 151), sizeof(v19));
-        SetFontStyle_120BB5(3, (int)v19);
+        SetFontStyle_120BB5(3, v19);
       }
       v24 += 15;
       v25 += 15;
@@ -1845,7 +1845,7 @@ int sub_F28B4(int a1, int a2)
       if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v28] )
       {
         qmemcpy(v19, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v19));
-        SetFontStyle_120BB5(3, (int)v19);
+        SetFontStyle_120BB5(3, v19);
         v15 = LbxCacheLoad_127C27((int)aMultigmLbx, 39, lbxCachePool_193174);
         netScreenState_192680->unknown87 = v15;
         FlicDraw_12A478(v30, v23, v15);
@@ -1853,7 +1853,7 @@ int sub_F28B4(int a1, int a2)
       else
       {
         qmemcpy(v19, BuildColorRamp_8E5C5(3u, 146, 151), sizeof(v19));
-        SetFontStyle_120BB5(3, (int)v19);
+        SetFontStyle_120BB5(3, v19);
       }
       v16 = v22;
       v23 += 15;
@@ -1902,7 +1902,7 @@ int16_t *DrawNetBackground_F2C8B()
   {
     byte_199F34 = -14;
     qmemcpy(v6, BuildColorRamp_8E5C5(4u, 156, 248), sizeof(v6));
-    SetFontStyle_120BB5(4, (int)v6);
+    SetFontStyle_120BB5(4, v6);
     /* wave 184: F2DE0 jmp F2F44 */
     if ( netScreenState_192680->unknown271 )
       Print_1212B3((int16_t)((uint16_t)netScreenState_192680->unknown243 + 121), (int16_t)((uint16_t)netScreenState_192680->unknown245 + 65), (int)&textBuffer_18FF78);
@@ -1966,7 +1966,7 @@ int sub_F2DE5()
   }
   v8 = GetHString_7A990(v7);
   sprintf(v11, v8, v10);
-  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v12);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, v12);
   return Print_1212B3((uint16_t)netScreenState_192680->unknown243 + 120, (uint16_t)netScreenState_192680->unknown245 + 71, (int)v11);
 }
 
@@ -2021,7 +2021,7 @@ void DrawRaceSetupWait_F2F4E()
   v8 = (int16_t)v12;
   v7 = GetHString_7A990(0xFBu);
   sprintf(v10, v7, v8, v9);
-  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v11);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, v11);
   Print_1212B3((int16_t)((uint16_t)netScreenState_192680->unknown243 + 118), (int16_t)((uint16_t)netScreenState_192680->unknown245 + 73), (int)v10);   /* wave 184: F30B4 jmp F2F40 */
 }
 
@@ -2261,7 +2261,7 @@ int DrawNetGameScreen_F34EA()
     sub_F3119(players_197F98[(int16_t)v29].color, v24, v23, v25);
     if ( netScreenState_192680->unknown272[v7] == 1 )
     {
-      SetFontStyle_120BB5(4, (int)v23);
+      SetFontStyle_120BB5(4, v23);
       v10 = v28;
       SetFontCharSpacing_120E8C(1);
       v11 = v7;
@@ -2322,7 +2322,7 @@ int DrawNetGameScreen_F34EA()
       {
         v21 = v24;
       }
-      SetFontStyle_120BB5(4, (int)v21);
+      SetFontStyle_120BB5(4, v21);
       v10 = v28;
       SetFontCharSpacing_120E8C(1);
       v11 = v29;

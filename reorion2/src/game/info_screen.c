@@ -242,7 +242,7 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
     v12 = &unk_183B2E;
   else
     v12 = &unk_183B1E;
-  SetFontStyle_120BB5(2, (int)v12);
+  SetFontStyle_120BB5(2, v12);
   LoadLbxMessage_249F9(aBilltextLbx, 27, v14, 64);
   DecodeMsgNum_24E08(v14, (int16_t)v11, 64);
   return PrintCentered_1210FD(105, 196, (int)v14);
@@ -377,7 +377,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
           break;
       }
       v21[0] = v35;
-      SetFontStyle_120BB5(2, (int)v21);
+      SetFontStyle_120BB5(2, v21);
       LoadLbxMessage_249F9(aBilltextLbx, (int16_t)v37, v21, 40);
       PrintToBitmapCentered_1229C5(108, 3, (int)v21, (int)v30);
     }

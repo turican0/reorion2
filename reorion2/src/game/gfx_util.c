@@ -348,7 +348,7 @@ void sub_8EBBB( int a1)
     *v4 = v5;
   }
   while ( (int16_t)v3 < 8 );
-  SetFontStyle_120BB5(a1, (int)v6);
+  SetFontStyle_120BB5(a1, v6);
   fontEffect_1B3E86 = v2;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8E803 je epilog funkce */
 }
@@ -525,7 +525,7 @@ int sub_8EFE1( unsigned int a1,
   a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   a10 = (uint8_t)a10;   /* wave 185: the stack byte arg_14 is read as a byte */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  SetFontStyle_120BB5(a1, (int)a4);
+  SetFontStyle_120BB5(a1, a4);
   v10 = sub_8F399(*a2, a3, &v17, &v16, &v14, &v15, a8, a10);
   ServiceAudioTick_FE8BE((int)v10, a3, (int)&v17, a4);
   v11 = v14;
@@ -2231,7 +2231,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     }
     CopyColorRamp_8F6F8(3u, v8, v7, v22);
     sub_907CE();
-    SetFontStyle_120BB5(3, (int)v22);
+    SetFontStyle_120BB5(3, v22);
     if ( IsStarExploredBy_79E32(currentPlayer_19999C, selectedStar_199960) || IsPlayerOmniscient_79E06(currentPlayer_19999C) || StarHasContactedColony_78F4B(selectedStar_199960) )
     {
       v9 = &stars_19306C[selectedStar_199960];

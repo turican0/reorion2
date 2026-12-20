@@ -959,7 +959,7 @@ int sub_EFCEA(int a1, int a2)
   v4 = BuildColorRamp_8E5C5(netScreenState_192680->unknown270, (uint8_t)v15[0] + 1, v13[0] + 4);
   v12 += 25;
   qmemcpy(v9, v4, sizeof(v9));
-  SetFontStyle_120BB5(netScreenState_192680->unknown270, (int)v10);
+  SetFontStyle_120BB5(netScreenState_192680->unknown270, v10);
   SetFontColors3_120F07((int)v9);
   sprintf(v8, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
   v5 = GetStringWidth_12066F((int)v8);

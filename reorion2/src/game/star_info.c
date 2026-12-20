@@ -89,7 +89,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
     v27 = -1;
   else
     v27 = colonies_192B18[v26].owner;
-  SetFontStyle_120BB5((int16_t)loc_3A, (int)buf_2E);
+  SetFontStyle_120BB5((int16_t)loc_3A, buf_2E);
   SetFontCharSpacing_120E8C((int16_t)loc_36);
   loc_52 = GetFontHeight_122259() + 1;
   loc_42 = a6 + v59 + v61 + 6;
@@ -157,7 +157,7 @@ LABEL_12:
   if ( a10 )
   {
     Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, (int)vars2);
-    SetFontStyle_120BB5((int16_t)loc_3A, (int)buf_2E);
+    SetFontStyle_120BB5((int16_t)loc_3A, buf_2E);
     SetFontCharSpacing_120E8C((int16_t)loc_36);
   }
   else
@@ -382,7 +382,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
   if ( v50[0] )
   {
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, 110, 115), sizeof(v52));
-    SetFontStyle_120BB5((int16_t)v61, (int)v52);
+    SetFontStyle_120BB5((int16_t)v61, v52);
     SetFontCharSpacing_120E8C(v63);
     GetFontHeight_122259();
     if ( a8 )
@@ -414,7 +414,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
     LOWORD(v17) = (uint8_t)byte_10010[v19];
     v58 = v15;
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, (uint8_t)byte_10010[v19], v17 + 5), sizeof(v52));
-    SetFontStyle_120BB5((int16_t)v61, (int)v52);
+    SetFontStyle_120BB5((int16_t)v61, v52);
     SetFontCharSpacing_120E8C(v63);
     v65 = GetFontHeight_122259() + 1;
     sub_A432F(v58, v57, v53, &v56, &v55, &v54, &v59, (int)v51);
@@ -427,7 +427,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
     v46 = (uint8_t*)players_197F98 + 3753 * (int16_t)v64 + 21;
     v22 = GetHString_7A990(0x163u);
     v23 = sprintf(v49, v22, v46);
-    SetFontStyle_120BB5((int16_t)v61, (int)v52);   /* wave 182: 0xA2967 lea edx, [var_3C] survives sprintf */
+    SetFontStyle_120BB5((int16_t)v61, v52);   /* wave 182: 0xA2967 lea edx, [var_3C] survives sprintf */
     SetFontCharSpacing_120E8C(v63);
     if ( a8 )
     {
@@ -975,7 +975,7 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
     LOWORD(v16) = *(char *)(v16 + 41);
     v92 = v16;
     qmemcpy(v71, BuildColorRamp_8E5C5(1u, 110, 115), sizeof(v71));
-    SetFontStyle_120BB5(1, (int)v71);
+    SetFontStyle_120BB5(1, v71);
     if ( currentScreen_199A08 == 29 )
     {
       v17 = 624;
@@ -1397,7 +1397,7 @@ void sub_A3F21(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     if ( (int16_t)dword_1BBA52 > (int16_t)v13 )
       v8 = v13;
     sub_8EC70(v10, v12, v11 - 5, v8, 16, 0x3Du, 0x3Bu);
-    SetFontStyle_120BB5(4, (int)v9);
+    SetFontStyle_120BB5(4, v9);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA30BF je epilog funkce */
 }
@@ -1884,7 +1884,7 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
   v8 = players_197F98[currentPlayer_19999C].color;
   qmemcpy(v29, BuildColorRamp_8E5C5(1u, (uint8_t)byte_10010[v8], (uint8_t)byte_10010[v8] + 6), sizeof(v29));
   v28[0] = 0;
-  SetFontStyle_120BB5(1, (int)v29);
+  SetFontStyle_120BB5(1, v29);
   switch ( v24 )
   {
     case 0:
@@ -2008,11 +2008,11 @@ void sub_A4C41( int a1, int a2, int a3, int a4, int a5)
   a3 = (int16_t)a3;   /* ebx spilled to var_30 (word ptr): read as a word */
   a4 = (int16_t)a4;   /* ecx spilled to var_34 (word ptr): read as a word */
   qmemcpy(v15, BuildColorRamp_8E5C5(4u, 60, 65), sizeof(v15));
-  SetFontStyle_120BB5(4, (int)v15);
+  SetFontStyle_120BB5(4, v15);
   v17 = 305;
   v5 = GetStringWidth_12066F(a5);
   if ( v5 > 265 )
-    SetFontStyle_120BB5(3, (int)v15);
+    SetFontStyle_120BB5(3, v15);
   if ( v5 >= 60 )
     v6 = 2;
   else
@@ -2032,7 +2032,7 @@ void sub_A4C41( int a1, int a2, int a3, int a4, int a5)
   v22 = v11;
   v16 = (int16_t)v20;
   qmemcpy(v15, BuildColorRamp_8E5C5(v20, 60, 65), sizeof(v15));
-  SetFontStyle_120BB5(v16, (int)v15);
+  SetFontStyle_120BB5(v16, v15);
   SetFontCharSpacing_120E8C(v22);
   if ( (int16_t)v20 < 3 )
     v19 += 3 - v20;
@@ -2859,7 +2859,7 @@ int16_t ShowHelpPage_A59A1(int a1)
       *(_WORD *)&v31[v11 + 20] = v16;
       *(_WORD *)&v31[v11 + 36] = 339 - (v43 + 6);
     }
-    SetFontStyle_120BB5(4, (int)v33);
+    SetFontStyle_120BB5(4, v33);
     v17 = 1403 * (uint16_t)v46;
     if ( v30[v17] == 20 )
       v18 = 0;
@@ -2872,7 +2872,7 @@ int16_t ShowHelpPage_A59A1(int a1)
       v19 = 42;
     v20 = (uint16_t)v46;
     *(_WORD *)&v31[2 * (uint16_t)v46 + 52] = v19;
-    SetFontStyle_120BB5(2, (int)v32);
+    SetFontStyle_120BB5(2, v32);
     ++v46;
     v21 = MeasureTextHeightAlt_103CAF(339, (int)&v30[1403 * v20 + 103]) + v19;
     HIWORD(v9) = HIWORD(v46);
@@ -2960,7 +2960,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int a3)
   ShowTextBox_A62E0(60000);
   qmemcpy(v17, BuildColorRamp_8E5C5(5u, v31[0], v29[0]), sizeof(v17));
   qmemcpy(v18, BuildColorRamp_8E5C5(3u, v31[0], v29[0]), sizeof(v18));
-  SetFontStyle_120BB5(3, (int)v17);
+  SetFontStyle_120BB5(3, v17);
   v21 = Hook150_1E3DB6(339, a2);   /* 1.50 A5F53 */
   if ( sub_103D0C() >= 339 )
     v3 = 339;

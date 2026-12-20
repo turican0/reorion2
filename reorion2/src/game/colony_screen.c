@@ -1264,7 +1264,7 @@ int sub_BAF84( unsigned int a1, unsigned int a2)
     v4 = &unk_182C3E;
   else
     v4 = &unk_182C2E;
-  SetFontStyleShadow_120CCB(a1, (int)v4);
+  SetFontStyleShadow_120CCB(a1, v4);
   SetFontColors2_120EB9((int)&unk_182C26);
   return SetFontColors3_120F07((int)&unk_182C46 + 8 * a2);
 }
@@ -1298,7 +1298,7 @@ LABEL_8:
   {
     v3 = &unk_182C36;
   }
-  SetFontStyleShadow_120CCB(a1, (int)v3);
+  SetFontStyleShadow_120CCB(a1, v3);
   goto LABEL_8;
 }
 
@@ -1310,7 +1310,7 @@ int sub_BB012( unsigned int a1, unsigned int a2)
 
   SetFontEffectColors_120DED(80, 80);
   v3 = (char *)&unk_182C46 + 8 * a2;
-  SetFontStyleShadow_120CCB(a1, (int)v3);
+  SetFontStyleShadow_120CCB(a1, v3);
   SetFontColors2_120EB9((int)&unk_182C26);
   return SetFontColors3_120F07((int)v3);
 }

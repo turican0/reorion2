@@ -1011,7 +1011,7 @@ int sub_A13B0( int a1, int a2, int a3, int a4)
   v16 = v6;
   SetMapLabelFont_7A00A(v5, 0, v5);
   GetFontCurrentColors_8F625((int)v14);
-  SetFontStyle_120BB5(v3 <= 1, (int)v14);
+  SetFontStyle_120BB5(v3 <= 1, v14);
   v12 = ships_197F9C[(int16_t)v17].eta;
   v8 = GetHString_7A990(0x133u);
   v9 = v15 + a3;

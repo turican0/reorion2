@@ -264,7 +264,7 @@ int DrawCustomRacePicks_59105()
         FlicSetFrame_12B753(dword_19B70C, 0);
         FlicDraw_12A478(v54[(int16_t)v69 - 1] - 20, v66 + *((_WORD *)&v47 + (int16_t)v68), dword_19B70C);
       }
-      SetFontStyleShadow_120CCB(2, (int)v55);
+      SetFontStyleShadow_120CCB(2, v55);
       v46[0] = byte_178F21;
       v56 = (int16_t)v4;
       itoa(
@@ -327,7 +327,7 @@ int DrawCustomRacePicks_59105()
     v23 = v65 + *((_WORD *)&v47 + (int16_t)v68);
     v56 = 2 * (int16_t)v69;
     FlicDraw_12A478(*(_WORD *)((char *)&v54[-1] + v56) - 20, v23, dword_19B70C);
-    SetFontStyleShadow_120CCB(2, (int)v55);
+    SetFontStyleShadow_120CCB(2, v55);
     v57 = (int16_t)v22;
     itoa(
       *(char *)(((int)(intptr_t)dword_19B710)
@@ -376,7 +376,7 @@ int DrawCustomRacePicks_59105()
       FlicSetFrame_12B753(dword_19B70C, 0);
       v57 = 2 * (int16_t)v69;
       FlicDraw_12A478(*(_WORD *)((char *)&v54[-1] + v57) - 20, v67, dword_19B70C);
-      SetFontStyleShadow_120CCB(2, (int)v55);
+      SetFontStyleShadow_120CCB(2, v55);
       v56 = (int16_t)v34;
       itoa(*(char *)((uint8_t*)dword_19B710 + (int16_t)v34 - 11), v51, 10, v34);
       v45 = v46;
@@ -575,7 +575,7 @@ LABEL_54:
           v25 = &byte_19B688;
         else
           v25 = v57;
-        SetFontStyleShadow_120CCB(2, (int)v25);
+        SetFontStyleShadow_120CCB(2, v25);
         v61 = (int16_t)v19;
         v26 = v52;
         itoa(
@@ -665,7 +665,7 @@ LABEL_74:
                 v42 = &byte_19B688;
               else
                 v42 = v57;
-              SetFontStyleShadow_120CCB(2, (int)v42);
+              SetFontStyleShadow_120CCB(2, v42);
               v61 = (int16_t)v36;
               itoa(*(char *)((uint8_t*)dword_19B710 + (int16_t)v36 - 11), v52, 10, v36);
               v50 = v51;
@@ -771,7 +771,7 @@ LABEL_20:
         v11 = &byte_19B688;
       else
         v11 = v57;
-      SetFontStyleShadow_120CCB(2, (int)v11);
+      SetFontStyleShadow_120CCB(2, v11);
       v51[0] = byte_178F21;
       v61 = (int16_t)v4;
       itoa(
@@ -2543,7 +2543,7 @@ void DrawRaceSelectScreen_5BD97()
   {
     if ( byte_19B848[word_19B858] )
     {
-      SetFontStyleShadow_120CCB(4, (int)v26);
+      SetFontStyleShadow_120CCB(4, v26);
       LoadKenText_58F1E(72, v25, 100);
       HIBYTE(v3) = 0;
       // vlna 73: registrove argumenty z asm (DrawRaceSelectScreen_5BD97+9Bh):
@@ -2590,12 +2590,12 @@ LABEL_61:
   {
     int d = Hook150_1E1313();
 
-    SetFontStyleShadow_120CCB(2, (int)v26);
+    SetFontStyleShadow_120CCB(2, v26);
     SetFontEffectColors_120DED(0, 0);
     PrintWrappedTextEx_103915(0, 50, 391, d, 295);
     if ( word_19B85A == 13 )
     {
-      SetFontStyleShadow_120CCB(4, (int)v26);
+      SetFontStyleShadow_120CCB(4, v26);
       SetFontEffectColors_120DED(0, 0);
       PrintCentered_1210FD(197, 42, (int)(intptr_t)unk_19B85C);
     }
@@ -2659,7 +2659,7 @@ LABEL_49:
       while ( *v21 )
         ++v21;
       strcpy(v21, v20);
-      SetFontStyleShadow_120CCB(2, (int)v26);
+      SetFontStyleShadow_120CCB(2, v26);
       SetFontEffectColors_120DED(0, 0);
       // vlna 73: registrove argumenty z asm (DrawRaceSelectScreen_5BD97+3F1h):
       //   lea ecx, [ebp+82h+var_148] (= v24, sestaveny popis rasy)
@@ -2670,7 +2670,7 @@ LABEL_49:
       PrintWrappedTextEx_103915(0, 50, 391, (int)v24, 295);
       if ( word_19B85A == 13 )
       {
-        SetFontStyleShadow_120CCB(4, (int)v26);
+        SetFontStyleShadow_120CCB(4, v26);
         SetFontEffectColors_120DED(0, 0);
         PrintCentered_1210FD(197, 42, (int)(intptr_t)unk_19B85C);
       }

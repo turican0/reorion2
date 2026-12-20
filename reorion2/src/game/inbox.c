@@ -81,7 +81,7 @@ void DrawGalaxyMinimap_90C4F(
         if ( !currentScreen_199A08 )
         {
           SetFontCharSpacing_120E8C(2);
-          SetFontStyleShadow_120CCB(3, (int)v31);
+          SetFontStyleShadow_120CCB(3, v31);
           SetFontEffectColors_120DED(98, 101);
           v18 = v45;
           v19 = GetHString_7A990(0xF3u);
