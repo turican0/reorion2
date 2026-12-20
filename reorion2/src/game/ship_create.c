@@ -569,10 +569,10 @@ void CreateAntaranRaider_55161( int a1)
     MemClear_127776(v8, 0xBu);
   }
   while ( v6 < 8 );
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x18u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 7u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x18u);
   if ( (uint8_t)difficulty_199CB0 > 2u )
-    SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 9u);
+    SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 9u);
   v9 = &combatUnits_192864[a1];
   v10 = 36 * v9->unknown37;
   v9->unknown172 = 3;
@@ -665,8 +665,8 @@ void CreateAntaranMarauder_5542C( int a1)
     MemClear_127776(v8, 0xBu);
   }
   while ( v6 < 8 );
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x18u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 7u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x18u);
   if ( (uint8_t)difficulty_199CB0 <= 3u )
   {
     if ( (uint8_t)difficulty_199CB0 <= 2u )
@@ -790,7 +790,7 @@ void CreateAntaranIntruder_55738( int a1)
   }
   while ( v6 < 8 );
   Hook150_1E4941(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);   /* 1.50 0558BB */
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x18u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x18u);
   if ( (uint8_t)difficulty_199CB0 >= 2u )
   {
     if ( (uint8_t)difficulty_199CB0 <= 2u )
@@ -927,10 +927,10 @@ void CreateAntaranInterdictor_55B12( int a1)
     MemClear_127776(v8, 0xBu);
   }
   while ( v6 < 8 );
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x18u);
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x21u);
-  SetBit_127712(v7 + ((int)(intptr_t)combatUnits_192864) + 76, 0x1Au);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 7u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x18u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x21u);
+  SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 0x1Au);
   if ( difficulty_199CB0 )
   {
     if ( (uint8_t)difficulty_199CB0 <= 1u )
@@ -1080,10 +1080,10 @@ void CreateAntaranHarbinger_55F67( int a1)
     Hook150_1E4971(v3);
   else
     MemClear_127776((_BYTE *)(v5 + 159), 0xBu);
-  SetBit_127712(v3 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);
-  SetBit_127712(v3 + ((int)(intptr_t)combatUnits_192864) + 76, 0x18u);
-  SetBit_127712(v3 + ((int)(intptr_t)combatUnits_192864) + 76, 0x21u);
-  SetBit_127712(v3 + ((int)(intptr_t)combatUnits_192864) + 76, 0x1Au);
+  SetBit_127712(v3 + (uint8_t*)combatUnits_192864 + 76, 7u);
+  SetBit_127712(v3 + (uint8_t*)combatUnits_192864 + 76, 0x18u);
+  SetBit_127712(v3 + (uint8_t*)combatUnits_192864 + 76, 0x21u);
+  SetBit_127712(v3 + (uint8_t*)combatUnits_192864 + 76, 0x1Au);
   if ( difficulty_199CB0 )
   {
     if ( (uint8_t)difficulty_199CB0 <= 1u )
@@ -2820,7 +2820,7 @@ void UpgradeShipDrives_580F5()
       v12 = v11->star;
       if ( v12 <= -1
         || v11->design.type
-        || !(uint16_t)GetBit_1276F0(113 * v12 + (uint8_t*)stars_19306C + 56, v11->owner) )
+        || !(uint16_t)GetBit_1276F0(&stars_19306C[v12].hasColony, v11->owner) )
       {
         continue;
       }

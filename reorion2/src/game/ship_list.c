@@ -424,11 +424,11 @@ LABEL_61:
         LOWORD(v13) = 0;
       }
     }
-    if ( (uint16_t)GetBit_1276F0((uint8_t*)ships_197F9C + 129 * v18 + 118, 0x1Fu) )
+    if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 0x1Fu) )
       LOWORD(v13) = v13 + 500;
-    if ( (uint16_t)GetBit_1276F0((uint8_t*)ships_197F9C + 129 * v18 + 118, 6u) )
+    if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 6u) )
       LOWORD(v13) = v13 + 500;
-    if ( (uint16_t)GetBit_1276F0((uint8_t*)ships_197F9C + 129 * v18 + 118, 0x17u) )
+    if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 0x17u) )
       LOWORD(v13) = v13 + 500;
 LABEL_5DD1E:
     if ( (int16_t)v13 <= v1 )

@@ -1230,9 +1230,9 @@ void sub_2E98D()
   v6 = 0;
   while ( 1 )
   {
-    if ( (uint16_t)GetBit_1276F0(((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 76, v6) )
+    if ( (uint16_t)GetBit_1276F0(combatUnits_192864[curCombatUnit_1998F8].unknown76, v6) )
     {
-      if ( (uint16_t)GetBit_1276F0(((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 178, v6) )
+      if ( (uint16_t)GetBit_1276F0(combatUnits_192864[curCombatUnit_1998F8].unknown178, v6) )
       {
         v7 = v10;
       }
@@ -5596,7 +5596,7 @@ LABEL_72:
         while ( v43 < 39 && !v54 )
         {
           v51 = 313 * a1;
-          if ( (uint16_t)GetBit_1276F0(v51 + ((int)(intptr_t)combatUnits_192864) + 76, v43) )
+          if ( (uint16_t)GetBit_1276F0(v51 + (uint8_t*)combatUnits_192864 + 76, v43) )
           {
             if ( a4 == v59 )
             {
@@ -7096,7 +7096,7 @@ int sub_37254( int a1, int a2)
   v4 = -1;
   for ( i = 0; i < 39 && !v3; ++i )
   {
-    if ( (uint16_t)GetBit_1276F0(313 * (int16_t)a1 + ((int)(intptr_t)combatUnits_192864) + 76, i) )
+    if ( (uint16_t)GetBit_1276F0(combatUnits_192864[(int16_t)a1].unknown76, i) )
     {
       if ( v2 == (int16_t)a2 )
       {
@@ -7500,7 +7500,7 @@ int sub_38312( int a1, int a2, int a3)
     if ( v7 != -1 )
       ships_197F9C[v7].officer = -1;
   }
-  ClearBit_12772A(((int)(intptr_t)combatUnits_192864) + 313 * a1 + 72, 4u);
+  ClearBit_12772A(&combatUnits_192864[a1].unknown72, 4u);
   if ( CombatUnitHasWorkingSystem_4B0D3(a1, 24) && (int)Random_1247A0(0xAu) < 6 )
     return sub_39E15(a1, a2, a3, 4);
   if ( combatUnits_192864[a1].unknown32 == combatAttacker_1998AC )
@@ -7779,7 +7779,7 @@ LABEL_21:
 int sub_3883A( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return GetBit_1276F0(313 * a1 + ((int)(intptr_t)combatUnits_192864) + 72, 2u);
+  return GetBit_1276F0(&combatUnits_192864[a1].unknown72, 2u);
 }
 
 
@@ -7787,7 +7787,7 @@ int sub_3883A( int a1)
 int sub_38858( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return SetBit_127712(313 * a1 + ((int)(intptr_t)combatUnits_192864) + 72, 2u);
+  return SetBit_127712(&combatUnits_192864[a1].unknown72, 2u);
 }
 
 

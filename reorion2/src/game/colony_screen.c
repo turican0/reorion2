@@ -4631,10 +4631,7 @@ _BOOL1 sub_BEFA8( int a1)
   {
     v2 = &colonies_192B18[v1];
     if ( !v2->boughtProgress
-      && !(uint16_t)GetBit_1276F0(
-                              113 * planets_1930D4[v2->planet].star
-                            + (uint8_t*)stars_19306C
-                            + 42,
+      && !(uint16_t)GetBit_1276F0(&stars_19306C[planets_1930D4[v2->planet].star].blockaded,
                               currentPlayer_19999C) )
     {
       v3 = GetColonyBuyCost_E1085(&colonies_192B18[v1]);   /* wave 182: 0xBF006 */

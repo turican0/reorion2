@@ -2661,7 +2661,7 @@ int sub_23B7D( int a1)
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     if ( !players_197F98[i].eliminated
-      && (uint16_t)GetBit_1276F0((uint8_t*)players_197F98 + 3753 * a1 + 1412, i)
+      && (uint16_t)GetBit_1276F0(players_197F98[a1].playerContacts, i)
       && i != a1
       && Random_1247A0((int16_t)++v1) == 1 )
     {

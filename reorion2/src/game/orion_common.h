@@ -7607,12 +7607,9 @@ unsigned int MemSet_127678(char *a1, unsigned int result, int a3);   /* vlna 105
 void *MemCopyAligned_1276AE(void *result, void *a2, unsigned int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *MemCopyDwords_1276BD(void *result, void *a2, int a3);
 void *MemCopyDwords_1276BD(void *result, void *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int GetBit_1276F0(int a1, unsigned int a2);
-extern int GetBit_1276F0();
-// plna signatura: int SetBit_127712(int result, unsigned int a2);
-extern int SetBit_127712();
-// plna signatura: int ClearBit_12772A(int result, unsigned int a2);
-extern int ClearBit_12772A();
+int GetBit_1276F0(uint8_t *a1, unsigned int a2);
+int SetBit_127712(uint8_t *a1, unsigned int a2);
+int ClearBit_12772A(uint8_t *a1, unsigned int a2);
 // plna signatura: unsigned int MemClear_127776(_BYTE *a1, unsigned int result);
 unsigned int MemClear_127776(_BYTE *a1, unsigned int result);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BYTE *MemCopy_12779E(_BYTE *result, _BYTE *a2, unsigned int a3);
@@ -13882,9 +13879,6 @@ int sub_12760B(char *a1);
 // unsigned int MemSet_127678(char *a1, unsigned int result, int a3);
 void *MemCopyAligned_1276AE(void *result, void *a2, unsigned int a3);
 void *MemCopyDwords_1276BD(void *result, void *a2, int a3);
-int GetBit_1276F0(int a1, unsigned int a2);
-int SetBit_127712(int result, unsigned int a2);
-int ClearBit_12772A(int result, unsigned int a2);
 // unsigned int MemClear_127776(_BYTE *a1, unsigned int result);
 _BYTE *MemCopy_12779E(_BYTE *result, _BYTE *a2, unsigned int a3);
 void MemSwap_1277DE(void *a1, void *a2, unsigned int a3);   /* vlna 152 */

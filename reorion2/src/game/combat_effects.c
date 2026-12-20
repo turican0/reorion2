@@ -2160,7 +2160,7 @@ char sub_3B004( int a1, int a2)
       v7 = 1;
       v6 = 1;
     }
-    if ( (uint16_t)GetBit_1276F0(313 * a1 + ((int)(intptr_t)combatUnits_192864) + 76, i) == 1 )
+    if ( (uint16_t)GetBit_1276F0(combatUnits_192864[a1].unknown76, i) == 1 )
       ++v3;
   }
   return v7;
@@ -2302,7 +2302,7 @@ int sub_3B332( int a1, int a2, int a3)
   {
     if ( i == 10 && !a3 && (g_orion150 ? v7 <= 8 : v7 < 8) && combatUnits_192864[a1].unknown69 > 0 && sub_3AFE5(a1, v8) )   /* 1.50 03B38A */
       sub_3B077(a1, a2);
-    result = GetBit_1276F0(((int)(intptr_t)combatUnits_192864) + 313 * a1 + 76, i);
+    result = GetBit_1276F0(combatUnits_192864[a1].unknown76, i);
     if ( (_WORD)result )
       ++v8;
   }

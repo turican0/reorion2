@@ -1088,7 +1088,7 @@ LABEL_21:
       {
         a3[11] = 1;
       }
-      if ( (uint16_t)GetBit_1276F0(((int)(intptr_t)v20) + 31, a2) && !v37 && !a3[10] && !a3[12] && !a3[11] )
+      if ( (uint16_t)GetBit_1276F0(v20->blackHoleBlocks, a2) && !v37 && !a3[10] && !a3[12] && !a3[11] )
 LABEL_55:
         *a3 = 1;
     }
@@ -1198,7 +1198,7 @@ int sub_FFBD6( int a1, int a2, int a3)
   }
   if ( !v8 )
   {
-    v9 = GetBit_1276F0(((int)(intptr_t)v4) + 31, a3);
+    v9 = GetBit_1276F0(v4->blackHoleBlocks, a3);
     if ( (_WORD)v9 )
       return -1;
   }

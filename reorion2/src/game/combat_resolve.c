@@ -786,7 +786,7 @@ int sub_E6BCD( int a1, int a2)
       v12 = *(uint8_t *)(v6 + (uint8_t*)planets_1930D4 + 2);   /* E6C3C movzx si, byte */
       if ( (uint16_t)v12 != (uint16_t)a2 && (uint16_t)v12 != (uint16_t)v4 )   /* cmp si, cx / cmp si, di */
       {
-        if ( !(uint16_t)GetBit_1276F0((uint8_t*)stars_19306C + 113 * a2 + 31, v12)
+        if ( !(uint16_t)GetBit_1276F0(stars_19306C[a2].blackHoleBlocks, v12)
           && ((int16_t)stars_19306C[v12].x - v10) * ((int16_t)stars_19306C[v12].x - v10)
            + ((int16_t)stars_19306C[v12].y - v9) * ((int16_t)stars_19306C[v12].y - v9) < v11 )
         {
@@ -4430,7 +4430,7 @@ int16_t sub_EB87D(int a1)
             {
               v10 = i;
               SetBit_127712((uint8_t*)&stars_19306C[v10] + 31, v5);
-              LOWORD(v0) = SetBit_127712(113 * v5 + (uint8_t*)stars_19306C + 31, i);
+              LOWORD(v0) = SetBit_127712(stars_19306C[v5].blackHoleBlocks, i);
               break;
             }
             ++v11;

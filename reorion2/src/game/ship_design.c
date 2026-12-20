@@ -4528,7 +4528,7 @@ int sub_6A7C8( int a1, int a2)
   v18->unknown248 = 0;
   for ( i = 0; i < 39 && !(_WORD)v20; ++i )
   {
-    if ( (uint16_t)GetBit_1276F0((uint8_t*)players_197F98 + 3753 * a1 + 806 + 99 * a2 + 23, i) )
+    if ( (uint16_t)GetBit_1276F0(players_197F98[a1].blueprints[a2].specials, i) )
     {
       v23 = v21++;
       shipDesignState_1927A8->unknown181[v23] = i;

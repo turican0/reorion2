@@ -1520,7 +1520,7 @@ int Hook150_1E4598(int player, int count)
     id = *ESEG150(0x23E1A3 + k);
     if ( Special150_Has(player, id) && (int16_t)count < 8 )
     {
-      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, id);
+      SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, id);
       return count + 1;
     }
   }
@@ -1535,7 +1535,7 @@ int Hook150_1E4615(int player, int count)
 
   if ( Special150_Has(player, id) && (int16_t)count < 8 )
   {
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, id);
+    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, id);
     return count + 1;
   }
   return count;
@@ -2208,7 +2208,7 @@ int Hook150_1E0C29(int a1, int a2, int a3, int v20)
 /* 56170 replaces MemClear_127776(record + 9Fh, 11): SetBit_127712(combatUnits_192864 + ebx + 4Ch, byte 23DEA6) */
 void Hook150_1E4971(int ebx)
 {
-  SetBit_127712(ebx + ((int)(intptr_t)combatUnits_192864) + 0x4C, *ESEG150(0x23DEA6));
+  SetBit_127712(ebx + (uint8_t*)combatUnits_192864 + 0x4C, *ESEG150(0x23DEA6));
 }
 
 //----- (001E4988) --------------------------------------------------------

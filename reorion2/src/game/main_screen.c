@@ -6222,7 +6222,7 @@ void DrawChooseStarOnMap_8AF4E(int a1)
         GetStarMapPosition_85B93(word_199838, &v13, &v10);
         v2 = CalcStarDistance_EBEB7(v1, word_199838);   /* wave 182: result was dropped */
         v3 = v2;
-        if ( (uint16_t)GetBit_1276F0(113 * v1 + (uint8_t*)stars_19306C + 31, word_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
+        if ( (uint16_t)GetBit_1276F0(stars_19306C[v1].blackHoleBlocks, word_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
         {
           SetFontEffectColors_120DED(0, 0);
           SetFontStyleOutline_120D79(2, (int)v7);

@@ -933,7 +933,7 @@ _BOOL1 HasColonyAtStar_79D1C( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (uint16_t)GetBit_1276F0((uint8_t*)stars_19306C + 113 * a2 + 56, a1) != 0;
+  return (uint16_t)GetBit_1276F0(&stars_19306C[a2].hasColony, a1) != 0;
 }
 
 

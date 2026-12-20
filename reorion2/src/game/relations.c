@@ -103,15 +103,15 @@ void sub_4D18E()
     v8->unknown178[v9] = 0;
   }
   while ( (int16_t)v7 < 5 );
-  SetBit_127712(((int)(intptr_t)v8) + 76, 5u);
-  SetBit_127712(313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864) + 76, 7u);
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x18u);
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x1Au);
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0xEu);
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x1Bu);
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x1Du);
+  SetBit_127712(v8->unknown76, 5u);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 7u);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x18u);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Au);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0xEu);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Bu);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Du);
   v10 = 0;
-  SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x20u);
+  SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x20u);
   do
   {
     v11 = (_BYTE *)(11 * v10++ + ((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 82);

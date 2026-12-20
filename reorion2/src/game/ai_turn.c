@@ -3238,7 +3238,7 @@ LABEL_136:
         v242 -= 2;
         v103 = *(int16_t *)(v242 + dword_1AA1D4);
         v100 = 129 * v103;
-        v258 = GetBit_1276F0(129 * v103 + (uint8_t*)ships_197F9C + 23, 0xBu);
+        v258 = GetBit_1276F0(ships_197F9C[v103].design.specials, 0xBu);
         v44 = ships_197F9C[v103].star;
         v104 = ships_197F9C[v103].owner;
         v199 = v104;
@@ -7074,7 +7074,7 @@ void sub_D9A7E(int a1, int a2, int a3, int a4)
       v52 -= 2;
       v7 = *(int16_t *)&v29[v52];
       v5 = 129 * v7;
-      v8 = GetBit_1276F0(129 * v7 + (uint8_t*)ships_197F9C + 23, 0xBu);
+      v8 = GetBit_1276F0(ships_197F9C[v7].design.specials, 0xBu);
       v30[v7 + 500] = 10;
       v58 = v8;
       v42 = *(_DWORD *)v4;
@@ -8312,7 +8312,7 @@ void sub_DAFD4()
         v20 = (int16_t)v13[v8 / 2 - 1];   /* wave 182: 0xDB149 */
         --v22;
         v8 -= 2;
-        if ( (uint8_t)GetBit_1276F0((uint8_t*)ships_197F9C + 129 * v20 + 23, 0xBu)
+        if ( (uint8_t)GetBit_1276F0(ships_197F9C[v20].design.specials, 0xBu)
           || (((int)*(uint8_t *)(v6 + dword_1AA214) >> word_1AA24C) & 1) != 0 )
         {
           v9 = dword_1AA1E8 + 576 * ships_197F9C[v20].star + v26;

@@ -3914,8 +3914,8 @@ LABEL_3:
     goto LABEL_28;
   }
   v4 = *(uint8_t *)((uint8_t*)combatUnits_192864 + v2 + 58);
-  if ( (uint16_t)GetBit_1276F0(v2 + ((int)(intptr_t)combatUnits_192864) + 76, 2u) == 1
-    && !(uint16_t)GetBit_1276F0(v2 + ((int)(intptr_t)combatUnits_192864) + 178, 2u) )
+  if ( (uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 76, 2u) == 1
+    && !(uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 178, 2u) )
   {
     v4 += 5;
   }
@@ -4556,7 +4556,7 @@ void sub_4602A()
     v8 = 0;
     for ( i = 0; i < 39; ++i )
     {
-      if ( (uint16_t)GetBit_1276F0(((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 76, i) == 1 )
+      if ( (uint16_t)GetBit_1276F0(combatUnits_192864[curCombatUnit_1998F8].unknown76, i) == 1 )
       {
         v10 = 5 * (v8++ + v5);
         word_192C80[v10] = *(int16_t *)((char *)&word_17EEE6 + 47 * i);
@@ -7104,7 +7104,7 @@ int sub_4954A( int a1, int a2)
     v26 = (int16_t)a2;
     v27 = 313 * v26 + ((int)(intptr_t)combatUnits_192864) + 76;
     *(_BYTE *)(v27 + 99) = byte_180022[36 * combatUnits_192864[v26].unknown37];
-    if ( (uint16_t)GetBit_1276F0(v27, 0x24u) == 1 && !(uint16_t)GetBit_1276F0(313 * v26 + ((int)(intptr_t)combatUnits_192864) + 178, 0x24u) )
+    if ( (uint16_t)GetBit_1276F0(v27, 0x24u) == 1 && !(uint16_t)GetBit_1276F0(combatUnits_192864[v26].unknown178, 0x24u) )
       combatUnits_192864[v26].unknown175 *= 2;
   }
   v28 = (int16_t)a2;
@@ -8258,7 +8258,7 @@ void sub_4AA36( int a1, int a2)
     if ( g_orion150 )   /* 1.50 04AF7E, 04AF95: sub_1E4717, sub_1E1F52 */
       Hook150_1E4717(a1);
     if ( players_197F98[combatDefender_19988E].techs[26] == 3 )
-      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 5u);
+      SetBit_127712(combatUnits_192864[0].unknown76, 5u);
   }
   v46 = combatUnits_192864;
   combatUnits_192864[0].unknown170 = 0;
@@ -8323,8 +8323,8 @@ bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 313 * a1;
   v3 = 0;
-  if ( (uint16_t)GetBit_1276F0(v2 + ((int)(intptr_t)combatUnits_192864) + 76, a2) == 1 )
-    return (uint16_t)GetBit_1276F0(v2 + ((int)(intptr_t)combatUnits_192864) + 178, a2) == 0;
+  if ( (uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 76, a2) == 1 )
+    return (uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 178, a2) == 0;
   return v3;
 }
 
@@ -8973,29 +8973,29 @@ void sub_4BBD5( unsigned int a1, int a2)
   v23 = 0;
   if ( players_197F98[v16].techs[82] == 3 )
   {
-    SetBit_127712(((int)(intptr_t)v21) + 76, 0xEu);
+    SetBit_127712(v21->unknown76, 0xEu);
     v23 = 1;
     (uint16_t)combatUnits_192864[numCombatUnits_1998C0].unknown194 *= 3;
   }
   if ( players_197F98[v16].techs[56] == 3 )
   {
     ++v23;
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x1Bu);
+    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Bu);
   }
   if ( players_197F98[v16].techs[161] == 3 && v23 < 8 )
   {
     ++v23;
-    SetBit_127712(313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864) + 76, 0x1Eu);
+    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Eu);
   }
   if ( players_197F98[v16].techs[81] == 3 && v23 < 8 )
   {
     ++v23;
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0xDu);
+    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0xDu);
   }
   if ( players_197F98[v16].techs[112] == 3 && v23 < 8 )
   {
     ++v23;
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x14u);
+    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x14u);
   }
   if ( players_197F98[v16].techs[199] == 3 && v23 < 8 )
   {
@@ -9017,42 +9017,42 @@ LABEL_40:
       else if ( players_197F98[v16].techs[196] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x25u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x25u);
       }
       if ( players_197F98[v16].techs[159] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x1Du);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Du);
       }
       if ( players_197F98[v16].techs[26] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 5u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 5u);
       }
       if ( players_197F98[v16].techs[85] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0xFu);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0xFu);
       }
       if ( players_197F98[v16].techs[175] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x20u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x20u);
       }
       if ( players_197F98[v16].techs[1] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864) + 76, 1u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 1u);
       }
       if ( players_197F98[v16].techs[151] == 3 && v23 < 8 )
       {
         ++v23;
-        SetBit_127712(((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 76, 0x19u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x19u);
       }
       if ( g_orion150 )   /* 1.50 04C31C: sub_1E4615 - special 23E1AC */
         v23 = Hook150_1E4615(v16, v23);
       if ( players_197F98[v16].techs[190] == 3 && v23 < 8 )
-        SetBit_127712(313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864) + 76, 0x23u);
+        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x23u);
       v26 = numCombatUnits_1998C0;
       combatUnits_192864[numCombatUnits_1998C0].unknown170 += combatUnits_192864[numCombatUnits_1998C0].unknown170
                                                           * v79
@@ -9286,7 +9286,7 @@ LABEL_40:
     v25 = 9;
   }
   ++v23;
-  SetBit_127712(((int)(intptr_t)v24) + 76, v25);
+  SetBit_127712(v24->unknown76, v25);
   goto LABEL_40;
 }
 // 4BFAD: conditional instruction was optimized away because bx.2<2u
