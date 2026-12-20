@@ -2924,19 +2924,19 @@ int SetupMainMenuButtons_80AE4()
   v0 = sprintf(v4, "save%d.gam", 10);
   ClearFields_11C2F0();
   if ( (uint8_t)v6 <= 1u && FindMoxSetPath_1114D7(v4, v5) == 1 )
-    *(_WORD *)(dword_19C090 + 12) = AddHiddenField_11438B(415, 172, 567, 193, aC_1, 41);
+    dword_19C090[0].unknown12 = AddHiddenField_11438B(415, 172, 567, 193, aC_1, 41);
   else
-    *(_WORD *)(dword_19C090 + 12) = -1000;
+    dword_19C090[0].unknown12 = -1000;
   if ( word_1999E4 || FindMoxSetPath_1114D7(aSaveGam, v5) != 1 )
-    *(_WORD *)(dword_19C090 + 26) = -1000;
+    dword_19C090[1].unknown12 = -1000;
   else
-    *(_WORD *)(dword_19C090 + 26) = AddHiddenField_11438B(415, 195, 567, 215, aLnmhq, 41);
-  *(_WORD *)(dword_19C090 + 40) = AddHiddenField_11438B(415, 217, 567, 238, &aLnmhq[1], 41);
-  *(_WORD *)(dword_19C090 + 54) = AddHiddenField_11438B(415, 240, 567, 260, &aLnmhq[2], 41);
-  *(_WORD *)(dword_19C090 + 68) = AddHiddenField_11438B(415, 262, 567, 283, &aLnmhq[3], 41);
+    dword_19C090[1].unknown12 = AddHiddenField_11438B(415, 195, 567, 215, aLnmhq, 41);
+  dword_19C090[2].unknown12 = AddHiddenField_11438B(415, 217, 567, 238, &aLnmhq[1], 41);
+  dword_19C090[3].unknown12 = AddHiddenField_11438B(415, 240, 567, 260, &aLnmhq[2], 41);
+  dword_19C090[4].unknown12 = AddHiddenField_11438B(415, 262, 567, 283, &aLnmhq[3], 41);
   v2 = AddHiddenField_11438B(415, 285, 567, 306, &aLnmhq[4], 41);
-  result = dword_19C090;
-  *(_WORD *)(dword_19C090 + 82) = v2;
+  result = ((int)(intptr_t)dword_19C090);
+  dword_19C090[5].unknown12 = v2;
   return result;
 }
 
@@ -3361,44 +3361,44 @@ void DrawMainMenuScreen_813A4(int16_t *a1)
     dword_19C078 = 422;
     word_19994C = 0;
   }
-  if ( word_1999BC == *(_WORD *)(dword_19C090 + 12) )
+  if ( word_1999BC == dword_19C090[0].unknown12 )
   {
     v3 = 172;
-    v4 = *(_DWORD *)(dword_19C090 + 4);
+    v4 = dword_19C090[0].unknown4;
   }
-  else if ( word_1999BC == *(_WORD *)(dword_19C090 + 26) )
+  else if ( word_1999BC == dword_19C090[1].unknown12 )
   {
     v3 = 195;
-    v4 = *(_DWORD *)(dword_19C090 + 18);
+    v4 = dword_19C090[1].unknown4;
   }
-  else if ( word_1999BC == *(_WORD *)(dword_19C090 + 40) )
+  else if ( word_1999BC == dword_19C090[2].unknown12 )
   {
     v3 = 217;
-    v4 = *(_DWORD *)(dword_19C090 + 32);
+    v4 = dword_19C090[2].unknown4;
   }
-  else if ( word_1999BC == *(_WORD *)(dword_19C090 + 54) )
+  else if ( word_1999BC == dword_19C090[3].unknown12 )
   {
     v3 = 240;
-    v4 = *(_DWORD *)(dword_19C090 + 46);
+    v4 = dword_19C090[3].unknown4;
   }
-  else if ( word_1999BC == *(_WORD *)(dword_19C090 + 68) )
+  else if ( word_1999BC == dword_19C090[4].unknown12 )
   {
     v3 = 262;
-    v4 = *(_DWORD *)(dword_19C090 + 60);
+    v4 = dword_19C090[4].unknown4;
   }
   else
   {
-    if ( word_1999BC != *(_WORD *)(dword_19C090 + 82) )
+    if ( word_1999BC != dword_19C090[5].unknown12 )
       goto LABEL_16;
     v3 = 285;
-    v4 = *(_DWORD *)(dword_19C090 + 74);
+    v4 = dword_19C090[5].unknown4;
   }
   FlicDraw_12A478(415, v3, v4);
 LABEL_16:
-  if ( *(int16_t *)(dword_19C090 + 12) == -1000 )
-    FlicDraw_12A478(415, 172, *(_DWORD *)(dword_19C090 + 8));
-  if ( *(int16_t *)(dword_19C090 + 26) == -1000 )
-    FlicDraw_12A478(415, 195, *(_DWORD *)(dword_19C090 + 22));
+  if ( (int16_t)dword_19C090[0].unknown12 == -1000 )
+    FlicDraw_12A478(415, 172, dword_19C090[0].unknown8);
+  if ( (int16_t)dword_19C090[1].unknown12 == -1000 )
+    FlicDraw_12A478(415, 195, dword_19C090[1].unknown8);
   { static int n = 0; if ( n++ < 5 ) {
       PortDebug_Checkpoint("tit.813A4_vstup", n);
       PortDebug_Checkpoint("tit.povoleno_19C09D", (uint8_t)byte_19C09D); } }
@@ -3563,10 +3563,10 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   ShowCredits_8156B(210, v5, a4);
   ServiceAudioTick_FE8BE(0, 210, v5, a4);
   gameMode_199F3A = 0;
-  dword_19C090 = (int)(_DWORD*)AllocateFirstBlock_110CEE(dword_192EE8, 210);
+  dword_19C090 = (type_rec_19C090 *)AllocateFirstBlock_110CEE(dword_192EE8, 210);
   dword_19C084 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 40);
   ServiceAudioTick_FE8BE(dword_19C084, -1, 210, a4);
-  memset(dword_19C090, -1, 210);
+  memset(((int)(intptr_t)dword_19C090), -1, 210);
   dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C(dword_192EE8, 632);
   dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 1000);
   v7 = -1;
@@ -3635,15 +3635,15 @@ LABEL_13:
         v13 = v12;
         word_1999BC = (uint16_t)GetHoverField_114177();
         MarkTime_12C2A0();
-        if ( (_WORD)v12 == *(_WORD *)(dword_19C090 + 12) || v7 == 67 && *(int16_t *)(dword_19C090 + 12) != -1000 )
+        if ( (_WORD)v12 == dword_19C090[0].unknown12 || v7 == 67 && (int16_t)dword_19C090[0].unknown12 != -1000 )
           break;
-        if ( (_WORD)v12 == *(_WORD *)(dword_19C090 + 40) || (_WORD)v12 == (_WORD)v15 || v7 == 78 )
+        if ( (_WORD)v12 == dword_19C090[2].unknown12 || (_WORD)v12 == (_WORD)v15 || v7 == 78 )
         {
           currentScreen_199A08 = 13;
           returnScreen_199A10 = 0;
           goto LABEL_50;
         }
-        if ( (_WORD)v12 == *(_WORD *)(dword_19C090 + 26) || v7 == 76 )
+        if ( (_WORD)v12 == dword_19C090[1].unknown12 || v7 == 76 )
         {
           if ( sub_810C7(v15) )
           {
@@ -3674,15 +3674,15 @@ LABEL_23:
         }
         else
         {
-          if ( (_WORD)v12 == *(_WORD *)(dword_19C090 + 54) || v7 == 77 )
+          if ( (_WORD)v12 == dword_19C090[3].unknown12 || v7 == 77 )
           {
             currentScreen_199A08 = 15;
           }
           else
           {
-            if ( (_WORD)v12 != *(_WORD *)(dword_19C090 + 68) && v7 != 72 )
+            if ( (_WORD)v12 != dword_19C090[4].unknown12 && v7 != 72 )
             {
-              if ( (_WORD)v12 != *(_WORD *)(dword_19C090 + 82) && v7 != 81 )
+              if ( (_WORD)v12 != dword_19C090[5].unknown12 && v7 != 81 )
                 goto LABEL_51;
               currentScreen_199A08 = 7;
               goto LABEL_50;
@@ -3736,7 +3736,7 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v11; // eax
   int v12; // ebx
   _DWORD *v13; // edx
-  int v14; // eax
+  type_rec_19C090 *v14; // eax
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
   v4 = mainPool_192ED4;
@@ -3750,18 +3750,18 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
     v8 = LbxReloadNext_126B42((int)aMainmenuLbx, (int16_t)v5, mainPool_192ED4);
     v9 = mainPool_192ED4;
     v10 = v5 + 1;
-    *(_DWORD *)((char *)v7 + dword_19C090) = v8;
+    *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090)) = v8;
     v11 = LbxReloadNext_126B42((int)aMainmenuLbx, (int16_t)v10, v9);
     v12 = mainPool_192ED4;
     ++v10;
-    *(_DWORD *)((char *)v7 + dword_19C090 + 4) = v11;
+    *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 4) = v11;
     v13 = LbxReloadNext_126B42((int)aMainmenuLbx, (int16_t)v10, v12);
     v14 = dword_19C090;
     ++v6;
-    *(int16_t *)((char *)v7 + dword_19C090 + 12) = -1000;
+    *(int16_t *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 12) = -1000;
     v5 = v10 + 1;
-    *(_DWORD *)((char *)v7 + v14 + 8) = v13;
-    ServiceAudioTick_FE8BE(v14, (int)v13, v12, v7);
+    *(_DWORD *)((char *)v7 + ((int)(intptr_t)v14) + 8) = v13;
+    ServiceAudioTick_FE8BE(((int)(intptr_t)v14), (int)v13, v12, v7);
   }
   while ( v6 < 6 );
   // PORT (vlna 26 pokr. 52): `loc_810C1` je tyz sdileny epilog PlayMainMenuAnimation_80DB4,

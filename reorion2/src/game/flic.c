@@ -66,8 +66,8 @@ int FlicDraw_12A478( int a1, int a2, int a3)
   v11 = *(_WORD *)(a3 + 2) + a2 - 1;
   if ( (*(_BYTE *)(a3 + 11) & 0x10) != 0 )
     sub_12AE00();
-  v3 = curFlic_1BC2A8;
-  v8 = (int *)(curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16)));
+  v3 = ((int)(intptr_t)curFlic_1BC2A8);
+  v8 = (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16)));
   if ( clippingEnabled_1845D8 )
   {
     if ( a1 > (int16_t)dword_1BBA4E
@@ -96,7 +96,7 @@ int FlicDraw_12A478( int a1, int a2, int a3)
   {
     if ( word_1845DA )
     {
-      if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 3) == 0 )
+      if ( (curFlic_1BC2A8->unknown11 & 3) == 0 )
         sub_148F57(a1, a2, (int)v8);
     }
     else
@@ -106,16 +106,16 @@ int FlicDraw_12A478( int a1, int a2, int a3)
         v3 = a2;
         sub_138CEE(a1, a2, v12, v11);
       }
-      switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
+      switch ( curFlic_1BC2A8->unknown11 & 3 )
       {
         case 0:
-          if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
+          if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
             sub_148C33(a1, a2, v8);
           else
             sub_1489F4(a1, a2, v8);
           break;
         case 1:
-          if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
+          if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
             sub_1487E0(a1, a2, v8);
           else
             sub_14861D(a1, a2, (char *)v8);
@@ -133,18 +133,18 @@ int FlicDraw_12A478( int a1, int a2, int a3)
   {
     if ( dword_1BBA28 >= 2 )
     {
-      result = curFlic_1BC2A8;
+      result = ((int)(intptr_t)curFlic_1BC2A8);
       if ( !*(_WORD *)curFlic_1BC2A8 )
         return result;
-      result = curFlic_1BC2A8;
-      if ( !*(_WORD *)(curFlic_1BC2A8 + 2) )
+      result = ((int)(intptr_t)curFlic_1BC2A8);
+      if ( !*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) )
         return result;
       v3 = a2;
-      sub_138CEE(a1, a2, *(int16_t *)curFlic_1BC2A8 + a1 - 1, a2 + (*(int *)curFlic_1BC2A8 >> 16) - 1);
+      sub_138CEE(a1, a2, *(int16_t *)curFlic_1BC2A8 + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
     }
-    if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 8) != 0 )
+    if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
     {
-      switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
+      switch ( curFlic_1BC2A8->unknown11 & 3 )
       {
         case 0:
           sub_12ACA4(a1, a2, (int)v8);
@@ -168,7 +168,7 @@ int FlicDraw_12A478( int a1, int a2, int a3)
     }
     else
     {
-      LOBYTE(v6) = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
+      LOBYTE(v6) = curFlic_1BC2A8->unknown11 & 3;
       switch ( (char)v6 )
       {
         case 0:
@@ -193,35 +193,35 @@ int FlicDraw_12A478( int a1, int a2, int a3)
     }
   }
 LABEL_57:
-  ++*(_WORD *)(curFlic_1BC2A8 + 4);
-  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = curFlic_1BC2A8;
-    if ( *(uint8_t *)(curFlic_1BC2A8 + 8) < *(int16_t *)(curFlic_1BC2A8 + 4) )
+    result = ((int)(intptr_t)curFlic_1BC2A8);
+    if ( curFlic_1BC2A8->unknown8 < *(int16_t *)((uint8_t*)curFlic_1BC2A8 + 4) )
     {
-      if ( *(int *)(curFlic_1BC2A8 + 2) >> 16 == *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 )
+      if ( curFlic_1BC2A8->unknown2 >> 16 == curFlic_1BC2A8->unknown8 + 1 )
       {
-        result = curFlic_1BC2A8;
-        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
+        result = ((int)(intptr_t)curFlic_1BC2A8);
+        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = curFlic_1BC2A8;
-        if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
+        result = ((int)(intptr_t)curFlic_1BC2A8);
+        if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
         {
-          result = curFlic_1BC2A8;
-          *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
+          result = ((int)(intptr_t)curFlic_1BC2A8);
+          *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
   }
   else
   {
-    result = curFlic_1BC2A8;
-    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
+    result = ((int)(intptr_t)curFlic_1BC2A8);
+    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
-      result = curFlic_1BC2A8;
-      *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
+      result = ((int)(intptr_t)curFlic_1BC2A8);
+      *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
     }
   }
   return result;
@@ -245,7 +245,7 @@ int sub_12A914( int a1, int a2, int a3)
   int16_t v17; // [esp+50h] [ebp-10h]
   int16_t v18; // [esp+54h] [ebp-Ch]
 
-  v17 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v17 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v9 = *(uint16_t *)(a3 + 2);
   v11 = a1 + (v9 + a2) * HIDWORD(qword_184530);
   v8 = v11;
@@ -306,7 +306,7 @@ int sub_12AAA1( int a1, int a2, int a3)
   int16_t v12; // [esp+4Ch] [ebp-Ch]
   uint8_t v13; // [esp+50h] [ebp-8h]
 
-  v12 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v12 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -359,7 +359,7 @@ int sub_12ABCC( int a1, int a2, int a3)
   uint8_t v11; // [esp+30h] [ebp-8h]
 
   v10 = *(_WORD *)curFlic_1BC2A8;
-  v9 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v9 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
   v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
@@ -400,7 +400,7 @@ int sub_12ACA4( int a1, int a2, int a3)
   int16_t v12; // [esp+4Ch] [ebp-Ch]
   uint8_t v13; // [esp+50h] [ebp-8h]
 
-  v12 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v12 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -450,7 +450,7 @@ int sub_12AE00()
   int v3; // [esp+8h] [ebp-10h]
   int v4; // [esp+14h] [ebp-4h]
 
-  dword_1BC2A4 = 4 * (*(int *)(curFlic_1BC2A8 + 4) >> 16) + curFlic_1BC2A8 + 16;
+  dword_1BC2A4 = 4 * (*(int *)((uint8_t*)curFlic_1BC2A8 + 4) >> 16) + ((int)(intptr_t)curFlic_1BC2A8) + 16;
   v2 = *(int16_t *)dword_1BC2A4;
   v3 = *(int *)dword_1BC2A4 >> 16;
   for ( i = 0; ; ++i )
@@ -483,7 +483,7 @@ int sub_12AEC0( int a1, int a2, int a3)
   uint8_t v11; // [esp+30h] [ebp-8h]
 
   v10 = *(_WORD *)curFlic_1BC2A8;
-  v9 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v9 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
   v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
@@ -568,7 +568,7 @@ int sub_12B0B7( int a1, int a2, int a3)
 
   v7 = 0;
   dword_1BB8A4(5 * (dword_1BBA64 >> 16));
-  v15 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v15 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v10 = *(uint16_t *)(a3 + 2);
   v11 = a1 + (v10 + a2) * HIDWORD(qword_184530);
   v8 = v11;
@@ -858,7 +858,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
   int v11; // [esp+28h] [ebp-4h]
 
   v10 = result;
-  curFlic_1BC2A8 = (int)a3;
+  curFlic_1BC2A8 = (type_flic_header *)a3;
   HIWORD(v3) = HIWORD(result);
   LOWORD(v3) = *a3 + result;
   v11 = v3 - 1;
@@ -893,8 +893,8 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         v8 = dword_1BBA52;
     }
   }
-  v5 = curFlic_1BC2A8;
-  v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 4 * (*(int *)(curFlic_1BC2A8 + 2) >> 16) + 12);
+  v5 = ((int)(intptr_t)curFlic_1BC2A8);
+  v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 4 * (curFlic_1BC2A8->unknown2 >> 16) + 12);
   if ( v9 )
   {
     if ( !word_1845DA )
@@ -904,7 +904,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         v5 = (int16_t)a2;
         sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
       }
-      switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
+      switch ( curFlic_1BC2A8->unknown11 & 3 )
       {
         case 0:
           sub_12BC0B(v10, a2, v6);
@@ -927,7 +927,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
       v5 = (int16_t)a2;
       sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
     }
-    switch ( *(_BYTE *)(curFlic_1BC2A8 + 11) & 3 )
+    switch ( curFlic_1BC2A8->unknown11 & 3 )
     {
       case 0:
         sub_12BAEB(v10, a2, v6);
@@ -942,35 +942,35 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         break;
     }
   }
-  ++*(_WORD *)(curFlic_1BC2A8 + 4);
-  if ( (*(_BYTE *)(curFlic_1BC2A8 + 11) & 0x20) != 0 )
+  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = curFlic_1BC2A8;
-    if ( *(uint8_t *)(curFlic_1BC2A8 + 8) < *(int16_t *)(curFlic_1BC2A8 + 4) )
+    result = ((int)(intptr_t)curFlic_1BC2A8);
+    if ( curFlic_1BC2A8->unknown8 < *(int16_t *)((uint8_t*)curFlic_1BC2A8 + 4) )
     {
-      if ( *(int *)(curFlic_1BC2A8 + 2) >> 16 == *(uint8_t *)(curFlic_1BC2A8 + 8) + 1 )
+      if ( curFlic_1BC2A8->unknown2 >> 16 == curFlic_1BC2A8->unknown8 + 1 )
       {
-        result = curFlic_1BC2A8;
-        *(_WORD *)(curFlic_1BC2A8 + 4) = 0;
+        result = ((int)(intptr_t)curFlic_1BC2A8);
+        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
       }
       else
       {
-        result = curFlic_1BC2A8;
-        if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
+        result = ((int)(intptr_t)curFlic_1BC2A8);
+        if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
         {
-          result = curFlic_1BC2A8;
-          *(_WORD *)(curFlic_1BC2A8 + 4) = *(_WORD *)(curFlic_1BC2A8 + 6) - 1;
+          result = ((int)(intptr_t)curFlic_1BC2A8);
+          *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
   }
   else
   {
-    result = curFlic_1BC2A8;
-    if ( *(_WORD *)(curFlic_1BC2A8 + 4) >= *(_WORD *)(curFlic_1BC2A8 + 6) )
+    result = ((int)(intptr_t)curFlic_1BC2A8);
+    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
-      result = curFlic_1BC2A8;
-      *(_WORD *)(curFlic_1BC2A8 + 4) = *(uint8_t *)(curFlic_1BC2A8 + 8);
+      result = ((int)(intptr_t)curFlic_1BC2A8);
+      *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
     }
   }
   return result;
@@ -991,7 +991,7 @@ int sub_12BAEB( int a1, int a2, int a3)
   int16_t v11; // [esp+38h] [ebp-18h]
   int16_t v12; // [esp+4Ch] [ebp-4h]
 
-  v12 = *(_WORD *)(curFlic_1BC2A8 + 2);
+  v12 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -1080,10 +1080,10 @@ int sub_12BC0B( int a1, int a2, int a3)
     v20 = dword_1BBA4E - v17 + 1;
   else
     v20 = v25 + a1 - v17;
-  if ( (int16_t)(*(_WORD *)(curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)(*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
     v21 = dword_1BBA52 - v19 + 1;
   else
-    v21 = *(_WORD *)(curFlic_1BC2A8 + 2) + a2 - v19;
+    v21 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - v19;
   v9 = *(uint16_t *)(a3 + 2);
   v7 = a1 + v19 * HIDWORD(qword_184530);
   v8 = v7;

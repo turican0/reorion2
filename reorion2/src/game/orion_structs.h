@@ -844,6 +844,68 @@ typedef struct {
     uint8_t unknown665[3591];        // +665
 } type_rec_19B888;                   // 4256 B
 
+/* dword_19F37C; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint8_t unknown2[20];            // +2
+    uint8_t unknown22;               // +22
+    uint8_t unknown23[1];            // +23
+    uint8_t unknown24;               // +24
+    uint8_t unknown25;               // +25
+} type_rec_19F37C;                   // 26 B
+
+/* dword_1845F0; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[4];             // +0
+    int32_t unknown4;                // +4
+    int32_t unknown8;                // +8
+    int32_t unknown12;               // +12
+    uint8_t unknown16[88];           // +16
+    int32_t unknown104;              // +104
+    uint8_t unknown108[772];         // +108
+    int32_t unknown880;              // +880
+    int32_t unknown884;              // +884
+    int32_t unknown888;              // +888
+    int32_t unknown892;              // +892
+    int32_t unknown896;              // +896
+} type_rec_1845F0;                   // 900 B
+
+/* dword_18AC04; layout from the access widths */
+typedef struct {
+    int32_t unknown0;                // +0
+    int32_t unknown4;                // +4
+    int32_t unknown8;                // +8
+    int32_t unknown12;               // +12
+    uint8_t unknown16[29696];        // +16
+    int16_t unknown29712;            // +29712
+} type_rec_18AC04;                   // 29714 B
+
+/* curFlic_1BC2A8; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    int32_t unknown2;                // +2
+    uint16_t unknown6;                // +6
+    uint8_t unknown8;                // +8
+    uint8_t unknown9;                // +9
+    uint8_t unknown10;               // +10
+    uint8_t unknown11;               // +11
+    int32_t unknown12;               // +12
+    int16_t unknown16;               // +16
+} type_flic_header;                  // 18 B
+
+/* dword_19C090; layout from the access widths */
+typedef struct {
+    int32_t unknown0;                // +0
+    uint32_t unknown4;                // +4
+    uint32_t unknown8;                // +8
+    uint16_t unknown12;               // +12
+} type_rec_19C090;                   // 14 B
+
+/* dword_19B710; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[45];            // +0
+} type_rec_19B710;                   // 45 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -874,3 +936,9 @@ typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1
 typedef char type_rec_192694_size_check[(sizeof(type_rec_192694) == 6) ? 1 : -1];
 typedef char type_rec_193184_size_check[(sizeof(type_rec_193184) == 14) ? 1 : -1];
 typedef char type_rec_19B888_size_check[(sizeof(type_rec_19B888) == 4256) ? 1 : -1];
+typedef char type_rec_19F37C_size_check[(sizeof(type_rec_19F37C) == 26) ? 1 : -1];
+typedef char type_rec_1845F0_size_check[(sizeof(type_rec_1845F0) == 900) ? 1 : -1];
+typedef char type_rec_18AC04_size_check[(sizeof(type_rec_18AC04) == 29714) ? 1 : -1];
+typedef char type_flic_header_size_check[(sizeof(type_flic_header) == 18) ? 1 : -1];
+typedef char type_rec_19C090_size_check[(sizeof(type_rec_19C090) == 14) ? 1 : -1];
+typedef char type_rec_19B710_size_check[(sizeof(type_rec_19B710) == 45) ? 1 : -1];

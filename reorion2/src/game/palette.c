@@ -534,9 +534,9 @@ _BOOL1 sub_132646_131(int a1, int a2, int a3)
     v7 = 0;
   v7 |= v6;
   PortDebug_Checkpoint("132646.before_14BC40", (int)(intptr_t)v4);
-  dword_1845F0 = (int)sub_14BC40(0xFFFFFFFF, v7, v4);
-  PortDebug_Checkpoint("132646.after_14BC40", dword_1845F0);
-  if ( !dword_1845F0 )
+  dword_1845F0 = (type_rec_1845F0 *)sub_14BC40(0xFFFFFFFF, v7, v4);
+  PortDebug_Checkpoint("132646.after_14BC40", ((int)(intptr_t)dword_1845F0));
+  if ( !((int)(intptr_t)dword_1845F0) )
   {
     if ( !byte_184544[0] )
     {
@@ -545,20 +545,20 @@ _BOOL1 sub_132646_131(int a1, int a2, int a3)
     }
     strcpy(v4, byte_184544);
     strcat(v4, v5);
-    dword_1845F0 = (int)sub_14BC40(0xFFFFFFFF, v7, v4);
-    PortDebug_Checkpoint("132646.after_14BC40_fallback", dword_1845F0);
+    dword_1845F0 = (type_rec_1845F0 *)sub_14BC40(0xFFFFFFFF, v7, v4);
+    PortDebug_Checkpoint("132646.after_14BC40_fallback", ((int)(intptr_t)dword_1845F0));
   }
-  if ( dword_1845F0 && v8 == 1 )
-    sub_14A1C0((void (*)())0x8000, (void (*)())0x8000, 1, dword_1845F0);
-  return dword_1845F0 != 0;
+  if ( ((int)(intptr_t)dword_1845F0) && v8 == 1 )
+    sub_14A1C0((void (*)())0x8000, (void (*)())0x8000, 1, ((int)(intptr_t)dword_1845F0));
+  return ((int)(intptr_t)dword_1845F0) != 0;
 }
 
 
 //----- (00132762) --------------------------------------------------------
 int sub_132762()
 {
-  if ( dword_1845F0 )
-    return *(_DWORD *)(dword_1845F0 + 8);
+  if ( ((int)(intptr_t)dword_1845F0) )
+    return (uint32_t)dword_1845F0->unknown8;
   else
     return 0;
 }
@@ -567,8 +567,8 @@ int sub_132762()
 //----- (001327A3) --------------------------------------------------------
 int sub_1327A3()
 {
-  if ( dword_1845F0 )
-    return *(_DWORD *)(dword_1845F0 + 4);
+  if ( ((int)(intptr_t)dword_1845F0) )
+    return (uint32_t)dword_1845F0->unknown4;
   else
     return 0;
 }
@@ -577,8 +577,8 @@ int sub_1327A3()
 //----- (001327E4) --------------------------------------------------------
 int sub_1327E4()
 {
-  if ( dword_1845F0 )
-    return *(_DWORD *)(dword_1845F0 + 12);
+  if ( ((int)(intptr_t)dword_1845F0) )
+    return (uint32_t)dword_1845F0->unknown12;
   else
     return 0;
 }
@@ -587,8 +587,8 @@ int sub_1327E4()
 //----- (00132825) --------------------------------------------------------
 int sub_132825()
 {
-  if ( dword_1845F0 )
-    return *(_DWORD *)(dword_1845F0 + 880);
+  if ( ((int)(intptr_t)dword_1845F0) )
+    return (uint32_t)dword_1845F0->unknown880;
   else
     return 0;
 }
@@ -602,7 +602,7 @@ void sub_132869(int a1, int a2, int a3, int a4)
   int v6; // [esp+0h] [ebp-8h]
 
   v6 = a1;
-  if ( dword_1845F0 )
+  if ( ((int)(intptr_t)dword_1845F0) )
   {
     // PORT (vlna 26): `sub_14A090` obsluhuje datove proudy videa a vraci
     // nenulu, dokud ma co delat. Po zapnuti audia se hra zasekava prave
@@ -617,42 +617,42 @@ void sub_132869(int a1, int a2, int a3, int a4)
       }
       while ( a1 );
     }
-    if ( *(_DWORD *)(dword_1845F0 + 104) ) {
+    if ( (uint32_t)dword_1845F0->unknown104 ) {
       sub_132A11();
       PortDebug_Checkpoint("sub_132869.paletteApplied",
                             (sub_132825() << 16) | ((uint8_t)byte_1BB359[4*10] << 8) | (uint8_t)byte_1BB358[4*10]);
     }
-    sub_14AA40(0, drawPage_1BB904, *(_DWORD *)(dword_1845F0 + 8), 640, a2, v6, dword_1845F0);
-    v5 = sub_14B4D0(v4, a2, a3, a4, dword_1845F0);
-    while ( sub_14A2D0(v5, a2, a3, a4, 0, dword_1845F0) )
+    sub_14AA40(0, drawPage_1BB904, (uint32_t)dword_1845F0->unknown8, 640, a2, v6, ((int)(intptr_t)dword_1845F0));
+    v5 = sub_14B4D0(v4, a2, a3, a4, ((int)(intptr_t)dword_1845F0));
+    while ( sub_14A2D0(v5, a2, a3, a4, 0, ((int)(intptr_t)dword_1845F0)) )
     {
-      a4 = *(_DWORD *)(dword_1845F0 + 896) + *(_DWORD *)(dword_1845F0 + 888);
-      a3 = *(_DWORD *)(dword_1845F0 + 892) + *(_DWORD *)(dword_1845F0 + 884);
-      a2 = *(_DWORD *)(dword_1845F0 + 888);
-      sub_138CEE(*(_DWORD *)(dword_1845F0 + 884), a2, a3, a4);
-      v5 = dword_1845F0;
-      if ( !*(_DWORD *)(dword_1845F0 + 884) )
+      a4 = (uint32_t)dword_1845F0->unknown896 + (uint32_t)dword_1845F0->unknown888;
+      a3 = (uint32_t)dword_1845F0->unknown892 + (uint32_t)dword_1845F0->unknown884;
+      a2 = (uint32_t)dword_1845F0->unknown888;
+      sub_138CEE((uint32_t)dword_1845F0->unknown884, a2, a3, a4);
+      v5 = ((int)(intptr_t)dword_1845F0);
+      if ( !(uint32_t)dword_1845F0->unknown884 )
       {
-        v5 = dword_1845F0;
-        if ( !*(_DWORD *)(dword_1845F0 + 888) )
+        v5 = ((int)(intptr_t)dword_1845F0);
+        if ( !(uint32_t)dword_1845F0->unknown888 )
         {
-          v5 = dword_1845F0;
-          a2 = *(_DWORD *)(dword_1845F0 + 892);
-          if ( a2 == *(_DWORD *)(dword_1845F0 + 4) )
+          v5 = ((int)(intptr_t)dword_1845F0);
+          a2 = (uint32_t)dword_1845F0->unknown892;
+          if ( a2 == (uint32_t)dword_1845F0->unknown4 )
           {
-            v5 = dword_1845F0;
-            a2 = *(_DWORD *)(dword_1845F0 + 896);
-            if ( a2 == *(_DWORD *)(dword_1845F0 + 8) )
+            v5 = ((int)(intptr_t)dword_1845F0);
+            a2 = (uint32_t)dword_1845F0->unknown896;
+            if ( a2 == (uint32_t)dword_1845F0->unknown8 )
             {
-              v5 = *(_DWORD *)(dword_1845F0 + 880) + 1;
+              v5 = (uint32_t)dword_1845F0->unknown880 + 1;
               dword_1845F4 = v5;
             }
           }
         }
       }
     }
-    if ( *(_DWORD *)(dword_1845F0 + 12) - 1 != *(_DWORD *)(dword_1845F0 + 880) )
-      sub_14B200(dword_1845F0);
+    if ( (uint32_t)dword_1845F0->unknown12 - 1 != (uint32_t)dword_1845F0->unknown880 )
+      sub_14B200(((int)(intptr_t)dword_1845F0));
   }
 }
 
@@ -660,9 +660,9 @@ void sub_132869(int a1, int a2, int a3, int a4)
 //----- (001329D4) --------------------------------------------------------
 void sub_1329D4()
 {
-  if ( dword_1845F0 )
+  if ( ((int)(intptr_t)dword_1845F0) )
   {
-    sub_14B8B0(dword_1845F0);
+    sub_14B8B0(((int)(intptr_t)dword_1845F0));
     dword_1845F0 = 0;
   }
 }
@@ -676,8 +676,8 @@ int sub_132A11()
   int i; // [esp+0h] [ebp-8h]
   char *v3; // [esp+4h] [ebp-4h]
 
-  result = dword_1845F0 + 138;
-  v3 = (char *)(dword_1845F0 + 138);
+  result = ((int)(intptr_t)dword_1845F0) + 138;
+  v3 = (char *)((uint8_t*)dword_1845F0 + 138);
   for ( i = 10; i < 246; ++i )
   {
     byte_1BB358[4 * i] = 1;

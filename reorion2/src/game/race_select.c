@@ -41,7 +41,7 @@ int sub_58F4A( int a1)
     Hook150_1FBD3B();
   }
   else
-    dword_19B710 = (int)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
+    dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
   sub_5B4CD((char *)(v1 + (uint8_t*)players_197F98 + 2207));
   sub_59053(0, 6, v1);
   v3 = 100;
@@ -103,26 +103,26 @@ void sub_59053(int a1, int a2, int a3)
     if ( word_19B694[v4] )
     {
       v5 = word_19B694[v4] + 3 * v4;
-      v6 = *(char *)(dword_19B710 + v5 - 1);
+      v6 = *(char *)((uint8_t*)dword_19B710 + v5 - 1);
       a3 -= v6;
-      if ( *(char *)(dword_19B710 + v5 - 1) < 0 )
+      if ( *(char *)((uint8_t*)dword_19B710 + v5 - 1) < 0 )
         v3 += v6;
     }
     if ( ++v4 >= 9 )
     {
       v7 = word_19B694[v4];
-      v8 = *(char *)(v7 + dword_19B710 + 27);
+      v8 = *(char *)((uint8_t*)dword_19B710 + v7 + 27);
       v9 = a3 - v8;
-      if ( *(char *)(v7 + dword_19B710 + 27) < 0 )
+      if ( *(char *)((uint8_t*)dword_19B710 + v7 + 27) < 0 )
         v3 += v8;
       v10 = 0;
       while ( 1 )
       {
         if ( word_19B6DC[v10] == 1 )
         {
-          v11 = *(char *)(v10 + dword_19B710 + 31);
+          v11 = *(char *)((uint8_t*)dword_19B710 + v10 + 31);
           v9 -= v11;
-          if ( *(char *)(v10 + dword_19B710 + 31) < 0 )
+          if ( *(char *)((uint8_t*)dword_19B710 + v10 + 31) < 0 )
             v3 += v11;
         }
         if ( ++v10 >= 22 )
@@ -268,7 +268,7 @@ int DrawCustomRacePicks_59105()
       v46[0] = byte_178F21;
       v56 = (int16_t)v4;
       itoa(
-        *(char *)(dword_19B710
+        *(char *)(((int)(intptr_t)dword_19B710)
                 + (int16_t)v4
                 - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)),
         v51,
@@ -330,7 +330,7 @@ int DrawCustomRacePicks_59105()
     SetFontStyleShadow_120CCB(2, (int)v55);
     v57 = (int16_t)v22;
     itoa(
-      *(char *)(dword_19B710
+      *(char *)(((int)(intptr_t)dword_19B710)
               + (int16_t)v22
               - (((int16_t)v22 + 3 - (__CFSHL__(((int16_t)v22 + 3) >> 31, 2) + 4 * (((int16_t)v22 + 3) >> 31))) >> 2)),
       v51,
@@ -378,7 +378,7 @@ int DrawCustomRacePicks_59105()
       FlicDraw_12A478(*(_WORD *)((char *)&v54[-1] + v57) - 20, v67, dword_19B70C);
       SetFontStyleShadow_120CCB(2, (int)v55);
       v56 = (int16_t)v34;
-      itoa(*(char *)((int16_t)v34 + dword_19B710 - 11), v51, 10, v34);
+      itoa(*(char *)((uint8_t*)dword_19B710 + (int16_t)v34 - 11), v51, 10, v34);
       v45 = v46;
       strcpy(v46, v51);
       v35 = v57;
@@ -532,20 +532,20 @@ LABEL_43:
     v19 = v4 + 1;
     while ( 1 )
     {
-      LOWORD(v3) = *(char *)(dword_19B710
+      LOWORD(v3) = *(char *)(((int)(intptr_t)dword_19B710)
                            + (int16_t)v19
                            - (((int16_t)v19
                              + 3
                              - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2)
                               + 4 * (((int16_t)v19 + 3) >> 31))) >> 2));
       v20 = word_19B6A6;
-      LOWORD(v20) = *(char *)(dword_19B710 + word_19B6A6 + 27);
+      LOWORD(v20) = *(char *)((uint8_t*)dword_19B710 + word_19B6A6 + 27);
       v21 = &v3[-v20];
       v66 = v21;
       if ( word_19B714[(int16_t)v19] >= 0
         && (word_19B766 - (int16_t)v21 >= 0 || word_19B6A6 == (_WORD)v70)
         && (word_19B76C
-          + *(char *)(dword_19B710
+          + *(char *)(((int)(intptr_t)dword_19B710)
                     + (int16_t)v19
                     - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)) >= -10
          || word_19B6A6 == (_WORD)v70) )
@@ -568,7 +568,7 @@ LABEL_54:
       if ( word_19B6A6 == (_WORD)v70
         || (v3 = (char *)((int16_t)v19
                         - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)),
-            word_19B76C + v3[dword_19B710] < -10)
+            word_19B76C + v3[((int)(intptr_t)dword_19B710)] < -10)
         || word_19B766 - (int16_t)v66 < 0 )
       {
         if ( word_19B6A6 == (_WORD)v70 )
@@ -579,7 +579,7 @@ LABEL_54:
         v61 = (int16_t)v19;
         v26 = v52;
         itoa(
-          *(char *)(dword_19B710
+          *(char *)(((int)(intptr_t)dword_19B710)
                   + (int16_t)v19
                   - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)),
           v52,
@@ -648,7 +648,7 @@ LABEL_73:
             v66 = v41;
             if ( word_19B6A8[v37] < 0
               || word_19B766 - (int16_t)v41 < 0
-              || word_19B76C + *(char *)(dword_19B710 + (int16_t)v36 - 11) < -10 )
+              || word_19B76C + *(char *)((uint8_t*)dword_19B710 + (int16_t)v36 - 11) < -10 )
             {
               v38 = v69;
               v39 = v59[(int16_t)v73 - 1] - 20;
@@ -657,7 +657,7 @@ LABEL_73:
             }
 LABEL_74:
             if ( word_19B6DC[(int16_t)v75] == 1
-              || word_19B76C + *(char *)((int16_t)v36 + dword_19B710 - 11) < -10
+              || word_19B76C + *(char *)((uint8_t*)dword_19B710 + (int16_t)v36 - 11) < -10
               || word_19B766 - (int16_t)v66 < 0
               || word_19B6A8[(int16_t)v75] < 0 )
             {
@@ -667,7 +667,7 @@ LABEL_74:
                 v42 = v57;
               SetFontStyleShadow_120CCB(2, (int)v42);
               v61 = (int16_t)v36;
-              itoa(*(char *)((int16_t)v36 + dword_19B710 - 11), v52, 10, v36);
+              itoa(*(char *)((uint8_t*)dword_19B710 + (int16_t)v36 - 11), v52, 10, v36);
               v50 = v51;
               strcpy(v51, v52);
               v43 = (int16_t)v73;
@@ -707,9 +707,9 @@ LABEL_74:
     v6 = v5;
     v7 = 3 * v5;
     if ( word_19B694[v6] )
-      v8 = *(char *)(dword_19B710 + v7 + (int16_t)v71) - *(char *)(dword_19B710 + v7 + word_19B694[v6] - 1);
+      v8 = *(char *)((uint8_t*)dword_19B710 + v7 + (int16_t)v71) - *(char *)((uint8_t*)dword_19B710 + v7 + word_19B694[v6] - 1);
     else
-      v8 = *(char *)(dword_19B710 + v7 + (int16_t)v71);
+      v8 = *(char *)((uint8_t*)dword_19B710 + v7 + (int16_t)v71);
     if ( (word_19B714[(int16_t)v4] > 0
        || word_19B694[(int)((int16_t)v4
                           - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
@@ -723,7 +723,7 @@ LABEL_74:
       && (word_19B76C
         + *(char *)((int16_t)v4
                   - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)
-                  + dword_19B710) >= -10
+                  + ((int)(intptr_t)dword_19B710)) >= -10
        || word_19B694[(int)((int16_t)v4
                           - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
                            + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
@@ -756,7 +756,7 @@ LABEL_20:
                          - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
                           + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
        - 1 == (int16_t)v71
-      || *(char *)(dword_19B710
+      || *(char *)(((int)(intptr_t)dword_19B710)
                  + (int16_t)v4
                  - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2))
        + word_19B76C < -10
@@ -775,7 +775,7 @@ LABEL_20:
       v51[0] = byte_178F21;
       v61 = (int16_t)v4;
       itoa(
-        *(char *)(dword_19B710
+        *(char *)(((int)(intptr_t)dword_19B710)
                 + (int16_t)v4
                 - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)),
         v52,
@@ -1157,7 +1157,7 @@ LABEL_76:
         {
           v8 = (char *)word_19B76C;
           if ( word_19B76C
-             + *(char *)(v15 - ((v15 + 3 - (__CFSHL__((v15 + 3) >> 31, 2) + 4 * ((v15 + 3) >> 31))) >> 2) + dword_19B710) >= -10 )
+             + *(char *)(v15 - ((v15 + 3 - (__CFSHL__((v15 + 3) >> 31, 2) + 4 * ((v15 + 3) >> 31))) >> 2) + ((int)(intptr_t)dword_19B710)) >= -10 )
           {
             v16 = (int)v52;
             word_19B694[v19] = (int16_t)v52;
@@ -1191,7 +1191,7 @@ LABEL_19:
           sub_59053(0, (int)v8, v22);
           v8 = (char *)word_19B6A6;
           if ( word_19B6A6 == (int16_t)v22 - 37
-            || (v8 = (char *)word_19B76C, word_19B76C + *(char *)((int16_t)v22 + dword_19B710 - 10) >= -10) )
+            || (v8 = (char *)word_19B76C, word_19B76C + *(char *)((uint8_t*)dword_19B710 + (int16_t)v22 - 10) >= -10) )
           {
             v16 = v22 - 37;
             word_19B6A6 = v22 - 37;
@@ -1659,7 +1659,7 @@ int sub_5AEF4_131()
 
   v0 = LbxReloadNext_126B42((int)aRacestufLbx_2, (uint8_t)language_199CAE, mainPool_192ED4);
   v1 = 1;
-  dword_19B710 = (int)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
+  dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
   dword_19B588[0] = (int)v0;
   result = 0;
   do
@@ -1696,65 +1696,65 @@ int16_t sub_5AF69(int a1)
   v1 = a1;
   v2 = (int16_t)a1;
   v3 = a1 + 31;
-  LOWORD(v3) = *(char *)((int16_t)v3 + dword_19B710);
+  LOWORD(v3) = (int8_t)dword_19B710->unknown0[(int16_t)v3];
   if ( word_19B6DC[v2] == 1 )
     v3 = -v3;
   if ( v1 == 5 && word_19B6E8 == 1 )
-    LOWORD(v3) = v3 - *(char *)(dword_19B710 + 37);
+    LOWORD(v3) = v3 - (int8_t)dword_19B710->unknown0[37];
   if ( v1 == 6 && word_19B6E6 == 1 )
-    LOWORD(v3) = v3 - *(char *)(dword_19B710 + 36);
+    LOWORD(v3) = v3 - (int8_t)dword_19B710->unknown0[36];
   if ( !v1 && word_19B6DE == 1 )
   {
-    v4 = *(char *)(dword_19B710 + 32);
+    v4 = (int8_t)dword_19B710->unknown0[32];
 LABEL_15:
     LOWORD(v3) = v3 - v4;
     goto LABEL_16;
   }
   if ( v1 == 1 && word_19B6DC[0] == 1 )
   {
-    v4 = *(char *)(dword_19B710 + 31);
+    v4 = (int8_t)dword_19B710->unknown0[31];
     goto LABEL_15;
   }
 LABEL_16:
   if ( v1 == 9 )
   {
     if ( word_19B6EC == 1 )
-      LOWORD(v3) = v3 - *(char *)(dword_19B710 + 39);
+      LOWORD(v3) = v3 - (int8_t)dword_19B710->unknown0[39];
     if ( word_19B696 )
     {
-      v5 = *(char *)(dword_19B710 + word_19B696 + 2);
+      v5 = *(char *)((uint8_t*)dword_19B710 + word_19B696 + 2);
 LABEL_24:
       LOWORD(v3) = v3 - v5;
     }
   }
   else if ( v1 == 8 && word_19B6EE == 1 )
   {
-    v5 = *(char *)(dword_19B710 + 40);
+    v5 = (int8_t)dword_19B710->unknown0[40];
     goto LABEL_24;
   }
   if ( v1 == 10 && word_19B6F2 == 1 )
   {
-    v6 = *(char *)(dword_19B710 + 42);
+    v6 = (int8_t)dword_19B710->unknown0[42];
 LABEL_31:
     LOWORD(v3) = v3 - v6;
     goto LABEL_32;
   }
   if ( v1 == 11 && word_19B6F0 == 1 )
   {
-    v6 = *(char *)(dword_19B710 + 41);
+    v6 = (int8_t)dword_19B710->unknown0[41];
     goto LABEL_31;
   }
 LABEL_32:
   if ( v1 == 13 && word_19B6F4 == 1 )
   {
-    v7 = *(char *)(dword_19B710 + 43);
+    v7 = (int8_t)dword_19B710->unknown0[43];
 LABEL_38:
     LOWORD(v3) = v3 - v7;
     return v3;
   }
   if ( v1 == 12 && word_19B6F6 == 1 )
   {
-    v7 = *(char *)(dword_19B710 + 44);
+    v7 = (int8_t)dword_19B710->unknown0[44];
     goto LABEL_38;
   }
   return v3;
@@ -1866,7 +1866,7 @@ int sub_5B14A(int a1, int a2)
       if ( *(_BYTE *)(v6 + a1 + 1) )
       {
         v7 = 3 * v6 + *(char *)(v6 + a1 + (g_orion150 ? 1 : 0));   /* 1.50 5B229, 5B22B: byte [eax+1] */
-        LOWORD(v7) = *(char *)(dword_19B710 + v7 - 1);
+        LOWORD(v7) = *(char *)((uint8_t*)dword_19B710 + v7 - 1);
         v34 = v7;
       }
       else
@@ -1876,7 +1876,7 @@ int sub_5B14A(int a1, int a2)
       v8 = (int)((int16_t)v3
                - (__CFSHL__((uint64_t)(int16_t)v3 >> 32, 2)
                 + 4 * ((uint64_t)(int16_t)v3 >> 32))) >> 2;
-      v9 = *(char *)(dword_19B710 + (int16_t)v39 + 3 * v8);
+      v9 = *(char *)((uint8_t*)dword_19B710 + (int16_t)v39 + 3 * v8);
       if ( (v9 < 0 && *(_BYTE *)(v8 + a1 + 1) == 1
          || v9 > 0
          && ((v10 = (int)((int16_t)v3
@@ -1946,9 +1946,9 @@ int sub_5B14A(int a1, int a2)
         || v19 == 5
         || v19 == 6
         || v19 == 7
-        || *(char *)(v19 + dword_19B710 + 31) < 0 && !*(_BYTE *)(a1 + v19 + (int16_t)v35 + 10)
-        || *(char *)(v19 + dword_19B710 + 31) > 0 && *(_BYTE *)(a1 + v19 + (int16_t)v35 + 10) == 1
-        || (v29 = v19, *(char *)(v19 + dword_19B710 + 31) > a2) )
+        || *(char *)((uint8_t*)dword_19B710 + v19 + 31) < 0 && !*(_BYTE *)(a1 + v19 + (int16_t)v35 + 10)
+        || *(char *)((uint8_t*)dword_19B710 + v19 + 31) > 0 && *(_BYTE *)(a1 + v19 + (int16_t)v35 + 10) == 1
+        || (v29 = v19, *(char *)((uint8_t*)dword_19B710 + v19 + 31) > a2) )
       {
         word_19B6A8[v19] = -1000;
       }
@@ -2233,7 +2233,7 @@ void sub_5B649(int a1)
                 word_19B766 += 4;
               }
               else if ( word_19B76C
-                      + *(char *)(dword_19B710
+                      + *(char *)(((int)(intptr_t)dword_19B710)
                                 + v18
                                 - ((v18 + 3 - (__CFSHL__((v18 + 3) >> 31, 2) + 4 * ((v18 + 3) >> 31))) >> 2)) >= -10 )
               {
@@ -2256,7 +2256,7 @@ void sub_5B649(int a1)
             v12 = 2 * v23;
             LOWORD(v15) = (char)v34[v23 + 1];
             if ( (int16_t)v15 > word_19B694[v23]
-              && *(char *)(dword_19B710
+              && *(char *)(((int)(intptr_t)dword_19B710)
                          + v18
                          - ((v18 + 3 - (__CFSHL__((v18 + 3) >> 31, 2) + 4 * ((v18 + 3) >> 31))) >> 2)) >= 0 )
             {
@@ -2277,8 +2277,8 @@ void sub_5B649(int a1)
             word_19B6DC[i] = v13;
             if ( v25 )
             {
-              v13 = dword_19B710;
-              if ( *(char *)(dword_19B710 + i + 31) < 0 )
+              v13 = ((int)(intptr_t)dword_19B710);
+              if ( *(char *)((uint8_t*)dword_19B710 + i + 31) < 0 )
                 word_19B6DC[i] = 1;
               sub_59053(i, v13, v12);
               word_19B766 += 4;

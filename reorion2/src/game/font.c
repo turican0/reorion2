@@ -1536,7 +1536,7 @@ int sub_1231B1(
   a5 = (int16_t)a5;
   a6 = (int16_t)a6;
   a7 = (int16_t)a7;
-  curFlic_1BC2A8 = (int)a8;
+  curFlic_1BC2A8 = (type_flic_header *)a8;
   v13 = (char *)a8 + *(_DWORD *)&a8[2 * (*(int *)(a8 + 1) >> 16) + 6];
   v15 = *a8;
   v14 = (int16_t)a1 + *a8 * a2 - a4;

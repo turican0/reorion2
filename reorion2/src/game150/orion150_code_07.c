@@ -8287,7 +8287,7 @@ int sub_1FBD3B()
 }
 // 13CAF6: using guessed type int nfree(_DWORD);
 // 13CB78: using guessed type int nmalloc(_DWORD);
-// 19B710: using guessed type int dword_19B710;
+// 19B710: using guessed type int ((int)(intptr_t)dword_19B710);
 // 2400A6: using guessed type _BYTE byte_2400A6[501];
 // 24029B: using guessed type _BYTE byte_24029B[1155];
 // 2467D9: using guessed type _BYTE byte_2467D9[18];

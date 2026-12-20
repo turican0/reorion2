@@ -7245,7 +7245,7 @@ int sub_6E3D3(int a1, int a2, int a3)
   v4 = v3 * (a3 + 1);
   if ( g_orion150 )   /* 1.50 06E3E7, 6E3DA, 6E3EC: sub_1E847B - crew table times word table 23CF08 by size */
     v4 = *(uint16_t *)((char *)&word_17F6C1 + 59 * (uint16_t)shipDesignState_1927A8->unknown17)
-       * *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * *(uint16_t *)(shipDesignState_1927A8 + 229));
+       * *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * (uint16_t)shipDesignState_1927A8->unknown229);
   if ( (uint8_t)DesignHasSpecial_6B7FF(((int)(intptr_t)shipDesignState_1927A8), 20) )   /* 1.50 06E41F: sub_1E11CB */
     return g_orion150 ? (int16_t)v4 * (*(uint16_t *)Hook150_Eseg(0x23D100) + 100) / 100 : 3 * (int16_t)v4 / 2;
   return v4;

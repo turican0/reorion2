@@ -259,7 +259,7 @@ void sub_14852C(int x, int y, int a2)
       return;
     }
   }
-  v4 = *(uint16_t *)(curFlic_1BC2A8 + 2) - *(uint16_t *)(a2 + 2);
+  v4 = *(uint16_t *)((uint8_t*)curFlic_1BC2A8 + 2) - *(uint16_t *)(a2 + 2);
   v5 = v2;
   rc = 0;
   while ( v4 > 0 )
@@ -329,7 +329,7 @@ void sub_1485B3(int x, int y, char *a2)
 
   v3 = x + (y << 7) + (y << 9) + drawPage_1BB904;
   v4 = *(uint16_t *)curFlic_1BC2A8;
-  v5 = *(uint16_t *)(curFlic_1BC2A8 + 2);
+  v5 = *(uint16_t *)((uint8_t*)curFlic_1BC2A8 + 2);
   v6 = (_BYTE *)(intptr_t)(v4 + v3 - 640);
   while ( v5 )
   {
@@ -405,8 +405,8 @@ int sub_14861D( int a1, int a2, char *a3)
     HIWORD(v6) = a1;
   else
     HIWORD(v6) = HIWORD(dword_1BBA4A);
-  if ( a2 + (*(int *)curFlic_1BC2A8 >> 16) - 1 <= (int16_t)dword_1BBA52 )
-    v4 = a2 + (*(int *)curFlic_1BC2A8 >> 16) - 1;
+  if ( a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1 <= (int16_t)dword_1BBA52 )
+    v4 = a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1;
   else
     v4 = (int16_t)dword_1BBA52;
   if ( a2 >= SHIWORD(dword_1BBA4E) )
@@ -462,8 +462,8 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
     v5 = a1;
   else
     v5 = dword_1BBA4A >> 16;
-  if ( (*(int *)curFlic_1BC2A8 >> 16) + a2 <= (int16_t)dword_1BBA52 )
-    v6 = (*(int *)curFlic_1BC2A8 >> 16) + a2;
+  if ( (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) + a2 <= (int16_t)dword_1BBA52 )
+    v6 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) + a2;
   else
     v6 = (int16_t)dword_1BBA52;
   if ( dword_1BBA4E >> 16 <= a2 )
@@ -537,16 +537,16 @@ int sub_1489F4(int a1, int a2, int *a3)
     v10 = dword_1BBA4E >> 16;
   if ( (int16_t)dword_1BBA4E < a1 + *(int16_t *)curFlic_1BC2A8 )
     v11 = (int16_t)dword_1BBA4E;
-  if ( (int16_t)dword_1BBA52 < a2 + (*(int *)curFlic_1BC2A8 >> 16) )
+  if ( (int16_t)dword_1BBA52 < a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) )
     v12 = (int16_t)dword_1BBA52;
   v6 = a1;
   v8 = (*a3 >> 16) + a2;
   v17 = drawPage_1BB904 + 640 * v8 + a1;
   v13 = v17;
-  if ( a2 + (*(int *)curFlic_1BC2A8 >> 16) >= v12 )
+  if ( a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) >= v12 )
     v4 = v12;
   else
-    v4 = (*(int *)curFlic_1BC2A8 >> 16) + a2;
+    v4 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) + a2;
   while ( 1 )
   {
     result = v8;
@@ -634,18 +634,18 @@ int sub_148C33(int a1, int a2, int *a3)
     v11 = dword_1BBA4A >> 16;
   if ( dword_1BBA4E >> 16 > a2 )
     v12 = dword_1BBA4E >> 16;
-  if ( (int16_t)dword_1BBA4E < a1 + (*(int *)curFlic_1BC2A8 >> 16) )
+  if ( (int16_t)dword_1BBA4E < a1 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) )
     v13 = (int16_t)dword_1BBA4E;
-  if ( (int16_t)dword_1BBA52 < a2 + (*(int *)curFlic_1BC2A8 >> 16) )
+  if ( (int16_t)dword_1BBA52 < a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) )
     v14 = (int16_t)dword_1BBA52;
   v8 = a1;
   v10 = (*a3 >> 16) + a2;
   v19 = drawPage_1BB904 + 640 * v10 + a1;
   v15 = (_BYTE *)v19;
-  if ( a2 + (*(int *)curFlic_1BC2A8 >> 16) >= v14 )
+  if ( a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) >= v14 )
     v4 = v14;
   else
-    v4 = (*(int *)curFlic_1BC2A8 >> 16) + a2;
+    v4 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) + a2;
   while ( 1 )
   {
     result = v10;
@@ -783,10 +783,10 @@ int sub_148F57( int a1, int a2, int a3)
     v23 = dword_1BBA4E - v20 + 1;
   else
     v23 = v29 + a1 - v20;
-  if ( (int16_t)(*(_WORD *)(curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)(*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
     v24 = dword_1BBA52 - v22 + 1;
   else
-    v24 = *(_WORD *)(curFlic_1BC2A8 + 2) + a2 - v22;
+    v24 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - v22;
   v10 = *(uint16_t *)(a3 + 2);
   v12 = a1 + v22 * HIDWORD(qword_184530);
   v9 = v12;

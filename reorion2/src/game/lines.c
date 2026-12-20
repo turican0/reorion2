@@ -1127,14 +1127,14 @@ int sub_13719F(int a1, int a2, int a3)
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
+    if ( (int16_t)i >= curFlic_1BC2A8->unknown6 )
       break;
-    v6 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
-    v5 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
+    v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v5 = curFlic_1BC2A8->unknown11 & 3;
     switch ( v5 )
     {
       case 0u:
-        v17 = *(_WORD *)(curFlic_1BC2A8 + 2);
+        v17 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
         v11 = *(uint16_t *)(v6 + 2);
         v15 = 2;
         while ( v17 > v11 )
@@ -1160,7 +1160,7 @@ int sub_13719F(int a1, int a2, int a3)
         }
         break;
       case 1u:
-        v10 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v10 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v10; ++k )
         {
           if ( *(_BYTE *)(k + v6) == (_BYTE)a2 )
@@ -1191,7 +1191,7 @@ int sub_13719F(int a1, int a2, int a3)
         }
         break;
       case 3u:
-        sub_1376CF(v5, curFlic_1BC2A8);
+        sub_1376CF(v5, ((int)(intptr_t)curFlic_1BC2A8));
       default:
         continue;
     }
@@ -1229,14 +1229,14 @@ int sub_13743E(int a1, int a2)
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
+    if ( (int16_t)i >= curFlic_1BC2A8->unknown6 )
       break;
-    v5 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
-    v4 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
+    v5 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v4 = curFlic_1BC2A8->unknown11 & 3;
     switch ( v4 )
     {
       case 0u:
-        v16 = *(_WORD *)(curFlic_1BC2A8 + 2);
+        v16 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
         v8 = *(uint16_t *)(v5 + 2);
         v6 = 2;
         while ( v16 > v8 )
@@ -1262,7 +1262,7 @@ int sub_13743E(int a1, int a2)
         }
         break;
       case 1u:
-        v7 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v7 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v7; ++k )
         {
           if ( *(_BYTE *)(k + v5) )
@@ -1293,7 +1293,7 @@ int sub_13743E(int a1, int a2)
         }
         break;
       case 3u:
-        sub_1376CF(v4, curFlic_1BC2A8);
+        sub_1376CF(v4, ((int)(intptr_t)curFlic_1BC2A8));
       default:
         continue;
     }
@@ -1343,14 +1343,14 @@ int sub_137D86(int a1, int a2, int a3, int a4)
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= *(int16_t *)(curFlic_1BC2A8 + 6) )
+    if ( (int16_t)i >= curFlic_1BC2A8->unknown6 )
       break;
-    v7 = curFlic_1BC2A8 + *(_DWORD *)(curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
-    v6 = *(_BYTE *)(curFlic_1BC2A8 + 11) & 3;
+    v7 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v6 = curFlic_1BC2A8->unknown11 & 3;
     switch ( v6 )
     {
       case 0u:
-        v18 = *(_WORD *)(curFlic_1BC2A8 + 2);
+        v18 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
         v13 = *(uint16_t *)(v7 + 2);
         v17 = 2;
         while ( v18 > v13 )
@@ -1380,7 +1380,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
         }
         break;
       case 1u:
-        v12 = (*(int *)curFlic_1BC2A8 >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v12 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
         for ( k = 0; k < v12; ++k )
         {
           if ( *(_BYTE *)(k + v7) )
@@ -1419,7 +1419,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
         }
         break;
       case 3u:
-        sub_1376CF(v6, curFlic_1BC2A8);
+        sub_1376CF(v6, ((int)(intptr_t)curFlic_1BC2A8));
       default:
         continue;
     }

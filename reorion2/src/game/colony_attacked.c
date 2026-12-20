@@ -1691,7 +1691,7 @@ char DrawColonyAttacked_B7289()
     redrawBackground_182ACA = 0;
   }
   SetColonyFont_BB04E(3u);
-  if ( *(_BYTE *)(dword_19F378 + 22) < 4u && *(_BYTE *)(dword_19F37C + 22) < 4u )
+  if ( *(_BYTE *)(dword_19F378 + 22) < 4u && dword_19F37C->unknown22 < 4u )
   {
     v7 = (uint8_t*)players_197F98 + 3753 * *(int16_t *)dword_19F378 + 21;
     v6 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
@@ -1719,7 +1719,7 @@ char DrawColonyAttacked_B7289()
     LOBYTE(v4) = dword_19F378;
     ++word_1828CC;
     if ( *(_BYTE *)(dword_19F378 + 22) < 4u
-      && (LOBYTE(v4) = dword_19F37C, *(_BYTE *)(dword_19F37C + 22) < 4u)
+      && (LOBYTE(v4) = ((int)(intptr_t)dword_19F37C), dword_19F37C->unknown22 < 4u)
       && word_19F388 )
     {
       v4 = word_1828CC / 6;
@@ -1737,9 +1737,9 @@ char DrawColonyAttacked_B7289()
     LOBYTE(v4) = dword_19F378;
     if ( *(_BYTE *)(dword_19F378 + 22) >= 4u )
       break;
-    LOBYTE(v4) = dword_19F37C;
+    LOBYTE(v4) = ((int)(intptr_t)dword_19F37C);
   }
-  while ( *(_BYTE *)(dword_19F37C + 22) < 4u );
+  while ( dword_19F37C->unknown22 < 4u );
   return v4;
 }
 
@@ -2028,7 +2028,7 @@ int sub_B7990()
       byte_19EBA0[25 * i] = 0;
     }
     result = 25 * i;
-    if ( byte_19EF81[result] > 1 && byte_19EF82[25 * i] < (int)*(uint8_t *)(dword_19F37C + 22) )
+    if ( byte_19EF81[result] > 1 && byte_19EF82[25 * i] < (int)dword_19F37C->unknown22 )
     {
       byte_19EF81[25 * i] = 1;
       byte_19EF84[25 * i] = 0;
@@ -2352,10 +2352,10 @@ void sub_B7E84(unsigned int a1)
     return;
   if ( *(_BYTE *)(a1 + 7) )
   {
-    v2 = dword_19F37C;
-    if ( *(_BYTE *)(dword_19F37C + 25) != *(_BYTE *)(a1 + 6) || *(_BYTE *)(a1 + 5) == 1 )
+    v2 = ((int)(intptr_t)dword_19F37C);
+    if ( dword_19F37C->unknown25 != *(_BYTE *)(a1 + 6) || *(_BYTE *)(a1 + 5) == 1 )
     {
-      if ( *(_BYTE *)(dword_19F37C + 24) != *(_BYTE *)(a1 + 6) )
+      if ( dword_19F37C->unknown24 != *(_BYTE *)(a1 + 6) )
         goto LABEL_21;
       if ( *(_BYTE *)(a1 + 5) == 1 )
         goto LABEL_21;
@@ -2366,7 +2366,7 @@ void sub_B7E84(unsigned int a1)
         goto LABEL_21;
       *(_BYTE *)(a1 + 5) = 5;
       *(_BYTE *)(a1 + 12) = 0;
-      v2 = dword_19F37C;
+      v2 = ((int)(intptr_t)dword_19F37C);
       *(_BYTE *)(a1 + 8) = 0;
       goto LABEL_20;
     }
@@ -2546,11 +2546,11 @@ void sub_B828C(int a1)
       redrawBackground_182ACA = 1;
       goto LABEL_24;
     case 2:
-      if ( *(_BYTE *)(dword_19F378 + 22) >= 4u || *(_BYTE *)(dword_19F37C + 22) >= 4u )
+      if ( *(_BYTE *)(dword_19F378 + 22) >= 4u || dword_19F37C->unknown22 >= 4u )
         goto LABEL_5;
       goto LABEL_4;
     case 3:
-      if ( *(_BYTE *)(dword_19F378 + 22) >= 4u || *(_BYTE *)(dword_19F37C + 22) >= 4u )
+      if ( *(_BYTE *)(dword_19F378 + 22) >= 4u || dword_19F37C->unknown22 >= 4u )
         goto LABEL_10;
       v4 = Random_1247A0(4u);
       if ( v4 < 2 )
@@ -2581,7 +2581,7 @@ LABEL_24:
       sub_112C96(*(_DWORD *)(a1 + 21), 10);
       v3 = dword_19F378;
       *(_DWORD *)(a1 + 21) = 0;
-      if ( *(_BYTE *)(v3 + 22) < 4u && *(_BYTE *)(dword_19F37C + 22) < 4u && Random_1247A0(2u) == 1 )
+      if ( *(_BYTE *)(v3 + 22) < 4u && dword_19F37C->unknown22 < 4u && Random_1247A0(2u) == 1 )
       {
 LABEL_4:
         *(_BYTE *)(a1 + 5) = 3;
@@ -2796,7 +2796,7 @@ int sub_B877D( unsigned int a1)
   {
     if ( a1 )
     {
-      v4 = dword_19F37C;
+      v4 = ((int)(intptr_t)dword_19F37C);
       v3 = 2 * (int16_t)i;
     }
     else
@@ -3049,7 +3049,7 @@ void DrawDefenseSummary_B8C8B()
     SetPlayerColorFont_BAF3C(2u, *(_BYTE *)dword_19F37C);
     v0 = GetEString_CDF5C(256);
     PrintCentered_1210FD(508, 11 * v1++ + 50, v0);
-    sub_B8DBE(dword_19F37C, &v1);
+    sub_B8DBE(((int)(intptr_t)dword_19F37C), &v1);
     PrintGroundCombatBonuses_B8E43((int16_t *)dword_19F37C, &v1);
     sub_B896D(378, (int16_t)(11 * (v1 + 1) + 50), (int16_t *)dword_19F37C);
   }
@@ -3288,7 +3288,7 @@ LABEL_8:
   }
   if ( a7 == 1 )
   {
-    v7 = dword_19F37C;
+    v7 = ((int)(intptr_t)dword_19F37C);
     goto LABEL_8;
   }
 LABEL_9:
@@ -3393,7 +3393,7 @@ int sub_B92A4( int a1, int a2)
   if ( a1 )
   {
     if ( a1 == 1 )
-      a2 = dword_19F37C;
+      a2 = ((int)(intptr_t)dword_19F37C);
   }
   else
   {
@@ -3431,7 +3431,7 @@ int sub_B92F8(int a1, int a2, int a3, int a4)
   if ( v5 )
   {
     if ( v5 == 1 )
-      a4 = dword_19F37C;
+      a4 = ((int)(intptr_t)dword_19F37C);
   }
   else
   {
