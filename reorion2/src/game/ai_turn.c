@@ -2080,7 +2080,7 @@ void sub_D3D34(int a1, int a2)
         dword_1AA1DC[s][p] = CalcShipFirepowerVsShields_5EF17(s, p);
         dword_1AA204[owner].unknown26[p] += dword_1AA1DC[s][p];
         dword_1AA1F4[s][p] = CalcShipRawFirepower_5EF09(s, p);
-        sub_5F379(s, (int)(intptr_t)dword_1AA1FC[s]);
+        sub_5F379(s, dword_1AA1FC[s]);
         ServiceAudioTick_FE8BE(0, 0, 0, 0);
         if ( owner < 8 && eta < 10 )
           dword_1AA1F0[star][owner][p][eta] += (inNebula ? dword_1AA1F4 : dword_1AA1DC)[s][p];
@@ -5291,11 +5291,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
       v15 = *(_WORD *)(a2 + 2 * v51);
       if ( v15 == -1 )
         break;
-      if ( v55 )
-        v16 = ((int)(intptr_t)dword_1AA1F4);
-      else
-        v16 = ((int)(intptr_t)dword_1AA1DC);
-      v9 += *(uint16_t *)(v16 + 16 * v15 + 2 * v52);
+      v9 += (v55 ? dword_1AA1F4 : dword_1AA1DC)[v15][v52];
       v48 += dword_1AA1FC[v15][v50];
       ++v51;
       v10 += 1 << ships_197F9C[v15].design.size;
@@ -6521,12 +6517,10 @@ void sub_DA485()
       {
         v5 = 5 * v56;
         v35[v4] = v56;
-        v6 = ((int)(intptr_t)dword_1AA1E0);
         *(_DWORD *)&v34[v5 + 1] = 0;
         v34[v5] = v4;
-        v1 = 32 * v4 + v6;
         ++v56;
-        v3 += *(_DWORD *)(v1 + 4 * word_1AA24C);
+        v3 += dword_1AA1E0[v4][word_1AA24C];
       }
     }
   }

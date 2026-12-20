@@ -1359,7 +1359,7 @@ int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5)
           }
         }
         v12 = 4;
-        sub_5F379((int16_t)v21, (int)v18);
+        sub_5F379((int16_t)v21, v18);
         do
         {
           v5 = v20 + 4 * (int16_t)--v12;

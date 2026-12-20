@@ -470,7 +470,7 @@ int sub_5F2F6( int a1, int a2, int a3, int a4)
 
 
 //----- (0005F379) --------------------------------------------------------
-_WORD *sub_5F379(int a1, int a2)
+_WORD *sub_5F379(int a1, uint16_t *a2)
 {
   int v3; // eax
   int v4; // edx
@@ -492,7 +492,7 @@ _WORD *sub_5F379(int a1, int a2)
   _DWORD v20[2]; // [esp+10h] [ebp-1Ch]
   int v21; // [esp+18h] [ebp-14h]
   unsigned int v22; // [esp+1Ch] [ebp-10h]
-  int v23; // [esp+20h] [ebp-Ch]
+  uint16_t *v23; // [esp+20h] [ebp-Ch]
   int v24; // [esp+24h] [ebp-8h]
   int v25; // [esp+28h] [ebp-4h]
 
@@ -553,7 +553,7 @@ _WORD *sub_5F379(int a1, int a2)
     v17 = (int16_t)sub_5F2C3(a1, (int16_t)a1, v16 * 4, a1) * v19[v16];
     v22 = (int16_t)sub_5F2F6(a1, (int16_t)a1, v16 * 4, a1);
     v19[v16] = v17 / v22;
-    result = (_WORD *)(v23 + 2 * v21);
+    result = &v23[v21];
     if ( v19[v16] <= 0xFA00u )
       *result = v19[k];
     else

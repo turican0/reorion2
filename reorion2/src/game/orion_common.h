@@ -1633,7 +1633,7 @@ extern int sub_5F2C3();
 // plna signatura: int sub_5F2F6( int a1, int a2, int a3, int a4);
 extern int sub_5F2F6();
 // plna signatura: _WORD *sub_5F379(int a1, int a2);
-_WORD *sub_5F379(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_WORD *sub_5F379(int a1, uint16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_5F524( int a1, int a2);
 extern int sub_5F524();   /* wave 182 */
 // plna signatura: void sub_5F5A3( int a1, int a2);
