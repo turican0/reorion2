@@ -15910,12 +15910,12 @@ extern int (*dword_1A11BC)(void);
 #define dword_1A132C (dword_1A1310 + 7)
 #define dword_1A1330 (dword_1A1310 + 8)
 extern int (*dword_1A722C[2])(void);
-extern intptr_t dword_1ACEFC; // wave 23b: real pointer-holder, see orion_data.c
+extern type_text_glyph *dword_1ACEFC; // wave 23b: real pointer-holder, see orion_data.c
 extern intptr_t dword_1ACF00;
-extern intptr_t dword_1ACF04;
+extern type_text_glyph *dword_1ACF04;
 extern intptr_t dword_1ACF08;
 extern intptr_t dword_1ACF0C;
-extern intptr_t dword_1ACF10;
+extern type_text_glyph *dword_1ACF10;
 extern intptr_t fmtTextState_1ACF14;
 extern int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD);
 extern struct DosDta fileSizeInfo_1AD828; /* PORT: DTA pro FINDFIRST, viz orion_data.c */

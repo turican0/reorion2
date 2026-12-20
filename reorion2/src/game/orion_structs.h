@@ -1047,6 +1047,16 @@ typedef struct {
     uint16_t unknown53;               // +53
 } type_field;                        // 55 B
 
+// One laid out character of the text formatter (text.c, buffer v18 of PrintWrappedTextAlt_103D53).
+typedef struct type_text_glyph {
+    int16_t unknown0;                // +0 x
+    int16_t unknown2;                // +2 y
+    uint8_t unknown4;                // +4 font, 0x80 = flag
+    uint8_t unknown5;                // +5 color and effect
+    uint8_t unknown6;                // +6
+    uint8_t unknown7;                // +7 character
+} type_text_glyph;                   // 8 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -1093,3 +1103,4 @@ typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1
 typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];
 typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];
 typedef char type_field_size_check[(sizeof(type_field) == 55) ? 1 : -1];
+typedef char type_text_glyph_size_check[(sizeof(type_text_glyph) == 8) ? 1 : -1];

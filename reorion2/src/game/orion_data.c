@@ -1627,12 +1627,12 @@ int (*dword_1A722C[2])(void); // weak
 // crashed in sub_12760B reading through a garbage (sign-extended -1) pointer.
 // Widened to intptr_t; every existing `dword_X + N` / `(T*)dword_X` usage
 // keeps compiling unchanged since intptr_t supports the same arithmetic.
-intptr_t dword_1ACEFC; // weak
+type_text_glyph *dword_1ACEFC; // laid out characters
 intptr_t dword_1ACF00; // weak
-intptr_t dword_1ACF04; // weak
+type_text_glyph *dword_1ACF04; // end of them
 intptr_t dword_1ACF08; // weak
 intptr_t dword_1ACF0C; // weak
-intptr_t dword_1ACF10; // weak
+type_text_glyph *dword_1ACF10; // current one
 intptr_t fmtTextState_1ACF14; // weak
 int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD); // weak
    /* vlna 122: barevna rampa (v obrazu neinicializovana) */
