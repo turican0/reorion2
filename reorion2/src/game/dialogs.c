@@ -661,7 +661,7 @@ int16_t ShowWarningDialog_7743A(int a1)
   v5 = (int16_t)(word_19BF06 + 157);
   sub_12E148(208, (int16_t)(word_19BF06 + 37), 434, v5, dword_19BED4);
   v6 = 2;
-  for ( i = AssignAutoFunction_1191CA((int)DrawWarningDialog_77860, 2); ; i = ReleaseTime_12C2C6(2) )
+  for ( i = AssignAutoFunction_1191CA(DrawWarningDialog_77860, 2); ; i = ReleaseTime_12C2C6(2) )
   {
     v8 = GetInput_1171AB(i, v6, v4, v5);
     if ( (_WORD)v8 )
@@ -735,7 +735,7 @@ int ConfirmDialog_77658(int a1)
       v5 = 479;
       v6 = sub_138CEE(0, 0, 639, 479);
       TogglePagesWithAudio_1077D(v6, 0, 0, 0);
-      AssignAutoFunction_1191CA((int)DrawConfirmDialog_778E4, 2);
+      AssignAutoFunction_1191CA(DrawConfirmDialog_778E4, 2);
       while ( 1 )
       {
         MarkTime_12C2A0();

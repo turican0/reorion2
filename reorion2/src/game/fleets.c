@@ -1104,7 +1104,7 @@ LABEL_59:
 LABEL_71:
         if ( v28[0] )
         {
-          FitFontToWidth_8FDA1((int)v28, (int)v29, v36, v34, 0, v38, 1);
+          FitFontToWidth_8FDA1(v28, v29, v36, v34, 0, v38, 1);
           if ( v39 )
           {
             v18 = 115;
@@ -2797,7 +2797,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
   byte_199F0E = 20;
   byte_19BED1 = 0;
   sub_7464A();
-  AssignAutoFunction_1191CA((int)DrawFleetsScreen_72F92, 1);
+  AssignAutoFunction_1191CA(DrawFleetsScreen_72F92, 1);
   byte_199F13 = 0;
   word_1999F2 = -1;
   word_1999F4 = -1;
@@ -3239,7 +3239,7 @@ _DWORD *sub_744CD(int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v4 = leaderTable_1930DC[a2].picture + 45;
   if ( a4 )
-    return LbxReload_126AFD((int)off_181FE4, v4, a3);
+    return LbxReload_126AFD(off_181FE4, v4, a3);
   else
     return LbxReloadNext_126B42(off_181FE4, v4, a3);
 }
@@ -4880,7 +4880,7 @@ LABEL_42:
         default:
           break;
       }
-      FitFontToWidth_8FDA1((int)v30, (int)v31, v32, v33, 0, 189, 1);
+      FitFontToWidth_8FDA1(v30, v31, v32, v33, 0, 189, 1);
       if ( (int16_t)v34 != -1 && !v38 )
       {
         v8 = (uint8_t)byte_10010[players_197F98[(int16_t)v34].color];

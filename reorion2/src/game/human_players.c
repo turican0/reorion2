@@ -8,7 +8,7 @@ _DWORD *LoadHumanPlayersGraphics_625CA()
 {
   _DWORD *result; // eax
 
-  dword_19B87C = (int)LbxReload_126AFD((int)off_17CF22, 0, mainPool_192ED4);
+  dword_19B87C = (int)LbxReload_126AFD(off_17CF22, 0, mainPool_192ED4);
   dword_19B874 = (int)LbxReloadNext_126B42(off_17CF22, 11, mainPool_192ED4);
   dword_19B878 = (int)LbxReloadNext_126B42(off_17CF22, 12, mainPool_192ED4);
   dword_19B86C = (int)LbxReloadNext_126B42(off_17CF22, 13, mainPool_192ED4);
@@ -118,7 +118,7 @@ int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3)
     *a1 = (uint16_t)AddButtonField_1151B0(v6 + 125, v4 + 99, (int)&unk_178FD8, (_WORD *)dword_19B878, &unk_178FD8, 40);
   *a2 = (uint16_t)AddButtonField_1151B0(v6 + 125, v7 + 136, (int)&unk_178FD8, (_WORD *)dword_19B86C, &unk_178FD8, 40);
   *a3 = (uint16_t)AddButtonField_1151B0(v6 + 140, v7 + 200, (int)&unk_178FD8, (_WORD *)dword_19B870, asc_178FD9, 40);
-  return AssignAutoFunction_1191CA((int)DrawHumanPlayersScreen_626D6, 2);
+  return AssignAutoFunction_1191CA(DrawHumanPlayersScreen_626D6, 2);
 }
 
 

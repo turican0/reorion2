@@ -1590,7 +1590,7 @@ void PlaceHomeWorlds_7C78E()
   strcpy(byte_19C2F4, GetHString_7A990(0xA1u));
   sub_120DB3(4, v4);
   SetFontEffectColors_120DED(2, 1);
-  PrintToBitmap_122A6E(0, 0, (int)byte_19C2F4, dword_19C2E4);
+  PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7BF57 je epilog funkce */
 }
 

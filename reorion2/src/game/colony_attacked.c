@@ -1792,7 +1792,7 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
   sub_B6D05();
   redrawBackground_182ACA = 1;
   GetAutoFunction_107AF(&v12);
-  AssignAutoFunction_1191CA((int)DrawColonyAttacked_B7289, 1);
+  AssignAutoFunction_1191CA(DrawColonyAttacked_B7289, 1);
   sub_CDAED((int)&unk_182953, 3);
   Fill_128C32(0, 0, 639, 479, 0);
   DrawColonyAttacked_B7289();

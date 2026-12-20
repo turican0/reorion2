@@ -3123,7 +3123,7 @@ void sub_E9D62(int a1, int16_t *a2)
 
   GetAutoFunction_107AF(&v22);
   if ( (uint8_t)gameMode_199F3A <= 1u )
-    AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
+    AssignAutoFunction_1191CA(DrawMainScreen_84E9D, 1);
   UpdateStarDisplayOwners_8A4C4();
   dword_1AA3B0 = (type_rec_1AA3B0 *)v17;
   memset(v17, 0, sizeof(v17));
@@ -3393,7 +3393,7 @@ void sub_EA2F1(int a1, int16_t *a2)
         sub_F8C8E((char *)dword_1AAF72);
         goto LABEL_5;
       case 4:
-        AssignAutoFunction_1191CA((int)nullsub_15, 1);
+        AssignAutoFunction_1191CA(nullsub_15, 1);
         SetPageOff_124D41();
         byte_199F37 = 1;
         DrawMainScreen_84E9D();

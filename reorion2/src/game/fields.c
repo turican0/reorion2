@@ -1801,9 +1801,11 @@ int sub_11919E(int result)
 
 
 //----- (001191CA) --------------------------------------------------------
-int AssignAutoFunction_1191CA(int result, int a2)
+int AssignAutoFunction_1191CA(int (*a1)(void), int a2)
 {
-  autoFunction_1B0840 = result;
+  int result = (int)(intptr_t)a1;   /* eax kept the address */
+
+  autoFunction_1B0840 = a1;
   autoFunctionActive_18448C = 1;
   if ( (int16_t)a2 > 0 && (result = (int16_t)a2, (int16_t)a2 < 10) )
   {

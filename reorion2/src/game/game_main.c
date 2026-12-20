@@ -2629,7 +2629,7 @@ int LoadRaceStrings_13652()
   int v4; // ecx
 
   v0 = 1;
-  v1 = LbxReload_126AFD((int)aRacestufLbx_0, (int16_t)((uint8_t)language_199CAE + 8), dword_19A00C);
+  v1 = LbxReload_126AFD(aRacestufLbx_0, (int16_t)((uint8_t)language_199CAE + 8), dword_19A00C);
   dword_192190[0] = (int)v1;
   result = 0;
   do
@@ -2674,7 +2674,7 @@ int16_t ProcessTurn_136B3(
   {
     Hook150_1E2FE7((uint8_t)gameMode_199F3A);   /* 1.50 0136BD */
     a1 = 1;
-    AssignAutoFunction_1191CA((int)nullsub_15, 1);
+    AssignAutoFunction_1191CA(nullsub_15, 1);
   }
   sub_EEB3A();
   if ( byte_199CAF && !byte_1991B0 )

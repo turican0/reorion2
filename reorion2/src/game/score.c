@@ -311,7 +311,7 @@ void sub_9DEF7(int a1, int a2)
       v7 = *v6;
       v17 = (int16_t)v29;
       v22 = v3;
-      FlicDraw_12A478(v3, v29, (int)v6);
+      FlicDraw_12A478(v3, v29, v6);
       v25 = v26 + v29;
       SetWindow_128AB6(v22, v17, v7 + v3, (int16_t)(v26 + v29));
       EnableClipping_12B634();
@@ -819,7 +819,7 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   v3 = 0;
   if ( !LoadHallOfFame_9F4AD() )   /* wave 182: 0x9EA4C test al, al */
     ResetHallOfFame_9F540();
-  AssignAutoFunction_1191CA((int)DrawScoreBreakdown_9E27A, 1);
+  AssignAutoFunction_1191CA(DrawScoreBreakdown_9E27A, 1);
   ClearFields_11C2F0();
   sub_9EB42();
   scoreScreenState_19C7C0->unknown104 = a1;
@@ -1102,12 +1102,12 @@ void DrawHallOfFameScreen_9EE43()
   for ( i = 0; i < 10; ++i )
   {
     v15 = *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 255);
-    FitFontToWidth_8FDA1((int)&byte_19C6F8[20 * v15], ((int)(intptr_t)scoreScreenState_19C7C0) + 110, 4, 2, -1, 67, 1);
+    FitFontToWidth_8FDA1((int)&byte_19C6F8[20 * v15], &scoreScreenState_19C7C0->unknown110, 4, 2, -1, 67, 1);
     if ( GetFontStyle_8F64C() < v0 )
       v0 = GetFontStyle_8F64C();
     if ( GetFontCharSpacing_8F645() < v17 )
       v17 = GetFontCharSpacing_8F645();
-    FitFontToWidth_8FDA1((int)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v15], ((int)(intptr_t)scoreScreenState_19C7C0) + 110, 4, 2, -1, 86, 1);
+    FitFontToWidth_8FDA1((int)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v15], &scoreScreenState_19C7C0->unknown110, 4, 2, -1, 86, 1);
     if ( GetFontStyle_8F64C() < v0 )
       v0 = GetFontStyle_8F64C();
     if ( GetFontCharSpacing_8F645() < v18 )
@@ -1252,7 +1252,7 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
   DeactivateHelpList_1196F7();
   LoadHallOfFame_9F4AD();
   HIWORD(v7) = 0;
-  AssignAutoFunction_1191CA((int)DrawHallOfFameScreen_9EE43, 1);
+  AssignAutoFunction_1191CA(DrawHallOfFameScreen_9EE43, 1);
   LoadScoreGraphics_9EDE1();
   DrawHallOfFameList_9F981();
   scoreScreenState_19C7C0->unknown78 = -1000;
@@ -1548,7 +1548,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
   LOWORD(v4) = FinalScoreScreen_9EA3B(a1, a2);
   v25 = v4;
   v26 = 0;
-  AssignAutoFunction_1191CA((int)nullsub_15, 1);
+  AssignAutoFunction_1191CA(nullsub_15, 1);
   v5 = 0;
   scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
   v6 = 0;

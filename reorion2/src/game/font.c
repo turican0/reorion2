@@ -8,7 +8,7 @@ int LoadPalette_1205E6( int a1, int a2, int a3)
 {
   _DWORD *v4; // [esp+2Ch] [ebp-10h]
 
-  v4 = LbxReload_126AFD((int)&unk_1B3E20, (int16_t)(a1 + 1), dword_1B3E78);
+  v4 = LbxReload_126AFD(&unk_1B3E20, (int16_t)(a1 + 1), dword_1B3E78);
   /* PORT (vlna 109): ZACHRANNA BRZDA + sonda. Tohle kopiruje rozsah palety
      [a2..a3] do `byte_1BB358` (1024 B = 256 zaznamu po 4 B) s POCITANOU delkou
      `4 * (a3 - a2) + 4`. Kdyz je `a3` nad 255 (nebo `a2` zaporne), zapis prelezne
@@ -1268,14 +1268,14 @@ char sub_122A1F( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00122A6E) --------------------------------------------------------
-char PrintToBitmap_122A6E( int a1, int a2, int a3, int a4)
+char PrintToBitmap_122A6E(int a1, int a2, const char *a3, int a4)
 {
   return PrintToBitmapDisplay_122AAB(a1, a2, a3, 0, a4);
 }
 
 
 //----- (00122AAB) --------------------------------------------------------
-char PrintToBitmapDisplay_122AAB( int a1, int a2, int a3, int a4, int a5)
+char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, int a5)
 {
   int i; // [esp+4h] [ebp-2Ch]
   int j; // [esp+4h] [ebp-2Ch]
@@ -1329,7 +1329,7 @@ char PrintToBitmapDisplay_122AAB( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00122D8A) --------------------------------------------------------
-char sub_122D8A( int a1, int a2, int a3, int a4, int a5, int16_t *a6)
+char sub_122D8A(int a1, int a2, const char *a3, int a4, int a5, int16_t *a6)
 {
   int v6 = 0; // eax
   int v8; // [esp+8h] [ebp-3Ch]

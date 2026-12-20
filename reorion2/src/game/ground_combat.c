@@ -199,7 +199,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   v3 = 1;
   GetAutoFunction_107AF(dword_1A722C);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)DrawGroundCombatInfo_CF0D9, 1);
+  AssignAutoFunction_1191CA(DrawGroundCombatInfo_CF0D9, 1);
   sub_CDB4E();
   DrawGroundCombatInfo_CF0D9();
   sub_124C08();

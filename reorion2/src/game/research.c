@@ -37,7 +37,7 @@ void sub_10CC4D(int16_t *a1)
   {
     SetFontStyleOutline_120D79(2, &unk_1840AF);
     itoa(word_1AD492, v3, 10, v2);
-    PrintToBitmap_122A6E(8, 4, (int)v3, (uint32_t)dword_1AD39C->unknown24);
+    PrintToBitmap_122A6E(8, 4, v3, (uint32_t)dword_1AD39C->unknown24);
   }
   CancelColonistPick_C0ABC();
 }
@@ -464,7 +464,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   AddHiddenField_11438B(0, 0, 639, 479, (_BYTE *)&unk_17A399, 0);
   v16 = AddHotKey_114C72((_BYTE *)&off_17A39A, 2);
   SetPageOff_124D41();
-  AssignAutoFunction_1191CA((int)(intptr_t)nullsub_19, 2);
+  AssignAutoFunction_1191CA(nullsub_19, 2);
   CancelColonistPick_C0ABC();
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_1AD598);
@@ -957,7 +957,7 @@ LABEL_19:
     sub_103A2D();
   ServiceAudioTick_FE8BE(v30, SHIDWORD(v30), v32, (int16_t *)v24);
   word_19994C = 0;
-  AssignAutoFunction_1191CA((int)DrawResearchScreen_10E4B2, 4);
+  AssignAutoFunction_1191CA(DrawResearchScreen_10E4B2, 4);
   Fill_128C32(
     (int16_t)(word_1AD6B4 + 4),
     (int16_t)(word_1AD6B6 + 4),
@@ -965,7 +965,7 @@ LABEL_19:
     (int16_t)(word_1AD6B6 + 472),
     0);
   v32 = (int)v46;
-  FlicDraw_12A478(word_1AD6B4, word_1AD6B6, (int)v46);
+  FlicDraw_12A478(word_1AD6B4, word_1AD6B6, v46);
   v35 = dword_1AD698;
   HIDWORD(v30) = dword_1AD698 + 3136;
   do
@@ -1312,7 +1312,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   LOWORD(v22) = GetFieldCount_113E65();
   v23 = v22;
   v53 = v22;
-  AssignAutoFunction_1191CA((int)DrawResearchCategoriesHover_10EC96, 4);
+  AssignAutoFunction_1191CA(DrawResearchCategoriesHover_10EC96, 4);
   v57 = v52 + 267;
   v55 = v23 - 1;
   v54 = v52 + 134;
@@ -1320,9 +1320,9 @@ LABEL_12:
   word_19994C = 0;
   v24 = (int16_t)v52;
   Fill_128C32(84, 40, 519, 439, 0);
-  FlicDraw_12A478(84, 40, (int)v49);
+  FlicDraw_12A478(84, 40, v49);
   Fill_128C32(v24, 31, (int16_t)v57, 449, 0);
-  FlicDraw_12A478(v24, 31, (int)v42);
+  FlicDraw_12A478(v24, 31, v42);
   strcpy((char *)v47, &byte_1AD5CC[20 * *(uint16_t *)(v40 + 4)]);
   v25 = (char *)v47 - 1;   /* vlna 124: cil je sousedni buffer v47, ne &v46 */
   do
@@ -1402,7 +1402,7 @@ LABEL_12:
   }
   while ( (_WORD)v30 != (_WORD)v32 );
   v37 = v43;
-  FlicDraw_12A478(v52 + 187, 434, (int)v43);
+  FlicDraw_12A478(v52 + 187, 434, v43);
   MarkTime_12C2A0();
   TogglePagesWithAudio_1077D(0, 434, (int)v37, v32);
   ReleaseTime_12C2C6(4);

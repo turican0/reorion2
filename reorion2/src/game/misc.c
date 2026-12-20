@@ -149,7 +149,7 @@ int sub_C5934(int a1, int a2, int a3)
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
   GetAutoFunction_107AF(&dword_1A08F0);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)sub_C5800, 1);
+  AssignAutoFunction_1191CA(sub_C5800, 1);
   sub_CDB4E();
   sub_C5800();
   sub_124C08();

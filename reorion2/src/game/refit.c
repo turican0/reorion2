@@ -423,7 +423,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
   LoadRefitGraphics_C0ED4();
   GetAutoFunction_107AF(&dword_19FA1C);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)DrawChooseRefitShip_C14E8, 1);
+  AssignAutoFunction_1191CA(DrawChooseRefitShip_C14E8, 1);
   sub_CDB2A();
   ClearFields_11C2F0();
   sub_C10EA();
@@ -788,7 +788,7 @@ int ChooseCustomRefitShip_C20AF( int a1, int16_t *a2)
   LoadCustomRefitGraphics_C19BA();
   GetAutoFunction_107AF(&dword_19FA1C);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)DrawChooseCustomRefitShip_C1D6B, 1);
+  AssignAutoFunction_1191CA(DrawChooseCustomRefitShip_C1D6B, 1);
   ClearFields_11C2F0();
   sub_C19D6();
   v6 = 0;

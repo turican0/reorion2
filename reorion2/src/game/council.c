@@ -26,7 +26,7 @@ void CouncilScreen_15239(int16_t *a1)
   byte_19A0DE = 0;
   word_19A0C8[0] = 0;
   word_19A0CA = 0;
-  AssignAutoFunction_1191CA((int)DrawCouncilScreen_15421, 2);
+  AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   while ( byte_19A0DE != 99 )
   {
     ShowCouncilResult_15BE9();
@@ -75,7 +75,7 @@ void CouncilWaitForClick_153A0()
   unsigned int v1; // edx
   int v2; // eax
 
-  AssignAutoFunction_1191CA((int)DrawCouncilScreen_15421, 2);
+  AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   v0 = 0;
   while ( !v0 )
   {
@@ -360,7 +360,7 @@ void CouncilSession_156D4(int a1)
     if ( (_WORD)jj )
       v22 = LbxReloadNext_126B42(aCouncilLbx_0, v21, mainPool_192ED4);
     else
-      v22 = LbxReload_126AFD((int)aCouncilLbx_0, v21, mainPool_192ED4);
+      v22 = LbxReload_126AFD(aCouncilLbx_0, v21, mainPool_192ED4);
     ii = mainPool_192ED4;
     v16 = (int16_t)v13;
     dword_19A060[(int16_t)jj] = (int)v22;
@@ -708,7 +708,7 @@ void CouncilVoteDialog_1633C()
   int v15; // [esp+98h] [ebp+7Ah] BYREF
   int16_t v16; // [esp+9Ch] [ebp+7Eh]
 
-  AssignAutoFunction_1191CA((int)DrawCouncilScreen_15421, 2);
+  AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   v0 = players_197F98[(uint8_t)currentPlayer_19999C].totalPop % 10;
   v1 = players_197F98[(uint8_t)currentPlayer_19999C].totalPop / 10;
   v16 = 0;
@@ -795,7 +795,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
   _BYTE v11[4]; // [esp+8Ch] [ebp+7Ah] BYREF
   int v12; // [esp+90h] [ebp+7Eh] BYREF
 
-  AssignAutoFunction_1191CA((int)DrawCouncilScreen_15421, 2);
+  AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   if ( word_19A0E2 != 1 )
   {
     *(_BYTE *)dword_19A0C4 = byte_178A24;
@@ -951,7 +951,7 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
     byte_19A0A0[v2] = -1;
   }
   while ( (int16_t)v1 < 20 );
-  AssignAutoFunction_1191CA((int)DrawCouncilRulingScreen_16AD2, 2);
+  AssignAutoFunction_1191CA(DrawCouncilRulingScreen_16AD2, 2);
   v3 = (uint8_t)byte_19A0D8[byte_19A0DD == 0];
   for ( i = 0; ; ++i )
   {

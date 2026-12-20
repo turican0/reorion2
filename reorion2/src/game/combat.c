@@ -97,7 +97,7 @@ int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, in
   }
   while ( (int16_t)v10 < 20 );
   GetAutoFunction_107AF(&v58);
-  AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
+  AssignAutoFunction_1191CA(DrawMainScreen_84E9D, 1);
   combatColony_199878 = a6;
   word_199890 = 0;
   dword_192844 = (type_rec_192844 *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 16501);
@@ -2736,7 +2736,7 @@ void TacticalCombatLoop_42F7F(int a1, int a2, int a3)
     if ( (_WORD)v13 != 1 )
     {
       v151 = 1;
-      v14 = AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 2);
+      v14 = AssignAutoFunction_1191CA(CombatAnimationTick_2F4EE, 2);
       word_1998D4 = 0;
       word_1998E8 = 0;
       ServiceAudioTick_FE8BE(v14, 0, 0, 0);
@@ -6214,7 +6214,7 @@ LABEL_107:
   ServiceAudioTick_FE8BE(v129, 0, 0, 0);
   v130 = sub_4545B(v98, v95);   /* wave 184: 48A48 result */
   *(_DWORD *)((char *)&a7 + 2) = v130;
-  AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
+  AssignAutoFunction_1191CA(CombatAnimationTick_2F4EE, 1);
   LOWORD(v131) = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   if ( combatDefender_19988E == 8 )
   {

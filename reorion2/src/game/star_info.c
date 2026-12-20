@@ -570,7 +570,7 @@ int sub_A2C11( int a1, int a2, int a3)
   v6 = players_197F98[v5].color;
   v7 = (_WORD *)LbxCacheLoad_127C27(aBuffer0Lbx_4, players_197F98[v5].color + 35, lbxCachePool_193174);
   dword_1904F8[v6] = (int)v7;
-  return FlicDraw_12A478(a1 - *v7 + 2, a2, (int)v7);
+  return FlicDraw_12A478(a1 - *v7 + 2, a2, v7);
 }
 
 
@@ -719,7 +719,7 @@ int sub_A3025( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v10 = a5 + a3 + (int16_t)(word_192FE0[0] - *v9) / 2;
     v11 = a2 + a4 + (int16_t)(word_192FE2[0] - v9[1]) / 2;
   }
-  return FlicDraw_12A478(v11, v10, (int)v9);
+  return FlicDraw_12A478(v11, v10, v9);
 }
 
 
@@ -2025,7 +2025,7 @@ void sub_A4C41( int a1, int a2, int a3, int a4, int a5)
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v21 = a1 + a3 + *(int16_t *)dword_193070 / 2;
   v19 = a2 + a4 + 17 + (20 - (int16_t)(v9 + 1)) / 2;
-  FitFontToWidth_8FDA1(a5, (int)v15, v18, v7, 0, v17, 1);
+  FitFontToWidth_8FDA1(a5, v15, v18, v7, 0, v17, 1);
   LOWORD(v10) = GetFontStyle_8F64C();
   v20 = v10;
   LOWORD(v11) = GetFontCharSpacing_8F645();
@@ -2975,7 +2975,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int a3)
     v25 = v27 + 190;
     v28 = v22 + 11;
     GetStringWidth_12066F(a1);
-    FitFontToWidth_8FDA1(a1, (int)v17, 5, 2, -1, 380, 3);
+    FitFontToWidth_8FDA1(a1, v17, 5, 2, -1, 380, 3);
     v4 = GetFontStyle_8F64C();
     LOWORD(v5) = GetFontCharSpacing_8F645();
     v24 = v5;

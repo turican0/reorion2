@@ -11,7 +11,7 @@ _DWORD *LbxLoad_126ABD(int a1, int a2)
 
 
 //----- (00126AFD) --------------------------------------------------------
-_DWORD *LbxReload_126AFD(int a1, int a2, int a3)
+_DWORD *LbxReload_126AFD(const char *a1, int a2, int a3)
 {
   return LbxLoadEntry_126CEB(a1, a2, a3, 1);
 }

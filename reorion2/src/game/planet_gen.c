@@ -341,7 +341,7 @@ void sub_8C099(int a1, unsigned int a2)
   do
   {
     HIWORD(v6) = HIWORD(dword_192EF0);
-    v4 = LbxReload_126AFD((int)aStarbgLbx_0, v2, dword_192EF0);
+    v4 = LbxReload_126AFD(aStarbgLbx_0, v2, dword_192EF0);
     v5 = (int16_t)v3;
     LOWORD(v6) = *v4;
     v31[(int16_t)v3] = *v4;
@@ -1753,7 +1753,7 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
           // je ted pole skutecnych ukazatelu (viz orion_data.c).
           if ( v9 )
           {
-            pSpr = LbxReload_126AFD((int)aStarbgLbx_0, (int16_t)a3, dword_192EF0);
+            pSpr = LbxReload_126AFD(aStarbgLbx_0, (int16_t)a3, dword_192EF0);
             v4 = v6 + 4 * v5;
             v9 = 0;
           }
@@ -2028,7 +2028,7 @@ LABEL_2:
     ServiceAudioTick_FE8BE(v40, (int)&a19 + 2, v39, (int16_t *)byte_19C2F4);
     sub_120DB3(4, (int)&a19 + 2);
     SetFontEffectColors_120DED(2, 1);
-    LOBYTE(v41) = PrintToBitmap_122A6E(0, 0, (int)byte_19C2F4, dword_19C2E4);
+    LOBYTE(v41) = PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
     ServiceAudioTick_FE8BE(v41, 0, (int)byte_19C2F4, (int16_t *)byte_19C2F4);
   }
   if ( byte_182246 )

@@ -264,7 +264,7 @@ char sub_8E9EB( int a1, int a2, int16_t *a3, char *a4, int a5)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( (uint16_t)a1 < 0x280u && a1 + *a3 <= 639 && (uint16_t)a2 < 0x1E0u && a2 + a3[1] <= 479 )
-    return FlicDraw_12A478(a1, a2, (int)a3);
+    return FlicDraw_12A478(a1, a2, a3);
   _wcpp_1_unwind_leave(0, 0, "XY: (%d,%d) [seg len: (%d,%d)]  out of range in %s (#%d)", a1, a2, *a3, a3[1], a4, a5);
   return DebugPause_6497C();
 }
@@ -531,7 +531,7 @@ int sub_8EFE1( unsigned int a1,
   v11 = v14;
   LOWORD(v12) = sub_8FC82(0, 0, v14, v15, 0, (int)a4, a5, 8u, a9);
   ServiceAudioTick_FE8BE(0, 0, v11, a4);
-  result = FlicDraw_12A478(a6, a7, (int)a9);
+  result = FlicDraw_12A478(a6, a7, a9);
   ++*a2;
   return result;
 }
@@ -1471,7 +1471,7 @@ int sub_8FD84( int a1)
 
 
 //----- (0008FDA1) --------------------------------------------------------
-void FitFontToWidth_8FDA1(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void FitFontToWidth_8FDA1(const char *a1, const void *a2, int a3, int a4, int a5, int a6, int a7)
 {
   int16_t v8; // [esp+0h] [ebp-8h]
   char v9; // [esp+4h] [ebp-4h]
@@ -2269,7 +2269,7 @@ int sub_909FA( int a1, int a2, int a3, int a4)
     }
     strcpy(v21, ((char *)v14));
 LABEL_22:
-    FitFontToWidth_8FDA1((int)v21, (int)v22, 3, 2, 0, 203, 1);
+    FitFontToWidth_8FDA1(v21, v22, 3, 2, 0, 203, 1);
     result = PrintCentered_1210FD(v24, v23, v21);
   }
   if ( !v25 )

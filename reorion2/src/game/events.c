@@ -23,7 +23,7 @@ int ShowEventScreen_2031D()
   GetAutoFunction_107AF(&dword_19ABA0);
   DeactivateAutoFunction_119281();
   LoadEventsBackground_20538();
-  AssignAutoFunction_1191CA((int)DrawEventScreen_20460, 2);
+  AssignAutoFunction_1191CA(DrawEventScreen_20460, 2);
   SetFontEffectColors_120DED(0, 248);
   return SetFontStyleOutline_120D79(4, &unk_180E7C);
 }

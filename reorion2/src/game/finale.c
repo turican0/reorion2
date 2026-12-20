@@ -6,7 +6,7 @@
 //----- (000C5CFF) --------------------------------------------------------
 int FlicDrawCentered_C5CFF( int a1, int a2, int16_t *a3)
 {
-  return FlicDraw_12A478(a1 - *a3 / 2, a2 - a3[1] / 2, (int)a3);
+  return FlicDraw_12A478(a1 - *a3 / 2, a2 - a3[1] / 2, a3);
 }
 
 
@@ -309,7 +309,7 @@ int DrawFinaleBackground_C6313()
   byte_199F37 = 1;
   DrawMainScreen_84E9D();
   v2 = LbxReloadNext_126B42(aMainpupsLbx, 83, mainPool_192ED4);
-  FlicDraw_12A478(v0 + 3, v1 / 2 + 1, (int)v2);
+  FlicDraw_12A478(v0 + 3, v1 / 2 + 1, v2);
   return ClearPaletteChanged_131922(0, 255);
 }
 
@@ -337,7 +337,7 @@ void *PrepareFinale_C63BB()
   }
   SetMouseList_123E6C(unk_17CF4A, 1);
   DrawFinaleBackground_C6313();
-  AssignAutoFunction_1191CA((int)DrawFinaleBackground_C6313, 1);
+  AssignAutoFunction_1191CA(DrawFinaleBackground_C6313, 1);
   MarkBlock_1112EC(mainPool_192ED4, 1);
   return CopyOffToBack_124DEC();
 }

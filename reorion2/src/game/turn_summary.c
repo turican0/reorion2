@@ -60,14 +60,14 @@ int16_t TurnSummaryScreen_10FB02()
     GetAutoFunction_107AF(&v12);
     ClearFields_11C2F0();
     sub_124C08();
-    v15 = LbxReload_126AFD((int)aTurnsumLbx, 0, mainPool_192ED4);
+    v15 = LbxReload_126AFD(aTurnsumLbx, 0, mainPool_192ED4);
     v14 = LbxReloadNext_126B42(aTurnsumLbx, 1, mainPool_192ED4);
     v13 = LbxReloadNext_126B42(aTurnsumLbx, 2, mainPool_192ED4);
     v1 = (int16_t *)LbxReloadNext_126B42(aTurnsumLbx, 3, mainPool_192ED4);
 LABEL_6:
     word_19994C = 0;
     ClearFields_11C2F0();
-    AssignAutoFunction_1191CA((int)DrawTurnSummaryScreen_10FAAC, 2);
+    AssignAutoFunction_1191CA(DrawTurnSummaryScreen_10FAAC, 2);
     v19 = AddButtonField_1151B0(441, 95, (int)&unk_17A3FA, v14, &unk_17A3FA, 0);
     v17 = AddButtonField_1151B0(441, 353, (int)&unk_17A3FA, v13, &unk_17A3FA, 0);
     dword_18433A = (int)(intptr_t)v11;
@@ -83,7 +83,7 @@ LABEL_7:
     v18 = AddButtonField_1151B0(242, 374, (int)&unk_17A3FA, v1, asc_17A3FB, 0);
     AddHiddenField_11438B(84, 51, 464, 393, asc_17A3FB, 0);
     v4 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A3FB, 0);
-    FlicDraw_12A478(84, 51, (int)v15);
+    FlicDraw_12A478(84, 51, v15);
     v5 = (int16_t)v19;
     sub_10A4A7((int)&unk_184324);
     sub_10A689((int)&unk_184324, v5, v2);

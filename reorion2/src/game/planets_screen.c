@@ -1676,7 +1676,7 @@ LABEL_27:
        call GetPlanetNameRaw_77B42` - tyz index, ktery se uklada do v54 */
     v16 = GetPlanetNameRaw_77B42((int16_t)v66);
     strcpy(v51, v16);
-    FitFontToWidth_8FDA1((int)v51, (int)v53, 2, 2, 0, 86, 1);
+    FitFontToWidth_8FDA1(v51, v53, 2, 2, 0, 86, 1);
     v17 = v57;
     v18 = GetFontHeight_122259();
     v19 = v17 + 50;
@@ -1699,7 +1699,7 @@ LABEL_33:
         v24 = (int16_t)v59;
         v56 = v68 + 140;
         v67 = v62 + v57;
-        FitFontToWidth_8FDA1(dword_18F990[(int16_t)v59], (int)v53, 2, 2, -1, 65, 1);
+        FitFontToWidth_8FDA1(dword_18F990[(int16_t)v59], v53, 2, 2, -1, 65, 1);
         /* PORT (vlna 127): asm `call GetFontHeight_122259 / mov edi, eax` - vyska fontu
            se schovava do EDI a o par instrukci dal z ni vznika y druheho
            radku sloupce CLIMATE (`add edi, var_10` = v67, pak `add edi, 4`,
@@ -2435,7 +2435,7 @@ void PlanetsScreen_9D252()
     byte_19C5E0 = 1;
   if ( byte_19C5E9 )
     byte_19C5E2 = 1;
-  AssignAutoFunction_1191CA((int)DrawPlanetsScreen_9D0C6, 1);
+  AssignAutoFunction_1191CA(DrawPlanetsScreen_9D0C6, 1);
   ClearFields_11C2F0();
   FadeOutAndClear_8F26E(0);
   LoadPalette_1205E6(6, 0, 254);

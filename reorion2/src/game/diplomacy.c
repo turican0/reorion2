@@ -281,7 +281,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
     {
       if ( word_19AA48 == 1 )
         v27 = 1;
-      AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+      AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
       sub_117174(1);
       SetFontEffectColors_120DED(0, 248);
       SetFontStyleOutline_120D79(4, &unk_180DCC);
@@ -386,7 +386,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
       DiplomacyWaitForClick_19919(a4);
     }
   }
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   return sub_117174(1);
 }
 
@@ -424,7 +424,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
   sub_17847(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66, v9);   /* wave 183: 17606 call sub_17847 */
     if ( (int16_t)GetPlayerRelation_50FDF(currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66) > -100 )
     {
-      AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+      AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
       sub_117174(1);
       v3 = 0;
       do
@@ -506,7 +506,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
     }
     DiplomacyWaitForClick_19919(a1);
   }
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
@@ -674,7 +674,7 @@ int ShowDiplomatGreeting_17C07(void)
   r = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   if ( !byte_19AA65 )
     return r;   /* 17C52 jz loc_17205 (eax = SetMouseList_123E6C) */
-  AssignAutoFunction_1191CA((int)DrawDiplomatGreeting_17D1D, 2);
+  AssignAutoFunction_1191CA(DrawDiplomatGreeting_17D1D, 2);
   SetFileAnimationFrame_12D6B2(1);
   if ( !byte_199BE2 )
     done = 1;
@@ -735,7 +735,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
   v11[2] = CanProposeTreaty_5265E(a1, a2, 3u);
   v11[3] = CanProposeTreaty_5265E(a1, a2, 1u);
   v11[4] = CanProposeTreaty_5265E(a1, a2, 2u);
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   v4 = 0;
   sub_117174(1);
   do
@@ -859,7 +859,7 @@ void BreakTreatyMenu_180D4( int a1, int a2)
   if ( players_197F98[a1].foreignPolicies[a2] == 2 )
     v14[4] = 1;
   v14[5] = 1;
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   v4 = 0;
   do
@@ -1380,7 +1380,7 @@ void sub_18B79(int a1, int a2)
   if ( (char)sub_1009C3(p2, p1) == 1 )     /* 18CF0 */
     flags[8] = 1;
   flags[9] = 1;
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   for ( i = 0; i < 11; ++i )
     strcpy(&byte_19A744[50 * i], (char *)dword_19A1BC[i]);
@@ -1495,7 +1495,7 @@ void sub_194C5(int a1, int a2)
   if ( *(int *)(base + 3753 * p1 + 50) > 100 )
     flags[4] = 1;
   flags[5] = 1;
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   for ( i = 0; i < 7; ++i )
     strcpy(&byte_19A744[50 * i], (char *)dword_19A22C[i]);
@@ -1581,7 +1581,7 @@ void DiplomacyWaitForClick_19919(int16_t *a1)
   int v3; // eax
   int v4; // eax
 
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   DeactivateHelpList_1196F7();
   v1 = 0;
   while ( !v1 )
@@ -1731,7 +1731,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
     v7 = 75;
   LoadLbxMessage_249F9(aJimtextLbx_0, v7, v20, 40);
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   DeactivateHelpList_1196F7();
   v8 = 0;
   sub_117174(1);
@@ -1844,7 +1844,7 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
   }
   while ( (int16_t)v4 < 10 );
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   SetDiplomacyScreenHelp_1FD06(694);
   v6 = 0;
   sub_117174(1);
@@ -1901,7 +1901,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
   page = ((char)a6 == 1) ? 8 : 11;
   count = (int16_t)a5;
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
@@ -2033,7 +2033,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   LoadLbxMessage_249F9(aJimtextLbx_0, 80, byte_19A776, 50);
   byte_19A7A8 = byte_178A64;
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)DrawChooseSystemOffer_1A42D, 2);
+  AssignAutoFunction_1191CA(DrawChooseSystemOffer_1A42D, 2);
   sub_117174(1);
   SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
@@ -2205,7 +2205,7 @@ LABEL_13:
     goto LABEL_13;
   }
 LABEL_14:
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   v23 = 1;
   SetFontStyle_120BB5(4, &unk_180DCC);
@@ -3427,7 +3427,7 @@ int ChooseStarSystem_1C479( int a1, int a2, int a3)
     v3 = 616;
   SetDiplomacyScreenHelp_1FD06(v3);
   ClearFields_11C2F0();
-  AssignAutoFunction_1191CA((int)DrawStarSystemChoice_1C7E8, 2);
+  AssignAutoFunction_1191CA(DrawStarSystemChoice_1C7E8, 2);
   if ( a3 == 1 )
     v4 = 63;
   else
@@ -4574,7 +4574,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   sub_117174(1);
   while ( !(_WORD)v48 && !word_19AA48 )
   {
-    AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+    AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
     if ( (uint8_t)byte_19AA67 == currentPlayer_19999C )
     {
       byte_19AA69 = 0;
@@ -5016,7 +5016,7 @@ void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
 
   a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* edx spilled to var_8 (word ptr): read as a word */
-  AssignAutoFunction_1191CA((int)sub_1F0BC, 2);
+  AssignAutoFunction_1191CA(sub_1F0BC, 2);
   MarkTime_12C2A0();
   if ( byte_19AA69 )
     goto LABEL_6;
@@ -5058,7 +5058,7 @@ LABEL_6:
   }
   TogglePagesWithAudio_1077D(0, v6, a4, a5);
   ReleaseTime_12C2C6(2);
-  AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   return;   /* wave 184: 17F39 is the epilogue */
 }
 
@@ -5152,13 +5152,13 @@ int sub_1F12F(int a1, int a2, int16_t *a3)
 
   word_19AA36 = 0;
   diplomacyMessageId_19AA40 = 0;
-  AssignAutoFunction_1191CA((int)sub_1F0BC, 2);
+  AssignAutoFunction_1191CA(sub_1F0BC, 2);
   MarkTime_12C2A0();
   LOWORD(v3) = ClearFields_11C2F0();
   v4 = DrawDiplomacyScreen_16F00(0, 2, a2, a1);
   TogglePagesWithAudio_1077D(v4, 2, a2, a3);
   ReleaseTime_12C2C6(2);
-  return AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
+  return AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
 }
 
 

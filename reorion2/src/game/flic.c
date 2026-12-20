@@ -5,7 +5,7 @@
 
 //----- (0012A478) --------------------------------------------------------
 
-int FlicDraw_12A478( int a1, int a2, int a3)
+int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
 {
   int v3; // edx
   int result; // eax
@@ -62,9 +62,9 @@ int FlicDraw_12A478( int a1, int a2, int a3)
   a2 = (int16_t)a2;
   v7 = 0;
   curFlic_1BC2A8 = a3;
-  v12 = *(_WORD *)a3 + a1 - 1;
-  v11 = *(_WORD *)(a3 + 2) + a2 - 1;
-  if ( (*(_BYTE *)(a3 + 11) & 0x10) != 0 )
+  v12 = (uint16_t)a3->unknown0 + a1 - 1;
+  v11 = (uint16_t)a3->unknown2 + a2 - 1;
+  if ( (a3->unknown11 & 0x10) != 0 )
     sub_12AE00();
   v3 = ((int)(intptr_t)curFlic_1BC2A8);
   v8 = (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16)));

@@ -766,7 +766,7 @@ char HireLeaderDialog_C7ADA(int a1)
   OpenStarPopup_C702E(v26, (int16_t *)dword_1A113C);
   DeactivateAutoFunction_119281();
   v8 = 1;
-  AssignAutoFunction_1191CA((int)DrawHireLeaderDialog_C76FA, 1);
+  AssignAutoFunction_1191CA(DrawHireLeaderDialog_C76FA, 1);
   PushInputContext_C6E7E();
   sub_C754A();
   word_1A1240 = word_1A11C6;
@@ -858,7 +858,7 @@ LABEL_24:
       ShowTitledMessage_A5EB2(v14, (int)v24);
       DeactivateAutoFunction_119281();
       v8 = 1;
-      AssignAutoFunction_1191CA((int)DrawHireLeaderDialog_C76FA, 1);
+      AssignAutoFunction_1191CA(DrawHireLeaderDialog_C76FA, 1);
       if ( inputContextDepth_1831C2 > 0 )
         RestoreInputContext_10FEC1((int)&unk_1A11F8 + 18 * --inputContextDepth_1831C2);
       PushInputContext_C6E7E();
@@ -1040,7 +1040,7 @@ void sub_C8209( int a1, int a2)
   OpenStarPopup_C702E(a1, (int16_t *)dword_1A113C);
   DeactivateAutoFunction_119281();
   v5 = 1;
-  AssignAutoFunction_1191CA((int)sub_C8020, 1);
+  AssignAutoFunction_1191CA(sub_C8020, 1);
   PushInputContext_C6E7E();
   sub_C7F2F();
   sub_CDC2D();
@@ -1202,7 +1202,7 @@ void ShowScoutsArrive_C8556( int a1, int a2)
   CopyOffToBack_124DEC();
   DeactivateAutoFunction_119281();
   v7 = 1;
-  AssignAutoFunction_1191CA((int)DrawScoutsArrive_C83C5, 1);
+  AssignAutoFunction_1191CA(DrawScoutsArrive_C83C5, 1);
   DeactivateHelpList_1196F7();
   PushInputContext_C6E7E();
   ResetStarPopupFields_BF500();
@@ -1244,7 +1244,7 @@ void ShowScoutsArrive_C8556( int a1, int a2)
         popupX_1A123A = (int16_t)v3;
         popupY_1A123C = v10;
         DeactivateAutoFunction_119281();
-        AssignAutoFunction_1191CA((int)DrawScoutsArrive_C83C5, 1);
+        AssignAutoFunction_1191CA(DrawScoutsArrive_C83C5, 1);
       }
       else if ( (_WORD)v16 )
       {
@@ -1425,7 +1425,7 @@ LABEL_15:
     sub_CDC18();
     CopyBackToOff_124E36();
     DrawStarSystemPopup_C87DE();
-    AssignAutoFunction_1191CA((int)DrawStarSystemPopup_C87DE, 1);
+    AssignAutoFunction_1191CA(DrawStarSystemPopup_C87DE, 1);
     goto LABEL_29;
   }
   if ( byte_1831CA == 2 )
@@ -1466,7 +1466,7 @@ LABEL_29:
   sub_CDC18();
   CopyBackToOff_124E36();
   DrawStarSystemPopup_C87DE();
-  AssignAutoFunction_1191CA((int)DrawStarSystemPopup_C87DE, 1);
+  AssignAutoFunction_1191CA(DrawStarSystemPopup_C87DE, 1);
   return -1;
 }
 
@@ -1515,7 +1515,7 @@ int HandleStarSystemPopupClick_C8BE0(int16_t *a1, int16_t *a2, _WORD *a3)
       sub_CDC18();
       CopyBackToOff_124E36();
       DrawStarSystemPopup_C87DE();
-      v8 = AssignAutoFunction_1191CA((int)DrawStarSystemPopup_C87DE, 1);
+      v8 = AssignAutoFunction_1191CA(DrawStarSystemPopup_C87DE, 1);
       nullsub_11(v8);
     }
     else if ( *a1 )
@@ -1632,7 +1632,7 @@ int StarSystemPopup_C8DB8( int a1, int a2)
   OpenStarPopup_C702E(v2, v4);
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)DrawStarSystemPopup_C87DE, 1);
+  AssignAutoFunction_1191CA(DrawStarSystemPopup_C87DE, 1);
   PushInputContext_C6E7E();
   ResetStarPopupFields_BF500();
   sub_C87C1();
@@ -1772,7 +1772,7 @@ LABEL_13:
   sub_C8F9A();
   CopyBackToOff_124E36();
   DrawSelectPlanetTarget_C8FC7();
-  AssignAutoFunction_1191CA((int)DrawSelectPlanetTarget_C8FC7, 1);
+  AssignAutoFunction_1191CA(DrawSelectPlanetTarget_C8FC7, 1);
   return -1;
 }
 
@@ -1811,7 +1811,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
   OpenStarPopup_C702E(v2, v4);
   DeactivateAutoFunction_119281();
   v5 = 1;
-  AssignAutoFunction_1191CA((int)DrawSelectPlanetTarget_C8FC7, 1);
+  AssignAutoFunction_1191CA(DrawSelectPlanetTarget_C8FC7, 1);
   PushInputContext_C6E7E();
   v6 = ResetStarPopupFields_BF500();
   sub_C8F9A();
@@ -1930,7 +1930,7 @@ int CheckFleetAttackable_C93B5(int16_t *a1, int16_t *a2, _WORD *a3)
     sub_C9335();
     CopyBackToOff_124E36();
     DrawSelectFleetTarget_C9342();
-    AssignAutoFunction_1191CA((int)DrawSelectFleetTarget_C9342, 1);
+    AssignAutoFunction_1191CA(DrawSelectFleetTarget_C9342, 1);
   }
   if ( (int16_t)v14 > -1 )
     word_1999C0 = v14;
@@ -1971,7 +1971,7 @@ LABEL_19:
     sub_C9335();
     CopyBackToOff_124E36();
     DrawSelectFleetTarget_C9342();
-    AssignAutoFunction_1191CA((int)DrawSelectFleetTarget_C9342, 1);
+    AssignAutoFunction_1191CA(DrawSelectFleetTarget_C9342, 1);
   }
   if ( (_WORD)v4 || v18 <= -1 )
     return -1;
@@ -2004,7 +2004,7 @@ LABEL_29:
   sub_C9335();
   CopyBackToOff_124E36();
   DrawSelectFleetTarget_C9342();
-  AssignAutoFunction_1191CA((int)DrawSelectFleetTarget_C9342, 1);
+  AssignAutoFunction_1191CA(DrawSelectFleetTarget_C9342, 1);
   return -1;
 }
 
@@ -2046,7 +2046,7 @@ int SelectFleetTarget_C9676( int a1, int a2)
   OpenStarPopup_C702E(v2, v5);
   DeactivateAutoFunction_119281();
   v6 = 1;
-  AssignAutoFunction_1191CA((int)DrawSelectFleetTarget_C9342, 1);
+  AssignAutoFunction_1191CA(DrawSelectFleetTarget_C9342, 1);
   PushInputContext_C6E7E();
   ResetStarPopupFields_BF500();
   sub_C9335();
@@ -2338,7 +2338,7 @@ int16_t SliderPopup_C9EB0( int a1, int a2,
   RemapPicture_133C9C(dword_1A114C, 1);
   DeactivateAutoFunction_119281();
   v6 = &word_1A1234;
-  AssignAutoFunction_1191CA((int)DrawSliderPopup_C9C3D, 1);
+  AssignAutoFunction_1191CA(DrawSliderPopup_C9C3D, 1);
   PushInputContext_C6E7E();
   v7 = AddSliderPopupFields_C9AA4(word_1A1236, word_1A1232, (int)&word_1A1234);
   DrawSliderPopup_C9C3D(v7, SHIDWORD(v7), (int)&word_1A1234, a3);
@@ -3516,7 +3516,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
     (int16_t *)dword_1A1120);
   DeactivateAutoFunction_119281();
   v29 = 0;
-  AssignAutoFunction_1191CA((int)DrawOrbitalAttackScreen_CB23C, 1);
+  AssignAutoFunction_1191CA(DrawOrbitalAttackScreen_CB23C, 1);
   PushInputContext_C6E7E();
   v30 = 0;
   sub_CADC8(a2, &v25);
@@ -3796,7 +3796,7 @@ void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4)
   sub_CDBEE();
   DeactivateAutoFunction_119281();
   v4 = 1;
-  AssignAutoFunction_1191CA((int)DrawTaxRatePopup_CC152, 1);
+  AssignAutoFunction_1191CA(DrawTaxRatePopup_CC152, 1);
   PushInputContext_C6E7E();
   v5 = (void *)AddTaxRateButtons_CBFB5();
   if ( redrawBackground_182ACA || word_19994C )
@@ -4015,7 +4015,7 @@ int ChooseMonsterAttackStar_CC735( int a1, int a2, int *a3, int a4)
   OpenStarPopup_C702E(a2, (int16_t *)dword_1A11A8);
   DeactivateAutoFunction_119281();
   v4 = 1;
-  AssignAutoFunction_1191CA((int)DrawChooseMonsterAttackStar_CC491, 1);
+  AssignAutoFunction_1191CA(DrawChooseMonsterAttackStar_CC491, 1);
   sub_CDC03();
   PushInputContext_C6E7E();
   sub_BF52F();
@@ -4153,7 +4153,7 @@ int NewGameScreen_CCA1C()
   v0 = mainPool_192ED4;
   v1 = 0;
   v2 = 0;
-  dword_1A1354 = (int)LbxReload_126AFD((int)aRaceoptLbx_3, 0, mainPool_192ED4);
+  dword_1A1354 = (int)LbxReload_126AFD(aRaceoptLbx_3, 0, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_1A1354, 0, v0, 0);
   do
   {
@@ -4566,7 +4566,7 @@ int sub_CD435_131(int16_t *a1)
   redrawBackground_182ACA = 1;
   sub_124C08();
   sub_CDB72(word_1A1360);
-  AssignAutoFunction_1191CA((int)sub_CCD3C, 2);
+  AssignAutoFunction_1191CA(sub_CCD3C, 2);
   SetPageOff_124D41();
   sub_CCD3C((uint16_t)a1);
   SetPaletteDarkness_132C80(100);
@@ -4637,7 +4637,7 @@ int sub_CD435_131(int16_t *a1)
           sub_C6A26();
           ClearFields_11C2F0();
           sub_CCE2E();
-          AssignAutoFunction_1191CA((int)sub_CCD3C, 2);
+          AssignAutoFunction_1191CA(sub_CCD3C, 2);
           v10 = sub_CDB72(word_1A1360);
         }
       }

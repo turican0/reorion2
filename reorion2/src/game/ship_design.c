@@ -1224,7 +1224,7 @@ void sub_6603E(int16_t *a1)
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
   v4 = &v11;
-  AssignAutoFunction_1191CA((int)sub_65758, 1);
+  AssignAutoFunction_1191CA(sub_65758, 1);
   sub_6626E();
   sub_663B8();
   v5 = (int)&v10;
@@ -2276,7 +2276,7 @@ void DesignSpecialPopup_6767F(int a1, int a2)
   {
     SetFontCharSpacing_120E8C(1);
     GetFontCurrentColors_8F625((int)v28);
-    FitFontToWidth_8FDA1(*(int *)((char *)&off_17EEE0 + 47 * v7), (int)v28, v41, 1, -1, 165, 1);
+    FitFontToWidth_8FDA1(*(int *)((char *)&off_17EEE0 + 47 * v7), v28, v41, 1, -1, 165, 1);
     if ( GetFontStyle_8F64C() < (int16_t)v41 )
     {
       LOWORD(v8) = GetFontStyle_8F64C();
@@ -3027,7 +3027,7 @@ int16_t sub_68755(int16_t *a1)
   *(_WORD *)(v4 + 2) = v9;
   *(_WORD *)(v4 + 4) = v9;
   sub_686CB(610, v10);
-  AssignAutoFunction_1191CA((int)sub_65853, 3);
+  AssignAutoFunction_1191CA(sub_65853, 3);
   ClearFields_11C2F0();
   v11 = &v38;
   v12 = 0;
@@ -3699,7 +3699,7 @@ void ChooseWeaponArc_69583()
   ClearFields_11C2F0();
   sub_64B94((int)&v42, (int)&v47, 639);
   HIDWORD(v9) = 1;
-  AssignAutoFunction_1191CA((int)DrawChooseWeaponArc_65CFA, 1);
+  AssignAutoFunction_1191CA(DrawChooseWeaponArc_65CFA, 1);
   sub_6667C();
   sub_67FFC((int16_t)v1);
   v40 = 1;
@@ -5423,7 +5423,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   LOWORD(v3) = word_199838;
   v35 = v3;
   byte_19B9B8 = 1;
-  AssignAutoFunction_1191CA((int)DrawShipDesignScreen_6C6CD, 2);
+  AssignAutoFunction_1191CA(DrawShipDesignScreen_6C6CD, 2);
   ClearFields_11C2F0();
   word_19B9B6 = -1000;
   LOWORD(v4) = SetMouseList_123E6C(unk_17CF0C, 1);
@@ -6183,7 +6183,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   char v91[20]; // [esp+0h] [ebp-14h] BYREF
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
-  dword_1927F4 = (int)LbxReload_126AFD((int)off_18175C, 0, mainPool_192ED4);
+  dword_1927F4 = (int)LbxReload_126AFD(off_18175C, 0, mainPool_192ED4);
   dword_192810 = (int)LbxReloadNext_126B42(off_18175C, 1, mainPool_192ED4);
   dword_1927D0 = (int)LbxReloadNext_126B42(off_18175C, 2, mainPool_192ED4);
   v4 = 6;
@@ -6997,7 +6997,7 @@ void DrawDesignInfo_6D29C()
           DisableClipping_12B65C();
           ResetWindow_128BE7();
           v55 = (int16_t *)sub_58697(currentPlayer_19999C, (uint16_t)shipDesignState_1927A8->unknown231);
-          FlicDraw_12A478((54 - *v55) / 2 + 39, (58 - v55[1]) / 2 + 58, (int)v55);
+          FlicDraw_12A478((54 - *v55) / 2 + 39, (58 - v55[1]) / 2 + 58, v55);
           SetFontStyle_120BB5(3, v71);
           GetFontHeight_122259();
           v56 = GetHString_7A990(0x30u);

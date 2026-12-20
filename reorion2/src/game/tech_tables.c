@@ -45,7 +45,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
   v3 = LoadRaceStrings_13652();
   ServiceAudioTick_FE8BE(v3, a1, a2, a3);
   v4 = 23;
-  v5 = LbxReload_126AFD((int)aTechnameLbx, (uint8_t)language_199CAE, dword_193178);
+  v5 = LbxReload_126AFD(aTechnameLbx, (uint8_t)language_199CAE, dword_193178);
   ServiceAudioTick_FE8BE((int)v5, (int)v5, (int)v5, a3);
   off_17D904 = v5;
   v6 = 0;

@@ -2449,7 +2449,7 @@ void DrawShipInfoScreen_30631()
       DrawPictureToBitmap_12F578((int)v14, dword_192814);
       sub_12F498(v14, 0, 32, (int)v107, 0);
       v15 = (int16_t)(v153 + 25);
-      FlicDraw_12A478(v144 + 235, v15, (int)v14);
+      FlicDraw_12A478(v144 + 235, v15, v14);
       ReleaseBlock_1113CC(mainPool_192ED4, v15);
 LABEL_28:
       v154 = v153 + 26;
@@ -3229,7 +3229,7 @@ void ShipInfoScreen_31F25( int a1)
   sub_1174CB();
   v2 = CopyBackToOff_124E36();
   TogglePagesWithAudio_1077D(v2, 0, 0, 0);
-  AssignAutoFunction_1191CA((int)DrawShipInfoScreen_30631, 1);
+  AssignAutoFunction_1191CA(DrawShipInfoScreen_30631, 1);
   v15 = v1;
   MarkBlock_1112EC(mainPool_192ED4, 1);
   if ( !v1 )
@@ -4445,7 +4445,7 @@ int SelectCombatUnit_33C05( int a1)
   SetupCombatControls_465D0();
   sub_46CC8(curCombatUnit_1998F8, 1);
   RedrawCombatScreen_2C601(0, 1);
-  return AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
+  return AssignAutoFunction_1191CA(CombatAnimationTick_2F4EE, 1);
 }
 
 
@@ -5298,7 +5298,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   v7 = CopyBackToOff_124E36();
   TogglePagesWithAudio_1077D(v7, 0, 0, 0);
   DeactivateAutoFunction_119281();
-  AssignAutoFunction_1191CA((int)DrawCombatSliderDialog_34EC8, 1);
+  AssignAutoFunction_1191CA(DrawCombatSliderDialog_34EC8, 1);
   ClearFields_11C2F0();
   v23 = 1;
   v8 = 0;
@@ -5346,7 +5346,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   }
   ReleaseBlock_1113CC(mainPool_192ED4, 1);
   ClearFields_11C2F0();
-  v15 = AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
+  v15 = AssignAutoFunction_1191CA(CombatAnimationTick_2F4EE, 1);
   RedrawCombatScreen_2C601(v15, 1);
   sub_46CC8(curCombatUnit_1998F8, 1);
   *a4 = word_19B56E;

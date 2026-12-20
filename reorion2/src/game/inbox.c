@@ -878,7 +878,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
     FlicDraw_12A478(word_19C391, word_19C393, dword_19C334);
     qmemcpy(&byte_19C340, &unk_19C338, 8u);
   }
-  FitFontToWidth_8FDA1((int)byte_19C348, (int)&unk_19C338, 4, 2, 0, v19 - 54, 1);
+  FitFontToWidth_8FDA1(byte_19C348, &unk_19C338, 4, 2, 0, v19 - 54, 1);
   v6 = GetFontStyle_8F64C();
   v18 = v6;
   v20 = GetFontCharSpacing_8F645();
@@ -954,7 +954,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   strcpy(byte_1B071C, byte_19C39D);
   byte_1B3E18 = 1;
   word_19994C = 0;
-  return AssignAutoFunction_1191CA((int)DrawInboxScreen_91B89, 1);
+  return AssignAutoFunction_1191CA(DrawInboxScreen_91B89, 1);
 }
 
 

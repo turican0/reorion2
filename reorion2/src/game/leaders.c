@@ -319,7 +319,7 @@ _DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5)
   }
   v7 = v5 + v6;
   if ( a4 )
-    return LbxReload_126AFD((int)off_182278, v7, a3);
+    return LbxReload_126AFD(off_182278, v7, a3);
   else
     return LbxReloadNext_126B42(off_182278, v7, a3);
 }
@@ -333,7 +333,7 @@ _DWORD *sub_92619(int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v4 = leaderTable_1930DC[a2].picture + 143;
   if ( a4 )
-    return LbxReload_126AFD((int)off_182278, v4, a3);
+    return LbxReload_126AFD(off_182278, v4, a3);
   else
     return LbxReloadNext_126B42(off_182278, v4, a3);
 }
@@ -688,7 +688,7 @@ int OfferLeaderHire_92D72( int a1)
   }
   sub_9872C();
   byte_19C543 = 0;
-  AssignAutoFunction_1191CA((int)DrawLeadersScreen_93550, 1);
+  AssignAutoFunction_1191CA(DrawLeadersScreen_93550, 1);
   byte_199F11 = 1;
   return (int)(intptr_t)v7;   /* wave 184: 92E64 mov eax, ebx (ebx = lea [var_198], the sprintf buffer) */
 }
@@ -1172,7 +1172,7 @@ LABEL_36:
         v5 = GetHString_7A990(0x129u);
         sprintf(v23, v5, v19);
       }
-      FitFontToWidth_8FDA1((int)v23, (int)&unk_182284, 4, 2, 0, 132, 1);
+      FitFontToWidth_8FDA1(v23, &unk_182284, 4, 2, 0, 132, 1);
       Print_1212B3(315, 450, v23);
     }
   }
@@ -1206,7 +1206,7 @@ LABEL_36:
         sprintf(v22, v12, ((char *)v7), ((int)(intptr_t)v18), v21);
       }
     }
-    FitFontToWidth_8FDA1((int)v22, (int)&unk_182284, 3, 2, 0, 203, 1);
+    FitFontToWidth_8FDA1(v22, &unk_182284, 3, 2, 0, 203, 1);
     PrintCentered_1210FD(v25, v27, v22);
   }
   if ( byte_199F09 == 99 )
@@ -1281,7 +1281,7 @@ void DrawLeadersBackground_93A1E()
       v4 = &leaderTable_1930DC[v6];
       if ( v4->eta > 0 || v4->status == 4 )
         v1 = (int16_t *)(intptr_t)*(uint32_t *)(dword_19C458 + 6 * (i + 4));
-      FlicDraw_12A478(v2, v3, (int)v1);
+      FlicDraw_12A478(v2, v3, v1);
     }
   }
   FlicDraw_12A478(0, 0, dword_193168);
@@ -2346,7 +2346,7 @@ void LeadersScreen_94C1D(int a1, int a2, int16_t *a3, int a4)
   byte_199F11 = 1;
   if ( word_1999D8 != -1 && (uint16_t)GetShipListOwner_77FE9(fleetHeads_192248[word_1999D8]) != currentPlayer_19999C )
     word_1999D8 = -1;
-  AssignAutoFunction_1191CA((int)DrawLeadersScreen_93550, 1);
+  AssignAutoFunction_1191CA(DrawLeadersScreen_93550, 1);
   word_1999A4 = 302;
   word_1999A8 = 19;
   byte_199F14 = 5;
@@ -3182,7 +3182,7 @@ LABEL_24:
   {
     GetFontCurrentColors_8F625((int)v55);
     v30 = GetFontCharSpacing_8F645();
-    FitFontToWidth_8FDA1((int)v51, (int)v55, SHIWORD(fontIndex_1B61E4), v30, 4, 74, 1);
+    FitFontToWidth_8FDA1(v51, v55, SHIWORD(fontIndex_1B61E4), v30, 4, 74, 1);
     if ( 12 - (GetFontHeight_122259() + 12) / 2 >= 0 )
     {
       LOWORD(v31) = 0;
@@ -3422,7 +3422,7 @@ void sub_964BB()
       sprintf(v9, v5, v6, ((int)(intptr_t)v7), v8);
     }
   }
-  FitFontToWidth_8FDA1((int)v9, (int)&unk_182284, 3, 2, 4, 204, 1);
+  FitFontToWidth_8FDA1(v9, &unk_182284, 3, 2, 4, 204, 1);
   PrintCentered_1210FD(v10, v11, v9);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
 }
@@ -6747,7 +6747,7 @@ void sub_9A125()
                        + 4
                        * (int16_t)(planets_1930D4[v3].size
                                  + 5 * planets_1930D4[v3].climate));
-      FlicDraw_12A478((86 - *v4) / 2 + 18, word_1822B8[i] + 45 + (25 - v4[1]) / 2, (int)v4);
+      FlicDraw_12A478((86 - *v4) / 2 + 18, word_1822B8[i] + 45 + (25 - v4[1]) / 2, v4);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */

@@ -63,7 +63,7 @@ void InfoScreen_106CAC( int a1)
   byte_199BA3[0] = currentPlayer_19999C;
   sub_10248B(1, 0);
   v1 = 1;
-  v24[0] = (uint32_t)(uintptr_t)LbxReload_126AFD((int)aInfoLbx, 0, mainPool_192ED4);
+  v24[0] = (uint32_t)(uintptr_t)LbxReload_126AFD(aInfoLbx, 0, mainPool_192ED4);
   do
   {
     v2 = LbxReloadNext_126B42(aInfoLbx, v1, mainPool_192ED4);
@@ -344,7 +344,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     {
       v16 = v30;
       sprintf(v23, "%3i%%", *(_DWORD *)(v26 + v13));
-      PrintToBitmap_122A6E(27, 3, (int)v23, (int)v16);
+      PrintToBitmap_122A6E(27, 3, v23, (int)v16);
       v17 = 0;
       do
       {
@@ -997,7 +997,7 @@ int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
     AddToggleButtonField_11523B(word_183D9F[v7], 427, (int)&unk_17A28B, v8, (int)v16a + v7 * 2, &unk_17A28B, 40);
   }
   while ( (uint16_t)v6 < 4u );
-  AssignAutoFunction_1191CA((int)nullsub_16, 2);
+  AssignAutoFunction_1191CA(nullsub_16, 2);
   do
   {
     /* wave 179: the original ends at word_183C63, the next table - here the end of unk_183C41 (2 records) */
@@ -1121,7 +1121,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   v41 = 0;
   v38 = LbxReloadNext_126B42(aAppPicsLbx, 0, mainPool_192ED4);
   v9 = 0;
-  AssignAutoFunction_1191CA((int)DrawTechReviewHover_10852A, 2);
+  AssignAutoFunction_1191CA(DrawTechReviewHover_10852A, 2);
   do
   {
     v29 = (int16_t)v9;
@@ -1141,7 +1141,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   v15 = 253;
   Fill_128C32(433, 115, 612, 253, 0);
   v16 = (int)v38;
-  FlicDraw_12A478(433, 115, (int)v38);
+  FlicDraw_12A478(433, 115, v38);
 LABEL_9:
   v17 = word_183E55 << 6;
   v18 = &v34[v17];
@@ -1449,7 +1449,7 @@ LABEL_36:
     v36 = v38;
     v37 = v42;
 LABEL_38:
-    PrintToBitmap_122A6E(v35, v34, (int)v37, v36);
+    PrintToBitmap_122A6E(v35, v34, v37, v36);
     v39 += fontLineSpacing_1B3EA2;
 LABEL_39:
     ++v45;
@@ -1627,7 +1627,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   while ( (uint16_t)v40 < 8u );
   if ( word_199934 > 4 )
     AddButtonField_1151B0(385, 427, (int)&unk_17A28B, ((_WORD *)(uintptr_t)*(uint32_t *)(v25 + 80)), &unk_17A28B, 40);
-  AssignAutoFunction_1191CA((int)nullsub_17, 2);
+  AssignAutoFunction_1191CA(nullsub_17, 2);
   v9 = (int)&unk_183CEB;
   /* wave 179: the original ends at unk_183CEB - here the end of word_183CA7 (4 records) */
   v35 = (int16_t *)((char *)word_183CA7 + sizeof(word_183CA7));
@@ -1668,7 +1668,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
       if ( players_197F98[v16].eliminated )
       {
         v16 = (int)v33;
-        v9 = FlicDraw_12A478(v34, v38 + 11, (int)v33);
+        v9 = FlicDraw_12A478(v34, v38 + 11, v33);
       }
       else
       {
@@ -1887,7 +1887,7 @@ LABEL_3:
     sub_10A4A7((int)&unk_183EA3);
     sub_10A689((int)&unk_183EA3, v11, v9);
     v12 = 2;
-    AssignAutoFunction_1191CA((int)sub_1092BD, 2);
+    AssignAutoFunction_1191CA(sub_1092BD, 2);
     CopyOffToBack_124DEC();
     sub_109DB5(v9, v4);
     while ( 1 )
@@ -1949,7 +1949,7 @@ LABEL_3:
     SetFontStyle_120BB5(4, &unk_183B1E);
     PrintCentered_1210FD(414, 216, v17);
     v6 = 2;
-    AssignAutoFunction_1191CA((int)nullsub_18, 2);
+    AssignAutoFunction_1191CA(nullsub_18, 2);
     CopyOffToBack_124DEC();
     sub_109DB5((int)v17, v4);
     while ( 1 )
@@ -2148,7 +2148,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     AddHiddenField_11438B(421, SWORD2(v13), 611, v1, &unk_17A28B, 0);
   }
   CopyOffToBack_124DEC();
-  AssignAutoFunction_1191CA((int)DrawReferenceCategoriesHover_1096D9, 2);
+  AssignAutoFunction_1191CA(DrawReferenceCategoriesHover_1096D9, 2);
   sub_109DB5(v2, v9);
   if ( language_199CAE == 1 || language_199CAE == 2 )
   {
@@ -2268,7 +2268,7 @@ int16_t ReferenceHowToPage_109762(int a1)
   v4 = ((_WORD *)(uintptr_t)*(uint32_t *)(v8 + 84));
   AddButtonField_1151B0(386, 427, (int)&unk_17A28B, v4, &unk_17A28B, 40);
   v5 = 2;
-  AssignAutoFunction_1191CA((int)nullsub_18, 2);
+  AssignAutoFunction_1191CA(nullsub_18, 2);
   byte_1AD207 = 0;
   sub_109DB5((int)&unk_17A28B, v9);
   while ( 1 )
@@ -2394,7 +2394,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   v12 = (int16_t *)AddButtonField_1151B0(398, 96, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 56), asc_17A289, 40);
   v13 = (_WORD *)(intptr_t)*(uint32_t *)(v25 + 60);
   v38 = AddButtonField_1151B0(398, 396, (int)&unk_17A28B, v13, asc_17A289, 40);
-  AssignAutoFunction_1191CA((int)DrawReferenceCategoryHover_109D25, 2);
+  AssignAutoFunction_1191CA(DrawReferenceCategoryHover_109D25, 2);
   byte_1AD207 = 0;
   v30 = byte_183D95;
   while ( 1 )

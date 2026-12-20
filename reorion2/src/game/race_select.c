@@ -745,7 +745,7 @@ LABEL_74:
       v10 = v59[(int16_t)v73 - 1] - 20;
       v3 = (char *)dword_19B6D8;
     }
-    FlicDraw_12A478(v10, v9, (int)v3);
+    FlicDraw_12A478(v10, v9, v3);
 LABEL_20:
     if ( (int16_t)v4 >= 4 && (int16_t)v4 < 8 && word_19B6EE == 1 )
     {
@@ -1038,7 +1038,7 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   v46 = word_19B772;
   strcpy((char *)word_19B772, v4);
   sub_59053(0, 1, a3);
-  AssignAutoFunction_1191CA((int)DrawCustomRaceScreen_596A5, 1);
+  AssignAutoFunction_1191CA(DrawCustomRaceScreen_596A5, 1);
   byte_19B688[0] = -114;
   byte_19B689 = -99;
   byte_19B68A = -100;
@@ -1318,7 +1318,7 @@ LABEL_19:
         if ( word_19B766 >= 0 )
         {
           StoreCustomRacePicks_5AE38(v45);   /* wave 184: 5A8CC mov eax, [ebp+82h+var_90] (the race record, not word_19B772) */
-          AssignAutoFunction_1191CA((int)nullsub_15, 2);
+          AssignAutoFunction_1191CA(nullsub_15, 2);
           SetPageBack_124D7A();
           v34 = LbxCacheLoad_127C27(aRaceoptLbx_0, 4, lbxCachePool_193174);
           FlicDraw_12A478(0, 0, v34);
@@ -1371,7 +1371,7 @@ LABEL_19:
             sub_59FA1();
             HIWORD(v8) = 0;
             word_19B770 = 0;
-            AssignAutoFunction_1191CA((int)DrawCustomRaceScreen_596A5, 2);
+            AssignAutoFunction_1191CA(DrawCustomRaceScreen_596A5, 2);
           }
         }
         else
@@ -2149,7 +2149,7 @@ void sub_5B649(int a1)
       word_19B766 += 4;
       LOWORD(v5) = word_19B766;
       v37 = v5;
-      AssignAutoFunction_1191CA((int)DrawCustomRaceScreen_596A5, 1);
+      AssignAutoFunction_1191CA(DrawCustomRaceScreen_596A5, 1);
       byte_19B688[0] = -114;
       byte_19B689 = -99;
       byte_19B68A = -100;
@@ -2989,7 +2989,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
                                              40);
   }
   while ( (int16_t)v60 < 14 );
-  AssignAutoFunction_1191CA((int)DrawRaceSelectScreen_5BD97, 2);
+  AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
   word_19B858 = 0;
   SetPageOff_124D41();
   DrawRaceSelectScreen_5BD97();
@@ -3105,7 +3105,7 @@ LABEL_58:
                     (int)&word_19B820[(int16_t)v60],
                     &unk_178F8A,
                     40);
-            AssignAutoFunction_1191CA((int)DrawRaceSelectScreen_5BD97, 2);
+            AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
             sub_5C25B();
             word_19B856 = 0;
           }
@@ -3226,7 +3226,7 @@ LABEL_58:
             DrawRaceSelectScreen_5BD97();
             TogglePagesWithAudio_1077D(0, v25, (int)&unk_178F8A, v5);
             v10 = 2;
-            AssignAutoFunction_1191CA((int)DrawRaceSelectScreen_5BD97, 2);
+            AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
           }
         }
       }
@@ -3321,7 +3321,7 @@ LABEL_59:
               v6 = dword_19B7D8;
               v10 = 2;
               v52 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B7D8, (int)&unk_19B83A, &unk_178F8A, 40);
-              AssignAutoFunction_1191CA((int)DrawRaceSelectScreen_5BD97, 2);
+              AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
               v12 = sub_5C25B();
               word_19B856 = 0;
             }
@@ -3461,7 +3461,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   v6 = FlicUnpackIfNeeded_12B79D(v5);
   TogglePagesWithAudio_1077D(v6, 32, v4, a1);
   v23 = 0;
-  AssignAutoFunction_1191CA((int)sub_5CF37, 2);
+  AssignAutoFunction_1191CA(sub_5CF37, 2);
   word_192C80[0] = 676;
   word_192C82[0] = 0;
   word_192C84[0] = 0;
@@ -3579,7 +3579,7 @@ int RaceNameScreen_5D2BB(char *a1, int a2, int16_t *a3)
 
   LOWORD(v3) = ClearFields_11C2F0();
   TogglePagesWithAudio_1077D(v3, a2, a2, a3);
-  AssignAutoFunction_1191CA((int)DrawRaceNameScreen_5D273, 1);
+  AssignAutoFunction_1191CA(DrawRaceNameScreen_5D273, 1);
   MarkBlock_1112EC(mainPool_192ED4, 1);
   v4 = Random_1247A0(8u);
   dword_19B81C = (int)LbxReloadNextRecords_126C37(aRacenameLbx_0, 0, mainPool_192ED4, (int16_t)(8 * a2 + v4 - 1), 1u, 20);

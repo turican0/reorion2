@@ -3167,8 +3167,7 @@ extern void RestoreWindowAndClipping_8FD56();
 int16_t SaveWindowAndClipping_8FD71(_WORD *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_8FD84( int a1);
 extern int sub_8FD84();
-// plna signatura: void FitFontToWidth_8FDA1(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern void FitFontToWidth_8FDA1();
+void FitFontToWidth_8FDA1(const char *a1, const void *a2, int a3, int a4, int a5, int a6, int a7);
 // plna signatura: int sub_8FE0A(int a1);
 extern int sub_8FE0A();
 // plna signatura: int16_t ResetFontCharSpacing_8FE2E();
@@ -7245,8 +7244,7 @@ extern int sub_1174CB();
 extern int16_t sub_118FD4();
 // plna signatura: int sub_11919E(int result);
 extern int sub_11919E();
-// plna signatura: int AssignAutoFunction_1191CA(int result, int a2);
-extern int AssignAutoFunction_1191CA();
+int AssignAutoFunction_1191CA(int (*a1)(void), int a2);
 // plna signatura: int SaveAutoFunction_119226();
 extern int SaveAutoFunction_119226();
 // plna signatura: int RestoreAutoFunction_11924F();
@@ -7415,12 +7413,9 @@ extern char PrintToBitmapRight_12297B();
 extern char PrintToBitmapCentered_1229C5();
 // plna signatura: char sub_122A1F( int a1, int a2, int a3, int a4, int a5);
 extern char sub_122A1F();
-// plna signatura: char PrintToBitmap_122A6E( int a1, int a2, int a3, int a4);
-extern char PrintToBitmap_122A6E();
-// plna signatura: char PrintToBitmapDisplay_122AAB( int a1, int a2, int a3, int a4, int a5);
-extern char PrintToBitmapDisplay_122AAB();
-// plna signatura: char sub_122D8A( int a1, int a2, int a3, int a4, int a5, int16_t *a6);
-char sub_122D8A( int a1, int a2, int a3, int a4, int a5, int16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+char PrintToBitmap_122A6E(int a1, int a2, const char *a3, int a4);
+char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, int a5);
+char sub_122D8A(int a1, int a2, const char *a3, int a4, int a5, int16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4);
 int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1231B1( int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7, int16_t *a8);
@@ -7566,8 +7561,7 @@ extern void ExitWithMemoryInfo_12643D();
 void ExitWithMessage_126487(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *LbxLoad_126ABD(int a1, int a2);
 _DWORD *LbxLoad_126ABD(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxReload_126AFD(int a1, int a2, int a3);
-_DWORD *LbxReload_126AFD(int a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReload_126AFD(const char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 _DWORD *LbxReloadNext_126B42(const char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 _DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 _DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
@@ -7641,8 +7635,7 @@ void *sub_129C88();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 void *sub_129C8E();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_129FF9( int a1, int a2, int a3);
 extern int sub_129FF9();
-// plna signatura: int FlicDraw_12A478( int a1, int a2, int a3);
-extern int FlicDraw_12A478();
+int FlicDraw_12A478(int a1, int a2, type_flic_header *a3);
 // plna signatura: int sub_12A914( int a1, int a2, int a3);
 extern int sub_12A914();
 // plna signatura: int sub_12AAA1( int a1, int a2, int a3);

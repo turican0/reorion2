@@ -624,7 +624,7 @@ int sub_F0C8E(int16_t *a1)
   v3 = CopyBackToOff_124E36();
   TogglePagesWithAudio_1077D((int)v3, 0, v2, a1);
   i = 1;
-  v5 = AssignAutoFunction_1191CA((int)sub_F1AF4, 1);
+  v5 = AssignAutoFunction_1191CA(sub_F1AF4, 1);
   sub_F40D3(v5, 1, v2, a1);
   v6 = 0;
   netScreenState_192680->unknown270 = 4;
@@ -728,7 +728,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   v9->unknown489 = 1;
   v9->unknown245 = v10;
   sub_EFB50();
-  AssignAutoFunction_1191CA((int)DrawConfirmStartNetGame_F166E, 1);
+  AssignAutoFunction_1191CA(DrawConfirmStartNetGame_F166E, 1);
   i = 11;
   v12 = v27;
   netScreenState_192680->unknown270 = 4;
@@ -1587,7 +1587,7 @@ void sub_F22D5(int a1, int a2)
     v6 = 248;
   v7 = GetHString_7A990(v6);
   sprintf(v23, "%s", v7);
-  FitFontToWidth_8FDA1((int)v23, (int)v24, 3, 2, 0, 77, 0);
+  FitFontToWidth_8FDA1(v23, v24, 3, 2, 0, 77, 0);
   v8 = GetFontStyle_8F64C();
   v9 = v33;
   v10 = v33;
@@ -2495,7 +2495,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
   v13[0] = 0;
   BeginScreen_8F1C4((void (*)(int, int))ClearScreenBlack_F3AC8, v13, 0);
   v2 = 2;
-  AssignAutoFunction_1191CA((int)DrawNetGameScreen_F34EA, 2);
+  AssignAutoFunction_1191CA(DrawNetGameScreen_F34EA, 2);
   ClearFields_11C2F0();
   LOWORD(v3) = sub_117174(3);
   sub_F390E(v3, 2);
@@ -2718,7 +2718,7 @@ int sub_F3E42(int a1)
   netScreenState_192680->unknown270 = 2;
   v13->unknown245 = v12;
   v14 = 1;
-  AssignAutoFunction_1191CA((int)sub_F1075, 1);
+  AssignAutoFunction_1191CA(sub_F1075, 1);
   word_19994C = 1;
   LOWORD(v15) = ClearFields_11C2F0();
   if ( v1 )
@@ -2780,7 +2780,7 @@ int sub_F40D3(int a1, int a2, int a3, int16_t *a4)
   strcpy((char *)((uint8_t*)v4 + 4), " Axelrad");
   netScreenState_192680->unknown15 = LbxCacheLoad_127C27(aMultigmLbx, 0, v5);
   netScreenState_192680->unknown27 = LbxCacheLoad_127C27(aMultigmLbx, 41, lbxCachePool_193174);
-  v6 = LbxReload_126AFD((int)aMultigmLbx, 257, mainPool_192ED4);
+  v6 = LbxReload_126AFD(aMultigmLbx, 257, mainPool_192ED4);
   v7 = netScreenState_192680;
   netScreenState_192680->unknown115 = v6;
   v7->unknown243 = (640 - *(int16_t *)(intptr_t)v7->unknown27) / 2;
@@ -2831,7 +2831,7 @@ void sub_F41AD(int a1, int a2, int a3, int16_t *a4)
   }
   netScreenState_192680->unknown27 = LbxCacheLoad_127C27(aMultigmLbx, v6, lbxCachePool_193174);
 LABEL_11:
-  v7 = LbxReload_126AFD((int)aMultigmLbx, 257, mainPool_192ED4);
+  v7 = LbxReload_126AFD(aMultigmLbx, 257, mainPool_192ED4);
   v8 = netScreenState_192680;
   netScreenState_192680->unknown115 = v7;
   v8->unknown243 = (640 - *(int16_t *)(intptr_t)v8->unknown27) / 2;
@@ -2862,7 +2862,7 @@ void sub_F42CA(int a1, int a2, int a3, int16_t *a4)
   netScreenState_192680->unknown19 = v6;
   v7->unknown243 = (640 - *v6) / 2;
   v7->unknown245 = (480 - *(int16_t *)(v7->unknown19 + 2)) / 2;
-  netScreenState_192680->unknown95 = LbxReload_126AFD((int)aMultigmLbx, 2, mainPool_192ED4);
+  netScreenState_192680->unknown95 = LbxReload_126AFD(aMultigmLbx, 2, mainPool_192ED4);
   netScreenState_192680->unknown99 = LbxReloadNext_126B42(aMultigmLbx, 3, mainPool_192ED4);
   netScreenState_192680->unknown103 = LbxReloadNext_126B42(aMultigmLbx, 4, mainPool_192ED4);
   netScreenState_192680->unknown107 = LbxReloadNext_126B42(aMultigmLbx, 5, mainPool_192ED4);
@@ -2994,7 +2994,7 @@ int CheckMultiplayerSave_F4760(int a1, int16_t *a2)
   ClearFields_11C2F0();
   LOWORD(v4) = sub_11946A(240);
   sub_F41AD(v4, 1, a1, a2);
-  AssignAutoFunction_1191CA((int)DrawNetSaveSlots_F1CE6, 1);
+  AssignAutoFunction_1191CA(DrawNetSaveSlots_F1CE6, 1);
   netScreenState_192680->unknown270 = 2;
   ReadSaveSlotInfo_11C83((int)v11);   /* wave 111: the same &var_34 also goes to DrawSaveGameList_7E7FF */
   DrawSaveGameList_7E7FF((int)v11, dword_192688, a1, 0);
@@ -3204,7 +3204,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   v4 = (uint32_t)netScreenState_192680->unknown15;
   FlicDraw_12A478(0, 0, v4);
   CopyBackToOff_124E36();
-  AssignAutoFunction_1191CA((int)DrawNetLoadGameScreen_F2082, 1);
+  AssignAutoFunction_1191CA(DrawNetLoadGameScreen_F2082, 1);
   HIDWORD(v6) = 1;
   v5 = 0;
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
@@ -3269,7 +3269,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
         sub_F520A(v4, (int)a1);
 LABEL_20:
         sub_F42CA(v6, 1, v4, a1);
-        AssignAutoFunction_1191CA((int)DrawNetLoadGameScreen_F2082, 1);
+        AssignAutoFunction_1191CA(DrawNetLoadGameScreen_F2082, 1);
         ClearFields_11C2F0();
         sub_F009A();
         sub_6FAD5();
@@ -3402,7 +3402,7 @@ void sub_F520A(int j, int a2)
   v9 = dword_1AAEC4;
   v10 = dword_1AAEC8;
   sub_F4981();
-  AssignAutoFunction_1191CA((int)sub_F28B4, 1);
+  AssignAutoFunction_1191CA(sub_F28B4, 1);
   v2 = netScreenState_192680->unknown245;
   v3 = 0;
   sub_6FB1F((uint16_t)netScreenState_192680->unknown243, v2);
@@ -3584,7 +3584,7 @@ int sub_F552A()
   InitNetScreenState_F53D7(15);
   v0 = mainPool_192ED4;
   netScreenState_192680->unknown270 = 4;
-  v1 = LbxReload_126AFD((int)aMultigmLbx, 16, v0);
+  v1 = LbxReload_126AFD(aMultigmLbx, 16, v0);
   result = ((int)(intptr_t)netScreenState_192680);
   netScreenState_192680->unknown143 = v1;
   return result;
@@ -3723,7 +3723,7 @@ void EnterNetGameName_F5777(int16_t *a1)
     FlicDraw_12A478(0, 0, v2);
     v3 = CopyBackToOff_124E36();
     TogglePagesWithAudio_1077D((int)v3, 0, v2, a1);
-    AssignAutoFunction_1191CA((int)nullsub_15, 1);
+    AssignAutoFunction_1191CA(nullsub_15, 1);
     strcpy(v11, GetHString_7A990(0xFEu));
     a1 = (int16_t *)v11;
     v10 = sub_923C4();

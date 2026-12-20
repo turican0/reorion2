@@ -498,7 +498,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   sub_103AB7();
   sub_1172FC();
   ServiceAudioTick_FE8BE(0, (int)v46, a2, (int16_t *)a3);
-  v47 = LbxReload_126AFD((int)aRacesLbx_0, (int16_t)(curPlayerPtr_192BD8->picture + 32), mainPool_192ED4);
+  v47 = LbxReload_126AFD(aRacesLbx_0, (int16_t)(curPlayerPtr_192BD8->picture + 32), mainPool_192ED4);
   v5 = mainPool_192ED4;
   v6 = (int16_t)(players_197F98[v34].picture + 46);
   v7 = 0;
@@ -608,7 +608,7 @@ LABEL_20:
     if ( byte_199F00 )
       ResetPaletteDarkness_102CDF();
     v27 = v34;
-    FlicDraw_12A478(70, 28, (int)v47);
+    FlicDraw_12A478(70, 28, v47);
     v28 = DrawFrame_1297C3(70, 28, 76, 88, 1, (uint8_t)byte_1840B7[players_197F98[v27].color]);
     ServiceAudioTick_FE8BE(v28, 28, 76, (int16_t *)a3);
     DrawFrame_1297C3(71, 29, 74, 86, 1, (uint8_t)byte_1840BF[players_197F98[v27].color]);
@@ -905,7 +905,7 @@ LABEL_88:
       LOWORD(v37) = sub_10CDD8(v78);
       ServiceAudioTick_FE8BE(0, 0, 639, v70);
       Fill_128C32(0, 0, 639, 479, 0);
-      v38 = FlicDraw_12A478(0, 0, (int)v70);
+      v38 = FlicDraw_12A478(0, 0, v70);
       ServiceAudioTick_FE8BE(v38, 0, (int)v70, v70);
       if ( GetFadeStart_C5BB0() > 0 )
         ResetPaletteDarkness_102CDF();
@@ -928,7 +928,7 @@ LABEL_88:
       v28 = 639;
       v45 = 479;
       v97 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
-      v46 = AssignAutoFunction_1191CA((int)DrawRacesScreen_10C8E0, 2);
+      v46 = AssignAutoFunction_1191CA(DrawRacesScreen_10C8E0, 2);
       ServiceAudioTick_FE8BE(v46, 2, 639, v70);
       DrawRacesScreen_10C8E0();
       ServiceAudioTick_FE8BE(v47, 2, 639, v70);
@@ -1409,7 +1409,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
     }
     else
     {
-      FlicDraw_12A478(word_18400D[2 * v2], word_18400F[2 * v2], (int)v6);
+      FlicDraw_12A478(word_18400D[2 * v2], word_18400F[2 * v2], v6);
       v3 = *(_DWORD *)(a1 + 64);
       v4 = *(int16_t *)(a1 + 46);
     }

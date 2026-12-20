@@ -2895,7 +2895,7 @@ char sub_FAAD8(int16_t *a1)
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
   SetPageOff_124D41();
   DrawNetBackground_F2C8B();
-  for ( LODWORD(v5) = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), ((int)(intptr_t)v2), 3753) )
+  for ( LODWORD(v5) = AssignAutoFunction_1191CA(DrawNetBackground_F2C8B, 2); ; LODWORD(v5) = GetInput_1171AB(v5, SHIDWORD(v5), ((int)(intptr_t)v2), 3753) )
   {
     TogglePagesWithAudio_1077D(v5, SHIDWORD(v5), ((int)(intptr_t)v2), &textBuffer_18FF78);
     if ( word_1AAF6E >= word_1AAF70 )
@@ -2957,7 +2957,7 @@ char sub_FAC85(int16_t *a1)
   v11 = v12;
   netState_1AB03F = 7;
   NetSendMessage_F6816(word_1AAF68, 33, (int)&v11, 4u);
-  AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
+  AssignAutoFunction_1191CA(DrawNetBackground_F2C8B, 2);
   v3 = sub_F54A0();
   v9 = &textBuffer_18FF78;
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
@@ -3069,7 +3069,7 @@ char sub_FAEDB(int16_t *a1)
   netState_1AB03F = 5;
   sub_FC6A5();
   ResetNetScreenState_F54BE();
-  AssignAutoFunction_1191CA((int)sub_F19C7, 1);
+  AssignAutoFunction_1191CA(sub_F19C7, 1);
   v16 = 0;
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v15, 11);
   v1 = sub_F19C7();
@@ -3128,7 +3128,7 @@ LABEL_19:
     sub_F54CF();
     ClearFields_11C2F0();
     AddHiddenField_11438B(0, 0, 639, 479, &unk_17A174, 0);
-    AssignAutoFunction_1191CA((int)sub_F19C7, 2);
+    AssignAutoFunction_1191CA(sub_F19C7, 2);
     memset(byte_19B814, 0, sizeof(byte_19B814));
     v10 = memset(byte_19B848, 0, sizeof(byte_19B848));
     while ( netState_1AB03F == 5 )
@@ -3266,7 +3266,7 @@ void sub_FB27B(int16_t *a1)
   netState_1AB03F = 36;
   sub_FC6A5();
   ResetNetScreenState_F54BE();
-  AssignAutoFunction_1191CA((int)sub_F19C7, 1);
+  AssignAutoFunction_1191CA(sub_F19C7, 1);
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v38, 11);
   v1 = sub_F19C7();
   v2 = TogglePagesWithAudio_1077D(v1, (int)v38, 11, a1);
@@ -3323,7 +3323,7 @@ LABEL_4:
   }
   ClearFields_11C2F0();
   AddHiddenField_11438B(0, 0, 639, 479, &unk_17A174, 0);
-  AssignAutoFunction_1191CA((int)nullsub_15, 2);
+  AssignAutoFunction_1191CA(nullsub_15, 2);
   byte_1AB09E = 1;
   word_1AAF5E = sub_139447();
   word_1AAF68 = word_1AAF5E;
@@ -3346,7 +3346,7 @@ LABEL_4:
   v12 = 2;
   currentPlayer_19999C = v37;
   dword_1AAF59 = -1;
-  AssignAutoFunction_1191CA((int)sub_F2DE5, 2);
+  AssignAutoFunction_1191CA(sub_F2DE5, 2);
   sub_F552A();
   ClearFields_11C2F0();
   sub_F0801();
@@ -3366,7 +3366,7 @@ LABEL_4:
     {
       if ( !byte_1AAF58 || byte_1AAF58 == 3 )
         sub_13998F(v14, v12);
-      AssignAutoFunction_1191CA((int)nullsub_15, 2);
+      AssignAutoFunction_1191CA(nullsub_15, 2);
       v20 = numPlayers_199998;
       byte_1AAF5D = 0;
       v21 = numPlayers_199998;
@@ -3398,7 +3398,7 @@ LABEL_4:
       sub_F54D9();
       SetPageOff_124D41();
       DrawNetBackground_F2C8B();
-      v25 = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
+      v25 = AssignAutoFunction_1191CA(DrawNetBackground_F2C8B, 2);
       TogglePagesWithAudio_1077D(v25, 2, j, a1);
       v26 = numPlayers_199998;
       for ( m = 12 * numPlayers_199998; m > 0; m -= 12 )
@@ -3548,7 +3548,7 @@ char sub_FB7E5(int16_t *a1)
   netState_1AB03F = 1;
   sub_FC6A5();
   ResetNetScreenState_F54BE();
-  AssignAutoFunction_1191CA((int)sub_F19C7, 1);
+  AssignAutoFunction_1191CA(sub_F19C7, 1);
   BeginScreen_8F1C4((void (*)(int, int))sub_F19C7, v58, 11);
   v1 = sub_F19C7();
   v2 = TogglePagesWithAudio_1077D(v1, (int)v58, 11, a1);
@@ -3591,7 +3591,7 @@ char sub_FB7E5(int16_t *a1)
             ClearFields_11C2F0();
             sub_F0801();
             v8 = 2;
-            AssignAutoFunction_1191CA((int)sub_F2DE5, 2);
+            AssignAutoFunction_1191CA(sub_F2DE5, 2);
             v9 = sub_F2DE5();
             v10 = TogglePagesWithAudio_1077D(v9, 2, v4, a1);
             do
@@ -3745,7 +3745,7 @@ char sub_FB7E5(int16_t *a1)
           sub_F54D9();
           SetPageOff_124D41();
           DrawNetBackground_F2C8B();
-          v37 = AssignAutoFunction_1191CA((int)DrawNetBackground_F2C8B, 2);
+          v37 = AssignAutoFunction_1191CA(DrawNetBackground_F2C8B, 2);
           TogglePagesWithAudio_1077D(v37, 2, v30, v34);
           if ( !byte_1AB0C1 )
             byte_199F0D = 0;
@@ -4123,7 +4123,7 @@ void sub_FC470_131(int a1, int a2, int a3, int a4)
     memset(v18, 0, sizeof(v18));
     dword_1AA250 = (int)v18;
     sub_F3E42(0);
-    v5 = AssignAutoFunction_1191CA((int)sub_F1075, 1);
+    v5 = AssignAutoFunction_1191CA(sub_F1075, 1);
     sub_EFCEA(v5, 1);
     v6 = currentPlayer_19999C;
     netState_1AB03F = 8;

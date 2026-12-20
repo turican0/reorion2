@@ -1468,7 +1468,7 @@ LABEL_5:
         BuyProduction_BFC0B(word_1A0534[i]);
         DeactivateAutoFunction_119281();
 LABEL_18:
-        AssignAutoFunction_1191CA((int)DrawColoniesScreen_C3D34, 1);
+        AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
         redrawBackground_182ACA = 1;
         SetPageOff_124D41();
         DrawColoniesScreen_C3D34(i);
@@ -1532,7 +1532,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int a3)
       {
         MovePickedColonists_B9E94(word_1A0534[a3], (int16_t)v4);   /* wave 182: edx = di */
         DeactivateAutoFunction_119281();
-        AssignAutoFunction_1191CA((int)DrawColoniesScreen_C3D34, 1);
+        AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
         redrawBackground_182ACA = 1;
         SetPageOff_124D41();
         DrawColoniesScreen_C3D34(a3);
@@ -1629,7 +1629,7 @@ char sub_C4343_131(int16_t *a1, int16_t *a2, int a3)
           if ( word_19994C )
           {
             DeactivateAutoFunction_119281();
-            AssignAutoFunction_1191CA((int)DrawColoniesScreen_C3D34, 1);
+            AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
             redrawBackground_182ACA = 1;
             SetPageOff_124D41();
             DrawColoniesScreen_C3D34(a3);
@@ -1753,7 +1753,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   redrawBackground_182ACA = 1;
   selectedStar_199960 = planets_1930D4[v3].star;
   sub_CDB18();
-  AssignAutoFunction_1191CA((int)DrawColoniesScreen_C3D34, 1);
+  AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
   DrawColoniesScreen_C3D34(a3);
   ClearPaletteChanged_131922(0, 255);
   sub_124C08();

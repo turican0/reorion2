@@ -59,7 +59,7 @@ int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
   LoadAntaranRoom_14C83();
   GetAntaranMessage_14D7C(1 - a1);
   v3 = 0;
-  AssignAutoFunction_1191CA((int)DrawAntaranMessageScreen_14BFD, 2);
+  AssignAutoFunction_1191CA(DrawAntaranMessageScreen_14BFD, 2);
   while ( !v3 )
   {
     MarkTime_12C2A0();
@@ -176,7 +176,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     CopyOffToBack_124DEC();
   }
   sub_124C9B();
-  AssignAutoFunction_1191CA((int)DrawFinaleFrame_150E5, 0);
+  AssignAutoFunction_1191CA(DrawFinaleFrame_150E5, 0);
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
   SetWindow_128AB6(0, 0, 639, 479);

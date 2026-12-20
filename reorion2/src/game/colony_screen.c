@@ -222,7 +222,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   sub_B937B();
   redrawBackground_182ACA = 1;
   GetAutoFunction_107AF(&v11);
-  AssignAutoFunction_1191CA((int)DrawColonyBuilt_B93D1, 1);
+  AssignAutoFunction_1191CA(DrawColonyBuilt_B93D1, 1);
   DrawColonyBuilt_B93D1();
   FadeIn_C5C44();
   sub_124C08();
@@ -1358,7 +1358,7 @@ int sub_BB0C4()
   word_19994C = 0;
   DeactivateAutoFunction_119281();
   redrawBackground_182ACA = 1;
-  AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+  AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
   return SetColonyScreenHelp_CDB01();
 }
 
@@ -3981,7 +3981,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
         word_19994C = 0;
         DeactivateAutoFunction_119281();
         redrawBackground_182ACA = 1;
-        AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+        AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
         SetColonyScreenHelp_CDB01();
       }
       else
@@ -4004,7 +4004,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
     }
     else if ( -v5 == *a1 )
@@ -4256,7 +4256,7 @@ LABEL_21:
             }
             DeactivateAutoFunction_119281();
             redrawBackground_182ACA = 1;
-            AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+            AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
             LOBYTE(v8) = SetColonyScreenHelp_CDB01();
             return v8;
           }
@@ -4968,7 +4968,7 @@ void sub_BF627(int16_t *a1, _WORD *a2)
           word_19994C = 0;
           DeactivateAutoFunction_119281();
           redrawBackground_182ACA = 1;
-          AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+          AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
           SetColonyScreenHelp_CDB01();
           *a1 = 0;
         }
@@ -5029,7 +5029,7 @@ int sub_BF72C(_WORD *a1, _WORD *a2, int16_t *a3)
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       *a1 = 0;
     }
@@ -5073,7 +5073,7 @@ char sub_BF802(int16_t *a1, int16_t *a2)
         word_19994C = 0;
         DeactivateAutoFunction_119281();
         redrawBackground_182ACA = 1;
-        AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+        AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
         SetColonyScreenHelp_CDB01();
       }
       return 1;
@@ -5158,7 +5158,7 @@ LABEL_4:
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
     }
     else if ( *a1 == word_19F9C0[(int16_t)i] )
@@ -5253,7 +5253,7 @@ LABEL_20:
     word_19994C = 0;
     DeactivateAutoFunction_119281();
     redrawBackground_182ACA = 1;
-    AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+    AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
     return SetColonyScreenHelp_CDB01();
   }
   v8 = (int16_t)colonies_192B18[v3].buildProgress;
@@ -5318,7 +5318,7 @@ LABEL_11:
       v7 = v6;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       if ( v7 != -1 )
         MovePickedColonists_B9E94(v7, -1);
@@ -5332,7 +5332,7 @@ LABEL_11:
       DeactivateAutoFunction_119281();
 LABEL_29:
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       return 1;
     }
@@ -5345,7 +5345,7 @@ LABEL_29:
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       *v3 = 0;
       sub_119441();
@@ -5426,7 +5426,7 @@ LABEL_42:
             word_19994C = 0;
             DeactivateAutoFunction_119281();
             redrawBackground_182ACA = 1;
-            AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+            AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
             SetColonyScreenHelp_CDB01();
             word_19994C = 0;
           }
@@ -5447,7 +5447,7 @@ LABEL_3:
   word_19994C = 0;
   DeactivateAutoFunction_119281();
   redrawBackground_182ACA = 1;
-  AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+  AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
   SetColonyScreenHelp_CDB01();
 LABEL_4:
   UpdateColonyScreen_BB1A6(curColony_19F7A8, a3);
@@ -5556,7 +5556,7 @@ int ShowPlaceOrdersPrompt_C035E(int a1)
     word_19994C = 0;
     DeactivateAutoFunction_119281();
     redrawBackground_182ACA = 1;
-    AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+    AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
     SetColonyScreenHelp_CDB01();
   }
   v1 = &colonies_192B18[curColony_19F7A8];
@@ -5572,7 +5572,7 @@ int ShowPlaceOrdersPrompt_C035E(int a1)
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       v4 = 361 * curColony_19F7A8;
       v5 = (uint8_t*)colonies_192B18;
@@ -5596,7 +5596,7 @@ int ShowPlaceOrdersPrompt_C035E(int a1)
           word_19994C = 0;
           DeactivateAutoFunction_119281();
           redrawBackground_182ACA = 1;
-          AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+          AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
           SetColonyScreenHelp_CDB01();
           v5 = 361 * curColony_19F7A8;
           v4 = (uint8_t*)colonies_192B18;
@@ -5611,7 +5611,7 @@ int ShowPlaceOrdersPrompt_C035E(int a1)
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
-      AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+      AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
       v5 = 361 * curColony_19F7A8;
       v4 = (uint8_t*)colonies_192B18;
@@ -5727,7 +5727,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
     sub_C683E();
     sub_BF456();
     redrawBackground_182ACA = 1;
-    AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+    AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
     v2 = Fill_128C32(0, 0, 639, 479, 0);   /* C07F1 */
     DrawColonyScreen_BED21(v2, v3);
     FadeIn_C5C44();
@@ -5846,7 +5846,7 @@ LABEL_14:
     v3 = aWho;
     v2 = dword_19F7C4;
   }
-  PrintToBitmap_122A6E(0, 0, (int)v3, v2);
+  PrintToBitmap_122A6E(0, 0, v3, v2);
   goto LABEL_14;
 }
 
@@ -6001,7 +6001,7 @@ int HandleColonyDebugKeys_C0B87()
         word_19994C = 0;
         DeactivateAutoFunction_119281();
         redrawBackground_182ACA = 1;
-        AssignAutoFunction_1191CA((int)DrawColonyScreen_BED21, 1);
+        AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
         return SetColonyScreenHelp_CDB01();
       }
     }

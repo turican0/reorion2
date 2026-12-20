@@ -1665,7 +1665,7 @@ LABEL_21:
     }
     FlicDraw_12A478(v25, v24, v26);
     sub_12DAFC((int)v13);
-    FlicDraw_12A478(a1, a2, (int)v13);
+    FlicDraw_12A478(a1, a2, v13);
     v33 = ReleaseBlock_1113CC(mainPool_192ED4, a2);
     GetInput_1171AB((int)v33, a2, (int)v13, 350);
   }
@@ -3900,7 +3900,7 @@ int sub_ACF83( int a1, int a2, int a3)
       v12 = (int16_t)v46;
       v7 = (int16_t *)LbxCacheLoad_127C27(aCmbtsfxLbx_0, 14, lbxCachePool_193174);
       FlicSetFrame_12B753((int)v7, v12);
-      FlicDraw_12A478(v40, v43, (int)v7);
+      FlicDraw_12A478(v40, v43, v7);
       DisableClipping_12B65C();
       v13 = (v12 + 1) % (int16_t)v37;
       LOWORD(v14) = ResetWindow_128BE7();
@@ -3976,7 +3976,7 @@ LABEL_22:
       }
 LABEL_33:
       FlicSetFrame_12B753((int)v7, (int16_t)v42);
-      FlicDraw_12A478(v40, v43, (int)v7);
+      FlicDraw_12A478(v40, v43, v7);
       sub_1320E9((_BYTE *)dword_192950);
       DisableClipping_12B65C();
       LOWORD(v21) = ResetWindow_128BE7();
@@ -4169,7 +4169,7 @@ LABEL_26:
           v22 = (int16_t)v22 - *v4 / 2;
           v21 = (int16_t)v21 - v4[1] / 2;
           sub_12DAFC((int)v4);
-          FlicDraw_12A478(v22, v21, (int)v4);
+          FlicDraw_12A478(v22, v21, v4);
           ReleaseBlock_1113CC(mainPool_192ED4, 0);   /* wave 184: AD7E5 jmp ACF6A */
           sub_1320E9((_BYTE *)dword_192950);
           return;
