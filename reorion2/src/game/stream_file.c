@@ -879,7 +879,7 @@ int sub_13AAE9(int a1, int a2)
   curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
     ExitWithMessage_126487(aPaletteReducti, a2);
-  dword_1BC2A4 = 4 * (*(int *)((uint8_t*)curFlic_1BC2A8 + 4) >> 16) + ((int)(intptr_t)curFlic_1BC2A8) + 16;
+  dword_1BC2A4 = 4 * ((int16_t)curFlic_1BC2A8->unknown6) + ((int)(intptr_t)curFlic_1BC2A8) + 16;
   v4 = dword_1BC2A4 + 4;
   for ( i = 0; ; ++i )
   {

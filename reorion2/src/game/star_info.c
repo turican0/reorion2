@@ -2253,7 +2253,7 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
     v19 = v7;
     if ( v7 < SHIWORD(dword_1BBA4A) )
       return;
-    v8 = a2 + *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) - 1;
+    v8 = a2 + (uint16_t)curFlic_1BC2A8->unknown2 - 1;
     v17 = v8;
     if ( v8 < SHIWORD(dword_1BBA4E) )
       return;
@@ -2277,7 +2277,7 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
     {
       sub_138CEE(a1, a2, a1 + *a3 - 1, a2 + a3[1] - 1);
       v10 = a2 + 100;
-      sub_138CEE(a1 + 100, v10, a1 + 100 + *(int16_t *)curFlic_1BC2A8 - 1, v10 + *(int16_t *)((uint8_t*)curFlic_1BC2A8 + 2) - 1);
+      sub_138CEE(a1 + 100, v10, a1 + 100 + *(int16_t *)curFlic_1BC2A8 - 1, v10 + curFlic_1BC2A8->unknown2 - 1);
     }
     switch ( curFlic_1BC2A8->unknown11 & 3 )
     {
@@ -2324,26 +2324,26 @@ LABEL_23:
 LABEL_16:
   v11 = curFlic_1BC2A8;
   ++dword_19D224->unknown4;
-  ++*(_WORD *)((uint8_t*)v11 + 4);
+  ++(uint16_t)v11->unknown4;
   if ( (v11->unknown11 & 0x20) == 0 )
   {
-    if ( *(_WORD *)((uint8_t*)v11 + 4) < v11->unknown6 )
+    if ( (uint16_t)v11->unknown4 < v11->unknown6 )
       goto LABEL_36;
     v13 = v11->unknown8;
     goto LABEL_35;
   }
-  if ( v11->unknown8 < *(int16_t *)((uint8_t*)v11 + 4) )
+  if ( v11->unknown8 < v11->unknown4 )
   {
-    if ( *(int16_t *)((uint8_t*)v11 + 4) == v11->unknown8 + 1 )
+    if ( v11->unknown4 == v11->unknown8 + 1 )
     {
-      *(_WORD *)((uint8_t*)v11 + 4) = 0;
+      (uint16_t)v11->unknown4 = 0;
       goto LABEL_36;
     }
-    if ( *(_WORD *)((uint8_t*)v11 + 4) < v11->unknown6 )
+    if ( (uint16_t)v11->unknown4 < v11->unknown6 )
       goto LABEL_36;
     v13 = v11->unknown6 - 1;
 LABEL_35:
-    *(_WORD *)((uint8_t*)v11 + 4) = v13;
+    (uint16_t)v11->unknown4 = v13;
   }
 LABEL_36:
   if ( (dword_19D224->unknown11 & 0x20) == 0 )
@@ -2395,7 +2395,7 @@ void sub_A53DC( int a1, int a2, int a3, int a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v18 = *(_WORD *)curFlic_1BC2A8;
-  v20 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2);
+  v20 = (uint16_t)curFlic_1BC2A8->unknown2;
   v15 = *(uint16_t *)(a3 + 2);
   v5 = 2;
   v6 = a1 + (v15 + a2) * HIDWORD(qword_184530);
@@ -2499,7 +2499,7 @@ void sub_A54F2( int a1, int a2, int a3, int a4)
     v6 = a2;
   }
   v7 = a1 + v32 - 1;
-  v8 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - 1;
+  v8 = (uint16_t)curFlic_1BC2A8->unknown2 + a2 - 1;
   if ( v7 >= (int16_t)dword_1BBA4E )
     v7 = dword_1BBA4E;
   v34 = v7 - v5 + 1;

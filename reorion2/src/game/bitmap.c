@@ -38,10 +38,10 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   v9 = v12 * a4 / 100;
   if ( v6 <= 0 || v9 <= 0 )
     return InitPictureHeader_12D943(1, 1, a1);
-  v11 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v11 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   if ( a2 == a1 )
   {
-    v10 = (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16)));
+    v10 = (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   }
   else
   {
@@ -67,7 +67,7 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   {
     *(_WORD *)curFlic_1BC2A8 = v6;
     result = v12 * a4 / 100;
-    *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) = v9;
+    curFlic_1BC2A8->unknown2 = v9;
   }
   return result;
 }
@@ -341,10 +341,10 @@ int sub_12EEE7(int16_t *a1, int16_t *a2, int a3, int a4)
   curFlic_1BC2A8 = (type_flic_header *)a2;
   v9 = *a2;
   v10 = a2[1];
-  v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   if ( a2 == a1 )
   {
-    v7 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+    v7 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   }
   else
   {
@@ -486,7 +486,7 @@ int sub_12F2A2(int16_t *a1, int a2, int a3)
 {
   curFlic_1BC2A8 = (type_flic_header *)a1;
   return sub_14801C(
-           (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16))),
+           (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4)),
            a2,
            a3,
            *a1,
@@ -505,7 +505,7 @@ char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5)
   curFlic_1BC2A8 = (type_flic_header *)a1;
   v8 = *a1;
   v9 = a1[1];
-  v7 = (char *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16)));
+  v7 = (char *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   dword_1BD09C = (int)byte_1BC89C;
   sub_1380E0(a3, a5);
   for ( i = 0; i < 256; ++i )
@@ -540,17 +540,17 @@ int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
   if ( (a2->unknown11 & 3) == 1 )
     return (int)MemCopy_12779E(
                   (_BYTE *)a1 + 16,
-                  (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)(((int)(intptr_t)curFlic_1BC2A8) + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16))),
+                  (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4)),
                   v14 * v13);
   if ( curFlic_1BC2A8->unknown9 )
     v15 = curFlic_1BC2A8->unknown9
-        * ((curFlic_1BC2A8->unknown2 >> 16)
+        * (curFlic_1BC2A8->unknown4
          / curFlic_1BC2A8->unknown9);
   else
     LOWORD(v15) = 0;
   for ( i = (int16_t)v15; ; ++i )
   {
-    result = curFlic_1BC2A8->unknown2 >> 16;
+    result = curFlic_1BC2A8->unknown4;
     if ( result < i )
       break;
     v7 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * i);
@@ -641,7 +641,7 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
     result = (int16_t)a2;
     if ( (int16_t)a2 < v13 && v29 >= 0 && v30 >= 0 )
     {
-      v16 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+      v16 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
       if ( (v28 & 0x8000u) != 0 )
       {
         v32 = -v28;
@@ -692,7 +692,7 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
       }
       else
       {
-        v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+        v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
         v8 = *(uint16_t *)(v6 + 2);
         v24 = (int16_t)v28 + v34 * v12;
         v23 = v24;

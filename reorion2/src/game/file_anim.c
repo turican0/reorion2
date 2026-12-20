@@ -67,7 +67,7 @@ int DrawFileAnimationFrame_12C7CC()
   curFlic_1BC2A8 = dword_1B06FC;
   if ( (*(_BYTE *)(dword_1B06FC + 11) & 0x10) != 0 )
     sub_12AE00();
-  v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v6 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v6 )
     ExitWithMessage_126487(aFileAnimationF, (int)v0);
@@ -136,31 +136,31 @@ int DrawFileAnimationFrame_12C7CC()
         break;
     }
   }
-  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
-      if ( curFlic_1BC2A8->unknown8 + 1 == *(int *)((uint8_t*)curFlic_1BC2A8 + 4) >> 16 )
+      if ( curFlic_1BC2A8->unknown8 + 1 == (int16_t)curFlic_1BC2A8->unknown6 )
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
+        curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
+        curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
       }
     }
   }
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
-      *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+      curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
     }
   }
   return result;
@@ -183,7 +183,7 @@ int sub_12CAD6( int a1)
     ExitWithMessage_126487(aTooManyFramesF, v1);
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     sub_12AE00();
-  v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v5 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v5 )
     ExitWithMessage_126487(aFileAnimationF_0, (int)v2);
@@ -216,31 +216,31 @@ int sub_12CAD6( int a1)
     default:
       break;
   }
-  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
-      if ( curFlic_1BC2A8->unknown8 + 1 == *(int *)((uint8_t*)curFlic_1BC2A8 + 4) >> 16 )
+      if ( curFlic_1BC2A8->unknown8 + 1 == (int16_t)curFlic_1BC2A8->unknown6 )
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
+        curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
+        curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
       }
     }
   }
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
-      *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+      curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
     }
   }
   return result;
@@ -263,7 +263,7 @@ int DrawNextFileAnimationFrame_12CD2D()
     dword_1BBA28 = v2;
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     sub_12AE00();
-  v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v3 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v3 )
     ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
@@ -288,20 +288,20 @@ int DrawNextFileAnimationFrame_12CD2D()
     default:
       break;
   }
-  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
-      if ( curFlic_1BC2A8->unknown8 + 1 == *(int *)((uint8_t*)curFlic_1BC2A8 + 4) >> 16 )
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
+      if ( curFlic_1BC2A8->unknown8 + 1 == (int16_t)curFlic_1BC2A8->unknown6 )
+        curFlic_1BC2A8->unknown4 = 0;
       else
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
+        curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
     }
   }
-  else if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+  else if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
   {
-    *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+    curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
   }
   result = v2;
   dword_1BBA28 = v2;
@@ -381,7 +381,7 @@ int sub_12D408( int a1)
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     sub_12AE00();
   HIDWORD(v5) = ((int)(intptr_t)curFlic_1BC2A8) + 12;
-  v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v7 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v7 )
     ExitWithMessage_126487(aFileAnimationF_3, (int)v2);
@@ -419,24 +419,24 @@ int sub_12D408( int a1)
     default:
       break;
   }
-  ++*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4);
+  ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( curFlic_1BC2A8->unknown8 < *(int16_t *)((uint8_t*)curFlic_1BC2A8 + 4) )
+    if ( curFlic_1BC2A8->unknown8 < curFlic_1BC2A8->unknown4 )
     {
-      if ( curFlic_1BC2A8->unknown2 >> 16 == curFlic_1BC2A8->unknown8 + 1 )
+      if ( curFlic_1BC2A8->unknown4 == curFlic_1BC2A8->unknown8 + 1 )
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
+        curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
         {
           result = ((int)(intptr_t)curFlic_1BC2A8);
-          *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+          curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
@@ -444,10 +444,10 @@ int sub_12D408( int a1)
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
-      *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = curFlic_1BC2A8->unknown8;
+      curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
     }
   }
   return result;
@@ -565,8 +565,8 @@ int InitPictureHeader_12D943( int a1, int a2, _WORD *a3)
 
   curFlic_1BC2A8 = (type_flic_header *)a3;
   *a3 = a1;
-  *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) = a2;
-  *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 4) = 0;
+  curFlic_1BC2A8->unknown2 = a2;
+  curFlic_1BC2A8->unknown4 = 0;
   curFlic_1BC2A8->unknown6 = 1;
   curFlic_1BC2A8->unknown8 = 0;
   curFlic_1BC2A8->unknown9 = 0;
@@ -708,7 +708,7 @@ int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
   }
   if ( a3[1] + a2 > 24 )
     v8 = 24 - a2;
-  v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (curFlic_1BC2A8->unknown2 >> 16));
+  v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v5 = 0;
   v7 = a1 + 24 * a2;
   for ( i = 0; ; ++i )

@@ -3081,7 +3081,7 @@ int sub_3C539(int a1, int a2, int a3, int a4)
   if ( v28->unknown8 )
     v29 = (char *)WEAPON_NAME(0x7803, combatMissiles_192B14[(int16_t)v28->unknown6].unknown0);
   else
-    v29 = (char *)(313 * (int16_t)v28->unknown6 + ((int)(intptr_t)combatUnits_192864));
+    v29 = (char *)((uint8_t*)combatUnits_192864 + 313 * (int16_t)v28->unknown6);
   v30 = (char *)&a17 + 1;
   do
     ++v30;

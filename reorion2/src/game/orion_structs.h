@@ -902,7 +902,8 @@ typedef struct {
 /* curFlic_1BC2A8; layout from the access widths */
 typedef struct {
     int16_t unknown0;                // +0
-    int32_t unknown2;                // +2
+    int16_t unknown2;                // +2
+    int16_t unknown4;                // +4 (current frame)
     uint16_t unknown6;                // +6
     uint8_t unknown8;                // +8
     uint8_t unknown9;                // +9

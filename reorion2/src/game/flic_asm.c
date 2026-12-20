@@ -259,7 +259,7 @@ void sub_14852C(int x, int y, int a2)
       return;
     }
   }
-  v4 = *(uint16_t *)((uint8_t*)curFlic_1BC2A8 + 2) - *(uint16_t *)(a2 + 2);
+  v4 = (uint16_t)curFlic_1BC2A8->unknown2 - *(uint16_t *)(a2 + 2);
   v5 = v2;
   rc = 0;
   while ( v4 > 0 )
@@ -329,7 +329,7 @@ void sub_1485B3(int x, int y, char *a2)
 
   v3 = x + (y << 7) + (y << 9) + drawPage_1BB904;
   v4 = *(uint16_t *)curFlic_1BC2A8;
-  v5 = *(uint16_t *)((uint8_t*)curFlic_1BC2A8 + 2);
+  v5 = (uint16_t)curFlic_1BC2A8->unknown2;
   v6 = (_BYTE *)(intptr_t)(v4 + v3 - 640);
   while ( v5 )
   {
@@ -783,10 +783,10 @@ int sub_148F57( int a1, int a2, int a3)
     v23 = dword_1BBA4E - v20 + 1;
   else
     v23 = v29 + a1 - v20;
-  if ( (int16_t)(*(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)((uint16_t)curFlic_1BC2A8->unknown2 + a2 - 1) >= (int16_t)dword_1BBA52 )
     v24 = dword_1BBA52 - v22 + 1;
   else
-    v24 = *(_WORD *)((uint8_t*)curFlic_1BC2A8 + 2) + a2 - v22;
+    v24 = (uint16_t)curFlic_1BC2A8->unknown2 + a2 - v22;
   v10 = *(uint16_t *)(a3 + 2);
   v12 = a1 + v22 * HIDWORD(qword_184530);
   v9 = v12;
