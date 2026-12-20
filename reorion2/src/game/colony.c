@@ -1133,20 +1133,20 @@ int sub_DDF2C(int a1, int a2, int a3)
 /* wave 181: rewritten from the asm. Returns ebx through loc_E0B48 (`mov eax,
    ebx`); var_8 is a1 (0xDDFDB push eax), which sub_DDF2C gets in eax. For
    a3 == 0 the low word is halved (cwd / sub ax, dx / sar ax, 1). */
-int sub_DDFD3(char *a1, int a2, int a3)
+int sub_DDFD3(type_colony *a1, uint32_t *a2, int a3)
 {
   int v3; // eax
   int v4; // ebx
 
-  v3 = ((int (*)(char *, int16_t, int16_t, int))funcs_DDFF0[(int16_t)a3])(a1, *a1, *(_DWORD *)a2 & 0xF, 0);
+  v3 = ((int (*)(char *, int16_t, int16_t, int))funcs_DDFF0[(int16_t)a3])((char *)a1, a1->owner, *a2 & 0xF, 0);
   v4 = v3;
   if ( (int16_t)v3 > 0 )
   {
-    if ( (*(_BYTE *)(a2 + 1) & 4) != 0 )
+    if ( (*a2 & 0x400) != 0 )
       v4 = 3 * v3;
     else
       v4 = 4 * v3;
-    v4 *= sub_DDF2C((int)(intptr_t)a1, (int16_t)(*(_DWORD *)a2 & 0xF), v4);
+    v4 *= sub_DDF2C((int)(intptr_t)a1, (int16_t)(*a2 & 0xF), v4);
   }
   if ( !(int16_t)a3 )
     v4 = (v4 & 0xFFFF0000) | (uint16_t)((int16_t)v4 / 2);

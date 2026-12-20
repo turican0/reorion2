@@ -5288,15 +5288,15 @@ extern int sub_D5FA9(const void *a, const void *b);
 // plna signatura: void sub_D5FE1(uint8_t *a1);
 void sub_D5FE1(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D6125(char *a1, int a2);
-int sub_D6125(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_D6125(type_colony *a1, uint32_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D614D(int a1, int a2);
-extern int sub_D614D();
+int sub_D614D(uint32_t *a1, uint32_t *a2);
 // plna signatura: void sub_D61E7(uint8_t *a1);
 void sub_D61E7(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D6315(int a1, int a2);
-extern int sub_D6315();
+int sub_D6315(uint32_t *a1, uint32_t *a2);
 // plna signatura: int sub_D63A6(int a1, int a2);
-extern int sub_D63A6();
+int sub_D63A6(uint32_t *a1, uint32_t *a2);
 // plna signatura: void sub_D648A(uint8_t *a1);
 void sub_D648A(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D652C(uint8_t *a1);
@@ -5322,9 +5322,9 @@ void sub_D6E1D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argum
 // plna signatura: void sub_D6ED4( int a1, int a2, int16_t *a3);
 void sub_D6ED4( int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: unsigned int sub_D6F67(int a1, int16_t *a2);
-unsigned int sub_D6F67(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D6F67(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: unsigned int sub_D6FDA(int a1, int a2);
-extern unsigned int sub_D6FDA();
+void sub_D6FDA(int a1, int a2);
 // plna signatura: char sub_D7078(int a1, int a2);
 extern char sub_D7078();
 // plna signatura: void sub_D7171(int a1, int a2);
@@ -5472,7 +5472,7 @@ extern int16_t sub_DDEFB();
 // plna signatura: int sub_DDF2C(int a1, int a2, int a3);
 extern int sub_DDF2C();
 // plna signatura: int sub_DDFD3(char *a1, int a2, int a3);
-int sub_DDFD3(char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_DDFD3(type_colony *a1, uint32_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_DE03E(int a1, int a2, int a3);
 extern int sub_DE03E();
 // plna signatura: int sub_DE0C6(char *a1, int a2, int a3, int a4);

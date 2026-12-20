@@ -1293,129 +1293,84 @@ int sub_27507( int a1, int a2)
 //----- (0002755F) --------------------------------------------------------
 int16_t sub_2755F( int a1, int a2, _WORD *a3)
 {
-  unsigned int v4 = 0; // eax
-  type_player *v5; // esi
-  unsigned int v6; // eax
-  type_player *v7; // edi
+  int value;
+  type_player *player;
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  LOWORD(v4) = (uint16_t)players_197F98[a1].unknown2087[a2];
-  if ( (int16_t)v4 <= -4
-    && (*a3 == 138
-     || *a3 == 139
-     || *a3 == 140
-     || *a3 == 141
-     || *a3 == 142
-     || *a3 == 143
-     || *a3 == 144
-     || *a3 == 145
-     || *a3 == 146
-     || *a3 == 147
-     || *a3 == 148
-     || *a3 == 149
-     || *a3 == 150
-     || *a3 == 151
-     || *a3 == 152
-     || *a3 == 174) )
+  value = (uint16_t)players_197F98[a1].unknown2087[a2];
+  if ( (int16_t)value > -4 || !(*a3 >= 138 && *a3 <= 152 || *a3 == 174) )
+    return value;
+  /* bad relations: the message changes and the relation gets a new value */
+  *a3 = 175;
+  player = &players_197F98[a1];
+  switch ( player->personality )
   {
-    *a3 = 175;
-    v5 = &players_197F98[a1];
-    switch ( v5->personality )
-    {
-      case 0:
-        goto LABEL_19;
-      case 1:
-      case 2:
-        v4 = -1 - Random_1247A0(3u);
-        goto LABEL_26;
-      case 3:
-        v6 = 4;
-        goto LABEL_25;
-      case 4:
-        if ( v5->unknown1831[a2] == 1 )
-        {
-LABEL_19:
-          v4 = Random_1247A0(4u) - 6;
-        }
-        else
-        {
-          v6 = 3;
-LABEL_25:
-          v4 = -Random_1247A0(v6);
-        }
-LABEL_26:
-        v7 = players_197F98;
-        players_197F98[a1].unknown2087[a2] = v4;
-        v7[a2].unknown2087[a1] = v4;
-        break;
-      case 5:
-        v6 = 3;
-        goto LABEL_25;
-      default:
-        goto LABEL_26;
-    }
+    case 0:
+      value = Random_1247A0(4u) - 6;
+      break;
+    case 1:
+    case 2:
+      value = -1 - Random_1247A0(3u);
+      break;
+    case 3:
+      value = -Random_1247A0(4u);
+      break;
+    case 4:
+      if ( player->unknown1831[a2] == 1 )
+        value = Random_1247A0(4u) - 6;
+      else
+        value = -Random_1247A0(3u);
+      break;
+    case 5:
+      value = -Random_1247A0(3u);
+      break;
+    default:
+      break;
   }
-  return v4;
+  players_197F98[a1].unknown2087[a2] = value;
+  players_197F98[a2].unknown2087[a1] = value;
+  return value;
 }
 
 
 //----- (000276E6) --------------------------------------------------------
 int sub_276E6( int a1, int a2, int a3)
 {
-  int v5; // edi
-  type_player *v6; // edx
-  int result; // eax
-  int v8; // ebx
-  type_player *v9; // ebx
+  type_player *player;
+  int result;
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v5 = a2;
-  v6 = &players_197F98[a1];
-  result = 2 * v5;
-  LOWORD(result) = (uint16_t)v6->unknown2087[v5];
+  player = &players_197F98[a1];
+  result = (uint16_t)player->unknown2087[a2];   /* the high word comes from 2 * a2: 0 for a player index */
   if ( a3 == 1 )
   {
-    v8 = result + 1;
-    if ( (result & 0x8000u) == 0 )
-    {
-LABEL_3:
-      result = v8;
-      goto LABEL_12;
-    }
-    switch ( v6->personality )
-    {
-      case 0:
-        goto LABEL_3;
-      case 1:
-      case 2:
-      case 3:
-      case 4:
-      case 5:
-        result = 1;
-        break;
-      default:
-        break;
-    }
+    /* better relations */
+    if ( (result & 0x8000u) == 0 || player->personality == 0 )
+      ++result;
+    else if ( player->personality <= 5u )
+      result = 1;
+  }
+  else if ( (int16_t)result <= 0 )
+  {
+    --result;
   }
   else
   {
-    v8 = result - 1;
-    if ( (int16_t)result <= 0 )
-      goto LABEL_3;
-    switch ( v6->personality )
+    /* worse relations from a positive value */
+    switch ( player->personality )
     {
       case 0:
-        goto LABEL_10;
+        result = -1;
+        break;
       case 1:
       case 2:
       case 3:
-        LOWORD(result) = (int16_t)result / 2;
+        result = (int16_t)result / 2;
         break;
       case 4:
-        if ( v6->unknown1831[v5] == 1 )
-LABEL_10:
+        if ( player->unknown1831[a2] == 1 )
           result = -1;
         break;
       case 5:
@@ -1425,10 +1380,8 @@ LABEL_10:
         break;
     }
   }
-LABEL_12:
-  v9 = &players_197F98[a2];
   players_197F98[a1].unknown2087[a2] = result;
-  v9->unknown2087[a1] = result;
+  players_197F98[a2].unknown2087[a1] = result;
   return result;
 }
 

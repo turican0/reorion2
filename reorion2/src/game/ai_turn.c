@@ -62,7 +62,6 @@ int sub_D108B_131( int a1, int a2, int a3)
 void sub_D10EE( int a1, int16_t *a2)
 {
   int v2; // edx
-  int v3; // ecx
   int v4; // ebx
   int v5; // eax
   int v6; // edx
@@ -258,10 +257,9 @@ void sub_D10EE( int a1, int16_t *a2)
   v142 = (uint8_t*)&players_197F98[v2];
   v4 = 3002 * a1;
   v139 = 0;
-  v3 = ((int)(intptr_t)dword_1AA1C4);
   v140 = (int16_t)sub_D1006(a1);
   v185 = 0;
-  v141 = (int16_t *)(v4 + v3);
+  v141 = &dword_1AA1C4[a1].unknown0;
   LOBYTE(v4) = players_197F98[v2].objective == 1;
   v5 = *(int16_t *)(v142 + 178);
   v6 = v5 + *(_DWORD *)(v142 + 50);
@@ -311,12 +309,7 @@ void sub_D10EE( int a1, int16_t *a2)
           v29 = 361 * v120[v20];
           v8 = v29 + (uint8_t*)colonies_192B18;
           ServiceAudioTick_FE8BE(v29, v6, v29 + (uint8_t*)colonies_192B18, (int16_t *)v10);
-          if ( v140
-            && (v6 = ((int)(intptr_t)dword_1AA1D8),
-                *(_BYTE *)(((int)(intptr_t)dword_1AA1D8)
-                         + 10
-                         * planets_1930D4[colonies_192B18[((uint8_t*)v8 - (uint8_t*)colonies_192B18) / 361].planet].star
-                         + 9))
+          if ( v140 && dword_1AA1D8[planets_1930D4[colonies_192B18[((uint8_t*)v8 - (uint8_t*)colonies_192B18) / 361].planet].star][9]
             || sub_CFF02((char *)v8) )
           {
             v30 = v139;
@@ -2904,84 +2897,60 @@ int sub_D5FA9(const void *a, const void *b)
 //----- (000D5FE1) --------------------------------------------------------
 void sub_D5FE1(uint8_t *a1)
 {
-  type_colony *v2; // edi
-  char v3; // al
-  int16_t v4; // dx
-  unsigned int v5; // eax
-  int v6; // ebx
-  unsigned int v7; // ebx
-  unsigned int v8; // ebx
-  char v9; // bl
-  type_player *v10; // eax
-  int v11; // edx
-  uint8_t v12; // al
-  char *v13; // [esp+0h] [ebp-8h]
-  char v14; // [esp+4h] [ebp-4h]
+  type_colony *col;
+  type_player *owner;
+  int k;
+  int16_t count;
+  unsigned int race;
+  unsigned int job;
+  char v14;
 
-  v2 = &colonies_192B18[*a1];
-  v3 = players_197F98[*((char *)v2)].unknown1420[17];
+  col = &colonies_192B18[*a1];
+  v14 = players_197F98[col->owner].unknown1420[17];
   a1[3] = 0;
-  v14 = v3;
   a1[1] = 0;
   a1[2] = 0;
-  v13 = ((char *)v2) + 12;
-  v4 = 0;
-  v5 = (unsigned int)&((char *)v2)[4 * (uint8_t)(int8_t)v2->population + 12];
-  while ( 1 )
+  count = 0;
+  for ( k = col->population - 1; k >= 0; --k )
   {
-    if ( v5 <= (unsigned int)v13 )
-    {
-      if ( 2 * v4 < (uint8_t)(int8_t)v2->population )
-      {
-        v10 = &players_197F98[*((char *)v2)];
-        if ( v10->traits[18] )
-        {
-          if ( v10->surplusFood >= 0 )
-            a1[12] = 1;
-        }
-      }
-      v11 = (uint8_t)(int8_t)v2->population;
-      dword_1AA224 = v2;
-      qsort(v13, v11, 4, sub_D5FA9);   /* vlna 84: komparator z asm */
-      a1[4] = a1[3];
-      v12 = (int8_t)v2->population;
-      a1[5] = v12;
-      a1[6] = v12;
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
-    }
-    v5 -= 4;
-    v6 = *(_DWORD *)v5 & 0xF;
-    if ( v6 == 8 || v6 == 9 )
+    /* races 8 and 9 counted by job; the flag 0x200 cleared except for them */
+    race = col->colonists[k] & 0xF;
+    if ( race == 8 || race == 9 )
     {
       ++a1[3];
-      v7 = *(_DWORD *)v5 << 23 >> 30;
-      if ( !v7 )
-      {
+      job = col->colonists[k] << 23 >> 30;
+      if ( !job )
         ++a1[1];
-        goto LABEL_12;
-      }
-      if ( v7 <= 1 )
-      {
+      else if ( job <= 1 )
         ++a1[2];
-        goto LABEL_12;
-      }
-      if ( v7 != 2 || !v14 )
-        goto LABEL_12;
+      else if ( job == 2 && v14 )
+        col->colonists[k] &= ~0x200u;
     }
-    *(_BYTE *)(v5 + 1) &= ~2u;
-LABEL_12:
-    v8 = *(_DWORD *)v5 & 0xF;
-    if ( v8 < 8 && !players_197F98[v8].traits[23] )
+    else
     {
-      if ( (*(_BYTE *)(v5 + 1) & 4) == 0 || (v9 = (int8_t)v2->prisonerPolicy, (uint8_t)v9 >= 2u) && (uint8_t)v9 <= 3u )
-        ++v4;
+      col->colonists[k] &= ~0x200u;
     }
+    race = col->colonists[k] & 0xF;
+    if ( race < 8 && !players_197F98[race].traits[23]
+      && ((col->colonists[k] & 0x400) == 0 || col->prisonerPolicy >= 2u && col->prisonerPolicy <= 3u) )
+      ++count;
   }
+  if ( 2 * count < col->population )
+  {
+    owner = &players_197F98[col->owner];
+    if ( owner->traits[18] && owner->surplusFood >= 0 )
+      a1[12] = 1;
+  }
+  dword_1AA224 = col;
+  qsort(col->colonists, col->population, 4, sub_D5FA9);   /* vlna 84: komparator z asm */
+  a1[4] = a1[3];
+  a1[5] = col->population;
+  a1[6] = col->population;
 }
 
 
 //----- (000D6125) --------------------------------------------------------
-int sub_D6125(char *a1, int a2)
+int sub_D6125(type_colony *a1, uint32_t *a2)
 {
   int v3; // eax
   int v4; // edi
@@ -2995,7 +2964,7 @@ int sub_D6125(char *a1, int a2)
 
 
 //----- (000D614D) --------------------------------------------------------
-int sub_D614D(int a1, int a2)
+int sub_D614D(uint32_t *a1, uint32_t *a2)
 {
   type_colony *v3; // edi
   int16_t v4; // ax
@@ -3011,19 +2980,19 @@ int sub_D614D(int a1, int a2)
   int16_t v15; // [esp+4h] [ebp-4h]
 
   v3 = dword_1AA224;
-  v4 = sub_DDFD3((char *)dword_1AA224, a1, 0);
+  v4 = sub_DDFD3(dword_1AA224, a1, 0);
   v14 = v4;
-  v5 = sub_DDFD3(((char *)v3), a1, 1);
+  v5 = sub_DDFD3(v3, a1, 1);
   v13 = v14 - v5;
   v6 = dword_1AA224;
-  v7 = sub_DDFD3((char *)dword_1AA224, a2, 0);
+  v7 = sub_DDFD3(dword_1AA224, a2, 0);
   v15 = v7;
-  v8 = sub_DDFD3(((char *)v6), a2, 1);
+  v8 = sub_DDFD3(v6, a2, 1);
   if ( v15 - v8 != v13 )
     return (int16_t)(v15 - v8) - v13;
-  v9 = sub_DDFD3((char *)dword_1AA224, a1, 0);
+  v9 = sub_DDFD3(dword_1AA224, a1, 0);
   v10 = v9;
-  v11 = sub_DDFD3((char *)dword_1AA224, a2, 0);
+  v11 = sub_DDFD3(dword_1AA224, a2, 0);
   return v10 - v11;
 }
 
@@ -3040,7 +3009,7 @@ void sub_D61E7(uint8_t *a1)
   v2 = &colonies_192B18[*a1];
   sub_D5FE1(a1);
   dword_1AA224 = v2;
-  qsort(((int)(intptr_t)v2) + 12 + 4 * a1[3], v2->population - a1[3], 4, sub_D614D);   /* vlna 84: komparator z asm */
+  qsort(&v2->colonists[a1[3]], v2->population - a1[3], 4, sub_D614D);   /* vlna 84: komparator z asm */
   if ( v2->foodPerFarmer )
   {
     while ( 1 )
@@ -3097,7 +3066,7 @@ LABEL_D62C4:
 //----- (000D6315) --------------------------------------------------------
 /* wave 181: qsort comparator, rewritten from the asm (the result goes
    through loc_D61D2 `sub ecx, eax; mov eax, ecx`). */
-int sub_D6315(int a1, int a2)
+int sub_D6315(uint32_t *a1, uint32_t *a2)
 {
   int v2; // [ebp-4h] D(a1, 1)
   int v3; // edi     D(a2, 1)
@@ -3105,24 +3074,24 @@ int sub_D6315(int a1, int a2)
   int v5; // eax     D(a2, 2)
   int v6; // edx
 
-  v2 = sub_DDFD3((char *)dword_1AA224, a1, 1);
-  v3 = sub_DDFD3((char *)dword_1AA224, a2, 1);
-  v4 = sub_DDFD3((char *)dword_1AA224, a1, 2);
-  v5 = sub_DDFD3((char *)dword_1AA224, a2, 2);
+  v2 = sub_DDFD3(dword_1AA224, a1, 1);
+  v3 = sub_DDFD3(dword_1AA224, a2, 1);
+  v4 = sub_DDFD3(dword_1AA224, a1, 2);
+  v5 = sub_DDFD3(dword_1AA224, a2, 2);
   v5 -= v3;
   v6 = v4 - v2;
   if ( (int16_t)v6 != (int16_t)v5 )
     return (int16_t)v5 - (int16_t)v6;
   if ( (int16_t)v3 != (int16_t)v2 )
     return (int16_t)v2 - (int16_t)v3;
-  return (*(_DWORD *)a1 & 0xF) - (*(_DWORD *)a2 & 0xF);
+  return (*a1 & 0xF) - (*a2 & 0xF);
 }
 
 
 //----- (000D63A6) --------------------------------------------------------
 /* wave 181: qsort comparator, rewritten from the asm - it compared nothing
    and returned garbage. */
-int sub_D63A6(int a1, int a2)
+int sub_D63A6(uint32_t *a1, uint32_t *a2)
 {
   int v2; // edi     D(a1, 0)
   int v3; // [ebp-8h] D(a1, 1)
@@ -3133,19 +3102,19 @@ int sub_D63A6(int a1, int a2)
 
   if ( !dword_1AA224->foodPerFarmer )
     return sub_D6315(a1, a2);
-  v2 = sub_DDFD3((char *)dword_1AA224, a1, 0);
-  v3 = sub_DDFD3((char *)dword_1AA224, a1, 1);
-  v4 = v2 + sub_DDFD3((char *)dword_1AA224, a1, 2) - 2 * v3;
-  v5 = sub_DDFD3((char *)dword_1AA224, a2, 0);
-  v6 = sub_DDFD3((char *)dword_1AA224, a2, 1);
-  v7 = sub_DDFD3((char *)dword_1AA224, a2, 2) + v5 - 2 * v6;
+  v2 = sub_DDFD3(dword_1AA224, a1, 0);
+  v3 = sub_DDFD3(dword_1AA224, a1, 1);
+  v4 = v2 + sub_DDFD3(dword_1AA224, a1, 2) - 2 * v3;
+  v5 = sub_DDFD3(dword_1AA224, a2, 0);
+  v6 = sub_DDFD3(dword_1AA224, a2, 1);
+  v7 = sub_DDFD3(dword_1AA224, a2, 2) + v5 - 2 * v6;
   if ( (int16_t)v7 != (int16_t)v4 )
     return (int16_t)v7 - (int16_t)v4;
   if ( (int16_t)v2 != (int16_t)v5 )
     return (int16_t)v5 - (int16_t)v2;
   if ( (int16_t)v3 != (int16_t)v6 )
     return (int16_t)v3 - (int16_t)v6;
-  return (*(_DWORD *)a1 & 0xF) - (*(_DWORD *)a2 & 0xF);
+  return (*a1 & 0xF) - (*a2 & 0xF);
 }
 
 
@@ -3154,12 +3123,10 @@ void sub_D648A(uint8_t *a1)
 {
   type_colony *v2; // esi
   uint8_t v3; // al
-  int v4; // edi
   int16_t v5; // ax
   int16_t v6; // ax
   int16_t v7; // ax
   int16_t v8; // ax
-  int v9; // [esp+0h] [ebp-8h]
   int16_t v10; // [esp+4h] [ebp-4h]
 
   v2 = &colonies_192B18[*a1];
@@ -3171,16 +3138,13 @@ void sub_D648A(uint8_t *a1)
   }
   else
   {
-    v4 = (int)&((char *)v2)[4 * v3 + 12];
-    v9 = (int)&((char *)v2)[4 * a1[5] + 8];
-    v5 = sub_DDFD3(((char *)v2), v4, 2);
+    v5 = sub_DDFD3(v2, &v2->colonists[v3], 2);
     v10 = v5;
-    v6 = sub_DDFD3(((char *)v2), v4, 1);
+    v6 = sub_DDFD3(v2, &v2->colonists[v3], 1);
     *((_WORD *)a1 + 4) = v10 - v6;
-    v7 = sub_DDFD3(((char *)v2), v9, 2);
-    LOWORD(v4) = v7;
-    v8 = sub_DDFD3(((char *)v2), v9, 1);
-    *((_WORD *)a1 + 5) = v4 - v8;
+    v7 = sub_DDFD3(v2, &v2->colonists[a1[5] - 1], 2);
+    v8 = sub_DDFD3(v2, &v2->colonists[a1[5] - 1], 1);
+    *((_WORD *)a1 + 5) = v7 - v8;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
 }
@@ -3198,7 +3162,7 @@ void sub_D652C(uint8_t *a1)
   v5 = (v2->population + 4) / 5;
   sub_D5FE1(a1);
   dword_1AA224 = v2;
-  qsort(((int)(intptr_t)v2) + 12 + 4 * a1[3], v2->population - a1[3], 4, sub_D63A6);   /* vlna 84: komparator z asm */
+  qsort(&v2->colonists[a1[3]], v2->population - a1[3], 4, sub_D63A6);   /* vlna 84: komparator z asm */
   if ( IsColonyResearchBlocked_23DFE(*a1) )
     v5 = 0;
   v3 = (char *)v2;
@@ -3224,7 +3188,7 @@ void sub_D652C(uint8_t *a1)
   a1[5] = a1[6];
   a1[7] = *(_BYTE *)((uint8_t*)v2 + 8);
   dword_1AA224 = v2;
-  qsort(4 * a1[3] + ((int)(intptr_t)v2) + 12, a1[5] - a1[4], 4, sub_D6315);   /* vlna 84: komparator z asm */
+  qsort(&v2->colonists[a1[3]], a1[5] - a1[4], 4, sub_D6315);   /* vlna 84: komparator z asm */
   sub_D648A(a1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
 }
@@ -3253,14 +3217,13 @@ void sub_D664B(uint8_t *a1)
 //----- (000D6682) --------------------------------------------------------
 void sub_D6682(uint8_t *a1)
 {
-  type_colony *v1; // ebx
-  int v2; // edx
+  type_colony *col;
+  uint32_t *colonist;
 
-  v1 = &colonies_192B18[*a1];
-  v2 = a1[4];
-  *(_WORD *)((uint8_t*)v1 + 4 * v2 + 12) &= 0xFE7Fu;
-  *(_BYTE *)((uint8_t*)v1 + 4 * v2 + 13) |= 1u;
-  *(_BYTE *)(((int)(intptr_t)v1) + 4 * a1[4]++ + 13) |= 2u;
+  /* the next colonist gets job 2 and the flag 0x200 */
+  col = &colonies_192B18[*a1];
+  colonist = &col->colonists[a1[4]++];
+  *colonist = (*colonist & ~0x180u) | 0x100u | 0x200u;
   sub_D648A(a1);   /* wave 184: D66B1 jmp D667A */
 }
 
@@ -3379,11 +3342,11 @@ int sub_D682A(uint8_t *a1, _DWORD *a2)
   int result; // eax
   int16_t v8; // ax
 
-  v3 = sub_DDFD3((char *)((uint8_t*)colonies_192B18 + 361 * *a1), (int)a2, 0);
+  v3 = sub_DDFD3(&colonies_192B18[*a1], a2, 0);
   v4 = v3;
   if ( (*a2 & 0x180) == 0x80 )
   {
-    v5 = sub_DDFD3((char *)(361 * *a1 + (uint8_t*)colonies_192B18), (int)a2, 1);
+    v5 = sub_DDFD3(&colonies_192B18[*a1], a2, 1);
     v6 = v4 - v5;
     result = v6;
     if ( a1[7] < colonies_192B18[*a1].pollution )
@@ -3391,7 +3354,7 @@ int sub_D682A(uint8_t *a1, _DWORD *a2)
   }
   else
   {
-    v8 = sub_DDFD3((char *)(361 * *a1 + (uint8_t*)colonies_192B18), (int)a2, 2);
+    v8 = sub_DDFD3(&colonies_192B18[*a1], a2, 2);
     return v4 - v8;
   }
   return result;
@@ -3409,27 +3372,27 @@ int sub_D68CB(_DWORD *a1, _DWORD *a2)
   unsigned int v6; // eax
   unsigned int v7; // edx
 
-  v2 = (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a1, 0);
-  v3 = (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a2, 0);
+  v2 = (int16_t)sub_DDFD3(dword_1AA224, a1, 0);
+  v3 = (int16_t)sub_DDFD3(dword_1AA224, a2, 0);
   if ( (*a1 & 0x180) == 0x80 )
   {
-    v4 = v2 - (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a1, 1);
+    v4 = v2 - (int16_t)sub_DDFD3(dword_1AA224, a1, 1);
     if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
       v4 += 1000;
   }
   else
   {
-    v4 = v2 - (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a1, 2);
+    v4 = v2 - (int16_t)sub_DDFD3(dword_1AA224, a1, 2);
   }
   if ( (*a2 & 0x180) == 0x80 )
   {
-    v5 = v3 - (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a2, 1);
+    v5 = v3 - (int16_t)sub_DDFD3(dword_1AA224, a2, 1);
     if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
       v5 += 1000;
   }
   else
   {
-    v5 = v3 - (int16_t)sub_DDFD3((char *)dword_1AA224, (int)(intptr_t)a2, 2);
+    v5 = v3 - (int16_t)sub_DDFD3(dword_1AA224, a2, 2);
   }
   if ( v4 != v5 )
     return v5 - v4;
@@ -3449,30 +3412,28 @@ int sub_D68CB(_DWORD *a1, _DWORD *a2)
 //----- (000D6A00) --------------------------------------------------------
 void sub_D6A00(uint8_t *a1)
 {
-  type_colony *v2; // edi
-  int v3; // edx
-  int v4; // eax
-  int v5; // edx
+  type_colony *col;
+  int oldPollution;
+  int first;
 
-  v2 = &colonies_192B18[*a1];
-  v3 = v2->pollution;
-  *(_WORD *)((uint8_t*)v2 + 4 * a1[4] + 12) &= 0xFE7Fu;
-  *(_BYTE *)(((int)(intptr_t)v2) + 4 * a1[4]++ + 13) |= 2u;
+  /* the next colonist gets job 0 (counted in a1[1]) and the flag 0x200 */
+  col = &colonies_192B18[*a1];
+  oldPollution = col->pollution;
+  col->colonists[a1[4]] = (col->colonists[a1[4]] & ~0x180u) | 0x200u;
+  ++a1[4];
   ++a1[1];
-  RecalculateColony_E1D59(v2);
-  if ( v2->pollution < v3 )
+  RecalculateColony_E1D59(col);
+  if ( col->pollution < oldPollution )
   {
     dword_1AA224 = &colonies_192B18[*a1];
-    v4 = a1[4];
-    v5 = a1[5] - v4;
+    first = a1[4];
     dword_1AA228 = (int)a1;
-    qsort(((int)(intptr_t)dword_1AA224) + 12 + 4 * v4, v5, 4, sub_D68CB);   /* vlna 84: komparator z asm */
+    qsort(&dword_1AA224->colonists[first], a1[5] - first, 4, sub_D68CB);   /* vlna 84: komparator z asm */
   }
-  if ( a1[1] >= v2->maxFarms || a1[4] >= v2->population )
+  if ( a1[1] >= col->maxFarms || a1[4] >= col->population )
     *((_WORD *)a1 + 4) = -32767;
   else
-    *((_WORD *)a1 + 4) = sub_D682A(a1, (_DWORD *)((uint8_t*)colonies_192B18 + 361 * *a1 + 12 + 4 * a1[4]));
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE8 je epilog funkce */
+    *((_WORD *)a1 + 4) = sub_D682A(a1, &colonies_192B18[*a1].colonists[a1[4]]);
 }
 
 
@@ -3523,10 +3484,9 @@ void sub_D6AD4()
         v4 = v1[4];
         dword_1AA224 = v2;
         v17 = v3 - v4;
-        v18 = ((int)(intptr_t)v2) + 12;
         dword_1AA228 = (int)v1;
-        qsort(((int)(intptr_t)v2) + 12 + 4 * v4, v3 - v4, 4, sub_D68CB);   /* vlna 84: komparator z asm */
-        *((_WORD *)v1 + 4) = sub_D682A(v1, (_DWORD *)(4 * v1[4] + v18));
+        qsort(&v2->colonists[v4], v3 - v4, 4, sub_D68CB);   /* vlna 84: komparator z asm */
+        *((_WORD *)v1 + 4) = sub_D682A(v1, &v2->colonists[v1[4]]);
         v5 = v19;
         ++v0;
         v19 += 4;
@@ -3681,69 +3641,55 @@ void sub_D6ED4( int a1, int a2, int16_t *a3)
 
 
 //----- (000D6F67) --------------------------------------------------------
-unsigned int sub_D6F67(int a1, int16_t *a2)
+void sub_D6F67(int a1, int16_t *a2)
 {
-  int v2; // edx
-  int v3; // ebx
-  unsigned int result; // eax
-  int v5; // edx
+  int p;
+  int c;
 
-  v2 = numPlayers_199998;
-  v3 = 3753 * numPlayers_199998;
-  while ( v2 > 0 )
+  for ( p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    a1 = (uint8_t*)players_197F98;
-    v3 -= 3753;
-    --v2;
-    if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 40) != 100 )
+    if ( players_197F98[p].objective != 100 )
     {
-      ServiceAudioTick_FE8BE((uint8_t*)players_197F98, v2, v3, a2);
-      sub_D6ED4(v2, v3, a2);
+      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      sub_D6ED4(p, 0, a2);
     }
   }
-  ServiceAudioTick_FE8BE(0, v2, v3, a2);
-  result = (uint8_t *)&colonies_192B18[numColonies_199996];
-  while ( result > (uint8_t*)colonies_192B18 )
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  for ( c = numColonies_199996 - 1; c >= 0; --c )
   {
-    v5 = *(int16_t *)(result - 84);
-    result -= 361;
-    if ( v5 == -37 )
-      *(_WORD *)(result + 277) = -2;
+    if ( colonies_192B18[c].buildQueue[0] == -37 )
+      colonies_192B18[c].buildQueue[0] = -2;
   }
-  return result;
 }
 
 
 //----- (000D6FDA) --------------------------------------------------------
-unsigned int sub_D6FDA(int a1, int a2)
+void sub_D6FDA(int a1, int a2)
 {
-  int v4; // ebx
-  unsigned int result; // eax
-  int v6; // edx
+  type_ship *ship;
+  type_ship *best;
 
-  v4 = 0;
-  result = (uint8_t *)&ships_197F9C[numShips_199994];
-  while ( result > (uint8_t*)ships_197F9C )
+  /* the best free warship of the player without an officer gets the leader a2 */
+  best = NULL;
+  for ( ship = &ships_197F9C[numShips_199994]; ship > ships_197F9C; )
   {
-    v6 = *(char *)(result - 30);
-    result -= 129;
-    if ( v6 == a1
-      && *(char *)(result + 100) <= 2
-      && !*(_BYTE *)(result + 17)
-      && *(int16_t *)(result + 116) == -1
-      && (!v4
-       || *(_BYTE *)(v4 + 16) <= *(_BYTE *)(result + 16)
-       && *(_BYTE *)(v4 + 18) <= *(_BYTE *)(result + 18)
-       && *(_BYTE *)(v4 + 22) <= *(_BYTE *)(result + 22)
-       && *(_BYTE *)(v4 + 21) <= *(_BYTE *)(result + 21)
-       && *(_WORD *)(v4 + 114) < *(_WORD *)(result + 114)) )
+    --ship;
+    if ( ship->owner == a1
+      && (int8_t)ship->status <= 2
+      && !ship->design.type
+      && (int16_t)ship->officer == -1
+      && (!best
+       || best->design.size <= ship->design.size
+       && best->design.shield <= ship->design.shield
+       && best->design.armor <= ship->design.armor
+       && best->design.computer <= ship->design.computer
+       && best->crewExp < ship->crewExp) )
     {
-      v4 = result;
+      best = ship;
     }
   }
-  if ( v4 )
-    return sub_98C23(&players_197F98[a1], ((int)(intptr_t)leaders_1930DC) + 59 * a2, v4);
-  return result;
+  if ( best )
+    sub_98C23(&players_197F98[a1], ((int)(intptr_t)leaders_1930DC) + 59 * a2, (uint8_t *)best);
 }
 
 
