@@ -266,7 +266,7 @@ _DWORD *GetHelpEntryTitle_6FBEA(char *a1, int a2)
   MarkBlock_1112EC(mainPool_192ED4, 2000);
   v3 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 2000);
   (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1403);
-  strcpy(a1, (char *)LbxReloadNextRecords_126C37((int)v5, 0, (int)v3, a2, 1u, 1403) + 103);
+  strcpy(a1, (char *)LbxReloadNextRecords_126C37(v5, 0, (int)v3, a2, 1u, 1403) + 103);
   return ReleaseBlock_1113CC(mainPool_192ED4, 0);
 }
 

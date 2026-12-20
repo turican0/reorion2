@@ -17,12 +17,12 @@ _DWORD *LoadFirePoints_C6AF9()
     if ( v0 )
     {
       v1 = v0;
-      result = LbxReloadNextRecords_126C37((int)aFireptsLbx, 0, dword_1A0C60, v0, 1u, 784);
+      result = LbxReloadNextRecords_126C37(aFireptsLbx, 0, dword_1A0C60, v0, 1u, 784);
     }
     else
     {
       v1 = 0;
-      result = LbxReloadRecords_126BDD((int)aFireptsLbx, 0, dword_1A0C60, 0, 1u, 784);
+      result = LbxReloadRecords_126BDD(aFireptsLbx, 0, dword_1A0C60, 0, 1u, 784);
     }
     dword_1A0C40[v1] = (int)result;
     ++v0;
@@ -270,10 +270,10 @@ int sub_C6F51( int a1, int a2)
       v2 = sub_FEB40(a1) + 15;
     else
       v2 = a2 + 4;
-    dword_1A1130 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, v2, mainPool_192ED4);
+    dword_1A1130 = (int)LbxReloadNext_126B42(aMainpupsLbx, v2, mainPool_192ED4);
   }
   if ( !dword_1A1114 )
-    dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
+    dword_1A1114 = (int)LbxReloadNext_126B42(aMainpupsLbx, 0, mainPool_192ED4);
   return dword_1A1130;
 }
 
@@ -641,9 +641,9 @@ LABEL_14:
 void sub_C7965()
 {
   MarkBlock_1112EC(mainPool_192ED4, 48);
-  dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 48, mainPool_192ED4);
-  dword_1A1144 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 49, mainPool_192ED4);
-  dword_1A1148 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 50, mainPool_192ED4);
+  dword_1A113C = (int)LbxReloadNext_126B42(aMainpupsLbx, 48, mainPool_192ED4);
+  dword_1A1144 = (int)LbxReloadNext_126B42(aMainpupsLbx, 49, mainPool_192ED4);
+  dword_1A1148 = (int)LbxReloadNext_126B42(aMainpupsLbx, 50, mainPool_192ED4);
   dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
   sub_96CE5(mainPool_192ED4);
 }
@@ -653,9 +653,9 @@ void sub_C7965()
 void sub_C79F0()
 {
   MarkBlock_1112EC(mainPool_192ED4, 57);
-  dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 57, mainPool_192ED4);
-  dword_1A1144 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 58, mainPool_192ED4);
-  dword_1A1148 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 59, mainPool_192ED4);
+  dword_1A113C = (int)LbxReloadNext_126B42(aMainpupsLbx, 57, mainPool_192ED4);
+  dword_1A1144 = (int)LbxReloadNext_126B42(aMainpupsLbx, 58, mainPool_192ED4);
+  dword_1A1148 = (int)LbxReloadNext_126B42(aMainpupsLbx, 59, mainPool_192ED4);
   dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
   if ( !byte_1831C5 )
     sub_96CE5(mainPool_192ED4);
@@ -1005,7 +1005,7 @@ LABEL_11:
 void sub_C81C5()
 {
   MarkBlock_1112EC(mainPool_192ED4, 51);
-  dword_1A113C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 51, mainPool_192ED4);
+  dword_1A113C = (int)LbxReloadNext_126B42(aMainpupsLbx, 51, mainPool_192ED4);
   dword_1A1140 = (int)(intptr_t)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);   /* wave 184: C8204 jmp C79D8 */
   sub_96CE5(mainPool_192ED4);
 }
@@ -1032,7 +1032,7 @@ void sub_C8209( int a1, int a2)
   dword_1831B2 = 0;
   word_1831C6 = a2;
   MarkBlock_1112EC(mainPool_192ED4, 51);
-  v3 = LbxReloadNext_126B42((int)aMainpupsLbx, 51, mainPool_192ED4);
+  v3 = LbxReloadNext_126B42(aMainpupsLbx, 51, mainPool_192ED4);
   v4 = mainPool_192ED4;
   dword_1A113C = (int)v3;
   dword_1A1140 = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);
@@ -1067,8 +1067,8 @@ _DWORD *sub_C830E(int a1, int a2)
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, a2);
-  dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aMainpupsLbx, 1, mainPool_192ED4);
+  dword_1A1114 = (int)LbxReloadNext_126B42(aMainpupsLbx, 0, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aMainpupsLbx, 1, mainPool_192ED4);
   dword_1A1118 = (int)result;
   return result;
 }
@@ -1115,7 +1115,7 @@ void DrawScoutsArrive_C83C5()
   v8 = &stars_19306C[dword_19F82C];
   v0 = (char *)GetEString_CDF5C(456);
   v1 = sprintf(v10, v0, (char *)(intptr_t)((int)(intptr_t)v8));
-  LODWORD(v1) = LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
+  LODWORD(v1) = LbxCacheLoad_127C27(aBuffer0Lbx_6, 73, lbxCachePool_193174);
   WORD2(v1) = 320 - *(int16_t *)v1 / 2;
   LODWORD(v1) = *(int16_t *)((uint32_t)v1 + 2);
   popupX_1A123A = WORD2(v1);
@@ -1189,15 +1189,15 @@ void ShowScoutsArrive_C8556( int a1, int a2)
   v3 = (int16_t *)&v16;
   SetFontStyleShadow_120CCB(1, v15);
   MarkBlock_1112EC(mainPool_192ED4, (int)v15);
-  dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
-  v4 = LbxReloadNext_126B42((int)aMainpupsLbx, 1, mainPool_192ED4);
+  dword_1A1114 = (int)LbxReloadNext_126B42(aMainpupsLbx, 0, mainPool_192ED4);
+  v4 = LbxReloadNext_126B42(aMainpupsLbx, 1, mainPool_192ED4);
   dword_1A1130 = 0;
   dword_1A1114 = 0;
   dword_1A1118 = (int)v4;
   v5 = lbxCachePool_193174;
   byte_1831AE = a2;
   dword_1831B2 = 0;
-  v6 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
+  v6 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_6, 73, lbxCachePool_193174);
   OpenStarPopup_C702E(a1, v6);
   CopyOffToBack_124DEC();
   DeactivateAutoFunction_119281();
@@ -1279,7 +1279,7 @@ _DWORD *sub_C8771(int a1, int a2)
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, a2);
-  result = LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aMainpupsLbx, 0, mainPool_192ED4);
   dword_1A1114 = (int)result;
   return result;
 }
@@ -1320,7 +1320,7 @@ void DrawStarSystemPopup_C87DE()
   int v9; // [esp-4h] [ebp+7Ah]
   _BYTE v10[500]; // [esp+0h] [ebp+7Eh] BYREF
 
-  SetFontStyle_120BB5(4, (int)&unk_1831B7);
+  SetFontStyle_120BB5(4, &unk_1831B7);
   if ( redrawBackground_182ACA || word_19994C )
   {
     RedrawStoredScreen_C7F84();
@@ -1355,7 +1355,7 @@ LABEL_7:
     default:
       break;
   }
-  SetFontStyle_120BB5(1, (int)&unk_1831B7);
+  SetFontStyle_120BB5(1, &unk_1831B7);
   if ( byte_1831AE )
   {
     if ( byte_1831AE != 8 )
@@ -1622,13 +1622,13 @@ int StarSystemPopup_C8DB8( int a1, int a2)
   v12[1] = 0;
   SetFontStyleShadow_120CCB(1, v12);
   MarkBlock_1112EC(mainPool_192ED4, (int)v12);
-  dword_1A1114 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 0, mainPool_192ED4);
+  dword_1A1114 = (int)LbxReloadNext_126B42(aMainpupsLbx, 0, mainPool_192ED4);
   sub_C8D56(v2);
   dword_1A1130 = 0;
   dword_1A1114 = 0;
   v3 = lbxCachePool_193174;
   dword_1831B2 = 0;
-  v4 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
+  v4 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_6, 73, lbxCachePool_193174);
   OpenStarPopup_C702E(v2, v4);
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
@@ -1678,8 +1678,8 @@ int StarSystemPopup_C8DB8( int a1, int a2)
 void sub_C8F1C()
 {
   MarkBlock_1112EC(mainPool_192ED4, 2);
-  dword_1A1120 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 2, mainPool_192ED4);
-  dword_1A112C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 46, mainPool_192ED4);
+  dword_1A1120 = (int)LbxReloadNext_126B42(aMainpupsLbx, 2, mainPool_192ED4);
+  dword_1A112C = (int)LbxReloadNext_126B42(aMainpupsLbx, 46, mainPool_192ED4);
   sub_A3FE6(dword_19F82C);
 }
 
@@ -1807,7 +1807,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
   SetFontStyleShadow_120CCB(1, v12);
   sub_C8F1C();
   v3 = (int *)lbxCachePool_193174;
-  v4 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
+  v4 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_6, 73, lbxCachePool_193174);
   OpenStarPopup_C702E(v2, v4);
   DeactivateAutoFunction_119281();
   v5 = 1;
@@ -1853,8 +1853,8 @@ _DWORD *sub_C92C0()
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, 2);
-  dword_1A1134 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 2, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aMainpupsLbx, 47, mainPool_192ED4);
+  dword_1A1134 = (int)LbxReloadNext_126B42(aMainpupsLbx, 2, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aMainpupsLbx, 47, mainPool_192ED4);
   dword_1A1138 = (int)result;
   return result;
 }
@@ -2038,11 +2038,11 @@ int SelectFleetTarget_C9676( int a1, int a2)
   v12[1] = 0;
   SetFontStyleShadow_120CCB(1, v12);
   MarkBlock_1112EC(mainPool_192ED4, 2);
-  dword_1A1134 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 2, mainPool_192ED4);
-  v3 = LbxReloadNext_126B42((int)aMainpupsLbx, 47, mainPool_192ED4);
+  dword_1A1134 = (int)LbxReloadNext_126B42(aMainpupsLbx, 2, mainPool_192ED4);
+  v3 = LbxReloadNext_126B42(aMainpupsLbx, 47, mainPool_192ED4);
   v4 = (int *)lbxCachePool_193174;
   dword_1A1138 = (int)v3;
-  v5 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_6, 73, lbxCachePool_193174);
+  v5 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_6, 73, lbxCachePool_193174);
   OpenStarPopup_C702E(v2, v5);
   DeactivateAutoFunction_119281();
   v6 = 1;
@@ -2189,11 +2189,11 @@ _DWORD *LoadSliderPopupGraphics_C99DB()
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, 52);
-  dword_1A114C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 52, mainPool_192ED4);
-  dword_1A119C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 74, mainPool_192ED4);
-  dword_1A1198 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 75, mainPool_192ED4);
-  dword_1A11A0 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 76, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aMainpupsLbx, 77, mainPool_192ED4);
+  dword_1A114C = (int)LbxReloadNext_126B42(aMainpupsLbx, 52, mainPool_192ED4);
+  dword_1A119C = (int)LbxReloadNext_126B42(aMainpupsLbx, 74, mainPool_192ED4);
+  dword_1A1198 = (int)LbxReloadNext_126B42(aMainpupsLbx, 75, mainPool_192ED4);
+  dword_1A11A0 = (int)LbxReloadNext_126B42(aMainpupsLbx, 76, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aMainpupsLbx, 77, mainPool_192ED4);
   dword_1A1124 = (int)result;
   return result;
 }
@@ -2932,20 +2932,20 @@ char sub_CAB7F( int a1)
 char LoadOrbitalAttackGraphics_CAC18()
 {
   MarkBlock_1112EC(mainPool_192ED4, 53);
-  dword_1A1158 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 53, mainPool_192ED4);
-  dword_1A1150 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 54, mainPool_192ED4);
-  dword_1A1154 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 55, mainPool_192ED4);
-  dword_1A115C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 60, mainPool_192ED4);
-  dword_1A1120 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 78, mainPool_192ED4);
-  dword_1A1160 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 79, mainPool_192ED4);
-  dword_1A1164 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 80, mainPool_192ED4);
-  dword_1A1168 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 81, mainPool_192ED4);
-  dword_1A1138 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 82, mainPool_192ED4);
-  dword_1A116C = (int)LbxReloadNext_126B42((int)aColony2Lbx, 46, mainPool_192ED4);
-  dword_1A1170 = (int)LbxReloadNext_126B42((int)aColony2Lbx, 47, mainPool_192ED4);
-  dword_1A1174 = (int)LbxReloadNext_126B42((int)aColony2Lbx, 48, mainPool_192ED4);
-  dword_1A1178 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 61, mainPool_192ED4);
-  dword_1A117C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 73, mainPool_192ED4);
+  dword_1A1158 = (int)LbxReloadNext_126B42(aMainpupsLbx, 53, mainPool_192ED4);
+  dword_1A1150 = (int)LbxReloadNext_126B42(aMainpupsLbx, 54, mainPool_192ED4);
+  dword_1A1154 = (int)LbxReloadNext_126B42(aMainpupsLbx, 55, mainPool_192ED4);
+  dword_1A115C = (int)LbxReloadNext_126B42(aMainpupsLbx, 60, mainPool_192ED4);
+  dword_1A1120 = (int)LbxReloadNext_126B42(aMainpupsLbx, 78, mainPool_192ED4);
+  dword_1A1160 = (int)LbxReloadNext_126B42(aMainpupsLbx, 79, mainPool_192ED4);
+  dword_1A1164 = (int)LbxReloadNext_126B42(aMainpupsLbx, 80, mainPool_192ED4);
+  dword_1A1168 = (int)LbxReloadNext_126B42(aMainpupsLbx, 81, mainPool_192ED4);
+  dword_1A1138 = (int)LbxReloadNext_126B42(aMainpupsLbx, 82, mainPool_192ED4);
+  dword_1A116C = (int)LbxReloadNext_126B42(aColony2Lbx, 46, mainPool_192ED4);
+  dword_1A1170 = (int)LbxReloadNext_126B42(aColony2Lbx, 47, mainPool_192ED4);
+  dword_1A1174 = (int)LbxReloadNext_126B42(aColony2Lbx, 48, mainPool_192ED4);
+  dword_1A1178 = (int)LbxReloadNext_126B42(aMainpupsLbx, 61, mainPool_192ED4);
+  dword_1A117C = (int)LbxReloadNext_126B42(aMainpupsLbx, 73, mainPool_192ED4);
   return sub_CAB7F(*(_WORD *)dword_1A11AC);
 }
 
@@ -3655,14 +3655,14 @@ _DWORD *sub_CBEBB()
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, 62);
-  dword_1A1180 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 62, mainPool_192ED4);
-  dword_1A1184 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 63, mainPool_192ED4);
-  dword_1A1188 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 64, mainPool_192ED4);
-  dword_1A118C = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 65, mainPool_192ED4);
-  dword_1A1190 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 66, mainPool_192ED4);
-  dword_1A1194 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 67, mainPool_192ED4);
-  dword_1A11A0 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 68, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aMainpupsLbx, 69, mainPool_192ED4);
+  dword_1A1180 = (int)LbxReloadNext_126B42(aMainpupsLbx, 62, mainPool_192ED4);
+  dword_1A1184 = (int)LbxReloadNext_126B42(aMainpupsLbx, 63, mainPool_192ED4);
+  dword_1A1188 = (int)LbxReloadNext_126B42(aMainpupsLbx, 64, mainPool_192ED4);
+  dword_1A118C = (int)LbxReloadNext_126B42(aMainpupsLbx, 65, mainPool_192ED4);
+  dword_1A1190 = (int)LbxReloadNext_126B42(aMainpupsLbx, 66, mainPool_192ED4);
+  dword_1A1194 = (int)LbxReloadNext_126B42(aMainpupsLbx, 67, mainPool_192ED4);
+  dword_1A11A0 = (int)LbxReloadNext_126B42(aMainpupsLbx, 68, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aMainpupsLbx, 69, mainPool_192ED4);
   dword_1A11A4 = (int)result;
   return result;
 }
@@ -3842,9 +3842,9 @@ void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4)
 int sub_CC359()
 {
   MarkBlock_1112EC(mainPool_192ED4, 70);
-  dword_1A1124 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 70, mainPool_192ED4);
-  dword_1A11A0 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 71, mainPool_192ED4);
-  dword_1A11A8 = (int)LbxReloadNext_126B42((int)aMainpupsLbx, 72, mainPool_192ED4);
+  dword_1A1124 = (int)LbxReloadNext_126B42(aMainpupsLbx, 70, mainPool_192ED4);
+  dword_1A11A0 = (int)LbxReloadNext_126B42(aMainpupsLbx, 71, mainPool_192ED4);
+  dword_1A11A8 = (int)LbxReloadNext_126B42(aMainpupsLbx, 72, mainPool_192ED4);
   return LoadStarPictures_BB91D();
 }
 
@@ -4160,7 +4160,7 @@ int NewGameScreen_CCA1C()
     v3 = mainPool_192ED4;
     ++v2;
     v4 = (int16_t)++v1;
-    v5 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)v1, mainPool_192ED4);
+    v5 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v1, mainPool_192ED4);
     dword_1A132C[v2] = (int)v5;
   }
   while ( v1 < 3 );
@@ -4173,7 +4173,7 @@ int NewGameScreen_CCA1C()
   {
     v9 = (int16_t)v38;
     v10 = mainPool_192ED4;
-    v11 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)v38, mainPool_192ED4);
+    v11 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v38, mainPool_192ED4);
     ++v8;
     ++v7;
     ++v38;
@@ -4189,7 +4189,7 @@ int NewGameScreen_CCA1C()
   {
     v15 = (int16_t)v37;
     v16 = mainPool_192ED4;
-    v17 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)v37, mainPool_192ED4);
+    v17 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v37, mainPool_192ED4);
     ++v14;
     ++v13;
     ++v37;
@@ -4208,7 +4208,7 @@ int NewGameScreen_CCA1C()
   {
     v21 = (int16_t)v36;
     v22 = mainPool_192ED4;
-    v23 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)v36, mainPool_192ED4);
+    v23 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v36, mainPool_192ED4);
     ++v20;
     ++v19;
     ++v36;
@@ -4227,7 +4227,7 @@ int NewGameScreen_CCA1C()
   {
     v27 = (int16_t)v35;
     v28 = mainPool_192ED4;
-    v29 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)v35, mainPool_192ED4);
+    v29 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v35, mainPool_192ED4);
     ++v26;
     ++v25;
     ++v35;
@@ -4239,16 +4239,16 @@ int NewGameScreen_CCA1C()
   while ( v25 < (g_orion150 ? 4 : 3) );   /* 1.50 CCB4C: 4 */
   ServiceAudioTick_FE8BE((int)v29, v27, v28, (int16_t *)(v26 * 4));
   v30 = v25 + v24;
-  dword_1A12C0 = (int)LbxReloadNext_126B42((int)aNewgameLbx, v30, mainPool_192ED4);
-  dword_1A12BC = (int)LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)(v30 + 1), mainPool_192ED4);
-  dword_1A12C4 = (int)LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)(v30 + 2), mainPool_192ED4);
-  dword_1A12C8 = (int)LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)(v30 + 3), mainPool_192ED4);
-  dword_1A12CC = (int)LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)(v30 + 4), mainPool_192ED4);
-  v31 = LbxReloadNext_126B42((int)aNewgameLbx, (int16_t)(v30 + 5), mainPool_192ED4);
+  dword_1A12C0 = (int)LbxReloadNext_126B42(aNewgameLbx, v30, mainPool_192ED4);
+  dword_1A12BC = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 1), mainPool_192ED4);
+  dword_1A12C4 = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 2), mainPool_192ED4);
+  dword_1A12C8 = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 3), mainPool_192ED4);
+  dword_1A12CC = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 4), mainPool_192ED4);
+  v31 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 5), mainPool_192ED4);
   v32 = mainPool_192ED4;
   dword_1A12D4[0] = (int)v31;
   v33 = (int16_t)(v30 + 6);
-  dword_1A12D0 = (int)LbxReloadNext_126B42((int)aNewgameLbx, v33, mainPool_192ED4);
+  dword_1A12D0 = (int)LbxReloadNext_126B42(aNewgameLbx, v33, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_1A12D0, v33, v32, (int16_t *)(v26 * 4));
   return DrawNewGameScreen_CC81C();
 }
@@ -4687,11 +4687,11 @@ _DWORD *sub_CD8E5()
 {
   _DWORD *result; // eax
 
-  dword_1831DC = (int)LbxReloadNext_126B42((int)aColpupsLbx, 0, mainPool_192ED4);
-  dword_1831E0 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 12, mainPool_192ED4);
-  dword_1831E4 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 13, mainPool_192ED4);
-  dword_1831E8 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 14, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aColpupsLbx, 15, mainPool_192ED4);
+  dword_1831DC = (int)LbxReloadNext_126B42(aColpupsLbx, 0, mainPool_192ED4);
+  dword_1831E0 = (int)LbxReloadNext_126B42(aColpupsLbx, 12, mainPool_192ED4);
+  dword_1831E4 = (int)LbxReloadNext_126B42(aColpupsLbx, 13, mainPool_192ED4);
+  dword_1831E8 = (int)LbxReloadNext_126B42(aColpupsLbx, 14, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColpupsLbx, 15, mainPool_192ED4);
   dword_1831EC = (int)result;
   return result;
 }

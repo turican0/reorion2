@@ -130,7 +130,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
     }
   }
   SetFontEffectColors_120DED(0, 248);
-  SetFontStyleOutline_120D79(4, (int)&unk_180DCC);
+  SetFontStyleOutline_120D79(4, &unk_180DCC);
   if ( diplomacyMessageId_19AA40 != word_19AA36 )
   {
     if ( diplomacyMessageId_19AA40 < 1000 )
@@ -211,7 +211,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
       if ( v10 != 1 )
       {
         SetFontEffectColors_120DED(248, 248);
-        SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
+        SetFontStyleShadow_120CCB(4, &unk_180DCC);
         v8 = (int)v13;
         sprintf(v13, "%s sez: %s", (char *)((uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 1), byte_19A550);
         v9 = 29;
@@ -284,7 +284,7 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
       AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
       sub_117174(1);
       SetFontEffectColors_120DED(0, 248);
-      SetFontStyleOutline_120D79(4, (int)&unk_180DCC);
+      SetFontStyleOutline_120D79(4, &unk_180DCC);
       SetFontColors2_120EB9((int)&unk_180DD4);
       SetFontColors3_120F07((int)&unk_180DDC);
       SetFontLineSpacing_120E24(4);
@@ -437,7 +437,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
       }
       while ( v3 < 9 );
       SetFontEffectColors_120DED(0, 248);
-      SetFontStyleOutline_120D79(4, (int)&unk_180DCC);
+      SetFontStyleOutline_120D79(4, &unk_180DCC);
       SetFontColors2_120EB9((int)&unk_180DD4);
       SetFontColors3_120F07((int)&unk_180DDC);
       SetFontLineSpacing_120E24(4);
@@ -745,7 +745,7 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
     strcpy(v6, v5);
   }
   while ( v4 < 7 );
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -871,7 +871,7 @@ void BreakTreatyMenu_180D4( int a1, int a2)
     v7 = v11;
   }
   while ( v4 < 7 );
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -1384,7 +1384,7 @@ void sub_18B79(int a1, int a2)
   sub_117174(1);
   for ( i = 0; i < 11; ++i )
     strcpy(&byte_19A744[50 * i], (char *)dword_19A1BC[i]);
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -1499,7 +1499,7 @@ void sub_194C5(int a1, int a2)
   sub_117174(1);
   for ( i = 0; i < 7; ++i )
     strcpy(&byte_19A744[50 * i], (char *)dword_19A22C[i]);
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -1744,7 +1744,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
     v11 = (int)v15;
   }
   while ( v8 < 3 );
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -1867,7 +1867,7 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
     --v13;
   }
   byte_19A744[v9] = v10;
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -1903,7 +1903,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
   ClearFields_11C2F0();
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -2035,7 +2035,7 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   ClearFields_11C2F0();
   AssignAutoFunction_1191CA((int)DrawChooseSystemOffer_1A42D, 2);
   sub_117174(1);
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -2208,7 +2208,7 @@ LABEL_14:
   AssignAutoFunction_1191CA((int)DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
   v23 = 1;
-  SetFontStyle_120BB5(4, (int)&unk_180DCC);
+  SetFontStyle_120BB5(4, &unk_180DCC);
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
@@ -3054,7 +3054,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   int v35; // eax
 
   dword_19A2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
-  v2 = LbxReloadNext_126B42((int)aDiplomatLbx_0, players_197F98[(int16_t)a1].picture, mainPool_192ED4);
+  v2 = LbxReloadNext_126B42(aDiplomatLbx_0, players_197F98[(int16_t)a1].picture, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A2D0);
   DrawPictureToBitmap_12F578(dword_19A2D0, (int)v2);
@@ -3066,11 +3066,11 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   Fill_128C32(0, 0, 639, 479, 0);
   sub_12E1E0(0, 0, (int16_t *)dword_19A2D0, 0);
   v3 = 0;
-  dword_19A2B4 = (int)LbxReloadNext_126B42((int)aDipstarsLbx, 0, mainPool_192ED4);
+  dword_19A2B4 = (int)LbxReloadNext_126B42(aDipstarsLbx, 0, mainPool_192ED4);
   do
   {
     v4 = mainPool_192ED4;
-    v5 = LbxReloadNext_126B42((int)aDipstarsLbx, (int16_t)(v3 + 1), mainPool_192ED4);
+    v5 = LbxReloadNext_126B42(aDipstarsLbx, (int16_t)(v3 + 1), mainPool_192ED4);
     v6 = (int16_t)v3++;
     dword_1932E0[v6] = (int)v5;
   }
@@ -3543,11 +3543,11 @@ void DrawStarSystemChoice_1C7E8(int a1, int a2, int a3, int a4, int a5)
 {
   DrawDiplomacyScreen_16F00(a1, a2, a4, a3);
   sub_1C873(a5);
-  SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
+  SetFontStyleShadow_120CCB(4, &unk_180DCC);
   Print_1212B3(10, 117, dword_19A2BC);
   if ( word_19AA34 == 1000 )
   {
-    SetFontStyleShadow_120CCB(4, (int)&unk_180DD4);
+    SetFontStyleShadow_120CCB(4, &unk_180DD4);
     word_19AA34 = -1;
   }
   Print_1212B3(18, 141, dword_19A2A4);
@@ -3599,7 +3599,7 @@ void sub_1C8D9( int a1, int a2)
   strcpy(v11, (char *)dword_19A2C8);
   if ( !CanGiveStarSystem_E4A09(a1, (uint8_t)byte_19AA63, (uint8_t)byte_19AA64) )
   {
-    SetFontStyleShadow_120CCB(4, (int)&unk_180DDC);
+    SetFontStyleShadow_120CCB(4, &unk_180DDC);
     v13 = 1;
     /* vlna 73: puvodne `v10 = v11; v4 = (char *)&v10 + 3;` -
        v asm lezi v10 tesne pred bufferem v11, takze &v10+4 je
@@ -4604,7 +4604,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
           a1 = v32;
         }
         while ( v9 < 11 );
-        SetFontStyle_120BB5(4, (int)&unk_180DCC);
+        SetFontStyle_120BB5(4, &unk_180DCC);
         SetFontColors2_120EB9((int)&unk_180DD4);
         SetFontColors3_120F07((int)&unk_180DDC);
         SetFontLineSpacing_120E24(4);
@@ -5092,7 +5092,7 @@ char sub_1EF5B( int a1, int a2, int a3, int a4)
     SetDiplomacyScreenHelp_1FD06(694);
     ClearFields_11C2F0();
     byte_19AA69 = 1;
-    SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
+    SetFontStyleShadow_120CCB(4, &unk_180DCC);
     byte_19A4EC = byte_178A64;
     byte_1B071C[0] = byte_178A64;
     word_19AA50 = AddHiddenField_11438B(0, 0, 639, 479, &byte_178A64, 0);
@@ -5125,7 +5125,7 @@ int sub_1F0BC(int a1, int a2, int a3, int a4)
   int v6; // ebx
 
   DrawDiplomacyScreen_16F00(a1, a2, a3, a4);
-  SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
+  SetFontStyleShadow_120CCB(4, &unk_180DCC);
   if ( byte_19AA69 )
   {
     v4 = 117;
@@ -5720,7 +5720,7 @@ char sub_200C3(int16_t *a1, int a2, int a3, int a4)
     if ( byte_19AA69 == 1 )
     {
       CallAutoFunction_1192D1();
-      SetFontStyleShadow_120CCB(4, (int)&unk_180DCC);
+      SetFontStyleShadow_120CCB(4, &unk_180DCC);
       Print_1212B3(10, 117, dword_19A2B0);
       a4 = (int16_t)(word_19AA5C + word_19AA58 - 1);
       v7 = word_19AA58;

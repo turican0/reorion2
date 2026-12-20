@@ -9,10 +9,10 @@ _DWORD *LoadHumanPlayersGraphics_625CA()
   _DWORD *result; // eax
 
   dword_19B87C = (int)LbxReload_126AFD((int)off_17CF22, 0, mainPool_192ED4);
-  dword_19B874 = (int)LbxReloadNext_126B42((int)off_17CF22, 11, mainPool_192ED4);
-  dword_19B878 = (int)LbxReloadNext_126B42((int)off_17CF22, 12, mainPool_192ED4);
-  dword_19B86C = (int)LbxReloadNext_126B42((int)off_17CF22, 13, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)off_17CF22, 14, mainPool_192ED4);
+  dword_19B874 = (int)LbxReloadNext_126B42(off_17CF22, 11, mainPool_192ED4);
+  dword_19B878 = (int)LbxReloadNext_126B42(off_17CF22, 12, mainPool_192ED4);
+  dword_19B86C = (int)LbxReloadNext_126B42(off_17CF22, 13, mainPool_192ED4);
+  result = LbxReloadNext_126B42(off_17CF22, 14, mainPool_192ED4);
   dword_19B870 = (int)result;
   return result;
 }

@@ -128,7 +128,7 @@ void DrawShipDetails_7670E( int a1)
       v3 = 109;
     }
     GetHelpLbxName_A6547(v65);
-    v4 = LbxReloadNextRecords_126C37((int)v65, 0, (int)v2, v3, 1u, 1403);
+    v4 = LbxReloadNextRecords_126C37(v65, 0, (int)v2, v3, 1u, 1403);
     byte_199F34 = 114;
     CopyColorRamp_8F6F8(3u, 111, 116, v67);
     SetFontStyle_120BB5(3, v67);
@@ -139,11 +139,11 @@ void DrawShipDetails_7670E( int a1)
   else
   {
     v87 = sub_759D9(v71);
-    SetFontStyle_120BB5(3, (int)byte_182078);
+    SetFontStyle_120BB5(3, byte_182078);
     Print_1212B3(18, 287, (uint8_t*)&ships_197F9C[v72]);
-    SetFontStyle_120BB5(2, (int)byte_182078);
+    SetFontStyle_120BB5(2, byte_182078);
     v6 = GetFontHeight_122259();
-    SetFontStyle_120BB5(2, (int)byte_182078);
+    SetFontStyle_120BB5(2, byte_182078);
     SetFontCharSpacing_120E8C(1);
     v57 = (int16_t)ships_197F9C[v72].crewExp;
     v7 = sub_753F2(v71);
@@ -245,7 +245,7 @@ void DrawShipDetails_7670E( int a1)
           LOWORD(v28) = v32;
         }
         Print_1212B3(v28, SWORD2(v28), v30);
-        SetFontStyle_120BB5(2, (int)byte_182078);
+        SetFontStyle_120BB5(2, byte_182078);
       }
     }
     v33 = GetFontHeight_122259();
@@ -260,7 +260,7 @@ void DrawShipDetails_7670E( int a1)
     Print_1212B3(v39 + 155, v38, v40);
     v41 = GetFontHeight_122259() + 1 + v35;
     v79 = 0;
-    SetFontStyle_120BB5(1, (int)byte_182078);
+    SetFontStyle_120BB5(1, byte_182078);
     v81 = 0;
     SetFontCharSpacing_120E8C(1);
     v42 = 0;
@@ -628,9 +628,9 @@ int16_t ShowWarningDialog_7743A(int a1)
   _BYTE v15[4]; // [esp+14h] [ebp-4h] BYREF
 
   sub_77961();
-  SetFontStyle_120BB5(4, (int)&unk_182098);
+  SetFontStyle_120BB5(4, &unk_182098);
   SetFontLineSpacing_120E24(18);
-  dword_19BEDC[0] = LbxCacheLoad_127C27((int)aWarningLbx, 0, lbxCachePool_193174);
+  dword_19BEDC[0] = LbxCacheLoad_127C27(aWarningLbx, 0, lbxCachePool_193174);
   RemapPicture_133C9C(dword_19BEDC[0], 191);
   v1 = GetPictureBufferSize_12DAA4(331, 191);
   dword_19BED4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v1);
@@ -651,7 +651,7 @@ int16_t ShowWarningDialog_7743A(int a1)
   qmemcpy(v12, BuildColorRamp_8E5C5(v2, v15[0], v14[0]), sizeof(v12));
   sub_120940(v13, (int)v12);
   SetFontLineSpacing_120E24(18);
-  dword_19BEDC[0] = LbxCacheLoad_127C27((int)aWarningLbx, 0, lbxCachePool_193174);
+  dword_19BEDC[0] = LbxCacheLoad_127C27(aWarningLbx, 0, lbxCachePool_193174);
   sub_12B7E1(154, word_19BF06, (_WORD *)dword_19BEDC[0]);
   sub_77A74(0xD0u, 232, 226, a1, 0);
   CopyOffToBack_124DEC();
@@ -704,7 +704,7 @@ int ConfirmDialog_77658(int a1)
   v1 = 0;
   while ( 1 )
   {
-    dword_19BEDC[v1] = LbxCacheLoad_127C27((int)aConfirmLbx, v1, lbxCachePool_193174);
+    dword_19BEDC[v1] = LbxCacheLoad_127C27(aConfirmLbx, v1, lbxCachePool_193174);
     if ( !v1 )
       RemapPicture_133C9C(dword_19BEDC[0], 0);
     if ( ++v1 >= 3 )
@@ -714,7 +714,7 @@ int ConfirmDialog_77658(int a1)
       for ( i = 0; i < 3; ++i )
       {
         v3 = i;
-        v4 = LbxCacheLoad_127C27((int)aConfirmLbx, i, lbxCachePool_193174);
+        v4 = LbxCacheLoad_127C27(aConfirmLbx, i, lbxCachePool_193174);
         dword_19BEDC[v3] = v4;
       }
       v14 = 4;

@@ -7569,22 +7569,14 @@ void ExitWithMessage_126487(char *a1, int a2);   /* vlna 105: skutecny prototyp 
 _DWORD *LbxLoad_126ABD(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *LbxReload_126AFD(int a1, int a2, int a3);
 _DWORD *LbxReload_126AFD(int a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxReloadNext_126B42(int a1, int a2, int a3);
-_DWORD *LbxReloadNext_126B42(int a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxReloadRecords_126BDD(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);
-_DWORD *LbxReloadRecords_126BDD(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxReloadNextRecords_126C37(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);
-_DWORD *LbxReloadNextRecords_126C37(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxLoadRecordsTo_126C91(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);
-_DWORD *LbxLoadRecordsTo_126C91(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *LbxLoadEntry_126CEB(int a1, int a2, int a3, int a4);
-_DWORD *LbxLoadEntry_126CEB(int a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *sub_126F3B(int a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7);
-_DWORD *sub_126F3B(int a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_127233(int a1, int a2, int a3, int a4);
-extern int sub_127233();
-// plna signatura: void LbxError_1273DC(int a1, unsigned int a2, int a3, int a4);
-extern void LbxError_1273DC();
+_DWORD *LbxReloadNext_126B42(const char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxLoadEntry_126CEB(const char *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *sub_126F3B(const char *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_127233(const char *a1, int a2, int a3, int a4);
+void LbxError_1273DC(const char *a1, unsigned int a2, int a3, int a4);
 // plna signatura: int sub_127593(int a1);
 extern int sub_127593();
 // plna signatura: int sub_12760B(char *a1);
@@ -7612,10 +7604,8 @@ extern int sub_1278A3();
 extern int sub_127969();
 // plna signatura: _DWORD *sub_1279AF(int a1, int a2);
 _DWORD *sub_1279AF(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int LbxCacheLoad_127C27(int a1, int a2, int a3);
-extern int LbxCacheLoad_127C27();
-// plna signatura: _DWORD *sub_12816C(int a1, int a2, int a3, int *a4);
-_DWORD *sub_12816C(int a1, int a2, int a3, int *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int LbxCacheLoad_127C27(const char *a1, int a2, int a3);
+_DWORD *sub_12816C(const char *a1, int a2, int a3, int *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5);
 int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1286BB(int *a1, _DWORD *a2);

@@ -1268,7 +1268,7 @@ LABEL_11:
         {
           SetFontStyle_120BB5(4, v38);
           v33 = (int16_t *)dword_19C2E4;
-          v9 = GetStringWidth_12066F((int)byte_19C2F4);
+          v9 = GetStringWidth_12066F(byte_19C2F4);
           v10 = (int16_t)(2 * numStars_19999A);
           v11 = sub_8EFE1(4u, &word_19C2F0, v10, v38, (int)v37, (640 - v9) / 2, 215, byte_19C2F4, v33, 0);
           TogglePagesWithAudio_1077D(v11, (int)&word_19C2F0, v10, v7);
@@ -1527,7 +1527,7 @@ void LoadNData_8D687(int a1)
   v3 = 0;
   do
   {
-    v0 = LbxReloadNextRecords_126C37((int)aNdataLbx, 0, mainPool_192ED4, (int16_t)v3, 1u, 5);
+    v0 = LbxReloadNextRecords_126C37(aNdataLbx, 0, mainPool_192ED4, (int16_t)v3, 1u, 5);
     v1 = (void *)(5 * (int16_t)v3++ + v2);
     qmemcpy(v1, v0, 5u);
   }
@@ -1759,7 +1759,7 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
           }
           else
           {
-            pSpr = LbxReloadNext_126B42((int)aStarbgLbx_0, (int16_t)a3, dword_192EF0);
+            pSpr = LbxReloadNext_126B42(aStarbgLbx_0, (int16_t)a3, dword_192EF0);
             v4 = v6 + 4 * v5;
           }
           a1 = (int)(intptr_t)pSpr;
@@ -1995,7 +1995,7 @@ LABEL_2:
   ServiceAudioTick_FE8BE(v33, 0, 6120, v26);
   v34 = mainPool_192ED4;
   HIDWORD(v35) = 3316;
-  dword_19C2C0 = (int)LbxReloadRecords_126BDD((int)aStarnameLbx_0, 1, mainPool_192ED4, 0, 0x33Du, 15);
+  dword_19C2C0 = (int)LbxReloadRecords_126BDD(aStarnameLbx_0, 1, mainPool_192ED4, 0, 0x33Du, 15);
   ServiceAudioTick_FE8BE(dword_19C2C0, 3316, v34, v26);
   dword_19C2BC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3316);
   ServiceAudioTick_FE8BE(dword_19C2BC, 3316, v34, v26);
@@ -2014,7 +2014,7 @@ LABEL_2:
       FadeIn_C5C44();
     LODWORD(v35) = SetPageBack_124D7A();
     ServiceAudioTick_FE8BE(v35, SHIDWORD(v35), v34, v26);
-    v36 = LbxCacheLoad_127C27((int)aRaceoptLbx_2, 0, lbxCachePool_193174);
+    v36 = LbxCacheLoad_127C27(aRaceoptLbx_2, 0, lbxCachePool_193174);
     v37 = FlicDraw_12A478(0, 0, v36);
     ServiceAudioTick_FE8BE(v37, 0, v36, v26);
     CopyBackToOff_124E36();
@@ -2105,7 +2105,7 @@ LABEL_13:
       {
         SetFontStyle_120BB5(4, (int)&a19 + 2);
         v66 = (int16_t *)dword_19C2E4;
-        v45 = GetStringWidth_12066F((int)byte_19C2F4);
+        v45 = GetStringWidth_12066F(byte_19C2F4);
         v28 = &word_19C2F0;
         v46 = (int16_t)(2 * numStars_19999A);
         v47 = sub_8EFE1(
@@ -2151,7 +2151,7 @@ LABEL_13:
         {
           SetFontStyle_120BB5(4, (int)&a19 + 2);
           v67 = (int16_t *)dword_19C2E4;
-          v52 = GetStringWidth_12066F((int)byte_19C2F4);
+          v52 = GetStringWidth_12066F(byte_19C2F4);
           v53 = (int16_t)(2 * numStars_19999A);
           v54 = sub_8EFE1(
                   4u,

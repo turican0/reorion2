@@ -144,7 +144,7 @@ void DrawCouncilScreen_15421()
   v20 = 0;
   SetFontEffectColors_120DED(0, 0);
   v17 = 30;
-  SetFontStyleOutline_120D79(2, (int)&unk_180CBC);
+  SetFontStyleOutline_120D79(2, &unk_180CBC);
   do
   {
     v0 = (int16_t)v20;
@@ -203,7 +203,7 @@ void DrawCouncilScreen_15421()
     v18 += 205;
   }
   SetFontEffectColors_120DED(0, 0);
-  SetFontStyleOutline_120D79(4, (int)&unk_180CBC);
+  SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
   PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, dword_19A0C4, 550)), dword_19A0C4, 550);
   v13 = PlayMusic_24677(119, -1, 1);
@@ -242,7 +242,7 @@ void CouncilSession_156D4(int a1)
   int v26 = 0; // eax
 
   dword_19A0C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
-  v1 = LbxReloadNext_126B42((int)aCouncilLbx, 0, mainPool_192ED4);
+  v1 = LbxReloadNext_126B42(aCouncilLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A0C0);
   DrawPictureToBitmap_12F578(dword_19A0C0, (int)v1);
@@ -358,24 +358,24 @@ void CouncilSession_156D4(int a1)
     v13 = jj + v20 + 80;
     v21 = jj + v20 + 2;
     if ( (_WORD)jj )
-      v22 = LbxReloadNext_126B42((int)aCouncilLbx_0, v21, mainPool_192ED4);
+      v22 = LbxReloadNext_126B42(aCouncilLbx_0, v21, mainPool_192ED4);
     else
       v22 = LbxReload_126AFD((int)aCouncilLbx_0, v21, mainPool_192ED4);
     ii = mainPool_192ED4;
     v16 = (int16_t)v13;
     dword_19A060[(int16_t)jj] = (int)v22;
-    v15 = (int)LbxReloadNext_126B42((int)aCouncilLbx_0, (int16_t)v13, ii);
+    v15 = (int)LbxReloadNext_126B42(aCouncilLbx_0, (int16_t)v13, ii);
     dword_19A080[(int16_t)jj] = v15;
   }
   ServiceAudioTick_FE8BE(v15, v16, ii, (int16_t *)v13);
   dword_19A058[0] = (int)LbxReloadNext_126B42(
-                           (int)aCouncilLbx_0,
+                           aCouncilLbx_0,
                            (int16_t)(2
                                    * players_197F98[(uint8_t)byte_19A0D8[0]].picture
                                    + 158),
                            mainPool_192ED4);
   dword_19A05C = (int)LbxReloadNext_126B42(
-                        (int)aCouncilLbx_0,
+                        aCouncilLbx_0,
                         (int16_t)(2 * players_197F98[(uint8_t)byte_19A0D9].picture + 159),
                         mainPool_192ED4);
   dword_19A0B8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
@@ -743,7 +743,7 @@ void CouncilVoteDialog_1633C()
   }
   while ( (int16_t)v5 < 4 );
   SetFontEffectColors_120DED(0, 0);
-  SetFontStyle_120BB5(4, (int)&unk_180CBC);
+  SetFontStyle_120BB5(4, &unk_180CBC);
   SetFontColors2_120EB9((int)&unk_180CC4);
   SetFontLineSpacing_120E24(4);
   *(_BYTE *)dword_19A0C4 = byte_178A24;
@@ -800,7 +800,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
   {
     *(_BYTE *)dword_19A0C4 = byte_178A24;
     SetFontEffectColors_120DED(0, 0);
-    SetFontStyle_120BB5(4, (int)&unk_180CBC);
+    SetFontStyle_120BB5(4, &unk_180CBC);
     SetFontColors2_120EB9((int)&unk_180CC4);
     SetFontLineSpacing_120E24(4);
     LoadLbxMessage_249F9(aJimtextLbx, 26, v8, 25);
@@ -1031,7 +1031,7 @@ void DrawCouncilRulingScreen_16AD2(int16_t *a1)
       FlicDraw_12A478(v3[i], v4[i], dword_19A080[i]);
   }
   SetFontEffectColors_120DED(0, 0);
-  SetFontStyleOutline_120D79(4, (int)&unk_180CBC);
+  SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
   PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, dword_19A0C4, 550)), dword_19A0C4, 550);
   v2 = PlayMusic_24677(119, -1, 1);
@@ -1048,7 +1048,7 @@ _DWORD *GetRandomCouncilMessage_16BFC()
     v0 = Random_1247A0(0xEu) - 1;
   while ( byte_19A0A0[v0] != -1 );
   byte_19A0A0[v0] = v0;
-  return LbxLoadRecordsTo_126C91((int)aCouncmsgLbx, (int16_t)(14 * (uint8_t)language_199CAE + v0), dword_19A0C4, 0, 1u, 200);
+  return LbxLoadRecordsTo_126C91(aCouncmsgLbx, (int16_t)(14 * (uint8_t)language_199CAE + v0), dword_19A0C4, 0, 1u, 200);
 }
 
 

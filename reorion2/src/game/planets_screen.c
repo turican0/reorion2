@@ -215,7 +215,7 @@ _DWORD *sub_9A66B( int a1)
 
   v1 = a1 + 26;
   GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v2 = LbxReloadNext_126B42((int)off_1822FA, v1, mainPool_192ED4);
+  v2 = LbxReloadNext_126B42(off_1822FA, v1, mainPool_192ED4);
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   return v2;
 }
@@ -250,7 +250,7 @@ int sub_9A6C9()
   int result; // eax
 
   v0 = LbxReloadNext_126B42(
-         (int)off_1822FA,
+         off_1822FA,
          (int16_t)(players_197F98[currentPlayer_19999C].color + 76),
          mainPool_192ED4);
   result = ((int)(intptr_t)dword_19C598);
@@ -291,52 +291,52 @@ int sub_9A709(int16_t *a1)
   int v27; // eax
 
   GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v1 = LbxReloadNext_126B42((int)off_1822FA, 0, mainPool_192ED4);
+  v1 = LbxReloadNext_126B42(off_1822FA, 0, mainPool_192ED4);
   v2 = mainPool_192ED4;
   *(_DWORD *)dword_19C598 = v1;
-  v3 = LbxReloadNext_126B42((int)off_1822FA, 1, v2);
+  v3 = LbxReloadNext_126B42(off_1822FA, 1, v2);
   v4 = mainPool_192ED4;
   dword_19C598->unknown4 = v3;
-  v5 = LbxReloadNext_126B42((int)off_1822FA, 2, v4);
+  v5 = LbxReloadNext_126B42(off_1822FA, 2, v4);
   v6 = mainPool_192ED4;
   dword_19C598->unknown8 = v5;
-  v7 = LbxReloadNext_126B42((int)off_1822FA, 3, v6);
+  v7 = LbxReloadNext_126B42(off_1822FA, 3, v6);
   v8 = dword_19C598;
   dword_19C598->unknown12 = v7;
   ServiceAudioTick_FE8BE(((int)(intptr_t)v8), (int)v7, v6, a1);
-  v9 = LbxReloadNext_126B42((int)off_1822FA, 4, mainPool_192ED4);
+  v9 = LbxReloadNext_126B42(off_1822FA, 4, mainPool_192ED4);
   v10 = mainPool_192ED4;
   dword_19C598->unknown16 = v9;
-  dword_19C598->unknown20 = LbxReloadNext_126B42((int)off_1822FA, 5, v10);
-  v11 = LbxReloadNext_126B42((int)off_1822FA, 6, mainPool_192ED4);
+  dword_19C598->unknown20 = LbxReloadNext_126B42(off_1822FA, 5, v10);
+  v11 = LbxReloadNext_126B42(off_1822FA, 6, mainPool_192ED4);
   v12 = mainPool_192ED4;
   dword_19C598->unknown24 = v11;
-  v13 = LbxReloadNext_126B42((int)off_1822FA, 7, v12);
+  v13 = LbxReloadNext_126B42(off_1822FA, 7, v12);
   v14 = dword_19C598;
   dword_19C598->unknown28 = v13;
   ServiceAudioTick_FE8BE(((int)(intptr_t)v14), (int)v13, v12, a1);
-  v15 = LbxReloadNext_126B42((int)off_1822FA, 8, mainPool_192ED4);
+  v15 = LbxReloadNext_126B42(off_1822FA, 8, mainPool_192ED4);
   v16 = mainPool_192ED4;
   dword_19C598->unknown32 = v15;
-  dword_1822FE = (int)LbxReloadNext_126B42((int)off_1822FA, 9, v16);
-  dword_182302 = (int)LbxReloadNext_126B42((int)off_1822FA, 10, mainPool_192ED4);
-  v17 = LbxReloadNext_126B42((int)off_1822FA, 11, mainPool_192ED4);
+  dword_1822FE = (int)LbxReloadNext_126B42(off_1822FA, 9, v16);
+  dword_182302 = (int)LbxReloadNext_126B42(off_1822FA, 10, mainPool_192ED4);
+  v17 = LbxReloadNext_126B42(off_1822FA, 11, mainPool_192ED4);
   v18 = mainPool_192ED4;
   dword_19C598->unknown36 = v17;
-  dword_19C598->unknown40 = LbxReloadNext_126B42((int)off_1822FA, 12, v18);
+  dword_19C598->unknown40 = LbxReloadNext_126B42(off_1822FA, 12, v18);
   v19 = mainPool_192ED4;
-  v20 = LbxReloadNext_126B42((int)off_1822FA, 13, mainPool_192ED4);
+  v20 = LbxReloadNext_126B42(off_1822FA, 13, mainPool_192ED4);
   v21 = dword_19C598;
   dword_19C598->unknown48 = v20;
   ServiceAudioTick_FE8BE(((int)(intptr_t)v21), (int)v20, v19, a1);
   v22 = 15;
-  dword_19C598->unknown44 = LbxReloadNext_126B42((int)off_1822FA, 14, mainPool_192ED4);
+  dword_19C598->unknown44 = LbxReloadNext_126B42(off_1822FA, 14, mainPool_192ED4);
   v23 = 0;
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   do
   {
     v24 = v22;
-    v25 = LbxReloadNext_126B42((int)off_1822FA, v22++, mainPool_192ED4);
+    v25 = LbxReloadNext_126B42(off_1822FA, v22++, mainPool_192ED4);
     v26 = (int)v25;
     v27 = v23++;
     dword_197588[v27] = v26;
@@ -345,7 +345,7 @@ int sub_9A709(int16_t *a1)
   while ( v23 < 11 );
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   dword_19C598->unknown52 = LbxReloadNext_126B42(
-                                     (int)off_1822FA,
+                                     off_1822FA,
                                      (int16_t)(players_197F98[currentPlayer_19999C].color + 76),
                                      mainPool_192ED4);
   MarkPaletteChanged_1318D4(0, 255);
@@ -606,9 +606,9 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
         SetFontStyle_120BB5(0, (int)&v29[4]);
         v9 = v25;
         v10 = (int16_t)(v25 + GetFontHeight_122259());
-        v11 = GetStringWidth_12066F((int)&unk_179B8D);
+        v11 = GetStringWidth_12066F(&unk_179B8D);
         Fill_128C32(v27, v25, (int16_t)(v27 + v11), v10, 1);
-        Print_1212B3(v27, v25, (int)&unk_179B90);
+        Print_1212B3(v27, v25, &unk_179B90);
         v12 = &v28;
       }
       else
@@ -618,15 +618,15 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
         SetFontStyle_120BB5(0, (int)&v28);
         v9 = v25;
         v16 = (int16_t)(v25 + GetFontHeight_122259());
-        v17 = GetStringWidth_12066F((int)&unk_179B8D);
+        v17 = GetStringWidth_12066F(&unk_179B8D);
         Fill_128C32(v27, v25, (int16_t)(v27 + v17), v16, 1);
-        Print_1212B3(v27, v25, (int)&unk_179B90);
+        Print_1212B3(v27, v25, &unk_179B90);
         v12 = (int *)&v29[4];
       }
       SetFontStyle_120BB5(0, v12);
       v13 = &unk_179B92;
       v14 = v9;
-      v15 = v27 + GetStringWidth_12066F((int)&unk_179B90);
+      v15 = v27 + GetStringWidth_12066F(&unk_179B90);
     }
   }
   else
@@ -645,7 +645,7 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
       {
         SetFontStyle_120BB5(0, (int)&v29[4]);
         v20 = (int16_t)(v18 + GetFontHeight_122259());
-        v21 = GetStringWidth_12066F((int)&unk_179B90);
+        v21 = GetStringWidth_12066F(&unk_179B90);
         Fill_128C32(v19, v18, (int16_t)(v19 + v21), v20, 1);
       }
       v14 = v31;
@@ -666,7 +666,7 @@ char sub_9AC79(int a1, int a2, int a3, int a4, int a5)
       {
         SetFontStyle_120BB5(0, (int)&v29[4]);
         v22 = (int16_t)(v18 + GetFontHeight_122259());
-        v23 = GetStringWidth_12066F((int)&unk_179B92);
+        v23 = GetStringWidth_12066F(&unk_179B92);
         Fill_128C32(v19, v18, (int16_t)(v19 + v23), v22, 1);
       }
       v14 = v32;
@@ -1840,7 +1840,7 @@ void DrawPlanetEta_9C600()
     v23 = &stars_19306C[v1];
     v4 = GetHString_7A990(0x144u);
     sprintf(v28, v4, ((int)(intptr_t)v23));
-    SetFontStyle_120BB5(1, (int)&unk_1822A8);
+    SetFontStyle_120BB5(1, &unk_1822A8);
     v5 = GetFontHeight_122259() / 2 + 143;
     v6 = 533;
 LABEL_55:

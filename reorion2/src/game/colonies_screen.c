@@ -77,7 +77,7 @@ int LoadColoniesScreenGraphics_C24CA()
   for ( i = 0; i < 21; ++i )
   {
     v1 = i;
-    v2 = LbxReloadNext_126B42((int)aColsumLbx, i, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(aColsumLbx, i, mainPool_192ED4);
     dword_183106[v1] = (int)v2;
   }
   return LoadStarPictures_BB91D();
@@ -769,7 +769,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   sub_10323B(12, 31 * (int16_t)a1_idx + 38, v37_w, 23, (int)v35, 0);
   if ( redrawBackground_182ACA )
   {
-    SetFontStyleShadow_120CCB(0, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(0, &unk_182C2E);
     sub_C28A8(a1_idx);
     v15 = GetColonyBuildTurns_BDC93(v3);
     SetColonyFont_BB04E(1u);
@@ -820,7 +820,7 @@ void DrawColoniesRow_C3111( int a1_idx)
       /* vlna 95: tentyz asm call 0xC34BD (dve vetve se tam sbihaji). */
       sub_1031AA(512, 31 * (int16_t)a1_idx + 38, 85, 22, (int)v35, 0);   /* wave 183: C3456/C3476 edx = 31*esi + 26h */
     }
-    SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(1, &unk_182C2E);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC267F je epilog funkce */
 }
@@ -1336,7 +1336,7 @@ void DrawColoniesScreen_C3D34( int a1)
   sub_C2685(10, &word_18315A, &word_18315C);
   if ( redrawBackground_182ACA )
   {
-    SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(1, &unk_182C2E);
     Fill_128C32(0, 0, 639, 479, 0);
     FlicDraw_12A478(0, 0, dword_183106[0]);
     v1 = 0;
@@ -1728,7 +1728,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
     sub_C3996();
     sub_C3996();
   }
-  SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
   GetAutoFunction_107AF(&v10);
   SetMouseList_123E6C((int)unk_1828C0, 1);
   DeactivateAutoFunction_119281();
@@ -1893,7 +1893,7 @@ int sub_C49AA( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = LbxCacheLoad_127C27((int)aColsysdiLbx, 5 * a1 + 11 + a2, lbxCachePool_193174);
+  v2 = LbxCacheLoad_127C27(aColsysdiLbx, 5 * a1 + 11 + a2, lbxCachePool_193174);
   return nullsub_9(v2);
 }
 
@@ -1953,13 +1953,13 @@ int sub_C49C9(int a1, int a2)
     {
       if ( v8->type == 2 )
       {
-        v10 = (int16_t *)LbxCacheLoad_127C27((int)aColsysdiLbx, 62, lbxCachePool_193174);
+        v10 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 62, lbxCachePool_193174);
         v16 = (int16_t)v14 + 15;
         FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v10);
       }
       if ( planets_1930D4[v4].type != 1 )
         goto LABEL_13;
-      v9 = (int16_t *)LbxCacheLoad_127C27((int)aColsysdiLbx, 63, lbxCachePool_193174);
+      v9 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 63, lbxCachePool_193174);
     }
     v16 = (int16_t)v14 + 15;
     FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v9);
@@ -1968,7 +1968,7 @@ LABEL_13:
     FormatPlanetSummary_C4B98((int)v15, v4, 1);
     PrintWrappedTextEx_103915(0, (int16_t)v19, (int16_t)v20, (int)v15, (int16_t)v18);   /* wave 182: 0xC4B43 */
 LABEL_14:
-    v11 = (int16_t *)LbxCacheLoad_127C27((int)aColsysdiLbx, 65, lbxCachePool_193174);
+    v11 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 65, lbxCachePool_193174);
     v20 += 24;
     ++v21;
     v12 = v2 + 14 + 24 * v3++ - 2;
@@ -2134,7 +2134,7 @@ unsigned int sub_C4ED1( int a1, int a2, int a3)
     else
     {
       v5 = (int16_t *)LbxCacheLoad_127C27(
-                        (int)aColsysdiLbx,
+                        aColsysdiLbx,
                         planets_1930D4[result].size
                       + 5 * planets_1930D4[result].climate
                       + 11,
@@ -2187,11 +2187,11 @@ void sub_C500B(int a1, int a2)
       if ( i > v8->orbit )
         break;
     }
-    LbxCacheLoad_127C27((int)aColsysdiLbx, 5 * v6 + 11 + v8->size, lbxCachePool_193174);
+    LbxCacheLoad_127C27(aColsysdiLbx, 5 * v6 + 11 + v8->size, lbxCachePool_193174);
     v9 = (int16_t)sub_C5D97(50, 6);
-    v10 = LbxCacheLoad_127C27((int)aColsysdiLbx, 64, lbxCachePool_193174);
+    v10 = LbxCacheLoad_127C27(aColsysdiLbx, 64, lbxCachePool_193174);
     FlicSetFrame_12B753(v10, v9);
-    v11 = (int16_t *)LbxCacheLoad_127C27((int)aColsysdiLbx, 64, lbxCachePool_193174);
+    v11 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 64, lbxCachePool_193174);
     FlicDrawCentered_C5CFF(v12 + 2, a2 + 14 + 24 * (i - 1) - 2, v11);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC4B92 je epilog funkce */
@@ -2203,9 +2203,9 @@ _DWORD *LoadColonyPopupPictures2_C52F6()
 {
   _DWORD *result; // eax
 
-  dword_183194 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 17, mainPool_192ED4);
-  dword_18318C = (int)LbxReloadNext_126B42((int)aColpupsLbx, 19, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aColpupsLbx, 20, mainPool_192ED4);
+  dword_183194 = (int)LbxReloadNext_126B42(aColpupsLbx, 17, mainPool_192ED4);
+  dword_18318C = (int)LbxReloadNext_126B42(aColpupsLbx, 19, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColpupsLbx, 20, mainPool_192ED4);
   dword_183190 = (int)result;
   return result;
 }

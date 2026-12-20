@@ -502,12 +502,12 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   v5 = mainPool_192ED4;
   v6 = (int16_t)(players_197F98[v34].picture + 46);
   v7 = 0;
-  v8 = LbxReloadNext_126B42((int)aRacesLbx_0, v6, mainPool_192ED4);
+  v8 = LbxReloadNext_126B42(aRacesLbx_0, v6, mainPool_192ED4);
   ServiceAudioTick_FE8BE((int)v8, v6, v5, (int16_t *)a3);
   do
   {
     v9 = mainPool_192ED4;
-    v10 = LbxReloadNext_126B42((int)aRacerprtLbx, (int16_t)v7, mainPool_192ED4);
+    v10 = LbxReloadNext_126B42(aRacerprtLbx, (int16_t)v7, mainPool_192ED4);
     v11 = (uint16_t)v7++;
     v41[v11] = (int)v10;
     ServiceAudioTick_FE8BE(v11, (int)v10, v9, (int16_t *)a3);
@@ -612,16 +612,16 @@ LABEL_20:
     v28 = DrawFrame_1297C3(70, 28, 76, 88, 1, (uint8_t)byte_1840B7[players_197F98[v27].color]);
     ServiceAudioTick_FE8BE(v28, 28, 76, (int16_t *)a3);
     DrawFrame_1297C3(71, 29, 74, 86, 1, (uint8_t)byte_1840BF[players_197F98[v27].color]);
-    SetFontStyle_120BB5(3, (int)&unk_183F3A);
+    SetFontStyle_120BB5(3, &unk_183F3A);
     /* vlna 122: asm 0x10AF0E - eax=2Ah, edx=87h, ebx=80h, ecx=1Ah */
     sub_1031C6(42, 135, 128, 26, ((int)(intptr_t)curPlayerPtr_192BD8) + 1, 2);
-    SetFontStyle_120BB5(4, (int)&unk_183F3A);
+    SetFontStyle_120BB5(4, &unk_183F3A);
     /* vlna 122: asm 0x10AF2E - eax=18h, edx=0A7h, ebx=0A4h, ecx=2Ah */
     sub_1031C6(24, 167, 164, 42, (int)v36, 2);
     if ( (_WORD)v48 )
     {
       sub_10CFD7((int)v45);
-      SetFontStyle_120BB5(2, (int)&unk_183F3A);
+      SetFontStyle_120BB5(2, &unk_183F3A);
       if ( (uint16_t)v48 <= 1u )
       {
         LoadLbxMessage_249F9(aBilltextLbx_1, 75, v43, 40);
@@ -634,12 +634,12 @@ LABEL_20:
     }
     else
     {
-      SetFontStyle_120BB5(3, (int)&unk_183F3A);
+      SetFontStyle_120BB5(3, &unk_183F3A);
       LoadLbxMessage_249F9(aBilltextLbx_1, 28, v43, 40);
     }
     PrintShrinkToFitAlign2_102FA8(24, 222, (int)v43, 164);   /* vlna 130: asm 0x10ABDE */
     ServiceAudioTick_FE8BE(0, 222, (int)v43, (int16_t *)a3);
-    SetFontStyle_120BB5(4, (int)&unk_183F3A);
+    SetFontStyle_120BB5(4, &unk_183F3A);
     /* vlna 121: asm 0x10ABF6 - eax=18h, edx=123h, ebx=0A4h, ecx=0AAh
        (ecx zustava z `mov ecx, 0AAh` pred SetFontStyle_120BB5) */
     sub_10323B(24, 291, 164, 170, (int)v35, 2);
@@ -854,13 +854,13 @@ LABEL_88:
       v68 = CreateBlankPicture_12D8F5(187, 25, (int)v67);
       ServiceAudioTick_FE8BE(v68, 25, (int)v67, a1);
       v69 = mainPool_192ED4;
-      v70 = (int16_t *)LbxReloadNext_126B42((int)aRacesLbx, 0, mainPool_192ED4);
+      v70 = (int16_t *)LbxReloadNext_126B42(aRacesLbx, 0, mainPool_192ED4);
       ServiceAudioTick_FE8BE((int)v70, 1, v69, v70);
       v71 = mainPool_192ED4;
-      dword_1AD32C = (int)LbxReloadNext_126B42((int)aRacesLbx, 1, mainPool_192ED4);
+      dword_1AD32C = (int)LbxReloadNext_126B42(aRacesLbx, 1, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1AD32C, 4, v71, v70);
       v72 = mainPool_192ED4;
-      dword_1AD328 = (int)LbxReloadNext_126B42((int)aRacesLbx, 4, mainPool_192ED4);
+      dword_1AD328 = (int)LbxReloadNext_126B42(aRacesLbx, 4, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1AD328, 4, v72, v70);
       switch ( language_199CAE )
       {
@@ -882,10 +882,10 @@ LABEL_88:
           break;
       }
       v33 = mainPool_192ED4;
-      v85 = (int16_t *)LbxReloadNext_126B42((int)aRacesLbx, v32, mainPool_192ED4);
+      v85 = (int16_t *)LbxReloadNext_126B42(aRacesLbx, v32, mainPool_192ED4);
       ServiceAudioTick_FE8BE((int)v85, v32, v33, v70);
       v34 = mainPool_192ED4;
-      dword_1AD324 = (int)LbxReloadNext_126B42((int)aRacesLbx, 59, mainPool_192ED4);
+      dword_1AD324 = (int)LbxReloadNext_126B42(aRacesLbx, 59, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1AD324, 59, v34, v70);
       sub_24E96(dword_1AD328);
       v35 = sub_102597(0, 0);
@@ -1294,13 +1294,13 @@ void sub_10BA3D(int a1, int a2)
   v22 = 24;
   v23 = 17;
   v17 = LbxReloadNext_126B42(
-          (int)aRacesLbx,
+          aRacesLbx,
           (int16_t)(players_197F98[currentPlayer_19999C].picture + 46),
           mainPool_192ED4);
   v19 = 10;
-  v16 = LbxReloadNext_126B42((int)aRacesLbx, 2, mainPool_192ED4);
+  v16 = LbxReloadNext_126B42(aRacesLbx, 2, mainPool_192ED4);
   v4 = v2 + 12;
-  v15 = LbxReloadNext_126B42((int)aRacesLbx, 31, mainPool_192ED4);
+  v15 = LbxReloadNext_126B42(aRacesLbx, 31, mainPool_192ED4);
   while ( 1 )
   {
     v5 = word_199934;
@@ -1346,15 +1346,15 @@ void sub_10BA3D(int a1, int a2)
         *(_DWORD *)(v4 + 20) = v17;
         *(_DWORD *)(v4 + 24) = 0;
         sub_10CDD8((_WORD *)v4);
-        v10 = LbxReloadNext_126B42((int)aRacesLbx, v19, mainPool_192ED4);
+        v10 = LbxReloadNext_126B42(aRacesLbx, v19, mainPool_192ED4);
         v11 = mainPool_192ED4;
         *(_DWORD *)(v2 + 72) = v10;
-        v12 = LbxReloadNext_126B42((int)aRacesLbx, v23, v11);
+        v12 = LbxReloadNext_126B42(aRacesLbx, v23, v11);
         v13 = mainPool_192ED4;
         *(_DWORD *)(v2 + 76) = v12;
-        *(_DWORD *)(v2 + 80) = LbxReloadNext_126B42((int)aRacesLbx, v22, v13);
+        *(_DWORD *)(v2 + 80) = LbxReloadNext_126B42(aRacesLbx, v22, v13);
       }
-      *(_DWORD *)(v2 + 60) = LbxReloadNext_126B42((int)aRacesLbx, (int16_t)(*(_WORD *)(v2 + 8) + 32), mainPool_192ED4);
+      *(_DWORD *)(v2 + 60) = LbxReloadNext_126B42(aRacesLbx, (int16_t)(*(_WORD *)(v2 + 8) + 32), mainPool_192ED4);
     }
     else
     {
@@ -1399,7 +1399,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
 
   MarkBlock_1112EC(mainPool_192ED4, 3);
   v2 = 0;
-  v6 = LbxReloadNext_126B42((int)aRacesLbx, 3, mainPool_192ED4);
+  v6 = LbxReloadNext_126B42(aRacesLbx, 3, mainPool_192ED4);
   do
   {
     if ( v2 >= word_199934 )
@@ -1512,7 +1512,7 @@ void sub_10BFBD(int a1)
     if ( *(_BYTE *)(v14 + 10)
       || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !*(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
     {
-      SetFontStyle_120BB5(4, (int)&unk_1840A7);
+      SetFontStyle_120BB5(4, &unk_1840A7);
       v1 = (uint16_t)v20;
       PrintCentered_1210FD(v19 + 91, v21 + 10, (int)&unk_1AD418);
       a1 = word_199934;
@@ -1524,14 +1524,14 @@ void sub_10BFBD(int a1)
           a1 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
           if ( !*(_BYTE *)(*(int16_t *)(v14 + 2) + a1 + 1412) )
           {
-            SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
+            SetFontStyleOutline_120D79(2, &unk_1840AF);
             PrintShrinkToFitAlign2_102FA8(word_183FF1[2 * (uint16_t)v20], (int16_t)(word_183FF3[2 * (uint16_t)v20] + 76), *(_DWORD *)(v14 + 56), 76);   /* vlna 130: asm 0x10C0F8 */
           }
         }
       }
       goto LABEL_54;
     }
-    SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
+    SetFontStyleOutline_120D79(2, &unk_1840AF);
     PrintShrinkToFitAlign2_102FA8(word_183FF1[2 * (uint16_t)v20], (int16_t)(word_183FF3[2 * (uint16_t)v20] + 76), *(_DWORD *)(v14 + 56), 76);   /* vlna 130: asm 0x10C139 */
     HIWORD(a1) = HIWORD(v14);
     if ( *(_BYTE *)(v14 + 11) )
@@ -1619,7 +1619,7 @@ LABEL_24:
 LABEL_51:
     if ( !strlen(v15) )
       strcpy(v15, (char *)dword_199150[0]);
-    SetFontStyle_120BB5(2, (int)&unk_1840A7);
+    SetFontStyle_120BB5(2, &unk_1840A7);
     /* vlna 122: asm loc_10C405 - eax=var_10(=v19), edx=var_8(=v21), ebx=0B6h, ecx=2Bh.
        Bez nich se s sirkou 0 nekreslilo nic - odtud chybejici "NO CONTACT" na RACES. */
     a1 = sub_1031C6((int16_t)v19, (int16_t)v21, 182, 43, (int)v15, 2);
@@ -1628,7 +1628,7 @@ LABEL_54:
     v14 += 84;
     if ( (uint16_t)v20 >= 7u )
     {
-      SetFontStyle_120BB5(3, (int)&unk_1840A7);
+      SetFontStyle_120BB5(3, &unk_1840A7);
       sub_100A83((_BYTE *)curPlayerPtr_192BD8, &v22, &v18);
       sprintf(v16, "%s%hi%%", byte_1AD440, v22);
       PrintShrinkToFitAlign2_102FA8(417, 372, (int)v16, 98);   /* vlna 130: asm 0x10C4A4 */
@@ -1689,7 +1689,7 @@ int sub_10C4E9(
      nej. IDA nechala `v20` neinicializovanou a zapis do ni hru shodil. */
   v20 = (_WORD *)(intptr_t)a1;
   ClearFields_11C2F0();
-  v9 = LbxReloadNext_126B42((int)aRacesLbx, 9, mainPool_192ED4);
+  v9 = LbxReloadNext_126B42(aRacesLbx, 9, mainPool_192ED4);
   *v20 = (uint16_t)AddButtonField_1151B0(535, 433, (int)&byte_17A356, v9, (_BYTE *)&off_17A37E + 2, 40);
   *a3 = 0;
   *a5 = 0;
@@ -1704,17 +1704,17 @@ int sub_10C4E9(
   }
   else
   {
-    v10 = LbxReloadNext_126B42((int)aRacesLbx, 6, mainPool_192ED4);
+    v10 = LbxReloadNext_126B42(aRacesLbx, 6, mainPool_192ED4);
     *a6 = AddToggleButtonField_11523B(429, 444, (int)&byte_17A356, v10, (int)a7, byte_17A382, 40);
-    v11 = LbxReloadNext_126B42((int)aRacesLbx, 7, mainPool_192ED4);
+    v11 = LbxReloadNext_126B42(aRacesLbx, 7, mainPool_192ED4);
     v12 = Hook150_1E4C28(429, 423, (int)&byte_17A356, v11, (int)a5, aRad, 40);   /* 1.50 10C5CD */
     v13 = mainPool_192ED4;
     *a4 = v12;
-    v14 = LbxReloadNext_126B42((int)aRacesLbx, 8, v13);
+    v14 = LbxReloadNext_126B42(aRacesLbx, 8, v13);
     v15 = AddToggleButtonField_11523B(334, 423, (int)&byte_17A356, v14, (int)a3, &aRad[1], 40);
     v16 = mainPool_192ED4;
     *a2 = v15;
-    v17 = LbxReloadNext_126B42((int)aRacesLbx, 60, v16);
+    v17 = LbxReloadNext_126B42(aRacesLbx, 60, v16);
     *a8 = AddToggleButtonField_11523B(334, 444, (int)&byte_17A356, v17, (int)a9, &aRad[2], 40);
   }
   LOWORD(v18) = GetFieldCount_113E65();
@@ -1854,19 +1854,19 @@ void DrawRacesScreen_10C8E0()
     {
       if ( byte_1AD594 || v0[12] )
       {
-        SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
+        SetFontStyleOutline_120D79(2, &unk_1840AF);
         word_1AD492 = sub_10CEF6(v2, v8, 255, 1);
       }
     }
     else if ( v0[24] == (_WORD)v9 )
     {
-      SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
+      SetFontStyleOutline_120D79(2, &unk_1840AF);
       PrintCentered_1210FD(word_18400D[2 * (uint16_t)v7] + 4, v0[23] + 1, *(_DWORD *)(v0 + 25));
     }
     v4 = curPlayerPtr_192BD8->unknown3680[0];
     if ( ((1 << v0[1]) & v4) != 0 )
     {
-      SetFontStyleOutline_120D79(1, (int)&unk_1840AF);
+      SetFontStyleOutline_120D79(1, &unk_1840AF);
       v4 = PrintCentered_1210FD(word_183FF1[2 * *v0] + 37, word_183FF3[2 * *v0] + 66, (int)&unk_1AD404);
     }
     v2 += 42;
@@ -1875,7 +1875,7 @@ void DrawRacesScreen_10C8E0()
   sub_10CFD7(dword_1AD398);
   if ( word_1AD490 == (_WORD)v9 && (*(_WORD *)(dword_1AD398 + 12) || byte_1AD594) )
   {
-    SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
+    SetFontStyleOutline_120D79(2, &unk_1840AF);
     word_1AD492 = sub_10CEF6((int16_t *)dword_1AD398, v8, 255, 1);
   }
   if ( (uint16_t)dword_1AD39C->unknown12 )
@@ -1885,7 +1885,7 @@ void DrawRacesScreen_10C8E0()
     DisableClipping_12B65C();
   }
   sub_131B5D(255, 10, 20, 5, 40, 60, 10, 7);
-  SetFontStyleOutline_120D79(4, (int)&unk_1840AF);
+  SetFontStyleOutline_120D79(4, &unk_1840AF);
   if ( byte_1AD593 )
   {
     if ( (uint8_t)byte_1AD593 <= 1u )

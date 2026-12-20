@@ -258,15 +258,15 @@ int16_t sub_704A6(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
   EnableClipping_12B634();
   Fill_128C32((int16_t)(v8 + 6), (int16_t)(v20 + 41), (int16_t)(v19 - 6), (int16_t)(v20 + 35 + v18 - 6), 0);
   RestoreWindowAndClipping_8FD56(v16);
-  v9 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 51, lbxCachePool_193174);
+  v9 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 51, lbxCachePool_193174);
   FlicDraw_12A478(v15, *a6, v9);
   v10 = lbxCachePool_193174;
   *a6 += *(_WORD *)(v9 + 2);
-  dword_1932D4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 53, v10);
+  dword_1932D4 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 53, v10);
   FlicDraw_12A478(v15, *a6, dword_1932D4);
   v11 = lbxCachePool_193174;
   *a6 += *(_WORD *)(dword_1932D4 + 2);
-  v12 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 55, v11);
+  v12 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 55, v11);
   FlicDraw_12A478(v15, *a6, v12);
   result = *(_WORD *)(v12 + 2);
   *a6 += result;
@@ -325,7 +325,7 @@ int16_t sub_70602(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
   v21 = v18;
   v9 = lbxCachePool_193174;
   *a6 = a4 + a2;
-  v10 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 52, v9);
+  v10 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 52, v9);
   FlicDraw_12A478(v8, *a6, v10);
   *a6 += *(_WORD *)(v10 + 2);
   v11 = (int16_t)v22;
@@ -339,14 +339,14 @@ int16_t sub_70602(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
   SaveWindowAndClipping_8FD71(&v16);
   SetWindow_128AB6(v14, *a6, v20 + v21, v13);
   EnableClipping_12B634();
-  dword_1932BC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 54, lbxCachePool_193174);
+  dword_1932BC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 54, lbxCachePool_193174);
   FlicDraw_12A478(v14, *a6, dword_1932BC);
   RestoreWindowAndClipping_8FD56(v16);
   /* wave 164: shared tail loc_705D4 - the bottom frame of the panel. The
      asm loads index 56 into EDX back at 0x70779, i.e. BEFORE calling
      RestoreWindowAndClipping_8FD56, which is why the tail itself shows no index. */
   *a6 += (int16_t)v23;   /* asm `mov eax, [ebp+var_4]` + `add [esi], ax` */
-  v24 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 56, lbxCachePool_193174);
+  v24 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 56, lbxCachePool_193174);
   FlicDraw_12A478(v14, *a6, v24);
   result = *(_WORD *)(v24 + 2);
   *a6 += result;
@@ -387,7 +387,7 @@ int sub_7078B(int a1, int a2, int a3, int a4)
     ++v5;
   }
   while ( v4 < 9 );
-  dword_193270 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 57, lbxCachePool_193174);
+  dword_193270 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 57, lbxCachePool_193174);
   return FlicDraw_12A478(v8 + v9 + 189, v7 + 66, dword_193270);
 }
 
@@ -773,7 +773,7 @@ int16_t sub_71198( unsigned int a1)
   }
   else if ( a1 == 3 )
   {
-    dword_1932BC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 54, lbxCachePool_193174);
+    dword_1932BC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 54, lbxCachePool_193174);
     return *(_WORD *)(dword_1932BC + 2);
   }
   return result;
@@ -801,18 +801,18 @@ int16_t sub_711E6( int a1)
   var_4 = *(int16_t *)(dword_193278 + 2);   /* asm `mov ax, [eax+2]` */
   if ( byte_199BC6 )
   {
-    dword_1932B0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 52, lbxCachePool_193174);
+    dword_1932B0 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 52, lbxCachePool_193174);
     dword_199BBE = dword_1932B0;
     v_ecx = *(int16_t *)(dword_1932B0 + 2);   /* asm `mov cx, [eax+2]` */
-    v2 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 56, lbxCachePool_193174);
+    v2 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 56, lbxCachePool_193174);
     dword_1932AC = v2;
   }
   else
   {
-    dword_193298 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 51, lbxCachePool_193174);
+    dword_193298 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 51, lbxCachePool_193174);
     dword_199BBE = dword_193298;
     v_ecx = *(int16_t *)(dword_193298 + 2);
-    v2 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 55, lbxCachePool_193174);
+    v2 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 55, lbxCachePool_193174);
     dword_1932CC = v2;
   }
   dword_199BC2 = v2;
@@ -826,7 +826,7 @@ int16_t sub_711E6( int a1)
   }
   else
   {
-    dword_1932D4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 53, lbxCachePool_193174);
+    dword_1932D4 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 53, lbxCachePool_193174);
     v3 = v_ecx + *(int16_t *)(dword_1932D4 + 2);   /* asm `add cx, [eax+2]` */
   }
   return (int16_t)(v3 + v_edi + var_4);   /* asm loc_712CE */
@@ -1290,9 +1290,9 @@ int16_t sub_71A37( int a1)
   if ( a1 <= 9 )
   {
     byte_199BC6 = 1;
-    dword_1932AC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 56, lbxCachePool_193174);
+    dword_1932AC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 56, lbxCachePool_193174);
     dword_199BC2 = dword_1932AC;
-    dword_1932B0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 52, lbxCachePool_193174);
+    dword_1932B0 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 52, lbxCachePool_193174);
     dword_199BBE = dword_1932B0;
     sub_7226A(a1);
     word_199BAC = word_19301C;
@@ -1305,15 +1305,15 @@ int16_t sub_71A37( int a1)
   else
   {
     byte_199BC6 = 0;
-    dword_1932CC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 55, lbxCachePool_193174);
+    dword_1932CC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 55, lbxCachePool_193174);
     dword_199BC2 = dword_1932CC;
-    dword_193298 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 51, lbxCachePool_193174);
+    dword_193298 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 51, lbxCachePool_193174);
     dword_199BBE = dword_193298;
     word_199BAC = word_19301C;
     word_199BB2 = *(_WORD *)dword_193298;
     word_199BAE = word_19301E;
     word_199BB0 = sub_711E6(a1);   /* wave 161: asm 0x71ADA */
-    dword_1932D4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 53, lbxCachePool_193174);
+    dword_1932D4 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 53, lbxCachePool_193174);
     word_199BB4 = *(_WORD *)(dword_1932D4 + 2);
     v5 = word_199BB4 + *(_WORD *)(dword_199BBE + 2);
   }
@@ -1860,16 +1860,16 @@ int sub_72590()
 
   if ( byte_199BC6 )
   {
-    dword_1932AC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 56, lbxCachePool_193174);
+    dword_1932AC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 56, lbxCachePool_193174);
     dword_199BC2 = dword_1932AC;
-    result = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 52, lbxCachePool_193174);
+    result = LbxCacheLoad_127C27(aBuffer0Lbx_0, 52, lbxCachePool_193174);
     dword_1932B0 = result;
   }
   else
   {
-    dword_1932CC = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 55, lbxCachePool_193174);
+    dword_1932CC = LbxCacheLoad_127C27(aBuffer0Lbx_0, 55, lbxCachePool_193174);
     dword_199BC2 = dword_1932CC;
-    result = LbxCacheLoad_127C27((int)aBuffer0Lbx_0, 51, lbxCachePool_193174);
+    result = LbxCacheLoad_127C27(aBuffer0Lbx_0, 51, lbxCachePool_193174);
     dword_193298 = result;
   }
   dword_199BBE = result;
@@ -3241,7 +3241,7 @@ _DWORD *sub_744CD(int a1, int a2, int a3, int a4)
   if ( a4 )
     return LbxReload_126AFD((int)off_181FE4, v4, a3);
   else
-    return LbxReloadNext_126B42((int)off_181FE4, v4, a3);
+    return LbxReloadNext_126B42(off_181FE4, v4, a3);
 }
 
 
@@ -3343,26 +3343,26 @@ void sub_7464A()
   int v8; // eax
 
   AllocMainScreenBuffers_82348();
-  dword_192B1C = (int)LbxReloadNext_126B42((int)off_181FE4, 0, mainPool_192ED4);
-  dword_192B60 = (int)LbxReloadNext_126B42((int)off_181FE4, 1, mainPool_192ED4);
-  dword_192B5C = (int)LbxReloadNext_126B42((int)off_181FE4, 2, mainPool_192ED4);
-  dword_192B64 = (int)LbxReloadNext_126B42((int)off_181FE4, 3, mainPool_192ED4);
-  dword_192B3C = (int)LbxReloadNext_126B42((int)off_181FE4, 4, mainPool_192ED4);
-  dword_192B34 = (int)LbxReloadNext_126B42((int)off_181FE4, 5, mainPool_192ED4);
+  dword_192B1C = (int)LbxReloadNext_126B42(off_181FE4, 0, mainPool_192ED4);
+  dword_192B60 = (int)LbxReloadNext_126B42(off_181FE4, 1, mainPool_192ED4);
+  dword_192B5C = (int)LbxReloadNext_126B42(off_181FE4, 2, mainPool_192ED4);
+  dword_192B64 = (int)LbxReloadNext_126B42(off_181FE4, 3, mainPool_192ED4);
+  dword_192B3C = (int)LbxReloadNext_126B42(off_181FE4, 4, mainPool_192ED4);
+  dword_192B34 = (int)LbxReloadNext_126B42(off_181FE4, 5, mainPool_192ED4);
   v0 = 0;
-  dword_192B48 = (int)LbxReloadNext_126B42((int)off_181FE4, 6, mainPool_192ED4);
-  dword_192B2C = (int)LbxReloadNext_126B42((int)off_181FE4, 7, mainPool_192ED4);
-  dword_192B20 = (int)LbxReloadNext_126B42((int)off_181FE4, 8, mainPool_192ED4);
-  dword_19BEC4 = (int)LbxReloadNext_126B42((int)off_181FE4, 9, mainPool_192ED4);
-  dword_19BEC0 = (int)LbxReloadNext_126B42((int)off_181FE4, 10, mainPool_192ED4);
-  dword_192B58 = (int)LbxReloadNext_126B42((int)off_181FE4, 11, mainPool_192ED4);
-  dword_192B4C = (int)LbxReloadNext_126B42((int)off_181FE4, 12, mainPool_192ED4);
-  dword_192B50 = (int)LbxReloadNext_126B42((int)off_181FE4, 13, mainPool_192ED4);
-  dword_192B30 = (int)LbxReloadNext_126B42((int)off_181FE4, 14, mainPool_192ED4);
-  dword_192B40 = (int)LbxReloadNext_126B42((int)off_181FE4, 15, mainPool_192ED4);
-  dword_192B38 = (int)LbxReloadNext_126B42((int)off_181FE4, 16, mainPool_192ED4);
-  dword_192B28 = (int)LbxReloadNext_126B42((int)off_181FE4, 17, mainPool_192ED4);
-  dword_192B44 = (int)LbxReloadNext_126B42((int)off_181FE4, 18, mainPool_192ED4);
+  dword_192B48 = (int)LbxReloadNext_126B42(off_181FE4, 6, mainPool_192ED4);
+  dword_192B2C = (int)LbxReloadNext_126B42(off_181FE4, 7, mainPool_192ED4);
+  dword_192B20 = (int)LbxReloadNext_126B42(off_181FE4, 8, mainPool_192ED4);
+  dword_19BEC4 = (int)LbxReloadNext_126B42(off_181FE4, 9, mainPool_192ED4);
+  dword_19BEC0 = (int)LbxReloadNext_126B42(off_181FE4, 10, mainPool_192ED4);
+  dword_192B58 = (int)LbxReloadNext_126B42(off_181FE4, 11, mainPool_192ED4);
+  dword_192B4C = (int)LbxReloadNext_126B42(off_181FE4, 12, mainPool_192ED4);
+  dword_192B50 = (int)LbxReloadNext_126B42(off_181FE4, 13, mainPool_192ED4);
+  dword_192B30 = (int)LbxReloadNext_126B42(off_181FE4, 14, mainPool_192ED4);
+  dword_192B40 = (int)LbxReloadNext_126B42(off_181FE4, 15, mainPool_192ED4);
+  dword_192B38 = (int)LbxReloadNext_126B42(off_181FE4, 16, mainPool_192ED4);
+  dword_192B28 = (int)LbxReloadNext_126B42(off_181FE4, 17, mainPool_192ED4);
+  dword_192B44 = (int)LbxReloadNext_126B42(off_181FE4, 18, mainPool_192ED4);
   v1 = 0;
   dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 67);
   sub_72A65();
@@ -3382,7 +3382,7 @@ void sub_7464A()
       v5 = 0;
       do
       {
-        v6 = LbxReloadNext_126B42((int)off_181FE4, v4++, mainPool_192ED4);
+        v6 = LbxReloadNext_126B42(off_181FE4, v4++, mainPool_192ED4);
         v7 = (int)v6;
         v8 = (int16_t)v5++;
         dword_1932E0[v8] = v7;
@@ -3407,7 +3407,7 @@ int sub_74900()
   v1 = 0;
   do
   {
-    v2 = LbxReloadNext_126B42((int)off_181FE4, v0++, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(off_181FE4, v0++, mainPool_192ED4);
     v3 = (int)v2;
     result = (int16_t)v1++;
     dword_1932E0[result] = v3;
@@ -3439,12 +3439,12 @@ void sub_74937()
   do
   {
     v1 = (int16_t)v11++;
-    v2 = LbxReloadNext_126B42((int)off_181FE4, (int16_t)v0, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(off_181FE4, (int16_t)v0, mainPool_192ED4);
     v3 = mainPool_192ED4;
     v4 = (int16_t)v0;
     dword_18F928[v1] = (int)v2;
     ++v0;
-    dword_18F948[v1] = (int)LbxReloadNext_126B42((int)off_181FE4, v4, v3);
+    dword_18F948[v1] = (int)LbxReloadNext_126B42(off_181FE4, v4, v3);
   }
   while ( (int16_t)v11 < 8 );
   for ( i = 0; i < 7; ++i )
@@ -3452,10 +3452,10 @@ void sub_74937()
     v10 = (int16_t)v0;
     v6 = i;
     v7 = (int16_t)v0++;
-    v8 = LbxReloadNext_126B42((int)off_181FE4, v7, mainPool_192ED4);
+    v8 = LbxReloadNext_126B42(off_181FE4, v7, mainPool_192ED4);
     v9 = mainPool_192ED4;
     dword_192B8C[i] = (int)v8;
-    dword_192B70[v6] = (int)LbxReloadNext_126B42((int)off_181FE4, v10, v9);
+    dword_192B70[v6] = (int)LbxReloadNext_126B42(off_181FE4, v10, v9);
   }
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x734A2 je epilog funkce */
@@ -4354,7 +4354,7 @@ char sub_759D9( int a1)
     v23 = v6;
     v7 = FormatLeaderTitle_97588(v3, 1);
     sprintf(v13, "%s", (char *)v7);
-    SetFontStyle_120BB5(0, (int)&byte_182078);
+    SetFontStyle_120BB5(0, &byte_182078);
     v8 = v19;
     v16 = (int16_t)v21;
     PrintWrappedCenteredVEx_C5ED3((int16_t)v19 - 69, (int16_t)v21 + 3, 66, (uint16_t)v23, (int)v13, 2);

@@ -88,7 +88,7 @@ _DWORD *sub_1279AF(int a1, int a2)
 
 
 //----- (00127C27) --------------------------------------------------------
-int LbxCacheLoad_127C27(int a1, int a2, int a3)
+int LbxCacheLoad_127C27(const char *a1, int a2, int a3)
 {
   int v3; // edx
   int v6; // [esp+4h] [ebp-1Ch]
@@ -186,10 +186,10 @@ int LbxCacheLoad_127C27(int a1, int a2, int a3)
 
 
 //----- (0012816C) --------------------------------------------------------
-_DWORD *sub_12816C_131(int a1, int a2, int a3, int *a4)
+_DWORD *sub_12816C_131(const char *a1, int a2, int a3, int *a4)
 {
   _BYTE v5[60]; // [esp+0h] [ebp-8Ch] BYREF
-  int v6; // [esp+3Ch] [ebp-50h]
+  const char *v6; // [esp+3Ch] [ebp-50h]
   int v7; // [esp+40h] [ebp-4Ch]
   int *v8; // [esp+44h] [ebp-48h]
   int v9; // [esp+48h] [ebp-44h]

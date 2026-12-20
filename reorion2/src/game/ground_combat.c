@@ -107,7 +107,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v15 = a3[v4 + 1] - (g_orion150 ? 0 : *((char *)a3 + 51));   /* 1.50 CEEB7: nop */
     v5 = (char *)GetEString_CDF5C(13);
     v6 = sprintf(v20, v5, v15);
-    LODWORD(v6) = *(int16_t *)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+    LODWORD(v6) = *(int16_t *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     v28 = (int16_t)v31 + 1;
     v22 = (int16_t)v30 + 1;
     v27 = v19;
@@ -119,7 +119,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
       v7 = 23;
     v8 = (char *)GetEString_CDF5C(v7);
     v9 = sprintf(v20, v8, v16);
-    LODWORD(v9) = LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+    LODWORD(v9) = LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     PrintCentered_1210FD(v27 + v22 * (*(int16_t *)v9 / v28), 456, v20);
     v23 = *a3;
     v10 = &a3[(int16_t)v29];
@@ -128,13 +128,13 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     LODWORD(v9) = GetEString_CDF5C(14);
     sprintf(v20, (char *)v9, v14, v17);
     v25 = 447;
-    v11 = *(int16_t *)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+    v11 = *(int16_t *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     v23 = (int16_t)v31 + 1;
     v21 = (int16_t)v30 + 1;
     v24 = v19;
     PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, v20);
     /* wave 182: 0xCF06D - edi = 3 after the text line */
-    DrawPictureBottomCenter_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
+    DrawPictureBottomCenter_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
     v18 = v10[5];
     v12 = (char *)GetEString_CDF5C(124);
     ++v30;
@@ -168,9 +168,9 @@ void *DrawGroundCombatInfo_CF0D9()
   {
     redrawBackground_182ACA = 1;
     CallStoredFunction_107C2(dword_1A722C);
-    v1 = (_WORD *)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+    v1 = (_WORD *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     ShadeRect_1298DE(3, 330, *v1 + 1, 473);
-    dword_183550 = LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+    dword_183550 = LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     FlicDraw_12A478(2, 329, dword_183550);
     v4 = 0;
     v2 = GetStarPlanet_79C54(word_199830, word_199832);
@@ -195,7 +195,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   unsigned int v6; // eax
 
   redrawBackground_182ACA = 1;
-  SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
   v3 = 1;
   GetAutoFunction_107AF(dword_1A722C);
   DeactivateAutoFunction_119281();

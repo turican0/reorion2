@@ -22,7 +22,7 @@ int GetBuildingPicture_AF6DC( int a1, int a2, int a3)
   v11 = 10;
   v7 = lbxCachePool_193174;
   v8 = 36 * (v5 % 10) + (int16_t)sub_BC8A6(a1, a2);
-  return LbxCacheLoad_127C27((int)v10, v8, v7);
+  return LbxCacheLoad_127C27(v10, v8, v7);
 }
 
 
@@ -160,7 +160,7 @@ char sub_AFA36( int a1)
 //----- (000AFA5C) --------------------------------------------------------
 int sub_AFA5C(int a1, int a2, int a3, int a4)
 {
-  SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(3, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
   sub_120E60(2);
   sub_AFAB9((int)byte_19DA6C, a4);
@@ -169,7 +169,7 @@ int sub_AFA5C(int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  return SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+  return SetFontStyleShadow_120CCB(3, &unk_1827AD);
 }
 
 
@@ -201,17 +201,17 @@ int sub_AFB0D(int a1, int a2, int a3, int a4)
 
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   GetHelpLbxName_A6547(v6);
-  SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(3, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
   sub_120E60(2);
   if ( (int16_t)a4 != word_1828BA )
   {
     word_1828BA = a4;
-    dword_19DD94 = (int)LbxReloadRecords_126BDD((int)v6, 0, dword_19DE8C, (int16_t)a4, 1u, 1403);
+    dword_19DD94 = (int)LbxReloadRecords_126BDD(v6, 0, dword_19DE8C, (int16_t)a4, 1u, 1403);
   }
   strcpy(v5, (char *)(intptr_t)(dword_19DD94 + 103));
   PrintWrappedTextEx_103915(3, (int16_t)a1, (int16_t)a2, (int)v5, (int16_t)a3);
-  return SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+  return SetFontStyleShadow_120CCB(3, &unk_1827AD);
 }
 
 
@@ -232,7 +232,7 @@ char sub_AFBCB(char *a1, int a2)
   if ( a2 != word_1828BA )
   {
     word_1828BA = a2;
-    dword_19DD94 = (int)LbxReloadRecords_126BDD((int)v4, 0, dword_19DE8C, a2, 1u, 1403);
+    dword_19DD94 = (int)LbxReloadRecords_126BDD(v4, 0, dword_19DE8C, a2, 1u, 1403);
   }
   strcpy(a1, (char *)(dword_19DD94 + 103));
   return result;
@@ -701,7 +701,7 @@ int sub_B0499(int result)
   {
     do
     {
-      SetFontStyleShadow_120CCB(4 - *v1, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4 - *v1, &unk_1827AD);
       v3 = GetBuildItemName_B2FFA(word_18283C[i]);
       result = MeasureTextWidth_103971(640, v3, 0);
       v4 = result;
@@ -744,7 +744,7 @@ void sub_B04FD()
   v11 = v0;
   sub_B0397((int)&v11);
   v1 = 0;
-  SetFontStyleShadow_120CCB(4 - v11, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(4 - v11, &unk_1827AD);
   while ( v1 < word_18283A )
   {
     v2 = word_1827CE[v1];
@@ -828,7 +828,7 @@ void sub_B0663()
   v13 = v0;
   sub_B0499((int)&v13);
   v1 = 0;
-  SetFontStyleShadow_120CCB(4 - v13, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(4 - v13, &unk_1827AD);
   while ( v1 < word_1828A8 )
   {
     v2 = word_18283C[v1];
@@ -950,7 +950,7 @@ _DWORD *LoadColonyBuildingGraphics_B0A24()
     if ( i )
     {
       v1 = i;
-      v2 = LbxReloadNext_126B42((int)aColbldgLbx, i, mainPool_192ED4);
+      v2 = LbxReloadNext_126B42(aColbldgLbx, i, mainPool_192ED4);
     }
     else
     {
@@ -960,7 +960,7 @@ _DWORD *LoadColonyBuildingGraphics_B0A24()
     dword_19DD98[v1] = (int)v2;
   }
   dword_19DD8C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 8100);
-  result = LbxReloadNext_126B42((int)aColsumLbx, 21, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColsumLbx, 21, mainPool_192ED4);
   dword_19DD90 = (int)result;
   return result;
 }
@@ -991,11 +991,11 @@ void sub_B0AE3(int a1)
     sub_B0A9C(a1);
   if ( (int16_t)a1 == -1 )
     return;
-  SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(4, &unk_1827AD);
   v1 = 0;
   PrintShrinkToFit_102F10(306, (int16_t)(13 * v1 + 21), (int)(intptr_t)GetTechName_BB40D((int16_t)a1), 156);
   v1 = 2;
-  SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(3, &unk_1827AD);
   PrintBuildItemCosts_B3B56((int16_t)curColony_19F7A8, a1, (_WORD *)&v1);
   sub_AFB0D(209, 119, 248, *(int16_t *)((char *)word_17EB43 + 19 * (int16_t)a1));
 }
@@ -1308,7 +1308,7 @@ void sub_B124A(int a1)
 {
   _BYTE v2[20000]; // [esp+0h] [ebp-4E20h] BYREF
 
-  SetFontStyleShadow_120CCB(1, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(1, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
   sub_120E60(2);
   FormatShipDesignSpecs_B0CF6(a1, (int)v2, 0);
@@ -1334,14 +1334,14 @@ void sub_B12AC(int a1)
   if ( (int16_t)a1 > -100 && (int16_t)a1 <= -50 )
   {
     v6 = 0;
-    SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+    SetFontStyleShadow_120CCB(4, &unk_1827AD);
     if ( v1 != 4 )
     {
       v4 = 99 * (int16_t)v2;
       v5 = 13 * v6++ + 21;
       Print_1212B3(306, v5, v4 + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 806);
       ++v6;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       SetFontCharSpacing_120E8C(1);
       sub_120E60(2);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v3, &v6);
@@ -1367,10 +1367,10 @@ void sub_B13A0(int a1)
   if ( (int16_t)a1 <= -100 )
   {
     v3 = 129 * (int16_t)v1;
-    SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+    SetFontStyleShadow_120CCB(4, &unk_1827AD);
     Print_1212B3(306, 21, v3 + (uint8_t*)ships_197F9C);
     v4 = 2;
-    SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+    SetFontStyleShadow_120CCB(3, &unk_1827AD);
     SetFontCharSpacing_120E8C(1);
     sub_120E60(2);
     PrintBuildItemCosts_B3B56(curColony_19F7A8, v2, &v4);
@@ -2754,7 +2754,7 @@ void sub_B306F()
       && word_1828BE <= word_1827CC
       && word_1828AC[v1] != -1 )
     {
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v6 = GetBuildItemName_B2FFA(word_1828AC[v1]);
       v3 = (char *)GetEString_CDF5C(257);
       v4 = sprintf(v7, v3, v6);
@@ -2762,7 +2762,7 @@ void sub_B306F()
     }
     else
     {
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v5 = GetBuildItemName_B2FFA(word_1828AC[v1]);
       WORD2(v4) = v0;
     }
@@ -2903,47 +2903,47 @@ void DrawBuildItemInfo_B3328()
   switch ( v0 )
   {
     case -17:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v28 = GetBuildItemName_B2FFA(v0);
       v29 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v29, (int)v28, 156);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       sub_AFB0D(209, 119, 248, 109);   /* wave 182: text id = ecx */
       v30 = 46;
       goto LABEL_17;
     case -16:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v27 = GetBuildItemName_B2FFA(v0);
       PrintShrinkToFit_102F10(306, 13 * v70 + 21, (int)v27, 156);
       v70 += 2;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v26 = -55;
       goto LABEL_14;
     case -15:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v33 = GetBuildItemName_B2FFA(v0);
       v34 = 13 * v70++ + 21;
       Print_1212B3(306, v34, v33);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       sub_AFB0D(209, 119, 248, 69);   /* wave 182: text id = ecx */
       v30 = 48;
       goto LABEL_17;
     case -13:
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v26 = -54;
       goto LABEL_14;
     case -12:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v31 = GetBuildItemName_B2FFA(v0);
       v32 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v32, (int)v31, 156);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       sub_AFB0D(209, 119, 248, 41);   /* wave 182: text id = ecx */
       v30 = 45;
@@ -2951,22 +2951,22 @@ LABEL_17:
       sub_BABA4(244, 56, v30);
       break;
     case -11:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v35 = GetBuildItemName_B2FFA(v0);
       v36 = 13 * v70++ + 21;
       Print_1212B3(306, v36, v35);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       sub_BABA4(244, 56, 47);
       goto LABEL_10;
     case -10:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v9 = GetBuildItemName_B2FFA(v0);
       v10 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v10, (int)v9, 156);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v40 = GetEString_CDF5C(490);
       v38 = GetEString_CDF5C(243);
       v11 = (char *)GetEString_CDF5C(84);
@@ -2979,12 +2979,12 @@ LABEL_17:
       PrintCentered_1210FD(244, 56, v13);
       break;
     case -8:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v19 = GetEString_CDF5C(445);
       v20 = 13 * v70++ + 21;
       Print_1212B3(306, v20, v19);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       v21 = GetBuildItemName_B2FFA(v0);
       v22 = 13 * v70++ + 21;
       Print_1212B3(306, v22, v21);
@@ -2994,13 +2994,13 @@ LABEL_17:
       sprintf(&v42, v23, (char *)(intptr_t)v39, (char *)(intptr_t)v41);
       v24 = 13 * v70++ + 21;
       Print_1212B3(306, v24, &v42);
-      SetFontStyleShadow_120CCB(5, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(5, &unk_1827AD);
       v25 = GetEString_CDF5C(125);
       PrintCentered_1210FD(244, 56, v25);
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       break;
     case -7:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v17 = GetBuildItemName_B2FFA(v0);
       Hook150_1E4561(306, 13 * v70 + 21, (int)v17);   /* 1.50 0B3731 */
       v70 += 2;
@@ -3012,12 +3012,12 @@ LABEL_17:
     case -6:
     case -5:
     case -4:
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v14 = GetBuildItemName_B2FFA(v0);
       v15 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v15, (int)v14, 156);
       ++v70;
-      SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(3, &unk_1827AD);
       PrintBuildItemCosts_B3B56(curColony_19F7A8, v0, &v70);
       v16 = (int16_t *)GetColonistPicture_BB54D(0, 4u, players_197F98[currentPlayer_19999C].picture);
       FlicDrawCentered_C5CFF(244, 56, v16);
@@ -3026,7 +3026,7 @@ LABEL_10:
       break;
     case -3:
       v6 = v0;
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v7 = GetBuildItemName_B2FFA(v0);
       v8 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v8, (int)v7, 156);
@@ -3038,7 +3038,7 @@ LABEL_10:
       goto LABEL_6;
     case -2:
       v1 = v0;
-      SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+      SetFontStyleShadow_120CCB(4, &unk_1827AD);
       v2 = GetBuildItemName_B2FFA(v0);
       v3 = 13 * v70++ + 21;
       PrintShrinkToFit_102F10(306, v3, (int)v2, 156);
@@ -3171,7 +3171,7 @@ void DrawBuildListScreen_B3CF7()
     v3 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
     v1 = (char *)GetEString_CDF5C(210);
     v2 = sprintf(v4, v1, v3);
-    SetFontStyleShadow_120CCB(3, (int)&unk_1827AD);
+    SetFontStyleShadow_120CCB(3, &unk_1827AD);
     /* vlna 122: asm DrawBuildListScreen_B3CF7 - eax=0EBh, edx=135h, ebx=0C2h, ecx=11h */
     sub_1031C6(235, 309, 194, 17, (int)v4, 2);
     if ( lastScreen_199F19 == 20 || word_19DEA6 == 20 )
@@ -3187,7 +3187,7 @@ void DrawBuildListScreen_B3CF7()
     CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
   }
-  SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(4, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
   sub_B04FD();
   sub_B0663();
@@ -3311,7 +3311,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   sub_AFBC1();
   v5 = (char *)&unk_1827AD;
   dword_19DE8C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 2806);
-  SetFontStyleShadow_120CCB(4, (int)&unk_1827AD);
+  SetFontStyleShadow_120CCB(4, &unk_1827AD);
   LOWORD(v6) = SetFontCharSpacing_120E8C(1);
   v7 = sub_BB954(v6, (int)&unk_1827AD);
   nullsub_7(v7, &unk_1827AD);
@@ -3416,7 +3416,7 @@ _DWORD *sub_B435A()
 {
   _DWORD *result; // eax
 
-  result = LbxReloadNext_126B42((int)aColonyLbx, 1, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColonyLbx, 1, mainPool_192ED4);
   dword_19DEB0 = (int)result;
   return result;
 }

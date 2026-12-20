@@ -2060,14 +2060,14 @@ void sub_12983(int16_t *a1)
 
   v1 = (uint8_t*)dword_192EE8;
   LOWORD(v2) = 1;
-  dword_19B7DC[0] = (int)LbxReloadRecords_126BDD((int)aRacestufLbx, 7, (uint8_t*)dword_192EE8, 0, 1u, 31);
+  dword_19B7DC[0] = (int)LbxReloadRecords_126BDD(aRacestufLbx, 7, (uint8_t*)dword_192EE8, 0, 1u, 31);
   ServiceAudioTick_FE8BE(dword_19B7DC[0], 7, v1, a1);
   do
   {
     v3 = 7;
     v4 = (int16_t *)(int16_t)v2;
     v5 = (uint8_t*)dword_192EE8;
-    v6 = LbxReloadNextRecords_126C37((int)aRacestufLbx, 7, (uint8_t*)dword_192EE8, (int16_t)v2, 1u, 31);
+    v6 = LbxReloadNextRecords_126C37(aRacestufLbx, 7, (uint8_t*)dword_192EE8, (int16_t)v2, 1u, 31);
     LOWORD(v2) = v2 + 1;
     dword_19B7DC[(_DWORD)v4] = (int)v6;
     ServiceAudioTick_FE8BE((int)v6, 7, v5, v4);
@@ -2156,7 +2156,7 @@ void sub_12983(int16_t *a1)
       v25 = Random_1247A0(8u);
       v5 = mainPool_192ED4;
       v3 = 0;
-      v2 = (int)LbxReloadNextRecords_126C37((int)aRacenameLbx, 0, mainPool_192ED4, (int16_t)(8 * v45 + v25 - 1), 1u, 20);
+      v2 = (int)LbxReloadNextRecords_126C37(aRacenameLbx, 0, mainPool_192ED4, (int16_t)(8 * v45 + v25 - 1), 1u, 20);
       ServiceAudioTick_FE8BE(v2, 0, v5, (int16_t *)v23);
       ReleaseBlock_1113CC(mainPool_192ED4, 0);
       v26 = (int16_t *)((uint8_t*)players_197F98 + v23 + 1);
@@ -2380,7 +2380,7 @@ void LoadLeaders_1307F()
   _DWORD v7[5]; // [esp+0h] [ebp-14h] BYREF
 
   GetHeroDataLbxName_7AAD3(v7);
-  v0 = LbxReloadRecords_126BDD((int)v7, 0, mainPool_192ED4, 0, 0x43u, 59);
+  v0 = LbxReloadRecords_126BDD(v7, 0, mainPool_192ED4, 0, 0x43u, 59);
   v6 = leaderTable_1930DC;
   qmemcpy((void *)leaders_1930DC, v0, 0xF71u);
   v1 = (int16_t *)((int)(intptr_t)v6);
@@ -2474,18 +2474,18 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
   int v31; // [esp+4h] [ebp-4h]
 
   GetRemainingBlockSpace_111499(dword_192EF4);
-  dword_192EEC = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 1, dword_192EF4);
-  dword_192E7C = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 2, dword_192EF4);
-  dword_192F10 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 3, dword_192EF4);
-  dword_1932C8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 4, dword_192EF4);
-  dword_192ED8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 5, dword_192EF4);
-  dword_192EF8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 6, dword_192EF4);
-  dword_192F00 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 7, dword_192EF4);
-  dword_1932A8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 8, dword_192EF4);
-  dword_192E8C = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 9, dword_192EF4);
-  dword_192EC4 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 10, dword_192EF4);
-  dword_19340C = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 11, dword_192EF4);
-  dword_1933F0 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 12, dword_192EF4);
+  dword_192EEC = (int)LbxReloadNext_126B42(aBuffer0Lbx, 1, dword_192EF4);
+  dword_192E7C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 2, dword_192EF4);
+  dword_192F10 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 3, dword_192EF4);
+  dword_1932C8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 4, dword_192EF4);
+  dword_192ED8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 5, dword_192EF4);
+  dword_192EF8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 6, dword_192EF4);
+  dword_192F00 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 7, dword_192EF4);
+  dword_1932A8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 8, dword_192EF4);
+  dword_192E8C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 9, dword_192EF4);
+  dword_192EC4 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 10, dword_192EF4);
+  dword_19340C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 11, dword_192EF4);
+  dword_1933F0 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 12, dword_192EF4);
   v1 = 0;
   do
   {
@@ -2510,29 +2510,29 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     ++v5;
   while ( (int16_t)v5 < 5 );
   v6 = dword_192EF4;
-  dword_193080 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 82, dword_192EF4);
+  dword_193080 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 82, dword_192EF4);
   ServiceAudioTick_FE8BE(dword_193080, 82, v6, a1);
   GetRemainingBlockSpace_111499(dword_192EF4);
   dword_1930A8 = 0;
-  dword_193294 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 58, dword_192EF4);
-  v7 = LbxReloadNext_126B42((int)aBuffer0Lbx, 59, dword_192EF4);
+  dword_193294 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 58, dword_192EF4);
+  v7 = LbxReloadNext_126B42(aBuffer0Lbx, 59, dword_192EF4);
   v8 = dword_192EF4;
   dword_1932A4 = (int)v7;
-  dword_19328C = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 60, dword_192EF4);
+  dword_19328C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 60, dword_192EF4);
   ServiceAudioTick_FE8BE(dword_19328C, 61, v8, a1);
-  dword_193284 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 61, dword_192EF4);
-  dword_1932A0 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 62, dword_192EF4);
-  dword_1932C0 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 63, dword_192EF4);
-  dword_193290 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 64, dword_192EF4);
-  dword_1932B4 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 65, dword_192EF4);
-  dword_193278 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 66, dword_192EF4);
-  dword_1932C4 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 67, dword_192EF4);
-  dword_19329C = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 68, dword_192EF4);
-  dword_1932B8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 69, dword_192EF4);
-  dword_193280 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 70, dword_192EF4);
-  dword_193288 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 71, dword_192EF4);
+  dword_193284 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 61, dword_192EF4);
+  dword_1932A0 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 62, dword_192EF4);
+  dword_1932C0 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 63, dword_192EF4);
+  dword_193290 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 64, dword_192EF4);
+  dword_1932B4 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 65, dword_192EF4);
+  dword_193278 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 66, dword_192EF4);
+  dword_1932C4 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 67, dword_192EF4);
+  dword_19329C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 68, dword_192EF4);
+  dword_1932B8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 69, dword_192EF4);
+  dword_193280 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 70, dword_192EF4);
+  dword_193288 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 71, dword_192EF4);
   v9 = 205;
-  dword_1931B8 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, 72, dword_192EF4);
+  dword_1931B8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 72, dword_192EF4);
   v10 = 0;
   GetRemainingBlockSpace_111499(dword_192EF4);
   do
@@ -2560,14 +2560,14 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     do
     {
       v13 = (int16_t)v31;
-      v14 = LbxReloadNext_126B42((int)aBuffer0Lbx, v9, dword_192EF4);
+      v14 = LbxReloadNext_126B42(aBuffer0Lbx, v9, dword_192EF4);
       ++v31;
       v15 = 16 * i + 4 * v13;
       v16 = dword_192EF4;
       v17 = v9;
       *(int *)((char *)dword_190518 + v15) = (int)v14;
       ++v9;
-      *(int *)((char *)dword_190598 + v15) = (int)LbxReloadNext_126B42((int)aBuffer0Lbx, v17, v16);
+      *(int *)((char *)dword_190598 + v15) = (int)LbxReloadNext_126B42(aBuffer0Lbx, v17, v16);
     }
     while ( (int16_t)v31 < 4 );
   }
@@ -2596,7 +2596,7 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     ServiceAudioTick_FE8BE(0, v17, v16, (int16_t *)v21);
     v16 = dword_192EF4;
     v17 = (int16_t)v21;
-    v22 = LbxReloadNext_126B42((int)aGstarLbx, (int16_t)v21, dword_192EF4);
+    v22 = LbxReloadNext_126B42(aGstarLbx, (int16_t)v21, dword_192EF4);
     v24 = (int16_t)v23;
     ++v21;
     ++v23;
@@ -2608,7 +2608,7 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
   dword_19D214 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, 220);
   do
   {
-    v27 = LbxReloadNext_126B42((int)aBuffer0Lbx, v25, dword_192EF4);
+    v27 = LbxReloadNext_126B42(aBuffer0Lbx, v25, dword_192EF4);
     v28 = (int16_t)v26;
     ++v25;
     ++v26;

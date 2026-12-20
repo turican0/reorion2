@@ -201,7 +201,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   curColony_19F7A8 = planets_1930D4[curColonyPlanet_19F7BC].colony;
   dword_19F82C = curColonyStar_19F7B8;
   byte_182AC8 = 0;
-  dword_19F394 = (int)LbxReloadNext_126B42((int)aColonyLbx, 6, mainPool_192ED4);
+  dword_19F394 = (int)LbxReloadNext_126B42(aColonyLbx, 6, mainPool_192ED4);
   nullsub_7(dword_19F394, 6);
   if ( sub_C5C85() )
   {
@@ -1238,7 +1238,7 @@ int SetColonyShadowFont_BAEFE()
 {
   SetFontEffectColors_120DED(80, 80);
   SetFontEffectColors_120DED(80, 80);
-  SetFontStyleShadow_120CCB(3, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(3, &unk_182C2E);
   SetFontColors2_120EB9((int)&unk_182C26);
   return SetFontColors3_120F07((int)&unk_182C46);
 }
@@ -1320,7 +1320,7 @@ int sub_BB012( unsigned int a1, unsigned int a2)
 int SetColonyFont_BB04E( unsigned int a1)
 {
   SetFontEffectColors_120DED(80, 80);
-  SetFontStyleShadow_120CCB(a1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(a1, &unk_182C2E);
   SetFontColors2_120EB9((int)&unk_182C26);
   return SetFontColors3_120F07((int)&unk_182C46);
 }
@@ -1483,7 +1483,7 @@ int AbortColonistDrag_BB2CB(int a1)
 /* wave 182: 0xBB39A jumps into the tail of sub_BBB9F (LbxCacheLoad_127C27) */
 int sub_BB382(int a1)
 {
-  return LbxCacheLoad_127C27((int)aRaceiconLbx, (int16_t)(13 * a1 + 11), lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aRaceiconLbx, (int16_t)(13 * a1 + 11), lbxCachePool_193174);
 }
 
 
@@ -1591,7 +1591,7 @@ int GetColonistIcon_BB4A9( int a1, int a2)
   v8 = GetColonistKind_BCACF(a1, a2);
   v5 = players_197F98[GetColonistOwner_BADCC(a1, a2)].picture;
   if ( (*(_BYTE *)((uint8_t*)&colonies_192B18[v3] + 4 * v4 + 13) & 4) != 0 )
-    return LbxCacheLoad_127C27((int)aRaceiconLbx, (int16_t)(13 * v5 + 12), lbxCachePool_193174);
+    return LbxCacheLoad_127C27(aRaceiconLbx, (int16_t)(13 * v5 + 12), lbxCachePool_193174);
   else
     return GetColonistPicture_BB54D(v7, v8, v5);
 }
@@ -1623,13 +1623,13 @@ int GetColonistPicture_BB54D( int a1, unsigned int a2, int a3)
   {
     v3 = lbxCachePool_193174;
     v4 = 13 * a3 + 2 * a1 + 1;
-    return LbxCacheLoad_127C27((int)aRaceiconLbx, v4, v3);
+    return LbxCacheLoad_127C27(aRaceiconLbx, v4, v3);
   }
   if ( !a2 )
   {
     v3 = lbxCachePool_193174;
     v4 = 13 * a3 + 2 * a1;
-    return LbxCacheLoad_127C27((int)aRaceiconLbx, v4, v3);
+    return LbxCacheLoad_127C27(aRaceiconLbx, v4, v3);
   }
   if ( a2 < 3u )
     return 0;
@@ -1643,14 +1643,14 @@ int GetColonistPicture_BB54D( int a1, unsigned int a2, int a3)
       return 0;
     v6 = 169;
   }
-  return LbxCacheLoad_127C27((int)aRaceiconLbx, v6, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aRaceiconLbx, v6, lbxCachePool_193174);
 }
 
 
 //----- (000BB5BB) --------------------------------------------------------
 int sub_BB5BB( int a1, int a2)
 {
-  return LbxCacheLoad_127C27((int)aRaceiconLbx, (int16_t)(13 * a2 + a1 + 6), lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aRaceiconLbx, (int16_t)(13 * a2 + a1 + 6), lbxCachePool_193174);
 }
 
 
@@ -1690,7 +1690,7 @@ int GetCurrentPlayerJobIcon_BB5DB( int a1, int a2)
   {
     v5 = v4 + 7;
   }
-  return LbxCacheLoad_127C27((int)aRaceiconLbx, v5, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aRaceiconLbx, v5, lbxCachePool_193174);
 }
 
 
@@ -1774,7 +1774,7 @@ LABEL_9:
       v7 = lbxCachePool_193174;
       v8 = v5;
 LABEL_5:
-      result = LbxCacheLoad_127C27((int)aRaceiconLbx, v8, v7);
+      result = LbxCacheLoad_127C27(aRaceiconLbx, v8, v7);
       break;
     default:
       result = 0;
@@ -1816,13 +1816,13 @@ _DWORD *LoadColonyPopupPictures_BB822()
 {
   _DWORD *result; // eax
 
-  dword_182BD9 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 1, mainPool_192ED4);
-  dword_182BDD = (int)LbxReloadNext_126B42((int)aColpupsLbx, 2, mainPool_192ED4);
-  dword_182BE1 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 4, mainPool_192ED4);
-  dword_182BE5 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 7, mainPool_192ED4);
-  dword_182BE9 = (int)LbxReloadNext_126B42((int)aColpupsLbx, 8, mainPool_192ED4);
-  dword_182BED = (int)LbxReloadNext_126B42((int)aColpupsLbx, 9, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aColpupsLbx, 21, mainPool_192ED4);
+  dword_182BD9 = (int)LbxReloadNext_126B42(aColpupsLbx, 1, mainPool_192ED4);
+  dword_182BDD = (int)LbxReloadNext_126B42(aColpupsLbx, 2, mainPool_192ED4);
+  dword_182BE1 = (int)LbxReloadNext_126B42(aColpupsLbx, 4, mainPool_192ED4);
+  dword_182BE5 = (int)LbxReloadNext_126B42(aColpupsLbx, 7, mainPool_192ED4);
+  dword_182BE9 = (int)LbxReloadNext_126B42(aColpupsLbx, 8, mainPool_192ED4);
+  dword_182BED = (int)LbxReloadNext_126B42(aColpupsLbx, 9, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColpupsLbx, 21, mainPool_192ED4);
   dword_182C0D = (int)result;
   return result;
 }
@@ -1858,7 +1858,7 @@ int LoadStarPictures_BB91D()
   v1 = 0;
   do
   {
-    v2 = LbxReloadNext_126B42((int)aGstarLbx_0, v0++, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(aGstarLbx_0, v0++, mainPool_192ED4);
     v3 = (int)v2;
     result = (int16_t)v1++;
     dword_190688[result] = v3;
@@ -1999,7 +1999,7 @@ LABEL_19:
 LABEL_20:
       v4 = lbxCachePool_193174;
 LABEL_21:
-      result = LbxCacheLoad_127C27((int)v3, v2, v4);
+      result = LbxCacheLoad_127C27(v3, v2, v4);
       break;
     default:
       result = 0;
@@ -2014,7 +2014,7 @@ LABEL_21:
 int sub_BBB8A(int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return LbxCacheLoad_127C27((int)aColony2Lbx, (int16_t)a1 + 19, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColony2Lbx, (int16_t)a1 + 19, lbxCachePool_193174);
 }
 
 
@@ -2022,7 +2022,7 @@ int sub_BBB8A(int a1)
 int sub_BBB9F( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return LbxCacheLoad_127C27((int)aColonyLbx, a1 + 9, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColonyLbx, a1 + 9, lbxCachePool_193174);
 }
 
 
@@ -2077,7 +2077,7 @@ int sub_BBC46( int a1, int a2, int a3)
     v3 = 4 * a2 + 27;
   else
     v3 = 4 * a2;
-  return LbxCacheLoad_127C27((int)aColony2Lbx, a1 + v3, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColony2Lbx, a1 + v3, lbxCachePool_193174);
 }
 
 
@@ -2095,7 +2095,7 @@ int sub_BBC6F( int a1, int a2, int a3)
     v3 = 4 * a2 + 35;
   else
     v3 = 4 * a2 + 8;
-  return LbxCacheLoad_127C27((int)aColony2Lbx, a1 + v3, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColony2Lbx, a1 + v3, lbxCachePool_193174);
 }
 
 
@@ -3156,7 +3156,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
       v13 = (char *)GetEString_CDF5C(124);
       v14 = sprintf(v23, v13, v6);
       SetFontEffectColors_120DED(80, 80);   /* wave 182: 0xBD039 edx = 50h, sprintf_ keeps it */
-      SetFontStyleShadow_120CCB(3, (int)&unk_182C2E);
+      SetFontStyleShadow_120CCB(3, &unk_182C2E);
       SetFontColors2_120EB9((int)&unk_182C26);
       SetFontColors3_120F07((int)&unk_182C46);
       WORD2(v14) = 479 - *(_WORD *)(GetCurrentPlayerJobIcon_BB5DB(v22, players_197F98[v24].picture) + 2);
@@ -3309,14 +3309,14 @@ int DrawColonyLeaderInfo_BD26C()
   result = stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C];
   if ( result != -1 )
   {
-    dword_192EE4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_5, 0, lbxCachePool_193174);
+    dword_192EE4 = LbxCacheLoad_127C27(aBuffer0Lbx_5, 0, lbxCachePool_193174);
     RemapPicture_133C9C(dword_192EE4, 0);
     v1 = LoadColonyGraphic_BBA8E(33);
     FlicDraw_12A478(544, 351, v1);
     v2 = LoadColonyGraphic_BBA8E(30);
     FlicDraw_12A478(550, 357, v2);
     SetFontEffectColors_120DED(80, 80);
-    SetFontStyleShadow_120CCB(2, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(2, &unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
     v3 = &leaderTable_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
@@ -3396,7 +3396,7 @@ int DrawColonyTitle_BD434()
     v2 = (char *)GetEString_CDF5C(97);
     v3 = sprintf(v19, v2, (char *)(intptr_t)v16, v17);
     SetFontEffectColors_120DED((int16_t)(80), 80);
-    SetFontStyleShadow_120CCB(4, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(4, &unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
   }
@@ -3433,7 +3433,7 @@ LABEL_10:
   if ( IsEvent17AtColony_23509(curColony_19F7A8) )
   {
     SetFontEffectColors_120DED(80, 80);
-    SetFontStyleShadow_120CCB(4, (int)&unk_182C2E);
+    SetFontStyleShadow_120CCB(4, &unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
     SetFontCharSpacing_120E8C(2);
@@ -3442,7 +3442,7 @@ LABEL_10:
   }
 LABEL_11:
   SetFontEffectColors_120DED(80, 80);
-  SetFontStyleShadow_120CCB(4, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(4, &unk_182C2E);
   SetFontColors2_120EB9((int)&unk_182C26);
   SetFontColors3_120F07((int)&unk_182C46);
   v10 = 0;
@@ -3458,7 +3458,7 @@ LABEL_11:
   v12 = sub_BC972(curColony_19F7A8, -1, -1, -1, -1, -1);
   v13 = (char *)GetEString_CDF5C(424);
   v14 = sprintf(v19, v13, v12 + v0 / 1000, v0 % 1000, v1);
-  SetFontStyleShadow_120CCB(2, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(2, &unk_182C2E);
   PrintRight_1210B7(638, 3, v19);
   SetFontEffectColors_120DED(80, 80);
   return SetColonyFont_BB04E(3u);
@@ -3776,7 +3776,7 @@ int PrintBuildTurns_BDCD8()
   _BYTE v4[500]; // [esp+0h] [ebp-1F4h] BYREF
 
   v0 = GetColonyBuildTurns_BDC93(curColony_19F7A8);
-  SetFontStyleShadow_120CCB(0, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(0, &unk_182C2E);
   if ( g_orion150 )   /* 1.50 0BDCFB: sub_1EE5AF, the rest nop */
   {
     sub_1EE5AF((uint16_t)v0);
@@ -3862,7 +3862,7 @@ LABEL_24:
     if ( v0 <= -8 )
       goto LABEL_33;
     v4 = (int16_t *)LbxCacheLoad_127C27(
-                      (int)aRaceiconLbx,
+                      aRaceiconLbx,
                       (int16_t)(13 * players_197F98[currentPlayer_19999C].picture + 11),
                       lbxCachePool_193174);
     goto LABEL_20;
@@ -3891,12 +3891,12 @@ LABEL_27:
 LABEL_33:
   sub_BDA57();
   strcpy(v10, GetBuildItemName_B2FFA(v0));
-  SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
   /* vlna 122: asm 0xBDE4A - eax=20Ah, edx=26h, ebx=70h, ecx=8Dh */
   sub_10315D(522, 38, 112, 141, (int)v10, 2);
   if ( colonies_192B18[curColony_19F7A8].autobuild )
   {
-    SetFontStyleShadow_120CCB(1, (int)&unk_182C26);
+    SetFontStyleShadow_120CCB(1, &unk_182C26);
     v8 = GetEString_CDF5C(189);
     PrintCentered_1210FD(578, 28, v8);
   }
@@ -4075,7 +4075,7 @@ int sub_BE306(int a1)
       v1 = -1;
       break;
   }
-  return LbxCacheLoad_127C27((int)aColonyLbx, (int16_t)v1 + 9, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColonyLbx, (int16_t)v1 + 9, lbxCachePool_193174);
 }
 
 
@@ -5799,7 +5799,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
 int GetPlanetPicture_C0965(int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return LbxCacheLoad_127C27((int)aPlanetsLbx, (int16_t)a1, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aPlanetsLbx, (int16_t)a1, lbxCachePool_193174);
 }
 
 
@@ -6039,7 +6039,7 @@ void sub_C0E1D( int a1, int a2, int a3)
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v8 = a3;
-  SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
   Fill_128C32((int16_t)(a1 + 5), (int16_t)(a2 + 2), (int16_t)(a1 + 176), (int16_t)(a2 + 195), 233);
   v4 = sub_C0DBC(a3);   /* wave 182: 0xC0E73 */
   RemapPicture_133C9C(v4, (int16_t)a2);

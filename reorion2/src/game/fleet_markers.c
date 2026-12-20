@@ -678,7 +678,7 @@ int LoadFleetIcon_A0D78( int a1, int a2)
     v8 = v7;
     v9 = 4 * v7;
     v10 = v3;
-    v11 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, v3 + v9 + 205, lbxCachePool_193174);
+    v11 = LbxCacheLoad_127C27(aBuffer0Lbx_3, v3 + v9 + 205, lbxCachePool_193174);
     if ( a2 )
       dword_1905F8[4 * v8 + v10] = v11;
     else
@@ -693,18 +693,18 @@ int LoadFleetIcon_A0D78( int a1, int a2)
     if ( a2 )
     {
       v13 = 4 * v12;
-      v11 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, v4 + 4 * v12 + 241, lbxCachePool_193174);
+      v11 = LbxCacheLoad_127C27(aBuffer0Lbx_3, v4 + 4 * v12 + 241, lbxCachePool_193174);
       dword_190518[v4 + v13] = v11;
     }
     else
     {
       v14 = 4 * v12;
-      v11 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, v5 + 4 * v12 + 241, lbxCachePool_193174);
+      v11 = LbxCacheLoad_127C27(aBuffer0Lbx_3, v5 + 4 * v12 + 241, lbxCachePool_193174);
       dword_190598[v5 + v14] = v11;
     }
     return v11;
   }
-  result = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, v3 + 237, lbxCachePool_193174);
+  result = LbxCacheLoad_127C27(aBuffer0Lbx_3, v3 + 237, lbxCachePool_193174);
   if ( a2 )
     dword_1906B0[v3] = result;
   else
@@ -1076,7 +1076,7 @@ void sub_A1455()
       {
         if ( i == v17 )
         {
-          dword_193414 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, i + 237, lbxCachePool_193174);
+          dword_193414 = LbxCacheLoad_127C27(aBuffer0Lbx_3, i + 237, lbxCachePool_193174);
           dword_1906B0[i] = dword_193414;
         }
       }
@@ -1091,7 +1091,7 @@ void sub_A1455()
           v14 = v5 - 9;
           if ( v14 == j && k == v17 )
           {
-            v15 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, 4 * v14 + 241 + k, lbxCachePool_193174);
+            v15 = LbxCacheLoad_127C27(aBuffer0Lbx_3, 4 * v14 + 241 + k, lbxCachePool_193174);
             dword_190518[4 * j + k] = v15;
             dword_193414 = v15;
             v11 = 1;
@@ -1108,7 +1108,7 @@ void sub_A1455()
       {
         if ( m == v5 && n == v16 )
         {
-          v9 = LbxCacheLoad_127C27((int)aBuffer0Lbx_3, n + 4 * v5 + 205, lbxCachePool_193174);
+          v9 = LbxCacheLoad_127C27(aBuffer0Lbx_3, n + 4 * v5 + 205, lbxCachePool_193174);
           dword_1905F8[4 * v5 + n] = v9;
           v3 = 1;
           dword_193414 = v9;
@@ -1400,7 +1400,7 @@ char sub_A1BC9( int a1, _BYTE *a2, _BYTE *a3)
   char result; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v3 = (_BYTE *)LbxCacheLoad_127C27((int)aBuffer0Lbx_3, a1 + 205, lbxCachePool_193174);
+  v3 = (_BYTE *)LbxCacheLoad_127C27(aBuffer0Lbx_3, a1 + 205, lbxCachePool_193174);
   *a2 = *v3;
   result = v3[2];
   *a3 = result;

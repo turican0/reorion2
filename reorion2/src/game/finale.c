@@ -303,12 +303,12 @@ int DrawFinaleBackground_C6313()
   _DWORD *v2; // eax
 
   SetPageOff_124D41();
-  v0 = (640 - *(int16_t *)LbxReloadNext_126B42((int)aMainpupsLbx, 83, mainPool_192ED4)) / 2;
-  v1 = 480 - *((int16_t *)LbxReloadNext_126B42((int)aMainpupsLbx, 83, mainPool_192ED4) + 1);
+  v0 = (640 - *(int16_t *)LbxReloadNext_126B42(aMainpupsLbx, 83, mainPool_192ED4)) / 2;
+  v1 = 480 - *((int16_t *)LbxReloadNext_126B42(aMainpupsLbx, 83, mainPool_192ED4) + 1);
   word_19994C = 1;
   byte_199F37 = 1;
   DrawMainScreen_84E9D();
-  v2 = LbxReloadNext_126B42((int)aMainpupsLbx, 83, mainPool_192ED4);
+  v2 = LbxReloadNext_126B42(aMainpupsLbx, 83, mainPool_192ED4);
   FlicDraw_12A478(v0 + 3, v1 / 2 + 1, (int)v2);
   return ClearPaletteChanged_131922(0, 255);
 }

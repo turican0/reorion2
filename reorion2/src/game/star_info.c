@@ -82,7 +82,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   loc_56 = v25;
   *a8 = 0;
   *a9 = 12;
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   qmemcpy(buf_2E, BuildColorRamp_8E5C5((uint16_t)loc_3A, 60, 67), 8u);
   v26 = (uint16_t)planets_1930D4[a5].colony;
   if ( v26 <= -1 )
@@ -400,7 +400,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
   }
   else
   {
-    dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+    dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
     v15 = 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * a5);
     LOWORD(v16) = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * a5));
     v64 = v16;
@@ -568,7 +568,7 @@ int sub_A2C11( int a1, int a2, int a3)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v5 = a3;
   v6 = players_197F98[v5].color;
-  v7 = (_WORD *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, players_197F98[v5].color + 35, lbxCachePool_193174);
+  v7 = (_WORD *)LbxCacheLoad_127C27(aBuffer0Lbx_4, players_197F98[v5].color + 35, lbxCachePool_193174);
   dword_1904F8[v6] = (int)v7;
   return FlicDraw_12A478(a1 - *v7 + 2, a2, (int)v7);
 }
@@ -592,13 +592,13 @@ char sub_A2C66( int a1, int a2, int a3, int a4, int a5, int a6)
   if ( sub_79D48(&stars_19306C[a1]) )
   {
     v7 -= 12;
-    dword_1904D0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 33, lbxCachePool_193174);
+    dword_1904D0 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 33, lbxCachePool_193174);
     FlicDraw_12A478(v7, v8, dword_1904D0);
   }
   result = sub_79D40(&stars_19306C[a1]);
   if ( result )
   {
-    dword_1904A0 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 21, lbxCachePool_193174);
+    dword_1904A0 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 21, lbxCachePool_193174);
     return FlicDraw_12A478(v7 - 12, v8 + 1, dword_1904A0);
   }
   return result;
@@ -616,7 +616,7 @@ void sub_A2D2D(int a1, int a2, int a3)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a3;
   v4 = players_197F98[v3].color;
-  dword_1904D8[v4] = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, players_197F98[v3].color + 43, lbxCachePool_193174);
+  dword_1904D8[v4] = LbxCacheLoad_127C27(aBuffer0Lbx_4, players_197F98[v3].color + 43, lbxCachePool_193174);
   FlicDraw_12A478((int16_t)(a1 - *(int16_t *)(intptr_t)dword_1904D8[v4]), (int16_t)a2, dword_1904D8[v4]);   /* wave 184: A2D77 jmp A2C5D */
 }
 
@@ -666,13 +666,13 @@ _DWORD *sub_A2D7C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a
   v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v12 + 10);
   v25 = a5 + a3 + a8;
   v14 = a7 + a6 + a4;
-  v15 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v28 + 77, lbxCachePool_193174);
+  v15 = LbxCacheLoad_127C27(aBuffer0Lbx_4, v28 + 77, lbxCachePool_193174);
   v16 = lbxCachePool_193174;
   dword_193194[v28] = v15;
-  v17 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v28 + 77, v16);
+  v17 = LbxCacheLoad_127C27(aBuffer0Lbx_4, v28 + 77, v16);
   DrawPictureToBitmap_12F578(dword_19D21C, v17);
   v18 = v26;
-  dword_1933F8[v18] = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v26 + 143, lbxCachePool_193174);
+  dword_1933F8[v18] = LbxCacheLoad_127C27(aBuffer0Lbx_4, v26 + 143, lbxCachePool_193174);
   FlicSetFrame_12B753(dword_1933F8[v18], v24);
   v23 = a2;
   v29 = v22 + v14 + 90 - 2;
@@ -688,7 +688,7 @@ _DWORD *sub_A2D7C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a
   sub_12E64F(v13, v13, 30, 0);
   sub_12EFBD((int16_t)(v21 + 141), (int16_t)(v22 + 74), (_WORD *)dword_19D21C, (int *)v13, 0);
   FlicDraw_12A478(v25 + 16, v14 + 12, dword_19D21C);
-  v19 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v26 + 143, lbxCachePool_193174);
+  v19 = LbxCacheLoad_127C27(aBuffer0Lbx_4, v26 + 143, lbxCachePool_193174);
   dword_1933F8[v18] = v19;
   FlicSetFrame_12B753(v19, v24);
   sub_A3D84((int *)((uint8_t*)&dword_193184[v23] + 10), dword_193184[v23].unknown0);
@@ -707,7 +707,7 @@ int sub_A3025( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
   a7 = (int16_t)a7;   /* wave 185: the stack word arg_0 is read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v9 = (_WORD *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, stars_19306C[a1].spectralClass + 83, lbxCachePool_193174);
+  v9 = (_WORD *)LbxCacheLoad_127C27(aBuffer0Lbx_4, stars_19306C[a1].spectralClass + 83, lbxCachePool_193174);
   dword_19D218 = (int)v9;
   if ( currentScreen_199A08 == 29 )
   {
@@ -729,7 +729,7 @@ int sub_A3025( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
    which blits the loaded sprite - the frame of the Star System window. */
 void sub_A30C5(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   FlicDraw_12A478((int16_t)(a1 + a3), (int16_t)(a2 + a4), dword_193070);   /* loc_A30BA */
 }
 // A30FB: PORT (wave 170): the JUMPOUT to A30BA is the tail shared with
@@ -764,7 +764,7 @@ void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
       }
       else
       {
-        dword_193410 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 91, lbxCachePool_193174);
+        dword_193410 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 91, lbxCachePool_193174);
         FlicSetFrame_12B753(dword_193410, v10);
         FlicDraw_12A478(v14, v12, dword_193410);
       }
@@ -1145,7 +1145,7 @@ int sub_A3A15( int a1, int a2, int a3, int a4, int a5)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v6 = (uint16_t)planets_1930D4[a1].colony;
   v26 = 0;
-  dword_193190 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 75, lbxCachePool_193174);
+  dword_193190 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 75, lbxCachePool_193174);
   v25 = *(_WORD *)dword_193190;
   v23 = *(_WORD *)(dword_193190 + 2);
   if ( v6 <= -1 )
@@ -1313,7 +1313,7 @@ int sub_A3D84(int *a1, int a2)
     v9 = 50;
   else
     v9 = v7 + 5 * v4;
-  result = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v9 + 92, lbxCachePool_193174);
+  result = LbxCacheLoad_127C27(aBuffer0Lbx_4, v9 + 92, lbxCachePool_193174);
   *a1 = result;
   return result;
 }
@@ -1328,7 +1328,7 @@ void sub_A3E3D(int a1, int a2, _WORD *a3, _WORD *a4, _WORD *a5)
   int16_t v9; // dx
 
   a2 = (int16_t)a2;   /* edx spilled to var_4 (word ptr): read as a word */
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   if ( currentScreen_199A08 == 29 )
   {
     dword_1931C4[3 * a2] = LoadFleetBanner_A5844(a2);
@@ -1460,12 +1460,12 @@ void sub_A404E( int a1)
   sub_13AAC1();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   dword_193184 = (type_rec_193184 *)AllocateNextBlock_110D3C((PoolMemType*)dword_19D214, 70);
-  v4 = (int16_t *)LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+  v4 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v5 = *v4;
   word_192FE0[0] = v4[1];
   v6 = stars_19306C[v2].spectralClass;
   word_192FE2[0] = v5;
-  v7 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v6 + 83, lbxCachePool_193174);
+  v7 = LbxCacheLoad_127C27(aBuffer0Lbx_4, v6 + 83, lbxCachePool_193174);
   v8 = stars_19306C;
   dword_190470[stars_19306C[v2].spectralClass] = v7;
   v9 = v8[v2].spectralClass;
@@ -2022,7 +2022,7 @@ void sub_A4C41( int a1, int a2, int a3, int a4, int a5)
   LOWORD(v8) = HIWORD(fontIndex_1B61E4);
   v18 = v8;
   v9 = GetFontHeight_122259();
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_4, 73, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v21 = a1 + a3 + *(int16_t *)dword_193070 / 2;
   v19 = a2 + a4 + 17 + (20 - (int16_t)(v9 + 1)) / 2;
   FitFontToWidth_8FDA1(a5, (int)v15, v18, v7, 0, v17, 1);
@@ -2648,19 +2648,19 @@ int LoadFleetBanner_A5844( int a1)
   {
     v2 = lbxCachePool_193174;
     v3 = players_197F98[v1].color + 273;
-    return LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v3, v2);
+    return LbxCacheLoad_127C27(aBuffer0Lbx_4, v3, v2);
   }
   if ( v1 == 8 )
   {
     v3 = 281;
     v2 = lbxCachePool_193174;
-    return LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v3, v2);
+    return LbxCacheLoad_127C27(aBuffer0Lbx_4, v3, v2);
   }
   if ( v1 < 15 )
   {
     v2 = lbxCachePool_193174;
     v3 = (int16_t)(v1 - 9) + 282;
-    return LbxCacheLoad_127C27((int)aBuffer0Lbx_4, v3, v2);
+    return LbxCacheLoad_127C27(aBuffer0Lbx_4, v3, v2);
   }
   return 0;
 }
@@ -2792,7 +2792,7 @@ int16_t ShowHelpPage_A59A1(int a1)
   do
   {
     MarkBlock_1112EC(dword_19D354, v0);
-    v1 = LbxReloadNextRecords_126C37((int)v31, 0, dword_19D354, (int16_t)v38, 1u, 1403);
+    v1 = LbxReloadNextRecords_126C37(v31, 0, dword_19D354, (int16_t)v38, 1u, 1403);
     v34 = (uint16_t)v48;
     v2 = 1403 * (uint16_t)v48;
     qmemcpy(&v30[v2], v1, 0x57Bu);
@@ -2828,7 +2828,7 @@ int16_t ShowHelpPage_A59A1(int a1)
     dword_19D354 = (int)v7;
   }
   v8 = 11;
-  v36 = LbxReloadNext_126B42((int)aTextboxLbx, 3, dword_19D354);
+  v36 = LbxReloadNext_126B42(aTextboxLbx, 3, dword_19D354);
   v46 = 0;
   v9 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)dword_19D354, 12500);
   dword_19D36B = (int)v9;
@@ -2968,7 +2968,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int a3)
     v3 = sub_103D0C();
   v26 = v3;
   sub_A6166((int16_t *)&v27, &v22, (uint16_t)v21);
-  v20 = LbxReloadNext_126B42((int)aTextboxLbx, 3, dword_19D354);
+  v20 = LbxReloadNext_126B42(aTextboxLbx, 3, dword_19D354);
   if ( v30 )
   {
     sub_120940(5, (int)v17);
@@ -3051,7 +3051,7 @@ int sub_A6166(int16_t *a1, _WORD *a2, int a3)
   *a2 = v5;
   LOWORD(v5) = *a2;
   v16 = v5;
-  v9 = (_WORD *)LbxCacheLoad_127C27((int)aTextboxLbx, 0, lbxCachePool_193174);
+  v9 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 0, lbxCachePool_193174);
   RemapPicture_133C9C((int)v9, 0);
   sub_129130(
     (int16_t)(*a1 + 5),
@@ -3063,7 +3063,7 @@ int sub_A6166(int16_t *a1, _WORD *a2, int a3)
     (uint8_t)byte_1BC7A0);
   sub_12B7E1(*a1, (int16_t)v16, v9);
   v16 += v17;
-  v10 = (_WORD *)LbxCacheLoad_127C27((int)aTextboxLbx, 1, lbxCachePool_193174);
+  v10 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 1, lbxCachePool_193174);
   SaveWindowAndClipping_8FD71(&v12);
   v15 = v13 + v16;
   v6 = (int16_t)v16;
@@ -3072,7 +3072,7 @@ int sub_A6166(int16_t *a1, _WORD *a2, int a3)
   EnableClipping_12B634();
   sub_12B7E1(*a1, v6, v10);
   RestoreWindowAndClipping_8FD56(v12);
-  v7 = (_WORD *)LbxCacheLoad_127C27((int)aTextboxLbx, 2, lbxCachePool_193174);
+  v7 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 2, lbxCachePool_193174);
   sub_12B7E1(*a1, v11, v7);
   result = v14 + v15;
   word_19D35C = v14 + v15;
@@ -3113,7 +3113,7 @@ int ShowTextBox_A62E0(int a1)
     byte_19D36A = 1;
   }
   dword_19D354 = (int)v2;
-  v3 = LbxCacheLoad_127C27((int)aTextboxLbx, 0, lbxCachePool_193174);
+  v3 = LbxCacheLoad_127C27(aTextboxLbx, 0, lbxCachePool_193174);
   return RemapPicture_133C9C(v3, 0);
 }
 
@@ -3879,7 +3879,7 @@ _DWORD *sub_A742B()
 {
   _DWORD *result; // eax
 
-  result = LbxReloadNext_126B42((int)aBeamsLbx, 88, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aBeamsLbx, 88, mainPool_192ED4);
   dword_19D5BC = (int)result;
   return result;
 }
@@ -3907,7 +3907,7 @@ void sub_A744A()
       v2 = 0;
       do
       {
-        v3 = LbxReloadNext_126B42((int)aBeamsLbx, v1++, mainPool_192ED4);
+        v3 = LbxReloadNext_126B42(aBeamsLbx, v1++, mainPool_192ED4);
         v4 = (i << 6) + (v0 << 7) + 4 * (int16_t)v2++;
         *(int *)((char *)&dword_19D410 + v4) = (int)v3;
       }
@@ -3935,7 +3935,7 @@ void sub_A74C5()
     v2 = 0;
     do
     {
-      v3 = LbxReloadNext_126B42((int)aBeamsLbx, v0, mainPool_192ED4);
+      v3 = LbxReloadNext_126B42(aBeamsLbx, v0, mainPool_192ED4);
       v4 = 4 * (int16_t)v2++ + (v1 << 6);
       *(int *)((char *)&dword_19D390 + v4) = (int)v3;
     }

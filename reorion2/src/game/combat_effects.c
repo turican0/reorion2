@@ -2333,7 +2333,7 @@ int sub_3B3ED( int a1, int a2, int a3)
   v4 = 51 - (v3->unknown37 + 1) / 2;
   if ( v3->unknown37 == 4 )
     LOWORD(v4) = v4 - 1;
-  v5 = LbxCacheLoad_127C27((int)aCmbtsfxLbx, (int16_t)v4, lbxCachePool_193174);
+  v5 = LbxCacheLoad_127C27(aCmbtsfxLbx, (int16_t)v4, lbxCachePool_193174);
   v6 = v5;
   v7 = (int16_t *)v5;
   LOWORD(v5) = *(_WORD *)(v5 + 6);
@@ -2382,7 +2382,7 @@ _BYTE *sub_3B4C0( int a1, int a2, int a3)
   MarkBlock_1112EC(mainPool_192ED4, v17);
   (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
   v7 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
-  v8 = LbxCacheLoad_127C27((int)aCmbtsfxLbx, 46 - (combatUnits_192864[v4].unknown37 + 1) / 2, lbxCachePool_193174);
+  v8 = LbxCacheLoad_127C27(aCmbtsfxLbx, 46 - (combatUnits_192864[v4].unknown37 + 1) / 2, lbxCachePool_193174);
   if ( combatUnits_192864[v4].unknown310 == 1 )
   {
     v9 = word_19987A / 2 % 8;
@@ -2430,7 +2430,7 @@ void sub_3B627( int a1, int a2)
   a2 = (int16_t)a2;   /* edx spilled to var_28 (word ptr): read as a word */
   if ( word_1998F6 && !word_1998E0 )
   {
-    v2 = LbxCacheLoad_127C27((int)aCmbtsfxLbx, 47, lbxCachePool_193174);
+    v2 = LbxCacheLoad_127C27(aCmbtsfxLbx, 47, lbxCachePool_193174);
     v3 = FlicUnpackIfNeeded_12B79D(v2);
     LOWORD(v3) = *(_WORD *)(v2 + 6);
     v18 = v3;
@@ -2462,7 +2462,7 @@ void sub_3B627( int a1, int a2)
       MarkTime_12C2A0();
       SetPageOff_124D41();
       FlicSetFrame_12B753(v2, v7 % (int16_t)v18);
-      v2 = LbxCacheLoad_127C27((int)aCmbtsfxLbx, 47, lbxCachePool_193174);
+      v2 = LbxCacheLoad_127C27(aCmbtsfxLbx, 47, lbxCachePool_193174);
       DrawPictureToBitmap_12F578((int)v14, v2);
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
@@ -3070,11 +3070,11 @@ int sub_3C539(int a1, int a2, int a3, int a4)
   v41 = a3;   /* wave 184: push ebx in the prologue */
 
   Fill_128C32(401, 379, 488, 467, 0);
-  v27 = LbxCacheLoad_127C27((int)aCombatLbx_1, 45, lbxCachePool_193174);
+  v27 = LbxCacheLoad_127C27(aCombatLbx_1, 45, lbxCachePool_193174);
   FlicDraw_12A478(401, 379, v27);
   *(_DWORD *)((char *)&a27 + 2) = v41;
   sub_3C2DC(v41, (int16_t)(vars2 + 44), (int16_t)(v42 + 44), 1);
-  SetFontStyle_120BB5(0, (int)&unk_17D879);
+  SetFontStyle_120BB5(0, &unk_17D879);
   LoadKenText_58F1E(52, vars6, 80);
   strcpy((char *)&a17 + 2, vars6);
   v28 = &combatMissiles_192B14[*(_DWORD *)((char *)&a27 + 2)];
@@ -5812,7 +5812,7 @@ int sub_3FBFE(int a1)
       MarkTime_12C2A0();
       v5 = SetPageOff_124D41();
       CombatAnimationTick_2F4EE();
-      SetFontStyle_120BB5(3, (int)&unk_17D879);
+      SetFontStyle_120BB5(3, &unk_17D879);
       LoadKenText_58F1E(55, v8, 80);
       v2 = v8;
       v3 = 8;

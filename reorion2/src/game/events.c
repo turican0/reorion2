@@ -25,7 +25,7 @@ int ShowEventScreen_2031D()
   LoadEventsBackground_20538();
   AssignAutoFunction_1191CA((int)DrawEventScreen_20460, 2);
   SetFontEffectColors_120DED(0, 248);
-  return SetFontStyleOutline_120D79(4, (int)&unk_180E7C);
+  return SetFontStyleOutline_120D79(4, &unk_180E7C);
 }
 
 
@@ -33,7 +33,7 @@ int ShowEventScreen_2031D()
 _DWORD *LoadEventPicture_203CB( int a1)
 {
   SaveBlockUsage_11127C(mainPool_192ED4);
-  dword_19AA70 = (int)LbxReloadNext_126B42((int)aEventsLbx, (int16_t)(a1 + 2), mainPool_192ED4);
+  dword_19AA70 = (int)LbxReloadNext_126B42(aEventsLbx, (int16_t)(a1 + 2), mainPool_192ED4);
   return RestoreBlockUsage_1112B4(mainPool_192ED4);
 }
 
@@ -111,7 +111,7 @@ int16_t LoadEventsBackground_20538()
   _DWORD *v1; // eax
 
   dword_19AA6C = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
-  v0 = LbxReloadNext_126B42((int)aEventsLbx, 0, mainPool_192ED4);
+  v0 = LbxReloadNext_126B42(aEventsLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19AA6C);
   DrawPictureToBitmap_12F578(dword_19AA6C, (int)v0);
@@ -1074,7 +1074,7 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
     case 5: strcpy(fname, aEventmspLbx); break;
     default: break;
   }
-  LbxLoadRecordsTo_126C91((int)fname, (int16_t)(4 * a1 + a2), (int)text, 0, 1u, 300);
+  LbxLoadRecordsTo_126C91(fname, (int16_t)(4 * a1 + a2), (int)text, 0, 1u, 300);
   for ( i = 0; i < 300 && text[i]; ++i )
   {
     add = NULL;

@@ -66,7 +66,7 @@ void InfoScreen_106CAC( int a1)
   v24[0] = (uint32_t)(uintptr_t)LbxReload_126AFD((int)aInfoLbx, 0, mainPool_192ED4);
   do
   {
-    v2 = LbxReloadNext_126B42((int)aInfoLbx, v1, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(aInfoLbx, v1, mainPool_192ED4);
     v3 = (uint16_t)v1++;
     v24[v3] = (uint32_t)(uintptr_t)v2;
   }
@@ -125,7 +125,7 @@ void InfoScreen_106CAC( int a1)
     SetFontEffectColors_120DED(176, 176);
     sub_129130(212, 23, 620, 457, 178, 179, 179);
     FlicDraw_12A478(0, 0, (int)v24[0]);
-    SetFontStyle_120BB5(4, (int)&unk_183B1E);
+    SetFontStyle_120BB5(4, &unk_183B1E);
     PrintCentered_1210FD(151, 27, v31);
     DrawIncomeBreakdown_10709A(v28, (int)v29, v34);
     v18 = (int)&unk_183B1E;
@@ -133,7 +133,7 @@ void InfoScreen_106CAC( int a1)
     v19 = dword_184378;
     RestoreFieldCount_119400(v35);
     sub_131B34();
-    SetFontStyle_120BB5(5, (int)&unk_183B1E);
+    SetFontStyle_120BB5(5, &unk_183B1E);
     switch ( (int16_t)v33 )
     {
       case 0:
@@ -232,7 +232,7 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
     v10 = *(_DWORD *)(v17 + 4 * i);
     FlicDraw_12A478(25, v9, v10);
   }
-  SetFontStyle_120BB5(1, (int)&unk_183B1E);
+  SetFontStyle_120BB5(1, &unk_183B1E);
   LoadLbxMessage_249F9(aBilltextLbx, 17, v15, 40);
   PrintCentered_1210FD(42, 324, v15);
   LoadLbxMessage_249F9(aBilltextLbx, 18, v16, 40);
@@ -512,7 +512,7 @@ int sub_10766E()
         DrawLine_134D2D(v9, v10, 239, v10, 185);
         if ( (uint16_t)v16 < 0x8Cu )
         {
-          SetFontStyle_120BB5(1, (int)&unk_183B1E);
+          SetFontStyle_120BB5(1, &unk_183B1E);
           v11 = stardate_192FD8 + 30536;
           v12 = 35000;
           if ( (int16_t)(stardate_192FD8 + 30536) > 35 )
@@ -794,7 +794,7 @@ void sub_10794C(int a1)
           }
           --v25;
         }
-        SetFontStyle_120BB5(1, (int)&unk_183B1E);
+        SetFontStyle_120BB5(1, &unk_183B1E);
         itoa(v23, v37, 10, v23);
         HIWORD(v29) = 0;
         Print_1212B3(246, 138, v37);
@@ -1119,7 +1119,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   v8 = GetPictureBufferSize_12DAA4(180, 48);
   dword_1AD1EC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v8);
   v41 = 0;
-  v38 = LbxReloadNext_126B42((int)aAppPicsLbx, 0, mainPool_192ED4);
+  v38 = LbxReloadNext_126B42(aAppPicsLbx, 0, mainPool_192ED4);
   v9 = 0;
   AssignAutoFunction_1191CA((int)DrawTechReviewHover_10852A, 2);
   do
@@ -1180,11 +1180,11 @@ LABEL_10:
         v22 = *(uint8_t *)(*(uint8_t *)(dword_1AD1E4 + 6) + dword_1AD1E4 + 126);
         v23 = (int)v37;
         GetHelpLbxName_A6547(v36);
-        v24 = LbxReloadRecords_126BDD((int)v36, 0, v23, v22, 1u, 1403);
-        SetFontStyle_120BB5(2, (int)&unk_183B1E);
+        v24 = LbxReloadRecords_126BDD(v36, 0, v23, v22, 1u, 1403);
+        SetFontStyle_120BB5(2, &unk_183B1E);
         sub_103BE2(2u, 4u, 173, (int)v24 + 103, 0, dword_1AD1F0);
         word_1AD1FE = v22;
-        SetFontStyle_120BB5(4, (int)&unk_183B1E);
+        SetFontStyle_120BB5(4, &unk_183B1E);
         v30 = dword_1AD1EC;
         v15 = (int)GetTechNameWithLevel_10F7A1(word_1AD1FE, a3);
         v25 = sub_103BE2(0, 0xCu, 176, v15, 2, v30);
@@ -1195,7 +1195,7 @@ LABEL_10:
         v17 = v22;
         v16 = mainPool_192ED4;
         v41 = 1;
-        dword_1AD1E8 = (int)LbxReloadNext_126B42((int)aAppPicsLbx_0, v22, mainPool_192ED4);
+        dword_1AD1E8 = (int)LbxReloadNext_126B42(aAppPicsLbx_0, v22, mainPool_192ED4);
         FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
         v21 = ApplyPaletteChanges_131F7B();
       }
@@ -1592,7 +1592,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
   v33 = v1;
   CreateBlankPicture_12D8F5(183, 20, (int)v1);
-  SetFontStyleOutline_120D79(2, (int)&unk_183B2E);
+  SetFontStyleOutline_120D79(2, &unk_183B2E);
   v40 = 0;
   PrintToBitmapCentered_1229C5(91, 2, (int)v26, (int)v1);
   do
@@ -1606,7 +1606,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
     if ( v3 >= word_199934 )
     {
       v8 = v37;
-      SetFontStyle_120BB5(4, (int)&unk_183B1E);
+      SetFontStyle_120BB5(4, &unk_183B1E);
       PrintToBitmapCentered_1229C5(91, 0, (int)v29, *(_DWORD *)&v32[v8 + 32]);
     }
     else
@@ -1751,7 +1751,7 @@ int sub_108E63(int result, int a2, unsigned int a3)
   {
     SetFontLineSpacing_120E24(10);
     sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * (uint8_t)a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 108E85 eax = buffer, edx = report bl */
-    Print_1212B3(v3, a2, (int)asc_17A2F9);
+    Print_1212B3(v3, a2, asc_17A2F9);
     return PrintWrappedTextAltEx_103BC4(v3 + 13, a2, 345, (int)v4, 0);
   }
   return result;
@@ -1785,7 +1785,7 @@ int sub_108EC3(int result, int a2, int a3, int a4)
     LOWORD(v6) = sub_EEBF8(currentPlayer_19999C);
     v7 = v6;
     v15 = a2 + v6;
-    SetFontStyle_120BB5((uint16_t)v14, (int)&unk_183B1E);
+    SetFontStyle_120BB5((uint16_t)v14, &unk_183B1E);
     SetFontLineSpacing_120E24((int16_t)v13);
     do
     {
@@ -1872,7 +1872,7 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
   }
 LABEL_3:
   sub_109E01(word_183CEB);
-  SetFontStyle_120BB5(4, (int)&unk_183B1E);
+  SetFontStyle_120BB5(4, &unk_183B1E);
   PrintCentered_1210FD(414, 66, v16);
   DrawLine_134D2D(238, 81, 580, 81, 184);
   FlicDraw_12A478(592, 84, *(_DWORD *)(a1 + 48));
@@ -1946,7 +1946,7 @@ LABEL_3:
   else
   {
     v5 = v17;
-    SetFontStyle_120BB5(4, (int)&unk_183B1E);
+    SetFontStyle_120BB5(4, &unk_183B1E);
     PrintCentered_1210FD(414, 216, v17);
     v6 = 2;
     AssignAutoFunction_1191CA((int)nullsub_18, 2);
@@ -1997,7 +1997,7 @@ int16_t InfoReferencePage_109331(int a1, int a2)
 
   LoadLbxMessage_249F9(aBilltextLbx, 9, v2, 40);
   PrintCentered_1210FD(416, 31, v2);
-  SetFontStyle_120BB5(4, (int)&unk_183B1E);
+  SetFontStyle_120BB5(4, &unk_183B1E);
   if ( byte_1AD207 )
   {
     if ( (uint8_t)byte_1AD207 <= 1u )
@@ -2084,7 +2084,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     v3 = 3;
   else
     v3 = 4;
-  SetFontStyle_120BB5(v3, (int)&unk_183B1E);
+  SetFontStyle_120BB5(v3, &unk_183B1E);
   v4 = GetFieldCount_113E65();
   v31 = 100;
   v27 = 0;
@@ -2127,10 +2127,10 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
   word_1AD1F4 = GetFieldCount_113E65();
   GetHelpLbxName_A6547(v24);
   v10 = 0;
-  v32 = sub_127233((int)v24, 15, v2, v1);
+  v32 = sub_127233(v24, 15, v2, v1);
   while ( v10 < (uint16_t)v32 )
   {
-    v11 = (char *)LbxReloadRecords_126BDD((int)v24, 15, (int)v25, (int16_t)v10++, 1u, 84);
+    v11 = (char *)LbxReloadRecords_126BDD(v24, 15, (int)v25, (int16_t)v10++, 1u, 84);
     *((_DWORD *)&v22[48] + (uint16_t)v9) = *((_DWORD *)v11 + 20);
     /* vlna 123: totez v druhem sloupci - `movsx edx, word ptr [var_10]` je pred
        `add [var_10], 14h`, takze y je hodnota v30 PRED zvysenim. */
@@ -2160,7 +2160,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
     v14 = &unk_183B26;
     v15 = 4;
   }
-  v16 = SetFontStyle_120BB5(v15, (int)&unk_183B26);
+  v16 = SetFontStyle_120BB5(v15, &unk_183B26);
   while ( 1 )
   {
     v16 = GetInput_1171AB(v16, (int)v14, v2, v1);
@@ -2252,7 +2252,7 @@ int16_t ReferenceHowToPage_109762(int a1)
     sub_109E01(v1);
     v1 = (int16_t *)((char *)v1 + 17);
   }
-  v2 = (char *)LbxReloadNextRecords_126C37((int)v10, 0, mainPool_192ED4, word_1AD1F8, 1u, 1403);
+  v2 = (char *)LbxReloadNextRecords_126C37(v10, 0, mainPool_192ED4, word_1AD1F8, 1u, 1403);
   v11 = v2;
   LoadLbxMessage_249F9(aBilltextLbx, 13, (char *)v9, 80);
   v3 = (char *)v9 - 1;   /* vlna 124: cil je sousedni buffer v9, ne &v8 */
@@ -2262,7 +2262,7 @@ int16_t ReferenceHowToPage_109762(int a1)
   strcpy(v3, v2);
   PrintCentered_1210FD(414, 67, v9);
   if ( language_199CAE == 1 || language_199CAE == 2 )
-    SetFontStyle_120BB5(3, (int)&unk_183B1E);
+    SetFontStyle_120BB5(3, &unk_183B1E);
   PrintWrappedTextAltEx_103BC4(0xE0u, 0x63u, 381, (int)(v11 + 103), 3);
   CopyOffToBack_124DEC();
   v4 = ((_WORD *)(uintptr_t)*(uint32_t *)(v8 + 84));
@@ -2347,12 +2347,12 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v1);
   v32 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v29);
-  v34 = sub_127233((int)v29, word_1AD1F8, v2, 80);
+  v34 = sub_127233(v29, word_1AD1F8, v2, 80);
   v35 = 0;
   byte_183EFC = v34;
   do
   {
-    v3 = (char *)LbxReloadRecords_126BDD((int)v29, word_1AD1F8, (int)v32, (int16_t)v35, 1u, 84);
+    v3 = (char *)LbxReloadRecords_126BDD(v29, word_1AD1F8, (int)v32, (int16_t)v35, 1u, 84);
     v4 = v35;
     v5 = 158 * v35;
     v6 = v3;
@@ -2433,16 +2433,16 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       {
         CreateBlankPicture_12D8F5(190, 314, dword_1AD1F0);
         v22 = LbxReloadRecords_126BDD(
-                (int)v29,
+                v29,
                 0,
                 (int)v32,
                 (int16_t)*(_DWORD *)&v26[4 * *(uint8_t *)(dword_1AD1E4 + 71) + 9480],
                 1u,
                 1403);
-        SetFontStyle_120BB5(4, (int)&unk_183B1E);
+        SetFontStyle_120BB5(4, &unk_183B1E);
         sub_1032D8(0, 24, 186, (int)(intptr_t)v22, dword_1AD1F0);   /* wave 184: 109C7D eax = 0, edx = 18h, ebx = 0BAh, ecx = esi */
         v16 = 186;
-        SetFontStyle_120BB5(3, (int)&unk_183B1E);
+        SetFontStyle_120BB5(3, &unk_183B1E);
         v13 = (_WORD *)((char *)v22 + 103);
         v19 = 64;
         v21 = sub_103BE2(0, 0x40u, 186, (int)v22 + 103, 3, dword_1AD1F0);

@@ -3101,7 +3101,7 @@ LABEL_5:
   v2 = 50 * players_197F98[a1].color + 49;
   v3 = lbxCachePool_193174;
 LABEL_6:
-  a2 = LbxCacheLoad_127C27((int)aShipsLbx, v2, v3);
+  a2 = LbxCacheLoad_127C27(aShipsLbx, v2, v3);
 LABEL_7:
   FlicUnpackIfNeeded_12B79D(a2);
   result = ApplyPaletteChanges_131F7B();
@@ -3138,7 +3138,7 @@ int GetShipPicture_5869B( int a1, int a2)
     v2 = players_197F98[a1].color;
   else
     v2 = 8;
-  v3 = LbxCacheLoad_127C27((int)aShipsLbx, 50 * v2 + a2, lbxCachePool_193174);
+  v3 = LbxCacheLoad_127C27(aShipsLbx, 50 * v2 + a2, lbxCachePool_193174);
   /* PORT (vlna 101): `nullsub_3` je JEDNOBAJTOVA funkce (`retn`) HNED ZA
      `GetShipPicture_5869B` - asm konci `call LbxCacheLoad_127C27 / pop ebx` a propadne do ni,
      takze se vraci EAX ze `LbxCacheLoad_127C27`, tedy UKAZATEL NA SPRITE LODI.

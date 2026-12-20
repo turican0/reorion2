@@ -25,24 +25,24 @@ int LoadEStrings_CDF65(int a1, int a2, char *a3)
   switch ( language_199CAE )
   {
     case 0:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstringsLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstringsLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
 LABEL_13:
       a3 = v3;
       break;
     case 1:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstrgermLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrgermLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 2:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstrfrenLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrfrenLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 3:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstrspanLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrspanLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 4:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstritalLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstritalLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 5:
-      v3 = (char *)LbxLoadRecordsTo_126C91((int)aEstrpoliLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrpoliLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
   }
   for ( i = 0; (unsigned int)(int16_t)i < 0x32C; ++i )
@@ -332,7 +332,7 @@ int sub_CEC99(int a1, int a2, _WORD *a3)
   v4 = (char *)GetEString_CDF5C(75);
   sprintf(v8, v4, &unk_179F43, a1, &unk_179F40, a2);
   SetColonyFont_BB04E(2u);
-  v5 = (_WORD *)LbxCacheLoad_127C27((int)aColgcbtLbx, 21, lbxCachePool_193174);
+  v5 = (_WORD *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
   result = PrintWrappedTextAltEx_103BC4(0xBu, v3 + 339, *v5 - 18, (int)v8, 0);
   ++*a3;
   return result;

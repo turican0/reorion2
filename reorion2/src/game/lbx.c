@@ -18,39 +18,39 @@ _DWORD *LbxReload_126AFD(int a1, int a2, int a3)
 
 
 //----- (00126B42) --------------------------------------------------------
-_DWORD *LbxReloadNext_126B42(int a1, int a2, int a3)
+_DWORD *LbxReloadNext_126B42(const char *a1, int a2, int a3)
 {
   return LbxLoadEntry_126CEB(a1, a2, a3, 2);
 }
 
 
 //----- (00126BDD) --------------------------------------------------------
-_DWORD *LbxReloadRecords_126BDD(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 1, a4, a5, a6);
 }
 
 
 //----- (00126C37) --------------------------------------------------------
-_DWORD *LbxReloadNextRecords_126C37(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 2, a4, a5, a6);
 }
 
 
 //----- (00126C91) --------------------------------------------------------
-_DWORD *LbxLoadRecordsTo_126C91(int a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 3, a4, a5, a6);
 }
 
 
 //----- (00126CEB) --------------------------------------------------------
-_DWORD *LbxLoadEntry_126CEB_131(int a1, int a2, int a3, int a4)
+_DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, int a3, int a4)
 {
   int v4; // edx
   _BYTE v6[60]; // [esp+0h] [ebp-80h] BYREF
-  int v7; // [esp+3Ch] [ebp-44h]
+  const char *v7; // [esp+3Ch] [ebp-44h]
   int v8; // [esp+40h] [ebp-40h]
   int v9; // [esp+44h] [ebp-3Ch]
   int v10; // [esp+50h] [ebp-30h]
@@ -122,13 +122,13 @@ LABEL_28:
 
 
 //----- (00126F3B) --------------------------------------------------------
-_DWORD *sub_126F3B_131(int a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7)
+_DWORD *sub_126F3B_131(const char *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7)
 {
   int v7; // ecx
   _BYTE v9[60]; // [esp+0h] [ebp-88h] BYREF
   int v10; // [esp+3Ch] [ebp-4Ch]
   _DWORD *v11; // [esp+40h] [ebp-48h]
-  int v12; // [esp+44h] [ebp-44h]
+  const char *v12; // [esp+44h] [ebp-44h]
   int v13; // [esp+4Ch] [ebp-3Ch]
   int v14; // [esp+50h] [ebp-38h]
   int v15; // [esp+64h] [ebp-24h]
@@ -220,10 +220,10 @@ _DWORD *sub_126F3B_131(int a1, int a2, int a3, int a4, unsigned int a5, unsigned
 
 
 //----- (00127233) --------------------------------------------------------
-int sub_127233_131(int a1, int a2, int a3, int a4)
+int sub_127233_131(const char *a1, int a2, int a3, int a4)
 {
   _BYTE v5[60]; // [esp+0h] [ebp-80h] BYREF
-  int v6; // [esp+3Ch] [ebp-44h]
+  const char *v6; // [esp+3Ch] [ebp-44h]
   int v7; // [esp+50h] [ebp-30h]
   int v8; // [esp+68h] [ebp-18h]
   int v9; // [esp+6Ch] [ebp-14h]
@@ -268,12 +268,12 @@ int sub_127233_131(int a1, int a2, int a3, int a4)
 
 
 //----- (001273DC) --------------------------------------------------------
-void LbxError_1273DC(int a1, unsigned int a2, int a3, int a4)
+void LbxError_1273DC(const char *a1, unsigned int a2, int a3, int a4)
 {
   char *v4; // edx
   char v5[120]; // [esp+0h] [ebp-98h] BYREF
   _BYTE v6[20]; // [esp+78h] [ebp-20h] BYREF
-  int v7; // [esp+8Ch] [ebp-Ch]
+  const char *v7; // [esp+8Ch] [ebp-Ch]
   unsigned int v8; // [esp+90h] [ebp-8h]
   int v9 = 0; // [esp+94h] [ebp-4h]
 

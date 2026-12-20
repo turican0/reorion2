@@ -1071,7 +1071,7 @@ void DrawColonyRoads_B6255()
       v3 = *((uint8_t *)&v5 + i);
       if ( byte_19E57C[v3 + v2] )
       {
-        v4 = LbxCacheLoad_127C27((int)aColroadsLbx, *(int16_t *)((char *)&word_19E574[v3] + v2), lbxCachePool_193174);
+        v4 = LbxCacheLoad_127C27(aColroadsLbx, *(int16_t *)((char *)&word_19E574[v3] + v2), lbxCachePool_193174);
         FlicDraw_12A478(0, 0, v4);
       }
     }
@@ -1191,7 +1191,7 @@ int sub_B6352( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int a7)
 //----- (000B65D8) --------------------------------------------------------
 int GetColonyVegetationPicture_B65D8( int a1, int a2)
 {
-  return LbxCacheLoad_127C27((int)aColveggiLbx, (int16_t)(8 * a2 + a1), lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColveggiLbx, (int16_t)(8 * a2 + a1), lbxCachePool_193174);
 }
 
 
@@ -1453,7 +1453,7 @@ void sub_B6977()
                 v10 = sub_B6647((uint16_t)planets_1930D4[v9].colony, v15, i);
                 v11 = lbxCachePool_193174;
                 *(int16_t *)((char *)&word_19E040[j] + v6) = v10;
-                v12 = (int16_t *)LbxCacheLoad_127C27((int)aColveggiLbx, v10, v11);
+                v12 = (int16_t *)LbxCacheLoad_127C27(aColveggiLbx, v10, v11);
                 v13 = sub_BC866(v15, i, 0);
                 *(int16_t *)((char *)word_19E044 + v7) = Random_1247A0(*v12) + v13 - *v12 / 2;
                 LOWORD(v11) = sub_BC866(v15, i, 1);
@@ -1493,13 +1493,13 @@ void sub_B6B95( int a1, int a2, unsigned int a3)
         EnableClipping_12B634();
         if ( a3 && a3 == i )
         {
-          v5 = (int16_t *)(intptr_t)LbxCacheLoad_127C27((int)aColveggiLbx, word_19E040[72 * a1 + 12 * a2 + j], lbxCachePool_193174);
+          v5 = (int16_t *)(intptr_t)LbxCacheLoad_127C27(aColveggiLbx, word_19E040[72 * a1 + 12 * a2 + j], lbxCachePool_193174);
           DrawPictureBottomCenter_C5D55(word_19E044[72 * a1 + 12 * a2 + 3 * j], word_19E046[72 * a1 + 12 * a2 + 3 * j], v5);   /* wave 182: 0xB6C38 */
         }
         else
         {
           v4 = 144 * a1 + 24 * a2;
-          v5 = (int16_t *)LbxCacheLoad_127C27((int)aColveggiLbx, *(int16_t *)((char *)&word_19E040[j] + v4), lbxCachePool_193174);
+          v5 = (int16_t *)LbxCacheLoad_127C27(aColveggiLbx, *(int16_t *)((char *)&word_19E040[j] + v4), lbxCachePool_193174);
           sub_C5D75(*(int16_t *)((char *)&word_19E044[3 * j] + v4), *(int16_t *)((char *)&word_19E046[3 * j] + v4), v5);
         }
         DisableClipping_12B65C();
@@ -1540,12 +1540,12 @@ _DWORD *sub_B6D51()
   int v1; // edx
   _DWORD *result; // eax
 
-  dword_19F364 = (int)LbxReloadNext_126B42((int)aColonyLbx, 7, mainPool_192ED4);
-  dword_19EB14 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 0, mainPool_192ED4);
-  dword_19EB08 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 1, mainPool_192ED4);
-  dword_19EB10 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 2, mainPool_192ED4);
-  dword_19EB18 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 3, mainPool_192ED4);
-  dword_19EB0C = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 4, mainPool_192ED4);
+  dword_19F364 = (int)LbxReloadNext_126B42(aColonyLbx, 7, mainPool_192ED4);
+  dword_19EB14 = (int)LbxReloadNext_126B42(aColgcbtLbx, 0, mainPool_192ED4);
+  dword_19EB08 = (int)LbxReloadNext_126B42(aColgcbtLbx, 1, mainPool_192ED4);
+  dword_19EB10 = (int)LbxReloadNext_126B42(aColgcbtLbx, 2, mainPool_192ED4);
+  dword_19EB18 = (int)LbxReloadNext_126B42(aColgcbtLbx, 3, mainPool_192ED4);
+  dword_19EB0C = (int)LbxReloadNext_126B42(aColgcbtLbx, 4, mainPool_192ED4);
   sub_B8EFB(dword_19EB14, *(_WORD *)dword_19F378);
   sub_B8EFB(dword_19EB08, *(_WORD *)dword_19F378);
   sub_B8EFB(dword_19EB10, *(_WORD *)dword_19F378);
@@ -1561,11 +1561,11 @@ _DWORD *sub_B6D51()
   dword_19EB38 = dword_19EB10;
   dword_19EB40 = dword_19EB18;
   dword_19EB34 = dword_19EB0C;
-  dword_19EB64 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 5, mainPool_192ED4);
-  dword_19EB58 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 6, mainPool_192ED4);
-  dword_19EB60 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 7, mainPool_192ED4);
-  dword_19EB68 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 8, mainPool_192ED4);
-  dword_19EB5C = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 9, mainPool_192ED4);
+  dword_19EB64 = (int)LbxReloadNext_126B42(aColgcbtLbx, 5, mainPool_192ED4);
+  dword_19EB58 = (int)LbxReloadNext_126B42(aColgcbtLbx, 6, mainPool_192ED4);
+  dword_19EB60 = (int)LbxReloadNext_126B42(aColgcbtLbx, 7, mainPool_192ED4);
+  dword_19EB68 = (int)LbxReloadNext_126B42(aColgcbtLbx, 8, mainPool_192ED4);
+  dword_19EB5C = (int)LbxReloadNext_126B42(aColgcbtLbx, 9, mainPool_192ED4);
   sub_B8EFB(dword_19EB64, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB58, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB60, *(_WORD *)dword_19F37C);
@@ -1583,29 +1583,29 @@ _DWORD *sub_B6D51()
   dword_19EB84 = dword_19EB5C;
   if ( players_197F98[*(int16_t *)dword_19F37C].techs[24] == 3 )
   {
-    dword_19EB50 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 15, mainPool_192ED4);
-    dword_19EB44 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 16, mainPool_192ED4);
-    dword_19EB4C = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 17, mainPool_192ED4);
-    v0 = LbxReloadNext_126B42((int)aColgcbtLbx, 18, mainPool_192ED4);
+    dword_19EB50 = (int)LbxReloadNext_126B42(aColgcbtLbx, 15, mainPool_192ED4);
+    dword_19EB44 = (int)LbxReloadNext_126B42(aColgcbtLbx, 16, mainPool_192ED4);
+    dword_19EB4C = (int)LbxReloadNext_126B42(aColgcbtLbx, 17, mainPool_192ED4);
+    v0 = LbxReloadNext_126B42(aColgcbtLbx, 18, mainPool_192ED4);
     v1 = 19;
   }
   else
   {
-    dword_19EB50 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 10, mainPool_192ED4);
-    dword_19EB44 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 11, mainPool_192ED4);
-    dword_19EB4C = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 12, mainPool_192ED4);
-    v0 = LbxReloadNext_126B42((int)aColgcbtLbx, 13, mainPool_192ED4);
+    dword_19EB50 = (int)LbxReloadNext_126B42(aColgcbtLbx, 10, mainPool_192ED4);
+    dword_19EB44 = (int)LbxReloadNext_126B42(aColgcbtLbx, 11, mainPool_192ED4);
+    dword_19EB4C = (int)LbxReloadNext_126B42(aColgcbtLbx, 12, mainPool_192ED4);
+    v0 = LbxReloadNext_126B42(aColgcbtLbx, 13, mainPool_192ED4);
     v1 = 14;
   }
   dword_19EB54 = (int)v0;
-  dword_19EB48 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, v1, mainPool_192ED4);
+  dword_19EB48 = (int)LbxReloadNext_126B42(aColgcbtLbx, v1, mainPool_192ED4);
   sub_B8EFB(dword_19EB50, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB44, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB4C, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB54, *(_WORD *)dword_19F37C);
   sub_B8EFB(dword_19EB48, *(_WORD *)dword_19F37C);
-  dword_19F368 = (int)LbxReloadNext_126B42((int)aColgcbtLbx, 20, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aColgcbtLbx, 21, mainPool_192ED4);
+  dword_19F368 = (int)LbxReloadNext_126B42(aColgcbtLbx, 20, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColgcbtLbx, 21, mainPool_192ED4);
   dword_19F36C = (int)result;
   return result;
 }
@@ -3495,7 +3495,7 @@ _DWORD *sub_B93A8()
 {
   _DWORD *result; // eax
 
-  result = LbxReloadNext_126B42((int)aColonyLbx, 6, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aColonyLbx, 6, mainPool_192ED4);
   dword_19F394 = (int)result;
   return result;
 }

@@ -72,7 +72,7 @@ void sub_C5800()
     CallStoredFunction_107C2(&dword_1A08F0);
     byte_182976 = 0;
     redrawBackground_182ACA = 1;
-    dword_183188 = LbxCacheLoad_127C27((int)aColpupsLbx, 16, lbxCachePool_193174);
+    dword_183188 = LbxCacheLoad_127C27(aColpupsLbx, 16, lbxCachePool_193174);
     FlicDraw_12A478(0, 0, dword_183188);
     CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
@@ -146,7 +146,7 @@ int sub_C5934(int a1, int a2, int a3)
   qmemcpy(v9, &word_C5102, sizeof(v9));
   v3 = 0;
   sub_C58D1();
-  SetFontStyleShadow_120CCB(1, (int)&unk_182C2E);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
   GetAutoFunction_107AF(&dword_1A08F0);
   DeactivateAutoFunction_119281();
   AssignAutoFunction_1191CA((int)sub_C5800, 1);

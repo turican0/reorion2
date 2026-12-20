@@ -96,7 +96,7 @@ int DrawAntaranMessageScreen_14BFD()
   if ( byte_199BE2 == 1 )
     DrawNextFileAnimationFrame_12CD2D();
   SetFontEffectColors_120DED(0, 250);
-  SetFontStyleOutline_120D79(4, (int)&unk_180170);
+  SetFontStyleOutline_120D79(4, &unk_180170);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
   PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, dword_19A014, 550)), dword_19A014, 550);
   return PlayMusic_24677(120, -1, 1);
@@ -111,7 +111,7 @@ int16_t LoadAntaranRoom_14C83()
   _DWORD *v2; // eax
 
   dword_19A010 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
-  v0 = LbxReloadNext_126B42((int)aAntaroomLbx, 0, mainPool_192ED4);
+  v0 = LbxReloadNext_126B42(aAntaroomLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A010);
   DrawPictureToBitmap_12F578(dword_19A010, (int)v0);
@@ -142,7 +142,7 @@ char GetAntaranMessage_14D7C( int a1)
   char v4[200]; // [esp+0h] [ebp-C8h] BYREF
 
   v2 = Random_1247A0(4u);
-  LbxLoadRecordsTo_126C91((int)aAntarmsgLbx, (int16_t)(v2 - 1 + 8 * (uint8_t)language_199CAE + 4 * a1), (int)v4, 0, 1u, 200);
+  LbxLoadRecordsTo_126C91(aAntarmsgLbx, (int16_t)(v2 - 1 + 8 * (uint8_t)language_199CAE + 4 * a1), (int)v4, 0, 1u, 200);
   strcpy((char *)dword_19A014, v4);
   return result;
 }

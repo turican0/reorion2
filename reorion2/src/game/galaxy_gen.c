@@ -13,7 +13,7 @@ void AssignHomeStarNames_7AC71()
   char *v4; // [esp+10h] [ebp-4h]
 
   memset(v3, 0, 14);
-  v4 = (char *)LbxReloadRecords_126BDD((int)aStarnameLbx, 0, mainPool_192ED4, 0, 0xDu, 15);
+  v4 = (char *)LbxReloadRecords_126BDD(aStarnameLbx, 0, mainPool_192ED4, 0, 0xDu, 15);
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v1 = &players_197F98[i];
@@ -89,7 +89,7 @@ char sub_7AD13(int a1, int a2)
     {
       SetFontStyle_120BB5(4, v32);
       v27 = (int16_t *)dword_19C2E4;
-      v8 = GetStringWidth_12066F((int)byte_19C2F4);
+      v8 = GetStringWidth_12066F(byte_19C2F4);
       v9 = (int16_t)dword_19BFD8;
       v4 = (int)&word_19C2F0;
       v10 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v32, (int)v31, (640 - v8) / 2, 215, byte_19C2F4, v27, 0);
@@ -810,7 +810,7 @@ int GenerateGalaxy_7B8CD()
     {
       SetFontStyle_120BB5(4, v27);
       v23 = (int16_t *)dword_19C2E4;
-      v13 = GetStringWidth_12066F((int)byte_19C2F4);
+      v13 = GetStringWidth_12066F(byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
       v11 = (int)&word_19C2F0;
       v14 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v13) / 2, 215, byte_19C2F4, v23, 0);
@@ -822,7 +822,7 @@ int GenerateGalaxy_7B8CD()
     {
       SetFontStyle_120BB5(4, v27);
       v24 = (int16_t *)dword_19C2E4;
-      v15 = GetStringWidth_12066F((int)byte_19C2F4);
+      v15 = GetStringWidth_12066F(byte_19C2F4);
       v2 = (int16_t)dword_19BFD8;
       v16 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v15) / 2, 215, byte_19C2F4, v24, 0);
       TogglePagesWithAudio_1077D(v16, (int)&word_19C2F0, v2, (int16_t *)v1);
@@ -850,7 +850,7 @@ int GenerateGalaxy_7B8CD()
   SetupHomeSystems_7C4AF();
   SetFontStyle_120BB5(4, v27);
   v25 = (int16_t *)dword_19C2E4;
-  v20 = GetStringWidth_12066F((int)byte_19C2F4);
+  v20 = GetStringWidth_12066F(byte_19C2F4);
   v21 = (int16_t)dword_19BFD8;
   v22 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v20) / 2, 215, byte_19C2F4, v25, 1);
   TogglePagesWithAudio_1077D(v22, (int)&word_19C2F0, v21, (int16_t *)v1);
@@ -1580,7 +1580,7 @@ void PlaceHomeWorlds_7C78E()
     strcpy(v0, asc_17957D);
   }
   SetPageBack_124D7A();
-  v1 = LbxCacheLoad_127C27((int)aRaceoptLbx_1, 0, lbxCachePool_193174);
+  v1 = LbxCacheLoad_127C27(aRaceoptLbx_1, 0, lbxCachePool_193174);
   FlicDraw_12A478(0, 0, v1);
   CopyBackToOff_124E36();
   v2 = GetPictureBufferSize_12DAA4(325, 30);

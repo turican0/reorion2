@@ -830,7 +830,7 @@ int sub_EFABA( int a1, int a2)
   v3 = (uint16_t)netScreenState_192680->unknown243;
   v4 = 36 * a2 + 65 + (uint16_t)netScreenState_192680->unknown245;
   v5 = (_WORD *)LbxCacheLoad_127C27(
-                  (int)aMultigmLbx,
+                  aMultigmLbx,
                   (int16_t)(8 * players_197F98[a1].picture
                           + 46
                           + players_197F98[a1].color),
@@ -895,7 +895,7 @@ int sub_EFB50()
     }
     ++v2;
   }
-  v6 = LbxCacheLoad_127C27((int)aMultigmLbx, 27, lbxCachePool_193174);
+  v6 = LbxCacheLoad_127C27(aMultigmLbx, 27, lbxCachePool_193174);
   result = ((int)(intptr_t)netScreenState_192680);
   netScreenState_192680->unknown35 = v6;
   if ( *(_BYTE *)(result + 259) )

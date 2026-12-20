@@ -583,7 +583,7 @@ int sub_797DD()
   int16_t v0; // ax
   int result; // eax
 
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_1, 0, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_1, 0, lbxCachePool_193174);
   v0 = *(_WORD *)(dword_193070 + 2);
   word_192FE2[0] = *(_WORD *)dword_193070;
   word_192FE0[0] = v0;

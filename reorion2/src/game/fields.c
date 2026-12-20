@@ -4208,7 +4208,7 @@ LABEL_46:
           if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) == *(_WORD *)((char *)fields_184480 + 55 * v12 + 28) )
           {
             if ( *(int *)((char *)fields_184480 + 55 * v12 + 14) >> 16 == 17 )
-              SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, (int)&byte_1B0704);
+              SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, &byte_1B0704);
             else
               sub_129B84(
                 *(_WORD *)((char *)fields_184480 + 55 * v12) - 1,
@@ -4223,7 +4223,7 @@ LABEL_46:
           }
           else if ( !*(_WORD *)((char *)fields_184480 + 55 * v12 + 18) )
           {
-            SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, (int)&byte_1B0714);
+            SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, &byte_1B0714);
           }
           Print_1212B3(
             *(_WORD *)((char *)fields_184480 + 55 * v12),

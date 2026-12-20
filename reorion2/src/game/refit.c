@@ -8,10 +8,10 @@ _DWORD *LoadRefitGraphics_C0ED4()
 {
   _DWORD *result; // eax
 
-  dword_1830D2 = (int)LbxReloadNext_126B42((int)aRefitpupLbx, 0, mainPool_192ED4);
-  dword_1830DA = (int)LbxReloadNext_126B42((int)aRefitpupLbx, 1, mainPool_192ED4);
-  dword_1830D6 = (int)LbxReloadNext_126B42((int)aRefitpupLbx, 2, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aRefitpupLbx, 3, mainPool_192ED4);
+  dword_1830D2 = (int)LbxReloadNext_126B42(aRefitpupLbx, 0, mainPool_192ED4);
+  dword_1830DA = (int)LbxReloadNext_126B42(aRefitpupLbx, 1, mainPool_192ED4);
+  dword_1830D6 = (int)LbxReloadNext_126B42(aRefitpupLbx, 2, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aRefitpupLbx, 3, mainPool_192ED4);
   dword_1830DE = (int)result;
   return result;
 }
@@ -592,7 +592,7 @@ void PickRefitDesign_C1B68()
         457,
         v6,
         (int)shipSizeNameA_18003A[players_197F98[currentPlayer_19999C].blueprints[v1].size]);
-      PrintCentered_1210FD(320, v6, (int)asc_179DFD);
+      PrintCentered_1210FD(320, v6, asc_179DFD);
     }
     ++v1;
     --v0;

@@ -1095,7 +1095,7 @@ void sub_83741( int a1)
   while ( v8 < 4 );
   if ( v39 )
   {
-    v11 = LbxCacheLoad_127C27((int)aBuffer0Lbx_2, (int16_t)(v5 + 19), lbxCachePool_193174);
+    v11 = LbxCacheLoad_127C27(aBuffer0Lbx_2, (int16_t)(v5 + 19), lbxCachePool_193174);
     dword_190498[v5] = v11;
     DrawPictureToBitmap_12F578((int)v23a[v41], v11);
     v12 = dword_190498[v5];
@@ -1105,7 +1105,7 @@ void sub_83741( int a1)
   }
   if ( v40 )
   {
-    v11 = LbxCacheLoad_127C27((int)aBuffer0Lbx_2, (int16_t)(v5 + 31), lbxCachePool_193174);
+    v11 = LbxCacheLoad_127C27(aBuffer0Lbx_2, (int16_t)(v5 + 31), lbxCachePool_193174);
     dword_1904C8[v5] = v11;
     DrawPictureToBitmap_12F578((int)v23a[v41], v11);
     v13 = dword_1904C8[v5];
@@ -1883,19 +1883,19 @@ void DrawMainScreenFrame_84A95( int a1)
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
   DrawStarBackground_8500F();
-  dword_192EE4 = LbxCacheLoad_127C27((int)aBuffer0Lbx_2, 0, lbxCachePool_193174);
+  dword_192EE4 = LbxCacheLoad_127C27(aBuffer0Lbx_2, 0, lbxCachePool_193174);
   FlicDraw_12A478(0, 0, dword_192EE4);
   sub_85593();
   sub_85320();
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( gameMode_199F3A == 2 || gameMode_199F3A == 3 )
   {
-    dword_1975BC = LbxCacheLoad_127C27((int)aBuffer0Lbx_2, 13, lbxCachePool_193174);
+    dword_1975BC = LbxCacheLoad_127C27(aBuffer0Lbx_2, 13, lbxCachePool_193174);
     FlicDraw_12A478(415, 0, dword_1975BC);
   }
   if ( gameMode_199F3A == 2 || gameMode_199F3A == 3 || gameMode_199F3A == 1 )
   {
-    dword_1975C8 = LbxCacheLoad_127C27((int)aBuffer0Lbx_2, 13, lbxCachePool_193174);
+    dword_1975C8 = LbxCacheLoad_127C27(aBuffer0Lbx_2, 13, lbxCachePool_193174);
     FlicDraw_12A478(74, 0, dword_1975C8);
   }
   DisableClipping_12B65C();
@@ -2111,17 +2111,17 @@ void DrawStarBackground_8500F()
   SaveWindowAndClipping_8FD71(&v0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
-  dword_192E84 = LbxCacheLoad_127C27((int)aStarbgLbx, 0, lbxCachePool_193174);
+  dword_192E84 = LbxCacheLoad_127C27(aStarbgLbx, 0, lbxCachePool_193174);
   FlicDraw_12A478(word_199980, word_19997E, dword_192E84);
   FlicDraw_12A478(word_199980 - 640, word_19997E, dword_192E84);
   FlicDraw_12A478(word_199980 - 640, word_19997E - 480, dword_192E84);
   FlicDraw_12A478(word_199980, word_19997E - 480, dword_192E84);
-  dword_192E90 = LbxCacheLoad_127C27((int)aStarbgLbx, 1, lbxCachePool_193174);
+  dword_192E90 = LbxCacheLoad_127C27(aStarbgLbx, 1, lbxCachePool_193174);
   FlicDraw_12A478(word_19998A, word_19998E, dword_192E90);
   FlicDraw_12A478(word_19998A - 640, word_19998E, dword_192E90);
   FlicDraw_12A478(word_19998A - 640, word_19998E - 480, dword_192E90);
   FlicDraw_12A478(word_19998A, word_19998E - 480, dword_192E90);
-  dword_192E88 = LbxCacheLoad_127C27((int)aStarbgLbx, 2, lbxCachePool_193174);
+  dword_192E88 = LbxCacheLoad_127C27(aStarbgLbx, 2, lbxCachePool_193174);
   FlicDraw_12A478(word_199984, word_199986, dword_192E88);
   FlicDraw_12A478(word_199984 - 640, word_199986, dword_192E88);
   FlicDraw_12A478(word_199984 - 640, word_199986 - 480, dword_192E88);
@@ -2884,10 +2884,10 @@ _DWORD *sub_86111()
   _DWORD *result; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, 15);
-  dword_1975CC = (int)LbxReloadNext_126B42((int)aBuffer0Lbx_2, 15, mainPool_192ED4);
-  dword_1975D0 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx_2, 16, mainPool_192ED4);
-  dword_1975B4 = (int)LbxReloadNext_126B42((int)aBuffer0Lbx_2, 17, mainPool_192ED4);
-  result = LbxReloadNext_126B42((int)aBuffer0Lbx_2, 18, mainPool_192ED4);
+  dword_1975CC = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 15, mainPool_192ED4);
+  dword_1975D0 = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 16, mainPool_192ED4);
+  dword_1975B4 = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 17, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aBuffer0Lbx_2, 18, mainPool_192ED4);
   dword_1975C0 = (int)result;
   return result;
 }
@@ -4430,7 +4430,7 @@ void sub_87BAE()
         GetStringWidth_12066F(v76);
         v55 = GetStringWidth_12066F(v76);
         v56 = (int16_t)v99 + ((int16_t)v100 - v55) / 2;
-        Print_1212B3(v99 + ((int16_t)v100 - v55) / 2, v54 + 3, (int)asc_1797AD);
+        Print_1212B3(v99 + ((int16_t)v100 - v55) / 2, v54 + 3, asc_1797AD);
         if ( v48 == 1 )
         {
           v75 = 1;
@@ -4443,7 +4443,7 @@ void sub_87BAE()
         }
         v58 = GetHString_7A990(v57);
         sprintf(v76, v58, v75);
-        v59 = GetStringWidth_12066F((int)asc_1797AD);
+        v59 = GetStringWidth_12066F(asc_1797AD);
         Print_1212B3(v56 + v59, v54, v76);
         v60 = GetFontHeight_122259() + v54;
         v61 = sub_8E6DE(players_197F98[currentPlayer_19999C].researchProduced);   /* vlna 89e: asm +0ACh */

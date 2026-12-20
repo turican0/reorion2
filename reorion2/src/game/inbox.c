@@ -852,11 +852,11 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
 
   ClearFields_11C2F0();
   MarkBlock_1112EC(mainPool_192ED4, a1);
-  v2 = LbxReloadNext_126B42((int)aInboxLbx, 0, mainPool_192ED4);
+  v2 = LbxReloadNext_126B42(aInboxLbx, 0, mainPool_192ED4);
   HIWORD(v5) = 0;
   v3 = mainPool_192ED4;
   dword_19C334 = (int)v2;
-  dword_19C330 = (int)LbxReloadNext_126B42((int)aInboxLbx, 1, mainPool_192ED4);
+  dword_19C330 = (int)LbxReloadNext_126B42(aInboxLbx, 1, mainPool_192ED4);
   SetPageOff_124D41();
   sub_119300();
   v4 = CopyOffToBack_124DEC();
@@ -900,9 +900,9 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   if ( byte_19C386 )
     sub_120940(4, (int)&byte_19C340);
   else
-    SetFontStyle_120BB5(v18, (int)&byte_19C340);
+    SetFontStyle_120BB5(v18, &byte_19C340);
   SetFontCharSpacing_120E8C(v20);
-  v10 = v19 - (int16_t)GetStringWidth_12066F((int)byte_19C348);
+  v10 = v19 - (int16_t)GetStringWidth_12066F(byte_19C348);
   v11 = word_19C384;
   v12 = word_19C391 + v10 / 2;
   v13 = (int16_t)(word_19C387 + (v11 - GetFontHeight_122259()) / 2);
@@ -910,7 +910,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   // `mov ebx, offset byte_194348`), jen ji IDA v tomhle miste pojmenovala
   // jinak. V portu to byl samostatny prazdny symbol, takze se nadpis
   // dialogu (napr. "Enter Ruler Name") nikdy nevypsal.
-  Print_1212B3(v12, v13, (int)byte_19C348);
+  Print_1212B3(v12, v13, byte_19C348);
   v14 = CopyOffToBack_124DEC();
   TogglePagesWithAudio_1077D((int)v14, v13, (int)byte_19C348, (int16_t *)&byte_19C340);
   SetPageOff_124D41();
@@ -918,7 +918,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   if ( byte_19C386 )
     sub_120940(3, (int)&unk_19C338);
   else
-    SetFontStyle_120BB5(3, (int)&unk_19C338);
+    SetFontStyle_120BB5(3, &unk_19C338);
   if ( byte_19C386 )
     v15 = AddHiddenField_11438B(
             word_19C389,

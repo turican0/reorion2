@@ -57,7 +57,7 @@ void LoadHStrings_7A816()
   }
   memset(hStringsData_19341C, 0, sizeof(hStringsData_19341C));
   v3 = 0;
-  LbxLoadRecordsTo_126C91((int)v7, 0, (int)hStringsData_19341C, 0, 1u, v1);
+  LbxLoadRecordsTo_126C91(v7, 0, (int)hStringsData_19341C, 0, 1u, v1);
   while ( !v3 )
   {
     v4 = 0;
@@ -260,7 +260,7 @@ void sub_7AB13(int a1, int a2)
       v3 = 59 * (int16_t)v5;
       MarkBlock_1112EC(mainPool_192ED4, a2);
       a2 = 0;
-      strcpy((char *)(v3 + leaders_1930DC + 15), (char *)LbxReloadNextRecords_126C37((int)v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
+      strcpy((char *)(v3 + leaders_1930DC + 15), (char *)LbxReloadNextRecords_126C37(v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
       ++v5;
       ReleaseBlock_1113CC(mainPool_192ED4, 0);
     }

@@ -882,15 +882,15 @@ int sub_9EB42()
   CreateBlankPicture_12D8F5(600, 300, (int)v1);
   v2 = GetPictureBufferSize_12DAA4(50, 50);
   dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
-  v3 = LbxReloadNext_126B42((int)off_182314, 0, mainPool_192ED4);
+  v3 = LbxReloadNext_126B42(off_182314, 0, mainPool_192ED4);
   v4 = mainPool_192ED4;
   scoreScreenState_19C7C0->unknown4 = v3;
   v5 = 2;
   v6 = 0;
-  scoreScreenState_19C7C0->unknown12[14] = LbxReloadNext_126B42((int)off_182314, 1, v4);
+  scoreScreenState_19C7C0->unknown12[14] = LbxReloadNext_126B42(off_182314, 1, v4);
   do
   {
-    v7 = LbxReloadNext_126B42((int)off_182314, v5++, mainPool_192ED4);
+    v7 = LbxReloadNext_126B42(off_182314, v5++, mainPool_192ED4);
     v8 = v7;
     result = ((int)(intptr_t)scoreScreenState_19C7C0);
     v10 = 4 * (int16_t)v6++;
@@ -1060,10 +1060,10 @@ int LoadScoreGraphics_9EDE1()
 
   scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
   memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
-  v0 = LbxReloadNext_126B42((int)aScoreLbx, 15, mainPool_192ED4);
+  v0 = LbxReloadNext_126B42(aScoreLbx, 15, mainPool_192ED4);
   v1 = mainPool_192ED4;
   scoreScreenState_19C7C0->unknown12[15] = v0;
-  v2 = LbxReloadNext_126B42((int)aScoreLbx, 16, v1);
+  v2 = LbxReloadNext_126B42(aScoreLbx, 16, v1);
   result = ((int)(intptr_t)scoreScreenState_19C7C0);
   *(_DWORD *)scoreScreenState_19C7C0 = v2;
   return result;

@@ -61,9 +61,9 @@ int16_t TurnSummaryScreen_10FB02()
     ClearFields_11C2F0();
     sub_124C08();
     v15 = LbxReload_126AFD((int)aTurnsumLbx, 0, mainPool_192ED4);
-    v14 = LbxReloadNext_126B42((int)aTurnsumLbx, 1, mainPool_192ED4);
-    v13 = LbxReloadNext_126B42((int)aTurnsumLbx, 2, mainPool_192ED4);
-    v1 = (int16_t *)LbxReloadNext_126B42((int)aTurnsumLbx, 3, mainPool_192ED4);
+    v14 = LbxReloadNext_126B42(aTurnsumLbx, 1, mainPool_192ED4);
+    v13 = LbxReloadNext_126B42(aTurnsumLbx, 2, mainPool_192ED4);
+    v1 = (int16_t *)LbxReloadNext_126B42(aTurnsumLbx, 3, mainPool_192ED4);
 LABEL_6:
     word_19994C = 0;
     ClearFields_11C2F0();

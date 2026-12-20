@@ -9,7 +9,7 @@ _DWORD *LoadCombatBeamGraphics_A7518( int a1)
   int v2; // eax
   _DWORD *result; // eax
 
-  dword_19D5C0 = (int)LbxReloadNext_126B42((int)aBeamsLbx, 0, mainPool_192ED4);
+  dword_19D5C0 = (int)LbxReloadNext_126B42(aBeamsLbx, 0, mainPool_192ED4);
   sub_A75B0();
   LoadFirePoints_C6AF9();
   sub_A744A();
@@ -21,7 +21,7 @@ _DWORD *LoadCombatBeamGraphics_A7518( int a1)
     FlicUnpackIfNeeded_12B79D(v2);
     ApplyPaletteChanges_131F7B();
   }
-  result = LbxReloadNext_126B42((int)aBeamsLbx, 88, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aBeamsLbx, 88, mainPool_192ED4);
   dword_19D5BC = (int)result;
   return result;
 }
@@ -32,7 +32,7 @@ _DWORD *sub_A7582()
 {
   _DWORD *result; // eax
 
-  result = LbxReloadNext_126B42((int)aBeamsLbx, 0, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aBeamsLbx, 0, mainPool_192ED4);
   word_182439 = -1;
   word_18243B = -1;
   dword_19D5C0 = (int)result;
@@ -1269,7 +1269,7 @@ void sub_A9722()
     v2 = 0;
     do
     {
-      v3 = LbxReloadNext_126B42((int)aBeamsLbx, v0, mainPool_192ED4);
+      v3 = LbxReloadNext_126B42(aBeamsLbx, v0, mainPool_192ED4);
       v8 = 32 * (int16_t)v2;
       ++v0;
       ++v2;
@@ -1338,16 +1338,16 @@ int sub_A97F7( int a1, int a2, int a3, int a4)
     v4 = 5 * (a2 - 4);
     v5 = a1;
     v6 = v4 + 133;
-    return LbxCacheLoad_127C27((int)aBeamsLbx, v6 + v5, lbxCachePool_193174);
+    return LbxCacheLoad_127C27(aBeamsLbx, v6 + v5, lbxCachePool_193174);
   }
   if ( a4 )
-    return LbxCacheLoad_127C27((int)aBeamsLbx, a2 + 129, lbxCachePool_193174);
+    return LbxCacheLoad_127C27(aBeamsLbx, a2 + 129, lbxCachePool_193174);
   if ( a3 )
   {
     v8 = 5 * a2;
     v5 = a1;
     v6 = v8 + 109;
-    return LbxCacheLoad_127C27((int)aBeamsLbx, v6 + v5, lbxCachePool_193174);
+    return LbxCacheLoad_127C27(aBeamsLbx, v6 + v5, lbxCachePool_193174);
   }
   return dword_19D510[8 * a1 + 2 * a2];
 }
@@ -1706,7 +1706,7 @@ int sub_A9FFC(int16_t *a1)
   int16_t v3; // bx
   int v4; // kr00_4
 
-  result = LbxCacheLoad_127C27((int)aBeamsLbx, 89, lbxCachePool_193174);
+  result = LbxCacheLoad_127C27(aBeamsLbx, 89, lbxCachePool_193174);
   v3 = *(_WORD *)(result + 6);
   if ( word_18248B || !word_182489 )
   {
@@ -1765,7 +1765,7 @@ int sub_AA0E1(int result)
 
   if ( (_BYTE)result )
   {
-    v1 = LbxCacheLoad_127C27((int)aBeamsLbx, 89, lbxCachePool_193174);
+    v1 = LbxCacheLoad_127C27(aBeamsLbx, 89, lbxCachePool_193174);
     FlicUnpackIfNeeded_12B79D(v1);
     return ApplyPaletteChanges_131F7B();
   }
@@ -1776,7 +1776,7 @@ int sub_AA0E1(int result)
 //----- (000AA109) --------------------------------------------------------
 int sub_AA109( int a1, int a2)
 {
-  return LbxCacheLoad_127C27((int)aBeamsLbx, (int16_t)(5 * a2 + 89 + a1), lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aBeamsLbx, (int16_t)(5 * a2 + 89 + a1), lbxCachePool_193174);
 }
 
 
@@ -1804,7 +1804,7 @@ void sub_AA127(int a1, int a2, int a3, int a4)
   v_c = (uint8_t)byte_182485[(int16_t)GetShipSizeClass_A9AAD(v1C)] / 2;   /* AA179 */
   v8 = v24 - v_c;
   vC = v_di - v_c;
-  LbxCacheLoad_127C27((int)aBeamsLbx, (int16_t)(5 * v14 + 89), lbxCachePool_193174);
+  LbxCacheLoad_127C27(aBeamsLbx, (int16_t)(5 * v14 + 89), lbxCachePool_193174);
   byte_18243E = 1;
   do
   {
@@ -1860,10 +1860,10 @@ char sub_AA281( int a1, int a2, int a3, int a4, int a5)
   v8 = (uint8_t)byte_182485[GetShipSizeClass_A9AAD(v6)];
   v9 = a1 - v8 / 2;
   v10 = (int16_t)(v15 + 5 * v7 + 89);
-  v11 = LbxCacheLoad_127C27((int)aBeamsLbx, v10, lbxCachePool_193174);
+  v11 = LbxCacheLoad_127C27(aBeamsLbx, v10, lbxCachePool_193174);
   LOWORD(v11) = *(_WORD *)(v11 + 4);
   v16[0] = v11 - 1;
-  v12 = LbxCacheLoad_127C27((int)aBeamsLbx, v10, lbxCachePool_193174);
+  v12 = LbxCacheLoad_127C27(aBeamsLbx, v10, lbxCachePool_193174);
   LOWORD(v12) = *(_WORD *)(v12 + 6);
   v16[1] = v12;
   if ( a5 )
@@ -1926,7 +1926,7 @@ _DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
   {
     if ( a5 || dword_18246F )
     {
-      if ( a5 >= *(int16_t *)(LbxCacheLoad_127C27((int)aBeamsLbx, (int16_t)(v5 + 5 * v21 + 89), lbxCachePool_193174) + 6) - 1 )
+      if ( a5 >= *(int16_t *)(LbxCacheLoad_127C27(aBeamsLbx, (int16_t)(v5 + 5 * v21 + 89), lbxCachePool_193174) + 6) - 1 )
       {
         sub_112C96(dword_18246F, 10);
         dword_18246F = 0;
@@ -1942,10 +1942,10 @@ _DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
       sub_112CD9(dword_18246F, -2500 * a3);
     }
     v12 = (int16_t)(v5 + 5 * v21 + 89);
-    v23 = a5 % *(int16_t *)(LbxCacheLoad_127C27((int)aBeamsLbx, v12, lbxCachePool_193174) + 6);
-    v13 = LbxCacheLoad_127C27((int)aBeamsLbx, v12, lbxCachePool_193174);
+    v23 = a5 % *(int16_t *)(LbxCacheLoad_127C27(aBeamsLbx, v12, lbxCachePool_193174) + 6);
+    v13 = LbxCacheLoad_127C27(aBeamsLbx, v12, lbxCachePool_193174);
     FlicSetFrame_12B753(v13, (int16_t)v23);
-    v9 = LbxCacheLoad_127C27((int)aBeamsLbx, v12, lbxCachePool_193174);
+    v9 = LbxCacheLoad_127C27(aBeamsLbx, v12, lbxCachePool_193174);
     DrawPictureToBitmap_12F578((int)v8, v9);
     switch ( v22 )
     {
@@ -3048,8 +3048,8 @@ void sub_ABC5D(int a1, int a2)
   int v_esi, v_edi, v_r;
   uint8_t *v_s;
 
-  FlicUnpackIfNeeded_12B79D(LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 68, lbxCachePool_193174));
-  v10 = *(int16_t *)(intptr_t)(LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 8, lbxCachePool_193174) + 6);
+  FlicUnpackIfNeeded_12B79D(LbxCacheLoad_127C27(aCmbtsfxLbx_0, 68, lbxCachePool_193174));
+  v10 = *(int16_t *)(intptr_t)(LbxCacheLoad_127C27(aCmbtsfxLbx_0, 8, lbxCachePool_193174) + 6);
   MarkBlock_1112EC(mainPool_192ED4, 50000);
   v_esi = (int)(intptr_t)AllocateNextBlock_110D3C((PoolMemType *)(intptr_t)mainPool_192ED4, 50000);
   GetCombatUnitSize_49ED1(v28, (_WORD *)&v18, (_WORD *)&v1C);
@@ -3067,7 +3067,7 @@ void sub_ABC5D(int a1, int a2)
     MarkTime_12C2A0();
     SetPageOff_124D41();
     CombatAnimationTick_2F4EE();
-    v_r = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 8, lbxCachePool_193174);
+    v_r = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 8, lbxCachePool_193174);
     FlicSetFrame_12B753(v_r, v8);
     DrawPictureToBitmap_12F578(v_esi, v_r);
     SetWindow_128AB6(0, 0, 639, 350);
@@ -3099,7 +3099,7 @@ void sub_ABC5D(int a1, int a2)
     CombatAnimationTick_2F4EE();
     SetWindow_128AB6(0, 0, 639, 350);
     EnableClipping_12B634();
-    v_r = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 8, lbxCachePool_193174);
+    v_r = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 8, lbxCachePool_193174);
     FlicSetFrame_12B753(v_r, v4 % 3 + v10 - 3);   /* ABEE7: the last three frames */
     DrawPictureToBitmap_12F578(v_esi, v_r);
     DrawBeamLine_130098(v18, v1C, v20, v14, v_esi);
@@ -3350,7 +3350,7 @@ void sub_AC472(int a1, int a2, int a3, int a4)
     SetWindow_128AB6(0, 0, 639, 350);
     EnableClipping_12B634();
     DrawCombatUnit_30062(v30, v8, v4, 350);   /* AC5B8 ecx = 15Eh */
-    FlicDraw_12A478(v24, v1C, LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 0, lbxCachePool_193174));
+    FlicDraw_12A478(v24, v1C, LbxCacheLoad_127C27(aCmbtsfxLbx_0, 0, lbxCachePool_193174));
     DisableClipping_12B65C();
     ResetWindow_128BE7();
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
@@ -3519,7 +3519,7 @@ void sub_AC87A(int a1, int a2)
     v_s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * v_di);
     CenterCombatView_49D09(v_s[33], v_s[34]);
   }
-  v_r = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 1, lbxCachePool_193174);   /* AC8CB */
+  v_r = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 1, lbxCachePool_193174);   /* AC8CB */
   FlicUnpackIfNeeded_12B79D(v_r);
   v10 = *(int16_t *)(intptr_t)(v_r + 6);
   MarkBlock_1112EC(mainPool_192ED4, 50000);
@@ -3540,7 +3540,7 @@ void sub_AC87A(int a1, int a2)
     MarkTime_12C2A0();
     SetPageOff_124D41();
     CombatAnimationTick_2F4EE();
-    v_r = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 1, lbxCachePool_193174);
+    v_r = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 1, lbxCachePool_193174);
     FlicSetFrame_12B753(v_r, v8);
     DrawPictureToBitmap_12F578(v24, v_r);
     SetWindow_128AB6(0, 0, 639, 350);
@@ -3862,7 +3862,7 @@ int sub_ACF83( int a1, int a2, int a3)
   {
     if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a2, v5, a2) )
       CenterCombatView_49D09(combatUnits_192864[a2].unknown33, combatUnits_192864[a2].unknown34);
-    v6 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 14, lbxCachePool_193174);
+    v6 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 14, lbxCachePool_193174);
     v7 = (int16_t *)v6;
     LOWORD(v6) = *(_WORD *)(v6 + 6);
     v37 = v6;
@@ -3898,7 +3898,7 @@ int sub_ACF83( int a1, int a2, int a3)
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
       v12 = (int16_t)v46;
-      v7 = (int16_t *)LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 14, lbxCachePool_193174);
+      v7 = (int16_t *)LbxCacheLoad_127C27(aCmbtsfxLbx_0, 14, lbxCachePool_193174);
       FlicSetFrame_12B753((int)v7, v12);
       FlicDraw_12A478(v40, v43, (int)v7);
       DisableClipping_12B65C();
@@ -3932,7 +3932,7 @@ int sub_ACF83( int a1, int a2, int a3)
     {
       v16 = 36;
     }
-    v15 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, v16, lbxCachePool_193174);
+    v15 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, v16, lbxCachePool_193174);
     v7 = (int16_t *)v15;
 LABEL_22:
     LOWORD(v15) = v7[3];
@@ -3985,7 +3985,7 @@ LABEL_33:
     }
     v20 = 36;
 LABEL_32:
-    v7 = (int16_t *)LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, v20, lbxCachePool_193174);
+    v7 = (int16_t *)LbxCacheLoad_127C27(aCmbtsfxLbx_0, v20, lbxCachePool_193174);
     goto LABEL_33;
   }
 LABEL_36:
@@ -4322,8 +4322,8 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
       CenterCombatView_49D09(
         combatUnits_192864[(int16_t)a2].unknown33,
         combatUnits_192864[(int16_t)a2].unknown34);
-    LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 41, lbxCachePool_193174);
-    v4 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 40, lbxCachePool_193174);
+    LbxCacheLoad_127C27(aCmbtsfxLbx_0, 41, lbxCachePool_193174);
+    v4 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 40, lbxCachePool_193174);
     FlicUnpackIfNeeded_12B79D(v4);
     ApplyPaletteChanges_131F7B();
     MarkBlock_1112EC(mainPool_192ED4, 50000);
@@ -4357,7 +4357,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
       MarkTime_12C2A0();
       v11 = SetPageOff_124D41();
       CombatAnimationTick_2F4EE();
-      v12 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 40, lbxCachePool_193174);
+      v12 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 40, lbxCachePool_193174);
       FlicSetFrame_12B753(v12, v10);
       DrawPictureToBitmap_12F578((int)v20, v12);
       SetWindow_128AB6(0, 0, 639, 350);
@@ -4365,7 +4365,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
       DrawBeamLine_130098((int16_t)v24, (int16_t)v27, (int16_t)v22, (int16_t)v26, (int)v20);
       if ( v10 > 8 )
       {
-        v13 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, 41, lbxCachePool_193174);
+        v13 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, 41, lbxCachePool_193174);
         FlicSetFrame_12B753(v13, v10 - 9);
         sub_1320E9((_BYTE *)dword_1928AC);
         FlicDraw_12A478(v22 - 60, v26 - 60, v13);
@@ -4661,7 +4661,7 @@ LABEL_22:
     v11 = aCmbtsfxLbx_0;
     v12 = lbxCachePool_193174;
 LABEL_26:
-    v94 = (int16_t *)LbxCacheLoad_127C27((int)v11, v10, v12);
+    v94 = (int16_t *)LbxCacheLoad_127C27(v11, v10, v12);
     goto LABEL_27;
   }
   if ( (uint16_t)a4 <= 2u )
@@ -4876,7 +4876,7 @@ LABEL_85:
     v34 = aCmbtsfxLbx_0;
     v35 = lbxCachePool_193174;
 LABEL_89:
-    v94 = (int16_t *)LbxCacheLoad_127C27((int)v34, v33, v35);
+    v94 = (int16_t *)LbxCacheLoad_127C27(v34, v33, v35);
     goto LABEL_90;
   }
 LABEL_103:
@@ -5468,7 +5468,7 @@ LABEL_37:
             }
             v19 = 3;
 LABEL_36:
-            a5 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, v19, lbxCachePool_193174);
+            a5 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, v19, lbxCachePool_193174);
             goto LABEL_37;
           }
           v10 = 5;
@@ -5478,7 +5478,7 @@ LABEL_36:
       {
         v10 = 3;
       }
-      v9 = LbxCacheLoad_127C27((int)aCmbtsfxLbx_0, v10, lbxCachePool_193174);
+      v9 = LbxCacheLoad_127C27(aCmbtsfxLbx_0, v10, lbxCachePool_193174);
       a5 = v9;
       goto LABEL_20;
     }

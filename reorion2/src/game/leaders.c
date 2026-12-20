@@ -79,7 +79,7 @@ char sub_922C2( int a1, int a2, int a3, int a4, char *a5)
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   SetFontStyle_120BB5(3, v27);
   v5 = GetStringWidth_12066F(113 * a3 + (uint8_t*)stars_19306C);
-  v6 = GetStringWidth_12066F((int)aWwwwwww);
+  v6 = GetStringWidth_12066F(aWwwwwww);
   // PORT (vlna 88): asm `call sub_92457 / mov edx, eax` - `v7` je navratova
   // hodnota `sub_92457` (sirka popisku hvezdy), kterou IDA zahodila a nechala
   // promennou NEINICIALIZOVANOU. `sub_92457` je v portu `void` a jeji navrat
@@ -167,7 +167,7 @@ int sub_923D0()
 //----- (000923D6) --------------------------------------------------------
 int sub_923D6()
 {
-  dword_193070 = LbxCacheLoad_127C27((int)aBuffer0Lbx_7, 73, lbxCachePool_193174);
+  dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_7, 73, lbxCachePool_193174);
   return (*(int16_t *)dword_193070 - 285) / 2 + (int16_t)(320 - *(int16_t *)dword_193070 / 2);
 }
 
@@ -321,7 +321,7 @@ _DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5)
   if ( a4 )
     return LbxReload_126AFD((int)off_182278, v7, a3);
   else
-    return LbxReloadNext_126B42((int)off_182278, v7, a3);
+    return LbxReloadNext_126B42(off_182278, v7, a3);
 }
 
 
@@ -335,7 +335,7 @@ _DWORD *sub_92619(int a1, int a2, int a3, int a4)
   if ( a4 )
     return LbxReload_126AFD((int)off_182278, v4, a3);
   else
-    return LbxReloadNext_126B42((int)off_182278, v4, a3);
+    return LbxReloadNext_126B42(off_182278, v4, a3);
 }
 
 
@@ -1696,14 +1696,14 @@ void sub_942FD()
   {
     v1 = mainPool_192ED4;
     v2 = (int16_t *)i;
-    v3 = LbxReloadNextRecords_126C37((int)v7, 0, mainPool_192ED4, i, 1u, 38);
+    v3 = LbxReloadNextRecords_126C37(v7, 0, mainPool_192ED4, i, 1u, 38);
     dword_19C4CC[(_DWORD)v2] = (int)v3;
   }
   ServiceAudioTick_FE8BE((int)v3, 0, v1, v2);
   for ( j = 0; j < 27; ++j )
   {
     v5 = j;
-    v6 = LbxReloadNextRecords_126C37((int)v7, (int16_t)v8, mainPool_192ED4, j, 1u, 255);
+    v6 = LbxReloadNextRecords_126C37(v7, (int16_t)v8, mainPool_192ED4, j, 1u, 255);
     dword_19C45C[v5] = (int)v6;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
@@ -3173,7 +3173,7 @@ LABEL_24:
       {
         strcpy(v51, GetHString_7A990(0x10Eu));
       }
-      SetFontStyle_120BB5(2, (int)&unk_18227C);
+      SetFontStyle_120BB5(2, &unk_18227C);
       break;
   }
   if ( currentScreen_199A08 != 29 || byte_19C542 )
@@ -3701,38 +3701,38 @@ void sub_968D1(int a1, int16_t *a2)
       dword_1930EC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 268);
       LOWORD(v6) = sub_92E72();
       ServiceAudioTick_FE8BE(0, 268, v3, a2);
-      dword_193168 = (int)LbxReloadNext_126B42((int)off_182278, 0, mainPool_192ED4);
-      dword_193124 = (int)LbxReloadNext_126B42((int)off_182278, 1, mainPool_192ED4);
-      dword_193154 = (int)LbxReloadNext_126B42((int)off_182278, 2, mainPool_192ED4);
-      dword_19316C = (int)LbxReloadNext_126B42((int)off_182278, 3, mainPool_192ED4);
-      v7 = LbxReloadNext_126B42((int)off_182278, 4, mainPool_192ED4);
+      dword_193168 = (int)LbxReloadNext_126B42(off_182278, 0, mainPool_192ED4);
+      dword_193124 = (int)LbxReloadNext_126B42(off_182278, 1, mainPool_192ED4);
+      dword_193154 = (int)LbxReloadNext_126B42(off_182278, 2, mainPool_192ED4);
+      dword_19316C = (int)LbxReloadNext_126B42(off_182278, 3, mainPool_192ED4);
+      v7 = LbxReloadNext_126B42(off_182278, 4, mainPool_192ED4);
       v8 = mainPool_192ED4;
       dword_193164 = (int)v7;
-      dword_193160 = (int)LbxReloadNext_126B42((int)off_182278, 5, mainPool_192ED4);
+      dword_193160 = (int)LbxReloadNext_126B42(off_182278, 5, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_193160, 5, v8, a2);
-      dword_193120 = (int)LbxReloadNext_126B42((int)off_182278, 6, mainPool_192ED4);
-      dword_193158 = (int)LbxReloadNext_126B42((int)off_182278, 7, mainPool_192ED4);
-      dword_193128 = (int)LbxReloadNext_126B42((int)off_182278, 8, mainPool_192ED4);
-      dword_19312C = (int)LbxReloadNext_126B42((int)off_182278, 9, mainPool_192ED4);
-      dword_193110 = (int)LbxReloadNext_126B42((int)off_182278, 10, mainPool_192ED4);
-      dword_1930FC = (int)LbxReloadNext_126B42((int)off_182278, 11, mainPool_192ED4);
-      dword_1930F8 = (int)LbxReloadNext_126B42((int)off_182278, 12, mainPool_192ED4);
+      dword_193120 = (int)LbxReloadNext_126B42(off_182278, 6, mainPool_192ED4);
+      dword_193158 = (int)LbxReloadNext_126B42(off_182278, 7, mainPool_192ED4);
+      dword_193128 = (int)LbxReloadNext_126B42(off_182278, 8, mainPool_192ED4);
+      dword_19312C = (int)LbxReloadNext_126B42(off_182278, 9, mainPool_192ED4);
+      dword_193110 = (int)LbxReloadNext_126B42(off_182278, 10, mainPool_192ED4);
+      dword_1930FC = (int)LbxReloadNext_126B42(off_182278, 11, mainPool_192ED4);
+      dword_1930F8 = (int)LbxReloadNext_126B42(off_182278, 12, mainPool_192ED4);
       v9 = mainPool_192ED4;
-      dword_1930E0 = (int)LbxReloadNext_126B42((int)off_182278, 13, mainPool_192ED4);
+      dword_1930E0 = (int)LbxReloadNext_126B42(off_182278, 13, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E0, 14, v9, a2);
-      dword_192B28 = (int)LbxReloadNext_126B42((int)off_182278, 14, mainPool_192ED4);
-      dword_192B44 = (int)LbxReloadNext_126B42((int)off_182278, 15, mainPool_192ED4);
-      dword_192B60 = (int)LbxReloadNext_126B42((int)off_182278, 16, mainPool_192ED4);
-      dword_19310C = (int)LbxReloadNext_126B42((int)off_182278, 17, mainPool_192ED4);
-      dword_193100 = (int)LbxReloadNext_126B42((int)off_182278, 18, mainPool_192ED4);
-      dword_193104 = (int)LbxReloadNext_126B42((int)off_182278, 19, mainPool_192ED4);
+      dword_192B28 = (int)LbxReloadNext_126B42(off_182278, 14, mainPool_192ED4);
+      dword_192B44 = (int)LbxReloadNext_126B42(off_182278, 15, mainPool_192ED4);
+      dword_192B60 = (int)LbxReloadNext_126B42(off_182278, 16, mainPool_192ED4);
+      dword_19310C = (int)LbxReloadNext_126B42(off_182278, 17, mainPool_192ED4);
+      dword_193100 = (int)LbxReloadNext_126B42(off_182278, 18, mainPool_192ED4);
+      dword_193104 = (int)LbxReloadNext_126B42(off_182278, 19, mainPool_192ED4);
       v10 = mainPool_192ED4;
-      dword_1930E8 = (int)LbxReloadNext_126B42((int)off_182278, 20, mainPool_192ED4);
+      dword_1930E8 = (int)LbxReloadNext_126B42(off_182278, 20, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E8, 141, v10, a2);
-      v11 = LbxReloadNext_126B42((int)off_182278, 141, mainPool_192ED4);
+      v11 = LbxReloadNext_126B42(off_182278, 141, mainPool_192ED4);
       v12 = mainPool_192ED4;
       dword_19315C = (int)v11;
-      dword_19311C = (int)LbxReloadNext_126B42((int)off_182278, 142, mainPool_192ED4);
+      dword_19311C = (int)LbxReloadNext_126B42(off_182278, 142, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_19311C, 142, v12, a2);
       v13 = 88;
       dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 48);
@@ -3742,7 +3742,7 @@ void sub_968D1(int a1, int16_t *a2)
       v23 = mainPool_192ED4;
       do
       {
-        v15 = LbxReloadNext_126B42((int)off_182278, v13++, v23);
+        v15 = LbxReloadNext_126B42(off_182278, v13++, v23);
         v16 = (int)v15;
         v17 = (int16_t)v14++;
         dword_190358[v17] = v16;
@@ -3753,7 +3753,7 @@ void sub_968D1(int a1, int16_t *a2)
       v19 = 0;
       do
       {
-        v20 = LbxReloadNext_126B42((int)off_182278, v18++, mainPool_192ED4);
+        v20 = LbxReloadNext_126B42(off_182278, v18++, mainPool_192ED4);
         v21 = (int)v20;
         v22 = (int16_t)v19++;
         dword_1932E0[v22] = v21;
@@ -3778,7 +3778,7 @@ void sub_96CE5(int a1)
   v3 = 0;
   do
   {
-    v4 = LbxReloadNext_126B42((int)off_182278, v2++, a1);
+    v4 = LbxReloadNext_126B42(off_182278, v2++, a1);
     v5 = (int)v4;
     v6 = (int16_t)v3++;
     dword_190358[v6] = v5;
@@ -3801,7 +3801,7 @@ int sub_96D1B()
   v1 = 0;
   do
   {
-    v2 = LbxReloadNext_126B42((int)off_182278, v0++, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(off_182278, v0++, mainPool_192ED4);
     v3 = (int)v2;
     result = (int16_t)v1++;
     dword_1932E0[result] = v3;
@@ -3833,12 +3833,12 @@ void sub_96D52()
   do
   {
     v1 = (int16_t)v11++;
-    v2 = LbxReloadNext_126B42((int)off_182278, (int16_t)v0, mainPool_192ED4);
+    v2 = LbxReloadNext_126B42(off_182278, (int16_t)v0, mainPool_192ED4);
     v3 = mainPool_192ED4;
     v4 = (int16_t)v0;
     dword_18F928[v1] = (int)v2;
     ++v0;
-    dword_18F948[v1] = (int)LbxReloadNext_126B42((int)off_182278, v4, v3);
+    dword_18F948[v1] = (int)LbxReloadNext_126B42(off_182278, v4, v3);
   }
   while ( (int16_t)v11 < 8 );
   for ( i = 0; i < 7; ++i )
@@ -3846,10 +3846,10 @@ void sub_96D52()
     v10 = (int16_t)v0;
     v6 = i;
     v7 = (int16_t)v0++;
-    v8 = LbxReloadNext_126B42((int)off_182278, v7, mainPool_192ED4);
+    v8 = LbxReloadNext_126B42(off_182278, v7, mainPool_192ED4);
     v9 = mainPool_192ED4;
     dword_192B8C[i] = (int)v8;
-    dword_192B70[v6] = (int)LbxReloadNext_126B42((int)off_182278, v10, v9);
+    dword_192B70[v6] = (int)LbxReloadNext_126B42(off_182278, v10, v9);
   }
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */

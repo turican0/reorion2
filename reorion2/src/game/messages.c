@@ -25,7 +25,7 @@ char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4)
     v5 = 0;
   v6 = 6 * v14 + v5;
   ((void (*)(void))ServiceAudioTick_FE8BE)();
-  v7 = LbxLoadRecordsTo_126C91((int)a1, v6, (int)v11, 0, 1u, 100);
+  v7 = LbxLoadRecordsTo_126C91(a1, v6, (int)v11, 0, 1u, 100);
   ServiceAudioTick_FE8BE(v7, 0, 0, 0);
   v8 = strlen(v11) + 1;
   v9 = v8 - 1;

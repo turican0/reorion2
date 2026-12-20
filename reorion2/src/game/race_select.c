@@ -37,11 +37,11 @@ int sub_58F4A( int a1)
   v1 = 3753 * a1;
   if ( g_orion150 )   /* 1.50 058F6E: sub_1E0EF1 - sub_1FBD3B sets dword_19B710 to its own table */
   {
-    LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
+    LbxReloadNext_126B42(aRacestufLbx_2, 6, mainPool_192ED4);
     Hook150_1FBD3B();
   }
   else
-    dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
+    dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42(aRacestufLbx_2, 6, mainPool_192ED4);
   sub_5B4CD((char *)(v1 + (uint8_t*)players_197F98 + 2207));
   sub_59053(0, 6, v1);
   v3 = 100;
@@ -63,16 +63,16 @@ int LoadCustomRaceGraphics_58FC3(int16_t *a1)
 
   MarkBlock_1112EC(mainPool_192ED4, 1);
   v1 = mainPool_192ED4;
-  dword_19B70C = (int)LbxReloadNext_126B42((int)aRaceoptLbx_0, 1, mainPool_192ED4);
+  dword_19B70C = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 1, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B70C, 2, v1, a1);
   v2 = mainPool_192ED4;
-  dword_19B690 = (int)LbxReloadNext_126B42((int)aRaceoptLbx_0, 2, mainPool_192ED4);
+  dword_19B690 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 2, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B690, 3, v2, a1);
   v3 = mainPool_192ED4;
-  dword_19B6D4 = (int)LbxReloadNext_126B42((int)aRaceoptLbx_0, 3, mainPool_192ED4);
+  dword_19B6D4 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 3, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D4, 5, v3, a1);
   v4 = mainPool_192ED4;
-  dword_19B6D8 = (int)LbxReloadNext_126B42((int)aRaceoptLbx_0, 5, mainPool_192ED4);
+  dword_19B6D8 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 5, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D8, 5, v4, a1);
   return sub_5AEF4();
 }
@@ -240,16 +240,16 @@ int DrawCustomRacePicks_59105()
     v55[v1] = -107;
   }
   while ( (int16_t)v0 < 8 );
-  v2 = LbxCacheLoad_127C27((int)aRaceoptLbx_0, 4, lbxCachePool_193174);
+  v2 = LbxCacheLoad_127C27(aRaceoptLbx_0, 4, lbxCachePool_193174);
   v69 = 0;
   FlicDraw_12A478(0, 0, v2);
   v68 = 0;
-  v3 = LbxCacheLoad_127C27((int)aPatch13Lbx_0, 0, lbxCachePool_193174);
+  v3 = LbxCacheLoad_127C27(aPatch13Lbx_0, 0, lbxCachePool_193174);
   v4 = 0;
   FlicDraw_12A478(131, 0, v3);
   while ( (int16_t)v4 < 36 )
   {
-    SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
+    SetFontStyleShadow_120CCB(4, &byte_19B688);
     SetFontEffectColors_120DED(119, 0);
     v5 = dword_19B588[(int16_t)v4];
     v6 = *((_WORD *)&v47 + (int16_t)v68) - 22;
@@ -293,7 +293,7 @@ int DrawCustomRacePicks_59105()
       v14 = (int16_t)v68;
       v15 = v9 - 1;
       v60 = v11 - 50 - v13;
-      for ( i = v66; ; Print_1212B3(v16, i + *((_WORD *)&v47 + v14), (int)asc_178F22) )
+      for ( i = v66; ; Print_1212B3(v16, i + *((_WORD *)&v47 + v14), asc_178F22) )
       {
         v16 = v15;
         if ( v15 >= (int16_t)v60 - 4 )
@@ -313,7 +313,7 @@ int DrawCustomRacePicks_59105()
       ++v69;
     }
   }
-  SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
+  SetFontStyleShadow_120CCB(4, &byte_19B688);
   SetFontEffectColors_120DED(119, 0);
   v19 = dword_19B588[(int16_t)v4];
   v20 = *((_WORD *)&v47 + (int16_t)v68) - 22;
@@ -348,7 +348,7 @@ int DrawCustomRacePicks_59105()
     {
       v27 = v26;
       v26 += 4;
-      Print_1212B3(v27, v62 + *((_WORD *)&v47 + (int16_t)v68), (int)asc_178F22);
+      Print_1212B3(v27, v62 + *((_WORD *)&v47 + (int16_t)v68), asc_178F22);
     }
     v28 = (int16_t)v68;
     v29 = (int16_t)v69;
@@ -360,7 +360,7 @@ int DrawCustomRacePicks_59105()
     PrintRight_1210B7(v31 - 50, v30, v46);
   }
   while ( (_WORD)v65 != 52 );
-  SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
+  SetFontStyleShadow_120CCB(4, &byte_19B688);
   SetFontEffectColors_120DED(119, 0);
   v32 = dword_19B588[(int16_t)v22];
   v33 = v54[(int16_t)++v69 - 1] - 22;
@@ -388,7 +388,7 @@ int DrawCustomRacePicks_59105()
       v38 = v35 - 50 - GetStringWidth_12066F(v46);
       while ( v37 < v38 - 4 )
       {
-        Print_1212B3(v37, v67, (int)asc_178F22);
+        Print_1212B3(v37, v67, asc_178F22);
         v37 += 4;
       }
       v39 = v67;
@@ -405,7 +405,7 @@ int DrawCustomRacePicks_59105()
     v67 += 9;
     ++v63;
   }
-  return SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
+  return SetFontStyleShadow_120CCB(4, &byte_19B688);
 }
 #undef v54   /* vlna 73 */
 
@@ -512,7 +512,7 @@ void DrawCustomRaceScreen_596A5()
     v60[v1] = -107;
   }
   while ( (int16_t)v0 < 8 );
-  SetFontStyleShadow_120CCB(3, (int)&byte_19B688);
+  SetFontStyleShadow_120CCB(3, &byte_19B688);
   SetFontEffectColors_120DED(119, 0);
   PrintNumberRight_121153(303, 449, word_19B766, v0);
   v2 = 10 * word_19B766 + 100;
@@ -523,7 +523,7 @@ void DrawCustomRaceScreen_596A5()
   PrintNumberRight_121153(439, 449, v2, v0);
   v3 = asc_178F24;
   v4 = 0;
-  PrintRight_1210B7(453, 449, (int)asc_178F24);
+  PrintRight_1210B7(453, 449, asc_178F24);
 LABEL_43:
   if ( (int16_t)v4 >= 36 )
   {
@@ -595,7 +595,7 @@ LABEL_54:
         v31 = (int16_t)v72;
         v32 = v29 - 1;
         v62 = &v26[-v30 - 50];
-        for ( i = v67; ; Print_1212B3(v33, i + *((_WORD *)&v53 + v31), (int)asc_178F22) )
+        for ( i = v67; ; Print_1212B3(v33, i + *((_WORD *)&v53 + v31), asc_178F22) )
         {
           v33 = v32;
           if ( v32 >= (int16_t)v62 - 4 )
@@ -627,7 +627,7 @@ LABEL_54:
             // `mov edx, offset byte_193688 / mov eax, 4 / call SetFontStyleShadow_120CCB` a hned
             // za nim `loc_59698` = epilog (`lea esp, [ebp+82h] / pop ebp / pop
             // edi/esi/edx/ecx/ebx / retn`), tedy zavolat a vratit se.
-            SetFontStyleShadow_120CCB(4, (int)&byte_19B688);
+            SetFontStyleShadow_120CCB(4, &byte_19B688);
             return;
           }
           v65 = 0;
@@ -677,7 +677,7 @@ LABEL_74:
               v47 = v45 - 50 - GetStringWidth_12066F(v51);
               while ( v46 < v47 - 4 )
               {
-                Print_1212B3(v46, v69, (int)asc_178F22);
+                Print_1212B3(v46, v69, asc_178F22);
                 v46 += 4;
               }
               v48 = v69;
@@ -802,7 +802,7 @@ LABEL_20:
       {
         v18 = v17;
         v17 += 4;
-        Print_1212B3(v18, v74 + *((_WORD *)&v53 + (int16_t)v72), (int)asc_178F22);
+        Print_1212B3(v18, v74 + *((_WORD *)&v53 + (int16_t)v72), asc_178F22);
       }
       v3 = v51;
       PrintRight_1210B7(v59[(int16_t)v73] - 50, v74 + *((_WORD *)&v53 + (int16_t)v72), v51);
@@ -1051,7 +1051,7 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   while ( (int16_t)v6 < 8 );
   ServiceAudioTick_FE8BE(v6, 1, v7, word_19B772);
   v8 = byte_19B688;
-  SetFontStyle_120BB5(4, (int)byte_19B688);
+  SetFontStyle_120BB5(4, byte_19B688);
   sub_5AAD4();
   v9 = 0;
   do
@@ -1320,9 +1320,9 @@ LABEL_19:
           StoreCustomRacePicks_5AE38(v45);   /* wave 184: 5A8CC mov eax, [ebp+82h+var_90] (the race record, not word_19B772) */
           AssignAutoFunction_1191CA((int)nullsub_15, 2);
           SetPageBack_124D7A();
-          v34 = LbxCacheLoad_127C27((int)aRaceoptLbx_0, 4, lbxCachePool_193174);
+          v34 = LbxCacheLoad_127C27(aRaceoptLbx_0, 4, lbxCachePool_193174);
           FlicDraw_12A478(0, 0, v34);
-          v35 = LbxCacheLoad_127C27((int)aRaceoptLbx_0, 6, lbxCachePool_193174);
+          v35 = LbxCacheLoad_127C27(aRaceoptLbx_0, 6, lbxCachePool_193174);
           FlicDraw_12A478(0, 430, v35);
           SetPageOff_124D41();
           do
@@ -1331,9 +1331,9 @@ LABEL_19:
             a4 = RaceNameScreen_5D2BB(v56, *((uint8_t *)v45 + 37), v14);   /* wave 184: 5A930 mov edx, [var_90] / movzx edx, [edx+25h] */
             v36 = a4;
             SetPageBack_124D7A();
-            v37 = LbxCacheLoad_127C27((int)aRaceoptLbx_0, 4, lbxCachePool_193174);
+            v37 = LbxCacheLoad_127C27(aRaceoptLbx_0, 4, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v37);
-            v38 = LbxCacheLoad_127C27((int)aRaceoptLbx_0, 6, lbxCachePool_193174);
+            v38 = LbxCacheLoad_127C27(aRaceoptLbx_0, 6, lbxCachePool_193174);
             FlicDraw_12A478(0, 430, v38);
             v39 = CopyBackToOff_124E36();
             TogglePagesWithAudio_1077D((int)v39, 430, v38, v14);
@@ -1461,7 +1461,7 @@ void sub_5AAD4()
   if ( word_19B770 <= 0 )
   {
     ClearFields_11C2F0();
-    SetFontStyle_120BB5(4, (int)byte_19B688);
+    SetFontStyle_120BB5(4, byte_19B688);
     // PORT (vlna 73): `unk_19B772` je TATAZ adresa jako `word_19B772` (v asm
     // `push offset word_193772`) - jen ji IDA v tomhle miste pojmenovala jinak.
     // V portu to byl samostatny prazdny symbol, takze textove pole v zahlavi
@@ -1657,9 +1657,9 @@ int sub_5AEF4_131()
   _BYTE *v3; // edx
   int v4; // ecx
 
-  v0 = LbxReloadNext_126B42((int)aRacestufLbx_2, (uint8_t)language_199CAE, mainPool_192ED4);
+  v0 = LbxReloadNext_126B42(aRacestufLbx_2, (uint8_t)language_199CAE, mainPool_192ED4);
   v1 = 1;
-  dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42((int)aRacestufLbx_2, 6, mainPool_192ED4);
+  dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42(aRacestufLbx_2, 6, mainPool_192ED4);
   dword_19B588[0] = (int)v0;
   result = 0;
   do
@@ -2160,7 +2160,7 @@ void sub_5B649(int a1)
         byte_19B688[v7] = -99;
       }
       while ( (int16_t)v6 < 8 );
-      SetFontStyle_120BB5(4, (int)byte_19B688);
+      SetFontStyle_120BB5(4, byte_19B688);
       sub_5B14A((int)v34, v37);
       v8 = 0;
       do
@@ -2450,14 +2450,14 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   {
     v3 = (int16_t *)i;
     v4 = mainPool_192ED4;
-    v5 = LbxReloadNextRecords_126C37((int)aRacestufLbx_1, 7, mainPool_192ED4, i, 1u, 31);
+    v5 = LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, i, 1u, 31);
     dword_19B7DC[(_DWORD)v3] = (int)v5;
     ServiceAudioTick_FE8BE((int)v5, 7, v4, v3);
   }
     v6 = Hook150_1E1307(aLastraceRac, aRb);   /* 1.50 5BCC4 */
   if ( v6 )
   {
-    dword_19B810 = (int)LbxReloadNextRecords_126C37((int)aRacestufLbx_1, 7, mainPool_192ED4, 0xCu, 1u, 31);
+    dword_19B810 = (int)LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, 0xCu, 1u, 31);
     fread(dword_19B810, 31, 1, v6);
     v7 = sub_5BC24(dword_19B810);
     ServiceAudioTick_FE8BE(v7, 31, 1, v3);
@@ -2470,13 +2470,13 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   do
   {
     v10 = mainPool_192ED4;
-    v11 = LbxReloadNext_126B42((int)aRaceselLbx, (int16_t)((_WORD)v9 + 1), mainPool_192ED4);
+    v11 = LbxReloadNext_126B42(aRaceselLbx, (int16_t)((_WORD)v9 + 1), mainPool_192ED4);
     dword_19B7A4[(int16_t)v9] = (int)v11;
     ServiceAudioTick_FE8BE((int16_t)v9, (int)v11, v10, v9);
     v9 = (int16_t *)((char *)v9 + 1);
   }
   while ( (int16_t)v9 < 14 );
-  result = LbxReloadNext_126B42((int)aPatch13Lbx, 1, mainPool_192ED4);
+  result = LbxReloadNext_126B42(aPatch13Lbx, 1, mainPool_192ED4);
   dword_19B840 = (int)result;
   return result;
 }
@@ -2529,13 +2529,13 @@ void DrawRaceSelectScreen_5BD97()
   if ( word_19B856 )
   {
     v2 = 48;
-    v3 = LbxCacheLoad_127C27((int)aRaceselLbx, 29, lbxCachePool_193174);
+    v3 = LbxCacheLoad_127C27(aRaceselLbx, 29, lbxCachePool_193174);
     v4 = 367;
   }
   else
   {
     v2 = 52;
-    v3 = LbxCacheLoad_127C27((int)aRaceselLbx, 33, lbxCachePool_193174);
+    v3 = LbxCacheLoad_127C27(aRaceselLbx, 33, lbxCachePool_193174);
     v4 = 366;
   }
   FlicDraw_12A478(v4, v2, v3);
@@ -2554,7 +2554,7 @@ void DrawRaceSelectScreen_5BD97()
     }
     else
     {
-      v3 = LbxCacheLoad_127C27((int)aRaceselLbx, word_19B858 + 15, lbxCachePool_193174);
+      v3 = LbxCacheLoad_127C27(aRaceselLbx, word_19B858 + 15, lbxCachePool_193174);
       FlicDraw_12A478(54, 63, v3);
     }
   }
@@ -2566,7 +2566,7 @@ void DrawRaceSelectScreen_5BD97()
     if ( !byte_19B848[v5] )
     {
       HIBYTE(v3) = HIBYTE(lbxCachePool_193174);
-      v6 = LbxCacheLoad_127C27((int)aRaceselLbx, v5 + 15, lbxCachePool_193174);
+      v6 = LbxCacheLoad_127C27(aRaceselLbx, v5 + 15, lbxCachePool_193174);
       FlicUnpackIfNeeded_12B79D(v6);
     }
   }
@@ -2576,7 +2576,7 @@ void DrawRaceSelectScreen_5BD97()
     || (word_19B856 || word_19B85A == 13) && (word_19B856 != 1 || word_19B85A != 13) )
   {
 LABEL_61:
-    v22 = LbxCacheLoad_127C27((int)aRaceselLbx, 0, lbxCachePool_193174);
+    v22 = LbxCacheLoad_127C27(aRaceselLbx, 0, lbxCachePool_193174);
     FlicDraw_12A478(48, 58, v22);
     // PORT (vlna 68): `JUMPOUT(0x5C202)` je NO-OP, takze se po vykresleni
     // pozadi nevratilo z funkce, ale propadlo do zbytku tela - obrazovka
@@ -2955,7 +2955,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   LoadRacePresets_5BC74(v1, 0);
   sub_5C25B();
   SetPageBack_124D7A();
-  v3 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+  v3 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
   ServiceAudioTick_FE8BE(v3, 0, v3, a1);
   FlicDraw_12A478(0, 0, v3);
   v4 = CopyBackToOff_124E36();
@@ -3037,7 +3037,7 @@ LABEL_58:
             LoadKenText_58F1E(72, v48, 100);
             ShowMessage_77423((int)v48);
             SetPageBack_124D7A();
-            v7 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+            v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             v10 = 0;
             FlicDraw_12A478(0, 0, v7);
             CopyBackToOff_124E36();
@@ -3068,7 +3068,7 @@ LABEL_58:
             v30 = ReleaseBlock_1113CC(mainPool_192ED4, v47);
             LoadRacePresets_5BC74((int)v30, v47);
             SetPageBack_124D7A();
-            v31 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+            v31 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v31);
             CopyBackToOff_124E36();
             if ( (uint8_t)gameMode_199F3A > 1u )
@@ -3130,7 +3130,7 @@ LABEL_58:
             v16 = v15;
             v6 = v15;
             SetPageBack_124D7A();
-            v17 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+            v17 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v17);
             v18 = CopyBackToOff_124E36();
             TogglePagesWithAudio_1077D((int)v18, 0, v17, v45);
@@ -3186,7 +3186,7 @@ LABEL_58:
               sub_FBF76(v60);
             sub_5C25B();
             SetPageBack_124D7A();
-            v22 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+            v22 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v22);
             CopyBackToOff_124E36();
             word_19B858 = 0;
@@ -3291,7 +3291,7 @@ LABEL_59:
               v39 = ReleaseBlock_1113CC(mainPool_192ED4, 15);
               LoadRacePresets_5BC74((int)v39, 15);
               SetPageBack_124D7A();
-              v40 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+              v40 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
               FlicDraw_12A478(0, 0, v40);
               CopyBackToOff_124E36();
               if ( (uint8_t)gameMode_199F3A > 1u )
@@ -3332,7 +3332,7 @@ LABEL_59:
             LoadKenText_58F1E(72, v48, 100);
             ShowMessage_77423((int)v48);
             SetPageBack_124D7A();
-            v7 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+            v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             v10 = 0;
             FlicDraw_12A478(0, 0, v7);
             v12 = (int)CopyBackToOff_124E36();
@@ -3370,7 +3370,7 @@ LABEL_59:
         SetPageBack_124D7A();
         v6 = 479;
         Fill_128C32(0, 0, 639, 479, 0);
-        v7 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+        v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
         v10 = 0;
         FlicDraw_12A478(0, 0, v7);
         CopyBackToOff_124E36();
@@ -3394,7 +3394,7 @@ void sub_5CF37()
   int v2; // eax
   int16_t v3; // [esp+0h] [ebp-4h]
 
-  v0 = LbxCacheLoad_127C27((int)aRaceselLbx_0, 32, lbxCachePool_193174);
+  v0 = LbxCacheLoad_127C27(aRaceselLbx_0, 32, lbxCachePool_193174);
   v1 = 0;
   FlicDraw_12A478(55, 67, v0);
   while ( 1 )
@@ -3405,7 +3405,7 @@ void sub_5CF37()
         v3 = -1;
       else
         v3 = 0;
-      v2 = LbxCacheLoad_127C27((int)aRaceselLbx_0, 8 * word_19B858 + v1 + 34, lbxCachePool_193174);
+      v2 = LbxCacheLoad_127C27(aRaceselLbx_0, 8 * word_19B858 + v1 + 34, lbxCachePool_193174);
       FlicDraw_12A478(
         124 * (v1 % 4) + v3 + 96,
         136 * ((int)(v1 - (__CFSHL__((uint64_t)v1 >> 32, 2) + 4 * ((uint64_t)v1 >> 32))) >> 2) + 145,
@@ -3457,7 +3457,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
 
   TogglePagesWithAudio_1077D((int)a1, a2, a3, a1);
   v4 = lbxCachePool_193174;
-  v5 = LbxCacheLoad_127C27((int)aRaceselLbx_0, 32, lbxCachePool_193174);
+  v5 = LbxCacheLoad_127C27(aRaceselLbx_0, 32, lbxCachePool_193174);
   v6 = FlicUnpackIfNeeded_12B79D(v5);
   TogglePagesWithAudio_1077D(v6, 32, v4, a1);
   v23 = 0;
@@ -3557,7 +3557,7 @@ int DrawRaceNameScreen_5D273()
   {
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
-    v0 = LbxCacheLoad_127C27((int)aRaceoptLbx, 0, lbxCachePool_193174);
+    v0 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
     return FlicDraw_12A478(0, 0, v0);
   }
   return result;
@@ -3582,7 +3582,7 @@ int RaceNameScreen_5D2BB(char *a1, int a2, int16_t *a3)
   AssignAutoFunction_1191CA((int)DrawRaceNameScreen_5D273, 1);
   MarkBlock_1112EC(mainPool_192ED4, 1);
   v4 = Random_1247A0(8u);
-  dword_19B81C = (int)LbxReloadNextRecords_126C37((int)aRacenameLbx_0, 0, mainPool_192ED4, (int16_t)(8 * a2 + v4 - 1), 1u, 20);
+  dword_19B81C = (int)LbxReloadNextRecords_126C37(aRacenameLbx_0, 0, mainPool_192ED4, (int16_t)(8 * a2 + v4 - 1), 1u, 20);
   strcpy(v13, (char *)dword_19B81C);
   LoadKenText_58F1E(106, v12, 80);
   v10 = sub_923C4();
