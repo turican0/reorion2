@@ -15368,7 +15368,7 @@ extern char *off_183BCB[7];   /* vlna 122: sedm ukazatelu, ne jeden */
 #define word_184055 (word_184053 + 1)   /* vlna 130: tataz tabulka, posunuta o slovo */
 #define word_184071 (word_18406F + 1)   /* vlna 130: tataz tabulka, posunuta o slovo */
 extern int (*off_1840A3)();
-extern _UNKNOWN *fields_184480;
+extern type_field *fields_184480;
 extern _UNKNOWN *off_184484;
 extern int (*dword_184488)(_DWORD);
 extern _UNKNOWN *off_184496;

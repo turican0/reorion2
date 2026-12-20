@@ -72,15 +72,15 @@ int GetFieldUnderMouse_113FB9()
   LOWORD(dword_1B3E14) = sub_123FFB();
   for ( i = 1; (int16_t)i < numFields_1B3E0E; ++i )
   {
-    if ( ((int16_t)dword_1B3E14) + v3 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i)
-      && ((int16_t)dword_1B3E14) + v3 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 4)
-      && ((int16_t)dword_1B3E14) + v4 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 2)
-      && ((int16_t)dword_1B3E14) + v4 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 6) )
+    if ( ((int16_t)dword_1B3E14) + v3 >= fields_184480[(int16_t)i].unknown0
+      && ((int16_t)dword_1B3E14) + v3 <= fields_184480[(int16_t)i].unknown4
+      && ((int16_t)dword_1B3E14) + v4 >= fields_184480[(int16_t)i].unknown2
+      && ((int16_t)dword_1B3E14) + v4 <= fields_184480[(int16_t)i].unknown6 )
     {
-      if ( *(int *)((char *)fields_184480 + 55 * (int16_t)i + 6) >> 16 != 14 )
+      if ( fields_184480[(int16_t)i].unknown8 != 14 )
         return i;
       v2 = v3 - (*(int *)((char *)fields_184480 + 55 * (int16_t)i + 22) >> 16);
-      v1 = v4 - (*(int *)((char *)fields_184480 + 55 * (int16_t)i + 26) >> 16);
+      v1 = v4 - (fields_184480[(int16_t)i].unknown28);
       if ( v1 * v1 + v2 * v2 <= *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)i + 32) )
         return i;
     }
@@ -102,25 +102,25 @@ char *GetHoverField_114177()
   FindMouseRegion_123EA7();
   LOWORD(dword_1B3E14) = sub_123FFB();
   v4 = GetFieldUnderMouse_113FB9();
-  if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v4 + 6) >> 16 == 9 )
+  if ( fields_184480[(int16_t)v4].unknown8 == 9 )
   {
-    *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v4 + 32) = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v4 + 28);
+    *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v4 + 32) = (uint16_t)fields_184480[(int16_t)v4].unknown28;
     v0 = (char *)fields_184480 + 55 * (int16_t)v4;
     LOWORD(v0) = *((_WORD *)v0 + 12);
     return v0;
   }
-  else if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v4 + 6) >> 16 != 10
-         || *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v4 + 18) )
+  else if ( fields_184480[(int16_t)v4].unknown8 != 10
+         || (uint16_t)fields_184480[(int16_t)v4].unknown18 )
   {
-    if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v4 + 6) >> 16 == 12
-      && (dword_18448E >> 16 == -1 || *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 12) )
+    if ( fields_184480[(int16_t)v4].unknown8 == 12
+      && (dword_18448E >> 16 == -1 || fields_184480[dword_18448E >> 16].unknown8 != 12) )
     {
-      v1 = *(int16_t *)((char *)fields_184480 + 55 * (int16_t)v4);
+      v1 = fields_184480[(int16_t)v4].unknown0;
       *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v4 + 36) = (GetMouseX_123ABA() - v1)
-                                                               / (*(int *)((char *)fields_184480 + 55 * (int16_t)v4 + 26) >> 16);
-      v2 = *(int *)((char *)fields_184480 + 55 * (int16_t)v4) >> 16;
+                                                               / (fields_184480[(int16_t)v4].unknown28);
+      v2 = fields_184480[(int16_t)v4].unknown2;
       *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * (int16_t)v4 + 40) = (GetMouseY_123AE7() - v2)
-                                                               / (*(int *)((char *)fields_184480 + 55 * (int16_t)v4 + 30) >> 16);
+                                                               / (fields_184480[(int16_t)v4].unknown30 >> 16);
     }
     return (char *)v4;
   }
@@ -155,12 +155,12 @@ unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a
     PortDebug_Symbolize("AddHiddenField_11438B.volajici", _ReturnAddress());
     ExitWithMessage_126487(aErrorBadRectIn, a2);
   }
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a3;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a4;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 7;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a6;
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown4 = a3;
+  fields_184480[numFields_1B3E0E].unknown6 = a4;
+  fields_184480[numFields_1B3E0E].unknown8 = 7;
+  fields_184480[numFields_1B3E0E].unknown53 = a6;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a5;
   HIWORD(v6) = HIWORD(fields_184480);
   if ( !g_orion150 && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) > 0x60u )   /* 1.50 1144B5: jmp - the hotkey letter stays lower case */
@@ -197,26 +197,26 @@ int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, int a5)
   if ( dword_1BBA4E >> 16 > v5 || (int16_t)dword_1BBA52 < v10 )
     return -10000;
   if ( dword_1BBA4A >> 16 > v8 )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = HIWORD(dword_1BBA4A);
+    fields_184480[numFields_1B3E0E].unknown0 = HIWORD(dword_1BBA4A);
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = v8;
+    fields_184480[numFields_1B3E0E].unknown0 = v8;
   if ( (int16_t)dword_1BBA4E < v9 )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = dword_1BBA4E;
+    fields_184480[numFields_1B3E0E].unknown4 = dword_1BBA4E;
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = v9;
+    fields_184480[numFields_1B3E0E].unknown4 = v9;
   if ( dword_1BBA4E >> 16 > v10 )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = HIWORD(dword_1BBA4E);
+    fields_184480[numFields_1B3E0E].unknown2 = HIWORD(dword_1BBA4E);
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = v10;
+    fields_184480[numFields_1B3E0E].unknown2 = v10;
   if ( (int16_t)dword_1BBA52 < v5 )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = dword_1BBA52;
+    fields_184480[numFields_1B3E0E].unknown6 = dword_1BBA52;
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = v5;
+    fields_184480[numFields_1B3E0E].unknown6 = v5;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a2;
+  fields_184480[numFields_1B3E0E].unknown28 = a2;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a3 * a3;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 14;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a5;
+  fields_184480[numFields_1B3E0E].unknown8 = 14;
+  fields_184480[numFields_1B3E0E].unknown53 = a5;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a4;
   v6 = *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52);
   if ( !g_orion150 && v6 > 0x60 )   /* 1.50 114992: jmp - the hotkey letter stays lower case */
@@ -245,23 +245,23 @@ int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, int
   if ( a4 < SHIWORD(dword_1BBA4E) || a2 > (int16_t)dword_1BBA52 )
     return -10000;
   if ( a1 < SHIWORD(dword_1BBA4A) )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = HIWORD(dword_1BBA4A);
+    fields_184480[numFields_1B3E0E].unknown0 = HIWORD(dword_1BBA4A);
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
+    fields_184480[numFields_1B3E0E].unknown0 = a1;
   if ( a3 > (int16_t)dword_1BBA4E )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = dword_1BBA4E;
+    fields_184480[numFields_1B3E0E].unknown4 = dword_1BBA4E;
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a3;
+    fields_184480[numFields_1B3E0E].unknown4 = a3;
   if ( a2 < SHIWORD(dword_1BBA4E) )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = HIWORD(dword_1BBA4E);
+    fields_184480[numFields_1B3E0E].unknown2 = HIWORD(dword_1BBA4E);
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
+    fields_184480[numFields_1B3E0E].unknown2 = a2;
   if ( a4 > (int16_t)dword_1BBA52 )
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = dword_1BBA52;
+    fields_184480[numFields_1B3E0E].unknown6 = dword_1BBA52;
   else
-    *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a4;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 7;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a6;
+    fields_184480[numFields_1B3E0E].unknown6 = a4;
+  fields_184480[numFields_1B3E0E].unknown8 = 7;
+  fields_184480[numFields_1B3E0E].unknown53 = a6;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a5;
   v6 = *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52);
   if ( v6 > 0x60 )
@@ -285,11 +285,11 @@ unsigned int AddHotKey_114C72(_BYTE *a1, int a2)
 
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = 5000;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = 5000;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = 5000;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = 5000;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 7;
+  fields_184480[numFields_1B3E0E].unknown0 = 5000;
+  fields_184480[numFields_1B3E0E].unknown2 = 5000;
+  fields_184480[numFields_1B3E0E].unknown4 = 5000;
+  fields_184480[numFields_1B3E0E].unknown6 = 5000;
+  fields_184480[numFields_1B3E0E].unknown8 = 7;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a1;
   v2 = *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52);
   if ( !g_orion150 && v2 > 0x60 )   /* 1.50 114D5B: jmp - the hotkey letter stays lower case */
@@ -314,13 +314,13 @@ unsigned int sub_114DCA( int a1, int a2, int a3, int a4, int a5, int a6,
 
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a1 + a5 * a3 - 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a2 + a6 * a4 - 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a8;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 12;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a3;
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown4 = a1 + a5 * a3 - 1;
+  fields_184480[numFields_1B3E0E].unknown6 = a2 + a6 * a4 - 1;
+  fields_184480[numFields_1B3E0E].unknown53 = a8;
+  fields_184480[numFields_1B3E0E].unknown8 = 12;
+  fields_184480[numFields_1B3E0E].unknown28 = a3;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a4;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = 0;
   *(_QWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = a7;
@@ -346,20 +346,20 @@ unsigned int InitPictureField_114FBA( int a1, int a2, int a3, _WORD *a4, _BYTE *
 
   if ( g_orion150 )   /* 1.50: every call goes through sub_1E028A */
     a5 = (_BYTE *)sub_1E6D6F((char *)a5);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a3;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = *a4
-                                                                                        + *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E)
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown24 = a3;
+  fields_184480[numFields_1B3E0E].unknown4 = *a4
+                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown0
                                                                                         - 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a4[1]
-                                                                                        + *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2)
+  fields_184480[numFields_1B3E0E].unknown6 = a4[1]
+                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown2
                                                                                         - 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 10) = GetFontIndex_122201();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 12) = GetFontColors_12222E();
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a6;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a4;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = sub_12B6D4((int)a4);
+  fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
+  fields_184480[numFields_1B3E0E].unknown12 = GetFontColors_12222E();
+  fields_184480[numFields_1B3E0E].unknown53 = a6;
+  fields_184480[numFields_1B3E0E].unknown44 = a4;
+  fields_184480[numFields_1B3E0E].unknown36 = sub_12B6D4((int)a4);
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a5;
   result = *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52);
   if ( !g_orion150 && result > 0x60 )   /* 1.50 115156: jmp - the hotkey letter stays lower case */
@@ -401,7 +401,7 @@ int AddToggleButtonField_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYT
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 1;
+  fields_184480[numFields_1B3E0E].unknown8 = 1;
   HIWORD(v7) = HIWORD(a5);
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a5;
   LOWORD(v7) = ++numFields_1B3E0E;
@@ -419,7 +419,7 @@ int AddLockableButtonField_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _B
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 2;
+  fields_184480[numFields_1B3E0E].unknown8 = 2;
   HIWORD(v7) = HIWORD(a5);
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a5;
   LOWORD(v7) = ++numFields_1B3E0E;
@@ -437,10 +437,10 @@ int AddMultiButtonField_115383( int a1, int a2, int a3, _WORD *a4, int a5, int a
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a7, a8);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 3;
+  fields_184480[numFields_1B3E0E].unknown8 = 3;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a5;
   HIWORD(v8) = HIWORD(a6);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a6;
+  fields_184480[numFields_1B3E0E].unknown28 = a6;
   LOWORD(v8) = ++numFields_1B3E0E;
   return v8 - 1;
 }
@@ -458,19 +458,19 @@ unsigned int sub_115478( int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     a10 = (_BYTE *)sub_1E6D6F((char *)a10);
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a7
-                                                                                        + *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a8
-                                                                                        + *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2);
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown4 = a7
+                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown0;
+  fields_184480[numFields_1B3E0E].unknown6 = a8
+                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown2;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a5;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a6;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = a3;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 40) = a4;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a11;
+  fields_184480[numFields_1B3E0E].unknown28 = a6;
+  fields_184480[numFields_1B3E0E].unknown36 = a3;
+  fields_184480[numFields_1B3E0E].unknown40 = a4;
+  fields_184480[numFields_1B3E0E].unknown53 = a11;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a7 <= a8;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 6;
+  fields_184480[numFields_1B3E0E].unknown8 = 6;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a9;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a10;
   v11 = *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52);
@@ -506,14 +506,14 @@ int sub_1156E2( int a1)
 
   if ( *(_WORD *)((char *)fields_184480 + 55 * a1 + 44) )
   {
-    v13 = *(_WORD *)((char *)fields_184480 + 55 * a1 + 6) - *(_WORD *)((char *)fields_184480 + 55 * a1 + 2);
+    v13 = (uint16_t)fields_184480[a1].unknown6 - (uint16_t)fields_184480[a1].unknown2;
     v3 = GetMouseY_123AE7();
-    if ( (int16_t)(v3 + dword_1B3E14) < *(int16_t *)((char *)fields_184480 + 55 * a1 + 6) )
+    if ( (int16_t)(v3 + dword_1B3E14) < fields_184480[a1].unknown6 )
     {
-      if ( (int16_t)(v3 + dword_1B3E14) > *(int16_t *)((char *)fields_184480 + 55 * a1 + 2) )
+      if ( (int16_t)(v3 + dword_1B3E14) > fields_184480[a1].unknown2 )
       {
-        v11 = ((*(int *)((char *)fields_184480 + 55 * a1 + 38) >> 16) - (*(int *)((char *)fields_184480 + 55 * a1 + 34) >> 16))
-            * ((*(int *)((char *)fields_184480 + 55 * a1 + 4) >> 16) - (int16_t)(v3 + dword_1B3E14))
+        v11 = ((fields_184480[a1].unknown40) - (fields_184480[a1].unknown36))
+            * ((fields_184480[a1].unknown6) - (int16_t)(v3 + dword_1B3E14))
             / v13;
       }
       else
@@ -532,15 +532,15 @@ int sub_1156E2( int a1)
   }
   else
   {
-    v12 = *(_WORD *)((char *)fields_184480 + 55 * a1 + 4) - *(_WORD *)((char *)fields_184480 + 55 * a1);
+    v12 = (uint16_t)fields_184480[a1].unknown4 - (uint16_t)fields_184480[a1].unknown0;
     v9 = GetMouseX_123ABA() + dword_1B3E14;
-    if ( v9 < *(int16_t *)((char *)fields_184480 + 55 * a1 + 4) )
+    if ( v9 < fields_184480[a1].unknown4 )
     {
       v2 = (char *)fields_184480 + 55 * a1;
       LOWORD(v2) = *((_WORD *)v2 + 18);
-      if ( v9 > *(int16_t *)((char *)fields_184480 + 55 * a1) )
-        v2 += ((*(int *)((char *)fields_184480 + 55 * a1 + 38) >> 16) - (*(int *)((char *)fields_184480 + 55 * a1 + 34) >> 16))
-            * (v9 - *(int16_t *)((char *)fields_184480 + 55 * a1))
+      if ( v9 > fields_184480[a1].unknown0 )
+        v2 += ((fields_184480[a1].unknown40) - (fields_184480[a1].unknown36))
+            * (v9 - fields_184480[a1].unknown0)
             / v12;
       v11 = (int)v2;
     }
@@ -557,7 +557,7 @@ int sub_1156E2( int a1)
     LOWORD(v6) = *((_WORD *)v6 + 12);
     v11 = (int)v6;
   }
-  if ( (int16_t)v11 > *(int16_t *)((char *)fields_184480 + 55 * a1 + 28) )
+  if ( (int16_t)v11 > fields_184480[a1].unknown28 )
   {
     v7 = (char *)fields_184480 + 55 * a1;
     LOWORD(v7) = *((_WORD *)v7 + 14);
@@ -579,11 +579,11 @@ char *sub_115994( int a1)
   char *v6; // [esp+Ch] [ebp-8h]
   int16_t v7; // [esp+10h] [ebp-4h]
 
-  v7 = *(_WORD *)((char *)fields_184480 + 55 * a1 + 40) - *(_WORD *)((char *)fields_184480 + 55 * a1 + 36);
+  v7 = (uint16_t)fields_184480[a1].unknown40 - (uint16_t)fields_184480[a1].unknown36;
   /* vlna 89: bylo `**(int16_t **)(...)`; asm ma `mov eax, [eax+20h] /
      mov ax, [eax]`, tedy ctyrbajtovy ukazatel a JEDNA dereference. */
   v4 = 100
-     * (*PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * a1 + 32) - (*(int *)((char *)fields_184480 + 55 * a1 + 34) >> 16))
+     * (*PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * a1 + 32) - (fields_184480[a1].unknown36))
      / v7
      + 5;
   v1 = (char *)fields_184480 + 55 * a1;
@@ -597,7 +597,7 @@ char *sub_115994( int a1)
     LOWORD(v1) = *((_WORD *)v1 + 14);
   }
   v6 = v1;
-  if ( (int16_t)v1 > *(int16_t *)((char *)fields_184480 + 55 * a1 + 28) )
+  if ( (int16_t)v1 > fields_184480[a1].unknown28 )
   {
     v2 = (char *)fields_184480 + 55 * a1;
     LOWORD(v2) = *((_WORD *)v2 + 14);
@@ -619,9 +619,9 @@ char *sub_115AC0( int a1)
   char *v6; // [esp+Ch] [ebp-8h]
   int16_t v7; // [esp+10h] [ebp-4h]
 
-  v7 = *(_WORD *)((char *)fields_184480 + 55 * a1 + 40) - *(_WORD *)((char *)fields_184480 + 55 * a1 + 36);
+  v7 = (uint16_t)fields_184480[a1].unknown40 - (uint16_t)fields_184480[a1].unknown36;
   v4 = 100
-     * (*PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * a1 + 32) - (*(int *)((char *)fields_184480 + 55 * a1 + 34) >> 16))
+     * (*PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * a1 + 32) - (fields_184480[a1].unknown36))
      / v7
      - 5;
   v1 = (char *)fields_184480 + 55 * a1;
@@ -666,23 +666,23 @@ char *sub_115BEA( int a1, int a2, int a3, int a4,
     byte_1B070C[i] = v13[i];
     byte_1B0704[i] = v14[i];
   }
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 10) = GetFontIndex_122201();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 12) = byte_1B070C;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 20) = byte_1B0704;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a3 + a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a4 + a2;
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
+  fields_184480[numFields_1B3E0E].unknown12 = byte_1B070C;
+  fields_184480[numFields_1B3E0E].unknown20 = byte_1B0704;
+  fields_184480[numFields_1B3E0E].unknown4 = a3 + a1;
+  fields_184480[numFields_1B3E0E].unknown6 = a4 + a2;
   if ( a6 > 256 )
     a6 = 256;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a6;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = 0;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a9;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a5;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = 0;
+  fields_184480[numFields_1B3E0E].unknown53 = a9;
+  fields_184480[numFields_1B3E0E].unknown24 = a5;
+  fields_184480[numFields_1B3E0E].unknown36 = 0;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a8;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a7;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 48) = a10;
+  fields_184480[numFields_1B3E0E].unknown48 = a10;
   v10 = (char *)fields_184480 + 55 * numFields_1B3E0E;
   *((_WORD *)v10 + 4) = 11;
   LOWORD(v10) = ++numFields_1B3E0E;
@@ -702,13 +702,13 @@ char *sub_115E3B( int a1, int a2, int a3,
     a10 = (_BYTE *)sub_1E6D6F((char *)a10);
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 10) = GetFontIndex_122201();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 12) = GetFontColors_12222E();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 20) = GetFontColors_12222E();
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a3 + a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = GetFontHeight_122259() + a2;
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2;
+  fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
+  fields_184480[numFields_1B3E0E].unknown12 = GetFontColors_12222E();
+  fields_184480[numFields_1B3E0E].unknown20 = GetFontColors_12222E();
+  fields_184480[numFields_1B3E0E].unknown4 = a3 + a1;
+  fields_184480[numFields_1B3E0E].unknown6 = GetFontHeight_122259() + a2;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a5;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a10;
   if ( !g_orion150 && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) > 0x60u   /* 1.50 115F8D: jmp - the hotkey letter stays lower case */
@@ -716,11 +716,11 @@ char *sub_115E3B( int a1, int a2, int a3,
   {
     *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) -= 32;
   }
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a11;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a4;
+  fields_184480[numFields_1B3E0E].unknown53 = a11;
+  fields_184480[numFields_1B3E0E].unknown24 = a4;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a6;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = a7;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 40) = a8;
+  fields_184480[numFields_1B3E0E].unknown36 = a7;
+  fields_184480[numFields_1B3E0E].unknown40 = a8;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 48) = a9;
   v11 = (char *)fields_184480 + 55 * numFields_1B3E0E;
   *((_WORD *)v11 + 4) = 4;
@@ -773,9 +773,9 @@ int16_t sub_1160AE(int a1)
   v13 = 0;
   v22 = 0;
   SetFontStyle_120BB5(
-    *(int *)((char *)fields_184480 + 55 * (int16_t)v17 + 8) >> 16,
-    *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 12));
-  strcpy(v12, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 24));
+    fields_184480[(int16_t)v17].unknown10,
+    (uint32_t)fields_184480[(int16_t)v17].unknown12);
+  strcpy(v12, (uint32_t)fields_184480[(int16_t)v17].unknown24);
   while ( v12[(int16_t)v13] )
     ++v13;
   while ( 1 )
@@ -789,7 +789,7 @@ int16_t sub_1160AE(int a1)
   HIWORD(dword_1844C2) = v13;
   if ( (int16_t)v13 >= (int16_t)v15 )
     HIWORD(dword_1844C2) = (_WORD)v15;
-  strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 24), v12);
+  strcpy((uint32_t)fields_184480[(int16_t)v17].unknown24, v12);
   LOWORD(v4) = GetFontHeight_122259();
   v18 = v4;
   sub_1166F5((int16_t)v17, (int)v12);
@@ -971,7 +971,7 @@ LABEL_76:
 LABEL_105:
     sub_1166F5((int16_t)v17, (int)v12);
   }
-  strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 24), v12);
+  strcpy((uint32_t)fields_184480[(int16_t)v17].unknown24, v12);
   if ( (_WORD)v19 )
   {
     while ( GetMouseButtons_124075() )
@@ -1024,19 +1024,19 @@ int sub_1166F5(int a1, int a2)
   v21 = v2;
   v17 = v19;
   SetFontStyle_120BB5(
-    *(int *)((char *)fields_184480 + 55 * (int16_t)v19 + 8) >> 16,
-    *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v19 + 12));
+    fields_184480[(int16_t)v19].unknown10,
+    (uint32_t)fields_184480[(int16_t)v19].unknown12);
   LOWORD(v3) = GetFontHeight_122259();
   v25 = v3 - 1;
   if ( *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 32) )
     Fill_128C32(
-      (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * (int16_t)v17) - 1),
-      *(int *)((char *)fields_184480 + 55 * (int16_t)v17) >> 16,
-      *(int *)((char *)fields_184480 + 55 * (int16_t)v17 + 2) >> 16,
-      *(int *)((char *)fields_184480 + 55 * (int16_t)v17 + 4) >> 16,
-      HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 30)));
+      (int16_t)((uint16_t)fields_184480[(int16_t)v17].unknown0 - 1),
+      fields_184480[(int16_t)v17].unknown2,
+      fields_184480[(int16_t)v17].unknown4,
+      fields_184480[(int16_t)v17].unknown6,
+      HIWORD((uint32_t)fields_184480[(int16_t)v17].unknown30));
   v24[1] = 0;
-  v4 = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 40);
+  v4 = (uint16_t)fields_184480[(int16_t)v17].unknown40;
   if ( v4 )
   {
     if ( v4 == 1 )
@@ -1114,19 +1114,19 @@ int sub_1166F5(int a1, int a2)
       {
         DrawLine_134D2D(
           (int16_t)v18,
-          (int16_t)(v22 + *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 2) - 1),
+          (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
-          (int16_t)(v22 + *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 2) - 1),
+          (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
           (uint8_t)v13[(int16_t)v25 - (int16_t)v16++ + 63]);
         --v22;
       }
     }
   }
   SetFontStyle_120BB5(
-    *(int *)((char *)fields_184480 + 55 * (int16_t)v17 + 8) >> 16,
-    *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v17 + 12));
+    fields_184480[(int16_t)v17].unknown10,
+    (uint32_t)fields_184480[(int16_t)v17].unknown12);
   Print_1212B3(
-    *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v19),
+    (uint16_t)fields_184480[(int16_t)v19].unknown0,
     HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v19)),
     v13);
   ApplyPaletteChanges_131F7B();
@@ -1166,7 +1166,7 @@ int GetInput_1171AB(int a1, int a2, int a3, int a4)
           LOWORD(v7) = v6;
         else
           v7 = -v6;
-        sub_112399(*(uint16_t *)((char *)fields_184480 + 55 * (int16_t)v7 + 53));
+        sub_112399((uint16_t)fields_184480[(int16_t)v7].unknown53);
       }
       return v6;
     }
@@ -1252,7 +1252,7 @@ int16_t sub_1173DC( int a1)
 {
   char *v1; // eax
 
-  LOWORD(v1) = *(_WORD *)((char *)fields_184480 + 55 * a1 + 8);
+  LOWORD(v1) = (uint16_t)fields_184480[a1].unknown8;
   if ( (uint16_t)v1 < 0xFFFDu )
   {
     if ( (_WORD)v1 == 0xFC17 )
@@ -1323,240 +1323,240 @@ int sub_1174CB()
     while ( v5 < numFields_1B3E0E )
     {
       if ( HIWORD(dword_18448E) == v5
-        && *(int *)((char *)fields_184480 + 55 * v5 + 6) >> 16 != 4
-        && *(int *)((char *)fields_184480 + 55 * v5 + 6) >> 16 != 12
-        && *(int *)((char *)fields_184480 + 55 * v5 + 6) >> 16 != 10 )
+        && fields_184480[v5].unknown8 != 4
+        && fields_184480[v5].unknown8 != 12
+        && fields_184480[v5].unknown8 != 10 )
       {
         sub_11B05A((char *)v5, 1);
         goto LABEL_5;
       }
-      switch ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 8) )
+      switch ( (uint16_t)fields_184480[v5].unknown8 )
       {
         case 0:
-          sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+          sub_12B726((uint32_t)fields_184480[v5].unknown44);
           FlicDraw_12A478(
-            *(_WORD *)((char *)fields_184480 + 55 * v5),
+            (uint16_t)fields_184480[v5].unknown0,
             HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-            *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-          if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+            (uint32_t)fields_184480[v5].unknown44);
+          if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
             goto LABEL_46;
           goto LABEL_114;
         case 1:
           if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 36) )
+            if ( (uint16_t)fields_184480[v5].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v5].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+              sub_12B726((uint32_t)fields_184480[v5].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v5),
+                (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+                (uint32_t)fields_184480[v5].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
               goto LABEL_53;
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+            sub_12B726((uint32_t)fields_184480[v5].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
               goto LABEL_46;
           }
           goto LABEL_114;
         case 2:
           if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 36) )
+            if ( (uint16_t)fields_184480[v5].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v5].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+              sub_12B726((uint32_t)fields_184480[v5].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v5),
+                (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+                (uint32_t)fields_184480[v5].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
               goto LABEL_53;
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+            sub_12B726((uint32_t)fields_184480[v5].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
               goto LABEL_46;
           }
           goto LABEL_114;
         case 3:
-          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) == *(_WORD *)((char *)fields_184480 + 55 * v5 + 28) )
+          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) == (uint16_t)fields_184480[v5].unknown28 )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 36) )
+            if ( (uint16_t)fields_184480[v5].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v5].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+              sub_12B726((uint32_t)fields_184480[v5].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v5),
+                (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+                (uint32_t)fields_184480[v5].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
             {
 LABEL_53:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+                fields_184480[v5].unknown10,
+                (uint32_t)fields_184480[v5].unknown12);
               v11 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                *(_WORD *)((char *)fields_184480 + 55 * v5)
-              + ((*(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v5)) / 2
+                (uint16_t)fields_184480[v5].unknown0
+              + ((fields_184480[v5].unknown4) - fields_184480[v5].unknown0) / 2
               + dword_184492,
                 HIWORD(dword_184492)
-              + ((*(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v5) >> 16))
+              + ((fields_184480[v5].unknown6) - (fields_184480[v5].unknown2))
               / 2
               + HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5))
               - v11,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+                (uint32_t)fields_184480[v5].unknown24);
             }
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
+            sub_12B726((uint32_t)fields_184480[v5].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
+              (uint16_t)fields_184480[v5].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
+              (uint32_t)fields_184480[v5].unknown44);
+            if ( (uint32_t)fields_184480[v5].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v5 + 24) )
             {
 LABEL_46:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+                fields_184480[v5].unknown10,
+                (uint32_t)fields_184480[v5].unknown12);
               v10 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                ((*(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v5)) / 2
-              + *(_WORD *)((char *)fields_184480 + 55 * v5),
+                ((fields_184480[v5].unknown4) - fields_184480[v5].unknown0) / 2
+              + (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5))
-              + ((*(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v5) >> 16))
+              + ((fields_184480[v5].unknown6) - (fields_184480[v5].unknown2))
               / 2
               - v10,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+                (uint32_t)fields_184480[v5].unknown24);
             }
           }
           goto LABEL_114;
         case 4:
           if ( HIWORD(dword_18448E) != v5 )
           {
-            SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16, *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
-            SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 20));
+            SetFontStyle_120BB5(fields_184480[v5].unknown10, (uint32_t)fields_184480[v5].unknown12);
+            SetFontColors2_120EB9((uint32_t)fields_184480[v5].unknown20);
             if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 32) )
               Fill_128C32(
-                (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v5) - 1),
-                *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
-                HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 30)));
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 36) )
+                (int16_t)((uint16_t)fields_184480[v5].unknown0 - 1),
+                fields_184480[v5].unknown2,
+                fields_184480[v5].unknown4,
+                fields_184480[v5].unknown6,
+                HIWORD((uint32_t)fields_184480[v5].unknown30));
+            if ( (uint16_t)fields_184480[v5].unknown36 )
               PrintRight_1210B7(
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 2)),
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+                (uint32_t)fields_184480[v5].unknown24);
             else
               Print_1212B3(
-                *(_WORD *)((char *)fields_184480 + 55 * v5),
+                (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+                (uint32_t)fields_184480[v5].unknown24);
           }
           goto LABEL_114;
         case 6:
           v13 = *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32);
           if ( v13 < *(int16_t *)((char *)fields_184480 + 55 * v5 + 24) )
             v13 = *(_WORD *)((char *)fields_184480 + 55 * v5 + 24);
-          if ( v13 > *(int16_t *)((char *)fields_184480 + 55 * v5 + 28) )
-            v13 = *(_WORD *)((char *)fields_184480 + 55 * v5 + 28);
+          if ( v13 > fields_184480[v5].unknown28 )
+            v13 = (uint16_t)fields_184480[v5].unknown28;
           *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) = v13;
           goto LABEL_114;
         case 0xA:
-          SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16, *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+          SetFontStyle_120BB5(fields_184480[v5].unknown10, (uint32_t)fields_184480[v5].unknown12);
           v12 = sub_122286() / 2;
           if ( !(_WORD)v12 )
             LOWORD(v12) = 1;
           v1 = GetFontHeight_122259();
-          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) == *(_WORD *)((char *)fields_184480 + 55 * v5 + 28) )
+          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v5 + 32) == (uint16_t)fields_184480[v5].unknown28 )
           {
             sub_129B84(
-              *(_WORD *)((char *)fields_184480 + 55 * v5) - 1,
+              (uint16_t)fields_184480[v5].unknown0 - 1,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)) - v12 + 1,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 2)),
               v1 + HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)) + 1,
-              *(int *)((char *)fields_184480 + 55 * v5 + 14) >> 16,
+              fields_184480[v5].unknown16,
               ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)fields_184480 + 55 * v5 + 36)),
               *(_DWORD *)((char *)fields_184480 + 55 * v5 + 40),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 44),
+              (uint32_t)fields_184480[v5].unknown44,
               *(_DWORD *)((char *)fields_184480 + 55 * v5 + 48));
             Print_1212B3(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
-              *(_WORD *)((char *)fields_184480 + 55 * v5 + 2) + 1,
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+              (uint16_t)fields_184480[v5].unknown0,
+              (uint16_t)fields_184480[v5].unknown2 + 1,
+              (uint32_t)fields_184480[v5].unknown24);
           }
           else
           {
-            if ( !*(_WORD *)((char *)fields_184480 + 55 * v5 + 18) )
+            if ( !(uint16_t)fields_184480[v5].unknown18 )
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 20));
+                fields_184480[v5].unknown10,
+                (uint32_t)fields_184480[v5].unknown20);
             Print_1212B3(
-              *(_WORD *)((char *)fields_184480 + 55 * v5),
-              *(_WORD *)((char *)fields_184480 + 55 * v5 + 2) + 1,
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+              (uint16_t)fields_184480[v5].unknown0,
+              (uint16_t)fields_184480[v5].unknown2 + 1,
+              (uint32_t)fields_184480[v5].unknown24);
           }
           goto LABEL_114;
         case 0xB:
           if ( HIWORD(dword_1844CE) == v5 )
           {
-            v3 = *(_WORD *)((char *)fields_184480 + 55 * v5 + 48);
+            v3 = (uint16_t)fields_184480[v5].unknown48;
             if ( v3 < 0 )
             {
               if ( v3 == -1 )
               {
                 SetFontStyleShadow_120CCB(
                   HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 8)),
-                  *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
-                SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 20));
+                  (uint32_t)fields_184480[v5].unknown12);
+                SetFontColors2_120EB9((uint32_t)fields_184480[v5].unknown20);
               }
               else
               {
 LABEL_92:
                 SetFontStyle_120BB5(
-                  *(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16,
-                  *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
-                SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 20));
+                  fields_184480[v5].unknown10,
+                  (uint32_t)fields_184480[v5].unknown12);
+                SetFontColors2_120EB9((uint32_t)fields_184480[v5].unknown20);
               }
             }
             else
@@ -1565,17 +1565,17 @@ LABEL_92:
                 goto LABEL_92;
               sub_120D05(
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 8)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
-              SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 20));
+                (uint32_t)fields_184480[v5].unknown12);
+              SetFontColors2_120EB9((uint32_t)fields_184480[v5].unknown20);
             }
             UseFontColors2_121B8C();
             if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 32) )
               Fill_128C32(
-                (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v5) - 1),
-                *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
-                HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 30)));
+                (int16_t)((uint16_t)fields_184480[v5].unknown0 - 1),
+                fields_184480[v5].unknown2,
+                fields_184480[v5].unknown4,
+                fields_184480[v5].unknown6,
+                HIWORD((uint32_t)fields_184480[v5].unknown30));
             v14 = dword_1844C6 >> 16 != (*(int *)((char *)&dword_1844C2 + 2) >> 16) / 2;
             HIWORD(dword_1844C6) = (*(int *)((char *)&dword_1844C2 + 2) >> 16) / 2;
             LOWORD(dword_1844C6) = dword_1844C6 + 1;
@@ -1599,30 +1599,30 @@ LABEL_92:
             }
             if ( *(_DWORD *)((char *)fields_184480 + 55 * v5 + 28) )
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v5),
+                (uint16_t)fields_184480[v5].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
                 *(_DWORD *)((char *)fields_184480 + 55 * v5 + 28));
             Print_1212B3(
-              *(_WORD *)((char *)fields_184480 + 55 * v5) + 10,
+              (uint16_t)fields_184480[v5].unknown0 + 10,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
               (int)byte_1B071C);
             UseFontColors1_121B40();
             goto LABEL_114;
           }
-          v2 = *(_WORD *)((char *)fields_184480 + 55 * v5 + 48);
+          v2 = (uint16_t)fields_184480[v5].unknown48;
           if ( v2 < 0 )
           {
             if ( v2 != -1 )
             {
 LABEL_81:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v5 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+                fields_184480[v5].unknown10,
+                (uint32_t)fields_184480[v5].unknown12);
               goto LABEL_82;
             }
             SetFontStyleShadow_120CCB(
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 8)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+              (uint32_t)fields_184480[v5].unknown12);
           }
           else
           {
@@ -1630,47 +1630,47 @@ LABEL_81:
               goto LABEL_81;
             sub_120D05(
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 8)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v5 + 12));
+              (uint32_t)fields_184480[v5].unknown12);
           }
 LABEL_82:
           if ( *(_WORD *)((char *)fields_184480 + 55 * v5 + 32) )
             Fill_128C32(
-              (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v5) - 1),
-              *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
-              HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5 + 30)));
+              (int16_t)((uint16_t)fields_184480[v5].unknown0 - 1),
+              fields_184480[v5].unknown2,
+              fields_184480[v5].unknown4,
+              fields_184480[v5].unknown6,
+              HIWORD((uint32_t)fields_184480[v5].unknown30));
           Print_1212B3(
-            *(_WORD *)((char *)fields_184480 + 55 * v5) + 10,
+            (uint16_t)fields_184480[v5].unknown0 + 10,
             HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v5)),
-            *(_DWORD *)((char *)fields_184480 + 55 * v5 + 24));
+            (uint32_t)fields_184480[v5].unknown24);
 LABEL_114:
-          if ( word_1844CC && *(int *)((char *)fields_184480 + 55 * v5 + 6) >> 16 != 8 )
+          if ( word_1844CC && fields_184480[v5].unknown8 != 8 )
           {
             EnableClipping_12B634();
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v5),
-              *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5) >> 16,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown2,
+              fields_184480[v5].unknown4,
+              fields_184480[v5].unknown2,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v5),
-              *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-              *(int16_t *)((char *)fields_184480 + 55 * v5),
-              *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown2,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown6,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v5),
-              *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown6,
+              fields_184480[v5].unknown4,
+              fields_184480[v5].unknown6,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v5 + 4) >> 16,
+              fields_184480[v5].unknown4,
+              fields_184480[v5].unknown2,
+              fields_184480[v5].unknown4,
+              fields_184480[v5].unknown6,
               SHIWORD(off_1844B2));
             DisableClipping_12B65C();
           }
@@ -1747,7 +1747,7 @@ int16_t sub_118FD4( int result, int a2, int a3)
           {
             HIWORD(dword_18448E) = v3;
             sub_11B05A((char *)v3, 1);
-            if ( *(int *)((char *)fields_184480 + 55 * v3 + 6) >> 16 == 4 )
+            if ( fields_184480[v3].unknown8 == 4 )
             {
               v4 = GetMouseX_123ABA();
               v5 = GetMouseY_123AE7();
@@ -1758,13 +1758,13 @@ LABEL_23:
           }
           if ( HIWORD(dword_18448E) != v3 )
           {
-            if ( *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 3
-              || *(int *)((char *)fields_184480 + 55 * v3 + 6) >> 16 == 3 )
+            if ( fields_184480[dword_18448E >> 16].unknown8 != 3
+              || fields_184480[v3].unknown8 == 3 )
             {
-              if ( *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 == 10 )
+              if ( fields_184480[dword_18448E >> 16].unknown8 == 10 )
               {
-                if ( *(int *)((char *)fields_184480 + 55 * v3 + 6) >> 16 == 10
-                  && *(_WORD *)((char *)fields_184480 + 55 * v3 + 18) )
+                if ( fields_184480[v3].unknown8 == 10
+                  && (uint16_t)fields_184480[v3].unknown18 )
                 {
                   sub_11B05A((char *)(dword_18448E >> 16), 0);
                 }
@@ -1776,7 +1776,7 @@ LABEL_23:
             }
             HIWORD(dword_18448E) = v3;
             sub_11B05A((char *)v3, 1);
-            if ( *(int *)((char *)fields_184480 + 55 * v3 + 6) >> 16 == 4 )
+            if ( fields_184480[v3].unknown8 == 4 )
             {
               v4 = GetMouseX_123ABA();
               v5 = GetMouseY_123AE7();
@@ -2204,10 +2204,10 @@ int sub_11A5D0( int a1, int a2)
   {
     for ( i = 0; (int16_t)i < numFields_1B3E0E && !v6; ++i )
     {
-      if ( a1 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i)
-        && a1 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 4)
-        && a2 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 2)
-        && a2 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 6) )
+      if ( a1 >= fields_184480[(int16_t)i].unknown0
+        && a1 <= fields_184480[(int16_t)i].unknown4
+        && a2 >= fields_184480[(int16_t)i].unknown2
+        && a2 <= fields_184480[(int16_t)i].unknown6 )
       {
         v6 = 1;
         v4 = i;
@@ -2292,23 +2292,23 @@ int sub_11A92E(
     ExitWithMessage_126487(v12, a2);
   }
   v17 = 0;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = v13;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = v14;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a5;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = v15;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = v16;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 10) = GetFontIndex_122201();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 12) = GetFontColors_12222E();
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 53) = a10;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a6;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = sub_12B6D4(a6);
+  fields_184480[numFields_1B3E0E].unknown0 = v13;
+  fields_184480[numFields_1B3E0E].unknown2 = v14;
+  fields_184480[numFields_1B3E0E].unknown24 = a5;
+  fields_184480[numFields_1B3E0E].unknown4 = v15;
+  fields_184480[numFields_1B3E0E].unknown6 = v16;
+  fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
+  fields_184480[numFields_1B3E0E].unknown12 = GetFontColors_12222E();
+  fields_184480[numFields_1B3E0E].unknown53 = a10;
+  fields_184480[numFields_1B3E0E].unknown44 = a6;
+  fields_184480[numFields_1B3E0E].unknown36 = sub_12B6D4(a6);
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a9;
   if ( !g_orion150 && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) > 0x60u   /* 1.50 11AACD: jmp - the hotkey letter stays lower case */
     && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) < 0x7Bu )
   {
     *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) -= 32;
   }
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a7;
+  fields_184480[numFields_1B3E0E].unknown28 = a7;
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a8;
   v10 = 55 * numFields_1B3E0E;
   *(_WORD *)((char *)fields_184480 + v10 + 8) = 13;
@@ -2442,13 +2442,13 @@ int sub_11ADB4(int a1, int a2)
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aYouExceededThe, a2);
   memset((char *)fields_184480 + 55 * numFields_1B3E0E, 0, 55);
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = -1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = -1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = -1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = -1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 8) = 8;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = 0;
+  fields_184480[numFields_1B3E0E].unknown0 = -1;
+  fields_184480[numFields_1B3E0E].unknown4 = -1;
+  fields_184480[numFields_1B3E0E].unknown2 = -1;
+  fields_184480[numFields_1B3E0E].unknown6 = -1;
+  fields_184480[numFields_1B3E0E].unknown8 = 8;
+  fields_184480[numFields_1B3E0E].unknown24 = a1;
+  fields_184480[numFields_1B3E0E].unknown28 = 0;
   v2 = strlen(a1);
   *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = v2;
   word_1844DC = 1;
@@ -2468,8 +2468,8 @@ int sub_11AEF7()
     result = i;
     if ( (int16_t)i >= numFields_1B3E0E )
       break;
-    if ( *(int *)((char *)fields_184480 + 55 * (int16_t)i + 6) >> 16 == 8 )
-      *(_WORD *)((char *)fields_184480 + 55 * (int16_t)i + 28) = 0;
+    if ( fields_184480[(int16_t)i].unknown8 == 8 )
+      fields_184480[(int16_t)i].unknown28 = 0;
   }
   return result;
 }
@@ -2484,10 +2484,10 @@ int sub_11AF64( int a1)
   v3 = -1;
   for ( i = 0; (int16_t)i < numFields_1B3E0E && (int16_t)v3 == -1; ++i )
   {
-    if ( *(int *)((char *)fields_184480 + 55 * (int16_t)i + 6) >> 16 == 8
-      && *(uint8_t *)(*(int16_t *)((char *)fields_184480 + 55 * (int16_t)i + 28)
-                            + *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)i + 24)) == a1
-      && ++*(_WORD *)((char *)fields_184480 + 55 * (int16_t)i + 28) == *(_WORD *)((char *)fields_184480 + 55 * (int16_t)i + 32) )
+    if ( fields_184480[(int16_t)i].unknown8 == 8
+      && *(uint8_t *)(fields_184480[(int16_t)i].unknown28
+                            + (uint32_t)fields_184480[(int16_t)i].unknown24) == a1
+      && ++fields_184480[(int16_t)i].unknown28 == *(_WORD *)((char *)fields_184480 + 55 * (int16_t)i + 32) )
     {
       v3 = i;
     }
@@ -2499,7 +2499,7 @@ int sub_11AF64( int a1)
 //----- (0011B05A) --------------------------------------------------------
 int16_t sub_11B05A(char *a1, int a2)
 {
-  char *v2; // eax
+  type_field *v2; // eax
   int16_t v3; // ax
   int v4; // edx
   int v5; // ebx
@@ -2512,7 +2512,7 @@ int16_t sub_11B05A(char *a1, int a2)
   v9 = (int16_t)a1;
   if ( !(_WORD)dword_1844E6 )
     return (int16_t)a1;
-  LOWORD(a1) = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)a1 + 8);
+  LOWORD(a1) = (uint16_t)fields_184480[(int16_t)a1].unknown8;
   if ( (uint16_t)a1 < 3u )
   {
     if ( !(_WORD)a1 )
@@ -2521,11 +2521,11 @@ int16_t sub_11B05A(char *a1, int a2)
     {
       if ( !a2 || *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) == 1 )
       {
-        sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        sub_12B726((uint32_t)fields_184480[v9].unknown44);
         FlicDraw_12A478(
-          *(_WORD *)((char *)fields_184480 + 55 * v9),
+          (uint16_t)fields_184480[v9].unknown0,
           HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-          *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+          (uint32_t)fields_184480[v9].unknown44);
         a1 = (char *)fields_184480 + 55 * v9;
         if ( *((_DWORD *)a1 + 6) )
         {
@@ -2535,22 +2535,22 @@ int16_t sub_11B05A(char *a1, int a2)
         }
         return (int16_t)a1;
       }
-      if ( *(_WORD *)((char *)fields_184480 + 55 * v9 + 36) )
+      if ( (uint16_t)fields_184480[v9].unknown36 )
       {
-        FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44), 1);
+        FlicSetFrame_12B753((uint32_t)fields_184480[v9].unknown44, 1);
       }
       else
       {
-        sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        sub_12B726((uint32_t)fields_184480[v9].unknown44);
         FlicDraw_12A478(
-          *(_WORD *)((char *)fields_184480 + 55 * v9),
+          (uint16_t)fields_184480[v9].unknown0,
           HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-          *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+          (uint32_t)fields_184480[v9].unknown44);
       }
       FlicDraw_12A478(
-        *(_WORD *)((char *)fields_184480 + 55 * v9),
+        (uint16_t)fields_184480[v9].unknown0,
         HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-        *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        (uint32_t)fields_184480[v9].unknown44);
       a1 = (char *)fields_184480 + 55 * v9;
       if ( !*((_DWORD *)a1 + 6) )
         return (int16_t)a1;
@@ -2562,11 +2562,11 @@ int16_t sub_11B05A(char *a1, int a2)
     {
       if ( !*PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) && a2 != 1 )
       {
-        sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        sub_12B726((uint32_t)fields_184480[v9].unknown44);
         FlicDraw_12A478(
-          *(_WORD *)((char *)fields_184480 + 55 * v9),
+          (uint16_t)fields_184480[v9].unknown0,
           HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-          *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+          (uint32_t)fields_184480[v9].unknown44);
         a1 = (char *)fields_184480 + 55 * v9;
         if ( *((_DWORD *)a1 + 6) )
         {
@@ -2576,22 +2576,22 @@ int16_t sub_11B05A(char *a1, int a2)
         }
         return (int16_t)a1;
       }
-      if ( *(_WORD *)((char *)fields_184480 + 55 * v9 + 36) )
+      if ( (uint16_t)fields_184480[v9].unknown36 )
       {
-        FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44), 1);
+        FlicSetFrame_12B753((uint32_t)fields_184480[v9].unknown44, 1);
       }
       else
       {
-        sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        sub_12B726((uint32_t)fields_184480[v9].unknown44);
         FlicDraw_12A478(
-          *(_WORD *)((char *)fields_184480 + 55 * v9),
+          (uint16_t)fields_184480[v9].unknown0,
           HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-          *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+          (uint32_t)fields_184480[v9].unknown44);
       }
       FlicDraw_12A478(
-        *(_WORD *)((char *)fields_184480 + 55 * v9),
+        (uint16_t)fields_184480[v9].unknown0,
         HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-        *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        (uint32_t)fields_184480[v9].unknown44);
       a1 = (char *)fields_184480 + 55 * v9;
       if ( !*((_DWORD *)a1 + 6) )
         return (int16_t)a1;
@@ -2600,33 +2600,33 @@ int16_t sub_11B05A(char *a1, int a2)
         return (int16_t)a1;
     }
 LABEL_72:
-    SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v9 + 8) >> 16, *(_DWORD *)((char *)fields_184480 + 55 * v9 + 12));
+    SetFontStyle_120BB5(fields_184480[v9].unknown10, (uint32_t)fields_184480[v9].unknown12);
     v11 = (GetFontHeight_122259() - 1) / 2;
     LOWORD(a1) = PrintCentered_1210FD(
-                   *(_WORD *)((char *)fields_184480 + 55 * v9)
-                 + ((*(int *)((char *)fields_184480 + 55 * v9 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v9)) / 2
+                   (uint16_t)fields_184480[v9].unknown0
+                 + ((fields_184480[v9].unknown4) - fields_184480[v9].unknown0) / 2
                  + dword_184492,
                    HIWORD(dword_184492)
-                 + ((*(int *)((char *)fields_184480 + 55 * v9 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v9) >> 16))
+                 + ((fields_184480[v9].unknown6) - (fields_184480[v9].unknown2))
                  / 2
                  + HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9))
                  - v11,
-                   *(_DWORD *)((char *)fields_184480 + 55 * v9 + 24));
+                   (uint32_t)fields_184480[v9].unknown24);
     return (int16_t)a1;
   }
   if ( (uint16_t)a1 <= 3u )
   {
     if ( a2 )
-      *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) = *(_WORD *)((char *)fields_184480 + 55 * v9 + 28);
+      *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) = (uint16_t)fields_184480[v9].unknown28;
     else
       *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) = -1000;
-    if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) != *(_WORD *)((char *)fields_184480 + 55 * v9 + 28) )
+    if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 32) != (uint16_t)fields_184480[v9].unknown28 )
     {
-      sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+      sub_12B726((uint32_t)fields_184480[v9].unknown44);
       FlicDraw_12A478(
-        *(_WORD *)((char *)fields_184480 + 55 * v9),
+        (uint16_t)fields_184480[v9].unknown0,
         HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-        *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        (uint32_t)fields_184480[v9].unknown44);
       a1 = (char *)fields_184480 + 55 * v9;
       if ( *((_DWORD *)a1 + 6) )
       {
@@ -2636,22 +2636,22 @@ LABEL_72:
       }
       return (int16_t)a1;
     }
-    if ( *(_WORD *)((char *)fields_184480 + 55 * v9 + 36) )
+    if ( (uint16_t)fields_184480[v9].unknown36 )
     {
-      FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44), 1);
+      FlicSetFrame_12B753((uint32_t)fields_184480[v9].unknown44, 1);
     }
     else
     {
-      sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+      sub_12B726((uint32_t)fields_184480[v9].unknown44);
       FlicDraw_12A478(
-        *(_WORD *)((char *)fields_184480 + 55 * v9),
+        (uint16_t)fields_184480[v9].unknown0,
         HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-        *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+        (uint32_t)fields_184480[v9].unknown44);
     }
     FlicDraw_12A478(
-      *(_WORD *)((char *)fields_184480 + 55 * v9),
+      (uint16_t)fields_184480[v9].unknown0,
       HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9)),
-      *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+      (uint32_t)fields_184480[v9].unknown44);
     a1 = (char *)fields_184480 + 55 * v9;
     if ( !*((_DWORD *)a1 + 6) )
       return (int16_t)a1;
@@ -2685,29 +2685,29 @@ LABEL_72:
     LOWORD(a1) = a2;
     if ( a2 == 1 )
     {
-      v4 = *(int16_t *)((char *)fields_184480 + 55 * v9);
+      v4 = fields_184480[v9].unknown0;
       *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 36) = (GetMouseX_123ABA() + ((int16_t)dword_1B3E14) - v4)
-                                                      / (*(int *)((char *)fields_184480 + 55 * v9 + 26) >> 16);
-      v5 = *(int *)((char *)fields_184480 + 55 * v9) >> 16;
+                                                      / (fields_184480[v9].unknown28);
+      v5 = fields_184480[v9].unknown2;
       *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 40) = (((int16_t)dword_1B3E14) + GetMouseY_123AE7() - v5)
-                                                      / (*(int *)((char *)fields_184480 + 55 * v9 + 30) >> 16);
+                                                      / (fields_184480[v9].unknown30 >> 16);
       /* vlna 89: tato ctyri cteni slotu +36/+40 byla `**(int16_t **)(...)`,
          tedy 8 B ze slotu a DVOJI dereference. asm ma `mov eax, [eax+24h] /
          movsx eax, word ptr [eax]` - ctyrbajtovy ukazatel a JEDNA dereference.
          Zapisy na tychz slotech uz PORT_PTR32 pouzivaly, takze si cteni se
          zapisem odporovalo -> pad na cteni z 0xFFFFFFFFFFFFFFFF. */
-      if ( *PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * v9 + 36) > ((*(int *)((char *)fields_184480 + 55 * v9 + 2) >> 16)
-                                                              - *(int16_t *)((char *)fields_184480 + 55 * v9))
-                                                             / (*(int *)((char *)fields_184480 + 55 * v9 + 26) >> 16) )
-        *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 36) = ((*(int *)((char *)fields_184480 + 55 * v9 + 2) >> 16)
-                                                         - *(int16_t *)((char *)fields_184480 + 55 * v9))
-                                                        / (*(int *)((char *)fields_184480 + 55 * v9 + 26) >> 16);
-      if ( *PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * v9 + 40) > ((*(int *)((char *)fields_184480 + 55 * v9 + 4) >> 16)
-                                                              - (*(int *)((char *)fields_184480 + 55 * v9) >> 16))
-                                                             / (*(int *)((char *)fields_184480 + 55 * v9 + 30) >> 16) )
-        *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 40) = ((*(int *)((char *)fields_184480 + 55 * v9 + 4) >> 16)
-                                                         - (*(int *)((char *)fields_184480 + 55 * v9) >> 16))
-                                                        / (*(int *)((char *)fields_184480 + 55 * v9 + 30) >> 16);
+      if ( *PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * v9 + 36) > ((fields_184480[v9].unknown4)
+                                                              - fields_184480[v9].unknown0)
+                                                             / (fields_184480[v9].unknown28) )
+        *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 36) = ((fields_184480[v9].unknown4)
+                                                         - fields_184480[v9].unknown0)
+                                                        / (fields_184480[v9].unknown28);
+      if ( *PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * v9 + 40) > ((fields_184480[v9].unknown6)
+                                                              - (fields_184480[v9].unknown2))
+                                                             / (fields_184480[v9].unknown30 >> 16) )
+        *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 40) = ((fields_184480[v9].unknown6)
+                                                         - (fields_184480[v9].unknown2))
+                                                        / (fields_184480[v9].unknown30 >> 16);
       if ( *PORT_PTR32(int16_t *, (char *)fields_184480 + 55 * v9 + 36) < 0 )
         *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v9 + 36) = 0;
       a1 = PORT_PTR32(char *, (char *)fields_184480 + 55 * v9 + 40);
@@ -2722,22 +2722,22 @@ LABEL_72:
   if ( (_WORD)a1 != 13 )
     return (int16_t)a1;
 LABEL_16:
-  v2 = (char *)fields_184480 + 55 * v9;
-  if ( *(int *)(v2 + 6) >> 16 == 13 )
+  v2 = &fields_184480[v9];
+  if ( *(int *)(((char *)v2) + 6) >> 16 == 13 )
   {
-    v7 = *((_WORD *)v2 + 14);
+    v7 = (uint16_t)v2->unknown28;
     v3 = *(_WORD *)((char *)fields_184480 + 55 * v9 + 32);
   }
   else
   {
-    v7 = *(_WORD *)v2;
-    v3 = *(_WORD *)((char *)fields_184480 + 55 * v9 + 2);
+    v7 = (uint16_t)v2->unknown0;
+    v3 = (uint16_t)fields_184480[v9].unknown2;
   }
   v8 = v3;
   if ( !a2 )
   {
-    sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
-    FlicDraw_12A478(v7, v8, *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+    sub_12B726((uint32_t)fields_184480[v9].unknown44);
+    FlicDraw_12A478(v7, v8, (uint32_t)fields_184480[v9].unknown44);
     a1 = (char *)fields_184480 + 55 * v9;
     if ( !*((_DWORD *)a1 + 6) )
       return (int16_t)a1;
@@ -2745,28 +2745,28 @@ LABEL_16:
     if ( *a1 )
       return (int16_t)a1;
 LABEL_65:
-    SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v9 + 8) >> 16, *(_DWORD *)((char *)fields_184480 + 55 * v9 + 12));
+    SetFontStyle_120BB5(fields_184480[v9].unknown10, (uint32_t)fields_184480[v9].unknown12);
     v10 = (GetFontHeight_122259() - 1) / 2;
     LOWORD(a1) = PrintCentered_1210FD(
-                   ((*(int *)((char *)fields_184480 + 55 * v9 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v9)) / 2
-                 + *(_WORD *)((char *)fields_184480 + 55 * v9),
+                   ((fields_184480[v9].unknown4) - fields_184480[v9].unknown0) / 2
+                 + (uint16_t)fields_184480[v9].unknown0,
                    HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v9))
-                 + ((*(int *)((char *)fields_184480 + 55 * v9 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v9) >> 16))
+                 + ((fields_184480[v9].unknown6) - (fields_184480[v9].unknown2))
                  / 2
                  - v10,
-                   *(_DWORD *)((char *)fields_184480 + 55 * v9 + 24));
+                   (uint32_t)fields_184480[v9].unknown24);
     return (int16_t)a1;
   }
-  if ( *(_WORD *)((char *)fields_184480 + 55 * v9 + 36) )
+  if ( (uint16_t)fields_184480[v9].unknown36 )
   {
-    FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44), 1);
+    FlicSetFrame_12B753((uint32_t)fields_184480[v9].unknown44, 1);
   }
   else
   {
-    sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
-    FlicDraw_12A478(v7, v8, *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+    sub_12B726((uint32_t)fields_184480[v9].unknown44);
+    FlicDraw_12A478(v7, v8, (uint32_t)fields_184480[v9].unknown44);
   }
-  FlicDraw_12A478(v7, v8, *(_DWORD *)((char *)fields_184480 + 55 * v9 + 44));
+  FlicDraw_12A478(v7, v8, (uint32_t)fields_184480[v9].unknown44);
   a1 = (char *)fields_184480 + 55 * v9;
   if ( *((_DWORD *)a1 + 6) )
   {
@@ -3009,27 +3009,27 @@ char *sub_11C83D( int a1, int a2, int a3,
 {
   char *v13; // eax
 
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E) = a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 2) = a2 - 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 10) = GetFontIndex_122201();
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 12) = byte_1B070C;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 20) = byte_1B0704;
+  fields_184480[numFields_1B3E0E].unknown0 = a1;
+  fields_184480[numFields_1B3E0E].unknown2 = a2 - 1;
+  fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
+  fields_184480[numFields_1B3E0E].unknown12 = byte_1B070C;
+  fields_184480[numFields_1B3E0E].unknown20 = byte_1B0704;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 48) = &byte_1B0714;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 4) = a3 + a1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 6) = a2 + GetFontHeight_122259() + 1;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 28) = a7;
+  fields_184480[numFields_1B3E0E].unknown4 = a3 + a1;
+  fields_184480[numFields_1B3E0E].unknown6 = a2 + GetFontHeight_122259() + 1;
+  fields_184480[numFields_1B3E0E].unknown28 = a7;
   *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) = *a12;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 18) = a5;
+  fields_184480[numFields_1B3E0E].unknown18 = a5;
   if ( !g_orion150 && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) > 0x60u   /* 1.50 11C9B0: jmp - the hotkey letter stays lower case */
     && *((uint8_t *)fields_184480 + 55 * numFields_1B3E0E + 52) < 0x7Bu )
   {
     *((_BYTE *)fields_184480 + 55 * numFields_1B3E0E + 52) -= 32;
   }
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 24) = a4;
+  fields_184480[numFields_1B3E0E].unknown24 = a4;
   *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 32) = a6;
-  *(_WORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 16) = a8;
+  fields_184480[numFields_1B3E0E].unknown16 = a8;
   *(_QWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 36) = a9;
-  *(_DWORD *)((char *)fields_184480 + 55 * numFields_1B3E0E + 44) = a10;
+  fields_184480[numFields_1B3E0E].unknown44 = a10;
   v13 = (char *)fields_184480 + 55 * numFields_1B3E0E;
   *((_WORD *)v13 + 4) = 10;
   LOWORD(v13) = ++numFields_1B3E0E;
@@ -3271,7 +3271,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
       LOWORD(dword_1844CE) = (_WORD)dword_1844CE == 0;
     if ( (_WORD)v47 && *((uint8_t *)fields_184480 + 55 * (int16_t)v47 + 52) == (_WORD)v48 )
     {
-      if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 == 6 )
+      if ( fields_184480[(int16_t)v47].unknown8 == 6 )
       {
         SetMouseHandlerMoveButtons_12386C();
         v49 = 0;
@@ -3279,7 +3279,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
       }
       sub_118FD4(v47, v39, v42);
       SetMouseHandlerMoveButtons_12386C();
-      v9 = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 8);
+      v9 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
       if ( v9 < 2u )
       {
         if ( v9 == 1 )
@@ -3303,8 +3303,8 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
         v49 = (int)v10;
         goto LABEL_325;
       }
-      if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 7
-        && *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 8 )
+      if ( fields_184480[(int16_t)v47].unknown8 != 7
+        && fields_184480[(int16_t)v47].unknown8 != 8 )
       {
         sub_119325();
       }
@@ -3336,7 +3336,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
       }
       if ( (int16_t)v29 > 0 )
       {
-        if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v29 + 6) >> 16 == 11 )
+        if ( fields_184480[(int16_t)v29].unknown8 == 11 )
         {
           if ( word_1844CA )
           {
@@ -3349,7 +3349,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
               byte_1B071C[i] = 0;
               LOWORD(dword_1844C6) = 0;
               HIWORD(dword_1844CE) = -1;
-              strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v29 + 24), byte_1B071C);
+              strcpy((uint32_t)fields_184480[(int16_t)v29].unknown24, byte_1B071C);
             }
             else
             {
@@ -3360,32 +3360,32 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
           }
           else
           {
-            strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v29 + 24));
+            strcpy(byte_1B071C, (uint32_t)fields_184480[(int16_t)v29].unknown24);
             dword_1844C6 = 0;
             word_1844CA = 1;
             HIWORD(dword_1844CE) = v29;
           }
         }
-        else if ( word_1844CA && *(int *)((char *)fields_184480 + 55 * (int16_t)v29 + 6) >> 16 != 11 )
+        else if ( word_1844CA && fields_184480[(int16_t)v29].unknown8 != 11 )
         {
           for ( j = 0; byte_1B071C[j] && j < *(int16_t *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 44); ++j )
             ;
           if ( j && byte_1B071B[j] == 95 )
             --j;
           byte_1B071C[j] = 0;
-          strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24), byte_1B071C);
+          strcpy((uint32_t)fields_184480[dword_1844CE >> 16].unknown24, byte_1B071C);
           LOWORD(dword_1844C6) = 0;
           word_1844CA = 0;
           HIWORD(dword_1844CE) = -1;
         }
       }
-      if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v29 + 6) >> 16 != 6
-        && *(int *)((char *)fields_184480 + 55 * (int16_t)v29 + 6) >> 16 != 11 )
+      if ( fields_184480[(int16_t)v29].unknown8 != 6
+        && fields_184480[(int16_t)v29].unknown8 != 11 )
       {
         sub_118FD4(v29, v39, v42);
       }
       SetMouseHandlerMoveButtons_12386C();
-      v12 = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v29 + 8);
+      v12 = (uint16_t)fields_184480[(int16_t)v29].unknown8;
       if ( v12 < 2u )
       {
         if ( v12 == 1 )
@@ -3423,7 +3423,7 @@ LABEL_100:
       v30 = GetFieldUnderMouse_113FB9();
       if ( (_WORD)v30 )
       {
-        if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v30 + 6) >> 16 == 6 )
+        if ( fields_184480[(int16_t)v30].unknown8 == 6 )
         {
           if ( (int16_t)v48 == 3371 )
             sub_115994(v30);
@@ -3443,7 +3443,7 @@ LABEL_100:
       case 283:
         v14 = *(int *)((char *)&dword_1844C6 + 2) >> 16;
         if ( *(int *)((char *)&dword_1844C6 + 2) >> 16 == 1 )
-          v14 = strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24));
+          v14 = strcpy(byte_1B071C, (uint32_t)fields_184480[dword_1844CE >> 16].unknown24);
         word_1844CA = 0;
         LOWORD(v14) = HIWORD(dword_1844CE);
         v49 = -v14;
@@ -3490,14 +3490,14 @@ LABEL_167:
     }
     if ( SHIWORD(dword_1844CE) > -1 && SHIWORD(dword_1844CE) < numFields_1B3E0E )
     {
-      v15 = *(_WORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 48);
+      v15 = (uint16_t)fields_184480[SHIWORD(dword_1844CE)].unknown48;
       if ( v15 < 0 )
       {
         if ( v15 == -1 )
         {
           SetFontStyleShadow_120CCB(
             HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 8)),
-            *(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 12));
+            (uint32_t)fields_184480[SHIWORD(dword_1844CE)].unknown12);
           goto LABEL_135;
         }
       }
@@ -3505,12 +3505,12 @@ LABEL_167:
       {
         sub_120D05(
           HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 8)),
-          *(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 12));
+          (uint32_t)fields_184480[SHIWORD(dword_1844CE)].unknown12);
         goto LABEL_135;
       }
       SetFontStyle_120BB5(
-        *(int *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 8) >> 16,
-        *(_DWORD *)((char *)fields_184480 + 55 * SHIWORD(dword_1844CE) + 12));
+        fields_184480[SHIWORD(dword_1844CE)].unknown10,
+        (uint32_t)fields_184480[SHIWORD(dword_1844CE)].unknown12);
     }
 LABEL_135:
     for ( m = 0;
@@ -3522,8 +3522,8 @@ LABEL_135:
       ;
     }
     if ( m < (*(int *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 42) >> 16) - 1
-      && (v16 = *(int16_t *)((char *)fields_184480 + 55 * (dword_1844CE >> 16)),
-          (int16_t)GetStringWidth_12066F((int)byte_1B071C) + v16 <= *(int *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 2) >> 16) )
+      && (v16 = fields_184480[dword_1844CE >> 16].unknown0,
+          (int16_t)GetStringWidth_12066F((int)byte_1B071C) + v16 <= fields_184480[dword_1844CE >> 16].unknown4) )
     {
       byte_1B071C[m] = v48;
       byte_1B071D[m] = 0;
@@ -3614,18 +3614,18 @@ LABEL_174:
       // globaly lezi za sebou, v portu jsou samostatne, takze se cetlo SMETI
       // a hit-test byl posunuty proti vykreslenemu kurzoru - tlacitka
       // reagovala jinde, nez uzivatel klikal. Opraveno na vsech 10 mistech.
-      if ( ((int16_t)dword_1B3E14) + v40 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)ii)
-        && ((int16_t)dword_1B3E14) + v40 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)ii + 4)
-        && ((int16_t)dword_1B3E14) + v43 >= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)ii + 2)
-        && ((int16_t)dword_1B3E14) + v43 <= *(int16_t *)((char *)fields_184480 + 55 * (int16_t)ii + 6) )
+      if ( ((int16_t)dword_1B3E14) + v40 >= fields_184480[(int16_t)ii].unknown0
+        && ((int16_t)dword_1B3E14) + v40 <= fields_184480[(int16_t)ii].unknown4
+        && ((int16_t)dword_1B3E14) + v43 >= fields_184480[(int16_t)ii].unknown2
+        && ((int16_t)dword_1B3E14) + v43 <= fields_184480[(int16_t)ii].unknown6 )
       {
-        if ( *(int *)((char *)fields_184480 + 55 * (int16_t)ii + 6) >> 16 != 14 )
+        if ( fields_184480[(int16_t)ii].unknown8 != 14 )
         {
           v47 = ii;
           break;
         }
         v27 = v40 - (*(int *)((char *)fields_184480 + 55 * (int16_t)ii + 22) >> 16);
-        v26 = v43 - (*(int *)((char *)fields_184480 + 55 * (int16_t)ii + 26) >> 16);
+        v26 = v43 - (fields_184480[(int16_t)ii].unknown28);
         if ( v26 * v26 + v27 * v27 <= *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)ii + 32) )
         {
           v47 = ii;
@@ -3633,7 +3633,7 @@ LABEL_174:
         }
       }
     }
-    if ( (_WORD)v47 && *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 11 )
+    if ( (_WORD)v47 && fields_184480[(int16_t)v47].unknown8 != 11 )
     {
       word_1844A6 = v47;
       sub_118FD4(v47, v40, v43);
@@ -3641,7 +3641,7 @@ LABEL_174:
     }
     if ( (_WORD)v47 )
     {
-      v20 = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 8);
+      v20 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
       if ( v20 < 4u )
       {
         if ( v20 )
@@ -3669,7 +3669,7 @@ LABEL_224:
           if ( jj && byte_1B071B[jj] == 95 )
             --jj;
           byte_1B071C[jj] = 0;
-          strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24), byte_1B071C);
+          strcpy((uint32_t)fields_184480[dword_1844CE >> 16].unknown24, byte_1B071C);
           word_1844CA = 0;
           HIWORD(dword_1844CE) = -1;
         }
@@ -3694,14 +3694,14 @@ LABEL_224:
             {
               if ( HIWORD(dword_1844CE) != (_WORD)v47 )
               {
-                strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 24));
+                strcpy(byte_1B071C, (uint32_t)fields_184480[(int16_t)v47].unknown24);
                 dword_1844C6 = 0;
                 HIWORD(dword_1844CE) = v47;
               }
             }
             else
             {
-              strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 24));
+              strcpy(byte_1B071C, (uint32_t)fields_184480[(int16_t)v47].unknown24);
               dword_1844C6 = 0;
               word_1844CA = 1;
               HIWORD(dword_1844CE) = v47;
@@ -3770,11 +3770,11 @@ LABEL_234:
     {
       if ( dword_18448E >> 16 != -1 )
       {
-        if ( *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 == 6 )
+        if ( fields_184480[dword_18448E >> 16].unknown8 == 6 )
           CallAutoFunction_1192D1();
-        if ( *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 3
-          && *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 10
-          && *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 11 )
+        if ( fields_184480[dword_18448E >> 16].unknown8 != 3
+          && fields_184480[dword_18448E >> 16].unknown8 != 10
+          && fields_184480[dword_18448E >> 16].unknown8 != 11 )
         {
           sub_123A30();
           sub_11B05A((char *)(dword_18448E >> 16), 0);
@@ -3786,23 +3786,23 @@ LABEL_234:
       break;
     }
     if ( (_WORD)v47 != HIWORD(dword_18448E)
-      && *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 4
-      && *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 11
+      && fields_184480[(int16_t)v47].unknown8 != 4
+      && fields_184480[(int16_t)v47].unknown8 != 11
       && (dword_18448E >> 16 == -1
-       || *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 != 12
-       || *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 != 12) )
+       || fields_184480[(int16_t)v47].unknown8 != 12
+       || fields_184480[dword_18448E >> 16].unknown8 != 12) )
     {
-      if ( dword_18448E >> 16 != -1 && *(int *)((char *)fields_184480 + 55 * (dword_18448E >> 16) + 6) >> 16 == 6 )
+      if ( dword_18448E >> 16 != -1 && fields_184480[dword_18448E >> 16].unknown8 == 6 )
         CallAutoFunction_1192D1();
       sub_118FD4(v47, v41, v44);
     }
-    if ( *(int *)((char *)fields_184480 + 55 * (int16_t)v47 + 6) >> 16 == 11 )
+    if ( fields_184480[(int16_t)v47].unknown8 == 11 )
     {
       if ( word_1844CA )
       {
         if ( HIWORD(dword_1844CE) != (_WORD)v47 )
         {
-          strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 24));
+          strcpy(byte_1B071C, (uint32_t)fields_184480[(int16_t)v47].unknown24);
           dword_1844C6 = 0;
           word_1844CA = 1;
           HIWORD(dword_1844CE) = v47;
@@ -3811,7 +3811,7 @@ LABEL_234:
       }
       else
       {
-        strcpy(byte_1B071C, *(_DWORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 24));
+        strcpy(byte_1B071C, (uint32_t)fields_184480[(int16_t)v47].unknown24);
         dword_1844C6 = 0;
         word_1844CA = 1;
         HIWORD(dword_1844CE) = v47;
@@ -3825,7 +3825,7 @@ LABEL_234:
       if ( kk && byte_1B071B[kk] == 95 )
         --kk;
       byte_1B071C[kk] = 0;
-      strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24), byte_1B071C);
+      strcpy((uint32_t)fields_184480[dword_1844CE >> 16].unknown24, byte_1B071C);
       word_1844CA = 0;
       HIWORD(dword_1844CE) = -1;
     }
@@ -3847,7 +3847,7 @@ LABEL_234:
     word_1B3E08 = v41;
     LOWORD(dword_1B3E0A) = v44;
     word_1B3E06 = v46;
-    v23 = *(_WORD *)((char *)fields_184480 + 55 * (int16_t)v47 + 8);
+    v23 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
     if ( v23 < 2u )
     {
       if ( v23 == 1 )
@@ -3989,7 +3989,7 @@ int sub_11E718()
       {
         int nullSlots = 0, i2;
         for ( i2 = 1; i2 < numFields_1B3E0E; ++i2 )
-          if ( !*(_DWORD *)((char *)fields_184480 + 55 * i2 + 44) ) ++nullSlots;
+          if ( !(uint32_t)fields_184480[i2].unknown44 ) ++nullSlots;
         PortDebug_Checkpoint("okna.pocet_1B3E0E", numFields_1B3E0E);
         PortDebug_Checkpoint("okna.prazdnych_slotu", nullSlots);
       }
@@ -3998,21 +3998,21 @@ int sub_11E718()
     while ( v12 < numFields_1B3E0E )
     {
       if ( HIWORD(dword_18448E) == v12
-        && *(int *)((char *)fields_184480 + 55 * v12 + 6) >> 16 != 4
-        && *(int *)((char *)fields_184480 + 55 * v12 + 6) >> 16 != 12
-        && *(int *)((char *)fields_184480 + 55 * v12 + 6) >> 16 != 10 )
+        && fields_184480[v12].unknown8 != 4
+        && fields_184480[v12].unknown8 != 12
+        && fields_184480[v12].unknown8 != 10 )
       {
         sub_11B05A((char *)v12, 1);
         goto LABEL_5;
       }
-      switch ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 8) )
+      switch ( (uint16_t)fields_184480[v12].unknown8 )
       {
         case 0:
           /* DOCASNA SONDA (vlna 108): stara fronta z vlny 24 - sloty okenni
              tabulky na +44 (zdroj spritu) byvaji prazdne nebo smeti. Vypis cely
              zaznam, at je videt, jestli je vadny index nebo obsah. */
           {
-            const unsigned char *slot = (const unsigned char *)fields_184480 + 55 * v12;
+            const unsigned char *slot = (const unsigned char *)((uint8_t*)fields_184480) + 55 * v12;
             unsigned int src = *(unsigned int *)(slot + 44);
             /* vlna 109: hlas i prazdnou rampu na +12 - typ okna je 0, coz NEZAPISUJE
                zadny z tvurcu, takze jde nejspis o zaznam, ktery nikdo nevytvoril. */
@@ -4030,140 +4030,140 @@ int sub_11E718()
               }
             }
           }
-          sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+          sub_12B726((uint32_t)fields_184480[v12].unknown44);
           FlicDraw_12A478(
-            *(_WORD *)((char *)fields_184480 + 55 * v12),
+            (uint16_t)fields_184480[v12].unknown0,
             HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-            *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-          if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+            (uint32_t)fields_184480[v12].unknown44);
+          if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
             goto LABEL_46;
           goto LABEL_122;
         case 1:
           if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 36) )
+            if ( (uint16_t)fields_184480[v12].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v12].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+              sub_12B726((uint32_t)fields_184480[v12].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v12),
+                (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+                (uint32_t)fields_184480[v12].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
               goto LABEL_53;
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+            sub_12B726((uint32_t)fields_184480[v12].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
               goto LABEL_46;
           }
           goto LABEL_122;
         case 2:
           if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 36) )
+            if ( (uint16_t)fields_184480[v12].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v12].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+              sub_12B726((uint32_t)fields_184480[v12].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v12),
+                (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+                (uint32_t)fields_184480[v12].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
               goto LABEL_53;
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+            sub_12B726((uint32_t)fields_184480[v12].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
               goto LABEL_46;
           }
           goto LABEL_122;
         case 3:
-          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) == *(_WORD *)((char *)fields_184480 + 55 * v12 + 28) )
+          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) == (uint16_t)fields_184480[v12].unknown28 )
           {
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 36) )
+            if ( (uint16_t)fields_184480[v12].unknown36 )
             {
-              FlicSetFrame_12B753(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44), 1);
+              FlicSetFrame_12B753((uint32_t)fields_184480[v12].unknown44, 1);
             }
             else
             {
-              sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+              sub_12B726((uint32_t)fields_184480[v12].unknown44);
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v12),
+                (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+                (uint32_t)fields_184480[v12].unknown44);
             }
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
             {
 LABEL_53:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+                fields_184480[v12].unknown10,
+                (uint32_t)fields_184480[v12].unknown12);
               v18 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                *(_WORD *)((char *)fields_184480 + 55 * v12)
-              + ((*(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v12)) / 2
+                (uint16_t)fields_184480[v12].unknown0
+              + ((fields_184480[v12].unknown4) - fields_184480[v12].unknown0) / 2
               + dword_184492,
                 HIWORD(dword_184492)
-              + ((*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16))
+              + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
               / 2
               + HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12))
               - v18,
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+                (uint32_t)fields_184480[v12].unknown24);
             }
           }
           else
           {
-            sub_12B726(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
+            sub_12B726((uint32_t)fields_184480[v12].unknown44);
             FlicDraw_12A478(
-              *(_WORD *)((char *)fields_184480 + 55 * v12),
+              (uint16_t)fields_184480[v12].unknown0,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44));
-            if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24) && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
+              (uint32_t)fields_184480[v12].unknown44);
+            if ( (uint32_t)fields_184480[v12].unknown24 && *PORT_PTR32(uint8_t *, (char *)fields_184480 + 55 * v12 + 24) )
             {
 LABEL_46:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+                fields_184480[v12].unknown10,
+                (uint32_t)fields_184480[v12].unknown12);
               v17 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                ((*(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16) - *(int16_t *)((char *)fields_184480 + 55 * v12)) / 2
-              + *(_WORD *)((char *)fields_184480 + 55 * v12),
+                ((fields_184480[v12].unknown4) - fields_184480[v12].unknown0) / 2
+              + (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12))
-              + ((*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16))
+              + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
               / 2
               - v17,
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+                (uint32_t)fields_184480[v12].unknown24);
             }
           }
           goto LABEL_122;
@@ -4171,87 +4171,87 @@ LABEL_46:
           if ( HIWORD(dword_18448E) != v12 )
           {
             SetFontStyle_120BB5(
-              *(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16,
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
-            SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 20));
+              fields_184480[v12].unknown10,
+              (uint32_t)fields_184480[v12].unknown12);
+            SetFontColors2_120EB9((uint32_t)fields_184480[v12].unknown20);
             if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 32) )
               Fill_128C32(
-                (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v12) - 1),
-                *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
-                HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 30)));
-            if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 36) )
+                (int16_t)((uint16_t)fields_184480[v12].unknown0 - 1),
+                fields_184480[v12].unknown2,
+                fields_184480[v12].unknown4,
+                fields_184480[v12].unknown6,
+                HIWORD((uint32_t)fields_184480[v12].unknown30));
+            if ( (uint16_t)fields_184480[v12].unknown36 )
               PrintRight_1210B7(
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 2)),
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+                (uint32_t)fields_184480[v12].unknown24);
             else
               Print_1212B3(
-                *(_WORD *)((char *)fields_184480 + 55 * v12),
+                (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+                (uint32_t)fields_184480[v12].unknown24);
           }
           goto LABEL_122;
         case 6:
           v20 = *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32);
           if ( v20 < *(int16_t *)((char *)fields_184480 + 55 * v12 + 24) )
             v20 = *(_WORD *)((char *)fields_184480 + 55 * v12 + 24);
-          if ( v20 > *(int16_t *)((char *)fields_184480 + 55 * v12 + 28) )
-            v20 = *(_WORD *)((char *)fields_184480 + 55 * v12 + 28);
+          if ( v20 > fields_184480[v12].unknown28 )
+            v20 = (uint16_t)fields_184480[v12].unknown28;
           *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) = v20;
           goto LABEL_122;
         case 0xA:
-          SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+          SetFontStyle_120BB5(fields_184480[v12].unknown10, (uint32_t)fields_184480[v12].unknown12);
           v19 = sub_122286() / 2;
           if ( !(_WORD)v19 )
             LOWORD(v19) = 1;
           v1 = GetFontHeight_122259();
-          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) == *(_WORD *)((char *)fields_184480 + 55 * v12 + 28) )
+          if ( *PORT_PTR32(uint16_t *, (char *)fields_184480 + 55 * v12 + 32) == (uint16_t)fields_184480[v12].unknown28 )
           {
-            if ( *(int *)((char *)fields_184480 + 55 * v12 + 14) >> 16 == 17 )
-              SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, &byte_1B0704);
+            if ( fields_184480[v12].unknown16 == 17 )
+              SetFontStyle_120BB5(fields_184480[v12].unknown10, &byte_1B0704);
             else
               sub_129B84(
-                *(_WORD *)((char *)fields_184480 + 55 * v12) - 1,
+                (uint16_t)fields_184480[v12].unknown0 - 1,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)) - v19 + 1,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 2)),
                 v1 + HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)) + 1,
-                *(int *)((char *)fields_184480 + 55 * v12 + 14) >> 16,
+                fields_184480[v12].unknown16,
                 ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)fields_184480 + 55 * v12 + 36)),
                 *(_DWORD *)((char *)fields_184480 + 55 * v12 + 40),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 44),
+                (uint32_t)fields_184480[v12].unknown44,
                 *(_DWORD *)((char *)fields_184480 + 55 * v12 + 48));
           }
-          else if ( !*(_WORD *)((char *)fields_184480 + 55 * v12 + 18) )
+          else if ( !(uint16_t)fields_184480[v12].unknown18 )
           {
-            SetFontStyle_120BB5(*(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16, &byte_1B0714);
+            SetFontStyle_120BB5(fields_184480[v12].unknown10, &byte_1B0714);
           }
           Print_1212B3(
-            *(_WORD *)((char *)fields_184480 + 55 * v12),
-            *(_WORD *)((char *)fields_184480 + 55 * v12 + 2) + 1,
-            *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+            (uint16_t)fields_184480[v12].unknown0,
+            (uint16_t)fields_184480[v12].unknown2 + 1,
+            (uint32_t)fields_184480[v12].unknown24);
           goto LABEL_122;
         case 0xB:
           if ( HIWORD(dword_1844CE) == v12 )
           {
-            v7 = *(_WORD *)((char *)fields_184480 + 55 * v12 + 48);
+            v7 = (uint16_t)fields_184480[v12].unknown48;
             if ( v7 < 0 )
             {
               if ( v7 == -1 )
               {
                 SetFontStyleShadow_120CCB(
                   HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
-                  *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
-                SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 20));
+                  (uint32_t)fields_184480[v12].unknown12);
+                SetFontColors2_120EB9((uint32_t)fields_184480[v12].unknown20);
               }
               else
               {
 LABEL_97:
                 SetFontStyle_120BB5(
-                  *(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16,
-                  *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
-                SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 20));
+                  fields_184480[v12].unknown10,
+                  (uint32_t)fields_184480[v12].unknown12);
+                SetFontColors2_120EB9((uint32_t)fields_184480[v12].unknown20);
               }
             }
             else
@@ -4260,17 +4260,17 @@ LABEL_97:
                 goto LABEL_97;
               sub_120D05(
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
-              SetFontColors2_120EB9(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 20));
+                (uint32_t)fields_184480[v12].unknown12);
+              SetFontColors2_120EB9((uint32_t)fields_184480[v12].unknown20);
             }
             UseFontColors2_121B8C();
             if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 32) )
               Fill_128C32(
-                (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v12) - 1),
-                *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-                *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
-                HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 30)));
+                (int16_t)((uint16_t)fields_184480[v12].unknown0 - 1),
+                fields_184480[v12].unknown2,
+                fields_184480[v12].unknown4,
+                fields_184480[v12].unknown6,
+                HIWORD((uint32_t)fields_184480[v12].unknown30));
             v21 = dword_1844C6 >> 16 != (*(int *)((char *)&dword_1844C2 + 2) >> 16) / 2;
             HIWORD(dword_1844C6) = (*(int *)((char *)&dword_1844C2 + 2) >> 16) / 2;
             LOWORD(dword_1844C6) = dword_1844C6 + 1;
@@ -4294,42 +4294,42 @@ LABEL_97:
             }
             if ( *(_DWORD *)((char *)fields_184480 + 55 * v12 + 28) )
               FlicDraw_12A478(
-                *(_WORD *)((char *)fields_184480 + 55 * v12),
+                (uint16_t)fields_184480[v12].unknown0,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
                 *(_DWORD *)((char *)fields_184480 + 55 * v12 + 28));
-            v8 = (*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16);
+            v8 = (fields_184480[v12].unknown6) - (fields_184480[v12].unknown2);
             if ( v8 <= GetFontHeight_122259() )
             {
               Print_1212B3(
-                *(_WORD *)((char *)fields_184480 + 55 * v12) + 10,
+                (uint16_t)fields_184480[v12].unknown0 + 10,
                 HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
                 (int)byte_1B071C);
             }
             else
             {
-              v9 = (*(int *)((char *)fields_184480 + 55 * v12) >> 16)
-                 + ((*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16))
+              v9 = (fields_184480[v12].unknown2)
+                 + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
                  / 2;
               v10 = GetFontHeight_122259();
-              Print_1212B3(*(_WORD *)((char *)fields_184480 + 55 * v12) + 10, v9 - v10 / 2, (int)byte_1B071C);
+              Print_1212B3((uint16_t)fields_184480[v12].unknown0 + 10, v9 - v10 / 2, (int)byte_1B071C);
             }
             UseFontColors1_121B40();
             goto LABEL_122;
           }
-          v2 = *(_WORD *)((char *)fields_184480 + 55 * v12 + 48);
+          v2 = (uint16_t)fields_184480[v12].unknown48;
           if ( v2 < 0 )
           {
             if ( v2 != -1 )
             {
 LABEL_84:
               SetFontStyle_120BB5(
-                *(int *)((char *)fields_184480 + 55 * v12 + 8) >> 16,
-                *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+                fields_184480[v12].unknown10,
+                (uint32_t)fields_184480[v12].unknown12);
               goto LABEL_85;
             }
             SetFontStyleShadow_120CCB(
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+              (uint32_t)fields_184480[v12].unknown12);
           }
           else
           {
@@ -4337,60 +4337,60 @@ LABEL_84:
               goto LABEL_84;
             sub_120D05(
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 8)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 12));
+              (uint32_t)fields_184480[v12].unknown12);
           }
 LABEL_85:
           if ( *(_WORD *)((char *)fields_184480 + 55 * v12 + 32) )
             Fill_128C32(
-              (int16_t)(*(_WORD *)((char *)fields_184480 + 55 * v12) - 1),
-              *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
-              HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12 + 30)));
-          v3 = (*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16);
+              (int16_t)((uint16_t)fields_184480[v12].unknown0 - 1),
+              fields_184480[v12].unknown2,
+              fields_184480[v12].unknown4,
+              fields_184480[v12].unknown6,
+              HIWORD((uint32_t)fields_184480[v12].unknown30));
+          v3 = (fields_184480[v12].unknown6) - (fields_184480[v12].unknown2);
           if ( v3 <= GetFontHeight_122259() )
           {
             Print_1212B3(
-              *(_WORD *)((char *)fields_184480 + 55 * v12) + 10,
+              (uint16_t)fields_184480[v12].unknown0 + 10,
               HIWORD(*(_DWORD *)((char *)fields_184480 + 55 * v12)),
-              *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24));
+              (uint32_t)fields_184480[v12].unknown24);
           }
           else
           {
-            v4 = *(_DWORD *)((char *)fields_184480 + 55 * v12 + 24);
-            v5 = (*(int *)((char *)fields_184480 + 55 * v12) >> 16)
-               + ((*(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16) - (*(int *)((char *)fields_184480 + 55 * v12) >> 16))
+            v4 = (uint32_t)fields_184480[v12].unknown24;
+            v5 = (fields_184480[v12].unknown2)
+               + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
                / 2;
             v6 = GetFontHeight_122259();
-            Print_1212B3(*(_WORD *)((char *)fields_184480 + 55 * v12) + 10, v5 - v6 / 2, v4);
+            Print_1212B3((uint16_t)fields_184480[v12].unknown0 + 10, v5 - v6 / 2, v4);
           }
 LABEL_122:
-          if ( word_1844CC && *(int *)((char *)fields_184480 + 55 * v12 + 6) >> 16 != 8 )
+          if ( word_1844CC && fields_184480[v12].unknown8 != 8 )
           {
             EnableClipping_12B634();
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v12),
-              *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12) >> 16,
+              fields_184480[v12].unknown0,
+              fields_184480[v12].unknown2,
+              fields_184480[v12].unknown4,
+              fields_184480[v12].unknown2,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v12),
-              *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-              *(int16_t *)((char *)fields_184480 + 55 * v12),
-              *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
+              fields_184480[v12].unknown0,
+              fields_184480[v12].unknown2,
+              fields_184480[v12].unknown0,
+              fields_184480[v12].unknown6,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int16_t *)((char *)fields_184480 + 55 * v12),
-              *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
+              fields_184480[v12].unknown0,
+              fields_184480[v12].unknown6,
+              fields_184480[v12].unknown4,
+              fields_184480[v12].unknown6,
               SHIWORD(off_1844B2));
             DrawLine_134D2D(
-              *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 2) >> 16,
-              *(int *)((char *)fields_184480 + 55 * v12 + 4) >> 16,
+              fields_184480[v12].unknown4,
+              fields_184480[v12].unknown2,
+              fields_184480[v12].unknown4,
+              fields_184480[v12].unknown6,
               SHIWORD(off_1844B2));
             DisableClipping_12B65C();
           }
@@ -4452,7 +4452,7 @@ int sub_1203E4()
   if ( i && byte_1B071B[i] == 95 )
     --i;
   byte_1B071C[i] = 0;
-  return strcpy(*(_DWORD *)((char *)fields_184480 + 55 * (dword_1844CE >> 16) + 24), byte_1B071C);
+  return strcpy((uint32_t)fields_184480[dword_1844CE >> 16].unknown24, byte_1B071C);
 }
 
 

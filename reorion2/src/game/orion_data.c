@@ -818,7 +818,7 @@ int (*off_1840A3)() = &sub_10CDC1; // weak
    /* vlna 122: barevna rampa z obrazu hry */
    /* vlna 122: barevna rampa z obrazu hry */
    /* vlna 122: barevna rampa z obrazu hry */
-_UNKNOWN *fields_184480 = unk_1B0848; // weak
+type_field *fields_184480 = (type_field *)unk_1B0848;
 _UNKNOWN *off_184484 = unk_1B0848; // weak
 int (*dword_184488)(_DWORD) = NULL; // weak
 _UNKNOWN *off_184496 = (_UNKNOWN *)0x20000; // weak (was &loc_20000 - see sub_10000 comment, same false-positive-address class)

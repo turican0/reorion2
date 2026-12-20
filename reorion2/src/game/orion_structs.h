@@ -1021,6 +1021,32 @@ typedef struct {
     int16_t unknown10;               // +10
 } type_mouse_region;                 // 12 B
 
+/* fields_184480; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    int16_t unknown2;                // +2
+    int16_t unknown4;                // +4
+    int16_t unknown6;                // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+    int32_t unknown12;               // +12
+    int16_t unknown16;               // +16
+    int16_t unknown18;               // +18
+    int32_t unknown20;               // +20
+    int32_t unknown24;               // +24
+    int16_t unknown28;               // +28
+    int32_t unknown30;               // +30
+    uint8_t unknown34[2];            // +34
+    int16_t unknown36;               // +36
+    uint8_t unknown38[2];            // +38
+    int16_t unknown40;               // +40
+    uint8_t unknown42[2];            // +42
+    int32_t unknown44;               // +44
+    int16_t unknown48;               // +48
+    uint8_t unknown50[3];            // +50
+    int16_t unknown53;               // +53
+} type_field;                        // 55 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -1066,3 +1092,4 @@ typedef char type_rec_1AA3B0_size_check[(sizeof(type_rec_1AA3B0) == 88) ? 1 : -1
 typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1];
 typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];
 typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];
+typedef char type_field_size_check[(sizeof(type_field) == 55) ? 1 : -1];
