@@ -3281,8 +3281,7 @@ int sub_9241D(void);
 extern int sub_9241D(void);
 // plna signatura: int sub_92457( int a1);   /* vlna 89e */
 extern int sub_92457();
-// plna signatura: _DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5);
-_DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LoadLeaderPicture_925AE(int a1, int a2, PoolMemType *a3, int a4, unsigned int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *sub_92619(int a1, int a2, int a3, int a4);
 _DWORD *sub_92619(int a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int64_t sub_9264E( _WORD *a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, int a6, int a7, uint16_t *a8, uint16_t *a9, uint16_t *a10, _WORD *a11, int16_t *a12);
@@ -6951,31 +6950,7 @@ extern int Beep_110AFC();
 extern void MarkMemPoolReady_110B34();
 // plna signatura: int16_t IsMemPoolReady_110B5C();
 extern int16_t IsMemPoolReady_110B5C();
-// ==== Zonovy alokator - 12bajtova hlavicka pred kazdym blokem ====
-// PoolAlloc_110B89 a pribuzne funkce (GetBlockRequestedSize_110C29/AllocateFirstBlock_110CEE/AllocateNextBlock_110D3C)
-// vraceji ukazatel AZ ZA touto hlavickou; samotna hlavicka lezi na adrese
-// (vraceny_ukazatel - 1) tohoto typu, tj. presne sizeof(PoolMemType) = 12
-// bajtu pred nim (idiom "header pred uzivatelskymi daty", stejny jako u
-// beznych alokatoru). Hlavicka je vytknuta do samostatne 12bajtove
-// PoolMemHeader, kterou PoolMemType obsahuje jako prvni clen - "data" je
-// pak flexibilni pole hned za ni, ktere jen oznacuje start uzivatelskych
-// dat presne na offsetu +12 - viz PoolAlloc_110B89.
-#pragma pack(push, 1)
-typedef struct PoolMemHeader
-{
-    uint32_t reservedSize;  // +0  kolik bajtu z bloku uz je vyuzito (viz AllocateNextBlock_110D3C - sub-alokace uvnitr bloku)
-    uint32_t requestedSize; // +4  puvodne pozadovana velikost (parametr size v PoolAlloc_110B89)
-    uint32_t flags;         // +8  written 0 on allocation (110B89), not read
-} PoolMemHeader;
-#pragma pack(pop)
-
-#pragma pack(push, 1)
-typedef struct PoolMemType
-{
-    PoolMemHeader header;   // +0..+11
-    uint8_t data[];         // +12 zacatek uzivatelskych dat bloku (bajty, ne ukazatele)
-} PoolMemType;
-#pragma pack(pop)
+/* PoolMemHeader / PoolMemType: see orion_structs.h */
 
 // plna signatura: _DWORD *PoolAlloc_110B89(int a1, int a2);
 extern PoolMemType* PoolAlloc_110B89(int size);
@@ -7011,12 +6986,9 @@ _DWORD *TryAllocateNextBlock_1111D6(int a1, int a2);   /* vlna 105: skutecny pro
 _DWORD *SaveBlockUsage_11127C(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *RestoreBlockUsage_1112B4(int a1);
 _DWORD *RestoreBlockUsage_1112B4(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int MarkBlock_1112EC(int a1, int a2);
-extern int MarkBlock_1112EC();
-// plna signatura: _DWORD *ReleaseBlock_1113CC(int a1, int a2);
-_DWORD *ReleaseBlock_1113CC(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int GetRemainingBlockSpace_111499(int a1);
-extern int GetRemainingBlockSpace_111499();
+int MarkBlock_1112EC(PoolMemType *a1, int a2);
+_DWORD *ReleaseBlock_1113CC(PoolMemType *a1, int a2);
+int GetRemainingBlockSpace_111499(PoolMemType *a1);
 // plna signatura: int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2);
 int FindMoxSetPath_1114D7(_BYTE *a1, _BYTE *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int GetFileSize_111610(int a1);
@@ -7561,14 +7533,14 @@ extern void ExitWithMemoryInfo_12643D();
 void ExitWithMessage_126487(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *LbxLoad_126ABD(int a1, int a2);
 _DWORD *LbxLoad_126ABD(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxReload_126AFD(const char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxReloadNext_126B42(const char *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *LbxLoadEntry_126CEB(const char *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-_DWORD *sub_126F3B(const char *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_127233(const char *a1, int a2, int a3, int a4);
+_DWORD *LbxReload_126AFD(const char *a1, int a2, PoolMemType *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReloadNext_126B42(const char *a1, int a2, PoolMemType *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, PoolMemType *a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, PoolMemType *a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, void *a3, unsigned int a4, unsigned int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *LbxLoadEntry_126CEB(const char *a1, int a2, void *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+_DWORD *sub_126F3B(const char *a1, int a2, void *a3, int a4, unsigned int a5, unsigned int a6, int a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_127233(const char *a1, int a2, void *a3, int a4);
 void LbxError_1273DC(const char *a1, unsigned int a2, int a3, int a4);
 // plna signatura: int sub_127593(int a1);
 extern int sub_127593();
@@ -7597,8 +7569,8 @@ extern int sub_1278A3();
 extern int sub_127969();
 // plna signatura: _DWORD *sub_1279AF(int a1, int a2);
 _DWORD *sub_1279AF(int a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int LbxCacheLoad_127C27(const char *a1, int a2, int a3);
-_DWORD *sub_12816C(const char *a1, int a2, int a3, int *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3);
+_DWORD *sub_12816C(const char *a1, int a2, void *a3, int *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5);
 int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_1286BB(int *a1, _DWORD *a2);
@@ -15640,6 +15612,7 @@ extern PoolMemType* dword_192EF4;
 extern uint8_t* dword_193068;
 extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
+extern PoolMemType* mainPool_192ED4;
 extern type_leader* leaders_1930DC;
 extern type_mouse_region* mouseList_1B9204;
 extern type_rec_19C5A4* dword_19C5A4;

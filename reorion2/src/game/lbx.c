@@ -11,42 +11,42 @@ _DWORD *LbxLoad_126ABD(int a1, int a2)
 
 
 //----- (00126AFD) --------------------------------------------------------
-_DWORD *LbxReload_126AFD(const char *a1, int a2, int a3)
+_DWORD *LbxReload_126AFD(const char *a1, int a2, PoolMemType *a3)
 {
   return LbxLoadEntry_126CEB(a1, a2, a3, 1);
 }
 
 
 //----- (00126B42) --------------------------------------------------------
-_DWORD *LbxReloadNext_126B42(const char *a1, int a2, int a3)
+_DWORD *LbxReloadNext_126B42(const char *a1, int a2, PoolMemType *a3)
 {
   return LbxLoadEntry_126CEB(a1, a2, a3, 2);
 }
 
 
 //----- (00126BDD) --------------------------------------------------------
-_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxReloadRecords_126BDD(const char *a1, int a2, PoolMemType *a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 1, a4, a5, a6);
 }
 
 
 //----- (00126C37) --------------------------------------------------------
-_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxReloadNextRecords_126C37(const char *a1, int a2, PoolMemType *a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 2, a4, a5, a6);
 }
 
 
 //----- (00126C91) --------------------------------------------------------
-_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+_DWORD *LbxLoadRecordsTo_126C91(const char *a1, int a2, void *a3, unsigned int a4, unsigned int a5, int a6)
 {
   return sub_126F3B(a1, a2, a3, 3, a4, a5, a6);
 }
 
 
 //----- (00126CEB) --------------------------------------------------------
-_DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, int a3, int a4)
+_DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, void *a3, int a4)
 {
   int v4; // edx
   _BYTE v6[60]; // [esp+0h] [ebp-80h] BYREF
@@ -61,7 +61,7 @@ _DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, int a3, int a4)
 
   v7 = a1;
   v10 = a2;
-  v8 = a3;
+  v8 = (int)(intptr_t)a3;   /* pool or buffer, 32-bit address */
   v9 = a4;
   if ( a2 < 0 )
     LbxError_1273DC(v7, 4u, v10, a4);
@@ -122,7 +122,7 @@ LABEL_28:
 
 
 //----- (00126F3B) --------------------------------------------------------
-_DWORD *sub_126F3B_131(const char *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7)
+_DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5, unsigned int a6, int a7)
 {
   int v7; // ecx
   _BYTE v9[60]; // [esp+0h] [ebp-88h] BYREF
@@ -220,7 +220,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, int a3, int a4, unsigned int a5, 
 
 
 //----- (00127233) --------------------------------------------------------
-int sub_127233_131(const char *a1, int a2, int a3, int a4)
+int sub_127233_131(const char *a1, int a2, void *a3, int a4)
 {
   _BYTE v5[60]; // [esp+0h] [ebp-80h] BYREF
   const char *v6; // [esp+3Ch] [ebp-44h]

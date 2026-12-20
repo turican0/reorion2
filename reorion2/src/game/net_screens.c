@@ -3582,7 +3582,7 @@ int sub_F552A()
   ClearFields_11C2F0();
   byte_1AAE9F = 1;
   InitNetScreenState_F53D7(15);
-  v0 = mainPool_192ED4;
+  v0 = ((int)(intptr_t)mainPool_192ED4);
   netScreenState_192680->unknown270 = 4;
   v1 = LbxReload_126AFD(aMultigmLbx, 16, v0);
   result = ((int)(intptr_t)netScreenState_192680);
@@ -3895,7 +3895,7 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
         word_1AAF6E = 0;
         dword_1AAF6A = 0;
         MarkBlock_1112EC(mainPool_192ED4, 0xE1000);
-        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 0xE1000);
+        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
         word_1AB09C = v50;
         sub_FC6A5();
         return;
@@ -4247,7 +4247,7 @@ LABEL_51:
         word_1AAF6E = 0;
         dword_1AAF6A = 0;
         MarkBlock_1112EC(mainPool_192ED4, 0xE1000);
-        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 0xE1000);
+        dword_1AAF72 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0xE1000);
         return;
       case 52:
         byte_1AB094[v51] = 1;

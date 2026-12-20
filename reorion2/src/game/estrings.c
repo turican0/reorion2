@@ -25,24 +25,24 @@ int LoadEStrings_CDF65(int a1, int a2, char *a3)
   switch ( language_199CAE )
   {
     case 0:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstringsLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstringsLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
 LABEL_13:
       a3 = v3;
       break;
     case 1:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrgermLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrgermLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 2:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrfrenLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrfrenLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 3:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrspanLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrspanLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 4:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstritalLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstritalLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
     case 5:
-      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrpoliLbx, 0, (int)&eStringsData_1A1370, 0, 1u, 21000);
+      v3 = (char *)LbxLoadRecordsTo_126C91(aEstrpoliLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
   }
   for ( i = 0; (unsigned int)(int16_t)i < 0x32C; ++i )

@@ -773,7 +773,7 @@ int GenerateGalaxy_7B8CD()
   qmemcpy(v28, v0, sizeof(v28));
   v6 = v0 + 8;
   v1 = (int)v28;
-  dword_19BFE0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 21528);
+  dword_19BFE0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 21528);
   memset(dword_19BFE0, 0, 288);
   v2 = 16;
   v3 = -1;
@@ -1584,7 +1584,7 @@ void PlaceHomeWorlds_7C78E()
   FlicDraw_12A478(0, 0, v1);
   CopyBackToOff_124E36();
   v2 = GetPictureBufferSize_12DAA4(325, 30);
-  dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
+  dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
   CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
   word_19C2F0 = 0;
   strcpy(byte_19C2F4, GetHString_7A990(0xA1u));

@@ -553,21 +553,21 @@ _DWORD *RestoreBlockUsage_1112B4(int a1)
 
 
 //----- (001112EC) --------------------------------------------------------
-int MarkBlock_1112EC(int a1, int a2)
+int MarkBlock_1112EC(PoolMemType *a1, int a2)
 {
   int result; // eax
 
   if ( dword_184378 >= 40 )
     ExitWithMessage_126487(aMarkBlockStack, a2);
-  dword_1AD6C4[2 * dword_184378] = a1;
-  result = *(_DWORD *)(a1 - 12);
-  dword_1AD6C8[2 * dword_184378++] = *(_DWORD *)(a1 - 12);
+  dword_1AD6C4[2 * dword_184378] = (int)(intptr_t)a1;   /* 32-bit mark stack */
+  result = a1[-1].header.reservedSize;
+  dword_1AD6C8[2 * dword_184378++] = a1[-1].header.reservedSize;
   return result;
 }
 
 
 //----- (001113CC) --------------------------------------------------------
-_DWORD *ReleaseBlock_1113CC(int a1, int a2)
+_DWORD *ReleaseBlock_1113CC(PoolMemType *a1, int a2)
 {
   _DWORD *result; // eax
 
@@ -581,9 +581,9 @@ _DWORD *ReleaseBlock_1113CC(int a1, int a2)
 
 
 //----- (00111499) --------------------------------------------------------
-int GetRemainingBlockSpace_111499(int a1)
+int GetRemainingBlockSpace_111499(PoolMemType *a1)
 {
-  return *(_DWORD *)(a1 - 12 + 4) - *(_DWORD *)(a1 - 12);
+  return a1[-1].header.requestedSize - a1[-1].header.reservedSize;
 }
 
 

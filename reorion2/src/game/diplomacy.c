@@ -89,7 +89,7 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
   SetAnimBufferToBackPage_12D78E();
-  sub_FE8C8(mainPool_192ED4, v4);
+  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), v4);
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
@@ -2480,7 +2480,7 @@ LABEL_85:
         SetAutoFunction_107BA(&dword_19ABA0);
         ClearFields_11C2F0();
         SetAnimBufferToBackPage_12D78E();
-        sub_FE8C8(mainPool_192ED4, v15);
+        sub_FE8C8(((int)(intptr_t)mainPool_192ED4), v15);
         SetFadeStart_C5B94(0);
         SetFadeStep_C5B85(10);
         FadeOut_C5BB9();
@@ -3053,7 +3053,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   _DWORD *v34; // eax
   int v35; // eax
 
-  dword_19A2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
+  dword_19A2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 917);
   v2 = LbxReloadNext_126B42(aDiplomatLbx_0, players_197F98[(int16_t)a1].picture, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A2D0);
@@ -3069,17 +3069,17 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   dword_19A2B4 = (int)LbxReloadNext_126B42(aDipstarsLbx, 0, mainPool_192ED4);
   do
   {
-    v4 = mainPool_192ED4;
+    v4 = ((int)(intptr_t)mainPool_192ED4);
     v5 = LbxReloadNext_126B42(aDipstarsLbx, (int16_t)(v3 + 1), mainPool_192ED4);
     v6 = (int16_t)v3++;
     dword_1932E0[v6] = (int)v5;
   }
   while ( (int16_t)v3 < 11 );
   v7 = 0;
-  dword_19A2D4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+  dword_19A2D4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   do
   {
-    v8 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
+    v8 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
     v9 = (int16_t)v7++;
     dword_19A248[v9] = (int)v8;
   }
@@ -3087,7 +3087,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   v10 = 0;
   do
   {
-    v11 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
+    v11 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
     v12 = (int16_t)v10++;
     dword_19A26C[v12] = (int)v11;
   }
@@ -3095,7 +3095,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   v13 = 0;
   do
   {
-    v14 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+    v14 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
     v15 = (int16_t)v13++;
     dword_19A1E8[v15] = (int)v14;
   }
@@ -3103,43 +3103,43 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   v16 = 0;
   do
   {
-    v17 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+    v17 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
     v18 = (int16_t)v16++;
     dword_19A0E8[v18] = (int)v17;
   }
   while ( (int16_t)v16 < 6 );
   v19 = 0;
-  dword_19A19C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
+  dword_19A19C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
   do
   {
-    v20 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+    v20 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
     v21 = (int16_t)v19++;
     dword_19A1A0[v21] = (int)v20;
   }
   while ( (int16_t)v19 < 7 );
   v22 = 0;
-  dword_19A1FC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+  dword_19A1FC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   do
   {
-    v23 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
+    v23 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
     v24 = (int16_t)v22++;
     dword_19A200[v24] = (int)v23;
   }
   while ( (int16_t)v22 < 7 );
   v25 = 0;
-  dword_19A228 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+  dword_19A228 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   do
   {
-    v26 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
+    v26 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
     v27 = (int16_t)v25++;
     dword_19A1BC[v27] = (int)v26;
   }
   while ( (int16_t)v25 < 11 );
   v28 = 0;
-  dword_19A198 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+  dword_19A198 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   do
   {
-    v29 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
+    v29 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
     v30 = (int16_t)v28++;
     dword_19A22C[v30] = (int)v29;
   }
@@ -3147,27 +3147,27 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
   v31 = 0;
   do
   {
-    v32 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, g_orion150 ? 64 : 20);   /* 1.50 01BBB6 */
+    v32 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, g_orion150 ? 64 : 20);   /* 1.50 01BBB6 */
     v33 = (int16_t)v31++;
     dword_19A21C[v33] = (int)v32;
   }
   while ( (int16_t)v31 < 3 );
-  dword_19A2BC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2A4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20);
-  dword_19A2AC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A29C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A2C8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 35);
-  dword_19A2A0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A298 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2C0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2A8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2B0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2CC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2C4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2B8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40);
-  dword_19A2D8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20);
-  dword_19A4E8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20);
-  v34 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 0x7C830);
+  dword_19A2BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2A4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20);
+  dword_19A2AC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A29C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A2C8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 35);
+  dword_19A2A0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A298 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2C0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2A8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2B0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2CC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2C4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2B8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40);
+  dword_19A2D8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20);
+  dword_19A4E8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20);
+  v34 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0x7C830);
   v35 = SetAnimBuffer_12D7B7((int)v34);
   DiplomacyOptionsMenu_1F37C(v35, 0x7C830, v4, a1);
   word_19AA3C = players_197F98[(int16_t)a1].picture + 1;
@@ -5836,7 +5836,7 @@ int sub_2027E(int a1)
     }
     PlayRandomMapMusic_2484F();
     byte_199F2D = 1;
-    sub_FE8C8(mainPool_192ED4, v1);
+    sub_FE8C8(((int)(intptr_t)mainPool_192ED4), v1);
     SetAutoFunction_107BA(&dword_19ABA0);
   }
   byte_199F2D = 1;

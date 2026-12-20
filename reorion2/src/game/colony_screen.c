@@ -197,7 +197,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   byte_182ACE = 1;
   curColonyPlanet_19F7BC = GetStarPlanet_79C54(word_199830, word_199832);
   byte_182AC9 = 1;
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   curColony_19F7A8 = planets_1930D4[curColonyPlanet_19F7BC].colony;
   dword_19F82C = curColonyStar_19F7B8;
   byte_182AC8 = 0;
@@ -1789,7 +1789,7 @@ _DWORD *sub_BB7BB()
 {
   _DWORD *result; // eax
 
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 14432);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 14432);
   word_182C1F = -1;
   dword_19DD8C = (int)result;
   return result;
@@ -1801,8 +1801,8 @@ _DWORD *sub_BB7DB()
 {
   _DWORD *result; // eax
 
-  dword_19F7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3632);
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3632);
+  dword_19F7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3632);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3632);
   word_182C1D = -1;
   word_182C9A = -1;
   dword_182C96 = -1;
@@ -1884,14 +1884,14 @@ int sub_BB954(int a1, int a2)
   ServiceAudioTick_FE8BE(v2, 0, 0, 0);
   v3 = LoadColonyPopupPictures2_C52F6();
   ServiceAudioTick_FE8BE(v3, 0, 0, 0);
-  dword_19F7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3632);
-  v4 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3632);
+  dword_19F7C0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3632);
+  v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3632);
   word_182C1D = -1;
   word_182C9A = -1;
   dword_182C96 = -1;
   dword_19F7CC = (int)v4;
   ServiceAudioTick_FE8BE(v4, 0, 0, 0);
-  v5 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 14432);
+  v5 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 14432);
   word_182C1F = -1;
   dword_19DD8C = (int)v5;
   ServiceAudioTick_FE8BE(v5, 0, 0, 0);

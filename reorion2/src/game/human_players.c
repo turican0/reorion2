@@ -336,11 +336,11 @@ void sub_62C70(int a1, int16_t *a2)
   SetRandomSeed_124820(dword_199CB6);
   GetRandomSeed_12484C();
   MarkBlock_1112EC(mainPool_192ED4, 34048);
-  dword_19B888 = (type_rec_19B888 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 34048);
-  dword_19B884 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20736);
-  dword_19B894 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 360);
-  dword_19B890 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 72);
-  dword_19B88C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 968);
+  dword_19B888 = (type_rec_19B888 *)AllocateNextBlock_110D3C(mainPool_192ED4, 34048);
+  dword_19B884 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20736);
+  dword_19B894 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 360);
+  dword_19B890 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 72);
+  dword_19B88C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 968);
   memset(((int)(intptr_t)dword_19B888), 0, 34048);
   memset(dword_19B884, 0, 20736);
   memset(dword_19B894, -1, 360);

@@ -4,6 +4,25 @@
 #pragma once
 #include <stdint.h>
 
+// Pool allocator: 12 byte header before each block. Pool pointers point at the data,
+// the header is ptr[-1].header (PoolAlloc_110B89, AllocateNextBlock_110D3C, ...).
+#pragma pack(push, 1)
+typedef struct PoolMemHeader
+{
+    uint32_t reservedSize;  // +0  bytes of the block in use (sub-allocations, AllocateNextBlock_110D3C)
+    uint32_t requestedSize; // +4  requested size (PoolAlloc_110B89)
+    uint32_t flags;         // +8  written 0 on allocation (110B89), not read
+} PoolMemHeader;
+#pragma pack(pop)
+
+#pragma pack(push, 1)
+typedef struct PoolMemType
+{
+    PoolMemHeader header;   // +0
+    uint8_t data[];         // +12 block data
+} PoolMemType;
+#pragma pack(pop)
+
 #pragma pack(push, 1)
 
 typedef struct {

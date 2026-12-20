@@ -11,7 +11,7 @@ _DWORD *LoadFirePoints_C6AF9()
   _DWORD *result; // eax
 
   v0 = 0;
-  dword_1A0C60 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 7056);
+  dword_1A0C60 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 7056);
   do
   {
     if ( v0 )
@@ -288,7 +288,7 @@ int sub_C6FB8( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( !dword_1831B2 )
   {
-    v1 = mainPool_192ED4;
+    v1 = ((int)(intptr_t)mainPool_192ED4);
     v2 = a1;
     v3 = GetEString_CDF5C(368);
     dword_1831B2 = (int)LbxReloadNextRecords_126C37(v3, v2, v1, 0, 1u, 600);
@@ -645,7 +645,7 @@ void sub_C7965()
   dword_1A1144 = (int)LbxReloadNext_126B42(aMainpupsLbx, 49, mainPool_192ED4);
   dword_1A1148 = (int)LbxReloadNext_126B42(aMainpupsLbx, 50, mainPool_192ED4);
   dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
-  sub_96CE5(mainPool_192ED4);
+  sub_96CE5(((int)(intptr_t)mainPool_192ED4));
 }
 
 
@@ -658,7 +658,7 @@ void sub_C79F0()
   dword_1A1148 = (int)LbxReloadNext_126B42(aMainpupsLbx, 59, mainPool_192ED4);
   dword_1A1140 = (int)LoadLeaderPicture_925AE(word_1831B0, word_1831C6, mainPool_192ED4, 0, 0);
   if ( !byte_1831C5 )
-    sub_96CE5(mainPool_192ED4);
+    sub_96CE5(((int)(intptr_t)mainPool_192ED4));
 }
 
 
@@ -1007,7 +1007,7 @@ void sub_C81C5()
   MarkBlock_1112EC(mainPool_192ED4, 51);
   dword_1A113C = (int)LbxReloadNext_126B42(aMainpupsLbx, 51, mainPool_192ED4);
   dword_1A1140 = (int)(intptr_t)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);   /* wave 184: C8204 jmp C79D8 */
-  sub_96CE5(mainPool_192ED4);
+  sub_96CE5(((int)(intptr_t)mainPool_192ED4));
 }
 
 
@@ -1033,10 +1033,10 @@ void sub_C8209( int a1, int a2)
   word_1831C6 = a2;
   MarkBlock_1112EC(mainPool_192ED4, 51);
   v3 = LbxReloadNext_126B42(aMainpupsLbx, 51, mainPool_192ED4);
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   dword_1A113C = (int)v3;
   dword_1A1140 = (int)LoadLeaderPicture_925AE(currentPlayer_19999C, word_1831C6, mainPool_192ED4, 0, 0);
-  sub_96CE5(mainPool_192ED4);
+  sub_96CE5(((int)(intptr_t)mainPool_192ED4));
   OpenStarPopup_C702E(a1, (int16_t *)dword_1A113C);
   DeactivateAutoFunction_119281();
   v5 = 1;
@@ -2914,11 +2914,11 @@ char sub_CAB7F( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = colonies_192B18[a1].planet;
   v2 = (int16_t)(6 * planets_1930D4[v1].climate + planets_1930D4[v1].size);
-  v3 = mainPool_192ED4;
+  v3 = ((int)(intptr_t)mainPool_192ED4);
   v4 = GetEString_CDF5C(223);
   dword_19285C = (int)LbxReloadNext_126B42(v4, v2, v3);
   v5 = (int16_t)(6 * (planets_1930D4[v1].climate + 1) - 1);
-  v6 = mainPool_192ED4;
+  v6 = ((int)(intptr_t)mainPool_192ED4);
   v7 = GetEString_CDF5C(223);
   dword_19288C = (int)LbxReloadNext_126B42(v7, v5, v6);
   FlicUnpackIfNeeded_12B79D(dword_19288C);
@@ -4150,14 +4150,14 @@ int NewGameScreen_CCA1C()
   int v37; // [esp+8h] [ebp-8h]
   int v38; // [esp+Ch] [ebp-4h]
 
-  v0 = mainPool_192ED4;
+  v0 = ((int)(intptr_t)mainPool_192ED4);
   v1 = 0;
   v2 = 0;
   dword_1A1354 = (int)LbxReload_126AFD(aRaceoptLbx_3, 0, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_1A1354, 0, v0, 0);
   do
   {
-    v3 = mainPool_192ED4;
+    v3 = ((int)(intptr_t)mainPool_192ED4);
     ++v2;
     v4 = (int16_t)++v1;
     v5 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v1, mainPool_192ED4);
@@ -4172,7 +4172,7 @@ int NewGameScreen_CCA1C()
   do
   {
     v9 = (int16_t)v38;
-    v10 = mainPool_192ED4;
+    v10 = ((int)(intptr_t)mainPool_192ED4);
     v11 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v38, mainPool_192ED4);
     ++v8;
     ++v7;
@@ -4188,7 +4188,7 @@ int NewGameScreen_CCA1C()
   do
   {
     v15 = (int16_t)v37;
-    v16 = mainPool_192ED4;
+    v16 = ((int)(intptr_t)mainPool_192ED4);
     v17 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v37, mainPool_192ED4);
     ++v14;
     ++v13;
@@ -4207,7 +4207,7 @@ int NewGameScreen_CCA1C()
   do
   {
     v21 = (int16_t)v36;
-    v22 = mainPool_192ED4;
+    v22 = ((int)(intptr_t)mainPool_192ED4);
     v23 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v36, mainPool_192ED4);
     ++v20;
     ++v19;
@@ -4226,7 +4226,7 @@ int NewGameScreen_CCA1C()
   do
   {
     v27 = (int16_t)v35;
-    v28 = mainPool_192ED4;
+    v28 = ((int)(intptr_t)mainPool_192ED4);
     v29 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v35, mainPool_192ED4);
     ++v26;
     ++v25;
@@ -4245,7 +4245,7 @@ int NewGameScreen_CCA1C()
   dword_1A12C8 = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 3), mainPool_192ED4);
   dword_1A12CC = (int)LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 4), mainPool_192ED4);
   v31 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)(v30 + 5), mainPool_192ED4);
-  v32 = mainPool_192ED4;
+  v32 = ((int)(intptr_t)mainPool_192ED4);
   dword_1A12D4[0] = (int)v31;
   v33 = (int16_t)(v30 + 6);
   dword_1A12D0 = (int)LbxReloadNext_126B42(aNewgameLbx, v33, mainPool_192ED4);

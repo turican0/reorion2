@@ -336,11 +336,11 @@ _DWORD *sub_7D892()
 {
   _DWORD *result; // eax
 
-  dword_19C044 = (type_rec_19C044 *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 101);
+  dword_19C044 = (type_rec_19C044 *)AllocateFirstBlock_110CEE(mainPool_192ED4, 101);
   memset(((int)(intptr_t)dword_19C044), 0, 101);
-  dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1000);
-  dword_192688 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1000);
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 632);
+  dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
+  dword_192688 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 632);
   dword_19C038 = (type_rec_19C038 *)result;
   return result;
 }
@@ -1390,35 +1390,35 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
   v4 = LbxReloadNext_126B42(off_1820B4, 0, mainPool_192ED4);
-  v5 = mainPool_192ED4;
+  v5 = ((int)(intptr_t)mainPool_192ED4);
   *(_DWORD *)dword_19C044 = v4;
   v6 = LbxReloadNext_126B42(off_1820B4, 1, v5);
-  v7 = mainPool_192ED4;
+  v7 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown4 = v6;
   v8 = LbxReloadNext_126B42(off_1820B4, 2, v7);
-  v9 = mainPool_192ED4;
+  v9 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown8 = v8;
   v10 = LbxReloadNext_126B42(off_1820B4, 3, v9);
-  v11 = mainPool_192ED4;
+  v11 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown12 = v10;
   v12 = LbxReloadNext_126B42(off_1820B4, 4, v11);
-  v13 = mainPool_192ED4;
+  v13 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown16 = v12;
   v14 = LbxReloadNext_126B42(off_1820B4, 5, v13);
   v15 = dword_19C044;
   dword_19C044->unknown20 = v14;
   ServiceAudioTick_FE8BE(((int)(intptr_t)v15), (int)v14, v13, a4);
   v16 = LbxReloadNext_126B42(off_1820B4, 6, mainPool_192ED4);
-  v17 = mainPool_192ED4;
+  v17 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown24 = v16;
   v18 = LbxReloadNext_126B42(off_1820B4, 7, v17);
-  v19 = mainPool_192ED4;
+  v19 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown28 = v18;
   v20 = LbxReloadNext_126B42(off_1820B4, 29, v19);
-  v21 = mainPool_192ED4;
+  v21 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown32 = v20;
   v22 = LbxReloadNext_126B42(off_1820B4, 9, v21);
-  v23 = mainPool_192ED4;
+  v23 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown36 = v22;
   v24 = LbxReloadNext_126B42(off_1820B4, 10, v23);
   v25 = dword_19C044;
@@ -1426,16 +1426,16 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   ServiceAudioTick_FE8BE(((int)(intptr_t)v25), (int)v24, v23, a4);
   dword_19C044->unknown44 = LbxReloadNext_126B42(off_1820B4, 11, mainPool_192ED4);
   v26 = LbxReloadNext_126B42(off_1820B4, 12, mainPool_192ED4);
-  v27 = mainPool_192ED4;
+  v27 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown48 = v26;
   v28 = LbxReloadNext_126B42(off_1820B4, 13, v27);
-  v29 = mainPool_192ED4;
+  v29 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown52 = v28;
   v30 = LbxReloadNext_126B42(off_1820B4, 14, v29);
-  v31 = mainPool_192ED4;
+  v31 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown56 = v30;
   v32 = LbxReloadNext_126B42(off_1820B4, 15, v31);
-  v33 = mainPool_192ED4;
+  v33 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown60 = v32;
   v34 = LbxReloadNext_126B42(off_1820B4, 16, v33);
   v35 = dword_19C044;
@@ -1443,13 +1443,13 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   ServiceAudioTick_FE8BE(((int)(intptr_t)v35), (int)v34, v33, a4);
   dword_19C044->unknown68 = LbxReloadNext_126B42(off_1820B4, 17, mainPool_192ED4);
   v36 = LbxReloadNext_126B42(off_1820B4, 18, mainPool_192ED4);
-  v37 = mainPool_192ED4;
+  v37 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown72 = v36;
   v38 = LbxReloadNext_126B42(off_1820B4, 19, v37);
-  v39 = mainPool_192ED4;
+  v39 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown76 = v38;
   v40 = LbxReloadNext_126B42(off_1820B4, 27, v39);
-  v41 = mainPool_192ED4;
+  v41 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown92 = v40;
   v42 = LbxReloadNext_126B42(off_1820B4, 28, v41);
   v43 = dword_19C044;
@@ -1461,7 +1461,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
      obe slozky jsou 16bitove se znamenkovym rozsirenim. */
   v45 = (int16_t *)(intptr_t)*(uint32_t *)dword_19C044;
   v44 = GetPictureBufferSize_12DAA4((int16_t)(v45[0] + 1), (int16_t)(v45[1] + 1));
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v44);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v44);
   dword_19C150 = (int)result;
   return result;
 }
@@ -1527,7 +1527,7 @@ _DWORD *sub_7EDF2(int16_t *a1, int a2, int a3, unsigned int a4)
   v18 = a1;
   MarkBlock_1112EC(mainPool_192ED4, a2);
   v6 = GetPictureBufferSize_12DAA4(v19, (int16_t)v18);
-  v7 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v6 + 100);
+  v7 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v6 + 100);
   CreateBlankPicture_12D8F5(v19, (int16_t)v18, (int)v7);
   HIWORD(a2) = HIWORD(v4);
   v16 = 1;
@@ -2543,22 +2543,22 @@ int sub_803D9()
   int result; // eax
 
   v0 = LbxReloadNext_126B42(off_1820B4, 20, mainPool_192ED4);
-  v1 = mainPool_192ED4;
+  v1 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown44 = v0;
   v2 = LbxReloadNext_126B42(off_1820B4, 21, v1);
-  v3 = mainPool_192ED4;
+  v3 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown48 = v2;
   v4 = LbxReloadNext_126B42(off_1820B4, 22, v3);
-  v5 = mainPool_192ED4;
+  v5 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown52 = v4;
   v6 = LbxReloadNext_126B42(off_1820B4, 23, v5);
-  v7 = mainPool_192ED4;
+  v7 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown64 = v6;
   v8 = LbxReloadNext_126B42(off_1820B4, 24, v7);
-  v9 = mainPool_192ED4;
+  v9 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown68 = v8;
   v10 = LbxReloadNext_126B42(off_1820B4, 25, v9);
-  v11 = mainPool_192ED4;
+  v11 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown72 = v10;
   v12 = LbxReloadNext_126B42(off_1820B4, 26, v11);
   result = ((int)(intptr_t)dword_19C044);
@@ -2575,8 +2575,8 @@ char InitMainMenu_804B7(_WORD *a1)
   word_199830 = 2;
   byte_19C06A = 1;
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx_0, 21, mainPool_192ED4);
-  dword_19C044 = (type_rec_19C044 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 101);
-  dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 632);
+  dword_19C044 = (type_rec_19C044 *)AllocateNextBlock_110D3C(mainPool_192ED4, 101);
+  dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C(mainPool_192ED4, 632);
   memset(((int)(intptr_t)dword_19C044), 0, 101);
   memset(((int)(intptr_t)dword_19C038), -1, 632);
   LoadMonthNames_7E913();
@@ -3051,7 +3051,7 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   HIWORD(v6) = HIWORD(dword_1B06FC);
   LOWORD(v6) = *(_WORD *)(dword_1B06FC + 6);
   v20 = v6 - 1;
-  v7 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v4);
+  v7 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
   SetAnimBuffer_12D7B7((int)v7);
   MarkPaletteChanged_1318D4(0, 255);
   FlicUnpackIfNeeded_12B79D(dword_19C08C);
@@ -3482,7 +3482,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
 
   v3 = GetCreditsLbxName_81B7C(v12);
   ServiceAudioTick_FE8BE((int)v3, a1, a2, a3);
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   v5 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, 0, 1u, 127);
   ServiceAudioTick_FE8BE((int)v5, (int)v5, v4, a3);
   v6 = sub_12760B(v5);
@@ -3490,7 +3490,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   v15 = 1;
   word_19C098 = v6;
   v14 = 0;
-  dword_19C06C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  dword_19C06C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   while ( (int16_t)v14 < word_19C098 )
   {
     ServiceAudioTick_FE8BE(v14, v7, v4, a3);
@@ -3502,7 +3502,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
     ++v15;
     MarkBlock_1112EC(mainPool_192ED4, 0);
     v7 = 0;
-    v4 = mainPool_192ED4;
+    v4 = ((int)(intptr_t)mainPool_192ED4);
     v9 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, (int16_t)v15, 1u, 127);
     ReleaseBlock_1113CC(mainPool_192ED4, 0);
     ++v15;
@@ -3519,7 +3519,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   dword_19C07C = 66;
   dword_19C078 = 422;
   v10 = GetPictureBufferSize_12DAA4(289, 14);
-  dword_19C070 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v10);
+  dword_19C070 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v10);
   ServiceAudioTick_FE8BE(dword_19C070, v10, v4, a3);
   // PORT (vlna 26 pokr. 52): `locret_810C0` je SDILENY EPILOG PlayMainMenuAnimation_80DB4
   // (`leave / pop edi / pop esi / pop edx / pop ecx / pop ebx / retn`),
@@ -3557,7 +3557,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   sub_124B65();
   LOWORD(v4) = ClearFields_11C2F0();
   ServiceAudioTick_FE8BE(0, a1, a3, a4);
-  v5 = mainPool_192ED4;
+  v5 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx, 1, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19C088, 210, v5, a4);
   ShowCredits_8156B(210, v5, a4);
@@ -3739,7 +3739,7 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   type_rec_19C090 *v14; // eax
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   v5 = 3;
   v6 = 0;
   dword_19C08C = (int)LbxReloadNext_126B42(aMainmenuLbx, 2, mainPool_192ED4);
@@ -3748,11 +3748,11 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   {
     v7 = (int16_t *)(14 * v6);
     v8 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v5, mainPool_192ED4);
-    v9 = mainPool_192ED4;
+    v9 = ((int)(intptr_t)mainPool_192ED4);
     v10 = v5 + 1;
     *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090)) = v8;
     v11 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v9);
-    v12 = mainPool_192ED4;
+    v12 = ((int)(intptr_t)mainPool_192ED4);
     ++v10;
     *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 4) = v11;
     v13 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v12);

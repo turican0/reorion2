@@ -1813,7 +1813,7 @@ LABEL_2FAD8:
     {
       MarkBlock_1112EC(mainPool_192ED4, 400);   /* 2FF35 */
       v10 = 96;
-      v20 = (int)(intptr_t)AllocateNextBlock_110D3C((PoolMemType *)(intptr_t)mainPool_192ED4, 400);
+      v20 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 400);
       DrawPictureToBitmap_12F578(v20, dword_1928A4);
       while ( v10 < 112 )   /* 2FF86 */
       {
@@ -2445,7 +2445,7 @@ void DrawShipInfoScreen_30631()
       }
       while ( v156 < 32 );
       MarkBlock_1112EC(mainPool_192ED4, 10000);
-      v14 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10000);
+      v14 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 10000);
       DrawPictureToBitmap_12F578((int)v14, dword_192814);
       sub_12F498(v14, 0, 32, (int)v107, 0);
       v15 = (int16_t)(v153 + 25);
@@ -3241,9 +3241,9 @@ void ShipInfoScreen_31F25( int a1)
     strcpy(v13, byte_199A12);
     CalcShipCombatRatings_54E5B(v14, &word_199A48, &word_199A4A, &word_199A46);
     v3 = GetPictureBufferSize_12DAA4(98, 98);
-    dword_19283C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v3);
+    dword_19283C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v3);
     v4 = GetPictureBufferSize_12DAA4(98, 98);
-    dword_192824 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v4);
+    dword_192824 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
     v5 = LbxCacheLoad_127C27(aCombatLbx, 11, lbxCachePool_193174);
     RemapPicture_133C9C(v5, 11);
     byte_1A125C[0] = GetRemapColor_133DE1(0x84u);

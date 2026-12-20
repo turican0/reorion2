@@ -2830,7 +2830,7 @@ int Hook150_1E2AE8(int a1, char *ecx)
 
 /* LBX file opens: the name goes through sub_1EC7CF (the config's replacement, e.g. \150\lbx\NEWGAME.LBX) */
 //----- (001E0646) --------------------------------------------------------
-uint32_t *sub_126F3B(const char *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6, int a7)
+uint32_t *sub_126F3B(const char *a1, int a2, void *a3, int a4, unsigned int a5, unsigned int a6, int a7)
 {
   if ( g_orion150 )
     a1 = (const char *)(intptr_t)sub_1EC7CF((int)(intptr_t)a1);   /* 1.50 code: int addresses */
@@ -2838,7 +2838,7 @@ uint32_t *sub_126F3B(const char *a1, int a2, int a3, int a4, unsigned int a5, un
 }
 
 //----- (001E0670) --------------------------------------------------------
-uint32_t *sub_12816C(const char *a1, int a2, int a3, int *a4)
+uint32_t *sub_12816C(const char *a1, int a2, void *a3, int *a4)
 {
   if ( g_orion150 )
     a1 = (const char *)(intptr_t)sub_1EC7CF((int)(intptr_t)a1);   /* 1.50 code: int addresses */
@@ -2846,7 +2846,7 @@ uint32_t *sub_12816C(const char *a1, int a2, int a3, int *a4)
 }
 
 //----- (001E0654) --------------------------------------------------------
-uint32_t *LbxLoadEntry_126CEB(const char *a1, int a2, int a3, int a4)
+uint32_t *LbxLoadEntry_126CEB(const char *a1, int a2, void *a3, int a4)
 {
   if ( g_orion150 )
     a1 = (const char *)(intptr_t)sub_1EC7CF((int)(intptr_t)a1);   /* 1.50 code: int addresses */
@@ -2854,7 +2854,7 @@ uint32_t *LbxLoadEntry_126CEB(const char *a1, int a2, int a3, int a4)
 }
 
 //----- (001E0662) --------------------------------------------------------
-int sub_127233(const char *a1, int a2, int a3, int a4)
+int sub_127233(const char *a1, int a2, void *a3, int a4)
 {
   if ( g_orion150 )
     a1 = (const char *)(intptr_t)sub_1EC7CF((int)(intptr_t)a1);   /* 1.50 code: int addresses */

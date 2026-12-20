@@ -1286,7 +1286,7 @@ void sub_A9722()
     v5 += 4;
   }
   while ( (int16_t)v4 < 16 );
-  sub_12E9A1(mainPool_192ED4, (int)v7, 16);
+  sub_12E9A1(((int)(intptr_t)mainPool_192ED4), (int)v7, 16);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA9FC4 je epilog funkce */
 }
 
@@ -1553,9 +1553,9 @@ void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v11 = (int16_t)v10;
     v12 = (uint8_t)byte_182477[(int16_t)v10] * (uint8_t)byte_182477[(int16_t)v10] + 32;
     MarkBlock_1112EC(mainPool_192ED4, v9);
-    v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v12);
+    v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v12);
     CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], (int)v13);
-    v14 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v12);
+    v14 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v12);
     CreateBlankPicture_12D8F5((uint8_t)byte_182477[v11], (uint8_t)byte_182477[v11], (int)v14);
     if ( a7 || dword_18246B )
     {
@@ -1919,9 +1919,9 @@ _DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
   v21 = GetShipSizeClass_A9AAD(a3);
   v7 = (uint8_t)byte_182477[v21] * (uint8_t)byte_182477[v21] + 32;
   MarkBlock_1112EC(mainPool_192ED4, a2);
-  v8 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  v8 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   v9 = v7;
-  v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   if ( word_182489 )
   {
     if ( a5 || dword_18246F )
@@ -3051,7 +3051,7 @@ void sub_ABC5D(int a1, int a2)
   FlicUnpackIfNeeded_12B79D(LbxCacheLoad_127C27(aCmbtsfxLbx_0, 68, lbxCachePool_193174));
   v10 = *(int16_t *)(intptr_t)(LbxCacheLoad_127C27(aCmbtsfxLbx_0, 8, lbxCachePool_193174) + 6);
   MarkBlock_1112EC(mainPool_192ED4, 50000);
-  v_esi = (int)(intptr_t)AllocateNextBlock_110D3C((PoolMemType *)(intptr_t)mainPool_192ED4, 50000);
+  v_esi = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);
   GetCombatUnitSize_49ED1(v28, (_WORD *)&v18, (_WORD *)&v1C);
   v_s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * v28);
   v18 += (int16_t)(20 * (int16_t)(v_s[33] - combatViewX_1998F0));
@@ -3401,8 +3401,8 @@ _DWORD *sub_AC619( int a1, int a2, int a3, int a4)
   LOWORD(v8) = combatUnits_192864[v5].unknown34 - combatViewY_1998F2;
   v30 += a4 + 20 * v8;
   MarkBlock_1112EC(mainPool_192ED4, 22500);
-  v9 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
-  v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
+  v9 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 22500);
+  v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 22500);
   LOWORD(v11) = combatUnits_192864[v7].unknown35;
   if ( (uint16_t)v11 > 4u && combatUnits_192864[v7].unknown35 < 9u )
   {
@@ -3523,7 +3523,7 @@ void sub_AC87A(int a1, int a2)
   FlicUnpackIfNeeded_12B79D(v_r);
   v10 = *(int16_t *)(intptr_t)(v_r + 6);
   MarkBlock_1112EC(mainPool_192ED4, 50000);
-  v24 = (int)(intptr_t)AllocateNextBlock_110D3C((PoolMemType *)(intptr_t)mainPool_192ED4, 50000);
+  v24 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);
   GetCombatUnitSize_49ED1(v28, (_WORD *)&v18, (_WORD *)&v20);
   v_s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * v28);
   v18 += (int16_t)(20 * (int16_t)(v_s[33] - combatViewX_1998F0));
@@ -3702,7 +3702,7 @@ _DWORD *sub_ACCDB( int a1)
   sub_1320E9((_BYTE *)dword_192944);
   MarkBlock_1112EC(mainPool_192ED4, 6);
   v8 = GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v9 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v8 - 100);
+  v9 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v8 - 100);
   DrawPictureToBitmap_12F578((int)v9, dword_192948);
   sub_12DAFC((int)v9);
   SetWindow_128AB6(0, 0, 639, 350);
@@ -3789,7 +3789,7 @@ _BYTE *sub_ACE08( int a1, int a2, int a3)
   sub_1320E9((_BYTE *)dword_192944);
   MarkBlock_1112EC(mainPool_192ED4, v16);
   v17 = GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v18 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v17 - 100);
+  v18 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v17 - 100);
   DrawPictureToBitmap_12F578((int)v18, dword_192948);
   sub_12DAFC((int)v18);
   v19 = (int16_t)v24;
@@ -4031,7 +4031,7 @@ void sub_AD3CA( int a1, int a2)
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
     MarkBlock_1112EC(mainPool_192ED4, 50000);
-    v2 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 50000);
+    v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);
     v3 = a1;
     v4 = &v19;
     GetCombatUnitSize_49ED1(a1, &v19, &v17);
@@ -4113,7 +4113,7 @@ void sub_AD580( int a1, int a2)
   v23 = a2;
   MarkBlock_1112EC(mainPool_192ED4, 80);
   v3 = GetPictureBufferSize_12DAA4(80, 80);
-  v4 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v3);
+  v4 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v3);
   GetCombatUnitSize_49ED1(a1, &v22, &v21);
   v22 += v23;
   v21 += v24;
@@ -4239,7 +4239,7 @@ void sub_AD7F5(int a1, int a2, int a3)
   FlicUnpackIfNeeded_12B79D(LbxCacheLoad_127C27((int)(intptr_t)aCmbtsfxLbx_0, 15, lbxCachePool_193174));
   MarkBlock_1112EC(mainPool_192ED4, 50000);
   v6 = 0;
-  v9 = (int)(intptr_t)AllocateNextBlock_110D3C((PoolMemType *)(intptr_t)mainPool_192ED4, 50000);   /* AD843: edx = 0C350h */
+  v9 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);   /* AD843: edx = 0C350h */
   word_1998FC = (int16_t)a1;
   v8 = PlaySoundEffect_147D7(20);
   v7 = 0;
@@ -4327,7 +4327,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
     FlicUnpackIfNeeded_12B79D(v4);
     ApplyPaletteChanges_131F7B();
     MarkBlock_1112EC(mainPool_192ED4, 50000);
-    v20 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 50000);
+    v20 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);
     GetCombatUnitSize_49ED1(a1, &v24, &v27);
     HIWORD(v5) = HIWORD(((int)(intptr_t)combatUnits_192864));
     v6 = ((int)(intptr_t)combatUnits_192864) + 313 * a1;

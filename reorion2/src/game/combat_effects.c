@@ -2380,8 +2380,8 @@ _BYTE *sub_3B4C0( int a1, int a2, int a3)
   LOWORD(v6) = combatUnits_192864[v4].unknown34 - combatViewY_1998F2;
   v17 += 20 * v6 + v19;
   MarkBlock_1112EC(mainPool_192ED4, v17);
-  (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
-  v7 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 22500);
+  (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 22500);
+  v7 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 22500);
   v8 = LbxCacheLoad_127C27(aCmbtsfxLbx, 46 - (combatUnits_192864[v4].unknown37 + 1) / 2, lbxCachePool_193174);
   if ( combatUnits_192864[v4].unknown310 == 1 )
   {
@@ -2454,7 +2454,7 @@ void sub_3B627( int a1, int a2)
     else
       v20 = 1;
     MarkBlock_1112EC(mainPool_192ED4, 50000);
-    v14 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 50000);
+    v14 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 50000);
     v7 = 0;
     v13 = PlaySoundEffect_147D7(10);
     while ( v7 < 12 )
@@ -4756,7 +4756,7 @@ int16_t sub_3E598( int a1, int a2, int a3)
     v24 = v9;
     v23 = 20 * v6 + v19;
     MarkBlock_1112EC(mainPool_192ED4, v23);
-    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 9604);
+    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 9604);
     v11 = SetPageOff_124D41();
     DrawCombatScreen_2C6BA(v11);
     if ( word_19987E == 1 || word_1998CE )

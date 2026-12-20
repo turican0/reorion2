@@ -2281,7 +2281,6 @@ void InitDataSegment(void);
 #define dword_192EC4 (*(int *)(dseg + 0x1AEC4))
 #define byte_192ECC (*(char (*)[4])(dseg + 0x1AECC))
 #define dword_192ED0 (*(int *)(dseg + 0x1AED0))
-#define mainPool_192ED4 (*(int *)(dseg + 0x1AED4))
 #define dword_192ED8 (*(int *)(dseg + 0x1AED8))
 #define dword_192EE4 (*(int *)(dseg + 0x1AEE4))
 #define dword_192EEC (*(int *)(dseg + 0x1AEEC))

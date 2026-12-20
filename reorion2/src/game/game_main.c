@@ -1086,7 +1086,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
     ++v45;
   }
   Hook150_1E1ED8();   /* 1.50 0115ED */
-  sub_FE8C8(mainPool_192ED4, v45);
+  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), v45);
   return 1;
 }
 
@@ -2154,7 +2154,7 @@ void sub_12983(int16_t *a1)
       ServiceAudioTick_FE8BE(((int)(intptr_t)v24), v15, v18, (int16_t *)v23);
       MarkBlock_1112EC(mainPool_192ED4, v15);
       v25 = Random_1247A0(8u);
-      v5 = mainPool_192ED4;
+      v5 = ((int)(intptr_t)mainPool_192ED4);
       v3 = 0;
       v2 = (int)LbxReloadNextRecords_126C37(aRacenameLbx, 0, mainPool_192ED4, (int16_t)(8 * v45 + v25 - 1), 1u, 20);
       ServiceAudioTick_FE8BE(v2, 0, v5, (int16_t *)v23);
@@ -2434,8 +2434,8 @@ int sub_13174(int a1, int a2, int16_t *a3)
     InitTechTables_5E1E3(0, a1, a2, a3);
   ServiceAudioTick_FE8BE(0, a1, a2, a3);
   v7 = GetRemainingBlockSpace_111499(dword_192EF4);
-  mainPool_192ED4 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, v7 - 12);
-  return memset(mainPool_192ED4 + 12, 0, 20);
+  mainPool_192ED4 = (PoolMemType *)AllocateNextBlock_110D3C(dword_192EF4, v7 - 12);
+  return memset(((int)(intptr_t)mainPool_192ED4) + 12, 0, 20);
 }
 
 

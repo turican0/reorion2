@@ -83,7 +83,7 @@ int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8(mainPool_192ED4, 1);
+  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), 1);
   return SetAutoFunction_107BA(&dword_19ABA0);
 }
 
@@ -110,7 +110,7 @@ int16_t LoadAntaranRoom_14C83()
   int v1; // eax
   _DWORD *v2; // eax
 
-  dword_19A010 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
+  dword_19A010 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 917);
   v0 = LbxReloadNext_126B42(aAntaroomLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A010);
@@ -119,9 +119,9 @@ int16_t LoadAntaranRoom_14C83()
   FlicUnpackIfNeeded_12B79D((int)v0);
   MarkPaletteChanged_1318D4(0, 255);
   Fill_128C32(0, 0, 639, 479, 0);
-  dword_19A014 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 210);
+  dword_19A014 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 210);
   v1 = GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v2 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v1 - 100);
+  v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1 - 100);
   SetAnimBuffer_12D7B7((int)v2);
   sub_124C08();
   OpenFileAnimation_12C607((int)aAntaroomLbx, 1, 639, 0);
@@ -142,7 +142,7 @@ char GetAntaranMessage_14D7C( int a1)
   char v4[200]; // [esp+0h] [ebp-C8h] BYREF
 
   v2 = Random_1247A0(4u);
-  LbxLoadRecordsTo_126C91(aAntarmsgLbx, (int16_t)(v2 - 1 + 8 * (uint8_t)language_199CAE + 4 * a1), (int)v4, 0, 1u, 200);
+  LbxLoadRecordsTo_126C91(aAntarmsgLbx, (int16_t)(v2 - 1 + 8 * (uint8_t)language_199CAE + 4 * a1), v4, 0, 1u, 200);
   strcpy((char *)dword_19A014, v4);
   return result;
 }

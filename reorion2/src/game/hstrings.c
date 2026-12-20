@@ -57,7 +57,7 @@ void LoadHStrings_7A816()
   }
   memset(hStringsData_19341C, 0, sizeof(hStringsData_19341C));
   v3 = 0;
-  LbxLoadRecordsTo_126C91(v7, 0, (int)hStringsData_19341C, 0, 1u, v1);
+  LbxLoadRecordsTo_126C91(v7, 0, hStringsData_19341C, 0, 1u, v1);
   while ( !v3 )
   {
     v4 = 0;
@@ -250,7 +250,7 @@ void sub_7AB13(int a1, int a2)
   _DWORD v4[5]; // [esp+0h] [ebp-18h] BYREF
   int v5; // [esp+14h] [ebp-4h]
 
-  if ( mainPool_192ED4 )
+  if ( ((int)(intptr_t)mainPool_192ED4) )
   {
     v5 = 0;
     GetHeroDataLbxName_7AAD3(v4);

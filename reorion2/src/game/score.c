@@ -874,16 +874,16 @@ int sub_9EB42()
   int result; // eax
   int v10; // ebx
 
-  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(mainPool_192ED4, 293);
   memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
   v0 = GetPictureBufferSize_12DAA4(600, 300);
-  v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
+  v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v0);
   scoreScreenState_19C7C0->unknown8 = v1;
   CreateBlankPicture_12D8F5(600, 300, (int)v1);
   v2 = GetPictureBufferSize_12DAA4(50, 50);
-  dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
+  dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
   v3 = LbxReloadNext_126B42(off_182314, 0, mainPool_192ED4);
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   scoreScreenState_19C7C0->unknown4 = v3;
   v5 = 2;
   v6 = 0;
@@ -1040,7 +1040,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
 int16_t CalcPlayerScore_9ED88( int a1)
 {
   MarkBlock_1112EC(mainPool_192ED4, 293);
-  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateNextBlock_110D3C(mainPool_192ED4, 293);
   memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
   scoreScreenState_19C7C0->unknown104 = a1;
   ComputeScoreBreakdown_9D977(a1);
@@ -1058,10 +1058,10 @@ int LoadScoreGraphics_9EDE1()
   _DWORD *v2; // edx
   int result; // eax
 
-  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(mainPool_192ED4, 293);
   memset(((int)(intptr_t)scoreScreenState_19C7C0), 0, 293);
   v0 = LbxReloadNext_126B42(aScoreLbx, 15, mainPool_192ED4);
-  v1 = mainPool_192ED4;
+  v1 = ((int)(intptr_t)mainPool_192ED4);
   scoreScreenState_19C7C0->unknown12[15] = v0;
   v2 = LbxReloadNext_126B42(aScoreLbx, 16, v1);
   result = ((int)(intptr_t)scoreScreenState_19C7C0);
@@ -1550,7 +1550,7 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
   v26 = 0;
   AssignAutoFunction_1191CA(nullsub_15, 1);
   v5 = 0;
-  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 293);
+  scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(mainPool_192ED4, 293);
   v6 = 0;
   while ( 1 )
   {
@@ -1862,7 +1862,7 @@ void sub_9FCF0( int a1)
   v7 = 5 * (int16_t)v3;
   v8 = 0;
   v9 = 0;
-  v26 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  v26 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   memset(v26, 0, v7);
   while ( v8 < numColonies_199996 && !v29 )
   {

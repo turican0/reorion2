@@ -62,16 +62,16 @@ int LoadCustomRaceGraphics_58FC3(int16_t *a1)
   int v4; // ebx
 
   MarkBlock_1112EC(mainPool_192ED4, 1);
-  v1 = mainPool_192ED4;
+  v1 = ((int)(intptr_t)mainPool_192ED4);
   dword_19B70C = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 1, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B70C, 2, v1, a1);
-  v2 = mainPool_192ED4;
+  v2 = ((int)(intptr_t)mainPool_192ED4);
   dword_19B690 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 2, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B690, 3, v2, a1);
-  v3 = mainPool_192ED4;
+  v3 = ((int)(intptr_t)mainPool_192ED4);
   dword_19B6D4 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 3, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D4, 5, v3, a1);
-  v4 = mainPool_192ED4;
+  v4 = ((int)(intptr_t)mainPool_192ED4);
   dword_19B6D8 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 5, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D8, 5, v4, a1);
   return sub_5AEF4();
@@ -2449,7 +2449,7 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   for ( i = 0; i < 13; ++i )
   {
     v3 = (int16_t *)i;
-    v4 = mainPool_192ED4;
+    v4 = ((int)(intptr_t)mainPool_192ED4);
     v5 = LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, i, 1u, 31);
     dword_19B7DC[(_DWORD)v3] = (int)v5;
     ServiceAudioTick_FE8BE((int)v5, 7, v4, v3);
@@ -2469,7 +2469,7 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   v9 = 0;
   do
   {
-    v10 = mainPool_192ED4;
+    v10 = ((int)(intptr_t)mainPool_192ED4);
     v11 = LbxReloadNext_126B42(aRaceselLbx, (int16_t)((_WORD)v9 + 1), mainPool_192ED4);
     dword_19B7A4[(int16_t)v9] = (int)v11;
     ServiceAudioTick_FE8BE((int16_t)v9, (int)v11, v10, v9);

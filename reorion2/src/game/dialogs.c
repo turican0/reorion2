@@ -111,9 +111,9 @@ void DrawShipDetails_7670E( int a1)
     v1 = ships_197F9C[v59].design.type;
     MarkBlock_1112EC(mainPool_192ED4, 10000);
     v76 = 282;
-    v2 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10000);
+    v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 10000);
     v3 = 0;
-    (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1403);
+    (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
     if ( v1 < 2u )
     {
       if ( v1 == 1 )
@@ -128,7 +128,7 @@ void DrawShipDetails_7670E( int a1)
       v3 = 109;
     }
     GetHelpLbxName_A6547(v65);
-    v4 = LbxReloadNextRecords_126C37(v65, 0, (int)v2, v3, 1u, 1403);
+    v4 = LbxReloadNextRecords_126C37(v65, 0, v2, v3, 1u, 1403);
     byte_199F34 = 114;
     CopyColorRamp_8F6F8(3u, 111, 116, v67);
     SetFontStyle_120BB5(3, v67);
@@ -633,7 +633,7 @@ int16_t ShowWarningDialog_7743A(int a1)
   dword_19BEDC[0] = LbxCacheLoad_127C27(aWarningLbx, 0, lbxCachePool_193174);
   RemapPicture_133C9C(dword_19BEDC[0], 191);
   v1 = GetPictureBufferSize_12DAA4(331, 191);
-  dword_19BED4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v1);
+  dword_19BED4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
   CreateBlankPicture_12D8F5(331, 191, dword_19BED4);
   word_19BF06 = 144;
   word_19BF02 = AddHiddenField_11438B(0, 0, 639, 479, asc_179340, 41);

@@ -88,7 +88,7 @@ _DWORD *sub_1279AF(int a1, int a2)
 
 
 //----- (00127C27) --------------------------------------------------------
-int LbxCacheLoad_127C27(const char *a1, int a2, int a3)
+int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
 {
   int v3; // edx
   int v6; // [esp+4h] [ebp-1Ch]
@@ -100,7 +100,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, int a3)
   v6 = a2;
   if ( a3 != dword_1BC288 )
     ExitWithMessage_126487(aErrorCacheCorr, a2);
-  if ( *(_DWORD *)(a3 - 12 + 4) != dword_1BC284 )
+  if ( a3[-1].header.requestedSize != dword_1BC284 )
     ExitWithMessage_126487(aErrorCacheCorr, a2);
   v11 = 0;
   // PORT (vlna 59): pocet polozek cache se cetl vyrazem
@@ -186,7 +186,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, int a3)
 
 
 //----- (0012816C) --------------------------------------------------------
-_DWORD *sub_12816C_131(const char *a1, int a2, int a3, int *a4)
+_DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
 {
   _BYTE v5[60]; // [esp+0h] [ebp-8Ch] BYREF
   const char *v6; // [esp+3Ch] [ebp-50h]
@@ -211,7 +211,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, int a3, int *a4)
 
   v6 = a1;
   v12 = a2;
-  v7 = a3;
+  v7 = (int)(intptr_t)a3;   /* pool, 32-bit address */
   v8 = a4;
   if ( a2 < 0 )
     LbxError_1273DC(v6, 4u, v12, (int)a4);

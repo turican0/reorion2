@@ -2013,11 +2013,11 @@ int64_t sub_7267D(
 //----- (00072A65) --------------------------------------------------------
 int sub_72A65()
 {
-  /* vlna 154: adresa z alokatoru, ne int - drive `(int)` orezavalo na x64 */  dword_192B24 = (intptr_t)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3250);
-  dword_192B68 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 250);
-  dword_192B6C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 500);
-  dword_193188 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 134);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 29);
+  /* vlna 154: adresa z alokatoru, ne int - drive `(int)` orezavalo na x64 */  dword_192B24 = (intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 3250);
+  dword_192B68 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 250);
+  dword_192B6C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 500);
+  dword_193188 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 134);
+  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 29);
   memset(((int)(intptr_t)dword_1975C4), 0, 29);
   return GetRemainingBlockSpace_111499(mainPool_192ED4);
 }
@@ -3364,7 +3364,7 @@ void sub_7464A()
   dword_192B28 = (int)LbxReloadNext_126B42(off_181FE4, 17, mainPool_192ED4);
   dword_192B44 = (int)LbxReloadNext_126B42(off_181FE4, 18, mainPool_192ED4);
   v1 = 0;
-  dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 67);
+  dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 67);
   sub_72A65();
   while ( 1 )
   {
@@ -3372,7 +3372,7 @@ void sub_7464A()
     if ( (char)(uint8_t)v2->playerIndex == currentPlayer_19999C && v2->status == 1 && !v2->type )
     {
       v3 = (int16_t)v0;
-      *(_DWORD *)(4 * (int16_t)v0++ + dword_193108) = sub_744CD(currentPlayer_19999C, v1, mainPool_192ED4, 0);
+      *(_DWORD *)(4 * (int16_t)v0++ + dword_193108) = sub_744CD(currentPlayer_19999C, v1, ((int)(intptr_t)mainPool_192ED4), 0);
       *(_WORD *)(dword_193188 + 2 * v3) = v1;
     }
     if ( ++v1 >= 67 )
@@ -3440,7 +3440,7 @@ void sub_74937()
   {
     v1 = (int16_t)v11++;
     v2 = LbxReloadNext_126B42(off_181FE4, (int16_t)v0, mainPool_192ED4);
-    v3 = mainPool_192ED4;
+    v3 = ((int)(intptr_t)mainPool_192ED4);
     v4 = (int16_t)v0;
     dword_18F928[v1] = (int)v2;
     ++v0;
@@ -3453,7 +3453,7 @@ void sub_74937()
     v6 = i;
     v7 = (int16_t)v0++;
     v8 = LbxReloadNext_126B42(off_181FE4, v7, mainPool_192ED4);
-    v9 = mainPool_192ED4;
+    v9 = ((int)(intptr_t)mainPool_192ED4);
     dword_192B8C[i] = (int)v8;
     dword_192B70[v6] = (int)LbxReloadNext_126B42(off_181FE4, v10, v9);
   }

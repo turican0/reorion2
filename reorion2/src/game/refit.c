@@ -463,13 +463,13 @@ int LoadCustomRefitGraphics_C19BA(void)
   int r3;
   int r4;
 
-  r1 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 4, (int)(intptr_t)mainPool_192ED4);
+  r1 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 4, mainPool_192ED4);
   dword_1830D2 = r1;
-  r2 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 1, (int)(intptr_t)mainPool_192ED4);
+  r2 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 1, mainPool_192ED4);
   dword_1830DA = r2;
-  r3 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 2, (int)(intptr_t)mainPool_192ED4);
+  r3 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 2, mainPool_192ED4);
   dword_1830D6 = r3;
-  r4 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 3, (int)(intptr_t)mainPool_192ED4);
+  r4 = LbxReloadNext_126B42((int)(intptr_t)&aRefitpupLbx, 3, mainPool_192ED4);
   dword_1830DE = r4;
   return r4;
 }

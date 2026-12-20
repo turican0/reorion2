@@ -53,9 +53,9 @@ void TrimPlanets_8BC39_131(int a1)
         numPlanets_1999A2 - (int16_t)v13 - v10);
       DebugPause_6497C();
     }
-    dword_19C2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 6120);
+    dword_19C2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 6120);
     qmemcpy((void *)dword_19C2D0, (void *)(uint8_t*)planets_1930D4, 0x17E8u);
-    qmemcpy((_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 8136), (void *)stars_19306C, 0x1FC8u);
+    qmemcpy((_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 8136), (void *)stars_19306C, 0x1FC8u);
     while ( numPlanets_1999A2 - (int16_t)v13 >= v10 )
     {
       v2 = (int16_t)(Random_1247A0(numPlanets_1999A2) - 1);
@@ -332,11 +332,11 @@ void sub_8C099(int a1, unsigned int a2)
   // "Konstanta jako navesti".
   MarkBlock_1112EC(mainPool_192ED4, 120000);
   v43 = 0;
-  v39 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 120000);
+  v39 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 120000);
   v2 = 6;
-  v36 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 40000);
+  v36 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40000);
   v3 = 0;
-  v35 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 20000);
+  v35 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20000);
   ServiceAudioTick_FE8BE((int)v35, 20000, a1, (int16_t *)a2);
   do
   {
@@ -1993,11 +1993,11 @@ LABEL_2:
   word_19C2F2 = 0;
   v33 = memset((uint8_t*)planets_1930D4, 0, 6120);
   ServiceAudioTick_FE8BE(v33, 0, 6120, v26);
-  v34 = mainPool_192ED4;
+  v34 = ((int)(intptr_t)mainPool_192ED4);
   HIDWORD(v35) = 3316;
   dword_19C2C0 = (int)LbxReloadRecords_126BDD(aStarnameLbx_0, 1, mainPool_192ED4, 0, 0x33Du, 15);
   ServiceAudioTick_FE8BE(dword_19C2C0, 3316, v34, v26);
-  dword_19C2BC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3316);
+  dword_19C2BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3316);
   ServiceAudioTick_FE8BE(dword_19C2BC, 3316, v34, v26);
   ServiceAudioTick_FE8BE(v35, 3316, v34, v26);
   if ( word_1999E0 )
@@ -2021,7 +2021,7 @@ LABEL_2:
     strcpy(byte_19C2F4, GetHString_7A990(0xF2u));
     v26 = (int16_t *)byte_19C2F4;
     v38 = GetPictureBufferSize_12DAA4(325, 30);
-    dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v38);
+    dword_19C2E4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v38);
     v39 = dword_19C2E4;
     v40 = CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
     word_19C2F0 = 0;

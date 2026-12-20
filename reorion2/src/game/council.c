@@ -62,7 +62,7 @@ void CouncilScreen_15239(int16_t *a1)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8(mainPool_192ED4, (int)&byte_199F28);
+  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), (int)&byte_199F28);
   SetAutoFunction_107BA(&dword_19ABA0);
   BeginScreen_8F1C4((void (*)(int, int))DrawMainScreenView_84555, &byte_199F28, 0);
 }
@@ -241,7 +241,7 @@ void CouncilSession_156D4(int a1)
   void *v25; // eax
   int v26 = 0; // eax
 
-  dword_19A0C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
+  dword_19A0C0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 917);
   v1 = LbxReloadNext_126B42(aCouncilLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19A0C0);
@@ -361,7 +361,7 @@ void CouncilSession_156D4(int a1)
       v22 = LbxReloadNext_126B42(aCouncilLbx_0, v21, mainPool_192ED4);
     else
       v22 = LbxReload_126AFD(aCouncilLbx_0, v21, mainPool_192ED4);
-    ii = mainPool_192ED4;
+    ii = ((int)(intptr_t)mainPool_192ED4);
     v16 = (int16_t)v13;
     dword_19A060[(int16_t)jj] = (int)v22;
     v15 = (int)LbxReloadNext_126B42(aCouncilLbx_0, (int16_t)v13, ii);
@@ -378,13 +378,13 @@ void CouncilSession_156D4(int a1)
                         aCouncilLbx_0,
                         (int16_t)(2 * players_197F98[(uint8_t)byte_19A0D9].picture + 159),
                         mainPool_192ED4);
-  dword_19A0B8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A0BC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A0CC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A0D0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30);
-  dword_19A0C4 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 210);
+  dword_19A0B8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A0BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A0CC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A0D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
+  dword_19A0C4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 210);
   v23 = GetRemainingBlockSpace_111499(mainPool_192ED4);
-  v24 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v23 - 100);
+  v24 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v23 - 100);
   SetAnimBuffer_12D7B7((int)v24);
   sub_124C08();
   sub_12D1C5((int)aCouncilLbx, 1, 0, jj);

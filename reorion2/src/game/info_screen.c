@@ -75,7 +75,7 @@ void InfoScreen_106CAC( int a1)
   do
   {
     v5 = GetPictureBufferSize_12DAA4(24, 108);
-    v6 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v5);
+    v6 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5);
     v7 = (uint16_t)v4++;
     v28[v7] = (int)v6;
   }
@@ -84,7 +84,7 @@ void InfoScreen_106CAC( int a1)
   do
   {
     v9 = GetPictureBufferSize_12DAA4(160, 20);
-    v10 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v9);
+    v10 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     v11 = (uint16_t)v8++;
     v29[v11] = v10;
   }
@@ -291,15 +291,15 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   v26 = a4;
   MarkBlock_1112EC(mainPool_192ED4, 9);
   v5 = GetPictureBufferSize_12DAA4(24, 9);
-  v28 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v5);
+  v28 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5);
   CreateBlankPicture_12D8F5(24, 9, (int)v28);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 92), v28);
   v6 = GetPictureBufferSize_12DAA4(24, 6);
-  v32 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v6);
+  v32 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v6);
   CreateBlankPicture_12D8F5(24, 6, (int)v32);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 100), v32);
   v7 = GetPictureBufferSize_12DAA4(24, 108);
-  v27 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  v27 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   CreateBlankPicture_12D8F5(24, 108, (int)v27);
   AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)*(uint32_t *)(a1 + 88), v27);
   v8 = 0;
@@ -1103,7 +1103,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   {
     dword_1AD1E0 = (int)&v34[64 * (uint16_t)v3];
     qmemcpy(&v34[64 * (uint16_t)v3], &unk_183E15, 0x40u);
-    v4 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, (uint16_t)word_183E0D[(uint16_t)v3]);
+    v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, (uint16_t)word_183E0D[(uint16_t)v3]);
     v5 = dword_1AD1E0;
     *(_DWORD *)(dword_1AD1E0 + 22) = v4;
     sub_108611(v5, (int16_t)v3, v3);
@@ -1113,11 +1113,11 @@ int DrawTechReview_108073(int a1, int a2, int a3)
     *(_BYTE *)(*(_DWORD *)(v6 + 22) + 6) = 0;
   }
   while ( (uint16_t)v3 < 4u );
-  v37 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
+  v37 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   v7 = GetPictureBufferSize_12DAA4(180, 150);
-  dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v7);
+  dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   v8 = GetPictureBufferSize_12DAA4(180, 48);
-  dword_1AD1EC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v8);
+  dword_1AD1EC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v8);
   v41 = 0;
   v38 = LbxReloadNext_126B42(aAppPicsLbx, 0, mainPool_192ED4);
   v9 = 0;
@@ -1193,7 +1193,7 @@ LABEL_10:
           ReleaseBlock_1113CC(mainPool_192ED4, 12);
         MarkBlock_1112EC(mainPool_192ED4, 12);
         v17 = v22;
-        v16 = mainPool_192ED4;
+        v16 = ((int)(intptr_t)mainPool_192ED4);
         v41 = 1;
         dword_1AD1E8 = (int)LbxReloadNext_126B42(aAppPicsLbx_0, v22, mainPool_192ED4);
         FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
@@ -1589,7 +1589,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   byte_199BA3[0] = currentPlayer_19999C;
   sub_102597(1, 1);
   v0 = GetPictureBufferSize_12DAA4(183, 20);
-  v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
+  v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v0);
   v33 = v1;
   CreateBlankPicture_12D8F5(183, 20, (int)v1);
   SetFontStyleOutline_120D79(2, &unk_183B2E);
@@ -1599,7 +1599,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   {
     v2 = GetPictureBufferSize_12DAA4(183, 164);
     v3 = (uint16_t)v40;
-    v4 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
+    v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
     v37 = 4 * v3;
     *(_DWORD *)&v32[v37 + 32] = v4;
     CreateBlankPicture_12D8F5(183, 164, (int)v4);
@@ -2123,14 +2123,14 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
   v29 = 98;
   v28 = 118;
   v9 = 0;
-  v25 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 84);
+  v25 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 84);
   word_1AD1F4 = GetFieldCount_113E65();
   GetHelpLbxName_A6547(v24);
   v10 = 0;
   v32 = sub_127233(v24, 15, v2, v1);
   while ( v10 < (uint16_t)v32 )
   {
-    v11 = (char *)LbxReloadRecords_126BDD(v24, 15, (int)v25, (int16_t)v10++, 1u, 84);
+    v11 = (char *)LbxReloadRecords_126BDD(v24, 15, v25, (int16_t)v10++, 1u, 84);
     *((_DWORD *)&v22[48] + (uint16_t)v9) = *((_DWORD *)v11 + 20);
     /* vlna 123: totez v druhem sloupci - `movsx edx, word ptr [var_10]` je pred
        `add [var_10], 14h`, takze y je hodnota v30 PRED zvysenim. */
@@ -2343,16 +2343,16 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   PrintCentered_1210FD(416, 67, v28);
   dword_183EFD = (int)v26;
   v1 = GetPictureBufferSize_12DAA4(190, 314);
-  v2 = mainPool_192ED4;
-  dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v1);
-  v32 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1404);
+  v2 = ((int)(intptr_t)mainPool_192ED4);
+  dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
+  v32 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v29);
   v34 = sub_127233(v29, word_1AD1F8, v2, 80);
   v35 = 0;
   byte_183EFC = v34;
   do
   {
-    v3 = (char *)LbxReloadRecords_126BDD(v29, word_1AD1F8, (int)v32, (int16_t)v35, 1u, 84);
+    v3 = (char *)LbxReloadRecords_126BDD(v29, word_1AD1F8, v32, (int16_t)v35, 1u, 84);
     v4 = v35;
     v5 = 158 * v35;
     v6 = v3;
@@ -2435,7 +2435,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
         v22 = LbxReloadRecords_126BDD(
                 v29,
                 0,
-                (int)v32,
+                v32,
                 (int16_t)*(_DWORD *)&v26[4 * *(uint8_t *)(dword_1AD1E4 + 71) + 9480],
                 1u,
                 1403);

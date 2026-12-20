@@ -9,10 +9,10 @@ _DWORD *AllocMainScreenBuffers_82348()
   int v0; // eax
   _DWORD *result; // eax
 
-  dword_1933F4 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 76000);
+  dword_1933F4 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 76000);
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   v0 = GetPictureBufferSize_12DAA4(60, 60);
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v0);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v0);
   dword_1932D0 = (int)result;
   return result;
 }
@@ -1086,7 +1086,7 @@ void sub_83741( int a1)
   do
   {
     v9 = GetPictureBufferSize_12DAA4(18, 18);
-    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v9);
+    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     v23a[v8] = v10;
     v11 = 18;
     ++v8;
@@ -1148,7 +1148,7 @@ void sub_83741( int a1)
         v18 = v32;
         v19 = v34;
         v20 = GetPictureBufferSize_12DAA4(v34, v32);
-        v26 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v20);
+        v26 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v20);
         v37 = 0;
         CreateBlankPicture_12D8F5(v19, v18, (int)v26);
         while ( v41 > (int16_t)v37 )
@@ -2989,10 +2989,10 @@ void MainScreen_86188(char *a1)
   v87 = v1;
   byte_19C19B = 1;
   AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
-  dword_1933F4 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 76000);
+  dword_1933F4 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 76000);
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   v2 = GetPictureBufferSize_12DAA4(60, 60);
-  dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v2);
+  dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
   sub_A20CD();
   memset(&word_199EC7, -1, 9);
   sub_6F280();
@@ -3652,7 +3652,7 @@ LABEL_207:
         DrawMainScreen_84E9D();
         MarkBlock_1112EC(mainPool_192ED4, 401);
         v46 = GetPictureBufferSize_12DAA4(507, 401);
-        dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v46);
+        dword_19C150 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v46);
         sub_12E148(22, 22, 527, 421, dword_19C150);
         i = 421;
         v5 = 527;
@@ -4548,7 +4548,7 @@ char sub_88B5B( int a1, char *a2, int16_t **a3)
     MarkBlock_1112EC(mainPool_192ED4, v6);
     v17 = (int16_t)v23;
     v9 = GetPictureBufferSize_12DAA4(v23, v8);
-    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v9);
+    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     *a3 = v10;
     CreateBlankPicture_12D8F5(v17, v8, (int)v10);
     v11 = (int)*a3;

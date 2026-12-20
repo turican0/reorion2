@@ -1514,7 +1514,7 @@ _DWORD *sub_7A586(int a1, int a2, int a3, _WORD *a4, _WORD *a5)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   MarkBlock_1112EC(mainPool_192ED4, a2);
   v5 = GetPictureBufferSize_12DAA4(a2, a3);
-  dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v5 + 100);
+  dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5 + 100);
   CreateBlankPicture_12D8F5(a2, a3, dword_1932D0);
   DrawPictureToBitmap_12F578(dword_1932D0, a1);
   sub_131528((_WORD *)dword_1932D0, &v9, &v8, a4, a5);

@@ -293,7 +293,7 @@ int sub_92457( int a1)
 
 
 //----- (000925AE) --------------------------------------------------------
-_DWORD *LoadLeaderPicture_925AE(int a1, int a2, int a3, int a4, unsigned int a5)
+_DWORD *LoadLeaderPicture_925AE(int a1, int a2, PoolMemType *a3, int a4, unsigned int a5)
 {
   int16_t v5; // dx
   int16_t v6; // ax
@@ -1694,7 +1694,7 @@ void sub_942FD()
   GetSkillDescLbxName_99403(v7);
   for ( i = 0; i < 27; ++i )
   {
-    v1 = mainPool_192ED4;
+    v1 = ((int)(intptr_t)mainPool_192ED4);
     v2 = (int16_t *)i;
     v3 = LbxReloadNextRecords_126C37(v7, 0, mainPool_192ED4, i, 1u, 38);
     dword_19C4CC[(_DWORD)v2] = (int)v3;
@@ -3681,11 +3681,11 @@ void sub_968D1(int a1, int16_t *a2)
   ServiceAudioTick_FE8BE(v2, (uint8_t*)planets_1930D4, a1, a2);
   AllocMainScreenBuffers_82348();
   sub_72A65();
-  dword_193118 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 0x14C05 + 3);
-  dword_19C458 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 48);
+  dword_193118 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 0x14C05 + 3);
+  dword_19C458 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 48);
   memset(dword_19C458, 0, 48);
   v3 = 0;
-  dword_19C4C8 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 3953);
+  dword_19C4C8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3953);
   while ( 1 )
   {
     v4 = &leaders_1930DC[(int16_t)v3];
@@ -3697,8 +3697,8 @@ void sub_968D1(int a1, int16_t *a2)
       *(_WORD *)(5 * (int16_t)v3 + dword_19C4C8 + 1) = v24;
     if ( (int16_t)++v3 >= 67 )
     {
-      dword_193114 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 268);
-      dword_1930EC = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 268);
+      dword_193114 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 268);
+      dword_1930EC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 268);
       LOWORD(v6) = sub_92E72();
       ServiceAudioTick_FE8BE(0, 268, v3, a2);
       dword_193168 = (int)LbxReloadNext_126B42(off_182278, 0, mainPool_192ED4);
@@ -3706,7 +3706,7 @@ void sub_968D1(int a1, int16_t *a2)
       dword_193154 = (int)LbxReloadNext_126B42(off_182278, 2, mainPool_192ED4);
       dword_19316C = (int)LbxReloadNext_126B42(off_182278, 3, mainPool_192ED4);
       v7 = LbxReloadNext_126B42(off_182278, 4, mainPool_192ED4);
-      v8 = mainPool_192ED4;
+      v8 = ((int)(intptr_t)mainPool_192ED4);
       dword_193164 = (int)v7;
       dword_193160 = (int)LbxReloadNext_126B42(off_182278, 5, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_193160, 5, v8, a2);
@@ -3717,7 +3717,7 @@ void sub_968D1(int a1, int16_t *a2)
       dword_193110 = (int)LbxReloadNext_126B42(off_182278, 10, mainPool_192ED4);
       dword_1930FC = (int)LbxReloadNext_126B42(off_182278, 11, mainPool_192ED4);
       dword_1930F8 = (int)LbxReloadNext_126B42(off_182278, 12, mainPool_192ED4);
-      v9 = mainPool_192ED4;
+      v9 = ((int)(intptr_t)mainPool_192ED4);
       dword_1930E0 = (int)LbxReloadNext_126B42(off_182278, 13, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E0, 14, v9, a2);
       dword_192B28 = (int)LbxReloadNext_126B42(off_182278, 14, mainPool_192ED4);
@@ -3726,20 +3726,20 @@ void sub_968D1(int a1, int16_t *a2)
       dword_19310C = (int)LbxReloadNext_126B42(off_182278, 17, mainPool_192ED4);
       dword_193100 = (int)LbxReloadNext_126B42(off_182278, 18, mainPool_192ED4);
       dword_193104 = (int)LbxReloadNext_126B42(off_182278, 19, mainPool_192ED4);
-      v10 = mainPool_192ED4;
+      v10 = ((int)(intptr_t)mainPool_192ED4);
       dword_1930E8 = (int)LbxReloadNext_126B42(off_182278, 20, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_1930E8, 141, v10, a2);
       v11 = LbxReloadNext_126B42(off_182278, 141, mainPool_192ED4);
-      v12 = mainPool_192ED4;
+      v12 = ((int)(intptr_t)mainPool_192ED4);
       dword_19315C = (int)v11;
       dword_19311C = (int)LbxReloadNext_126B42(off_182278, 142, mainPool_192ED4);
       ServiceAudioTick_FE8BE(dword_19311C, 142, v12, a2);
       v13 = 88;
-      dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 48);
+      dword_193108 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 48);
       sub_93DF7();
       sub_942FD();
       v14 = 0;
-      v23 = mainPool_192ED4;
+      v23 = ((int)(intptr_t)mainPool_192ED4);
       do
       {
         v15 = LbxReloadNext_126B42(off_182278, v13++, v23);
@@ -3834,7 +3834,7 @@ void sub_96D52()
   {
     v1 = (int16_t)v11++;
     v2 = LbxReloadNext_126B42(off_182278, (int16_t)v0, mainPool_192ED4);
-    v3 = mainPool_192ED4;
+    v3 = ((int)(intptr_t)mainPool_192ED4);
     v4 = (int16_t)v0;
     dword_18F928[v1] = (int)v2;
     ++v0;
@@ -3847,7 +3847,7 @@ void sub_96D52()
     v6 = i;
     v7 = (int16_t)v0++;
     v8 = LbxReloadNext_126B42(off_182278, v7, mainPool_192ED4);
-    v9 = mainPool_192ED4;
+    v9 = ((int)(intptr_t)mainPool_192ED4);
     dword_192B8C[i] = (int)v8;
     dword_192B70[v6] = (int)LbxReloadNext_126B42(off_182278, v10, v9);
   }
@@ -6423,13 +6423,13 @@ int sub_999BF(int a1)
 //----- (00099A6F) --------------------------------------------------------
 int sub_99A6F()
 {
-  dword_19C5A0 = (type_rec_19C5A0 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 10080);
+  dword_19C5A0 = (type_rec_19C5A0 *)AllocateNextBlock_110D3C(mainPool_192ED4, 10080);
   memset(((int)(intptr_t)dword_19C5A0), -1, 10080);
-  dword_19C598 = (type_rec_19C598 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 277);
+  dword_19C598 = (type_rec_19C598 *)AllocateNextBlock_110D3C(mainPool_192ED4, 277);
   memset(((int)(intptr_t)dword_19C598), 0, 277);
-  dword_19C5A4 = (type_rec_19C5A4 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 4000);
+  dword_19C5A4 = (type_rec_19C5A4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 4000);
   memset(((int)(intptr_t)dword_19C5A4), -1, 4000);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 29);
+  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 29);
   return memset(((int)(intptr_t)dword_1975C4), 0, 29);
 }
 

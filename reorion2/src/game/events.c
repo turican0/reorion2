@@ -32,9 +32,9 @@ int ShowEventScreen_2031D()
 //----- (000203CB) --------------------------------------------------------
 _DWORD *LoadEventPicture_203CB( int a1)
 {
-  SaveBlockUsage_11127C(mainPool_192ED4);
+  SaveBlockUsage_11127C(((int)(intptr_t)mainPool_192ED4));
   dword_19AA70 = (int)LbxReloadNext_126B42(aEventsLbx, (int16_t)(a1 + 2), mainPool_192ED4);
-  return RestoreBlockUsage_1112B4(mainPool_192ED4);
+  return RestoreBlockUsage_1112B4(((int)(intptr_t)mainPool_192ED4));
 }
 
 
@@ -110,13 +110,13 @@ int16_t LoadEventsBackground_20538()
   _DWORD *v0; // ecx
   _DWORD *v1; // eax
 
-  dword_19AA6C = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, 917);
+  dword_19AA6C = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 917);
   v0 = LbxReloadNext_126B42(aEventsLbx, 0, mainPool_192ED4);
   ClearCursorImage_12E332(0);
   CreateBlankPicture_12D8F5(30, 30, dword_19AA6C);
   DrawPictureToBitmap_12F578(dword_19AA6C, (int)v0);
   byte_19ACEF = 1;
-  v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 320000);
+  v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 320000);
   SetAnimBuffer_12D7B7((int)v1);
   SetPageOff_124D41();
   FlicUnpackIfNeeded_12B79D((int)v0);
@@ -1074,7 +1074,7 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
     case 5: strcpy(fname, aEventmspLbx); break;
     default: break;
   }
-  LbxLoadRecordsTo_126C91(fname, (int16_t)(4 * a1 + a2), (int)text, 0, 1u, 300);
+  LbxLoadRecordsTo_126C91(fname, (int16_t)(4 * a1 + a2), text, 0, 1u, 300);
   for ( i = 0; i < 300 && text[i]; ++i )
   {
     add = NULL;

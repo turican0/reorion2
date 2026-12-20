@@ -661,9 +661,9 @@ _DWORD *sub_A2D7C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a
   else
     v26 = 4;
   v11 = GetPictureBufferSize_12DAA4(288, 154);
-  dword_19D21C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v11 + 10);
+  dword_19D21C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v11 + 10);
   v12 = GetPictureBufferSize_12DAA4(34, 34);
-  v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v12 + 10);
+  v13 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v12 + 10);
   v25 = a5 + a3 + a8;
   v14 = a7 + a6 + a4;
   v15 = LbxCacheLoad_127C27(aBuffer0Lbx_4, v28 + 77, lbxCachePool_193174);
@@ -2823,7 +2823,7 @@ int16_t ShowHelpPage_A59A1(int a1)
   {
     v6 = v39 + 72500;
     sub_13B9BD(dword_19D354, v39 + 72500);
-    v7 = (_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, v6);
+    v7 = (_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, v6);
     byte_19D36A = 1;
     dword_19D354 = (int)v7;
   }
@@ -3104,12 +3104,12 @@ int ShowTextBox_A62E0(int a1)
   {
     MarkBlock_1112EC(mainPool_192ED4, 1);
     byte_19D36A = 0;
-    v2 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, a1 + 384);
+    v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, a1 + 384);
   }
   else
   {
-    sub_13B9BD(mainPool_192ED4, a1 + 512);
-    v2 = (_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)mainPool_192ED4, a1 + 384);
+    sub_13B9BD(((int)(intptr_t)mainPool_192ED4), a1 + 512);
+    v2 = (_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, a1 + 384);
     byte_19D36A = 1;
   }
   dword_19D354 = (int)v2;

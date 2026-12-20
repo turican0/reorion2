@@ -398,7 +398,7 @@ void sub_F74CD( int a1, int a2, int a3)
 
   v31 = a1;
   MarkBlock_1112EC(mainPool_192ED4, 0xE1000);
-  v28 = (int16_t *)(_DWORD*)Hook150_1E0819((PoolMemType*)mainPool_192ED4, 0xE1000);   /* 1.50 0F74F7 */
+  v28 = (int16_t *)(_DWORD*)Hook150_1E0819(mainPool_192ED4, 0xE1000);   /* 1.50 0F74F7 */
   v25 = v28;
   qmemcpy(v28, &word_1AAF68, sizeof(int16_t));
   qmemcpy(v28 + 1, &stardate_192FD8, 4u);
@@ -763,7 +763,7 @@ void sub_F7E95()
   _DWORD savedregs[6]; // [esp+6E4h] [ebp+0h] BYREF
 
   MarkBlock_1112EC(mainPool_192ED4, 350000);
-  v36 = (char *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 350000);
+  v36 = (char *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 350000);
   qmemcpy(v36, &stardate_192FD8, 4u);
   v43[0] = currentPlayer_19999C;
   qmemcpy(v36 + 4, v43, sizeof(char));
@@ -1250,7 +1250,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
     v4 = 20;
   else
     v4 = g_orion150 ? 0xFF00 : 30720;   /* 1.50 F890F: 0FF00h */
-  v31 = (char *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v4);
+  v31 = (char *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
   v29 = v31;
   v5 = (int16_t)v28;
   qmemcpy(v31, &v27, 2u);
@@ -1558,7 +1558,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
     v6 = 30;
   else
     v6 = g_orion150 ? 0xFF00 : 30720;   /* 1.50 F8FD0: 0FF00h */
-  v29 = (char *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, v6);
+  v29 = (char *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v6);
   v7 = (int16_t)v27;
   qmemcpy(v29, &a5, 2u);
   v28 = v29 + 2;
@@ -1878,7 +1878,7 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
   LOWORD(a1) = currentPlayer_19999C;
   v46 = a1;
   MarkBlock_1112EC(mainPool_192ED4, 30720);
-  v6 = (char *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30720);
+  v6 = (char *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30720);
   qmemcpy(v6, &v46, 2u);
   v40 = v6 + 2;
   qmemcpy(v6 + 2, &v38, 2u);
@@ -2198,7 +2198,7 @@ void sub_FA05D(int a1)
   _DWORD *v1; // eax
 
   MarkBlock_1112EC(mainPool_192ED4, 30026);
-  v1 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 30026);
+  v1 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30026);
   qmemcpy(v1, &numPlayers_199998, 2u);
   qmemcpy((char *)v1 + 2, (void *)(uint8_t*)players_197F98, 3753 * numPlayers_199998);
   NetSendMessage_F6816(a1, 32, (int)v1, 3753 * numPlayers_199998 + 2);

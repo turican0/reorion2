@@ -32,7 +32,7 @@ _DWORD *sub_AF74F()
   _DWORD *result; // eax
 
   word_1828BA = -1;
-  result = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 2806);
+  result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 2806);
   dword_19DE8C = (int)result;
   return result;
 }
@@ -959,7 +959,7 @@ _DWORD *LoadColonyBuildingGraphics_B0A24()
     }
     dword_19DD98[v1] = (int)v2;
   }
-  dword_19DD8C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 8100);
+  dword_19DD8C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 8100);
   result = LbxReloadNext_126B42(aColsumLbx, 21, mainPool_192ED4);
   dword_19DD90 = (int)result;
   return result;
@@ -3310,7 +3310,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   dword_19F82C = curColonyStar_19F7B8;
   sub_AFBC1();
   v5 = (char *)&unk_1827AD;
-  dword_19DE8C = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 2806);
+  dword_19DE8C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 2806);
   SetFontStyleShadow_120CCB(4, &unk_1827AD);
   LOWORD(v6) = SetFontCharSpacing_120E8C(1);
   v7 = sub_BB954(v6, (int)&unk_1827AD);

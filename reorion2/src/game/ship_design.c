@@ -2387,16 +2387,16 @@ void sub_67BC7(int a1)
   v5 = a1;
   GetHelpLbxName_A6547(v8);
   MarkBlock_1112EC(mainPool_192ED4, 5000);
-  v9 = (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 5000);
-  (_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)mainPool_192ED4, 1403);
-  strcpy(v6, (char *)LbxReloadNextRecords_126C37(v8, 0, (int)v9, 0x190u, 1u, 1403) + 103);
+  v9 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
+  (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
+  strcpy(v6, (char *)LbxReloadNextRecords_126C37(v8, 0, v9, 0x190u, 1u, 1403) + 103);
   v1 = v9;
   v2 = (char *)v6 - 1;   /* vlna 124: cil je sousedni buffer v6, ne &v5 */
   do
     ++v2;
   while ( *v2 );
   strcpy(v2, asc_1791D4);
-  v3 = (char *)LbxReloadNextRecords_126C37(v8, 0, (int)v1, (int16_t)(v5 + 400), 1u, 1403);
+  v3 = (char *)LbxReloadNextRecords_126C37(v8, 0, v1, (int16_t)(v5 + 400), 1u, 1403);
   strcpy(v7, v3 + 103);
   v4 = (char *)v6 - 1;   /* vlna 124: cil je sousedni buffer v6, ne &v5 */
   do
@@ -6190,7 +6190,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   dword_1927E8 = (int)LbxReloadNext_126B42(off_18175C, 3, mainPool_192ED4);
   v5 = 0;
   v6 = LbxReloadNext_126B42(off_18175C, 4, mainPool_192ED4);
-  v7 = mainPool_192ED4;
+  v7 = ((int)(intptr_t)mainPool_192ED4);
   dword_1927F0 = (int)v6;
   v8 = 6;
   dword_1927E4 = (int)LbxReloadNext_126B42(off_18175C, 5, mainPool_192ED4);
@@ -6212,7 +6212,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
     dword_18B230[v15] = v14;
   }
   while ( (int16_t)v12 < 6 );
-  v16 = mainPool_192ED4;
+  v16 = ((int)(intptr_t)mainPool_192ED4);
   v17 = v4;
   v18 = LbxReloadNext_126B42(off_18175C, v4, mainPool_192ED4);
   v19 = v4 + 1;
@@ -6245,7 +6245,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v32 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927DC = (int)v32;
   v33 = LbxReloadNext_126B42(off_18175C, v19, mainPool_192ED4);
-  v34 = mainPool_192ED4;
+  v34 = ((int)(intptr_t)mainPool_192ED4);
   ++v19;
   dword_192804 = (int)v33;
   v35 = v19;
@@ -6257,7 +6257,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v38 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_19280C = (int)v38;
   v39 = LbxReloadNext_126B42(off_18175C, v19, mainPool_192ED4);
-  v40 = mainPool_192ED4;
+  v40 = ((int)(intptr_t)mainPool_192ED4);
   ++v19;
   dword_1927C8 = (int)v39;
   v41 = v19;
@@ -6279,7 +6279,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v49 = 0;
   do
   {
-    v50 = mainPool_192ED4;
+    v50 = ((int)(intptr_t)mainPool_192ED4);
     v51 = LbxReloadNext_126B42(off_18175C, v45++, mainPool_192ED4);
     v52 = (int)v51;
     v53 = (int16_t)v49++;
@@ -6332,7 +6332,7 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v75 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
   dword_18B29C = (int)v75;
   v76 = LbxReloadNext_126B42(off_18175C, v59, mainPool_192ED4);
-  v77 = mainPool_192ED4;
+  v77 = ((int)(intptr_t)mainPool_192ED4);
   ++v59;
   dword_18B2A0 = (int)v76;
   v78 = v59;
