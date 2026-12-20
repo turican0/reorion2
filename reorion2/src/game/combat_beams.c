@@ -4453,14 +4453,14 @@ void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
     v6 = 99;
   if ( v6 > 1 )
   {
-    CreateBlankPicture_12D8F5(98, 98, dword_192824);
+    CreateBlankPicture_12D8F5(98, 98, ((int)(intptr_t)dword_192824));
     CreateBlankPicture_12D8F5(98, 98, dword_19283C);
     combatUnits_192864[a1].unknown35 += a5;
     GetCombatUnitPicture_32B26(a1, 0, 0, 0);
     combatUnits_192864[a1].unknown35 -= a5;
-    sub_12E374((int16_t *)dword_192824, (int16_t *)dword_19283C, v6, v6);
+    sub_12E374(dword_192824, (int16_t *)dword_19283C, v6, v6);
     GetCombatUnitSize_49ED1(a1, v7, &v9);
-    FlicDrawCentered_C5CFF((int16_t)v8 + (int16_t)v7[0], (int16_t)a3 + v9, (int16_t *)dword_192824);   /* ADDF4: movsx eax, word ptr [var_C] (= ebx a3) */
+    FlicDrawCentered_C5CFF((int16_t)v8 + (int16_t)v7[0], (int16_t)a3 + v9, dword_192824);   /* ADDF4: movsx eax, word ptr [var_C] (= ebx a3) */
   }
   else
   {

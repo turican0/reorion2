@@ -450,7 +450,7 @@ LABEL_6:
   if ( a3 )
   {
     GetCombatUnitPicture_32B26(a3, 0, 0, 0);
-    CreateBlankPicture_12D8F5(98, 98, dword_192824);
+    CreateBlankPicture_12D8F5(98, 98, ((int)(intptr_t)dword_192824));
     v19 = combatUnits_192864[a3].unknown35 - 1;
     v20 = (int)(v19 - (__CFSHL__(HIDWORD(v19), 2) + 4 * HIDWORD(v19))) >> 2;
     if ( v20 <= 0 )
@@ -466,13 +466,13 @@ LABEL_45:
       v23 = 14;
     else
       v23 = 16;
-    AddPictureToBitmap_12F7E6(v23, 11, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+    AddPictureToBitmap_12F7E6(v23, 11, (int16_t *)dword_19283C, dword_192824);
     v24 = a3;
     v56 = combatUnits_192864[v24].unknown35;
     if ( combatUnits_192864[v24].unknown38 && combatUnits_192864[v24].unknown308 > 0 )
     {
-      sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-      sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
+      sub_12E64F(dword_192824, dword_192824, 1, 0);
+      sub_12E64F(dword_192824, dword_192824, 2, 0);
       v25 = ((int16_t)combatUnits_192864[v24].unknown39 + 19) / 10;
       if ( (int)v25 > 10 )
         v25 = 10;
@@ -482,20 +482,20 @@ LABEL_45:
         {
           if ( v25 > 2 )
           {
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 80, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 82, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 84, 0);
+            sub_12E64F(dword_192824, dword_192824, 1, 0);
+            sub_12E64F(dword_192824, dword_192824, 2, 0);
+            sub_12E64F(dword_192824, dword_192824, 80, 0);
+            sub_12E64F(dword_192824, dword_192824, 82, 0);
+            sub_12E64F(dword_192824, dword_192824, 84, 0);
             v27 = 0;
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 86, 0);
+            sub_12E64F(dword_192824, dword_192824, 86, 0);
             do
             {
               v46 = 313 * a3;
               v51 = 2 * v27;
               if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v51 + v46 + 41) < 31 )
               {
-                sub_12E0B2(dword_19283C, (int16_t *)dword_192824);
+                sub_12E0B2(dword_19283C, dword_192824);
                 sub_12EFBD(
                   0,
                   0,
@@ -515,7 +515,7 @@ LABEL_45:
                   sub_13719F(dword_19283C, 82, 1);
                 if ( combatUnits_192864[a3].unknown41[v27] <= 0 )
                   sub_13719F(dword_19283C, 80, 1);
-                AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+                AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, dword_192824);
               }
               ++v27;
             }
@@ -523,18 +523,18 @@ LABEL_45:
           }
           else
           {
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 81, 0);
+            sub_12E64F(dword_192824, dword_192824, 1, 0);
+            sub_12E64F(dword_192824, dword_192824, 2, 0);
+            sub_12E64F(dword_192824, dword_192824, 81, 0);
             v26 = 0;
-            sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 82, 0);
+            sub_12E64F(dword_192824, dword_192824, 82, 0);
             do
             {
               v53 = 313 * a3;
               v47 = 2 * v26;
               if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v47 + v53 + 41) < 11 )
               {
-                sub_12E0B2(dword_19283C, (int16_t *)dword_192824);
+                sub_12E0B2(dword_19283C, dword_192824);
                 sub_12EFBD(
                   0,
                   0,
@@ -550,7 +550,7 @@ LABEL_45:
                 sub_13719F(dword_19283C, 82, 1);
                 if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v47 + v53 + 41) <= 0 )
                   sub_13719F(dword_19283C, 81, 1);
-                AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+                AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, dword_192824);
               }
               ++v26;
             }
@@ -560,22 +560,22 @@ LABEL_45:
       }
       else if ( v25 <= 6 )
       {
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 80, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 81, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 83, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 84, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 85, 0);
+        sub_12E64F(dword_192824, dword_192824, 1, 0);
+        sub_12E64F(dword_192824, dword_192824, 2, 0);
+        sub_12E64F(dword_192824, dword_192824, 80, 0);
+        sub_12E64F(dword_192824, dword_192824, 81, 0);
+        sub_12E64F(dword_192824, dword_192824, 83, 0);
+        sub_12E64F(dword_192824, dword_192824, 84, 0);
+        sub_12E64F(dword_192824, dword_192824, 85, 0);
         v28 = 0;
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 86, 0);
+        sub_12E64F(dword_192824, dword_192824, 86, 0);
         do
         {
           v52 = 313 * a3;
           v55 = 2 * v28;
           if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v55 + v52 + 41) < 51 )
           {
-            sub_12E0B2(dword_19283C, (int16_t *)dword_192824);
+            sub_12E0B2(dword_19283C, dword_192824);
             sub_12EFBD(
               0,
               0,
@@ -599,7 +599,7 @@ LABEL_45:
               sub_13719F(dword_19283C, 81, 1);
             if ( combatUnits_192864[a3].unknown41[v28] <= 0 )
               sub_13719F(dword_19283C, 80, 1);
-            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, dword_192824);
           }
           ++v28;
         }
@@ -607,22 +607,22 @@ LABEL_45:
       }
       else if ( v25 <= 8 )
       {
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 80, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 81, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 82, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 83, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 84, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 85, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 86, 0);
+        sub_12E64F(dword_192824, dword_192824, 80, 0);
+        sub_12E64F(dword_192824, dword_192824, 81, 0);
+        sub_12E64F(dword_192824, dword_192824, 82, 0);
+        sub_12E64F(dword_192824, dword_192824, 83, 0);
+        sub_12E64F(dword_192824, dword_192824, 84, 0);
+        sub_12E64F(dword_192824, dword_192824, 85, 0);
+        sub_12E64F(dword_192824, dword_192824, 86, 0);
         v29 = 0;
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 87, 0);
+        sub_12E64F(dword_192824, dword_192824, 87, 0);
         do
         {
           v54 = 313 * a3;
           v50 = 2 * v29;
           if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v50 + v54 + 41) < 71 )
           {
-            sub_12E0B2(dword_19283C, (int16_t *)dword_192824);
+            sub_12E0B2(dword_19283C, dword_192824);
             sub_12EFBD(
               0,
               0,
@@ -650,7 +650,7 @@ LABEL_45:
               sub_13719F(dword_19283C, 81, 1);
             if ( combatUnits_192864[a3].unknown41[v29] <= 0 )
               sub_13719F(dword_19283C, 80, 1);
-            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, dword_192824);
           }
           ++v29;
         }
@@ -658,24 +658,24 @@ LABEL_45:
       }
       else if ( v25 <= 0xA )
       {
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 80, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 81, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 82, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 83, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 83, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 84, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 84, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 85, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 86, 0);
+        sub_12E64F(dword_192824, dword_192824, 80, 0);
+        sub_12E64F(dword_192824, dword_192824, 81, 0);
+        sub_12E64F(dword_192824, dword_192824, 82, 0);
+        sub_12E64F(dword_192824, dword_192824, 83, 0);
+        sub_12E64F(dword_192824, dword_192824, 83, 0);
+        sub_12E64F(dword_192824, dword_192824, 84, 0);
+        sub_12E64F(dword_192824, dword_192824, 84, 0);
+        sub_12E64F(dword_192824, dword_192824, 85, 0);
+        sub_12E64F(dword_192824, dword_192824, 86, 0);
         v30 = 0;
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 87, 0);
+        sub_12E64F(dword_192824, dword_192824, 87, 0);
         do
         {
           v48 = 313 * a3;
           v45 = 2 * v30;
           if ( *(int16_t *)((uint8_t*)combatUnits_192864 + v45 + v48 + 41) < 91 )
           {
-            sub_12E0B2(dword_19283C, (int16_t *)dword_192824);
+            sub_12E0B2(dword_19283C, dword_192824);
             sub_12EFBD(
               0,
               0,
@@ -703,7 +703,7 @@ LABEL_45:
               sub_13719F(dword_19283C, 81, 1);
             if ( combatUnits_192864[a3].unknown41[v30] <= 0 )
               sub_13719F(dword_19283C, 80, 1);
-            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+            AddPictureToBitmap_12F7E6(0, 0, (int16_t *)dword_19283C, dword_192824);
           }
           ++v30;
         }
@@ -727,11 +727,11 @@ LABEL_134:
         v35 = 14;
       else
         v35 = 16;
-      AddPictureToBitmap_12F7E6(v35, 11, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+      AddPictureToBitmap_12F7E6(v35, 11, (int16_t *)dword_19283C, dword_192824);
     }
-    sub_13719F(dword_192824, 1, 0);
-    sub_13719F(dword_192824, 2, 0);
-    FlicDraw_12A478(v39, v38, dword_192824);
+    sub_13719F(((int)(intptr_t)dword_192824), 1, 0);
+    sub_13719F(((int)(intptr_t)dword_192824), 2, 0);
+    FlicDraw_12A478(v39, v38, (type_flic_header *)dword_192824);
     result = 313 * a3;
     if ( *(int16_t *)((uint8_t*)combatUnits_192864 + result + 59) <= 0 )
     {
@@ -3243,7 +3243,7 @@ void ShipInfoScreen_31F25( int a1)
     v3 = GetPictureBufferSize_12DAA4(98, 98);
     dword_19283C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v3);
     v4 = GetPictureBufferSize_12DAA4(98, 98);
-    dword_192824 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
+    dword_192824 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
     v5 = LbxCacheLoad_127C27(aCombatLbx, 11, lbxCachePool_193174);
     RemapPicture_133C9C(v5, 11);
     byte_1A125C[0] = GetRemapColor_133DE1(0x84u);
@@ -4098,70 +4098,70 @@ int sub_33199( int a1, int a2)
 
   v3 = GetShipPictureOf_58678(word_199A30);
   DrawPictureToBitmap_12F578(dword_19283C, v3);
-  CreateBlankPicture_12D8F5(98, 98, dword_192824);
-  AddPictureToBitmap_12F7E6(16, 11, (int16_t *)dword_19283C, (int16_t *)dword_192824);
+  CreateBlankPicture_12D8F5(98, 98, ((int)(intptr_t)dword_192824));
+  AddPictureToBitmap_12F7E6(16, 11, (int16_t *)dword_19283C, dword_192824);
   if ( byte_199A38 )
   {
-    sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-    sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
+    sub_12E64F(dword_192824, dword_192824, 1, 0);
+    sub_12E64F(dword_192824, dword_192824, 2, 0);
     switch ( byte_199A38 )
     {
       case 1:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B546, 0);
+        sub_12E64F(dword_192824, dword_192824, 1, 0);
+        sub_12E64F(dword_192824, dword_192824, 2, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B546, 0);
         v4 = (uint8_t)byte_19B548;
         goto LABEL_8;
       case 2:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B545, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B546, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B547, 0);
+        sub_12E64F(dword_192824, dword_192824, 1, 0);
+        sub_12E64F(dword_192824, dword_192824, 2, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B545, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B546, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B547, 0);
         v4 = (uint8_t)byte_19B549;
         goto LABEL_8;
       case 3:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 2, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B544, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B545, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B547, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B548, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B549, 0);
+        sub_12E64F(dword_192824, dword_192824, 1, 0);
+        sub_12E64F(dword_192824, dword_192824, 2, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B544, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B545, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B547, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B548, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B549, 0);
         v4 = (uint8_t)byte_19B54A;
         goto LABEL_8;
       case 4:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, 1, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B544, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B545, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B546, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B547, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B548, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B549, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B54A, 0);
+        sub_12E64F(dword_192824, dword_192824, 1, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B544, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B545, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B546, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B547, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B548, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B549, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B54A, 0);
         v4 = (uint8_t)byte_19B54B;
         goto LABEL_8;
       case 5:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B544, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B545, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B546, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B546, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B547, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B548, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B548, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B549, 0);
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, (uint8_t)byte_19B54A, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B544, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B545, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B546, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B546, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B547, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B548, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B548, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B549, 0);
+        sub_12E64F(dword_192824, dword_192824, (uint8_t)byte_19B54A, 0);
         v4 = (uint8_t)byte_19B54B;
 LABEL_8:
-        sub_12E64F((int16_t *)dword_192824, (int16_t *)dword_192824, v4, 0);
+        sub_12E64F(dword_192824, dword_192824, v4, 0);
         break;
       default:
         break;
     }
-    sub_13719F(dword_192824, 1, 0);
-    sub_13719F(dword_192824, 2, 0);
+    sub_13719F(((int)(intptr_t)dword_192824), 1, 0);
+    sub_13719F(((int)(intptr_t)dword_192824), 2, 0);
   }
-  return FlicDraw_12A478(a1, a2, dword_192824);
+  return FlicDraw_12A478(a1, a2, (type_flic_header *)dword_192824);
 }
 
 

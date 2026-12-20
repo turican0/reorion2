@@ -5836,8 +5836,8 @@ LABEL_36:
   v54 = GetPictureBufferSize_12DAA4(98, 98);
   dword_19283C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v54);
   v55 = GetPictureBufferSize_12DAA4(98, 98);
-  dword_192824 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v55);
-  ServiceAudioTick_FE8BE(dword_192824, 0, 0, 0);
+  dword_192824 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v55);
+  ServiceAudioTick_FE8BE(((int)(intptr_t)dword_192824), 0, 0, 0);
   dword_18F4B0[0] = (int)LbxReloadNext_126B42(aCombatLbx_2, 14, mainPool_192ED4);
   dword_18F4B4 = (int)LbxReloadNext_126B42(aCombatLbx_2, 15, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_18F4B4, 0, 0, 0);

@@ -15612,6 +15612,7 @@ extern PoolMemType* dword_192EF4;
 extern uint8_t* dword_193068;
 extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
+extern int16_t* dword_192824;
 extern PoolMemType* mainPool_192ED4;
 extern type_leader* leaders_1930DC;
 extern type_mouse_region* mouseList_1B9204;
