@@ -402,6 +402,9 @@ typedef int64_t  __int64;
    ukazatel. Alokace portu lezi diky LARGEADDRESSAWARE:NO pod 4 GB, takze
    ulozeni ukazatele do 32bit pole je v poradku. */
 #define PORT_PTR32(type, addr) ((type)(uintptr_t)*(const unsigned int *)(addr))
+// a 32-bit address kept in a record field: to a pointer and back
+#define PORT_ADDR32(type, value) ((type)(uintptr_t)(uint32_t)(value))
+#define PORT_TO32(p) ((uint32_t)(uintptr_t)(p))
 #define BYTE5(x) (*((unsigned char*)&(x)+5))
 #define BYTE6(x) (*((unsigned char*)&(x)+6))
 #define BYTE7(x) (*((unsigned char*)&(x)+7))

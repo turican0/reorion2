@@ -1057,6 +1057,88 @@ typedef struct type_text_glyph {
     uint8_t unknown7;                // +7 character
 } type_text_glyph;                   // 8 B
 
+// Text formatter state (text.c). In the original these are one stack frame of
+// PrintWrappedTextAlt_103D53 (ebp-558h..ebp-1h), reached through dword_1ACF08 etc.
+typedef struct type_text_font {
+    uint8_t unknown0;                // +0 font
+    uint8_t unknown1;                // +1
+    uint8_t unknown2;                // +2 effect
+    uint8_t unknown3;                // +3
+    uint8_t unknown4;                // +4
+    uint16_t unknown5;               // +5
+    uint32_t unknown7;               // +7 font data (32-bit address)
+    uint16_t unknown11;              // +11
+} type_text_font;                    // 13 B
+
+typedef struct type_text_line {
+    uint16_t unknown0;               // +0
+    uint16_t unknown2;               // +2
+    uint16_t unknown4;               // +4
+    uint16_t unknown6;               // +6
+    uint16_t unknown8;               // +8
+    uint16_t unknown10;              // +10
+    int16_t unknown12;               // +12 glyph count
+    uint16_t unknown14;              // +14
+    uint16_t unknown16;              // +16
+    uint16_t unknown18;              // +18
+    uint16_t unknown20;              // +20
+    uint16_t unknown22;              // +22
+    uint8_t unknown24;               // +24
+    uint8_t unknown25;               // +25
+    type_text_font font;             // +26
+} type_text_line;                    // 39 B
+
+typedef struct type_text_save {      // line state saved at a possible break
+    uint32_t unknown0;               // +0 text position (32-bit address)
+    uint16_t unknown4;               // +4
+    uint16_t unknown6;               // +6
+    uint16_t unknown8;               // +8
+    uint16_t unknown10;              // +10
+    uint16_t unknown12;              // +12
+    uint16_t unknown14;              // +14
+    uint16_t unknown16;              // +16
+    uint16_t unknown18;              // +18
+    uint8_t unknown20;               // +20
+    uint8_t unknown21;               // +21
+    type_text_font font;             // +22
+} type_text_save;                    // 35 B
+
+typedef struct type_text_fmt {
+    uint16_t unknown0;               // +0
+    uint32_t unknown2;               // +2 text position (32-bit address)
+    int16_t unknown6;                // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+    uint16_t unknown12;              // +12
+    int16_t unknown14;               // +14
+    uint32_t unknown16;              // +16 destination bitmap (32-bit address)
+    uint8_t unknown20;               // +20
+    uint16_t unknown21;              // +21
+    uint16_t unknown23;              // +23
+    uint16_t unknown25;              // +25
+    uint8_t unknown27[2];            // +27
+    uint16_t unknown29;              // +29
+    uint16_t unknown31;              // +31
+    uint16_t unknown33;              // +33
+    uint16_t unknown35;              // +35
+    uint16_t unknown37;              // +37
+    uint8_t unknown39;               // +39
+    uint8_t unknown40;               // +40
+    uint16_t unknown41;              // +41
+    uint32_t unknown43[9];           // +43 text position stack, top = +41
+    uint32_t unknown79;              // +79
+    uint32_t unknown83;              // +83
+    uint32_t unknown87;              // +87
+} type_text_fmt;                     // 91 B
+
+typedef struct type_text_frame {     // the locals of PrintWrappedTextAlt_103D53
+    type_text_line line;             // +0 (v15 + v16)
+    type_text_save save;             // +39 (v17)
+    type_text_glyph glyphs[150];     // +74 (v18)
+    uint8_t unknown1274[2];          // +1274
+    type_text_fmt fmt;               // +1276 (v19..v38)
+} type_text_frame;                   // 1367 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -1104,3 +1186,8 @@ typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1]
 typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];
 typedef char type_field_size_check[(sizeof(type_field) == 55) ? 1 : -1];
 typedef char type_text_glyph_size_check[(sizeof(type_text_glyph) == 8) ? 1 : -1];
+typedef char type_text_font_size_check[(sizeof(type_text_font) == 13) ? 1 : -1];
+typedef char type_text_line_size_check[(sizeof(type_text_line) == 39) ? 1 : -1];
+typedef char type_text_save_size_check[(sizeof(type_text_save) == 35) ? 1 : -1];
+typedef char type_text_fmt_size_check[(sizeof(type_text_fmt) == 91) ? 1 : -1];
+typedef char type_text_frame_size_check[(sizeof(type_text_frame) == 1367) ? 1 : -1];

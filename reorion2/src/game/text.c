@@ -1089,38 +1089,6 @@ int16_t sub_103D0C()
 }
 
 
-/* PORT (vlna 96): v19..v38 tvori v ORIGINALE SOUVISLY BLOK na zasobniku
-   (ebp-5Ch az ebp-5h, 91 bajtu), na ktery ukazuje `fmtTextState_1ACF14` a ze ktereho
-   pak desitky funkci ctou A PISOU pres bajtove offsety - vcetne offsetu 21, 25
-   a 43, ktere IDA vubec nepojmenovala. Nejdulezitejsi je offset +2: tam lezi
-   UKAZATEL NA RETEZEC (`v20 = a4`), ktery `LayoutFormattedText_103F5D` dereferencuje.
-   V portu to byly samostatne lokalky s rozlozenim podle prekladace, takze
-   `*(_DWORD *)(fmtTextState_1ACF14 + 2)` cetlo smeti - zmereno padem na cteni z
-   0xFFFFFFFFF2400000 v `LayoutFormattedText_103F5D` (zasobnik DrawSelectedColonyInfo_C3B3C -> sub_1031AA ->
-   PrintFittedText_102FD8 -> MeasureTextHeightAlt_103CAF -> PrintWrappedTextAlt_103D53 -> LayoutFormattedText_103F5D). Zapisy na offsety
-   25 a 29 navic prepisovaly sousedni lokalky.
-   Offsety odpovidaji IDA komentarum `[ebp-XXh]` u puvodnich deklaraci. */
-#define CTX103D53_SIZE 91
-#define v19 (*(uint16_t *)(ctx103D53 +  0))
-#define v20 (*(uint32_t *)(ctx103D53 +  2))   /* ukazatel na retezec */
-#define v21 (*(uint16_t *)(ctx103D53 +  6))
-#define v22 (*(int16_t  *)(ctx103D53 +  8))
-#define v23 (*(uint16_t *)(ctx103D53 + 10))
-#define v24 (*(int16_t  *)(ctx103D53 + 12))
-#define v25 (*(int16_t  *)(ctx103D53 + 14))
-#define v26 (*(int32_t  *)(ctx103D53 + 16))
-#define v27 (*(char     *)(ctx103D53 + 20))
-#define v28 (*(int16_t  *)(ctx103D53 + 29))
-#define v29 (*(int16_t  *)(ctx103D53 + 31))
-#define v30 (*(int16_t  *)(ctx103D53 + 33))
-#define v31 (*(int16_t  *)(ctx103D53 + 35))
-#define v32 (*(int16_t  *)(ctx103D53 + 37))
-#define v33 (*(char     *)(ctx103D53 + 39))
-#define v34 (*(char     *)(ctx103D53 + 40))
-#define v35 (*(int16_t  *)(ctx103D53 + 41))
-#define v36 (*(uint32_t *)(ctx103D53 + 79))
-#define v37 (*(uint32_t *)(ctx103D53 + 83))
-#define v38 (*(uint32_t *)(ctx103D53 + 87))
 //----- (00103D53) --------------------------------------------------------
 
 
@@ -1128,68 +1096,64 @@ int PrintWrappedTextAlt_103D53( unsigned int a1, unsigned int a2, int a3, int a4
 {
   int result; // eax
   char v8; // dl
-  uint8_t *v9; // eax
+  type_text_font *v9; // eax
   char v10; // al
-  _WORD *v11; // eax
+  type_text_fmt *v11; // eax
   char v12; // al
   int16_t v13; // dx
   _BYTE v14[9052]; // [esp+0h] [ebp-28B4h] BYREF
-  _BYTE v15[26]; // [esp+235Ch] [ebp-558h] BYREF
-  _BYTE v16[13]; // [esp+2376h] [ebp-53Eh] BYREF
-  /* vlna 96: `dword_1ACF0C` ukazuje sem a jine funkce ctou az offset 21;
-     v IDA je to jednobajtova lokalka, ale dalsi symbol (v18) je az o 35 B
-     dal (ebp-531h -> ebp-50Eh), takze je to 35bajtovy blok. */
-  _BYTE v17[35]; // [esp+2383h] [ebp-531h] BYREF
-  _BYTE v18[1202]; // [esp+23A6h] [ebp-50Eh] BYREF
-  _BYTE ctx103D53[CTX103D53_SIZE]; // vlna 96: v19..v38 jako souvisly blok
+  /* PORT: v15..v38 of the original are one block (ebp-558h..ebp-1h) that the
+     formatter functions reach through dword_1ACF08 / 1ACF00 / 1ACF0C / 1ACEFC /
+     fmtTextState_1ACF14 by offsets, also across the IDA variables. */
+  type_text_frame frame;
 
   if ( a3 < 10 || a3 > 640 || a1 >= 0x280u || a2 >= 0x1E0u || !a4 )
     return a4;
-  v24 = 479;
-  v30 = 0;
-  v31 = 0;
-  v32 = 0;
-  v34 = 1;
-  v35 = 0;
-  v37 = (uint32_t)(uintptr_t)&word_1838F7;
-  v38 = (uint32_t)(uintptr_t)&word_1ACF18;
-  v16[1] = 0;
-  v19 = a2;
-  v20 = a4;
-  v21 = a1;
-  v23 = a2;
-  v25 = a3;
-  fmtTextState_1ACF14 = (intptr_t)ctx103D53;
-  dword_1ACF08 = (intptr_t)v15;
-  v22 = a3 + a1 - 1;
-  dword_1ACF00 = (intptr_t)v16;
-  v26 = a6;
-  v27 = a7;
-  dword_1ACEFC = (type_text_glyph *)v18;
-  v33 = a5;
-  dword_1ACF04 = (type_text_glyph *)v18;
-  v36 = (uint32_t)(uintptr_t)v15;
-  v16[0] = BYTE2(fontIndex_1B61E4);
-  dword_1ACF0C = (intptr_t)v17;
-  v16[2] = fontEffect_1B3E86;
+  frame.fmt.unknown12 = 479;
+  frame.fmt.unknown33 = 0;
+  frame.fmt.unknown35 = 0;
+  frame.fmt.unknown37 = 0;
+  frame.fmt.unknown40 = 1;
+  frame.fmt.unknown41 = 0;
+  frame.fmt.unknown83 = (uint32_t)(uintptr_t)&word_1838F7;
+  frame.fmt.unknown87 = (uint32_t)(uintptr_t)&word_1ACF18;
+  frame.line.font.unknown1 = 0;
+  frame.fmt.unknown0 = a2;
+  frame.fmt.unknown2 = a4;
+  frame.fmt.unknown6 = a1;
+  frame.fmt.unknown10 = a2;
+  frame.fmt.unknown14 = a3;
+  fmtTextState_1ACF14 = &frame.fmt;
+  dword_1ACF08 = &frame.line;
+  frame.fmt.unknown8 = a3 + a1 - 1;
+  dword_1ACF00 = &frame.line.font;
+  frame.fmt.unknown16 = a6;
+  frame.fmt.unknown20 = a7;
+  dword_1ACEFC = frame.glyphs;
+  frame.fmt.unknown39 = a5;
+  dword_1ACF04 = frame.glyphs;
+  frame.fmt.unknown79 = (uint32_t)(uintptr_t)&frame.line;
+  frame.line.font.unknown0 = BYTE2(fontIndex_1B61E4);
+  dword_1ACF0C = &frame.save;
+  frame.line.font.unknown2 = fontEffect_1B3E86;
   v8 = sub_1067F0();
-  v9 = (uint8_t *)dword_1ACF00;
-  *(_BYTE *)(dword_1ACF00 + 4) = v8;
-  *(_WORD *)(v9 + 5) = word_1B43A8[*v9];
-  *(_WORD *)(fmtTextState_1ACF14 + 29) = *(_WORD *)(v9 + 5) + word_1B43C8[*v9];
-  *(_WORD *)(dword_1ACF08 + 22) = word_1B43B8[*v9];
-  *(_DWORD *)(v9 + 7) = &byte_1B43D8[256 * *v9];
+  v9 = dword_1ACF00;
+  dword_1ACF00->unknown4 = v8;
+  v9->unknown5 = word_1B43A8[v9->unknown0];
+  fmtTextState_1ACF14->unknown29 = v9->unknown5 + word_1B43C8[v9->unknown0];
+  dword_1ACF08->unknown22 = word_1B43B8[v9->unknown0];
+  v9->unknown7 = (uint32_t)(uintptr_t)&byte_1B43D8[256 * v9->unknown0];
   sub_1049DB();
-  v29 = v28;
-  *(_WORD *)(fmtTextState_1ACF14 + 25) = 480 - *(_WORD *)(dword_1ACF00 + 5);
+  frame.fmt.unknown31 = frame.fmt.unknown29;
+  fmtTextState_1ACF14->unknown25 = 480 - dword_1ACF00->unknown5;
   while ( 1 )
   {
     v10 = sub_106AF3();   /* vlna 129: asm `call sub_106AF3 / test al, al` na 00103EC9 - navratova hodnota je podminka smycky */
     if ( v10 )
       break;
-    v11 = (_WORD *)fmtTextState_1ACF14;
-    ++*(_WORD *)fmtTextState_1ACF14;
-    if ( *v11 > *(_WORD *)((char *)v11 + 25) )
+    v11 = fmtTextState_1ACF14;
+    ++fmtTextState_1ACF14->unknown0;
+    if ( v11->unknown0 > v11->unknown25 )
     {
       v12 = 0;
       goto LABEL_12;
@@ -1201,70 +1165,47 @@ LABEL_12:
     return 0;
   word_1ACF1C = 0;
   word_1ACF1E = 0;
-  word_1ACF18 = *(_WORD *)(fmtTextState_1ACF14 + 6);
+  word_1ACF18 = fmtTextState_1ACF14->unknown6;
   v13 = HIWORD(fontIndex_1B61E4);
-  word_1ACF1A = *(_WORD *)(fmtTextState_1ACF14 + 10);
+  word_1ACF1A = fmtTextState_1ACF14->unknown10;
   qmemcpy(v14, byte_1B3E7C, sizeof(v14));
   LayoutFormattedText_103F5D((int)byte_1B61D8);
-  result = v20;
+  result = frame.fmt.unknown2;
   HIWORD(fontIndex_1B61E4) = v13;
   qmemcpy(byte_1B3E7C, v14, 0x235Cu);
   return result;
 }
-/* vlna 96: makra plati jen pro PrintWrappedTextAlt_103D53 - jinde v souboru jsou v19..v38
-   uplne jine lokalky. */
-#undef CTX103D53_SIZE
-#undef v19
-#undef v20
-#undef v21
-#undef v22
-#undef v23
-#undef v24
-#undef v25
-#undef v26
-#undef v27
-#undef v28
-#undef v29
-#undef v30
-#undef v31
-#undef v32
-#undef v33
-#undef v34
-#undef v35
-#undef v36
-#undef v37
-#undef v38
 
 
 //----- (00103F5D) --------------------------------------------------------
 int LayoutFormattedText_103F5D(int a1)
 {
   char v1; // cl
-  int v2; // eax
+  type_text_line *v2; // eax
   int v3; // edx
   char v4; // al
   int16_t v5; // bx
   int16_t v6; // bx
-  _WORD *v7; // eax
+  type_text_line *v7; // eax
   int16_t v8; // bx
   char v9; // al
-  int16_t *v10; // eax
+  type_text_line *v10; // eax
   int16_t v11; // bx
-  int v12; // edx
+  type_text_line *v12; // edx
 
   v1 = 0;
   dword_1ACF10 = dword_1ACEFC;
   do
   {
     v2 = dword_1ACF08;
-    *(_BYTE *)(dword_1ACF08 + 24) = 0;
-    *(_BYTE *)(v2 + 25) = 1;
-    *(_WORD *)(v2 + 18) = 0;
-    *(_WORD *)(v2 + 10) = *(_WORD *)v2;
+    dword_1ACF08->unknown24 = 0;
+    v2->unknown25 = 1;
+    v2->unknown18 = 0;
+    v2->unknown10 = v2->unknown0;
     sub_104292(0);
     do
     {
-      v3 = *(_DWORD *)(fmtTextState_1ACF14 + 2);
+      v3 = fmtTextState_1ACF14->unknown2;
       LOBYTE(v3) = *(_BYTE *)v3;
       if ( (uint8_t)v3 < 0x20u )
         goto LABEL_30;
@@ -1284,21 +1225,21 @@ int LayoutFormattedText_103F5D(int a1)
       }
 LABEL_12:
       if ( (_BYTE)v3 == 32 )
-        v5 = *(_WORD *)(dword_1ACF00 + 11) + *(_WORD *)dword_1ACF08;
+        v5 = dword_1ACF00->unknown11 + dword_1ACF08->unknown0;
       else
-        v5 = *(_WORD *)dword_1ACF08 + *(uint8_t *)((uint8_t)v3 + *(_DWORD *)(dword_1ACF00 + 7));
+        v5 = dword_1ACF08->unknown0 + PORT_ADDR32(uint8_t *, dword_1ACF00->unknown7)[(uint8_t)v3];
       v6 = v5 - 1;
-      if ( *(int16_t *)(dword_1ACF08 + 12) < 150
-        && (v6 <= *(int16_t *)(dword_1ACF08 + 4) || *(_BYTE *)(dword_1ACF08 + 25)) )
+      if ( dword_1ACF08->unknown12 < 150
+        && (v6 <= (int16_t)dword_1ACF08->unknown4 || dword_1ACF08->unknown25) )
       {
-        *(_WORD *)(dword_1ACF08 + 10) = v6;
+        dword_1ACF08->unknown10 = v6;
         sub_104141(v3);
-        v7 = (_WORD *)dword_1ACF08;
-        LOWORD(a1) = *(_WORD *)dword_1ACF08;
-        v8 = *(_WORD *)(dword_1ACF08 + 22) + v6;
-        *(_BYTE *)(dword_1ACF08 + 25) = 0;
-        v7[9] = a1;
-        *v7 = v8 + 1;
+        v7 = dword_1ACF08;
+        LOWORD(a1) = dword_1ACF08->unknown0;
+        v8 = dword_1ACF08->unknown22 + v6;
+        dword_1ACF08->unknown25 = 0;
+        v7->unknown18 = a1;
+        v7->unknown0 = v8 + 1;
         if ( word_1ACF76 == 3 && (IsTable[(uint8_t)(v3 + 1)] & 0xC0) != 0 )
           word_1ACF76 = 0;
       }
@@ -1307,23 +1248,23 @@ LABEL_12:
         if ( (_BYTE)v3 != 32 && (_BYTE)v3 != 9 )
         {
           v9 = sub_1041BB();   /* wave 179: asm test al, al */
-          if ( v9 && *(_BYTE *)(dword_1ACF0C + 20) )
+          if ( v9 && dword_1ACF0C->unknown20 )
             dword_1ACF10->unknown7 = 45;
-          --*(_DWORD *)(fmtTextState_1ACF14 + 2);
+          --fmtTextState_1ACF14->unknown2;
         }
-        v10 = (int16_t *)dword_1ACF08;
-        v11 = *(_WORD *)(dword_1ACF08 + 6);
-        if ( v11 <= *(int16_t *)dword_1ACF08 )
+        v10 = dword_1ACF08;
+        v11 = dword_1ACF08->unknown6;
+        if ( v11 <= (int16_t)dword_1ACF08->unknown0 )
         {
           LOBYTE(v3) = 13;
         }
         else
         {
-          *(_WORD *)(dword_1ACF08 + 6) = 0;
-          *v10 = v11;
-          v10[5] = v11;
-          v10[1] = v11;
-          v10[2] = v10[4];
+          dword_1ACF08->unknown6 = 0;
+          v10->unknown0 = v11;
+          v10->unknown10 = v11;
+          v10->unknown2 = v11;
+          v10->unknown4 = (int16_t)v10->unknown8;
         }
       }
 LABEL_30:
@@ -1338,9 +1279,9 @@ LABEL_30:
            Tim tuhla cela obrazovka COLONIES, jakmile na ni byl radek. */
         v1 = HandleTextFormatCode_1043B0((uint8_t)v3, v3, v1, a1);
       v12 = dword_1ACF08;
-      ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+      ++fmtTextState_1ACF14->unknown2;
     }
-    while ( !*(_BYTE *)(v12 + 24) && !v1 );
+    while ( !v12->unknown24 && !v1 );
   }
   while ( !v1 );
   return sub_138CEE(word_1ACF18, word_1ACF1A, word_1ACF1C, word_1ACF1E);
@@ -1351,30 +1292,30 @@ LABEL_30:
 int sub_104141( int a1)
 {
   type_text_glyph *v2; // eax
-  _WORD *v3; // edx
-  _BYTE *v4; // edx
+  type_text_fmt *v3; // edx
+  type_text_font *v4; // edx
   int result; // eax
 
   a1 = (uint8_t)a1;   /* wave 179: asm 0x104144 mov cl, al - only the character */
   v2 = dword_1ACF10;
-  v3 = (_WORD *)fmtTextState_1ACF14;
+  v3 = fmtTextState_1ACF14;
   dword_1ACF10->unknown7 = a1;
-  v2->unknown2 = *v3;
-  v4 = (_BYTE *)dword_1ACF00;
-  v2->unknown0 = *(_WORD *)dword_1ACF08 - *(_WORD *)(dword_1ACF08 + 18);
-  v2->unknown5 = v4[4] | v4[2];
-  v2->unknown4 = *v4;
-  v2->unknown6 = v4[3];
-  if ( v4[1] )
+  v2->unknown2 = v3->unknown0;
+  v4 = dword_1ACF00;
+  v2->unknown0 = dword_1ACF08->unknown0 - dword_1ACF08->unknown18;
+  v2->unknown5 = v4->unknown4 | v4->unknown2;
+  v2->unknown4 = v4->unknown0;
+  v2->unknown6 = v4->unknown3;
+  if ( v4->unknown1 )
     v2->unknown4 |= 0x80u;
   ++dword_1ACF10;
   if ( a1 == 32 )
   {
     sub_104292(32);
-    ++*(_WORD *)(dword_1ACF08 + 14);
+    ++dword_1ACF08->unknown14;
   }
-  result = dword_1ACF08;
-  ++*(_WORD *)(dword_1ACF08 + 12);
+  result = (int)(intptr_t)dword_1ACF08;
+  ++dword_1ACF08->unknown12;
   return result;
 }
 
@@ -1383,37 +1324,34 @@ int sub_104141( int a1)
 /* wave 179: returns AL - 1 = saved word break restored, 0 = none. */
 char sub_1041BB()
 {
-  int v0; // eax
-  int v1; // ebx
-  int v2; // edx
+  type_text_save *v0; // eax
+  type_text_fmt *v1; // ebx
+  type_text_line *v2; // edx
 
   v0 = dword_1ACF0C;
-  if ( *(_BYTE *)(dword_1ACF0C + 21) )
+  if ( dword_1ACF0C->unknown21 )
   {
     v1 = fmtTextState_1ACF14;
-    *(_DWORD *)(fmtTextState_1ACF14 + 2) = *(_DWORD *)dword_1ACF0C;
+    fmtTextState_1ACF14->unknown2 = dword_1ACF0C->unknown0;
     v2 = dword_1ACF08;
-    *(_WORD *)dword_1ACF08 = *(_WORD *)(v0 + 4);
-    *(_WORD *)(v2 + 10) = *(_WORD *)(v0 + 6);
-    word_1ACF76 = *(_WORD *)(v0 + 8);
-    *(_WORD *)(v1 + 41) = *(_WORD *)(v0 + 14);
-    *(_WORD *)(v2 + 16) = *(_WORD *)(v0 + 10);
-    *(_WORD *)(v2 + 22) = *(_WORD *)(v0 + 12);
-    *(_WORD *)(v2 + 12) = *(_WORD *)(v0 + 16);
-    *(_WORD *)(v2 + 14) = *(_WORD *)(v0 + 18);
-    *(_DWORD *)(v2 + 26) = *(_DWORD *)(v0 + 22);
-    *(_DWORD *)(v2 + 30) = *(_DWORD *)(v0 + 26);
-    *(_DWORD *)(v2 + 34) = *(_DWORD *)(v0 + 30);
-    *(_BYTE *)(v2 + 38) = *(_BYTE *)(v0 + 34);
-    if ( *(_BYTE *)(v0 + 20) && dword_1ACEFC + *(int16_t *)(v2 + 12) - 1 == dword_1ACF10 )
+    dword_1ACF08->unknown0 = v0->unknown4;
+    v2->unknown10 = v0->unknown6;
+    word_1ACF76 = v0->unknown8;
+    v1->unknown41 = v0->unknown14;
+    v2->unknown16 = v0->unknown10;
+    v2->unknown22 = v0->unknown12;
+    v2->unknown12 = v0->unknown16;
+    v2->unknown14 = v0->unknown18;
+    v2->font = v0->font;
+    if ( v0->unknown20 && dword_1ACEFC + v2->unknown12 - 1 == dword_1ACF10 )
     {
       sub_104141(45);
       --dword_1ACF10;
-      --*(_WORD *)(dword_1ACF08 + 12);
+      --dword_1ACF08->unknown12;
     }
     else
     {
-      dword_1ACF10 = dword_1ACEFC + *(int16_t *)(dword_1ACF08 + 12) - 1;
+      dword_1ACF10 = dword_1ACEFC + dword_1ACF08->unknown12 - 1;
     }
     return 1;   /* wave 179: asm 0x104284 mov al, 1 */
   }
@@ -1425,53 +1363,52 @@ char sub_1041BB()
 int sub_104292( int a1)
 {
   int result; // eax
-  int v3; // ebx
-  int v4; // edx
+  type_text_fmt *v3; // ebx
+  type_text_line *v4; // edx
   int16_t v5; // [esp+0h] [ebp-4h]
+  type_text_save *v6; // eax
 
   a1 = (uint8_t)a1;   /* wave 179: asm 0x10429B mov cl, al - only the character */
-  result = dword_1ACF08;
-  if ( !*(_BYTE *)(dword_1ACF08 + 25) && a1 )
+  result = (int)(intptr_t)dword_1ACF08;   /* eax */
+  if ( !dword_1ACF08->unknown25 && a1 )
   {
-    *(_BYTE *)(dword_1ACF0C + 21) = 1;
+    dword_1ACF0C->unknown21 = 1;
     if ( a1 != 8
-      || (v5 = *(uint8_t *)(*(_DWORD *)(dword_1ACF00 + 7) + 45) + *(_WORD *)result,
-          v5 <= *(int16_t *)(result + 4)) )
+      || (v5 = PORT_ADDR32(uint8_t *, dword_1ACF00->unknown7)[45] + dword_1ACF08->unknown0,
+          v5 <= (int16_t)dword_1ACF08->unknown4) )
     {
       v3 = fmtTextState_1ACF14;
-      result = dword_1ACF0C;
-      *(_DWORD *)dword_1ACF0C = *(_DWORD *)(fmtTextState_1ACF14 + 2) + 1;
+      v6 = dword_1ACF0C;
+      result = (int)(intptr_t)v6;
+      v6->unknown0 = fmtTextState_1ACF14->unknown2 + 1;
       v4 = dword_1ACF08;
-      *(_WORD *)(result + 4) = *(_WORD *)dword_1ACF08;
-      *(_WORD *)(result + 6) = *(_WORD *)(v4 + 10);
-      *(_WORD *)(result + 8) = word_1ACF76;
-      *(_WORD *)(result + 10) = *(_WORD *)(v4 + 16);
-      *(_WORD *)(result + 12) = *(_WORD *)(v4 + 22);
-      *(_WORD *)(result + 14) = *(_WORD *)(v3 + 41);
-      *(_WORD *)(result + 16) = *(_WORD *)(v4 + 12);
-      *(_WORD *)(result + 18) = *(_WORD *)(v4 + 14);
-      *(_DWORD *)(result + 22) = *(_DWORD *)(v4 + 26);
-      *(_DWORD *)(result + 26) = *(_DWORD *)(v4 + 30);
-      *(_DWORD *)(result + 30) = *(_DWORD *)(v4 + 34);
-      *(_BYTE *)(result + 34) = *(_BYTE *)(v4 + 38);
-      *(_BYTE *)(result + 20) = 0;
+      v6->unknown4 = dword_1ACF08->unknown0;
+      v6->unknown6 = v4->unknown10;
+      v6->unknown8 = word_1ACF76;
+      v6->unknown10 = v4->unknown16;
+      v6->unknown12 = v4->unknown22;
+      v6->unknown14 = v3->unknown41;
+      v6->unknown16 = v4->unknown12;
+      v6->unknown18 = v4->unknown14;
+      v6->font = v4->font;
+      v6->unknown20 = 0;
       if ( a1 == 8 )
       {
-        *(_BYTE *)(result + 20) = 1;
-        ++*(_WORD *)(result + 16);
-        *(_WORD *)(result + 4) = v5;
-        *(_WORD *)(result + 6) = v5;
+        v6->unknown20 = 1;
+        ++v6->unknown16;
+        v6->unknown4 = v5;
+        v6->unknown6 = v5;
       }
       else if ( a1 == 32 )
       {
-        *(_WORD *)(result + 6) -= *(_WORD *)(v4 + 22) + *(uint8_t *)(*(_DWORD *)(dword_1ACF00 + 7) + 32);
+        v6->unknown6 -= v4->unknown22 + PORT_ADDR32(uint8_t *, dword_1ACF00->unknown7)[32];
       }
     }
   }
   else
   {
-    result = dword_1ACF0C;
-    *(_BYTE *)(dword_1ACF0C + 21) = 0;
+    result = (int)(intptr_t)dword_1ACF0C;
+    dword_1ACF0C->unknown21 = 0;
   }
   return result;
 }
@@ -1480,21 +1417,20 @@ int sub_104292( int a1)
 //----- (001043B0) --------------------------------------------------------
 char HandleTextFormatCode_1043B0( unsigned int a1, int a2, int a3, int a4)
 {
-  int v4; // eax
+  type_text_fmt *v4; // eax
   _BYTE *v5; // edx
   _BYTE *v6; // edx
   _BOOL1 v7; // zf
-  int v8; // eax
   char v9; // dh
   uint16_t i; // bx
   int16_t v11; // cx
-  int v12; // eax
+  type_text_fmt *v12; // eax
   _BYTE *v13; // edx
-  int v14; // eax
-  int v15; // eax
+  type_text_fmt *v14; // eax
+  type_text_fmt *v15; // eax
   char v16; // dh
   int16_t v17; // bx
-  _WORD *v18; // eax
+  type_text_line *v18; // eax
   char *v19; // edx
   char v20; // bl
 
@@ -1508,33 +1444,33 @@ char HandleTextFormatCode_1043B0( unsigned int a1, int a2, int a3, int a4)
         goto LABEL_53;
       case 0x18u:
         sub_105089(a2, a3, a4);
-        --*(_DWORD *)(fmtTextState_1ACF14 + 2);
+        --fmtTextState_1ACF14->unknown2;
         return a2;
       case 0x19u:
         sub_104C2C();
         return a2;
       case 0x1Au:
         v15 = fmtTextState_1ACF14;
-        ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-        v16 = *(_BYTE *)(intptr_t)*(uint32_t *)(v15 + 2) - 48;
-        if ( *(int16_t *)(dword_1ACF08 + 12) > 0 )
+        ++fmtTextState_1ACF14->unknown2;
+        v16 = *(_BYTE *)(intptr_t)v15->unknown2 - 48;
+        if ( dword_1ACF08->unknown12 > 0 )
         {
-          v17 = *(_WORD *)(dword_1ACF08 + 4);
-          *(_WORD *)(dword_1ACF08 + 4) = *(_WORD *)dword_1ACF08;
+          v17 = dword_1ACF08->unknown4;
+          dword_1ACF08->unknown4 = dword_1ACF08->unknown0;
           sub_10478C();
-          v18 = (_WORD *)dword_1ACF08;
-          *(_WORD *)(dword_1ACF08 + 4) = v17;
-          *(_WORD *)(fmtTextState_1ACF14 + 21) = *v18;
+          v18 = dword_1ACF08;
+          dword_1ACF08->unknown4 = v17;
+          fmtTextState_1ACF14->unknown21 = v18->unknown0;
           sub_10683F();
           dword_1ACF10 = dword_1ACEFC;
-          *(_BYTE *)(dword_1ACF08 + 24) = 0;
+          dword_1ACF08->unknown24 = 0;
         }
-        *(_BYTE *)(fmtTextState_1ACF14 + 39) = v16;
+        fmtTextState_1ACF14->unknown39 = v16;
         return a2;
       case 0x1Bu:
         v14 = fmtTextState_1ACF14;
-        ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-        *(_BYTE *)(dword_1ACF00 + 4) = 32 * (*(_BYTE *)(intptr_t)*(uint32_t *)(v14 + 2) - 48);
+        ++fmtTextState_1ACF14->unknown2;
+        dword_1ACF00->unknown4 = 32 * (*(_BYTE *)(intptr_t)v14->unknown2 - 48);
         return a2;
       case 0x1Cu:
         sub_104BD7();
@@ -1544,9 +1480,9 @@ char HandleTextFormatCode_1043B0( unsigned int a1, int a2, int a3, int a4)
         return a2;
       case 0x1Fu:
 LABEL_53:
-        v19 = (char *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+        v19 = (char *)(intptr_t)fmtTextState_1ACF14->unknown2;
         v20 = *v19;
-        *(_DWORD *)(fmtTextState_1ACF14 + 2) = v19 + 1;
+        fmtTextState_1ACF14->unknown2 = PORT_TO32(v19 + 1);
         if ( v20 == 76 )
         {
           if ( byte_1ACF74 )
@@ -1568,18 +1504,17 @@ LABEL_53:
     {
       if ( a1 )
         return a2;
-      v8 = fmtTextState_1ACF14;
       word_1ACF76 = 0;
-      if ( *(int16_t *)(fmtTextState_1ACF14 + 41) <= 0 )
+      if ( (int16_t)fmtTextState_1ACF14->unknown41 <= 0 )
       {
         v9 = 0;
       }
       else
       {
-        --*(_WORD *)(fmtTextState_1ACF14 + 41);
-        *(_DWORD *)(v8 + 2) = *(_DWORD *)(v8 + 4 * *(int16_t *)(v8 + 41) + 43);
+        --fmtTextState_1ACF14->unknown41;
+        fmtTextState_1ACF14->unknown2 = fmtTextState_1ACF14->unknown43[(int16_t)fmtTextState_1ACF14->unknown41];
         v9 = 1;
-        --*(_DWORD *)(v8 + 2);
+        --fmtTextState_1ACF14->unknown2;
       }
       if ( v9 )
         return a2;
@@ -1593,7 +1528,7 @@ LABEL_53:
         return a2;
       }
       sub_105533();
-      if ( *(_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2) )
+      if ( *(_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2 )
         return a2;
     }
 LABEL_29:
@@ -1604,26 +1539,26 @@ LABEL_29:
   {
     if ( a1 < 0xBu )
     {
-      *(_BYTE *)(fmtTextState_1ACF14 + 40) = 1;
+      fmtTextState_1ACF14->unknown40 = 1;
     }
     else
     {
       if ( a1 <= 0xBu )
       {
 LABEL_16:
-        if ( sub_10494E(*(_WORD *)(fmtTextState_1ACF14 + 29)) )
+        if ( sub_10494E(fmtTextState_1ACF14->unknown29) )
           return a2;
         v4 = fmtTextState_1ACF14;
-        if ( !*(_WORD *)(fmtTextState_1ACF14 + 41) )
+        if ( !fmtTextState_1ACF14->unknown41 )
           goto LABEL_20;
-        v5 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 43);
-        *(_WORD *)(fmtTextState_1ACF14 + 41) = 0;
+        v5 = PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown43[0]);
+        fmtTextState_1ACF14->unknown41 = 0;
         while ( 1 )
         {
-          *(_DWORD *)(v4 + 2) = v5;
+          v4->unknown2 = PORT_TO32(v5);
 LABEL_20:
           v4 = fmtTextState_1ACF14;
-          v6 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+          v6 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
           v7 = *v6 == 0;
           if ( !*v6 )
             break;
@@ -1636,20 +1571,20 @@ LABEL_20:
         sub_10478C();
         dword_1ACF10 = dword_1ACEFC;
         v12 = fmtTextState_1ACF14;
-        *(_BYTE *)(fmtTextState_1ACF14 + 40) = 1;
-        if ( sub_10494E(*(_WORD *)(v12 + 31)) )
+        fmtTextState_1ACF14->unknown40 = 1;
+        if ( sub_10494E(v12->unknown31) )
           return a2;
         v4 = fmtTextState_1ACF14;
-        if ( !*(_WORD *)(fmtTextState_1ACF14 + 41) )
+        if ( !fmtTextState_1ACF14->unknown41 )
           goto LABEL_41;
-        v13 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 43);
-        *(_WORD *)(fmtTextState_1ACF14 + 41) = 0;
+        v13 = PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown43[0]);
+        fmtTextState_1ACF14->unknown41 = 0;
         while ( 1 )
         {
-          *(_DWORD *)(v4 + 2) = v13;
+          v4->unknown2 = PORT_TO32(v13);
 LABEL_41:
           v4 = fmtTextState_1ACF14;
-          v6 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+          v6 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
           v7 = *v6 == 0;
           if ( !*v6 )
             break;
@@ -1657,7 +1592,7 @@ LABEL_41:
         }
 LABEL_22:
         if ( v7 )
-          *(_DWORD *)(v4 + 2) = v6 - 1;
+          v4->unknown2 = PORT_TO32(v6 - 1);
 LABEL_58:
         LOBYTE(a2) = 0;
         return a2;
@@ -1673,9 +1608,9 @@ LABEL_58:
   for ( i = 0; i < word_1838F7; ++i )
   {
     v11 = word_1838F9[i];
-    if ( v11 > *(int16_t *)dword_1ACF08 )
+    if ( v11 > (int16_t)dword_1ACF08->unknown0 )
     {
-      *(_WORD *)dword_1ACF08 = v11;
+      dword_1ACF08->unknown0 = v11;
       return a2;
     }
   }
@@ -1686,43 +1621,39 @@ LABEL_58:
 //----- (0010465A) --------------------------------------------------------
 char sub_10465A()
 {
-  int v0; // eax
   char *v1; // edx
   char v2; // bl
   _BYTE *v4; // edx
   _BYTE *v5; // edx
-
-  v0 = fmtTextState_1ACF14;
-  v1 = (char *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+  v1 = (char *)(intptr_t)fmtTextState_1ACF14->unknown2;
   v2 = *v1;
-  *(_DWORD *)(fmtTextState_1ACF14 + 2) = v1 + 1;
+  fmtTextState_1ACF14->unknown2 = PORT_TO32(v1 + 1);
   if ( v2 == 76 )
   {
-    if ( byte_1ACF74 && *(int16_t *)(v0 + 41) > 0 )
+    if ( byte_1ACF74 && (int16_t)fmtTextState_1ACF14->unknown41 > 0 )
     {
-      *(_DWORD *)(v0 + 2) = *(_DWORD *)(v0 + 4 * (int16_t)--*(_WORD *)(v0 + 41) + 43);
-      --*(_DWORD *)(v0 + 2);
+      fmtTextState_1ACF14->unknown2 = fmtTextState_1ACF14->unknown43[(int16_t)--fmtTextState_1ACF14->unknown41];
+      --fmtTextState_1ACF14->unknown2;
       return 0;
     }
     return 0;
   }
   if ( v2 != 80 )
     return 0;
-  if ( !*(_WORD *)(v0 + 41) )
+  if ( !fmtTextState_1ACF14->unknown41 )
     goto LABEL_9;
-  v4 = ((_BYTE *)(uintptr_t)*(uint32_t *)(v0 + 43));
-  *(_WORD *)(v0 + 41) = 0;
+  v4 = ((_BYTE *)(uintptr_t)fmtTextState_1ACF14->unknown43);
+  fmtTextState_1ACF14->unknown41 = 0;
   while ( 1 )
   {
-    *(_DWORD *)(v0 + 2) = v4;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v4);
 LABEL_9:
-    v0 = fmtTextState_1ACF14;
-    v5 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+    v5 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
     if ( !*v5 )
       break;
     v4 = v5 + 1;
   }
-  *(_DWORD *)(fmtTextState_1ACF14 + 2) = v5 - 1;
+  fmtTextState_1ACF14->unknown2 = PORT_TO32(v5 - 1);
   return 1;
 }
 
@@ -1734,22 +1665,22 @@ int sub_1046CE()
   _BYTE *v1; // edx
   _BYTE *v2; // edx
 
-  result = fmtTextState_1ACF14;
-  if ( !*(_WORD *)(fmtTextState_1ACF14 + 41) )
+  result = (int)(intptr_t)fmtTextState_1ACF14;
+  if ( !fmtTextState_1ACF14->unknown41 )
     goto LABEL_4;
-  v1 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 43);
-  *(_WORD *)(fmtTextState_1ACF14 + 41) = 0;
+  v1 = PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown43[0]);
+  fmtTextState_1ACF14->unknown41 = 0;
   while ( 1 )
   {
-    *(_DWORD *)(result + 2) = v1;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
 LABEL_4:
-    result = fmtTextState_1ACF14;
-    v2 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+    result = (int)(intptr_t)fmtTextState_1ACF14;
+    v2 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
     if ( !*v2 )
       break;
     v1 = v2 + 1;
   }
-  *(_DWORD *)(fmtTextState_1ACF14 + 2) = v2 - 1;
+  fmtTextState_1ACF14->unknown2 = PORT_TO32(v2 - 1);
   return result;
 }
 
@@ -1757,38 +1688,38 @@ LABEL_4:
 //----- (001046FF) --------------------------------------------------------
 int sub_1046FF()
 {
-  int v0; // eax
+  type_text_fmt *v0; // eax
   char v1; // cl
   int16_t v2; // dx
-  int v3; // eax
-  int v4; // edx
+  type_text_line *v3; // eax
+  type_text_save *v4; // edx
   type_text_glyph *v5; // edx
   int result; // eax
 
   v0 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  v1 = *(_BYTE *)(intptr_t)*(uint32_t *)(v0 + 2) - 48;
-  if ( *(int16_t *)(dword_1ACF08 + 12) > 0 )
+  ++fmtTextState_1ACF14->unknown2;
+  v1 = *(_BYTE *)(intptr_t)v0->unknown2 - 48;
+  if ( dword_1ACF08->unknown12 > 0 )
   {
-    v2 = *(_WORD *)(dword_1ACF08 + 4);
-    *(_WORD *)(dword_1ACF08 + 4) = *(_WORD *)dword_1ACF08;
+    v2 = dword_1ACF08->unknown4;
+    dword_1ACF08->unknown4 = dword_1ACF08->unknown0;
     sub_10478C();
     v3 = dword_1ACF08;
-    *(_WORD *)(dword_1ACF08 + 4) = v2;
-    *(_WORD *)(fmtTextState_1ACF14 + 21) = *(_WORD *)v3;
-    *(_WORD *)(v3 + 16) = 0;
-    *(_WORD *)(v3 + 14) = 0;
-    *(_WORD *)(v3 + 12) = 0;
+    dword_1ACF08->unknown4 = v2;
+    fmtTextState_1ACF14->unknown21 = v3->unknown0;
+    v3->unknown16 = 0;
+    v3->unknown14 = 0;
+    v3->unknown12 = 0;
     v4 = dword_1ACF0C;
-    *(_WORD *)(v3 + 18) = 0;
-    *(_WORD *)(v4 + 16) = 0;
-    *(_WORD *)(v4 + 18) = 0;
+    v3->unknown18 = 0;
+    v4->unknown16 = 0;
+    v4->unknown18 = 0;
     v5 = dword_1ACEFC;
-    *(_BYTE *)(v3 + 24) = 0;
+    v3->unknown24 = 0;
     dword_1ACF10 = v5;
   }
-  result = fmtTextState_1ACF14;
-  *(_BYTE *)(fmtTextState_1ACF14 + 39) = v1;
+  result = (int)(intptr_t)fmtTextState_1ACF14;
+  fmtTextState_1ACF14->unknown39 = v1;
   return result;
 }
 
@@ -1800,17 +1731,17 @@ void sub_10478C()
   uint8_t v1; // al
 
   sub_1047D5();
-  if ( *(_BYTE *)(fmtTextState_1ACF14 + 39) == 3
-    && ((v0 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2), *v0 == 13)
+  if ( fmtTextState_1ACF14->unknown39 == 3
+    && ((v0 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2, *v0 == 13)
      || *v0 == 10
      || *v0 == 12
-     || !*(_WORD *)(fmtTextState_1ACF14 + 41) && !*v0) )
+     || !fmtTextState_1ACF14->unknown41 && !*v0) )
   {
     v1 = 0;
   }
   else
   {
-    v1 = *(_BYTE *)(fmtTextState_1ACF14 + 39);
+    v1 = fmtTextState_1ACF14->unknown39;
   }
   sub_105FE9(v1);
   sub_106171();
@@ -1818,39 +1749,39 @@ void sub_10478C()
 
 
 //----- (001047D5) --------------------------------------------------------
-int16_t *sub_1047D5()
+type_text_line *sub_1047D5(void)
 {
-  int16_t *result; // eax
+  type_text_line *result; // eax
   type_text_glyph *v1; // eax
   int64_t v2; // rax
 
-  result = (int16_t *)dword_1ACF08;
-  *(_BYTE *)(dword_1ACF08 + 24) = 1;
-  if ( result[6] <= 0 )
+  result = dword_1ACF08;
+  dword_1ACF08->unknown24 = 1;
+  if ( result->unknown12 <= 0 )
   {
-    result[10] = 0;
+    result->unknown20 = 0;
   }
   else
   {
-    if ( result[8] )
+    if ( result->unknown16 )
     {
-      dword_1ACF04 = dword_1ACEFC + result[6];
+      dword_1ACF04 = dword_1ACEFC + result->unknown12;
       dword_1ACF10 = dword_1ACEFC;
       do
       {
         v1 = dword_1ACF10;
-        dword_1ACF10->unknown2 += *(_WORD *)(dword_1ACF08 + 16);
+        dword_1ACF10->unknown2 += dword_1ACF08->unknown16;
         if ( v1->unknown2 < 0 )
           v1->unknown2 = 0;
         ++dword_1ACF10;
       }
       while ( dword_1ACF10 != dword_1ACF04 );
-      *(_WORD *)fmtTextState_1ACF14 += *(_WORD *)(dword_1ACF08 + 16);
+      fmtTextState_1ACF14->unknown0 += dword_1ACF08->unknown16;
     }
-    v2 = *(int16_t *)(dword_1ACF08 + 10) - *(int16_t *)(dword_1ACF08 + 2);
+    v2 = (int16_t)dword_1ACF08->unknown10 - (int16_t)dword_1ACF08->unknown2;
     WORD2(v2) = (WORD2(v2) ^ v2) - WORD2(v2);
-    result = (int16_t *)dword_1ACF08;
-    *(_WORD *)(dword_1ACF08 + 20) = WORD2(v2);
+    result = dword_1ACF08;
+    dword_1ACF08->unknown20 = WORD2(v2);
   }
   return result;
 }
@@ -1868,11 +1799,11 @@ int sub_10487F()
     if ( i >= word_1838F7 )
       return;   /* wave 184: 10487C is the epilogue */
     v1 = word_1838F9[i];
-    result = dword_1ACF08;
-    if ( v1 > *(int16_t *)dword_1ACF08 )
+    result = (int)(intptr_t)dword_1ACF08;
+    if ( v1 > (int16_t)dword_1ACF08->unknown0 )
       break;
   }
-  *(_WORD *)dword_1ACF08 = v1;
+  dword_1ACF08->unknown0 = v1;
   return result;
 }
 
@@ -1880,26 +1811,26 @@ int sub_10487F()
 //----- (001048AC) --------------------------------------------------------
 char sub_1048AC()
 {
-  _WORD *v0; // eax
+  type_text_fmt *v0; // eax
   int16_t v1; // dx
   int16_t v2; // bx
   char v3; // al
 
-  v0 = (_WORD *)fmtTextState_1ACF14;
-  v1 = *(_WORD *)fmtTextState_1ACF14;
-  v2 = *(_WORD *)(fmtTextState_1ACF14 + 31);
-  *(_BYTE *)(fmtTextState_1ACF14 + 40) = 1;
-  *v0 = v2 + v1;
+  v0 = fmtTextState_1ACF14;
+  v1 = fmtTextState_1ACF14->unknown0;
+  v2 = fmtTextState_1ACF14->unknown31;
+  fmtTextState_1ACF14->unknown40 = 1;
+  v0->unknown0 = v2 + v1;
   while ( 1 )
   {
     v3 = sub_106AF3();   /* vlna 129: asm `call sub_106AF3 / test al, al` na 001048C6 - navratova hodnota je podminka smycky */
-    if ( v3 || *(_WORD *)fmtTextState_1ACF14 > *(_WORD *)(fmtTextState_1ACF14 + 25) )
+    if ( v3 || fmtTextState_1ACF14->unknown0 > fmtTextState_1ACF14->unknown25 )
       break;
-    ++*(_WORD *)fmtTextState_1ACF14;
+    ++fmtTextState_1ACF14->unknown0;
   }
-  if ( *(_WORD *)fmtTextState_1ACF14 <= *(_WORD *)(fmtTextState_1ACF14 + 25) )
+  if ( fmtTextState_1ACF14->unknown0 <= fmtTextState_1ACF14->unknown25 )
     return 1;
-  *(_WORD *)fmtTextState_1ACF14 = v1;
+  fmtTextState_1ACF14->unknown0 = v1;
   return 0;
 }
 
@@ -1910,16 +1841,16 @@ char sub_1048FF()
   int16_t v0; // dx
   char v1; // al
 
-  v0 = *(_WORD *)fmtTextState_1ACF14;
-  for ( *(_WORD *)fmtTextState_1ACF14 += *(_WORD *)(fmtTextState_1ACF14 + 29); ; ++*(_WORD *)fmtTextState_1ACF14 )
+  v0 = fmtTextState_1ACF14->unknown0;
+  for ( fmtTextState_1ACF14->unknown0 += fmtTextState_1ACF14->unknown29; ; ++fmtTextState_1ACF14->unknown0 )
   {
     v1 = sub_106AF3();   /* vlna 129: asm `call sub_106AF3 / test al, al` na 00104915 - navratova hodnota je podminka smycky */
-    if ( v1 || *(_WORD *)fmtTextState_1ACF14 > *(_WORD *)(fmtTextState_1ACF14 + 25) )
+    if ( v1 || fmtTextState_1ACF14->unknown0 > fmtTextState_1ACF14->unknown25 )
       break;
   }
-  if ( *(_WORD *)fmtTextState_1ACF14 <= *(_WORD *)(fmtTextState_1ACF14 + 25) )
+  if ( fmtTextState_1ACF14->unknown0 <= fmtTextState_1ACF14->unknown25 )
     return 1;
-  *(_WORD *)fmtTextState_1ACF14 = v0;
+  fmtTextState_1ACF14->unknown0 = v0;
   return 0;
 }
 
@@ -1930,29 +1861,29 @@ char sub_10494E( int a1)
   int16_t v1; // bx
   char v2; // al
 
-  v1 = *(_WORD *)fmtTextState_1ACF14;
-  for ( *(_WORD *)fmtTextState_1ACF14 += a1; ; ++*(_WORD *)fmtTextState_1ACF14 )
+  v1 = fmtTextState_1ACF14->unknown0;
+  for ( fmtTextState_1ACF14->unknown0 += a1; ; ++fmtTextState_1ACF14->unknown0 )
   {
     v2 = sub_106AF3();   /* vlna 121: asm `call sub_106AF3 / test al, al` */
-    if ( v2 || *(_WORD *)fmtTextState_1ACF14 > *(_WORD *)(fmtTextState_1ACF14 + 25) )
+    if ( v2 || fmtTextState_1ACF14->unknown0 > fmtTextState_1ACF14->unknown25 )
       break;
   }
-  if ( *(_WORD *)fmtTextState_1ACF14 <= *(_WORD *)(fmtTextState_1ACF14 + 25) )
+  if ( fmtTextState_1ACF14->unknown0 <= fmtTextState_1ACF14->unknown25 )
     return 1;
-  *(_WORD *)fmtTextState_1ACF14 = v1;
+  fmtTextState_1ACF14->unknown0 = v1;
   return 0;
 }
 
 
 //----- (0010499B) --------------------------------------------------------
-uint8_t *sub_10499B()
+type_text_font *sub_10499B(void)
 {
-  uint8_t *result; // eax
+  type_text_font *result; // eax
 
-  result = (uint8_t *)dword_1ACF00;
-  *(_WORD *)(dword_1ACF08 + 22) = word_1B43B8[*(uint8_t *)dword_1ACF00];
-  *(_DWORD *)(result + 7) = &byte_1B43D8[256 * *result];
-  *(_WORD *)(result + 11) = (uint8_t)byte_1B43F8[256 * *result];
+  result = dword_1ACF00;
+  dword_1ACF08->unknown22 = word_1B43B8[dword_1ACF00->unknown0];
+  result->unknown7 = PORT_TO32(&byte_1B43D8[256 * result->unknown0]);
+  result->unknown11 = (uint8_t)byte_1B43F8[256 * result->unknown0];
   return result;
 }
 
@@ -1962,8 +1893,8 @@ int sub_1049DB()
 {
   int result; // eax
 
-  result = dword_1ACF00;
-  *(_WORD *)(dword_1ACF00 + 11) = (uint8_t)byte_1B43F8[256 * *(uint8_t *)dword_1ACF00];
+  result = (int)(intptr_t)dword_1ACF00;
+  dword_1ACF00->unknown11 = (uint8_t)byte_1B43F8[256 * dword_1ACF00->unknown0];
   return result;
 }
 
@@ -1973,41 +1904,41 @@ char sub_104A24()
 {
   int v0; // eax
   char v1; // dl
-  uint8_t *v2; // eax
+  type_text_font *v2; // eax
   int16_t v3; // bx
   uint16_t i; // bx
   unsigned int v5; // eax
   int v6; // edx
   uint16_t v8; // [esp+0h] [ebp-4h] BYREF
 
-  v0 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  LOBYTE(v0) = *(_BYTE *)(intptr_t)*(uint32_t *)(v0 + 2) & 0xF;
+  v0 = (int)(intptr_t)fmtTextState_1ACF14;
+  ++fmtTextState_1ACF14->unknown2;
+  LOBYTE(v0) = *PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown2) & 0xF;
   v1 = byte_183915[(uint8_t)v0];
   if ( (v1 & 1) != 0 )
   {
-    v2 = (uint8_t *)dword_1ACF00;
-    *(_WORD *)(dword_1ACF08 + 22) = word_1B43B8[*(uint8_t *)dword_1ACF00];
-    *(_DWORD *)(v2 + 7) = &byte_1B43D8[256 * *v2];
+    v2 = dword_1ACF00;
+    dword_1ACF08->unknown22 = word_1B43B8[dword_1ACF00->unknown0];
+    v2->unknown7 = PORT_TO32(&byte_1B43D8[256 * v2->unknown0]);
     LOBYTE(v0) = sub_1049DB();
   }
   if ( (v1 & 2) != 0 )
   {
-    LOBYTE(v0) = dword_1ACF00;
-    *(_WORD *)(dword_1ACF00 + 11) = (uint8_t)byte_1B43F8[256 * *(uint8_t *)dword_1ACF00];
+    LOBYTE(v0) = (uint8_t)(intptr_t)dword_1ACF00;   /* eax: the low byte of the address */
+    dword_1ACF00->unknown11 = (uint8_t)byte_1B43F8[256 * dword_1ACF00->unknown0];
   }
   if ( (v1 & 4) != 0 )
   {
-    v0 = dword_1ACF00;
-    *(_WORD *)(dword_1ACF00 + 5) = word_1B43A8[*(uint8_t *)dword_1ACF00];
-    v3 = *(_WORD *)(v0 + 5) + word_1B43C8[*(uint8_t *)v0];
-    LOBYTE(v0) = fmtTextState_1ACF14;
-    *(_WORD *)(fmtTextState_1ACF14 + 29) = v3;
+    v0 = (int)(intptr_t)dword_1ACF00;
+    dword_1ACF00->unknown5 = word_1B43A8[dword_1ACF00->unknown0];
+    v3 = dword_1ACF00->unknown5 + word_1B43C8[dword_1ACF00->unknown0];
+    LOBYTE(v0) = (uint8_t)(intptr_t)fmtTextState_1ACF14;
+    fmtTextState_1ACF14->unknown29 = v3;
   }
   if ( (v1 & 8) != 0 )
   {
-    LOBYTE(v0) = fmtTextState_1ACF14;
-    *(_WORD *)(fmtTextState_1ACF14 + 31) = *(_WORD *)(fmtTextState_1ACF14 + 29);
+    LOBYTE(v0) = (uint8_t)(intptr_t)fmtTextState_1ACF14;
+    fmtTextState_1ACF14->unknown31 = fmtTextState_1ACF14->unknown29;
   }
   if ( (v1 & 0x10) != 0 )
   {
@@ -2074,21 +2005,21 @@ unsigned int sub_104B6B(unsigned int result)
 //----- (00104BD7) --------------------------------------------------------
 char sub_104BD7()
 {
-  int v0; // eax
+  type_text_fmt *v0; // eax
   uint8_t v1; // dl
   uint16_t v2; // ax
   uint16_t v4; // [esp+0h] [ebp-4h] BYREF
 
   v0 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  v1 = *(_BYTE *)(intptr_t)*(uint32_t *)(v0 + 2);
+  ++fmtTextState_1ACF14->unknown2;
+  v1 = *(_BYTE *)(intptr_t)v0->unknown2;
   if ( v1 == 54 )
   {
     LOBYTE(v2) = sub_10544B(&v4);
     if ( (_BYTE)v2 && v4 <= 7u )
     {
       LOBYTE(v2) = v4;
-      *(_BYTE *)(dword_1ACF00 + 3) = v4;
+      dword_1ACF00->unknown3 = v4;
     }
   }
   else
@@ -2097,8 +2028,8 @@ char sub_104BD7()
     v4 = v2;
     if ( v2 <= 5u )
     {
-      LOBYTE(v2) = dword_1ACF00;
-      *(_BYTE *)(dword_1ACF00 + 2) = v1;
+      LOBYTE(v2) = (uint8_t)(intptr_t)dword_1ACF00;   /* eax: the low byte of the address */
+      dword_1ACF00->unknown2 = v1;
     }
   }
   return v2;
@@ -2108,7 +2039,7 @@ char sub_104BD7()
 //----- (00104C2C) --------------------------------------------------------
 char sub_104C2C()
 {
-  int v0; // ebx
+  type_text_fmt *v0; // ebx
   char *v1; // ecx
   char v2; // dl
   int v3; // eax
@@ -2131,9 +2062,9 @@ char sub_104C2C()
   uint16_t v20; // [esp+1Ch] [ebp-4h] BYREF
 
   v0 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+  ++fmtTextState_1ACF14->unknown2;
   byte_1ACF74 = 0;
-  v1 = ((char *)(uintptr_t)*(uint32_t *)(v0 + 2));
+  v1 = ((char *)(uintptr_t)v0->unknown2);
   v2 = *v1;
   if ( sub_10544B(&v15) )
     v3 = sub_104F6A(v15);
@@ -2214,7 +2145,7 @@ LABEL_20:
     result = byte_1ACF75;
 LABEL_51:
     byte_1ACF74 = result;
-    *(_DWORD *)(fmtTextState_1ACF14 + 2) = v1;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
     return result;
   }
   if ( (uint8_t)v2 <= 0x32u )
@@ -2224,7 +2155,7 @@ LABEL_51:
   }
   if ( (uint8_t)v2 <= 0x33u )
   {
-    *(_DWORD *)(fmtTextState_1ACF14 + 2) = v1;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
     LOWORD(v4) = (uint8_t)byte_1ACF74;
   }
   result = sub_10544B(&v14);
@@ -2244,30 +2175,30 @@ int sub_104DE7()
   uint8_t v1; // dl
   int16_t v2; // cx
 
-  result = fmtTextState_1ACF14;
-  v1 = *(_BYTE *)(*(_DWORD *)(fmtTextState_1ACF14 + 2) + 1);
-  v2 = *(_WORD *)dword_1ACF08 - *(_WORD *)(fmtTextState_1ACF14 + 6);
+  result = (int)(intptr_t)fmtTextState_1ACF14;
+  v1 = PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown2)[1];
+  v2 = dword_1ACF08->unknown0 - (uint16_t)fmtTextState_1ACF14->unknown6;
   if ( v1 < 0x69u )
   {
     if ( v1 < 0x4Cu )
     {
       if ( v1 == 73 )
-        *(_WORD *)(fmtTextState_1ACF14 + 33) = v2 - *(_WORD *)(fmtTextState_1ACF14 + 37);
+        fmtTextState_1ACF14->unknown33 = v2 - fmtTextState_1ACF14->unknown37;
     }
     else if ( v1 <= 0x4Cu )
     {
-      *(_WORD *)(fmtTextState_1ACF14 + 37) = v2;
+      fmtTextState_1ACF14->unknown37 = v2;
     }
     else if ( v1 >= 0x52u )
     {
       if ( v1 <= 0x52u )
       {
-        *(_WORD *)(fmtTextState_1ACF14 + 35) = *(_WORD *)(fmtTextState_1ACF14 + 14) - v2;
+        fmtTextState_1ACF14->unknown35 = (uint16_t)fmtTextState_1ACF14->unknown14 - v2;
       }
       else if ( v1 == 84 && word_1838F7 < 10 )
       {
         result = word_1838F7;
-        word_1838F9[word_1838F7++] = *(_WORD *)dword_1ACF08;
+        word_1838F9[word_1838F7++] = dword_1ACF08->unknown0;
         if ( word_1838F7 > 1 )
           return qsort(word_1838F9, word_1838F7, 2, sub_1067BB);
       }
@@ -2277,14 +2208,14 @@ int sub_104DE7()
   {
     if ( v1 <= 0x69u )
     {
-      *(_WORD *)(fmtTextState_1ACF14 + 33) = 0;
+      fmtTextState_1ACF14->unknown33 = 0;
       return result;
     }
     if ( v1 >= 0x6Du )
     {
       if ( v1 <= 0x6Du )
       {
-        *(_WORD *)(fmtTextState_1ACF14 + 37) = 0;
+        fmtTextState_1ACF14->unknown37 = 0;
       }
       else
       {
@@ -2297,12 +2228,12 @@ int sub_104DE7()
           return result;
         }
       }
-      result = fmtTextState_1ACF14;
-      *(_WORD *)(fmtTextState_1ACF14 + 35) = 0;
+      result = (int)(intptr_t)fmtTextState_1ACF14;
+      fmtTextState_1ACF14->unknown35 = 0;
       return result;
     }
     if ( v1 == 108 )
-      *(_WORD *)(fmtTextState_1ACF14 + 37) = 0;
+      fmtTextState_1ACF14->unknown37 = 0;
   }
   return result;
 }
@@ -2389,7 +2320,7 @@ char sub_104FEB( unsigned int a1, int a2)
 //----- (00105089) --------------------------------------------------------
 void sub_105089(int a1, int a2, int a3)
 {
-  int v3; // eax
+  type_text_fmt *v3; // eax
   uint8_t v4; // bl
   char v5; // al
   int v6; // eax
@@ -2401,7 +2332,7 @@ void sub_105089(int a1, int a2, int a3)
   int v12; // eax
   int v13; // eax
   _BOOL1 v14; // zf
-  int v15; // eax
+  type_text_fmt *v15; // eax
   char *v16; // edx
   _BOOL1 v17; // zf
   char v18; // dl
@@ -2415,8 +2346,8 @@ void sub_105089(int a1, int a2, int a3)
   uint16_t v26; // [esp+18h] [ebp-4h] BYREF
 
   v3 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  v4 = *(_BYTE *)(intptr_t)*(uint32_t *)(v3 + 2);
+  ++fmtTextState_1ACF14->unknown2;
+  v4 = *(_BYTE *)(intptr_t)v3->unknown2;
   if ( aFirst[v4] == 48 )
     v5 = 1;
   else
@@ -2434,7 +2365,7 @@ void sub_105089(int a1, int a2, int a3)
         v7 = sub_104F6A(v25);
         byte_1ACF75 = v7 != 1;
         itoa(v7, byte_1ACF98, 10, a2);
-        ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+        ++fmtTextState_1ACF14->unknown2;
         v8 = byte_1ACF98;
         goto LABEL_24;
       case 'C':
@@ -2453,13 +2384,13 @@ LABEL_15:
           v13 = (uint8_t)byte_1ACF97[strlen(byte_1ACF98)];
           v25 = v13 - 48;
           sprintf(&unk_1ACF78, "%s\a^2.%s\a^0.", byte_1ACF98, off_183871[(uint16_t)(v13 - 48)]);
-          ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+          ++fmtTextState_1ACF14->unknown2;
           v8 = (char *)&unk_1ACF78;
         }
         else
         {
           v11 = off_183899[v9];
-          ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+          ++fmtTextState_1ACF14->unknown2;
           v8 = v11;
         }
         goto LABEL_24;
@@ -2485,7 +2416,7 @@ LABEL_21:
         v15 = fmtTextState_1ACF14;
         v16 = (char *)&unk_18386E;
 LABEL_23:
-        ++*(_DWORD *)(v15 + 2);
+        ++v15->unknown2;
         v8 = v16;
 LABEL_24:
         sub_1054E1((int)v8);
@@ -2533,7 +2464,7 @@ LABEL_24:
         if ( byte_1ACF74 )
         {
 LABEL_10:
-          ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+          ++fmtTextState_1ACF14->unknown2;
         }
         else
         {
@@ -2591,8 +2522,8 @@ char sub_1053DA( int a1, int a2)
     }
     else
     {
-      result = fmtTextState_1ACF14;
-      ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+      result = (int)(intptr_t)fmtTextState_1ACF14;
+      ++fmtTextState_1ACF14->unknown2;
     }
   }
   return result;
@@ -2608,13 +2539,13 @@ int sub_10541B( unsigned int a1, int a2, int a3)
   {
     if ( a1 < 0x10u )
       a3 = dword_1ACF20[a1];
-    ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+    ++fmtTextState_1ACF14->unknown2;
     return sub_1054E1(a3);
   }
   else
   {
-    result = fmtTextState_1ACF14;
-    ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+    result = (int)(intptr_t)fmtTextState_1ACF14;
+    ++fmtTextState_1ACF14->unknown2;
   }
   return result;
 }
@@ -2623,21 +2554,21 @@ int sub_10541B( unsigned int a1, int a2, int a3)
 //----- (0010544B) --------------------------------------------------------
 char sub_10544B(uint16_t *a1)
 {
-  int v2; // eax
+  type_text_fmt *v2; // eax
   uint8_t *v3; // eax
   uint8_t *v4; // ebx
   uint8_t v5; // al
   uint16_t v6; // ax
 
   v2 = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  v3 = ((uint8_t *)(uintptr_t)*(uint32_t *)(v2 + 2));
+  ++fmtTextState_1ACF14->unknown2;
+  v3 = ((uint8_t *)(uintptr_t)v2->unknown2);
   v4 = v3;
   while ( *v3 == 32 )
     ++v3;
   if ( *v3 )
     v4 = v3;
-  *(_DWORD *)(fmtTextState_1ACF14 + 2) = v4;
+  fmtTextState_1ACF14->unknown2 = PORT_TO32(v4);
   v5 = toupper(*v4, a1);
   if ( v5 < 0x30u || v5 > 0x39u )
   {
@@ -2663,13 +2594,13 @@ int sub_1054B7(int a1)
 {
   int result; // eax
 
-  result = fmtTextState_1ACF14;
-  ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
-  if ( *(int16_t *)(result + 41) < 10 )
+  result = (int)(intptr_t)fmtTextState_1ACF14;
+  ++fmtTextState_1ACF14->unknown2;
+  if ( (int16_t)fmtTextState_1ACF14->unknown41 < 10 )
   {
-    *(_DWORD *)(result + 4 * *(int16_t *)(result + 41) + 43) = *(_DWORD *)(result + 2);
-    *(_DWORD *)(result + 2) = a1;
-    ++*(_WORD *)(result + 41);
+    fmtTextState_1ACF14->unknown43[(int16_t)fmtTextState_1ACF14->unknown41] = fmtTextState_1ACF14->unknown2;
+    fmtTextState_1ACF14->unknown2 = a1;
+    ++fmtTextState_1ACF14->unknown41;
   }
   return result;
 }
@@ -2680,12 +2611,12 @@ int sub_1054E1(int a1)
 {
   int result; // eax
 
-  result = fmtTextState_1ACF14;
-  if ( *(int16_t *)(fmtTextState_1ACF14 + 41) < 10 )
+  result = (int)(intptr_t)fmtTextState_1ACF14;
+  if ( (int16_t)fmtTextState_1ACF14->unknown41 < 10 )
   {
-    *(_DWORD *)(fmtTextState_1ACF14 + 4 * *(int16_t *)(fmtTextState_1ACF14 + 41) + 43) = *(_DWORD *)(fmtTextState_1ACF14 + 2);
-    *(_DWORD *)(result + 2) = a1;
-    ++*(_WORD *)(result + 41);
+    fmtTextState_1ACF14->unknown43[(int16_t)fmtTextState_1ACF14->unknown41] = fmtTextState_1ACF14->unknown2;
+    fmtTextState_1ACF14->unknown2 = a1;
+    ++fmtTextState_1ACF14->unknown41;
   }
   return result;
 }
@@ -2694,14 +2625,11 @@ int sub_1054E1(int a1)
 //----- (00105508) --------------------------------------------------------
 char sub_105508()
 {
-  int v0; // eax
-
-  v0 = fmtTextState_1ACF14;
-  if ( *(int16_t *)(fmtTextState_1ACF14 + 41) <= 0 )
+  if ( (int16_t)fmtTextState_1ACF14->unknown41 <= 0 )
     return 0;
-  --*(_WORD *)(fmtTextState_1ACF14 + 41);
-  *(_DWORD *)(v0 + 2) = *(_DWORD *)(v0 + 4 * *(int16_t *)(v0 + 41) + 43);
-  --*(_DWORD *)(v0 + 2);
+  --fmtTextState_1ACF14->unknown41;
+  fmtTextState_1ACF14->unknown2 = fmtTextState_1ACF14->unknown43[(int16_t)fmtTextState_1ACF14->unknown41];
+  --fmtTextState_1ACF14->unknown2;
   return 1;
 }
 
@@ -2730,19 +2658,19 @@ void sub_105533()
   unsigned int v18; // edx
   int v19; // ebx
   _BYTE *v20; // eax
-  int v21; // eax
+  type_text_fmt *v21; // eax
   unsigned int v22; // [esp+0h] [ebp-Ch] BYREF
   char v23[4]; // [esp+4h] [ebp-8h] BYREF
   char v24; // [esp+8h] [ebp-4h]
 
-  v0 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+  v0 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
   if ( *v0 == 7 )
-    *(_DWORD *)(fmtTextState_1ACF14 + 2) = v0 + 1;
-  v1 = (_BYTE *)(uint16_t)(480 - *(_WORD *)(dword_1ACF00 + 5));
-  *(_WORD *)(fmtTextState_1ACF14 + 12) = (_WORD)v1;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v0 + 1);
+  v1 = (_BYTE *)(uint16_t)(480 - dword_1ACF00->unknown5);
+  fmtTextState_1ACF14->unknown12 = (_WORD)v1;
 LABEL_4:
   v2 = aFrtxyshvpimoc;
-  v3 = toupper(*(uint8_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2), v1);
+  v3 = toupper(*(uint8_t *)(intptr_t)fmtTextState_1ACF14->unknown2, v1);
   v4 = v3;
   do
   {
@@ -2758,10 +2686,10 @@ LABEL_8:
   {
     while ( 1 )
     {
-      v6 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+      v6 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
       if ( *v6 == 7 || *v6 == 46 || !*v6 )
         break;
-      *(_DWORD *)(fmtTextState_1ACF14 + 2) = v6 + 1;
+      fmtTextState_1ACF14->unknown2 = PORT_TO32(v6 + 1);
     }
     if ( v24 )
     {
@@ -2776,7 +2704,7 @@ LABEL_8:
   v7 = 0;
   while ( 1 )
   {
-    ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+    ++fmtTextState_1ACF14->unknown2;
     ++v7;
     v8 = sub_10599E((int *)&v22, v23);
     if ( v4 < 0x50u )
@@ -2790,9 +2718,9 @@ LABEL_8:
           if ( !v13 )
           {
             if ( v23[0] )
-              v14 = *(int16_t *)(dword_1ACF08 + 22) + v22;
+              v14 = (int16_t)dword_1ACF08->unknown22 + v22;
             if ( v14 < 0x40 )
-              *(_WORD *)(dword_1ACF08 + 22) = v14;
+              dword_1ACF08->unknown22 = v14;
           }
           v4 = 83;
           goto LABEL_94;
@@ -2803,13 +2731,13 @@ LABEL_8:
           {
             v18 = v22;
             if ( v23[0] )
-              v18 = *(int16_t *)(fmtTextState_1ACF14 + 33) + v22;
-            v19 = v18 + *(int16_t *)(fmtTextState_1ACF14 + 37);
-            if ( *(int16_t *)(fmtTextState_1ACF14 + 14) > v19 + *(int16_t *)(fmtTextState_1ACF14 + 35) )
+              v18 = (int16_t)fmtTextState_1ACF14->unknown33 + v22;
+            v19 = v18 + (int16_t)fmtTextState_1ACF14->unknown37;
+            if ( fmtTextState_1ACF14->unknown14 > v19 + (int16_t)fmtTextState_1ACF14->unknown35 )
             {
               if ( v19 < 0 )
-                LOWORD(v18) = *(_WORD *)(fmtTextState_1ACF14 + 37);
-              *(_WORD *)(fmtTextState_1ACF14 + 33) = v18;
+                LOWORD(v18) = fmtTextState_1ACF14->unknown37;
+              fmtTextState_1ACF14->unknown33 = v18;
             }
             sub_106AF3();
             goto LABEL_68;
@@ -2854,14 +2782,14 @@ LABEL_8:
         v17 = v22;
         if ( v8 )
         {
-          *(_WORD *)(fmtTextState_1ACF14 + 31) = *(_WORD *)(fmtTextState_1ACF14 + 29);
+          fmtTextState_1ACF14->unknown31 = fmtTextState_1ACF14->unknown29;
         }
         else
         {
           if ( v23[0] )
-            v17 = v22 + *(int16_t *)(fmtTextState_1ACF14 + 31);
+            v17 = v22 + (int16_t)fmtTextState_1ACF14->unknown31;
           if ( (int)abs32(v17) < 64 )
-            *(_WORD *)(fmtTextState_1ACF14 + 31) = v17;
+            fmtTextState_1ACF14->unknown31 = v17;
         }
         goto LABEL_68;
       }
@@ -2873,9 +2801,9 @@ LABEL_8:
           if ( !v8 )
           {
             if ( v23[0] )
-              v16 = v22 + *(int16_t *)(fmtTextState_1ACF14 + 29);
+              v16 = v22 + (int16_t)fmtTextState_1ACF14->unknown29;
             if ( (int)abs32(v16) < 64 )
-              *(_WORD *)(fmtTextState_1ACF14 + 29) = v16;
+              fmtTextState_1ACF14->unknown29 = v16;
           }
           v4 = 80;
           goto LABEL_94;
@@ -2885,12 +2813,12 @@ LABEL_8:
           if ( v4 == 88 )
           {
             if ( v23[0] )
-              v11 = *(int16_t *)dword_1ACF08;
+              v11 = (int16_t)dword_1ACF08->unknown0;
             else
-              v11 = *(int16_t *)(fmtTextState_1ACF14 + 6);
+              v11 = fmtTextState_1ACF14->unknown6;
             v12 = v22 + v11;
-            if ( v12 >= *(int16_t *)(fmtTextState_1ACF14 + 6) && v12 <= *(int16_t *)(fmtTextState_1ACF14 + 8) )
-              *(_WORD *)dword_1ACF08 = v12;
+            if ( v12 >= fmtTextState_1ACF14->unknown6 && v12 <= fmtTextState_1ACF14->unknown8 )
+              dword_1ACF08->unknown0 = v12;
             v4 = 89;
           }
           goto LABEL_94;
@@ -2914,14 +2842,14 @@ LABEL_8:
           v15 = v22;
           if ( v8 )
           {
-            *(_WORD *)(dword_1ACF00 + 11) = *(_WORD *)(dword_1ACF08 + 22);
+            dword_1ACF00->unknown11 = dword_1ACF08->unknown22;
           }
           else
           {
             if ( v23[0] )
-              v15 = v22 + *(int16_t *)(dword_1ACF00 + 11);
+              v15 = v22 + (int16_t)dword_1ACF00->unknown11;
             if ( v15 < 0x40 )
-              *(_WORD *)(dword_1ACF00 + 11) = v15;
+              dword_1ACF00->unknown11 = v15;
           }
 LABEL_68:
           v4 = 0;
@@ -2944,20 +2872,20 @@ LABEL_93:
       v4 = v10;
     }
 LABEL_94:
-    v20 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+    v20 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
     v1 = v20;
     while ( *v20 == 32 )
       ++v20;
     if ( *v20 )
       v1 = v20;
     v21 = fmtTextState_1ACF14;
-    *(_DWORD *)(fmtTextState_1ACF14 + 2) = v1;
+    fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
     if ( *v1 != 44 )
     {
       if ( v4 == 79 )
       {
-        v1 = (_BYTE *)((int (*)())(void*)PrintWrappedTextAlt_103D53)(*(_BYTE *)(v21 + 39), *(_DWORD *)(v21 + 16), *(_BYTE *)(v21 + 20));
-        *(_DWORD *)(fmtTextState_1ACF14 + 2) = v1;
+        v1 = (_BYTE *)((int (*)())(void*)PrintWrappedTextAlt_103D53)(v21->unknown39, v21->unknown16, v21->unknown20);
+        fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
       }
       goto LABEL_4;
     }
@@ -2974,23 +2902,23 @@ char sub_10599E(int *a1, _BYTE *a2)
   char *v6; // esi
   char v7; // al
 
-  v3 = (_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2);
+  v3 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
   v4 = 1;
   v5 = v3;
   while ( *v3 == 32 )
     ++v3;
   if ( *v3 )
     v5 = v3;
-  *(_DWORD *)(fmtTextState_1ACF14 + 2) = v5;
+  fmtTextState_1ACF14->unknown2 = PORT_TO32(v5);
   *a2 = *v5 == 43 || *v5 == 45;
-  *a1 = sub_12760B((char *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2));
+  *a1 = sub_12760B((char *)(intptr_t)fmtTextState_1ACF14->unknown2);
   while ( 1 )
   {
     v6 = a1234567890;
     while ( 1 )
     {
       v7 = *v6;
-      if ( *v6 == *(_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2) )
+      if ( *v6 == *(_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2 )
         break;
       ++v6;
       if ( !v7 )
@@ -3001,9 +2929,9 @@ char sub_10599E(int *a1, _BYTE *a2)
     }
     if ( !v6 )
       return v4;
-    if ( *(_BYTE *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 2) != 32 )
+    if ( *(_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2 != 32 )
       v4 = 0;
-    ++*(_DWORD *)(fmtTextState_1ACF14 + 2);
+    ++fmtTextState_1ACF14->unknown2;
   }
 }
 
@@ -3011,46 +2939,46 @@ char sub_10599E(int *a1, _BYTE *a2)
 //----- (00105A2C) --------------------------------------------------------
 char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int a5)
 {
-  uint8_t *v5; // eax
+  type_text_font *v5; // eax
   int16_t v6; // cx
   int v7; // ebx
-  uint8_t *v8; // eax
-  int v9; // edx
+  type_text_font *v8; // eax
+  type_text_fmt *v9; // edx
   int v10; // edx
-  _WORD *v11; // eax
+  type_text_fmt *v11; // eax
   int v12; // ebx
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
-    a2 += *(uint8_t *)dword_1ACF00;
+    a2 += dword_1ACF00->unknown0;
   if ( a2 <= 5 )
   {
-    v5 = (uint8_t *)dword_1ACF00;
-    v6 = (uint8_t)byte_18390D[*(uint8_t *)dword_1ACF00];
-    *(_BYTE *)dword_1ACF00 = a2;
-    v7 = *v5;
-    v5[1] = a1 != 70;
-    *(_WORD *)(dword_1ACF08 + 22) = word_1B43B8[v7];
-    *(_DWORD *)(v5 + 7) = &byte_1B43D8[256 * *v5];
+    v5 = dword_1ACF00;
+    v6 = (uint8_t)byte_18390D[dword_1ACF00->unknown0];
+    dword_1ACF00->unknown0 = a2;
+    v7 = v5->unknown0;
+    v5->unknown1 = a1 != 70;
+    dword_1ACF08->unknown22 = word_1B43B8[v7];
+    v5->unknown7 = PORT_TO32(&byte_1B43D8[256 * v5->unknown0]);
     sub_1049DB();
-    v8 = (uint8_t *)dword_1ACF00;
-    *(_WORD *)(dword_1ACF00 + 5) = word_1B43A8[*(uint8_t *)dword_1ACF00];
+    v8 = dword_1ACF00;
+    dword_1ACF00->unknown5 = word_1B43A8[dword_1ACF00->unknown0];
     v9 = fmtTextState_1ACF14;
-    *(_WORD *)(fmtTextState_1ACF14 + 29) = *(_WORD *)(v8 + 5) + word_1B43C8[*v8];
-    *(_WORD *)(v9 + 25) = 480 - *(_WORD *)(v8 + 5);
-    v10 = (uint8_t)byte_18390D[*v8] - v6;
-    if ( *(int16_t *)(dword_1ACF08 + 16) < v10 )
-      *(_WORD *)(dword_1ACF08 + 16) = v10;
-    v11 = (_WORD *)fmtTextState_1ACF14;
-    v12 = *(int16_t *)fmtTextState_1ACF14 - v10;
+    fmtTextState_1ACF14->unknown29 = v8->unknown5 + word_1B43C8[v8->unknown0];
+    v9->unknown25 = 480 - v8->unknown5;
+    v10 = (uint8_t)byte_18390D[v8->unknown0] - v6;
+    if ( (int16_t)dword_1ACF08->unknown16 < v10 )
+      dword_1ACF08->unknown16 = v10;
+    v11 = fmtTextState_1ACF14;
+    v12 = (int16_t)fmtTextState_1ACF14->unknown0 - v10;
     if ( v12 < 0 )
     {
-      *(_WORD *)(dword_1ACF08 + 16) = *(_WORD *)fmtTextState_1ACF14;
-      *v11 = 0;
+      dword_1ACF08->unknown16 = fmtTextState_1ACF14->unknown0;
+      v11->unknown0 = 0;
     }
     else
     {
-      *(_WORD *)fmtTextState_1ACF14 = v12;
+      fmtTextState_1ACF14->unknown0 = v12;
     }
   }
   return 0;
@@ -3060,42 +2988,32 @@ char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int a5)
 //----- (00105B24) --------------------------------------------------------
 char sub_105B24(int a1, int a2, int a3, int a4, int a5)
 {
-  int v5; // edi
   int v6; // ebx
-  uint8_t *v7; // eax
+  type_text_font *v7; // eax
 
   if ( a2 )
   {
-    unk_1ACFA8 = *(_DWORD *)dword_1ACF00;
-    unk_1ACFAC = *(_DWORD *)(dword_1ACF00 + 4);
-    unk_1ACFB0 = *(_DWORD *)(dword_1ACF00 + 8);
-    unk_1ACFB4 = *(_BYTE *)(dword_1ACF00 + 12);
-    v6 = *(uint8_t *)dword_1ACF00 - a2;
+    unk_1ACFA8 = *dword_1ACF00;
+    v6 = dword_1ACF00->unknown0 - a2;
     if ( v6 >= 0 )
     {
       if ( v6 >= 6 )
-        *(_BYTE *)dword_1ACF00 = 5;
+        dword_1ACF00->unknown0 = 5;
       else
-        *(_BYTE *)dword_1ACF00 = v6;
+        dword_1ACF00->unknown0 = v6;
     }
     else
     {
-      *(_BYTE *)dword_1ACF00 = 0;
+      dword_1ACF00->unknown0 = 0;
     }
-    v7 = (uint8_t *)dword_1ACF00;
-    *(_WORD *)(dword_1ACF08 + 22) = word_1B43B8[*(uint8_t *)dword_1ACF00];
-    *(_DWORD *)(v7 + 7) = &byte_1B43D8[256 * *v7];
+    v7 = dword_1ACF00;
+    dword_1ACF08->unknown22 = word_1B43B8[dword_1ACF00->unknown0];
+    v7->unknown7 = (uint32_t)(uintptr_t)&byte_1B43D8[256 * v7->unknown0];
     sub_1049DB();
   }
   else
   {
-    v5 = dword_1ACF00;
-    *(_DWORD *)dword_1ACF00 = unk_1ACFA8;
-    v5 += 4;
-    *(_DWORD *)v5 = unk_1ACFAC;
-    v5 += 4;
-    *(_DWORD *)v5 = unk_1ACFB0;
-    *(_BYTE *)(v5 + 4) = unk_1ACFB4;
+    *dword_1ACF00 = unk_1ACFA8;
   }
   return 0;
 }
@@ -3137,11 +3055,11 @@ char sub_105BFB( int a1, int a2, int a3, int a4, int a5)
   if ( word_1838F7 >= 10 )
     return 0;
   if ( a5 )
-    v5 = *(int16_t *)dword_1ACF08;
+    v5 = (int16_t)dword_1ACF08->unknown0;
   else
-    v5 = *(int16_t *)(fmtTextState_1ACF14 + 6);
+    v5 = fmtTextState_1ACF14->unknown6;
   v6 = v5 + a2;
-  if ( v6 >= *(int16_t *)(fmtTextState_1ACF14 + 6) && v6 <= *(int16_t *)(fmtTextState_1ACF14 + 8) && !a4 )
+  if ( v6 >= fmtTextState_1ACF14->unknown6 && v6 <= fmtTextState_1ACF14->unknown8 && !a4 )
     word_1838F9[word_1838F7++] = v6;
   return a1;
 }
@@ -3157,24 +3075,24 @@ char sub_105CA4(int a1, int a2, int a3, int a4, int a5)
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
-    v5 = *(int16_t *)fmtTextState_1ACF14;
+    v5 = (int16_t)fmtTextState_1ACF14->unknown0;
   else
-    v5 = *(int16_t *)(fmtTextState_1ACF14 + 10);
+    v5 = fmtTextState_1ACF14->unknown10;
   v6 = v5 + a2;
-  if ( v6 <= *(int16_t *)(fmtTextState_1ACF14 + 12) )
+  if ( v6 <= (int16_t)fmtTextState_1ACF14->unknown12 )
   {
     if ( v6 < 0 )
       LOWORD(v6) = 0;
   }
   else
   {
-    LOWORD(v6) = *(_WORD *)(fmtTextState_1ACF14 + 12);
+    LOWORD(v6) = fmtTextState_1ACF14->unknown12;
   }
-  v7 = *(int16_t *)(fmtTextState_1ACF14 + 10);
-  *(_WORD *)fmtTextState_1ACF14 = v6;
+  v7 = fmtTextState_1ACF14->unknown10;
+  fmtTextState_1ACF14->unknown0 = v6;
   v8 = v7 - (int16_t)v6;
-  if ( v8 > 0 && v8 > *(int16_t *)(dword_1ACF08 + 16) )
-    *(_WORD *)(dword_1ACF08 + 16) = v8;
+  if ( v8 > 0 && v8 > (int16_t)dword_1ACF08->unknown16 )
+    dword_1ACF08->unknown16 = v8;
   return 0;
 }
 
@@ -3189,9 +3107,9 @@ char sub_105D74(int a1, int a2, int a3, int a4, int a5)
   if ( !a4 )
   {
     if ( a5 )
-      v5 = a2 + *(int16_t *)(fmtTextState_1ACF14 + 29);
+      v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown29;
     if ( (int)abs32(v5) < 64 )
-      *(_WORD *)(fmtTextState_1ACF14 + 29) = v5;
+      fmtTextState_1ACF14->unknown29 = v5;
   }
   return 80;
 }
@@ -3201,20 +3119,20 @@ char sub_105D74(int a1, int a2, int a3, int a4, int a5)
 char sub_105DAC(int a1, int a2, int a3, int a4, int a5)
 {
   int v5; // esi
-  int v6; // eax
+  type_text_fmt *v6; // eax
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   v5 = a2;
   if ( a4 )
   {
     v6 = fmtTextState_1ACF14;
-    LOWORD(v5) = *(_WORD *)(fmtTextState_1ACF14 + 29);
+    LOWORD(v5) = fmtTextState_1ACF14->unknown29;
 LABEL_7:
-    *(_WORD *)(v6 + 31) = v5;
+    v6->unknown31 = v5;
     return 0;
   }
   if ( a5 )
-    v5 = a2 + *(int16_t *)(fmtTextState_1ACF14 + 31);
+    v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown31;
   if ( (int)abs32(v5) < 64 )
   {
     v6 = fmtTextState_1ACF14;
@@ -3236,21 +3154,21 @@ char sub_105DEF(int a1, int a2, int a3, int a4, int a5)
     if ( a3 == 1 )
     {
       if ( a5 )
-        a2 += *(int16_t *)(fmtTextState_1ACF14 + 37);
-      if ( a2 < *(int16_t *)(fmtTextState_1ACF14 + 14) )
+        a2 += (int16_t)fmtTextState_1ACF14->unknown37;
+      if ( a2 < fmtTextState_1ACF14->unknown14 )
       {
-        *(_WORD *)(fmtTextState_1ACF14 + 37) = a2 < 0 ? 0 : a2;
-        if ( *(int16_t *)(fmtTextState_1ACF14 + 6) + *(int16_t *)(fmtTextState_1ACF14 + 37) >= *(int16_t *)(fmtTextState_1ACF14 + 8)
-                                                                               + *(int16_t *)(fmtTextState_1ACF14 + 35) )
-          *(_WORD *)(fmtTextState_1ACF14 + 35) = 0;
+        fmtTextState_1ACF14->unknown37 = a2 < 0 ? 0 : a2;
+        if ( fmtTextState_1ACF14->unknown6 + (int16_t)fmtTextState_1ACF14->unknown37 >= fmtTextState_1ACF14->unknown8
+                                                                               + (int16_t)fmtTextState_1ACF14->unknown35 )
+          fmtTextState_1ACF14->unknown35 = 0;
       }
     }
     else
     {
       if ( a5 )
-        a2 += *(int16_t *)(fmtTextState_1ACF14 + 35);
-      if ( a2 >= 0 && a2 < *(int16_t *)(fmtTextState_1ACF14 + 14) - *(int16_t *)(fmtTextState_1ACF14 + 37) )
-        *(_WORD *)(fmtTextState_1ACF14 + 35) = a2;
+        a2 += (int16_t)fmtTextState_1ACF14->unknown35;
+      if ( a2 >= 0 && a2 < fmtTextState_1ACF14->unknown14 - (int16_t)fmtTextState_1ACF14->unknown37 )
+        fmtTextState_1ACF14->unknown35 = a2;
     }
   }
   if ( a3 != 1 )
@@ -3266,13 +3184,13 @@ char sub_105E99(int a1, int a2, int a3, int a4, int a5)
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
-    a2 += *(int16_t *)(fmtTextState_1ACF14 + 33);
-  v5 = a2 + *(int16_t *)(fmtTextState_1ACF14 + 37);
-  if ( v5 + *(int16_t *)(fmtTextState_1ACF14 + 35) < *(int16_t *)(fmtTextState_1ACF14 + 14) )
+    a2 += (int16_t)fmtTextState_1ACF14->unknown33;
+  v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown37;
+  if ( v5 + (int16_t)fmtTextState_1ACF14->unknown35 < fmtTextState_1ACF14->unknown14 )
   {
     if ( v5 < 0 )
-      LOWORD(a2) = *(_WORD *)(fmtTextState_1ACF14 + 37);
-    *(_WORD *)(fmtTextState_1ACF14 + 33) = a2;
+      LOWORD(a2) = fmtTextState_1ACF14->unknown37;
+    fmtTextState_1ACF14->unknown33 = a2;
   }
   return 0;   /* wave 181: tail loc_105DE8 `xor     al, al` */
 }
@@ -3289,24 +3207,24 @@ void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int a5)
       if ( a3 == 1 )
       {
         if ( a5 )
-          a2 += *(int16_t *)(fmtTextState_1ACF14 + 6);
+          a2 += fmtTextState_1ACF14->unknown6;
         if ( (unsigned int)a2 < 0x280 )
-          *(_WORD *)(fmtTextState_1ACF14 + 6) = a2;
+          fmtTextState_1ACF14->unknown6 = a2;
       }
     }
     else if ( a3 <= 2u )
     {
       if ( a5 )
-        a2 += *(int16_t *)(fmtTextState_1ACF14 + 10);
+        a2 += fmtTextState_1ACF14->unknown10;
       if ( (unsigned int)a2 < 0x1E0 )
-        *(_WORD *)(fmtTextState_1ACF14 + 10) = a2;
+        fmtTextState_1ACF14->unknown10 = a2;
     }
     else if ( a3 == 3 )
     {
       if ( a5 )
-        a2 += *(int16_t *)(fmtTextState_1ACF14 + 14);
+        a2 += fmtTextState_1ACF14->unknown14;
       if ( a2 > 0 && a2 <= 640 )
-        *(_WORD *)(fmtTextState_1ACF14 + 14) = a2;
+        fmtTextState_1ACF14->unknown14 = a2;
     }
   }
 }
@@ -3329,7 +3247,7 @@ char sub_105F89(int a1, int a2, int a3, int a4, int a5)
   else if ( a3 == 2 || a4 )
   {
     sub_1068F1();
-    dword_1ACF70(fmtTextState_1ACF14, dword_1ACFB7, a2);
+    dword_1ACF70(PORT_TO32(fmtTextState_1ACF14), dword_1ACFB7, a2);
     return 0;
   }
   return result;
@@ -3342,8 +3260,8 @@ void sub_105FE9( unsigned int a1)
 {
   int16_t v1; // bx
 
-  v1 = *(_WORD *)(dword_1ACF08 + 4) - *(_WORD *)(dword_1ACF08 + 2) + 1 - *(_WORD *)(dword_1ACF08 + 20);
-  if ( a1 && *(int16_t *)(dword_1ACF08 + 12) > 0 && v1 > 0 )
+  v1 = dword_1ACF08->unknown4 - dword_1ACF08->unknown2 + 1 - dword_1ACF08->unknown20;
+  if ( a1 && dword_1ACF08->unknown12 > 0 && v1 > 0 )
   {
     if ( a1 < 2u )
     {
@@ -3374,15 +3292,15 @@ void sub_106053( int a1)
   int v8; // [esp+4h] [ebp-8h]
   char v9; // [esp+8h] [ebp-4h]
 
-  if ( *(_WORD *)(dword_1ACF08 + 14)
-    && (v2 = *(int16_t *)(dword_1ACF08 + 14),
-        v2 <= (int)(*(int16_t *)(dword_1ACF08 + 12)
-                  - (__CFSHL__((uint64_t)*(int16_t *)(dword_1ACF08 + 12) >> 32, 2)
-                   + 4 * ((uint64_t)*(int16_t *)(dword_1ACF08 + 12) >> 32))) >> 2) )
+  if ( dword_1ACF08->unknown14
+    && (v2 = (int16_t)dword_1ACF08->unknown14,
+        v2 <= (int)(dword_1ACF08->unknown12
+                  - (__CFSHL__((uint64_t)dword_1ACF08->unknown12 >> 32, 2)
+                   + 4 * ((uint64_t)dword_1ACF08->unknown12 >> 32))) >> 2) )
   {
-    if ( v2 <= (int)(*(int16_t *)(dword_1ACF08 + 12)
-                   - (__CFSHL__((uint64_t)*(int16_t *)(dword_1ACF08 + 12) >> 32, 3)
-                    + 8 * ((uint64_t)*(int16_t *)(dword_1ACF08 + 12) >> 32))) >> 3 )
+    if ( v2 <= (int)(dword_1ACF08->unknown12
+                   - (__CFSHL__((uint64_t)dword_1ACF08->unknown12 >> 32, 3)
+                    + 8 * ((uint64_t)dword_1ACF08->unknown12 >> 32))) >> 3 )
       v7 = 2;
     else
       v7 = 1;
@@ -3393,7 +3311,7 @@ void sub_106053( int a1)
   }
   v3 = dword_1ACEFC;
   v8 = 0;
-  dword_1ACF04 = dword_1ACEFC + *(int16_t *)(dword_1ACF08 + 12);
+  dword_1ACF04 = dword_1ACEFC + dword_1ACF08->unknown12;
   while ( v3->unknown7 == 32 && v3 < dword_1ACF04 )
     ++v3;
   if ( v3 != dword_1ACF04 )
@@ -3407,7 +3325,7 @@ void sub_106053( int a1)
       if ( (v9 & 2) != 0 && (uint16_t)++v8 > 3u )
       {
         v9 = 1;
-        if ( !*(_WORD *)(dword_1ACF08 + 14) )
+        if ( !dword_1ACF08->unknown14 )
           break;
       }
       while ( v6 < dword_1ACF04 )
@@ -3443,12 +3361,12 @@ void sub_106171()
   int v7; // esi
   int16_t v8; // [esp+0h] [ebp-4h]
 
-  if ( *(int16_t *)(dword_1ACF08 + 12) > 0 )
+  if ( dword_1ACF08->unknown12 > 0 )
   {
     dword_1ACF10 = dword_1ACEFC;
     v8 = 0;
-    dword_1ACF04 = dword_1ACEFC + *(int16_t *)(dword_1ACF08 + 12);
-    if ( *(_BYTE *)(fmtTextState_1ACF14 + 40) )
+    dword_1ACF04 = dword_1ACEFC + dword_1ACF08->unknown12;
+    if ( fmtTextState_1ACF14->unknown40 )
     {
       fontEffect_1B3E86 = dword_1ACF10->unknown5 & 0xF;
       v0 = dword_1ACF10->unknown5 & 0xE0;
@@ -3468,7 +3386,7 @@ void sub_106171()
       byte_1ACFBC = dword_1ACF10->unknown5;
       sub_10688C(dword_1ACF10->unknown4);
       byte_1ACFBB = dword_1ACF10->unknown4;
-      *(_BYTE *)(fmtTextState_1ACF14 + 40) = 0;
+      fmtTextState_1ACF14->unknown40 = 0;
     }
     do
     {
@@ -3520,13 +3438,13 @@ void sub_106171()
       v4 = word_1B43A8[dword_1ACF10->unknown4 & 0x7F] + v3;
       if ( v4 > word_1ACF1E )
         word_1ACF1E = v4;
-      if ( *(_BYTE *)(fmtTextState_1ACF14 + 20) )
+      if ( fmtTextState_1ACF14->unknown20 )
       {
         if ( fontEffect_1B3E86 )
         {
           memset(byte_1B3E7C, word_18450C, 8);
           v5 = v8 + 1;
-          if ( *(_DWORD *)(fmtTextState_1ACF14 + 16) )
+          if ( fmtTextState_1ACF14->unknown16 )
           {
             if ( fontEffect_1B3E86 != 2 )
             {
@@ -3535,17 +3453,17 @@ void sub_106171()
                 v5,
                 (int16_t)(dword_1ACF10->unknown2 + 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
                 (int16_t)(dword_1ACF10->unknown2 + 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v7,
                 dword_1ACF10->unknown2,
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
             if ( fontEffect_1B3E86 != 1 && fontEffect_1B3E86 != 3 )
             {
@@ -3553,17 +3471,17 @@ void sub_106171()
                 (int16_t)(v8 - 1),
                 dword_1ACF10->unknown2,
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 - 1),
                 (int16_t)(dword_1ACF10->unknown2 - 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
                 (int16_t)(dword_1ACF10->unknown2 - 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
             if ( fontEffect_1B3E86 == 3 || fontEffect_1B3E86 == 5 )
             {
@@ -3571,17 +3489,17 @@ void sub_106171()
                 (int16_t)(v8 + 2),
                 (int16_t)(dword_1ACF10->unknown2 + 2),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 + 1),
                 (int16_t)(dword_1ACF10->unknown2 + 2),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 + 2),
                 (int16_t)(dword_1ACF10->unknown2 + 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
             if ( fontEffect_1B3E86 > 3 )
             {
@@ -3589,12 +3507,12 @@ void sub_106171()
                 (int16_t)(v8 + 1),
                 (int16_t)(dword_1ACF10->unknown2 - 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 - 1),
                 (int16_t)(dword_1ACF10->unknown2 + 1),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
             if ( fontEffect_1B3E86 == 5 )
             {
@@ -3602,12 +3520,12 @@ void sub_106171()
                 (int16_t)(v8 + 2),
                 dword_1ACF10->unknown2,
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
                 (int16_t)(dword_1ACF10->unknown2 + 2),
                 dword_1ACF10->unknown7,
-                (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+                (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
           }
           else
@@ -3644,8 +3562,8 @@ void sub_106171()
           }
           qmemcpy(byte_1B3E7C, fontColors1_1B3E88, 8u);
         }
-        if ( *(_DWORD *)(fmtTextState_1ACF14 + 16) )
-          sub_123070(v8, dword_1ACF10->unknown2, dword_1ACF10->unknown7, (int16_t *)(intptr_t)*(uint32_t *)(fmtTextState_1ACF14 + 16));
+        if ( fmtTextState_1ACF14->unknown16 )
+          sub_123070(v8, dword_1ACF10->unknown2, dword_1ACF10->unknown7, (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
         else
           DrawChar_121DEB(v8, (uint16_t)dword_1ACF10->unknown2, dword_1ACF10->unknown7);
       }
@@ -3708,17 +3626,17 @@ char sub_1067F0()
 //----- (0010683F) --------------------------------------------------------
 int sub_10683F()
 {
-  _WORD *v0; // eax
+  type_text_line *v0; // eax
   int result; // eax
 
-  v0 = (_WORD *)dword_1ACF08;
-  *(_WORD *)(dword_1ACF08 + 16) = 0;
-  v0[7] = 0;
-  v0[6] = 0;
-  v0[9] = 0;
-  result = dword_1ACF0C;
-  *(_WORD *)(dword_1ACF0C + 16) = 0;
-  *(_WORD *)(result + 18) = 0;
+  v0 = dword_1ACF08;
+  dword_1ACF08->unknown16 = 0;
+  v0->unknown14 = 0;
+  v0->unknown12 = 0;
+  v0->unknown18 = 0;
+  result = (int)(intptr_t)dword_1ACF0C;
+  dword_1ACF0C->unknown16 = 0;
+  dword_1ACF0C->unknown18 = 0;
   return result;
 }
 
@@ -3750,12 +3668,12 @@ int sub_1068F1()
   int64_t v6; // rax
   int16_t v7; // cx
 
-  result = dword_1ACF08;
+  result = (int)(intptr_t)dword_1ACF08;
   v1 = 0;
-  if ( *(int16_t *)(dword_1ACF08 + 12) > 0 )
+  if ( dword_1ACF08->unknown12 > 0 )
   {
     dword_1ACF10 = dword_1ACEFC;
-    dword_1ACF04 = dword_1ACEFC + *(int16_t *)(dword_1ACF08 + 12);
+    dword_1ACF04 = dword_1ACEFC + dword_1ACF08->unknown12;
     while ( dword_1ACF10 != dword_1ACF04 )
     {
       v1 += dword_1ACF10->unknown0;
@@ -3781,10 +3699,10 @@ int sub_1068F1()
         word_1ACF1E = v5;
       ++dword_1ACF10;
     }
-    v6 = *(int16_t *)(dword_1ACF08 + 10) - dword_1ACEFC->unknown0;
+    v6 = (int16_t)dword_1ACF08->unknown10 - dword_1ACEFC->unknown0;
     v7 = (WORD2(v6) ^ v6) - WORD2(v6);
-    result = dword_1ACF08;
-    *(_WORD *)(dword_1ACF08 + 20) = v7;
+    result = (int)(intptr_t)dword_1ACF08;
+    dword_1ACF08->unknown20 = v7;
   }
   return result;
 }
@@ -3824,8 +3742,8 @@ int16_t sub_106A6E()
 
   word_1ACF1C = 0;
   word_1ACF1E = 0;
-  result = *(_WORD *)(fmtTextState_1ACF14 + 10);
-  word_1ACF18 = *(_WORD *)(fmtTextState_1ACF14 + 6);
+  result = (uint16_t)fmtTextState_1ACF14->unknown10;
+  word_1ACF18 = fmtTextState_1ACF14->unknown6;
   word_1ACF1A = result;
   return result;
 }
@@ -3839,40 +3757,40 @@ int16_t sub_106A6E()
    radek a nevykreslil se vubec. */
 char sub_106AF3()
 {
-  int v0; // eax
-  _WORD *v1; // ecx
+  type_text_fmt *v0; // eax
+  type_text_line *v1; // ecx
   int16_t v2; // bx
   int16_t v3; // dx
-  int v4; // ecx
+  type_text_save *v4; // ecx
   int16_t v5; // si
   int16_t v6; // di
   int16_t v7; // cx
   int16_t v8; // ax
-  int16_t *v9; // eax
-  int v10; // ecx
+  type_text_line *v9; // eax
+  type_text_fmt *v10; // ecx
   int16_t v11; // dx
   int16_t v12; // [esp+0h] [ebp-Ch]
   int16_t v13; // [esp+8h] [ebp-4h]
 
   v0 = fmtTextState_1ACF14;
-  v1 = (_WORD *)dword_1ACF08;
-  v2 = *(_WORD *)(fmtTextState_1ACF14 + 37) + *(_WORD *)(fmtTextState_1ACF14 + 6);
-  v3 = *(_WORD *)(fmtTextState_1ACF14 + 8) - *(_WORD *)(fmtTextState_1ACF14 + 35);
-  *(_WORD *)(dword_1ACF08 + 16) = 0;
-  v1[7] = 0;
-  v1[6] = 0;
-  v1[9] = 0;
+  v1 = dword_1ACF08;
+  v2 = fmtTextState_1ACF14->unknown37 + (uint16_t)fmtTextState_1ACF14->unknown6;
+  v3 = (uint16_t)fmtTextState_1ACF14->unknown8 - fmtTextState_1ACF14->unknown35;
+  dword_1ACF08->unknown16 = 0;
+  v1->unknown14 = 0;
+  v1->unknown12 = 0;
+  v1->unknown18 = 0;
   v4 = dword_1ACF0C;
-  *(_WORD *)(dword_1ACF0C + 16) = 0;
+  dword_1ACF0C->unknown16 = 0;
   v12 = 0;
-  *(_WORD *)(v4 + 18) = 0;
+  v4->unknown18 = 0;
   v5 = v3;
-  if ( *(_BYTE *)(v0 + 40) )
-    v2 += *(_WORD *)(v0 + 33);
+  if ( v0->unknown40 )
+    v2 += v0->unknown33;
   if ( word_1849EE > 0 )
   {
-    v13 = *(_WORD *)fmtTextState_1ACF14;
-    while ( *(int16_t *)(dword_1ACF00 + 5) > 0 && v2 < v3 )
+    v13 = fmtTextState_1ACF14->unknown0;
+    while ( (int16_t)dword_1ACF00->unknown5 > 0 && v2 < v3 )
     {
       v6 = 0;
       do
@@ -3913,26 +3831,26 @@ char sub_106AF3()
       while ( v6 < word_1849EE && v2 < v3 );
     }
   }
-  v9 = (int16_t *)dword_1ACF08;
+  v9 = dword_1ACF08;
   if ( v2 >= v3 )
   {
-    *(_WORD *)(dword_1ACF08 + 6) = 0;
-    v11 = v9[1];
-    v9[2] = v11;
-    *v9 = v11;
-    v9[5] = v11;
+    dword_1ACF08->unknown6 = 0;
+    v11 = (int16_t)v9->unknown2;
+    v9->unknown4 = v11;
+    v9->unknown0 = v11;
+    v9->unknown10 = v11;
   }
   else
   {
-    *(_WORD *)(dword_1ACF08 + 2) = v2;
-    *v9 = v2;
-    v9[5] = v2;
-    v9[2] = v3;
-    v9[4] = v5;
-    v9[3] = v12;
+    dword_1ACF08->unknown2 = v2;
+    v9->unknown0 = v2;
+    v9->unknown10 = v2;
+    v9->unknown4 = v3;
+    v9->unknown8 = v5;
+    v9->unknown6 = v12;
     v10 = fmtTextState_1ACF14;
-    *(_WORD *)(fmtTextState_1ACF14 + 21) = v9[1];
-    *(_WORD *)(v10 + 23) = v9[2];
+    fmtTextState_1ACF14->unknown21 = (int16_t)v9->unknown2;
+    v10->unknown23 = (int16_t)v9->unknown4;
   }
   return v2 >= v3 ? 0 : 1;   /* asm loc_106C77: `xor al,al`, jinak `mov al,1` */
 }

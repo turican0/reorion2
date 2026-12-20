@@ -6630,8 +6630,7 @@ extern int sub_1046CE();
 extern int sub_1046FF();
 // plna signatura: void sub_10478C();
 extern void sub_10478C();
-// plna signatura: int16_t *sub_1047D5();
-int16_t *sub_1047D5();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+type_text_line *sub_1047D5(void);
 // plna signatura: int sub_10487F();
 extern int sub_10487F();
 // plna signatura: char sub_1048AC();
@@ -6640,8 +6639,7 @@ extern char sub_1048AC();
 extern char sub_1048FF();
 // plna signatura: char sub_10494E( int a1);
 extern char sub_10494E();
-// plna signatura: uint8_t *sub_10499B();
-uint8_t *sub_10499B();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+type_text_font *sub_10499B(void);
 // plna signatura: int sub_1049DB();
 extern int sub_1049DB();
 // plna signatura: char sub_104A24();
@@ -15911,12 +15909,12 @@ extern int (*dword_1A11BC)(void);
 #define dword_1A1330 (dword_1A1310 + 8)
 extern int (*dword_1A722C[2])(void);
 extern type_text_glyph *dword_1ACEFC; // wave 23b: real pointer-holder, see orion_data.c
-extern intptr_t dword_1ACF00;
+extern type_text_font *dword_1ACF00;
 extern type_text_glyph *dword_1ACF04;
-extern intptr_t dword_1ACF08;
-extern intptr_t dword_1ACF0C;
+extern type_text_line *dword_1ACF08;
+extern type_text_save *dword_1ACF0C;
 extern type_text_glyph *dword_1ACF10;
-extern intptr_t fmtTextState_1ACF14;
+extern type_text_fmt *fmtTextState_1ACF14;
 extern int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD);
 extern struct DosDta fileSizeInfo_1AD828; /* PORT: DTA pro FINDFIRST, viz orion_data.c */
 #define dword_1AE0A8 dword_1AE0A4[1] /* PORT: prvek [1] tehoz pole, viz orion_data.c */

@@ -1628,12 +1628,12 @@ int (*dword_1A722C[2])(void); // weak
 // Widened to intptr_t; every existing `dword_X + N` / `(T*)dword_X` usage
 // keeps compiling unchanged since intptr_t supports the same arithmetic.
 type_text_glyph *dword_1ACEFC; // laid out characters
-intptr_t dword_1ACF00; // weak
+type_text_font *dword_1ACF00;
 type_text_glyph *dword_1ACF04; // end of them
-intptr_t dword_1ACF08; // weak
-intptr_t dword_1ACF0C; // weak
+type_text_line *dword_1ACF08;
+type_text_save *dword_1ACF0C;
 type_text_glyph *dword_1ACF10; // current one
-intptr_t fmtTextState_1ACF14; // weak
+type_text_fmt *fmtTextState_1ACF14;
 int (*dword_1ACF70)(_DWORD, _DWORD, _DWORD); // weak
    /* vlna 122: barevna rampa (v obrazu neinicializovana) */
    /* vlna 122: barevna rampa (v obrazu neinicializovana) */

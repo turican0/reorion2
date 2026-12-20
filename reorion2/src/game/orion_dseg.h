@@ -4041,10 +4041,7 @@ void InitDataSegment(void);
 #define unk_1ACF78 (*(_UNKNOWN (*)[31])(dseg + 0x34F78))
 #define byte_1ACF97 (*(char (*)[1])(dseg + 0x34F97))
 #define byte_1ACF98 (*(char (*)[16])(dseg + 0x34F98))
-#define unk_1ACFA8 (*(uint32_t *)(dseg + 0x34FA8))
-#define unk_1ACFAC (*(uint32_t *)(dseg + 0x34FAC))
-#define unk_1ACFB0 (*(uint32_t *)(dseg + 0x34FB0))
-#define unk_1ACFB4 (*(_UNKNOWN *)(dseg + 0x34FB4))
+#define unk_1ACFA8 (*(type_text_font *)(dseg + 0x34FA8))   /* saved font, 13 B */
 #define word_1ACFB5 (*(int16_t *)(dseg + 0x34FB5))
 #define dword_1ACFB7 (*(int *)(dseg + 0x34FB7))
 #define byte_1ACFBB (*(char *)(dseg + 0x34FBB))
