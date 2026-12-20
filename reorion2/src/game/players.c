@@ -607,7 +607,7 @@ void sub_E4AB3( int a1, int a2, int a3)
       --v7;
       v8 = &stars_19306C[a1];
       if ( a3 == v8->surrenderTo[v7] )
-        v8->surrenderTo[v7] = *(_BYTE *)((uint8_t*)v8 + v8->surrenderTo[v7] + 103);
+        v8->surrenderTo[v7] = (uint8_t)v8->surrenderTo[v8->surrenderTo[v7]];
     }
   }
   for ( i = numPlayers_199998; i > 0; --i )

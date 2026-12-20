@@ -1687,32 +1687,32 @@ LABEL_5:
     for ( k = 0; k < helpListCount_1844DA; ++k )
     {
       v9 = 5 * k;
-      if ( *(int16_t *)(2 * (int16_t)(5 * k) + helpList_1B0838) != -1 )
+      if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * k)) != -1 )
       {
         EnableClipping_12B634();
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
           *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 2) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
           *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
           *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(2 * v9 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
           word_1844B6);
         DisableClipping_12B65C();
       }
@@ -2027,16 +2027,16 @@ int sub_119732()
     if ( i >= helpListCount_1844DA )
       return 1;
     v5 = 5 * i;
-    if ( *(int16_t *)(2 * (int16_t)(5 * i) + helpList_1B0838) != -1
-      && v3 >= *(int16_t *)(2 * v5 + helpList_1B0838 + 2)
-      && v3 <= *(int16_t *)(2 * v5 + helpList_1B0838 + 6)
-      && v0 >= *(int16_t *)(2 * v5 + helpList_1B0838 + 4)
-      && v0 <= *(int16_t *)(2 * v5 + helpList_1B0838 + 8) )
+    if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * i)) != -1
+      && v3 >= *(int16_t *)(helpList_1B0838 + 2 * v5 + 2)
+      && v3 <= *(int16_t *)(helpList_1B0838 + 2 * v5 + 6)
+      && v0 >= *(int16_t *)(helpList_1B0838 + 2 * v5 + 4)
+      && v0 <= *(int16_t *)(helpList_1B0838 + 2 * v5 + 8) )
     {
       break;
     }
   }
-  ShowHelpPage_A59A1(*(int16_t *)(2 * v5 + helpList_1B0838));   /* 119821 [dword_1A8838 + 2 * var_8] */
+  ShowHelpPage_A59A1(*(int16_t *)(helpList_1B0838 + 2 * v5));   /* 119821 [dword_1A8838 + 2 * var_8] */
   return 0;
 }
 
@@ -4405,32 +4405,32 @@ LABEL_5:
     for ( k = 0; k < helpListCount_1844DA; ++k )
     {
       v16 = 5 * k;
-      if ( *(int16_t *)(2 * (int16_t)(5 * k) + helpList_1B0838) != -1 )
+      if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * k)) != -1 )
       {
         EnableClipping_12B634();
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
           *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 2) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
           *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
           word_1844B6);
         DrawLine_134D2D(
           *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 2) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
           *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(2 * v16 + helpList_1B0838 + 6) >> 16,
+          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
           word_1844B6);
         DisableClipping_12B65C();
       }

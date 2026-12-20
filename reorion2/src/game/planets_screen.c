@@ -155,7 +155,7 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   int16_t v12; // [esp+4h] [ebp-8h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v5 = (int16_t *)(8 * a1 + dword_19C5A4);
+  v5 = (int16_t *)((uint8_t*)dword_19C5A4 + 8 * a1);
   if ( *v5 >= v5[1] )
     v6 = *v5;
   else
@@ -166,7 +166,7 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   v9 = v8;
   if ( v7 >= 500 && v7 < 1000 )
   {
-    result = sub_91151(*(_WORD *)(dword_19C5A4 + 8 * a1 + 4), 443, 17, 180, 116, a2, a3);
+    result = sub_91151(*(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1 + 4), 443, 17, 180, 116, a2, a3);
   }
   else
   {
@@ -709,7 +709,7 @@ void sub_9AF72()
   int16_t j; // bx
   int16_t *v3; // eax
   int v4; // edx
-  int v5; // eax
+  type_rec_19C5A4 *v5; // eax
   int v6; // edx
 
   if ( word_19C5AC )
@@ -725,15 +725,15 @@ void sub_9AF72()
   }
   for ( j = 0; j < word_19C5B0; ++j )
   {
-    if ( v0 == 1 && (v3 = (int16_t *)(dword_19C5A4 + 8 * j), v4 = *v3, v4 > -1) && *v3 < numShips_199994 )
+    if ( v0 == 1 && (v3 = (int16_t *)((uint8_t*)dword_19C5A4 + 8 * j), v4 = *v3, v4 > -1) && *v3 < numShips_199994 )
     {
       sub_9B7F1(j, v4);
     }
     else if ( v0 == 4 )
     {
-      v5 = dword_19C5A4 + 8 * j;
-      v6 = *(int16_t *)(v5 + 2);
-      if ( v6 > -1 && *(int16_t *)(v5 + 2) < numShips_199994 )
+      v5 = &dword_19C5A4[j];
+      v6 = v5->unknown2;
+      if ( v6 > -1 && v5->unknown2 < numShips_199994 )
         sub_9B998(j, v6);
     }
   }
@@ -1189,7 +1189,7 @@ void sub_9B7F1( int a1, int a2)
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = *(_WORD *)(dword_19C5A4 + 8 * a1);
+  v6 = *(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1);
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -1287,7 +1287,7 @@ void sub_9B998( int a1, int a2)
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = *(_WORD *)(dword_19C5A4 + 8 * a1 + 2);
+  v6 = *(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1 + 2);
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -1997,7 +1997,7 @@ int sub_9C9F2( int a1)
   v2 = -1;
   for ( i = 0; (int16_t)i < word_19C5B0 && (int16_t)v2 == -1; ++i )
   {
-    v4 = (_WORD *)(8 * (int16_t)i + dword_19C5A4);
+    v4 = (_WORD *)((uint8_t*)dword_19C5A4 + 8 * (int16_t)i);
     if ( a1 == *v4 || a1 == v4[1] )
       v2 = i;
   }
@@ -2038,7 +2038,7 @@ void sub_9CAA0()
   int16_t *v5; // eax
   _BOOL1 v6; // al
   char v7; // cl
-  int v8; // eax
+  type_rec_19C5A4 *v8; // eax
   _BOOL1 v9; // al
   char v10; // ch
   type_rec_19C5A0 *v11; // eax
@@ -2085,11 +2085,11 @@ LABEL_7:
 LABEL_13:
   for ( i = 0; i < word_19C5B0; ++i )
   {
-    v5 = (int16_t *)(8 * i + dword_19C5A4);
+    v5 = (int16_t *)((uint8_t*)dword_19C5A4 + 8 * i);
     v6 = *v5 != -1 && *((_BYTE *)v5 + 6);
     v7 = v6;
-    v8 = dword_19C5A4 + 8 * i;
-    v9 = *(int16_t *)(v8 + 2) != -1 && *(_BYTE *)(v8 + 7);
+    v8 = &dword_19C5A4[i];
+    v9 = v8->unknown2 != -1 && v8->unknown7;
     v10 = v9;
     if ( v7 || v9 )
     {
@@ -2356,7 +2356,7 @@ int DrawPlanetsScreen_9D0C6()
     DrawPlanetEta_9C600();
   for ( i = 0; i < word_19C5B0 && !byte_19C5E5; ++i )
   {
-    v1 = *(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * *(int16_t *)(dword_19C5A4 + 8 * i + 4)]);
+    v1 = *(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * *(int16_t *)((uint8_t*)dword_19C5A4 + 8 * i + 4)]);
     v2 = &ships_197F9C[v1];
     if ( v2->star >= 500 && (v2->design.type == 1 || v2->design.type == 4) )
       sub_9BC46((uint16_t)ships_197F9C[v1].star);

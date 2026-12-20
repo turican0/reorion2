@@ -842,7 +842,7 @@ LABEL_88:
       curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
       dword_1AD330 = (int)v76;
       dword_1AD398 = (int)v82;
-      dword_1AD39C = (int)v78;
+      dword_1AD39C = (type_rec_1AD39C *)v78;
       ServiceAudioTick_FE8BE((int)v78, 25, v28, a1);
       sub_103AA2();
       ClearFields_11C2F0();
@@ -967,7 +967,7 @@ LABEL_10:
         sub_10CCC5((int)a1);
         if ( a1 != (int16_t *)v82 )
           v76[42 * (int16_t)v100 + 22] = v90;
-        if ( !*(_WORD *)(dword_1AD39C + 12) )
+        if ( !(uint16_t)dword_1AD39C->unknown12 )
           byte_1AD594 = 0;
       }
       if ( !byte_1AD595 )
@@ -1074,7 +1074,7 @@ LABEL_38:
           }
         }
         sub_10CCC5(v73);
-        if ( !*(_WORD *)(dword_1AD39C + 12) )
+        if ( !(uint16_t)dword_1AD39C->unknown12 )
         {
           byte_1AD594 = 0;
           a1 = 0;
@@ -1084,7 +1084,7 @@ LABEL_38:
       {
         v28 = (uint16_t)word_1AD492;
         v74 = (int16_t *)dword_1AD32C;
-        sub_10CEBE(v73, dword_1AD39C, word_1AD492);
+        sub_10CEBE(v73, ((int)(intptr_t)dword_1AD39C), word_1AD492);
         sub_10CC4D(v74);
         v100 = v96;
         v75 = 84 * (int16_t)v96;
@@ -1878,10 +1878,10 @@ void DrawRacesScreen_10C8E0()
     SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
     word_1AD492 = sub_10CEF6((int16_t *)dword_1AD398, v8, 255, 1);
   }
-  if ( *(_WORD *)(dword_1AD39C + 12) )
+  if ( (uint16_t)dword_1AD39C->unknown12 )
   {
     EnableClipping_12B634();
-    FlicDraw_12A478(v8 + 3, v10 + 2, *(_DWORD *)(dword_1AD39C + 24));
+    FlicDraw_12A478(v8 + 3, v10 + 2, (uint32_t)dword_1AD39C->unknown24);
     DisableClipping_12B65C();
   }
   sub_131B5D(255, 10, 20, 5, 40, 60, 10, 7);

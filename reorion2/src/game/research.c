@@ -30,14 +30,14 @@ void sub_10CC4D(int16_t *a1)
   int16_t *v2; // ecx
   _BYTE v3[16]; // [esp+0h] [ebp-10h] BYREF
 
-  sub_10CFD7(dword_1AD39C);
-  v2 = (int16_t *)(intptr_t)*(uint32_t *)(dword_1AD39C + 24);
+  sub_10CFD7(((int)(intptr_t)dword_1AD39C));
+  v2 = (int16_t *)(intptr_t)(uint32_t)dword_1AD39C->unknown24;
   AddPictureToBitmap_12F7E6(1, 1, a1, v2);
   if ( word_1AD492 > 1 )
   {
     SetFontStyleOutline_120D79(2, (int)&unk_1840AF);
     itoa(word_1AD492, v3, 10, v2);
-    PrintToBitmap_122A6E(8, 4, (int)v3, *(_DWORD *)(dword_1AD39C + 24));
+    PrintToBitmap_122A6E(8, 4, (int)v3, (uint32_t)dword_1AD39C->unknown24);
   }
   CancelColonistPick_C0ABC();
 }
@@ -48,34 +48,34 @@ void sub_10CCC5(int a1)
 {
   int v1; // esi
   int v2; // edx
-  int v3; // edx
+  type_rec_1AD39C *v3; // edx
   int16_t v4; // cx
   int16_t v5; // bx
 
-  if ( *(_WORD *)(dword_1AD39C + 12) )
+  if ( (uint16_t)dword_1AD39C->unknown12 )
   {
-    v1 = *(uint16_t *)(dword_1AD39C + 12);
+    v1 = (uint16_t)dword_1AD39C->unknown12;
     v2 = *(uint16_t *)(a1 + 12);
     if ( v2 + v1 > 63 )
     {
       LOWORD(v1) = 63 - v2;
-      word_1AD492 = *(_WORD *)(dword_1AD39C + 12) - (63 - v2);
+      word_1AD492 = (uint16_t)dword_1AD39C->unknown12 - (63 - v2);
     }
     v3 = dword_1AD39C;
     v4 = v1;
-    if ( (uint16_t)v1 > *(_WORD *)(dword_1AD39C + 12) )
-      v4 = *(_WORD *)(dword_1AD39C + 12);
+    if ( (uint16_t)v1 > (uint16_t)dword_1AD39C->unknown12 )
+      v4 = (uint16_t)dword_1AD39C->unknown12;
     if ( v4 )
     {
       *(_WORD *)(a1 + 12) += v4;
-      v5 = *(_WORD *)(v3 + 16);
-      *(_WORD *)(v3 + 12) -= v4;
+      v5 = *(_WORD *)((uint8_t*)v3 + 16);
+      v3->unknown12 -= v4;
       *(_WORD *)(a1 + 16) = v5;
-      *(_DWORD *)(a1 + 20) = *(_DWORD *)(v3 + 20);
+      *(_DWORD *)(a1 + 20) = *(_DWORD *)((uint8_t*)v3 + 20);
       sub_10CDD8((_WORD *)a1);
-      sub_10CDD8((_WORD *)v3);
+      sub_10CDD8((_WORD *)((int)(intptr_t)v3));
     }
-    if ( *(_WORD *)(dword_1AD39C + 12) )
+    if ( (uint16_t)dword_1AD39C->unknown12 )
       sub_10CC4D((int16_t *)dword_1AD32C);
     else
       sub_24E96(dword_1AD328);
@@ -86,7 +86,7 @@ void sub_10CCC5(int a1)
 //----- (0010CD65) --------------------------------------------------------
 void sub_10CD65(int a1, int16_t *a2)
 {
-  int v4; // eax
+  type_rec_1AD39C *v4; // eax
   int16_t v5; // cx
   int v6; // edx
   int16_t v7; // bx
@@ -98,12 +98,12 @@ void sub_10CD65(int a1, int16_t *a2)
     v5 = *(_WORD *)(a1 + 12);
   if ( v5 )
   {
-    *(_WORD *)(dword_1AD39C + 12) += v5;
+    dword_1AD39C->unknown12 += v5;
     v7 = *(_WORD *)(a1 + 16);
     *(_WORD *)(v6 + 12) -= v5;
-    *(_WORD *)(v4 + 16) = v7;
-    *(_DWORD *)(v4 + 20) = *(_DWORD *)(v6 + 20);
-    sub_10CDD8((_WORD *)v4);
+    *(_WORD *)((uint8_t*)v4 + 16) = v7;
+    *(_DWORD *)((uint8_t*)v4 + 20) = *(_DWORD *)(v6 + 20);
+    sub_10CDD8((_WORD *)((int)(intptr_t)v4));
     sub_10CDD8((_WORD *)v6);
   }
   sub_10CC4D(a2);

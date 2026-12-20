@@ -906,6 +906,91 @@ typedef struct {
     uint8_t unknown0[45];            // +0
 } type_rec_19B710;                   // 45 B
 
+/* dword_19DEB4; layout from the access widths */
+typedef struct {
+    uint8_t unknown0;                // +0
+    uint8_t unknown1;                // +1
+    uint8_t unknown2[3];             // +2
+    uint8_t unknown5;                // +5
+    uint8_t unknown6[2];             // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+    int16_t unknown12;               // +12
+    uint8_t unknown14[49];           // +14
+    int16_t unknown63;               // +63
+    uint8_t unknown65[1];            // +65
+    uint8_t unknown66;               // +66
+} type_rec_19DEB4;                   // 67 B
+
+/* dword_19F378; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    uint8_t unknown2[8];             // +2
+    int16_t unknown10[6];            // +10
+    uint8_t unknown22;               // +22
+    uint8_t unknown23[1];            // +23
+    uint8_t unknown24;               // +24
+    uint8_t unknown25;               // +25
+} type_rec_19F378;                   // 26 B
+
+/* dword_19DEB8; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[1];             // +0
+    uint8_t unknown1;                // +1
+    uint8_t unknown2[1];             // +2
+    int16_t unknown3;                // +3
+    uint8_t unknown5[1];             // +5
+    int16_t unknown6;                // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+    int16_t unknown12;               // +12
+    uint8_t unknown14;               // +14
+} type_rec_19DEB8;                   // 15 B
+
+/* dword_19D224; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[4];             // +0
+    int16_t unknown4;                // +4
+    int16_t unknown6;                // +6
+    uint8_t unknown8;                // +8
+    uint8_t unknown9[2];             // +9
+    uint8_t unknown11;               // +11
+} type_rec_19D224;                   // 12 B
+
+/* element of dword_1AA3B0 records; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[2];             // +0
+    uint8_t unknown2;                // +2
+    uint8_t unknown3[2];             // +3
+    uint8_t unknown5;                // +5
+    uint8_t unknown6;                // +6
+    uint8_t unknown7;                // +7
+    uint16_t unknown8;               // +8
+    uint8_t unknown10;               // +10
+} type_rec_1AA3B0_item;              // 11 B
+
+/* dword_1AA3B0: table of 88 B records */
+typedef struct {
+    type_rec_1AA3B0_item items[8];   // +0
+} type_rec_1AA3B0;                   // 88 B
+
+/* dword_1AD39C; layout from the access widths */
+typedef struct {
+    uint8_t unknown0[12];            // +0
+    int16_t unknown12;               // +12
+    uint8_t unknown14[10];           // +14
+    int32_t unknown24;               // +24
+} type_rec_1AD39C;                   // 28 B
+
+/* dword_19C5A4; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    int16_t unknown2;                // +2
+    int16_t unknown4;                // +4
+    uint8_t unknown6;                // +6
+    uint8_t unknown7;                // +7
+} type_rec_19C5A4;                   // 8 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -942,3 +1027,11 @@ typedef char type_rec_18AC04_size_check[(sizeof(type_rec_18AC04) == 29714) ? 1 :
 typedef char type_flic_header_size_check[(sizeof(type_flic_header) == 18) ? 1 : -1];
 typedef char type_rec_19C090_size_check[(sizeof(type_rec_19C090) == 14) ? 1 : -1];
 typedef char type_rec_19B710_size_check[(sizeof(type_rec_19B710) == 45) ? 1 : -1];
+typedef char type_rec_19DEB4_size_check[(sizeof(type_rec_19DEB4) == 67) ? 1 : -1];
+typedef char type_rec_19F378_size_check[(sizeof(type_rec_19F378) == 26) ? 1 : -1];
+typedef char type_rec_19DEB8_size_check[(sizeof(type_rec_19DEB8) == 15) ? 1 : -1];
+typedef char type_rec_19D224_size_check[(sizeof(type_rec_19D224) == 12) ? 1 : -1];
+typedef char type_rec_1AA3B0_item_size_check[(sizeof(type_rec_1AA3B0_item) == 11) ? 1 : -1];
+typedef char type_rec_1AA3B0_size_check[(sizeof(type_rec_1AA3B0) == 88) ? 1 : -1];
+typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1];
+typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];

@@ -3544,8 +3544,8 @@ LABEL_18:
             v8 = *(int16_t *)((char *)&word_17E07F + 13 * v26);
             v9 = dword_1975C4;
             v10 = dword_192694;
-            *(_WORD *)(((int)(intptr_t)dword_192694) + 6 * dword_1975C4->unknown8) = v4;
-            *(_DWORD *)(6 * v9->unknown8 + ((int)(intptr_t)v10) + 2) = *(int *)((char *)&dword_17D916 + 23 * v8);
+            dword_192694[dword_1975C4->unknown8].unknown0 = v4;
+            *(_DWORD *)((uint8_t*)v10 + 6 * v9->unknown8 + 2) = *(int *)((char *)&dword_17D916 + 23 * v8);
             v11 = 2 * word_199856 + ((int)(intptr_t)shipDesignState_1927A8);
             if ( *(int16_t *)(v11 + 53) > 0 && *(_WORD *)(v11 + 53) == v4 )
               word_19B972 = (uint16_t)v9->unknown8;

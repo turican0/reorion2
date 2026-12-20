@@ -1331,6 +1331,13 @@ PoolMemType* dword_192EF4; // weak
 uint8_t* dword_193068; // weak
 type_star* stars_19306C;
 type_planet* planets_1930D4;
+type_rec_19C5A4* dword_19C5A4;   /* was an int dseg slot */
+type_rec_1AD39C* dword_1AD39C;   /* was an int dseg slot */
+type_rec_1AA3B0* dword_1AA3B0;   /* was an int dseg slot */
+type_rec_19D224* dword_19D224;   /* was an int dseg slot */
+type_rec_19DEB8* dword_19DEB8;   /* was an int dseg slot */
+type_rec_19F378* dword_19F378;   /* was an int dseg slot */
+type_rec_19DEB4* dword_19DEB4;   /* was an int dseg slot */
 type_rec_19B710* dword_19B710;   /* was an int dseg slot */
 type_rec_19C090* dword_19C090;   /* was an int dseg slot */
 type_flic_header* curFlic_1BC2A8;   /* was an int dseg slot */

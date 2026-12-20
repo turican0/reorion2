@@ -2323,48 +2323,48 @@ LABEL_23:
   }
 LABEL_16:
   v11 = curFlic_1BC2A8;
-  ++*(_WORD *)(dword_19D224 + 4);
-  ++*(_WORD *)(((int)(intptr_t)v11) + 4);
+  ++dword_19D224->unknown4;
+  ++*(_WORD *)((uint8_t*)v11 + 4);
   if ( (v11->unknown11 & 0x20) == 0 )
   {
-    if ( *(_WORD *)(((int)(intptr_t)v11) + 4) < v11->unknown6 )
+    if ( *(_WORD *)((uint8_t*)v11 + 4) < v11->unknown6 )
       goto LABEL_36;
     v13 = v11->unknown8;
     goto LABEL_35;
   }
-  if ( v11->unknown8 < *(int16_t *)(((int)(intptr_t)v11) + 4) )
+  if ( v11->unknown8 < *(int16_t *)((uint8_t*)v11 + 4) )
   {
-    if ( *(int16_t *)(((int)(intptr_t)v11) + 4) == v11->unknown8 + 1 )
+    if ( *(int16_t *)((uint8_t*)v11 + 4) == v11->unknown8 + 1 )
     {
-      *(_WORD *)(((int)(intptr_t)v11) + 4) = 0;
+      *(_WORD *)((uint8_t*)v11 + 4) = 0;
       goto LABEL_36;
     }
-    if ( *(_WORD *)(((int)(intptr_t)v11) + 4) < v11->unknown6 )
+    if ( *(_WORD *)((uint8_t*)v11 + 4) < v11->unknown6 )
       goto LABEL_36;
     v13 = v11->unknown6 - 1;
 LABEL_35:
-    *(_WORD *)(((int)(intptr_t)v11) + 4) = v13;
+    *(_WORD *)((uint8_t*)v11 + 4) = v13;
   }
 LABEL_36:
-  if ( (*(_BYTE *)(dword_19D224 + 11) & 0x20) == 0 )
+  if ( (dword_19D224->unknown11 & 0x20) == 0 )
   {
-    if ( *(_WORD *)(dword_19D224 + 4) < *(_WORD *)(dword_19D224 + 6) )
+    if ( (uint16_t)dword_19D224->unknown4 < (uint16_t)dword_19D224->unknown6 )
       return;
-    v14 = *(uint8_t *)(dword_19D224 + 8);
+    v14 = dword_19D224->unknown8;
     goto LABEL_44;
   }
-  if ( *(uint8_t *)(dword_19D224 + 8) >= *(int16_t *)(dword_19D224 + 4) )
+  if ( dword_19D224->unknown8 >= dword_19D224->unknown4 )
     return;
-  if ( *(int16_t *)(dword_19D224 + 4) == *(uint8_t *)(dword_19D224 + 8) + 1 )
+  if ( dword_19D224->unknown4 == dword_19D224->unknown8 + 1 )
   {
-    *(_WORD *)(dword_19D224 + 4) = 0;
+    dword_19D224->unknown4 = 0;
     return;
   }
-  if ( *(_WORD *)(dword_19D224 + 4) >= *(_WORD *)(dword_19D224 + 6) )
+  if ( (uint16_t)dword_19D224->unknown4 >= (uint16_t)dword_19D224->unknown6 )
   {
-    v14 = *(_WORD *)(dword_19D224 + 6) - 1;
+    v14 = (uint16_t)dword_19D224->unknown6 - 1;
 LABEL_44:
-    *(_WORD *)(dword_19D224 + 4) = v14;
+    dword_19D224->unknown4 = v14;
   }
 }
 // A530C: v19 (stack slot) is unset on one path - the original reads the same uninitialized slot there

@@ -3307,7 +3307,7 @@ LABEL_76:
           v12 = planets_1930D4;
           planets_1930D4[v4->planet].foodbase += g_orion150 ? *Hook150_Eseg(0x23CDDC) : 1;   /* 1.50 0142E8 */
           v39 = 0;
-          *(_BYTE *)(((int)(intptr_t)v12) + 17 * v4->planet + 16) |= 2u;
+          v12[v4->planet].flags |= 2u;
         }
         goto LABEL_95;
       }
