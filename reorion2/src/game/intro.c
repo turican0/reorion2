@@ -284,7 +284,7 @@ void sub_252A7(int a1)
           v4 = &players_197F98[j];
           if ( v4->objective != 100 && !v4->traits[19] )
           {
-            v5 = j + (uint8_t*)players_197F98 + 3753 * i;
+            v5 = j + (uint8_t *)&players_197F98[i];
             if ( *(_BYTE *)(v5 + 1412) )
             {
               v6 = *(char *)(v5 + 1559) + 50;

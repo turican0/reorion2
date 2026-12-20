@@ -1655,7 +1655,7 @@ char sub_122CC()
 
   result = (uint8_t*)stars_19306C;
   v6 = 0;
-  v1 = (uint8_t*)stars_19306C + 113 * numStars_19999A;
+  v1 = (uint8_t *)&stars_19306C[numStars_19999A];
   while ( v1 > (uint8_t*)stars_19306C )
   {
     v1 -= 113;
@@ -2117,7 +2117,7 @@ void sub_12983(int16_t *a1)
         else
           *v17 = 0;
         v18 = (int16_t)v15;
-        v19 = (int16_t)v15 + (uint8_t*)players_197F98 + 3753 * (int16_t)i;
+        v19 = (int16_t)v15 + (uint8_t *)&players_197F98[(int16_t)i];
         if ( *(_BYTE *)(v19 + 2238) )
         {
           v18 = 3 * (int16_t)v15;
@@ -2235,7 +2235,7 @@ int sub_12D75(int a1, int a2, int a3)
   v4 = a2;
   v10 = 361 * a1;
   memset(361 * a1 + (uint8_t*)colonies_192B18, 0, 361);
-  v5 = (uint8_t*)planets_1930D4 + 17 * a2;
+  v5 = (uint8_t *)&planets_1930D4[a2];
   v6 = v10 + (uint8_t*)colonies_192B18;
   *(_WORD *)v5 = v3;
   *(_WORD *)(v6 + 4) = -1;
@@ -3094,7 +3094,7 @@ LABEL_56:
     ships_197F9C[numShips_199994].owner = a2;
     sub_AF7B4(a2, 0, v3);
     ships_197F9C[numShips_199994].owner = a2;
-    Hook150_1E19B1(a2, (int)(intptr_t)((uint8_t*)players_197F98 + 3753 * a2 + 1301), v3);   /* 1.50 13F1F */
+    Hook150_1E19B1(a2, (int)(intptr_t)((uint8_t *)&players_197F98[a2] + 1301), v3);   /* 1.50 13F1F */
     sub_AF7B4(a2, 5, v3);
   }
   v25 = 361 * v3;
@@ -3345,7 +3345,7 @@ LABEL_77:
   if ( a2 <= 0x2Cu )
   {
     v36 = v4->planet;
-    v9 = (uint8_t *)((uint8_t*)planets_1930D4 + 17 * v36);
+    v9 = (uint8_t *)&planets_1930D4[v36];
     v37 = (uint8_t)(int8_t)v4->climate;
     switch ( (int8_t)v4->climate )
     {

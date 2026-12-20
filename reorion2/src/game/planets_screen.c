@@ -30,7 +30,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
   {
     ServiceAudioTick_FE8BE(v6, v4, v2, v5);
     v4 = (uint8_t*)planets_1930D4;
-    v6 = (uint8_t*)planets_1930D4 + 17 * v3;
+    v6 = (uint8_t *)&planets_1930D4[v3];
     LOBYTE(v2) = *(_BYTE *)(v6 + 4) == 3;
     if ( *(_BYTE *)(v6 + 4) == 3 )
     {
@@ -192,7 +192,7 @@ int sub_9A5E8( int a1)
   v2 = 0;
   for ( i = 0; i < dword_1975C4->unknown8 && v1 == -1; ++i )
   {
-    v4 = (int16_t *)((uint8_t*)dword_19C5A0 + 28 * i);
+    v4 = (int16_t *)&dword_19C5A0[i];
     if ( planets_1930D4[v4[5]].star == a1 )
     {
       if ( v4[8] >= v4[9] )
@@ -1599,7 +1599,7 @@ void DrawPlanetsListRow_9BF70()
     LOWORD(v2) = word_1822B8[(int16_t)v69];
     v57 = v2 + 39;
     HIWORD(v4) = HIWORD(((int)(intptr_t)dword_19C5A0));
-    v3 = (_WORD *)((uint8_t*)dword_19C5A0 + 28 * (int16_t)v65);
+    v3 = (_WORD *)&dword_19C5A0[(int16_t)v65];
     LOWORD(v4) = v3[5];
     v5 = 0;
     v66 = v4;
@@ -2680,7 +2680,7 @@ int sub_9D816( int a1)
   {
     if ( i != a1 && *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + i + 1551) == 1 )
       v8[i] = 2;
-    if ( *(_WORD *)(2 * i + (uint8_t*)players_197F98 + 3753 * a1 + 498) )
+    if ( *(_WORD *)(2 * i + (uint8_t *)&players_197F98[a1] + 498) )
       v8[i] = 5;
   }
   if ( scoreScreenState_19C7C0->unknown140 >= 16 )

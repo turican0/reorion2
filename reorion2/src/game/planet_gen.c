@@ -799,7 +799,7 @@ char sub_8C840( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
   v8 = planets_1930D4;
   do
   {
-    v9 = (uint8_t*)stars_19306C + 113 * a1;
+    v9 = (uint8_t *)&stars_19306C[a1];
     LOWORD(v9) = *(_WORD *)(2 * (int16_t)v31 + v9 + 74);
     v29 = v9;
     if ( (int16_t)v9 > -1 )
@@ -903,7 +903,7 @@ LABEL_56:
           goto LABEL_57;
         if ( !v34 )
           goto LABEL_56;
-        v14 = (uint8_t*)stars_19306C + 113 * a1;
+        v14 = (uint8_t *)&stars_19306C[a1];
         v17 = 17 * *(int16_t *)(v14 + 2 * v19 + 74);
         v16 = (uint8_t*)planets_1930D4;
 LABEL_49:
@@ -929,7 +929,7 @@ LABEL_49:
         {
           if ( v34 )
           {
-            v14 = (uint8_t*)stars_19306C + 113 * a1;
+            v14 = (uint8_t *)&stars_19306C[a1];
             v21 = *a3;
             planets_1930D4[*(int16_t *)(v14 + 2 * v20 + 74)].special = *a3;
             *(_BYTE *)(v14 + 40) = v21;

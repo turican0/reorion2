@@ -689,8 +689,8 @@ int sub_10DB69(int a1, int16_t *a2)
   ShowResearchCompleted_10D1FC(currentPlayer_19999C);
   if ( g_orion150 )   /* 1.50 10DB91: sub_1E28E2 */
   {
-    *((uint8_t *)players_197F98 + 3753 * currentPlayer_19999C + 801) = 0;
-    *((uint8_t *)players_197F98 + 3753 * currentPlayer_19999C + 48) = 0;
+    *((uint8_t *)&players_197F98[currentPlayer_19999C] + 801) = 0;
+    *((uint8_t *)&players_197F98[currentPlayer_19999C] + 48) = 0;
   }
   ResearchScreen_10DC12_131(0, 255, a1, a2);   /* 1.50 10DB96: not hooked */
   FadeOut_C5BB9();
@@ -1918,7 +1918,7 @@ void DrawResearchCost_10F62F(int a1, int a2)
   v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v11);
   v12 = LbxReloadRecords_126BDD(v11, 0, v2, a2, 1u, 1403);
-  v3 = GetResearchFieldCost_E1E96((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, *(int16_t *)((char *)&word_17E07F + 13 * a2));
+  v3 = GetResearchFieldCost_E1E96((uint8_t *)&players_197F98[currentPlayer_19999C], *(int16_t *)((char *)&word_17E07F + 13 * a2));
   LoadLbxMessage_249F9(aBilltextLbx_3, 61, v9, 80);
   itoa(v3, v10, 10, 80);
   v4 = (char *)v9 - 1;   /* vlna 124: cil je sousedni buffer v9, ne &v8 */
@@ -1980,7 +1980,7 @@ char *GetTechNameWithLevel_10F7A1( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a1 < 204 )
     return (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * a1);
-  v3 = *(uint8_t *)(a1 + (uint8_t*)players_197F98 + 3753 * a2 + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
+  v3 = *(uint8_t *)(a1 + (uint8_t *)&players_197F98[a2] + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
   strcpy(byte_17D640, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * a1));
   v4 = &byte_17D640[-1];
   do
@@ -2015,7 +2015,7 @@ int sub_10F884( int a1)
   do
   {
     v3 = (int16_t)result;
-    v4 = *(_BYTE *)((int16_t)result++ + (uint8_t*)players_197F98 + 3753 * a1 + 540);
+    v4 = *(_BYTE *)((int16_t)result++ + (uint8_t *)&players_197F98[a1] + 540);
     byte_1AD59C[v3] = v4;
   }
   while ( (int16_t)result < 8 );

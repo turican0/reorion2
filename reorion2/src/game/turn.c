@@ -1488,7 +1488,7 @@ unsigned int sub_ED44A()
 
   for ( i = (char *)colonies_192B18; ; i += 361 )
   {
-    result = (uint8_t*)colonies_192B18 + 361 * numColonies_199996;
+    result = (uint8_t *)&colonies_192B18[numColonies_199996];
     if ( (unsigned int)i >= result )
       break;
     if ( *i != -1 && !i[6] )
@@ -1510,7 +1510,7 @@ int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
   int16_t v_bx;
   int v_idx;
 
-  v_rec = (char *)((uint8_t*)colonies_192B18 + 361 * (int16_t)a3);
+  v_rec = (char *)&colonies_192B18[(int16_t)a3];
   sub_EC831(a1, (int16_t)a2, v_rec, (int16_t *)v_A, (int)(intptr_t)v_B);   /* ED4C5 */
   memcpy(a4, v_A, 55);
   memcpy(a4 + 55, v_B, 55);

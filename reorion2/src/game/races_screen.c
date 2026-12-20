@@ -1521,7 +1521,7 @@ void sub_10BFBD(int a1)
         a1 = currentPlayer_19999C;
         if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) )
         {
-          a1 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
+          a1 = (uint8_t *)&players_197F98[currentPlayer_19999C];
           if ( !*(_BYTE *)(*(int16_t *)(v14 + 2) + a1 + 1412) )
           {
             SetFontStyleOutline_120D79(2, &unk_1840AF);

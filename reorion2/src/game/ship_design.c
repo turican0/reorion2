@@ -2829,7 +2829,7 @@ void sub_68413()
     v3 = dword_1975C4;
     if ( dword_1975C4->unknown8 >= 40 )
       break;
-    if ( *(_BYTE *)(*(int16_t *)((char *)&word_17EEE6 + 47 * v2) + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 279) == 3 )
+    if ( *(_BYTE *)(*(int16_t *)((char *)&word_17EEE6 + 47 * v2) + (uint8_t *)&players_197F98[currentPlayer_19999C] + 279) == 3 )
     {
       word_18B0E0[dword_1975C4->unknown8] = v2;
       if ( (int16_t)++v3->unknown8 >= 40 )
@@ -5370,7 +5370,7 @@ int16_t sub_6B949()
   if ( !byte_199EF1 )
     return dword_19B998;
   sub_6A6A1((int)v1);
-  return sub_D108B(currentPlayer_19999C, 99 * word_199838 + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 806, (int)v1);
+  return sub_D108B(currentPlayer_19999C, 99 * word_199838 + (uint8_t *)&players_197F98[currentPlayer_19999C] + 806, (int)v1);
 }
 
 
@@ -7093,7 +7093,7 @@ int sub_6E1A0_131( int a1, int *a2)
   int v3; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  result = (uint8_t*)players_197F98 + 3753 * a1;
+  result = (uint8_t *)&players_197F98[a1];
   if ( *(_BYTE *)(result + 2207) )
   {
     if ( *(_BYTE *)(result + 2207) != 1 )
@@ -7649,7 +7649,7 @@ void sub_6EA48( int a1, int a2)
   do
   {
     v7 = (int16_t)v6++;
-    *(_BYTE *)(v7 + (uint8_t*)players_197F98 + 3753 * a1 + 99 * a2 + 829) = 0;
+    *(_BYTE *)(v7 + (uint8_t *)&players_197F98[a1] + 99 * a2 + 829) = 0;
   }
   while ( (int16_t)v6 < 5 );
   v8 = 0;
@@ -7658,7 +7658,7 @@ void sub_6EA48( int a1, int a2)
     v9 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * v8;
     if ( *(int16_t *)(v9 + 181) > 0 )
     {
-      v3 = (uint8_t*)players_197F98 + 3753 * a1 + 806;
+      v3 = (uint8_t *)&players_197F98[a1] + 806;
       SetBit_127712(v3 + 99 * a2 + 23, *(int16_t *)(v9 + 181));
     }
     if ( ++v8 >= 8 )

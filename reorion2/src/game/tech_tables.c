@@ -485,7 +485,7 @@ int sub_5E3FF( int a1, int a2, int a3)
   if ( !v6 )
   {
     v5 = *(_WORD *)(a2 + 2 * Random_1247A0(a3) - 2);
-    result = (uint8_t*)players_197F98 + 3753 * a1;
+    result = (uint8_t *)&players_197F98[a1];
     *(_BYTE *)(v5 + result + 279) = 1;
   }
   return result;
@@ -687,7 +687,7 @@ void sub_5E55F( int a1)
           players_197F98[a1].researchTopics[74] = 0;
           while ( 1 )
           {
-            v18 = (uint8_t*)players_197F98 + 3753 * a1 + v17;
+            v18 = (uint8_t *)&players_197F98[a1] + v17;
             if ( !*(_BYTE *)(v18 + 196) )
               *(_BYTE *)(v18 + 196) = 1;
             if ( ++v17 >= 83 )
@@ -715,7 +715,7 @@ void sub_5E55F( int a1)
                       if ( !*(int16_t *)((char *)word_17D90E + v27) )
                         break;
                       if ( sub_5E481(a1, *(int16_t *)((char *)word_17D90E + v27)) )
-                        *(_BYTE *)(*(int16_t *)((char *)word_17D90E + v27) + (uint8_t*)players_197F98 + 3753 * a1 + 279) = 3;
+                        *(_BYTE *)(*(int16_t *)((char *)word_17D90E + v27) + (uint8_t *)&players_197F98[a1] + 279) = 3;
                     }
                   }
                   else

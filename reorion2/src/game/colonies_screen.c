@@ -1226,7 +1226,7 @@ void DrawSelectedColonyInfo_C3B3C()
   v0 = 0;
   if ( word_182AB7 != -1 )
   {
-    v1 = (uint8_t*)colonies_192B18 + 361 * word_182AB7;
+    v1 = (uint8_t *)&colonies_192B18[word_182AB7];
     v21 = 349;
     v2 = 0;
     v3 = *(_BYTE *)(v1 + 226);
@@ -1276,7 +1276,7 @@ void DrawSelectedColonyInfo_C3B3C()
     v10 = (char *)GetEString_CDF5C(74);
     if ( g_orion150 )   /* 1.50 0C3BCF, 0C3BE8, 0C3BF8, 0C3C0F, C3C14, C3CD3: sub_1E4677, 1E4681, 1E4692, 1E469C - six more arguments */
     {
-      uint8_t *col = (uint8_t *)colonies_192B18 + 361 * word_182AB7;
+      uint8_t *col = (uint8_t *)&colonies_192B18[word_182AB7];
       int16_t sB4 = 0;
       int e9, f0, w125, diff, sum, k;
 
@@ -1311,7 +1311,7 @@ int sub_C3CFB()
   DrawSelectedColonyInfo_C3B3C();
   result = SetColonyFont_BB04E(1u);
   if ( selectedStar_199960 != -1 )
-    return PrintCentered_1210FD(444, 431, (uint8_t*)stars_19306C + 113 * selectedStar_199960);
+    return PrintCentered_1210FD(444, 431, (uint8_t *)&stars_19306C[selectedStar_199960]);
   return result;
 }
 
@@ -1937,7 +1937,7 @@ int sub_C49C9(int a1, int a2)
     v4 = (uint16_t)stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
     if ( v4 == -1 )
       goto LABEL_14;
-    v5 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
+    v5 = (int16_t *)&planets_1930D4[v4];
     v6 = *v5;
     if ( v6 == -1 )
       v7 = *((_BYTE *)v5 + 8);
@@ -2175,7 +2175,7 @@ void sub_C500B(int a1, int a2)
   v13 = v3;
   if ( v3 != -1 )
   {
-    v4 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v3);
+    v4 = (int16_t *)&planets_1930D4[v3];
     v5 = *v4;
     if ( v5 == -1 )
       v6 = *((_BYTE *)v4 + 8);

@@ -131,7 +131,7 @@ char sub_922C2( int a1, int a2, int a3, int a4, char *a5)
   v12 = &stars_19306C[a3];
   if ( !v12->name[0] )
     strcpy(((char *)v12), v26);
-  GetStringWidth_12066F((uint8_t*)stars_19306C + 113 * a3);
+  GetStringWidth_12066F((uint8_t *)&stars_19306C[a3]);
   return v22;
 }
 
@@ -1192,7 +1192,7 @@ LABEL_36:
       v10 = &leaders_1930DC[v8];
       if ( v10->eta <= 0 )
       {
-        sprintf(v22, "%s (%s)", ((char *)v7), (char *)((uint8_t*)leaders_1930DC + 59 * v8));
+        sprintf(v22, "%s (%s)", ((char *)v7), (char *)&leaders_1930DC[v8]);
       }
       else
       {
@@ -3407,7 +3407,7 @@ void sub_964BB()
     v3 = &leaders_1930DC[v2];
     if ( v3->eta <= 0 )
     {
-      sprintf(v9, "%s (%s)", (char *)((uint8_t*)ships_197F9C + v1), (char *)((uint8_t*)leaders_1930DC + 59 * v2));
+      sprintf(v9, "%s (%s)", (char *)((uint8_t*)ships_197F9C + v1), (char *)&leaders_1930DC[v2]);
     }
     else
     {
@@ -4344,7 +4344,7 @@ int16_t *FormatLeaderTitle_97588( int a1, int a2)
   do
     ++v10;
   while ( *v10 );
-  strcpy(v10, (char *)((uint8_t*)leaders_1930DC + 59 * v8));
+  strcpy(v10, (char *)&leaders_1930DC[v8]);
   if ( v17 && (uint8_t)leaders_1930DC[v8].title[0] )
   {
     if ( language_199CAE == 4 )
@@ -4376,7 +4376,7 @@ int16_t *FormatLeaderTitle_97588( int a1, int a2)
     do
       ++v14;
     while ( *v14 );
-    strcpy(v14, (char *)((uint8_t*)leaders_1930DC + 59 * a1 + 15));
+    strcpy(v14, (char *)((uint8_t *)&leaders_1930DC[a1] + 15));
   }
   return &textBuffer_18FF78;
 }
@@ -5602,7 +5602,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
       }
     }
     if ( v63 )
-      sub_98CEB((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, 59 * v57 + ((int)(intptr_t)leaders_1930DC), 113 * (int16_t)v60 + (uint8_t*)stars_19306C, v30);
+      sub_98CEB((uint8_t *)&players_197F98[currentPlayer_19999C], 59 * v57 + ((int)(intptr_t)leaders_1930DC), 113 * (int16_t)v60 + (uint8_t*)stars_19306C, v30);
   }
   else
   {
@@ -5696,7 +5696,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
       }
       if ( v18 )
       {
-        sub_98DAD((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, ((int)(intptr_t)leaders_1930DC) + 59 * v57, 129 * (int16_t)v62 + (uint8_t*)ships_197F9C, v10);
+        sub_98DAD((uint8_t *)&players_197F98[currentPlayer_19999C], ((int)(intptr_t)leaders_1930DC) + 59 * v57, 129 * (int16_t)v62 + (uint8_t*)ships_197F9C, v10);
         if ( g_orion150 )   /* 1.50 098A46: sub_1E393E - pusha / sub_1EA15B(the leader) / popa */
           sub_1EA15B((int16_t)v62);
       }
@@ -5928,7 +5928,7 @@ void sub_98FEE(int16_t *a1)
     DrawMainScreen_84E9D();
     CopyBackToOff_124E36();
     sub_124C08();
-    v14 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1;
+    v14 = (uint8_t *)&players_197F98[currentPlayer_19999C] + 1;
     v1 = GetHString_7A990(0x11Cu);
     sprintf(v18, v1, v14);
     v2 = SliderPopup_C9EB0(0, 66, (int)v18, 0, a1, 0);
@@ -5984,7 +5984,7 @@ LABEL_6:
       }
       strcpy(v17, GetHString_7A990(0x132u));
       a1 = (int16_t *)v17;
-      v16 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1;
+      v16 = (uint8_t *)&players_197F98[currentPlayer_19999C] + 1;
       v13 = FormatLeaderTitle_97588(v3, 1);
       sprintf(v18, v17, v13, v16);
       if ( (uint16_t)ShowMessageByType_7A25F(&byte_199F28, (int)v18, 1) )

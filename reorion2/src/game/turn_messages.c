@@ -961,7 +961,7 @@ int sub_EFCEA(int a1, int a2)
   qmemcpy(v9, v4, sizeof(v9));
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v10);
   SetFontColors3_120F07((int)v9);
-  sprintf(v8, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
+  sprintf(v8, "(%s)  ", (char *)((uint8_t *)&players_197F98[currentPlayer_19999C] + 1));
   v5 = GetStringWidth_12066F(v8);
   byte_1AAC54 = 0;
   netScreenState_192680->unknown187[0] = (uint16_t)sub_115BEA(

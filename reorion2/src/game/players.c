@@ -507,7 +507,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
   v5 = 10;
   do
   {
-    v6 = *(int16_t *)(v5 + (uint8_t*)stars_19306C + 113 * a1 + 72);
+    v6 = *(int16_t *)(v5 + (uint8_t *)&stars_19306C[a1] + 72);
     v5 -= 2;
     if ( v6 != -1 )
     {
@@ -1105,7 +1105,7 @@ void UpdateAllStarSummaries_E5408()
 {
   _BYTE *i; // edx
 
-  for ( i = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)i) )
+  for ( i = (_BYTE *)&stars_19306C[numStars_19999A]; (unsigned int)i > (uint8_t*)stars_19306C; UpdateStarSummary_E5296((type_star *)i) )
     i -= 113;
 }
 
@@ -1385,7 +1385,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   LOWORD(v4) = sub_EB192(a1);
   ServiceAudioTick_FE8BE(0, a2, a3, a4);
   v22 = 30000;
-  for ( i = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996); (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)i, a4) )
+  for ( i = (char *)&colonies_192B18[numColonies_199996]; (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)i, a4) )
     i -= 361;
   LOWORD(v6) = UpdatePlayerDriveSpeeds_10038C();
   RecalculateAllColonies_E2B31(0, (int)a4);
@@ -1528,7 +1528,7 @@ int GetPopulationAtStar_E5B69( int a1, int a2)
   while ( 1 )
   {
     v4 -= 2;
-    v6 = *(int16_t *)(v4 + (uint8_t*)stars_19306C + 113 * a2 + 74);
+    v6 = *(int16_t *)(v4 + (uint8_t *)&stars_19306C[a2] + 74);
     if ( v6 != -1 )
     {
       v7 = planets_1930D4[v6].colony;
@@ -1578,13 +1578,13 @@ int sub_E5BE3(int a1, int a2, int a3)
     for ( v_k = 10; v_k > 0; )   /* E5C38: the five planet slots, +4Ah */
     {
       v_k -= 2;
-      v_pl = *(int16_t *)((uint8_t*)stars_19306C + 113 * v_star + v_k + 74);
+      v_pl = *(int16_t *)((uint8_t *)&stars_19306C[v_star] + v_k + 74);
       if ( v_pl == -1 )
         continue;
       v_col = planets_1930D4[v_pl].colony;
       if ( v_col == -1 )
         continue;
-      v_c = (char *)((uint8_t*)colonies_192B18 + 361 * v_col);
+      v_c = (char *)&colonies_192B18[v_col];
       if ( (int16_t)*v_c == v62 )
         v_pairs[2 * v_i + 1] += (uint8_t)v_c[10];
     }
@@ -1615,7 +1615,7 @@ int sub_E5CD4( int a1, int a2, int a3)
 
   a1 = (int16_t)a1;   /* eax spilled to var_18 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v17 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * a2 + 804);
+  v17 = *(_WORD *)((uint8_t *)&players_197F98[a2] + 804);
   v16 = 0;
   v3 = 0;
   v4 = 113 * numStars_19999A + (uint8_t*)stars_19306C;

@@ -413,7 +413,7 @@ LABEL_61:
     }
     else
     {
-      v14 = (uint8_t*)ships_197F9C + 129 * v18;
+      v14 = (uint8_t *)&ships_197F9C[v18];
       if ( *(_BYTE *)(v14 + 100) == 1 )
       {
         LOWORD(v14) = *(uint8_t *)(v14 + 16);
@@ -525,7 +525,7 @@ int sub_5DE49( int a1, int a2, int16_t *a3)
     if ( v5 > -1 )
     {
       *(_WORD *)(a2 + 4 * *a3) = v5;
-      result = (uint8_t*)ships_197F9C + 129 * v5;
+      result = (uint8_t *)&ships_197F9C[v5];
       v6 = *(_BYTE *)(result + 17);
       if ( v6 )
       {

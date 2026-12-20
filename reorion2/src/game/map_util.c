@@ -77,7 +77,7 @@ void ValidatePlanetOrbits_78E67()
             v4->orbit,
             j);
           _wcpp_1_unwind_leave(0, 2, aRelateGameCond);
-          _wcpp_1_unwind_leave(0, 3, "(%s)", (char *)((uint8_t*)stars_19306C + 113 * j));
+          _wcpp_1_unwind_leave(0, 3, "(%s)", (char *)&stars_19306C[j]);
           DebugPause_6497C();
         }
         v5[k] = 1;
@@ -1219,7 +1219,7 @@ int16_t sub_7A0D9( int a1)
 _BOOL1 IsOrionStar_7A115( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return strcmp((uint8_t*)stars_19306C + 113 * a1, aOrion) == 0;
+  return strcmp((uint8_t *)&stars_19306C[a1], aOrion) == 0;
 }
 
 

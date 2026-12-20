@@ -548,7 +548,7 @@ int sub_C760E(int a1, int a2, char *a3)
   }
   if ( a2 == 47 )
   {
-    v5 = (uint8_t *)players_197F98 + 3753 * (int16_t)a1;
+    v5 = (uint8_t *)&players_197F98[(int16_t)a1];
     if ( !(*(char *)(v5 + 2207) % 2) )
     {
       v6 = sprintf(v3, (char *)GetEString_CDF5C(207), (char *)(intptr_t)dword_192228[(int16_t)(*(char *)(v5 + 2207) + 1)]);
@@ -1716,7 +1716,7 @@ void DrawSelectPlanetTarget_C8FC7()
     CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
   }
-  v1 = (uint8_t*)players_197F98 + 3753 * word_1831B0 + 21;
+  v1 = (uint8_t *)&players_197F98[word_1831B0] + 21;
   v0 = (char *)GetEString_CDF5C(3);
   sprintf(v2, v0, (char *)(intptr_t)v1);
   DrawStarSystemInfo_A31DA((int16_t)dword_19F82C, 1, (int)(intptr_t)v2, popupX_1A123A, popupY_1A123C, 0, 0, 13, 47);   /* wave 184: C9025 */
@@ -1892,7 +1892,7 @@ void DrawSelectFleetTarget_C9342()
     redrawBackground_182ACA = 0;
   }
   v2 = &stars_19306C[dword_19F82C];
-  v1 = (uint8_t*)players_197F98 + 3753 * word_1831B0 + 21;
+  v1 = (uint8_t *)&players_197F98[word_1831B0] + 21;
   v0 = (char *)GetEString_CDF5C(69);
   sprintf(v3, v0, (char *)(intptr_t)v1, (char *)(intptr_t)((int)(intptr_t)v2));
   DrawStarSystemInfo_A31DA((int16_t)dword_19F82C, 1, (int)v3, popupX_1A123A, popupY_1A123C, 0, 0, 13, 47);
@@ -2631,7 +2631,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       v24 += sprintf(v24, v46, &unk_179E6E, &unk_179E6B, v77);
     }
     v47 = (int16_t)v87;
-    v48 = (int16_t)sub_E0B4F((int16_t *)((uint8_t*)planets_1930D4 + 17 * v80), colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
+    v48 = (int16_t)sub_E0B4F((int16_t *)&planets_1930D4[v80], colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
     v78 = v48;
     v57 = colonies_192B18[v47].population;
     v49 = (char *)GetEString_CDF5C(113);
@@ -3913,7 +3913,7 @@ int DrawChooseMonsterAttackStar_CC491( int a1)
     else
     {
       v7 = &stars_19306C[word_1831AC];
-      v5 = (uint8_t*)players_197F98 + 3753 * word_1831B0 + 1;
+      v5 = (uint8_t *)&players_197F98[word_1831B0] + 1;
       if ( word_1831CC == 2 )
         v2 = 583;
       else

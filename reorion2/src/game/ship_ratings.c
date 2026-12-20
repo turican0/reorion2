@@ -525,7 +525,7 @@ _WORD *sub_5F379(int a1, int a2)
   {
     for ( i = 0; i < 8; ++i )
     {
-      v10 = 8 * i + (uint8_t*)ships_197F9C + 129 * (int16_t)a1;
+      v10 = 8 * i + (uint8_t *)&ships_197F9C[(int16_t)a1];
       if ( *(int16_t *)(v10 + 28) > 0 )
       {
         v11 = 28 * *(int16_t *)(v10 + 28);
@@ -636,7 +636,7 @@ int sub_5F64C(int a1, int a2)
   v5 = 0;
   v6 = 0;
   v7 = Hook150_CodeDw(0x5F69F, 10);
-  v12 = (uint8_t *)players_197F98 + 3753 * a1;
+  v12 = (uint8_t *)&players_197F98[a1];
   if ( v12[362] == 3 )
   {
     v5 = Hook150_CodeDw(0x5F6AD, 4);
@@ -849,7 +849,7 @@ int sub_5F9EA( int a1)
       if ( players_197F98[a1].techs[word_17F80D[14 * word_1811DC[2 * i]]] != 3 )
         continue;
     }
-    else if ( *(_BYTE *)((uint8_t*)players_197F98 + 3753 * a1 + *(int16_t *)((char *)&word_17EEE6 + 47 * word_1811DC[2 * i]) + 279) != 3 )
+    else if ( *(_BYTE *)((uint8_t *)&players_197F98[a1] + *(int16_t *)((char *)&word_17EEE6 + 47 * word_1811DC[2 * i]) + 279) != 3 )
     {
       continue;
     }
@@ -879,9 +879,9 @@ int sub_5FA87( int a1)
   v4 = sub_5F9EA(v1);
   if ( combatViewX_1998F0 == -1000 )
     return 7;
-#define L5FB78() ( *((uint8_t*)players_197F98 + 3753 * v1 + 379) == 3 ? 0 : 3 )   /* 5FB78 */
+#define L5FB78() ( *((uint8_t *)&players_197F98[v1] + 379) == 3 ? 0 : 3 )   /* 5FB78 */
 #define L5FC66() ( v2 ? 1 : 2 )                                                  /* 5FC66 */
-  v5 = *((uint8_t*)players_197F98 + 3753 * v1 + 517);
+  v5 = *((uint8_t *)&players_197F98[v1] + 517);
   if ( v5 == 0 || v5 == 100 )
   {
     r = (uint16_t)Random_1247A0(0x14u);   /* 5FAFD */
@@ -1259,7 +1259,7 @@ int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6)
       v10 = 28 * i;
       LOWORD(v10) = *(int16_t *)((char *)word_17F80D + v10);
       v47 = v10;
-      v9 = (uint8_t*)players_197F98 + 3753 * v34;
+      v9 = (uint8_t *)&players_197F98[v34];
       if ( *(_BYTE *)((int16_t)v47 + v9 + 279) == 3 )
       {
         v11 = 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v47);

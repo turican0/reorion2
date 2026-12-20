@@ -161,7 +161,7 @@ int16_t SaveInputContext_10FE41(int a1)
   *(_WORD *)(a1 + 10) = HIWORD(dword_1844CE);
   *(_WORD *)(a1 + 12) = maxFields_18447E;
   *(_DWORD *)(a1 + 14) = (uint32_t)(uintptr_t)fields_184480;   /* wave 182: 32-bit slot, read back by RestoreInputContext_10FEC1 */
-  fields_184480 = (_UNKNOWN *)((char *)fields_184480 + 55 * numFields_1B3E0E);
+  fields_184480 = (_UNKNOWN *)&fields_184480[numFields_1B3E0E];
   maxFields_18447E -= numFields_1B3E0E;
   return ClearFields_11C2F0();
 }

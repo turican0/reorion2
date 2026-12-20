@@ -77,9 +77,9 @@ void sub_E5EB3( int a1, int a2, int a3)
   else
   {
     v13 = 1;
-    i = (uint8_t*)colonies_192B18 + 361 * v5;
+    i = (uint8_t *)&colonies_192B18[v5];
   }
-  if ( (uint8_t*)colonies_192B18 + 361 * numColonies_199996 <= i )
+  if ( (uint8_t *)&colonies_192B18[numColonies_199996] <= i )
     numColonies_199996 = (int)((uint8_t*)i - (uint8_t*)colonies_192B18) / 361 + 1;
   sub_12D75((int)((uint8_t*)i - (uint8_t*)colonies_192B18) / 361, v12, a2);
   *(_BYTE *)(i + 1) = -1;
@@ -190,7 +190,7 @@ int sub_E60C8(int a1, int a2)
     v6 = *(int16_t *)(a1 + 2 * --v4 + 74);
     if ( v6 != -1 )
     {
-      v7 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v6);
+      v7 = (int16_t *)&planets_1930D4[v6];
       if ( *((_BYTE *)v7 + 4) == 3 )
       {
         v8 = *v7;
@@ -257,7 +257,7 @@ char sub_E6170()
 
   memset(v21, 0, sizeof(v21));
   memset(v22, 0, sizeof(v22));
-  for ( i = (uint8_t*)stars_19306C + 113 * numStars_19999A; i > (uint8_t*)stars_19306C; i -= 113 )
+  for ( i = (uint8_t *)&stars_19306C[numStars_19999A]; i > (uint8_t*)stars_19306C; i -= 113 )
     *(_BYTE *)(i - 58) = 8;
   v1 = &ships_197F9C[numShips_199994];
   while ( v1 > ships_197F9C )
@@ -477,7 +477,7 @@ void sub_E65F8( int a1)
           v5 = *(_WORD *)(v1 + 2 * --v4 + 74);
           if ( v5 != -1 )
           {
-            v6 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v5);
+            v6 = (int16_t *)&planets_1930D4[v5];
             if ( *v6 == -1 )
             {
               v7 = sub_D27A7((int)v6, &players_197F98[a1]);
@@ -586,7 +586,7 @@ void **sub_E691A(void **result, int a2)
   if ( a2 == -1 )
     v2 = (void *)dword_1AA3E0;
   else
-    v2 = (void *)((uint8_t*)dword_1AA3B0 + 88 * a2);
+    v2 = (void *)&dword_1AA3B0[a2];
   qmemcpy(*result, v2, 0x58u);
   *result = (char *)*result + 88;
   if ( a2 == -1 )
@@ -616,7 +616,7 @@ void **sub_E6979(void **result, int a2)
   else
   {
     v2 = *result;
-    v3 = (void *)((uint8_t*)dword_1AA3B0 + 88 * a2);
+    v3 = (void *)&dword_1AA3B0[a2];
   }
   qmemcpy(v3, v2, 0x58u);
   *result = (char *)*result + 88;
@@ -2272,7 +2272,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
   int i;
   _BYTE v28[73]; // [var_6E] - record for sub_4267B
 
-  v5 = (char *)((uint8_t*)colonies_192B18 + 361 * a3);
+  v5 = (char *)&colonies_192B18[a3];
   v6 = ships_197F9C[*a1].owner;
   v27 = (uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v5 + 2);
   v8 = v27[2];
@@ -2820,7 +2820,7 @@ int sub_E9871(int a1, uint8_t (*a2)(int), int a3, int a4)
   for ( i = 0; i < 5; ++i )
   {
     LOWORD(a4) = *(_WORD *)(a1 + 2 * i + 74);
-    if ( (int16_t)a4 != -1 && a2((uint8_t*)planets_1930D4 + 17 * (int16_t)a4) )
+    if ( (int16_t)a4 != -1 && a2((uint8_t *)&planets_1930D4[(int16_t)a4]) )
       return a4;
   }
   return -1;
@@ -3082,7 +3082,7 @@ int sub_E9CD3(int a1, int a2, int a3)
   v7 = v12;
   CalcFleetTravel_FF799(v11, v12, v10);
   SetShipsDestination_FFD08(v11, v7, v10);
-  result = (uint8_t*)players_197F98 + 3753 * a1;
+  result = (uint8_t *)&players_197F98[a1];
   v9 = dword_1AA3B4;
   *(_DWORD *)(result + 50) -= 500;
   *(_BYTE *)(v9 + a2) &= ~0x10u;
@@ -3248,7 +3248,7 @@ void sub_E9D62(int a1, int16_t *a2)
         sub_8A159();
         byte_183578 = 0;
       }
-      for ( j = (_BYTE *)((uint8_t*)stars_19306C + 113 * numStars_19999A); (unsigned int)j > (uint8_t*)stars_19306C; sub_E9927(j) )
+      for ( j = (_BYTE *)&stars_19306C[numStars_19999A]; (unsigned int)j > (uint8_t*)stars_19306C; sub_E9927(j) )
         j -= 113;
       SetAutoFunction_107BA(&v22);
       dword_1AA3B0 = 0;
@@ -4394,7 +4394,7 @@ int16_t sub_EB87D(int a1)
   for ( i = 0; i < numStars_19999A; ++i )
   {
     HIWORD(v4) = HIWORD(stars_19306C);
-    v0 = (uint8_t*)stars_19306C + 113 * i;
+    v0 = (uint8_t *)&stars_19306C[i];
     if ( *(_BYTE *)(v0 + 22) != 6 )
     {
       LOWORD(v4) = *(_WORD *)(v0 + 15);
@@ -4405,7 +4405,7 @@ int16_t sub_EB87D(int a1)
       while ( v5 < i )
       {
         HIWORD(v6) = HIWORD(stars_19306C);
-        v0 = (uint8_t*)stars_19306C + 113 * v5;
+        v0 = (uint8_t *)&stars_19306C[v5];
         if ( *(_BYTE *)(v0 + 22) != 6 )
         {
           v11 = 0;

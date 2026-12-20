@@ -96,7 +96,7 @@ char DecodeMessage_24ACA(
     {
       case -128:
         v54[v37] = 0;
-        v38 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v52 + 1));
+        v38 = (type_star *)((char *)((uint8_t *)&players_197F98[v52] + 1));
         goto LABEL_12;
       case -127:
         v54[v37] = 0;
@@ -131,7 +131,7 @@ LABEL_9:
         v54[v37] = 0;
         v39 = s2;
 LABEL_5:
-        v38 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v39 + 21));
+        v38 = (type_star *)((char *)((uint8_t *)&players_197F98[v39] + 21));
         goto LABEL_12;
       case -120:
         v54[v37] = 0;

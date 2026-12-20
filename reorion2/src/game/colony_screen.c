@@ -572,7 +572,7 @@ char MovePickedColonists_B9E94( int a1, int a2)
   {
     if ( word_182974 != v57 )
     {
-      v68 = (uint8_t*)colonies_192B18 + 361 * word_182974;
+      v68 = (uint8_t *)&colonies_192B18[word_182974];
       sub_FEE4C((char *)v68, v5, &colonies_192B18[v57], v62);
       if ( v62[0] && (v66 || v63) )
       {
@@ -641,7 +641,7 @@ LABEL_28:
           if ( !(_BYTE)v3 )
             return v3;
           v72 = 1;
-          *(_BYTE *)(v70 + (uint8_t*)colonies_192B18 + 361 * word_182974 + 13) &= ~2u;
+          *(_BYTE *)(v70 + (uint8_t *)&colonies_192B18[word_182974] + 13) &= ~2u;
         }
         ++v71;
         sub_FF116((char *)(361 * word_182974 + (uint8_t*)colonies_192B18), v5, &colonies_192B18[v57], 361 * word_182974);
@@ -966,7 +966,7 @@ int PurgeColonyBuildQueueAlt_BAA6B( int a1)
   RemoveEmptyBuildQueueItems_BA9A5(a1);
   while ( colonies_192B18[a1].buildQueue[0] == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
-  result = (uint8_t*)colonies_192B18 + 361 * a1;
+  result = (uint8_t *)&colonies_192B18[a1];
   if ( *(int16_t *)(result + 277) == -1 )
     *(_WORD *)(result + 277) = -2;
   return result;
@@ -1144,7 +1144,7 @@ int16_t GetColonistOwner_BADCC( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = (char *)((uint8_t*)colonies_192B18 + 361 * a1);
+  v4 = (char *)&colonies_192B18[a1];
   v5 = *(_DWORD *)&v4[4 * a2 + 12] & 0xF;
   if ( v5 < 8 || v5 > 9 )
     return colonies_192B18[a1].colonists[a2] & 0xF;
@@ -1467,7 +1467,7 @@ int AbortColonistDrag_BB2CB(int a1)
       v2 = GetEString_CDF5C(394);
       sub_C5B5F(v2);
       sub_BB0C4();
-      ++*(_WORD *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2 * word_182AC6 + 304);
+      ++*(_WORD *)((uint8_t *)&colonies_192B18[curColony_19F7A8] + 2 * word_182AC6 + 304);
       sub_BB1FA();
       v3 = UpdateColonyScreen_BB1A6(curColony_19F7A8, a1);
       AbortColonistDrag_BB2CB(v3);
@@ -3044,7 +3044,7 @@ int sub_BCD8B(void)
       v9 = sub_BB147(v4);
       v8 = sub_BB121((colonies_192B18[curColony_19F7A8].colonists[word_182ABC] & 0x400) != 0);
       v7 = sub_BAE1A(curColony_19F7A8, word_182ABC);
-      v5 = GetJobName_BB0F0((uint16_t)(*(_WORD *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 4 * word_182ABC + 12) << 7) >> 14);
+      v5 = GetJobName_BB0F0((uint16_t)(*(_WORD *)((uint8_t *)&colonies_192B18[curColony_19F7A8] + 4 * word_182ABC + 12) << 7) >> 14);
     }
     else
     {
@@ -3134,7 +3134,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
 
   v22 = a1;   /* wave 181: v22 saved by the prologue (push eax) */
   v25 = a4;
-  v5 = (char *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8);
+  v5 = (char *)&colonies_192B18[curColony_19F7A8];
   v6 = *(int16_t *)&v5[2 * v22 + 304];
   LOWORD(v5) = *v5;
   word_182AB9 = 0;
@@ -3211,7 +3211,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
     }
     else if ( v25 == 2 )
     {
-      v17 = *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2 * ((v22 + 1) % 2) + 304) + v6;
+      v17 = *(int16_t *)((uint8_t *)&colonies_192B18[curColony_19F7A8] + 2 * ((v22 + 1) % 2) + 304) + v6;
       if ( v17 <= 1 )
         v18 = 1;
       else
@@ -3500,7 +3500,7 @@ int sub_BD790()
   if ( word_182ABE != -1 )
   {
     v3 = (int)*(&off_17FFB2 + 3 * word_182ABE + 3);
-    v2 = *(int16_t *)((uint8_t*)colonies_192B18 + 361 * curColony_19F7A8 + 2 * word_182ABE + 304);
+    v2 = *(int16_t *)((uint8_t *)&colonies_192B18[curColony_19F7A8] + 2 * word_182ABE + 304);
     v1 = (char *)GetEString_CDF5C(14);
     sprintf(v4, v1, v2, (char *)(intptr_t)v3);
     return PrintBottomMessage_BD727((int)v4);
@@ -4908,7 +4908,7 @@ void sub_BF581()
   {
     if ( byte_182AC8 == 1 && word_19F9F0 != -1 )
     {
-      sub_BADA0((uint8_t*)stars_19306C + 113 * word_19F9F0);
+      sub_BADA0((uint8_t *)&stars_19306C[word_19F9F0]);
       sub_BEF4D(word_19F9F0);
     }
   }

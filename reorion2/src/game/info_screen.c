@@ -933,7 +933,7 @@ void sub_107DEA()
     SetFontStyle_120BB5(4, dword_1ACFC0[(uint8_t)byte_199BA3[i]]);
     v4 = v0;
     v0 += 19;
-    Print_1212B3(v1, v4, (uint8_t*)players_197F98 + 3753 * v3 + 21);
+    Print_1212B3(v1, v4, (uint8_t *)&players_197F98[v3] + 21);
     if ( i == 2 || i == 5 )
     {
       v0 = 64;
@@ -1475,7 +1475,7 @@ char sub_1088A0_131( int a1, int a2, unsigned int a3)
   int16_t v15; // [esp+Ch] [ebp-4h]
 
   v4 = a2;
-  v12 = (uint8_t*)players_197F98 + 3753 * a3 + 2207;
+  v12 = (uint8_t *)&players_197F98[a3] + 2207;
   v5 = 443;
   v15 = a1 + 175;
   v13 = 442;

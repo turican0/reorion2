@@ -124,7 +124,7 @@ int sub_E0B4F_131(int16_t *a1, int a2)
     // Volajici `DrawSelectedColonyInfo_C3B3C` z ni bere `%d` do hlasky o kolonii - do vlny 91
     // tam sla neinicializovana lokalka (`variable 'v7' is possibly undefined`).
     result = (int16_t)sub_E0A93(*((uint8_t *)a1 + 5), *((uint8_t *)a1 + 8), a2);
-    if ( *((uint8_t*)players_197F98 + 3753 * a2 + 282) == 3 )
+    if ( *((uint8_t *)&players_197F98[a2] + 282) == 3 )
       result += 5;
   }
   else
@@ -625,7 +625,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
           col = planets_1930D4[slot].colony;
           if ( col == -1 )
             continue;
-          other = (uint8_t *)colonies_192B18 + 361 * col;
+          other = (uint8_t *)&colonies_192B18[col];
           if ( other[0] != (uint8_t)a1->owner )
             continue;
           if ( other[id + 0x136] || (int16_t)sub_AFE0C(col, g_orion150 ? id : 3) >= 1 )   /* 1.50 0E1504, E1550: edx = id */
@@ -653,7 +653,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
           uint8_t *o;
           if ( slot == -1 )
             continue;
-          o = (uint8_t *)planets_1930D4 + 17 * slot;
+          o = (uint8_t *)&planets_1930D4[slot];
           if ( o[4] != 3 )
             continue;
           seen = 1;
@@ -1252,7 +1252,7 @@ int CalcTribute_E1FC7(int a1, int a2)
 {
   int result; // eax
 
-  result = ((int16_t)players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t*)players_197F98 + 3753 * a2 + 3704))
+  result = ((int16_t)players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t *)&players_197F98[a2] + 3704))
          * (int16_t)players_197F98[a2].unknown1599[a1]
          / 20;
   if ( result < 0 )
@@ -1438,7 +1438,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     if ( v40 )
       v13 += sprintf(v13, "%d : %s\n", v40, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * v45));
     if ( v41 )
-      v13 += sprintf(v13, "%d : %s\n", v41, (char *)((uint8_t*)leaders_1930DC + 59 * v42));
+      v13 += sprintf(v13, "%d : %s\n", v41, (char *)&leaders_1930DC[v42]);
     if ( v44 )
       v13 += sprintf(v13, "%d %s\n", v44, (char *)dword_1AA270);
     if ( v38 )
@@ -1870,7 +1870,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
   }
   for ( k = 0; k < numPlayers_199998; ++k )
   {
-    *(_WORD *)((uint8_t*)players_197F98 + 3753 * k + 1512) = 0;
+    *(_WORD *)((uint8_t *)&players_197F98[k] + 1512) = 0;
     v8 = 83;
     do
     {
@@ -1892,7 +1892,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
     if ( v12->owner >= 0 && (uint8_t)(int8_t)v12->population >= 5u )
       ++*(_WORD *)(3753 * v12->owner + (uint8_t*)players_197F98 + 1548);
   }
-  result = (_BYTE *)((uint8_t*)ships_197F9C + 129 * numShips_199994);
+  result = (_BYTE *)&ships_197F9C[numShips_199994];
   while ( (unsigned int)result > (uint8_t*)ships_197F9C )
   {
     result -= 129;
@@ -2963,7 +2963,7 @@ unsigned int sub_E3FDC(int a1)
 
   for ( i = (char *)colonies_192B18; ; i += 361 )
   {
-    result = (uint8_t*)colonies_192B18 + 361 * numColonies_199996;
+    result = (uint8_t *)&colonies_192B18[numColonies_199996];
     if ( (unsigned int)i >= result )
       break;
     if ( *i != -1 && !i[6] )

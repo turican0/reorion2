@@ -915,8 +915,8 @@ void sub_F1075(int a1, int a2)
       SetFontStyle_120BB5(4, v13);
       SetFontCharSpacing_120E8C(1);
       v14 = v11 + (29 - GetFontHeight_122259()) / 2;
-      Print_1212B3(v10, v14, (uint8_t*)players_197F98 + 3753 * v12 + 1);
-      if ( (int16_t)GetStringWidth_12066F((uint8_t*)players_197F98 + 3753 * (int16_t)i + 1) < 152 )
+      Print_1212B3(v10, v14, (uint8_t *)&players_197F98[v12] + 1);
+      if ( (int16_t)GetStringWidth_12066F((uint8_t *)&players_197F98[(int16_t)i] + 1) < 152 )
       {
         v15 = GetPlayerNameStr_78477(v12);
         PrintRight_1210B7(v10 + 205, v14, v15);
@@ -950,7 +950,7 @@ void sub_F1075(int a1, int a2)
         BuildColorRamp_8E5C5(netScreenState_192680->unknown270, (uint8_t)v40[0] + 1, v39[0] + 2),
         sizeof(v21));
       SetFontStyle_120BB5(netScreenState_192680->unknown270, v21);
-      sprintf(v19, "(%s)  %s", (char *)((uint8_t*)players_197F98 + 3753 * v25 + 1), (char *)(v26 + dword_1AA250 + 1));
+      sprintf(v19, "(%s)  %s", (char *)((uint8_t *)&players_197F98[v25] + 1), (char *)(v26 + dword_1AA250 + 1));
     }
     if ( !(_WORD)v32 )
     {
@@ -966,7 +966,7 @@ void sub_F1075(int a1, int a2)
     ++v32;
     Print_1212B3(v30, v31, v19);
   }
-  v18 = sprintf(v19, "(%s)  ", (char *)((uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 1));
+  v18 = sprintf(v19, "(%s)  ", (char *)((uint8_t *)&players_197F98[currentPlayer_19999C] + 1));
   sub_F30B9(currentPlayer_19999C, (char *)HIDWORD(v18), v41, v39);
   qmemcpy(v21, BuildColorRamp_8E5C5(v29, (uint8_t)v40[0] + 1, v39[0] + 2), sizeof(v21));
   byte_199F34 = v41[0];
@@ -1125,7 +1125,7 @@ void DrawConfirmStartNetGame_F166E()
       }
       SetFontStyle_120BB5(v16, v15);
       v22 = GetPlayerNameStr_78477(v11);
-      sprintf(v23, "%s (%s)", (char *)((uint8_t*)players_197F98 + 3753 * v11 + 1), (char *)v22);
+      sprintf(v23, "%s (%s)", (char *)((uint8_t *)&players_197F98[v11] + 1), (char *)v22);
       v10 = v23;
       v31 = (int16_t)v31 + (29 - GetFontHeight_122259()) / 2;
       Print_1212B3((int16_t)v28, v31, v23);
@@ -3879,7 +3879,7 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
         v14 = a4;
         v15 = v51;
         byte_1AAF60[v51] = 1;
-        qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5, v14);
+        qmemcpy((void *)&players_197F98[v51], a5, v14);
         v16 = numPlayers_199998;
         v17 = numPlayers_199998;
         while ( v16 > 0 )
@@ -3960,7 +3960,7 @@ LABEL_32:
       case 11:
         v26 = byte_1AAF96[12 * v51];
         qmemcpy((void *)(3753 * v26 + (uint8_t*)players_197F98), a5 + 4, 0xEA9u);
-        qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5 + 3833, 0xEA9u);
+        qmemcpy((void *)&players_197F98[v51], a5 + 3833, 0xEA9u);
         v27 = numStars_19999A;
         v28 = numStars_19999A;
         v29 = &a5[numStars_19999A];
@@ -4061,7 +4061,7 @@ LABEL_57:
       case 28:
         if ( byte_1AAF7E[currentPlayer_19999C] )
           return;
-        qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5, 0xEA9u);
+        qmemcpy((void *)&players_197F98[v51], a5, 0xEA9u);
         v34 = numStars_19999A;
         v35 = numStars_19999A;
         v36 = &a5[numStars_19999A];
@@ -4088,7 +4088,7 @@ LABEL_57:
           goto LABEL_80;
         goto LABEL_81;
       case 29:
-        qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * v51), a5, 0xEA9u);
+        qmemcpy((void *)&players_197F98[v51], a5, 0xEA9u);
         if ( netState_1AB03F == 41 && byte_1AB04A == v51 )
         {
           byte_1AB0CB = v51;
@@ -4579,7 +4579,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             v10 = (uint8_t)byte_1AB05D[v33];
             qmemcpy(v25, (void *)((uint8_t*)players_197F98 + v34), 0xEA9u);
             v26 = v10;
-            v11 = (void *)((uint8_t*)players_197F98 + 3753 * v10);
+            v11 = (void *)&players_197F98[v10];
             v12 = numStars_19999A;
             qmemcpy(v27, v11, sizeof(v27));
             a4 = &v28;
@@ -4697,7 +4697,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
         {
           v23 = players_197F98[byte_1AB04A].networkPlayerId;
           byte_1AB0CB = -1;
-          NetSendMessage_F6816(v23, 68, (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C, 0xEA9u);
+          NetSendMessage_F6816(v23, 68, (uint8_t *)&players_197F98[currentPlayer_19999C], 0xEA9u);
         }
       }
     }

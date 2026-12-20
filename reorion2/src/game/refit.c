@@ -708,7 +708,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
     v17 = word_19FA06[i];
     if ( -*a1 == v17 )
     {
-      v15 = 99 * i + (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + 806;
+      v15 = 99 * i + (uint8_t *)&players_197F98[currentPlayer_19999C] + 806;
       v14 = &ships_197F9C[word_19FA26];
       v6 = (char *)GetEString_CDF5C(804);
       sprintf(v16, v6, (char *)(intptr_t)((int)(intptr_t)v14), (char *)(intptr_t)v15);

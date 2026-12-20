@@ -1119,13 +1119,13 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
         add = (const char *)(base + 3753 * (int16_t)s4 + 1);
         break;
       case 0x89:
-        add = (const char *)((uint8_t*)leaders_1930DC + 59 * (int16_t)s5);
+        add = (const char *)&leaders_1930DC[(int16_t)s5];
         break;
       case 0x8A:
         add = (const char *)(base + 3753 * (int16_t)s6 + 21);
         break;
       case 0x8B:
-        add = (const char *)((uint8_t*)stars_19306C + 113 * (int16_t)s7);
+        add = (const char *)&stars_19306C[(int16_t)s7];
         break;
       case 0x8C:
         add = (const char *)(intptr_t)dword_192BF4[a4];
@@ -2629,7 +2629,7 @@ int sub_23B28( int a1)
   v3 = 0;
   while ( 1 )
   {
-    v4 = (uint8_t*)ships_197F9C + 129 * v3;
+    v4 = (uint8_t *)&ships_197F9C[v3];
     if ( a1 == *(_WORD *)(v4 + 101) && !*(_BYTE *)(v4 + 100) )
     {
       LOWORD(v4) = *(uint8_t *)(v4 + 16);

@@ -267,7 +267,7 @@ static void EnsureHomeSystemPlanets_7B11A_body(int a1)
   v4 = sub_7CCB5(a1);
   v5 = v4;
   v6 = v4;
-  pStar = (uint8_t*)stars_19306C + 113 * a1 + 2 * v4;
+  pStar = (uint8_t *)&stars_19306C[a1] + 2 * v4;
   if ( *(int16_t *)(pStar + 74) == -1 )
   {
     CreatePlanetAtOrbit_7C3C4(a1, numPlanets_1999A2, v5, 0);
@@ -277,7 +277,7 @@ static void EnsureHomeSystemPlanets_7B11A_body(int a1)
   {
     v8 = numPlanets_1999A2;
     numPlanets_1999A2 = *(_WORD *)(pStar + 74);
-    pPlanet = (uint8_t*)planets_1930D4 + 17 * numPlanets_1999A2;
+    pPlanet = (uint8_t *)&planets_1930D4[numPlanets_1999A2];
     *(_BYTE *)(pPlanet + 4) = 3;
     *(_BYTE *)(pPlanet + 3) = v6;
     GeneratePlanetAttributes_8C5D7(a1);
@@ -335,7 +335,7 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
       v6 = v4;
       // vlna 84: `int v7`/`int v9` dostavaly UKAZATEL (stars_19306C /
       // planets_1930D4 jsou `uint8_t *`), takze se na x64 orezaval.
-      pStar = (uint8_t*)stars_19306C + 113 * a1 + 2 * v4;
+      pStar = (uint8_t *)&stars_19306C[a1] + 2 * v4;
       if ( *(int16_t *)(pStar + 74) == -1 )
       {
         CreatePlanetAtOrbit_7C3C4(a1, numPlanets_1999A2, v5, 0);
@@ -345,7 +345,7 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
       {
         v8 = numPlanets_1999A2;
         numPlanets_1999A2 = *(_WORD *)(pStar + 74);
-        pPlanet = (uint8_t*)planets_1930D4 + 17 * numPlanets_1999A2;
+        pPlanet = (uint8_t *)&planets_1930D4[numPlanets_1999A2];
         *(_BYTE *)(pPlanet + 4) = 3;
         *(_BYTE *)(pPlanet + 3) = v6;
         GeneratePlanetAttributes_8C5D7(a1);
@@ -500,7 +500,7 @@ int sub_7B4B4( int a1)
   int result; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  result = (uint8_t*)planets_1930D4 + 17 * a1;
+  result = (uint8_t *)&planets_1930D4[a1];
   if ( *(_BYTE *)(result + 5) != 2 )
   {
     *(_BYTE *)(result + 5) = 2;
@@ -542,7 +542,7 @@ uint8_t *sub_7B4DA( int a1, int a2)
     else
       stars_19306C[v10].spectralClass = RollStarColor_8C807((uint8_t)galaxyAge_199CB3);
   }
-  result = (uint8_t *)((uint8_t*)planets_1930D4 + 17 * a1);
+  result = (uint8_t *)&planets_1930D4[a1];
   result[6] = gravityTable_17D72A[5 * result[10] + result[5]];
   return result;
 }
@@ -628,7 +628,7 @@ void sub_7B631_131()
   memset(v16, -1, sizeof(v16));
   while ( (int16_t)v23 < numColonies_199996 )
   {
-    v2 = (char *)((uint8_t*)colonies_192B18 + 361 * (int16_t)v23);
+    v2 = (char *)&colonies_192B18[(int16_t)v23];
     v0 = -1;
     if ( g_orion150 )   /* 1.50 07B675: sub_1E03A6 */
       v18 = 0;
@@ -1310,7 +1310,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   *(_BYTE *)((uint8_t*)v8 + v7 + 3) = a3;
   GeneratePlanetAttributes_8C5D7(a1);
   byte_19C31A = 0;
-  if ( a2 == numPlanets_1999A2 && (v9 = (uint8_t*)stars_19306C + 113 * a1 + 2 * a3, *(int16_t *)(v9 + 74) >= 0) )
+  if ( a2 == numPlanets_1999A2 && (v9 = (uint8_t *)&stars_19306C[a1] + 2 * a3, *(int16_t *)(v9 + 74) >= 0) )
   {
     result = 17 * *(int16_t *)(v9 + 74);
     v11 = (uint8_t*)planets_1930D4 + v7;

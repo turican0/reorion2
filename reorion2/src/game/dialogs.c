@@ -876,7 +876,7 @@ int16_t *sub_77AE6( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   textBuffer_18FF78 = word_179354;
-  strcpy((char *)&textBuffer_18FF78, (char *)((uint8_t*)players_197F98 + 3753 * a1 + 806 + 99 * a2));
+  strcpy((char *)&textBuffer_18FF78, (char *)((uint8_t *)&players_197F98[a1] + 806 + 99 * a2));
   return &textBuffer_18FF78;
 }
 
@@ -942,7 +942,7 @@ int sub_77BB1(int result)
   v1 = result;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    result = 2 * v1 + (uint8_t*)stars_19306C + 113 * i;
+    result = 2 * v1 + (uint8_t *)&stars_19306C[i];
     if ( *(int16_t *)(result + 84) != -1 )
       *(_WORD *)(result + 84) = -1;
   }
@@ -1129,7 +1129,7 @@ char FormatPlanetName_77E1F( int a1, char *a2, int a3)
       v6 = GetHString_7A990(0xA0u);
     else
       v6 = off_17D5E4[v5];
-    sprintf(v8, "%s %s", (char *)((uint8_t*)stars_19306C + 113 * v3), v6);
+    sprintf(v8, "%s %s", (char *)&stars_19306C[v3], v6);
   }
   else
   {
@@ -1286,7 +1286,7 @@ int BuildPlayerShipList_7802A(int a1, int a2, int a3)
   for ( i = 0; i < 500 && !full; ++i )
   {
     id = *(int16_t *)((char *)&shipList_1975D4 + 5 * i);
-    ship = (uint8_t *)ships_197F9C + 129 * id;
+    ship = (uint8_t *)&ships_197F9C[id];
     ok = (int16_t)*(int8_t *)(ship + 0x63) == currentPlayer_19999C
       && ((int16_t)a3 == 0xFF || *(uint8_t *)(ship + 0x11) == (int16_t)a3);   /* 78070..78093 */
     if ( g_orion150 && ship[0x64] == 5 )   /* 1.50 780A1: sub_169169 */
@@ -1486,7 +1486,7 @@ char sub_78398()
     v2 = stars_19306C[0].planetIndex[i];
     if ( v2 != -1 )
     {
-      v3 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v2);
+      v3 = (int16_t *)&planets_1930D4[v2];
       if ( *((_BYTE *)v3 + 4) == 3 )
       {
         v4 = *v3;
@@ -1638,7 +1638,7 @@ int RedirectAllRelocations_785EC(int result, int a2)
   v2 = result;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    result = (uint8_t*)stars_19306C + 113 * i + 2 * a2;
+    result = (uint8_t *)&stars_19306C[i] + 2 * a2;
     if ( *(int16_t *)(result + 84) != -1 )
       *(_WORD *)(result + 84) = v2;
   }
@@ -1668,7 +1668,7 @@ int sub_7862B(int a1, int a2, _WORD *a3)
   *a3 = -1;
   while ( v5 < 5 && !v13 )
   {
-    v6 = (uint8_t*)stars_19306C + 113 * v11 + 2 * v5;
+    v6 = (uint8_t *)&stars_19306C[v11] + 2 * v5;
     v12 = &stars_19306C[v11];
     if ( *(int16_t *)(v6 + 74) > -1 )
     {
@@ -1676,7 +1676,7 @@ int sub_7862B(int a1, int a2, _WORD *a3)
       *a3 = v7;
       if ( v7 > -1 )
       {
-        v8 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v7);
+        v8 = (int16_t *)&planets_1930D4[v7];
         if ( *v8 > -1 )
         {
           v4 = *v8;

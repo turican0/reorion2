@@ -479,7 +479,7 @@ void sub_63035()
   {
     for ( j = 0; j < 72; ++j )
     {
-      v2 = (_WORD *)((uint8_t*)dword_19B888 + 4256 * i);
+      v2 = (_WORD *)&dword_19B888[i];
       v3 = &v2[2 * j];
       if ( (int16_t)v3[185] <= 9 )
       {
@@ -496,7 +496,7 @@ void sub_63035()
             v9 = 4256 * i;
             if ( v4 > -1 )
             {
-              v6 = (int16_t *)((uint8_t*)planets_1930D4 + 17 * v4);
+              v6 = (int16_t *)&planets_1930D4[v4];
               if ( *((_BYTE *)v6 + 4) == 3 && !v5->unknown8[v10] && *v6 == -1 )
               {
                 v7 = 10 * v5->unknown2;
@@ -616,7 +616,7 @@ int sub_63312( int a1, int a2)
   result = 0;
   while ( v3 < numStars_19999A )
   {
-    v5 = *(_WORD *)((uint8_t*)dword_19B888 + 4256 * a1 + 4 * v3 + 368);
+    v5 = *(_WORD *)((uint8_t *)&dword_19B888[a1] + 4 * v3 + 368);
     if ( *(char *)(dword_19B890 + v5) == a1 )
     {
       v6 = v7;
@@ -686,7 +686,7 @@ int sub_6341C( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v13 = planets_1930D4[players_197F98[a1].homePlayerId].star;
-  v3 = (_WORD *)((uint8_t*)dword_19B888 + 4256 * a1);
+  v3 = (_WORD *)&dword_19B888[a1];
   v4 = -1;
   if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)v3[2] )
   {
@@ -697,7 +697,7 @@ int sub_6341C( int a1, int a2)
     v11 = v5;
     for ( i = 0; i < v12 && v4 == -1; ++i )
     {
-      v7 = *(int16_t *)((uint8_t*)dword_19B888 + 4256 * a1 + 10 * i + 663);
+      v7 = *(int16_t *)((uint8_t *)&dword_19B888[a1] + 10 * i + 663);
       if ( v7 > -1 && *(char *)(a2 + v7) == -1 )
       {
         v8 = &planets_1930D4[v7];
@@ -818,7 +818,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
           v18 = 121 * k + dword_19B88C + 6 * *v17;
           v28 = 121 * k + dword_19B88C;
           *(_WORD *)(v18 + 1) = v30;
-          *(_DWORD *)(v28 + 6 * (*v17)++ + 3) = *(_DWORD *)((uint8_t*)dword_19B888 + 4256 * k + 10 * (int16_t)v33 + 659);
+          *(_DWORD *)(v28 + 6 * (*v17)++ + 3) = *(_DWORD *)((uint8_t *)&dword_19B888[k] + 10 * (int16_t)v33 + 659);
           if ( *v17 >= 20 )
             *v17 = 19;
           v19 = &dword_19B888[k];

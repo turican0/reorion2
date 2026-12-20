@@ -322,12 +322,12 @@ char *sub_101A42()
   type_player *v6; // edi
   unsigned int v7; // [esp+4h] [ebp-8h]
 
-  for ( i = (uint8_t*)players_197F98 + 3753 * numPlayers_199998; i > (uint8_t*)players_197F98; i -= 3753 )
+  for ( i = (uint8_t *)&players_197F98[numPlayers_199998]; i > (uint8_t*)players_197F98; i -= 3753 )
   {
     *(_WORD *)(i - 2311) = 0;
     *(_WORD *)(i - 2277) = 0;
   }
-  result = (char *)((uint8_t*)colonies_192B18 + 361 * numColonies_199996);
+  result = (char *)&colonies_192B18[numColonies_199996];
   v2 = result + 12;
   while ( (unsigned int)result > (uint8_t*)colonies_192B18 )
   {
@@ -444,7 +444,7 @@ int16_t sub_101C93(int a1, int a2)
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = *(_WORD *)(a1 + 1476);
-  v4 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * a2 + 1476);
+  v4 = *(_WORD *)((uint8_t *)&players_197F98[a2] + 1476);
   if ( v3 < v4 )
     v4 = v3;
   return v4 / 2;
@@ -1073,7 +1073,7 @@ int sub_10283D( int a1)
 {
   int result; // eax
 
-  result = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + currentPlayer_19999C;
+  result = (uint8_t *)&players_197F98[currentPlayer_19999C] + currentPlayer_19999C;
   *(_BYTE *)(result + 3671) &= 0xC0u;
   *(_BYTE *)(result + 3671) |= a1 & 0x3F;
   return result;
@@ -1085,7 +1085,7 @@ void sub_102872(int a1)
 {
   uint8_t *v1; // eax
 
-  v1 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + currentPlayer_19999C;
+  v1 = (uint8_t *)&players_197F98[currentPlayer_19999C] + currentPlayer_19999C;
   *(_BYTE *)(v1 + 3671) = (*(_BYTE *)(v1 + 3671) & 0x3F) | (uint8_t)(a1 << 6);   /* wave 184: 1028A0 jmp 102868 */
 }
 
@@ -1097,7 +1097,7 @@ int sub_1028A2( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = a2 + (uint8_t*)players_197F98 + 3753 * a1;
+  v2 = a2 + (uint8_t *)&players_197F98[a1];
   if ( (*(_BYTE *)(v2 + 3671) & 0x3F) == 0 )
     return 0;
   --*(_BYTE *)(v2 + 3671);
@@ -1111,7 +1111,7 @@ int sub_1028D5( int a1)
   int v1; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + a1;
+  v1 = (uint8_t *)&players_197F98[currentPlayer_19999C] + a1;
   if ( (*(_BYTE *)(v1 + 3671) & 0x3F) == 0 )
     return 0;
   --*(_BYTE *)(v1 + 3671);
@@ -1124,7 +1124,7 @@ int sub_102912()
 {
   int v0; // eax
 
-  v0 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C + currentPlayer_19999C;
+  v0 = (uint8_t *)&players_197F98[currentPlayer_19999C] + currentPlayer_19999C;
   if ( (*(_BYTE *)(v0 + 3671) & 0x3F) == 0 )
     return 0;
   --*(_BYTE *)(v0 + 3671);
@@ -1157,7 +1157,7 @@ int sub_102994()
   int v1; // eax
   int v2; // edx
 
-  v0 = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
+  v0 = (uint8_t *)&players_197F98[currentPlayer_19999C];
   v1 = v0 + currentPlayer_19999C;
   LOWORD(v0) = *(_BYTE *)(v1 + 3671) & 0x3F;
   v2 = v0 + 1;

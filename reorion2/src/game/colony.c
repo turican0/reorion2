@@ -2762,7 +2762,7 @@ void sub_DF8F0( int a1, char *a2, int a3)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   HIWORD(v3) = HIWORD(players_197F98);
-  v4 = (_WORD *)((uint8_t*)players_197F98 + 3753 * a1);
+  v4 = (_WORD *)&players_197F98[a1];
   LOWORD(a3) = 5 * v4[32];
   v37 = 0;
   v39 = 0;

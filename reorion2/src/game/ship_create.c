@@ -1408,7 +1408,7 @@ int16_t GetBestArmor_5685F(int a1)
   {
     for ( i = 2; i < 7; ++i )
     {
-      if ( *((uint8_t*)players_197F98 + 3753 * (int16_t)a1
+      if ( *((uint8_t *)&players_197F98[(int16_t)a1]
              + *(int16_t *)((char *)word_17F63E + 15 * i) + 279) == 3 )
         result = i;
     }
@@ -2024,7 +2024,7 @@ void sub_572AB( int a1)
       v7[902] = byte_17FE90[v7[822] + v8] + v6;
     }
     v9 = 99 * v4++;
-    *(_WORD *)((uint8_t*)players_197F98 + 3753 * a1 + v9 + 900) = Hook150_1E01B0(a1, v9 + 3753 * a1 + (uint8_t*)players_197F98 + 806);   /* 1.50 0573A1 */
+    *(_WORD *)((uint8_t *)&players_197F98[a1] + v9 + 900) = Hook150_1E01B0(a1, v9 + 3753 * a1 + (uint8_t*)players_197F98 + 806);   /* 1.50 0573A1 */
     if ( v4 >= 6 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
   }
@@ -2046,8 +2046,8 @@ void sub_573C7()
     for ( j = 0; j < 6; ++j )
     {
       v2 = 99 * j;
-      v4 = *(char *)(v2 + (uint8_t*)players_197F98 + 3753 * i + 898);
-      MemClear_127776((_BYTE *)(v2 + (uint8_t*)players_197F98 + 3753 * i + 806), 0x63u);
+      v4 = *(char *)(v2 + (uint8_t *)&players_197F98[i] + 898);
+      MemClear_127776((_BYTE *)(v2 + (uint8_t *)&players_197F98[i] + 806), 0x63u);
       InitShipDesign_57871(i, j, 3753 * i + (uint8_t*)players_197F98 + 806 + v2);
       if ( j == 5 )
       {
@@ -2082,8 +2082,8 @@ void sub_574A1(int a1)   /* wave 184: 574AA push eax / movsx edi, [ebp+var_10] -
   while ( 1 )
   {
     v1 = 99 * v0;
-    v4 = *(char *)(v1 + (uint8_t*)players_197F98 + 3753 * v3 + 898);
-    MemClear_127776((_BYTE *)(v1 + (uint8_t*)players_197F98 + 3753 * v3 + 806), 0x63u);
+    v4 = *(char *)(v1 + (uint8_t *)&players_197F98[v3] + 898);
+    MemClear_127776((_BYTE *)(v1 + (uint8_t *)&players_197F98[v3] + 806), 0x63u);
     InitShipDesign_57871(v3, v0, 3753 * v3 + (uint8_t*)players_197F98 + 806 + v1);
     if ( v0 == 5 )
     {
@@ -2095,7 +2095,7 @@ void sub_574A1(int a1)   /* wave 184: 574AA push eax / movsx edi, [ebp+var_10] -
       if ( v5 == 8 * v0 + 8 )
         LOBYTE(v5) = 8 * v0;
     }
-    v2 = (uint8_t*)players_197F98 + 3753 * v3 + 99 * v0++;
+    v2 = (uint8_t *)&players_197F98[v3] + 99 * v0++;
     *(_BYTE *)(v2 + 898) = v5;
     if ( v0 >= 6 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
@@ -2852,7 +2852,7 @@ int sub_581F3( int a1)
   v4 = 0;
   do
   {
-    v5 = 8 * (int16_t)v4++ + (uint8_t*)ships_197F9C + 129 * a1;
+    v5 = 8 * (int16_t)v4++ + (uint8_t *)&ships_197F9C[a1];
     *(_BYTE *)(v5 + 31) = *(_BYTE *)(v5 + 30);
   }
   while ( (int16_t)v4 < 8 );

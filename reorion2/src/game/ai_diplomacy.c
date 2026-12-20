@@ -61,7 +61,7 @@ void sub_252D5()
                       - 2 * (uint16_t)players_197F98[i].unknown1631[j];
                 if ( (int)Random_1247A0(0x64u) < v11 || v15 == 2 )
                 {
-                  v12 = j + (uint8_t*)players_197F98 + 3753 * i;
+                  v12 = j + (uint8_t *)&players_197F98[i];
                   v13 = players_197F98;
                   *(_BYTE *)(v12 + 1823) += v15;
                   v13[j].unknown1823[i] = *(_BYTE *)(v12 + 1823);
@@ -257,7 +257,7 @@ LABEL_51:
     if ( v29 > 80 )
     {
       v15 = players_197F98;
-      v16 = i + (uint8_t*)players_197F98 + 3753 * v0;
+      v16 = i + (uint8_t *)&players_197F98[v0];
       if ( !*(_BYTE *)(v16 + 1583) )
       {
         *(_BYTE *)(v16 + 1583) = 1;
@@ -320,7 +320,7 @@ int sub_25AD2( int a1, int a2)
         break;
       if ( a1 != (_WORD)v7 && (int8_t)players_197F98[a2].foreignPolicies[(int16_t)v7] >= 4 )
       {
-        v6 = (_BYTE *)((int16_t)v7 + (uint8_t*)players_197F98 + 3753 * a1);
+        v6 = (_BYTE *)((int16_t)v7 + (uint8_t *)&players_197F98[a1]);
         if ( (char)v6[1575] < 4 && v6[1412] == 1 && v6[1429] == 1 )
         {
           if ( players_197F98[(int16_t)v7].objective == 100 )
@@ -515,7 +515,7 @@ void sub_25DF1()
         for ( k = 0; k < numPlayers_199998; ++k )
         {
           v59 = players_197F98;
-          v6 = k + (uint8_t*)players_197F98 + 3753 * i;
+          v6 = k + (uint8_t *)&players_197F98[i];
           if ( *(_BYTE *)(v6 + 1429) == 1 && *(char *)(v6 + 1839) < 1 )
           {
             v60 = k;
@@ -797,7 +797,7 @@ void sub_2670A()
           v3 = &players_197F98[j];
           if ( v3->objective != 100 && !v3->eliminated )
           {
-            v4 = j + (uint8_t*)players_197F98 + 3753 * i;
+            v4 = j + (uint8_t *)&players_197F98[i];
             if ( (*(_BYTE *)(v4 + 1575) == 4 || *(_BYTE *)(v4 + 1575) == 5)
               && players_197F98[i].playerContacts[j] == 1 )
             {
@@ -1068,13 +1068,13 @@ int sub_26FBA(int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v_rng = Random_1247A0(150);
-  v_rec = (uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)a1);
+  v_rec = (uint8_t *)&players_197F98[(int16_t)a1];
   v_eax = (int8_t)v_rec[(int16_t)a2 + 1751] - 25 * (uint8_t)difficulty_199CB0 + v_rng;   /* 26FE4 */
   if ( v_rec[2227] )
     v_eax += 50;
   if ( v_rec[479] == 3 )
     v_eax += 50;
-  v_rec2 = (uint8_t *)((uint8_t*)players_197F98 + 3753 * (int16_t)a2);
+  v_rec2 = (uint8_t *)&players_197F98[(int16_t)a2];
   if ( v_rec2[39] == 4 && v_rec2[(int16_t)a1 + 1831] == 1 )   /* 2703A */
     v_eax += word_180CD8;
   else
@@ -1174,7 +1174,7 @@ char *sub_2720F( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v24 = a2;
-  result = (char *)((int16_t)a2 + (uint8_t*)players_197F98 + 3753 * a1);
+  result = (char *)((int16_t)a2 + (uint8_t *)&players_197F98[a1]);
   if ( !result[1623] && result[1575] < 4 )
   {
     v21 = sub_26FBA((int16_t)a2, a1);   /* wave 184: 27255 eax = a2, edx = a1 */

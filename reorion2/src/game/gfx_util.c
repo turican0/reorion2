@@ -2244,8 +2244,8 @@ int sub_909FA( int a1, int a2, int a3, int a4)
           sprintf(
             v21,
             "%s (%s)",
-            (char *)((uint8_t*)stars_19306C + 113 * selectedStar_199960),
-            (char *)((uint8_t*)leaders_1930DC + 59 * v10));
+            (char *)&stars_19306C[selectedStar_199960],
+            (char *)&leaders_1930DC[v10]);
         }
         else
         {

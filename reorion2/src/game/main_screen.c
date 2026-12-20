@@ -274,7 +274,7 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
     for ( i = 0; i < numStars_19999A; ++i )
     {
       v17 = GetStarDisplayOwner_7A1A8(i, currentPlayer_19999C);
-      a1 = (uint8_t*)stars_19306C + 113 * i;
+      a1 = (uint8_t *)&stars_19306C[i];
       *(_BYTE *)(a1 + 20) = v17;
     }
   }
@@ -2693,7 +2693,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
     else
     {
       HIWORD(a2) = HIWORD(stars_19306C);
-      sprintf(v19, "(%s)", (char *)((uint8_t*)stars_19306C + 113 * v17));
+      sprintf(v19, "(%s)", (char *)&stars_19306C[v17]);
     }
     if ( v8 <= -1 || v8 >= 8 )
     {
@@ -2754,7 +2754,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
       }
       SetFontStyle_120BB5((int16_t)v22, v18);
       v16 = v19;
-      strcpy(v19, (char *)((uint8_t*)stars_19306C + 113 * v17));
+      strcpy(v19, (char *)&stars_19306C[v17]);
       if ( v24 )
       {
         sub_8EBFE(2);
@@ -3955,14 +3955,14 @@ void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
         else
           v10[j] = 20;
       }
-      sprintf(v9, "%s (contested)", (uint8_t*)stars_19306C + 113 * selectedStar_199960);
+      sprintf(v9, "%s (contested)", (uint8_t *)&stars_19306C[selectedStar_199960]);
     }
   }
   else
   {
     SetMapLabelFont_7A00A(v5, 0, a3);
     v6 = GetPlayerNameStr_78477(v4);
-    sprintf(v9, "%s (%s)", (char *)((uint8_t*)stars_19306C + 113 * selectedStar_199960), (char *)v6);
+    sprintf(v9, "%s (%s)", (char *)&stars_19306C[selectedStar_199960], (char *)v6);
   }
   SetFontStyle_120BB5(2, v10);
   /* wave 184: 87AF4 jmp 854B5 - si/di = word_193000 + word_193010 / word_193002 + word_193012 */

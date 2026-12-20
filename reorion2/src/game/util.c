@@ -866,7 +866,7 @@ char IsStarInPlayerRange_FF666(int a1, int a2)
 char IsStarWithinExtendedRange_FF68A(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  int v = *(int16_t *)((uint8_t*)players_197F98 + 3753 * a2 + 804);
+  int v = *(int16_t *)((uint8_t *)&players_197F98[a2] + 804);
 
   return IsStarWithinRange_FF5F8(a1, a2, g_orion150 ? (3 * v + 1) >> 1 : 3 * v / 2);   /* 1.50 FF6A6: lea eax, [eax+eax*2+1], no cdq / sub */
 }
@@ -1300,7 +1300,7 @@ int sub_FFDDA(int a1, int a2)
   *(_BYTE *)(a1 + 100) = 0;
   *(_WORD *)(a1 + 101) = a2;
   v3 = stars_19306C;
-  result = (uint8_t*)stars_19306C + 113 * a2;
+  result = (uint8_t *)&stars_19306C[a2];
   *(_WORD *)(a1 + 103) = *(_WORD *)(result + 15);
   *(_WORD *)(a1 + 105) = *(_WORD *)(result + 17);
   v5 = 113 * *(int16_t *)(a1 + 101);
@@ -1364,7 +1364,7 @@ void sub_FFEEA()
 
   if ( (uint8_t)gameMode_199F3A >= 2u && (uint8_t)gameMode_199F3A <= 3u )
   {
-    for ( i = (uint8_t*)stars_19306C + 113 * numStars_19999A; i > (uint8_t*)stars_19306C; i -= 113 )
+    for ( i = (uint8_t *)&stars_19306C[numStars_19999A]; i > (uint8_t*)stars_19306C; i -= 113 )
       *(_BYTE *)(i - 61) = 0;
   }
   for ( j = 0; j < numShips_199994; ++j )
@@ -1948,7 +1948,7 @@ unsigned int sub_100828()
 {
   unsigned int result; // eax
 
-  result = (uint8_t*)ships_197F9C + 129 * numShips_199994;
+  result = (uint8_t *)&ships_197F9C[numShips_199994];
   while ( result > (uint8_t*)ships_197F9C )
   {
     result -= 129;
@@ -2367,7 +2367,7 @@ LABEL_42:
     {
       if ( (_WORD)--v34 != (_WORD)v33 )
       {
-        v8 = (int16_t)v34 + (uint8_t*)players_197F98 + 3753 * (int16_t)v33;
+        v8 = (int16_t)v34 + (uint8_t *)&players_197F98[(int16_t)v33];
         if ( *(_BYTE *)(v8 + 1412) )
         {
           if ( !*(_BYTE *)(v8 + 2054) )
@@ -2377,7 +2377,7 @@ LABEL_42:
             v29 = sub_1026CF(v34, v34);
             do
             {
-              v10 = (int16_t)v31 + (uint8_t*)players_197F98 + 3753 * (int16_t)v34;
+              v10 = (int16_t)v31 + (uint8_t *)&players_197F98[(int16_t)v34];
               v24 = (int16_t)v31;
               if ( *(_BYTE *)(v10 + 279) == 3 )
               {

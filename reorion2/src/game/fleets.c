@@ -1055,7 +1055,7 @@ void DrawFleetDestinationInfo_71506()
       word_1999CA = word_19C186;
     if ( word_1999CA == -1 )
     {
-      v7 = (uint8_t*)ships_197F9C + 129 * v0;
+      v7 = (uint8_t *)&ships_197F9C[v0];
       if ( !*(_BYTE *)(v7 + 100) )
       {
         LOWORD(v7) = *(_WORD *)(v7 + 101);
@@ -1075,7 +1075,7 @@ LABEL_44:
         sub_713CE(v28);
         goto LABEL_71;
       case 1:
-        v24 = (uint8_t*)stars_19306C + 113 * (int16_t)v31;
+        v24 = (uint8_t *)&stars_19306C[(int16_t)v31];
         v8 = 103;
         goto LABEL_47;
       case 2:
@@ -1196,7 +1196,7 @@ LABEL_58:
   v7 = word_19995C;
   if ( word_19995C == -1 && v2 )
   {
-    v7 = (uint8_t*)ships_197F9C + 129 * v0;
+    v7 = (uint8_t *)&ships_197F9C[v0];
     if ( !*(_BYTE *)(v7 + 100) )
     {
       v33 = 1;
@@ -3559,7 +3559,7 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
     v8 = 0;
     if ( (char)a4 )
     {
-      v14 = (char *)((uint8_t *)players_197F98 + 3753 * a1 + 21);
+      v14 = (char *)((uint8_t *)&players_197F98[a1] + 21);
       if ( a3 == 1 )
         v15 = sub_8F8DC(*(uint8_t *)v14) ? 0x7B : 0x7A;
       else
@@ -4849,7 +4849,7 @@ LABEL_34:
             v17 = &leaders_1930DC[v16];
             if ( v17->eta <= 0 )
             {
-              sprintf(v30, "%s (%s)", (char *)((uint8_t*)&stars_19306C[v15]), (char *)((uint8_t*)leaders_1930DC + 59 * v16));
+              sprintf(v30, "%s (%s)", (char *)((uint8_t*)&stars_19306C[v15]), (char *)&leaders_1930DC[v16]);
             }
             else
             {
@@ -4894,7 +4894,7 @@ LABEL_42:
       Print_1212B3(v9 + 3, (21 - v10 + 2) / 2 + 248, v30);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B59 je epilog funkce */
     }
-    v0 = (uint8_t*)stars_19306C + 113 * selectedStar_199960;
+    v0 = (uint8_t *)&stars_19306C[selectedStar_199960];
     if ( *(_BYTE *)(v0 + 22) == 6 )
     {
 LABEL_10:

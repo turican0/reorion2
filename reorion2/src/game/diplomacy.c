@@ -213,7 +213,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
         SetFontEffectColors_120DED(248, 248);
         SetFontStyleShadow_120CCB(4, &unk_180DCC);
         v8 = (int)v13;
-        sprintf(v13, "%s sez: %s", (char *)((uint8_t*)players_197F98 + 3753 * (uint8_t)diplomacyPartner_19AA66 + 1), byte_19A550);
+        sprintf(v13, "%s sez: %s", (char *)((uint8_t *)&players_197F98[(uint8_t)diplomacyPartner_19AA66] + 1), byte_19A550);
         v9 = 29;
         PrintCentered_1210FD(320, 29, v13);
       }
@@ -2115,7 +2115,7 @@ int sub_1A507(int16_t *a1, int a2)
     {
       if ( players_197F98[i].unknown1623[currentPlayer_19999C] )
         sub_1AFA6(i, 0, a1, a2);
-      result = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
+      result = (uint8_t *)&players_197F98[currentPlayer_19999C];
       *(_BYTE *)(i + result + 1623) = 0;
     }
   }
@@ -2139,7 +2139,7 @@ int sub_1ABBE( int a1, int a2)
   v4 = Random_1247A0(0xDu);
   AddRelationEvent_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
   v5 = players_197F98;
-  result = (uint8_t*)players_197F98 + 3753 * v3;
+  result = (uint8_t *)&players_197F98[v3];
   *(_BYTE *)(v2 + result + 1823) = 0;
   v5[v2].unknown1823[v3] = 0;
   return result;
@@ -3237,7 +3237,7 @@ int NegotiateOffer_1BD5B( int a1, int a2)
     v8 = v_r;
     if ( (int16_t)v_r != -1 )
     {
-      sprintf(v1FC, "  %s", (char *)((uint8_t*)stars_19306C + 113 * (int16_t)v_r));
+      sprintf(v1FC, "  %s", (char *)&stars_19306C[(int16_t)v_r]);
       if ( gameMode_199F3A == 1 )   /* 1BF26 hot seat */
       {
         OpenDiplomatAnimation_1B881(v204);
@@ -3770,7 +3770,7 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
   {
     LOWORD(v9) = (uint8_t)byte_19A2DC[v10];
     v52 = v9;
-    v11 = (uint8_t*)players_197F98 + 3753 * v7;
+    v11 = (uint8_t *)&players_197F98[v7];
     if ( *(_BYTE *)(v11 + 40) == 100 )
     {
       if ( gameMode_199F3A == 1 )
@@ -4208,7 +4208,7 @@ LABEL_7:
         v41 = a25;
 LABEL_34:
         v36 = a24;
-        v42 = sub_1DE17((_BYTE *)((uint8_t*)players_197F98 + 3753 * v41 + 21));
+        v42 = sub_1DE17((_BYTE *)((uint8_t *)&players_197F98[v41] + 21));
         goto LABEL_35;
       case 0x86:
         a24[(int16_t)outlen] = 0;
@@ -4257,7 +4257,7 @@ LABEL_35:
         v35 = players_197F98[a25].unknown1927[a26];
 LABEL_28:
         v36 = a24;
-        v37 = (type_star *)((char *)((uint8_t*)players_197F98 + 3753 * v35 + 1));
+        v37 = (type_star *)((char *)((uint8_t *)&players_197F98[v35] + 1));
         goto LABEL_90;
       case 0x8C:
         a24[(int16_t)outlen] = 0;

@@ -16,7 +16,7 @@ unsigned int sub_14A27()
   sub_14915((int)v3);
   do
   {
-    result = (uint8_t*)ships_197F9C + 129 * v0;
+    result = (uint8_t *)&ships_197F9C[v0];
     if ( *(char *)(result + 100) < 5 )
     {
       result = *(char *)(result + 99);

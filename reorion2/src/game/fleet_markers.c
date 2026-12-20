@@ -1385,7 +1385,7 @@ int sub_A1B8E( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 500; ++i )
   {
-    result = (uint8_t*)ships_197F9C + 129 * i;
+    result = (uint8_t *)&ships_197F9C[i];
     if ( a1 == *(_WORD *)(result + 103) && a2 == *(_WORD *)(result + 105) && *(_BYTE *)(result + 100) == 10 )
       *(_BYTE *)(result + 100) = a3;
   }

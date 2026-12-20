@@ -25,7 +25,7 @@ int sub_CF3BD( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  v2 = (uint8_t*)players_197F98 + 3753 * a1;
+  v2 = (uint8_t *)&players_197F98[a1];
   v3 = 3 * a1;
   LOWORD(v2) = *(_WORD *)(v2 + 56);
   LOWORD(v3) = (uint8_t)byte_1A7236[v3];
@@ -153,7 +153,7 @@ int sub_CF40D( int a1)
     v7 = (v34 + v27 / v41 + 1) / 2;
     if ( (uint8_t)byte_1A7274[2 * a1] < v7 )
       byte_1A7275[2 * a1] = v7 - byte_1A7274[2 * a1];
-    v8 = (int16_t *)((uint8_t*)dword_1AA204 + 58 * a1);
+    v8 = (int16_t *)&dword_1AA204[a1];
     if ( v8[6] > 0 )
     {
       v9 = v42 + v8[6];
@@ -310,7 +310,7 @@ int16_t sub_CFAE5(uint8_t* a1)
     {
       if ( v3 == v4 )
         continue;
-      v13 = (uint8_t *)players_197F98 + 3753 * v3;
+      v13 = (uint8_t *)&players_197F98[v3];
       if ( !v13[36] && v13[40] == 100 )
       {
         ++v5;
@@ -329,7 +329,7 @@ int16_t sub_CFAE5(uint8_t* a1)
   {
     if ( v3 == v4 )
       continue;
-    v13 = (uint8_t *)players_197F98 + 3753 * v3;
+    v13 = (uint8_t *)&players_197F98[v3];
     if ( v13[36] || !dword_1AA204[v4].unknown14[v3] )
       continue;
     v5 = *(uint16_t *)(dword_1AA1DC + v2 + 2 * v3);

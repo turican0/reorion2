@@ -138,7 +138,7 @@ LABEL_12:
   if ( v26 > -1 )
   {
     v35 = 361 * v26;
-    sprintf(var4E, "(%s", (char *)((uint8_t*)players_197F98 + 3753 * v27 + 21));
+    sprintf(var4E, "(%s", (char *)((uint8_t *)&players_197F98[v27] + 21));
     v36 = (char *)vars2 - 1;   /* vlna 124: cil je sousedni buffer vars2, ne &_B9 */
     do
       ++v36;
@@ -424,7 +424,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       if ( (int16_t)v51[i] > 0 )
         ++v20;
     }
-    v46 = (uint8_t*)players_197F98 + 3753 * (int16_t)v64 + 21;
+    v46 = (uint8_t *)&players_197F98[(int16_t)v64] + 21;
     v22 = GetHString_7A990(0x163u);
     v23 = sprintf(v49, v22, v46);
     SetFontStyle_120BB5((int16_t)v61, v52);   /* wave 182: 0xA2967 lea edx, [var_3C] survives sprintf */
@@ -752,7 +752,7 @@ void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
   v14 = a6 + a1 + a3 + 16;
   while ( 1 )
   {
-    v8 = (int16_t *)((uint8_t*)dword_193184 + 14 * v7);
+    v8 = (int16_t *)&dword_193184[v7];
     v9 = *v8;
     v10 = *((uint8_t *)v8 + 7);
     if ( *v8 > -1 )
@@ -1612,7 +1612,7 @@ _BOOL1 sub_A4426( int a1)
   char v3[120]; // [esp+0h] [ebp-78h] BYREF
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sprintf(v3, "%d> %s", a1, (char *)((uint8_t*)stars_19306C + 113 * a1));
+  sprintf(v3, "%d> %s", a1, (char *)&stars_19306C[a1]);
   if ( strlen(v3) >= 0x14 )
     v3[20] = 0;
   v1 = strlen(v3) + 1;
@@ -1626,7 +1626,7 @@ void sub_A449A( int a1)
   char v1[120]; // [esp+0h] [ebp-78h] BYREF
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sprintf(v1, "%d> %s", a1, (char *)((uint8_t*)stars_19306C + 113 * a1));
+  sprintf(v1, "%d> %s", a1, (char *)&stars_19306C[a1]);
   if ( strlen(v1) >= 0x14 )
     v1[20] = 0;
   strncmp(v1, dword_193274, (int16_t)strlen(v1));
@@ -2087,7 +2087,7 @@ void sub_A4E1B( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   dword_193274 = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)dword_19D214, 20);
   memset(dword_193274, 0, 20);
-  sprintf(v2, "%d> %s", a1, (char *)((uint8_t*)stars_19306C + 113 * a1));
+  sprintf(v2, "%d> %s", a1, (char *)&stars_19306C[a1]);
   if ( strlen(v2) >= 0x14 )
     v2[20] = 0;
   sprintf(dword_193274, v2);

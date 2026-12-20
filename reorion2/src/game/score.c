@@ -658,7 +658,7 @@ int sub_9E735( int a1)
   uint16_t v1; // bx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = *(_WORD *)((uint8_t*)players_197F98 + 3753 * a1 + 514);
+  v1 = *(_WORD *)((uint8_t *)&players_197F98[a1] + 514);
   scoreScreenState_19C7C0->unknown140 = v1;
   return 2 * v1 / ((uint8_t)galaxySize_199CB2 + 1);
 }
