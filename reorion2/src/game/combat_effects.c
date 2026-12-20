@@ -1287,7 +1287,7 @@ int sub_3A0B9( int a1, int16_t *a2)
          HIBYTE((uint16_t)combatMissiles_192B14[a1].unknown17));
   if ( v4 < *a2 )
     *a2 = v4;
-  for ( *a2 += (uint16_t)combatMissiles_192B14[a1].unknown13; v4 <= *a2; *a2 -= v4 )
+  for ( *a2 += combatMissiles_192B14[a1].unknown13; v4 <= *a2; *a2 -= v4 )
     ++v3;
   result = ((int)(intptr_t)combatMissiles_192B14) + 26 * a1;
   *(_WORD *)(result + 13) = *a2;

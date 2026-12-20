@@ -1970,9 +1970,9 @@ void DrawCombatUnit_30062(int a1, int a2, int a3, int a4)
     v29 = &combatUnits_192864[v27];
     LOWORD(v28) = v29->unknown35;
     *(_DWORD *)((char *)&a22 + 6) = v28;
-    if ( (uint32_t)v29->unknown198 && v29->unknown32 == v29->unknown312 )
+    if ( v29->unknown198 && v29->unknown32 == v29->unknown312 )
     {
-      v37 = (uint32_t)v29->unknown198;
+      v37 = v29->unknown198;
     }
     else
     {
@@ -3812,9 +3812,9 @@ int GetCombatUnitPicture_32B26( int a1, int a2, int a3, int a4)
   v6 = &combatUnits_192864[v22];
   LOWORD(v5) = v6->unknown35;
   v26 = v5;
-  if ( (uint32_t)v6->unknown198 && v6->unknown32 == v6->unknown312 )
+  if ( v6->unknown198 && v6->unknown32 == v6->unknown312 )
   {
-    v14 = (uint32_t)v6->unknown198;
+    v14 = v6->unknown198;
   }
   else
   {
@@ -6760,7 +6760,7 @@ int16_t sub_36BE2( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
-  v3 = (uint16_t)combatUnits_192864[a1].unknown204 + combatUnits_192864[a1].unknown202 / 2;
+  v3 = combatUnits_192864[a1].unknown204 + combatUnits_192864[a1].unknown202 / 2;
   do
   {
     v4 = (int16_t)v2++;

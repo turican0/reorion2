@@ -389,9 +389,9 @@ typedef struct {
     int16_t unknown192;              // +192
     int16_t unknown194;              // +194
     int16_t unknown196;              // +196
-    int32_t unknown198;              // +198
+    uint32_t unknown198;              // +198
     int16_t unknown202;              // +202
-    int16_t unknown204;              // +204
+    uint16_t unknown204;              // +204
     int16_t unknown206[24];          // +206
     uint16_t unknown254;              // +254
     int16_t unknown256;              // +256
@@ -414,7 +414,7 @@ typedef struct {
     uint8_t unknown8;                // +8
     uint16_t unknown9;                // +9
     uint16_t unknown11;               // +11
-    int16_t unknown13;               // +13
+    uint16_t unknown13;               // +13
     int16_t unknown15;               // +15
     int16_t unknown17;               // +17
     int16_t unknown19;               // +19
@@ -1029,11 +1029,11 @@ typedef struct {
     int16_t unknown6;                // +6
     int16_t unknown8;                // +8
     int16_t unknown10;               // +10
-    int32_t unknown12;               // +12
+    uint32_t unknown12;               // +12
     int16_t unknown16;               // +16
-    int16_t unknown18;               // +18
-    int32_t unknown20;               // +20
-    int32_t unknown24;               // +24
+    uint16_t unknown18;               // +18
+    uint32_t unknown20;               // +20
+    uint32_t unknown24;               // +24
     int16_t unknown28;               // +28
     int32_t unknown30;               // +30
     uint8_t unknown34[2];            // +34
@@ -1041,10 +1041,10 @@ typedef struct {
     uint8_t unknown38[2];            // +38
     int16_t unknown40;               // +40
     uint8_t unknown42[2];            // +42
-    int32_t unknown44;               // +44
-    int16_t unknown48;               // +48
+    uint32_t unknown44;               // +44
+    uint16_t unknown48;               // +48
     uint8_t unknown50[3];            // +50
-    int16_t unknown53;               // +53
+    uint16_t unknown53;               // +53
 } type_field;                        // 55 B
 
 #pragma pack(pop)
