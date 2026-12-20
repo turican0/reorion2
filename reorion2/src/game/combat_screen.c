@@ -7515,17 +7515,17 @@ int sub_38312( int a1, int a2, int a3)
     combatUnits_192864[a1].unknown176 = 1;
   else if ( g_orion150 && *Hook150_Eseg(0x23F07F) == 1 )   /* 1.50 038425, 03842A: sub_1E4C95 */
     combatUnits_192864[a1].unknown176 = 0;
-  v10 = 313 * a1;
+  v10 = a1;
   v11 = combatUnits_192864;
-  *(_BYTE *)((uint8_t*)combatUnits_192864 + v10 + 75) = 0;
+  combatUnits_192864[v10].unknown75 = 0;
   if ( g_orion150 )   /* 1.50 03845A: sub_1E1F48 - sub_1E0E0D (sub_4588C with word 23E564 = a1), then the end */
   {
     *(int16_t *)Hook150_Eseg(0x23E564) = (int16_t)a1;
     sub_4588C(a1);
     *(int16_t *)Hook150_Eseg(0x23E564) = -1;
-    return v10;
+    return 313 * v10;
   }
-  *(_BYTE *)((uint8_t*)v11 + v10 + 66) = -1;
+  v11[v10].unknown66 = -1;
   for ( i = 0; ; ++i )
   {
     result = word_19296C[i];

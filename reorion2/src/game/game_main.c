@@ -1629,12 +1629,12 @@ void ClearShips_12268()
   numShips_199994 = 0;
   do
   {
-    v0 = 129 * numShips_199994;
+    v0 = numShips_199994;
     v1 = ships_197F9C;
-    *(_BYTE *)(v0 + (uint8_t*)ships_197F9C + 100) = 5;
-    *(_WORD *)((uint8_t*)v1 + v0 + 101) = -1;
+    ships_197F9C[v0].status = 5;
+    v1[v0].star = -1;
     ++numShips_199994;
-    *(_WORD *)((uint8_t*)v1 + v0 + 116) = -1;
+    v1[v0].officer = -1;
   }
   while ( numShips_199994 < 500 );
   numShips_199994 = 0;
@@ -2314,23 +2314,23 @@ int sub_12E08( int a1, int a2)
     ships_197F9C[numShips_199994].crewExp = v10;
   }
   v11 = sub_75999(ships_197F9C[numShips_199994].crewExp, (uint8_t*)ships_197F9C);
-  v12 = 129 * numShips_199994;
+  v12 = numShips_199994;
   v13 = ships_197F9C;
-  *(_BYTE *)((uint8_t*)ships_197F9C + v12 + 18) = 1;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 19) = 2;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 21) = 1;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 22) = 1;
-  *(_WORD *)((uint8_t*)v13 + v12 + 116) = -1;
-  *(_WORD *)((uint8_t*)v13 + v12 + 28) = 3;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 30) = 3;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 32) = 1;
-  *(_WORD *)((uint8_t*)v13 + v12 + 33) = 64;
-  *(_WORD *)((uint8_t*)v13 + v12 + 36) = 14;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 38) = 5;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 43) = 5;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 40) = 15;
-  *(_WORD *)((uint8_t*)v13 + v12 + 41) = 0;
-  *(_BYTE *)((uint8_t*)v13 + v12 + 113) = v11;
+  ships_197F9C[v12].design.shield = 1;
+  v13[v12].design.drive = 2;
+  v13[v12].design.computer = 1;
+  v13[v12].design.armor = 1;
+  v13[v12].officer = -1;
+  v13[v12].design.weapons[0].type = 3;
+  v13[v12].design.weapons[0].maxCount = 3;
+  v13[v12].design.weapons[0].arc = 1;
+  v13[v12].design.weapons[0].mods = 64;
+  v13[v12].design.weapons[1].type = 14;
+  v13[v12].design.weapons[1].maxCount = 5;
+  v13[v12].design.weapons[1].ammo = 5;
+  v13[v12].design.weapons[1].arc = 15;
+  v13[v12].design.weapons[1].mods = 0;
+  v13[v12].crewLevel = v11;
   v14 = 2;
   do
   {
@@ -3425,23 +3425,23 @@ LABEL_77:
     }
     if ( v28 != -1 )
     {
-      v16 = 17 * v28;
+      v16 = v28;
       v17 = planets_1930D4;
-      *(_BYTE *)(v16 + (uint8_t*)planets_1930D4 + 4) = 3;
-      *(_BYTE *)((uint8_t*)v17 + v16 + 6) = 1;
-      *(_BYTE *)((uint8_t*)v17 + v16 + 7) = 0;
-      *(_BYTE *)((uint8_t*)v17 + v16 + 5) = v34;
-      *(_BYTE *)((uint8_t*)v17 + v16 + 8) = 2;
+      planets_1930D4[v16].type = 3;
+      v17[v16].gravity = 1;
+      v17[v16].unknown1 = 0;
+      v17[v16].size = v34;
+      v17[v16].climate = 2;
       v18 = Random_1247A0(3u);
       v19 = planets_1930D4;
-      *(_BYTE *)(v16 + (uint8_t*)planets_1930D4 + 10) = 2;
-      *(_BYTE *)((uint8_t*)v19 + v16 + 11) = g_orion150 ? byte_17D81C[2] : 0;   /* 1.50 0143F9 */
-      *(_BYTE *)((uint8_t*)v19 + v16 + 9) = v18 - 1;
-      *(_BYTE *)((uint8_t*)v19 + v16 + 12) = 0;
-      *(_BYTE *)((uint8_t*)v19 + v16 + 13) = byte_17D7FC[v34];
+      planets_1930D4[v16].minerals = 2;
+      v19[v16].foodbase = g_orion150 ? byte_17D81C[2] : 0;   /* 1.50 0143F9 */
+      v19[v16].bg = v18 - 1;
+      v19[v16].terraforms = 0;
+      v19[v16].unknown2 = byte_17D7FC[v34];
       v20 = byte_17D806[v34];
-      *(_BYTE *)((uint8_t*)v19 + v16 + 16) = 0;
-      *(_BYTE *)((uint8_t*)v19 + v16 + 14) = v20;
+      v19[v16].flags = 0;
+      v19[v16].maxPop = v20;
     }
     v39 = 0;
   }

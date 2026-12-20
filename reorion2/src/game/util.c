@@ -1460,18 +1460,18 @@ int sub_100010(int a1, void *a2, int a3, int a4)
     memset(v5 + (uint8_t*)ships_197F9C, 0, 129);
     if ( a2 )
       qmemcpy((void *)(v5 + (uint8_t*)ships_197F9C), a2, 0x63u);
-    v6 = 129 * i;
+    v6 = i;
     v7 = ships_197F9C;
-    *(_BYTE *)(v6 + (uint8_t*)ships_197F9C + 100) = 0;
-    *(_BYTE *)((uint8_t*)v7 + v6 + 99) = v11;
-    *(_BYTE *)((uint8_t*)v7 + v6 + 93) = v11;
+    ships_197F9C[v6].status = 0;
+    v7[v6].owner = v11;
+    v7[v6].design.builder = v11;
     v8 = FindStarAt_7A3E3(a3, a4);
     v9 = ships_197F9C;
-    *(_WORD *)(v6 + (uint8_t*)ships_197F9C + 116) = -1;
-    *(_WORD *)((uint8_t*)v9 + v6 + 101) = v8;
-    *(_WORD *)((uint8_t*)v9 + v6 + 103) = a3;
-    *(_WORD *)((uint8_t*)v9 + v6 + 105) = a4;
-    *(_WORD *)((uint8_t*)v9 + v6 + 97) = stardate_192FD8;
+    ships_197F9C[v6].officer = -1;
+    v9[v6].star = v8;
+    v9[v6].x = a3;
+    v9[v6].y = a4;
+    v9[v6].design.buildDate = stardate_192FD8;
   }
   return i;
 }

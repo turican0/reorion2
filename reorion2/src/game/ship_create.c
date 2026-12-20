@@ -2842,13 +2842,13 @@ int sub_581F3( int a1)
   int v7; // ebx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = 129 * a1;
+  v2 = a1;
   v3 = ships_197F9C;
-  *(_WORD *)((uint8_t*)ships_197F9C + v2 + 125) = 0;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 111) = 0;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 110) = 0;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 112) = 0;
-  *(_WORD *)((uint8_t*)v3 + v2 + 123) = 0;
+  ships_197F9C[v2].structureDamage = 0;
+  v3[v2].driveDamage = 0;
+  v3[v2].shieldDamage = 0;
+  v3[v2].computerDamage = 0;
+  v3[v2].armorDamage = 0;
   v4 = 0;
   do
   {

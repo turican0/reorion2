@@ -3737,13 +3737,13 @@ int sub_BDC18( int a1, int a2)
   v3->buildQueue[0] = a2;
   if ( a2 != v4 )
     v3->boughtProgress = 0;
-  v6 = 361 * a1;
-  v7 = CanCompleteBuildItem_E0FA4((type_colony *)(uintptr_t)(v6 + (uint8_t*)colonies_192B18));
+  v6 = a1;
+  v7 = CanCompleteBuildItem_E0FA4((type_colony *)(uintptr_t)((uint8_t*)&colonies_192B18[v6]));
   v8 = v7;
   v9 = v7;
   v10 = colonies_192B18;
-  *(_WORD *)(v6 + (uint8_t*)colonies_192B18 + 277) = v4;
-  *(_WORD *)((uint8_t*)v10 + v6 + 300) = v5;
+  colonies_192B18[v6].buildQueue[0] = v4;
+  v10[v6].boughtProgress = v5;
   if ( v8 == -1 )
     return 10000;
   return v9;

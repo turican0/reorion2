@@ -559,16 +559,16 @@ void sub_5E55F( int a1)
   int16_t v34; // [esp+24h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = 3753 * a1;
+  v2 = a1;
   v3 = players_197F98;
-  *(_BYTE *)(v2 + (uint8_t*)players_197F98 + 214) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 251) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 253) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 225) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 203) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 218) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 224) = 2;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 206) = 2;
+  players_197F98[v2].researchTopics[18] = 2;
+  v3[v2].researchTopics[55] = 2;
+  v3[v2].researchTopics[57] = 2;
+  v3[v2].researchTopics[29] = 2;
+  v3[v2].researchTopics[7] = 2;
+  v3[v2].researchTopics[22] = 2;
+  v3[v2].researchTopics[28] = 2;
+  v3[v2].researchTopics[10] = 2;
   v34 = 0;
   if ( byte_199CB5 )
   {
