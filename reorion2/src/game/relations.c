@@ -631,7 +631,7 @@ void sub_4DD6B()
         && *(_BYTE *)(v20 + (uint8_t*)&players_197F98[v58] + 1575) != 2 )
       {
         v57 = -1;
-        sub_DBCC8(j, v20, (int)&v57, &v56, &v54);
+        sub_DBCC8(j, v20, &v57, &v56, &v54);
         if ( v54 != -1 )
         {
           v21 = planets_1930D4[v54].colony;

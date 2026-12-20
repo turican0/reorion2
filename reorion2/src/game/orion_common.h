@@ -5338,7 +5338,7 @@ extern int sub_D7662();
 // plna signatura: _BOOL1 sub_D7669( int a1, int a2);
 extern _BOOL1 sub_D7669();
 // plna signatura: int sub_D76B8(int a1, int16_t *a2);
-int sub_D76B8(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D76B8(type_ai_ship_value *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D7764(int a1, int16_t *a2);
 void sub_D7764(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);
@@ -5378,7 +5378,7 @@ int sub_D97EE(int a1, int a2);   /* wave 184 */
 // plna signatura: int sub_D983F(int a1, int *a2, int a3, _DWORD *a4, int a5);
 int sub_D983F(int a1, int *a2, int a3, _DWORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D99D8(int a1, _DWORD *a2);
-int sub_D99D8(int a1, _DWORD *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D99D8(int16_t *a1, _DWORD *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D9A7E(int a1, int a2, int a3, int a4);
 extern void sub_D9A7E();
 // plna signatura: void sub_D9F85(int16_t *a1);
@@ -5407,10 +5407,10 @@ void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *
 // plna signatura: void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);
 void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5);
-void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_DBCC8(int a1, int a2, int *a3, _DWORD *a4, _DWORD *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 int sub_DBDB8(int a1, int a2);   /* wave 184: count */
 // plna signatura: int sub_DBE84( int a1);
-extern int sub_DBE84();
+void sub_DBE84(int a1);
 // plna signatura: char sub_DC288(uint8_t *a1);
 char sub_DC288(type_player *a1);
 // plna signatura: int sub_DC2F3(int a1);

@@ -286,7 +286,7 @@ LABEL_68:
 //----- (000CFAE5) --------------------------------------------------------
 int16_t sub_CFAE5(uint8_t* a1)
 {
-  int v2;   /* 0xCFB0E edx = 16 * ship index */
+  int v2;   /* ship index */
   int v3;
   int v4;
   uint32_t v5;
@@ -297,9 +297,9 @@ int16_t sub_CFAE5(uint8_t* a1)
   uint32_t v10;
   uint32_t v11;
   uint32_t v12;
-  uint8_t *v13;
+  type_player *v13;
 
-  v2 = 16 * (int)((a1 - (uint8_t *)(intptr_t)ships_197F9C) / 129);
+  v2 = (int)((a1 - (uint8_t *)ships_197F9C) / 129);
   v4 = *(char *)(a1 + 99);
   if ( !dword_1AA204[v4].unknown12 )
   {
@@ -310,11 +310,11 @@ int16_t sub_CFAE5(uint8_t* a1)
     {
       if ( v3 == v4 )
         continue;
-      v13 = (uint8_t *)&players_197F98[v3];
-      if ( !v13[36] && v13[40] == 100 )
+      v13 = &players_197F98[v3];
+      if ( !v13->eliminated && v13->objective == 100 )
       {
         ++v5;
-        v6 += *(uint16_t *)(((int)(intptr_t)dword_1AA1DC) + v2 + 2 * v3);
+        v6 += dword_1AA1DC[v2][v3];
       }
     }
     return v5 ? (int16_t)(v6 / v5) : 0;
@@ -329,11 +329,11 @@ int16_t sub_CFAE5(uint8_t* a1)
   {
     if ( v3 == v4 )
       continue;
-    v13 = (uint8_t *)&players_197F98[v3];
-    if ( v13[36] || !dword_1AA204[v4].unknown14[v3] )
+    v13 = &players_197F98[v3];
+    if ( v13->eliminated || !dword_1AA204[v4].unknown14[v3] )
       continue;
-    v5 = *(uint16_t *)(((int)(intptr_t)dword_1AA1DC) + v2 + 2 * v3);
-    if ( v13[40] == 100 )
+    v5 = dword_1AA1DC[v2][v3];
+    if ( v13->objective == 100 )
     {
       v7 += v5;
       if ( v5 < v8 )
