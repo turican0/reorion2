@@ -314,7 +314,7 @@ int16_t sub_CFAE5(uint8_t* a1)
       if ( !v13[36] && v13[40] == 100 )
       {
         ++v5;
-        v6 += *(uint16_t *)(dword_1AA1DC + v2 + 2 * v3);
+        v6 += *(uint16_t *)(((int)(intptr_t)dword_1AA1DC) + v2 + 2 * v3);
       }
     }
     return v5 ? (int16_t)(v6 / v5) : 0;
@@ -332,7 +332,7 @@ int16_t sub_CFAE5(uint8_t* a1)
     v13 = (uint8_t *)&players_197F98[v3];
     if ( v13[36] || !dword_1AA204[v4].unknown14[v3] )
       continue;
-    v5 = *(uint16_t *)(dword_1AA1DC + v2 + 2 * v3);
+    v5 = *(uint16_t *)(((int)(intptr_t)dword_1AA1DC) + v2 + 2 * v3);
     if ( v13[40] == 100 )
     {
       v7 += v5;
@@ -580,7 +580,7 @@ int sub_D0036(char *a1, int a2)
   v45 = v6;
   v39 = planets_1930D4[*((int16_t *)a1 + 1)].star;
   v38 = &planets_1930D4[*((int16_t *)a1 + 1)];
-  v7 = (uint8_t *)(dword_1AA1F8 + 49 * v39 + 1 + 6 * v41);
+  v7 = &dword_1AA1F8[v39][6 * v41 + 1];
   v48 = dword_1AA1EC[v46].unknown4[0] + dword_1AA1EC[v46].unknown3;
   v42 = &dword_1AA1EC[v46];
   v8 = !a1[317] && v3->techs[22] == 3 && v38->minerals <= 2u;

@@ -1391,6 +1391,28 @@ type_rec_193184* dword_193184;   /* was an int dseg slot */
 type_rec_192694* dword_192694;   /* was an int dseg slot */
 type_rec_1B081C* dword_1B081C;   /* was an int dseg slot */
 type_rec_1AA3E0* dword_1AA3E0;   /* was an int dseg slot */
+uint8_t (*dword_1AA1B4)[72];   /* AI scratch buffer, was an int dseg slot */
+uint32_t (*dword_1AA1B8)[72][8];   /* AI scratch buffer, was an int dseg slot */
+uint16_t (*dword_1AA1BC)[8];   /* AI scratch buffer, was an int dseg slot */
+uint16_t (*dword_1AA1C0)[72];   /* AI scratch buffer, was an int dseg slot */
+int16_t (*dword_1AA1C4)[1501];   /* AI scratch buffer, was an int dseg slot */
+int16_t (*dword_1AA1C8)[73];   /* AI scratch buffer, was an int dseg slot */
+uint32_t *dword_1AA1CC;   /* AI scratch buffer, was an int dseg slot */
+int16_t *dword_1AA1D4;   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*dword_1AA1D8)[10];   /* AI scratch buffer, was an int dseg slot */
+uint16_t (*dword_1AA1DC)[8];   /* AI scratch buffer, was an int dseg slot */
+uint32_t (*dword_1AA1E0)[8];   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*dword_1AA1E4)[8][10];   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*dword_1AA1E8)[72][8];   /* AI scratch buffer, was an int dseg slot */
+uint32_t (*dword_1AA1F0)[8][8][10];   /* AI scratch buffer, was an int dseg slot */
+uint16_t (*dword_1AA1F4)[8];   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*dword_1AA1F8)[49];   /* AI scratch buffer, was an int dseg slot */
+uint16_t (*dword_1AA1FC)[4];   /* AI scratch buffer, was an int dseg slot */
+uint8_t *dword_1AA200;   /* AI scratch buffer, was an int dseg slot */
+uint32_t (*dword_1AA208)[8][8][10];   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*dword_1AA20C)[8];   /* AI scratch buffer, was an int dseg slot */
+uint32_t (*dword_1AA210)[8];   /* AI scratch buffer, was an int dseg slot */
+uint8_t *dword_1AA214;   /* AI scratch buffer, was an int dseg slot */
 type_rec_1AA204* dword_1AA204;   /* was an int dseg slot */
 type_rec_1AA1EC* dword_1AA1EC;   /* was an int dseg slot */
 type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */
