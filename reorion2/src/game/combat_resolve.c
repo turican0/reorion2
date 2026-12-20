@@ -480,7 +480,7 @@ void sub_E65F8( int a1)
             v6 = (int16_t *)&planets_1930D4[v5];
             if ( *v6 == -1 )
             {
-              v7 = sub_D27A7((int)v6, &players_197F98[a1]);
+              v7 = sub_D27A7(&planets_1930D4[v5], &players_197F98[a1]);
               if ( v7 > v12 )
               {
                 v12 = v7;

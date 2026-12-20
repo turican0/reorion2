@@ -5239,9 +5239,9 @@ void sub_D2754(type_colony *a1);
 // plna signatura: void sub_D2783(char *a1, int a2);
 void sub_D2783(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D27A7(int a1, _BYTE *a2);
-int sub_D27A7(int a1, type_player *a2);
+int sub_D27A7(type_planet *a1, type_player *a2);
 // plna signatura: int16_t sub_D2A08(uint8_t *a1);
-int16_t sub_D2A08(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int16_t sub_D2A08(type_colony *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_D2AA9( int a1, int a2, int a3);
 extern char sub_D2AA9();
 // plna signatura: void sub_D2AEA(char *a1, int a2);
@@ -5262,7 +5262,7 @@ int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5);   /* vlna 105: sk
 // plna signatura: int16_t sub_D383F( int a1, int a2, _WORD *a3);
 int16_t sub_D383F( int a1, int a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char *sub_D3A68( int a1, int a2, int a3);
-char *sub_D3A68( int a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+char *sub_D3A68( int a1, uint8_t *a2, uint8_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D3BA0();
 extern void sub_D3BA0();
 // plna signatura: void sub_D3D34(int a1, int a2);
@@ -15348,8 +15348,8 @@ extern char *off_182314;
 #define byte_1823E7 (byte_1823E0[7])
 #define byte_1823E8 (byte_1823E0[8])
 #define byte_1823E9 (byte_1823E0[9])
-extern _UNKNOWN *off_183554;
-extern _UNKNOWN *off_183558;
+extern uint16_t (*off_183554)[360];
+extern uint16_t (*off_183558)[360];
 extern int (*funcs_DDFF0[3])();
 extern char a1200[5];
 extern char *off_183871[21];
@@ -15667,9 +15667,9 @@ extern type_rec_192694* dword_192694;
 extern type_rec_1B081C* dword_1B081C;
 extern type_rec_1AA3E0* dword_1AA3E0;
 extern uint8_t (*dword_1AA1B4)[72];
-extern uint32_t (*dword_1AA1B8)[72][8];
+extern type_ai_route (*dword_1AA1B8)[72][8];
 extern uint16_t (*dword_1AA1BC)[8];
-extern uint16_t (*dword_1AA1C0)[72];
+extern type_ai_ship_route (*dword_1AA1C0)[72];
 extern type_ai_ship_list *dword_1AA1C4;
 extern int16_t (*dword_1AA1C8)[73];
 extern uint32_t *dword_1AA1CC;

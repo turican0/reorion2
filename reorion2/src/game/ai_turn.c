@@ -436,7 +436,7 @@ LABEL_50:
             v44 = v142;
             if ( *(_BYTE *)(v142 + 320) == 3 && !v186 )
             {
-              v45 = *((uint16_t *)off_183558 + 360 * (int16_t)v119 + (int16_t)v176);
+              v45 = off_183558[(int16_t)v119][(int16_t)v176];
               if ( v140 > 0 )
                 v45 = (v45 - __CFSHL__(v45 >> 31, 2)) >> 2;
               v46 = 10 * dword_1AA204[(int16_t)v119].unknown2;
@@ -1209,202 +1209,134 @@ void sub_D2783(char *a1, int a2)
 
 
 //----- (000D27A7) --------------------------------------------------------
-int sub_D27A7(int a1, type_player *a2)
+int sub_D27A7(type_planet *a1, type_player *a2)
 {
-  int v4; // ebx
-  int16_t v5; // di
-  int16_t v6; // ax
-  int16_t v7; // di
-  int16_t v8; // ax
-  int v9; // eax
-  int16_t v10; // di
-  _BOOL1 v11; // al
-  int16_t v12; // dx
-  uint8_t v13; // al
-  int v14; // eax
-  int v15; // ebx
-  int v16; // eax
-  uint8_t v17; // al
-  int v18; // eax
-  int v19; // eax
-  uint8_t v20; // al
-  int v21; // eax
-  int v22; // ebx
-  int v23; // ebx
-  int v25; // [esp+4h] [ebp-10h]
-  int16_t v26; // [esp+8h] [ebp-Ch]
-  _BOOL1 v27; // [esp+Ch] [ebp-8h]
-  _BOOL1 v28; // [esp+10h] [ebp-4h]
+  int value;
+  int16_t pop;
+  int16_t minerals;
+  int16_t food;
+  int scaled;
+  _BOOL1 hostile;
+  _BOOL1 tech131;
 
-  v4 = 0;
-  if ( *(_BYTE *)(a1 + 4) != 3 )
-    goto LABEL_58;
+  if ( a1->type != 3 )
+    return 0;
+  pop = (int16_t)sub_E0B4F((int16_t *)a1, (int)(a2 - players_197F98));   /* wave 182: 0xD27E8 cwde / add edi, eax */
   if ( a2->techs[3] == 3 )
-    v5 = 5;
-  else
-    v5 = 0;
-  v6 = (int16_t)sub_E0B4F((int16_t *)a1, (int)(a2 - players_197F98));   /* wave 182: 0xD27E8 cwde / add edi, eax */
-  v7 = v6 + v5;
+    pop += 5;
   if ( a2->traits[13] || g_orion150 )   /* 1.50 D27F7: jmp */
-    v8 = sub_E0A14(*(uint8_t *)(a1 + 5));
-  else
-    v8 = 0;
-  v26 = v7 + v8;
-  v9 = *(uint8_t *)(a1 + 10);
-  v10 = (uint8_t)byte_DD4B5[v9];
-  v25 = v26 * ((uint8_t)byte_DD4B5[v9] + 1) / 3;
-  v11 = *(_BYTE *)(a1 + 8) == 5 || *(_BYTE *)(a1 + 8) == 6;
-  v28 = v11;
-  v12 = *(uint8_t *)(a1 + 11);
-  v27 = a2->techs[131] == 3;
-  if ( !*(_BYTE *)(a1 + 11) )
-    v12 = a2->techs[29] == 3;
-  if ( g_orion150 && v12 && !*(_BYTE *)(a1 + 11) )   /* 1.50 0D286A: sub_1E2C61 - byte 23CDDD */
-    v12 = *Hook150_Eseg(0x23CDDD);
-  v13 = a2->traits[1];
-  if ( v13 >= 0x32u )
+    pop += sub_E0A14(a1->size);
+  minerals = (uint8_t)byte_DD4B5[a1->minerals];
+  scaled = pop * ((uint8_t)byte_DD4B5[a1->minerals] + 1) / 3;
+  hostile = a1->climate == 5 || a1->climate == 6;
+  food = a1->foodbase;
+  tech131 = a2->techs[131] == 3;
+  if ( !a1->foodbase )
+    food = a2->techs[29] == 3;
+  if ( g_orion150 && food && !a1->foodbase )   /* 1.50 0D286A: sub_1E2C61 - byte 23CDDD */
+    food = *Hook150_Eseg(0x23CDDD);
+  value = 0;
+  switch ( a2->traits[1] )
   {
-    if ( v13 <= 0x32u )
-    {
-      v15 = 70 * v10;
-      v14 = 3 * (int16_t)v25;
-    }
-    else
-    {
-      if ( v13 < 0x64u )
-        goto LABEL_27;
-      if ( v13 <= 0x64u )
-      {
-        v15 = 65 * v10;
-        v14 = 4 * (int16_t)v25;
-      }
-      else
-      {
-        if ( v13 != 0xCE )
-          goto LABEL_27;
-        v14 = 80 * v10;
-        v15 = (int16_t)v25;
-      }
-    }
-LABEL_26:
-    v4 = v14 + v15;
-    goto LABEL_27;
+    case 0:
+      value = 2 * (int16_t)scaled + 75 * minerals;
+      break;
+    case 50:
+      value = 3 * (int16_t)scaled + 70 * minerals;
+      break;
+    case 100:
+      value = 4 * (int16_t)scaled + 65 * minerals;
+      break;
+    case 0xCE:
+      value = 80 * minerals + (int16_t)scaled;
+      break;
   }
-  if ( !v13 )
-  {
-    v15 = 75 * v10;
-    v14 = 2 * (int16_t)v25;
-    goto LABEL_26;
-  }
-LABEL_27:
   if ( !a2->traits[18] )
   {
     if ( a2->traits[17] )
-      v16 = (g_orion150 ? 38 : 75) * v12;   /* 1.50 D28DC: 26h */
+      value += (g_orion150 ? 38 : 75) * food;   /* 1.50 D28DC: 26h */
     else
-      v16 = (g_orion150 ? 75 : 150) * v12;   /* 1.50 D28E4: 4Bh */
-    v4 += v16;
+      value += (g_orion150 ? 75 : 150) * food;   /* 1.50 D28E4: 4Bh */
   }
-  v17 = *(_BYTE *)(a1 + 15);
-  if ( v17 < 6u )
+  switch ( a1->special )
   {
-    if ( v17 >= 4u )
-    {
-      if ( v17 > 4u )
-        v4 += 2560;
-      else
-        v4 += 1280;
-    }
+    case 4:
+      value += 1280;
+      break;
+    case 5:
+      value += 2560;
+      break;
+    case 10:
+      value += 640;
+      break;
+    case 11:
+      value += 1600;
+      break;
   }
-  else if ( v17 >= 0xAu )
+  value = pop * value * ((uint8_t)byte_DD4B5[a1->minerals] + 7) / 10;
+  if ( !hostile || !a2->traits[12] )
   {
-    if ( v17 <= 0xAu )
-    {
-      v4 += 640;
-    }
-    else if ( v17 == 11 )
-    {
-      v4 += 1600;
-    }
+    value = value * (100 - ((int)*((uint8_t *)&word_DD4BA + a1->climate) >> 2)) / 100;
+    if ( hostile )
+      value = 3 * value / 4;
   }
-  v18 = v26 * v4 * ((uint8_t)byte_DD4B5[*(uint8_t *)(a1 + 10)] + 7) / 10;
-  v4 = v18;
-  if ( !v28 || !a2->traits[12] )
+  switch ( a1->gravity )
   {
-    v19 = v18 * (100 - ((int)*((uint8_t *)&word_DD4BA + *(uint8_t *)(a1 + 8)) >> 2)) / 100;
-    v4 = v19;
-    if ( v28 )
-      v4 = (3 * v19 - (__CFSHL__((3 * v19) >> 31, 2) + 4 * ((3 * v19) >> 31))) >> 2;
+    case 0:
+      if ( !a2->traits[10] )
+        value = value * (tech131 + 18) / 20;
+      break;
+    case 1:
+      if ( a2->traits[10] )
+        value = value * (tech131 + 18) / 20;
+      break;
+    case 2:
+      if ( !a2->traits[11] )
+        value = value * (tech131 + 4) / 6;
+      break;
   }
-  v20 = *(_BYTE *)(a1 + 6);
-  if ( !v20 )
-  {
-    if ( a2->traits[10] )
-      goto LABEL_58;
-LABEL_52:
-    v21 = v4 * (v27 + 18);
-    v22 = 20;
-LABEL_57:
-    v4 = v21 / v22;
-    goto LABEL_58;
-  }
-  if ( v20 <= 1u )
-  {
-    if ( !a2->traits[10] )
-      goto LABEL_58;
-    goto LABEL_52;
-  }
-  if ( v20 == 2 && !a2->traits[11] )
-  {
-    v21 = v4 * (v27 + 4);
-    v22 = 6;
-    goto LABEL_57;
-  }
-LABEL_58:
-  v23 = (v4 - (__CFSHL__(v4 >> 31, 6) + (v4 >> 31 << 6))) >> 6;
-  if ( v23 >= 0xFFFF )
+  value /= 64;
+  if ( value >= 0xFFFF )
     return 0xFFFF;
-  return v23;
+  return value;
 }
 
 
 //----- (000D2A08) --------------------------------------------------------
-int16_t sub_D2A08(uint8_t *a1)
+int16_t sub_D2A08(type_colony *a1)
 {
-  int16_t v2; // di
-  int16_t v3; // si
-  unsigned int v4; // eax
-  int16_t v5; // si
-  int16_t v6; // ax
-  int v8; // edx
-  _BYTE v9[8]; // [esp+0h] [ebp-8h] BYREF
+  int16_t count;
+  int16_t k;
+  int16_t i;
+  int16_t best;
+  int owner;
+  unsigned int race;
+  uint8_t races[8];
 
-  memset(v9, 0, sizeof(v9));
-  v2 = 0;
-  v3 = a1[10];
-  while ( v3 > 0 )
+  /* the race with most colonists, if it clearly outnumbers the owner's */
+  memset(races, 0, sizeof(races));
+  count = 0;
+  for ( k = a1->population - 1; k >= 0; --k )
   {
-    v4 = *(_DWORD *)&a1[4 * --v3 + 12] & 0xF;
-    if ( v4 < 8 )
+    race = a1->colonists[k] & 0xF;
+    if ( race < 8 )
     {
-      ++v2;
-      ++v9[v4];
+      ++count;
+      ++races[race];
     }
   }
-  v5 = numPlayers_199998 - 1;
-  v6 = numPlayers_199998 - 1;
-  while ( v6 > 0 )
+  best = numPlayers_199998 - 1;
+  for ( i = numPlayers_199998 - 2; i >= 0; --i )
   {
-    if ( v9[v5] < v9[--v6] )
-      v5 = v6;
+    if ( races[best] < races[i] )
+      best = i;
   }
-  if ( v2 < 2 * (uint8_t)v9[v5] )
-    return v5;
-  v8 = (char)*a1;
-  if ( v2 >= 3 * (uint8_t)v9[v8] && v9[v5] && v9[v5] != v9[v8] )
-    return v5;
-  else
-    return (char)*a1;
+  if ( count < 2 * races[best] )
+    return best;
+  owner = a1->owner;
+  if ( count >= 3 * races[owner] && races[best] && races[best] != races[owner] )
+    return best;
+  return a1->owner;
 }
 
 
@@ -1589,154 +1521,96 @@ int sub_D2CAE(int a1, int a2)
 //----- (000D302E) --------------------------------------------------------
 void sub_D302E()
 {
-  int v0 = 0; // ebx
-  int16_t v1; // si
-  _WORD *v2; // eax
-  int v3; // edx
-  int v4; // ecx
-  int16_t v5; // dx
-  int v6; // eax
-  int16_t v7; // ax
-  int v8; // [esp+8h] [ebp-4h]
+  int16_t p;
+  int16_t i;
+  int16_t value;
+  type_planet *planet;
 
-  HIWORD(v0) = 0;
   memset(off_183554, 0, 5760);
-  LOWORD(v0) = numPlayers_199998;
-  while ( (int16_t)v0 > 0 )
+  /* value of every planet in range for each player */
+  for ( p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    v1 = numPlanets_1999A2;
-    --v0;
-    while ( v1 > 0 )
+    for ( i = numPlanets_1999A2 - 1; i >= 0; --i )
     {
-      v8 = 17 * --v1;
-      v2 = (_WORD *)(v8 + (uint8_t*)planets_1930D4);
-      v3 = (int)*(uint8_t *)(((int)(intptr_t)dword_1AA200) + *(uint8_t *)(v8 + (uint8_t*)planets_1930D4 + 2)) >> v0;
-      if ( (v3 & 1) != 0 )
-      {
-        LOWORD(v3) = *v2;
-        ServiceAudioTick_FE8BE((int)v2, v3, v0, (int16_t *)v1);
-        if ( (int16_t)v3 == -1 )
-        {
-          v4 = 720 * (int16_t)v0;
-          v5 = sub_D27A7(v8 + (uint8_t*)planets_1930D4, &players_197F98[(int16_t)v0]);
-          v6 = (int)off_183554;
-        }
-        else
-        {
-          v7 = (int16_t)sub_D2CAE((int)(intptr_t)(361 * (int16_t)v3 + (uint8_t*)colonies_192B18), (int)(intptr_t)((uint8_t *)&players_197F98[(int16_t)v0]));   /* wave 183: D30F9 mov edx, eax */
-          v5 = v7;
-          v6 = 720 * (int16_t)v0;
-          v4 = (int)off_183554;
-        }
-        *(_WORD *)(2 * v1 + v4 + v6) = v5;
-      }
+      planet = &planets_1930D4[i];
+      if ( ((dword_1AA200[planet->star] >> p) & 1) == 0 )
+        continue;
+      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      if ( planet->colony == -1 )
+        value = sub_D27A7(planet, &players_197F98[p]);
+      else
+        value = (int16_t)sub_D2CAE((int)(intptr_t)&colonies_192B18[planet->colony], (int)(intptr_t)&players_197F98[p]);   /* wave 183: D30F9 mov edx, eax */
+      off_183554[p][i] = value;
     }
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD2AA2 je epilog funkce */
 }
 
 
 //----- (000D3125) --------------------------------------------------------
 void sub_D3125()
 {
-  int v0; // ebx
-  int16_t *v1; // edi
-  int v2; // esi
-  int v3; // ecx
-  type_star *v4; // edx
-  int v5; // edx
-  int v6; // eax
-  int16_t *v7; // edx
-  int v8; // ecx
-  _WORD *v9; // ecx
-  int16_t v10; // ax
-  int v11; // [esp+0h] [ebp-34h]
-  int v12; // [esp+4h] [ebp-30h]
-  int v13; // [esp+Ch] [ebp-28h]
-  int v14; // [esp+10h] [ebp-24h]
-  int v15; // [esp+14h] [ebp-20h]
-  int v16; // [esp+18h] [ebp-1Ch]
-  int v17; // [esp+1Ch] [ebp-18h]
-  int v18; // [esp+20h] [ebp-14h]
-  int v19; // [esp+28h] [ebp-Ch]
+  int p;
+  int k;
+  int colony;
+  int freeSum;
+  int ownSum;
+  int own;
+  int other;
+  int bonus;
+  int16_t i;
+  int16_t near;
+  uint16_t *value;
+  type_star *st;
 
   memset(off_183558, 0, 5760);
-  v19 = numPlayers_199998;
-LABEL_22:
-  if ( v19 <= 0 )
-    return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD2AA2 je epilog funkce */
-  --v19;
-  v0 = 720 * v19;
-  v1 = (int16_t *)numPlanets_1999A2;
-  v17 = numPlanets_1999A2;
-  v2 = 2 * numPlanets_1999A2;
-  while ( 1 )
+  /* planet values with the neighbours in the same system */
+  for ( p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    while ( 1 )
+    for ( i = numPlanets_1999A2 - 1; i >= 0; --i )
     {
-      do
+      if ( !off_183554[p][i] )
+        continue;
+      st = &stars_19306C[planets_1930D4[i].star];
+      freeSum = 0;
+      other = 0;
+      colony = planets_1930D4[i].colony;
+      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      ownSum = 0;
+      value = &off_183558[p][i];
+      *value = off_183554[p][i];
+      own = 0;
+      for ( k = 4; k >= 0; --k )
       {
-        if ( (int)v1 <= 0 )
-          goto LABEL_22;
-        v2 -= 2;
-        --v17;
-        v1 = (int16_t *)((char *)v1 - 1);
-      }
-      while ( !*(_WORD *)((char *)off_183554 + v0 + v2) );
-      v3 = 113 * planets_1930D4[v17].star;
-      v16 = 0;
-      v18 = 0;
-      v4 = stars_19306C;
-      v12 = planets_1930D4[v17].colony;
-      ServiceAudioTick_FE8BE(v12, (uint8_t*)stars_19306C, v0, v1);
-      v5 = v3 + ((int)(intptr_t)v4);
-      v15 = 0;
-      *(_WORD *)((char *)off_183558 + v0 + v2) = *(_WORD *)((char *)off_183554 + v0 + v2);
-      v6 = v5 + 10;
-      v14 = 0;
-      v11 = v5;
-      while ( v6 != v11 )
-      {
-        v7 = (int16_t *)*(int16_t *)(v6 + 72);
-        v6 -= 2;
-        if ( v7 != (int16_t *)-1 && v1 != v7 )
+        near = st->planetIndex[k];
+        if ( near == -1 || near == i )
+          continue;
+        if ( planets_1930D4[near].colony == -1 )
         {
-          v8 = planets_1930D4[(_DWORD)v7].colony;
-          if ( v8 == -1 )
-          {
-            v16 += *(uint16_t *)((char *)off_183554 + 2 * (_DWORD)v7 + v0);
-          }
-          else if ( colonies_192B18[v8].owner == v19 )
-          {
-            ++v14;
-            v15 += *(uint16_t *)((char *)off_183554 + 2 * (_DWORD)v7 + v0);
-          }
-          else
-          {
-            ++v18;
-          }
+          freeSum += off_183554[p][near];
+        }
+        else if ( colonies_192B18[planets_1930D4[near].colony].owner == p )
+        {
+          ++own;
+          ownSum += off_183554[p][near];
+        }
+        else
+        {
+          ++other;
         }
       }
-      v13 = (v16 - (__CFSHL__(v16 >> 31, 3) + 8 * (v16 >> 31))) >> 3;
-      if ( v12 == -1 )
-        break;
-      v9 = (_WORD *)((char *)off_183558 + v0 + v2);
-      *v9 += v13;
-      v10 = ((v15 - (__CFSHL__(v15 >> 31, 2) + 4 * (v15 >> 31))) >> 2) + *v9;
-LABEL_20:
-      *v9 = v10;
-    }
-    if ( v14 <= 0 )
-      *(_WORD *)((char *)off_183558 + v0 + v2) += v13;
-    else
-      *(_WORD *)((char *)off_183558 + v0 + v2) = *(uint16_t *)((char *)off_183558 + v0 + v2)
-                                               * (planets_1930D4[v17].size + 1)
-                                               / 10;
-    if ( v18 > 0 )
-    {
-      v9 = (_WORD *)((char *)off_183558 + v0 + v2);
-      v10 = *v9 / (uint16_t)(v18 + 2);
-      goto LABEL_20;
+      bonus = freeSum / 8;
+      if ( colony != -1 )
+      {
+        *value += bonus;
+        *value = ownSum / 4 + *value;
+        continue;
+      }
+      if ( own <= 0 )
+        *value += bonus;
+      else
+        *value = *value * (planets_1930D4[i].size + 1) / 10;
+      if ( other > 0 )
+        *value = *value / (uint16_t)(other + 2);
     }
   }
 }
@@ -1894,378 +1768,250 @@ int sub_D356F(int a1, int a2)
 //----- (000D3576) --------------------------------------------------------
 int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5)
 {
-  int v6; // ecx
-  uint8_t *v7; // ebx
-  type_player *v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  _BYTE *v12; // edx
-  int v13; // edx
-  int16_t v14; // ax
-  int v19; // [esp+18h] [ebp-20h]
-  int v20; // [esp+2Ch] [ebp-Ch]
-  int v21; // [esp+30h] [ebp-8h]
+  int k;
+  int dist;
+  type_player *player;
+  type_star *st;
+  type_ai_route *route;
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  v6 = a3;
-  v7 = (uint8_t *)(32 * a3 + ((int)(intptr_t)dword_1AA1B8) + 2304 * a2 + 4 * a1);
-  if ( v7[1] == 0xFF )
+  route = &dword_1AA1B8[a2][a3][a1];
+  if ( route->unknown1 == 0xFF )
   {
-    v8 = &players_197F98[a1];
-    if ( v8->unknown1420[20] )
+    player = &players_197F98[a1];
+    if ( player->unknown1420[20]
+      && player->techs[99] != 3
+      && player->techs[170] != 3
+      && stars_19306C[a2].wormhole == -1
+      && stars_19306C[a3].wormhole == -1
+      && dword_1AA1E8[a2][a3][a1] != 0xFF )
     {
-      if ( v8->techs[99] != 3
-        && v8->techs[170] != 3
-        && stars_19306C[a2].wormhole == -1
-        && stars_19306C[v6].wormhole == -1
-        && dword_1AA1E8[a2][v6][a1] != 0xFF )
+      dist = (CalcStarDistance_EBEB7(a2, a3) + player->unknown1420[20] - 1) / player->unknown1420[20];
+      if ( dword_1AA1E8[a2][a3][a1] <= dist )
       {
-        v9 = CalcStarDistance_EBEB7(a2, v6);   /* wave 182: result was dropped */
-        v10 = (v9 + players_197F98[a1].unknown1420[20] - 1)
-            / players_197F98[a1].unknown1420[20];
-        if ( dword_1AA1E8[a2][v6][a1] <= v10 )
+        if ( ((dword_1AA214[a3] >> a1) & 1) != 0 )
         {
-          if ( (((int)dword_1AA214[v6] >> a1) & 1) != 0 )
-          {
-            *v7 = v10;
-            v7[1] = a3;
-          }
-          else
-          {
-            v7[1] = 72;
-          }
-          v7[2] = v10;
-          v7[3] = a3;
+          route->unknown0 = dist;
+          route->unknown1 = a3;
+        }
+        else
+        {
+          route->unknown1 = 72;
+        }
+        route->unknown2 = dist;
+        route->unknown3 = a3;
+      }
+    }
+    if ( route->unknown1 == 0xFF )
+    {
+      /* through a star in range */
+      for ( k = numStars_19999A - 1; route->unknown0 > 1u && k >= 0; --k )
+      {
+        if ( ((dword_1AA200[k] >> a1) & 1) == 0 )
+          continue;
+        st = &stars_19306C[k];
+        if ( k != a3
+          && (st->spectralClass == 6 || st->special == 9 || ((st->hasColony >> a1) & 1) == 0 && st->hasColony) )
+          continue;
+        dist = dword_1AA1E8[a2][k][a1] + dword_1AA1E8[k][a3][a1];
+        if ( ((dword_1AA214[k] >> a1) & 1) != 0 && dist < route->unknown0 )
+        {
+          route->unknown0 = dist;
+          route->unknown1 = k == a2 ? a3 : k;
+        }
+        if ( dist < route->unknown2 )
+        {
+          route->unknown2 = dist;
+          route->unknown3 = k == a2 ? a3 : k;
         }
       }
     }
-    if ( v7[1] == 0xFF )
+    if ( route->unknown1 == 0xFF )
     {
-      v11 = numStars_19999A - 1;
-      v19 = 113 * v11;
-      v21 = 576 * v11;
-      v20 = 8 * v11;
-      while ( *v7 > 1u && v11 >= 0 )
-      {
-        if ( (((int)dword_1AA200[v11] >> a1) & 1) != 0 )
-        {
-          v12 = (_BYTE *)(v19 + (uint8_t*)stars_19306C);
-          if ( v11 == a3
-            || v12[22] != 6 && v12[40] != 9 && ((((int)(uint8_t)v12[56] >> a1) & 1) != 0 || !v12[56]) )
-          {
-            v13 = dword_1AA1E8[a2][0][a1 + v20]
-                + dword_1AA1E8[0][a3][a1 + v21];
-            if ( (((int)dword_1AA214[v11] >> a1) & 1) != 0 && v13 < *v7 )
-            {
-              *v7 = v13;
-              if ( v11 == a2 )
-                v7[1] = a3;
-              else
-                v7[1] = v11;
-            }
-            if ( v13 < v7[2] )
-            {
-              v7[2] = v13;
-              if ( v11 == a2 )
-                v7[3] = a3;
-              else
-                v7[3] = v11;
-            }
-          }
-        }
-        v19 -= 113;
-        v21 -= 576;
-        v20 -= 8;
-        --v11;
-      }
-    }
-    if ( v7[1] == 0xFF )
-    {
-      v7[1] = 72;
-      if ( v7[3] == 0xFF )
-        v7[3] = 72;
+      route->unknown1 = 72;
+      if ( route->unknown3 == 0xFF )
+        route->unknown3 = 72;
     }
   }
   if ( a4 )
   {
-    if ( a5 && v7[3] < 0x48u )
-    {
-      v14 = v7[3];
-LABEL_40:
-      *a4 = v14;
-      goto LABEL_45;
-    }
-    if ( !a5 && v7[1] < 0x48u )
-    {
-      v14 = v7[1];
-      goto LABEL_40;
-    }
-    *a4 = -1;
+    if ( a5 && route->unknown3 < 0x48u )
+      *a4 = route->unknown3;
+    else if ( !a5 && route->unknown1 < 0x48u )
+      *a4 = route->unknown1;
+    else
+      *a4 = -1;
   }
-LABEL_45:
-  if ( a5 )
-    return v7[2];
-  else
-    return *v7;
+  return a5 ? route->unknown2 : route->unknown0;
 }
 
 
 //----- (000D383F) --------------------------------------------------------
 int16_t sub_D383F( int a1, int a2, _WORD *a3)
 {
-  int v4; // ebx
-  uint8_t *v5; // esi
-  int v6; // eax
-  type_ship *v7; // eax
-  int16_t v8; // ax
-  _BYTE *v9; // eax
-  int v10; // eax
-  int v13; // [esp+8h] [ebp-1Ch]
-  int v14; // [esp+Ch] [ebp-18h]
-  int v15; // [esp+14h] [ebp-10h]
-  int v16; // [esp+18h] [ebp-Ch]
-  int v17; // [esp+1Ch] [ebp-8h]
-  char v18; // [esp+20h] [ebp-4h]
+  int k;
+  int owner;
+  int from;
+  int dist;
+  int16_t star;
+  char special;
+  type_ship *ship;
+  type_star *st;
+  type_ai_ship_route *route;
 
   a2 = (int16_t)a2;   /* edx spilled to var_24 (word ptr): read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v4 = 129 * a1;
-  v5 = (uint8_t *)(((int)(intptr_t)dword_1AA1C0) + 144 * a1 + 2 * a2);
-  v18 = GetBit_1276F0(v4 + (uint8_t*)ships_197F9C + 23, 0xBu);
-  if ( v5[1] == 0xFF )
+  ship = &ships_197F9C[a1];
+  route = &dword_1AA1C0[a1][a2];
+  special = GetBit_1276F0(ship->design.specials, 0xBu);
+  if ( route->unknown1 == 0xFF )
   {
-    v6 = v4 + (uint8_t*)ships_197F9C;
-    if ( *(int16_t *)(v4 + (uint8_t*)ships_197F9C + 101) >= 72 && *(int16_t *)(v6 + 101) < 1000 )
+    if ( ship->star >= 72 && ship->star < 1000 )
     {
-      v13 = *(char *)(v6 + 99);
-      v16 = numStars_19999A - 1;
-      v17 = v16;
-      v14 = *(int16_t *)(v6 + 101) - 500;
-      v15 = 576 * v16;
-      while ( *v5 > 1u && v16 >= 0 )
+      /* in flight: through a star in range */
+      owner = ship->owner;
+      from = ship->star - 500;
+      for ( k = numStars_19999A - 1; route->unknown0 > 1u && k >= 0; --k )
       {
-        if ( (((int)dword_1AA214[v16] >> v13) & 1) != 0
-          || (((int)dword_1AA200[v16] >> v13) & 1) != 0 && v18 )
+        if ( ((dword_1AA214[k] >> owner) & 1) == 0 && (((dword_1AA200[k] >> owner) & 1) == 0 || !special) )
+          continue;
+        st = &stars_19306C[k];
+        if ( a2 != k
+          && k != from
+          && (st->spectralClass == 6 || st->special == 9 || ((st->hasColony >> owner) & 1) == 0 && st->hasColony) )
+          continue;
+        if ( sub_EB7FD((int16_t)ship->x, (int16_t)ship->y, (int16_t)st->x, (int16_t)st->y) )
+          continue;
+        dist = dword_1AA1E8[k][a2][owner] + dword_1AA1B4[a1][k];
+        if ( dist < route->unknown0 )
         {
-          v9 = (_BYTE *)((uint8_t*)&stars_19306C[v17]);
-          if ( (a2 == v16
-             || v16 == v14
-             || v9[22] != 6 && v9[40] != 9 && ((((int)(uint8_t)v9[56] >> v13) & 1) != 0 || !v9[56]))
-            && !sub_EB7FD(
-                  (int16_t)ships_197F9C[a1].x,
-                  (int16_t)ships_197F9C[a1].y,
-                  (int16_t)stars_19306C[v17].x,
-                  (int16_t)stars_19306C[v17].y) )
-          {
-            v10 = dword_1AA1E8[0][a2][v13 + v15]
-                + dword_1AA1B4[a1][v16];
-            if ( v10 < *v5 )
-            {
-              *v5 = v10;
-              v5[1] = v16;
-            }
-          }
+          route->unknown0 = dist;
+          route->unknown1 = k;
         }
-        --v17;
-        v15 -= 576;
-        --v16;
       }
-      if ( v5[1] == 0xFF )
-        v5[1] = 72;
+      if ( route->unknown1 == 0xFF )
+        route->unknown1 = 72;
     }
     else
     {
-      v7 = &ships_197F9C[a1];
-      if ( v7->star >= 72 )
-        v8 = FindStarAt_7A3E3(v7->x, v7->y);
+      if ( ship->star >= 72 )
+        star = FindStarAt_7A3E3(ship->x, ship->y);
       else
-        v8 = (uint16_t)v7->star;
-      *v5 = sub_D3576(ships_197F9C[a1].owner, v8, a2, a3, v18);
-      v5[1] = *(_BYTE *)a3;
+        star = (uint16_t)ship->star;
+      route->unknown0 = sub_D3576(ship->owner, star, a2, a3, special);
+      route->unknown1 = (uint8_t)*a3;
     }
   }
   if ( a3 )
   {
-    if ( v5[1] >= 0x48u )
+    if ( route->unknown1 >= 0x48u )
       *a3 = -1;
     else
-      *a3 = v5[1];
+      *a3 = route->unknown1;
   }
-  return *v5;
+  return route->unknown0;
 }
 
 
 //----- (000D3A68) --------------------------------------------------------
-char *sub_D3A68( int a1, int a2, int a3)
+char *sub_D3A68( int a1, uint8_t *a2, uint8_t *a3)
 {
-  int v5 = 0; // edx
-  int v6; // eax
-  int16_t i; // si
-  int v8; // eax
-  int v9; // eax
-  char *result; // eax
-  int v11; // edx
-  int v12; // ebx
-  int v13; // esi
-  int v14; // esi
-  int v15; // ebx
-  _DWORD v16[16]; // [esp+0h] [ebp-54h]
-  int v17; // [esp+40h] [ebp-14h]
-  int v18; // [esp+44h] [ebp-10h]
-  int v19; // [esp+48h] [ebp-Ch]
-  int v20; // [esp+4Ch] [ebp-8h]
-  int v21; // [esp+50h] [ebp-4h]
+  int k;
+  int owner;
+  int dx;
+  int dy;
+  int dist;
+  int16_t i;
+  int16_t x;
+  int16_t y;
+  type_star *st;
+  uint32_t range2[8];
+  uint32_t range3[8];
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  HIWORD(v5) = HIWORD(stars_19306C);
-  v6 = (uint8_t *)&stars_19306C[a1];
-  LOWORD(v5) = *(_WORD *)(v6 + 15);
-  LOWORD(v6) = *(_WORD *)(v6 + 17);
-  v20 = v5;
-  v21 = v6;
+  x = stars_19306C[a1].x;
+  y = stars_19306C[a1].y;
   memset(a2, 0, 8);
   memset(a3, 0, 8);
-  for ( i = numPlayers_199998; i > 0; v16[i + 8] = (9 * v9 - (__CFSHL__((9 * v9) >> 31, 2) + 4 * ((9 * v9) >> 31))) >> 2 )
+  for ( i = numPlayers_199998 - 1; i >= 0; --i )
   {
-    v8 = *(int16_t *)((uint8_t*)players_197F98 + 3753 * --i + 804);
-    v9 = 900 * v8 * v8;
-    v16[i] = v9;
+    dist = 900 * players_197F98[i].unknown804 * players_197F98[i].unknown804;
+    range2[i] = dist;
+    range3[i] = 9 * dist / 4;
   }
-  result = (char *)&colonies_192B18[numColonies_199996];
-  while ( (unsigned int)result > (uint8_t*)colonies_192B18 )
+  /* a2[p] / a3[p]: a colony of player p within its range / 1.5 times its range */
+  for ( k = numColonies_199996 - 1; k >= 0; --k )
   {
-    result -= 361;
-    v11 = *result;
-    if ( v11 != -1 && !*(_BYTE *)(a2 + v11) )
+    owner = colonies_192B18[k].owner;
+    if ( owner == -1 || a2[owner] )
+      continue;
+    st = &stars_19306C[planets_1930D4[colonies_192B18[k].planet].star];
+    dx = (int16_t)st->x - x;
+    dy = (int16_t)st->y - y;
+    dist = dy * dy + dx * dx;
+    if ( (uint32_t)dist <= range3[owner] )
     {
-      v18 = 17 * *((int16_t *)result + 1);
-      v18 = 113 * *(uint8_t *)(v18 + (uint8_t*)planets_1930D4 + 2);
-      v19 = *(int16_t *)(v18 + (uint8_t*)stars_19306C + 15);
-      v12 = *(int16_t *)(v18 + (uint8_t*)stars_19306C + 17);
-      v18 = (int16_t)v20;
-      v13 = v19;
-      v19 = v12;
-      v17 = v13 - (int16_t)v20;
-      v14 = (v12 - (int16_t)v21) * (v12 - (int16_t)v21) + v17 * v17;
-      if ( v14 <= v16[v11 + 8] )
-      {
-        *(_BYTE *)(v11 + a3) = 1;
-        v15 = *result;
-        if ( v14 <= v16[v15] )
-          *(_BYTE *)(a2 + v15) = 1;
-      }
+      a3[owner] = 1;
+      if ( (uint32_t)dist <= range2[owner] )
+        a2[owner] = 1;
     }
   }
-  return result;
+  return (char *)colonies_192B18;
 }
 
 
 //----- (000D3BA0) --------------------------------------------------------
 void sub_D3BA0()
 {
-  int v0; // esi
-  int v1; // edi
-  int v2; // ecx
-  int v3; // edx
-  int v4; // eax
-  int v5; // ebx
-  int v6; // eax
-  int v7; // eax
-  _BYTE *v8; // eax
-  uint8_t v9; // dl
-  _BYTE v10[8]; // [esp+0h] [ebp-38h] BYREF
-  _BYTE v11[8]; // [esp+8h] [ebp-30h] BYREF
-  int v12; // [esp+10h] [ebp-28h]
-  int v13; // [esp+14h] [ebp-24h]
-  int v14; // [esp+18h] [ebp-20h]
-  int v15; // [esp+1Ch] [ebp-1Ch]
-  int v16; // [esp+20h] [ebp-18h]
-  _BYTE *v17; // [esp+24h] [ebp-14h]
-  int v18; // [esp+28h] [ebp-10h]
-  int v19; // [esp+2Ch] [ebp-Ch]
-  int v20; // [esp+30h] [ebp-8h]
-  int v21; // [esp+34h] [ebp-4h]
+  int star;
+  int k;
+  int p;
+  int owner;
+  int16_t q;
+  uint8_t policy;
+  uint8_t *counts;
+  uint8_t inRange[8];
+  uint8_t nearRange[8];
 
-  v0 = numStars_19999A;
-  v20 = 49 * numStars_19999A;
-  v19 = 113 * numStars_19999A;
-  while ( v0 > 0 )
+  for ( star = numStars_19999A - 1; star >= 0; --star )
   {
-    v20 -= 49;
-    v19 -= 113;
-    v1 = numColonies_199996;
-    --v0;
-    v18 = v20 + ((int)(intptr_t)dword_1AA1F8) + 1;
-    v2 = numColonies_199996;
-    while ( 361 * v2 > 0 )
+    for ( k = numColonies_199996 - 1; k >= 0; --k )
     {
-      --v2;
-      v3 = colonies_192B18[v2].owner;
-      --v1;
-      v12 = v3;
-      if ( v3 != -1 )
-      {
-        v4 = colonies_192B18[v2].planet;
-        v15 = 3753 * v3;
-        v15 = *(int16_t *)(3753 * v3 + (uint8_t*)players_197F98 + 804);
-        if ( sub_D2AA9(v0, planets_1930D4[v4].star, v15) )
-          ++*(_BYTE *)(v18 + 6 * v12 + 4);
-      }
+      owner = colonies_192B18[k].owner;
+      if ( owner != -1
+        && sub_D2AA9(star, planets_1930D4[colonies_192B18[k].planet].star, players_197F98[owner].unknown804) )
+        ++dword_1AA1F8[star].unknown1[owner][4];
     }
-    sub_D3A68(v0, (int)v10, (int)v11);
-    v5 = numPlayers_199998;
-    v14 = v19;
-    v13 = 3753 * numPlayers_199998;
-    v17 = (_BYTE *)(v18 + 6 * numPlayers_199998);
-    while ( v5 > 0 )
+    sub_D3A68(star, inRange, nearRange);
+    /* per player with a colony here: the other players around, by foreign policy */
+    for ( p = numPlayers_199998 - 1; p >= 0; --p )
     {
-      v13 -= 3753;
-      --v5;
-      v6 = *(uint8_t *)(v14 + (uint8_t*)stars_19306C + 56);
-      v17 -= 6;
-      v7 = v6 >> v5;
-      v16 = (uint8_t*)players_197F98 + v13;
-      if ( (v7 & 1) != 0 )
+      counts = dword_1AA1F8[star].unknown1[p];
+      if ( ((stars_19306C[star].hasColony >> p) & 1) == 0 )
+        continue;
+      for ( q = numPlayers_199998 - 1; q >= 0; --q )
       {
-        LOWORD(v7) = numPlayers_199998;
-        v21 = v7;
-        v8 = v17;
-        while ( (int16_t)v21 > 0 )
+        if ( q == p || players_197F98[q].eliminated )
+          continue;
+        if ( inRange[q] )
         {
-          if ( (int16_t)--v21 != v5 && !players_197F98[(int16_t)v21].eliminated )
-          {
-            if ( v10[(int16_t)v21] )
-            {
-              v9 = *(_BYTE *)(v16 + (int16_t)v21 + 1575);
-              if ( v9 )
-              {
-                if ( v9 <= 3u )
-                {
-                  ++*v8;
-                }
-                else if ( v9 <= 6u )
-                {
-                  ++v8[2];
-                }
-              }
-              else
-              {
-                ++v8[1];
-              }
-            }
-            else if ( v11[(int16_t)v21] )
-            {
-              ++v8[3];
-            }
-          }
+          policy = players_197F98[p].foreignPolicies[q];
+          if ( !policy )
+            ++counts[1];
+          else if ( policy <= 3u )
+            ++counts[0];
+          else if ( policy <= 6u )
+            ++counts[2];
+        }
+        else if ( nearRange[q] )
+        {
+          ++counts[3];
         }
       }
     }
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD2AA2 je epilog funkce */
 }
 
 
@@ -2322,9 +2068,9 @@ void sub_D3D34(int a1, int a2)
   dword_1AA210 = (uint32_t (*)[8])AllocateNextBlock_110D3C(mainPool_192ED4, 2304);
   dword_1AA1E0 = (uint32_t (*)[8])AllocateNextBlock_110D3C(mainPool_192ED4, 2304);
   dword_1AA1E8 = (uint8_t (*)[72][8])AllocateNextBlock_110D3C(mainPool_192ED4, 41472);
-  dword_1AA1B8 = (uint32_t (*)[72][8])AllocateNextBlock_110D3C(mainPool_192ED4, 0x28800);
+  dword_1AA1B8 = (type_ai_route (*)[72][8])AllocateNextBlock_110D3C(mainPool_192ED4, 0x28800);
   dword_1AA1B4 = (uint8_t (*)[72])AllocateNextBlock_110D3C(mainPool_192ED4, 36000);
-  dword_1AA1C0 = (uint16_t (*)[72])AllocateNextBlock_110D3C(mainPool_192ED4, 72000);
+  dword_1AA1C0 = (type_ai_ship_route (*)[72])AllocateNextBlock_110D3C(mainPool_192ED4, 72000);
   dword_1AA208 = (uint32_t (*)[8][8][10])AllocateNextBlock_110D3C(mainPool_192ED4, 0x2D000);
   dword_1AA1EC = (type_rec_1AA1EC *)AllocateNextBlock_110D3C(mainPool_192ED4, 1750);
   dword_1AA204 = (type_rec_1AA204 *)AllocateNextBlock_110D3C(mainPool_192ED4, 464);
@@ -2336,7 +2082,7 @@ void sub_D3D34(int a1, int a2)
   dword_1AA1D8 = (uint8_t (*)[10])AllocateNextBlock_110D3C(mainPool_192ED4, 720);
   dword_1AA20C = (uint8_t (*)[8])AllocateNextBlock_110D3C(mainPool_192ED4, 576);
   dword_1AA1D4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
-  off_183554 = &unk_1A8B34;
+  off_183554 = (uint16_t (*)[360])&unk_1A8B34;
   dword_1AA1C8 = (int16_t (*)[73])AllocateNextBlock_110D3C(mainPool_192ED4, 1168);
   dword_1AA1D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 168);
   dword_1AA1C4 = (type_ai_ship_list *)AllocateNextBlock_110D3C(mainPool_192ED4, 24016);
@@ -2530,7 +2276,7 @@ void sub_D3D34(int a1, int a2)
       if ( ((col->colonists[k] >> 8) & 4) != 0 )
         ++colInfo->unknown4[2];
     }
-    colInfo->unknown0 = (uint8_t)sub_D2A08((uint8_t *)col);
+    colInfo->unknown0 = sub_D2A08(col);
     colInfo->unknown1 = sub_E0C1D((char *)col, colInfo->unknown0);
     if ( !players_197F98[colInfo->unknown0].traits[18] || !players_197F98[col->owner].traits[18] )
       colInfo->unknown2[0] = 1;
@@ -2751,7 +2497,7 @@ void sub_D3D34(int a1, int a2)
     if ( k != -1 )
     {
       owner = colonies_192B18[k].owner;
-      dword_1AA1BC[i][owner] = ((uint16_t (*)[360])off_183554)[owner][i];
+      dword_1AA1BC[i][owner] = off_183554[owner][i];
     }
   }
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -4374,7 +4120,7 @@ int sub_D76B8(int a1, int16_t *a2)
       {
         v7 = (int)((uint8_t*)v6 - (uint8_t*)planets_1930D4) / 17;
         *(_WORD *)(6 * *a2 + a1) = v7;
-        v8 = *((uint16_t *)off_183558 + 360 * word_1AA24C + v7);
+        v8 = off_183558[word_1AA24C][v7];
         result = 6 * *a2;
         *(_DWORD *)(a1 + result + 2) = v8;
         ++*a2;

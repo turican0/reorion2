@@ -585,7 +585,7 @@ int sub_63259(int result, int a2, int *a3, _BYTE *a4, int16_t *a5)
   {
     v5 = &planets_1930D4[a2];
     v8 = v5->star;
-    *a3 = (uint16_t)sub_D27A7(((int)(intptr_t)v5), (_BYTE *)(3753 * v9 + (uint8_t*)players_197F98));
+    *a3 = (uint16_t)sub_D27A7(v5, &players_197F98[v9]);
     v6 = sub_63312(v9, a2);
     v7 = dword_19B890;
     *a5 = *a3 * v6 / 100;

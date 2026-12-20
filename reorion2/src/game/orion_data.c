@@ -709,8 +709,8 @@ char *off_182314 = "SCORE.LBX"; // weak
    a dal; C jmeno = asm + 0x8000). Kazda rampa ma 8 polozek, unk_182C46 dve
    a unk_182C56 osm - hranice dava az dalsi symbol dword_182C96. */
    /* vlna 122: barevna rampa z obrazu hry */
-_UNKNOWN *off_183554 = &unk_1A8B34; // weak
-_UNKNOWN *off_183558 = &unk_1A74B4; // weak
+uint16_t (*off_183554)[360] = (uint16_t (*)[360])&unk_1A8B34;   /* AI planet values [player][planet] */
+uint16_t (*off_183558)[360] = (uint16_t (*)[360])&unk_1A74B4;   /* the same with the neighbours */
 int (*funcs_DDFF0[3])() = { &sub_DE0C6, &sub_DED47, &sub_DFE77 }; // weak
 char a1200[5] = "1200"; // weak
 /* PORT (vlna 123): styly oken obrazovky INFO. Kazdy blok ma DESET bajtu
@@ -1392,9 +1392,9 @@ type_rec_192694* dword_192694;   /* was an int dseg slot */
 type_rec_1B081C* dword_1B081C;   /* was an int dseg slot */
 type_rec_1AA3E0* dword_1AA3E0;   /* was an int dseg slot */
 uint8_t (*dword_1AA1B4)[72];   /* AI scratch buffer, was an int dseg slot */
-uint32_t (*dword_1AA1B8)[72][8];   /* AI scratch buffer, was an int dseg slot */
+type_ai_route (*dword_1AA1B8)[72][8];   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1BC)[8];   /* AI scratch buffer, was an int dseg slot */
-uint16_t (*dword_1AA1C0)[72];   /* AI scratch buffer, was an int dseg slot */
+type_ai_ship_route (*dword_1AA1C0)[72];   /* AI scratch buffer, was an int dseg slot */
 type_ai_ship_list *dword_1AA1C4;   /* AI scratch buffer, was an int dseg slot */
 int16_t (*dword_1AA1C8)[73];   /* AI scratch buffer, was an int dseg slot */
 uint32_t *dword_1AA1CC;   /* AI scratch buffer, was an int dseg slot */

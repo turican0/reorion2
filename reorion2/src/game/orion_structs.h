@@ -1142,6 +1142,20 @@ typedef struct type_text_frame {     // the locals of PrintWrappedTextAlt_103D53
     type_text_fmt fmt;               // +1276 (v19..v38)
 } type_text_frame;                   // 1367 B
 
+/* dword_1AA1B8[from][to][player]: AI route between two stars (sub_D3576) */
+typedef struct {
+    uint8_t unknown0;                // +0 turns, through stars in range
+    uint8_t unknown1;                // +1 next star; 72 none, 0xFF not known yet
+    uint8_t unknown2;                // +2 turns, through any star
+    uint8_t unknown3;                // +3 next star
+} type_ai_route;                     // 4 B
+
+/* dword_1AA1C0[ship][star]: AI route of a ship (sub_D383F) */
+typedef struct {
+    uint8_t unknown0;                // +0 turns
+    uint8_t unknown1;                // +1 next star; 72 none, 0xFF not known yet
+} type_ai_ship_route;                // 2 B
+
 /* dword_1AA1F8: AI data per star */
 typedef struct {
     uint8_t unknown0;                // +0 planets
@@ -1184,6 +1198,8 @@ typedef char type_rec_1A11AC_size_check[(sizeof(type_rec_1A11AC) == 45) ? 1 : -1
 typedef char type_rec_192844_size_check[(sizeof(type_rec_192844) == 33) ? 1 : -1];
 typedef char type_rec_19C5A0_size_check[(sizeof(type_rec_19C5A0) == 28) ? 1 : -1];
 typedef char type_rec_1AA1EC_size_check[(sizeof(type_rec_1AA1EC) == 7) ? 1 : -1];
+typedef char type_ai_route_size_check[(sizeof(type_ai_route) == 4) ? 1 : -1];
+typedef char type_ai_ship_route_size_check[(sizeof(type_ai_ship_route) == 2) ? 1 : -1];
 typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];
 typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
