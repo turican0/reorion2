@@ -185,11 +185,11 @@ char sub_C6052( int a1, int a2, int a3)
 
   for ( i = 0; i < 67; ++i )
   {
-    v5 = &leaderTable_1930DC[i];
+    v5 = &leaders_1930DC[i];
     if ( v5->playerIndex == a1 && v5->status == 1 && !(uint8_t)v5->eta )
     {
       if ( !v5->type && a3 == (uint16_t)ships_197F9C[v5->location].star
-        || (v6 = &leaderTable_1930DC[i], v6->type == 1) && a3 == (uint16_t)v6->location )
+        || (v6 = &leaders_1930DC[i], v6->type == 1) && a3 == (uint16_t)v6->location )
       {
         if ( LeaderHasSkill_9467D(a1, i, a2) )
           return 1;

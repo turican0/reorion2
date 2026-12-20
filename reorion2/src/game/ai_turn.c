@@ -4749,7 +4749,7 @@ unsigned int sub_D6FDA(int a1, int a2)
     }
   }
   if ( v4 )
-    return sub_98C23(&players_197F98[a1], leaders_1930DC + 59 * a2, v4);
+    return sub_98C23(&players_197F98[a1], ((int)(intptr_t)leaders_1930DC) + 59 * a2, v4);
   return result;
 }
 
@@ -4763,7 +4763,7 @@ char sub_D7078(int a1, int a2)
   type_ship *v7; // [esp+0h] [ebp-10h]
   int v8; // [esp+Ch] [ebp-4h]
 
-  v8 = leaderTable_1930DC[a2].location;
+  v8 = leaders_1930DC[a2].location;
   v3 = 129 * numShips_199994;
   v7 = &ships_197F9C[v8];
   v4 = ((int)(intptr_t)v7);
@@ -4809,7 +4809,7 @@ char sub_D7078(int a1, int a2)
     }
   }
   if ( v4 != ((int)(intptr_t)v7) )
-    LOBYTE(v3) = sub_98C23(&players_197F98[a1], leaders_1930DC + 59 * a2, v4);
+    LOBYTE(v3) = sub_98C23(&players_197F98[a1], ((int)(intptr_t)leaders_1930DC) + 59 * a2, v4);
   return v3;
 }
 
@@ -4832,7 +4832,7 @@ void sub_D7171(int a1, int a2)
   int v15; // [esp+130h] [ebp-4h]
 
   v11 = a1;
-  v2 = leaderTable_1930DC[a2].specialSkills;
+  v2 = leaders_1930DC[a2].specialSkills;
   memset(v12, 0, sizeof(v12));
   v14 = 6 * v11;
   v3 = &colonies_192B18[numColonies_199996];
@@ -4886,7 +4886,7 @@ void sub_D7171(int a1, int a2)
     if ( --v8 < 0 )
     {
       if ( v12[v7] )
-        sub_98C87(&players_197F98[v11], 59 * a2 + leaders_1930DC, &stars_19306C[v7]);
+        sub_98C87(&players_197F98[v11], 59 * a2 + ((int)(intptr_t)leaders_1930DC), &stars_19306C[v7]);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD716B je epilog funkce */
     }
   }
@@ -4906,9 +4906,9 @@ void sub_D73D4(int a1)
   do
   {
     v3 -= 59;
-    v4 = v3 + leaders_1930DC;
+    v4 = v3 + ((int)(intptr_t)leaders_1930DC);
     --v2;
-    if ( *(char *)(v3 + leaders_1930DC + 58) == a1 )
+    if ( *(char *)((uint8_t*)leaders_1930DC + v3 + 58) == a1 )
     {
       v5 = *(_BYTE *)(v4 + 57);
       if ( v5 )
@@ -4960,7 +4960,7 @@ void sub_D7439()
       if ( v3 != -1 )
       {
         v12 = 0;
-        v4 = &leaderTable_1930DC[v3];
+        v4 = &leaders_1930DC[v3];
         v11 = 0;
         if ( (((_BYTE *)v4)[39] & 2) != 0
           || (((_BYTE *)v4)[39] & 1) != 0

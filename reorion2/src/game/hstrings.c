@@ -260,7 +260,7 @@ void sub_7AB13(int a1, int a2)
       v3 = 59 * (int16_t)v5;
       MarkBlock_1112EC(mainPool_192ED4, a2);
       a2 = 0;
-      strcpy((char *)(v3 + leaders_1930DC + 15), (char *)LbxReloadNextRecords_126C37(v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
+      strcpy((char *)((uint8_t*)leaders_1930DC + v3 + 15), (char *)LbxReloadNextRecords_126C37(v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
       ++v5;
       ReleaseBlock_1113CC(mainPool_192ED4, 0);
     }

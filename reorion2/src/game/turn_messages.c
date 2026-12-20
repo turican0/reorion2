@@ -271,7 +271,7 @@ char sub_EEC98(int64_t a1)
       LODWORD(a1) = *(char *)(v1 + 6);
       if ( (_DWORD)a1 == -1 )
         return a1;
-      v21 = leaders_1930DC + 59 * *(char *)(v1 + 6);
+      v21 = ((int)(intptr_t)leaders_1930DC) + 59 * *(char *)(v1 + 6);
       v17 = (char *)dword_1AAB70[*(char *)(v1 + 7)];
       v3 = v29;
       goto LABEL_8;
@@ -306,7 +306,7 @@ char sub_EEC98(int64_t a1)
       LODWORD(a1) = *(int16_t *)(HIDWORD(a1) + 6);
       if ( (_DWORD)a1 == -1 )
         return a1;
-      v21 = leaders_1930DC + 59 * *(int16_t *)(HIDWORD(a1) + 6);
+      v21 = ((int)(intptr_t)leaders_1930DC) + 59 * *(int16_t *)(HIDWORD(a1) + 6);
       v3 = v29;
       v17 = (char *)dword_1AAC0C;
 LABEL_8:
@@ -339,7 +339,7 @@ LABEL_8:
       LODWORD(a1) = *(char *)(v1 + 5);
       if ( (_DWORD)a1 != -1 )
       {
-        v27 = &leaderTable_1930DC[a1];
+        v27 = &leaders_1930DC[a1];
         LODWORD(a1) = *(char *)(v1 + 6);
 LABEL_94:
         LOBYTE(a1) = sprintf(&v29[HIDWORD(a1)], (char *)dword_1AAB70[(_DWORD)a1], ((int)(intptr_t)v27));
@@ -367,7 +367,7 @@ LABEL_88:
       goto LABEL_67;
     case 0xD:
       HIDWORD(a1) = sprintf(v29, (char *)dword_1AABA0, (uint8_t*)stars_19306C + 113 * *(char *)(HIDWORD(a1) + 2));
-      v27 = &leaderTable_1930DC[*(char *)(v1 + 3)];
+      v27 = &leaders_1930DC[*(char *)(v1 + 3)];
       LODWORD(a1) = *(char *)(v1 + 4);
       goto LABEL_94;
     case 0xE:
@@ -400,14 +400,14 @@ LABEL_65:
           LOBYTE(a1) = sprintf(
                          v29,
                          (char *)dword_1AAB6C,
-                         leaders_1930DC + 59 * (unsigned int)*(uint8_t *)(v1 + 4),
+                         ((int)(intptr_t)leaders_1930DC) + 59 * (unsigned int)*(uint8_t *)(v1 + 4),
                          v31,
                          (uint8_t*)players_197F98 + 3753 * (unsigned int)*(uint8_t *)(v1 + 2) + (g_orion150 ? 21 : 1));   /* 1.50 0EF48C: sub_1E4F62 */
         else
           LOBYTE(a1) = sprintf(
                          v29,
                          (char *)dword_1AAB6C,
-                         leaders_1930DC + 59 * (unsigned int)*(uint8_t *)(v1 + 4),
+                         ((int)(intptr_t)leaders_1930DC) + 59 * (unsigned int)*(uint8_t *)(v1 + 4),
                          (uint8_t*)players_197F98 + 3753 * (unsigned int)*(uint8_t *)(v1 + 2) + (g_orion150 ? 21 : 1),   /* 1.50 0EF4CE: sub_1E4F6C */
                          v31);
       }
@@ -464,7 +464,7 @@ LABEL_67:
       v12 = (char *)dword_1AAB2C;
       goto LABEL_88;
     case 0x16:
-      v25 = leaders_1930DC + 59 * *(uint8_t *)(HIDWORD(a1) + 2);
+      v25 = ((int)(intptr_t)leaders_1930DC) + 59 * *(uint8_t *)(HIDWORD(a1) + 2);
       v19 = (char *)dword_1AAB44;
       goto LABEL_67;
     default:

@@ -6711,7 +6711,7 @@ void sub_8BB51()
       do
       {
         v3 = Random_1247A0(0x26u) - 1;
-        if ( (_WORD)v3 == 65 || (int8_t)leaderTable_1930DC[(int16_t)v3].status != -1 )
+        if ( (_WORD)v3 == 65 || (int8_t)leaders_1930DC[(int16_t)v3].status != -1 )
         {
           ++v2;
         }
@@ -6731,8 +6731,8 @@ void sub_8BB51()
       else
       {
         v4 = (int16_t)v3;
-        v5 = leaderTable_1930DC;
-        leaderTable_1930DC[v4].status = 5;
+        v5 = ((int)(intptr_t)leaders_1930DC);
+        leaders_1930DC[v4].status = 5;
         v5[v4].location = i;
       }
     }

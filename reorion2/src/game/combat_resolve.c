@@ -25,14 +25,14 @@ int sub_E5E09(int a1)
 
   v1 = &players_197F98[a1];
   v2 = 0;
-  v3 = leaders_1930DC + 3953;
-  while ( v3 > leaders_1930DC )
+  v3 = ((int)(intptr_t)leaders_1930DC) + 3953;
+  while ( v3 > ((int)(intptr_t)leaders_1930DC) )
   {
     v4 = *(char *)(v3 - 1);
     v3 -= 59;
     if ( v4 == (v1 - players_197F98) && *(_BYTE *)(v3 + 57) <= 1u )
     {
-      v6 = (int)(v3 - leaders_1930DC) / 59;
+      v6 = (int)(v3 - ((int)(intptr_t)leaders_1930DC)) / 59;
       v7 = 0;
       if ( (*(_BYTE *)(v3 + 38) & 0x20) != 0 )
       {
@@ -856,7 +856,7 @@ LABEL_8:
           v11 = *(int16_t *)(v9 + 116);
           if ( v11 != -1 )
           {
-            v12 = &leaderTable_1930DC[v11];
+            v12 = &leaders_1930DC[v11];
             if ( v12->eta <= 0 )
               DetachLeader_941C6(v11, ((int)(intptr_t)v12));
             else
@@ -1003,7 +1003,7 @@ void sub_E6E52(int a1)
               v7 = *(int16_t *)(v1 + 116);
               if ( v7 != -1 )
               {
-                v8 = &leaderTable_1930DC[v7];
+                v8 = &leaders_1930DC[v7];
                 if ( v8->eta <= 0 )
                 {
                   v8->location = -1;
@@ -1086,7 +1086,7 @@ LABEL_28:
               v15 -= 2;
               if ( v18 != -1 )
               {
-                if ( leaderTable_1930DC[v18].eta <= 0 )
+                if ( leaders_1930DC[v18].eta <= 0 )
                 {
                   DetachLeader_941C6(v18, a1);
                   v16 = 288 * *(char *)(v1 + 99) + 4 * *(int16_t *)(v1 + 101);

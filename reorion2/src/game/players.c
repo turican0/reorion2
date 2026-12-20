@@ -379,8 +379,8 @@ void sub_E45FF(int a1)
   while ( 1 )
   {
     v6 -= 59;
-    v7 = v6 + leaders_1930DC;
-    if ( *(char *)(v6 + leaders_1930DC + 58) == (_WORD)v2 )
+    v7 = v6 + ((int)(intptr_t)leaders_1930DC);
+    if ( *(char *)((uint8_t*)leaders_1930DC + v6 + 58) == (_WORD)v2 )
     {
       *(_BYTE *)(v7 + 57) = -2;
       v8 = *(int16_t *)(v7 + 53);
@@ -391,9 +391,9 @@ void sub_E45FF(int a1)
           stars_19306C[v8].officerIndex[(int16_t)v2] = -1;
         else
           ships_197F9C[v8].officer = -1;
-        *(_WORD *)(v6 + leaders_1930DC + 53) = -1;
+        *(_WORD *)((uint8_t*)leaders_1930DC + v6 + 53) = -1;
       }
-      *(_BYTE *)(v6 + leaders_1930DC + 58) = -1;
+      *(_BYTE *)((uint8_t*)leaders_1930DC + v6 + 58) = -1;
     }
     if ( !v6 )
     {
@@ -1313,7 +1313,7 @@ void sub_E55BE(type_colony *a1, int16_t *a2)
     {
       v20 -= 59;
       --v19;
-      if ( *(_BYTE *)(v20 + leaders_1930DC + 57) == 5 && *(int16_t *)(v20 + leaders_1930DC + 53) == v13 )
+      if ( *(_BYTE *)((uint8_t*)leaders_1930DC + v20 + 57) == 5 && *(int16_t *)((uint8_t*)leaders_1930DC + v20 + 53) == v13 )
         sub_933F2(v19);
     }
     while ( v19 > 0 );

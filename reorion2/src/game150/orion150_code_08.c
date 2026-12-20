@@ -516,7 +516,7 @@ int sub_217467(int a1, int a2, int a3, int a4)
   *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a4 + 16) + 4) + 12) = ((int)(intptr_t)(eseg + 0x1766E));
   if ( *(_DWORD *)(a4 + 12) != *((_DWORD *)(uintptr_t)*(uint32_t *)(a4 + 20)) + 8 )
     sub_215473(a1, a4, ((int)(intptr_t)(eseg + 0x1D247)), a3, a3);
-  ((void (*)(int, int, int, int))((_UNKNOWN *)(uintptr_t)off_22C764))(a4, ((int)(intptr_t)(eseg + 0x2150)), leaders_1930DC, a2);
+  ((void (*)(int, int, int, int))((_UNKNOWN *)(uintptr_t)off_22C764))(a4, ((int)(intptr_t)(eseg + 0x2150)), ((int)(intptr_t)leaders_1930DC), a2);
   v4 = *(_DWORD *)(*(_DWORD *)(a4 + 16) + 4);
   v5 = ((_DWORD *)(uintptr_t)*(uint32_t *)(v4 + 4));
   if ( v5 )
@@ -1538,7 +1538,7 @@ int sub_21B967(int a1, int a2)
   if ( *(_BYTE *)(*(_DWORD *)(*(_DWORD *)(a1 + 16) + 4) + 9) )
     return sub_21B6CB((char *)a1, a2);
   result = HIWORD(dword_19999A);
-  if ( *(char *)(a2 + leaders_1930DC + 58 * a2 + 58) == result )
+  if ( *(char *)(a2 + ((int)(intptr_t)leaders_1930DC) + 58 * a2 + 58) == result )
     return sub_21B6CB((char *)a1, a2);
   return result;
 }
@@ -1833,11 +1833,11 @@ int sub_2204BF(int a1, char *a2)
   }
   if ( *(_BYTE *)(v6 + 40) == 8 )
   {
-    v22 = leaders_1930DC;
+    v22 = ((int)(intptr_t)leaders_1930DC);
     while ( *(_BYTE *)(v22 + 57) != 5 || *(_WORD *)(v22 + 53) != (_WORD)v5 )
     {
       v22 += 59;
-      if ( leaders_1930DC + 3953 == v22 )
+      if ( ((int)(intptr_t)leaders_1930DC) + 3953 == v22 )
         goto LABEL_14;
     }
     *(_BYTE *)(v22 + 57) = -1;

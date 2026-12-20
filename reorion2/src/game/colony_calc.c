@@ -1001,7 +1001,7 @@ LABEL_3:
     }
     if ( v39 != -1 )
     {
-      v26 = &leaderTable_1930DC[v39];
+      v26 = &leaders_1930DC[v39];
       if ( (*(_BYTE *)((uint8_t*)v26 + 43) & 8) != 0 )
       {
         v27 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v39) + 1);
@@ -1318,17 +1318,17 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   *(_WORD *)(a1 + 60) = 0;
   memset(a1 + 184, 0, 12);
   v41 = 0;
-  v5 = leaders_1930DC + 3953;
-  while ( v5 > leaders_1930DC )
+  v5 = ((int)(intptr_t)leaders_1930DC) + 3953;
+  while ( v5 > ((int)(intptr_t)leaders_1930DC) )
   {
     v6 = *(char *)(v5 - 1);
     v5 -= 59;
     if ( v6 == (_WORD)v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
       v47 = 59;
-      *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - leaders_1930DC) / 59);
+      *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59);
       v47 = 59;
-      v7 = (int)(v5 - leaders_1930DC) / 59;
+      v7 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       v8 = 0;
       if ( (*(_BYTE *)(v5 + 39) & 8) != 0 )
       {
@@ -1342,7 +1342,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       {
         v47 = 59;
         v41 = v8;
-        v42 = (int)(v5 - leaders_1930DC) / 59;
+        v42 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       }
     }
   }
@@ -1438,7 +1438,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     if ( v40 )
       v13 += sprintf(v13, "%d : %s\n", v40, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * v45));
     if ( v41 )
-      v13 += sprintf(v13, "%d : %s\n", v41, (char *)(59 * v42 + leaders_1930DC));
+      v13 += sprintf(v13, "%d : %s\n", v41, (char *)((uint8_t*)leaders_1930DC + 59 * v42));
     if ( v44 )
       v13 += sprintf(v13, "%d %s\n", v44, (char *)dword_1AA270);
     if ( v38 )
@@ -1689,12 +1689,12 @@ void RecalcPlayerTotals_E2710(type_player *a1)
       v29 += g_orion150 ? Hook150_Eseg(0x23D0EC)[v5->design.size]   /* 1.50 E2861..E2867: byte 23D0EC[size] */
                         : 1 << v5->design.size;
   }
-  v7 = leaders_1930DC + 3953;
+  v7 = ((int)(intptr_t)leaders_1930DC) + 3953;
   while ( 1 )
   {
     do
     {
-      if ( v7 <= leaders_1930DC )
+      if ( v7 <= ((int)(intptr_t)leaders_1930DC) )
       {
         v12 = numPlayers_199998;
         v13 = 2 * numPlayers_199998;
@@ -1759,7 +1759,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
     {
       v2 += 10;
     }
-    v10 = (int)(v7 - leaders_1930DC) / 59;
+    v10 = (int)(v7 - ((int)(intptr_t)leaders_1930DC)) / 59;
     if ( (*(_BYTE *)(v7 + 39) & 0x20) != 0 )
       break;
     if ( (*(_BYTE *)(v7 + 39) & 0x10) != 0 )

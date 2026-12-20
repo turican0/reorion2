@@ -15640,6 +15640,7 @@ extern PoolMemType* dword_192EF4;
 extern uint8_t* dword_193068;
 extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
+extern type_leader* leaders_1930DC;
 extern type_mouse_region* mouseList_1B9204;
 extern type_rec_19C5A4* dword_19C5A4;
 extern type_rec_1AD39C* dword_1AD39C;
@@ -16150,8 +16151,6 @@ extern int nfree(unsigned int);
 extern void _no_support_loaded(void);
 
 #include "orion_dseg.h"   /* wave 180 */
-/* typed view of the leader table (the slot itself is a 32-bit address in dseg) */
-#define leaderTable_1930DC ((type_leader *)(uintptr_t)(uint32_t)leaders_1930DC)
 /* 1.50 126D2B, 126D56, 126DA1, 126F7B, 126FA6, 126FF4, 12726F, 12729A, 1272E5, 1281AC, 1281D7, 128225: the last LBX
    name moved from a 16 byte buffer to 261 bytes at 1E068E, the names returned by sub_1EC7CF can be longer */
 #define LBX_LAST_NAME (g_orion150 ? (char *)Hook150_Ecode(0x1E068E) : (char *)unk_1BC270)

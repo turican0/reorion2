@@ -565,7 +565,7 @@ int sub_DCCCC(char *a1)
     while ( v5 != v9 );
     if ( !v12 )
     {
-      if ( leaderTable_1930DC[v4].eta <= 0 )
+      if ( leaders_1930DC[v4].eta <= 0 )
       {
         DetachLeader_941C6(v4, v3);
         v10 = v4;
@@ -1070,7 +1070,7 @@ int GetColonyLeader_DD9F2(char *a1)
   result = stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star].officerIndex[*a1];
   if ( result != -1 )
   {
-    if ( (uint8_t)leaderTable_1930DC[result].eta )
+    if ( (uint8_t)leaders_1930DC[result].eta )
       return -1;
   }
   return result;
@@ -1191,7 +1191,7 @@ void sub_DDB25(char *a1, char *a2)
   v6 = GetColonyLeader_DD9F2(a1);
   if ( v6 != -1 )
   {
-    v7 = &leaderTable_1930DC[v6];
+    v7 = &leaders_1930DC[v6];
     if ( *(char *)((uint8_t*)v7 + 43) < 0 )
     {
       v8 = (3 * (int16_t)GetLeaderLevelForPlayer_94951(v6) + 4) / 2;
@@ -1566,7 +1566,7 @@ int sub_DE280(char *a1, int a2, void *a3)
   memset(v36, 0, 598);
   if ( v4 == -1 )
     goto LABEL_17;
-  v7 = &leaderTable_1930DC[v4];
+  v7 = &leaders_1930DC[v4];
   if ( !(_WORD)v42 )
   {
     if ( (*(_BYTE *)((uint8_t*)v7 + 42) & 8) == 0 )
@@ -2329,7 +2329,7 @@ char sub_DEE1B(char *a1, char *a2)
         if ( v63 != -1 )
         {
           v66 = 59 * v63;
-          v11 = &leaderTable_1930DC[v63];
+          v11 = &leaders_1930DC[v63];
           v12 = 0;
           if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 2) != 0 )
           {
@@ -3443,7 +3443,7 @@ LABEL_26:
 LABEL_46:
   if ( v25 == -1 )
     goto LABEL_52;
-  v12 = &leaderTable_1930DC[v25];
+  v12 = &leaders_1930DC[v25];
   if ( (*(_BYTE *)((uint8_t*)v12 + 42) & 0x20) != 0 )
   {
     v13 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951(v25) + 1) * v9 + 10;

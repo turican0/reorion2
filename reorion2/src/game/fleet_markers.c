@@ -1135,7 +1135,7 @@ void DestroyShip_A163A( int a1, int a2)
   v3 = 0;
   for ( i = 0; i < 67 && !v3; ++i )
   {
-    v5 = &leaderTable_1930DC[i];
+    v5 = &leaders_1930DC[i];
     if ( !v5->type && a1 == (uint16_t)v5->location && v5->eta > 0 )
     {
       v3 = 1;

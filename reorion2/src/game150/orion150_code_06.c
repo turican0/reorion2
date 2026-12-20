@@ -1747,7 +1747,7 @@ int sub_1E9BB7()
     while ( v1 != v0 );
     v2 = 4 * byte_23FA46[528];
     v0 = (_BYTE *)dword_193188;
-    v3 = (_BYTE *)(leaders_1930DC + 3929);
+    v3 = (_BYTE *)(((int)(intptr_t)leaders_1930DC) + 3929);
     v4 = 66;
     v5 = 0;
     do

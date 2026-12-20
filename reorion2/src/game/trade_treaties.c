@@ -212,7 +212,7 @@ void sub_101768(int a1)
   {
     BYTE2(v8) = v16;
     HIBYTE(v8) = v13;
-    LOBYTE(v9) = (v7 - leaders_1930DC) / 59;
+    LOBYTE(v9) = (v7 - ((int)(intptr_t)leaders_1930DC)) / 59;
     LOBYTE(v8) = 15;
     BYTE1(v9) = v2;
     AddTurnMessage_EF629(v8, v9, v10, v11, v12, v2);
@@ -231,8 +231,8 @@ void sub_1018A3()
   int v1; // eax
   int v2; // ecx
 
-  v0 = leaders_1930DC + 3953;
-  while ( v0 > leaders_1930DC )
+  v0 = ((int)(intptr_t)leaders_1930DC) + 3953;
+  while ( v0 > ((int)(intptr_t)leaders_1930DC) )
   {
     v1 = *(char *)(v0 - 1);
     v0 -= 59;
@@ -240,7 +240,7 @@ void sub_1018A3()
     {
       v2 = 0;
       if ( (*(_BYTE *)(v0 + 38) & (g_orion150 ? 1 : 2)) != 0 )   /* 1.50 1018F7: test 1 */
-        v2 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951((int)(v0 - leaders_1930DC) / 59) + 1);
+        v2 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951((int)(v0 - ((int)(intptr_t)leaders_1930DC)) / 59) + 1);
       if ( v2 )
       {
         if ( (int)Random_1247A0(0x64u) <= v2 )
@@ -405,18 +405,18 @@ int CalcTradeTreatyIncome_101BA4(int a1, int a2)
   if ( *(_BYTE *)(a1 + 2231) )   /* 101BDC [ecx+8B7h] */
     mult += 50;
   v8 = 0;
-  v3 = leaders_1930DC + 3953;
+  v3 = ((int)(intptr_t)leaders_1930DC) + 3953;
   while ( 1 )
   {
     do
     {
-      if ( v3 <= leaders_1930DC )
+      if ( v3 <= ((int)(intptr_t)leaders_1930DC) )
         return base_v * (mult + v8) / 100;   /* 101C7B..101C8C */
       v4 = *(char *)(v3 - 1);
       v3 -= 59;
     }
     while ( ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 != v4 || *(_BYTE *)(v3 + 57) >= 3u );
-    v5 = (int)(v3 - leaders_1930DC) / 59;
+    v5 = (int)(v3 - ((int)(intptr_t)leaders_1930DC)) / 59;
     v7 = 0;
     if ( (*(_BYTE *)(v3 + 40) & 8) != 0 )
       break;

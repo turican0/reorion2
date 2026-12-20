@@ -32,7 +32,7 @@ void sub_1E116C(int a1, int a2, int a3, int a4, int a5)
   if ( *(_DWORD *)(a4 + 114) != -1 )
   {
     *(_DWORD *)(a4 + 126) = 59 * *(_DWORD *)(a4 + 114);
-    v5 = *(_DWORD *)(a4 + 126) + leaders_1930DC;
+    v5 = *(_DWORD *)(a4 + 126) + ((int)(intptr_t)leaders_1930DC);
     v6 = 0;
     if ( (*(_BYTE *)(v5 + 42) & 2) != 0 )
     {
@@ -1377,7 +1377,7 @@ void sub_1E193B(int a1, int a2, int a3, int a4, int a5, int a6)
         *(_DWORD *)(a4 - 52) = a2;
         if ( a2 > -1 )
         {
-          a2 = leaders_1930DC + 59 * a2;
+          a2 = ((int)(intptr_t)leaders_1930DC) + 59 * a2;
           if ( *(char *)(a2 + 55) <= 0 )
           {
             a2 = ((int)(intptr_t)players_197F98) + 3753 * *(uint8_t *)(v15 + 32);
@@ -1510,8 +1510,8 @@ LABEL_42:
             {
               v35 = 2 * *(int16_t *)(a4 - 24);
               v36 = 59 * *(int16_t *)(v35 + a4 - 84);
-              v37 = leaders_1930DC;
-              *(_DWORD *)(a4 - 36) = leaders_1930DC;
+              v37 = ((int)(intptr_t)leaders_1930DC);
+              *(_DWORD *)(a4 - 36) = ((int)(intptr_t)leaders_1930DC);
               a2 = *(char *)(v37 + v36 + 58);
               if ( a2 == *(uint8_t *)(v33 + 32) )
               {
@@ -1538,7 +1538,7 @@ LABEL_42:
         if ( *(_WORD *)(a4 - 4) || *(_WORD *)(a4 - 8) )
         {
           a2 = 59 * *(int16_t *)(a4 + 2 * *(int16_t *)(a4 - 24) - 84);
-          if ( *(char *)(a2 + leaders_1930DC + 58) == a6 )
+          if ( *(char *)(a2 + ((int)(intptr_t)leaders_1930DC) + 58) == a6 )
           {
             if ( a6 == (_WORD)dword_1998AC )
               v42 = a5;

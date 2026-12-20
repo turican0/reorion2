@@ -800,7 +800,7 @@ _BYTE* AllocGameTables_10CB5(int a1, int a2)
     ships_197F9C = (type_ship*)PoolAllocFallback_110C62(64500);
     MemClear_127776((_BYTE*)ships_197F9C, 0xFBF4u);
     result = PoolAllocFallback_110C62(3953);
-    leaders_1930DC = (int)result;
+    leaders_1930DC = (type_leader *)result;
     MemClear_127776(result, 0xF71u);
     return result;
 }
@@ -971,7 +971,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   ServiceAudioTick_FE8BE(v22, 113, 1, (int16_t *)0x1FC8);
   for ( k = 0; k != 3953; k += 59 )
   {
-    v24 = k + leaders_1930DC;
+    v24 = k + ((int)(intptr_t)leaders_1930DC);
     v25 = fread(v24, 59, 1, v10);
   }
   ServiceAudioTick_FE8BE(v25, 59, 1, (int16_t *)0xF71);
@@ -1173,7 +1173,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
     fwrite(&numStars_19999A, 2, 1, v7);
     v15 = fwrite((uint8_t*)stars_19306C, 113, 72, v7);
     ServiceAudioTick_FE8BE(v15, 113, 72, v7);
-    v16 = fwrite(leaders_1930DC, 59, 67, v7);
+    v16 = fwrite(((int)(intptr_t)leaders_1930DC), 59, 67, v7);
     ServiceAudioTick_FE8BE(v16, 59, 67, v7);
     fwrite(&numPlayers_199998, 2, 1, v7);
     v17 = fwrite((uint8_t*)players_197F98, 3753, 8, v7);
@@ -2381,7 +2381,7 @@ void LoadLeaders_1307F()
 
   GetHeroDataLbxName_7AAD3(v7);
   v0 = LbxReloadRecords_126BDD(v7, 0, mainPool_192ED4, 0, 0x43u, 59);
-  v6 = leaderTable_1930DC;
+  v6 = ((int)(intptr_t)leaders_1930DC);
   qmemcpy((void *)leaders_1930DC, v0, 0xF71u);
   v1 = (int16_t *)((int)(intptr_t)v6);
   v2 = 0;
@@ -2390,21 +2390,21 @@ void LoadLeaders_1307F()
     switch ( v2 )
     {
       case ')':
-        sub_93EB2((_DWORD *)(leaders_1930DC + 2461), (_DWORD *)(leaders_1930DC + 2457), 2, 5, 1);
+        sub_93EB2((_DWORD *)((uint8_t*)leaders_1930DC + 2461), (_DWORD *)((uint8_t*)leaders_1930DC + 2457), 2, 5, 1);
         break;
       case '4':
-        sub_93EB2((_DWORD *)(leaders_1930DC + 3110), (_DWORD *)(leaders_1930DC + 3106), 1, 5, 1);
+        sub_93EB2((_DWORD *)((uint8_t*)leaders_1930DC + 3110), (_DWORD *)((uint8_t*)leaders_1930DC + 3106), 1, 5, 1);
         break;
       case 'A':
-        leaderTable_1930DC[65].techs[0] = g_orion150 ? Random_1247A0(0x65u) : Random_1247A0(0x66u) - 1;   /* 1.50 013118, 013128 */
-        leaderTable_1930DC[65].techs[1] = Random_1247A0(0x66u) + 101;
+        leaders_1930DC[65].techs[0] = g_orion150 ? Random_1247A0(0x65u) : Random_1247A0(0x66u) - 1;   /* 1.50 013118, 013128 */
+        leaders_1930DC[65].techs[1] = Random_1247A0(0x66u) + 101;
         break;
     }
     v3 = v2;
     v4 = sub_946B7(v2);
-    v5 = leaderTable_1930DC;
+    v5 = ((int)(intptr_t)leaders_1930DC);
     ++v2;
-    leaderTable_1930DC[v3].skillValue = v4;
+    leaders_1930DC[v3].skillValue = v4;
     ServiceAudioTick_FE8BE(((int)(intptr_t)v5), 59 * v3, v4, v1);
     // PORT (vlna 79): `JUMPOUT(0x123C7)` byl NO-OP, takze se `while (1)`
     // nikdy neukoncil a nacitani tabulky technologii se zatocilo donekonecna
@@ -3651,7 +3651,7 @@ int sub_14915(int a1)
 
   for ( i = 0; i < 67; ++i )
   {
-    result = leaders_1930DC + 59 * i;
+    result = ((int)(intptr_t)leaders_1930DC) + 59 * i;
     v3 = *(char *)(result + 58);
     if ( *(_BYTE *)(result + 35) == 1 && *(char *)(result + 57) >= 0 && !*(_BYTE *)(result + 55) )
     {

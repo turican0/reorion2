@@ -68,7 +68,7 @@ int * sub_1EE677()
            (_BYTE *)0x64,
            ((uint32_t *)(frame150 + 0x0)),
            ((int)(intptr_t)(eseg + 0x1C24C)),
-           *(uint16_t *)(leaders_1930DC + *(int16_t *)&byte_1E4B38[1] + 58 * *(int16_t *)&byte_1E4B38[1] + 36),
+           *(uint16_t *)(((int)(intptr_t)leaders_1930DC) + *(int16_t *)&byte_1E4B38[1] + 58 * *(int16_t *)&byte_1E4B38[1] + 36),
            ((int)(intptr_t)(eseg + 0x1C242)),
            (uint16_t)v1,
            0);
@@ -9782,7 +9782,7 @@ int sub_1FD613(int eax0, int a2)
   uint8_t frame150[0x3F8] = { 0 };   // 32-bit stack frame from [ebp-412h]
 
   v2 = eax0;
-  v3 = leaders_1930DC + 59 * eax0;
+  v3 = ((int)(intptr_t)leaders_1930DC) + 59 * eax0;
   v4 = *(_WORD *)(v3 + 53);
   if ( v4 != -1 )
   {
@@ -14796,7 +14796,7 @@ int sub_203533(unsigned int a1)
   v1 = 100;
   while ( 1 )
   {
-    v2 = leaders_1930DC;
+    v2 = ((int)(intptr_t)leaders_1930DC);
     result = 59 * Random_1247A0(38) - 59;
     v4 = v2 + result;
     if ( *(_BYTE *)(v2 + result + 57) == 0xFF )
@@ -15214,7 +15214,7 @@ int sub_215CD3(int a1, int a2)
 
   *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a2 + 16) + 4) + 12) = ((int)(intptr_t)(eseg + 0x1765E));
   sub_215773(a2, byte_2477DF, a1, ((int)(intptr_t)(eseg + 0x1D1FE)));
-  ((int (*)())off_22C760)(a2, -1, ((int)(intptr_t)(eseg + 0x2150)), leaders_1930DC);
+  ((int (*)())off_22C760)(a2, -1, ((int)(intptr_t)(eseg + 0x2150)), ((int)(intptr_t)leaders_1930DC));
   v2 = *(_DWORD *)(*(_DWORD *)(a2 + 16) + 4);
   *(_BYTE *)(v2 + 18) = 1;
   *(_WORD *)(v2 + 24) = 257;

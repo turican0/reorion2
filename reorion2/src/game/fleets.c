@@ -3237,7 +3237,7 @@ _DWORD *sub_744CD(int a1, int a2, int a3, int a4)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v4 = leaderTable_1930DC[a2].picture + 45;
+  v4 = leaders_1930DC[a2].picture + 45;
   if ( a4 )
     return LbxReload_126AFD(off_181FE4, v4, a3);
   else
@@ -3368,7 +3368,7 @@ void sub_7464A()
   sub_72A65();
   while ( 1 )
   {
-    v2 = &leaderTable_1930DC[v1];
+    v2 = &leaders_1930DC[v1];
     if ( (char)(uint8_t)v2->playerIndex == currentPlayer_19999C && v2->status == 1 && !v2->type )
     {
       v3 = (int16_t)v0;
@@ -3607,10 +3607,10 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
       if ( *(int16_t *)(v10 + 116) > -1 )
       {
         v11 = 59 * *(int16_t *)(v10 + 116);
-        v13 = leaders_1930DC;
-        *(_BYTE *)(leaders_1930DC + v11 + 57) = 0;
-        *(int16_t *)(leaders_1930DC + v11 + 53) = -1;
-        *(_BYTE *)(leaders_1930DC + v11 + 55) = 0;
+        v13 = ((int)(intptr_t)leaders_1930DC);
+        *(_BYTE *)((uint8_t*)leaders_1930DC + v11 + 57) = 0;
+        *(int16_t *)((uint8_t*)leaders_1930DC + v11 + 53) = -1;
+        *(_BYTE *)((uint8_t*)leaders_1930DC + v11 + 55) = 0;
         *(int16_t *)(v10 + 116) = -1;
       }
     }
@@ -3711,7 +3711,7 @@ _BOOL1 sub_74F14()
   v0 = 0;
   for ( i = 0; i < 67 && !v0; ++i )
   {
-    v2 = &leaderTable_1930DC[i];
+    v2 = &leaders_1930DC[i];
     if ( v2->playerIndex == currentPlayer_19999C )
       v0 = v2->status >= 0;
   }
@@ -4329,7 +4329,7 @@ char sub_759D9( int a1)
   qmemcpy(v14, "LMNO?@AB", sizeof(v14));
   while ( (int16_t)v4 < 67 && !v25 )
   {
-    v5 = &leaderTable_1930DC[(int16_t)v4];
+    v5 = &leaders_1930DC[(int16_t)v4];
     if ( v5->playerIndex == currentPlayer_19999C && v5->status == 1 && !v5->type )
     {
       if ( a1 == (uint16_t)v5->location )
@@ -4361,7 +4361,7 @@ char sub_759D9( int a1)
     FlicDraw_12A478(v8, v16, *(_DWORD *)(v15 + dword_193108));
     v17 = v18 + 2;
     v20 = v23 + 1;
-    if ( leaderTable_1930DC[v3].eta <= 0 )
+    if ( leaders_1930DC[v3].eta <= 0 )
     {
       v9 = (uint8_t *)&v14[1];
       v11 = v17;
@@ -4846,15 +4846,15 @@ LABEL_34:
           }
           else
           {
-            v17 = &leaderTable_1930DC[v16];
+            v17 = &leaders_1930DC[v16];
             if ( v17->eta <= 0 )
             {
-              sprintf(v30, "%s (%s)", (char *)((uint8_t*)&stars_19306C[v15]), (char *)(leaders_1930DC + 59 * v16));
+              sprintf(v30, "%s (%s)", (char *)((uint8_t*)&stars_19306C[v15]), (char *)((uint8_t*)leaders_1930DC + 59 * v16));
             }
             else
             {
               v29 = v17->eta;
-              v23 = &leaderTable_1930DC[v16];
+              v23 = &leaders_1930DC[v16];
               v20 = (uint8_t*)&stars_19306C[v15];
               if ( (uint8_t)v17->eta == 1 )
                 v18 = 146;

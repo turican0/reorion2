@@ -895,8 +895,8 @@ void sub_F7E95()
     if ( (int16_t)v41 >= 67 )
       break;
     i = 59 * (int16_t)v41;
-    HIWORD(v23) = HIWORD(leaders_1930DC);
-    LOWORD(v23) = *(char *)(i + leaders_1930DC + 58);
+    HIWORD(v23) = HIWORD(((int)(intptr_t)leaders_1930DC));
+    LOWORD(v23) = *(char *)((uint8_t*)leaders_1930DC + i + 58);
     if ( (_WORD)v23 == currentPlayer_19999C
       || g_orion150 && Hook150_Eseg(0x23FF7E)[(int16_t)v41] == 1 )   /* 1.50 0F829E, F829C: sub_1E3200 - byte 23FF7E[leader] */
     {
@@ -904,7 +904,7 @@ void sub_F7E95()
       v23 = 59 * (int16_t)v41;
       v38 = (int16_t *)((char *)v24 + 59);
       v33 = (char *)v24;
-      qmemcpy(v24, (void *)(v23 + leaders_1930DC), 0x3Bu);
+      qmemcpy(v24, (void *)((uint8_t*)leaders_1930DC + v23), 0x3Bu);
     }
     ++v41;
   }
@@ -1168,8 +1168,8 @@ void sub_F83D8(char *a1, int a2, int a3)
       v32 = v30;
       while ( v30 < v41 )
       {
-        v33 = &leaderTable_1930DC[v32];
-        if ( leaderTable_1930DC[v32].playerIndex == (uint8_t)v46[0] )
+        v33 = &leaders_1930DC[v32];
+        if ( leaders_1930DC[v32].playerIndex == (uint8_t)v46[0] )
         {
           v33->eta = 0;
           v33->status = -1;
@@ -1182,7 +1182,7 @@ void sub_F83D8(char *a1, int a2, int a3)
       v34 = (void *)v23;
       ++v30;
       v23 += 59;
-      v36 = (int16_t *)(59 * v41 + leaders_1930DC);
+      v36 = (int16_t *)((uint8_t*)leaders_1930DC + 59 * v41);
       qmemcpy(v36, v34, 0x3Bu);
       v31 = v36;
     }
@@ -1192,8 +1192,8 @@ void sub_F83D8(char *a1, int a2, int a3)
     *(uint32_t *)Hook150_Ecode(0x1E4BA3) = (uint32_t)(uintptr_t)v23;
   for ( i = 59 * v30; i < 3953; i += 59 )
   {
-    v23 = i + leaders_1930DC;
-    if ( *(char *)(i + leaders_1930DC + 58) == (uint8_t)v46[0] )
+    v23 = i + ((int)(intptr_t)leaders_1930DC);
+    if ( *(char *)((uint8_t*)leaders_1930DC + i + 58) == (uint8_t)v46[0] )
     {
       *(_BYTE *)(v23 + 55) = 0;
       *(_BYTE *)(v23 + 57) = -1;
@@ -1286,7 +1286,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
       qmemcpy(v29, &v32, 2u);
       v10 = 59 * (int16_t)v32;
       v29 += 2;
-      qmemcpy(v29, (void *)(v10 + leaders_1930DC), 0x3Bu);
+      qmemcpy(v29, (void *)((uint8_t*)leaders_1930DC + v10), 0x3Bu);
       v29 += 59;
       v9 = ServiceAudioTick_FE8BE(v10, 0, 0, 0);
     }
@@ -1434,7 +1434,7 @@ void sub_F8C8E(char *a1)
       qmemcpy((void *)((uint8_t*)players_197F98 + 3753 * --v3 + 279), v16, 0xD4u);
       v16 += 212;
     }
-    for ( i = 67; (int16_t)i > 0; leaderTable_1930DC[(int16_t)i].playerIndex = -1 )
+    for ( i = 67; (int16_t)i > 0; leaders_1930DC[(int16_t)i].playerIndex = -1 )
       --i;
     do
     {
@@ -1443,7 +1443,7 @@ void sub_F8C8E(char *a1)
       if ( (int16_t)i != -1 )
       {
         v4 = 59 * (int16_t)i;
-        qmemcpy((void *)(v4 + leaders_1930DC), v16, 0x3Bu);
+        qmemcpy((void *)((uint8_t*)leaders_1930DC + v4), v16, 0x3Bu);
         v16 += 59;
         ServiceAudioTick_FE8BE(v4, 0, 0, 0);
       }
@@ -1589,13 +1589,13 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
     while ( (int16_t)v31 > 0 )
     {
       v10 = 59 * (int16_t)--v31;
-      LOWORD(v10) = *(char *)(leaders_1930DC + v10 + 58);
+      LOWORD(v10) = *(char *)((uint8_t*)leaders_1930DC + v10 + 58);
       if ( (_WORD)v10 == (_WORD)v26 || (_WORD)v10 == (_WORD)v27 )
       {
         qmemcpy(v28, &v31, 2u);
         v28 += 2;
-        v10 = leaders_1930DC;
-        qmemcpy(v28, (void *)(leaders_1930DC + 59 * (int16_t)v31), 0x3Bu);
+        v10 = ((int)(intptr_t)leaders_1930DC);
+        qmemcpy(v28, (void *)((uint8_t*)leaders_1930DC + 59 * (int16_t)v31), 0x3Bu);
         v28 += 59;
       }
     }
@@ -1738,9 +1738,9 @@ void sub_F93E3(char *a1)
     v8 = 67;
     while ( (int16_t)v8 > 0 )
     {
-      v2 = *(char *)(59 * (int16_t)--v8 + leaders_1930DC + 58);
+      v2 = *(char *)(59 * (int16_t)--v8 + ((int)(intptr_t)leaders_1930DC) + 58);
       if ( v2 == v12 || v2 == v1 )
-        leaderTable_1930DC[(int16_t)v8].playerIndex = -1;
+        leaders_1930DC[(int16_t)v8].playerIndex = -1;
     }
     do
     {
@@ -1748,7 +1748,7 @@ void sub_F93E3(char *a1)
       v5 += 2;
       if ( (int16_t)v8 != -1 )
       {
-        qmemcpy((void *)(59 * (int16_t)v8 + leaders_1930DC), v5, 0x3Bu);
+        qmemcpy((void *)((uint8_t*)leaders_1930DC + 59 * (int16_t)v8), v5, 0x3Bu);
         v5 += 59;
       }
     }
@@ -1931,14 +1931,14 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
     while ( (int16_t)v43 > 0 )
     {
       v12 = 59 * (int16_t)--v43;
-      v8 = leaders_1930DC;
-      LOWORD(v12) = *(char *)(leaders_1930DC + v12 + 58);
+      v8 = ((int)(intptr_t)leaders_1930DC);
+      LOWORD(v12) = *(char *)((uint8_t*)leaders_1930DC + v12 + 58);
       if ( (_WORD)v12 == (_WORD)v38 || (_WORD)v12 == (_WORD)v37 )
       {
         qmemcpy(v40, &v43, 2u);
         v12 = 59 * (int16_t)v43;
         v40 += 2;
-        qmemcpy(v40, (void *)(v12 + leaders_1930DC), 0x3Bu);
+        qmemcpy(v40, (void *)((uint8_t*)leaders_1930DC + v12), 0x3Bu);
         v40 += 59;
       }
     }
@@ -2108,7 +2108,7 @@ void sub_F9C58(char *a1)
       v11 += 2;
       if ( v13 != -1 )
       {
-        qmemcpy((void *)(59 * v13 + leaders_1930DC), v11, 0x3Bu);
+        qmemcpy((void *)((uint8_t*)leaders_1930DC + 59 * v13), v11, 0x3Bu);
         v11 += 59;
       }
     }

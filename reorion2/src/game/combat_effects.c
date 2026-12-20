@@ -6027,7 +6027,7 @@ int sub_40034(int result, int a2, int16_t *a3, int16_t *a4, int16_t *a5, int16_t
     if ( result != -1 )
     {
       result *= 59;
-      if ( !*(_BYTE *)(result + leaders_1930DC + 55) )
+      if ( !*(_BYTE *)((uint8_t*)leaders_1930DC + result + 55) )
       {
         v9 = sub_3677D(ships_197F9C[*(int16_t *)(v7 + 2 * i)].officer);   /* wave 182 */
         if ( v9 > *a3 )

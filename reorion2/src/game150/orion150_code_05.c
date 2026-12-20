@@ -403,9 +403,9 @@ void sub_1E4BA7(int a1, int a2, int a3, int a4, int a5)
     *(_DWORD *)&algn_1E4BA3 = a3;
     for ( i = 59 * a2; i < 3953; i += 59 )
     {
-      a3 = i + leaders_1930DC;
+      a3 = i + ((int)(intptr_t)leaders_1930DC);
       a4 = *(uint8_t *)(a5 - 4);
-      if ( *(char *)(i + leaders_1930DC + 58) == a4 )
+      if ( *(char *)(i + ((int)(intptr_t)leaders_1930DC) + 58) == a4 )
       {
         *(_BYTE *)(a3 + 55) = 0;
         *(_BYTE *)(a3 + 57) = -1;
@@ -1524,7 +1524,7 @@ int64_t sub_1E4F62(int a1, int a2, int a3)
   return sprintf(
            *(_DWORD *)(a3 - 78),
            (char *)dword_1AAB6C,
-           leaders_1930DC + 59 * (unsigned int)*(uint8_t *)(a2 + 4),
+           ((int)(intptr_t)leaders_1930DC) + 59 * (unsigned int)*(uint8_t *)(a2 + 4),
            a3 + 126,
            v4);
 }
@@ -2054,7 +2054,7 @@ void sub_1E54FF(int _10, int a2, int a3, int a1)
         v6 = *(int16_t *)(v4 + 16);
         if ( (_WORD)v6 != 0xFFFF )
         {
-          v7 = leaders_1930DC + 59 * v6;
+          v7 = ((int)(intptr_t)leaders_1930DC) + 59 * v6;
           *(_BYTE *)(v7 + 57) = 0;
           *(_WORD *)(v7 + 53) = -1;
           *(_BYTE *)(v7 + 55) = 0;
@@ -4268,8 +4268,8 @@ LABEL_39:
   {
     v7 = ((int)(intptr_t)stars_19306C);
     v8 = byte_182244;
-    v9 = (int16_t *)(leaders_1930DC + 53);
-    v10 = leaders_1930DC + 4006;
+    v9 = (int16_t *)(((int)(intptr_t)leaders_1930DC) + 53);
+    v10 = ((int)(intptr_t)leaders_1930DC) + 4006;
     v11 = 0;
     do
     {

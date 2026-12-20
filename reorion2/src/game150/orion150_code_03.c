@@ -1297,7 +1297,7 @@ int sub_1E2BFA(int a1, int a2, int a3, int a4, int a5, char *a6)
 LABEL_16:
   if ( *(_DWORD *)(a4 - 28) == -1 )
     goto LABEL_22;
-  v8 = leaders_1930DC + 59 * *(_DWORD *)(a4 - 28);
+  v8 = ((int)(intptr_t)leaders_1930DC) + 59 * *(_DWORD *)(a4 - 28);
   if ( (*(_BYTE *)(v8 + 42) & 0x20) != 0 )
   {
     v9 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951(*(_DWORD *)(a4 - 28)) + 1) * a3 + 10;

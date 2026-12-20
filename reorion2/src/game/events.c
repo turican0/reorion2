@@ -1119,7 +1119,7 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
         add = (const char *)(base + 3753 * (int16_t)s4 + 1);
         break;
       case 0x89:
-        add = (const char *)(leaders_1930DC + 59 * (int16_t)s5);
+        add = (const char *)((uint8_t*)leaders_1930DC + 59 * (int16_t)s5);
         break;
       case 0x8A:
         add = (const char *)(base + 3753 * (int16_t)s6 + 21);
@@ -2726,7 +2726,7 @@ int sub_23CA1( int a1)
   v5 = -1;
   for ( v3 = 0; v3 < 67; ++v3 )
   {
-    v4 = &leaderTable_1930DC[v3];
+    v4 = &leaders_1930DC[v3];
     if ( (int16_t)a1 == v4->playerIndex && (int8_t)v4->status >= 0 && Random_1247A0((int16_t)++v2) == 1 )
       v5 = v3;   /* wave 184: 23CDD mov ebx, edx */
   }

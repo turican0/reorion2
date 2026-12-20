@@ -316,7 +316,7 @@ LABEL_91:
       v64 = v37;
       if ( v37 > -1 )
       {
-        if ( leaderTable_1930DC[v37].eta <= 0 )
+        if ( leaders_1930DC[v37].eta <= 0 )
         {
           if ( players_197F98[*v36].techs[179] == 3 )
           {
@@ -360,8 +360,8 @@ LABEL_91:
           {
             v41 = (int16_t)ii;
             v42 = (int16_t)v55[v41 + 20];
-            v57 = leaderTable_1930DC;
-            if ( leaderTable_1930DC[v42].playerIndex == v40->unknown0[0] )
+            v57 = ((int)(intptr_t)leaders_1930DC);
+            if ( leaders_1930DC[v42].playerIndex == v40->unknown0[0] )
             {
               if ( v40->unknown7 == -1 )
               {
@@ -7090,7 +7090,7 @@ int sub_4954A( int a1, int a2)
   v23 = &ships_197F9C[v41];
   v21->unknown172 = g_orion150 ? Hook150_1E2D19(((int)(intptr_t)v23)) : v23->crewLevel;   /* 1.50 04978C */
   v24 = (int16_t)v23->officer;
-  if ( v24 <= -1 || (uint8_t)leaderTable_1930DC[v24].eta )
+  if ( v24 <= -1 || (uint8_t)leaders_1930DC[v24].eta )
     combatUnits_192864[(int16_t)a2].unknown173 = -1;
   else
     v21->unknown173 = v23->officer;
@@ -8504,7 +8504,7 @@ void sub_4B184( int a1, int a2, int a3)
           v58 = v16;
           if ( v16 > -1 )
           {
-            if ( leaderTable_1930DC[v16].eta <= 0 )
+            if ( leaders_1930DC[v16].eta <= 0 )
             {
               if ( players_197F98[v15->unknown32].techs[179] == 3 )
               {
@@ -8607,8 +8607,8 @@ LABEL_13:
           {
             v32 = (int16_t)k;
             v33 = (int16_t)v53[v32];
-            v62 = leaderTable_1930DC;
-            if ( leaderTable_1930DC[v33].playerIndex == v31->unknown32 )
+            v62 = ((int)(intptr_t)leaders_1930DC);
+            if ( leaders_1930DC[v33].playerIndex == v31->unknown32 )
             {
               v34 = &ships_197F9C[v61];
               v57 = ships_197F9C;
@@ -8629,7 +8629,7 @@ LABEL_13:
           }
         }
       }
-      if ( ((_WORD)v70 || (_WORD)v69) && leaderTable_1930DC[(int16_t)v53[(int16_t)k]].playerIndex == v4 )
+      if ( ((_WORD)v70 || (_WORD)v69) && leaders_1930DC[(int16_t)v53[(int16_t)k]].playerIndex == v4 )
       {
         if ( v4 == combatAttacker_1998AC )
           v38 = (int16_t)v3;

@@ -5967,7 +5967,7 @@ int sub_35E6A( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
-  v2 = &leaderTable_1930DC[a1];
+  v2 = &leaders_1930DC[a1];
   v3 = 0;
   if ( (*(_BYTE *)((uint8_t*)v2 + 42) & 4) != 0 )
     return 5 * (GetLeaderLevelForPlayer_94951(v1) + 1);
@@ -6031,7 +6031,7 @@ int sub_35F4D( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 43);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 43);
   if ( (v1 & 0x4) != 0 )
     return 5 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x8) != 0 )
@@ -6102,7 +6102,7 @@ int sub_36036( int a1)
   type_leader *v2; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = &leaderTable_1930DC[a1];
+  v2 = &leaders_1930DC[a1];
   /* wave 184: 3605B / 36075 jmp 35EA8 (mov eax, ebx) */
   if ( (*(_BYTE *)((uint8_t*)v2 + 38) & 4) != 0 )
     return 2 * (GetLeaderLevelForPlayer_94951(a1) + 1);
@@ -6120,7 +6120,7 @@ int sub_3607A( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 42);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 42);
   if ( (v1 & 0x1) != 0 )
     return 2 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x2) != 0 )
@@ -6165,7 +6165,7 @@ int sub_36106( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 43);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 43);
   if ( (v1 & 0x10) != 0 )
     return 2 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x20) != 0 )
@@ -6471,7 +6471,7 @@ int sub_3677D( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 42);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 42);
   if ( (v1 & 0x40) != 0 )
     return 5 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x80) != 0 )
@@ -6488,7 +6488,7 @@ int sub_367AE( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 43);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 43);
   if ( (v1 & 0x40) != 0 )
     return 5 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x80) != 0 )
@@ -6505,7 +6505,7 @@ int sub_367DF( int a1)
   uint8_t v1; // flags
 
   a1 = (int16_t)a1;
-  v1 = *(uint8_t *)(59 * a1 + leaders_1930DC + 42);
+  v1 = *(uint8_t *)((uint8_t*)leaders_1930DC + 59 * a1 + 42);
   if ( (v1 & 0x10) != 0 )
     return 5 * (GetLeaderLevelForPlayer_94951(a1) + 1);
   if ( (v1 & 0x20) != 0 )

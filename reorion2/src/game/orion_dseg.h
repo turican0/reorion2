@@ -2297,7 +2297,6 @@ void InitDataSegment(void);
 #define dword_1930A8 (*(int *)(dseg + 0x1B0A8))
 #define dword_1930BC (*(int *)(dseg + 0x1B0BC))
 #define dword_1930D8 (*(int *)(dseg + 0x1B0D8))
-#define leaders_1930DC (*(int *)(dseg + 0x1B0DC))
 #define dword_1930E0 (*(int *)(dseg + 0x1B0E0))
 #define dword_1930E8 (*(int *)(dseg + 0x1B0E8))
 #define dword_1930EC (*(int *)(dseg + 0x1B0EC))

@@ -1012,7 +1012,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
     v40 = v12;
     if ( v13 != -1 )
     {
-      v14 = &leaderTable_1930DC[v13];
+      v14 = &leaders_1930DC[v13];
       if ( !(uint8_t)v14->eta )
       {
         v41 = 0;
@@ -1879,7 +1879,7 @@ LABEL_35:
     goto LABEL_36;
   }
   UnassignLeader_944A3(v19, a2);
-  if ( leaderTable_1930DC[v19].eta > 0 )
+  if ( leaders_1930DC[v19].eta > 0 )
     goto LABEL_12;
   if ( players_197F98[*(char *)(v2 + 99)].techs[179] == 3 )
   {
@@ -1916,8 +1916,8 @@ LABEL_35:
       *(_WORD *)(v6 + 116) = v19;
       v9 = (int)(v6 - (uint8_t*)ships_197F9C) / 129;
       v10 = v19;
-      v11 = leaderTable_1930DC;
-      leaderTable_1930DC[v10].status = 1;
+      v11 = ((int)(intptr_t)leaders_1930DC);
+      leaders_1930DC[v10].status = 1;
       BYTE2(v15) = 2;
       v11[v10].location = v9;
     }
@@ -2097,14 +2097,14 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
   v14 = 0;
   v17 = 0;
   v13 = v4 + v5 + (int16_t)sub_100A3E(a1);
-  v6 = (_BYTE *)(leaders_1930DC + 3953);
-  while ( (unsigned int)v6 > leaders_1930DC )
+  v6 = (_BYTE *)((uint8_t*)leaders_1930DC + 3953);
+  while ( (unsigned int)v6 > ((int)(intptr_t)leaders_1930DC) )
   {
     v7 = (char)*(v6 - 1);
     v6 -= 59;
     if ( v7 == (int)(a1 - (uint8_t*)players_197F98) / 3753 && v6[57] < 3u && !IsLeaderBlockedByEvent_E1F9E((int)v6) )
     {
-      v8 = (int)&v6[-leaders_1930DC] / 59;
+      v8 = (int)&v6[-((int)(intptr_t)leaders_1930DC)] / 59;
       v9 = 0;
       v16 = 0;
       if ( (char)v6[39] >= 0 )
@@ -2118,7 +2118,7 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
       }
       if ( v9 > v14 )
         v14 = v9;
-      v10 = (int)&v6[-leaders_1930DC] / 59;
+      v10 = (int)&v6[-((int)(intptr_t)leaders_1930DC)] / 59;
       if ( (v6[40] & 2) != 0 )
       {
         v11 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951(v10) + (g_orion150 ? 1 : 0));   /* 1.50 100B69: inc eax */

@@ -3319,11 +3319,11 @@ int DrawColonyLeaderInfo_BD26C()
     SetFontStyleShadow_120CCB(2, &unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
-    v3 = &leaderTable_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
+    v3 = &leaders_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
     if ( v3->eta <= 0 )
     {
       ShadeRect_1298DE(550, 433, 623, 442);
-      v5 = &leaderTable_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
+      v5 = &leaders_1930DC[stars_19306C[curColonyStar_19F7B8].officerIndex[currentPlayer_19999C]];
     }
     else
     {

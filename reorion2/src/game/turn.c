@@ -516,7 +516,7 @@ char sub_EC2AF(char *a1, int a2)
   v3 = GetColonyLeader_DD9F2(a1);
   if ( v3 == -1 )
     return v3;
-  v4 = &leaderTable_1930DC[v3];
+  v4 = &leaders_1930DC[v3];
   if ( (*(_BYTE *)((uint8_t*)v4 + 38) & 8) != 0 )
   {
     v3 = 3 * (Hook150_1E490B(v3) + 1);   /* 1.50 0EC2CF */
@@ -555,7 +555,7 @@ char sub_EC2FD(int a1, int a2, int a3)
     if ( *(int16_t *)(a1 + (uint8_t*)ships_197F9C + 116) >= 0 )
     {
       v5 = *(int16_t *)(v4 + 116);
-      a1 = 59 * v5 + leaders_1930DC;
+      a1 = 59 * v5 + ((int)(intptr_t)leaders_1930DC);
       if ( !*(_BYTE *)(a1 + 55) )
       {
         v9 = 0;
@@ -2257,7 +2257,7 @@ LABEL_2:
       if ( v9 <= 0 )
         goto LABEL_2;
       --v9;
-      v4 = *(char *)(v2 + leaders_1930DC - 1);
+      v4 = *(char *)((uint8_t*)leaders_1930DC + v2 - 1);
       v2 -= 59;
       if ( v4 == v8 )
       {

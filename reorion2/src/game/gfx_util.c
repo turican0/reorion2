@@ -2238,19 +2238,19 @@ int sub_909FA( int a1, int a2, int a3, int a4)
       v10 = v9->officerIndex[currentPlayer_19999C];
       if ( v9->officerIndex[currentPlayer_19999C] != -1 && HasColonyAtStar_79D1C(currentPlayer_19999C, selectedStar_199960) )
       {
-        v11 = &leaderTable_1930DC[v10];
+        v11 = &leaders_1930DC[v10];
         if ( v11->eta <= 0 )
         {
           sprintf(
             v21,
             "%s (%s)",
             (char *)((uint8_t*)stars_19306C + 113 * selectedStar_199960),
-            (char *)(leaders_1930DC + 59 * v10));
+            (char *)((uint8_t*)leaders_1930DC + 59 * v10));
         }
         else
         {
           v17 = v11->eta;
-          v16 = &leaderTable_1930DC[v10];
+          v16 = &leaders_1930DC[v10];
           v15 = &stars_19306C[selectedStar_199960];
           if ( (uint8_t)v11->eta == 1 )
             v12 = 146;
