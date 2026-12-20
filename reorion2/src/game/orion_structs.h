@@ -262,12 +262,15 @@ typedef struct {
     uint8_t unknown548[253];         // +548
     uint8_t researchTopic;           // +801
     uint8_t researchItem;            // +802
-    uint8_t unknown803[3];           // +803
+    uint8_t unknown803;              // +803
+    int16_t unknown804;              // +804 colony range (parsecs / 30)
     type_ship_design blueprints[5];  // +806
     type_ship_design selectedBlueprint; // +1301
     uint8_t unknown1400[12];         // +1400
     uint8_t playerContacts[8];       // +1412
-    uint8_t unknown1420[139];        // +1420
+    uint8_t unknown1420[96];         // +1420
+    uint32_t unknown1516[8];         // +1516 firepower against each player
+    uint8_t unknown1548[11];         // +1548
     int8_t playerRelations[8];       // +1559
     uint8_t unknown1567[8];          // +1567
     uint8_t foreignPolicies[8];      // +1575
@@ -805,15 +808,15 @@ typedef struct {
 typedef struct {
     int16_t unknown0;                // +0
     int16_t unknown2;                // +2
-    uint8_t unknown4[2];             // +4
-    uint16_t unknown6;                // +6
-    uint8_t unknown8[2];             // +8
-    int16_t unknown10;               // +10
-    uint16_t unknown12;               // +12
-    uint8_t unknown14[10];           // +14
-    uint16_t unknown24;               // +24
-    int32_t unknown26;               // +26
-    uint8_t unknown30[28];           // +30
+    uint16_t unknown4;               // +4 blockaded colonies
+    uint16_t unknown6;               // +6 stars with a colony
+    uint16_t unknown8;               // +8 blockaded stars with a colony
+    int16_t unknown10;               // +10 contacts
+    uint16_t unknown12;              // +12 players met or reachable
+    uint8_t unknown14[8];            // +14 per player: met or reachable
+    uint8_t unknown22[2];            // +22
+    uint16_t unknown24;              // +24
+    uint32_t unknown26[8];           // +26 firepower against each player
 } type_rec_1AA204;                   // 58 B
 
 /* dword_1AA3E0; layout from the access widths */
@@ -1139,6 +1142,24 @@ typedef struct type_text_frame {     // the locals of PrintWrappedTextAlt_103D53
     type_text_fmt fmt;               // +1276 (v19..v38)
 } type_text_frame;                   // 1367 B
 
+/* dword_1AA1F8: AI data per star */
+typedef struct {
+    uint8_t unknown0;                // +0 planets
+    uint8_t unknown1[8][6];          // +1 per player; [5] an enemy can arrive
+} type_ai_star_info;                 // 49 B
+
+/* one entry of type_ai_ship_list */
+typedef struct {
+    int16_t unknown0;                // +0 ship
+    uint32_t unknown2;               // +2 value (sub_D33D1)
+} type_ai_ship_value;                // 6 B
+
+/* dword_1AA1C4: the idle combat ships of a player, sorted by value */
+typedef struct {
+    int16_t unknown0;                // +0 count
+    type_ai_ship_value unknown2[500];   // +2
+} type_ai_ship_list;                 // 3002 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -1163,6 +1184,8 @@ typedef char type_rec_1A11AC_size_check[(sizeof(type_rec_1A11AC) == 45) ? 1 : -1
 typedef char type_rec_192844_size_check[(sizeof(type_rec_192844) == 33) ? 1 : -1];
 typedef char type_rec_19C5A0_size_check[(sizeof(type_rec_19C5A0) == 28) ? 1 : -1];
 typedef char type_rec_1AA1EC_size_check[(sizeof(type_rec_1AA1EC) == 7) ? 1 : -1];
+typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];
+typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
 typedef char type_rec_1AA3E0_size_check[(sizeof(type_rec_1AA3E0) == 11) ? 1 : -1];
 typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1];

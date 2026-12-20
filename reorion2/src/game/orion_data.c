@@ -1395,7 +1395,7 @@ uint8_t (*dword_1AA1B4)[72];   /* AI scratch buffer, was an int dseg slot */
 uint32_t (*dword_1AA1B8)[72][8];   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1BC)[8];   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1C0)[72];   /* AI scratch buffer, was an int dseg slot */
-int16_t (*dword_1AA1C4)[1501];   /* AI scratch buffer, was an int dseg slot */
+type_ai_ship_list *dword_1AA1C4;   /* AI scratch buffer, was an int dseg slot */
 int16_t (*dword_1AA1C8)[73];   /* AI scratch buffer, was an int dseg slot */
 uint32_t *dword_1AA1CC;   /* AI scratch buffer, was an int dseg slot */
 int16_t *dword_1AA1D4;   /* AI scratch buffer, was an int dseg slot */
@@ -1406,7 +1406,7 @@ uint8_t (*dword_1AA1E4)[8][10];   /* AI scratch buffer, was an int dseg slot */
 uint8_t (*dword_1AA1E8)[72][8];   /* AI scratch buffer, was an int dseg slot */
 uint32_t (*dword_1AA1F0)[8][8][10];   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1F4)[8];   /* AI scratch buffer, was an int dseg slot */
-uint8_t (*dword_1AA1F8)[49];   /* AI scratch buffer, was an int dseg slot */
+type_ai_star_info *dword_1AA1F8;   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1FC)[4];   /* AI scratch buffer, was an int dseg slot */
 uint8_t *dword_1AA200;   /* AI scratch buffer, was an int dseg slot */
 uint32_t (*dword_1AA208)[8][8][10];   /* AI scratch buffer, was an int dseg slot */

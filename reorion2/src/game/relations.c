@@ -4595,7 +4595,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
     v10 += v49 / v46;
   }
   v12 = &players_197F98[a1];
-  if ( v12->unknown1420[130] == 1 )
+  if ( v12->unknown1548[2] == 1 )
   {
     if ( v12->objective == 2 || (v13 = v12->totalPop, v13 > (int16_t)sub_E5B17(a2) / 2) )
     {

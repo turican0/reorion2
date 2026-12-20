@@ -561,7 +561,7 @@ void sub_25DF1()
           }
         }
       }
-      if ( players_197F98[i].unknown1420[130] == 1 )
+      if ( players_197F98[i].unknown1548[2] == 1 )
       {
         for ( n = 0; n < numPlayers_199998; ++n )
         {

@@ -580,7 +580,7 @@ int sub_D0036(char *a1, int a2)
   v45 = v6;
   v39 = planets_1930D4[*((int16_t *)a1 + 1)].star;
   v38 = &planets_1930D4[*((int16_t *)a1 + 1)];
-  v7 = &dword_1AA1F8[v39][6 * v41 + 1];
+  v7 = dword_1AA1F8[v39].unknown1[v41];
   v48 = dword_1AA1EC[v46].unknown4[0] + dword_1AA1EC[v46].unknown3;
   v42 = &dword_1AA1EC[v46];
   v8 = !a1[317] && v3->techs[22] == 3 && v38->minerals <= 2u;

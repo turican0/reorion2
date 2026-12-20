@@ -86,7 +86,7 @@ char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3)
   char v12; // [esp+4h] [ebp-4h]
 
   a1->techs[(int16_t)a2] = 3;
-  a1->unknown803[0] = 1;
+  a1->unknown803 = 1;
   if ( a2 >= 0x5Cu )
   {
     if ( a2 <= 0x5Cu )
