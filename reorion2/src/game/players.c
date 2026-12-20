@@ -1581,7 +1581,7 @@ int sub_E5BE3(int a1, int a2, int a3)
       v_pl = *(int16_t *)((uint8_t*)stars_19306C + 113 * v_star + v_k + 74);
       if ( v_pl == -1 )
         continue;
-      v_col = *(int16_t *)((uint8_t*)planets_1930D4 + 17 * v_pl);
+      v_col = planets_1930D4[v_pl].colony;
       if ( v_col == -1 )
         continue;
       v_c = (char *)((uint8_t*)colonies_192B18 + 361 * v_col);

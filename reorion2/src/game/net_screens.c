@@ -3754,7 +3754,7 @@ void EnterNetGameName_F5777(int16_t *a1)
 //----- (000F5883) --------------------------------------------------------
 unsigned int sub_F5883(char *a1)
 {
-  dword_1AAEA4 = (char *)a1;
+  dword_1AAEA4 = a1;
   dword_1AAEAC = (int)&a1[strlen(a1) + 1];
   dword_1AAEA8 = strlen((char *)dword_1AAEAC) + 1 + dword_1AAEAC;
   dword_1AAEB8 = strlen((char *)dword_1AAEA8) + 1 + dword_1AAEA8;

@@ -1544,7 +1544,7 @@ int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
     for ( v_bx = (int16_t)a2; v_bx > 0; )
     {
       v_idx = a1[--v_bx];
-      if ( *(uint8_t *)((uint8_t*)ships_197F9C + 129 * v_idx + 17) == 2 )
+      if ( ships_197F9C[v_idx].design.type == 2 )
         DestroyShip_A163A(v_idx, 0);   /* ED584 */
     }
   }

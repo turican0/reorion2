@@ -998,7 +998,7 @@ void sub_DD42A(char *a1)
 //----- (000DD4FD) --------------------------------------------------------
 unsigned int sub_DD4FD(char *a1)
 {
-  dword_1AA31C = (char *)a1;
+  dword_1AA31C = a1;
   dword_1AA32C = (int)&a1[strlen(a1) + 1];
   dword_1AA2FC = strlen((char *)dword_1AA32C) + 1 + dword_1AA32C;
   dword_1AA308 = strlen((char *)dword_1AA2FC) + 1 + dword_1AA2FC;
