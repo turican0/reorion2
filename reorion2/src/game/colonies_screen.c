@@ -1730,7 +1730,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   }
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
   GetAutoFunction_107AF(&v10);
-  SetMouseList_123E6C((int)unk_1828C0, 1);
+  SetMouseList_123E6C(unk_1828C0, 1);
   DeactivateAutoFunction_119281();
   if ( sub_C5C85() )
   {
@@ -1762,7 +1762,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   redrawBackground_182ACA = 0;
   v5 = 1;
   FadeIn_C5C44();
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_124C08();
   sub_C3996();
   do

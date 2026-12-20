@@ -343,7 +343,7 @@ void OpenStarPopup_C702E( int a1, int16_t *a2)
   dword_19F82C = a1;
   sub_119441();
   sub_117174(3);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   CopyOffToBack_124DEC();
@@ -4531,7 +4531,7 @@ int sub_CD435_131(int16_t *a1)
   MemClear_127776((_BYTE *)players_197F98, 0x7548u);
   MemClear_127776((_BYTE *)leaders_1930DC, 0xF71u);
   v3 = 255;
-  SetMouseList_123E6C((int)unk_1828C0, 1);
+  SetMouseList_123E6C(unk_1828C0, 1);
   FadeOut_C5BB9();
   LoadPalette_1205E6(9, 0, 255);
   v4 = 0;
@@ -4574,7 +4574,7 @@ int sub_CD435_131(int16_t *a1)
   FadeIn_C5C44();
   v8 = 1;
   v9 = 0;
-  LOWORD(v10) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  LOWORD(v10) = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   while ( !v9 )
   {
     v8 = GetInput_1171AB(0, v8, v3, v5);

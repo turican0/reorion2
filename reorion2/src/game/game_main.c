@@ -90,7 +90,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     if ( g_orion150 )
       Hook150_VideoReady();                   // 1.50 010125: call sub_1E2BDA
     PortDebug_Checkpoint("tail.after_1205E6", 0);
-    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);          // 010134 (eax=defaultMouseList_17CF00,edx=1)
+    SetMouseList_123E6C(defaultMouseList_17CF00, 1);          // 010134 (eax=defaultMouseList_17CF00,edx=1)
     sub_123387(2);                            // 01013E
     gameMode_199F3A = 0;                          // 010143
     ApplySoundSettings_7A06C();                              // 01014A
@@ -109,7 +109,7 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
       PortDebug_Checkpoint("tail.after_intro", 0);
       sub_11919E((int)ServiceAudioTick_FE8BE);             // 010173
       LoadPalette_1205E6(5, 0, 255);                  // 01017F
-      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);        // 01018E
+      SetMouseList_123E6C(defaultMouseList_17CF00, 1);        // 01018E
     }
     PortDebug_Checkpoint("tail.before_2484F", (uint8_t)optMusic_199BEF);
     PlayRandomMapMusic_2484F();                              // 010193
@@ -2765,7 +2765,7 @@ LABEL_E5097:
   result = sub_10208A();
   ++stardate_192FD8;
   if ( !byte_19C196 )
-    return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return result;
 }
 

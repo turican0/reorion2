@@ -3539,7 +3539,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
   word_17CF82[0] = 7;
-  SetMouseList_123E6C((int)word_17CF82, 1);
+  SetMouseList_123E6C(word_17CF82, 1);
   SetPageOff_124D41();
   sub_5CF37();
   TogglePagesWithAudio_1077D(0, 1, v4, a1);

@@ -458,7 +458,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   CreateBlankPicture_12D8F5(600, 60, v20);
   SetFontEffectColors_120DED(0, 240);
   SetFontStyleOutline_120D79(4, (int)(intptr_t)&unk_184144);
-  SetMouseList_123E6C((int)(intptr_t)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   FadeOut_C5BB9();
   sub_12D1C5((int)(intptr_t)a1, 0, 1, v20);
   AddHiddenField_11438B(0, 0, 639, 479, (_BYTE *)&unk_17A399, 0);
@@ -470,7 +470,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   CreateBlankPicture_12D8F5(30, 30, dword_1AD598);
   DrawPictureToBitmap_12F578(dword_1AD598, v19);
   sub_12E1E0(0, 0, (int16_t *)(intptr_t)dword_1AD598, 0);
-  SetMouseList_123E6C((int)(intptr_t)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   LoadLbxMessage_249F9(aBilltextLbx_2, 4, v6, 80);
   LbxCacheLoad_127C27((int)(intptr_t)aScienceLbx, 1, lbxCachePool_193174);
   MarkPaletteChanged_1318D4(0, 255);

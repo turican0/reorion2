@@ -1610,7 +1610,7 @@ int16_t sub_7A7CF()
 {
   int16_t result; // ax
 
-  result = SetMouseList_123E6C((int)&unk_19BF0C, word_19BFC0);
+  result = SetMouseList_123E6C(unk_19BF0C, word_19BFC0);
   word_19BFC0 = 0;
   return result;
 }

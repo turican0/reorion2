@@ -29,7 +29,7 @@ void *sub_6264E(int16_t *a1)
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   SetPageOff_124D41();
   v1 = dword_19B87C;
   FlicDraw_12A478(0, 0, dword_19B87C);

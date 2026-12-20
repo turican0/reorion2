@@ -806,7 +806,7 @@ LABEL_6:
 void sub_77961()
 {
   sub_7A795();
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   FadeIn_C5C44();
   MarkBlock_1112EC(mainPool_192ED4, 1);
   GetAutoFunction_107AF(&dword_19BED8);

@@ -26,7 +26,7 @@ void PlayIntro_24ED3(int16_t *a1)
 
   DeactivateAutoFunction_119281();
   v1 = 0;
-  SetMouseList_123E6C((int)unk_180EBC, 1);
+  SetMouseList_123E6C(unk_180EBC, 1);
   word_19ACF4 = 0;
   ClearFields_11C2F0();
   sub_124C08();
@@ -49,7 +49,7 @@ void PlayIntro_24ED3(int16_t *a1)
     OpenFileAnimation_12C607((int)aLogoLbx, 0, 639, 479);
     SetPageOff_124D41();
     SetPaletteDarkness_132C80(100);
-    SetMouseList_123E6C((int)unk_180EBC, 1);
+    SetMouseList_123E6C(unk_180EBC, 1);
     ClearPaletteChanged_131922(0, 255);
     v4 = TogglePages_124ECB();
     v5 = sub_81547(v4, 255);
@@ -60,7 +60,7 @@ void PlayIntro_24ED3(int16_t *a1)
     word_19ACF4 = 0;
     v1 = sub_251EF(a1);
     v7 = 15;
-    SetMouseList_123E6C((int)unk_180EBC, 1);
+    SetMouseList_123E6C(unk_180EBC, 1);
     v8 = 0;
     PortDebug_Checkpoint("24ED3.loop1.enter", v5);
     while ( !(_WORD)v8 && !v1 )
@@ -113,7 +113,7 @@ void PlayIntro_24ED3(int16_t *a1)
     TogglePages_124ECB();
     FadeIn_C5C44();
     v14 = 5;
-    SetMouseList_123E6C((int)unk_180EBC, 1);
+    SetMouseList_123E6C(unk_180EBC, 1);
     v8 = 0;
     PortDebug_Checkpoint("24ED3.loop2.enter", v12);
     while ( !(_WORD)v8 )

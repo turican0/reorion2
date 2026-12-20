@@ -991,6 +991,16 @@ typedef struct {
     uint8_t unknown7;                // +7
 } type_rec_19C5A4;                   // 8 B
 
+/* mouseList_1B9204; layout from the access widths */
+typedef struct {
+    int16_t unknown0;                // +0
+    int16_t unknown2;                // +2
+    int16_t unknown4;                // +4
+    int16_t unknown6;                // +6
+    int16_t unknown8;                // +8
+    int16_t unknown10;               // +10
+} type_mouse_region;                 // 12 B
+
 #pragma pack(pop)
 
 typedef char type_ship_weapon_size_check[(sizeof(type_ship_weapon) == 8) ? 1 : -1];
@@ -1035,3 +1045,4 @@ typedef char type_rec_1AA3B0_item_size_check[(sizeof(type_rec_1AA3B0_item) == 11
 typedef char type_rec_1AA3B0_size_check[(sizeof(type_rec_1AA3B0) == 88) ? 1 : -1];
 typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1];
 typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];
+typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];

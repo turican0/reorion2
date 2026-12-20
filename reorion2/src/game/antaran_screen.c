@@ -46,7 +46,7 @@ int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
   sub_1172FC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
-  SetMouseList_123E6C((int)unk_180164, 1);
+  SetMouseList_123E6C(unk_180164, 1);
   PlayMusic_24677(120, -1, 1);
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
@@ -78,7 +78,7 @@ int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
   SetAnimBufferToBackPage_12D78E();
-  SetMouseList_123E6C((int)unk_180164, 1);
+  SetMouseList_123E6C(unk_180164, 1);
   PlayRandomMapMusic_2484F();
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
@@ -130,7 +130,7 @@ int16_t LoadAntaranRoom_14C83()
   ApplyPaletteChanges_131F7B();
   CopyOffToBack_124DEC();
   sub_12E1E0(0, 0, (int16_t *)dword_19A010, 0);
-  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
 }
 
 
@@ -164,7 +164,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
   if ( a3 == 1 )
   {
     sub_15085(4);
-    SetMouseList_123E6C((int)unk_180178, 1);
+    SetMouseList_123E6C(unk_180178, 1);
   }
   else
   {

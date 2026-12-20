@@ -16,7 +16,7 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
   sub_1172FC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
-  SetMouseList_123E6C((int)unk_180E62, 1);
+  SetMouseList_123E6C(unk_180E62, 1);
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
   word_19AA36 = -1;
@@ -671,7 +671,7 @@ int ShowDiplomatGreeting_17C07(void)
   DrawDiplomatPortrait_1B92E((int16_t *)(intptr_t)(uint8_t)diplomacyPartner_19AA66);
   FormatDiplomacyMessage_1D565(diplomacyMessageId_19AA40, currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66, (char *)&diplomacyText_19A64A);
   PlayDiplomatAnimation_17B51();
-  r = SetMouseList_123E6C((int)&defaultMouseList_17CF00, 1);
+  r = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   if ( !byte_19AA65 )
     return r;   /* 17C52 jz loc_17205 (eax = SetMouseList_123E6C) */
   AssignAutoFunction_1191CA((int)DrawDiplomatGreeting_17D1D, 2);
@@ -2351,7 +2351,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
     sub_1172FC();
     ResetWindow_128BE7();
     DisableClipping_12B65C();
-    SetMouseList_123E6C((int)unk_180E62, 1);
+    SetMouseList_123E6C(unk_180E62, 1);
     GetAutoFunction_107AF(&dword_19ABA0);
     DeactivateAutoFunction_119281();
     ClearFields_11C2F0();
@@ -2995,7 +2995,7 @@ int OpenDiplomatAnimation_1B881(int a1)
   int v3; // edx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  SetMouseList_123E6C((int)unk_180E62, 1);
+  SetMouseList_123E6C(unk_180E62, 1);
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
   SetFadeStart_C5B94(0);
@@ -3010,7 +3010,7 @@ int OpenDiplomatAnimation_1B881(int a1)
   v3 = (int16_t)(2 * players_197F98[v2].picture + 14);
   diplomacyPartner_19AA66 = a1;
   OpenFileAnimation_12C607((int)aDiplomatLbx_0, v3, a1, 3753 * v2);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return DrawNextFileAnimationFrame_12CD2D();
 }
 

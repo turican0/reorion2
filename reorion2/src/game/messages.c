@@ -323,7 +323,7 @@ int16_t sub_24E96(int a1)
   DrawPictureToBitmap_12F578(dword_19F7C4, a1);
   ClearCursorImage_12E332(0);
   sub_12E1E0(0, 0, (int16_t *)dword_19F7C4, 0);
-  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
 }
 
 

@@ -1186,7 +1186,7 @@ int GetInput_1171AB(int a1, int a2, int a3, int a4)
 //----- (00117262) --------------------------------------------------------
 int16_t sub_117262()
 {
-  SetMouseList_123E6C((int)unk_18449A, 1);
+  SetMouseList_123E6C(unk_18449A, 1);
   HIWORD(dword_1B3E10) = 0;
   HIWORD(dword_18448E) = -1;
   word_1844B0 = 0;

@@ -5426,7 +5426,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   AssignAutoFunction_1191CA((int)DrawShipDesignScreen_6C6CD, 2);
   ClearFields_11C2F0();
   word_19B9B6 = -1000;
-  LOWORD(v4) = SetMouseList_123E6C((int)unk_17CF0C, 1);
+  LOWORD(v4) = SetMouseList_123E6C(unk_17CF0C, 1);
   if ( byte_199EF2 )
   {
     byte_199EEF = 1;
@@ -5490,7 +5490,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     v10 = PlayMusic_24677(8, -1, 1);
     TogglePagesWithAudio_1077D(v10, -1, 1, a3);
   }
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   v11 = shipDesignState_1927A8->unknown248;
   sub_6F544((uint16_t)shipDesignState_1927A8->unknown246, v11);
   v38 = 0;

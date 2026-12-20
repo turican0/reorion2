@@ -1421,7 +1421,7 @@ void HighlightBuildListItem_B1458()
           DrawFrame_1297C3(207, 20 * (v0 - 1) + 332, 252, 16, 1, 100);
         if ( v0 < 6 && word_1828AE[v0] == -10 )
           DrawFrame_1297C3(207, 20 * (v0 + 1) + 332, 252, 16, 1, 100);
-        SetMouseList_123E6C((int)unk_182765, 4);
+        SetMouseList_123E6C(unk_182765, 4);
       }
     }
   }
@@ -2389,7 +2389,7 @@ LABEL_30:
   }
   if ( v6 == word_19DE9A )
   {
-    SetMouseList_123E6C((int)unk_1827A1, 1);
+    SetMouseList_123E6C(unk_1827A1, 1);
     byte_1827BF = 1;
   }
   else
@@ -2499,7 +2499,7 @@ LABEL_30:
       goto LABEL_79;
     }
     byte_1827BF = 2;
-    SetMouseList_123E6C((int)unk_182795, 1);
+    SetMouseList_123E6C(unk_182795, 1);
   }
 LABEL_79:
   if ( byte_1827BF != 1 )

@@ -335,7 +335,7 @@ void *PrepareFinale_C63BB()
     word_18319F = 0;
     word_1831A1 = 0;
   }
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   DrawFinaleBackground_C6313();
   AssignAutoFunction_1191CA((int)DrawFinaleBackground_C6313, 1);
   MarkBlock_1112EC(mainPool_192ED4, 1);
@@ -350,7 +350,7 @@ uint8_t PlayAmoebaFinale_C64AB()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aAmebafinLbx, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -371,7 +371,7 @@ uint8_t PlayPlanetDestroyedFinale_C6513()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aPlntdfinLbx, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -392,7 +392,7 @@ uint8_t PlayDimensionalFinale_C657B()
 
   PrepareFinale_C63BB();
   PlayFinaleAnimation_14DF7((int)aDimtvfinLbx, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -415,7 +415,7 @@ uint8_t PlayAntaranAttackFinale_C65E3()
   PrepareFinale_C63BB();
   v0 = GetEString_CDF5C(174);
   PlayFinaleAnimation_14DF7(v0, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -438,7 +438,7 @@ uint8_t PlayOrionFinale_C6650()
   PrepareFinale_C63BB();
   v0 = GetEString_CDF5C(404);
   PlayFinaleAnimation_14DF7(v0, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
   result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
@@ -458,13 +458,13 @@ int16_t PlayWinFinale_C66BD()
   int v0; // eax
   int v1; // eax
 
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   v0 = GetEString_CDF5C(556);
   PlayFinaleAnimation_14DF7(v0, 0, 1);
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   v1 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(v1, 0, 1);
-  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
 }
 
 
@@ -477,10 +477,10 @@ int PlayGenericWinFinale_C671B(void)
   int r2;
   int r3;
 
-  r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
+  r1 = SetMouseList_123E6C(unk_17CF4A, 1);
   r2 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(r2, 1024, 1);
-  r3 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
+  r3 = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return r3;
 }
 
@@ -496,13 +496,13 @@ int PlayAntaranWinFinale_C673D(void)
   int r4;
   int r5;
 
-  r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
+  r1 = SetMouseList_123E6C(unk_17CF4A, 1);
   r2 = GetEString_CDF5C(183);
   PlayFinaleAnimation_14DF7(r2, 1024, 1);
-  r3 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
+  r3 = SetMouseList_123E6C(unk_17CF4A, 1);
   r4 = GetEString_CDF5C(310);
   PlayFinaleAnimation_14DF7(r4, 0, 1);
-  r5 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
+  r5 = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return r5;
 }
 
@@ -516,10 +516,10 @@ int PlayLoserFinale_C6762(void)
   int r2;
   int r3;
 
-  r1 = SetMouseList_123E6C((int)(intptr_t)&unk_17CF4A, 1);
+  r1 = SetMouseList_123E6C(unk_17CF4A, 1);
   r2 = GetEString_CDF5C(363);
   PlayFinaleAnimation_14DF7(r2, 0, 1);
-  r3 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
+  r3 = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return r3;
 }
 

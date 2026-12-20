@@ -202,12 +202,12 @@ LABEL_37:
         }
         else if ( byte_19C19C )
         {
-          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+          SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           byte_19C19C = 0;
         }
         else
         {
-          SetMouseList_123E6C((int)unk_1821B1, 2);
+          SetMouseList_123E6C(unk_1821B1, 2);
           byte_19C19C = 1;
         }
         return;
@@ -872,7 +872,7 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
     if ( (_BYTE)result )
     {
       byte_19C194 = 0;
-      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+      SetMouseList_123E6C(defaultMouseList_17CF00, 1);
       byte_19C198 = 0;
       result = ClearFields_11C2F0();
       currentScreen_199A08 = 0;
@@ -3148,7 +3148,7 @@ void MainScreen_86188(char *a1)
     if ( (v85 & 0x8000u) != 0 && byte_199F0C == 1 )
     {
       byte_199F0C = 0;
-      SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+      SetMouseList_123E6C(defaultMouseList_17CF00, 1);
       v3 = 1;
       v82 = 0;
       AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
@@ -3208,7 +3208,7 @@ void MainScreen_86188(char *a1)
       if ( !v21 && stars_19306C[v73].spectralClass != 6 && byte_19C19C )
       {
         byte_19C19C = 0;
-        SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+        SetMouseList_123E6C(defaultMouseList_17CF00, 1);
         RedirectAllRelocations_785EC(v73, currentPlayer_19999C);
         v64 = &stars_19306C[v73];
         v23 = GetHString_7A990(0xDDu);
@@ -3563,7 +3563,7 @@ LABEL_207:
         {
           v82 = v47;
           byte_199F0C = 0;
-          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+          SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
           sub_6F280();
         }
@@ -3575,7 +3575,7 @@ LABEL_207:
           sub_9191D();
           byte_199F0C = 0;
           sub_6F280();
-          SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+          SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA((int)DrawMainScreenView_84555, 1);
           v57 = ScaleFromMapScale_7927F((int16_t)(word_19C15E - 21));   /* wave 182: 0x87425 */
           mapOriginX_19998C += v57;
@@ -3665,7 +3665,7 @@ LABEL_207:
       byte_199F0C = 1;
       RestoreFieldCount_119400(word_19C154);
       sub_81D73();
-      SetMouseList_123E6C((int)unk_182175, 5);
+      SetMouseList_123E6C(unk_182175, 5);
       DecreaseMapZoom_78FE6();
       byte_199F28 = 1;
     }
@@ -5817,7 +5817,7 @@ void sub_8A6C2()
     byte_19C18E = 1;
     sub_1172D4();
     sub_124C08();
-    SetMouseList_123E6C((int)unk_17CF4A, 1);
+    SetMouseList_123E6C(unk_17CF4A, 1);
     FadeOut_C5BB9();
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
     v3 = LoadPalette_1205E6(0, 0, 255);
@@ -5844,7 +5844,7 @@ void sub_8A6C2()
     ServiceAudioTick_FE8BE(v9, 0, 0, 0);
     v10 = ClearPaletteChanged_131922(0, 255);
     TogglePagesWithAudio_1077D(v10, 0, 0, 0);
-    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    SetMouseList_123E6C(defaultMouseList_17CF00, 1);
     if ( byte_199F38 && !sub_918D5(2) )
     {
       SetFadeStart_C5B94(0);
@@ -6083,7 +6083,7 @@ void ChooseStarOnMap_8AB6D()
       v6 = &unk_1821CC;
     else
       v6 = &unk_182208;
-    SetMouseList_123E6C((int)v6, 5);
+    SetMouseList_123E6C(v6, 5);
     v1 = (int16_t)v2;
     for ( i = 0; (int16_t)i < numStars_19999A; ++i )
     {
@@ -6112,7 +6112,7 @@ void ChooseStarOnMap_8AB6D()
     }
     ReleaseTime_12C2C6(1);
   }
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   currentScreen_199A08 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8AB3C je epilog funkce */
 }
@@ -6143,7 +6143,7 @@ void sub_8AD82(int16_t *a1)
   if ( byte_199BDD || v13[0] || byte_1AB124[currentPlayer_19999C] || !byte_19C198 || gameMode_199F3A || v1 )
   {
     byte_19C194 = 0;
-    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    SetMouseList_123E6C(defaultMouseList_17CF00, 1);
     byte_19C198 = 0;
     ClearFields_11C2F0();
   }
@@ -6606,7 +6606,7 @@ void sub_8B956(int16_t *a1)
   v2 = v1;
   v3 = 0;
   if ( v1 )
-    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_124C08();
   AssignAutoFunction_1191CA((int)DrawMainScreen_84E9D, 1);
   if ( !dword_1975B8 )

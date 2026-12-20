@@ -186,7 +186,7 @@ int16_t sub_14475C()
       }
     }
   }
-  return SetMouseList_123E6C((int)unk_184AF4, 1);
+  return SetMouseList_123E6C(unk_184AF4, 1);
 }
 
 

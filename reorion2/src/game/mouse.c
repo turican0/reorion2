@@ -91,7 +91,7 @@ void InitMouse_123491()
   sub_144A48();
   unk_184522[4] = WORD2(qword_184530) - 1;   // puvodne word_18452A = pole +8 (x1)
   unk_184522[5] = screenHeight_184538 - 1;   // puvodne word_18452C = pole +10 (y1)
-  SetMouseList_123E6C((int)unk_184522, 1);
+  SetMouseList_123E6C(unk_184522, 1);
   SetMousePosition_123B14(SHIDWORD(qword_184530) / 2, screenHeight_184538 / 2);
   word_184518 = 1;
   LOWORD(dword_18451A) = 0;
@@ -371,7 +371,7 @@ void ShutdownMouse_123DD9()
 
 
 //----- (00123E6C) --------------------------------------------------------
-int16_t SetMouseList_123E6C(int a1, int a2)
+int16_t SetMouseList_123E6C(type_mouse_region *a1, int a2)
 {
   mouseList_1B9204 = a1;
   HIWORD(dword_1B9222) = a2;
@@ -388,10 +388,10 @@ int16_t FindMouseRegion_123EA7()
   HIWORD(mouseX_1BBA38) = -1;
   for ( i = 0; dword_1B9222 >> 16 > i; ++i )
   {
-    if ( ((int16_t)mouseX_1BBA38) + (*(int *)(mouseList_1B9204 + 12 * i) >> 16) >= *(int *)(mouseList_1B9204 + 12 * i + 2) >> 16
-      && ((int16_t)mouseX_1BBA38) + (*(int *)(mouseList_1B9204 + 12 * i) >> 16) <= *(int *)(mouseList_1B9204 + 12 * i + 6) >> 16
-      && (mouseY_1BBA34 >> 16) + (*(int *)(mouseList_1B9204 + 12 * i) >> 16) >= *(int *)(mouseList_1B9204 + 12 * i + 4) >> 16
-      && (mouseY_1BBA34 >> 16) + (*(int *)(mouseList_1B9204 + 12 * i) >> 16) <= *(int *)(mouseList_1B9204 + 12 * i + 8) >> 16 )
+    if ( ((int16_t)mouseX_1BBA38) + (mouseList_1B9204[i].unknown2) >= mouseList_1B9204[i].unknown4
+      && ((int16_t)mouseX_1BBA38) + (mouseList_1B9204[i].unknown2) <= mouseList_1B9204[i].unknown8
+      && (mouseY_1BBA34 >> 16) + (mouseList_1B9204[i].unknown2) >= mouseList_1B9204[i].unknown6
+      && (mouseY_1BBA34 >> 16) + (mouseList_1B9204[i].unknown2) <= mouseList_1B9204[i].unknown10 )
     {
       HIWORD(mouseX_1BBA38) = i;
     }
@@ -403,7 +403,7 @@ int16_t FindMouseRegion_123EA7()
   }
   else
   {
-    LOWORD(v0) = *(_WORD *)(12 * (mouseX_1BBA38 >> 16) + mouseList_1B9204);
+    LOWORD(v0) = (uint16_t)mouseList_1B9204[mouseX_1BBA38 >> 16].unknown0;
     word_1BBA3C = v0;
   }
   return v0;
@@ -414,7 +414,7 @@ int16_t FindMouseRegion_123EA7()
 int sub_123FFB()
 {
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
-  return (int)PortGr_Value(25, (uint32_t)(*(int *)(12 * (mouseX_1BBA38 >> 16) + mouseList_1B9204) >> 16));
+  return (int)PortGr_Value(25, (uint32_t)(mouseList_1B9204[mouseX_1BBA38 >> 16].unknown2));
 }
 
 
@@ -422,7 +422,7 @@ int sub_123FFB()
 int sub_124039()
 {
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
-  return (int)PortGr_Value(24, (uint32_t)*(int16_t *)(12 * (mouseX_1BBA38 >> 16) + mouseList_1B9204));
+  return (int)PortGr_Value(24, (uint32_t)mouseList_1B9204[mouseX_1BBA38 >> 16].unknown0);
 }
 
 

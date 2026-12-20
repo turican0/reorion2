@@ -12,7 +12,7 @@ int ShowEventScreen_2031D()
   DisableClipping_12B65C();
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
-  SetMouseList_123E6C((int)unk_180EA8, 1);
+  SetMouseList_123E6C(unk_180EA8, 1);
   PlayMusic_24677(118, -1, 1);
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
@@ -127,7 +127,7 @@ int16_t LoadEventsBackground_20538()
   DrawFileAnimationFrame_12C7CC();
   CopyOffToBack_124DEC();
   sub_12E1E0(0, 0, (int16_t *)dword_19AA6C, 0);
-  return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
 }
 
 

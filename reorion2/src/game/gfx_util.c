@@ -602,13 +602,13 @@ void BeginScreen_8F1C4(void (*a1)(int, int), _BYTE *a2, int a3)
   sub_1172D4();
   *a2 = 1;
   ClearPaletteChanged_131922(0, 255);
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   FadeOut_C5BB9();
   LoadPalette_1205E6(a3, 0, 255);
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   v3 = SetPageOff_124D41();
   a1(v3, 1);
   ClearPaletteChanged_131922(0, 255);
@@ -1055,7 +1055,7 @@ int16_t sub_8F855()
 
   if ( (uint8_t)byte_19C324 >= 0x10u )
     byte_19C324 = 0;
-  result = SetMouseList_123E6C((int)&unk_182248 + 12 * ((int)(uint8_t)byte_19C324 >> 2), 1);
+  result = SetMouseList_123E6C(&unk_182248[(uint8_t)byte_19C324 >> 2], 1);
   ++byte_19C324;
   return result;
 }

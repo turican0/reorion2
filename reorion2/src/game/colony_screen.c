@@ -1442,7 +1442,7 @@ int UpdateColonyScreen_BB1A6( int a1, int a2)
 void sub_BB1FA()
 {
   word_182AC6 = -1;
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_1172FC();
   sub_1172FC();
 }
@@ -5707,7 +5707,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
     ClearFields_11C2F0();
     SetFontEffectColors_120DED(80, 80);
     SetColonyFont_BB04E(3u);
-    SetMouseList_123E6C((int)unk_1828C0, 1);
+    SetMouseList_123E6C(unk_1828C0, 1);
     SetPageOff_124D41();
     sub_124C08();
     if ( sub_C5C85() )
@@ -5733,7 +5733,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
     FadeIn_C5C44();
     sub_124C08();
     v15 = 1;
-    SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    SetMouseList_123E6C(defaultMouseList_17CF00, 1);
     ShowPlaceOrdersPrompt_C035E((uint16_t)a2);
     do
     {
@@ -5833,7 +5833,7 @@ LABEL_14:
       v6 = (int16_t *)LoadColonyGraphic_BBA8E(15);
       AddPictureToBitmap_12F7E6(0, 0, v6, v5);
       sub_12E1E0(0, 0, 0, 0);   /* wave 184: C0A45 xor eax, eax */
-      SetMouseList_123E6C((int)&unk_17CF0C, 1);
+      SetMouseList_123E6C(unk_17CF0C, 1);
       return;
     }
     v2 = dword_19F7C4;
@@ -5868,7 +5868,7 @@ int16_t PictureToMouseSimple_C0A5F(int16_t *a1)
   DrawPictureToBitmap_12F578(dword_19F7C4, (int)a1);
   ClearCursorImage_12E332(19);
   sub_12E1E0(0, 0, (int16_t *)dword_19F7C4, 19);
-  return SetMouseList_123E6C((int)unk_17CF0C, 1);
+  return SetMouseList_123E6C(unk_17CF0C, 1);
 }
 
 
@@ -5876,7 +5876,7 @@ int16_t PictureToMouseSimple_C0A5F(int16_t *a1)
 void CancelColonistPick_C0ABC()
 {
   ClearCursorImage_12E332(19);
-  SetMouseList_123E6C((int)unk_17CF0C, 1);
+  SetMouseList_123E6C(unk_17CF0C, 1);
   if ( word_182974 != -1 && (int16_t)FindPickedColonist_B9AD7(word_182974) != -1 )
     sub_1172D4();
 }
@@ -5889,7 +5889,7 @@ int ResetMouseCursor_C0AF4(void)
 {
   int r1;
 
-  r1 = SetMouseList_123E6C((int)(intptr_t)&defaultMouseList_17CF00, 1);
+  r1 = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_1172FC();
   return 0 /* eax after void sub_1172FC */;
 }

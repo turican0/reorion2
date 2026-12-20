@@ -1781,7 +1781,7 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
   sub_B7825();
   if ( byte_182AC9 )
     sub_BC30B((int16_t)curColony_19F7A8, 1);
-  SetMouseList_123E6C((int)unk_1828C0, 1);
+  SetMouseList_123E6C(unk_1828C0, 1);
   FadeOut_C5BB9();
   LoadColonyPalette_BF55A();
   SetPaletteDarkness_132C80(100);
@@ -1800,7 +1800,7 @@ int16_t ShowColonyAttacked_B7491(int a1, int a2, int a3, int a4)
   v7 = ClearPaletteChanged_131922(0, 255);
   TogglePagesWithAudio_1077D(v7, 0, 0, 0);
   FadeIn_C5C44();
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_124C08();
   sub_119441();
   sub_117174(5);

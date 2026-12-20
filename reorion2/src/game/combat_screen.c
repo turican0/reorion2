@@ -4430,7 +4430,7 @@ int SelectCombatUnit_33C05( int a1)
   CombatAnimationTick_2F4EE();
   v4 = CopyOffToBack_124DEC();
   TogglePagesWithAudio_1077D(v4, 0, 0, 0);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   for ( i = 0; i < 81; ++i )
   {
     v6 = 0;
@@ -5313,7 +5313,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
   SetPageOff_124D41();
   DrawCombatSliderDialog_34EC8();
   TogglePagesWithAudio_1077D(0, 0, 0, 0);
-  LOWORD(v13) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  LOWORD(v13) = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   while ( 1 )
   {
     v9 = (void *)GetInput_1171AB(0, v11, (int)v9, (int)v10);

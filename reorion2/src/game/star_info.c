@@ -3087,7 +3087,7 @@ int ShowTextBox_A62E0(int a1)
   int v3; // eax
 
   sub_7A795();
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   word_19D364 = helpListActive_1844D8;
   helpListActive_1844D8 = 0;
   GetAutoFunction_107AF(&dword_19D358);

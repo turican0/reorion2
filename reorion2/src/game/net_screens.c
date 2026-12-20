@@ -3181,9 +3181,9 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   int v12; // [esp+628h] [ebp-4h] BYREF
 
   LOBYTE(textBuffer_18FF78) = 0;
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   GetAutoFunction_107AF(&v12);
-  SetMouseList_123E6C((int)unk_17CF4A, 1);
+  SetMouseList_123E6C(unk_17CF4A, 1);
   LOWORD(v1) = ClearFields_11C2F0();
   sub_F42CA(0, 1, 255, a1);
   FadeOut_C5BB9();
@@ -3191,7 +3191,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   MarkPaletteChanged_1318D4(0, 255);
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_6FAD5();
   SetPageOff_124D41();
   v2 = LbxCacheLoad_127C27(aMultigmLbx, 0, lbxCachePool_193174);
@@ -3207,7 +3207,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   AssignAutoFunction_1191CA((int)DrawNetLoadGameScreen_F2082, 1);
   HIDWORD(v6) = 1;
   v5 = 0;
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_F009A();
   while ( 1 )
   {

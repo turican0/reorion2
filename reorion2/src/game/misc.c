@@ -312,7 +312,7 @@ int16_t SetFadeStart_C5B94( int result)
   fadeStart_18319C = result;
   result = (int16_t)result;   /* wave 185: the original reads only the low word */
   if ( !result )
-    return SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+    return SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   return result;
 }
 

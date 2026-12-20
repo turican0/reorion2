@@ -5214,7 +5214,7 @@ LABEL_43:
         v0 = 878;
         v1 = (int16_t *)dword_19287C;
 LABEL_69:
-        SetMouseList_123E6C((int)v1, v0);
+        SetMouseList_123E6C(v1, v0);
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x42DE1 je epilog funkce */
       }
       goto LABEL_18;
@@ -5773,7 +5773,7 @@ LABEL_36:
   ServiceAudioTick_FE8BE(v45, 0, 0, 0);
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
-  SetMouseList_123E6C((int)varA, 1);
+  SetMouseList_123E6C(varA, 1);
   sub_8A159();
   FadeOut_C5BB9();
   LoadPalette_1205E6(3, 0, 255);
@@ -6215,7 +6215,7 @@ LABEL_107:
   v130 = sub_4545B(v98, v95);   /* wave 184: 48A48 result */
   *(_DWORD *)((char *)&a7 + 2) = v130;
   AssignAutoFunction_1191CA((int)CombatAnimationTick_2F4EE, 1);
-  LOWORD(v131) = SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  LOWORD(v131) = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   if ( combatDefender_19988E == 8 )
   {
     LOWORD(v95) = 8;
@@ -6365,7 +6365,7 @@ LABEL_181:
     ClearFields_11C2F0();
     DeactivateAutoFunction_119281();
     DeactivateHelpList_1196F7();
-    SetMouseList_123E6C((int)varA, 1);
+    SetMouseList_123E6C(varA, 1);
     FadeOut_C5BB9();
     sub_1319E4(160, 95, 0, 0, 0, 0, 0, 0);
     SetAutoFunction_107BA((int *)varsA);

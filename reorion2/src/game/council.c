@@ -10,7 +10,7 @@ void CouncilScreen_15239(int16_t *a1)
   sub_1172FC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
-  SetMouseList_123E6C((int)unk_180CB0, 1);
+  SetMouseList_123E6C(unk_180CB0, 1);
   PlayMusic_24677(119, -1, 1);
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
@@ -392,7 +392,7 @@ void CouncilSession_156D4(int a1)
   sub_12D408(0);
   v25 = CopyOffToBack_124DEC();
   ServiceAudioTick_FE8BE((int)v25, 1, 0, (int16_t *)v13);
-  SetMouseList_123E6C((int)defaultMouseList_17CF00, 1);
+  SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   LOBYTE(v26) = DrawCouncilVotes_1695A();
   ServiceAudioTick_FE8BE(0, 1, 0, (int16_t *)v13);
   byte_19A0DA = -1;
