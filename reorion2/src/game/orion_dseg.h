@@ -3692,7 +3692,6 @@ void InitDataSegment(void);
 #define dword_1A7458 (*(int (*)[1])(dseg + 0x2F458))
 #define dword_1A745C (*(int (*)[22])(dseg + 0x2F45C))
 #define unk_1A8B34 (*(_UNKNOWN (*)[5760])(dseg + 0x30B34))
-#define dword_1AA1D0 (*(int *)(dseg + 0x321D0))
 #define word_1AA218 (*(int16_t *)(dseg + 0x32218))
 #define dword_1AA220 (*(int *)(dseg + 0x32220))
 #define dword_1AA228 (*(int *)(dseg + 0x32228))

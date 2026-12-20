@@ -1366,72 +1366,49 @@ char sub_D2AA9( int a1, int a2, int a3)
 
 
 //----- (000D2AEA) --------------------------------------------------------
-int sub_D2AEA(char *a1, int a2)
+int sub_D2AEA(type_colony *a1, type_player *a2)
 {
-  int v3; // edi
-  int v4; // ebx
-  type_player *v5; // eax
-  int v6; // edx
-  int v7; // [esp+0h] [ebp-2Ch]
-  int v8; // [esp+4h] [ebp-28h]
-  int v9; // [esp+8h] [ebp-24h]
-  int v10; // [esp+14h] [ebp-18h]
-  int v12; // [esp+1Ch] [ebp-10h]
-  int v13; // [esp+20h] [ebp-Ch]
-  int v15; // [esp+28h] [ebp-4h]
+  int k;
+  int owner;
+  int p;
+  int from;
+  int range;
+  int nearest;
+  uint16_t value;
 
-  v3 = 0;
-  if ( difficulty_199CB0 )
+  if ( !difficulty_199CB0 )
+    return 0;
+  owner = a1->owner;
+  if ( players_197F98[owner].techs[5] == 3 )
+    return 0;
+  range = players_197F98[owner].unknown804;
+  from = planets_1930D4[a1->planet].star;
+  p = (int)(a2 - players_197F98);
+  value = 0;
+  if ( owner == p )
   {
-    v4 = *a1;
-    v5 = &players_197F98[v4];
-    if ( v5->techs[5] != 3 )
+    for ( k = numStars_19999A - 1; k >= 0; --k )
     {
-      v10 = *(int16_t *)((uint8_t*)v5 + 804);
-      v7 = planets_1930D4[*((int16_t *)a1 + 1)].star;
-      if ( v4 == ((uint8_t*)a2 - (uint8_t*)players_197F98) / 3753 )
-      {
-        v15 = numStars_19999A;
-        v9 = numStars_19999A;
-        while ( v15 > 0 )
-        {
-          --v9;
-          --v15;
-          if ( stars_19306C[v9].spectralClass != 6 && sub_D2AA9(v15, v7, v10) )
-          {
-            if ( (~(1 << *a1) & stars_19306C[v9].hasColony) != 0 )
-              v6 = 120;
-            else
-              v6 = 80;
-            v3 = v6 / dword_1AA1F8[v9].unknown1[*a1][4] + (uint16_t)v3;
-          }
-        }
-      }
-      else
-      {
-        v8 = numStars_19999A;
-        v12 = numStars_19999A;
-        v13 = 10000;
-        while ( v8 > 0 )
-        {
-          --v12;
-          --v8;
-          if ( sub_D2AA9(v8, v7, v10) )
-          {
-            if ( (((int)stars_19306C[v12].hasColony >> (((uint8_t*)a2 - (uint8_t*)players_197F98) / 3753)) & 1) != 0 )
-            {
-              v3 = 100 / dword_1AA1F8[v12].unknown1[*a1][4] + (uint16_t)v3;
-              if ( dword_1AA1F8[v12].unknown1[*a1][4] < v13 )
-                v13 = dword_1AA1F8[v12].unknown1[*a1][4];
-            }
-          }
-        }
-        if ( (uint16_t)v3 )   /* D2C84 test di, di / 400 / var_C */
-          v3 = 400 / v13 + (uint16_t)v3;
-      }
+      if ( stars_19306C[k].spectralClass != 6 && sub_D2AA9(k, from, range) )
+        value += ((~(1 << owner) & stars_19306C[k].hasColony) != 0 ? 120 : 80) / dword_1AA1F8[k].unknown1[owner][4];
     }
   }
-  return (uint16_t)v3;   /* wave 183: D2C97 mov eax, edi (was dropped) */
+  else
+  {
+    nearest = 10000;
+    for ( k = numStars_19999A - 1; k >= 0; --k )
+    {
+      if ( sub_D2AA9(k, from, range) && ((stars_19306C[k].hasColony >> p) & 1) != 0 )
+      {
+        value += 100 / dword_1AA1F8[k].unknown1[owner][4];
+        if ( dword_1AA1F8[k].unknown1[owner][4] < nearest )
+          nearest = dword_1AA1F8[k].unknown1[owner][4];
+      }
+    }
+    if ( value )   /* D2C84 test di, di / 400 / var_C */
+      value += 400 / nearest;
+  }
+  return value;   /* wave 183: D2C97 mov eax, edi (was dropped) */
 }
 
 
@@ -1439,60 +1416,58 @@ int sub_D2AEA(char *a1, int a2)
 /* wave 183: rewritten from asm D2CAE-D3029 - Hex-Rays kept only the calls and
    dropped the whole value formula; the result (colony value for player a2,
    0..0xFFFF) fills off_183554 in sub_D302E and through it the AI star choice */
-int sub_D2CAE(int a1, int a2)
+int sub_D2CAE(type_colony *a1, type_player *a2)
 {
-  uint8_t *col = (uint8_t *)(intptr_t)a1;                                       /* esi */
-  uint8_t *pl = (uint8_t *)(intptr_t)a2;                                        /* var_24 */
-  int pidx = (int)(((uint8_t*)a2 - (uint8_t*)players_197F98) / 3753);             /* var_8 */
-  uint8_t *planet = (uint8_t*)planets_1930D4 + 17 * *(int16_t *)(col + 2);        /* edi */
-  int owner = dword_1AA1EC[((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361].unknown0;   /* bx */
-  uint8_t *opl = (uint8_t *)&players_197F98[owner];                          /* var_C */
+  int pidx = (int)(a2 - players_197F98);                                         /* var_8 */
+  type_planet *planet = &planets_1930D4[a1->planet];                              /* edi */
+  int owner = dword_1AA1EC[a1 - colonies_192B18].unknown0;                         /* bx */
+  type_player *opl = &players_197F98[owner];                                      /* var_C */
   int m1, m2, avg, gas, r1, r2, r3, v, w = 0, s;
   int8_t ah;
 
   m1 = (int16_t)sub_E0B4F((int16_t *)planet, owner);
   m2 = (int16_t)sub_E0B4F((int16_t *)planet, pidx);
   avg = (m1 + m2 + 1) / 2;                                                       /* var_10 */
-  gas = planet[8] == 5 || planet[8] == 6;                                        /* var_4 */
-  if ( col[6] )
-    return (uint16_t)sub_D2AEA((char *)col, a2);   /* D2D63, eax of sub_D2AEA */
-  r1 = (int16_t)sub_DE0C6((char *)col, pidx, owner, 0) / 2;                      /* var_18 */
-  r2 = (int16_t)sub_DED47((char *)col, pidx, owner, 0);                          /* var_14 */
-  r3 = (int16_t)sub_DFE77((char *)col, pidx, owner, 0);
+  gas = planet->climate == 5 || planet->climate == 6;                            /* var_4 */
+  if ( a1->isOutpost )
+    return (uint16_t)sub_D2AEA(a1, a2);   /* D2D63, eax of sub_D2AEA */
+  r1 = (int16_t)sub_DE0C6((char *)a1, pidx, owner, 0) / 2;                       /* var_18 */
+  r2 = (int16_t)sub_DED47((char *)a1, pidx, owner, 0);                           /* var_14 */
+  r3 = (int16_t)sub_DFE77((char *)a1, pidx, owner, 0);
   v = r2 + r3;
-  if ( opl[0x8B1] )
+  if ( opl->traits[18] )
     v *= 6;
-  else if ( opl[0x8B0] )
+  else if ( opl->traits[17] )
     v = (r3 + r1 + r2) * 4;
   else
     v = 3 * v + 6 * r1;
-  switch ( pl[0x8A0] )   /* var_28 stays as it was for other values (uninitialized in the original) */
+  switch ( a2->traits[1] )   /* var_28 stays as it was for other values (uninitialized in the original) */
   {
-    case 0:    w = col[10] * 90 + avg * 10; break;
-    case 50:   w = col[10] * 85 + avg * 15; break;
-    case 100:  w = col[10] * 80 + avg * 20; break;
-    case 0xCE: w = col[10] * 95 + avg * 5;  break;
+    case 0:    w = a1->population * 90 + avg * 10; break;
+    case 50:   w = a1->population * 85 + avg * 15; break;
+    case 100:  w = a1->population * 80 + avg * 20; break;
+    case 0xCE: w = a1->population * 95 + avg * 5;  break;
     default: break;
   }
   v *= w;
-  v = (avg + 100 - col[10]) * v / 100;
-  if ( !gas || !opl[0x8AB] )
+  v = (avg + 100 - a1->population) * v / 100;
+  if ( !gas || !opl->traits[12] )
   {
-    v = (100 - ((uint8_t *)&word_DD4BA)[planet[8]] / 4) * v / 100;
+    v = (100 - ((uint8_t *)&word_DD4BA)[planet->climate] / 4) * v / 100;
     if ( gas )
       v = 3 * v / 4;
   }
-  if ( (int16_t)(int8_t)col[0] != (int16_t)pidx || !col[0x14F] )
+  if ( (int16_t)a1->owner != (int16_t)pidx || !a1->buildings[25] )
   {
-    ah = pl[0x19A] == 3;
-    if ( planet[6] == 0 ? !opl[0x8A9] : planet[6] == 1 ? opl[0x8A9] != 0 : 0 )
+    ah = a2->techs[131] == 3;
+    if ( planet->gravity == 0 ? !opl->traits[10] : planet->gravity == 1 ? opl->traits[10] != 0 : 0 )
       v = (ah + 12) * v / 16;
-    else if ( planet[6] == 2 && !opl[0x8AA] )
+    else if ( planet->gravity == 2 && !opl->traits[11] )
       v = (ah + 6) * v / 12;
   }
-  if ( col[0x13F] )
+  if ( a1->buildings[9] )
   {
-    switch ( *(int8_t *)((uint8_t*)players_197F98 + 3753 * (int8_t)col[0] + 0x89F) / 2 )
+    switch ( (int8_t)players_197F98[a1->owner].traits[0] / 2 )
     {
       case 0: v = 3 * v / 2; break;
       case 1: v = 4 * v / 3; break;
@@ -1500,14 +1475,14 @@ int sub_D2CAE(int a1, int a2)
       default: break;
     }
   }
-  if ( planet[15] == 4 )
+  if ( planet->special == 4 )
     v += 1000;
-  else if ( planet[15] == 5 )
+  else if ( planet->special == 5 )
     v += 2000;
   v /= 64;
   if ( (uint8_t)difficulty_199CB0 >= 2u )
   {
-    s = (uint16_t)sub_D2AEA((char *)col, a2);
+    s = (uint16_t)sub_D2AEA(a1, a2);
     v += s / 8;
     if ( v < s )
       v = s;
@@ -1539,7 +1514,7 @@ void sub_D302E()
       if ( planet->colony == -1 )
         value = sub_D27A7(planet, &players_197F98[p]);
       else
-        value = (int16_t)sub_D2CAE((int)(intptr_t)&colonies_192B18[planet->colony], (int)(intptr_t)&players_197F98[p]);   /* wave 183: D30F9 mov edx, eax */
+        value = (int16_t)sub_D2CAE(&colonies_192B18[planet->colony], &players_197F98[p]);   /* wave 183: D30F9 mov edx, eax */
       off_183554[p][i] = value;
     }
   }
@@ -1668,93 +1643,63 @@ int sub_D3318(int16_t *a1, int16_t *a2)
 /* wave 184: rewritten from asm - returns ebx (D3568, the caller keeps it, D4E64);
    a2 = the caller's edx (2 * word_1AA218): idiv at D34A3 has no cdq, edx:eax is
    divided with edx = (a2 & ~0xFF) | [a1+22] (D3443 mov dl), then the remainder. */
-int sub_D33D1(int a1, int a2)
+int sub_D33D1(type_ship *a1, int a2)
 {
-  int16_t v2; // cx
-  int v3; // ebx
-  uint8_t *v4; // eax
-  uint8_t v5; // dl
-  int v6; // eax
-  uint8_t v7; // dl
-  int v8; // eax
-  uint8_t v9; // dl
-  int16_t v10; // ax
-  int v11; // edi
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int16_t v15; // [esp+4h] [ebp-Ch]
-  uint8_t v16; // [esp+8h] [ebp-8h]
-  uint8_t v17; // [esp+Ch] [ebp-4h]
-  int64_t v18; // edx:eax
+  int16_t owner;
+  int16_t k;
+  int16_t weapon;
+  int value;
+  int item;
+  int result;
+  uint8_t bestBeam;
+  uint8_t bestOther;
+  type_ai_player_tech *rec;
+  int64_t dividend; // edx:eax
 
-  v2 = *(char *)(a1 + 99);
-  v3 = 0;
-  if ( *(char *)(a1 + 93) == v2 )
+  owner = a1->owner;
+  value = 0;
+  if ( (int8_t)a1->design.builder != owner )
+    return 0;
+  /* how far the design is behind the player's best technology */
+  rec = &dword_1AA1D0[owner];
+  if ( a1->design.shield < rec->unknown0 )
+    value = 10 * (rec->unknown0 - a1->design.shield);
+  if ( a1->design.computer < rec->unknown4 )
+    value += 7 * (rec->unknown4 - a1->design.computer);
+  if ( a1->design.armor < rec->unknown2 )
+    value += 5 * (rec->unknown2 - a1->design.armor);
+  a2 = (a2 & ~0xFF) | a1->design.armor;   /* D3443 mov dl, [esi+16h] */
+  bestBeam = 0;
+  bestOther = 0;
+  for ( k = 7; k >= 0; --k )
   {
-    v4 = (uint8_t *)(dword_1AA1D0 + 21 * *(char *)(a1 + 99));
-    v5 = *(_BYTE *)(a1 + 18);
-    if ( v5 < *v4 )
-      v3 = 10 * (*v4 - v5);
-    v6 = dword_1AA1D0 + 21 * v2;
-    v7 = *(_BYTE *)(a1 + 21);
-    if ( v7 < *(_BYTE *)(v6 + 4) )
-      v3 += 7 * (*(uint8_t *)(v6 + 4) - v7);
-    v8 = dword_1AA1D0 + 21 * v2;
-    v9 = *(_BYTE *)(a1 + 22);
-    if ( v9 < *(_BYTE *)(v8 + 2) )
-      v3 += 5 * (*(uint8_t *)(v8 + 2) - v9);
-    a2 = (a2 & ~0xFF) | v9;   /* D3443 mov dl, [esi+16h] */
-    v16 = 0;
-    v17 = 0;
-    v15 = 8;
-    do
+    weapon = a1->design.weapons[k].type;
+    if ( !weapon )
+      continue;
+    item = 14 * weapon;
+    /* D34A3 idiv dword 100 without cdq: edx:eax */
+    dividend = ((int64_t)a2 << 32) | (uint32_t)*(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * word_17F80D[item]));
+    result = (int)(dividend / 100);
+    a2 = (int)(dividend % 100);
+    BYTE1(result) = byte_17F80F[item * 2];
+    if ( BYTE1(result) )
     {
-      v10 = *(_WORD *)(a1 + 8 * --v15 + 28);
-      if ( v10 )
-      {
-        v11 = 14 * v10;
-        /* D34A3 idiv dword 100 without cdq: edx:eax */
-        v18 = ((int64_t)a2 << 32) | (uint32_t)*(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * word_17F80D[v11]));
-        v12 = (int)(v18 / 100);
-        a2 = (int)(v18 % 100);
-        BYTE1(v12) = byte_17F80F[v11 * 2];
-        if ( BYTE1(v12) )
-        {
-          if ( BYTE1(v12) <= 2u && (uint8_t)v12 > v17 )
-            v17 = v12;
-        }
-        else if ( (uint8_t)v12 > v16 )
-        {
-          v16 = v12;
-        }
-      }
+      if ( BYTE1(result) <= 2u && (uint8_t)result > bestOther )
+        bestOther = result;
     }
-    while ( v15 > 0 );
-    if ( v16 )
+    else if ( (uint8_t)result > bestBeam )
     {
-      v13 = dword_1AA1D0 + 21 * v2;
-      if ( v16 < *(_BYTE *)(v13 + 12) )
-        v3 += 8 * (*(uint8_t *)(v13 + 12) - v16);
-    }
-    if ( v17 )
-    {
-      v14 = dword_1AA1D0 + 21 * v2;
-      if ( v17 < *(_BYTE *)(v14 + 14) )
-        v3 += 6 * (*(uint8_t *)(v14 + 14) - v17);
-    }
-    if ( v3 )
-    {
-      /* D3559 repe cmpsb: same as the player's design -> 0 */
-      if ( *(_BYTE *)(a1 + 16) < 5u
-        && !memcmp(
-              (char *)a1,
-              (char *)((uint8_t *)&players_197F98[v2] + 806 + 99 * *(uint8_t *)(a1 + 16)),
-              99) )
-        v3 = 0;
+      bestBeam = result;
     }
   }
-  return v3;
+  if ( bestBeam && bestBeam < rec->unknown12 )
+    value += 8 * (rec->unknown12 - bestBeam);
+  if ( bestOther && bestOther < rec->unknown14 )
+    value += 6 * (rec->unknown14 - bestOther);
+  /* D3559 repe cmpsb: same as the player's design -> 0 */
+  if ( value && a1->design.size < 5u && !memcmp(a1, &players_197F98[owner].blueprints[a1->design.size], 99) )
+    value = 0;
+  return value;
 }
 
 
@@ -2084,7 +2029,7 @@ void sub_D3D34(int a1, int a2)
   dword_1AA1D4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
   off_183554 = (uint16_t (*)[360])&unk_1A8B34;
   dword_1AA1C8 = (int16_t (*)[73])AllocateNextBlock_110D3C(mainPool_192ED4, 1168);
-  dword_1AA1D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 168);
+  dword_1AA1D0 = (type_ai_player_tech *)AllocateNextBlock_110D3C(mainPool_192ED4, 168);
   dword_1AA1C4 = (type_ai_ship_list *)AllocateNextBlock_110D3C(mainPool_192ED4, 24016);
   dword_1AA1CC = (uint32_t *)AllocateNextBlock_110D3C(mainPool_192ED4, 2000);
   memset(dword_1AA204, 0, 464);
@@ -2420,7 +2365,7 @@ void sub_D3D34(int a1, int a2)
     if ( !ship->status )
     {
       ServiceAudioTick_FE8BE(0, 0, 0, 0);
-      dword_1AA1CC[s] = sub_D33D1((int)(intptr_t)ship, value);
+      dword_1AA1CC[s] = sub_D33D1(ship, value);
       list = &dword_1AA1C4[ship->owner];
       list->unknown2[list->unknown0].unknown2 = dword_1AA1CC[s];
       if ( list->unknown2[list->unknown0].unknown2 )
@@ -4379,60 +4324,31 @@ int16_t sub_D7B48(_WORD *a1, int a2, int a3, int a4)
 //----- (000D7C04) --------------------------------------------------------
 _DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3)
 {
-  uint8_t* v4; // ebx
-  int16_t v5; // ax
-  int16_t v6; // ax
-  int v7; // esi
-  _DWORD *v8; // esi
-  int v9; // eax
-  int v10; // ebx
-  int v11; // esi
-  _DWORD *result; // eax
-  int16_t v13; // [esp+0h] [ebp-10h]
-  char v14; // [esp+Ch] [ebp-4h]
+  int16_t s;
+  int16_t k;
+  int16_t star;
+  type_ship *ship;
+  uint16_t (*firepower)[8];
 
-  v13 = a1;   /* wave 181: v13 saved by the prologue (push eax) */
+  star = a1;   /* wave 181: v13 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v14 = stars_19306C[a1].inNebula;
+  firepower = stars_19306C[a1].inNebula ? dword_1AA1F4 : dword_1AA1DC;
+  /* a2[n]: enemy firepower arriving at the star in n turns, a3[n]: within n turns */
   memset(a2, 0, 40);
-  v4 = 129 * numShips_199994 + (uint8_t*)ships_197F9C;
-  while ( v4 > (uint8_t*)ships_197F9C )
+  for ( s = numShips_199994 - 1; s >= 0; --s )
   {
-    v5 = *(char *)(v4 - 30);
-    v4 -= 129;
-    if ( v5 != word_1AA24C && *(char *)(v4 + 100) < 3 )
-    {
-      v6 = *(_WORD *)(v4 + 101);
-      if ( v6 == v13 )
-      {
-        if ( v14 )
-          v7 = ((int)(intptr_t)dword_1AA1F4);
-        else
-          v7 = ((int)(intptr_t)dword_1AA1DC);
-        *a2 += *(uint16_t *)(16 * ((int)(v4 - (uint8_t*)ships_197F9C) / 129) + v7 + 2 * word_1AA24C);
-      }
-      else if ( (v6 == v13 + 500 || v6 == v13 + 1000) && *(_BYTE *)(v4 + 109) < 0xAu )
-      {
-        if ( v14 )
-          v9 = ((int)(intptr_t)dword_1AA1F4);
-        else
-          v9 = ((int)(intptr_t)dword_1AA1DC);
-        v8 = &a2[*(uint8_t *)(v4 + 109)];
-        *v8 += *(uint16_t *)(16 * ((int)(v4 - (uint8_t*)ships_197F9C) / 129) + v9 + 2 * word_1AA24C);
-      }
-    }
+    ship = &ships_197F9C[s];
+    if ( ship->owner == word_1AA24C || (int8_t)ship->status >= 3 )
+      continue;
+    if ( ship->star == star )
+      *a2 += firepower[s][word_1AA24C];
+    else if ( (ship->star == star + 500 || ship->star == star + 1000) && ship->eta < 0xAu )
+      a2[ship->eta] += firepower[s][word_1AA24C];
   }
-  v10 = 1;
   *a3 = *a2;
-  do
-  {
-    v11 = (int16_t)v10;
-    result = &a3[v11];
-    ++v10;
-    a3[v11] = a2[v11] + a3[v11 - 1];
-  }
-  while ( (int16_t)v10 < 10 );
-  return result;
+  for ( k = 1; k < 10; ++k )
+    a3[k] = a2[k] + a3[k - 1];
+  return &a3[9];
 }
 
 
@@ -4442,7 +4358,6 @@ int sub_D7D53( int a1, int a2)
   int v3; // eax
   unsigned int v4; // ebx
   int v5; // edx
-  int v6; // ecx
   unsigned int v7; // ecx
   int v8; // ecx
   unsigned int v9; // ecx
@@ -4450,7 +4365,6 @@ int sub_D7D53( int a1, int a2)
   unsigned int v11; // [esp+10h] [ebp-18h]
   int v12; // [esp+14h] [ebp-14h]
   int v13; // [esp+18h] [ebp-10h]
-  int v14; // [esp+1Ch] [ebp-Ch]
   char v16; // [esp+24h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 182: movsx si */
@@ -4463,28 +4377,24 @@ int sub_D7D53( int a1, int a2)
   v5 = 0;
   v13 = numPlayers_199998;
   v10 = 0;
-  v14 = 2 * numPlayers_199998;
   while ( v3 > 0 )
   {
     --v13;
     --v3;
-    v14 -= 2;
     if ( v3 != word_1AA24C )
     {
       if ( (((int)dword_1AA200[a2] >> v3) & 1) != 0
         && ((((int)dword_1AA214[a2] >> v3) & 1) != 0 || players_197F98[v13].objective == 100) )
       {
-        v6 = v16 ? ((int)(intptr_t)dword_1AA1F4) : ((int)(intptr_t)dword_1AA1DC);
         ++v5;
-        v7 = *(uint16_t *)(v14 + 16 * a1 + v6);
+        v7 = (v16 ? dword_1AA1F4 : dword_1AA1DC)[a1][v3];
         v12 += v7;
         if ( v7 < v4 )
           v4 = v7;
       }
       if ( dword_1AA204[word_1AA24C].unknown14[v3] )
       {
-        v8 = v16 ? ((int)(intptr_t)dword_1AA1F4) : ((int)(intptr_t)dword_1AA1DC);
-        v9 = *(uint16_t *)(v14 + 16 * a1 + v8);
+        v9 = (v16 ? dword_1AA1F4 : dword_1AA1DC)[a1][v3];
         v10 += v9;
         if ( v9 < v11 )
           v11 = v9;
@@ -4517,12 +4427,9 @@ int sub_D7F34(int a1, unsigned int a2, int a3)
   int16_t v3; // di
   int v4; // esi
   int v5; // ebx
-  int v6; // eax
-  int v7; // edx
   int v8; // edx
   int i; // ebx
   uint16_t v10; // ax
-  int v12; // [esp+0h] [ebp-10h]
   char v14; // [esp+Ch] [ebp-4h]
 
   v3 = a1;
@@ -4531,16 +4438,12 @@ int sub_D7F34(int a1, unsigned int a2, int a3)
   if ( (_BYTE)a2 )
   {
     v5 = numPlayers_199998;
-    v12 = 16 * a1;
-    v6 = 2 * numPlayers_199998;
     while ( v5 > 0 )
     {
       --v5;
-      v6 -= 2;
       if ( (((int)a2 >> v5) & 1) != 0 )
       {
-        v7 = v14 ? ((int)(intptr_t)dword_1AA1F4) : ((int)(intptr_t)dword_1AA1DC);
-        v8 = *(uint16_t *)(v12 + v7 + v6);
+        v8 = (v14 ? dword_1AA1F4 : dword_1AA1DC)[a1][v5];
         if ( v8 < (int16_t)v4 )
           v4 = v8;
       }
@@ -7895,7 +7798,7 @@ void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6)
 {
   *a4 = -1;
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( ((int)(intptr_t)dword_1AA1C8) && (players_197F98[a1].traits[29] || !IsEvent9Active_233FA()) )
+  if ( dword_1AA1C8 && (players_197F98[a1].traits[29] || !IsEvent9Active_233FA()) )
     sub_DBB9F(a1, a2, a3, (int8_t)players_197F98[a1].unknown1420[18], a4, a5, a6);
 }
 

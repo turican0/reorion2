@@ -1408,6 +1408,7 @@ uint32_t (*dword_1AA1F0)[8][8][10];   /* AI scratch buffer, was an int dseg slot
 uint16_t (*dword_1AA1F4)[8];   /* AI scratch buffer, was an int dseg slot */
 type_ai_star_info *dword_1AA1F8;   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1FC)[4];   /* AI scratch buffer, was an int dseg slot */
+type_ai_player_tech *dword_1AA1D0;   /* AI scratch buffer, was an int dseg slot */
 uint8_t *dword_1AA200;   /* AI scratch buffer, was an int dseg slot */
 uint32_t (*dword_1AA208)[8][8][10];   /* AI scratch buffer, was an int dseg slot */
 uint8_t (*dword_1AA20C)[8];   /* AI scratch buffer, was an int dseg slot */

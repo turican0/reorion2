@@ -1142,6 +1142,30 @@ typedef struct type_text_frame {     // the locals of PrintWrappedTextAlt_103D53
     type_text_fmt fmt;               // +1276 (v19..v38)
 } type_text_frame;                   // 1367 B
 
+/* dword_1AA1D0[player]: best technology levels and how far behind the others (sub_DC47C) */
+typedef struct {
+    uint8_t unknown0;                // +0
+    uint8_t unknown1;                // +1
+    uint8_t unknown2;                // +2
+    uint8_t unknown3;                // +3
+    uint8_t unknown4;                // +4
+    uint8_t unknown5;                // +5
+    uint8_t unknown6;                // +6
+    uint8_t unknown7;                // +7
+    uint8_t unknown8;                // +8
+    uint8_t unknown9;                // +9
+    uint8_t unknown10;               // +10
+    uint8_t unknown11;               // +11
+    uint8_t unknown12;               // +12
+    uint8_t unknown13;               // +13
+    uint8_t unknown14;               // +14
+    uint8_t unknown15;               // +15
+    uint8_t unknown16;               // +16
+    uint16_t unknown17;              // +17
+    uint8_t unknown19;               // +19
+    uint8_t unknown20;               // +20
+} type_ai_player_tech;              // 21 B
+
 /* dword_1AA1B8[from][to][player]: AI route between two stars (sub_D3576) */
 typedef struct {
     uint8_t unknown0;                // +0 turns, through stars in range
@@ -1198,6 +1222,7 @@ typedef char type_rec_1A11AC_size_check[(sizeof(type_rec_1A11AC) == 45) ? 1 : -1
 typedef char type_rec_192844_size_check[(sizeof(type_rec_192844) == 33) ? 1 : -1];
 typedef char type_rec_19C5A0_size_check[(sizeof(type_rec_19C5A0) == 28) ? 1 : -1];
 typedef char type_rec_1AA1EC_size_check[(sizeof(type_rec_1AA1EC) == 7) ? 1 : -1];
+typedef char type_ai_player_tech_size_check[(sizeof(type_ai_player_tech) == 21) ? 1 : -1];
 typedef char type_ai_route_size_check[(sizeof(type_ai_route) == 4) ? 1 : -1];
 typedef char type_ai_ship_route_size_check[(sizeof(type_ai_ship_route) == 2) ? 1 : -1];
 typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];

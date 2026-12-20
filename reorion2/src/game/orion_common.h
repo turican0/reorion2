@@ -5245,16 +5245,16 @@ int16_t sub_D2A08(type_colony *a1);   /* vlna 105: skutecny prototyp (ukazatelov
 // plna signatura: char sub_D2AA9( int a1, int a2, int a3);
 extern char sub_D2AA9();
 // plna signatura: void sub_D2AEA(char *a1, int a2);
-int sub_D2AEA(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_D2AEA(type_colony *a1, type_player *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D2CAE(int a1, int a2);
-extern int sub_D2CAE();
+int sub_D2CAE(type_colony *a1, type_player *a2);
 // plna signatura: void sub_D302E();
 extern void sub_D302E();
 // plna signatura: void sub_D3125();
 extern void sub_D3125();
 // plna signatura: int sub_D3318(int16_t *a1, int16_t *a2);
 int sub_D3318(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_D33D1(int a1, int a2);   /* wave 184: returns ebx, a2 = caller's edx */
+int sub_D33D1(type_ship *a1, int a2);   /* wave 184: returns ebx, a2 = caller's edx */
 // plna signatura: int sub_D356F(int a1, int a2);
 extern int sub_D356F();
 // plna signatura: int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5);
@@ -5430,7 +5430,7 @@ extern int sub_DC416();
 // plna signatura: int sub_DC449(int a1);
 extern int sub_DC449();
 // plna signatura: int sub_DC47C(int a1);
-extern int sub_DC47C();
+void sub_DC47C(type_ai_player_tech *a1);
 // plna signatura: void sub_DCA69();
 extern void sub_DCA69();
 // plna signatura: int sub_DCAEE( int a1);
@@ -15683,6 +15683,7 @@ extern uint32_t (*dword_1AA1F0)[8][8][10];
 extern uint16_t (*dword_1AA1F4)[8];
 extern type_ai_star_info *dword_1AA1F8;
 extern uint16_t (*dword_1AA1FC)[4];
+extern type_ai_player_tech *dword_1AA1D0;
 extern uint8_t *dword_1AA200;
 extern uint32_t (*dword_1AA208)[8][8][10];
 extern uint8_t (*dword_1AA20C)[8];
