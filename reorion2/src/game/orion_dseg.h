@@ -2933,6 +2933,7 @@ void InitDataSegment(void);
 #define dword_19AA70 (*(int *)(dseg + 0x22A70))
 #define unk_19AA74 (*(_UNKNOWN (*)[300])(dseg + 0x22A74))
 #define dword_19ABA0 (*(int *)(dseg + 0x22BA0))
+#define randomEvents_19ABA4 (*(type_random_event (*)[36])(dseg + 0x22BA4))
 #define randomEventPlayer_19ABA4 (*(char (*)[1])(dseg + 0x22BA4))
 #define randomEventStatus_19ABA5 (*(char (*)[1])(dseg + 0x22BA5))
 #define byte_19ABA6 (*(char (*)[1])(dseg + 0x22BA6))

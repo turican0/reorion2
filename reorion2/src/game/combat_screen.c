@@ -2103,7 +2103,7 @@ LABEL_38:
       }
       else
       {
-        sub_AD580(vars6, (int16_t)vars2);
+        sub_AD580(vars6, (int16_t)vars2, (int16_t)var2);   /* 30600 movsx ebx, cx */
       }
     }
   }

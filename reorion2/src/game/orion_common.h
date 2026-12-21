@@ -4029,8 +4029,7 @@ _BYTE *sub_ACE08( int a1, int a2, int a3);   /* vlna 105: skutecny prototyp (uka
 extern int sub_ACF83();
 // plna signatura: void sub_AD3CA( int a1, int a2);
 extern void sub_AD3CA();
-// plna signatura: void sub_AD580( int a1, int a2);
-extern void sub_AD580();
+void sub_AD580(int a1, int a2, int a3);
 void sub_AD7F5(int a1, int a2, int a3);   /* wave 184 */
 // plna signatura: _BOOL1 sub_AD98A( int a1, int a2, int a3);
 extern _BOOL1 sub_AD98A();

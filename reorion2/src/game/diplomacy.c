@@ -5760,14 +5760,14 @@ int sub_201A4()
   dword_19ACE8 = stardate_192FD8;
   do
   {
-    result = 9 * (int16_t)v0;
-    randomEventPlayer_19ABA4[result] = -1;
-    randomEventStatus_19ABA5[result] = 0;
-    byte_19ABA6[result] = 0;
-    *(int16_t *)((char *)&randomEventTarget_19ABA7 + result) = -1;
-    *(int16_t *)((char *)&word_19ABA9 + result) = -1;
+    result = (int16_t)v0;
+    randomEvents_19ABA4[result].player = -1;
+    randomEvents_19ABA4[result].status = 0;
+    randomEvents_19ABA4[result].unknown2 = 0;
+    randomEvents_19ABA4[result].target = -1;
+    randomEvents_19ABA4[result].unknown5 = -1;
     ++v0;
-    *(int16_t *)((char *)&word_19ABAB + result) = -1;
+    randomEvents_19ABA4[result].unknown7 = -1;
   }
   while ( (int16_t)v0 < 36 );
   return result;
@@ -5785,7 +5785,7 @@ int sub_201F9()
   {
     v1 = 0;
     for ( result = 0; (int16_t)result < 36 && !v1; ++result )
-      v1 = randomEventStatus_19ABA5[9 * (int16_t)result] == 0;
+      v1 = randomEvents_19ABA4[(int16_t)result].status == 0;
     if ( !v1 )
       return sub_201A4();
   }
@@ -5802,7 +5802,7 @@ int sub_2023F()
   v0 = 0;
   for ( i = 0; i < 36 && !(_WORD)v0; ++i )
   {
-    if ( randomEventStatus_19ABA5[9 * i] == 4 || randomEventStatus_19ABA5[9 * i] == 6 || randomEventStatus_19ABA5[9 * i] == 5 )
+    if ( randomEvents_19ABA4[i].status == 4 || randomEvents_19ABA4[i].status == 6 || randomEvents_19ABA4[i].status == 5 )
       v0 = 1;
   }
   return v0;
@@ -5818,7 +5818,7 @@ int sub_2027E(int a1)
   v1 = 0;
   do
   {
-    if ( randomEventStatus_19ABA5[9 * (int16_t)v1] == 4 || randomEventStatus_19ABA5[9 * (int16_t)v1] == 6 || randomEventStatus_19ABA5[9 * (int16_t)v1] == 5 )
+    if ( randomEvents_19ABA4[(int16_t)v1].status == 4 || randomEvents_19ABA4[(int16_t)v1].status == 6 || randomEvents_19ABA4[(int16_t)v1].status == 5 )
       ShowEventMessage_21371((int16_t)v1, a1);
     ++v1;
   }

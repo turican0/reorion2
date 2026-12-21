@@ -153,6 +153,15 @@ typedef struct {
 } type_leader;               // 59 B
 
 typedef struct {
+    int8_t player;           // +0
+    int8_t status;           // +1
+    int8_t unknown2;         // +2
+    int16_t target;          // +3
+    int16_t unknown5;        // +5
+    int16_t unknown7;        // +7
+} type_random_event;         // 9 B (36 at 0x19ABA4, saved)
+
+typedef struct {
     char name[15];                   // +0
     uint16_t x;                      // +15
     uint16_t y;                      // +17
@@ -1205,6 +1214,7 @@ typedef char type_ship_design_size_check[(sizeof(type_ship_design) == 99) ? 1 : 
 typedef char type_colony_size_check[(sizeof(type_colony) == 361) ? 1 : -1];
 typedef char type_planet_size_check[(sizeof(type_planet) == 17) ? 1 : -1];
 typedef char type_leader_size_check[(sizeof(type_leader) == 59) ? 1 : -1];
+typedef char type_random_event_size_check[(sizeof(type_random_event) == 9) ? 1 : -1];
 typedef char type_star_size_check[(sizeof(type_star) == 113) ? 1 : -1];
 typedef char type_ship_size_check[(sizeof(type_ship) == 129) ? 1 : -1];
 typedef char type_player_size_check[(sizeof(type_player) == 3753) ? 1 : -1];

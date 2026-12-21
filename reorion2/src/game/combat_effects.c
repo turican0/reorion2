@@ -4180,6 +4180,7 @@ void sub_3DBD1( int a1, int a2, int a3, int a4)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v22 = a2;
+  v23 = a3;   /* 3DBDC mov [ebp-1Ch], ebx */
   v26 = a4;
   v5 = combatMissiles_192B14[a1].unknown15;
   v6 = (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2;

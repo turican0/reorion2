@@ -5149,7 +5149,6 @@ void sub_982B6(int a1, int a2, int a3, _WORD *a4)
   _WORD v7[212]; // [esp+0h] [ebp-1B8h] BYREF
   int v8; // [esp+1A8h] [ebp-10h]
   int v9; // [esp+1ACh] [ebp-Ch]
-  int v10; // [esp+1B0h] [ebp-8h]
   int v11; // [esp+1B4h] [ebp-4h] BYREF
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
@@ -5166,7 +5165,7 @@ void sub_982B6(int a1, int a2, int a3, _WORD *a4)
     v8 = (int16_t)v7[v6];
     v9 = 3753 * (int16_t)a1;
     GivePlayerTech_E4204((type_player *)(v9 + (uint8_t*)players_197F98), v8, a1);
-    *(_WORD *)(v10 + 2 * (int16_t)(*a4)++) = v8;
+    *(_WORD *)(intptr_t)(a3 + 2 * (int16_t)(*a4)++) = v8;
     --v11;
     --v5;
     v7[v6] = v7[(int16_t)v11];

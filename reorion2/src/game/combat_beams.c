@@ -1415,7 +1415,6 @@ void sub_A999F(int a1, int a2, int a3, int a4, int a5)
   int v13; // [esp+0h] [ebp-14h]
   int v14; // [esp+8h] [ebp-Ch] BYREF
   int v15; // [esp+Ch] [ebp-8h]
-  int v16; // [esp+10h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -1444,7 +1443,7 @@ void sub_A999F(int a1, int a2, int a3, int a4, int a5)
   SetWindow_128AB6(0, 0, 639, 350);
   EnableClipping_12B634();
   sub_A9618((int16_t *)&v14);
-  sub_A9AED(v13, v10, v16, 0, 0, v15, v14);
+  sub_A9AED(v13, v10, a3, 0, 0, v15, v14);
   DisableClipping_12B65C();
   ResetWindow_128BE7();
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA9AA7 je epilog funkce */
@@ -4084,7 +4083,7 @@ void sub_AD3CA( int a1, int a2)
 
 
 //----- (000AD580) --------------------------------------------------------
-void sub_AD580( int a1, int a2)
+void sub_AD580(int a1, int a2, int a3)
 {
   int v3; // eax
   int16_t *v4; // ecx
@@ -4107,7 +4106,6 @@ void sub_AD580( int a1, int a2)
   int v21; // [esp+0h] [ebp-10h] BYREF
   int v22; // [esp+4h] [ebp-Ch] BYREF
   int v23; // [esp+8h] [ebp-8h]
-  int v24; // [esp+Ch] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v23 = a2;
@@ -4116,7 +4114,7 @@ void sub_AD580( int a1, int a2)
   v4 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v3);
   GetCombatUnitSize_49ED1(a1, &v22, &v21);
   v22 += v23;
-  v21 += v24;
+  v21 += a3;
   v5 = &combatUnits_192864[a1];
   v6 = v5->unknown35 % 4;
   if ( v5->unknown35 == 4 || v5->unknown35 == 12 )

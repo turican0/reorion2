@@ -7635,10 +7635,7 @@ void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *
   int64_t v9; // [esp+58h] [ebp-288h]
   int64_t v10; // [esp+60h] [ebp-280h]
   int64_t v11; // [esp+68h] [ebp-278h]
-  _WORD v12[2]; // [esp+2D0h] [ebp-10h] BYREF
-  int16_t v13; // [esp+2D4h] [ebp-Ch]
-  int16_t v14; // [esp+2D6h] [ebp-Ah]
-  int16_t v15; // [esp+2D8h] [ebp-8h]
+  int16_t v12[5]; // [esp+2D0h] [ebp-10h] BYREF - sub_D94B3 fills [2..4]
   int v16; // [esp+2DCh] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
@@ -7647,17 +7644,17 @@ void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *
   if ( dword_1AA1C8[a1][a4] != -1 && (uint8_t)difficulty_199CB0 > 1u )
   {
     v12[0] = a2;
-    v13 = -1;
+    v12[2] = -1;
     v12[1] = a3;
     dword_1AA240 = (int)v7;
     dword_1AA248 = &players_197F98[v16];
     word_1AA24C = a1;
     sub_D94B3((int16_t)a4, (int)(intptr_t)v12, 1, 2);   /* wave 184: DBC24 - eax, edx, ebx, ecx only */
-    if ( v13 != -1 )
+    if ( v12[2] != -1 )
     {
-      *a5 = v13;
-      *a6 = v14;
-      *a7 = v15;
+      *a5 = v12[2];
+      *a6 = v12[3];
+      *a7 = v12[4];
     }
     dword_1AA240 = 0;
   }

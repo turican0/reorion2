@@ -1010,7 +1010,6 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   int v45; // [esp+0h] [ebp-Eh]
   int16_t *v46; // [esp+0h] [ebp-Eh]
   char v47[128]; // [esp+4h] [ebp-Ah] BYREF - 98 B in the frame, but LoadKenText_58F1E writes up to 120 (into v48 there)
-  _BYTE v48[6]; // [esp+66h] [ebp+58h]
   int16_t *v48ptr;   /* vlna 75: puvodne *(int16_t **)&v48[2] */
   char *v49; // [esp+6Ch] [ebp+5Eh]
   int v50; // [esp+70h] [ebp+62h]
@@ -1208,8 +1207,8 @@ LABEL_19:
             SetPageOff_124D41();
             DrawCustomRaceScreen_596A5();
             TogglePagesWithAudio_1077D(0, (int)v47, 80, v14);
-            word_19B6A6 = *(_WORD *)v48;
-            sub_59053(*(int *)v48, (int)v47, 80);
+            word_19B6A6 = *(_WORD *)&v47[98];   /* saved word_19B694[9] */
+            sub_59053(*(int *)&v47[98], (int)v47, 80);
           }
         }
         ++v22;
