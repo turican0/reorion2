@@ -539,12 +539,12 @@ char MovePickedColonists_B9E94( int a1, int a2)
   _BYTE v59[52]; // [esp+3F0h] [ebp+2h] BYREF
   char v60[20]; // [esp+424h] [ebp+36h] BYREF
   char v61[20]; // [esp+438h] [ebp+4Ah] BYREF
-  _BYTE v62[9]; // [esp+44Ch] [ebp+5Eh] BYREF
-  char v63; // [esp+455h] [ebp+67h]
-  char v64; // [esp+456h] [ebp+68h]
-  char v65; // [esp+457h] [ebp+69h]
-  uint8_t v66; // [esp+459h] [ebp+6Bh]
-  char v67; // [esp+45Ah] [ebp+6Ch]
+  _BYTE v62[15]; // [esp+44Ch] [ebp+5Eh] BYREF - sub_FEE4C fills 15 bytes (memset 15)
+#define v63 (*(char *)&v62[9])
+#define v64 (*(char *)&v62[10])
+#define v65 (*(char *)&v62[11])
+#define v66 (*(uint8_t *)&v62[13])
+#define v67 (*(char *)&v62[14])
   int v68; // [esp+45Ch] [ebp+6Eh]
   int v69; // [esp+460h] [ebp+72h]
   int v70; // [esp+464h] [ebp+76h]
@@ -808,6 +808,11 @@ LABEL_72:
     word_182974 = -1;
   }
   return v3;
+#undef v63
+#undef v64
+#undef v65
+#undef v66
+#undef v67
 }
 
 

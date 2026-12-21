@@ -1985,9 +1985,9 @@ LABEL_2:
   byte_19C31A = 0;
   dword_19C2CC = 1;
   ++byte_19C318;
-  ServiceAudioTick_FE8BE(v30, (int)v28, 6120, v26);
-  ServiceAudioTick_FE8BE(v31, (int)v28, 6120, v26);
-  ServiceAudioTick_FE8BE(v32, (int)v28, 6120, v26);
+  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
+  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
+  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
   word_19996E = 37;
   word_199954 = 37;
   word_19C2F2 = 0;
@@ -1999,7 +1999,7 @@ LABEL_2:
   ServiceAudioTick_FE8BE(dword_19C2C0, 3316, v34, v26);
   dword_19C2BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3316);
   ServiceAudioTick_FE8BE(dword_19C2BC, 3316, v34, v26);
-  ServiceAudioTick_FE8BE(v35, 3316, v34, v26);
+  ServiceAudioTick_FE8BE(0, 3316, v34, v26);
   if ( word_1999E0 )
   {
     dword_19C2CC = (uint16_t)word_1999E0;

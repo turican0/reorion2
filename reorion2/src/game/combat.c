@@ -5967,9 +5967,9 @@ LABEL_107:
     v32 = 1;
   ServiceAudioTick_FE8BE(v79, 0, 0, 0);
   sub_49F99(combatAttacker_1998AC);   /* 4855E movsx eax, word_1918AC */
-  ServiceAudioTick_FE8BE(v80, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
   sub_49F99(combatDefender_19988E);   /* 4856F movsx eax, word_19188E */
-  ServiceAudioTick_FE8BE(v81, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
   if ( (_WORD)v31 || g_orion150 )   /* 1.50 48583: nop */
   {
     dword_192820 = (int)LbxReloadNext_126B42(aCombatLbx_2, 49, mainPool_192ED4);
@@ -6141,9 +6141,9 @@ LABEL_107:
   v124 = sub_35F0A();
   ServiceAudioTick_FE8BE(v124, 0, 0, 0);
   sub_4A12A(combatAttacker_1998AC);   /* 489D7 movsx eax, word_1918AC */
-  ServiceAudioTick_FE8BE(v125, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
   sub_4A12A(combatDefender_19988E);   /* 489E8 movsx eax, word_19188E */
-  ServiceAudioTick_FE8BE(v126, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
   v127 = 0;
   sub_1320E9(dword_192950);
   while ( v127 < numCombatUnits_1998C0 )
@@ -6154,7 +6154,7 @@ LABEL_107:
   word_192B12 = 0;
   word_1998D4 = 0;
   SetupCombatControls_465D0();
-  ServiceAudioTick_FE8BE(v129, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
   v130 = sub_4545B(v98, v95);   /* wave 184: 48A48 result */
   *(_DWORD *)((char *)&a7 + 2) = v130;
   AssignAutoFunction_1191CA(CombatAnimationTick_2F4EE, 1);

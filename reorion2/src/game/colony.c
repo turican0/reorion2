@@ -2027,16 +2027,18 @@ char sub_DEE1B(char *a1, char *a2)
   char *v40; // [esp-4h] [ebp-272h]
   char *v41; // [esp-4h] [ebp-272h]
   char *v42; // [esp-4h] [ebp-272h]
-  _DWORD v43[5]; // [esp+0h] [ebp-26Eh] BYREF
-  int16_t v44; // [esp+14h] [ebp-25Ah]
-  _BYTE v45[538]; // [esp+18h] [ebp-256h]
-  int v46; // [esp+232h] [ebp-3Ch]
-  int v47; // [esp+236h] [ebp-38h]
-  int v48; // [esp+23Ah] [ebp-34h]
-  int v49; // [esp+23Eh] [ebp-30h]
-  int v50; // [esp+242h] [ebp-2Ch]
-  int v51; // [esp+246h] [ebp-28h]
-  int v52; // [esp+24Ah] [ebp-24h]
+  /* sub_DE280 copies 598 bytes (0x256) to a3: v43.. are one record in the frame (ebp-26Eh) */
+  _BYTE blkDEE1B_v43[598];
+#define v43 ((_DWORD *)(blkDEE1B_v43 + 0))
+#define v44 (*(int16_t *)(blkDEE1B_v43 + 20))
+#define v45 ((_BYTE *)(blkDEE1B_v43 + 24))
+#define v46 (*(int *)(blkDEE1B_v43 + 562))
+#define v47 (*(int *)(blkDEE1B_v43 + 566))
+#define v48 (*(int *)(blkDEE1B_v43 + 570))
+#define v49 (*(int *)(blkDEE1B_v43 + 574))
+#define v50 (*(int *)(blkDEE1B_v43 + 578))
+#define v51 (*(int *)(blkDEE1B_v43 + 582))
+#define v52 (*(int *)(blkDEE1B_v43 + 586))
   char v53[100]; // [esp+258h] [ebp-16h] BYREF
   char *v54; // [esp+2BCh] [ebp+4Eh]
   int v55; // [esp+2C0h] [ebp+52h]
@@ -2312,6 +2314,16 @@ char sub_DEE1B(char *a1, char *a2)
     *(_WORD *)(a1 + 233) = 0;
   }
   return (char)a1;
+#undef v43
+#undef v44
+#undef v45
+#undef v46
+#undef v47
+#undef v48
+#undef v49
+#undef v50
+#undef v51
+#undef v52
 }
 
 
@@ -2914,17 +2926,19 @@ void sub_DFF74(int a1, char *a2)
   char *v31; // [esp-4h] [ebp-268h]
   char *v32; // [esp-4h] [ebp-268h]
   char *v33; // [esp-4h] [ebp-268h]
-  _DWORD v34[5]; // [esp+0h] [ebp-264h] BYREF
-  int16_t v35; // [esp+14h] [ebp-250h]
-  _BYTE v36[526]; // [esp+18h] [ebp-24Ch]
-  int v37; // [esp+226h] [ebp-3Eh]
-  int v38; // [esp+22Ah] [ebp-3Ah]
-  int v39; // [esp+232h] [ebp-32h]
-  int v40; // [esp+236h] [ebp-2Eh]
-  int v41; // [esp+23Eh] [ebp-26h]
-  int v42; // [esp+242h] [ebp-22h]
-  int v43; // [esp+246h] [ebp-1Eh]
-  int v44; // [esp+24Ah] [ebp-1Ah]
+  /* sub_DE280 copies 598 bytes (0x256) to a3: v34.. are one record in the frame (ebp-264h) */
+  _BYTE blkDFF74_v34[598];
+#define v34 ((_DWORD *)(blkDFF74_v34 + 0))
+#define v35 (*(int16_t *)(blkDFF74_v34 + 20))
+#define v36 ((_BYTE *)(blkDFF74_v34 + 24))
+#define v37 (*(int *)(blkDFF74_v34 + 550))
+#define v38 (*(int *)(blkDFF74_v34 + 554))
+#define v39 (*(int *)(blkDFF74_v34 + 562))
+#define v40 (*(int *)(blkDFF74_v34 + 566))
+#define v41 (*(int *)(blkDFF74_v34 + 574))
+#define v42 (*(int *)(blkDFF74_v34 + 578))
+#define v43 (*(int *)(blkDFF74_v34 + 582))
+#define v44 (*(int *)(blkDFF74_v34 + 586))
   int v45; // [esp+258h] [ebp-Ch]
   int v46; // [esp+25Ch] [ebp-8h]
   int v47; // [esp+260h] [ebp-4h]
@@ -3088,6 +3102,17 @@ void sub_DFF74(int a1, char *a2)
     *(_WORD *)(a1 + 235) = 0;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
+#undef v34
+#undef v35
+#undef v36
+#undef v37
+#undef v38
+#undef v39
+#undef v40
+#undef v41
+#undef v42
+#undef v43
+#undef v44
 }
 
 

@@ -206,9 +206,9 @@ void sub_E6170()
   _BYTE v22[72]; // [esp+48h] [ebp+30h] BYREF - colony ships and colony bases per star
   int v23 = 0; // [esp+90h] [ebp+78h]
   int v24 = 0; // [esp+94h] [ebp+7Ch]
-  int v25 = 0; // [esp+98h] [ebp+80h] - was uninitialized (stack garbage into the turn message)
-  int v26 = 0; // [esp+9Ch] [ebp+84h] - was uninitialized
-  int16_t v27 = 0; // [esp+A0h] [ebp+88h] - was uninitialized
+  int v25 = 0; // [esp+98h] [ebp+80h]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v26 = 0; // [esp+9Ch] [ebp+84h]
+  int16_t v27 = 0; // [esp+A0h] [ebp+88h]
 
   memset(v21, 0, sizeof(v21));
   memset(v22, 0, sizeof(v22));
@@ -853,9 +853,9 @@ void sub_E6E52(int a1)
   int16_t *v31 = (int16_t *)(v30 + 2304); // [esp+900h] [ebp-438h] - 502 words
   int v32 = 0; // [esp+CECh] [ebp-4Ch]
   int v33 = 0; // [esp+CF0h] [ebp-48h]
-  int v34; // [esp+CF4h] [ebp-44h]
-  int v35; // [esp+CF8h] [ebp-40h]
-  int16_t v36; // [esp+CFCh] [ebp-3Ch]
+  int v34 = 0; // [esp+CF4h] [ebp-44h]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v35 = 0; // [esp+CF8h] [ebp-40h]
+  int16_t v36 = 0; // [esp+CFCh] [ebp-3Ch]
   _BYTE v37[16]; // [esp+D00h] [ebp-38h] BYREF
   _BYTE v38[8]; // [esp+D10h] [ebp-28h] BYREF
   int v39; // [esp+D18h] [ebp-20h]
@@ -2824,8 +2824,8 @@ void sub_E9927_131(type_star *a1)
   signed int v20; // ecx
   int v21; // edi
   int v22; // ebx
-  int v23[4]; // [esp+0h] [ebp-3Ch] BYREF
-  int16_t v24; // [esp+10h] [ebp-2Ch]
+  int v23[4] = { 0 }; // [esp+0h] [ebp-3Ch] BYREF   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int16_t v24 = 0; // [esp+10h] [ebp-2Ch]
   _BYTE v25[8]; // [esp+14h] [ebp-28h] BYREF
   int v26; // [esp+1Ch] [ebp-20h]
   int v27; // [esp+20h] [ebp-1Ch]

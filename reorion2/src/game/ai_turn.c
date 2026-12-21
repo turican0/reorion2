@@ -7485,15 +7485,15 @@ void sub_DB8D8()
 #define v16 ((_BYTE *)(blkDB8D8_v16 + 0))
 #define v17 (*(int16_t *)(blkDB8D8_v16 + 18))
   int v18 = 0; // [esp+F4h] [ebp+36h]
-  int v19; // [esp+F8h] [ebp+3Ah]
-  int v20; // [esp+FCh] [ebp+3Eh]
-  int v21; // [esp+100h] [ebp+42h]
-  int16_t v22; // [esp+104h] [ebp+46h]
+  int v19 = 0; // [esp+F8h] [ebp+3Ah]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v20 = 0; // [esp+FCh] [ebp+3Eh]
+  int v21 = 0; // [esp+100h] [ebp+42h]
+  int16_t v22 = 0; // [esp+104h] [ebp+46h]
   int v23 = 0; // [esp+108h] [ebp+4Ah]
-  int v24; // [esp+10Ch] [ebp+4Eh]
-  int v25; // [esp+110h] [ebp+52h]
-  int v26; // [esp+114h] [ebp+56h]
-  int16_t v27; // [esp+118h] [ebp+5Ah]
+  int v24 = 0; // [esp+10Ch] [ebp+4Eh]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v25 = 0; // [esp+110h] [ebp+52h]
+  int v26 = 0; // [esp+114h] [ebp+56h]
+  int16_t v27 = 0; // [esp+118h] [ebp+5Ah]
   _BYTE v28[16]; // [esp+11Ch] [ebp+5Eh] BYREF
   int16_t v29[2]; // [esp+12Ch] [ebp+6Eh] BYREF
   int v30; // [esp+130h] [ebp+72h]

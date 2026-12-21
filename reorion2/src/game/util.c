@@ -1839,9 +1839,9 @@ void sub_100618(int a1, int a2)
   int v13; // [esp+0h] [ebp-28h]
   int v14 = 0; // [esp+4h] [ebp-24h]
   int v15 = 0; // [esp+8h] [ebp-20h]
-  int v16; // [esp+Ch] [ebp-1Ch]
-  int v17; // [esp+10h] [ebp-18h]
-  int16_t v18; // [esp+14h] [ebp-14h]
+  int v16 = 0; // [esp+Ch] [ebp-1Ch]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v17 = 0; // [esp+10h] [ebp-18h]
+  int16_t v18 = 0; // [esp+14h] [ebp-14h]
   int v19; // [esp+24h] [ebp-4h]
 
   v13 = a1;   /* wave 181: v13 saved by the prologue (push eax) */

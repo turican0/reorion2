@@ -161,9 +161,9 @@ void sub_101768(int a1)
   int v7; // [esp+0h] [ebp-28h]
   int v8 = 0; // [esp+4h] [ebp-24h]
   int v9 = 0; // [esp+8h] [ebp-20h]
-  int v10; // [esp+Ch] [ebp-1Ch]
-  int v11; // [esp+10h] [ebp-18h]
-  int16_t v12; // [esp+14h] [ebp-14h]
+  int v10 = 0; // [esp+Ch] [ebp-1Ch]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v11 = 0; // [esp+10h] [ebp-18h]
+  int16_t v12 = 0; // [esp+14h] [ebp-14h]
   int16_t v13; // [esp+18h] [ebp-10h]
   int v14; // [esp+1Ch] [ebp-Ch]
   unsigned int v15; // [esp+20h] [ebp-8h]

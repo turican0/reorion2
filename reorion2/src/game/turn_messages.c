@@ -699,10 +699,10 @@ void sub_EF827()
 #define v7 ((int *)(blkEF827_v7 + 0))
 #define v8 (*(int16_t *)(blkEF827_v7 + 16))
   int v9 = 0; // [esp+14h] [ebp-2h]
-  int v10; // [esp+18h] [ebp+2h]
-  int v11; // [esp+1Ch] [ebp+6h]
-  int v12; // [esp+20h] [ebp+Ah]
-  int16_t v13; // [esp+24h] [ebp+Eh]
+  int v10 = 0; // [esp+18h] [ebp+2h]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
+  int v11 = 0; // [esp+1Ch] [ebp+6h]
+  int v12 = 0; // [esp+20h] [ebp+Ah]
+  int16_t v13 = 0; // [esp+24h] [ebp+Eh]
   int v14; // [esp+28h] [ebp+12h]
   int v15; // [esp+2Ch] [ebp+16h]
   int v16; // [esp+30h] [ebp+1Ah]
