@@ -2280,7 +2280,7 @@ int sub_3B332( int a1, int a2, int a3)
 {
   int16_t v4; // ax
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
   int16_t v7; // [esp+0h] [ebp-Ch]
   int16_t v8; // [esp+4h] [ebp-8h]
 

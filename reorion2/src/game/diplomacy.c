@@ -1172,7 +1172,7 @@ LABEL_15:
 char sub_188E0(int a1, int a2, unsigned int a3, int a4)
 {
   int v4; // edx
-  char result; // al
+  char result = 0; // al
 
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 >= 7u )
@@ -2107,7 +2107,7 @@ LABEL_18:
 int sub_1A507(int16_t *a1, int a2)
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < numPlayers_199998; ++i )
   {
@@ -5200,7 +5200,7 @@ char sub_1F17D()
 //----- (0001F230) --------------------------------------------------------
 char sub_1F230(int a1, unsigned int a2, int a3, int a4)
 {
-  char result; // al
+  char result = 0; // al
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 0x7D0u && a2 < 0xBB8u )

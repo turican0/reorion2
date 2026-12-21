@@ -1125,7 +1125,7 @@ int sub_A3A15( int a1, int a2, int a3, int a4, int a5)
   int16_t k; // cx
   int16_t v10; // dx
   char v11; // bl
-  int result; // eax
+  int result = 0; // eax
   int v13; // edi
   int16_t m; // cx
   char v15; // bl

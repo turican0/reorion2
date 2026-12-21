@@ -665,7 +665,7 @@ unsigned int sub_10206E()
 {
   uint16_t i; // dx
   unsigned int v1; // eax
-  unsigned int result; // eax
+  unsigned int result = 0; // eax
 
   if ( (uint8_t)difficulty_199CB0 < 2u )
     sub_10A036(4);

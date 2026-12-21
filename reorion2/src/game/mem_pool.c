@@ -462,9 +462,7 @@ int GetLinearSpaceFree_110FE7()
 int GetDosSpaceFree_111090()
 {
   _DWORD v1[7]; // [esp+0h] [ebp-44h] BYREF
-  _BYTE v2[12]; // [esp+1Ch] [ebp-28h] BYREF
-  int v3; // [esp+28h] [ebp-1Ch]
-  int v4; // [esp+34h] [ebp-10h]
+  _DWORD v2[7]; // [esp+1Ch] [ebp-28h] BYREF - out REGS: [3] edx, [6] cflag
   int v5; // [esp+38h] [ebp-Ch]
   int i; // [esp+3Ch] [ebp-8h]
 
@@ -475,8 +473,8 @@ int GetDosSpaceFree_111090()
     v1[0] = 256;
     v1[1] = i;
     int386(49, v1, v2);
-    v5 = v3;
-    if ( v4 )
+    v5 = v2[3];
+    if ( v2[6] )
       break;
     v1[0] = 257;
     v1[3] = v5;

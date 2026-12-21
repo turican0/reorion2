@@ -761,7 +761,7 @@ void sub_92F8A(int a1)
 int sub_92FDA()
 {
   int16_t i; // cx
-  int result; // eax
+  int result = 0; // eax
   int16_t v2; // dx
 
   for ( i = 0; i < 67; ++i )
@@ -1714,7 +1714,7 @@ void sub_942FD()
 int sub_94376()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 67; ++i )
   {
@@ -5081,7 +5081,7 @@ int sub_980DB_131( int a1, int a2, _WORD *a3)
 char sub_981D1(char *a1, int a2, int a3)
 {
   uint16_t v4; // ax
-  char result; // al
+  char result = 0; // al
   char *v6; // edi
   int16_t v7; // dx
   char *v8; // edi
@@ -5596,7 +5596,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
           v56 = v38 + (uint8_t*)stars_19306C;
           v46 = FormatLeaderTitle_97588(v61, 1);
           sprintf(v59, (char *)v58, v46, v56);
-          v63 = Hook150_1E3906((int)v59, 1u, v30, v58, (int16_t)v44, v61, (int16_t)v62);   /* 1.50 9893F */
+          v63 = ShowLeaderDialog_94B3A((int)v59, 1u, v30, v58, (int16_t)v44);   /* 98BC6 */
         }
       }
     }
@@ -5652,7 +5652,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
         v17 = FormatLeaderTitle_97588(v57, 0);
         sprintf(v59, (char *)v58, v17, v51);
       }
-      v18 = Hook150_1E3906((int)v59, 1u, v10, v58, (int16_t)v12, v57, -1);   /* 1.50 989F7: sub_1E3923 */
+      v18 = Hook150_1E3906((int)v59, 1u, v10, v58, (int16_t)v12, v57, (int16_t)v62);   /* 1.50 9893F */
       if ( v18 )
       {
         v19 = (int16_t)v62;
@@ -5690,7 +5690,7 @@ void AssignLeaderDialog_987FB(int a1, int a2, int a3)
           }
           v27 = FormatLeaderTitle_97588(v24, 1);
           sprintf(v59, (char *)v58, v27, v52);
-          v18 = ShowLeaderDialog_94B3A((int)v59, 1u, v10, v58, (int16_t)v22);
+          v18 = Hook150_1E3906((int)v59, 1u, v10, v58, (int16_t)v22, v24, -1);   /* 1.50 989F7: sub_1E3923 */
         }
       }
       if ( v18 )

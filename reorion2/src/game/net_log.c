@@ -217,7 +217,7 @@ void sub_13F1D8()
 //----- (0013F486) --------------------------------------------------------
 bool sub_13F486()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_184A54 )
   {
@@ -239,7 +239,7 @@ bool sub_13F486()
 //----- (0013F52E) --------------------------------------------------------
 int sub_13F52E()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( (dword_1C0E38 != 99 || dword_1C0E48 != 59 || dword_1C0E44 != 59 || dword_1C0E38 != dword_1C0E4C)
     && ++dword_1C0E4C == 100 )

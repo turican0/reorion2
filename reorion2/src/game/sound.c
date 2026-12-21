@@ -676,7 +676,7 @@ void sub_112857(int a1)
 //----- (001128A9) --------------------------------------------------------
 int sub_1128A9()
 {
-  int result; // eax
+  int result = 0; // eax
   int i; // [esp+0h] [ebp-4h]
 
   if ( soundFxEnabled_184380 )

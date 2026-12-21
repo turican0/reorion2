@@ -138,7 +138,7 @@ int16_t LoadAntaranRoom_14C83()
 char GetAntaranMessage_14D7C( int a1)
 {
   int16_t v2; // ax
-  char result; // al
+  char result = 0; // al
   char v4[200]; // [esp+0h] [ebp-C8h] BYREF
 
   v2 = Random_1247A0(4u);

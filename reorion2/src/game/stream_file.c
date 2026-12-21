@@ -1373,7 +1373,7 @@ int sub_13CC5B(int a1, int (*a2)(_DWORD, _DWORD, _DWORD, _DWORD), int a3, int a4
 //----- (0013CCC5) --------------------------------------------------------
 int sub_13CCC5()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( byte_184980 )
   {
@@ -1516,7 +1516,7 @@ int sub_13D1C7(int a1)
 //----- (0013D266) --------------------------------------------------------
 int sub_13D266()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( dword_18497C )
   {
@@ -1548,7 +1548,7 @@ int sub_13D2A6( unsigned int a1)
 //----- (0013D344) --------------------------------------------------------
 int sub_13D344()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( dword_184988 )
     result = nfree(dword_184988);

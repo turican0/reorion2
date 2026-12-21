@@ -47,7 +47,7 @@ void ShowEnemyShipsBomb_B4800()
 int sub_B48EB(int a1)
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 49; ++i )
   {
@@ -1379,7 +1379,7 @@ int sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int a4)
 int sub_B6932()
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
   int v2; // edx
   int v3; // ecx
 
@@ -1933,7 +1933,7 @@ _BYTE *sub_B7825()
   int16_t v4; // bx
   _BOOL2 v5; // si
   uint8_t v6; // al
-  _BYTE *result; // eax
+  _BYTE *result = 0; // eax
 
   for ( i = 0; i < 2u; ++i )
   {
@@ -2017,7 +2017,7 @@ char *sub_B7908( unsigned int a1, int a2, int a3)
 int sub_B7990()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 40; ++i )
   {
@@ -2082,7 +2082,7 @@ _BYTE *sub_B7ACC()
   int16_t j; // cx
   char *v2; // eax
   uint8_t v3; // al
-  _BYTE *result; // eax
+  _BYTE *result = 0; // eax
 
   sub_B7990();
   for ( i = 0; i < 2u; ++i )
@@ -2912,7 +2912,7 @@ int sub_B896D(int a1, int a2, int16_t *a3)
   int16_t v4; // di
   int16_t v5; // si
   int16_t i; // si
-  int result; // eax
+  int result = 0; // eax
   char *v8; // eax
   int v9; // ebx
   int16_t v10; // ax

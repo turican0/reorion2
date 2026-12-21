@@ -291,7 +291,7 @@ unsigned int sub_149ED0(unsigned int *a1)
 
   sub_149F20();
   if ( a1[27] )
-    v2 = (dword_18A5AC(v1) - a1[27]) * (uint64_t)a1[5] / 0x3E8;
+    v2 = (dword_18A5AC(0) - a1[27]) * (uint64_t)a1[5] / 0x3E8;
   else
     v2 = a1[26];
   v3 = v2;

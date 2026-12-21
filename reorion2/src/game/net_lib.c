@@ -2099,7 +2099,7 @@ char sub_14E8B0(int a1, int a2, int a3, int a4)
 //----- (0014E961) --------------------------------------------------------
 int sub_14E961()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( dword_1C3CBC )
     result = nfree(dword_1C3CBC);
@@ -2157,7 +2157,7 @@ int sub_14EA0E(int a1)
 //----- (0014EA6E) --------------------------------------------------------
 int sub_14EA6E(int a1, unsigned int a2, int a3, unsigned int a4)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( byte_184980 )
     return sub_14EAF4(a2, a3, a4);
@@ -5113,7 +5113,7 @@ unsigned int sub_1540A6(int a1)
 //----- (001540EC) --------------------------------------------------------
 int sub_1540EC(unsigned int a1, int a2)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {

@@ -46,7 +46,7 @@ void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vra
 //----- (00113DBD) --------------------------------------------------------
 int ShutdownSystems_113DBD()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( !dword_184460 )
   {

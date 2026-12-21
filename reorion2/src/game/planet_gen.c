@@ -1973,7 +1973,7 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   qmemcpy((char *)&a17 + 2, v25, 8u);
   v26 = (int16_t *)&a17 + 1;
   ServiceAudioTick_FE8BE((int)v25, 119, 124, (int16_t *)&a17 + 1);
-  *(_DWORD *)((char *)&a21 + 2) = j___clock(v27, 119, 124);
+  *(_DWORD *)((char *)&a21 + 2) = j___clock(0, 119, 124);
   byte_199F2B = v73;
   v28 = 0;
   byte_199F2F = v72;

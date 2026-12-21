@@ -2328,7 +2328,7 @@ int sub_FA270( int a1)
 //----- (000FA2A9) --------------------------------------------------------
 char sub_FA2A9()
 {
-  char result; // al
+  char result = 0; // al
 
   if ( (uint8_t)netState_1AB03F >= 0x25u )
   {
@@ -2946,7 +2946,7 @@ char sub_FAC85(int16_t *a1)
     --v1;
     v10[v11] = v2 != -1;
   }
-  if ( (int16_t)ConfirmStartNetGame_F0E17(v10, 1, 0, a1) == -1 )
+  if ( (int16_t)ConfirmStartNetGame_F0E17(v10, 1, 0, &v12) == -1 )
   {
     v11 = -1;
     NetSendMessage_F6816(word_1AAF68, 33, (int)&v11, 4u);
@@ -3103,7 +3103,7 @@ char sub_FAEDB(int16_t *a1)
     sub_139358();
     if ( byte_1AAF58 == 1 )
     {
-      result = sub_FAE80(v9, v5, (int)sub_F67C1, a1);
+      result = sub_FAE80(0, v5, (int)sub_F67C1, a1);
       if ( !result )
       {
         currentScreen_199A08 = 15;
@@ -3259,7 +3259,7 @@ void sub_FB27B(int16_t *a1)
   _BYTE v34[46]; // [esp+100h] [ebp-74h] BYREF
   char v35[50]; // [esp+12Eh] [ebp-46h] BYREF
   _BYTE v36[8]; // [esp+160h] [ebp-14h] BYREF
-  int v37; // [esp+168h] [ebp-Ch]
+  int16_t v37; // [esp+168h] [ebp-Ch]
   char v38[4]; // [esp+16Ch] [ebp-8h] BYREF
   char v39; // [esp+170h] [ebp-4h]
 
@@ -3329,7 +3329,7 @@ LABEL_4:
   word_1AAF68 = word_1AAF5E;
   byte_1AB0C1 = dword_192EF0 != 0;
   memset(v36, 0, sizeof(v36));
-  v9 = (int16_t)ConfirmStartNetGame_F0E17(v36, 1, 0, a1);
+  v9 = (int16_t)ConfirmStartNetGame_F0E17(v36, 1, 0, &v37);
   ClearFields_11C2F0();
   AddHiddenField_11438B(0, 0, 639, 479, &unk_17A174, 0);
   if ( v9 == -1 )
@@ -3947,7 +3947,7 @@ int sub_FBFE2(int a1, int a2, int a3, int a4)
     byte_1AAF7F[i] = 14;
   }
   netState_1AB03F = 14;
-  EndTurn_13870(i, 0, a4, 180, v4, v13, 3753 * v6);
+  EndTurn_13870(i, 0, a4, 180, 0, v13, 3753 * v6);
   word_1AB09C = word_1AAF5E;
   sub_FC6A5();
   v15 = numPlayers_199998;

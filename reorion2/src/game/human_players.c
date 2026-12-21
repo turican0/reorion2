@@ -282,7 +282,7 @@ int sub_62BE1(const void *a1, const void *a2)
 int sub_62BEA(int a1)
 {
   int16_t i; // cx
-  int result; // eax
+  int result = 0; // eax
   int16_t j; // bx
   int v5; // eax
   int v6; // edx
@@ -866,7 +866,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
 int sub_63848()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < numPlayers_199998; ++i )
     result = nullsub_2(i);

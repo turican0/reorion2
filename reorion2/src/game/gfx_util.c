@@ -933,7 +933,7 @@ void sub_8F653(int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (0008F6DF) --------------------------------------------------------
 char CopyHString_8F6DF( unsigned int a1, char *a2)
 {
-  char result; // al
+  char result = 0; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   strcpy(a2, GetHString_7A990(a1));

@@ -1971,7 +1971,7 @@ char sub_104A24()
 int sub_104B2F()
 {
   uint16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 0x10u; ++i )
   {
@@ -3022,7 +3022,7 @@ char sub_105B24(int a1, int a2, int a3, int a4, int a5)
 //----- (00105BA0) --------------------------------------------------------
 char sub_105BA0(int a1, int a2, int a3, int a4, int a5)
 {
-  char result; // al
+  char result = 0; // al
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
@@ -3145,7 +3145,7 @@ LABEL_7:
 //----- (00105DEF) --------------------------------------------------------
 char sub_105DEF(int a1, int a2, int a3, int a4, int a5)
 {
-  char result; // al
+  char result = 0; // al
 
   a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
@@ -3233,7 +3233,7 @@ void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int a5)
 //----- (00105F89) --------------------------------------------------------
 char sub_105F89(int a1, int a2, int a3, int a4, int a5)
 {
-  char result; // al
+  char result = 0; // al
 
   if ( !dword_1ACF70 )
     return 0;
@@ -3585,7 +3585,7 @@ int sub_1067BB(int16_t *a1, int16_t *a2)
 //----- (001067C4) --------------------------------------------------------
 int sub_1067C4()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( word_1838F7 > 1 )
     return qsort(word_1838F9, word_1838F7, 2, sub_1067BB);   /* vlna 84: komparator z asm */

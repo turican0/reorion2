@@ -1134,7 +1134,7 @@ LABEL_11:
 //----- (00056460) --------------------------------------------------------
 char sub_56460( int a1, char *a2)
 {
-  char result; // al
+  char result = 0; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   Hook150_1E10F7(a1, (int)a2, 5);   /* 1.50 05646B */

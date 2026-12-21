@@ -695,7 +695,6 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   int16_t v18; // ax
   void *v19; // eax
   int v20; // eax
-  _WORD *v22; // [esp+0h] [ebp-28h]
   _BYTE v23[16]; // [esp+4h] [ebp-24h] BYREF
   int v24; // [esp+14h] [ebp-14h] BYREF
   int v25; // [esp+18h] [ebp-10h]
@@ -710,7 +709,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   v26 = 0;
   v5 = GetAutoFunction_107AF(&v24);
   if ( a2 )
-    sub_F3FC6((int)v5, -1, 16, a4);
+    sub_F3FC6((int)v5, -1, 16, 0);
   v6 = sub_7A54F();
   v7 = lbxCachePool_193174;
   netScreenState_192680->unknown481 = v6;
@@ -750,7 +749,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
         && !netScreenState_192680->unknown260[(int16_t)i] )
       {
         v25 = 1;
-        *v22 = i;
+        *a4 = i;   /* F0F8A: [ebp-28h] = eax, the result pointer */
       }
     }
     if ( v28 && (_WORD)v12 == (uint16_t)netScreenState_192680->unknown237 )
@@ -4379,7 +4378,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
   }
   sub_1131F0(a1, 1);
   if ( !byte_1AB0DF )
-    sub_1390BB(v6, 1, a3);
+    sub_1390BB(0, 1, a3);
   v7 = word_1AAF5E;
   if ( word_1AAF5E == v18 )
   {
@@ -4393,7 +4392,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
     {
       sub_1131F0(v7, 1);
       if ( !byte_1AB0DF )
-        sub_1390BB(v8, 1, a3);
+        sub_1390BB(0, 1, a3);
       v7 = sub_139127();
     }
     while ( v7 );
@@ -4430,11 +4429,11 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
       {
         sub_1131F0(v7, 1);
         if ( !byte_1AB0DF )
-          sub_1390BB(v14, 1, a3);
+          sub_1390BB(0, 1, a3);
         v5 = sub_139153(v18, a2, (int)v4, v20);
         sub_1131F0(v5, v5);
         if ( !byte_1AB0DF )
-          sub_1390BB(v15, v5, (int)v4);
+          sub_1390BB(0, v5, (int)v4);
       }
       else
       {
@@ -4450,7 +4449,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
             {
               sub_1131F0(v11, v5);
               if ( !byte_1AB0DF )
-                sub_1390BB(v13, v5, a3);
+                sub_1390BB(0, v5, a3);
               a3 = (int)v4;
               v5 = sub_139153(*(int16_t *)(v12 + 43), a2, (int)v4, v20);
               sub_1131F0(v5, v5);

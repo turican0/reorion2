@@ -153,7 +153,7 @@ unsigned int sub_C6CAE(unsigned int result, int a2, int a3, int a4, int a5)
 int16_t sub_C6CF7()
 {
   int16_t i; // dx
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   for ( i = 0; i < word_1831A8; ++i )
     result = sub_C6D10(i);
@@ -919,7 +919,7 @@ void sub_C7F37()
 //----- (000C7F84) --------------------------------------------------------
 int (**RedrawStoredScreen_C7F84())(void)
 {
-  int (**result)(void); // eax
+  int (**result)(void) = 0; // eax
 
   if ( word_1831C0 == 1 )
   {
@@ -3730,7 +3730,7 @@ int AddTaxRateButtons_CBFB5()
 //----- (000CC152) --------------------------------------------------------
 void *DrawTaxRatePopup_CC152()
 {
-  void *result; // eax
+  void *result = 0; // eax
 
   if ( redrawBackground_182ACA || word_19994C )
   {

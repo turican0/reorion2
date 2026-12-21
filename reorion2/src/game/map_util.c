@@ -232,7 +232,7 @@ int sub_79138( int a1, unsigned int a2, char *a3, int a4)
   int v12; // eax
   int v13; // eax
   char v14; // dl
-  int result; // eax
+  int result = 0; // eax
   int16_t v16; // [esp+0h] [ebp-14h]
   int16_t v17; // [esp+Ch] [ebp-8h]
   char v18; // [esp+10h] [ebp-4h]
@@ -704,7 +704,7 @@ int sub_799F7(int a1, int a2, _WORD *a3, int a4)
   int v5; // eax
   int v6; // edx
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
   char v9; // cl
   int16_t v10; // [esp+0h] [ebp-Ch]
   uint8_t *pRec = 0;   /* vlna 88: skutecny ukazatel misto orezaneho int */
@@ -1131,7 +1131,7 @@ int sub_79FA6()
 int sub_79FDB()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < numStars_19999A; ++i )
   {
@@ -1414,7 +1414,7 @@ int FindStarAt_7A3E3( int a1, int a2)
 //----- (0007A440) --------------------------------------------------------
 int sub_7A440()
 {
-  int result; // eax
+  int result = 0; // eax
 
   switch ( mapScale_199992 )
   {

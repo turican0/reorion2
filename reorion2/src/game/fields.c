@@ -1860,7 +1860,7 @@ void ActivateAutoFunction_1192A9()
 //----- (001192D1) --------------------------------------------------------
 int CallAutoFunction_1192D1()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( autoFunctionActive_18448C )
     return autoFunction_1B0840();

@@ -940,7 +940,7 @@ LABEL_88:
       byte_1AD594 = 0;
       byte_1AD595 = 0;
 LABEL_10:
-      v31 = GetInput_1171AB(v31, v29, v28, v45);
+      v31 = GetInput_1171AB(0, v29, v28, v45);
       v49 = v31;
       if ( !word_19994C )
         break;

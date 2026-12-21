@@ -383,7 +383,7 @@ int UpdateFleetMarkerPositions_A07C8()
 {
   int16_t i; // si
   int v1; // edx
-  int result; // eax
+  int result = 0; // eax
   int v3; // [esp+0h] [ebp-8h] BYREF
   int v4; // [esp+4h] [ebp-4h] BYREF
 
@@ -1380,7 +1380,7 @@ int sub_A1AFA()
 int sub_A1B8E( int a1, int a2, int a3)
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 500; ++i )
@@ -1637,7 +1637,7 @@ void sub_A200E(int a1)
 //----- (000A20CD) --------------------------------------------------------
 int sub_A20CD()
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( dword_193274 )
     return memset(dword_193274, 0, 20);

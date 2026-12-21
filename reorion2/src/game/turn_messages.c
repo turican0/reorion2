@@ -538,7 +538,7 @@ uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6)
 uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int a5)
 {
   int i; // edx
-  uint8_t result; // al
+  uint8_t result = 0; // al
 
   for ( i = numPlayers_199998; i > 0; result = AddTurnMessage_EF629(a1, a2, a3, a4, a5, i) )
     --i;

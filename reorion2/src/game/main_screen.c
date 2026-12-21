@@ -5699,7 +5699,7 @@ int UpdateStarDisplayOwners2_8A503()
 {
   int16_t i; // bx
   char v1; // dl
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < numStars_19999A; ++i )
   {

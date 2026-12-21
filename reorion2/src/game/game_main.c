@@ -891,7 +891,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   strcpy(v6, aGam);
   ServiceAudioTick_FE8BE(0, (int)aRb, 10, v55);
 
-  nullsub_14(v7);
+  nullsub_14(0);
   v60 = 0;
     v8 = fopen(v55, aRb);
   v9 = (int16_t *)v8;
@@ -1060,7 +1060,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   byte_199BDE = v50[2];
   v39 = 0;
   ValidatePlanetOrbits_78E67();
-  nullsub_14(v40);
+  nullsub_14(0);
   v41 = UpdateStarDisplayOwners2_8A503();
   v42 = nullsub_14(v41);
   sub_7AB13(v42, v34);
@@ -2698,11 +2698,11 @@ int16_t ProcessTurn_136B3(
     sub_101E77();
     sub_FFEEA();
     sub_10192B();
-    v10 = RecalculateAllColonies_E2B31(v10, (uint16_t)a5);
+    v10 = RecalculateAllColonies_E2B31(0, (uint16_t)a5);
     sub_E4F49(a5);
     sub_E3FDC((uint16_t)a5);
     sub_E4DC9();
-    v9 = sub_D574D(v9, a1);
+    v9 = sub_D574D(0, a1);
     sub_E9D62(a2, a5);
     sub_DCBB0();
     StartRandomEvent_2230A(a6);
@@ -2732,13 +2732,13 @@ int16_t ProcessTurn_136B3(
   sub_10192B();
   sub_E3FDC((uint16_t)a5);
   sub_E4DC9();
-  v9 = sub_D574D(v9, a1);   /* 13751 */
+  v9 = sub_D574D(0, a1);   /* 13751 */
   sub_E9D62(a2, a5);
   StartRandomEvent_2230A(a6);
   sub_14A27();
   UpdateRandomEvents_206A2((uint16_t)a5);
   sub_ED8BF((uint16_t)a5);
-  v10 = RecalculateAllColonies_E2B31(v10, (uint16_t)a5);   /* 1376F */
+  v10 = RecalculateAllColonies_E2B31(0, (uint16_t)a5);   /* 1376F */
   sub_E4F49(a5);   /* wave 181: asm order - after RecalculateAllColonies_E2B31, not after sub_10192B */
 LABEL_E5097:
   UpdateStarBlockades_E5097();
@@ -3641,7 +3641,7 @@ void sub_1487A( int a1)
 int sub_14915(int a1)
 {
   int16_t i; // di
-  int result; // eax
+  int result = 0; // eax
   int16_t v3; // dx
   int v4; // ecx
   char v5; // al

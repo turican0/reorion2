@@ -61,7 +61,7 @@ void sub_155149()
 // write access to memory has been detected, the output may be wrong!
 int sub_155159(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( dword_189A08 == -1 )
   {
@@ -111,7 +111,7 @@ int sub_155159(int a1, int a2, int a3)
 //----- (0015536F) --------------------------------------------------------
 int sub_15536F(int a1)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 != -1 && a1 == dword_189A08 )
   {
@@ -421,7 +421,7 @@ bool sub_155752()
 //----- (001557D8) --------------------------------------------------------
 bool sub_1557D8()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_18A420 )
   {
@@ -782,7 +782,7 @@ int sub_15607C()
 //----- (001560A9) --------------------------------------------------------
 bool sub_1560A9()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( dword_18A420 )
   {
@@ -802,7 +802,7 @@ bool sub_1560A9()
 //----- (001562C0) --------------------------------------------------------
 bool sub_1562C0()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_18A4A8 )
   {
@@ -826,7 +826,7 @@ bool sub_1562C0()
 //----- (00156380) --------------------------------------------------------
 int sub_156380(int a1)
 {
-  int result; // eax
+  int result = 0; // eax
   _WORD v2[8]; // [esp+0h] [ebp-10h] BYREF
 
   if ( !*(_DWORD *)(a1 + 84) )
@@ -1981,7 +1981,7 @@ int sub_157830(int a1)
 //----- (00157850) --------------------------------------------------------
 int sub_157850(int a1, int a2)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -2100,7 +2100,7 @@ int sub_157960(int a1)
 {
   int v1; // edx
   int v2; // ecx
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -2172,7 +2172,7 @@ int sub_1579F0(int a1, int a2)
 //----- (00157A10) --------------------------------------------------------
 int sub_157A10(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -2300,7 +2300,7 @@ char sub_157B90(_DWORD *a1)
 //----- (00157BF0) --------------------------------------------------------
 bool sub_157BF0()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( dword_18A4A8 )
   {
@@ -2323,7 +2323,7 @@ bool sub_157BF0()
 //----- (00157CA8) --------------------------------------------------------
 bool sub_157CA8()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_18A4AC )
   {
@@ -2609,7 +2609,7 @@ int sub_1582A6(int a1, int a2)
 //----- (001582C2) --------------------------------------------------------
 bool sub_1582C2()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( dword_18A4AC )
   {
@@ -2623,7 +2623,7 @@ bool sub_1582C2()
 //----- (001582F0) --------------------------------------------------------
 bool sub_1582F0()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_18A534 )
   {
@@ -2650,7 +2650,7 @@ bool sub_1582F0()
 //----- (00158450) --------------------------------------------------------
 int sub_158450(int a1)
 {
-  int result; // eax
+  int result = 0; // eax
   _WORD v2[8]; // [esp+0h] [ebp-10h] BYREF
 
   if ( *(int *)(a1 + 424) > 0 )
@@ -3341,7 +3341,7 @@ int sub_159070(int *a1, int a2)
 {
   int *v2; // esi
   int v3; // eax
-  int result; // eax
+  int result = 0; // eax
   int v5; // esi
   _WORD v6[12]; // [esp+0h] [ebp-18h] BYREF
 

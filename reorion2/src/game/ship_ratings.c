@@ -487,7 +487,7 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
   int16_t k; // si
   int v16; // ebx
   unsigned int v17; // edi
-  _WORD *result; // eax
+  _WORD *result = 0; // eax
   _DWORD v19[4]; // [esp+0h] [ebp-2Ch]
   _DWORD v20[2]; // [esp+10h] [ebp-1Ch]
   int v21; // [esp+18h] [ebp-14h]

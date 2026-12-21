@@ -326,7 +326,7 @@ int sub_15A590(int **a1, int a2, int a3)
 int sub_15A940(_DWORD *a1)
 {
   int v1; // eax
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -443,7 +443,7 @@ int sub_15AB20(_DWORD *a1, int a2, int a3)
 {
   int v3; // esi
   signed int v4; // esi
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -474,7 +474,7 @@ int sub_15AB20(_DWORD *a1, int a2, int a3)
 int sub_15AB90(_DWORD *a1, int a2, int a3)
 {
   int v3; // ecx
-  int result; // eax
+  int result = 0; // eax
   signed int v5; // ecx
 
   if ( a1 )
@@ -855,7 +855,7 @@ int sub_15B040(int a1, int a2)
 //----- (0015B060) --------------------------------------------------------
 int sub_15B060(int a1, int a2, int a3)
 {
-  int result; // eax
+  int result = 0; // eax
 
   if ( a1 )
   {
@@ -1141,7 +1141,7 @@ int sub_15B490(_DWORD *a1, int a2)
 //----- (0015B520) --------------------------------------------------------
 bool sub_15B520()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( dword_18A534 )
   {
@@ -1168,7 +1168,7 @@ bool sub_15B520()
 //----- (0015B814) --------------------------------------------------------
 bool sub_15B814()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( !dword_18A544 )
   {
@@ -1662,7 +1662,7 @@ void sub_15C125(int *a1)
 //----- (0015C179) --------------------------------------------------------
 bool sub_15C179()
 {
-  bool result; // eax
+  bool result = 0; // eax
 
   if ( dword_18A544 )
   {
@@ -1683,7 +1683,7 @@ int sub_15C24E(int a1, int a2)
 //----- (0015C730) --------------------------------------------------------
 char sub_15C730()
 {
-  char result; // al
+  char result = 0; // al
 
   if ( !dword_18A5B0 )
   {
@@ -3321,7 +3321,7 @@ int sub_15EEC4(int a1)
 //----- (0015EF04) --------------------------------------------------------
 int sub_15EF04()
 {
-  int result; // eax
+  int result = 0; // eax
 
   for ( ; dword_18ACE8; result = VCALL(dword_18ACE8 + 39, int (*)(int))(dword_18ACE8) )
     ;
@@ -5996,7 +5996,7 @@ int16_t sub_161437(
         _DWORD *a1,
         _WORD *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6030,7 +6030,7 @@ int16_t sub_16145B(
         _DWORD *a1,
         _WORD *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6066,7 +6066,7 @@ int16_t sub_161482(
         _DWORD *a1,
         _WORD *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6101,7 +6101,7 @@ int16_t sub_1614B0(
         _DWORD *a1,
         _WORD *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v3; // bx
 
   do
@@ -6140,7 +6140,7 @@ int16_t sub_1614E4(
         _DWORD *a1,
         unsigned int a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6175,7 +6175,7 @@ int16_t sub_161512(
         _DWORD *a1,
         _WORD *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v3; // bx
 
   do
@@ -6426,7 +6426,7 @@ int16_t sub_161611(
         _DWORD *a1,
         int16_t *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6460,7 +6460,7 @@ int16_t sub_161630(
         _DWORD *a1,
         int16_t *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6496,7 +6496,7 @@ int16_t sub_161652(
         _DWORD *a1,
         int16_t *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6531,7 +6531,7 @@ int16_t sub_161675(
         _DWORD *a1,
         int16_t *a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v3; // bx
 
   do
@@ -6570,7 +6570,7 @@ int16_t sub_16169E(
         _DWORD *a1,
         unsigned int a2)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6606,7 +6606,7 @@ int16_t sub_1616C1(
         int16_t *a2)
 {
   int16_t v2; // bx
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   do
   {
@@ -6908,7 +6908,7 @@ int16_t sub_161839(
         _DWORD *a2,
         _WORD *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -6946,7 +6946,7 @@ int16_t sub_16186B(
         _DWORD *a2,
         _WORD *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -6986,7 +6986,7 @@ int16_t sub_1618A0(
         _DWORD *a2,
         _WORD *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7024,7 +7024,7 @@ int16_t sub_1618DC(
         _DWORD *a2,
         _WORD *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v4; // bx
   int v5; // ebp
 
@@ -7066,7 +7066,7 @@ int16_t sub_16191E(
         _DWORD *a2,
         unsigned int a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7104,7 +7104,7 @@ int16_t sub_16195A(
         _DWORD *a2,
         _WORD *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v4; // bx
   int v5; // ebp
 
@@ -7378,7 +7378,7 @@ int16_t sub_161AB5(
         _DWORD *a2,
         int16_t *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7416,7 +7416,7 @@ int16_t sub_161AE2(
         _DWORD *a2,
         int16_t *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7456,7 +7456,7 @@ int16_t sub_161B12(
         _DWORD *a2,
         int16_t *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7494,7 +7494,7 @@ int16_t sub_161B43(
         _DWORD *a2,
         int16_t *a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int16_t v4; // bx
   int v5; // ebp
 
@@ -7536,7 +7536,7 @@ int16_t sub_161B7A(
         _DWORD *a2,
         unsigned int a3)
 {
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v4; // ebp
 
   do
@@ -7575,7 +7575,7 @@ int16_t sub_161BAB(
         int16_t *a3)
 {
   int16_t v3; // bx
-  int16_t result; // ax
+  int16_t result = 0; // ax
   int v5; // ebp
 
   do

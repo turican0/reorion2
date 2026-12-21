@@ -1091,7 +1091,7 @@ _WORD *sub_C3947()
   int v0; // ecx
   int16_t i; // bx
   int v2; // esi
-  _WORD *result; // eax
+  _WORD *result = 0; // eax
   int16_t v4; // dx
 
   v0 = 0;
@@ -2108,7 +2108,7 @@ int FormatPlanetSummary_C4B98(int a1, int a2, int a3)
 unsigned int sub_C4ED1( int a1, int a2, int a3)
 {
   int v3; // ecx
-  unsigned int result; // eax
+  unsigned int result = 0; // eax
   int16_t *v5; // eax
   int16_t v6; // dx
   int16_t v7; // di

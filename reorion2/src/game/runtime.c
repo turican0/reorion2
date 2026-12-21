@@ -20,7 +20,7 @@ void FatalError_163233(int a1, int a2)
 //----- (001632B0) --------------------------------------------------------
 int sub_1632B0(int a1, int a2)
 {
-  int result; // eax
+  int result = 0; // eax
   _DWORD v3[3]; // [esp+0h] [ebp-24h] BYREF
   char v4; // [esp+Ch] [ebp-18h]
 
@@ -37,7 +37,7 @@ int sub_1632B0(int a1, int a2)
 //----- (001632E8) --------------------------------------------------------
 int sub_1632E8(int a1, int a2, int a3, int a4)
 {
-  int result; // eax
+  int result = 0; // eax
   _DWORD v5[3]; // [esp+0h] [ebp-3Ch] BYREF
   uint8_t v6; // [esp+Ch] [ebp-30h]
   int *v7; // [esp+1Ch] [ebp-20h]
@@ -83,7 +83,7 @@ bool sub_1633C4(int a1, int a2, int a3, int a4)
 bool sub_163400(int a1, int a2, int a3, int a4)
 {
   int v4; // ebx
-  bool result; // eax
+  bool result = 0; // eax
   int16_t v6; // [esp+4h] [ebp-18h]
   _BYTE v7[12]; // [esp+8h] [ebp-14h] BYREF
   int v8; // [esp+14h] [ebp-8h]
@@ -110,7 +110,7 @@ bool sub_163400(int a1, int a2, int a3, int a4)
 //----- (00163484) --------------------------------------------------------
 int sub_163484()
 {
-  int result; // eax
+  int result = 0; // eax
   _BYTE v1[36]; // [esp+0h] [ebp-24h] BYREF
 
   if ( dword_18AD5C )

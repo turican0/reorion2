@@ -921,7 +921,7 @@ int sub_BA96D( int a1)
 int RemoveEmptyBuildQueueItems_BA9A5( int a1)
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 7; ++i )
@@ -2756,7 +2756,7 @@ char sub_BC7E3(int16_t *a1)
   int16_t i; // cx
   int v2; // ebx
   int v3; // eax
-  char result; // al
+  char result = 0; // al
 
   for ( i = 0; i < 6; ++i )
   {
@@ -2991,7 +2991,7 @@ int sub_BCBE6(int a1)
 int sub_BCC3D()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 3; ++i )
   {
@@ -3913,7 +3913,7 @@ LABEL_33:
 int sub_BDFB9()
 {
   int16_t i; // si
-  int result; // eax
+  int result = 0; // eax
   int16_t v2; // ax
   int16_t *v3; // eax
   int16_t v4; // di
@@ -4490,7 +4490,7 @@ void sub_BEBDC()
 int sub_BECA9(int16_t *a1)
 {
   int16_t i; // cx
-  int result; // eax
+  int result = 0; // eax
   int16_t v4; // [esp+4h] [ebp-8h] BYREF
   int16_t v5; // [esp+8h] [ebp-4h] BYREF
 

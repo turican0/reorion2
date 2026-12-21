@@ -225,7 +225,7 @@ void sub_AFBC1()
 //----- (000AFBCB) --------------------------------------------------------
 char sub_AFBCB(char *a1, int a2)
 {
-  char result; // al
+  char result = 0; // al
   char v4[20]; // [esp+0h] [ebp-14h] BYREF
 
   GetHelpLbxName_A6547(v4);
@@ -1878,7 +1878,7 @@ void RemoveBuildItemFromQueue_B206F( int a1, int a2)
 int16_t ClearBuildQueue_B20A1( int a1)
 {
   int16_t i; // bx
-  int16_t result; // ax
+  int16_t result = 0; // ax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 7; ++i )
@@ -1892,7 +1892,7 @@ int sub_B20BD()
 {
   int v0; // ebx
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   v0 = 0;
   do
@@ -2097,7 +2097,7 @@ int sub_B23FA( int a1, int a2, int a3)
 {
   int16_t i; // bx
   int v5; // edx
-  int result; // eax
+  int result = 0; // eax
   int v7; // edx
   int v8; // eax
   int v9; // edx

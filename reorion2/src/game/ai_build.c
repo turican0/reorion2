@@ -375,7 +375,7 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
   int v13; // eax
   int16_t v14; // si
   int16_t v15; // cx
-  int result; // eax
+  int result = 0; // eax
   int16_t i; // cx
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);

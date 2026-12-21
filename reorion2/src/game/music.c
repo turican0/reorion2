@@ -146,7 +146,7 @@ int sub_2490D(int16_t *a1)
 {
   int v1; // ebx
   int16_t v2; // cx
-  int result; // eax
+  int result = 0; // eax
 
   if ( optMusic_199BEF == 1 )
   {
@@ -174,7 +174,7 @@ int PlayRandomCombatMusic_2496C()
   int16_t v0; // dx
   int v1; // eax
   int v2; // eax
-  int result; // eax
+  int result = 0; // eax
 
   if ( optMusic_199BEF == 1 )
   {

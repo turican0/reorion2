@@ -11,7 +11,7 @@ char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4)
   _DWORD *v7; // eax
   unsigned int v8; // kr04_4
   int16_t v9; // cx
-  char result; // al
+  char result = 0; // al
   char v11[100]; // [esp+0h] [ebp-70h] BYREF
   char *v12; // [esp+64h] [ebp-Ch]
   int v13; // [esp+68h] [ebp-8h]

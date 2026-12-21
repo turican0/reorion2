@@ -646,7 +646,7 @@ int sub_918F4( int a1)
 int sub_9191D()
 {
   int16_t i; // dx
-  int result; // eax
+  int result = 0; // eax
 
   for ( i = 0; i < 5; ++i )
   {

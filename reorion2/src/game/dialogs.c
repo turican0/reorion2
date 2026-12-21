@@ -1112,7 +1112,7 @@ char FormatPlanetName_77E1F( int a1, char *a2, int a3)
   uint8_t v4; // al
   int v5; // ebx
   char *v6; // eax
-  char result; // al
+  char result = 0; // al
   char v8[30]; // [esp+0h] [ebp-4Ah] BYREF
   char v9; // [esp+1Eh] [ebp-2Ch]
   char *v10; // [esp+C8h] [ebp+7Eh]
@@ -1544,7 +1544,7 @@ char GetPlayerName_784A0( int a1, char *a2)
 {
   char *v2; // edi
   char *v3; // esi
-  char result; // al
+  char result = 0; // al
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   strcpy(a2, "Human");

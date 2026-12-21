@@ -29,7 +29,7 @@ int sub_EBA96()
   int v0; // edx
   int v1; // ebx
   _BOOL1 v2; // cl
-  int result; // eax
+  int result = 0; // eax
 
   v0 = numStars_19999A;
   v1 = numStars_19999A;

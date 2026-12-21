@@ -5853,7 +5853,7 @@ char sub_6C47E(int a1, char *a2, int a3, int a4)
   int v7; // eax
   int v8; // eax
   int v9; // eax
-  char result; // al
+  char result = 0; // al
   char v13[20]; // [esp+Ch] [ebp-20h] BYREF
   int v14; // [esp+20h] [ebp-Ch]
   int v15; // [esp+24h] [ebp-8h]
@@ -6026,7 +6026,7 @@ char GetShipName_6C897(int a1, int a2, int a3, char *a4)
 {
   int v4; // edx
   char *v5; // esi
-  char result; // al
+  char result = 0; // al
 
   v4 = 48 * a1 + 8 * a2;
   MarkBlock_1112EC((uint8_t*)dword_192EE8, v4);

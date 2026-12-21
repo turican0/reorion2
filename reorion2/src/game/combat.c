@@ -469,7 +469,7 @@ int sub_40C2A( int a1, int a2)
 char GetMonsterName_40CC3( int a1, char *a2)
 {
   char *v2; // esi
-  char result; // al
+  char result = 0; // al
   char *v4; // esi
   char *v5; // esi
   _DWORD v6[5]; // [esp+0h] [ebp-14h] BYREF
@@ -605,7 +605,7 @@ char sub_40D40(char *a1, _DWORD *a2, int a3, int a4, int a5)
   char *v93; // edi
   char *v94; // edi
   char *v95; // edi
-  char result; // al
+  char result = 0; // al
   _DWORD *v97; // [esp-4h] [ebp-4Ah]
   _DWORD *v98; // [esp-4h] [ebp-4Ah]
   _DWORD *v99; // [esp-4h] [ebp-4Ah]
@@ -1682,7 +1682,7 @@ int sub_420C0( int a1)
 int sub_4213B( int a1)
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 4; ++i )

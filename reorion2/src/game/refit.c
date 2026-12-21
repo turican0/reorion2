@@ -118,7 +118,7 @@ unsigned int sub_C1209()
   int16_t i; // si
   int v1; // edi
   _BYTE *v2; // eax
-  unsigned int result; // eax
+  unsigned int result = 0; // eax
 
   for ( i = 0; i < 15; ++i )
   {
@@ -144,7 +144,7 @@ int sub_C12AB()
 {
   int16_t v0; // dx
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
 
   v0 = 0;
   for ( i = 0; i < 500; ++i )

@@ -2398,7 +2398,7 @@ void sub_5B649(int a1)
 int sub_5BC24(int a1)
 {
   int16_t i; // bx
-  int result; // eax
+  int result = 0; // eax
   int v4; // edx
   char v5; // cl
 
@@ -3550,7 +3550,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
 int DrawRaceNameScreen_5D273()
 {
   int v0; // eax
-  int result; // eax
+  int result = 0; // eax
 
   if ( word_19994C )
   {

@@ -1323,7 +1323,7 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a3, int a4)
 //----- (0007E913) --------------------------------------------------------
 char LoadMonthNames_7E913()
 {
-  char result; // al
+  char result = 0; // al
 
   strcpy(monthNames_19BFE8, GetHString_7A990(0xBEu));
   strcpy(byte_19BFEE, GetHString_7A990(0xBFu));
@@ -1472,7 +1472,7 @@ int sub_7ED66(int a1, int a2)
 {
   int16_t v2; // bx
   int16_t v3; // dx
-  int result; // eax
+  int result = 0; // eax
 
   byte_19C062 = 1;
   v2 = word_19983C;
@@ -3574,7 +3574,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   ServiceAudioTick_FE8BE(dword_192688, 1000, 210, a4);
   if ( byte_19A005 )
   {
-    sub_81ABE(v8, 1000, 210, a4);
+    sub_81ABE(0, 1000, 210, a4);
     byte_19A005 = 0;
     BeginScreen_8F1C4((void (*)(int, int))sub_81395, v21, 5);
     sub_124B65();
@@ -3588,7 +3588,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
          || word_19994C )
   {
     word_19994C = 0;
-    sub_81ABE(v8, (int)v21, 5, a4);
+    sub_81ABE(0, (int)v21, 5, a4);
     BeginScreen_8F1C4((void (*)(int, int))sub_81381, v21, 5);
   }
   else
@@ -3711,7 +3711,7 @@ LABEL_51:
       }
       goto LABEL_23;
     }
-    sub_81ABE(v8, 1000, 210, a4);
+    sub_81ABE(0, 1000, 210, a4);
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
     v10 = dword_19C08C;
