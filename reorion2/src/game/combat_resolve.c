@@ -16,119 +16,95 @@ int GetCombatantName_E5DE8(int a1)
 //----- (000E5E09) --------------------------------------------------------
 int sub_E5E09(int a1)
 {
-  type_player *v1; // edi
-  int v2; // esi
-  unsigned int v3; // ebx
-  int v4; // ecx
-  int v6; // eax
-  int v7; // ecx
+  type_leader *leader;
+  int k;
+  int best;
+  int bonus;
 
-  v1 = &players_197F98[a1];
-  v2 = 0;
-  v3 = ((int)(intptr_t)leaders_1930DC) + 3953;
-  while ( v3 > ((int)(intptr_t)leaders_1930DC) )
+  /* the best combat bonus of the player's leaders (skill 0x20: 15 per level, 0x10: 10 per level) */
+  best = 0;
+  for ( k = 66; k >= 0; --k )
   {
-    v4 = *(char *)(v3 - 1);
-    v3 -= 59;
-    if ( v4 == (v1 - players_197F98) && *(_BYTE *)(v3 + 57) <= 1u )
-    {
-      v6 = (int)(v3 - ((int)(intptr_t)leaders_1930DC)) / 59;
-      v7 = 0;
-      if ( (*(_BYTE *)(v3 + 38) & 0x20) != 0 )
-      {
-        v7 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v6) + 1);
-      }
-      else if ( (*(_BYTE *)(v3 + 38) & 0x10) != 0 )
-      {
-        v7 = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(v6) + 1);
-      }
-      if ( v2 < v7 )
-        v2 = v7;
-    }
+    leader = &leaders_1930DC[k];
+    if ( leader->playerIndex != a1 || leader->status > 1u )
+      continue;
+    bonus = 0;
+    if ( (leader->commonSkills & 0x20) != 0 )
+      bonus = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(k) + 1);
+    else if ( (leader->commonSkills & 0x10) != 0 )
+      bonus = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(k) + 1);
+    if ( best < bonus )
+      best = bonus;
   }
-  return v2;   /* wave 181: tail loc_E1F95 `mov     eax, esi` */
+  return best;   /* wave 181: tail loc_E1F95 `mov     eax, esi` */
 }
 
 
 //----- (000E5EB3) --------------------------------------------------------
 void sub_E5EB3( int a1, int a2, int a3)
 {
-  type_planet *v4; // esi
-  int v5; // ecx
-  unsigned int i; // ecx
-  _WORD *v7; // eax
-  type_player *v8; // edx
-  _BYTE *j; // eax
-  int v10; // eax
-  type_star *v11; // edx
-  int16_t v12; // [esp+0h] [ebp-18h]
-  char v13; // [esp+14h] [ebp-4h]
+  type_planet *planet;
+  type_colony *col;
+  type_player *player;
+  int c;
+  int k;
+  int16_t planetIndex;
+  char v13;
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v12 = a1;   /* wave 181: v12 saved by the prologue (push eax) */
+  planetIndex = a1;   /* wave 181: v12 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v13 = 0;
-  v4 = &planets_1930D4[a1];
-  if ( a3 || (v5 = v4->colony, v5 == -1) )
+  planet = &planets_1930D4[a1];
+  if ( a3 || planet->colony == -1 )
   {
-    for ( i = (uint8_t*)colonies_192B18; *(char *)(i + 1) != (_WORD)a2; i += 361 )
+    for ( c = 0; colonies_192B18[c].unknown1 != (uint16_t)a2; ++c )
       ;
   }
   else
   {
     v13 = 1;
-    i = (uint8_t *)&colonies_192B18[v5];
+    c = planet->colony;
   }
-  if ( (uint8_t *)&colonies_192B18[numColonies_199996] <= i )
-    numColonies_199996 = (int)((uint8_t*)i - (uint8_t*)colonies_192B18) / 361 + 1;
-  sub_12D75((int)((uint8_t*)i - (uint8_t*)colonies_192B18) / 361, v12, a2);
-  *(_BYTE *)(i + 1) = -1;
+  if ( numColonies_199996 <= c )
+    numColonies_199996 = c + 1;
+  col = &colonies_192B18[c];
+  sub_12D75(c, planetIndex, a2);
+  col->unknown1 = -1;
   if ( a3 )
   {
-    *(_BYTE *)(i + 6) = 1;
-    *(_BYTE *)(i + 10) = 0;
-    *(_BYTE *)(i + 226) = g_orion150 && v4->type != 3 ? 2 : v4->climate;   /* 1.50 0E6049: sub_1E48E2 */
+    /* an outpost */
+    col->isOutpost = 1;
+    col->population = 0;
+    col->climate = g_orion150 && planet->type != 3 ? 2 : planet->climate;   /* 1.50 0E6049: sub_1E48E2 */
   }
   else
   {
-    *(_BYTE *)(i + 10) = 1;
-    v7 = (_WORD *)(i + 12);
-    if ( !v4->foodbase || (v8 = &players_197F98[(int16_t)a2], v8->traits[18]) || v8->traits[17] )
-    {
-      *v7 &= 0xFE7Fu;
-      *(_BYTE *)v7 |= 0x80u;
-    }
+    /* the first colonist: job 1 without food, race and loyalty a2, flag 0x200 */
+    col->population = 1;
+    if ( !planet->foodbase || (player = &players_197F98[(int16_t)a2], player->traits[18]) || player->traits[17] )
+      col->colonists[0] = (col->colonists[0] & ~0x180u) | 0x80u;
     else
+      col->colonists[0] &= ~0x180u;
+    col->colonists[0] = (col->colonists[0] & ~0xFu) | (a2 & 0xF);
+    col->colonists[0] = (col->colonists[0] & ~0x70u) | (16 * (a2 & 7));
+    col->colonists[0] |= 0x200u;
+    if ( planet->special == 6 )
     {
-      *v7 &= 0xFE7Fu;
-    }
-    *(_BYTE *)v7 &= 0xF0u;
-    *(_DWORD *)v7 |= a2 & 0xF;
-    *(_BYTE *)v7 &= 0x8Fu;
-    *(_DWORD *)v7 |= 16 * (a2 & 7);
-    *(_BYTE *)(i + 13) |= 2u;
-    if ( v4->special == 6 )
-    {
-      for ( j = (_BYTE *)(i + 16); (unsigned int)j < i + 28; *(j - 3) |= 2u )
-      {
-        *j |= 9u;
-        *(_WORD *)j &= 0xFE09u;
-        *(_DWORD *)j |= 16 * (a2 & 7);
-        j += 4;
-      }
-      *(_BYTE *)(i + 10) = 4;
-      v10 = 113 * v4->star;
-      v11 = stars_19306C;
-      v4->special = 0;
-      *(_BYTE *)((uint8_t*)v11 + v10 + 40) = 0;
+      /* natives: three colonists of race 9 */
+      for ( k = 1; k <= 3; ++k )
+        col->colonists[k] = (((col->colonists[k] | 9) & ~0x1F6u) | (16 * (a2 & 7))) | 0x200u;
+      col->population = 4;
+      planet->special = 0;
+      stars_19306C[planet->star].special = 0;
     }
     if ( v13 )
-      *(_BYTE *)(i + 332) = 1;
-    UpdateColony_E2A70((int)((uint8_t*)i - (uint8_t*)colonies_192B18) / 361, a2);
-    *(_WORD *)(i + 291) = -39;
+      col->buildings[22] = 1;
+    UpdateColony_E2A70(c, a2);
+    col->finishedProduction = -39;
   }
-  *(_WORD *)(i + 277) = -1;
-  UpdateStarSummary_E5296(&stars_19306C[v4->star]);
+  col->buildQueue[0] = -1;
+  UpdateStarSummary_E5296(&stars_19306C[planet->star]);
 }
 
 
@@ -154,220 +130,177 @@ int sub_E607F(int a1, int a2)
 
 
 //----- (000E608B) --------------------------------------------------------
-int sub_E608B(int a1)
+int sub_E608B(type_star *a1)
 {
-  int16_t v2; // ax
-  int v3; // edx
-  int v4; // ebx
+  int16_t k;
+  int count;
+  int planet;
 
-  v2 = 5;
-  v3 = 0;
-  do
+  /* free planets of the star */
+  count = 0;
+  for ( k = 4; k >= 0; --k )
   {
-    v4 = *(int16_t *)(a1 + 2 * --v2 + 74);
-    if ( v4 != -1 && planets_1930D4[v4].colony == -1 )
-      ++v3;
+    planet = a1->planetIndex[k];
+    if ( planet != -1 && planets_1930D4[planet].colony == -1 )
+      ++count;
   }
-  while ( v2 > 0 );
-  return v3;
+  return count;
 }
 
 
 //----- (000E60C8) --------------------------------------------------------
-int sub_E60C8(int a1, int a2)
+int sub_E60C8(type_star *a1, int a2)
 {
-  int16_t v4; // bx
-  int v5; // edx
-  int v6; // eax
-  int16_t *v7; // eax
-  int v8; // eax
-  type_colony *v9; // eax
+  int16_t k;
+  int count;
+  int planet;
+  int colony;
 
-  v4 = 5;
-  v5 = 0;
-  do
+  /* habitable planets of the star that are free or an outpost of player a2 */
+  count = 0;
+  for ( k = 4; k >= 0; --k )
   {
-    v6 = *(int16_t *)(a1 + 2 * --v4 + 74);
-    if ( v6 != -1 )
-    {
-      v7 = (int16_t *)&planets_1930D4[v6];
-      if ( *((_BYTE *)v7 + 4) == 3 )
-      {
-        v8 = *v7;
-        if ( v8 == -1 || (v9 = &colonies_192B18[v8], v9->isOutpost) && v9->owner == a2 )
-          ++v5;
-      }
-    }
+    planet = a1->planetIndex[k];
+    if ( planet == -1 || planets_1930D4[planet].type != 3 )
+      continue;
+    colony = planets_1930D4[planet].colony;
+    if ( colony == -1 || colonies_192B18[colony].isOutpost && colonies_192B18[colony].owner == a2 )
+      ++count;
   }
-  while ( v4 > 0 );
-  return v5;
+  return count;
 }
 
 
 //----- (000E6132) --------------------------------------------------------
-int sub_E6132(int a1)
+int sub_E6132(type_star *a1)
 {
-  int16_t v2; // ax
-  int v3; // edx
-  int v4; // ebx
+  int16_t k;
+  int count;
+  int planet;
 
-  v2 = 5;
-  v3 = 0;
-  do
+  /* free planets of the star (the outpost variant of sub_E608B) */
+  count = 0;
+  for ( k = 4; k >= 0; --k )
   {
-    v4 = *(int16_t *)(a1 + 2 * --v2 + 74);
-    if ( v4 != -1 && planets_1930D4[v4].colony == -1 )
-      ++v3;
+    planet = a1->planetIndex[k];
+    if ( planet != -1 && planets_1930D4[planet].colony == -1 )
+      ++count;
   }
-  while ( v2 > 0 );
-  return v3;
+  return count;
 }
 
 
 //----- (000E6170) --------------------------------------------------------
-char sub_E6170()
+void sub_E6170()
 {
-  unsigned int i; // eax
-  type_ship *v1; // ebx
-  type_star *v2; // edx
-  type_star *v3; // eax
-  int v4; // eax
-  type_colony *v5; // ebx
-  type_star *v6; // edx
-  type_star *v7; // eax
-  uint8_t* v8; // ebx
-  type_ship *v9; // eax
-  type_star *v10; // ebx
-  unsigned int v11; // edx
-  uint8_t v12; // dl
-  int16_t v13; // ax
-  type_colony *v14; // ebx
-  _BOOL1 v15; // cl
-  int v16; // edx
-  int v17; // eax
-  type_player *v18; // ecx
-  int16_t v20; // [esp-4h] [ebp-1Ch]
-  _BYTE v21[72]; // [esp+0h] [ebp-18h] BYREF
-  _BYTE v22[72]; // [esp+48h] [ebp+30h] BYREF
+  int s;
+  type_ship *ship;
+  type_colony *col;
+  type_star *star;
+  unsigned int colonizer;
+  uint8_t policy;
+  char failed;
+  int v16;
+  int16_t v20;
+  _BYTE v21[72]; // [esp+0h] [ebp-18h] BYREF - outpost ships per star (player bits)
+  _BYTE v22[72]; // [esp+48h] [ebp+30h] BYREF - colony ships and colony bases per star
   int v23 = 0; // [esp+90h] [ebp+78h]
   int v24 = 0; // [esp+94h] [ebp+7Ch]
-  int v25; // [esp+98h] [ebp+80h]
-  int v26; // [esp+9Ch] [ebp+84h]
-  int16_t v27; // [esp+A0h] [ebp+88h]
+  int v25 = 0; // [esp+98h] [ebp+80h] - was uninitialized (stack garbage into the turn message)
+  int v26 = 0; // [esp+9Ch] [ebp+84h] - was uninitialized
+  int16_t v27 = 0; // [esp+A0h] [ebp+88h] - was uninitialized
 
   memset(v21, 0, sizeof(v21));
   memset(v22, 0, sizeof(v22));
-  for ( i = (uint8_t *)&stars_19306C[numStars_19999A]; i > (uint8_t*)stars_19306C; i -= 113 )
-    *(_BYTE *)(i - 58) = 8;
-  v1 = &ships_197F9C[numShips_199994];
-  while ( v1 > ships_197F9C )
+  for ( s = numStars_19999A - 1; s >= 0; --s )
+    stars_19306C[s].colonizePlayer = 8;
+  /* who may colonize each star: 8 nobody yet, -1 more players */
+  for ( ship = &ships_197F9C[numShips_199994]; ship > ships_197F9C; )
   {
-    --v1;
-    if ( !v1->status && (v1->design.type == 1 || v1->design.type == 4) && v1->star < 72 )
+    --ship;
+    if ( ship->status || (ship->design.type != 1 && ship->design.type != 4) || ship->star >= 72 )
+      continue;
+    star = &stars_19306C[ship->star];
+    if ( star->colonizePlayer == 8
+      || g_orion150 && star->colonizePlayer == (uint8_t)ship->owner )   /* 1.50 E6247: jz loc_E6211 */
     {
-      v2 = stars_19306C;
-      v3 = &stars_19306C[v1->star];
-      if ( v3->colonizePlayer == 8
-        || g_orion150 && v3->colonizePlayer == (uint8_t)v1->owner )   /* 1.50 E6247: jz loc_E6211 */
-      {
-        v3->colonizePlayer = (uint8_t)v1->owner;
-        v4 = (((int)(intptr_t)v3) - ((int)(intptr_t)v2)) / 113;
-        if ( v1->design.type == 4 )
-          v21[v4] |= 1 << (uint8_t)v1->owner;
-        else
-          v22[v4] |= 1 << (uint8_t)v1->owner;
-      }
-      else if ( v3->colonizePlayer != (uint8_t)v1->owner )
-      {
-        v3->colonizePlayer = -1;
-      }
+      star->colonizePlayer = (uint8_t)ship->owner;
+      if ( ship->design.type == 4 )
+        v21[ship->star] |= 1 << (uint8_t)ship->owner;
+      else
+        v22[ship->star] |= 1 << (uint8_t)ship->owner;
+    }
+    else if ( star->colonizePlayer != (uint8_t)ship->owner )
+    {
+      star->colonizePlayer = -1;
     }
   }
-  v5 = &colonies_192B18[numColonies_199996];
-  while ( v5 > colonies_192B18 )
+  for ( col = &colonies_192B18[numColonies_199996]; col > colonies_192B18; )
   {
-    --v5;
-    if ( v5->owner != -1 && (int8_t)v5->buildings[11] )
+    --col;
+    if ( col->owner == -1 || !(int8_t)col->buildings[11] )
+      continue;
+    star = &stars_19306C[planets_1930D4[col->planet].star];
+    if ( star->colonizePlayer == 8
+      || g_orion150 && star->colonizePlayer == (uint8_t)col->owner )   /* 1.50 E62C6: jz loc_E62A6 */
     {
-      v6 = stars_19306C;
-      v7 = &stars_19306C[planets_1930D4[v5->planet].star];
-      if ( v7->colonizePlayer == 8
-        || g_orion150 && v7->colonizePlayer == (uint8_t)*((char *)v5) )   /* 1.50 E62C6: jz loc_E62A6 */
-      {
-        v7->colonizePlayer = v5->owner;
-        v22[(((int)(intptr_t)v7) - ((int)(intptr_t)v6)) / 113] |= 1 << v5->owner;
-      }
-      else if ( v7->colonizePlayer != v5->owner )
-      {
-        v7->colonizePlayer = -1;
-      }
+      star->colonizePlayer = col->owner;
+      v22[star - stars_19306C] |= 1 << col->owner;
+    }
+    else if ( star->colonizePlayer != col->owner )
+    {
+      star->colonizePlayer = -1;
     }
   }
-  v8 = 113 * numStars_19999A + (uint8_t*)stars_19306C;
-  while ( v8 > (uint8_t*)stars_19306C )
+  /* no free planet for the colonizer's ships */
+  for ( s = numStars_19999A - 1; s >= 0; --s )
   {
-    v8 -= 113;
-    if ( *(_BYTE *)(v8 + 55) == 8
-      || ((((int)(uint8_t)v22[(int)(v8 - (uint8_t*)stars_19306C) / 113] >> *(_BYTE *)(v8 + 55)) & 1) == 0
-       || (int16_t)sub_E60C8(v8, *(char *)(v8 + 55)) <= 0)
-      && ((((int)(uint8_t)v21[(int)(v8 - (uint8_t*)stars_19306C) / 113] >> *(_BYTE *)(v8 + 55)) & 1) == 0
-       || (int16_t)sub_E6132(v8) <= 0) )
+    star = &stars_19306C[s];
+    if ( star->colonizePlayer == 8
+      || ((((int)(uint8_t)v22[s] >> star->colonizePlayer) & 1) == 0
+       || (int16_t)sub_E60C8(star, (int8_t)star->colonizePlayer) <= 0)
+      && ((((int)(uint8_t)v21[s] >> star->colonizePlayer) & 1) == 0
+       || (int16_t)sub_E6132(star) <= 0) )
     {
-      *(_BYTE *)(v8 + 55) = -1;
+      star->colonizePlayer = -1;
     }
   }
-  v9 = &ships_197F9C[numShips_199994];
-  while ( v9 > ships_197F9C )
+  /* warships of an enemy of the colonizer block it */
+  for ( ship = &ships_197F9C[numShips_199994]; ship > ships_197F9C; )
   {
-    --v9;
-    if ( !v9->status && !v9->design.type && v9->star < 72 )
+    --ship;
+    if ( ship->status || ship->design.type || ship->star >= 72 )
+      continue;
+    star = &stars_19306C[ship->star];
+    colonizer = (int8_t)star->colonizePlayer;
+    if ( colonizer < 8 && star->colonizePlayer != (uint8_t)ship->owner
+      && (ship->owner >= 8 || (policy = players_197F98[colonizer].foreignPolicies[ship->owner], policy >= 4u) && policy <= 6u) )
+      star->colonizePlayer = -1;
+  }
+  /* colony bases that cannot colonize give their cost back */
+  for ( col = &colonies_192B18[numColonies_199996]; col > colonies_192B18; )
+  {
+    --col;
+    if ( col->owner == -1 || !col->buildings[11] )
+      continue;
+    star = &stars_19306C[planets_1930D4[col->planet].star];
+    failed = star->colonizePlayer != (uint8_t)col->owner;
+    if ( !failed )
+      failed = (int16_t)sub_E60C8(star, col->owner) == 0;
+    if ( failed )
     {
-      v10 = &stars_19306C[v9->star];
-      v11 = (int8_t)v10->colonizePlayer;
-      if ( v11 < 8 && v10->colonizePlayer != (uint8_t)v9->owner )
-      {
-        if ( v9->owner >= 8
-          || (v12 = players_197F98[v11].foreignPolicies[v9->owner], v12 >= 4u) && v12 <= 6u )
-        {
-          v10->colonizePlayer = -1;
-        }
-      }
+      v16 = dword_17EC16 / 2;
+      BYTE2(v23) = (uint8_t)col->planet;
+      col->buildings[11] = 0;
+      players_197F98[col->owner].bc += v16;
+      v20 = col->owner;
+      LOBYTE(v23) = 0;
+      HIBYTE(v23) = 0;
+      LOWORD(v24) = 11;
+      HIWORD(v24) = v16;
+      AddTurnMessage_EF629(v23, v24, v25, v26, v27, v20);
     }
   }
-  LOBYTE(v13) = (uint8_t*)colonies_192B18;
-  v14 = &colonies_192B18[numColonies_199996];
-  while ( v14 > colonies_192B18 )
-  {
-    --v14;
-    if ( (char)*((uint8_t *)v14) != -1 && v14->buildings[11] )
-    {
-      LOBYTE(v13) = stars_19306C[planets_1930D4[v14->planet].star].colonizePlayer != (uint8_t)v14->owner;
-      v15 = v13;
-      if ( stars_19306C[planets_1930D4[v14->planet].star].colonizePlayer == (uint8_t)v14->owner )
-      {
-        v13 = sub_E60C8(
-                (uint8_t*)stars_19306C + 113 * planets_1930D4[v14->planet].star,
-                (char)*((uint8_t *)v14));
-        v15 = v13 == 0;
-      }
-      if ( v15 )
-      {
-        v16 = dword_17EC16 / 2;
-        BYTE2(v23) = ((uint8_t *)v14)[2];
-        v17 = 3753 * (char)*((uint8_t *)v14);
-        v18 = players_197F98;
-        v14->buildings[11] = 0;
-        *(_DWORD *)((uint8_t*)v18 + v17 + 50) += v16;
-        v20 = (char)*((uint8_t *)v14);
-        LOBYTE(v23) = 0;
-        HIBYTE(v23) = 0;
-        LOWORD(v24) = 11;
-        HIWORD(v24) = v16;
-        LOBYTE(v13) = AddTurnMessage_EF629(v23, v24, v25, v26, v27, v20);
-      }
-    }
-  }
-  return v13;
 }
 
 
@@ -395,10 +328,10 @@ int sub_E64F4()
   v1 = &stars_19306C[numStars_19999A];
   while ( v1 > stars_19306C )
   {
-    v2 = *(char *)(((unsigned int)(intptr_t)v1) - 58);
+    v2 = (char)v1[-1].colonizePlayer;
     --v1;
     if ( v2 != -1 )
-      v12[v2] += sub_E608B(((unsigned int)(intptr_t)v1));
+      v12[v2] += sub_E608B(v1);
   }
   for ( i = 0; i < 250; ++i )
   {

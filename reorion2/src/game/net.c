@@ -5446,7 +5446,7 @@ char sub_FDB01( int a1, int a2)
     v3 = sub_FDAA7(v21, 4, v29, 0);
     if ( g_orion150 && *Hook150_Eseg(0x23F0D3) == 1 )   /* 1.50 FDB90: sub_1E4510 */
     {
-      if ( !(int16_t)sub_E60C8(113 * v29 + (uint8_t*)stars_19306C, v25) )
+      if ( !(int16_t)sub_E60C8(&stars_19306C[v29], v25) )
         v27 = 0;
       v3 = 0;
     }
@@ -5577,7 +5577,7 @@ LABEL_57:
     DestroyShip_A163A((int)(v26 - (uint8_t*)ships_197F9C) / 129, a2);
     Hook150_1E04EA();   /* 1.50 0FDF60 */
   }
-  if ( !(uint16_t)sub_E60C8((uint8_t *)&stars_19306C[(int16_t)a2], v21) )
+  if ( !(uint16_t)sub_E60C8(&stars_19306C[(int16_t)a2], v21) )
   {
     SetBit_127712((int)&unk_1AB504, (int16_t)a2);
     while ( v2 )
