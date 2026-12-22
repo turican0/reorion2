@@ -1093,8 +1093,8 @@ void sub_E78A7(int a1, int a2, int a3, int a4, int16_t a5, unsigned int *a6, int
   {
     v27 = word_1AA380[--v29];
     v8 = &colonies_192B18[v27];
-    v9 = sub_E5AE7(((_BYTE *)v8));
-    v26 = (char)(uint8_t)v8->owner;
+    v9 = sub_E5AE7((_BYTE *)v8);
+    v26 = v8->owner;
     v10 = *(_DWORD *)(a2 + 4 * v26);
     v11 = *(_DWORD *)(a1 + 4 * v26);
     v12 = *(_DWORD *)(a3 + 4 * v9);
@@ -1366,7 +1366,7 @@ unsigned int sub_E7DCA(int a1, int16_t a2, _WORD *a3, _WORD *a4, _BYTE *a5)
     v23 = 0;
     v25 = (int16_t)v18;
     v32 = -1;
-    sub_E76B2(v19, v20, (unsigned int *)v21, (int16_t)v18, v17);
+    sub_E76B2(v19, v20, (unsigned int *)v21, v18, v17);
     v26 = 0;
     v29 = -1;
     sub_E78A7((int)v19, (int)v20, (int)v21, v25, v24, &v26, (int16_t *)&v29, v28);
@@ -1727,7 +1727,7 @@ void ShowColonyReport_E85F7(type_combat_report *report)
   {
     int seed = GetRandomSeed_12484C();
 
-    ShowColonyAttacked_B7491(&report->armies[0], &report->armies[1], report->seed, (uint16_t)planets_1930D4[report->planet].colony);
+    ShowColonyAttacked_B7491(&report->armies[0], &report->armies[1], report->seed, planets_1930D4[report->planet].colony);
     sub_F3E42(1);
     SetRandomSeed_124820(seed);
   }
@@ -1765,7 +1765,7 @@ int sub_E86E7( int16_t a1, int a2)
     --v5;
     if ( (v6 & 1) != 0 )
     {
-      if ( IsStarInPlayerRange_FF666(((unsigned int)(intptr_t)v5), a1) )
+      if ( IsStarInPlayerRange_FF666((unsigned int)(intptr_t)v5, a1) )
         ++v4;
     }
   }
@@ -2227,13 +2227,13 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, uint16_t a2, int16_t a3, int16_t a
   }
   v26 = (int16_t)v39;
   v27 = (int16_t)v37;
-  v28 = (int16_t)a1;
+  v28 = a1;
   CollectCombatShips_E6A0C(v24, a1, v37, &v38, &v31, v39, &v32, &v34);
   v12 = v31;
   v13 = v26;
   v14 = &v24[v38];
   /* wave 184: E9551 - eax = attacker, edx = &v24[v38], ebx = v31, ecx = defender, then the stack */
-  report->result = StartCombat_E7343((int16_t)v37, &v24[v38], v31, (int16_t)v39, &v24[v32], v34, v28, v35, a6, report);
+  report->result = StartCombat_E7343(v37, &v24[v38], v31, v39, &v24[v32], v34, v28, v35, a6, report);
   v15 = (int16_t)v33;
   if ( (int16_t)v33 != -1 )
   {
@@ -2429,7 +2429,7 @@ void sub_E9927_131(type_star *a1)
   int16_t v32; // [esp+34h] [ebp-8h]
   int16_t v33; // [esp+38h] [ebp-4h]
 
-  v30 = (a1 - stars_19306C);
+  v30 = a1 - stars_19306C;
   sub_E98F2((int)((_BYTE *)a1));
   if ( a1->special && !starMonsters_1AA3B4[v30] )
   {
@@ -2532,8 +2532,8 @@ LABEL_18:
       v33 = sub_E9871((int)((_BYTE *)a1), (uint8_t (*)(int))sub_E9869, 113, (int)((_BYTE *)a1));
       v27 = (int16_t)v33;
       v26 = v32;
-      sub_12D75((v8 - colonies_192B18), (int16_t)v33, v32);
-      v10 = ((int)(intptr_t)v8);
+      sub_12D75(v8 - colonies_192B18, (int16_t)v33, v32);
+      v10 = (int)(intptr_t)v8;
       v11 = sub_E0C1D((char *)v8, v26);
       v8->population = v11;
       if ( v11 > 3u )
@@ -3114,7 +3114,7 @@ void sub_EA91B(int a1)
   else
   {
     v1 = sub_E69F7(word_1AAF8F[v11 / 2]);
-    sub_F8F98((int16_t)v6, (int16_t)v13, word_1AAF8D[v11 / 2], v1, v12);
+    sub_F8F98(v6, (int16_t)v13, word_1AAF8D[v11 / 2], v1, v12);
     byte_1AAF8B[v11] = 23;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xEA8C3 je epilog funkce */
@@ -3552,19 +3552,19 @@ int16_t sub_EB192(int16_t a1)
           v25 = v4->owner;
           v10 = &stars_19306C[planets_1930D4[v9].star];
           v30 = 0;
-          if ( IsStarWithinExtendedRange_FF68A(((int)(intptr_t)v10), v25) )
+          if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)v10, v25) )
           {
             v25 = v4->owner;
             v11 = &stars_19306C[planets_1930D4[v8->planet].star];
             v30 = 1;
-            if ( IsStarInPlayerRange_FF666(((int)(intptr_t)v11), v25) )
+            if ( IsStarInPlayerRange_FF666((int)(intptr_t)v11, v25) )
               *(_BYTE *)(v6 + v8->owner + 1429) = 1;
           }
-          if ( IsStarWithinExtendedRange_FF68A(((int)(intptr_t)v7), v8->owner) )
+          if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)v7, v8->owner) )
           {
             v12 = v8->owner;
             v30 = 1;
-            if ( IsStarInPlayerRange_FF666(((int)(intptr_t)v7), v12) )
+            if ( IsStarInPlayerRange_FF666((int)(intptr_t)v7, v12) )
               *(_BYTE *)(v26 + v4->owner + 1429) = 1;
           }
           if ( v30 )

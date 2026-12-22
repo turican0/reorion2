@@ -38,14 +38,14 @@ int ReadKey_12C2E1()
   v1 = keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3++];
   keyBufferRead_1BC2E3 = (uint8_t)keyBufferRead_1BC2E3 % 10;
   keyAvailable_1BC2E4 = keyBufferRead_1BC2E3 != keyBufferWrite_1BC2E2;
-  return (int)PortGr_Value(17, (uint32_t)v1);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(17, v1);   /* wave 183: GAMEPLAY point */
 }
 
 
 //----- (0012C35B) --------------------------------------------------------
 int PeekKey_12C35B()
 {
-  return (int)PortGr_Value(18, (uint32_t)keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3]);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(18, keyBuffer_1BC2AC[(uint8_t)keyBufferRead_1BC2E3]);   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -75,9 +75,9 @@ char KeyPressed_12C392()
   }
   /* wave 183: GAMEPLAY point - the original's answer (AL) */
   if ( keyAvailable_1BC2E4 != 1 )
-    return (char)PortGr_Value(16, 0);
+    return PortGr_Value(16, 0);
   keyAvailable_1BC2E4 = 0;
-  return (char)PortGr_Value(16, 1);
+  return PortGr_Value(16, 1);
 }
 
 

@@ -62,7 +62,7 @@ void CouncilScreen_15239(int16_t *a1)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), (int)&byte_199F28);
+  sub_FE8C8((int)(intptr_t)mainPool_192ED4, (int)&byte_199F28);
   SetAutoFunction_107BA(&dword_19ABA0);
   BeginScreen_8F1C4((void (*)(int, int))DrawMainScreenView_84555, &byte_199F28, 0);
 }
@@ -170,7 +170,7 @@ void DrawCouncilScreen_15421()
   while ( (int16_t)v20 < 2 );
   v3 = sprintf(v14, "%d %s", word_19A0D6, (char *)dword_19A0D0);
   v4 = 0;
-  v5 = PrintCentered_1210FD(320, (int16_t)(30), v14);
+  v5 = PrintCentered_1210FD(320, 30, v14);
   while ( v4 < (uint8_t)byte_19A0DB )
   {
     if ( (byte_19A0DE == 2 || byte_19A0DE == 3) && byte_19A0DA == (uint8_t)byte_19A030[v4] )
@@ -205,7 +205,7 @@ void DrawCouncilScreen_15421()
   SetFontEffectColors_120DED(0, 0);
   SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, ((int)(intptr_t)dword_19A0C4), 550)), ((int)(intptr_t)dword_19A0C4), 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4, 550), (int)(intptr_t)dword_19A0C4, 550);
   v13 = PlayMusic_24677(119, -1, 1);
   ServiceAudioTick_FE8BE(v13, -1, 1, v11);
 }
@@ -308,7 +308,7 @@ void CouncilSession_156D4(int a1)
       }
     }
   }
-  ServiceAudioTick_FE8BE(v2, ((int)(intptr_t)v7), v5, (int16_t *)a1);
+  ServiceAudioTick_FE8BE(v2, (int)(intptr_t)v7, v5, (int16_t *)a1);
   word_19A0D6 = 0;
   for ( m = 0; m < (uint8_t)byte_19A0DB; ++m )
   {
@@ -361,7 +361,7 @@ void CouncilSession_156D4(int a1)
       v22 = LbxReloadNext_126B42(aCouncilLbx_0, v21, mainPool_192ED4);
     else
       v22 = LbxReload_126AFD(aCouncilLbx_0, v21, mainPool_192ED4);
-    ii = ((int)(intptr_t)mainPool_192ED4);
+    ii = (int)(intptr_t)mainPool_192ED4;
     v16 = (int16_t)v13;
     dword_19A060[(int16_t)jj] = (int)v22;
     v15 = (int)LbxReloadNext_126B42(aCouncilLbx_0, (int16_t)v13, ii);
@@ -370,13 +370,13 @@ void CouncilSession_156D4(int a1)
   ServiceAudioTick_FE8BE(v15, v16, ii, (int16_t *)v13);
   dword_19A058[0] = (int)LbxReloadNext_126B42(
                            aCouncilLbx_0,
-                           (int16_t)(2
+                           (2
                                    * players_197F98[(uint8_t)byte_19A0D8[0]].picture
                                    + 158),
                            mainPool_192ED4);
   dword_19A05C = (int)LbxReloadNext_126B42(
                         aCouncilLbx_0,
-                        (int16_t)(2 * players_197F98[(uint8_t)byte_19A0D9].picture + 159),
+                        2 * players_197F98[(uint8_t)byte_19A0D9].picture + 159,
                         mainPool_192ED4);
   dword_19A0B8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
   dword_19A0BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 30);
@@ -459,7 +459,7 @@ LABEL_3:
       {
         LoadLbxMessage_249F9(aJimtextLbx, 22, (char *)v4, 80);
         DecodeMsgPlayer_24D30((char *)v4, (uint8_t)byte_19A0DC, 80);
-        v4[0] = ((int)(intptr_t)dword_19A0C4);
+        v4[0] = (int)(intptr_t)dword_19A0C4;
         v3 = (char *)(((int)(intptr_t)dword_19A0C4) - 1);
         do
           ++v3;
@@ -606,7 +606,7 @@ _BOOL2 sub_16021( int16_t a1, int16_t a2, int a3)
     }
     else
     {
-      LOWORD(v8) = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * (uint16_t)v6->unknown2087[v10];
+      LOWORD(v8) = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * v6->unknown2087[v10];
       if ( (int8_t)v6->foreignPolicies[a3] >= 4 )
         LOWORD(v8) = v8 + 100;
       if ( sub_78398() == a1 )
@@ -973,7 +973,7 @@ void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
   int v7; // eax
 
   GetRandomCouncilMessage_16BFC();
-  v4 = (int16_t)(players_197F98[a1].picture + 184);
+  v4 = players_197F98[a1].picture + 184;
   v5 = 0;
   sub_12D1C5((int)aCouncilLbx, v4, 1, a2);
   while ( !v5 )
@@ -1030,7 +1030,7 @@ void DrawCouncilRulingScreen_16AD2(int16_t *a1)
   SetFontEffectColors_120DED(0, 0);
   SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, ((int)(intptr_t)dword_19A0C4), 550)), ((int)(intptr_t)dword_19A0C4), 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4, 550), (int)(intptr_t)dword_19A0C4, 550);
   v2 = PlayMusic_24677(119, -1, 1);
   ServiceAudioTick_FE8BE(v2, -1, 1, a1);
 }
@@ -1045,7 +1045,7 @@ _DWORD *GetRandomCouncilMessage_16BFC()
     v0 = Random_1247A0(0xEu) - 1;
   while ( byte_19A0A0[v0] != -1 );
   byte_19A0A0[v0] = v0;
-  return LbxLoadRecordsTo_126C91(aCouncmsgLbx, (int16_t)(14 * (uint8_t)language_199CAE + v0), ((int)(intptr_t)dword_19A0C4), 0, 1u, 200);
+  return LbxLoadRecordsTo_126C91(aCouncmsgLbx, (int16_t)(14 * (uint8_t)language_199CAE + v0), (int)(intptr_t)dword_19A0C4, 0, 1u, 200);
 }
 
 

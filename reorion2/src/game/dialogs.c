@@ -233,7 +233,7 @@ void DrawShipDetails_7670E( int a1)
         {
           v58 = &stars_19306C[v22];
           v31 = GetHString_7A990(0x9Bu);
-          v28 = sprintf(v60, v31, ((int)(intptr_t)v58));
+          v28 = sprintf(v60, v31, (int)(intptr_t)v58);
           v30 = v60;
           GetStringWidth_12066F(v60);
           LOWORD(v28) = v83;
@@ -342,7 +342,7 @@ int sub_76F22( int a1, int a2, int16_t *a3, int16_t *a4)
   int16_t v13; // [esp+Ch] [ebp-8h]
   int16_t v14; // [esp+10h] [ebp-4h]
 
-  v12 = (uint8_t)byte_199F14 * (uint16_t)dword_1975C4->unknown12;
+  v12 = (uint8_t)byte_199F14 * dword_1975C4->unknown12;
   v4 = word_19992E;
   if ( v12 + 20 <= word_19992E )
     v4 = v12 + 20;
@@ -470,7 +470,7 @@ int sub_77048(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
         v35 = sub_78BB2(word_1906C2[6 * i]);
         v36 = sub_78BCF(word_1906C2[6 * i]);
         *(_DWORD *)((char *)&a26 + 2) = FindStarAt_7A3E3(v35, v36);
-        v34 = (int16_t)v44[SWORD1(a26) + 72] - SHIWORD(a27) / 2;
+        v34 = v44[SWORD1(a26) + 72] - SHIWORD(a27) / 2;
         v32 = PORT_A26_ARG6A / 2;
         LOWORD(v33) = v44[SWORD1(a26)] - 3;
       }
@@ -1032,7 +1032,7 @@ int16_t sub_77D32( int16_t a1, int16_t a2)
 //----- (00077D69) --------------------------------------------------------
 int16_t sub_77D69( int16_t a1, int16_t a2, int16_t a3)
 {
-  return (uint16_t)players_197F98[a1].blueprints[a2].weapons[a3].type;
+  return players_197F98[a1].blueprints[a2].weapons[a3].type;
 }
 
 
@@ -1438,7 +1438,7 @@ char sub_78398()
       {
         v4 = planets_1930D4[v2].colony;
         if ( v4 != -1 )
-          return (uint8_t)colonies_192B18[v4].owner;
+          return colonies_192B18[v4].owner;
       }
     }
   }
@@ -1515,7 +1515,7 @@ char GetPlayerName_784A0( int16_t a1, char *a2)
 //----- (000784F0) --------------------------------------------------------
 int16_t sub_784F0( int16_t a1, int16_t a2)
 {
-  return (uint16_t)stars_19306C[a1].relocateShipTo[a2];
+  return stars_19306C[a1].relocateShipTo[a2];
 }
 
 
@@ -1794,9 +1794,9 @@ int sub_788AE(int16_t a1)
   int16_t t2;
   int t3;
 
-  t1 = ((((int16_t)(a1) * 12) & ~0xFFFF) | (uint16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x186C2) /* word_1906C2 */ + ((int16_t)(a1) * 12))));
-  t2 = ((((int16_t)(t1) + (int16_t)(t1) * 4) & ~0xFFFF) | (uint16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x1F5D4) /* shipList_1975D4 */ + ((int16_t)(t1) + (int16_t)(t1) * 4))));
-  t3 = ((((int16_t)(t2) * 129) & ~0xFFFF) | (uint16_t)(*(int *)(intptr_t)((int)(intptr_t)ships_197F9C + ((int16_t)(t2) * 129) + 101)));
+  t1 = (((int16_t)(a1) * 12) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x186C2) /* word_1906C2 */ + ((int16_t)(a1) * 12)));
+  t2 = (((int16_t)(t1) + (int16_t)(t1) * 4) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x1F5D4) /* shipList_1975D4 */ + ((int16_t)(t1) + (int16_t)(t1) * 4)));
+  t3 = (((int16_t)(t2) * 129) & ~0xFFFF) | (uint16_t)(*(int *)(intptr_t)((int)(intptr_t)ships_197F9C + ((int16_t)(t2) * 129) + 101));
   return t3;
 }
 
@@ -1924,7 +1924,7 @@ int sub_78B0E( int16_t a1)
 //----- (00078B93) --------------------------------------------------------
 int16_t sub_78B93( int16_t a1)
 {
-  return (uint16_t)ships_197F9C[shipListEntries_1975D4[a1].ship].star;
+  return ships_197F9C[shipListEntries_1975D4[a1].ship].star;
 }
 
 
@@ -1979,7 +1979,7 @@ _BOOL1 sub_78C94( int16_t a1, int16_t a2)
 //----- (00078CDB) --------------------------------------------------------
 int16_t sub_78CDB( int16_t a1, int16_t a2)
 {
-  return (uint16_t)stars_19306C[a1].planetIndex[a2];
+  return stars_19306C[a1].planetIndex[a2];
 }
 
 
@@ -2053,7 +2053,7 @@ int sub_78D86(int a1)
       CalcFleetTravel_FF799(v2, i, v3);
       if ( ((char)v3[5]) )
       {
-        LOWORD(v1) = (v3[4]);
+        LOWORD(v1) = v3[4];
         if ( (v3[4]) < (int16_t)v6 )
         {
           v7 = i;

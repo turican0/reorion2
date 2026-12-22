@@ -294,7 +294,7 @@ int16_t sub_CFAE5(uint8_t* a1)
   uint32_t v12;
   type_player *v13;
 
-  v2 = ((a1 - (uint8_t *)ships_197F9C) / 129);
+  v2 = (a1 - (uint8_t *)ships_197F9C) / 129;
   v4 = *(char *)(a1 + 99);
   if ( !dword_1AA204[v4].unknown12 )
   {
@@ -312,7 +312,7 @@ int16_t sub_CFAE5(uint8_t* a1)
         v6 += dword_1AA1DC[v2][v3];
       }
     }
-    return v5 ? (int16_t)(v6 / v5) : 0;
+    return v5 ? (v6 / v5) : 0;
   }
   v7 = 0;            /* var_34 sum at 100 */
   v8 = 0xFFFFFFFF;   /* var_C min at 100 */
@@ -344,13 +344,13 @@ int16_t sub_CFAE5(uint8_t* a1)
     }
   }
   if ( !v9 )
-    return v12 ? (int16_t)(v10 / v12) : 0;
+    return v12 ? (v10 / v12) : 0;
   if ( !v12 )
-    return (int16_t)(v7 / v9);
+    return v7 / v9;
   if ( v11 < v8 )
-    return (int16_t)v11;
+    return v11;
   v5 = (uint8_t)byte_CF38A[(uint8_t)difficulty_199CB0];   /* 0xCFC97 */
-  return (int16_t)((v8 * v5 + v11) / (v5 + 1));
+  return (v8 * v5 + v11) / (v5 + 1);
 }
 // CFC74: conditional instruction was optimized away because %var_4.4!=0
 
@@ -381,7 +381,7 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
   v4 = 0;
   memset(byte_1A7274, 0, 16);
   v5 = 129 * numShips_199994;
-  v6 = (v5 + (uint8_t*)ships_197F9C);
+  v6 = v5 + (uint8_t*)ships_197F9C;
   while ( (unsigned int)v6 > (uint8_t*)ships_197F9C )
   {
     v6 -= 129;
@@ -1159,7 +1159,7 @@ void sub_D0D2F(int16_t *a1)
           if ( (int16_t)v24 + v21 < v10->bc
             && (dword_1AA1EC[(int16_t)v7].unknown4[1] || v6 <= v10->bc - v21 - v20) )
           {
-            v11 = (int16_t)CanCompleteBuildItem_E0FA4(&colonies_192B18[(int16_t)v7]);
+            v11 = CanCompleteBuildItem_E0FA4(&colonies_192B18[(int16_t)v7]);
             if ( (unsigned int)(int16_t)v11 > 0x32 )
               v11 = 50;
             v12 = 1000 * v11 * v11 / (v19 * v19);
@@ -1167,7 +1167,7 @@ void sub_D0D2F(int16_t *a1)
               v17[(int16_t)v7] = -1;
             else
               v17[(int16_t)v7] = v12 + 1;
-            v13 = 2 * (int16_t)v7;
+            v13 = 2 * v7;
             if ( dword_1AA1EC[(int16_t)v7].unknown4[1] )
             {
               v25 = 1;

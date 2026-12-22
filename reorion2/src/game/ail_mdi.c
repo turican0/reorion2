@@ -266,7 +266,7 @@ int sub_15A590(int **a1, int a2, int a3)
     {
       if ( ((int (*)(int *, int, _DWORD))(*a1)[105])(
              *a1,
-             (uint16_t)(v9[5] & 0xFF00) >> 8,
+             (v9[5] & 0xFF00) >> 8,
              (uint8_t)v9[5]) )
       {
         v11 = v10 + 1;
@@ -1701,7 +1701,7 @@ char sub_15C730()
     else
     {
       dword_18A5AC = (int (*)(_DWORD))&off_15C810;
-      dword_18A5B0 = -(int)PortDos_BiosTick(); // vlna 15: drive MEMORY[0x46C]
+      dword_18A5B0 = -PortDos_BiosTick(); // vlna 15: drive MEMORY[0x46C]
       hr_outbyte(0x43u, 0x34u);
       hr_outbyte(0x40u, 0);
       result = 0;
@@ -1770,7 +1770,7 @@ int sub_15C8A9( unsigned int a1, int a2, int a3, int a4, unsigned int a5, _DWORD
       break;
   }
   *a6 = total;
-  return (int)total;
+  return total;
 }
 
 
@@ -3971,7 +3971,7 @@ char sub_160748(int a1, _WORD *a2, int *a3)
     v4 = a3[1];
     a3 += 2;
     HIBYTE(v5) = BYTE1(v3) ^ 0x80;
-    LOBYTE(v5) = (uint16_t)(v4 ^ 0x8000) >> 8;
+    LOBYTE(v5) = (v4 ^ 0x8000) >> 8;
     *a2++ = v5;
     --a1;
   }
@@ -4014,7 +4014,7 @@ int sub_16077B(int a1, _BYTE *a2, _BYTE *a3, int *a4)
     a4 += 2;
     result = v4 ^ 0x8000;
     *a3 = BYTE1(result);
-    *a2 = (uint16_t)(v5 ^ 0x8000) >> 8;
+    *a2 = (v5 ^ 0x8000) >> 8;
     ++a3;
     ++a2;
     --a1;
@@ -4059,7 +4059,7 @@ int sub_1607AA(int a1, _BYTE *a2, _BYTE *a3, int *a4)
     v5 = a4[1];
     a4 += 2;
     result = v4 ^ 0x8000;
-    *a3 = (uint16_t)(v5 ^ 0x8000) >> 8;
+    *a3 = (v5 ^ 0x8000) >> 8;
     *a2 = BYTE1(result);
     ++a3;
     ++a2;
@@ -6766,8 +6766,8 @@ int sub_16177F(
       PortDebug_CheckpointPtr("m77.a4_cil",   a4);
       PortDebug_Checkpoint("m77.konec_zdroje", dword_18AD30);
       PortDebug_Checkpoint("m77.konec_cile",   dword_18AD38);
-      PortDebug_Checkpoint("m77.krok_lo", (int)(uint32_t)qword_18AD3C);
-      PortDebug_Checkpoint("m77.krok_hi", (int)(uint32_t)(qword_18AD3C >> 32));
+      PortDebug_Checkpoint("m77.krok_lo", (uint32_t)qword_18AD3C);
+      PortDebug_Checkpoint("m77.krok_hi", (uint32_t)(qword_18AD3C >> 32));
       PortDebug_Checkpoint("m77.krok_plus1", dword_18AD44);
     }
   }
@@ -8611,8 +8611,8 @@ int sub_162000(int a1)
       {
         ++s_n;
         PortDebug_Checkpoint("adv.volani", s_n);
-        PortDebug_Checkpoint("adv.zdroj_o", (int)(v11 - (unsigned int)dword_18AD2C));
-        PortDebug_Checkpoint("adv.zdroj_zbyva", (int)(dword_18AD30 - v11));
+        PortDebug_Checkpoint("adv.zdroj_o", v11 - dword_18AD2C);
+        PortDebug_Checkpoint("adv.zdroj_zbyva", dword_18AD30 - v11);
         PortDebug_Checkpoint("adv.cil_o", (int)((char *)v9 - (char *)(uintptr_t)dword_18AD34));
       }
     }
@@ -9143,7 +9143,7 @@ bool sub_162E63(_DWORD *a1, int a2)
       }
     }
   }
-  v9 = (uint8_t)a1[1] & *(_DWORD *)((char *)a1 + 5);
+  v9 = a1[1] & *(_DWORD *)((char *)a1 + 5);
   *((_BYTE *)a1 + 4) >>= 1;
   if ( !*((_BYTE *)a1 + 4) )
     *((_BYTE *)a1 + 4) = 0x80;

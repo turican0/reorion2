@@ -350,10 +350,10 @@ unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4,
   fields_184480[numFields_1B3E0E].unknown2 = a2;
   fields_184480[numFields_1B3E0E].unknown24 = a3;
   fields_184480[numFields_1B3E0E].unknown4 = *a4
-                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown0
+                                                                                        + fields_184480[numFields_1B3E0E].unknown0
                                                                                         - 1;
   fields_184480[numFields_1B3E0E].unknown6 = a4[1]
-                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown2
+                                                                                        + fields_184480[numFields_1B3E0E].unknown2
                                                                                         - 1;
   fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
   fields_184480[numFields_1B3E0E].unknown12 = GetFontColors_12222E();
@@ -457,9 +457,9 @@ unsigned int sub_115478( int16_t a1, int a2, int16_t a3, int16_t a4, uint16_t a5
   fields_184480[numFields_1B3E0E].unknown0 = a1;
   fields_184480[numFields_1B3E0E].unknown2 = a2;
   fields_184480[numFields_1B3E0E].unknown4 = a7
-                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown0;
+                                                                                        + fields_184480[numFields_1B3E0E].unknown0;
   fields_184480[numFields_1B3E0E].unknown6 = a8
-                                                                                        + (uint16_t)fields_184480[numFields_1B3E0E].unknown2;
+                                                                                        + fields_184480[numFields_1B3E0E].unknown2;
   *(_WORD *)((char *)&fields_184480[numFields_1B3E0E] + 24) = a5;
   fields_184480[numFields_1B3E0E].unknown28 = a6;
   fields_184480[numFields_1B3E0E].unknown36 = a3;
@@ -502,7 +502,7 @@ int sub_1156E2( int a1)
 
   if ( *(_WORD *)((char *)&fields_184480[a1] + 44) )
   {
-    v13 = (uint16_t)fields_184480[a1].unknown6 - (uint16_t)fields_184480[a1].unknown2;
+    v13 = fields_184480[a1].unknown6 - fields_184480[a1].unknown2;
     v3 = GetMouseY_123AE7();
     if ( (int16_t)(v3 + dword_1B3E14) < fields_184480[a1].unknown6 )
     {
@@ -528,7 +528,7 @@ int sub_1156E2( int a1)
   }
   else
   {
-    v12 = (uint16_t)fields_184480[a1].unknown4 - (uint16_t)fields_184480[a1].unknown0;
+    v12 = fields_184480[a1].unknown4 - fields_184480[a1].unknown0;
     v9 = GetMouseX_123ABA() + dword_1B3E14;
     if ( v9 < fields_184480[a1].unknown4 )
     {
@@ -575,7 +575,7 @@ char *sub_115994( int a1)
   char *v6; // [esp+Ch] [ebp-8h]
   int16_t v7; // [esp+10h] [ebp-4h]
 
-  v7 = (uint16_t)fields_184480[a1].unknown40 - (uint16_t)fields_184480[a1].unknown36;
+  v7 = fields_184480[a1].unknown40 - fields_184480[a1].unknown36;
   /* vlna 89: bylo `**(int16_t **)(...)`; asm ma `mov eax, [eax+20h] /
      mov ax, [eax]`, tedy ctyrbajtovy ukazatel a JEDNA dereference. */
   v4 = 100
@@ -615,7 +615,7 @@ char *sub_115AC0( int a1)
   char *v6; // [esp+Ch] [ebp-8h]
   int16_t v7; // [esp+10h] [ebp-4h]
 
-  v7 = (uint16_t)fields_184480[a1].unknown40 - (uint16_t)fields_184480[a1].unknown36;
+  v7 = fields_184480[a1].unknown40 - fields_184480[a1].unknown36;
   v4 = 100
      * (*PORT_PTR32(int16_t *, (char *)&fields_184480[a1] + 32) - (fields_184480[a1].unknown36))
      / v7
@@ -762,7 +762,7 @@ int16_t sub_1160AE(int16_t a1)
   LOWORD(v1) = *((_WORD *)v1 + 22);
   v15 = v1;
   v2 = (_WORD *)&fields_184480[(int16_t)v17];
-  LOWORD(v2) = (uint16_t)fields_184480[(int16_t)v17].unknown4 - (uint16_t)fields_184480[(int16_t)v17].unknown0;
+  LOWORD(v2) = fields_184480[(int16_t)v17].unknown4 - fields_184480[(int16_t)v17].unknown0;
   v23 = v2;
   v16 = 0;
   sub_123A30();
@@ -1016,7 +1016,7 @@ int sub_1166F5(int a1, int a2)
   strcpy(v13, v15);
   CallAutoFunction_1192D1();
   v2 = (_WORD *)&fields_184480[(int16_t)v19];
-  LOWORD(v2) = (uint16_t)fields_184480[(int16_t)v19].unknown4 - (uint16_t)fields_184480[(int16_t)v19].unknown0;
+  LOWORD(v2) = fields_184480[(int16_t)v19].unknown4 - fields_184480[(int16_t)v19].unknown0;
   v21 = v2;
   v17 = v19;
   SetFontStyle_120BB5(
@@ -1065,7 +1065,7 @@ int sub_1166F5(int a1, int a2)
           (int16_t)v18,
           (int16_t)((_WORD)v20 + 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
-          (int16_t)((_WORD)v20 + 1),
+          (_WORD)v20 + 1,
           v14[0]);
     }
   }
@@ -1096,7 +1096,7 @@ int sub_1166F5(int a1, int a2)
           (int16_t)v18,
           (int16_t)((_WORD)v20 - v22 + 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
-          (int16_t)((_WORD)v20 - v22 + 1),
+          (_WORD)v20 - v22 + 1,
           v14[(int16_t)v16++]);
         --v22;
       }
@@ -1110,9 +1110,9 @@ int sub_1166F5(int a1, int a2)
       {
         DrawLine_134D2D(
           (int16_t)v18,
-          (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
+          (int16_t)(v22 + fields_184480[(int16_t)v17].unknown2 - 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
-          (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
+          v22 + fields_184480[(int16_t)v17].unknown2 - 1,
           v13[(int16_t)v25 - (int16_t)v16++ + 63]);
         --v22;
       }
@@ -1122,8 +1122,8 @@ int sub_1166F5(int a1, int a2)
     fields_184480[(int16_t)v17].unknown10,
     fields_184480[(int16_t)v17].unknown12);
   Print_1212B3(
-    (uint16_t)fields_184480[(int16_t)v19].unknown0,
-    (uint16_t)fields_184480[(int16_t)v19].unknown2,
+    fields_184480[(int16_t)v19].unknown0,
+    fields_184480[(int16_t)v19].unknown2,
     v13);
   ApplyPaletteChanges_131F7B();
   TogglePages_124ECB();
@@ -1430,13 +1430,13 @@ LABEL_53:
                 fields_184480[v5].unknown12);
               v11 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                (uint16_t)fields_184480[v5].unknown0
+                fields_184480[v5].unknown0
               + ((fields_184480[v5].unknown4) - fields_184480[v5].unknown0) / 2
               + dword_184492,
                 HIWORD(dword_184492)
               + ((fields_184480[v5].unknown6) - (fields_184480[v5].unknown2))
               / 2
-              + (uint16_t)fields_184480[v5].unknown2
+              + fields_184480[v5].unknown2
               - v11,
                 fields_184480[v5].unknown24);
             }
@@ -1457,8 +1457,8 @@ LABEL_46:
               v10 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
                 ((fields_184480[v5].unknown4) - fields_184480[v5].unknown0) / 2
-              + (uint16_t)fields_184480[v5].unknown0,
-                (uint16_t)fields_184480[v5].unknown2
+              + fields_184480[v5].unknown0,
+                fields_184480[v5].unknown2
               + ((fields_184480[v5].unknown6) - (fields_184480[v5].unknown2))
               / 2
               - v10,
@@ -1485,8 +1485,8 @@ LABEL_46:
                 fields_184480[v5].unknown24);
             else
               Print_1212B3(
-                (uint16_t)fields_184480[v5].unknown0,
-                (uint16_t)fields_184480[v5].unknown2,
+                fields_184480[v5].unknown0,
+                fields_184480[v5].unknown2,
                 fields_184480[v5].unknown24);
           }
           goto LABEL_114;
@@ -1512,13 +1512,13 @@ LABEL_46:
               (uint16_t)fields_184480[v5].unknown4,
               v1 + (uint16_t)fields_184480[v5].unknown2 + 1,
               fields_184480[v5].unknown16,
-              ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v5] + 36)),
+              (uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v5] + 36),
               *(_DWORD *)((char *)&fields_184480[v5] + 40),
               fields_184480[v5].unknown44,
               *(_DWORD *)((char *)&fields_184480[v5] + 48));
             Print_1212B3(
-              (uint16_t)fields_184480[v5].unknown0,
-              (uint16_t)fields_184480[v5].unknown2 + 1,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown2 + 1,
               fields_184480[v5].unknown24);
           }
           else
@@ -1528,8 +1528,8 @@ LABEL_46:
                 fields_184480[v5].unknown10,
                 fields_184480[v5].unknown20);
             Print_1212B3(
-              (uint16_t)fields_184480[v5].unknown0,
-              (uint16_t)fields_184480[v5].unknown2 + 1,
+              fields_184480[v5].unknown0,
+              fields_184480[v5].unknown2 + 1,
               fields_184480[v5].unknown24);
           }
           goto LABEL_114;
@@ -1599,8 +1599,8 @@ LABEL_92:
                 (uint16_t)fields_184480[v5].unknown2,
                 *(_DWORD *)((char *)&fields_184480[v5] + 28));
             Print_1212B3(
-              (uint16_t)fields_184480[v5].unknown0 + 10,
-              (uint16_t)fields_184480[v5].unknown2,
+              fields_184480[v5].unknown0 + 10,
+              fields_184480[v5].unknown2,
               (int)byte_1B071C);
             UseFontColors1_121B40();
             goto LABEL_114;
@@ -2120,11 +2120,11 @@ int sub_11A2C8()
       LOWORD(v1) = GetFontHeight_122259();
       v13 = v1;
       v2 = 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C);
-      LOWORD(v2) = (uint16_t)dword_1B081C[(int16_t)i].unknown10 - (uint16_t)dword_1B081C[(int16_t)i].unknown6;
+      LOWORD(v2) = dword_1B081C[(int16_t)i].unknown10 - dword_1B081C[(int16_t)i].unknown6;
       v12 = v2 + 1;
       Print_1212B3(
-        word_184475 + (uint16_t)dword_1B081C[(int16_t)i].unknown4,
-        (uint16_t)dword_1B081C[(int16_t)i].unknown6,
+        word_184475 + dword_1B081C[(int16_t)i].unknown4,
+        dword_1B081C[(int16_t)i].unknown6,
         dword_1B081C[(int16_t)i].unknown0);
     }
     if ( dword_1B3E02 >> 16 != -1
@@ -2135,7 +2135,7 @@ int sub_11A2C8()
       LOWORD(v3) = GetFontHeight_122259();
       v13 = v3;
       v4 = ((int)(intptr_t)dword_1B081C) + 40 * (int16_t)i;
-      LOWORD(v4) = (uint16_t)dword_1B081C[(int16_t)i].unknown10 - (uint16_t)dword_1B081C[(int16_t)i].unknown6;
+      LOWORD(v4) = dword_1B081C[(int16_t)i].unknown10 - dword_1B081C[(int16_t)i].unknown6;
       v12 = v4 + 1;
       if ( strlen(dword_1B081C[dword_1B3E02 >> 16].unknown0) < 200 && (uint8_t)byte_1B3E1B < 0xC8u )
       {
@@ -2599,13 +2599,13 @@ LABEL_72:
     SetFontStyle_120BB5(fields_184480[v9].unknown10, fields_184480[v9].unknown12);
     v11 = (GetFontHeight_122259() - 1) / 2;
     LOWORD(a1) = PrintCentered_1210FD(
-                   (uint16_t)fields_184480[v9].unknown0
+                   fields_184480[v9].unknown0
                  + ((fields_184480[v9].unknown4) - fields_184480[v9].unknown0) / 2
                  + dword_184492,
                    HIWORD(dword_184492)
                  + ((fields_184480[v9].unknown6) - (fields_184480[v9].unknown2))
                  / 2
-                 + (uint16_t)fields_184480[v9].unknown2
+                 + fields_184480[v9].unknown2
                  - v11,
                    fields_184480[v9].unknown24);
     return (int16_t)a1;
@@ -2745,8 +2745,8 @@ LABEL_65:
     v10 = (GetFontHeight_122259() - 1) / 2;
     LOWORD(a1) = PrintCentered_1210FD(
                    ((fields_184480[v9].unknown4) - fields_184480[v9].unknown0) / 2
-                 + (uint16_t)fields_184480[v9].unknown0,
-                   (uint16_t)fields_184480[v9].unknown2
+                 + fields_184480[v9].unknown0,
+                   fields_184480[v9].unknown2
                  + ((fields_184480[v9].unknown6) - (fields_184480[v9].unknown2))
                  / 2
                  - v10,
@@ -3862,7 +3862,7 @@ LABEL_234:
           /* wave 183: 11E66C mov word ptr [eax], 1 (sub_16937A was an IDA artifact) */
           /* 1.50 11E66C: jmp sub_16937A (cave) - word_1998D4 stays 0 while bit 1 of [(uint8_t*)stars_19306C + 0Eh] is set */
           *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v47] + 32) =
-            !(g_orion150 && ((uint8_t)stars_19306C->name[14] & 2)
+            !(g_orion150 && (stars_19306C->name[14] & 2)
               && PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v47] + 32) == (uint16_t *)(dseg + 0x218D4));
           goto LABEL_SPOLECNY_KONEC;
         }
@@ -4127,13 +4127,13 @@ LABEL_53:
                 fields_184480[v12].unknown12);
               v18 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
-                (uint16_t)fields_184480[v12].unknown0
+                fields_184480[v12].unknown0
               + ((fields_184480[v12].unknown4) - fields_184480[v12].unknown0) / 2
               + dword_184492,
                 HIWORD(dword_184492)
               + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
               / 2
-              + (uint16_t)fields_184480[v12].unknown2
+              + fields_184480[v12].unknown2
               - v18,
                 fields_184480[v12].unknown24);
             }
@@ -4154,8 +4154,8 @@ LABEL_46:
               v17 = (GetFontHeight_122259() - 1) / 2;
               PrintCentered_1210FD(
                 ((fields_184480[v12].unknown4) - fields_184480[v12].unknown0) / 2
-              + (uint16_t)fields_184480[v12].unknown0,
-                (uint16_t)fields_184480[v12].unknown2
+              + fields_184480[v12].unknown0,
+                fields_184480[v12].unknown2
               + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
               / 2
               - v17,
@@ -4184,8 +4184,8 @@ LABEL_46:
                 fields_184480[v12].unknown24);
             else
               Print_1212B3(
-                (uint16_t)fields_184480[v12].unknown0,
-                (uint16_t)fields_184480[v12].unknown2,
+                fields_184480[v12].unknown0,
+                fields_184480[v12].unknown2,
                 fields_184480[v12].unknown24);
           }
           goto LABEL_122;
@@ -4214,7 +4214,7 @@ LABEL_46:
                 (uint16_t)fields_184480[v12].unknown4,
                 v1 + (uint16_t)fields_184480[v12].unknown2 + 1,
                 fields_184480[v12].unknown16,
-                ((uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v12] + 36)),
+                (uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v12] + 36),
                 *(_DWORD *)((char *)&fields_184480[v12] + 40),
                 fields_184480[v12].unknown44,
                 *(_DWORD *)((char *)&fields_184480[v12] + 48));
@@ -4224,8 +4224,8 @@ LABEL_46:
             SetFontStyle_120BB5(fields_184480[v12].unknown10, &byte_1B0714);
           }
           Print_1212B3(
-            (uint16_t)fields_184480[v12].unknown0,
-            (uint16_t)fields_184480[v12].unknown2 + 1,
+            fields_184480[v12].unknown0,
+            fields_184480[v12].unknown2 + 1,
             fields_184480[v12].unknown24);
           goto LABEL_122;
         case 0xB:
@@ -4297,8 +4297,8 @@ LABEL_97:
             if ( v8 <= GetFontHeight_122259() )
             {
               Print_1212B3(
-                (uint16_t)fields_184480[v12].unknown0 + 10,
-                (uint16_t)fields_184480[v12].unknown2,
+                fields_184480[v12].unknown0 + 10,
+                fields_184480[v12].unknown2,
                 (int)byte_1B071C);
             }
             else
@@ -4307,7 +4307,7 @@ LABEL_97:
                  + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
                  / 2;
               v10 = GetFontHeight_122259();
-              Print_1212B3((uint16_t)fields_184480[v12].unknown0 + 10, v9 - v10 / 2, (int)byte_1B071C);
+              Print_1212B3(fields_184480[v12].unknown0 + 10, v9 - v10 / 2, (int)byte_1B071C);
             }
             UseFontColors1_121B40();
             goto LABEL_122;
@@ -4347,8 +4347,8 @@ LABEL_85:
           if ( v3 <= GetFontHeight_122259() )
           {
             Print_1212B3(
-              (uint16_t)fields_184480[v12].unknown0 + 10,
-              (uint16_t)fields_184480[v12].unknown2,
+              fields_184480[v12].unknown0 + 10,
+              fields_184480[v12].unknown2,
               fields_184480[v12].unknown24);
           }
           else
@@ -4358,7 +4358,7 @@ LABEL_85:
                + ((fields_184480[v12].unknown6) - (fields_184480[v12].unknown2))
                / 2;
             v6 = GetFontHeight_122259();
-            Print_1212B3((uint16_t)fields_184480[v12].unknown0 + 10, v5 - v6 / 2, v4);
+            Print_1212B3(fields_184480[v12].unknown0 + 10, v5 - v6 / 2, v4);
           }
 LABEL_122:
           if ( word_1844CC && fields_184480[v12].unknown8 != 8 )

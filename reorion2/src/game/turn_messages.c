@@ -338,7 +338,7 @@ LABEL_8:
         v27 = &leaders_1930DC[a1];
         LODWORD(a1) = *(char *)(v1 + 6);
 LABEL_94:
-        LOBYTE(a1) = sprintf(&v29[HIDWORD(a1)], (char *)dword_1AAB70[(_DWORD)a1], ((int)(intptr_t)v27));
+        LOBYTE(a1) = sprintf(&v29[HIDWORD(a1)], (char *)dword_1AAB70[(_DWORD)a1], (int)(intptr_t)v27);
       }
       return a1;
     case 0xA:
@@ -370,11 +370,11 @@ LABEL_88:
       v28 = &stars_19306C[*(uint8_t *)(HIDWORD(a1) + 2)];
       v20 = *(uint16_t *)(HIDWORD(a1) + 4);
       if ( *(_WORD *)(HIDWORD(a1) + 4) == 1 )
-        v13 = sprintf(v29, (char *)dword_1AAB84, v20, ((int)(intptr_t)v28));
+        v13 = sprintf(v29, (char *)dword_1AAB84, v20, (int)(intptr_t)v28);
       else
-        v13 = sprintf(v29, (char *)dword_1AAB38, v20, ((int)(intptr_t)v28));
+        v13 = sprintf(v29, (char *)dword_1AAB38, v20, (int)(intptr_t)v28);
       LODWORD(a1) = sprintf(&v29[v13], "  %s", (char *)dword_1AAB5C[*(uint8_t *)(v1 + 3)]);
-      HIDWORD(a1) = v13 + (int)LODWORD(a1);   /* EF3EC mov edx, eax / EF40F add edx, eax */
+      HIDWORD(a1) = v13 + LODWORD(a1);   /* EF3EC mov edx, eax / EF40F add edx, eax */
       if ( !*(_BYTE *)(v1 + 6) )
         return a1;
       v21 = *(uint8_t *)(v1 + 6);
@@ -825,7 +825,7 @@ int sub_EFABA( int16_t a1, int16_t a2)
   v4 = 36 * a2 + 65 + netScreenState_192680->unknown245;
   v5 = (_WORD *)LbxCacheLoad_127C27(
                   aMultigmLbx,
-                  (int16_t)(8 * players_197F98[a1].picture
+                  (8 * players_197F98[a1].picture
                           + 46
                           + players_197F98[a1].color),
                   lbxCachePool_193174);
@@ -890,7 +890,7 @@ int sub_EFB50()
     ++v2;
   }
   v6 = LbxCacheLoad_127C27(aMultigmLbx, 27, lbxCachePool_193174);
-  result = ((int)(intptr_t)netScreenState_192680);
+  result = (int)(intptr_t)netScreenState_192680;
   netScreenState_192680->unknown35 = v6;
   if ( *(_BYTE *)(result + 259) )
   {
@@ -902,10 +902,10 @@ int sub_EFB50()
                            + *(_WORD *)(*(_DWORD *)(result + 43) + 2)
                            + 1,
                              (int)&unk_17A061,
-                             ((_WORD *)(uintptr_t)*(uint32_t *)(result + 143)),
+                             (_WORD *)(uintptr_t)*(uint32_t *)(result + 143),
                              aS_21,
                              40);
-    result = ((int)(intptr_t)netScreenState_192680);
+    result = (int)(intptr_t)netScreenState_192680;
     netScreenState_192680->unknown237 = v8;
   }
   else
@@ -941,7 +941,7 @@ int sub_EFCEA(int a1, int a2)
   ClearFields_11C2F0();
   v12 = a2;
   HIWORD(v3) = HIWORD(v11);
-  LOWORD(v3) = (uint16_t)netScreenState_192680->unknown187[2] + v11;
+  LOWORD(v3) = netScreenState_192680->unknown187[2] + v11;
   v11 = v3 + 187;
   sub_F30B9(currentPlayer_19999C, v15, v14, v13);
   byte_199F34 = v14[0] + 1;
@@ -970,7 +970,7 @@ int sub_EFCEA(int a1, int a2)
                                                        41,
                                                        0);
   v6 = AddHiddenField_11438B(0, 0, 639, 479, &off_17A06B, 41);
-  result = ((int)(intptr_t)netScreenState_192680);
+  result = (int)(intptr_t)netScreenState_192680;
   netScreenState_192680->unknown187[1] = v6;
   return result;
 }

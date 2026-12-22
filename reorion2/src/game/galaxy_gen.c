@@ -313,11 +313,11 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
       while ( !IsNormalStar_792A9(a1) );
       Hook150_1E419C(a1);
     }
-    while ( (int8_t)CountStarPlanets_79B2D(a1) < *(int8_t *)(dseg + 0x485) )   /* byte_178485 */
+    while ( CountStarPlanets_79B2D(a1) < *(int8_t *)(dseg + 0x485) )   /* byte_178485 */
       EnsureHomeSystemPlanets_7B11A_body(a1);
     return;
   }
-  pocet = (int8_t)CountStarPlanets_79B2D(a1);
+  pocet = CountStarPlanets_79B2D(a1);
   if ( pocet < 3 )
   {
     while ( !IsNormalStar_792A9(a1) )
@@ -913,7 +913,7 @@ int sub_7BBBC()
   v7 = stars_19306C;
   v8 = stars_19306C;
   stars_19306C[0].special = 11;
-  strcpy(((char *)v8), "Orion");
+  strcpy((char *)v8, "Orion");
   if ( v7->spectralClass == 6 )
     stars_19306C[0].spectralClass = Hook150_1E41B8(6u) - 1;   /* 1.50 07BCAF */
   v9 = (uint8_t*)stars_19306C;
@@ -1608,7 +1608,7 @@ int16_t PickRandomStarPlanet_7C94E( int16_t a1)
     if ( v3 != -1 && planets_1930D4[v3].type && planets_1930D4[v3].type < 4u )
       v5[i] = 1;
   }
-  return (uint16_t)stars_19306C[a1].planetIndex[(uint16_t)RandomWeightedIndex_FE92D((const uint16_t *)v5, 5)];
+  return stars_19306C[a1].planetIndex[(uint16_t)RandomWeightedIndex_FE92D((const uint16_t *)v5, 5)];
 }
 
 
@@ -1739,7 +1739,7 @@ char sub_7CB7C(type_star *a1, int16_t a2)
   v3 = 0;
   v12 = -1;
   v4 = 2;
-  v13 = (a1 - stars_19306C);
+  v13 = a1 - stars_19306C;
   v15 = 0;
   GetPlayerName_784A0(a2, v10);
   if ( a2 == 12 )

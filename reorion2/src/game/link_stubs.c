@@ -45,13 +45,13 @@ int __GS__;
    the shift count is taken modulo 32). */
 unsigned int __ROL4__(unsigned int value, int count)
 {
-    unsigned int n = (unsigned int)count & 31u;
+    unsigned int n = count & 31u;
     return n ? ((value << n) | (value >> (32 - n))) : value;
 }
 
 unsigned int __ROR4__(unsigned int value, int count)
 {
-    unsigned int n = (unsigned int)count & 31u;
+    unsigned int n = count & 31u;
     return n ? ((value >> n) | (value << (32 - n))) : value;
 }
 int __SET_PAIR__(void) { return 0; }
@@ -366,7 +366,7 @@ const int sub_10000 = 0x10000;
 int sub_1279A(void) { return 0; }
 int sub_13F949(void) { sub_154D80(); return 0; }   /* wave 177: asm `jmp sub_154D80` */
 int sub_13F94E(void) { sub_154D8D(); return 0; }   /* wave 177: asm `jmp sub_154D8D` */
-int sub_13FBB5(void) { return (int)sub_1553B4(); }   /* wave 177: asm `jmp sub_1553B4` */
+int sub_13FBB5(void) { return sub_1553B4(); }   /* wave 177: asm `jmp sub_1553B4` */
 int sub_13FD4B(void) { return sub_155536(); }   /* wave 177: asm `jmp sub_155536` */
 int sub_149950(void) { return 0; }
 int sub_1499C0(void) { return 0; }

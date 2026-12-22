@@ -239,13 +239,13 @@ int sub_DCB47(int16_t a1, int a2)
   {
     v4 = *(_BYTE *)(((unsigned int)(intptr_t)v3) - 57);
     --v3;
-    if ( ((uint8_t)(1 << a2) & v4) != 0 )
+    if ( ((1 << a2) & v4) != 0 )
     {
-      if ( ((uint8_t)(1 << v6) & v4) != 0 )
+      if ( ((1 << v6) & v4) != 0 )
       {
         v2 += 5;
       }
-      else if ( IsStarInPlayerRange_FF666(((unsigned int)(intptr_t)v3), v6) )
+      else if ( IsStarInPlayerRange_FF666((unsigned int)(intptr_t)v3, v6) )
       {
         ++v2;
       }
@@ -399,7 +399,7 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
 
   v10 = &stars_19306C[planets_1930D4[a1->planet].star];
   EndColonyEvents_2401F((int)(a1 - colonies_192B18));
-  v3 = sub_DCCCC(((char *)a1));
+  v3 = sub_DCCCC((char *)a1);
   if ( a2 != -1 )
   {
     v5 = v6 = v7 = v8 = v9 = 0;   /* wave 184: was memset(&v5, 0, 18) - the 18-byte message is 5 separate locals here */
@@ -414,7 +414,7 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
     sub_ECB65(a1->owner, (int)(a1 - colonies_192B18));
   ClearBuildQueue_B20A1((int)(a1 - colonies_192B18));
   planets_1930D4[a1->planet].colony = -1;
-  memset(((char *)a1), 0, 361);
+  memset((char *)a1, 0, 361);
   a1->owner = -1;
   v4 = (_BYTE *)v10;
   a1->planet = -1;
@@ -1422,7 +1422,7 @@ void sub_DEB4B(uint8_t *a1)
       }
       ++v2;
     }
-    a1[239] = ((int16_t)(a1[253] + a1[255] + a1[252] + a1[254]) + 1) / 2;
+    a1[239] = ((a1[253] + a1[255] + a1[252] + a1[254]) + 1) / 2;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
 }
@@ -1771,7 +1771,7 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
 
   HIWORD(v3) = HIWORD(players_197F98);
   v4 = (_WORD *)&players_197F98[a1];
-  LOWORD(a3) = 5 * (uint16_t)players_197F98[a1].settlersFreighted;
+  LOWORD(a3) = 5 * players_197F98[a1].settlersFreighted;
   v37 = 0;
   v39 = 0;
   LOWORD(v3) = players_197F98[a1].totalFreighters;
@@ -1788,7 +1788,7 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
       v9 = IsEvent25AtColony_2341E(361 * (int16_t)v46 / 361);
       if ( !(_WORD)v9 )
       {
-        LOWORD(v9) = (uint8_t)(int8_t)v7->foodConsumption;
+        LOWORD(v9) = (uint8_t)v7->foodConsumption;
         LOWORD(v8) = v7->totalFood;
         v10 = v8 - v9;
         v44 = v10;
@@ -1797,7 +1797,7 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
           v12 = 17 * v7->planet;
           v7->foodImported = v10;
           v13 = (uint8_t*)planets_1930D4 + v12;
-          v7->foodImported = -(uint16_t)v7->foodImported;
+          v7->foodImported = -v7->foodImported;
           if ( ((stars_19306C[*(uint8_t *)(v13 + 2)].blockaded >> v7->owner) & 1) == 0 )
             v5 += v44;
         }

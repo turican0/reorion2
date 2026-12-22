@@ -250,7 +250,7 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
   HIWORD(a2) = HIWORD(ships_197F9C);
   v4 = &ships_197F9C[a1];
   v5 = 0;
-  v31 = ((int)(intptr_t)v4);
+  v31 = (int)(intptr_t)v4;
   v6 = v4->owner;
   if ( byte_199CB4 )
   {
@@ -628,20 +628,20 @@ int sub_5F64C(int16_t a1, int16_t a2)
     v6 = Hook150_CodeDw(0x5F6BD, 6);
     v7 = 0;
   }
-  v8 = (4 * ((g_orion150 ? v5 + v6 : 2 * v5) + v7));   /* 1.50 5F6C6: add eax, edi */
-  v9 = (4 * (3 * v5 / 2 + v6));
+  v8 = 4 * ((g_orion150 ? v5 + v6 : 2 * v5) + v7);   /* 1.50 5F6C6: add eax, edi */
+  v9 = 4 * (3 * v5 / 2 + v6);
   v10 = weaponTypes_17F803[v2].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;
-  v11 = (uint32_t)(v10 * v8);
+  v11 = v10 * v8;
   v10 = weaponTypes_17F803[v3].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;
-  v11 = (uint16_t)v11 + (uint32_t)(v10 * v9);
+  v11 = (uint16_t)v11 + (v10 * v9);
   v11 = (v11 & 0xFFFF0000u) | ((uint16_t)v11 >> 1);   /* 0x5F72F shr bx, 1 */
   if ( (uint16_t)v11 > 0xFA00 )
     v11 = 0xFA00;
-  return (int)v11;
+  return v11;
 }
 
 

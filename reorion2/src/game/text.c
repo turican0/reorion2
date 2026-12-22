@@ -124,14 +124,14 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
 
   do
   {
-    measured = useAlt ? MeasureTextHeightAlt_103CAF((int16_t)width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
     if ( (int16_t)measured <= (int16_t)maxHeight )
       break;
     fits = 1;
     /* 1) zmensuj rozestup radku, dokud je vetsi nez minimum pro dany font */
     while ( 1 )
     {
-      measured = useAlt ? MeasureTextHeightAlt_103CAF((int16_t)width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
       if ( (int16_t)measured <= (int16_t)maxHeight )
         break;
       if ( (uint8_t)byte_1B3EC8 <= (uint8_t)byte_183684[CUR_FONT_102FD8] )
@@ -142,14 +142,14 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
     /* 2) pak word_1B3EA4, ale nikdy pod 2 */
     while ( 1 )
     {
-      measured = useAlt ? MeasureTextHeightAlt_103CAF((int16_t)width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
       if ( (int16_t)measured <= (int16_t)maxHeight || word_1B3EA4 <= 2 )
         break;
       fits = 0;
       --word_1B3EA4;
     }
     /* 3) a nakonec o font niz */
-    measured = useAlt ? MeasureTextHeightAlt_103CAF((int16_t)width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
     if ( (int16_t)measured > (int16_t)maxHeight && CUR_FONT_102FD8 > 0 )
     {
       fontChanged = 1;
@@ -172,9 +172,9 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
        na obrazovce COLONIES.
        POZOR: druha vetev (PrintWrappedText_10370A) ma poradi OPACNE (a3=ecx=retezec,
        a4=ebx=sirka) - to neni preklep, ma jinou konvenci. */
-    sub_103BE2((int16_t)x, (int16_t)y, (int16_t)width, str, (int16_t)a_word, a8);
+    sub_103BE2((int16_t)x, (int16_t)y, width, str, a_word, a8);
   else
-    PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, (int16_t)width, (int16_t)a_word, 1, a8);
+    PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, (int16_t)width, a_word, 1, a8);
 
   byte_1B3EC8 = savedSpacing;
   fontCharSpacing_1B3EA6 = savedEA6;
@@ -713,7 +713,7 @@ int MeasureTextHeight_103952(int a1, int a2)
    and draw flag 0: eax = width, edx = text, ebx = style), result word_1A4EBA */
 int MeasureTextWidth_103971(int16_t _p0, _DWORD _p1, int16_t _p2)
 {
-  PrintWrappedText_10370A(0, 0, (int)_p1, (int16_t)_p0, (int16_t)_p2, 0, 0);
+  PrintWrappedText_10370A(0, 0, _p1, (int16_t)_p0, (int16_t)_p2, 0, 0);
   return textBlockWidth_1ACEBA;
 }
 
@@ -1606,7 +1606,7 @@ char sub_10465A()
     return 0;
   if ( !fmtTextState_1ACF14->unknown41 )
     goto LABEL_9;
-  v4 = ((_BYTE *)(uintptr_t)fmtTextState_1ACF14->unknown43);
+  v4 = (_BYTE *)(uintptr_t)fmtTextState_1ACF14->unknown43;
   fmtTextState_1ACF14->unknown41 = 0;
   while ( 1 )
   {
@@ -2028,7 +2028,7 @@ char sub_104C2C()
   v0 = fmtTextState_1ACF14;
   ++fmtTextState_1ACF14->unknown2;
   byte_1ACF74 = 0;
-  v1 = ((char *)(uintptr_t)v0->unknown2);
+  v1 = (char *)(uintptr_t)v0->unknown2;
   v2 = *v1;
   if ( sub_10544B(&v15) )
     v3 = sub_104F6A(v15);
@@ -2141,7 +2141,7 @@ int sub_104DE7()
 
   result = (int)(intptr_t)fmtTextState_1ACF14;
   v1 = PORT_ADDR32(_BYTE *, fmtTextState_1ACF14->unknown2)[1];
-  v2 = dword_1ACF08->unknown0 - (uint16_t)fmtTextState_1ACF14->unknown6;
+  v2 = dword_1ACF08->unknown0 - fmtTextState_1ACF14->unknown6;
   if ( v1 < 0x69u )
   {
     if ( v1 < 0x4Cu )
@@ -2157,7 +2157,7 @@ int sub_104DE7()
     {
       if ( v1 <= 0x52u )
       {
-        fmtTextState_1ACF14->unknown35 = (uint16_t)fmtTextState_1ACF14->unknown14 - v2;
+        fmtTextState_1ACF14->unknown35 = fmtTextState_1ACF14->unknown14 - v2;
       }
       else if ( v1 == 84 && word_1838F7 < 10 )
       {
@@ -2526,7 +2526,7 @@ char sub_10544B(uint16_t *a1)
 
   v2 = fmtTextState_1ACF14;
   ++fmtTextState_1ACF14->unknown2;
-  v3 = ((uint8_t *)(uintptr_t)v2->unknown2);
+  v3 = (uint8_t *)(uintptr_t)v2->unknown2;
   v4 = v3;
   while ( *v3 == 32 )
     ++v3;
@@ -3401,12 +3401,12 @@ void sub_106171()
               v7 = v5;
               sub_123070(
                 v5,
-                (int16_t)(dword_1ACF10->unknown2 + 1),
+                dword_1ACF10->unknown2 + 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
-                (int16_t)(dword_1ACF10->unknown2 + 1),
+                dword_1ACF10->unknown2 + 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
@@ -3424,12 +3424,12 @@ void sub_106171()
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 - 1),
-                (int16_t)(dword_1ACF10->unknown2 - 1),
+                dword_1ACF10->unknown2 - 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
-                (int16_t)(dword_1ACF10->unknown2 - 1),
+                dword_1ACF10->unknown2 - 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
@@ -3437,17 +3437,17 @@ void sub_106171()
             {
               sub_123070(
                 (int16_t)(v8 + 2),
-                (int16_t)(dword_1ACF10->unknown2 + 2),
+                dword_1ACF10->unknown2 + 2,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 + 1),
-                (int16_t)(dword_1ACF10->unknown2 + 2),
+                dword_1ACF10->unknown2 + 2,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 + 2),
-                (int16_t)(dword_1ACF10->unknown2 + 1),
+                dword_1ACF10->unknown2 + 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
@@ -3455,12 +3455,12 @@ void sub_106171()
             {
               sub_123070(
                 (int16_t)(v8 + 1),
-                (int16_t)(dword_1ACF10->unknown2 - 1),
+                dword_1ACF10->unknown2 - 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 (int16_t)(v8 - 1),
-                (int16_t)(dword_1ACF10->unknown2 + 1),
+                dword_1ACF10->unknown2 + 1,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
@@ -3473,7 +3473,7 @@ void sub_106171()
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
               sub_123070(
                 v8,
-                (int16_t)(dword_1ACF10->unknown2 + 2),
+                dword_1ACF10->unknown2 + 2,
                 dword_1ACF10->unknown7,
                 (int16_t *)(intptr_t)fmtTextState_1ACF14->unknown16);
             }
@@ -3724,8 +3724,8 @@ char sub_106AF3()
 
   v0 = fmtTextState_1ACF14;
   v1 = dword_1ACF08;
-  v2 = fmtTextState_1ACF14->unknown37 + (uint16_t)fmtTextState_1ACF14->unknown6;
-  v3 = (uint16_t)fmtTextState_1ACF14->unknown8 - fmtTextState_1ACF14->unknown35;
+  v2 = fmtTextState_1ACF14->unknown37 + fmtTextState_1ACF14->unknown6;
+  v3 = fmtTextState_1ACF14->unknown8 - fmtTextState_1ACF14->unknown35;
   dword_1ACF08->unknown16 = 0;
   v1->unknown14 = 0;
   v1->unknown12 = 0;

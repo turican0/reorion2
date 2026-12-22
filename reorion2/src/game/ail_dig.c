@@ -1775,7 +1775,7 @@ int *sub_157690(int *a1)
     ++n;
     if ( (intptr_t)a1 == -1 || ((uintptr_t)a1 & 3u) != 0 )
     {
-      PortDebug_Checkpoint("157690.BAD_HANDLE.call_no", (int)n);
+      PortDebug_Checkpoint("157690.BAD_HANDLE.call_no", n);
       PortDebug_CheckpointPtr("157690.BAD_HANDLE.sample", (void *)a1);
       return a1; // nesahat na neplatny handle
     }
@@ -2034,7 +2034,7 @@ void sub_1578A0(_DWORD *a1)
       static unsigned n = 0;
       if ( ++n <= 12 )
       {
-        PortDebug_Checkpoint("1578A0.start_sample.n", (int)n);
+        PortDebug_Checkpoint("1578A0.start_sample.n", n);
         PortDebug_Checkpoint("1578A0.state", a1[1]);
         PortDebug_Checkpoint("1578A0.bufIndex_a1_10", a1[10]);
         PortDebug_Checkpoint("1578A0.rate_at_60", a1[15]);
@@ -2402,13 +2402,13 @@ void sub_157D3C(_DWORD *a1, int a2)
         if ( *(_BYTE *)(v3 + 7) )
         {
           AilSetSampleType_140FF1((int)a1, 2, 0);
-          v7 = (unsigned int)sub_10000 - *(uint16_t *)(v3 + 4);
+          v7 = sub_10000 - *(uint16_t *)(v3 + 4);
           v8 = 128000000;
         }
         else
         {
           AilSetSampleType_140FF1((int)a1, 0, 0);
-          v7 = (unsigned int)sub_10000 - *(uint16_t *)(v3 + 4);
+          v7 = sub_10000 - *(uint16_t *)(v3 + 4);
           v8 = 256000000;
         }
         AilSetSamplePlaybackRate_141227((int)a1, v8 / v7);

@@ -196,7 +196,7 @@ int ShowColonyBuilt_B9802(int a1, int a2, int16_t *a3)
   byte_182ACE = 1;
   curColonyPlanet_19F7BC = GetStarPlanet_79C54(word_199830, word_199832);
   byte_182AC9 = 1;
-  v4 = ((int)(intptr_t)mainPool_192ED4);
+  v4 = (int)(intptr_t)mainPool_192ED4;
   curColony_19F7A8 = planets_1930D4[curColonyPlanet_19F7BC].colony;
   dword_19F82C = curColonyStar_19F7B8;
   byte_182AC8 = 0;
@@ -450,7 +450,7 @@ int64_t sub_B9DA2( int16_t a1, int16_t a2, int a3)
   v3 = colonies_192B18[a1].colonists[a2];
   if ( language_199CAE == 4 )
   {
-    v4 = sub_BB147((int16_t)GetColonistKind_BCACF(a1, a2));
+    v4 = sub_BB147(GetColonistKind_BCACF(a1, a2));
     v5 = sub_BB121((uint8_t)((v3 << 21) >> 31));
     v6 = sub_BAE1A(a1, a2);
     v7 = GetJobName_BB0F0((int16_t)((v3 << 23) >> 30));
@@ -458,7 +458,7 @@ int64_t sub_B9DA2( int16_t a1, int16_t a2, int a3)
                    (char *)(intptr_t)v6, (char *)(intptr_t)v5, (char *)(intptr_t)v4);
   }
   v7 = GetJobName_BB0F0((int16_t)((v3 << 23) >> 30));
-  v4 = sub_BB147((int16_t)GetColonistKind_BCACF(a1, a2));
+  v4 = sub_BB147(GetColonistKind_BCACF(a1, a2));
   v6 = sub_BAE1A(a1, a2);
   v5 = sub_BB121((uint8_t)((v3 << 21) >> 31));
   return sprintf((char *)(intptr_t)a3, (char *)(intptr_t)GetEString_CDF5C(76), (char *)(intptr_t)v5,
@@ -757,8 +757,8 @@ LABEL_72:
     UpdateColonyScreen_BB1A6(v57, v1);
   if ( (int16_t)v71 > 0 )
   {
-    strcpy(v60, (char *)GetPlanetName_77B28((uint16_t)colonies_192B18[word_182974].planet));
-    strcpy(v61, (char *)GetPlanetName_77B28((uint16_t)colonies_192B18[v57].planet));
+    strcpy(v60, (char *)GetPlanetName_77B28(colonies_192B18[word_182974].planet));
+    strcpy(v61, (char *)GetPlanetName_77B28(colonies_192B18[v57].planet));
     v1 = (int)v61;
     v35 = v71;
     v28 = GetEString_CDF5C(465);
@@ -1567,7 +1567,7 @@ int sub_BB53E(int16_t a1)
 {
   int r1;
 
-  r1 = LbxCacheLoad_127C27((int)(intptr_t)&aRaceiconLbx, (int16_t)(((a1 * 13) + 12)), (int)(intptr_t)lbxCachePool_193174);
+  r1 = LbxCacheLoad_127C27((int)(intptr_t)&aRaceiconLbx, (int16_t)((a1 * 13) + 12), (int)(intptr_t)lbxCachePool_193174);
   return r1;
 }
 
@@ -1878,7 +1878,7 @@ int LoadColonyGraphic_BBA8E(int a1)
   {
     case 0:
       v4 = lbxCachePool_193174;
-      v2 = (int16_t)(planets_1930D4[colonies_192B18[curColony_19F7A8].planet].bg
+      v2 = (planets_1930D4[colonies_192B18[curColony_19F7A8].planet].bg
                    + 3 * colonies_192B18[curColony_19F7A8].climate);
       v3 = aPlanetsLbx;
       goto LABEL_21;
@@ -2016,7 +2016,7 @@ int sub_BBC16()
 {
   dword_19F7B0 = (int16_t *)AllocateNextBlock_110D3C(dword_192EF4, 932);
   dword_19F7C4 = (int16_t *)AllocateNextBlock_110D3C(dword_192EF4, 932);
-  return nullsub_9(((int)(intptr_t)dword_19F7C4));
+  return nullsub_9((int)(intptr_t)dword_19F7C4);
 }
 
 
@@ -2064,7 +2064,7 @@ int sub_BBC8B( int16_t a1, int16_t a2, int a3)
   CreateBlankPicture_12D8F5(30, 30, dword_19F7B0);
   AddPictureToBitmap_12F7E6(1, 1, v1, dword_19F7B0);
   sub_12E64F(dword_19F7B0, dword_19F7B0, 237, 0);
-  return ((int)(intptr_t)dword_19F7B0);
+  return (int)(intptr_t)dword_19F7B0;
 }
 
 
@@ -2424,7 +2424,7 @@ int sub_BC27F( int16_t a1)
     }
   }
   redrawBackground_182ACA = 1;
-  return sub_BC30B((int16_t)curColony_19F7A8, 0);
+  return sub_BC30B(curColony_19F7A8, 0);
 }
 
 
@@ -2835,7 +2835,7 @@ int GetColonistKind_BCACF( int16_t a1, int16_t a2)
 int sub_BCB07(int16_t a1)
 {
   return sub_B4EF6(
-           (int16_t)curColony_19F7A8,
+           curColony_19F7A8,
            a1,
            0,
            310,
@@ -2872,7 +2872,7 @@ int sub_BCB4B( int a1)
 int sub_BCBA0(int16_t a1)
 {
   return sub_B4EF6(
-           (int16_t)curColony_19F7A8,
+           curColony_19F7A8,
            a1,
            3,
            310,
@@ -2892,7 +2892,7 @@ int sub_BCBE6(int16_t a1)
 {
   word_182AB7 = curColony_19F7A8;
   return sub_B4EF6(
-           (int16_t)curColony_19F7A8,
+           curColony_19F7A8,
            a1,
            4,
            310,
@@ -3319,7 +3319,7 @@ int DrawColonyTitle_BD434()
     v16 = sub_BC8DF(curColony_19F7A8);
     v2 = (char *)GetEString_CDF5C(97);
     v3 = sprintf(v19, v2, (char *)(intptr_t)v16, v17);
-    SetFontEffectColors_120DED((int16_t)(80), 80);
+    SetFontEffectColors_120DED(80, 80);
     SetFontStyleShadow_120CCB(4, &unk_182C2E);
     SetFontColors2_120EB9((int)&unk_182C26);
     SetFontColors3_120F07((int)&unk_182C46);
@@ -3695,7 +3695,7 @@ int PrintBuildTurns_BDCD8()
   }
   v1 = (char *)GetEString_CDF5C(32);
   v2 = sprintf(v4, v1, v0);
-  return PrintRight_1210B7(624, (int16_t)(103), v4);
+  return PrintRight_1210B7(624, 103, v4);
 }
 
 
@@ -3774,7 +3774,7 @@ LABEL_24:
       goto LABEL_33;
     v4 = (int16_t *)LbxCacheLoad_127C27(
                       aRaceiconLbx,
-                      (int16_t)(13 * players_197F98[currentPlayer_19999C].picture + 11),
+                      13 * players_197F98[currentPlayer_19999C].picture + 11,
                       lbxCachePool_193174);
     goto LABEL_20;
   }
@@ -3796,7 +3796,7 @@ LABEL_27:
   {
     SetWindow_128AB6(517, 17, 639, 158);
     EnableClipping_12B634();
-    sub_BAAC5(578, 77, -(int16_t)(v0 + 100));
+    sub_BAAC5(578, 77, -(v0 + 100));
     DisableClipping_12B65C();
   }
 LABEL_33:
@@ -4825,7 +4825,7 @@ int sub_BF5D4()
   {
     v1 = &stars_19306C[word_19F9F0];
     SetColonyShadowFont_BAEFE();
-    PrintCentered_1210FD(61, 135, ((int)(intptr_t)v1));
+    PrintCentered_1210FD(61, 135, (int)(intptr_t)v1);
     return sub_BEF4D(word_19F9F0);
   }
   return result;
@@ -5045,7 +5045,7 @@ LABEL_4:
         redrawBackground_182ACA = 1;
         v6 = currentPlayer_19999C;
         v7 = GetStarPlanet_79C54(dword_19F82C, i);
-        sub_786E9((uint16_t)planets_1930D4[v7].colony, v6);
+        sub_786E9(planets_1930D4[v7].colony, v6);
         return 0;
       }
       v9 = GetStarPlanet_79C54(dword_19F82C, i);
@@ -5457,7 +5457,7 @@ int ShowPlaceOrdersPrompt_C035E(int16_t a1)
   {
     if ( v2 == -39 )
     {
-      v11 = GetPlanetName_77B28((uint16_t)v1->planet);
+      v11 = GetPlanetName_77B28(v1->planet);
       v3 = (char *)GetEString_CDF5C(64);
       sprintf(v14, v3, v11);
       sub_C5B5F((int)v14);
@@ -5473,15 +5473,15 @@ int ShowPlaceOrdersPrompt_C035E(int16_t a1)
     {
       if ( v2 == -40 )
       {
-        v12 = GetPlanetName_77B28((uint16_t)v1->planet);
+        v12 = GetPlanetName_77B28(v1->planet);
         v6 = 65;
       }
       else
       {
         if ( v2 != -41 )
         {
-          v13 = GetBuildItemName_B2FFA((uint16_t)v1->finishedProduction);
-          v10 = GetPlanetName_77B28((uint16_t)colonies_192B18[curColony_19F7A8].planet);
+          v13 = GetBuildItemName_B2FFA(v1->finishedProduction);
+          v10 = GetPlanetName_77B28(colonies_192B18[curColony_19F7A8].planet);
           v8 = (char *)GetEString_CDF5C(57);
           sprintf(v14, v8, v10, v13);
           sub_C5B5F((int)v14);
@@ -5494,7 +5494,7 @@ int ShowPlaceOrdersPrompt_C035E(int16_t a1)
           v4 = (uint8_t*)colonies_192B18;
           goto LABEL_14;
         }
-        v12 = GetPlanetName_77B28((uint16_t)v1->planet);
+        v12 = GetPlanetName_77B28(v1->planet);
         v6 = 66;
       }
       v7 = (char *)GetEString_CDF5C(v6);
@@ -5576,24 +5576,24 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
   LOWORD(a2) = currentPlayer_19999C;
   currentPlayer_19999C = colonies_192B18[curColony_19F7A8].owner;
   v6 = LoadColonyBuildingGraphics_B0A24();
-  ServiceAudioTick_FE8BE((int)v6, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE((int)v6, (int)(intptr_t)v5, a1, a2);
   v7 = LoadColonyPopupPictures2_C52F6();
-  ServiceAudioTick_FE8BE((int)v7, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE((int)v7, (int)(intptr_t)v5, a1, a2);
   v8 = sub_BB7DB();
-  ServiceAudioTick_FE8BE((int)v8, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE((int)v8, (int)(intptr_t)v5, a1, a2);
   v9 = sub_BB7BB();
-  ServiceAudioTick_FE8BE((int)v9, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE((int)v9, (int)(intptr_t)v5, a1, a2);
   v10 = LoadColonyLeaderPicture_BB8DD();
-  ServiceAudioTick_FE8BE(v10, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE(v10, (int)(intptr_t)v5, a1, a2);
   sub_B5FBE();
   v11 = sub_AF74F();
-  ServiceAudioTick_FE8BE((int)v11, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE((int)v11, (int)(intptr_t)v5, a1, a2);
   v12 = LoadStarPictures_BB91D();
-  ServiceAudioTick_FE8BE(v12, ((int)(intptr_t)v5), a1, a2);
+  ServiceAudioTick_FE8BE(v12, (int)(intptr_t)v5, a1, a2);
   LoadColonyPopupPictures_BB822();
   if ( byte_182AC9 )
   {
-    sub_BC30B((int16_t)curColony_19F7A8, 0);
+    sub_BC30B(curColony_19F7A8, 0);
     if ( currentScreen_199A08 != returnScreen_199A10 )
       word_19F9E8 = returnScreen_199A10;
     ClearFields_11C2F0();
@@ -5727,7 +5727,7 @@ LABEL_14:
       SetMouseList_123E6C(unk_17CF0C, 1);
       return;
     }
-    v2 = ((int)(intptr_t)dword_19F7C4);
+    v2 = (int)(intptr_t)dword_19F7C4;
     v3 = (char *)GetEString_CDF5C(535);
   }
   else
@@ -5735,7 +5735,7 @@ LABEL_14:
     if ( a1 == (int16_t *)-1 )
       goto LABEL_14;
     v3 = aWho;
-    v2 = ((int)(intptr_t)dword_19F7C4);
+    v2 = (int)(intptr_t)dword_19F7C4;
   }
   PrintToBitmap_122A6E(0, 0, v3, v2);
   goto LABEL_14;
@@ -5794,8 +5794,8 @@ char sub_C0B09()
   CreateBlankPicture_12D8F5(30, 30, dword_19F7C4);
   v0 = GetColonistPicture_BB54D(0, 2u, players_197F98[currentPlayer_19999C].picture);
   DrawPictureToBitmap_12F578(dword_19F7C4, v0);
-  sub_13743E(((int)(intptr_t)dword_19F7C4), 240);
-  sub_12DAFC(((int)(intptr_t)dword_19F7C4));
+  sub_13743E((int)(intptr_t)dword_19F7C4, 240);
+  sub_12DAFC((int)(intptr_t)dword_19F7C4);
   return sub_12E64F(dword_19F7C4, dword_19F7C4, 229, 0);
 }
 
@@ -5803,7 +5803,7 @@ char sub_C0B09()
 //----- (000C0B81) --------------------------------------------------------
 int sub_C0B81()
 {
-  return ((int)(intptr_t)dword_19F7C4);
+  return (int)(intptr_t)dword_19F7C4;
 }
 
 
@@ -5915,7 +5915,7 @@ int sub_C0DBC(int16_t a1)
     v2 = v1->climate;
   else
     v2 = colonies_192B18[v1->colony].climate;
-  return LbxCacheLoad_127C27(GetEString_CDF5C(222), (int16_t)(v1->size + 5 * v2), lbxCachePool_193174);
+  return LbxCacheLoad_127C27(GetEString_CDF5C(222), v1->size + 5 * v2, lbxCachePool_193174);
 }
 
 

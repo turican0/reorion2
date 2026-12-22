@@ -52,7 +52,7 @@ int16_t ScrollBarUp_A015D(int16_t *a1)
     a1[6] += *((uint8_t *)a1 + 26);
     if ( a1[6] <= v3 - a1[5] )
     {
-      *a1 -= *((uint8_t *)a1 + 26) * (uint16_t)(a1[7] / v3);
+      *a1 -= *((uint8_t *)a1 + 26) * (a1[7] / v3);
     }
     else
     {
@@ -586,7 +586,7 @@ _WORD *sub_A0BB0(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD 
   GetStarMapPosition_85B93(v19, &v17, &v15);
   v8 = sub_85B71(v12);
   v17 = (int16_t)v17 - v8 / 2;
-  v15 = (int16_t)v15 - v8 / 2;
+  v15 = v15 - v8 / 2;
   v16 = 1 - v18 + 10;
   v13 = v20;
   HIWORD(v9) = (unsigned int)((int16_t)v17 + v8 - v11 / 2 + v20) >> 16;
@@ -1000,7 +1000,7 @@ int sub_A13B0( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   v8 = GetHString_7A990(0x133u);
   v9 = v15 + a3;
   v10 = sprintf(v13, v8, v12);
-  return PrintRight_1210B7(v9, (int16_t)(a4 + (int)(intptr_t)v16), v13);   /* A143E movsx edx, cx */
+  return PrintRight_1210B7(v9, a4 + (int)(intptr_t)v16, v13);   /* A143E movsx edx, cx */
 }
 
 
@@ -1262,17 +1262,17 @@ LABEL_21:
     v19 += v7 * Random_1247A0((int16_t)v23);
   }
   v12 = v5 + v19;
-  v13 = (int16_t)(v20 + v21);
+  v13 = v20 + v21;
   /* wave 182: the clamped values were dropped and ScaleFromMapScale_7927F lost its
      arguments (0xA1966..0xA1A07) */
   if ( v13 < word_19996E / 2 + 22 )
     v13 = word_19996E / 2 + 22;
   else if ( v13 > (int16_t)ScaleToMapScale_7926C(mapMaxX_199A0C) - word_19996E / 2 )
-    v13 = (int16_t)((int16_t)ScaleToMapScale_7926C(mapMaxX_199A0C) - word_19996E / 2);
+    v13 = ScaleToMapScale_7926C(mapMaxX_199A0C) - word_19996E / 2;
   if ( v12 < word_199954 / 2 + 22 )
     v12 = word_199954 / 2 + 22;
   else if ( v12 > (int16_t)ScaleToMapScale_7926C(mapMaxY_199A0A) - word_199954 )
-    v12 = (int16_t)ScaleToMapScale_7926C(mapMaxY_199A0A) - word_199954;
+    v12 = ScaleToMapScale_7926C(mapMaxY_199A0A) - word_199954;
   v14 = ScaleFromMapScale_7927F((int16_t)v13);
   v9 = v14;
   v15 = ScaleFromMapScale_7927F(v12);
@@ -1412,7 +1412,7 @@ int sub_A1C0D(int a1)
       break;
     v4 = &ships_197F9C[result];
     if ( (v4->design.type == 1 || v4->design.type == 4)
-      && !(g_orion150 && Hook150_1E3DC7(((int)(intptr_t)v4))) )   /* 1.50 0A1C3B: sub_1E3DC7 - not while at the target's star */
+      && !(g_orion150 && Hook150_1E3DC7((int)(intptr_t)v4)) )   /* 1.50 0A1C3B: sub_1E3DC7 - not while at the target's star */
     {
       v4->design.weapons[0].type = -1;
       v4->design.weapons[1].type = 0;

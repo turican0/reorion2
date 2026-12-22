@@ -419,7 +419,7 @@ LABEL_40:
     v15 = m;
     sub_5DDA9(i, v22, v15);
   }
-  if ( !IsStarExploredBy_79E32(currentPlayer_19999C, (uint16_t)v10->star) )
+  if ( !IsStarExploredBy_79E32(currentPlayer_19999C, v10->star) )
     sub_5DDA9(i, v22, m);
   goto LABEL_40;
 }

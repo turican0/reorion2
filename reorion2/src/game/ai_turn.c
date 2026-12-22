@@ -761,7 +761,7 @@ int sub_D2AEA(type_colony *a1, type_player *a2)
     return 0;
   range = players_197F98[owner].unknown804;
   from = planets_1930D4[a1->planet].star;
-  p = (a2 - players_197F98);
+  p = a2 - players_197F98;
   value = 0;
   if ( owner == p )
   {
@@ -1055,8 +1055,8 @@ int sub_D33D1(type_ship *a1, int a2)
       continue;
     /* D34A3 idiv dword 100 without cdq: edx:eax */
     dividend = ((int64_t)a2 << 32) | (uint32_t)techFields_17D904[techs_17E079[weaponTypes_17F803[weapon].tech].field].cost;
-    result = (dividend / 100);
-    a2 = (dividend % 100);
+    result = dividend / 100;
+    a2 = dividend % 100;
     BYTE1(result) = weaponTypes_17F803[weapon].type;
     if ( BYTE1(result) )
     {
@@ -1198,7 +1198,7 @@ int16_t sub_D383F( int16_t a1, int16_t a2, _WORD *a3)
           && k != from
           && (st->spectralClass == 6 || st->special == 9 || ((st->hasColony >> owner) & 1) == 0 && st->hasColony) )
           continue;
-        if ( sub_EB7FD((int16_t)ship->x, (int16_t)ship->y, (int16_t)st->x, (int16_t)st->y) )
+        if ( sub_EB7FD((int16_t)ship->x, ship->y, (int16_t)st->x, (int16_t)st->y) )
           continue;
         dist = dword_1AA1E8[k][a2][owner] + dword_1AA1B4[a1][k];
         if ( dist < route->unknown0 )
@@ -1541,7 +1541,7 @@ void sub_D3D34(int a1, int a2)
       {
         if ( ((dword_1AA200[k] >> p) & 1) != 0 )
         {
-          dword_1AA1E8[star][k][p] = sub_FFBD6(p, (int16_t)star, k);
+          dword_1AA1E8[star][k][p] = sub_FFBD6(p, star, k);
           ServiceAudioTick_FE8BE(0, 0, 0, 0);
         }
       }
@@ -1956,7 +1956,7 @@ int sub_D5795()
     --v0;
     if ( v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !v0->isOutpost )
     {
-      *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (v0 - colonies_192B18);
+      *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = v0 - colonies_192B18;
       if ( (uint8_t)IsColonyBlockaded_DF8C1(v0) )
         ++word_1AA23A;
       else
@@ -2116,7 +2116,7 @@ LABEL_94:
     v7 = v1;
     if ( (int16_t)v1 < 49 )
     {
-      LOWORD(v1) = ClearBuildQueue_B20A1((v3 - colonies_192B18));
+      LOWORD(v1) = ClearBuildQueue_B20A1(v3 - colonies_192B18);
       v3->buildQueue[0] = v7;
     }
   }
@@ -2155,7 +2155,7 @@ void sub_D5CEE()
     v1 = colonies_192B18[*v0].buildQueue[0];
     if ( v1 <= -100 )
     {
-      v2 = (-129 * (v1 + 100) + (uint8_t*)ships_197F9C);
+      v2 = -129 * (v1 + 100) + (uint8_t*)ships_197F9C;
       if ( !v2[17] )
       {
         if ( v2[16] >= 5u )
@@ -2184,7 +2184,7 @@ _WORD *sub_D5D99(int a1)
   int v4; // ebx
 
   result = (_WORD *)&players_197F98[a1];
-  if ( (int16_t)(uint16_t)players_197F98[a1].surplusFreighters < 0 || (int16_t)(uint16_t)players_197F98[a1].surplusFood < 0 )
+  if ( (int16_t)players_197F98[a1].surplusFreighters < 0 || (int16_t)players_197F98[a1].surplusFood < 0 )
   {
     v3 = a1;
     v4 = 1 - players_197F98[v3].surplusFreighters * (uint8_t)difficulty_199CB0;
@@ -3081,7 +3081,7 @@ char sub_D7078(int a1, int a2)
   v8 = leaders_1930DC[a2].location;
   v3 = 129 * numShips_199994;
   v7 = &ships_197F9C[v8];
-  v4 = ((int)(intptr_t)v7);
+  v4 = (int)(intptr_t)v7;
   v5 = v3 + (uint8_t*)ships_197F9C;
   while ( v5 > (uint8_t*)ships_197F9C )
   {
@@ -3169,18 +3169,18 @@ void sub_D7171(int a1, int a2)
         if ( ((v2 & 4) != 0 || (v2 & 8) != 0) && (int8_t)v3->foodPerFarmer )
           v12[v5] += (int16_t)v3->totalFood;
         if ( (v2 & 0x10) != 0 || (v2 & 0x20) != 0 )
-          v12[v5] += (uint8_t)(int8_t)v3->population;
+          v12[v5] += (uint8_t)v3->population;
         if ( (v2 & 0x100) != 0 || (v2 & 0x200) != 0 )
           v12[v5] += (int16_t)v3->netIndustry;
         if ( (v2 & 0x1000) != 0 || (v2 & 0x2000) != 0 )
           v12[v5] += (int16_t)v3->totalResearch;
         if ( ((v2 & 0x4000) != 0 || (v2 & 0x8000) != 0) && (int8_t)players_197F98[v13].traits[0] / 2 != 3 )
-          v12[v5] += (uint8_t)(int8_t)v3->population;
+          v12[v5] += (uint8_t)v3->population;
         if ( (v2 & 0x400) != 0 || (v2 & 0x800) != 0 )
         {
           v15 = 361;
           v15 = dword_1AA1EC[v4 / 361].unknown1;
-          v6 = v15 - (uint8_t)(int8_t)v3->population;
+          v6 = v15 - (uint8_t)v3->population;
           if ( v6 > 0 )
             v12[v5] += v6;
         }
@@ -3349,7 +3349,7 @@ _BOOL1 sub_D7669( int16_t a1, int16_t a2)
   v2 = 0;
   if ( a1 != a2 )
   {
-    v3 = (3753 * a1 + (uint8_t*)players_197F98 + a2);
+    v3 = 3753 * a1 + (uint8_t*)players_197F98 + a2;
     if ( !v3[2062] && !v3[1583] && !v3[1591] )
     {
       v4 = v3[1575];

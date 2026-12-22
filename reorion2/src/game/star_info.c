@@ -896,7 +896,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
         v74 = (int16_t)a6;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);
         if ( v104 )
-          sub_A30C5((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, v76, v86, 0);   /* wave 170: asm 0xA32CC */
+          sub_A30C5(v102, a5, a6, a7, v76, v86, 0);   /* wave 170: asm 0xA32CC */
         v9 = a6 + v102;
         v87 = a7 + a5 + a9;
         if ( currentScreen_199A08 == 29 )
@@ -913,7 +913,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
           sub_C6FF3(v9 + 5, v89 + a7 + a5 + a9, 9, v50);
           v46 = &stars_19306C[(int16_t)v50];
           v10 = GetHString_7A990(0x16Au);
-          sprintf(&v52, v10, ((int)(intptr_t)v46));
+          sprintf(&v52, v10, (int)(intptr_t)v46);
           sub_A4C41(v102, a5, a6, a7, (int)&v52);
         }
       }
@@ -922,19 +922,19 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
         v72 = (int16_t)a9;
         v11 = v102;
         v84 = (int16_t)a8;
-        v82 = (int16_t)a6;
-        v81 = (int16_t)a5;
+        v82 = a6;
+        v81 = a5;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 0);
         if ( v104 )
         {
-          sub_A30C5((int16_t)v102, v81, v82, (int16_t)a7, v84, v72, 1);   /* wave 170: asm 0xA3408 */
+          sub_A30C5(v102, v81, v82, a7, v84, v72, 1);   /* wave 170: asm 0xA3408 */
           if ( StarHasContactedColony_78F4B(v80) )
           {
             v47 = &stars_19306C[v80];
             v12 = GetHString_7A990(0x16Au);
             v13 = v82;
-            sprintf(&v52, v12, ((int)(intptr_t)v47));
-            v14 = (int16_t)a7;
+            sprintf(&v52, v12, (int)(intptr_t)v47);
+            v14 = a7;
             v15 = v81;
             sub_A4C41(v11, v81, v13, a7, (int)&v52);
           }
@@ -943,7 +943,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
             v13 = v82;
             v15 = v81;
             v48 = GetHString_7A990(0x16Bu);
-            v14 = (int16_t)a7;
+            v14 = a7;
             sub_A4C41(v102, v81, v82, a7, (int)v48);
           }
           sub_A573B((int16_t)v50, v15, v14, v13, v11, a7);
@@ -953,7 +953,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
     }
   }
   if ( v104 )
-    sub_A30C5((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
+    sub_A30C5(v102, a5, a6, a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
   v16 = 113 * (int16_t)v50 + (uint8_t*)stars_19306C;
   if ( stars_19306C[(int16_t)v50].wormhole > -1 )
@@ -988,7 +988,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
       {
         v49 = &stars_19306C[v21];
         v22 = GetHString_7A990(0x16Cu);
-        sprintf(v70, v22, ((int)(intptr_t)v49));
+        sprintf(v70, v22, (int)(intptr_t)v49);
         goto LABEL_29;
       }
       v23 = GetHString_7A990(0x16Du);
@@ -999,7 +999,7 @@ LABEL_29:
       PrintRight_1210B7(v17, v18, v70);
   }
   if ( byte_19D32D )
-    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, (int16_t)a8);
+    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, a8);
   if ( byte_19D32C )
   {
     byte_19D32C = 0;
@@ -1010,7 +1010,7 @@ LABEL_29:
     clippingEnabled_1845D8 = 1;
   }
   if ( !byte_19D32D )
-    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, (int16_t)a8);
+    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, a8);
   v101 = a8 + a6 + v102 + 161;
   v24 = 0;
   v103 = a9 + a7 + a5 + 90;
@@ -1078,8 +1078,8 @@ LABEL_29:
         DrawPlanetDescription_A2123(0, 0, 0, 0, v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
         /* wave 174: asm 0xA38E5 `mov eax,[var_24] / add eax,4 / movsx ecx, ax` -
            the height is narrowed to 16 bits; v96 only has its low word written. */
-        sub_8F055(v97, v88, (int16_t)(v95 + 9), (int16_t)(v96 + 4), 0x3Fu);
-        DrawPlanetDescription_A2123((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, v38, (int16_t)a8, (int16_t)a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
+        sub_8F055(v97, v88, v95 + 9, (int16_t)(v96 + 4), 0x3Fu);
+        DrawPlanetDescription_A2123(v102, a5, a6, a7, v38, a8, a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
       }
     }
     ++v37;
@@ -1087,14 +1087,14 @@ LABEL_29:
   while ( v37 < 5 );
   v77 = (int16_t)a8;
   v45 = (int16_t)v102;
-  v83 = (int16_t)a9;
-  v85 = (int16_t)a7;
+  v83 = a9;
+  v85 = a7;
   v78 = (int16_t)a6;
   sub_A3BC4((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a9, a8);
   v73 = (int16_t)v50;
   sub_A2C66(v50, v45, a5, v78, v85, v77);
   if ( word_1999C0 >= 2000 && word_1999C0 < 2004 )
-    DrawStarSystemNotes_A4989(v73, (int16_t)(word_1999C0 - 2000), v45, (int16_t)a5, v78, v85, v77, v83);
+    DrawStarSystemNotes_A4989(v73, word_1999C0 - 2000, v45, a5, v78, v85, v77, v83);
   if ( currentScreen_199A08 != 29 )
     sub_A4C41(v102, a5, a6, a7, v79);
 }
@@ -1217,9 +1217,9 @@ void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int16_t a6)
       if ( word_1999C0 > 999 && word_1999C0 - 1000 == v7 )
       {
         v16 = word_1931C2[6 * v6];
-        DrawFleetDescription_A26E3(v15, v14, v13, (int16_t)a4, v16, (int16_t *)&v26, (int16_t *)&v21, 0);
-        sub_8F055(v17, v23, (int16_t)(v26 + 9), v21 + 4, 0x3Fu);
-        DrawFleetDescription_A26E3(v15, v14, v13, (int16_t)a4, v16, &v20, &v19, 1);
+        DrawFleetDescription_A26E3(v15, v14, v13, a4, v16, (int16_t *)&v26, (int16_t *)&v21, 0);
+        sub_8F055(v17, v23, v26 + 9, v21 + 4, 0x3Fu);
+        DrawFleetDescription_A26E3(v15, v14, v13, a4, v16, &v20, &v19, 1);
         v9 = v25;
         v10 = LoadFleetBanner_A5844(v6);
         dword_1931C4[3 * v6] = v10;
@@ -1506,7 +1506,7 @@ void sub_A404E( int a1)
       v23 = GetRemainingBlockSpace_111499(dword_19D214);
       byte_199F1D = 0;
       ServiceAudioTick_FE8BE(v23, 0, 0, 0);
-      qsort(((int)(intptr_t)dword_193184), 5, 14, sub_A5045);
+      qsort((int)(intptr_t)dword_193184, 5, 14, sub_A5045);
       if ( !byte_199F18 && !CanShowStarPlanets_A44FC(a1, currentPlayer_19999C) )
         CopyHString_8F6DF(stars_19306C[a1].spectralClass + 15, byte_19D228);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C6 je epilog funkce */
@@ -1679,7 +1679,7 @@ void ShowColonyInfo_A453F( int16_t a1)
   v0 = 17 * v32;
   strcpy(v40, GetHString_7A990(0x16Eu));
   strcpy(v41, GetHString_7A990(0x16Fu));
-  sub_E5430(&players_197F98[currentPlayer_19999C], (v0 + (uint8_t*)planets_1930D4), v42);
+  sub_E5430(&players_197F98[currentPlayer_19999C], v0 + (uint8_t*)planets_1930D4, v42);
   v1 = GetHString_7A990(0x170u);
   sprintf(v36, aM2530, v1);
   v2 = (char *)v36 - 1;   /* vlna 124: cil je sousedni buffer v36, ne &v35 */
@@ -1924,8 +1924,8 @@ LABEL_24:
   v22 = v31;
   v23 = v21;
   GetFontHeight_122259();
-  sub_8F055(v32, v22, (int16_t)(v20 + 12), v23 + 5, 0x3Fu);
-  PrintWrappedTextEx_103915(0, (int16_t)(v32 + 7), (int16_t)(v31 + 5), (int)v28, v19);   /* wave 182: 0xA4C05 */
+  sub_8F055(v32, v22, v20 + 12, v23 + 5, 0x3Fu);
+  PrintWrappedTextEx_103915(0, v32 + 7, v31 + 5, (int)v28, v19);   /* wave 182: 0xA4C05 */
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA2C08 je epilog funkce */
 }
 
@@ -2119,7 +2119,7 @@ void ShowStarSystemPanel_A4FBE(int a1, int16_t a2, int16_t a3)
   v9 = a2;
   v7 = &stars_19306C[word_192FDE[0]];
   v5 = GetHString_7A990(0x16Au);
-  sprintf(v8, v5, ((int)(intptr_t)v7));
+  sprintf(v8, v5, (int)(intptr_t)v7);
   sub_A3FE6(v3);
   /* wave 168: the 5th argument is word_192FE6 (the panel y). The asm loads
      it into DX at 0xA4FFB, before sprintf_, and pushes it at 0xA5032;
@@ -2191,11 +2191,11 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
       return;
     if ( a2 > (int16_t)dword_1BBA52 )
       return;
-    v7 = a1 + (uint16_t)curFlic_1BC2A8->width - 1;
+    v7 = a1 + curFlic_1BC2A8->width - 1;
     v19 = v7;
     if ( v7 < SHIWORD(dword_1BBA4A) )
       return;
-    v8 = a2 + (uint16_t)curFlic_1BC2A8->height - 1;
+    v8 = a2 + curFlic_1BC2A8->height - 1;
     v17 = v8;
     if ( v8 < SHIWORD(dword_1BBA4E) )
       return;
@@ -2304,7 +2304,7 @@ LABEL_36:
   }
   if ( (uint16_t)dword_19D224->unknown4 >= (uint16_t)dword_19D224->unknown6 )
   {
-    v14 = (uint16_t)dword_19D224->unknown6 - 1;
+    v14 = dword_19D224->unknown6 - 1;
 LABEL_44:
     dword_19D224->unknown4 = v14;
   }
@@ -2438,7 +2438,7 @@ void sub_A54F2( int16_t a1, int a2, int a3, int a4)
     v6 = a2;
   }
   v7 = a1 + v32 - 1;
-  v8 = (uint16_t)curFlic_1BC2A8->height + a2 - 1;
+  v8 = curFlic_1BC2A8->height + a2 - 1;
   if ( v7 >= (int16_t)dword_1BBA4E )
     v7 = dword_1BBA4E;
   v34 = v7 - v5 + 1;
@@ -2568,7 +2568,7 @@ void sub_A573B(
   EnableClipping_12B634();
   sub_8EBBB(3);
   v7 = MeasureTextWidth_103971(a5, byte_19D228, 3);
-  PrintWrappedCenteredVEx_C5ED3((int16_t)(a4 + a2) + (a6 - v7) / 2, (int16_t)v9, a5, (uint16_t)v11, (int)byte_19D228, 3);
+  PrintWrappedCenteredVEx_C5ED3((a4 + a2) + (a6 - v7) / 2, (int16_t)v9, a5, (uint16_t)v11, (int)byte_19D228, 3);
   RestoreWindowAndClipping_8FD56(v8);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C6 je epilog funkce */
 }
@@ -3045,7 +3045,7 @@ int ShowTextBox_A62E0(int a1)
   }
   else
   {
-    sub_13B9BD(((int)(intptr_t)mainPool_192ED4), a1 + 512);
+    sub_13B9BD((int)(intptr_t)mainPool_192ED4, a1 + 512);
     v2 = (_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, a1 + 384);
     byte_19D36A = 1;
   }
@@ -3600,7 +3600,7 @@ LABEL_64:
             v76 = v72;
           }
           sub_AB52E(
-            (int16_t)v75,
+            v75,
             v76,
             v78,
             v77,
@@ -3784,7 +3784,7 @@ int sub_A7364( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6)
 
   v7 = (a6 << 6) + (a4 << 7) + 4 * a3;
   FlicSetFrame_12B753(*(int *)((char *)&dword_19D410 + v7), a5 % 3);
-  return FlicDrawCentered_C5CFF(a1, a2, ((int16_t *)(intptr_t)*(int *)((char *)&dword_19D410 + v7)));
+  return FlicDrawCentered_C5CFF(a1, a2, (int16_t *)(intptr_t)*(int *)((char *)&dword_19D410 + v7));
 }
 
 

@@ -335,7 +335,7 @@ int PrintRight_1210B7(int16_t a1, int16_t a2, const char *a3)
   int16_t v3; // ax
 
   v3 = GetStringWidth_12066F(a3);
-  return Print_1212B3((int16_t)(a1 - (v3 - 1)), (int16_t)a2, a3);
+  return Print_1212B3(a1 - (v3 - 1), (int16_t)a2, a3);
 }
 // 1210B7: could not find valid save-restore pair for ebx
 
@@ -348,7 +348,7 @@ int PrintCentered_1210FD(int16_t a1, int16_t a2, const char *a3)
   int16_t v3; // ax
 
   v3 = GetStringWidth_12066F(a3);
-  return Print_1212B3((int16_t)((int16_t)a1 - v3 / 2), (int16_t)a2, a3);
+  return Print_1212B3((int16_t)a1 - v3 / 2, (int16_t)a2, a3);
 }
 // 1210FD: could not find valid save-restore pair for ebx
 
@@ -862,8 +862,8 @@ int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
     v11 = screenHeight_184538 / 25 * a2;
     v14 = dword_1BBA4A >> 16;
     v15 = dword_1BBA4E >> 16;
-    v16 = (int16_t)dword_1BBA4E;
-    v17 = (int16_t)dword_1BBA52;
+    v16 = dword_1BBA4E;
+    v17 = dword_1BBA52;
     SetWindow_128AB6(0, 0, 1000, 1000);
     v13 = fontIndex_1B61E4 >> 16;
     v12 = (int16_t)fontIndex_1B61E4;
@@ -1160,7 +1160,7 @@ int sub_12260F(int a1, int a2, unsigned int a3)
         v14 = HIWORD(fontHeight_1B3E82);
       else
         v14 = dword_1BBA52 + 1 - v8;
-      sub_1227EC((int16_t)v7, v8, a3, v10, v11, v9, v14);
+      sub_1227EC(v7, v8, a3, v10, v11, v9, v14);
     }
     return v11 + v7 + v12;
   }
@@ -1472,7 +1472,7 @@ int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
     {
       v7 = -a1;
       result = -a1;
-      if ( (int16_t)-(int16_t)a1 >= v8 )
+      if ( (int16_t)-a1 >= v8 )
         return result;
       LOWORD(a1) = 0;
       v8 -= v7;
@@ -1492,7 +1492,7 @@ int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
         v10 = HIWORD(fontHeight_1B3E82);
       else
         v10 = a4[1] - v6;
-      return sub_1231B1((int16_t)a1, v6, a3, v7, v8, v9, v10, a4);
+      return sub_1231B1(a1, v6, a3, v7, v8, v9, v10, a4);
     }
   }
   return result;

@@ -325,7 +325,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
                                      &unk_179597,
                                      0);
   v38 = AddHiddenField_11438B(0, 0, 639, 479, &aNsqoA[4], 41);
-  result = ((int)(intptr_t)dword_19C038);
+  result = (int)(intptr_t)dword_19C038;
   dword_19C038->unknown112 = v38;
   return result;
 }
@@ -337,7 +337,7 @@ _DWORD *sub_7D892()
   _DWORD *result; // eax
 
   dword_19C044 = (type_rec_19C044 *)AllocateFirstBlock_110CEE(mainPool_192ED4, 101);
-  memset(((int)(intptr_t)dword_19C044), 0, 101);
+  memset((int)(intptr_t)dword_19C044, 0, 101);
   dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
   dword_192688 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1000);
   result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 632);
@@ -452,7 +452,7 @@ void sub_7DA13()
   sub_124B65();
   SetPageOff_124D41();
   DrawMainScreen_84E9D();
-  sub_12E148(22, 22, 527, 421, ((int)(intptr_t)dword_19C150));
+  sub_12E148(22, 22, 527, 421, (int)(intptr_t)dword_19C150);
   ShadeRectClipped_90006(22, 22, 527, 421);
   CopyOffToBack_124DEC();
   sub_124C08();
@@ -516,7 +516,7 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
     }
     v6 = GetInput_1171AB((int)v5, v4, a3, a4);
     v19 = -1;
-    a3 = ((int)(intptr_t)dword_19C038);
+    a3 = (int)(intptr_t)dword_19C038;
     v7 = v6;
     for ( j = 0; ; ++j )
     {
@@ -759,7 +759,7 @@ LABEL_6:
       }
     }
 LABEL_36:
-    v4 = ((int)(intptr_t)dword_19C038);
+    v4 = (int)(intptr_t)dword_19C038;
     v3 = v19;
     if ( (_WORD)v19 == (uint16_t)dword_19C038->unknown112 )
     {
@@ -854,7 +854,7 @@ void GameSettingsScreen_7E00F(_WORD *a1)
     LOWORD(i) = *(_WORD *)(v7 + 144) == 0;
     *(_WORD *)(v7 + 144) = (_WORD)i;
 LABEL_9:
-    v5 = ((int)(intptr_t)dword_19C038);
+    v5 = (int)(intptr_t)dword_19C038;
     if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown112 )
     {
       v4 = 1;
@@ -999,7 +999,7 @@ LABEL_15:
     if ( v21 && v17 > -1 && v17 < 10 )
       break;
 LABEL_37:
-    LODWORD(v3) = ((int)(intptr_t)dword_19C038);
+    LODWORD(v3) = (int)(intptr_t)dword_19C038;
     if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown110
       || (v2 & 0x8000u) != 0
       && (v1 = (char *)(int16_t)v2, v0 = dword_19C038->unknown56[0], v3 = (int16_t)v2, abs16(v2) >= v0)
@@ -1010,7 +1010,7 @@ LABEL_37:
     }
     else
     {
-      LODWORD(v3) = ((int)(intptr_t)dword_19C038);
+      LODWORD(v3) = (int)(intptr_t)dword_19C038;
       if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown112 )
       {
         LODWORD(v3) = v14;
@@ -1037,7 +1037,7 @@ LABEL_36:
       LoadSettings_12030();
       sub_7E752(dword_19268C);
       HIDWORD(v3) = dword_192688;
-      DrawSaveGameList_7E7FF(((int)(intptr_t)dword_19C038), dword_192688, v2, v0);
+      DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, v2, v0);
       v22 = 1;
       v19 = 1;
       *v14 = 1;
@@ -1390,71 +1390,71 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
   v4 = LbxReloadNext_126B42(off_1820B4, 0, mainPool_192ED4);
-  v5 = ((int)(intptr_t)mainPool_192ED4);
+  v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown0 = v4;
   v6 = LbxReloadNext_126B42(off_1820B4, 1, v5);
-  v7 = ((int)(intptr_t)mainPool_192ED4);
+  v7 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown4 = v6;
   v8 = LbxReloadNext_126B42(off_1820B4, 2, v7);
-  v9 = ((int)(intptr_t)mainPool_192ED4);
+  v9 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown8 = v8;
   v10 = LbxReloadNext_126B42(off_1820B4, 3, v9);
-  v11 = ((int)(intptr_t)mainPool_192ED4);
+  v11 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown12 = v10;
   v12 = LbxReloadNext_126B42(off_1820B4, 4, v11);
-  v13 = ((int)(intptr_t)mainPool_192ED4);
+  v13 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown16 = v12;
   v14 = LbxReloadNext_126B42(off_1820B4, 5, v13);
   v15 = dword_19C044;
   dword_19C044->unknown20 = v14;
-  ServiceAudioTick_FE8BE(((int)(intptr_t)v15), (int)v14, v13, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v15, (int)v14, v13, a4);
   v16 = LbxReloadNext_126B42(off_1820B4, 6, mainPool_192ED4);
-  v17 = ((int)(intptr_t)mainPool_192ED4);
+  v17 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown24 = v16;
   v18 = LbxReloadNext_126B42(off_1820B4, 7, v17);
-  v19 = ((int)(intptr_t)mainPool_192ED4);
+  v19 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown28 = v18;
   v20 = LbxReloadNext_126B42(off_1820B4, 29, v19);
-  v21 = ((int)(intptr_t)mainPool_192ED4);
+  v21 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown32 = v20;
   v22 = LbxReloadNext_126B42(off_1820B4, 9, v21);
-  v23 = ((int)(intptr_t)mainPool_192ED4);
+  v23 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown36 = v22;
   v24 = LbxReloadNext_126B42(off_1820B4, 10, v23);
   v25 = dword_19C044;
   dword_19C044->unknown40 = v24;
-  ServiceAudioTick_FE8BE(((int)(intptr_t)v25), (int)v24, v23, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v25, (int)v24, v23, a4);
   dword_19C044->unknown44 = LbxReloadNext_126B42(off_1820B4, 11, mainPool_192ED4);
   v26 = LbxReloadNext_126B42(off_1820B4, 12, mainPool_192ED4);
-  v27 = ((int)(intptr_t)mainPool_192ED4);
+  v27 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown48 = v26;
   v28 = LbxReloadNext_126B42(off_1820B4, 13, v27);
-  v29 = ((int)(intptr_t)mainPool_192ED4);
+  v29 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown52 = v28;
   v30 = LbxReloadNext_126B42(off_1820B4, 14, v29);
-  v31 = ((int)(intptr_t)mainPool_192ED4);
+  v31 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown56 = v30;
   v32 = LbxReloadNext_126B42(off_1820B4, 15, v31);
-  v33 = ((int)(intptr_t)mainPool_192ED4);
+  v33 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown60 = v32;
   v34 = LbxReloadNext_126B42(off_1820B4, 16, v33);
   v35 = dword_19C044;
   dword_19C044->unknown64 = v34;
-  ServiceAudioTick_FE8BE(((int)(intptr_t)v35), (int)v34, v33, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v35, (int)v34, v33, a4);
   dword_19C044->unknown68 = LbxReloadNext_126B42(off_1820B4, 17, mainPool_192ED4);
   v36 = LbxReloadNext_126B42(off_1820B4, 18, mainPool_192ED4);
-  v37 = ((int)(intptr_t)mainPool_192ED4);
+  v37 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown72 = v36;
   v38 = LbxReloadNext_126B42(off_1820B4, 19, v37);
-  v39 = ((int)(intptr_t)mainPool_192ED4);
+  v39 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown76 = v38;
   v40 = LbxReloadNext_126B42(off_1820B4, 27, v39);
-  v41 = ((int)(intptr_t)mainPool_192ED4);
+  v41 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown92 = v40;
   v42 = LbxReloadNext_126B42(off_1820B4, 28, v41);
   v43 = dword_19C044;
   dword_19C044->unknown96 = v42;
-  ServiceAudioTick_FE8BE(((int)(intptr_t)v43), (int)v42, v41, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v43, (int)v42, v41, a4);
   /* vlna 110: totez - asm 0x7ED2E: `mov eax, dword_194044 / mov eax, [eax] /
      mov dx, [eax+2] / mov ax, [eax] / inc edx / inc eax / movsx edx, dx / cwde`.
      Baze je CTYRBAJTOVY slot (plni se `*(_DWORD *)dword_19C044 = v4;` vyse),
@@ -1774,7 +1774,7 @@ LABEL_12:
     {
       if ( byte_19C062 )
       {
-        v8 = ((int)(intptr_t)dword_19C034);
+        v8 = (int)(intptr_t)dword_19C034;
         v6 = (int16_t)v6;
         v5 = (int16_t)v5;
         v9 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown64;
@@ -1785,7 +1785,7 @@ LABEL_23:
         v5 = AddPictureToBitmap_12F7E6(v5, v6, v11, v10);
         goto LABEL_32;
       }
-      v12 = (uint32_t)dword_19C044->unknown64;
+      v12 = dword_19C044->unknown64;
       goto LABEL_31;
     }
     if ( v7 <= 1u )
@@ -1800,7 +1800,7 @@ LABEL_23:
         v10 = dword_19C034;
         goto LABEL_23;
       }
-      v12 = (uint32_t)dword_19C044->unknown72;
+      v12 = dword_19C044->unknown72;
 LABEL_31:
       v5 = FlicDraw_12A478(v5, v6, v12);
     }
@@ -1822,7 +1822,7 @@ LABEL_32:
         {
           v15 = v34;
           v16 = aInvalid;
-          v17 = ((int)(intptr_t)dword_19C034);
+          v17 = (int)(intptr_t)dword_19C034;
           v18 = v35 + 4;
 LABEL_39:
           PrintToBitmap_122A6E(v18, v15, v16, v17);
@@ -1833,7 +1833,7 @@ LABEL_39:
         {
           v15 = v34;
           v16 = &saveSlotInfo_199699[1 + v19/37];
-          v17 = ((int)(intptr_t)dword_19C034);
+          v17 = (int)(intptr_t)dword_19C034;
           v18 = v35 + 4;
           goto LABEL_39;
         }
@@ -1848,12 +1848,12 @@ LABEL_39:
           {
             v18 = v35;
             v16 = aInvalid;
-            v17 = ((int)(intptr_t)dword_19C034);
+            v17 = (int)(intptr_t)dword_19C034;
           }
           else
           {
             v16 = &saveSlotInfo_199699[1 + v20/37];
-            v17 = ((int)(intptr_t)dword_19C034);
+            v17 = (int)(intptr_t)dword_19C034;
             v18 = v35;
           }
           goto LABEL_39;
@@ -1923,13 +1923,13 @@ LABEL_54:
   }
   if ( byte_19C062 )
   {
-    v8 = ((int)(intptr_t)dword_19C034);
+    v8 = (int)(intptr_t)dword_19C034;
     v6 = (int16_t)v6;
     v5 = (int16_t)v5;
     v9 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown68;
     goto LABEL_22;
   }
-  v12 = (uint32_t)dword_19C044->unknown68;
+  v12 = dword_19C044->unknown68;
   goto LABEL_31;
 }
 
@@ -2248,7 +2248,7 @@ void DrawGameSettingsScreen_7FA28()
   v93 = 17 * (v101 + 12) + v7 + 2;
   if ( byte_19C062 )
   {
-    v10 = ((int)(intptr_t)dword_19C034);
+    v10 = (int)(intptr_t)dword_19C034;
     v11 = v8 + *(_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown36;
     v12 = GetHString_7A990(0xA6u);
     v13 = v11;
@@ -2257,63 +2257,63 @@ void DrawGameSettingsScreen_7FA28()
     v11 += 150;
     PrintToBitmap_122A6E(v11, v76, aAltF1, dword_19C034);
     v14 = (int16_t)v91;
-    v15 = ((int)(intptr_t)dword_19C034);
+    v15 = (int)(intptr_t)dword_19C034;
     v16 = GetHString_7A990(0xA7u);
     v76 = v14;
     PrintToBitmap_122A6E(v13, v14, v16, v15);
     PrintToBitmap_122A6E(v11, v76, aAltF2, dword_19C034);
     v17 = (int16_t)v98;
-    v18 = ((int)(intptr_t)dword_19C034);
+    v18 = (int)(intptr_t)dword_19C034;
     v19 = GetHString_7A990(0xA8u);
     v77 = v17;
     PrintToBitmap_122A6E(v13, v17, v19, v18);
     PrintToBitmap_122A6E(v11, v77, aAltF3, dword_19C034);
     LOWORD(v17) = v94;
-    v20 = ((int)(intptr_t)dword_19C034);
+    v20 = (int)(intptr_t)dword_19C034;
     v21 = GetHString_7A990(0xA9u);
     PrintToBitmap_122A6E(v13, v17, v21, v20);
     v22 = (int16_t)v96;
-    v23 = ((int)(intptr_t)dword_19C034);
+    v23 = (int)(intptr_t)dword_19C034;
     v24 = GetHString_7A990(0xAAu);
     v76 = v22;
     PrintToBitmap_122A6E(v13, v22, v24, v23);
     PrintToBitmap_122A6E(v11, v76, aAltF5, dword_19C034);
     v25 = (int16_t)v99;
-    v26 = ((int)(intptr_t)dword_19C034);
+    v26 = (int)(intptr_t)dword_19C034;
     v27 = GetHString_7A990(0xABu);
     v78 = v25;
     PrintToBitmap_122A6E(v13, v25, v27, v26);
     PrintToBitmap_122A6E(v11, v78, aAltF6, dword_19C034);
     v28 = (int16_t)v97;
-    v29 = ((int)(intptr_t)dword_19C034);
+    v29 = (int)(intptr_t)dword_19C034;
     v30 = GetHString_7A990(0xACu);
     v76 = v28;
     PrintToBitmap_122A6E(v13, v28, v30, v29);
     PrintToBitmap_122A6E(v11, v76, aAltF7, dword_19C034);
     v31 = (int16_t)v102;
-    v32 = ((int)(intptr_t)dword_19C034);
+    v32 = (int)(intptr_t)dword_19C034;
     v33 = GetHString_7A990(0xADu);
     v76 = v31;
     PrintToBitmap_122A6E(v13, v31, v33, v32);
     PrintToBitmap_122A6E(v11, v76, aAltF8, dword_19C034);
     LOWORD(v31) = v105;
-    v34 = ((int)(intptr_t)dword_19C034);
+    v34 = (int)(intptr_t)dword_19C034;
     v35 = GetHString_7A990(0xAEu);
     PrintToBitmap_122A6E(v13, v31, v35, v34);
     LOWORD(v31) = v103;
-    v36 = ((int)(intptr_t)dword_19C034);
+    v36 = (int)(intptr_t)dword_19C034;
     v37 = GetHString_7A990(0xAFu);
     PrintToBitmap_122A6E(v13, v31, v37, v36);
     LOWORD(v31) = v95;
-    v38 = ((int)(intptr_t)dword_19C034);
+    v38 = (int)(intptr_t)dword_19C034;
     v39 = GetHString_7A990(0xB0u);
     PrintToBitmap_122A6E(v13, v31, v39, v38);
     LOWORD(v31) = v104;
-    v40 = ((int)(intptr_t)dword_19C034);
+    v40 = (int)(intptr_t)dword_19C034;
     v41 = GetHString_7A990(0xB1u);
     PrintToBitmap_122A6E(v13, v31, v41, v40);
     LOWORD(v31) = v93;
-    v42 = ((int)(intptr_t)dword_19C034);
+    v42 = (int)(intptr_t)dword_19C034;
     v43 = GetHString_7A990(0x187u);
     v44 = 41;
     PrintToBitmap_122A6E(v13, v31, v43, v42);
@@ -2421,7 +2421,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
   sub_7EA5C(0, a2, 632, v8);
   v4 = -1;
   GetRemainingBlockSpace_111499(mainPool_192ED4);
-  memset(((int)(intptr_t)dword_19C038), -1, 632);
+  memset((int)(intptr_t)dword_19C038, -1, 632);
   sub_7EFEF();
   while ( 1 )
   {
@@ -2543,25 +2543,25 @@ int sub_803D9()
   int result; // eax
 
   v0 = LbxReloadNext_126B42(off_1820B4, 20, mainPool_192ED4);
-  v1 = ((int)(intptr_t)mainPool_192ED4);
+  v1 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown44 = v0;
   v2 = LbxReloadNext_126B42(off_1820B4, 21, v1);
-  v3 = ((int)(intptr_t)mainPool_192ED4);
+  v3 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown48 = v2;
   v4 = LbxReloadNext_126B42(off_1820B4, 22, v3);
-  v5 = ((int)(intptr_t)mainPool_192ED4);
+  v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown52 = v4;
   v6 = LbxReloadNext_126B42(off_1820B4, 23, v5);
-  v7 = ((int)(intptr_t)mainPool_192ED4);
+  v7 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown64 = v6;
   v8 = LbxReloadNext_126B42(off_1820B4, 24, v7);
-  v9 = ((int)(intptr_t)mainPool_192ED4);
+  v9 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown68 = v8;
   v10 = LbxReloadNext_126B42(off_1820B4, 25, v9);
-  v11 = ((int)(intptr_t)mainPool_192ED4);
+  v11 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown72 = v10;
   v12 = LbxReloadNext_126B42(off_1820B4, 26, v11);
-  result = ((int)(intptr_t)dword_19C044);
+  result = (int)(intptr_t)dword_19C044;
   dword_19C044->unknown76 = v12;
   return result;
 }
@@ -2577,8 +2577,8 @@ char InitMainMenu_804B7(_WORD *a1)
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx_0, 21, mainPool_192ED4);
   dword_19C044 = (type_rec_19C044 *)AllocateNextBlock_110D3C(mainPool_192ED4, 101);
   dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C(mainPool_192ED4, 632);
-  memset(((int)(intptr_t)dword_19C044), 0, 101);
-  memset(((int)(intptr_t)dword_19C038), -1, 632);
+  memset((int)(intptr_t)dword_19C044, 0, 101);
+  memset((int)(intptr_t)dword_19C038, -1, 632);
   LoadMonthNames_7E913();
   sub_803D9();
   LoadSaveSlotNames_80556();
@@ -2603,7 +2603,7 @@ void LoadSaveSlotNames_80556()
   _BYTE v8[25]; // [esp+0h] [ebp-20h] BYREF
   int16_t v9; // [esp+1Ch] [ebp-4h]
 
-  ReadSaveSlotInfo_11C83(((int)(intptr_t)dword_19C038));   /* vlna 111: asm `mov eax, dword_194038` */
+  ReadSaveSlotInfo_11C83((int)(intptr_t)dword_19C038);   /* vlna 111: asm `mov eax, dword_194038` */
   v0 = 0;
   do
   {
@@ -2625,7 +2625,7 @@ void LoadSaveSlotNames_80556()
   sub_7E752(dword_19268C);
   sub_1131F0(0, v0);
   v5 = 0;
-  DrawSaveGameList_7E7FF(((int)(intptr_t)dword_19C038), dword_192688, 0, v1);
+  DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, 0, v1);
   v9 = 0;
   while ( 1 )
   {
@@ -2783,9 +2783,9 @@ int sub_8086D(void)
   int r4;
 
   t1 = dword_19C044->unknown96;
-  t2 = (((int)(intptr_t)dword_19C044 & ~0xFFFF) | (uint16_t)(word_19983A));
-  t3 = (((t2 + 88) & ~0xFFFF) | (uint16_t)(word_19983C));
-  r4 = FlicDraw_12A478((int16_t)((t3 + 40)), (int16_t)((t2 + 88)), t1);
+  t2 = ((int)(intptr_t)dword_19C044 & ~0xFFFF) | (word_19983A);
+  t3 = ((t2 + 88) & ~0xFFFF) | (word_19983C);
+  r4 = FlicDraw_12A478((int16_t)(t3 + 40), (int16_t)(t2 + 88), t1);
   return r4;
 }
 
@@ -2833,7 +2833,7 @@ int sub_80918( int a1)
   {
     optSoundFxVolume_199BEE = 0;
     sub_112686(0);
-    result = ((int)(intptr_t)dword_19C038);
+    result = (int)(intptr_t)dword_19C038;
     optSoundFx_199BED = 0;
     dword_19C038->unknown122 = 0;
   }
@@ -2845,7 +2845,7 @@ int sub_80918( int a1)
     sub_112686((uint8_t)optSoundFxVolume_199BEE);
     if ( a1 )
       sub_112399(33);
-    result = ((int)(intptr_t)dword_19C038);
+    result = (int)(intptr_t)dword_19C038;
     dword_19C038->unknown122 = 1;
   }
   return result;
@@ -2935,7 +2935,7 @@ int SetupMainMenuButtons_80AE4()
   dword_19C090[3].unknown12 = AddHiddenField_11438B(415, 240, 567, 260, &aLnmhq[2], 41);
   dword_19C090[4].unknown12 = AddHiddenField_11438B(415, 262, 567, 283, &aLnmhq[3], 41);
   v2 = AddHiddenField_11438B(415, 285, 567, 306, &aLnmhq[4], 41);
-  result = ((int)(intptr_t)dword_19C090);
+  result = (int)(intptr_t)dword_19C090;
   dword_19C090[5].unknown12 = v2;
   return result;
 }
@@ -3479,7 +3479,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
 
   v3 = GetCreditsLbxName_81B7C(v12);
   ServiceAudioTick_FE8BE((int)v3, a1, a2, a3);
-  v4 = ((int)(intptr_t)mainPool_192ED4);
+  v4 = (int)(intptr_t)mainPool_192ED4;
   v5 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, 0, 1u, 127);
   ServiceAudioTick_FE8BE((int)v5, (int)v5, v4, a3);
   v6 = sub_12760B(v5);
@@ -3499,7 +3499,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
     ++v15;
     MarkBlock_1112EC(mainPool_192ED4, 0);
     v7 = 0;
-    v4 = ((int)(intptr_t)mainPool_192ED4);
+    v4 = (int)(intptr_t)mainPool_192ED4;
     v9 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, (int16_t)v15, 1u, 127);
     ReleaseBlock_1113CC(mainPool_192ED4, 0);
     ++v15;
@@ -3554,7 +3554,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   sub_124B65();
   LOWORD(v4) = ClearFields_11C2F0();
   ServiceAudioTick_FE8BE(0, a1, a3, a4);
-  v5 = ((int)(intptr_t)mainPool_192ED4);
+  v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx, 1, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19C088, 210, v5, a4);
   ShowCredits_8156B(210, v5, a4);
@@ -3563,7 +3563,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   dword_19C090 = (type_rec_19C090 *)AllocateFirstBlock_110CEE(dword_192EE8, 210);
   dword_19C084 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 40);
   ServiceAudioTick_FE8BE(dword_19C084, -1, 210, a4);
-  memset(((int)(intptr_t)dword_19C090), -1, 210);
+  memset((int)(intptr_t)dword_19C090, -1, 210);
   dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C(dword_192EE8, 632);
   dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 1000);
   v7 = -1;
@@ -3736,7 +3736,7 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   type_rec_19C090 *v14; // eax
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
-  v4 = ((int)(intptr_t)mainPool_192ED4);
+  v4 = (int)(intptr_t)mainPool_192ED4;
   v5 = 3;
   v6 = 0;
   dword_19C08C = (int)LbxReloadNext_126B42(aMainmenuLbx, 2, mainPool_192ED4);
@@ -3745,11 +3745,11 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   {
     v7 = (int16_t *)(14 * v6);
     v8 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v5, mainPool_192ED4);
-    v9 = ((int)(intptr_t)mainPool_192ED4);
+    v9 = (int)(intptr_t)mainPool_192ED4;
     v10 = v5 + 1;
     dword_19C090[v6].unknown0 = v8;
     v11 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v9);
-    v12 = ((int)(intptr_t)mainPool_192ED4);
+    v12 = (int)(intptr_t)mainPool_192ED4;
     ++v10;
     dword_19C090[v6].unknown4 = v11;
     v13 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v12);
@@ -3758,7 +3758,7 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
     *(int16_t *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 12) = -1000;
     v5 = v10 + 1;
     *(_DWORD *)((char *)v7 + ((int)(intptr_t)v14) + 8) = v13;
-    ServiceAudioTick_FE8BE(((int)(intptr_t)v14), (int)v13, v12, v7);
+    ServiceAudioTick_FE8BE((int)(intptr_t)v14, (int)v13, v12, v7);
   }
   while ( v6 < 6 );
   // PORT (vlna 26 pokr. 52): `loc_810C1` je tyz sdileny epilog PlayMainMenuAnimation_80DB4,
@@ -3846,7 +3846,7 @@ int sub_81CD3( unsigned int a1, int a2, int16_t a3)
   if ( a1 == 6 )
     v4 = GetMapZoomIndex_79917();
   else
-    v4 = a3 + (uint16_t)GetMapZoomIndex_79917();
+    v4 = a3 + GetMapZoomIndex_79917();
   v5 = (int16_t)(v3 + v4);
   result = LbxCacheLoad_127C27(aBuffer0Lbx_2, v5 + 148, lbxCachePool_193174);
   dword_19330C[v5] = result;

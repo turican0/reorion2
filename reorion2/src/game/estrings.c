@@ -341,7 +341,7 @@ int sub_CEC99(int a1, int16_t a2, _WORD *a3)
 void sub_CED16(type_ground_army *a1, _WORD *a2)
 {
   if ( a1->bonus.harnessBonus )
-    sub_CEC99((int)off_17E0EE, a1->bonus.harnessBonus, a2);
+    sub_CEC99(off_17E0EE, a1->bonus.harnessBonus, a2);
   if ( a1->bonus.armorTech )
     sub_CEC99(techs_17E079[a1->bonus.armorTech].name, a1->bonus.armorBonus, a2);
   if ( a1->bonus.shieldTech )

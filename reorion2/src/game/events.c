@@ -32,9 +32,9 @@ int ShowEventScreen_2031D()
 //----- (000203CB) --------------------------------------------------------
 _DWORD *LoadEventPicture_203CB( int16_t a1)
 {
-  SaveBlockUsage_11127C(((int)(intptr_t)mainPool_192ED4));
+  SaveBlockUsage_11127C((int)(intptr_t)mainPool_192ED4);
   dword_19AA70 = (int)LbxReloadNext_126B42(aEventsLbx, (int16_t)(a1 + 2), mainPool_192ED4);
-  return RestoreBlockUsage_1112B4(((int)(intptr_t)mainPool_192ED4));
+  return RestoreBlockUsage_1112B4((int)(intptr_t)mainPool_192ED4);
 }
 
 
@@ -204,8 +204,8 @@ void UpdateRandomEvents_206A2(int a1)
           v2->foodbase += byte_17D81C[v2->climate] - byte_17D81C[v3];
           if ( planets_1930D4[randomEvents_19ABA4[i].target].colony != -1 )
           {
-            UpdateColony_E2A70((uint16_t)planets_1930D4[randomEvents_19ABA4[i].target].colony, a1);
-            RemoveBuildItemFromQueue_B206F((uint16_t)planets_1930D4[randomEvents_19ABA4[i].target].colony, 44);
+            UpdateColony_E2A70(planets_1930D4[randomEvents_19ABA4[i].target].colony, a1);
+            RemoveBuildItemFromQueue_B206F(planets_1930D4[randomEvents_19ABA4[i].target].colony, 44);
           }
           goto LABEL_54;
         case 2:
@@ -280,7 +280,7 @@ LABEL_22:
         case 10:
           if ( planets_1930D4[randomEvents_19ABA4[i].target].colony == -1 )
             goto LABEL_54;
-          sub_23833((uint16_t)planets_1930D4[randomEvents_19ABA4[i].target].colony);
+          sub_23833(planets_1930D4[randomEvents_19ABA4[i].target].colony);
           LOWORD(v13) = planets_1930D4[randomEvents_19ABA4[i].target].colony;
           goto LABEL_53;
         case 11:
@@ -613,13 +613,13 @@ void ShowEventMessage_21371(int16_t a1, int a2)
   switch ( v2 )
   {
     case 0u:
-      v6 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v6 = randomEvents_19ABA4[(int16_t)v2].target;
       v40 = v6;
       v4 = 0;
       v47 = 0;
       if ( randomEvents_19ABA4[(int16_t)v2].unknown5 )
       {
-        v7 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown5;
+        v7 = randomEvents_19ABA4[(int16_t)v2].unknown5;
         v4 = 1;
         v47 = v7;
       }
@@ -632,7 +632,7 @@ LABEL_213ED:
       v46 = v8;
       goto LABEL_97;
     case 2u:
-      v9 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v9 = randomEvents_19ABA4[(int16_t)v2].target;
       v46 = v9;
       LOWORD(a2) = randomEvents_19ABA4[(int16_t)v2].unknown2;
       v10 = 100
@@ -663,7 +663,7 @@ LABEL_28:
       goto LABEL_97;
     case 3u:
       v4 = 0;
-      v13 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown5;
+      v13 = randomEvents_19ABA4[(int16_t)v2].unknown5;
       a2 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
       goto LABEL_16;
     case 4u:
@@ -671,17 +671,17 @@ LABEL_28:
     case 5u:
       a2 = 100;
 LABEL_18:
-      v14 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v14 = randomEvents_19ABA4[(int16_t)v2].target;
       v4 = 0;
       v44 = v14;
       goto LABEL_97;
     case 6u:
       v4 = 0;
-      v15 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].player;
+      v15 = randomEvents_19ABA4[(int16_t)v2].player;
       a2 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
       goto LABEL_96;
     case 7u:
-      v16 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v16 = randomEvents_19ABA4[(int16_t)v2].target;
       v46 = v16;
       v4 = 0;
       v17 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown7;
@@ -697,7 +697,7 @@ LABEL_18:
       v4 = 0;
       if ( randomEvents_19ABA4[(int16_t)v2].unknown5 != -1 )
       {
-        v18 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown5;
+        v18 = randomEvents_19ABA4[(int16_t)v2].unknown5;
         v4 = 1;
         v41 = v18;
       }
@@ -716,7 +716,7 @@ LABEL_18:
       LOWORD(v5) = *((uint8_t*)planets_1930D4 + v5 + 2);
       goto LABEL_30;
     case 0xBu:
-      v20 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].player;
+      v20 = randomEvents_19ABA4[(int16_t)v2].player;
       v45 = v20;
       goto LABEL_33;
     case 0xCu:
@@ -736,7 +736,7 @@ LABEL_33:
       LOWORD(a2) = planets_1930D4[randomEvents_19ABA4[(int16_t)v2].target].minerals;
       goto LABEL_97;
     case 0xEu:
-      v22 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v22 = randomEvents_19ABA4[(int16_t)v2].target;
       v48 = v22;
       v23 = randomEvents_19ABA4[(int16_t)v2].status;
       if ( (uint8_t)v23 < 5u )
@@ -750,7 +750,7 @@ LABEL_33:
       a2 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown5;
       goto LABEL_31;
     case 0x10u:
-      v24 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v24 = randomEvents_19ABA4[(int16_t)v2].target;
       v46 = v24;
       v11 = randomEvents_19ABA4[(int16_t)v2].status;
       a2 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].unknown5;
@@ -760,7 +760,7 @@ LABEL_33:
         goto LABEL_7;
       goto LABEL_86;
     case 0x11u:
-      v25 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v25 = randomEvents_19ABA4[(int16_t)v2].target;
       v46 = v25;
       v23 = randomEvents_19ABA4[(int16_t)v2].status;
       if ( (uint8_t)v23 < 5u )
@@ -772,7 +772,7 @@ LABEL_36:
         goto LABEL_37;
       goto LABEL_97;
     case 0x12u:
-      v13 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].target;
+      v13 = randomEvents_19ABA4[(int16_t)v2].target;
       v4 = 0;
 LABEL_16:
       v43 = v13;
@@ -878,14 +878,14 @@ LABEL_97:
             if ( byte_19ACF0 )
             {
               dword_19AA70 = 0;
-              FormatEventMessage_21B6D(1, (int16_t)(Random_1247A0(4u) - 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (char *)&unk_19AA74);   /* wave 183: asm 21A3E / 21A02 */
+              FormatEventMessage_21B6D(1, Random_1247A0(4u) - 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (char *)&unk_19AA74);   /* wave 183: asm 21A3E / 21A02 */
               byte_19ACEF = 0;
             }
             else
             {
               ShowEventScreen_2031D();
               dword_19AA70 = 0;
-              FormatEventMessage_21B6D(0, (int16_t)(Random_1247A0(4u) - 1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (char *)&unk_19AA74);   /* wave 183: asm 21A3E / 21A02 */
+              FormatEventMessage_21B6D(0, Random_1247A0(4u) - 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (char *)&unk_19AA74);   /* wave 183: asm 21A3E / 21A02 */
             }
             sub_20400((int16_t *)a2);
           }
@@ -896,7 +896,7 @@ LABEL_97:
           DWORD2(v31) = (int16_t)v43;
           DWORD1(v31) = (int16_t)v39;
           LODWORD(v31) = (int16_t)var4;
-          FormatEventMessage_21B6D((int16_t)(v42 + 2), v4, (int16_t)v46, (int16_t)a2, (int16_t)var4, (int16_t)v39, (int16_t)v43,
+          FormatEventMessage_21B6D(v42 + 2, v4, (int16_t)v46, (int16_t)a2, (int16_t)var4, (int16_t)v39, (int16_t)v43,
             (int16_t)v45, (int16_t)v41, (int16_t)v44, (int16_t)v48, (int16_t)v40, (int16_t)v47,
             (char *)&unk_19AA74);   /* wave 183: asm 21A6A - eax, edx = si, ebx, ecx = di + 10 stack */
           byte_19ACEF = 0;
@@ -1075,7 +1075,7 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
         break;
       case 0x83:
       case 0x84:
-        p = (text[i] == 0x83) ? (int16_t)a4 : (int16_t)s1;
+        p = (text[i] == 0x83) ? a4 : s1;
         if ( !(p > 1 || p == 0) || language_199CAE )
           continue;
         add = aS_24;   /* "s" */
@@ -1528,7 +1528,7 @@ LABEL_108:
       randomEvents_19ABA4[v24].unknown7 = -1;
       word_19ACEC = 0;
       randomEvents_19ABA4[v24].player = v59;
-      v26 = (uint16_t)v7;
+      v26 = v7;
       switch ( v7 )
       {
         case 0:

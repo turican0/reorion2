@@ -205,7 +205,7 @@ LABEL_9:
     static unsigned n = 0;
     if ( ++n <= 16 )
     {
-      PortDebug_Checkpoint("frameChunks.n", (int)n);
+      PortDebug_Checkpoint("frameChunks.n", n);
       PortDebug_Checkpoint("frameChunks.frameIdx", *(_DWORD *)(v29 + 880));
       PortDebug_Checkpoint("frameChunks.typeByte", result);
       PortDebug_CheckpointPtr("frameChunks.typesBase", (void *)(uintptr_t)*(_DWORD *)(v3 + 956));
@@ -1289,7 +1289,7 @@ int sub_14D7A5(int a1, int *a2, uint8_t **a3, _BYTE *a4)
     if ( (v16 & 2) != 0 )
       break;
     v19 = v18[v15 >> 3];
-    if ( ((uint8_t)(v19 & byte_17CD98[v15 & 7]) == 0) != v20 )
+    if ( ((v19 & byte_17CD98[v15 & 7]) == 0) != v20 )
     {
       sub_14D1C9(v15, a1);
       break;
@@ -1970,7 +1970,7 @@ int sub_14E579(int a1, int a2, int a3)
       *(_DWORD *)(dword_18970E + 26) = v6;
       *(_DWORD *)(dword_18970E + 22) = j___clock(v6, v5, a3);
       word_189708 = sub_14FD3B((uint16_t)word_189708);
-      return sub_14FB47((uint16_t)word_189708, dword_1C3C7C, 0, (int)&byte_184654);
+      return sub_14FB47(word_189708, dword_1C3C7C, 0, (int)&byte_184654);
     }
   }
   else
@@ -2017,7 +2017,7 @@ unsigned int sub_14E6C8(int a1, int a2, int a3)
   uint8_t *v5; // [esp+0h] [ebp-4h]
 
   v5 = dword_1C40EA;
-  result = j___clock(((int)(intptr_t)dword_1C40EA), a2, a3);
+  result = j___clock((int)(intptr_t)dword_1C40EA, a2, a3);
   if ( result > dword_189174 + 3000 )
   {
     result = j___clock(result, dword_189174 + 3000, a3);
@@ -2060,7 +2060,7 @@ int sub_14E853( unsigned int a1, int a2, int a3)
   int v5; // edx
   uint8_t *i; // [esp+0h] [ebp-8h]
 
-  result = ((int)(intptr_t)dword_1C40EA);
+  result = (int)(intptr_t)dword_1C40EA;
   for ( i = dword_1C40EA; i; i = (uint8_t *)result )
   {
     v4 = *i;
@@ -2568,8 +2568,8 @@ int sub_14F4CE()
   int v4; // [esp+1Ch] [ebp-Ch]
   int v5; // [esp+20h] [ebp-8h]
 
-  v5 = ((int)(intptr_t)dword_1C40EA);
-  v4 = ((int)(intptr_t)dword_1C40EA);
+  v5 = (int)(intptr_t)dword_1C40EA;
+  v4 = (int)(intptr_t)dword_1C40EA;
   if ( byte_189713 )
   {
     dword_18AC86 = 3;
@@ -2755,7 +2755,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, ui
 
   v17 = a1;
   v10 = a2;
-  v15 = ((int)(intptr_t)dword_1C40EA);
+  v15 = (int)(intptr_t)dword_1C40EA;
   if ( ((int)(intptr_t)dword_1C40EA) )
   {
     for ( i = dword_1C40EA; i; i = *(uint8_t **)(i + 30) )
@@ -2819,7 +2819,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, ui
     dword_1C40EA = nmalloc(34);
     if ( !((int)(intptr_t)dword_1C40EA) )
       exit(1);
-    v16 = ((int)(intptr_t)dword_1C40EA);
+    v16 = (int)(intptr_t)dword_1C40EA;
     *(_DWORD *)(((int)(intptr_t)dword_1C40EA) + 30) = 0;
     *(_BYTE *)v16 = v17;
     *(_BYTE *)(v16 + 1) = a3;
@@ -2852,7 +2852,7 @@ int sub_14FB47(uint8_t a1, int a2, int a3, int a4)
 
   v11 = a1;
   v10[1] = a3;
-  v9 = ((int)(intptr_t)dword_1C40EA);
+  v9 = (int)(intptr_t)dword_1C40EA;
   v7 = nmalloc(34);
   if ( !v7 )
     exit(1);
@@ -2920,7 +2920,7 @@ int sub_14FCB0( int a1)
   uint8_t *v2; // [esp+0h] [ebp-Ch]
   uint8_t *v3; // [esp+4h] [ebp-8h]
 
-  result = ((int)(intptr_t)dword_1C40EA);
+  result = (int)(intptr_t)dword_1C40EA;
   v2 = dword_1C40EA;
   v3 = 0;
   while ( v2 )
@@ -4645,7 +4645,7 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
     v18 += 58;
     v8 = v18 + v15;
     v9 = hr_readgsbyte(v18 + v15);
-    v15 = ((_WORD)v15 + 1) & 0x3FF;
+    v15 = (v15 + 1) & 0x3FF;
     v11 = a1[1];
     v10 = *a1;
     v18 = v8;

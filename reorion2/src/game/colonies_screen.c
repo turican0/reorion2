@@ -623,7 +623,7 @@ void sub_C2E4D_131()
     else
     {
       v3 = (_BYTE *)GetEString_CDF5C(12);
-      v51 = (int16_t)v54;
+      v51 = v54;
       v53 = (int16_t)v56;
       v4 = AddHiddenField_11438B(12, v56, 101, v54, v3, 0);
       v5 = v51;
@@ -775,7 +775,7 @@ void DrawColoniesRow_C3111( int a1_idx)
     {
       if ( !v16->autobuild )
         return;
-      v32 = GetBuildItemName_B2FFA((uint16_t)v16->buildQueue[0]);
+      v32 = GetBuildItemName_B2FFA(v16->buildQueue[0]);
       v23 = (char *)GetEString_CDF5C(93);
       sprintf(v35, v23, a1, a0_0, v32);
       /* vlna 95: asm 0xC34BD - eax=200h, ebx=055h, ecx=016h; edx (y) =
@@ -789,13 +789,13 @@ void DrawColoniesRow_C3111( int a1_idx)
         v20 = &colonies_192B18[v3];
         if ( v20->autobuild )
         {
-          v30 = GetBuildItemName_B2FFA((uint16_t)v20->buildQueue[0]);
+          v30 = GetBuildItemName_B2FFA(v20->buildQueue[0]);
           v21 = (char *)GetEString_CDF5C(93);
           sprintf(v35, v21, a1, a0_0, v30);
         }
         else
         {
-          v31 = GetBuildItemName_B2FFA((uint16_t)v20->buildQueue[0]);
+          v31 = GetBuildItemName_B2FFA(v20->buildQueue[0]);
           v22 = (char *)GetEString_CDF5C(70);
           sprintf(v35, v22, v31);
         }
@@ -907,7 +907,7 @@ int sub_C3614( int16_t a1, int16_t a2)
   int16_t v12; // ax
 
   v4 = colonies_192B18[a2].buildQueue[0];
-  v5 = sub_C3555((uint16_t)colonies_192B18[a1].buildQueue[0]);
+  v5 = sub_C3555(colonies_192B18[a1].buildQueue[0]);
   v6 = sub_C3555(v4);
   if ( v5 >= v6 )
     v7 = v5 > v6;
@@ -916,8 +916,8 @@ int sub_C3614( int16_t a1, int16_t a2)
   v8 = v7;
   if ( (_WORD)v7 )
     return -v8;
-  v9 = GetBuildItemName_B2FFA((uint16_t)colonies_192B18[a2].buildQueue[0]);
-  v10 = GetBuildItemName_B2FFA((uint16_t)colonies_192B18[a1].buildQueue[0]);
+  v9 = GetBuildItemName_B2FFA(colonies_192B18[a2].buildQueue[0]);
+  v10 = GetBuildItemName_B2FFA(colonies_192B18[a1].buildQueue[0]);
   v8 = strcmp(v10, v9);
   if ( (_WORD)v8 )
     return -v8;
@@ -2272,7 +2272,7 @@ int sub_C5426( int16_t a1, int16_t a2)
   {
     SetColonyFont_BB04E(4u);
   }
-  v3 = GetPlanetName_77B28((uint16_t)colonies_192B18[a1].planet);
+  v3 = GetPlanetName_77B28(colonies_192B18[a1].planet);
   /* vlna 122: asm 0xC54BC - eax=0Fh, edx=26h*radek+36h, ebx=82h, ecx=1Ch */
   sub_10315D(15, 38 * (int16_t)a2 + 54, 130, 28, (int)v3, 0);
   return sub_C53C9(a2);

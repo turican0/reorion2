@@ -23,8 +23,8 @@ void *MemCopyKb_138CE0(void *result, void *a2, int a3)
     ++n;
     if ( n <= 20 || (g_blitCount >= 79 && g_blitCount <= 84) )
     {
-      PortDebug_Checkpoint("138CE0.n", (int)n);
-      PortDebug_Checkpoint("138CE0.blit", (int)g_blitCount);
+      PortDebug_Checkpoint("138CE0.n", n);
+      PortDebug_Checkpoint("138CE0.blit", g_blitCount);
       PortDebug_Checkpoint("138CE0.a3_kb", a3);
       PortDebug_CheckpointPtr("138CE0.dst", result);
       PortDebug_CheckpointPtr("138CE0.src", a2);
@@ -63,7 +63,7 @@ int sub_138CEE(int a1, int a2, int a3, int a4)
     extern unsigned g_blitCount;
     if ( g_blitCount >= 82 && g_blitCount <= 90 )
     {
-      PortDebug_Checkpoint("138CEE.blit", (int)g_blitCount);
+      PortDebug_Checkpoint("138CEE.blit", g_blitCount);
       PortDebug_Checkpoint("138CEE.x0", a1);
       PortDebug_Checkpoint("138CEE.y0", a2);
       PortDebug_Checkpoint("138CEE.x1", a3);
@@ -280,7 +280,7 @@ int sub_139294(_BYTE *a1)
   int v4; // [esp+8h] [ebp-8h]
 
   v3 = 0;
-  v4 = ((int)(intptr_t)dword_1C40EA);
+  v4 = (int)(intptr_t)dword_1C40EA;
   if ( dword_1BD150 )
   {
     if ( dword_1BD150 == 1 || dword_1BD150 == 2 )
@@ -348,7 +348,7 @@ int sub_139476()
   int v6; // [esp+24h] [ebp-8h]
   int v7; // [esp+28h] [ebp-4h]
 
-  v6 = ((int)(intptr_t)dword_1C40EA);
+  v6 = (int)(intptr_t)dword_1C40EA;
   dword_184668 = 0;
   while ( v6 )
   {
@@ -1788,7 +1788,7 @@ int sub_13D919()
   int i; // [esp+4h] [ebp-8h]
 
   v1 = 0;
-  for ( i = ((int)(intptr_t)dword_1C40EA); i; i = *(_DWORD *)(i + 30) )
+  for ( i = (int)(intptr_t)dword_1C40EA; i; i = *(_DWORD *)(i + 30) )
   {
     if ( !strcmp(i + 2, &byte_184654) )
       ++v1;
@@ -1986,7 +1986,7 @@ int sub_13DFBF( int16_t a1, int a2, unsigned int a3, unsigned int a4)
   int v7; // [esp+10h] [ebp-10h]
 
   v7 = 0;
-  v6 = ((int)(intptr_t)dword_1C40EA);
+  v6 = (int)(intptr_t)dword_1C40EA;
   if ( !dword_184984 || a3 > (uint16_t)word_18498C || dword_1849A0 || a3 > 0x8000u )
     return -204;
   if ( a4 == word_189708 || sub_13D919() == 1 )

@@ -415,8 +415,8 @@ char sub_1642A0(
         ++s_nonzeroV56;
       if ( (s_leafBuildCount % 20000) == 0 )
       {
-        PortDebug_Checkpoint("1642A0.build.total", (int)s_leafBuildCount);
-        PortDebug_Checkpoint("1642A0.build.nonzeroV56", (int)s_nonzeroV56);
+        PortDebug_Checkpoint("1642A0.build.total", s_leafBuildCount);
+        PortDebug_Checkpoint("1642A0.build.nonzeroV56", s_nonzeroV56);
       }
     }
     if ( word_18A7E0 == (int16_t)v56 )
@@ -666,7 +666,7 @@ unsigned int sub_1646A0(int a1, int a2, int a3, int a4, int a5, int a6)
   qmemcpy(v6 + 7429, &block18A610[0], 0x40u);
   memset((void *)dword_18AC00, 0, 0x2000u);
   v7 = (_DWORD *)dword_18AC00;
-  sub_1649E0((uint32_t)dword_18AC04->unknown0, dword_18AC00, ((int)(intptr_t)dword_18AC04));
+  sub_1649E0((uint32_t)dword_18AC04->unknown0, dword_18AC00, (int)(intptr_t)dword_18AC04);
   sub_1649E0((uint32_t)dword_18AC04->unknown4, (int)v7, (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   sub_1649E0(
     (uint32_t)dword_18AC04->unknown8,
@@ -689,7 +689,7 @@ unsigned int sub_1646A0(int a1, int a2, int a3, int a4, int a5, int a6)
   _BitScanForward(&v11, ~*v10);
   LOWORD(dword_18A6D0) = v11 + 8 * ((_WORD)v10 - dword_18AC00);
   dword_18AC04->unknown29712 = dword_18A6D0;
-  sub_164A10((uint32_t)dword_18AC04->unknown0, ((int)(intptr_t)dword_18AC04));
+  sub_164A10((uint32_t)dword_18AC04->unknown0, (int)(intptr_t)dword_18AC04);
   sub_164A10((uint32_t)dword_18AC04->unknown4, (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   sub_164A10((uint32_t)dword_18AC04->unknown8, (uint32_t)dword_18AC04->unknown4 + (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   return sub_164A10(
@@ -1039,7 +1039,7 @@ LABEL_44:
     goto LABEL_45;
   while ( 2 )
   {
-    v48 = ((int)(intptr_t)dword_18A6A0);
+    v48 = (int)(intptr_t)dword_18A6A0;
     LOWORD(v44) = *dword_18A6A0;
     if ( *dword_18A6A0 < 0xFFFDu )
     {
@@ -1055,7 +1055,7 @@ LABEL_42:
       v50 += 5;
       dword_18A670 = v50[2];
       v44 = *(_DWORD **)v50;
-      dword_18A6A0 = (v50 + 3);
+      dword_18A6A0 = v50 + 3;
       a3 = v44;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -1068,7 +1068,7 @@ LABEL_42:
   if ( (_WORD)v44 == 0xFFFF )
 LABEL_45:
     JUMPOUT(0x1676C0);
-  return sub_164920(((int)(intptr_t)dword_18A6A0));
+  return sub_164920((int)(intptr_t)dword_18A6A0);
 }
 
 
@@ -3909,12 +3909,12 @@ LABEL_31:
     static unsigned s_dispatchCallCount = 0;
     if ( (++s_dispatchCallCount % 5000) == 1 )
     {
-      PortDebug_Checkpoint("dispatch.calls_so_far", (int)s_dispatchCallCount);
+      PortDebug_Checkpoint("dispatch.calls_so_far", s_dispatchCallCount);
       PortDebug_Checkpoint("dispatch.block_type_symbol", g_smkBlockTypeSymbol);
       PortDebug_Checkpoint("dispatch.index", dispatch_index);
       PortDebug_Checkpoint("dispatch.byte_18A6C0", (unsigned char)byte_18A6C0);
       PortDebug_CheckpointPtr("dispatch.g_smkFrameCursor", (void*)g_smkFrameCursor);
-      PortDebug_Checkpoint("dispatch.g_smkFrameAccum", (int)g_smkFrameAccum);
+      PortDebug_Checkpoint("dispatch.g_smkFrameAccum", g_smkFrameAccum);
       PortDebug_CheckpointPtr("dispatch.g_smkFrameOutput", (void*)g_smkFrameOutput);
     }
   }
@@ -3966,8 +3966,8 @@ LABEL_31:
 // cache slots differ.
 static unsigned int Smk166830_DecodeSymbol(void)
 {
-  unsigned char al = (unsigned char)byte_18A6C0;
-  uint16_t ebx = (unsigned int)dword_18A6D0;
+  unsigned char al = byte_18A6C0;
+  uint16_t ebx = dword_18A6D0;
   unsigned int ecx;
   unsigned int edx;
 
@@ -3982,8 +3982,8 @@ static unsigned int Smk166830_DecodeSymbol(void)
     al += 0x10;
     ecx = *(unsigned int *)(uintptr_t)((unsigned int)dword_18A608 + 4 * edx);
     g_smkFrameAccum >>= (unsigned char)ecx;
-    al -= (unsigned char)ecx;
-    ecx = (ecx >> 8) + (unsigned int)dword_18A6A4;
+    al -= ecx;
+    ecx = (ecx >> 8) + dword_18A6A4;
     edx = *(unsigned int *)(uintptr_t)ecx;
   }
   else
@@ -3991,8 +3991,8 @@ static unsigned int Smk166830_DecodeSymbol(void)
     edx = g_smkFrameAccum & 0xFFFu;
     ecx = *(unsigned int *)(uintptr_t)((unsigned int)dword_18A608 + 4 * edx);
     g_smkFrameAccum >>= (unsigned char)ecx;
-    al -= (unsigned char)ecx;
-    ecx = (ecx >> 8) + (unsigned int)dword_18A6A4;
+    al -= ecx;
+    ecx = (ecx >> 8) + dword_18A6A4;
     edx = *(unsigned int *)(uintptr_t)ecx;
   }
   while ( (uint16_t)ebx == (uint16_t)edx ) // loc_1668F5
@@ -4057,10 +4057,10 @@ SmkFrameStatus sub_166830(int a1)
   _DWORD *edi = g_smkFrameOutput;
 
   dword_18A7F4 += a1;
-  ecx = (unsigned int)dword_18A7F4;
+  ecx = dword_18A7F4;
   if ( (unsigned int)dword_18A7F0 <= ecx ) // asm: `ja short loc_166880`
   {
-    ebx = (unsigned int)dword_18A7F0;
+    ebx = dword_18A7F0;
     ecx = (ecx + 15) >> 4;
     ebx >>= 4;
     if ( ebx != ecx )
@@ -4071,7 +4071,7 @@ SmkFrameStatus sub_166830(int a1)
         *p++ = 1;
       while ( p != e );
     }
-    dword_18A7F0 = (ecx << 4);
+    dword_18A7F0 = ecx << 4;
   }
 
 LABEL_166880:
@@ -4089,7 +4089,7 @@ LABEL_166880:
       Smk166830_UpdateCache(leaf);
       eax = (eax & 0xFFFF0000u) | (leaf >> 16); // asm loc_1669EC: `mov ax, dx`
 
-      *edi = (int)eax;
+      *edi = eax;
       if ( k < 3 )
         edi = (_DWORD *)((char *)edi + dword_18A660);
     }
@@ -4127,7 +4127,7 @@ LABEL_166880:
     uint16_t *p;
 
     // loc_166FA1
-    base = ((int)(intptr_t)dword_18A6A0);
+    base = (int)(intptr_t)dword_18A6A0;
     w = *(uint16_t *)(uintptr_t)base;
     if ( w > 0xFFFEu )
     {
@@ -4153,7 +4153,7 @@ LABEL_166880:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (p + 3);
+      dword_18A6A0 = p + 3;
     }
     // loc_167023
     if ( dword_18A670 == 0 )
@@ -4194,10 +4194,10 @@ SmkFrameStatus sub_167190(int a1)
   _DWORD *edi = g_smkFrameOutput;
 
   dword_18A7F4 += a1;
-  ecx = (unsigned int)dword_18A7F4;
+  ecx = dword_18A7F4;
   if ( (unsigned int)dword_18A7F0 <= ecx ) // asm: `ja short loc_1671E0`
   {
-    ebx = (unsigned int)dword_18A7F0;
+    ebx = dword_18A7F0;
     ecx = (ecx + 15) >> 4;
     ebx >>= 4;
     if ( ebx != ecx )
@@ -4208,7 +4208,7 @@ SmkFrameStatus sub_167190(int a1)
         *p++ = 1;
       while ( p != e );
     }
-    dword_18A7F0 = (ecx << 4);
+    dword_18A7F0 = ecx << 4;
   }
 
   // loc_1671E0
@@ -4223,12 +4223,12 @@ SmkFrameStatus sub_167190(int a1)
     extern unsigned g_blitCount;
     if ( g_blitCount >= 80 && g_blitCount <= 82 )
     {
-      PortDebug_Checkpoint("167190.blit", (int)g_blitCount);
+      PortDebug_Checkpoint("167190.blit", g_blitCount);
       PortDebug_Checkpoint("167190.a1", a1);
       PortDebug_Checkpoint("167190.run_18A664", dword_18A664);
       PortDebug_Checkpoint("167190.rowleft_18A668", dword_18A668);
       PortDebug_Checkpoint("167190.rows_18A670", dword_18A670);
-      PortDebug_Checkpoint("167190.fillbyte", (int)b);
+      PortDebug_Checkpoint("167190.fillbyte", b);
       PortDebug_Checkpoint("167190.symbol", g_smkBlockTypeSymbol);
     }
   }
@@ -4238,11 +4238,11 @@ LABEL_1671EA:
   {
     unsigned int k;
 
-    ecx = (unsigned int)dword_18A668;
+    ecx = dword_18A668;
     if ( (unsigned int)dword_18A664 < ecx )
-      ecx = (unsigned int)dword_18A664;
+      ecx = dword_18A664;
     // loc_1671FE
-    ebx = (unsigned int)dword_18A660 - 4 * ecx;
+    ebx = dword_18A660 - 4 * ecx;
     edx_cnt = ecx;
     for ( row = 0; row < 4; ++row )
     {
@@ -4288,7 +4288,7 @@ LABEL_1671EA:
     uint16_t *p;
 
     // loc_167281
-    base = ((int)(intptr_t)dword_18A6A0);
+    base = (int)(intptr_t)dword_18A6A0;
     w = *(uint16_t *)(uintptr_t)base;
     if ( w > 0xFFFEu )
     {
@@ -4314,7 +4314,7 @@ LABEL_1671EA:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (p + 3);
+      dword_18A6A0 = p + 3;
     }
     // loc_167303
     if ( dword_18A670 == 0 )
@@ -4351,8 +4351,8 @@ SmkFrameStatus sub_167040(int a1)
   _DWORD *edi = g_smkFrameOutput;
 
   dword_18A7F4 += edx;
-  ecx = (unsigned int)dword_18A7F4;
-  eax = (unsigned int)dword_18A7F0;
+  ecx = dword_18A7F4;
+  eax = dword_18A7F0;
   if ( eax <= ecx ) // asm: `ja short loc_167084` skips when above
   {
     ecx >>= 4;
@@ -4367,15 +4367,15 @@ SmkFrameStatus sub_167040(int a1)
         *p++ = 0;
       while ( p != e );
     }
-    dword_18A7F0 = (ecx << 4);
+    dword_18A7F0 = ecx << 4;
   }
 
   for ( ;; )
   {
     // loc_167084
-    ecx = (unsigned int)dword_18A668;
+    ecx = dword_18A668;
     if ( (unsigned int)edx < ecx )
-      ecx = (unsigned int)edx;
+      ecx = edx;
     // loc_167090
     edi = (_DWORD *)((char *)edi + 4 * ecx);
     dword_18A668 -= ecx;
@@ -4412,7 +4412,7 @@ SmkFrameStatus sub_167040(int a1)
       uint16_t *p;
 
       // loc_1670F1
-      base = ((int)(intptr_t)dword_18A6A0);
+      base = (int)(intptr_t)dword_18A6A0;
       w = *(uint16_t *)(uintptr_t)base;
       if ( w > 0xFFFEu ) // 0xFFFF -> loc_1676C0
       {
@@ -4439,7 +4439,7 @@ SmkFrameStatus sub_167040(int a1)
         dword_18A670 = p[2];
         // 32-bit stored pointer - widen explicitly (x64 pointer-width class)
         edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-        dword_18A6A0 = (p + 3);
+        dword_18A6A0 = p + 3;
       }
       // loc_167173
       if ( dword_18A670 == 0 )
@@ -4641,9 +4641,9 @@ LABEL_27:
         s_lastLeaf = v28;
         if ( (s_leafCount % 200003) == 1 )
         {
-          PortDebug_Checkpoint("1664F0.leaf.count", (int)s_leafCount);
-          PortDebug_Checkpoint("1664F0.leaf.nonzeroHi", (int)s_nonzeroHiCount);
-          PortDebug_Checkpoint("1664F0.leaf.last", (int)s_lastLeaf);
+          PortDebug_Checkpoint("1664F0.leaf.count", s_leafCount);
+          PortDebug_Checkpoint("1664F0.leaf.nonzeroHi", s_nonzeroHiCount);
+          PortDebug_Checkpoint("1664F0.leaf.last", s_lastLeaf);
           s_nonzeroHiCount = 0;
         }
       }
@@ -4672,8 +4672,8 @@ LABEL_27:
       {
         unsigned int rowEax0, rowEbx0, rowEax1, rowEbx1;
 
-        Smk_ExpandMonoRows((uint8_t)v18, (unsigned int)v37, &rowEax0, &rowEbx0);
-        Smk_ExpandMonoRows(v38, (unsigned int)v37, &rowEax1, &rowEbx1);
+        Smk_ExpandMonoRows((uint8_t)v18, v37, &rowEax0, &rowEbx0);
+        Smk_ExpandMonoRows(v38, v37, &rowEax1, &rowEbx1);
 
         *g_smkFrameOutput = rowEax0;
         v40 = (int **)((char *)g_smkFrameOutput + dword_18A660);
@@ -4701,7 +4701,7 @@ LABEL_34:
     return SmkFrame_Done;
   while ( 2 )
   {
-    v44 = ((int)(intptr_t)dword_18A6A0);
+    v44 = (int)(intptr_t)dword_18A6A0;
     LOWORD(v42) = *dword_18A6A0;
     if ( *dword_18A6A0 < 0xFFFDu )
     {
@@ -4717,7 +4717,7 @@ LABEL_42:
       v46 += 5;
       dword_18A670 = v46[2];
       v42 = *(_DWORD **)v46;
-      dword_18A6A0 = (v46 + 3);
+      dword_18A6A0 = v46 + 3;
       g_smkFrameOutput = v42;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -4729,7 +4729,7 @@ LABEL_42:
     goto LABEL_42;
   if ( (_WORD)v42 == 0xFFFF )
     return SmkFrame_Done;
-  sub_164920(((int)(intptr_t)dword_18A6A0));
+  sub_164920((int)(intptr_t)dword_18A6A0);
   return SmkFrame_Done;
 }
 
@@ -4876,7 +4876,7 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
     {
       static unsigned s_167320EntryCount = 0;
       ++s_167320EntryCount;
-      PortDebug_Checkpoint("167320.strides.n", (int)s_167320EntryCount);
+      PortDebug_Checkpoint("167320.strides.n", s_167320EntryCount);
       PortDebug_Checkpoint("167320.strides.674", dword_18A674);
       PortDebug_Checkpoint("167320.strides.670", dword_18A670);
       PortDebug_Checkpoint("167320.strides.66C", dword_18A66C);
@@ -4928,7 +4928,7 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
     // the freshly decoded frame - which is what 2048 unwritten blocks
     // (32768 px, all "10 -> 0") on the cinematic's first frame look like.
     { extern unsigned g_blitCount;
-      PortDebug_Checkpoint("167320.seed.blit", (int)g_blitCount);
+      PortDebug_Checkpoint("167320.seed.blit", g_blitCount);
       PortDebug_Checkpoint("167320.seed.target_primary",
                            (char *)g_smkFrameOutput - (char *)(uintptr_t)offPage_1BB90C == 102480);
       PortDebug_Checkpoint("167320.seed.target_secondary",
@@ -4959,7 +4959,7 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
   v36 = v15;
   while ( 1 )
   {
-    v16 = ((int)(intptr_t)dword_18A6A0);
+    v16 = (int)(intptr_t)dword_18A6A0;
     LOWORD(v15) = *dword_18A6A0;
     if ( *dword_18A6A0 < 0xFFFDu )
     {
@@ -4979,7 +4979,7 @@ LABEL_19:
     v18 += 5;
     dword_18A670 = v18[2];
     v15 = *(_DWORD *)v18;
-    dword_18A6A0 = (v18 + 3);
+    dword_18A6A0 = v18 + 3;
     if ( dword_18A670 )
     {
       g_smkBlockTypeSymbol = (g_smkBlockTypeSymbol & 0xFFFF) | (HIWORD(v36) << 16);
@@ -5002,7 +5002,7 @@ LABEL_19:
     }
   }
   if ( (_WORD)v15 != 0xFFFF )
-    return (_BYTE *)sub_164920(((int)(intptr_t)dword_18A6A0));
+    return (_BYTE *)sub_164920((int)(intptr_t)dword_18A6A0);
   if ( (dword_18A6AC & 1) != 0 )
     return (_BYTE *)v36;
   result = (_BYTE *)(dword_18A7F8 + ((unsigned int)dword_18A7F0 >> 4));
@@ -5129,7 +5129,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
     ++s_entryCount;
     if ( (s_entryCount % 50) == 1 )
     {
-      PortDebug_Checkpoint("1676F0.entry.n", (int)s_entryCount);
+      PortDebug_Checkpoint("1676F0.entry.n", s_entryCount);
       PortDebug_Checkpoint("1676F0.entry.a2", a2);
       PortDebug_Checkpoint("1676F0.entry.a4", a4);
       PortDebug_Checkpoint("1676F0.entry.a5", a5);
@@ -5169,7 +5169,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v67 = v45 >> 1;
-        dword_18A68C = ((int)(intptr_t)dword_18AC24);
+        dword_18A68C = (int)(intptr_t)dword_18AC24;
         // PORT (wave 25n): sub_164200 now consumes/reloads the persistent
         // g_smkBitAccum global internally - seed it with the locally-tracked
         // carry value before each call and read it back afterward instead of
@@ -5307,7 +5307,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
                 j = 4;
               v98 = (int *)((char *)v98 + j);
             }
-            v8 = __CFADD__((_BYTE)j, (_BYTE)i);
+            v8 = __CFADD__(j, i);
             LOBYTE(i) = j + i;
             BYTE1(i) += v8;
             v100 = dword_18A690;
@@ -5340,7 +5340,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
                 m = 4;
               v103 = (int *)((char *)v103 + m);
             }
-            v8 = __CFADD__((_BYTE)m, (_BYTE)v102);
+            v8 = __CFADD__(m, v102);
             LOBYTE(v102) = m + v102;
             BYTE1(v102) += v8;
             v105 = (int *)dword_18A698;
@@ -5369,7 +5369,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v46 = v45 >> 1;
-        dword_18A68C = ((int)(intptr_t)dword_18AC24);
+        dword_18A68C = (int)(intptr_t)dword_18AC24;
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v46;
@@ -5482,7 +5482,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v24 = v11 >> 1;
-        dword_18A68C = ((int)(intptr_t)dword_18AC24);
+        dword_18A68C = (int)(intptr_t)dword_18AC24;
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v24;
@@ -5559,7 +5559,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
                 nn = 4;
               v41 = (int *)((char *)v41 + nn);
             }
-            v8 = __CFADD__((_BYTE)nn, (_BYTE)mm);
+            v8 = __CFADD__(nn, mm);
             LOBYTE(mm) = nn + mm;
             HIBYTE(mm) += v8;
             v43 = dword_18A690;
@@ -5587,7 +5587,7 @@ void sub_1676F0(unsigned int *a1, int a2, int a3, int a4, int a5, int a6)
           byte_18A6C0 = 32;
         }
         v12 = v11 >> 1;
-        dword_18A68C = ((int)(intptr_t)dword_18AC24);
+        dword_18A68C = (int)(intptr_t)dword_18AC24;
         // PORT (wave 25n): see the matching block above - sub_164200 reads
         // and reloads the persistent g_smkBitAccum global itself now.
         g_smkBitAccum = v12;

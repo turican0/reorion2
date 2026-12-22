@@ -254,14 +254,14 @@ int16_t sub_123A64()
 //----- (00123ABA) --------------------------------------------------------
 int16_t GetMouseX_123ABA()
 {
-  return (int16_t)PortGr_Value(8, (uint16_t)mouseX_1BBA38);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(8, (uint16_t)mouseX_1BBA38);   /* wave 183: GAMEPLAY point */
 }
 
 
 //----- (00123AE7) --------------------------------------------------------
 int16_t GetMouseY_123AE7()
 {
-  return (int16_t)PortGr_Value(9, HIWORD(mouseY_1BBA34));   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(9, HIWORD(mouseY_1BBA34));   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -290,21 +290,21 @@ void SetMouseDriverPosition_123B58( uint16_t a1, uint16_t a2)
 //----- (00123BC1) --------------------------------------------------------
 int16_t GetClickX_123BC1()
 {
-  return (int16_t)PortGr_Value(10, (uint16_t)clickX_1B921C);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(10, (uint16_t)clickX_1B921C);   /* wave 183: GAMEPLAY point */
 }
 
 
 //----- (00123BEE) --------------------------------------------------------
 int16_t GetClickY_123BEE()
 {
-  return (int16_t)PortGr_Value(11, (uint16_t)clickY_1B921E);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(11, (uint16_t)clickY_1B921E);   /* wave 183: GAMEPLAY point */
 }
 
 
 //----- (00123C1B) --------------------------------------------------------
 int16_t sub_123C1B()
 {
-  return (int16_t)PortGr_Value(12, (uint16_t)dword_1B9222);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(12, (uint16_t)dword_1B9222);   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -315,7 +315,7 @@ int16_t sub_123C48()
 
   result = word_1B9228;
   word_1B9228 = 0;
-  return (int16_t)PortGr_Value(13, (uint16_t)result);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(13, (uint16_t)result);   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -326,7 +326,7 @@ int16_t sub_123C84()
 
   result = word_1B9220;
   word_1B9220 = 0;
-  return (int16_t)PortGr_Value(14, (uint16_t)result);   /* wave 183: GAMEPLAY point */
+  return PortGr_Value(14, (uint16_t)result);   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -414,7 +414,7 @@ int16_t FindMouseRegion_123EA7()
 int sub_123FFB()
 {
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
-  return (int)PortGr_Value(25, (uint32_t)(mouseList_1B9204[mouseX_1BBA38 >> 16].offset));
+  return PortGr_Value(25, mouseList_1B9204[mouseX_1BBA38 >> 16].offset);
 }
 
 
@@ -422,7 +422,7 @@ int sub_123FFB()
 int sub_124039()
 {
   /* wave 185: GAMEPLAY point - the region comes from the mouse interrupt (raw position) */
-  return (int)PortGr_Value(24, (uint32_t)mouseList_1B9204[mouseX_1BBA38 >> 16].cursor);
+  return PortGr_Value(24, mouseList_1B9204[mouseX_1BBA38 >> 16].cursor);
 }
 
 
@@ -437,9 +437,9 @@ int16_t GetMouseButtons_124075()
   int386(51, &dword_1BB8E0, &dword_1BB8E0);
   sub_144A48();
   if ( HIWORD(dword_18451A) )
-    return (int16_t)PortGr_Value(15, (uint16_t)(word_18451E + word_184520));   /* wave 183: GAMEPLAY point */
+    return PortGr_Value(15, (uint16_t)(word_18451E + word_184520));   /* wave 183: GAMEPLAY point */
   else
-    return (int16_t)PortGr_Value(15, (uint16_t)(dword_1BB8E4 & 3));
+    return PortGr_Value(15, dword_1BB8E4 & 3);
 }
 
 

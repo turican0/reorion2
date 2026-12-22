@@ -236,7 +236,7 @@ LABEL_17:
       if ( v10 )
       {
         v11 = (int16_t)v21;
-        MemCopy_12779E(((uint8_t*)&players_197F98[v11]), v17, 0xEA9u);
+        MemCopy_12779E((uint8_t*)&players_197F98[v11], v17, 0xEA9u);
         ++v21;
         ++word_19B880;
         players_197F98[v11].objective = 100;
@@ -341,7 +341,7 @@ void sub_62C70(int a1, int16_t *a2)
   dword_19B894 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 360);
   dword_19B890 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 72);
   dword_19B88C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 968);
-  memset(((int)(intptr_t)dword_19B888), 0, 34048);
+  memset((int)(intptr_t)dword_19B888, 0, 34048);
   memset(dword_19B884, 0, 20736);
   memset(dword_19B894, -1, 360);
   memset(dword_19B890, -1, 72);
@@ -394,7 +394,7 @@ void sub_62C70(int a1, int16_t *a2)
     if ( v15 != -1 )
     {
       i = *(char *)((int16_t)j + dword_19B894);
-      sub_13FB8((int16_t)j, i);   /* 62E73 mov eax, ecx */
+      sub_13FB8(j, i);   /* 62E73 mov eax, ecx */
     }
   }
   ServiceAudioTick_FE8BE(0, i, j, a2);
@@ -677,10 +677,10 @@ int sub_6341C( int16_t a1, int a2)
 
   v13 = planets_1930D4[players_197F98[a1].homePlayerId].star;
   v4 = -1;
-  if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)(uint16_t)dword_19B888[a1].unknown4 )
+  if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)dword_19B888[a1].unknown4 )
   {
     v12 = dword_19B888[a1].unknown2;
-    v5 = 4 * (int16_t)(uint16_t)dword_19B888[a1].unknown6 / 10;
+    v5 = 4 * (int16_t)dword_19B888[a1].unknown6 / 10;
     if ( (uint8_t)galaxySize_199CB2 + 9 >= v5 )
       LOWORD(v5) = (uint8_t)galaxySize_199CB2 + 9;
     v11 = v5;

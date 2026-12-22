@@ -610,7 +610,7 @@ void sub_C68C4()
         *(int16_t *)((char *)&word_1A0A02 + 23 * i) - *(int16_t *)((char *)&word_1A09FE + 23 * i),
         *(int16_t *)((char *)&word_1A0A04 + 23 * i) - *(int16_t *)((char *)&word_1A0A00 + 23 * i),
         1,
-        (uint8_t)byte_1A0A14[23 * i]);
+        byte_1A0A14[23 * i]);
     SetWindow_128AB6(
       *(int16_t *)((char *)&word_1A09FE + 23 * i),
       *(int16_t *)((char *)&word_1A0A00 + 23 * i),
@@ -705,7 +705,7 @@ void sub_C6AA4( int16_t a1)
       v4 = PORT_PTR32(int16_t *, (char *)&dword_1A0A10 + v3);
       v5 = *v4;                                            /* movsx edx, word ptr [ebx] */
       v6 = *(int16_t *)((char *)&word_1A0A0E + v3);
-      *v4 = ((v5 + 1) % v6);                      /* idiv edi / mov [ebx], dx */
+      *v4 = (v5 + 1) % v6;                      /* idiv edi / mov [ebx], dx */
     }
   }
   /* vlna 58: loc_C6808 = sdileny epilog, tedy navrat (viz sub_C68C4). */

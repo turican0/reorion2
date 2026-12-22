@@ -197,7 +197,7 @@ void *CopyOffToBack_124DEC()
   // with CopyOffToBack_124DEC (primary -> secondary) at every screen-clear point; at
   // blit 81 that pair is what actually makes the cleared background visible.
   { extern unsigned g_blitCount;
-    PortDebug_Checkpoint("124DEC.blit", (int)g_blitCount);
+    PortDebug_Checkpoint("124DEC.blit", g_blitCount);
     PortDebug_CheckpointPtr("124DEC.ret", _ReturnAddress()); }
   return MemCopyKb_138CE0(
            (void *)backPage_1BB8FC,
@@ -210,7 +210,7 @@ void *CopyOffToBack_124DEC()
 void *CopyBackToOff_124E36()
 {
   { extern unsigned g_blitCount;
-    PortDebug_Checkpoint("124E36.blit", (int)g_blitCount);
+    PortDebug_Checkpoint("124E36.blit", g_blitCount);
     PortDebug_CheckpointPtr("124E36.ret", _ReturnAddress()); }
   return MemCopyKb_138CE0(
            (void *)offPage_1BB90C,
@@ -574,7 +574,7 @@ void *sub_125814()
   // clear whether the copy or its source is at fault.
   if ( g_blitCount >= 79 && g_blitCount <= 84 )
   {
-    PortDebug_Checkpoint("125814.blit", (int)g_blitCount);
+    PortDebug_Checkpoint("125814.blit", g_blitCount);
     PortDebug_Checkpoint("125814.src_backbuf_rect", *(uint8_t *)(uintptr_t)(v18 + 170 * 640 + 100));
     PortDebug_Checkpoint("125814.dst_framebuf_rect", (uint8_t)v17[170 * 640 + 100]);
     PortDebug_Checkpoint("125814.dirty_row5_start", *(int16_t *)(uintptr_t)(dword_1BB908 + 4 * 5));
@@ -883,9 +883,9 @@ int sub_126224( int a1, int a2, int a3, int a4)
   if ( a2 < 0 )
     v15 = 0;
   if ( a3 >= HIDWORD(qword_184530) )
-    v16 = (int16_t)HIDWORD(qword_184530) - 1;
+    v16 = HIDWORD(qword_184530) - 1;
   if ( a4 >= screenHeight_184538 )
-    v14 = (int16_t)screenHeight_184538 - 1;
+    v14 = screenHeight_184538 - 1;
   v19 = v18 >> 2;
   v17 = v16 >> 2;
   v7 = (SHIDWORD(qword_184530) / 4)

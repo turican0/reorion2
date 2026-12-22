@@ -243,7 +243,7 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int16_t a3)
     v12 = &unk_183B1E;
   SetFontStyle_120BB5(2, v12);
   LoadLbxMessage_249F9(aBilltextLbx, 27, v14, 64);
-  DecodeMsgNum_24E08(v14, (int16_t)v11, 64);
+  DecodeMsgNum_24E08(v14, v11, 64);
   return PrintCentered_1210FD(105, 196, v14);
 }
 
@@ -811,11 +811,11 @@ void sub_10794C(int16_t a1)
           while ( v32 < (int16_t)v43 )
           {
             v33 = 1400 * (int16_t)v49 + 4 * v32;
-            v42 = (uint16_t)(390 - *(_WORD *)&v36[v33]);
+            v42 = 390 - *(_WORD *)&v36[v33];
             v34 = 390 - *(_WORD *)&v36[v33 + 4];
             v48 = a1 + v51;
             v53 = v34;
-            DrawLine_134D2D((int16_t)(v51 + 1), (int16_t)(v42 + 1), (int16_t)(a1 + v51 + 1), (int16_t)(v34 + 1), 177);
+            DrawLine_134D2D(v51 + 1, (int16_t)(v42 + 1), (int16_t)(a1 + v51 + 1), v34 + 1, 177);
             v29 = (int16_t)v42;
             DrawLine_134D2D((int16_t)v51, (int16_t)v42, (int16_t)v48, (int16_t)v53, v44);
             ++v32;
@@ -1188,7 +1188,7 @@ LABEL_10:
           ReleaseBlock_1113CC(mainPool_192ED4, 12);
         MarkBlock_1112EC(mainPool_192ED4, 12);
         v17 = v22;
-        v16 = ((int)(intptr_t)mainPool_192ED4);
+        v16 = (int)(intptr_t)mainPool_192ED4;
         v41 = 1;
         dword_1AD1E8 = (int)LbxReloadNext_126B42(aAppPicsLbx_0, v22, mainPool_192ED4);
         FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
@@ -1301,7 +1301,7 @@ void sub_108611(int a1, int a2, uint16_t a3)
     }
     else
     {
-      a2 = ((int)(intptr_t)curPlayerPtr_192BD8);
+      a2 = (int)(intptr_t)curPlayerPtr_192BD8;
       if ( curPlayerPtr_192BD8->techs[*v4] == 3 )
       {
         v6 = (uint16_t)a3;
@@ -1620,7 +1620,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   }
   while ( (uint16_t)v40 < 8u );
   if ( word_199934 > 4 )
-    AddButtonField_1151B0(385, 427, (int)&unk_17A28B, ((_WORD *)(uintptr_t)*(uint32_t *)(v25 + 80)), &unk_17A28B, 40);
+    AddButtonField_1151B0(385, 427, (int)&unk_17A28B, (_WORD *)(uintptr_t)*(uint32_t *)(v25 + 80), &unk_17A28B, 40);
   AssignAutoFunction_1191CA(nullsub_17, 2);
   v9 = (int)&unk_183CEB;
   /* wave 179: the original ends at unk_183CEB - here the end of word_183CA7 (4 records) */
@@ -1648,11 +1648,11 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
       LOWORD(v9) = word_183E5F[v13];
       v38 = v9;
       DrawLine_134D2D(
-        (int16_t)(v39 + 10),
+        v39 + 10,
         (int16_t)(v9 + 17),
         (int16_t)(v39 + 173),
-        (int16_t)(v9 + 17),
-        (uint8_t)byte_183B24);
+        v9 + 17,
+        byte_183B24);
       v14 = (uint16_t)v12;
       v15 = *(_DWORD *)&v32[4 * (uint16_t)v12 + 32];
       v34 = (int16_t)v39;
@@ -1771,7 +1771,7 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
   v13 = a4;
   if ( (_WORD)a2 )
   {
-    v5 = ((_BYTE *)(uintptr_t)*(uint32_t *)(result + 22));
+    v5 = (_BYTE *)(uintptr_t)*(uint32_t *)(result + 22);
     *(_BYTE *)(result + 21) = a2;
     LOWORD(v6) = sub_EEBF8(currentPlayer_19999C);
     v7 = v6;
@@ -1930,7 +1930,7 @@ LABEL_3:
         }
       }
       if ( (_WORD)v12 && (int16_t)v12 < (int16_t)v21 )
-        return (int16_t)v12;   /* wave 178: asm 0x1092B8 -> loc_108E55 */
+        return v12;   /* wave 178: asm 0x1092B8 -> loc_108E55 */
     }
   }
   else
@@ -2254,7 +2254,7 @@ int16_t ReferenceHowToPage_109762(int a1)
     SetFontStyle_120BB5(3, &unk_183B1E);
   PrintWrappedTextAltEx_103BC4(0xE0u, 0x63u, 381, (int)(v11 + 103), 3);
   CopyOffToBack_124DEC();
-  v4 = ((_WORD *)(uintptr_t)*(uint32_t *)(v8 + 84));
+  v4 = (_WORD *)(uintptr_t)*(uint32_t *)(v8 + 84);
   AddButtonField_1151B0(386, 427, (int)&unk_17A28B, v4, &unk_17A28B, 40);
   v5 = 2;
   AssignAutoFunction_1191CA(nullsub_18, 2);
@@ -2268,7 +2268,7 @@ int16_t ReferenceHowToPage_109762(int a1)
       break;
     v6 = TogglePagesWithAudio_1077D(v7, v7, (int)&unk_17A28B, v9);
   }
-  return (int16_t)v7;   /* wave 178: loc_108021 `mov eax, edx` */
+  return v7;   /* wave 178: loc_108021 `mov eax, edx` */
 }
 
 
@@ -2332,7 +2332,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   PrintCentered_1210FD(416, 67, v28);
   dword_183EFD = (int)v26;
   v1 = GetPictureBufferSize_12DAA4(190, 314);
-  v2 = ((int)(intptr_t)mainPool_192ED4);
+  v2 = (int)(intptr_t)mainPool_192ED4;
   dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
   v32 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v29);
@@ -2448,7 +2448,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       if ( (_WORD)v19 )
       {
         if ( (int16_t)v19 <= (int16_t)v33 )
-          return (int16_t)v19;   /* wave 178: asm 0x109D20 -> loc_108E55 */
+          return v19;   /* wave 178: asm 0x109D20 -> loc_108E55 */
       }
       else
       {

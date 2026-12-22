@@ -43,7 +43,7 @@ int SetWindow_128AB6( int a1, int a2, int16_t a3, int a4)
   // (PrintDisplay_1212EB, sub_125FFB, sub_126224, ResetWindow_128BE7) - viz komentar
   // u PrintDisplay_1212EB.
   if ( (int16_t)a3 >= (int)HIDWORD(qword_184530) )
-    v8 = ((uint16_t)HIDWORD(qword_184530) - 1);
+    v8 = HIDWORD(qword_184530) - 1;
   v4 = (int16_t)a4;
   if ( (int16_t)a4 >= screenHeight_184538 )
   {
@@ -91,9 +91,9 @@ int16_t ResetWindow_128BE7()
   int16_t result; // ax
 
   HIWORD(dword_1BBA4A) = 0;
-  dword_1BBA4E = (uint16_t)((int16_t)HIDWORD(qword_184530) - 1);
-  result = (int16_t)screenHeight_184538 - 1;
-  LOWORD(dword_1BBA52) = (int16_t)screenHeight_184538 - 1;
+  dword_1BBA4E = (uint16_t)(HIDWORD(qword_184530) - 1);
+  result = screenHeight_184538 - 1;
+  LOWORD(dword_1BBA52) = screenHeight_184538 - 1;
   return result;
 }
 
@@ -132,7 +132,7 @@ char Fill_128C32(int a1, int a2, int a3, int a4, int a5)
     // The dirty-span marking (sub_138CEE) that makes the blit actually copy
     // the cleared background to the screen only runs when this is >= 2.
     PortDebug_Checkpoint("128C32.dword_1BBA28", dword_1BBA28);
-    PortDebug_Checkpoint("128C32.at_blit_no", (int)g_blitCount);
+    PortDebug_Checkpoint("128C32.at_blit_no", g_blitCount);
     // Which surface does the clear land on? In the original the first
     // full-screen clear at blit 81 targets the SECONDARY buffer (0x49E044)
     // and CopyBackToOff_124E36 then copies secondary -> primary, which is what turns
@@ -509,19 +509,19 @@ int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, ui
     result = a5;
     if ( a5 <= i )
       break;
-    DrawLine_134D2D((int16_t)(i + a1), (int16_t)(i + a2), (int16_t)(a3 + a1 - 1 - i), (int16_t)(i + a2), a6);
-    DrawLine_134D2D((int16_t)(i + a1), (int16_t)(i + a2), (int16_t)(i + a1), (int16_t)(a4 + a2 - 1 - i), a6);
+    DrawLine_134D2D(i + a1, (int16_t)(i + a2), (int16_t)(a3 + a1 - 1 - i), i + a2, a6);
+    DrawLine_134D2D(i + a1, (int16_t)(i + a2), (int16_t)(i + a1), a4 + a2 - 1 - i, a6);
     DrawLine_134D2D(
-      (int16_t)(a3 + a1 - 1 - i),
+      a3 + a1 - 1 - i,
       (int16_t)(i + a2),
       (int16_t)(a3 + a1 - 1 - i),
-      (int16_t)(a4 + a2 - 1 - i),
+      a4 + a2 - 1 - i,
       a6);
     DrawLine_134D2D(
-      (int16_t)(i + a1),
+      i + a1,
       (int16_t)(a4 + a2 - 1 - i),
       (int16_t)(a3 + a1 - 1 - i),
-      (int16_t)(a4 + a2 - 1 - i),
+      a4 + a2 - 1 - i,
       a6);
   }
   return result;
@@ -683,7 +683,7 @@ int sub_129FF9( int a1, int a2, int a3)
   v11 = *(_WORD *)(a3 + 2) + a2 - 1;
   if ( (*(_BYTE *)(a3 + 11) & 0x10) != 0 )
     sub_12AE00();
-  v3 = ((int)(intptr_t)curFlic_1BC2A8);
+  v3 = (int)(intptr_t)curFlic_1BC2A8;
   v8 = (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   if ( clippingEnabled_1845D8 )
   {
@@ -800,20 +800,20 @@ LABEL_54:
   ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( curFlic_1BC2A8->unknown8 < curFlic_1BC2A8->unknown4 )
     {
       if ( curFlic_1BC2A8->unknown4 == curFlic_1BC2A8->unknown8 + 1 )
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
         {
-          result = ((int)(intptr_t)curFlic_1BC2A8);
+          result = (int)(intptr_t)curFlic_1BC2A8;
           curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
         }
       }
@@ -821,10 +821,10 @@ LABEL_54:
   }
   else
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
-      result = ((int)(intptr_t)curFlic_1BC2A8);
+      result = (int)(intptr_t)curFlic_1BC2A8;
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
     }
   }

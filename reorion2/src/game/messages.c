@@ -156,7 +156,7 @@ LABEL_12:
         do
           ++v43;
         while ( *v43 );
-        strcpy(v43, ((char *)v38));
+        strcpy(v43, (char *)v38);
         v44 = strlen(v54) + 1;
         a1 = v44 - 1;
         v37 = v44 - 1;

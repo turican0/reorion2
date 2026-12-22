@@ -447,7 +447,7 @@ int sub_1122C0(int a1)
     static unsigned n = 0;
     if ( ++n <= 12 )
     {
-      PortDebug_Checkpoint("1122C0.play.n", (int)n);
+      PortDebug_Checkpoint("1122C0.play.n", n);
       PortDebug_Checkpoint("1122C0.soundOn_184380", soundFxEnabled_184380);
       PortDebug_Checkpoint("1122C0.effectId", a1);
     }
@@ -963,7 +963,7 @@ void sub_112E0F(int a1)
           dword_1AE0B4[10 * i] = 1;
 LABEL_16:
           AilStopSequence_142837(dword_1B066C);
-          AilRegisterSequenceCallback_14390B(((int)(intptr_t)dword_1B066C), (int)sub_111A82);
+          AilRegisterSequenceCallback_14390B((int)(intptr_t)dword_1B066C, (int)sub_111A82);
           AilInitSequence_1426D1((int **)((int)(intptr_t)dword_1B066C), dword_1AE0AC[10 * i] + dword_184394, 0);
           AilSetSequenceVolume_142A00(dword_1B066C, (uint8_t)byte_1843A6, 200);
           AilStartSequence_1427CA(dword_1B066C);
@@ -986,7 +986,7 @@ LABEL_16:
         AilStopSequence_142837(dword_1B066C);
         AilInitSequence_1426D1((int **)((int)(intptr_t)dword_1B066C), v4, 0);
         AilSetSequenceVolume_142A00(dword_1B066C, (uint8_t)byte_1843A6, 200);
-        AilRegisterSequenceCallback_14390B(((int)(intptr_t)dword_1B066C), (int)sub_111A82);
+        AilRegisterSequenceCallback_14390B((int)(intptr_t)dword_1B066C, (int)sub_111A82);
         AilStartSequence_1427CA(dword_1B066C);
       }
     }
@@ -1032,7 +1032,7 @@ int sub_11307E()
 
   if ( !midiMusicEnabled_184384 )
     return 0;
-  v0 = AilSequenceVolume_142CC2(((int)(intptr_t)dword_1B066C));   /* 1130AC */
+  v0 = AilSequenceVolume_142CC2((int)(intptr_t)dword_1B066C);   /* 1130AC */
   return v0;
 }
 
@@ -1041,7 +1041,7 @@ int sub_11307E()
 void sub_1130BB(int a1)
 {
   if ( midiMusicEnabled_184384 )
-    AilSetSequenceLoopCount_142A82(((int)(intptr_t)dword_1B066C), a1);
+    AilSetSequenceLoopCount_142A82((int)(intptr_t)dword_1B066C, a1);
 }
 
 
@@ -1070,7 +1070,7 @@ bool sub_113166()
 
   if ( !midiMusicEnabled_184384 )
     return 0;
-  v0 = AilSequenceStatus_142AF8(((int)(intptr_t)dword_1B066C));   /* 113197 */
+  v0 = AilSequenceStatus_142AF8((int)(intptr_t)dword_1B066C);   /* 113197 */
   return v0 == 4;
 }
 
@@ -1079,7 +1079,7 @@ bool sub_113166()
 void sub_1131BB(int a1)
 {
   if ( midiMusicEnabled_184384 )
-    AilRegisterSequenceCallback_14390B(((int)(intptr_t)dword_1B066C), a1);
+    AilRegisterSequenceCallback_14390B((int)(intptr_t)dword_1B066C, a1);
 }
 
 

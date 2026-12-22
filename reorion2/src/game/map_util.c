@@ -860,7 +860,7 @@ _BOOL1 sub_79C1D( int16_t a1)
 //----- (00079C54) --------------------------------------------------------
 int16_t GetStarPlanet_79C54( int16_t a1, int16_t a2)
 {
-  return (uint16_t)stars_19306C[a1].planetIndex[a2];
+  return stars_19306C[a1].planetIndex[a2];
 }
 
 
@@ -907,7 +907,7 @@ int16_t sub_79CD2( int16_t a1, int16_t a2)
 //----- (00079CF9) --------------------------------------------------------
 int sub_79CF9(type_player *a1, type_star *a2)
 {
-  return (a2->hasArtemisNet >> ((a1 - players_197F98))) & 1;
+  return (a2->hasArtemisNet >> (a1 - players_197F98)) & 1;
 }
 
 

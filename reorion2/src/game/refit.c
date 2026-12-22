@@ -183,7 +183,7 @@ void sub_C132A( int16_t a1, int16_t a2)
   v3 = a1;
   sub_BAAC5(60 * (a2 % 5) + 188, 61 * (a2 / 5) + 77, a1);
   v4 = GetStarPlanet_79C54(word_199830, word_199832);
-  v5 = CanColonyBuild_E11BC(&colonies_192B18[planets_1930D4[v4].colony], -(int16_t)(a1 + 100));   /* wave 182: result in al */
+  v5 = CanColonyBuild_E11BC(&colonies_192B18[planets_1930D4[v4].colony], -(a1 + 100));   /* wave 182: result in al */
   if ( v5 )
   {
     v7 = &ships_197F9C[v3];
@@ -207,7 +207,7 @@ void sub_C132A( int16_t a1, int16_t a2)
   }
   v8 = GetEString_CDF5C(v6);
   /* wave 185: C141E eax = cx = edi + 0A1h (C13A3), edx = bx = var_8 + 31h (C13B5), ebx = 37h, ecx = 38h */
-  sub_1031C6((int16_t)(60 * (a2 % 5) + 161), (int16_t)(61 * (a2 / 5) + 49), 55, 56, v8, 2);
+  sub_1031C6(60 * (a2 % 5) + 161, (int16_t)(61 * (a2 / 5) + 49), 55, 56, v8, 2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC1875 je epilog funkce */
 }
 
@@ -316,7 +316,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
       }
       else
       {
-        v20 = (int16_t)-(int16_t)(v4 + 100);
+        v20 = -(v4 + 100);
         v19 = GetStarPlanet_79C54(word_199830, word_199832);
         v7 = CanColonyBuild_E11BC(&colonies_192B18[planets_1930D4[v19].colony], v20);   /* wave 182: result in al */
         if ( v7 )
@@ -359,7 +359,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
     v22 = v14;
     if ( *(_WORD *)(dword_19FA20 + 2 * j) == *v21 && (int16_t)v22 != -1 )
     {
-      v20 = (int16_t)(61 * (j / 5) + 49);
+      v20 = 61 * (j / 5) + 49;
       sub_C5DE7(60 * (j % 5) + 161, 61 * (j / 5) + 49, 55, 56, 1, 1, 2);
       word_1830E2 = j + word_1830CC;
     }
@@ -693,7 +693,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
       v19 = &players_197F98[currentPlayer_19999C];
       if ( ships_197F9C[word_19FA26].design.size == *((uint8_t*)v19 + v18 + 822) )
       {
-        Hook150_1E10DC(((uint8_t*)v19 + 1301), ((uint8_t*)v19 + v18 + 806), 0x63u);   /* 1.50 0C1F25 */
+        Hook150_1E10DC((uint8_t*)v19 + 1301, (uint8_t*)v19 + v18 + 806, 0x63u);   /* 1.50 0C1F25 */
         word_199838 = 5;
         word_1830D0 = 1;
         return -3;   /* wave 184: C1F3C mov eax, 0FFFFFFFDh */

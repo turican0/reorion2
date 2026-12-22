@@ -66,7 +66,7 @@ void sub_148086(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     while ( a1 >= (unsigned int)sub_10000 )
     {
       a3 += a8;
-      a1 -= (unsigned int)sub_10000;
+      a1 -= sub_10000;
     }
   }
 }
@@ -91,7 +91,7 @@ void sub_1480C8(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     while ( a1 >= (unsigned int)sub_10000 )
     {
       a3 += a8;
-      a1 -= (unsigned int)sub_10000;
+      a1 -= sub_10000;
     }
   }
 }
@@ -116,7 +116,7 @@ void sub_14810A(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     while ( a1 >= (unsigned int)sub_10000 )
     {
       a3 -= a8;
-      a1 -= (unsigned int)sub_10000;
+      a1 -= sub_10000;
     }
   }
 }
@@ -141,7 +141,7 @@ void sub_14814C(unsigned int a1, unsigned int a2, _BYTE *a3, int a4, int a5, int
     while ( a1 >= (unsigned int)sub_10000 )
     {
       a3 -= a8;
-      a1 -= (unsigned int)sub_10000;
+      a1 -= sub_10000;
     }
   }
 }
@@ -781,10 +781,10 @@ int sub_148F57( int a1, int a2, int a3)
     v23 = dword_1BBA4E - v20 + 1;
   else
     v23 = v29 + a1 - v20;
-  if ( (int16_t)((uint16_t)curFlic_1BC2A8->height + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)(curFlic_1BC2A8->height + a2 - 1) >= (int16_t)dword_1BBA52 )
     v24 = dword_1BBA52 - v22 + 1;
   else
-    v24 = (uint16_t)curFlic_1BC2A8->height + a2 - v22;
+    v24 = curFlic_1BC2A8->height + a2 - v22;
   v10 = *(uint16_t *)(a3 + 2);
   v12 = a1 + v22 * HIDWORD(qword_184530);
   v9 = v12;

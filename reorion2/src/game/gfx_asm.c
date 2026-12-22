@@ -648,7 +648,7 @@ int16_t sub_147A12(int a1, int a2, int a3, _BYTE *a4, int a5, int a6, int a7, in
     while ( v11 );
     v13 = dword_188FD8 + dword_188FD4;
     HIWORD(v14) = HIWORD(a5);
-    LOWORD(v14) = (uint8_t)((uint16_t)(dword_188FD8 + dword_188FD4) >> 8) * (uint8_t)a5;
+    LOWORD(v14) = ((uint16_t)(dword_188FD8 + dword_188FD4) >> 8) * (uint8_t)a5;
     v8 = &v16[v14];
     BYTE1(v13) = 0;
     dword_188FD4 = v13;
@@ -678,7 +678,7 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
   _BOOL1 v20; // zf
 
   dword_188FDC = a2;
-  v7 = ((uint16_t)Random_1247A0(0x3E8u) - 1) & 0xFFFE;
+  v7 = (Random_1247A0(0x3E8u) - 1) & 0xFFFE;
   dword_188FF0 = v7;
   LOWORD(a2) = ((uint16_t)a4 * a5) >> 16;
   LOWORD(v7) = a4 * a5;
@@ -715,7 +715,7 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
     {
       dword_188FEC = dword_188FE8;
       result = v9 * v9;
-      v10 = ((_BYTE)v9 * (_BYTE)v9 + (_BYTE)v10) & 0xFE;
+      v10 = (v9 * v9 + v10) & 0xFE;
     }
     --v9;
   }
@@ -1077,7 +1077,7 @@ int64_t sub_147E9F(int a1, int a2, int a3, int a4, int a5, int a6)
   dword_188FDC = a3;
   dword_18900C = a2;
   dword_188FF0 = (uint8_t)(Random_1247A0(0x3E8u) - 1);
-  v6 = (uint32_t)a5 * (uint32_t)a6 - 2 * dword_18900C - 2;
+  v6 = a5 * a6 - 2 * dword_18900C - 2;
   v7 = (uint8_t *)(intptr_t)(a1 + dword_18900C + 1);
   v8 = (uint8_t *)(intptr_t)(a4 + dword_18900C + 1);
   v9 = dword_188FF0;

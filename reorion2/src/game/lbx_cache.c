@@ -271,7 +271,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
       if ( v17 != 1000 )
       {
         a4 = (int *)(dword_1BC28C + 4530 * v15);
-        MemCopy_12779E(((_BYTE *)(uintptr_t)*(uint32_t *)((char *)a4 + 11 * v16 + 23)), ((_BYTE *)(uintptr_t)*(uint32_t *)(4530 * v17 + dword_1BC28C + 11 * v18 + 23)), v20);
+        MemCopy_12779E((_BYTE *)(uintptr_t)*(uint32_t *)((char *)a4 + 11 * v16 + 23), (_BYTE *)(uintptr_t)*(uint32_t *)(4530 * v17 + dword_1BC28C + 11 * v18 + 23), v20);
         for ( i = 0; word_1BC290 > i; ++i )
         {
           for ( j = 0; j < *(_DWORD *)(dword_1BC28C + 4530 * i + 4526); ++j )

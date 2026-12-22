@@ -71,7 +71,7 @@ int DrawFileAnimationFrame_12C7CC()
   v6 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v6 )
     ExitWithMessage_126487(aFileAnimationF, (int)v0);
-  v5 = ((int)(intptr_t)animBuffer_1BC324);
+  v5 = (int)(intptr_t)animBuffer_1BC324;
   // Seek to the frame inside the LBX archive: the frame offset *v0 from the
   // per-frame table is RELATIVE to this animation record's base offset
   // dword_1BC328 (the record's start in the .LBX file, set in sub_12C6xx from
@@ -139,27 +139,27 @@ int DrawFileAnimationFrame_12C7CC()
   ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
       if ( curFlic_1BC2A8->unknown8 + 1 == (int16_t)curFlic_1BC2A8->unknown6 )
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
       }
     }
   }
   else
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
-      result = ((int)(intptr_t)curFlic_1BC2A8);
+      result = (int)(intptr_t)curFlic_1BC2A8;
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
     }
   }
@@ -187,7 +187,7 @@ int sub_12CAD6( int a1)
   v5 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v5 )
     ExitWithMessage_126487(aFileAnimationF_0, (int)v2);
-  v6 = ((int)(intptr_t)animBuffer_1BC324);
+  v6 = (int)(intptr_t)animBuffer_1BC324;
   // Multi-file animation: frame `a1` lives in file dword_1BC310[a1]; its frame
   // offset *v2 (from the per-frame table) is RELATIVE to that file's record base
   // dword_1BC348[a1]. The original adds them (Orion2.exe.asm sub_12CAD6:
@@ -219,27 +219,27 @@ int sub_12CAD6( int a1)
   ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
       if ( curFlic_1BC2A8->unknown8 + 1 == (int16_t)curFlic_1BC2A8->unknown6 )
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
       }
     }
   }
   else
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
-      result = ((int)(intptr_t)curFlic_1BC2A8);
+      result = (int)(intptr_t)curFlic_1BC2A8;
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
     }
   }
@@ -267,7 +267,7 @@ int DrawNextFileAnimationFrame_12CD2D()
   v3 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v3 )
     ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
-  v4 = ((int)(intptr_t)animBuffer_1BC324);
+  v4 = (int)(intptr_t)animBuffer_1BC324;
   // frame offset *v0 is relative to the record base dword_1BC328 (asm DrawNextFileAnimationFrame_12CD2D:
   // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
@@ -385,7 +385,7 @@ int sub_12D408( int a1)
   v7 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v7 )
     ExitWithMessage_126487(aFileAnimationF_3, (int)v2);
-  v8 = ((int)(intptr_t)animBuffer_1BC324);
+  v8 = (int)(intptr_t)animBuffer_1BC324;
   // frame offset *v2 is relative to the per-file record base dword_1BC348[a1]
   // (asm sub_12D408: `mov eax, dword_1B4348[eax]; ... var_1C`); same dropped-base
   // bug as sub_12CAD6 (this function is its twin, the non-differential variant).
@@ -422,20 +422,20 @@ int sub_12D408( int a1)
   ++curFlic_1BC2A8->unknown4;
   if ( (curFlic_1BC2A8->unknown11 & 0x20) != 0 )
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( curFlic_1BC2A8->unknown8 < curFlic_1BC2A8->unknown4 )
     {
       if ( curFlic_1BC2A8->unknown4 == curFlic_1BC2A8->unknown8 + 1 )
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         curFlic_1BC2A8->unknown4 = 0;
       }
       else
       {
-        result = ((int)(intptr_t)curFlic_1BC2A8);
+        result = (int)(intptr_t)curFlic_1BC2A8;
         if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
         {
-          result = ((int)(intptr_t)curFlic_1BC2A8);
+          result = (int)(intptr_t)curFlic_1BC2A8;
           curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
         }
       }
@@ -443,10 +443,10 @@ int sub_12D408( int a1)
   }
   else
   {
-    result = ((int)(intptr_t)curFlic_1BC2A8);
+    result = (int)(intptr_t)curFlic_1BC2A8;
     if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
-      result = ((int)(intptr_t)curFlic_1BC2A8);
+      result = (int)(intptr_t)curFlic_1BC2A8;
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
     }
   }
@@ -572,7 +572,7 @@ int InitPictureHeader_12D943( uint16_t a1, int16_t a2, _WORD *a3)
   curFlic_1BC2A8->unknown9 = 0;
   curFlic_1BC2A8->unknown10 = 0;
   curFlic_1BC2A8->unknown11 = 1;
-  result = ((int)(intptr_t)curFlic_1BC2A8);
+  result = (int)(intptr_t)curFlic_1BC2A8;
   curFlic_1BC2A8->unknown12 = 16;
   return result;
 }
@@ -593,7 +593,7 @@ int sub_12DAFC(int a1)
 
   curFlic_1BC2A8 = a1;
   v1 = *(_BYTE *)(a1 + 11) | 8;
-  result = ((int)(intptr_t)curFlic_1BC2A8);
+  result = (int)(intptr_t)curFlic_1BC2A8;
   curFlic_1BC2A8->unknown11 = v1;
   return result;
 }

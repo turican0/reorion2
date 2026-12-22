@@ -395,7 +395,7 @@ LABEL_16:
 //----- (000E0F95) --------------------------------------------------------
 int GetCurrentBuildCost_E0F95(type_colony *a1)
 {
-  return GetBuildItemCost_E0DD6(a1, (uint16_t)a1->buildQueue[0]);
+  return GetBuildItemCost_E0DD6(a1, a1->buildQueue[0]);
 }
 
 
@@ -406,7 +406,7 @@ int CanCompleteBuildItem_E0FA4(type_colony *a1)
   int result; // eax
   int16_t v4; // cx
 
-  v2 = GetBuildItemCost_E0DD6(a1, (uint16_t)a1->buildQueue[0]);
+  v2 = GetBuildItemCost_E0DD6(a1, a1->buildQueue[0]);
   if ( v2 <= (int16_t)a1->buildProgress )
     return 1;
   v4 = a1->netIndustry - a1->industryConsumption;
@@ -433,7 +433,7 @@ int CalcBuyCost_E1002(char *a1, unsigned int a2, int a3)
   result = 0;
   if ( a2 < 0xFFFFFFDA || a2 > 0xFFFFFFDB && a2 < 0xFFFFFFFD )
   {
-    v3 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)a1, (int16_t)a2);
+    v3 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)a1, a2);
     half = v3 / 2;
     tenth = v3 / 10;
     if ( v3 > a3 )
@@ -493,7 +493,7 @@ _BOOL1 sub_E10EA( int16_t a1)
   int v2; // eax
 
   v1 = &colonies_192B18[a1];
-  v2 = CalcBuyCost_E1002(((char *)v1), v1->buildQueue[0], (int16_t)v1->buildProgress);   /* wave 184: E1120 cmp eax - the cost was dropped */
+  v2 = CalcBuyCost_E1002((char *)v1, v1->buildQueue[0], (int16_t)v1->buildProgress);   /* wave 184: E1120 cmp eax - the cost was dropped */
   return v2 <= players_197F98[v1->owner].bc;
 }
 
@@ -583,7 +583,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
     {
       case 1:   /* 0xE15F9: all population units of one race */
       {
-        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)(int8_t)a1->population;
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)a1->population;
         int first = -1;
         while ( p > (uint32_t *)(((char *)a1) + 12) )
         {
@@ -667,7 +667,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
         return ((char *)a1)[0x14D] ? 0 : 1;
       case 25:  /* 0xE156D: a race of the population that needs it */
       {
-        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)(int8_t)a1->population;
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)a1->population;
         uint8_t kind = p17[6];
         r = 2;
         while ( p > (uint32_t *)(((char *)a1) + 12) )
@@ -708,8 +708,8 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
           if ( !((char *)a1)[0xDD] )
             return 2;
           if ( lim == 1 )
-            return (int8_t)((char *)a1)[0xE2] == lim ? 2 : 1;
-          return (int8_t)((char *)a1)[0xE2] < lim ? 2 : 1;
+            return ((char *)a1)[0xE2] == lim ? 2 : 1;
+          return ((char *)a1)[0xE2] < lim ? 2 : 1;
         }
         return ((char *)a1)[0xDD] ? 1 : 2;
       case 48:  /* 0xE1407 */
@@ -831,7 +831,7 @@ void sub_E1839(type_colony *a1)
   _BOOL1 v44; // [esp+50h] [ebp-8h]
   _BOOL1 v45; // [esp+54h] [ebp-4h]
 
-  v43 = (uint8_t)(int8_t)a1->population;
+  v43 = (uint8_t)a1->population;
   if ( !v43 )
   {
     memset(((char *)a1) + 200, 0, 20);
@@ -848,19 +848,19 @@ LABEL_3:
   v45 = IsEvent17AtColony_23509((int)(a1 - colonies_192B18));
   v3 = IsEvent16AtColony_234B8((int)(a1 - colonies_192B18));
   v4 = (int16_t)a1->totalFood + a1->foodImported;
-  v5 = (uint8_t)(int8_t)a1->foodConsCitizens;
+  v5 = (uint8_t)a1->foodConsCitizens;
   v44 = v3;
   v33 = v5;
-  v6 = (uint8_t)(int8_t)a1->indConsCitizens;
-  v32 = (uint8_t)(int8_t)a1->foodConsAliens;
-  v7 = (uint8_t)(int8_t)a1->indConsAndroids;
-  v40 = (uint8_t)(int8_t)a1->foodConsPrisoners;
+  v6 = (uint8_t)a1->indConsCitizens;
+  v32 = (uint8_t)a1->foodConsAliens;
+  v7 = (uint8_t)a1->indConsAndroids;
+  v40 = (uint8_t)a1->foodConsPrisoners;
   v8 = (int16_t)a1->netIndustry;
-  v34 = (uint8_t)(int8_t)a1->foodConsNatives;
+  v34 = (uint8_t)a1->foodConsNatives;
   v9 = 2 * v4;
-  v42 = (uint8_t)(int8_t)a1->indConsAliens;
+  v42 = (uint8_t)a1->indConsAliens;
   v10 = 2 * v8;
-  v41 = (uint8_t)(int8_t)a1->indConsPrisoners;
+  v41 = (uint8_t)a1->indConsPrisoners;
   while ( v9 > 0 && v33 > 0 )
   {
     --v33;
@@ -914,7 +914,7 @@ LABEL_3:
   v12 = v42 + v41 + v32 + v40;
   if ( v12 <= 0 )
   {
-    v16 = ((char *)a1);
+    v16 = (char *)a1;
     for ( i = 0; i < numPlayers_199998; ++i )
     {
       if ( i != a1->owner )
@@ -924,8 +924,8 @@ LABEL_3:
   }
   else
   {
-    v13 = ((char *)a1);
-    v14 = ((char *)a1);
+    v13 = (char *)a1;
+    v14 = (char *)a1;
     v15 = 0;
     v37 = -25 * v12;
     while ( v15 < numPlayers_199998 )
@@ -934,7 +934,7 @@ LABEL_3:
       {
         v36 = v37
             * ((uint8_t)v13[260] + (uint8_t)v13[268])
-            / ((uint8_t)(int8_t)a1->indConsAliens + (uint8_t)(int8_t)a1->indConsPrisoners + (uint8_t)(int8_t)a1->foodConsAliens + (uint8_t)(int8_t)a1->foodConsPrisoners);
+            / ((uint8_t)a1->indConsAliens + (uint8_t)a1->indConsPrisoners + (uint8_t)a1->foodConsAliens + (uint8_t)a1->foodConsPrisoners);
         *((_WORD *)v14 + 100) += v36;
       }
       ++v13;
@@ -972,7 +972,7 @@ LABEL_3:
       j -= 2;
     }
     while ( !v28[v21] );
-    v35 = (int16_t)sub_E0C1D(((char *)a1), v21);
+    v35 = (int16_t)sub_E0C1D((char *)a1, v21);
     if ( v35 <= v43 )
     {
       v30 = 0;
@@ -1019,7 +1019,7 @@ LABEL_70:
     if ( a1->buildQueue[0] == -3 )
     {
       v36 = (int16_t)a1->netIndustry;
-      v23 += 40 * (v36 - (uint8_t)(int8_t)a1->industryConsumption) / v43;
+      v23 += 40 * (v36 - (uint8_t)a1->industryConsumption) / v43;
     }
     if ( v21 == a1->owner || !v29[v21] )
     {
@@ -1072,24 +1072,24 @@ void RecalculateColony_E1D59(type_colony *a1)
 
   memset(((char *)a1) + 239, 0, 4);
   a1->foodPerFarmer = GetFoodPerFarmer_DE03E(a1, a1->owner, NULL);
-  UpdateColonyClimate_E1CED(((char *)a1));
+  UpdateColonyClimate_E1CED((char *)a1);
   v2 = GetIndustryPerWorker_DEC95(a1, a1->owner, NULL);
   v3 = a1->owner;
   a1->industryPerWorker = v2;
   a1->researchPerScientist = GetResearchPerScientist_DFDC6(a1, v3, NULL);
-  sub_DDB25(((char *)a1), 0);
+  sub_DDB25((char *)a1, 0);
   CalcIndustryConsumption_DF546(a1);
   CalcIndustry_DEE1B(a1, NULL);
   CalcFood_DE664(a1, NULL);
   sub_DEB4B((uint8_t *)((char *)a1));
   ReplicateFood_DF66F(a1);
-  v4 = (uint8_t)(int8_t)a1->industryConsumption;
+  v4 = (uint8_t)a1->industryConsumption;
   if ( v4 >= (int16_t)a1->netIndustry )
     v4 = a1->netIndustry;
   a1->industryConsumed = v4;
   CalcResearch_DFF74(a1, NULL);
-  sub_E08F6(((char *)a1));
-  sub_E03F1(((char *)a1), 0);
+  sub_E08F6((char *)a1);
+  sub_E03F1((char *)a1, 0);
   sub_E094F((int)((char *)a1));
 }
 
@@ -1186,7 +1186,7 @@ int sub_E1EF4(type_player *a1)
 {
   int v2; // eax
 
-  v2 = GetResearchFieldCost_E1E96(((int)(intptr_t)a1), a1->researchTopic);
+  v2 = GetResearchFieldCost_E1E96((int)(intptr_t)a1, a1->researchTopic);
   return sub_E1EC6(a1->researchProduced + a1->researchProgress, a1->researchProduced, v2);
 }
 
@@ -1206,7 +1206,7 @@ int sub_E1F24(type_player *a1)
   if ( a1->researchTopics[v2] == 3 )
     return 0;
   v4 = a1->researchProduced;
-  v5 = GetResearchFieldCost_E1E96(((int)(intptr_t)a1), v2);
+  v5 = GetResearchFieldCost_E1E96((int)(intptr_t)a1, v2);
   v8 = v5;
   v6 = a1->researchProgress;
   if ( !v4 && v6 <= v5 )
@@ -1390,7 +1390,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   {
     int16_t f8 = *(int8_t *)Hook150_Eseg(0x23CEF8);
 
-    v12 = v41 + v40 + (int16_t)((v9 + 5 - f8) * *(int8_t *)Hook150_Eseg(0x23CEF9) + f8)
+    v12 = v41 + v40 + ((v9 + 5 - f8) * *(int8_t *)Hook150_Eseg(0x23CEF9) + f8)
         + v39 * *(int8_t *)Hook150_Eseg(0x23CEFA) + 3 * v10 + v44;
   }
   else
@@ -1417,7 +1417,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       if ( v39 == 1 )
         v15 = sprintf(v13, dword_1AA288, 2);
       else
-        v15 = sprintf(v13, dword_1AA260, Hook150_Mul8(2 * v39, (int)((uint32_t)(2 * v39) >> 1), 0x23CEFA), v39);   /* 1.50 E22B2 */
+        v15 = sprintf(v13, dword_1AA260, Hook150_Mul8(2 * v39, (uint32_t)(2 * v39) >> 1, 0x23CEFA), v39);   /* 1.50 E22B2 */
       v13 += v15;
     }
     if ( v10 )
@@ -1451,7 +1451,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   v18 = 0;
   while ( numShips_199994 > v37 )
   {
-    v19 = ((uint8_t*)&ships_197F9C[v18]);
+    v19 = (uint8_t*)&ships_197F9C[v18];
     if ( ships_197F9C[v18].owner == (_WORD)v49 && (char)v19[100] <= 2 && !v19[128] )
     {
       if ( v19[17] )
@@ -1642,7 +1642,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
   v2 = 0;
   v29 = 0;
   v24 = 0;
-  v22 = (a1 - players_197F98);
+  v22 = a1 - players_197F98;
   v27 = 0;
   v3 = &colonies_192B18[numColonies_199996];
   while ( v3 > colonies_192B18 )
@@ -1650,14 +1650,14 @@ void RecalcPlayerTotals_E2710(type_player *a1)
     --v3;
     if ( v3->owner == v22 && !v3->isOutpost )
     {
-      v19 += (uint8_t)(int8_t)v3->population;
+      v19 += (uint8_t)v3->population;
       v4 = v3->totalFood;
       v20 += v4;
       if ( ((stars_19306C[planets_1930D4[v3->planet].star].blockaded >> v3->owner)
           & 1) == 0 )
       {
         v24 += v4;
-        v27 += (uint8_t)(int8_t)v3->foodConsumption;
+        v27 += (uint8_t)v3->foodConsumption;
       }
       v28 += v3->netIndustry;
       if ( !IsColonyResearchBlocked_23DFE((int)(v3 - colonies_192B18)) )
@@ -1706,7 +1706,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
             else
               v29 += v16;
           }
-          v23 = (a1 - players_197F98);
+          v23 = a1 - players_197F98;
           if ( *(_WORD *)((uint8_t*)players_197F98 + v21 + 2 * v23 + 1599) )
             *(_DWORD *)((uint8_t*)a1 + 3704) += CalcTribute_E1FC7(v23, v12);
         }
@@ -1729,7 +1729,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
         if ( v17 > 0x7FFF )
           LOWORD(v17) = 0x7FFF;
         a1->bcProduced = v17;
-        CalcPlayerExpenses_E2000(((int)(intptr_t)a1), 0);
+        CalcPlayerExpenses_E2000((int)(intptr_t)a1, 0);
         a1->surplusBc = v17 - *(_WORD *)((uint8_t*)a1 + 180);
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
       }
@@ -1870,7 +1870,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
   while ( v12 > colonies_192B18 )
   {
     --v12;
-    if ( v12->owner >= 0 && (uint8_t)(int8_t)v12->population >= 5u )
+    if ( v12->owner >= 0 && (uint8_t)v12->population >= 5u )
       ++*(_WORD *)(3753 * v12->owner + (uint8_t*)players_197F98 + 1548);
   }
   result = (_BYTE *)&ships_197F9C[numShips_199994];
@@ -2577,7 +2577,7 @@ LABEL_99:
   LOWORD(v50) = *(_WORD *)(v41 + 277);
   if ( *(int16_t *)(v41 + 277) <= -100 )
   {
-    v9 = (uint8_t*)ships_197F9C + 129 * (int16_t)-(int16_t)(*(_WORD *)(v41 + 277) + 100);
+    v9 = (uint8_t*)ships_197F9C + 129 * (int16_t)-(*(_WORD *)(v41 + 277) + 100);
     if ( *(_BYTE *)(v9 + 100) == 4 )
     {
       LOBYTE(v51) = 1;
@@ -2592,7 +2592,7 @@ LABEL_99:
   if ( *(int16_t *)(v41 + 277) > 0 && *(int16_t *)(v41 + 277) < 49 )
   {
     v10 = *(int16_t *)(v41 + 277);
-    a2 = (int16_t)v10;
+    a2 = v10;
     sub_13FD9((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361, v10);
     if ( !g_orion150 )   /* 1.50 E392E: nop */
       v2->bc += buildingTypes_17EB3D[v10].unknown12;
@@ -2601,7 +2601,7 @@ LABEL_99:
     v11 = 361 * (int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
     if ( !colonies_192B18[(int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361)].isOutpost )
-      RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
+      RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), v10);
     RecalcPlayerTotals_E2710(&players_197F98[*v12]);
     v13 = CanColonyBuild_E11BC((type_colony *)v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
@@ -2791,7 +2791,7 @@ LABEL_95:
     }
     goto LABEL_95;
   }
-  v15 = (129 * (int16_t)-(int16_t)(*(_WORD *)(v41 + 277) + 100) + (uint8_t*)ships_197F9C);
+  v15 = 129 * (int16_t)-(*(_WORD *)(v41 + 277) + 100) + (uint8_t*)ships_197F9C;
   v16 = v15[100];
   v60 = v15;
   if ( v16 >= 4u )
@@ -2818,7 +2818,7 @@ LABEL_95:
           qmemcpy((void *)(v19 + (uint8_t*)ships_197F9C), v60, 0x63u);
           a2 = v40;
           ships_197F9C[v18].status = 6;
-          *(_WORD *)(v41 + 277) = -(int16_t)(v18 + 100);
+          *(_WORD *)(v41 + 277) = -(v18 + 100);
           goto LABEL_42;
         }
       }

@@ -69,7 +69,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
     v19 += v7;
   }
   v8 = &ships_197F9C[(int16_t)v16];
-  v17 += (uint16_t)word_17D172[4 * v8->crewLevel];
+  v17 += word_17D172[4 * v8->crewLevel];
   v18 = word_17D172[4 * v8->crewLevel] / 2 + (int16_t)v18;
   v19 += (uint16_t)word_17D170[4 * v8->crewLevel];
   if ( v8->owner < 8 )
@@ -551,7 +551,7 @@ void CreateAntaranRaider_55161( int16_t a1)
   v9->pictureIndex = 0;
   v9->unknown58 = v12;
   v9->retreat = 0;
-  CalcDesignCombatStats_36470(((int)(intptr_t)v9));
+  CalcDesignCombatStats_36470((int)(intptr_t)v9);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x55B0C je epilog funkce */
 }
 
@@ -645,7 +645,7 @@ LABEL_10:
       /* wave 184: jmp 55351 - shared tail */
       v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
       v11->retreat = 0;
-      CalcDesignCombatStats_36470(((int)(intptr_t)v11));
+      CalcDesignCombatStats_36470((int)(intptr_t)v11);
       return;
     }
     v9 = v7 + ((int)(intptr_t)combatUnits_192864);
@@ -783,7 +783,7 @@ LABEL_14:
   /* wave 184: jmp 55351 - shared tail */
   v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
   v11->retreat = 0;
-  CalcDesignCombatStats_36470(((int)(intptr_t)v11));
+  CalcDesignCombatStats_36470((int)(intptr_t)v11);
   return;
 }
 
@@ -920,7 +920,7 @@ LABEL_14:
   /* wave 184: jmp 55351 - shared tail */
   v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
   v11->retreat = 0;
-  CalcDesignCombatStats_36470(((int)(intptr_t)v11));
+  CalcDesignCombatStats_36470((int)(intptr_t)v11);
   return;
 }
 
@@ -1072,7 +1072,7 @@ LABEL_11:
   v8->pictureIndex = 4;
   v8->unknown58 = v11;
   v8->retreat = 0;
-  CalcDesignCombatStats_36470(((int)(intptr_t)v8));
+  CalcDesignCombatStats_36470((int)(intptr_t)v8);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
 }
 
@@ -2675,9 +2675,9 @@ void UpgradeShipDrives_580F5()
   for ( j = 0; j < numShips_199994; ++j )
   {
     v4 = &ships_197F9C[j];
-    if ( (char)(uint8_t)v4->owner < 8 && !v4->status && v4->design.drive != v13[(char)(uint8_t)v4->owner] )
+    if ( v4->owner < 8 && !v4->status && v4->design.drive != v13[v4->owner] )
     {
-      v5 = v13[(char)(uint8_t)v4->owner];
+      v5 = v13[v4->owner];
       v6 = driveTypes_17FE70[v4->design.drive].combatSpeed[v4->design.size];
       v7 = v4->design.baseCombatSpeed;
       v4->design.drive = v5;
@@ -2807,7 +2807,7 @@ int sub_58387( int16_t a1, int a2, int a3, int a4)
   v4 = &ships_197F9C[a1];
   if ( (char)((_BYTE *)v4)[g_orion150 ? 93 : 99] <= 9 )   /* 1.50 5839B, 583A5: byte +5Dh */
   {
-    qmemcpy(v7, ((_BYTE *)v4), 0x63u);
+    qmemcpy(v7, (_BYTE *)v4, 0x63u);
     return sub_582BF(v7);   /* 05841D mov ecx, eax */
   }
   else

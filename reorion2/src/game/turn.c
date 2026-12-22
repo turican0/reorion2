@@ -53,7 +53,7 @@ _BOOL1 sub_EBAC3(int16_t a1, int16_t a2, int a3, type_star *a4)
   int v7; // esi
 
   v5 = 0;
-  if ( (a4->hasWarpFieldInterdictor & (uint8_t)~(1 << a3)) != 0 )
+  if ( (a4->hasWarpFieldInterdictor & ~(1 << a3)) != 0 )
   {
     v6 = a1 - (int16_t)a4->x;
     v7 = a2 - (int16_t)a4->y;
@@ -517,7 +517,7 @@ char sub_EC2AF(char *a1, type_army_bonus *a2)
 LABEL_7:
   if ( a2->leaderBonus > 0 )
   {
-    LOBYTE(v3) = g_orion150 ? (char)GetColonyLeader_DD9F2((type_colony *)a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
+    LOBYTE(v3) = g_orion150 ? GetColonyLeader_DD9F2((type_colony *)a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
     a2->leader = v3;
   }
   return v3;
@@ -548,7 +548,7 @@ char sub_EC2FD(int a1, int a2, type_army_bonus *a3)
         if ( (*(_BYTE *)(a1 + 38) & 8) != 0 )
         {
           v6 = g_orion150 && *Hook150_Eseg(0x23F08A) == 1   /* 1.50 0EC359: sub_1E4926 */
-             ? ((int16_t)GetLeaderLevelForPlayer_94951(v5) + 1) * 3
+             ? (GetLeaderLevelForPlayer_94951(v5) + 1) * 3
              : (15 * (int16_t)GetLeaderLevelForPlayer_94951(v5) + 16) / 2;
 LABEL_8:
           v9 = v6;
@@ -962,10 +962,10 @@ void sub_ECBF7_131(int a1, int a2)
 
   v3 = a1;
   v4 = &colonies_192B18[a1];
-  sub_DCCCC(((char *)v4));
+  sub_DCCCC((char *)v4);
   v6 = 3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98;
   v5 = v6 + 2 * a2;
-  LOWORD(v6) = (uint8_t)(int8_t)v4->population;
+  LOWORD(v6) = (uint8_t)v4->population;
   *(_WORD *)(v5 + 1791) += v6;
   if ( (int8_t)v4->buildings[9] )
     RemoveColonyBuilding_145EA(a1, 9u, v6);
@@ -993,13 +993,13 @@ void sub_ECBF7_131(int a1, int a2)
       players_197F98[a2].bc += buildingTypes_17EB3D[31].cost / 2;
     }
   }
-  v11 = (unsigned int)&((char *)v4)[4 * (uint8_t)(int8_t)v4->population + 12];
+  v11 = (unsigned int)&((char *)v4)[4 * (uint8_t)v4->population + 12];
   while ( 1 )
   {
     if ( v11 <= (unsigned int)(((char *)v4) + 12) )
     {
-      UpdateColonyClimate_E1CED(((char *)v4));
-      UpdateColonyRaces_EC97C(((char *)v4));
+      UpdateColonyClimate_E1CED((char *)v4);
+      UpdateColonyRaces_EC97C((char *)v4);
       ClearBuildQueue_B20A1(a1);
       v14 = 17 * v4->planet;
       v4->buildProgress = 0;
@@ -1400,11 +1400,11 @@ void sub_ED713(type_colony *a1, type_ground_army *a2)
   if ( g_orion150 )   /* 1.50 ED77D..ED790: sub_EC15C before sub_EC2AF */
   {
     sub_EC15C(a1->owner, &a2->bonus, 1);
-    sub_EC2AF(((char *)a1), &a2->bonus);
+    sub_EC2AF((char *)a1, &a2->bonus);
   }
   else
   {
-    sub_EC2AF(((char *)a1), &a2->bonus);
+    sub_EC2AF((char *)a1, &a2->bonus);
     sub_EC15C(a1->owner, &a2->bonus, 1);
   }
   sub_EC3CE(a2, &a2->bonus, 0);
@@ -1705,7 +1705,7 @@ LABEL_15:
             v14 = 1;
             v16 = v7;
           }
-          v4 = ((char *)v5);
+          v4 = (char *)v5;
           v18 = v6;
 LABEL_14:
           if ( v6 <= 0 )
@@ -1824,7 +1824,7 @@ LABEL_6:
 //----- (000EDDD8) --------------------------------------------------------
 int GetShipScrapValue_EDDD8(type_ship *a1)
 {
-  if ( IsShipScrappable_EDD73(((int)(intptr_t)a1)) )
+  if ( IsShipScrappable_EDD73((int)(intptr_t)a1) )
     return (int16_t)a1->design.cost / 4;
   else
     return 0;

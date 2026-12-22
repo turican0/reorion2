@@ -76,7 +76,7 @@ int SetBit_127712(uint8_t *a1, unsigned int a2)
 //----- (0012772A) --------------------------------------------------------
 int ClearBit_12772A(uint8_t *a1, unsigned int a2)
 {
-  a1[a2 >> 3] &= ~(uint8_t)(1 << (a2 & 7));
+  a1[a2 >> 3] &= ~(1 << (a2 & 7));
   return (int)(intptr_t)a1;   /* eax kept the address */
 }
 

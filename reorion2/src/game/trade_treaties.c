@@ -56,8 +56,8 @@ void sub_1014A4(type_player *a1)
   unsigned int v33; // [esp+54h] [ebp-8h]
   int16_t v34; // [esp+58h] [ebp-4h] BYREF
 
-  v18 = ((int)(intptr_t)a1);   /* wave 181: v18 saved by the prologue (push eax) */
-  v27 = (a1 - players_197F98);
+  v18 = (int)(intptr_t)a1;   /* wave 181: v18 saved by the prologue (push eax) */
+  v27 = a1 - players_197F98;
   v30 = sub_1026CF(v27, v27);
   v24 = sub_101483(v30);
   v29 = numPlayers_199998;
@@ -267,7 +267,7 @@ void sub_10192B()
   v0 = numPlayers_199998;
   while ( v0 > 0 )
   {
-    v1 = ((uint8_t*)players_197F98 + 3753 * --v0);
+    v1 = (uint8_t*)players_197F98 + 3753 * --v0;
     if ( !v1[36] )
     {
       v5[v6++] = v0;
@@ -567,9 +567,9 @@ char *sub_101E77()
     while ( v1 > 0 )
     {
       if ( v0->tradeTreaties[--v1] )
-        sub_101D53(((unsigned int)(intptr_t)v0), v1);
+        sub_101D53((unsigned int)(intptr_t)v0, v1);
       if ( v0->researchTreaties[v1] )
-        sub_101DE5(((unsigned int)(intptr_t)v0), v1);
+        sub_101DE5((unsigned int)(intptr_t)v0, v1);
     }
   }
   return sub_101A42();
@@ -586,17 +586,17 @@ void StartTradeTreaty_101EE3(type_player *a1, int16_t a2)
   uint16_t v7; // [esp+0h] [ebp-8h]
   int16_t v8; // [esp+4h] [ebp-4h]
 
-  v3 = CalcTradeTreatyBase_101B3C(((int)(intptr_t)a1), a2);
-  v8 = (a1 - players_197F98);
+  v3 = CalcTradeTreatyBase_101B3C((int)(intptr_t)a1, a2);
+  v8 = a1 - players_197F98;
   a1->tradeTreaties[a2] = 1;
   v7 = -v3;
   v4 = &players_197F98[a2];
   *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1444) = -(int16_t)v3;
-  v5 = CalcTradeTreatyIncome_101BA4(((int)(intptr_t)a1), a2);   /* wave 184: result was dropped */
+  v5 = CalcTradeTreatyIncome_101BA4((int)(intptr_t)a1, a2);   /* wave 184: result was dropped */
   *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1460) = v5;
   v4->tradeTreaties[(int16_t)v8] = 1;
   *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1444) = v7;
-  v6 = CalcTradeTreatyIncome_101BA4(((int)(intptr_t)v4), v8);   /* wave 184: result was dropped */
+  v6 = CalcTradeTreatyIncome_101BA4((int)(intptr_t)v4, v8);   /* wave 184: result was dropped */
   *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1460) = v6;
   RecalcPlayerTotals_E2710(a1);
   RecalcPlayerTotals_E2710(v4);
@@ -623,7 +623,7 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
   if ( (int16_t)a2 < (int16_t)v4 )
     v4 = a2;
   LOWORD(v4) = (int16_t)v4 / 2;
-  v10 = (a1 - players_197F98);
+  v10 = a1 - players_197F98;
   v5 = v4;
   v6 = players_197F98;
   v7 = -v5;
@@ -631,7 +631,7 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
   v8 = v3;
   v9 = ((int)(intptr_t)v6) + 3753 * v3;
   *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1478) = v7;
-  *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5(((int)(intptr_t)a1), v8);
+  *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5((int)(intptr_t)a1, v8);
   *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
   *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, (int16_t)v10);
@@ -722,7 +722,7 @@ int sub_10208A()
   {
     v4 = &ships_197F9C[i];
     if ( (char)v4->status <= 1 )
-      v20[(char)(uint8_t)v4->owner] += 10 * (1 << (v4->design.size + 1));
+      v20[v4->owner] += 10 * (1 << (v4->design.size + 1));
   }
   for ( j = 0; j < numPlayers_199998; ++j )
   {
@@ -759,7 +759,7 @@ int sub_10208A()
       v24 = 0;
       do
       {
-        v11 = (3753 * m + (uint8_t*)players_197F98 + (int16_t)v24);
+        v11 = 3753 * m + (uint8_t*)players_197F98 + (int16_t)v24;
         v22 = v11[2971];
         v12 = v22 * (uint16_t)word_17D638;
         v22 = (uint16_t)v23;
@@ -781,7 +781,7 @@ int sub_10208A()
       while ( (int16_t)v24 < 350 );
     }
     v22 = 3753 * m;
-    v16 = ((uint16_t)word_17D636 + v22 + (uint8_t*)players_197F98);
+    v16 = (uint16_t)word_17D636 + v22 + (uint8_t*)players_197F98;
     v16[2971] = v20[m + 700];
     v16[3321] = v20[m + 350];
     v16[2621] = v19[m];
@@ -1020,7 +1020,7 @@ void sub_1027B5( int16_t a1, int16_t a2, uint8_t a3)
   uint8_t *v1;
 
   v1 = a2 + 3753 * a1 + (uint8_t*)players_197F98;
-  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a3 << 6);   /* wave 184: 1027D7 jmp 1027AC */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (a3 << 6);   /* wave 184: 1027D7 jmp 1027AC */
 }
 
 
@@ -1042,7 +1042,7 @@ void sub_10280D( int16_t a1, uint8_t a2)
   uint8_t *v1; // eax
 
   v1 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + a1;
-  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a2 << 6);   /* wave 184: 10283B jmp 102804 */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (a2 << 6);   /* wave 184: 10283B jmp 102804 */
 }
 
 
@@ -1064,7 +1064,7 @@ void sub_102872(uint8_t a1)
   uint8_t *v1; // eax
 
   v1 = (uint8_t *)&players_197F98[currentPlayer_19999C] + currentPlayer_19999C;
-  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a1 << 6);   /* wave 184: 1028A0 jmp 102868 */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (a1 << 6);   /* wave 184: 1028A0 jmp 102868 */
 }
 
 

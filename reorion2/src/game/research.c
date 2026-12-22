@@ -29,7 +29,7 @@ void sub_10CC4D(int16_t *a1)
   int16_t *v2; // ecx
   _BYTE v3[16]; // [esp+0h] [ebp-10h] BYREF
 
-  sub_10CFD7(((int)(intptr_t)dword_1AD39C));
+  sub_10CFD7((int)(intptr_t)dword_1AD39C);
   v2 = (int16_t *)(intptr_t)(uint32_t)dword_1AD39C->unknown24;
   AddPictureToBitmap_12F7E6(1, 1, a1, v2);
   if ( word_1AD492 > 1 )
@@ -58,7 +58,7 @@ void sub_10CCC5(int a1)
     if ( v2 + v1 > 63 )
     {
       LOWORD(v1) = 63 - v2;
-      word_1AD492 = (uint16_t)dword_1AD39C->unknown12 - (63 - v2);
+      word_1AD492 = dword_1AD39C->unknown12 - (63 - v2);
     }
     v3 = dword_1AD39C;
     v4 = v1;
@@ -439,7 +439,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   MarkBlock_1112EC(mainPool_192ED4, a2);
   ClearFields_11C2F0();
   for ( v24 = 0; (uint16_t)v24 < (uint16_t)v15; ++v24 )
-    sprintf(&v5[64 * (uint16_t)v24], "TANM_%03hi.LBX", (int16_t)(a3[(uint16_t)v24] & 0x1FF));
+    sprintf(&v5[64 * (uint16_t)v24], "TANM_%03hi.LBX", a3[(uint16_t)v24] & 0x1FF);
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   v19 = (int)(intptr_t)LbxReloadNext_126B42((int)(intptr_t)aScienceLbx, 0, mainPool_192ED4);
   dword_1AD598 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 917);
@@ -804,26 +804,26 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   v63 = curPlayerPtr_192BD8->researchTopic;
   v58 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3136);
   dword_192BC8 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
-  ServiceAudioTick_FE8BE(dword_192BC8, 1404, ((int)(intptr_t)v10), a4);
+  ServiceAudioTick_FE8BE(dword_192BC8, 1404, (int)(intptr_t)v10, a4);
   if ( v64 == 1 )
   {
     word_1AD6B4 = 80;
     word_1AD6B6 = 0;
     byte_1AD6BB = -17;
-    v12 = ((int)(intptr_t)mainPool_192ED4);
+    v12 = (int)(intptr_t)mainPool_192ED4;
     qmemcpy(&unk_1AD5A4, &unk_18426F, 0x28u);
     v46 = LbxReloadNext_126B42(aTechselLbx, 14, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v46, 15, v12, (int16_t *)byte_1AD5CC);
     v47a[0] = LbxReloadNext_126B42(aTechselLbx, 15, mainPool_192ED4);
     v47a[1] = LbxReloadNext_126B42(aTechselLbx, 16, mainPool_192ED4);
     v13 = LbxReloadNext_126B42(aTechselLbx, 17, mainPool_192ED4);
-    v14 = ((int)(intptr_t)mainPool_192ED4);
+    v14 = (int)(intptr_t)mainPool_192ED4;
     v47a[2] = v13;
     v47a[3] = LbxReloadNext_126B42(aTechselLbx, 18, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v47a[3], 19, v14, (int16_t *)byte_1AD5CC);
     v47a[4] = LbxReloadNext_126B42(aTechselLbx, 19, mainPool_192ED4);
     v47a[5] = LbxReloadNext_126B42(aTechselLbx, 20, mainPool_192ED4);
-    v15 = ((int)(intptr_t)mainPool_192ED4);
+    v15 = (int)(intptr_t)mainPool_192ED4;
     v47a[6] = LbxReloadNext_126B42(aTechselLbx, 21, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v47a[6], 22, v15, (int16_t *)byte_1AD5CC);
     v16 = LbxReloadNext_126B42(aTechselLbx, 22, mainPool_192ED4);
@@ -834,19 +834,19 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     word_1AD6B4 = 161;
     word_1AD6B6 = 0;
     byte_1AD6BB = -1;
-    v18 = ((int)(intptr_t)mainPool_192ED4);
+    v18 = (int)(intptr_t)mainPool_192ED4;
     qmemcpy(&unk_1AD5A4, &unk_184247, 0x28u);
     v46 = LbxReloadNext_126B42(aTechselLbx, 0, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v46, 1, v18, (int16_t *)byte_1AD5CC);
     v47a[0] = LbxReloadNext_126B42(aTechselLbx, 1, mainPool_192ED4);
     v19 = LbxReloadNext_126B42(aTechselLbx, 2, mainPool_192ED4);
-    v20 = ((int)(intptr_t)mainPool_192ED4);
+    v20 = (int)(intptr_t)mainPool_192ED4;
     v47a[1] = v19;
     v47a[2] = LbxReloadNext_126B42(aTechselLbx, 3, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v47a[2], 4, v20, (int16_t *)byte_1AD5CC);
     v47a[3] = LbxReloadNext_126B42(aTechselLbx, 4, mainPool_192ED4);
     v21 = LbxReloadNext_126B42(aTechselLbx, 5, mainPool_192ED4);
-    v22 = ((int)(intptr_t)mainPool_192ED4);
+    v22 = (int)(intptr_t)mainPool_192ED4;
     v47a[4] = v21;
     v47a[5] = LbxReloadNext_126B42(aTechselLbx, 6, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v47a[5], 6, v22, (int16_t *)byte_1AD5CC);
@@ -854,7 +854,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     v16 = LbxReloadNext_126B42(aTechselLbx, 8, mainPool_192ED4);
     v17 = 13;
   }
-  v23 = ((int)(intptr_t)mainPool_192ED4);
+  v23 = (int)(intptr_t)mainPool_192ED4;
   v47a[7] = v16;
   v55 = LbxReloadNext_126B42(aTechselLbx, v17, mainPool_192ED4);
   ServiceAudioTick_FE8BE((int)v55, v17, v23, (int16_t *)byte_1AD5CC);
@@ -864,7 +864,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
     v24 = (int)AddButtonField_1151B0(word_1AD6B4 + 189, word_1AD6B6 + 452, (int)&unk_17A3A4, v55, byte_17A3A2, 40);
     curPlayerPtr_192BD8->researchTopic = 0;
     sub_10EFC3(v58);
-    v61 = DrawResearchStatus_10F089((int)v58, (int32_t)curPlayerPtr_192BD8->researchProgress);   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
+    v61 = DrawResearchStatus_10F089((int)v58, curPlayerPtr_192BD8->researchProgress);   /* vlna 144: asm edx = [dword_18ABD8+1EBh] */
     /* vlna 144: navratovou hodnotu ted bere primo volani vyse */
     curPlayerPtr_192BD8->researchTopic = v63;
   }
@@ -919,7 +919,7 @@ LABEL_63:
   if ( !v64 )
   {
     OpenFileAnimation_12C607((int)v45, 0, 639, 479);
-    v32 = ((int)(intptr_t)mainPool_192ED4);
+    v32 = (int)(intptr_t)mainPool_192ED4;
     HIDWORD(v30) = 0;
     v57 = LbxReloadNext_126B42(aScienceLbx_0, 0, mainPool_192ED4);
   }
@@ -1072,7 +1072,7 @@ LABEL_53:
       }
       while ( (_WORD)v37 );
       LODWORD(v30) = dword_1AD69C;
-      v35 = ((int)(intptr_t)curPlayerPtr_192BD8);
+      v35 = (int)(intptr_t)curPlayerPtr_192BD8;
       curPlayerPtr_192BD8->researchTopic = *(_BYTE *)(dword_1AD69C + 81);
       LOBYTE(v30) = *(_BYTE *)((uint32_t)v30 + 2 * *(uint16_t *)((uint32_t)v30 + 7) + 382);   /* wave 182: eax only */
       HIDWORD(v30) = v24;
@@ -1157,7 +1157,7 @@ int sub_10E563(int result, int a2)
       v6 = *(_WORD *)(v2 + 364) - 5;
       v5 = (uint8_t)byte_1AD6BB;
       v3 = (int16_t)(*(_WORD *)(v2 + 364) - 9);
-      DrawLine_134D2D(v3, (int16_t)(*(_WORD *)(v2 + 366) - 3), v3, v4, (uint8_t)byte_1AD6BB);
+      DrawLine_134D2D(v3, (int16_t)(*(_WORD *)(v2 + 366) - 3), v3, v4, byte_1AD6BB);
       DrawLine_134D2D(v3, v4, v9, v4, v5);
       DrawLine_134D2D(v6, (int16_t)(v4 - 3), v9, v4, v5);
       DrawLine_134D2D(v6, (int16_t)(v4 + 3), v9, v4, v5);
@@ -1251,7 +1251,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   if ( v58 == 1 )
   {
     v9 = LbxReloadNext_126B42(aTechselLbx, 23, mainPool_192ED4);
-    v10 = ((int)(intptr_t)mainPool_192ED4);
+    v10 = (int)(intptr_t)mainPool_192ED4;
     v42 = v9;
     v43 = LbxReloadNext_126B42(aTechselLbx, 24, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v43, 25, v10, a4);
@@ -1261,14 +1261,14 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   else
   {
     v13 = LbxReloadNext_126B42(aTechselLbx, 9, mainPool_192ED4);
-    v14 = ((int)(intptr_t)mainPool_192ED4);
+    v14 = (int)(intptr_t)mainPool_192ED4;
     v42 = v13;
     v43 = LbxReloadNext_126B42(aTechselLbx, 10, mainPool_192ED4);
     ServiceAudioTick_FE8BE((int)v43, 11, v14, a4);
     v11 = LbxReloadNext_126B42(aTechselLbx, 11, mainPool_192ED4);
     v12 = 12;
   }
-  v15 = ((int)(intptr_t)mainPool_192ED4);
+  v15 = (int)(intptr_t)mainPool_192ED4;
   v44 = v11;
   v45 = LbxReloadNext_126B42(aTechselLbx, v12, mainPool_192ED4);
   ServiceAudioTick_FE8BE((int)v45, v12, v15, a4);
@@ -1360,7 +1360,7 @@ LABEL_12:
       else
       {
         v30 = -v34;
-        if ( (int16_t)-(int16_t)v34 >= (int16_t)v53 && (int16_t)v30 <= (int16_t)v56 )
+        if ( (int16_t)-v34 >= (int16_t)v53 && (int16_t)v30 <= (int16_t)v56 )
         {
           v34 = sub_10A659((int)&word_184297);
           dword_1AD694 = v34;
@@ -1522,7 +1522,7 @@ int sub_10EE6F(int result)
     v2 = *(uint16_t *)(v1 + 7);
     if ( v2 < *(uint8_t *)(v1 + 107) )
       PrintShrinkToFit_102F10(*(_WORD *)(v1 + 364), *(_WORD *)(v1 + 2 * v2 + 366), v1 + 108 + (v2 << 6), 208);
-    return DrawFrame_1297C3(*(_WORD *)v1 - 2, *(_WORD *)(v1 + 2) + 18, 218, 82, 1, (uint8_t)byte_1AD6BB);
+    return DrawFrame_1297C3(*(_WORD *)v1 - 2, *(_WORD *)(v1 + 2) + 18, 218, 82, 1, byte_1AD6BB);
   }
   return result;
 }
@@ -1729,7 +1729,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
       }
       v15 = v31;
       *(_WORD *)(v21 + 81) = v31;
-      v16 = GetResearchFieldCost_E1E96(((int)(intptr_t)curPlayerPtr_192BD8), v15) - v20;
+      v16 = GetResearchFieldCost_E1E96((int)(intptr_t)curPlayerPtr_192BD8, v15) - v20;
       *(_DWORD *)(v21 + 83) = v16;
       if ( v16 < 0 )
         *(_DWORD *)(v21 + 83) = 0;
@@ -1956,7 +1956,7 @@ void DrawResearchCost_10F62F(int a1, int a2)
 char *GetResearchFieldName_10F772( int16_t a1)
 {
   if ( a1 < 75 )
-    return ((char *)(intptr_t)techFields_17D904[a1].name);
+    return (char *)(intptr_t)techFields_17D904[a1].name;
   strcpy(byte_17D640, (char *)dword_199170);
   return byte_17D640;
 }

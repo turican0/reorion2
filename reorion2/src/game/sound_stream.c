@@ -332,7 +332,7 @@ void sub_149F20()
       static unsigned n = 0;
       if ( ++n <= 6 || (n % 5000) == 0 )
       {
-        PortDebug_Checkpoint("149F20.n", (int)n);
+        PortDebug_Checkpoint("149F20.n", n);
         PortDebug_Checkpoint("149F20.pending_16", v1);
         PortDebug_Checkpoint("149F20.lowWater_100", *(_DWORD *)(uintptr_t)(i + 100));
         PortDebug_Checkpoint("149F20.starved_68", *(_DWORD *)(uintptr_t)(i + 68));
@@ -346,7 +346,7 @@ void sub_149F20()
       // Asm: `call AilSampleBufferReady_141A76 / mov edi, eax / mov ebp, eax / cmp edi, 1 /
       // ja`. Bez toho testovala audio "pumpa" neinicializovanou promennou a
       // dalsi audio davky se nikdy nezafrontily -> hra cekala a video stalo.
-      v2 = (unsigned int)AilSampleBufferReady_141A76((_DWORD *)(uintptr_t)*(_DWORD *)(i + 56));
+      v2 = AilSampleBufferReady_141A76((_DWORD *)(uintptr_t)*(_DWORD *)(i + 56));
       v3 = v2;
       if ( v2 <= 1 )
       {
@@ -460,7 +460,7 @@ int sub_14A090(int a1, int a2, int a3, int a4, _DWORD *a5)
       if ( (++n % 200000) == 1 )
       {
         PortDebug_Checkpoint("14A090.played", dword_1C3C38(a5[v6 + 257]));
-        PortDebug_Checkpoint("14A090.threshold", (int)(*(_DWORD *)(uintptr_t)(a5[a5[264] + 257] + 32) >> 7));
+        PortDebug_Checkpoint("14A090.threshold", *(_DWORD *)(uintptr_t)(a5[a5[264] + 257] + 32) >> 7);
         PortDebug_Checkpoint("14A090.startStamp_27", *(int *)(uintptr_t)(a5[v6 + 257] + 108));
       }
     }
@@ -857,7 +857,7 @@ void sub_14AA40(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   // at 1:1:1 (dosbox DUMPREGS repeat=always on 0x38B320/0x36EA40/0x349814
   // gives 784/784/784 with 864 blits); if the port's ratios differ, the
   // cinematic is decoded but never reaches the screen.
-  { static unsigned n = 0; if ((++n % 100) == 1) PortDebug_Checkpoint("rate.COPY_14AA40", (int)n); }
+  { static unsigned n = 0; if ((++n % 100) == 1) PortDebug_Checkpoint("rate.COPY_14AA40", n); }
 
   int v7; // eax
   int v8; // ebp
@@ -1170,7 +1170,7 @@ void sub_14AC60(int a1, int a2, int a3, int a4, int a5, int a6)
               v24[8] = v26;
               if ( v35 <= (unsigned int)sub_10000 )
               {
-                v30 = (unsigned int)sub_10000 - v35;
+                v30 = sub_10000 - v35;
                 if ( (unsigned int)sub_10000 - v35 > *(_DWORD *)(a6 + 4) )
                   v30 = *(_DWORD *)(a6 + 4);
                 *v27 = v30 >> 2;
@@ -1446,12 +1446,12 @@ char sub_14B5B0(_DWORD *a1)
     static unsigned n = 0;
     if ( ++n <= 10 && a1[264] != -1 )
     {
-      PortDebug_Checkpoint("14B5B0.n", (int)n);
+      PortDebug_Checkpoint("14B5B0.n", n);
       PortDebug_Checkpoint("14B5B0.ready_265", a1[265]);
       PortDebug_Checkpoint("14B5B0.gate_256", a1[256]);
       PortDebug_Checkpoint("14B5B0.starved_68", *(_DWORD *)(uintptr_t)(a1[a1[264] + 257] + 68));
       PortDebug_Checkpoint("14B5B0.played", dword_1C3C38(a1[a1[264] + 257]));
-      PortDebug_Checkpoint("14B5B0.threshold", (int)(*(_DWORD *)(uintptr_t)(a1[a1[264] + 257] + 36) >> 7));
+      PortDebug_Checkpoint("14B5B0.threshold", *(_DWORD *)(uintptr_t)(a1[a1[264] + 257] + 36) >> 7);
     }
   }
   v2 = a1[264];
@@ -1514,7 +1514,7 @@ _DWORD *sub_14B620(_DWORD *result)
     ++n;
     if ( n <= 8 || (n % 200) == 0 )
     {
-      PortDebug_Checkpoint("14B620.n", (int)n);
+      PortDebug_Checkpoint("14B620.n", n);
       PortDebug_Checkpoint("14B620.audioTrack_264", result[264]);
       PortDebug_Checkpoint("14B620.mute_266", result[266]);
       PortDebug_Checkpoint("14B620.flags_225", result[225]);
@@ -1568,7 +1568,7 @@ LABEL_10:
       ++n;
       if ( n <= 8 || (n % 100) == 0 )
       {
-        PortDebug_Checkpoint("14B620.chunk.n", (int)n);
+        PortDebug_Checkpoint("14B620.chunk.n", n);
         PortDebug_CheckpointPtr("14B620.chunk.ptr_v6", (void *)v6);
         PortDebug_Checkpoint("14B620.chunk.len_v7", v7);
         PortDebug_Checkpoint("14B620.chunk.flagByte75", (signed char)v5[75]);
@@ -1600,7 +1600,7 @@ LABEL_10:
           // Prubezne, at je videt, jestli se audio dodava porad, nebo prestane.
           if ( n <= 6 || (n % 25) == 0 )
           {
-            PortDebug_Checkpoint("14B620.feed.n", (int)n);
+            PortDebug_Checkpoint("14B620.feed.n", n);
             PortDebug_Checkpoint("14B620.feed.bytes", v30);
             // Original ma tady 0xD0002B11: dolni slovo = 11025 Hz, horni
             // bajt = priznaky (nejvyssi bit = KOMPRIMOVANO). Zaporna hodnota
@@ -1660,10 +1660,10 @@ LABEL_10:
         {
           unsigned int firstPart = ( (unsigned int)(v19 + v30) > v21 )
                                      ? (v21 - v19)
-                                     : (unsigned int)v30;
-          PortSound_FeedStream((const void *)(uintptr_t)v19, (int)firstPart);
+                                     : v30;
+          PortSound_FeedStream((const void *)(uintptr_t)v19, firstPart);
           if ( (unsigned int)v30 > firstPart )
-            PortSound_FeedStream((const void *)(uintptr_t)*v10, (int)((unsigned int)v30 - firstPart));
+            PortSound_FeedStream((const void *)(uintptr_t)*v10, v30 - firstPart);
         }
         v22 = 0x2000;
         for ( i = 0; i < 7u; ++i )
@@ -2015,7 +2015,7 @@ _DWORD *sub_14BC40(unsigned int a1, int a2, _DWORD *a3)
     else
       v7 = a3;
     v66 = (unsigned int)v7;
-    v8 = (unsigned int)sub_15C965((int)v66, 0);   /* 14BC90 mov [var_2C], eax */
+    v8 = (unsigned int)sub_15C965(v66, 0);   /* 14BC90 mov [var_2C], eax */
     v63 = v8;
   }
   else

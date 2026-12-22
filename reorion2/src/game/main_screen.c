@@ -753,7 +753,7 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
   {
     a3 = v8;
     v7 = (int16_t)v7;
-    if ( (uint16_t)sub_A0FA8((int16_t *)&v16, (int16_t)v7, v8) )
+    if ( (uint16_t)sub_A0FA8((int16_t *)&v16, v7, v8) )
       byte_199F28 = 1;
   }
   if ( sub_918D5(0) )
@@ -926,7 +926,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   v5 = dword_1975CC;
   v6 = (506 - *(int16_t *)dword_1975CC) / 2 + 21;
   v7 = 0;
-  v8 = (int16_t)((400 - *(int16_t *)(dword_1975CC + 2)) / 2 + 21);
+  v8 = (400 - *(int16_t *)(dword_1975CC + 2)) / 2 + 21;
   v9 = 0;
   v10 = sub_6FB73(v6, v8);   /* 835F9 */
   while ( 1 )
@@ -1079,7 +1079,7 @@ void sub_83741( int a1)
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */
   v39 = sub_79D50(v25 + (uint8_t*)players_197F98, v6);
   v8 = 0;
-  MarkBlock_1112EC(mainPool_192ED4, ((int)(intptr_t)v6));
+  MarkBlock_1112EC(mainPool_192ED4, (int)(intptr_t)v6);
   do
   {
     v9 = GetPictureBufferSize_12DAA4(18, 18);
@@ -1493,8 +1493,8 @@ LABEL_29:
     LOWORD(v8) = v8 - v15;
     goto LABEL_30;
   }
-  LOWORD(v7) = v45 + (_WORD)v7;
-  LOWORD(v8) = v45 + (_WORD)v8;
+  LOWORD(v7) = v45 + v7;
+  LOWORD(v8) = v45 + v8;
 LABEL_30:
   v40 = ((int16_t)v8 - (int16_t)a2) / 10;
   v41 = ((int16_t)v7 - (int16_t)a1) / 10;
@@ -1955,7 +1955,7 @@ void sub_84BCE()
     word_19C15E,
     word_19C160,
     v7 + word_19C15E,
-    (int16_t)(word_19C160 + v5),
+    word_19C160 + v5,
     (int)v6,
     (uint8_t)byte_19C192);
   if ( !((uint8_t)++byte_19C193 % 3) )
@@ -3142,7 +3142,7 @@ void MainScreen_86188(char *a1)
     {
       SetPageOff_124D41();
       DrawMainScreenView_84555(a1);
-      v16 = TogglePagesWithAudio_1077D(0, ((int)(intptr_t)v14), v5, (int16_t *)a1);
+      v16 = TogglePagesWithAudio_1077D(0, (int)(intptr_t)v14, v5, (int16_t *)a1);
       LOWORD(v16) = word_19C162;
       v85 = v16;
     }
@@ -3188,7 +3188,7 @@ void MainScreen_86188(char *a1)
         v64 = &stars_19306C[v73];
         v23 = GetHString_7A990(0xDDu);
         v24 = 0;
-        sprintf(v72, v23, ((int)(intptr_t)v64));
+        sprintf(v72, v23, (int)(intptr_t)v64);
         v25 = v72;
 LABEL_74:
         ShowMessageByType_7A25F(&byte_199F28, (int)v25, v24);
@@ -3325,7 +3325,7 @@ LABEL_115:
          cseg01:00086B14  movsx eax, word_191976                ; word_199976
        The port already computed all three into v5/v37/i and then dropped
        them on the floor, passing 27 phantom arguments instead. */
-    sub_89183(word_199976, (int16_t)v85, (int16_t)v76, (int16_t *)&v74, a1);
+    sub_89183(word_199976, v85, (int16_t)v76, (int16_t *)&v74, a1);
     if ( !word_199976 )
     {
       v5 = (int)&v81;
@@ -3552,9 +3552,9 @@ LABEL_207:
           sub_6F280();
           SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
-          v57 = ScaleFromMapScale_7927F((int16_t)(word_19C15E - 21));   /* wave 182: 0x87425 */
+          v57 = ScaleFromMapScale_7927F(word_19C15E - 21);   /* wave 182: 0x87425 */
           mapOriginX_19998C += v57;
-          v58 = ScaleFromMapScale_7927F((int16_t)(word_19C160 - 21));   /* wave 182: 0x8743B */
+          v58 = ScaleFromMapScale_7927F(word_19C160 - 21);   /* wave 182: 0x8743B */
           mapOriginY_199990 += v58;
           v82 = 0;
           v59 = GetMapScaleForZoom_790A4(mapZoom_19999E);
@@ -3593,10 +3593,10 @@ LABEL_207:
           mapOriginX_19998C = 0;
           mapOriginY_199990 = 0;
         }
-        v52 = ScaleFromMapScale_7927F((int16_t)(mapMaxX_199A0C - 640));   /* wave 182: 0x87336 */
+        v52 = ScaleFromMapScale_7927F(mapMaxX_199A0C - 640);   /* wave 182: 0x87336 */
         if ( v52 < mapOriginX_19998C )
         {
-          v53 = ScaleFromMapScale_7927F((int16_t)(mapMaxX_199A0C - 640));
+          v53 = ScaleFromMapScale_7927F(mapMaxX_199A0C - 640);
           mapOriginX_19998C = v53;
         }
         v54 = ScaleFromMapScale_7927F(400);   /* wave 182: 0x87361 */
@@ -3628,7 +3628,7 @@ LABEL_207:
         MarkBlock_1112EC(mainPool_192ED4, 401);
         v46 = GetPictureBufferSize_12DAA4(507, 401);
         dword_19C150 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v46);
-        sub_12E148(22, 22, 527, 421, ((int)(intptr_t)dword_19C150));
+        sub_12E148(22, 22, 527, 421, (int)(intptr_t)dword_19C150);
         i = 421;
         v5 = 527;
         ReleaseBlock_1113CC(mainPool_192ED4, 22);
@@ -3650,7 +3650,7 @@ LABEL_207:
       v60 = ScaleFromMapScale_7927F(word_1999C2);   /* wave 182: 0x874CE */
       v3 = (int16_t)(mapOriginY_199990 + v60);
       v61 = ScaleFromMapScale_7927F(word_1999C4);   /* wave 182: 0x874E4 */
-      CenterMapOnPoint_89DF9((int16_t)(mapOriginX_19998C + v61), v3);
+      CenterMapOnPoint_89DF9(mapOriginX_19998C + v61, v3);
     }
     if ( !(_WORD)v74 && !word_199A0E )
     {
@@ -3883,7 +3883,7 @@ int sub_87768( int16_t a1, char a2, int a3, int a4)
         v27 = v40 + 1;
         if ( v41 == 3 || v41 == 5 )
           v27 = v40 - 3;
-        return DrawLine_134D2D((int16_t)v24, (int16_t)(v26 + 1), (int16_t)(v24 + v35), (int16_t)(v26 + 1), v27);
+        return DrawLine_134D2D((int16_t)v24, (int16_t)(v26 + 1), (int16_t)(v24 + v35), v26 + 1, v27);
       }
     }
   }
@@ -3939,8 +3939,8 @@ void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
   }
   SetFontStyle_120BB5(2, v10);
   /* wave 184: 87AF4 jmp 854B5 - si/di = word_193000 + word_193010 / word_193002 + word_193012 */
-  Print_1212B3((int16_t)(word_192FDC[18] + word_192FDC[26] + 15),
-             (int16_t)(word_192FFC + (int16_t)(word_192FDC[19] + word_192FDC[27]) - 25), v9);
+  Print_1212B3(word_192FDC[18] + word_192FDC[26] + 15,
+             word_192FFC + (word_192FDC[19] + word_192FDC[27]) - 25, v9);
 }
 
 
@@ -4121,16 +4121,16 @@ void sub_87BAE()
     SetFontStyle_120BB5(3, v79a);
     sub_8F7DF(5 * (uint8_t)byte_199F07 / 9);
     strcpy(v78, GetHString_7A990(0xE0u));
-    v2 = (int16_t)(526 - GetStringWidth_12066F(v78));
+    v2 = 526 - GetStringWidth_12066F(v78);
     DrawLine_134D2D(v2, 21, 526, 21, v79a[0]);
     DrawLine_134D2D(v2, 22, 526, 22, v79a[1]);
     PrintRight_1210B7(526, 24, v78);
     v66 = v79a[1];
-    v3 = (int16_t)(GetFontHeight_122259() + 25);
+    v3 = GetFontHeight_122259() + 25;
     v4 = GetFontHeight_122259();
     DrawLine_134D2D(v2, (int16_t)(v4 + 25), 526, v3, v66);
     v67 = v79a[0];
-    v5 = (int16_t)(GetFontHeight_122259() + 26);
+    v5 = GetFontHeight_122259() + 26;
     v6 = GetFontHeight_122259();
     DrawLine_134D2D(v2, (int16_t)(v6 + 26), 526, v5, v67);
   }
@@ -4198,7 +4198,7 @@ void sub_87BAE()
   v17 = GetFontHeight_122259();
   PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v92 + v17 - 1, v76);
   v18 = currentPlayer_19999C;
-  v19 = (uint16_t)players_197F98[v18].commandPoints - players_197F98[v18].usedCommandPoints;
+  v19 = players_197F98[v18].commandPoints - players_197F98[v18].usedCommandPoints;
   v68 = players_197F98[v18].commandPoints;
   if ( v19 < 0 )
     v20 = &unk_179716;
@@ -4533,7 +4533,7 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
         sub_8F4CA(v14[(int16_t)v28], v26, (int16_t *)&v20, &v22, &v27, &v21, v19);
         sub_79138(v18, HIWORD(fontIndex_1B61E4), v16, 0);
         v12 = (int16_t)v24;
-        sub_8FE88((int16_t)v5, v24, (int16_t)(v5 + v20), v21, (int)v15, (int)v16, 8, *a3);
+        sub_8FE88((int16_t)v5, v24, v5 + v20, v21, (int)v15, (int)v16, 8, *a3);
         v5 += v20;
       }
       ++v28;
@@ -6463,7 +6463,7 @@ void ScrapFreightersDialog_8B519()
       v15 = currentPlayer_19999C;
       v16 = players_197F98;
       players_197F98[currentPlayer_19999C].totalFreighters = v14;
-      UpdatePlayerColonies_E2D72(v15, ((int)(intptr_t)v16));
+      UpdatePlayerColonies_E2D72(v15, (int)(intptr_t)v16);
     }
   }
   else
@@ -6692,7 +6692,7 @@ void sub_8BB51()
       else
       {
         v4 = (int16_t)v3;
-        v5 = ((int)(intptr_t)leaders_1930DC);
+        v5 = (int)(intptr_t)leaders_1930DC;
         leaders_1930DC[v4].status = 5;
         v5[v4].location = i;
       }

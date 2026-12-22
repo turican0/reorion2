@@ -44,7 +44,7 @@ _DWORD *sub_144348(int a1, int a2)
           v3a[1] = 1;
         if ( (0x100000u & v13) != 0 ) // PORT (wave 25q): asm `test esi, offset loc_100000` = constant 0x100000
           v3a[2] = 1;
-        if ( ((unsigned int)sub_10000 & v13) != 0 )
+        if ( (sub_10000 & v13) != 0 )
           v3a[3] = 1;
         if ( (v13 & 0x1000) != 0 )
           v3a[4] = 1;
@@ -108,7 +108,7 @@ _DWORD *sub_144348(int a1, int a2)
           *(v3a + i) = 0;
         if ( (v13 & 0x1000000) != 0 )
           v3a[0] = 1;
-        if ( ((unsigned int)sub_10000 & v13) != 0 )
+        if ( (sub_10000 & v13) != 0 )
           v3a[1] = 1;
         if ( (v13 & 0x100) != 0 )
           v3a[2] = 1;

@@ -253,7 +253,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         lastScreen_199F19 = 3;
         break;
       case 4:
-        FleetsScreen_73980((uint16_t)currentScreen_199A08, (int16_t *)a6, 0);
+        FleetsScreen_73980(currentScreen_199A08, (int16_t *)a6, 0);
         lastScreen_199F19 = 4;
         break;
       case 6:
@@ -264,7 +264,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         v6 = 1;
         break;
       case 8:
-        LoadSaveScreen_8012F((uint16_t)currentScreen_199A08, a2);
+        LoadSaveScreen_8012F(currentScreen_199A08, a2);
         lastScreen_199F19 = 8;
         break;
       case 9:
@@ -354,7 +354,7 @@ void MainGameLoop_1049B(int a1, int a2, int a3, int a4, int a5, char *a6)
         currentScreen_199A08 = returnScreen_199A10;
         break;
       case 29:
-        LeadersScreen_94C1D((uint16_t)currentScreen_199A08, a4, (int16_t *)a6, 0);
+        LeadersScreen_94C1D(currentScreen_199A08, a4, (int16_t *)a6, 0);
         lastScreen_199F19 = 29;
         break;
       case 30:
@@ -573,7 +573,7 @@ void ParseCommandLine_107E6(int argCount_a1, char** argValues_a2)
     ExitWithMessage_126487(messageBuffer_v15, 0);
   }
   LoadGame_10E2F((int16_t)(saveSlotNumber_v2 - 1), (int)messageBuffer_v15, saveSlotNumber_v2 - 1, argIndex_v1);
-  if ( (uint8_t)ExtractSaveSettings_11F11((int16_t)saveSlotNumber_v2, (int)aSetTmp) )
+  if ( (uint8_t)ExtractSaveSettings_11F11(saveSlotNumber_v2, (int)aSetTmp) )
     sprintf(messageBuffer_v15, "settings from SAVE%d.GAM saved to SET.TMP", (int16_t)saveSlotNumber_v2);
   else
     sprintf(messageBuffer_v15, "Unable to convert settings saved in SAVE%d.GAM", (int16_t)saveSlotNumber_v2);
@@ -1086,7 +1086,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
     ++v45;
   }
   Hook150_1E1ED8();   /* 1.50 0115ED */
-  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), v45);
+  sub_FE8C8((int)(intptr_t)mainPool_192ED4, v45);
   return 1;
 }
 
@@ -1173,7 +1173,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
     fwrite(&numStars_19999A, 2, 1, v7);
     v15 = fwrite((uint8_t*)stars_19306C, 113, 72, v7);
     ServiceAudioTick_FE8BE(v15, 113, 72, v7);
-    v16 = fwrite(((int)(intptr_t)leaders_1930DC), 59, 67, v7);
+    v16 = fwrite((int)(intptr_t)leaders_1930DC, 59, 67, v7);
     ServiceAudioTick_FE8BE(v16, 59, 67, v7);
     fwrite(&numPlayers_199998, 2, 1, v7);
     v17 = fwrite((uint8_t*)players_197F98, 3753, 8, v7);
@@ -2096,9 +2096,9 @@ void sub_12983(int16_t *a1)
       *(_BYTE *)(v11 + 37) = v45;
       v42 = (int16_t *)(v11 + 21);
       strcpy((char *)(v11 + 21), (char *)dword_192630[v45]);
-      MemCopy_12779E((v44 + (uint8_t*)players_197F98 + 2207), (_BYTE *)dword_19B7DC[v45], 0x1Fu);
+      MemCopy_12779E(v44 + (uint8_t*)players_197F98 + 2207, (_BYTE *)dword_19B7DC[v45], 0x1Fu);
       v12 = (_BYTE *)dword_19B7DC[v45];
-      v13 = MemCopy_12779E((v44 + (uint8_t*)players_197F98 + 2238), v12, 0x1Fu);
+      v13 = MemCopy_12779E(v44 + (uint8_t*)players_197F98 + 2238, v12, 0x1Fu);
       ServiceAudioTick_FE8BE((int)v13, (int)v12, 31, v42);
       v14 = sub_150FB((int16_t)i);
       ServiceAudioTick_FE8BE(v14, (int)v12, 31, v42);
@@ -2146,10 +2146,10 @@ void sub_12983(int16_t *a1)
       v23 = 3753 * (int16_t)i;
       v24 = players_197F98;
       players_197F98[(int16_t)i].color = k;
-      ServiceAudioTick_FE8BE(((int)(intptr_t)v24), v15, v18, (int16_t *)v23);
+      ServiceAudioTick_FE8BE((int)(intptr_t)v24, v15, v18, (int16_t *)v23);
       MarkBlock_1112EC(mainPool_192ED4, v15);
       v25 = Random_1247A0(8u);
-      v5 = ((int)(intptr_t)mainPool_192ED4);
+      v5 = (int)(intptr_t)mainPool_192ED4;
       v3 = 0;
       v2 = (int)LbxReloadNextRecords_126C37(aRacenameLbx, 0, mainPool_192ED4, (int16_t)(8 * v45 + v25 - 1), 1u, 20);
       ServiceAudioTick_FE8BE(v2, 0, v5, (int16_t *)v23);
@@ -2205,11 +2205,11 @@ void sub_12983(int16_t *a1)
   v38 = players_197F98;
   v39 = &players_197F98[currentPlayer_19999C];
   v39->playerContacts[currentPlayer_19999C] = 1;
-  ServiceAudioTick_FE8BE(v37, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
+  ServiceAudioTick_FE8BE(v37, (int)(intptr_t)v39, (int)(intptr_t)v38, v4);
   AssignHomeStarNames_7AC71();
-  ServiceAudioTick_FE8BE(0, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
+  ServiceAudioTick_FE8BE(0, (int)(intptr_t)v39, (int)(intptr_t)v38, v4);
   v41 = sub_4D78E(v2);
-  ServiceAudioTick_FE8BE(v41, ((int)(intptr_t)v39), ((int)(intptr_t)v38), v4);
+  ServiceAudioTick_FE8BE(v41, (int)(intptr_t)v39, (int)(intptr_t)v38, v4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x123C7 je epilog funkce */
 }
 
@@ -2376,7 +2376,7 @@ void LoadLeaders_1307F()
 
   GetHeroDataLbxName_7AAD3(v7);
   v0 = LbxReloadRecords_126BDD(v7, 0, mainPool_192ED4, 0, 0x43u, 59);
-  v6 = ((int)(intptr_t)leaders_1930DC);
+  v6 = (int)(intptr_t)leaders_1930DC;
   qmemcpy((void *)leaders_1930DC, v0, 0xF71u);
   v1 = (int16_t *)((int)(intptr_t)v6);
   v2 = 0;
@@ -2397,10 +2397,10 @@ void LoadLeaders_1307F()
     }
     v3 = v2;
     v4 = sub_946B7(v2);
-    v5 = ((int)(intptr_t)leaders_1930DC);
+    v5 = (int)(intptr_t)leaders_1930DC;
     ++v2;
     leaders_1930DC[v3].skillValue = v4;
-    ServiceAudioTick_FE8BE(((int)(intptr_t)v5), 59 * v3, v4, v1);
+    ServiceAudioTick_FE8BE((int)(intptr_t)v5, 59 * v3, v4, v1);
     // PORT (vlna 79): `JUMPOUT(0x123C7)` byl NO-OP, takze se `while (1)`
     // nikdy neukoncil a nacitani tabulky technologii se zatocilo donekonecna
     // (zmereno: hra po vyberu barvy vlajky zamrzla prave tady).
@@ -2624,7 +2624,7 @@ int LoadRaceStrings_13652()
   int v4; // ecx
 
   v0 = 1;
-  v1 = LbxReload_126AFD(aRacestufLbx_0, (int16_t)((uint8_t)language_199CAE + 8), dword_19A00C);
+  v1 = LbxReload_126AFD(aRacestufLbx_0, (uint8_t)language_199CAE + 8, dword_19A00C);
   dword_192190[0] = (int)v1;
   result = 0;
   do
@@ -2846,7 +2846,7 @@ LABEL_10:
       {
         DeactivateAutoFunction_119281();
         PlayAntaranWinFinale_C673D();
-        GameOverScreen_9F712((int16_t)((int)(v10 - players_197F98)), a6);
+        GameOverScreen_9F712((int)(v10 - players_197F98), a6);
         currentScreen_199A08 = 10;
       }
     }
@@ -2939,7 +2939,7 @@ int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int a3)
   *(_BYTE *)(v6 + 51) |= 1 << a2;
   v8 = &colonies_192B18[v3];
   v8->climate = v5->climate;
-  v32 = (int16_t)sub_E0C1D(((char *)v8), a2);
+  v32 = (int16_t)sub_E0C1D((char *)v8, a2);
   if ( byte_199CB5 == 2 )
   {
     v9 = 6 * v32 * ((int8_t)players_197F98[a2].traits[1] + 300) / 3000;
@@ -2973,7 +2973,7 @@ int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int a3)
     {
       v16 = v14 + (uint8_t*)colonies_192B18 + v33;
       *(_WORD *)(v16 + 12) &= 0xFE7Fu;
-      *(_DWORD *)(v16 + 12) |= (((uint8_t)(v13 % 2) + 1) & 3) << 7;
+      *(_DWORD *)(v16 + 12) |= (((v13 % 2) + 1) & 3) << 7;
     }
     else
     {
@@ -3209,7 +3209,7 @@ void sub_13FD9_131( int16_t a1, unsigned int a2)
           {
             v23 = &colonies_192B18[a1];
             v4->soldierProgress = 0;
-            v24 = (int16_t)sub_ED5E7(((char *)v23));
+            v24 = sub_ED5E7((char *)v23);
             if ( (int16_t)v24 > 4 )
               v24 = 4;
             if ( v4->soldiers < v24 )
@@ -3236,7 +3236,7 @@ void sub_13FD9_131( int16_t a1, unsigned int a2)
       {
         v25 = &colonies_192B18[a1];
         v4->tankProgress = 0;
-        v26 = (int16_t)sub_ED674(((char *)v25));
+        v26 = sub_ED674((char *)v25);
         if ( (int16_t)v26 > 2 )
           v26 = 2;
         if ( v4->tanks < v26 )
@@ -3334,7 +3334,7 @@ LABEL_77:
   {
     v36 = v4->planet;
     v9 = (uint8_t *)&planets_1930D4[v36];
-    v37 = (uint8_t)(int8_t)v4->climate;
+    v37 = (uint8_t)v4->climate;
     switch ( (int8_t)v4->climate )
     {
       case 2:
@@ -3463,7 +3463,7 @@ void RemoveColonyBuilding_145EA( int16_t a1, unsigned int a2, int16_t a3)
 
   v5 = a1;
   v6 = &colonies_192B18[a1];
-  Hook150_1E3193(((char *)v6), (int16_t)a2);   /* 1.50 014605 */
+  Hook150_1E3193((char *)v6, (int16_t)a2);   /* 1.50 014605 */
   ((char *)v6)[(int16_t)a2 + 310] = 0;
   if ( a2 >= 0xFu )
   {

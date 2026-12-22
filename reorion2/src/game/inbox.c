@@ -831,7 +831,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   MarkBlock_1112EC(mainPool_192ED4, a1);
   v2 = LbxReloadNext_126B42(aInboxLbx, 0, mainPool_192ED4);
   HIWORD(v5) = 0;
-  v3 = ((int)(intptr_t)mainPool_192ED4);
+  v3 = (int)(intptr_t)mainPool_192ED4;
   dword_19C334 = (int)v2;
   dword_19C330 = (int)LbxReloadNext_126B42(aInboxLbx, 1, mainPool_192ED4);
   SetPageOff_124D41();

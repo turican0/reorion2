@@ -471,7 +471,7 @@ void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
           a4[9] = 1;
         if ( ((stars_19306C[v8].blockaded >> (uint8_t)a3->owner) & 1) != 0 )
           a4[11] = 1;
-        if ( IsEvent25AtColony_2341E((a3 - colonies_192B18)) )
+        if ( IsEvent25AtColony_2341E(a3 - colonies_192B18) )
           a4[12] = 1;
         v5 = sub_FED3F(v6, v7, v8);   /* wave 182: result was dropped */
         *a4 = 1;
@@ -585,7 +585,7 @@ char *sub_FF116(char *result, int a2, type_colony *a3, int a4)
        | a4 & 0xFCF0FFFF;
     if ( v6 == v11 )
     {
-      sub_FF015(v7, ((int)(intptr_t)a3));
+      sub_FF015(v7, (int)(intptr_t)a3);
     }
     else
     {
@@ -656,7 +656,7 @@ int sub_FF212()
     memset(v10, 0, sizeof(v10));
     v0 = 0;
     v17 = v24;
-    v1 = ((unsigned int)(intptr_t)v18);
+    v1 = (unsigned int)(intptr_t)v18;
     v23 = v24 + 4;
     if ( g_orion150 )   /* 1.50 0FF279: sub_1E4B6C - the list from the table 23F9FE (sub_1EE083) */
     {
@@ -702,7 +702,7 @@ int sub_FF212()
             }
           }
         }
-        v7 = ((unsigned int)(intptr_t)v18);
+        v7 = (unsigned int)(intptr_t)v18;
         --v18->settlersFreighted;
         memmove(v17, v23, 4 * (*(int16_t *)(v7 + 64) - v0));
       }
@@ -813,7 +813,7 @@ char IsStarInOwnRange_FF593(int a1, int16_t a2, int16_t a3)
     || sub_FF4E9(a1, a2, a3)
     || (v4 = *(char *)(a1 + 41), v4 != -1)
     && (v5 = &stars_19306C[v4], ((v5->visited >> a2) & 1) != 0)
-    && sub_FF4E9(((int)(intptr_t)v5), a2, a3) )
+    && sub_FF4E9((int)(intptr_t)v5, a2, a3) )
   {
     return 1;   /* vlna 149: asm `loc_FF58A: mov ch, 1` */
   }
@@ -848,7 +848,7 @@ char IsStarWithinRange_FF5F8(int a1, int16_t a2, int16_t a3)
 //----- (000FF666) --------------------------------------------------------
 char IsStarInPlayerRange_FF666(int a1, int16_t a2)
 {
-  return IsStarWithinRange_FF5F8(a1, a2, (uint16_t)players_197F98[a2].unknown804);
+  return IsStarWithinRange_FF5F8(a1, a2, players_197F98[a2].unknown804);
 }
 
 
@@ -1042,7 +1042,7 @@ LABEL_21:
       goto LABEL_32;
     }
   }
-  if ( v35 < 8 && !IsStarWithinRange_FF5F8(((int)(intptr_t)v4), ships_197F9C[*a1].owner, v26)
+  if ( v35 < 8 && !IsStarWithinRange_FF5F8((int)(intptr_t)v4, ships_197F9C[*a1].owner, v26)
     && !(g_orion150 && ships_197F9C[*a1].status == 1   /* 1.50 0FF9DF: sub_1E37A6 */
          && ships_197F9C[*a1].star - 500 == a2) )
   {
@@ -1113,7 +1113,7 @@ LABEL_55:
     }
     a3[4] = v32;
   }
-  LOBYTE(v9) = g_orion150 ? (uint8_t)v37 : v37 > 0;   /* 1.50 FFB69..FFB6F: mov eax, [ebp-24h] */
+  LOBYTE(v9) = g_orion150 ? v37 : v37 > 0;   /* 1.50 FFB69..FFB6F: mov eax, [ebp-24h] */
   a3[7] = v9;
   if ( (!*a3 || a3[11] || a3[12] || (uint8_t)v9)
     && !a3[6]
@@ -1254,7 +1254,7 @@ int SetShipsDestination_FFD08(int16_t *a1, int16_t a2, _BYTE *a3)
       if ( !v13 && (v9->design.type == 1 || v9->design.type == 4) )
         v13 = 1;
       if ( g_orion150 )   /* 1.50 0FFD92: sub_1E3878 */
-        sub_1E9F4F(((int)(intptr_t)v9), v4, (int)(intptr_t)a3, (int)(intptr_t)a3);
+        sub_1E9F4F((int)(intptr_t)v9, v4, (int)(intptr_t)a3, (int)(intptr_t)a3);
       v9->star = v4;
       v9->eta = a3[4];
       v9->groupHasNavigator = a3[7];
@@ -1360,7 +1360,7 @@ void sub_FFEEA()
     {
       if ( v2->star >= 1000 )
         v2->star -= 500;
-      v11 = (uint16_t)v2->star - 500;
+      v11 = v2->star - 500;
       v5 = &stars_19306C[v11];
       v6 = v5->x;
       v7 = v5->y;
@@ -1391,7 +1391,7 @@ void sub_FFEEA()
       v9 = v2->x;
       --v2->eta;
       if ( __PAIR32__(v2->y, v9) == __PAIR32__(v10, v6) )
-        sub_FFDDA(((int)(intptr_t)v2), v11);
+        sub_FFDDA((int)(intptr_t)v2, v11);
       else
         v2->status = 1;
     }
@@ -1767,7 +1767,7 @@ void sub_100519(int a1, int a2)
     v5 = *(char *)(((unsigned int)(intptr_t)v4) - 30);
     --v4;
     if ( v5 == a1 && v4->status == 1 && v4->eta != (g_orion150 ? 0 : 1) && Random_1247A0(++v3) == 1 )   /* 1.50 100565: 0 */
-      v2 = ((unsigned int)(intptr_t)v4);
+      v2 = (unsigned int)(intptr_t)v4;
   }
   if ( v2 )
   {
@@ -1834,7 +1834,7 @@ void sub_100618(int a1, int a2)
       v5 = *(char *)(((unsigned int)(intptr_t)v4) - 30);
       --v4;
       if ( v5 == v13 && v4->status == 1 && Random_1247A0(++v3) == 1 )
-        v2 = ((unsigned int)(intptr_t)v4);
+        v2 = (unsigned int)(intptr_t)v4;
     }
   }
   if ( !v2 )
@@ -1883,7 +1883,7 @@ LABEL_35:
               a2 = (int16_t)v8->officer;
               v7 = 1;
               if ( a2 == -1 && (!v6 || *(v6 + 16) < v8->design.size) && !v8->design.type )
-                v6 = ((unsigned int)(intptr_t)v8);
+                v6 = (unsigned int)(intptr_t)v8;
             }
           }
         }
@@ -1894,7 +1894,7 @@ LABEL_35:
       *(_WORD *)(v6 + 116) = v19;
       v9 = (int)(v6 - (uint8_t*)ships_197F9C) / 129;
       v10 = v19;
-      v11 = ((int)(intptr_t)leaders_1930DC);
+      v11 = (int)(intptr_t)leaders_1930DC;
       leaders_1930DC[v10].status = 1;
       BYTE2(v15) = 2;
       v11[v10].location = v9;
@@ -2075,7 +2075,7 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
   v14 = 0;
   v17 = 0;
   v13 = v4 + v5 + (int16_t)sub_100A3E(a1);
-  v6 = ((uint8_t*)leaders_1930DC + 3953);
+  v6 = (uint8_t*)leaders_1930DC + 3953;
   while ( (unsigned int)v6 > ((int)(intptr_t)leaders_1930DC) )
   {
     v7 = (char)*(v6 - 1);
@@ -2264,7 +2264,7 @@ void sub_100D19(type_player *a1)
 
   if ( a1->eliminated || !difficulty_199CB0 )
     return;
-  v33 = (a1 - players_197F98);
+  v33 = a1 - players_197F98;
   v28 = numPlayers_199998;
   v2 = 0;
   v25 = 0;
@@ -2526,7 +2526,7 @@ char sub_10119C(int a1, int a2, char a3)
     v9 = ((int16_t)v24 != v4) + 1;
     v21 = (int16_t)v20;
     v23 = -Random_1247A0(0xFu);
-    v10 = (int16_t)(v23 - Random_1247A0(5u));
+    v10 = v23 - Random_1247A0(5u);
     AddRelationEvent_4E3B5(v10, v8, v20, v9, 0, v5);
     v13 = 1;
     HIBYTE(v16) = v20;
@@ -2620,7 +2620,7 @@ int sub_10130A( int a1, int a2, int a3)
     v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);
-    AddRelationEvent_4E3B5((int16_t)(v28 - v27), a3, a2, (a3 != a1) + 3, v12, v23);
+    AddRelationEvent_4E3B5(v28 - v27, a3, a2, (a3 != a1) + 3, v12, v23);
     v16 = a1;
     v15 = 1;
     HIBYTE(v18) = a2;

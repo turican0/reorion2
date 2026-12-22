@@ -83,7 +83,7 @@ int AntaranMessageScreen_14AAC( int16_t a1, int16_t *a2)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8(((int)(intptr_t)mainPool_192ED4), 1);
+  sub_FE8C8((int)(intptr_t)mainPool_192ED4, 1);
   return SetAutoFunction_107BA(&dword_19ABA0);
 }
 
@@ -98,7 +98,7 @@ int DrawAntaranMessageScreen_14BFD()
   SetFontEffectColors_120DED(0, 250);
   SetFontStyleOutline_120D79(4, &unk_180170);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, (int16_t)(470 - MeasureTextHeight_103952(550, dword_19A014, 550)), dword_19A014, 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, dword_19A014, 550), dword_19A014, 550);
   return PlayMusic_24677(120, -1, 1);
 }
 

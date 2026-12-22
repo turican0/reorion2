@@ -13,12 +13,12 @@ char LoadKenText_58F1E(int a1, char *a2, int16_t a3)
   v3 = a3;
   if ( a1 < 80 )
   {
-    v5 = (int16_t)a1;
+    v5 = a1;
     v6 = aKentextLbx;
   }
   else
   {
-    v5 = (int16_t)(a1 - 80);
+    v5 = a1 - 80;
     v6 = aKentext1Lbx;
   }
   return LoadLbxMessage_249F9(v6, v5, a2, v3);
@@ -60,16 +60,16 @@ int LoadCustomRaceGraphics_58FC3(int16_t *a1)
   int v4; // ebx
 
   MarkBlock_1112EC(mainPool_192ED4, 1);
-  v1 = ((int)(intptr_t)mainPool_192ED4);
+  v1 = (int)(intptr_t)mainPool_192ED4;
   dword_19B70C = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 1, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B70C, 2, v1, a1);
-  v2 = ((int)(intptr_t)mainPool_192ED4);
+  v2 = (int)(intptr_t)mainPool_192ED4;
   dword_19B690 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 2, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B690, 3, v2, a1);
-  v3 = ((int)(intptr_t)mainPool_192ED4);
+  v3 = (int)(intptr_t)mainPool_192ED4;
   dword_19B6D4 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 3, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D4, 5, v3, a1);
-  v4 = ((int)(intptr_t)mainPool_192ED4);
+  v4 = (int)(intptr_t)mainPool_192ED4;
   dword_19B6D8 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 5, mainPool_192ED4);
   ServiceAudioTick_FE8BE(dword_19B6D8, 5, v4, a1);
   return sub_5AEF4();
@@ -1750,14 +1750,14 @@ void sub_5B0AA( int16_t a1)
   v2 = players_197F98[0].traits[v3];
   if ( players_197F98[a1].objective == 100 )
   {
-    MemCopy_12779E((v3 + (uint8_t*)players_197F98 + 2239), (v3 + (uint8_t*)players_197F98 + 2208), 0x1Eu);
+    MemCopy_12779E(v3 + (uint8_t*)players_197F98 + 2239, v3 + (uint8_t*)players_197F98 + 2208, 0x1Eu);
     players_197F98[0].unknown2238[v3] = v2 & 0xE;
     sub_5B649((int)(intptr_t)(v3 + (uint8_t*)players_197F98 + 2238));   /* 5B0FF add eax, 8BEh */
     players_197F98[0].traits[v3] = v2;
   }
   else
   {
-    MemCopy_12779E((v3 + (uint8_t*)players_197F98 + 2208), (v3 + (uint8_t*)players_197F98 + 2239), 0x1Eu);
+    MemCopy_12779E(v3 + (uint8_t*)players_197F98 + 2208, v3 + (uint8_t*)players_197F98 + 2239, 0x1Eu);
   }
   players_197F98[a1].unknown2238[31] = 1;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x590FF je epilog funkce */
@@ -2248,7 +2248,7 @@ void sub_5B649(int a1)
             word_19B6DC[i] = v13;
             if ( v25 )
             {
-              v13 = ((int)(intptr_t)dword_19B710);
+              v13 = (int)(intptr_t)dword_19B710;
               if ( *(char *)((uint8_t*)dword_19B710 + i + 31) < 0 )
                 word_19B6DC[i] = 1;
               sub_59053(i, v13, v12);
@@ -2420,7 +2420,7 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   for ( i = 0; i < 13; ++i )
   {
     v3 = (int16_t *)i;
-    v4 = ((int)(intptr_t)mainPool_192ED4);
+    v4 = (int)(intptr_t)mainPool_192ED4;
     v5 = LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, i, 1u, 31);
     dword_19B7DC[(_DWORD)v3] = (int)v5;
     ServiceAudioTick_FE8BE((int)v5, 7, v4, v3);
@@ -2440,7 +2440,7 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   v9 = 0;
   do
   {
-    v10 = ((int)(intptr_t)mainPool_192ED4);
+    v10 = (int)(intptr_t)mainPool_192ED4;
     v11 = LbxReloadNext_126B42(aRaceselLbx, (int16_t)((_WORD)v9 + 1), mainPool_192ED4);
     dword_19B7A4[(int16_t)v9] = (int)v11;
     ServiceAudioTick_FE8BE((int16_t)v9, (int)v11, v10, v9);
@@ -2943,7 +2943,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   do
   {
     v5 = (int16_t *)(2 * (int16_t)v60);
-    v56 = (int16_t)(48 * ((int16_t)v60 % 7) + 90);
+    v56 = 48 * ((int16_t)v60 % 7) + 90;
     v6 = dword_19B7A4[(int16_t)v60];
     v7 = (int)&unk_178F8A;
     v8 = 48 * ((int16_t)v60 % 7) + 90;
@@ -3049,7 +3049,7 @@ LABEL_58:
             do
             {
               v5 = (int16_t *)(2 * (int16_t)v60);
-              v56 = (int16_t)(48 * ((int16_t)v60 % 7) + 90);
+              v56 = 48 * ((int16_t)v60 % 7) + 90;
               v32 = (_WORD *)dword_19B7A4[(int16_t)v60];
               v33 = 48 * ((int16_t)v60 % 7) + 90;
               v34 = 126 * ((int16_t)v60 / 7) + 351;
@@ -3176,7 +3176,7 @@ LABEL_58:
             do
             {
               v5 = (int16_t *)(2 * (int16_t)v60);
-              v56 = (int16_t)(48 * ((int16_t)v60 % 7) + 90);
+              v56 = 48 * ((int16_t)v60 % 7) + 90;
               v6 = dword_19B7A4[(int16_t)v60];
               v7 = (int)&unk_178F8A;
               v25 = v56;
@@ -3213,7 +3213,7 @@ LABEL_59:
         return 0;   /* vlna 75: asm `xor edx, edx` */
       }
       word_19B856 = 0;
-      RestoreFieldCount_119400((int16_t)v51);
+      RestoreFieldCount_119400(v51);
       v7 = (int)&unk_178F8A;
       v10 = 378;
       v6 = dword_19B7D8;
@@ -3272,7 +3272,7 @@ LABEL_59:
               do
               {
                 v5 = (int16_t *)(2 * (int16_t)v60);
-                v56 = (int16_t)(48 * ((int16_t)v60 % 7) + 90);
+                v56 = 48 * ((int16_t)v60 % 7) + 90;
                 v41 = (_WORD *)dword_19B7A4[(int16_t)v60];
                 v42 = 48 * ((int16_t)v60 % 7) + 90;
                 v43 = 126 * ((int16_t)v60 / 7) + 351;
@@ -3312,7 +3312,7 @@ LABEL_59:
       else
       {
         word_19B856 = 1;
-        LOWORD(v12) = RestoreFieldCount_119400((int16_t)v51);
+        LOWORD(v12) = RestoreFieldCount_119400(v51);
         if ( v35 )
         {
           v10 = 378;

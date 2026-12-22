@@ -439,7 +439,7 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   {
     DrawLine_134D2D((int16_t)v22, 0, (int16_t)v21, 480, a7);
     DrawLine_134D2D((int16_t)v20, 0, (int16_t)v19, 480, a7);
-    DrawLine_134D2D((int16_t)(v7 * v26), 0, (int16_t)(v7 * v26 + 480), 480, a6);
+    DrawLine_134D2D(v7 * v26, 0, (int16_t)(v7 * v26 + 480), 480, a6);
     v20 += v7;
     v19 += v7;
     v22 += v7;
@@ -464,7 +464,7 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   v17 = -1;
   while ( v25 < v11 )
   {
-    v9 = (int16_t)(v7 * v25);
+    v9 = v7 * v25;
     DrawLine_134D2D((int16_t)v17, 0, 1, v9, a7);
     DrawLine_134D2D((int16_t)v24, 0, 1, v9, a7);
     DrawLine_134D2D(v9, 0, 0, v9, a6);
@@ -481,7 +481,7 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   {
     DrawLine_134D2D((int16_t)v23, 480, (int16_t)v14, 0, a7);
     DrawLine_134D2D((int16_t)v15, 480, (int16_t)v16, 0, a7);
-    DrawLine_134D2D((int16_t)(v7 * v28), 480, (int16_t)(v7 * v28 + 480), 0, a6);
+    DrawLine_134D2D(v7 * v28, 480, (int16_t)(v7 * v28 + 480), 0, a6);
     v15 += v7;
     v16 += v7;
     v23 += v7;
@@ -567,14 +567,14 @@ int sub_8F0BD( int a1, int16_t a2, int16_t a3, int16_t a4, uint8_t *a5)
   v10 = a1;
   DrawLine_134D2D(a1, a2, (int16_t)(a3 + a1), a2, v11);
   v5 = (int16_t)(a2 + 1);
-  DrawLine_134D2D(v9, a2, v9, (int16_t)(a4 + a2), v11);
+  DrawLine_134D2D(v9, a2, v9, a4 + a2, v11);
   v6 = (int16_t)(v13 - 1);
   v12 = (int16_t)(a1 + 1);
   DrawLine_134D2D(v12, v5, v6, v5, v15);
   v8 = (int16_t)(a4 + a2 - 1);
   DrawLine_134D2D(v6, v5, v6, v8, v15);
-  DrawLine_134D2D(v10, v5, v10, (int16_t)(a4 + a2), v17);
-  DrawLine_134D2D(v10, (int16_t)(a4 + a2), v9, (int16_t)(a4 + a2), v17);
+  DrawLine_134D2D(v10, v5, v10, a4 + a2, v17);
+  DrawLine_134D2D(v10, (int16_t)(a4 + a2), v9, a4 + a2, v17);
   DrawLine_134D2D(v12, v5, v12, v8, v16);
   return DrawLine_134D2D(v12, v8, v6, v8, v16);
 }
@@ -1640,7 +1640,7 @@ int sub_90089( int16_t a1, int16_t a2, uint8_t a3, int a4)
   int16_t v5; // ax
 
   v5 = GetStringWidth_12066F(a4);
-  return sub_900CE((int16_t)(a1 - v5 / 2), a2, a3, a4);
+  return sub_900CE(a1 - v5 / 2, a2, a3, a4);
 }
 
 
@@ -1964,7 +1964,7 @@ void sub_907CE()
   v0 = &stars_19306C[selectedStar_199960];
   v1 = 1000 * (int16_t)v0->x / mapScaleMax_1999A0;
   v2 = 1000 * (int16_t)v0->y / mapScaleMax_1999A0;
-  DrawFrame_1297C3((int16_t)(10 * v1 / 1591 + 306 - 5), (int16_t)(10 * v2 / 2366 + 235 - 5), 11, 12, 1, 113);
+  DrawFrame_1297C3(10 * v1 / 1591 + 306 - 5, 10 * v2 / 2366 + 235 - 5, 11, 12, 1, 113);
 }
 
 
@@ -2181,7 +2181,7 @@ int sub_909FA( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
           else
             v12 = 147;
           v13 = GetHString_7A990(v12);
-          sprintf(v21, v13, ((int)(intptr_t)v15), ((int)(intptr_t)v16), v17);
+          sprintf(v21, v13, (int)(intptr_t)v15, (int)(intptr_t)v16, v17);
         }
         goto LABEL_22;
       }
@@ -2191,7 +2191,7 @@ int sub_909FA( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
     {
       v14 = (type_star *)(GetHString_7A990(0x94u));
     }
-    strcpy(v21, ((char *)v14));
+    strcpy(v21, (char *)v14);
 LABEL_22:
     FitFontToWidth_8FDA1(v21, v22, 3, 2, 0, 203, 1);
     result = PrintCentered_1210FD(v24, v23, v21);

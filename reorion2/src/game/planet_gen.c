@@ -404,7 +404,7 @@ void sub_8C099(int a1, unsigned int a2)
     v38 = ((int16_t)v45 + (int16_t)v49) * ((int16_t)v45 + (int16_t)v49) + v37;
     v13 = 10;
     v41 = 0;
-    LOWORD(v20) = sub_8E341(v16, (int16_t)a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
+    LOWORD(v20) = sub_8E341(v16, a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
     ServiceAudioTick_FE8BE(0, (int16_t)a2, 10, (int16_t *)a2);
     LOWORD(v14) = (uint8_t)byte_199F0D;
     if ( (uint8_t)byte_199F0D <= (int16_t)v41 )
@@ -595,7 +595,7 @@ char PickPlanetOrbit_8C567( int a1)
   {
     // vlna 83: index ze `RandomWeightedIndexBytes_FE8DA` se v asm drzi v ECX a na konci se vraci
     // (`mov al, cl`); dekompilat ho zahazoval.
-    char slot = (char)RandomWeightedIndexBytes_FE8DA((const uint8_t *)v9, 5);
+    char slot = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v9, 5);
     if ( stars_19306C[a1].planetIndex[slot] == -1 )
       v4 = 1;
     if ( v4 )
@@ -790,7 +790,7 @@ char sub_8C840( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
     v29 = v9;
     if ( (int16_t)v9 > -1 )
     {
-      v10 = ((uint8_t*)v8 + 17 * (int16_t)v9);
+      v10 = (uint8_t*)v8 + 17 * (int16_t)v9;
       if ( v10[4] == 3 && !v10[15] )
       {
         v26[(int16_t)v31] = 1;
@@ -1553,7 +1553,7 @@ int sub_8D6D6( int16_t a1, int a2)
     if ( v5 > (unsigned int)(uint8_t)galaxySize_199CB2 + 3 && !*(_BYTE *)(i + a2) )
     {
       v6 = &stars_19306C[i];
-      if ( (char)(uint8_t)v6->wormhole == -1 && v6->spectralClass != 6 && !v6->special && i != a1 )
+      if ( v6->wormhole == -1 && v6->spectralClass != 6 && !v6->special && i != a1 )
       {
         v7 = v2++;
         v23[v7] = i;
@@ -1972,7 +1972,7 @@ LABEL_2:
   word_19C2F2 = 0;
   v33 = memset((uint8_t*)planets_1930D4, 0, 6120);
   ServiceAudioTick_FE8BE(v33, 0, 6120, v26);
-  v34 = ((int)(intptr_t)mainPool_192ED4);
+  v34 = (int)(intptr_t)mainPool_192ED4;
   HIDWORD(v35) = 3316;
   dword_19C2C0 = (int)LbxReloadRecords_126BDD(aStarnameLbx_0, 1, mainPool_192ED4, 0, 0x33Du, 15);
   ServiceAudioTick_FE8BE(dword_19C2C0, 3316, v34, v26);
@@ -2001,7 +2001,7 @@ LABEL_2:
     v26 = (int16_t *)byte_19C2F4;
     v38 = GetPictureBufferSize_12DAA4(325, 30);
     dword_19C2E4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v38);
-    v39 = ((int)(intptr_t)dword_19C2E4);
+    v39 = (int)(intptr_t)dword_19C2E4;
     v40 = CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
     word_19C2F0 = 0;
     ServiceAudioTick_FE8BE(v40, (int)&a19 + 2, v39, (int16_t *)byte_19C2F4);
