@@ -318,7 +318,7 @@ LABEL_27:
     }
     else
     {
-      v19 = sub_4A884(combatColony_199878);
+      v19 = GetColonyBaseSize_4A884(combatColony_199878);
     }
     v20 = shipSizes_18001E[v19].unknown6;
     v21 = v20 * armorTypes_17F638[combatUnits_192864[a3].unknown51].strength / 100 + v20;
@@ -5438,7 +5438,7 @@ int16_t sub_35251( int a1, int16_t *a2, int a3, int a4, int a5)
           break;
         }
         v15 = 0;
-        v53 = sub_494A8(a1, (int)a2);
+        v53 = CalcShieldStrength_494A8(a1);
         do
         {
           if ( combatUnits_192864[a1].unknown41[v15] > v53 )
@@ -5743,7 +5743,7 @@ LABEL_27:
         result -= v26;
         combatUnits_192864[a1].unknown308 += v26;
         if ( g_orion150 )   /* 1.50 035BB7, 035BBC: sub_1E032E */
-          combatUnits_192864[a1].unknown39 = sub_494A8(a1, 0);
+          combatUnits_192864[a1].unknown39 = CalcShieldStrength_494A8(a1);
       }
       for ( j = 0; j < 8 && (int16_t)result > 0; ++j )
       {
@@ -7735,7 +7735,7 @@ char sub_3868F( int a1)
       else
       {
         v16 = 0;
-        v15 = sub_494A8(i, i);
+        v15 = CalcShieldStrength_494A8(i);
         v11 = 0;
         do
         {

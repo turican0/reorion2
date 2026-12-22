@@ -1213,8 +1213,7 @@ extern int sub_48EDF();
 extern char sub_48F49();
 // plna signatura: _BYTE *sub_49043();
 _BYTE *sub_49043();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_494A8( int a1, int a2);
-extern int sub_494A8();
+extern int CalcShieldStrength_494A8();
 // plna signatura: int sub_4954A( int a1, int a2);
 extern int sub_4954A();
 // plna signatura: void ScrollCombatViewByMouse_49A41(int a1, int a2);
@@ -1233,14 +1232,11 @@ extern int sub_4A575(int di);
 extern void sub_4A5CE(int a1);
 // plna signatura: void sub_4A790();
 extern void sub_4A790();
-// plna signatura: int sub_4A884( int a1);
-extern int sub_4A884();
+extern int GetColonyBaseSize_4A884();
 // plna signatura: int SetupAntaresCombatPlanet_4A8D3();
 extern int SetupAntaresCombatPlanet_4A8D3();
-// plna signatura: void sub_4A9E9( int a1, int a2);
-extern void sub_4A9E9();
-// plna signatura: void sub_4AA36( int a1, int a2);
-extern void sub_4AA36();
+void SetupColonyDefense_4A9E9(int colonyId);
+void SetupCombatPlanet_4AA36(int colonyId, int loadPicture);
 // plna signatura: int LoadCombatPlanetPicture_4B01A( int a1);
 extern int LoadCombatPlanetPicture_4B01A();
 // plna signatura: bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2);
@@ -1250,8 +1246,7 @@ void sub_4B11E(int player, int place, int item);
 extern void sub_4B184();
 // plna signatura: void sub_4B9E1( int a1);
 extern void sub_4B9E1();
-// plna signatura: void sub_4BBD5( unsigned int a1, int a2);
-extern void sub_4BBD5();
+void SetupCombatBase_4BBD5(int size);
 // plna signatura: int sub_4C9F6( int a1);
 extern int sub_4C9F6();
 // plna signatura: void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4);
@@ -1409,12 +1404,12 @@ extern int16_t GetBestWeapon_568EB();   /* wave 182: returns the weapon index */
 extern int16_t sub_5699C();   /* wave 182: returns the weapon index */
 // plna signatura: int sub_56A3A( int a1, int a2);
 extern int sub_56A3A();
-// plna signatura: void sub_56A78( int a1);
-extern int16_t sub_56A78();   /* wave 182: returns the weapon index */
+// plna signatura: void GetBestPointDefense_56A78( int a1);
+extern int16_t GetBestPointDefense_56A78();   /* wave 182: returns the weapon index */
 // plna signatura: void sub_56B26( int a1);
 extern int16_t sub_56B26();   /* wave 182: returns the weapon index */
-// plna signatura: void sub_56BFA( int a1);
-extern int16_t sub_56BFA();   /* wave 182: returns the weapon index */
+// plna signatura: void GetBestMissile_56BFA( int a1);
+extern int16_t GetBestMissile_56BFA();   /* wave 182: returns the weapon index */
 // plna signatura: int GetBestKnownWeapon_56CA2( int a1);
 extern int GetBestKnownWeapon_56CA2();
 // plna signatura: int sub_56D3A( int a1, int a2);
@@ -10546,7 +10541,7 @@ int sub_478FC(int16_t *a1, int16_t *a2);
 int sub_48EDF(int a1, int a2);
 char sub_48F49(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
 _BYTE *sub_49043();
-// int sub_494A8(int16_t a1, int a2);
+// int CalcShieldStrength_494A8(int16_t a1, int a2);
 int sub_4954A(int16_t a1, int a2);
 // void ScrollCombatViewByMouse_49A41(int a1, int a2);
 void CenterCombatView_49D09(int a1, int a2);
@@ -10555,16 +10550,16 @@ void sub_4A4E4(int16_t a1);
 int sub_4A575(int di);
 void sub_4A5CE(int a1);
 void sub_4A790();
-int sub_4A884(int16_t a1);
+int GetColonyBaseSize_4A884(int16_t a1);
 int SetupAntaresCombatPlanet_4A8D3();
-// void sub_4A9E9(int16_t a1, int16_t a2);
-void sub_4AA36(int16_t a1, int16_t a2);
+// void SetupColonyDefense_4A9E9(int16_t a1, int16_t a2);
+void SetupCombatPlanet_4AA36(int16_t a1, int16_t a2);
 int LoadCombatPlanetPicture_4B01A(int16_t a1);
 bool CombatUnitHasWorkingSystem_4B0D3(int16_t a1, int16_t a2);
 char sub_4B11E(int16_t a1, int16_t a2, int16_t a3);
 void sub_4B184(int16_t a1, int16_t a2, int16_t a3);
 void sub_4B9E1(int16_t a1);
-// void sub_4BBD5(uint16_t a1, int16_t a2);
+// void SetupCombatBase_4BBD5(uint16_t a1, int16_t a2);
 int sub_4C9F6(int16_t a1);
 void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int16_t a4);
 int sub_4CFE7();
@@ -10644,9 +10639,9 @@ int16_t GetBestArmor_5685F(int16_t a1);   /* vlna 101: vraci index v EAX */
 int16_t GetBestWeapon_568EB(int a1);
 int16_t sub_5699C(int a1);
 int sub_56A3A(int16_t a1, int16_t a2);
-int16_t sub_56A78(int a1);
+int16_t GetBestPointDefense_56A78(int a1);
 int16_t sub_56B26(int a1);
-int16_t sub_56BFA(int a1);
+int16_t GetBestMissile_56BFA(int a1);
 int GetBestKnownWeapon_56CA2(int16_t a1);
 int sub_56D3A(int16_t a1, int16_t a2);
 int16_t sub_56E04(int a1);

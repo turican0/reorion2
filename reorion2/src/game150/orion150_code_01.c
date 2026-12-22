@@ -405,7 +405,7 @@ int sub_1E032E(int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;
   a3 = (int16_t)a3;
   *(_WORD *)(a1 + a4 + 308) += a2;
-  result = sub_494A8(a3, a1);
+  result = CalcShieldStrength_494A8(a3, a1);
   *(_WORD *)(a1 + 39) = result;
   return result;
 }
@@ -506,7 +506,7 @@ void sub_1E03DB(int a1)
   if ( (*(_BYTE *)&unk_23F18D & 1) != 0 )
     sub_56B26((uint16_t)a1);
   else
-    sub_56BFA_131(a1);
+    GetBestMissile_56BFA_131(a1);
 }
 
 //----- (001E03ED) --------------------------------------------------------
@@ -1690,7 +1690,7 @@ void sub_1E0ADF(int a1, int a2)
 
   a1 = (int16_t)a1;
   if ( word_199A30 == -1 )
-    v4 = sub_4A884(a1);
+    v4 = GetColonyBaseSize_4A884(a1);
   else
     v4 = (uint8_t)byte_199A37;
   v2 = *(int16_t *)((char *)&word_17F642 + 15 * (uint8_t)byte_199A45) * word_180024[18 * v4] % 100;

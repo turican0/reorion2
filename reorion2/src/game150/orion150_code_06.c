@@ -625,7 +625,7 @@ int sub_1E893F(int a1)
         result = ClearBit_12772A(v1 + 178, v3);
         if ( v3 == 13 )
         {
-          result = sub_494A8(a1, 13);
+          result = CalcShieldStrength_494A8(a1, 13);
           *(_WORD *)(v1 + 39) = result;
         }
       }

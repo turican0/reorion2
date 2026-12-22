@@ -203,12 +203,12 @@ char sub_11BE4(void)
 }
 
 //----- (001E03DB) --------------------------------------------------------
-/* test byte 23F18D, 1 / jz sub_56BFA / jmp sub_56B26 */
-int16_t sub_56BFA(int a1)
+/* test byte 23F18D, 1 / jz GetBestMissile_56BFA / jmp sub_56B26 */
+int16_t GetBestMissile_56BFA(int a1)
 {
   if ( g_orion150 && (*ESEG150(0x23F18D) & 1) )
     return sub_56B26(a1);
-  return sub_56BFA_131(a1);
+  return GetBestMissile_56BFA_131(a1);
 }
 
 //----- (001E4833) --------------------------------------------------------
@@ -239,11 +239,11 @@ _BOOL1 sub_FED77(char *a1, int a2, int a3)
 }
 
 //----- (001E3CEB) --------------------------------------------------------
-/* replaces sub_56A78 (not at 61034): sub_1EDE6F(eax) */
-int16_t sub_56A78(int a1)
+/* replaces GetBestPointDefense_56A78 (not at 61034): sub_1EDE6F(eax) */
+int16_t GetBestPointDefense_56A78(int a1)
 {
   if ( !g_orion150 )
-    return sub_56A78_131(a1);
+    return GetBestPointDefense_56A78_131(a1);
   return (int16_t)sub_1EDE6F(a1);
 }
 
@@ -1470,7 +1470,7 @@ void Hook150_1E1DE9(int ship, int leader)
 }
 
 //----- (001E13DC) --------------------------------------------------------
-/* 04BCE1, 04BDA9, 04BE71 in sub_4BBD5: the planet base strength w, with the tech (byte +170h == 3) word 23D0FA %
+/* 04BCE1, 04BDA9, 04BE71 in SetupCombatBase_4BBD5: the planet base strength w, with the tech (byte +170h == 3) word 23D0FA %
    more (sub_1E13C6) instead of 5/4; a2 gets the bigger half, v80 the smaller (swapped against 1.31) */
 void Hook150_1E13DC(int16_t w, int tech, int *a2, int16_t *v80)
 {
@@ -1512,7 +1512,7 @@ static int Special150_Has(int player, int id)
 }
 
 //----- (001E4598) --------------------------------------------------------
-/* 04C14F in sub_4BBD5: the first of the specials bytes 23E1A3..23E1A5 the player has goes to the base (sub_1E45D8
+/* 04C14F in SetupCombatBase_4BBD5: the first of the specials bytes 23E1A3..23E1A5 the player has goes to the base (sub_1E45D8
    returns into 4C188), instead of special 25h; returns the new count */
 int Hook150_1E4598(int player, int count)
 {
@@ -1531,7 +1531,7 @@ int Hook150_1E4598(int player, int count)
 }
 
 //----- (001E4615) --------------------------------------------------------
-/* 04C31C in sub_4BBD5: special byte 23E1AC for the base before the check of 1D5h */
+/* 04C31C in SetupCombatBase_4BBD5: special byte 23E1AC for the base before the check of 1D5h */
 int Hook150_1E4615(int player, int count)
 {
   int id = *ESEG150(0x23E1AC);
@@ -1544,30 +1544,8 @@ int Hook150_1E4615(int player, int count)
   return count;
 }
 
-//----- (001E3D13) --------------------------------------------------------
-/* 04C81E in sub_4BBD5: the cap of one weapon slot; the first time (state -1) the total v is split in 1 / 2 / 3
-   parts, cx = the part (+1 with remainder 2), state = the remainder left for the cap */
-int Hook150_1E3D13(int16_t v, int *state, int16_t *cx)
-{
-  int n, q, r;
-
-  if ( *state != -1 )
-    return (int16_t)(*cx + *state);
-  n = v < 4 ? 1 : v == 4 ? 2 : 3;
-  q = v / n;
-  r = v % n;
-  *cx = (int16_t)q;
-  if ( r >= 2 )
-  {
-    ++*cx;
-    r = 0;
-  }
-  *state = r;
-  return (int16_t)(q + r);
-}
-
 //----- (001E142B) --------------------------------------------------------
-/* 04C993 in sub_4BBD5: special 7 -> byte +26h = 0; size byte +25h - 4 (+ 1 with byte 23F09F) */
+/* 04C993 in SetupCombatBase_4BBD5: special 7 -> byte +26h = 0; size byte +25h - 4 (+ 1 with byte 23F09F) */
 void Hook150_1E142B(int ship)
 {
   uint8_t *s = (uint8_t *)((uint8_t*)combatUnits_192864 + 313 * (int16_t)ship);
@@ -1654,7 +1632,7 @@ int Hook150_1E2CF9(int owner)
 
 //----- (001EDD23) --------------------------------------------------------
 /* the weapon mod bits of weapon w at tech level t, mode 0 / 2 / 3 (replaces word_17F81D[14 * w] & the bits by
-   level in sub_4AA36); w > 45 only asserts in 1.50 */
+   level in SetupCombatPlanet_4AA36); w > 45 only asserts in 1.50 */
 int Hook150_1EDD23(int t, int w, int mode)
 {
   /* the generated sub_1EDD23 reads the mode (ecx) from its 4th parameter; the 3rd is not used */
@@ -1662,7 +1640,7 @@ int Hook150_1EDD23(int t, int w, int mode)
 }
 
 //----- (001E4717) --------------------------------------------------------
-/* 04AF7E, 04AF95 in sub_4AA36 (ships > 0): extra specials of ship 0 by design byte +151h / +160h, the eseg
+/* 04AF7E, 04AF95 in SetupCombatPlanet_4AA36 (ships > 0): extra specials of ship 0 by design byte +151h / +160h, the eseg
    switches 23F094, 23F091, 23F092, 23F093, 23F0E0 and the player's techs */
 void Hook150_1E4717(int design)
 {
@@ -1974,12 +1952,12 @@ int Hook150_1E0A60(int value, int var5A)
 }
 
 //----- (001E0ADF) --------------------------------------------------------
-/* 31348: word_199A30 != -1 -> the byte_199A43 branch (3134F: byte_199A37), else sub_4A884 */
+/* 31348: word_199A30 != -1 -> the byte_199A43 branch (3134F: byte_199A37), else GetColonyBaseSize_4A884 */
 int Hook150_1E0ADF(int a1)
 {
   if ( g_orion150 && word_199A30 != -1 )
     return (uint8_t)byte_199A37;
-  return sub_4A884(a1);
+  return GetColonyBaseSize_4A884(a1);
 }
 
 //----- (001E0B25) --------------------------------------------------------
@@ -1990,7 +1968,7 @@ int Hook150_1E0B25(int var5A)
 }
 
 //----- (001E50BF) --------------------------------------------------------
-/* bx == 20: m = sub_494A8(di, edx) into [ebp-1Ch]; the 4 words +29h of record di at most m, word +27h = m */
+/* bx == 20: m = CalcShieldStrength_494A8(di, edx) into [ebp-1Ch]; the 4 words +29h of record di at most m, word +27h = m */
 static void Hook150_1E50BF(int di, int bx, int16_t *var1C)
 {
   uint8_t *rec;
@@ -1999,7 +1977,7 @@ static void Hook150_1E50BF(int di, int bx, int16_t *var1C)
 
   if ( (int16_t)bx != 20 )
     return;
-  m = (int16_t)sub_494A8((int16_t)di, bx);
+  m = (int16_t)CalcShieldStrength_494A8(di);
   *var1C = m;
   rec = (uint8_t *)((uint8_t*)combatUnits_192864 + 0x139 * (int16_t)di);
   for ( b = 0; b < 4; ++b )

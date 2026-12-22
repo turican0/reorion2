@@ -1839,7 +1839,7 @@ _DWORD *sub_42781(int16_t *a1, int a2, int a3)
       v8[v7].unknown34 = 0;
     }
   }
-  sub_4AA36(combatColony_199878, 0);
+  SetupCombatPlanet_4AA36(combatColony_199878, 0);
   sub_35F0A();
   v9 = combatUnits_192864;
   combatUnits_192864[0].unknown33 = 0;
@@ -5459,7 +5459,7 @@ LABEL_104:
       }
     }
   }
-  sub_4A9E9((int16_t)a30, v32);
+  SetupColonyDefense_4A9E9(a30);
 LABEL_107:
   v79 = GetCombatColonyDefenseFlags_3A142((int)v64, v31);
   if ( (v79 & 4) != 0 )
@@ -6368,44 +6368,39 @@ _BYTE *sub_49043()
 
 
 //----- (000494A8) --------------------------------------------------------
-int sub_494A8( int a1, int a2)
+/* the strength of one shield of the unit */
+int CalcShieldStrength_494A8(int unitIndex)
 {
-  type_combat_unit *v3; // eax
-  int v4; // ebx
-  int v5; // ebx
-  int v6; // eax
+  const type_combat_unit *unit;
+  int strength;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = &combatUnits_192864[a1];
-  v4 = 0;
-  LOWORD(a2) = v3->unknown37;
-  if ( v3->unknown38 )
+  unitIndex = (int16_t)unitIndex;
+  unit = &combatUnits_192864[unitIndex];
+  if ( !unit->unknown38 )
+    return 0;
+  strength = shieldTypes_17F6A1[unit->unknown38].strength;
+  if ( g_orion150 )   /* 1.50 494CF: sub_1E84A3 - word table 23CF08 by size, bases and planets have own entries */
   {
-    if ( g_orion150 )   /* 1.50 494CE, 0494CF: push ecx, sub_1E84A3 - word table 23CF08 by size (+3 / +4 with word +1Eh == -1) */
-    {
-      uint16_t idx = (uint16_t)(int8_t)v3->unknown37;
+    int size = unit->unknown37;
 
-      if ( v3->unknown30 == -1 )
-        idx += *Hook150_Eseg(0x23F09F) ? 3 : 4;
-      v4 = (uint16_t)shieldTypes_17F6A1[(uint16_t)(int8_t)v3->unknown38].strength
-         * *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * idx);
-    }
-    else
-    {
-      if ( v3->unknown37 >= 5u )
-        v5 = a2 + 2;
-      else
-        v5 = a2 + 1;
-      v6 = 59 * v3->unknown38;
-      LOWORD(v6) = 5 * shieldTypes_17F6A1[v3->unknown38].strength;
-      v4 = v6 * v5;
-    }
-    if ( word_1998CA && !CombatUnitHasWorkingSystem_4B0D3(a1, 13) )
-      v4 = 0;
-    if ( CombatUnitHasWorkingSystem_4B0D3(a1, 20) )   /* 1.50 049521: sub_1E11CB, word 23D100 % more */
-      return g_orion150 ? (int16_t)v4 * (*(uint16_t *)Hook150_Eseg(0x23D100) + 100) / 100 : 3 * (int16_t)v4 / 2;
+    if ( unit->unknown30 == -1 )
+      size += *Hook150_Eseg(0x23F09F) ? 3 : 4;
+    strength *= *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * size);
   }
-  return v4;
+  else
+    strength *= 5 * (unit->unknown37 >= 5 ? unit->unknown37 + 2 : unit->unknown37 + 1);
+
+  if ( word_1998CA && !CombatUnitHasWorkingSystem_4B0D3(unitIndex, 13) )
+    strength = 0;
+  if ( CombatUnitHasWorkingSystem_4B0D3(unitIndex, 20) )
+  {
+    strength = (int16_t)strength;
+    if ( g_orion150 )   /* 1.50 49521: sub_1E11CB, word 23D100 % more */
+      strength = strength * (*(uint16_t *)Hook150_Eseg(0x23D100) + 100) / 100;
+    else
+      strength = 3 * strength / 2;
+  }
+  return strength;
 }
 
 
@@ -6574,7 +6569,7 @@ int sub_4954A( int a1, int a2)
   v36[154] = (int16_t)combatUnits_192864[v42].unknown254 * (100 - v35->shieldDamage) / 100;
   v36[128] = v36[101] * (100 - v35->driveDamage) / 100;
   v36[129] = v36[102] - v35->computerDamage;
-  combatUnits_192864[v42].unknown39 = sub_494A8(a2, (int)(intptr_t)v35);
+  combatUnits_192864[v42].unknown39 = CalcShieldStrength_494A8(a2);
   v37 = 0;
   do
   {
@@ -7302,21 +7297,18 @@ void sub_4A790()
 
 
 //----- (0004A884) --------------------------------------------------------
-int sub_4A884( int a1)
+/* the size class of the base in the orbit of the colony, -1 = none */
+int GetColonyBaseSize_4A884(int colonyId)
 {
-  type_colony *v1; // eax
-  int v2; // edx
+  const uint8_t *buildings = colonies_192B18[(int16_t)colonyId].buildings;
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = &colonies_192B18[a1];
-  v2 = -1;
-  if ( v1->buildings[40] )
+  if ( buildings[40] )
     return 6;
-  if ( v1->buildings[8] )
+  if ( buildings[8] )
     return 7;
-  if ( v1->buildings[41] )
+  if ( buildings[41] )
     return 8;
-  return v2;
+  return -1;
 }
 
 
@@ -7385,322 +7377,209 @@ int SetupAntaresCombatPlanet_4A8D3()
 
 
 //----- (0004A9E9) --------------------------------------------------------
-void sub_4A9E9( int a1, int a2)
+/* the units of the attacked colony: 0 = the planet, then the base; -1 = a combat without a colony */
+void SetupColonyDefense_4A9E9(int colonyId)
 {
-  int16_t v2; // ax
-  type_combat_unit *v3; // eax
+  int size;
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  if ( a1 <= -1 )
+  colonyId = (int16_t)colonyId;
+  if ( colonyId < 0 )
   {
-    v3 = combatUnits_192864;
     combatUnits_192864[0].unknown32 = 8;
-    v3->unknown312 = 8;
-    v3->unknown30 = -1;
-    v3->unknown36 = 5;
+    combatUnits_192864[0].unknown312 = 8;
+    combatUnits_192864[0].unknown30 = -1;
+    combatUnits_192864[0].unknown36 = 5;
+    return;
   }
-  else
+  SetupCombatPlanet_4AA36(colonyId, 1);
+  size = GetColonyBaseSize_4A884(combatColony_199878);
+  if ( size != -1 )
   {
-    sub_4AA36(a1, 1);
-    v2 = sub_4A884(combatColony_199878);
-    if ( v2 != -1 )
-    {
-      sub_4BBD5(v2, a2);
-      ++numCombatUnits_1998C0;
-    }
+    SetupCombatBase_4BBD5(size);
+    ++numCombatUnits_1998C0;
   }
 }
 
 
 //----- (0004AA36) --------------------------------------------------------
-void sub_4AA36( int a1, int a2)
+static void SetCombatWeapon(type_combat_weapon *slot, int weapon, int count, int mods, int ammo)
 {
-  int v2; // edx
-  char *v3; // eax
-  char *v4; // edx
-  type_combat_unit *v5; // eax
-  int16_t v6; // bx
-  int v7; // eax
-  int v8; // edx
-  int v9; // edx
-  char v10; // al
-  type_combat_unit *v11; // eax
-  int v12; // edx
-  type_combat_unit *v13; // eax
-  int v14; // ebx
-  int v15; // eax
-  int v16; // edx
-  int v17; // edx
-  int16_t v18; // si
-  int16_t v19; // ax
-  int16_t v20; // di
-  int16_t v21; // ax
-  char v22; // dl
-  type_combat_unit *v23; // eax
-  int16_t v24; // ax
-  int16_t v25; // di
-  int16_t v26; // ax
-  int v27; // edx
-  int v28; // eax
-  int v29; // eax
-  type_combat_unit *v30; // edx
-  type_colony *v31; // eax
-  int16_t v33; // bx
-  char v34; // dl
-  int v35; // edi
-  int v36; // eax
-  int v37; // edx
-  int16_t v38; // ax
-  int16_t v39; // di
-  int16_t v40; // ax
-  int v41; // eax
-  char v42; // bl
-  int v43; // eax
-  int v44; // edx
-  type_combat_unit *v45; // eax
-  type_combat_unit *v46; // eax
-  type_combat_unit *v47; // eax
-  int16_t v50; // [esp+8h] [ebp-14h]
-  char v51; // [esp+Ch] [ebp-10h]
-  int16_t v52; // [esp+10h] [ebp-Ch]
-  int16_t v53; // [esp+10h] [ebp-Ch]
-  int16_t v54; // [esp+10h] [ebp-Ch]
-  int16_t v55; // [esp+10h] [ebp-Ch]
-  int16_t v56; // [esp+14h] [ebp-8h]
-  int16_t v57; // [esp+18h] [ebp-4h]
+  slot->unknown0 = weapon;
+  slot->unknown2 = count;
+  slot->unknown3 = 15;
+  slot->unknown4 = mods;
+  slot->unknown6 = ammo;
+  slot->unknown8 = 1;
+  slot->unknown9 = count;
+  slot->unknown10 = 0;
+}
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = a1;
-  /* vlna 89: asm `movsx edx, ax / imul edx, 169h / mov eax, dword_18AB18 /
-     movsx eax, word ptr [edx+eax+2] / call GetPlanetNameRaw_77B42` - argument i navratovou
-     hodnotu IDA zahodila, v3 bylo neinicializovane */
-  v3 = GetPlanetNameRaw_77B42(colonies_192B18[v2].planet);
-  strcpy((char *)combatUnits_192864, v3);
-  v4 = (char *)((uint8_t*)&colonies_192B18[v2]);
-  v51 = *v4;
-  v5 = combatUnits_192864;
-  combatUnits_192864[0].unknown30 = -1;
-  v5->unknown49 = 0;
-  v5->unknown173 = -1;
-  v5->unknown75 = 0;
-  v5->unknown32 = v51;
-  v5->unknown312 = v51;
-  v6 = 0;
-  if ( v4[338] )
-  {
-    v6 = 5;
-    v5->unknown38 = 28;
-  }
-  else if ( v4[333] )
-  {
-    v6 = 20;
-    v5->unknown38 = 23;
-  }
-  else if ( v4[334] )
-  {
-    v6 = 10;
-    v5->unknown38 = 24;
-  }
+/* the tech level of the defender for a weapon, it unlocks the weapon mods */
+static int DefenderWeaponLevel(int weapon)
+{
+  return CountKnownTechPrereqs_6D048(combatDefender_19988E, weaponTypes_17F803[weapon].tech);
+}
+
+static int KnownMod(int mod, int level)
+{
+  return level >= weaponMods_17FD0F[mod].unknown5 ? 1 << mod : 0;
+}
+
+/* 1.50 4AFBF, 4C94D: sub_1E2D5C */
+static int CountCombatActions(const type_combat_unit *unit)
+{
+  if ( g_orion150 && *Hook150_Eseg(0x23F0D1) && Hook150_1E2CF9((int8_t)unit->unknown32) )
+    return 2;
+  return 1;
+}
+
+/* the beams of the ground batteries, returns the number of the used slots */
+static int AddGroundBatteries(type_combat_unit *unit, int owner)
+{
+  int frame = g_orion150 ? 16 : 1;   /* 1.50 4AC5A, 4AD20: sub_1E3CB3 */
+  int weapon = Hook150_1E3D80(owner);   /* 1.50 4ABCF */
+  int level = DefenderWeaponLevel(weapon);
+  int16_t mods;
+  int count;
+
+  if ( g_orion150 )   /* 1.50 4AC39: sub_1E3C37 */
+    mods = Hook150_1EDD23(level, weapon, 0);
   else
+    mods = weaponTypes_17F803[weapon].flags & (2 | KnownMod(3, level) | KnownMod(4, level) | KnownMod(5, level) | KnownMod(6, level));
+  count = Hook150_CodeDw(0x4AC67, 225) / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
+  SetCombatWeapon(&unit->weapons[0], weapon, count, mods, -1);
+
+  weapon = GetBestPointDefense_56A78(owner);
+  level = DefenderWeaponLevel(weapon);
+  if ( g_orion150 )   /* 1.50 4ACFF: sub_1E3C4D */
+    mods = Hook150_1EDD23(level, weapon, 2);
+  else
+    mods = weaponTypes_17F803[weapon].flags & (4 | KnownMod(4, level) | KnownMod(6, level));
+  count = Hook150_CodeDw(0x4AD2D, 75) / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
+  SetCombatWeapon(&unit->weapons[1], weapon, count, mods, -1);
+  return 2;
+}
+
+/* the missiles of the missile base, returns the next free slot */
+static int AddMissileBase(type_combat_unit *unit, int slot, int owner)
+{
+  int weapon = GetBestMissile_56BFA(owner);
+  int level = DefenderWeaponLevel(weapon);
+  int ammo = weaponTypes_17F803[weapon].type == 1 ? 125 : 0;
+  int slots = 1;
+  int16_t mods;
+  int16_t count;
+
+  if ( g_orion150 )   /* 1.50 4AEC7: sub_1E3C1D */
+    mods = Hook150_1EDD23(level, weapon, 3);
+  else
+    mods = KnownMod(11, level) | KnownMod(12, level);
+  count = 300 / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, 16, 5, g_orion150 ? mods & ~0x400 : mods);
+  if ( count > 10 )
   {
-    v5->unknown38 = 0;
+    slots = 2;
+    count /= 2;
   }
-  combatUnits_192864[0].unknown39 = v6;
-  v7 = 0;
-  do
+  for ( ; slots > 0; --slots )
+    SetCombatWeapon(&unit->weapons[slot++], weapon, count, mods | 0x400, ammo);
+  return slot;
+}
+
+/* the planet of the colony as the unit 0 */
+void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
+{
+  const type_colony *colony;
+  type_combat_unit *unit = combatUnits_192864;
+  int shield = 0;
+  int slot = 0;
+  int i;
+
+  colonyId = (int16_t)colonyId;
+  colony = &colonies_192B18[colonyId];
+  strcpy(unit->name, GetPlanetNameRaw_77B42(colony->planet));
+  unit->unknown30 = -1;
+  unit->unknown49 = 0;
+  unit->unknown75 = 0;
+  unit->unknown32 = colony->owner;
+  unit->unknown312 = colony->owner;
+
+  unit->unknown38 = 0;
+  if ( colony->buildings[28] )
   {
-    v8 = (int16_t)v7++;
-    combatUnits_192864[0].unknown41[v8] = v6;
+    shield = 5;
+    unit->unknown38 = 28;
   }
-  while ( (int16_t)v7 < 4 );
-  combatUnits_192864[0].unknown41[0] += shieldTypes_17F6A1[(int16_t)GetBestShield_5679E(combatDefender_19988E)].strength;
-  v9 = 361 * a1;
-  combatUnits_192864[0].unknown50 = GetBestComputer_5680D(colonies_192B18[a1].owner);
-  v10 = GetBestArmor_5685F(colonies_192B18[a1].owner);
-  LOBYTE(v9) = v10;
-  v11 = combatUnits_192864;
-  combatUnits_192864[0].unknown37 = 5;
-  v11->unknown36 = 0;
-  v11->unknown51 = v9;
-  v12 = 0;
-  do
+  else if ( colony->buildings[23] )
   {
-    v13 = combatUnits_192864;
-    v14 = (int16_t)v12;
-    *(_BYTE *)((int16_t)v12++ + ((int)(intptr_t)combatUnits_192864) + 76) = 0;
-    v13->unknown178[v14] = 0;
+    shield = 20;
+    unit->unknown38 = 23;
   }
-  while ( (int16_t)v12 < 5 );
-  v15 = 0;
-  do
+  else if ( colony->buildings[24] )
   {
-    v16 = 11 * (int16_t)v15++;
-    *(_WORD *)((uint8_t*)combatUnits_192864 + v16 + 82) = 0;
+    shield = 10;
+    unit->unknown38 = 24;
   }
-  while ( (int16_t)v15 < 8 );
-  v17 = a1;
-  v18 = 0;
-  if ( colonies_192B18[v17].buildings[27] )
+  unit->unknown39 = shield;
+  for ( i = 0; i < 4; ++i )
+    unit->unknown41[i] = shield;
+  unit->unknown41[0] += shieldTypes_17F6A1[(int16_t)GetBestShield_5679E(combatDefender_19988E)].strength;
+
+  unit->unknown50 = GetBestComputer_5680D(colony->owner);
+  unit->unknown51 = GetBestArmor_5685F(colony->owner);
+  unit->unknown37 = 5;
+  unit->unknown36 = 0;
+  for ( i = 0; i < 5; ++i )
   {
-    v19 = Hook150_1E3D80(colonies_192B18[v17].owner);   /* 1.50 04ABCF; wave 182: result was dropped */
-    v20 = v19;
-    v21 = CountKnownTechPrereqs_6D048(combatDefender_19988E, weaponTypes_17F803[v19].tech);   /* wave 182: result was dropped */
-    v52 = 2;
-    if ( v21 >= weaponMods_17FD0F[3].unknown5 )
-      v52 = 10;
-    if ( v21 >= weaponMods_17FD0F[4].unknown5 )
-      LOBYTE(v52) = v52 | 0x10;
-    if ( v21 >= weaponMods_17FD0F[6].unknown5 )
-      LOBYTE(v52) = v52 | 0x40;
-    if ( v21 >= weaponMods_17FD0F[5].unknown5 )
-      LOBYTE(v52) = v52 | 0x20;
-    v53 = g_orion150 ? Hook150_1EDD23(v21, v20, 0) : weaponTypes_17F803[v20].flags & v52;   /* 1.50 04AC39: sub_1E3C37 */
-    v22 = Hook150_CodeDw(0x4AC67, 225) / CalcWeaponDamage_6EE8E(combatDefender_19988E, v20, 1, g_orion150 ? 16 : 1, 1u, v53);   /* 1.50 04AC5A, 4AC58: sub_1E3CB3 */
-    v23 = combatUnits_192864;
-    combatUnits_192864[0].weapons[0].unknown3 = 15;
-    v23->weapons[0].unknown6 = -1;
-    v23->weapons[0].unknown8 = 1;
-    v23->weapons[0].unknown10 = 0;
-    v23->weapons[0].unknown0 = v20;
-    v23->weapons[0].unknown2 = v22;
-    v23->weapons[0].unknown9 = v22;
-    v23->weapons[0].unknown4 = v53;
-    v24 = sub_56A78(colonies_192B18[a1].owner);   /* wave 182: result was dropped */
-    v25 = v24;
-    v54 = 4;
-    v26 = CountKnownTechPrereqs_6D048(combatDefender_19988E, weaponTypes_17F803[v24].tech);   /* wave 182: result was dropped */
-    if ( v26 >= weaponMods_17FD0F[4].unknown5 )
-      v54 = 20;
-    if ( v26 >= weaponMods_17FD0F[6].unknown5 )
-      LOBYTE(v54) = v54 | 0x40;
-    v55 = g_orion150 ? Hook150_1EDD23(v26, v25, 2) : weaponTypes_17F803[v25].flags & v54;   /* 1.50 04ACFF: sub_1E3C4D */
-    v27 = Hook150_CodeDw(0x4AD2D, 75) / CalcWeaponDamage_6EE8E(combatDefender_19988E, v25, 1, g_orion150 ? 16 : 1, 1u, v55);   /* 1.50 04AD20, 4AD1E: sub_1E3CB3 */
-    v28 = ((int)(intptr_t)combatUnits_192864) + 11;
-    combatUnits_192864[0].weapons[1].unknown3 = 15;
-    *(_WORD *)(v28 + 88) = -1;
-    *(_BYTE *)(v28 + 90) = 1;
-    *(_BYTE *)(v28 + 92) = 0;
-    *(_WORD *)(v28 + 82) = v25;
-    *(_BYTE *)(v28 + 84) = v27;
-    *(_BYTE *)(v28 + 91) = v27;
-    v18 = 2;
-    *(_WORD *)(v28 + 86) = v55;
+    unit->unknown76[i] = 0;
+    unit->unknown178[i] = 0;
   }
-  if ( colonies_192B18[a1].buildings[42] )
+  for ( i = 0; i < 8; ++i )
+    unit->weapons[i].unknown0 = 0;
+
+  if ( colony->buildings[27] )
+    slot = AddGroundBatteries(unit, colony->owner);
+  if ( colony->buildings[42] )
+    SetCombatWeapon(&unit->weapons[slot++], 38, 1, 0, -1);
+  if ( colony->buildings[47] )
   {
-    v29 = 11 * v18;
-    v30 = combatUnits_192864;
-    *(_WORD *)((uint8_t*)combatUnits_192864 + v29 + 82) = 38;
-    *(_BYTE *)((uint8_t*)v30 + v29 + 84) = 1;
-    *(_BYTE *)((uint8_t*)v30 + v29 + 85) = 15;
-    *(_WORD *)((uint8_t*)v30 + v29 + 86) = 0;
-    *(_WORD *)((uint8_t*)v30 + v29 + 88) = -1;
-    *(_BYTE *)((uint8_t*)v30 + v29 + 90) = 1;
-    *(_BYTE *)((uint8_t*)v30 + v29 + 92) = 0;
-    ++v18;
-    *(_BYTE *)((uint8_t*)v30 + v29 + 91) = 1;
-  }
-  v31 = &colonies_192B18[a1];
-  if ( (int8_t)v31->buildings[47] )
-  {
-    v33 = 31;
-    v34 = 5;
-    if ( players_197F98[v31->owner].techs[83] == 3 )
+    const type_player *owner = &players_197F98[colony->owner];
+    int fighter = 31;
+    int count = 5;
+
+    if ( owner->techs[83] == 3 )
     {
-      v33 = 29;
-      v34 = 2;
+      fighter = 29;
+      count = 2;
     }
-    else if ( players_197F98[v31->owner].techs[31] == 3 )
+    else if ( owner->techs[31] == 3 )
     {
-      v33 = 30;
-      v34 = 3;
+      fighter = 30;
+      count = 3;
     }
-    v35 = 0;
-    do
-    {
-      v36 = ((int)(intptr_t)combatUnits_192864) + 11 * v18;
-      *(_BYTE *)(v36 + 85) = 15;
-      *(_WORD *)(v36 + 86) = 0;
-      *(_BYTE *)(v36 + 92) = 0;
-      *(_WORD *)(v36 + 88) = 1;
-      *(_BYTE *)(v36 + 90) = 1;
-      ++v35;
-      *(_WORD *)(v36 + 82) = v33;
-      *(_BYTE *)(v36 + 84) = v34;
-      ++v18;
-      *(_BYTE *)(v36 + 91) = v34;
-    }
-    while ( (int16_t)v35 < 2 );
+    for ( i = 0; i < 2; ++i )
+      SetCombatWeapon(&unit->weapons[slot++], fighter, count, 0, 1);
   }
-  v37 = a1;
-  if ( colonies_192B18[v37].buildings[26] )
+  if ( colony->buildings[26] )
+    slot = AddMissileBase(unit, slot, colony->owner);
+  if ( slot > 0 )
   {
-    v38 = sub_56BFA(colonies_192B18[v37].owner);   /* wave 182: result was dropped */
-    v39 = v38;
-    v57 = 0;
-    v40 = CountKnownTechPrereqs_6D048(combatDefender_19988E, weaponTypes_17F803[v38].tech);   /* wave 182: result was dropped */
-    if ( v40 >= weaponMods_17FD0F[12].unknown5 )
-      v57 = 4096;
-    if ( v40 >= weaponMods_17FD0F[11].unknown5 )
-      HIBYTE(v57) |= 8u;
-    if ( g_orion150 )   /* 1.50 04AEC7: sub_1E3C1D */
-      v57 = Hook150_1EDD23(v40, v39, 3);
-    v41 = 300 / CalcWeaponDamage_6EE8E(combatDefender_19988E, v39, 1, 16, 5u, g_orion150 ? v57 & ~0x400 : v57);
-    v42 = v41;
-    if ( (int16_t)v41 > 10 )
-    {
-      v56 = 2;
-      v42 = (int16_t)v41 / 2;
-    }
-    else
-    {
-      v56 = 1;
-    }
-    HIBYTE(v57) |= 4u;
-    v50 = 0;
-    while ( v50 < v56 )
-    {
-      v43 = ((int)(intptr_t)combatUnits_192864) + 11 * v18;
-      *(_WORD *)(v43 + 86) = v57;
-      *(_BYTE *)(v43 + 85) = 15;
-      *(_BYTE *)(v43 + 92) = 0;
-      *(_WORD *)(v43 + 82) = v39;
-      *(_BYTE *)(v43 + 84) = v42;
-      if ( weaponTypes_17F803[v39].type == 1 )
-        *(_WORD *)(v43 + 88) = 125;
-      else
-        *(_WORD *)(v43 + 88) = 0;
-      v44 = 11 * v18;
-      v45 = combatUnits_192864;
-      ++v50;
-      *(_BYTE *)((uint8_t*)combatUnits_192864 + v44 + 90) = 1;
-      ++v18;
-      *(_BYTE *)((uint8_t*)v45 + v44 + 91) = v42;
-    }
-  }
-  if ( v18 > 0 )
-  {
-    if ( g_orion150 )   /* 1.50 04AF7E, 04AF95: sub_1E4717, sub_1E1F52 */
-      Hook150_1E4717(a1);
+    if ( g_orion150 )   /* 1.50 4AF7E, 4AF95: sub_1E4717, sub_1E1F52 */
+      Hook150_1E4717(colonyId);
     if ( players_197F98[combatDefender_19988E].techs[26] == 3 )
-      SetBit_127712(combatUnits_192864[0].unknown76, 5u);
+      SetBit_127712(unit->unknown76, 5);
   }
-  v46 = combatUnits_192864;
-  combatUnits_192864[0].unknown170 = 0;
-  v46->unknown172 = 1;
-  if ( g_orion150 && *Hook150_Eseg(0x23F0D1) && Hook150_1E2CF9((int8_t)v46->unknown32) )   /* 1.50 04AFBF: sub_1E2D5C */
-    ++v46->unknown172;
-  v46->unknown173 = -1;
-  v46->unknown175 = 0;
-  v46->unknown192 = 0;
-  v46->unknown59 = 0;
-  CalcDesignCombatStats_36470(((int)(intptr_t)v46));
-  v47 = combatUnits_192864;
-  combatUnits_192864[0].unknown254 = 0;
-  v47->unknown308 = 0;
-  if ( a2 )
-    LoadCombatPlanetPicture_4B01A(a1);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x49A3B je epilog funkce */
+
+  unit->unknown170 = 0;
+  unit->unknown172 = CountCombatActions(unit);
+  unit->unknown173 = -1;
+  unit->unknown175 = 0;
+  unit->unknown192 = 0;
+  unit->unknown59 = 0;
+  CalcDesignCombatStats_36470((int)(intptr_t)unit);
+  unit->unknown254 = 0;
+  unit->unknown308 = 0;
+  if ( (int16_t)loadPicture )
+    LoadCombatPlanetPicture_4B01A(colonyId);
 }
 
 
@@ -8211,500 +8090,181 @@ void sub_4B9E1( int a1)
 
 
 //----- (0004BBD5) --------------------------------------------------------
-void sub_4BBD5( unsigned int a1, int a2)
+/* one of at most 8 special systems, if the player knows its tech; returns the new count */
+static int AddBaseSpecial(type_combat_unit *unit, int playerId, int tech, int special, int count)
 {
-  uint8_t v2; // al
-  uint8_t v3; // dl
-  type_combat_unit *v4; // eax
-  int v5; // ebx
-  int v6; // eax
-  type_combat_unit *v7; // edx
-  int v8; // ebx
-  int v9; // eax
-  type_combat_unit *v10; // edx
-  int v11; // ebx
-  int v12; // eax
-  type_combat_unit *v13; // edx
-  type_combat_unit *v14; // eax
-  char v15; // dl
-  int16_t v16; // si
-  char v17; // dl
-  int v18; // eax
-  type_combat_unit *v19; // ebx
-  int v20; // ebx
-  type_combat_unit *v21; // edx
-  int v22; // eax
-  int16_t v23; // bx
-  type_combat_unit *v24; // eax
-  unsigned int v25; // edx
-  int16_t v26; // cx
-  int16_t i; // bx
-  _BYTE *v28; // eax
-  type_combat_unit *v29; // ebx
-  int16_t v30; // ax
-  type_combat_unit *v31; // eax
-  int v32; // esi
-  int v33; // ebx
-  int16_t v34; // ax
-  int16_t v35; // bx
-  int v36; // edx
-  int v37; // eax
-  int v38; // ebx
-  int16_t v39; // ax
-  type_combat_unit *v40; // eax
-  type_combat_weapon *v41; // eax
-  int v42; // esi
-  type_combat_weapon *v43; // ebx
-  int16_t v44; // ax
-  type_combat_unit *v45; // eax
-  int v46; // ebx
-  int16_t v47; // ax
-  type_combat_unit *v48; // ecx
-  int v49; // eax
-  type_combat_weapon *v50; // eax
-  int16_t v51; // ax
-  int16_t v52; // di
-  int v53; // esi
-  int16_t v54; // ax
-  type_combat_weapon *v55; // eax
-  int v56; // ebx
-  type_combat_weapon *v57; // eax
-  type_combat_unit *v58; // ebx
-  int v59; // eax
-  int v60; // eax
-  int v61; // ebx
-  type_combat_weapon *v62; // eax
-  char v63; // al
-  char v64; // al
-  int v65; // ebx
-  type_combat_unit *v66; // eax
-  int v67; // ecx
-  char v68; // dl
-  int v69; // edx
-  int v70; // ebx
-  type_combat_unit *v71; // eax
-  int v72; // ecx
-  int16_t v74; // [esp+0h] [ebp-18h]
-  int16_t v75; // [esp+8h] [ebp-10h]
-  int16_t v76; // [esp+8h] [ebp-10h]
-  int16_t v77; // [esp+8h] [ebp-10h]
-  int16_t v78; // [esp+8h] [ebp-10h]
-  int16_t v79; // [esp+Ch] [ebp-Ch]
-  int16_t v80 = 0; // [esp+10h] [ebp-8h]
-  int16_t v81; // [esp+14h] [ebp-4h]
-  int st150 = -1;     // 1.50 [ebp-14h] of sub_1E3D13
-  int16_t cx150 = 0;  // 1.50 cx of sub_1E3D13
+  if ( players_197F98[playerId].techs[tech] != 3 || count >= 8 )
+    return count;
+  SetBit_127712(unit->unknown76, special);
+  return count + 1;
+}
 
-  a1 = (int16_t)a1;   /* eax spilled to var_18 (word ptr): read as a word */
-  v74 = a1;   /* wave 181: v74 saved by the prologue (push eax) */
-  combatUnits_192864[numCombatUnits_1998C0].unknown50 = GetBestComputer_5680D(combatDefender_19988E);
-  v2 = GetBestArmor_5685F(combatDefender_19988E);
-  v3 = v2;
-  v4 = &combatUnits_192864[numCombatUnits_1998C0];
-  v4->unknown51 = v3;
-  v79 = armorTypes_17F638[v3].strength;
-  if ( a1 < 7u )
+static void AddBaseSpecials(type_combat_unit *unit, int playerId)
+{
+  /* tech, special */
+  static const uint8_t first[4][2] = { { 56, 27 }, { 161, 30 }, { 81, 13 }, { 112, 20 } };
+  static const uint8_t oneOf[3][2] = { { 199, 38 }, { 111, 21 }, { 57, 9 } };
+  static const uint8_t next[6][2] = { { 159, 29 }, { 26, 5 }, { 85, 15 }, { 175, 32 }, { 1, 1 }, { 151, 25 } };
+  int count = AddBaseSpecial(unit, playerId, 82, 14, 0);
+  int before;
+  int i;
+
+  if ( count )
+    unit->unknown194 *= 3;
+  for ( i = 0; i < 4; ++i )
+    count = AddBaseSpecial(unit, playerId, first[i][0], first[i][1], count);
+  before = count;
+  for ( i = 0; i < 3 && count == before; ++i )
+    count = AddBaseSpecial(unit, playerId, oneOf[i][0], oneOf[i][1], count);
+  if ( g_orion150 )   /* 1.50 4C14F: sub_1E4598 */
+    count = Hook150_1E4598(playerId, count);
+  else
+    count = AddBaseSpecial(unit, playerId, 196, 37, count);
+  for ( i = 0; i < 6; ++i )
+    count = AddBaseSpecial(unit, playerId, next[i][0], next[i][1], count);
+  if ( g_orion150 )   /* 1.50 4C31C: sub_1E4615 */
+    count = Hook150_1E4615(playerId, count);
+  AddBaseSpecial(unit, playerId, 190, 35, count);
+}
+
+/* the space of one weapon of the base; 1.50 4C42C, 4C4E7, 4C62D, 4C7F3: ecx 10h */
+static int BaseWeaponSpace(int weapon, int percent, int mods)
+{
+  return CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, g_orion150 ? 16 : 15, percent, mods);
+}
+
+/* beams of one kind for the given space, at most 99 in a slot; returns the next free slot */
+static int AddBaseBeams(type_combat_unit *unit, int slot, int weapon, int mods, int space, int maxCount)
+{
+  int16_t count = space / BaseWeaponSpace(weapon, 0, mods);
+
+  if ( count < 1 )
+    count = 1;
+  if ( count > maxCount )
+    count = maxCount;
+  for ( ; count > 99; count -= 99 )
+    SetCombatWeapon(&unit->weapons[slot++], weapon, 99, mods, -1);
+  SetCombatWeapon(&unit->weapons[slot++], weapon, count, mods, -1);
+  return slot;
+}
+
+/* the missiles of the base in up to three slots */
+static void AddBaseMissiles(type_combat_unit *unit, int slot, int space)
+{
+  int weapon = GetBestMissile_56BFA(combatDefender_19988E);
+  int level = DefenderWeaponLevel(weapon);
+  int ammo = weaponTypes_17F803[weapon].type == 1 ? 20 : 0;
+  int16_t mods;
+  int16_t count;
+  int slots;
+  int inSlot;
+
+  if ( g_orion150 )   /* 1.50 4C76B, 4C7D1, 4C7FA, 4C811, 4C81E: sub_1E3B7E, 1E3B99, 1E3C86, 1E3CF5, 1E3D13 */
   {
-    if ( a1 == 6 )
-    {
-      strcpy(((char *)v4), (char *)off_180112);
-      v5 = 313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864);
-      *(_WORD *)(v5 + 170) = shipSizes_18001E[6].unknown8;
-      *(_WORD *)(v5 + 194) = shipSizes_18001E[6].unknown6
-                           + shipSizes_18001E[6].unknown6 * armorTypes_17F638[*(uint8_t *)(v5 + 51)].strength / 100;
-      LOWORD(v5) = shipSizes_18001E[6].unknown2;
-      if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-        v5 = 5 * shipSizes_18001E[6].unknown2 / 4;
-      a2 = (int16_t)v5 / 2;
-      v6 = numCombatUnits_1998C0;
-      v7 = combatUnits_192864;
-      combatUnits_192864[v6].unknown37 = g_orion150 ? 6 : 2;   /* 1.50 4BD13 */
-      v80 = v5 - (int16_t)v5 / 2;
-      if ( g_orion150 )   /* 1.50 04BCE1: sub_1E13DC */
-        Hook150_1E13DC(shipSizes_18001E[6].unknown2, players_197F98[combatDefender_19988E].techs[89] == 3, &a2, &v80);
-      v7[v6].unknown196 = 40;
-    }
-  }
-  else if ( a1 <= 7u )
-  {
-    strcpy(((char *)v4), (char *)off_180136);
-    v8 = 313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864);
-    *(_WORD *)(v8 + 170) = shipSizes_18001E[7].unknown8;
-    *(_WORD *)(v8 + 194) = shipSizes_18001E[7].unknown6
-                         + shipSizes_18001E[7].unknown6 * armorTypes_17F638[*(uint8_t *)(v8 + 51)].strength / 100;
-    LOWORD(v8) = shipSizes_18001E[7].unknown2;
-    if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-      v8 = 5 * shipSizes_18001E[7].unknown2 / 4;
-    a2 = (int16_t)v8 / 2;
-    v9 = numCombatUnits_1998C0;
-    v10 = combatUnits_192864;
-    combatUnits_192864[v9].unknown37 = g_orion150 ? 7 : 3;   /* 1.50 4BDDB */
-    v80 = v8 - (int16_t)v8 / 2;
-    if ( g_orion150 )   /* 1.50 04BDA9: sub_1E13DC */
-      Hook150_1E13DC(shipSizes_18001E[7].unknown2, players_197F98[combatDefender_19988E].techs[89] == 3, &a2, &v80);
-    v10[v9].unknown196 = 41;
-  }
-  else if ( a1 == 8 )
-  {
-    strcpy(((char *)v4), (char *)off_18015A);
-    v11 = 313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864);
-    *(_WORD *)(v11 + 170) = shipSizes_18001E[8].unknown8;
-    *(_WORD *)(v11 + 194) = shipSizes_18001E[8].unknown6
-                          + shipSizes_18001E[8].unknown6 * armorTypes_17F638[*(uint8_t *)(v11 + 51)].strength / 100;
-    LOWORD(v11) = shipSizes_18001E[8].unknown2;
-    if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-      v11 = 5 * shipSizes_18001E[8].unknown2 / 4;
-    a2 = (int16_t)v11 / 2;
-    v12 = numCombatUnits_1998C0;
-    v13 = combatUnits_192864;
-    combatUnits_192864[v12].unknown37 = g_orion150 ? 8 : 4;   /* 1.50 4BEA3 */
-    v80 = v11 - (int16_t)v11 / 2;
-    if ( g_orion150 )   /* 1.50 04BE71: sub_1E13DC */
-      Hook150_1E13DC(shipSizes_18001E[8].unknown2, players_197F98[combatDefender_19988E].techs[89] == 3, &a2, &v80);
-    v13[v12].unknown196 = 42;
-  }
-  v14 = &combatUnits_192864[numCombatUnits_1998C0];
-  v14->unknown30 = -1;
-  v15 = combatDefender_19988E;
-  v14->unknown49 = 0;
-  v14->unknown32 = v15;
-  v16 = combatDefender_19988E;
-  v14->unknown312 = v15;
-  v17 = GetBestShield_5679E(v16);
-  v18 = numCombatUnits_1998C0;
-  v19 = combatUnits_192864;
-  combatUnits_192864[v18].unknown36 = 0;
-  v19[v18].unknown38 = v17;
-  v20 = 0;
-  do
-  {
-    v21 = &combatUnits_192864[numCombatUnits_1998C0];
-    v22 = (int16_t)v20;
-    *(_BYTE *)(((int)(intptr_t)v21) + (int16_t)v20++ + 76) = 0;
-    v21->unknown178[v22] = 0;
-  }
-  while ( (int16_t)v20 < 5 );
-  v23 = 0;
-  if ( players_197F98[v16].techs[82] == 3 )
-  {
-    SetBit_127712(v21->unknown76, 0xEu);
-    v23 = 1;
-    (uint16_t)combatUnits_192864[numCombatUnits_1998C0].unknown194 *= 3;
-  }
-  if ( players_197F98[v16].techs[56] == 3 )
-  {
-    ++v23;
-    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Bu);
-  }
-  if ( players_197F98[v16].techs[161] == 3 && v23 < 8 )
-  {
-    ++v23;
-    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Eu);
-  }
-  if ( players_197F98[v16].techs[81] == 3 && v23 < 8 )
-  {
-    ++v23;
-    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0xDu);
-  }
-  if ( players_197F98[v16].techs[112] == 3 && v23 < 8 )
-  {
-    ++v23;
-    SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x14u);
-  }
-  if ( players_197F98[v16].techs[199] == 3 && v23 < 8 )
-  {
-    v24 = &combatUnits_192864[numCombatUnits_1998C0];
-    v25 = 38;
-  }
-  else if ( players_197F98[v16].techs[111] == 3 && v23 < 8 )
-  {
-    v24 = &combatUnits_192864[numCombatUnits_1998C0];
-    v25 = 21;
+    mods = Hook150_1EDD23(level, weapon, 3) & ~0x400;
+    count = (int)Hook150_1EA2DF(space, 3) / BaseWeaponSpace(weapon, 20, mods);
+    if ( count < 1 )
+      count = 1;
+    if ( count > 297 )
+      count = 297;
+    slots = count < 4 ? 1 : count == 4 ? 2 : 3;
+    inSlot = (count + 1) / slots;
   }
   else
   {
-    if ( players_197F98[v16].techs[57] != 3 || v23 >= 8 )
-    {
-LABEL_40:
-      if ( g_orion150 )   /* 1.50 04C14F: sub_1E4598 - the first of the specials 23E1A3..23E1A5 the player has */
-        v23 = Hook150_1E4598(v16, v23);
-      else if ( players_197F98[v16].techs[196] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x25u);
-      }
-      if ( players_197F98[v16].techs[159] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x1Du);
-      }
-      if ( players_197F98[v16].techs[26] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 5u);
-      }
-      if ( players_197F98[v16].techs[85] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0xFu);
-      }
-      if ( players_197F98[v16].techs[175] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x20u);
-      }
-      if ( players_197F98[v16].techs[1] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 1u);
-      }
-      if ( players_197F98[v16].techs[151] == 3 && v23 < 8 )
-      {
-        ++v23;
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x19u);
-      }
-      if ( g_orion150 )   /* 1.50 04C31C: sub_1E4615 - special 23E1AC */
-        v23 = Hook150_1E4615(v16, v23);
-      if ( players_197F98[v16].techs[190] == 3 && v23 < 8 )
-        SetBit_127712(combatUnits_192864[numCombatUnits_1998C0].unknown76, 0x23u);
-      v26 = numCombatUnits_1998C0;
-      combatUnits_192864[numCombatUnits_1998C0].unknown170 += combatUnits_192864[numCombatUnits_1998C0].unknown170
-                                                          * v79
-                                                          / 100;
-      if ( CombatUnitHasWorkingSystem_4B0D3(v26, 27) )
-        (uint16_t)combatUnits_192864[numCombatUnits_1998C0].unknown170 *= 3;
-      for ( i = 0; i < 8; ++i )
-      {
-        v28 = (_BYTE *)((uint8_t*)combatUnits_192864 + 11 * i + 313 * numCombatUnits_1998C0 + 82);
-        MemClear_127776(v28, 0xBu);
-      }
-      v30 = Hook150_1E3D80(combatDefender_19988E);   /* 1.50 04C3FA; wave 182: result was dropped */
-      v29 = &combatUnits_192864[numCombatUnits_1998C0];
-      v29->weapons[0].unknown0 = v30;
-      v29->weapons[0].unknown8 = 1;
-      v29->weapons[0].unknown6 = -1;
-      v29->weapons[0].unknown3 = 15;
-      v29->weapons[0].unknown4 = 2;
-      if ( g_orion150 )   /* 1.50 04C41B, 4C42C, 04C437: sub_1E3C65, ecx 10h, sub_1E3BAC */
-      {
-        v29->weapons[0].unknown4 = Hook150_1EDE3B((uint16_t)v29->weapons[0].unknown0, 0);
-        v75 = (int)Hook150_1EA2DF((int16_t)a2, 0) / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v29->weapons[0].unknown0, 1, 16, 0, (uint16_t)v29->weapons[0].unknown4);
-      }
-      else
-        v75 = a2 / 2 / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v29->weapons[0].unknown0, 1, 15, 0, 2);
-      if ( v75 < 1 )
-        v75 = 1;
-      if ( v75 > 99 )
-        LOBYTE(v75) = 99;
-      v31 = &combatUnits_192864[numCombatUnits_1998C0];
-      v31->weapons[0].unknown2 = v75;
-      v31->weapons[0].unknown9 = v75;
-      v34 = GetBestWeapon_568EB(combatDefender_19988E);   /* wave 182: result was dropped */
-      v32 = 1;
-      v33 = ((int)(intptr_t)combatUnits_192864) + 313 * numCombatUnits_1998C0 + 11;
-      *(_WORD *)(v33 + 82) = v34;
-      *(_BYTE *)(v33 + 90) = 1;
-      *(_WORD *)(v33 + 88) = -1;
-      *(_BYTE *)(v33 + 85) = 15;
-      *(_WORD *)(v33 + 86) = 0;
-      if ( g_orion150 )   /* 1.50 04C4D6, 4C4E7, 04C4F2: sub_1E3C70, ecx 10h, sub_1E3BC9 */
-      {
-        *(_WORD *)(v33 + 86) = Hook150_1EDE3B(*(_WORD *)(v33 + 82), 1);
-        v76 = (int)Hook150_1EA2DF((int16_t)a2, 1) / CalcWeaponDamage_6EE8E(combatDefender_19988E, *(_WORD *)(v33 + 82), 1, 16, 0, *(_WORD *)(v33 + 86));
-      }
-      else
-        v76 = (a2 / 4)
-            / CalcWeaponDamage_6EE8E(combatDefender_19988E, *(_WORD *)(v33 + 82), 1, 15, 0, 0);
-      if ( v76 < 1 )
-        v76 = 1;
-      if ( v76 > 198 )
-        v76 = 198;
-      while ( 1 )
-      {
-        v35 = v32 + 1;
-        if ( v76 <= 99 )
-          break;
-        v36 = 313 * numCombatUnits_1998C0 + ((int)(intptr_t)combatUnits_192864);
-        v37 = 11 * (int16_t)v32++;
-        v38 = 11 * v35;
-        *(_BYTE *)(v36 + v37 + 84) = 99;
-        *(_BYTE *)(v36 + v37 + 91) = 99;
-        v39 = GetBestWeapon_568EB(combatDefender_19988E);   /* wave 182: result was dropped */
-        LOWORD(v36) = v39;
-        v40 = &combatUnits_192864[numCombatUnits_1998C0];
-        *(_BYTE *)((uint8_t*)v40 + v38 + 90) = 1;
-        *(_WORD *)((uint8_t*)v40 + v38 + 88) = -1;
-        *(_BYTE *)((uint8_t*)v40 + v38 + 85) = 15;
-        v76 -= 99;
-        *(_WORD *)((uint8_t*)v40 + v38 + 86) = g_orion150 ? *(_WORD *)((uint8_t*)v40 + v38 + 75) : 0;   /* 1.50 04C5A6: sub_1E3BE6, the previous slot */
-        *(_WORD *)((uint8_t*)v40 + v38 + 82) = v36;
-      }
-      v41 = &combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v32];
-      v41->unknown2 = v76;
-      v41->unknown9 = v76;
-      v44 = sub_56A78(combatDefender_19988E);   /* wave 182: result was dropped */
-      v42 = v32 + 1;
-      v43 = &combatUnits_192864[numCombatUnits_1998C0].weapons[v35];
-      v43->unknown0 = v44;
-      v43->unknown8 = 1;
-      v43->unknown6 = -1;
-      v43->unknown3 = 15;
-      v43->unknown4 = 4;
-      if ( g_orion150 )   /* 1.50 04C616, 4C62D, 04C632: sub_1E3C7B, ecx 10h, sub_1E3BF3 */
-      {
-        v43->unknown4 = Hook150_1EDE3B((uint16_t)v43->unknown0, 2);
-        v77 = (int)Hook150_1EA2DF((int16_t)a2, 2) / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v43->unknown0, 1, 16, 0, (uint16_t)v43->unknown4);
-      }
-      else
-        v77 = (a2 / 4)
-            / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v43->unknown0, 1, 15, 0, 4);
-      if ( v77 < 1 )
-        v77 = 1;
-      if ( v77 > 198 )
-        v77 = 198;
-      while ( v77 > 99 )
-      {
-        v45 = &combatUnits_192864[numCombatUnits_1998C0];
-        v46 = 11 * (int16_t)v42;
-        *(_BYTE *)((uint8_t*)v45 + v46 + 84) = 99;
-        *(_BYTE *)((uint8_t*)v45 + v46 + 91) = 99;
-        v47 = sub_56A78(combatDefender_19988E);   /* wave 182: result was dropped */
-        LOWORD(v46) = v47;
-        v48 = &combatUnits_192864[numCombatUnits_1998C0];
-        v49 = 11 * (int16_t)(v42 + 1);
-        *(_BYTE *)((uint8_t*)v48 + v49 + 90) = 1;
-        *(_WORD *)((uint8_t*)v48 + v49 + 88) = -1;
-        *(_BYTE *)((uint8_t*)v48 + v49 + 85) = 15;
-        v77 -= 99;
-        *(_WORD *)((uint8_t*)v48 + v49 + 86) = g_orion150 ? *(_WORD *)((uint8_t*)v48 + v49 + 75) : 4;   /* 1.50 04C6E2: sub_1E3C10, the previous slot */
-        ++v42;
-        *(_WORD *)((uint8_t*)v48 + v49 + 82) = v46;
-      }
-      v50 = &combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v42];
-      v50->unknown2 = v77;
-      v50->unknown9 = v77;
-      v51 = sub_56BFA(combatDefender_19988E);   /* wave 182: result was dropped */
-      v52 = v51;
-      v53 = v42 + 1;
-      v81 = 0;
-      v54 = CountKnownTechPrereqs_6D048(combatDefender_19988E, weaponTypes_17F803[v51].tech);   /* wave 182: result was dropped */
-      if ( v54 >= weaponMods_17FD0F[12].unknown5 )
-        v81 = 4096;
-      if ( v54 >= weaponMods_17FD0F[11].unknown5 )
-        HIBYTE(v81) |= 8u;
-      if ( g_orion150 )   /* 1.50 04C76D, 4C76B: sub_1E3B7E */
-        v81 = (int16_t)Hook150_1EDD23(v54, v52, 3);
-      v55 = &combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v53];
-      v55->unknown0 = v52;
-      v56 = v55->unknown0;
-      v55->unknown8 = 1;
-      if ( g_orion150 )   /* 1.50 4C797: and 0FBh */
-        HIBYTE(v81) &= ~4u;
-      else
-        HIBYTE(v81) |= 4u;
-      if ( weaponTypes_17F803[v56].type == 1 )
-        v55->unknown6 = 20;
-      else
-        v55->unknown6 = 0;
-      v57 = &combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v53];
-      v57->unknown3 = 15;
-      if ( g_orion150 )   /* 1.50 04C7D1, 04C7FA: sub_1E3B99 (a6 without 400h, then 400h), sub_1E3C86 */
-      {
-        int16_t a6 = v81;
-
-        HIBYTE(v81) |= 4u;
-        v57->unknown4 = v81;
-        v78 = (int)Hook150_1EA2DF(v80, 3) / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v57->unknown0, 1, 16, 0x14u, a6);
-      }
-      else
-      {
-        v57->unknown4 = v81;
-        v78 = v80 / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v57->unknown0, 1, 15, 0x14u, 0);
-      }
-      if ( v78 < 1 )
-        v78 = 1;
-      if ( g_orion150 )   /* 1.50 04C811: sub_1E3CF5 */
-      {
-        st150 = -1;
-        if ( v78 > 297 )
-          v78 = 297;
-      }
-      else if ( v78 > 90 )
-        v78 = 90;
-      while ( (g_orion150 ? v78 > Hook150_1E3D13(v78, &st150, &cx150) : v78 > 30) && (int16_t)v53 < 8 )   /* 1.50 04C81E: sub_1E3D13 */
-      {
-        v58 = &combatUnits_192864[numCombatUnits_1998C0];
-        v59 = 11 * (int16_t)v53;
-        *(_BYTE *)((uint8_t*)v58 + v59 + 84) = g_orion150 ? (uint8_t)cx150 : 30;   /* 1.50 4C84E, 4C854: cl */
-        ++v53;
-        *(_BYTE *)((uint8_t*)v58 + v59 + 91) = g_orion150 ? (uint8_t)cx150 : 30;
-        v60 = ((int)(intptr_t)v58) + 11 * (int16_t)v53;
-        *(_WORD *)(v60 + 82) = v52;
-        v61 = *(int16_t *)(v60 + 82);
-        *(_BYTE *)(v60 + 90) = 1;
-        v78 -= g_orion150 ? cx150 : 30;   /* 1.50 4C870: sub cx */
-        if ( weaponTypes_17F803[v61].type == 1 )
-          *(_WORD *)(v60 + 88) = 20;
-        else
-          *(_WORD *)(v60 + 88) = 0;
-        v62 = &combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v53];
-        v62->unknown3 = 15;
-        v62->unknown4 = v81;
-      }
-      if ( v78 >= (g_orion150 ? 99 : 30) )   /* 1.50 4C8B8, 4C8C5: 63h */
-        v63 = g_orion150 ? 99 : 30;
-      else
-        v63 = v78;
-      combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v53].unknown2 = v63;
-      if ( v78 >= (g_orion150 ? 99 : 30) )   /* 1.50 4C8EA, 4C8F7: 63h */
-        v64 = g_orion150 ? 99 : 30;
-      else
-        v64 = v78;
-      combatUnits_192864[numCombatUnits_1998C0].weapons[(int16_t)v53].unknown9 = v64;
-      v65 = 0;
-      do
-      {
-        v66 = &combatUnits_192864[numCombatUnits_1998C0];
-        v67 = (int16_t)v65++;
-        v66->unknown184[v67] = 1;
-      }
-      while ( (int16_t)v65 < 8 );
-      v66->unknown172 = 1;
-      if ( g_orion150 && *Hook150_Eseg(0x23F0D1) && Hook150_1E2CF9((int8_t)v66->unknown32) )   /* 1.50 04C94D: sub_1E2D5C */
-        ++v66->unknown172;
-      v66->unknown173 = -1;
-      v68 = (int8_t)shipSizes_18001E[v74].unknown4;
-      v66->unknown59 = 0;
-      v66->unknown192 = 0;
-      v66->unknown75 = 0;
-      v66->unknown175 = v68;
-      CalcDesignCombatStats_36470(((int)(intptr_t)v66));
-      v69 = numCombatUnits_1998C0;
-      if ( g_orion150 )   /* 1.50 04C993: sub_1E142B */
-        Hook150_1E142B(numCombatUnits_1998C0);
-      if ( combatUnits_192864[v69].unknown38 )
-        combatUnits_192864[numCombatUnits_1998C0].unknown39 = sub_494A8(numCombatUnits_1998C0, v53);
-      else
-        combatUnits_192864[v69].unknown39 = 0;
-      v70 = 0;
-      do
-      {
-        v71 = &combatUnits_192864[numCombatUnits_1998C0];
-        v72 = ((int)(intptr_t)v71) + 2 * (int16_t)v70++;
-        *(_WORD *)(v72 + 41) = v71->unknown39;
-      }
-      while ( (int16_t)v70 < 4 );
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x494A1 je epilog funkce */
-    }
-    v24 = &combatUnits_192864[numCombatUnits_1998C0];
-    v25 = 9;
+    mods = KnownMod(11, level) | KnownMod(12, level);
+    count = space / BaseWeaponSpace(weapon, 20, 0);
+    if ( count < 1 )
+      count = 1;
+    if ( count > 90 )
+      count = 90;
+    slots = (count + 29) / 30;
+    inSlot = 30;
   }
-  ++v23;
-  SetBit_127712(v24->unknown76, v25);
-  goto LABEL_40;
+  for ( ; slots > 1; --slots )
+  {
+    SetCombatWeapon(&unit->weapons[slot++], weapon, inSlot, mods | 0x400, ammo);
+    count -= inSlot;
+  }
+  SetCombatWeapon(&unit->weapons[slot], weapon, count, mods | 0x400, ammo);
 }
-// 4BFAD: conditional instruction was optimized away because bx.2<2u
-// 4C7FF: v80 (stack slot) is unset on one path - the original reads the same uninitialized slot there
+
+/* the base of the defender: 6 = star base, 7 = battle station, 8 = star fortress */
+void SetupCombatBase_4BBD5(int size)
+{
+  const type_ship_size *hull = &shipSizes_18001E[size];
+  type_combat_unit *unit = &combatUnits_192864[numCombatUnits_1998C0];
+  int playerId = combatDefender_19988E;
+  bool moreSpace = players_197F98[playerId].techs[89] == 3;
+  int armor;
+  int beamSpace;
+  int16_t missileSpace;
+  int weapon;
+  int mods;
+  int slot;
+  int i;
+
+  strcpy(unit->name, shipSizeNameA_18003A[size]);
+  unit->unknown50 = GetBestComputer_5680D(playerId);
+  unit->unknown51 = GetBestArmor_5685F(playerId);
+  armor = armorTypes_17F638[unit->unknown51].strength;
+  unit->unknown170 = hull->unknown8;
+  unit->unknown194 = hull->unknown6 + hull->unknown6 * armor / 100;
+  if ( g_orion150 )   /* 1.50 4BCE1, 4BDA9, 4BE71: sub_1E13DC */
+    Hook150_1E13DC(hull->unknown2, moreSpace, &beamSpace, &missileSpace);
+  else
+  {
+    int space = moreSpace ? 5 * hull->unknown2 / 4 : hull->unknown2;
+
+    beamSpace = space / 2;
+    missileSpace = space - beamSpace;
+  }
+  unit->unknown37 = g_orion150 ? size : size - 4;   /* 1.50 4BD13, 4BDDB, 4BEA3 */
+  unit->unknown196 = size + 34;
+  unit->unknown30 = -1;
+  unit->unknown49 = 0;
+  unit->unknown32 = playerId;
+  unit->unknown312 = playerId;
+  unit->unknown36 = 0;
+  unit->unknown38 = GetBestShield_5679E(playerId);
+  for ( i = 0; i < 5; ++i )
+  {
+    unit->unknown76[i] = 0;
+    unit->unknown178[i] = 0;
+  }
+  AddBaseSpecials(unit, playerId);
+  unit->unknown170 += unit->unknown170 * armor / 100;
+  if ( CombatUnitHasWorkingSystem_4B0D3(numCombatUnits_1998C0, 27) )
+    unit->unknown170 *= 3;
+
+  memset(unit->weapons, 0, sizeof(unit->weapons));
+  /* 1.50 4C41B, 4C4D6, 4C616: the shares of the space sub_1E3C65, 1E3C70, 1E3C7B; the mods sub_1E3BAC, 1E3BC9, 1E3BF3 */
+  weapon = Hook150_1E3D80(playerId);
+  mods = g_orion150 ? Hook150_1EDE3B(weapon, 0) : 2;
+  slot = AddBaseBeams(unit, 0, weapon, mods, g_orion150 ? (int)Hook150_1EA2DF((int16_t)beamSpace, 0) : beamSpace / 2, 99);
+  weapon = GetBestWeapon_568EB(playerId);
+  mods = g_orion150 ? Hook150_1EDE3B(weapon, 1) : 0;
+  slot = AddBaseBeams(unit, slot, weapon, mods, g_orion150 ? (int)Hook150_1EA2DF((int16_t)beamSpace, 1) : beamSpace / 4, 198);
+  weapon = GetBestPointDefense_56A78(playerId);
+  mods = g_orion150 ? Hook150_1EDE3B(weapon, 2) : 4;
+  slot = AddBaseBeams(unit, slot, weapon, mods, g_orion150 ? (int)Hook150_1EA2DF((int16_t)beamSpace, 2) : beamSpace / 4, 198);
+  AddBaseMissiles(unit, slot, missileSpace);
+
+  for ( i = 0; i < 8; ++i )
+    unit->unknown184[i] = 1;
+  unit->unknown172 = CountCombatActions(unit);
+  unit->unknown173 = -1;
+  unit->unknown59 = 0;
+  unit->unknown192 = 0;
+  unit->unknown75 = 0;
+  unit->unknown175 = hull->unknown4;
+  CalcDesignCombatStats_36470((int)(intptr_t)unit);
+  if ( g_orion150 )   /* 1.50 4C993: sub_1E142B */
+    Hook150_1E142B(numCombatUnits_1998C0);
+  unit->unknown39 = CalcShieldStrength_494A8(numCombatUnits_1998C0);
+  for ( i = 0; i < 4; ++i )
+    unit->unknown41[i] = unit->unknown39;
+}
 
 
 //----- (0004C9F6) --------------------------------------------------------

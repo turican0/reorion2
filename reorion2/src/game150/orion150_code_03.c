@@ -3101,7 +3101,7 @@ int sub_1E3273(int a1, int a2, int a3)
   v8 = v7 - v6;
   v9 = *(_DWORD *)(a3 - 12);
   v5[129] = v8;
-  *(_WORD *)(*(_DWORD *)(a3 - 8) + ((int)(intptr_t)combatUnits_192864) + 39) = sub_494A8(v9, v8);
+  *(_WORD *)(*(_DWORD *)(a3 - 8) + ((int)(intptr_t)combatUnits_192864) + 39) = CalcShieldStrength_494A8(v9, v8);
   v10 = 0;
   do
   {

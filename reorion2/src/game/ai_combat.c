@@ -2303,7 +2303,7 @@ int sub_2BB06( int a1, int a2)
     v7 = &combatUnits_192864[a1];   /* wave 184: 2BB1D, the 16-bit sums on bx */
     v2 = (int16_t)((int16_t)sub_36B64(a1) + v7->unknown194 + v7->unknown170
                  - v7->unknown192);
-    v2 += sub_494A8(a1, a2);   /* wave 184: 2BB48 add ebx, eax */
+    v2 += CalcShieldStrength_494A8(a1);   /* wave 184: 2BB48 add ebx, eax */
   }
   else
   {

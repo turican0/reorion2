@@ -1493,7 +1493,7 @@ int sub_56A3A( int a1, int a2)
 
 
 //----- (00056A78) --------------------------------------------------------
-int16_t sub_56A78_131(int a1)
+int16_t GetBestPointDefense_56A78_131(int a1)
 {
   int16_t v1;
   int v2;
@@ -1576,7 +1576,7 @@ int16_t sub_56B26(int a1)
 
 
 //----- (00056BFA) --------------------------------------------------------
-int16_t sub_56BFA_131(int a1)
+int16_t GetBestMissile_56BFA_131(int a1)
 {
   int16_t i;
   int16_t v2;

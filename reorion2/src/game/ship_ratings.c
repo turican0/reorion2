@@ -71,7 +71,7 @@ int sub_5EB72( int a1, int a2, int a3)
     v5 = GetBestWeapon_568EB(a2);   /* wave 182: result was dropped */
     v6 = v5;
     v28 = v5;
-    v7 = sub_56BFA(a2);   /* wave 182: result was dropped */
+    v7 = GetBestMissile_56BFA(a2);   /* wave 182: result was dropped */
     v29 = v7;
     v26 = v7;
     if ( byte_199CB4 )
@@ -571,7 +571,7 @@ int sub_5F524(int a1, int a2)
   if ( byte_199CB4 == 1 )
     return 90;
   a1 = (int16_t)a1;
-  v2 = sub_56BFA(a1);
+  v2 = GetBestMissile_56BFA(a1);
   v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
   v4 = weaponTypes_17F803[v2].unknown22 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
@@ -1400,7 +1400,7 @@ static void ChooseBeams_60B59(int playerId, int size, type_beam_choice beams[BEA
   }
   else
   {
-    int defenceWeapon = known.count == 1 ? known.weapon[0] : sub_56A78_131(playerId);   /* 1.50 61034: not hooked */
+    int defenceWeapon = known.count == 1 ? known.weapon[0] : GetBestPointDefense_56A78_131(playerId);   /* 1.50 61034: not hooked */
     int bestNormal = 0;
     int bestHeavy = g_orion150 ? -1 : 0;   /* 1.50 61205 */
     int normalScore = 0;
