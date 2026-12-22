@@ -76,19 +76,19 @@ void InfoScreen_106CAC( int a1)
   {
     v5 = GetPictureBufferSize_12DAA4(24, 108);
     v6 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5);
-    v7 = (uint16_t)v4++;
+    v7 = v4++;
     v28[v7] = (int)v6;
   }
-  while ( (uint16_t)v4 < 7u );
+  while ( v4 < 7u );
   v8 = 0;
   do
   {
     v9 = GetPictureBufferSize_12DAA4(160, 20);
     v10 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
-    v11 = (uint16_t)v8++;
+    v11 = v8++;
     v29[v11] = v10;
   }
-  while ( (uint16_t)v8 < 7u );
+  while ( v8 < 7u );
   v36 = sub_1075AB((int)v30);
   DrawIncomeChart_107214((int)(intptr_t)v24, (int)v28, (int)v29, (int)v30);
   MarkPaletteChanged_1318D4(0, 255);
@@ -107,7 +107,7 @@ void InfoScreen_106CAC( int a1)
     AddMultiButtonField_115383(v15, v14, (int)&unk_17A28B, v13, (int)&v33, v23, &unk_17A28B, 41);
   }
   while ( v12 < 5u );
-  LOWORD(v16) = GetFieldCount_113E65();
+  v16 = GetFieldCount_113E65();
   v17 = v16;
   if ( language_199CAE )
     sprintf(v31, "%i,%i", stardate_192FD8 / 10, stardate_192FD8 % 10);
@@ -138,28 +138,28 @@ void InfoScreen_106CAC( int a1)
     {
       case 0:
         sub_103A1B();
-        v18 = (int16_t)v17;
-        v20 = InfoHistoryGraphPage_107E95((int)(intptr_t)v24, (int16_t)v17, a1);
+        v18 = v17;
+        v20 = InfoHistoryGraphPage_107E95((int)(intptr_t)v24, v17, a1);
         goto LABEL_17;
       case 1:
         sub_103A0C();
-        v18 = (int16_t)v17;
+        v18 = v17;
         v20 = InfoTechReviewPage_108057((int)(intptr_t)v24, v17);
         byte_183F42 = 0;
         goto LABEL_17;
       case 2:
         sub_1039FD();
-        v18 = (int16_t)v17;
+        v18 = v17;
         v20 = InfoRaceStatisticsPage_1089C6((int)(intptr_t)v24, v17);   /* wave 179: asm 0x107007 eax = &var_E0, edx = si */
         goto LABEL_17;
       case 3:
         sub_1039EE();
-        v18 = (int16_t)v17;
-        v20 = InfoTurnSummaryPage_108F98((int)(intptr_t)v24, (int16_t)v17);   /* wave 178: asm 0x106FD7 `mov edi, eax` */
+        v18 = v17;
+        v20 = InfoTurnSummaryPage_108F98((int)(intptr_t)v24, v17);   /* wave 178: asm 0x106FD7 `mov edi, eax` */
         goto LABEL_17;
       case 4:
-        v18 = (int16_t)v17;
-        v20 = InfoReferencePage_109331((int)(intptr_t)v24, (int16_t)v17);   /* wave 123: second argument; wave 178: result */
+        v18 = v17;
+        v20 = InfoReferencePage_109331((int)(intptr_t)v24, v17);   /* wave 123: second argument; wave 178: result */
 LABEL_17:
         a1 = v20;
         break;
@@ -331,15 +331,15 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   v37 = 19;
   do
   {
-    v11 = (uint16_t)v34;
-    v30 = (int16_t *)(intptr_t)*(uint32_t *)(v31 + 4 * (uint16_t)v33);   /* vlna 122 */
+    v11 = v34;
+    v30 = (int16_t *)(intptr_t)*(uint32_t *)(v31 + 4 * v33);   /* vlna 122 */
     v12 = v30;
     CreateBlankPicture_12D8F5(160, 20, v30);
     v13 = 4 * v11;
     AddPictureToBitmap_12F7E6(0, 0, v29, v12);
     sub_10A064(v30, (int)(intptr_t)off_183B77[v13 / 4], 1u, 7u);   /* vlna 122 */
     SetFontStyle_120BB5(2, (int)(intptr_t)off_183BCB[v13 / 4]);   /* vlna 122 */
-    if ( (_WORD)v34 )
+    if ( v34 )
     {
       v16 = v30;
       sprintf(v23, "%3i%%", *(_DWORD *)(v26 + v13));
@@ -347,12 +347,12 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
       v17 = 0;
       do
       {
-        v18 = (int16_t)v17;
-        v19 = (int16_t)v17++ / 2 + 1;
+        v18 = v17;
+        v19 = v17++ / 2 + 1;
         v21[v18] = v19;
       }
-      while ( (int16_t)v17 < 8 );
-      switch ( (int16_t)v36 )
+      while ( v17 < 8 );
+      switch ( v36 )
       {
         case 0:
           v35 = 20;
@@ -377,7 +377,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
       }
       v21[0] = v35;
       SetFontStyle_120BB5(2, v21);
-      LoadLbxMessage_249F9(aBilltextLbx, (int16_t)v37, v21, 40);
+      LoadLbxMessage_249F9(aBilltextLbx, v37, v21, 40);
       PrintToBitmapCentered_1229C5(108, 3, (int)v21, (int)v30);
     }
     else
@@ -399,7 +399,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     ++v33;
     ++v37;
   }
-  while ( (uint16_t)v33 < 7u );
+  while ( v33 < 7u );
   result = ReleaseBlock_1113CC(mainPool_192ED4, 3);
   byte_183B36 = -80;
   return result;
@@ -439,15 +439,15 @@ int sub_1075AB(int a1)
     v8 = 0;
     do
     {
-      v5 = 1000 * v7[(uint16_t)v8] / v2 + 5;
+      v5 = 1000 * v7[v8] / v2 + 5;
       v7[7] = 10;
       v5 /= 10;
-      *(_DWORD *)(a1 + 4 * (uint16_t)v8) = v5;
+      *(_DWORD *)(a1 + 4 * v8) = v5;
       if ( v5 )
         ++v4;
       ++v8;
     }
-    while ( (uint16_t)v8 < 7u );
+    while ( v8 < 7u );
   }
   return v4;
 }
@@ -481,15 +481,15 @@ int sub_10766E()
   v1 = 0;
   while ( 1 )
   {
-    v2 = (uint8_t)byte_183D95[(uint16_t)v1++];
+    v2 = (uint8_t)byte_183D95[v1++];
     v3 = v2 + 390;
-    if ( (uint16_t)v1 >= 0xAu )
+    if ( v1 >= 0xAu )
       v1 = 0;
     v14 = v3;
-    DrawLine_134D2D((int16_t)v0, 389, (int16_t)v0, v3, 177);
+    DrawLine_134D2D(v0, 389, v0, v3, 177);
     v4 = v0 + 1;
-    v5 = (int16_t)v4;
-    v6 = (int16_t)v4;
+    v5 = v4;
+    v6 = v4;
     v0 = v4 + 9;
     DrawLine_134D2D(v5, 389, v6, v14, 185);
     if ( (uint16_t)v0 > 0x24Cu )
@@ -501,9 +501,9 @@ int sub_10766E()
       DrawLine_134D2D(238, 140, 238, 396, 185);
       while ( 1 )
       {
-        v8 = (uint8_t)byte_183D95[(uint16_t)v7++];
+        v8 = (uint8_t)byte_183D95[v7++];
         v9 = 238 - v8;
-        if ( (uint16_t)v7 >= 0xAu )
+        if ( v7 >= 0xAu )
           v7 = 0;
         v10 = (int16_t)v16;
         PutPixel_12972D(v9 - 1, v16, 177);
@@ -561,8 +561,8 @@ int sub_10766E()
             ++v17;
             PrintCentered_1210FD(v15, 400, v13);
             v15 += 50;
-            v12 += (int16_t)v18;
-            if ( (int16_t)v17 >= 8 )
+            v12 += v18;
+            if ( v17 >= 8 )
               return step;   /* wave 183: 1078A2 mov eax, edi; jmp epilog 107667 */
           }
         }
@@ -707,27 +707,27 @@ void sub_10794C(int16_t a1)
     v7 = v9 + (uint8_t*)players_197F98;
     v41 = v9 + (uint8_t*)players_197F98;
     v11 = sub_1029D1(&v43);
-    while ( v10 < (int16_t)v43 )
+    while ( v10 < v43 )
     {
       v12 = 0;
-      if ( (_WORD)v47 )
+      if ( v47 )
         v12 = (uint16_t)word_17D638 * *(uint8_t *)(v41 + v11 + 2971);
-      if ( (_WORD)v45 )
+      if ( v45 )
       {
         v40 = *(uint8_t *)(v41 + v11 + 2621);
         v12 += v40 * (uint16_t)word_17D63E;
       }
-      if ( (_WORD)v46 )
+      if ( v46 )
       {
         v40 = *(uint8_t *)(v41 + v11 + 2271);
         v12 += v40 * (uint16_t)word_17D63C;
       }
-      if ( (_WORD)v52 )
+      if ( v52 )
       {
         v40 = *(uint8_t *)(v41 + v11 + 3321);
         v12 += v40 * (uint16_t)word_17D63A;
       }
-      v7 = 4 * v10 + 1400 * (int16_t)v54;
+      v7 = 4 * v10 + 1400 * v54;
       ++v11;
       *(_DWORD *)&v36[v7] = v12;
       if ( v11 >= 350 )
@@ -740,20 +740,20 @@ void sub_10794C(int16_t a1)
   while ( --v13 >= 0 )
   {
     v14 = v13;
-    LOWORD(v14) = (uint8_t)byte_199BA3[v13];
+    v14 = (uint8_t)byte_199BA3[v13];
     v15 = 0;
     v55 = v14;
     do
     {
-      for ( i = 0; i < (int16_t)v43; ++i )
+      for ( i = 0; i < v43; ++i )
       {
-        v40 = 1400 * (int16_t)v55;
+        v40 = 1400 * v55;
         v17 = i;
         sub_107D5B((int)&v36[v40], v17, v43);
       }
       ++v15;
     }
-    while ( (int16_t)v15 < 10 );
+    while ( v15 < 10 );
   }
   v18 = word_199934;
   v19 = 0;
@@ -761,7 +761,7 @@ void sub_10794C(int16_t a1)
   {
     v20 = 0;
     v21 = (uint8_t)byte_199BA3[v18];
-    while ( v20 < (int16_t)v43 )
+    while ( v20 < v43 )
     {
       *(_DWORD *)&v38[8] = 1400 * v21;
       v22 = *(_DWORD *)&v38[8] + 4 * v20;
@@ -783,12 +783,12 @@ void sub_10794C(int16_t a1)
         while ( v25 >= 0 )
         {
           v26 = v25;
-          LOWORD(v26) = (uint8_t)byte_199BA3[v25];
+          v26 = (uint8_t)byte_199BA3[v25];
           v27 = 0;
           v50 = v26;
-          while ( v27 < (int16_t)v43 )
+          while ( v27 < v43 )
           {
-            v28 = 4 * v27++ + 1400 * (int16_t)v50;
+            v28 = 4 * v27++ + 1400 * v50;
             *(_DWORD *)&v36[v28] = 100 * *(_DWORD *)&v36[v28] / v39;
           }
           --v25;
@@ -808,16 +808,16 @@ void sub_10794C(int16_t a1)
           LOWORD(v31) = *(uint8_t *)(v31 + 7);
           v49 = v29;
           v44 = v31;
-          while ( v32 < (int16_t)v43 )
+          while ( v32 < v43 )
           {
-            v33 = 1400 * (int16_t)v49 + 4 * v32;
+            v33 = 1400 * v49 + 4 * v32;
             v42 = 390 - *(_WORD *)&v36[v33];
             v34 = 390 - *(_WORD *)&v36[v33 + 4];
             v48 = a1 + v51;
             v53 = v34;
             DrawLine_134D2D(v51 + 1, (int16_t)(v42 + 1), (int16_t)(a1 + v51 + 1), v34 + 1, 177);
-            v29 = (int16_t)v42;
-            DrawLine_134D2D((int16_t)v51, (int16_t)v42, (int16_t)v48, (int16_t)v53, v44);
+            v29 = v42;
+            DrawLine_134D2D(v51, v42, v48, v53, v44);
             ++v32;
             v51 = v48;
           }
@@ -971,7 +971,7 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
   v4 = 0;
   do
   {
-    LOWORD(a3) = players_197F98[currentPlayer_19999C].infoPanel;
+    a3 = players_197F98[currentPlayer_19999C].infoPanel;
     a3 &= 1 << v4;
     v5 = (int16_t)v4++;
     *(v16a + v5) = a3;
@@ -1015,7 +1015,7 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
         v13 = 0;
         return nullsub_16(v13, i);
       }
-      if ( (int16_t)v12 < (int16_t)v20 )
+      if ( (int16_t)v12 < v20 )
       {
         if ( !(_WORD)v12 )
         {
@@ -1030,7 +1030,7 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
     }
     while ( !(_WORD)i );
   }
-  while ( (int16_t)i >= (int16_t)v20 );
+  while ( (int16_t)i >= v20 );
   v13 = i;
   return nullsub_16(v13, i);
 }
@@ -1096,9 +1096,9 @@ int DrawTechReview_108073(int a1, int16_t a2, int a3)
   v3 = 0;
   do
   {
-    dword_1AD1E0 = (int)&v34[64 * (uint16_t)v3];
-    qmemcpy(&v34[64 * (uint16_t)v3], &unk_183E15, 0x40u);
-    v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, (uint16_t)word_183E0D[(uint16_t)v3]);
+    dword_1AD1E0 = (int)&v34[64 * v3];
+    qmemcpy(&v34[64 * v3], &unk_183E15, 0x40u);
+    v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, (uint16_t)word_183E0D[v3]);
     v5 = dword_1AD1E0;
     *(_DWORD *)(dword_1AD1E0 + 22) = v4;
     sub_108611(v5, (int16_t)v3, v3);
@@ -1107,7 +1107,7 @@ int DrawTechReview_108073(int a1, int16_t a2, int a3)
     ++v3;
     *(_BYTE *)(*(_DWORD *)(v6 + 22) + 6) = 0;
   }
-  while ( (uint16_t)v3 < 4u );
+  while ( v3 < 4u );
   v37 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   v7 = GetPictureBufferSize_12DAA4(180, 150);
   dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
@@ -1199,7 +1199,7 @@ LABEL_10:
     v15 = v26;
     if ( word_19994C )
       break;
-    if ( (int16_t)v26 <= (int16_t)v40 )
+    if ( (int16_t)v26 <= v40 )
     {
       if ( !(_WORD)v26 )
       {
@@ -1215,7 +1215,7 @@ LABEL_10:
       LOBYTE(v15) = 1;
       goto LABEL_10;
     }
-    if ( (_WORD)v15 && (int16_t)v15 <= (int16_t)v40 )
+    if ( (_WORD)v15 && (int16_t)v15 <= v40 )
     {
       if ( (int16_t)v15 >= a2 )
         goto LABEL_9;
@@ -1304,9 +1304,9 @@ void sub_108611(int a1, int a2, uint16_t a3)
       a2 = (int)(intptr_t)curPlayerPtr_192BD8;
       if ( curPlayerPtr_192BD8->techs[*v4] == 3 )
       {
-        v6 = (uint16_t)a3;
+        v6 = a3;
         v7 = *v4;
-        v3[(uint16_t)a3 + 126] = *v4;
+        v3[a3 + 126] = *v4;
         a2 += v7;
         LOBYTE(a2) = *(_BYTE *)(a2 + 279);
         ++a3;
@@ -1351,28 +1351,28 @@ void sub_1086D6(int16_t a1, int16_t a2, uint16_t a3, int a4)
   v40 = a1;
   v39 = a2;
   v38 = a4;
-  if ( (uint16_t)a3 >= numPlayers_199998 )
+  if ( a3 >= numPlayers_199998 )
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x1075A1 je epilog funkce */
   v45 = 0;
-  v44 = 3753 * (uint16_t)a3 + (uint8_t*)players_197F98 + 2207;
+  v44 = 3753 * a3 + (uint8_t*)players_197F98 + 2207;
   while ( 1 )
   {
-    v27 = v44[(uint16_t)v45];
-    if ( !v27 && (uint16_t)v45 )
+    v27 = v44[v45];
+    if ( !v27 && v45 )
       goto LABEL_39;
     strcpy(v43, "^ ");
-    if ( (uint16_t)v45 )
+    if ( v45 )
     {
-      if ( (uint16_t)v45 == 15 )
+      if ( v45 == 15 )
       {
         if ( v27 >= 0 )
-          v28 = (char *)dword_192190[(uint16_t)v45];
+          v28 = (char *)dword_192190[v45];
         else
           v28 = (char *)dword_19220C;
       }
       else
       {
-        v28 = (char *)dword_192190[(uint16_t)v45];
+        v28 = (char *)dword_192190[v45];
       }
     }
     else
@@ -1384,9 +1384,9 @@ void sub_1086D6(int16_t a1, int16_t a2, uint16_t a3, int a4)
       ++v29;
     while ( *v29 );
     strcpy(v29, v28);
-    if ( g_orion150 && (uint16_t)v45 && (uint16_t)v45 < 0xAu )   /* 1.50 1087A7: sub_1E1327 - sub_1E8167, jmp loc_108871 */
-      sub_1E8167((_BYTE *)v43, (uint16_t)v45, v27);
-    if ( !(uint16_t)v45 || (uint16_t)v45 >= 0xAu || g_orion150 )
+    if ( g_orion150 && v45 && v45 < 0xAu )   /* 1.50 1087A7: sub_1E1327 - sub_1E8167, jmp loc_108871 */
+      sub_1E8167((_BYTE *)v43, v45, v27);
+    if ( !v45 || v45 >= 0xAu || g_orion150 )
     {
       v34 = v39;
       v35 = v40;
@@ -1394,9 +1394,9 @@ void sub_1086D6(int16_t a1, int16_t a2, uint16_t a3, int a4)
       v37 = v43;
       goto LABEL_38;
     }
-    if ( (uint16_t)v45 >= 2u )
+    if ( v45 >= 2u )
     {
-      if ( (uint16_t)v45 <= 2u )
+      if ( v45 <= 2u )
       {
         strcpy(v42, v43);
         if ( v27 >= 0 )
@@ -1418,7 +1418,7 @@ LABEL_26:
         strcpy(v33, v32);
         goto LABEL_36;
       }
-      if ( (uint16_t)v45 == 5 )
+      if ( v45 == 5 )
       {
         strcpy(v42, v43);
         if ( v27 >= 0 )
@@ -1448,7 +1448,7 @@ LABEL_38:
     v39 += fontLineSpacing_1B3EA2;
 LABEL_39:
     ++v45;
-    if ( (uint16_t)v45 >= 0x1Fu )
+    if ( v45 >= 0x1Fu )
       return;
   }
 }
@@ -1497,7 +1497,7 @@ char sub_1088A0_131( int16_t a1, int16_t a2, unsigned int a3)
           goto LABEL_14;
         }
         v9 = 5 * word_1AD1FA;
-        LOWORD(v8) = v13;
+        v8 = v13;
       }
       else
       {
@@ -1592,7 +1592,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   do
   {
     v2 = GetPictureBufferSize_12DAA4(183, 164);
-    v3 = (uint16_t)v40;
+    v3 = v40;
     v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
     v37 = 4 * v3;
     *(_DWORD *)&v32[v37 + 32] = v4;
@@ -1618,7 +1618,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
     }
     ++v40;
   }
-  while ( (uint16_t)v40 < 8u );
+  while ( v40 < 8u );
   if ( word_199934 > 4 )
     AddButtonField_1151B0(385, 427, (int)&unk_17A28B, (_WORD *)(uintptr_t)*(uint32_t *)(v25 + 80), &unk_17A28B, 40);
   AssignAutoFunction_1191CA(nullsub_17, 2);
@@ -1642,7 +1642,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
     v41 = 0;
     do
     {
-      v13 = (uint16_t)v41;
+      v13 = v41;
       LOWORD(v9) = word_183E57[v13];
       v39 = v9;
       LOWORD(v9) = word_183E5F[v13];
@@ -1673,7 +1673,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
       ++v41;
       ++v12;
     }
-    while ( (uint16_t)v41 < 4u );
+    while ( v41 < 4u );
     v17 = 5 * word_1AD1FA;
     word_1ACFEC[v17] = 242;
     word_1ACFEE[v17] = 0;
@@ -1709,7 +1709,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
         v21 = 0;
         return nullsub_17(v21, v20);
       }
-      if ( (int16_t)v9 < (int16_t)v24 )
+      if ( (int16_t)v9 < v24 )
       {
         if ( !(_WORD)v9 )
         {
@@ -1726,7 +1726,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
     }
     while ( !(_WORD)v20 );
   }
-  while ( (int16_t)v20 >= (int16_t)v24 );
+  while ( (int16_t)v20 >= v24 );
   v21 = v20;
   return nullsub_17(v21, v20);
 }
@@ -1773,10 +1773,10 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
   {
     v5 = (_BYTE *)(uintptr_t)*(uint32_t *)(result + 22);
     *(_BYTE *)(result + 21) = a2;
-    LOWORD(v6) = sub_EEBF8(currentPlayer_19999C);
+    v6 = sub_EEBF8(currentPlayer_19999C);
     v7 = v6;
     v15 = a2 + v6;
-    SetFontStyle_120BB5((uint16_t)v14, &unk_183B1E);
+    SetFontStyle_120BB5(v14, &unk_183B1E);
     SetFontLineSpacing_120E24((int16_t)v13);
     do
     {
@@ -1786,21 +1786,21 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
       v5[126] = v7;
       sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * v7] << 32) | (uint32_t)(uintptr_t)v12);   /* wave 183: 108F18 edx = report cx */
       v8 = MeasureTextHeightAlt_103CAF(*(_WORD *)(v4 + 4), (int)v12);
-      v9 = v8 % (uint16_t)v13;
-      v5[73] = v8 / (uint16_t)v13;
+      v9 = v8 % v13;
+      v5[73] = v8 / v13;
       v10 = 0;
       do
       {
-        v11 = (int16_t)v10++;
+        v11 = v10++;
         v5[v11 + 142] = 0;
-        v5[(int16_t)v10 + 126] = -1;
+        v5[v10 + 126] = -1;
         LOWORD(v9) = v5[73];
       }
-      while ( (int16_t)v10 < (int16_t)v9 );
+      while ( v10 < (int16_t)v9 );
       ++v7;
       v5 += 158;
     }
-    while ( v7 < (uint16_t)v15 );
+    while ( v7 < v15 );
     return sub_10A0A7(v4, v9, (int)v5);
   }
   return result;
@@ -1888,7 +1888,7 @@ LABEL_3:
         break;
       if ( (int16_t)v13 < word_1AD1FC || (int16_t)v13 > word_1AD200 )
       {
-        if ( (int16_t)v13 < (int16_t)v21 || (int16_t)v19 <= 0 )
+        if ( (int16_t)v13 < v21 || (int16_t)v19 <= 0 )
         {
           if ( !(_WORD)v13 )
           {
@@ -1929,7 +1929,7 @@ LABEL_3:
           byte_1AD208 = (char)v13;
         }
       }
-      if ( (_WORD)v12 && (int16_t)v12 < (int16_t)v21 )
+      if ( (_WORD)v12 && (int16_t)v12 < v21 )
         return v12;   /* wave 178: asm 0x1092B8 -> loc_108E55 */
     }
   }
@@ -2001,7 +2001,7 @@ int16_t InfoReferencePage_109331(int a1, int16_t a2)
     return ReferenceHowToPage_109762(a1);
   }
   sub_103990();
-  return ReferenceCategoriesPage_1093CD(a1, (int16_t)a2);
+  return ReferenceCategoriesPage_1093CD(a1, a2);
 }
 
 
@@ -2086,15 +2086,15 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
     if ( *(_BYTE *)dword_192C08[v5] > 0x39u )
     {
       v19 = (char *)dword_192C08[v5];
-      v26 = (uint16_t)v27;
-      v7 = &v22[3 * (uint16_t)v27];
-      v1 = (int16_t)v6;
+      v26 = v27;
+      v7 = &v22[3 * v27];
+      v1 = v6;
       /* PORT (vlna 123): asm `movsx edx, word ptr [ebp+82h+var_C]` je JESTE PRED
          `call sprintf_`, tedy y se bere z var_C (=v31) pred jeho zvysenim.
          IDA to spojila do int64 navratu sprintf a nechala `SWORD2(v8)` - text
          se pak kreslil na nesmyslne y a seznam v zelenem panelu na INFO byl
          prazdny. */
-      int16_t y31 = (int16_t)v31;
+      int16_t y31 = v31;
       v8 = sprintf(v7, "^ %s", v19);
       v31 += 20;
       Print_1212B3(221, y31, v7);
@@ -2117,17 +2117,17 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
   GetHelpLbxName_A6547(v24);
   v10 = 0;
   v32 = sub_127233(v24, 15, v2, v1);
-  while ( v10 < (uint16_t)v32 )
+  while ( v10 < v32 )
   {
     v11 = (char *)LbxReloadRecords_126BDD(v24, 15, v25, (int16_t)v10++, 1u, 84);
     *((_DWORD *)&v22[48] + (uint16_t)v9) = *((_DWORD *)v11 + 20);
     /* vlna 123: totez v druhem sloupci - `movsx edx, word ptr [var_10]` je pred
        `add [var_10], 14h`, takze y je hodnota v30 PRED zvysenim. */
-    int16_t y30 = (int16_t)v30;
+    int16_t y30 = v30;
     v30 += 20;
     v12 = &v21[3 * (uint16_t)v9];
     v9 = (int16_t *)((char *)v9 + 1);
-    v1 = (int16_t)v28;
+    v1 = v28;
     v13 = sprintf(v12, "^ %s", v11);
     v28 += 20;
     Print_1212B3(421, y30, v12);
@@ -2357,14 +2357,14 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     *(_DWORD *)&v26[4 * v4 + 9480] = v7;
   }
   while ( v8 < v9 );
-  for ( i = 0; (int16_t)i < v35; ++i )
+  for ( i = 0; i < v35; ++i )
   {
     for ( j = 0; ; ++j )
     {
-      v31 = (int16_t)j;
-      if ( v35 - 1 <= (int16_t)j )
+      v31 = j;
+      if ( v35 - 1 <= j )
         break;
-      v7 = &v26[158 * (int16_t)j + 165];
+      v7 = &v26[158 * j + 165];
       v10 = &v26[158 * v31 + 7];
       if ( strcmp(v10, v7) > 0 )
       {
@@ -2378,7 +2378,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       }
     }
   }
-  sub_10A0A7((int)&unk_183EE7, (int16_t)i, (int)v7);
+  sub_10A0A7((int)&unk_183EE7, i, (int)v7);
   v33 = AddButtonField_1151B0(386, 427, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 84), &unk_17A28B, 40);
   v12 = (int16_t *)AddButtonField_1151B0(398, 96, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 56), asc_17A289, 40);
   v13 = (_WORD *)(intptr_t)*(uint32_t *)(v25 + 60);

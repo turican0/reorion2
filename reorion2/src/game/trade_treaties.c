@@ -95,7 +95,7 @@ void sub_1014A4(type_player *a1)
             v34 = v29;
             if ( v7 >= 90 || v5 == 100 )
               sub_100BC5(v29, v27, &v34, -1);
-            sub_10130A(v29, v27, (int16_t)v34);
+            sub_10130A(v29, v27, v34);
           }
         }
         else if ( (v7 >= Hook150_CodeByte(0x1015DB, 60) || v5 == 100) && (v7 >= 80 || v5 == 100) )
@@ -503,7 +503,7 @@ void sub_101D53(int a1, int16_t a2)
   v6 = v4;
   if ( v5 >= v4 )
   {
-    LOWORD(v7) = v4;
+    v7 = v4;
   }
   else
   {
@@ -512,8 +512,8 @@ void sub_101D53(int a1, int16_t a2)
     else
       v8 = 0;
     v7 = v8 + v5 + v6 / 5;
-    if ( v6 < (int16_t)v7 )
-      LOWORD(v7) = v6;
+    if ( v6 < v7 )
+      v7 = v6;
   }
   *(_WORD *)(a1 + 2 * a2 + 1460) = v6;
   *(_WORD *)(a1 + 2 * a2 + 1444) = v7;
@@ -535,7 +535,7 @@ void sub_101DE5(int a1, int16_t a2)
   v6 = v4;
   if ( v5 >= v4 )
   {
-    LOWORD(v7) = v4;
+    v7 = v4;
   }
   else
   {
@@ -544,8 +544,8 @@ void sub_101DE5(int a1, int16_t a2)
     else
       v8 = 0;
     v7 = v8 + v5 + v6 / 5;
-    if ( v6 < (int16_t)v7 )
-      LOWORD(v7) = v6;
+    if ( v6 < v7 )
+      v7 = v6;
   }
   *(_WORD *)(a1 + 2 * a2 + 1494) = v6;
   *(_WORD *)(a1 + 2 * a2 + 1478) = v7;
@@ -591,13 +591,13 @@ void StartTradeTreaty_101EE3(type_player *a1, int16_t a2)
   a1->tradeTreaties[a2] = 1;
   v7 = -v3;
   v4 = &players_197F98[a2];
-  *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1444) = -(int16_t)v3;
+  *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1444) = -v3;
   v5 = CalcTradeTreatyIncome_101BA4((int)(intptr_t)a1, a2);   /* wave 184: result was dropped */
   *(_WORD *)((uint8_t*)a1 + 2 * a2 + 1460) = v5;
-  v4->tradeTreaties[(int16_t)v8] = 1;
-  *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1444) = v7;
+  v4->tradeTreaties[v8] = 1;
+  *(_WORD *)((uint8_t*)v4 + 2 * v8 + 1444) = v7;
   v6 = CalcTradeTreatyIncome_101BA4((int)(intptr_t)v4, v8);   /* wave 184: result was dropped */
-  *(_WORD *)((uint8_t*)v4 + 2 * (int16_t)v8 + 1460) = v6;
+  *(_WORD *)((uint8_t*)v4 + 2 * v8 + 1460) = v6;
   RecalcPlayerTotals_E2710(a1);
   RecalcPlayerTotals_E2710(v4);
 }
@@ -632,9 +632,9 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
   v9 = ((int)(intptr_t)v6) + 3753 * v3;
   *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1478) = v7;
   *(_WORD *)((uint8_t*)a1 + 2 * v8 + 1494) = CalcResearchTreatyBonus_101CC5((int)(intptr_t)a1, v8);
-  *(_BYTE *)(v9 + (int16_t)v10 + 1591) = 1;
-  *(_WORD *)(v9 + 2 * (int16_t)v10 + 1478) = v7;
-  *(_WORD *)(v9 + 2 * (int16_t)v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, (int16_t)v10);
+  *(_BYTE *)(v9 + v10 + 1591) = 1;
+  *(_WORD *)(v9 + 2 * v10 + 1478) = v7;
+  *(_WORD *)(v9 + 2 * v10 + 1494) = CalcResearchTreatyBonus_101CC5(v9, v10);
   RecalcPlayerTotals_E2710(a1);
   RecalcPlayerTotals_E2710((type_player *)(uintptr_t)(v9));   /* wave 184: 102030 mov eax, ecx; jmp 101F77 */
 }
@@ -730,7 +730,7 @@ int sub_10208A()
     v20[j + 700] = v6->totalPop + (g_orion150 ? v6->settlersFreighted : 0);   /* 1.50 102171: sub_1E511C */
     v20[j + 350] = v21[j];
     v19[j] = *(_DWORD *)((uint8_t*)v6 + 548);
-    while ( v20[j + 700] / (unsigned int)(uint16_t)v23 > 0xFA )
+    while ( v20[j + 700] / (unsigned int)v23 > 0xFA )
       ++v23;
     while ( v20[j + 350] / (unsigned int)v1 > 0xFA )
       ++v1;
@@ -742,8 +742,8 @@ int sub_10208A()
   for ( k = 0; k < numPlayers_199998; ++k )
   {
     v8 = k;
-    v22 = (uint16_t)v23;
-    v20[k + 700] /= (unsigned int)(uint16_t)v23;
+    v22 = v23;
+    v20[k + 700] /= (unsigned int)v23;
     v22 = v1;
     v20[k + 350] /= (unsigned int)v1;
     v22 = (uint16_t)v25;
@@ -759,11 +759,11 @@ int sub_10208A()
       v24 = 0;
       do
       {
-        v11 = 3753 * m + (uint8_t*)players_197F98 + (int16_t)v24;
+        v11 = 3753 * m + (uint8_t*)players_197F98 + v24;
         v22 = v11[2971];
         v12 = v22 * (uint16_t)word_17D638;
-        v22 = (uint16_t)v23;
-        v11[2971] = v12 / (uint16_t)v23;
+        v22 = v23;
+        v11[2971] = v12 / v23;
         v22 = v11[3321];
         v13 = v22 * (uint16_t)word_17D63A;
         v22 = v1;
@@ -778,7 +778,7 @@ int sub_10208A()
         ++v24;
         v11[2271] = v15 / v2;
       }
-      while ( (int16_t)v24 < 350 );
+      while ( v24 < 350 );
     }
     v22 = 3753 * m;
     v16 = (uint16_t)word_17D636 + v22 + (uint8_t*)players_197F98;
@@ -1291,7 +1291,7 @@ LABEL_30:
   v18 = 0;
   while ( v17 <= v14 )
   {
-    v19 = 2 * (int16_t)v18++;
+    v19 = 2 * v18++;
     VCALL(a1 + 30, void (*)(_DWORD, _DWORD))(v17++, *(int16_t *)(*(_DWORD *)(a1 + 4) + v19));
   }
   if ( *(int16_t *)(a1 + 28) > 0 )

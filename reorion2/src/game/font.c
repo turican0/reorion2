@@ -335,7 +335,7 @@ int PrintRight_1210B7(int16_t a1, int16_t a2, const char *a3)
   int16_t v3; // ax
 
   v3 = GetStringWidth_12066F(a3);
-  return Print_1212B3(a1 - (v3 - 1), (int16_t)a2, a3);
+  return Print_1212B3(a1 - (v3 - 1), a2, a3);
 }
 // 1210B7: could not find valid save-restore pair for ebx
 
@@ -348,7 +348,7 @@ int PrintCentered_1210FD(int16_t a1, int16_t a2, const char *a3)
   int16_t v3; // ax
 
   v3 = GetStringWidth_12066F(a3);
-  return Print_1212B3((int16_t)a1 - v3 / 2, (int16_t)a2, a3);
+  return Print_1212B3(a1 - v3 / 2, a2, a3);
 }
 // 1210FD: could not find valid save-restore pair for ebx
 
@@ -394,7 +394,7 @@ int sub_12126B( int16_t a1, int16_t a2, int a3, int a4)
   if ( a4 < 0 )
     v5 = 0;
   /* wave 165: 0x1212A0 / 0x1212A4 `movsx ..., word ptr [ebp+var_N]` */
-  return PrintDisplay_1212EB((int16_t)a1, (int16_t)a2, a3, v5);
+  return PrintDisplay_1212EB(a1, a2, a3, v5);
 }
 // 12126B: could not find valid save-restore pair for ebx
 
@@ -403,7 +403,7 @@ int sub_12126B( int16_t a1, int16_t a2, int a3, int a4)
 int Print_1212B3(int16_t a1, int16_t a2, const char *a3)
 {
   /* wave 165: 0x1212D7 / 0x1212DB `movsx ..., word ptr [ebp+var_N]` */
-  return PrintDisplay_1212EB((int16_t)a1, (int16_t)a2, a3, 0);
+  return PrintDisplay_1212EB(a1, a2, a3, 0);
 }
 
 
@@ -590,14 +590,14 @@ unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int a4, int16_
     if ( !v13 )
       a5 = 0;
     a5 -= GetStringWidth_12066F(a3);
-    if ( (int16_t)a5 > 0 )
+    if ( a5 > 0 )
     {
-      v9 = (int16_t)a5 % v13;
-      v11 = (int16_t)a5 / v13;
+      v9 = a5 % v13;
+      v11 = a5 / v13;
     }
     else
     {
-      LOWORD(a5) = 0;
+      a5 = 0;
     }
   }
   while ( 1 )
@@ -872,14 +872,14 @@ int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
     v8 = dword_184510 >> 16;
     v4 = (int16_t)(HIWORD(fontHeight_1B3E82) + v11);
     v5 = GetStringWidth_12066F(a3);
-    Fill_128C32(v10, (int16_t)v11, (int16_t)(v10 + v5), v4, v8);
+    Fill_128C32(v10, v11, (int16_t)(v10 + v5), v4, v8);
     sub_120705(dword_1B61E8 >> 16, 0);
     FindBrightestColor_122119();
     Print_1212B3(v10, v11, a3);
     v6 = (int16_t)(HIWORD(fontHeight_1B3E82) + v11);
     v7 = GetStringWidth_12066F(a3);
-    sub_124E80(v10, (int16_t)v11, (int16_t)(v10 + v7), v6);
-    SetWindow_128AB6(v14, v15, v16, (int16_t)v17);
+    sub_124E80(v10, v11, (int16_t)(v10 + v7), v6);
+    SetWindow_128AB6(v14, v15, v16, v17);
     sub_120705(v13, v12);
     result = v18;
     dword_1BBA28 = v18;
@@ -999,14 +999,14 @@ int sub_122309(uint16_t a1, int a2, const char *a3, int a4, int16_t a5)
       if ( !v13 )
         a5 = 0;
       a5 -= GetStringWidth_12066F(a3);
-      if ( (int16_t)a5 > 0 )
+      if ( a5 > 0 )
       {
-        v9 = (int16_t)a5 % v13;
-        v11 = (int16_t)a5 / v13;
+        v9 = a5 % v13;
+        v11 = a5 / v13;
       }
       else
       {
-        LOWORD(a5) = 0;
+        a5 = 0;
       }
     }
     while ( 1 )
@@ -1182,7 +1182,7 @@ int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, 
 
   /* 12280D-1228C3: x, y, the skipped columns (ecx, var_1C) and the width (arg_0) are read as words;
      sub_12260F passes the skip with 0xFFFF in the high word when x < 0 */
-  v9 = HIDWORD(qword_184530) * a2 + (int16_t)a1 - a4;
+  v9 = HIDWORD(qword_184530) * a2 + a1 - a4;
   v7 = 4 * a3;
   LOWORD(v7) = *(_WORD *)((char *)dword_1B3FA8 + v7);
   v14 = v7;
@@ -1197,7 +1197,7 @@ int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, 
     a7 = word_1B3EA0;
   for ( i = 0; a6 > i; ++i )
   {
-    while ( *(uint8_t *)((int16_t)v14 + dword_1B3E74) != 128 )
+    while ( *(uint8_t *)(v14 + dword_1B3E74) != 128 )
       ++v14;
     ++v14;
   }
@@ -1205,7 +1205,7 @@ int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, 
   for ( j = 0; v16 > j; ++j )
   {
     v12 = v9;
-    for ( k = *(_BYTE *)((int16_t)v14 + dword_1B3E74); k != 128; k = *(_BYTE *)(dword_1B3E74 + (int16_t)v14) )
+    for ( k = *(_BYTE *)(v14 + dword_1B3E74); k != 128; k = *(_BYTE *)(dword_1B3E74 + v14) )
     {
       if ( k <= 0x80u )
       {
@@ -1341,7 +1341,7 @@ char sub_122D8A(int a1, int a2, const char *a3, int a4, int16_t a5, int16_t *a6)
   v14 = (int16_t)GetStringWidth_12066F(a3);
   v9 = 0;
   v10 = 0;
-  LOWORD(v15) = 0;
+  v15 = 0;
   v12 = 0;
   v13 = 0;
   LOWORD(dword_1B61E8) = a1;
@@ -1374,14 +1374,14 @@ char sub_122D8A(int a1, int a2, const char *a3, int a4, int16_t a5, int16_t *a6)
             if ( !v12 )
               a5 = 0;
             a5 -= GetStringWidth_12066F(a3);
-            if ( (int16_t)a5 > 0 )
+            if ( a5 > 0 )
             {
-              v10 = (int16_t)a5 % v12;
-              v15 = (int16_t)a5 / v12;
+              v10 = a5 % v12;
+              v15 = a5 / v12;
             }
             else
             {
-              LOWORD(a5) = 0;
+              a5 = 0;
             }
           }
           while ( 1 )
@@ -1466,7 +1466,7 @@ int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
     v8 = (uint8_t)byte_1B3EA8[a3];
     if ( (a1 & 0x8000u) == 0 )
     {
-      LOWORD(v7) = 0;
+      v7 = 0;
     }
     else
     {
@@ -1481,7 +1481,7 @@ int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
     {
       if ( (a2 & 0x8000u) == 0 )
       {
-        LOWORD(v9) = 0;
+        v9 = 0;
       }
       else
       {
@@ -1529,7 +1529,7 @@ int sub_1231B1(
   curFlic_1BC2A8 = (type_flic_header *)a8;
   v13 = (char *)a8 + *(_DWORD *)&a8[2 * (*(int *)(a8 + 1) >> 16) + 6];
   v15 = *a8;
-  v14 = (int16_t)a1 + *a8 * a2 - a4;
+  v14 = a1 + *a8 * a2 - a4;
   v8 = 4 * a3;
   LOWORD(v8) = *(_WORD *)((char *)dword_1B3FA8 + v8);
   v17 = v8;
@@ -1556,7 +1556,7 @@ int sub_1231B1(
       PortDebug_Checkpoint("font.x_a1", a1);
       PortDebug_Checkpoint("font.znak_a3", a3);
       PortDebug_Checkpoint("font.a4", a4);
-      PortDebug_Checkpoint("font.offset_v17", (int16_t)v17);
+      PortDebug_Checkpoint("font.offset_v17", v17);
       PortDebug_Checkpoint("font.sirka_znaku", (uint8_t)byte_1B3EA8[a3]);
       PortDebug_Checkpoint("font.rows_a6", a6);
       PortDebug_Checkpoint("font.rows_a7", a7);
@@ -1566,7 +1566,7 @@ int sub_1231B1(
   for ( i = 0; a6 > i; ++i )
   {
     unsigned guard = 0;
-    while ( *(uint8_t *)((int16_t)v17 + dword_1B3E74) != 128 )
+    while ( *(uint8_t *)(v17 + dword_1B3E74) != 128 )
     {
       ++v17;
       // Pojistka proti zamrznuti cele hry, dokud neni pricina odstranena:
@@ -1575,7 +1575,7 @@ int sub_1231B1(
       if ( ++guard > 0x20000u )
       {
         PortDebug_Checkpoint("font.SCAN_UTEKL.glyph", a3);
-        PortDebug_Checkpoint("font.SCAN_UTEKL.offset", (int16_t)v17);
+        PortDebug_Checkpoint("font.SCAN_UTEKL.offset", v17);
         break;
       }
     }
@@ -1585,7 +1585,7 @@ int sub_1231B1(
   for ( j = 0; v19 > j; ++j )
   {
     v12 = v14;
-    for ( k = *(_BYTE *)((int16_t)v17 + dword_1B3E74); k != 128; k = *(_BYTE *)(dword_1B3E74 + (int16_t)v17) )
+    for ( k = *(_BYTE *)(v17 + dword_1B3E74); k != 128; k = *(_BYTE *)(dword_1B3E74 + v17) )
     {
       if ( k <= 0x80u )
       {

@@ -24,7 +24,7 @@ void PrintTextShrinkToFit_102DAB( int16_t a1, int16_t a2, int a3, int16_t a4, in
     v13 = byte_1B3EC8;
     v10 = fontCharSpacing_1B3EA6;
     v9 = HIWORD(fontIndex_1B61E4);
-    LOWORD(v12) = 0;
+    v12 = 0;
     v11 = fontEffect_1B3E86;
     v8 = GetFontHeight_122259();
     while ( 1 )
@@ -314,11 +314,11 @@ int sub_103259(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 
   v6 = word_1B3EA0;
   /* a3 = ebx = width, a4 = ecx = text; PrintWrappedText_10370A takes (x, y, text = ecx, width = ebx) */
-  PrintWrappedText_10370A(0, 0, a4, (int16_t)a3, 0, 0, 0);
-  v7 = (int16_t)a2 - (textBlockHeight_1ACEB8 - v6) / 2;   /* 10328D sub / cdq / sar */
-  if ( (int16_t)v7 < 0 )
+  PrintWrappedText_10370A(0, 0, a4, a3, 0, 0, 0);
+  v7 = a2 - (textBlockHeight_1ACEB8 - v6) / 2;   /* 10328D sub / cdq / sar */
+  if ( v7 < 0 )
     v7 = 0;
-  return PrintWrappedText_10370A((int16_t)a1, (int16_t)v7, a4, (int16_t)a3, 2, 1, a5);
+  return PrintWrappedText_10370A(a1, v7, a4, a3, 2, 1, a5);
 }
 
 
@@ -326,7 +326,7 @@ int sub_103259(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 /* wave 184: 1032DB push [arg_0] - eax, edx, ebx, ecx and one stack argument go on */
 int sub_1032D8(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 {
-  return sub_103259((int16_t)a1, (int16_t)a2, (int16_t)a3, a4, a5);
+  return sub_103259(a1, a2, a3, a4, a5);
 }
 
 
@@ -402,7 +402,7 @@ static char *ScientistLbx_103428(int16_t a1, const char *a2, char *a3)
   char v3[128]; // [ebp-0B4h]
   _BYTE v4[52]; // [ebp-34h]
 
-  sprintf(byte_1ACE98, a2, players_197F98[(int16_t)a1].picture);
+  sprintf(byte_1ACE98, a2, players_197F98[a1].picture);
   if ( !FindMoxSetPath_1114D7((_BYTE *)byte_1ACE98, v4) )
   {
     if ( FindMoxSetPath_1114D7((_BYTE *)a3, v4) )
@@ -580,7 +580,7 @@ int PrintWrappedText_10370A(
   v52 = 479 - word_1B3EA0;
   while ( 1 )
   {
-    v40 = *(_BYTE *)(v46 + (int16_t)v36);
+    v40 = *(_BYTE *)(v46 + v36);
     if ( !v40 )
       break;
     if ( v40 == 9 )
@@ -605,7 +605,7 @@ int PrintWrappedText_10370A(
       v41 = (uint8_t)byte_1B3EA8[v40] + v38;
       if ( v40 == 32 || v41 <= v47 )
       {
-        v42 = (int16_t)v37;
+        v42 = v37;
         ++v36;
         v38 = fontCharSpacing_1B3EA6 + v41;
         ++v37;
@@ -613,27 +613,27 @@ int PrintWrappedText_10370A(
       }
       else
       {
-        if ( (_WORD)v53 )
+        if ( v53 )
           v37 = v53;
-        if ( (_WORD)v55 )
+        if ( v55 )
           v36 = v55;
 LABEL_25:
-        while ( v51[(int16_t)v37 - 1] == 32 && (int16_t)v37 > 1 )
+        while ( v51[v37 - 1] == 32 && v37 > 1 )
           --v37;
-        if ( (int16_t)v37 > 0 || v39 == 13 )
+        if ( v37 > 0 || v39 == 13 )
         {
           if ( v39 == 8 )
           {
-            v43 = (int16_t)v37;
-            LOWORD(v37) = v37 + 1;
+            v43 = v37;
+            v37 = v37 + 1;
             v51[v43] = 45;
           }
           else
           {
             ++v36;
           }
-          v51[(int16_t)v37] = 0;
-    sub_1035AF(v49, v54, v47, (int)v51, (int16_t)a34, (uint8_t)a35, a36);
+          v51[v37] = 0;
+    sub_1035AF(v49, v54, v47, (int)v51, a34, a35, a36);
           LOWORD(v44) = fontLineSpacing_1B3EA2;
           v54 += v44;
           v37 = 0;
@@ -647,13 +647,13 @@ LABEL_25:
       }
     }
   }
-  v51[(int16_t)v37] = 0;
+  v51[v37] = 0;
   if ( (_WORD)v37 )
   {
     // vlna 65: asm `cmp word ptr [ebp+arg_76], 3 / mov [ebp+arg_76], 0`
-    if ( (int16_t)a34 == 3 )
+    if ( a34 == 3 )
       a34 = 0;
-    sub_1035AF(v49, v54, v47, (int)v51, (int16_t)a34, (uint8_t)a35, a36);
+    sub_1035AF(v49, v54, v47, (int)v51, a34, a35, a36);
   }
   HIWORD(v45) = HIWORD(v54);
   LOWORD(v45) = word_1B3EA0 + v54;
@@ -677,7 +677,7 @@ LABEL_25:
 // Sesterska sub_103933 se lisi jen tim, ze misto 0 posila svuj druhy parametr.
 int PrintWrappedTextEx_103915(int16_t a1, int16_t x, int16_t y, int str, int16_t w)
 {
-  return PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, (int16_t)w, (int16_t)a1, 1, 0);
+  return PrintWrappedText_10370A(x, y, str, w, a1, 1, 0);
 }
 
 
@@ -686,7 +686,7 @@ int PrintWrappedTextEx_103915(int16_t a1, int16_t x, int16_t y, int str, int16_t
    passed on: eax = x, edx = y, ebx = width, ecx = text, stack arg_0, arg_4 (retn 8) */
 int sub_103933(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int a6)
 {
-  return PrintWrappedText_10370A((int16_t)a1, (int16_t)a2, a4, (int16_t)a3, (int16_t)a5, 1, a6);   /* text = ecx = a4, width = ebx = a3 */
+  return PrintWrappedText_10370A(a1, a2, a4, a3, a5, 1, a6);   /* text = ecx = a4, width = ebx = a3 */
 }
 
 
@@ -713,7 +713,7 @@ int MeasureTextHeight_103952(int a1, int a2)
    and draw flag 0: eax = width, edx = text, ebx = style), result word_1A4EBA */
 int MeasureTextWidth_103971(int16_t _p0, _DWORD _p1, int16_t _p2)
 {
-  PrintWrappedText_10370A(0, 0, _p1, (int16_t)_p0, (int16_t)_p2, 0, 0);
+  PrintWrappedText_10370A(0, 0, _p1, _p0, _p2, 0, 0);
   return textBlockWidth_1ACEBA;
 }
 
@@ -3272,7 +3272,7 @@ void sub_106053( int a1)
     {
       v6 = v4;
       v9 = byte_18391E[8 * v7 + v5];
-      if ( (v9 & 2) != 0 && (uint16_t)++v8 > 3u )
+      if ( (v9 & 2) != 0 && ++v8 > 3u )
       {
         v9 = 1;
         if ( !dword_1ACF08->unknown14 )

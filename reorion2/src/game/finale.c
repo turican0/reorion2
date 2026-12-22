@@ -29,7 +29,7 @@ int sub_C5D75( int a1, int a2, int16_t *a3)
 //----- (000C5D97) --------------------------------------------------------
 unsigned int sub_C5D97(int16_t a1, int a2)
 {
-  return (unsigned int)(j___clock(a1, 0, a2) / (uint64_t)(unsigned int)(int16_t)a1) % (int16_t)a2;
+  return (unsigned int)(j___clock(a1, 0, a2) / (uint64_t)(unsigned int)a1) % (int16_t)a2;
 }
 
 
@@ -79,8 +79,8 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 int PrintWrappedCenteredVEx_C5ED3(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5, int16_t a6)
 {
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
-  a2 = a2 + (uint16_t)a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
-  return PrintWrappedTextEx_103915((int16_t)a6, (int16_t)a1, (int16_t)a2, a5, a3);
+  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
+  return PrintWrappedTextEx_103915(a6, a1, a2, a5, a3);
 }
 
 
@@ -88,8 +88,8 @@ int PrintWrappedCenteredVEx_C5ED3(int16_t a1, int16_t a2, int16_t a3, uint16_t a
 int PrintWrappedCenteredV_C5F14(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5)
 {
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
-  a2 = a2 + (uint16_t)a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
-  return PrintWrappedTextEx_103915(2, (int16_t)a1, (int16_t)a2, a5, a3);
+  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
+  return PrintWrappedTextEx_103915(2, a1, a2, a5, a3);
 }
 
 
@@ -112,7 +112,7 @@ int PickRandomPlayerColony_C5F5C( int a1)
   v3 = 0;
   for ( i = 0; (int16_t)i < numColonies_199996; ++i )
   {
-    if ( colonies_192B18[(int16_t)i].owner == a1 && Random_1247A0((int16_t)++v3) == 1 )
+    if ( colonies_192B18[(int16_t)i].owner == a1 && Random_1247A0(++v3) == 1 )
       v2 = i;
   }
   return v2;
@@ -146,7 +146,7 @@ int PickRandomAlivePlayer_C5FF7()
   v1 = 0;
   for ( i = 0; (int16_t)i < numPlayers_199998; ++i )
   {
-    if ( !players_197F98[(int16_t)i].eliminated && Random_1247A0((int16_t)++v1) == 1 )
+    if ( !players_197F98[(int16_t)i].eliminated && Random_1247A0(++v1) == 1 )
       v0 = i;
   }
   return v0;
@@ -698,8 +698,8 @@ void sub_C6AA4( int16_t a1)
 
   for ( i = 0; i < (uint8_t)byte_1831A5; ++i )
   {
-    if ( (int16_t)a1 == *(int16_t *)((char *)&word_1A0A06 + 23 * i)
-      || (int16_t)a1 == *(int16_t *)((char *)&word_1A0A08 + 23 * i) )
+    if ( a1 == *(int16_t *)((char *)&word_1A0A06 + 23 * i)
+      || a1 == *(int16_t *)((char *)&word_1A0A08 + 23 * i) )
     {
       v3 = 23 * i;
       v4 = PORT_PTR32(int16_t *, (char *)&dword_1A0A10 + v3);

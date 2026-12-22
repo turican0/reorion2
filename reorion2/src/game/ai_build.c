@@ -1155,12 +1155,12 @@ void sub_D0D2F(int16_t *a1)
         if ( v9 > 0 )
         {
           v10 = &players_197F98[(int16_t)a1];
-          v20 = (int16_t)v24;
-          if ( (int16_t)v24 + v21 < v10->bc
+          v20 = v24;
+          if ( v24 + v21 < v10->bc
             && (dword_1AA1EC[(int16_t)v7].unknown4[1] || v6 <= v10->bc - v21 - v20) )
           {
             v11 = CanCompleteBuildItem_E0FA4(&colonies_192B18[(int16_t)v7]);
-            if ( (unsigned int)(int16_t)v11 > 0x32 )
+            if ( (unsigned int)v11 > 0x32 )
               v11 = 50;
             v12 = 1000 * v11 * v11 / (v19 * v19);
             if ( (unsigned int)(v12 + 1) >= 0xFFFF )
@@ -1171,22 +1171,22 @@ void sub_D0D2F(int16_t *a1)
             if ( dword_1AA1EC[(int16_t)v7].unknown4[1] )
             {
               v25 = 1;
-              if ( (uint16_t)v23 < v17[(int16_t)v7] )
+              if ( v23 < v17[(int16_t)v7] )
               {
-                LOWORD(v13) = v17[(int16_t)v7];
+                v13 = v17[(int16_t)v7];
                 v23 = v13;
               }
             }
-            else if ( (uint16_t)v22 < v17[(int16_t)v7] )
+            else if ( v22 < v17[(int16_t)v7] )
             {
-              LOWORD(v13) = v17[(int16_t)v7];
+              v13 = v17[(int16_t)v7];
               v22 = v13;
             }
           }
         }
       }
     }
-    if ( (_WORD)v22 || (_WORD)v23 )
+    if ( v22 || v23 )
     {
       LOWORD(v7) = numColonies_199996;
       v14 = dword_1AA1EC;
@@ -1197,7 +1197,7 @@ void sub_D0D2F(int16_t *a1)
           if ( v25 )
           {
             if ( !v14[(int16_t)v7].unknown4[1]
-              || 4 * v17[(int16_t)v7] < 3 * (uint16_t)v23 )
+              || 4 * v17[(int16_t)v7] < 3 * v23 )
             {
               v17[(int16_t)v7] = 0;
             }
@@ -1205,7 +1205,7 @@ void sub_D0D2F(int16_t *a1)
           else
           {
             v18 = 4 * v17[(int16_t)v7];
-            if ( 3 * (uint16_t)v22 > v18 )
+            if ( 3 * v22 > v18 )
               v17[(int16_t)v7] = 0;
           }
         }

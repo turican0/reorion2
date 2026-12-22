@@ -154,15 +154,15 @@ char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, 
   v16 = a2;
   v18 = a3;
   v17 = a4;
-  v10 = a5 - (int16_t)a2;
-  v11 = a6 - (int16_t)a3;
-  v15 = a7 - (int16_t)a4;
+  v10 = a5 - a2;
+  v11 = a6 - a3;
+  v15 = a7 - a4;
   if ( v10 < 0 )
-    v10 = (int16_t)a2 - a5;
+    v10 = a2 - a5;
   if ( v11 < 0 )
-    v11 = (int16_t)a3 - a6;
+    v11 = a3 - a6;
   if ( v15 < 0 )
-    v15 = (int16_t)a4 - a7;
+    v15 = a4 - a7;
   dword_1BC794 = a8;
   v9 = 2;
   if ( v10 >= v11 && v10 >= v15 )
@@ -179,13 +179,13 @@ char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, 
     if ( v9 )
     {
       if ( v9 <= 1 )
-        dword_1BC790 = (int16_t)v18;
+        dword_1BC790 = v18;
       else
-        dword_1BC790 = (int16_t)v17;
+        dword_1BC790 = v17;
     }
     else
     {
-      dword_1BC790 = (int16_t)v16;
+      dword_1BC790 = v16;
     }
   }
   if ( v9 )
@@ -193,21 +193,21 @@ char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, 
     if ( v9 <= 1 )
     {
       LOBYTE(v14) = dword_1BC790;
-      v12 = (int16_t)v16 + (a5 - (int16_t)v16) * (dword_1BC790 - (int16_t)v18) / (a6 - (int16_t)v18);
-      v13 = (int16_t)v17 + (a7 - (int16_t)v17) * (dword_1BC790 - (int16_t)v18) / (a6 - (int16_t)v18);
+      v12 = v16 + (a5 - v16) * (dword_1BC790 - v18) / (a6 - v18);
+      v13 = v17 + (a7 - v17) * (dword_1BC790 - v18) / (a6 - v18);
     }
     else
     {
       LOBYTE(v13) = dword_1BC790;
-      v14 = (int16_t)v18 + (a6 - (int16_t)v18) * (dword_1BC790 - (int16_t)v17) / (a7 - (int16_t)v17);
-      v12 = (int16_t)v16 + (a5 - (int16_t)v16) * (dword_1BC790 - (int16_t)v17) / (a7 - (int16_t)v17);
+      v14 = v18 + (a6 - v18) * (dword_1BC790 - v17) / (a7 - v17);
+      v12 = v16 + (a5 - v16) * (dword_1BC790 - v17) / (a7 - v17);
     }
   }
   else
   {
     LOBYTE(v12) = dword_1BC790;
-    v14 = (int16_t)v18 + (a6 - (int16_t)v18) * (dword_1BC790 - (int16_t)v16) / (a5 - (int16_t)v16);
-    v13 = (int16_t)v17 + (a7 - (int16_t)v17) * (dword_1BC790 - (int16_t)v16) / (a5 - (int16_t)v16);
+    v14 = v18 + (a6 - v18) * (dword_1BC790 - v16) / (a5 - v16);
+    v13 = v17 + (a7 - v17) * (dword_1BC790 - v16) / (a5 - v16);
   }
   if ( v9 )
   {
@@ -221,10 +221,10 @@ char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, 
     sub_131E6B((int16_t *)&v16, &a5);
   }
   sub_132F27(v19, (uint8_t)v12, (uint8_t)v14, (uint8_t)v13);
-  byte_1BB359[4 * (int16_t)v19] = v12;
-  byte_1BB35A[4 * (int16_t)v19] = v14;
+  byte_1BB359[4 * v19] = v12;
+  byte_1BB35A[4 * v19] = v14;
   result = v13;
-  byte_1BB35B[4 * (int16_t)v19] = v13;
+  byte_1BB35B[4 * v19] = v13;
   return result;
 }
 // 131C27: conditional instruction was optimized away because %var_2C.4==2

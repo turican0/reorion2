@@ -317,7 +317,7 @@ int sub_15A590(int **a1, int a2, int a3)
   --(*a1)[5];
   if ( v14 )
     return 1;
-  sprintf(&byte_1C9440, "Driver could not install timbre bank %u, patch %u\n", (int16_t)v15 >> 8, (uint8_t)v15);
+  sprintf(&byte_1C9440, "Driver could not install timbre bank %u, patch %u\n", v15 >> 8, (uint8_t)v15);
   return -1;
 }
 
@@ -591,7 +591,7 @@ int sub_15ACA0(int *a1, int a2, int a3)
   AilCallDriver_13FBC8(*a1, 1283, 0, &v7);
   --a1[5];
   if ( !v7 )
-    sprintf(&byte_1C9440, "Driver could not install timbre bank %u, patch %u\n", (int16_t)v8 >> 8, (uint8_t)v8);
+    sprintf(&byte_1C9440, "Driver could not install timbre bank %u, patch %u\n", v8 >> 8, (uint8_t)v8);
   return v7;
 }
 
@@ -2556,7 +2556,7 @@ int sub_15E270(int a1, int a2, int a3, int a4)
   _DWORD v7[4]; // [esp+Ch] [ebp-10h] BYREF
 
   v7[2] = a4;
-  LOWORD(v5) = sub_15EB44();
+  v5 = sub_15EB44();
   do
   {
     sub_15E3A8((int)&v6, 4, 0, 1132, 0x46Cu, 0, 4);
@@ -2860,7 +2860,7 @@ int sub_15E68C()
     v1 = (char *)&dword_16853C - &byte_168130 + 1;
     v2 = 0;
     dword_1C9CAC = sub_15EBF0(v0, v1, 0, v10, v9, v10);
-    LOWORD(v12) = dword_1C9CB6;
+    v12 = dword_1C9CB6;
     v8 = dword_1C9CB6;
     v11 = dword_1C9CB2 + byte_168131 - &byte_168130;
     v7 = dword_1C9CB2;
@@ -3074,14 +3074,14 @@ int sub_15EA74(int a1, int a2)
   unsigned int v10; // [esp+24h] [ebp-1Ch]
   int16_t v11 = 0; // [esp+28h] [ebp-18h]
 
-  LOWORD(v11) = 0;
+  v11 = 0;
   v6[0] = 256;
   v10 = 0;
   v6[1] = (a1 + 15) >> 4;
   int386(49, v6, v6);
   if ( !v8 )
   {
-    LOWORD(v11) = v7;
+    v11 = v7;
     v4 = v7;
     sub_15EDB4(v10, (int)v6, (int)v6, a2, v10, v7, a1);
     sub_15E350(v10, v4, 0, a1);
@@ -3155,10 +3155,10 @@ int sub_15EBF0(int a1, int a2, int a3, int a4, int a5, unsigned int a6)
   int386(49, v8, v8);
   if ( !v11 )
   {
-    v6 = a5 + (uint16_t)v10 + ((uint16_t)v9 << 16);
+    v6 = a5 + v10 + (v9 << 16);
     if ( v6 < 0x100000 ) // PORT (wave 25q): asm `cmp eax, offset loc_100000` = constant 0x100000
     {
-      HIWORD(v12) = (a5 + (uint16_t)v10 + ((uint16_t)v9 << 16)) >> 4;
+      HIWORD(v12) = (a5 + v10 + (v9 << 16)) >> 4;
       LOWORD(v12) = v6 & 0xF;
     }
   }
@@ -3258,7 +3258,7 @@ int sub_15EDB4(int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7)
   int386(49, &v9, &v9);
   if ( v15 )
     return -33;
-  v8 = a5 + (uint16_t)v12 + (v11 << 16);
+  v8 = a5 + v12 + (v11 << 16);
   v11 = (uint16_t)(a5 + v12);
   v13 = HIWORD(a7);
   v10 = HIWORD(v8);
@@ -3464,7 +3464,7 @@ int sub_15F090()
     v20[1] = v7;
     v20[0] = 2;
     int386(49, v20, v20);
-    LOWORD(v23) = v20[0];
+    v23 = v20[0];
     v22 = v2 + 5;
     sub_15E3A8((int)v24, v2 + 5, (int)v20, (int)v21, v2 + 5, v20[0], 1);
     dword_18ACF0 = (v24[0] & 2) != 0;
@@ -4136,7 +4136,7 @@ int16_t sub_1607FC(int a1, _WORD *a2, int *a3)
   do
   {
     v3 = *a3++;
-    LOWORD(v3) = v3 ^ 0x8000;
+    v3 = v3 ^ 0x8000;
     v5 = v3;
     LOBYTE(result) = BYTE1(v3);
     HIBYTE(result) = v5;
@@ -4272,7 +4272,7 @@ int sub_160891(int a1, _WORD *a2, int *a3)
     v4 = a3[1];
     a3 += 2;
     result = v3 ^ 0x8000;
-    LOWORD(v4) = v4 ^ 0x8000;
+    v4 = v4 ^ 0x8000;
     v6 = result;
     LOBYTE(result) = BYTE1(result);
     BYTE1(result) = v6;
@@ -4333,7 +4333,7 @@ int sub_1608D0(int a1, _WORD *a2, int *a3)
     v4 = a3[1];
     a3 += 2;
     result = v3 ^ 0x8000;
-    LOWORD(v4) = v4 ^ 0x8000;
+    v4 = v4 ^ 0x8000;
     v6 = result;
     LOBYTE(result) = BYTE1(result);
     BYTE1(result) = v6;
@@ -4486,7 +4486,7 @@ int sub_160985(int a1, _WORD *a2, _WORD *a3, int *a4)
     v5 = a4[1];
     a4 += 2;
     result = v4 ^ 0x8000;
-    LOWORD(v5) = v5 ^ 0x8000;
+    v5 = v5 ^ 0x8000;
     v7 = result;
     LOBYTE(result) = BYTE1(result);
     BYTE1(result) = v7;
@@ -4549,7 +4549,7 @@ int sub_1609C8(int a1, _WORD *a2, _WORD *a3, int *a4)
     v5 = a4[1];
     a4 += 2;
     result = v4 ^ 0x8000;
-    LOWORD(v5) = v5 ^ 0x8000;
+    v5 = v5 ^ 0x8000;
     v7 = result;
     LOBYTE(result) = BYTE1(result);
     BYTE1(result) = v7;
@@ -8516,7 +8516,7 @@ int sub_162000(int a1)
     HIDWORD(v4) = 1;
   v5 = v4 / (v2[5] << 16);
   v6 = (char *)(v5 - (_DWORD)sub_10000);
-  if ( v5 <= (int)sub_10000 )
+  if ( v5 <= sub_10000 )
     v6 = (char *)sub_10000 - v5;
   if ( (unsigned int)v6 > dword_1C9558 )
   {

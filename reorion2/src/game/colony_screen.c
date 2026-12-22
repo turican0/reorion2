@@ -377,7 +377,7 @@ void PickUpColonists_B9C3D( int16_t a1, int16_t a2, int16_t a3)
   int16_t v5; // edi
   int v6; // [esp+4h] [ebp-8h]
 
-  if ( (colonies_192B18[a1].colonists[(int16_t)a2] & 0xF) == 9 )
+  if ( (colonies_192B18[a1].colonists[a2] & 0xF) == 9 )
   {
     v4 = GetEString_CDF5C(382);
     sub_C5B5F(v4);
@@ -390,10 +390,10 @@ void PickUpColonists_B9C3D( int16_t a1, int16_t a2, int16_t a3)
     while ( 1 )
     {
       v6 = a1;
-      if ( (int16_t)v5 >= colonies_192B18[v6].population )
+      if ( v5 >= colonies_192B18[v6].population )
         break;
       if ( sub_B9CE3(a1, a2, a1, v5) )
-        *((uint8_t*)&colonies_192B18[v6] + 4 * (int16_t)v5 + 13) &= ~2u;
+        *((uint8_t*)&colonies_192B18[v6] + 4 * v5 + 13) &= ~2u;
       ++v5;
     }
     UpdateColony_E2A70(a1, v5);
@@ -580,7 +580,7 @@ char MovePickedColonists_B9E94( int a1, int16_t a2)
           if ( (_WORD)v71 )
           {
             v51 = v7;
-            v37 = (int16_t)v71;
+            v37 = v71;
             v9 = (char *)GetEString_CDF5C(515);
             sprintf(v58, v9, v37, v51);
           }
@@ -600,7 +600,7 @@ char MovePickedColonists_B9E94( int a1, int16_t a2)
           if ( (_WORD)v71 )
           {
             v38 = v10;
-            v36 = (int16_t)v71;
+            v36 = v71;
             v12 = (char *)GetEString_CDF5C(516);
             sprintf(v58, v12, v36, v38, v52);
           }
@@ -722,7 +722,7 @@ LABEL_28:
         }
         else
         {
-          if ( (int16_t)v71 > 0 )
+          if ( v71 > 0 )
           {
             v55 = v71;
             v25 = GetEString_CDF5C(128);
@@ -755,7 +755,7 @@ LABEL_72:
   UpdateColonyScreen_BB1A6(word_182974, v1);
   if ( word_182974 != v57 )
     UpdateColonyScreen_BB1A6(v57, v1);
-  if ( (int16_t)v71 > 0 )
+  if ( v71 > 0 )
   {
     strcpy(v60, (char *)GetPlanetName_77B28(colonies_192B18[word_182974].planet));
     strcpy(v61, (char *)GetPlanetName_77B28(colonies_192B18[v57].planet));
@@ -1027,7 +1027,7 @@ void sub_BABA4(int16_t a1, int16_t a2, int16_t a3)
     }
     while ( v5 < 16 );
   }
-  FlicDrawCentered_C5CFF((int16_t)a1, (int16_t)a2, (int16_t *)dword_19F7C0);   /* wave 184: BAC47 jmp BAB8C */
+  FlicDrawCentered_C5CFF(a1, a2, (int16_t *)dword_19F7C0);   /* wave 184: BAC47 jmp BAB8C */
 }
 
 
@@ -1084,7 +1084,7 @@ int sub_BAC81( unsigned int a1)
     return LoadColonyGraphic_BBA8E(29);
   }
 LABEL_15:
-  if ( word_182C9A != (int16_t)v11 )
+  if ( word_182C9A != v11 )
   {
     word_182C9A = v11;
     v2 = lbxCachePool_193174;
@@ -1172,31 +1172,31 @@ int sub_BAE88()
   v0 = 0;
   do
   {
-    v1 = (int16_t)v0++;
+    v1 = v0++;
     word_19F9C0[v1] = -1000;
   }
-  while ( (int16_t)v0 < 5 );
+  while ( v0 < 5 );
   v2 = 0;
   do
   {
-    v3 = (int16_t)v2++;
+    v3 = v2++;
     word_182ACF[v3] = -1000;
   }
-  while ( (int16_t)v2 < 21 );
+  while ( v2 < 21 );
   v4 = 0;
   do
   {
-    v5 = (int16_t)v4++;
+    v5 = v4++;
     word_182AF9[v5] = -1000;
   }
-  while ( (int16_t)v4 < 2 );
+  while ( v4 < 2 );
   v6 = 0;
   do
   {
-    v7 = (int16_t)v6++;
+    v7 = v6++;
     word_19F7D4[v7] = -1000;
   }
-  while ( (int16_t)v6 < 42 );
+  while ( v6 < 42 );
   result = 0;
   do
   {
@@ -1816,10 +1816,10 @@ int LoadStarPictures_BB91D()
   {
     v2 = LbxReloadNext_126B42(aGstarLbx_0, v0++, mainPool_192ED4);
     v3 = (int)v2;
-    result = (int16_t)v1++;
+    result = v1++;
     dword_190688[result] = v3;
   }
-  while ( (int16_t)v1 < 10 );
+  while ( v1 < 10 );
   return result;
 }
 
@@ -1969,7 +1969,7 @@ LABEL_21:
 /* wave 182: 0xBBB9D jumps into the tail of sub_BBB9F (LbxCacheLoad_127C27) */
 int sub_BBB8A(int16_t a1)
 {
-  return LbxCacheLoad_127C27(aColony2Lbx, (int16_t)a1 + 19, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColony2Lbx, a1 + 19, lbxCachePool_193174);
 }
 
 
@@ -2130,7 +2130,7 @@ _BOOL1 sub_BBD37(int16_t a1, int16_t *a2, int16_t *a3)
         *a3 = i;
         return result;
       }
-      if ( !v5 && Random_1247A0((int16_t)++v8) == 1 )
+      if ( !v5 && Random_1247A0(++v8) == 1 )
       {
         *a2 = v3;
         *a3 = i;
@@ -2311,33 +2311,33 @@ LABEL_19:
         switch ( (int16_t)(v7 + 1) % 4 )
         {
           case 0:
-            result = (int16_t)v13;
-            dword_182AFD[6 * (int16_t)v11 + (int16_t)v13] = 3;
+            result = v13;
+            dword_182AFD[6 * v11 + v13] = 3;
             break;
           case 2:
-            result = 24 * (int16_t)v11;
-            *(int *)((char *)&dword_182AFD[(int16_t)v13] + result) = 40;
+            result = 24 * v11;
+            *(int *)((char *)&dword_182AFD[v13] + result) = 40;
             break;
           case 3:
-            result = (int16_t)v13;
-            dword_182AFD[6 * (int16_t)v11 + (int16_t)v13] = 41;
+            result = v13;
+            dword_182AFD[6 * v11 + v13] = 41;
             break;
           default:
-            result = (int16_t)v13;
-            dword_182AFD[6 * (int16_t)v11 + (int16_t)v13] = 14;
+            result = v13;
+            dword_182AFD[6 * v11 + v13] = 14;
             break;
         }
       }
       else if ( a2 == -1 )
       {
-        result = (int16_t)v13;
-        dword_182AFD[6 * (int16_t)v11 + (int16_t)v13] = 8;
+        result = v13;
+        dword_182AFD[6 * v11 + v13] = 8;
       }
     }
     else
     {
-      result = (int16_t)v13;
-      dword_182AFD[6 * (int16_t)v11 + (int16_t)v13] = a2;
+      result = v13;
+      dword_182AFD[6 * v11 + v13] = a2;
     }
     return result;
   }
@@ -2353,24 +2353,24 @@ LABEL_19:
     v9 = 0;
     do
     {
-      if ( !dword_182AFD[6 * (int16_t)v8 + (int16_t)v9] && Random_1247A0((int16_t)++v12) == 1 )
+      if ( !dword_182AFD[6 * v8 + v9] && Random_1247A0(++v12) == 1 )
       {
         v11 = v8;
         v13 = v9;
       }
       ++v9;
     }
-    while ( (int16_t)v9 < 6 );
+    while ( v9 < 6 );
     ++v8;
   }
-  while ( (int16_t)v8 < 6 );
-  if ( (int16_t)v11 == -1 || (int16_t)v13 == -1 && a2 != -3 )
+  while ( v8 < 6 );
+  if ( v11 == -1 || v13 == -1 && a2 != -3 )
     sub_BBFAE(a2, &v11, (int16_t *)&v13);
-  result = (int16_t)v11;
-  if ( (int16_t)v11 != -1 )
+  result = v11;
+  if ( v11 != -1 )
   {
-    result = (int16_t)v13;
-    if ( (int16_t)v13 != -1 )
+    result = v13;
+    if ( v13 != -1 )
       goto LABEL_19;
   }
   return result;
@@ -2418,7 +2418,7 @@ int sub_BC27F( int16_t a1)
           ++v2;
           word_19F99C[i] = word_19F99E[i];
         }
-        while ( (int16_t)v2 < 9 );
+        while ( v2 < 9 );
         word_19F9AE = -1;
       }
     }
@@ -2491,7 +2491,7 @@ int sub_BC30B(int16_t a1, char a2)
       {
         if ( !sub_BC21B(v3) )
         {
-          v5 = (int16_t)v26++;
+          v5 = v26++;
           word_19F99C[v5] = v3;
         }
       }
@@ -2538,14 +2538,14 @@ int sub_BC30B(int16_t a1, char a2)
             if ( dword_182AFD[7 * v11] && Random_1247A0(3u) == 1 || Random_1247A0(3u) == 1 )
             {
               v12 = 24 * v11;
-              v13 = v12 + 4 * (int16_t)v22;
+              v13 = v12 + 4 * v22;
               LOWORD(v12) = *(_WORD *)((char *)dword_182AFD + v13);
               v25 = v12;
               v20 = 24 * v24;
               v14 = v20 + 4 * v23;
               *(int *)((char *)dword_182AFD + v13) = *(int *)((char *)dword_182AFD + v14);
               v27 = 1;
-              *(int *)((char *)dword_182AFD + v14) = (int16_t)v25;
+              *(int *)((char *)dword_182AFD + v14) = v25;
             }
           }
         }
@@ -3095,7 +3095,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
     while ( 1 )
     {
       v10 = v25;   /* wave 182: 0xBCF3E switches on a4 in every pass */
-      if ( (int16_t)v28 >= v6 )
+      if ( v28 >= v6 )
         break;
       if ( v25 <= 3 )
       {
@@ -3121,7 +3121,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
   {
     if ( v25 <= 1 )
     {
-      if ( (int16_t)v28 <= 0 )
+      if ( v28 <= 0 )
       {
         word_182AF9[v22] = -1000;
       }
@@ -3142,7 +3142,7 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
         v18 = v17;
       if ( 260 / v18 <= 1 )
       {
-        LOWORD(v19) = 1;
+        v19 = 1;
       }
       else
       {
@@ -3150,13 +3150,13 @@ int sub_BCEA2(int a1, int a2, int a3, unsigned int a4)
           v17 = 1;
         v19 = 260 / v17;
       }
-      if ( (int16_t)v19 >= 30 )
+      if ( v19 >= 30 )
         word_182AB9 = 0;
       else
         word_182AB9 = 30 - v19;
     }
   }
-  return a2 + (int16_t)v28;
+  return a2 + v28;
 }
 
 
@@ -3603,7 +3603,7 @@ void sub_BDB79( int16_t a1)
   SetWindow_128AB6(517, 17, 639, 158);
   EnableClipping_12B634();
   sub_BAAC5(578, 77, a1);
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
+  a1 = a1;   /* wave 185: the original reads only the low word */
   DisableClipping_12B65C();
 }
 
@@ -3897,8 +3897,8 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
       }
       else
       {
-        v14 = (int16_t)v17;
-        v16 = (int16_t)v17;
+        v14 = v17;
+        v16 = v17;
         v13 = GetTechName_BB40D(v6);
         v7 = (char *)GetEString_CDF5C(263);
         sprintf(v15, v7, (char *)(intptr_t)v13, v14);
@@ -3983,7 +3983,7 @@ int sub_BE306(int16_t a1)
       v1 = -1;
       break;
   }
-  return LbxCacheLoad_127C27(aColonyLbx, (int16_t)v1 + 9, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aColonyLbx, v1 + 9, lbxCachePool_193174);
 }
 
 
@@ -4069,8 +4069,8 @@ int sub_BE508(int16_t result, int16_t a2)
   int v2; // ebx
   int v3; // eax
 
-  v2 = (int16_t)result;
-  if ( (int16_t)result != -1 )
+  v2 = result;
+  if ( result != -1 )
   {
     result = a2;
     if ( a2 != -1 )
@@ -4143,7 +4143,7 @@ char ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
             {
               v17 = GetBuildingName_BB3DB(v6);
               v9 = (char *)GetEString_CDF5C(263);
-              sprintf(v19, v9, (char *)(intptr_t)v17, (int16_t)v7);
+              sprintf(v19, v9, (char *)(intptr_t)v17, v7);
               v10 = ConfirmDialog_77658((int)v19);   /* wave 182: YES/NO answer was dropped */
               if ( v10 )
               {
@@ -4155,7 +4155,7 @@ char ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
                 }
                 RemoveColonyBuilding_145EA(curColony_19F7A8, v6, v6);
                 UpdateColony_E2A70(curColony_19F7A8, v6);
-                players_197F98[currentPlayer_19999C].bc += (int16_t)v7;
+                players_197F98[currentPlayer_19999C].bc += v7;
               }
 LABEL_21:
               word_19994C = 0;
@@ -4245,11 +4245,11 @@ void sub_BE960( int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
   v7 = a1;
   v8 = a3;
   v9 = (int16_t *)GetBuildingPicture_AF6DC(a2, a3, v7);
-  LOWORD(v10) = GetColonyGridPoint_BC5D8(a2, v8, 0);
+  v10 = GetColonyGridPoint_BC5D8(a2, v8, 0);
   v13 = v10 - 60;
   v11 = GetColonyGridPoint_BC5D8(a2, v8, 1) - 120;
   CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
-  AddPictureToBitmap_12F7E6((int16_t)-(int16_t)v13, (int16_t)-v11, v9, dword_19DD8C);
+  AddPictureToBitmap_12F7E6((int16_t)-v13, (int16_t)-v11, v9, dword_19DD8C);
   sub_12F2A2(dword_19DD8C, 240, 255);
   sub_131528((_WORD *)dword_19DD8C, &v16, &v15, &v14, &v12);
   EnableClipping_12B634();
@@ -4750,10 +4750,10 @@ int ResetStarPopupFields_BF500()
   v0 = 0;
   do
   {
-    v1 = (int16_t)v0++;
+    v1 = v0++;
     word_19F9CA[v1] = -1000;
   }
-  while ( (int16_t)v0 < 5 );
+  while ( v0 < 5 );
   result = 0;
   do
   {
@@ -5017,9 +5017,9 @@ LABEL_4:
     redrawBackground_182ACA = 1;
     return 1;
   }
-  for ( i = 0; (int16_t)i < 5; ++i )
+  for ( i = 0; i < 5; ++i )
   {
-    if ( *a1 == word_19F9CA[(int16_t)i] )
+    if ( *a1 == word_19F9CA[i] )
     {
       if ( byte_182ABB != 1 )
       {
@@ -5056,7 +5056,7 @@ LABEL_4:
       AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
       SetColonyScreenHelp_CDB01();
     }
-    else if ( *a1 == word_19F9C0[(int16_t)i] )
+    else if ( *a1 == word_19F9C0[i] )
     {
       if ( planets_1930D4[GetStarPlanet_79C54(dword_19F82C, i)].type == 3 )
       {
@@ -5066,7 +5066,7 @@ LABEL_4:
         return 1;
       }
     }
-    else if ( *a2 == word_19F9CA[(int16_t)i] )
+    else if ( *a2 == word_19F9CA[i] )
     {
       word_19F9EE = GetStarPlanet_79C54(dword_19F82C, i);
     }
@@ -5158,8 +5158,8 @@ LABEL_20:
   v11 = sprintf(v20, v10, v17, v18);
   LOWORD(v11) = ConfirmDialog_77658((int)v20);   /* wave 182: YES/NO answer was dropped */
   if ( (_WORD)v11 )
-    BuyColonyProduction_E109D((int16_t)a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
-  return UpdateColonyScreen_BB1A6(a1, (int16_t)a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
+    BuyColonyProduction_E109D(a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
+  return UpdateColonyScreen_BB1A6(a1, a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
 }
 
 
@@ -5690,7 +5690,7 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
 /* wave 182: 0xC0975 jumps into the tail of sub_BBB9F (LbxCacheLoad_127C27) */
 int GetPlanetPicture_C0965(int16_t a1)
 {
-  return LbxCacheLoad_127C27(aPlanetsLbx, (int16_t)a1, lbxCachePool_193174);
+  return LbxCacheLoad_127C27(aPlanetsLbx, a1, lbxCachePool_193174);
 }
 
 
@@ -5910,7 +5910,7 @@ int sub_C0DBC(int16_t a1)
   type_planet *v1; // eax
   uint8_t v2; // bl
 
-  v1 = &planets_1930D4[(int16_t)a1];
+  v1 = &planets_1930D4[a1];
   if ( v1->colony == -1 )
     v2 = v1->climate;
   else
@@ -5932,7 +5932,7 @@ void sub_C0E1D( int a1, int16_t a2, int a3)
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
   Fill_128C32((int16_t)(a1 + 5), (int16_t)(a2 + 2), (int16_t)(a1 + 176), (int16_t)(a2 + 195), 233);
   v4 = sub_C0DBC(a3);   /* wave 182: 0xC0E73 */
-  RemapPicture_133C9C(v4, (int16_t)a2);
+  RemapPicture_133C9C(v4, a2);
   v7 = a1;
   v5 = LoadColonyGraphic_BBA8E(14);
   FlicDraw_12A478(a1, a2, v5);

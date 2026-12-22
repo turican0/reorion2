@@ -135,7 +135,7 @@ void DrawGalaxyMinimap_90C4F(
     v35 = a7 + (int16_t)v45;
     v23 = 10 * v32 / v34;
     v24 = v23 + v35;
-    LOWORD(v23) = v21->owner;
+    v23 = v21->owner;
     v43 = v24;
     v44 = v23;
     if ( v21->spectralClass == 6 && byte_182ACE )
@@ -151,12 +151,12 @@ void DrawGalaxyMinimap_90C4F(
     }
     if ( !g_orion150 && v25->spectralClass == 5 )   /* 1.50 90EB0: nop */
       goto LABEL_34;
-    if ( (int16_t)v44 > -1 && (int16_t)v44 < 8 )
+    if ( v44 > -1 && v44 < 8 )
     {
       a3 = players_197F98[v25->owner].color;
       goto LABEL_35;
     }
-    if ( IsStarExploredBy_79E32(currentPlayer_19999C, k) || (unsigned int)(int16_t)v44 >= 0xFFFFFFFE )
+    if ( IsStarExploredBy_79E32(currentPlayer_19999C, k) || (unsigned int)v44 >= 0xFFFFFFFE )
 LABEL_34:
       a3 = 8;
 LABEL_35:
@@ -377,11 +377,11 @@ LABEL_6:
       v10 = 0;
       do
       {
-        v11 = (int16_t)v10;
-        v12 = v13[(int16_t)v10++];
+        v11 = v10;
+        v12 = v13[v10++];
         word_1992E8[v11] = v12;
       }
-      while ( (int16_t)v10 < 5 );
+      while ( v10 < 5 );
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x905FF je epilog funkce */
     }
   }
@@ -583,15 +583,15 @@ int sub_917DD( int16_t a1, int16_t a2)
     v4 = word_1992E8[v2];
     if ( word_192FDE[14 * v4] > word_1992C0[v4] )
     {
-      if ( (sub_91776(v4, &v8, &v7, &v13, &v6), (int16_t)v12 >= (int16_t)v8) && (int16_t)v12 <= (int16_t)v13
-        || (int16_t)v10 >= (int16_t)v8 && (int16_t)v10 <= (int16_t)v13
-        || (int16_t)v8 >= (int16_t)v12 && (int16_t)v8 <= (int16_t)v10
-        || (int16_t)v13 >= (int16_t)v12 && (int16_t)v13 <= (int16_t)v10 )
+      if ( (sub_91776(v4, &v8, &v7, &v13, &v6), v12 >= v8) && v12 <= v13
+        || v10 >= v8 && v10 <= v13
+        || v8 >= v12 && v8 <= v10
+        || v13 >= v12 && v13 <= v10 )
       {
-        if ( (int16_t)v11 >= (int16_t)v7 && (int16_t)v11 <= (int16_t)v6
-          || (int16_t)v9 >= (int16_t)v7 && (int16_t)v9 <= (int16_t)v6
-          || (int16_t)v7 >= (int16_t)v11 && (int16_t)v7 <= (int16_t)v9
-          || (int16_t)v6 >= (int16_t)v11 && (int16_t)v6 <= (int16_t)v9 )
+        if ( v11 >= v7 && v11 <= (int16_t)v6
+          || (int16_t)v9 >= v7 && (int16_t)v9 <= (int16_t)v6
+          || v7 >= v11 && v7 <= (int16_t)v9
+          || (int16_t)v6 >= v11 && (int16_t)v6 <= (int16_t)v9 )
         {
           v3 = 1;
         }
@@ -745,10 +745,10 @@ int sub_91ABC()
   v0 = 0;
   do
   {
-    v1 = (int16_t)v0++;
+    v1 = v0++;
     word_1992D4[v1] = -1000;
   }
-  while ( (int16_t)v0 < 5 );
+  while ( v0 < 5 );
   result = 0;
   do
   {
@@ -1025,13 +1025,13 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
   v13 = InboxScreen_91BD4(v9, (int16_t *)v10);
   LOBYTE(v12) = 1;
   v14 = byte_19C39D;
-  while ( !(_WORD)v23 )
+  while ( !v23 )
   {
     v13 = GetInput_1171AB(v13, v9, v8, v12);
     v9 = v13;
     if ( (int16_t)v13 == word_19C401 )
     {
-      if ( (int16_t)v22 > 0 )
+      if ( v22 > 0 )
         v23 = 1;
       ++v22;
     }
@@ -1045,12 +1045,12 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
     }
     if ( (int16_t)v9 == word_19C403 )
       v23 = 2;
-    if ( !(_WORD)v23 )
+    if ( !v23 )
     {
       v15 = SetPageOff_124D41();
       goto LABEL_29;
     }
-    if ( (_WORD)v23 == 2 && a7 )
+    if ( v23 == 2 && a7 )
     {
       SetPageOff_124D41();
       FlicSetFrame_12B753(dword_19C330, 1);

@@ -604,9 +604,9 @@ void ShowEventMessage_21371(int16_t a1, int a2)
   int64_t var4 = 0; // [esp+54h] [ebp-4h] OVERLAPPED
 
   v2 = a1;
-  v3 = (int16_t)a1;
+  v3 = a1;
   v42 = a1;
-  LOWORD(a1) = randomEvents_19ABA4[v3].player;
+  a1 = randomEvents_19ABA4[v3].player;
   v4 = -1;
   v39 = a1;
   v5 = v2;
@@ -892,12 +892,12 @@ LABEL_97:
           ++byte_19ACF0;
           if ( byte_199BE5 == 1 )
             LoadEventPicture_203CB(v42);
-          HIDWORD(v31) = (int16_t)v45;
-          DWORD2(v31) = (int16_t)v43;
-          DWORD1(v31) = (int16_t)v39;
+          HIDWORD(v31) = v45;
+          DWORD2(v31) = v43;
+          DWORD1(v31) = v39;
           LODWORD(v31) = (int16_t)var4;
-          FormatEventMessage_21B6D(v42 + 2, v4, (int16_t)v46, (int16_t)a2, (int16_t)var4, (int16_t)v39, (int16_t)v43,
-            (int16_t)v45, (int16_t)v41, (int16_t)v44, (int16_t)v48, (int16_t)v40, (int16_t)v47,
+          FormatEventMessage_21B6D(v42 + 2, v4, v46, (int16_t)a2, (int16_t)var4, v39, v43,
+            v45, v41, v44, v48, v40, v47,
             (char *)&unk_19AA74);   /* wave 183: asm 21A6A - eax, edx = si, ebx, ecx = di + 10 stack */
           byte_19ACEF = 0;
           if ( byte_199BE5 == 1 )
@@ -977,7 +977,7 @@ LABEL_30:
     case 0x20u:
       v15 = Random_1247A0(4u);
       v29 = v15;
-      LOWORD(v15) = randomEvents_19ABA4[v3].player;
+      v15 = randomEvents_19ABA4[v3].player;
       v4 = v29 - 1;
       goto LABEL_96;
     case 0x22u:
@@ -989,7 +989,7 @@ LABEL_94:
     case 0x23u:
       v15 = Random_1247A0(4u);
       v30 = v15;
-      LOWORD(v15) = randomEvents_19ABA4[v3].target;
+      v15 = randomEvents_19ABA4[v3].target;
       v4 = v30 - 1;
 LABEL_96:
       v45 = v15;
@@ -1058,7 +1058,7 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
         if ( g_orion150 && *Hook150_Ecode(0x1E30E9) )   /* 1.50 021C4F: sub_1E30C9 - a3 is the colony */
         {
           *Hook150_Ecode(0x1E30E9) = 0;
-          add = (const char *)GetPlanetName_77B28((int16_t)a3);
+          add = (const char *)GetPlanetName_77B28(a3);
         }
         else
         add = (const char *)GetPlanetName_77B28(colonies_192B18[a3].planet);
@@ -1081,38 +1081,38 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
         add = aS_24;   /* "s" */
         break;
       case 0x85:
-        add = (const char *)(base + 3753 * (int16_t)s2 + 21);
+        add = (const char *)(base + 3753 * s2 + 21);
         break;
       case 0x86:
-        add = (const char *)(intptr_t)techFields_17D904[(int16_t)s3].name;
+        add = (const char *)(intptr_t)techFields_17D904[s3].name;
         break;
       case 0x87:
         add = (const char *)(intptr_t)techFields_17D904[a4].name;
         break;
       case 0x88:
-        add = (const char *)(base + 3753 * (int16_t)s4 + 1);
+        add = (const char *)(base + 3753 * s4 + 1);
         break;
       case 0x89:
-        add = (const char *)&leaders_1930DC[(int16_t)s5];
+        add = (const char *)&leaders_1930DC[s5];
         break;
       case 0x8A:
-        add = (const char *)(base + 3753 * (int16_t)s6 + 21);
+        add = (const char *)(base + 3753 * s6 + 21);
         break;
       case 0x8B:
-        add = (const char *)&stars_19306C[(int16_t)s7];
+        add = (const char *)&stars_19306C[s7];
         break;
       case 0x8C:
         add = (const char *)(intptr_t)dword_192BF4[a4];
         break;
       case 0x8D:
-        add = (const char *)(intptr_t)techs_17E079[(int16_t)s8].name;
+        add = (const char *)(intptr_t)techs_17E079[s8].name;
         break;
       case 0x8E:
-        add = (const char *)(intptr_t)techs_17E079[(int16_t)s9].name;
+        add = (const char *)(intptr_t)techs_17E079[s9].name;
         break;
       case 0x8F:   /* "your" unless it is the player himself (21E73) */
         out[len] = 0;
-        if ( (int16_t)s2 != currentPlayer_19999C )
+        if ( s2 != currentPlayer_19999C )
         {
           LoadLbxMessage_249F9(aJimtext2Lbx_0, 61, tmp, 30);
           strcat(out, tmp);
@@ -1123,22 +1123,22 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
         continue;
       case 0x90:
         out[len] = 0;
-        if ( (int16_t)s2 == currentPlayer_19999C )
+        if ( s2 == currentPlayer_19999C )
         {
           LoadLbxMessage_249F9(aJimtext2Lbx_0, 62, tmp, 30);
           strcat(out, tmp);
           if ( !len )
             out[0] -= 32;
         }
-        else if ( (int16_t)s2 >= 0 )
+        else if ( s2 >= 0 )
         {
-          strcat(out, (const char *)(base + 3753 * (int16_t)s2 + 21));
+          strcat(out, (const char *)(base + 3753 * s2 + 21));
         }
         len = strlen(out);
         continue;
       case 0x91:
         out[len] = 0;
-        if ( (int16_t)s6 != currentPlayer_19999C )
+        if ( s6 != currentPlayer_19999C )
         {
           LoadLbxMessage_249F9(aJimtext2Lbx_0, 61, tmp, 30);
           strcat(out, tmp);
@@ -1147,14 +1147,14 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
         continue;
       case 0x92:
         out[len] = 0;
-        if ( (int16_t)s6 == currentPlayer_19999C )
+        if ( s6 == currentPlayer_19999C )
         {
           LoadLbxMessage_249F9(aJimtext2Lbx_0, 62, tmp, 30);
           strcat(out, tmp);
         }
-        else if ( (int16_t)s6 >= 0 )
+        else if ( s6 >= 0 )
         {
-          strcat(out, (const char *)(base + 3753 * (int16_t)s6 + 21));
+          strcat(out, (const char *)(base + 3753 * s6 + 21));
         }
         len = strlen(out);
         continue;
@@ -1303,7 +1303,7 @@ void StartRandomEvent_2230A( int a1)
   v1 = sub_24511();
   v58 = v1;
   v2 = 0;
-  if ( (int16_t)v1 != -1 )
+  if ( v1 != -1 )
     v2 = stardate_192FD8 - 35000 >= 50;
   if ( byte_199BDE == 1 && !v2 )
   {
@@ -1371,7 +1371,7 @@ LABEL_18:
     if ( !randomEvents_19ABA4[v7].status )
     {
       v59 = -1;
-      if ( (int16_t)v58 == -1 )
+      if ( v58 == -1 )
       {
         if ( v7 == 9 )
           goto LABEL_34;
@@ -1438,14 +1438,14 @@ LABEL_2257F:
       v11 = v59;
       v12 = sub_23B7D(v59);   /* wave 184: 225EE result */
       v57 = v12;
-      if ( (int16_t)v12 == -1 || (int8_t)players_197F98[v11].foreignPolicies[(int16_t)v12] >= 4 )
+      if ( v12 == -1 || (int8_t)players_197F98[v11].foreignPolicies[v12] >= 4 )
         v7 = -1;
     }
     if ( v7 == 8 )
     {
       v13 = PickRandomShip_23CED(v59);   /* wave 184: 22623 result */
       v62 = v13;
-      if ( (int16_t)v13 == -1 )
+      if ( v13 == -1 )
         v7 = -1;
     }
     if ( v7 == 10 )
@@ -1499,7 +1499,7 @@ LABEL_99:
       v21 = 17 * v20->planet;
       v61 = v19;
       v22 = sub_E0B4F((int16_t *)((uint8_t*)planets_1930D4 + v21), v59);   /* wave 182: 0x22785 cmp ax, [ebp+var_8] */
-      if ( (_WORD)v22 == (_WORD)v61 )
+      if ( (_WORD)v22 == v61 )
 LABEL_108:
         v7 = -1;
     }
@@ -1513,7 +1513,7 @@ LABEL_108:
     {
       v23 = PickRandomShip_23CED(v59);   /* wave 184: 227C2 result */
       v62 = v23;
-      if ( (int16_t)v23 == -1 )
+      if ( v23 == -1 )
         v7 = -1;
     }
     if ( v7 != -1 )
@@ -1626,7 +1626,7 @@ LABEL_159:
             v27 = 0x7FFF;
           goto LABEL_120;
         case 16:
-          LOWORD(v26) = (uint8_t)difficulty_199CB0;
+          v26 = (uint8_t)difficulty_199CB0;
           randomEvents_19ABA4[v7].target = a1;
           v61 = 2 * v26;
           v41 = Random_1247A0(8u) + 2 * v26;
@@ -1761,11 +1761,11 @@ int sub_22D57( char a1)
   v2 = 0;
   do
   {
-    v3 = (int16_t)v2++;
+    v3 = v2++;
     v30[v3] = 0;
     v30[v3 + 8] = -1;
   }
-  while ( (int16_t)v2 < 8 );
+  while ( v2 < 8 );
   if ( v32 )
   {
     for ( i = 0; i < numPlayers_199998; ++i )
@@ -1779,9 +1779,9 @@ int sub_22D57( char a1)
       }
     }
     v21 = 0;
-    for ( j = 0; (int16_t)j < v1; ++j )
+    for ( j = 0; j < v1; ++j )
     {
-      v23 = &players_197F98[(int16_t)v30[(int16_t)j + 8]];
+      v23 = &players_197F98[(int16_t)v30[j + 8]];
       if ( v21 < v23->totalPop )
       {
         v31 = j;
@@ -1818,9 +1818,9 @@ int sub_22D57( char a1)
       }
     }
     v8 = 32000;
-    for ( n = 0; (int16_t)n < v1; ++n )
+    for ( n = 0; n < v1; ++n )
     {
-      v10 = (int16_t)v30[(int16_t)n + 8];
+      v10 = (int16_t)v30[n + 8];
       if ( v8 > players_197F98[v10].totalPop )
       {
         v31 = n;
@@ -1879,11 +1879,11 @@ int16_t sub_22F5C( int16_t a1)
   v2 = 0;
   do
   {
-    v3 = (int16_t)v2++;
+    v3 = v2++;
     v20[v3] = 0;
     v19[v3] = -1;
   }
-  while ( (int16_t)v2 < 8 );
+  while ( v2 < 8 );
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v5 = &players_197F98[i];
@@ -2236,10 +2236,10 @@ void sub_23563()
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1++;
+    v2 = v1++;
     v12[v2] = 0;
   }
-  while ( (int16_t)v1 < 8 );
+  while ( v1 < 8 );
   for ( i = 0; ; ++i )
   {
     if ( i >= numStars_19999A )
@@ -2342,7 +2342,7 @@ LABEL_29:
             v14 = 1;
         }
       }
-      if ( (_WORD)v14 == 1 )
+      if ( v14 == 1 )
         ++v12[v5];
     }
   }
@@ -2353,7 +2353,7 @@ LABEL_29:
 /* an event hits the colony; the hits are counted from the number of its targets */
 static void EventHitsColony(type_bombardment *bombing, int16_t colonyId, int spores, int range)
 {
-  const type_colony *colony = &colonies_192B18[(int16_t)colonyId];
+  const type_colony *colony = &colonies_192B18[colonyId];
   int targets = colony->population;
   int hits;
   int i;
@@ -2551,7 +2551,7 @@ int sub_23B7D( int a1)
     if ( !players_197F98[i].eliminated
       && (uint16_t)GetBit_1276F0(players_197F98[a1].playerContacts, i)
       && i != a1
-      && Random_1247A0((int16_t)++v1) == 1 )
+      && Random_1247A0(++v1) == 1 )
     {
       v2 = i;   /* wave 184: 23BD9 mov ecx, ebx */
     }
@@ -2613,7 +2613,7 @@ int sub_23CA1( int16_t a1)
   for ( v3 = 0; v3 < 67; ++v3 )
   {
     v4 = &leaders_1930DC[v3];
-    if ( (int16_t)a1 == v4->playerIndex && (int8_t)v4->status >= 0 && Random_1247A0((int16_t)++v2) == 1 )
+    if ( a1 == v4->playerIndex && (int8_t)v4->status >= 0 && Random_1247A0(++v2) == 1 )
       v5 = v3;   /* wave 184: 23CDD mov ebx, edx */
   }
   return v5;   /* wave 184: 23CE6 mov eax, ebx */
@@ -2633,7 +2633,7 @@ int PickRandomShip_23CED( int16_t a1)
   for ( i = 0; i < numShips_199994; ++i )
   {
     v4 = &ships_197F9C[i];
-    if ( (int16_t)a1 == v4->owner && v4->status <= 1u && Random_1247A0((int16_t)++v2) == 1 )
+    if ( a1 == v4->owner && v4->status <= 1u && Random_1247A0(++v2) == 1 )
       v5 = i;   /* wave 184: 23D34 mov esi, edx */
   }
   return v5;   /* wave 184: 23D40 mov eax, esi */
@@ -2653,7 +2653,7 @@ int PickRandomColony_23D44( int a1)
   for ( i = 0; (int16_t)i < numColonies_199996; ++i )
   {
     v6 = (int16_t)i;
-    if ( a1 == colonies_192B18[v6].owner && !(uint8_t)colonies_192B18[v6].isOutpost && Random_1247A0((int16_t)++v3) == 1 )
+    if ( a1 == colonies_192B18[v6].owner && !(uint8_t)colonies_192B18[v6].isOutpost && Random_1247A0(++v3) == 1 )
       v2 = i;
   }
   return v2;
@@ -2673,7 +2673,7 @@ int sub_23DA0( int16_t a1)
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v4 = &colonies_192B18[i];
-    if ( (int16_t)a1 == v4->owner && !(int8_t)v4->buildings[9] && !v4->isOutpost && Random_1247A0((int16_t)++v2) == 1 )
+    if ( a1 == v4->owner && !(int8_t)v4->buildings[9] && !v4->isOutpost && Random_1247A0(++v2) == 1 )
       v5 = i;   /* 23DF0 mov esi, edx */
   }
   return v5;   /* wave 184: 23DFC jmp 23D97 (mov eax, esi) */

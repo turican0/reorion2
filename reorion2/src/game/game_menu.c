@@ -191,11 +191,11 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           LOWORD(v19) = word_19983C;
           v48 = v19 + 29;
           v24 = word_19983A + 24 + v50;
-          v25 = (int16_t)v53;
-          SetFontStyle_120BB5((int16_t)v55, v42);
+          v25 = v53;
+          SetFontStyle_120BB5(v55, v42);
           if ( dword_19C038->unknown170[v25] == 2 )
             strcpy(&saveSlotInfo_199699[v25 + 1], "* INVALID *");
-          v26 = (int16_t)v53;
+          v26 = v53;
           *((uint8_t*)dword_19C038 + v26 + 550) = GetSaveGameType_11FCC(v53);   /* wave 182: 0x7D6D1 */
           v28 = GetFontHeight_122259();
           v29 = (uint16_t)sub_115BEA(v48 - 3, v24, 200, v28, (int)&saveSlotInfo_199699[1 + v26], 30, 0, 0, 41, 0);
@@ -204,7 +204,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           ++v53;
           dword_19C038->unknown56[v26] = v29;
         }
-        while ( (int16_t)v53 < 10 );
+        while ( v53 < 10 );
         v30 = 0;
         v31 = 0;
         do
@@ -217,10 +217,10 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           v31 += 31;
           v35 = AddHiddenField_11438B(v33, v32 + v34 + 1, v44, v45, &unk_179597, 41);
           v36 = dword_19C038;
-          v37 = (int16_t)v30++;
+          v37 = v30++;
           dword_19C038->unknown124[v37] = v35;
         }
-        while ( (int16_t)v30 < 10 );
+        while ( v30 < 10 );
         v36->unknown56[10] = -1000;
         dword_19C038->unknown562 = (uint16_t)AddButtonField_1151B0(
                                                              word_19983C + 37,
@@ -505,7 +505,7 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
   byte_199F09 = 0;
   while ( 1 )
   {
-    if ( (_WORD)v16 )
+    if ( v16 )
     {
       for ( i = 0; i < 10; ++i )
       {
@@ -602,7 +602,7 @@ LABEL_37:
       v16 = 1;
       goto LABEL_37;
     }
-    if ( !(_WORD)v16 )
+    if ( !v16 )
     {
       SetPageOff_124D41();
       v11 = CallAutoFunction_1192D1();
@@ -928,7 +928,7 @@ void ChooseSaveSlot_7E154(int a1)
   byte_199F09 = 0;
   while ( 1 )
   {
-    if ( (_WORD)v19 )
+    if ( v19 )
     {
       for ( i = 0; i < 10; ++i )
       {
@@ -1018,7 +1018,7 @@ LABEL_37:
         *v14 = 1;
       }
     }
-    if ( !(_WORD)v19 )
+    if ( !v19 )
     {
       SetPageOff_124D41();
       DrawGameMenuScreen_7F206();
@@ -1277,7 +1277,7 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a3, int a4)
   {
     v15 = v16;
     memset(v11, 0, 25);
-    v4 = (_DWORD *)(a1 + 4 * (int16_t)v14);
+    v4 = (_DWORD *)(a1 + 4 * v14);
     if ( (int)*v4 <= 0 )
     {
       if ( (int)*v4 < 0 )
@@ -1314,7 +1314,7 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a3, int a4)
     ++v14;
     qmemcpy((void *)(a2 + (int16_t)v15), v11, 0x19u);
     a4 = 0;
-    if ( (int16_t)v14 >= 10 )
+    if ( v14 >= 10 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7D88C je epilog funkce */
   }
 }
@@ -1808,7 +1808,7 @@ LABEL_32:
     if ( byte_19C062 )
     {
       v34 = v31 + 24;
-      v13 = (int16_t)v37;
+      v13 = v37;
       sub_7E6C1(v37, (char *)((uint8_t*)dword_19C038 + 564), (char *)((uint8_t*)dword_19C038 + 572));
       v35 = 32;
       if ( byte_199BF1 == (_WORD)v36 )
@@ -1869,7 +1869,7 @@ LABEL_39:
       v34 = v21 + 24 + v31;
       if ( word_199830 == 2 )
       {
-        v22 = (int16_t)v37;
+        v22 = v37;
         sub_7E6C1(v37, (char *)((uint8_t*)dword_19C038 + 564), (char *)((uint8_t*)dword_19C038 + 572));
         if ( byte_199BF1 == (_WORD)v36 )
           v23 = ((int)(intptr_t)dword_19C038) + 572;
@@ -2017,12 +2017,12 @@ void sub_7F701(int a1, int a2)
        slo do CreateBlankPicture_12D8F5 obrovske w/h a memset32 prestrelil buffer. */
     CreateBlankPicture_12D8F5((int16_t)(v13 - v3 + 1), (int16_t)(v16 - v19 + 1), dword_19C150);
     AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown28, dword_19C150);
-    AddPictureToBitmap_12F7E6((int16_t)v3, (int16_t)v19, dword_19C150, dword_19C034);
+    AddPictureToBitmap_12F7E6((int16_t)v3, v19, dword_19C150, dword_19C034);
   }
   else
   {
     v9 = v19;
-    SetWindow_128AB6((int16_t)v3, (int16_t)v19, (int16_t)v13, (int16_t)v16);
+    SetWindow_128AB6((int16_t)v3, v19, v13, v16);
     EnableClipping_12B634();
     FlicDraw_12A478((int16_t)v3, v9, (uint32_t)dword_19C044->unknown28);
     ResetWindow_128BE7();
@@ -2032,13 +2032,13 @@ void sub_7F701(int a1, int a2)
   {
     CreateBlankPicture_12D8F5((int16_t)(v14 - v18 + 1), (int16_t)(v17 - v20 + 1), dword_19C150);
     AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown28, dword_19C150);
-    AddPictureToBitmap_12F7E6((int16_t)v18, (int16_t)v20, dword_19C150, dword_19C034);
+    AddPictureToBitmap_12F7E6((int16_t)v18, v20, dword_19C150, dword_19C034);
   }
   else
   {
     v10 = v20;
     v11 = v18;
-    SetWindow_128AB6((int16_t)v18, (int16_t)v20, (int16_t)v14, (int16_t)v17);
+    SetWindow_128AB6((int16_t)v18, v20, v14, v17);
     EnableClipping_12B634();
     FlicDraw_12A478(v11, v10, (uint32_t)dword_19C044->unknown28);
     ResetWindow_128BE7();
@@ -2256,13 +2256,13 @@ void DrawGameSettingsScreen_7FA28()
     PrintToBitmap_122A6E(v11, v9, v12, v10);
     v11 += 150;
     PrintToBitmap_122A6E(v11, v76, aAltF1, dword_19C034);
-    v14 = (int16_t)v91;
+    v14 = v91;
     v15 = (int)(intptr_t)dword_19C034;
     v16 = GetHString_7A990(0xA7u);
     v76 = v14;
     PrintToBitmap_122A6E(v13, v14, v16, v15);
     PrintToBitmap_122A6E(v11, v76, aAltF2, dword_19C034);
-    v17 = (int16_t)v98;
+    v17 = v98;
     v18 = (int)(intptr_t)dword_19C034;
     v19 = GetHString_7A990(0xA8u);
     v77 = v17;
@@ -2272,25 +2272,25 @@ void DrawGameSettingsScreen_7FA28()
     v20 = (int)(intptr_t)dword_19C034;
     v21 = GetHString_7A990(0xA9u);
     PrintToBitmap_122A6E(v13, v17, v21, v20);
-    v22 = (int16_t)v96;
+    v22 = v96;
     v23 = (int)(intptr_t)dword_19C034;
     v24 = GetHString_7A990(0xAAu);
     v76 = v22;
     PrintToBitmap_122A6E(v13, v22, v24, v23);
     PrintToBitmap_122A6E(v11, v76, aAltF5, dword_19C034);
-    v25 = (int16_t)v99;
+    v25 = v99;
     v26 = (int)(intptr_t)dword_19C034;
     v27 = GetHString_7A990(0xABu);
     v78 = v25;
     PrintToBitmap_122A6E(v13, v25, v27, v26);
     PrintToBitmap_122A6E(v11, v78, aAltF6, dword_19C034);
-    v28 = (int16_t)v97;
+    v28 = v97;
     v29 = (int)(intptr_t)dword_19C034;
     v30 = GetHString_7A990(0xACu);
     v76 = v28;
     PrintToBitmap_122A6E(v13, v28, v30, v29);
     PrintToBitmap_122A6E(v11, v76, aAltF7, dword_19C034);
-    v31 = (int16_t)v102;
+    v31 = v102;
     v32 = (int)(intptr_t)dword_19C034;
     v33 = GetHString_7A990(0xADu);
     v76 = v31;
@@ -2322,7 +2322,7 @@ void DrawGameSettingsScreen_7FA28()
     {
       v46 = *(int16_t *)(2 * v45++ + ((int)(intptr_t)dword_19C038) + 144);
       FlicSetFrame_12B753((uint32_t)dword_19C044->unknown36, v46);
-      v47 = (int16_t)v44;
+      v47 = v44;
       v44 += 17;
       AddPictureToBitmap_12F7E6(26, v47, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown36, dword_19C034);
     }
@@ -2404,7 +2404,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
   v11 = 0;
   byte_199F1A = 1;
   byte_19C066 = 0;
-  LOWORD(a1) = word_199830;
+  a1 = word_199830;
   v10 = a1;
   ClearFields_11C2F0();
   byte_199F09 = 0;
@@ -2514,7 +2514,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
         byte_199F28 = 1;
         AllocMainScreenBuffers_82348();
         SetPageOff_124D41();
-        LOWORD(v7) = DrawMainScreen_84E9D();
+        v7 = DrawMainScreen_84E9D();
         TogglePagesWithAudio_1077D(0, v4, v2, v8);
         sub_1172FC();
       }
@@ -2629,7 +2629,7 @@ void LoadSaveSlotNames_80556()
   v9 = 0;
   while ( 1 )
   {
-    qmemcpy(v8, (void *)(dword_192688 + (int16_t)v9), sizeof(v8));
+    qmemcpy(v8, (void *)(dword_192688 + v9), sizeof(v8));
     if ( !saveSlotInfo_199699[1 + v5].name[0] && v8[0])
     {
       v6 = GetHString_7A990(0xCBu);
@@ -2796,12 +2796,12 @@ void sub_80892()
   int16_t v0; // edx
 
   v0 = 100 * (100 * dword_19C038->unknown116 / 155) / 100;
-  if ( (int16_t)v0 <= 5 )
+  if ( v0 <= 5 )
   {
     DisableStreamMusic_113D23();
     StopStreamMusicReset_24831();
     optMusic_199BEF = 0;
-    LOWORD(v0) = 0;
+    v0 = 0;
     dword_19C038->unknown120 = 0;
   }
   else
@@ -2815,8 +2815,8 @@ void sub_80892()
     }
   }
   optMusicVolume_199BF0 = v0;
-  SetStreamMusicVolume_113C6B((int16_t)v0);
-  SetStreamMusicSampleVolume_113AF2((int16_t)v0);
+  SetStreamMusicVolume_113C6B(v0);
+  SetStreamMusicSampleVolume_113AF2(v0);
 }
 
 
@@ -2829,7 +2829,7 @@ int sub_80918( int a1)
   v2 = 100 * (100 * dword_19C038->unknown118 / 155) / 100;
   byte_199F09 = 0;
   optSoundFxVolume_199BEE = v2;
-  if ( (uint8_t)v2 <= 5u )
+  if ( v2 <= 5u )
   {
     optSoundFxVolume_199BEE = 0;
     sub_112686(0);
@@ -2881,12 +2881,12 @@ void sub_809AE( int a1)
     }
     else
     {
-      v8 = 124 * ((int16_t)v10 % 2) + word_19983C + 26;
-      v2 = 17 * (v9 + (int16_t)v10 / 2) + word_19983A + 41;
+      v8 = 124 * (v10 % 2) + word_19983C + 26;
+      v2 = 17 * (v9 + v10 / 2) + word_19983A + 41;
       v3 = AddHiddenField_11438B(
-             124 * ((int16_t)v10 % 2) + word_19983C + 26 + 23,
+             124 * (v10 % 2) + word_19983C + 26 + 23,
              v2,
-             124 * ((int16_t)v10 % 2) + word_19983C + 26 + 106,
+             124 * (v10 % 2) + word_19983C + 26 + 106,
              v2 + *(_WORD *)((uint32_t)dword_19C044->unknown36 + 2),
              &unk_179597,
              41);
@@ -2950,10 +2950,10 @@ int sub_80C6F( int a1, int a2)
   v4 = 1;
   do
   {
-    result = (int16_t)v4++;
+    result = v4++;
     *(_BYTE *)(a2 + result) += a1;
   }
-  while ( (int16_t)v4 < 8 );
+  while ( v4 < 8 );
   return result;
 }
 
@@ -2986,7 +2986,7 @@ char sub_80C8A( int16_t a1, int a2)
     // Zmereno v portu: sirka 11znakoveho retezce vysla 149225554, sirka
     // tecky 9371651 - dekompilat totiz `v10` pouzival CELY, takze se text
     // titulku kreslil daleko mimo obraz a v okne zbyl jen jeden blob.
-    PrintToBitmap_122A6E((int16_t)v10, 0, v9, a2);
+    PrintToBitmap_122A6E(v10, 0, v9, a2);
     if ( v9[0] )
       v3 = GetStringWidth_12066F(v9) + 4;
     else
@@ -2998,10 +2998,10 @@ char sub_80C8A( int16_t a1, int a2)
       v11 = 0;
       do
       {
-        PrintToBitmap_122A6E((int16_t)v10, 0, &aLnmhq[5], a2);   // asm: movsx eax, word ptr [ebp+var_8]
+        PrintToBitmap_122A6E(v10, 0, &aLnmhq[5], a2);   // asm: movsx eax, word ptr [ebp+var_8]
         v5 = GetStringWidth_12066F(&aLnmhq[5]);
         v10 += v5;
-        if ( (uint8_t)byte_19C09A <= (int16_t)v10 )
+        if ( (uint8_t)byte_19C09A <= v10 )
           v11 = 1;
       }
       while ( !v11 );
@@ -3076,7 +3076,7 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   // celoobrazovkove oblasti v10 - proto se menu objevilo rovnou otevrene.
   // Skutecna pricina byla az v sub_11CEF5 (orion_part_19.c), tady bylo vse
   // v poradku: pocet snimku sedel, dolni slovo v20 = 49 na obou stranach.
-  while ( !(_WORD)v21 )
+  while ( !v21 )
   {
     { static int n = 0; PortDebug_Checkpoint("anim.iterace", ++n); }
     MarkTime_12C2A0();
@@ -3105,10 +3105,10 @@ LABEL_14:
       v21 = 1;
       goto LABEL_15;
     }
-    if ( (_WORD)v9 == (_WORD)v20 )
+    if ( (_WORD)v9 == v20 )
       goto LABEL_14;
 LABEL_15:
-    for ( i = 0; i < 6 && !(_WORD)v21; ++i )
+    for ( i = 0; i < 6 && !v21; ++i )
     {
       v9 = i;
       if ( v12 == (int16_t)v18[i] )
@@ -3143,7 +3143,7 @@ LABEL_15:
         v21 = 1;
       }
     }
-    if ( !(_WORD)v21 )
+    if ( !v21 )
     {
       SetPageOff_124D41();
       v16 = DrawFileAnimationFrame_12C7CC();
@@ -3240,21 +3240,21 @@ void sub_81147()
     LOWORD(v0) = dword_19C078;
     v15 = 0;
     v13 = v0;
-    while ( (int16_t)v15 < word_19C098 )
+    while ( v15 < word_19C098 )
     {
-      if ( (_WORD)v15 == (_WORD)v14 )
+      if ( (_WORD)v15 == v14 )
       {
         qmemcpy(v10, v7, sizeof(v10));
         v4 = 1;
         v5 = 2 * ((int16_t)(dword_19C078 - 179) % 14 / 3);
         do
         {
-          v6 = (int16_t)v4++;
+          v6 = v4++;
           v10[v6] += v5;
         }
-        while ( (int16_t)v4 < 8 );
+        while ( v4 < 8 );
       }
-      else if ( (_WORD)v15 == (_WORD)v12 )
+      else if ( (_WORD)v15 == v12 )
       {
         qmemcpy(v10, v9, sizeof(v10));
         v1 = 1;
@@ -3262,10 +3262,10 @@ void sub_81147()
            * ((422 - dword_19C078) % 14 / 4);
         do
         {
-          v3 = (int16_t)v1++;
+          v3 = v1++;
           v10[v3] += v2;
         }
-        while ( (int16_t)v1 < 8 );
+        while ( v1 < 8 );
       }
       else
       {
@@ -3280,7 +3280,7 @@ void sub_81147()
       EnableClipping_12B634();
       ++v15;
       { static int n = 0; if ( n++ < 4 ) {
-          PortDebug_Checkpoint("tit.blit_x", (int16_t)v11);
+          PortDebug_Checkpoint("tit.blit_x", v11);
           PortDebug_Checkpoint("tit.blit_y", (int16_t)v13);
           // hlavicka sprite bufferu radku: +0 sirka, +2 vyska, +11 priznaky
           PortDebug_Checkpoint("tit.sprite_sirka",  *(uint16_t *)(uintptr_t)dword_19C070);
@@ -3492,7 +3492,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   {
     ServiceAudioTick_FE8BE(v14, v7, v4, a3);
     MarkBlock_1112EC(mainPool_192ED4, v7);
-    v8 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, (int16_t)v15, 1u, 127);
+    v8 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, v15, 1u, 127);
     ReleaseBlock_1113CC(mainPool_192ED4, 0);
     v13 = 254 * (int16_t)v14;
     strcpy((char *)(v13 + dword_19C06C), v8);
@@ -3500,7 +3500,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
     MarkBlock_1112EC(mainPool_192ED4, 0);
     v7 = 0;
     v4 = (int)(intptr_t)mainPool_192ED4;
-    v9 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, (int16_t)v15, 1u, 127);
+    v9 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, v15, 1u, 127);
     ReleaseBlock_1113CC(mainPool_192ED4, 0);
     ++v15;
     ++v14;
@@ -3552,7 +3552,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
 
   PortInput_Sync("816F2");   /* wave 183: anchor = DOSBox after=0x002A56F2 */
   sub_124B65();
-  LOWORD(v4) = ClearFields_11C2F0();
+  v4 = ClearFields_11C2F0();
   ServiceAudioTick_FE8BE(0, a1, a3, a4);
   v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx, 1, mainPool_192ED4);
@@ -3744,15 +3744,15 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   do
   {
     v7 = (int16_t *)(14 * v6);
-    v8 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v5, mainPool_192ED4);
+    v8 = LbxReloadNext_126B42(aMainmenuLbx, v5, mainPool_192ED4);
     v9 = (int)(intptr_t)mainPool_192ED4;
     v10 = v5 + 1;
     dword_19C090[v6].unknown0 = v8;
-    v11 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v9);
+    v11 = LbxReloadNext_126B42(aMainmenuLbx, v10, v9);
     v12 = (int)(intptr_t)mainPool_192ED4;
     ++v10;
     dword_19C090[v6].unknown4 = v11;
-    v13 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v12);
+    v13 = LbxReloadNext_126B42(aMainmenuLbx, v10, v12);
     v14 = dword_19C090;
     ++v6;
     *(int16_t *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 12) = -1000;
@@ -3889,12 +3889,12 @@ unsigned int sub_81D73()
     v0 = 0;
     do
     {
-      v1 = 14 * (int16_t)v0;
+      v1 = 14 * v0;
       word_192FEA[v1] = -1000;
       ++v0;
       word_192FEC[v1] = -1000;
     }
-    while ( (int16_t)v0 < 5 );
+    while ( v0 < 5 );
     word_19C176 = (uint16_t)AddButtonField_1151B0(244, 428, (int)&unk_179716, (_WORD *)dword_192EF8, asc_179714, 40);
     word_19C178 = (uint16_t)AddButtonField_1151B0(244, 455, (int)&unk_179716, (_WORD *)dword_192F00, asc_179717, 40);
     result = AddHiddenField_11438B(0, 0, 639, 479, &unk_179716, 41);

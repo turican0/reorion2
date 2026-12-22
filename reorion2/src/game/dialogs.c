@@ -132,8 +132,8 @@ void DrawShipDetails_7670E( int a1)
     byte_199F34 = 114;
     CopyColorRamp_8F6F8(3u, 111, 116, v67);
     SetFontStyle_120BB5(3, v67);
-    v5 = (int16_t)v76;
-    PrintWrappedCenteredVEx_C5ED3(18, (int16_t)v76, 299, 183, (int)v4 + 103, 0);
+    v5 = v76;
+    PrintWrappedCenteredVEx_C5ED3(18, v76, 299, 183, (int)v4 + 103, 0);
     ReleaseBlock_1113CC(mainPool_192ED4, v5);
   }
   else
@@ -209,11 +209,11 @@ void DrawShipDetails_7670E( int a1)
         v24 = 0;
         do
         {
-          v25 = (int16_t)v24;
-          v26 = byte_182078[(int16_t)v24++] + 3;
+          v25 = v24;
+          v26 = byte_182078[v24++] + 3;
           v66[v25] = v26;
         }
-        while ( (int16_t)v24 < 8 );
+        while ( v24 < 8 );
         SetFontStyle_120BB5(2, v66);
         if ( v23
           || players_197F98[currentPlayer_19999C].traits[27]
@@ -266,7 +266,7 @@ void DrawShipDetails_7670E( int a1)
     v42 = 0;
     v43 = v41;
     v75 = v83 + 5;
-    while ( v42 < 8 && !(_WORD)v79 )
+    while ( v42 < 8 && !v79 )
     {
       v70 = 129 * v59;
       v44 = 8 * v42;
@@ -291,7 +291,7 @@ void DrawShipDetails_7670E( int a1)
       }
       ++v42;
     }
-    if ( !(_WORD)v81 )
+    if ( !v81 )
     {
       v49 = v83;
       v50 = GetHString_7A990(0x9Fu);
@@ -372,7 +372,7 @@ int sub_76F22( int a1, int a2, int16_t *a3, int16_t *a4)
     }
     *a3 = i;
   }
-  if ( (int16_t)v5 == -1 )
+  if ( v5 == -1 )
   {
     for ( j = v12; j < v14 && !v13; ++j )
     {
@@ -472,19 +472,19 @@ int sub_77048(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
         *(_DWORD *)((char *)&a26 + 2) = FindStarAt_7A3E3(v35, v36);
         v34 = v44[SWORD1(a26) + 72] - SHIWORD(a27) / 2;
         v32 = PORT_A26_ARG6A / 2;
-        LOWORD(v33) = v44[SWORD1(a26)] - 3;
+        v33 = v44[SWORD1(a26)] - 3;
       }
       else
       {
         if ( word_1906C6[6 * i] == 2 )
         {
-          LOWORD(v34) = v44[SWORD1(a26) + 72] - HIWORD(a27);
+          v34 = v44[SWORD1(a26) + 72] - HIWORD(a27);
           v37 = v44[SWORD1(a26)] - 5;
           goto LABEL_15;
         }
         if ( word_1906C6[6 * i] < 5 )
         {
-          LOWORD(v34) = v44[SWORD1(a26) + 72] - HIWORD(a27);
+          v34 = v44[SWORD1(a26) + 72] - HIWORD(a27);
           v37 = PORT_A26_ARG6A + v44[SWORD1(a26)] - 5;
           goto LABEL_15;
         }
@@ -500,8 +500,8 @@ int sub_77048(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
     else
     {
       v32 = PORT_A26_ARG6A / 2;
-      LOWORD(v33) = v44[SWORD1(a26)] - 3;
-      LOWORD(v34) = v44[SWORD1(a26) + 72] + 4;
+      v33 = v44[SWORD1(a26)] - 3;
+      v34 = v44[SWORD1(a26) + 72] + 4;
     }
     v37 = v33 - v32;
 LABEL_15:
@@ -741,7 +741,7 @@ int ConfirmDialog_77658(int a1)
         if ( !(_WORD)v8 )
           TogglePagesWithAudio_1077D(v8, 0, 0, 0);
         v9 = ReleaseTime_12C2C6(2);
-        if ( (int16_t)v5 == word_19BF02 || (_WORD)v5 == (_WORD)v13 )
+        if ( (int16_t)v5 == word_19BF02 || (_WORD)v5 == v13 )
         {
           sub_779FC(v9, 2);
           word_19994C = 1;
@@ -1241,7 +1241,7 @@ int BuildPlayerShipList_7802A(int a1, int16_t a2, int16_t a3)
     id = shipListEntries_1975D4[i].ship;
     ship = (uint8_t *)&ships_197F9C[id];
     ok = ships_197F9C[id].design.name[0x63] == currentPlayer_19999C
-      && ((int16_t)a3 == 0xFF || (uint8_t)ships_197F9C[id].design.name[0x11] == (int16_t)a3);   /* 78070..78093 */
+      && (a3 == 0xFF || (uint8_t)ships_197F9C[id].design.name[0x11] == a3);   /* 78070..78093 */
     if ( g_orion150 && ship[0x64] == 5 )   /* 1.50 780A1: sub_169169 */
       shipListEntries_1975D4[i].selected = 0;
     if ( shipListEntries_1975D4[i].selected && ok )
@@ -1313,22 +1313,22 @@ int sub_7819E( int16_t a1, int16_t a2)
     LOWORD(v7) = *(_WORD *)(v7 + 74);
     v9 = v7;
   }
-  if ( (int16_t)v9 > -1 && (int16_t)v9 < numPlanets_1999A2 )
+  if ( v9 > -1 && v9 < numPlanets_1999A2 )
   {
     HIWORD(v6) = HIWORD(planets_1930D4);
-    LOWORD(v6) = planets_1930D4[(int16_t)v9].colony;
+    LOWORD(v6) = planets_1930D4[v9].colony;
   }
   if ( (int16_t)v6 == -1 || colonies_192B18[(int16_t)v6].owner != a2 )
   {
     sub_7862B(a1, a2, &v9);
-    if ( (int16_t)v9 <= -1 || (int16_t)v9 >= numPlanets_1999A2 )
+    if ( v9 <= -1 || v9 >= numPlanets_1999A2 )
     {
       return -1;
     }
     else
     {
       HIWORD(v6) = HIWORD(planets_1930D4);
-      LOWORD(v6) = planets_1930D4[(int16_t)v9].colony;
+      LOWORD(v6) = planets_1930D4[v9].colony;
     }
   }
   return v6;
@@ -1409,14 +1409,14 @@ int16_t GetFleetHead_7836A( int16_t a1)
 {
   if ( !numFleetHeads_199A02 )
     return 0;   /* asm `xor eax, eax` */
-  if ( (int16_t)a1 > numFleetHeads_199A02 )
+  if ( a1 > numFleetHeads_199A02 )
   {
     ResetMapFields_91A40();
     return 0;
   }
-  if ( (int16_t)a1 == numFleetHeads_199A02 )
+  if ( a1 == numFleetHeads_199A02 )
     return sub_789D4();   /* asm `jz sub_789D4` - koncovy skok */
-  return fleetHeads_192248[(int16_t)a1];   /* asm `mov ax, word_18A248[eax*2]` */
+  return fleetHeads_192248[a1];   /* asm `mov ax, word_18A248[eax*2]` */
 }
 
 
@@ -1794,9 +1794,9 @@ int sub_788AE(int16_t a1)
   int16_t t2;
   int t3;
 
-  t1 = (((int16_t)(a1) * 12) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x186C2) /* word_1906C2 */ + ((int16_t)(a1) * 12)));
-  t2 = (((int16_t)(t1) + (int16_t)(t1) * 4) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x1F5D4) /* shipList_1975D4 */ + ((int16_t)(t1) + (int16_t)(t1) * 4)));
-  t3 = (((int16_t)(t2) * 129) & ~0xFFFF) | (uint16_t)(*(int *)(intptr_t)((int)(intptr_t)ships_197F9C + ((int16_t)(t2) * 129) + 101));
+  t1 = (((a1) * 12) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x186C2) /* word_1906C2 */ + ((a1) * 12)));
+  t2 = (((t1) + (t1) * 4) & ~0xFFFF) | (*(int16_t *)(intptr_t)((int)(intptr_t)(dseg + 0x1F5D4) /* shipList_1975D4 */ + ((t1) + (t1) * 4)));
+  t3 = (((t2) * 129) & ~0xFFFF) | (uint16_t)(*(int *)(intptr_t)((int)(intptr_t)ships_197F9C + ((t2) * 129) + 101));
   return t3;
 }
 
@@ -1903,7 +1903,7 @@ int sub_78B0E( int16_t a1)
     v4 = fleetHeads_192248[i];
     while ( !v3 )
     {
-      if ( shipListEntries_1975D4[v4].ship == (int16_t)a1 )
+      if ( shipListEntries_1975D4[v4].ship == a1 )
       {
         v3 = 1;
         v1 = 1;
@@ -1994,7 +1994,7 @@ int sub_78CF2( int16_t a1)
   v4 = 0;
   for ( i = 0; i < 500 && !v3; ++i )
   {
-    if ( word_1906C2[6 * i] == word_1931C2[6 * (int16_t)a1] )
+    if ( word_1906C2[6 * i] == word_1931C2[6 * a1] )
     {
       v3 = 1;
       v4 = i;   /* 78D26 mov ecx, eax */
@@ -2053,8 +2053,8 @@ int sub_78D86(int a1)
       CalcFleetTravel_FF799(v2, i, v3);
       if ( ((char)v3[5]) )
       {
-        LOWORD(v1) = v3[4];
-        if ( (v3[4]) < (int16_t)v6 )
+        v1 = v3[4];
+        if ( (v3[4]) < v6 )
         {
           v7 = i;
           v6 = v1;

@@ -23,15 +23,15 @@ int sub_D1006( int a1)
         v5 = *(_BYTE *)(v4 + 1575);
         if ( v5 < 5u )
         {
-          if ( v5 == 4 && (int16_t)result < 1 )
+          if ( v5 == 4 && result < 1 )
             result = 1;
         }
         else if ( v5 <= 5u )
         {
-          if ( (int16_t)result < 2 )
+          if ( result < 2 )
             result = 2;
         }
-        else if ( v5 == 6 && (int16_t)result < 3 )
+        else if ( v5 == 6 && result < 3 )
         {
           result = 3;
         }
@@ -49,7 +49,7 @@ int sub_D108B_131(int16_t playerId, type_ship_design *from, type_ship_design *to
   int minimum = shipSizes_18001E[to->size].cost / 2;
   int price = 2 * ((int16_t)to->cost - (int16_t)from->cost);
 
-  sub_6E1A0((int16_t)playerId, &minimum);
+  sub_6E1A0(playerId, &minimum);
   return price < minimum ? minimum : price;
 }
 
@@ -619,16 +619,16 @@ int sub_D27A7(type_planet *a1, type_player *a2)
   switch ( a2->traits[1] )
   {
     case 0:
-      value = 2 * (int16_t)scaled + 75 * minerals;
+      value = 2 * scaled + 75 * minerals;
       break;
     case 50:
-      value = 3 * (int16_t)scaled + 70 * minerals;
+      value = 3 * scaled + 70 * minerals;
       break;
     case 100:
-      value = 4 * (int16_t)scaled + 65 * minerals;
+      value = 4 * scaled + 65 * minerals;
       break;
     case 0xCE:
-      value = 80 * minerals + (int16_t)scaled;
+      value = 80 * minerals + scaled;
       break;
   }
   if ( !a2->traits[18] )
@@ -2184,7 +2184,7 @@ _WORD *sub_D5D99(int a1)
   int v4; // ebx
 
   result = (_WORD *)&players_197F98[a1];
-  if ( (int16_t)players_197F98[a1].surplusFreighters < 0 || (int16_t)players_197F98[a1].surplusFood < 0 )
+  if ( players_197F98[a1].surplusFreighters < 0 || players_197F98[a1].surplusFood < 0 )
   {
     v3 = a1;
     v4 = 1 - players_197F98[v3].surplusFreighters * (uint8_t)difficulty_199CB0;
@@ -2457,10 +2457,10 @@ int sub_D6315(uint32_t *a1, uint32_t *a2)
   v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2);
   v5 -= v3;
   v6 = v4 - v2;
-  if ( (int16_t)v6 != (int16_t)v5 )
-    return (int16_t)v5 - (int16_t)v6;
-  if ( (int16_t)v3 != (int16_t)v2 )
-    return (int16_t)v2 - (int16_t)v3;
+  if ( v6 != v5 )
+    return v5 - v6;
+  if ( v3 != v2 )
+    return v2 - v3;
   return (*a1 & 0xF) - (*a2 & 0xF);
 }
 
@@ -2485,12 +2485,12 @@ int sub_D63A6(uint32_t *a1, uint32_t *a2)
   v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
   v6 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
   v7 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2) + v5 - 2 * v6;
-  if ( (int16_t)v7 != (int16_t)v4 )
-    return (int16_t)v7 - (int16_t)v4;
-  if ( (int16_t)v2 != (int16_t)v5 )
-    return (int16_t)v5 - (int16_t)v2;
-  if ( (int16_t)v3 != (int16_t)v6 )
-    return (int16_t)v3 - (int16_t)v6;
+  if ( v7 != v4 )
+    return v7 - v4;
+  if ( v2 != v5 )
+    return v5 - v2;
+  if ( v3 != v6 )
+    return v3 - v6;
   return (*a1 & 0xF) - (*a2 & 0xF);
 }
 
@@ -3169,18 +3169,18 @@ void sub_D7171(int a1, int a2)
         if ( ((v2 & 4) != 0 || (v2 & 8) != 0) && (int8_t)v3->foodPerFarmer )
           v12[v5] += (int16_t)v3->totalFood;
         if ( (v2 & 0x10) != 0 || (v2 & 0x20) != 0 )
-          v12[v5] += (uint8_t)v3->population;
+          v12[v5] += v3->population;
         if ( (v2 & 0x100) != 0 || (v2 & 0x200) != 0 )
           v12[v5] += (int16_t)v3->netIndustry;
         if ( (v2 & 0x1000) != 0 || (v2 & 0x2000) != 0 )
           v12[v5] += (int16_t)v3->totalResearch;
         if ( ((v2 & 0x4000) != 0 || (v2 & 0x8000) != 0) && (int8_t)players_197F98[v13].traits[0] / 2 != 3 )
-          v12[v5] += (uint8_t)v3->population;
+          v12[v5] += v3->population;
         if ( (v2 & 0x400) != 0 || (v2 & 0x800) != 0 )
         {
           v15 = 361;
           v15 = dword_1AA1EC[v4 / 361].unknown1;
-          v6 = v15 - (uint8_t)v3->population;
+          v6 = v15 - v3->population;
           if ( v6 > 0 )
             v12[v5] += v6;
         }

@@ -74,10 +74,10 @@ int sub_5EB72( int a1, int16_t a2, int16_t a3)
     if ( byte_199CB4 )
     {
       v8 = v24 + 5;
-      LOWORD(v31) = 0;
-      LOWORD(v9) = shipSizes_18001E[v8].unknown16;
-      LOWORD(v10) = shipSizes_18001E[v8].unknown18;
-      LOWORD(v27) = v9;
+      v31 = 0;
+      v9 = shipSizes_18001E[v8].unknown16;
+      v10 = shipSizes_18001E[v8].unknown18;
+      v27 = v9;
     }
     else
     {
@@ -92,7 +92,7 @@ int sub_5EB72( int a1, int16_t a2, int16_t a3)
 
         v27 = (int)Hook150_1EA2DF(h, 1) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 0);
         v31 = (int)Hook150_1EA2DF(h, 0) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 2);
-        t = Hook150_1EA2DF((int16_t)v25, 3);
+        t = Hook150_1EA2DF(v25, 3);
         LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 16, 0x14u, 0);
         v9 = t % (int)v12;
         v10 = t / (int)v12;
@@ -103,23 +103,23 @@ int sub_5EB72( int a1, int16_t a2, int16_t a3)
           / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 0);
       v31 = SWORD2(v12) / 2 / 2 / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 2);
       LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 15, 0x14u, 0);
-      v9 = (int16_t)v25 % (int)v12;
-      v10 = (int16_t)v25 / (int)v12;
+      v9 = v25 % (int)v12;
+      v10 = v25 / (int)v12;
       }
     }
-    v13 = GetPlayerShieldStrength_5F871(v23, (uint16_t)v9);
+    v13 = GetPlayerShieldStrength_5F871(v23, v9);
     v14 = weaponTypes_17F803[v28].maxDamage - v13;
     if ( v14 < 0 )
       v14 = 0;
-    v15 = v14 * (int16_t)v27 * v30 / 100;
+    v15 = v14 * v27 * v30 / 100;
     v16 = 3 * weaponTypes_17F803[v28].maxDamage / 2 - v13;
     if ( v16 < 0 )
       v16 = 0;
-    v17 = v30 * (int16_t)v31 * v16 / 100 + v15;
+    v17 = v30 * v31 * v16 / 100 + v15;
     v18 = weaponTypes_17F803[v26].maxDamage - v13;
     if ( v18 < 0 )
       v18 = 0;
-    v2 = (int16_t)v10 * v18 + v17;
+    v2 = v10 * v18 + v17;
     if ( !byte_199CB4 )
     {
       v19 = shipSizes_18001E[v24 + 5].structure;
@@ -190,7 +190,7 @@ int sub_5EED4( int16_t a1)
 /* wave 181: movsx edx, dx / cwde, returns the result of CalcShipFirepower_5EF4B. */
 unsigned int CalcShipRawFirepower_5EF09( int16_t a1, int16_t a2)
 {
-  return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, 0);
+  return CalcShipFirepower_5EF4B(a1, a2, 0);
 }
 
 
@@ -200,8 +200,8 @@ unsigned int CalcShipFirepowerVsShields_5EF17( int16_t a1, int16_t a2)
 {
   int16_t v3; // ax
 
-  v3 = GetPlayerShieldStrength_5F871((int16_t)a2, (int16_t)a2);
-  return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, v3);
+  v3 = GetPlayerShieldStrength_5F871(a2, a2);
+  return CalcShipFirepower_5EF4B(a1, a2, v3);
 }
 
 
@@ -331,18 +331,18 @@ LABEL_43:
       {
         v25 = a1;
         v26 = sub_5F2F6(a1, v23, 100, 129 * v25);
-        LOWORD(v26) = v26 - ships_197F9C[v25].structureDamage;
+        v26 = v26 - ships_197F9C[v25].structureDamage;
         if ( !byte_199CB4 )
-          LOWORD(v26) = v26 - ships_197F9C[v25].armorDamage;
+          v26 = v26 - ships_197F9C[v25].armorDamage;
         v37 = v26;
-        if ( (int16_t)v26 > 100 )
-          v27 = (((int16_t)v26 - 100) / 4)
+        if ( v26 > 100 )
+          v27 = ((v26 - 100) / 4)
               + 100;
         else
-          v27 = v26 + (100 - (int16_t)v26) / 10;
+          v27 = v26 + (100 - v26) / 10;
         /* asm 0x5F295: ecx = (v24 != 0); ecx < v24 * v27 / 100 ? sub_5EED4 * v24 / 100 : ecx */
         if ( (v24 != 0) < v24 * v27 / 0x64 )
-          v24 = (int16_t)sub_5EED4((int16_t)v37) * v24 / 0x64;
+          v24 = (int16_t)sub_5EED4(v37) * v24 / 0x64;
         else
           v24 = v24 != 0;
       }
@@ -369,25 +369,25 @@ LABEL_43:
       }
 LABEL_22:
       v14 = 28 * v10;
-      LOWORD(v14) = weaponTypes_17F803[v10].maxDamage;
+      v14 = weaponTypes_17F803[v10].maxDamage;
       v35 = v14;
       v15 = v31 + 8 * v8;
       if ( (*(_BYTE *)(v15 + 33) & 2) != 0 )
       {
-        v16 = (int16_t)v35 + (50 * (int16_t)v35 + 50) / 100;
+        v16 = v35 + (50 * v35 + 50) / 100;
       }
       else
       {
         if ( (*(_BYTE *)(v15 + 33) & 4) == 0 )
         {
 LABEL_27:
-          v12 = (int16_t)v35 - a3;
+          v12 = v35 - a3;
           if ( v12 < 0 )
             v12 = 0;
           v11 = (int16_t)v11;
           goto LABEL_30;
         }
-        v16 = (50 * (int16_t)v35 + 50) / 100;
+        v16 = (50 * v35 + 50) / 100;
       }
       v35 = v16;
       goto LABEL_27;
@@ -488,10 +488,10 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
   v20[1] = 0x16000C;
   do
   {
-    v4 = (int16_t)v3++;
+    v4 = v3++;
     v19[v4] = 0;
   }
-  while ( (int16_t)v3 < 4 );
+  while ( v3 < 4 );
   if ( byte_199CB4 == 1 )
   {
     v5 = 10
@@ -501,11 +501,11 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
     v19[0] = v5;
     do
     {
-      v7 = (v5 + (int16_t)v6 - 1) / (unsigned int)(int16_t)v6;
-      v8 = (int16_t)v6++;
+      v7 = (v5 + v6 - 1) / (unsigned int)v6;
+      v8 = v6++;
       v19[v8] = v7;
     }
-    while ( (int16_t)v6 < 4 );
+    while ( v6 < 4 );
   }
   else
   {
@@ -561,7 +561,7 @@ int sub_5F524(int16_t a1, int16_t a2)
   v2 = GetBestMissile_56BFA(a1);
   v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
-  v4 = weaponTypes_17F803[v2].maxDamage - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
+  v4 = weaponTypes_17F803[v2].maxDamage - (int16_t)GetPlayerShieldStrength_5F871(a2, v3);
   if ( v4 < 0 )
     v4 = 0;
   v4 = 2 * v4 * (int16_t)v3;
@@ -584,10 +584,10 @@ int sub_5F5A3(int16_t a1, int16_t a2)
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
   v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
-  v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
+  v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - (int16_t)GetPlayerShieldStrength_5F871(a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
     v5 = 0;
-  v5 *= (int16_t)v4;
+  v5 *= v4;
   if ( (weaponTypes_17F803[v2].unknown18 & 8) != 0 )
     v5 *= 3;
   if ( (uint32_t)v5 > 0xFA00 )
@@ -612,7 +612,7 @@ int sub_5F64C(int16_t a1, int16_t a2)
 
   v2 = sub_5699C(a1);
   v3 = GetBestKnownWeapon_56CA2(a1);
-  v4 = GetPlayerShieldStrength_5F871((int16_t)a2, a1);   /* 0x5F674 edx = a1 */
+  v4 = GetPlayerShieldStrength_5F871(a2, a1);   /* 0x5F674 edx = a1 */
   if ( byte_199CB4 == 1 )
     return 120;
   v5 = 0;

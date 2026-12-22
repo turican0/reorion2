@@ -147,11 +147,11 @@ void DrawCouncilScreen_15421()
   SetFontStyleOutline_120D79(2, &unk_180CBC);
   do
   {
-    v0 = (int16_t)v20;
-    v1 = (int16_t)v20;
+    v0 = v20;
+    v1 = v20;
     if ( word_19A0C8[v1] >= 1 )
     {
-      if ( word_19A0C8[(int16_t)v20] >= 2 )
+      if ( word_19A0C8[v20] >= 2 )
         v2 = (char *)dword_19A0CC;
       else
         v2 = (char *)dword_19A0BC;
@@ -167,7 +167,7 @@ void DrawCouncilScreen_15421()
     Print_1212B3(v17, 30, v14);
     v17 += 421;
   }
-  while ( (int16_t)v20 < 2 );
+  while ( v20 < 2 );
   v3 = sprintf(v14, "%d %s", word_19A0D6, (char *)dword_19A0D0);
   v4 = 0;
   v5 = PrintCentered_1210FD(320, 30, v14);
@@ -199,7 +199,7 @@ void DrawCouncilScreen_15421()
     FlicDraw_12A478(v18, 225, v12);
     v5 = (uint8_t)byte_19A0D8[i];
     if ( byte_19A0DA != v5 )
-      v5 = FlicSetFrame_12B753(dword_19A058[i], (int16_t)v19);
+      v5 = FlicSetFrame_12B753(dword_19A058[i], v19);
     v18 += 205;
   }
   SetFontEffectColors_120DED(0, 0);
@@ -602,36 +602,36 @@ _BOOL2 sub_16021( int16_t a1, int16_t a2, int a3)
   {
     if ( v7[1575] == 2 )
     {
-      LOWORD(v8) = 200;
+      v8 = 200;
     }
     else
     {
-      LOWORD(v8) = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * v6->unknown2087[v10];
+      v8 = 2 * v7[2030] + v7[1751] + v7[1559] - 20 * v6->unknown2087[v10];
       if ( (int8_t)v6->foreignPolicies[a3] >= 4 )
-        LOWORD(v8) = v8 + 100;
+        v8 = v8 + 100;
       if ( sub_78398() == a1 )
-        LOWORD(v8) = v8 + 40;
+        v8 = v8 + 40;
       if ( players_197F98[a1].traits[20] == 1 )
-        LOWORD(v8) = v8 + 40;
+        v8 = v8 + 40;
       if ( players_197F98[a1].traits[19] == 1 )
-        LOWORD(v8) = v8 - 100;
+        v8 = v8 - 100;
       if ( players_197F98[a1].techs[200] == 3 )
-        LOWORD(v8) = v8 + 30;
+        v8 = v8 + 30;
       if ( (int8_t)players_197F98[a2].unknown3680[17] == a1 )
-        LOWORD(v8) = v8 + 50;
+        v8 = v8 + 50;
       if ( players_197F98[a2].foreignPolicies[a1] == 1 )
-        LOWORD(v8) = v8 + 50;
+        v8 = v8 + 50;
       if ( players_197F98[a2].tradeTreaties[a1] )
-        LOWORD(v8) = v8 + 25;
+        v8 = v8 + 25;
       if ( players_197F98[a2].researchTreaties[a1] )
-        LOWORD(v8) = v8 + 25;
+        v8 = v8 + 25;
       if ( players_197F98[a1].objective == 100 && (uint8_t)difficulty_199CB0 > 2u )
         v8 = 6 * (int16_t)v8 / ((uint8_t)difficulty_199CB0 + 6);
     }
   }
   else
   {
-    LOWORD(v8) = -1;
+    v8 = -1;
   }
   return (int)Random_1247A0(0xC8u) <= (int16_t)v8;
 }
@@ -718,10 +718,10 @@ void CouncilVoteDialog_1633C()
   v3 = 0;
   do
   {
-    v4 = 25 * (int16_t)v3++;
+    v4 = 25 * v3++;
     v10[v4] = v2;
   }
-  while ( (int16_t)v3 < 4 );
+  while ( v3 < 4 );
   LoadLbxMessage_249F9(aJimtextLbx, 23, v13, 45);
   DecodeMsgNum_24E08(v13, word_19A0D4, 45);
   if ( (uint8_t)byte_19A0D8[0] == currentPlayer_19999C )
@@ -736,10 +736,10 @@ void CouncilVoteDialog_1633C()
   v5 = 0;
   do
   {
-    v6 = (int16_t)v5++;
+    v6 = v5++;
     v14[v6] = 1;
   }
-  while ( (int16_t)v5 < 4 );
+  while ( v5 < 4 );
   SetFontEffectColors_120DED(0, 0);
   SetFontStyle_120BB5(4, &unk_180CBC);
   SetFontColors2_120EB9((int)&unk_180CC4);
@@ -808,10 +808,10 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
     v1 = 0;
     do
     {
-      v2 = (int16_t)v1++;
+      v2 = v1++;
       v11[v2] = 1;
     }
-    while ( (int16_t)v1 < 4 );
+    while ( v1 < 4 );
     v12 = 0;
     v3 = RunListMenu_11C4C1(214, 388, 180, (int)v10, v8, 25, (int16_t *)&v12, (int)v11, 17, 0, 0, 0, 0);
     if ( v3 )
@@ -945,10 +945,10 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1++;
+    v2 = v1++;
     byte_19A0A0[v2] = -1;
   }
-  while ( (int16_t)v1 < 20 );
+  while ( v1 < 20 );
   AssignAutoFunction_1191CA(DrawCouncilRulingScreen_16AD2, 2);
   v3 = (uint8_t)byte_19A0D8[byte_19A0DD == 0];
   for ( i = 0; ; ++i )

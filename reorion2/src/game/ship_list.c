@@ -380,7 +380,7 @@ LABEL_61:
     v12 = v18;
     if ( (uint8_t)ships_197F9C[v12].owner == 8 )
     {
-      LOWORD(v13) = -5;
+      v13 = -5;
     }
     else if ( ships_197F9C[v12].owner < 8   /* 1.50 5DC67, 5DC6D: loc_F4D5C / 169357 - not reached */
            && (players_197F98[ships_197F9C[v12].owner].traits[28] == 1
@@ -388,27 +388,27 @@ LABEL_61:
             || (v16->design.specials[0] & 0x40) != 0
             || (char)v16->design.specials[2] < 0) )
     {
-      LOWORD(v13) = 500;
+      v13 = 500;
     }
     else
     {
       v14 = (uint8_t *)&ships_197F9C[v18];
       if ( ships_197F9C[v18].status == 1 )
       {
-        LOWORD(v14) = ships_197F9C[v18].design.size;
+        v14 = ships_197F9C[v18].design.size;
         v13 = -v14;
       }
       else
       {
-        LOWORD(v13) = 0;
+        v13 = 0;
       }
     }
     if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 0x1Fu) )
-      LOWORD(v13) = v13 + 500;
+      v13 = v13 + 500;
     if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 6u) )
-      LOWORD(v13) = v13 + 500;
+      v13 = v13 + 500;
     if ( (uint16_t)GetBit_1276F0(ships_197F9C[v18].damagedSpecials, 0x17u) )
-      LOWORD(v13) = v13 + 500;
+      v13 = v13 + 500;
 LABEL_5DD1E:
     if ( (int16_t)v13 <= v1 )
     {

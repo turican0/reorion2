@@ -9917,7 +9917,7 @@ extern int sub_169169();
 // plna signatura: void sub_1691A0();
 extern void sub_1691A0();
 // plna signatura: int sub_1691E7(int *a1, int a2);
-int sub_1691E7(int *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_1691E7(int *a1, int16_t a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_169245();
 extern void sub_169245();
 // plna signatura: _BOOL1 sub_1692A2( int a1, int a2, _BYTE *a3);

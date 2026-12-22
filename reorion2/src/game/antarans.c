@@ -37,12 +37,12 @@ int sub_63DDA()
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1;
-    LOWORD(v2) = word_19917A[(int16_t)v1] * (uint8_t)byte_181734[(int16_t)v1];
+    v2 = v1;
+    LOWORD(v2) = word_19917A[v1] * (uint8_t)byte_181734[v1];
     ++v1;
     v0 += v2;
   }
-  while ( (int16_t)v1 < 9 );
+  while ( v1 < 9 );
   return v0;
 }
 
@@ -73,12 +73,12 @@ int sub_63E73()
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1;
-    LOWORD(v2) = word_19918C[(int16_t)v1] * (uint8_t)byte_181734[(int16_t)v1];
+    v2 = v1;
+    LOWORD(v2) = word_19918C[v1] * (uint8_t)byte_181734[v1];
     ++v1;
     v0 += v2;
   }
-  while ( (int16_t)v1 < 9 );
+  while ( v1 < 9 );
   return v0;
 }
 
@@ -95,11 +95,11 @@ int16_t sub_63E9E()
   v1 = 0;
   do
   {
-    v2 = word_19917A[(int16_t)v1] * (uint8_t)byte_181734[(int16_t)v1];
+    v2 = word_19917A[v1] * (uint8_t)byte_181734[v1];
     ++v1;
     v0 += v2;
   }
-  while ( (int16_t)v1 < 9 );
+  while ( v1 < 9 );
   v3 = sub_63E73();
   return antaranDefensiveForce_199178 + antaranOffensiveForce_199176 + v0 + v3;
 }
@@ -216,7 +216,7 @@ LABEL_2:
         && cost[v8]
         && (WORD2(v6) = (uint8_t)cost[v8], v35 = HIDWORD(v6),
                                                           HIWORD64(v6) = HIWORD(a1),
-                                                          *a1 >= (int16_t)v35)
+                                                          *a1 >= v35)
         && (HIDWORD(v6) = a2 + 2 * v8, *(uint8_t *)(a3 + v8) > (int16_t)*(_WORD *)HIDWORD(v6)) )
       {
         if ( !v36 )
@@ -324,12 +324,12 @@ LABEL_2:
       v22 = 0;
       do
       {
-        v23 = (int16_t)v22;
-        LODWORD(v6) = 90 * (uint8_t)byte_181734[(int16_t)v22] / 100;
-        HIDWORD(v6) = 90 * (uint8_t)byte_181734[(int16_t)v22++] % 100;
+        v23 = v22;
+        LODWORD(v6) = 90 * (uint8_t)byte_181734[v22] / 100;
+        HIDWORD(v6) = 90 * (uint8_t)byte_181734[v22++] % 100;
         cost[v23] = v6;
       }
-      while ( (int16_t)v22 < 9 );
+      while ( v22 < 9 );
     }
   }
   return v6;
@@ -430,13 +430,13 @@ char LogAntaranShips_643A0(int16_t a1)
       continue;
     }
     CreateAntaranDesign_5514C((type_ship_design *)v21, v8);
-    if ( (int16_t)v30 )
+    if ( v30 )
     {
-      v11 = sub_100010(8, v21, (int16_t)v27, (int16_t)v28);
+      v11 = sub_100010(8, v21, v27, v28);
     }
     else
     {
-      v11 = sub_A1762((int16_t)v29, 8, v21, 1);
+      v11 = sub_A1762(v29, 8, v21, 1);
       if ( v11 == -1 )
         return 0;
       v12 = v11;
@@ -451,10 +451,10 @@ char LogAntaranShips_643A0(int16_t a1)
     {
       ++word_19919E[v8];
       v25[0] = v11;
-      CalcFleetTravel_FF799(v25, (int16_t)v29, v24);
+      CalcFleetTravel_FF799(v25, v29, v24);
       if ( v24[5] )
       {
-        SetShipsDestination_FFD08(v25, (int16_t)v29, v24);
+        SetShipsDestination_FFD08(v25, v29, v24);
         v16 = &ships_197F9C[v11];
         v16->status = 1;
         v16->star = v26;
@@ -462,7 +462,7 @@ char LogAntaranShips_643A0(int16_t a1)
         v16->crewExp = word_17D17E + 1;
       }
     }
-    if ( (int16_t)v30 >= 5 || v11 == -1 )
+    if ( v30 >= 5 || v11 == -1 )
       v31 = 1;
     ++v30;
   }
@@ -504,8 +504,8 @@ char sub_645EC()
   int v6; // ecx
 
   v0 = stardate_192FD8;
-  LOWORD(v1) = sub_63E4C();
-  v2 = v0 - 35000 - (int16_t)v1;
+  v1 = sub_63E4C();
+  v2 = v0 - 35000 - v1;
   if ( v2 > 0 )
   {
     v1 = v2 / 25;

@@ -117,7 +117,7 @@ _BOOL1 UpdateScrollBar_A0226(int16_t *a1, void (*a2)(_DWORD))
   if ( a1[4] >= a1[5] )
     v6 = (a1[5] * a1[7] + a1[5] - 1) / a1[4];
   else
-    LOWORD(v6) = a1[7];
+    v6 = a1[7];
   a1[3] = v6;
   if ( a1[1] == -1 )
     goto LABEL_8;
@@ -368,7 +368,7 @@ void sub_A070F( char a1)
     v6 = LoadFleetIcon_A0D78(v4, 0);
     word_1906C8[v5] = v8;
     word_1906CA[v5] = v7;
-    if ( v3 != (int16_t)v9 && v3 != word_19C180 || v10 )
+    if ( v3 != v9 && v3 != word_19C180 || v10 )
     {
       sub_12B726(v6);
       FlicDraw_12A478(v8, v7, v6);
@@ -443,7 +443,7 @@ void sub_A080D()
     if ( sub_918D5(2) )
     {
       v8 = GetFleetHead_7836A(word_1999B8);   /* vlna 158 */
-      if ( v8 == (int16_t)v19 )
+      if ( v8 == v19 )
         v9 = 1;
     }
     if ( v21 || v7 || v9 )
@@ -585,15 +585,15 @@ _WORD *sub_A0BB0(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD 
   v12 = v19;
   GetStarMapPosition_85B93(v19, &v17, &v15);
   v8 = sub_85B71(v12);
-  v17 = (int16_t)v17 - v8 / 2;
+  v17 = v17 - v8 / 2;
   v15 = v15 - v8 / 2;
   v16 = 1 - v18 + 10;
   v13 = v20;
-  HIWORD(v9) = (unsigned int)((int16_t)v17 + v8 - v11 / 2 + v20) >> 16;
+  HIWORD(v9) = (unsigned int)(v17 + v8 - v11 / 2 + v20) >> 16;
   *a3 = v17 + v8 - v11 / 2 + v20;
   LOWORD(v9) = v20;
   v18 = v9;
-  *a4 = v20 + (_WORD)v15 - 1;
+  *a4 = v20 + v15 - 1;
   *a5 = v17 - v11 / 2 - v13 + 2;
   *a6 = v18 + v15 - 2;
   *a7 = *a5 - 1;
@@ -774,19 +774,19 @@ int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
   v19 = a2;
   v21 = a3;
   v4 = word_1999F2 - word_1906C8[6 * *a1];
-  if ( (int)((HIDWORD(v4) ^ v4) - HIDWORD(v4)) <= (int16_t)v19
-    && (v5 = word_1999F4 - word_1906CA[6 * *a1], (int)((HIDWORD(v5) ^ v5) - HIDWORD(v5)) <= (int16_t)a3) )
+  if ( (int)((HIDWORD(v4) ^ v4) - HIDWORD(v4)) <= v19
+    && (v5 = word_1999F4 - word_1906CA[6 * *a1], (int)((HIDWORD(v5) ^ v5) - HIDWORD(v5)) <= a3) )
   {
     v22 = 0;
     v20 = 0;
     MemSet_127678((char *)v17, 0x64u, 0);
     v8 = 0;
     sub_788AE(*a1);   /* wave 182: 0xA104A movsx eax, word ptr [ecx] */
-    for ( i = 0; i < word_1999F8 && !(_WORD)v20; ++i )
+    for ( i = 0; i < word_1999F8 && !v20; ++i )
     {
       v10 = word_1906C8[6 * i] - word_1906C8[6 * *a1];
-      if ( (int)((HIDWORD(v10) ^ v10) - HIDWORD(v10)) < (int16_t)v19
-        && abs32(word_1906CA[6 * i] - word_1906CA[6 * *a1]) < (int16_t)v21 )
+      if ( (int)((HIDWORD(v10) ^ v10) - HIDWORD(v10)) < v19
+        && abs32(word_1906CA[6 * i] - word_1906CA[6 * *a1]) < v21 )
       {
         v11 = v8++;
         *((_WORD *)v17 + v11) = i;
@@ -797,9 +797,9 @@ int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
     if ( v8 > 0 )
     {
       v23 = 0;
-      while ( (int16_t)v23 < v8 - 1 )
+      while ( v23 < v8 - 1 )
       {
-        v12 = 2 * (int16_t)v23;
+        v12 = 2 * v23;
         v13 = *(int16_t *)((char *)v17 + v12 + 2);
         v14 = *(int16_t *)((char *)v17 + v12);
         /* vlna 152: asm prohodi 12bajtovy zaznam flotily v fleetMarkers_1906C0:
@@ -846,9 +846,9 @@ void sub_A1157(int a1, int16_t a2)
   v6 = 0;
   while ( !v6 )
   {
-    v5 = (int16_t)v4++;
+    v5 = v4++;
     *(_WORD *)(a1 + 2 * v5) = shipListEntries_1975D4[a2].ship;
-    if ( (int16_t)v4 < 500 )
+    if ( v4 < 500 )
     {
       a2 = shipListEntries_1975D4[a2].next;
       if ( a2 != -1 )
@@ -877,7 +877,7 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
   int16_t v19; // [esp+1Ch] [ebp-4h]
 
   v7 = 7 - a6;
-  if ( 7 - (int16_t)a6 <= 0 )
+  if ( 7 - a6 <= 0 )
     v7 = 0;
   v18 = a6;
   if ( a3 <= a1 )
@@ -888,13 +888,13 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v16 = 0;
     do
     {
-      v14 = (int16_t)v17;
-      v11 = *(_BYTE *)(a5 + (int16_t)v16);
-      v12 = (int16_t)v17--;
+      v14 = v17;
+      v11 = *(_BYTE *)(a5 + v16);
+      v12 = v17--;
       ++v16;
       v13[v12] = v11;
     }
-    while ( (int16_t)v16 < 8 );
+    while ( v16 < 8 );
   }
   else
   {
@@ -904,15 +904,15 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v15 = 0;
     do
     {
-      v14 = (int16_t)v19;
-      v9 = *(_BYTE *)(a5 + (int16_t)v15);
-      v10 = (int16_t)v19--;
+      v14 = v19;
+      v9 = *(_BYTE *)(a5 + v15);
+      v10 = v19--;
       ++v15;
       v13[v10] = v9;
     }
-    while ( (int16_t)v15 < 8 );
+    while ( v15 < 8 );
   }
-  return DrawPatternLine_135870(a1, a2, a3, a4, (int)v13, (int16_t)v18);
+  return DrawPatternLine_135870(a1, a2, a3, a4, (int)v13, v18);
 }
 
 
@@ -936,8 +936,8 @@ int sub_A1299( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
   }
   else
   {
-    LOWORD(v8) = a3 + 4;
-    LOWORD(v9) = a4 + 4;
+    v8 = a3 + 4;
+    v9 = a4 + 4;
   }
   return sub_A11C0(v8, v9, a1, a2, a5, mapAnimFrame_19995E);
 }
@@ -985,7 +985,7 @@ int sub_A13B0( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   int16_t v17; // [esp+60h] [ebp-4h]
 
   v3 = a2;
-  LOWORD(a2) = shipListEntries_1975D4[a1].ship;
+  a2 = shipListEntries_1975D4[a1].ship;
   v5 = GetShipListOwner_77FE9(a1);
   v17 = a2;
   v6 = (uint16_t *)LoadFleetIcon_A0D78(v5, 0);
@@ -996,7 +996,7 @@ int sub_A13B0( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   SetMapLabelFont_7A00A(v5, 0, v5);
   GetFontCurrentColors_8F625((int)v14);
   SetFontStyle_120BB5(v3 <= 1, v14);
-  v12 = ships_197F9C[(int16_t)v17].eta;
+  v12 = ships_197F9C[v17].eta;
   v8 = GetHString_7A990(0x133u);
   v9 = v15 + a3;
   v10 = sprintf(v13, v8, v12);
@@ -1255,11 +1255,11 @@ LABEL_21:
   v20 = v6 * v23;
   v11 = 1;
   v19 = v7 * v23;
-  while ( v11 < (int16_t)v22 )
+  while ( v11 < v22 )
   {
     ++v11;
-    v20 += v6 * Random_1247A0((int16_t)v23);
-    v19 += v7 * Random_1247A0((int16_t)v23);
+    v20 += v6 * Random_1247A0(v23);
+    v19 += v7 * Random_1247A0(v23);
   }
   v12 = v5 + v19;
   v13 = v20 + v21;
@@ -1273,7 +1273,7 @@ LABEL_21:
     v12 = word_199954 / 2 + 22;
   else if ( v12 > (int16_t)ScaleToMapScale_7926C(mapMaxY_199A0A) - word_199954 )
     v12 = ScaleToMapScale_7926C(mapMaxY_199A0A) - word_199954;
-  v14 = ScaleFromMapScale_7927F((int16_t)v13);
+  v14 = ScaleFromMapScale_7927F(v13);
   v9 = v14;
   v15 = ScaleFromMapScale_7927F(v12);
   v10 = v15;
@@ -1523,10 +1523,10 @@ unsigned int sub_A1C74(
     v23 = 0;
     do
     {
-      v24 = (int16_t)v23++;
+      v24 = v23++;
       word_190490[v24] = -1000;
     }
-    while ( (int16_t)v23 < 4 );
+    while ( v23 < 4 );
     v25 = a4 + a2 + 233;
     v26 = a5 + a3 + 243;
     if ( currentScreen_199A08 == 29 )
@@ -1601,7 +1601,7 @@ void sub_A200E(int16_t a1)
       word_1931C2[6 * v3->owner] = v2;
       if ( v4 == currentPlayer_19999C )
         byte_199F26 = 1;
-      v5 = (int16_t)v0++;
+      v5 = v0++;
       sub_A3E3D(v5, v4, &word_1931BC[6 * v4], &word_1931BC[6 * v4 + 1], &v7);
     }
     ++v1;
@@ -1630,12 +1630,12 @@ int sub_A20EC()
   v0 = 0;
   do
   {
-    result = 6 * (int16_t)v0;
+    result = 6 * v0;
     word_1931C0[result] = -1000;
     ++v0;
     word_1931C2[result] = -1;
   }
-  while ( (int16_t)v0 < 15 );
+  while ( v0 < 15 );
   return result * 2;
 }
 

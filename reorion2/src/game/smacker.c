@@ -474,7 +474,7 @@ int sub_164590(int a1, int a2)
   do
   {
     v10 = v2;
-    LOWORD(result) = v2 - 1;
+    result = v2 - 1;
     v4 = dword_18A6B0;
     v5 = (unsigned int *)dword_18A678;
     for ( i = *(_DWORD *)dword_18A678; !(uint16_t)*v5; i = *v5 )
@@ -502,7 +502,7 @@ int sub_164590(int a1, int a2)
         break;
       --v4;
       v8 = result & 1;
-      LOWORD(result) = (uint16_t)result >> 1;
+      result = (uint16_t)result >> 1;
       if ( !v8 )
         v7 = 4;
       v5 = (unsigned int *)((char *)v5 + v7);
@@ -3995,7 +3995,7 @@ static unsigned int Smk166830_DecodeSymbol(void)
     ecx = (ecx >> 8) + dword_18A6A4;
     edx = *(unsigned int *)(uintptr_t)ecx;
   }
-  while ( (uint16_t)ebx == (uint16_t)edx ) // loc_1668F5
+  while ( ebx == (uint16_t)edx ) // loc_1668F5
   {
     unsigned int step = edx >> 13;
     unsigned int bit;
@@ -5784,7 +5784,7 @@ int sub_168060(int a1, _BYTE *a2)
   for ( i = *(_DWORD *)(a1 + 4) >> 2; i; --i )
   {
     v6 = *v4++;
-    if ( (_WORD)dword_18A6D0 != (_WORD)v6 )
+    if ( (_WORD)dword_18A6D0 != v6 )
     {
       LOBYTE(v2) = v6;
       LOBYTE(v6) = a2[v2];
@@ -5797,7 +5797,7 @@ int sub_168060(int a1, _BYTE *a2)
   for ( j = *(_DWORD *)(a1 + 8) >> 2; j; --j )
   {
     v9 = *v7++;
-    if ( (_WORD)dword_18A6D0 != (_WORD)v9 )
+    if ( (_WORD)dword_18A6D0 != v9 )
     {
       LOBYTE(v2) = v9;
       LOBYTE(v9) = a2[v2];
@@ -6026,7 +6026,7 @@ void sub_1691A0()
 
 
 //----- (001691E7) --------------------------------------------------------
-int sub_1691E7(int *a1, int a2)
+int sub_1691E7(int *a1, int16_t a2)
 {
   int v3; // eax
 

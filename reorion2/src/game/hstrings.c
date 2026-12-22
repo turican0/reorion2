@@ -61,21 +61,21 @@ void LoadHStrings_7A816()
   while ( !v3 )
   {
     v4 = 0;
-    while ( hStringsData_19341C[(int16_t)v10] && (unsigned int)(int16_t)v10 < 0x4074 )
+    while ( hStringsData_19341C[v10] && (unsigned int)v10 < 0x4074 )
     {
       ++v10;
       ++v4;
     }
-    if ( (int16_t)v10 + 1 > 16500 )
+    if ( v10 + 1 > 16500 )
       break;
     if ( v4 > v2 )
     {
-      v5 = sprintf(v6, "(%s) String #%d Too Long, check terminator (strlen: %i)", v7, (int16_t)v9, v4);
+      v5 = sprintf(v6, "(%s) String #%d Too Long, check terminator (strlen: %i)", v7, v9, v4);
       ExitWithMessage_126487(v6, SHIDWORD(v5));
     }
     ++v10;
-    hStringOffsets_1992FC[(int16_t)v9++] = v8;
-    v8 = (int16_t)v10;
+    hStringOffsets_1992FC[v9++] = v8;
+    v8 = v10;
     if ( (_WORD)v9 == 397 )
       v3 = 1;
   }
@@ -256,15 +256,15 @@ void sub_7AB13(int a1, int a2)
     GetHeroDataLbxName_7AAD3(v4);
     do
     {
-      v2 = (int16_t)v5;
-      v3 = 59 * (int16_t)v5;
+      v2 = v5;
+      v3 = 59 * v5;
       MarkBlock_1112EC(mainPool_192ED4, a2);
       a2 = 0;
       strcpy((char *)((uint8_t*)leaders_1930DC + v3 + 15), (char *)LbxReloadNextRecords_126C37(v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
       ++v5;
       ReleaseBlock_1113CC(mainPool_192ED4, 0);
     }
-    while ( (int16_t)v5 < 67 );
+    while ( v5 < 67 );
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x78F44 je epilog funkce */
 }

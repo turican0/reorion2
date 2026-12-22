@@ -303,11 +303,11 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
 
   v21 = a2;
   word_1830E2 = -1;
-  for ( i = 0; (int16_t)i < 15; ++i )
+  for ( i = 0; i < 15; ++i )
   {
-    v4 = 2 * ((int16_t)i + word_1830CC);
+    v4 = 2 * (i + word_1830CC);
     LOWORD(v4) = *(_WORD *)(dword_19FA14 + v4);
-    if ( *(_WORD *)(dword_19FA20 + 2 * (int16_t)i) == *a1 && (int16_t)v4 != -1 )
+    if ( *(_WORD *)(dword_19FA20 + 2 * i) == *a1 && (int16_t)v4 != -1 )
     {
       v5 = (int16_t)v4;
       if ( ships_197F9C[v5].design.picture == 44 )
@@ -357,7 +357,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
     v14 = j + word_1830CC;
     LOWORD(v14) = *(_WORD *)(dword_19FA14 + 2 * v14);
     v22 = v14;
-    if ( *(_WORD *)(dword_19FA20 + 2 * j) == *v21 && (int16_t)v22 != -1 )
+    if ( *(_WORD *)(dword_19FA20 + 2 * j) == *v21 && v22 != -1 )
     {
       v20 = 61 * (j / 5) + 49;
       sub_C5DE7(60 * (j % 5) + 161, 61 * (j / 5) + 49, 55, 56, 1, 1, 2);

@@ -122,10 +122,10 @@ int sub_138CEE(int a1, int a2, int a3, int a4)
       }
       else
       {
-        if ( *v6 >= (int16_t)v4 )
+        if ( *v6 >= v4 )
           *v6 = v4;
         v9 = v6 + 1;
-        if ( *v9 <= (int16_t)v5 )
+        if ( *v9 <= v5 )
           *v9 = v5;
         v6 = v9 + 1;
       }
@@ -145,10 +145,10 @@ int sub_138CEE(int a1, int a2, int a3, int a4)
       }
       else
       {
-        if ( *v6 >= (int16_t)v4 )
+        if ( *v6 >= v4 )
           *v6 = v4;
         v11 = v6 + 1;
-        if ( *v11 <= (int16_t)v5 )
+        if ( *v11 <= v5 )
           *v11 = v5;
         v6 = v11 + 1;
       }
@@ -161,10 +161,10 @@ int sub_138CEE(int a1, int a2, int a3, int a4)
       }
       else
       {
-        if ( *v7 >= (int16_t)v4 )
+        if ( *v7 >= v4 )
           *v7 = v4;
         v13 = v7 + 1;
-        if ( *v13 <= (int16_t)v5 )
+        if ( *v13 <= v5 )
           *v13 = v5;
         v7 = v13 + 1;
       }
@@ -1272,73 +1272,73 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int16_t v49; // [esp+70h] [ebp-4h]
 
   v49 = 2 * ((int16_t)(360 - GetAngleDegrees_1384B9(a3 - a1, a4 - a2) + 11) % 360) / 45;
-  if ( (int16_t)v49 <= 15 )
+  if ( v49 <= 15 )
   {
     if ( (v49 & 0x8000u) != 0 )
-      LOWORD(v49) = 0;
+      v49 = 0;
   }
   else
   {
-    LOWORD(v49) = 15;
+    v49 = 15;
   }
   if ( a11 == 1 )
   {
     v25 = a1;
     v29 = a2;
-    v33 = word_184680[12 * (int16_t)v49] + a3;
-    v37 = word_184682[12 * (int16_t)v49] + a4;
+    v33 = word_184680[12 * v49] + a3;
+    v37 = word_184682[12 * v49] + a4;
     v27 = a1;
     v31 = a2;
   }
   else
   {
-    v25 = word_184800[12 * (int16_t)v49] + a1;
-    v29 = word_184802[12 * (int16_t)v49] + a2;
-    v33 = word_184680[12 * (int16_t)v49] + a3;
-    v37 = word_184682[12 * (int16_t)v49] + a4;
-    v27 = word_184804[12 * (int16_t)v49] + a1;
-    v31 = word_184806[12 * (int16_t)v49] + a2;
+    v25 = word_184800[12 * v49] + a1;
+    v29 = word_184802[12 * v49] + a2;
+    v33 = word_184680[12 * v49] + a3;
+    v37 = word_184682[12 * v49] + a4;
+    v27 = word_184804[12 * v49] + a1;
+    v31 = word_184806[12 * v49] + a2;
   }
-  v35 = word_184684[12 * (int16_t)v49] + a3;
-  v39 = word_184686[12 * (int16_t)v49] + a4;
+  v35 = word_184684[12 * v49] + a3;
+  v39 = word_184686[12 * v49] + a4;
   sub_13BEC4(v25, v29, v33, v37, a21 + a5, a20 - a21, a7, a8 / 2, a5, a6 + a5 - 1, 0, a14, a9, 0);
   sub_13BEC4(v27, v31, v35, v39, a21 + a5, a20 - a21, a7, a8 / 2, a5, a6 + a5 - 1, 0, a14, a9, 0);
   if ( a11 == 1 )
   {
     v26 = a1;
     v30 = a2;
-    v34 = word_184670[12 * (int16_t)v49] + a3;
-    v38 = word_184672[12 * (int16_t)v49] + a4;
+    v34 = word_184670[12 * v49] + a3;
+    v38 = word_184672[12 * v49] + a4;
     v28 = a1;
     v32 = a2;
-    v36 = word_184674[12 * (int16_t)v49] + a3;
-    v40 = word_184676[12 * (int16_t)v49] + a4;
+    v36 = word_184674[12 * v49] + a3;
+    v40 = word_184676[12 * v49] + a4;
     v41 = a1;
     v43 = a2;
-    v42 = word_184678[12 * (int16_t)v49] + a3;
-    v44 = word_18467A[12 * (int16_t)v49] + a4;
+    v42 = word_184678[12 * v49] + a3;
+    v44 = word_18467A[12 * v49] + a4;
     v45 = a1;
     v47 = a2;
   }
   else
   {
-    v26 = word_1847F0[12 * (int16_t)v49] + a1;
-    v30 = word_1847F2[12 * (int16_t)v49] + a2;
-    v34 = word_184670[12 * (int16_t)v49] + a3;
-    v38 = word_184672[12 * (int16_t)v49] + a4;
-    v28 = word_1847F4[12 * (int16_t)v49] + a1;
-    v32 = word_1847F6[12 * (int16_t)v49] + a2;
-    v36 = word_184674[12 * (int16_t)v49] + a3;
-    v40 = word_184676[12 * (int16_t)v49] + a4;
-    v41 = word_1847F8[12 * (int16_t)v49] + a1;
-    v43 = word_1847FA[12 * (int16_t)v49] + a2;
-    v42 = word_184678[12 * (int16_t)v49] + a3;
-    v44 = word_18467A[12 * (int16_t)v49] + a4;
-    v45 = word_1847FC[12 * (int16_t)v49] + a1;
-    v47 = word_1847FE[12 * (int16_t)v49] + a2;
+    v26 = word_1847F0[12 * v49] + a1;
+    v30 = word_1847F2[12 * v49] + a2;
+    v34 = word_184670[12 * v49] + a3;
+    v38 = word_184672[12 * v49] + a4;
+    v28 = word_1847F4[12 * v49] + a1;
+    v32 = word_1847F6[12 * v49] + a2;
+    v36 = word_184674[12 * v49] + a3;
+    v40 = word_184676[12 * v49] + a4;
+    v41 = word_1847F8[12 * v49] + a1;
+    v43 = word_1847FA[12 * v49] + a2;
+    v42 = word_184678[12 * v49] + a3;
+    v44 = word_18467A[12 * v49] + a4;
+    v45 = word_1847FC[12 * v49] + a1;
+    v47 = word_1847FE[12 * v49] + a2;
   }
-  v46 = word_18467C[12 * (int16_t)v49] + a3;
-  v48 = word_18467E[12 * (int16_t)v49] + a4;
+  v46 = word_18467C[12 * v49] + a3;
+  v48 = word_18467E[12 * v49] + a4;
   sub_13BEC4(v26, v30, v34, v38, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, 0, a14, a9, a12);
   sub_13BEC4(v28, v32, v36, v40, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, 0, a14, a9, a12);
   sub_13BEC4(v41, v43, v42, v44, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, 0, a14, a9, a12);

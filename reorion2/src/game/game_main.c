@@ -1028,7 +1028,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   fread(&mapScale_199992, 2, 1, v10);
   fread(&mapOriginX_19998C, 2, 1, v10);
   fread(&mapOriginY_199990, 2, 1, v10);
-  v34 = 1000 - (int16_t)v60;
+  v34 = 1000 - v60;
   fread(v49, v34, 1, v10);
   if ( g_orion150 )   /* 1.50 0114B7: the file stays open for sub_1FEADB, sub_1E1ED8 (115ED) closes it */
   {
@@ -1221,7 +1221,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
     fwrite(&mapScale_199992, 2, 1, v7);
     fwrite(&mapOriginX_19998C, 2, 1, v7);
     fwrite(&mapOriginY_199990, 2, 1, v7);
-    fwrite(v26, 1000 - (int16_t)v35, 1, v7);
+    fwrite(v26, 1000 - v35, 1, v7);
     Hook150_1E1ECB(v7);   /* 1.50 11BCB */
     LOWORD(v24) = sub_7A7CF();
     nullsub_14(v24);
@@ -1695,10 +1695,10 @@ void sub_123CE()
     v1 = 0;
     do
     {
-      v2 = (int16_t)v1++;
+      v2 = v1++;
       stars_19306C[i].lastPlanetSelected[v2] = -1;
     }
-    while ( (int16_t)v1 < 8 );
+    while ( v1 < 8 );
     sub_7862B(i, currentPlayer_19999C, &v3);
   }
 }
@@ -1808,7 +1808,7 @@ void InitNewGame_12479_131(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
     di = GenerateGalaxy_7B8CD();
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
-    if ( (int16_t)di )
+    if ( di )
     {
       SetPageOff_124D41();
       Fill_128C32(0, 0, 639, 479, 0);
@@ -1845,7 +1845,7 @@ void InitNewGame_12479_131(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a
       sub_1101F0(0, 0, 0, 0);
     }
   }
-  while ( !(int16_t)di );
+  while ( !di );
   if ( v4 )
     ExitWithMessage_126487("done", 0);
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -2340,18 +2340,18 @@ int sub_12E08( int a1, int a2)
   v17 = 0;
   do
   {
-    v18 = (int16_t)v17++;
+    v18 = v17++;
     ships_197F9C[numShips_199994].design.specials[v18] = 0;
   }
-  while ( (int16_t)v17 < 5 );
+  while ( v17 < 5 );
   v19 = 0;
   do
   {
     v20 = &ships_197F9C[numShips_199994];
-    v21 = (int16_t)v19++;
+    v21 = v19++;
     v20->damagedSpecials[v21] = 0;
   }
-  while ( (int16_t)v19 < 5 );
+  while ( v19 < 5 );
   v20->armorDamage = 0;
   v20->structureDamage = 0;
   v22 = 8 * v20->design.size;
@@ -2487,23 +2487,23 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     v2 = 0;
     do
       ++v2;
-    while ( (int16_t)v2 < 4 );
+    while ( v2 < 4 );
     ++v1;
   }
-  while ( (int16_t)v1 < 4 );
+  while ( v1 < 4 );
   v3 = 0;
   do
     ++v3;
-  while ( (int16_t)v3 < 8 );
+  while ( v3 < 8 );
   v4 = 0;
   do
     ++v4;
-  while ( (int16_t)v4 < 8 );
+  while ( v4 < 8 );
   GetRemainingBlockSpace_111499(dword_192EF4);
   v5 = 0;
   do
     ++v5;
-  while ( (int16_t)v5 < 5 );
+  while ( v5 < 5 );
   v6 = dword_192EF4;
   dword_193080 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 82, dword_192EF4);
   ServiceAudioTick_FE8BE(dword_193080, 82, v6, a1);
@@ -2538,23 +2538,23 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
       ++v11;
       ++v9;
     }
-    while ( (int16_t)v11 < 4 );
+    while ( v11 < 4 );
     ++v10;
   }
-  while ( (int16_t)v10 < 8 );
+  while ( v10 < 8 );
   v12 = 0;
   do
   {
     ++v12;
     ++v9;
   }
-  while ( (int16_t)v12 < 4 );
+  while ( v12 < 4 );
   for ( i = 0; i < 6; ++i )
   {
     v31 = 0;
     do
     {
-      v13 = (int16_t)v31;
+      v13 = v31;
       v14 = LbxReloadNext_126B42(aBuffer0Lbx, v9, dword_192EF4);
       ++v31;
       v15 = 16 * i + 4 * v13;
@@ -2564,7 +2564,7 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
       ++v9;
       *(int *)((char *)dword_190598 + v15) = (int)LbxReloadNext_126B42(aBuffer0Lbx, v17, v16);
     }
-    while ( (int16_t)v31 < 4 );
+    while ( v31 < 4 );
   }
   GetRemainingBlockSpace_111499(dword_192EF4);
   v18 = 0;
@@ -2573,14 +2573,14 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     v19 = 0;
     do
       ++v19;
-    while ( (int16_t)v19 < 6 );
+    while ( v19 < 6 );
     ++v18;
   }
   while ( (int16_t)v18 < 6 );
   v20 = 0;
   do
     ++v20;
-  while ( (int16_t)v20 < 21 );
+  while ( v20 < 21 );
   word_19996E = 33;
   word_199954 = 33;
   v21 = 1;
@@ -2592,24 +2592,24 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
     v16 = dword_192EF4;
     v17 = (int16_t)v21;
     v22 = LbxReloadNext_126B42(aGstarLbx, (int16_t)v21, dword_192EF4);
-    v24 = (int16_t)v23;
+    v24 = v23;
     ++v21;
     ++v23;
     dword_197490[v24] = (int)v22;
   }
-  while ( (int16_t)v23 < 11 );
+  while ( v23 < 11 );
   v25 = 265;
   v26 = 0;
   dword_19D214 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, 220);
   do
   {
     v27 = LbxReloadNext_126B42(aBuffer0Lbx, v25, dword_192EF4);
-    v28 = (int16_t)v26;
+    v28 = v26;
     ++v25;
     ++v26;
     dword_19C128[v28] = (int)v27;
   }
-  while ( (int16_t)v26 < 8 );
+  while ( v26 < 8 );
   return GetRemainingBlockSpace_111499(dword_192EF4);
 }
 
@@ -2638,10 +2638,10 @@ int LoadRaceStrings_13652()
         break;
       ++result;
     }
-    v4 = (int16_t)v0++;
+    v4 = v0++;
     dword_192190[v4] = (int)v3;
   }
-  while ( (int16_t)v0 < 32 );
+  while ( v0 < 32 );
   return result;
 }
 
@@ -2946,7 +2946,7 @@ int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int a3)
     v10 = (uint8_t*)&colonies_192B18[v7];
     colonies_192B18[v7].population = v9;
     if ( v32 <= 8 )
-      *(_BYTE *)(v10 + 10) = (v32 + (uint8_t)v9) / 2;
+      *(_BYTE *)(v10 + 10) = (v32 + v9) / 2;
     v11 = &colonies_192B18[v3];
     if ( !v11->population )
       v11->population = 1;
@@ -3117,7 +3117,7 @@ int sub_13FA7( int16_t a1, int16_t a2)
 //----- (00013FB8) --------------------------------------------------------
 int sub_13FB8(int16_t a1, int16_t a2)
 {
-  return (int)CreateColony_13A3D((int16_t)a1, (int16_t)a2, 0);   /* wave 184: 13FBD xor ebx, ebx; jmp 13FB1 */
+  return (int)CreateColony_13A3D(a1, a2, 0);   /* wave 184: 13FBD xor ebx, ebx; jmp 13FB1 */
 }
 
 
@@ -3210,7 +3210,7 @@ void sub_13FD9_131( int16_t a1, unsigned int a2)
             v23 = &colonies_192B18[a1];
             v4->soldierProgress = 0;
             v24 = sub_ED5E7((char *)v23);
-            if ( (int16_t)v24 > 4 )
+            if ( v24 > 4 )
               v24 = 4;
             if ( v4->soldiers < v24 )
               v4->soldiers = v24;
@@ -3237,7 +3237,7 @@ void sub_13FD9_131( int16_t a1, unsigned int a2)
         v25 = &colonies_192B18[a1];
         v4->tankProgress = 0;
         v26 = sub_ED674((char *)v25);
-        if ( (int16_t)v26 > 2 )
+        if ( v26 > 2 )
           v26 = 2;
         if ( v4->tanks < v26 )
           v4->tanks = v26;
@@ -3334,7 +3334,7 @@ LABEL_77:
   {
     v36 = v4->planet;
     v9 = (uint8_t *)&planets_1930D4[v36];
-    v37 = (uint8_t)v4->climate;
+    v37 = v4->climate;
     switch ( (int8_t)v4->climate )
     {
       case 2:
@@ -3572,7 +3572,7 @@ int sub_147E7( int a1)
       ++v3;
     ++v4;
   }
-  while ( (int16_t)v4 < 4 );
+  while ( v4 < 4 );
   if ( players_197F98[ships_197F9C[v2].owner].traits[30] )
     ++v3;
   if ( v3 <= 5 )

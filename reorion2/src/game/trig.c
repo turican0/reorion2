@@ -29,11 +29,11 @@ int sub_1382BF( int a1, int16_t a2, int a3, int16_t a4, int16_t a5)
   int i; // [ebp-14h]
 
   dword_1BD09C = (int)byte_1BC89C;
-  sub_1380E0((int16_t)a2, (int16_t)a5);
+  sub_1380E0(a2, a5);
   for ( i = 0; i < 256; ++i )
     *(_BYTE *)(dword_1BD09C + i) += a1;
   sub_1481C2(drawPage_1BB904, dword_1BD09C);
-  sub_1380E0((int16_t)a4, (int16_t)a5);
+  sub_1380E0(a4, a5);
   for ( i = 0; i < 256; ++i )
     *(_BYTE *)(dword_1BD09C + i) += a3;
   return sub_1481C2(drawPage_1BB904 + 640, dword_1BD09C);

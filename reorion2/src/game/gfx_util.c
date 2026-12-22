@@ -21,10 +21,10 @@ char *BuildColorRamp_8E5C5( unsigned int a1, int a2, int a3)
     byte_19C31C[0] = a2;
     do
     {
-      v5 = (int16_t)v4++;
+      v5 = v4++;
       byte_19C31C[v5] = a3;
     }
-    while ( (int16_t)v4 < 8 );
+    while ( v4 < 8 );
     goto LABEL_21;
   }
   if ( a1 <= 3u )
@@ -33,10 +33,10 @@ char *BuildColorRamp_8E5C5( unsigned int a1, int a2, int a3)
     byte_19C31C[0] = a2;
     do
     {
-      v7 = (int16_t)v6++;
+      v7 = v6++;
       byte_19C31C[v7] = a3;
     }
-    while ( (int16_t)v6 < 8 );
+    while ( v6 < 8 );
     if ( !byte_199F34 )
     {
       v8 = a3;
@@ -56,10 +56,10 @@ LABEL_13:
     byte_19C31C[0] = a2;
     do
     {
-      v10 = (int16_t)v9++;
+      v10 = v9++;
       byte_19C31C[v10] = a3;
     }
-    while ( (int16_t)v9 < 8 );
+    while ( v9 < 8 );
     if ( !byte_199F34 )
     {
       byte_19C31E = a3 - 1;
@@ -121,14 +121,14 @@ int16_t *sub_8E6DE(int a1)
   {
     for ( i = v1 + v0 - 1; i >= 0; --i )
     {
-      if ( i == (int16_t)v12 )
+      if ( i == v12 )
       {
         --v2;
         v10[i] = 0;
       }
-      else if ( (int16_t)v11 % 4 || (int16_t)v11 <= 1 || v3 <= 0 )
+      else if ( v11 % 4 || v11 <= 1 || v3 <= 0 )
       {
-        v5 = v9[(int16_t)v2--];
+        v5 = v9[v2--];
         v10[i] = v5;
       }
       else
@@ -336,11 +336,11 @@ void sub_8EBBB( int a1)
   v3 = 0;
   do
   {
-    v4 = &v6[(int16_t)v3];
-    v5 = byte_1B3E7C[(int16_t)v3++];
+    v4 = &v6[v3];
+    v5 = byte_1B3E7C[v3++];
     *v4 = v5;
   }
-  while ( (int16_t)v3 < 8 );
+  while ( v3 < 8 );
   SetFontStyle_120BB5(a1, v6);
   fontEffect_1B3E86 = v2;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8E803 je epilog funkce */
@@ -365,11 +365,11 @@ int sub_8EBFE( int16_t a1)
   v2 = 0;
   do
   {
-    v3 = &v12[(int16_t)v2];
-    v4 = byte_1B3E7C[(int16_t)v2++];
+    v3 = &v12[v2];
+    v4 = byte_1B3E7C[v2++];
     *v3 = v4;
   }
-  while ( (int16_t)v2 < 8 );
+  while ( v2 < 8 );
   for ( i = 1; i < 8; ++i )
   {
     v6 = v12[i] - a1;
@@ -382,12 +382,12 @@ int sub_8EBFE( int16_t a1)
   v9 = 0;
   do
   {
-    result = (int16_t)v9;
-    v11 = v12[(int16_t)v9];
-    fontColors1_1B3E88[(int16_t)v9++] = v11;
+    result = v9;
+    v11 = v12[v9];
+    fontColors1_1B3E88[v9++] = v11;
     byte_1B3E7C[result] = v11;
   }
-  while ( (int16_t)v9 < 8 );
+  while ( v9 < 8 );
   return result;
 }
 
@@ -422,14 +422,14 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   v7 = a5;
   SaveWindow_128B49();
   v10 = clippingEnabled_1845D8;
-  if ( !(_WORD)a5 )
+  if ( !a5 )
     v7 = 16;
-  if ( (int16_t)v7 * (int16_t)(640 / (int16_t)v7) != 640 || (int16_t)v7 * (int16_t)(480 / (int16_t)v7) != 480 )
+  if ( v7 * (int16_t)(640 / v7) != 640 || v7 * (int16_t)(480 / v7) != 480 )
     v7 = 16;
   SetWindow_128AB6(a1, a2, a3, a4);
   EnableClipping_12B634();
-  v11 = 480 / (int16_t)v7;
-  v12 = 640 / (int16_t)v7;
+  v11 = 480 / v7;
+  v12 = 640 / v7;
   v20 = 1;
   v26 = 0;
   v19 = 481;
@@ -437,8 +437,8 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   v21 = 479;
   while ( v26 < v12 )
   {
-    DrawLine_134D2D((int16_t)v22, 0, (int16_t)v21, 480, a7);
-    DrawLine_134D2D((int16_t)v20, 0, (int16_t)v19, 480, a7);
+    DrawLine_134D2D(v22, 0, v21, 480, a7);
+    DrawLine_134D2D(v20, 0, v19, 480, a7);
     DrawLine_134D2D(v7 * v26, 0, (int16_t)(v7 * v26 + 480), 480, a6);
     v20 += v7;
     v19 += v7;
@@ -452,8 +452,8 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   while ( v27 < v11 )
   {
     v8 = (int16_t)(v7 * v27);
-    DrawLine_134D2D(-1, v8, (int16_t)v18, 480, a7);
-    DrawLine_134D2D(1, v8, (int16_t)v13, 480, a7);
+    DrawLine_134D2D(-1, v8, v18, 480, a7);
+    DrawLine_134D2D(1, v8, v13, 480, a7);
     DrawLine_134D2D(0, v8, (int16_t)(480 - v7 * v27), 480, a6);
     v13 -= v7;
     ++v27;
@@ -465,8 +465,8 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   while ( v25 < v11 )
   {
     v9 = v7 * v25;
-    DrawLine_134D2D((int16_t)v17, 0, 1, v9, a7);
-    DrawLine_134D2D((int16_t)v24, 0, 1, v9, a7);
+    DrawLine_134D2D(v17, 0, 1, v9, a7);
+    DrawLine_134D2D(v24, 0, 1, v9, a7);
     DrawLine_134D2D(v9, 0, 0, v9, a6);
     v24 += v7;
     ++v25;
@@ -479,8 +479,8 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
   v14 = 479;
   while ( v28 < v12 )
   {
-    DrawLine_134D2D((int16_t)v23, 480, (int16_t)v14, 0, a7);
-    DrawLine_134D2D((int16_t)v15, 480, (int16_t)v16, 0, a7);
+    DrawLine_134D2D(v23, 480, v14, 0, a7);
+    DrawLine_134D2D(v15, 480, v16, 0, a7);
     DrawLine_134D2D(v7 * v28, 480, (int16_t)(v7 * v28 + 480), 0, a6);
     v15 += v7;
     v16 += v7;
@@ -517,7 +517,7 @@ int sub_8EFE1( unsigned int a1,
   v10 = sub_8F399(*a2, a3, &v17, &v16, &v14, &v15, a8, a10);
   ServiceAudioTick_FE8BE((int)v10, a3, (int)&v17, a4);
   v11 = v14;
-  LOWORD(v12) = sub_8FC82(0, 0, v14, v15, 0, (int)a4, a5, 8u, a9);
+  v12 = sub_8FC82(0, 0, v14, v15, 0, (int)a4, a5, 8u, a9);
   ServiceAudioTick_FE8BE(0, 0, v11, a4);
   result = FlicDraw_12A478(a6, a7, a9);
   ++*a2;
@@ -727,7 +727,7 @@ int16_t *sub_8F399( int a1, int a2,
     {
       v10 = 10 * a1 * v8 / a2 / 10;
       *a3 = v10;
-      if ( (int16_t)v10 > v8 )
+      if ( v10 > v8 )
         *a3 = v8;
       v11 = a8 ? v8 : *a3 + 1;
       *a5 = v11;
@@ -883,16 +883,16 @@ void sub_8F653(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16
   int16_t v15; // [esp+14h] [ebp-8h]
   int16_t v16; // [esp+18h] [ebp-4h]
 
-  v6 = (int16_t)a1;
+  v6 = a1;
   v15 = a3 - a1 + 1;
   v16 = a4 - a2 + 1;
-  v7 = (a5 - (int16_t)a1) * (a5 - (int16_t)a1);
+  v7 = (a5 - a1) * (a5 - a1);
   v14[4] = a6;
-  v8 = (int16_t)a2;
-  v9 = (a6 - (int16_t)a2) * (a6 - (int16_t)a2);
+  v8 = a2;
+  v9 = (a6 - a2) * (a6 - a2);
   v14[0] = v7 + v9;
-  v10 = (a5 - ((int16_t)v15 + v6)) * (a5 - ((int16_t)v15 + v6));
-  v11 = (a6 - ((int16_t)v16 + v8)) * (a6 - ((int16_t)v16 + v8));
+  v10 = (a5 - (v15 + v6)) * (a5 - (v15 + v6));
+  v11 = (a6 - (v16 + v8)) * (a6 - (v16 + v8));
   v14[1] = v10 + v9;
   v12 = 0;
   v14[2] = v11 + v7;
@@ -992,11 +992,11 @@ void sub_8F7DF( int16_t a1)
   v2 = 0;
   do
   {
-    v3 = &v12[(int16_t)v2];
-    v4 = byte_1B3E7C[(int16_t)v2++];
+    v3 = &v12[v2];
+    v4 = byte_1B3E7C[v2++];
     *v3 = v4;
   }
-  while ( (int16_t)v2 < 8 );
+  while ( v2 < 8 );
   v5 = 1;
   while ( 1 )
   {
@@ -1011,12 +1011,12 @@ void sub_8F7DF( int16_t a1)
       v9 = 0;
       do
       {
-        v10 = (int16_t)v9;
-        v11 = v12[(int16_t)v9];
-        fontColors1_1B3E88[(int16_t)v9++] = v11;
+        v10 = v9;
+        v11 = v12[v9];
+        fontColors1_1B3E88[v9++] = v11;
         byte_1B3E7C[v10] = v11;
       }
-      while ( (int16_t)v9 < 8 );
+      while ( v9 < 8 );
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8EC6A je epilog funkce */
     }
   }
@@ -1281,20 +1281,20 @@ void sub_8FB79()
   _wcpp_1_unwind_leave(0, 0, "0> %s", v1);
   while ( 1 )
   {
-    while ( v1[(int16_t)v2] )
+    while ( v1[v2] )
       ++v2;
     while ( 1 )
     {
-      v3 = &v1[(int16_t)v2];
+      v3 = &v1[v2];
       if ( *v3 )
         break;
       ++v2;
     }
-    v5 = (int16_t)v0;
-    v4 = (int16_t)v0++;
+    v5 = v0;
+    v4 = v0++;
     v6[v5] = v3;
-    _wcpp_1_unwind_leave(0, v4, "%d> %s", v5, &v1[(int16_t)v2]);
-    if ( (int16_t)v0 >= 8 )
+    _wcpp_1_unwind_leave(0, v4, "%d> %s", v5, &v1[v2]);
+    if ( v0 >= 8 )
     {
       DebugPause_6497C();
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8E803 je epilog funkce */
@@ -1470,12 +1470,12 @@ int sub_8FE0A(int a1)
   v2 = 0;
   do
   {
-    result = (int16_t)v2;
-    v4 = *(_BYTE *)(a1 + (int16_t)v2);
-    fontColors1_1B3E88[(int16_t)v2++] = v4;
+    result = v2;
+    v4 = *(_BYTE *)(a1 + v2);
+    fontColors1_1B3E88[v2++] = v4;
     byte_1B3E7C[result] = v4;
   }
-  while ( (int16_t)v2 < 8 );
+  while ( v2 < 8 );
   return result;
 }
 
@@ -1676,40 +1676,40 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
   v21 = v18;
   do
   {
-    v6 = &v21[(int16_t)v5];
-    v7 = byte_1B3E7C[(int16_t)v5++];
+    v6 = &v21[v5];
+    v7 = byte_1B3E7C[v5++];
     *v6 = v7;
   }
-  while ( (int16_t)v5 < 8 );
+  while ( v5 < 8 );
   v17[0] = v18[0];
   v8 = 1;
   do
   {
-    v9 = (int16_t)v8++;
+    v9 = v8++;
     v17[v9] = a3;
   }
-  while ( (int16_t)v8 < 8 );
+  while ( v8 < 8 );
   v19 = v17;
   v10 = 0;
   do
   {
-    v11 = (int16_t)v10;
-    v12 = v17[(int16_t)v10];
-    fontColors1_1B3E88[(int16_t)v10++] = v12;
+    v11 = v10;
+    v12 = v17[v10];
+    fontColors1_1B3E88[v10++] = v12;
     byte_1B3E7C[v11] = v12;
   }
-  while ( (int16_t)v10 < 8 );
+  while ( v10 < 8 );
   Print_1212B3(v23, v24, a4);
   v20 = v18;
   v13 = 0;
   do
   {
-    v14 = (int16_t)v13;
-    v15 = v18[(int16_t)v13];
-    fontColors1_1B3E88[(int16_t)v13++] = v15;
+    v14 = v13;
+    v15 = v18[v13];
+    fontColors1_1B3E88[v13++] = v15;
     byte_1B3E7C[v14] = v15;
   }
-  while ( (int16_t)v13 < 8 );
+  while ( v13 < 8 );
   return Print_1212B3(v4, v22, a4);
 }
 
@@ -2062,12 +2062,12 @@ void sub_90945( int16_t a1, int16_t a2)
   v4 = 0;
   do
   {
-    v10 = (int16_t)v4;
-    v5 = word_1992E8[(int16_t)v4];
+    v10 = v4;
+    v5 = word_1992E8[v4];
     v9 = word_192FEE[14 * v5];
     v8 = word_192FEC[14 * v5];
-    v6 = sub_918D5(word_1992E8[(int16_t)v4]);
-    v7 = (int16_t)a2;
+    v6 = sub_918D5(word_1992E8[v4]);
+    v7 = a2;
     ++v4;
     ++a2;
     _wcpp_1_unwind_leave(
@@ -2081,7 +2081,7 @@ void sub_90945( int16_t a1, int16_t a2)
       v8,
       v9);
   }
-  while ( (int16_t)v4 < 5 );
+  while ( v4 < 5 );
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x909A9 je epilog funkce */
 }
 

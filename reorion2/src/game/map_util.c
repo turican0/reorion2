@@ -204,7 +204,7 @@ LABEL_3:
     result = 10;
   }
 LABEL_13:
-  if ( (int16_t)result == mapScaleMax_1999A0 )
+  if ( result == mapScaleMax_1999A0 )
   {
     word_199980 = 0;
     word_19997E = 0;
@@ -312,14 +312,14 @@ int ScaleToMapScale_7926C( int16_t a1)
    souradnice 0 a kreslily se do leveho horniho rohu mapy na (21,22). */
 int ScaleFromMapScale_7927F( int16_t a1)
 {
-  return (int16_t)a1 * mapScale_199992 / 10;
+  return a1 * mapScale_199992 / 10;
 }
 
 
 //----- (00079293) --------------------------------------------------------
 int sub_79293(int16_t a1)
 {
-  return (int16_t)a1 * mapScale_199992 / mapScaleMax_1999A0;   /* wave 184: 792A7 jmp 79279 (cdq; idiv ebx) */
+  return a1 * mapScale_199992 / mapScaleMax_1999A0;   /* wave 184: 792A7 jmp 79279 (cdq; idiv ebx) */
 }
 
 
@@ -377,21 +377,21 @@ int sub_792C3()
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1++;
+    v2 = v1++;
     word_19C0A4[4 * v2] = v0;
   }
-  while ( (int16_t)v1 < 8 );
+  while ( v1 < 8 );
   v3 = 0;
   do
   {
-    v4 = 3 * (int16_t)v3;
+    v4 = 3 * v3;
     *(int16_t *)((char *)&word_199BCD + v4) = -1000;
     byte_199BCF[v4] = 0;
-    v5 = 14 * (int16_t)v3;
-    LOWORD(v4) = word_1992C0[(int16_t)v3++];
+    v5 = 14 * v3;
+    LOWORD(v4) = word_1992C0[v3++];
     word_192FDE[v5] = v4;
   }
-  while ( (int16_t)v3 < 5 );
+  while ( v3 < 5 );
   selectedStar_199960 = -1;
   word_19C53E = -1;
   byte_199F17 = 0;
@@ -454,10 +454,10 @@ int sub_792C3()
   v7 = 0;
   do
   {
-    byte_1992F2[(int16_t)v6++] = v7;
+    byte_1992F2[v6++] = v7;
     v7 += 2;
   }
-  while ( (int16_t)v6 < 10 );
+  while ( v6 < 10 );
   byte_199F1C = 0;
   sub_82D9B();
   return memset(byte_199E05, 0, sizeof(byte_199E05));
@@ -556,15 +556,15 @@ int sub_79756()
   v0 = 0;
   do
   {
-    word_1992E8[(int16_t)v0] = v0;
-    v1 = 14 * (int16_t)v0;
+    word_1992E8[v0] = v0;
+    v1 = 14 * v0;
     word_192FE4[v1] = -1;
-    v2 = word_1992C0[(int16_t)v0];
+    v2 = word_1992C0[v0];
     word_192FE6[v1] = -1;
     ++v0;
     word_192FDE[v1] = v2;
   }
-  while ( (int16_t)v0 < 5 );
+  while ( v0 < 5 );
   sub_7971F();
   return sub_797DD();
 }
@@ -711,10 +711,10 @@ int sub_799F7(int16_t a1, int a2, _WORD *a3, int a4)
   v5 = 0;
   do
   {
-    v6 = (int16_t)v5++;
+    v6 = v5++;
     *(_WORD *)(a2 + 2 * v6) = 0;
   }
-  while ( (int16_t)v5 < 8 );
+  while ( v5 < 8 );
   for ( i = 0; i < 5; ++i )
   {
     result = stars_19306C[v10].planetIndex[i];
@@ -1076,13 +1076,13 @@ int sub_79F26(int a1, int a2, int a3)
     else
     {
       v10 = Random_1247A0(a2) - 1;
-      LOWORD(v7) = Random_1247A0(a2) - 1;
+      v7 = Random_1247A0(a2) - 1;
     }
     if ( (_WORD)v7 != (_WORD)v10 )
     {
-      v8 = *(_WORD *)(a1 + 2 * (int16_t)v10);
-      *(_WORD *)(a1 + 2 * (int16_t)v10) = *(_WORD *)(a1 + 2 * (int16_t)v7);
-      *(_WORD *)(a1 + 2 * (int16_t)v7) = v8;
+      v8 = *(_WORD *)(a1 + 2 * v10);
+      *(_WORD *)(a1 + 2 * v10) = *(_WORD *)(a1 + 2 * v7);
+      *(_WORD *)(a1 + 2 * v7) = v8;
     }
   }
   return result;
@@ -1525,26 +1525,26 @@ int sub_7A5F7( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6)
   v9 = 0;
   do
   {
-    v10 = (int16_t)v8--;
-    v11 = *(_BYTE *)(a5 + (int16_t)v9++);
+    v10 = v8--;
+    v11 = *(_BYTE *)(a5 + v9++);
     v16[v10] = v11;
   }
-  while ( (int16_t)v9 < 8 );
+  while ( v9 < 8 );
   v18 = a2;
   v25 = a3;
   v19 = a1;
   DrawPatternLine_135870(a1, a2, a3, a2, a5, a6);
-  v21 = (int16_t)v30;
+  v21 = v30;
   v26 = (int16_t)(a2 + 1);
   v23 = (int16_t)(a3 - 1);
   v22 = (int16_t)(a1 + 1);
-  DrawPatternLine_135870(v22, v26, v23, v26, a5, (int16_t)v30);
+  DrawPatternLine_135870(v22, v26, v23, v26, a5, v30);
   v24 = (int16_t)(a2 + 2);
   v27 = (int16_t)(a3 - 2);
   v20 = (int16_t)(a1 + 2);
   DrawPatternLine_135870(v20, v24, v27, v24, a5, a6);
-  v17 = (int16_t)v29;
-  DrawPatternLine_135870(v25, v18, v25, (int16_t)v29, a5, a6);
+  v17 = v29;
+  DrawPatternLine_135870(v25, v18, v25, v29, a5, a6);
   v12 = (int16_t)(v29 - 1);
   DrawPatternLine_135870(v23, v26, v23, v12, a5, v21);
   v28 = (int16_t)(v29 - 2);
@@ -1568,7 +1568,7 @@ int sub_7A795()
   else
     result = 10;
   word_19BFC0 = result;
-  qmemcpy(&unk_19BF0C, (void *)mouseList_1B9204, 12 * (int16_t)result);
+  qmemcpy(&unk_19BF0C, (void *)mouseList_1B9204, 12 * result);
   return result;
 }
 

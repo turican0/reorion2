@@ -529,9 +529,9 @@ int sub_C760E(int16_t a1, int16_t a2, char *a3)
   }
   if ( a2 == 47 )
   {
-    if ( !((int8_t)players_197F98[(int16_t)a1].traits[0] % 2) )
+    if ( !((int8_t)players_197F98[a1].traits[0] % 2) )
     {
-      v6 = sprintf(v3, (char *)GetEString_CDF5C(207), (char *)(intptr_t)dword_192228[((int8_t)players_197F98[(int16_t)a1].traits[0] + 1)]);
+      v6 = sprintf(v3, (char *)GetEString_CDF5C(207), (char *)(intptr_t)dword_192228[((int8_t)players_197F98[a1].traits[0] + 1)]);
       v3 += v6;
     }
   }
@@ -703,7 +703,7 @@ char HireLeaderDialog_C7ADA(int16_t a1)
   uint16_t v27; // [esp+200h] [ebp-4h]
 
   v1 = a1;
-  v2 = (int16_t)a1;
+  v2 = a1;
   v3 = 17 * (int16_t)sub_C5FB0(a1);
   v27 = 0;
   v4 = 0;
@@ -859,7 +859,7 @@ LABEL_40:
       s_tick = now;
     }
   }
-  while ( !(_WORD)v27 );
+  while ( !v27 );
   word_1831B0 = -1;
   PopInputContext_C7283(v10, v8);
   return v4;
@@ -1128,8 +1128,8 @@ int sub_C8508(int16_t *a1, int16_t *a2)
 
   sub_899AB(*a2, *a1, (int)word_1992D4, &v5, &v3, (int16_t *)&v4, &v7, (int16_t *)&v6);
   word_1999DC = v4;
-  result = (int16_t)v6;
-  if ( (int16_t)v6 > -1 )
+  result = v6;
+  if ( v6 > -1 )
   {
     result = v6;
     word_1999C0 = v6;
@@ -1373,7 +1373,7 @@ int TryBuildArtificialPlanet_C8981(int16_t *a1, int16_t *a2, _WORD *a3)
 
   v3 = sub_899AB(*a2, *a1, (int)word_1992D4, &v17, &v19, (int16_t *)&v20, &v18, (int16_t *)&v16);
   word_1999DC = v20;
-  if ( (int16_t)v16 > -1 )
+  if ( v16 > -1 )
     word_1999C0 = v16;
   if ( v3 || v19 <= -1 )
     return -1;
@@ -1534,7 +1534,7 @@ int sub_C8D49( int16_t a1)
   int result; // eax
 
   byte_1831CA = 1;
-  result = StarSystemPopup_C8DB8((int16_t)a1, 0);
+  result = StarSystemPopup_C8DB8(a1, 0);
   byte_1831CA = 0;
   return result;
 }
@@ -1624,7 +1624,7 @@ int StarSystemPopup_C8DB8( int a1, char a2)
   }
   while ( !(_WORD)v13 );
   LOBYTE(v9) = StarHasNoPlanets_9222A(v11);
-  if ( (_BYTE)v9 )
+  if ( v9 )
   {
     if ( !byte_199BE2 )
     {
@@ -1712,7 +1712,7 @@ int16_t CheckPlanetAttackable_C9058(int16_t *a1, int16_t *a2, _WORD *a3)
 
   v3 = sub_899AB(*a2, *a1, (int)word_1992D4, &v13, &v14, (int16_t *)&v10, &v12, (int16_t *)&v11);
   word_1999DC = v10;
-  if ( (int16_t)v11 > -1 )
+  if ( v11 > -1 )
     word_1999C0 = v11;
   if ( v3 || v14 <= -1 )
     return -1;
@@ -1903,7 +1903,7 @@ int CheckFleetAttackable_C93B5(int16_t *a1, int16_t *a2, _WORD *a3)
     DrawSelectFleetTarget_C9342();
     AssignAutoFunction_1191CA(DrawSelectFleetTarget_C9342, 1);
   }
-  if ( (int16_t)v14 > -1 )
+  if ( v14 > -1 )
     word_1999C0 = v14;
   if ( !(_WORD)v4 && v15 > -1 )
   {
@@ -2029,7 +2029,7 @@ int SelectFleetTarget_C9676( int16_t a1, int16_t a2)
     MarkTime_12C2A0();
     v15 = GetInput_1171AB(0, v6, (int)v4, v2);
     v14 = GetHoverField_114177();
-    if ( (int16_t)v15 == word_1A11D0 )
+    if ( v15 == word_1A11D0 )
     {
       v13 = 1;
       v6 = -1;
@@ -2251,21 +2251,21 @@ void DrawSliderPopup_C9C3D(int a1, int a2, int a3, int a4)
     (int16_t)(v4 + popupX_1A123A),
     popupY_1A123C + 164,
     32);
-  LOWORD(v4) = v4 + 1;
+  v4 = v4 + 1;
   DrawLine_134D2D(
     v4 + popupX_1A123A,
     (int16_t)(popupY_1A123C + 153),
     (int16_t)(v4 + popupX_1A123A),
     popupY_1A123C + 164,
     36);
-  LOWORD(v4) = v4 + 1;
+  v4 = v4 + 1;
   DrawLine_134D2D(
     v4 + popupX_1A123A,
     (int16_t)(popupY_1A123C + 153),
     (int16_t)(v4 + popupX_1A123A),
     popupY_1A123C + 164,
     40);
-  LOWORD(v4) = v4 + 1;
+  v4 = v4 + 1;
   DrawLine_134D2D(
     v4 + popupX_1A123A,
     (int16_t)(popupY_1A123C + 153),
@@ -2408,7 +2408,7 @@ char FormatColonyBonuses_C9FC4( int16_t a1)
   sprintf(v16, v18, &unk_179E6E, &unk_179E6B, v27);
   v33 = ConfirmDialog_77658((int)v28);
   DeactivateHelpList_1196F7();
-  return (char)v33;   /* wave 184: CA166 mov al, bl */
+  return v33;   /* wave 184: CA166 mov al, bl */
 }
 
 
@@ -2595,7 +2595,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       v46 = (char *)GetEString_CDF5C(112);
       v24 += sprintf(v24, v46, &unk_179E6E, &unk_179E6B, v77);
     }
-    v47 = (int16_t)v87;
+    v47 = v87;
     v48 = sub_E0B4F((int16_t *)&planets_1930D4[v80], colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
     v78 = v48;
     v57 = colonies_192B18[v47].population;
@@ -2666,12 +2666,12 @@ int sub_CA6FB(int16_t *a1, _BYTE *a2, _BYTE *a3, int a4, int a5, int16_t a6, int
   *((_BYTE *)a1 + 12) = *a3;
   do
   {
-    v8 = (int16_t)v10;
+    v8 = v10;
     *(int16_t *)((char *)&a1[v8 + 1] + 1) = *(_WORD *)&a2[v8 * 2 + 10];
     ++v10;
     *(int16_t *)((char *)&a1[v8 + 6] + 1) = *(_WORD *)&a3[v8 * 2 + 10];
   }
-  while ( (int16_t)v10 < 4 );
+  while ( v10 < 4 );
   *(int16_t *)((char *)a1 + 21) = colonies_192B18[*a1].population;
   *(int16_t *)((char *)a1 + 23) = sub_BA96D(a5);
   result = sub_CA63E(a5);
@@ -3478,9 +3478,9 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
   else if ( a2 == 1 )
   {
     a4 = (int *)(intptr_t)dword_1A11AC->unknown27;
-    LOWORD(v7) = *(_WORD *)((char *)a4 + 3);
+    v7 = *(_WORD *)((char *)a4 + 3);
     v23 = v7;
-    LOWORD(v7) = *((_WORD *)a4 + 3);
+    v7 = *((_WORD *)a4 + 3);
     v27 = v7;
     v5 = 49;
     *((_WORD *)a4 + 4) = 0;
@@ -3534,7 +3534,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
         {
           if ( !v29 )
             v29 = 1;
-          if ( (_WORD)v26 && !v30 )
+          if ( v26 && !v30 )
           {
             v30 = 1;
             v26 = 0;
@@ -3920,7 +3920,7 @@ int ValidateMonsterAttackStar_CC64B(int16_t *a1, int16_t *a2, _WORD *a3, uint16_
       }
       else if ( !v7 )
       {
-        if ( (_WORD)v10 != (_WORD)v11 )
+        if ( (_WORD)v10 != v11 )
         {
           *a3 = 1;
           return v10;
@@ -4118,9 +4118,9 @@ int NewGameScreen_CCA1C()
   v38 = v6;
   do
   {
-    v9 = (int16_t)v38;
+    v9 = v38;
     v10 = (int)(intptr_t)mainPool_192ED4;
-    v11 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v38, mainPool_192ED4);
+    v11 = LbxReloadNext_126B42(aNewgameLbx, v38, mainPool_192ED4);
     ++v8;
     ++v7;
     ++v38;
@@ -4134,9 +4134,9 @@ int NewGameScreen_CCA1C()
   v37 = v12;
   do
   {
-    v15 = (int16_t)v37;
+    v15 = v37;
     v16 = (int)(intptr_t)mainPool_192ED4;
-    v17 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v37, mainPool_192ED4);
+    v17 = LbxReloadNext_126B42(aNewgameLbx, v37, mainPool_192ED4);
     ++v14;
     ++v13;
     ++v37;
@@ -4153,9 +4153,9 @@ int NewGameScreen_CCA1C()
   v36 = v18;
   do
   {
-    v21 = (int16_t)v36;
+    v21 = v36;
     v22 = (int)(intptr_t)mainPool_192ED4;
-    v23 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v36, mainPool_192ED4);
+    v23 = LbxReloadNext_126B42(aNewgameLbx, v36, mainPool_192ED4);
     ++v20;
     ++v19;
     ++v36;
@@ -4172,9 +4172,9 @@ int NewGameScreen_CCA1C()
   v35 = v24;
   do
   {
-    v27 = (int16_t)v35;
+    v27 = v35;
     v28 = (int)(intptr_t)mainPool_192ED4;
-    v29 = LbxReloadNext_126B42(aNewgameLbx, (int16_t)v35, mainPool_192ED4);
+    v29 = LbxReloadNext_126B42(aNewgameLbx, v35, mainPool_192ED4);
     ++v26;
     ++v25;
     ++v35;
@@ -4467,10 +4467,10 @@ int sub_CD435_131(int16_t *a1)
   LOWORD(a1) = word_1A1360;
   do
   {
-    v2 = (int16_t)v1++;
+    v2 = v1++;
     byte_1A125C[v2] = 124;
   }
-  while ( (int16_t)v1 < 8 );
+  while ( v1 < 8 );
   MemClear_127776((_BYTE *)stars_19306C, 0x1FC8u);
   MemClear_127776((_BYTE *)planets_1930D4, 0x17E8u);
   MemClear_127776((_BYTE *)colonies_192B18, 0x1608Au);
@@ -4521,7 +4521,7 @@ int sub_CD435_131(int16_t *a1)
   FadeIn_C5C44();
   v8 = 1;
   v9 = 0;
-  LOWORD(v10) = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
+  v10 = SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   while ( !v9 )
   {
     v8 = GetInput_1171AB(0, v8, v3, v5);
@@ -4529,7 +4529,7 @@ int sub_CD435_131(int16_t *a1)
     sub_C6AA4(v8);
     if ( (int16_t)v8 == word_1A1348 || (int16_t)v8 == word_1A134A )
     {
-      LOWORD(v10) = returnScreen_199A10;
+      v10 = returnScreen_199A10;
       v9 = 1;
       currentScreen_199A08 = returnScreen_199A10;
     }
@@ -4930,7 +4930,7 @@ char sub_CDCAF(int16_t *a1)
   if ( a1[5] >= a1[4] )
   {
     v4 = a1[3];
-    LOWORD(v8) = a1[1];
+    v8 = a1[1];
   }
   else
   {
@@ -4942,10 +4942,10 @@ char sub_CDCAF(int16_t *a1)
   }
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
-  Fill_128C32(*a1, (int16_t)v8, a1[2], v4, 229);
-  DrawLine_134D2D(*a1, (int16_t)v8, a1[2], (int16_t)v8, 230);
-  DrawLine_134D2D(*a1, (int16_t)v8, *a1, v4, 230);
-  DrawLine_134D2D(a1[2], (int16_t)v8, a1[2], v4, 228);
+  Fill_128C32(*a1, v8, a1[2], v4, 229);
+  DrawLine_134D2D(*a1, v8, a1[2], v8, 230);
+  DrawLine_134D2D(*a1, v8, *a1, v4, 230);
+  DrawLine_134D2D(a1[2], v8, a1[2], v4, 228);
   DrawLine_134D2D(*a1, v4, a1[2], v4, 228);
   PutPixel_12972D(*a1, a1[1], 80);
   PutPixel_12972D(a1[2], a1[1], 80);

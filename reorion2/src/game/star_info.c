@@ -89,8 +89,8 @@ int DrawPlanetDescription_A2123(int16_t a1, int16_t a2, int16_t a3, int16_t a4, 
     v27 = -1;
   else
     v27 = colonies_192B18[v26].owner;
-  SetFontStyle_120BB5((int16_t)loc_3A, buf_2E);
-  SetFontCharSpacing_120E8C((int16_t)loc_36);
+  SetFontStyle_120BB5(loc_3A, buf_2E);
+  SetFontCharSpacing_120E8C(loc_36);
   loc_52 = GetFontHeight_122259() + 1;
   loc_42 = a6 + v59 + v61 + 6;
   loc_3E = a7 + v58 + v60 + 7;
@@ -156,9 +156,9 @@ LABEL_12:
   }
   if ( a10 )
   {
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, vars2);
-    SetFontStyle_120BB5((int16_t)loc_3A, buf_2E);
-    SetFontCharSpacing_120E8C((int16_t)loc_36);
+    Print_1212B3(loc_42, loc_3E, vars2);
+    SetFontStyle_120BB5(loc_3A, buf_2E);
+    SetFontCharSpacing_120E8C(loc_36);
   }
   else
   {
@@ -176,7 +176,7 @@ LABEL_12:
   {
     LOWORD(v41) = loc_52;
     loc_3E += v41;
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
+    Print_1212B3(loc_42, loc_3E, var4E);
   }
   else
   {
@@ -202,17 +202,17 @@ LABEL_12:
   {
     LOWORD(v46) = loc_52;
     loc_3E += v46;
-    v48 = Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
+    v48 = Print_1212B3(loc_42, loc_3E, var4E);
   }
   else
   {
     *a9 += loc_52;
     v49 = a8;
     v48 = GetStringWidth_12066F(var4E);
-    if ( (int16_t)v48 > *v49 )
+    if ( v48 > *v49 )
       *v49 = v48;
   }
-  LOWORD(v48) = loc_52;
+  v48 = loc_52;
   loc_3E += v48;
   *a9 += loc_52;
   v50 = &planets_1930D4[a5];
@@ -226,7 +226,7 @@ LABEL_12:
       (char *)dword_192C74[v50->gravity]);
   if ( a10 )
   {
-    Print_1212B3((int16_t)loc_42, (int16_t)loc_3E, var4E);
+    Print_1212B3(loc_42, loc_3E, var4E);
   }
   else
   {
@@ -239,7 +239,7 @@ LABEL_12:
   {
     loc_46 = sub_A58CE(
       v26,
-      (int16_t)loc_42,
+      loc_42,
       (int16_t *)&loc_3E,
       a8,
       (_WORD *)a9,
@@ -249,12 +249,12 @@ LABEL_12:
   v54 = 17 * a5 + (uint8_t*)planets_1930D4;
   if ( planets_1930D4[a5].special && planets_1930D4[a5].special != 11 )
   {
-    if ( !(uint16_t)loc_46 )
+    if ( !loc_46 )
     {
       loc_3E += 4;
       *a9 += 4;
     }
-    LOWORD(v54) = loc_52;
+    v54 = loc_52;
     loc_3E += v54;
     *a9 += loc_52;
     if ( a10 )
@@ -382,7 +382,7 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
   if ( v50[0] )
   {
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, 110, 115), sizeof(v52));
-    SetFontStyle_120BB5((int16_t)v61, v52);
+    SetFontStyle_120BB5(v61, v52);
     SetFontCharSpacing_120E8C(v63);
     GetFontHeight_122259();
     if ( a8 )
@@ -402,19 +402,19 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
   {
     dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
     v15 = 129 * shipListEntries_1975D4[a5].ship;
-    LOWORD(v16) = GetShipOwner_77FF5(shipListEntries_1975D4[a5].ship);
+    v16 = GetShipOwner_77FF5(shipListEntries_1975D4[a5].ship);
     v64 = v16;
-    v53 = (int16_t)v16;
-    v17 = 3753 * (int16_t)v16 + (uint8_t*)players_197F98;
+    v53 = v16;
+    v17 = 3753 * v16 + (uint8_t*)players_197F98;
     v18 = v15 + (uint8_t*)ships_197F9C;
     LOWORD(v15) = *(_WORD *)(v15 + (uint8_t*)ships_197F9C + 103);
     LOWORD(v18) = *(_WORD *)(v18 + 105);
     v57 = g_orion150 ? a5 : v18;   /* 1.50 A288B: mov [ebp+var_24], edi */
-    v19 = players_197F98[(int16_t)v16].color;
+    v19 = players_197F98[v16].color;
     LOWORD(v17) = (uint8_t)byte_10010[v19];
     v58 = v15;
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, (uint8_t)byte_10010[v19], v17 + 5), sizeof(v52));
-    SetFontStyle_120BB5((int16_t)v61, v52);
+    SetFontStyle_120BB5(v61, v52);
     SetFontCharSpacing_120E8C(v63);
     v65 = GetFontHeight_122259() + 1;
     sub_A432F(v58, v57, v53, &v56, &v55, &v54, &v59, (int)v51);
@@ -424,10 +424,10 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
       if ( (int16_t)v51[i] > 0 )
         ++v20;
     }
-    v46 = (uint8_t *)&players_197F98[(int16_t)v64] + 21;
+    v46 = (uint8_t *)&players_197F98[v64] + 21;
     v22 = GetHString_7A990(0x163u);
     v23 = sprintf(v49, v22, v46);
-    SetFontStyle_120BB5((int16_t)v61, v52);   /* wave 182: 0xA2967 lea edx, [var_3C] survives sprintf */
+    SetFontStyle_120BB5(v61, v52);   /* wave 182: 0xA2967 lea edx, [var_3C] survives sprintf */
     SetFontCharSpacing_120E8C(v63);
     if ( a8 )
     {
@@ -610,7 +610,7 @@ void sub_A2D2D(int16_t a1, int16_t a2, int16_t a3)
   v3 = a3;
   v4 = players_197F98[v3].color;
   dword_1904D8[v4] = LbxCacheLoad_127C27(aBuffer0Lbx_4, players_197F98[v3].color + 43, lbxCachePool_193174);
-  FlicDraw_12A478((int16_t)(a1 - *(int16_t *)(intptr_t)dword_1904D8[v4]), (int16_t)a2, dword_1904D8[v4]);   /* wave 184: A2D77 jmp A2C5D */
+  FlicDraw_12A478((int16_t)(a1 - *(int16_t *)(intptr_t)dword_1904D8[v4]), a2, dword_1904D8[v4]);   /* wave 184: A2D77 jmp A2C5D */
 }
 
 
@@ -869,8 +869,8 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
      v cele funkci jen cte. Je to index hvezdy; bez nej se hned prvni vetveni
      (`CanShowStarPlanets_A44FC(v50, ...)`) rozhodovalo podle obsahu zasobniku a panel
      soustavy na LEADERS zustaval prazdny. */
-  v50 = (int16_t)a1;
-  v51 = (int16_t)a1;
+  v50 = a1;
+  v51 = a1;
   v104 = a2;
   v79 = a3;
   v102 = a4;
@@ -885,7 +885,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   word_1999E8 = a5;
   if ( !byte_199F18 )
   {
-    v80 = (int16_t)v50;
+    v80 = v50;
     if ( !CanShowStarPlanets_A44FC(v50, currentPlayer_19999C) )
     {
       if ( sub_79E4D(currentPlayer_19999C, v80) )
@@ -911,7 +911,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
         else
         {
           sub_C6FF3(v9 + 5, v89 + a7 + a5 + a9, 9, v50);
-          v46 = &stars_19306C[(int16_t)v50];
+          v46 = &stars_19306C[v50];
           v10 = GetHString_7A990(0x16Au);
           sprintf(&v52, v10, (int)(intptr_t)v46);
           sub_A4C41(v102, a5, a6, a7, (int)&v52);
@@ -946,7 +946,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
             v14 = a7;
             sub_A4C41(v102, v81, v82, a7, (int)v48);
           }
-          sub_A573B((int16_t)v50, v15, v14, v13, v11, a7);
+          sub_A573B(v50, v15, v14, v13, v11, a7);
         }
       }
       return;
@@ -955,10 +955,10 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   if ( v104 )
     sub_A30C5(v102, a5, a6, a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
-  v16 = 113 * (int16_t)v50 + (uint8_t*)stars_19306C;
-  if ( stars_19306C[(int16_t)v50].wormhole > -1 )
+  v16 = 113 * v50 + (uint8_t*)stars_19306C;
+  if ( stars_19306C[v50].wormhole > -1 )
   {
-    LOWORD(v16) = stars_19306C[(int16_t)v50].wormhole;
+    v16 = stars_19306C[v50].wormhole;
     v92 = v16;
     qmemcpy(v71, BuildColorRamp_8E5C5(1u, 110, 115), sizeof(v71));
     SetFontStyle_120BB5(1, v71);
@@ -973,7 +973,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
       v17 = a6 + v102 + 329;
       v18 = a7 + a5 + 230 - v19 - 2;
     }
-    v20 = (int16_t)v50;
+    v20 = v50;
     v70[0] = 0;
     if ( stars_19306C[v20].wormhole <= -1 )
     {
@@ -983,7 +983,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
     }
     else
     {
-      v21 = (int16_t)v92;
+      v21 = v92;
       if ( IsStarExploredBy_79E32(currentPlayer_19999C, v92) )
       {
         v49 = &stars_19306C[v21];
@@ -1039,7 +1039,7 @@ LABEL_29:
           v32 += v35;
           v34 += v35;
         }
-        v36 = &colonies_192B18[(int16_t)v91];
+        v36 = &colonies_192B18[v91];
         if ( v36->isOutpost )
           sub_A2D2D(v32, v34, v36->owner);
         else
@@ -1071,7 +1071,7 @@ LABEL_29:
       if ( v41->unknown2[5] == word_1999C0 )
       {
         v44 = v40;
-        LOWORD(v44) = (uint8_t)byte_199EC2[v40];
+        v44 = (uint8_t)byte_199EC2[v40];
         v94 = v44;
         if ( planets_1930D4[v38].type != 1 )
           sub_A3A15(v38, v94, v94, v90, v43);
@@ -1091,7 +1091,7 @@ LABEL_29:
   v85 = a7;
   v78 = (int16_t)a6;
   sub_A3BC4((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a9, a8);
-  v73 = (int16_t)v50;
+  v73 = v50;
   sub_A2C66(v50, v45, a5, v78, v85, v77);
   if ( word_1999C0 >= 2000 && word_1999C0 < 2004 )
     DrawStarSystemNotes_A4989(v73, word_1999C0 - 2000, v45, a5, v78, v85, v77, v83);
@@ -1367,7 +1367,7 @@ void sub_A3F21(int a1, int a2, int a3, int a4, int a5, int a6, int8_t a7)
   if ( a7 )
   {
     v8 = dword_1BBA52;
-    if ( (int16_t)dword_1BBA52 > (int16_t)v13 )
+    if ( (int16_t)dword_1BBA52 > v13 )
       v8 = v13;
     sub_8EC70(v10, v12, v11 - 5, v8, 16, 0x3Du, 0x3Bu);
     SetFontStyle_120BB5(4, v9);
@@ -1465,7 +1465,7 @@ void sub_A404E( int a1)
       if ( v13->type == 2 )
         v30 = 4;
       sub_EBEEB(a1, planets_1930D4[v11].orbit, &v26, &v25, &v24);
-      v14 = (uint8_t)byte_199EC2[(int16_t)v30];
+      v14 = (uint8_t)byte_199EC2[v30];
       v15 = v25 - v14 / 2;
       if ( !v29 && ((unsigned int)v24 <= 2 || v24 >= 12 && v24 <= 15) )
         byte_19D32D = 0;
@@ -1535,10 +1535,10 @@ void sub_A432F_131( uint16_t a1, uint16_t a2, uint16_t a3, _WORD *a4, _WORD *a5,
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA301F je epilog funkce */
     /* wave 182: 0xA437B/0xA43A0/0xA43AE compare 16-bit words; the caller
        passes a2 with the upper half of a pointer (DrawFleetDescription_A26E3 v57) */
-    if ( (uint16_t)GetShipOwner_77FF5(i) == (uint16_t)a3 )
+    if ( (uint16_t)GetShipOwner_77FF5(i) == a3 )
     {
       v9 = &ships_197F9C[i];
-      if ( (int8_t)v9->status < 3 && v9->x == (uint16_t)a1 && v9->y == (uint16_t)a2 )
+      if ( (int8_t)v9->status < 3 && v9->x == a1 && v9->y == a2 )
         break;
     }
 LABEL_19:
@@ -1938,7 +1938,7 @@ int sub_A4C0F(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_
   int16_t v8; // [var_8]
   int16_t v9; // [var_4]
 
-  return DrawPlanetDescription_A2123((int16_t)a1, (int16_t)a2, (int16_t)a3, (int16_t)a4, (int16_t)a5, (int16_t)a6, (int16_t)a7, &v8, &v9, 1);
+  return DrawPlanetDescription_A2123(a1, a2, a3, a4, a5, a6, a7, &v8, &v9, 1);
 }
 
 
@@ -1982,7 +1982,7 @@ void sub_A4C41( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
   FitFontToWidth_8FDA1(a5, v15, v18, v7, 0, v17, 1);
   LOWORD(v10) = GetFontStyle_8F64C();
   v20 = v10;
-  LOWORD(v11) = GetFontCharSpacing_8F645();
+  v11 = GetFontCharSpacing_8F645();
   v22 = v11;
   v16 = (int16_t)v20;
   qmemcpy(v15, BuildColorRamp_8E5C5(v20, 60, 65), sizeof(v15));
@@ -2015,15 +2015,15 @@ int sub_A4DD9()
   v0 = 0;
   do
   {
-    result = (int16_t)v0;
+    result = v0;
     v2 = dword_19D220;
-    byte_1BB658[4 * (int16_t)v0] = 1;
-    byte_1BB659[4 * (int16_t)v0] = *(_BYTE *)(v2 + 4 * (int16_t)v0 + 1);
-    byte_1BB65A[4 * (int16_t)v0] = *(_BYTE *)(v2 + 4 * (int16_t)v0 + 2);
-    LOBYTE(v2) = *(_BYTE *)(v2 + 4 * (int16_t)v0++ + 3);
+    byte_1BB658[4 * v0] = 1;
+    byte_1BB659[4 * v0] = *(_BYTE *)(v2 + 4 * v0 + 1);
+    byte_1BB65A[4 * v0] = *(_BYTE *)(v2 + 4 * v0 + 2);
+    LOBYTE(v2) = *(_BYTE *)(v2 + 4 * v0++ + 3);
     byte_1BB65B[4 * result] = v2;
   }
-  while ( (int16_t)v0 < 64 );
+  while ( v0 < 64 );
   return result;
 }
 
@@ -2060,7 +2060,7 @@ int64_t sub_A4E93( int16_t a1, int16_t a2, int16_t a3, _BYTE *a4)
   sub_A432F_131(a1, a2, a3, &v10, &v12, &v13, &v11, (int)v9);   /* 1.50 A4EB9: not hooked */
   v4 = v10 - (v13 + v11 + v12);
   strcpy(v8, (char *)GetPlayerNameStr_78477(a3));
-  v7 = (int16_t)v10;
+  v7 = v10;
   v5 = GetHString_7A990(0x17Du);
   return sprintf(a4, v5, v7, v8, v4);
 }
@@ -2112,8 +2112,8 @@ void ShowStarSystemPanel_A4FBE(int a1, int16_t a2, int16_t a3)
   int16_t v10; // [esp+54h] [ebp-4h]
 
   v3 = word_192FDE[0];
-  LOWORD(a3) = word_192FF6[0];   /* wave 169: value, asm 0xA4FD2 */
-  LOWORD(a2) = word_192FE4[0];
+  a3 = word_192FF6[0];   /* wave 169: value, asm 0xA4FD2 */
+  a2 = word_192FE4[0];
   v10 = a3;
   v4 = word_192FF4[0];   /* wave 169: value, asm 0xA4FE9 */
   v9 = a2;
@@ -2125,7 +2125,7 @@ void ShowStarSystemPanel_A4FBE(int a1, int16_t a2, int16_t a3)
      it into DX at 0xA4FFB, before sprintf_, and pushes it at 0xA5032;
      Hex-Rays typed sprintf as returning int64 and emitted SWORD2 of that
      return value, so the panel was drawn at a garbage y, off screen. */
-  DrawStarSystemInfo_A31DA(v3, 1, (int)v8, (int16_t)v9, word_192FE6[0], v4, (int16_t)v10, 13, 47);
+  DrawStarSystemInfo_A31DA(v3, 1, (int)v8, v9, word_192FE6[0], v4, v10, 13, 47);
 }
 
 
@@ -2553,12 +2553,12 @@ void sub_A573B(
   {
     a4 = 13;
     a3 = 47;
-    LOWORD(a1) = word_192FE0[0];
+    a1 = word_192FE0[0];
     a6 = word_192FE2[0] - 26;
     v6 = a1 - 91;
     a2 = word_192FF4[0] + word_192FE4[0];   /* wave 169: asm 0xA5772 */
     v11 = v6;
-    LOWORD(v6) = word_192FF6[0] + word_192FE6[0];   /* wave 169: asm 0xA5784 */
+    v6 = word_192FF6[0] + word_192FE6[0];   /* wave 169: asm 0xA5784 */
     a5 = word_192FE2[0] - 51;
     v10 = v6;
   }
@@ -2568,7 +2568,7 @@ void sub_A573B(
   EnableClipping_12B634();
   sub_8EBBB(3);
   v7 = MeasureTextWidth_103971(a5, byte_19D228, 3);
-  PrintWrappedCenteredVEx_C5ED3((a4 + a2) + (a6 - v7) / 2, (int16_t)v9, a5, (uint16_t)v11, (int)byte_19D228, 3);
+  PrintWrappedCenteredVEx_C5ED3((a4 + a2) + (a6 - v7) / 2, v9, a5, v11, (int)byte_19D228, 3);
   RestoreWindowAndClipping_8FD56(v8);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C6 je epilog funkce */
 }
@@ -2730,8 +2730,8 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   {
     MarkBlock_1112EC(dword_19D354, v0);
     v1 = LbxReloadNextRecords_126C37(v31, 0, dword_19D354, (int16_t)v38, 1u, 1403);
-    v34 = (uint16_t)v48;
-    v2 = 1403 * (uint16_t)v48;
+    v34 = v48;
+    v2 = 1403 * v48;
     qmemcpy(&v30[v2], v1, 0x57Bu);
     MeasureTextHeightAlt_103CAF(339, (int)&v30[v2 + 103]);
     v0 = v34;
@@ -2747,13 +2747,13 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
       v39 += 1024;
       CloseStreamFile_13AE74((int)v37);
     }
-    if ( *(_DWORD *)&v30[1403 * (uint16_t)v48 + 99] == -1 )
+    if ( *(_DWORD *)&v30[1403 * v48 + 99] == -1 )
       ++v38;
     else
-      v38 = *(_DWORD *)&v30[1403 * (uint16_t)v48 + 99];
+      v38 = *(_DWORD *)&v30[1403 * v48 + 99];
     ++v48;
   }
-  while ( v38 && (uint16_t)v48 <= 8u );
+  while ( v38 && v48 <= 8u );
   ReleaseBlock_1113CC(dword_19D354, v0);
   v5 = GetRemainingBlockSpace_111499(dword_19D354);
   if ( v5 < v39 )
@@ -2802,10 +2802,10 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
       v18 = 0;
     else
       v18 = MeasureTextHeightAlt_103CAF(*(_WORD *)&v31[2 * (uint16_t)v46 + 36], (int)&v30[v17]);
-    if ( (int16_t)v45 > 0 && (int16_t)v18 < (int16_t)v45 )
+    if ( v45 > 0 && v18 < v45 )
       v18 = v45;
     v19 = v18 + 4 + v8;
-    if ( !(_WORD)v46 && (int16_t)v19 < 42 )
+    if ( !(_WORD)v46 && v19 < 42 )
       v19 = 42;
     v20 = (uint16_t)v46;
     *(_WORD *)&v31[2 * (uint16_t)v46 + 52] = v19;
@@ -2815,22 +2815,22 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
     HIWORD(v9) = HIWORD(v46);
     v8 = v21 + 8;
   }
-  while ( (uint16_t)v46 < (uint16_t)v48 );
+  while ( (uint16_t)v46 < v48 );
   v44 = 0;
   sub_A6166((int16_t *)&v49, &v47, (uint16_t)(v8 - 42));
   do
   {
-    v22 = (uint16_t)v44;
-    v23 = 1403 * (uint16_t)v44;
+    v22 = v44;
+    v23 = 1403 * v44;
     if ( v30[v23] != 20 )
     {
       sub_120940(4, (int)v33);
       PrintWrappedTextAltEx_103BC4(v49 + 20, *(_WORD *)&v31[2 * v22 + 68] + v47, *(_WORD *)&v31[2 * v22 + 36], (int)&v30[v23], 0);
       sub_120940(2, (int)v32);
     }
-    v24 = (uint16_t)v44;
-    v25 = 2 * (uint16_t)v44;
-    PrintWrappedTextAltEx_103BC4(v49 + 20, *(_WORD *)&v31[v25 + 52] + v47, 339, (int)&v30[1403 * (uint16_t)v44 + 103], 0);
+    v24 = v44;
+    v25 = 2 * v44;
+    PrintWrappedTextAltEx_103BC4(v49 + 20, *(_WORD *)&v31[v25 + 52] + v47, 339, (int)&v30[1403 * v44 + 103], 0);
     if ( v32[v24 + 8] )
     {
       FlicSetFrame_12B753(*(_DWORD *)&v30[4 * v24 + 11224], v32[v24 + 16]);
@@ -2838,7 +2838,7 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
     }
     ++v44;
   }
-  while ( (uint16_t)v44 < (uint16_t)v48 );
+  while ( v44 < v48 );
   CopyOffToBack_124DEC();
   AddHiddenField_11438B(0, 0, 639, 479, asc_179D48, 41);
   sub_A644D(0, 1, 639, 479);
@@ -2904,7 +2904,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   else
     v3 = sub_103D0C();
   v26 = v3;
-  sub_A6166((int16_t *)&v27, &v22, (uint16_t)v21);
+  sub_A6166((int16_t *)&v27, &v22, v21);
   v20 = LbxReloadNext_126B42(aTextboxLbx, 3, dword_19D354);
   if ( v30 )
   {
@@ -2914,7 +2914,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
     GetStringWidth_12066F(a1);
     FitFontToWidth_8FDA1(a1, v17, 5, 2, -1, 380, 3);
     v4 = GetFontStyle_8F64C();
-    LOWORD(v5) = GetFontCharSpacing_8F645();
+    v5 = GetFontCharSpacing_8F645();
     v24 = v5;
     v19 = v4;
     qmemcpy(v17, BuildColorRamp_8E5C5(v4, v31[0], v29[0]), sizeof(v17));
@@ -2931,7 +2931,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   if ( !v30 )
   {
     v9 = (int16_t)v27 + 8 + (362 - (uint16_t)v26) / 2;
-    v10 = (int16_t)v22 + 12 + (v8 - (uint16_t)v21) / 2;
+    v10 = (int16_t)v22 + 12 + (v8 - v21) / 2;
   }
   SaveWindowAndClipping_8FD71(&v23);
   SetWindow_128AB6(v27 + 20, v22 + 42, v27 + 359, (int16_t)(v22 + 418));
@@ -3435,14 +3435,14 @@ char sub_A6B9C(
   v76 = a2;
   v78 = a3;
   v77 = a4;
-  v34 = GetAngleDegrees_1384B9((int16_t)a1 - (int16_t)a3, (int16_t)a4 - (int16_t)a2);
+  v34 = GetAngleDegrees_1384B9((int16_t)a1 - (int16_t)a3, a4 - a2);
   HIWORD(v35) = (unsigned int)((v34 / 22 + 8) / 16) >> 16;
   byte_18243F[0] = 0;
   byte_182440 = 0;
   v73 = (v34 / 22 + 8) % 16;
   LOWORD(v35) = a8 != 144;
   v74 = v35;
-  v36 = sub_A7342((int16_t)v75, (int16_t)a2, (int16_t)a3, (int16_t)a4);
+  v36 = sub_A7342((int16_t)v75, a2, (int16_t)a3, a4);
   if ( a33 == -1 )
   {
     v37 = a7;
@@ -3454,32 +3454,32 @@ char sub_A6B9C(
     a7 = v37;
   }
   v38 = a33;
-  LOWORD(v39) = (a33 != -1) + 2;
+  v39 = (a33 != -1) + 2;
   if ( a34 )
   {
     a7 = *((_WORD *)a34 + 16);
-    LOWORD(v38) = *((_WORD *)a34 + 18);
+    v38 = *((_WORD *)a34 + 18);
     a11 = v38;
   }
   if ( (unsigned int)a7 >= 0x3C )
     v40 = a7;
   else
     v40 = 60;
-  v41 = (int16_t)v36;
-  if ( v40 <= (int16_t)v36 )
+  v41 = v36;
+  if ( v40 <= v36 )
   {
     v41 = a7;
     if ( (unsigned int)a7 < 0x3C )
       v41 = 60;
   }
-  v42 = ((int16_t)v36 + v41) / (int16_t)a11;
+  v42 = (v36 + v41) / a11;
   LOWORD(v41) = (a33 != -1) + 2;
-  if ( (int16_t)v39 < v42 )
+  if ( v39 < v42 )
   {
     v43 = a7;
     if ( (unsigned int)a7 < 0x3C )
       v43 = 60;
-    if ( v43 <= (int16_t)v36 )
+    if ( v43 <= v36 )
     {
       v44 = a7;
       if ( (unsigned int)a7 < 0x3C )
@@ -3487,9 +3487,9 @@ char sub_A6B9C(
     }
     else
     {
-      v44 = (int16_t)v36;
+      v44 = v36;
     }
-    v41 = ((int16_t)v36 + v44) / (unsigned int)(int16_t)a11;
+    v41 = (v36 + v44) / (unsigned int)a11;
   }
   word_182473 = v41;
   if ( (int16_t)v41 > 6 )
@@ -3497,19 +3497,19 @@ char sub_A6B9C(
   v45 = a7;
   if ( (unsigned int)a7 < 0x3C )
     v45 = 60;
-  v46 = (int16_t)v36;
-  if ( v45 <= (int16_t)v36 )
+  v46 = v36;
+  if ( v45 <= v36 )
   {
     v46 = a7;
     if ( (unsigned int)a7 < 0x3C )
       v46 = 60;
   }
-  if ( (int16_t)v39 < (v46 + (int16_t)v36) / (unsigned int)(int16_t)a11 )
+  if ( v39 < (v46 + v36) / (unsigned int)a11 )
   {
     v47 = a7;
     if ( (unsigned int)a7 < 0x3C )
       v47 = 60;
-    if ( v47 <= (int16_t)v36 )
+    if ( v47 <= v36 )
     {
       v48 = a7;
       if ( (unsigned int)a7 < 0x3C )
@@ -3517,13 +3517,13 @@ char sub_A6B9C(
     }
     else
     {
-      v48 = (int16_t)v36;
+      v48 = v36;
     }
-    v39 = ((int16_t)v36 + v48) / (unsigned int)(int16_t)a11;
+    v39 = (v36 + v48) / (unsigned int)a11;
   }
   LOBYTE(v49) = a26;
   word_182473 = v39;
-  if ( (int16_t)a26 < (int16_t)v39 )
+  if ( (int16_t)a26 < v39 )
   {
     if ( !(_WORD)a26 && a33 != -1 )
     {
@@ -3535,11 +3535,11 @@ char sub_A6B9C(
       v79 = v36;
     if ( (v79 & 0x8000u) != 0 )
       v79 = 0;
-    if ( (int16_t)v36 < (int16_t)v79 )
+    if ( v36 < v79 )
       v79 = v36;
     v71 = v75;
     v69 = v76;
-    sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, (int16_t)v79);
+    sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, v79);
     if ( (_WORD)v71 == (_WORD)v78 && (_WORD)v69 == (_WORD)v77 || (int16_t)a26 >= word_182473 - 2 )
     {
       byte_18243F[(int16_t)v74] = 1;
@@ -3557,32 +3557,32 @@ char sub_A6B9C(
       if ( a32 != 1 || a29 || byte_182438 || a33 == -1 )
       {
         byte_182438 = 1;
-        LOWORD(v51) = 0;
+        v51 = 0;
 LABEL_64:
         v52 = a7 - 1;
-        if ( (int16_t)v51 <= v52 )
-          v52 = (int16_t)v51;
-        v79 = (int16_t)v79 - v52;
-        sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, (int16_t)v79);
+        if ( v51 <= v52 )
+          v52 = v51;
+        v79 = v79 - v52;
+        sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, v79);
         v70 = v75;
-        LOWORD(v53) = a11 * a26 - a7;
+        v53 = a11 * a26 - a7;
         v72 = v76;
         if ( (v53 & 0x8000u) != 0 )
-          LOWORD(v53) = 0;
-        if ( (int16_t)v53 > (int16_t)v36 )
-          LOWORD(v53) = v36;
+          v53 = 0;
+        if ( v53 > v36 )
+          v53 = v36;
         if ( a34 && a34[7] == 2 )
-          LOWORD(v53) = 0;
+          v53 = 0;
         if ( a32 == 2 )
         {
           if ( a33 >= 0 )
             v54 = a33;
           else
             v54 = 0;
-          v53 = (uint8_t)byte_182485[GetShipSizeClass_A9AAD(v54)] / 3 + (int16_t)v53;
+          v53 = (uint8_t)byte_182485[GetShipSizeClass_A9AAD(v54)] / 3 + v53;
         }
         if ( (_WORD)v53 )
-          sub_A6A2E((int16_t *)&v70, (int16_t *)&v72, v78, v77, (int16_t)v53);
+          sub_A6A2E((int16_t *)&v70, (int16_t *)&v72, v78, v77, v53);
         if ( a19 && !a34 )
         {
           v55 = v70;
@@ -3654,7 +3654,7 @@ LABEL_103:
             {
               v61 = (int16_t)a26 >= word_182473 - 1
                   ? 7 - (word_182473 - a26)
-                  : ((int16_t)a26 - ((int16_t)v36 + 10) / (int16_t)a11 - 1) % 5;
+                  : ((int16_t)a26 - (v36 + 10) / a11 - 1) % 5;
               v49 = abs16(v61);
               if ( a29 || a28 )
               {
@@ -3834,10 +3834,10 @@ void sub_A744A()
       do
       {
         v3 = LbxReloadNext_126B42(aBeamsLbx, v1++, mainPool_192ED4);
-        v4 = (i << 6) + (v0 << 7) + 4 * (int16_t)v2++;
+        v4 = (i << 6) + (v0 << 7) + 4 * v2++;
         *(int *)((char *)&dword_19D410 + v4) = (int)v3;
       }
-      while ( (int16_t)v2 < 16 );
+      while ( v2 < 16 );
     }
     if ( ++v0 >= 2 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA9FC4 je epilog funkce */
@@ -3862,10 +3862,10 @@ void sub_A74C5()
     do
     {
       v3 = LbxReloadNext_126B42(aBeamsLbx, v0, mainPool_192ED4);
-      v4 = 4 * (int16_t)v2++ + (v1 << 6);
+      v4 = 4 * v2++ + (v1 << 6);
       *(int *)((char *)&dword_19D390 + v4) = (int)v3;
     }
-    while ( (int16_t)v2 < 16 );
+    while ( v2 < 16 );
     ++v1;
     ++v0;
     if ( v1 >= 2 )

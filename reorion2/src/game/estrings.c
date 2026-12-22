@@ -44,9 +44,9 @@ LABEL_13:
       v3 = (char *)LbxLoadRecordsTo_126C91(aEstrpoliLbx, 0, &eStringsData_1A1370, 0, 1u, 21000);
       goto LABEL_13;
   }
-  for ( i = 0; (unsigned int)(int16_t)i < 0x32C; ++i )
+  for ( i = 0; (unsigned int)i < 0x32C; ++i )
   {
-    eStrings_1A6578[(int16_t)i] = (int)a3;
+    eStrings_1A6578[i] = (int)a3;
     a3 += strlen(a3) + 1;
   }
   // PORT: the original `if (a3 > (char*)eStrings_1A6578) ExitWithMessage_126487(aYouBlewTheArra, i);`

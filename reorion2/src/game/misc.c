@@ -79,10 +79,10 @@ void sub_C5800()
   v0 = 0;
   do
   {
-    v1 = (int16_t)v0++;
+    v1 = v0++;
     word_1A08C0[v1] = -1;
   }
-  while ( (int16_t)v0 < 6 );
+  while ( v0 < 6 );
   sub_C2685(6, &word_18315A, &word_18315C);
   for ( i = 0; i < 6; ++i )
   {

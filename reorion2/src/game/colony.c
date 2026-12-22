@@ -1393,7 +1393,7 @@ void sub_DEB4B(uint8_t *a1)
       }
       else
       {
-        v5 = &players_197F98[(int16_t)v4];
+        v5 = &players_197F98[v4];
         if ( v5->traits[17] )
         {
           v6 = 1;
@@ -1406,7 +1406,7 @@ void sub_DEB4B(uint8_t *a1)
         {
           v6 = 2;
         }
-        if ( (int16_t)v4 == v7 )
+        if ( v4 == v7 )
         {
           a1[252] += v6;
         }
@@ -1418,7 +1418,7 @@ void sub_DEB4B(uint8_t *a1)
         {
           a1[253] += v6;
         }
-        a1[(int16_t)v4 + 260] += v6;
+        a1[v4 + 260] += v6;
       }
       ++v2;
     }
@@ -1771,25 +1771,25 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
 
   HIWORD(v3) = HIWORD(players_197F98);
   v4 = (_WORD *)&players_197F98[a1];
-  LOWORD(a3) = 5 * players_197F98[a1].settlersFreighted;
+  a3 = 5 * players_197F98[a1].settlersFreighted;
   v37 = 0;
   v39 = 0;
   LOWORD(v3) = players_197F98[a1].totalFreighters;
   v5 = 0;
   v46 = 0;
   v6 = v3 - a3;
-  while ( (int16_t)v46 < numColonies_199996 )
+  while ( v46 < numColonies_199996 )
   {
-    v7 = &colonies_192B18[(int16_t)v46];
+    v7 = &colonies_192B18[v46];
     if ( v7->owner == a1 && !v7->isOutpost )
     {
       v36 = 361;
-      v8 = 361 * (int16_t)v46 % 361;
-      v9 = IsEvent25AtColony_2341E(361 * (int16_t)v46 / 361);
-      if ( !(_WORD)v9 )
+      v8 = 361 * v46 % 361;
+      v9 = IsEvent25AtColony_2341E(361 * v46 / 361);
+      if ( !v9 )
       {
-        LOWORD(v9) = (uint8_t)v7->foodConsumption;
-        LOWORD(v8) = v7->totalFood;
+        v9 = v7->foodConsumption;
+        v8 = v7->totalFood;
         v10 = v8 - v9;
         v44 = v10;
         if ( (v10 & 0x8000u) == 0 )
@@ -1807,7 +1807,7 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
           v7->foodImported = 0;
           if ( ((stars_19306C[*(uint8_t *)(v11 + 2)].blockaded >> v7->owner) & 1) == 0 )
           {
-            v32[(int16_t)v37++] = v46;
+            v32[v37++] = v46;
             v39 -= v44;
           }
         }
@@ -1816,15 +1816,15 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
     ++v46;
   }
   players_197F98[a1].surplusFood = v5 - v39;
-  if ( (int16_t)v5 < (int16_t)v39 || (int16_t)v6 < (int16_t)v39 )
+  if ( v5 < v39 || v6 < v39 )
   {
     v40 = v6;
     v17 = 0;
     v41 = v5;
     v43 = 0;
-    while ( (int16_t)v6 > 0 && (int16_t)v43 < (int16_t)v37 )
+    while ( v6 > 0 && v43 < v37 )
     {
-      if ( (int16_t)v5 <= 0
+      if ( v5 <= 0
         || (v33 = (int16_t)v32[v17],
             v35 = colonies_192B18[v33].foodImported,
             v34 = (int16_t)colonies_192B18[v33].totalFood,
@@ -1837,18 +1837,18 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
       else
       {
         v43 = 0;
-        LOWORD(v5) = v5 - 1;
-        LOWORD(v6) = v6 - 1;
+        v5 = v5 - 1;
+        v6 = v6 - 1;
         ++colonies_192B18[v33].foodImported;
       }
-      if ( ++v17 == (int16_t)v37 )
+      if ( ++v17 == v37 )
         v17 = 0;
     }
     v18 = 0;
     v42 = 0;
-    while ( (int16_t)v6 > 0 && (int16_t)v42 < (int16_t)v37 )
+    while ( v6 > 0 && v42 < v37 )
     {
-      if ( (int16_t)v5 <= 0
+      if ( v5 <= 0
         || (v19 = &colonies_192B18[(int16_t)v32[v18]],
             v35 = v19->foodImported,
             v34 = (int16_t)v19->totalFood,
@@ -1863,18 +1863,18 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
       else
       {
         v42 = 0;
-        LOWORD(v5) = v5 - 1;
-        LOWORD(v6) = v6 - 1;
+        v5 = v5 - 1;
+        v6 = v6 - 1;
         ++v19->foodImported;
       }
-      if ( ++v18 == (int16_t)v37 )
+      if ( ++v18 == v37 )
         v18 = 0;
     }
     v20 = 0;
     v38 = 0;
-    while ( (int16_t)v6 > 0 && (int16_t)v38 < (int16_t)v37 )
+    while ( v6 > 0 && v38 < v37 )
     {
-      if ( (int16_t)v5 <= 0 )
+      if ( v5 <= 0 )
         goto LABEL_42;
       v21 = &colonies_192B18[(int16_t)v32[v20]];
       v34 = v21->foodConsCitizens;
@@ -1892,18 +1892,18 @@ LABEL_42:
       else
       {
         v38 = 0;
-        LOWORD(v5) = v5 - 1;
-        LOWORD(v6) = v6 - 1;
+        v5 = v5 - 1;
+        v6 = v6 - 1;
         ++v21->foodImported;
       }
-      if ( ++v20 == (int16_t)v37 )
+      if ( ++v20 == v37 )
         v20 = 0;
     }
     v22 = 0;
     v45 = 0;
-    while ( (int16_t)v6 > 0 && (int16_t)v45 < (int16_t)v37 )
+    while ( v6 > 0 && v45 < v37 )
     {
-      if ( (int16_t)v5 <= 0
+      if ( v5 <= 0
         || (v23 = &colonies_192B18[(int16_t)v32[v22]],
             v36 = v23->foodImported,
             v35 = (int16_t)v23->totalFood,
@@ -1916,11 +1916,11 @@ LABEL_42:
       else
       {
         v45 = 0;
-        LOWORD(v5) = v5 - 1;
-        LOWORD(v6) = v6 - 1;
+        v5 = v5 - 1;
+        v6 = v6 - 1;
         ++v23->foodImported;
       }
-      if ( ++v22 == (int16_t)v37 )
+      if ( ++v22 == v37 )
         v22 = 0;
     }
     v24 = v41 - v5;
@@ -1931,7 +1931,7 @@ LABEL_42:
     }
     else
     {
-      if ( (int16_t)v39 >= (int16_t)v41 )
+      if ( v39 >= v41 )
         v25 = v41;
       else
         v25 = v39;
@@ -1941,7 +1941,7 @@ LABEL_42:
   }
   else
   {
-    for ( i = 0; i < (int16_t)v37; ++i )
+    for ( i = 0; i < v37; ++i )
     {
       v15 = &colonies_192B18[(int16_t)v32[i]];
       v15->foodImported = v15->foodConsumption - v15->totalFood;
@@ -1953,7 +1953,7 @@ LABEL_42:
   if ( a2 )
   {
     v26 = 0;
-    for ( j = 0; j < (int16_t)v37; ++j )
+    for ( j = 0; j < v37; ++j )
     {
       v28 = 361 * (int16_t)v32[j];
       v29 = v28 + (uint8_t*)colonies_192B18;

@@ -280,7 +280,7 @@ int sub_B4E64( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
     v5 = 1;
   else
     v5 = a3;
-  if ( (int16_t)v4 / v5 <= 1 )
+  if ( v4 / v5 <= 1 )
   {
     result = 1;
   }
@@ -290,7 +290,7 @@ int sub_B4E64( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
       v6 = 1;
     else
       v6 = a3;
-    result = (int16_t)v4 / v6;
+    result = v4 / v6;
   }
   if ( (int16_t)result >= a4 )
     word_182AB9 = 0;
@@ -343,20 +343,20 @@ int sub_B4EF6( int16_t a1,
        push arg_18/arg_14/arg_10/arg_C, movzx eax,[arg_8], push eax,
        movsx eax, word [arg_4] / push eax, movsx eax, word [arg_0] / push eax,
        movsx edx, dx / movsx ecx, cx / mov ebx, 2 / movsx eax, [var_44] */
-  if ( (int16_t)a3 != 2 )
+  if ( a3 != 2 )
     sub_B4EF6(
-      (int16_t)a1,
-      (int16_t)a2,
+      a1,
+      a2,
       2,
-      (int16_t)a4,
+      a4,
       (int16_t)a5,
       (int16_t)a6,
-      (uint8_t)a7,
+      a7,
       a8,
       a9,
       a10,
       a11);
-  if ( (int16_t)a2 == -1 )
+  if ( a2 == -1 )
   {
     v37 = 0;
     v36 = 3;
@@ -371,15 +371,15 @@ int sub_B4EF6( int16_t a1,
     SetColonyFont_BB04E(3u);
     v23 = GetEString_CDF5C(387);
     /* vlna 122: asm loc_B4FF8 - eax=var_50(=ecx=a4), edx=arg_0+5, ebx=arg_4-var_50, ecx=1Ch */
-    sub_10315D((int16_t)a4, (int16_t)(a5 + 5), (int16_t)(a6 - a4), 28, v23, 2);
+    sub_10315D(a4, (int16_t)(a5 + 5), (int16_t)(a6 - a4), 28, v23, 2);
   }
-  for ( i = 0; (int16_t)i < 7; ++i )
+  for ( i = 0; i < 7; ++i )
   {
-    for ( j = 0; (int16_t)j < 2; ++j )
+    for ( j = 0; j < 2; ++j )
     {
-      for ( k = v37; (int16_t)k < (int16_t)v36; ++k )
+      for ( k = v37; k < v36; ++k )
       {
-        for ( m = 0; (int16_t)m < 10; ++m )
+        for ( m = 0; m < 10; ++m )
         {
           for ( n = 0; ; ++n )
           {
@@ -387,16 +387,16 @@ int sub_B4EF6( int16_t a1,
             if ( n >= colonies_192B18[v31].population )
               break;
             v28 = colonies_192B18[v31].colonists[n] & 0xF;
-            v13 = *((int16_t *)v25 + (int16_t)m);
+            v13 = *((int16_t *)v25 + m);
             v30 = 4 * n;
             if ( v13 == v28 && (uint16_t)GetColonistKind_BCACF(a1, n) == (_WORD)i )
             {
               v14 = v30 + (uint8_t*)&colonies_192B18[v31];
               v28 = *(_DWORD *)(v14 + 12) << 23 >> 30;
-              v29 = (int16_t)k;
-              if ( v28 == (int16_t)k
+              v29 = k;
+              if ( v28 == k
                 && (*(_BYTE *)(v14 + 13) & 2) != 0
-                && *(_DWORD *)(v14 + 12) << 21 >> 31 == (int16_t)j )
+                && *(_DWORD *)(v14 + 12) << 21 >> 31 == j )
               {
                 switch ( a3 )
                 {
@@ -680,10 +680,10 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
      possibly undefined"), a pocty ikon ve strednim panelu COLONIES se pak
      cetly z nahodneho indexu kolonie. */
   v58 = a1;
-  LOWORD(v60) = 0;
-  LOWORD(v62) = 0;
-  LOWORD(v66) = 0;
-  LOWORD(v64) = 0;
+  v60 = 0;
+  v62 = 0;
+  v66 = 0;
+  v64 = 0;
   v8 = 0;
   if ( a2 != 1 )
   {
@@ -695,7 +695,7 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
   {
     if ( a2 != 1 )
       goto LABEL_8;
-    LOWORD(v64) = colonies_192B18[v58].pollution / 10;
+    v64 = colonies_192B18[v58].pollution / 10;
     v11 = colonies_192B18[v58].pollution;
   }
   else
@@ -716,8 +716,8 @@ LABEL_8:
   v13 = &colonies_192B18[v58];
   if ( *(char *)((uint8_t*)v13 + 2 * a2 + 243) >= 0 && (v13->industryConsumption && a2 == 1 ? (v14 = 0) : (v14 = 1), v14) )
   {
-    LOWORD(v63) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) / 10;
-    LOWORD(v15) = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) % 10;
+    v63 = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) / 10;
+    v15 = *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231) % 10;
   }
   else if ( a2 == 1 )
   {
@@ -750,7 +750,7 @@ LABEL_8:
     EnableClipping_12B634();
   }
   v21 = 0;
-  while ( v21 < (int16_t)v63 )
+  while ( v21 < v63 )
   {
     ++v21;
     v22 = sub_BBC46(a2, 1, a7);
@@ -758,7 +758,7 @@ LABEL_8:
     FlicDraw_12A478(v23, a4, v22);
   }
   v24 = 0;
-  while ( v24 < (int16_t)v15 )
+  while ( v24 < v15 )
   {
     ++v24;
     v25 = sub_BBC46(a2, 0, a7);
@@ -770,7 +770,7 @@ LABEL_8:
     if ( a2 == 1 )
     {
       v27 = 0;
-      while ( v27 < (int16_t)v64 )
+      while ( v27 < v64 )
       {
         v29 = sub_BBC6F(1, 1, a7);   /* vlna 129: asm 0xB5A8E */
         ++v27;
@@ -778,7 +778,7 @@ LABEL_8:
         FlicDraw_12A478(v28, a4, v29);
       }
       v30 = 0;
-      while ( v30 < (int16_t)v66 )
+      while ( v30 < v66 )
       {
         v32 = sub_BBC6F(1, 0, a7);   /* vlna 129: asm 0xB5AF5 */
         ++v30;
@@ -789,7 +789,7 @@ LABEL_8:
     else if ( !a2 )
     {
       v33 = 0;
-      while ( v33 < (int16_t)v64 )
+      while ( v33 < v64 )
       {
         ++v33;
         v34 = sub_BBC46(1, 1, a7);
@@ -797,7 +797,7 @@ LABEL_8:
         FlicDraw_12A478(v35, a4, v34);
       }
       v36 = 0;
-      while ( v36 < (int16_t)v66 )
+      while ( v36 < v66 )
       {
         ++v36;
         v37 = sub_BBC46(1, 0, a7);
@@ -811,7 +811,7 @@ LABEL_8:
   if ( *(int16_t *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 243) < (g_orion150 ? 0 : 1) || a2 == 1 )   /* 1.50 B5C4B: jl */
   {
     v52 = 0;
-    while ( v52 < (int16_t)v62 )
+    while ( v52 < v62 )
     {
       ++v52;
       v53 = sub_BBC46(a2, 1, a7);
@@ -819,7 +819,7 @@ LABEL_8:
       FlicDraw_12A478(v54, a4, v53);
     }
     v55 = 0;
-    while ( v55 < (int16_t)v60 )
+    while ( v55 < v60 )
     {
       ++v55;
       v56 = sub_BBC46(a2, 0, a7);
@@ -830,7 +830,7 @@ LABEL_8:
   else
   {
     v40 = 0;
-    while ( v40 < (int16_t)v62 )
+    while ( v40 < v62 )
     {
       v42 = sub_BBC6F(a2, 1, a7);   /* vlna 129: asm 0xB5C6A */
       ++v40;
@@ -838,7 +838,7 @@ LABEL_8:
       FlicDraw_12A478(v41, a4, v42);
     }
     v43 = 0;
-    while ( v43 < (int16_t)v60 )
+    while ( v43 < v60 )
     {
       v45 = sub_BBC6F(a2, 0, a7);   /* vlna 129: asm 0xB5CCF */
       ++v43;
@@ -846,7 +846,7 @@ LABEL_8:
       FlicDraw_12A478(v44, a4, v45);
     }
     v46 = 0;
-    while ( v46 < (int16_t)v59 )
+    while ( v46 < v59 )
     {
       ++v46;
       v47 = sub_BBC8B(a2, 1, a7);   /* vlna 129: asm 0xB5D37 */
@@ -854,7 +854,7 @@ LABEL_8:
       FlicDraw_12A478(v48, a4, v47);
     }
     v49 = 0;
-    while ( v49 < (int16_t)v61 )
+    while ( v49 < v61 )
     {
       ++v49;
       v50 = sub_BBC8B(a2, 0, a7);   /* vlna 129: asm 0xB5D9C */
@@ -890,11 +890,11 @@ void sub_B5ED2( int16_t a1, int a2, int16_t a3, int a4)
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
   v6 = LoadColonyGraphic_BBA8E(35);
-  FlicSetFrame_12B753(v6, (int16_t)v11);
+  FlicSetFrame_12B753(v6, v11);
   v7 = LoadColonyGraphic_BBA8E(35);
   FlicDraw_12A478(a1, a2, v7);
   v8 = LoadColonyGraphic_BBA8E(34);
-  FlicSetFrame_12B753(v8, (int16_t)v12);
+  FlicSetFrame_12B753(v8, v12);
   v9 = LoadColonyGraphic_BBA8E(34);
   FlicDraw_12A478(a1, a2 + v5, v9);
   DisableClipping_12B65C();
@@ -957,25 +957,25 @@ void sub_B6099()
     do
     {
       v2 = 203 * (int16_t)v0;
-      if ( dword_182AFD[6 * (int16_t)v0 + (int16_t)v1] )
+      if ( dword_182AFD[6 * (int16_t)v0 + v1] )
       {
-        v3 = v2 + 29 * (int16_t)v1;
+        v3 = v2 + 29 * v1;
         if ( Random_1247A0(2u) == 1 )
           byte_19E57C[v3] = 1;
         else
           byte_19E57D[v3] = 1;
         if ( Random_1247A0(2u) != 1 )
-          byte_19E57C[203 * (int16_t)v0 + 203 + 29 * (int16_t)v1] = 1;
+          byte_19E57C[203 * (int16_t)v0 + 203 + 29 * v1] = 1;
         if ( Random_1247A0(2u) != 1 )
-          byte_19E57D[203 * (int16_t)v0 + 29 + 29 * (int16_t)v1] = 1;
+          byte_19E57D[203 * (int16_t)v0 + 29 + 29 * v1] = 1;
         v4 = 203 * (int16_t)v0;
-        v5 = 29 * ((int16_t)v1 + 1);
+        v5 = 29 * (v1 + 1);
         byte_19E57E[v5 + v4] = 0;
         byte_19E57F[v5 + v4] = 0;
       }
       else
       {
-        v6 = v2 + 29 * ((int16_t)v1 + 1);
+        v6 = v2 + 29 * (v1 + 1);
         if ( byte_19E57E[v6] && byte_19E57F[v6] )
         {
           if ( Random_1247A0(2u) == 1 )
@@ -985,20 +985,20 @@ void sub_B6099()
         }
         if ( (uint16_t)sub_B67E4(v0, v1) == 4 )
         {
-          v7 = 29 * (int16_t)v1 + 203 * (int16_t)v0;
+          v7 = 29 * v1 + 203 * (int16_t)v0;
           if ( byte_19E57E[v7] == 1 || byte_19E57F[v7] == 1 )
           {
             v10 = 0;
             v9 = v0;
             v8 = v1;
             if ( (uint16_t)sub_B6860(&v9, &v8, &v10, 4) )
-              byte_19E57C[203 * (int16_t)v9 + 29 * (int16_t)v8 + (int16_t)v10] = 0;
+              byte_19E57C[203 * (int16_t)v9 + 29 * v8 + v10] = 0;
           }
         }
       }
       ++v1;
     }
-    while ( (int16_t)v1 < 6 );
+    while ( v1 < 6 );
     if ( (int16_t)++v0 >= 6 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
   }
@@ -1065,9 +1065,9 @@ void sub_B62D3()
   while ( 1 )
   {
     sub_BEBAE(--v0, &v2, &v1);
-    if ( dword_182AFD[6 * (int16_t)v2 + (int16_t)v1] )
+    if ( dword_182AFD[6 * v2 + v1] )
     {
-      if ( (int16_t)v3 == -1 )
+      if ( v3 == -1 )
         v3 = v2;
       else
         sub_B634B((int)&unk_19E538, (int)&unk_19E562);
@@ -1122,12 +1122,12 @@ int sub_B6352( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t *
       continue;
     if ( byte_19E580[203 * v9 + 29 * v10] )
       continue;
-    if ( (int16_t)a7 > *a6 )
+    if ( a7 > *a6 )
       continue;
     v28 = byte_19E57C[203 * v25 + 29 * v24 + v26] == 0;
-    if ( v9 == (int16_t)a3 && v10 == (int16_t)a4 )
+    if ( v9 == a3 && v10 == a4 )
     {
-      if ( (int16_t)a7 > *a6 )
+      if ( a7 > *a6 )
         continue;
       *a6 = 0;   /* B655E: the original resets the count before the append */
       if ( v28 )
@@ -1138,7 +1138,7 @@ int sub_B6352( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t *
       }
       return 1;   /* wave 184: B659F mov al, 1 */
     }
-    if ( (uint8_t)sub_B6352(v9, v10, (int16_t)a3, (int16_t)a4, a5, a6, (uint8_t)v28 + a7) )   /* B64FF */
+    if ( (uint8_t)sub_B6352(v9, v10, a3, a4, a5, a6, (uint8_t)v28 + a7) )   /* B64FF */
     {
       if ( v28 )
       {
@@ -1308,9 +1308,9 @@ int sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int a4)
   LOWORD(a1) = *a3;
   v21 = 0;
   v19 = a1;
-  while ( (int16_t)v21 < a4 )
+  while ( v21 < a4 )
   {
-    v7 = 3 * (int16_t)v21;
+    v7 = 3 * v21;
     LOWORD(v5) = v13[v7];
     v17 = v5;
     HIWORD(v8) = HIWORD(v12);
@@ -1355,10 +1355,10 @@ int sub_B6932()
       v2 = 0;
       do
       {
-        v3 = 3 * (int16_t)v2++;
+        v3 = 3 * v2++;
         word_19E048[72 * i + 12 * (int16_t)result + v3] = 0;
       }
-      while ( (int16_t)v2 < 2 );
+      while ( v2 < 2 );
       ++result;
     }
     while ( (int16_t)result < 6 );
@@ -1789,7 +1789,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
     }
     ReleaseTime_12C2C6(1);
   }
-  while ( !(_WORD)v13 );
+  while ( !v13 );
   PlayRandomMapMusic_2484F();
   StopAllSoundFx_112816();
   AbortColonistDrag_BB2CB(0);
@@ -2788,7 +2788,7 @@ int sub_B896D(int16_t a1, int a2, type_ground_army *a3)
       SetPlayerColorFont_BAF3C(1u, (uint8_t)dword_19F378->owner);
       v19 = a3->strength[i] - (g_orion150 ? 0 : a3->bonus.difficultyBonus);   /* 1.50 B89EF: nop */
       v8 = (char *)GetEString_CDF5C(13);
-      v9 = (int16_t)v32;
+      v9 = v32;
       sprintf(v25, v8, v19);
       v30 = v24 + (v4 + 1) * (261 / (v9 + 1));
       PrintCentered_1210FD(v30, 176, v25);
@@ -2818,7 +2818,7 @@ int sub_B896D(int16_t a1, int a2, type_ground_army *a3)
         sprintf(v25, v16, v18, (char *)(intptr_t)v22);
       }
       v27 = (int16_t)(185 - 9 * (v33 + 1));
-      v13 = (v4 + 1) * (261 / ((int16_t)v32 + 1));
+      v13 = (v4 + 1) * (261 / (v32 + 1));
       v26 = v13 + v24;
       v14 = 185 - 9 * ++v33;
       PrintCentered_1210FD(v13 + v24, v14, v25);
@@ -3044,15 +3044,15 @@ void sub_B8F5F(type_ground_soldier *a1)
   length = sub_B92A4(a1->side);
   /* the shot flies a fifth of the distance per frame */
   start = a1->shotFrame * (distance / 5);
-  v17 = (int16_t)start;
+  v17 = start;
   if ( v17 > distance )
     v17 = distance;
   if ( v17 < 0 )
     v17 = 0;
   sub_A6A2E(&x1, &y1, hitX, hitY, v17);
   v17 = distance;
-  if ( length + (int16_t)start <= distance )
-    v17 = length + (int16_t)start;
+  if ( length + start <= distance )
+    v17 = length + start;
   sub_A6A2E(&x2, &y2, hitX, hitY, v17);
   DrawRifleShot_B90BA(x1, y1, x2, y2, a1->side);
 }

@@ -42,8 +42,8 @@ int16_t TurnSummaryScreen_10FB02()
   char *v19; // [esp+3DD4h] [ebp-4h]
 
   currentScreen_199A08 = 0;
-  LOWORD(v0) = sub_EEC02(currentPlayer_19999C);
-  v16 = v0;  if ( (int16_t)v0 > 0 )
+  v0 = sub_EEC02(currentPlayer_19999C);
+  v16 = v0;  if ( v0 > 0 )
   {
     if ( returnScreen_199A10 == 39 )
     {
@@ -71,7 +71,7 @@ LABEL_6:
     v19 = AddButtonField_1151B0(441, 95, (int)&unk_17A3FA, v14, &unk_17A3FA, 0);
     v17 = AddButtonField_1151B0(441, 353, (int)&unk_17A3FA, v13, &unk_17A3FA, 0);
     dword_18433A = (int)(intptr_t)v11;
-    sub_108EC3((int)&unk_184324, (int16_t)v16, 4, 10);
+    sub_108EC3((int)&unk_184324, v16, 4, 10);
     dword_1AD6BC = sub_10A5A3((int)&unk_184324, byte_1AD6C0);
     DrawMainScreen_84E9D();
     sub_1039D7();
@@ -142,7 +142,7 @@ LABEL_7:
     }
     while ( (int16_t)v6 < (int16_t)v4 && (_WORD)v6 != (_WORD)v18 );
     SetAutoFunction_107BA(&v12);
-    LOWORD(v0) = ClearFields_11C2F0();
+    v0 = ClearFields_11C2F0();
   }
   if ( !currentScreen_199A08 )
     currentScreen_199A08 = 39;

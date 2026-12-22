@@ -29,10 +29,10 @@ void TrimPlanets_8BC39_131(int16_t a1)
   // POZOR: `LOWORD(a1) = numPlanets_1999A2` prepisuje `a1`, takze se musi ulozit
   // DRIV - v asm je `push eax` uplne prvni instrukce po `enter`.
   v10 = a1;
-  LOWORD(a1) = numPlanets_1999A2;
+  a1 = numPlanets_1999A2;
   v12 = a1;
   v13 = sub_8BE4D();
-  if ( numPlanets_1999A2 - (int16_t)v13 >= v10 )
+  if ( numPlanets_1999A2 - v13 >= v10 )
   {
     memset(v11, 0, sizeof(v11));
     for ( i = 0; i < 8; ++i )
@@ -46,16 +46,16 @@ void TrimPlanets_8BC39_131(int16_t a1)
         0,
         1,
         "Colony Planets: %d  Max: %d  Planet Count: %d  Removing %d planets",
-        numPlanets_1999A2 - (int16_t)v13,
+        numPlanets_1999A2 - v13,
         v10,
         numPlanets_1999A2,
-        numPlanets_1999A2 - (int16_t)v13 - v10);
+        numPlanets_1999A2 - v13 - v10);
       DebugPause_6497C();
     }
     dword_19C2D0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 6120);
     qmemcpy((void *)dword_19C2D0, (void *)(uint8_t*)planets_1930D4, 0x17E8u);
     qmemcpy((_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 8136), (void *)stars_19306C, 0x1FC8u);
-    while ( numPlanets_1999A2 - (int16_t)v13 >= v10 )
+    while ( numPlanets_1999A2 - v13 >= v10 )
     {
       v2 = (int16_t)(Random_1247A0(numPlanets_1999A2) - 1);
       v3 = (int16_t *)(dword_19C2D0 + 17 * v2);
@@ -72,7 +72,7 @@ void TrimPlanets_8BC39_131(int16_t a1)
     }
     sub_8BC03();
     v6 = 0;
-    for ( j = 0; j < (int16_t)v12; ++j )
+    for ( j = 0; j < v12; ++j )
     {
       if ( *(int16_t *)(dword_19C2D0 + 17 * j) != -2 )
       {
@@ -335,14 +335,14 @@ void sub_8C099(int a1, unsigned int a2)
   {
     HIWORD(v6) = HIWORD(dword_192EF0);
     v4 = LbxReload_126AFD(aStarbgLbx_0, v2, dword_192EF0);
-    v5 = (int16_t)v3;
+    v5 = v3;
     LOWORD(v6) = *v4;
-    v31[(int16_t)v3] = *v4;
+    v31[v3] = *v4;
     v2 += 4;
     ++v3;
     v30[v5] = v4[1];
   }
-  while ( (int16_t)v3 < 12 );
+  while ( v3 < 12 );
   for ( i = 0; ; ++i )
   {
     LOWORD(v4) = (uint8_t)byte_199F0D;
@@ -376,7 +376,7 @@ void sub_8C099(int a1, unsigned int a2)
   {
     ++v43;
     ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
-    if ( (int16_t)v43 > 100 )
+    if ( v43 > 100 )
       break;
     memset(v32, 0, sizeof(v32));
     memset(v34, -1, sizeof(v34));
@@ -386,7 +386,7 @@ void sub_8C099(int a1, unsigned int a2)
     ServiceAudioTick_FE8BE(v15, 0, 20000, (int16_t *)a2);
     v40 = Random_1247A0((int16_t)(506 - v31[0]));
     a2 = Random_1247A0((int16_t)(400 - v30[0]));
-    v16 = (int16_t)v40;
+    v16 = v40;
     *(dword_193068 + 4) = v33[0];
     /* vlna 89k: asm `mov eax, esi / call ScaleFromMapScale_7927F / mov edx, eax /
        mov [dword_18B068], dx` a pak totez pro `di` do +2 - navratove hodnoty
@@ -400,14 +400,14 @@ void sub_8C099(int a1, unsigned int a2)
     *(_WORD *)(dword_193068 + 2) = v13;
     if ( (uint8_t)byte_199F0D <= 1u )
       goto LABEL_40;
-    v37 = ((int16_t)v45 + (int16_t)v48) * ((int16_t)v45 + (int16_t)v48);
-    v38 = ((int16_t)v45 + (int16_t)v49) * ((int16_t)v45 + (int16_t)v49) + v37;
+    v37 = (v45 + v48) * (v45 + v48);
+    v38 = (v45 + v49) * (v45 + v49) + v37;
     v13 = 10;
     v41 = 0;
-    LOWORD(v20) = sub_8E341(v16, a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
+    v20 = sub_8E341(v16, a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
     ServiceAudioTick_FE8BE(0, (int16_t)a2, 10, (int16_t *)a2);
-    LOWORD(v14) = (uint8_t)byte_199F0D;
-    if ( (uint8_t)byte_199F0D <= (int16_t)v41 )
+    v14 = (uint8_t)byte_199F0D;
+    if ( (uint8_t)byte_199F0D <= v41 )
     {
       v10 = (int)v36;
       v46 = 1;
@@ -418,10 +418,10 @@ void sub_8C099(int a1, unsigned int a2)
       v44 = 0;
       *v21 = 1;
       ServiceAudioTick_FE8BE((int)v21, v10, 10, (int16_t *)a2);
-      while ( (int16_t)v44 < (int16_t)v41 && !(_WORD)v50 )
+      while ( (int16_t)v44 < v41 && !v50 )
       {
         v52 = 1;
-        for ( j = 0; j < (int16_t)v46 && !(_WORD)v50 && v52; ++j )
+        for ( j = 0; j < (int16_t)v46 && !v50 && v52; ++j )
         {
           v23 = &v39[(int16_t)v44];
           LOWORD(v10) = *v23;
@@ -480,8 +480,8 @@ LABEL_40:
       }
       ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
       v13 = 20;
-      v14 = (int16_t)v43 / 20;
-      v10 = (int16_t)v43 % 20;
+      v14 = v43 / 20;
+      v10 = v43 % 20;
       if ( v10 )
         continue;
     }
@@ -585,11 +585,11 @@ char PickPlanetOrbit_8C567( int a1)
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1;
-    v3 = 3 * (int16_t)v1++ + (uint8_t)galaxyAge_199CB3;
+    v2 = v1;
+    v3 = 3 * v1++ + (uint8_t)galaxyAge_199CB3;
     v9[v2] = orbitW[v3];
   }
-  while ( (int16_t)v1 < 5 );
+  while ( v1 < 5 );
   v4 = 0;
   while ( 1 )
   {
@@ -732,11 +732,11 @@ int RollStarColor_8C807( int16_t a1)
   v2 = 0;
   do
   {
-    v3 = (int16_t)v2;
-    v4 = byte_17D83E[3 * (int16_t)v2++ + a1];
+    v3 = v2;
+    v4 = byte_17D83E[3 * v2++ + a1];
     v6[v3] = v4;
   }
-  while ( (int16_t)v2 < 7 );
+  while ( v2 < 7 );
   return RandomWeightedIndexBytes_FE8DA((const uint8_t *)v6, 7);
 }
 
@@ -786,18 +786,18 @@ char sub_8C840( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
   do
   {
     v9 = (uint8_t *)&stars_19306C[a1];
-    LOWORD(v9) = stars_19306C[a1].planetIndex[(int16_t)v31];
+    v9 = stars_19306C[a1].planetIndex[v31];
     v29 = v9;
-    if ( (int16_t)v9 > -1 )
+    if ( v9 > -1 )
     {
-      v10 = (uint8_t*)v8 + 17 * (int16_t)v9;
+      v10 = (uint8_t*)v8 + 17 * v9;
       if ( v10[4] == 3 && !v10[15] )
       {
-        v26[(int16_t)v31] = 1;
+        v26[v31] = 1;
         if ( v10[8] == 3 || v10[8] == 7 || v10[8] == 4 || v10[8] == 5 || v10[8] == 6 || v10[8] == 8 || v10[8] == 9 )
         {
-          v28 = 17 * (int16_t)v29;
-          v11 = 2 * (int16_t)v31;
+          v28 = 17 * v29;
+          v11 = 2 * v31;
           v12 = v28 + (uint8_t*)planets_1930D4;
           *(_WORD *)&v24[v11] = 1;
           v32 = 1;
@@ -811,7 +811,7 @@ char sub_8C840( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
     }
     ++v31;
   }
-  while ( (int16_t)v31 < 5 );
+  while ( v31 < 5 );
   v23[0] = 0;
   for ( i = 1; i < 12; ++i )
   {
@@ -925,7 +925,7 @@ LABEL_49:
       }
     }
 LABEL_57:
-    if ( (int16_t)++v30 > 100 )
+    if ( ++v30 > 100 )
     {
       v7 = 1;
       *a3 = 0;
@@ -1006,9 +1006,9 @@ int16_t sub_8CC15()
       v5 = v4;
       if ( (_WORD)v4 )
       {
-        if ( !v7[(int16_t)v4] )
+        if ( !v7[v4] )
         {
-          v8 = (int16_t)v4;
+          v8 = v4;
           if ( !stars_19306C[v8].special
             && !sub_79001(v4)
             && stars_19306C[v8].spectralClass != 6
@@ -1020,8 +1020,8 @@ int16_t sub_8CC15()
       }
       ++v3;
     }
-    while ( (int16_t)v3 <= 200 && (int16_t)v9 == -1 );
-    if ( (int16_t)v9 != -1 )
+    while ( v3 <= 200 && v9 == -1 );
+    if ( v9 != -1 )
       sub_8D6D6(v9, (int)v7);
   }
   return result;
@@ -1255,14 +1255,14 @@ LABEL_11:
           TogglePagesWithAudio_1077D(v11, (int)&word_19C2F0, v10, v7);
         }
         v12 = (int16_t)i;
-        v44 = (int16_t)i % v34 * (int16_t)v48;
-        v13 = (int16_t)i * (int16_t)v49 % v34;
-        v43 = (int16_t)i * (int16_t)v49 / v34;
+        v44 = (int16_t)i % v34 * v48;
+        v13 = (int16_t)i * v49 % v34;
+        v43 = (int16_t)i * v49 / v34;
         if ( v52 )
         {
           /* wave 184: 8D18E movsx eax, word [var_38] (a3) / call RollStarColor_8C807 / imul eax, ebx, 71h /
              mov [dword_18B06C+eax+16h], dl - IDA read an uninitialised v40 and a phantom sub_F4B41 */
-          v14 = RollStarColor_8C807((int16_t)a3);
+          v14 = RollStarColor_8C807(a3);
           if ( g_orion150 && (uint8_t)v14 == 6 && *(dseg + 0x3DA) == 0xFF )   /* 1.50 8D197: sub_F4B41 / loc_169148 */
             v14 = Hook150_1E41B8(6u) - 1;   /* 1.50 16914F: call sub_1E41B8 / dec al */
           stars_19306C[(int16_t)i].spectralClass = v14;
@@ -1306,25 +1306,25 @@ LABEL_25:
             do
             {
               v21 = v44;
-              v22 = (int16_t)(Random_1247A0(2 * (int16_t)v48) + v21) % mapMaxX_199A0C;
+              v22 = (int16_t)(Random_1247A0(2 * v48) + v21) % mapMaxX_199A0C;
               v23 = ScaleToMapScale_7926C(v22);
               v46 = v23;
             }
-            while ( (int16_t)v23 < 24 );
+            while ( v23 < 24 );
           }
-          while ( (int16_t)v23 > (int16_t)v45 - word_19996E / 2 );
+          while ( v23 > v45 - word_19996E / 2 );
           stars_19306C[(int16_t)i].x = v22;
           do
           {
             do
             {
               v24 = v43;
-              v25 = (int16_t)(Random_1247A0(2 * (int16_t)v49) + v24) % mapMaxY_199A0A;
+              v25 = (int16_t)(Random_1247A0(2 * v49) + v24) % mapMaxY_199A0A;
               v26 = ScaleToMapScale_7926C(v25);
             }
             while ( v26 < 22 );
           }
-          while ( v26 > (int16_t)v47 - (word_199954 / 2 + v53) );
+          while ( v26 > v47 - (word_199954 / 2 + v53) );
           v39 = (int16_t)i;
           v27 = v46;
           stars_19306C[(int16_t)i].y = v25;
@@ -1332,7 +1332,7 @@ LABEL_25:
           v6 = (int16_t)v7;
           LOBYTE(v28) = sub_8D43D(v39, (int16_t)v7, v42, v27);
           LOBYTE(v6) = v28;
-          if ( (_BYTE)v28 == 1 && (int16_t)++v20 > 150 )
+          if ( v28 == 1 && ++v20 > 150 )
           {
             v51 = 0;
             v20 = 0;
@@ -1345,14 +1345,14 @@ LABEL_25:
               v39 = (int16_t)i;
               v30 = (int16_t)i;
               stars_19306C[v30].x = v31;
-              v32 = ScaleFromMapScale_7927F((int16_t)v41);   /* wave 182: 0x8D3D7 */
+              v32 = ScaleFromMapScale_7927F(v41);   /* wave 182: 0x8D3D7 */
               stars_19306C[v30].y = v32;
               v5 = (int16_t)v42;
               v6 = (int16_t)v7;
               LOBYTE(v28) = sub_8D43D(v39, (int16_t)v7, v42, v29);
-              if ( (_BYTE)v28 )
+              if ( v28 )
               {
-                if ( (int16_t)++v20 > 150 )
+                if ( ++v20 > 150 )
                   return 1;   /* vlna 83: asm `mov al, 1` - vycerpane pokusy */
               }
               else
@@ -1460,10 +1460,10 @@ void sub_8D602(int a1)
   v2 = 0;
   do
   {
-    *(_WORD *)(a1 + 2 * (int16_t)v2) = v2;
+    *(_WORD *)(a1 + 2 * v2) = v2;
     ++v2;
   }
-  while ( (int16_t)v2 < 829 );
+  while ( v2 < 829 );
   v3 = 0;
   while ( 1 )
   {
@@ -1475,7 +1475,7 @@ void sub_8D602(int a1)
       *(_WORD *)(a1 + 2 * v4) = *(_WORD *)(a1 + 2 * v5);
       *(_WORD *)(a1 + 2 * v5) = v6;
     }
-    if ( (int16_t)++v3 >= 829 )
+    if ( ++v3 >= 829 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8BBFD je epilog funkce */
   }
 }
@@ -1508,11 +1508,11 @@ void LoadNData_8D687(int a1)
   v3 = 0;
   do
   {
-    v0 = LbxReloadNextRecords_126C37(aNdataLbx, 0, mainPool_192ED4, (int16_t)v3, 1u, 5);
-    v1 = (void *)(5 * (int16_t)v3++ + v2);
+    v0 = LbxReloadNextRecords_126C37(aNdataLbx, 0, mainPool_192ED4, v3, 1u, 5);
+    v1 = (void *)(5 * v3++ + v2);
     qmemcpy(v1, v0, 5u);
   }
-  while ( (int16_t)v3 < 12 );
+  while ( v3 < 12 );
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8BBFC je epilog funkce */
 }
 
@@ -1709,21 +1709,21 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
   v9 = 1;
   for ( i = 0; ; ++i )
   {
-    LOWORD(v4) = (uint8_t)byte_199F0D;
+    v4 = (uint8_t)byte_199F0D;
     if ( (uint8_t)byte_199F0D <= i )
       break;
     v7 = 0;
     for ( j = 0; j < 12; ++j )
     {
-      ServiceAudioTick_FE8BE((uint16_t)v4, a1, a2, a3);
+      ServiceAudioTick_FE8BE(v4, a1, a2, a3);
       v5 = 0;
       a3 = (int16_t *)(v7 + 6);
       do
       {
-        ServiceAudioTick_FE8BE((uint16_t)v4, a1, a2, a3);
+        ServiceAudioTick_FE8BE(v4, a1, a2, a3);
         a1 = i;
         a2 = dword_193068;
-        LOWORD(v4) = *(char *)(dword_193068 + 5 * i + 4);
+        v4 = *(char *)(dword_193068 + 5 * i + 4);
         if ( j == (int16_t)v4 )
         {
           v6 = 16 * i;
@@ -1781,7 +1781,7 @@ int SetGalaxySize_8CF09()
     mapZoomMax_19997C = 3;
     return 0;
   }
-  switch ( (uint16_t)v )
+  switch ( v )
   {
     case 0:
       mapMaxX_199A0C = 0x1FA;
@@ -2120,10 +2120,10 @@ LABEL_13:
           // vlna 82: `v51` je v dekompilatu `int`, ale scita se do nej
           // UKAZATEL `stars_19306C` - na x64 se orezal a zapis sel na
           // neplatnou adresu. Tady staci pocitat rovnou v ukazateli.
-          starFld = v50 + (uint8_t*)stars_19306C + 2 * (int16_t)v49++;
+          starFld = v50 + (uint8_t*)stars_19306C + 2 * v49++;
           *(_WORD *)(starFld + 84) = -1;
         }
-        while ( (int16_t)v49 < 8 );
+        while ( v49 < 8 );
         memset(starRec + 66, -1, 8);
         *(v50 + (uint8_t*)stars_19306C + 41) = -1;
         if ( dword_19C2CC == 1 && (int16_t)v26 < 1 )
@@ -2163,10 +2163,10 @@ LABEL_13:
         v57 = 0;
         do
         {
-          starFld = 113 * i + (uint8_t*)stars_19306C + 2 * (int16_t)v57++;   /* vlna 82 */
+          starFld = 113 * i + (uint8_t*)stars_19306C + 2 * v57++;   /* vlna 82 */
           *(_WORD *)(starFld + 74) = -1;
         }
-        while ( (int16_t)v57 < 5 );
+        while ( v57 < 5 );
         word_19C2F2 = 0;
         if ( IsNormalStar_792A9(i) )
         {
@@ -2373,16 +2373,16 @@ int16_t sub_8E341(
   sub_79F26((int)v17, 640, 0);
   v21 = 0;
   LOWORD(v12) = sub_79F26((int)v18, 480, 0);
-  while ( (int16_t)v21 < 640 && !v24 )
+  while ( v21 < 640 && !v24 )
   {
-    for ( i = 0; (int16_t)i < 480 && !v24; ++i )
+    for ( i = 0; i < 480 && !v24; ++i )
     {
-      v12 = 2 * (int16_t)v21;
+      v12 = 2 * v21;
       v13 = *(int16_t *)((char *)v17 + v12);
       v19 = v12;
       if ( v13 > -1 )
       {
-        v14 = (int16_t)i;
+        v14 = i;
         v15 = (int16_t)v18[v14];
         if ( v15 > -1 )
         {

@@ -92,19 +92,19 @@ int64_t sub_CEE50(int16_t a1, int a2, type_ground_army *a3)
     ++v3;
     ++v31;
   }
-  while ( (int16_t)v3 < 3 );
+  while ( v3 < 3 );
   v29 = 0;
   do
   {
-    v4 = (int16_t)v29;
+    v4 = v29;
     v26 = GetJobIcon_BB723(a3->owner, v29, players_197F98[a3->owner].picture);
     SetPlayerColorFont_BAF3C(1u, (uint8_t)a3->owner);
     v15 = a3->strength[v4] - (g_orion150 ? 0 : a3->bonus.difficultyBonus);   /* 1.50 CEEB7: nop */
     v5 = (char *)GetEString_CDF5C(13);
     v6 = sprintf(v20, v5, v15);
     LODWORD(v6) = *(int16_t *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
-    v28 = (int16_t)v31 + 1;
-    v22 = (int16_t)v30 + 1;
+    v28 = v31 + 1;
+    v22 = v30 + 1;
     v27 = v19;
     PrintCentered_1210FD(v19 + (v30 + 1) * ((int)v6 / v28), 465, v20);
     v16 = a3->hits[v4];
@@ -123,8 +123,8 @@ int64_t sub_CEE50(int16_t a1, int a2, type_ground_army *a3)
     sprintf(v20, (char *)v9, v14, v17);
     v25 = 447;
     v11 = *(int16_t *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
-    v23 = (int16_t)v31 + 1;
-    v21 = (int16_t)v30 + 1;
+    v23 = v31 + 1;
+    v21 = v30 + 1;
     v24 = v19;
     PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, v20);
     /* wave 182: 0xCF06D - edi = 3 after the text line */
@@ -135,7 +135,7 @@ int64_t sub_CEE50(int16_t a1, int a2, type_ground_army *a3)
     ++v29;
     result = sprintf(v20, v12, v18);
   }
-  while ( (int16_t)v29 < 3 );
+  while ( v29 < 3 );
   return result;
 }
 

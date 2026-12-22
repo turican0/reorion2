@@ -54,7 +54,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   v15 = a2;
   v14 = a3;
   v13 = a4;
-  v4 = (int16_t)a1;
+  v4 = a1;
   v17 = 0;
   v18 = 0;
   v19 = 0;
@@ -64,20 +64,20 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   {
     v6 = sub_3677D(v5);
     v17 += v6;
-    v18 = (int16_t)v6 / 2 + (int16_t)v18;
+    v18 = v6 / 2 + v18;
     v7 = sub_367AE(ships_197F9C[v4].officer);
     v19 += v7;
   }
-  v8 = &ships_197F9C[(int16_t)v16];
+  v8 = &ships_197F9C[v16];
   v17 += word_17D172[4 * v8->crewLevel];
-  v18 = word_17D172[4 * v8->crewLevel] / 2 + (int16_t)v18;
+  v18 = word_17D172[4 * v8->crewLevel] / 2 + v18;
   v19 += (uint16_t)word_17D170[4 * v8->crewLevel];
   if ( v8->owner < 8 )
   {
     v9 = 3753 * v8->owner;
     LOWORD(v9) = *(char *)((uint8_t*)players_197F98 + v9 + 2213);
     v17 += v9;
-    v18 = (int8_t)players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + (int16_t)v18;   /* 1.50 54F62: nop */
+    v18 = (int8_t)players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + v18;   /* 1.50 54F62: nop */
     v10 = 3753 * v8->owner;
     LOWORD(v10) = *(char *)((uint8_t*)players_197F98 + v10 + 2214);
     v19 += v10;
@@ -499,12 +499,12 @@ void CreateAntaranRaider_55161( int16_t a1)
   v3 = 0;
   do
   {
-    v4 = (int16_t)v3;
+    v4 = v3;
     v5 = &combatUnits_192864[a1];
-    *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
+    *(_BYTE *)(v3++ + ((int)(intptr_t)v5) + 76) = 0;
     v5->damagedSpecials[v4] = 0;
   }
-  while ( (int16_t)v3 < 5 );
+  while ( v3 < 5 );
   v5->weapons[0].unknown0 = 4;
   v5->weapons[0].workingCount = 2;
   v5->weapons[0].unknown3 = 1;
@@ -584,12 +584,12 @@ void CreateAntaranMarauder_5542C( int16_t a1)
   v3 = 0;
   do
   {
-    v4 = (int16_t)v3;
+    v4 = v3;
     v5 = &combatUnits_192864[a1];
-    *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
+    *(_BYTE *)(v3++ + ((int)(intptr_t)v5) + 76) = 0;
     v5->damagedSpecials[v4] = 0;
   }
-  while ( (int16_t)v3 < 5 );
+  while ( v3 < 5 );
   v5->weapons[0].unknown0 = 4;
   v5->weapons[0].workingCount = 3;
   v5->weapons[0].unknown3 = 1;
@@ -689,12 +689,12 @@ void CreateAntaranIntruder_55738( int16_t a1)
   v3 = 0;
   do
   {
-    v4 = (int16_t)v3;
+    v4 = v3;
     v5 = &combatUnits_192864[a1];
-    *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
+    *(_BYTE *)(v3++ + ((int)(intptr_t)v5) + 76) = 0;
     v5->damagedSpecials[v4] = 0;
   }
-  while ( (int16_t)v3 < 5 );
+  while ( v3 < 5 );
   v5->weapons[0].unknown0 = 4;
   v5->weapons[0].workingCount = 4;
   v5->weapons[0].unknown3 = 1;
@@ -816,12 +816,12 @@ void CreateAntaranInterdictor_55B12( int16_t a1)
   v3 = 0;
   do
   {
-    v4 = (int16_t)v3;
+    v4 = v3;
     v5 = &combatUnits_192864[a1];
-    *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
+    *(_BYTE *)(v3++ + ((int)(intptr_t)v5) + 76) = 0;
     v5->damagedSpecials[v4] = 0;
   }
-  while ( (int16_t)v3 < 5 );
+  while ( v3 < 5 );
   v5->weapons[0].unknown0 = 4;
   v5->weapons[0].workingCount = 6;
   v5->weapons[0].unknown3 = 1;
@@ -954,12 +954,12 @@ void CreateAntaranHarbinger_55F67( int16_t a1)
   do
   {
     v3 = 313 * a1;
-    v4 = (int16_t)v2;
+    v4 = v2;
     v5 = v3 + ((int)(intptr_t)combatUnits_192864);
-    *(_BYTE *)((int16_t)v2++ + v5 + 76) = 0;
+    *(_BYTE *)(v2++ + v5 + 76) = 0;
     *(_BYTE *)(v4 + v5 + 178) = 0;
   }
-  while ( (int16_t)v2 < 5 );
+  while ( v2 < 5 );
   *(_WORD *)(v5 + 82) = 4;
   *(_BYTE *)(v5 + 84) = 10;
   *(_BYTE *)(v5 + 85) = 1;
@@ -1190,18 +1190,18 @@ int CreateTransportDesign_5663E(int a1, type_ship_design *a2)
   a2->armor = v4;
   do
   {
-    v6 = (int16_t)v5++;
+    v6 = v5++;
     a2->specials[v6] = 0;
   }
-  while ( (int16_t)v5 < 5 );
+  while ( v5 < 5 );
   v7 = 0;
   do
   {
-    v8 = (int16_t)v7;
-    *(_WORD *)(((int)(intptr_t)a2) + 8 * (int16_t)v7++ + 28) = 0;
+    v8 = v7;
+    *(_WORD *)(((int)(intptr_t)a2) + 8 * v7++ + 28) = 0;
     a2->weapons[v8].maxCount = 0;
   }
-  while ( (int16_t)v7 < 8 );
+  while ( v7 < 8 );
   if ( g_orion150 && *Hook150_Eseg(0x23F099) == 1 )   /* 1.50 0566CA: sub_1E44F2 */
     SetBit_127712(((int)(intptr_t)a2) + 23, 11);
   v9 = a2->drive;
@@ -1345,11 +1345,11 @@ int16_t GetBestArmor_5685F(int16_t a1)
   int16_t result = 1;
   int16_t i;
 
-  if ( (int16_t)a1 < 8 )
+  if ( a1 < 8 )
   {
     for ( i = 2; i < 7; ++i )
     {
-      if ( *((uint8_t *)&players_197F98[(int16_t)a1]
+      if ( *((uint8_t *)&players_197F98[a1]
              + armorTypes_17F638[i].tech + 279) == 3 )
         result = i;
     }
@@ -2038,9 +2038,9 @@ int16_t sub_57617( int16_t a1, int16_t a2)
 {
   int16_t v3 = 0; // eax
 
-  LOWORD(v3) = shipSizes_18001E[a2].unknown16;
+  v3 = shipSizes_18001E[a2].unknown16;
   if ( a1 < 8 && players_197F98[a1].techs[89] == 3 )   /* 1.50 057647: sub_1E13F9, word 23D0F8 % more */
-    return g_orion150 ? (int16_t)v3 * (*(uint16_t *)Hook150_Eseg(0x23D0F8) + 100) / 100 : 3 * (int16_t)v3 / 2;
+    return g_orion150 ? v3 * (*(uint16_t *)Hook150_Eseg(0x23D0F8) + 100) / 100 : 3 * v3 / 2;
   return v3;
 }
 
@@ -2727,10 +2727,10 @@ int sub_581F3( int16_t a1)
   v4 = 0;
   do
   {
-    v5 = 8 * (int16_t)v4++ + (uint8_t *)&ships_197F9C[a1];
+    v5 = 8 * v4++ + (uint8_t *)&ships_197F9C[a1];
     *(_BYTE *)(v5 + 31) = *(_BYTE *)(v5 + 30);
   }
-  while ( (int16_t)v4 < 8 );
+  while ( v4 < 8 );
   result = 0;
   do
   {
@@ -2750,7 +2750,7 @@ int sub_58270( int16_t a1, int16_t a2)
 
   v4 = 0;
   for ( i = 0; i < 8 && !v4; ++i )
-    v4 = (int16_t)a2 == ships_197F9C[(int16_t)a1].design.weapons[i].type;
+    v4 = a2 == ships_197F9C[a1].design.weapons[i].type;
   return v4;   /* wave 184: 582B8 mov eax, edx */
 }
 
@@ -2768,14 +2768,14 @@ int16_t sub_582BF(const uint8_t *a1)
   v25 = GetBit_1276F0((int)(intptr_t)(a1 + 23), 0x1Bu);
   if ( byte_199CB4 )
   {
-    LOWORD(v26) = shipSizes_18001E[a1[16]].unknown26;
+    v26 = shipSizes_18001E[a1[16]].unknown26;
   }
   else
   {
     v27 = shipSizes_18001E[a1[16]].structure;
     v26 = v27 + v27 * armorTypes_17F638[a1[22]].strength / 100;
     if ( v25 )
-      LOWORD(v26) = 3 * v26;
+      v26 = 3 * v26;
   }
   return v26;
 }

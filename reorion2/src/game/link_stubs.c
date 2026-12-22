@@ -408,7 +408,7 @@ int sub_A162D(const void *a, const void *b)
   return *(const int16_t *)((const char *)b + 6) - *(const int16_t *)((const char *)a + 6);
 }
 /* wave 177: asm `movsx ebx, bx` and no retn - falls into ShowMessageBox_A5EBF. */
-int sub_A5EBC(int a1, int a2, int16_t a3) { return ShowMessageBox_A5EBF(a1, a2, (int16_t)a3); }
+int sub_A5EBC(int a1, int a2, int16_t a3) { return ShowMessageBox_A5EBF(a1, a2, a3); }
 /* wave 177: asm `call ClearFields_11C2F0` and no retn - falls into sub_B3E7A. */
 int sub_B3E75(int a1) { ClearFields_11C2F0(); return sub_B3E7A(); }
 /* wave 176: not a stub - asm 0xC5B5F is `jmp ShowMessage_77423` (message dialog). */

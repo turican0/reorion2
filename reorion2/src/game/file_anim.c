@@ -18,7 +18,7 @@ int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
   v11 = a2;
   dword_1BC31C = dword_1B06FC;
   if ( (a2 & 0x8000u) != 0 )
-    LbxError_1273DC(v7, 4u, (int16_t)v11, a4);
+    LbxError_1273DC(v7, 4u, v11, a4);
   if ( *(int *)((char *)&markedTime_1845DC + 2) >> 16 == 1 )
   {
     fclose(dword_1BC338);
@@ -28,22 +28,22 @@ int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
   if ( !dword_1BC338 )
   {
     if ( !byte_184544[0] )
-      LbxError_1273DC(v7, 1u, (int16_t)v11, a4);
+      LbxError_1273DC(v7, 1u, v11, a4);
     strcpy(v6, byte_184544);
     strcat(v6, v7);
     dword_1BC338 = fopen(v6, aRb);
     if ( !dword_1BC338 )
-      LbxError_1273DC(v7, 1u, (int16_t)v11, a4);
+      LbxError_1273DC(v7, 1u, v11, a4);
   }
   LOWORD(dword_1845E0) = 1;
   v4 = dword_1BC338;
   fread(dword_1BC31C, 2052, 1, dword_1BC338);
   if ( *(uint16_t *)(dword_1BC31C + 2) != 65197 )
-    LbxError_1273DC(v7, 7u, (int16_t)v11, v4);
-  if ( (int16_t)v11 >= *(int16_t *)dword_1BC31C )
-    LbxError_1273DC(v7, 8u, (int16_t)v11, v4);
-  v9 = *(_DWORD *)(4 * (int16_t)v11 + dword_1BC31C + 8);
-  v8 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v11 + 12);
+    LbxError_1273DC(v7, 7u, v11, v4);
+  if ( v11 >= *(int16_t *)dword_1BC31C )
+    LbxError_1273DC(v7, 8u, v11, v4);
+  v9 = *(_DWORD *)(4 * v11 + dword_1BC31C + 8);
+  v8 = *(_DWORD *)(dword_1BC31C + 4 * v11 + 12);
   v10 = v8 - v9;
   dword_1BC328 = v9;
   dword_1BC354 = v8;
@@ -325,40 +325,40 @@ int sub_12D1C5(int a1, int a2, int16_t a3, int a4)
   v8 = a1;
   v12 = a2;
   v13 = a3;
-  if ( (int16_t)a3 >= 3 )
+  if ( a3 >= 3 )
     ExitWithMessage_126487(aMax3FileAnimat, a2);
-  dword_1BC31C = 2730 * (int16_t)v13 + dword_1B06FC;
+  dword_1BC31C = 2730 * v13 + dword_1B06FC;
   if ( (v12 & 0x8000u) != 0 )
-    LbxError_1273DC(v8, 4u, (int16_t)v12, a4);
-  if ( *(int *)((char *)&dword_1845E0 + 2 * (int16_t)v13) >> 16 == 1 )
-    fclose(dword_1BC310[(int16_t)v13]);
-  dword_1BC310[(int16_t)v13] = fopen(v8, aRb_5);
-  if ( !dword_1BC310[(int16_t)v13] )
+    LbxError_1273DC(v8, 4u, v12, a4);
+  if ( *(int *)((char *)&dword_1845E0 + 2 * v13) >> 16 == 1 )
+    fclose(dword_1BC310[v13]);
+  dword_1BC310[v13] = fopen(v8, aRb_5);
+  if ( !dword_1BC310[v13] )
   {
     if ( !byte_184544[0] )
-      LbxError_1273DC(v8, 1u, (int16_t)v12, a4);
+      LbxError_1273DC(v8, 1u, v12, a4);
     strcpy(v7, byte_184544);
     strcat(v7, v8);
     v4 = fopen(v7, aRb_5);
-    dword_1BC310[(int16_t)v13] = v4;
-    if ( !dword_1BC310[(int16_t)v13] )
-      LbxError_1273DC(v8, 1u, (int16_t)v12, a4);
+    dword_1BC310[v13] = v4;
+    if ( !dword_1BC310[v13] )
+      LbxError_1273DC(v8, 1u, v12, a4);
   }
-  *((_WORD *)&dword_1845E0 + (int16_t)v13 + 1) = 1;
-  v5 = dword_1BC310[(int16_t)v13];
+  *((_WORD *)&dword_1845E0 + v13 + 1) = 1;
+  v5 = dword_1BC310[v13];
   fread(dword_1BC31C, 2052, 1, v5);
   if ( *(uint16_t *)(dword_1BC31C + 2) != 65197 )
-    LbxError_1273DC(v8, 7u, (int16_t)v12, v5);
-  if ( (int16_t)v12 >= *(int16_t *)dword_1BC31C )
-    LbxError_1273DC(v8, 8u, (int16_t)v12, v5);
-  v9 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v12 + 8);
-  v10 = *(_DWORD *)(dword_1BC31C + 4 * (int16_t)v12 + 12);
+    LbxError_1273DC(v8, 7u, v12, v5);
+  if ( v12 >= *(int16_t *)dword_1BC31C )
+    LbxError_1273DC(v8, 8u, v12, v5);
+  v9 = *(_DWORD *)(dword_1BC31C + 4 * v12 + 8);
+  v10 = *(_DWORD *)(dword_1BC31C + 4 * v12 + 12);
   v11 = v10 - v9;
-  dword_1BC348[(int16_t)v13] = v9;
-  dword_1BC32C[(int16_t)v13] = v10;
-  dword_1BC33C[(int16_t)v13] = v11;
-  fseek(dword_1BC310[(int16_t)v13], v9, SEEK_SET);
-  return fread(dword_1BC31C, 2730, 1, dword_1BC310[(int16_t)v13]);
+  dword_1BC348[v13] = v9;
+  dword_1BC32C[v13] = v10;
+  dword_1BC33C[v13] = v11;
+  fseek(dword_1BC310[v13], v9, SEEK_SET);
+  return fread(dword_1BC31C, 2730, 1, dword_1BC310[v13]);
 }
 
 
@@ -664,7 +664,7 @@ char *sub_12E148(int a1, int a2, int16_t a3, int16_t a4, int a5)
   *(_DWORD *)v7 = a2;
   v6 = a3;
   v8 = a4;
-  if ( (int16_t)a3 < (int16_t)a1 )
+  if ( a3 < (int16_t)a1 )
   {
     SwapWord_133111(v9, (int16_t *)&v6);
     SwapWord_133111(v7, (int16_t *)&v8);
@@ -674,8 +674,8 @@ char *sub_12E148(int a1, int a2, int16_t a3, int16_t a4, int a5)
   InitPictureHeader_12D943(v6 - v9[0] + 1, v11, (_WORD *)a5);
   return sub_14791B(
            (char *)(drawPage_1BB904 + v9[0] + HIDWORD(qword_184530) * v7[0]),
-           (int16_t)v10,
-           (int16_t)v11,
+           v10,
+           v11,
            (char *)(a5 + 16));
 }
 

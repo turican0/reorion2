@@ -565,7 +565,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
   /* wave 182: rewritten from the asm (0xE11BC..0xE1834). Can colony ((char *)a1) build
      item a2: 0 = no, 1 = yes, 2 = not now (already there / not needed).
      Hex-Rays had lost the whole decision tree and the result (al). */
-  int16_t id = (int16_t)a2;
+  int16_t id = a2;
   uint8_t *pl = (uint8_t *)players_197F98 + 3753 * a1->owner;
   uint8_t *p17 = (uint8_t *)planets_1930D4 + 17 * a1->planet;
   uint8_t *star;
@@ -583,7 +583,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
     {
       case 1:   /* 0xE15F9: all population units of one race */
       {
-        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)a1->population;
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + a1->population;
         int first = -1;
         while ( p > (uint32_t *)(((char *)a1) + 12) )
         {
@@ -667,7 +667,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
         return ((char *)a1)[0x14D] ? 0 : 1;
       case 25:  /* 0xE156D: a race of the population that needs it */
       {
-        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + (uint8_t)a1->population;
+        uint32_t *p = (uint32_t *)(((char *)a1) + 12) + a1->population;
         uint8_t kind = p17[6];
         r = 2;
         while ( p > (uint32_t *)(((char *)a1) + 12) )
@@ -831,7 +831,7 @@ void sub_E1839(type_colony *a1)
   _BOOL1 v44; // [esp+50h] [ebp-8h]
   _BOOL1 v45; // [esp+54h] [ebp-4h]
 
-  v43 = (uint8_t)a1->population;
+  v43 = a1->population;
   if ( !v43 )
   {
     memset(((char *)a1) + 200, 0, 20);
@@ -848,19 +848,19 @@ LABEL_3:
   v45 = IsEvent17AtColony_23509((int)(a1 - colonies_192B18));
   v3 = IsEvent16AtColony_234B8((int)(a1 - colonies_192B18));
   v4 = (int16_t)a1->totalFood + a1->foodImported;
-  v5 = (uint8_t)a1->foodConsCitizens;
+  v5 = a1->foodConsCitizens;
   v44 = v3;
   v33 = v5;
-  v6 = (uint8_t)a1->indConsCitizens;
-  v32 = (uint8_t)a1->foodConsAliens;
-  v7 = (uint8_t)a1->indConsAndroids;
-  v40 = (uint8_t)a1->foodConsPrisoners;
+  v6 = a1->indConsCitizens;
+  v32 = a1->foodConsAliens;
+  v7 = a1->indConsAndroids;
+  v40 = a1->foodConsPrisoners;
   v8 = (int16_t)a1->netIndustry;
-  v34 = (uint8_t)a1->foodConsNatives;
+  v34 = a1->foodConsNatives;
   v9 = 2 * v4;
-  v42 = (uint8_t)a1->indConsAliens;
+  v42 = a1->indConsAliens;
   v10 = 2 * v8;
-  v41 = (uint8_t)a1->indConsPrisoners;
+  v41 = a1->indConsPrisoners;
   while ( v9 > 0 && v33 > 0 )
   {
     --v33;
@@ -934,7 +934,7 @@ LABEL_3:
       {
         v36 = v37
             * ((uint8_t)v13[260] + (uint8_t)v13[268])
-            / ((uint8_t)a1->indConsAliens + (uint8_t)a1->indConsPrisoners + (uint8_t)a1->foodConsAliens + (uint8_t)a1->foodConsPrisoners);
+            / (a1->indConsAliens + a1->indConsPrisoners + a1->foodConsAliens + a1->foodConsPrisoners);
         *((_WORD *)v14 + 100) += v36;
       }
       ++v13;
@@ -1019,7 +1019,7 @@ LABEL_70:
     if ( a1->buildQueue[0] == -3 )
     {
       v36 = (int16_t)a1->netIndustry;
-      v23 += 40 * (v36 - (uint8_t)a1->industryConsumption) / v43;
+      v23 += 40 * (v36 - a1->industryConsumption) / v43;
     }
     if ( v21 == a1->owner || !v29[v21] )
     {
@@ -1083,7 +1083,7 @@ void RecalculateColony_E1D59(type_colony *a1)
   CalcFood_DE664(a1, NULL);
   sub_DEB4B((uint8_t *)((char *)a1));
   ReplicateFood_DF66F(a1);
-  v4 = (uint8_t)a1->industryConsumption;
+  v4 = a1->industryConsumption;
   if ( v4 >= (int16_t)a1->netIndustry )
     v4 = a1->netIndustry;
   a1->industryConsumed = v4;
@@ -1316,7 +1316,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   {
     v6 = *(char *)(v5 - 1);
     v5 -= 59;
-    if ( v6 == (int16_t)v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
+    if ( v6 == v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
       v47 = 59;
       *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59);
@@ -1557,8 +1557,8 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   v35 = 6;
   *(_DWORD *)(a1 + 180) = 0;
   do
-    *(_DWORD *)(a1 + 180) += *(int16_t *)(a1 + 2 * (int16_t)--v35 + 184);
-  while ( (int16_t)v35 > 0 );
+    *(_DWORD *)(a1 + 180) += *(int16_t *)(a1 + 2 * --v35 + 184);
+  while ( v35 > 0 );
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
 }
 
@@ -1650,14 +1650,14 @@ void RecalcPlayerTotals_E2710(type_player *a1)
     --v3;
     if ( v3->owner == v22 && !v3->isOutpost )
     {
-      v19 += (uint8_t)v3->population;
+      v19 += v3->population;
       v4 = v3->totalFood;
       v20 += v4;
       if ( ((stars_19306C[planets_1930D4[v3->planet].star].blockaded >> v3->owner)
           & 1) == 0 )
       {
         v24 += v4;
-        v27 += (uint8_t)v3->foodConsumption;
+        v27 += v3->foodConsumption;
       }
       v28 += v3->netIndustry;
       if ( !IsColonyResearchBlocked_23DFE((int)(v3 - colonies_192B18)) )
@@ -1870,7 +1870,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
   while ( v12 > colonies_192B18 )
   {
     --v12;
-    if ( v12->owner >= 0 && (uint8_t)v12->population >= 5u )
+    if ( v12->owner >= 0 && v12->population >= 5u )
       ++*(_WORD *)(3753 * v12->owner + (uint8_t*)players_197F98 + 1548);
   }
   result = (_BYTE *)&ships_197F9C[numShips_199994];
@@ -1907,7 +1907,7 @@ void RecalcPlayerColonies_E2D09( int16_t a1, int16_t a2)
   }
   /* wave 183: E2D6D jmp loc_E2AA9 = call RecalcPlayerTotals_E2710(player) - the player totals
      (command points +60 etc.) were never recomputed after scrapping a ship */
-  RecalcPlayerTotals_E2710(&players_197F98[(int16_t)a1]);
+  RecalcPlayerTotals_E2710(&players_197F98[a1]);
 }
 
 
@@ -2107,9 +2107,9 @@ void sub_E2DCA(char *a1)
                 v58 = 0;
                 v59 = -1;
                 v15 = 0;
-                for ( j = 0; (int16_t)j < (uint8_t)a1[10]; ++j )
+                for ( j = 0; j < (uint8_t)a1[10]; ++j )
                 {
-                  v17 = &v50[4 * (int16_t)j];
+                  v17 = &v50[4 * j];
                   v53 = *(_DWORD *)v17 & 0xF;
                   v54 = v11;
                   if ( v53 == v11 )
@@ -2119,7 +2119,7 @@ void sub_E2DCA(char *a1)
                       if ( Random_1247A0(++v15) == 1 )
                         v59 = j;
                     }
-                    else if ( Random_1247A0((int16_t)++v58) == 1 )
+                    else if ( Random_1247A0(++v58) == 1 )
                     {
                       v60 = j;
                     }
@@ -2168,9 +2168,9 @@ void sub_E2DCA(char *a1)
       v52 = a1 + 12;
       v61 = 0;
       v49 = a1 + 361;
-      while ( (int16_t)v61 < numPlayers_199998 )
+      while ( v61 < numPlayers_199998 )
       {
-        v22 = v35[(int16_t)v61];
+        v22 = v35[v61];
         v23 = (int)&a1[2 * v22];
         if ( *(int16_t *)(v23 + 200) > 0 )
         {
@@ -2183,7 +2183,7 @@ void sub_E2DCA(char *a1)
             LOWORD(v23) = (uint8_t)a1[10];
             v57 = v23;
             v23 = sub_E0C1D(a1, v22);
-            if ( (int16_t)v23 <= (int16_t)v57 )
+            if ( (int16_t)v23 <= v57 )
             {
               *((_WORD *)v24 + 90) = 999;
             }
@@ -2256,7 +2256,7 @@ LABEL_88:
               if ( v25 == -1 )
               {
                 memset(v47, 0, sizeof(v47));
-                for ( m = 0; m < (int16_t)v57; ++m )
+                for ( m = 0; m < v57; ++m )
                 {
                   v31 = *(_DWORD *)&v52[4 * m] << 23 >> 30;
                   ++v47[v31];
@@ -2271,7 +2271,7 @@ LABEL_88:
                   LOBYTE(v25) = 1;
                 }
               }
-              v54 = 4 * (int16_t)v57;
+              v54 = 4 * v57;
               memset(&v52[v54], 0, 4);
               v32 = v54;
               *(_WORD *)&a1[v54 + 12] &= 0xFE7Fu;
@@ -2367,9 +2367,9 @@ void sub_E3456(char *a1)
     {
       v21 = -1;
       v8 = 0;
-      for ( i = 0; (int16_t)i < (uint8_t)a1[10]; ++i )
+      for ( i = 0; i < (uint8_t)a1[10]; ++i )
       {
-        v10 = &v19[4 * (int16_t)i];
+        v10 = &v19[4 * i];
         if ( (v10[1] & 4) != 0 && (*(_DWORD *)v10 & 0xFu) < 8 && Random_1247A0(++v8) == 1 )
           v21 = i;
       }
@@ -2382,11 +2382,11 @@ void sub_E3456(char *a1)
           LOBYTE(v13) = 0;
           BYTE2(v13) = a1[2];
           HIBYTE(v13) = 3;
-          LOBYTE(v14) = *(_DWORD *)&a1[4 * (int16_t)v21 + 12] & 0xF;
+          LOBYTE(v14) = *(_DWORD *)&a1[4 * v21 + 12] & 0xF;
           AddTurnMessage_EF629(v13, v14, v15, v16, v17, *a1);
         }
-        v11 = (int16_t)v21;
-        a1[4 * (int16_t)v21 + 13] &= ~4u;
+        v11 = v21;
+        a1[4 * v21 + 13] &= ~4u;
         v12 = *a1 & 7;
         a1[4 * v11 + 12] &= 0x8Fu;
         *(_DWORD *)&a1[4 * v11 + 12] |= 16 * v12;

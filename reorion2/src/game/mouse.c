@@ -133,7 +133,7 @@ void MouseIsr_1236D1(int a1_eventMask, int16_t a2_buttons, int16_t a3_x, uint16_
       // X chodi z ovladace ve dvojnasobnem rozsahu (0..2*(sirka-1)), hra si
       // ho deli dvema - viz i SetMouseDriverPosition_123B58, ktere pri nastaveni pozice naopak
       // dvema nasobi.
-      LOWORD(mouseX_1BBA38) = (int16_t)a3_x >> 1;
+      LOWORD(mouseX_1BBA38) = a3_x >> 1;
       HIWORD(mouseY_1BBA34) = a4_y;
       word_1B921A = a2_buttons;
     }
@@ -403,7 +403,7 @@ int16_t FindMouseRegion_123EA7()
   }
   else
   {
-    LOWORD(v0) = mouseList_1B9204[mouseX_1BBA38 >> 16].cursor;
+    v0 = mouseList_1B9204[mouseX_1BBA38 >> 16].cursor;
     word_1BBA3C = v0;
   }
   return v0;

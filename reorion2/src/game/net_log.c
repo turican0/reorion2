@@ -87,28 +87,28 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
     }
     if ( !v16 )
     {
-      LOWORD(v20) = v15 - v23 + 1;
+      v20 = v15 - v23 + 1;
       v17 = -1;
       v22 = -1;
       v18 = v13;
-      while ( (int16_t)v20 >= -(int16_t)v10 )
+      while ( v20 >= -v10 )
       {
-        if ( *(uint8_t *)(a4 + (int16_t)v18) < 0x20u )
+        if ( *(uint8_t *)(a4 + v18) < 0x20u )
         {
-          if ( *(_BYTE *)(a4 + (int16_t)v18) == 20
-            || *(_BYTE *)(a4 + (int16_t)v18) == 13
-            || !*(_BYTE *)(a4 + (int16_t)v18)
-            || *(_BYTE *)(a4 + (int16_t)v18) == 25
-            || *(_BYTE *)(a4 + (int16_t)v18) == 29 )
+          if ( *(_BYTE *)(a4 + v18) == 20
+            || *(_BYTE *)(a4 + v18) == 13
+            || !*(_BYTE *)(a4 + v18)
+            || *(_BYTE *)(a4 + v18) == 25
+            || *(_BYTE *)(a4 + v18) == 29 )
           {
             v20 = -v10 - 1;
-            v22 = *(uint8_t *)(a4 + (int16_t)v18);
+            v22 = *(uint8_t *)(a4 + v18);
           }
         }
         else
         {
-          LOWORD(v20) = v20 - (v10 + (uint8_t)byte_1B3EA8[*(uint8_t *)(a4 + (int16_t)v18)]);
-          if ( *(_BYTE *)(a4 + (int16_t)v18) == 32 )
+          v20 = v20 - (v10 + (uint8_t)byte_1B3EA8[*(uint8_t *)(a4 + v18)]);
+          if ( *(_BYTE *)(a4 + v18) == 32 )
             v17 = v18;
         }
         ++v18;
@@ -122,9 +122,9 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
         *((_WORD *)&dword_1C0B12 + word_1C0E34 + 1) = (_WORD)a2;
         *((_WORD *)&dword_1C0CA2 + word_1C0E34 + 1) = v13;
         ++word_1C0E34;
-        if ( (int16_t)v17 != -1 )
+        if ( v17 != -1 )
         {
-          *(_BYTE *)(a4 + (int16_t)v17) = 21;
+          *(_BYTE *)(a4 + v17) = 21;
           v13 = v17 + 1;
         }
       }
@@ -137,17 +137,17 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
         ++word_1C0E34;
         if ( v22 == 25 )
         {
-          v4 = (uint8_t *)(a4 + (int16_t)v18);
+          v4 = (uint8_t *)(a4 + v18);
           LOWORD(v4) = *v4;
           v19 = 10 * (_DWORD)(v4 - 48);
-          v5 = (uint8_t *)(a4 + (int16_t)v18);
+          v5 = (uint8_t *)(a4 + v18);
           LOWORD(v5) = *v5;
           a2 = &v5[v19 - 48 - v11];
           v18 += 2;
         }
         if ( v22 == 29 )
         {
-          v6 = *(_BYTE *)(a4 + (int16_t)v18);
+          v6 = *(_BYTE *)(a4 + v18);
           a2 -= v11;
           v21 = 11 * (v6 - 48);
           v18 += 2;

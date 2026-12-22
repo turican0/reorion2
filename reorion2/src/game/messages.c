@@ -29,9 +29,9 @@ char LoadLbxMessage_249F9(char *a1, int16_t a2, char *a3, int16_t a4)
   ServiceAudioTick_FE8BE(v7, 0, 0, 0);
   v8 = strlen(v11) + 1;
   v9 = v8 - 1;
-  if ( (int16_t)(v8 - 1) >= (int16_t)v13 - 1 || v9 >= 99 )
+  if ( (int16_t)(v8 - 1) >= v13 - 1 || v9 >= 99 )
   {
-    sprintf(v11, "Message #%d in %s too long (%d).", (int16_t)v14, a1, v9);
+    sprintf(v11, "Message #%d in %s too long (%d).", v14, a1, v9);
     ExitWithMessage_126487(v11, (int16_t)(v8 - 1));
   }
   strcpy(v12, v11);

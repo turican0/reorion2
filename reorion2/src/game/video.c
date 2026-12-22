@@ -889,10 +889,10 @@ int sub_126224( int a1, int a2, int a3, int a4)
   v19 = v18 >> 2;
   v17 = v16 >> 2;
   v7 = (SHIDWORD(qword_184530) / 4)
-     - ((int16_t)v17
-      - (int16_t)v19
+     - (v17
+      - v19
       + 1);
-  v8 = (int16_t)v19
+  v8 = v19
      + (SHIDWORD(qword_184530) * v15 / 4);
   v12 = v8 % 0x4000;
   v6 = v8 / 16384;
@@ -902,7 +902,7 @@ int sub_126224( int a1, int a2, int a3, int a4)
     result = v14;
     if ( v14 < i )
       break;
-    for ( j = (int16_t)v19; (int16_t)v17 >= j; ++j )
+    for ( j = v19; v17 >= j; ++j )
     {
       *(_DWORD *)(v11 + 4 * v12++) = *(_DWORD *)(v9 + 4 * v8++);
       if ( v12 >= 0x4000 )

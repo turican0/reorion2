@@ -51,7 +51,7 @@ void sub_6F88F( int16_t a1)
     {
       v4 = ((v2 % 4) << 6) + 406;
       v5 = (v2 / 4 << 6) + 114;
-      v3 = (_WORD *)(&unk_19BAD4 + 10 * (int16_t)v1);
+      v3 = (_WORD *)(&unk_19BAD4 + 10 * v1);
       *v3 = 360;
       v3[1] = ((v2 % 4) << 6) + 342;
       v3[2] = ((v2 / 4) << 6)
@@ -74,7 +74,7 @@ void sub_6F88F( int16_t a1)
   DeactivateHelpList_1196F7();
   /* wave 183: 6F95A jmp loc_6F521 = register the right-click help areas; without
      it a right click in FLEETS fell through as -id and cancelled RELOCATE */
-  SetHelpList_1196B8((int)&unk_19BAD4, (int16_t)v1);
+  SetHelpList_1196B8((int)&unk_19BAD4, v1);
 }
 
 
@@ -231,7 +231,7 @@ int sub_6FB73(int16_t a1, int16_t a2)
 {
   /* wave 184: 6FB86 jmp 6FB32 - unk_19BA0C <- unk_181F92 (28h B) */
   qmemcpy(dseg + 0x23A0C, dseg + 0x09F92, 0x28u);
-  sub_6FC7E((int)(intptr_t)(dseg + 0x23A0C), 4, (int16_t)a1, (int16_t)a2);
+  sub_6FC7E((int)(intptr_t)(dseg + 0x23A0C), 4, a1, a2);
   DeactivateHelpList_1196F7();
   return SetHelpList_1196B8((int)(intptr_t)(dseg + 0x23A0C), 4);
 }
@@ -242,7 +242,7 @@ int sub_6FB88(int16_t a1, int16_t a2)
 {
   /* wave 184: 6FB9B jmp 6FB32 - unk_19B9E4 <- off_181FBA (28h B) */
   qmemcpy(dseg + 0x239E4, dseg + 0x09FBA, 0x28u);
-  sub_6FC7E((int)(intptr_t)(dseg + 0x239E4), 4, (int16_t)a1, (int16_t)a2);
+  sub_6FC7E((int)(intptr_t)(dseg + 0x239E4), 4, a1, a2);
   DeactivateHelpList_1196F7();
   return SetHelpList_1196B8((int)(intptr_t)(dseg + 0x239E4), 4);
 }
@@ -275,7 +275,7 @@ void sub_6FC59(int16_t a1, int a2)
   /* wave 184: 6FC7C jmp 6FC0D - same tail as GetHelpEntryTitle_6FBEA, edx = 1388h from the GetHelpLbxName_A6547 call */
   v3 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
   AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
-  strcpy((char *)(intptr_t)a2, (char *)LbxReloadNextRecords_126C37((int)(intptr_t)v2, 0, v3, (int16_t)a1, 1u, 1403) + 103);
+  strcpy((char *)(intptr_t)a2, (char *)LbxReloadNextRecords_126C37((int)(intptr_t)v2, 0, v3, a1, 1u, 1403) + 103);
   ReleaseBlock_1113CC(mainPool_192ED4, 0);
 }
 

@@ -262,7 +262,7 @@ char sub_EBD80()
       ++v6;
   }
   dword_1AA3EC = 0;
-  return (int16_t)v6 == 1;   /* wave 184: EBE6D cmp dx, 1; setz al */
+  return v6 == 1;   /* wave 184: EBE6D cmp dx, 1; setz al */
 }
 
 
@@ -965,7 +965,7 @@ void sub_ECBF7_131(int a1, int a2)
   sub_DCCCC((char *)v4);
   v6 = 3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98;
   v5 = v6 + 2 * a2;
-  LOWORD(v6) = (uint8_t)v4->population;
+  LOWORD(v6) = v4->population;
   *(_WORD *)(v5 + 1791) += v6;
   if ( (int8_t)v4->buildings[9] )
     RemoveColonyBuilding_145EA(a1, 9u, v6);
@@ -993,7 +993,7 @@ void sub_ECBF7_131(int a1, int a2)
       players_197F98[a2].bc += buildingTypes_17EB3D[31].cost / 2;
     }
   }
-  v11 = (unsigned int)&((char *)v4)[4 * (uint8_t)v4->population + 12];
+  v11 = (unsigned int)&((char *)v4)[4 * v4->population + 12];
   while ( 1 )
   {
     if ( v11 <= (unsigned int)(((char *)v4) + 12) )
@@ -1275,7 +1275,7 @@ unsigned int sub_ED44A()
 /* the landing of the transports */
 void InvadeColony_ED48B(int16_t *ships, int16_t shipCount, int16_t colonyId, type_combat_report *report)
 {
-  type_colony *colony = &colonies_192B18[(int16_t)colonyId];
+  type_colony *colony = &colonies_192B18[colonyId];
   type_ground_army attacker;
   type_ground_army defender;
   int i;
@@ -1636,7 +1636,7 @@ _BOOL1 sub_EDB1D( int16_t a1)
    EDB2D cmp ax, 9 / setnz al / retn (ORION2.EXE file offset 0x173181) */
 _BOOL1 sub_EDB2D( int16_t a1)
 {
-  return (int16_t)a1 != 9;
+  return a1 != 9;
 }
 
 
@@ -1769,7 +1769,7 @@ void sub_EDCBF(int a1)
         v5 = v3;
         if ( (_WORD)v3 )
         {
-          if ( v2 < (int16_t)v3 )
+          if ( v2 < v3 )
           {
             v4 = v3 - v2;
             v2 = 0;
@@ -1878,8 +1878,8 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
     {
       v8 = (char)*(((_BYTE *)v7) - 30);
       --v7;
-      if ( v8 == (int16_t)v22
-        && v7->design.type == (_WORD)v21
+      if ( v8 == v22
+        && v7->design.type == v21
         && (char)v7->status < 3
         && (!v24 || IsShipScrappable_EDD73((int)(intptr_t)v7))
         && (!v25 || !v7->mission || v7->mission == 3 || v7->mission == 7)
@@ -1903,7 +1903,7 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
       v12 = v22;
       if ( g_orion150 )   /* 1.50 0EDF1E: sub_1E39A1 */
         *(v6 + 100) = 7;
-      RecalcPlayerColonies_E2D09(v22, (int16_t)v22);
+      RecalcPlayerColonies_E2D09(v22, v22);
       v16 = v17 = v18 = v19 = v20 = 0;   /* wave 184: was memset(&v16, 0, 18) - the 18-byte message is 5 separate locals here */
       LOBYTE(v16) = 6;
       HIWORD(v16) = *(_WORD *)(v6 + 101);
@@ -1917,7 +1917,7 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
         if ( g_orion150 )   /* 1.50 EDF79: sub_1E39CC - first sub_D7078 (D710F takes the first ship), UnassignLeader_944A3 only if none */
         {
           *Hook150_Ecode(0x1E39AB) = 1;
-          sub_D7078((int16_t)v22, v13);
+          sub_D7078(v22, v13);
           if ( *Hook150_Ecode(0x1E39AB) )
           {
             *Hook150_Ecode(0x1E39AB) = 0;

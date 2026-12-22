@@ -99,11 +99,11 @@ void DrawColoniesScrollbar_C2539()
     v1 = 271 * (word_18315A + 10) / v0 + 40;
     SetWindow_128AB6(0, 0, 639, 479);
     EnableClipping_12B634();
-    Fill_128C32(621, (int16_t)v2, 626, (int16_t)v1, 229);
-    DrawLine_134D2D(621, (int16_t)v2, 626, (int16_t)v2, 230);
-    DrawLine_134D2D(621, (int16_t)v2, 621, (int16_t)v1, 230);
-    DrawLine_134D2D(626, (int16_t)v2, 626, (int16_t)v1, 228);
-    DrawLine_134D2D(621, (int16_t)v1, 626, (int16_t)v1, 228);
+    Fill_128C32(621, v2, 626, v1, 229);
+    DrawLine_134D2D(621, v2, 626, v2, 230);
+    DrawLine_134D2D(621, v2, 621, v1, 230);
+    DrawLine_134D2D(626, v2, 626, v1, 228);
+    DrawLine_134D2D(621, v1, 626, v1, 228);
     PutPixel_12972D(621, 40, 80);
     PutPixel_12972D(626, 40, 80);
     PutPixel_12972D(621, 311, 80);
@@ -551,7 +551,7 @@ void sub_C2E4D_131()
   int16_t v55; // [esp+38h] [ebp-8h]
   int v56; // [esp+3Ch] [ebp-4h]
 
-  LOWORD(v13) = CountPlayerColonies_C5560(currentPlayer_19999C);
+  v13 = CountPlayerColonies_C5560(currentPlayer_19999C);
   memcpy(v45, (char *)&dword_C2220 - 1, 20);
   v55 = v13;
   memcpy(v48, (char *)&dword_C2234 - 1, 20);
@@ -595,7 +595,7 @@ void sub_C2E4D_131()
   v34 = (_WORD *)dword_18312E;
   v35 = GetEString_CDF5C(12);
   word_1830FE = AddMultiButtonField_115383(480, 446, v35, v34, (int)&word_183104, 6, v44, 41);
-  if ( (int16_t)v55 < 10 )
+  if ( v55 < 10 )
   {
     word_183100 = -1000;
   }
@@ -711,7 +711,7 @@ void DrawColoniesRow_C3111( int a1_idx)
 
   v3 = word_1A0534[a1_idx];
   v4 = 361 * v3;
-  LOWORD(v4) = colonies_192B18[v3].planet;
+  v4 = colonies_192B18[v3].planet;
   v36 = v4;
   SetFontEffectColors_120DED(80, 80);
   if ( v3 == word_182AB7 )
@@ -736,7 +736,7 @@ void DrawColoniesRow_C3111( int a1_idx)
     v12 = (char *)GetEString_CDF5C(v10);
     sprintf(v33, v12);
     /* vlna 89: asm `movsx eax, word ptr [var_4] / call GetPlanetNameRaw_77B42 / push eax` */
-    v13 = GetPlanetNameRaw_77B42((int16_t)v36);
+    v13 = GetPlanetNameRaw_77B42(v36);
     v25 = v13;
     v14 = (char *)GetEString_CDF5C(81);
     /* vlna 89: poradi argumentu podle asm - push var_5E0(v33), push 77B42, 
@@ -754,7 +754,7 @@ void DrawColoniesRow_C3111( int a1_idx)
     sprintf(v34, v6, v28);
     v29 = dword_19FA2C[v5];
     /* vlna 89: asm `movsx eax, word ptr [var_4] / call GetPlanetNameRaw_77B42 / push eax` */
-    v7 = GetPlanetNameRaw_77B42((int16_t)v36);
+    v7 = GetPlanetNameRaw_77B42(v36);
     v24 = v7;
     v8 = (char *)GetEString_CDF5C(85);
     sprintf(v35, v8, v24, v34, (char *)(intptr_t)v29);
@@ -1024,7 +1024,7 @@ int sub_C386B( int16_t a1, int16_t a2)
     {
       case 0:
         /* vlna 89: asm `mov eax, ebx / call sub_C34F3` - oba indexy v EAX/EDX */
-        return sub_C34F3((int16_t)a1, (int16_t)a2);
+        return sub_C34F3(a1, a2);
       case 1:
         v5 = colonies_192B18[v3].population;
         v6 = colonies_192B18[v2].population;
@@ -1094,7 +1094,7 @@ _WORD *sub_C3947()
     }
     ++v0;
   }
-  while ( (int16_t)v0 < 250 );
+  while ( v0 < 250 );
   return result;
 }
 // 1A08B0: vlna 89: uint8_t *dword_1A08B0 (byl int - orez adresy)
@@ -1223,10 +1223,10 @@ void DrawSelectedColonyInfo_C3B3C()
     v4 = 0;
     do
     {
-      v5 = (int16_t)v4++;
+      v5 = v4++;
       v0 += colonies_192B18[word_182AB7].popGrowth[v5];
     }
-    while ( (int16_t)v4 < 10 );
+    while ( v4 < 10 );
     sub_BC972(word_182AB7, -1, -1, -1, -1, -1);
     if ( v0 < 0 )
       v6 = a2;
@@ -1238,7 +1238,7 @@ void DrawSelectedColonyInfo_C3B3C()
     // NEINICIALIZOVANOU lokalku v7 (`variable 'v7' is possibly undefined`).
     v17 = (int16_t)sub_E0B4F((int16_t *)(17 * colonies_192B18[word_182AB7].planet + (uint8_t*)planets_1930D4), currentPlayer_19999C);
     v16 = colonies_192B18[word_182AB7].population;
-    v8 = &planets_1930D4[(int16_t)v20];
+    v8 = &planets_1930D4[v20];
     v15 = (char *)(intptr_t)dword_192BF4[v8->minerals];
     v14 = (char *)(intptr_t)dword_192C74[v8->gravity];
     v13 = (char *)(intptr_t)dword_18F990[v22];
@@ -1317,10 +1317,10 @@ void DrawColoniesScreen_C3D34( int a1)
     v1 = 0;
     do
     {
-      v2 = (int16_t)v1++;
+      v2 = v1++;
       word_1A0534[v2] = -1;
     }
-    while ( (int16_t)v1 < 10 );
+    while ( v1 < 10 );
     sub_C3996();
     DrawEmpireSummary_C26F4();
   }
@@ -1493,7 +1493,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int16_t a3)
   v4 = 0;
   do
   {
-    if ( (int16_t)*a1 == word_1A04F8[3 * a3 + (int16_t)v4] )
+    if ( (int16_t)*a1 == word_1A04F8[3 * a3 + v4] )
     {
       if ( word_182974 == -1 )
       {
@@ -1504,7 +1504,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int16_t a3)
       }
       else
       {
-        MovePickedColonists_B9E94(word_1A0534[a3], (int16_t)v4);   /* wave 182: edx = di */
+        MovePickedColonists_B9E94(word_1A0534[a3], v4);   /* wave 182: edx = di */
         DeactivateAutoFunction_119281();
         AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
         redrawBackground_182ACA = 1;
@@ -1515,11 +1515,11 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int16_t a3)
         sub_CDB18();
       }
     }
-    if ( *a2 == word_1A04F8[3 * a3 + (int16_t)v4] )
+    if ( *a2 == word_1A04F8[3 * a3 + v4] )
       word_182ABC = sub_C2994(a3, v4);
     ++v4;
   }
-  while ( (int16_t)v4 < 3 );
+  while ( v4 < 3 );
   v6 = 2 * a3;
   v7 = *a2;
   if ( *a2 == *(int16_t *)((char *)word_1A0598 + v6) || v7 == word_1A0548[a3] || v7 == word_1A04E4[a3] )
@@ -1623,10 +1623,10 @@ char sub_C4343_131(int16_t *a1, int16_t *a2, int a3)
         v6 = 0;
         do
         {
-          v7 = (int16_t)v6++;
+          v7 = v6++;
           word_1A0534[v7] = -1;
         }
-        while ( (int16_t)v6 < 10 );
+        while ( v6 < 10 );
         word_18315A = 0;
         sub_C42B4(10);
         sub_C2685(10, &word_18315A, &word_18315C);
@@ -1904,7 +1904,7 @@ int sub_C49C9(int a1, int16_t a2)
   v20 = a2 + 7;
   do
   {
-    v4 = stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
+    v4 = stars_19306C[v17].planetIndex[v21];
     if ( v4 == -1 )
       goto LABEL_14;
     v6 = planets_1930D4[v4].colony;
@@ -1935,7 +1935,7 @@ int sub_C49C9(int a1, int16_t a2)
 LABEL_13:
     SetColonyFont_BB04E(1u);
     FormatPlanetSummary_C4B98((int)v15, v4, 1);
-    PrintWrappedTextEx_103915(0, (int16_t)v19, (int16_t)v20, (int)v15, (int16_t)v18);   /* wave 182: 0xC4B43 */
+    PrintWrappedTextEx_103915(0, v19, v20, (int)v15, v18);   /* wave 182: 0xC4B43 */
 LABEL_14:
     v11 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 65, lbxCachePool_193174);
     v20 += 24;
@@ -1943,7 +1943,7 @@ LABEL_14:
     v12 = v2 + 14 + 24 * v3++ - 2;
     result = FlicDrawCentered_C5CFF(v14 + 2, v12, v11);
   }
-  while ( (int16_t)v21 < 5 );
+  while ( v21 < 5 );
   return result;
 }
 
@@ -2274,7 +2274,7 @@ int sub_C5426( int16_t a1, int16_t a2)
   }
   v3 = GetPlanetName_77B28(colonies_192B18[a1].planet);
   /* vlna 122: asm 0xC54BC - eax=0Fh, edx=26h*radek+36h, ebx=82h, ecx=1Ch */
-  sub_10315D(15, 38 * (int16_t)a2 + 54, 130, 28, (int)v3, 0);
+  sub_10315D(15, 38 * a2 + 54, 130, 28, (int)v3, 0);
   return sub_C53C9(a2);
 }
 

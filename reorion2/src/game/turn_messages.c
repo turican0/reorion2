@@ -859,10 +859,10 @@ int sub_EFB50()
   v0 = 0;
   do
   {
-    v1 = (int16_t)v0++;
+    v1 = v0++;
     netScreenState_192680->unknown187[v1] = -1000;
   }
-  while ( (int16_t)v0 < 8 );
+  while ( v0 < 8 );
   v2 = 0;
   v9 = 64;
   while ( v2 < numPlayers_199998 )

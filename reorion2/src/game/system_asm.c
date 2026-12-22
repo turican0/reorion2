@@ -340,13 +340,13 @@ void sub_144A91()
     byte_188D96 = -32 - BYTE2(dword_1BBA3E);
   dword_188D7A = (uint16_t)(5 * HIWORD(dword_1BBA64));
   dword_188D7E = (uint16_t)dword_1BBA42 + 640 * HIWORD(dword_1BBA3E);
-  v0 = (unsigned int)dword_188D7E % (int64_t)(int)sub_10000;
-  word_188D82 = (unsigned int)dword_188D7E / (int64_t)(int)sub_10000;
+  v0 = (unsigned int)dword_188D7E % (int64_t)sub_10000;
+  word_188D82 = (unsigned int)dword_188D7E / (int64_t)sub_10000;
   word_188D82 += dword_188D7A;
   word_188D78 = v0 & 1;
   dword_188D84 = v0 - (v0 & 1);
   v1 = v0 - (v0 & 1) + 15386;
-  if ( v1 >= (int)sub_10000 )
+  if ( v1 >= sub_10000 )
   {
     byte_188D94 = 1;
     dword_188D8C = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
@@ -356,8 +356,8 @@ void sub_144A91()
     dword_188D90 = 0;
     if ( v2 < 0xFFFF )
     {
-      v1 = (int)sub_10000 - v2;
-      dword_188D90 = (int)sub_10000 - v2;
+      v1 = sub_10000 - v2;
+      dword_188D90 = sub_10000 - v2;
       if ( (void (*)())((char *)sub_10000 - v2) == (void (*)())26 )
       {
         dword_188D90 = 0;
@@ -527,13 +527,13 @@ void sub_144EAC()
     byte_188D96 = -32 - BYTE2(dword_1BBA3E);
   dword_188D7A = (uint16_t)(5 * HIWORD(dword_1BBA64));
   dword_188D7E = (uint16_t)dword_1BBA42 + WORD2(qword_184530) * HIWORD(dword_1BBA3E);
-  v0 = (unsigned int)dword_188D7E % (int64_t)(int)sub_10000;
-  word_188D82 = (unsigned int)dword_188D7E / (int64_t)(int)sub_10000;
+  v0 = (unsigned int)dword_188D7E % (int64_t)sub_10000;
+  word_188D82 = (unsigned int)dword_188D7E / (int64_t)sub_10000;
   word_188D82 += dword_188D7A;
   word_188D78 = v0 & 1;
   dword_188D84 = v0 - (v0 & 1);
   v1 = v0 - (v0 & 1) + 15386;
-  if ( v1 >= (int)sub_10000 )
+  if ( v1 >= sub_10000 )
   {
     byte_188D94 = 1;
     dword_188D8C = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
@@ -542,7 +542,7 @@ void sub_144EAC()
     dword_188D90 = 0;
     if ( v2 < 0xFFFF )
     {
-      dword_188D90 = (int)sub_10000 - v2;
+      dword_188D90 = sub_10000 - v2;
       if ( (void (*)())((char *)sub_10000 - v2) == (void (*)())26 )
       {
         dword_188D90 = 0;

@@ -392,15 +392,15 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
   v15 = 1;
   do
   {
-    techs_17E079[*(int16_t *)((uint8_t*)computerTypes_17FDEC + 22 * (int16_t)v15++ + 6)].unknown12 = 8;
+    techs_17E079[*(int16_t *)((uint8_t*)computerTypes_17FDEC + 22 * v15++ + 6)].unknown12 = 8;
   }
-  while ( (int16_t)v15 < 6 );
+  while ( v15 < 6 );
   v17 = 1;
   do
   {
-    techs_17E079[*(int16_t *)((uint8_t*)driveTypes_17FE70 + 46 * (int16_t)v17++ + 6)].unknown12 = 5;
+    techs_17E079[*(int16_t *)((uint8_t*)driveTypes_17FE70 + 46 * v17++ + 6)].unknown12 = 5;
   }
-  while ( (int16_t)v17 < 7 );
+  while ( v17 < 7 );
   v19 = 1;
   do
   {
@@ -482,23 +482,23 @@ int sub_5E481( int16_t a1, int16_t a2)
   int16_t result; // eax
 
   v3 = a1;
-  LOWORD(result) = 1;
+  result = 1;
   if ( players_197F98[v3].traits[0] == 6 && (a2 == 86 || a2 == 195 || a2 == 141) )
-    LOWORD(result) = 0;
-  if ( g_orion150 && players_197F98[a1].traits[17] && (int16_t)a2 == 4 )   /* 1.50 05E4C9: sub_1E22E1 */
-    LOWORD(result) = 0;
+    result = 0;
+  if ( g_orion150 && players_197F98[a1].traits[17] && a2 == 4 )   /* 1.50 05E4C9: sub_1E22E1 */
+    result = 0;
   if ( players_197F98[a1].traits[23] && (a2 == 142 || a2 == 19 || a2 == 50 || a2 == 113) )
-    LOWORD(result) = 0;
+    result = 0;
   if ( players_197F98[a1].traits[18]
     && (a2 == 6 || a2 == 29 || a2 == 68 || a2 == 87 || a2 == 162 || a2 == 178) )
   {
-    LOWORD(result) = 0;
+    result = 0;
   }
   if ( byte_199CB4 == 1 && !techs_17E079[a2].available )
-    LOWORD(result) = 0;
+    result = 0;
   if ( a2 == 52 && !byte_199CAF )
-    LOWORD(result) = 0;
-  return (int16_t)result;
+    result = 0;
+  return result;
 }
 
 
@@ -742,7 +742,7 @@ int sub_5EAE9(int16_t a1)
   int result; // eax
 
   v1 = a1;
-  v2 = (int16_t)a1;
+  v2 = a1;
   v3 = GetBestDrive_56726(a1);
   LOWORD(v3) = driveTypes_17FE70[(int16_t)v3].combatSpeed[2];
   result = 5 * v3;

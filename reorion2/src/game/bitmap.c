@@ -261,10 +261,10 @@ char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
       }
       curFlic_1BC2A8 = (type_flic_header *)a3;
       v23 = *a3;
-      LOWORD(v5) = a3[1];
+      v5 = a3[1];
       v22 = v5;
       v20 = (char *)a3 + *(_DWORD *)&a3[2 * (*(int *)(a3 + 1) >> 16) + 6];
-      if ( (int16_t)v5 >= a2 )
+      if ( v5 >= a2 )
       {
         LOBYTE(v5) = *a3;
         if ( v23 >= a1 )
@@ -547,8 +547,8 @@ int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
         * (curFlic_1BC2A8->unknown4
          / curFlic_1BC2A8->unknown9);
   else
-    LOWORD(v15) = 0;
-  for ( i = (int16_t)v15; ; ++i )
+    v15 = 0;
+  for ( i = v15; ; ++i )
   {
     result = curFlic_1BC2A8->unknown4;
     if ( result < i )
@@ -636,7 +636,7 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
   v29 = *a3 + result - 1;
   v30 = a3[1] + a2 - 1;
   result = (int16_t)result;
-  if ( (int16_t)v28 < v12 )
+  if ( v28 < v12 )
   {
     result = (int16_t)a2;
     if ( (int16_t)a2 < v13 && v29 >= 0 && v30 >= 0 )
@@ -649,8 +649,8 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
       }
       else
       {
-        LOWORD(v32) = 0;
-        v10 = (int16_t)v28;
+        v32 = 0;
+        v10 = v28;
       }
       if ( (a2 & 0x8000u) != 0 )
       {
@@ -659,7 +659,7 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
       }
       else
       {
-        LOWORD(v33) = 0;
+        v33 = 0;
         v34 = a2;
       }
       if ( v29 >= v12 - 1 )
@@ -672,7 +672,7 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
         v36 = a3[1] + a2 - v34;
       if ( (curFlic_1BC2A8->unknown11 & 3) == 1 )
       {
-        v17 = (int16_t)v33 * v27 + (int16_t)v32;
+        v17 = v33 * v27 + v32;
         v22 = v12 * v34 + v10;
         for ( i = 0; ; ++i )
         {
@@ -694,10 +694,10 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
       {
         v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
         v8 = *(uint16_t *)(v6 + 2);
-        v24 = (int16_t)v28 + v34 * v12;
+        v24 = v28 + v34 * v12;
         v23 = v24;
         v19 = 2;
-        while ( (int16_t)v33 > v8 )
+        while ( v33 > v8 )
         {
           v4 = *(_WORD *)(v6 + 2 * v19);
           if ( v4 )
@@ -706,14 +706,14 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
             v8 += *(uint16_t *)(v6 + 2 * v19 + 2);
           v19 += 2;
         }
-        if ( (int16_t)v33 < v8 )
+        if ( v33 < v8 )
         {
-          v24 += v12 * (v8 - (int16_t)v33);
+          v24 += v12 * (v8 - v33);
           v23 = v24;
         }
-        v9 = v8 - (int16_t)v33;
-        v14 = (int16_t)v32 + v24;
-        v15 = v35 + (int16_t)v32 + v24;
+        v9 = v8 - v33;
+        v14 = v32 + v24;
+        v15 = v35 + v32 + v24;
         while ( 1 )
         {
           result = v36;
@@ -755,8 +755,8 @@ int AddPictureToBitmap_12F7E6(int result, int a2, int16_t *a3, int16_t *a4)
             v9 += v5;
             v24 += v12 * v5;
             v23 = v24;
-            v14 = (int16_t)v32 + v24;
-            v15 = v35 + (int16_t)v32 + v24;
+            v14 = v32 + v24;
+            v15 = v35 + v32 + v24;
           }
         }
       }
@@ -802,25 +802,25 @@ int sub_12FDFF( int16_t a1, int a2, int a3,
   *a10 = *a4;
   *a11 = a3 + *a5 - 1;
   v23 = *a4;
-  v11 = CosScale_138776(a1, *a4 - (int16_t)v21) + v21;
-  *a4 = v11 - SinScale_138615(a1, *a5 - (int16_t)v22);
-  v12 = CosScale_138776(a1, *a5 - (int16_t)v22) + v22;
-  *a5 = SinScale_138615(a1, v23 - (int16_t)v21) + v12;
+  v11 = CosScale_138776(a1, *a4 - v21) + v21;
+  *a4 = v11 - SinScale_138615(a1, *a5 - v22);
+  v12 = CosScale_138776(a1, *a5 - v22) + v22;
+  *a5 = SinScale_138615(a1, v23 - v21) + v12;
   v24 = *a6;
-  v13 = CosScale_138776(a1, *a6 - (int16_t)v21) + v21;
-  *a6 = v13 - SinScale_138615(a1, *a7 - (int16_t)v22);
-  v14 = CosScale_138776(a1, *a7 - (int16_t)v22) + v22;
-  *a7 = SinScale_138615(a1, v24 - (int16_t)v21) + v14;
+  v13 = CosScale_138776(a1, *a6 - v21) + v21;
+  *a6 = v13 - SinScale_138615(a1, *a7 - v22);
+  v14 = CosScale_138776(a1, *a7 - v22) + v22;
+  *a7 = SinScale_138615(a1, v24 - v21) + v14;
   v25 = *a8;
-  v15 = CosScale_138776(a1, *a8 - (int16_t)v21) + v21;
-  *a8 = v15 - SinScale_138615(a1, *a9 - (int16_t)v22);
-  v16 = CosScale_138776(a1, *a9 - (int16_t)v22) + v22;
-  *a9 = SinScale_138615(a1, v25 - (int16_t)v21) + v16;
+  v15 = CosScale_138776(a1, *a8 - v21) + v21;
+  *a8 = v15 - SinScale_138615(a1, *a9 - v22);
+  v16 = CosScale_138776(a1, *a9 - v22) + v22;
+  *a9 = SinScale_138615(a1, v25 - v21) + v16;
   v26 = *a10;
-  v17 = CosScale_138776(a1, *a10 - (int16_t)v21) + v21;
-  *a10 = v17 - SinScale_138615(a1, *a11 - (int16_t)v22);
-  v18 = CosScale_138776(a1, *a11 - (int16_t)v22) + v22;
-  result = SinScale_138615(a1, v26 - (int16_t)v21);
+  v17 = CosScale_138776(a1, *a10 - v21) + v21;
+  *a10 = v17 - SinScale_138615(a1, *a11 - v22);
+  v18 = CosScale_138776(a1, *a11 - v22) + v22;
+  result = SinScale_138615(a1, v26 - v21);
   *a11 = result + v18;
   return result;
 }
@@ -876,16 +876,16 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
   v14 = 0;
   v33 = drawPage_1BB904;
   v25 = ISqrt_134C92(
-          ((int16_t)a3 - (int16_t)a1) * ((int16_t)a3 - (int16_t)a1)
-        + ((int16_t)v37 - (int16_t)a2) * ((int16_t)v37 - (int16_t)a2));
+          (a3 - a1) * (a3 - a1)
+        + (v37 - (int16_t)a2) * (v37 - (int16_t)a2));
   v27 = (int *)a5;
   v28 = a5 + 12;
   v34 = *(uint8_t *)(a5 + 12 + (*(int *)(a5 + 2) >> 16)) + a5;
   v40 = *(_BYTE *)(a5 + 11) & 8;
   if ( (_WORD)v38 != (_WORD)a3 || (result = v35, (_WORD)v35 != (_WORD)v37) )
   {
-    v19 = ((int16_t)v36 + (int16_t)v38) / 2;
-    v20 = ((int16_t)v35 + (int16_t)v37) / 2;
+    v19 = (v36 + v38) / 2;
+    v20 = ((int16_t)v35 + v37) / 2;
     v21 = v19 - *(int16_t *)v27 / 2;
     v22 = v20 - (*v27 >> 16) / 2;
     v23 = *(int16_t *)v27 / 2 + v19;
@@ -894,7 +894,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
       --v23;
     while ( v24 - v22 >= *v27 >> 16 )
       --v24;
-    v6 = GetAngleDegrees_1384B9((int16_t)v36 - (int16_t)v38, (int16_t)v37 - (int16_t)v35);
+    v6 = GetAngleDegrees_1384B9(v36 - v38, v37 - (int16_t)v35);
     v31 = -v6;
     v29 = v21 - (v25 - *(int16_t *)v27) / 2;
     v30 = (v25 - *(int16_t *)v27) / 2 + v23;
@@ -1190,26 +1190,26 @@ int sub_1308A1(
   HIWORD64(v18) = a8;
   v19[3] = 0;
   v20[3] = a10 - 1;
-  for ( i = 0; (int16_t)i < 3; ++i )
+  for ( i = 0; i < 3; ++i )
   {
-    for ( j = 0; (int16_t)j < 3; ++j )
+    for ( j = 0; j < 3; ++j )
     {
-      if ( v19[(int16_t)j - 3] >= v19[(int16_t)j - 4] )
+      if ( v19[j - 3] >= v19[j - 4] )
       {
-        if ( v19[(int16_t)j - 3] == v19[(int16_t)j - 4] && (int16_t)v17[(int16_t)j] < v17[(int16_t)j - 1] )
+        if ( v19[j - 3] == v19[j - 4] && (int16_t)v17[j] < v17[j - 1] )
         {
-          SwapWord_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
-          SwapWord_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
-          SwapWord_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
-          SwapWord_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
+          SwapWord_133111(&v19[j - 3], &v19[j - 4]);
+          SwapWord_133111(&v17[j], &v17[j - 1]);
+          SwapWord_133111(&v19[j + 1], &v19[j]);
+          SwapWord_133111(&v20[j + 1], &v20[j]);
         }
       }
       else
       {
-        SwapWord_133111(&v19[(int16_t)j - 3], &v19[(int16_t)j - 4]);
-        SwapWord_133111(&v17[(int16_t)j], &v17[(int16_t)j - 1]);
-        SwapWord_133111(&v19[(int16_t)j + 1], &v19[(int16_t)j]);
-        SwapWord_133111(&v20[(int16_t)j + 1], &v20[(int16_t)j]);
+        SwapWord_133111(&v19[j - 3], &v19[j - 4]);
+        SwapWord_133111(&v17[j], &v17[j - 1]);
+        SwapWord_133111(&v19[j + 1], &v19[j]);
+        SwapWord_133111(&v20[j + 1], &v20[j]);
       }
     }
   }
@@ -1256,55 +1256,55 @@ int sub_130E33(uint16_t a1, int16_t a2, uint16_t a3, int16_t a4, int a5, int a6,
   v14 = a2;
   v15 = a3;
   v13 = a4;
-  if ( (_WORD)a1 == (_WORD)a3 )
+  if ( a1 == a3 )
   {
-    if ( *(_WORD *)(a6 + 2 * (int16_t)v13) < *(_WORD *)(a6 + 2 * (int16_t)v14) )
+    if ( *(_WORD *)(a6 + 2 * v13) < *(_WORD *)(a6 + 2 * v14) )
     {
       SwapWord_133111((int16_t *)&v16, (int16_t *)&v15);
       SwapWord_133111((int16_t *)&v14, (int16_t *)&v13);
     }
   }
-  else if ( *(_WORD *)(a6 + 2 * (int16_t)v15) < *(_WORD *)(a6 + 2 * (int16_t)v16) )
+  else if ( *(_WORD *)(a6 + 2 * v15) < *(_WORD *)(a6 + 2 * v16) )
   {
     SwapWord_133111((int16_t *)&v16, (int16_t *)&v15);
     SwapWord_133111((int16_t *)&v14, (int16_t *)&v13);
   }
-  v11 = *(int16_t *)(a7 + 2 * (int16_t)v14) - *(int16_t *)(a7 + 2 * (int16_t)v16);
-  dword_1BC374 = ((*(int16_t *)(a8 + 2 * (int16_t)v14) - *(int16_t *)(a8 + 2 * (int16_t)v16)) << 16) / v11;
-  dword_1BC380 = ((*(int16_t *)(2 * (int16_t)v14 + a9) - *(int16_t *)(a9 + 2 * (int16_t)v16)) << 16) / v11;
-  dword_1BC378 = ((*(int16_t *)(2 * (int16_t)v14 + a6) - *(int16_t *)(a6 + 2 * (int16_t)v16)) << 16) / v11;
-  if ( *(_WORD *)(a7 + 2 * (int16_t)v16) == a5 )
+  v11 = *(int16_t *)(a7 + 2 * v14) - *(int16_t *)(a7 + 2 * v16);
+  dword_1BC374 = ((*(int16_t *)(a8 + 2 * v14) - *(int16_t *)(a8 + 2 * v16)) << 16) / v11;
+  dword_1BC380 = ((*(int16_t *)(2 * v14 + a9) - *(int16_t *)(a9 + 2 * v16)) << 16) / v11;
+  dword_1BC378 = ((*(int16_t *)(2 * v14 + a6) - *(int16_t *)(a6 + 2 * v16)) << 16) / v11;
+  if ( *(_WORD *)(a7 + 2 * v16) == a5 )
   {
-    dword_1BC364 = *(int16_t *)(a8 + 2 * (int16_t)v16);
-    dword_1BC368 = *(int16_t *)(a9 + 2 * (int16_t)v16);
-    v9 = *(int16_t *)(a6 + 2 * (int16_t)v16);
+    dword_1BC364 = *(int16_t *)(a8 + 2 * v16);
+    dword_1BC368 = *(int16_t *)(a9 + 2 * v16);
+    v9 = *(int16_t *)(a6 + 2 * v16);
   }
   else
   {
-    dword_1BC364 = (dword_1BC374 * (a5 - *(int16_t *)(a7 + 2 * (int16_t)v16))
-                  + (*(int16_t *)(a8 + 2 * (int16_t)v16) << 16)) >> 16;
-    dword_1BC368 = (dword_1BC380 * (a5 - *(int16_t *)(a7 + 2 * (int16_t)v16))
-                  + (*(int16_t *)(a9 + 2 * (int16_t)v16) << 16)) >> 16;
-    v9 = ((a5 - *(int16_t *)(a7 + 2 * (int16_t)v16)) * dword_1BC378 + (*(int16_t *)(a6 + 2 * (int16_t)v16) << 16)) >> 16;
+    dword_1BC364 = (dword_1BC374 * (a5 - *(int16_t *)(a7 + 2 * v16))
+                  + (*(int16_t *)(a8 + 2 * v16) << 16)) >> 16;
+    dword_1BC368 = (dword_1BC380 * (a5 - *(int16_t *)(a7 + 2 * v16))
+                  + (*(int16_t *)(a9 + 2 * v16) << 16)) >> 16;
+    v9 = ((a5 - *(int16_t *)(a7 + 2 * v16)) * dword_1BC378 + (*(int16_t *)(a6 + 2 * v16) << 16)) >> 16;
   }
   dword_1BC370 = v9;
-  v12 = *(int16_t *)(a7 + 2 * (int16_t)v13) - *(int16_t *)(a7 + 2 * (int16_t)v15);
-  dword_1BC360 = ((*(int16_t *)(a8 + 2 * (int16_t)v13) - *(int16_t *)(a8 + 2 * (int16_t)v15)) << 16) / v12;
-  dword_1BC388 = ((*(int16_t *)(2 * (int16_t)v13 + a9) - *(int16_t *)(a9 + 2 * (int16_t)v15)) << 16) / v12;
-  dword_1BC36C = ((*(int16_t *)(2 * (int16_t)v13 + a6) - *(int16_t *)(a6 + 2 * (int16_t)v15)) << 16) / v12;
-  if ( *(_WORD *)(a7 + 2 * (int16_t)v15) == a5 )
+  v12 = *(int16_t *)(a7 + 2 * v13) - *(int16_t *)(a7 + 2 * v15);
+  dword_1BC360 = ((*(int16_t *)(a8 + 2 * v13) - *(int16_t *)(a8 + 2 * v15)) << 16) / v12;
+  dword_1BC388 = ((*(int16_t *)(2 * v13 + a9) - *(int16_t *)(a9 + 2 * v15)) << 16) / v12;
+  dword_1BC36C = ((*(int16_t *)(2 * v13 + a6) - *(int16_t *)(a6 + 2 * v15)) << 16) / v12;
+  if ( *(_WORD *)(a7 + 2 * v15) == a5 )
   {
-    dword_1BC37C = *(int16_t *)(a8 + 2 * (int16_t)v15);
-    dword_1BC35C = *(int16_t *)(a9 + 2 * (int16_t)v15);
-    result = *(int16_t *)(a6 + 2 * (int16_t)v15);
+    dword_1BC37C = *(int16_t *)(a8 + 2 * v15);
+    dword_1BC35C = *(int16_t *)(a9 + 2 * v15);
+    result = *(int16_t *)(a6 + 2 * v15);
   }
   else
   {
-    dword_1BC37C = (dword_1BC360 * (a5 - *(int16_t *)(a7 + 2 * (int16_t)v15))
-                  + (*(int16_t *)(a8 + 2 * (int16_t)v15) << 16)) >> 16;
-    dword_1BC35C = (dword_1BC388 * (a5 - *(int16_t *)(a7 + 2 * (int16_t)v15))
-                  + (*(int16_t *)(a9 + 2 * (int16_t)v15) << 16)) >> 16;
-    result = ((a5 - *(int16_t *)(a7 + 2 * (int16_t)v15)) * dword_1BC36C + (*(int16_t *)(a6 + 2 * (int16_t)v15) << 16)) >> 16;
+    dword_1BC37C = (dword_1BC360 * (a5 - *(int16_t *)(a7 + 2 * v15))
+                  + (*(int16_t *)(a8 + 2 * v15) << 16)) >> 16;
+    dword_1BC35C = (dword_1BC388 * (a5 - *(int16_t *)(a7 + 2 * v15))
+                  + (*(int16_t *)(a9 + 2 * v15) << 16)) >> 16;
+    result = ((a5 - *(int16_t *)(a7 + 2 * v15)) * dword_1BC36C + (*(int16_t *)(a6 + 2 * v15) << 16)) >> 16;
   }
   dword_1BC384 = result;
   return result;
@@ -1381,7 +1381,7 @@ int sub_1311D5( int a1, int a2, int a3, int a4, int a5, int a6)
           v18 = (v15 - v14) / (v28 - 1);
           v8 = (v16 - v19) / (v28 - 1);
         }
-        if ( v28 + (int16_t)v22 > (int16_t)dword_1BBA4E )
+        if ( v28 + v22 > (int16_t)dword_1BBA4E )
           v28 = dword_1BBA4E - v22;
         v29 = v28 - v30;
         if ( v29 > 0 )

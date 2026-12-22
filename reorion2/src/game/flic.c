@@ -588,11 +588,11 @@ int sub_12B0B7( int a1, int a2, int a3)
       v14 = v4 + v13;
       v9 = v4 + v8;
       sub_138CEE(v14, v12, v14 + v16, v12);
-      v6 = v9 % (int)sub_10000;
+      v6 = v9 % sub_10000;
       if ( v9 / 65536 != v7 )
       {
         v7 = v9 / 65536;
-        v6 = v9 % (int)sub_10000;
+        v6 = v9 % sub_10000;
         dword_1BB8A4(v7 + 5 * (dword_1BBA64 >> 16));
       }
       memcpy(v6 + videoPage_1BB910[0], 2 * v5 + a3, v16);
