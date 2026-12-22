@@ -2096,10 +2096,7 @@ char sub_DEE1B(char *a1, char *a2)
       }
       v66 = 3753 * *v2;
       if ( players_197F98[*v2].objective != 100 )
-        v2[251] += (v4 * (uint8_t)difficulty_199CB0
-                  + 4
-                  - (__CFSHL__((v4 * (uint8_t)difficulty_199CB0 + 4) >> 31, 3)
-                   + 8 * ((v4 * (uint8_t)difficulty_199CB0 + 4) >> 31))) >> 3;
+        v2[251] += (v4 * (uint8_t)difficulty_199CB0 + 4) / 8;
       v61 = v65 + v56 + v55 + v6 + v60 + v64;
       if ( v2[323] )
       {
@@ -2126,7 +2123,7 @@ char sub_DEE1B(char *a1, char *a2)
         if ( v2[342] )
           v10 = (v10 + 1) / 2;
         if ( v2[315] )
-          v10 = (v10 + 3 - (__CFSHL__((v10 + 3) >> 31, 2) + 4 * ((v10 + 3) >> 31))) >> 2;
+          v10 = (v10 + 3) / 4;
         }
         if ( v63 != -1 )
         {
@@ -3186,7 +3183,7 @@ void sub_E03F1(char *a1, char *a2)
   v18 = v21 + v22;
   if ( players_197F98[*a1].objective != 100 )
     v20 += (uint8_t)byte_DD4E6[(uint8_t)difficulty_199CB0];
-  v17 = (v20 * v18 + 2 - (__CFSHL__((v20 * v18 + 2) >> 31, 2) + 4 * ((v20 * v18 + 2) >> 31))) >> 2;
+  v17 = (v20 * v18 + 2) / 4;
   if ( v18 > 0 && (int8_t)players_197F98[(v4 - players_197F98)].traits[0] / 2 != 3 )
   {
     v6 = v17 * a1[7];
@@ -3255,7 +3252,7 @@ LABEL_26:
       if ( v10 != 5 )
         goto LABEL_46;
       v11 = g_orion150 ? v9 * (5 * *(int8_t *)Hook150_Eseg(0x23D0E5)) / 100   /* 1.50 0E0692: sub_1E175B */
-                       : (3 * v9 - (__CFSHL__((3 * v9) >> 31, 2) + 4 * ((3 * v9) >> 31))) >> 2;
+                       : 3 * v9 / 4;
     }
     v29 = v11;
   }

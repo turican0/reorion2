@@ -102,9 +102,7 @@ int sub_5EB72( int a1, int a2, int a3)
       }
       else
       {
-      v27 = ((int)(SWORD2(v12) / 2
-                 - (__CFSHL__((uint64_t)(SWORD2(v12) / 2) >> 32, 2)
-                  + 4 * ((uint64_t)(SWORD2(v12) / 2) >> 32))) >> 2)
+      v27 = (SWORD2(v12) / 2 / 4)
           / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 0);
       v31 = SWORD2(v12) / 2 / 2 / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 2);
       LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 15, 0x14u, 0);
@@ -129,7 +127,7 @@ int sub_5EB72( int a1, int a2, int a3)
     {
       v19 = shipSizes_18001E[v24 + 5].unknown8;
       if ( v19 > 100 )
-        v20 = ((v19 - 100 - (__CFSHL__((v19 - 100) >> 31, 2) + 4 * ((v19 - 100) >> 31))) >> 2) + 100;
+        v20 = ((v19 - 100) / 4) + 100;
       else
         v20 = v19 + (100 - v19) / 10;
       if ( v2 * v20 / 0x64 <= 1 )
@@ -186,7 +184,7 @@ int sub_5EED4( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 > 100 )
-    return ((a1 - 100 - (__CFSHL__((a1 - 100) >> 31, 2) + 4 * ((a1 - 100) >> 31))) >> 2) + 100;
+    return ((a1 - 100) / 4) + 100;
   else
     return a1 + (100 - a1) / 10;
 }
@@ -348,7 +346,7 @@ LABEL_43:
           LOWORD(v26) = v26 - ships_197F9C[v25].armorDamage;
         v37 = v26;
         if ( (int16_t)v26 > 100 )
-          v27 = (((int16_t)v26 - 100 - (__CFSHL__(((int16_t)v26 - 100) >> 31, 2) + 4 * (((int16_t)v26 - 100) >> 31))) >> 2)
+          v27 = (((int16_t)v26 - 100) / 4)
               + 100;
         else
           v27 = v26 + (100 - (int16_t)v26) / 10;

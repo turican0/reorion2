@@ -3295,13 +3295,9 @@ void sub_106053( int a1)
 
   if ( dword_1ACF08->unknown14
     && (v2 = (int16_t)dword_1ACF08->unknown14,
-        v2 <= (int)(dword_1ACF08->unknown12
-                  - (__CFSHL__((uint64_t)dword_1ACF08->unknown12 >> 32, 2)
-                   + 4 * ((uint64_t)dword_1ACF08->unknown12 >> 32))) >> 2) )
+        v2 <= dword_1ACF08->unknown12 / 4) )
   {
-    if ( v2 <= (int)(dword_1ACF08->unknown12
-                   - (__CFSHL__((uint64_t)dword_1ACF08->unknown12 >> 32, 3)
-                    + 8 * ((uint64_t)dword_1ACF08->unknown12 >> 32))) >> 3 )
+    if ( v2 <= dword_1ACF08->unknown12 / 8 )
       v7 = 2;
     else
       v7 = 1;

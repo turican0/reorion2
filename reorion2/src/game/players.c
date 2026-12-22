@@ -1407,7 +1407,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
       v10 = stars_19306C;
       stars_19306C[planets_1930D4[v8->homePlayerId].star].colonizePlayer = v23;
       v11 = 400 * ((int8_t)v8->traits[5] + 2);
-      v8->bc = (int)(v11 - (__CFSHL__(HIDWORD(v11), 2) + 4 * HIDWORD(v11))) >> 2;
+      v8->bc = v11 / 4;
       v12 = 113 * numStars_19999A + ((int)(intptr_t)v10);
       while ( v12 > (uint8_t*)stars_19306C )
       {

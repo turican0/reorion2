@@ -409,7 +409,7 @@ void sub_40C2A( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = &autoCombatUnits_192844[a1];
   if ( v5->shield == 7 )
-    v4 = (int16_t)(a2 - (__CFSHL__(a2 >> 15, 2) + 4 * (a2 >> 15))) >> 2;
+    v4 = a2 / 4;
   else
     v4 = a2 - shieldTypes_17F6A1[v5->shield].strength;
   if ( v4 < 0 )
@@ -1573,7 +1573,7 @@ LABEL_6:
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x3FEEC je epilog funkce */
     }
-    v8 = ((int16_t)v6 + 3 - (__CFSHL__(((int16_t)v6 + 3) >> 31, 2) + 4 * (((int16_t)v6 + 3) >> 31))) >> 2;
+    v8 = ((int16_t)v6 + 3) / 4;
   }
   v7 = v8;
   goto LABEL_6;
@@ -8314,7 +8314,7 @@ void sub_4BBD5( unsigned int a1, int a2)
                            + shipSizes_18001E[6].unknown6 * armorTypes_17F638[*(uint8_t *)(v5 + 51)].strength / 100;
       LOWORD(v5) = shipSizes_18001E[6].unknown2;
       if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-        v5 = (5 * shipSizes_18001E[6].unknown2 - (__CFSHL__((5 * shipSizes_18001E[6].unknown2) >> 31, 2) + 4 * ((5 * shipSizes_18001E[6].unknown2) >> 31))) >> 2;
+        v5 = 5 * shipSizes_18001E[6].unknown2 / 4;
       a2 = (int16_t)v5 / 2;
       v6 = numCombatUnits_1998C0;
       v7 = combatUnits_192864;
@@ -8334,7 +8334,7 @@ void sub_4BBD5( unsigned int a1, int a2)
                          + shipSizes_18001E[7].unknown6 * armorTypes_17F638[*(uint8_t *)(v8 + 51)].strength / 100;
     LOWORD(v8) = shipSizes_18001E[7].unknown2;
     if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-      v8 = (5 * shipSizes_18001E[7].unknown2 - (__CFSHL__((5 * shipSizes_18001E[7].unknown2) >> 31, 2) + 4 * ((5 * shipSizes_18001E[7].unknown2) >> 31))) >> 2;
+      v8 = 5 * shipSizes_18001E[7].unknown2 / 4;
     a2 = (int16_t)v8 / 2;
     v9 = numCombatUnits_1998C0;
     v10 = combatUnits_192864;
@@ -8353,7 +8353,7 @@ void sub_4BBD5( unsigned int a1, int a2)
                           + shipSizes_18001E[8].unknown6 * armorTypes_17F638[*(uint8_t *)(v11 + 51)].strength / 100;
     LOWORD(v11) = shipSizes_18001E[8].unknown2;
     if ( players_197F98[combatDefender_19988E].techs[89] == 3 )
-      v11 = (5 * shipSizes_18001E[8].unknown2 - (__CFSHL__((5 * shipSizes_18001E[8].unknown2) >> 31, 2) + 4 * ((5 * shipSizes_18001E[8].unknown2) >> 31))) >> 2;
+      v11 = 5 * shipSizes_18001E[8].unknown2 / 4;
     a2 = (int16_t)v11 / 2;
     v12 = numCombatUnits_1998C0;
     v13 = combatUnits_192864;
@@ -8513,7 +8513,7 @@ LABEL_40:
         v76 = (int)Hook150_1EA2DF((int16_t)a2, 1) / CalcWeaponDamage_6EE8E(combatDefender_19988E, *(_WORD *)(v33 + 82), 1, 16, 0, *(_WORD *)(v33 + 86));
       }
       else
-        v76 = ((int)(a2 - (__CFSHL__((uint64_t)a2 >> 32, 2) + 4 * ((uint64_t)a2 >> 32))) >> 2)
+        v76 = (a2 / 4)
             / CalcWeaponDamage_6EE8E(combatDefender_19988E, *(_WORD *)(v33 + 82), 1, 15, 0, 0);
       if ( v76 < 1 )
         v76 = 1;
@@ -8556,7 +8556,7 @@ LABEL_40:
         v77 = (int)Hook150_1EA2DF((int16_t)a2, 2) / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v43->unknown0, 1, 16, 0, (uint16_t)v43->unknown4);
       }
       else
-        v77 = ((int)(a2 - (__CFSHL__((uint64_t)a2 >> 32, 2) + 4 * ((uint64_t)a2 >> 32))) >> 2)
+        v77 = (a2 / 4)
             / CalcWeaponDamage_6EE8E(combatDefender_19988E, (uint16_t)v43->unknown0, 1, 15, 0, 4);
       if ( v77 < 1 )
         v77 = 1;

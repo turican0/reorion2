@@ -202,11 +202,11 @@ int sub_CF40D( int a1)
       if ( v15->surplusBc < 1024 )
       {
         v16 = dword_1A745C[3 * a1] * ISqrt_134C92(v15->surplusBc);
-        dword_1A745C[3 * a1] = (int)(v16 - (__CFSHL__(HIDWORD(v16), 5) + 32 * HIDWORD(v16))) >> 5;
+        dword_1A745C[3 * a1] = v16 / 32;
         if ( !(uint16_t)sub_D1006(a1) )
         {
           v17 = ISqrt_134C92(dword_1A745C[3 * a1]);
-          dword_1A745C[3 * a1] = (v17 - (__CFSHL__(v17 >> 31, 4) + 16 * (v17 >> 31))) >> 4;
+          dword_1A745C[3 * a1] = v17 / 16;
         }
       }
     }
@@ -571,9 +571,7 @@ int sub_D0036(char *a1, int a2)
   v43 = v4 == 1;
   v37 = v4 == 3;
   if ( v3->bc >= 1500 )
-    v6 = ISqrt_134C92((int)(v3->surplusBc
-                        - (__CFSHL__((uint64_t)v3->surplusBc >> 32, 6)
-                         + ((uint64_t)v3->surplusBc >> 32 << 6))) >> 6);
+    v6 = ISqrt_134C92(v3->surplusBc / 64);
   else
     v6 = 0;
   v45 = v6;
@@ -1126,7 +1124,7 @@ void sub_D0D2F(int16_t *a1)
   LOWORD(v2) = *(_WORD *)((uint8_t*)v3 + 180);
   v4 = 3 * v3->bc;
   v24 = v2;
-  v5 = (v4 - (__CFSHL__(v4 >> 31, 2) + 4 * (v4 >> 31))) >> 2;
+  v5 = v4 / 4;
   v6 = v5;
   if ( v5 <= 1500 )
   {

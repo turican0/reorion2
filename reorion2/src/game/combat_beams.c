@@ -537,9 +537,7 @@ int sub_A8197(int a1, int a2, int a3, int a4, int a16, int a17, int a18, int a19
               LOWORD(v37) = 30;
             v25 = (int16_t)v37;
             v38 = (int16_t)v37 / 2;
-            v39 = (int)((int16_t)v37
-                      - (__CFSHL__((uint64_t)(int16_t)v37 >> 32, 2)
-                       + 4 * ((uint64_t)(int16_t)v37 >> 32))) >> 2;
+            v39 = (int16_t)v37 / 4;
             if ( g_orion150 )   /* 1.50 0A8581: sub_1E2BA1 - inc eax */
               ++v39;
             v40 = v38 + Random_1247A0(v39);
@@ -560,9 +558,7 @@ LABEL_39:
             if ( (uint8_t)byte_182477[0] / 2 <= v44 )
               LOWORD(v44) = (uint8_t)byte_182477[0] / 2;
             v38 = (int16_t)v44 / 2;
-            v25 = ((int)((int16_t)v44
-                       - (__CFSHL__((uint64_t)(int16_t)v44 >> 32, 2)
-                        + 4 * ((uint64_t)(int16_t)v44 >> 32))) >> 2)
+            v25 = ((int16_t)v44 / 4)
                 + 1;
             v45 = v38 + Random_1247A0(v25);
             v46 = v45 * (Random_1247A0(2u) - 1);
@@ -2523,9 +2519,9 @@ LABEL_28:
         {
           for ( j = 0; j != 48; v31[j] = v26 )
           {
-            v31[j + 4] = (v31[j + 4] - (__CFSHL__((int)v31[j + 4] >> 31, 2) + 4 * ((int)v31[j + 4] >> 31))) >> 2;
-            v31[j + 2] = (v31[j + 2] - (__CFSHL__((int)v31[j + 2] >> 31, 2) + 4 * ((int)v31[j + 2] >> 31))) >> 2;
-            v26 = (v31[j + 3] - (__CFSHL__((int)v31[j + 3] >> 31, 2) + 4 * ((int)v31[j + 3] >> 31))) >> 2;
+            v31[j + 4] = (int)v31[j + 4] / 4;
+            v31[j + 2] = (int)v31[j + 2] / 4;
+            v26 = (int)v31[j + 3] / 4;
             j += 3;
           }
           v27 = 0;
@@ -5300,7 +5296,7 @@ LABEL_54:
         default:
           break;
       }
-      v35 = (SWORD2(v67) - 1 - (__CFSHL__((SWORD2(v67) - 1) >> 31, 2) + 4 * ((SWORD2(v67) - 1) >> 31))) >> 2;
+      v35 = (SWORD2(v67) - 1) / 4;
       if ( v35 <= 0 )
         v35 = 0;
       switch ( v35 )

@@ -589,9 +589,9 @@ int sub_12B0B7( int a1, int a2, int a3)
       v9 = v4 + v8;
       sub_138CEE(v14, v12, v14 + v16, v12);
       v6 = v9 % (int)sub_10000;
-      if ( (v9 - (__CFSHL__(v9 >> 31, 16) + (v9 >> 31 << 16))) >> 16 != v7 )
+      if ( v9 / 65536 != v7 )
       {
-        v7 = (v9 - (__CFSHL__(v9 >> 31, 16) + (v9 >> 31 << 16))) >> 16;
+        v7 = v9 / 65536;
         v6 = v9 % (int)sub_10000;
         dword_1BB8A4(v7 + 5 * (dword_1BBA64 >> 16));
       }

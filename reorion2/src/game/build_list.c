@@ -1993,15 +1993,15 @@ void QueueShipRefit_B2190()
     v5 = shipSizes_18001E[v4[v1].design.size].unknown0;
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
-             (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
+             v5 / 4,
              (int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
              v8);
-    else if ( (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2 >= 2
+    else if ( v5 / 4 >= 2
                                                                          * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
       v7 = shipSizes_18001E[ships_197F9C[v1].design.size].unknown0;
-      v6 = (int)(v7 - (__CFSHL__(HIDWORD(v7), 2) + 4 * HIDWORD(v7))) >> 2;
+      v6 = v7 / 4;
     }
     else
     {

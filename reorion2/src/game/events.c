@@ -1332,7 +1332,7 @@ void StartRandomEvent_2230A( int a1)
         v6 = 3;
         goto LABEL_14;
       case 2:
-        v4 = (3 * v3 - (__CFSHL__((3 * v3) >> 31, 2) + 4 * ((3 * v3) >> 31))) >> 2;
+        v4 = 3 * v3 / 4;
         goto LABEL_18;
       case 3:
         v5 = 4 * v3;
@@ -2267,7 +2267,7 @@ void sub_23563()
         }
       }
       v11 = v0 * ((int16_t)(word_19ACB7 + 1) + 1);
-      if ( v9 >= (int)(v11 - (__CFSHL__(HIDWORD(v11), 2) + 4 * HIDWORD(v11))) >> 2
+      if ( v9 >= v11 / 4
         || word_19ACB7 == 2 && v9 >= v0 - 2 && v9 < v0 && !word_19A0E2 )
       {
         byte_19ACB3 = 6;

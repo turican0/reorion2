@@ -152,7 +152,6 @@ char GetAntaranMessage_14D7C( int a1)
 void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
 {
   int64_t v5; // rax
-  _BOOL1 v6; // cf
   int v7; // ecx
   int v8; // ebx
   int v9; // eax
@@ -185,19 +184,10 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
   sub_132646(a1, optMusic_199BEF, a2);
   word_19A01E = (640 - sub_1327A3()) / 2;
   v5 = 480 - sub_132762();
-  if ( (0x100000 & a2) != 0 ) // FIX: was (0x100000 & a2) -- same
-                              // decompiler address-of-label artifact as in
-                              // sub_14BC40; this checks flag bit 0x100000 in a2,
-                              // not a real pointer.
-  {
-    v6 = __CFSHL__(HIDWORD(v5), 2);
-    HIDWORD(v5) *= 4;
-    LODWORD(v5) = (int)(v5 - (v6 + HIDWORD(v5))) >> 2;
-  }
+  if ( (a2 & 0x100000) != 0 )
+    LODWORD(v5) = (int)v5 / 4;
   else
-  {
     LODWORD(v5) = (int)v5 / 2;
-  }
   word_19A01C = v5;
   if ( a3 == 1 )
   {

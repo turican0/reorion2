@@ -6779,9 +6779,7 @@ int sub_DB6D2(int a1, int a2)
       v6 = *(int16_t *)(v5 + 1514);
       v7 = ISqrt_134C92(*(_DWORD *)(v5 + 50));
       v23 = v6 + ISqrt_134C92(v7);
-      *(_DWORD *)&v22[v4 + 864] = ((int)(*(int16_t *)((uint8_t*)players_197F98 + v3 + 1512)
-                                       - (__CFSHL__((uint64_t)*(int16_t *)((uint8_t*)players_197F98 + v3 + 1512) >> 32, 2)
-                                        + 4 * ((uint64_t)*(int16_t *)((uint8_t*)players_197F98 + v3 + 1512) >> 32))) >> 2)
+      *(_DWORD *)&v22[v4 + 864] = (*(int16_t *)((uint8_t*)players_197F98 + v3 + 1512) / 4)
                                 + v23
                                 + 4 * *(int16_t *)((uint8_t*)players_197F98 + v3 + 1548);
     }

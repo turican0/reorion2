@@ -1433,7 +1433,7 @@ int sub_ED61D(char *a1)
   if ( players_197F98[*a1].traits[30] )
     v2 = v1 / 2;
   else
-    v2 = (v1 - (__CFSHL__(v1 >> 31, 2) + 4 * (v1 >> 31))) >> 2;
+    v2 = v1 / 4;
   v3 = v2;
   if ( !v2 )
     return 1;
@@ -1919,9 +1919,7 @@ LABEL_6:
 int GetShipScrapValue_EDDD8(type_ship *a1)
 {
   if ( IsShipScrappable_EDD73(((int)(intptr_t)a1)) )
-    return (int)((int16_t)a1->design.cost
-               - (__CFSHL__((uint64_t)(int16_t)a1->design.cost >> 32, 2)
-                + 4 * ((uint64_t)(int16_t)a1->design.cost >> 32))) >> 2;
+    return (int16_t)a1->design.cost / 4;
   else
     return 0;
 }
@@ -1988,9 +1986,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
     if ( v6 )
     {
       if ( IsShipScrappable_EDD73(v6) )
-        v9 = (int)(*(int16_t *)(v6 + 94)
-                 - (__CFSHL__((uint64_t)*(int16_t *)(v6 + 94) >> 32, 2)
-                  + 4 * ((uint64_t)*(int16_t *)(v6 + 94) >> 32))) >> 2;
+        v9 = *(int16_t *)(v6 + 94) / 4;
       else
         v9 = 0;
       v10 = v15;

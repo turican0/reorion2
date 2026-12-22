@@ -1315,7 +1315,7 @@ void sub_10BA3D(int a1, int a2)
       while ( v20 > (uint8_t)byte_183F7E[v21] )
         ++v21;
       *(_DWORD *)(v2 + 50) = (char *)&unk_1AD494 + 15 * v21;
-      v8 = (uint8_t)byte_183F64[(int16_t)(v20 - (__CFSHL__(v20 >> 15, 3) + 8 * (v20 >> 15))) >> 3];
+      v8 = (uint8_t)byte_183F64[v20 / 8];
       *(_DWORD *)(v2 + 4) = ((int)(intptr_t)v7);
       *(_WORD *)v2 = v25;
       *(_WORD *)(v2 + 2) = v18;

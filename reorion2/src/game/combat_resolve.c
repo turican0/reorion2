@@ -2567,7 +2567,7 @@ void sub_E9927_131(type_star *a1)
             a1->special = v32 + 90;
             a1->artifactsGaveApp = 1;
             v18 = Random_1247A0(4u);
-            v19 = ((v18 - (__CFSHL__(v18 >> 31, 2) + 4 * (v18 >> 31))) >> 2) + 1;
+            v19 = (v18 / 4) + 1;
             /* wave 184: E9C0B - the original leaves bytes 1, 5..17 of the message as stack
                garbage; zeroed here so no host pointer reaches the queue / the save */
             memset(v23, 0, sizeof(v23));

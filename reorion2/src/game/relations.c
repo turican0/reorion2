@@ -881,9 +881,7 @@ char sub_4F0DC(int a1, int a2)
           ++players_197F98[v2].unknown1823[a2];
         if ( (int)Random_1247A0(0x64u) <= v10 / 2 )
           ++players_197F98[v2].unknown1823[a2];
-        if ( (int)Random_1247A0(0x64u) <= (int)(v10
-                                           - (__CFSHL__((uint64_t)v10 >> 32, 2)
-                                            + 4 * ((uint64_t)v10 >> 32))) >> 2 )
+        if ( (int)Random_1247A0(0x64u) <= v10 / 4 )
           ++players_197F98[v2].unknown1823[a2];
         v12 = (_BYTE *)(3753 * v2 + (uint8_t*)players_197F98 + a2);
         v13 = 0;
@@ -3631,7 +3629,7 @@ void sub_539D9( int a1, int a2, int a3, int a4, _WORD *a5, _WORD *a6)
       v15 = v14 - players_197F98[a2].playerRelations[a4] / 2;
       v16 = sub_51DCE(a2, a4);
       v11 = (int16_t)v15
-          - ((int)(v16 - (__CFSHL__((uint64_t)v16 >> 32, 2) + 4 * ((uint64_t)v16 >> 32))) >> 2);
+          - (v16 / 4);
       if ( players_197F98[a4].objective != 100 )
         LOWORD(v11) = v11 - 25;
       break;

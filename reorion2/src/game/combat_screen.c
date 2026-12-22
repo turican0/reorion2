@@ -452,13 +452,13 @@ LABEL_6:
     GetCombatUnitPicture_32B26(a3, 0, 0, 0);
     CreateBlankPicture_12D8F5(98, 98, dword_192824);
     v19 = combatUnits_192864[a3].unknown35 - 1;
-    v20 = (int)(v19 - (__CFSHL__(HIDWORD(v19), 2) + 4 * HIDWORD(v19))) >> 2;
+    v20 = v19 / 4;
     if ( v20 <= 0 )
       v20 = 0;
     if ( v20 == 1 )
       goto LABEL_45;
     v21 = combatUnits_192864[a3].unknown35 - 1;
-    v22 = (int)(v21 - (__CFSHL__(HIDWORD(v21), 2) + 4 * HIDWORD(v21))) >> 2;
+    v22 = v21 / 4;
     if ( v22 <= 0 )
       v22 = 0;
     if ( v22 == 2 )
@@ -502,9 +502,7 @@ LABEL_45:
                   (_WORD *)dword_19283C,
                   (int *)dword_18F4C0[4 * ((int16_t)v56 % 4)
                                     + (4
-                                     - ((int)((int16_t)v56
-                                            - (__CFSHL__((uint64_t)(int16_t)v56 >> 32, 2)
-                                             + 4 * ((uint64_t)(int16_t)v56 >> 32))) >> 2)
+                                     - ((int16_t)v56 / 4)
                                      + v27)
                                     % 4],
                   1);
@@ -541,9 +539,7 @@ LABEL_45:
                   (_WORD *)dword_19283C,
                   (int *)dword_18F4C0[4 * ((int16_t)v56 % 4)
                                     + (4
-                                     - ((int)((int16_t)v56
-                                            - (__CFSHL__((uint64_t)(int16_t)v56 >> 32, 2)
-                                             + 4 * ((uint64_t)(int16_t)v56 >> 32))) >> 2)
+                                     - ((int16_t)v56 / 4)
                                      + v26)
                                     % 4],
                   1);
@@ -582,9 +578,7 @@ LABEL_45:
               (_WORD *)dword_19283C,
               (int *)dword_18F4C0[4 * ((int16_t)v56 % 4)
                                 + (4
-                                 - ((int)((int16_t)v56
-                                        - (__CFSHL__((uint64_t)(int16_t)v56 >> 32, 2)
-                                         + 4 * ((uint64_t)(int16_t)v56 >> 32))) >> 2)
+                                 - ((int16_t)v56 / 4)
                                  + v28)
                                 % 4],
               1);
@@ -629,9 +623,7 @@ LABEL_45:
               (_WORD *)dword_19283C,
               (int *)dword_18F4C0[4 * ((int16_t)v56 % 4)
                                 + (4
-                                 - ((int)((int16_t)v56
-                                        - (__CFSHL__((uint64_t)(int16_t)v56 >> 32, 2)
-                                         + 4 * ((uint64_t)(int16_t)v56 >> 32))) >> 2)
+                                 - ((int16_t)v56 / 4)
                                  + v29)
                                 % 4],
               1);
@@ -682,9 +674,7 @@ LABEL_45:
               (_WORD *)dword_19283C,
               (int *)dword_18F4C0[4 * ((int16_t)v56 % 4)
                                 + (4
-                                 - ((int)((int16_t)v56
-                                        - (__CFSHL__((uint64_t)(int16_t)v56 >> 32, 2)
-                                         + 4 * ((uint64_t)(int16_t)v56 >> 32))) >> 2)
+                                 - ((int16_t)v56 / 4)
                                  + v30)
                                 % 4],
               1);
@@ -713,13 +703,13 @@ LABEL_45:
       sub_12EFBD(0, 0, (_WORD *)dword_192824, (int *)dword_18F4B0[combatUnits_192864[v49].unknown35 % 4], 0);
       GetCombatUnitPicture_32B26(a3, 1, 0, 0);
       v31 = combatUnits_192864[v49].unknown35 - 1;
-      v32 = (int)(v31 - (__CFSHL__(HIDWORD(v31), 2) + 4 * HIDWORD(v31))) >> 2;
+      v32 = v31 / 4;
       if ( v32 <= 0 )
         v32 = 0;
       if ( v32 == 1 )
         goto LABEL_134;
       v33 = combatUnits_192864[a3].unknown35 - 1;
-      v34 = (int)(v33 - (__CFSHL__(HIDWORD(v33), 2) + 4 * HIDWORD(v33))) >> 2;
+      v34 = v33 / 4;
       if ( v34 <= 0 )
         v34 = 0;
       if ( v34 == 2 )
@@ -2021,7 +2011,7 @@ void DrawCombatUnit_30062(int a1, int a2, int a3, int a4)
       }
       sub_137D86(v40, (int)v39, v38, 32);
     }
-    v41 = (SHIWORD(a22) - 1 - (__CFSHL__((SHIWORD(a22) - 1) >> 31, 2) + 4 * ((SHIWORD(a22) - 1) >> 31))) >> 2;
+    v41 = (SHIWORD(a22) - 1) / 4;
     if ( v41 <= 0 )
       v41 = 0;
     switch ( v41 )
@@ -3435,7 +3425,7 @@ void DrawShieldArcLabels_32243()
         v23 = (int16_t)v49[v1];
         v24 = 23 * v23;
         v64 = 23 * v23 / 25;
-        v25 = (int)(v4 - (__CFSHL__((uint64_t)v4 >> 32, 2) + 4 * ((uint64_t)v4 >> 32))) >> 2;
+        v25 = v4 / 4;
         v23 *= 19;
         v26 = v25 % 4;
         v58[v26 + 4] = v64;
@@ -3501,7 +3491,7 @@ LABEL_7:
         v38 = (int16_t)v49[v1];
         v39 = 19 * v38;
         v64 = 19 * v38 / 50;
-        v40 = (int)(v4 - (__CFSHL__((uint64_t)v4 >> 32, 2) + 4 * ((uint64_t)v4 >> 32))) >> 2;
+        v40 = v4 / 4;
         v38 *= 23;
         v41 = v40 % 4;
         v58[v41 + 4] = v64;
@@ -3863,7 +3853,7 @@ int GetCombatUnitPicture_32B26( int a1, int a2, int a3, int a4)
     }
     sub_137D86(v17, (int)v16, v15, 32);
   }
-  result = ((int16_t)v26 - 1 - (__CFSHL__(((int16_t)v26 - 1) >> 31, 2) + 4 * (((int16_t)v26 - 1) >> 31))) >> 2;
+  result = ((int16_t)v26 - 1) / 4;
   if ( result <= 0 )
     result = 0;
   switch ( result )
@@ -3967,9 +3957,7 @@ void sub_32D94( int a1)
     v4 = 31;
   v40 = v4;
   v49 = (int16_t)v4 / 3;
-  v41 = ((int)((int16_t)v4
-             - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-              + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2)
+  v41 = ((int16_t)v4 / 4)
       + 1;
   v26 = a1;
   CenterCombatView_49D09(combatUnits_192864[v26].unknown33, combatUnits_192864[v26].unknown34);
@@ -4509,7 +4497,7 @@ int sub_33DC3(int16_t *a1, int a2, int a3, int a4)
   FlicSetFrame_12B753(dword_192820, a2 % 16);
   v11 = dword_192820 + *(_DWORD *)(dword_192820 + 12 + 4 * *(int16_t *)(dword_192820 + 4));
   v12 = (char *)a1 + *(_DWORD *)&a1[2 * a1[2] + 6];
-  v13 = (int)(a2 - (__CFSHL__((uint64_t)a2 >> 32, 2) + 4 * ((uint64_t)a2 >> 32))) >> 2;
+  v13 = a2 / 4;
   result = a2 / 3;
   v7 = a2 % 3;
   switch ( a3 )
@@ -4897,7 +4885,7 @@ char sub_34454_131( int a1, _WORD *a2, _WORD *a3)
       *a2 = -16;
       *a3 = -16;
     }
-    v3 = (v5 - 1 - (__CFSHL__((v5 - 1) >> 31, 2) + 4 * ((v5 - 1) >> 31))) >> 2;
+    v3 = (v5 - 1) / 4;
     if ( v3 <= 0 )
       v3 = 0;
     switch ( v3 )

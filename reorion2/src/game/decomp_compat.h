@@ -466,11 +466,11 @@ static __inline int abs16(short v) { return v < 0 ? -(int)v : (int)v; }
 #define __PAIR32__(high, low) \
     (((unsigned int)(unsigned short)(uintptr_t)(high) << 16) | (unsigned short)(uintptr_t)(low))
 
-/* ---- flagova pseudo-makra (presna hodnota neni pro preklad podstatna) ---- */
-#define __CFSHL__(x,y) 0
-#define __CFADD__(x,y) 0
-#define __OFSUB__(x,y) 0
-#define __CFSHR__(x,y) 0
+/* ---- CPU flags of 32-bit shifts and subtractions and of 8-bit additions ---- */
+#define __CFSHL__(x,y) ((int)(((uint32_t)(x) >> (32 - (y))) & 1))
+#define __CFSHR__(x,y) ((int)(((uint32_t)(x) >> ((y) - 1)) & 1))
+#define __CFADD__(x,y) ((uint8_t)(x) + (uint8_t)(y) > 0xFF)
+#define __OFSUB__(x,y) ((int)((((uint32_t)(x) ^ (uint32_t)(y)) & ((uint32_t)(x) ^ ((uint32_t)(x) - (uint32_t)(y)))) >> 31))
 
 /* pseudo-pole reprezentujici obsah zasobniku pri primem/absolutnim
    pristupu (STACK[n]) - jen pro syntakticky preklad. */

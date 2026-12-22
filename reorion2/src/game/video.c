@@ -63,9 +63,7 @@ int16_t SetVideoMode_1248AB( int a1)
   PortDebug_Checkpoint("1248AB.fb_ptr_as_int", videoPage_1BB910[0]); // musi byt != 0
   PortDebug_Checkpoint("1248AB.before_12542A", 0);
   word_1BBA62 = sub_12542A();
-  LOWORD(dword_1BBA4A) = (int)word_1BBA62 /* wave 179: asm 0x124A13 sar of dword unk_1B3A60 */ >= (2 * dword_18453C
-                                                 - (__CFSHL__((2 * dword_18453C) >> 31, 10)
-                                                  + ((2 * dword_18453C) >> 31 << 10))) >> 10;
+  LOWORD(dword_1BBA4A) = (int)word_1BBA62 /* wave 179: asm 0x124A13 sar of dword unk_1B3A60 */ >= 2 * dword_18453C / 1024;
   word_1BBA56 = sub_1254C0();
   word_1BBA5C = 64 / (uint16_t)word_1BBA56;
   drawPage_1BB904 = offPage_1BB90C;
@@ -204,7 +202,7 @@ void *CopyOffToBack_124DEC()
   return MemCopyKb_138CE0(
            (void *)backPage_1BB8FC,
            (void *)offPage_1BB90C,
-           (dword_18453C - (__CFSHL__(dword_18453C >> 31, 10) + (dword_18453C >> 31 << 10))) >> 10);
+           dword_18453C / 1024);
 }
 
 
@@ -217,7 +215,7 @@ void *CopyBackToOff_124E36()
   return MemCopyKb_138CE0(
            (void *)offPage_1BB90C,
            (void *)backPage_1BB8FC,
-           (dword_18453C - (__CFSHL__(dword_18453C >> 31, 10) + (dword_18453C >> 31 << 10))) >> 10);
+           dword_18453C / 1024);
 }
 
 
@@ -647,7 +645,7 @@ int sub_125D4F()
   int destBase = offPage_1BB90C; // [ebp-4] in the original
 
   v7 = backPage_1BB8FC;
-  v5 = (HIDWORD(qword_184530) - (__CFSHL__(SHIDWORD(qword_184530) >> 31, 2) + 4 * (SHIDWORD(qword_184530) >> 31))) >> 2;
+  v5 = SHIDWORD(qword_184530) / 4;
   v3 = 0;
   for ( i = 0; ; ++i )
   {
@@ -887,18 +885,14 @@ int sub_126224( int a1, int a2, int a3, int a4)
     v14 = (int16_t)screenHeight_184538 - 1;
   v19 = v18 >> 2;
   v17 = v16 >> 2;
-  v7 = ((HIDWORD(qword_184530)
-       - (__CFSHL__(HIDWORD(qword_184530) >> 31, 2)
-        + 4 * (HIDWORD(qword_184530) >> 31))) >> 2)
+  v7 = (SHIDWORD(qword_184530) / 4)
      - ((int16_t)v17
       - (int16_t)v19
       + 1);
   v8 = (int16_t)v19
-     + ((HIDWORD(qword_184530) * v15
-       - (__CFSHL__((HIDWORD(qword_184530) * v15) >> 31, 2)
-        + 4 * ((HIDWORD(qword_184530) * v15) >> 31))) >> 2);
+     + (SHIDWORD(qword_184530) * v15 / 4);
   v12 = v8 % 0x4000;
-  v6 = (v8 - (__CFSHL__(v8 >> 31, 14) + (v8 >> 31 << 14))) >> 14;
+  v6 = v8 / 16384;
   dword_1BB8A4(v6 + v10);
   for ( i = v15; ; ++i )
   {

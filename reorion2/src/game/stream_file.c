@@ -1131,7 +1131,7 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   v27 = a16 - a17;
   if ( !a13 )
   {
-    v28 = (int16_t)v28 + ((3 * v27 - (__CFSHL__((3 * v27) >> 31, 2) + 4 * ((3 * v27) >> 31))) >> 2);
+    v28 = (int16_t)v28 + (3 * v27 / 4);
     v27 = 0;
   }
   return sub_13BEC4(a1, a2, a3, a4, v28, v27, a7, a8, a5, a5 + a6 - 1, a13, a14, a9, a12);
@@ -1347,7 +1347,7 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   v23 = a16 - a17;
   if ( !a13 )
   {
-    v24 = (int16_t)v24 + ((3 * v23 - (__CFSHL__((3 * v23) >> 31, 2) + 4 * ((3 * v23) >> 31))) >> 2);
+    v24 = (int16_t)v24 + (3 * v23 / 4);
     v23 = 0;
   }
   return sub_13BEC4(a1, a2, a3, a4, v24, v23, a7, a8, a5, a6 + a5 - 1, a13, a14, a9, a12);

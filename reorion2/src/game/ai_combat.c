@@ -580,8 +580,8 @@ int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
     v21 = v17 / 2;
     if ( v27 == 7 )
     {
-      v18 = (v20 - (__CFSHL__(v20 >> 31, 2) + 4 * (v20 >> 31))) >> 2;
-      v19 = (v21 - (__CFSHL__(v21 >> 31, 2) + 4 * (v21 >> 31))) >> 2;
+      v18 = v20 / 4;
+      v19 = v21 / 4;
     }
     else
     {
@@ -1099,7 +1099,7 @@ LABEL_22:
     if ( g_orion150 )   /* 1.50 02A0CC, 02A0D1: sub_1E12AC */
       v6 = (uint16_t)v6 * *Hook150_Eseg(0x23D0F2) / 100;
     else
-    LOWORD(v6) = (int16_t)(v6 - (__CFSHL__((int16_t)v6 >> 15, 2) + 4 * ((int16_t)v6 >> 15))) >> 2;
+    LOWORD(v6) = (int16_t)v6 / 4;
   }
   v12 = v11 * v6;
   if ( weaponTypes_17F803[combatMissiles_192B14[a2].unknown0].type != 4 )
@@ -1219,9 +1219,7 @@ int sub_2A239( int a1, int a2, int a3)
       {
         v10 = sub_32A20(a1, v16);
         v11 = 2 * (int16_t)AngleToQuadrant_39DE0(v10) + ((int)(intptr_t)combatUnits_192864) + 313 * v9;
-        if ( v17 >= (int)(*(int16_t *)(v11 + 41)
-                        - (__CFSHL__((uint64_t)*(int16_t *)(v11 + 41) >> 32, 2)
-                         + 4 * ((uint64_t)*(int16_t *)(v11 + 41) >> 32))) >> 2 )
+        if ( v17 >= *(int16_t *)(v11 + 41) / 4 )
         {
           if ( v17 < *(int16_t *)(v11 + 41) )
           {
@@ -2038,7 +2036,7 @@ LABEL_60:
             if ( (_WORD)v42 == 100 )
             {
               v23 = weaponTypes_17F803[(int16_t)sub_2B191(v22, v11)].unknown22;
-              v24 = (int)(v23 - (__CFSHL__(HIDWORD(v23), 2) + 4 * HIDWORD(v23))) >> 2;
+              v24 = v23 / 4;
               v25 = *(v28a + v22);
             }
             else

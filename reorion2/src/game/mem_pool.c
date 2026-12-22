@@ -480,7 +480,7 @@ int GetDosSpaceFree_111090()
     v1[3] = v5;
     int386(49, v1, v2);
   }
-  return (i - 1 - (__CFSHL__((i - 1) >> 31, 6) + ((i - 1) >> 31 << 6))) >> 6;
+  return (i - 1) / 64;
 }
 
 

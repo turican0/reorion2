@@ -951,7 +951,7 @@ int sub_39985( int a1,
       if ( g_orion150 )   /* 1.50 0399E2, 0399E7: sub_1E1295 - byte 23D0F3 % instead of a quarter */
         v11 = *a2 * *Hook150_Eseg(0x23D0F3) / 100;
       else
-      v11 = (int)(*a2 - (__CFSHL__((uint64_t)*a2 >> 32, 2) + 4 * ((uint64_t)*a2 >> 32))) >> 2;
+      v11 = *a2 / 4;
       if ( v11 <= 1 )
         LOWORD(v11) = 1;
       *a2 -= v11;
@@ -963,7 +963,7 @@ int sub_39985( int a1,
       if ( g_orion150 )   /* 1.50 039A25, 039A2A: sub_1E12AC */
         *a2 = (int16_t)((uint16_t)*a2 * *Hook150_Eseg(0x23D0F2) / 100);
       else
-      *a2 = (int16_t)(*a2 - (__CFSHL__(*a2 >> 15, 2) + 4 * (*a2 >> 15))) >> 2;
+      *a2 = *a2 / 4;
     }
     v12 = 313 * a1 + ((int)(intptr_t)combatUnits_192864);
     LOWORD(v12) = combatUnits_192864[a1].unknown41[(int16_t)v26];
@@ -1030,7 +1030,7 @@ int sub_39985( int a1,
     {
       v17 = 313 * a1;
       if ( combatUnits_192864[a1].unknown32 > 9u )
-        *a2 = (int16_t)(*a2 - (__CFSHL__(*a2 >> 15, 2) + 4 * (*a2 >> 15))) >> 2;
+        *a2 = *a2 / 4;
     }
     if ( *a2 > 0 )
     {
@@ -1507,14 +1507,14 @@ LABEL_8:
         }
         goto LABEL_47;
       }
-      v10 = (int16_t)(*a1 - (__CFSHL__(*a1 >> 15, 2) + 4 * (*a1 >> 15))) >> 2;
+      v10 = *a1 / 4;
     }
     *a1 = v10;
     goto LABEL_8;
   }
   if ( !g_orion150 && CombatUnitHasWorkingSystem_4B0D3(0, 7) )   /* 1.50 03A413: jz loc_3A517 skips it, sub_1E1F84 instead */
   {
-    *a1 = (int16_t)(*a1 - (__CFSHL__(*a1 >> 15, 2) + 4 * (*a1 >> 15))) >> 2;
+    *a1 = *a1 / 4;
     --*a1;
   }
   v11 = v29;
@@ -3779,9 +3779,7 @@ int sub_3D2DF(int a1, int a2, int a3)
     LODWORD(v56) = v6;
     if ( v7 == (_WORD)v54 && !(_WORD)v6 )
     {
-      LOWORD(v51) = (int)(v5->unknown15
-                        - (__CFSHL__((uint64_t)v5->unknown15 >> 32, 2)
-                         + 4 * ((uint64_t)v5->unknown15 >> 32))) >> 2;
+      LOWORD(v51) = v5->unknown15 / 4;
       while ( (_WORD)v51 && v4 < 8 )
       {
         v8 = &combatUnits_192864[v7].weapons[v4];
@@ -4160,7 +4158,7 @@ void sub_3DBD1( int a1, int a2, int a3, int a4)
   v23 = a3;   /* 3DBDC mov [ebp-1Ch], ebx */
   v26 = a4;
   v5 = combatMissiles_192B14[a1].unknown15;
-  v6 = (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2;
+  v6 = v5 / 4;
   v28 = 0;
   v27 = 0;
   if ( v6 > 9 )
@@ -4573,9 +4571,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
   LOWORD(v15) = 20 * combatViewY_1998F2;
   v62 = v17;
   LOWORD(v17) = *(_WORD *)(v16 + 11);
-  v18 = (int)(*(int16_t *)(v16 + 15)
-            - (__CFSHL__((uint64_t)*(int16_t *)(v16 + 15) >> 32, 2)
-             + 4 * ((uint64_t)*(int16_t *)(v16 + 15) >> 32))) >> 2;
+  v18 = *(int16_t *)(v16 + 15) / 4;
   v60 = v17 - v15;
   if ( v18 > 9 )
     v18 = 9;

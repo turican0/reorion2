@@ -270,7 +270,7 @@ int DrawCustomRacePicks_59105()
       itoa(
         *(char *)(((int)(intptr_t)dword_19B710)
                 + (int16_t)v4
-                - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)),
+                - (((int16_t)v4 + 3) / 4)),
         v51,
         10,
         v4);
@@ -332,7 +332,7 @@ int DrawCustomRacePicks_59105()
     itoa(
       *(char *)(((int)(intptr_t)dword_19B710)
               + (int16_t)v22
-              - (((int16_t)v22 + 3 - (__CFSHL__(((int16_t)v22 + 3) >> 31, 2) + 4 * (((int16_t)v22 + 3) >> 31))) >> 2)),
+              - (((int16_t)v22 + 3) / 4)),
       v51,
       10,
       v22);
@@ -534,10 +534,7 @@ LABEL_43:
     {
       LOWORD(v3) = *(char *)(((int)(intptr_t)dword_19B710)
                            + (int16_t)v19
-                           - (((int16_t)v19
-                             + 3
-                             - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2)
-                              + 4 * (((int16_t)v19 + 3) >> 31))) >> 2));
+                           - (((int16_t)v19 + 3) / 4));
       v20 = word_19B6A6;
       LOWORD(v20) = *(char *)((uint8_t*)dword_19B710 + word_19B6A6 + 27);
       v21 = &v3[-v20];
@@ -547,7 +544,7 @@ LABEL_43:
         && (word_19B76C
           + *(char *)(((int)(intptr_t)dword_19B710)
                     + (int16_t)v19
-                    - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)) >= -10
+                    - (((int16_t)v19 + 3) / 4)) >= -10
          || word_19B6A6 == (_WORD)v70) )
       {
         if ( word_19B6A6 != (_WORD)v70 )
@@ -567,7 +564,7 @@ LABEL_43:
 LABEL_54:
       if ( word_19B6A6 == (_WORD)v70
         || (v3 = (char *)((int16_t)v19
-                        - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)),
+                        - (((int16_t)v19 + 3) / 4)),
             word_19B76C + v3[((int)(intptr_t)dword_19B710)] < -10)
         || word_19B766 - (int16_t)v66 < 0 )
       {
@@ -581,7 +578,7 @@ LABEL_54:
         itoa(
           *(char *)(((int)(intptr_t)dword_19B710)
                   + (int16_t)v19
-                  - (((int16_t)v19 + 3 - (__CFSHL__(((int16_t)v19 + 3) >> 31, 2) + 4 * (((int16_t)v19 + 3) >> 31))) >> 2)),
+                  - (((int16_t)v19 + 3) / 4)),
           v52,
           10,
           v19);
@@ -701,9 +698,7 @@ LABEL_74:
   ++v4;
   while ( 1 )
   {
-    v5 = (int)((int16_t)v4
-             - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-              + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2;
+    v5 = (int16_t)v4 / 4;
     v6 = v5;
     v7 = 3 * v5;
     if ( word_19B694[v6] )
@@ -711,27 +706,19 @@ LABEL_74:
     else
       v8 = *(char *)((uint8_t*)dword_19B710 + v7 + (int16_t)v71);
     if ( (word_19B714[(int16_t)v4] > 0
-       || word_19B694[(int)((int16_t)v4
-                          - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                           + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+       || word_19B694[(int16_t)v4 / 4]
         - 1 == (int16_t)v71)
       && (word_19B766 - v8 >= 0
-       || word_19B694[(int)((int16_t)v4
-                          - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                           + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+       || word_19B694[(int16_t)v4 / 4]
         - 1 == (int16_t)v71)
       && (word_19B76C
         + *(char *)((int16_t)v4
-                  - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)
+                  - (((int16_t)v4 + 3) / 4)
                   + ((int)(intptr_t)dword_19B710)) >= -10
-       || word_19B694[(int)((int16_t)v4
-                          - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                           + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+       || word_19B694[(int16_t)v4 / 4]
         - 1 == (int16_t)v71) )
     {
-      if ( word_19B694[(int)((int16_t)v4
-                           - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                            + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+      if ( word_19B694[(int16_t)v4 / 4]
          - 1 != (int16_t)v71 )
         goto LABEL_20;
       FlicSetFrame_12B753(dword_19B70C, 1);
@@ -752,21 +739,17 @@ LABEL_20:
       HIWORD(v3) = HIWORD(dword_19B6D8);
       FlicDraw_12A478(v59[(int16_t)v73 - 1] - 20, v68 + *((_WORD *)&v53 + (int16_t)v72), dword_19B6D8);
     }
-    if ( word_19B694[(int)((int16_t)v4
-                         - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                          + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+    if ( word_19B694[(int16_t)v4 / 4]
        - 1 == (int16_t)v71
       || *(char *)(((int)(intptr_t)dword_19B710)
                  + (int16_t)v4
-                 - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2))
+                 - (((int16_t)v4 + 3) / 4))
        + word_19B76C < -10
       || word_19B766 - v8 < 0
       || (int16_t)v4 >= 4 && (int16_t)v4 < 8 && word_19B6EE == 1
       || word_19B714[(int16_t)v4] == -1000 )
     {
-      if ( word_19B694[(int)((int16_t)v4
-                           - (__CFSHL__((uint64_t)(int16_t)v4 >> 32, 2)
-                            + 4 * ((uint64_t)(int16_t)v4 >> 32))) >> 2]
+      if ( word_19B694[(int16_t)v4 / 4]
          - 1 == (int16_t)v71 )
         v11 = &byte_19B688;
       else
@@ -777,7 +760,7 @@ LABEL_20:
       itoa(
         *(char *)(((int)(intptr_t)dword_19B710)
                 + (int16_t)v4
-                - (((int16_t)v4 + 3 - (__CFSHL__(((int16_t)v4 + 3) >> 31, 2) + 4 * (((int16_t)v4 + 3) >> 31))) >> 2)),
+                - (((int16_t)v4 + 3) / 4)),
         v52,
         10,
         v4);
@@ -1124,7 +1107,7 @@ LABEL_76:
     v16 = v15;
     if ( (_WORD)v14 == word_19B714[v15] )
     {
-      if ( (int)(v15 - (__CFSHL__((uint64_t)v15 >> 32, 2) + 4 * ((uint64_t)v15 >> 32))) >> 2 == 1
+      if ( v15 / 4 == 1
         && word_19B6EE == 1 )
       {
         v8 = v47;
@@ -1142,7 +1125,7 @@ LABEL_76:
       else
       {
         v18 = v15;
-        v19 = (int)(v15 - (__CFSHL__((uint64_t)v15 >> 32, 2) + 4 * ((uint64_t)v15 >> 32))) >> 2;
+        v19 = v15 / 4;
         v50 = *(int16_t *)&v47[v19 * 2 + 80];
         v51 = 4;
         v8 = (char *)(v15 % 4);
@@ -1156,7 +1139,7 @@ LABEL_76:
         {
           v8 = (char *)word_19B76C;
           if ( word_19B76C
-             + *(char *)(v15 - ((v15 + 3 - (__CFSHL__((v15 + 3) >> 31, 2) + 4 * ((v15 + 3) >> 31))) >> 2) + ((int)(intptr_t)dword_19B710)) >= -10 )
+             + *(char *)(v15 - ((v15 + 3) / 4) + ((int)(intptr_t)dword_19B710)) >= -10 )
           {
             v16 = (int)v52;
             word_19B694[v19] = (int16_t)v52;
@@ -1859,9 +1842,7 @@ int sub_5B14A(int a1, int a2)
     v38 = 0;
     do
     {
-      v6 = (int)((int16_t)v3
-               - (__CFSHL__((uint64_t)(int16_t)v3 >> 32, 2)
-                + 4 * ((uint64_t)(int16_t)v3 >> 32))) >> 2;
+      v6 = (int16_t)v3 / 4;
       if ( *(_BYTE *)(v6 + a1 + 1) )
       {
         v7 = 3 * v6 + *(char *)(v6 + a1 + (g_orion150 ? 1 : 0));   /* 1.50 5B229, 5B22B: byte [eax+1] */
@@ -1872,15 +1853,11 @@ int sub_5B14A(int a1, int a2)
       {
         v34 = 0;
       }
-      v8 = (int)((int16_t)v3
-               - (__CFSHL__((uint64_t)(int16_t)v3 >> 32, 2)
-                + 4 * ((uint64_t)(int16_t)v3 >> 32))) >> 2;
+      v8 = (int16_t)v3 / 4;
       v9 = *(char *)((uint8_t*)dword_19B710 + (int16_t)v39 + 3 * v8);
       if ( (v9 < 0 && *(_BYTE *)(v8 + a1 + 1) == 1
          || v9 > 0
-         && ((v10 = (int)((int16_t)v3
-                        - (__CFSHL__((uint64_t)(int16_t)v3 >> 32, 2)
-                         + 4 * ((uint64_t)(int16_t)v3 >> 32))) >> 2,
+         && ((v10 = (int16_t)v3 / 4,
               v11 = v10 + a1,
               v30 = *(char *)(v10 + a1 + 1),
               v31 = (int16_t)v39 + 1,
@@ -2206,7 +2183,7 @@ void sub_5B649(int a1)
         {
           if ( (_WORD)v39 == word_19B714[v18] )
           {
-            if ( (int)(v18 - (__CFSHL__((uint64_t)v18 >> 32, 2) + 4 * ((uint64_t)v18 >> 32))) >> 2 == 1
+            if ( v18 / 4 == 1
               && word_19B6EE == 1 )
             {
               LoadKenText_58F1E(73, (char *)v32, 120);
@@ -2221,7 +2198,7 @@ void sub_5B649(int a1)
             }
             else
             {
-              v20 = (int)(v18 - (__CFSHL__((uint64_t)v18 >> 32, 2) + 4 * ((uint64_t)v18 >> 32))) >> 2;
+              v20 = v18 / 4;
               v36 = *(int16_t *)&v34[v20 * 2 + 32];
               v21 = v18 % 4;
               HIWORD(v15) = HIWORD(v21);
@@ -2234,7 +2211,7 @@ void sub_5B649(int a1)
               else if ( word_19B76C
                       + *(char *)(((int)(intptr_t)dword_19B710)
                                 + v18
-                                - ((v18 + 3 - (__CFSHL__((v18 + 3) >> 31, 2) + 4 * ((v18 + 3) >> 31))) >> 2)) >= -10 )
+                                - ((v18 + 3) / 4)) >= -10 )
               {
                 word_19B694[v20] = v21;
               }
@@ -2251,13 +2228,13 @@ void sub_5B649(int a1)
                 word_19B694[v20] = *(_WORD *)&v34[v20 * 2 + 32];
               }
             }
-            v23 = (int)(v18 - (__CFSHL__((uint64_t)v18 >> 32, 2) + 4 * ((uint64_t)v18 >> 32))) >> 2;
+            v23 = v18 / 4;
             v12 = 2 * v23;
             LOWORD(v15) = (char)v34[v23 + 1];
             if ( (int16_t)v15 > word_19B694[v23]
               && *(char *)(((int)(intptr_t)dword_19B710)
                          + v18
-                         - ((v18 + 3 - (__CFSHL__((v18 + 3) >> 31, 2) + 4 * ((v18 + 3) >> 31))) >> 2)) >= 0 )
+                         - ((v18 + 3) / 4)) >= 0 )
             {
               word_19B694[v23] = (int16_t)v15;
             }
@@ -3407,7 +3384,7 @@ void sub_5CF37()
       v2 = LbxCacheLoad_127C27(aRaceselLbx_0, 8 * word_19B858 + v1 + 34, lbxCachePool_193174);
       FlicDraw_12A478(
         124 * (v1 % 4) + v3 + 96,
-        136 * ((int)(v1 - (__CFSHL__((uint64_t)v1 >> 32, 2) + 4 * ((uint64_t)v1 >> 32))) >> 2) + 145,
+        136 * (v1 / 4) + 145,
         v2);
     }
     if ( ++v1 >= 8 )
@@ -3484,7 +3461,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
       }
       else
       {
-        v20 = 136 * ((int)(i - (__CFSHL__((uint64_t)i >> 32, 2) + 4 * ((uint64_t)i >> 32))) >> 2);
+        v20 = 136 * (i / 4);
         v19 = (int16_t)(v20 + 242);
         v10 = v8;
         v21 = 124 * (i % 4);

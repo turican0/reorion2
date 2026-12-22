@@ -1025,7 +1025,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
           if ( (*(_BYTE *)((uint8_t*)v14 + 43) & 1) == 0 )
             goto LABEL_21;
           v16 = GetLeaderLevelForPlayer_94951(v13);
-          v15 = (int)(v16 - (__CFSHL__((uint64_t)v16 >> 32, 2) + 4 * ((uint64_t)v16 >> 32))) >> 2;
+          v15 = v16 / 4;
         }
         v41 = v15 + 1;
 LABEL_21:

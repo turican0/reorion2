@@ -3601,8 +3601,8 @@ LABEL_207:
         IncreaseMapZoom_796BF();
         mapScale_199992 = GetMapScaleForZoom_790A4(mapZoom_19999E);
         v51 = (int16_t)GetMapZoomIndex_79917() - v50;
-        mapOriginX_19998C -= (506 * v51 - (__CFSHL__((506 * v51) >> 31, 2) + 4 * ((506 * v51) >> 31))) >> 2;
-        mapOriginY_199990 -= (400 * v51 - (__CFSHL__((400 * v51) >> 31, 2) + 4 * ((400 * v51) >> 31))) >> 2;
+        mapOriginX_19998C -= 506 * v51 / 4;
+        mapOriginY_199990 -= 400 * v51 / 4;
         v82 = 0;
         if ( mapOriginX_19998C > 506 * (mapScaleMax_1999A0 - mapScale_199992) / 10 )
           mapOriginX_19998C = 506 * (mapScaleMax_1999A0 - mapScale_199992) / 10;

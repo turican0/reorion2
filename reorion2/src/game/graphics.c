@@ -191,12 +191,8 @@ char Fill_128C32(int a1, int a2, int a3, int a4, int a5)
   }
   if ( dword_1BBA28 >= 2 )
     sub_138CEE((int16_t)v18, (int16_t)v17, (int16_t)v20, (int16_t)v19);
-  v10 = (int)((int16_t)v18
-            - (__CFSHL__((uint64_t)(int16_t)v18 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v18 >> 32))) >> 2;
-  v11 = (int)((int16_t)v20
-            - (__CFSHL__((uint64_t)(int16_t)v20 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v20 >> 32))) >> 2;
+  v10 = (int16_t)v18 / 4;
+  v11 = (int16_t)v20 / 4;
   if ( v10 == v11 )
     return sub_14759C(
              a5,
@@ -275,8 +271,8 @@ char sub_128EDE( int a1, int a2, int a3, int a4, int a5, int a6)
     {
       if ( dword_1BBA28 >= 2 )
         sub_138CEE(v18, v17, v15, v16);
-      v7 = (int)(v18 - (__CFSHL__((uint64_t)v18 >> 32, 2) + 4 * ((uint64_t)v18 >> 32))) >> 2;
-      v8 = (int)(v15 - (__CFSHL__((uint64_t)v15 >> 32, 2) + 4 * ((uint64_t)v15 >> 32))) >> 2;
+      v7 = v18 / 4;
+      v8 = v15 / 4;
       if ( v7 == v8 )
       {
         return sub_1475EB(v9, (char *)(v18 + v17 * HIDWORD(qword_184530) + drawPage_1BB904), v15 - v18 + 1, v16 - v17 + 1);
@@ -376,12 +372,8 @@ int sub_129130(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   }
   if ( dword_1BBA28 >= 2 )
     sub_138CEE((int16_t)v23, (int16_t)v22, (int16_t)v20, (int16_t)v21);
-  v13 = (int)((int16_t)v23
-            - (__CFSHL__((uint64_t)(int16_t)v23 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v23 >> 32))) >> 2;
-  v12 = (int)((int16_t)v20
-            - (__CFSHL__((uint64_t)(int16_t)v20 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v20 >> 32))) >> 2;
+  v13 = (int16_t)v23 / 4;
+  v12 = (int16_t)v20 / 4;
   if ( v13 == v12 )
     return sub_14765E(
              v14,
@@ -599,12 +591,8 @@ char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5)
   }
   if ( dword_1BBA28 >= 2 )
     sub_138CEE((int16_t)v17, (int16_t)v16, (int16_t)v19, (int16_t)v18);
-  v10 = (int)((int16_t)v17
-            - (__CFSHL__((uint64_t)(int16_t)v17 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v17 >> 32))) >> 2;
-  v11 = (int)((int16_t)v19
-            - (__CFSHL__((uint64_t)(int16_t)v19 >> 32, 2)
-             + 4 * ((uint64_t)(int16_t)v19 >> 32))) >> 2;
+  v10 = (int16_t)v17 / 4;
+  v11 = (int16_t)v19 / 4;
   if ( v10 == v11 )
     return sub_147723(
              (int)&remapTables_1BA358[256 * a5],

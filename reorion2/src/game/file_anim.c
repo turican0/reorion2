@@ -581,7 +581,7 @@ int InitPictureHeader_12D943( int a1, int a2, _WORD *a3)
 //----- (0012DAA4) --------------------------------------------------------
 int GetPictureBufferSize_12DAA4( int a1, int a2)
 {
-  return 4 * ((a1 * a2 + 19 - (__CFSHL__((a1 * a2 + 19) >> 31, 2) + 4 * ((a1 * a2 + 19) >> 31))) >> 2);
+  return 4 * ((a1 * a2 + 19) / 4);
 }
 
 

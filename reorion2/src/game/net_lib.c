@@ -2230,7 +2230,7 @@ int sub_14EAF4(int a1, int a2, int a3)
   }
   else
   {
-    dword_1C3CD0 = (v21 - (__CFSHL__(v21 >> 31, 9) + (v21 >> 31 << 9))) >> 9;
+    dword_1C3CD0 = v21 / 512;
     if ( v21 % 512 > 0 )
       ++dword_1C3CD0;
   }

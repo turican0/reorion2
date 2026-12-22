@@ -478,14 +478,14 @@ int CalcResearchTreatyBonus_101CC5(int a1, int a2)
     return v9 / 2;
   }
   if ( v7 <= 1u )
-    return (3 * v5 - (__CFSHL__((3 * v5) >> 31, 2) + 4 * ((3 * v5) >> 31))) >> 2;
+    return 3 * v5 / 4;
   if ( v7 >= 4u )
   {
     if ( v7 > 4u )
     {
       if ( v7 != 5 )
         return v6;
-      return (7 * v5 - (__CFSHL__((7 * v5) >> 31, 2) + 4 * ((7 * v5) >> 31))) >> 2;
+      return 7 * v5 / 4;
     }
     v9 = 3 * v5;
     return v9 / 2;
