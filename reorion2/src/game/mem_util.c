@@ -59,7 +59,7 @@ void *MemCopyDwords_1276BD(void *result, void *a2, int a3)
 // simply return the bit directly. Hex-Rays had mis-modeled this as
 // "dword_1276EC = bit; return 0;" — i.e. every caller's bit test was
 // silently reading 0. Verified against Orion2.exe.asm (GetBit_1276F0).
-int GetBit_1276F0(uint8_t *a1, unsigned int a2)
+int GetBit_1276F0(const uint8_t *a1, unsigned int a2)
 {
   return (a1[a2 >> 3] >> (a2 & 7)) & 1;
 }

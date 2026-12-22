@@ -220,8 +220,8 @@ typedef struct {
     int32_t name;            // +0
     uint8_t unknown4[2];     // +4
     int16_t tech;            // +6  index in techs_17E079
-    int16_t unknown8[6];     // +8  by ship size
-    int16_t unknown20[6];    // +20 by ship size
+    int16_t space[6];     // +8  by ship size
+    int16_t cost[6];    // +20 by ship size
     int16_t excludes[6];     // +32 devices that cannot be combined with it
     int8_t bonusType;        // +44
     int16_t bonus;           // +45
@@ -239,7 +239,7 @@ typedef struct {
     uint8_t unknown8;        // +8
     int8_t unknown9;         // +9
     int16_t strength;        // +10 percent of the hull
-    int16_t unknown12;       // +12
+    int16_t cost;       // +12
     uint8_t unknown14;       // +14
 } type_armor_type;           // 15 B (7 at 0x17F638)
 
@@ -247,8 +247,8 @@ typedef struct {
     int32_t name;            // +0
     uint8_t unknown4[2];     // +4
     int16_t tech;            // +6
-    int16_t unknown8[6];     // +8  by ship size
-    int16_t unknown20[6];    // +20 by ship size
+    int16_t space[6];     // +8  by ship size
+    int16_t cost[6];    // +20 by ship size
     int16_t strength;        // +32
     uint8_t unknown34[25];   // +34
 } type_shield_type;          // 59 B (6 at 0x17F6A1)
@@ -265,16 +265,16 @@ typedef struct {
 
 typedef struct {
     int32_t name;            // +0
-    int32_t shortName;       // +4
+    int32_t pluralName;       // +4
     int16_t unknown8;        // +8
     int16_t tech;            // +10
     uint8_t type;            // +12
     uint8_t unknown13;       // +13
-    int16_t unknown14;       // +14
+    int16_t space;       // +14
     int16_t unknown16;       // +16
     int16_t unknown18;       // +18
-    int16_t unknown20;       // +20
-    int16_t unknown22;       // +22
+    int16_t minDamage;       // +20
+    int16_t maxDamage;       // +22
     uint8_t unknown24;       // +24
     uint8_t unknown25;       // +25
     int16_t flags;           // +26
@@ -293,7 +293,7 @@ typedef struct {
     int32_t name;            // +0
     uint8_t unknown4[2];     // +4
     int16_t tech;            // +6
-    int16_t unknown8[6];     // +8  by ship size
+    int16_t space[6];     // +8  by ship size
     int16_t strength;        // +20
 } type_computer_type;        // 22 B (6 at 0x17FDEC)
 
@@ -301,10 +301,10 @@ typedef struct {
     int32_t name;            // +0
     uint8_t unknown4[2];     // +4
     int16_t tech;            // +6
-    int16_t unknown8[6];     // +8  by ship size
-    int16_t unknown20[6];    // +20 by ship size
+    int16_t space[6];     // +8  by ship size
+    int16_t cost[6];    // +20 by ship size
     int8_t combatSpeed[6];   // +32 by ship size
-    uint8_t unknown38[6];    // +38 by ship size
+    uint8_t maxCombatSpeed[6];    // +38 by ship size
     int16_t speed;           // +44 on the map
 } type_drive_type;           // 46 B (7 at 0x17FE70)
 
@@ -316,12 +316,12 @@ typedef struct {
 } type_fuel_type;            // 10 B (6 at 0x17FFE2)
 
 typedef struct {
-    int16_t unknown0;        // +0
-    int16_t unknown2;        // +2
+    int16_t cost;        // +0
+    int16_t space;        // +2
     uint8_t unknown4;        // +4
     uint8_t unknown5;        // +5
-    int16_t unknown6;        // +6
-    int16_t unknown8;        // +8
+    int16_t armor;        // +6
+    int16_t structure;        // +8
     int16_t unknown10;       // +10
     int16_t unknown12;       // +12
     int16_t unknown14;       // +14
@@ -548,9 +548,9 @@ typedef struct {
     uint8_t direction;               // +35
     uint8_t status;               // +36
     uint8_t size;               // +37
-    uint8_t unknown38;               // +38
-    uint16_t unknown39;               // +39
-    int16_t unknown41[4];            // +41
+    uint8_t shieldType;               // +38
+    int16_t shieldStrength;          // +39
+    int16_t shields[4];            // +41
     uint8_t unknown49;               // +49
     uint8_t unknown50;               // +50
     uint8_t unknown51;               // +51
@@ -564,17 +564,17 @@ typedef struct {
     uint8_t unknown64;               // +64
     uint8_t unknown65;               // +65
     uint8_t unknown66;               // +66
-    int16_t unknown67;               // +67
+    int16_t plasmaWeb;               // +67
     int16_t unknown69;               // +69
     uint8_t unknown71;               // +71
     uint8_t unknown72;               // +72
     uint8_t unknown73;               // +73
-    uint8_t unknown74;               // +74
+    uint8_t stasisHolder;            // +74 the unit whose stasis field holds it, 255 = none
     uint8_t retreat;               // +75
     uint8_t unknown76[5];            // +76 special systems, bits
     uint8_t unknown81;               // +81
     type_combat_weapon weapons[8];   // +82
-    int16_t unknown170;              // +170
+    int16_t structure;              // +170
     uint8_t unknown172;              // +172
     int16_t officer;              // +173
     uint8_t unknown175;              // +175
@@ -746,46 +746,42 @@ typedef struct {
 
 /* shipDesignState_1927A8; layout from the access widths */
 typedef struct {
-    uint8_t unknown0;                // +0
-    uint8_t unknown1[16];            // +1
-    int16_t unknown17;               // +17
-    int16_t unknown19;               // +19
-    int16_t unknown21;               // +21
+    char name[17];                   // +0
+    int16_t shield;                  // +17
+    int16_t shieldCost;              // +19
+    int16_t shieldSpace;             // +21
     uint8_t unknown23[4];            // +23
-    int16_t unknown27;               // +27
+    int16_t drive;                   // +27
     uint8_t unknown29[2];            // +29
-    int16_t unknown31;               // +31
-    int16_t unknown33;               // +33
+    int16_t driveCost;               // +31
+    int16_t driveSpace;              // +33
     uint8_t unknown35[2];            // +35
-    int16_t unknown37;               // +37
+    int16_t combatSpeed;             // +37
     uint8_t unknown39[2];            // +39
     int16_t unknown41;               // +41
-    int16_t unknown43;               // +43
-    int16_t unknown45;               // +45
-    int16_t unknown47;               // +47
-    int16_t unknown49;               // +49
-    int16_t unknown51;               // +51
-    int16_t unknown53[8];            // +53
-    int16_t unknown69[8];            // +69
-    uint8_t unknown85[8];            // +85
-    int16_t unknown93[8];            // +93
-    int32_t unknown109[8];           // +109
-    int32_t unknown141[8];           // +141
-    uint8_t unknown173[6];           // +173
-    int16_t unknown179;              // +179
-    int16_t unknown181[8];           // +181
-    int16_t unknown197;              // +197
-    uint8_t unknown199[14];          // +199
-    int16_t unknown213;              // +213
-    uint8_t unknown215[14];          // +215
-    int16_t unknown229;              // +229
-    int16_t unknown231;              // +231
-    int32_t unknown233;              // +233
-    int32_t unknown237;              // +237
-    int32_t unknown241;              // +241
+    int16_t computer;                // +43
+    int16_t computerCost;            // +45
+    int16_t fuel;                    // +47
+    int16_t armor;                   // +49
+    int16_t armorCost;               // +51
+    int16_t weapons[8];              // +53
+    int16_t weaponCounts[8];         // +69
+    uint8_t weaponArcs[8];           // +85
+    int16_t weaponMods[8];           // +93
+    int32_t weaponCosts[8];          // +109
+    int32_t weaponSpaces[8];         // +141
+    uint8_t weaponAmmo[8];           // +173
+    int16_t specials[8];             // +181
+    int16_t specialCosts[8];         // +197
+    int16_t specialSpaces[8];        // +213
+    int16_t size;                    // +229
+    int16_t picture;                 // +231
+    int32_t space;                   // +233
+    int32_t usedSpace;               // +237
+    int32_t cost;                    // +241
     uint8_t unknown245;              // +245
-    int16_t unknown246;              // +246
-    int16_t unknown248;              // +248
+    int16_t weaponTotal;             // +246
+    int16_t specialTotal;            // +248
     uint8_t unknown250[41];          // +250
     int16_t unknown291;              // +291
 } type_ship_design_state;            // 293 B
@@ -1084,8 +1080,8 @@ typedef struct {
 
 /* curFlic_1BC2A8; layout from the access widths */
 typedef struct {
-    int16_t unknown0;                // +0
-    int16_t unknown2;                // +2
+    int16_t width;                // +0
+    int16_t height;                // +2
     int16_t unknown4;                // +4 (current frame)
     uint16_t unknown6;                // +6
     uint8_t unknown8;                // +8

@@ -46,7 +46,7 @@ int sub_D1006( int a1)
 /* price of a refit */
 int sub_D108B_131(int playerId, type_ship_design *from, type_ship_design *to)
 {
-  int minimum = shipSizes_18001E[to->size].unknown0 / 2;
+  int minimum = shipSizes_18001E[to->size].cost / 2;
   int price = 2 * ((int16_t)to->cost - (int16_t)from->cost);
 
   sub_6E1A0((int16_t)playerId, &minimum);

@@ -1134,7 +1134,7 @@ int sub_13719F(type_flic_header *a1, int a2, int a3)
     switch ( v5 )
     {
       case 0u:
-        v17 = (uint16_t)curFlic_1BC2A8->unknown2;
+        v17 = (uint16_t)curFlic_1BC2A8->height;
         v11 = *(uint16_t *)(v6 + 2);
         v15 = 2;
         while ( v17 > v11 )
@@ -1236,7 +1236,7 @@ int sub_13743E(int a1, int a2)
     switch ( v4 )
     {
       case 0u:
-        v16 = (uint16_t)curFlic_1BC2A8->unknown2;
+        v16 = (uint16_t)curFlic_1BC2A8->height;
         v8 = *(uint16_t *)(v5 + 2);
         v6 = 2;
         while ( v16 > v8 )
@@ -1350,7 +1350,7 @@ int sub_137D86(int a1, const uint8_t *a2, int a3, int a4)
     switch ( v6 )
     {
       case 0u:
-        v18 = (uint16_t)curFlic_1BC2A8->unknown2;
+        v18 = (uint16_t)curFlic_1BC2A8->height;
         v13 = *(uint16_t *)(v7 + 2);
         v17 = 2;
         while ( v18 > v13 )

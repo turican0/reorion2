@@ -741,7 +741,7 @@ char sub_27F26(int a1);   /* wave 184: eax = ship */
 char sub_27F9F(int a1);   /* wave 184: eax = ship */
 char sub_28168(int a1);   /* wave 184: 1 = retreat */
 int sub_285C6(int a1);   /* wave 184: eax = owner */
-int sub_2864A(int a1);   /* wave 184: alive enemy ships minus IsCombatUnitPresent_3E563 ones */
+int sub_2864A(int a1);   /* wave 184: alive enemy ships minus IsCombatUnitInStasis_3E563 ones */
 // plna signatura: int sub_286E8( int a1, int a2, int a3);
 extern int sub_286E8();
 // plna signatura: int sub_28836( int a1, int a2);
@@ -1088,8 +1088,8 @@ extern int sub_3DFE0();
 extern int sub_3E095();
 // plna signatura: _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5);
 extern _BOOL1 sub_3E1A4();
-// plna signatura: _BOOL1 IsCombatUnitPresent_3E563( int a1);
-extern _BOOL1 IsCombatUnitPresent_3E563();
+// plna signatura: _BOOL1 IsCombatUnitInStasis_3E563( int a1);
+extern _BOOL1 IsCombatUnitInStasis_3E563();
 // plna signatura: _BOOL1 sub_3E57C( int a1);
 extern _BOOL1 sub_3E57C();
 // plna signatura: int16_t sub_3E598( int a1, int a2, int a3);
@@ -1211,10 +1211,8 @@ void LoadCombatSidePictures_4A12A(int a1);
 extern void sub_4A4E4();
 // plna signatura: int sub_4A575(int di);
 extern int sub_4A575(int di);
-// plna signatura: void sub_4A5CE();
-extern void sub_4A5CE(int a1);
-// plna signatura: void sub_4A790();
-extern void sub_4A790();
+void ApplyPlasmaWebs_4A5CE(int side);
+void RechargeShields_4A790(void);
 extern int GetColonyBaseSize_4A884();
 // plna signatura: int SetupAntaresCombatPlanet_4A8D3();
 extern int SetupAntaresCombatPlanet_4A8D3();
@@ -1334,8 +1332,7 @@ int sub_544A1(int a1, int a2, int16_t *a3, int16_t *a4, int a5);   /* wave 184: 
 extern int sub_54CC0();
 // plna signatura: int sub_54D4D( int a1, int a2);
 extern int sub_54D4D();
-// plna signatura: int16_t *CalcDesignCombatRatings_54D80(const uint8_t *a1, int16_t *a26, _WORD *a27, int16_t *a28);
-int16_t *CalcDesignCombatRatings_54D80(const uint8_t *a1, int16_t *a26, _WORD *a27, int16_t *a28);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void CalcDesignCombatRatings_54D80(const type_ship_design *design, int16_t *beamAttack, int16_t *beamDefense, int16_t *missileEvasion);
 // plna signatura: int CalcShipCombatRatings_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4);
 int CalcShipCombatRatings_54E5B(int a1, _WORD *a2, _WORD *a3, _WORD *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_54FBF( int a1);
@@ -1449,8 +1446,8 @@ extern int sub_581F3();
 int sub_58270(int a1, int a2);
 // plna signatura: int16_t sub_582BF(const uint8_t *a1);
 int16_t sub_582BF(const uint8_t *a1);
-// plna signatura: int CalcArmorPoints_58330( int a1, int a2, int a3);
-extern int CalcArmorPoints_58330();
+// plna signatura: int CalcStructurePoints_58330( int a1, int a2, int a3);
+extern int CalcStructurePoints_58330();
 // plna signatura: int sub_58387( int a1, int a2, int a3, int a4);
 extern int sub_58387();
 // plna signatura: int CalcShipArmorPoints_58425( int a1);
@@ -1806,8 +1803,7 @@ extern char sub_6A3E5();
 int16_t GetWeaponModDamageBonus_6A406( int result, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t GetWeaponMountMultiplier_6A636( int result, _WORD *a2, _WORD *a3);
 int16_t GetWeaponMountMultiplier_6A636( int result, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_6A6A1(int a1);
-void sub_6A6A1(type_ship_design *a1);
+void GetScreenDesign_6A6A1(type_ship_design *design);
 // plna signatura: int sub_6A7C8( int a1, int a2);
 extern int sub_6A7C8();
 // plna signatura: int sub_6AB1B();
@@ -1840,38 +1836,31 @@ extern int16_t sub_6B4D7();
 extern int sub_6B519();
 // plna signatura: int sub_6B577(int a1, int a2);
 int sub_6B577(int a1, type_ship_design *a2);
-// plna signatura: int sub_6B77B();
-extern int sub_6B77B();
-// plna signatura: char sub_6B7CF(int a1, int a2, int a3, int a4);
-extern char sub_6B7CF();
-// plna signatura: int DesignHasSpecial_6B7FF(int result, int a2);
-extern int DesignHasSpecial_6B7FF();
+int CalcDesignArmor_6B77B(void);
+int CalcDesignCombatSpeed_6B7CF(const type_ship_design_state *state);
+int DesignHasSpecial_6B7FF(const type_ship_design_state *state, int special);
 // plna signatura: char sub_6B82A(int a1);
 extern char sub_6B82A();
 // plna signatura: char sub_6B84A(int a1);
 extern char sub_6B84A();
-// plna signatura: int sub_6B86A(int a1, int a2, int a3, int a4);
-extern int sub_6B86A();
+int CalcSpeedByLoad_6B86A(const type_ship_design_state *state);
 // plna signatura: char sub_6B8D2();
 extern char sub_6B8D2();
 // plna signatura: int16_t sub_6B8DB();
 extern int16_t sub_6B8DB();
 // plna signatura: int16_t sub_6B8E5();
 extern int16_t sub_6B8E5();
-// plna signatura: int sub_6B8EF();
-extern int sub_6B8EF();
-// plna signatura: int sub_6B91A();
-extern int sub_6B91A();
-// plna signatura: int16_t sub_6B949();
-extern int16_t sub_6B949();
+int GetDesignShieldStrength_6B8EF(void);
+int CalcDesignStructure_6B91A(void);
+// plna signatura: int16_t GetDesignCost_6B949();
+extern int16_t GetDesignCost_6B949();
 // plna signatura: void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3);
 void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_6C087( int a1);
 extern void sub_6C087();
 // plna signatura: void sub_6C287( int a1);
 extern void sub_6C287();
-// plna signatura: char sub_6C47E(int a1, char *a2, int a3, int a4);
-char sub_6C47E(int a1, char *a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void GetWeaponDamageText_6C47E(int item, char *text, int selected, int row);
 // plna signatura: int DrawShipDesignScreen_6C6CD();
 extern int DrawShipDesignScreen_6C6CD();
 // plna signatura: void sub_6C704();
@@ -1894,15 +1883,14 @@ extern char sub_6D167();
 extern char sub_6D191();
 // plna signatura: int sub_6D1B4( int a1, int a2, unsigned int a3, int a4);
 extern int sub_6D1B4();
-// plna signatura: void DrawDesignInfo_6D29C();
-extern void DrawDesignInfo_6D29C();
+void DrawDesignInfo_6D29C(void);
 // plna signatura: int16_t sub_6E091( int a1);
 extern int16_t sub_6E091();
 // plna signatura: int sub_6E1A0( int a1, int *a2);
 int sub_6E1A0( int a1, int *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 int sub_6E1DC(int a1);
-// plna signatura: int16_t sub_6E240( int a1, int a2);
-extern int16_t sub_6E240();
+// plna signatura: int16_t SetBlinkingFont_6E240( int a1, int a2);
+extern int16_t SetBlinkingFont_6E240();
 // plna signatura: int16_t sub_6E2E8( int a1);
 extern int16_t sub_6E2E8();
 // plna signatura: int sub_6E316( int a1);
@@ -1911,11 +1899,9 @@ extern int sub_6E316();
 extern int16_t sub_6E369();
 // plna signatura: int sub_6E38E( int a1, int a2, int a3);
 extern int sub_6E38E();
-// plna signatura: int sub_6E3D3(int a1, int a2, int a3);
-extern int sub_6E3D3();
-char sub_6E42E();
-// plna signatura: _BOOL2 sub_6E571();
-extern _BOOL2 sub_6E571();
+int CalcDesignShieldPoints_6E3D3(void);
+int CanAddSpecial_6E42E(void);
+int CanAddWeapon_6E571(void);
 // plna signatura: int sub_6E60E( int a1, int a2, int a3);
 extern int sub_6E60E();
 // plna signatura: int sub_6E69E( int a1, unsigned int a2);
@@ -1942,10 +1928,8 @@ extern int sub_6EDC6();
 extern int CalcWeaponDamage_6EE8E();
 // plna signatura: int16_t GetWeaponType_6EFEB( int a1);
 extern int16_t GetWeaponType_6EFEB();
-// plna signatura: char sub_6EFF8( int result, _BYTE *a2);
-char sub_6EFF8( int result, _BYTE *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_6F07F( int a1, char *a2);
-int sub_6F07F( int a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void GetWeaponArcText_6EFF8(int arc, char *text);
+void GetWeaponModsText_6F07F(int mods, char *text);
 // plna signatura: char sub_6F11C( int a1);
 extern char sub_6F11C();
 // plna signatura: int sub_6F1CC( unsigned int a1);
@@ -7338,7 +7322,7 @@ unsigned int MemSet_127678(char *a1, unsigned int result, int a3);   /* vlna 105
 void *MemCopyAligned_1276AE(void *result, void *a2, unsigned int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *MemCopyDwords_1276BD(void *result, void *a2, int a3);
 void *MemCopyDwords_1276BD(void *result, void *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int GetBit_1276F0(uint8_t *a1, unsigned int a2);
+int GetBit_1276F0(const uint8_t *a1, unsigned int a2);
 int SetBit_127712(uint8_t *a1, unsigned int a2);
 int ClearBit_12772A(uint8_t *a1, unsigned int a2);
 // plna signatura: unsigned int MemClear_127776(_BYTE *a1, unsigned int result);
@@ -10381,7 +10365,7 @@ int sub_3DF8D(int16_t a1);
 int sub_3DFE0(int16_t a1, int16_t a2);
 // int sub_3E095(uint16_t a1, int16_t a2, int a3, char a4);
 _BOOL1 sub_3E1A4(int16_t a1, int a2, int a3, int a4, int16_t a5);
-_BOOL1 IsCombatUnitPresent_3E563(int16_t a1);
+_BOOL1 IsCombatUnitInStasis_3E563(int16_t a1);
 _BOOL1 sub_3E57C(int16_t a1);
 int16_t sub_3E598(int16_t a1, int a2, int a3);
 int sub_3E7A9(int16_t a1, _WORD *a2);
@@ -10444,8 +10428,8 @@ void CenterCombatView_49D09(int a1, int a2);
 int GetCombatUnitSize_49ED1(int16_t a1, _WORD *a2, _WORD *a3);
 void sub_4A4E4(int16_t a1);
 int sub_4A575(int di);
-void sub_4A5CE(int a1);
-void sub_4A790();
+void ApplyPlasmaWebs_4A5CE(int a1);
+void RechargeShields_4A790();
 int GetColonyBaseSize_4A884(int16_t a1);
 int SetupAntaresCombatPlanet_4A8D3();
 // void SetupColonyDefense_4A9E9(int16_t a1, int16_t a2);
@@ -10571,7 +10555,7 @@ void sub_58088(int16_t a1);
 void UpgradeShipDrives_580F5();
 int sub_581F3(int16_t a1);
 int16_t sub_582BF(const uint8_t *a1);
-int CalcArmorPoints_58330(int16_t a1, char a2, int16_t a3);
+int CalcStructurePoints_58330(int16_t a1, char a2, int16_t a3);
 int sub_58387(int16_t a1, int a2, int a3, int a4);
 int CalcShipArmorPoints_58425(int16_t a1);
 void CreateAvengerDesign_58487(int a1);
@@ -10758,7 +10742,7 @@ unsigned int sub_69E62();
 char sub_6A3E5();
 int16_t GetWeaponModDamageBonus_6A406(int16_t result, _WORD *a2, _WORD *a3);
 int16_t GetWeaponMountMultiplier_6A636(int16_t result, _WORD *a2, _WORD *a3);
-void sub_6A6A1(int a1);
+void GetScreenDesign_6A6A1(int a1);
 int sub_6A7C8(int16_t a1, int16_t a2);
 int sub_6AB1B();
 int sub_6AB4E();
@@ -10775,22 +10759,22 @@ void sub_6B428(int16_t a1);
 int16_t sub_6B4D7(int16_t a1);
 int sub_6B519(int16_t a1, int16_t a2);
 int sub_6B577(int a1, int a2);
-int sub_6B77B();
-char sub_6B7CF(int a1, int a2, int a3, int a4);
+int CalcDesignArmor_6B77B();
+char CalcDesignCombatSpeed_6B7CF(int a1, int a2, int a3, int a4);
 int DesignHasSpecial_6B7FF(int result, int16_t a2);
 char sub_6B82A(int a1);
 char sub_6B84A(int a1);
-int sub_6B86A(int a1, int a2, int a3, int a4);
+int CalcSpeedByLoad_6B86A(int a1, int a2, int a3, int a4);
 char sub_6B8D2();
 int16_t sub_6B8DB();
 int16_t sub_6B8E5();
-int sub_6B8EF();
-int sub_6B91A();
-int16_t sub_6B949();
+int GetDesignShieldStrength_6B8EF();
+int CalcDesignStructure_6B91A();
+int16_t GetDesignCost_6B949();
 // void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3);
 void sub_6C087(int16_t a1);
 void sub_6C287(int16_t a1);
-char sub_6C47E(int a1, char *a2, int16_t a3, int16_t a4);
+char GetWeaponDamageText_6C47E(int a1, char *a2, int16_t a3, int16_t a4);
 int DrawShipDesignScreen_6C6CD();
 void sub_6C704();
 char GetShipName_6C897(int a1, int a2, int16_t a3, char *a4);
@@ -10805,13 +10789,13 @@ int sub_6D1B4(int16_t a1, int16_t a2, uint16_t a3, int16_t a4);
 void DrawDesignInfo_6D29C();
 int16_t sub_6E091(int16_t a1);
 int sub_6E1A0(int16_t a1, int *a2);
-int16_t sub_6E240(int16_t a1, int16_t a2);
+int16_t SetBlinkingFont_6E240(int16_t a1, int16_t a2);
 int16_t sub_6E2E8(int16_t a1);
 int sub_6E316(int16_t a1);
 int16_t sub_6E369(int16_t a1, int16_t a2);
 int sub_6E38E(int16_t a1, int16_t a2, int16_t a3);
-int sub_6E3D3(int a1, int a2, int a3);
-_BOOL2 sub_6E571();
+int CalcDesignShieldPoints_6E3D3(int a1, int a2, int a3);
+_BOOL2 CanAddWeapon_6E571();
 int sub_6E60E(int16_t a1, int16_t a2, char a3);
 int sub_6E69E(int16_t a1, uint16_t a2);
 int16_t TechLevel_6E70A(int16_t a1, int16_t a2);
@@ -10825,8 +10809,8 @@ _BOOL2 IsBeamWeapon_6EDAE(int16_t a1);
 int sub_6EDC6(int16_t a1);
 int CalcWeaponDamage_6EE8E(int a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
 int16_t GetWeaponType_6EFEB(int16_t a1);
-char sub_6EFF8(char result, _BYTE *a2);
-int sub_6F07F(int16_t a1, char *a2);
+char GetWeaponArcText_6EFF8(char result, _BYTE *a2);
+int GetWeaponModsText_6F07F(int16_t a1, char *a2);
 char sub_6F11C(int16_t a1);
 int sub_6F1CC(uint16_t a1);
 char *GetTechDescLbxName_6F23C(char *a1);
@@ -15061,6 +15045,8 @@ extern char *techName_17EB2A[64];
 #define TECHNAME_AT(off) (techName_17EB2A[((off) / 19) + 1])
 /* wave 182: weapon names - 28-byte records in dseg at 0x17F803 / 0x17F807
    (name pointers stored by LoadTechNames_5DF0A); o = 0x7803 or 0x7807, i = weapon */
+/* a text whose address is kept in 32 bits */
+#define TEXT32(p) ((const char *)(intptr_t)(p))
 #define WEAPON_NAME(o, i) ((char *)(intptr_t)*(uint32_t *)(dseg + (o) + 28 * (i)))
 // vlna 81: nazvy velikosti lodi mimo blob (na x64 se 4bajtovy ukazatel
 // do 36bajtoveho zaznamu nevejde) - viz orion_data.c

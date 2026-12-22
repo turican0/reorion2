@@ -1312,10 +1312,10 @@ int Hook150_1E19E2(int a1)
 }
 
 //----- (001E22FC) --------------------------------------------------------
-/* IsCombatUnitPresent_3E563(eax) -> 0, else CombatUnitHasWorkingSystem_4B0D3 */
+/* IsCombatUnitInStasis_3E563(eax) -> 0, else CombatUnitHasWorkingSystem_4B0D3 */
 _BOOL1 Hook150_1E22FC(int a1, int a2)
 {
-  if ( g_orion150 && IsCombatUnitPresent_3E563(a1) )
+  if ( g_orion150 && IsCombatUnitInStasis_3E563(a1) )
     return 0;
   return CombatUnitHasWorkingSystem_4B0D3(a1, a2);
 }
@@ -1347,10 +1347,10 @@ int Hook150_1E0249(int a1, int a2, int a3, int a4)
 }
 
 //----- (001E1A7F) --------------------------------------------------------
-/* IsCombatUnitPresent_3E563 0 and byte 1E1B04 -> CombatUnitHasWorkingSystem_4B0D3(eax, 34) == 0 */
+/* IsCombatUnitInStasis_3E563 0 and byte 1E1B04 -> CombatUnitHasWorkingSystem_4B0D3(eax, 34) == 0 */
 _BOOL1 Hook150_1E1A7F(int a1)
 {
-  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
+  _BOOL1 r = IsCombatUnitInStasis_3E563(a1);
 
   if ( g_orion150 && !r && *ECODE150(0x1E1B04) )
     r = !CombatUnitHasWorkingSystem_4B0D3(a1, 34);
@@ -2053,11 +2053,11 @@ int Hook150_1E1788(int a1, int a2, int a3, int16_t *a4, uint8_t *var4A)
 }
 
 //----- (001E1AAF) --------------------------------------------------------
-/* 4321A: IsCombatUnitPresent_3E563; 0 -> (byte 1E1B04 and CombatUnitHasWorkingSystem_4B0D3(a1, 34) == 0) or (!word_17D853 and byte +20h of
+/* 4321A: IsCombatUnitInStasis_3E563; 0 -> (byte 1E1B04 and CombatUnitHasWorkingSystem_4B0D3(a1, 34) == 0) or (!word_17D853 and byte +20h of
    record a1 != di) */
 _BOOL1 Hook150_1E1AAF(int a1, int di)
 {
-  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
+  _BOOL1 r = IsCombatUnitInStasis_3E563(a1);
 
   if ( !g_orion150 || r )
     return r;
@@ -2116,10 +2116,10 @@ void Hook150_1E20C4(int a1, int a2, int a3, int16_t *v16)
 }
 
 //----- (001E1B65) --------------------------------------------------------
-/* 4A623, 4A7BE, 4D093 (si = eax there): IsCombatUnitPresent_3E563 0 and byte 1E1B04 == 1 -> CombatUnitHasWorkingSystem_4B0D3(si, 34) ^ 1 */
+/* 4A623, 4A7BE, 4D093 (si = eax there): IsCombatUnitInStasis_3E563 0 and byte 1E1B04 == 1 -> CombatUnitHasWorkingSystem_4B0D3(si, 34) ^ 1 */
 _BOOL1 Hook150_1E1B65(int a1)
 {
-  _BOOL1 r = IsCombatUnitPresent_3E563(a1);
+  _BOOL1 r = IsCombatUnitInStasis_3E563(a1);
 
   if ( g_orion150 && !r && *ECODE150(0x1E1B04) == 1 )
     r = (CombatUnitHasWorkingSystem_4B0D3((int16_t)a1, 34) ^ 1) & 1;
@@ -2145,14 +2145,14 @@ int Hook150_1E495D(int a1, unsigned int a2)
 }
 
 //----- (001E1B41) --------------------------------------------------------
-/* 48BF9 in RunCombat_47939 (jmp 1E1B41, back at 48C1A): TacticalCombatLoop_42F7F(0, byte 1E1B04), sub_1E8A58, sub_4A5CE (eax as
-   TacticalCombatLoop_42F7F left it - sub_4A5CE compares it only without word_17D853 == 1, 4A612 sub_1E1BAC), byte 1E1B04 ^= 1;
-   instead of 1.31's TacticalCombatLoop_42F7F(0, 0), sub_4A5CE(si), sub_4A5CE(di), TacticalCombatLoop_42F7F(0, 1) */
+/* 48BF9 in RunCombat_47939 (jmp 1E1B41, back at 48C1A): TacticalCombatLoop_42F7F(0, byte 1E1B04), sub_1E8A58, ApplyPlasmaWebs_4A5CE (eax as
+   TacticalCombatLoop_42F7F left it - ApplyPlasmaWebs_4A5CE compares it only without word_17D853 == 1, 4A612 sub_1E1BAC), byte 1E1B04 ^= 1;
+   instead of 1.31's TacticalCombatLoop_42F7F(0, 0), ApplyPlasmaWebs_4A5CE(si), ApplyPlasmaWebs_4A5CE(di), TacticalCombatLoop_42F7F(0, 1) */
 void Hook150_1E1B41(int si, int ebx)
 {
   TacticalCombatLoop_42F7F(0, *ECODE150(0x1E1B04), ebx);
   sub_1E8A58();
-  sub_4A5CE(si);
+  ApplyPlasmaWebs_4A5CE(si);
   *ECODE150(0x1E1B04) ^= 1;
 }
 
@@ -2246,7 +2246,7 @@ char *Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 }
 
 //----- (001E096A) --------------------------------------------------------
-/* 6B72E: pusha / sub_6E8DA(word [ebp+7Ah] = v23 of sub_6B577) / popa / call sub_6B86A */
+/* 6B72E: pusha / sub_6E8DA(word [ebp+7Ah] = v23 of sub_6B577) / popa / call CalcSpeedByLoad_6B86A */
 void Hook150_1E096A(int v23)
 {
   if ( g_orion150 )

@@ -273,7 +273,7 @@ void DrawShipDetails_7670E( int a1)
       v45 = v44 + v70 + (uint8_t*)ships_197F9C;
       if ( *(int16_t *)(v45 + 28) > -1 && *(_BYTE *)(v45 + 30) )
       {
-        sub_6EFF8(*(_BYTE *)(v45 + 32), v68);
+        GetWeaponArcText_6EFF8(*(_BYTE *)(v45 + 32), v68);
         v46 = v44 + v70 + (uint8_t*)ships_197F9C;
         if ( *(_BYTE *)(v46 + 30) == 1 )
           v47 = (char *)WEAPON_NAME(0x7803, *(int16_t *)(v46 + 28));

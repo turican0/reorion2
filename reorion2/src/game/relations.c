@@ -65,17 +65,17 @@ void sub_4D18E()
   unit->unknown50 = 5;
   unit->unknown51 = 6;
   strength = armorTypes_17F638[unit->unknown51].strength;
-  unit->unknown170 = 3 * (size->unknown8 + size->unknown8 * strength / 100);
-  unit->armor = 3 * (size->unknown6 + size->unknown6 * strength / 100);
+  unit->structure = 3 * (size->structure + size->structure * strength / 100);
+  unit->armor = 3 * (size->armor + size->armor * strength / 100);
   if ( g_orion150 )   /* 1.50 4D24A: word 23CD52 / 2 */
     space = *(uint16_t *)Hook150_Eseg(0x23CD52) / 2;
   else
-    space = 5 * size->unknown2 / 4 / 2;
+    space = 5 * size->space / 4 / 2;
   unit->size = g_orion150 ? 8 : 4;   /* 1.50 4D256 */
   unit->pictureIndex = 5;
   unit->shipIndex = -1;
   unit->unknown49 = 0;
-  unit->unknown38 = 0;
+  unit->shieldType = 0;
   unit->status = 0;
   unit->owner = combatDefender_19988E;
   unit->originalOwner = combatDefender_19988E;
@@ -102,11 +102,11 @@ void sub_4D18E()
   unit->retreat = 0;
   unit->unknown175 = size->unknown4;
   CalcDesignCombatStats_36470((int)(intptr_t)unit);
-  unit->unknown39 = 0;
+  unit->shieldStrength = 0;
   if ( g_orion150 )   /* 1.50 4D739: sub_1E145B */
     unit->size = *Hook150_Eseg(0x23F09F) ? 5 : 4;
   for ( i = 0; i < 4; ++i )
-    unit->unknown41[i] = unit->unknown39;
+    unit->shields[i] = unit->shieldStrength;
   ++numCombatUnits_1998C0;
 }
 

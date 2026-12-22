@@ -1702,7 +1702,7 @@ char sub_27F9F(int a1)
   v11 = 0;
   while ( v0 < numCombatUnits_1998C0 )
   {
-    if ( !combatUnits_192864[v0].status && v0 != v9 && !IsCombatUnitPresent_3E563(v0) )
+    if ( !combatUnits_192864[v0].status && v0 != v9 && !IsCombatUnitInStasis_3E563(v0) )
     {
       v3 = sub_2885A(v9, v0);
       if ( combatUnits_192864[v0].owner == combatUnits_192864[v9].owner )
@@ -1981,7 +1981,7 @@ char sub_28168( int a1)
       return v52;   /* wave 184: 285B7 mov al, [var_4] */
     }
     v39 = i;
-    if ( combatUnits_192864[v39].status || i == a1 || IsCombatUnitPresent_3E563(i) )
+    if ( combatUnits_192864[v39].status || i == a1 || IsCombatUnitInStasis_3E563(i) )
       continue;
     v34 = a1;
     v13 = Hook150_1E0C69(a1, i);   /* 1.50 0282E8; wave 184: 282E8 result */
@@ -2054,7 +2054,7 @@ int sub_285C6(int a1)
     if ( !combatUnits_192864[v2].status
       && !v3->captured
       && v3->owner == v5
-      && IsCombatUnitPresent_3E563(i)
+      && IsCombatUnitInStasis_3E563(i)
       && combatUnits_192864[v2].size < v6 )
     {
       v6 = combatUnits_192864[v2].size;
@@ -2087,7 +2087,7 @@ int sub_2864A( int a1)
     if ( !v8->status && !v8->captured && (uint16_t)v8->owner != (uint16_t)a1 )
     {
       ++v6;
-      if ( IsCombatUnitPresent_3E563(i) )
+      if ( IsCombatUnitInStasis_3E563(i) )
         ++v5;
     }
   }

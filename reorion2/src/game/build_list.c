@@ -1990,7 +1990,7 @@ void QueueShipRefit_B2190()
       0x63u);
     v4 = ships_197F9C;
     ships_197F9C[v1].status = 4;
-    v5 = shipSizes_18001E[v4[v1].design.size].unknown0;
+    v5 = shipSizes_18001E[v4[v1].design.size].cost;
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              v5 / 4,
@@ -2000,7 +2000,7 @@ void QueueShipRefit_B2190()
                                                                          * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
-      v7 = shipSizes_18001E[ships_197F9C[v1].design.size].unknown0;
+      v7 = shipSizes_18001E[ships_197F9C[v1].design.size].cost;
       v6 = v7 / 4;
     }
     else

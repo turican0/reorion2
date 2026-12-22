@@ -987,7 +987,7 @@ int sub_1E1775(int a1, int a2)
   {
     if ( !*(_BYTE *)(((int)(intptr_t)combatUnits_192864) + 313 * a1 + 36) )
     {
-      IsCombatUnitPresent_3E563(a1);
+      IsCombatUnitInStasis_3E563(a1);
       JUMPOUT(0x430B6);
     }
   }
@@ -1689,7 +1689,7 @@ char sub_1E1A7F(int a1)
   int16_t v3; // ax
 
   a1 = (int16_t)a1;
-  result = IsCombatUnitPresent_3E563(a1);
+  result = IsCombatUnitInStasis_3E563(a1);
   if ( !result )
   {
     if ( byte_1E1B04 )
@@ -1710,7 +1710,7 @@ char sub_1E1AAF(int a1, int a2)
   int16_t v4; // ax
 
   a2 = (int16_t)a2;
-  result = IsCombatUnitPresent_3E563(a1);
+  result = IsCombatUnitInStasis_3E563(a1);
   if ( !result )
   {
     if ( byte_1E1B04 )
@@ -1758,7 +1758,7 @@ char sub_1E1B65(int a1, int a2)
 
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  result = IsCombatUnitPresent_3E563(a1);
+  result = IsCombatUnitInStasis_3E563(a1);
   if ( !result && byte_1E1B04 == 1 )
     return CombatUnitHasWorkingSystem_4B0D3(a2, 34) ^ 1;
   return result;
@@ -2300,7 +2300,7 @@ int sub_1E1D2C(int a1, int a2, int a3, int a4)
   {
     if ( !LOWORD(dword_17D853) )
       JUMPOUT(0x44E65);
-    sub_4A790();
+    RechargeShields_4A790();
     sub_4CFE7();
     return sub_1E1BF6(v9);
   }
@@ -2322,7 +2322,7 @@ int sub_1E1D52()
 
   if ( LOWORD(dword_17D853) == 1 )
     JUMPOUT(0x44CD2);
-  sub_4A790();
+  RechargeShields_4A790();
   sub_4CFE7();
   return sub_1E1BF6(v0);
 }
@@ -2928,7 +2928,7 @@ char sub_1E22FC(int a1, int a2)
 {
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  if ( IsCombatUnitPresent_3E563(a1) )
+  if ( IsCombatUnitInStasis_3E563(a1) )
     return 0;
   else
     return CombatUnitHasWorkingSystem_4B0D3(a1, a2);
@@ -2945,7 +2945,7 @@ int sub_1E2318(int a1, int a2, int a3, int a4, int a5, int a6)
   char v12; // al
 
   a3 = (int16_t)a3;
-  if ( IsCombatUnitPresent_3E563(a3) )
+  if ( IsCombatUnitInStasis_3E563(a3) )
   {
     *(_DWORD *)(a4 - 16) = 313 * a3;
     v7 = *(_DWORD *)(a4 - 16) + ((int)(intptr_t)combatUnits_192864);

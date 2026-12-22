@@ -3270,11 +3270,11 @@ void sub_AC136(int a1, int a2, int a3)
   }
   v_dx = 0;   /* AC350 */
   for ( v_bx = 0; v_bx < v14; ++v_bx )
-    v_dx += (int16_t)((Random_1247A0((int16_t)(weaponTypes_17F803[34].unknown22 - weaponTypes_17F803[34].unknown20 + 1)) + weaponTypes_17F803[34].unknown20 - 1)
+    v_dx += (int16_t)((Random_1247A0((int16_t)(weaponTypes_17F803[34].maxDamage - weaponTypes_17F803[34].minDamage + 1)) + weaponTypes_17F803[34].minDamage - 1)
                     * (combatUnits_192864[v_si].size + 1));
   v_dx = (int16_t)(v_dx * word_199224[combatUnits_192864[v24].owner] / 100);   /* AC3A0 */
-  if ( combatUnits_192864[v_si].structureDamage + v_dx > combatUnits_192864[v_si].unknown170 )
-    v_dx = combatUnits_192864[v_si].unknown170 - combatUnits_192864[v_si].structureDamage;
+  if ( combatUnits_192864[v_si].structureDamage + v_dx > combatUnits_192864[v_si].structure )
+    v_dx = combatUnits_192864[v_si].structure - combatUnits_192864[v_si].structureDamage;
   combatUnits_192864[v_si].structureDamage += v_dx;   /* AC40E */
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
@@ -3977,8 +3977,8 @@ LABEL_32:
 LABEL_36:
   v22 = v33;
   v23 = word_199224[combatUnits_192864[v29].owner];
-  v24 = v23 * weaponTypes_17F803[v22].unknown20 / 100;
-  v25 = v23 * weaponTypes_17F803[v22].unknown22 / 100;
+  v24 = v23 * weaponTypes_17F803[v22].minDamage / 100;
+  v25 = v23 * weaponTypes_17F803[v22].maxDamage / 100;
   v26 = 0;
   v27 = v25 - v24;
   while ( v26 < (int16_t)v35 )
@@ -3987,7 +3987,7 @@ LABEL_36:
     v32 = v27 * (int16_t)Random_1247A0(0x64u) / 100 + (int16_t)v24 + (int16_t)v32;
   }
   result = ((int)(intptr_t)combatUnits_192864) + 313 * a2;
-  combatUnits_192864[a2].unknown67 += v32;
+  combatUnits_192864[a2].plasmaWeb += v32;
   return result;
 }
 
@@ -4364,7 +4364,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
     sub_112C96(v21, 10);
     ReleaseBlock_1113CC(mainPool_192ED4, 10);
   }
-  v15 = (int16_t)v28 * weaponTypes_17F803[38].unknown22 * word_199224[combatUnits_192864[a1].owner] / 100;
+  v15 = (int16_t)v28 * weaponTypes_17F803[38].maxDamage * word_199224[combatUnits_192864[a1].owner] / 100;
   v32 = 0;
   v34 = 0;
   v35 = 0;
@@ -4678,7 +4678,7 @@ LABEL_27:
   {
     v16 = v15;
     if ( !combatUnits_192864[v16].status
-      && !IsCombatUnitPresent_3E563(v15)
+      && !IsCombatUnitInStasis_3E563(v15)
       && v15 != (_WORD)v89
       && combatUnits_192864[v16].status != 5
       && !(g_orion150 && combatUnits_192864[v16].unknown64 == 4) )   /* 1.50 0AE012: sub_1E12E1 */
@@ -4894,8 +4894,8 @@ LABEL_103:
         v46 = 0;
         for ( j = 0; j < a5; ++j )
         {
-          v96 = weaponTypes_17F803[44].unknown22;
-          v46 += weaponTypes_17F803[44].unknown20 + Random_1247A0(weaponTypes_17F803[44].unknown22 - weaponTypes_17F803[44].unknown20 + 1) - 1;
+          v96 = weaponTypes_17F803[44].maxDamage;
+          v46 += weaponTypes_17F803[44].minDamage + Random_1247A0(weaponTypes_17F803[44].maxDamage - weaponTypes_17F803[44].minDamage + 1) - 1;
         }
 LABEL_113:
         v48 = 313 * (int16_t)v89;
@@ -4908,8 +4908,8 @@ LABEL_114:
         v46 = 0;
         for ( k = 0; k < a5; ++k )
         {
-          v96 = weaponTypes_17F803[36].unknown22;
-          v46 += weaponTypes_17F803[36].unknown20 + Random_1247A0(weaponTypes_17F803[36].unknown22 - weaponTypes_17F803[36].unknown20 + 1) - 1;
+          v96 = weaponTypes_17F803[36].maxDamage;
+          v46 += weaponTypes_17F803[36].minDamage + Random_1247A0(weaponTypes_17F803[36].maxDamage - weaponTypes_17F803[36].minDamage + 1) - 1;
         }
         v49 = 313 * (int16_t)v89;
         v48 = ((int)(intptr_t)combatUnits_192864);
@@ -4918,8 +4918,8 @@ LABEL_114:
         v46 = 0;
         for ( m = 0; m < a5; ++m )
         {
-          v96 = weaponTypes_17F803[13].unknown22;
-          v46 += weaponTypes_17F803[13].unknown20 + Random_1247A0(weaponTypes_17F803[13].unknown22 - weaponTypes_17F803[13].unknown20 + 1) - 1;
+          v96 = weaponTypes_17F803[13].maxDamage;
+          v46 += weaponTypes_17F803[13].minDamage + Random_1247A0(weaponTypes_17F803[13].maxDamage - weaponTypes_17F803[13].minDamage + 1) - 1;
         }
         goto LABEL_113;
     }
@@ -4958,8 +4958,8 @@ LABEL_133:
         v60 = 0;
         for ( ii = 0; ii < a5; ++ii )
         {
-          v96 = weaponTypes_17F803[44].unknown22;
-          v60 += weaponTypes_17F803[44].unknown20 + Random_1247A0(weaponTypes_17F803[44].unknown22 - weaponTypes_17F803[44].unknown20 + 1) - 1;
+          v96 = weaponTypes_17F803[44].maxDamage;
+          v60 += weaponTypes_17F803[44].minDamage + Random_1247A0(weaponTypes_17F803[44].maxDamage - weaponTypes_17F803[44].minDamage + 1) - 1;
         }
         v62 = 313 * (int16_t)v89;
         v63 = ((int)(intptr_t)combatUnits_192864);
@@ -4975,8 +4975,8 @@ LABEL_141:
         v60 = 0;
         for ( jj = 0; jj < a5; ++jj )
         {
-          v97 = weaponTypes_17F803[36].unknown22;
-          v60 += weaponTypes_17F803[36].unknown20 + Random_1247A0(weaponTypes_17F803[36].unknown22 - weaponTypes_17F803[36].unknown20 + 1) - 1;
+          v97 = weaponTypes_17F803[36].maxDamage;
+          v60 += weaponTypes_17F803[36].minDamage + Random_1247A0(weaponTypes_17F803[36].maxDamage - weaponTypes_17F803[36].minDamage + 1) - 1;
         }
         v63 = 313 * (int16_t)v89;
         v62 = ((int)(intptr_t)combatUnits_192864);
@@ -4985,8 +4985,8 @@ LABEL_141:
         v69 = 0;
         for ( kk = 0; kk < a5; ++kk )
         {
-          v96 = weaponTypes_17F803[13].unknown22;
-          v69 += weaponTypes_17F803[13].unknown20 + Random_1247A0(weaponTypes_17F803[13].unknown22 - weaponTypes_17F803[13].unknown20 + 1) - 1;
+          v96 = weaponTypes_17F803[13].maxDamage;
+          v69 += weaponTypes_17F803[13].minDamage + Random_1247A0(weaponTypes_17F803[13].maxDamage - weaponTypes_17F803[13].minDamage + 1) - 1;
         }
         v65 = word_199224[combatUnits_192864[(int16_t)v89].owner];
         v66 = v69;
@@ -5193,7 +5193,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
     DWORD2(v61) = v24;
     v25 = HIDWORD(v61) - v23 + v67;
     v26 = &combatUnits_192864[v56];
-    v26->unknown67 = 0;
+    v26->plasmaWeb = 0;
     LODWORD(v61) = v25;
     v26->status = 5;
     v27 = SetPageBack_124D7A();
@@ -5394,7 +5394,7 @@ LABEL_20:
             v62 = v12;
             v60 = HIDWORD(v61) - v11 + v67;
             word_1998FC = a1;
-            combatUnits_192864[a1].unknown67 = 0;
+            combatUnits_192864[a1].plasmaWeb = 0;
             v13 = SetPageBack_124D7A();
             DrawCombatScreen_2C6BA(v13);
             CopyBackToOff_124E36();

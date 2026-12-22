@@ -7383,7 +7383,7 @@ LABEL_48:
             if ( *(_BYTE *)(v13 + ((int)(intptr_t)(eseg + 0x159DE))) )
               goto LABEL_30;
 LABEL_43:
-            LOBYTE(i) = IsCombatUnitPresent_3E563(v13);
+            LOBYTE(i) = IsCombatUnitInStasis_3E563(v13);
             if ( !(_BYTE)i )
             {
 LABEL_33:
@@ -7402,7 +7402,7 @@ LABEL_38:
             {
               if ( (_BYTE)a2 )
                 goto LABEL_33;
-              LOBYTE(i) = IsCombatUnitPresent_3E563(v13);
+              LOBYTE(i) = IsCombatUnitInStasis_3E563(v13);
               if ( !(_BYTE)i )
                 goto LABEL_33;
               goto LABEL_30;

@@ -710,7 +710,7 @@ LABEL_15:
           while ( v8 < (int16_t)dword_1998C0 )
           {
             v9 = 313 * v8;
-            if ( !*(_BYTE *)(v9 + ((int)(intptr_t)combatUnits_192864) + 36) && !IsCombatUnitPresent_3E563(v8) && v8 != *(_WORD *)(a1 - 760) )
+            if ( !*(_BYTE *)(v9 + ((int)(intptr_t)combatUnits_192864) + 36) && !IsCombatUnitInStasis_3E563(v8) && v8 != *(_WORD *)(a1 - 760) )
             {
               sub_1E12E1(((int)(intptr_t)combatUnits_192864), v9);
               if ( !v10 )

@@ -565,7 +565,7 @@ int InitPictureHeader_12D943( int a1, int a2, _WORD *a3)
 
   curFlic_1BC2A8 = (type_flic_header *)a3;
   *a3 = a1;
-  curFlic_1BC2A8->unknown2 = a2;
+  curFlic_1BC2A8->height = a2;
   curFlic_1BC2A8->unknown4 = 0;
   curFlic_1BC2A8->unknown6 = 1;
   curFlic_1BC2A8->unknown8 = 0;

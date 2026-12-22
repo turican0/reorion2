@@ -1446,7 +1446,7 @@ void sub_1E0AB0(int a1, int a2)
     *(_DWORD *)(a2 + 122) = v8;
     if ( word_1999BC == v9 + 1000 && *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * *(int16_t *)(a2 + 122) + 53) > 0 )
     {
-      sub_6E240(2, 2);
+      SetBlinkingFont_6E240(2, 2);
     }
     else if ( word_1999BC == *(int16_t *)(a2 + 102) + 1000
            && (v7 = *(int16_t *)(a2 + 122), *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v7 + 53) <= 0) )
@@ -1461,8 +1461,8 @@ void sub_1E0AB0(int a1, int a2)
     if ( *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + v10 + 53) > 0 )
     {
       v11 = *(int16_t *)(a2 + 102);
-      sub_6F07F(*(_WORD *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v11 + 93), (char *)(a2 - 46));
-      sub_6EFF8(*(_BYTE *)(v11 + ((int)(intptr_t)shipDesignState_1927A8) + 85), (_BYTE *)(a2 + 58));
+      GetWeaponModsText_6F07F(*(_WORD *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v11 + 93), (char *)(a2 - 46));
+      GetWeaponArcText_6EFF8(*(_BYTE *)(v11 + ((int)(intptr_t)shipDesignState_1927A8) + 85), (_BYTE *)(a2 + 58));
       v12 = ((int)(intptr_t)shipDesignState_1927A8) + v10;
       if ( *(int16_t *)(v12 + 69) <= 1 )
         v13 = (char *)*((&off_17F803) + 7 * *(int16_t *)(v12 + 53));
@@ -1485,7 +1485,7 @@ void sub_1E0AB0(int a1, int a2)
       v17 = *(int16_t *)(a2 + 122);
       v18 = *(_WORD *)(a2 + 110);
       PrintNumberRight_121153(49, v18, *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v17 + 69), 0);
-      sub_6C47E(v17, (char *)(a2 - 126), -1, -1);
+      GetWeaponDamageText_6C47E(v17, (char *)(a2 - 126), -1, -1);
       if ( !strcmp(a2 - 126, aSpecial) )
       {
         sub_8EBBB(1);
@@ -1552,17 +1552,17 @@ void sub_1E0AB0(int a1, int a2)
           *(_DWORD *)(a2 + 110) = (127 - *(int16_t *)(a2 + 114) * (uint8_t)byte_199EED) / 2
                                 - 14
                                 + *(int16_t *)(a2 + 110);
-        if ( sub_6E571() )
+        if ( CanAddWeapon_6E571() )
         {
           SetFontStyle_120BB5(2, a2 + 42);
-          sub_6E240(2, 2);
+          SetBlinkingFont_6E240(2, 2);
           v33 = 383;
         }
         else
         {
           qmemcpy((void *)(a2 + 70), BuildColorRamp_8E5C5(2u, 73, 77), 8u);
           SetFontStyle_120BB5(2, a2 + 70);
-          sub_6E240(2, 2);
+          SetBlinkingFont_6E240(2, 2);
           if ( dword_19B9A4 > 0 )
             v33 = 24;
           else
@@ -1591,7 +1591,7 @@ void sub_1E0AB0(int a1, int a2)
         if ( word_1999BC == v37 + 2000 && *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v38 + 181) > 0 )
         {
           SetFontStyle_120BB5(2, a2 + 42);
-          sub_6E240(2, 2);
+          SetBlinkingFont_6E240(2, 2);
         }
         else if ( word_1999BC == v37 + 2000 && *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v38 + 181) <= 0 )
         {
@@ -1618,18 +1618,18 @@ void sub_1E0AB0(int a1, int a2)
               *(_DWORD *)(a2 + 118) = (125 - (uint8_t)byte_199EF3 * *(int16_t *)(a2 + 126)) / 2
                                     - 14
                                     + *(int16_t *)(a2 + 118);
-            sub_6E42E();
+            CanAddSpecial_6E42E();
             if ( v42 )
             {
               SetFontStyle_120BB5(2, a2 + 42);
-              sub_6E240(2, 2);
+              SetBlinkingFont_6E240(2, 2);
               v43 = 384;
             }
             else
             {
               qmemcpy((void *)(a2 + 78), BuildColorRamp_8E5C5(2u, 73, 78), 8u);
               SetFontStyle_120BB5(2, a2 + 78);
-              sub_6E240(2, 2);
+              SetBlinkingFont_6E240(2, 2);
               if ( dword_19B9A4 > 0 )
                 v43 = 25;
               else
@@ -1652,7 +1652,7 @@ void sub_1E0AB0(int a1, int a2)
           v47 = (24 - GetFontHeight_122259()) / 2 + 444;
           v48 = GetHString_7A990(0x185u);
           Print_1212B3(24, v47, v48);
-          v49 = sub_6B949();
+          v49 = GetDesignCost_6B949();
           PrintNumberRight_121153(135, (int16_t)v47, v49, 0);
           v50 = GetHString_7A990(0x63u);
           Print_1212B3(163, v47, v50);

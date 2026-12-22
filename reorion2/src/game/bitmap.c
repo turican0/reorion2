@@ -67,7 +67,7 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   {
     *(_WORD *)curFlic_1BC2A8 = v6;
     result = v12 * a4 / 100;
-    curFlic_1BC2A8->unknown2 = v9;
+    curFlic_1BC2A8->height = v9;
   }
   return result;
 }
@@ -533,9 +533,9 @@ int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
   int16_t v16; // [esp+A8h] [ebp-4h]
 
   curFlic_1BC2A8 = a2;
-  v13 = a2->unknown0;
-  v14 = (int16_t)a2->unknown2;
-  CreateBlankPicture_12D8F5((uint16_t)a2->unknown0, v14, a1);
+  v13 = a2->width;
+  v14 = (int16_t)a2->height;
+  CreateBlankPicture_12D8F5((uint16_t)a2->width, v14, a1);
   curFlic_1BC2A8 = a2;
   if ( (a2->unknown11 & 3) == 1 )
     return (int)MemCopy_12779E(

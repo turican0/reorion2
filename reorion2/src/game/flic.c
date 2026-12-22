@@ -62,8 +62,8 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
   a2 = (int16_t)a2;
   v7 = 0;
   curFlic_1BC2A8 = a3;
-  v12 = (uint16_t)a3->unknown0 + a1 - 1;
-  v11 = (uint16_t)a3->unknown2 + a2 - 1;
+  v12 = (uint16_t)a3->width + a1 - 1;
+  v11 = (uint16_t)a3->height + a2 - 1;
   if ( (a3->unknown11 & 0x10) != 0 )
     sub_12AE00();
   v3 = ((int)(intptr_t)curFlic_1BC2A8);
@@ -137,7 +137,7 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
       if ( !*(_WORD *)curFlic_1BC2A8 )
         return result;
       result = ((int)(intptr_t)curFlic_1BC2A8);
-      if ( !(uint16_t)curFlic_1BC2A8->unknown2 )
+      if ( !(uint16_t)curFlic_1BC2A8->height )
         return result;
       v3 = a2;
       sub_138CEE(a1, a2, *(int16_t *)curFlic_1BC2A8 + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
@@ -245,7 +245,7 @@ int sub_12A914( int a1, int a2, int a3)
   int16_t v17; // [esp+50h] [ebp-10h]
   int16_t v18; // [esp+54h] [ebp-Ch]
 
-  v17 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v17 = (uint16_t)curFlic_1BC2A8->height;
   v9 = *(uint16_t *)(a3 + 2);
   v11 = a1 + (v9 + a2) * HIDWORD(qword_184530);
   v8 = v11;
@@ -306,7 +306,7 @@ int sub_12AAA1( int a1, int a2, int a3)
   int16_t v12; // [esp+4Ch] [ebp-Ch]
   uint8_t v13; // [esp+50h] [ebp-8h]
 
-  v12 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v12 = (uint16_t)curFlic_1BC2A8->height;
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -359,7 +359,7 @@ int sub_12ABCC( int a1, int a2, int a3)
   uint8_t v11; // [esp+30h] [ebp-8h]
 
   v10 = *(_WORD *)curFlic_1BC2A8;
-  v9 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v9 = (uint16_t)curFlic_1BC2A8->height;
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
   v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
@@ -400,7 +400,7 @@ int sub_12ACA4( int a1, int a2, int a3)
   int16_t v12; // [esp+4Ch] [ebp-Ch]
   uint8_t v13; // [esp+50h] [ebp-8h]
 
-  v12 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v12 = (uint16_t)curFlic_1BC2A8->height;
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -483,7 +483,7 @@ int sub_12AEC0( int a1, int a2, int a3)
   uint8_t v11; // [esp+30h] [ebp-8h]
 
   v10 = *(_WORD *)curFlic_1BC2A8;
-  v9 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v9 = (uint16_t)curFlic_1BC2A8->height;
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
   v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
@@ -568,7 +568,7 @@ int sub_12B0B7( int a1, int a2, int a3)
 
   v7 = 0;
   dword_1BB8A4(5 * (dword_1BBA64 >> 16));
-  v15 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v15 = (uint16_t)curFlic_1BC2A8->height;
   v10 = *(uint16_t *)(a3 + 2);
   v11 = a1 + (v10 + a2) * HIDWORD(qword_184530);
   v8 = v11;
@@ -991,7 +991,7 @@ int sub_12BAEB( int a1, int a2, int a3)
   int16_t v11; // [esp+38h] [ebp-18h]
   int16_t v12; // [esp+4Ch] [ebp-4h]
 
-  v12 = (uint16_t)curFlic_1BC2A8->unknown2;
+  v12 = (uint16_t)curFlic_1BC2A8->height;
   v8 = *(uint16_t *)(a3 + 2);
   v9 = a1 + (v8 + a2) * HIDWORD(qword_184530);
   v7 = v9;
@@ -1080,10 +1080,10 @@ int sub_12BC0B( int a1, int a2, int a3)
     v20 = dword_1BBA4E - v17 + 1;
   else
     v20 = v25 + a1 - v17;
-  if ( (int16_t)((uint16_t)curFlic_1BC2A8->unknown2 + a2 - 1) >= (int16_t)dword_1BBA52 )
+  if ( (int16_t)((uint16_t)curFlic_1BC2A8->height + a2 - 1) >= (int16_t)dword_1BBA52 )
     v21 = dword_1BBA52 - v19 + 1;
   else
-    v21 = (uint16_t)curFlic_1BC2A8->unknown2 + a2 - v19;
+    v21 = (uint16_t)curFlic_1BC2A8->height + a2 - v19;
   v9 = *(uint16_t *)(a3 + 2);
   v7 = a1 + v19 * HIDWORD(qword_184530);
   v8 = v7;

@@ -85,8 +85,8 @@ int sub_5EB72( int a1, int a2, int a3)
     else
     {
       v11 = v24 + 5;
-      v12 = shipSizes_18001E[v11].unknown2;
-      WORD2(v12) = shipSizes_18001E[v11].unknown2;
+      v12 = shipSizes_18001E[v11].space;
+      WORD2(v12) = shipSizes_18001E[v11].space;
       v25 = HIDWORD(v12) - SWORD2(v12) / 2;
       if ( g_orion150 )   /* 1.50 05EC5D, 05EC90, 05ECD6, 5EC72, 5EC98, 5ECBB: sub_1EA2DF instead of / 4, / 2, ecx 10h */
       {
@@ -111,21 +111,21 @@ int sub_5EB72( int a1, int a2, int a3)
       }
     }
     v13 = GetPlayerShieldStrength_5F871(v23, (uint16_t)v9);
-    v14 = weaponTypes_17F803[v28].unknown22 - v13;
+    v14 = weaponTypes_17F803[v28].maxDamage - v13;
     if ( v14 < 0 )
       v14 = 0;
     v15 = v14 * (int16_t)v27 * v30 / 100;
-    v16 = 3 * weaponTypes_17F803[v28].unknown22 / 2 - v13;
+    v16 = 3 * weaponTypes_17F803[v28].maxDamage / 2 - v13;
     if ( v16 < 0 )
       v16 = 0;
     v17 = v30 * (int16_t)v31 * v16 / 100 + v15;
-    v18 = weaponTypes_17F803[v26].unknown22 - v13;
+    v18 = weaponTypes_17F803[v26].maxDamage - v13;
     if ( v18 < 0 )
       v18 = 0;
     v2 = (int16_t)v10 * v18 + v17;
     if ( !byte_199CB4 )
     {
-      v19 = shipSizes_18001E[v24 + 5].unknown8;
+      v19 = shipSizes_18001E[v24 + 5].structure;
       if ( v19 > 100 )
         v20 = ((v19 - 100) / 4) + 100;
       else
@@ -290,7 +290,7 @@ unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
     if ( (*(_BYTE *)(v9 + 33) & 0x40) == 0 && v10 != 34 && v10 != 13 )
       break;
     v11 = *(uint8_t *)(v9 + 31);
-    v12 = weaponTypes_17F803[v10].unknown22;
+    v12 = weaponTypes_17F803[v10].maxDamage;
 LABEL_30:
     v17 = v12 * v11;
     if ( v17 )
@@ -379,7 +379,7 @@ LABEL_43:
       }
 LABEL_22:
       v14 = 28 * v10;
-      LOWORD(v14) = weaponTypes_17F803[v10].unknown22;
+      LOWORD(v14) = weaponTypes_17F803[v10].maxDamage;
       v35 = v14;
       v15 = v31 + 8 * v8;
       if ( (*(_BYTE *)(v15 + 33) & 2) != 0 )
@@ -528,9 +528,9 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
       {
         v11 = *(int16_t *)(v10 + 28);
         if ( weaponTypes_17F803[v11].type && weaponTypes_17F803[v11].type != 2 )
-          v12 = weaponTypes_17F803[v11].unknown22;
+          v12 = weaponTypes_17F803[v11].maxDamage;
         else
-          v12 = weaponTypes_17F803[ships_197F9C[(int16_t)a1].design.weapons[i].type].unknown22 / 2;
+          v12 = weaponTypes_17F803[ships_197F9C[(int16_t)a1].design.weapons[i].type].maxDamage / 2;
         for ( j = 0; j < 4; ++j )
         {
           v24 = ships_197F9C[(int16_t)a1].design.weapons[i].workingCount;
@@ -574,7 +574,7 @@ int sub_5F524(int a1, int a2)
   v2 = GetBestMissile_56BFA(a1);
   v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
-  v4 = weaponTypes_17F803[v2].unknown22 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
+  v4 = weaponTypes_17F803[v2].maxDamage - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, v3);
   if ( v4 < 0 )
     v4 = 0;
   v4 = 2 * v4 * (int16_t)v3;
@@ -598,7 +598,7 @@ int sub_5F5A3(int a1, int a2)
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
   v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
-  v5 = 3 * weaponTypes_17F803[v2].unknown22 / 2 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
+  v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - (int16_t)GetPlayerShieldStrength_5F871((int16_t)a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
     v5 = 0;
   v5 *= (int16_t)v4;
@@ -645,11 +645,11 @@ int sub_5F64C(int a1, int a2)
   }
   v8 = (int16_t)(4 * ((g_orion150 ? v5 + v6 : 2 * v5) + v7));   /* 1.50 5F6C6: add eax, edi */
   v9 = (int16_t)(4 * (3 * v5 / 2 + v6));
-  v10 = weaponTypes_17F803[v2].unknown22 - v4;
+  v10 = weaponTypes_17F803[v2].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;
   v11 = (uint32_t)(v10 * v8);
-  v10 = weaponTypes_17F803[v3].unknown22 - v4;
+  v10 = weaponTypes_17F803[v3].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;
   v11 = (uint16_t)v11 + (uint32_t)(v10 * v9);
@@ -1005,7 +1005,7 @@ static int AddPicks_5FE14(
       if ( player->techs[tech] != 3 || !DeviceAllowed_5FD8C(design, item) || player->traits[28] && item == 31 )
         continue;
       deviceSpace = sub_6E60E(
-                      specialDevices_17EEE0[item].unknown8[design->size],
+                      specialDevices_17EEE0[item].space[design->size],
                       TechLevel_6E70A(playerId, tech),
                       sub_6F11C(tech));
       if ( deviceSpace < left )
@@ -1126,7 +1126,7 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
   if ( (uint8_t)difficulty_199CB0 < 2u )
   {
     *weapon = known.weapon[known.count - 1];
-    if ( weaponTypes_17F803[*weapon].unknown22 < (int16_t)GetPlayerShieldStrength_5F871(FirstPlayerAlive(), 28) + 4 )
+    if ( weaponTypes_17F803[*weapon].maxDamage < (int16_t)GetPlayerShieldStrength_5F871(FirstPlayerAlive(), 28) + 4 )
       *weapon = 0;
     return;
   }
@@ -1139,7 +1139,7 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
     int refinement;
 
     weaponMods[i] = 0;
-    if ( type->unknown22 < shield + 4 )   /* does no damage */
+    if ( type->maxDamage < shield + 4 )   /* does no damage */
     {
       known.weapon[i] = 0;
       continue;
@@ -1167,7 +1167,7 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
 
       if ( !known.weapon[i] )
         continue;
-      score = 10 * (weaponTypes_17F803[known.weapon[i]].unknown22 - shield)
+      score = 10 * (weaponTypes_17F803[known.weapon[i]].maxDamage - shield)
             / CalcWeaponDamage_6EE8E(playerId, known.weapon[i], 1, 1, 5u, 0);
       if ( score > bestScore )
       {
@@ -1308,7 +1308,7 @@ static void ChooseBeamMods(int playerId, int weapon, int hitChance, uint16_t mod
 static int BeamScore(int playerId, int weapon, int shield, bool heavy)
 {
   const type_weapon_type *type = &weaponTypes_17F803[weapon];
-  int damage = heavy ? 3 * type->unknown22 / 2 : type->unknown22;
+  int damage = heavy ? 3 * type->maxDamage / 2 : type->maxDamage;
   int score;
 
   if ( !(type->unknown18 & 0x100) )
@@ -1562,7 +1562,7 @@ static void FillDesign(int kind, int playerId, type_ship_design *design, int spa
 static int DesignSpace(int playerId, type_ship_design *design)
 {
   const type_player *player = &players_197F98[playerId];
-  int hull = shipSizes_18001E[design->size].unknown2;
+  int hull = shipSizes_18001E[design->size].space;
   int space = hull;
 
   if ( g_orion150 )   /* 1.50 061836: sub_1E0994 */
@@ -1570,7 +1570,7 @@ static int DesignSpace(int playerId, type_ship_design *design)
   if ( player->techs[25] == 3 )
   {
     if ( g_orion150 )   /* 1.50 061843: sub_1E09F4 */
-      space = hull - specialDevices_17EEE0[4].unknown8[design->size];
+      space = hull - specialDevices_17EEE0[4].space[design->size];
     else
       space = hull + hull / 2;
     SetBit_127712(design->specials, 4u);
@@ -1616,7 +1616,7 @@ int16_t sub_616A5(int playerId, type_ship_design *design, int size)
   {
     SetBit_127712(design->specials, 11u);
     space -= sub_6E60E(
-               specialDevices_17EEE0[11].unknown8[g_orion150 ? design->size : 0],   /* 1.50 618E8: sub_1E0A09 */
+               specialDevices_17EEE0[11].space[g_orion150 ? design->size : 0],   /* 1.50 618E8: sub_1E0A09 */
                CountKnownTechPrereqs_6D048(playerId, 63),
                sub_6F11C(63));
   }

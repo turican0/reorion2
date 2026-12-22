@@ -245,7 +245,7 @@ LABEL_48:
         if ( (uint16_t)v6 > 0x22u )
           goto LABEL_50;
         v13 = (combatUnits_192864[a3].size + 1)
-            * ((weaponTypes_17F803[v6].unknown22 + weaponTypes_17F803[v6].unknown20)
+            * ((weaponTypes_17F803[v6].maxDamage + weaponTypes_17F803[v6].minDamage)
              / 2);
         v14 = v23;
       }
@@ -261,7 +261,7 @@ LABEL_47:
         goto LABEL_56;
       goto LABEL_53;
     }
-    v13 = (weaponTypes_17F803[v6].unknown22 + weaponTypes_17F803[v6].unknown20) / 2 * v23;
+    v13 = (weaponTypes_17F803[v6].maxDamage + weaponTypes_17F803[v6].minDamage) / 2 * v23;
     v15 = combatUnits_192864[a3].size;
 LABEL_46:
     v14 = v15 + 1;
@@ -270,8 +270,8 @@ LABEL_46:
   if ( (uint16_t)v6 <= 0x24u )
   {
     v16 = &combatUnits_192864[a3];
-    v13 = sub_1E4028(a3, (weaponTypes_17F803[v6].unknown22 + weaponTypes_17F803[v6].unknown20) / 2,   /* 1.50 028E35, 028E3A: sub_1E400A */
-                     shieldTypes_17F6A1[v16->unknown38].strength)
+    v13 = sub_1E4028(a3, (weaponTypes_17F803[v6].maxDamage + weaponTypes_17F803[v6].minDamage) / 2,   /* 1.50 028E35, 028E3A: sub_1E400A */
+                     shieldTypes_17F6A1[v16->shieldType].strength)
         * v23;
     v15 = v16->size;
     goto LABEL_46;
@@ -296,8 +296,8 @@ LABEL_53:
   {
     v8 = 4
        * (combatUnits_192864[a3].size + 1)
-       * sub_1E4028(a3, (weaponTypes_17F803[v6].unknown22 + weaponTypes_17F803[v6].unknown20) / 2,   /* 1.50 028DE4, 028DE9: sub_1E400A */
-                    shieldTypes_17F6A1[combatUnits_192864[a3].unknown38].strength)
+       * sub_1E4028(a3, (weaponTypes_17F803[v6].maxDamage + weaponTypes_17F803[v6].minDamage) / 2,   /* 1.50 028DE4, 028DE9: sub_1E400A */
+                    shieldTypes_17F6A1[combatUnits_192864[a3].shieldType].strength)
        * v23;
     goto LABEL_56;
   }
@@ -305,8 +305,8 @@ LABEL_53:
   {
 LABEL_50:
     v12 = 4
-        * sub_1E4028(a3, (weaponTypes_17F803[v6].unknown22 + weaponTypes_17F803[v6].unknown20) / 2,   /* 1.50 028D9A, 028D9F: sub_1E401A */
-                     shieldTypes_17F6A1[combatUnits_192864[a3].unknown38].strength)
+        * sub_1E4028(a3, (weaponTypes_17F803[v6].maxDamage + weaponTypes_17F803[v6].minDamage) / 2,   /* 1.50 028D9A, 028D9F: sub_1E401A */
+                     shieldTypes_17F6A1[combatUnits_192864[a3].shieldType].strength)
         * v23;
     goto LABEL_48;
   }
@@ -346,17 +346,17 @@ int sub_28EAE( int a1, int a2, int a3, int a4, int a5, int a6)
   {
     /* 1.50 028ED0, 028ED5: sub_1E3EF3 ends with xor ebx, ebx - the jle after it always jumps, no armour */
     if ( !g_orion150 && combatUnits_192864[v14].shield > 0 )   /* 28ED0 */
-      v_bx = shieldTypes_17F6A1[combatUnits_192864[v14].unknown38].strength;
+      v_bx = shieldTypes_17F6A1[combatUnits_192864[v14].shieldType].strength;
     if ( (uint16_t)CombatUnitHasWorkingSystem_4B0D3(v14, 13) )
       v_bx += 3;
   }
   else if ( (int16_t)GetCombatColonyDefenseFlags_3A142(0, 0) )   /* 28F00 */
   {
-    v_bx = combatUnits_192864[0].unknown41[0];
+    v_bx = combatUnits_192864[0].shields[0];
   }
   else
   {
-    v_bx = combatUnits_192864[0].unknown41[1];
+    v_bx = combatUnits_192864[0].shields[1];
   }
   v8 = v_bx;   /* 28F26 */
   if ( weaponTypes_17F803[v_di].type == 4 )
@@ -364,15 +364,15 @@ int sub_28EAE( int a1, int a2, int a3, int a4, int a5, int a6)
     if ( (uint16_t)v_di == 28 )
       v_si = 100;   /* 28F78 */
     else if ( (uint16_t)v_di == 29 || (uint16_t)v_di == 30 )
-      v_si = weaponTypes_17F803[word_199242[v_arg]].unknown22;   /* 28F6A */
+      v_si = weaponTypes_17F803[word_199242[v_arg]].maxDamage;   /* 28F6A */
     else if ( (uint16_t)v_di == 31 )
-      v_si = weaponTypes_17F803[word_199254[v_arg]].unknown22;   /* 28F52 */
+      v_si = weaponTypes_17F803[word_199254[v_arg]].maxDamage;   /* 28F52 */
     v_si = (int16_t)(v_si * word_199224[v_arg] / 100);   /* 28F7D */
     v_si = (int16_t)(2 * (v_si - v8) * v4);
   }
   else
   {
-    v_si = weaponTypes_17F803[v_di].unknown22;   /* 28FA7 */
+    v_si = weaponTypes_17F803[v_di].maxDamage;   /* 28FA7 */
     if ( (v_cx & 0x4000) != 0 )
       v_si = (int16_t)(3 * v_si / 2);
     if ( (v_cx & 0x200) != 0 && !g_orion150 )   /* 1.50 028FC3: in sub_1E3F6B */
@@ -487,7 +487,7 @@ int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
     {
       v12 = &combatUnits_192864[a3];
       if ( v12->shield > 0 )
-        v10 = shieldTypes_17F6A1[v12->unknown38].strength;
+        v10 = shieldTypes_17F6A1[v12->shieldType].strength;
       if ( CombatUnitHasWorkingSystem_4B0D3(a3, 13) )
         v10 += 3;
       if ( g_orion150 )   /* 1.50 0291A8: sub_1E3EC4 */
@@ -502,7 +502,7 @@ int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
     else
     {
       v32 = 1;
-      v10 = combatUnits_192864[0].unknown39;
+      v10 = combatUnits_192864[0].shieldStrength;
     }
     v26 = v10;
   }
@@ -535,17 +535,17 @@ int sub_290DA( int a1, int a2, int a3, int a4, int a5, int a6)
       v15 = combatUnits_192864[a3].unknown54;
     v16 = v14 - v15;
   }
-  v17 = (((int16_t)v33 + word_199224[combatUnits_192864[a1].owner] - 100) * weaponTypes_17F803[v30].unknown20
+  v17 = (((int16_t)v33 + word_199224[combatUnits_192864[a1].owner] - 100) * weaponTypes_17F803[v30].minDamage
        + 50)
       / 100;
   if ( v17 <= 1 )
     v17 = 1;
   v18 = v17;
-  if ( ((word_199224[combatUnits_192864[a1].owner] - 100 + (int16_t)v33) * weaponTypes_17F803[v30].unknown22
+  if ( ((word_199224[combatUnits_192864[a1].owner] - 100 + (int16_t)v33) * weaponTypes_17F803[v30].maxDamage
       + 50)
      / 100 >= v17 )
     v17 = ((word_199224[combatUnits_192864[a1].owner] - 100 + (int16_t)v33)
-         * weaponTypes_17F803[v30].unknown22
+         * weaponTypes_17F803[v30].maxDamage
          + 50)
         / 100;
   v19 = v17;
@@ -842,7 +842,7 @@ void sub_29837(void)
   uint8_t *v_w;   // weapon slot record
 
   v4 = 0;
-  if ( IsCombatUnitPresent_3E563(curCombatUnit_1998F8) )
+  if ( IsCombatUnitInStasis_3E563(curCombatUnit_1998F8) )
     return;
   if ( !(int16_t)GetCombatUnitScreenPos_339A7(curCombatUnit_1998F8, 0, 0) )
     CenterCombatView_49D09(SHIP_29837(curCombatUnit_1998F8)[33], SHIP_29837(curCombatUnit_1998F8)[34]);
@@ -1079,7 +1079,7 @@ LABEL_20:
         }
         v9 = word_199254[combatUnits_192864[a1].owner];
       }
-      v10 = weaponTypes_17F803[v9].unknown22;
+      v10 = weaponTypes_17F803[v9].maxDamage;
       goto LABEL_22;
     }
     if ( v8 == 28 )
@@ -1089,12 +1089,12 @@ LABEL_20:
     }
     goto LABEL_20;
   }
-  v10 = weaponTypes_17F803[(int16_t)*v7].unknown22;
+  v10 = weaponTypes_17F803[(int16_t)*v7].maxDamage;
 LABEL_22:
   if ( a1 )
-    v11 = v10 - shieldTypes_17F6A1[combatUnits_192864[a1].unknown38].strength;
+    v11 = v10 - shieldTypes_17F6A1[combatUnits_192864[a1].shieldType].strength;
   else
-    v11 = v10 - (uint16_t)combatUnits_192864[0].unknown41[0];
+    v11 = v10 - (uint16_t)combatUnits_192864[0].shields[0];
   if ( CombatUnitHasWorkingSystem_4B0D3(a1, 7) )
   {
     if ( g_orion150 )   /* 1.50 02A0CC, 02A0D1: sub_1E12AC */
@@ -1185,7 +1185,7 @@ int sub_2A239( int a1, int a2, int a3)
   v22 = 0;
   v16 = (int16_t)a3;   /* wave 182: eax (push eax at 0x2A240) */
   v21 = sub_2BB06((int16_t)a1, (int16_t)a1);   /* wave 182: 0x2A246 eax = edx = (int16)dx; 2A25E result */
-  if ( IsCombatUnitPresent_3E563(a1) )
+  if ( IsCombatUnitInStasis_3E563(a1) )
     return -20000;
   if ( a2 <= 0 )
   {
@@ -1281,7 +1281,7 @@ int sub_2A46A(int a1)
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     v1 = &combatUnits_192864[i];
-    if ( !v1->status && v1->owner != combatUnits_192864[v3].owner && v1->unknown64 != 4 && !IsCombatUnitPresent_3E563(i) )
+    if ( !v1->status && v1->owner != combatUnits_192864[v3].owner && v1->unknown64 != 4 && !IsCombatUnitInStasis_3E563(i) )
     {
       v2 = sub_2A239(i, 0, v3);   /* 2A4C5 eax = ship (a3), edx = target (a1), ebx = 0 (a2) */
       if ( v2 > v4 )
@@ -1642,7 +1642,7 @@ int sub_2ACF9( int a1, int a2, int a3, int *a4, int a5)
   while ( (int16_t)a5 < numCombatUnits_1998C0 )
   {
     v6 = &combatUnits_192864[(int16_t)a5];
-    if ( !v6->status && v6->owner != combatUnits_192864[a1].owner && v6->unknown64 != 4 && !IsCombatUnitPresent_3E563(a5) )
+    if ( !v6->status && v6->owner != combatUnits_192864[a1].owner && v6->unknown64 != 4 && !IsCombatUnitInStasis_3E563(a5) )
     {
       v16 = 0;
       for ( i = 0; i < 8 && !v16; ++i )
@@ -1713,7 +1713,7 @@ _BOOL2 sub_2AED2_131( int a1, int a2)
   v5 = 0;
   if ( weaponTypes_17F803[(int16_t)*v3].type != 4 )
   {
-    v5 = weaponTypes_17F803[(int16_t)*v3].unknown22;
+    v5 = weaponTypes_17F803[(int16_t)*v3].maxDamage;
     goto LABEL_13;
   }
   if ( v4 >= 0x1Du )
@@ -1728,7 +1728,7 @@ _BOOL2 sub_2AED2_131( int a1, int a2)
         goto LABEL_13;
       v6 = word_199254[combatUnits_192864[(int16_t)(uint16_t)combatMissiles_192B14[a2].unknown4].owner];
     }
-    v5 = weaponTypes_17F803[v6].unknown22;
+    v5 = weaponTypes_17F803[v6].maxDamage;
     goto LABEL_13;
   }
   if ( v4 == 28 )
@@ -1738,7 +1738,7 @@ LABEL_13:
   if ( v7->shield <= 0 )
     v8 = 0;
   else
-    v8 = shieldTypes_17F6A1[v7->unknown38].strength;
+    v8 = shieldTypes_17F6A1[v7->shieldType].strength;
   return v5 > v8;
 }
 
@@ -2018,7 +2018,7 @@ LABEL_60:
                     if ( !weaponTypes_17F803[(int16_t)v40].type )
                     {
                       HIWORD(v20) = HIWORD(v46);
-                      LOWORD(v20) = weaponTypes_17F803[(int16_t)v40].unknown22 * v46;
+                      LOWORD(v20) = weaponTypes_17F803[(int16_t)v40].maxDamage * v46;
                       v14 = (int)v20;
                       v11 = (int)a2;
                       *a2 += v14;
@@ -2036,16 +2036,16 @@ LABEL_60:
           {
             if ( (_WORD)v42 == 100 )
             {
-              v23 = weaponTypes_17F803[(int16_t)sub_2B191(v22, v11)].unknown22;
+              v23 = weaponTypes_17F803[(int16_t)sub_2B191(v22, v11)].maxDamage;
               v24 = v23 / 4;
               v25 = *(v28a + v22);
             }
             else
             {
-              if ( weaponTypes_17F803[(int16_t)sub_2B191(v22, v22)].unknown22 - v21 <= 0 )
+              if ( weaponTypes_17F803[(int16_t)sub_2B191(v22, v22)].maxDamage - v21 <= 0 )
                 v25 = 0;
               else
-                v25 = weaponTypes_17F803[(int16_t)sub_2B191(v22, v22)].unknown22 - v21;
+                v25 = weaponTypes_17F803[(int16_t)sub_2B191(v22, v22)].maxDamage - v21;
               v24 = *(v28a + v22);
             }
             v11 = v24 * v25;
@@ -2210,7 +2210,7 @@ int sub_2B7CC( int a1, int a2, int a3, int a4, int16_t *a5, int a6)
       v10 = (int16_t)sub_3DFE0(a4, v9) + v11 - combatUnits_192864[v19].unknown52;
       v18 = v10;
     }
-    LOWORD(v10) = weaponTypes_17F803[v20].unknown22 + weaponTypes_17F803[v20].unknown20;
+    LOWORD(v10) = weaponTypes_17F803[v20].maxDamage + weaponTypes_17F803[v20].minDamage;
     v12 = 5 * v10;
     if ( (v22 & 0x20) == 0 && (weaponTypes_17F803[v20].unknown18 & 4) == 0 && !CombatUnitHasWorkingSystem_4B0D3(a1, 15) )
     {
@@ -2302,7 +2302,7 @@ int sub_2BB06( int a1, int a2)
   if ( a1 )
   {
     v7 = &combatUnits_192864[a1];   /* wave 184: 2BB1D, the 16-bit sums on bx */
-    v2 = (int16_t)((int16_t)sub_36B64(a1) + v7->armor + v7->unknown170
+    v2 = (int16_t)((int16_t)sub_36B64(a1) + v7->armor + v7->structure
                  - v7->structureDamage);
     v2 += CalcShieldStrength_494A8(a1);   /* wave 184: 2BB48 add ebx, eax */
   }
@@ -2592,7 +2592,7 @@ int sub_2C129_131( int a1, int a2)
     || !combatUnits_192864[curCombatUnit_1998F8].unknown175
     || (int16_t)limit == Hook150_CodeByte(0x2C290, 4)
     && ((g_orion150 ? (int16_t)dist > Hook150_CodeByte(0x2C297, 1) : (_WORD)dist != 1) || combatUnits_192864[a2].speed > 0)   /* 1.50 02C298 */
-    && (combatUnits_192864[a2].unknown41[(int16_t)AngleToQuadrant_39DE0((int16_t)sub_32A20(a2, a1))] > 0
+    && (combatUnits_192864[a2].shields[(int16_t)AngleToQuadrant_39DE0((int16_t)sub_32A20(a2, a1))] > 0
      || CombatUnitHasWorkingSystem_4B0D3(a2, 13)) )
   {
     return 0;

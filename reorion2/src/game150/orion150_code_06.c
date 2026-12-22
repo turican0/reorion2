@@ -710,7 +710,7 @@ _BYTE * sub_1E8A58()
     do
     {
       v3 = ((int)(intptr_t)combatUnits_192864);
-      if ( !IsCombatUnitPresent_3E563(v2) )
+      if ( !IsCombatUnitInStasis_3E563(v2) )
       {
         v4 = v3 + v1;
         if ( !*(_BYTE *)(v3 + v1 + 36) && sub_3E57C(v2) && (byte_1E1B04 != 1 || CombatUnitHasWorkingSystem_4B0D3(v2, 34)) )
