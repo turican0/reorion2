@@ -463,7 +463,7 @@ typedef struct {
     uint8_t researchTreaties[8];     // +1591
     int16_t tributes[8];             // +1599
     uint8_t events[8];               // +1615 the strongest event of each player, see AddRelationEvent_4E3B5
-    uint8_t unknown1623[8];          // +1623
+    uint8_t diplomacyMessages[8];    // +1623 what the player tells each other one, 0 = nothing
     int16_t eventSizes[8];           // +1631
     int16_t eventItems[8];           // +1647
     int16_t eventPlaces[8];          // +1663
@@ -471,26 +471,26 @@ typedef struct {
     int16_t unknown1695[8];          // +1695
     int16_t unknown1711[8];          // +1711
     int16_t unknown1727[8];          // +1727
-    uint8_t unknown1743[8];          // +1743
+    uint8_t lastEvents[8];           // +1743 the last bad event (1 - 9)
     int8_t  unknown1751[8];          // +1751
-    uint8_t unknown1759[8];          // +1759
+    uint8_t treatiesBrokenBy[8];     // +1759 the treaty each player broke: a policy, 7 trade, 8 research
     uint8_t unknown1767[8];          // +1767
     int16_t fleetLosses[8];          // +1775
     int16_t unknown1791[8];          // +1791
     uint8_t unknown1807[8];          // +1807
-    uint8_t unknown1815[8];          // +1815
-    uint8_t unknown1823[8];          // +1823
-    uint8_t unknown1831[8];          // +1831
+    uint8_t warTurns[8];             // +1815 turns of the war
+    int8_t  warnings[8];             // +1823 bad events, 3 = a war
+    uint8_t betrayed[8];             // +1831 a treaty was broken
     int8_t  unknown1839[8];          // +1839
     int16_t unknown1847[8];          // +1847
-    uint8_t unknown1863[8];          // +1863
+    uint8_t lastBrokenTreaties[8];   // +1863
     uint8_t unknown1871[8];          // +1871
     uint8_t unknown1879[8];          // +1879
     uint8_t unknown1887[8];          // +1887
     uint8_t unknown1895[8];          // +1895
     uint8_t unknown1903[8];          // +1903
     int16_t unknown1911[8];          // +1911
-    int8_t  unknown1927[8];          // +1927
+    int8_t  messagePlayers[8];       // +1927 the player the message is about
     int32_t unknown1935[8];          // +1935
     uint8_t unknown1967[8];          // +1967
     int16_t unknown1975[8];          // +1975

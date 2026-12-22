@@ -64,7 +64,7 @@ void sub_252D5()
                   v12 = j + (uint8_t *)&players_197F98[i];
                   v13 = players_197F98;
                   *(_BYTE *)(v12 + 1823) += v15;
-                  v13[j].unknown1823[i] = *(_BYTE *)(v12 + 1823);
+                  v13[j].warnings[i] = *(_BYTE *)(v12 + 1823);
                 }
                 else
                 {
@@ -83,7 +83,7 @@ void sub_252D5()
                   v10 = j + v14 + (uint8_t*)players_197F98;
                   if ( (char)--*(_BYTE *)(v10 + 1823) < 0 )
                     *(_BYTE *)(v10 + 1823) = 0;
-                  players_197F98[j].unknown1823[i] = players_197F98[i].unknown1823[j];
+                  players_197F98[j].warnings[i] = players_197F98[i].warnings[j];
                 }
               }
             }
@@ -190,7 +190,7 @@ LABEL_68:
         v5 += 10;
       if ( (int8_t)players_197F98[i].foreignPolicies[j] >= 4 )
         v5 += 20;
-      if ( (int8_t)players_197F98[i].unknown1823[j] > 0 )
+      if ( (int8_t)players_197F98[i].warnings[j] > 0 )
         v5 += 5;
     }
   }
@@ -325,7 +325,7 @@ int sub_25AD2( int a1, int a2)
         {
           if ( players_197F98[(int16_t)v7].objective == 100 )
             AddRelationEvent_4E3B5(-10000, v7, a1, 19, 0, 0);
-          players_197F98[a1].unknown1927[a2] = v7;
+          players_197F98[a1].messagePlayers[a2] = v7;
           DeclareWar_51078(a1, v7);
         }
       }
@@ -814,7 +814,7 @@ void sub_2670A()
                   ++v5;
                 }
               }
-              if ( 90 - 15 * (uint8_t)difficulty_199CB0 - 20 * v5 < players_197F98[i].unknown1815[j] )
+              if ( 90 - 15 * (uint8_t)difficulty_199CB0 - 20 * v5 < players_197F98[i].warTurns[j] )
               {
                 v8 = sub_27A3D(i);   /* wave 184: 26851 result */
                 v9 = v8;
@@ -868,8 +868,8 @@ void sub_2689D( int a1, int a2)
     if ( v8 != -1 )
     {
       v7 = &players_197F98[a1];
-      v7->unknown1623[a2] = 70;
-      v7->unknown1927[a2] = v8;
+      v7->diplomacyMessages[a2] = 70;
+      v7->messagePlayers[a2] = v8;
       DeclareWar_51078(a1, v8);
     }
   }
@@ -1317,7 +1317,7 @@ int16_t sub_2755F( int a1, int a2, _WORD *a3)
       value = -Random_1247A0(4u);
       break;
     case 4:
-      if ( player->unknown1831[a2] == 1 )
+      if ( player->betrayed[a2] == 1 )
         value = Random_1247A0(4u) - 6;
       else
         value = -Random_1247A0(3u);
@@ -1370,7 +1370,7 @@ int sub_276E6( int a1, int a2, int a3)
         result = (int16_t)result / 2;
         break;
       case 4:
-        if ( player->unknown1831[a2] == 1 )
+        if ( player->betrayed[a2] == 1 )
           result = -1;
         break;
       case 5:

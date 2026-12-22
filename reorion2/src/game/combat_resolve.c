@@ -2221,7 +2221,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
     v9 = a3;
   LOWORD(v39) = v9;
   if ( (int16_t)v37 < 8 && v9 < 8 )
-    players_197F98[(int16_t)v37].unknown1815[(int16_t)v39] = 0;
+    players_197F98[(int16_t)v37].warTurns[(int16_t)v39] = 0;
   if ( !a5 )
   {
     report = &localReport;

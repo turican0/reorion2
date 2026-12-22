@@ -2113,7 +2113,7 @@ int sub_1A507(int16_t *a1, int a2)
   {
     if ( i != currentPlayer_19999C )
     {
-      if ( players_197F98[i].unknown1623[currentPlayer_19999C] )
+      if ( players_197F98[i].diplomacyMessages[currentPlayer_19999C] )
         sub_1AFA6(i, 0, a1, a2);
       result = (uint8_t *)&players_197F98[currentPlayer_19999C];
       *(_BYTE *)(i + result + 1623) = 0;
@@ -2140,8 +2140,8 @@ int sub_1ABBE( int a1, int a2)
   AddRelationEvent_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
   v5 = players_197F98;
   result = (uint8_t *)&players_197F98[v3];
-  players_197F98[v3].unknown1823[v2] = 0;
-  v5[v2].unknown1823[v3] = 0;
+  players_197F98[v3].warnings[v2] = 0;
+  v5[v2].warnings[v3] = 0;
   return result;
 }
 
@@ -2373,7 +2373,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
     else
     {
       v15 = 3753 * (uint8_t)diplomacyPartner_19AA66 + (uint8_t*)players_197F98;
-      v16 = players_197F98[(uint8_t)diplomacyPartner_19AA66].unknown1623[currentPlayer_19999C];
+      v16 = players_197F98[(uint8_t)diplomacyPartner_19AA66].diplomacyMessages[currentPlayer_19999C];
     }
     diplomacyMessageId_19AA40 = v16;
     ShowDiplomatGreeting_17C07();
@@ -2436,7 +2436,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
           {
             if ( (uint16_t)diplomacyMessageId_19AA40 < 0x69u )
             {
-              v15 = players_197F98[(uint8_t)diplomacyPartner_19AA66].unknown1927[currentPlayer_19999C];
+              v15 = players_197F98[(uint8_t)diplomacyPartner_19AA66].messagePlayers[currentPlayer_19999C];
               v5 = currentPlayer_19999C;
               goto LABEL_27;
             }
@@ -2520,7 +2520,7 @@ LABEL_85:
           }
           if ( diplomacyMessageId_19AA40 != 86 )
             goto LABEL_85;
-          v15 = players_197F98[(uint8_t)diplomacyPartner_19AA66].unknown1927[currentPlayer_19999C];
+          v15 = players_197F98[(uint8_t)diplomacyPartner_19AA66].messagePlayers[currentPlayer_19999C];
           DeclareWar_51078(currentPlayer_19999C, v15);
           diplomacyMessageId_19AA40 = 88;
 LABEL_84:
@@ -4216,14 +4216,14 @@ LABEL_34:
         goto LABEL_38;
       case 0x87:
         a24[(int16_t)outlen] = 0;
-        v38 = players_197F98[a25].unknown1927[a26];
+        v38 = players_197F98[a25].messagePlayers[a26];
 LABEL_30:
         v39 = 3753 * v38;
         v40 = (uint8_t*)players_197F98;
         goto LABEL_89;
       case 0x88:
         a24[(int16_t)outlen] = 0;
-        v40 = 3753 * players_197F98[a25].unknown1927[a26];
+        v40 = 3753 * players_197F98[a25].messagePlayers[a26];
         v39 = (uint8_t*)players_197F98;
         goto LABEL_89;
       case 0x89:
@@ -4254,7 +4254,7 @@ LABEL_35:
         goto LABEL_46;
       case 0x8B:
         a24[(int16_t)outlen] = 0;
-        v35 = players_197F98[a25].unknown1927[a26];
+        v35 = players_197F98[a25].messagePlayers[a26];
 LABEL_28:
         v36 = a24;
         v37 = (type_star *)((char *)((uint8_t *)&players_197F98[v35] + 1));
@@ -4358,11 +4358,11 @@ LABEL_97:
       case 0x91:
         a24[(int16_t)outlen] = 0;
         v40 = (uint8_t*)players_197F98;
-        v55 = players_197F98[a25].unknown1927[a26];
+        v55 = players_197F98[a25].messagePlayers[a26];
         goto LABEL_88;
       case 0x92:
         a24[(int16_t)outlen] = 0;
-        v49 = players_197F98[a25].unknown1759[a26];
+        v49 = players_197F98[a25].treatiesBrokenBy[a26];
         if ( v49 < 7u )
           goto LABEL_60;
         if ( v49 <= 7u )
@@ -4378,7 +4378,7 @@ LABEL_97:
         else
         {
 LABEL_60:
-          v44 = (int8_t)players_197F98[a25].unknown1759[a26];
+          v44 = (int8_t)players_197F98[a25].treatiesBrokenBy[a26];
 LABEL_45:
           v45 = a24;
           v46 = (char *)dword_199150[v44];

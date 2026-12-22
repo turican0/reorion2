@@ -5891,13 +5891,13 @@ char sub_FE408(int16_t *a1, int a2)
   {
     if ( v3 != pl
       && (((int)players_197F98[pl].unknown3680[0] >> v3) & 1) == 0
-      && players_197F98[v4].unknown1623[pl] )
+      && players_197F98[v4].diplomacyMessages[pl] )
     {
       v8 = 5;   /* FE464 */
       if ( (char)a2 )
       {
         if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3)
-          && sub_20162(players_197F98[v4].unknown1623[pl]) )
+          && sub_20162(players_197F98[v4].diplomacyMessages[pl]) )
         {
           sub_FA270(v3);
           while ( 1 )
@@ -5908,13 +5908,13 @@ char sub_FE408(int16_t *a1, int a2)
             ServiceAudioTick_FE8BE(0, 0, v3, 0);
           }
           sub_1AFA6(v3, 0, (int16_t *)(intptr_t)pl, 3753 * v4);
-          players_197F98[v4].unknown1623[pl] = 0;
+          players_197F98[v4].diplomacyMessages[pl] = 0;
           sub_FA2C5();
         }
         else
         {
           sub_1AFA6(v3, 0, (int16_t *)(intptr_t)pl, 3753 * v4);
-          players_197F98[v4].unknown1623[pl] = 0;
+          players_197F98[v4].diplomacyMessages[pl] = 0;
         }
       }
     }
