@@ -1789,33 +1789,30 @@ void UpdateColony_E2A70( int a1, int a2)
 //----- (000E2AB1) --------------------------------------------------------
 void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
 {
-  int v5; // ebx
-  int v6; // edx
-  int v7; // eax
-  type_colony *v8; // edx
+  int i;
+  int16_t planet;
+  int16_t colonyIndex;
+  type_colony *colony;
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v5 = 10;
-  do
+  /* bug of the original: 092FCA asks for star -1 (a leader who was nowhere before) and reads the memory
+     in front of the stars; the port skips it */
+  for ( i = 4; i >= 0 && a1 >= 0; --i )
   {
-    v6 = *(int16_t *)(113 * a1 + (uint8_t*)stars_19306C + v5 + 72);
-    v5 -= 2;
-    if ( v6 != -1 )
+    planet = stars_19306C[a1].planetIndex[i];
+    if ( planet == -1 )
+      continue;
+    colonyIndex = planets_1930D4[planet].colony;
+    if ( colonyIndex == -1 )
+      continue;
+    colony = &colonies_192B18[colonyIndex];
+    if ( colony->owner == a2 && !colony->isOutpost )
     {
-      v7 = planets_1930D4[v6].colony;
-      if ( v7 != -1 )
-      {
-        v8 = &colonies_192B18[v7];
-        if ( v8->owner == a2 && !v8->isOutpost )
-        {
-          RecalculateColony_E1D59(v8);
-          sub_DF8F0(v8->owner, ((char *)v8), a3);
-        }
-      }
+      RecalculateColony_E1D59(colony);
+      sub_DF8F0(colony->owner, (char *)colony, a3);
     }
   }
-  while ( v5 );
   RecalcPlayerTotals_E2710(&players_197F98[a2]);
 }
 

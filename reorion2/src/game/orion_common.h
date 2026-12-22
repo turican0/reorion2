@@ -15986,6 +15986,13 @@ extern void _no_support_loaded(void);
 #include "orion_blocks.h"   /* wave 179 */
 #include "../game150/orion150_hooks.h"   /* wave 185 */
 
+/* the original passes 32-bit values, a text often as an int: on x64 the upper half of a value on the stack
+   is garbage - these read every value as 32 bits */
+int PortSprintf32(char *out, const char *fmt, ...);
+int PortVsprintf32(char *out, const char *fmt, va_list ap);
+#define sprintf PortSprintf32
+#define vsprintf PortVsprintf32
+
 #ifdef __cplusplus
 }
 #endif

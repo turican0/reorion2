@@ -209,10 +209,8 @@ static int g_seenButtons = 0;
 // a pointer as an int (`(_DWORD)a1`) for a %s; on x64 %s then reads 8 bytes of
 // the slot (garbage upper half). Here every argument is read as 32 bits, %s
 // turns it into a pointer (LAA:NO - all addresses are below 4 GB).
-extern "C" int PortSprintf32(char* out, const char* fmt, ...)
+extern "C" int PortVsprintf32(char* out, const char* fmt, va_list ap)
 {
-    va_list ap;
-    va_start(ap, fmt);
     char* o = out;
     for (const char* p = fmt; *p; ) {
         if (*p != '%') { *o++ = *p++; continue; }
@@ -243,8 +241,16 @@ extern "C" int PortSprintf32(char* out, const char* fmt, ...)
         }
     }
     *o = 0;
-    va_end(ap);
     return (int)(o - out);
+}
+
+extern "C" int PortSprintf32(char* out, const char* fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    const int n = PortVsprintf32(out, fmt, ap);
+    va_end(ap);
+    return n;
 }
 
 // Wave 183: REORION2_INPUT_LOG=<file> records the real input (game pixels
@@ -357,10 +363,6 @@ extern "C" void PortGr_SetMouse(int x, int y);
 
 static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
 {
-    Port::Mouse::Poll();
-    const Port::Mouse::State& s = Port::Mouse::GetState();
-    buttons = (s.leftButton ? 1 : 0) | (s.rightButton ? 2 : 0);
-
     {   // wave 185: GAMEPLAY - the recorded position (port_rec.cpp GrMouseFollow), no buttons
         int gx = 0, gy = 0;
         if (PortGr_Mouse(&gx, &gy)) {
@@ -373,6 +375,10 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
             return;
         }
     }
+
+    Port::Mouse::Poll();
+    const Port::Mouse::State& s = Port::Mouse::GetState();
+    buttons = (s.leftButton ? 1 : 0) | (s.rightButton ? 2 : 0);
 
     // SKRIPTOVANA MYS (vlna 62) - REORION2_CLICK="x,y@ms;x,y@ms;..."
     // Souradnice se zadavaji v HERNICH pixelech (640x480), cas v ms od startu.

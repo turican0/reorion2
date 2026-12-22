@@ -43,6 +43,7 @@ void* PortMemory_Alloc(size_t size);
 void* PortMemory_Calloc(size_t count, size_t size);
 void* PortMemory_Realloc(void* ptr, size_t size);
 int   PortMemory_Free(void* ptr);
+void  PortMemory_SlackNext(size_t bytes);   /* more room behind the next block, outside the budget */
 #ifdef __cplusplus
 }
 #endif

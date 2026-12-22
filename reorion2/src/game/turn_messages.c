@@ -4,10 +4,6 @@
 /* turn messages (0xEEC98 - 0xEFCEA) */
 
 //----- (000EEC98) --------------------------------------------------------
-/* wave 183: the original passes 32-bit values to sprintf (Hex-Rays: pointers as
-   `(_DWORD)a1` for %s) - PortSprintf32 reads every argument as 32 bits. */
-int PortSprintf32(char *out, const char *fmt, ...);
-#define sprintf PortSprintf32
 char sub_EEC98(int64_t a1)
 {
   int v1; // ecx

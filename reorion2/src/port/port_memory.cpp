@@ -3,9 +3,16 @@
 #include <cstdlib>
 #include <cstdio>
 extern "C" void PortDebug_CrashLog(const char* fmt, ...);
+extern "C" void PortDebug_Backtrace(const char* tag, int frames);
+extern "C" void PortDebug_Symbolize(const char* tag, void* addr);
+extern "C" unsigned PortGr_Clicks(void);
+extern "C" unsigned PortGr_Waits(void);
 #include <cstring>
 #include <unordered_map>
 #include <mutex>
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
 
 namespace Port::Memory {
 
@@ -71,6 +78,98 @@ static int TestGuards(const unsigned char* raw, std::size_t size)
     return 0;
 }
 
+struct FenceBlock { unsigned char* base; unsigned char* user; std::size_t size, total; };
+static FenceBlock g_fenceBlocks[4096];
+// TOOL: REORION2_MEM_FENCE=1 - every block gets its own pages with forbidden pages around (4 MB for the big
+// ones) and ends at the end of a page: a write or read outside is logged with a backtrace (stderr, each
+// instruction once) and the game goes on. Without the fence such an access hits whatever Windows put
+// there - different in every run.
+static bool FenceOn()
+{
+    static const bool s_on = [] { const char* e = std::getenv("REORION2_MEM_FENCE"); return e && *e == '1'; }();
+    return s_on;
+}
+
+void* RawAlloc(std::size_t size)
+{
+    if (!FenceOn()) return std::malloc(size);
+    std::size_t gap = size >= 0x10000 ? 0x400000 : 0x10000;
+    const std::size_t span = (size + 0xFFF) & ~static_cast<std::size_t>(0xFFF);
+    auto* base = static_cast<unsigned char*>(VirtualAlloc(nullptr, span + 2 * gap, MEM_RESERVE, PAGE_NOACCESS));
+    if (!base) {   // the low 2 GB are in pieces: a smaller fence
+        gap = 0x10000;
+        base = static_cast<unsigned char*>(VirtualAlloc(nullptr, span + 2 * gap, MEM_RESERVE, PAGE_NOACCESS));
+    }
+    if (!base || !VirtualAlloc(base + gap, span, MEM_COMMIT, PAGE_READWRITE)) {
+        std::fprintf(stderr, "FENCE: no room for a block of %zu B (error %lu)\n", size, GetLastError());
+        return nullptr;
+    }
+    for (FenceBlock& b : g_fenceBlocks)
+        if (!b.base) { b = FenceBlock{ base, base + gap + ((span - size) & ~static_cast<std::size_t>(15)), size, span + 2 * gap }; break; }
+    std::memset(base + gap, 0xCD, span);
+    return base + gap + ((span - size) & ~static_cast<std::size_t>(15));
+}
+
+void RawFree(void* p)
+{
+    if (!FenceOn()) { std::free(p); return; }
+    MEMORY_BASIC_INFORMATION mi{};
+    if (!p || !VirtualQuery(p, &mi, sizeof mi)) return;
+    for (FenceBlock& b : g_fenceBlocks) if (b.base == mi.AllocationBase) b.base = nullptr;
+    VirtualFree(mi.AllocationBase, 0, MEM_RELEASE);
+}
+
+// The fault handler (reorion2.cpp): the page is opened for the one instruction (single step) and
+// closed again. 1 = it was a fence.
+static void* s_fenceOpen[8];
+static int s_fenceOpenN = 0;
+int FenceFault(void* exceptionPointers)
+{
+    if (!FenceOn()) return 0;
+    auto* ep = static_cast<EXCEPTION_POINTERS*>(exceptionPointers);
+    if (ep->ExceptionRecord->ExceptionCode == EXCEPTION_SINGLE_STEP) {
+        if (!s_fenceOpenN) return 0;
+        DWORD old;
+        while (s_fenceOpenN) VirtualProtect(s_fenceOpen[--s_fenceOpenN], 0x1000, PAGE_NOACCESS, &old);
+        ep->ContextRecord->EFlags &= ~0x100u;
+        return 1;
+    }
+    if (ep->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || s_fenceOpenN == 8) return 0;
+    auto* a = reinterpret_cast<unsigned char*>(ep->ExceptionRecord->ExceptionInformation[1]);
+    for (const FenceBlock& b : g_fenceBlocks) {
+        if (!b.base || a < b.base || a >= b.base + b.total) continue;
+        void* page = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(a) & ~static_cast<uintptr_t>(0xFFF));
+        MEMORY_BASIC_INFORMATION mi{};
+        VirtualQuery(page, &mi, sizeof mi);
+        if (mi.State != MEM_COMMIT) {
+            if (!VirtualAlloc(page, 0x1000, MEM_COMMIT, PAGE_READWRITE)) return 0;
+            std::memset(page, 0xCD, 0x1000);
+        } else {
+            DWORD old;
+            VirtualProtect(page, 0x1000, PAGE_READWRITE, &old);
+        }
+        s_fenceOpen[s_fenceOpenN++] = page;
+        ep->ContextRecord->EFlags |= 0x100u;   // TF
+
+        static void* s_seen[256];
+        static int s_seenN = 0;
+        void* rip = reinterpret_cast<void*>(ep->ContextRecord->Rip);
+        for (int i = 0; i < s_seenN; ++i) if (s_seen[i] == rip) return 1;
+        if (s_seenN < 256) {
+            s_seen[s_seenN++] = rip;
+            const long long off = a - b.user;
+            std::fprintf(stderr, "FENCE %s %lld B %s of a block of %zu B (c%u w%u)\n",
+                         ep->ExceptionRecord->ExceptionInformation[0] == 1 ? "WRITE" : "read",
+                         off < 0 ? -off : off - (long long)b.size, off < 0 ? "before the start" : "after the end", b.size,
+                         PortGr_Clicks(), PortGr_Waits());
+            PortDebug_Symbolize("FENCE", rip);
+            PortDebug_Backtrace("fence", 16);
+        }
+        return 1;
+    }
+    return 0;
+}
+
 void Init()
 {
     std::lock_guard<std::mutex> lock(g_mutex);
@@ -111,8 +210,12 @@ void Shutdown()
     g_trackingEnabled = false;
 }
 
+static std::size_t g_slackNext = 0;
+
 void* Alloc(std::size_t size, const char* debugTag)
 {
+    const std::size_t slack = g_slackNext;   // outside the budget
+    g_slackNext = 0;
     {
         // Rozpocet kontrolovat PRED malloc - emuluje DOS "dosla pamet",
         // vcetne pripadu, kdy dekompilovany kod dorazi se zapornym intem
@@ -122,7 +225,7 @@ void* Alloc(std::size_t size, const char* debugTag)
             return nullptr;
     }
 
-    unsigned char* raw = static_cast<unsigned char*>(std::malloc(size + 2 * g_guard));
+    unsigned char* raw = static_cast<unsigned char*>(RawAlloc(size + slack + 2 * g_guard));
     if (!raw)
         return nullptr;
     FillGuards(raw, size);
@@ -158,7 +261,7 @@ void Free(void* ptr)
             g_liveAllocations.erase(it);
         }
     }
-    std::free(g_guard ? static_cast<unsigned char*>(ptr) - g_guard : ptr);
+    RawFree(g_guard ? static_cast<unsigned char*>(ptr) - g_guard : ptr);
 }
 
 void* Realloc(void* ptr, std::size_t newSize, const char* debugTag)
@@ -181,7 +284,7 @@ void* Realloc(void* ptr, std::size_t newSize, const char* debugTag)
             return nullptr;
     }
 
-    if (g_guard) {
+    if (g_guard || FenceOn()) {
         // pod strazemi nejde volat realloc primo - blok ma jiny zacatek
         void* fresh = Alloc(newSize, debugTag);
         if (!fresh)
@@ -286,6 +389,11 @@ void* PortMemory_Calloc(size_t count, size_t size)
 void* PortMemory_Realloc(void* ptr, size_t size)
 {
     return Port::Memory::Realloc(ptr, size, "realloc");
+}
+
+void PortMemory_SlackNext(size_t bytes)
+{
+    Port::Memory::g_slackNext = bytes;
 }
 
 int PortMemory_Free(void* ptr)

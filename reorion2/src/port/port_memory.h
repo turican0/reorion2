@@ -29,6 +29,10 @@ void Shutdown();
 // Zakladni alokace/dealokace - tenka vrstva nad malloc/free, ktera si navic
 // v debug rezimu pamatuje kazdy ziskany blok (adresa, velikost, misto volani)
 // a pri Shutdown() nahlasi vse, co nebylo uvolneno.
+// the bare block, outside the emulated budget; REORION2_MEM_FENCE=1 puts forbidden pages around it
+void* RawAlloc(std::size_t size);
+void RawFree(void* p);
+int FenceFault(void* exceptionPointers);
 void* Alloc(std::size_t size, const char* debugTag = nullptr);
 void* Realloc(void* ptr, std::size_t newSize, const char* debugTag = nullptr);
 void Free(void* ptr);

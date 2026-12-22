@@ -415,7 +415,10 @@ int AllocScreenBuffers_12537D(int a1, int a2)
   unsigned int v2; // edx
   int result; // eax
 
+  /* PORT: a text on the last rows (PrintBottomMessage: y 467) runs below the page, 16 more rows take it */
+  PortMemory_SlackNext(16 * 640);
   offPage_1BB90C = PoolAlloc_110B89(a1 + 46);
+  PortMemory_SlackNext(16 * 640);
   backPage_1BB8FC = PoolAlloc_110B89(a1 + 46);
   MemSet_127678((char *)offPage_1BB90C, dword_18453C, 0);
   v2 = MemSet_127678((char *)backPage_1BB8FC, dword_18453C, 0);

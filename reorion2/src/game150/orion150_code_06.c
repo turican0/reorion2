@@ -3209,7 +3209,6 @@ int sub_1EB293(int a1)
 LABEL_10:
     DestroyColony_DCDAC(a1, 3);
     result = ((int)(intptr_t)planets_1930D4) + *(uint16_t *)(a1 + 2);
-    *(_WORD *)(result + 16 * *(uint16_t *)(a1 + 2)) = -1;
   }
   else
   {

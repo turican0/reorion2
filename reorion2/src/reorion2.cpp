@@ -26,6 +26,7 @@ extern "C" void PortDebug_Symbolize(const char* tag, void* addr);
 extern "C" void PortDebug_CrashLog(const char* fmt, ...);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
 extern "C" void PortDebug_WatchEnable(int on);
+namespace Port::Memory { int FenceFault(void* exceptionPointers); }   // port_memory.cpp
 extern "C" unsigned PortGr_Clicks(void);   /* port_rec.cpp: GAMEPLAY position for the watchpoint report */
 extern "C" unsigned PortGr_Waits(void);
 extern "C" void PortCtl_Init();   /* vlna 112: srovnavaci harness (port_ctl.cpp) */
@@ -70,6 +71,8 @@ static LONG __stdcall DebugVectoredHandler(EXCEPTION_POINTERS* ep)
     if (InterlockedCompareExchange(&s_inHandler, 1, 0) != 0)
         return EXCEPTION_CONTINUE_SEARCH;
     struct HandlerGuard { volatile LONG* f; ~HandlerGuard() { InterlockedExchange((LONG*)f, 0); } } guard{ &s_inHandler };
+
+    if (Port::Memory::FenceFault(ep)) return EXCEPTION_CONTINUE_EXECUTION;   // REORION2_MEM_FENCE
 
     // PORT (vlna 130): HARDWAROVY WATCHPOINT. Kdyz je nastaveny pres
     // PortDebug_WatchWrite, procesor po kazdem zapisu na hlidanou adresu

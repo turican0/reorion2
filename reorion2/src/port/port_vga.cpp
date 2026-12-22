@@ -1,5 +1,6 @@
 #include "port_vga.h"
 #include "port_memory.h"
+#include "port_mouse.h"
 #include "scalers2x.h"
 
 extern "C" void PortWatchdog_Ping(void);
@@ -760,9 +761,11 @@ namespace Port::Vga {
 
             g_framebuffer =
                 static_cast<uint8_t*>(
-                    std::calloc(
-                        kFramebufferBytes,
-                        1));
+                    Port::Memory::RawAlloc(
+                        kFramebufferBytes));
+
+            if (g_framebuffer)
+                std::memset(g_framebuffer, 0, kFramebufferBytes);
 
             if (!g_framebuffer) {
                 SDL_Log(
@@ -1024,7 +1027,7 @@ namespace Port::Vga {
         }
 
         if (g_framebuffer) {
-            std::free(g_framebuffer);
+            Port::Memory::RawFree(g_framebuffer);
             g_framebuffer = nullptr;
         }
 
@@ -1102,6 +1105,32 @@ namespace Port::Vga {
             : kModeHeight;
     }
 
+    // GAMEPLAY: the window is drawn twice a second only (converting the picture took 80 % of a replay);
+    // the frames to compare are the copy of the framebuffer (PortVga_DumpShown). The dump tools count
+    // every Present, so with them (or REORION2_DRAW_ALL=1) everything is drawn.
+    static bool SkipDraw()
+    {
+        static const bool s_all = [] {
+            for (const char* e : { "REORION2_DRAW_ALL", "REORION2_DUMP_FRAME", "REORION2_DUMP_FRAME_RANGE", "REORION2_DUMP_EVERY_MS",
+                                   "REORION2_DUMP_AFTER_MS", "REORION2_COMPARE_DIR", "REORION2_REPLAY_FRAMES",
+                                   "REORION2_CTL", "DOSBOX_CTL_FILE", "REORION2_BLOCKWATCH" })
+                if (SDL_getenv(e)) return true;
+            return false;
+        }();
+        if (s_all || !PortGr_Active()) return false;
+        static uint64_t s_next = 0;
+        const uint64_t now = SDL_GetTicks();
+        if (now >= s_next) {
+            s_next = now + 500;
+            Port::Mouse::Poll();   // the window must answer
+            return false;
+        }
+        g_shownFb.assign(g_framebuffer, g_framebuffer + static_cast<size_t>(kModeWidth) * kModeHeight);
+        for (int i = 0; i < 256; ++i) g_shownPal[i] = g_palette[static_cast<size_t>(i)];
+        g_shownW = kModeWidth; g_shownH = kModeHeight;
+        return true;
+    }
+
     void Present()
     {
         {
@@ -1135,6 +1164,9 @@ namespace Port::Vga {
         PortDos_ServiceMouse();
 
         PortSound_ServiceTimer();
+
+        if (SkipDraw())
+            return;
 
         {
             static int s_on = -1;

@@ -955,6 +955,9 @@ FIXES = {
     0x203657: [('(uint8_t)sub_169569()', '(uint8_t)sub_169569(*((_DWORD *)a1 + 512), *((_DWORD *)v2 + 2), 0)', 1)],
     # ships per side: v11, v12 are adjacent in the frame ([ebp-14h], [ebp-10h]), MSVC does not keep that order
     # the 2nd and 3rd entry of the word list at [ebp-22h] are the two words of v32
+    # bug of 1.50: DestroyColony has already cleared the planet number of the colony (0DCEAC), 1EB325 writes
+    # planet 65535 = 1.1 MB past the table; the right planet was cleared by DestroyColony itself (0DCE99)
+    0x1EB293: [('    *(_WORD *)(result + 16 * *(uint16_t *)(a1 + 2)) = -1;\n', '', 1)],
     0x1EA36F: [('v9 = *(&v31 + v11);', 'v9 = (int16_t)(v11 == 1 ? LOWORD(v32) : HIWORD(v32));   /* words [ebp-20h], [ebp-1Eh] past v31 */', 1)],
     0x1FA9B3: [('++*(&v11 + v5);', 'if ( v5 ) ++v12; else ++v11;   /* inc dword [ebp+esi*4-14h] */', 1)],
 }

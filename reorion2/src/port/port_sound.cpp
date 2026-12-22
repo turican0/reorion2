@@ -1,5 +1,7 @@
 #include "port_sound.h"
 #include "port_rec.h"
+extern "C" int PortGr_Active(void);
+extern "C" uint64_t PortGr_ClockUs(void);
 
 #include <SDL3/SDL.h>
 #include <cstdlib>
@@ -141,6 +143,7 @@ void FeedStream(const uint8_t* pcm, uint32_t bytes, int milesSampleType, int rat
 
 int QueuedBytes()
 {
+    if (PortGr_Active()) return 0;   // GAMEPLAY: nothing goes to the device, see GrMixDue
     if (!g_initialized || !g_stream)
         return 0;
     int q = SDL_GetAudioStreamQueued(g_stream);
@@ -285,6 +288,21 @@ extern "C" int PortSound_TimerEnabled(void)
     return s_on;
 }
 
+// GAMEPLAY: is the next half of the DMA buffer due (halfUs = how long it plays)? By the time of the
+// record, not by the queue of the device: the state of the samples the game reads must be the same in
+// every run. A loop that waits for a sample and reads no clock gets a half after 20000 calls.
+static bool GrMixDue(uint64_t halfUs)
+{
+    static uint64_t s_next = 0;
+    static unsigned s_idle = 0;
+    const uint64_t now = PortGr_ClockUs();
+    if (now < s_next && ++s_idle < 20000)
+        return false;
+    s_idle = 0;
+    s_next = now > s_next + 8 * halfUs ? now + halfUs : s_next + halfUs;
+    return true;
+}
+
 extern "C" void PortSound_ServiceTimer(void)
 {
     {   // PORT (docasne mereni): proc se v menu neotevre zvukove zarizeni
@@ -336,7 +354,10 @@ extern "C" void PortSound_ServiceTimer(void)
 
     for (int flips = 0; flips < maxFlips; ++flips)
     {
-    if (Port::Sound::QueuedBytes() >= (int)targetQueue)
+    if (PortGr_Active()) {
+        if (!GrMixDue((uint64_t)fHalf * 1000000u / ((uint64_t)fRate * fChannels * fBps)))
+            return;
+    } else if (Port::Sound::QueuedBytes() >= (int)targetQueue)
         return;
 
     const int idx = *g_playingHalf ^ 1;
@@ -362,7 +383,7 @@ extern "C" void PortSound_ServiceTimer(void)
             SDL_Log("ServiceTimer: buf=0x%08X half=%u ring=%d",
                     bufAddr, halfSize, PortSound_UseRingSource());
     }
-    if (bufAddr && halfSize && !PortSound_UseRingSource()) {
+    if (bufAddr && halfSize && !PortSound_UseRingSource() && !PortGr_Active()) {
         // Vystupni format driveru: +20 = frekvence, +60 = kanaly,
         // +64 = bajtu na vzorek. Miles typ: bit0 = 16bit, bit1 = stereo.
         uint32_t rate = 0, channels = 0, bytesPerSample = 0;

@@ -899,6 +899,21 @@ extern "C" void PortDebug_RngRingFlush();   // reorion2.cpp, REORION2_RNG_RING
 namespace {
 enum { kGrSrc = 26, kGrClickFlag = 14, kGrWaitSrc = 3, kGrClock = 22, kGrBlockTick = 23, kGrTickSrcs = 8 };
 uint32_t g_grLastTick = 0;
+
+// The time of the record in us: how far any of its clocks (BIOS ticks, AIL ms) got since its
+// first read. The sound mixer runs by it, so a replay does not depend on the speed of the PC.
+struct GrClock { bool on; uint32_t v0; uint64_t us0; };
+GrClock g_grClocks[26];
+uint64_t g_grClockUs = 0;
+void GrClockRead(int src, uint32_t v)
+{
+    const bool tick = src < 8;
+    if (!tick && src != 19 && src != 20) return;
+    GrClock& c = g_grClocks[src];
+    if (!c.on || v < c.v0) { c = GrClock{ true, v, g_grClockUs }; return; }
+    const uint64_t us = c.us0 + (uint64_t)(v - c.v0) * (tick ? 54925u : 1000u);
+    if (us > g_grClockUs) g_grClockUs = us;
+}
 struct GrRun { uint32_t v; uint64_t n; };
 std::vector<GrRun> g_grRuns[kGrSrc];
 size_t g_grPos[kGrSrc];
@@ -1019,6 +1034,7 @@ void GrDump(const std::string& path)
 }  // namespace
 
 int PortGr_Active(void) { return GrOn() ? 1 : 0; }
+uint64_t PortGr_ClockUs(void) { return g_grClockUs; }
 
 namespace { int g_saveN = 0; }   // numbers of the archived saves (REORION2_GAMEPLAY_SAVES)
 
@@ -1138,9 +1154,10 @@ uint32_t PortGr_Value(int src, uint32_t live)
     if (!GrOn() || src < 0 || src >= kGrSrc) return live;
     ++g_grReads[src];
     GrRun* r = GrCur(src);
-    if (!r) { if (src < kGrTickSrcs) g_grLastTick = live; return live; }
+    if (!r) { if (src < kGrTickSrcs) g_grLastTick = live; GrClockRead(src, live); return live; }
     --g_grLeft[src];
     if (src < kGrTickSrcs) g_grLastTick = r->v;
+    GrClockRead(src, r->v);
     PortDebug_GrTrace(src, r->v);   // wave 184: REORION2_GR_TRACE
     if (src == kGrClickFlag && (r->v & 0xFFFF)) g_grClickDump = true;
     if (src == 8 || src == 9 || (src == kGrClickFlag && (r->v & 0xFFFF))) GrMouseFollow(src, r->v);
@@ -1163,9 +1180,9 @@ uint32_t PortGr_Wait(uint32_t base, int n)
 {
     for (;;) {
         GrRun* r = GrCur(kGrWaitSrc);
-        if (!r) return g_grLastTick = base + (uint32_t)n;
+        if (!r) { GrClockRead(kGrWaitSrc, base + (uint32_t)n); return g_grLastTick = base + (uint32_t)n; }
         const int32_t d = (int32_t)(r->v - base);
-        if (d < 0 || d >= n) { --g_grLeft[kGrWaitSrc]; ++g_grReads[kGrWaitSrc]; return g_grLastTick = r->v; }
+        if (d < 0 || d >= n) { --g_grLeft[kGrWaitSrc]; ++g_grReads[kGrWaitSrc]; GrClockRead(kGrWaitSrc, r->v); return g_grLastTick = r->v; }
         g_grReads[kGrWaitSrc] += g_grLeft[kGrWaitSrc];
         g_grLeft[kGrWaitSrc] = 0;   // the whole run is spent in the loop
     }
@@ -1191,11 +1208,12 @@ void PortGr_FrameWait(void)
             }
     }
 #ifdef _DEBUG
-    // TOOL: REORION2_HEAPCHECK=1 - CRT heap check at every frame wait; the first failure is logged with the
+    // TOOL: REORION2_HEAPCHECK=<n> - CRT heap check at every n-th frame wait; the first failure is logged with the
     // click / wait counters (the CRT report hook in reorion2.cpp adds the backtrace), then the check stops
-    if (static const bool hc = [] { const char* e = SDL_getenv("REORION2_HEAPCHECK"); return e && *e == '1'; }(); hc) {
+    if (static const int hc = [] { const char* e = SDL_getenv("REORION2_HEAPCHECK"); return e ? std::atoi(e) : 0; }(); hc > 0) {
         static bool failed = false;
-        if (!failed && !_CrtCheckMemory()) {
+        static int n = 0;
+        if (!failed && ++n % hc == 0 && !_CrtCheckMemory()) {
             failed = true;
             PortDebug_CrashLog("HEAPCHECK FAILED c%u w%u", (unsigned)g_grClicks, (unsigned)g_grWaits);
         }
