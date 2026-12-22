@@ -1523,12 +1523,19 @@ typedef struct type_net_two_players {
     type_player second;      // +3833
 } type_net_two_players;
 
-/* network message 0: the host announces the game (sub_FB7E5) */
+/* network messages 0 and 42: the host announces the game (sub_FB7E5, sub_FB27B) */
 typedef struct type_net_host_info {
     int32_t id;              // +0
     int16_t kind;            // +4
     int32_t playerIds[8];    // +6
-    uint8_t unknown38[8];    // +38  never written by the original
+    uint8_t randomEvents;    // +38
+    uint8_t difficulty;      // +39
+    uint8_t numPlayers;      // +40
+    uint8_t galaxySize;      // +41
+    uint8_t galaxyAge;       // +42
+    uint8_t strategicCombat; // +43
+    uint8_t antarans;        // +44
+    uint8_t unknown45;       // +45  byte_199CAF
     char version[50];        // +46
 } type_net_host_info;
 

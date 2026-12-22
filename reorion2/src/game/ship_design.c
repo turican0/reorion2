@@ -1810,7 +1810,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   char v30[80]; // [esp+8h] [ebp-4Eh] BYREF
   _BYTE v31[20]; // [esp+58h] [ebp+2h] BYREF
   _BYTE v32[20]; // [esp+6Ch] [ebp+16h] BYREF
-  _DWORD v33[2]; // [esp+80h] [ebp+2Ah]
+  static const int16_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649DF
   _BYTE v35[8]; // [esp+8Ch] [ebp+36h] BYREF
   _BYTE v36[8]; // [esp+94h] [ebp+3Eh] BYREF
   _BYTE v37[8]; // [esp+9Ch] [ebp+46h] BYREF
@@ -1829,8 +1829,6 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
 
   v29 = a1;
   v28 = a2;   /* wave 184: eax/edx spilled by push after enter */
-  v33[0] = 327682;
-  v33[1] = 983050;
   qmemcpy(v35, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v35));
   SetFontStyle_120BB5(3, v35);
   v0 = GetHString_7A990(0x2Eu);
@@ -1864,7 +1862,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
       {
         v7 = IsBeamWeapon_6EDAE(v6);
         if ( v7 )
-          v7 = *((_WORD *)v33 + word_19B978);
+          v7 = ammoChoices[word_19B978];
         v8 = v48;
         v9 = v7;
         v39 = sub_6EC74(v48, 1, word_19B976, v7, word_19B966);
@@ -3583,7 +3581,7 @@ void ChooseWeaponArc_69583()
   char v32[30]; // [esp+7E6h] [ebp-58h] BYREF
   int v33; // [esp+804h] [ebp-3Ah]
   _BYTE v34[100]; // [esp+824h] [ebp-1Ah] BYREF
-  int v35; // [esp+888h] [ebp+4Ah]
+  static const uint8_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649FD
   int v37; // [esp+890h] [ebp+52h]
   int v38; // [esp+894h] [ebp+56h] BYREF
   int v39; // [esp+898h] [ebp+5Ah]
@@ -3597,7 +3595,6 @@ void ChooseWeaponArc_69583()
   int16_t v47; // [esp+8B8h] [ebp+7Ah] BYREF
   char v48; // [esp+8BCh] [ebp+7Eh]
 
-  v35 = 252314882;
   strcpy(v29, GetHString_7A990(0x46u));
   strcpy(v30, GetHString_7A990(0x47u));
   strcpy(v31, GetHString_7A990(0x48u));
@@ -3690,7 +3687,7 @@ void ChooseWeaponArc_69583()
           if ( !byte_19B980[v12] )
           {
             CopyHString_8F6DF(0x4Cu, v27);
-            sprintf(v34, v27, *((uint8_t *)&v35 + v12));
+            sprintf(v34, v27, ammoChoices[v12]);
             goto LABEL_23;
           }
           word_19B976 = 16;

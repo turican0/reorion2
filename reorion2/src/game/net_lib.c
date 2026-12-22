@@ -4798,6 +4798,7 @@ int sub_153800(unsigned int a5, int a6)
   int16_t v14[20]; // [esp+18h] [ebp-2Eh]
   unsigned int v15; // [esp+40h] [ebp-6h] BYREF
   int16_t v16; // [esp+44h] [ebp-2h]
+  int v17; // [esp+46h] [ebp+0h]
   int v18; // [esp+4Ah] [ebp+4h]
   int v19; // [esp+5Ah] [ebp+14h]
   _BYTE v20[60]; // [esp+7Ch] [ebp+36h] BYREF
@@ -4815,6 +4816,7 @@ int sub_153800(unsigned int a5, int a6)
     {
       v15 = v13;
       v16 = v14[0];
+      v17 = *(_DWORD *)&v14[1];
       v13 = a5;
       v14[0] = a6;
       *(_DWORD *)&v14[1] = sub_15EBF0(v7, a5, a6);
@@ -4833,6 +4835,7 @@ int sub_153800(unsigned int a5, int a6)
   {
     v16 = 0;
     v15 = 0;
+    v17 = 0;
     v9 = 8;
     HIWORD(v10) = HIWORD(dword_1C9CAC);
     if ( v19 <= 15 )

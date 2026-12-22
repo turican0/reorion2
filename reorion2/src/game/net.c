@@ -3156,8 +3156,7 @@ void sub_FB27B(int16_t *a1)
   int v29; // eax
   int v30; // edx
   _BYTE v33[256]; // [esp+0h] [ebp-174h] BYREF
-  _BYTE v34[46]; // [esp+100h] [ebp-74h] BYREF
-  char v35[50]; // [esp+12Eh] [ebp-46h] BYREF
+  type_net_host_info msg = {0};
   _BYTE v36[8]; // [esp+160h] [ebp-14h] BYREF
   int16_t v37; // [esp+168h] [ebp-Ch]
   char v38[4]; // [esp+16Ch] [ebp-8h] BYREF
@@ -3304,7 +3303,7 @@ LABEL_4:
         byte_1AAF8A[m] = -1;
       }
       v28 = numPlayers_199998;
-      v34[40] = numPlayers_199998;
+      msg.numPlayers = numPlayers_199998;
       v29 = 4 * numPlayers_199998;
       v30 = numPlayers_199998;
       while ( v29 > 0 )
@@ -3312,10 +3311,10 @@ LABEL_4:
         --v30;
         v29 -= 4;
         --v28;
-        *(_DWORD *)&v34[v29 + 6] = players_197F98[v30].networkPlayerId;
+        msg.playerIds[v30] = players_197F98[v30].networkPlayerId;
       }
-      sprintf(v35, "%s", aDec232024_1);
-      NetSendMessage_F6816(32766, 42, (int)v34, 0x60u);
+      sprintf(msg.version, "%s", aDec232024_1);
+      NetSendMessage_F6816(32766, 42, (int)&msg, sizeof(msg));
       dword_1849E2 = (uint8_t)byte_1AAF5D;
       word_1AB09C = word_1AAF5E;
       sub_F74CD(1);
@@ -3532,6 +3531,14 @@ char sub_FB7E5(int16_t *a1)
           numPlayers_199998 = (uint8_t)optNumPlayers_199CB1;
           msg.kind = (uint8_t)byte_1AAF5D;
           msg.id = word_1AAF5E;
+          msg.randomEvents = byte_199BDE;
+          msg.difficulty = difficulty_199CB0;
+          msg.numPlayers = optNumPlayers_199CB1;
+          msg.galaxySize = galaxySize_199CB2;
+          msg.galaxyAge = galaxyAge_199CB3;
+          msg.strategicCombat = byte_199CB4;
+          msg.antarans = byte_199CB5;
+          msg.unknown45 = byte_199CAF;
           sprintf(msg.version, "%s", aDec232024_1);
           memset(byte_1AAF60, 0, 8);
           memset(byte_19B814, 0, sizeof(byte_19B814));
