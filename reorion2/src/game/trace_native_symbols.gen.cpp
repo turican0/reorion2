@@ -2362,9 +2362,8 @@ static unsigned int read_word_1AA234() { return (unsigned int)word_1AA234; }
 static unsigned int read_word_1AA236() { return (unsigned int)word_1AA236; }
 static unsigned int read_word_1AA238() { return (unsigned int)word_1AA238; }
 static unsigned int read_word_1AA23A() { return (unsigned int)word_1AA23A; }
-static unsigned int read_dword_1AA23C() { return (unsigned int)dword_1AA23C; }
-static unsigned int read_dword_1AA240() { return (unsigned int)dword_1AA240; }
-static unsigned int read_dword_1AA244() { return (unsigned int)dword_1AA244; }
+static unsigned int read_aiStarMonster_1AA23C() { return (unsigned int)aiStarMonster_1AA23C; }
+static unsigned int read_aiStarDanger_1AA240() { return (unsigned int)aiStarDanger_1AA240; }
 static unsigned int read_dword_1AA248() { return (unsigned int)dword_1AA248; }
 static unsigned int read_word_1AA24C() { return (unsigned int)word_1AA24C; }
 static unsigned int read_word_1AA24E() { return (unsigned int)word_1AA24E; }
@@ -5296,9 +5295,8 @@ static const WatchEntry g_watch_symbols[] = {
     { "word_1AA236", 0x1AA236, read_word_1AA236 },
     { "word_1AA238", 0x1AA238, read_word_1AA238 },
     { "word_1AA23A", 0x1AA23A, read_word_1AA23A },
-    { "dword_1AA23C", 0x1AA23C, read_dword_1AA23C },
-    { "dword_1AA240", 0x1AA240, read_dword_1AA240 },
-    { "dword_1AA244", 0x1AA244, read_dword_1AA244 },
+    { "aiStarMonster_1AA23C", 0x1AA23C, read_aiStarMonster_1AA23C },
+    { "aiStarDanger_1AA240", 0x1AA240, read_aiStarDanger_1AA240 },
     { "dword_1AA248", 0x1AA248, read_dword_1AA248 },
     { "word_1AA24C", 0x1AA24C, read_word_1AA24C },
     { "word_1AA24E", 0x1AA24E, read_word_1AA24E },
@@ -5869,4 +5867,4 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_1B9E2B", 0x1B9E2B, read_dword_1B9E2B },
     { "word_1B9E2F", 0x1B9E2F, read_word_1B9E2F },
 };
-static const int g_watch_symbols_count = 2935;
+static const int g_watch_symbols_count = 2934;

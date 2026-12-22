@@ -486,9 +486,9 @@ typedef struct {
     uint8_t unknown2062[8];          // +2062
     uint8_t unknown2070[17];         // +2070
     int16_t unknown2087[8];          // +2087
-    int16_t unknown2103[8];          // +2103
-    uint8_t unknown2119[16];         // +2119
-    int32_t unknown2135[8];          // +2135
+    int16_t unknown2103[8];          // +2103 best planet of each player for an attack, -1 = none
+    uint16_t unknown2119[8];         // +2119 value of the planet unknown2103
+    int32_t unknown2135[8];          // +2135 odds of the attack in %
     uint8_t unknown2167[24];         // +2167
     uint8_t unknown2191[8];          // +2191
     uint8_t unknown2199[8];          // +2199
@@ -1378,6 +1378,15 @@ typedef struct {
     uint8_t unknown0;                // +0 turns
     uint8_t unknown1;                // +1 next star; 72 none, 0xFF not known yet
 } type_ai_ship_route;                // 2 B
+
+/* a planet of the enemy an AI fleet can attack */
+typedef struct {
+    int16_t owner;                   // +0
+    int16_t minScore;                // +2
+    int16_t planet;                  // +4 -1 = none
+    int16_t value;                   // +6
+    int16_t score;                   // +8 odds in %
+} type_ai_target;                    // 10 B
 
 /* dword_1AA1F8: AI data per star */
 typedef struct {

@@ -1765,7 +1765,7 @@ char sub_10C670(int a1, int a2)
     }
     return 1;   /* wave 181: tail loc_10C885 `mov     al, 1` */
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10C887 je epilog funkce */
+  return 0;   /* 10C684 xor al, al */
 }
 
 

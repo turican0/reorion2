@@ -1417,6 +1417,8 @@ uint32_t (*dword_1AA208)[8][8][10];   /* AI scratch buffer, was an int dseg slot
 uint8_t (*dword_1AA20C)[8];   /* AI scratch buffer, was an int dseg slot */
 uint32_t (*dword_1AA210)[8];   /* AI scratch buffer, was an int dseg slot */
 uint8_t *dword_1AA214;   /* AI scratch buffer, was an int dseg slot */
+uint8_t (*aiStarDanger_1AA240)[10];   /* per star and turn; was an int dseg slot */
+uint8_t *aiStarMonster_1AA23C;   /* owner of the monsters at the star, 0 = none; was an int dseg slot */
 type_rec_1AA204* dword_1AA204;   /* was an int dseg slot */
 type_rec_1AA1EC* dword_1AA1EC;   /* was an int dseg slot */
 type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */

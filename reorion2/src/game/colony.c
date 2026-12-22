@@ -177,7 +177,7 @@ void sub_DC47C(type_ai_player_tech *a1)
         ++rec->unknown5;
       }
     }
-    rec->unknown20 = player->techs[184] != 3 && (int16_t)sub_D8C79(p) == -1;
+    rec->unknown20 = player->techs[184] != 3 && FindColonyTarget_D8C79(p) == -1;
   }
 }
 

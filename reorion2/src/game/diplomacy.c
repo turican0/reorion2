@@ -5558,55 +5558,23 @@ int SetDiplomacyScreenHelp_1FD06( int a1)
 //----- (0001FD80) --------------------------------------------------------
 void sub_1FD80()
 {
-  int16_t i; // si
-  int16_t j; // di
-  type_player *v2; // eax
-  int v3; // eax
-  int v4; // edx
-  int v5; // ebx
-  type_player *v6; // ebx
-  int v7; // [esp+0h] [ebp-18h] BYREF
-  int v8; // [esp+4h] [ebp-14h]
-  int v9; // [esp+8h] [ebp-10h]
-  int v10; // [esp+Ch] [ebp-Ch]
-  int v11; // [esp+10h] [ebp-8h] BYREF
-  int v12; // [esp+14h] [ebp-4h] BYREF
+  int16_t i;
+  int16_t j;
 
   for ( i = 0; i < numPlayers_199998; ++i )
-  {
     for ( j = 0; j < numPlayers_199998; ++j )
     {
-      v8 = i;
-      v10 = i;
-      if ( players_197F98[v10].eliminated
-        || players_197F98[v10].objective == 100
-        || IsEvent9Active_233FA()
-        || (v9 = j, v2 = &players_197F98[j], v2->objective != 100)
-        || i == j
-        || v2->eliminated
-        || (v3 = v9 + (uint8_t*)&players_197F98[v10], *(_BYTE *)(v3 + 1412) != 1)
-        || *(_BYTE *)(v3 + 1429) != 1 )
-      {
-        v6 = &players_197F98[i];
-        v6->unknown2103[j] = -1;
-        *(_WORD *)((uint8_t*)v6 + 2 * j + 2119) = 0;
-        v6->unknown2135[j] = 0;
-      }
-      else
-      {
-        v12 = -1;
-        v11 = 0;
-        v7 = 0;
-        sub_DBC5C(v8, v9, 100, (int16_t *)&v12, &v11, &v7);
-        v4 = v9;
-        v5 = (uint8_t*)&players_197F98[v10];
-        *(_WORD *)(v5 + 2 * v9 + 2103) = v12;
-        *(_WORD *)(v5 + 2 * v4 + 2119) = v11;
-        *(_DWORD *)(v5 + 4 * v4 + 2135) = v7;
-      }
+      type_player *player = &players_197F98[i];
+      type_ai_target target = { 0 };
+
+      target.planet = -1;
+      if ( !player->eliminated && player->objective != 100 && !IsEvent9Active_233FA() && players_197F98[j].objective == 100
+        && i != j && !players_197F98[j].eliminated && player->playerContacts[j] == 1 && player->unknown1420[9 + j] == 1 )
+        FindHomeFleetTarget_DBC5C(i, j, 100, &target);
+      player->unknown2103[j] = target.planet;
+      player->unknown2119[j] = target.value;
+      player->unknown2135[j] = target.score;
     }
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x17204 je epilog funkce */
 }
 
 

@@ -5239,18 +5239,10 @@ extern void sub_D7171();
 extern void sub_D73D4();
 // plna signatura: void sub_D7439();
 extern void sub_D7439();
-// plna signatura: int sub_D7662(int a1, int a2);
-extern int sub_D7662();
 // plna signatura: _BOOL1 sub_D7669( int a1, int a2);
 extern _BOOL1 sub_D7669();
-// plna signatura: int sub_D76B8(int a1, int16_t *a2);
-void sub_D76B8(type_ai_ship_value *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_D7764(int a1, int16_t *a2);
-void sub_D7764(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);
 int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_D7B48(_WORD *a1, int a2, int a3);
-int16_t sub_D7B48(_WORD *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty); wave 181: a4 = EAX */
 // plna signatura: _DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3);
 _DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D7D53( int a1, int a2);
@@ -5259,48 +5251,24 @@ extern int sub_D7D53();   /* wave 182 */
 extern int sub_D7F34();
 // plna signatura: char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);
 char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_D87BB(int a1, int a2, int a3);
-extern int sub_D87BB();
-// plna signatura: void sub_D8847(uint8_t *a1, uint8_t *a2);
-void sub_D8847(uint8_t *a1, uint8_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_D892B(int a1);
-extern char sub_D892B();
-// plna signatura: char sub_D896F(int a1, int16_t *a2);
-char sub_D896F(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_D8C79( int a1);
-extern int sub_D8C79();
 // plna signatura: void sub_D8D11();
 extern int sub_D8D11();   /* wave 182 */
 // plna signatura: char sub_D8DE1(int a1, int a2);
 extern char sub_D8DE1();
 // plna signatura: int sub_D8E52(int a1, int a2, int a3);
 extern int sub_D8E52();
-// plna signatura: int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7);
-int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_D93F8( int a1, int a2, _WORD *a3);
-int sub_D93F8( int a1, int a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-void sub_D94B3(int a1, int a2, int a3, int a4);   /* wave 184: the frame is a struct */
-int sub_D97EE(int a1, int a2);   /* wave 184 */
-// plna signatura: int sub_D983F(int a1, int *a2, int a3, _DWORD *a4, int a5);
-int sub_D983F(int a1, int *a2, int a3, _DWORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_D99D8(int a1, _DWORD *a2);
-void sub_D99D8(int16_t *a1, _DWORD *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_D9A7E(int a1, int a2, int a3, int a4);
-extern void sub_D9A7E();
-// plna signatura: void sub_D9F85(int16_t *a1);
-void sub_D9F85(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DA485();
-extern void sub_DA485();
-// plna signatura: void sub_DA99C(int a1);
-extern void sub_DA99C();
-// plna signatura: void sub_DAFD4();
-extern void sub_DAFD4();
-// plna signatura: void sub_DB257();
-extern void sub_DB257();
-// plna signatura: void sub_DB3E5(int a1);
-extern void sub_DB3E5();
-// plna signatura: void sub_DB47E(int a1, int a2, int16_t *a3);
-void sub_DB47E(int a1, int a2, int16_t *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int FindColonyTarget_D8C79(int playerId);
+void DefendStars_D9F85(void);
+void SpreadFleets_DA485(void);
+void SendScouts_DAFD4(void);
+int RateTarget_D8ED2(int colonyId, const int16_t *ships, int turns, uint8_t *mission, uint8_t *hopeless,
+                     type_ai_target *target, int minPopulation);
+void StartPlannedWar_DB257(void);
+void FindHomeFleetTarget_DBC5C(int playerId, int enemy, int minScore, type_ai_target *target);
+void FindThreatenedStar_DBCC8(int playerId, int enemy, int *star, type_ai_target *target);
+void SendTransports_DA99C(void);
+void CloseStars_DB3E5(int playerId);
+void sub_DB47E(int playerId);
 // plna signatura: void sub_DB659();
 extern int sub_DB659(const void *pa, const void *pb);
 int sub_DB6D2(int a1, int a2);
@@ -5308,11 +5276,6 @@ int sub_DB6D2(int a1, int a2);
 extern void sub_DB8D8();
 // plna signatura: void sub_DBB29(int16_t *a1);
 void sub_DBB29(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *a7);
-void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);
-void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-void sub_DBCC8(int a1, int a2, int *a3, int *a4, int *a5);
 int sub_DBDB8(int a1, int a2);   /* wave 184: count */
 // plna signatura: int sub_DBE84( int a1);
 void sub_DBE84(int a1);
@@ -12560,42 +12523,18 @@ char sub_D7078(int a1, int a2);
 void sub_D7171(int a1, int a2);
 void sub_D73D4(int a1);
 void sub_D7439();
-int sub_D7662(int a1, int a2);
 _BOOL1 sub_D7669(int16_t a1, int16_t a2);
-int sub_D76B8(int a1, int16_t *a2);
-void sub_D7764(int a1, int16_t *a2);
 int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);
-// int16_t sub_D7B48(_WORD *a1, int a2, int a3);
 _DWORD *sub_D7C04(int16_t a1, _DWORD *a2, _DWORD *a3);
 int sub_D7D53(int16_t a1, int16_t a2);
 int sub_D7F34(int a1, uint16_t a2, int a3);
 char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);
-int sub_D87BB(int a1, int a2, int16_t a3);
-void sub_D8847(uint8_t *a1, uint8_t *a2);
-char sub_D892B(int a1);
-char sub_D896F(int a1, int16_t *a2);
-int sub_D8C79(int16_t a1);
 int sub_D8D11(int a1, int a2);
 char sub_D8DE1(int a1, int a2);
 int sub_D8E52(int a1, char a2, int16_t a3);
-int sub_D8ED2(int16_t a1, int a2, int16_t a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7);
-int sub_D93F8(int16_t a1, int16_t a2, _WORD *a3);
-int sub_D983F(int a1, int *a2, int a3, _DWORD *a4, char a5);
-int sub_D99D8(int a1, _DWORD *a2, int a3);
-void sub_D9A7E(int a1, int a2, int a3, char a4);
-// void sub_D9F85(int16_t *a1);
-void sub_DA485();
-// void sub_DA99C(int a1);
-void sub_DAFD4();
-void sub_DB257();
-void sub_DB3E5(int a1);
-// void sub_DB47E(int a1, int a2, int16_t *a3);
 int sub_DB659(const void *pa, const void *pb);
 void sub_DB8D8();
 // void sub_DBB29(int16_t *a1);
-void sub_DBB9F(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t *a5, _WORD *a6, _DWORD *a7);
-void sub_DBC5C(int16_t a1, int16_t a2, int16_t a3, int16_t *a4, _WORD *a5, _DWORD *a6);
-void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5);
 int sub_DBE84(int16_t a1);
 char sub_DC288(uint8_t *a1);
 int sub_DC2F3(int a1);
@@ -15561,6 +15500,8 @@ extern uint32_t (*dword_1AA208)[8][8][10];
 extern uint8_t (*dword_1AA20C)[8];
 extern uint32_t (*dword_1AA210)[8];
 extern uint8_t *dword_1AA214;
+extern uint8_t (*aiStarDanger_1AA240)[10];
+extern uint8_t *aiStarMonster_1AA23C;
 extern type_rec_1AA204* dword_1AA204;
 extern type_rec_1AA1EC* dword_1AA1EC;
 extern type_rec_19C5A0* dword_19C5A0;

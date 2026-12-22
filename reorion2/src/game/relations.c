@@ -378,22 +378,21 @@ static void FleetNearColony(int human, int computer)
 {
   type_player *p = &players_197F98[human];
   int star = -1;
-  int strength;
-  int planet;
+  type_ai_target target;
   int colony;
   int population;
 
   if ( p->objective != 100 || players_197F98[computer].objective == 100 || p->foreignPolicies[computer] == 2 )
     return;
-  sub_DBCC8(human, computer, &star, &strength, &planet);
-  if ( planet == -1 )
+  FindThreatenedStar_DBCC8(human, computer, &star, &target);
+  if ( target.planet == -1 )
     return;
-  colony = planets_1930D4[planet].colony;
+  colony = planets_1930D4[target.planet].colony;
   if ( colony == -1 )
     return;
   population = colonies_192B18[colony].population;
-  if ( star != -1 && population > 4 && strength > 100 )
-    AddRelationEvent_4E3B5(-(population - 4 + strength / 50), human, computer, 5, star, 0);
+  if ( star != -1 && population > 4 && target.score > 100 )
+    AddRelationEvent_4E3B5(-(population - 4 + target.score / 50), human, computer, 5, star, 0);
 }
 
 /* the relation returns slowly to its base value */
