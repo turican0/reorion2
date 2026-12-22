@@ -499,7 +499,7 @@ _BOOL1 sub_E10EA( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &colonies_192B18[a1];
   v2 = CalcBuyCost_E1002(((char *)v1), v1->buildQueue[0], (int16_t)v1->buildProgress);   /* wave 184: E1120 cmp eax - the cost was dropped */
-  return v2 <= players_197F98[*((char *)v1)].bc;
+  return v2 <= players_197F98[v1->owner].bc;
 }
 
 
@@ -602,8 +602,8 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
             first = *p & 0xF;
           else if ( first != (int)(*p & 0xF)
                  && !(g_orion150 && *Hook150_Eseg(0x23F0D9) == 1   /* 1.50 0E164B: sub_1E4EB2 */
-                      && *((char *)players_197F98 + 3753 * a1->owner + 0x89F) == 5)
-                 && *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 != 3 )
+                      && (int8_t)players_197F98[a1->owner].traits[0] == 5)
+                 && (int8_t)players_197F98[a1->owner].traits[0] / 2 != 3 )
             return 1;
         }
         return 2;
@@ -638,11 +638,11 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
       case 8:   /* 0xE14AD */
         return ((char *)a1)[0x15F] ? 0 : 1;
       case 9:   /* 0xE1330 */
-        if ( *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 == 3 )
+        if ( (int8_t)players_197F98[a1->owner].traits[0] / 2 == 3 )
           return 0;
         if ( g_orion150 && *(int16_t *)(pl + 0x29) == -1 )   /* 1.50 0E1355: sub_1E4BCB */
           return 1;
-        return *((uint8_t *)colonies_192B18 + 361 * planets_1930D4[*(int16_t *)(pl + 0x29)].colony + 0x13F) ? 0 : 1;
+        return colonies_192B18[planets_1930D4[*(int16_t *)(pl + 0x29)].colony].buildings[9] ? 0 : 1;
       case 11:  /* 0xE1394: a free (unowned) orbit in the system */
       {
         int8_t seen = 0;
@@ -668,7 +668,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
         return 0;
       case 20:
       case 31:  /* 0xE1477 */
-        return *((char *)players_197F98 + 3753 * a1->owner + 0x89F) / 2 == 3 ? 0 : 1;
+        return (int8_t)players_197F98[a1->owner].traits[0] / 2 == 3 ? 0 : 1;
       case 24:  /* 0xE14C6 */
         return ((char *)a1)[0x14D] ? 0 : 1;
       case 25:  /* 0xE156D: a race of the population that needs it */
@@ -986,7 +986,7 @@ LABEL_3:
     }
     v39 = GetColonyLeader_DD9F2(a1);
     v23 = (int8_t)players_197F98[v38].traits[1] + 100;
-    v24 = &players_197F98[*((char *)a1)];
+    v24 = &players_197F98[a1->owner];
     v31 = 0;
     /* wave 183: sub_16946E() removed - IDA artifact, not in the original */
     if ( g_orion150 )   /* 1.50 E1B98: call sub_16946E (cave) - add esi, imm at 169482 set by the config (1F689E) */
@@ -2111,7 +2111,7 @@ void sub_E2DCA(char *a1)
               if ( v48[v11] < (int16_t)v34[v11]
                 || g_orion150   /* 1.50 0E2EDF, 0E2FE4: sub_1E08D8 / 1E08A9 - byte 23F0F3, race +28h == 100 */
                    && *(int8_t *)Hook150_Eseg(0x23F0F3) >= 1
-                   && *((uint8_t *)(intptr_t)((int)(intptr_t)v55) + 40) == 100
+                   && v55->objective == 100
                    && v48[v11] == (int16_t)v34[v11] )
               {
                 v60 = -1;

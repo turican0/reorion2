@@ -2689,7 +2689,7 @@ int sub_F3E42(int a1)
   memset(&unk_1AACB4, 0, 491);
   v2 = ((int)(intptr_t)netScreenState_192680);
   v3 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)(v2 + 4), " Axelrad");
   v4 = (int16_t *)LbxCacheLoad_127C27(aMultigmLbx, 42, v3);
   v5 = netScreenState_192680;
@@ -2743,7 +2743,7 @@ int sub_F3FC6(int a1, int a2, int a3, int16_t *a4)
   v4 = netScreenState_192680;
   v5 = netScreenState_192680;
   v6 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v5 + 4), " Axelrad");
   v4->unknown272[208] = 1;
   netScreenState_192680->unknown15 = LbxCacheLoad_127C27(aMultigmLbx, 0, v6);
@@ -2775,7 +2775,7 @@ int sub_F40D3(int a1, int a2, int a3, int16_t *a4)
   memset(&unk_1AACB4, 0, 491);
   v4 = netScreenState_192680;
   v5 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v4 + 4), " Axelrad");
   netScreenState_192680->unknown15 = LbxCacheLoad_127C27(aMultigmLbx, 0, v5);
   netScreenState_192680->unknown27 = LbxCacheLoad_127C27(aMultigmLbx, 41, lbxCachePool_193174);
@@ -2807,7 +2807,7 @@ void sub_F41AD(int a1, int a2, int a3, int16_t *a4)
   memset(&unk_1AACB4, 0, 491);
   v4 = netScreenState_192680;
   v5 = (uint8_t*)dword_192EE8;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v4 + 4), " Axelrad");
   dword_19268C = (int)(_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)v5, 1000);
   dword_192688 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 1000);
@@ -2888,7 +2888,7 @@ void sub_F44BB()
   memset(&unk_1AACB4, 0, 491);
   v0 = netScreenState_192680;
   v1 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v0 + 4), " Axelrad");
   netScreenState_192680->unknown15 = LbxCacheLoad_127C27(aMultigmLbx, 0, v1);
   netScreenState_192680->unknown47 = LbxCacheLoad_127C27(aMultigmLbx, 32, lbxCachePool_193174);
@@ -3072,7 +3072,7 @@ void sub_F4981()
   memset(&unk_1AACB4, 0, 491);
   v0 = netScreenState_192680;
   v1 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v0 + 4), " Axelrad");
   netScreenState_192680->unknown15 = LbxCacheLoad_127C27(aMultigmLbx, 0, v1);
   netScreenState_192680->unknown47 = LbxCacheLoad_127C27(aMultigmLbx, 35, lbxCachePool_193174);
@@ -3500,7 +3500,7 @@ int InitNetScreenState_F53D7( int a1)
   v2 = netScreenState_192680;
   v3 = netScreenState_192680;
   v4 = lbxCachePool_193174;
-  *(_DWORD *)netScreenState_192680 = *(_DWORD *)aEvanAxelrad;
+  netScreenState_192680->unknown0 = *(_DWORD *)aEvanAxelrad;
   strcpy((char *)((uint8_t*)v3 + 4), " Axelrad");
   v2->unknown241 = a1;
   v5 = LbxCacheLoad_127C27(aMultigmLbx, 0, v4);

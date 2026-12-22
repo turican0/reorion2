@@ -744,7 +744,7 @@ int sub_129FF9( int a1, int a2, int a3)
     if ( dword_1BBA28 >= 2 )
     {
       v3 = a2;
-      sub_138CEE(a1, a2, *(int16_t *)curFlic_1BC2A8 + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
+      sub_138CEE(a1, a2, curFlic_1BC2A8->width + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
     }
     if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
     {

@@ -65,7 +65,7 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   result = (int)a2;
   if ( a2 == a1 )
   {
-    *(_WORD *)curFlic_1BC2A8 = v6;
+    curFlic_1BC2A8->width = v6;
     result = v12 * a4 / 100;
     curFlic_1BC2A8->height = v9;
   }

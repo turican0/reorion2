@@ -1719,8 +1719,8 @@ int ClearColonies_1241A()
   {
     result = 361 * numColonies_199996;
     v1 = colonies_192B18;
-    *(_WORD *)((uint8_t*)colonies_192B18 + result + 2) = -1;
-    *((uint8_t*)v1 + result) = -1;
+    colonies_192B18[numColonies_199996].planet = -1;
+    v1[numColonies_199996].owner = -1;
     ++numColonies_199996;
     *(_WORD *)((uint8_t*)v1 + result + 4) = -1;
   }
@@ -2204,7 +2204,7 @@ void sub_12983(int16_t *a1)
     HIWORD(v5) = HIWORD(players_197F98);
     v36 = &players_197F98[(int16_t)n];
     LOWORD(v5) = fuelTypes_17FFE2[v35].range;
-    *(_WORD *)((uint8_t*)v36 + 804) = v5;
+    v36->unknown804 = v5;
   }
   v37 = currentPlayer_19999C;
   v38 = players_197F98;
@@ -3270,7 +3270,7 @@ LABEL_94:
     {
       if ( a2 == 9 )
       {
-        players_197F98[*((char *)v4)].homePlayerId = (uint16_t)v4->planet;
+        players_197F98[v4->owner].homePlayerId = (uint16_t)v4->planet;
         v27 = numColonies_199996;
         v31 = numColonies_199996;
         while ( v27 > 0 )

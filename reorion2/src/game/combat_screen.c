@@ -5617,7 +5617,7 @@ LABEL_72:
   if ( a5 == 1 )
   {
     v48 = 313 * a1;
-    if ( *((uint8_t*)combatUnits_192864 + v48 + 175) != 0xFF )
+    if ( combatUnits_192864[a1].unknown175 != 0xFF )
     {
       for ( j = 0; j < v57; ++j )
       {

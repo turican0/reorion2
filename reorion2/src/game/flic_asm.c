@@ -328,7 +328,7 @@ void sub_1485B3(int x, int y, char *a2)
   char v8; // al
 
   v3 = x + (y << 7) + (y << 9) + drawPage_1BB904;
-  v4 = *(uint16_t *)curFlic_1BC2A8;
+  v4 = (uint16_t)curFlic_1BC2A8->width;
   v5 = (uint16_t)curFlic_1BC2A8->height;
   v6 = (_BYTE *)(intptr_t)(v4 + v3 - 640);
   while ( v5 )
@@ -397,8 +397,8 @@ int sub_14861D( int a1, int a2, char *a3)
   a2 = (int16_t)a2;   // asm: movsx eax, word ptr [ebp+var_8]
   v9 = a3;
   v8 = a1 + 640 * a2 + drawPage_1BB904;
-  if ( a1 + *(int16_t *)curFlic_1BC2A8 - 1 <= (int16_t)dword_1BBA4E )
-    *(_DWORD *)v5 = a1 + *(int16_t *)curFlic_1BC2A8 - 1;
+  if ( a1 + curFlic_1BC2A8->width - 1 <= (int16_t)dword_1BBA4E )
+    *(_DWORD *)v5 = a1 + curFlic_1BC2A8->width - 1;
   else
     *(_DWORD *)v5 = (int16_t)dword_1BBA4E;
   if ( a1 >= SHIWORD(dword_1BBA4A) )
@@ -420,7 +420,7 @@ int sub_14861D( int a1, int a2, char *a3)
   }
   if ( a2 < SHIWORD(dword_1BBA4E) )
   {
-    v9 += ((dword_1BBA4E >> 16) - a2) * *(int16_t *)curFlic_1BC2A8;
+    v9 += ((dword_1BBA4E >> 16) - a2) * curFlic_1BC2A8->width;
     v8 += 640 * ((dword_1BBA4E >> 16) - a2);
   }
   for ( i = 0; ; ++i )
@@ -429,7 +429,7 @@ int sub_14861D( int a1, int a2, char *a3)
     if ( i >= v4 - (*(int *)&v5[2] >> 16) + 1 )
       break;
     sub_148605(v9, v8, *(_DWORD *)v5 - (v6 >> 16) + 1);
-    v9 += *(int16_t *)curFlic_1BC2A8;
+    v9 += curFlic_1BC2A8->width;
     v8 += 640;
   }
   return result;
@@ -454,8 +454,8 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
 
   v8 = a3;
   v13 = 640 * a2 + drawPage_1BB904 + a1;
-  if ( *(int16_t *)curFlic_1BC2A8 + a1 <= (int16_t)dword_1BBA4E )
-    v4 = *(int16_t *)curFlic_1BC2A8 + a1;
+  if ( curFlic_1BC2A8->width + a1 <= (int16_t)dword_1BBA4E )
+    v4 = curFlic_1BC2A8->width + a1;
   else
     v4 = (int16_t)dword_1BBA4E;
   if ( dword_1BBA4A >> 16 <= a1 )
@@ -477,7 +477,7 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
   }
   if ( dword_1BBA4E >> 16 > a2 )
   {
-    v8 += ((dword_1BBA4E >> 16) - a2) * *(int16_t *)curFlic_1BC2A8;
+    v8 += ((dword_1BBA4E >> 16) - a2) * curFlic_1BC2A8->width;
     v13 += 640 * ((dword_1BBA4E >> 16) - a2);
   }
   for ( i = 0; ; ++i )
@@ -499,7 +499,7 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
       ++v12;
       ++v11;
     }
-    v8 += *(int16_t *)curFlic_1BC2A8;
+    v8 += curFlic_1BC2A8->width;
     v13 += 640;
   }
   return result;
@@ -535,7 +535,7 @@ int sub_1489F4(int a1, int a2, int *a3)
     v9 = dword_1BBA4A >> 16;
   if ( dword_1BBA4E >> 16 > a2 )
     v10 = dword_1BBA4E >> 16;
-  if ( (int16_t)dword_1BBA4E < a1 + *(int16_t *)curFlic_1BC2A8 )
+  if ( (int16_t)dword_1BBA4E < a1 + curFlic_1BC2A8->width )
     v11 = (int16_t)dword_1BBA4E;
   if ( (int16_t)dword_1BBA52 < a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) )
     v12 = (int16_t)dword_1BBA52;
@@ -758,7 +758,7 @@ int sub_148F57( int a1, int a2, int a3)
   int16_t v29; // [esp+98h] [ebp-Ch]
 
   v17 = 100000000;
-  v29 = *(_WORD *)curFlic_1BC2A8;
+  v29 = (uint16_t)curFlic_1BC2A8->width;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v19 = HIWORD(dword_1BBA4A) - a1;

@@ -4048,9 +4048,9 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
       players_197F98[a1].bc -= (int16_t)v26;
       v24 = a2;
       v14 = 3753 * a2;
-      *(_DWORD *)((uint8_t*)v13 + v14 + 50) += *(int16_t *)((char *)&v18 + v12);
+      v13[a2].bc += *(int16_t *)((char *)&v18 + v12);
       word_19AA36 = -1;
-      if ( *((uint8_t*)v13 + v14 + 40) == 100 )
+      if ( v13[a2].objective == 100 )
       {
         sub_1B724(a1, v24, *(int16_t *)((char *)&v18 + v12), 1, (int16_t *)a1);
       }
@@ -4312,7 +4312,7 @@ LABEL_64:
         if ( *(_BYTE *)(v52 + 1887) )
         {
           strcpy(tmp52, (char *)dword_19A2CC);
-          if ( *(a26 + race3753 + (uint8_t*)players_197F98 + 1887) == 1 )
+          if ( players_197F98[a25].unknown1887[a26] == 1 )
             v53 = 5;
           else
             v53 = 10;

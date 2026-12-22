@@ -1533,7 +1533,7 @@ int sub_27A3D( int a1)
         if ( v30->playerContacts[m] == 1 && !players_197F98[m].eliminated )
         {
           ++v9;
-          v8 += *(_DWORD *)((uint8_t*)v30 + 4 * m + 1516);
+          v8 += v30->unknown1516[m];
         }
       }
     }

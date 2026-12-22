@@ -476,7 +476,7 @@ void UpdateAIPlayers_E67F6()
   v0 = numPlayers_199998;
   while ( v0 > 0 )
   {
-    if ( *(3753 * --v0 + (uint8_t*)players_197F98 + 40) != 100 )
+    if ( players_197F98[--v0].objective != 100 )
       sub_E65F8(v0);
   }
 }
@@ -638,7 +638,7 @@ int sub_E6BCD( int a1, int a2)
   while ( v5 > colonies_192B18 )
   {
     --v5;
-    if ( (int16_t)*((char *)v5) == v8 )   /* E6C26 movsx ax, byte [ebx] / cmp ax, [var_14] */
+    if ( (int16_t)v5->owner == v8 )   /* E6C26 movsx ax, byte [ebx] / cmp ax, [var_14] */
     {
       v12 = planets_1930D4[v5->planet].star;   /* E6C3C movzx si, byte */
       if ( (uint16_t)v12 != (uint16_t)a2 && (uint16_t)v12 != (uint16_t)v4 )   /* cmp si, cx / cmp si, di */
@@ -1112,7 +1112,7 @@ void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t
     v27 = word_1AA380[--v29];
     v8 = &colonies_192B18[v27];
     v9 = sub_E5AE7(((_BYTE *)v8));
-    v26 = (char)*((_BYTE *)v8);
+    v26 = (char)(uint8_t)v8->owner;
     v10 = *(_DWORD *)(a2 + 4 * v26);
     v11 = *(_DWORD *)(a1 + 4 * v26);
     v12 = *(_DWORD *)(a3 + 4 * v9);
@@ -3362,7 +3362,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
         v5 = 0;
         while ( v4 > 0 )
         {
-          if ( *(3753 * --v4 + (uint8_t*)players_197F98 + 40) == 100 && byte_1AAF8B[12 * v4] != 14 )
+          if ( players_197F98[--v4].objective == 100 && byte_1AAF8B[12 * v4] != 14 )
           {
             ServiceAudioTick_FE8BE(12 * v4, 0, 0, 0);
             v5 = 1;

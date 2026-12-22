@@ -896,7 +896,7 @@ void sub_F7E95()
       break;
     i = 59 * (int16_t)v41;
     HIWORD(v23) = HIWORD(((int)(intptr_t)leaders_1930DC));
-    LOWORD(v23) = *(char *)((uint8_t*)leaders_1930DC + i + 58);
+    LOWORD(v23) = leaders_1930DC[(int16_t)v41].playerIndex;
     if ( (int16_t)v23 == currentPlayer_19999C
       || g_orion150 && Hook150_Eseg(0x23FF7E)[(int16_t)v41] == 1 )   /* 1.50 0F829E, F829C: sub_1E3200 - byte 23FF7E[leader] */
     {
@@ -1735,7 +1735,7 @@ void sub_F93E3(char *a1)
     v8 = 67;
     while ( (int16_t)v8 > 0 )
     {
-      v2 = *(char *)(59 * (int16_t)--v8 + ((int)(intptr_t)leaders_1930DC) + 58);
+      v2 = leaders_1930DC[(int16_t)--v8].playerIndex;
       if ( v2 == v12 || v2 == v1 )
         leaders_1930DC[(int16_t)v8].playerIndex = -1;
     }
@@ -2654,7 +2654,7 @@ int sub_FA774(int a1)
   int t1;
   int r2;
 
-  t1 = (*(int16_t *)(intptr_t)((a1 * 3753) + (int)(intptr_t)players_197F98 + 43));
+  t1 = (players_197F98[a1].networkPlayerId);
   r2 = NetSendMessage_F6816(t1, 38, 0, 0);
   return r2;
 }
@@ -5325,7 +5325,7 @@ char *sub_FDA3F( int a1, int a2)
   v4 = 5;
   while ( v4 > 0 )
   {
-    v5 = *(int16_t *)(113 * a2 + (uint8_t*)stars_19306C + 2 * --v4 + 74);
+    v5 = stars_19306C[a2].planetIndex[--v4];
     if ( v5 != -1 )
     {
       v6 = planets_1930D4[v5].colony;

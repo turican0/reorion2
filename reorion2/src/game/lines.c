@@ -1160,7 +1160,7 @@ int sub_13719F(type_flic_header *a1, int a2, int a3)
         }
         break;
       case 1u:
-        v10 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v10 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * curFlic_1BC2A8->width;
         for ( k = 0; k < v10; ++k )
         {
           if ( *(_BYTE *)(k + v6) == (_BYTE)a2 )
@@ -1262,7 +1262,7 @@ int sub_13743E(int a1, int a2)
         }
         break;
       case 1u:
-        v7 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v7 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * curFlic_1BC2A8->width;
         for ( k = 0; k < v7; ++k )
         {
           if ( *(_BYTE *)(k + v5) )
@@ -1380,7 +1380,7 @@ int sub_137D86(int a1, const uint8_t *a2, int a3, int a4)
         }
         break;
       case 1u:
-        v12 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * *(int16_t *)curFlic_1BC2A8;
+        v12 = (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) * curFlic_1BC2A8->width;
         for ( k = 0; k < v12; ++k )
         {
           if ( *(_BYTE *)(k + v7) )

@@ -858,7 +858,7 @@ char IsStarWithinRange_FF5F8(int a1, int a2, int a3)
 char IsStarInPlayerRange_FF666(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return IsStarWithinRange_FF5F8(a1, a2, *(_WORD *)(3753 * a2 + (uint8_t*)players_197F98 + 804));
+  return IsStarWithinRange_FF5F8(a1, a2, (uint16_t)players_197F98[a2].unknown804);
 }
 
 

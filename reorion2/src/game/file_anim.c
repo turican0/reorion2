@@ -85,7 +85,7 @@ int DrawFileAnimationFrame_12C7CC()
   if ( dword_1BBA28 >= 2 )
   {
     v1 = 0;
-    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
+    sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
   {
@@ -200,7 +200,7 @@ int sub_12CAD6( int a1)
   if ( dword_1BBA28 >= 2 )
   {
     v3 = 0;
-    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
+    sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   switch ( curFlic_1BC2A8->unknown11 & 3 )
   {
@@ -395,7 +395,7 @@ int sub_12D408( int a1)
   if ( dword_1BBA28 >= 2 )
   {
     v3 = 0;
-    sub_138CEE(0, 0, *(int16_t *)curFlic_1BC2A8 - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
+    sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   LOBYTE(v5) = curFlic_1BC2A8->unknown11 & 3;
   switch ( (char)v5 )

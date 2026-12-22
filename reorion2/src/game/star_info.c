@@ -2244,7 +2244,7 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
       return;
     if ( a2 > (int16_t)dword_1BBA52 )
       return;
-    v7 = a1 + *(_WORD *)curFlic_1BC2A8 - 1;
+    v7 = a1 + (uint16_t)curFlic_1BC2A8->width - 1;
     v19 = v7;
     if ( v7 < SHIWORD(dword_1BBA4A) )
       return;
@@ -2272,7 +2272,7 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
     {
       sub_138CEE(a1, a2, a1 + *a3 - 1, a2 + a3[1] - 1);
       v10 = a2 + 100;
-      sub_138CEE(a1 + 100, v10, a1 + 100 + *(int16_t *)curFlic_1BC2A8 - 1, v10 + curFlic_1BC2A8->height - 1);
+      sub_138CEE(a1 + 100, v10, a1 + 100 + curFlic_1BC2A8->width - 1, v10 + curFlic_1BC2A8->height - 1);
     }
     switch ( curFlic_1BC2A8->unknown11 & 3 )
     {
@@ -2389,7 +2389,7 @@ void sub_A53DC( int a1, int a2, int a3, int a4)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v18 = *(_WORD *)curFlic_1BC2A8;
+  v18 = (uint16_t)curFlic_1BC2A8->width;
   v20 = (uint16_t)curFlic_1BC2A8->height;
   v15 = *(uint16_t *)(a3 + 2);
   v5 = 2;
@@ -2472,7 +2472,7 @@ void sub_A54F2( int a1, int a2, int a3, int a4)
   uint8_t v37; // [esp+4Ch] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v32 = *(_WORD *)curFlic_1BC2A8;
+  v32 = (uint16_t)curFlic_1BC2A8->width;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v5 = HIWORD(dword_1BBA4A);

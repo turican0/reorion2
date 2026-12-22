@@ -1305,7 +1305,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   memset(v7 + (uint8_t*)planets_1930D4, 0, 17);
   v8 = planets_1930D4;
   planets_1930D4[a2].type = 3;
-  *((uint8_t*)v8 + v7 + 3) = a3;
+  v8[a2].orbit = a3;
   GeneratePlanetAttributes_8C5D7(a1);
   byte_19C31A = 0;
   if ( a2 == numPlanets_1999A2 && (v9 = (uint8_t *)&stars_19306C[a1] + 2 * a3, *(int16_t *)(v9 + 74) >= 0) )
@@ -1374,7 +1374,7 @@ void SetupHomeSystems_7C4AF()
   while ( v1 < numStars_19999A )
   {
     v3 = 113 * v1;
-    if ( *(char *)((uint8_t*)v2 + v3 + 20) > -1 && *(char *)((uint8_t*)v2 + v3 + 20) < 8 )
+    if ( v2[v1].owner > -1 && v2[v1].owner < 8 )
     {
       v4 = (int16_t)v0++;
       v25[v4] = v1;

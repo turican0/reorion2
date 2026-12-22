@@ -2311,7 +2311,7 @@ int sub_11A92E(
   fields_184480[numFields_1B3E0E].unknown28 = a7;
   *(_WORD *)((char *)&fields_184480[numFields_1B3E0E] + 32) = a8;
   v10 = 55 * numFields_1B3E0E;
-  *(_WORD *)((char *)fields_184480 + v10 + 8) = 13;
+  fields_184480[numFields_1B3E0E].unknown8 = 13;
   LOWORD(v10) = ++numFields_1B3E0E;
   return v10 - 1;
 }
@@ -3144,7 +3144,7 @@ int sub_11CACE(int16_t *a1)
           break;
         }
       }
-      if ( *((uint8_t *)fields_184480 + 55 * *a1 + 52) != (_WORD)v7 )
+      if ( fields_184480[*a1].unknown50[2] != (_WORD)v7 )
         return v8;
       return v7;
     }
@@ -3866,7 +3866,7 @@ LABEL_234:
           /* wave 183: 11E66C mov word ptr [eax], 1 (sub_16937A was an IDA artifact) */
           /* 1.50 11E66C: jmp sub_16937A (cave) - word_1998D4 stays 0 while bit 1 of [(uint8_t*)stars_19306C + 0Eh] is set */
           *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v47] + 32) =
-            !(g_orion150 && (*((uint8_t *)stars_19306C + 14) & 2)
+            !(g_orion150 && ((uint8_t)stars_19306C->name[14] & 2)
               && PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v47] + 32) == (uint16_t *)(dseg + 0x218D4));
           goto LABEL_SPOLECNY_KONEC;
         }

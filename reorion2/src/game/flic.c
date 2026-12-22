@@ -134,13 +134,13 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
     if ( dword_1BBA28 >= 2 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
-      if ( !*(_WORD *)curFlic_1BC2A8 )
+      if ( !(uint16_t)curFlic_1BC2A8->width )
         return result;
       result = ((int)(intptr_t)curFlic_1BC2A8);
       if ( !(uint16_t)curFlic_1BC2A8->height )
         return result;
       v3 = a2;
-      sub_138CEE(a1, a2, *(int16_t *)curFlic_1BC2A8 + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
+      sub_138CEE(a1, a2, curFlic_1BC2A8->width + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
     }
     if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
     {
@@ -358,11 +358,11 @@ int sub_12ABCC( int a1, int a2, int a3)
   int16_t v10; // [esp+2Ch] [ebp-Ch]
   uint8_t v11; // [esp+30h] [ebp-8h]
 
-  v10 = *(_WORD *)curFlic_1BC2A8;
+  v10 = (uint16_t)curFlic_1BC2A8->width;
   v9 = (uint16_t)curFlic_1BC2A8->height;
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
-  v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
+  v8 = HIDWORD(qword_184530) - curFlic_1BC2A8->width;
   for ( i = 0; ; ++i )
   {
     result = v9;
@@ -482,11 +482,11 @@ int sub_12AEC0( int a1, int a2, int a3)
   int16_t v10; // [esp+2Ch] [ebp-Ch]
   uint8_t v11; // [esp+30h] [ebp-8h]
 
-  v10 = *(_WORD *)curFlic_1BC2A8;
+  v10 = (uint16_t)curFlic_1BC2A8->width;
   v9 = (uint16_t)curFlic_1BC2A8->height;
   v6 = 0;
   v7 = a1 + a2 * HIDWORD(qword_184530);
-  v8 = HIDWORD(qword_184530) - *(int16_t *)curFlic_1BC2A8;
+  v8 = HIDWORD(qword_184530) - curFlic_1BC2A8->width;
   for ( i = 0; ; ++i )
   {
     result = v9;
@@ -1055,7 +1055,7 @@ int sub_12BC0B( int a1, int a2, int a3)
   int16_t v24; // [esp+60h] [ebp-14h]
   int16_t v25; // [esp+6Ch] [ebp-8h]
 
-  v25 = *(_WORD *)curFlic_1BC2A8;
+  v25 = (uint16_t)curFlic_1BC2A8->width;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v16 = HIWORD(dword_1BBA4A) - a1;

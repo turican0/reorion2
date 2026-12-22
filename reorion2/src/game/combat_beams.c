@@ -2985,7 +2985,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
   if ( word_1998F6 == 1 && !word_1998E0 )
     sub_AB8BF(v7, (int16_t)a2, (int16_t)a3, (int16_t)a4, (int16_t)a6);
   v12 = 70 - (((int16_t)a6 + 2) * 10 / 3 - 1);
-  v13 = *((uint8_t *)(intptr_t)combatUnits_192864 + 313 * v7 + 11 * (int16_t)a5 + 0x5B);
+  v13 = combatUnits_192864[v7].weapons[(int16_t)a5].unknown9;
   for ( v14 = 0; v14 < v13; ++v14 )
   {
     v18 = (uint8_t *)(intptr_t)combatMissiles_192B14 + 26 * (int16_t)a4;

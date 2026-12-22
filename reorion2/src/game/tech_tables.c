@@ -464,7 +464,7 @@ int sub_5E3FF( int a1, int a2, int a3)
 
   v6 = 0;
   for ( result = 0; (int16_t)result < a3 && !v6; ++result )
-    v6 = *(3753 * a1 + (uint8_t*)players_197F98 + *(int16_t *)(a2 + 2 * (int16_t)result) + 279) != 0;
+    v6 = players_197F98[a1].techs[*(int16_t *)(a2 + 2 * (int16_t)result)] != 0;
   if ( !v6 )
   {
     v5 = *(_WORD *)(a2 + 2 * Random_1247A0(a3) - 2);
@@ -685,7 +685,7 @@ void sub_5E55F( int a1)
                   v31 = techs_17E079[v24].field;
                   v25 = &players_197F98[a1];
                   v25->researchTopics[v31] = 3;
-                  *((uint8_t*)v25 + techFields_17D904[v31].next + 196) = 2;
+                  v25->researchTopics[techFields_17D904[v31].next] = 2;
                   if ( v25->traits[22] )
                   {
                     for ( m = 0; m < 4; ++m )
@@ -709,13 +709,13 @@ void sub_5E55F( int a1)
                   v21 = &players_197F98[a1];
                   v21->researchTopics[v32] = 3;
                   v22 = 0;
-                  *((uint8_t*)v21 + techFields_17D904[v32].next + 196) = 2;
+                  v21->researchTopics[techFields_17D904[v32].next] = 2;
                   while ( v22 < 4 )
                   {
                     if ( !techFields_17D904[v32].techs[v22] )
                       break;
                     if ( sub_5E481(a1, techFields_17D904[v32].techs[v22]) )
-                      *(3753 * a1 + (uint8_t*)players_197F98 + techFields_17D904[v32].techs[v22] + 279) = 3;
+                      players_197F98[a1].techs[techFields_17D904[v32].techs[v22]] = 3;
                     ++v22;
                   }
                 }

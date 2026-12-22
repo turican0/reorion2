@@ -412,7 +412,7 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
     LOBYTE(v7) = a1->isOutpost;
     AddTurnMessage_EF629(v5, v6, v7, v8, v9, a1->owner);
   }
-  if ( (uint16_t)players_197F98[*((char *)a1)].homePlayerId == (uint16_t)a1->planet )
+  if ( (uint16_t)players_197F98[a1->owner].homePlayerId == (uint16_t)a1->planet )
     sub_ECB65(a1->owner, (int)(a1 - colonies_192B18));
   ClearBuildQueue_B20A1((int)(a1 - colonies_192B18));
   planets_1930D4[a1->planet].colony = -1;

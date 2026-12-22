@@ -261,8 +261,8 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
       ShowMessageByType_7A25F(&byte_199F28, (int)v14, 0);
       a1 = 3753 * currentPlayer_19999C;
       v5 = players_197F98;
-      *((uint8_t*)players_197F98 + a1 + 3689) = 1;
-      *((uint8_t*)v5 + a1 + 3703) = 1;
+      players_197F98[currentPlayer_19999C].unknown3680[9] = 1;
+      v5[currentPlayer_19999C].unknown3702[1] = 1;
     }
     else
     {
@@ -4342,7 +4342,7 @@ void sub_87BAE()
   SetFontEffectColors_120DED(2, 1);
   v39 = GetStringWidth_12066F(v76);
   v86 = 3753 * currentPlayer_19999C;
-  sprintf(v76, "(%d)", *(int16_t *)(v86 + (uint8_t*)players_197F98 + 54));
+  sprintf(v76, "(%d)", players_197F98[currentPlayer_19999C].totalFreighters);
   SetFontStyleOutline_120D79(v32, v81);
   SetFontCharSpacing_120E8C(v33);
   Print_1212B3(v87 + v39 + 2, v38, v76);
@@ -5737,7 +5737,7 @@ int sub_8A552( int a1, int a2)
   result = 3753 * a1;
   v3 = players_197F98;
   players_197F98[a1].unknown3680[9] = 1;
-  *((uint8_t*)v3 + result + 3703) = a2;
+  v3[a1].unknown3702[1] = a2;
   return result;
 }
 

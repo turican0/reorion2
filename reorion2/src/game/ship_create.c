@@ -1202,7 +1202,7 @@ int CreateTransportDesign_5663E(int a1, type_ship_design *a2)
   do
   {
     v6 = (int16_t)v5++;
-    *(_BYTE *)(v6 + ((int)(intptr_t)a2) + 23) = 0;
+    a2->specials[v6] = 0;
   }
   while ( (int16_t)v5 < 5 );
   v7 = 0;
@@ -1210,7 +1210,7 @@ int CreateTransportDesign_5663E(int a1, type_ship_design *a2)
   {
     v8 = (int16_t)v7;
     *(_WORD *)(((int)(intptr_t)a2) + 8 * (int16_t)v7++ + 28) = 0;
-    *(_BYTE *)(((int)(intptr_t)a2) + 8 * v8 + 30) = 0;
+    a2->weapons[v8].maxCount = 0;
   }
   while ( (int16_t)v7 < 8 );
   if ( g_orion150 && *Hook150_Eseg(0x23F099) == 1 )   /* 1.50 0566CA: sub_1E44F2 */
@@ -1297,7 +1297,7 @@ int GetBestShield_5679E( int a1)
     v3 = 1;
     do
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + shieldTypes_17F6A1[(int16_t)v3].tech + 279) == 3 )
+      if ( players_197F98[a1].techs[shieldTypes_17F6A1[(int16_t)v3].tech] == 3 )
         result = v3;
       ++v3;
     }
@@ -1698,7 +1698,7 @@ int16_t sub_56E04(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( players_197F98[a1].techs[specialDevices_17EEE0[i].tech] == 3
         && (specialDevices_17EEE0[i].bonusType == 1)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1725,7 +1725,7 @@ int16_t sub_56E72(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( players_197F98[a1].techs[specialDevices_17EEE0[i].tech] == 3
         && (specialDevices_17EEE0[i].bonusType == 2 || specialDevices_17EEE0[i].bonusType == 7)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1752,7 +1752,7 @@ int16_t sub_56EF0(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( players_197F98[a1].techs[specialDevices_17EEE0[i].tech] == 3
         && (specialDevices_17EEE0[i].bonusType == 3 || specialDevices_17EEE0[i].bonusType == 6)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1779,7 +1779,7 @@ int16_t sub_56F6E(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( players_197F98[a1].techs[specialDevices_17EEE0[i].tech] == 3
         && (specialDevices_17EEE0[i].bonusType == 4 || specialDevices_17EEE0[i].bonusType == 6)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1806,7 +1806,7 @@ int16_t sub_56FEC(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( players_197F98[a1].techs[specialDevices_17EEE0[i].tech] == 3
         && (specialDevices_17EEE0[i].bonusType == 5 || specialDevices_17EEE0[i].bonusType == 7)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -2140,35 +2140,35 @@ void AddDefaultWeapons_57675(type_ship_design *a1, int a2, int a3)
   if ( v10 > 0 && shipSizes_18001E[a3].unknown18 > 0 )
   {
     v11 = v8;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 5;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v25;
+    a1->weapons[v8].arc = 16;
+    a1->weapons[v8].mods = 0;
+    a1->weapons[v8].ammo = 5;
+    a1->weapons[v8].type = v25;
     *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8++ + 30) = v22;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v11 + 31) = v22;
+    a1->weapons[v11].workingCount = v22;
   }
   v21 = sub_56D3A(a2, a3);
   v23 = shipSizes_18001E[a3].unknown20;
   if ( v21 > 0 && shipSizes_18001E[a3].unknown20 > 0 )
   {
     v12 = v8;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 5;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v21;
+    a1->weapons[v8].arc = 16;
+    a1->weapons[v8].mods = 0;
+    a1->weapons[v8].ammo = 5;
+    a1->weapons[v8].type = v21;
     *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8++ + 30) = v23;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v12 + 31) = v23;
+    a1->weapons[v12].workingCount = v23;
   }
   v13 = GetBestKnownWeapon_56CA2(a2);
   v24 = shipSizes_18001E[a3].unknown22;
   if ( v13 > 0 && shipSizes_18001E[a3].unknown22 > 0 )
   {
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 10;
-    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v13;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 30) = v24;
-    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 31) = v24;
+    a1->weapons[v8].arc = 16;
+    a1->weapons[v8].mods = 0;
+    a1->weapons[v8].ammo = 10;
+    a1->weapons[v8].type = v13;
+    a1->weapons[v8].maxCount = v24;
+    a1->weapons[v8].workingCount = v24;
   }
   v14 = sub_56E04(a2);   /* wave 182: result was dropped */
   if ( v14 > 0 )

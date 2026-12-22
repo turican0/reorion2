@@ -581,7 +581,7 @@ void sub_70875()
     v22 = ships_197F9C;
     fleetMarkers_197FBC[(int16_t)v52].unknown3 = v21;
     v45 = 2;
-    if ( *((uint8_t*)v22 + v19 + 16) == 5 )
+    if ( v22[(int16_t)v53].design.size == 5 )
       v45 = 0;
     v23 = (int16_t)v52;
     if ( sub_77F5D(v52) == 1 )
@@ -2669,7 +2669,7 @@ void sub_73873()
   v9 = v1;
   v2 = (int16_t)(v1 + (uint16_t)dword_1975C4->unknown14);
   v3 = v1;
-  v4 = dword_1975C4->unknown14 - (*(int16_t *)dword_1975C4 + dword_1975C4->unknown6 / 2) + v1;
+  v4 = dword_1975C4->unknown14 - (dword_1975C4->unknown0 + dword_1975C4->unknown6 / 2) + v1;
   SetWindow_128AB6(v0, v3, v0 + v13, v2);
   EnableClipping_12B634();
   v11 = 0;
@@ -2993,7 +2993,7 @@ LABEL_19:
     {
       LOWORD(v24) = (uint16_t)dword_1975C4->unknown14;
       byte_199EFE = 1;
-      *(_WORD *)dword_1975C4 = v24;
+      dword_1975C4->unknown0 = v24;
       if ( word_1999D8 != word_1999BE )
       {
         if ( word_1999BE != -1 )
@@ -3108,7 +3108,7 @@ LABEL_53:
       if ( (int16_t)v24 != word_1999D8 )
       {
         byte_199EFA = 1;
-        *(_WORD *)dword_1975C4 = -1;
+        dword_1975C4->unknown0 = -1;
         word_19991C = -1;
         byte_199EFE = 1;
         if ( !v30 )
@@ -3125,7 +3125,7 @@ LABEL_53:
       if ( (int16_t)v24 != word_1999D8 )
       {
         word_19991C = -1;
-        *(_WORD *)dword_1975C4 = -1;
+        dword_1975C4->unknown0 = -1;
         byte_199EFA = 1;
         byte_199EFE = 1;
         if ( !v32 )
@@ -3148,7 +3148,7 @@ LABEL_53:
       v34 = dword_1975C4;
       LOWORD(v24) = (uint16_t)dword_1975C4->unknown14;
       v95 = 1;
-      *(_WORD *)dword_1975C4 = v24;
+      dword_1975C4->unknown0 = v24;
       byte_199EFA = 1;
       byte_199EFE = 1;
       v34->unknown12 = -1;

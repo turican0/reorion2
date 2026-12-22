@@ -11,7 +11,7 @@
 // declarations that moved to dseg - read them as history.
 
 /* vlna 117: TABULKA ZAKLADU BAREVNE RAMPY, indexovana rasou hrace
-   (`byte_10010[*(uint8_t *)((uint8_t*)players_197F98 + 3753*hrac + 38)]`).
+   (`byte_10010[players_197F98[hrac].color]`).
    V portu tu byl JEN PRVNI BAJT ('I' = 0x49), takze kazda rasa != 0
    cetla za koncem pole - popisky hvezd, lodi a dalsi texty mely barvu
    podle smeti. Skutecny obsah z obrazu hry (Orion2.exe.lst, cseg01:10010:

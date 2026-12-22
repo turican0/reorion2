@@ -264,7 +264,7 @@ void sub_4DAB2()
       v2 = &players_197F98[i];
       v3 = j;
       v4 = v2->foreignPolicies[j];
-      *((uint8_t*)v2 + v3 + 1871) = v4;
+      v2->unknown1871[v3] = v4;
     }
   }
   for ( k = 0; k < numPlayers_199998; ++k )
@@ -1127,7 +1127,7 @@ unsigned int sub_500CF( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = 100
      * (*(_DWORD *)(4 * a2 + (uint8_t *)&players_197F98[a1] + 1516) + 1)
-     / (*(_DWORD *)(3753 * a2 + (uint8_t*)players_197F98 + 4 * a1 + 1516) + 1);
+     / (players_197F98[a2].unknown1516[a1] + 1);
   if ( v4 > 0x320 )
     v4 = 800;
   for ( i = 0; i < numPlayers_199998; ++i )
@@ -1476,11 +1476,11 @@ void sub_5090C()
       v2->eventSizes[j] = 0;
       v2->unknown1847[j] = v4;
       v2->events[j] = 0;
-      *((uint8_t*)v2 + j + 1879) = 0;
-      *((uint8_t*)v2 + j + 1887) = 0;
-      *((uint8_t*)v2 + j + 1895) = 0;
-      *((uint8_t*)v2 + j + 1903) = 0;
-      *(_WORD *)((uint8_t*)v2 + 2 * j + 1911) = 0;
+      v2->unknown1879[j] = 0;
+      v2->unknown1887[j] = 0;
+      v2->unknown1895[j] = 0;
+      v2->unknown1903[j] = 0;
+      v2->unknown1911[j] = 0;
       v2->diplomacyMessages[v3] = 0;
     }
   }
@@ -1786,7 +1786,7 @@ void DeclareWar_51078( int a1, int a2)
       v24 = players_197F98;
       v10 = v27 + (uint8_t*)players_197F98;
       *(_BYTE *)(a2 + v10 + 1559) = v28;
-      *((uint8_t*)v24 + v26 + a1 + 1559) = *(_BYTE *)(a2 + v10 + 1559);
+      v24[a2].playerRelations[a1] = *(_BYTE *)(a2 + v10 + 1559);
       if ( *(_BYTE *)(v10 + 40) == 100 || (v11 = players_197F98, players_197F98[a2].objective == 100) )
       {
         if ( (uint8_t)difficulty_199CB0 >= 3u )
@@ -1822,7 +1822,7 @@ void DeclareWar_51078( int a1, int a2)
       *(_WORD *)(v18 + 1727) = -130;
       v19 = ((uint8_t*)v16 + v15);
       v19[2020] = -1;
-      *((uint8_t*)v17 + v14 + 2020) = -1;
+      v17->unknown2020[v14] = -1;
       v19[1815] = 0;
       v17->warTurns[v14] = 0;
       v19[1839] = 0;

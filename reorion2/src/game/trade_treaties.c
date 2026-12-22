@@ -573,9 +573,9 @@ char *sub_101E77()
     --v0;
     while ( v1 > 0 )
     {
-      if ( *(_BYTE *)(--v1 + ((unsigned int)(intptr_t)v0) + 1583) )
+      if ( v0->tradeTreaties[--v1] )
         sub_101D53(((unsigned int)(intptr_t)v0), v1);
-      if ( *(_BYTE *)(v1 + ((unsigned int)(intptr_t)v0) + 1591) )
+      if ( v0->researchTreaties[v1] )
         sub_101DE5(((unsigned int)(intptr_t)v0), v1);
     }
   }

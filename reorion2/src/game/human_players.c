@@ -832,7 +832,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
           v6 = 4256 * k;
           v22 = dword_19B888;
           --dword_19B888[k].unknown2;
-          if ( *(int16_t *)((uint8_t*)v22 + v6 + 4) >= (int16_t)v31 )
+          if ( v22[k].unknown4 >= (int16_t)v31 )
           {
             --a4;
             v27[k] = -1;

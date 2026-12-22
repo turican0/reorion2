@@ -659,23 +659,23 @@ unsigned int sub_1646A0(int a1, int a2, int a3, int a4, int a5, int a6)
     ((int)(intptr_t)dword_18AC04) + 28688,
     &bitstreamCursor);
   v6 = (_DWORD *)dword_18AC04;
-  *(_DWORD *)dword_18AC04 = dword_18AC08;
+  dword_18AC04->unknown0 = dword_18AC08;
   v6[1] = dword_18AC0C;
   v6[2] = dword_18AC10;
   v6[3] = dword_18AC14;
   qmemcpy(v6 + 7429, &block18A610[0], 0x40u);
   memset((void *)dword_18AC00, 0, 0x2000u);
   v7 = (_DWORD *)dword_18AC00;
-  sub_1649E0(*(_DWORD *)dword_18AC04, dword_18AC00, ((int)(intptr_t)dword_18AC04));
-  sub_1649E0((uint32_t)dword_18AC04->unknown4, (int)v7, *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
+  sub_1649E0((uint32_t)dword_18AC04->unknown0, dword_18AC00, ((int)(intptr_t)dword_18AC04));
+  sub_1649E0((uint32_t)dword_18AC04->unknown4, (int)v7, (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   sub_1649E0(
     (uint32_t)dword_18AC04->unknown8,
     (int)v7,
-    (uint32_t)dword_18AC04->unknown4 + *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
+    (uint32_t)dword_18AC04->unknown4 + (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   sub_1649E0(
     (uint32_t)dword_18AC04->unknown12,
     (int)v7,
-    (uint32_t)dword_18AC04->unknown8 + (uint32_t)dword_18AC04->unknown4 + *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
+    (uint32_t)dword_18AC04->unknown8 + (uint32_t)dword_18AC04->unknown4 + (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   v8 = 2048;
   do
   {
@@ -689,12 +689,12 @@ unsigned int sub_1646A0(int a1, int a2, int a3, int a4, int a5, int a6)
   _BitScanForward(&v11, ~*v10);
   LOWORD(dword_18A6D0) = v11 + 8 * ((_WORD)v10 - dword_18AC00);
   dword_18AC04->unknown29712 = dword_18A6D0;
-  sub_164A10(*(_DWORD *)dword_18AC04, ((int)(intptr_t)dword_18AC04));
-  sub_164A10((uint32_t)dword_18AC04->unknown4, *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
-  sub_164A10((uint32_t)dword_18AC04->unknown8, (uint32_t)dword_18AC04->unknown4 + *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
+  sub_164A10((uint32_t)dword_18AC04->unknown0, ((int)(intptr_t)dword_18AC04));
+  sub_164A10((uint32_t)dword_18AC04->unknown4, (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
+  sub_164A10((uint32_t)dword_18AC04->unknown8, (uint32_t)dword_18AC04->unknown4 + (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
   return sub_164A10(
            (uint32_t)dword_18AC04->unknown12,
-           (uint32_t)dword_18AC04->unknown8 + (uint32_t)dword_18AC04->unknown4 + *(_DWORD *)dword_18AC04 + ((int)(intptr_t)dword_18AC04));
+           (uint32_t)dword_18AC04->unknown8 + (uint32_t)dword_18AC04->unknown4 + (uint32_t)dword_18AC04->unknown0 + ((int)(intptr_t)dword_18AC04));
 }
 
 

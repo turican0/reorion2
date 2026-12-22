@@ -103,7 +103,7 @@ int16_t ShowColonyBombed_B494B()
   char v29[500]; // [esp+FA0h] [ebp-1F4h] BYREF
 
   SetColonyFont_BB04E(4u);
-  GetPlayerName_784A0(*(char *)bombingResult_19DEB4, v29);
+  GetPlayerName_784A0(bombingResult_19DEB4->attacker, v29);
   v18 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
   v0 = (char *)GetEString_CDF5C(51);
   v1 = sprintf(v28, v0, v18, v29);
@@ -208,7 +208,7 @@ void DrawBombingResults_B4B51()
   _BYTE v18[500]; // [esp+0h] [ebp+7Eh] BYREF
 
   SetColonyFont_BB04E(4u);
-  v12 = 3753 * *(char *)bombingResult_19DEB4 + (uint8_t*)players_197F98 + 21;
+  v12 = 3753 * bombingResult_19DEB4->attacker + (uint8_t*)players_197F98 + 21;
   v11 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
   v0 = (char *)GetEString_CDF5C(50);
   sprintf(v18, v0, v11, (char *)(intptr_t)v12);
@@ -1541,11 +1541,11 @@ _DWORD *sub_B6D51()
   dword_19EB10 = (int)LbxReloadNext_126B42(aColgcbtLbx, 2, mainPool_192ED4);
   dword_19EB18 = (int)LbxReloadNext_126B42(aColgcbtLbx, 3, mainPool_192ED4);
   dword_19EB0C = (int)LbxReloadNext_126B42(aColgcbtLbx, 4, mainPool_192ED4);
-  sub_B8EFB(dword_19EB14, *(_WORD *)dword_19F378);
-  sub_B8EFB(dword_19EB08, *(_WORD *)dword_19F378);
-  sub_B8EFB(dword_19EB10, *(_WORD *)dword_19F378);
-  sub_B8EFB(dword_19EB18, *(_WORD *)dword_19F378);
-  sub_B8EFB(dword_19EB0C, *(_WORD *)dword_19F378);
+  sub_B8EFB(dword_19EB14, (uint16_t)dword_19F378->owner);
+  sub_B8EFB(dword_19EB08, (uint16_t)dword_19F378->owner);
+  sub_B8EFB(dword_19EB10, (uint16_t)dword_19F378->owner);
+  sub_B8EFB(dword_19EB18, (uint16_t)dword_19F378->owner);
+  sub_B8EFB(dword_19EB0C, (uint16_t)dword_19F378->owner);
   dword_19EB28 = dword_19EB14;
   dword_19EB1C = dword_19EB08;
   dword_19EB24 = dword_19EB10;
@@ -1561,11 +1561,11 @@ _DWORD *sub_B6D51()
   dword_19EB60 = (int)LbxReloadNext_126B42(aColgcbtLbx, 7, mainPool_192ED4);
   dword_19EB68 = (int)LbxReloadNext_126B42(aColgcbtLbx, 8, mainPool_192ED4);
   dword_19EB5C = (int)LbxReloadNext_126B42(aColgcbtLbx, 9, mainPool_192ED4);
-  sub_B8EFB(dword_19EB64, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB58, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB60, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB68, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB5C, *(_WORD *)dword_19F37C);
+  sub_B8EFB(dword_19EB64, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB58, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB60, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB68, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB5C, (uint16_t)dword_19F37C->owner);
   dword_19EB78 = dword_19EB64;
   dword_19EB6C = dword_19EB58;
   dword_19EB74 = dword_19EB60;
@@ -1594,11 +1594,11 @@ _DWORD *sub_B6D51()
   }
   dword_19EB54 = (int)v0;
   dword_19EB48 = (int)LbxReloadNext_126B42(aColgcbtLbx, v1, mainPool_192ED4);
-  sub_B8EFB(dword_19EB50, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB44, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB4C, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB54, *(_WORD *)dword_19F37C);
-  sub_B8EFB(dword_19EB48, *(_WORD *)dword_19F37C);
+  sub_B8EFB(dword_19EB50, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB44, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB4C, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB54, (uint16_t)dword_19F37C->owner);
+  sub_B8EFB(dword_19EB48, (uint16_t)dword_19F37C->owner);
   dword_19F368 = (int)LbxReloadNext_126B42(aColgcbtLbx, 20, mainPool_192ED4);
   result = LbxReloadNext_126B42(aColgcbtLbx, 21, mainPool_192ED4);
   dword_19F36C = (int)result;

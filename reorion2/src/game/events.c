@@ -2107,7 +2107,7 @@ LABEL_7:
       {
         randomEvents_19ABA4[v4].target = a2;
         if ( g_orion150 )   /* 1.50 02337D, 02337F: sub_1E2F55 - byte_19ABA6 = 10 + the owner of the colony a2 */
-          randomEvents_19ABA4[v4].unknown2 = *((char *)colonies_192B18 + 361 * (uint16_t)planets_1930D4[(int16_t)a2].colony) + 10;
+          randomEvents_19ABA4[v4].unknown2 = colonies_192B18[(uint16_t)planets_1930D4[(int16_t)a2].colony].owner + 10;
       }
       result = 9 * v4;
       randomEvents_19ABA4[v4].status = 4;

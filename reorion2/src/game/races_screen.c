@@ -199,7 +199,7 @@ void sub_10A3AD(int a1, int a2)
           }
           SetFontStyle_120BB5(*(uint8_t *)(a1 + 33), v6);
           if ( byte_183F42 == 1
-            && *(*(uint8_t *)(i + a2 + 126) + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 279) != 3 )
+            && players_197F98[currentPlayer_19999C].techs[*(uint8_t *)(i + a2 + 126)] != 3 )
           {
             SetFontStyle_120BB5(*(uint8_t *)(a1 + 33), *(_DWORD *)(a1 + 60));
           }
@@ -1510,7 +1510,7 @@ void sub_10BFBD(int a1)
     LOWORD(a1) = word_184039[2 * (uint16_t)v20];
     v21 = a1;
     if ( *(_BYTE *)(v14 + 10)
-      || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !*(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
+      || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !players_197F98[currentPlayer_19999C].playerContacts[*(int16_t *)(v14 + 2)] )
     {
       SetFontStyle_120BB5(4, &unk_1840A7);
       v1 = (uint16_t)v20;

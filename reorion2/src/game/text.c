@@ -3266,11 +3266,11 @@ void sub_105FE9( unsigned int a1)
   {
     if ( a1 < 2u )
     {
-      *(_WORD *)dword_1ACEFC += v1;
+      dword_1ACEFC->unknown0 += v1;
     }
     else if ( a1 <= 2u )
     {
-      *(_WORD *)dword_1ACEFC += v1 / 2;
+      dword_1ACEFC->unknown0 += v1 / 2;
     }
     else if ( a1 == 3 )
     {

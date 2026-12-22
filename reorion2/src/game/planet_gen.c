@@ -2205,7 +2205,7 @@ LABEL_13:
             ++dword_19C20C[(uint8_t)v58];
         }
         v44 = 113 * i;
-        if ( *((uint8_t*)stars_19306C + v44 + 22) != 6 && vars2[i] && i > 0 )
+        if ( stars_19306C[i].spectralClass != 6 && vars2[i] && i > 0 )
         {
           v44 = (int)&unk_19C2D4;
           sub_8CB93(i, (_WORD *)&a22 + 3, (int)&unk_19C2D4);

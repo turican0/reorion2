@@ -653,7 +653,7 @@ void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
       if ( v20 && byte_199BE2 )
       {
         ClearFields_11C2F0();
-        sub_7EDF2((int16_t *)(intptr_t)*(uint32_t *)dword_19C044, *(int16_t *)(*(_DWORD *)dword_19C044 + 2), -1, 0);
+        sub_7EDF2((int16_t *)(intptr_t)*(uint32_t *)dword_19C044, *(int16_t *)((uint32_t)dword_19C044->unknown0 + 2), -1, 0);
         dword_19C044->unknown100 = 1;
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7E50B je epilog funkce */
@@ -1391,7 +1391,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
   v4 = LbxReloadNext_126B42(off_1820B4, 0, mainPool_192ED4);
   v5 = ((int)(intptr_t)mainPool_192ED4);
-  *(_DWORD *)dword_19C044 = v4;
+  dword_19C044->unknown0 = v4;
   v6 = LbxReloadNext_126B42(off_1820B4, 1, v5);
   v7 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C044->unknown4 = v6;
@@ -1991,7 +1991,7 @@ void sub_7F701(int a1, int a2)
   if ( !byte_19C062 )
   {
     DrawMainScreen_84E9D();
-    FlicDraw_12A478(word_19983C, word_19983A, *(_DWORD *)dword_19C044);
+    FlicDraw_12A478(word_19983C, word_19983A, (uint32_t)dword_19C044->unknown0);
     if ( !byte_19C064 )
     {
       FlicDraw_12A478(word_19983C + 147, word_19983A + 43, (uint32_t)dword_19C044->unknown92);
@@ -2500,7 +2500,7 @@ void LoadSaveScreen_8012F(int a1, int a2)
         ReleaseTime_12C2C6(7);
         SetPageOff_124D41();
         v2 = -1;
-        v4 = *(int16_t *)(*(_DWORD *)dword_19C044 + 2);
+        v4 = *(int16_t *)((uint32_t)dword_19C044->unknown0 + 2);
         sub_7EDF2((int16_t *)(intptr_t)*(uint32_t *)dword_19C044, v4, -1, 0);
       }
       if ( currentScreen_199A08 == 13 )
@@ -2782,7 +2782,7 @@ int sub_8086D(void)
   int t3;
   int r4;
 
-  t1 = *(int *)(intptr_t)((int)(intptr_t)dword_19C044 + 96);
+  t1 = dword_19C044->unknown96;
   t2 = (((int)(intptr_t)dword_19C044 & ~0xFFFF) | (uint16_t)(word_19983A));
   t3 = (((t2 + 88) & ~0xFFFF) | (uint16_t)(word_19983C));
   r4 = FlicDraw_12A478((int16_t)((t3 + 40)), (int16_t)((t2 + 88)), t1);

@@ -1434,7 +1434,7 @@ char sub_ED7A3(int a1, int a2, int a3)
   int v11; // [esp+Ch] [ebp-8h]
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v11 = *(int16_t *)(3753 * a3 + (uint8_t*)players_197F98 + 804);
+  v11 = players_197F98[a3].unknown804;
   v4 = (3 * v11 + 1) / 2;
   v5 = numStars_19999A;
   v9 = (_BYTE *)(numStars_19999A + a2);
@@ -1583,7 +1583,7 @@ LABEL_26:
     if ( a2 != 2 )
       return v3;
 LABEL_19:
-    if ( (unsigned int)((int8_t)players_197F98[*((char *)a1)].traits[0] / 2) > 1 )
+    if ( (unsigned int)((int8_t)players_197F98[a1->owner].traits[0] / 2) > 1 )
       return v3;
     v4 = 8 * v3;
     if ( !(a2 == 22 ? (int8_t)a1->buildings[2] == 0 : (int8_t)a1->buildings[22] == 0) )
@@ -1613,7 +1613,7 @@ LABEL_19:
     goto LABEL_19;
   }
 LABEL_25:
-  if ( (int8_t)players_197F98[*((char *)a1)].traits[0] / 2 != 3 )
+  if ( (int8_t)players_197F98[a1->owner].traits[0] / 2 != 3 )
     goto LABEL_26;
   return v3;
 }

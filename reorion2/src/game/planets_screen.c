@@ -166,7 +166,7 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   v9 = v8;
   if ( v7 >= 500 && v7 < 1000 )
   {
-    result = sub_91151(*(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1 + 4), 443, 17, 180, 116, a2, a3);
+    result = sub_91151((uint16_t)dword_19C5A4[a1].unknown4, 443, 17, 180, 116, a2, a3);
   }
   else
   {
@@ -291,7 +291,7 @@ int sub_9A709(int16_t *a1)
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   v1 = LbxReloadNext_126B42(off_1822FA, 0, mainPool_192ED4);
   v2 = ((int)(intptr_t)mainPool_192ED4);
-  *(_DWORD *)dword_19C598 = v1;
+  dword_19C598->unknown0 = v1;
   v3 = LbxReloadNext_126B42(off_1822FA, 1, v2);
   v4 = ((int)(intptr_t)mainPool_192ED4);
   dword_19C598->unknown4 = v3;
@@ -1187,7 +1187,7 @@ void sub_9B7F1( int a1, int a2)
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = *(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1);
+  v6 = (uint16_t)dword_19C5A4[a1].unknown0;
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -1285,7 +1285,7 @@ void sub_9B998( int a1, int a2)
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = *(_WORD *)((uint8_t*)dword_19C5A4 + 8 * a1 + 2);
+  v6 = (uint16_t)dword_19C5A4[a1].unknown2;
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -2285,7 +2285,7 @@ void sub_9CFA8()
     v1 = 28 * i;
     v2 = dword_19C5A0;
     dword_19C5A0[0].unknown26[v1] = -1;
-    *((uint8_t*)v2 + v1 + 27) = -1;
+    v2[i].unknown26[1] = -1;
   }
   for ( j = 0; j < numShips_199994; ++j )
   {
@@ -2333,13 +2333,13 @@ int DrawPlanetsScreen_9D0C6()
   {
     SetPageBack_124D7A();
     Fill_128C32(0, 0, 639, 479, 0);
-    FlicDraw_12A478(0, 0, *(_DWORD *)dword_19C598);
+    FlicDraw_12A478(0, 0, (uint32_t)dword_19C598->unknown0);
     CopyBackToOff_124E36();
     word_19994C = 0;
     SetPageOff_124D41();
   }
   Fill_128C32(0, 0, 639, 479, 0);
-  FlicDraw_12A478(0, 0, *(_DWORD *)dword_19C598);
+  FlicDraw_12A478(0, 0, (uint32_t)dword_19C598->unknown0);
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   if ( sub_113F8C() == word_19C5AE )
@@ -2352,7 +2352,7 @@ int DrawPlanetsScreen_9D0C6()
     DrawPlanetEta_9C600();
   for ( i = 0; i < word_19C5B0 && !byte_19C5E5; ++i )
   {
-    v1 = shipListEntries_1975D4[word_1906C2[6 * *(int16_t *)((uint8_t*)dword_19C5A4 + 8 * i + 4)]].ship;
+    v1 = shipListEntries_1975D4[word_1906C2[6 * dword_19C5A4[i].unknown4]].ship;
     v2 = &ships_197F9C[v1];
     if ( v2->star >= 500 && (v2->design.type == 1 || v2->design.type == 4) )
       sub_9BC46((uint16_t)ships_197F9C[v1].star);
@@ -2444,7 +2444,7 @@ void PlanetsScreen_9D252()
   sub_9BB40();
   BuildPlanetsList_9A2BA((int16_t *)((uint8_t*)dword_1975C4 + 8));
   v2 = (_WORD *)dword_1975C4;
-  *(_WORD *)dword_1975C4 = 407;
+  dword_1975C4->unknown0 = 407;
   v2[5] = 8;
   v2[7] = 407;
   v3 = GetScrollThumbPos_A00F1(v2);

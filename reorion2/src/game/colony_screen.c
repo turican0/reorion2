@@ -6024,7 +6024,7 @@ int sub_C0DBC(int a1)
   if ( v1->colony == -1 )
     v2 = v1->climate;
   else
-    v2 = *((uint8_t *)colonies_192B18 + 361 * v1->colony + 226);
+    v2 = colonies_192B18[v1->colony].climate;
   return LbxCacheLoad_127C27(GetEString_CDF5C(222), (int16_t)(v1->size + 5 * v2), lbxCachePool_193174);
 }
 

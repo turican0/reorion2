@@ -294,7 +294,7 @@ void CouncilSession_156D4(int a1)
   for ( k = 0; k < numPlayers_199998; ++k )
   {
     v2 = 3753 * k;
-    if ( !*((uint8_t*)v7 + v2 + 36) )
+    if ( !v7[k].eliminated )
     {
       LOWORD(v2) = (uint8_t)byte_19A0D8[0];
       if ( k != (uint8_t)byte_19A0D8[0] )

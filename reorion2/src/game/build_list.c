@@ -116,7 +116,7 @@ int sub_AF7B4(int a1, int a2, int a3)
   *(_WORD *)(v7 + 101) = v4;
   v9 = stars_19306C;
   *(_BYTE *)(v7 + 100) = 0;
-  *(_WORD *)(v7 + 103) = *(_WORD *)((uint8_t*)v9 + v8 + 15);
+  *(_WORD *)(v7 + 103) = v9[v4].x;
   LOWORD(v8) = *(_WORD *)((uint8_t*)v9 + v8 + 17);
   *(_WORD *)(v7 + 116) = -1;
   *(_WORD *)(v7 + 105) = v8;
@@ -331,7 +331,7 @@ void sub_AFD42(int a1)
     LODWORD(v1) = SWORD2(v1) + ((int)(intptr_t)v9);
     if ( *(_BYTE *)((uint32_t)v1 + 279) == 3 )
     {
-      v6 = *((uint8_t*)v9 + buildingTypes_17EB3D[SWORD2(v1)].tech + 279) == 3;
+      v6 = v9->techs[buildingTypes_17EB3D[SWORD2(v1)].tech] == 3;
       v4 = techs_17E079[SWORD2(v1)].name;
       v3 = *(uint8_t *)((uint32_t)v1 + 279);
       v2 = (char *)GetEString_CDF5C(15);
@@ -524,7 +524,7 @@ void sub_AFF9E()
     }
   }
   v7 = &players_197F98[colonies_192B18[curColony_19F7A8].owner];
-  if ( *(int16_t *)((uint8_t*)v7 + 804) > 0 && v7->unknown1420[20] )
+  if ( v7->unknown804 > 0 && v7->unknown1420[20] )
   {
     if ( v7->techs[41] == 3 )
     {
@@ -537,7 +537,7 @@ void sub_AFF9E()
       word_18283C[v9] = -17;
     }
     v10 = &colonies_192B18[curColony_19F7A8];
-    if ( players_197F98[*((char *)v10)].techs[189] == 3 && (int8_t)v10->buildings[22] )
+    if ( players_197F98[v10->owner].techs[189] == 3 && (int8_t)v10->buildings[22] )
     {
       v11 = word_1828A8++;
       word_18283C[v11] = -11;
@@ -2137,11 +2137,11 @@ LABEL_13:
         {
           v10 = -(a3 + 100);
           a3 = 129 * (int16_t)v10;
-          v11 = *(int16_t *)(a3 + (uint8_t*)ships_197F9C + 116);
+          v11 = (int16_t)ships_197F9C[(int16_t)v10].officer;
           if ( v11 != -1 )
           {
             UnassignLeader_944A3(v11, a2);
-            *(_WORD *)(a3 + (uint8_t*)ships_197F9C + 116) = -1;
+            ships_197F9C[(int16_t)v10].officer = -1;
           }
           v9 = 129 * (int16_t)v10;
           result = (uint8_t*)ships_197F9C;

@@ -373,7 +373,7 @@ int sub_38B5E(int a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, 
                 if ( word_1998F6 == 1 && !word_1998E0 )
                   sub_ACB4A(v44, 5u);
                 v16 = 313 * (int16_t)v44;
-                *((uint8_t*)combatUnits_192864 + v16 + 64) = 6;
+                combatUnits_192864[(int16_t)v44].unknown64 = 6;
               }
               if ( word_1998F6 == 1 && !word_1998E0 )
               {
@@ -3230,7 +3230,7 @@ void sub_3C892(int a1, int a2, int a3, int a4)
     v5[v34].unknown2 = v6;
     v8 = 11 * (int16_t)v35 + ((int)(intptr_t)v7);
     v9 = 26 * v34;
-    *(_WORD *)((uint8_t*)v5 + v9) = *(_WORD *)(v8 + 82);
+    v5[v34].unknown0 = *(_WORD *)(v8 + 82);
     LOWORD(v9) = *(uint8_t *)(v8 + 84);
     v36 = v9;
     v5[v34].unknown15 = v9;
