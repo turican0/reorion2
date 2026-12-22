@@ -62,7 +62,7 @@ void sub_DC47C(type_ai_player_tech *a1)
   type_player *player;
   type_ai_player_tech *rec;
   type_ai_player_tech *other;
-  _BYTE counts[20];
+  type_army_bonus army;
 
   memset(a1, 0, 168);
   /* own technology levels */
@@ -98,11 +98,11 @@ void sub_DC47C(type_ai_player_tech *a1)
           rec->unknown14 = level;
       }
     }
-    sub_EC15C(p, counts, 1);
-    rec->unknown17 = counts[3] + counts[11] + counts[0] + counts[6] + counts[8] + counts[10] + counts[13];
-    rec->unknown17 += counts[14] / 2;
-    rec->unknown17 += (int)counts[1] >> 2;
-    rec->unknown16 = counts[2] + 4 * (counts[4] + counts[12] + 1);
+    sub_EC15C(p, &army, 1);
+    rec->unknown17 = army.poweredArmorBonus + (uint8_t)army.raceBonus + army.harnessBonus + army.armorBonus + army.shieldBonus + army.rifleBonus + (uint8_t)army.gravityBonus;
+    rec->unknown17 += army.subterraneanBonus / 2;
+    rec->unknown17 += (int)army.battleoidBonus >> 2;
+    rec->unknown16 = army.battleoidHits + 4 * (army.poweredArmorHits + army.raceHits + 1);
   }
   /* how far behind the other players each one is */
   for ( p = numPlayers_199998 - 1; p >= 0; --p )

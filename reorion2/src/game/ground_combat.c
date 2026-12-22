@@ -4,9 +4,8 @@
 /* ground combat info (0xCED9B - 0xCF34C) */
 
 //----- (000CED9B) --------------------------------------------------------
-int16_t PrintGroundCombatBonuses_CED9B(int16_t *a1, _WORD *a2)
+void PrintGroundCombatBonuses_CED9B(type_ground_army *a1, _WORD *a2)
 {
-  int16_t *v2; // esi
   int16_t v4; // dx
   int v5; // eax
   int16_t v6; // dx
@@ -17,46 +16,43 @@ int16_t PrintGroundCombatBonuses_CED9B(int16_t *a1, _WORD *a2)
   int v11; // eax
   char v13[52]; // [esp+0h] [ebp-34h] BYREF
 
-  v2 = a1;
-  if ( *((_BYTE *)a1 + 47) )
+  if ( a1->bonus.raceBonus )
   {
-    v4 = *((char *)a1 + 47);
+    v4 = a1->bonus.raceBonus;
     v5 = GetEString_CDF5C(437);
-    LOWORD(a1) = sub_CEC99(v5, v4, a2);
+    sub_CEC99(v5, v4, a2);
   }
-  if ( *((_BYTE *)v2 + 49) )
+  if ( a1->bonus.gravityBonus )
   {
-    v6 = *((char *)v2 + 49);
+    v6 = a1->bonus.gravityBonus;
     v7 = GetEString_CDF5C(364);
-    LOWORD(a1) = sub_CEC99(v7, v6, a2);
+    sub_CEC99(v7, v6, a2);
   }
-  if ( *((_BYTE *)v2 + 50) )
+  if ( a1->bonus.subterraneanBonus )
   {
-    v8 = *((uint8_t *)v2 + 50);
+    v8 = a1->bonus.subterraneanBonus;
     v9 = GetEString_CDF5C(497);
-    LOWORD(a1) = sub_CEC99(v9, v8, a2);
+    sub_CEC99(v9, v8, a2);
   }
-  if ( g_orion150 ? *((char *)v2 + 51) != 0 : *((char *)v2 + 51) > 0 )   /* 1.50 CEE02: jz */
+  if ( g_orion150 ? a1->bonus.difficultyBonus != 0 : a1->bonus.difficultyBonus > 0 )   /* 1.50 CEE02: jz */
   {
-    LOWORD(a1) = IsMemPoolReady_110B5C();
-    if ( (_WORD)a1 )
+    if ( (uint16_t)IsMemPoolReady_110B5C() )
     {
-      v10 = *((char *)v2 + 51);
+      v10 = a1->bonus.difficultyBonus;
       v11 = GetEString_CDF5C(123);
-      LOWORD(a1) = sub_CEC99(v11, v10, a2);
+      sub_CEC99(v11, v10, a2);
     }
   }
-  if ( *((char *)v2 + 54) > 0 )
+  if ( a1->bonus.leader > 0 )
   {
-    CopyLeaderTitle_97565(v13, *v2, *((char *)v2 + 54));
-    LOWORD(a1) = sub_CEC99((int)v13, v2[26], a2);
+    CopyLeaderTitle_97565(v13, a1->owner, a1->bonus.leader);
+    sub_CEC99((int)v13, a1->bonus.leaderBonus, a2);
   }
-  return (int16_t)a1;
 }
 
 
 //----- (000CEE50) --------------------------------------------------------
-int64_t sub_CEE50(int a1, int a2, int16_t *a3)
+int64_t sub_CEE50(int a1, int a2, type_ground_army *a3)
 {
   int v3; // eax
   int v4; // esi
@@ -65,7 +61,6 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
   int16_t v7; // ax
   char *v8; // eax
   int64_t v9; // rax
-  int16_t *v10; // esi
   int v11; // eax
   char *v12; // eax
   int64_t result; // rax
@@ -102,9 +97,9 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
   do
   {
     v4 = (int16_t)v29;
-    v26 = GetJobIcon_BB723(*a3, v29, players_197F98[*a3].picture);
-    SetPlayerColorFont_BAF3C(1u, *(_BYTE *)a3);
-    v15 = a3[v4 + 1] - (g_orion150 ? 0 : *((char *)a3 + 51));   /* 1.50 CEEB7: nop */
+    v26 = GetJobIcon_BB723(a3->owner, v29, players_197F98[a3->owner].picture);
+    SetPlayerColorFont_BAF3C(1u, (uint8_t)a3->owner);
+    v15 = a3->strength[v4] - (g_orion150 ? 0 : a3->bonus.difficultyBonus);   /* 1.50 CEEB7: nop */
     v5 = (char *)GetEString_CDF5C(13);
     v6 = sprintf(v20, v5, v15);
     LODWORD(v6) = *(int16_t *)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
@@ -112,8 +107,8 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v22 = (int16_t)v30 + 1;
     v27 = v19;
     PrintCentered_1210FD(v19 + (v30 + 1) * ((int)v6 / v28), 465, v20);
-    v16 = *((uint8_t *)a3 + v4 + 18);
-    if ( *((_BYTE *)a3 + v4 + 18) <= 1u )
+    v16 = a3->hits[v4];
+    if ( a3->hits[v4] <= 1u )
       v7 = 22;
     else
       v7 = 23;
@@ -121,10 +116,9 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     v9 = sprintf(v20, v8, v16);
     LODWORD(v9) = LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174);
     PrintCentered_1210FD(v27 + v22 * (*(int16_t *)v9 / v28), 456, v20);
-    v23 = *a3;
-    v10 = &a3[(int16_t)v29];
+    v23 = a3->owner;
     v17 = GetTroopTypeName_BB695(v23, v29);
-    v14 = v10[5];
+    v14 = a3->troops[v4];
     LODWORD(v9) = GetEString_CDF5C(14);
     sprintf(v20, (char *)v9, v14, v17);
     v25 = 447;
@@ -135,7 +129,7 @@ int64_t sub_CEE50(int a1, int a2, int16_t *a3)
     PrintCentered_1210FD(v19 + (v30 + 1) * (v11 / v23), v25, v20);
     /* wave 182: 0xCF06D - edi = 3 after the text line */
     DrawPictureBottomCenter_C5D55(v24 + v21 * (*(int16_t *)(intptr_t)LbxCacheLoad_127C27(aColgcbtLbx, 21, lbxCachePool_193174) / v23), 446, (int16_t *)(intptr_t)v26);
-    v18 = v10[5];
+    v18 = a3->troops[v4];
     v12 = (char *)GetEString_CDF5C(124);
     ++v30;
     ++v29;
@@ -160,7 +154,7 @@ void *DrawGroundCombatInfo_CF0D9()
   void *result; // eax
   _WORD *v1; // eax
   int16_t v2; // ax
-  int16_t v3[28]; // [esp+0h] [ebp-3Ch] BYREF
+  type_ground_army army; // [esp+0h] [ebp-3Ch] BYREF
   int v4; // [esp+38h] [ebp-4h] BYREF
 
   result = (void *)SetColonyShadowFont_BAEFE();
@@ -174,10 +168,10 @@ void *DrawGroundCombatInfo_CF0D9()
     FlicDraw_12A478(2, 329, dword_183550);
     v4 = 0;
     v2 = GetStarPlanet_79C54(word_199830, word_199832);
-    sub_ED713(&colonies_192B18[planets_1930D4[v2].colony], (int)v3);
-    sub_CED16((int)v3, &v4);
-    PrintGroundCombatBonuses_CED9B(v3, &v4);
-    sub_CEE50(2, (int16_t)(11 * ++v4 + 339), v3);
+    sub_ED713(&colonies_192B18[planets_1930D4[v2].colony], &army);
+    sub_CED16(&army, &v4);
+    PrintGroundCombatBonuses_CED9B(&army, &v4);
+    sub_CEE50(2, (int16_t)(11 * ++v4 + 339), &army);
     ++v4;
     result = CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
@@ -226,67 +220,51 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
 _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
 {
   type_rec_1AA3E0 *v5; // eax
-  uint8_t *v6; // edi
-  uint8_t *v7; // esi
-  int16_t v8; // bx
-  uint8_t v10[56]; // [esp+0h] [ebp-66h] BYREF
-  _BYTE v11[56]; // [esp+38h] [ebp-2Eh] BYREF
-  _BYTE v12[55]; // [esp+70h] [ebp+Ah] BYREF
-  int16_t v13[28]; // [esp+A8h] [ebp+42h] BYREF
-  int v14; // [esp+E0h] [ebp+7Ah]
-  char v15; // [esp+E4h] [ebp+7Eh]
+  type_ground_army attacker; // [esp+A8h] [ebp+42h] BYREF
+  type_ground_army defender; // [esp+0h] [ebp-66h] BYREF
+  type_ground_army firstAttacker; // [esp+70h] [ebp+Ah]
+  type_ground_army firstDefender; // [esp+38h] [ebp-2Eh]
+  int left; // [esp+E0h] [ebp+7Ah]
+  int won; // bx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  sub_EC831(a2, a3, a4, v13, (int)v10);
+  sub_EC831(a2, a3, a4, &attacker, &defender);
   v5 = &dword_1AA3E0[a1];
-  v15 = 0;
   if ( *(int16_t *)((uint8_t*)v5 + 8) > 0 )
   {
-    v13[6] += 4 * *(_WORD *)((uint8_t*)v5 + 8);
-    LOBYTE(v13[11]) = 1;
-    v13[6] -= 2;
+    attacker.troops[1] += 4 * *(_WORD *)((uint8_t*)v5 + 8);
+    attacker.unit = 1;
+    attacker.troops[1] -= 2;
   }
-  if ( v13[6] > 0 )
+  if ( attacker.troops[1] <= 0 )
+    return 0;
+  /* 7 of 10 trial battles have to be won */
+  firstAttacker = attacker;
+  firstDefender = defender;
+  won = 0;
+  for ( left = 10; left > 0 && won < 7 && won + left >= 7; --left )
   {
-    qmemcpy(v12, v13, sizeof(v12));
-    v6 = v11;
-    v7 = v10;
-    v14 = 10;
-    v8 = 0;
-    while ( 1 )
-    {
-      qmemcpy(v6, v7, 0x37u);
-      if ( (int16_t)v14 <= 0 || v8 >= 7 || v8 + (int16_t)v14 < 7 )
-        break;
-      --v14;
-      sub_EC601((uint8_t *)v13, v10);
-      if ( LOBYTE(v13[11]) < 4u )
-        ++v8;
-      qmemcpy(v13, v12, 0x37u);
-      v6 = v10;
-      v7 = v11;
-    }
-    return v8 >= 7;
+    sub_EC601(&attacker, &defender);
+    if ( attacker.unit < 4u )
+      ++won;
+    attacker = firstAttacker;
+    defender = firstDefender;
   }
-  return v15;
+  return won >= 7;
 }
 
 
 //----- (000CF34C) --------------------------------------------------------
 char sub_CF34C(int a1, int16_t *a2, int a3, int a4)
 {
-  _BYTE v5[56]; // [esp+0h] [ebp-74h] BYREF
-  int16_t v6[28]; // [esp+38h] [ebp-3Ch] BYREF
-  char v7; // [esp+70h] [ebp-4h]
+  type_ground_army defender; // [esp+0h] [ebp-74h] BYREF
+  type_ground_army attacker; // [esp+38h] [ebp-3Ch] BYREF
 
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  v7 = 0;
-  sub_EC831(a2, a3, (char *)(361 * a4 + (uint8_t*)colonies_192B18), v6, (int)v5);
-  if ( v6[6] )
-    return 1;
-  return v7;
+  sub_EC831(a2, a3, (char *)(361 * a4 + (uint8_t*)colonies_192B18), &attacker, &defender);
+  return attacker.troops[1] != 0;
 }
 
 

@@ -1796,8 +1796,8 @@ char sub_28168( int a1)
   int16_t v26; // ax
   int16_t v27; // si
   int16_t v28; // si
-  _BYTE v29[56]; // [esp+0h] [ebp-3Eh] BYREF - the 55-byte record sub_EC767 fills (a8); v30 = its dword 1
-  _BYTE v31[56]; // [esp+38h] [ebp-6h] BYREF - the other record (a7); v32 = its dword 1
+  type_ground_army defender; // [esp+0h] [ebp-3Eh] BYREF
+  type_ground_army attacker; // [esp+38h] [ebp-6h] BYREF
   int v33; // [esp+70h] [ebp+32h]
   int v34; // [esp+74h] [ebp+36h]
   int v35; // [esp+78h] [ebp+3Ah]
@@ -1853,9 +1853,9 @@ char sub_28168( int a1)
     v9 = 20 * CombatUnitHasWorkingSystem_4B0D3(a1, 29) + v7 + v8;
     v10 = sub_35CAD(a1);   /* wave 184: 28266 add edx, eax (full eax) */
     v43 = v10 + v9;
-    sub_EC767(v35, 5, (int16_t)v40, combatUnits_192864[v4].unknown32, 5, (int16_t)(v10 + v9), (int16_t *)v31, (int)v29);
-    v44 = *(int *)&v31[4];   /* 28294 mov eax, [ebp-2] */
-    v43 = *(int *)&v29[4];   /* 2829A mov eax, [ebp-3Ah] */
+    sub_EC767(v35, 5, (int16_t)v40, combatUnits_192864[v4].unknown32, 5, (int16_t)(v10 + v9), &attacker, &defender);
+    v44 = attacker.strength[1];   /* 28294 mov eax, [ebp-2] */
+    v43 = defender.strength[1];   /* 2829A mov eax, [ebp-3Ah] */
   }
   for ( i = 1; ; ++i )
   {

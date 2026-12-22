@@ -7140,7 +7140,7 @@ void sub_37308(int a1, int a2, int a3, int a4)
   int v56, v6A;                 // attack / defence strength
   int16_t v42, v4E;             // [ebp+42h] slot, [ebp+4Eh] system
   int16_t v46;                  // [ebp+46h]
-  uint8_t v_A[56], v_B[56];     // [ebp-5Eh] [ebp-26h] sub_EC767 records (+4 = strength)
+  type_ground_army v_A, v_B;    // [ebp-5Eh] [ebp-26h]
   char vFE[80];                 // [ebp-0FEh]
   char vAE[80];                 // [ebp-0AEh] title
   char v2F2[500];               // [ebp-2F2h] text
@@ -7162,9 +7162,9 @@ void sub_37308(int a1, int a2, int a3, int a4)
   v62 = *v2FE;
   v56 = sub_35FDA(v_s1[32]) + (int16_t)sub_35CAD(v2F6);   /* 3739E */
   v6A = sub_35FDA(v_s2[32]) + sub_360AA(v_s2[32]) + 20 * CombatUnitHasWorkingSystem_4B0D3(v2FA, 29) + (int16_t)sub_35CAD(v2FA);
-  sub_EC767(v_s1[32], *v2FE, (int16_t)v56, v_s2[32], v66, (int16_t)v6A, (int16_t *)v_A, (int)(intptr_t)v_B);
-  v56 = *(int *)&v_A[4];   /* 37422 */
-  v6A = *(int *)&v_B[4];
+  sub_EC767(v_s1[32], *v2FE, (int16_t)v56, v_s2[32], v66, (int16_t)v6A, &v_A, &v_B);
+  v56 = v_A.strength[1];   /* 37422 */
+  v6A = v_B.strength[1];
   for ( v52 = 0; v52 < *v2FE; ++v52 )   /* 3743A: one roll per trooper */
   {
     v46 = 50;
@@ -7338,8 +7338,8 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
   int16_t v2B6 = (int16_t)a3; // [ebp-2B6h] attackers left
   int16_t v56;                // [ebp+56h] defenders left
   int v4E, v5A, v5E, v62, v66, v6A;   // values for the report text (sub_103C5B)
-  uint8_t v_A[56];            // [ebp-16h] attacker record (+4 word, +19h, +33h)
-  uint8_t v_B[56];            // [ebp+22h] defender record
+  type_ground_army v_A;       // [ebp-16h] attacker
+  type_ground_army v_B;       // [ebp+22h] defender
   char v2AA[500];             // [ebp-2AAh] report text
   char vB6[80];               // [ebp-0B6h]
   char v66s[80];              // [ebp-66h] title
@@ -7362,13 +7362,13 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
     v_dx += (int16_t)sub_35CAD(v2B2);
   }
   v_dx += 20 * CombatUnitHasWorkingSystem_4B0D3(v2B2, 29);
-  sub_EC767(v_s1[32], v2B6, (int16_t)v_edi, v_s2[32], v56, (int16_t)v_dx, (int16_t *)v_A, (int)(intptr_t)v_B);
+  sub_EC767(v_s1[32], v2B6, (int16_t)v_edi, v_s2[32], v56, (int16_t)v_dx, &v_A, &v_B);
   while ( v56 > 0 && v2B6 > 0 )   /* 37E72: one round per call */
   {
-    sub_EC4FE(v_A, v_B);
-    if ( (int8_t)v_A[25] > -1 )
+    sub_EC4FE(&v_A, &v_B);
+    if ( (int8_t)v_A.lostUnit > -1 )
       --v2B6;
-    if ( (int8_t)v_B[25] > -1 )
+    if ( (int8_t)v_B.lostUnit > -1 )
       --v56;
   }
   v5A = v2B6;   /* 37EAD */
@@ -7381,9 +7381,9 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
   if ( !g_orion150 )   /* 1.50 037F29: jmp loc_37FA7 */
   {
   if ( v_s1[32] >= 8u || players_197F98[v_s1[32]].objective != 100 )
-    *(int16_t *)&v_A[4] -= (int8_t)v_A[51];   /* 37F5B */
+    v_A.strength[1] -= v_A.bonus.difficultyBonus;   /* 37F5B */
   if ( v_s2[32] >= 8u || players_197F98[v_s2[32]].objective != 100 )
-    *(int16_t *)&v_B[4] -= (int8_t)v_B[51];
+    v_B.strength[1] -= v_B.bonus.difficultyBonus;
   }
   sub_103C5B(0, (int)(intptr_t)&v62);   /* 37FA7 */
   sub_103C5B(1, (int)(intptr_t)&v5E);
@@ -7391,8 +7391,8 @@ void sub_37DA8(int a1, int a2, int a3, int a4, int a5)
   sub_103C5B(3, (int)(intptr_t)&v4E);
   sub_103C5B(4, (int)(intptr_t)&v6A);
   sub_103C5B(5, (int)(intptr_t)&v66);
-  sub_103C5B(6, (int)(intptr_t)&v_A[4]);
-  sub_103C5B(7, (int)(intptr_t)&v_B[4]);
+  sub_103C5B(6, (int)(intptr_t)&v_A.strength[1]);
+  sub_103C5B(7, (int)(intptr_t)&v_B.strength[1]);
   memcpy(v2AA, &unk_178CEA, 3);   /* 38027 movsw; movsb */
   LoadKenText_58F1E(92, vB6, 80);
   strcat(v2AA, vB6);

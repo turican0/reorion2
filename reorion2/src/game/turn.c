@@ -435,79 +435,76 @@ int sub_EC0DE(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (000EC15C) --------------------------------------------------------
-char sub_EC15C(int a1, _BYTE *a2, int a3)
+void sub_EC15C(int a1, type_army_bonus *a2, int a3)
 {
   type_player *v5; // edx
   int v6; // eax
   int v7; // eax
   int v8; // eax
-  char result; // al
 
-  memset(a2, 0, 19);
+  memset(a2, 0, sizeof(*a2));
   if ( a1 >= 8 )
   {
-    *a2 = 10;
-    a2[1] = 10;
-    a2[2] = 1;
-    a2[3] = 10;
-    a2[4] = 1;
-    a2[5] = (uint8_t)armorTypes_17F638[6].tech;
-    a2[6] = armorTypes_17F638[6].unknown9;
-    a2[9] = -118;
-    a2[10] = 30;
-    a2[7] = 124;
-    a2[8] = 20;
-    result = 2 * difficulty_199CB0 - 4;
+    a2->harnessBonus = 10;
+    a2->battleoidBonus = 10;
+    a2->battleoidHits = 1;
+    a2->poweredArmorBonus = 10;
+    a2->poweredArmorHits = 1;
+    a2->armorTech = (uint8_t)armorTypes_17F638[6].tech;
+    a2->armorBonus = armorTypes_17F638[6].unknown9;
+    a2->rifleTech = 138;
+    a2->rifleBonus = 30;
+    a2->shieldTech = 124;
+    a2->shieldBonus = 20;
+    a2->difficultyBonus = 2 * difficulty_199CB0 - 4;
   }
   else
   {
     v5 = &players_197F98[a1];
     if ( v5->techs[9] == 3 )
-      *a2 = 10;
+      a2->harnessBonus = 10;
     if ( v5->techs[24] == 3 )
     {
-      a2[1] = 10;
-      a2[2] = 1;
+      a2->battleoidBonus = 10;
+      a2->battleoidHits = 1;
     }
     if ( v5->techs[144] == 3 )
     {
-      a2[3] = 10;
-      a2[4] = 1;
+      a2->poweredArmorBonus = 10;
+      a2->poweredArmorHits = 1;
     }
     v6 = sub_DC323((int)(intptr_t)v5);
-    a2[5] = (uint8_t)armorTypes_17F638[v6].tech;
-    a2[6] = armorTypes_17F638[v6].unknown9;
+    a2->armorTech = (uint8_t)armorTypes_17F638[v6].tech;
+    a2->armorBonus = armorTypes_17F638[v6].unknown9;
     v7 = sub_DC416((int)(intptr_t)v5);
     v7 *= 3;
-    a2[9] = *((_BYTE *)&word_14A88 + v7);
-    a2[10] = byte_14A8A[v7];
+    a2->rifleTech = *((_BYTE *)&word_14A88 + v7);
+    a2->rifleBonus = byte_14A8A[v7];
     v8 = sub_DC449((int)(intptr_t)v5);
     v8 *= 3;
-    a2[7] = *((_BYTE *)&word_14A9A + v8);
-    a2[8] = byte_14A9C[v8];
-    a2[11] = v5->traits[8];
+    a2->shieldTech = *((_BYTE *)&word_14A9A + v8);
+    a2->shieldBonus = byte_14A9C[v8];
+    a2->raceBonus = v5->traits[8];
     if ( v5->traits[11] )
     {
-      a2[12] = 1;
+      a2->raceHits = 1;
     }
     else if ( v5->traits[10] )
     {
-      a2[13] = -10;
+      a2->gravityBonus = -10;
     }
     if ( v5->traits[13] && a3 )
-      a2[14] = 10;
+      a2->subterraneanBonus = 10;
     if ( v5->objective == 100 )
-      result = 0;
+      a2->difficultyBonus = 0;
     else
-      result = difficulty_199CB0 - 2;
+      a2->difficultyBonus = difficulty_199CB0 - 2;
   }
-  a2[15] = result;
-  return result;
 }
 
 
 //----- (000EC2AF) --------------------------------------------------------
-char sub_EC2AF(char *a1, int a2)
+char sub_EC2AF(char *a1, type_army_bonus *a2)
 {
   int v3; // eax
   type_leader *v4; // ecx
@@ -526,19 +523,19 @@ char sub_EC2AF(char *a1, int a2)
       goto LABEL_7;
     v3 = 2 * (Hook150_1E48F4(v3) + 1);   /* 1.50 0EC2E0 */
   }
-  *(_WORD *)(a2 + 16) = v3;
+  a2->leaderBonus = v3;
 LABEL_7:
-  if ( *(int16_t *)(a2 + 16) > 0 )
+  if ( a2->leaderBonus > 0 )
   {
     LOBYTE(v3) = g_orion150 ? (char)GetColonyLeader_DD9F2(a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
-    *(_BYTE *)(a2 + 18) = v3;
+    a2->leader = v3;
   }
   return v3;
 }
 
 
 //----- (000EC2FD) --------------------------------------------------------
-char sub_EC2FD(int a1, int a2, int a3)
+char sub_EC2FD(int a1, int a2, type_army_bonus *a3)
 {
   int v4; // ecx
   int v5; // esi
@@ -573,12 +570,12 @@ LABEL_8:
           goto LABEL_8;
         }
 LABEL_9:
-        LOWORD(a1) = *(_WORD *)(a3 + 16);
+        LOWORD(a1) = a3->leaderBonus;
         if ( (int16_t)a1 < v9 )
         {
-          *(_WORD *)(a3 + 16) = v9;
+          a3->leaderBonus = v9;
           LOBYTE(a1) = *(_BYTE *)(v4 + 116);
-          *(_BYTE *)(a3 + 18) = a1;
+          a3->leader = a1;
         }
       }
     }
@@ -588,169 +585,90 @@ LABEL_9:
 
 
 //----- (000EC3CE) --------------------------------------------------------
-int sub_EC3CE(int a1, uint8_t *a2, uint8_t *a3)
+void sub_EC3CE(type_ground_army *a1, type_army_bonus *a2, type_army_bonus *a3)
 {
-  int16_t v5; // bx
-  int v6; // eax
-  int v7; // eax
-  int v8; // ebx
-  uint8_t v9; // al
-  int result; // eax
-  int16_t v11; // [esp+0h] [ebp-Ch]
-  int16_t v12; // [esp+4h] [ebp-8h]
-  int16_t v13; // [esp+8h] [ebp-4h]
+  int16_t equipment; // [esp+0h] [ebp-Ch]
+  int16_t morale; // [esp+8h] [ebp-4h]
+  int i; // [esp+4h] [ebp-8h]
 
-  v11 = a2[10] + a2[8] + *a2 + a2[6];
-  v12 = 4;
-  v13 = a2[14] + (char)a2[13] + (char)a2[11] + (char)a2[15] + *((_WORD *)a2 + 8);
-  do
+  equipment = a2->rifleBonus + a2->shieldBonus + a2->harnessBonus + a2->armorBonus;
+  morale = a2->subterraneanBonus + a2->gravityBonus + a2->raceBonus + a2->difficultyBonus + a2->leaderBonus;
+  for ( i = 3; i >= 0; --i )
   {
-    if ( --v12 == 3 )
-    {
-      if ( !a3 )
-      {
-        *(_WORD *)(a1 + 8) = 0;
-        goto LABEL_8;
-      }
-      v5 = a3[10] + a3[8] + *a3 + a3[6];
-      v6 = 3;
-    }
+    if ( i != 3 )
+      a1->strength[i] = equipment;
+    else if ( a3 )   /* the last kind has the equipment of the enemy */
+      a1->strength[i] = a3->rifleBonus + a3->shieldBonus + a3->harnessBonus + a3->armorBonus;
     else
-    {
-      v6 = v12;
-      v5 = v11;
-    }
-    *(_WORD *)(a1 + 2 * v6 + 2) = v5;
-LABEL_8:
-    v7 = a1 + 2 * v12;
-    *(_WORD *)(v7 + 2) += v13;
-    v8 = a1 + v12;
-    *(_BYTE *)(v8 + 18) = a2[12] + 1;
-    switch ( v12 )
+      a1->strength[i] = 0;
+    a1->strength[i] += morale;
+    a1->hits[i] = a2->raceHits + 1;
+    switch ( i )
     {
       case 0:
-        *(_WORD *)(v7 + 2) += 10;
-        ++*(_BYTE *)(v8 + 18);
-        *(_WORD *)(v7 + 2) += a2[1];
-        v9 = a2[2];
-        goto LABEL_10;
+        a1->strength[i] += 10 + a2->battleoidBonus;
+        a1->hits[i] += 1 + a2->battleoidHits;
+        break;
       case 1:
-        *(_WORD *)(v7 + 2) += a2[3];
-        v9 = a2[4];
-LABEL_10:
-        *(_BYTE *)(v8 + 18) += v9;
+        a1->strength[i] += a2->poweredArmorBonus;
+        a1->hits[i] += a2->poweredArmorHits;
         break;
       case 2:
-        *(_WORD *)(v7 + 2) -= 10;
+        a1->strength[i] -= 10;
         break;
       case 3:
-        *(_WORD *)(v7 + 2) -= 20;
-        break;
-      default:
+        a1->strength[i] -= 20;
         break;
     }
   }
-  while ( v12 > 0 );
-  *(_BYTE *)(a1 + 22) = 0;
-  *(_BYTE *)(a1 + 24) = -1;
-  *(_BYTE *)(a1 + 25) = -1;
-  while ( 1 )
-  {
-    result = *(uint8_t *)(a1 + 22);
-    if ( *(_WORD *)(a1 + 2 * result + 10) || *(_BYTE *)(a1 + 22) >= 4u )
-      break;
-    ++*(_BYTE *)(a1 + 22);
-  }
-  *(_BYTE *)(a1 + 23) = 0;
-  return result;
+  a1->unit = 0;
+  a1->hitUnit = -1;
+  a1->lostUnit = -1;
+  while ( a1->unit < 4u && !a1->troops[a1->unit] )
+    ++a1->unit;
+  a1->damage = 0;
 }
 
 
 //----- (000EC4FE) --------------------------------------------------------
-char sub_EC4FE(uint8_t *a1, uint8_t *a2)
+/* the side that lost the round takes a hit */
+static void ArmyTakesHit(type_ground_army *a1)
 {
-  uint8_t *v3; // ecx
+  if ( ++a1->damage != a1->hits[a1->unit] )
+  {
+    a1->hitUnit = a1->unit;
+    return;
+  }
+  a1->lostUnit = a1->unit;
+  a1->damage = 0;
+  --a1->troops[a1->unit];
+  while ( a1->unit < 4u && !a1->troops[a1->unit] )
+    ++a1->unit;
+}
+
+void sub_EC4FE(type_ground_army *a1, type_ground_army *a2)
+{
   int16_t v4; // si
-  uint8_t *v5; // ecx
-  int v6 = 0; // eax
-  uint8_t v7; // al
-  uint8_t v8; // al
   int16_t v10; // [esp+0h] [ebp-4h]
 
-  v3 = &a1[2 * a1[22]];
-  v4 = Random_1247A0(0x64u) + *((_WORD *)v3 + 1);
-  v5 = &a2[2 * a2[22]];
-  LOWORD(v6) = Random_1247A0(0x64u);
-  LOWORD(v5) = *((_WORD *)v5 + 1);
-  a1[24] = -1;
-  a1[25] = -1;
-  v10 = v6 + (_WORD)v5;
-  if ( v4 <= (int16_t)(v6 + (_WORD)v5) )
-  {
-    if ( ++a1[23] == a1[a1[22] + 18] )
-    {
-      v7 = a1[22];
-      a1[25] = v7;
-      --*(_WORD *)&a1[2 * v7 + 10];
-      v6 = a1[22];
-      a1[23] = 0;
-      if ( !*(_WORD *)&a1[2 * v6 + 10] )
-      {
-        while ( 1 )
-        {
-          v6 = a1[22];
-          if ( *(_WORD *)&a1[2 * v6 + 10] || a1[22] >= 4u )
-            break;
-          ++a1[22];
-        }
-        a1[23] = 0;
-      }
-    }
-    else
-    {
-      LOBYTE(v6) = a1[22];
-      a1[24] = v6;
-    }
-  }
-  a2[24] = -1;
-  a2[25] = -1;
+  v4 = Random_1247A0(0x64u) + a1->strength[a1->unit];
+  v10 = Random_1247A0(0x64u) + a2->strength[a2->unit];
+  a1->hitUnit = -1;
+  a1->lostUnit = -1;
+  if ( v4 <= v10 )
+    ArmyTakesHit(a1);
+  a2->hitUnit = -1;
+  a2->lostUnit = -1;
   if ( v4 >= v10 )
-  {
-    if ( ++a2[23] == a2[a2[22] + 18] )
-    {
-      v8 = a2[22];
-      a2[25] = v8;
-      --*(_WORD *)&a2[2 * v8 + 10];
-      v6 = a2[22];
-      a2[23] = 0;
-      if ( !*(_WORD *)&a2[2 * v6 + 10] )
-      {
-        while ( 1 )
-        {
-          v6 = a2[22];
-          if ( *(_WORD *)&a2[2 * v6 + 10] || a2[22] >= 4u )
-            break;
-          ++a2[22];
-        }
-        a2[23] = 0;
-      }
-    }
-    else
-    {
-      LOBYTE(v6) = a2[22];
-      a2[24] = v6;
-    }
-  }
-  return v6;
+    ArmyTakesHit(a2);
 }
 
 
 //----- (000EC601) --------------------------------------------------------
-void sub_EC601(uint8_t *a1, uint8_t *a2)
+void sub_EC601(type_ground_army *a1, type_ground_army *a2)
 {
-  while ( a1[22] < 4u && a2[22] < 4u )
+  while ( a1->unit < 4u && a2->unit < 4u )
     sub_EC4FE(a1, a2);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xEC5FE je epilog funkce */
 }
 
 
@@ -775,98 +693,85 @@ int sub_EC61E(int a1)
 
 
 //----- (000EC65A) --------------------------------------------------------
-int sub_EC65A( int a1, int a2, char *a3, int16_t *a4, int a5)
+void sub_EC65A( int a1, int a2, char *a3, type_ground_army *a4, type_ground_army *a5)
 {
-  int16_t v5; // ax
-  int16_t v6; // ax
-  int v7; // eax
+  type_colony *colony = (type_colony *)a3;
 
-  memset(a4, 0, 55);
-  *a4 = a1;
-  a4[17] = *a3;
-  v5 = (int)((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361;
-  *((_DWORD *)a4 + 7) = 0;
-  a4[13] = v5;
-  a4[8] = a2;
-  a4[16] = 0;
-  memset(a5, 0, 55);
-  *(_WORD *)a5 = *a3;
-  *(_WORD *)(a5 + 34) = *a4;
-  v6 = (int)((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361;
-  *(_DWORD *)(a5 + 28) = 0;
-  *(_WORD *)(a5 + 32) = 0;
-  *(_WORD *)(a5 + 26) = v6;
-  *(_WORD *)(a5 + 10) = *((_WORD *)a3 + 153);
-  *(_WORD *)(a5 + 12) = *((_WORD *)a3 + 152);
-  *(_WORD *)(a5 + 14) = sub_EC61E((int)a3);
-  sub_EC15C(*a4, (_BYTE *)a4 + 36, 0);
-  v7 = a4[17];
-  a4[26] = 0;
-  sub_EC15C(v7, (_BYTE *)(a5 + 36), 1);
-  sub_EC2AF(a3, a5 + 36);
-  sub_EC3CE((int)a4, (uint8_t *)a4 + 36, (uint8_t *)(a5 + 36));
-  return sub_EC3CE(a5, (uint8_t *)(a5 + 36), (uint8_t *)a4 + 36);
+  memset(a4, 0, sizeof(*a4));
+  a4->owner = a1;
+  a4->enemy = colony->owner;
+  a4->colony = colony - colonies_192B18;
+  a4->troops[3] = a2;
+  memset(a5, 0, sizeof(*a5));
+  a5->owner = colony->owner;
+  a5->enemy = a4->owner;
+  a5->colony = colony - colonies_192B18;
+  a5->troops[0] = colony->tanks;
+  a5->troops[1] = colony->soldiers;
+  a5->troops[2] = sub_EC61E((int)a3);
+  sub_EC15C(a4->owner, &a4->bonus, 0);
+  a4->bonus.leaderBonus = 0;
+  sub_EC15C(a4->enemy, &a5->bonus, 1);
+  sub_EC2AF(a3, &a5->bonus);
+  sub_EC3CE(a4, &a4->bonus, &a5->bonus);
+  sub_EC3CE(a5, &a5->bonus, &a4->bonus);
 }
 
 
 //----- (000EC767) --------------------------------------------------------
-int sub_EC767( int a1, int a2, int a3, int a4, int a5, int a6, int16_t *a7, int a8)
+void sub_EC767( int a1, int a2, int a3, int a4, int a5, int a6, type_ground_army *a7, type_ground_army *a8)
 {
-  memset(a7, 0, 55);
-  a7[13] = -1;
-  *((_DWORD *)a7 + 7) = 0;
-  a7[16] = 0;
-  *a7 = a1;
-  a7[6] = a2;
-  a7[17] = a4;
-  memset(a8, 0, 55);
-  *(_WORD *)(a8 + 26) = -1;
-  *(_DWORD *)(a8 + 28) = 0;
-  *(_WORD *)(a8 + 32) = 0;
-  *(_WORD *)a8 = a4;
-  *(_WORD *)(a8 + 34) = a1;
-  *(_WORD *)(a8 + 12) = a5;
-  sub_EC15C(*a7, (_BYTE *)a7 + 36, 0);
-  a7[26] = a3;
-  sub_EC15C(a7[17], (_BYTE *)(a8 + 36), 0);
-  *(_WORD *)(a8 + 52) = a6;
-  sub_EC3CE((int)a7, (uint8_t *)a7 + 36, (uint8_t *)(a8 + 36));
-  return sub_EC3CE(a8, (uint8_t *)(a8 + 36), (uint8_t *)a7 + 36);
+  memset(a7, 0, sizeof(*a7));
+  a7->colony = -1;
+  a7->owner = a1;
+  a7->troops[1] = a2;
+  a7->enemy = a4;
+  memset(a8, 0, sizeof(*a8));
+  a8->colony = -1;
+  a8->owner = a4;
+  a8->enemy = a1;
+  a8->troops[1] = a5;
+  sub_EC15C(a7->owner, &a7->bonus, 0);
+  a7->bonus.leaderBonus = a3;
+  sub_EC15C(a7->enemy, &a8->bonus, 0);
+  a8->bonus.leaderBonus = a6;
+  sub_EC3CE(a7, &a7->bonus, &a8->bonus);
+  sub_EC3CE(a8, &a8->bonus, &a7->bonus);
 }
 
 
 //----- (000EC831) --------------------------------------------------------
-void sub_EC831(int16_t *a1, int a2, char *a3, int16_t *a4, int a5)
+void sub_EC831(int16_t *a1, int a2, char *a3, type_ground_army *a4, type_ground_army *a5)
 {
+  type_colony *colony = (type_colony *)a3;
   int16_t v5; // ax
 
-  memset(a4, 0, 55);
-  *a4 = ships_197F9C[*a1].owner;
-  a4[17] = *a3;
-  a4[13] = (int)((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361;
-  *((_DWORD *)a4 + 7) = a1;
-  v5 = a2;
-  a4[16] = a2;
-  while ( v5 > 0 )
+  memset(a4, 0, sizeof(*a4));
+  a4->owner = ships_197F9C[*a1].owner;
+  a4->enemy = colony->owner;
+  a4->colony = colony - colonies_192B18;
+  a4->ships = (uint32_t)(uintptr_t)a1;
+  a4->shipCount = a2;
+  for ( v5 = a2; v5 > 0; )
   {
     if ( ships_197F9C[a1[--v5]].design.type == 2 )
-      a4[6] += 4;
+      a4->troops[1] += 4;
   }
-  memset(a5, 0, 55);
-  *(_WORD *)a5 = *a3;
-  *(_WORD *)(a5 + 34) = *a4;
-  *(_WORD *)(a5 + 26) = (int)((uint8_t*)a3 - (uint8_t*)colonies_192B18) / 361;
-  *(_DWORD *)(a5 + 28) = a1;
-  *(_WORD *)(a5 + 32) = a2;
-  *(_WORD *)(a5 + 10) = *((_WORD *)a3 + 153);
-  *(_WORD *)(a5 + 12) = *((_WORD *)a3 + 152);
-  *(_WORD *)(a5 + 14) = sub_EC61E((int)a3);
-  sub_EC15C(*a4, (_BYTE *)a4 + 36, 0);
-  sub_EC2FD((int)a1, a2, (int)(a4 + 18));
-  sub_EC15C(a4[17], (_BYTE *)(a5 + 36), 1);
-  sub_EC2AF(a3, a5 + 36);
-  sub_EC3CE((int)a4, (uint8_t *)a4 + 36, (uint8_t *)(a5 + 36));
-  sub_EC3CE(a5, (uint8_t *)(a5 + 36), (uint8_t *)a4 + 36);   /* wave 184: EC977 jmp EC75A */
+  memset(a5, 0, sizeof(*a5));
+  a5->owner = colony->owner;
+  a5->enemy = a4->owner;
+  a5->colony = colony - colonies_192B18;
+  a5->ships = (uint32_t)(uintptr_t)a1;
+  a5->shipCount = a2;
+  a5->troops[0] = colony->tanks;
+  a5->troops[1] = colony->soldiers;
+  a5->troops[2] = sub_EC61E((int)a3);
+  sub_EC15C(a4->owner, &a4->bonus, 0);
+  sub_EC2FD((int)a1, a2, &a4->bonus);
+  sub_EC15C(a4->enemy, &a5->bonus, 1);
+  sub_EC2AF(a3, &a5->bonus);
+  sub_EC3CE(a4, &a4->bonus, &a5->bonus);
+  sub_EC3CE(a5, &a5->bonus, &a4->bonus);
 }
 
 
@@ -1149,43 +1054,27 @@ LABEL_15:
 
 
 //----- (000ECE05) --------------------------------------------------------
-void sub_ECE05(
-        int a1,
-        int a2,
-        int a3, int a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8, int a9,
-        int a10,
-        int a11,
-        int a12,
-        int a13,
-        int a14)
+void sub_ECE05(type_ground_army *a1)
 {
   int v14; // esi
   type_colony *v15; // ebx
   int16_t *v16; // ecx
-  int16_t v17; // ax
-  int v18; // [esp+0h] [ebp-4h]
+  int16_t v18; // [esp+0h] [ebp-4h]
   int16_t v19; // [esp+2Ch] [ebp+28h]
 
-  a14 = (int16_t)a14;   /* wave 185: the stack word arg_20 is read as a word */
-  v14 = a9;
-  v19 = a4 - 1;
-  v15 = &colonies_192B18[SHIWORD(a7)];
-  v16 = (int16_t *)(a8 + 2 * a9);
-  v17 = sub_ED59D((char *)v15);
+  v14 = a1->shipCount;
+  v19 = a1->troops[1] - 1;
+  v15 = &colonies_192B18[a1->colony];
+  v16 = (int16_t *)(uintptr_t)a1->ships;
+  v18 = sub_ED59D((char *)v15);
   v15->soldiers = 1;
-  v18 = v17;
   while ( v14 > 0 )
   {
-    --v16;
     --v14;
-    if ( ships_197F9C[*v16].design.type == 2 )
+    if ( ships_197F9C[v16[v14]].design.type == 2 )
     {
       if ( v19 < 4 )
-        DestroyShip_A163A(129 * *v16 / 129, 129);
+        DestroyShip_A163A(v16[v14], 129);
       else
         v19 -= 4;
     }
@@ -1198,30 +1087,17 @@ void sub_ECE05(
 
 
 //----- (000ECECA) --------------------------------------------------------
-void sub_ECECA(
-        int a1,
-        int a2,
-        int a3,
-        int a4, int a5,
-        int a6,
-        int a7,
-        int a8,
-        int a9,
-        int a10,
-        int a11,
-        int a12,
-        int a13,
-        int a14)
+void sub_ECECA(type_ground_army *a1)
 {
   type_colony *v14; // edx
   int v15; // ebx
 
-  v14 = &colonies_192B18[SHIWORD(a7)];
+  v14 = &colonies_192B18[a1->colony];
   v15 = (int16_t)sub_ED59D((char *)v14);
-  if ( a5 >= 4 )
+  if ( a1->troops[3] >= 4 )
     v14->soldiers = 4;
   else
-    v14->soldiers = a5;
+    v14->soldiers = a1->troops[3];
   if ( v15 <= v14->soldiers )
     v14->soldiers = v15;
   UpdateStarSummary_E5296(&stars_19306C[planets_1930D4[v14->planet].star]);
@@ -1382,10 +1258,9 @@ void sub_ED260(int a1)
   char *v3; // eax
   int v4; // edx
   int v5; // edx
-  _BYTE v6[56]; // [esp-38h] [ebp-52h] BYREF
   char *v7; // [esp+0h] [ebp-1Ah]
-  int16_t v8[28]; // [esp+4h] [ebp-16h] BYREF
-  uint8_t v9[56]; // [esp+3Ch] [ebp+22h] BYREF
+  type_ground_army attacker; // [esp+4h] [ebp-16h] BYREF
+  type_ground_army defender; // [esp+3Ch] [ebp+22h] BYREF
   /* wave 182: v10..v14 are one 18-byte record in the frame (ebp+5Ah) */
   _BYTE blkED260_v10[18];
 #define v10 (*(int *)(blkED260_v10 + 0))
@@ -1431,37 +1306,21 @@ void sub_ED260(int a1)
       if ( (int)Random_1247A0(0x3E8u) <= v5 )
       {
         v17 = Random_1247A0(v2);
-        sub_EC65A(v18, v17, v7, v8, (int)v9);
+        sub_EC65A(v18, v17, v7, &attacker, &defender);
         v10 = v11 = v12 = v13 = v14 = 0;   /* wave 184: was memset(&v10, 0, 18) - the 18-byte message is 5 separate locals here */
         LOBYTE(v10) = 0;
         BYTE2(v10) = v7[2];
         LOBYTE(v11) = v18;
         HIBYTE(v10) = 9;
         BYTE1(v11) = v17;
-        while ( LOBYTE(v8[11]) < 4u && v9[22] < 4u )
-          sub_EC4FE((uint8_t *)v8, v9);
-        BYTE2(v11) = v17 - LOBYTE(v8[8]);
+        sub_EC601(&attacker, &defender);
+        BYTE2(v11) = v17 - LOBYTE(attacker.troops[3]);
         AddTurnMessage_EF629(v10, v11, v12, v13, v14, *v7);
         AddTurnMessage_EF629(v10, v11, v12, v13, v14, v18);
-        if ( LOBYTE(v8[11]) < 4u )
+        if ( attacker.unit < 4u )
         {
-          sub_ECF41(v7, v8[0], 0, (int)&v6[50]);
-          qmemcpy(v6, v8, 0x37u);
-          sub_ECECA(
-            *(int *)v6,
-            *(int *)&v6[4],
-            *(int *)&v6[8],
-            *(int *)&v6[12],
-            *(int16_t *)&v6[16],
-            *(int *)&v6[20],
-            *(int *)&v6[24],
-            *(int *)&v6[28],
-            *(int *)&v6[32],
-            *(int *)&v6[36],
-            *(int *)&v6[40],
-            *(int *)&v6[44],
-            *(int *)&v6[48],
-            *(int *)&v6[52]);
+          sub_ECF41(v7, attacker.owner, 0, 0);
+          sub_ECECA(&attacker);
           *(_WORD *)(v7 + 291) = -41;
         }
       }
@@ -1501,43 +1360,28 @@ unsigned int sub_ED44A()
    a4 = ecx output (two 37h-byte combatant records + state). */
 int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
 {
-  uint8_t v_A[56];   // [ebp+46h] combatant A (word +0, byte +16h)
-  uint8_t v_B[56];   // [ebp+0Eh] combatant B (dword +0Ah, byte +16h)
+  type_ground_army attacker; // [ebp+46h]
+  type_ground_army defender; // [ebp+0Eh]
   char *v_rec;       // [ebp+7Eh]
   int16_t v_bx;
   int v_idx;
 
   v_rec = (char *)&colonies_192B18[(int16_t)a3];
-  sub_EC831(a1, (int16_t)a2, v_rec, (int16_t *)v_A, (int)(intptr_t)v_B);   /* ED4C5 */
-  memcpy(a4, v_A, 55);
-  memcpy(a4 + 55, v_B, 55);
+  sub_EC831(a1, (int16_t)a2, v_rec, &attacker, &defender);   /* ED4C5 */
+  ((type_ground_army *)a4)[0] = attacker;
+  ((type_ground_army *)a4)[1] = defender;
   *(int16_t *)(a4 + 538) = 0;   /* ED4EC */
   *(int *)(a4 + 110) = GetRandomSeed_12484C();
-  while ( v_A[22] < 4u && v_B[22] < 4u )   /* ED4FB */
-    sub_EC4FE(v_A, v_B);
-  if ( v_A[22] < 4u )   /* ED512 */
+  sub_EC601(&attacker, &defender);   /* ED4FB */
+  if ( attacker.unit < 4u )   /* ED512 */
   {
-    sub_ECF41(v_rec, *(int16_t *)v_A, (int)(intptr_t)a4, 55);
-    sub_ECE05(   /* ED52C: A passed by value (38h bytes) */
-      *(int *)v_A,
-      *(int *)&v_A[4],
-      *(int *)&v_A[8],
-      *(int16_t *)&v_A[12],
-      *(int *)&v_A[16],
-      *(int *)&v_A[20],
-      *(int *)&v_A[24],
-      *(int *)&v_A[28],
-      *(int16_t *)&v_A[32],
-      *(int *)&v_A[36],
-      *(int *)&v_A[40],
-      *(int *)&v_A[44],
-      *(int *)&v_A[48],
-      *(int *)&v_A[52]);
+    sub_ECF41(v_rec, attacker.owner, (int)(intptr_t)a4, 55);
+    sub_ECE05(&attacker);
   }
   else
   {
-    colonies_192B18[(int16_t)a3].tanks = *(int16_t *)&v_B[10];   /* ED53D */
-    colonies_192B18[(int16_t)a3].soldiers = *(int16_t *)&v_B[12];
+    colonies_192B18[(int16_t)a3].tanks = defender.troops[0];   /* ED53D */
+    colonies_192B18[(int16_t)a3].soldiers = defender.troops[1];
     for ( v_bx = (int16_t)a2; v_bx > 0; )
     {
       v_idx = a1[--v_bx];
@@ -1635,31 +1479,26 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
 
 
 //----- (000ED713) --------------------------------------------------------
-int sub_ED713(type_colony *a1, int a2)
+void sub_ED713(type_colony *a1, type_ground_army *a2)
 {
-  int16_t v3; // ax
-
-  memset(a2, 0, 55);
-  *(_WORD *)a2 = a1->owner;
-  v3 = (int)(a1 - colonies_192B18);
-  *(_WORD *)(a2 + 34) = -1;
-  *(_DWORD *)(a2 + 28) = 0;
-  *(_WORD *)(a2 + 32) = 0;
-  *(_WORD *)(a2 + 26) = v3;
-  *(_WORD *)(a2 + 10) = (uint16_t)a1->tanks;
-  *(_WORD *)(a2 + 12) = (uint16_t)a1->soldiers;
-  *(_WORD *)(a2 + 14) = sub_EC61E((int)((char *)a1));
+  memset(a2, 0, sizeof(*a2));
+  a2->owner = a1->owner;
+  a2->enemy = -1;
+  a2->colony = a1 - colonies_192B18;
+  a2->troops[0] = a1->tanks;
+  a2->troops[1] = a1->soldiers;
+  a2->troops[2] = sub_EC61E((int)((char *)a1));
   if ( g_orion150 )   /* 1.50 ED77D..ED790: sub_EC15C before sub_EC2AF */
   {
-    sub_EC15C(a1->owner, (_BYTE *)(a2 + 36), 1);
-    sub_EC2AF(((char *)a1), a2 + 36);
+    sub_EC15C(a1->owner, &a2->bonus, 1);
+    sub_EC2AF(((char *)a1), &a2->bonus);
   }
   else
   {
-  sub_EC2AF(((char *)a1), a2 + 36);
-  sub_EC15C(a1->owner, (_BYTE *)(a2 + 36), 1);
+    sub_EC2AF(((char *)a1), &a2->bonus);
+    sub_EC15C(a1->owner, &a2->bonus, 1);
   }
-  return sub_EC3CE(a2, (uint8_t *)(a2 + 36), 0);
+  sub_EC3CE(a2, &a2->bonus, 0);
 }
 
 

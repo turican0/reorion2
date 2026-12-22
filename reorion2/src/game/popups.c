@@ -3564,7 +3564,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
         {
           if ( !(word_1828CC % 10) || v30 )
           {
-            sub_EC4FE((uint8_t *)(intptr_t)(uint32_t)dword_1A11AC->unknown31, (uint8_t *)(intptr_t)(uint32_t)dword_1A11AC->unknown35);
+            sub_EC4FE((type_ground_army *)(uintptr_t)dword_1A11AC->unknown31, (type_ground_army *)(uintptr_t)dword_1A11AC->unknown35);
             v18 = dword_1A11AC->unknown11;
             v16 = (uint16_t)dword_1A11AC->unknown43;
             v15 = *(_WORD *)dword_1A11AC;

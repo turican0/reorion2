@@ -2568,8 +2568,8 @@ int sub_2C129_131( int a1, int a2)
   int v21;
   int myScore;
   int enemyScore;
-  _BYTE v23[56]; // [esp+0h] [ebp-2Ah] BYREF - the 55-byte record sub_EC767 fills (a7); v24 = its dword 1
-  _BYTE v25[56]; // [esp+38h] [ebp+Eh] BYREF - the other record (a8); v26 = its dword 1
+  type_ground_army attacker; // [esp+0h] [ebp-2Ah] BYREF
+  type_ground_army defender; // [esp+38h] [ebp+Eh] BYREF
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
@@ -2606,14 +2606,14 @@ int sub_2C129_131( int a1, int a2)
   if ( owner == 8 )
     return 1;
   /* compare the strength of both sides */
-  sub_EC767(owner, 1, 0, enemy, 1, 0, (int16_t *)v23, (int)v25);
+  sub_EC767(owner, 1, 0, enemy, 1, 0, &attacker, &defender);
   v15 = sub_35FDA(owner);
   v17 = (uint16_t)sub_35CAD(a1);
-  myScore = v15 + v17 + *(int *)&v23[4];
+  myScore = v15 + v17 + attacker.strength[1];
   v18 = sub_35FDA(enemy);
   v20 = sub_360AA(enemy);
   v21 = 20 * CombatUnitHasWorkingSystem_4B0D3(a2, 29) + v20 + v18;
-  enemyScore = (int16_t)(*(int *)&v25[4] + v21 + sub_35CAD(a2));
+  enemyScore = (int16_t)(defender.strength[1] + v21 + sub_35CAD(a2));
   result = 0;
   if ( (int16_t)myScore > enemyScore - 20 )
   {

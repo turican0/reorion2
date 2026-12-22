@@ -1378,14 +1378,14 @@ type_rec_1AD39C* dword_1AD39C;   /* was an int dseg slot */
 type_rec_1AA3B0* dword_1AA3B0;   /* was an int dseg slot */
 type_rec_19D224* dword_19D224;   /* was an int dseg slot */
 type_rec_19DEB8* dword_19DEB8;   /* was an int dseg slot */
-type_rec_19F378* dword_19F378;   /* was an int dseg slot */
+type_ground_army* dword_19F378;   /* was an int dseg slot */
 type_rec_19DEB4* dword_19DEB4;   /* was an int dseg slot */
 type_rec_19B710* dword_19B710;   /* was an int dseg slot */
 type_rec_19C090* dword_19C090;   /* was an int dseg slot */
 type_flic_header* curFlic_1BC2A8;   /* was an int dseg slot */
 type_rec_18AC04* dword_18AC04;   /* was an int dseg slot */
 type_rec_1845F0* dword_1845F0;   /* was an int dseg slot */
-type_rec_19F37C* dword_19F37C;   /* was an int dseg slot */
+type_ground_army* dword_19F37C;   /* was an int dseg slot */
 type_rec_19B888* dword_19B888;   /* was an int dseg slot */
 type_rec_193184* dword_193184;   /* was an int dseg slot */
 type_rec_192694* dword_192694;   /* was an int dseg slot */

@@ -2066,7 +2066,7 @@ void sub_E85F7(int a1)
   if ( *(_WORD *)(a1 + 100) )
   {
     v2 = GetRandomSeed_12484C();
-    ShowColonyAttacked_B7491(a1 + 88, a1 + 143, *(_DWORD *)(a1 + 198), (uint16_t)planets_1930D4[*(int16_t *)(a1 + 4)].colony);
+    ShowColonyAttacked_B7491((type_ground_army *)(a1 + 88), (type_ground_army *)(a1 + 143), *(_DWORD *)(a1 + 198), (uint16_t)planets_1930D4[*(int16_t *)(a1 + 4)].colony);
     sub_F3E42(1);
     SetRandomSeed_124820(v2);
   }
@@ -2274,7 +2274,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
   sub_4267B((int)(intptr_t)v28);
   v10 = *(int16_t *)(v28 + 3) + *(int16_t *)(v28 + 6);
   v11 = sub_E86A0((int)(intptr_t)a1, (int16_t)a2);
-  sub_EC831(a1, (int16_t)a2, v5, (int16_t *)(a4 + 0x58), (int)(intptr_t)(a4 + 0x8F));
+  sub_EC831(a1, (int16_t)a2, v5, (type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F));
   v15 = GetRandomSeed_12484C();
   v12 = sub_CA6A6((_BYTE *)(a4 + 0x58), (_BYTE *)(a4 + 0x8F), (int *)(intptr_t)v15, (int16_t)a3, v10, (uint8_t)v11);
   v13 = 0;
@@ -2308,7 +2308,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         a4[15] = (char)v6;
         a4[16] = (char)a3;
         sub_4267B((int)(intptr_t)(a4 + 15));
-        sub_EC831(a1, (int16_t)a2, v5, (int16_t *)(a4 + 0x58), (int)(intptr_t)(a4 + 0x8F));
+        sub_EC831(a1, (int16_t)a2, v5, (type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F));
         v12 = sub_CAB21((int)(intptr_t)(a4 + 15), (_BYTE *)(a4 + 0x58), (_BYTE *)(a4 + 0x8F), (int *)(intptr_t)v15,
                         (int16_t)a3, v10, (uint8_t)v11);
         AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(int16_t *)(a4 + 27));
@@ -2329,7 +2329,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         sub_ED48B(a1, (int16_t)a2, (int16_t)a3, a4 + 0x58);   /* wave 184: E8C50 eax = ships, edx = count, ebx = colony */
         v15 = GetRandomSeed_12484C();
         sub_C5C7F(1);
-        ShowColonyAttacked_B7491((int)(intptr_t)(a4 + 0x58), (int)(intptr_t)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
+        ShowColonyAttacked_B7491((type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
         sub_C5C7F(0);
         SetRandomSeed_124820(v15);
         if ( *(int16_t *)(a4 + 0x272) )
@@ -2492,7 +2492,7 @@ LABEL_91B8:
   {
     v15 = GetRandomSeed_12484C();
     sub_C5C7F(1);
-    ShowColonyAttacked_B7491((int)(intptr_t)(a4 + 0x58), (int)(intptr_t)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
+    ShowColonyAttacked_B7491((type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
     sub_C5C7F(0);
     SetRandomSeed_124820(v15);
   }

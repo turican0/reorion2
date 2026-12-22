@@ -1023,16 +1023,6 @@ typedef struct {
     uint8_t unknown665[3591];        // +665
 } type_rec_19B888;                   // 4256 B
 
-/* dword_19F37C; layout from the access widths */
-typedef struct {
-    int16_t unknown0;                // +0
-    uint8_t unknown2[20];            // +2
-    uint8_t unknown22;               // +22
-    uint8_t unknown23[1];            // +23
-    uint8_t unknown24;               // +24
-    uint8_t unknown25;               // +25
-} type_rec_19F37C;                   // 26 B
-
 /* dword_1845F0; layout from the access widths */
 typedef struct {
     uint8_t unknown0[4];             // +0
@@ -1102,16 +1092,45 @@ typedef struct {
     uint8_t unknown66;               // +66
 } type_rec_19DEB4;                   // 67 B
 
-/* dword_19F378; layout from the access widths */
+/* what the owner of an army adds to its strength (sub_EC15C) */
 typedef struct {
-    int16_t unknown0;                // +0
-    uint8_t unknown2[8];             // +2
-    int16_t unknown10[6];            // +10
-    uint8_t unknown22;               // +22
-    uint8_t unknown23[1];            // +23
-    uint8_t unknown24;               // +24
-    uint8_t unknown25;               // +25
-} type_rec_19F378;                   // 26 B
+    uint8_t harnessBonus;            // +0
+    uint8_t battleoidBonus;          // +1
+    uint8_t battleoidHits;           // +2
+    uint8_t poweredArmorBonus;       // +3
+    uint8_t poweredArmorHits;        // +4
+    uint8_t armorTech;               // +5
+    uint8_t armorBonus;              // +6
+    uint8_t shieldTech;              // +7
+    uint8_t shieldBonus;             // +8
+    uint8_t rifleTech;               // +9
+    uint8_t rifleBonus;              // +10
+    int8_t raceBonus;                // +11
+    uint8_t raceHits;                // +12
+    int8_t gravityBonus;             // +13
+    uint8_t subterraneanBonus;       // +14
+    int8_t difficultyBonus;          // +15
+    int16_t leaderBonus;             // +16
+    int8_t leader;                   // +18
+} type_army_bonus;                   // 19 B
+
+/* one side of a ground battle (attacker dword_19F378, defender dword_19F37C); troop kinds:
+   0 = tanks, 1 = soldiers, 2 = militia, 3 = the last stand */
+typedef struct {
+    int16_t owner;                   // +0
+    int16_t strength[4];             // +2
+    int16_t troops[4];               // +10
+    uint8_t hits[4];                 // +18  hits to kill one unit
+    uint8_t unit;                    // +22  kind that fights now, 4 = none left
+    uint8_t damage;                  // +23  hits taken by the fighting unit
+    uint8_t hitUnit;                 // +24  result of the last round, 255 = none
+    uint8_t lostUnit;                // +25
+    int16_t colony;                  // +26
+    uint32_t ships;                  // +28  address of the ship list
+    int16_t shipCount;               // +32
+    int16_t enemy;                   // +34
+    type_army_bonus bonus;           // +36
+} type_ground_army;                  // 55 B
 
 /* dword_19DEB8; layout from the access widths */
 typedef struct {
@@ -1391,14 +1410,13 @@ typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1
 typedef char type_rec_192694_size_check[(sizeof(type_rec_192694) == 6) ? 1 : -1];
 typedef char type_rec_193184_size_check[(sizeof(type_rec_193184) == 14) ? 1 : -1];
 typedef char type_rec_19B888_size_check[(sizeof(type_rec_19B888) == 4256) ? 1 : -1];
-typedef char type_rec_19F37C_size_check[(sizeof(type_rec_19F37C) == 26) ? 1 : -1];
 typedef char type_rec_1845F0_size_check[(sizeof(type_rec_1845F0) == 900) ? 1 : -1];
 typedef char type_rec_18AC04_size_check[(sizeof(type_rec_18AC04) == 29714) ? 1 : -1];
 typedef char type_flic_header_size_check[(sizeof(type_flic_header) == 18) ? 1 : -1];
 typedef char type_rec_19C090_size_check[(sizeof(type_rec_19C090) == 14) ? 1 : -1];
 typedef char type_rec_19B710_size_check[(sizeof(type_rec_19B710) == 45) ? 1 : -1];
 typedef char type_rec_19DEB4_size_check[(sizeof(type_rec_19DEB4) == 67) ? 1 : -1];
-typedef char type_rec_19F378_size_check[(sizeof(type_rec_19F378) == 26) ? 1 : -1];
+typedef char type_ground_army_size_check[(sizeof(type_ground_army) == 55) ? 1 : -1];
 typedef char type_rec_19DEB8_size_check[(sizeof(type_rec_19DEB8) == 15) ? 1 : -1];
 typedef char type_rec_19D224_size_check[(sizeof(type_rec_19D224) == 12) ? 1 : -1];
 typedef char type_rec_1AA3B0_item_size_check[(sizeof(type_rec_1AA3B0_item) == 11) ? 1 : -1];
@@ -1413,3 +1431,19 @@ typedef char type_text_line_size_check[(sizeof(type_text_line) == 39) ? 1 : -1];
 typedef char type_text_save_size_check[(sizeof(type_text_save) == 35) ? 1 : -1];
 typedef char type_text_fmt_size_check[(sizeof(type_text_fmt) == 91) ? 1 : -1];
 typedef char type_text_frame_size_check[(sizeof(type_text_frame) == 1367) ? 1 : -1];
+/* soldier of the ground battle; 25 B in the original, native here (holds a pointer) */
+typedef struct type_ground_soldier {
+    int16_t x;               // +0
+    int16_t y;               // +2
+    uint8_t state;           // +5  0 = free, 1 = dying, 4 = walking
+    uint8_t type;            // +6  0..3, 255 = none
+    uint8_t side;            // +7  0 / 1
+    int8_t frame;            // +8  animation frame
+    int8_t shotFrame;        // +9
+    int16_t stepY;           // +10 vertical direction of the walk
+    uint8_t targeted;        // +12
+    struct type_ground_soldier *target; // +13
+    int32_t shotSound;       // +17
+    int32_t moveSound;       // +21
+} type_ground_soldier;
+
