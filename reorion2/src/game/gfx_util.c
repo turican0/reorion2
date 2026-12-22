@@ -2062,7 +2062,6 @@ int16_t sub_9086B( int a1)
   int v2; // eax
   int v3; // edx
   int v4; // edx
-  int v5; // edx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 28 * a1;
@@ -2096,9 +2095,8 @@ int16_t sub_9086B( int a1)
         LOWORD(v2) = 0;
         while ( (int16_t)v2 < word_199BB8 )
         {
-          v5 = 9 * (int16_t)v2;
+          fleetMarkers_197FBC[(int16_t)v2].unknown5 = -1000;
           LOWORD(v2) = v2 + 1;
-          *(int16_t *)((char *)&word_197FC1 + v5) = -1000;
         }
       }
     }

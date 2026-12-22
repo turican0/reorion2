@@ -479,13 +479,13 @@ _BOOL1 sub_9AAED( int a1)
         }
         else
         {
-          v8 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v7);
+          v8 = shipListEntries_1975D4[v7].ship;
           if ( (uint16_t)ships_197F9C[v8].star == v10 && GetShipOwner_77FF5(v8) != currentPlayer_19999C )
           {
             v6 = 1;
             v1 = 1;
           }
-          v7 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * v7);
+          v7 = shipListEntries_1975D4[v7].next;
         }
       }
     }
@@ -2352,7 +2352,7 @@ int DrawPlanetsScreen_9D0C6()
     DrawPlanetEta_9C600();
   for ( i = 0; i < word_19C5B0 && !byte_19C5E5; ++i )
   {
-    v1 = *(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * *(int16_t *)((uint8_t*)dword_19C5A4 + 8 * i + 4)]);
+    v1 = shipListEntries_1975D4[word_1906C2[6 * *(int16_t *)((uint8_t*)dword_19C5A4 + 8 * i + 4)]].ship;
     v2 = &ships_197F9C[v1];
     if ( v2->star >= 500 && (v2->design.type == 1 || v2->design.type == 4) )
       sub_9BC46((uint16_t)ships_197F9C[v1].star);

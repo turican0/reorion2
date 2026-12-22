@@ -351,21 +351,21 @@ int GetBuildItemCost_E0DD6(type_colony *a1, int a2)
     }
     return 50;
   }
-  v2 = *(int *)((char *)&dword_17EB45 + 19 * a2);
+  v2 = buildingTypes_17EB3D[a2].cost;
   if ( (uint16_t)a2 < 0x17u )
   {
     if ( a2 != 8 )
       return v2;
 LABEL_16:
     if ( (int8_t)a1->buildings[40] )
-      v2 -= dword_17EE3D;
+      v2 -= buildingTypes_17EB3D[40].cost;
     return v2;
   }
   if ( (uint16_t)a2 <= 0x17u )
   {
     if ( (int8_t)a1->buildings[24] )
     {
-      v2 -= dword_17ED0D;
+      v2 -= buildingTypes_17EB3D[24].cost;
       return v2;
     }
   }
@@ -381,7 +381,7 @@ LABEL_16:
       }
       if ( (int8_t)a1->buildings[8] )
       {
-        v2 -= dword_17EBDD;
+        v2 -= buildingTypes_17EB3D[8].cost;
         return v2;
       }
       goto LABEL_16;
@@ -390,7 +390,7 @@ LABEL_16:
       return v2;
   }
   if ( (int8_t)a1->buildings[28] )
-    v2 -= dword_17ED59;
+    v2 -= buildingTypes_17EB3D[28].cost;
   return v2;
 }
 
@@ -581,7 +581,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
   if ( id > 0 && id < 49 )
   {
     /* 0xE11ED: the technology must be known and the building not built yet */
-    if ( pl[*(int16_t *)((char *)&word_17EB43 + 19 * id) + 0x117] != 3 )
+    if ( pl[buildingTypes_17EB3D[id].tech + 0x117] != 3 )
       return 0;
     if ( ((char *)a1)[id + 0x136] )
       return 0;
@@ -1157,7 +1157,7 @@ int GetResearchFieldCost_E1E96(int a1, int a2)
   result = 0;
   if ( a2 > 0 )
   {
-    result = *(int *)((char *)&dword_17D916 + 23 * a2);
+    result = techFields_17D904[a2].cost;
     if ( a2 >= 75 )
       result += 10000 * *(uint8_t *)(a1 + a2 + 465);
   }
@@ -1436,7 +1436,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       v13 += v16;
     }
     if ( v40 )
-      v13 += sprintf(v13, "%d : %s\n", v40, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * v45));
+      v13 += sprintf(v13, "%d : %s\n", v40, (char *)(intptr_t)techs_17E079[v45].name);
     if ( v41 )
       v13 += sprintf(v13, "%d : %s\n", v41, (char *)&leaders_1930DC[v42]);
     if ( v44 )
@@ -1585,7 +1585,6 @@ void sub_E2671(int a1)
 {
   type_colony *v2; // eax
   int v3; // ebx
-  char *v4; // ecx
 
   memset(a1, 0, 32);
   v2 = &colonies_192B18[numColonies_199996];
@@ -1594,16 +1593,11 @@ void sub_E2671(int a1)
     --v2;
     if ( v2->owner != -1 && !v2->isOutpost )
     {
-      v3 = 931;
-      v4 = ((char *)v2) + 49;
-      do
+      for ( v3 = 48; v3 >= 0; --v3 )
       {
-        --v4;
-        v3 -= 19;
-        if ( v4[310] )
-          *(_DWORD *)(a1 + 4 * v2->owner) += *(int *)((char *)&dword_17EB45 + v3);
+        if ( v2->buildings[v3] )
+          *(_DWORD *)(a1 + 4 * v2->owner) += buildingTypes_17EB3D[v3].cost;
       }
-      while ( v3 > 0 );
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F98 je epilog funkce */
@@ -2615,7 +2609,7 @@ LABEL_99:
     a2 = (int16_t)v10;
     sub_13FD9((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361, v10);
     if ( !g_orion150 )   /* 1.50 E392E: nop */
-      v2->bc += *(int16_t *)((char *)&word_17EB49 + 19 * v10);
+      v2->bc += buildingTypes_17EB3D[v10].unknown12;
     if ( *(int16_t *)(v41 + 279) != -10 )
       goto LABEL_25;
     v11 = 361 * (int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
@@ -2978,6 +2972,7 @@ int sub_E401D_131(int a1, int a2, int a3)
 {
   int v4; // edi
   int result; // eax
+  int i;
   int v6; // esi
   int v7; // [esp+4h] [ebp-8h]
 
@@ -2988,18 +2983,16 @@ int sub_E401D_131(int a1, int a2, int a3)
     if ( !a3 || v7 )
     {
       *(_BYTE *)(a1 + a2 + 196) = 3;
-      a2 = *(int16_t *)((char *)&word_17D90C + 23 * a2);
+      a2 = techFields_17D904[a2].next;
       *(_BYTE *)(a1 + a2 + 196) = 2;
     }
-    result = 23 * a2 + 8;
-    do
+    for ( i = 3; i >= 0; --i )
     {
-      v6 = *(int16_t *)((char *)&word_17D90C + result);
-      result -= 2;
+      v6 = techFields_17D904[a2].techs[i];
       if ( v6 > 0 && *(_BYTE *)(a1 + v6 + 279) == 1 )
         ++v4;
     }
-    while ( result != 23 * a2 );
+    result = 23 * a2;
     ++v7;
   }
   while ( !v4 && a2 < 75 );
@@ -3012,22 +3005,18 @@ unsigned int sub_E408F(int a1, int a2)
 {
   unsigned int result; // eax
   int v3; // edi
-  int v4; // edx
+  int i;
   int v5; // ebx
   int v6; // esi
   int v9; // [esp+8h] [ebp-8h]
-  unsigned int v10; // [esp+Ch] [ebp-4h]
 
   result = 23 * a2;
   v9 = -1;
   v3 = 0;
-  v4 = 23 * a2 + 8;
   v5 = 0;
-  v10 = result;
-  do
+  for ( i = 3; i >= 0; --i )
   {
-    v6 = *(int16_t *)((char *)&word_17D90C + v4);
-    v4 -= 2;
+    v6 = techFields_17D904[a2].techs[i];
     if ( v6 > 0 )
     {
       result = v6 + a1;
@@ -3037,7 +3026,7 @@ unsigned int sub_E408F(int a1, int a2)
       }
       else if ( !*(_BYTE *)(result + 279) && (byte_199CAF || v6 != 52) && a2 != 6 )
       {
-        if ( !byte_199CB4 || (result = 13 * v6, byte_17E084[13 * v6]) )
+        if ( !byte_199CB4 || (result = 13 * v6, (int8_t)techs_17E079[v6].available) )
         {
           result = Random_1247A0(++v5);
           if ( result == 1 )
@@ -3046,7 +3035,6 @@ unsigned int sub_E408F(int a1, int a2)
       }
     }
   }
-  while ( v4 != v10 );
   if ( !v3 && v5 > 0 )
   {
     result = v9 + a1;

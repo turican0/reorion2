@@ -307,9 +307,8 @@ void sub_252A7(int a1)
                       {
                         if ( IsTechAvailable_E412B(v9, (int16_t)v8) )
                         {
-                          v10 = *(int *)((char *)&dword_17D916
-                                       + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));
-                          if ( byte_17E082[13 * (int16_t)v8] == 39 )
+                          v10 = techFields_17D904[techs_17E079[(int16_t)v8].field].cost;
+                          if ( techs_17E079[(int16_t)v8].unknown9 == 39 )
                             v10 *= 1000;
                           if ( v10 > v_bp[1] )
                           {
@@ -326,9 +325,8 @@ void sub_252A7(int a1)
                       {
                         if ( IsTechAvailable_E412B(v11, (int16_t)v8) )
                         {
-                          v12 = *(int *)((char *)&dword_17D916
-                                       + 23 * *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v8));
-                          if ( byte_17E082[13 * (int16_t)v8] == 39 )
+                          v12 = techFields_17D904[techs_17E079[(int16_t)v8].field].cost;
+                          if ( techs_17E079[(int16_t)v8].unknown9 == 39 )
                             v12 *= 1000;
                           if ( v12 > v_bp[0] )
                           {

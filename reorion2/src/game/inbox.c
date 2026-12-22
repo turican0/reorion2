@@ -729,14 +729,12 @@ void sub_919A4()
 int ResetMapFields_91A40()
 {
   int16_t i; // ax
-  int v1; // edx
   int result; // eax
 
   word_193016 = word_1992C4;
   for ( i = 0; i < word_199BB8; ++i )
   {
-    v1 = 9 * i;
-    *(int16_t *)((char *)&word_197FC1 + v1) = -1000;
+    fleetMarkers_197FBC[i].unknown5 = -1000;
   }
   word_199982 = -1000;
   word_1999CE = -1000;

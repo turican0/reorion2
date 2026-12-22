@@ -1735,14 +1735,14 @@ char sub_27F9F(int a1)
     v4 = v14;
     v5 = (int16_t *)((uint8_t*)&combatMissiles_192B14[v4]);
     if ( combatMissiles_192B14[v4].unknown0 > 0
-      && byte_17F80F[28 * *v5] != 2
+      && weaponTypes_17F803[*v5].type != 2
       && (int16_t)Hook150_1E25C8(v9, *(int16_t *)((char *)v5 + 9), *(int16_t *)((char *)v5 + 11)) < 3 )   /* 1.50 0280AD */
     {
       v6 = combatUnits_192864[v9].unknown32;
       if ( sub_3BB3D(v14) == v6 )
       {
         v7 = (uint16_t)combatMissiles_192B14[v4].unknown15;
-        if ( byte_17F80F[28 * combatMissiles_192B14[v4].unknown0] == 4 )
+        if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
           v11 += v7;
         else
           v13 += v7;
@@ -1750,7 +1750,7 @@ char sub_27F9F(int a1)
       else
       {
         v8 = (uint16_t)combatMissiles_192B14[v4].unknown15;
-        if ( byte_17F80F[28 * combatMissiles_192B14[v4].unknown0] == 4 )
+        if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
           v10 += v8;
         else
           v12 += v8;
@@ -1866,7 +1866,7 @@ char sub_28168( int a1)
         v37 = j;
         v36 = j;
         v18 = (int16_t *)((uint8_t*)&combatMissiles_192B14[v36]);
-        if ( combatMissiles_192B14[v36].unknown0 > 0 && byte_17F80F[28 * *v18] != 2 )
+        if ( combatMissiles_192B14[v36].unknown0 > 0 && weaponTypes_17F803[*v18].type != 2 )
         {
           v19 = *(int16_t *)((char *)v18 + 11);
           v20 = *(int16_t *)((char *)v18 + 9);
@@ -1878,7 +1878,7 @@ char sub_28168( int a1)
             {
               v22 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
               LOWORD(v22) = (uint16_t)combatMissiles_192B14[v36].unknown15;
-              if ( byte_17F80F[28 * combatMissiles_192B14[v36].unknown0] == 4 )
+              if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v47 += v22;
               else
                 v42 += v22;
@@ -1887,7 +1887,7 @@ char sub_28168( int a1)
             {
               v23 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
               LOWORD(v23) = (uint16_t)combatMissiles_192B14[v36].unknown15;
-              if ( byte_17F80F[28 * combatMissiles_192B14[v36].unknown0] == 4 )
+              if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v48 += v23;
               else
                 v51 += v23;

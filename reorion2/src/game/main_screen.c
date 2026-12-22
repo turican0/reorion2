@@ -302,7 +302,7 @@ LABEL_12:
   }
   if ( v2 == word_18215B )
   {
-    v13 = *(int *)((char *)&off_17E079 + 13 * players_197F98[currentPlayer_19999C].researchItem);
+    v13 = techs_17E079[players_197F98[currentPlayer_19999C].researchItem].name;
     v10 = GetHString_7A990(0xD8u);
     sprintf(v16, v10, v13);
     players_197F98[currentPlayer_19999C].researchProgress = Hook150_CodeDw(0x82A2A, 9999);
@@ -386,7 +386,7 @@ int sub_82BE8(int result, int a2, int a3)
   word_199EC7 = -1;
   for ( i = 0; i < word_1999F8 && !v8; ++i )
   {
-    v5 = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * i]));
+    v5 = GetShipOwner_77FF5(shipListEntries_1975D4[word_1906C2[6 * i]].ship);
     result = LoadFleetIcon_A0D78(v5, 0);
     if ( v3 >= word_1906C8[6 * i] && v3 <= *(int16_t *)result + word_1906C8[6 * i] && a2 >= word_1906CA[6 * i] )
     {
@@ -536,7 +536,7 @@ int16_t sub_82DFF_131(int16_t *a1, int16_t *a2, int a3)
         if ( !v10 || v23 )
           break;
         v19 = fleetHeads_192248[(int16_t)v6];
-        v7 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v19);
+        v7 = shipListEntries_1975D4[v19].ship;
         v8 = 129 * v7;
         v25 = GetShipOwner_77FF5(v7) == v22;
         v9 = (uint8_t*)ships_197F9C + v8;
@@ -562,7 +562,7 @@ int16_t sub_82DFF_131(int16_t *a1, int16_t *a2, int a3)
           if ( !v16 || v23 )
             break;
           v19 = fleetHeads_192248[(int16_t)v11];
-          v12 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v19);
+          v12 = shipListEntries_1975D4[v19].ship;
           v13 = 129 * v12;
           v14 = GetShipOwner_77FF5(v12);
           v15 = v13 + (uint8_t*)ships_197F9C;
@@ -2556,9 +2556,9 @@ int sub_85AEC()
   v3 = fleetHeads_192248[0];   /* 85AEF mov ax, word_18A248 */
   if ( v3 <= -1 )
     return v3;   /* wave 184: 85AFD/85B2F jmp 8558F - eax = the last loaded word_18A248 entry */
-  for ( i = ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * fleetHeads_192248[0])].owner;
+  for ( i = ships_197F9C[shipListEntries_1975D4[fleetHeads_192248[0]].ship].owner;
         ;
-        i = ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * v3)].owner )
+        i = ships_197F9C[shipListEntries_1975D4[v3].ship].owner )
   {
     if ( i == currentPlayer_19999C )
       return v3;
@@ -4738,14 +4738,14 @@ int sub_88FDD( int a1, int a2, int16_t *a3, _WORD *a4)
   while ( v7 < v13 && !v14 )
   {
     v16 = IsFleetOwnedByCurrentPlayer_72651(v7);
-    if ( v16 && a2 == *(int16_t *)((char *)&word_197FC1 + 9 * v7) )
+    if ( v16 && a2 == fleetMarkers_197FBC[v7].unknown5 )
     {
       v14 = 1;
       *a4 = v15;
       v4 = 0;
       *a3 = v7;
     }
-    else if ( v16 && a2 == -*(int16_t *)((char *)&word_197FC1 + 9 * v7) )
+    else if ( v16 && a2 == -fleetMarkers_197FBC[v7].unknown5 )
     {
       v4 = 1;
       v14 = 1;
@@ -4761,7 +4761,7 @@ int sub_88FDD( int a1, int a2, int16_t *a3, _WORD *a4)
       v8 = word_1999FE + word_1999FC;
     for ( i = word_1999FC; i < v8; ++i )
     {
-      if ( a1 == *(int16_t *)((char *)&word_197FC1 + 9 * i) )
+      if ( a1 == fleetMarkers_197FBC[i].unknown5 )
       {
         v4 = 4;
         *a3 = i;
@@ -5088,7 +5088,7 @@ void sub_896A7( int a1, int a2)
   v12 = 0;
   for ( i = 0; i < word_1999F8 && !v12; ++i )
   {
-    v3 = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * i]));
+    v3 = GetShipOwner_77FF5(shipListEntries_1975D4[word_1906C2[6 * i]].ship);
     v4 = (int16_t *)LoadFleetIcon_A0D78(v3, 0);
     v5 = v4;
     if ( word_1844CC == 1 )
@@ -5526,11 +5526,11 @@ void sub_8A0B7( int a1)
     v2 = word_1999FC + word_1999FE;
   for ( i = word_1999FC; i < v2; ++i )
   {
-    if ( a1 == *(int16_t *)((char *)&word_197FC1 + 9 * i) )
+    if ( a1 == fleetMarkers_197FBC[i].unknown5 )
     {
-      v5 = 5 * *(int16_t *)((char *)&word_197FC3 + 9 * word_1996AC[v3]);   /* wave 183: 8A0FF word_1996AC[si], not a save slot */
-      if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + v5)]) )
-        byte_1975D8[v5] = byte_19C199;
+      v5 = 5 * fleetMarkers_197FBC[word_1996AC[v3]].firstShip;   /* wave 183: 8A0FF word_1996AC[si], not a save slot */
+      if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[shipListEntries_1975D4[fleetMarkers_197FBC[word_1996AC[v3]].firstShip].ship]) )
+        shipListEntries_1975D4[fleetMarkers_197FBC[word_1996AC[v3]].firstShip].selected = byte_19C199;
     }
     ++v3;
   }

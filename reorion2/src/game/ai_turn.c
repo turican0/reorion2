@@ -49,7 +49,7 @@ int sub_D108B_131( int a1, int a2, int a3)
   int v5; // [esp+0h] [ebp-4h] BYREF
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v5 = word_18001E[18 * *(uint8_t *)(a3 + 16)] / 2;
+  v5 = shipSizes_18001E[*(uint8_t *)(a3 + 16)].unknown0 / 2;
   v3 = 2 * (*(int16_t *)(a3 + 94) - *(int16_t *)(a2 + 94));
   sub_6E1A0(a1, &v5);
   if ( v3 < v5 )
@@ -1641,7 +1641,6 @@ int sub_D33D1(type_ship *a1, int a2)
   int16_t k;
   int16_t weapon;
   int value;
-  int item;
   int result;
   uint8_t bestBeam;
   uint8_t bestOther;
@@ -1668,12 +1667,11 @@ int sub_D33D1(type_ship *a1, int a2)
     weapon = a1->design.weapons[k].type;
     if ( !weapon )
       continue;
-    item = 14 * weapon;
     /* D34A3 idiv dword 100 without cdq: edx:eax */
-    dividend = ((int64_t)a2 << 32) | (uint32_t)*(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * word_17F80D[item]));
+    dividend = ((int64_t)a2 << 32) | (uint32_t)techFields_17D904[techs_17E079[weaponTypes_17F803[weapon].tech].field].cost;
     result = (int)(dividend / 100);
     a2 = (int)(dividend % 100);
-    BYTE1(result) = byte_17F80F[item * 2];
+    BYTE1(result) = weaponTypes_17F803[weapon].type;
     if ( BYTE1(result) )
     {
       if ( BYTE1(result) <= 2u && (uint8_t)result > bestOther )
@@ -7884,7 +7882,7 @@ char sub_DC288(type_player *a1)
     a1->researchItem = v2;
     if ( g_orion150 )   /* 1.50 0DC2CC: sub_1E293A */
       a1->researchBreakthrough = 0;
-    LOBYTE(v2) = *((_BYTE *)&word_17E07F + 13 * (uint8_t)v2);
+    LOBYTE(v2) = techs_17E079[(uint8_t)v2].field;
     a1->researchTopic = v2;
     if ( (uint8_t)v2 >= 0x4Bu && !g_orion150 )   /* 1.50 DC2E6: jmp */
       a1->unknown1420[17] = 1;
@@ -7897,11 +7895,10 @@ char sub_DC288(type_player *a1)
 int sub_DC2F3(int a1)
 {
   int v2; // edx
-  int i; // eax
 
   v2 = 5;
-  for ( i = 295; i > 0 && *(_BYTE *)(a1 + *(int16_t *)((char *)&word_17F6A7 + i) + 279) != 3; i -= 59 )
-    --v2;
+  for ( ; v2 > 0 && *(_BYTE *)(a1 + shieldTypes_17F6A1[v2].tech + 279) != 3; --v2 )
+    ;
   return v2;
 }
 
@@ -7910,11 +7907,10 @@ int sub_DC2F3(int a1)
 int sub_DC323(int a1)
 {
   int v2; // edx
-  int i; // eax
 
   v2 = 6;
-  for ( i = 90; i > 0 && *(_BYTE *)(a1 + *(int16_t *)((char *)&word_17F63E + i) + 279) != 3; i -= 15 )
-    --v2;
+  for ( ; v2 > 0 && *(_BYTE *)(a1 + armorTypes_17F638[v2].tech + 279) != 3; --v2 )
+    ;
   return v2;   /* wave 181: tail loc_DC31D `mov     eax, edx` */
 }
 
@@ -7923,11 +7919,10 @@ int sub_DC323(int a1)
 int sub_DC34F(int a1)
 {
   int v2; // edx
-  int i; // eax
 
   v2 = 5;
-  for ( i = 55; i > 0 && *(_BYTE *)(a1 + word_17FDF2[i] + 279) != 3; i -= 11 )
-    --v2;
+  for ( ; v2 > 0 && *(_BYTE *)(a1 + computerTypes_17FDEC[v2].tech + 279) != 3; --v2 )
+    ;
   return v2;   /* wave 181: tail loc_DC31D `mov     eax, edx` */
 }
 
@@ -7936,11 +7931,10 @@ int sub_DC34F(int a1)
 int sub_DC37B(int a1)
 {
   int v2; // edx
-  int i; // eax
 
   v2 = 5;
-  for ( i = 25; i > 0 && *(_BYTE *)(a1 + word_17FFE8[i] + 279) != 3; i -= 5 )
-    --v2;
+  for ( ; v2 > 0 && *(_BYTE *)(a1 + fuelTypes_17FFE2[v2].tech + 279) != 3; --v2 )
+    ;
   return v2;   /* wave 181: tail loc_DC31D `mov     eax, edx` */
 }
 

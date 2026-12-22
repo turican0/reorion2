@@ -1967,14 +1967,14 @@ LABEL_19:
     v8 = ((int)(intptr_t)leaders_1930DC) + 59 * a1 + j;
     if ( *(_BYTE *)(v8 + 46) )
     {
-      v9 = *(int16_t *)((char *)&word_17E07F + 13 * *(uint8_t *)(v8 + 46));
+      v9 = techs_17E079[*(uint8_t *)(v8 + 46)].field;
       if ( v9 <= -1 )
       {
         v1 = 1;
       }
       else
       {
-        v10 = *(int *)((char *)&dword_17D916 + 23 * v9);
+        v10 = techFields_17D904[v9].cost;
         if ( v10 >= 1000 )
         {
           if ( v10 >= 5000 )
@@ -2802,10 +2802,10 @@ void DrawFleetInfoPanel_957E3( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = word_1906C2[6 * a1];
-  v2 = 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v1);
+  v2 = 129 * shipListEntries_1975D4[v1].ship;
   v3 = v2 + (uint8_t*)ships_197F9C;
   v40 = 1;
-  v4 = *(_WORD *)(v2 + (uint8_t*)ships_197F9C + 103);
+  v4 = ships_197F9C[shipListEntries_1975D4[v1].ship].x;
   LOWORD(v2) = *(_WORD *)(v2 + (uint8_t*)ships_197F9C + 105);
   v5 = *(char *)(v3 + 99);
   v35 = v2;
@@ -5114,7 +5114,7 @@ char sub_981D1(char *a1, int a2, int a3)
     do
       ++v10;
     while ( *v10 );
-    strcpy(v10, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(int16_t *)(a2 + 2 * v7++)));
+    strcpy(v10, (char *)(intptr_t)techs_17E079[*(int16_t *)(a2 + 2 * v7++)].name);
     v11 = v12 - 1;
     do
       ++v11;
@@ -5183,7 +5183,7 @@ char sub_98363( int a1, int a2, int16_t *a3)
   *a3 = 0;
   for ( i = 0; i < 212; ++i )
   {
-    LOWORD(v4) = *(int16_t *)((char *)&word_17E07F + 13 * i);
+    LOWORD(v4) = techs_17E079[i].field;
     if ( (_WORD)v4 == 74 )
     {
       LOBYTE(v4) = IsTechAvailable_E412B(&players_197F98[a1], i);
@@ -6465,14 +6465,14 @@ void sub_99AFA()
   while ( v0 < numFleetHeads_199A02 )
   {
     v1 = fleetHeads_192248[v0];
-    if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * v1)]) && v1 != -1 )
+    if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[shipListEntries_1975D4[v1].ship]) && v1 != -1 )
     {
       v20 = 0;
       while ( !v20 )
       {
         v2 = sub_78800(v1);   /* vlna 147: asm `mov ebx, eax` */
         *(_WORD *)((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 4) = v2;
-        v3 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v1);
+        v3 = shipListEntries_1975D4[v1].ship;
         v4 = GetShipOwner_77FF5(v3);
         v5 = &ships_197F9C[v3];
         v15 = (int8_t)v5->status;
@@ -6523,7 +6523,7 @@ void sub_99AFA()
           v20 = 1;
         if ( !v20 )
         {
-          v1 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * v1);
+          v1 = shipListEntries_1975D4[v1].next;
           v20 = v1 == -1;
         }
       }
@@ -6555,8 +6555,8 @@ void sub_99E07()
     v3 = fleetHeads_192248[i];
     while ( !v2 )
     {
-      v4 = 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v3);
-      v8 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v3);
+      v4 = 129 * shipListEntries_1975D4[v3].ship;
+      v8 = shipListEntries_1975D4[v3].ship;
       v5 = sub_7843D(currentPlayer_19999C, (type_ship *)(v4 + (uint8_t*)ships_197F9C));
       v6 = v4 + (uint8_t*)ships_197F9C;
       if ( *(_BYTE *)(v4 + (uint8_t*)ships_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
@@ -6577,7 +6577,7 @@ void sub_99E07()
       }
       if ( !v2 )
       {
-        v3 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * v3);
+        v3 = shipListEntries_1975D4[v3].next;
         v2 = v3 == -1;
       }
     }

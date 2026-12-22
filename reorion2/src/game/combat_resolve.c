@@ -289,7 +289,7 @@ void sub_E6170()
       failed = (int16_t)sub_E60C8(star, col->owner) == 0;
     if ( failed )
     {
-      v16 = dword_17EC16 / 2;
+      v16 = buildingTypes_17EB3D[11].cost / 2;
       BYTE2(v23) = (uint8_t)col->planet;
       col->buildings[11] = 0;
       players_197F98[col->owner].bc += v16;
@@ -426,7 +426,7 @@ void sub_E65F8( int a1)
           v14 = 1;
           while ( v2 )
           {
-            players_197F98[a1].bc += dword_17EC16 / 2;
+            players_197F98[a1].bc += buildingTypes_17EB3D[11].cost / 2;
             v8 = (int)(v1 - (uint8_t*)stars_19306C) / 113;
             v2[321] = 0;
             v2 = sub_FDA3F(a1, v8);
@@ -2894,7 +2894,7 @@ void sub_E9927_131(type_star *a1)
               --v19;
               do
               {
-                v29 = *(int16_t *)((char *)&word_17E07F + v21);
+                v29 = techs_17E079[v20].field;
                 v31 = &players_197F98[v32];
                 if ( v31->researchTopics[v29] == 2 )
                 {

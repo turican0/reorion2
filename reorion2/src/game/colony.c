@@ -7,11 +7,10 @@
 int sub_DC3E3(int a1)
 {
   int v2; // edx
-  int i; // eax
 
   v2 = 6;
-  for ( i = 138; i > 0 && *(_BYTE *)(a1 + word_17FE76[i] + 279) != 3; i -= 23 )
-    --v2;
+  for ( ; v2 > 0 && *(_BYTE *)(a1 + driveTypes_17FE70[v2].tech + 279) != 3; --v2 )
+    ;
   return v2;   /* wave 181: tail loc_DC31D `mov     eax, edx` */
 }
 
@@ -81,20 +80,20 @@ void sub_DC47C(type_ai_player_tech *a1)
     rec->unknown11 = sub_DC3E3((int)(intptr_t)player);
     for ( k = 1; k <= 13; ++k )
     {
-      item = word_17F80D[14 * k];
+      item = weaponTypes_17F803[k].tech;
       if ( player->techs[item] == 3 )
       {
-        level = *(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * item)) / 100;
+        level = techFields_17D904[techs_17E079[item].field].cost / 100;
         if ( level > rec->unknown12 )
           rec->unknown12 = level;
       }
     }
     for ( k = 14; k <= 20; ++k )
     {
-      item = word_17F80D[14 * k];
+      item = weaponTypes_17F803[k].tech;
       if ( player->techs[item] == 3 )
       {
-        level = *(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + 13 * item)) / 100;
+        level = techFields_17D904[techs_17E079[item].field].cost / 100;
         if ( level > rec->unknown14 )
           rec->unknown14 = level;
       }
@@ -210,19 +209,16 @@ void sub_DCA69()
 int sub_DCAEE( int a1)
 {
   int v2; // edx
-  int v3; // eax
   int v4; // ebx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 83;
-  v3 = 1909;
   v4 = 0;
   do
   {
     --v2;
-    v3 -= 23;
-    if ( players_197F98[a1].researchTopics[v2] == 3 && v4 < *(int *)((char *)&dword_17D916 + v3) )
-      v4 = *(int *)((char *)&dword_17D916 + v3);
+    if ( players_197F98[a1].researchTopics[v2] == 3 && v4 < techFields_17D904[v2].cost )
+      v4 = techFields_17D904[v2].cost;
   }
   while ( v2 > 0 );
   return v4 / 25;
@@ -1591,7 +1587,6 @@ char sub_DE664(int a1, char *a2)
   int v7; // ecx
   char *v8; // eax
   int v9; // ebx
-  int v10; // ecx
   int v11; // ebx
   int v12; // ecx
   char *v13; // eax
@@ -1702,15 +1697,13 @@ char sub_DE664(int a1, char *a2)
           v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v34, 2), dword_1AA300)
                            : sprintf(v5, "\t%+d\t%s\r", v34 / 2, dword_1AA300);
         v9 = 408;
-        v10 = 2652;
         do
         {
           v9 -= 2;
-          v10 -= 13;
           if ( *(_WORD *)&v36[v9] )
             v5 += g_orion150
-                ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(*(int16_t *)&v36[v9], 2), (char *)(intptr_t)*(int *)((char *)&off_17E079 + v10))
-                : sprintf(v5, "\t%+d\t%s\r", *(int16_t *)&v36[v9] / 2, (char *)(intptr_t)*(int *)((char *)&off_17E079 + v10));
+                ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(*(int16_t *)&v36[v9], 2), (char *)(intptr_t)techs_17E079[v9 / 2].name)
+                : sprintf(v5, "\t%+d\t%s\r", *(int16_t *)&v36[v9] / 2, (char *)(intptr_t)techs_17E079[v9 / 2].name);
         }
         while ( v9 );
         v11 = 98;
@@ -2005,7 +1998,6 @@ char sub_DEE1B(char *a1, char *a2)
   int v17; // ebx
   int v18; // edx
   int v19; // ebx
-  int v20; // edx
   int v21; // edx
   int v22; // ebx
   char *v23; // eax
@@ -2206,13 +2198,11 @@ char sub_DEE1B(char *a1, char *a2)
         if ( v44 )
           v16 += sprintf(v16, "\t%+d\t%s\r", v44, dword_1AA300);
         v19 = 408;
-        v20 = 2652;
         do
         {
           v19 -= 2;
-          v20 -= 13;
           if ( *(_WORD *)&v45[v19] )
-            v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)&v45[v19], (char *)(intptr_t)*(int *)((char *)&off_17E079 + v20));
+            v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)&v45[v19], (char *)(intptr_t)techs_17E079[v19 / 2].name);
         }
         while ( v19 );
         v21 = 98;
@@ -2906,7 +2896,6 @@ void sub_DFF74(int a1, char *a2)
   int v12; // edx
   int v13; // ebx
   int v14; // edx
-  int v15; // ebx
   int v16; // edx
   int v17; // ebx
   char *v18; // eax
@@ -3005,13 +2994,11 @@ void sub_DFF74(int a1, char *a2)
             if ( v35 )
               v11 += sprintf(v11, "\t%+d\t%s\r", v35, dword_1AA300);
             v14 = 408;
-            v15 = 2652;
             while ( 1 )
             {
               v14 -= 2;
-              v15 -= 13;
               if ( *(_WORD *)&v36[v14] )
-                v11 += sprintf(v11, "\t%+d\t%s\r", *(int16_t *)&v36[v14], (char *)(intptr_t)*(int *)((char *)&off_17E079 + v15));
+                v11 += sprintf(v11, "\t%+d\t%s\r", *(int16_t *)&v36[v14], (char *)(intptr_t)techs_17E079[v14 / 2].name);
               if ( !v14 )
               {
                 v16 = 98;
@@ -3374,7 +3361,7 @@ void sub_E094F(int a1)
       for ( i = 0; i < 49; ++i )
       {
         if ( *(_BYTE *)(i + a1 + 310) )
-          v2 += *(int16_t *)((char *)&word_17EB49 + 19 * i);
+          v2 += buildingTypes_17EB3D[i].unknown12;
       }
       if ( g_orion150 )   /* 1.50 E09C2, E09CE, 0E09F1: sub_1E48C6 - +114h * byte 23CD1E after the bonus */
         *(_BYTE *)(a1 + 242) = ((*((uint8_t *)&word_DD4BA + *(uint8_t *)(a1 + 226)) + 100) * (100 * v2) + 5000) / 10000

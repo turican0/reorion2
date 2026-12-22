@@ -2206,7 +2206,6 @@ void sub_BBDC9()
   int v2; // eax
   unsigned int v3; // eax
   unsigned int v4; // edx
-  int v5; // ecx
   unsigned int v6; // eax
   int v7; // edi
   int v8; // edx
@@ -2229,9 +2228,8 @@ void sub_BBDC9()
           v11 = 6 * v2;
           v3 = 4 * k;
           v4 = v3 + v11 * 4;
-          v5 = 19 * dword_182B01[v3 / 4 + v11];
           v6 = 24 * j + v3;
-          if ( (uint8_t)byte_17EB4B[19 * *(int *)((char *)dword_182AFD + v6)] > (uint8_t)byte_17EB4B[v5]
+          if ( buildingTypes_17EB3D[*(int *)((char *)dword_182AFD + v6)].unknown14 > buildingTypes_17EB3D[dword_182B01[v3 / 4 + v11]].unknown14
             && *(int *)((char *)dword_182AFD + v6)
             && *(int *)((char *)dword_182B01 + v4) )
           {
@@ -2242,7 +2240,7 @@ void sub_BBDC9()
           v7 = 4 * k;
           v8 = v7 + 24 * (j + 1);
           v9 = v7 + 24 * j;
-          if ( (uint8_t)byte_17EB4B[19 * *(int *)((char *)dword_182AFD + v9)] > (uint8_t)byte_17EB4B[19 * *(int *)((char *)dword_182AFD + v8)]
+          if ( buildingTypes_17EB3D[*(int *)((char *)dword_182AFD + v9)].unknown14 > buildingTypes_17EB3D[*(int *)((char *)dword_182AFD + v8)].unknown14
             && *(int *)((char *)dword_182AFD + v9)
             && *(int *)((char *)dword_182AFD + v8) )
           {
@@ -2251,7 +2249,7 @@ void sub_BBDC9()
             *(int *)((char *)dword_182AFD + v8) = v0;
           }
           v10 = 24 * j + 4 * k;
-          if ( (uint8_t)byte_17EB4B[19 * *(int *)((char *)dword_182AFD + v10)] > (uint8_t)byte_17EB4B[19 * *(int *)((char *)dword_182B01 + v10)]
+          if ( buildingTypes_17EB3D[*(int *)((char *)dword_182AFD + v10)].unknown14 > buildingTypes_17EB3D[*(int *)((char *)dword_182B01 + v10)].unknown14
             && *(int *)((char *)dword_182AFD + v10) )
           {
             if ( *(int *)((char *)dword_182B01 + v10) )
@@ -2304,7 +2302,6 @@ int sub_BBFAE(int result, _WORD *a2, int16_t *a3)
 {
   int16_t i; // cx
   int16_t v4; // si
-  int v5; // esi
   int16_t v6; // [esp+4h] [ebp-4h]
 
   v6 = 1000;
@@ -2326,12 +2323,11 @@ int sub_BBFAE(int result, _WORD *a2, int16_t *a3)
         }
         else
         {
-          v5 = 19 * v4;
-          if ( *(int *)((char *)&dword_17EB45 + v5) < v6 )
+          if ( buildingTypes_17EB3D[v4].cost < v6 )
           {
             *a2 = result;
             *a3 = i;
-            v6 = *(_WORD *)((char *)&dword_17EB45 + v5);
+            v6 = (uint16_t)buildingTypes_17EB3D[v4].cost;
           }
         }
       }
@@ -2553,7 +2549,7 @@ int sub_BC30B(int a1, int a2)
   {
     if ( colonies_192B18[v18].buildings[v3] && (v28 && v2 < 18 || !v28) )
     {
-      if ( byte_17EB4B[19 * v3] == 7 )
+      if ( buildingTypes_17EB3D[v3].unknown14 == 7 )
       {
         if ( !sub_BC21B(v3) )
         {
@@ -3665,7 +3661,7 @@ LABEL_3:
     DisableClipping_12B65C();
     return;
   }
-  if ( byte_17EB4B[19 * a3] != 7 )
+  if ( buildingTypes_17EB3D[a3].unknown14 != 7 )
   {
     SetWindow_128AB6(517, 17, 639, 158);
     EnableClipping_12B634();
@@ -3978,7 +3974,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
     if ( v5 == *a1 )
     {
       v6 = word_19F99C[i];
-      v17 = *(int *)((char *)&dword_17EB45 + 19 * v6) / 2;
+      v17 = buildingTypes_17EB3D[v6].cost / 2;
       if ( colonies_192B18[curColony_19F7A8].status == stardate_192FD8 )
       {
         v9 = GetEString_CDF5C(579);
@@ -4015,7 +4011,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
     else if ( -v5 == *a1 )
     {
       v10 = 19 * word_19F99C[i];
-      sub_AFBCB(v15, *(int16_t *)((char *)&word_17EB43 + v10));
+      sub_AFBCB(v15, buildingTypes_17EB3D[word_19F99C[i]].tech);
       ShowTitledMessage_A5EB2(TECHNAME_AT(v10), (int)v15);
     }
     v11 = 2 * i;
@@ -4225,7 +4221,7 @@ char ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
       if ( *a1 == word_19F71C[v5] || *a1 == word_182ACF[0] && sub_BC768(v23, v22, v3, v20) && dword_182AFD[v21 / 4] )
       {
         v6 = dword_182AFD[6 * v3 + v20];
-        v7 = *(int *)((char *)&dword_17EB45 + 19 * v6) / 2;
+        v7 = buildingTypes_17EB3D[v6].cost / 2;
         v8 = v6 != 3 && v6 != 14 && v6 != 40 && v6 != 41;
         if ( v8 )
         {
@@ -4276,7 +4272,7 @@ LABEL_21:
         if ( v13 && (_WORD)v8 != 8 )
         {
           v14 = dword_182AFD[6 * v3 + v20];
-          sub_AFBCB(v19, *(int16_t *)((char *)&word_17EB43 + 19 * (int16_t)v8));
+          sub_AFBCB(v19, buildingTypes_17EB3D[(int16_t)v8].tech);
           v15 = GetBuildingName_BB3DB(v14);
           ShowTitledMessage_A5EB2(v15, (int)v19);
           goto LABEL_21;

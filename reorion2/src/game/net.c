@@ -4306,21 +4306,18 @@ unsigned int sub_FC7AC( int a1, int a2)
 {
   unsigned int v3; // ebx
   int v4; // ecx
-  int v5; // eax
 
   v3 = 0;
   v4 = 0;
-  v5 = 0;
   do
   {
-    if ( (uint8_t)byte_17E082[v5] == a2
+    if ( techs_17E079[v4].unknown9 == a2
       && players_197F98[a1].techs[v4] == 3
-      && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)] > v3 )
+      && techFields_17D904[techs_17E079[v4].field].unknown22 > v3 )
     {
-      v3 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)];
+      v3 = techFields_17D904[techs_17E079[v4].field].unknown22;
     }
     ++v4;
-    v5 += 13;
   }
   while ( v4 < 75 );
   return v3;
@@ -4349,7 +4346,6 @@ int sub_FC845(int a1, unsigned int a2)
 static int sub_FC845_body(int a1, unsigned int a2)
 {
   int v3; // ecx
-  int v4; // edi
   unsigned int v5; // ebx
   int v6; // ecx
   int v7; // edi
@@ -4369,8 +4365,6 @@ static int sub_FC845_body(int a1, unsigned int a2)
   _BOOL1 v21; // zf
   int i; // eax
   unsigned int v23; // [esp+0h] [ebp-34h]
-  int v24; // [esp+4h] [ebp-30h]
-  int v25; // [esp+8h] [ebp-2Ch]
   int v26; // [esp+14h] [ebp-20h]
   int v27; // [esp+1Ch] [ebp-18h]
   int v28; // [esp+20h] [ebp-14h]
@@ -4386,10 +4380,9 @@ static int sub_FC845_body(int a1, unsigned int a2)
     sub_FC845_early = 1;
     return 0;   /* wave 182: 0xFC870 xor edi, edi */
   }
-  v4 = 13 * (int16_t)a2;
-  v5 = (uint8_t)byte_17E082[v4];
+  v5 = techs_17E079[(int16_t)a2].unknown9;
   v6 = (uint8_t)byte_17D196[2 * v5];
-  v31 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v4)];
+  v31 = techFields_17D904[techs_17E079[(int16_t)a2].field].unknown22;
   if ( v31 > 0x16 )
     v31 = 22;
   v7 = dword_18360C[v31];
@@ -4632,16 +4625,14 @@ LABEL_145:
                         }
                         v28 = 0;
                         v30 = 0;
-                        v25 = 0;
                         do
                         {
-                          if ( v5 == (uint8_t)byte_17E082[v25]
+                          if ( v5 == techs_17E079[v30].unknown9
                             && players_197F98[a1].techs[v30] == 3 )
                           {
-                            v28 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v25)];
+                            v28 = techFields_17D904[techs_17E079[v30].field].unknown22;
                           }
                           ++v30;
-                          v25 += 13;
                         }
                         while ( v30 < 204 );
                         v16 = v7 * v6;
@@ -4712,23 +4703,21 @@ LABEL_211:
 LABEL_212:
                         if ( stardate_192FD8 - 35000 < 150 && v5 == 18 )
                           v18 *= 2;
-                        if ( *(_BYTE *)(*(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2)
+                        if ( *(_BYTE *)(techs_17E079[(int16_t)a2].field
                                       + 3753 * a1
                                       + (uint8_t*)players_197F98
                                       + 196) == 3 )
                           v18 = (5 * v18) >> 2;
                         if ( !v18 )
                         {
-                          v27 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2);
+                          v27 = techs_17E079[(int16_t)a2].field;
                           if ( players_197F98[a1].researchTopics[v27] == 2 )
                           {
                             v29 = 0;
-                            v24 = 0;
                             for ( i = 0; i < 204 && !v29; ++i )
                             {
-                              if ( i != (int16_t)a2 && *(int16_t *)((char *)&word_17E07F + v24) == v27 )
+                              if ( i != (int16_t)a2 && techs_17E079[i].field == v27 )
                                 v29 = players_197F98[a1].techs[i] != 3;
-                              v24 += 13;
                             }
                             if ( !v29 )
                               v18 = 10 * v7;   /* wave 182: 0xFD18D imul ecx, edi, 0Ah */
@@ -4816,7 +4805,6 @@ int sub_FD199( int a1, int a2)
   int v2; // edx
   uint16_t v3; // bx
   int v4; // esi
-  int v5; // eax
   int v8; // [esp+8h] [ebp-8h]
 
   a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
@@ -4828,17 +4816,15 @@ int sub_FD199( int a1, int a2)
     if ( v2 != a2 )
     {
       v4 = 0;
-      v5 = 0;
       do
       {
-        if ( (uint8_t)byte_17E082[v5] == a1
+        if ( techs_17E079[v4].unknown9 == a1
           && players_197F98[v8].techs[v4] == 3
-          && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)] > v3 )
+          && techFields_17D904[techs_17E079[v4].field].unknown22 > v3 )
         {
-          v3 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v5)];
+          v3 = techFields_17D904[techs_17E079[v4].field].unknown22;
         }
         ++v4;
-        v5 += 13;
       }
       while ( v4 < 75 );
     }
@@ -4904,7 +4890,6 @@ _BOOL1 sub_FD2F9(_BYTE *a1)
 int sub_FD335( int a1)
 {
   int v2; // edi
-  int v3; // ecx
   unsigned int v4; // esi
   unsigned int v5; // ebx
   int v6; // eax
@@ -4919,7 +4904,6 @@ int sub_FD335( int a1)
   int16_t v17; // [esp+0h] [ebp-6C4h]
   _BYTE v18[848]; // [esp+4h] [ebp-6C0h] BYREF
   _BYTE v19[848]; // [esp+354h] [ebp-370h] BYREF
-  int v20; // [esp+6A4h] [ebp-20h]
   unsigned int v21; // [esp+6A8h] [ebp-1Ch]
   _BYTE *v22; // [esp+6ACh] [ebp-18h]
   type_player *v23; // [esp+6B0h] [ebp-14h]
@@ -4936,16 +4920,15 @@ int sub_FD335( int a1)
   sub_FD219(a1);
   v2 = 1;
   memset(v18, 0, sizeof(v18));
-  v3 = 13;
   memset(v19, 0, sizeof(v19));
   v24 = 4;
   v4 = 0;
   v22 = ((_BYTE *)v23) + 1;
   do
   {
-    if ( v22[279] == 1 && (!byte_199CB4 || byte_17E084[v3]) )
+    if ( v22[279] == 1 && (!byte_199CB4 || (int8_t)techs_17E079[v2].available) )
     {
-      v5 = *(int16_t *)((char *)&word_17E07F + v3);
+      v5 = techs_17E079[v2].field;
       if ( (int)v5 < 75 && ((_BYTE *)v23)[v5 + 196] == 2 )
       {
         v6 = sub_FC845(v17, v2);   /* wave 182: 0xFD3F8 */
@@ -4983,7 +4966,6 @@ LABEL_28:
     ++v22;
     v24 += 4;
     ++v2;
-    v3 += 13;
   }
   while ( v2 < 212 );
   if ( v25 )
@@ -4997,12 +4979,11 @@ LABEL_28:
     while ( !v27 )
     {
       v27 = 0;
-      v20 = 13;
       for ( i = 4; i != 848; i += 4 )
       {
         if ( !*(_DWORD *)&v18[i] )
           goto LABEL_43;
-        v9 = *(int *)((char *)&dword_17D916 + 23 * *(int16_t *)((char *)&word_17E07F + v20)) / v21;
+        v9 = techFields_17D904[techs_17E079[i / 4].field].cost / v21;
         if ( !v9 )
           v9 = 1;
         if ( (int)v9 <= v7 )
@@ -5018,7 +4999,6 @@ LABEL_28:
 LABEL_43:
           *(_DWORD *)&v19[i] = 0;
         }
-        v20 += 13;
       }
       v7 = 3 * v7 / 2;
     }
@@ -5116,7 +5096,7 @@ char sub_FD69F(int64_t a1)
                        v1,
                        (char *)dword_1AB13C,
                        (uint8_t*)players_197F98 + 3753 * *(int16_t *)(HIDWORD(a1) + 4) + 21,
-                       (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(int16_t *)(HIDWORD(a1) + 6)));
+                       (_UNKNOWN *)(intptr_t)techs_17E079[*(int16_t *)(HIDWORD(a1) + 6)].name);
       }
     }
     return a1;
@@ -5127,7 +5107,7 @@ char sub_FD69F(int64_t a1)
     LODWORD(a1) = sprintf(   /* sprintf_ keeps edx (the record) */
            v1,
            (char *)dword_1AB12C,
-           (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(int16_t *)(HIDWORD(a1) + 6)),
+           (_UNKNOWN *)(intptr_t)techs_17E079[*(int16_t *)(HIDWORD(a1) + 6)].name,
            3753 * (unsigned int)*(uint8_t *)(HIDWORD(a1) + 5) + (uint8_t*)players_197F98 + 21);
 LABEL_10:
     v1 += (int)LODWORD(a1);
@@ -5502,8 +5482,8 @@ LABEL_18:
 LABEL_25:
       while ( v2 && (v30 & 0x8000u) != 0 )
       {
-        v11 = dword_17EC16 / 2;
-        sprintf(v24, (char *)dword_1AB134, dword_17EC16 / 2);
+        v11 = buildingTypes_17EB3D[11].cost / 2;
+        sprintf(v24, (char *)dword_1AB134, buildingTypes_17EB3D[11].cost / 2);
         v12 = ConfirmDialog_77658((int)v24);   /* wave 182: YES/NO answer was dropped */
         if ( !v12 )
           goto LABEL_18;
@@ -5580,7 +5560,7 @@ LABEL_57:
     SetBit_127712((int)&unk_1AB504, (int16_t)a2);
     while ( v2 )
     {
-      players_197F98[v21].bc += dword_17EC16 / 2;
+      players_197F98[v21].bc += buildingTypes_17EB3D[11].cost / 2;
       v2[321] = 0;
       v2 = sub_FDA3F(v21, a2);
     }

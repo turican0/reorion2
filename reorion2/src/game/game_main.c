@@ -2203,7 +2203,7 @@ void sub_12983(int16_t *a1)
     v2 = 10 * v35;
     HIWORD(v5) = HIWORD(players_197F98);
     v36 = &players_197F98[(int16_t)n];
-    LOWORD(v5) = *(int16_t *)((char *)word_17FFEA + v2);
+    LOWORD(v5) = fuelTypes_17FFE2[v35].range;
     *(_WORD *)((uint8_t*)v36 + 804) = v5;
   }
   v37 = currentPlayer_19999C;
@@ -3195,14 +3195,14 @@ void sub_13FD9_131( int a1, unsigned int a2)
           goto LABEL_95;
         if ( (int8_t)v4->buildings[32] )
         {
-          v21 = dword_17EDA5;
+          v21 = buildingTypes_17EB3D[32].cost;
           v4->buildings[32] = 0;
           *(_DWORD *)(v35 + 50) += v21;
         }
         RemoveBuildItemFromQueue_B206F(a1, 32);
         if ( (int8_t)v4->buildings[5] )
         {
-          v22 = dword_17EBA4;
+          v22 = buildingTypes_17EB3D[5].cost;
           v4->buildings[5] = 0;
           *(_DWORD *)(v35 + 50) += v22;
         }

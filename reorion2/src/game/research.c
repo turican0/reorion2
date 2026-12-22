@@ -365,7 +365,7 @@ void ShowResearchCompleted_10D1FC( int a1)
     GetResearchFieldName_10F772(v2->researchTopic);
     v4 = curPlayerPtr_192BD8;
     v5 = 0;
-    v16 = (char *)&off_17D904 + 23 * curPlayerPtr_192BD8->researchTopic + 10;
+    v16 = (char *)techFields_17D904[curPlayerPtr_192BD8->researchTopic].techs;
     do
     {
       v6 = &v16[2 * v5];
@@ -1496,7 +1496,7 @@ void sub_10ED00(int a1)
         && (v9 == 1
          || !stricmp(
                v7 + (v3 << 6),
-               (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * curPlayerPtr_192BD8->researchItem))) )
+               (_UNKNOWN *)(intptr_t)techs_17E079[curPlayerPtr_192BD8->researchItem].name)) )
       {
         v4 = &unk_1AD5B4;
       }
@@ -1666,7 +1666,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
   while ( 1 )
   {
     v0 = *(uint16_t *)(v21 + 4);
-    for ( LOWORD(v0) = (uint8_t)byte_17CF18[v0]; ; LOWORD(v0) = *(int16_t *)((char *)&word_17D90C + v0) )
+    for ( LOWORD(v0) = (uint8_t)byte_17CF18[v0]; ; LOWORD(v0) = techFields_17D904[(uint16_t)v31].next )
     {
       v31 = v0;
       if ( !(_WORD)v0
@@ -1675,7 +1675,6 @@ int DrawResearchStatus_10F089(int a1, int a2)
       {
         break;
       }
-      v0 = 23 * (uint16_t)v31;
     }
     if ( (_WORD)v31 )
     {
@@ -1703,7 +1702,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
         v25 = v28;
         while ( (uint16_t)v30 < 4u && v33 < 4u )
         {
-          v1 = *(int16_t *)((char *)word_17D90E + 23 * (uint16_t)v31 + 2 * (uint16_t)v30);
+          v1 = techFields_17D904[(uint16_t)v31].techs[(uint16_t)v30];
           if ( curPlayerPtr_192BD8->techs[v1] == 1 )
           {
             v2 = GetTechNameWithLevel_10F7A1(v1, currentPlayer_19999C);
@@ -1856,7 +1855,7 @@ void sub_10F49B(int a1, unsigned int a2)
       if ( !v5 )
       {
         v6 = 0;
-        while ( *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + *(int16_t *)((char *)word_17D90E + 23 * v4 + 2 * v6) + 279) != 3 )
+        while ( *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + techFields_17D904[v4].techs[v6] + 279) != 3 )
         {
           if ( ++v6 >= 4u )
             goto LABEL_14;
@@ -1869,7 +1868,7 @@ LABEL_14:
         v12 = 0;
         for ( i = 0; i < 4u; ++i )
         {
-          v14 = *((_BYTE *)word_17D90E + 23 * v4 + 2 * i);
+          v14 = (uint8_t)techFields_17D904[v4].techs[i];
           v8 = curPlayerPtr_192BD8->techs[v14];
           v15 = v8;
           if ( v8 )
@@ -1891,7 +1890,7 @@ LABEL_14:
         }
       }
     }
-    v4 = *(int16_t *)((char *)&word_17D90C + 23 * v4);
+    v4 = techFields_17D904[v4].next;
   }
 }
 
@@ -1918,7 +1917,7 @@ void DrawResearchCost_10F62F(int a1, int a2)
   v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v11);
   v12 = LbxReloadRecords_126BDD(v11, 0, v2, a2, 1u, 1403);
-  v3 = GetResearchFieldCost_E1E96((uint8_t *)&players_197F98[currentPlayer_19999C], *(int16_t *)((char *)&word_17E07F + 13 * a2));
+  v3 = GetResearchFieldCost_E1E96((uint8_t *)&players_197F98[currentPlayer_19999C], techs_17E079[a2].field);
   LoadLbxMessage_249F9(aBilltextLbx_3, 61, v9, 80);
   itoa(v3, v10, 10, 80);
   v4 = (char *)v9 - 1;   /* vlna 124: cil je sousedni buffer v9, ne &v8 */
@@ -1963,7 +1962,7 @@ char *GetResearchFieldName_10F772( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 < 75 )
-    return ((char *)(intptr_t)*(int *)((char *)&off_17D904 + 23 * a1));
+    return ((char *)(intptr_t)techFields_17D904[a1].name);
   strcpy(byte_17D640, (char *)dword_199170);
   return byte_17D640;
 }
@@ -1979,9 +1978,9 @@ char *GetTechNameWithLevel_10F7A1( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a1 < 204 )
-    return (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * a1);
+    return (char *)(intptr_t)techs_17E079[a1].name;
   v3 = *(uint8_t *)(a1 + (uint8_t *)&players_197F98[a2] + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
-  strcpy(byte_17D640, (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * a1));
+  strcpy(byte_17D640, (char *)(intptr_t)techs_17E079[a1].name);
   v4 = &byte_17D640[-1];
   do
     ++v4;

@@ -47,7 +47,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
   v4 = 23;
   v5 = LbxReload_126AFD(aTechnameLbx, (uint8_t)language_199CAE, dword_193178);
   ServiceAudioTick_FE8BE((int)v5, (int)v5, (int)v5, a3);
-  off_17D904 = v5;
+  techFields_17D904[0].name = (int)(intptr_t)v5;
   v6 = 0;
   do
   {
@@ -334,21 +334,14 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
 {
   int v4; // eax
   int v5; // eax
-  int v6; // edx
   int v7; // eax
-  int v8; // edx
   int v9; // eax
-  int v10; // edx
   int v11; // eax
-  int v12; // edx
   int v13; // eax
-  int v14; // edx
   int v15; // eax
-  int v16; // edx
   int v17; // eax
-  int v18; // edx
   int v19; // eax
-  int v20; // edx
+  int v20 = 0; // edx
   int v21; // ecx
   int v22; // eax
   int16_t v23; // si
@@ -358,77 +351,68 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
   int v27; // eax
   char *v28; // [esp-4h] [ebp-30h] BYREF
   char v29[40]; // [esp+0h] [ebp-2Ch] BYREF
-  int v30; // [esp+28h] [ebp-4h]
 
   ServiceAudioTick_FE8BE(a1, a2, a3, a4);
   ServiceAudioTick_FE8BE(0, a2, a3, a4);
   v5 = 1;
   do
   {
-    v6 = 13 * *(int16_t *)((char *)&word_17EB43 + 19 * (int16_t)v5++);
-    byte_17E085[v6] = 1;
+    techs_17E079[*(int16_t *)((uint8_t*)buildingTypes_17EB3D + 19 * (int16_t)v5++ + 6)].unknown12 = 1;
   }
   while ( (int16_t)v5 < 49 );
-  ServiceAudioTick_FE8BE(v5, v6, a3, a4);
+  ServiceAudioTick_FE8BE(v5, 0, a3, a4);
   v7 = 1;
   do
   {
-    v8 = 13 * *(int16_t *)((char *)&word_17EEE6 + 47 * (int16_t)v7++);
-    byte_17E085[v8] = 9;
+    techs_17E079[specialDevices_17EEE0[(int16_t)v7++].tech].unknown12 = 9;
   }
   while ( (int16_t)v7 < 40 );
-  ServiceAudioTick_FE8BE(v7, v8, a3, a4);
+  ServiceAudioTick_FE8BE(v7, 0, a3, a4);
   v9 = 1;
   do
   {
-    v10 = 13 * *(int16_t *)((char *)&word_17F63E + 15 * (int16_t)v9++);
-    byte_17E085[v10] = 7;
+    techs_17E079[armorTypes_17F638[(int16_t)v9++].tech].unknown12 = 7;
   }
   while ( (int16_t)v9 < 7 );
-  ServiceAudioTick_FE8BE(v9, v10, a3, a4);
+  ServiceAudioTick_FE8BE(v9, 0, a3, a4);
   v11 = 1;
   do
   {
-    v12 = 13 * *(int16_t *)((char *)&word_17F6A7 + 59 * (int16_t)v11++);
-    byte_17E085[v12] = 2;
+    techs_17E079[shieldTypes_17F6A1[(int16_t)v11++].tech].unknown12 = 2;
   }
   while ( (int16_t)v11 < 6 );
-  ServiceAudioTick_FE8BE(v11, v12, a3, a4);
+  ServiceAudioTick_FE8BE(v11, 0, a3, a4);
   v13 = 1;
   do
   {
-    v14 = 13 * word_17F80D[14 * (int16_t)v13++];
-    byte_17E085[v14] = 3;
+    techs_17E079[*(int16_t *)((uint8_t*)weaponTypes_17F803 + 28 * (int16_t)v13++ + 10)].unknown12 = 3;
   }
   while ( (int16_t)v13 < 46 );
-  ServiceAudioTick_FE8BE(v13, v14, a3, a4);
+  ServiceAudioTick_FE8BE(v13, 0, a3, a4);
   v15 = 1;
   do
   {
-    v16 = 13 * word_17FDF2[11 * (int16_t)v15++];
-    byte_17E085[v16] = 8;
+    techs_17E079[*(int16_t *)((uint8_t*)computerTypes_17FDEC + 22 * (int16_t)v15++ + 6)].unknown12 = 8;
   }
   while ( (int16_t)v15 < 6 );
   v17 = 1;
   do
   {
-    v18 = 13 * word_17FE76[23 * (int16_t)v17++];
-    byte_17E085[v18] = 5;
+    techs_17E079[*(int16_t *)((uint8_t*)driveTypes_17FE70 + 46 * (int16_t)v17++ + 6)].unknown12 = 5;
   }
   while ( (int16_t)v17 < 7 );
   v19 = 1;
   do
   {
-    v20 = 13 * word_17FFE8[5 * (int16_t)v19++];
-    byte_17E085[v20] = 4;
+    techs_17E079[*(int16_t *)((uint8_t*)fuelTypes_17FFE2 + 10 * (int16_t)v19++ + 6)].unknown12 = 4;
   }
   while ( (int16_t)v19 < 6 );
-  ServiceAudioTick_FE8BE(v19, v20, a3, a4);
+  ServiceAudioTick_FE8BE(v19, 0, a3, a4);
   v21 = 0;
   do
   {
     v22 = 13 * (int16_t)v21;
-    LOWORD(v22) = *(int16_t *)((char *)&word_17E07F + v22);
+    LOWORD(v22) = techs_17E079[(int16_t)v21].field;
     if ( (_WORD)v22 )
     {
       v20 = (int16_t)v22;
@@ -437,8 +421,7 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
         v23 = -1;
         for ( i = 0; i < 4 && v23 == -1; ++i )
         {
-          v30 = 23 * (int16_t)v22;
-          if ( !*(int16_t *)((char *)&word_17D90E[i] + v30) )
+          if ( !techFields_17D904[(int16_t)v22].techs[i] )
             v23 = i;
         }
         v20 = v23;
@@ -456,12 +439,12 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
           ExitWithMessage_126487(v29, (int)v29);
         }
         a3 = 23 * (int16_t)v22;
+        techFields_17D904[(int16_t)v22].techs[v23] = v21;
         v22 = v23;
-        *(int16_t *)((char *)&word_17D90E[v23] + a3) = v21;
       }
     }
     ++v21;
-    ServiceAudioTick_FE8BE(v22, v20, a3, a4);
+    ServiceAudioTick_FE8BE(v22, 0, a3, a4);
   }
   while ( (int16_t)v21 < 212 );
   ServiceAudioTick_FE8BE(0, v20, a3, a4);
@@ -513,7 +496,7 @@ int sub_5E481( int a1, int a2)
   {
     LOWORD(result) = 0;
   }
-  if ( byte_199CB4 == 1 && !byte_17E084[13 * a2] )
+  if ( byte_199CB4 == 1 && !techs_17E079[a2].available )
     LOWORD(result) = 0;
   if ( a2 == 52 && !byte_199CAF )
     LOWORD(result) = 0;
@@ -536,7 +519,6 @@ void sub_5E55F( int a1)
   int v11; // eax
   int16_t v12; // si
   int16_t j; // ax
-  int v14; // edx
   int16_t v15; // ax
   int v16; // edi
   int16_t v17; // si
@@ -545,11 +527,9 @@ void sub_5E55F( int a1)
   int16_t k; // si
   type_player *v21; // edx
   int16_t v22; // di
-  int v23; // ecx
   int v24; // edi
   type_player *v25; // eax
   int16_t m; // di
-  int v27; // ecx
   int v28; // edx
   int16_t v29; // [esp+Ch] [ebp-1Ch]
   int16_t v30 = 0; // [esp+10h] [ebp-18h]
@@ -589,15 +569,15 @@ void sub_5E55F( int a1)
   players_197F98[a1].researchTopics[0] = 3;
   while ( 1 )
   {
-    if ( *(int16_t *)((char *)&word_17E07F + 13 * v4) != 6 )
+    if ( techs_17E079[v4].field != 6 )
     {
-      if ( *(int16_t *)((char *)&word_17E07F + 13 * v4) )
+      if ( techs_17E079[v4].field )
       {
         if ( (!players_197F98[a1].traits[21]
-           || g_orion150 && sub_E41DB(*(int16_t *)((char *)&word_17E07F + 13 * v4)) == 1   /* 1.50 05E652: sub_1E27C6 */
-           || (v5 = *(int16_t *)((char *)&word_17E07F + 13 * v4), v5 == -1)
-           || *(int *)((char *)&dword_17D916 + 23 * v5) == 50
-           || *(int16_t *)((char *)&word_17E07F + 13 * v4) == 23)
+           || g_orion150 && sub_E41DB(techs_17E079[v4].field) == 1   /* 1.50 05E652: sub_1E27C6 */
+           || (v5 = techs_17E079[v4].field, v5 == -1)
+           || techFields_17D904[v5].cost == 50
+           || techs_17E079[v4].field == 23)
           && sub_5E481(a1, v4) )
         {
           players_197F98[a1].techs[v4] = 1;
@@ -658,7 +638,7 @@ void sub_5E55F( int a1)
         v12 = 1;
         for ( j = 0; j < 4 && v12; ++j )
         {
-          v12 = *(int16_t *)((char *)word_17D90E + 23 * v10 + 2 * j);
+          v12 = techFields_17D904[v10].techs[j];
           if ( players_197F98[a1].techs[v12] )
           {
             v33 = 1;
@@ -674,11 +654,10 @@ void sub_5E55F( int a1)
         {
           do
           {
-            v14 = 23 * v10;
             v15 = Random_1247A0(v29) - 1;
-            v16 = *(int16_t *)((char *)&word_17D90E[v15] + v14);
+            v16 = techFields_17D904[v10].techs[v15];
           }
-          while ( !sub_5E481(a1, *(int16_t *)((char *)&word_17D90E[v15] + v14)) );
+          while ( !sub_5E481(a1, techFields_17D904[v10].techs[v15]) );
           players_197F98[a1].techs[v16] = 1;
         }
         if ( ++v10 >= 74 )
@@ -703,19 +682,18 @@ void sub_5E55F( int a1)
                 if ( k >= 6 )
                 {
                   v24 = (int16_t)sub_FD335(a1);
-                  v31 = *(int16_t *)((char *)&word_17E07F + 13 * v24);
+                  v31 = techs_17E079[v24].field;
                   v25 = &players_197F98[a1];
                   v25->researchTopics[v31] = 3;
-                  *(_BYTE *)((uint8_t*)v25 + *(int16_t *)((char *)&word_17D90C + 23 * v31) + 196) = 2;
+                  *(_BYTE *)((uint8_t*)v25 + techFields_17D904[v31].next + 196) = 2;
                   if ( v25->traits[22] )
                   {
                     for ( m = 0; m < 4; ++m )
                     {
-                      v27 = 2 * m + 23 * v31;
-                      if ( !*(int16_t *)((char *)word_17D90E + v27) )
+                      if ( !techFields_17D904[v31].techs[m] )
                         break;
-                      if ( sub_5E481(a1, *(int16_t *)((char *)word_17D90E + v27)) )
-                        *(_BYTE *)(*(int16_t *)((char *)word_17D90E + v27) + (uint8_t *)&players_197F98[a1] + 279) = 3;
+                      if ( sub_5E481(a1, techFields_17D904[v31].techs[m]) )
+                        *(_BYTE *)(techFields_17D904[v31].techs[m] + (uint8_t *)&players_197F98[a1] + 279) = 3;
                     }
                   }
                   else
@@ -731,14 +709,13 @@ void sub_5E55F( int a1)
                   v21 = &players_197F98[a1];
                   v21->researchTopics[v32] = 3;
                   v22 = 0;
-                  *(_BYTE *)((uint8_t*)v21 + *(int16_t *)((char *)&word_17D90C + 23 * v32) + 196) = 2;
+                  *(_BYTE *)((uint8_t*)v21 + techFields_17D904[v32].next + 196) = 2;
                   while ( v22 < 4 )
                   {
-                    v23 = 2 * v22 + 23 * v32;
-                    if ( !*(int16_t *)((char *)word_17D90E + v23) )
+                    if ( !techFields_17D904[v32].techs[v22] )
                       break;
-                    if ( sub_5E481(a1, *(int16_t *)((char *)word_17D90E + v23)) )
-                      *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + *(int16_t *)((char *)word_17D90E + v23) + 279) = 3;
+                    if ( sub_5E481(a1, techFields_17D904[v32].techs[v22]) )
+                      *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + techFields_17D904[v32].techs[v22] + 279) = 3;
                     ++v22;
                   }
                 }
@@ -771,7 +748,7 @@ int sub_5EAE9(int a1)
   v1 = a1;
   v2 = (int16_t)a1;
   v3 = GetBestDrive_56726(a1);
-  LOWORD(v3) = byte_17FE92[46 * (int16_t)v3];
+  LOWORD(v3) = driveTypes_17FE70[(int16_t)v3].combatSpeed[2];
   result = 5 * v3;
   if ( (int16_t)v1 < 8 )
   {

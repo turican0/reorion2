@@ -1088,10 +1088,10 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
         add = (const char *)(base + 3753 * (int16_t)s2 + 21);
         break;
       case 0x86:
-        add = (const char *)(intptr_t)*(int *)((char *)&off_17D904 + 23 * (int16_t)s3);
+        add = (const char *)(intptr_t)techFields_17D904[(int16_t)s3].name;
         break;
       case 0x87:
-        add = (const char *)(intptr_t)*(int *)((char *)&off_17D904 + 23 * a4);
+        add = (const char *)(intptr_t)techFields_17D904[a4].name;
         break;
       case 0x88:
         add = (const char *)(base + 3753 * (int16_t)s4 + 1);
@@ -1109,10 +1109,10 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
         add = (const char *)(intptr_t)dword_192BF4[a4];
         break;
       case 0x8D:
-        add = (const char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * (int16_t)s8);
+        add = (const char *)(intptr_t)techs_17E079[(int16_t)s8].name;
         break;
       case 0x8E:
-        add = (const char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * (int16_t)s9);
+        add = (const char *)(intptr_t)techs_17E079[(int16_t)s9].name;
         break;
       case 0x8F:   /* "your" unless it is the player himself (21E73) */
         out[len] = 0;

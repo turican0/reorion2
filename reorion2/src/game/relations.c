@@ -75,13 +75,13 @@ void sub_4D18E()
   v0->unknown51 = 6;
   strcpy(((char *)v0), v1);
   v2 = &combatUnits_192864[numCombatUnits_1998C0];
-  v3 = word_180146 + word_180146 * *(int16_t *)((char *)&word_17F642 + 15 * v2->unknown51) / 100;
+  v3 = shipSizes_18001E[8].unknown8 + shipSizes_18001E[8].unknown8 * armorTypes_17F638[v2->unknown51].strength / 100;
   v2->unknown170 = v3;
   v2->unknown170 = 3 * v3;
-  v4 = word_180144 + word_180144 * *(int16_t *)((char *)&word_17F642 + 15 * v2->unknown51) / 100;
+  v4 = shipSizes_18001E[8].unknown6 + shipSizes_18001E[8].unknown6 * armorTypes_17F638[v2->unknown51].strength / 100;
   v2->unknown194 = v4;
   v2->unknown194 = 3 * v4;
-  v5 = (int16_t)((5 * word_180140 - (__CFSHL__((5 * word_180140) >> 31, 2) + 4 * ((5 * word_180140) >> 31))) >> 2) / 2;
+  v5 = (int16_t)((5 * shipSizes_18001E[8].unknown2 - (__CFSHL__((5 * shipSizes_18001E[8].unknown2) >> 31, 2) + 4 * ((5 * shipSizes_18001E[8].unknown2) >> 31))) >> 2) / 2;
   if ( g_orion150 )   /* 1.50 4D24A: word 23CD52 / 2 */
     v5 = *(uint16_t *)Hook150_Eseg(0x23CD52) >> 1;
   v2->unknown37 = g_orion150 ? 8 : 4;   /* 1.50 4D256 */
@@ -221,7 +221,7 @@ void sub_4D18E()
   v33->unknown173 = 66;
   v33->unknown59 = 0;
   v33->unknown192 = 0;
-  v35 = byte_180142;
+  v35 = (int8_t)shipSizes_18001E[8].unknown4;
   v33->unknown75 = 0;
   v33->unknown175 = v35;
   CalcDesignCombatStats_36470(((int)(intptr_t)v33));
@@ -1506,7 +1506,6 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
   int16_t v8; // si
   int v9; // ebx
-  int v10; // eax
   unsigned int v11; // ebx
   int v12; // edx
   int v13; // ebx
@@ -1547,21 +1546,19 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v25 = 1;
     GetTradeableTechs_27094(a1, v32, 0, 0xC343CB00, v24, v22, (int16_t *)&v27, 1);
     v9 = 0;
-    v10 = 0;
     do
     {
       if ( players_197F98[a1].techs[v9] == 3
-        && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v10)] > v26 )
+        && techFields_17D904[techs_17E079[v9].field].unknown22 > v26 )
       {
-        v26 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v10)];
+        v26 = techFields_17D904[techs_17E079[v9].field].unknown22;
       }
       if ( players_197F98[(int16_t)v32].techs[v9] == 3
-        && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v10)] > v25 )
+        && techFields_17D904[techs_17E079[v9].field].unknown22 > v25 )
       {
-        v25 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v10)];
+        v25 = techFields_17D904[techs_17E079[v9].field].unknown22;
       }
       ++v9;
-      v10 += 13;
     }
     while ( v9 < 204 );
     if ( v25 < v26 )
@@ -3931,7 +3928,6 @@ void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
 {
   int v7; // ebx
   int v8; // ebx
-  int v9; // eax
   int16_t v10; // ax
   int v11; // ecx
   int v12; // ecx
@@ -3971,19 +3967,17 @@ void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
       v23 = 1;
       v21 = 0;
       *a5 = 161;
-      v9 = 0;
       do
       {
         if ( players_197F98[a1].techs[v21] == 3
-          && (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v9)] > v23 )
+          && techFields_17D904[techs_17E079[v21].field].unknown22 > v23 )
         {
-          v23 = (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + v9)];
+          v23 = techFields_17D904[techs_17E079[v21].field].unknown22;
         }
         ++v21;
-        v9 += 13;
       }
       while ( v21 < 204 );
-      v7 = 5 * (uint8_t)byte_17D91A[23 * *(int16_t *)((char *)&word_17E07F + 13 * a4)] / v23;
+      v7 = 5 * techFields_17D904[techs_17E079[a4].field].unknown22 / v23;
       break;
     case 4:
       *a5 = 164;

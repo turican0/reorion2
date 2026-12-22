@@ -348,11 +348,11 @@ int sub_CED16(int result, _WORD *a2)
   if ( *(_BYTE *)(result + 36) )
     result = sub_CEC99((int)off_17E0EE, *(uint8_t *)(result + 36), a2);
   if ( v2[41] )
-    result = sub_CEC99(*(int *)((char *)&off_17E079 + 13 * v2[41]), v2[42], a2);
+    result = sub_CEC99(techs_17E079[v2[41]].name, v2[42], a2);
   if ( v2[43] )
-    result = sub_CEC99(*(int *)((char *)&off_17E079 + 13 * v2[43]), v2[44], a2);
+    result = sub_CEC99(techs_17E079[v2[43]].name, v2[44], a2);
   if ( v2[45] )
-    return sub_CEC99(*(int *)((char *)&off_17E079 + 13 * v2[45]), v2[46], a2);
+    return sub_CEC99(techs_17E079[v2[45]].name, v2[46], a2);
   return result;
 }
 

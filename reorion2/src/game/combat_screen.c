@@ -252,7 +252,7 @@ int16_t DrawCombatInfoPanel_2CBCC( int a1, int a2, int a3)
     FlicDraw_12A478(v46, v44, v9);
     v10 = GetBestArmor_5685F(combatUnits_192864[0].unknown32);
     v39 = (int16_t)(88 * v8 / ((g_orion150 ? *(int16_t *)Hook150_Eseg(0x23CD3E) : 100)   /* 1.50 02CCE6, 02CCEB: sub_1E4AD9 */
-                               * (*(int16_t *)((char *)&word_17F642 + 15 * v10) + 100) / 0x64u)) / 2;
+                               * (armorTypes_17F638[v10].strength + 100) / 0x64u)) / 2;
     SetWindow_128AB6(0, 0, v39 + v42, 479);
     EnableClipping_12B634();
     v11 = LbxCacheLoad_127C27(aCombatLbx_0, 87, lbxCachePool_193174);
@@ -320,8 +320,8 @@ LABEL_27:
     {
       v19 = sub_4A884(combatColony_199878);
     }
-    v20 = word_180024[18 * v19];
-    v21 = v20 * *(int16_t *)((char *)&word_17F642 + 15 * combatUnits_192864[a3].unknown51) / 100 + v20;
+    v20 = shipSizes_18001E[v19].unknown6;
+    v21 = v20 * armorTypes_17F638[combatUnits_192864[a3].unknown51].strength / 100 + v20;
     if ( CombatUnitHasWorkingSystem_4B0D3(a3, 14) )
       v21 *= 3;
     v22 = v21 - combatUnits_192864[a3].unknown194;
@@ -981,11 +981,11 @@ LABEL_8:
       v6 = 2;
 LABEL_23:
     v14 = &combatUnits_192864[curCombatUnit_1998F8];
-    if ( (byte_17F80F[28 * v14->weapons[(int16_t)v51].unknown0] == 1
-       || byte_17F80F[28 * v14->weapons[(int16_t)v51].unknown0] == 3
-       || byte_17F80F[28 * v14->weapons[(int16_t)v51].unknown0] == 4)
+    if ( (weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 1
+       || weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 3
+       || weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 4)
       && !(uint16_t)combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown6
-      || (v15 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51, byte_17F80F[28 * *(int16_t *)(v15 + 82)] == 2)
+      || (v15 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51, weaponTypes_17F803[*(int16_t *)(v15 + 82)].type == 2)
       && *(int16_t *)(v15 + 88) > 0
       || (v16 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51, !*(_BYTE *)(v16 + 91))
       && *(_BYTE *)(v16 + 92) != 1 )
@@ -1080,9 +1080,9 @@ LABEL_49:
 LABEL_62:
     v28 = 11 * (int16_t)v51;
     v29 = v28 + 313 * curCombatUnit_1998F8 + ((int)(intptr_t)combatUnits_192864);
-    if ( byte_17F80F[28 * *(int16_t *)(v29 + 82)] == 1
-      || byte_17F80F[28 * *(int16_t *)(v29 + 82)] == 3
-      || byte_17F80F[28 * *(int16_t *)(v29 + 82)] == 4
+    if ( weaponTypes_17F803[*(int16_t *)(v29 + 82)].type == 1
+      || weaponTypes_17F803[*(int16_t *)(v29 + 82)].type == 3
+      || weaponTypes_17F803[*(int16_t *)(v29 + 82)].type == 4
       || *(_WORD *)(v29 + 82) == 33 )
     {
       v30 = (char *)v44 - 1;   /* vlna 124: cil je sousedni buffer v44, ne &v43 */
@@ -1094,9 +1094,9 @@ LABEL_62:
       itoa(combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown6, v45, 10, v6);
       goto LABEL_99;
     }
-    if ( byte_17F80F[28 * *(int16_t *)(v29 + 82)] != 2 )
+    if ( weaponTypes_17F803[*(int16_t *)(v29 + 82)].type != 2 )
     {
-      if ( byte_17F80F[28 * *(int16_t *)(v29 + 82)] )
+      if ( weaponTypes_17F803[*(int16_t *)(v29 + 82)].type )
         goto LABEL_102;
       v34 = (char *)v44 - 1;   /* vlna 124: cil je sousedni buffer v44, ne &v43 */
       do
@@ -1250,7 +1250,7 @@ void sub_2E98D()
       SetFontCharSpacing_120E8C(1);
       v8 = v4;
       v4 += 11;
-      Print_1212B3(123, v8, *(int *)((char *)&off_17EEE0 + 47 * v6));
+      Print_1212B3(123, v8, specialDevices_17EEE0[v6].name);
     }
     if ( ++v6 >= 39 )
     {
@@ -2608,7 +2608,7 @@ LABEL_28:
       else
       {
         v31 = v139;
-        v32 = ((char *)(intptr_t)*(int *)((char *)&off_17F638 + 15 * (uint8_t)byte_199A45));
+        v32 = ((char *)(intptr_t)armorTypes_17F638[(uint8_t)byte_199A45].name);
         v33 = v152;
       }
       Print_1212B3(v33, v31, v32);
@@ -2627,7 +2627,7 @@ LABEL_28:
       SetFontStyleShadow_120CCB(1, (int)&v118);
       if ( (uint8_t)byte_199A32 <= 9u )
       {
-        itoa(Hook150_1E0A60(driveSpeedTable_17FE9C[23 * (uint8_t)byte_199A43], v150), v109, 10, v36);   /* 1.50 310F9 */
+        itoa(Hook150_1E0A60(driveTypes_17FE70[(uint8_t)byte_199A43].speed, v150), v109, 10, v36);   /* 1.50 310F9 */
         strcpy(v105, "^ ");
         /* vlna 73: puvodne `v104 = v105; v37 = (char *)&v104 + 3;` -
            v asm lezi v104 tesne pred bufferem v105, takze &v104+4 je
@@ -2653,7 +2653,7 @@ LABEL_28:
       {
         v41 = GetBestArmor_5685F(combatUnits_192864[0].unknown32);
         itoa((int16_t)((g_orion150 ? *(int16_t *)Hook150_Eseg(0x23CD3E) : 100)   /* 1.50 0311D7, 0311DC: sub_1E4AD9 */
-                       * (*(int16_t *)((char *)&word_17F642 + 15 * v41) + 100) / 100), v109, 10, v39);
+                       * (armorTypes_17F638[v41].strength + 100) / 100), v109, 10, v39);
         strcpy(v105, "^ ");
         /* vlna 73: puvodne `v104 = v105; v42 = (char *)&v104 + 3;` -
            v asm lezi v104 tesne pred bufferem v105, takze &v104+4 je
@@ -2737,8 +2737,8 @@ LABEL_28:
           {
             v48 = Hook150_1E0ADF(combatColony_199878);   /* 1.50 31348 */
           }
-          v49 = word_180024[18 * v48]
-              + *(int16_t *)((char *)&word_17F642 + 15 * (uint8_t)byte_199A45) * word_180024[18 * v48] / 100;
+          v49 = shipSizes_18001E[v48].unknown6
+              + armorTypes_17F638[(uint8_t)byte_199A45].strength * shipSizes_18001E[v48].unknown6 / 100;
           if ( g_orion150 && byte_199CB4 )   /* 1.50 031382: sub_1E1556 */
             v49 = 0;
           if ( (uint16_t)GetBit_1276F0((int)&byte_199A5E, 0xEu) )
@@ -2802,7 +2802,7 @@ LABEL_28:
         SetFontStyleShadow_120CCB(2, (int)&v110);
         if ( (uint8_t)byte_199A38 <= 6u )
         {
-          Print_1212B3(v152, v53, *(int *)((char *)&off_17F6A1 + 59 * (uint8_t)byte_199A38));
+          Print_1212B3(v152, v53, shieldTypes_17F6A1[(uint8_t)byte_199A38].name);
           if ( byte_199A38 )
           {
             SetFontStyleShadow_120CCB(1, (int)&v118);
@@ -2869,7 +2869,7 @@ LABEL_28:
         else
         {
           LoadKenText_58F1E(22, v106, 80);
-          v104 = (char *)word_17FE00[11 * (uint8_t)byte_199A44];
+          v104 = (char *)computerTypes_17FDEC[(uint8_t)byte_199A44].strength;
           v68 = v139;
           v69 = v105;
           sprintf(v105, v106, v104);
@@ -2882,7 +2882,7 @@ LABEL_28:
             v104 = 0;
           else
           {
-            int def = *(int16_t *)((char *)&word_17F6C1 + 59 * (int16_t)GetBestShield_5679E((uint8_t)byte_199A32));
+            int def = shieldTypes_17F6A1[(int16_t)GetBestShield_5679E((uint8_t)byte_199A32)].strength;
 
             if ( g_orion150 && !((int16_t)GetCombatColonyDefenseFlags_3A142(0, 0) && !(int16_t)CombatUnitHasWorkingSystem_4B0D3(0, 7)) )   /* 1.50 0317F3: sub_1E0B45 */
               v104 = (char *)(intptr_t)(byte_199A38 > 0 ? word_199A39 : 0);
@@ -3020,7 +3020,7 @@ LABEL_169:
         }
         v84 = v139;
         Print_1212B3(v134, v139, v105);
-        v85 = byte_17F80F[28 * *(int16_t *)((char *)&word_199A64 + 11 * v156)];
+        v85 = (int8_t)weaponTypes_17F803[*(int16_t *)((char *)&word_199A64 + 11 * v156)].type;
         if ( v85 )
         {
           if ( (uint8_t)v85 <= 1u )
@@ -3035,7 +3035,7 @@ LABEL_169:
             v132 = v158;
             v87 = v137;
             v147 = v135;
-            while ( (uint8_t)byte_17F810[28 * *(int16_t *)((char *)&word_199A64 + 11 * v156)] > (int16_t)v149 )
+            while ( weaponTypes_17F803[*(int16_t *)((char *)&word_199A64 + 11 * v156)].unknown13 > (int16_t)v149 )
             {
               if ( *(int16_t *)((char *)&word_199A6A + 11 * v156) )
               {
@@ -3095,7 +3095,7 @@ LABEL_190:
                   ++v93;
                 strcpy(v93, ", ");
               }
-              v94 = ((char *)(intptr_t)*(int *)((char *)&off_17FD0F + 15 * i));
+              v94 = ((char *)(intptr_t)weaponMods_17FD0F[i].name);
               /* vlna 73: puvodne `v104 = v105; v95 = (char *)&v104 + 3;` -
                  v asm lezi v104 tesne pred bufferem v105, takze &v104+4 je
                  v105[0] a smycka hleda konec retezce (strcat). Na x64 ma ukazatel
@@ -3157,7 +3157,7 @@ LABEL_204:
                 v103 = v100;
               else
                 v103 = v157;
-              Print_1212B3(v103, v139, *(int *)((char *)&off_17EEE0 + 47 * v156));
+              Print_1212B3(v103, v139, specialDevices_17EEE0[v156].name);
               ++v97;
             }
             if ( ++v156 >= 39 )
@@ -4625,7 +4625,7 @@ int sub_33F60( int a1, int a2, int a3, int a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v27 = a2;
-  v35 = word_17F815[14 * a3] & 0x80;
+  v35 = weaponTypes_17F803[a3].unknown18 & 0x80;
   v6 = CombatUnitHasWorkingSystem_4B0D3(a1, 35);
   if ( word_19987E || word_1998CE )
     v32 = 12;
@@ -5778,8 +5778,8 @@ LABEL_27:
     }
     if ( g_orion150 ? *(uint8_t *)((uint8_t*)v10 + 31) != 0xFF : v10->unknown49 != 0 )   /* 1.50 0358E2: byte +1Fh == -1 */
     {
-      v16 = word_180024[18 * v10->unknown37];
-      v14 = v16 + v16 * *(int16_t *)((char *)&word_17F642 + 15 * v10->unknown51) / 100;
+      v16 = shipSizes_18001E[v10->unknown37].unknown6;
+      v14 = v16 + v16 * armorTypes_17F638[v10->unknown51].strength / 100;
     }
     else
     {
@@ -5787,21 +5787,21 @@ LABEL_27:
       if ( v13 < 3u )
       {
         if ( v13 == 2 )
-          a4 = word_1800FC * *(int16_t *)((char *)&word_17F642 + 15 * v10->unknown51) / 100
-             + word_1800FC;
+          a4 = shipSizes_18001E[6].unknown6 * armorTypes_17F638[v10->unknown51].strength / 100
+             + shipSizes_18001E[6].unknown6;
         goto LABEL_24;
       }
       if ( v13 <= 3u )
       {
-        v14 = *(int16_t *)((char *)&word_17F642 + 15 * v10->unknown51) * word_1800FC / 100;
-        v15 = word_180120;
+        v14 = armorTypes_17F638[v10->unknown51].strength * shipSizes_18001E[6].unknown6 / 100;
+        v15 = shipSizes_18001E[7].unknown6;
       }
       else
       {
         if ( v13 != 4 )
           goto LABEL_24;
-        v14 = word_1800FC * *(int16_t *)((char *)&word_17F642 + 15 * v10->unknown51) / 100;
-        v15 = word_180144;
+        v14 = shipSizes_18001E[6].unknown6 * armorTypes_17F638[v10->unknown51].strength / 100;
+        v15 = shipSizes_18001E[8].unknown6;
       }
       LOWORD(v14) = v15 + v14;
     }
@@ -5867,7 +5867,7 @@ int16_t sub_35C7F( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &combatUnits_192864[a1];
   if ( (int16_t)v1->unknown258 > 0 )
-    return word_17FE00[11 * v1->unknown50];
+    return computerTypes_17FDEC[v1->unknown50].strength;
   else
     return 0;
 }
@@ -6329,13 +6329,13 @@ void CalcDesignCombatStats_36470(int a1)
   v2 = *(uint8_t *)(a1 + 37);
   v10 = v2;
   if ( *(_BYTE *)(a1 + 49) )
-    *(_WORD *)(a1 + 202) = word_18002A[18 * v2];
+    *(_WORD *)(a1 + 202) = shipSizes_18001E[v2].unknown12;
   else
     *(_WORD *)(a1 + 202) = 0;
   if ( (uint16_t)GetBit_1276F0(a1 + 76, 0x1Bu) && !(uint16_t)GetBit_1276F0(a1 + 178, 0x1Bu) )
     *(_WORD *)(a1 + 202) *= 3;
   v11 = 0;
-  *(_WORD *)(a1 + 204) = word_180028[18 * v10];
+  *(_WORD *)(a1 + 204) = shipSizes_18001E[v10].unknown10;
   if ( g_orion150 && *(int8_t *)(a1 + 50) <= 0 )   /* 1.50 0364F1, 0364F6: sub_1E317C */
     *(_WORD *)(a1 + 204) = 0;
   do
@@ -6394,14 +6394,14 @@ void CalcDesignCombatStats_36470(int a1)
 
           if ( c >= 6 )
             c = c - 4 + (*Hook150_Eseg(0x23F09F) != 0);
-          v9 = *(int16_t *)((char *)&word_17EEE8 + 47 * v8 + 2 * c) / 10;
+          v9 = specialDevices_17EEE0[v8].unknown8[c] / 10;
           if ( v9 <= 1 )
             v9 = 1;
           *(_WORD *)(a1 + 2 * v7 + 238) = v9 + 1;
         }
         else
         {
-        v9 = *(int16_t *)((char *)&word_17EEE8 + 47 * v8 + 2 * v10) / 10;
+        v9 = specialDevices_17EEE0[v8].unknown8[v10] / 10;
         if ( v9 <= 1 )
           LOWORD(v9) = 1;
         *(_WORD *)(a1 + 2 * v7 + 238) = v9;
@@ -6413,7 +6413,7 @@ void CalcDesignCombatStats_36470(int a1)
     ++v8;
   }
   if ( *(_BYTE *)(a1 + 38) )
-    *(_WORD *)(a1 + 254) = word_18002C[18 * v10];
+    *(_WORD *)(a1 + 254) = shipSizes_18001E[v10].unknown14;
   else
     *(_WORD *)(a1 + 254) = 0;
   qmemcpy((void *)(a1 + 256), (void *)(a1 + 202), 0x36u);
@@ -6827,7 +6827,7 @@ int16_t sub_36C9C( int a1, int a2, int a3, int a4)
   if ( (_WORD)v7 )
   {
     v7 = ((int)(intptr_t)combatMissiles_192B14) + 26 * v6;
-    if ( byte_17F80F[28 * combatMissiles_192B14[v6].unknown0] != 2 && combatMissiles_192B14[v6].unknown15 > 0 )
+    if ( weaponTypes_17F803[combatMissiles_192B14[v6].unknown0].type != 2 && combatMissiles_192B14[v6].unknown15 > 0 )
     {
       v8 = 0;
       do
@@ -6857,7 +6857,7 @@ int16_t sub_36C9C( int a1, int a2, int a3, int a4)
         v26 = 313 * a1;
         v17 = ((int)(intptr_t)combatUnits_192864) + v26 + 11 * i;
         *(_BYTE *)(v17 + 90) = 1;
-        if ( !byte_17F80F[28 * v11] && (*(_BYTE *)(v17 + 86) & 4) != 0 || v16 || v11 == 33 )
+        if ( !weaponTypes_17F803[v11].type && (*(_BYTE *)(v17 + 86) & 4) != 0 || v16 || v11 == 33 )
         {
           v29 = v32 - v30;
           v28 = v34 - v33;
@@ -6968,7 +6968,7 @@ void sub_36ED1( int a1, int a2, int a3, int a4, int a5)
                 v11 = 11 * (int16_t)v26 + v23 + ((int)(intptr_t)combatUnits_192864);
                 v24 = 11 * (int16_t)v26;
                 v19[(int16_t)v26] = *(char *)(v11 + 90);
-                if ( byte_17F80F[28 * *(int16_t *)(v11 + 82)]
+                if ( weaponTypes_17F803[*(int16_t *)(v11 + 82)].type
                   || *(char *)(v11 + 90) == -1
                   || (*(_BYTE *)(v11 + 86) & 2) != 0
                   || (*(_BYTE *)(v11 + 86) & 4) != 0 )
@@ -7038,7 +7038,7 @@ int sub_37173( int a1)
     v3 = 11 * v2 + ((int)(intptr_t)combatUnits_192864) + 313 * a1;
     v4 = (uint16_t)combatUnits_192864[a1].weapons[v2].unknown0;
     if ( v4 > 0
-      && !byte_17F80F[28 * v4]
+      && !(int8_t)weaponTypes_17F803[v4].type
       && (*(_BYTE *)(v3 + 86) & 2) == 0
       && (*(_BYTE *)(v3 + 86) & 4) == 0
       && combatUnits_192864[a1].weapons[v2].unknown9 )
@@ -7262,7 +7262,7 @@ void sub_37308(int a1, int a2, int a3, int a4)
       sprintf(v26, "%d", g_orion150 ? 1 : v_cnt[11 + i]);   /* 1.50 0379B1: mov eax, 1 */
       CAT_37308(v26);
       CAT_37308((char *)&off_178CE6);
-      CAT_37308((char *)(intptr_t)*(int *)((char *)&off_17EEE0 + 47 * (int16_t)sub_37254(v2FA, i)));
+      CAT_37308((char *)(intptr_t)specialDevices_17EEE0[(int16_t)sub_37254(v2FA, i)].name);
       CAT_37308((char *)&off_178CE6);
       /* 1.50 037A47: sub_1E2DC2 - 45 while the special still works */
       LoadKenText_58F1E(g_orion150 && *(int16_t *)(v_s2 + 292 + 2 * i) > 0 ? 45 : 46, vFE, 80);
@@ -7656,7 +7656,7 @@ int16_t sub_38656( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
   v2 = CombatUnitHasWorkingSystem_4B0D3(a1, 24);
-  result = 5 * word_18002A[18 * combatUnits_192864[v1].unknown37];
+  result = 5 * shipSizes_18001E[combatUnits_192864[v1].unknown37].unknown12;
   if ( g_orion150 && (uint16_t)combatUnits_192864[v1].unknown69 == 0x7FFF )   /* 1.50 038674, 038684: sub_1E2359, sub_1E236F */
   {
     result = (int16_t)(result * 77);
@@ -7664,7 +7664,7 @@ int16_t sub_38656( int a1)
     return result;
   }
   if ( v2 )
-    return 15 * word_18002A[18 * combatUnits_192864[v1].unknown37];
+    return 15 * shipSizes_18001E[combatUnits_192864[v1].unknown37].unknown12;
   return result;
 }
 

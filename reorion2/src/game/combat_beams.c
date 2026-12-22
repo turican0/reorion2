@@ -414,7 +414,7 @@ int sub_A8197(int a1, int a2, int a3, int a4, int a16, int a17, int a18, int a19
   word_182439 = -1;
   word_18243B = -1;
   if ( *(_WORD *)(intptr_t)a18 == 46
-    || (result = 28 * (int16_t)*(_WORD *)(intptr_t)a18, !byte_17F80F[result]) )
+    || (result = 28 * (int16_t)*(_WORD *)(intptr_t)a18, !weaponTypes_17F803[(int16_t)*(_WORD *)(intptr_t)a18].type) )
   {
     HIWORD(a13) = combatUnits_192864[v112].unknown35;
     v23 = 313 * v109;
@@ -3274,7 +3274,7 @@ void sub_AC136(int a1, int a2, int a3)
   }
   v_dx = 0;   /* AC350 */
   for ( v_bx = 0; v_bx < v14; ++v_bx )
-    v_dx += (int16_t)((Random_1247A0((int16_t)(word_17F819[14 * 34] - word_17F817[14 * 34] + 1)) + word_17F817[14 * 34] - 1)
+    v_dx += (int16_t)((Random_1247A0((int16_t)(weaponTypes_17F803[34].unknown22 - weaponTypes_17F803[34].unknown20 + 1)) + weaponTypes_17F803[34].unknown20 - 1)
                     * (combatUnits_192864[v_si].unknown37 + 1));
   v_dx = (int16_t)(v_dx * word_199224[combatUnits_192864[v24].unknown32] / 100);   /* AC3A0 */
   if ( combatUnits_192864[v_si].unknown192 + v_dx > combatUnits_192864[v_si].unknown170 )
@@ -3979,10 +3979,10 @@ LABEL_32:
     goto LABEL_33;
   }
 LABEL_36:
-  v22 = 14 * v33;
+  v22 = v33;
   v23 = word_199224[combatUnits_192864[v29].unknown32];
-  v24 = v23 * word_17F817[v22] / 100;
-  v25 = v23 * word_17F819[v22] / 100;
+  v24 = v23 * weaponTypes_17F803[v22].unknown20 / 100;
+  v25 = v23 * weaponTypes_17F803[v22].unknown22 / 100;
   v26 = 0;
   v27 = v25 - v24;
   while ( v26 < (int16_t)v35 )
@@ -4368,7 +4368,7 @@ _BOOL1 sub_AD98A( int a1, int a2, int a3)
     sub_112C96(v21, 10);
     ReleaseBlock_1113CC(mainPool_192ED4, 10);
   }
-  v15 = (int16_t)v28 * word_17FC41 * word_199224[combatUnits_192864[a1].unknown32] / 100;
+  v15 = (int16_t)v28 * weaponTypes_17F803[38].unknown22 * word_199224[combatUnits_192864[a1].unknown32] / 100;
   v32 = 0;
   v34 = 0;
   v35 = 0;
@@ -4874,8 +4874,8 @@ LABEL_103:
     v39 = ((int)(intptr_t)combatMissiles_192B14);
     if ( combatMissiles_192B14[(int16_t)v38].unknown0 <= 0 )
       goto LABEL_133;
-    v41 = 28 * combatMissiles_192B14[(int16_t)v38].unknown0;
-    if ( byte_17F80F[v41] == 2 || byte_17F80F[v41] == 4 && Random_1247A0(2u) == 1 )
+    v41 = combatMissiles_192B14[(int16_t)v38].unknown0;
+    if ( weaponTypes_17F803[v41].type == 2 || weaponTypes_17F803[v41].type == 4 && Random_1247A0(2u) == 1 )
       goto LABEL_133;
     v42 = 26 * (int16_t)v38;
     v43 = v42 + ((int)(intptr_t)combatMissiles_192B14);
@@ -4898,8 +4898,8 @@ LABEL_103:
         v46 = 0;
         for ( j = 0; j < a5; ++j )
         {
-          v96 = word_17FCE9;
-          v46 += word_17FCE7 + Random_1247A0(word_17FCE9 - word_17FCE7 + 1) - 1;
+          v96 = weaponTypes_17F803[44].unknown22;
+          v46 += weaponTypes_17F803[44].unknown20 + Random_1247A0(weaponTypes_17F803[44].unknown22 - weaponTypes_17F803[44].unknown20 + 1) - 1;
         }
 LABEL_113:
         v48 = 313 * (int16_t)v89;
@@ -4912,8 +4912,8 @@ LABEL_114:
         v46 = 0;
         for ( k = 0; k < a5; ++k )
         {
-          v96 = word_17FC09;
-          v46 += word_17FC07 + Random_1247A0(word_17FC09 - word_17FC07 + 1) - 1;
+          v96 = weaponTypes_17F803[36].unknown22;
+          v46 += weaponTypes_17F803[36].unknown20 + Random_1247A0(weaponTypes_17F803[36].unknown22 - weaponTypes_17F803[36].unknown20 + 1) - 1;
         }
         v49 = 313 * (int16_t)v89;
         v48 = ((int)(intptr_t)combatUnits_192864);
@@ -4922,8 +4922,8 @@ LABEL_114:
         v46 = 0;
         for ( m = 0; m < a5; ++m )
         {
-          v96 = word_17F985;
-          v46 += word_17F983 + Random_1247A0(word_17F985 - word_17F983 + 1) - 1;
+          v96 = weaponTypes_17F803[13].unknown22;
+          v46 += weaponTypes_17F803[13].unknown20 + Random_1247A0(weaponTypes_17F803[13].unknown22 - weaponTypes_17F803[13].unknown20 + 1) - 1;
         }
         goto LABEL_113;
     }
@@ -4962,8 +4962,8 @@ LABEL_133:
         v60 = 0;
         for ( ii = 0; ii < a5; ++ii )
         {
-          v96 = word_17FCE9;
-          v60 += word_17FCE7 + Random_1247A0(word_17FCE9 - word_17FCE7 + 1) - 1;
+          v96 = weaponTypes_17F803[44].unknown22;
+          v60 += weaponTypes_17F803[44].unknown20 + Random_1247A0(weaponTypes_17F803[44].unknown22 - weaponTypes_17F803[44].unknown20 + 1) - 1;
         }
         v62 = 313 * (int16_t)v89;
         v63 = ((int)(intptr_t)combatUnits_192864);
@@ -4979,8 +4979,8 @@ LABEL_141:
         v60 = 0;
         for ( jj = 0; jj < a5; ++jj )
         {
-          v97 = word_17FC09;
-          v60 += word_17FC07 + Random_1247A0(word_17FC09 - word_17FC07 + 1) - 1;
+          v97 = weaponTypes_17F803[36].unknown22;
+          v60 += weaponTypes_17F803[36].unknown20 + Random_1247A0(weaponTypes_17F803[36].unknown22 - weaponTypes_17F803[36].unknown20 + 1) - 1;
         }
         v63 = 313 * (int16_t)v89;
         v62 = ((int)(intptr_t)combatUnits_192864);
@@ -4989,8 +4989,8 @@ LABEL_141:
         v69 = 0;
         for ( kk = 0; kk < a5; ++kk )
         {
-          v96 = word_17F985;
-          v69 += word_17F983 + Random_1247A0(word_17F985 - word_17F983 + 1) - 1;
+          v96 = weaponTypes_17F803[13].unknown22;
+          v69 += weaponTypes_17F803[13].unknown20 + Random_1247A0(weaponTypes_17F803[13].unknown22 - weaponTypes_17F803[13].unknown20 + 1) - 1;
         }
         v65 = word_199224[combatUnits_192864[(int16_t)v89].unknown32];
         v66 = v69;

@@ -331,8 +331,8 @@ void sub_AFD42(int a1)
     LODWORD(v1) = SWORD2(v1) + ((int)(intptr_t)v9);
     if ( *(_BYTE *)((uint32_t)v1 + 279) == 3 )
     {
-      v6 = *(_BYTE *)((uint8_t*)v9 + *(int16_t *)((char *)&word_17EB43 + 19 * SWORD2(v1)) + 279) == 3;
-      v4 = *(int *)((char *)&off_17E079 + 13 * SWORD2(v1));
+      v6 = *(_BYTE *)((uint8_t*)v9 + buildingTypes_17EB3D[SWORD2(v1)].tech + 279) == 3;
+      v4 = techs_17E079[SWORD2(v1)].name;
       v3 = *(uint8_t *)((uint32_t)v1 + 279);
       v2 = (char *)GetEString_CDF5C(15);
       v1 = sprintf(v8, v2, v3, (char *)(intptr_t)v4, v6);
@@ -985,7 +985,7 @@ void sub_B0AE3(int a1)
   int v1; // [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( byte_17EB4B[19 * (int16_t)a1] == 7 )
+  if ( buildingTypes_17EB3D[(int16_t)a1].unknown14 == 7 )
     FlicDrawCentered_C5CFF(244, 56, (int16_t *)(intptr_t)sub_BE306(a1));
   else
     sub_B0A9C(a1);
@@ -997,7 +997,7 @@ void sub_B0AE3(int a1)
   v1 = 2;
   SetFontStyleShadow_120CCB(3, &unk_1827AD);
   PrintBuildItemCosts_B3B56((int16_t)curColony_19F7A8, a1, (_WORD *)&v1);
-  sub_AFB0D(209, 119, 248, *(int16_t *)((char *)word_17EB43 + 19 * (int16_t)a1));
+  sub_AFB0D(209, 119, 248, buildingTypes_17EB3D[(int16_t)a1].tech);
 }
 
 
@@ -1021,7 +1021,7 @@ int64_t sub_B0BAE(int16_t *a1, int a2, int a3, unsigned int a4)
   {
     if ( !(uint16_t)GetBit_1276F0((int)(intptr_t)a1 + 5, i) )   /* B0C3A */
       continue;
-    v9 = (char *)(intptr_t)*(int *)((char *)&off_17FD0F + 15 * i);
+    v9 = (char *)(intptr_t)weaponMods_17FD0F[i].name;
     if ( i == 1 || i == 2 )
     {
       strcat(v19, v9);
@@ -1153,19 +1153,19 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
   v11 = (char *)GetEString_CDF5C(99);
   v12 = sprintf(v75, v11, &unk_179D8D, &unk_179D90, v53);
   v75 += v12;
-  v54 = *(int *)((char *)&off_17F6A1 + 59 * *(uint8_t *)(a1 + 18));
+  v54 = shieldTypes_17F6A1[*(uint8_t *)(a1 + 18)].name;
   v13 = (char *)GetEString_CDF5C(119);
   v14 = sprintf(v75, v13, &unk_179D8D, &unk_179D90, (char *)(intptr_t)v54);
   v75 += v14;
-  v55 = *(int *)((char *)&off_17FDEC + 22 * *(uint8_t *)(a1 + 21));
+  v55 = computerTypes_17FDEC[*(uint8_t *)(a1 + 21)].name;
   v15 = (char *)GetEString_CDF5C(98);
   v16 = sprintf(v75, v15, &unk_179D8D, &unk_179D90, (char *)(intptr_t)v55);
   v75 += v16;
-  v56 = *(int *)((char *)&off_17F638 + 15 * *(uint8_t *)(a1 + 22));
+  v56 = armorTypes_17F638[*(uint8_t *)(a1 + 22)].name;
   v17 = (char *)GetEString_CDF5C(91);
   v18 = sprintf(v75, v17, &unk_179D8D, &unk_179D90, (char *)(intptr_t)v56);
   v75 += v18;
-  v57 = *(int *)((char *)&off_17FE70 + 46 * *(uint8_t *)(a1 + 19));
+  v57 = driveTypes_17FE70[*(uint8_t *)(a1 + 19)].name;
   v19 = (char *)GetEString_CDF5C(104);
   v20 = sprintf(v75, v19, &unk_179D8D, &unk_179D90, (char *)(intptr_t)v57);
   v75 += v20;
@@ -1257,9 +1257,9 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
         v41 = sprintf(v75, v40, &unk_179D8D);
         v75 += v41;
       }
-      if ( (int16_t)GetStringWidth_12066F(*(int *)((char *)&off_17EEE0 + 47 * v38)) <= 115 )
+      if ( (int16_t)GetStringWidth_12066F(specialDevices_17EEE0[v38].name) <= 115 )
       {
-        v59 = *(int *)((char *)&off_17EEE0 + 47 * v38);
+        v59 = specialDevices_17EEE0[v38].name;
         if ( (int16_t)v77 % 2 )
           v43 = 90;
         else
@@ -1271,7 +1271,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
       }
       else
       {
-        v42 = ((char *)(intptr_t)*(int *)((char *)&off_17EEE0 + 47 * v38));
+        v42 = ((char *)(intptr_t)specialDevices_17EEE0[v38].name);
         ++v67;
         strcpy(v71, v42);
         v71 += 200;
@@ -1990,7 +1990,7 @@ void QueueShipRefit_B2190()
       0x63u);
     v4 = ships_197F9C;
     ships_197F9C[v1].status = 4;
-    v5 = word_18001E[18 * v4[v1].design.size];
+    v5 = shipSizes_18001E[v4[v1].design.size].unknown0;
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
@@ -2000,7 +2000,7 @@ void QueueShipRefit_B2190()
                                                                          * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
-      v7 = word_18001E[18 * ships_197F9C[v1].design.size];
+      v7 = shipSizes_18001E[ships_197F9C[v1].design.size].unknown0;
       v6 = (int)(v7 - (__CFSHL__(HIDWORD(v7), 2) + 4 * HIDWORD(v7))) >> 2;
     }
     else
@@ -3105,7 +3105,7 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   ++*a3;
   if ( a2 > 0 && a2 < 49 )
   {
-    v12 = *(int16_t *)((char *)&word_17EB49 + 19 * v16);
+    v12 = buildingTypes_17EB3D[v16].unknown12;
     v6 = (char *)GetEString_CDF5C(367);
     sprintf(v15, v6, v12);
     Print_1212B3(306, 13 * *a3 + 21, v15);

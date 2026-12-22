@@ -1638,22 +1638,17 @@ void sub_10011B()
 int16_t sub_10034D(int a1)
 {
   int v2; // eax
-  int v3; // ebx
 
-  v2 = 60;
-  while ( v2 > 10 )
+  for ( v2 = 5; v2 > 0; --v2 )
   {
-    v3 = *(int16_t *)((char *)&word_17FFDE + v2);
-    v2 -= 10;
-    if ( *(_BYTE *)(a1 + v3 + 279) == 3 )
+    if ( *(_BYTE *)(a1 + fuelTypes_17FFE2[v2].tech + 279) == 3 )
     {
-      LOWORD(v2) = *(int16_t *)((char *)word_17FFEA + v2);
-      *(_WORD *)(a1 + 804) = v2;
-      return v2;
+      *(_WORD *)(a1 + 804) = fuelTypes_17FFE2[v2].range;
+      return fuelTypes_17FFE2[v2].range;
     }
   }
   *(_WORD *)(a1 + 804) = 0;
-  return v2;
+  return 10;
 }
 
 
@@ -2384,10 +2379,10 @@ LABEL_42:
                 if ( IsTechAvailable_E412B((type_player *)(uintptr_t)((int)((_BYTE *)a1)), (int16_t)v31) )
                 {
                   v10 = 13 * v24;
-                  LOWORD(v10) = *(int16_t *)((char *)&word_17E07F + 13 * v24);
+                  LOWORD(v10) = techs_17E079[v24].field;
                   if ( (_WORD)v10 )
                   {
-                    v10 = *(int *)((char *)&dword_17D916 + 23 * (int16_t)v10);
+                    v10 = techFields_17D904[(int16_t)v10].cost;
                     v9 += v10;
                   }
                 }
@@ -2517,14 +2512,14 @@ char sub_10119C(int a1, int a2, int a3)
       LOBYTE(v6) = IsTechAvailable_E412B((type_player *)(uintptr_t)(a1), (int16_t)v25);
       if ( (_BYTE)v6 )
       {
-        v6 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)v25);
+        v6 = techs_17E079[(int16_t)v25].field;
         v19 = v6;
         if ( v6 )
         {
           v6 = *(uint8_t *)(a1 + 801);
           if ( v6 != v19 )
           {
-            v7 = *(int *)((char *)&dword_17D916 + 23 * v19);
+            v7 = techFields_17D904[v19].cost;
             if ( v7 > 0 )
             {
               v22 += v7;
@@ -2578,7 +2573,6 @@ int sub_10130A( int a1, int a2, int a3)
   int v4; // edi
   int v5; // ebx
   int v6; // ecx
-  int v7; // edx
   signed int v8; // eax
   int result; // eax
   char v10; // al
@@ -2613,14 +2607,13 @@ int sub_10130A( int a1, int a2, int a3)
     if ( colonies_192B18[v26].owner == a2 )
     {
       v6 = 0;
-      v7 = 0;
       do
       {
         if ( v6 != 9 )
         {
           if ( *(_BYTE *)(v5 + 310) )
           {
-            v8 = *(int *)((char *)&dword_17EB45 + v7);
+            v8 = buildingTypes_17EB3D[v6].cost;
             v22 += v8;
             v21 = v8;
             if ( (int)Random_1247A0(v22) <= v8 )
@@ -2632,7 +2625,6 @@ int sub_10130A( int a1, int a2, int a3)
         }
         ++v5;
         ++v6;
-        v7 += 19;
       }
       while ( v6 < 49 );
     }

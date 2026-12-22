@@ -876,8 +876,7 @@ int sub_C3555( int a1)
     return 9999;
   if ( a1 > 0 && a1 < 49 )
   {
-    v3 = 19 * a1;
-    LOWORD(v3) = *(_WORD *)((char *)&dword_17EB45 + v3);
+    v3 = (uint16_t)buildingTypes_17EB3D[a1].cost;
     return v3 + 10;
   }
   if ( a1 == -6 || a1 == -4 || a1 == -5 || a1 == -7 )

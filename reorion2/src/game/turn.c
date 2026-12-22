@@ -451,8 +451,8 @@ char sub_EC15C(int a1, _BYTE *a2, int a3)
     a2[2] = 1;
     a2[3] = 10;
     a2[4] = 1;
-    a2[5] = byte_17F698;
-    a2[6] = byte_17F69B;
+    a2[5] = (uint8_t)armorTypes_17F638[6].tech;
+    a2[6] = armorTypes_17F638[6].unknown9;
     a2[9] = -118;
     a2[10] = 30;
     a2[7] = 124;
@@ -475,9 +475,8 @@ char sub_EC15C(int a1, _BYTE *a2, int a3)
       a2[4] = 1;
     }
     v6 = sub_DC323((int)(intptr_t)v5);
-    v6 *= 15;
-    a2[5] = *((_BYTE *)&word_17F63E + v6);
-    a2[6] = byte_17F641[v6];
+    a2[5] = (uint8_t)armorTypes_17F638[v6].tech;
+    a2[6] = armorTypes_17F638[v6].unknown9;
     v7 = sub_DC416((int)(intptr_t)v5);
     v7 *= 3;
     a2[9] = *((_BYTE *)&word_14A88 + v7);
@@ -1092,12 +1091,12 @@ void sub_ECBF7_131(int a1, int a2)
     if ( (int8_t)v4->buildings[20] )
     {
       RemoveColonyBuilding_145EA(a1, 0x14u, 3753 * v9);
-      players_197F98[v9].bc += dword_17ECC1 / 2;
+      players_197F98[v9].bc += buildingTypes_17EB3D[20].cost / 2;
     }
     if ( (int8_t)v4->buildings[31] )
     {
       RemoveColonyBuilding_145EA(a1, 0x1Fu, 3753 * a2);
-      players_197F98[a2].bc += dword_17ED92 / 2;
+      players_197F98[a2].bc += buildingTypes_17EB3D[31].cost / 2;
     }
   }
   v11 = (unsigned int)&((char *)v4)[4 * (uint8_t)(int8_t)v4->population + 12];
@@ -1288,17 +1287,17 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
     if ( players_197F98[a2].objective != 100 )
       v30 = 5 * (uint8_t)difficulty_199CB0 + 115;
     memset(v23, 0, sizeof(v23));
-    v6 = 931;
+    v6 = 49;
     v7 = v21 + 49;
     v8 = 2 * v36;
     v33 = 3753 * a2;
     while ( v6 > 0 )
     {
       --v7;
-      v6 -= 19;
+      --v6;
       if ( *(_BYTE *)(v7 + 310) )
       {
-        v35 = *(int16_t *)((char *)&word_17EB43 + v6);
+        v35 = buildingTypes_17EB3D[v6].tech;
         if ( IsTechAvailable_E412B((type_player *)(v33 + (uint8_t*)players_197F98), v35) )
         {
           v34 = v36 + 1;
@@ -1775,7 +1774,7 @@ int sub_ED908(int a1, int a2)
         a2 = *((uint8_t *)&locret_ED903 + v6--);
         if ( v5[a2 + 310] )
         {
-          v7 = *(int *)((char *)&dword_17EB45 + 19 * a2) / 2;
+          v7 = buildingTypes_17EB3D[a2].cost / 2;
           RemoveColonyBuilding_145EA((int)((uint8_t*)v5 - (uint8_t*)colonies_192B18) / 361, a2, a2);
           *(_DWORD *)(a1 + 50) += v7;
           v4 = 1;
@@ -1801,7 +1800,7 @@ int sub_ED9EC(type_colony *a1, unsigned int a2)
   int v3; // ebx
   int v4; // eax
 
-  v3 = *(int *)((char *)&dword_17EB45 + 19 * (int16_t)a2);
+  v3 = buildingTypes_17EB3D[(int16_t)a2].cost;
   if ( a2 < 0x14u )
   {
     if ( a2 >= 7u )
@@ -1864,17 +1863,15 @@ LABEL_25:
 //----- (000EDAE2) --------------------------------------------------------
 _BOOL1 sub_EDAE2( int a1)
 {
-  int v2; // eax
   _BOOL1 result; // al
   int v4; // eax
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = 19 * a1;
   result = 0;
-  if ( *(int16_t *)((char *)&word_17EB49 + v2) > 0 )
+  if ( buildingTypes_17EB3D[a1].unknown12 > 0 )
   {
-    v4 = 13 * *(int16_t *)((char *)&word_17EB43 + v2);
-    if ( byte_17E082[v4] != 3 && byte_17E082[v4] != 1 && a1 != 9 )
+    v4 = buildingTypes_17EB3D[a1].tech;
+    if ( techs_17E079[v4].unknown9 != 3 && techs_17E079[v4].unknown9 != 1 && a1 != 9 )
       return 1;
   }
   return result;
@@ -1885,7 +1882,7 @@ _BOOL1 sub_EDAE2( int a1)
 _BOOL1 sub_EDB1D( int a1)
 {
   a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
-  return *(int16_t *)((char *)&word_17EB49 + 19 * a1) > 0;
+  return buildingTypes_17EB3D[a1].unknown12 > 0;
 }
 
 
@@ -1973,7 +1970,7 @@ LABEL_14:
     }
     if ( v4 )
     {
-      v8 = *(int *)((char *)&dword_17EB45 + 19 * v18) / 2;
+      v8 = buildingTypes_17EB3D[v18].cost / 2;
       v15 = 361;
       RemoveColonyBuilding_145EA((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361, v18, v8);
       *(_DWORD *)(a1 + 50) += v8;

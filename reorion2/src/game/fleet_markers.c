@@ -208,7 +208,7 @@ int BuildFleetMarkers_A0305()
     v31 = sub_78BB2(v1);
     v2 = sub_78BCF(v1);
     v26 = GetShipListOwner_77FE9(v1);
-    v3 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v1);
+    v3 = shipListEntries_1975D4[v1].ship;
     v4 = FindStarAt_7A3E3(v31, v2);
     v5 = sub_78B93(v1);
     v29 = v5;
@@ -520,7 +520,7 @@ int16_t GetFleetMarkerPos_A0A5C( int a1, _WORD *a2, int16_t *a3)
   v4 = a1;
   sub_788AE(a1);   /* wave 182: 0xA0A6B */
   v11 = 12 * v4;
-  v12 = *(int16_t *)((char *)&shipList_1975D4 + 5 * word_1906C2[6 * v4]);
+  v12 = shipListEntries_1975D4[word_1906C2[6 * v4]].ship;
   LOWORD(a2) = ships_197F9C[v12].owner;
   v14 = a2;
   v5 = FindStarAt_7A3E3(ships_197F9C[v12].x, ships_197F9C[v12].y);
@@ -727,7 +727,7 @@ int16_t sub_A0F2A(int16_t *a1, int a2, int16_t *a3)
   for ( i = 0; i < numFleetHeads_199A02; ++i )
   {
     v8 = fleetHeads_192248[i];
-    a1 = (int16_t *)((uint8_t*)ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * v8));
+    a1 = (int16_t *)((uint8_t*)ships_197F9C + 129 * shipListEntries_1975D4[v8].ship);
     v5 = &stars_19306C[v3];
     if ( *(int16_t *)((char *)a1 + 103) == v5->x )
     {
@@ -852,10 +852,10 @@ void sub_A1157(int a1, int a2)
   while ( !v6 )
   {
     v5 = (int16_t)v4++;
-    *(_WORD *)(a1 + 2 * v5) = *(int16_t *)((char *)&shipList_1975D4 + 5 * a2);
+    *(_WORD *)(a1 + 2 * v5) = shipListEntries_1975D4[a2].ship;
     if ( (int16_t)v4 < 500 )
     {
-      a2 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * a2);
+      a2 = shipListEntries_1975D4[a2].next;
       if ( a2 != -1 )
         continue;
     }
@@ -965,9 +965,9 @@ char sub_A1341( int a1)
   int16_t v4; // bx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = *(int16_t *)((char *)&shipList_1975D4 + 5 * a1);
+  v1 = shipListEntries_1975D4[a1].ship;
   v2 = 0;
-  if ( GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * a1)) != currentPlayer_19999C )
+  if ( GetShipOwner_77FF5(shipListEntries_1975D4[a1].ship) != currentPlayer_19999C )
   {
     v3 = &ships_197F9C[v1];
     if ( v3->status )
@@ -1001,7 +1001,7 @@ int sub_A13B0( int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a2;
-  LOWORD(a2) = *(int16_t *)((char *)&shipList_1975D4 + 5 * a1);
+  LOWORD(a2) = shipListEntries_1975D4[a1].ship;
   v5 = GetShipListOwner_77FE9(a1);
   v17 = a2;
   v6 = (uint16_t *)LoadFleetIcon_A0D78(v5, 0);
@@ -1045,7 +1045,7 @@ void sub_A1455()
   v0 = GetFleetHead_7836A(word_1999B8);   /* vlna 158 */
   v1 = v0;
   sub_78800(v0);
-  v2 = *(int16_t *)((char *)&shipList_1975D4 + 5 * v1);
+  v2 = shipListEntries_1975D4[v1].ship;
   v3 = 0;
   v4 = GetShipOwner_77FF5(v2);
   v5 = v4;
@@ -1362,12 +1362,12 @@ int sub_A1AFA()
 
   memset(v4, -1, sizeof(v4));
   v0 = 0;
-  for ( i = fleetHeads_192248[word_1999B8]; i != -1; i = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * i) )
+  for ( i = fleetHeads_192248[word_1999B8]; i != -1; i = shipListEntries_1975D4[i].next )
   {
-    if ( byte_1975D8[5 * i] )
+    if ( shipListEntries_1975D4[i].selected )
     {
       v2 = (int16_t)v0++;
-      v4[v2] = *(int16_t *)((char *)&shipList_1975D4 + 5 * i);
+      v4[v2] = shipListEntries_1975D4[i].ship;
     }
   }
   CalcFleetTravel_FF799(v4, numStars_19999A, v5);
@@ -1619,7 +1619,7 @@ void sub_A200E(int a1)
   while ( v1 < word_1999F8 )
   {
     v2 = word_1906C2[6 * v1];
-    v3 = &ships_197F9C[*(int16_t *)((char *)&shipList_1975D4 + 5 * v2)];
+    v3 = &ships_197F9C[shipListEntries_1975D4[v2].ship];
     if ( (uint16_t)v3->star == v6 && (int8_t)v3->status < 3 )
     {
       v4 = v3->owner;

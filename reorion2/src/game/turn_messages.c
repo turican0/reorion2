@@ -445,13 +445,13 @@ LABEL_67:
         sprintf(
           v30,
           "%s %s %s",
-          (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(uint8_t *)(HIDWORD(a1) + 3)),
+          (char *)(intptr_t)techs_17E079[*(uint8_t *)(HIDWORD(a1) + 3)].name,
           v32,
-          (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(uint8_t *)(HIDWORD(a1) + 4)));
+          (char *)(intptr_t)techs_17E079[*(uint8_t *)(HIDWORD(a1) + 4)].name);
       }
       else
       {
-        sprintf(v30, "%s", (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * *(uint8_t *)(HIDWORD(a1) + 3)));
+        sprintf(v30, "%s", (char *)(intptr_t)techs_17E079[*(uint8_t *)(HIDWORD(a1) + 3)].name);
       }
       LOBYTE(a1) = sprintf(
                      v29,

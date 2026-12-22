@@ -541,7 +541,7 @@ int sub_C760E(int a1, int a2, char *a3)
         v3 += sprintf(v3, asc_179E1C);
       else
         v3 += sprintf(v3, (char *)GetEString_CDF5C(208));
-      v6 = sprintf(v3, (char *)GetEString_CDF5C(7), (char *)(intptr_t)*(int *)((char *)&off_17E079 + 13 * v4));
+      v6 = sprintf(v3, (char *)GetEString_CDF5C(7), (char *)(intptr_t)techs_17E079[v4].name);
       v3 += v6;
     }
   }

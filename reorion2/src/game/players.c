@@ -40,7 +40,7 @@ char IsTechAvailable_E412B(type_player *a1, unsigned int a2)
       goto LABEL_17;
     }
 LABEL_23:
-    if ( byte_199CB4 && !byte_17E084[13 * a2] || (int)a2 >= 204 || *(int16_t *)((char *)&word_17E07F + 13 * a2) == -1 )
+    if ( byte_199CB4 && !techs_17E079[a2].available || (int)a2 >= 204 || techs_17E079[a2].field == -1 )
       return 0;
     return v2;
   }
@@ -167,7 +167,7 @@ LABEL_29:
     {
       for ( j = 0; j != 8; j += 2 )
       {
-        v11 = *(int16_t *)((char *)&word_17D90E + 23 * a1->researchTopic + j);
+        v11 = techFields_17D904[a1->researchTopic].techs[j / 2];
         if ( (int16_t)a2 != v11 && a1->techs[v11] == 1 )
         {
           v12 = 0;
@@ -192,9 +192,9 @@ LABEL_29:
   }
   else
   {
-    v9 = *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2);
+    v9 = techs_17E079[(int16_t)a2].field;
     if ( a1->traits[21] )
-      LOBYTE(j) = sub_E408F(((int)(intptr_t)a1), *(int16_t *)((char *)&word_17E07F + 13 * (int16_t)a2));
+      LOBYTE(j) = sub_E408F(((int)(intptr_t)a1), techs_17E079[(int16_t)a2].field);
     if ( a1->researchTopics[v9] == 2 )
       LOBYTE(j) = sub_E401D(((int)(intptr_t)a1), v9, 1);
   }
@@ -246,16 +246,13 @@ LABEL_19:
 LABEL_21:
   if ( v5 )
   {
-    v7 = 23 * a2;
     v8 = 23 * a2 + 8;
-    do
+    for ( v7 = 0; v7 < 4; ++v7 )
     {
-      v9 = *(int16_t *)((char *)&word_17D90E + v7);
+      v9 = techFields_17D904[a2].techs[v7];
       if ( v9 > 0 && *(_BYTE *)(a1 + v9 + 279) == 1 )
         GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), v9, v8);
-      v7 += 2;
     }
-    while ( v7 != v8 );
     if ( v6 )
       sub_54FBF(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753);
   }
@@ -318,7 +315,7 @@ void sub_E4535(int a1)
     v4 = 4;
     do
     {
-      v5 = *(int16_t *)((char *)&word_17D90E + 23 * v2 + 2 * --v4);
+      v5 = techFields_17D904[v2].techs[--v4];
       if ( v5 > 0 )
       {
         ++v3;
@@ -327,7 +324,7 @@ void sub_E4535(int a1)
       }
     }
     while ( v4 > 0 );
-    *(_DWORD *)(a1 + 548) += v7 * *(int *)((char *)&dword_17D916 + 23 * v2) / v3;
+    *(_DWORD *)(a1 + 548) += v7 * techFields_17D904[v2].cost / v3;
     if ( v2 <= 0 )
     {
       v6 = 75;
@@ -335,7 +332,7 @@ void sub_E4535(int a1)
       {
         if ( *(_BYTE *)(v6 + a1 + 465) )
           *(_DWORD *)(a1 + 548) += 10000 * (*(uint8_t *)(v6 + a1 + 465) - 1)
-                                 + *(int *)((char *)&dword_17D916 + 23 * v6);
+                                 + techFields_17D904[v6].cost;
         if ( ++v6 >= 83 )
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
       }

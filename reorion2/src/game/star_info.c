@@ -371,13 +371,13 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
   v62 = v11;
   if ( a5 < 5000 )
   {
-    v12 = *(int16_t *)((char *)&shipList_1975D4 + 5 * a5);
-    if ( GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * a5)) >= 8 )
+    v12 = shipListEntries_1975D4[a5].ship;
+    if ( GetShipOwner_77FF5(shipListEntries_1975D4[a5].ship) >= 8 )
       sprintf(v50, (char *)(129 * v12 + (uint8_t*)ships_197F9C));
   }
   else
   {
-    sprintf(v50, (char *)((uint8_t*)ships_197F9C + 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * (int16_t)(a5 - 5000))));
+    sprintf(v50, (char *)((uint8_t*)ships_197F9C + 129 * shipListEntries_1975D4[(int16_t)(a5 - 5000)].ship));
   }
   if ( v50[0] )
   {
@@ -401,8 +401,8 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
   else
   {
     dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
-    v15 = 129 * *(int16_t *)((char *)&shipList_1975D4 + 5 * a5);
-    LOWORD(v16) = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * a5));
+    v15 = 129 * shipListEntries_1975D4[a5].ship;
+    LOWORD(v16) = GetShipOwner_77FF5(shipListEntries_1975D4[a5].ship);
     v64 = v16;
     v53 = (int16_t)v16;
     v17 = 3753 * (int16_t)v16 + (uint8_t*)players_197F98;
@@ -2638,7 +2638,7 @@ int LoadFleetBanner_A5844( int a1)
   int v3; // edx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v1 = GetShipOwner_77FF5(*(int16_t *)((char *)&shipList_1975D4 + 5 * word_1931C2[6 * a1]));
+  v1 = GetShipOwner_77FF5(shipListEntries_1975D4[word_1931C2[6 * a1]].ship);
   if ( v1 < 8 )
   {
     v2 = lbxCachePool_193174;

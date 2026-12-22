@@ -1451,12 +1451,12 @@ char sub_7A47A( int a1, _WORD *a2)
     if ( i >= numFleetHeads_199A02 || v2 )
       return v2;   /* vlna 127: asm `mov al, cl` pred locret_7A43A */
     v4 = fleetHeads_192248[i];
-    for ( j = *(int16_t *)((char *)&shipList_1975D4 + 5 * v4); ; j = *(int16_t *)((char *)&shipList_1975D4 + 5 * v4) )
+    for ( j = shipListEntries_1975D4[v4].ship; ; j = shipListEntries_1975D4[v4].ship )
     {
       v5 = &ships_197F9C[j];
       if ( !v5->status && v5->owner >= 8 && (uint16_t)v5->star == a1 )
         break;
-      v4 = *(int16_t *)((char *)&shipListNext_1975D6 + 5 * v4);
+      v4 = shipListEntries_1975D4[v4].next;
       if ( v4 == -1 )
         goto LABEL_9;
     }
