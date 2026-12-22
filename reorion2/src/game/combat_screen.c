@@ -7679,7 +7679,7 @@ char sub_3868F( int a1)
   int v4; // ebx
   int16_t v5; // cx
   unsigned int v6; // eax
-  type_rec_192844 *v7; // eax
+  type_auto_combat_unit *v7; // eax
   int v8; // eax
   int v9; // ebx
   int v10; // eax
@@ -7700,7 +7700,7 @@ char sub_3868F( int a1)
     if ( (int16_t)i >= numCombatUnits_1998C0 )
       return v16;   /* wave 184: 38832 mov al, [var_8] */
     v2 = v17
-       ? dword_192844[(int16_t)i].unknown0[1]
+       ? autoCombatUnits_192844[(int16_t)i].size
        : combatUnits_192864[(int16_t)i].unknown37;
     v3 = word_180EC8[v2];
     if ( (int)Random_1247A0(0x64u) > v3 )
@@ -7708,17 +7708,17 @@ char sub_3868F( int a1)
     if ( v17 )
     {
       v4 = (int16_t)i;
-      v5 = dword_192844[v4].unknown9;
+      v5 = autoCombatUnits_192844[v4].shield;
       v6 = Random_1247A0(0xC9u);
       v13[1] = v6 + 74;
-      dword_192844[v4].unknown9 = 0;
+      autoCombatUnits_192844[v4].shield = 0;
       sub_40C2A(i, v6 + 74);
-      v7 = &dword_192844[v4];
-      v7->unknown9 = v5;
-      if ( v7->unknown6 != 1 )
+      v7 = &autoCombatUnits_192844[v4];
+      v7->shield = v5;
+      if ( v7->state != 1 )
         break;
       --word_1998A2;
-      v7->unknown6 = 2;
+      v7->state = 2;
     }
     else
     {

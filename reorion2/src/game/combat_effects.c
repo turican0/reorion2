@@ -5863,17 +5863,12 @@ int16_t ShowMessageBoxSimple_3FDAA(int a1, int a2)
 
 
 //----- (0003FDB4) --------------------------------------------------------
-int sub_3FDB4( int a1, int a2)
+void sub_3FDB4( int a1, int a2)
 {
-  int v3; // ebx
   int16_t v4; // ax
   int16_t v5; // ax
   int16_t v6; // ax
-  int16_t v7; // ax
-  int v8; // ebx
-  int v9 = 0; // eax
-  int result; // eax
-  int16_t v11; // bx
+  type_auto_combat_unit *unit; // ebx
   int16_t v12; // [esp+4h] [ebp-18h]
   int16_t v13; // [esp+8h] [ebp-14h]
   int16_t v14; // [esp+Ch] [ebp-10h]
@@ -5882,7 +5877,6 @@ int sub_3FDB4( int a1, int a2)
   int16_t v17; // [esp+18h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = 33 * a1;
   v4 = sub_56B26(8);   /* wave 182: result was dropped */
   v15 = v4;
   v5 = GetBestWeapon_568EB(8);   /* wave 182: result was dropped */
@@ -5892,49 +5886,34 @@ int sub_3FDB4( int a1, int a2)
   v14 = GetPlayerComputerRating_5EB39(8);
   v6 = GetBestArmor_5685F(8);   /* wave 182: result was dropped */
   v17 = armorTypes_17F638[v6].strength;
-  v7 = sub_56D3A(8, a2);
-  v8 = ((int)(intptr_t)dword_192844) + v3;
-  *(_WORD *)(v8 + 17) = v7;
-  *(_WORD *)(v8 + 9) = v16;
-  *(_WORD *)(v8 + 2) = -1;
-  *(_BYTE *)(v8 + 6) = 0;
-  *(_WORD *)(v8 + 4) = -1;
-  *(_BYTE *)(v8 + 1) = a2;
-  *(_BYTE *)v8 = 8;
-  *(_WORD *)(v8 + 11) = v15;
-  *(_WORD *)(v8 + 13) = v12;
-  *(_WORD *)(v8 + 15) = v13;
-  if ( *(_BYTE *)v8 > 9u )
-    LOWORD(v9) = shipSizes_18001E[a2].unknown26;
-  else
-    v9 = shipSizes_18001E[a2].unknown26 * (v17 + 100) / 100;
-  *(_WORD *)(v8 + 29) = v9;
-  result = ((int)(intptr_t)dword_192844) + 33 * a1;
-  dword_192844[a1].unknown19 = 0;
-  v11 = shipSizes_18001E[a2].unknown24;
-  dword_192844[a1].unknown27 = 0;
-  *(_WORD *)(result + 25) = 105;
-  dword_192844[a1].unknown7 = -1;
-  dword_192844[a1].unknown21 = v11 + 95;
-  dword_192844[a1].unknown31 = 0;
-  *(_WORD *)(result + 23) = v14 + 45;
-  return result;
+  unit = &autoCombatUnits_192844[a1];
+  unit->fighter = sub_56D3A(8, a2);
+  unit->shield = v16;
+  unit->ship = -1;
+  unit->state = 0;
+  unit->unknown4 = -1;
+  unit->size = a2;
+  unit->owner = 8;
+  unit->missile = v15;
+  unit->beam = v12;
+  unit->bomb = v13;
+  unit->hitPoints = shipSizes_18001E[a2].unknown26 * (v17 + 100) / 100;
+  unit->missileDefense = 0;
+  unit->missileDamageBonus = 0;
+  unit->beamDamageBonus = 105;
+  unit->officer = -1;
+  unit->beamDefense = shipSizes_18001E[a2].unknown24 + 95;
+  unit->damage = 0;
+  unit->beamAttack = v14 + 45;
 }
 
 
 //----- (0003FEF2) --------------------------------------------------------
-int sub_3FEF2()
+void sub_3FEF2()
 {
-  int16_t i; // bx
-  int16_t j; // cx
-  int v2; // edx
-  type_rec_192844 *v3; // eax
-  int16_t v4; // ax
-  int v5; // ebx
-  int16_t v6; // ax
-  int v7; // eax
-  int result; // eax
-  type_rec_192844 *v9; // edx
+  int i; // bx
+  int j; // cx
+  type_auto_combat_unit *unit; // eax
 
   if ( word_199182 < 1 )
     word_199182 = 1;
@@ -5947,36 +5926,26 @@ int sub_3FEF2()
       ++word_1998BE;
     }
   }
-  v2 = 33 * numCombatUnits_1998C0;
-  v3 = dword_192844;
-  dword_192844[0].unknown0[v2] = 8;
-  *(_WORD *)((uint8_t*)v3 + v2 + 2) = -1;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 1) = 8;
-  *(_BYTE *)((uint8_t*)v3 + v2 + 6) = 0;
-  *(_WORD *)((uint8_t*)v3 + v2 + 4) = -1;
-  v4 = sub_56B26(8);   /* wave 182: result was dropped */
-  dword_192844[numCombatUnits_1998C0].unknown11 = v4;
-  v6 = GetBestWeapon_568EB(8);   /* wave 182: result was dropped */
-  v5 = 33 * numCombatUnits_1998C0 + ((int)(intptr_t)dword_192844);
-  *(_WORD *)(v5 + 13) = v6;
-  v7 = 1000 * shipSizes_18001E[8].unknown26 / 100;
-  *(_WORD *)(v5 + 15) = 0;
-  *(_WORD *)(v5 + 17) = 0;
-  *(_WORD *)(v5 + 29) = v7;
-  LOWORD(v7) = shipSizes_18001E[8].unknown24;
-  *(_WORD *)(v5 + 9) = 7;
-  *(_WORD *)(v5 + 21) = v7 + 45;
-  *(_WORD *)(v5 + 19) = 0;
-  LOWORD(v5) = GetPlayerComputerRating_5EB39(8);
-  result = 33 * numCombatUnits_1998C0;
-  v9 = dword_192844;
-  *(_WORD *)((uint8_t*)dword_192844 + result + 27) = 0;
+  unit = &autoCombatUnits_192844[numCombatUnits_1998C0];
+  unit->owner = 8;
+  unit->ship = -1;
+  unit->size = 8;
+  unit->state = 0;
+  unit->unknown4 = -1;
+  unit->missile = sub_56B26(8);   /* wave 182: result was dropped */
+  unit->beam = GetBestWeapon_568EB(8);   /* wave 182: result was dropped */
+  unit->bomb = 0;
+  unit->fighter = 0;
+  unit->hitPoints = 1000 * shipSizes_18001E[8].unknown26 / 100;
+  unit->shield = 7;
+  unit->beamDefense = shipSizes_18001E[8].unknown24 + 45;
+  unit->missileDefense = 0;
+  unit->beamAttack = GetPlayerComputerRating_5EB39(8) + 45;
+  unit->missileDamageBonus = 0;
+  unit->beamDamageBonus = 105;
+  unit->damage = 0;
   ++word_1998BE;
-  *(_WORD *)((uint8_t*)v9 + result + 25) = 105;
-  *(_WORD *)((uint8_t*)v9 + result + 31) = 0;
   ++numCombatUnits_1998C0;
-  *(_WORD *)((uint8_t*)v9 + result + 23) = v5 + 45;
-  return result;
 }
 
 

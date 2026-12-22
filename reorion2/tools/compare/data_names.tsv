@@ -147,3 +147,4 @@ dword_1C0E40	ailCallDepth_1C0E40
 dword_1C0E50	ailLogFile_1C0E50
 dword_1C0E54	ailLogEnabled_1C0E54
 dword_1C0E58	ailLogNested_1C0E58
+dword_192844	autoCombatUnits_192844

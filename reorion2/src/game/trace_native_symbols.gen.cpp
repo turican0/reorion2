@@ -889,7 +889,7 @@ static unsigned int read_dword_192830() { return (unsigned int)dword_192830; }
 static unsigned int read_dword_192838() { return (unsigned int)dword_192838; }
 static unsigned int read_dword_19283C() { return (unsigned int)dword_19283C; }
 static unsigned int read_dword_192840() { return (unsigned int)dword_192840; }
-static unsigned int read_dword_192844() { return (unsigned int)dword_192844; }
+static unsigned int read_dword_192844() { return (unsigned int)autoCombatUnits_192844; }
 static unsigned int read_dword_192848() { return (unsigned int)dword_192848; }
 static unsigned int read_dword_19284C() { return (unsigned int)dword_19284C; }
 static unsigned int read_dword_192850() { return (unsigned int)dword_192850; }

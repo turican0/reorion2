@@ -2514,8 +2514,8 @@ int16_t * sub_1EA783(int16_t *result)
   {
     v2 = ((int)(intptr_t)ships_197F9C);
     v3 = ((int)(intptr_t)players_197F98);
-    result = (int16_t *)(((int)(intptr_t)dword_192844) + 35);
-    v4 = (int16_t *)(((int)(intptr_t)dword_192844) + 33 * v1 + 2);
+    result = (int16_t *)(((int)(intptr_t)autoCombatUnits_192844) + 35);
+    v4 = (int16_t *)(((int)(intptr_t)autoCombatUnits_192844) + 33 * v1 + 2);
     do
     {
       v5 = 129 * *result;
@@ -2535,7 +2535,7 @@ int16_t * sub_1EA783(int16_t *result)
   }
   return result;
 }
-// 192844: using guessed type int ((int)(intptr_t)dword_192844);
+// 192844: using guessed type int ((int)(intptr_t)autoCombatUnits_192844);
 // 1998C0: using guessed type int dword_1998C0;
 
 //----- (001EA82C) --------------------------------------------------------

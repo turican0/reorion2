@@ -1417,7 +1417,7 @@ uint8_t *dword_1AA214;   /* AI scratch buffer, was an int dseg slot */
 type_rec_1AA204* dword_1AA204;   /* was an int dseg slot */
 type_rec_1AA1EC* dword_1AA1EC;   /* was an int dseg slot */
 type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */
-type_rec_192844* dword_192844;   /* was an int dseg slot */
+type_auto_combat_unit* autoCombatUnits_192844;   /* was an int dseg slot */
 type_colony* dword_1AA224;   /* was an int dseg slot */
 type_player* dword_1AA21C;   /* was an int dseg slot */
 type_player* dword_1AA248;   /* was an int dseg slot */

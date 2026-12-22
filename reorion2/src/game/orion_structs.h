@@ -914,25 +914,27 @@ typedef struct {
     int16_t unknown43;               // +43
 } type_rec_1A11AC;                   // 45 B
 
-/* dword_192844; layout from the access widths */
+/* unit of the automatic combat; record 0 = the colony itself */
 typedef struct {
-    uint8_t unknown0[2];             // +0
-    int16_t unknown2;                // +2
-    uint8_t unknown4[2];             // +4
-    uint8_t unknown6;                // +6
-    int16_t unknown7;                // +7
-    uint16_t unknown9;                // +9
-    uint16_t unknown11;               // +11
-    uint16_t unknown13;               // +13
-    uint8_t unknown15[2];            // +15
-    uint16_t unknown17;               // +17
-    uint16_t unknown19;               // +19
-    uint16_t unknown21;               // +21
-    uint8_t unknown23[4];            // +23
-    int16_t unknown27;               // +27
-    uint16_t unknown29;               // +29
-    int16_t unknown31;               // +31
-} type_rec_192844;                   // 33 B
+    uint8_t owner;                   // +0
+    uint8_t size;                    // +1  index in shipSizes_18001E, 6..8 = orbital base
+    int16_t ship;                    // +2  index in ships_197F9C, -1 = none
+    int16_t unknown4;                // +4
+    uint8_t state;                   // +6  0 = fights, 1 = just destroyed, 2 = gone
+    int16_t officer;                 // +7
+    uint16_t shield;                 // +9  index in shieldTypes_17F6A1
+    uint16_t missile;                // +11 weapons: index in weaponTypes_17F803
+    uint16_t beam;                   // +13
+    int16_t bomb;                    // +15
+    uint16_t fighter;                // +17
+    uint16_t missileDefense;         // +19
+    uint16_t beamDefense;            // +21
+    int16_t beamAttack;              // +23
+    int16_t beamDamageBonus;         // +25 percent
+    int16_t missileDamageBonus;      // +27 percent
+    uint16_t hitPoints;              // +29
+    int16_t damage;                  // +31
+} type_auto_combat_unit;             // 33 B (500 at autoCombatUnits_192844)
 
 /* dword_19C5A0; layout from the access widths */
 typedef struct {
@@ -1396,7 +1398,7 @@ typedef char type_rec_19C044_size_check[(sizeof(type_rec_19C044) == 101) ? 1 : -
 typedef char type_rec_19C038_size_check[(sizeof(type_rec_19C038) == 622) ? 1 : -1];
 typedef char type_rec_19C598_size_check[(sizeof(type_rec_19C598) == 277) ? 1 : -1];
 typedef char type_rec_1A11AC_size_check[(sizeof(type_rec_1A11AC) == 45) ? 1 : -1];
-typedef char type_rec_192844_size_check[(sizeof(type_rec_192844) == 33) ? 1 : -1];
+typedef char type_auto_combat_unit_size_check[(sizeof(type_auto_combat_unit) == 33) ? 1 : -1];
 typedef char type_rec_19C5A0_size_check[(sizeof(type_rec_19C5A0) == 28) ? 1 : -1];
 typedef char type_rec_1AA1EC_size_check[(sizeof(type_rec_1AA1EC) == 7) ? 1 : -1];
 typedef char type_ai_player_tech_size_check[(sizeof(type_ai_player_tech) == 21) ? 1 : -1];
