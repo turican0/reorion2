@@ -52,11 +52,14 @@ if (-not $PackOnly) {
     )
     $env:DOSBOX_CTL_FILE = "$sess\ctl.cfg"
     $env:DOSBOX_GR_SAVEPOS = "$sess\savepos.txt"   # wave 184: reads per source at every save
-    $p = Start-Process $dbx -ArgumentList "-conf", $conf -PassThru -RedirectStandardError "$sess\dosbox_stderr.txt"
+    # the dynamic core with the FPU code of the interpreter; the hooks only at their EIPs
+    $env:DOSBOX_FASTHOOK = "1"
+    $p = Start-Process $dbx -ArgumentList "-conf", $conf, "-set", '"cpu core=dynamic_nodhfpu"' -PassThru -RedirectStandardError "$sess\dosbox_stderr.txt"
     "DOSBox pid $($p.Id) - recording to $sess"
     $p.WaitForExit()
     [Environment]::SetEnvironmentVariable("DOSBOX_CTL_FILE", $null)
     [Environment]::SetEnvironmentVariable("DOSBOX_GR_SAVEPOS", $null)
+    [Environment]::SetEnvironmentVariable("DOSBOX_FASTHOOK", $null)
     [Environment]::SetEnvironmentVariable("DOSBOX_MOO2_DSEG", $null)
     # the game dir gets its state back: files the session created go, the rest is copied back
     foreach ($f in (Get-ChildItem $game -File)) {

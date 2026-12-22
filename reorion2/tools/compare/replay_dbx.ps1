@@ -52,7 +52,7 @@ if ($Gameplay) {
         if ($f.Length -ge 1MB -or $f.Extension -eq ".LBX") { New-Item -ItemType HardLink -Path "$own\$($f.Name)" -Target $f.FullName | Out-Null }
         else { Copy-Item $f.FullName "$own\" }
     }
-    foreach ($d in (Get-ChildItem $game -Directory)) { Copy-Item $d.FullName "$own\" -Recurse }
+    foreach ($d in (Get-ChildItem $game -Directory)) { Copy-Item $d.FullName "$own\" -Recurse -Force }
     $mount = "mount c $($game.Replace('\', '/'))/"
     $text = Get-Content $conf
     if (-not ($text | Where-Object { $_.Trim() -eq $mount })) { throw "no '$mount' in $conf" }
