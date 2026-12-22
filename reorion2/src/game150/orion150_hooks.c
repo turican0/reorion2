@@ -396,7 +396,7 @@ void sub_FC470(int a1, int a2, int a3, int a4)
 
 //----- (001E1B05) --------------------------------------------------------
 /* byte 1E1B04 = 0; byte 1E1B40 = byte_199BE9 / 0 / 1 for byte 23CF00 < 0 / 0 / > 0 */
-int sub_47939(int a1, int a2, int a3, int a4, int a29, int a30, int a31)
+int16_t RunCombat_47939(int16_t *attackers, int numAttackers, int16_t *defenders, int numDefenders, int16_t star, int16_t colonyId, int flag)
 {
   if ( g_orion150 )
   {
@@ -405,7 +405,7 @@ int sub_47939(int a1, int a2, int a3, int a4, int a29, int a30, int a31)
     *ECODE150(0x1E1B04) = 0;
     *ECODE150(0x1E1B40) = c < 0 ? byte_199BE9 : c == 0 ? 0 : 1;
   }
-  return sub_47939_131(a1, a2, a3, a4, a29, a30, a31);
+  return RunCombat_47939_131(attackers, numAttackers, defenders, numDefenders, star, colonyId, flag);
 }
 
 //----- (001E0A4A) --------------------------------------------------------
@@ -2148,7 +2148,7 @@ int Hook150_1E495D(int a1, unsigned int a2)
 }
 
 //----- (001E1B41) --------------------------------------------------------
-/* 48BF9 in sub_47939 (jmp 1E1B41, back at 48C1A): TacticalCombatLoop_42F7F(0, byte 1E1B04), sub_1E8A58, sub_4A5CE (eax as
+/* 48BF9 in RunCombat_47939 (jmp 1E1B41, back at 48C1A): TacticalCombatLoop_42F7F(0, byte 1E1B04), sub_1E8A58, sub_4A5CE (eax as
    TacticalCombatLoop_42F7F left it - sub_4A5CE compares it only without word_17D853 == 1, 4A612 sub_1E1BAC), byte 1E1B04 ^= 1;
    instead of 1.31's TacticalCombatLoop_42F7F(0, 0), sub_4A5CE(si), sub_4A5CE(di), TacticalCombatLoop_42F7F(0, 1) */
 void Hook150_1E1B41(int si, int ebx)
@@ -2167,20 +2167,20 @@ int Hook150_1E07A4(void)
 }
 
 //----- (001E0C29) --------------------------------------------------------
-/* 4785C in sub_4752F: byte 23F0F2 == 1 -> word_18C9A8 at [ebp-3Ch] (v20) = -1, byte 1E0C0B = 1 during
+/* 4785C in MarkReachableCells_4752F: byte 23F0F2 == 1 -> the cell at [ebp-3Ch] = -1, byte 1E0C0B = 1 during
    sub_1E9397 (replaces sub_286E8) */
-int Hook150_1E0C29(int a1, int a2, int a3, int v20)
+int Hook150_1E0C29(int unit, int x, int y, int16_t *cell)
 {
   int r;
 
   if ( !g_orion150 )
-    return sub_286E8(a1, a2, a3);
+    return sub_286E8(unit, x, y);
   if ( *ESEG150(0x23F0F2) == 1 )
   {
-    *(int16_t *)((char *)word_18C9A8 + v20) = -1;
+    *cell = -1;
     *ECODE150(0x1E0C0B) = 1;
   }
-  r = sub_1E9397(a1, a2, a3);
+  r = sub_1E9397(unit, x, y);
   *ECODE150(0x1E0C0B) = 0;
   return r;
 }

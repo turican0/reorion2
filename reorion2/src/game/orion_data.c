@@ -1334,6 +1334,7 @@ uint8_t* combatStars_1AA37C;   /* was an int dseg slot */
 uint16_t* starAttackers_1AA3AC;   /* was an int dseg slot */
 uint8_t* starMonsters_1AA3B4;   /* was an int dseg slot */
 _BYTE* dword_192944;   /* was an int dseg slot */
+type_mouse_region *combatMouseList_19287C;   /* was an int dseg slot */
 char* dword_1AA31C;   /* was an int dseg slot */
 char *dword_1AA32C;   /* was an int dseg slot */
 char *dword_1AA2FC;   /* was an int dseg slot */

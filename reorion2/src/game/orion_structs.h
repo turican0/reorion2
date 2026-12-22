@@ -542,12 +542,12 @@ typedef struct {
 typedef struct {
     char name[30];                   // +0
     int16_t unknown30;               // +30
-    uint8_t unknown32;               // +32
-    uint8_t unknown33;               // +33
-    uint8_t unknown34;               // +34
-    uint8_t unknown35;               // +35
+    uint8_t owner;               // +32
+    uint8_t x;               // +33
+    uint8_t y;               // +34
+    uint8_t direction;               // +35
     uint8_t unknown36;               // +36
-    uint8_t unknown37;               // +37
+    uint8_t size;               // +37
     uint8_t unknown38;               // +38
     uint16_t unknown39;               // +39
     int16_t unknown41[4];            // +41
@@ -559,7 +559,7 @@ typedef struct {
     int16_t unknown56;               // +56
     uint8_t unknown58;               // +58
     int16_t unknown59;               // +59
-    int16_t unknown61;               // +61
+    int16_t movement;               // +61
     uint8_t unknown63;               // +63
     uint8_t unknown64;               // +64
     uint8_t unknown65;               // +65
@@ -608,8 +608,8 @@ typedef struct {
     int16_t unknown4;                // +4
     uint16_t unknown6;                // +6
     uint8_t unknown8;                // +8
-    uint16_t unknown9;                // +9
-    uint16_t unknown11;               // +11
+    uint16_t x;                // +9
+    uint16_t y;               // +11
     uint16_t unknown13;               // +13
     int16_t unknown15;               // +15
     int16_t unknown17;               // +17
@@ -1236,12 +1236,12 @@ typedef struct {
 
 /* mouseList_1B9204; layout from the access widths */
 typedef struct {
-    int16_t unknown0;                // +0
-    int16_t unknown2;                // +2
-    int16_t unknown4;                // +4
-    int16_t unknown6;                // +6
-    int16_t unknown8;                // +8
-    int16_t unknown10;               // +10
+    int16_t cursor;                // +0
+    int16_t offset;                // +2
+    int16_t x1;                // +4
+    int16_t y1;                // +6
+    int16_t x2;                // +8
+    int16_t y2;               // +10
 } type_mouse_region;                 // 12 B
 
 /* fields_184480; layout from the access widths */

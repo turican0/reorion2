@@ -510,13 +510,13 @@ void CreateAntaranRaider_55161( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Raider");
-  v2->unknown32 = 8;
+  v2->owner = 8;
   v2->unknown312 = 8;
   v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55192: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
-  v2->unknown37 = 0;
+  v2->size = 0;
   v2->unknown36 = 0;
   v3 = 0;
   do
@@ -559,15 +559,15 @@ void CreateAntaranRaider_55161( int a1)
   v9->unknown172 = 3;
   v9->unknown173 = -1;
   v9->unknown51 = 6;
-  v9->unknown175 = shipSizes_18001E[v9->unknown37].unknown4;
+  v9->unknown175 = shipSizes_18001E[v9->size].unknown4;
   v9->unknown170 = (armorTypes_17F638[v9->unknown51].strength + 100)
-                       * shipSizes_18001E[v9->unknown37].unknown8
+                       * shipSizes_18001E[v9->size].unknown8
                        / 100;
-  v9->unknown194 = shipSizes_18001E[v9->unknown37].unknown6
+  v9->unknown194 = shipSizes_18001E[v9->size].unknown6
                        * (armorTypes_17F638[v9->unknown51].strength + 100)
                        / 100;
   v11 = v9->unknown49;
-  v12 = v9->unknown37;
+  v12 = v9->size;
   v9->unknown192 = 0;
   LOBYTE(v12) = driveTypes_17FE70[v11].combatSpeed[v12];
   v9->unknown196 = 0;
@@ -596,13 +596,13 @@ void CreateAntaranMarauder_5542C( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Marauder");
-  v2->unknown32 = 8;
+  v2->owner = 8;
   v2->unknown312 = 8;
   v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 5545C: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
-  v2->unknown37 = 1;
+  v2->size = 1;
   v2->unknown36 = 0;
   v3 = 0;
   do
@@ -656,17 +656,17 @@ LABEL_10:
       v11->unknown172 = 3;
       v11->unknown173 = -1;
       v11->unknown51 = 6;
-      v11->unknown175 = shipSizes_18001E[v11->unknown37].unknown4;
+      v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
       v11->unknown170 = (armorTypes_17F638[v11->unknown51].strength + 100)
-                            * shipSizes_18001E[v11->unknown37].unknown8
+                            * shipSizes_18001E[v11->size].unknown8
                             / 100;
-      v11->unknown194 = shipSizes_18001E[v11->unknown37].unknown6
+      v11->unknown194 = shipSizes_18001E[v11->size].unknown6
                             * (armorTypes_17F638[v11->unknown51].strength + 100)
                             / 100;
       v11->unknown192 = 0;
       v11->unknown196 = 1;
       /* wave 184: jmp 55351 - shared tail */
-      v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->unknown37];
+      v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
       v11->unknown75 = 0;
       CalcDesignCombatStats_36470(((int)(intptr_t)v11));
       return;
@@ -702,13 +702,13 @@ void CreateAntaranIntruder_55738( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Intruder");
-  v2->unknown32 = 8;
+  v2->owner = 8;
   v2->unknown312 = 8;
   v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55768: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
-  v2->unknown37 = 2;
+  v2->size = 2;
   v2->unknown36 = 0;
   v3 = 0;
   do
@@ -795,17 +795,17 @@ LABEL_14:
   v11->unknown172 = 3;
   v11->unknown173 = -1;
   v11->unknown51 = 6;
-  v11->unknown175 = shipSizes_18001E[v11->unknown37].unknown4;
-  v11->unknown170 = shipSizes_18001E[v11->unknown37].unknown8
+  v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
+  v11->unknown170 = shipSizes_18001E[v11->size].unknown8
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
-  v11->unknown194 = shipSizes_18001E[v11->unknown37].unknown6
+  v11->unknown194 = shipSizes_18001E[v11->size].unknown6
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
   v11->unknown192 = 0;
   v11->unknown196 = 2;
   /* wave 184: jmp 55351 - shared tail */
-  v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->unknown37];
+  v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
   v11->unknown75 = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v11));
   return;
@@ -830,13 +830,13 @@ void CreateAntaranInterdictor_55B12( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Interdictor");
-  v2->unknown32 = 8;
+  v2->owner = 8;
   v2->unknown312 = 8;
   v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55B42: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
-  v2->unknown37 = 3;
+  v2->size = 3;
   v2->unknown36 = 0;
   v3 = 0;
   do
@@ -933,17 +933,17 @@ LABEL_14:
   v11->unknown172 = 3;
   v11->unknown173 = -1;
   v11->unknown51 = 6;
-  v11->unknown175 = shipSizes_18001E[v11->unknown37].unknown4;
-  v11->unknown170 = shipSizes_18001E[v11->unknown37].unknown8
+  v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
+  v11->unknown170 = shipSizes_18001E[v11->size].unknown8
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
   v11->unknown194 = (armorTypes_17F638[v11->unknown51].strength + 100)
-                        * shipSizes_18001E[v11->unknown37].unknown6
+                        * shipSizes_18001E[v11->size].unknown6
                         / 100;
   v11->unknown192 = 0;
   v11->unknown196 = 3;
   /* wave 184: jmp 55351 - shared tail */
-  v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->unknown37];
+  v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
   v11->unknown75 = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v11));
   return;
@@ -968,13 +968,13 @@ void CreateAntaranHarbinger_55F67( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &combatUnits_192864[a1];
   strcpy((char *)v1, "Harbinger");
-  v1->unknown32 = 8;
+  v1->owner = 8;
   v1->unknown312 = 8;
   v1->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55F9A: 0FEFFh */
   v1->unknown38 = 0;
   v1->unknown50 = 5;
   v1->unknown49 = 5;
-  v1->unknown37 = 4;
+  v1->size = 4;
   v1->unknown36 = 0;
   v2 = 0;
   do
@@ -1084,15 +1084,15 @@ LABEL_11:
   v8->unknown172 = 3;
   v8->unknown173 = -1;
   v8->unknown51 = 6;
-  v8->unknown175 = shipSizes_18001E[v8->unknown37].unknown4;
+  v8->unknown175 = shipSizes_18001E[v8->size].unknown4;
   v8->unknown170 = (armorTypes_17F638[v8->unknown51].strength + 100)
-                       * shipSizes_18001E[v8->unknown37].unknown8
+                       * shipSizes_18001E[v8->size].unknown8
                        / 100;
   v8->unknown194 = (armorTypes_17F638[v8->unknown51].strength + 100)
-                       * shipSizes_18001E[v8->unknown37].unknown6
+                       * shipSizes_18001E[v8->size].unknown6
                        / 100;
   v10 = v8->unknown49;
-  v11 = v8->unknown37;
+  v11 = v8->size;
   v8->unknown192 = 0;
   LOBYTE(v11) = driveTypes_17FE70[v10].combatSpeed[v11];
   v8->unknown196 = 4;

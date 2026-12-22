@@ -1186,23 +1186,10 @@ int sub_4590D();
 // plna signatura: int sub_45964( int a1);
 extern int sub_45964();
 void sub_459E7(int a1, int a2);   /* wave 184: boarding order */
-// plna signatura: void sub_45EA7();
-extern void sub_45EA7();
 // plna signatura: void sub_4602A();
 extern void sub_4602A();
 // plna signatura: void SetupCombatControls_465D0();
 extern void SetupCombatControls_465D0();
-// plna signatura: void sub_46CC8( int a1, int a2);
-extern void sub_46CC8();
-// plna signatura: void sub_46F42();
-extern void sub_46F42();
-// plna signatura: void sub_4752F( int a1, int a2, int a3);
-extern void sub_4752F();
-// plna signatura: char sub_478A3( int a1);
-extern char sub_478A3();
-// plna signatura: int sub_478FC(int16_t *a1, int16_t *a2);
-int sub_478FC(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_47939(int a1, int a2, int a3, int a4, int a29, int a30, int a31);   /* wave 184: the frame is a struct */
 // plna signatura: int sub_48EDF(int a1, int a2);
 extern int sub_48EDF();
 // plna signatura: char sub_48F49( int a1, int a2, int a3, int a4);
@@ -5316,6 +5303,13 @@ int sub_DD3B8(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty
 // plna signatura: void sub_DD42A(char *a1);
 void sub_DD42A(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 char *FormatSignedFraction_DDA36(int a1, int a2);
+void AddMissileFields_45EA7(void);
+extern void BuildCombatMap_46CC8();   /* K&R: the generated 1.50 code passes a second argument */
+void SetCombatMouseList_46F42(void);
+void MarkReachableCells_4752F(int unitIndex, int range, bool checkMovement);
+bool ColonyHasDefense_478A3(int16_t colonyId);
+int CompareShipSize_478FC(const int16_t *ship1, const int16_t *ship2);
+int16_t RunCombat_47939(int16_t *attackers, int numAttackers, int16_t *defenders, int numDefenders, int16_t star, int16_t colonyId, int flag);
 char *SetColonyTexts_DD4FD(char *text);
 int GetColonyLeader_DD9F2(const type_colony *colony);
 /* what a colony produces */
@@ -10449,14 +10443,8 @@ _BOOL1 sub_4584C(int16_t a1, int16_t a2);
 _BOOL1 sub_4586C(int16_t a1, int16_t a2);
 int sub_4588C(int result);
 int sub_45964(int16_t a1);
-void sub_45EA7();
 void sub_4602A();
 void SetupCombatControls_465D0();
-void sub_46CC8(int16_t a1, int a2);
-void sub_46F42();
-void sub_4752F(int16_t a1, int16_t a2, int16_t a3);
-char sub_478A3(int16_t a1);
-int sub_478FC(int16_t *a1, int16_t *a2);
 int sub_48EDF(int a1, int a2);
 char sub_48F49(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
 _BYTE *sub_49043();
@@ -15366,6 +15354,7 @@ extern uint8_t* combatStars_1AA37C;
 extern uint16_t* starAttackers_1AA3AC;
 extern uint8_t* starMonsters_1AA3B4;
 extern _BYTE* dword_192944;
+extern type_mouse_region *combatMouseList_19287C;
 extern char* dword_1AA31C;
 extern char *dword_1AA32C;
 extern char *dword_1AA2FC;

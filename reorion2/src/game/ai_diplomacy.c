@@ -1667,7 +1667,7 @@ char sub_27F26(int a1)
       && v2->unknown0 > 0
       && !v2->unknown8
       && (uint16_t)sub_2AED2(v3, (int16_t)v0)
-      && (uint16_t)sub_3BB3D((int16_t)v0) != combatUnits_192864[v3].unknown32 )   /* wave 184: 27F82 */
+      && (uint16_t)sub_3BB3D((int16_t)v0) != combatUnits_192864[v3].owner )   /* wave 184: 27F82 */
       v4 = 1;
   }
   return v4;   /* wave 184: 27F97 mov al, [var_4] */
@@ -1705,7 +1705,7 @@ char sub_27F9F(int a1)
     if ( !combatUnits_192864[v0].unknown36 && v0 != v9 && !IsCombatUnitPresent_3E563(v0) )
     {
       v3 = sub_2885A(v9, v0);
-      if ( combatUnits_192864[v0].unknown32 == combatUnits_192864[v9].unknown32 )
+      if ( combatUnits_192864[v0].owner == combatUnits_192864[v9].owner )
       {
         if ( v3 > 1 )
         {
@@ -1738,7 +1738,7 @@ char sub_27F9F(int a1)
       && weaponTypes_17F803[*v5].type != 2
       && (int16_t)Hook150_1E25C8(v9, *(int16_t *)((char *)v5 + 9), *(int16_t *)((char *)v5 + 11)) < 3 )   /* 1.50 0280AD */
     {
-      v6 = combatUnits_192864[v9].unknown32;
+      v6 = combatUnits_192864[v9].owner;
       if ( sub_3BB3D(v14) == v6 )
       {
         v7 = (uint16_t)combatMissiles_192B14[v4].unknown15;
@@ -1831,11 +1831,11 @@ char sub_28168( int a1)
   v2 = 313 * a1 + ((int)(intptr_t)combatUnits_192864);
   v43 = 0;
   v3 = 0;
-  if ( combatUnits_192864[a1].unknown32 > 8u
+  if ( combatUnits_192864[a1].owner > 8u
     || g_orion150 && sub_3E57C(a1) && *Hook150_Eseg(0x23DD80) != 1   /* 1.50 0281C3, 0281C8: sub_1E397E */
     || !a1 || !combatUnits_192864[a1].unknown49 )
     return v52;
-  if ( combatUnits_192864[a1].unknown32 == combatAttacker_1998AC )
+  if ( combatUnits_192864[a1].owner == combatAttacker_1998AC )
     LOWORD(v2) = combatDefender_19988E;
   else
     LOWORD(v2) = combatAttacker_1998AC;
@@ -1846,14 +1846,14 @@ char sub_28168( int a1)
     v35 = (int16_t)v2;
     v5 = sub_35FDA(v2);
     v40 = v5;
-    v6 = sub_35FDA(combatUnits_192864[v4].unknown32);
+    v6 = sub_35FDA(combatUnits_192864[v4].owner);
     v7 = v6;
-    v8 = sub_360AA(combatUnits_192864[v4].unknown32);
+    v8 = sub_360AA(combatUnits_192864[v4].owner);
     v41 = v7 + v8;
     v9 = 20 * CombatUnitHasWorkingSystem_4B0D3(a1, 29) + v7 + v8;
     v10 = sub_35CAD(a1);   /* wave 184: 28266 add edx, eax (full eax) */
     v43 = v10 + v9;
-    sub_EC767(v35, 5, (int16_t)v40, combatUnits_192864[v4].unknown32, 5, (int16_t)(v10 + v9), &attacker, &defender);
+    sub_EC767(v35, 5, (int16_t)v40, combatUnits_192864[v4].owner, 5, (int16_t)(v10 + v9), &attacker, &defender);
     v44 = attacker.strength[1];   /* 28294 mov eax, [ebp-2] */
     v43 = defender.strength[1];   /* 2829A mov eax, [ebp-3Ah] */
   }
@@ -1873,7 +1873,7 @@ char sub_28168( int a1)
           v38 = a1;
           if ( (int16_t)Hook150_1E25C8(a1, v20, v19) < 3 )   /* 1.50 028404 */
           {
-            v21 = combatUnits_192864[v38].unknown32;
+            v21 = combatUnits_192864[v38].owner;
             if ( sub_3BB3D(v37) == v21 )
             {
               v22 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
@@ -1991,7 +1991,7 @@ char sub_28168( int a1)
     v44 += v14;
     v35 = ((int)(intptr_t)combatUnits_192864);
     v33 = v12;
-    if ( combatUnits_192864[v39].unknown32 == combatUnits_192864[v12].unknown32 )
+    if ( combatUnits_192864[v39].owner == combatUnits_192864[v12].owner )
     {
       if ( (int16_t)v46 > Hook150_CodeByte(0x28321, 1) )
       {
@@ -2053,11 +2053,11 @@ int sub_285C6(int a1)
     v3 = &combatUnits_192864[v2];
     if ( !combatUnits_192864[v2].unknown36
       && !v3->unknown176
-      && v3->unknown32 == v5
+      && v3->owner == v5
       && IsCombatUnitPresent_3E563(i)
-      && combatUnits_192864[v2].unknown37 < v6 )
+      && combatUnits_192864[v2].size < v6 )
     {
-      v6 = combatUnits_192864[v2].unknown37;
+      v6 = combatUnits_192864[v2].size;
       v0 = i;
     }
   }
@@ -2084,7 +2084,7 @@ int sub_2864A( int a1)
   for ( i = (int16_t)GetCombatColonyDefenseFlags_3A142(v9, 0) <= 0; i < numCombatUnits_1998C0; ++i )
   {
     v8 = &combatUnits_192864[i];
-    if ( !v8->unknown36 && !v8->unknown176 && (uint16_t)v8->unknown32 != (uint16_t)a1 )
+    if ( !v8->unknown36 && !v8->unknown176 && (uint16_t)v8->owner != (uint16_t)a1 )
     {
       ++v6;
       if ( IsCombatUnitPresent_3E563(i) )
@@ -2131,8 +2131,8 @@ int sub_286E8( int a1, int a2, int a3)
   LOWORD(v4) = (int16_t)v21 / 20;
   v21 = v4;
   v5 = &combatUnits_192864[v3];
-  v6 = v5->unknown33;
-  v7 = v5->unknown34;
+  v6 = v5->x;
+  v7 = v5->y;
   v8 = a2 / 20;
   v9 = a3 / 20;
   v22 = 0;

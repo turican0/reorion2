@@ -1055,7 +1055,7 @@ int sub_1E179E(int a1, int a2)
       CenterCombatView_49D09(*(uint8_t *)(v2 + 33), a1);
     }
     SetupCombatControls_465D0();
-    sub_46CC8(dword_1998F8, a1);
+    BuildCombatMap_46CC8(dword_1998F8, a1);
     v3 = (int16_t)(0);
     RedrawCombatScreen_2C601(v3, a1);
     v4 = 313 * (int16_t)dword_1998F8;

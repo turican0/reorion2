@@ -71,13 +71,13 @@ void sub_4D18E()
     space = *(uint16_t *)Hook150_Eseg(0x23CD52) / 2;
   else
     space = 5 * size->unknown2 / 4 / 2;
-  unit->unknown37 = g_orion150 ? 8 : 4;   /* 1.50 4D256 */
+  unit->size = g_orion150 ? 8 : 4;   /* 1.50 4D256 */
   unit->unknown196 = 5;
   unit->unknown30 = -1;
   unit->unknown49 = 0;
   unit->unknown38 = 0;
   unit->unknown36 = 0;
-  unit->unknown32 = combatDefender_19988E;
+  unit->owner = combatDefender_19988E;
   unit->unknown312 = combatDefender_19988E;
   for ( i = 0; i < 5; ++i )
   {
@@ -104,7 +104,7 @@ void sub_4D18E()
   CalcDesignCombatStats_36470((int)(intptr_t)unit);
   unit->unknown39 = 0;
   if ( g_orion150 )   /* 1.50 4D739: sub_1E145B */
-    unit->unknown37 = *Hook150_Eseg(0x23F09F) ? 5 : 4;
+    unit->size = *Hook150_Eseg(0x23F09F) ? 5 : 4;
   for ( i = 0; i < 4; ++i )
     unit->unknown41[i] = unit->unknown39;
   ++numCombatUnits_1998C0;

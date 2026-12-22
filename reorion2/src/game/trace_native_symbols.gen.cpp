@@ -898,7 +898,7 @@ static unsigned int read_dword_19286C() { return (unsigned int)dword_19286C; }
 static unsigned int read_dword_192870() { return (unsigned int)dword_192870; }
 static unsigned int read_dword_192874() { return (unsigned int)dword_192874; }
 static unsigned int read_dword_192878() { return (unsigned int)dword_192878; }
-static unsigned int read_dword_19287C() { return (unsigned int)dword_19287C; }
+static unsigned int read_dword_19287C() { return (unsigned int)(uintptr_t)combatMouseList_19287C; }
 static unsigned int read_dword_192880() { return (unsigned int)dword_192880; }
 static unsigned int read_dword_192884() { return (unsigned int)dword_192884; }
 static unsigned int read_dword_192888() { return (unsigned int)dword_192888; }

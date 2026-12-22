@@ -986,8 +986,7 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
       NetSendMessage_F6816(players_197F98[v19].networkPlayerId, 64, 0, 0);
       while ( !byte_1AB0C0 )
         ServiceAudioTick_FE8BE(0, 0, 0, 0);
-      v13 = (int16_t)sub_47939(
-              (int)(intptr_t)a2, (int16_t)a3, (int)(intptr_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (uint8_t)v14);
+      v13 = RunCombat_47939(a2, (int16_t)a3, a5, (int16_t)a6, a7, a8, (uint8_t)v14);
       NetSendMessage_F6816(players_197F98[v19].networkPlayerId, 65, 0, 0);
       while ( byte_1AB0C0 == 1 )
         ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -995,8 +994,7 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
     }
     else
     {
-      v13 = (int16_t)sub_47939(
-              (int)(intptr_t)a2, (int16_t)a3, (int)(intptr_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (uint8_t)v14);
+      v13 = RunCombat_47939(a2, (int16_t)a3, a5, (int16_t)a6, a7, a8, (uint8_t)v14);
     }
   }
   UpdateStarDisplayOwners_8A4C4();
