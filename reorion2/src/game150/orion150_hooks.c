@@ -1802,15 +1802,15 @@ unsigned int Hook150_1E10BF(uint8_t *a1, unsigned int a2)
 
 //----- (001E01B0) --------------------------------------------------------
 /* currentPlayer_19999C = ax during sub_6B577 */
-int Hook150_1E01B0(int a1, int a2)
+int Hook150_1E01B0(int a1, type_ship_design *design)
 {
   int16_t w = currentPlayer_19999C;
   int r;
 
   if ( !g_orion150 )
-    return sub_6B577(a1, (type_ship_design *)(uintptr_t)(a2));
+    return sub_6B577(a1, design);
   currentPlayer_19999C = (int16_t)a1;
-  r = sub_6B577(a1, (type_ship_design *)(uintptr_t)(a2));
+  r = sub_6B577(a1, design);
   currentPlayer_19999C = w;
   return r;
 }
@@ -2238,15 +2238,6 @@ int Hook150_1E1307(char *name, char *mode)
   if ( g_orion150 )
     sub_1E80C7();
   return fopen(name, mode);
-}
-
-//----- (001E0A09) --------------------------------------------------------
-/* 618E8: eax = word 17F0ED[byte +10h of [ebp-28h] (a2 of sub_616A5)] instead of word_17F0ED */
-int Hook150_1E0A09(int a2)
-{
-  if ( !g_orion150 )
-    return word_17F0ED;
-  return *(int16_t *)((char *)&word_17F0ED + 2 * *(uint8_t *)(intptr_t)(a2 + 16));
 }
 
 //----- (001E415C) --------------------------------------------------------

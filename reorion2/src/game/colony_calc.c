@@ -2814,7 +2814,7 @@ LABEL_95:
     {
       v20 = v41;
       v15[100] = 0;
-      v21 = Hook150_1E01B0(*v20, (int)v15);   /* 1.50 0E3AEC */
+      v21 = Hook150_1E01B0(*v20, (type_ship_design *)v15);   /* 1.50 0E3AEC */
       v60[47] = v21;
       goto LABEL_41;
     }

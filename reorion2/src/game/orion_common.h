@@ -1641,34 +1641,6 @@ extern int GetPlayerShieldStrength_5F871();
 extern int sub_5F8D1();
 // plna signatura: _BOOL1 sub_5F927();
 extern _BOOL1 sub_5F927();
-// plna signatura: int sub_5F968( int a1);
-extern int sub_5F968();
-// plna signatura: int sub_5F9A0( int a1);
-extern int sub_5F9A0();
-// plna signatura: int sub_5F9EA( int a1);
-extern int sub_5F9EA();
-// plna signatura: int sub_5FA87( int a1);
-extern int sub_5FA87();
-// plna signatura: int sub_5FD8C(int a1, int a2);
-extern int sub_5FD8C();
-// plna signatura: int sub_5FE14(int a1, int a2, int a3, int a4, int a5, int16_t *a6);
-int sub_5FE14(int a1, int a2, int a3, int a4, int a5, int16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_600BF(int a1, int a2, int a3, int16_t *a4);
-int sub_600BF(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_601AC( int a1, int a2, int16_t *a3, int a4);
-int sub_601AC( int a1, int a2, int16_t *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6);
-int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_60779(int a1, int a2, int16_t *a3, int a4, unsigned int a5);
-int sub_60779(int a1, int a2, int16_t *a3, int a4, unsigned int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_608AF(int a1, _WORD *a2);
-int16_t sub_608AF(int a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_60A5D( int a1, int a2, int16_t *a3, int a4);
-int sub_60A5D( int a1, int a2, int16_t *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: signed int sub_60B59( int a1, int a2, _WORD *a3, int16_t *a4, _WORD *a5, _WORD *a6, int16_t *a7, _WORD *a8, _WORD *a9, int16_t *a10, _WORD *a11);
-signed int sub_60B59( int a1, int a2, _WORD *a3, int16_t *a4, _WORD *a5, _WORD *a6, int16_t *a7, _WORD *a8, _WORD *a9, int16_t *a10, _WORD *a11);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_6147F( int a1, int a2, int16_t *a3, int a4, int a5);
-int sub_6147F( int a1, int a2, int16_t *a3, int a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t sub_616A5( int a1, int a2, int a3);
 int16_t sub_616A5(int a1, type_ship_design *a2, int a3);
 // plna signatura: _DWORD *LoadHumanPlayersGraphics_625CA();

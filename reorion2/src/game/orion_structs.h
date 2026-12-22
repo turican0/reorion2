@@ -207,6 +207,11 @@ typedef struct {
 } type_special_device;       // 47 B (40 at 0x17EEE0)
 
 typedef struct {
+    int16_t item;            // +0  index in weaponTypes_17F803 or specialDevices_17EEE0
+    int16_t isWeapon;        // +2
+} type_design_pick;          // 4 B (lists of the ship designer at 0x181128)
+
+typedef struct {
     int32_t name;            // +0
     uint8_t unknown4[2];     // +4
     int16_t tech;            // +6

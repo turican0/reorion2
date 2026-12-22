@@ -1912,89 +1912,64 @@ void sub_57112( int a1)
 }
 
 
-//----- (00057197) --------------------------------------------------------
-void sub_57197( int a1)
+/* another drive; what the design had over the speed of the old one stays */
+static void ChangeDesignDrive(type_ship_design *design, int playerId, int drive)
 {
-  char v3; // al
-  int16_t v4; // bx
-  type_ship *v5; // eax
-  int v6; // esi
-  uint8_t *v7; // eax
-  char v8; // di
-  uint8_t *v9; // eax
-  char v10; // [esp+8h] [ebp-Ch]
-  int16_t v11; // [esp+Ch] [ebp-8h]
-  uint8_t v12; // [esp+10h] [ebp-4h]
+  int bonus;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  if ( !players_197F98[a1].eliminated )
+  if ( design->drive == drive )
+    return;
+  bonus = design->baseCombatSpeed - driveTypes_17FE70[design->drive].combatSpeed[design->size];
+  design->drive = drive;
+  design->speed = GetDriveSpeed_575D6(playerId, drive);
+  design->baseCombatSpeed = driveTypes_17FE70[design->drive].combatSpeed[design->size] + bonus;
+}
+
+
+//----- (00057197) --------------------------------------------------------
+void sub_57197(int playerId)
+{
+  int armor;
+  int drive;
+  int i;
+
+  playerId = (int16_t)playerId;
+  if ( players_197F98[playerId].eliminated )
+    return;
+  armor = GetBestArmor_5685F(playerId);
+  drive = GetBestDrive_56726(playerId);
+  for ( i = 0; i < numShips_199994; ++i )
   {
-    v3 = GetBestArmor_5685F(a1);
-    v10 = v3;
-    v4 = 0;
-    v11 = GetBestDrive_56726(a1);
-    while ( v4 < numShips_199994 )
+    type_ship *ship = &ships_197F9C[i];
+
+    if ( ship->owner == playerId && (ship->status == 4 || ship->status == 6) )
     {
-      v5 = &ships_197F9C[v4];
-      if ( v5->owner == a1 && (v5->status == 4 || v5->status == 6) )
-      {
-        v6 = 129 * v4;
-        v7 = (uint8_t *)(v6 + (uint8_t*)ships_197F9C);
-        if ( ships_197F9C[v4].design.drive != v11 )
-        {
-          v8 = v7[96] - driveTypes_17FE70[v7[19]].combatSpeed[v7[16]];
-          v7[19] = v11;
-          v12 = GetDriveSpeed_575D6(a1, v11);
-          v9 = (uint8_t *)(v6 + (uint8_t*)ships_197F9C);
-          v9[20] = v12;
-          v9[96] = driveTypes_17FE70[v9[19]].combatSpeed[v9[16]] + v8;
-        }
-        ships_197F9C[v4].design.armor = v10;
-      }
-      ++v4;
+      ChangeDesignDrive(&ship->design, playerId, drive);
+      ship->design.armor = armor;
     }
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
 }
 
 
 //----- (000572AB) --------------------------------------------------------
-void sub_572AB( int a1)
+void sub_572AB(int playerId)
 {
-  uint8_t v3; // al
-  int16_t v4; // bx
-  uint8_t *v5; // eax
-  char v6; // di
-  uint8_t *v7; // eax
-  int v9; // esi
-  int v10; // [esp+4h] [ebp-18h]
-  uint8_t v11; // [esp+10h] [ebp-Ch]
-  uint8_t v12; // [esp+14h] [ebp-8h]
-  int16_t v13; // [esp+18h] [ebp-4h]
+  type_player *player;
+  int armor;
+  int drive;
+  int i;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = GetBestArmor_5685F(a1);
-  v12 = v3;
-  v4 = 0;
-  v13 = GetBestDrive_56726(a1);
-  while ( 1 )
+  playerId = (int16_t)playerId;
+  player = &players_197F98[playerId];
+  armor = GetBestArmor_5685F(playerId);
+  drive = GetBestDrive_56726(playerId);
+  for ( i = 0; i < 6; ++i )
   {
-    v10 = 3753 * a1;
-    v5 = (uint8_t *)(99 * v4 + v10 + (uint8_t*)players_197F98);
-    v5[828] = v12;
-    if ( v5[825] != v13 )
-    {
-      v6 = v5[902] - driveTypes_17FE70[v5[825]].combatSpeed[v5[822]];
-      v5[825] = v13;
-      v11 = GetDriveSpeed_575D6(a1, v13);
-      v7 = (uint8_t *)(99 * v4 + v10 + (uint8_t*)players_197F98);
-      v7[826] = v11;
-      v7[902] = driveTypes_17FE70[v7[825]].combatSpeed[v7[822]] + v6;
-    }
-    v9 = 99 * v4++;
-    *(_WORD *)((uint8_t *)&players_197F98[a1] + v9 + 900) = Hook150_1E01B0(a1, v9 + 3753 * a1 + (uint8_t*)players_197F98 + 806);   /* 1.50 0573A1 */
-    if ( v4 >= 6 )
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
+    type_ship_design *design = i < 5 ? &player->blueprints[i] : &player->selectedBlueprint;
+
+    design->armor = armor;
+    ChangeDesignDrive(design, playerId, drive);
+    design->cost = Hook150_1E01B0(playerId, design);   /* 1.50 0573A1 */
   }
 }
 
