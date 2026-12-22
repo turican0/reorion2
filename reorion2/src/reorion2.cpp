@@ -585,7 +585,10 @@ extern "C" void PortDebug_GrTrace(int src, unsigned value)
     if (!tried) {
         tried = true;
         if (const char* p = std::getenv("REORION2_GR_TRACE"); p && *p) f = std::fopen(p, "w");
-        else if ((p = std::getenv("REORION2_GR_RING")) && *p) g_grRingPath = p;
+        else if ((p = std::getenv("REORION2_GR_RING")) && *p) {
+            g_grRingPath = p;
+            std::atexit(GrRingFlush);
+        }
     }
     if (g_grRingPath && ((src >= 8 && src <= 18) || src == 22) && g_grRingN < (1u << 18)) {
         void* fr[9] = {};
@@ -615,12 +618,15 @@ extern "C" void PortDebug_GrTrace(int src, unsigned value)
 static void GrRingFlush()
 {
     if (!g_grRingPath) return;
-    FILE* f = std::fopen(g_grRingPath, "w");
-    g_grRingPath = nullptr;
+    // rewritten at every GAMEPLAY END and at the exit, so the file holds the whole run;
+    // <path>.tmp is renamed, so a kill during the write keeps the previous dump
+    const std::string tmp = std::string(g_grRingPath) + ".tmp";
+    FILE* f = std::fopen(tmp.c_str(), "w");
     if (!f) return;
     HANDLE proc = GetCurrentProcess();
-    SymSetOptions(SYMOPT_UNDNAME);
-    SymInitialize(proc, nullptr, TRUE);
+    static bool symInit = false;
+    if (!symInit) { SymSetOptions(SYMOPT_UNDNAME); SymInitialize(proc, nullptr, TRUE); symInit = true; }
+    static auto& names = *new std::map<void*, std::string>;   // never destroyed, the flush runs at the exit too
     unsigned char buf[sizeof(SYMBOL_INFO) + 256] = {0};
     auto* sym = reinterpret_cast<SYMBOL_INFO*>(buf);
     sym->SizeOfStruct = sizeof(SYMBOL_INFO);
@@ -628,13 +634,19 @@ static void GrRingFlush()
     for (unsigned i = 0; i < g_grRingN; ++i) {
         std::fprintf(f, "%u %d %X", i, g_grRing[i].src, g_grRing[i].value);
         for (void* a : g_grRing[i].fr) {
-            DWORD64 disp = 0;
-            if (a && SymFromAddr(proc, (DWORD64)a, &disp, sym)) std::fprintf(f, " %s+0x%llx", sym->Name, (unsigned long long)disp);
-            else std::fprintf(f, " ?");
+            auto it = names.find(a);
+            if (it == names.end()) {
+                DWORD64 disp = 0;
+                char s[300] = "?";
+                if (a && SymFromAddr(proc, (DWORD64)a, &disp, sym)) std::snprintf(s, sizeof s, "%s+0x%llx", sym->Name, (unsigned long long)disp);
+                it = names.emplace(a, s).first;
+            }
+            std::fprintf(f, " %s", it->second.c_str());
         }
         std::fprintf(f, "\n");
     }
     std::fclose(f);
+    MoveFileExA(tmp.c_str(), g_grRingPath, MOVEFILE_REPLACE_EXISTING);
 }
 
 extern "C" void PortDebug_Symbolize(const char* tag, void* addr)
