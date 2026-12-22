@@ -1087,7 +1087,8 @@ int64_t GrPeek(int s)
     if (g_grLeft[s]) return g_grRuns[s][g_grPos[s] - 1].v;
     return g_grPos[s] < g_grRuns[s].size() ? (int64_t)g_grRuns[s][g_grPos[s]].v : -1;
 }
-int16_t g_grMx = -1, g_grMy = -1;   // the emulated mouse in game pixels (-1 not yet)
+int16_t g_grMx = -1, g_grMy = -1;   // the last recorded position the game read (-1 not yet)
+int g_grDrvX = -1, g_grDrvY = -1;   // the emulated mouse of the driver, X doubled (-1 not yet)
 }  // namespace
 extern "C" void PortDos_GrMouseMoved(void);
 
@@ -1096,26 +1097,39 @@ extern "C" void PortDos_GrMouseMoved(void);
 // mouse interrupt then stores the raw position (mouseX_1BBA38 / 1BBA36) and draws the
 // cursor; what the game takes from it (sources 24, 25) is replayed. DOSBox raises the
 // interrupt at once in a replay (mouse.cpp g_mouseGameplay), so the handler runs here.
+// The rules are those of engine.cpp: a read moves the mouse only when it differs from the
+// driver position; a click and the game itself (INT 33h fn 4) move the driver position only.
 static void GrMouseFollow(int src, uint32_t v)
 {
-    if (src == 8) g_grMx = (int16_t)v;
-    else if (src == 9) g_grMy = (int16_t)v;
-    else {
+    if (src == 8 || src == 9) {
+        if (src == 8) g_grMx = (int16_t)v; else g_grMy = (int16_t)v;
+        if (g_grMx < 0 || g_grMy < 0 || (g_grDrvX >> 1 == g_grMx && g_grDrvY == g_grMy)) return;
+        g_grDrvX = g_grMx * 2;
+        g_grDrvY = g_grMy;
+    } else {
         const int64_t cx = GrPeek(10), cy = GrPeek(11);
         if (cx < 0 || cy < 0) return;
-        g_grMx = (int16_t)cx;
-        g_grMy = (int16_t)cy;
+        g_grDrvX = (int16_t)cx * 2;
+        g_grDrvY = (int16_t)cy;
     }
-    if (g_grMx >= 0 && g_grMy >= 0) PortDos_GrMouseMoved();
+    PortDos_GrMouseMoved();
 }
 
-// 1 and the emulated mouse (game pixels) while GAMEPLAY drives it
+// 1 and the emulated mouse (driver coordinates) while GAMEPLAY drives it
 int PortGr_Mouse(int* x, int* y)
 {
-    if (!GrOn() || g_grMx < 0 || g_grMy < 0) return 0;
-    *x = g_grMx;
-    *y = g_grMy;
+    if (!GrOn() || g_grDrvX < 0 || g_grDrvY < 0) return 0;
+    *x = g_grDrvX;
+    *y = g_grDrvY;
     return 1;
+}
+
+// INT 33h fn 4: the game moved the mouse (driver coordinates), no event
+void PortGr_SetMouse(int x, int y)
+{
+    if (!GrOn()) return;
+    g_grDrvX = x;
+    g_grDrvY = y;
 }
 
 // one read at point src of the original: its recorded value, or live after the record

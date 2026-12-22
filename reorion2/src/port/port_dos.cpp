@@ -353,6 +353,7 @@ static void ComputeVirtualMouse(int& vx, int& vy, int& buttons)
 }
 
 extern "C" int PortGr_Mouse(int* x, int* y);
+extern "C" void PortGr_SetMouse(int x, int y);
 
 static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
 {
@@ -364,7 +365,7 @@ static void ComputeVirtualMouseImpl(int& vx, int& vy, int& buttons)
         int gx = 0, gy = 0;
         if (PortGr_Mouse(&gx, &gy)) {
             const int maxX = (g_mouseMaxX > 0 ? g_mouseMaxX : 1278);
-            vx = gx * 2;               // the game halves X (MouseIsr_1236D1)
+            vx = gx;
             vy = gy;
             if (vx > maxX) vx = maxX;
             if (g_mouseMaxY > 0 && vy > g_mouseMaxY) vy = g_mouseMaxY;
@@ -582,6 +583,7 @@ extern "C" int PortDos_Int386(int intNum, const void* inRegs, void* outRegs)
             // zcernani obrazovky po zobrazeni menu, takze je ZATIM VYPNUTY.
             // Nez to zapneme znovu, je potreba overit, jestli cernou
             // obrazovku zpusobil warp, nebo neco jineho.
+            PortGr_SetMouse((int16_t)regs.ecx, (int16_t)regs.edx);
             break;
         case 0x0C: // registrace obsluzne rutiny myshi (ES:DX = callback, CX = maska)
         case 0x14: // vymena obsluzne rutiny - vraci puvodni v ES:DX a CX
@@ -704,21 +706,23 @@ extern "C" int PortDos_Int386x(int intNum, const void* inRegs)
 // originale prave tam preruseni chodila).
 //   AX = maska udalosti, BX = stav tlacitek, CX = X (dvojnasobny rozsah),
 //   DX = Y, SI/DI = prirustky v "mickey" jednotkach.
-static int ServiceMouseImpl(void);
+static int ServiceMouseImpl(bool grMoved);
 
 // wave 185: GAMEPLAY moved the emulated mouse (port_rec.cpp GrMouseFollow) - the interrupt
 // at once, as my DOSBox raises it in a replay (mouse.cpp g_mouseGameplay)
 extern "C" void PortDos_GrMouseMoved(void)
 {
-    ServiceMouseImpl();
+    ServiceMouseImpl(true);
 }
 
 extern "C" void PortDos_ServiceMouse(void)
 {
-    ServiceMouseImpl();
+    int x, y;
+    if (PortGr_Mouse(&x, &y)) return;   // GAMEPLAY: the events come only from the record
+    ServiceMouseImpl(false);
 }
 
-static int ServiceMouseImpl(void)
+static int ServiceMouseImpl(bool grMoved)
 {
     // REORION2_MOUSE_CALLBACK=0 emulaci preruseni vypne. Hodi se pri dumpu
     // snimku pro `compare_frames`: kdyz kurzor pri porovnani s dosboxem lezi
@@ -746,7 +750,7 @@ static int ServiceMouseImpl(void)
     ComputeVirtualMouse(vx, vy, buttons);
 
     int events = 0;
-    if (vx != g_lastVx || vy != g_lastVy)
+    if (grMoved || vx != g_lastVx || vy != g_lastVy)
         events |= 0x01; // pohyb
 
     // Wave 183: one queued button edge per delivery, in the order they came.
