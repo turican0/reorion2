@@ -38,7 +38,7 @@ static int AddGuardianWeapons(type_combat_unit *unit, int slot, int weapon, int 
 
     inSlot = count > 99 ? 99 : count;
     w->unknown0 = weapon;
-    w->unknown2 = inSlot;
+    w->workingCount = inSlot;
     w->unknown3 = 15;
     w->unknown4 = mods;
     w->unknown6 = -1;
@@ -66,23 +66,23 @@ void sub_4D18E()
   unit->unknown51 = 6;
   strength = armorTypes_17F638[unit->unknown51].strength;
   unit->unknown170 = 3 * (size->unknown8 + size->unknown8 * strength / 100);
-  unit->unknown194 = 3 * (size->unknown6 + size->unknown6 * strength / 100);
+  unit->armor = 3 * (size->unknown6 + size->unknown6 * strength / 100);
   if ( g_orion150 )   /* 1.50 4D24A: word 23CD52 / 2 */
     space = *(uint16_t *)Hook150_Eseg(0x23CD52) / 2;
   else
     space = 5 * size->unknown2 / 4 / 2;
   unit->size = g_orion150 ? 8 : 4;   /* 1.50 4D256 */
-  unit->unknown196 = 5;
-  unit->unknown30 = -1;
+  unit->pictureIndex = 5;
+  unit->shipIndex = -1;
   unit->unknown49 = 0;
   unit->unknown38 = 0;
-  unit->unknown36 = 0;
+  unit->status = 0;
   unit->owner = combatDefender_19988E;
-  unit->unknown312 = combatDefender_19988E;
+  unit->originalOwner = combatDefender_19988E;
   for ( i = 0; i < 5; ++i )
   {
     unit->unknown76[i] = 0;
-    unit->unknown178[i] = 0;
+    unit->damagedSpecials[i] = 0;
   }
   for ( i = 0; i < 8; ++i )
     SetBit_127712(unit->unknown76, specials[i]);
@@ -96,10 +96,10 @@ void sub_4D18E()
   for ( i = 0; i < 8; ++i )
     unit->unknown184[i] = 1;
   unit->unknown172 = 3;
-  unit->unknown173 = 66;
-  unit->unknown59 = 0;
-  unit->unknown192 = 0;
-  unit->unknown75 = 0;
+  unit->officer = 66;
+  unit->speed = 0;
+  unit->structureDamage = 0;
+  unit->retreat = 0;
   unit->unknown175 = size->unknown4;
   CalcDesignCombatStats_36470((int)(intptr_t)unit);
   unit->unknown39 = 0;
@@ -159,7 +159,7 @@ int sub_4D78E( int a1)
       v2->unknown2020[v10] = -1;
       v2->unknown1839[v10] = 0;
       v2->tributes[v10] = 0;
-      v2->unknown1775[v10] = 0;
+      v2->fleetLosses[v10] = 0;
       v2->unknown1791[v10] = 0;
       v2->unknown1807[v10] = 0;
       v2->unknown1815[v10] = 0;
@@ -1659,7 +1659,7 @@ LABEL_77:
                   if ( *(_BYTE *)(v21 + 1412) == 1 && *(char *)(v21 + 1575) < 4 && (char)v20[1559] <= -50 )
                   {
                     v35 = 2 * v43 + ((int)(intptr_t)v40);
-                    if ( *(_WORD *)(v35 + 1775) > (uint16_t)v38[v43].unknown1775[v31]
+                    if ( *(_WORD *)(v35 + 1775) > (uint16_t)v38[v43].fleetLosses[v31]
                       && v40->personality
                       && v20[1815] >= 0x14u
                       && *(int16_t *)(v35 + 1775) > 0 )
@@ -1675,8 +1675,8 @@ LABEL_77:
             {
               v47 = v27[Random_1247A0((int16_t)v45)];
               v30 = a1;
-              v28 = players_197F98[i].unknown1775[a1];
-              v23 = players_197F98[a1].unknown1775[i] / (int)(v28 + 1);
+              v28 = players_197F98[i].fleetLosses[a1];
+              v23 = players_197F98[a1].fleetLosses[i] / (int)(v28 + 1);
               if ( (int16_t)v23 > 6 )
                 LOWORD(v23) = 6;
               v42 = a1;
@@ -2519,7 +2519,7 @@ int sub_51F0F(int a1, int a2)
   /* wave 184: 51F7A - the ratio Hex-Rays lost, clamped to -300..300 */
   if ( v3 < 10 )
     v3 = 10;
-  v6 = players_197F98[(int16_t)a1].unknown1775[(int16_t)a2];
+  v6 = players_197F98[(int16_t)a1].fleetLosses[(int16_t)a2];
   if ( v6 < 10 )
     v6 = 10;
   if ( v6 > v3 )
@@ -2548,7 +2548,7 @@ int sub_51FE5( int a1, int a2)
   if ( !*(_WORD *)(v3 + 1775) )
     return -300;
   result = 100
-         * (players_197F98[a2].unknown1775[v2] - *(int16_t *)(v3 + 1775))
+         * (players_197F98[a2].fleetLosses[v2] - *(int16_t *)(v3 + 1775))
          / *(int16_t *)(v3 + 1775);
   if ( result > 300 )
     result = 300;
@@ -2772,8 +2772,8 @@ void MakePeace_524FB( int a1, int a2)
   v8->unknown1839[a1] = 30;
   v9->unknown1823[v7] = 0;
   v8->unknown1823[a1] = 0;
-  v9->unknown1775[v7] = 0;
-  v8->unknown1775[a1] = 0;
+  v9->fleetLosses[v7] = 0;
+  v8->fleetLosses[a1] = 0;
   v9->unknown1791[v7] = 0;
   v8->unknown1791[a1] = 0;
   v8->unknown1807[a1] = 0;

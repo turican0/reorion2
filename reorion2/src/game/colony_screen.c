@@ -1007,7 +1007,7 @@ int sub_BAAC5( int a1, int a2, int a3)
     v7 = sub_58697(v5, v4);
     DrawPictureToBitmap_12F578(dword_19F7C0, v7);
     v8 = 0;
-    sub_137D86(dword_19F7C0, (int)v12, 1, 31);
+    sub_137D86(dword_19F7C0, v12, 1, 31);
     do
     {
       sub_13719F(dword_19F7C0, v6++, v12[2 * v8]);
@@ -1041,7 +1041,7 @@ void sub_BABA4(int a1, int a2, int a3)
     v4 = 192;
     DrawPictureToBitmap_12F578(dword_19F7C0, v3);
     v5 = 0;
-    sub_137D86(dword_19F7C0, (int)v7, 1, 31);
+    sub_137D86(dword_19F7C0, v7, 1, 31);
     do
     {
       sub_13719F(dword_19F7C0, v4++, v7[2 * v5]);
@@ -1120,7 +1120,7 @@ LABEL_15:
     RemapPicture_133C9C(v5, v3);
     v6 = sub_58697(currentPlayer_19999C, v11);
     DrawPictureToBitmap_12F578(dword_19F7CC, v6);
-    sub_137D86(dword_19F7CC, (int)v10, 1, 31);
+    sub_137D86(dword_19F7CC, v10, 1, 31);
     for ( i = 192; i < 256; ++i )
     {
       v8 = GetRemapColor_133DE1(i);

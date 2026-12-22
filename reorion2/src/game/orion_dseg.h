@@ -1916,7 +1916,7 @@ void InitDataSegment(void);
 #define dword_18B29C (*(int *)(dseg + 0x1329C))
 #define dword_18B2A0 (*(int *)(dseg + 0x132A0))
 #define dword_18B2A4 (*(int *)(dseg + 0x132A4))
-#define dword_18B2A8 (*(int (*)[960])(dseg + 0x132A8))
+#define fighterPictures_18B2A8 (*(int (*)[15][64])(dseg + 0x132A8))   /* [side][picture] */
 #define byte_18C1A8 (*(char (*)[2048])(dseg + 0x141A8))
 #define word_18C9A8 (*(int16_t (*)[5508])(dseg + 0x149A8))   /* combatMap_18C9A8 for the generated 1.50 code */
 #define combatMap_18C9A8 (*(int16_t (*)[81][68])(dseg + 0x149A8))   /* the unit on each cell, -1 = none, 2000 = in reach */
@@ -2040,7 +2040,7 @@ void InitDataSegment(void);
 #define dword_192884 (*(int *)(dseg + 0x1A884))
 #define dword_192888 (*(int *)(dseg + 0x1A888))
 #define dword_19288C (*(int *)(dseg + 0x1A88C))
-#define dword_1928A4 (*(int *)(dseg + 0x1A8A4))
+#define combatPlanetPicture_1928A4 (*(int *)(dseg + 0x1A8A4))
 #define dword_1928A8 (*(int *)(dseg + 0x1A8A8))
 #define dword_1928AC (*(int *)(dseg + 0x1A8AC))
 #define dword_1928C4 (*(int *)(dseg + 0x1A8C4))

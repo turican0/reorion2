@@ -1429,7 +1429,7 @@ uint8_t Hook150_1E2D19(int rec)
 }
 
 //----- (001E193B) --------------------------------------------------------
-/* 04B1FB in sub_4B184 (si = v4): for the side combatAttacker_1998AC the jump to 4B26F is gone, an own ship with byte
+/* 04B1FB in FinishCombat_4B184 (si = v4): for the side combatAttacker_1998AC the jump to 4B26F is gone, an own ship with byte
    23F0E4 sets byte 1E1932 = 1 (sub_1E1971 then keeps the retreat for 13FD9); else owner == combatDefender_19988E */
 int Hook150_1E193B(int owner, int v4)
 {
@@ -1443,27 +1443,24 @@ int Hook150_1E193B(int owner, int v4)
 }
 
 //----- (001E3285) --------------------------------------------------------
-/* 04B2CC in sub_4B184: owner byte +20h == byte +138h; with byte 23F0D2 = 1 always true and for owner 11 the
+/* 04B2CC in FinishCombat_4B184: owner byte +20h == byte +138h; with byte 23F0D2 = 1 always true and for owner 11 the
    leader of word +1Eh gets byte +14h = 0 */
-int Hook150_1E3285(int rec)
+int Hook150_1E3285(const type_combat_unit *unit)
 {
-  int16_t leader;
-
   if ( *ESEG150(0x23F0D2) != 1 )
-    return *(uint8_t *)(rec + 32) == *(uint8_t *)(rec + 312);
-  if ( *(uint8_t *)(rec + 32) == 11 )
+    return unit->owner == unit->originalOwner;
+  if ( unit->owner == 11 )
   {
-    leader = *(int16_t *)(rec + 30);
-    if ( leader >= 0 )
-      *(uint8_t *)((uint8_t*)ships_197F9C + 129 * leader + 0x14) = 0;
+    if ( unit->shipIndex >= 0 )
+      ships_197F9C[unit->shipIndex].design.speed = 0;
     else
-      Dbg150("1E3285: leader %d of an owner 11 ship - the original writes before dword_197F9C\n", leader);
+      Dbg150("1E3285: ship %d of an owner 11 unit - the original writes before dword_197F9C\n", unit->shipIndex);
   }
   return 1;
 }
 
 //----- (001E1DE9) --------------------------------------------------------
-/* 04BB4B in sub_4B9E1: sub_1E8CC7(ship, leader), then the end of the function */
+/* 04BB4B in StoreUnitToShip_4B9E1: sub_1E8CC7(ship, leader), then the end of the function */
 void Hook150_1E1DE9(int ship, int leader)
 {
   sub_1E8CC7((int16_t)ship, (int16_t)leader);

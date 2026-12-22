@@ -511,24 +511,24 @@ void CreateAntaranRaider_55161( int a1)
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Raider");
   v2->owner = 8;
-  v2->unknown312 = 8;
-  v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55192: 0FEFFh */
+  v2->originalOwner = 8;
+  v2->shipIndex = g_orion150 ? -257 : -1;   /* 1.50 55192: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
   v2->size = 0;
-  v2->unknown36 = 0;
+  v2->status = 0;
   v3 = 0;
   do
   {
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    v5->unknown178[v4] = 0;
+    v5->damagedSpecials[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
-  v5->weapons[0].unknown2 = 2;
+  v5->weapons[0].workingCount = 2;
   v5->weapons[0].unknown3 = 1;
   v5->weapons[0].unknown4 = 0;
   v5->weapons[0].unknown6 = -1;
@@ -536,7 +536,7 @@ void CreateAntaranRaider_55161( int a1)
   v5->weapons[0].unknown9 = 2;
   v5->weapons[0].unknown10 = 0;
   v5->weapons[1].unknown0 = 24;
-  v5->weapons[1].unknown2 = 1;
+  v5->weapons[1].workingCount = 1;
   v5->weapons[1].unknown3 = 15;
   v5->weapons[1].unknown4 = 0;
   v5->weapons[1].unknown6 = Hook150_CodeWord(0x5520F, -1);
@@ -557,22 +557,22 @@ void CreateAntaranRaider_55161( int a1)
     SetBit_127712(v7 + (uint8_t*)combatUnits_192864 + 76, 9u);
   v9 = &combatUnits_192864[a1];
   v9->unknown172 = 3;
-  v9->unknown173 = -1;
+  v9->officer = -1;
   v9->unknown51 = 6;
   v9->unknown175 = shipSizes_18001E[v9->size].unknown4;
   v9->unknown170 = (armorTypes_17F638[v9->unknown51].strength + 100)
                        * shipSizes_18001E[v9->size].unknown8
                        / 100;
-  v9->unknown194 = shipSizes_18001E[v9->size].unknown6
+  v9->armor = shipSizes_18001E[v9->size].unknown6
                        * (armorTypes_17F638[v9->unknown51].strength + 100)
                        / 100;
   v11 = v9->unknown49;
   v12 = v9->size;
-  v9->unknown192 = 0;
+  v9->structureDamage = 0;
   LOBYTE(v12) = driveTypes_17FE70[v11].combatSpeed[v12];
-  v9->unknown196 = 0;
+  v9->pictureIndex = 0;
   v9->unknown58 = v12;
-  v9->unknown75 = 0;
+  v9->retreat = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v9));
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x55B0C je epilog funkce */
 }
@@ -597,24 +597,24 @@ void CreateAntaranMarauder_5542C( int a1)
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Marauder");
   v2->owner = 8;
-  v2->unknown312 = 8;
-  v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 5545C: 0FEFFh */
+  v2->originalOwner = 8;
+  v2->shipIndex = g_orion150 ? -257 : -1;   /* 1.50 5545C: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
   v2->size = 1;
-  v2->unknown36 = 0;
+  v2->status = 0;
   v3 = 0;
   do
   {
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    v5->unknown178[v4] = 0;
+    v5->damagedSpecials[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
-  v5->weapons[0].unknown2 = 3;
+  v5->weapons[0].workingCount = 3;
   v5->weapons[0].unknown3 = 1;
   v5->weapons[0].unknown4 = 0;
   v5->weapons[0].unknown6 = -1;
@@ -622,7 +622,7 @@ void CreateAntaranMarauder_5542C( int a1)
   v5->weapons[0].unknown9 = 3;
   v5->weapons[0].unknown10 = 0;
   v5->weapons[1].unknown0 = 4;
-  v5->weapons[1].unknown2 = 1;
+  v5->weapons[1].workingCount = 1;
   v5->weapons[1].unknown3 = 1;
   v5->weapons[1].unknown4 = 2;
   v5->weapons[1].unknown6 = -1;
@@ -630,7 +630,7 @@ void CreateAntaranMarauder_5542C( int a1)
   v5->weapons[1].unknown9 = 1;
   v5->weapons[1].unknown10 = 0;
   v5->weapons[2].unknown0 = 24;
-  v5->weapons[2].unknown2 = 1;
+  v5->weapons[2].workingCount = 1;
   v5->weapons[2].unknown3 = 15;
   v5->weapons[2].unknown4 = 0;
   v5->weapons[2].unknown6 = 10;
@@ -654,20 +654,20 @@ void CreateAntaranMarauder_5542C( int a1)
 LABEL_10:
       v11 = &combatUnits_192864[a1];
       v11->unknown172 = 3;
-      v11->unknown173 = -1;
+      v11->officer = -1;
       v11->unknown51 = 6;
       v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
       v11->unknown170 = (armorTypes_17F638[v11->unknown51].strength + 100)
                             * shipSizes_18001E[v11->size].unknown8
                             / 100;
-      v11->unknown194 = shipSizes_18001E[v11->size].unknown6
+      v11->armor = shipSizes_18001E[v11->size].unknown6
                             * (armorTypes_17F638[v11->unknown51].strength + 100)
                             / 100;
-      v11->unknown192 = 0;
-      v11->unknown196 = 1;
+      v11->structureDamage = 0;
+      v11->pictureIndex = 1;
       /* wave 184: jmp 55351 - shared tail */
       v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
-      v11->unknown75 = 0;
+      v11->retreat = 0;
       CalcDesignCombatStats_36470(((int)(intptr_t)v11));
       return;
     }
@@ -703,24 +703,24 @@ void CreateAntaranIntruder_55738( int a1)
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Intruder");
   v2->owner = 8;
-  v2->unknown312 = 8;
-  v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55768: 0FEFFh */
+  v2->originalOwner = 8;
+  v2->shipIndex = g_orion150 ? -257 : -1;   /* 1.50 55768: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
   v2->size = 2;
-  v2->unknown36 = 0;
+  v2->status = 0;
   v3 = 0;
   do
   {
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    v5->unknown178[v4] = 0;
+    v5->damagedSpecials[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
-  v5->weapons[0].unknown2 = 4;
+  v5->weapons[0].workingCount = 4;
   v5->weapons[0].unknown3 = 1;
   v5->weapons[0].unknown4 = 0;
   v5->weapons[0].unknown6 = -1;
@@ -728,7 +728,7 @@ void CreateAntaranIntruder_55738( int a1)
   v5->weapons[0].unknown9 = 4;
   v5->weapons[0].unknown10 = 0;
   v5->weapons[1].unknown0 = 4;
-  v5->weapons[1].unknown2 = 2;
+  v5->weapons[1].workingCount = 2;
   v5->weapons[1].unknown3 = 1;
   v5->weapons[1].unknown4 = 2;
   v5->weapons[1].unknown6 = -1;
@@ -736,7 +736,7 @@ void CreateAntaranIntruder_55738( int a1)
   v5->weapons[1].unknown9 = 2;
   v5->weapons[1].unknown10 = 0;
   v5->weapons[2].unknown0 = 24;
-  v5->weapons[2].unknown2 = 5;
+  v5->weapons[2].workingCount = 5;
   v5->weapons[2].unknown3 = 15;
   v5->weapons[2].unknown4 = 0;
   v5->weapons[2].unknown6 = 10;
@@ -744,7 +744,7 @@ void CreateAntaranIntruder_55738( int a1)
   v5->weapons[2].unknown9 = 5;
   v5->weapons[2].unknown10 = 0;
   v5->weapons[3].unknown0 = 13;
-  v5->weapons[3].unknown2 = 2;
+  v5->weapons[3].workingCount = 2;
   v5->weapons[3].unknown3 = 15;
   v5->weapons[3].unknown4 = 0;
   v5->weapons[3].unknown6 = -1;
@@ -752,7 +752,7 @@ void CreateAntaranIntruder_55738( int a1)
   v5->weapons[3].unknown9 = 2;
   v5->weapons[3].unknown10 = 0;
   v5->weapons[4].unknown0 = 31;
-  v5->weapons[4].unknown2 = 3;
+  v5->weapons[4].workingCount = 3;
   v5->weapons[4].unknown3 = 15;
   v5->weapons[4].unknown4 = 0;
   v5->weapons[4].unknown6 = Hook150_CodeWord(0x55863, -1);
@@ -793,20 +793,20 @@ void CreateAntaranIntruder_55738( int a1)
 LABEL_14:
   v11 = &combatUnits_192864[a1];
   v11->unknown172 = 3;
-  v11->unknown173 = -1;
+  v11->officer = -1;
   v11->unknown51 = 6;
   v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
   v11->unknown170 = shipSizes_18001E[v11->size].unknown8
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
-  v11->unknown194 = shipSizes_18001E[v11->size].unknown6
+  v11->armor = shipSizes_18001E[v11->size].unknown6
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
-  v11->unknown192 = 0;
-  v11->unknown196 = 2;
+  v11->structureDamage = 0;
+  v11->pictureIndex = 2;
   /* wave 184: jmp 55351 - shared tail */
   v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
-  v11->unknown75 = 0;
+  v11->retreat = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v11));
   return;
 }
@@ -831,24 +831,24 @@ void CreateAntaranInterdictor_55B12( int a1)
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Interdictor");
   v2->owner = 8;
-  v2->unknown312 = 8;
-  v2->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55B42: 0FEFFh */
+  v2->originalOwner = 8;
+  v2->shipIndex = g_orion150 ? -257 : -1;   /* 1.50 55B42: 0FEFFh */
   v2->unknown38 = 0;
   v2->unknown50 = 5;
   v2->unknown49 = 5;
   v2->size = 3;
-  v2->unknown36 = 0;
+  v2->status = 0;
   v3 = 0;
   do
   {
     v4 = (int16_t)v3;
     v5 = &combatUnits_192864[a1];
     *(_BYTE *)((int16_t)v3++ + ((int)(intptr_t)v5) + 76) = 0;
-    v5->unknown178[v4] = 0;
+    v5->damagedSpecials[v4] = 0;
   }
   while ( (int16_t)v3 < 5 );
   v5->weapons[0].unknown0 = 4;
-  v5->weapons[0].unknown2 = 6;
+  v5->weapons[0].workingCount = 6;
   v5->weapons[0].unknown3 = 1;
   v5->weapons[0].unknown4 = 0;
   v5->weapons[0].unknown6 = -1;
@@ -856,7 +856,7 @@ void CreateAntaranInterdictor_55B12( int a1)
   v5->weapons[0].unknown9 = 6;
   v5->weapons[0].unknown10 = 0;
   v5->weapons[1].unknown0 = 4;
-  v5->weapons[1].unknown2 = 2;
+  v5->weapons[1].workingCount = 2;
   v5->weapons[1].unknown3 = 1;
   v5->weapons[1].unknown4 = 2;
   v5->weapons[1].unknown6 = -1;
@@ -864,7 +864,7 @@ void CreateAntaranInterdictor_55B12( int a1)
   v5->weapons[1].unknown9 = 2;
   v5->weapons[1].unknown10 = 0;
   v5->weapons[2].unknown0 = 24;
-  v5->weapons[2].unknown2 = 15;
+  v5->weapons[2].workingCount = 15;
   v5->weapons[2].unknown3 = 15;
   v5->weapons[2].unknown4 = 0;
   v5->weapons[2].unknown6 = 10;
@@ -872,7 +872,7 @@ void CreateAntaranInterdictor_55B12( int a1)
   v5->weapons[2].unknown9 = 15;
   v5->weapons[2].unknown10 = 0;
   v5->weapons[3].unknown0 = 13;
-  v5->weapons[3].unknown2 = 2;
+  v5->weapons[3].workingCount = 2;
   v5->weapons[3].unknown3 = 15;
   v5->weapons[3].unknown4 = 0;
   v5->weapons[3].unknown6 = -1;
@@ -880,7 +880,7 @@ void CreateAntaranInterdictor_55B12( int a1)
   v5->weapons[3].unknown9 = 2;
   v5->weapons[3].unknown10 = 0;
   v5->weapons[4].unknown0 = 4;
-  v5->weapons[4].unknown2 = 8;
+  v5->weapons[4].workingCount = 8;
   v5->weapons[4].unknown3 = 1;
   v5->weapons[4].unknown4 = 4;
   v5->weapons[4].unknown6 = -1;
@@ -888,7 +888,7 @@ void CreateAntaranInterdictor_55B12( int a1)
   v5->weapons[4].unknown9 = 8;
   v5->weapons[4].unknown10 = 0;
   v5->weapons[5].unknown0 = 11;
-  v5->weapons[5].unknown2 = 2;
+  v5->weapons[5].workingCount = 2;
   v5->weapons[5].unknown3 = 1;
   v5->weapons[5].unknown4 = 0;
   v5->weapons[5].unknown6 = -1;
@@ -931,20 +931,20 @@ void CreateAntaranInterdictor_55B12( int a1)
 LABEL_14:
   v11 = &combatUnits_192864[a1];
   v11->unknown172 = 3;
-  v11->unknown173 = -1;
+  v11->officer = -1;
   v11->unknown51 = 6;
   v11->unknown175 = shipSizes_18001E[v11->size].unknown4;
   v11->unknown170 = shipSizes_18001E[v11->size].unknown8
                         * (armorTypes_17F638[v11->unknown51].strength + 100)
                         / 100;
-  v11->unknown194 = (armorTypes_17F638[v11->unknown51].strength + 100)
+  v11->armor = (armorTypes_17F638[v11->unknown51].strength + 100)
                         * shipSizes_18001E[v11->size].unknown6
                         / 100;
-  v11->unknown192 = 0;
-  v11->unknown196 = 3;
+  v11->structureDamage = 0;
+  v11->pictureIndex = 3;
   /* wave 184: jmp 55351 - shared tail */
   v11->unknown58 = driveTypes_17FE70[v11->unknown49].combatSpeed[v11->size];
-  v11->unknown75 = 0;
+  v11->retreat = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v11));
   return;
 }
@@ -969,13 +969,13 @@ void CreateAntaranHarbinger_55F67( int a1)
   v1 = &combatUnits_192864[a1];
   strcpy((char *)v1, "Harbinger");
   v1->owner = 8;
-  v1->unknown312 = 8;
-  v1->unknown30 = g_orion150 ? -257 : -1;   /* 1.50 55F9A: 0FEFFh */
+  v1->originalOwner = 8;
+  v1->shipIndex = g_orion150 ? -257 : -1;   /* 1.50 55F9A: 0FEFFh */
   v1->unknown38 = 0;
   v1->unknown50 = 5;
   v1->unknown49 = 5;
   v1->size = 4;
-  v1->unknown36 = 0;
+  v1->status = 0;
   v2 = 0;
   do
   {
@@ -1082,22 +1082,22 @@ void CreateAntaranHarbinger_55F67( int a1)
 LABEL_11:
   v8 = &combatUnits_192864[a1];
   v8->unknown172 = 3;
-  v8->unknown173 = -1;
+  v8->officer = -1;
   v8->unknown51 = 6;
   v8->unknown175 = shipSizes_18001E[v8->size].unknown4;
   v8->unknown170 = (armorTypes_17F638[v8->unknown51].strength + 100)
                        * shipSizes_18001E[v8->size].unknown8
                        / 100;
-  v8->unknown194 = (armorTypes_17F638[v8->unknown51].strength + 100)
+  v8->armor = (armorTypes_17F638[v8->unknown51].strength + 100)
                        * shipSizes_18001E[v8->size].unknown6
                        / 100;
   v10 = v8->unknown49;
   v11 = v8->size;
-  v8->unknown192 = 0;
+  v8->structureDamage = 0;
   LOBYTE(v11) = driveTypes_17FE70[v10].combatSpeed[v11];
-  v8->unknown196 = 4;
+  v8->pictureIndex = 4;
   v8->unknown58 = v11;
-  v8->unknown75 = 0;
+  v8->retreat = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v8));
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
 }

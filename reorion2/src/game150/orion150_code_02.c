@@ -1343,7 +1343,7 @@ void sub_1E193B(int a1, int a2, int a3, int a4, int a5, int a6)
           *(_WORD *)(*(_DWORD *)(a4 - 48) + ((int)(intptr_t)combatUnits_192864) + 194) = a2;
         }
       }
-      sub_4B9E1(a3);
+      StoreUnitToShip_4B9E1(a3);
     }
     else
     {

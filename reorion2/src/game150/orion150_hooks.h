@@ -150,7 +150,7 @@ int Hook150_1E2CF9(int owner);
 int Hook150_1EDD23(int t, int w, int mode);
 void Hook150_1E4717(int design);
 int Hook150_1E193B(int owner, int v4);
-int Hook150_1E3285(int rec);
+int Hook150_1E3285(const type_combat_unit *unit);
 void Hook150_1E1DE9(int ship, int leader);
 void Hook150_1E13DC(int16_t w, int tech, int *a2, int16_t *v80);
 unsigned int Hook150_1EA2DF(int v, int mode);

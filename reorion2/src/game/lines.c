@@ -1310,7 +1310,7 @@ void sub_1376CF(int a1, int a2)
 
 
 //----- (00137D86) --------------------------------------------------------
-int sub_137D86(int a1, int a2, int a3, int a4)
+int sub_137D86(int a1, const uint8_t *a2, int a3, int a4)
 {
   int result; // eax
   int16_t v5; // ax
@@ -1367,7 +1367,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
               {
                 v20 = *(uint8_t *)(v8 + v7);
                 if ( v20 >= a3 && v20 <= v27 )
-                  *(_BYTE *)(v8 + v7) = *(_BYTE *)(a2 + *(uint8_t *)(v8 + v7) - a3);
+                  *(_BYTE *)(v8 + v7) = a2[*(uint8_t *)(v8 + v7) - a3];
               }
               ++v8;
             }
@@ -1387,7 +1387,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
           {
             v21 = *(uint8_t *)(k + v7);
             if ( v21 >= a3 && v21 <= v27 )
-              *(_BYTE *)(k + v7) = *(_BYTE *)(a2 + *(uint8_t *)(k + v7) - a3);
+              *(_BYTE *)(k + v7) = a2[*(uint8_t *)(k + v7) - a3];
           }
         }
         break;
@@ -1408,7 +1408,7 @@ int sub_137D86(int a1, int a2, int a3, int a4)
               {
                 v22 = *(uint8_t *)(n + v16);
                 if ( v22 >= a3 && v22 <= v27 )
-                  *(_BYTE *)(n + v16) = *(_BYTE *)(a2 + *(uint8_t *)(n + v16) - a3);
+                  *(_BYTE *)(n + v16) = a2[*(uint8_t *)(n + v16) - a3];
               }
             }
             v10 = v25 + v9;

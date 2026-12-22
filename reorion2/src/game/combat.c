@@ -1846,7 +1846,7 @@ void sub_42781(int16_t *a1, int a2, type_bombardment *bombing)
       for ( k = 0; k < 8; ++k )
       {
         v18 = &combatUnits_192864[j].weapons[k];
-        v19 = v18->unknown2;
+        v19 = v18->workingCount;
         v18->unknown8 = 1;
         v18->unknown9 = v19;
         if ( v18->unknown0 > 0
@@ -1898,7 +1898,7 @@ bool sub_42A27( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &combatUnits_192864[a1];
   v3 = 0;
-  if ( !v2->unknown36 && !v2->unknown176 )
+  if ( !v2->status && !v2->captured )
     return !IsCombatUnitPresent_3E563(a1);
   return v3;
 }
@@ -1917,7 +1917,7 @@ int sub_42A61(int a1)
     if ( !(uint16_t)Hook150_1E22FC(i, 37) )   /* 1.50 042A78 */
       continue;
     v3 = &combatUnits_192864[i];
-    if ( !v3->unknown176 && !v3->unknown36 && (uint16_t)v3->owner != (uint16_t)a1 )   /* wave 184: 42A90 */
+    if ( !v3->captured && !v3->status && (uint16_t)v3->owner != (uint16_t)a1 )   /* wave 184: 42A90 */
       v2 = 1;
   }
   return v2;   /* wave 184: 42AB8 mov eax, ecx */
@@ -1994,9 +1994,9 @@ int sub_42B70( int a1)
     sub_388E7((int16_t)a1);
   v4 = &combatUnits_192864[a1];
   v4->unknown73 = 0;
-  if ( g_orion150 || v4->unknown75 != 1 )   /* 1.50 042BBF: jmp loc_42BEC */
+  if ( g_orion150 || v4->retreat != 1 )   /* 1.50 042BBF: jmp loc_42BEC */
   {
-    if ( v4->unknown176 == 1 )
+    if ( v4->captured == 1 )
     {
       v4->movement = 0;
       v4->unknown64 = 2;
@@ -2024,7 +2024,7 @@ int sub_42B70( int a1)
     v11 = GetCombatUnitSpeed_4528F(a1);   /* wave 184: 42C65 result */
     v12 = v11;
     v13 = &combatUnits_192864[a1];
-    v13->unknown59 = v12;
+    v13->speed = v12;
     v13->movement = v12;
     if ( g_orion150 && (int8_t)v13->unknown64 < 4 && v13->unknown65 && (int16_t)CombatUnitHasWorkingSystem_4B0D3(a1, 23) )   /* 1.50 042C7C, 042C81: sub_1E1E9F */
       v13->unknown64 = 6;
@@ -2039,21 +2039,21 @@ int sub_42B70( int a1)
       v16 = &combatUnits_192864[a1].weapons[v15];
       if ( (uint16_t)v16->unknown0 != 32 )
         break;
-      if ( v16->unknown2 >= v10 )
+      if ( v16->workingCount >= v10 )
       {
         if ( g_orion150 )   /* 1.50 042CD5: sub dx, di / xor edi, edi */
         {
-          v17 = v16->unknown2 - (char)v10;
+          v17 = v16->workingCount - (char)v10;
           v10 = 0;
         }
         else
-        v17 = v16->unknown2 - v21;
+        v17 = v16->workingCount - v21;
 LABEL_27:
         v16->unknown9 = v17;
         goto LABEL_28;
       }
       v16->unknown9 = 0;
-      v10 -= v16->unknown2;
+      v10 -= v16->workingCount;
 LABEL_28:
       v18 = &combatUnits_192864[a1].weapons[v15];
       if ( (int8_t)v18->unknown8 != -1 )
@@ -2080,7 +2080,7 @@ LABEL_28:
       if ( ++v15 >= 8 )
         return result;
     }
-    v17 = v16->unknown2;
+    v17 = v16->workingCount;
     goto LABEL_27;
   }
   if ( word_1998CE )
@@ -2106,7 +2106,7 @@ void sub_42DE8()
     if ( i || combatColony_199878 != -1 )
     {
       v1 = i;
-      if ( !combatUnits_192864[v1].unknown36 )
+      if ( !combatUnits_192864[v1].status )
       {
         v2 = sub_366DD(i);   /* wave 184: 42E1A result */
         combatUnits_192864[v1].unknown52 = v2;
@@ -2128,7 +2128,7 @@ int sub_42E66( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -5;
   if ( a1 != -1 )
-    return combatUnits_192864[a1].unknown52 / 10 + combatUnits_192864[a1].unknown59;
+    return combatUnits_192864[a1].unknown52 / 10 + combatUnits_192864[a1].speed;
   return v1;
 }
 
@@ -2144,13 +2144,13 @@ int sub_42E9C(int16_t *a1, int16_t *a2)
   v3 = *a1;
   v4 = -5;
   if ( v3 != -1 )
-    v4 = combatUnits_192864[v3].unknown52 / 10 + (uint16_t)combatUnits_192864[v3].unknown59;
+    v4 = combatUnits_192864[v3].unknown52 / 10 + (uint16_t)combatUnits_192864[v3].speed;
   if ( v4 == (uint16_t)sub_42E66(*a2) )
     return 0;
   v6 = *a1;
   v7 = -5;
   if ( v6 != -1 )
-    v7 = combatUnits_192864[v6].unknown52 / 10 + (uint16_t)combatUnits_192864[v6].unknown59;
+    v7 = combatUnits_192864[v6].unknown52 / 10 + (uint16_t)combatUnits_192864[v6].speed;
   if ( v7 <= (int16_t)sub_42E66(*a2) )
     return 1;
   else
@@ -2170,7 +2170,7 @@ static void sub_44C5E(int a1)
   {
     v145 = k;
     v109 = 0;
-    if ( !combatUnits_192864[v145].unknown36 && !combatUnits_192864[v145].unknown176 )
+    if ( !combatUnits_192864[v145].status && !combatUnits_192864[v145].captured )
       v109 = !Hook150_1E1A7F(k);   /* 1.50 044C85; 44C67, 44C6F: esi instead of the local, same result */
     if ( v109 && (g_orion150 ? !word_17D853 && combatUnits_192864[k].owner == (_WORD)a1   /* 1.50 044CA0 */
                              : word_17D853 || combatUnits_192864[k].owner == (_WORD)a1) )
@@ -2238,7 +2238,7 @@ static void sub_44CF1(int a1)
   for ( m = 0; m < numCombatUnits_1998C0; ++m )
   {
     unit = &combatUnits_192864[m];
-    if ( unit->unknown36 || unit->unknown176 || Hook150_1E1A7F(m) )   /* 1.50 044D15 */
+    if ( unit->status || unit->captured || Hook150_1E1A7F(m) )   /* 1.50 044D15 */
       continue;
     if ( !g_orion150 && unit->owner != (uint16_t)a1 )   /* 44D35: byte +20h == di; 1.50 044D44: nop */
       continue;
@@ -2354,14 +2354,14 @@ static bool FillCombatQueue(int side, int secondPhase)
   {
     type_combat_unit *unit = &combatUnits_192864[i];
 
-    if ( unit->unknown36
+    if ( unit->status
       || IsCombatUnitPresent_3E563(i)
       || secondPhase && !(int16_t)CombatUnitHasWorkingSystem_4B0D3(i, 34)
       || !word_17D853 && unit->owner != side )
     {
       continue;
     }
-    if ( unit->unknown176 )
+    if ( unit->captured )
     {
       ++gone;
       word_19296C[count] = -1;
@@ -2390,8 +2390,8 @@ static void PrepareCombatUnits(int side, int secondPhase)
   {
     type_combat_unit *unit = &combatUnits_192864[i];
 
-    if ( unit->unknown36
-      || unit->unknown176
+    if ( unit->status
+      || unit->captured
       || (uint8_t)IsCombatUnitPresent_3E563(i) && !(g_orion150 && word_17D853)   /* 1.50 0430B7: sub_1E1775 */
       || secondPhase && !(int16_t)CombatUnitHasWorkingSystem_4B0D3(i, 34)
       || !word_17D853 && unit->owner != side )
@@ -2411,9 +2411,9 @@ static void DriftCombatUnits(int side)
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     type_combat_unit *unit = &combatUnits_192864[i];
-    bool drifts = g_orion150 ? HIBYTE(unit->unknown30) == 0xFF : !unit->unknown49;   /* 1.50 4320B: byte +1Fh */
+    bool drifts = g_orion150 ? HIBYTE(unit->shipIndex) == 0xFF : !unit->unknown49;   /* 1.50 4320B: byte +1Fh */
 
-    if ( drifts && !unit->unknown36 && !Hook150_1E1AAF(i, side) )   /* 1.50 4321A */
+    if ( drifts && !unit->status && !Hook150_1E1AAF(i, side) )   /* 1.50 4321A */
     {
       sub_3F628(
         i,
@@ -2506,7 +2506,7 @@ static void RetreatCurrentUnit(void)
   uint8_t computer = unit->unknown49;
   int result;
 
-  unit->unknown256 = 0;
+  unit->drive = 0;
   unit->unknown49 = 1;
   result = (int16_t)sub_3897A(curCombatUnit_1998F8);
   unit = CurrentUnit();
@@ -2646,7 +2646,7 @@ static void ExecuteOpponentOrder(int side, int *done)
       SwitchWeapon(x);
       break;
     case COMBAT_CAPTURE_WAIT:
-      CurrentUnit()->unknown75 = 1;
+      CurrentUnit()->retreat = 1;
       word_19296C[word_1998D8] = -1;
       finished = true;
       break;
@@ -2723,13 +2723,13 @@ static void WaitForCapture(int side, int *done)
   type_combat_unit *unit = CurrentUnit();
   int message = 0;
 
-  if ( unit->unknown75 )
+  if ( unit->retreat )
     return;
   if ( (int16_t)sub_42A61(unit->owner) )
     message = 58;
-  else if ( g_orion150 ? HIBYTE(unit->unknown30) == 0xFF : !unit->unknown49 )   /* 1.50 4430E: byte +1Fh */
+  else if ( g_orion150 ? HIBYTE(unit->shipIndex) == 0xFF : !unit->unknown49 )   /* 1.50 4430E: byte +1Fh */
     message = 59;
-  else if ( unit->unknown59 <= 0 )
+  else if ( unit->speed <= 0 )
     message = 79;
   if ( message )
   {
@@ -2738,7 +2738,7 @@ static void WaitForCapture(int side, int *done)
     return;
   }
   TellOpponent(COMBAT_CAPTURE_WAIT, 0, 0, 0);
-  CurrentUnit()->unknown75 = 1;
+  CurrentUnit()->retreat = 1;
   word_19296C[word_1998D8] = -1;
   *done = Hook150_1E17BD(side, 0);   /* 1.50 0443AD */
   WaitForOpponent();
@@ -2762,7 +2762,7 @@ static void ClickOnUnit(int target)
 {
   type_combat_unit *unit = &combatUnits_192864[target];
 
-  if ( unit->unknown36 )
+  if ( unit->status )
     return;
   if ( unit->owner == CurrentUnit()->owner )
   {
@@ -2820,7 +2820,7 @@ static void ClickOnMap(int side, int *done)
   target = combatMap_18C9A8[(int16_t)x][(int16_t)y];
   if ( word_1998D4 + word_1998E8 > 0 )
   {
-    bool onUnit = target > -1 && target < numCombatUnits_1998C0 && !combatUnits_192864[target].unknown36;
+    bool onUnit = target > -1 && target < numCombatUnits_1998C0 && !combatUnits_192864[target].status;
 
     if ( word_1998D4 && onUnit )
       SelectCombatUnit_33C05(target);
@@ -3290,7 +3290,7 @@ void sub_44EA4_131( int a1)
       {
         v23 = ((int)(intptr_t)combatUnits_192864) + 313 * v22;
         if ( !(g_orion150 && combatMissiles_192B14[v35].unknown8 == 1)   /* 1.50 04512C: sub_1E1CD2 */
-          && (combatUnits_192864[v22].unknown36
+          && (combatUnits_192864[v22].status
           || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (_WORD)v23)
           && v22 != (uint16_t)combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
         {
@@ -3382,13 +3382,13 @@ LABEL_3:
   }
   v5 = &combatUnits_192864[a1];
   if ( v5->owner > 9u )
-    v6 = v5->unknown256 * v4 / v5->unknown202;
+    v6 = v5->drive * v4 / v5->driveMax;
   else if ( g_orion150 && !v5->unknown49 )   /* 1.50 045314: sub_1E14B6 */
     v6 = 0;
   else
     v6 = v4
-       * (v5->unknown256 - v5->unknown202 / 2)
-       / (v5->unknown202 - v5->unknown202 / 2);
+       * (v5->drive - v5->driveMax / 2)
+       / (v5->driveMax - v5->driveMax / 2);
   LOWORD(v3) = v6;
   if ( (v6 & 0x8000u) != 0 )
     LOWORD(v3) = 0;
@@ -3406,7 +3406,7 @@ LABEL_3:
         {
           v10 = &combatUnits_192864[i].weapons[j];
           if ( (uint16_t)v10->unknown0 == 39 )
-            v12 += v10->unknown2;
+            v12 += v10->workingCount;
         }
       }
     }
@@ -3421,7 +3421,7 @@ LABEL_3:
   }
 LABEL_28:
   if ( (int16_t)v3 <= 0 && !g_orion150 )   /* 1.50 4543E: jmp */
-    combatUnits_192864[a1].unknown75 = 0;
+    combatUnits_192864[a1].retreat = 0;
   return (int16_t)v3;   /* wave 184: 45454 mov eax, ebx */
 }
 
@@ -3437,12 +3437,12 @@ int sub_4545B(int a1, int a2)
 
   v2 = 0;
   v3 = 0;
-  if ( combatUnits_192864[0].unknown36 != 5 )
+  if ( combatUnits_192864[0].status != 5 )
     v3 = (uint16_t)GetCombatColonyDefenseFlags_3A142(a1, a2) != 0;
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     v5 = &combatUnits_192864[i];
-    if ( v5->unknown36 != 5 && !v5->unknown176 )
+    if ( v5->status != 5 && !v5->captured )
     {
       if ( v5->owner == combatAttacker_1998AC )
         ++v2;
@@ -3702,8 +3702,8 @@ int sub_45964( int a1)
   {
     v5 = a1;
     v6 = combatUnits_192864;
-    combatUnits_192864[v5].unknown36 = 5;
-    v6[v5].unknown75 = 2;
+    combatUnits_192864[v5].status = 5;
+    v6[v5].retreat = 2;
     sub_3891E(a1);
     return sub_4588C(a1);
   }
@@ -3741,7 +3741,7 @@ void sub_459E7_131(int a1, int a2)
   else if ( !v_si )
     v_msg = 63;
   else if ( v_t->owner == combatUnits_192864[curCombatUnit_1998F8].owner )
-    v_msg = v_t->unknown176 ? 65 : 64;   /* 45A8D own side */
+    v_msg = v_t->captured ? 65 : 64;   /* 45A8D own side */
   else if ( vC > v8 )
     v_msg = 66;   /* 45AC3 too far */
   else if ( v8 != Hook150_CodeByte(0x45AE2, 4) && (int16_t)GetCombatUnitSpeed_4528F(v_si) > 0 )
@@ -3756,7 +3756,7 @@ void sub_459E7_131(int a1, int a2)
     RedrawCombatScreen_2C601(0, 0);   /* 45BDB */
     return;   /* 45BE0 cl = 0 */
   }
-  if ( v8 == Hook150_CodeByte(0x45B36, 4) && (vC > Hook150_CodeByte(0x45B41, 1) || v_t->unknown59 > 0) )   /* 45B32 */
+  if ( v8 == Hook150_CodeByte(0x45B36, 4) && (vC > Hook150_CodeByte(0x45B41, 1) || v_t->speed > 0) )   /* 45B32 */
   {
     v_ax = (int16_t)AngleToQuadrant_39DE0((int16_t)sub_32A20(v_si, v60));
     if ( v_t->unknown41[v_ax] > 0 )   /* 45B7A shields in that direction */
@@ -3782,7 +3782,7 @@ void sub_459E7_131(int a1, int a2)
   if ( !v_di )
     return;
   combatUnits_192864[curCombatUnit_1998F8].unknown175 -= (uint8_t)v4;
-  if ( v8 == Hook150_CodeByte(0x45C23, 4) && ((g_orion150 ? vC > Hook150_CodeByte(0x45C2A, 1) : vC != 1) || combatUnits_192864[v_si].unknown59 > 0) )   /* 45C1F; 1.50 45C2B: jg */
+  if ( v8 == Hook150_CodeByte(0x45C23, 4) && ((g_orion150 ? vC > Hook150_CodeByte(0x45C2A, 1) : vC != 1) || combatUnits_192864[v_si].speed > 0) )   /* 45C1F; 1.50 45C2B: jg */
   {
     if ( (uint16_t)CombatUnitHasWorkingSystem_4B0D3(v_si, 7) )
       v4 = (v4 & ~0xFFFF) | (uint16_t)((int16_t)v4 / 3);   /* 45C58 cwd; idiv bx */
@@ -4287,7 +4287,7 @@ void BuildCombatMap_46CC8(int unitIndex)
     {
       const type_combat_unit *unit = &combatUnits_192864[i];
 
-      if ( unit->unknown36 )
+      if ( unit->status )
         continue;
       FillCombatCells(unit, 1, i);
       if ( i == unitIndex && word_1998D4 != 1 && word_1998E8 != 1 )
@@ -4721,7 +4721,7 @@ static void StartCombatTurn(void)
 
     if ( secondPhase && !CombatUnitHasWorkingSystem_4B0D3(i, 34) )   /* 1.50 048B21: sub_1E1BCA */
       continue;
-    unit->unknown59 = GetCombatUnitSpeed_4528F(i);
+    unit->speed = GetCombatUnitSpeed_4528F(i);
     unit->unknown52 = sub_366DD(i);
     unit->unknown54 = sub_35D0D(i, 0);
     unit->unknown56 = sub_35D0D(i, 1);
@@ -4935,9 +4935,9 @@ int16_t RunCombat_47939_131(int16_t *attackers, int numAttackers, int16_t *defen
     if ( (GetCombatColonyDefenseFlags_3A142(0, 0) & 4) != 0 )
       needed.weapon38 = true;
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
-    sub_49F99(combatAttacker_1998AC);
+    LoadCombatSideColors_49F99(combatAttacker_1998AC);
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
-    sub_49F99(combatDefender_19988E);
+    LoadCombatSideColors_49F99(combatDefender_19988E);
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
     if ( needed.system6 || g_orion150 )   /* 1.50 48583: nop */
     {
@@ -4948,9 +4948,9 @@ int16_t RunCombat_47939_131(int16_t *attackers, int numAttackers, int16_t *defen
     MakeCombatShades(&needed);
     sub_35F0A();
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
-    sub_4A12A(combatAttacker_1998AC);
+    LoadCombatSidePictures_4A12A(combatAttacker_1998AC);
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
-    sub_4A12A(combatDefender_19988E);
+    LoadCombatSidePictures_4A12A(combatDefender_19988E);
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
     sub_1320E9(dword_192950);
     for ( i = 0; i < numCombatUnits_1998C0; ++i )
@@ -4981,7 +4981,7 @@ int16_t RunCombat_47939_131(int16_t *attackers, int numAttackers, int16_t *defen
       population -= colonies_192B18[combatColony_199878].population;
   }
 
-  sub_4B184(star, population, result);
+  FinishCombat_4B184(star, population, result);
   if ( (result == 1 || result == 666) && combatAttacker_1998AC < 8 && combatDefender_19988E >= 10 )
   {
     const type_ship_design *design = &ships_197F9C[defenders[0]].design;
@@ -5550,7 +5550,7 @@ int CalcShieldStrength_494A8(int unitIndex)
   {
     int size = unit->size;
 
-    if ( unit->unknown30 == -1 )
+    if ( unit->shipIndex == -1 )
       size += *Hook150_Eseg(0x23F09F) ? 3 : 4;
     strength *= *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * size);
   }
@@ -5641,7 +5641,7 @@ int sub_4954A( int a1, int a2)
   v8 = &combatUnits_192864[(int16_t)a2];
   v8->unknown58 = v7->design.baseCombatSpeed;
   v9 = v7->design.size;
-  v8->unknown36 = 0;
+  v8->status = 0;
   v10 = 0;
   v8->size = v9;
   do
@@ -5657,7 +5657,7 @@ int sub_4954A( int a1, int a2)
   {
     v15 = &combatUnits_192864[(int16_t)a2].weapons[i];
     v15->unknown0 = (uint16_t)ships_197F9C[v41].design.weapons[i].type;
-    v15->unknown2 = ships_197F9C[v41].design.weapons[i].workingCount;
+    v15->workingCount = ships_197F9C[v41].design.weapons[i].workingCount;
     v15->unknown3 = ships_197F9C[v41].design.weapons[i].arc;
     v15->unknown4 = ships_197F9C[v41].design.weapons[i].mods;
     v15->unknown6 = ships_197F9C[v41].design.weapons[i].ammo;
@@ -5666,7 +5666,7 @@ int sub_4954A( int a1, int a2)
     v16 = &combatUnits_192864[(int16_t)a2].weapons[i];
     v17 = v16->unknown0;
     v16->unknown8 = 1;
-    v16->unknown9 = v16->unknown2;
+    v16->unknown9 = v16->workingCount;
     if ( weaponTypes_17F803[v17].type == 2 )
     {
       v16->unknown6 = 0;
@@ -5677,7 +5677,7 @@ int sub_4954A( int a1, int a2)
     }
     v18 = &combatUnits_192864[(int16_t)a2].weapons[i];
     if ( (uint16_t)v18->unknown0 == 33 )
-      (uint16_t)v18->unknown6 *= v18->unknown2;
+      (uint16_t)v18->unknown6 *= v18->workingCount;
     v19 = 11 * i;
     *(_BYTE *)((uint8_t *)&combatUnits_192864[(int16_t)a2] + v19 + 92) = 0;
   }
@@ -5693,9 +5693,9 @@ int sub_4954A( int a1, int a2)
   v21->unknown172 = g_orion150 ? Hook150_1E2D19(((int)(intptr_t)v23)) : v23->crewLevel;   /* 1.50 04978C */
   v24 = (int16_t)v23->officer;
   if ( v24 <= -1 || (uint8_t)leaders_1930DC[v24].eta )
-    combatUnits_192864[(int16_t)a2].unknown173 = -1;
+    combatUnits_192864[(int16_t)a2].officer = -1;
   else
-    v21->unknown173 = v23->officer;
+    v21->officer = v23->officer;
   v25 = &ships_197F9C[v41];
   if ( v25->design.type || v25->owner > 8 )
   {
@@ -5706,7 +5706,7 @@ int sub_4954A( int a1, int a2)
     v26 = (int16_t)a2;
     v27 = 313 * v26 + ((int)(intptr_t)combatUnits_192864) + 76;
     combatUnits_192864[v26].unknown175 = shipSizes_18001E[combatUnits_192864[v26].size].unknown4;
-    if ( (uint16_t)GetBit_1276F0(v27, 0x24u) == 1 && !(uint16_t)GetBit_1276F0(combatUnits_192864[v26].unknown178, 0x24u) )
+    if ( (uint16_t)GetBit_1276F0(v27, 0x24u) == 1 && !(uint16_t)GetBit_1276F0(combatUnits_192864[v26].damagedSpecials, 0x24u) )
       combatUnits_192864[v26].unknown175 *= 2;
   }
   v28 = (int16_t)a2;
@@ -5716,24 +5716,24 @@ int sub_4954A( int a1, int a2)
   LOWORD(v30) = CalcShipArmorPoints_58425(v41) - *(_WORD *)(v29 + v30 + 123);
   v31 = &combatUnits_192864[v28];
   v32 = v29 + (uint8_t*)ships_197F9C;
-  v31->unknown194 = v30;
+  v31->armor = v30;
   v31->unknown51 = *(_BYTE *)(v32 + 22);
   LOWORD(v29) = *(_WORD *)(v32 + 125);
-  v31->unknown192 = v29;
+  v31->structureDamage = v29;
   if ( (int16_t)v29 > v31->unknown170 )
-    v31->unknown192 = (uint16_t)v31->unknown170 - 1;
+    v31->structureDamage = (uint16_t)v31->unknown170 - 1;
   v33 = &combatUnits_192864[(int16_t)a2];
-  if ( v33->size == 5 && (g_orion150 ? (int8_t)v33->unknown312 < 8 : v33->owner < 8u) )   /* 1.50 0498F5: sub_1E3273 byte +138h */
-    v33->unknown196 = 43;
+  if ( v33->size == 5 && (g_orion150 ? (int8_t)v33->originalOwner < 8 : v33->owner < 8u) )   /* 1.50 0498F5: sub_1E3273 byte +138h */
+    v33->pictureIndex = 43;
   else
-    combatUnits_192864[(int16_t)a2].unknown196 = (int8_t)ships_197F9C[v41].design.picture;
+    combatUnits_192864[(int16_t)a2].pictureIndex = (int8_t)ships_197F9C[v41].design.picture;
   v42 = (int16_t)a2;
   v34 = &combatUnits_192864[v42];
-  v34->unknown75 = 0;
+  v34->retreat = 0;
   CalcDesignCombatStats_36470(((int)(intptr_t)v34));
   v35 = &ships_197F9C[v41];
   v36 = (int16_t *)((uint8_t*)&combatUnits_192864[v42]);
-  v36[154] = (int16_t)combatUnits_192864[v42].unknown254 * (100 - v35->shieldDamage) / 100;
+  v36[154] = (int16_t)combatUnits_192864[v42].shieldMax * (100 - v35->shieldDamage) / 100;
   v36[128] = v36[101] * (100 - v35->driveDamage) / 100;
   v36[129] = v36[102] - v35->computerDamage;
   combatUnits_192864[v42].unknown39 = CalcShieldStrength_494A8(a2);
@@ -6000,269 +6000,115 @@ int GetCombatUnitSize_49ED1( int a1, _WORD *a2, _WORD *a3)
 
 
 //----- (00049F99) --------------------------------------------------------
-void sub_49F99(int a1)
+/* the palette of the ships of one side goes to the colors 32 (attacker) or 96 (defender) */
+void LoadCombatSideColors_49F99(int side)
 {
-  int v0; // eax
-  char v1; // cl
-  char v2; // ch
-  int v3; // ebx
-  int v4; // edx
-  int v5; // esi
-  int v6; // eax
-  int16_t v7; // cx
-  int16_t v8; // dx
-  int v9; // edx
-  int v10; // eax
-  int16_t v11; // [esp+0h] [ebp-54h]
-  _BYTE v12[32]; // [esp+4h] [ebp-50h]
-  _BYTE v13[32]; // [esp+24h] [ebp-30h] BYREF
-  char v14[16]; // [esp+44h] [ebp-10h] BYREF
+  _BYTE shades[32];
+  int colors;
+  int i;
 
-  v11 = a1;   /* wave 184: spilled by `push eax` after enter */
-  v0 = 0;
-  v1 = 96;
-  v2 = 32;
-  do
-  {
-    v12[(int16_t)v0] = v2;
-    v13[(int16_t)v0++] = v1++;
-    ++v2;
-  }
-  while ( (int16_t)v0 < 32 );
-  if ( v11 >= 8 )
-  {
-    v3 = lbxCachePool_193174;
-    v4 = v11 + 5;
-    strcpy(v14, "monster.lbx");
-  }
+  side = (int16_t)side;
+  for ( i = 0; i < 32; ++i )
+    shades[i] = 96 + i;
+
+  if ( side >= 8 )
+    colors = LbxCacheLoad_127C27("monster.lbx", side + 5, lbxCachePool_193174);
   else
+    colors = LbxCacheLoad_127C27("cmbtshp.lbx", 45 * players_197F98[side].color + 44, lbxCachePool_193174);
+
+  if ( side == combatDefender_19988E && side <= 8 && (combatColony_199878 > -1 || side == 8) )
   {
-    strcpy(v14, "cmbtshp.lbx");
-    v3 = lbxCachePool_193174;
-    v4 = 45 * players_197F98[v11].color + 44;
-  }
-  v5 = LbxCacheLoad_127C27(v14, v4, v3);
-  if ( v11 == combatDefender_19988E && v11 <= 8 )
-  {
-    v6 = combatColony_199878;
-    if ( combatColony_199878 > -1 || v11 == 8 )
+    int color = 2;
+    int size = 2;
+
+    if ( side < 8 )
     {
-      if ( v11 == 8 )
-      {
-        v7 = 2;
-        v8 = 2;
-      }
-      else
-      {
-        v8 = players_197F98[v11].color;
-        v6 = 17 * colonies_192B18[combatColony_199878].planet;
-        v7 = planets_1930D4[colonies_192B18[combatColony_199878].planet].size;
-      }
-      if ( v7 > 0 )
-      {
-        v6 = (int)LbxReloadNext_126B42(aCombatLbx_2, (int16_t)(v7 + 4 * v8 + 55 - 1), mainPool_192ED4);
-        dword_1928A4 = v6;
-      }
-      ServiceAudioTick_FE8BE(v6, 0, 0, 0);
-      if ( v7 > 0 )
-      {
-        ShiftPaletteRange_1381B5(v5, 96);
-        FlicUnpackIfNeeded_12B79D(v5);
-        sub_137D86(dword_1928A4, (int)v13, 80, 16);
-      }
+      color = players_197F98[side].color;
+      size = planets_1930D4[colonies_192B18[combatColony_199878].planet].size;
+    }
+    if ( size > 0 )
+      combatPlanetPicture_1928A4 = (int)(intptr_t)LbxReloadNext_126B42(aCombatLbx_2, size + 4 * color + 54, mainPool_192ED4);
+    ServiceAudioTick_FE8BE(0, 0, 0, 0);
+    if ( size > 0 )
+    {
+      ShiftPaletteRange_1381B5(colors, 96);
+      FlicUnpackIfNeeded_12B79D(colors);
+      sub_137D86(combatPlanetPicture_1928A4, shades, 80, 16);
     }
   }
-  if ( combatAttacker_1998AC == v11 )
-    v9 = 32;
-  else
-    v9 = 96;
-  ShiftPaletteRange_1381B5(v5, v9);
-  v10 = FlicUnpackIfNeeded_12B79D(v5);
-  ServiceAudioTick_FE8BE(v10, 0, 0, 0);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x494A1 je epilog funkce */
+
+  ShiftPaletteRange_1381B5(colors, side == combatAttacker_1998AC ? 32 : 96);
+  FlicUnpackIfNeeded_12B79D(colors);
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
 }
 
 
 //----- (0004A12A) --------------------------------------------------------
-void sub_4A12A(int a1)
+static void LoadFighterPictures(int side, int entry, int count, const _BYTE *shades)
 {
-  char v0; // dh
-  char v1; // dl
-  int v2; // eax
-  int v3; // eax
-  int v4; // ecx
-  _DWORD *v5; // edx
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int16_t v11; // cx
-  _DWORD *v12; // edx
-  int v13; // eax
-  int v14; // eax
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  type_combat_unit *v18; // eax
-  int16_t v19; // bx
-  type_combat_unit *v20; // eax
-  int v21; // ecx
-  _DWORD *v22; // edx
-  int v23; // eax
-  int v24; // eax
-  int v25; // [esp+0h] [ebp-10Ch]
-  _DWORD v26[45]; // [esp+4h] [ebp-108h]
-  _BYTE v27[32]; // [esp+B8h] [ebp-54h] BYREF
-  _BYTE v28[32]; // [esp+D8h] [ebp-34h] BYREF
-  char v29[16]; // [esp+F8h] [ebp-14h] BYREF
-  int v30 = 0; // [esp+108h] [ebp-4h]
+  int i;
 
-  v25 = (int16_t)a1;   /* wave 184: spilled by `push eax` after enter */
-  LOWORD(v30) = 0;
-  v0 = 96;
-  v1 = 32;
-  do
+  for ( i = 0; i < count; ++i )
+    fighterPictures_18B2A8[side][i] = LoadCombatPicture(aCmbtfgtrLbx, entry + i);
+  for ( i = 0; i < count; ++i )
   {
-    v2 = (int16_t)v30;
-    v27[(int16_t)v30] = v1;
-    v28[v2] = v0++;
-    LOWORD(v30) = v30 + 1;
-    ++v1;
+    sub_137D86(fighterPictures_18B2A8[side][i], shades, 80, 16);
+    ServiceAudioTick_FE8BE(0, 0, 0, 0);
   }
-  while ( (int16_t)v30 < 32 );
-  LOWORD(v30) = 0;
-  do
+}
+
+/* the fighters and the ships of one side, the same ships share one picture */
+void LoadCombatSidePictures_4A12A(int side)
+{
+  int pictures[45] = { 0 };
+  _BYTE attackerShades[32];
+  _BYTE defenderShades[32];
+  const _BYTE *shades;
+  int i;
+
+  side = (int16_t)side;
+  for ( i = 0; i < 32; ++i )
   {
-    v3 = (int16_t)v30;
-    LOWORD(v30) = v30 + 1;
-    v26[v3] = 0;
+    attackerShades[i] = 32 + i;
+    defenderShades[i] = 96 + i;
   }
-  while ( (int16_t)v30 < 45 );
-  if ( (int16_t)v25 >= 8 )
+  shades = side == combatAttacker_1998AC ? attackerShades : defenderShades;
+  if ( side < 8 )
+    LoadFighterPictures(side, 0, 64, shades);
+  else if ( side == 8 )
+    LoadFighterPictures(side, 64, 16, shades);
+
+  for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
-    if ( (_WORD)v25 == 8 )
+    type_combat_unit *unit = &combatUnits_192864[i];
+    const char *file = "cmbtshp.lbx";
+    int entry = unit->pictureIndex;
+
+    if ( unit->owner != side )
+      continue;
+    if ( unit->originalOwner >= 8 || unit->pictureIndex == 44 )
     {
-      LOWORD(v30) = 0;
-      v11 = 64;
-      do
-      {
-        v12 = LbxReloadNext_126B42(aCmbtfgtrLbx, v11++, mainPool_192ED4);
-        v13 = (int16_t)v30;
-        LOWORD(v30) = v30 + 1;
-        dword_18B2A8[v13 + 512] = (int)v12;
-        ServiceAudioTick_FE8BE(v13, 0, 0, 0);
-      }
-      while ( (int16_t)v30 < 16 );
-      if ( combatAttacker_1998AC == 8 )
-      {
-        LOWORD(v30) = 0;
-        do
-        {
-          v14 = dword_18B2A8[(int16_t)v30 + 512];
-          LOWORD(v30) = v30 + 1;
-          v15 = sub_137D86(v14, (int)v27, 80, 16);
-          ServiceAudioTick_FE8BE(v15, 0, 0, 0);
-        }
-        while ( (int16_t)v30 < 16 );
-      }
-      else
-      {
-        LOWORD(v30) = 0;
-        do
-        {
-          v16 = dword_18B2A8[(int16_t)v30 + 512];
-          LOWORD(v30) = v30 + 1;
-          v17 = sub_137D86(v16, (int)v28, 80, 16);
-          ServiceAudioTick_FE8BE(v17, 0, 0, 0);
-        }
-        while ( (int16_t)v30 < 16 );
-      }
+      file = "monster.lbx";
+      if ( unit->pictureIndex == 44 )
+        entry = 25;
     }
+    else   /* 1.50 04A37D: sub_1E32CD */
+      entry += 45 * players_197F98[g_orion150 && side > 8 ? unit->originalOwner : side].color;
+
+    if ( !pictures[unit->pictureIndex] )
+    {
+      if ( GetRemainingBlockSpace_111499(mainPool_192ED4) <= 200000 )
+      {
+        unit->picture = 0;
+        continue;
+      }
+      pictures[unit->pictureIndex] = LoadCombatPicture(file, entry);
+      if ( side == combatDefender_19988E )
+        sub_137D86(pictures[unit->pictureIndex], defenderShades, 32, 32);
+      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+    }
+    unit->picture = pictures[unit->pictureIndex];
   }
-  else
-  {
-    LOWORD(v30) = 0;
-    do
-    {
-      v4 = (int16_t)v30;
-      v5 = LbxReloadNext_126B42(aCmbtfgtrLbx, (int16_t)v30, mainPool_192ED4);
-      v6 = (int16_t)v25 << 8;
-      LOWORD(v30) = v30 + 1;
-      *(int *)((char *)&dword_18B2A8[v4] + v6) = (int)v5;
-      ServiceAudioTick_FE8BE(v6, 0, 0, 0);
-    }
-    while ( (int16_t)v30 < 64 );
-    if ( (_WORD)v25 == combatAttacker_1998AC )
-    {
-      LOWORD(v30) = 0;
-      do
-      {
-        v7 = dword_18B2A8[64 * (int16_t)v25 + (int16_t)v30];
-        LOWORD(v30) = v30 + 1;
-        v8 = sub_137D86(v7, (int)v27, 80, 16);
-        ServiceAudioTick_FE8BE(v8, 0, 0, 0);
-      }
-      while ( (int16_t)v30 < 64 );
-    }
-    else
-    {
-      LOWORD(v30) = 0;
-      do
-      {
-        v9 = dword_18B2A8[64 * (int16_t)v25 + (int16_t)v30];
-        LOWORD(v30) = v30 + 1;
-        v10 = sub_137D86(v9, (int)v28, 80, 16);
-        ServiceAudioTick_FE8BE(v10, 0, 0, 0);
-      }
-      while ( (int16_t)v30 < 64 );
-    }
-  }
-  LOWORD(v30) = 1;
-  while ( (int16_t)v30 < numCombatUnits_1998C0 )
-  {
-    v18 = &combatUnits_192864[(int16_t)v30];
-    if ( v18->owner == (_WORD)v25 )
-    {
-      if ( v18->unknown312 >= 8u || (uint16_t)v18->unknown196 == 44 )
-      {
-        v20 = &combatUnits_192864[(int16_t)v30];
-        strcpy(v29, "monster.lbx");
-        if ( (uint16_t)v20->unknown196 == 44 )
-          v19 = 25;
-        else
-          v19 = (uint16_t)v20->unknown196;
-      }
-      else
-      {
-        strcpy(v29, "cmbtshp.lbx");
-        v19 = (uint16_t)v18->unknown196 + 45 * players_197F98[g_orion150 && (int16_t)v25 > 8 ? (int8_t)v18->unknown312 : (int16_t)v25].color;   /* 1.50 04A37D: sub_1E32CD */
-      }
-      v21 = (int16_t)v30;
-      if ( v26[combatUnits_192864[v21].unknown196] )
-      {
-        combatUnits_192864[v21].unknown198 = v26[combatUnits_192864[v21].unknown196];
-      }
-      else if ( GetRemainingBlockSpace_111499(mainPool_192ED4) <= 0x30D40u ) // PORT (wave 25q): asm `cmp eax, offset loc_30D40` = constant 200000
-      {
-        combatUnits_192864[v21].unknown198 = 0;
-      }
-      else
-      {
-        v22 = LbxReloadNext_126B42(v29, v19, mainPool_192ED4);
-        v23 = combatUnits_192864[v21].unknown196;
-        v26[v23] = v22;
-        ServiceAudioTick_FE8BE(v23, 0, 0, 0);
-        v24 = v25;
-        if ( (_WORD)v25 == combatDefender_19988E )
-          v24 = sub_137D86(v26[combatUnits_192864[v21].unknown196], (int)v28, 32, 32);
-        ServiceAudioTick_FE8BE(v24, 0, 0, 0);
-        combatUnits_192864[(int16_t)v30].unknown198 = v26[combatUnits_192864[(int16_t)v30].unknown196];
-      }
-    }
-    LOWORD(v30) = v30 + 1;
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x494A1 je epilog funkce */
 }
 
 
@@ -6277,7 +6123,7 @@ void sub_4A4E4( int a1)
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     v2 = i;
-    if ( !combatUnits_192864[v2].unknown36
+    if ( !combatUnits_192864[v2].status
       && combatUnits_192864[v2].owner == a1
       && !IsCombatUnitPresent_3E563(i)
       && sub_3E57C(i) )
@@ -6362,7 +6208,7 @@ void sub_4A5CE(int a1)
   for ( i = 0; i < numCombatUnits_1998C0; ++i )
   {
     v1 = &combatUnits_192864[i];
-    if ( !v1->unknown36 && v1->unknown67 > 0
+    if ( !v1->status && v1->unknown67 > 0
       && (g_orion150 && word_17D853 == 1 || v1->owner == v6)   /* 1.50 04A612: sub_1E1BAC */
       && !Hook150_1E1B65(i) )   /* 1.50 04A623 */
     {
@@ -6435,7 +6281,7 @@ void sub_4A790()
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     v1 = i;
-    if ( combatUnits_192864[v1].unknown38 && !Hook150_1E1B65(i) && combatUnits_192864[v1].unknown308 > 0 )   /* 1.50 04A7BE */
+    if ( combatUnits_192864[v1].unknown38 && !Hook150_1E1B65(i) && combatUnits_192864[v1].shield > 0 )   /* 1.50 04A7BE */
     {
       v2 = 3;
       if ( CombatUnitHasWorkingSystem_4B0D3(i, 30) )
@@ -6499,14 +6345,14 @@ int SetupAntaresCombatPlanet_4A8D3()
   v1 = combatUnits_192864;
   *(_DWORD *)combatUnits_192864 = *(_DWORD *)aAntares_0;
   *(_DWORD *)((uint8_t*)v1 + 4) = *(_DWORD *)&aAntares_0[4];
-  v0->unknown30 = -1;
-  v0->unknown173 = -1;
+  v0->shipIndex = -1;
+  v0->officer = -1;
   v0->size = 5;
-  v0->unknown36 = 0;
+  v0->status = 0;
   v0->owner = 8;
-  v0->unknown312 = 8;
+  v0->originalOwner = 8;
   v0->unknown49 = 0;
-  v0->unknown75 = 0;
+  v0->retreat = 0;
   v0->unknown38 = 0;
   v2 = 0;
   v0->unknown39 = 0;
@@ -6525,14 +6371,14 @@ int SetupAntaresCombatPlanet_4A8D3()
     v6 = combatUnits_192864;
     v7 = (int16_t)v5;
     *(_BYTE *)(((int)(intptr_t)combatUnits_192864) + (int16_t)v5++ + 76) = 0;
-    v6->unknown178[v7] = 0;
+    v6->damagedSpecials[v7] = 0;
   }
   while ( (int16_t)v5 < 5 );
   CalcDesignCombatStats_36470(((int)(intptr_t)v6));
   v8 = combatUnits_192864;
-  combatUnits_192864[0].unknown254 = 0;
+  combatUnits_192864[0].shieldMax = 0;
   v9 = lbxCachePool_193174;
-  v8->unknown308 = 0;
+  v8->shield = 0;
   v10 = LbxCacheLoad_127C27(aCmbtplntLbx, 62, v9);
   FlicUnpackIfNeeded_12B79D(v10);
   ApplyPaletteChanges_131F7B();
@@ -6553,9 +6399,9 @@ void SetupColonyDefense_4A9E9(int colonyId)
   if ( colonyId < 0 )
   {
     combatUnits_192864[0].owner = 8;
-    combatUnits_192864[0].unknown312 = 8;
-    combatUnits_192864[0].unknown30 = -1;
-    combatUnits_192864[0].unknown36 = 5;
+    combatUnits_192864[0].originalOwner = 8;
+    combatUnits_192864[0].shipIndex = -1;
+    combatUnits_192864[0].status = 5;
     return;
   }
   SetupCombatPlanet_4AA36(colonyId, 1);
@@ -6572,7 +6418,7 @@ void SetupColonyDefense_4A9E9(int colonyId)
 static void SetCombatWeapon(type_combat_weapon *slot, int weapon, int count, int mods, int ammo)
 {
   slot->unknown0 = weapon;
-  slot->unknown2 = count;
+  slot->workingCount = count;
   slot->unknown3 = 15;
   slot->unknown4 = mods;
   slot->unknown6 = ammo;
@@ -6664,11 +6510,11 @@ void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
   colonyId = (int16_t)colonyId;
   colony = &colonies_192B18[colonyId];
   strcpy(unit->name, GetPlanetNameRaw_77B42(colony->planet));
-  unit->unknown30 = -1;
+  unit->shipIndex = -1;
   unit->unknown49 = 0;
-  unit->unknown75 = 0;
+  unit->retreat = 0;
   unit->owner = colony->owner;
-  unit->unknown312 = colony->owner;
+  unit->originalOwner = colony->owner;
 
   unit->unknown38 = 0;
   if ( colony->buildings[28] )
@@ -6694,11 +6540,11 @@ void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
   unit->unknown50 = GetBestComputer_5680D(colony->owner);
   unit->unknown51 = GetBestArmor_5685F(colony->owner);
   unit->size = 5;
-  unit->unknown36 = 0;
+  unit->status = 0;
   for ( i = 0; i < 5; ++i )
   {
     unit->unknown76[i] = 0;
-    unit->unknown178[i] = 0;
+    unit->damagedSpecials[i] = 0;
   }
   for ( i = 0; i < 8; ++i )
     unit->weapons[i].unknown0 = 0;
@@ -6738,13 +6584,13 @@ void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
 
   unit->unknown170 = 0;
   unit->unknown172 = CountCombatActions(unit);
-  unit->unknown173 = -1;
+  unit->officer = -1;
   unit->unknown175 = 0;
-  unit->unknown192 = 0;
-  unit->unknown59 = 0;
+  unit->structureDamage = 0;
+  unit->speed = 0;
   CalcDesignCombatStats_36470((int)(intptr_t)unit);
-  unit->unknown254 = 0;
-  unit->unknown308 = 0;
+  unit->shieldMax = 0;
+  unit->shield = 0;
   if ( (int16_t)loadPicture )
     LoadCombatPlanetPicture_4B01A(colonyId);
 }
@@ -6816,443 +6662,280 @@ void sub_4B11E(int player, int place, int item)
 
 
 //----- (0004B184) --------------------------------------------------------
-void sub_4B184( int a1, int a2, int a3)
+/* a ship that left the battle has the status of a destroyed one */
+static bool UnitSurvived(const type_combat_unit *unit)
 {
-  int v3; // edi
-  int16_t v4; // si
-  int16_t i; // bx
-  type_combat_unit *v6; // eax
-  int v7; // eax
-  uint16_t v8; // dx
-  type_combat_unit *v9; // eax
-  int v10; // edx
-  type_combat_unit *v11; // eax
-  int v12; // ecx
-  int v13; // eax
-  uint8_t v14; // cl
-  type_combat_unit *v15; // eax
-  int v16; // edx
-  int v17; // eax
-  int v18; // ecx
-  type_player *v19; // eax
-  type_combat_unit *v20; // eax
-  int v21; // edx
-  int v22; // eax
-  int v23; // ecx
-  type_player *v24; // edx
-  int v25; // eax
-  type_combat_unit *v26; // eax
-  type_combat_unit *v27; // eax
-  int v28; // eax
-  int v29; // eax
-  type_combat_unit *v30; // eax
-  type_combat_unit *v31; // ecx
-  int v32; // eax
-  int v33; // edx
-  type_ship *v34; // edx
-  int16_t v35; // bx
-  int v36; // edx
-  int v37; // eax
-  int v38; // eax
-  int v39; // eax
-  int16_t n; // bx
-  type_combat_unit *v41; // eax
-  type_combat_unit *v42; // eax
-  int v43; // eax
-  type_combat_unit *v44; // eax
-  int v45; // eax
-  int v46; // edx
-  type_colony *v47; // eax
-  int16_t v48; // si
-  int16_t ii; // dx
-  int16_t v50; // ax
-  _WORD v53[8]; // [esp+8h] [ebp-54h]
-  int v54; // [esp+18h] [ebp-44h]
-  int v55; // [esp+1Ch] [ebp-40h]
-  int v56; // [esp+20h] [ebp-3Ch]
-  type_ship *v57; // [esp+24h] [ebp-38h]
-  int v58; // [esp+28h] [ebp-34h]
-  int v59; // [esp+2Ch] [ebp-30h]
-  int v60; // [esp+30h] [ebp-2Ch]
-  int v61; // [esp+34h] [ebp-28h]
-  type_leader *v62; // [esp+38h] [ebp-24h]
-  int v63; // [esp+3Ch] [ebp-20h]
-  int v64; // [esp+40h] [ebp-1Ch]
-  int k; // [esp+44h] [ebp-18h]
-  int m; // [esp+48h] [ebp-14h]
-  int v67; // [esp+4Ch] [ebp-10h]
-  int j; // [esp+50h] [ebp-Ch]
-  int v69; // [esp+54h] [ebp-8h]
-  int v70; // [esp+58h] [ebp-4h]
+  return unit->status != 5 || unit->retreat == 2;
+}
 
-  a2 = (int16_t)a2;   /* edx spilled to var_5C (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  v64 = 0;
-  v55 = 0;
-  v3 = 0;
-  v54 = 0;
-  v63 = 0;
-  if ( a3 >= 0 )
+static int HalfExperience(int enemyLosses)
+{
+  return enemyLosses / 2 < 1 ? 1 : enemyLosses / 2;
+}
+
+static bool CanRepairAfterCombat(int unitIndex)
+{
+  const type_combat_unit *unit = &combatUnits_192864[unitIndex];
+
+  if ( CombatUnitHasWorkingSystem_4B0D3(unitIndex, 3) || (int16_t)sub_35E0C(unit->owner) > 0 )
+    return true;
+  return unit->owner < 8 && (players_197F98[unit->owner].techs[4] == 3 || players_197F98[unit->owner].traits[17]);
+}
+
+static void RepairAfterCombat(type_combat_unit *unit)
+{
+  int i;
+
+  sub_35C3A((int)(intptr_t)unit);
+  for ( i = 0; i < 5; ++i )
+    unit->damagedSpecials[i] = 0;
+  unit->structureDamage = 0;
+  if ( unit->shipIndex >= 0 )
+    unit->armor = CalcShipArmorPoints_58425(unit->shipIndex);
+}
+
+/* the defending planet lost its base: the building goes */
+static void RemoveCombatBase(void)
+{
+  static const uint8_t bases[3] = { 40, 8, 41 };
+  int i;
+
+  for ( i = 0; i < 3; ++i )
+    if ( colonies_192B18[combatColony_199878].buildings[bases[i]] )
+    {
+      Hook150_1E1971(combatColony_199878, bases[i], 0);   /* 1.50 04B241 */
+      return;
+    }
+}
+
+/* the officers of lost ships: with the tech 179 they look for another ship of their player */
+static void ReassignOfficers(const int16_t *officers, int count, int winner, int experience)
+{
+  int i;
+  int k;
+
+  for ( i = 0; i < count; ++i )
   {
-    if ( a3 == 666 )
-      v4 = -1;
-    else
-      v4 = combatAttacker_1998AC;
+    type_leader *leader = &leaders_1930DC[officers[i]];
+    bool assigned = false;
+    bool shipLeft = false;
+
+    for ( k = 1; k < numCombatUnits_1998C0 && !assigned; ++k )
+    {
+      type_combat_unit *unit = &combatUnits_192864[k];
+      type_ship *ship;
+
+      if ( !UnitSurvived(unit) || unit->shipIndex < 0 || leader->playerIndex != unit->owner )
+        continue;
+      shipLeft = true;
+      ship = &ships_197F9C[unit->shipIndex];
+      if ( (int16_t)ship->officer == -1 )
+      {
+        ship->officer = officers[i];
+        unit->officer = officers[i];
+        ships_197F9C[leader->location].officer = -1;
+        leader->location = unit->shipIndex;
+        assigned = true;
+      }
+    }
+
+    if ( shipLeft && leader->playerIndex == winner )
+      sub_97C64(winner, officers[i], experience);
+    if ( !assigned )
+    {
+      if ( shipLeft )
+        UnassignLeader_944A3(officers[i], 0);
+      else
+        DetachLeader_941C6(officers[i], 0);
+    }
   }
+}
+
+/* the losses, officers, experience and the state of the ships after a combat; result < 0: the defender won,
+   666: nobody */
+void FinishCombat_4B184(int star, int populationLost, int result)
+{
+  int16_t officers[8];   /* without a ship */
+  int numOfficers = 0;
+  int attackerLosses = 0;
+  int defenderLosses = 0;
+  int attackerWeight = 0;   /* a big ship counts more */
+  int defenderWeight = 0;
+  int experience;
+  int winner;
+  int i;
+
+  star = (int16_t)star;
+  populationLost = (int16_t)populationLost;
+  result = (int16_t)result;
+  if ( result < 0 )
+    winner = combatDefender_19988E;
   else
-  {
-    v4 = combatDefender_19988E;
-  }
+    winner = result == 666 ? -1 : combatAttacker_1998AC;
+
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
+    type_combat_unit *unit = &combatUnits_192864[i];
+
     sub_4C9F6(i);
-    v6 = &combatUnits_192864[i];
-    if ( (g_orion150 ? ((uint8_t *)v6)[31] != 0xFF : v6->unknown49)   /* 1.50 4B1EB: byte +1Fh != FFh */
-      || v6->unknown36 != 5 && (g_orion150 ? Hook150_1E193B(v6->owner, v4) : v6->owner == combatDefender_19988E) )   /* 1.50 04B1FB */
+    if ( !(g_orion150 ? unit->shipIndex >= 0 : unit->unknown49)   /* 1.50 4B1EB: byte +1Fh != FFh */
+      && (unit->status == 5
+       || !(g_orion150 ? Hook150_1E193B(unit->owner, winner) : unit->owner == combatDefender_19988E)) )   /* 1.50 04B1FB */
     {
-      v9 = &combatUnits_192864[i];
-      if ( (v9->unknown36 != 5 || v9->unknown75 == 2)
-        && ((v10 = i, !combatUnits_192864[v10].unknown176) || combatUnits_192864[v10].owner == v4)
-        && ((v11 = &combatUnits_192864[i], v11->owner < 8u)
-         || (g_orion150 ? Hook150_1E3285(((int)(intptr_t)v11)) : v11->owner == v11->unknown312)) )   /* 1.50 04B2CC */
-      {
-        if ( CombatUnitHasWorkingSystem_4B0D3(i, 3)
-          || (v18 = i, (int16_t)sub_35E0C(combatUnits_192864[v18].owner) > 0)
-          || combatUnits_192864[v18].owner < 8u
-          && ((v19 = &players_197F98[combatUnits_192864[v18].owner], v19->techs[4] == 3)
-           || v19->traits[17]) )
-        {
-          v67 = 0;
-          sub_35C3A(((int)(intptr_t)combatUnits_192864) + 313 * i);
-          do
-          {
-            v59 = i;
-            v20 = &combatUnits_192864[v59];
-            v21 = (int16_t)v67++;
-            combatUnits_192864[v59].unknown178[v21] = 0;
-          }
-          while ( (int16_t)v67 < 5 );
-          v20->unknown192 = 0;
-          v22 = v20->unknown30;
-          if ( g_orion150 ? v22 > -1 : v22 != -1 )   /* 1.50 4B48B: jle */
-            combatUnits_192864[v59].unknown194 = CalcShipArmorPoints_58425(v22);
-        }
-        sub_4B9E1(i);
-      }
-      else
-      {
-        v13 = 313 * i;
-        v12 = v13 + ((int)(intptr_t)combatUnits_192864);
-        LOWORD(v13) = combatUnits_192864[i].owner;
-        *(_BYTE *)(v12 + 36) = 5;
-        if ( (_WORD)v13 == combatAttacker_1998AC )
-        {
-          v14 = *(_BYTE *)(v12 + 37);
-          LOWORD(v13) = v14;
-          v63 += v13 + 1;
-          v55 += 1 << (v14 + 1);
-        }
-        else
-        {
-          LOWORD(v13) = *(uint8_t *)(v12 + 37);
-          v3 += v13 + 1;
-          v54 += 1 << (*(_BYTE *)(v12 + 37) + 1);
-        }
-        v15 = &combatUnits_192864[i];
-        if ( g_orion150 ? v15->unknown30 > -1 : v15->unknown30 != -1 )   /* 1.50 4B343: jle */
-        {
-          v16 = v15->unknown173;
-          v58 = v16;
-          if ( v16 > -1 )
-          {
-            if ( leaders_1930DC[v16].eta <= 0 )
-            {
-              if ( players_197F98[v15->owner].techs[179] == 3 )
-              {
-                v53[(int16_t)v64] = (uint16_t)v15->unknown173;
-                v17 = v15->unknown30;
-                ++v64;
-                ships_197F9C[v17].officer = -1;
-              }
-              else
-              {
-                DetachLeader_941C6(v58, v3);
-              }
-            }
-            else
-            {
-              UnassignLeader_944A3(v58, v3);
-            }
-          }
-        }
-      }
+      if ( star != numStars_19999A )
+        RemoveCombatBase();
+      continue;
+    }
+
+    if ( UnitSurvived(unit)
+      && (!unit->captured || unit->owner == winner)
+      && (unit->owner < 8 || (g_orion150 ? Hook150_1E3285(unit) : unit->owner == unit->originalOwner)) )   /* 1.50 04B2CC */
+    {
+      if ( CanRepairAfterCombat(i) )
+        RepairAfterCombat(unit);
+      StoreUnitToShip_4B9E1(i);
+      continue;
+    }
+
+    unit->status = 5;
+    if ( unit->owner == combatAttacker_1998AC )
+    {
+      attackerLosses += unit->size + 1;
+      attackerWeight += 1 << (unit->size + 1);
     }
     else
     {
-      if ( a1 == numStars_19999A )
-        continue;
-      v56 = combatColony_199878;
-      v7 = (uint8_t*)&colonies_192B18[v56];
-      if ( colonies_192B18[v56].buildings[40] )
-      {
-        v8 = 40;
-LABEL_13:
-        Hook150_1E1971(combatColony_199878, v8, v3);   /* 1.50 04B241 */
-        continue;
-      }
-      if ( *(_BYTE *)(v7 + 318) )
-      {
-        v8 = 8;
-        goto LABEL_13;
-      }
-      if ( *(_BYTE *)(v7 + 351) )
-      {
-        v8 = 41;
-        goto LABEL_13;
-      }
+      defenderLosses += unit->size + 1;
+      defenderWeight += 1 << (unit->size + 1);
+    }
+    if ( unit->shipIndex < 0 || unit->officer < 0 )
+      continue;
+    if ( leaders_1930DC[unit->officer].eta > 0 )
+    {
+      UnassignLeader_944A3(unit->officer, 0);
+    }
+    else if ( players_197F98[unit->owner].techs[179] == 3 )
+    {
+      officers[numOfficers++] = unit->officer;
+      ships_197F9C[unit->shipIndex].officer = -1;
+    }
+    else
+    {
+      DetachLeader_941C6(unit->officer, 0);
     }
   }
+
   if ( combatAttacker_1998AC < 8 )
   {
     if ( word_1998E2 )
-      sub_4B11E(combatAttacker_1998AC, a1, a2);
+      sub_4B11E(combatAttacker_1998AC, star, populationLost);
     if ( combatDefender_19988E < 8 )
     {
-      v60 = combatAttacker_1998AC;
-      v23 = 3753 * combatDefender_19988E;
-      v24 = players_197F98;
-      v25 = 2 * combatDefender_19988E + (uint8_t *)&players_197F98[combatAttacker_1998AC];
-      *(_WORD *)(v25 + 1775) += v55;
-      *(_WORD *)((uint8_t*)v24 + 2 * v60 + v23 + 1775) += v54;
-      if ( (int16_t)v3 <= 0 )
-        v3 = 1;
-      if ( a2 > 0 && byte_19B57C )
-        AddRelationEventOrSend_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, a1, a2);
+      players_197F98[combatAttacker_1998AC].fleetLosses[combatDefender_19988E] += attackerWeight;
+      players_197F98[combatDefender_19988E].fleetLosses[combatAttacker_1998AC] += defenderWeight;
+      if ( defenderLosses <= 0 )
+        defenderLosses = 1;
+      if ( populationLost > 0 && byte_19B57C )
+        AddRelationEventOrSend_F975C(-10000, combatAttacker_1998AC, combatDefender_19988E, 10, star, populationLost);
       if ( byte_19B57C )
-        AddRelationEventOrSend_F975C(-15 * v3, combatAttacker_1998AC, combatDefender_19988E, 11, a1, 0);
+        AddRelationEventOrSend_F975C(-15 * defenderLosses, combatAttacker_1998AC, combatDefender_19988E, 11, star, 0);
     }
   }
-  for ( j = 1; (int16_t)j < numCombatUnits_1998C0; ++j )
+
+  experience = HalfExperience(winner == combatAttacker_1998AC ? defenderLosses : attackerLosses);
+  for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
-    v26 = &combatUnits_192864[(int16_t)j];
-    if ( !v26->unknown36 || v26->unknown75 == 2 )
-    {
-      v27 = &combatUnits_192864[(int16_t)j];
-      if ( v27->unknown173 != -1 && v27->owner == v4 && v27->unknown30 != -1 )
-      {
-        if ( v4 == combatAttacker_1998AC )
-          v28 = (int16_t)v3;
-        else
-          v28 = (int16_t)v63;
-        v29 = v28 / 2;
-        if ( (int16_t)v29 < 1 )
-          LOWORD(v29) = 1;
-        sub_97C64(v4, (uint16_t)combatUnits_192864[(int16_t)j].unknown173, v29);
-      }
-    }
+    const type_combat_unit *unit = &combatUnits_192864[i];
+
+    if ( (!unit->status || unit->retreat == 2) && unit->officer != -1 && unit->owner == winner && unit->shipIndex != -1 )
+      sub_97C64(winner, unit->officer, experience);
   }
-  if ( (_WORD)v64 )
+  ReassignOfficers(officers, numOfficers, winner, experience);
+
+  for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
-    for ( k = 0; (int16_t)k < (int16_t)v64; ++k )
+    const type_combat_unit *unit = &combatUnits_192864[i];
+    int builder = g_orion150 ? unit->originalOwner : unit->owner;   /* 1.50 04B837, 04B87D: sub_1E15D4, sub_1E15E6 */
+
+    if ( star == numStars_19999A && builder == 8 && unit->status == 5 && unit->unknown49 )
     {
-      v70 = 0;
-      v69 = 0;
-      for ( m = 1; (int16_t)m < numCombatUnits_1998C0 && !(_WORD)v70; ++m )
-      {
-        v30 = &combatUnits_192864[(int16_t)m];
-        if ( v30->unknown36 != 5 || v30->unknown75 == 2 )
-        {
-          v31 = &combatUnits_192864[(int16_t)m];
-          v61 = v31->unknown30;
-          if ( g_orion150 ? v61 > -1 : v61 != -1 )   /* 1.50 4B6C7: jle */
-          {
-            v32 = (int16_t)k;
-            v33 = (int16_t)v53[v32];
-            v62 = ((int)(intptr_t)leaders_1930DC);
-            if ( leaders_1930DC[v33].playerIndex == v31->owner )
-            {
-              v34 = &ships_197F9C[v61];
-              v57 = ships_197F9C;
-              if ( (int16_t)v34->officer == -1 )
-              {
-                v35 = v53[(int16_t)k];
-                v34->officer = v35;
-                v36 = ((int)(intptr_t)v62) + 59 * v35;
-                v31->unknown173 = v35;
-                v57[*(int16_t *)(v36 + 53)].officer = -1;
-                v37 = 59 * (int16_t)v53[v32];
-                LOWORD(v36) = (uint16_t)v31->unknown30;
-                v70 = 1;
-                *(_WORD *)((uint8_t*)v62 + v37 + 53) = v36;
-              }
-              v69 = 1;
-            }
-          }
-        }
-      }
-      if ( ((_WORD)v70 || (_WORD)v69) && leaders_1930DC[(int16_t)v53[(int16_t)k]].playerIndex == v4 )
-      {
-        if ( v4 == combatAttacker_1998AC )
-          v38 = (int16_t)v3;
-        else
-          v38 = (int16_t)v63;
-        v39 = v38 / 2;
-        if ( (int16_t)v39 < 1 )
-          LOWORD(v39) = 1;
-        sub_97C64(v4, v53[(int16_t)k], v39);
-      }
-      if ( !(_WORD)v70 )
-      {
-        if ( (_WORD)v69 == 1 )
-          UnassignLeader_944A3(v53[(int16_t)k], v3);
-        else
-          DetachLeader_941C6(v53[(int16_t)k], v3);
-      }
+      sub_646F9(unit->size);
+    }
+    else if ( !UnitSurvived(unit) && unit->shipIndex >= 0 )
+    {
+      int16_t officer = ships_197F9C[unit->shipIndex].officer;
+
+      if ( builder == 8 )
+        sub_6474B(unit->size);
+      if ( officer > -1 )
+        UnassignLeader_944A3(officer, 0);
+      DestroyShip_A163A(unit->shipIndex, 0);
+    }
+    else if ( unit->owner == winner && unit->shipIndex >= 0 )
+    {
+      ships_197F9C[unit->shipIndex].crewExp += experience;
     }
   }
-  for ( n = 1; n < numCombatUnits_1998C0; ++n )
-  {
-    if ( a1 == numStars_19999A && (v41 = &combatUnits_192864[n], ((_BYTE *)v41)[g_orion150 ? 312 : 32] == 8)   /* 1.50 04B837: sub_1E15D4 */
-      && v41->unknown36 == 5 && v41->unknown49 )
-    {
-      sub_646F9((uint8_t)v41->size);
-    }
-    else
-    {
-      v42 = &combatUnits_192864[n];
-      if ( v42->unknown36 != 5
-        || (g_orion150 ? v42->unknown30 <= -1 : v42->unknown30 == -1)   /* 1.50 4B875: jle */
-        || v42->unknown75 == 2 )
-      {
-        v44 = &combatUnits_192864[n];
-        if ( v44->owner == v4
-          && (g_orion150 ? v44->unknown30 > -1 : v44->unknown30 != -1) )   /* 1.50 4B8F8: jle */
-        {
-          if ( v4 == combatAttacker_1998AC )
-            v45 = (int16_t)v3;
-          else
-            v45 = (int16_t)v63;
-          v46 = v45 / 2;
-          if ( (int16_t)(v45 / 2) < 1 )
-            LOWORD(v46) = 1;
-          v60 = 129 * combatUnits_192864[n].unknown30;
-          *(_WORD *)(v60 + (uint8_t*)ships_197F9C + 114) += v46;
-        }
-      }
-      else
-      {
-        if ( *(_BYTE *)((uint8_t*)v42 + (g_orion150 ? 312 : 32)) == 8 )   /* 1.50 04B87D: sub_1E15E6 */
-          sub_6474B(v42->size);
-        v43 = (int16_t)ships_197F9C[combatUnits_192864[n].unknown30].officer;
-        if ( v43 > -1 )
-          UnassignLeader_944A3(v43, v3);
-        DestroyShip_A163A((uint16_t)combatUnits_192864[n].unknown30, v3);
-      }
-    }
-  }
+
   if ( combatColony_199878 != -1 )
   {
-    v47 = &colonies_192B18[combatColony_199878];
-    if ( !(uint8_t)v47->isOutpost && !v47->population )
+    type_colony *colony = &colonies_192B18[combatColony_199878];
+
+    if ( !colony->isOutpost && !colony->population )
     {
-      v48 = 0;
-      for ( ii = 0; ii < 49 && !v48; ++ii )
-      {
-        v50 = colonies_192B18[combatColony_199878].buildings[ii];
-        v48 = v50;
-      }
-      if ( !v48 )
-        DestroyColony_DCDAC(&colonies_192B18[combatColony_199878], 1);
+      for ( i = 0; i < 49 && !colony->buildings[i]; ++i )
+        ;
+      if ( i == 49 )
+        DestroyColony_DCDAC(colony, 1);
     }
   }
 }
 
 
 //----- (0004B9E1) --------------------------------------------------------
-void sub_4B9E1( int a1)
+/* the damage of a unit goes back to its ship */
+void StoreUnitToShip_4B9E1(int unitIndex)
 {
-  int16_t v2; // si
-  int v3; // edi
-  type_combat_unit *v4; // eax
-  int16_t v5; // ax
-  int v6; // eax
-  int v7; // ebx
-  char v8; // dl
-  int v9; // ebx
-  int v10; // eax
-  char v11; // dl
-  int v12; // edi
-  int16_t v13; // ax
-  int v14; // ebx
-  int v15; // eax
-  type_combat_unit *v16; // eax
-  int v17; // [esp+8h] [ebp-10h]
-  int v18; // [esp+10h] [ebp-8h]
-  int v19; // [esp+14h] [ebp-4h]
+  type_combat_unit *unit = &combatUnits_192864[(int16_t)unitIndex];
+  type_ship *ship = &ships_197F9C[unit->shipIndex];
+  int i;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = (uint16_t)combatUnits_192864[a1].unknown30;
-  if ( g_orion150 ? v2 > -1 : v2 != -1 )   /* 1.50 4BA05: jle */
+  if ( unit->shipIndex < 0 )
+    return;
+
+  if ( g_orion150 && !ship->design.baseCombatSpeed )   /* 1.50 04BA0E: sub_1E2B6E */
   {
-    if ( g_orion150 && !(uint8_t)ships_197F9C[v2].design.name[0x60] )   /* 1.50 04BA0E: sub_1E2B6E */
-    {
-      v4 = &combatUnits_192864[a1];
-      v4->unknown256 = (uint16_t)v4->unknown202;
-    }
-    else
-    {
-      while ( 1 )
-      {
-        v3 = a1;
-        v4 = &combatUnits_192864[v3];
-        if ( combatUnits_192864[v3].unknown59 >= 1 )
-          break;
-        ++v4->unknown256;
-        v5 = GetCombatUnitSpeed_4528F(a1);   /* wave 184: 4BA2B result */
-        combatUnits_192864[v3].unknown59 = v5;
-      }
-      if ( (uint16_t)v4->unknown256 > (uint16_t)v4->unknown202 )
-        v4->unknown256 = (uint16_t)v4->unknown202;
-    }
-    ships_197F9C[v2].owner = combatUnits_192864[a1].owner;
-    v6 = 0;
-    do
-    {
-      v7 = 129 * v2 + (uint8_t*)ships_197F9C + 8 * (int16_t)v6;
-      v8 = *(_BYTE *)(313 * a1 + ((int)(intptr_t)combatUnits_192864) + 11 * (int16_t)v6++ + 84);
-      *(_BYTE *)(v7 + 31) = v8;
-    }
-    while ( (int16_t)v6 < 8 );
-    v19 = 0;
-    do
-    {
-      v17 = 313 * a1;
-      v9 = v17 + ((int)(intptr_t)combatUnits_192864);
-      v18 = 129 * v2;
-      v10 = v18 + (uint8_t*)ships_197F9C;
-      v11 = combatUnits_192864[a1].unknown178[(int16_t)v19];
-      v12 = v18 + (uint8_t*)ships_197F9C + (int16_t)v19++;
-      *(_BYTE *)(v12 + 118) = v11;
-    }
-    while ( (int16_t)v19 < 5 );
-    *(_WORD *)(v10 + 125) = *(_WORD *)(v9 + 192);
-    v13 = CalcShipArmorPoints_58425(v2) - *(_WORD *)(v9 + 194);
-    v14 = v18 + (uint8_t*)ships_197F9C;
-    *(_WORD *)(v14 + 123) = v13;
-    if ( g_orion150 )   /* 1.50 04BB4B: sub_1E1DE9 - sub_1E8CC7(ship, leader) instead of the bytes +70h..+6Fh */
-    {
-      Hook150_1E1DE9(a1, v2);
-      return;
-    }
-    v15 = v17 + ((int)(intptr_t)combatUnits_192864);
-    *(_BYTE *)(v14 + 112) = 0;
-    if ( *(int16_t *)(v15 + 254) > 0 )
-      *(_BYTE *)(v14 + 110) = 100 - 100 * *(int16_t *)(v15 + 308) / *(int16_t *)(v15 + 254);
-    v16 = &combatUnits_192864[a1];
-    if ( v16->unknown202 > 0 )
-      ships_197F9C[v2].driveDamage = 100 - 100 * v16->unknown256 / v16->unknown202;
+    unit->drive = unit->driveMax;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x494A1 je epilog funkce */
+  else
+  {
+    /* the drive is repaired until the ship can move */
+    while ( unit->speed < 1 )
+    {
+      ++unit->drive;
+      unit->speed = GetCombatUnitSpeed_4528F(unitIndex);
+    }
+    if ( unit->drive > unit->driveMax )
+      unit->drive = unit->driveMax;
+  }
+
+  ship->owner = unit->owner;
+  for ( i = 0; i < 8; ++i )
+    ship->design.weapons[i].workingCount = unit->weapons[i].workingCount;
+  for ( i = 0; i < 5; ++i )
+    ship->damagedSpecials[i] = unit->damagedSpecials[i];
+  ship->structureDamage = unit->structureDamage;
+  ship->armorDamage = CalcShipArmorPoints_58425(unit->shipIndex) - unit->armor;
+  if ( g_orion150 )   /* 1.50 04BB4B: sub_1E1DE9 - sub_1E8CC7(ship, leader) instead of the bytes +70h..+6Fh */
+  {
+    Hook150_1E1DE9(unitIndex, unit->shipIndex);
+    return;
+  }
+  ship->computerDamage = 0;
+  if ( (int16_t)unit->shieldMax > 0 )
+    ship->shieldDamage = 100 - 100 * unit->shield / (int16_t)unit->shieldMax;
+  if ( unit->driveMax > 0 )
+    ship->driveDamage = 100 - 100 * unit->drive / unit->driveMax;
 }
 
 
@@ -7277,7 +6960,7 @@ static void AddBaseSpecials(type_combat_unit *unit, int playerId)
   int i;
 
   if ( count )
-    unit->unknown194 *= 3;
+    unit->armor *= 3;
   for ( i = 0; i < 4; ++i )
     count = AddBaseSpecial(unit, playerId, first[i][0], first[i][1], count);
   before = count;
@@ -7376,7 +7059,7 @@ void SetupCombatBase_4BBD5(int size)
   unit->unknown51 = GetBestArmor_5685F(playerId);
   armor = armorTypes_17F638[unit->unknown51].strength;
   unit->unknown170 = hull->unknown8;
-  unit->unknown194 = hull->unknown6 + hull->unknown6 * armor / 100;
+  unit->armor = hull->unknown6 + hull->unknown6 * armor / 100;
   if ( g_orion150 )   /* 1.50 4BCE1, 4BDA9, 4BE71: sub_1E13DC */
     Hook150_1E13DC(hull->unknown2, moreSpace, &beamSpace, &missileSpace);
   else
@@ -7387,17 +7070,17 @@ void SetupCombatBase_4BBD5(int size)
     missileSpace = space - beamSpace;
   }
   unit->size = g_orion150 ? size : size - 4;   /* 1.50 4BD13, 4BDDB, 4BEA3 */
-  unit->unknown196 = size + 34;
-  unit->unknown30 = -1;
+  unit->pictureIndex = size + 34;
+  unit->shipIndex = -1;
   unit->unknown49 = 0;
   unit->owner = playerId;
-  unit->unknown312 = playerId;
-  unit->unknown36 = 0;
+  unit->originalOwner = playerId;
+  unit->status = 0;
   unit->unknown38 = GetBestShield_5679E(playerId);
   for ( i = 0; i < 5; ++i )
   {
     unit->unknown76[i] = 0;
-    unit->unknown178[i] = 0;
+    unit->damagedSpecials[i] = 0;
   }
   AddBaseSpecials(unit, playerId);
   unit->unknown170 += unit->unknown170 * armor / 100;
@@ -7420,10 +7103,10 @@ void SetupCombatBase_4BBD5(int size)
   for ( i = 0; i < 8; ++i )
     unit->unknown184[i] = 1;
   unit->unknown172 = CountCombatActions(unit);
-  unit->unknown173 = -1;
-  unit->unknown59 = 0;
-  unit->unknown192 = 0;
-  unit->unknown75 = 0;
+  unit->officer = -1;
+  unit->speed = 0;
+  unit->structureDamage = 0;
+  unit->retreat = 0;
   unit->unknown175 = hull->unknown4;
   CalcDesignCombatStats_36470((int)(intptr_t)unit);
   if ( g_orion150 )   /* 1.50 4C993: sub_1E142B */
@@ -7733,7 +7416,7 @@ int sub_4CFE7()
     v3 = &combatUnits_192864[(int16_t)i];
     v4 = 0;
     eax150 = ((int)(intptr_t)v3);
-    if ( !v3->unknown36 && !v3->unknown176 )
+    if ( !v3->status && !v3->captured )
     {
       eax150 = 1;   /* al of sub_1E1B65 */
       if ( !Hook150_1E1B65(i) )   /* 1.50 04D093 */

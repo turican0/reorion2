@@ -3012,8 +3012,8 @@ int sub_B8EFB(int a1, int a2)
   result = (uint8_t*)&players_197F98[v3];
   if ( players_197F98[v3].color != 2 )
   {
-    sub_137D86(a1, (int)&unk_1828D3 + 8 * *(uint8_t *)(result + 38), 192, 8);
-    return sub_137D86(a1, (int)&unk_182913 + 8 * players_197F98[v3].color, 232, 4);
+    sub_137D86(a1, (const uint8_t *)&unk_1828D3 + 8 * *(uint8_t *)(result + 38), 192, 8);
+    return sub_137D86(a1, (const uint8_t *)&unk_182913 + 8 * players_197F98[v3].color, 232, 4);
   }
   return result;
 }

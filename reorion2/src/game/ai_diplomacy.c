@@ -1702,7 +1702,7 @@ char sub_27F9F(int a1)
   v11 = 0;
   while ( v0 < numCombatUnits_1998C0 )
   {
-    if ( !combatUnits_192864[v0].unknown36 && v0 != v9 && !IsCombatUnitPresent_3E563(v0) )
+    if ( !combatUnits_192864[v0].status && v0 != v9 && !IsCombatUnitPresent_3E563(v0) )
     {
       v3 = sub_2885A(v9, v0);
       if ( combatUnits_192864[v0].owner == combatUnits_192864[v9].owner )
@@ -1976,12 +1976,12 @@ char sub_28168( int a1)
           v24 += v28;
         }
       }
-      if ( v24 > 0 && (int)Random_1247A0(0x64u) < v24 && !(uint16_t)combatUnits_192864[a1].unknown59 )
+      if ( v24 > 0 && (int)Random_1247A0(0x64u) < v24 && !(uint16_t)combatUnits_192864[a1].speed )
         v52 = 1;
       return v52;   /* wave 184: 285B7 mov al, [var_4] */
     }
     v39 = i;
-    if ( combatUnits_192864[v39].unknown36 || i == a1 || IsCombatUnitPresent_3E563(i) )
+    if ( combatUnits_192864[v39].status || i == a1 || IsCombatUnitPresent_3E563(i) )
       continue;
     v34 = a1;
     v13 = Hook150_1E0C69(a1, i);   /* 1.50 0282E8; wave 184: 282E8 result */
@@ -2022,7 +2022,7 @@ LABEL_29:
   }
   v50 += 2;
 LABEL_20:
-  if ( v15 || !(uint16_t)combatUnits_192864[v33].unknown59 )
+  if ( v15 || !(uint16_t)combatUnits_192864[v33].speed )
   {
     v16 = combatUnits_192864[i].unknown175;
 LABEL_28:
@@ -2051,8 +2051,8 @@ int sub_285C6(int a1)
   {
     v2 = i;
     v3 = &combatUnits_192864[v2];
-    if ( !combatUnits_192864[v2].unknown36
-      && !v3->unknown176
+    if ( !combatUnits_192864[v2].status
+      && !v3->captured
       && v3->owner == v5
       && IsCombatUnitPresent_3E563(i)
       && combatUnits_192864[v2].size < v6 )
@@ -2084,7 +2084,7 @@ int sub_2864A( int a1)
   for ( i = (int16_t)GetCombatColonyDefenseFlags_3A142(v9, 0) <= 0; i < numCombatUnits_1998C0; ++i )
   {
     v8 = &combatUnits_192864[i];
-    if ( !v8->unknown36 && !v8->unknown176 && (uint16_t)v8->owner != (uint16_t)a1 )
+    if ( !v8->status && !v8->captured && (uint16_t)v8->owner != (uint16_t)a1 )
     {
       ++v6;
       if ( IsCombatUnitPresent_3E563(i) )

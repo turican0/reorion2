@@ -489,7 +489,7 @@ int sub_A8197(int a1, int a2, int a3, int a4, int a16, int a17, int a18, int a19
         *(_DWORD *)((char *)&a12 + 6) = v26;
         HIWORD(v29) = HIWORD(((int)(intptr_t)combatUnits_192864));
         v30 = ((int)(intptr_t)combatUnits_192864) + 313 * v112;
-        LOWORD(v29) = combatUnits_192864[v112].unknown196;
+        LOWORD(v29) = combatUnits_192864[v112].pictureIndex;
         LOWORD(v30) = combatUnits_192864[v112].owner;
         *(_DWORD *)((char *)&a9 + 6) = v29;
         *(_DWORD *)((char *)&a10 + 2) = v30;
@@ -3273,9 +3273,9 @@ void sub_AC136(int a1, int a2, int a3)
     v_dx += (int16_t)((Random_1247A0((int16_t)(weaponTypes_17F803[34].unknown22 - weaponTypes_17F803[34].unknown20 + 1)) + weaponTypes_17F803[34].unknown20 - 1)
                     * (combatUnits_192864[v_si].size + 1));
   v_dx = (int16_t)(v_dx * word_199224[combatUnits_192864[v24].owner] / 100);   /* AC3A0 */
-  if ( combatUnits_192864[v_si].unknown192 + v_dx > combatUnits_192864[v_si].unknown170 )
-    v_dx = combatUnits_192864[v_si].unknown170 - combatUnits_192864[v_si].unknown192;
-  combatUnits_192864[v_si].unknown192 += v_dx;   /* AC40E */
+  if ( combatUnits_192864[v_si].structureDamage + v_dx > combatUnits_192864[v_si].unknown170 )
+    v_dx = combatUnits_192864[v_si].unknown170 - combatUnits_192864[v_si].structureDamage;
+  combatUnits_192864[v_si].structureDamage += v_dx;   /* AC40E */
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
     sub_A93AA(
@@ -4063,7 +4063,7 @@ void sub_AD3CA( int a1, int a2)
   if ( g_orion150 )   /* 1.50 0AD561: sub_1E0DA9 - sub_1F9EC7(ship) with byte 2400A7 instead of the store */
     Hook150_1E0DA9(((int)(intptr_t)combatUnits_192864) + 313 * a2);
   else
-    combatUnits_192864[a2].unknown59 = v13;
+    combatUnits_192864[a2].speed = v13;
   RedrawCombatScreen_2C601(313 * a2, v13);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xABFED je epilog funkce */
 }
@@ -4449,7 +4449,7 @@ void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
   }
   else
   {
-    combatUnits_192864[a1].unknown36 = 5;
+    combatUnits_192864[a1].status = 5;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAEBED je epilog funkce */
 }
@@ -4677,10 +4677,10 @@ LABEL_27:
   while ( v15 < numCombatUnits_1998C0 )
   {
     v16 = v15;
-    if ( !combatUnits_192864[v16].unknown36
+    if ( !combatUnits_192864[v16].status
       && !IsCombatUnitPresent_3E563(v15)
       && v15 != (_WORD)v89
-      && combatUnits_192864[v16].unknown36 != 5
+      && combatUnits_192864[v16].status != 5
       && !(g_orion150 && combatUnits_192864[v16].unknown64 == 4) )   /* 1.50 0AE012: sub_1E12E1 */
     {
       GetCombatUnitScreenPos_34543(v15, &v110, &v104);
@@ -4732,7 +4732,7 @@ LABEL_27:
       SetPageOff_124D41();
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
-      if ( !v115 && combatUnits_192864[(int16_t)v89].unknown36 != 5 )
+      if ( !v115 && combatUnits_192864[(int16_t)v89].status != 5 )
       {
         if ( (uint16_t)v86 > 1u )
         {
@@ -4825,7 +4825,7 @@ LABEL_90:
       if ( v115 )
       {
         v24 = 313 * (int16_t)v89;
-        if ( combatUnits_192864[(int16_t)v89].unknown36 != 5 )
+        if ( combatUnits_192864[(int16_t)v89].status != 5 )
         {
           if ( (uint16_t)v86 > 2u )
           {
@@ -5023,7 +5023,7 @@ LABEL_153:
       v39 = v112;
       if ( g_orion150 && *Hook150_Eseg(0x23F0DF) )   /* 1.50 0AEA8F: sub_1E2525 */
         v39 = (int16_t)v101[0];
-      v75->unknown192 += (int16_t)v39;
+      v75->structureDamage += (int16_t)v39;
       v106 = 0;
       v101[0] = v39;
     }
@@ -5048,7 +5048,7 @@ LABEL_153:
   {
     v81 = *((int16_t *)&v90[113] + mm);
     v39 = ((int)(intptr_t)combatUnits_192864);
-    if ( !combatUnits_192864[v81].unknown36 )
+    if ( !combatUnits_192864[v81].status )
     {
       v82 = sub_3897A(v81);
       if ( v82 )
@@ -5181,7 +5181,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
   GetCombatUnitSize_49ED1(a1, &v66, &v67);
   v56 = a1;
   v7 = 313 * v56 + ((int)(intptr_t)combatUnits_192864);
-  if ( combatUnits_192864[v56].unknown312 > 9u )
+  if ( combatUnits_192864[v56].originalOwner > 9u )
   {
     LOWORD(v7) = combatUnits_192864[v56].direction;
     HIDWORD(v67) = v7;
@@ -5195,7 +5195,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
     v26 = &combatUnits_192864[v56];
     v26->unknown67 = 0;
     LODWORD(v61) = v25;
-    v26->unknown36 = 5;
+    v26->status = 5;
     v27 = SetPageBack_124D7A();
     DrawCombatScreen_2C6BA(v27);
     if ( word_19987E == 1 || word_1998CE )
@@ -5220,7 +5220,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
       SetWindow_128AB6(0, 0, 639, 350);
       EnableClipping_12B634();
       v30 = &combatUnits_192864[a1];
-      switch ( v30->unknown312 )
+      switch ( v30->originalOwner )
       {
         case 0xA:
           if ( v30->size == 2 )
@@ -5331,7 +5331,7 @@ LABEL_87:
           break;
       }
       if ( combatUnits_192864[a1].owner == combatDefender_19988E )
-        sub_137D86(((int)(intptr_t)dword_19283C), (int)v55, 32, 32);
+        sub_137D86(((int)(intptr_t)dword_19283C), v55, 32, 32);
       v14 = (int16_t)LODWORD(v61);
       FlicDraw_12A478(SWORD4(v61),(int)LODWORD(v61), dword_19283C);
       DisableClipping_12B65C();
@@ -5415,13 +5415,13 @@ LABEL_20:
               }
               MarkTime_12C2A0();
               if ( (int16_t)v65 >= (int16_t)v64 / 2 )
-                combatUnits_192864[a1].unknown36 = 5;
+                combatUnits_192864[a1].status = 5;
               v16 = SetPageOff_124D41();
               CombatAnimationTick_2F4EE();
               SetWindow_128AB6(0, 0, 639, 350);
               EnableClipping_12B634();
               v17 = 313 * a1;
-              if ( !combatUnits_192864[a1].unknown36 )
+              if ( !combatUnits_192864[a1].status )
               {
                 LOWORD(v17) = 20 * combatViewX_1998F0;
                 DrawCombatUnit_30062(a1, (int16_t)(v63 - 20 * combatViewX_1998F0), (int16_t)(HIDWORD(v61) - 20 * combatViewY_1998F2), 0);   /* AEEA0: edx = var_1C - 20 * combatViewX_1998F0, ebx = var_24 - 20 * combatViewY_1998F2 */
@@ -5469,12 +5469,12 @@ LABEL_36:
     {
       if ( (int16_t)a3 <= 1 )
         goto LABEL_AEF81;
-      combatUnits_192864[v56].unknown36 = 5;
+      combatUnits_192864[v56].status = 5;
     }
     v21 = sub_38656(v57);
     sub_ADE18(v57, (int16_t)v63, SWORD6(v61), a3, v21);
 LABEL_AEF81:
-    combatUnits_192864[v56].unknown36 = 5;
+    combatUnits_192864[v56].status = 5;
   }
 }
 
@@ -5559,7 +5559,7 @@ LABEL_19:
     }
     else
     {
-      if ( !combatUnits_192864[(int16_t)combatMissiles_192B14[a1].unknown6].unknown36 )
+      if ( !combatUnits_192864[(int16_t)combatMissiles_192B14[a1].unknown6].status )
         goto LABEL_29;
       v13 = a1;
     }
