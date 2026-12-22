@@ -5173,8 +5173,7 @@ extern int16_t sub_CFAE5();   /* wave 182 */
 int sub_CFCB6(int a1, int a2, int a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void BuildCanBuildTable_CFEAB(char *a1, int a2);
 void BuildCanBuildTable_CFEAB(type_colony *a1, int a2);
-// plna signatura: int sub_CFEDC(int a1);
-extern int sub_CFEDC();
+int sub_CFEDC(type_colony *colony);
 // plna signatura: char sub_CFF02(char *a1);
 char sub_CFF02(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D0036(char *a1, int a2);
@@ -5183,16 +5182,13 @@ int sub_D0036(char *a1, int a2);   /* vlna 105: skutecny prototyp (ukazatelove a
 void sub_D0B08(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D0C7F(uint8_t *a1, uint8_t *a2);
 int sub_D0C7F(uint8_t *a1, uint8_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_D0CF2(int a1, int a2, _DWORD *a3, int a4);
-int sub_D0CF2(int a1, int a2, _DWORD *a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D0CF2(uint8_t *waiting, int pos, int *count, int item);
 // plna signatura: void sub_D0D2F(int16_t *a1);
 void sub_D0D2F(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D1006( int a1);
 extern int sub_D1006();
-// plna signatura: int sub_D108B( int a1, int a2, int a3);
-extern int sub_D108B();
-// plna signatura: void sub_D10EE( int a1, int16_t *a2);
-void sub_D10EE( int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_D108B(int playerId, type_ship_design *from, type_ship_design *to);
+void sub_D10EE(int playerId);
 // plna signatura: void sub_D2754(int a1);
 void sub_D2754(type_colony *a1);
 // plna signatura: void sub_D2783(char *a1, int a2);

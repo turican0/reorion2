@@ -987,11 +987,11 @@ void InitNewGame_12479(int a1, int a2, int a3, int a4, int a5, int a6)
 
 //----- (001E0571) --------------------------------------------------------
 /* replaces sub_D108B */
-int sub_D108B(int a1, int a2, int a3)
+int sub_D108B(int playerId, type_ship_design *from, type_ship_design *to)
 {
   if ( !g_orion150 )
-    return sub_D108B_131(a1, a2, a3);
-  return sub_1E0571(a1, a2, a3);
+    return sub_D108B_131(playerId, from, to);
+  return sub_1E0571(playerId, (int)(intptr_t)from, (int)(intptr_t)to);
 }
 
 //----- (001E9BB7) --------------------------------------------------------

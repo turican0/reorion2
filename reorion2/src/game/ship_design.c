@@ -5353,12 +5353,12 @@ int sub_6B91A()
 //----- (0006B949) --------------------------------------------------------
 int16_t sub_6B949()
 {
-  _BYTE v1[100]; // [esp+0h] [ebp-64h] BYREF
+  type_ship_design design;
 
   if ( !byte_199EF1 )
     return dword_19B998;
-  sub_6A6A1((type_ship_design *)(uintptr_t)((int)v1));
-  return sub_D108B(currentPlayer_19999C, 99 * word_199838 + (uint8_t *)&players_197F98[currentPlayer_19999C] + 806, (int)v1);
+  sub_6A6A1(&design);
+  return sub_D108B(currentPlayer_19999C, &players_197F98[currentPlayer_19999C].blueprints[word_199838], &design);
 }
 
 

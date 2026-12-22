@@ -475,9 +475,10 @@ void BuildCanBuildTable_CFEAB(type_colony *a1, int a2)
 
 
 //----- (000CFEDC) --------------------------------------------------------
-int sub_CFEDC(int a1)
+/* spare industry of a colony */
+int sub_CFEDC(type_colony *colony)
 {
-  return *(int16_t *)(a1 + 233) + ((int)*(uint8_t *)(a1 + 10) >> 3) - *(uint8_t *)(a1 + 240);
+  return (int16_t)colony->netIndustry + colony->population / 8 - colony->industryConsumption;
 }
 
 
@@ -1083,14 +1084,12 @@ int sub_D0C7F(uint8_t *a1, uint8_t *a2)
 
 
 //----- (000D0CF2) --------------------------------------------------------
-int sub_D0CF2(int a1, int a2, _DWORD *a3, int a4)
+/* orders `item` at the colony waiting[pos] and takes the colony out of the list */
+void sub_D0CF2(uint8_t *waiting, int pos, int *count, int item)
 {
-  uint8_t *v5; // eax
-
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = (uint8_t *)(a2 + a1);
-  colonies_192B18[*v5].buildQueue[0] = a4;
-  return memmove(v5, a1 + a2 + 1, --*a3 - a2);
+  colonies_192B18[waiting[pos]].buildQueue[0] = item;
+  --*count;
+  memmove(&waiting[pos], &waiting[pos + 1], *count - pos);
 }
 
 

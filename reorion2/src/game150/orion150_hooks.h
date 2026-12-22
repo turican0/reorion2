@@ -98,7 +98,7 @@ int sub_3CD21_131(unsigned int a1, int a2, int a3);
 void sub_A432F_131(int a1, int a2, int a3, uint16_t *a4, uint16_t *a5, uint16_t *a6, uint16_t *a7, int a8);
 int RaceSelectScreen_5C510_131(int base, int16_t *a1);
 void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6);
-int sub_D108B_131(int a1, int a2, int a3);
+int sub_D108B_131(int playerId, type_ship_design *from, type_ship_design *to);
 int16_t sub_92E72_131(void);
 int sub_5AEF4_131(void);
 void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3);
