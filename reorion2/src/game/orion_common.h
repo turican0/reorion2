@@ -1172,8 +1172,7 @@ extern void sub_42DE8();
 extern int sub_42E66();
 // plna signatura: int sub_42E9C(int16_t *a1, int16_t *a2);
 int sub_42E9C(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void TacticalCombatLoop_42F7F(int a1, int a2, int a3);
-extern void TacticalCombatLoop_42F7F();
+void TacticalCombatLoop_42F7F(int side, int secondPhase, int input);
 // plna signatura: void sub_44EA4( int a1);
 extern void sub_44EA4();
 int GetCombatUnitSpeed_4528F(int16_t a1);   /* wave 184: returns the value for +59 */
