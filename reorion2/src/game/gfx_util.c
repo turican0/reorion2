@@ -1162,7 +1162,7 @@ void sub_8F99A(char *a1, char *a2)
   char v10[20]; // [esp+0h] [ebp-40h] BYREF
   char v11[20]; // [esp+14h] [ebp-2Ch] BYREF
   char v12[8]; // [esp+28h] [ebp-18h] BYREF
-  char v13; // [esp+30h] [ebp-10h] BYREF
+  char v13[8]; // number, two digits
   char *v16; // [esp+38h] [ebp-8h]
   int v17; // [esp+3Ch] [ebp-4h]
 
@@ -1174,11 +1174,13 @@ void sub_8F99A(char *a1, char *a2)
   {
     v9 = v10;
     strcpy(v10, v16);
-    itoa((int16_t)v17, &v13, 10, a1);
+    itoa((int16_t)v17, v13, 10, a1);
     if ( (int16_t)v17 < 10 )
     {
-      v3 = v13;
-      v13 = 48;
+      v3 = v13[0];
+      v13[2] = 0;
+      v13[0] = 48;
+      v13[1] = v3;
     }
     /* vlna 73: puvodne `v9 = v10; v4 = (char *)&v9 + 3;` -
        v asm lezi v9 tesne pred bufferem v10, takze &v9+4 je
@@ -1187,7 +1189,7 @@ void sub_8F99A(char *a1, char *a2)
     v4 = (char *)v10;
     while ( *v4 )
       ++v4;
-    strcpy(v4, &v13);
+    strcpy(v4, v13);
     /* vlna 73: puvodne `v9 = v10; v5 = (char *)&v9 + 3;` -
        v asm lezi v9 tesne pred bufferem v10, takze &v9+4 je
        v10[0] a smycka hleda konec retezce (strcat). Na x64 ma ukazatel
@@ -1208,18 +1210,20 @@ void sub_8F99A(char *a1, char *a2)
 LABEL_11:
   HIBYTE(v9) = HIBYTE(a1);
   strcpy(a1, v16);
-  itoa((int16_t)v17, &v13, 10, a1);
+  itoa((int16_t)v17, v13, 10, a1);
   if ( (int16_t)v17 < 10 )
   {
-    v6 = v13;
-    v13 = 48;
+    v6 = v13[0];
+    v13[2] = 0;
+    v13[0] = 48;
+    v13[1] = v6;
   }
   v9 = a1;
   v7 = a1 - 1;
   do
     ++v7;
   while ( *v7 );
-  strcpy(v7, &v13);
+  strcpy(v7, v13);
   v8 = v9 - 1;
   do
     ++v8;
@@ -1655,6 +1659,8 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
   char v15; // bl
   _BYTE v17[8]; // [esp+0h] [ebp-28h] BYREF
   _BYTE v18[8]; // [esp+8h] [ebp-20h] BYREF
+  _BYTE *v19; // [esp+10h] [ebp-18h]
+  _BYTE *v20; // [esp+14h] [ebp-14h]
   _BYTE *v21; // [esp+18h] [ebp-10h]
   int16_t v22; // [esp+1Ch] [ebp-Ch]
   int16_t v23; // [esp+20h] [ebp-8h]
@@ -1681,6 +1687,7 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
     v17[v9] = a3;
   }
   while ( v8 < 8 );
+  v19 = v17;
   v10 = 0;
   do
   {
@@ -1691,6 +1698,7 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
   }
   while ( v10 < 8 );
   Print_1212B3(v23, v24, a4);
+  v20 = v18;
   v13 = 0;
   do
   {

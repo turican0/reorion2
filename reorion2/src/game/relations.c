@@ -870,6 +870,7 @@ int sub_4F93B( int16_t a1, int a2, int a3, int16_t a4, int a5, int a6, int a7)
   int16_t v20; // edx
   int16_t v21; // ax
   int v22[25]; // [esp+0h] [ebp-3CEh] BYREF
+  hr_int128_t v23; // [esp+64h] [ebp-36Ah]
   char v24[212]; // [esp+350h] [ebp-7Eh] BYREF
   unsigned int v25; // [esp+424h] [ebp+56h]
   unsigned int v26; // [esp+428h] [ebp+5Ah]
@@ -1285,11 +1286,13 @@ void sub_501CA( int16_t a1, int16_t a2)
         goto LABEL_50;
       v15 = &players_197F98[a1];
       v29 = 100 * *(int16_t *)((uint8_t*)v15 + 1512);
+      v30 = a2;
       v28 = v29 / (*(int16_t *)(3753 * a2 + (uint8_t*)players_197F98 + 1512) + 1) + 1;
       v46 = 2 * word_180CCC[v15->personality];
       v16 = 50 * (uint8_t)difficulty_199CB0 + v28 - v46;
       if ( v15->foreignPolicies[a2] == 1 )
         v16 -= 25;
+      v28 = 3753 * a1;
       if ( players_197F98[a1].foreignPolicies[a2] == 2 )
         v16 -= 50;
       if ( v16 <= (int)Random_1247A0(0x12Cu) )
@@ -1305,6 +1308,7 @@ LABEL_50:
           goto LABEL_77;
         v17 = &players_197F98[a1];
         v29 = 100 * v17->totalMaintenance;
+        v28 = a2;
         v30 = players_197F98[a2].totalMaintenance + 1;
         v29 = v29 / v30 + 1;
         v18 = v29 + 50 * (uint8_t)difficulty_199CB0 - 2 * word_180CCC[v17->personality];
@@ -1354,6 +1358,7 @@ LABEL_77:
             if ( v45 > 0 )
             {
               v47 = v27[Random_1247A0(v45)];
+              v30 = a1;
               v28 = players_197F98[i].fleetLosses[a1];
               v23 = players_197F98[a1].fleetLosses[i] / (int)(v28 + 1);
               if ( (int16_t)v23 > 6 )
@@ -3514,6 +3519,7 @@ LABEL_67:
             goto LABEL_67;
           v36 = i;
           v40 = 3753 * i;
+          v38 = (uint8_t*)players_197F98 + v40;
           v32 = (uint8_t*)players_197F98 + v40;
           v33 = v37 + (uint8_t*)players_197F98;
           *(_BYTE *)(v32 + 1995) = v45;

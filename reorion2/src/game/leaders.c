@@ -2201,6 +2201,8 @@ void LeadersScreen_94C1D(int16_t a1, int a2, int16_t *a3, int a4)
   void *v31; // eax
   int16_t v32; // dx
   int v33[25]; // [esp+0h] [ebp-20Ch] BYREF
+  int64_t v34; // [esp+64h] [ebp-1A8h]
+  int v35; // [esp+6Ch] [ebp-1A0h]
   int16_t v36[100]; // [esp+C8h] [ebp-144h] BYREF
   _BYTE v37[8]; // [esp+190h] [ebp-7Ch] BYREF
   _BYTE v38[8]; // [esp+198h] [ebp-74h] BYREF
@@ -3244,6 +3246,7 @@ int16_t sub_9636D( int16_t a1, int16_t a2, int16_t a3)
   int v11; // eax
   char v12[256]; // [esp+0h] [ebp-222h] BYREF
   _BYTE v13[255]; // [esp+100h] [ebp-122h] BYREF
+  char v14; // [esp+1FFh] [ebp-23h] BYREF
   _BYTE v15[80]; // [esp+200h] [ebp-22h] BYREF
   int16_t v16[40]; // [esp+250h] [ebp+2Eh] BYREF
   int16_t v17; // [esp+2A0h] [ebp+7Eh]

@@ -543,6 +543,7 @@ void sub_25DF1()
             v11 = sub_500CF(i, m);   /* wave 184: the result was dropped */
             if ( v11 >= 100 && !v54[m] )
             {
+              v66 = numPlayers_199998;
               if ( stardate_192FD8 % numPlayers_199998 == m )
               {
                 v12 = -players_197F98[v61].playerRelations[m];
@@ -642,6 +643,7 @@ void sub_25DF1()
           v65 = i;
           if ( *(_BYTE *)(v33 + 1429) == 1 && !v54[nn] )
           {
+            v66 = numPlayers_199998;
             v34 = stardate_192FD8 % numPlayers_199998;
             if ( v34 == nn && *(char *)(v33 + 1839) < 1 )
             {
@@ -736,6 +738,7 @@ void sub_25DF1()
         {
           if ( *(char *)(v50 + 1575) >= 4 )
             ++v47;
+          v66 = 3753 * i;
           if ( players_197F98[i].unknown1991 != -1 )
             ++v47;
           if ( v54[i5] == 1 )

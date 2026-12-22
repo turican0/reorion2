@@ -605,6 +605,7 @@ void sub_7B631_131()
   char v27; // [esp+2F8h] [ebp-4h]
 
   v18 = 0;
+  v26 = 1;
   v23 = 0;
   memset(v16, -1, sizeof(v16));
   while ( v23 < numColonies_199996 )

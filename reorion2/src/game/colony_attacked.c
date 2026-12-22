@@ -322,6 +322,7 @@ int sub_B4EF6( int16_t a1,
   int v23; // [esp-8h] [ebp-58h]
   _WORD v25[10]; // [esp+10h] [ebp-40h] - 10 words (B4F08: movsd x5 from byte_B4D47)
   int v28; // [esp+24h] [ebp-2Ch]
+  int v29; // [esp+28h] [ebp-28h]
   int v30; // [esp+2Ch] [ebp-24h]
   int v31; // [esp+30h] [ebp-20h]
   int16_t v32; // [esp+34h] [ebp-1Ch]
@@ -392,6 +393,7 @@ int sub_B4EF6( int16_t a1,
             {
               v14 = v30 + (uint8_t*)&colonies_192B18[v31];
               v28 = *(_DWORD *)(v14 + 12) << 23 >> 30;
+              v29 = k;
               if ( v28 == k
                 && (*(_BYTE *)(v14 + 13) & 2) != 0
                 && *(_DWORD *)(v14 + 12) << 21 >> 31 == j )
@@ -2580,19 +2582,14 @@ void sub_B8575(type_ground_soldier *a1)
 //----- (000B861F) --------------------------------------------------------
 void sub_B861F(type_ground_soldier *a1)
 {
-  _DWORD v2[5]; // [esp+0h] [ebp-18h]
+  static const int16_t moves[11] = { 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0 };   // B6CC4
 
   sub_B81F7(a1->side, a1->state, a1->type);
-  v2[0] = 1;
-  v2[1] = dword_B6CC4[1];
-  v2[2] = dword_B6CC4[2];
-  v2[3] = 1;
-  v2[4] = dword_B6CD0[1];
   if ( a1->state == 4
     && !a1->type
     && players_197F98[dword_19F37C->owner].techs[24] != 3
     && a1->frame % 3 == 2
-    || a1->state == 4 && *((_WORD *)v2 + a1->frame) == 1 )
+    || a1->state == 4 && moves[a1->frame] == 1 )
   {
     a1->y += a1->stepY;
   }
@@ -2806,11 +2803,13 @@ int sub_B896D(int16_t a1, int a2, type_ground_army *a3)
       else
       {
         v27 = a3->owner;
+        v26 = i;
         v22 = GetTroopTypeName_BB695(v27, i);
         v18 = a3->troops[i];
         v16 = (char *)GetEString_CDF5C(14);
         sprintf(v25, v16, v18, (char *)(intptr_t)v22);
       }
+      v27 = (int16_t)(185 - 9 * (v33 + 1));
       v13 = (v4 + 1) * (261 / (v32 + 1));
       v26 = v13 + v24;
       v14 = 185 - 9 * ++v33;

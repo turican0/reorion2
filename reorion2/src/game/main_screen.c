@@ -1389,6 +1389,7 @@ void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a
   int v27; // eax
   int16_t v28; // [esp+0h] [ebp-4Ch]
   _BYTE v30[8]; // [esp+8h] [ebp-44h] BYREF
+  int v31; // [esp+10h] [ebp-3Ch]
   int v32; // [esp+14h] [ebp-38h]
   int16_t v33; // [esp+18h] [ebp-34h] BYREF
   int v34; // [esp+1Ch] [ebp-30h]
@@ -1463,11 +1464,13 @@ void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a
   {
     if ( (int16_t)v8 >= (int16_t)a2 )
     {
+      v31 = (int16_t)v7;
       if ( (int16_t)v7 + v46 <= 527 )
         LOWORD(v7) = v7 + v46;
       LOWORD(v7) = v7 - v45;
       goto LABEL_30;
     }
+    v31 = (int16_t)v7;
     if ( (int16_t)v7 + v46 <= 527 )
       LOWORD(v7) = v7 + v46;
     if ( (int16_t)v8 + v47 <= 459 )
@@ -1671,7 +1674,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
   int v11; // [esp-8h] [ebp-60h]
   int v12; // [esp-4h] [ebp-5Ch]
   _BYTE v13[80]; // [esp+0h] [ebp-58h] BYREF
-  int v14; // [esp+50h] [ebp-8h]
+  static const uint8_t dateColors[8] = { 0, 10, 12, 14, 16, 18, 20, 22 };   // 81C78
   _DWORD savedregs[6]; // [esp+58h] [ebp+0h] BYREF
 
   if ( word_199964 <= -1 || word_199964 >= 5 )
@@ -1696,20 +1699,10 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       v12 = stardate_192FD8 % 10;
       v11 = stardate_192FD8 / 10;
-      // PORT (vlna 86): asm kopiruje `movsd movsd` OSM BAJTU z `dword_81C78`
-      // do lokalky `var_8` (= v14/v15) - je to BAREVNA RAMPA textu - a pak
-      // vola `SetFontStyle_120BB5(eax=1, edx=&var_8)`. `dword_81C78` je ale adresa
-      // v KODOVEM segmentu, ne symbol, ktery by port mel; IDA z prvniho
-      // dwordu udelala konstantu (0x0E0C0A00) a druhy nechala jako cteni
-      // z navesti. Navic ztratila druhy argument volani a napsala tam
-      // `SHIDWORD(v3)` (horni pulku navratove hodnoty sprintf), takze
-      // `SetFontStyle_120BB5` dostavala NULL a padala (zmereno: cteni z 0x0).
-      // Bajty z Orion2.exe.lst: dd 0E0C0A00h, 16141210h.
-      v14 = 0x0E0C0A00;
       a1 = savedregs;
       v2 = GetHString_7A990(0xDAu);
       v3 = sprintf(v13, v2, v11, v12);
-      SetFontStyle_120BB5(1, (int)(intptr_t)&v14);
+      SetFontStyle_120BB5(1, dateColors);
       v1 = 0;
       PrintRight_1210B7(639, 0, v13);
     }
@@ -2911,6 +2904,9 @@ void MainScreen_86188(char *a1)
   int v62; // eax
   type_star *v64; // [esp-4h] [ebp-64Eh]
   int16_t v65[500]; // [esp+0h] [ebp-64Ah] BYREF - wave 183: 1000 B ship list (BuildPlayerShipList_7802A(..., 500) memsets it), was int[23]
+  int64_t v66; // [esp+5Ch] [ebp-5EEh]
+  int64_t v67; // [esp+64h] [ebp-5E6h]
+  int v68; // [esp+6Ch] [ebp-5DEh]
   char v69[200]; // [esp+3E8h] [ebp-262h] BYREF
   char v70[200]; // [esp+4B0h] [ebp-19Ah] BYREF
   char v71[200]; // [esp+578h] [ebp-D2h] BYREF
@@ -4471,6 +4467,7 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
   v4 = IsPlayerOmniscient_79E06(currentPlayer_19999C);
   v5 = 0;
   v24 = 0;
+  v17 = a1;
   v6 = (int)v14;
   sub_799F7(a1, (int)v14, &v25, !v4);
   if ( v25 > 1 )

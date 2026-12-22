@@ -635,6 +635,7 @@ int sub_FF212()
   type_player *v18; // [esp+2ECh] [ebp-24h]
   int v19; // [esp+2F0h] [ebp-20h]
   int v20; // [esp+2F4h] [ebp-1Ch]
+  int v21; // [esp+2F8h] [ebp-18h]
   int v22; // [esp+2FCh] [ebp-14h]
   unsigned int v23; // [esp+300h] [ebp-10h]
   unsigned int v24; // [esp+304h] [ebp-Ch]
@@ -695,6 +696,7 @@ int sub_FF212()
             if ( !v6->isOutpost )
             {
               v19 = v6->owner;
+              v21 = 3753;
               if ( (int)(v18 - players_197F98) == v19 && !sub_FF015(*(_DWORD *)(v1 + 66), (int)(intptr_t)v6) )
                 ++v10[v3];
             }
@@ -2463,11 +2465,11 @@ char sub_10119C(int a1, int a2, char a3)
   int16_t v9; // cx
   int16_t v10; // eax
   char v11; // al
-  char v13; // [esp+0h] [ebp-38h] BYREF
-  int16_t v16; // [esp+4h] [ebp-34h]
+  type_net_event ev = {0};
   int v18; // [esp+14h] [ebp-24h]
   signed int v19; // [esp+18h] [ebp-20h]
   int v20; // [esp+1Ch] [ebp-1Ch]
+  int v21; // [esp+20h] [ebp-18h]
   unsigned int v22; // [esp+24h] [ebp-14h]
   int16_t v23; // [esp+28h] [ebp-10h]
   int16_t v24; // [esp+2Ch] [ebp-Ch] BYREF
@@ -2519,19 +2521,24 @@ char sub_10119C(int a1, int a2, char a3)
       sub_100BC5(v4, v20, &v24, v5);
     v8 = v24;
     v9 = (v24 != v4) + 1;
+    v21 = (int16_t)v20;
     v23 = -Random_1247A0(0xFu);
     v10 = v23 - Random_1247A0(5u);
     AddRelationEvent_4E3B5(v10, v8, v20, v9, 0, v5);
-    v13 = 1;
-    HIBYTE(v16) = v20;
+    ev.type = 1;
     v11 = v24;
+    ev.player = v4;
     if ( v24 == v4 )
       v11 = -1;
-    LOBYTE(v16) = v11;
-    sub_FD846((int)&v13);
-    v13 = 2;
-    v16 = v24;
-    LOBYTE(v6) = sub_FD846((int)&v13);
+    ev.building = 0;
+    LOBYTE(ev.other) = v11;
+    HIBYTE(ev.other) = v20;
+    ev.value = v5;
+    sub_FD846((int)&ev);
+    ev.type = 2;
+    ev.player = v20;
+    ev.other = v24;
+    LOBYTE(v6) = sub_FD846((int)&ev);
   }
   return v6;
 }
@@ -2546,12 +2553,14 @@ int sub_10130A( int a1, int a2, int a3)
   signed int v8; // eax
   int result; // eax
   char v10; // al
+  int v11; // edi
   int16_t v12; // [esp-8h] [ebp-44h]
-  char v15; // [esp+8h] [ebp-34h] BYREF
-  int16_t v18; // [esp+Ch] [ebp-30h]
+  type_net_event ev = {0};
+  signed int v21; // [esp+1Ch] [ebp-20h]
   unsigned int v22; // [esp+20h] [ebp-1Ch]
   int v23; // [esp+24h] [ebp-18h]
   int v24; // [esp+28h] [ebp-14h]
+  int v25; // [esp+2Ch] [ebp-10h]
   int v26; // [esp+30h] [ebp-Ch]
   int16_t v27; // [esp+34h] [ebp-8h]
   int16_t v28; // [esp+38h] [ebp-4h]
@@ -2578,6 +2587,7 @@ int sub_10130A( int a1, int a2, int a3)
           {
             v8 = buildingTypes_17EB3D[v6].cost;
             v22 += v8;
+            v21 = v8;
             if ( (int)Random_1247A0(v22) <= v8 )
             {
               v4 = v24;
@@ -2597,20 +2607,27 @@ int sub_10130A( int a1, int a2, int a3)
   {
     RemoveColonyBuilding_145EA(v4, v23, v4);
     v12 = colonies_192B18[v4].planet;
+    v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);
     AddRelationEvent_4E3B5(v28 - v27, a3, a2, (a3 != a1) + 3, v12, v23);
-    v15 = 1;
-    HIBYTE(v18) = a2;
+    ev.player = a1;
+    ev.type = 1;
+    HIBYTE(ev.other) = a2;
     if ( a3 == a1 )
       v10 = -1;
     else
       v10 = a3;
-    LOBYTE(v18) = v10;
-    sub_FD846((int)&v15);
-    v15 = 2;
-    v18 = a3;
-    return sub_FD846((int)&v15);
+    v11 = 361 * v4;
+    LOBYTE(ev.other) = v10;
+    ev.building = 1;
+    LOBYTE(ev.value) = *(v11 + (uint8_t*)colonies_192B18 + 2);   /* +6, the building in +7 */
+    HIBYTE(ev.value) = v23;
+    sub_FD846((int)&ev);
+    ev.type = 2;
+    ev.player = a2;
+    ev.other = a3;
+    return sub_FD846((int)&ev);
   }
   return result;
 }

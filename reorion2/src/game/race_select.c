@@ -1450,6 +1450,7 @@ void sub_5AAD4()
   while ( v1 < 36 )
   {
     v2 = v1;
+    v30 = 4;
     if ( !(v1 % 4) )
     {
       ++v1;
@@ -1480,6 +1481,8 @@ void sub_5AAD4()
   do
   {
     v7 = *((_WORD *)&v23 + v38);
+    v30 = (int16_t)(v36 + v7 + 9);
+    v29 = (int16_t)(v36 + v7);
     v8 = v36 + v7 + 9;
     v9 = v36 + v7;
     v10 = v28[v0] - 50;
@@ -1773,8 +1776,7 @@ int sub_5B14A(int a1, int16_t a2)
   int16_t v18; // si
   int16_t v19; // di
   int16_t v20; // ax
-  int v23; // [esp+8h] [ebp-4Ch]
-  int16_t v24; // [esp+Ch] [ebp-48h]
+  static const int16_t rowY[5] = { 72, 147, 222, 297, 372 };
   int16_t v27; // [esp+14h] [ebp-40h]
   _WORD v28[3]; // [esp+16h] [ebp-3Eh]
   int v29; // [esp+1Ch] [ebp-38h]
@@ -1796,8 +1798,6 @@ int sub_5B14A(int a1, int16_t a2)
   v28[0] = 254;
   v28[1] = 442;
   v28[2] = 643;
-  v23 = 9633864;
-  v24 = 222;
   v32 = 22;
   v40 = 0;
   ClearFields_11C2F0();
@@ -1810,6 +1810,7 @@ int sub_5B14A(int a1, int16_t a2)
   while ( v3 < 36 )
   {
     v5 = v3;
+    v31 = 4;
     if ( !(v3 % 4) )
     {
       ++v3;
@@ -1842,8 +1843,8 @@ int sub_5B14A(int a1, int16_t a2)
           || (LOWORD(v11) = *(char *)(v11 + 1), v42 = v11, word_19B694[v10] > (int16_t)v11)))
         && v9 - v34 <= a2 )
       {
-        v12 = v38 + *((_WORD *)&v23 + v2);
-        v30 = (int16_t)(v38 + *((_WORD *)&v23 + v2) + 9);
+        v12 = v38 + rowY[v2];
+        v30 = (int16_t)(v38 + rowY[v2] + 9);
         word_19B714[v3] = AddHiddenField_11438B(
                                      v28[v40 - 1] - 20,
                                      v12,
@@ -1879,12 +1880,12 @@ int sub_5B14A(int a1, int16_t a2)
     word_19B714[v16] = -1000;
   }
   while ( v14 < 4 );
-  result = v23;
+  result = rowY[0];
   v36 = 0;
   ++v40;
   v18 = v15 + 1;
   v19 = 0;
-  v41 = v23;
+  v41 = rowY[0];
   while ( v18 < 64 )
   {
     v35 = 0;

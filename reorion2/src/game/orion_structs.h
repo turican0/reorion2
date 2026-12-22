@@ -1495,3 +1495,78 @@ typedef struct type_ground_soldier {
     int32_t moveSound;       // +21
 } type_ground_soldier;
 
+/* records built on the stack and passed by address */
+#pragma pack(push, 1)
+/* network message 1000: order of the tactical combat (sub_42B0F) */
+typedef struct type_net_combat_order {
+    int16_t viewX;           // +0
+    int16_t viewY;           // +2
+    int32_t randomSeed;      // +4
+    int16_t order;           // +8  10001...
+    int16_t x;               // +10
+    int16_t y;               // +12
+    int16_t param;           // +14
+} type_net_combat_order;
+
+/* network message 4 (sub_FC470_131) */
+typedef struct type_net_slot {
+    int32_t slot;            // +0
+    uint8_t ready;           // +4
+} type_net_slot;
+
+/* network messages 10 and 34: two players after a treaty (sub_FA2C5, sub_F69FE) */
+typedef struct type_net_two_players {
+    int32_t player;          // +0
+    type_player first;       // +4
+    uint8_t surrenderTo[72]; // +3757  of all stars, for this player
+    int32_t other;           // +3829
+    type_player second;      // +3833
+} type_net_two_players;
+
+/* network message 0: the host announces the game (sub_FB7E5) */
+typedef struct type_net_host_info {
+    int32_t id;              // +0
+    int16_t kind;            // +4
+    int32_t playerIds[8];    // +6
+    uint8_t unknown38[8];    // +38  never written by the original
+    char version[50];        // +46
+} type_net_host_info;
+
+/* entry of the list byte_1AB14C: technology or building passed on (sub_FD846) */
+typedef struct type_net_event {
+    uint8_t type;            // +0   1 = given, 2 = received
+    int16_t player;          // +1
+    uint8_t building;        // +3   1 = building, 0 = technology
+    int16_t other;           // +4
+    int16_t value;           // +6
+    uint8_t unknown8[11];    // +8   never written by the original
+} type_net_event;
+
+/* header of a PCX file (sub_1101F0) */
+typedef struct type_pcx_header {
+    uint8_t manufacturer;    // +0   10
+    uint8_t version;         // +1
+    uint8_t encoding;        // +2
+    uint8_t bitsPerPixel;    // +3
+    int16_t xMin;            // +4
+    int16_t yMin;            // +6
+    int16_t xMax;            // +8
+    int16_t yMax;            // +10
+    int16_t hDpi;            // +12
+    int16_t vDpi;            // +14
+    uint8_t palette[48];     // +16
+    uint8_t reserved;        // +64
+    uint8_t planes;          // +65
+    int16_t bytesPerLine;    // +66
+    int16_t paletteType;     // +68
+    int16_t hScreenSize;     // +70
+    int16_t vScreenSize;     // +72
+    uint8_t filler[54];      // +74
+} type_pcx_header;
+#pragma pack(pop)
+typedef char type_net_combat_order_size_check[(sizeof(type_net_combat_order) == 16) ? 1 : -1];
+typedef char type_net_slot_size_check[(sizeof(type_net_slot) == 5) ? 1 : -1];
+typedef char type_net_two_players_size_check[(sizeof(type_net_two_players) == 0x1DA2) ? 1 : -1];
+typedef char type_net_host_info_size_check[(sizeof(type_net_host_info) == 0x60) ? 1 : -1];
+typedef char type_net_event_size_check[(sizeof(type_net_event) == 19) ? 1 : -1];
+typedef char type_pcx_header_size_check[(sizeof(type_pcx_header) == 128) ? 1 : -1];

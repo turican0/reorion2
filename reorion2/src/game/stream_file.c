@@ -346,6 +346,7 @@ int sub_139476()
   int j; // [esp+1Ch] [ebp-10h]
   int v5; // [esp+20h] [ebp-Ch]
   int v6; // [esp+24h] [ebp-8h]
+  int v7; // [esp+28h] [ebp-4h]
 
   v6 = (int)(intptr_t)dword_1C40EA;
   dword_184668 = 0;
@@ -382,6 +383,7 @@ int sub_139476()
       }
     }
   }
+  v7 = dword_184668;
   return dword_184668;
 }
 

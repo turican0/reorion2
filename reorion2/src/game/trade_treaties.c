@@ -740,9 +740,13 @@ int sub_10208A()
   for ( k = 0; k < numPlayers_199998; ++k )
   {
     v8 = k;
+    v22 = v23;
     v20[k + 700] /= (unsigned int)v23;
+    v22 = v1;
     v20[k + 350] /= (unsigned int)v1;
+    v22 = (uint16_t)v25;
     v19[k] /= (unsigned int)(uint16_t)v25;
+    v22 = v2;
     v9 = v20[k] / (unsigned int)v2;
     v20[v8] = v9;
   }
@@ -756,15 +760,19 @@ int sub_10208A()
         v11 = 3753 * m + (uint8_t*)players_197F98 + v24;
         v22 = v11[2971];
         v12 = v22 * (uint16_t)word_17D638;
+        v22 = v23;
         v11[2971] = v12 / v23;
         v22 = v11[3321];
         v13 = v22 * (uint16_t)word_17D63A;
+        v22 = v1;
         v11[3321] = v13 / v1;
         v22 = v11[2621];
         v14 = v22 * (uint16_t)word_17D63E;
+        v22 = (uint16_t)v25;
         v11[2621] = v14 / (uint16_t)v25;
         v22 = v11[2271];
         v15 = v22 * (uint16_t)word_17D63C;
+        v22 = v2;
         ++v24;
         v11[2271] = v15 / v2;
       }

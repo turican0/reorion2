@@ -3227,15 +3227,13 @@ int16_t sub_68E78(int a1, int16_t a2, int16_t a3)
   int16_t v15; // [esp+0h] [ebp-70h]
   _WORD *v16; // [esp+4h] [ebp-6Ch]
   char v17[80]; // [esp+8h] [ebp-68h] BYREF
-  _DWORD v18[2]; // [esp+58h] [ebp-18h]
+  static const int16_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649F3
   int v20; // [esp+64h] [ebp-Ch]
   int16_t v21; // [esp+68h] [ebp-8h]
   _BOOL1 v22; // [esp+6Ch] [ebp-4h]
 
   v16 = a1;   /* wave 181: v16 saved by the prologue (push eax) */
   v15 = a3;   /* wave 181: v15 saved by the prologue (push ebx) */
-  v18[0] = 327682;
-  v18[1] = 983050;
   if ( !a2 )
   {
     if ( shipDesignState_1927A8->weapons[a3] > 0 )
@@ -3267,7 +3265,7 @@ LABEL_18:
     shipDesignState_1927A8->weaponArcs[v15] = word_19B976;
     GetWeaponType_6EFEB(dword_192694[a2].unknown0);
     if ( IsBeamWeapon_6EDAE(*(_WORD *)((uint8_t*)shipDesignState_1927A8 + v5 + 53)) )
-      shipDesignState_1927A8->weaponAmmo[v15] = *((_BYTE *)v18 + 2 * word_19B978);
+      shipDesignState_1927A8->weaponAmmo[v15] = ammoChoices[word_19B978];
     else
       shipDesignState_1927A8->weaponAmmo[v15] = 0;
     v8 = 2 * v15;
@@ -3583,6 +3581,7 @@ void ChooseWeaponArc_69583()
   char v30[30]; // [esp+7AAh] [ebp-94h] BYREF
   char v31[30]; // [esp+7C8h] [ebp-76h] BYREF
   char v32[30]; // [esp+7E6h] [ebp-58h] BYREF
+  int v33; // [esp+804h] [ebp-3Ah]
   _BYTE v34[100]; // [esp+824h] [ebp-1Ah] BYREF
   int v35; // [esp+888h] [ebp+4Ah]
   int v37; // [esp+890h] [ebp+52h]
@@ -3604,6 +3603,7 @@ void ChooseWeaponArc_69583()
   strcpy(v31, GetHString_7A990(0x48u));
   strcpy(v32, GetHString_7A990(0x49u));
   HIWORD(v1) = (unsigned int)v32 >> 16;
+  v33 = dword_1791DC;
   MarkBlock_1112EC((uint8_t*)dword_192EE8, 29);
   dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
   memset((int)(intptr_t)dword_1975C4, 0, 29);
@@ -4004,6 +4004,7 @@ unsigned int sub_69E62()
   int16_t v24; // [esp+Ch] [ebp-34h] BYREF
   int16_t v25; // [esp+10h] [ebp-30h] BYREF
   int16_t v26; // [esp+14h] [ebp-2Ch] BYREF
+  int v27; // [esp+18h] [ebp-28h]
   uint16_t v28; // [esp+1Ch] [ebp-24h]
   int16_t v29; // [esp+20h] [ebp-20h]
   int v30; // [esp+24h] [ebp-1Ch]
@@ -4075,6 +4076,7 @@ unsigned int sub_69E62()
       v29 = v10;
       v23 = 2 * v8;
       LOWORD(v3) = *(_WORD *)((uint8_t*)shipDesignState_1927A8 + v23 + 53);
+      v27 = v3;
       v11 = CalcWeaponDamage_6EE8E(
               currentPlayer_19999C,
               v3,

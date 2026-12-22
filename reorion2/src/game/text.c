@@ -2714,7 +2714,7 @@ LABEL_8:
           }
           if ( v4 == 79 )
           {
-            sub_105EDC(79, v22, v7, v8, v23[0]);
+            v10 = sub_105EDC(79, v22, v7, v8, v23[0]);
             goto LABEL_93;
           }
         }
@@ -2983,7 +2983,6 @@ char sub_105B24(int a1, int a2, int a3, int a4, int a5)
 //----- (00105BA0) --------------------------------------------------------
 char sub_105BA0(int a1, int a2, int16_t a3, int a4, int8_t a5)
 {
-  char result = 0; // al
 
   if ( a3 == 1 )
   {
@@ -3000,7 +2999,7 @@ char sub_105BA0(int a1, int a2, int16_t a3, int a4, int8_t a5)
     }
     return 0;
   }
-  return result;
+  return a1;   /* 105BBE */
 }
 
 
@@ -3100,7 +3099,6 @@ LABEL_7:
 //----- (00105DEF) --------------------------------------------------------
 char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5)
 {
-  char result = 0; // al
 
   if ( !a4 )
   {
@@ -3126,7 +3124,7 @@ char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5)
   }
   if ( a3 != 1 )
     return 73;
-  return result;
+  return a1;   /* 105E8A */
 }
 
 
@@ -3149,7 +3147,7 @@ char sub_105E99(int a1, int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105EDC) --------------------------------------------------------
-void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
+char sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
 {
   if ( !a4 )
   {
@@ -3178,13 +3176,13 @@ void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
         fmtTextState_1ACF14->unknown14 = a2;
     }
   }
+  return a1;   /* 105F82 */
 }
 
 
 //----- (00105F89) --------------------------------------------------------
 char sub_105F89(int a1, int a2, int a3, int a4, int a5)
 {
-  char result = 0; // al
 
   if ( !dword_1ACF70 )
     return 0;
@@ -3201,7 +3199,7 @@ char sub_105F89(int a1, int a2, int a3, int a4, int a5)
     dword_1ACF70(PORT_TO32(fmtTextState_1ACF14), dword_1ACFB7, a2);
     return 0;
   }
-  return result;
+  return a1;   /* 105FB1, 105FBB, 105D33 */
 }
 // 1ACF70: invalid function type '?' has been ignored
 

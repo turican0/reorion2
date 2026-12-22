@@ -108,6 +108,10 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   unsigned int v10; // kr0C_4
   int v11; // eax
   int v13[24]; // [esp+0h] [ebp-7Ch] BYREF
+  int16_t v14; // [esp+60h] [ebp-1Ch]
+  int16_t v15; // [esp+64h] [ebp-18h]
+  int16_t v16; // [esp+68h] [ebp-14h]
+  int v17; // [esp+6Ch] [ebp-10h]
   int v18 = 0; // [esp+78h] [ebp-4h]
 
   SetPageOff_124D41();
@@ -2125,6 +2129,14 @@ int AskAcceptExchange_1AC12(int16_t *a1)
   int i; // eax
   int v8; // eax
   int v10[15]; // [esp+0h] [ebp-490h] BYREF
+  hr_int128_t v11; // [esp+3Ch] [ebp-454h]
+  int64_t v12; // [esp+4Ch] [ebp-444h]
+  int64_t v13; // [esp+54h] [ebp-43Ch]
+  int64_t v14; // [esp+5Ch] [ebp-434h]
+  int v15; // [esp+64h] [ebp-42Ch]
+  int v16; // [esp+68h] [ebp-428h]
+  int v17; // [esp+6Ch] [ebp-424h]
+  int64_t v18; // [esp+70h] [ebp-420h]
   char v19[212]; // [esp+350h] [ebp-140h] BYREF
   char v20[80]; // [esp+424h] [ebp-6Ch] BYREF
   _BYTE v21[16]; // [esp+474h] [ebp-1Ch] BYREF
@@ -3640,6 +3652,26 @@ void ChooseTechTrade_1CB4D(int16_t a1, int16_t a2)
   int16_t v22; // [esp+0h] [ebp-534h]
   int16_t v24; // [esp+4h] [ebp-530h]
   int v25; // [esp+8h] [ebp-52Ch] BYREF
+  int v26; // [esp+Ch] [ebp-528h]
+  int v27; // [esp+10h] [ebp-524h]
+  int v28; // [esp+14h] [ebp-520h]
+  int v29; // [esp+18h] [ebp-51Ch]
+  int v30; // [esp+1Ch] [ebp-518h]
+  int v31; // [esp+20h] [ebp-514h]
+  int v32; // [esp+24h] [ebp-510h]
+  int v33; // [esp+28h] [ebp-50Ch]
+  int v34; // [esp+2Ch] [ebp-508h]
+  int v35; // [esp+30h] [ebp-504h]
+  int v36; // [esp+34h] [ebp-500h]
+  int v37; // [esp+38h] [ebp-4FCh]
+  hr_int128_t v38; // [esp+3Ch] [ebp-4F8h]
+  int64_t v39; // [esp+4Ch] [ebp-4E8h]
+  int64_t v40; // [esp+54h] [ebp-4E0h]
+  int64_t v41; // [esp+5Ch] [ebp-4D8h]
+  int v42; // [esp+64h] [ebp-4D0h]
+  int v43; // [esp+68h] [ebp-4CCh]
+  int v44; // [esp+6Ch] [ebp-4C8h]
+  int64_t v45; // [esp+70h] [ebp-4C4h]
   _QWORD v46[50]; // [esp+358h] [ebp-1DCh] BYREF
   char v47[56]; // [esp+4E8h] [ebp-4Ch] BYREF
   int v48; // [esp+520h] [ebp-14h]
@@ -4404,6 +4436,14 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   type_player *v31; // edx
   int16_t *v32; // [esp-4h] [ebp-5FCh]
   int v33[15]; // [esp+0h] [ebp-5F8h] BYREF
+  hr_int128_t v34; // [esp+3Ch] [ebp-5BCh]
+  int64_t v35; // [esp+4Ch] [ebp-5ACh]
+  int64_t v36; // [esp+54h] [ebp-5A4h]
+  int64_t v37; // [esp+5Ch] [ebp-59Ch]
+  int v38; // [esp+64h] [ebp-594h]
+  int v39; // [esp+68h] [ebp-590h]
+  int v40; // [esp+6Ch] [ebp-58Ch]
+  int64_t v41; // [esp+70h] [ebp-588h]
   _BYTE v42[400]; // [esp+350h] [ebp-2A8h] BYREF
   char v43[212]; // [esp+4E0h] [ebp-118h] BYREF
   char v44[40]; // [esp+5B4h] [ebp-44h] BYREF

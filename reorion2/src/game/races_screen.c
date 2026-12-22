@@ -461,7 +461,9 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   int16_t v34; // [esp+0h] [ebp-2AAh]
   _BYTE v35[256]; // [esp+4h] [ebp-2A6h] BYREF
   char v36[127]; // [esp+104h] [ebp-1A6h] BYREF
+  char v37; // [esp+183h] [ebp-127h] BYREF
   char v38[127]; // [esp+184h] [ebp-126h] BYREF
+  char v39; // [esp+203h] [ebp-A7h] BYREF
   char v40[128]; // [esp+204h] [ebp-A6h] BYREF
   int v41[10]; // [esp+284h] [ebp-26h] - the 10 RACERPRT pictures; v42 [esp+28Ch] is v41[2..9]
   char v43[40]; // [esp+2ACh] [ebp+2h] BYREF

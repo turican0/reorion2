@@ -2860,6 +2860,7 @@ void sub_D6AD4()
         v3 = v1[5];
         v4 = v1[4];
         dword_1AA224 = v2;
+        v17 = v3 - v4;
         dword_1AA228 = (int)v1;
         qsort(&v2->colonists[v4], v3 - v4, 4, sub_D68CB);   /* vlna 84: komparator z asm */
         *((_WORD *)v1 + 4) = sub_D682A(v1, &v2->colonists[v1[4]]);
@@ -3176,6 +3177,7 @@ void sub_D7171(int a1, int a2)
           v12[v5] += v3->population;
         if ( (v2 & 0x400) != 0 || (v2 & 0x800) != 0 )
         {
+          v15 = 361;
           v15 = dword_1AA1EC[v4 / 361].unknown1;
           v6 = v15 - v3->population;
           if ( v6 > 0 )

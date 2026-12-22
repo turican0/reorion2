@@ -1884,6 +1884,7 @@ int sub_C49C9(int a1, int16_t a2)
   int result; // eax
   int v14; // [esp+0h] [ebp-214h]
   _BYTE v15[500]; // [esp+4h] [ebp-210h] BYREF
+  int v16; // [esp+1F8h] [ebp-1Ch]
   int16_t v17; // [esp+1FCh] [ebp-18h]
   int16_t v18; // [esp+200h] [ebp-14h]
   int16_t v19; // [esp+204h] [ebp-10h]
@@ -1921,12 +1922,14 @@ int sub_C49C9(int a1, int16_t a2)
       if ( v8->type == 2 )
       {
         v10 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 62, lbxCachePool_193174);
+        v16 = (int16_t)v14 + 15;
         FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v10);
       }
       if ( planets_1930D4[v4].type != 1 )
         goto LABEL_13;
       v9 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 63, lbxCachePool_193174);
     }
+    v16 = (int16_t)v14 + 15;
     FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v9);
 LABEL_13:
     SetColonyFont_BB04E(1u);

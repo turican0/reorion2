@@ -8,9 +8,7 @@ int sub_1101F0(int a1, int a2, int a3, int a4)
 {
   int result; // eax
   _WORD v5[384]; // [esp+0h] [ebp-41Ch] BYREF
-  _BYTE v6[4]; // [esp+300h] [ebp-11Ch] BYREF
-  _BYTE v13[50]; // [esp+310h] [ebp-10Ch] BYREF
-  _BYTE v18[54]; // [esp+34Ah] [ebp-D2h] BYREF
+  type_pcx_header pcx;
   char v19[32]; // [esp+380h] [ebp-9Ch] BYREF
   _BYTE v20[28]; // [esp+3A0h] [ebp-7Ch] BYREF
   /* wave 182: v21..v23 are one 28-byte record in the frame (ebp-60h) */
@@ -61,15 +59,25 @@ int sub_1101F0(int a1, int a2, int a3, int a4)
     v30 = v20[12];
     v28 = 5 * (dword_1BBA64 >> 16);
     dword_1BB8A8(v28);
-    v6[0] = 10;
-    v6[1] = 5;
-    v6[2] = 1;
-    v6[3] = 8;
-    memset(v13, 0, 48);
-    v13[48] = 0;
-    v13[49] = 1;
-    memset(v18, 0, sizeof(v18));
-    fwrite(v6, 128, 1, v25);
+    pcx.manufacturer = 10;
+    pcx.version = 5;
+    pcx.encoding = 1;
+    pcx.bitsPerPixel = 8;
+    pcx.xMin = 0;
+    pcx.yMin = 0;
+    pcx.xMax = 639;
+    pcx.yMax = 479;
+    pcx.hDpi = 640;
+    pcx.vDpi = 480;
+    memset(pcx.palette, 0, sizeof(pcx.palette));
+    pcx.reserved = 0;
+    pcx.planes = 1;
+    pcx.bytesPerLine = 640;
+    pcx.paletteType = 0;
+    pcx.hScreenSize = 0;
+    pcx.vScreenSize = 0;
+    memset(pcx.filler, 0, sizeof(pcx.filler));
+    fwrite(&pcx, sizeof(pcx), 1, v25);
     for ( i = 0; i < (unsigned int)sub_10000; i += v31[0] & 0x3F )
     {
       v31[0] = 1;

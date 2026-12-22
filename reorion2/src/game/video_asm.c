@@ -609,9 +609,11 @@ bool sub_145FD2()
   // which `dword_1BB8F4 = (int)&v1` hands to int386x. v4 ([ebp-8h]) is past the
   // block -> a real local.
   Int386xRegs v1; // [ebp-40h] BYREF - int386x register block
+  int v4;         // [ebp-8h]
 
   MemSet_127678((char *)&dword_1BB8E0, 0x1Cu, 0);
   MemSet_127678((char *)word_1BBA1C, 0xCu, 0);
+  v4 = dword_1B06FC;
   MemSet_127678((char *)dword_1B06FC, 0x102u, 0);
   MemSet_127678((char *)&v1, 0x32u, 0);
   v1.status = 20224;

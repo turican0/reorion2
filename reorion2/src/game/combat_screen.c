@@ -2229,6 +2229,7 @@ void DrawShipInfoScreen_30631()
   char v105[100]; // [esp+0h] [ebp-FAh] BYREF
   char v106[80]; // [esp+64h] [ebp-96h] BYREF
   _BYTE v107[31]; // [esp+B4h] [ebp-46h] BYREF
+  char v108; // [esp+D3h] [ebp-27h] BYREF
   char v109[12]; // [esp+D4h] [ebp-26h] BYREF
   char r30631a[8]; // [esp+E0h] [ebp-1Ah] BYREF - colour ramp v110..v117 (8 B for SetFontStyle_120BB5)
   char r30631b[8]; // [esp+E8h] [ebp-12h] BYREF - colour ramp v118..v125

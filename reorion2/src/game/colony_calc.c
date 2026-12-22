@@ -1022,6 +1022,7 @@ LABEL_70:
     }
     if ( v21 == a1->owner || !v29[v21] )
     {
+      v36 = 3753 * a1->owner;
       if ( players_197F98[a1->owner].objective != 100 )
         v23 += (uint8_t)difficulty_199CB0;
     }
@@ -1298,6 +1299,8 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   int v44; // [esp+40h] [ebp-18h]
   int v45; // [esp+44h] [ebp-14h]
   int v46; // [esp+48h] [ebp-10h]
+  int v47; // [esp+4Ch] [ebp-Ch]
+  int v48; // [esp+50h] [ebp-8h]
   int16_t v49; // [esp+54h] [ebp-4h]
 
   v4 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
@@ -1314,7 +1317,9 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     v5 -= 59;
     if ( v6 == v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
+      v47 = 59;
       *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59);
+      v47 = 59;
       v7 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       v8 = 0;
       if ( (*(_BYTE *)(v5 + 39) & 8) != 0 )
@@ -1327,6 +1332,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       }
       if ( v8 > v41 )
       {
+        v47 = 59;
         v41 = v8;
         v42 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       }
@@ -1378,6 +1384,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     v40 = 1;
   }
   v40 *= v10 + v9 + v39;
+  v48 = v9 + 5;
   if ( g_orion150 )   /* 1.50 0E21FF: sub_1E185D - (v9 + 5 - F8) * F9 + F8 + v39 * FA (bytes 23CEF8..FA) */
   {
     int16_t f8 = *(int8_t *)Hook150_Eseg(0x23CEF8);

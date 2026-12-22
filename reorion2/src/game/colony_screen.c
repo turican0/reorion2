@@ -2500,6 +2500,7 @@ int sub_BC30B(int16_t a1, char a2)
       else
       {
         v4 = v2;
+        v20 = v18;
         ++v2;
         sub_BC05E(v18, v3, v4, v28);
       }
@@ -2535,6 +2536,7 @@ int sub_BC30B(int16_t a1, char a2)
             else
               v11 = 5;
             v22 = v11;
+            v20 = 24 * v11;
             if ( dword_182AFD[7 * v11] && Random_1247A0(3u) == 1 || Random_1247A0(3u) == 1 )
             {
               v12 = 24 * v11;
@@ -5921,11 +5923,15 @@ void sub_C0E1D( int a1, int16_t a2, int a3)
   int v4; // eax
   int v5; // eax
   _BYTE v6[2000]; // [esp+0h] [ebp-7D8h] BYREF
+  int v7; // [esp+7D0h] [ebp-8h]
+  int v8; // [esp+7D4h] [ebp-4h]
 
+  v8 = a3;
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
   Fill_128C32((int16_t)(a1 + 5), (int16_t)(a2 + 2), (int16_t)(a1 + 176), (int16_t)(a2 + 195), 233);
   v4 = sub_C0DBC(a3);   /* wave 182: 0xC0E73 */
   RemapPicture_133C9C(v4, a2);
+  v7 = a1;
   v5 = LoadColonyGraphic_BBA8E(14);
   FlicDraw_12A478(a1, a2, v5);
   FormatColonyInfo_CA16D(a3, (int)v6);

@@ -852,6 +852,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
   int v25; // [esp+48h] [ebp-40h]
   int v26; // [esp+4Ch] [ebp-3Ch]
   int *v27; // [esp+50h] [ebp-38h]
+  int v28; // [esp+54h] [ebp-34h]
   int v29; // [esp+58h] [ebp-30h]
   int v30; // [esp+5Ch] [ebp-2Ch]
   int v31; // [esp+60h] [ebp-28h]
@@ -878,6 +879,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
           (a3 - a1) * (a3 - a1)
         + (v37 - (int16_t)a2) * (v37 - (int16_t)a2));
   v27 = (int *)a5;
+  v28 = a5 + 12;
   v34 = *(uint8_t *)(a5 + 12 + (*(int *)(a5 + 2) >> 16)) + a5;
   v40 = *(_BYTE *)(a5 + 11) & 8;
   if ( (_WORD)v38 != (_WORD)a3 || (result = v35, (_WORD)v35 != (_WORD)v37) )

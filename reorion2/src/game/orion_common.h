@@ -6466,7 +6466,7 @@ extern char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5);
 // plna signatura: char sub_105E99(int a1, int a2, int a3, int a4, int a5);
 extern char sub_105E99(int a1, int a2, int a3, int a4, int8_t a5);
 // plna signatura: void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int a5);
-extern void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5);
+extern char sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5);
 // plna signatura: char sub_105F89(int a1, int a2, int a3, int a4, int a5);
 extern char sub_105F89();
 // plna signatura: void sub_105FE9( unsigned int a1);

@@ -11,10 +11,12 @@ int GetBuildingPicture_AF6DC( int16_t a1, int16_t a2, int16_t a3)
   int v7; // ecx
   int v8; // edx
   _BYTE v10[28]; // [esp+0h] [ebp-20h] BYREF
+  int v11; // [esp+1Ch] [ebp-4h]
 
   v5 = a3 - 1;
   v6 = (char *)GetEString_CDF5C(201);
   sprintf(v10, v6, v5 / 10);
+  v11 = 10;
   v7 = lbxCachePool_193174;
   v8 = 36 * (v5 % 10) + (int16_t)sub_BC8A6(a1, a2);
   return LbxCacheLoad_127C27(v10, v8, v7);
@@ -2214,6 +2216,7 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
   _BYTE *v64; // [esp-8h] [ebp-214h]
   _BYTE *v65; // [esp-4h] [ebp-210h]
   _BYTE v66[500]; // [esp+0h] [ebp-20Ch] BYREF
+  int v68; // [esp+1F8h] [ebp-14h]
   int16_t v69; // [esp+1FCh] [ebp-10h]
   int v70; // [esp+200h] [ebp-Ch]
   int16_t k; // [esp+204h] [ebp-8h]
@@ -2477,6 +2480,7 @@ LABEL_79:
       {
         LOWORD(v37) = word_1827CE[m];
         v70 = v37;
+        v68 = v37;
         v38 = v37;
         for ( n = 0; ; ++n )
         {
@@ -2827,6 +2831,33 @@ void DrawBuildItemInfo_B3328()
   int v40; // [esp-4h] [ebp-1FCh]
   int v41; // [esp-4h] [ebp-1FCh]
   int v42; // [esp+0h] [ebp-1F8h] BYREF
+  int v43; // [esp+4h] [ebp-1F4h]
+  int v44; // [esp+8h] [ebp-1F0h]
+  int v45; // [esp+Ch] [ebp-1ECh]
+  int v46; // [esp+10h] [ebp-1E8h]
+  int v47; // [esp+14h] [ebp-1E4h]
+  int v48; // [esp+18h] [ebp-1E0h]
+  int v49; // [esp+1Ch] [ebp-1DCh]
+  int v50; // [esp+20h] [ebp-1D8h]
+  int v51; // [esp+24h] [ebp-1D4h]
+  int v52; // [esp+28h] [ebp-1D0h]
+  int v53; // [esp+2Ch] [ebp-1CCh]
+  int v54; // [esp+30h] [ebp-1C8h]
+  int v55; // [esp+34h] [ebp-1C4h]
+  int v56; // [esp+38h] [ebp-1C0h]
+  int v57; // [esp+3Ch] [ebp-1BCh]
+  int v58; // [esp+40h] [ebp-1B8h]
+  int v59; // [esp+44h] [ebp-1B4h]
+  int v60; // [esp+48h] [ebp-1B0h]
+  int v61; // [esp+4Ch] [ebp-1ACh]
+  int v62; // [esp+50h] [ebp-1A8h]
+  int v63; // [esp+54h] [ebp-1A4h]
+  int v64; // [esp+58h] [ebp-1A0h]
+  int v65; // [esp+5Ch] [ebp-19Ch]
+  int v66; // [esp+60h] [ebp-198h]
+  int v67; // [esp+64h] [ebp-194h]
+  int v68; // [esp+68h] [ebp-190h]
+  int v69; // [esp+6Ch] [ebp-18Ch]
   int v70; // [esp+1F4h] [ebp-4h] BYREF
 
   v70 = 0;
@@ -3587,9 +3618,11 @@ int sub_B4733( int16_t a1, char a2, char a3, char a4)
   int result; // eax
   int16_t v10; // [esp+0h] [ebp-10h] BYREF
   int16_t v11; // [esp+4h] [ebp-Ch] BYREF
+  char v12; // [esp+8h] [ebp-8h]
   char v13; // [esp+Ch] [ebp-4h]
 
   v13 = a2;
+  v12 = a3;
   v5 = sub_BBD37(a1, &v10, &v11);
   *(int16_t *)((char *)&word_19DEC4 + 15 * word_19DEBC) = sub_BC866(v10, v11, 0) - 563;
   v6 = sub_BC866(v10, v11, 1);

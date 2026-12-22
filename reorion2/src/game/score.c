@@ -320,6 +320,7 @@ void sub_9DEF7(int a1, int a2)
         "%d.%d",
         *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) / 10,
         *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) % 10);
+      v17 = v23;
       v8 = v22 + v7 / 2;
       PrintCentered_1210FD(v8, v23, v16);
       SetFontStyleOutline_120D79(1, &scoreScreenState_19C7C0->unknown110);

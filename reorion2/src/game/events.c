@@ -588,6 +588,11 @@ void ShowEventMessage_21371(int16_t a1, int a2)
   int16_t v30; // si
   hr_int128_t v31; // [esp-28h] [ebp-80h]
   int v32; // [esp+0h] [ebp-58h] BYREF
+  int v33; // [esp+4h] [ebp-54h]
+  hr_int128_t v34; // [esp+8h] [ebp-50h]
+  int64_t v35; // [esp+18h] [ebp-40h]
+  int v36; // [esp+20h] [ebp-38h]
+  int v37; // [esp+24h] [ebp-34h]
   int v38; // [esp+28h] [ebp-30h]
   int16_t v39; // [esp+2Ch] [ebp-2Ch]
   int16_t v40 = 0; // [esp+30h] [ebp-28h]
@@ -1616,6 +1621,7 @@ LABEL_159:
           v39 = &players_197F98[v37];
           v56 = Random_1247A0(0x15u) + 29;
           v40 = v56 * v39->bc;
+          v56 = 100;
           v27 = v40 / 0x64;
           if ( g_orion150 && (int)v27 > 0x7FFF )   /* 1.50 022B8C: sub_1E29DD */
             v27 = 0x7FFF;
@@ -1623,6 +1629,7 @@ LABEL_159:
         case 16:
           v26 = (uint8_t)difficulty_199CB0;
           randomEvents_19ABA4[v7].target = a1;
+          v61 = 2 * v26;
           v41 = Random_1247A0(8u) + 2 * v26;
           v42 = v41 * GetColonyResearch_23B64(randomEvents_19ABA4[v7].target);
           randomEvents_19ABA4[v7].unknown5 = v42;

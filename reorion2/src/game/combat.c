@@ -1928,17 +1928,16 @@ int sub_42ABF( int16_t a1)
 //----- (00042B0F) --------------------------------------------------------
 int sub_42B0F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
-  _WORD v7[2]; // [esp+0h] [ebp-10h] BYREF
-  int v8; // [esp+4h] [ebp-Ch]
-  int16_t v10; // [esp+Ah] [ebp-6h]
-  int16_t v11; // [esp+Ch] [ebp-4h]
+  type_net_combat_order msg;
 
-  v7[0] = combatViewX_1998F0;
-  v7[1] = combatViewY_1998F2;
-  v8 = GetRandomSeed_12484C();
-  v10 = a3;
-  v11 = a4;
-  return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 1000, (int)v7, 0x10u);
+  msg.viewX = combatViewX_1998F0;
+  msg.viewY = combatViewY_1998F2;
+  msg.randomSeed = GetRandomSeed_12484C();
+  msg.order = a2;
+  msg.x = a3;
+  msg.y = a4;
+  msg.param = a5;
+  return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 1000, (int)&msg, sizeof(msg));
 }
 
 

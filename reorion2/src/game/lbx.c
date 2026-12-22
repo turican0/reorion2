@@ -129,6 +129,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
   int v10; // [esp+3Ch] [ebp-4Ch]
   _DWORD *v11; // [esp+40h] [ebp-48h]
   const char *v12; // [esp+44h] [ebp-44h]
+  int v13; // [esp+4Ch] [ebp-3Ch]
   int v14; // [esp+50h] [ebp-38h]
   int v15; // [esp+64h] [ebp-24h]
   int v16; // [esp+6Ch] [ebp-1Ch]
@@ -167,6 +168,8 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
   if ( unk_1BBA6A >> 16 <= v10 )
     LbxError_1273DC(v12, 8u, v10, a4);
   v16 = dword_1BBA74[v10];
+  v13 = dword_1BBA78[v10];
+  v15 = v13 - v16;
   fseek(dword_1BC26C, v16, SEEK_SET);
   fread(&v18, 2, 1, dword_1BC26C);
   v7 = dword_1BC26C;
@@ -224,6 +227,7 @@ int sub_127233_131(const char *a1, int a2, void *a3, int a4)
   int v7; // [esp+50h] [ebp-30h]
   int v8; // [esp+68h] [ebp-18h]
   int v9; // [esp+6Ch] [ebp-14h]
+  int v10; // [esp+70h] [ebp-10h]
   int v11; // [esp+74h] [ebp-Ch] BYREF
 
   v6 = a1;
@@ -256,6 +260,7 @@ int sub_127233_131(const char *a1, int a2, void *a3, int a4)
     LbxError_1273DC(v6, 8u, v7, a4);
   v8 = dword_1BBA74[v7];
   v9 = dword_1BBA78[v7];
+  v10 = v9 - v8;
   fseek(dword_1BC26C, v8, SEEK_SET);
   fread(&v11, 2, 1, dword_1BC26C);
   return v11;
@@ -268,9 +273,11 @@ void LbxError_1273DC(const char *a1, unsigned int a2, int a3, int a4)
   char *v4; // edx
   char v5[120]; // [esp+0h] [ebp-98h] BYREF
   _BYTE v6[20]; // [esp+78h] [ebp-20h] BYREF
+  const char *v7; // [esp+8Ch] [ebp-Ch]
   unsigned int v8; // [esp+90h] [ebp-8h]
   int v9 = 0; // [esp+94h] [ebp-4h]
 
+  v7 = a1;
   v8 = a2;
   strcpy(v5, a1);
   strcat(v5, aEntry);

@@ -22,10 +22,12 @@ int sub_1632B0(int a1, int a2)
 {
   int result = 0; // eax
   _DWORD v3[3]; // [esp+0h] [ebp-24h] BYREF
+  char v4; // [esp+Ch] [ebp-18h]
 
   if ( dword_18AD68 != -1 )
   {
     v3[0] = 13057;
+    v4 = dword_18AD68;
     return int386(33, v3, v3);
   }
   return result;
@@ -38,18 +40,25 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
   int result = 0; // eax
   _DWORD v5[3]; // [esp+0h] [ebp-3Ch] BYREF
   uint8_t v6; // [esp+Ch] [ebp-30h]
+  int *v7; // [esp+1Ch] [ebp-20h]
   int v8 = 0; // [esp+20h] [ebp-1Ch]
+  int v9; // [esp+24h] [ebp-18h]
+  int v10; // [esp+34h] [ebp-8h]
 
+  v10 = a4;
   if ( !dword_18AD64 )
   {
     LOWORD(v8) = sub_15E3E4();
+    v9 = 0;
     sub_15E3F0(&dword_18AD70, v8, sub_1632B0, 0, 0, 0);
+    v7 = &dword_18AD6C;
     sub_15E3F0(&dword_18AD6C, v8, sub_1632B0, 0, 0, 0);
     dword_18AD64 = 1;
     dword_18AD5C = 0;
     v5[0] = 13056;
     int386(33, v5, v5);
     dword_18AD68 = v6;
+    v6 = 0;
     v5[0] = 13057;
     return int386(33, v5, v5);
   }
@@ -77,7 +86,9 @@ bool sub_163400(int a1, int a2, int a3, int a4)
   bool result = 0; // eax
   int16_t v6; // [esp+4h] [ebp-18h]
   _BYTE v7[12]; // [esp+8h] [ebp-14h] BYREF
+  int v8; // [esp+14h] [ebp-8h]
 
+  v8 = a4;
   v4 = dword_18AD60;
   dword_18AD4C = 1;
   if ( dword_18AD60 )

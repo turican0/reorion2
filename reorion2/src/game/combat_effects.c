@@ -2119,7 +2119,9 @@ void sub_3B077(int16_t a1, int16_t a2)
   int64_t v21; // [esp+38h] [ebp-E4h]
   hr_int128_t v22; // [esp+40h] [ebp-DCh]
   int v23; // [esp+50h] [ebp-CCh]
+  int v24; // [esp+54h] [ebp-C8h]
   int v25; // [esp+58h] [ebp-C4h]
+  int v26; // [esp+5Ch] [ebp-C0h]
   hr_int128_t v27; // [esp+60h] [ebp-BCh]
   int v28; // [esp+F4h] [ebp-28h]
   int16_t v29; // [esp+F8h] [ebp-24h]
@@ -3166,11 +3168,13 @@ void sub_3C892(int a1, int a2, int a3, int a4)
     v29 = v26;
     v7 = &combatUnits_192864[v29];
     LOWORD(v6) = combatUnits_192864[v29].owner;
+    v36 = v6;
     v5[v34].unknown2 = v6;
     v8 = 11 * (int16_t)v35 + ((int)(intptr_t)v7);
     v9 = 26 * v34;
     v5[v34].unknown0 = *(_WORD *)(v8 + 82);
     LOWORD(v9) = *(uint8_t *)(v8 + 84);
+    v36 = v9;
     v5[v34].unknown15 = v9;
     v5[v34].unknown17 = *(_WORD *)(v8 + 86);
     v5[v34].unknown6 = a2;
@@ -4395,7 +4399,11 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int16_t a5)
   int v31; // [esp+0h] [ebp-1Eh] BYREF
   int v32; // [esp+4h] [ebp-1Ah]
   int v33; // [esp+8h] [ebp-16h]
+  int v34; // [esp+Ch] [ebp-12h]
   int v35; // [esp+10h] [ebp-Eh]
+  int v36; // [esp+14h] [ebp-Ah]
+  int v37; // [esp+18h] [ebp-6h]
+  int v38; // [esp+1Ch] [ebp-2h]
   int v39; // [esp+20h] [ebp+2h]
   int v40; // [esp+24h] [ebp+6h] BYREF
   int v41; // [esp+28h] [ebp+Ah]
@@ -4999,12 +5007,17 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
   type_combat_unit *v33; // eax
   int16_t v34; // ax
   int v36[13]; // [esp+0h] [ebp-2D4h]
+  hr_int128_t v37; // [esp+34h] [ebp-2A0h]
+  int v38; // [esp+44h] [ebp-290h]
   int v39; // [esp+48h] [ebp-28Ch]
   int v40; // [esp+4Ch] [ebp-288h]
   int v41; // [esp+50h] [ebp-284h]
   int64_t v42; // [esp+54h] [ebp-280h]
+  int64_t v43; // [esp+5Ch] [ebp-278h]
+  int64_t v44; // [esp+64h] [ebp-270h]
   _WORD v45[10]; // [esp+258h] [ebp-7Ch]
   int v46; // [esp+26Ch] [ebp-68h]
+  int v47; // [esp+270h] [ebp-64h]
   int16_t v48; // [esp+274h] [ebp-60h]
   int v50; // [esp+27Ch] [ebp-58h]
   int v51; // [esp+280h] [ebp-54h]
@@ -5225,6 +5238,7 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
           {
             for ( j = 0; j < v5; ++j )
             {
+              v47 = (int16_t)v59;
               v26 = sub_ACE08(v45[j], (int16_t)v59, (int16_t)v52);
             }
             CombatAnimationTick_2F4EE();
@@ -5349,8 +5363,11 @@ int sub_3F628( int a1, int a2, int a3, int a4)
   int result; // eax
   int v22[13]; // [esp+0h] [ebp-280h]
   hr_int128_t v23; // [esp+34h] [ebp-24Ch]
+  int v24; // [esp+44h] [ebp-23Ch]
   int v25; // [esp+48h] [ebp-238h]
+  int v26; // [esp+4Ch] [ebp-234h]
   int v27; // [esp+50h] [ebp-230h]
+  int64_t v28; // [esp+54h] [ebp-22Ch]
   int64_t v29; // [esp+5Ch] [ebp-224h]
   int64_t v30; // [esp+64h] [ebp-21Ch]
   int v31; // [esp+258h] [ebp-28h]

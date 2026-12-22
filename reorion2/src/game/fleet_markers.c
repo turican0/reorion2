@@ -870,6 +870,7 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
   char v11; // dl
   int v12; // edi
   _BYTE v13[8]; // [esp+0h] [ebp-20h] BYREF
+  int v14; // [esp+8h] [ebp-18h]
   int16_t v15; // [esp+Ch] [ebp-14h]
   int16_t v16; // [esp+10h] [ebp-10h]
   int16_t v17; // [esp+14h] [ebp-Ch]
@@ -888,6 +889,7 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v16 = 0;
     do
     {
+      v14 = v17;
       v11 = *(_BYTE *)(a5 + v16);
       v12 = v17--;
       ++v16;
@@ -903,6 +905,7 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v15 = 0;
     do
     {
+      v14 = v19;
       v9 = *(_BYTE *)(a5 + v15);
       v10 = v19--;
       ++v15;
@@ -1456,6 +1459,7 @@ unsigned int sub_A1C74(
   int v38; // [esp+10h] [ebp-10h] BYREF
   int v39; // [esp+14h] [ebp-Ch] BYREF
   int v40; // [esp+18h] [ebp-8h] BYREF
+  int v41; // [esp+1Ch] [ebp-4h]
 
   v37 = result;
   result = (int16_t)result;
@@ -1492,6 +1496,7 @@ unsigned int sub_A1C74(
         sub_EBEEB(v37, planets_1930D4[v11].orbit, &v39, &v38, &v40);
         v14 = (uint8_t)byte_199EC2[v13];
         v15 = (uint8_t)byte_199EC2[v13];
+        v41 = a3;
         v16 = a2 + a4 + a6 + 161 + v39 - v15 / 2;
         word_1992D4[i] = AddHiddenField_11438B(
                            v16,
@@ -1513,6 +1518,7 @@ unsigned int sub_A1C74(
         v21 = a5 + a3 + v19;
         v22 = v21 + v20[1];
         v20_w = *v20;
+        v41 = v22;
         word_1931C0[6 * j] = AddHiddenField_11438B(a4 + a2 + v18, v21, a4 + a2 + v18 + (_WORD)v20_w, v22, &unk_179C1E, 41);
       }
     }

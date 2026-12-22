@@ -2093,7 +2093,7 @@ int sub_119D61( int a1, int a2, int a3)
 int sub_11A2C8()
 {
   int result; // eax
-  int16_t v1 = 0; // eax
+  int v1 = 0; // eax
   int16_t v2; // edx
   int v3 = 0; // eax
   int16_t v4; // eax
@@ -2116,7 +2116,8 @@ int sub_11A2C8()
     if ( *(_BYTE *)(intptr_t)dword_1B081C[i].unknown0 )
     {
       SetFontStyle_120BB5(dword_1B081C[i].unknown37, &dword_1B081C[i].unknown12[1]);
-      v1 = GetFontHeight_122259();
+      LOWORD(v1) = GetFontHeight_122259();
+      v13 = v1;
       v2 = dword_1B081C[i].unknown10 - dword_1B081C[i].unknown6;
       v12 = v2 + 1;
       Print_1212B3(
@@ -3211,6 +3212,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
   int v50 = 0; // [esp+60h] [ebp-8h]
   char v51; // [esp+64h] [ebp-4h]
 
+  v49 = 0;
   v51 = 0;
   v47 = 0;
   HIWORD(dword_18448E) = -1;
@@ -3595,6 +3597,7 @@ LABEL_174:
       word_1844E0 = v19;
     }
     v47 = 0;
+    v48 = 0;
     FindMouseRegion_123EA7();
     LOWORD(dword_1B3E14) = sub_123FFB();
     for ( ii = 1; (int16_t)ii < numFields_1B3E0E; ++ii )
@@ -3751,6 +3754,7 @@ LABEL_234:
     v44 = GetMouseY_123AE7();
     LOWORD(dword_1B3E14) = sub_123FFB();
     v47 = 0;
+    v48 = 0;
     if ( word_1844E4 )
     {
       v47 = GetFieldUnderMouse_113FB9();

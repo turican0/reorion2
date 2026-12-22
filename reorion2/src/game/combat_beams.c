@@ -2129,6 +2129,7 @@ int sub_AA657(
     }
     if ( !a15 )
     {
+      v57 = 3;
       v47[2] = a6 * v19;
       v47[1] = a6 * v18;
       v49 = a6 * a6 * v19;
@@ -2169,6 +2170,7 @@ LABEL_31:
           v44 = v19 * v51 / v25 + a2;
           goto LABEL_63;
         }
+        v57 = a6 - v26;
         v47[0] = v18 * (a6 - v26) / v25 + a1;
         v27 = v19 * (a6 - v26) / v25;
       }
@@ -2184,6 +2186,7 @@ LABEL_31:
       goto LABEL_63;
     if ( a6 < v25 )
     {
+      v57 = a6 + 1;
       v46 = v18 * (a6 + 1) / v25 + a1;
       v44 = v19 * (a6 + 1) / v25 + a2;
     }
@@ -2206,6 +2209,7 @@ LABEL_31:
       v29 = a17 * (v31 + v25 - a6 - 1);
       if ( !v50 )
       {
+        v57 = v18 * v29;
         v28 = v18 * v29 / abs32(v18);
         goto LABEL_45;
       }
@@ -2225,6 +2229,7 @@ LABEL_45:
       }
       v29 = a16;
     }
+    v57 = v19 * v29;
     v30 = v44 - v19 * v29 / abs32(v19);
     v45 = v30;
     if ( v19 > 0 && v30 < a2 || v19 < 0 && v45 > a2 )
@@ -4762,6 +4767,7 @@ LABEL_90:
             }
             else if ( (_WORD)v86 == 4 )
             {
+              v96 = v36;
               v24 = v36;
               sub_ADD40(v89, v107, v36, 100 - 10 * (i - 4), i);
             }
@@ -4817,6 +4823,7 @@ LABEL_103:
         v46 = 0;
         for ( j = 0; j < a5; ++j )
         {
+          v96 = weaponTypes_17F803[44].maxDamage;
           v46 += weaponTypes_17F803[44].minDamage + Random_1247A0(weaponTypes_17F803[44].maxDamage - weaponTypes_17F803[44].minDamage + 1) - 1;
         }
 LABEL_113:
@@ -4830,6 +4837,7 @@ LABEL_114:
         v46 = 0;
         for ( k = 0; k < a5; ++k )
         {
+          v96 = weaponTypes_17F803[36].maxDamage;
           v46 += weaponTypes_17F803[36].minDamage + Random_1247A0(weaponTypes_17F803[36].maxDamage - weaponTypes_17F803[36].minDamage + 1) - 1;
         }
         v49 = 313 * (int16_t)v89;
@@ -4839,6 +4847,7 @@ LABEL_114:
         v46 = 0;
         for ( m = 0; m < a5; ++m )
         {
+          v96 = weaponTypes_17F803[13].maxDamage;
           v46 += weaponTypes_17F803[13].minDamage + Random_1247A0(weaponTypes_17F803[13].maxDamage - weaponTypes_17F803[13].minDamage + 1) - 1;
         }
         goto LABEL_113;
@@ -4847,6 +4856,7 @@ LABEL_114:
     v49_w = 100 * v45 / v93;
 LABEL_126:
     v53 = (100 - v49_w) * v50 / 100;
+    v96 = 26 * (int16_t)v38;
     v54 = combatMissiles_192B14[(int16_t)v38].unknown17;
     v55 = sub_3BB3D(v38);
     v114 = 25 * v53 / (int16_t)sub_3E095((uint16_t)combatMissiles_192B14[(int16_t)v38].unknown0, v55, v38, SHIBYTE(v54));
@@ -4876,6 +4886,7 @@ LABEL_133:
         v60 = 0;
         for ( ii = 0; ii < a5; ++ii )
         {
+          v96 = weaponTypes_17F803[44].maxDamage;
           v60 += weaponTypes_17F803[44].minDamage + Random_1247A0(weaponTypes_17F803[44].maxDamage - weaponTypes_17F803[44].minDamage + 1) - 1;
         }
         v62 = 313 * (int16_t)v89;
@@ -4892,6 +4903,7 @@ LABEL_141:
         v60 = 0;
         for ( jj = 0; jj < a5; ++jj )
         {
+          v97 = weaponTypes_17F803[36].maxDamage;
           v60 += weaponTypes_17F803[36].minDamage + Random_1247A0(weaponTypes_17F803[36].maxDamage - weaponTypes_17F803[36].minDamage + 1) - 1;
         }
         v63 = 313 * (int16_t)v89;
@@ -4901,6 +4913,7 @@ LABEL_141:
         v69 = 0;
         for ( kk = 0; kk < a5; ++kk )
         {
+          v96 = weaponTypes_17F803[13].maxDamage;
           v69 += weaponTypes_17F803[13].minDamage + Random_1247A0(weaponTypes_17F803[13].maxDamage - weaponTypes_17F803[13].minDamage + 1) - 1;
         }
         v65 = word_199224[combatUnits_192864[(int16_t)v89].owner];
@@ -4922,6 +4935,7 @@ LABEL_153:
       v74 = *((int16_t *)&v90[113] + n);
       v75 = &combatUnits_192864[v74];
       v96 = v75->size;
+      v97 = v113;
       if ( v113 >= ++v96 )
         break;
       v72 = (int16_t)v112;
@@ -5063,6 +5077,7 @@ void sub_AEC7B( int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
   int v55[8]; // [esp+0h] [ebp-64h] BYREF
   int v56; // [esp+20h] [ebp-44h]
   int v57; // [esp+24h] [ebp-40h]
+  int v58; // [esp+28h] [ebp-3Ch]
   int64_t *v59; // [esp+2Ch] [ebp-38h]
   int v60; // [esp+30h] [ebp-34h]
   hr_int128_t v61; // [esp+34h] [ebp-30h]
@@ -5080,6 +5095,7 @@ void sub_AEC7B( int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
   if ( !(uint16_t)GetCombatUnitScreenPos_339A7(a1, a2, a4) )
   {
     MarkTime_12C2A0();
+    v58 = 20;
     CenterCombatView_49D09((int16_t)v63 / 20, a4 / 20);
     ReleaseTime_12C2C6(7);
   }

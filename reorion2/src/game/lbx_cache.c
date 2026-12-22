@@ -191,6 +191,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
   _BYTE v5[60]; // [esp+0h] [ebp-8Ch] BYREF
   const char *v6; // [esp+3Ch] [ebp-50h]
   int v7; // [esp+40h] [ebp-4Ch]
+  int *v8; // [esp+44h] [ebp-48h]
   int v9; // [esp+48h] [ebp-44h]
   int v10; // [esp+4Ch] [ebp-40h]
   int v11; // [esp+50h] [ebp-3Ch]
@@ -211,6 +212,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
   v6 = a1;
   v12 = a2;
   v7 = (int)(intptr_t)a3;   /* pool, 32-bit address */
+  v8 = a4;
   if ( a2 < 0 )
     LbxError_1273DC(v6, 4u, v12, (int)a4);
   if ( !dword_184576 || stricmp(v6, LBX_LAST_NAME) )
@@ -241,6 +243,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
   v10 = dword_1BBA78[v12];
   v11 = v10 - v9;
   fseek(dword_1BC26C, v9, SEEK_SET);
+  v13 = 0;
   v14 = 0;
   v24 = (int *)(v7 - 12);
   v13 = TryAllocateNextBlock_1111D6(v7, v11);
@@ -254,6 +257,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
       a4 = &v18;
       sub_12857C(v15, v16, &v17, &v18, v7);
       v24 = (int *)(v7 - 12);
+      v23 = v7;
       v23 = *(_DWORD *)(v7 - 12) + v7;
       if ( v17 == 1000 )
         v19 = v23 - *(_DWORD *)(11 * v16 + dword_1BC28C + 4530 * v15 + 23);

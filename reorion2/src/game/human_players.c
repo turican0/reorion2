@@ -899,6 +899,7 @@ void sub_638A9()
   int16_t v16; // ax
   _WORD v17[8]; // [esp+0h] [ebp-38h] BYREF
   int v18; // [esp+10h] [ebp-28h]
+  int v19; // [esp+14h] [ebp-24h]
   _BYTE v20[4]; // [esp+18h] [ebp-20h] BYREF
   int16_t v21; // [esp+1Ch] [ebp-1Ch]
   int16_t v22; // [esp+20h] [ebp-18h]
@@ -993,6 +994,7 @@ void sub_638A9()
             v26 = sub_63B8F(m, (int)v20);
             sub_8C6C0(planets_1930D4[m].star, m);
             v16 = sub_63CA0(k);   /* 63AFC */
+            v19 = 100;
             if ( v16 >= 90 * v21 / 100 )
               v27 = 1;
           }

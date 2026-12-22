@@ -805,10 +805,29 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v50; // [esp+0h] [ebp-D6h]
   int v51; // [esp+0h] [ebp-D6h]
   int v52; // [esp+4h] [ebp-D2h] BYREF
+  int v53; // [esp+8h] [ebp-CEh]
+  int v54; // [esp+Ch] [ebp-CAh]
+  int v55; // [esp+10h] [ebp-C6h]
+  int v56; // [esp+14h] [ebp-C2h]
+  int v57; // [esp+18h] [ebp-BEh]
+  hr_int128_t v58; // [esp+1Ch] [ebp-BAh]
+  int64_t v59; // [esp+2Ch] [ebp-AAh]
+  int v60; // [esp+34h] [ebp-A2h]
+  int v61; // [esp+38h] [ebp-9Eh]
+  int v62; // [esp+3Ch] [ebp-9Ah]
+  int v63; // [esp+40h] [ebp-96h]
+  int v64; // [esp+44h] [ebp-92h]
+  int v65; // [esp+48h] [ebp-8Eh]
+  int v66; // [esp+4Ch] [ebp-8Ah]
+  int v67; // [esp+50h] [ebp-86h]
+  hr_int128_t v68; // [esp+54h] [ebp-82h]
+  int v69; // [esp+64h] [ebp-72h]
   char v70[80]; // [esp+68h] [ebp-6Eh] BYREF
   _BYTE v71[8]; // [esp+B8h] [ebp-1Eh] BYREF
   int v72; // [esp+C0h] [ebp-16h]
   int16_t v73; // [esp+C4h] [ebp-12h]
+  int v74; // [esp+C8h] [ebp-Eh]
+  int v75; // [esp+CCh] [ebp-Ah]
   int v76; // [esp+D0h] [ebp-6h]
   int v77; // [esp+D4h] [ebp-2h]
   int v78; // [esp+D8h] [ebp+2h]
@@ -868,6 +887,8 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
       {
         v86 = (int16_t)a9;
         v76 = (int16_t)a8;
+        v75 = (int16_t)a7;
+        v74 = (int16_t)a6;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);
         if ( v104 )
           sub_A30C5(v102, a5, a6, a7, v76, v86, 0);   /* wave 170: asm 0xA32CC */
@@ -1632,7 +1653,9 @@ void ShowColonyInfo_A453F( int16_t a1)
   int v31; // [esp-4h] [ebp-536h]
   int16_t v32; // [esp+0h] [ebp-532h]
   char v34[999]; // [esp+4h] [ebp-52Eh] BYREF
+  char v35; // [esp+3EBh] [ebp-147h] BYREF
   char v36[199]; // [esp+3ECh] [ebp-146h] BYREF
+  char v37; // [esp+4B3h] [ebp-7Fh] BYREF
   char v38[100]; // [esp+4B4h] [ebp-7Eh] BYREF
   _BYTE v39[80]; // [esp+518h] [ebp-1Ah] BYREF
   char v40[32]; // [esp+568h] [ebp+36h] BYREF
@@ -1801,6 +1824,7 @@ void DrawStarSystemNotes_A4989(int16_t a1, uint16_t a2, int a3, int16_t a4, int 
   int16_t v24; // [esp+0h] [ebp-72h]
   int16_t v25; // [esp+4h] [ebp-6Eh]
   char v26; // [esp+6h] [ebp-6Ch]
+  char v27; // [esp+7h] [ebp-6Bh] BYREF
   char v28[200]; // [esp+8h] [ebp-6Ah] BYREF
   _BYTE v29[8]; // [esp+D0h] [ebp+5Eh] BYREF
   int16_t v30 = 0; // [esp+D8h] [ebp+66h]

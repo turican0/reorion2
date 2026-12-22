@@ -2105,6 +2105,7 @@ void sub_EE0B0(int a1, int a2)
         --v21;
         v13 = (uint8_t*)&ships_197F9C[v21];
         v23 = ships_197F9C[v21].owner;
+        v25 = 3753;
         v20 -= 4;
         --v12;
         if ( ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 == v23 && *(char *)(v13 + 100) < 5 && !*(_BYTE *)(v13 + 17) )

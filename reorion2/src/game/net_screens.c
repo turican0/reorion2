@@ -4487,9 +4487,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
   int v21; // eax
   int v22; // eax
   int v23; // eax
-  int v24; // [esp+0h] [ebp-1DDCh] BYREF
-  _BYTE v25[3825]; // [esp+4h] [ebp-1DD8h] BYREF
-  _BYTE v27[3753]; // [esp+EF9h] [ebp-EE3h] BYREF
+  type_net_two_players msg;
   int16_t v28; // [esp+1DA2h] [ebp-3Ah] BYREF
   int v29; // [esp+1DA4h] [ebp-38h] BYREF
   char v30; // [esp+1DA8h] [ebp-34h]
@@ -4562,18 +4560,19 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           v34 -= 3753;
           if ( (v9 & 1) != 0 )
           {
-            v24 = v33;
+            msg.player = v33;
             v10 = (uint8_t)byte_1AB05D[v33];
-            qmemcpy(v25, (void *)((uint8_t*)players_197F98 + v34), 0xEA9u);
+            msg.first = *(type_player *)((uint8_t*)players_197F98 + v34);
+            msg.other = v10;
             v11 = (void *)&players_197F98[v10];
             v12 = numStars_19999A;
-            qmemcpy(v27, v11, sizeof(v27));
+            msg.second = *(type_player *)v11;
             a4 = &v28;
             v13 = numStars_19999A;
             while ( v12 > 0 )
             {
               --v13;
-              v25[--v12 + 3753] = stars_19306C[v13].surrenderTo[v33];
+              msg.surrenderTo[--v12] = stars_19306C[v13].surrenderTo[v33];
             }
             if ( currentPlayer_19999C != v31
               && (uint8_t)byte_1AB05D[v33] != v31
@@ -4583,7 +4582,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             {
               v14 = players_197F98[v32].networkPlayerId;
               v40 = 1;
-              NetSendMessage_F6816(v14, 34, (int)&v24, 0x1DA2u);
+              NetSendMessage_F6816(v14, 34, (int)&msg, sizeof(msg));
             }
             v5 = v33;
             byte_1AB055[v33] &= ~v37;

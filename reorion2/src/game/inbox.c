@@ -127,6 +127,7 @@ void DrawGalaxyMinimap_90C4F(
     }
     v21 = &stars_19306C[k];
     v22 = v41 * (int16_t)v21->x;
+    v35 = mapScaleMax_1999A0;
     v33 = v22 / mapScaleMax_1999A0;
     v32 = v41 * (int16_t)v21->y / mapScaleMax_1999A0;
     v37 = 10 * v33 / v36 + v15 + a6;

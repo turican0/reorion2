@@ -1782,6 +1782,7 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
     v7 = &colonies_192B18[v46];
     if ( v7->owner == a1 && !v7->isOutpost )
     {
+      v36 = 361;
       v9 = IsEvent25AtColony_2341E(361 * v46 / 361);
       if ( !v9 )
       {

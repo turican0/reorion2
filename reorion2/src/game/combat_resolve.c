@@ -2168,6 +2168,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, uint16_t a2, int16_t a3, int16_t a
   int16_t v24[500]; // [esp+6D0h] [ebp-4E8h] BYREF
   _BYTE v25[200]; // [esp+AB8h] [ebp-100h] BYREF
   int v26; // [esp+B80h] [ebp-38h]
+  int v27; // [esp+B84h] [ebp-34h]
   int16_t v28; // [esp+B88h] [ebp-30h]
   int v29; // [esp+B8Ch] [ebp-2Ch]
   int v30; // [esp+B90h] [ebp-28h]
@@ -2225,6 +2226,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, uint16_t a2, int16_t a3, int16_t a
     }
   }
   v26 = (int16_t)v39;
+  v27 = (int16_t)v37;
   v28 = a1;
   CollectCombatShips_E6A0C(v24, a1, v37, &v38, &v31, v39, &v32, &v34);
   v12 = v31;
@@ -2420,6 +2422,7 @@ void sub_E9927_131(type_star *a1)
   int16_t v24 = 0; // [esp+10h] [ebp-2Ch]
   _BYTE v25[8]; // [esp+14h] [ebp-28h] BYREF
   int v26; // [esp+1Ch] [ebp-20h]
+  int v27; // [esp+20h] [ebp-1Ch]
   int v29; // [esp+28h] [ebp-14h]
   int v30; // [esp+2Ch] [ebp-10h]
   type_player *v31; // [esp+30h] [ebp-Ch]
@@ -2527,6 +2530,7 @@ LABEL_18:
       if ( i >= numColonies_199996 )
         numColonies_199996 = i + 1;
       v33 = sub_E9871((int)((_BYTE *)a1), (uint8_t (*)(int))sub_E9869, 113, (int)((_BYTE *)a1));
+      v27 = v33;
       v26 = v32;
       sub_12D75(v8 - colonies_192B18, v33, v32);
       v10 = (int)(intptr_t)v8;

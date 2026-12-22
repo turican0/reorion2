@@ -1547,6 +1547,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   int16_t v24; // [esp+0h] [ebp-8Ah]
   int v25; // [esp+4h] [ebp-86h]
   int v26[8]; // [esp+8h] [ebp-82h] BYREF
+  int64_t v27; // [esp+28h] [ebp-62h]
   int v28[10]; // [esp+30h] [ebp-5Ah] BYREF
   int v29[4]; // [esp+58h] [ebp-32h] BYREF
   hr_int128_t v30; // [esp+68h] [ebp-22h]
