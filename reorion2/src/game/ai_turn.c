@@ -61,7 +61,6 @@ int sub_D108B_131( int a1, int a2, int a3)
 //----- (000D10EE) --------------------------------------------------------
 void sub_D10EE( int a1, int16_t *a2)
 {
-  int v2; // edx
   int v4; // ebx
   int v5; // eax
   int v6; // edx
@@ -77,7 +76,6 @@ void sub_D10EE( int a1, int16_t *a2)
   _BOOL1 v16; // zf
   int v17; // eax
   bool v18; // eax
-  int v19 = 0; // eax
   int v20; // ecx
   char v21; // al
   int v22; // edx
@@ -205,7 +203,7 @@ void sub_D10EE( int a1, int16_t *a2)
   int v139; // [esp+198h] [ebp-3Eh]
   int v140; // [esp+19Ch] [ebp-3Ah]
   int16_t *v141; // [esp+1A0h] [ebp-36h]
-  int v142; // [esp+1A4h] [ebp-32h]
+  type_player *player; // [esp+1A4h] [ebp-32h]
   int v143; // [esp+1A8h] [ebp-2Eh]
   int v144; // [esp+1ACh] [ebp-2Ah]
   int16_t *v145; // [esp+1B0h] [ebp-26h]
@@ -227,13 +225,11 @@ void sub_D10EE( int a1, int16_t *a2)
   int v161; // [esp+1F0h] [ebp+1Ah]
   int v162; // [esp+1F4h] [ebp+1Eh]
   int v163; // [esp+1F8h] [ebp+22h]
-  int16_t *v164; // [esp+1FCh] [ebp+26h]
   int v165; // [esp+200h] [ebp+2Ah]
   int v166; // [esp+204h] [ebp+2Eh]
   int v167; // [esp+208h] [ebp+32h]
   int v168; // [esp+20Ch] [ebp+36h]
   int16_t *v169; // [esp+210h] [ebp+3Ah]
-  int v170; // [esp+214h] [ebp+3Eh]
   int v171; // [esp+218h] [ebp+42h]
   int v172; // [esp+21Ch] [ebp+46h]
   int16_t *v173; // [esp+220h] [ebp+4Ah]
@@ -253,19 +249,16 @@ void sub_D10EE( int a1, int16_t *a2)
 
   v119 = a1;   /* wave 181: v119 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = a1;
-  v142 = (uint8_t*)&players_197F98[v2];
-  v4 = 3002 * a1;
+  player = &players_197F98[a1];
   v139 = 0;
   v140 = (int16_t)sub_D1006(a1);
   v185 = 0;
   v141 = &dword_1AA1C4[a1].unknown0;
-  LOBYTE(v4) = players_197F98[v2].objective == 1;
-  v5 = *(int16_t *)(v142 + 178);
-  v6 = v5 + *(_DWORD *)(v142 + 50);
-  LOBYTE(v6) = v6 < *(_DWORD *)(v142 + 180);
+  v4 = player->objective == 1;
+  v5 = player->surplusBc;
+  v6 = v5 + player->bc < (int32_t)player->totalMaintenance;   /* D1159 setl: signed */
   v184 = v6;
-  if ( (_BYTE)v6 || *(int *)(v142 + 50) < 1500 )
+  if ( (_BYTE)v6 || player->bc < 1500 )
   {
     v7 = 0;
   }
@@ -277,8 +270,8 @@ void sub_D10EE( int a1, int16_t *a2)
   v138 = v7;
   if ( v7 > 10 )
     v138 = 10;
-  ServiceAudioTick_FE8BE(v7, v6, v4, a2);
-  if ( *(_BYTE *)(v142 + 2070) && !v140 )
+  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  if ( player->unknown2070[0] && !v140 )
     v140 = (uint8_t)v4 + 1;
   v8 = numColonies_199996;
   v9 = 361 * numColonies_199996;
@@ -293,22 +286,20 @@ void sub_D10EE( int a1, int16_t *a2)
           UpdatePlayerColonies_E2D72((int16_t)v119, v10);
         if ( v139 <= 0 )
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xCFADF je epilog funkce */
-        v18 = !*(_WORD *)(v142 + 804) || !*(_BYTE *)(v142 + 1440);
+        v18 = !player->unknown804 || !player->unknown1420[20];
         v186 = v18;
         v144 = 0;
         v176 = sub_D8C79(v119);
-        HIWORD(v19) = HIWORD(v142);
         v143 = 0;
         v182 = 0;
         v20 = 0;
-        LOWORD(v19) = *(_BYTE *)(v142 + 40) == 2;
+        v178 = player->objective == 2;
         v121[47] = 0;
-        v178 = v19;
         while ( v20 < v139 )
         {
           v29 = 361 * v120[v20];
           v8 = v29 + (uint8_t*)colonies_192B18;
-          ServiceAudioTick_FE8BE(v29, v6, v29 + (uint8_t*)colonies_192B18, (int16_t *)v10);
+          ServiceAudioTick_FE8BE(0, 0, 0, 0);
           if ( v140 && dword_1AA1D8[planets_1930D4[colonies_192B18[((uint8_t*)v8 - (uint8_t*)colonies_192B18) / 361].planet].star][9]
             || sub_CFF02((char *)v8) )
           {
@@ -426,8 +417,7 @@ LABEL_50:
             || (v44 = 12 * (int16_t)v119, *(int *)((char *)dword_1A745C + v44) < 10)
             || v138 > 1 )
           {
-            v44 = v142;
-            if ( *(_BYTE *)(v142 + 320) == 3 && !v186 )
+            if ( player->techs[41] == 3 && !v186 )
             {
               v45 = off_183558[(int16_t)v119][(int16_t)v176];
               if ( v140 > 0 )
@@ -436,7 +426,7 @@ LABEL_50:
               if ( v45 / 2 < v46 )
                 v46 = v45 / 2;
               v8 = v46 + v45;
-              if ( (_WORD)v178 )
+              if ( v178 )
                 v47 = 100;
               else
                 v47 = 200;
@@ -447,13 +437,12 @@ LABEL_50:
             }
           }
         }
-        ServiceAudioTick_FE8BE(v44, v6, v8, (int16_t *)v10);
+        ServiceAudioTick_FE8BE(0, 0, 0, 0);
         v48 = (int)sub_D0C7F;
         v49 = 1;
         v50 = v139;
         qsort(v120, v139, 1, sub_D0C7F);   /* vlna 84: komparator z asm */
-        v51 = v142;
-        if ( *(_BYTE *)(v142 + 319) == 3 )
+        if ( player->techs[40] == 3 )
         {
           v48 = v139;
           while ( v182 )
@@ -496,18 +485,16 @@ LABEL_50:
             }
           }
         }
-        ServiceAudioTick_FE8BE(v51, v50, v49, (int16_t *)v10);
+        ServiceAudioTick_FE8BE(0, 0, 0, 0);
         if ( v182 )
         {
-          v54 = v142;
-          if ( *(_BYTE *)(v142 + 320) == 3 )
+          if ( player->techs[41] == 3 )
           {
-            v50 = (_WORD)v178 && Random_1247A0(5u) == 1;
+            v50 = v178 && Random_1247A0(5u) == 1;
             v54 = (uint8_t)byte_1A7234[3 * (int16_t)v119];
             if ( v50 >= v54 )
             {
               v48 = v139;
-              v10 = v142 + 1301;
               while ( v182 )
               {
                 v54 = v48--;
@@ -526,7 +513,7 @@ LABEL_50:
                     v54 = Random_1247A0(0x64u);
                     if ( v54 > v50 )
                     {
-                      CreateColonyShipDesign_564CD(v119, (type_ship_design *)(uintptr_t)(v10));
+                      CreateColonyShipDesign_564CD(v119, &player->selectedBlueprint);
                       v49 = v120[v48];
                       v54 = sub_AF7B4((int16_t)v119, 5, v49);
                       v50 = (int16_t)v54;
@@ -555,14 +542,12 @@ LABEL_50:
             }
           }
         }
-        ServiceAudioTick_FE8BE(0, v50, v49, (int16_t *)v10);
-        v164 = (int16_t *)(v142 + 1301);
+        ServiceAudioTick_FE8BE(0, 0, 0, 0);
         v163 = 2 * v140 + 48;
         v158 = 2 * v140 + 35;
         v157 = 2 * v140 + 33;
         v173 = v141 + 1;
         v153 = v140 + 10;
-        v170 = v142 + 806;
         v57 = 350 - 100 * v140;
         v152 = v140 * v140;
         v151 = 100 * v144;
@@ -582,11 +567,11 @@ LABEL_116:
           v149 = v139 - 1;
           v148 = v120[v139 - 1];
           v58 = &colonies_192B18[v148];
-          ServiceAudioTick_FE8BE(361 * v148, (int)(intptr_t)v58, v57, (int16_t *)v10);
+          ServiceAudioTick_FE8BE(0, 0, 0, 0);
           v147 = ((_BYTE *)v58);
           if ( v139 <= 0
-            || *(_DWORD *)(v142 + 50) + *(int16_t *)(v142 + 178) >= *(_DWORD *)(v142 + 180)
-            || *(int16_t *)(v142 + 178) >= 0
+            || player->bc + player->surplusBc >= (int32_t)player->totalMaintenance
+            || player->surplusBc >= 0
             || (uint8_t)v147[240] >= *(int16_t *)(v147 + 233) )
           {
             break;
@@ -604,9 +589,9 @@ LABEL_116:
         memset(&v122, 0, 24);
         if ( dword_1A745C[3 * (int16_t)v119] > 0 )
         {
-          if ( *(_WORD *)(v142 + 804) )
+          if ( player->unknown804 )
           {
-            if ( *(_BYTE *)(v142 + 1440) )
+            if ( player->unknown1420[20] )
             {
               if ( !v186 )
               {
@@ -622,7 +607,7 @@ LABEL_116:
         {
           if ( byte_1A724C[(int16_t)v119] )
           {
-            if ( v143 <= 1 && *(_BYTE *)(v142 + 348) == 3 )
+            if ( v143 <= 1 && player->techs[69] == 3 )
             {
               v123 = 100 * ((uint8_t)byte_1A724C[(int16_t)v119] + 5) - 200 * v143;
               if ( v140 > 0 )
@@ -648,8 +633,7 @@ LABEL_116:
         {
           if ( byte_1A7275[2 * (int16_t)v119] )
           {
-            v62 = v142;
-            if ( *(_BYTE *)(v142 + 468) == 3 && !v186 )
+            if ( player->techs[189] == 3 && !v186 )
             {
               v63 = 100 * ((uint8_t)byte_1A7275[2 * (int16_t)v119] + 5);
               v126 = v63;
@@ -668,7 +652,7 @@ LABEL_116:
         v168 = v148;
         while ( 2 )
         {
-          ServiceAudioTick_FE8BE(v64, v62, v57, (int16_t *)v10);
+          ServiceAudioTick_FE8BE(0, 0, 0, 0);
           v62 = 6;
           v65 = sub_FE96F((int)&v122, 6);
           v66 = (int (*)(uint8_t *, uint8_t *))v48;
@@ -690,24 +674,24 @@ LABEL_116:
               v68 = (uint8_t)v147[240];
               v183 = 0;
               v69 = (int16_t)(v67 - v68);
-              if ( *(int16_t *)(v142 + 178) > 5 && *(int *)(v142 + 50) > 50 )
+              if ( player->surplusBc > 5 && player->bc > 50 )
               {
-                v70 = ISqrt_134C92(*(int16_t *)(v142 + 178));
-                v71 = ISqrt_134C92(*(_DWORD *)(v142 + 50));
+                v70 = ISqrt_134C92(player->surplusBc);
+                v71 = ISqrt_134C92(player->bc);
                 v69 += v70 + ISqrt_134C92(v71);
               }
               v57 = 18;
               memset(&v128, 0, 18);
-              if ( *(int16_t *)(v142 + 900) <= v69 * v154 )
+              if ( (int16_t)player->blueprints[0].cost <= v69 * v154 )
               {
                 v128 = 2;
-                if ( *(int16_t *)(v142 + 999) <= v69 * v155 )
+                if ( (int16_t)player->blueprints[1].cost <= v69 * v155 )
                 {
                   v129 = 16;
                   v128 = 1;
                   if ( !v147[351] )
                   {
-                    if ( *(_BYTE *)(v142 + 448) == 3 )
+                    if ( player->techs[169] == 3 )
                     {
                       v57 = v69 * v156;
                       if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 41) <= v57 )
@@ -717,15 +701,15 @@ LABEL_116:
                              + 4 * *(uint8_t *)(v48 + 1)
                              + 2 * *(uint8_t *)v48
                              + 8;
-                        v72 = *(_WORD *)(v142 + 58);
+                        v72 = player->commandPoints;
                         v183 = 1;
-                        if ( v72 < *(int16_t *)(v142 + 60) )
-                          v136 += 2 * (*(_WORD *)(v142 + 60) - *(_WORD *)(v142 + 58));
+                        if ( v72 < (int16_t)player->usedCommandPoints )
+                          v136 += 2 * (player->usedCommandPoints - player->commandPoints);
                       }
                     }
                     if ( !v147[318] )
                     {
-                      if ( *(_BYTE *)(v142 + 306) == 3 )
+                      if ( player->techs[27] == 3 )
                       {
                         v57 = v69 * v157;
                         if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 8) <= v57 )
@@ -735,13 +719,13 @@ LABEL_116:
                                + 3 * *(uint8_t *)v48
                                + 10
                                + 5 * *(uint8_t *)(v48 + 1);
-                          v73 = *(_WORD *)(v142 + 58);
+                          v73 = player->commandPoints;
                           v181 = 1;
-                          if ( v73 < *(int16_t *)(v142 + 60) )
-                            v135 += 2 * (*(_WORD *)(v142 + 60) - *(_WORD *)(v142 + 58));
+                          if ( v73 < (int16_t)player->usedCommandPoints )
+                            v135 += 2 * (player->usedCommandPoints - player->commandPoints);
                         }
                       }
-                      if ( !v147[350] && *(_BYTE *)(v142 + 447) == 3 )
+                      if ( !v147[350] && player->techs[168] == 3 )
                       {
                         v57 = v69 * v158;
                         if ( (int16_t)GetBuildItemCost_E0DD6(colonies_192B18, 40) <= v57 )
@@ -751,10 +735,10 @@ LABEL_116:
                                + 6 * *(uint8_t *)(v48 + 1)
                                + 4 * *(uint8_t *)v48
                                + 12;
-                          v74 = *(_WORD *)(v142 + 58);
+                          v74 = player->commandPoints;
                           v180 = 1;
-                          if ( v74 < *(int16_t *)(v142 + 60) )
-                            v134 += 2 * (*(_WORD *)(v142 + 60) - *(_WORD *)(v142 + 58));
+                          if ( v74 < (int16_t)player->usedCommandPoints )
+                            v134 += 2 * (player->usedCommandPoints - player->commandPoints);
                         }
                       }
                     }
@@ -764,22 +748,22 @@ LABEL_116:
               if ( sub_E5275(v147) )
               {
                 v57 = 56 * (int16_t)v119;
-                if ( *(int *)((char *)dword_1A72B8 + v57) >= 2 && v69 * v160 >= *(int16_t *)(v142 + 1098) )
+                if ( *(int *)((char *)dword_1A72B8 + v57) >= 2 && v69 * v160 >= (int16_t)player->blueprints[2].cost )
                 {
                   v10 = 5;
                   v130 = 32;
                   v129 = (uint16_t)v129 / 5u;
-                  if ( dword_1A72B8[14 * (int16_t)v119] >= 3 && v69 * v161 >= *(int16_t *)(v142 + 1197) )
+                  if ( dword_1A72B8[14 * (int16_t)v119] >= 3 && v69 * v161 >= (int16_t)player->blueprints[3].cost )
                   {
                     v131 = 64;
                     v130 = 5;
-                    if ( *(_BYTE *)(v142 + 465) == 3
+                    if ( player->techs[186] == 3
                       && dword_1A72B8[14 * (int16_t)v119] >= 4
-                      && *(int16_t *)(v142 + 1296) <= v69 * v162 )
+                      && (int16_t)player->blueprints[4].cost <= v69 * v162 )
                     {
                       v132 = 100;
                     }
-                    if ( *(_BYTE *)(v142 + 334) == 3 )
+                    if ( player->techs[55] == 3 )
                     {
                       v57 = 56 * (int16_t)v119;
                       if ( *(int *)((char *)dword_1A72B8 + v57) >= 5 )
@@ -887,10 +871,7 @@ LABEL_249:
                   goto LABEL_249;
                 }
                 v57 = (int16_t)v148;
-                v119 = (int)v164;
-                qmemcpy(v164, v121, 0x63u);
-                v10 = v119;
-                v48 = (int16_t)v119;
+                memcpy(&player->selectedBlueprint, v121, sizeof(type_ship_design));
                 v81 = sub_AF7B4((int16_t)v119, 5, v57);
                 v62 = v81;
                 if ( (int16_t)v81 != -1 )
@@ -961,7 +942,7 @@ LABEL_203:
                   }
                   else
                   {
-                    v99 = (int16_t *)(99 * v98 + v170);
+                    v99 = (int16_t *)&player->blueprints[v98];
                   }
                   v62 = (int)v169;
                   v57 = sub_D108B(v119, (int)v169, (int)v99);
@@ -981,10 +962,9 @@ LABEL_203:
                         v169[58] = -1;
                       }
                       v101 = v175;
-                      v119 = (int)v169;
-                      qmemcpy(v169, v99, 0x63u);
-                      v10 = v119;
-                      *(_WORD *)(v119 + 94) = v101;
+                      memcpy(v169, v99, sizeof(type_ship_design));
+                      v10 = (int)v169;
+                      ((type_ship *)v169)->design.cost = v101;
                       v102 = (int16_t)v149;
                       v103 = -((v10 - (uint8_t*)ships_197F9C) / 129 + 100);
                       v104 = &v120[(int16_t)v149];
@@ -1037,7 +1017,7 @@ LABEL_203:
               if ( v147[332] )
               {
                 v57 = (int16_t)v148;
-                CreateTransportDesign_5663E(v119, (type_ship_design *)(uintptr_t)((int)v164));
+                CreateTransportDesign_5663E(v119, &player->selectedBlueprint);
                 v111 = sub_AF7B4((int16_t)v119, 5, v57);
                 v62 = v111;
                 if ( (int16_t)v111 == -1 )
@@ -1101,7 +1081,7 @@ LABEL_247:
         }
       }
     }
-    ServiceAudioTick_FE8BE(v12, v6, v8, (int16_t *)v10);
+    ServiceAudioTick_FE8BE(0, 0, 0, 0);
     if ( (uint8_t)IsColonyBlockaded_DF8C1((type_colony *)(uintptr_t)(v11)) || *(_BYTE *)(v10 + ((int)(intptr_t)dword_1AA1EC) + 5) || v184 )
       break;
 LABEL_28:
