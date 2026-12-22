@@ -642,7 +642,7 @@ int64_t ShowCannotAffordLeader_92CF8(int a1, int a2)
   }
   while ( v5 );
   v6 = FormatLeaderTitle_97588(a1, 1);
-  sprintf(v8, (char *)v9, (uint32_t)players_197F98[currentPlayer_19999C].bc, v6, a2);
+  sprintf(v8, (char *)v9, players_197F98[currentPlayer_19999C].bc, v6, a2);
   result = (unsigned int)ShowLeaderDialog_94B3A((int)v8, 0, a1, v9, (int16_t)v4);
   byte_199F15 = -1;
   return result;
@@ -5011,7 +5011,7 @@ int16_t TryHireLeader_98062( int a1)
   v4 = 0;
   if ( leaders_1930DC[v1].status == 4 )
   {
-    if ( v3 <= (uint32_t)players_197F98[currentPlayer_19999C].bc )
+    if ( v3 <= players_197F98[currentPlayer_19999C].bc )
     {
       v5 = OfferLeaderHire_92D72(v1);   /* 980C7 mov cl, al */
       return v5;

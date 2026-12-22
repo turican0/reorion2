@@ -425,7 +425,7 @@ void sub_62E98()
       v3 = (int16_t *)(4 * j
                      + 288 * planets_1930D4[players_197F98[i].homePlayerId].star
                      + dword_19B884);
-      if ( v0 < *(_DWORD *)v3 )
+      if ( v0 < *(int32_t *)v3 )
         v0 = *v3;
     }
     v4 = 1;

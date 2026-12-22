@@ -1574,8 +1574,8 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     if ( v11 < 0xA )
       v11 = 10;
     v12 = (int16_t)v32;
-    if ( (uint32_t)players_197F98[v12].bc )
-      v28 = (uint32_t)players_197F98[v12].bc / (int)v11 / 10;
+    if ( players_197F98[v12].bc )
+      v28 = players_197F98[v12].bc / (int)v11 / 10;
     else
       v28 = 0;
     if ( (int16_t)v28 > 10 )
@@ -1647,8 +1647,8 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     v16 = 10;
   v17 = 10 * v8 * v16;
   v18 = &players_197F98[(int16_t)v32];
-  if ( v17 > (uint32_t)v18->bc )
-    v17 = (uint32_t)v18->bc;
+  if ( v17 > v18->bc )
+    v17 = v18->bc;
   v19 = v17 >= 100 ? 100 * (v17 / 100) : 10 * (v17 / 10);
   if ( !v19 )
     return 0;
@@ -4372,7 +4372,7 @@ LABEL_67:
             v16[v15].unknown2191[v39] = 0;
             v18 = ((int)(intptr_t)v17) + v14 * 2;
             if ( v17->unknown2103[v14] == -1
-              || (v40 = (int16_t)v35[v14 + 24], (uint32_t)v17->unknown2135[v44] <= v40) )
+              || (v40 = (int16_t)v35[v14 + 24], v17->unknown2135[v44] <= v40) )
             {
               players_197F98[i].unknown2070[0] = Random_1247A0(0x14u) + 20;
               if ( (int16_t)v46 > 0 )
@@ -4603,7 +4603,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
       v17 = (uint8_t*)&players_197F98[v48] + 4 * a2;
       if ( *(int *)(v17 + 2135) >= 200 && players_197F98[v48].unknown2103[a2] != -1 )
       {
-        v18 = -*(_DWORD *)(v17 + 2135) / 20;
+        v18 = -*(int32_t *)(v17 + 2135) / 20;
         if ( (int16_t)v18 < (int16_t)v53 )
         {
           v54 = 115;

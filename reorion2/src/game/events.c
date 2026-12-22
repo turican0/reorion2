@@ -1623,7 +1623,7 @@ LABEL_159:
             goto LABEL_152;
           v39 = &players_197F98[v37];
           v56 = Random_1247A0(0x15u) + 29;
-          v40 = v56 * (uint32_t)v39->bc;
+          v40 = v56 * v39->bc;
           v56 = 100;
           v27 = v40 / 0x64;
           if ( g_orion150 && (int)v27 > 0x7FFF )   /* 1.50 022B8C: sub_1E29DD */

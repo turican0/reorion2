@@ -926,7 +926,7 @@ void sub_F1075(int a1, int a2)
   v36 = v28 + 24;
   v32 = 0;
   v35 = v34 + 14;
-  while ( (int16_t)v32 < *(_DWORD *)(dword_1AA250 + 1148) )
+  while ( (int16_t)v32 < *(int32_t *)(dword_1AA250 + 1148) )
   {
     v26 = 82 * (int16_t)v32;
     v30 = v36;

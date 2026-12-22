@@ -743,7 +743,7 @@ char HireLeaderDialog_C7ADA(int a1)
     word_1831C6 = (int16_t)v5;
   }
   v6 = &players_197F98[(int16_t)v1];
-  if ( (int16_t)sub_97A29(v1, word_1831C6) <= (uint32_t)v6->bc )
+  if ( (int16_t)sub_97A29(v1, word_1831C6) <= v6->bc )
     word_1A1238 = 0;
   else
     word_1A1238 = 2;
@@ -789,7 +789,7 @@ char HireLeaderDialog_C7ADA(int a1)
       {
         v8 = word_1831C6;
         v11 = &players_197F98[word_1831B0];
-        if ( (int16_t)sub_97A29(currentPlayer_19999C, word_1831C6) <= (uint32_t)v11->bc )
+        if ( (int16_t)sub_97A29(currentPlayer_19999C, word_1831C6) <= v11->bc )
         {
           word_1A1238 = 3;
           v4 = 1;

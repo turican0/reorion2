@@ -4002,7 +4002,7 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
     byte_19A744[v5] = v3;
   }
   while ( (int16_t)v4 < 15 );
-  v6 = (uint32_t)players_197F98[a1].bc;
+  v6 = players_197F98[a1].bc;
   if ( v6 > 32000 )
     v6 = 32000;
   v7 = 20 * (v6 / 20);
@@ -4030,7 +4030,7 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
   {
     v9 = i;
     sprintf(&byte_19A744[50 * i], "  %d BC", amounts[i]);
-    if ( amounts[v9] > (uint32_t)players_197F98[a1].bc )
+    if ( amounts[v9] > players_197F98[a1].bc )
       v23[v9] = 0;
   }
   LoadLbxMessage_249F9(aJimtextLbx_0, 46, &byte_19A744[50 * (int16_t)v27], 40);

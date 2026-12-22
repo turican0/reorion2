@@ -1125,7 +1125,7 @@ void sub_D0D2F(int16_t *a1)
   HIWORD(v2) = HIWORD(players_197F98);
   v3 = &players_197F98[(int16_t)a1];
   LOWORD(v2) = *(_WORD *)((uint8_t*)v3 + 180);
-  v4 = 3 * (uint32_t)v3->bc;
+  v4 = 3 * v3->bc;
   v24 = v2;
   v5 = (v4 - (__CFSHL__(v4 >> 31, 2) + 4 * (v4 >> 31))) >> 2;
   v6 = v5;
@@ -1162,8 +1162,8 @@ void sub_D0D2F(int16_t *a1)
         {
           v10 = &players_197F98[(int16_t)a1];
           v20 = (int16_t)v24;
-          if ( (int16_t)v24 + v21 < (uint32_t)v10->bc
-            && (dword_1AA1EC[(int16_t)v7].unknown4[1] || v6 <= (uint32_t)v10->bc - v21 - v20) )
+          if ( (int16_t)v24 + v21 < v10->bc
+            && (dword_1AA1EC[(int16_t)v7].unknown4[1] || v6 <= v10->bc - v21 - v20) )
           {
             v11 = (int16_t)CanCompleteBuildItem_E0FA4(&colonies_192B18[(int16_t)v7]);
             if ( (unsigned int)(int16_t)v11 > 0x32 )

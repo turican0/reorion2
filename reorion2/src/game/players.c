@@ -682,7 +682,7 @@ void sub_E4B5F_131( int a1, int a2)
         LOBYTE(v13) = 63;
       sub_10278D(a2, a2, v13);
       v3->totalFreighters += (uint16_t)v2->totalFreighters;
-      v3->bc += (uint32_t)v2->bc;
+      v3->bc += v2->bc;
       v2->unknown3680[18] = -1;
       sub_E45FF(((int)(intptr_t)v2));
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */

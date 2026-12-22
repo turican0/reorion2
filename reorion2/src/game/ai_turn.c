@@ -3899,7 +3899,7 @@ void sub_D7439()
         if ( v12 )
         {
           v5 = (int16_t)sub_97A29(v0, v3);
-          if ( v5 + 50 < (uint32_t)players_197F98[v1].bc )
+          if ( v5 + 50 < players_197F98[v1].bc )
           {
             v11 = 1;
             players_197F98[v1].bc -= v5;
@@ -5228,7 +5228,7 @@ int sub_D8ED2( int a1, int a2, int a3, _BYTE *a4, _BYTE *a5, _WORD *a6, int a7)
     v44 = 0;
     v40 = ((char *)v7);
     v18 = (int16_t)v7->buildProgress;
-    v43 = (uint32_t)players_197F98[v52].bc;
+    v43 = players_197F98[v52].bc;
     while ( v42 < 7 && v18 + v43 > 0 && a3 > v44 )
     {
       v19 = *(int16_t *)(v40 + 277);
