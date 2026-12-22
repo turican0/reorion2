@@ -1245,8 +1245,7 @@ extern void sub_4AA36();
 extern int LoadCombatPlanetPicture_4B01A();
 // plna signatura: bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2);
 extern bool CombatUnitHasWorkingSystem_4B0D3();
-// plna signatura: char sub_4B11E( int a1, int a2, int a3);
-extern char sub_4B11E();
+void sub_4B11E(int player, int place, int item);
 // plna signatura: void sub_4B184( int a1, int a2, int a3);
 extern void sub_4B184();
 // plna signatura: void sub_4B9E1( int a1);
@@ -1263,18 +1262,14 @@ extern int sub_4CFE7();
 extern void sub_4D10E();
 // plna signatura: void sub_4D141();
 extern void sub_4D141();
-// plna signatura: void sub_4D18E();
-extern void sub_4D18E();
+void sub_4D18E();
 // plna signatura: int sub_4D78E( int a1);
 extern int sub_4D78E();
 // plna signatura: void sub_4DAB2();
 extern void sub_4DAB2();
-// plna signatura: void sub_4DD6B();
-extern void sub_4DD6B();
-// plna signatura: char AddRelationEvent_4E3B5(int a1, int a2, int a3, int a4, int a5, int a6);
-extern char AddRelationEvent_4E3B5();
-// plna signatura: void sub_4EA03(int a1, int a2, int a3, int a4, int a5);
-extern void sub_4EA03();
+void sub_4DD6B();
+void AddRelationEvent_4E3B5(int points, int playerId, int judgeId, int event, int place, int item);
+void sub_4EA03(int player, int enemy, int place);
 // plna signatura: void sub_4EB06();
 extern void sub_4EB06();
 // plna signatura: char sub_4F0DC(int a1, int a2);
@@ -1313,8 +1308,7 @@ extern void sub_50DAC();
 extern int GetPlayerRelation_50FDF();
 // plna signatura: void DeclareWar_51078( int a1, int a2);
 extern void DeclareWar_51078();
-// plna signatura: void BreakTreaty_5138E( int a1, int a2);
-extern void BreakTreaty_5138E();
+void BreakTreaty_5138E(int playerId, int otherId);
 // plna signatura: void CancelResearchTreaty_5175B( int a1, int a2);
 extern void CancelResearchTreaty_5175B();
 // plna signatura: void CancelTradeTreaty_519AC( int a1, int a2);
@@ -5332,8 +5326,7 @@ void sub_DBB29(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argum
 void sub_DBB9F( int a1, int a2, int a3, int a4, int16_t *a5, _WORD *a6, _DWORD *a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);
 void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DBCC8(int a1, int a2, int a3, _DWORD *a4, _DWORD *a5);
-void sub_DBCC8(int a1, int a2, int *a3, _DWORD *a4, _DWORD *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_DBCC8(int a1, int a2, int *a3, int *a4, int *a5);
 int sub_DBDB8(int a1, int a2);   /* wave 184: count */
 // plna signatura: int sub_DBE84( int a1);
 void sub_DBE84(int a1);
@@ -6037,8 +6030,7 @@ extern void sub_F8F98();
 void sub_F93E3(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_F9711(int a1, int a2, int a3);
 extern int sub_F9711();
-// plna signatura: char AddRelationEventOrSend_F975C( int a1, int a2, int a3, int a4, int a5, int a6);
-extern char AddRelationEventOrSend_F975C();
+void AddRelationEventOrSend_F975C(int points, int player, int judge, int event, int place, int item);
 // plna signatura: _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6);
 _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_F9C58(char *a1);

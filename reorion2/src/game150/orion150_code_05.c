@@ -2,58 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001E4717) --------------------------------------------------------
-void sub_1E4717(int a1, int a2)
-{
-  char v2; // zf
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  int v6; // eax
-
-  a2 = (int16_t)a2;
-  if ( a2 <= 0 )
-    goto LABEL_19;
-  v6 = 361 * *(int16_t *)(a1 - 24);
-  if ( *(_BYTE *)(((int)(intptr_t)colonies_192B18) + v6 + 337) == 1 )
-  {
-    if ( *(_BYTE *)&unk_23F094 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 430) == 3 )
-      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 25);
-    if ( *(_BYTE *)&unk_23F091 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 364) == 3 )
-      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 15);
-  }
-  else if ( !*(_BYTE *)(((int)(intptr_t)colonies_192B18) + v6 + 352) )
-  {
-LABEL_17:
-    sub_1E1F52(((int)(intptr_t)players_197F98), 3753 * (int16_t)dword_19988E);
-    if ( v2 )
-      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 5);
-LABEL_19:
-    v3 = ((int)(intptr_t)combatUnits_192864);
-    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 170) = 0;
-    v4 = sub_1E2D5C(v3);
-    *(_WORD *)(v4 + 173) = -1;
-    *(_BYTE *)(v4 + 175) = 0;
-    *(_WORD *)(v4 + 192) = 0;
-    *(_WORD *)(v4 + 59) = 0;
-    CalcDesignCombatStats_36470(v4);
-    v5 = ((int)(intptr_t)combatUnits_192864);
-    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 254) = 0;
-    *(_WORD *)(v5 + 308) = 0;
-    if ( *(_WORD *)(a1 - 28) )
-      LoadCombatPlanetPicture_4B01A(*(_WORD *)(a1 - 24));
-    JUMPOUT(0x49A3B);
-  }
-  if ( *(_BYTE *)&unk_23F092 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 454) == 3 )
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 32);
-  if ( *(_BYTE *)&unk_23F093 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 280) == 3 )
-    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 1);
-  goto LABEL_17;
-}
-// 4B015: control flows out of bounds to 49A3B
-// 4AF9D: variable 'v2' is possibly undefined
-// 19988E: using guessed type int dword_19988E;
-
 //----- (001E4833) --------------------------------------------------------
 int sub_1E4833(int a1, int a2, int a3)
 {
@@ -5019,4 +4967,12 @@ char sub_1E8053()
 // 1784DF: using guessed type _BYTE byte_1784DF[10];
 // 199CB2: using guessed type char galaxySize_199CB2;
 // 199CB5: using guessed type char byte_199CB5;
+
+//----- (001E80A3) --------------------------------------------------------
+char sub_1E80A3()
+{
+  sub_1E8053();
+  sub_11BE4_131();
+  return sub_1E7FFF();
+}
 

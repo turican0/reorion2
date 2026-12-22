@@ -2884,7 +2884,8 @@ LABEL_94:
     {
       if ( v4 == 79 )
       {
-        v1 = (_BYTE *)((int (*)())(void*)PrintWrappedTextAlt_103D53)(v21->unknown39, v21->unknown16, v21->unknown20);
+        v1 = (_BYTE *)PrintWrappedTextAlt_103D53(v21->unknown6, v21->unknown10, v21->unknown14, v21->unknown2,
+                          v21->unknown39, v21->unknown16, v21->unknown20);
         fmtTextState_1ACF14->unknown2 = PORT_TO32(v1);
       }
       goto LABEL_4;

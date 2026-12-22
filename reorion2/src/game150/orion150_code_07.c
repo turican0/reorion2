@@ -2,19 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001EE553) --------------------------------------------------------
-int * sub_1EE553()
-{
-  _BYTE v1[112]; // [esp+Ch] [ebp-70h] BYREF
-
-  if ( dword_23F16E )
-    sub_1EE50F(v1, (_BYTE *)0x64, (uint32_t *)dword_23DD00, ((int)(intptr_t)(eseg + 0x1C1F6)), dword_23F16E + 8, 0);
-  return sub_1EE50F(v1, (_BYTE *)0x64, (uint32_t *)dword_23DD0A, ((int)(intptr_t)(eseg + 0x1C1FA)), ((int)(intptr_t)(ccode + 0x159549)), 0);
-}
-// 23DD00: using guessed type _DWORD dword_23DD00[2];
-// 23DD0A: using guessed type _DWORD dword_23DD0A[2];
-// 23F16E: using guessed type _DWORD dword_23F16E;
-
 //----- (001EE677) --------------------------------------------------------
 int * sub_1EE677()
 {
@@ -15268,5 +15255,36 @@ int sub_215D47(int a1, int a2)
 }
 // 13CAF6: using guessed type int nfree(_DWORD);
 // 22C6C0: using guessed type int (*off_22C6C0)(int, int, int, int);
+// 2477DF: using guessed type _BYTE byte_2477DF[2];
+
+//----- (00215DBF) --------------------------------------------------------
+int sub_215DBF(int a1, int a2)
+{
+  int v2; // eax
+  _DWORD *v3; // ebx
+  _DWORD *v4; // eax
+
+  *(_DWORD *)(*(_DWORD *)(*(_DWORD *)(a2 + 16) + 4) + 12) = ((int)(intptr_t)(eseg + 0x17606));
+  sub_215773(a2, byte_2477DF, a1, ((int)(intptr_t)(eseg + 0x1D212)));
+  ((int (*)())off_22AF90)(a2, -1, ((int)(intptr_t)(eseg + 0x980)), ((int)(intptr_t)(dseg + 0x6079)));
+  v2 = *(_DWORD *)(*(_DWORD *)(a2 + 16) + 4);
+  *(_BYTE *)(v2 + 27) = 1;
+  v3 = ((_DWORD *)(uintptr_t)*(uint32_t *)(v2 + 4));
+  if ( v3 )
+  {
+    do
+    {
+      v4 = v3;
+      v3 = (_DWORD *)*v3;
+      nfree(v4);
+    }
+    while ( v3 );
+    v2 = *(_DWORD *)(*(_DWORD *)(a2 + 16) + 4);
+  }
+  *(_DWORD *)(v2 + 4) = 0;
+  return 0;
+}
+// 13CAF6: using guessed type int nfree(_DWORD);
+// 22AF90: using guessed type int (*off_22AF90)(int, int, int, int);
 // 2477DF: using guessed type _BYTE byte_2477DF[2];
 

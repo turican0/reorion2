@@ -1253,7 +1253,7 @@ int CalcTribute_E1FC7(int a1, int a2)
   int result; // eax
 
   result = ((int16_t)players_197F98[a2].bcProduced - *(_DWORD *)((uint8_t *)&players_197F98[a2] + 3704))
-         * (int16_t)players_197F98[a2].unknown1599[a1]
+         * players_197F98[a2].tributes[a1]
          / 20;
   if ( result < 0 )
     return 0;

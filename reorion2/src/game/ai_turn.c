@@ -7051,7 +7051,7 @@ void sub_DBC5C( int a1, int a2, int a3, int16_t *a4, _WORD *a5, _DWORD *a6)
 
 
 //----- (000DBCC8) --------------------------------------------------------
-void sub_DBCC8(int a1, int a2, int *a3, _DWORD *a4, _DWORD *a5)
+void sub_DBCC8(int a1, int a2, int *a3, int *a4, int *a5)
 {
   int star;
   int v7; // [esp+4h] [ebp-28h] BYREF

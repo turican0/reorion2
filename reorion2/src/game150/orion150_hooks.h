@@ -121,7 +121,7 @@ int Hook150_1E2AE8(int a1, char *ecx);
 /* call->call hooks at single call sites (the hooked call names the hook, marker "1.50 <site>") */
 int16_t Hook150_1E1ED8(void);
 int Hook150_1E1ECB(int handle);
-char Hook150_1E0793(int a1, int a2, int a3, int a4, int a5, int a6);
+void Hook150_1E0793(int points, int player, int judge, int event, int place, int item);
 int Hook150_1E25C8(int a1, int a2, int a3);
 int Hook150_1E25B8(int a1, int a2, int a3);
 int Hook150_1E0C0C(int a1, int a2, int a3);

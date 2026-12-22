@@ -1932,7 +1932,7 @@ int sub_1E0654(int a1, int a2, int a3, int a4);
 int sub_1E0662(int a1, int a2, int a3, int a4);
 int sub_1E0670(int a1, int a2, int a3, int a4);
 int sub_1E067E(int a1, int a2);
-char sub_1E0793(int a1, int a2, int a3, int a4, int a5, int a6);
+char sub_1E0793();
 char sub_1E079A(char *a1, char *a2);
 void sub_1E07A4(void);
 _BOOL1 sub_1E07CB(char *a1, int a2);

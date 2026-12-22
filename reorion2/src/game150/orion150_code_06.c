@@ -2,14 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001E80A3) --------------------------------------------------------
-char sub_1E80A3()
-{
-  sub_1E8053();
-  sub_11BE4_131();
-  return sub_1E7FFF();
-}
-
 //----- (001E80C7) --------------------------------------------------------
 int sub_1E80C7()
 {
@@ -6320,4 +6312,17 @@ int * sub_1EE50F(_BYTE *a1, _BYTE *a2, uint32_t *a3, ...)
   }
   return result;
 }
+
+//----- (001EE553) --------------------------------------------------------
+int * sub_1EE553()
+{
+  _BYTE v1[112]; // [esp+Ch] [ebp-70h] BYREF
+
+  if ( dword_23F16E )
+    sub_1EE50F(v1, (_BYTE *)0x64, (uint32_t *)dword_23DD00, ((int)(intptr_t)(eseg + 0x1C1F6)), dword_23F16E + 8, 0);
+  return sub_1EE50F(v1, (_BYTE *)0x64, (uint32_t *)dword_23DD0A, ((int)(intptr_t)(eseg + 0x1C1FA)), ((int)(intptr_t)(ccode + 0x159549)), 0);
+}
+// 23DD00: using guessed type _DWORD dword_23DD00[2];
+// 23DD0A: using guessed type _DWORD dword_23DD0A[2];
+// 23F16E: using guessed type _DWORD dword_23F16E;
 

@@ -1600,9 +1600,9 @@ LABEL_24:
       while ( *v9 );
       strcpy(v9, v16);
     }
-    if ( curPlayerPtr_192BD8->unknown1599[*(int16_t *)(v14 + 2)] )
+    if ( curPlayerPtr_192BD8->tributes[*(int16_t *)(v14 + 2)] )
       break;
-    if ( players_197F98[*(int16_t *)(v14 + 2)].unknown1599[currentPlayer_19999C] )
+    if ( players_197F98[*(int16_t *)(v14 + 2)].tributes[currentPlayer_19999C] )
     {
       v12 = v15 - 1;   /* vlna 122: asm `lea edi, var_120 / dec edi` - je to v15, ne &v14 */
       do
@@ -1610,7 +1610,7 @@ LABEL_24:
       while ( *v12 );
       strcpy(v12, (char *)&off_17A37E);
       strcpy(v16, byte_1AD284);
-      if ( players_197F98[*(int16_t *)(v14 + 2)].unknown1599[currentPlayer_19999C] == 1 )
+      if ( players_197F98[*(int16_t *)(v14 + 2)].tributes[currentPlayer_19999C] == 1 )
         v11 = 5;
       else
         v11 = 10;
@@ -1643,7 +1643,7 @@ LABEL_54:
   while ( *v10 );
   strcpy(v10, (char *)&off_17A37E);
   strcpy(v16, byte_1AD2D4);
-  if ( curPlayerPtr_192BD8->unknown1599[*(int16_t *)(v14 + 2)] == 1 )
+  if ( curPlayerPtr_192BD8->tributes[*(int16_t *)(v14 + 2)] == 1 )
     v11 = 5;
   else
     v11 = 10;

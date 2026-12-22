@@ -41,7 +41,7 @@ void sub_252D5()
               if ( *(char *)(v4 + 1575) >= 1 && *(char *)(v4 + 1575) <= 3
                 || (v5 = &players_197F98[i], v6 = ((int)(intptr_t)v5) + j, *(_BYTE *)(v6 + 1583))
                 || *(_BYTE *)(v6 + 1591)
-                || (int16_t)v5->unknown1599[j] < 0 )
+                || v5->tributes[j] < 0 )
               {
                 v15 = 2;
               }
@@ -58,7 +58,7 @@ void sub_252D5()
                   v11 = -2 * *(_WORD *)(v8 + 1631) + word_180CE8;
                 else
                   v11 = word_180CDC[players_197F98[i].personality]
-                      - 2 * (uint16_t)players_197F98[i].unknown1631[j];
+                      - 2 * (uint16_t)players_197F98[i].eventSizes[j];
                 if ( (int)Random_1247A0(0x64u) < v11 || v15 == 2 )
                 {
                   v12 = j + (uint8_t *)&players_197F98[i];
@@ -68,7 +68,7 @@ void sub_252D5()
                 }
                 else
                 {
-                  players_197F98[i].unknown1615[j] = 0;
+                  players_197F98[i].events[j] = 0;
                 }
               }
               else
@@ -76,7 +76,7 @@ void sub_252D5()
                 v9 = (int16_t)(2 * *(_WORD *)(v8 + 1631));
                 if ( (int)Random_1247A0(0x64u) >= v9 )
                 {
-                  players_197F98[i].unknown1615[j] = 0;
+                  players_197F98[i].events[j] = 0;
                 }
                 else
                 {
@@ -276,7 +276,7 @@ LABEL_51:
   v20 = 0;
   while ( v19 < numPlayers_199998 )
   {
-    if ( (int16_t)players_197F98[v0].unknown1599[i] < 0 )
+    if ( players_197F98[v0].tributes[i] < 0 )
       v20 = 1;
     ++v19;
   }
@@ -661,9 +661,9 @@ void sub_25DF1()
                 v36 += 50;
               if ( players_197F98[i].researchTreaties[nn] )
                 v36 += 50;
-              if ( players_197F98[i].unknown1599[nn] == 1 )
+              if ( players_197F98[i].tributes[nn] == 1 )
                 v36 += 50;
-              if ( players_197F98[i].unknown1599[nn] == 2 )
+              if ( players_197F98[i].tributes[nn] == 2 )
                 v36 += 100;
               for ( i1 = 0; i1 < numPlayers_199998; ++i1 )
               {

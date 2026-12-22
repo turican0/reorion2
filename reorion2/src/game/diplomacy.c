@@ -552,7 +552,7 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
   v3 = &players_197F98[v7];
   v4 = (_BYTE *)((uint8_t*)v3 + v6);
   a3[1] = 0;
-  if ( v4[1583] == 1 || v4[1591] == 1 || (int16_t)v3->unknown1599[v6] > 0 || v4[1575] == 1 || v4[1575] == 2 )
+  if ( v4[1583] == 1 || v4[1591] == 1 || v3->tributes[v6] > 0 || v4[1575] == 1 || v4[1575] == 2 )
     a3[1] = 1;
   if ( !(uint16_t)CanProposeTreaty_5265E(v7, v6, 7u)
     && !(uint16_t)CanProposeTreaty_5265E(v7, v6, 8u)
@@ -852,7 +852,7 @@ void BreakTreatyMenu_180D4( int a1, int a2)
     v14[0] = 1;
   if ( players_197F98[a1].researchTreaties[a2] == 1 )
     v14[1] = 1;
-  if ( (int16_t)players_197F98[a1].unknown1599[a2] > 0 )
+  if ( players_197F98[a1].tributes[a2] > 0 )
     v14[2] = 1;
   if ( players_197F98[a1].foreignPolicies[a2] == 1 )
     v14[3] = 1;
@@ -906,7 +906,7 @@ void BreakTreatyMenu_180D4( int a1, int a2)
       v9 = a1;
       v8 = a2;
       word_19AA36 = -1;
-      if ( players_197F98[a1].unknown1599[a2] == 1 )
+      if ( players_197F98[a1].tributes[a2] == 1 )
         v10 = 9;
       else
         v10 = 10;
@@ -1764,7 +1764,7 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
         sub_E4AB3(a4, currentPlayer_19999C, (uint8_t)diplomacyPartner_19AA66);
       break;
     case 3:
-      players_197F98[currentPlayer_19999C].unknown1599[(uint8_t)diplomacyPartner_19AA66] = a5;
+      players_197F98[currentPlayer_19999C].tributes[(uint8_t)diplomacyPartner_19AA66] = a5;
       break;
     case 4:
       GivePlayerTech_E4204(&players_197F98[(uint8_t)diplomacyPartner_19AA66], a2, v11);
@@ -4212,7 +4212,7 @@ LABEL_34:
         goto LABEL_35;
       case 0x86:
         a24[(int16_t)outlen] = 0;
-        v43 = players_197F98[a25].unknown1663[a26];
+        v43 = players_197F98[a25].eventPlaces[a26];
         goto LABEL_38;
       case 0x87:
         a24[(int16_t)outlen] = 0;
@@ -4288,7 +4288,7 @@ LABEL_64:
       case 0x8D:
         a24[(int16_t)outlen] = 0;
         v36 = a24;
-        v37 = (type_star *)(TECHNAME_AT(19 * players_197F98[a25].unknown1647[a26]));
+        v37 = (type_star *)(TECHNAME_AT(19 * players_197F98[a25].eventItems[a26]));
         goto LABEL_90;
       case 0x8E:
         a24[(int16_t)outlen] = 0;
@@ -4386,7 +4386,7 @@ LABEL_45:
         goto LABEL_46;
       case 0x93:
         a24[(int16_t)outlen] = 0;
-        v43 = players_197F98[a25].unknown1663[a26];
+        v43 = players_197F98[a25].eventPlaces[a26];
 LABEL_38:
         v36 = a24;
         v37 = &stars_19306C[v43];

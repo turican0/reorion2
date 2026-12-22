@@ -2,12 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001E1144) --------------------------------------------------------
-void sub_1E1144(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-  InitNewGame_12479_131(a1, a2, a3, a4, a5, a6);
-}
-
 //----- (001E1164) --------------------------------------------------------
 void sub_1E1164()
 {
@@ -3085,4 +3079,24 @@ void sub_1E240E(int a1, int a2, int a3, int a4, int a5)
 }
 // EB0BE: control flows out of bounds to EB0C3
 // 1E2412: control flows out of bounds to EB0CA
+
+//----- (001E242E) --------------------------------------------------------
+void sub_1E242E(int a1, int a2, int a3, int a4, int a5)
+{
+  int v5; // eax
+
+  a1 = (int16_t)a1;
+  if ( a1 == *(_WORD *)(a5 - 16) )
+  {
+    v5 = *(char *)(a2 + ((int)(intptr_t)(dseg + 0x32F8C)));
+    if ( (_WORD)v5 == *(_WORD *)(a5 - 28) )
+    {
+      ServiceAudioTick_FE8BE(v5, a2, a4, a3);
+      JUMPOUT(0xEB057);
+    }
+  }
+  JUMPOUT(0xEB05E);
+}
+// EB052: control flows out of bounds to EB057
+// 1E2432: control flows out of bounds to EB05E
 

@@ -2,13 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001E3633) --------------------------------------------------------
-int sub_1E3633(int result, int a2)
-{
-  *(_BYTE *)(a2 + 21) = *(_BYTE *)(result + ((int)(intptr_t)(ecode + 0x34F7)));
-  return result;
-}
-
 //----- (001E3645) --------------------------------------------------------
 int sub_1E3645(int result, int a2, int a3)
 {
@@ -2507,4 +2500,56 @@ void sub_1E469C(int a1, int a2, int a3)
 // 182AB7: using guessed type int16_t word_182AB7;
 // 192C74: using guessed type int dword_192C74[];
 // 19999A: using guessed type int dword_19999A;
+
+//----- (001E4717) --------------------------------------------------------
+void sub_1E4717(int a1, int a2)
+{
+  char v2; // zf
+  int v3; // eax
+  int v4; // eax
+  int v5; // eax
+  int v6; // eax
+
+  a2 = (int16_t)a2;
+  if ( a2 <= 0 )
+    goto LABEL_19;
+  v6 = 361 * *(int16_t *)(a1 - 24);
+  if ( *(_BYTE *)(((int)(intptr_t)colonies_192B18) + v6 + 337) == 1 )
+  {
+    if ( *(_BYTE *)&unk_23F094 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 430) == 3 )
+      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 25);
+    if ( *(_BYTE *)&unk_23F091 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 364) == 3 )
+      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 15);
+  }
+  else if ( !*(_BYTE *)(((int)(intptr_t)colonies_192B18) + v6 + 352) )
+  {
+LABEL_17:
+    sub_1E1F52(((int)(intptr_t)players_197F98), 3753 * (int16_t)dword_19988E);
+    if ( v2 )
+      SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 5);
+LABEL_19:
+    v3 = ((int)(intptr_t)combatUnits_192864);
+    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 170) = 0;
+    v4 = sub_1E2D5C(v3);
+    *(_WORD *)(v4 + 173) = -1;
+    *(_BYTE *)(v4 + 175) = 0;
+    *(_WORD *)(v4 + 192) = 0;
+    *(_WORD *)(v4 + 59) = 0;
+    CalcDesignCombatStats_36470(v4);
+    v5 = ((int)(intptr_t)combatUnits_192864);
+    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 254) = 0;
+    *(_WORD *)(v5 + 308) = 0;
+    if ( *(_WORD *)(a1 - 28) )
+      LoadCombatPlanetPicture_4B01A(*(_WORD *)(a1 - 24));
+    JUMPOUT(0x49A3B);
+  }
+  if ( *(_BYTE *)&unk_23F092 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 454) == 3 )
+    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 32);
+  if ( *(_BYTE *)&unk_23F093 == 1 && *(_BYTE *)(3753 * SLOWORD(dword_19988E) + ((int)(intptr_t)players_197F98) + 280) == 3 )
+    SetBit_127712(((int)(intptr_t)combatUnits_192864) + 76, 1);
+  goto LABEL_17;
+}
+// 4B015: control flows out of bounds to 49A3B
+// 4AF9D: variable 'v2' is possibly undefined
+// 19988E: using guessed type int dword_19988E;
 

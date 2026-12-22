@@ -2,26 +2,6 @@
    hand fixes go to orion150_manual.c */
 #include "orion150.h"
 
-//----- (001E242E) --------------------------------------------------------
-void sub_1E242E(int a1, int a2, int a3, int a4, int a5)
-{
-  int v5; // eax
-
-  a1 = (int16_t)a1;
-  if ( a1 == *(_WORD *)(a5 - 16) )
-  {
-    v5 = *(char *)(a2 + ((int)(intptr_t)(dseg + 0x32F8C)));
-    if ( (_WORD)v5 == *(_WORD *)(a5 - 28) )
-    {
-      ServiceAudioTick_FE8BE(v5, a2, a4, a3);
-      JUMPOUT(0xEB057);
-    }
-  }
-  JUMPOUT(0xEB05E);
-}
-// EB052: control flows out of bounds to EB057
-// 1E2432: control flows out of bounds to EB05E
-
 //----- (001E244E) --------------------------------------------------------
 int sub_1E244E(int a1, int a2, int a3)
 {
@@ -3693,6 +3673,13 @@ int sub_1E3623(int a1, int a2, int a3)
 
   result = a2 + a1;
   *(_BYTE *)(a3 + ((int)(intptr_t)(ecode + 0x34F7))) = *(_BYTE *)(result + 21);
+  return result;
+}
+
+//----- (001E3633) --------------------------------------------------------
+int sub_1E3633(int result, int a2)
+{
+  *(_BYTE *)(a2 + 21) = *(_BYTE *)(result + ((int)(intptr_t)(ecode + 0x34F7)));
   return result;
 }
 

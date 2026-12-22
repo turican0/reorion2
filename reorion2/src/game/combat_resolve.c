@@ -1260,7 +1260,7 @@ char sub_E7B79(int a1, int a2)
       v5 += (int)v10;   /* wave 183: add edx, eax (edx = buffer) */
     }
     v14 = &players_197F98[a2];
-    if ( v14->unknown1599[a1] )
+    if ( v14->tributes[a1] )
     {
       ++v6;
       v11 = sprintf(v5, (char *)&off_17A034, dword_1AA3D4);

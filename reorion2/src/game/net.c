@@ -1808,19 +1808,22 @@ int sub_F9711(int a1, int a2, int a3)
 
 
 //----- (000F975C) --------------------------------------------------------
-char AddRelationEventOrSend_F975C( int a1, int a2, int a3, int a4, int a5, int a6)
+void AddRelationEventOrSend_F975C(int points, int player, int judge, int event, int place, int item)
 {
-  _WORD v7[6]; // [esp+0h] [ebp-Ch] BYREF
+  int16_t message[6];
 
   if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
-    return AddRelationEvent_4E3B5(a1, a2, a3, a4, a5, a6);
-  v7[0] = a1;
-  v7[1] = a2;
-  v7[2] = a3;
-  v7[3] = a4;
-  v7[4] = a5;
-  v7[5] = a6;
-  return NetSendMessage_F6816(word_1AAF86, 67, (int)v7, 0xCu);
+  {
+    AddRelationEvent_4E3B5(points, player, judge, event, place, item);
+    return;
+  }
+  message[0] = points;
+  message[1] = player;
+  message[2] = judge;
+  message[3] = event;
+  message[4] = place;
+  message[5] = item;
+  NetSendMessage_F6816(word_1AAF86, 67, (int)message, sizeof(message));
 }
 
 

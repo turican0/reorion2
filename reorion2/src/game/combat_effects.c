@@ -1524,7 +1524,7 @@ LABEL_8:
     if ( g_orion150 )   /* 1.50 03A540: sub_1E1FBC */
     {
       combatUnits_192864[0].unknown76[0] = 0;
-      combatUnits_192864[0].unknown79 = 0;
+      combatUnits_192864[0].unknown76[3] = 0;
     }
     v6 = 0;
     if ( combatUnits_192864[0].unknown38 )

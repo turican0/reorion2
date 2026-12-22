@@ -7755,27 +7755,17 @@ bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2)
 
 
 //----- (0004B11E) --------------------------------------------------------
-char sub_4B11E( int a1, int a2, int a3)
+/* the player did something bad to all others */
+void sub_4B11E(int player, int place, int item)
 {
-  int16_t v3; // di
-  int16_t i; // si
-  int16_t v5; // ax
+  int i;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v3 = a1;
-  if ( a1 < 8 )
-  {
-    for ( i = 0; i < numPlayers_199998; ++i )
-    {
-      LOBYTE(a1) = (uint8_t*)players_197F98;
-      if ( players_197F98[i].objective != 100 && i != v3 )
-      {
-        v5 = Random_1247A0(0xAu);
-        LOBYTE(a1) = AddRelationEventOrSend_F975C(-v5, v3, i, 6, a2, a3);
-      }
-    }
-  }
-  return a1;
+  player = (int16_t)player;
+  if ( player >= 8 )
+    return;
+  for ( i = 0; i < numPlayers_199998; ++i )
+    if ( players_197F98[i].objective != 100 && i != player )
+      AddRelationEventOrSend_F975C(-(int)Random_1247A0(10), player, i, 6, place, item);
 }
 
 

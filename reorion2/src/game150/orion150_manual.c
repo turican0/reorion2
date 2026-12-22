@@ -288,6 +288,14 @@ static int Vsnprintf150(char *buf, int size, const char *fmt, uint32_t *va)
   return n;
 }
 
+//----- (001E0793) --------------------------------------------------------
+/* 209E7, see Hook150_1E0793 */
+char sub_1E0793(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+  AddRelationEvent_4E3B5(a1, a3, a2, a4, a5, a6);
+  return 0;
+}
+
 //----- (001E0076) --------------------------------------------------------
 /* 1E0083 call __fprtf_(arg_0 file, arg_4 format, &arg_8): vfprintf on a port file handle */
 int Vsprintf150(char *buf, const char *fmt, uint32_t *va)

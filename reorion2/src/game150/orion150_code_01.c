@@ -782,17 +782,6 @@ int sub_1E067E(int a1, int a2)
   return OpenStreamFile_13AD33_131(a1, v2);
 }
 
-//----- (001E0793) --------------------------------------------------------
-char sub_1E0793(int a1, int a2, int a3, int a4, int a5, int a6)
-{
-  a2 = (int16_t)a2;
-  a3 = (int16_t)a3;
-  a4 = (int16_t)a4;
-  a5 = (int16_t)a5;
-  a6 = (int16_t)a6;
-  return AddRelationEvent_4E3B5(a1, a3, a2, a4, a5, a6);
-}
-
 //----- (001E079A) --------------------------------------------------------
 char sub_1E079A(char *a1, char *a2)
 {
@@ -3132,5 +3121,11 @@ void sub_1E1121(int a1, int a2)
 void sub_1E113C(int a1, int a2, int a3, int a4, int a5, int a6)
 {
   sub_22A267(a1, a2, a3);
+}
+
+//----- (001E1144) --------------------------------------------------------
+void sub_1E1144(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+  InitNewGame_12479_131(a1, a2, a3, a4, a5, a6);
 }
 

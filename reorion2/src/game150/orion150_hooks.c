@@ -1228,9 +1228,12 @@ int Hook150_1E1ECB(int handle)
 
 //----- (001E0793) --------------------------------------------------------
 /* 209E7: xchg ebx, edx / jmp AddRelationEvent_4E3B5 */
-char Hook150_1E0793(int a1, int a2, int a3, int a4, int a5, int a6)
+void Hook150_1E0793(int points, int player, int judge, int event, int place, int item)
 {
-  return g_orion150 ? AddRelationEvent_4E3B5(a1, a3, a2, a4, a5, a6) : AddRelationEvent_4E3B5(a1, a2, a3, a4, a5, a6);
+  if ( g_orion150 )
+    AddRelationEvent_4E3B5(points, judge, player, event, place, item);
+  else
+    AddRelationEvent_4E3B5(points, player, judge, event, place, item);
 }
 
 //----- (001E25C8) --------------------------------------------------------

@@ -434,16 +434,16 @@ typedef struct {
     uint32_t unknown1516[8];         // +1516 firepower against each player
     uint8_t unknown1548[11];         // +1548
     int8_t playerRelations[8];       // +1559
-    uint8_t unknown1567[8];          // +1567
+    int8_t baseRelations[8];         // +1567 the relation returns slowly to this value
     uint8_t foreignPolicies[8];      // +1575
     uint8_t tradeTreaties[8];        // +1583
     uint8_t researchTreaties[8];     // +1591
-    uint16_t unknown1599[8];          // +1599
-    uint8_t unknown1615[8];          // +1615
+    int16_t tributes[8];             // +1599
+    uint8_t events[8];               // +1615 the strongest event of each player, see AddRelationEvent_4E3B5
     uint8_t unknown1623[8];          // +1623
-    int16_t unknown1631[8];          // +1631
-    int16_t unknown1647[8];          // +1647
-    int16_t unknown1663[8];          // +1663
+    int16_t eventSizes[8];           // +1631
+    int16_t eventItems[8];           // +1647
+    int16_t eventPlaces[8];          // +1663
     int16_t unknown1679[8];          // +1679
     int16_t unknown1695[8];          // +1695
     int16_t unknown1711[8];          // +1711
@@ -460,15 +460,24 @@ typedef struct {
     uint8_t unknown1831[8];          // +1831
     int8_t  unknown1839[8];          // +1839
     int16_t unknown1847[8];          // +1847
-    uint8_t unknown1863[64];         // +1863
+    uint8_t unknown1863[8];          // +1863
+    uint8_t unknown1871[8];          // +1871
+    uint8_t unknown1879[8];          // +1879
+    uint8_t unknown1887[8];          // +1887
+    uint8_t unknown1895[8];          // +1895
+    uint8_t unknown1903[8];          // +1903
+    int16_t unknown1911[8];          // +1911
     int8_t  unknown1927[8];          // +1927
     int32_t unknown1935[8];          // +1935
     uint8_t unknown1967[8];          // +1967
     int16_t unknown1975[8];          // +1975
     int16_t unknown1991;             // +1991
-    int8_t  unknown1993[35];         // +1993
+    int8_t  unknown1993[3];          // +1993
+    int16_t unknown1996[8];          // +1996
+    uint8_t unknown2012[8];          // +2012
+    int8_t  unknown2020[8];          // +2020 asked this player for a war with the player, -1 = nobody
     int16_t unknown2028;             // +2028
-    uint8_t unknown2030[8];          // +2030
+    int8_t  unknown2030[8];          // +2030
     uint8_t unknown2038[8];          // +2038
     uint8_t unknown2046[8];          // +2046
     uint8_t unknown2054[8];          // +2054
@@ -539,9 +548,8 @@ typedef struct {
     uint8_t unknown73;               // +73
     uint8_t unknown74;               // +74
     uint8_t unknown75;               // +75
-    uint8_t unknown76[3];            // +76
-    uint8_t unknown79;               // +79
-    uint8_t unknown80[2];            // +80
+    uint8_t unknown76[5];            // +76 special systems, bits
+    uint8_t unknown81;               // +81
     type_combat_weapon weapons[8];   // +82
     int16_t unknown170;              // +170
     uint8_t unknown172;              // +172
