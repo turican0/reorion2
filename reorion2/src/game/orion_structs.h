@@ -978,11 +978,6 @@ typedef struct {
     uint32_t unknown26[8];           // +26 firepower against each player
 } type_rec_1AA204;                   // 58 B
 
-/* dword_1AA3E0; layout from the access widths */
-typedef struct {
-    uint8_t unknown0[11];            // +0
-} type_rec_1AA3E0;                   // 11 B
-
 /* dword_1B081C; layout from the access widths */
 typedef struct {
     uint32_t unknown0;                // +0
@@ -1158,22 +1153,19 @@ typedef struct {
     uint8_t unknown11;               // +11
 } type_rec_19D224;                   // 12 B
 
-/* element of dword_1AA3B0 records; layout from the access widths */
+/* what one player has at a star during the combat phase */
 typedef struct {
-    uint8_t unknown0[2];             // +0
-    uint8_t unknown2;                // +2
-    uint8_t unknown3[2];             // +3
-    uint8_t unknown5;                // +5
-    uint8_t unknown6;                // +6
-    uint8_t unknown7;                // +7
-    uint16_t unknown8;               // +8
-    uint8_t unknown10;               // +10
-} type_rec_1AA3B0_item;              // 11 B
+    uint8_t shipTypes[5];            // +0  by type_ship_design.type, 0 = warships
+    uint8_t transports;              // +5
+    uint8_t ships;                   // +6  any ships at all
+    uint8_t colonies;                // +7  number of colonies
+    int16_t transportsNextTurn;      // +8  number of transports arriving next turn
+    uint8_t transportsLater;         // +10
+} type_presence;                     // 11 B
 
-/* dword_1AA3B0: table of 88 B records */
 typedef struct {
-    type_rec_1AA3B0_item items[8];   // +0
-} type_rec_1AA3B0;                   // 88 B
+    type_presence players[8];        // +0
+} type_star_presence;                // 88 B (73 at starPresence_1AA3B0)
 
 /* dword_1AD39C; layout from the access widths */
 typedef struct {
@@ -1407,7 +1399,6 @@ typedef char type_ai_ship_route_size_check[(sizeof(type_ai_ship_route) == 2) ? 1
 typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];
 typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
-typedef char type_rec_1AA3E0_size_check[(sizeof(type_rec_1AA3E0) == 11) ? 1 : -1];
 typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1];
 typedef char type_rec_192694_size_check[(sizeof(type_rec_192694) == 6) ? 1 : -1];
 typedef char type_rec_193184_size_check[(sizeof(type_rec_193184) == 14) ? 1 : -1];
@@ -1421,8 +1412,8 @@ typedef char type_rec_19DEB4_size_check[(sizeof(type_rec_19DEB4) == 67) ? 1 : -1
 typedef char type_ground_army_size_check[(sizeof(type_ground_army) == 55) ? 1 : -1];
 typedef char type_rec_19DEB8_size_check[(sizeof(type_rec_19DEB8) == 15) ? 1 : -1];
 typedef char type_rec_19D224_size_check[(sizeof(type_rec_19D224) == 12) ? 1 : -1];
-typedef char type_rec_1AA3B0_item_size_check[(sizeof(type_rec_1AA3B0_item) == 11) ? 1 : -1];
-typedef char type_rec_1AA3B0_size_check[(sizeof(type_rec_1AA3B0) == 88) ? 1 : -1];
+typedef char type_presence_size_check[(sizeof(type_presence) == 11) ? 1 : -1];
+typedef char type_star_presence_size_check[(sizeof(type_star_presence) == 88) ? 1 : -1];
 typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1];
 typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];
 typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];

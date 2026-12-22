@@ -148,3 +148,9 @@ dword_1C0E50	ailLogFile_1C0E50
 dword_1C0E54	ailLogEnabled_1C0E54
 dword_1C0E58	ailLogNested_1C0E58
 dword_192844	autoCombatUnits_192844
+dword_1AA3B0	starPresence_1AA3B0
+dword_1AA3B4	starMonsters_1AA3B4
+dword_1AA3AC	starAttackers_1AA3AC
+dword_1AA3E0	combatPresence_1AA3E0
+dword_1AA3E4	combatMonsters_1AA3E4
+dword_1AA37C	combatStars_1AA37C

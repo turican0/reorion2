@@ -2703,7 +2703,7 @@ int16_t ProcessTurn_136B3(
     sub_E3FDC((uint16_t)a5);
     sub_E4DC9();
     v9 = sub_D574D(0, a1);
-    sub_E9D62(a2, a5);
+    sub_E9D62();
     sub_DCBB0();
     StartRandomEvent_2230A(a6);
     sub_100828();   /* sub_1E2CEE */
@@ -2733,7 +2733,7 @@ int16_t ProcessTurn_136B3(
   sub_E3FDC((uint16_t)a5);
   sub_E4DC9();
   v9 = sub_D574D(0, a1);   /* 13751 */
-  sub_E9D62(a2, a5);
+  sub_E9D62();
   StartRandomEvent_2230A(a6);
   sub_14A27();
   UpdateRandomEvents_206A2((uint16_t)a5);

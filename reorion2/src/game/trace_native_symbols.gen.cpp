@@ -2434,11 +2434,11 @@ static unsigned int read_dword_1AA33C() { return (unsigned int)dword_1AA33C; }
 static unsigned int read_dword_1AA340() { return (unsigned int)dword_1AA340; }
 static unsigned int read_byte_1AA344() { return (unsigned int)byte_1AA344; }
 static unsigned int read_dword_1AA378() { return (unsigned int)dword_1AA378; }
-static unsigned int read_dword_1AA37C() { return (unsigned int)dword_1AA37C; }
+static unsigned int read_dword_1AA37C() { return (unsigned int)combatStars_1AA37C; }
 static unsigned int read_word_1AA3AA() { return (unsigned int)word_1AA3AA; }
-static unsigned int read_dword_1AA3AC() { return (unsigned int)dword_1AA3AC; }
-static unsigned int read_dword_1AA3B0() { return (unsigned int)dword_1AA3B0; }
-static unsigned int read_dword_1AA3B4() { return (unsigned int)dword_1AA3B4; }
+static unsigned int read_dword_1AA3AC() { return (unsigned int)starAttackers_1AA3AC; }
+static unsigned int read_dword_1AA3B0() { return (unsigned int)starPresence_1AA3B0; }
+static unsigned int read_dword_1AA3B4() { return (unsigned int)starMonsters_1AA3B4; }
 static unsigned int read_dword_1AA3B8() { return (unsigned int)dword_1AA3B8; }
 static unsigned int read_dword_1AA3BC() { return (unsigned int)dword_1AA3BC; }
 static unsigned int read_dword_1AA3C0() { return (unsigned int)dword_1AA3C0; }
@@ -2449,8 +2449,8 @@ static unsigned int read_dword_1AA3D0() { return (unsigned int)dword_1AA3D0; }
 static unsigned int read_dword_1AA3D4() { return (unsigned int)dword_1AA3D4; }
 static unsigned int read_dword_1AA3D8() { return (unsigned int)dword_1AA3D8; }
 static unsigned int read_dword_1AA3DC() { return (unsigned int)dword_1AA3DC; }
-static unsigned int read_dword_1AA3E0() { return (unsigned int)dword_1AA3E0; }
-static unsigned int read_dword_1AA3E4() { return (unsigned int)dword_1AA3E4; }
+static unsigned int read_dword_1AA3E0() { return (unsigned int)combatPresence_1AA3E0; }
+static unsigned int read_dword_1AA3E4() { return (unsigned int)combatMonsters_1AA3E4; }
 static unsigned int read_word_1AA3E8() { return (unsigned int)word_1AA3E8; }
 static unsigned int read_dword_1AA3EC() { return (unsigned int)dword_1AA3EC; }
 static unsigned int read_dword_1AA3F0() { return (unsigned int)dword_1AA3F0; }

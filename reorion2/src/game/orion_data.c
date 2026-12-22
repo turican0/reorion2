@@ -1331,6 +1331,9 @@ PoolMemType* dword_192EF4; // weak
 uint8_t* dword_193068; // weak
 type_star* stars_19306C;
 type_planet* planets_1930D4;
+uint8_t* combatStars_1AA37C;   /* was an int dseg slot */
+uint16_t* starAttackers_1AA3AC;   /* was an int dseg slot */
+uint8_t* starMonsters_1AA3B4;   /* was an int dseg slot */
 _BYTE* dword_192944;   /* was an int dseg slot */
 char* dword_1AA31C;   /* was an int dseg slot */
 char* dword_1AA2E4;   /* was an int dseg slot */
@@ -1341,7 +1344,7 @@ char* dword_19A2C8;   /* was an int dseg slot */
 _WORD* dword_192788;   /* was an int dseg slot */
 int16_t* dword_19B874;   /* was an int dseg slot */
 PoolMemType* animBuffer_1BC324;   /* was an int dseg slot */
-_BYTE* dword_1AA3E4;   /* was an int dseg slot */
+uint8_t* combatMonsters_1AA3E4;   /* was an int dseg slot */
 int* dword_18A690;   /* was an int dseg slot */
 int16_t* dword_19285C;   /* was an int dseg slot */
 int16_t* dword_192840;   /* was an int dseg slot */
@@ -1375,7 +1378,7 @@ type_leader* leaders_1930DC;   /* was an int dseg slot */
 type_mouse_region* mouseList_1B9204;   /* was an int dseg slot */
 type_rec_19C5A4* dword_19C5A4;   /* was an int dseg slot */
 type_rec_1AD39C* dword_1AD39C;   /* was an int dseg slot */
-type_rec_1AA3B0* dword_1AA3B0;   /* was an int dseg slot */
+type_star_presence* starPresence_1AA3B0;   /* was an int dseg slot */
 type_rec_19D224* dword_19D224;   /* was an int dseg slot */
 type_rec_19DEB8* dword_19DEB8;   /* was an int dseg slot */
 type_ground_army* dword_19F378;   /* was an int dseg slot */
@@ -1390,7 +1393,7 @@ type_rec_19B888* dword_19B888;   /* was an int dseg slot */
 type_rec_193184* dword_193184;   /* was an int dseg slot */
 type_rec_192694* dword_192694;   /* was an int dseg slot */
 type_rec_1B081C* dword_1B081C;   /* was an int dseg slot */
-type_rec_1AA3E0* dword_1AA3E0;   /* was an int dseg slot */
+type_presence* combatPresence_1AA3E0;   /* was an int dseg slot */
 uint8_t (*dword_1AA1B4)[72];   /* AI scratch buffer, was an int dseg slot */
 type_ai_route (*dword_1AA1B8)[72][8];   /* AI scratch buffer, was an int dseg slot */
 uint16_t (*dword_1AA1BC)[8];   /* AI scratch buffer, was an int dseg slot */

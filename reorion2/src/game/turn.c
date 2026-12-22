@@ -1582,7 +1582,7 @@ void sub_ED8BF(int a1)
   {
     sub_ED7A3((int)v3, (int)v2, --v1);
     sub_ED82F((int)v3, (int)v2, v1);
-    sub_E6E52(a1);
+    sub_E6E52();
   }
 }
 

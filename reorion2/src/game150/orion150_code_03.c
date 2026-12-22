@@ -2869,12 +2869,12 @@ int sub_1E3095(int a1, int a2, int a3)
       --v3;
       DestroyShip_A163A(*v4, v5);
     }
-    *(_BYTE *)(*(_DWORD *)(a1 + 50) + dword_1AA3B4) &= ~1u;
+    *(_BYTE *)(*(_DWORD *)(a1 + 50) + ((int)(intptr_t)starMonsters_1AA3B4)) &= ~1u;
   }
   return UpdateStarDisplayOwners_8A4C4();
 }
 // E9357: positive sp value 8A has been found
-// 1AA3B4: using guessed type int dword_1AA3B4;
+// 1AA3B4: using guessed type int ((int)(intptr_t)starMonsters_1AA3B4);
 
 //----- (001E30A4) --------------------------------------------------------
 void sub_1E30A4(int a1)

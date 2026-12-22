@@ -5676,34 +5676,26 @@ extern void UpdateAIPlayers_E67F6();
 unsigned int sub_E6828(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void *sub_E6903(void *result);
 void *sub_E6903(void *result);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void **sub_E691A(void **result, int a2);
-void **sub_E691A(void **result, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void **sub_E6979(void **result, int a2);
-void **sub_E6979(void **result, int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E691A(void **message, int star);
+void sub_E6979(void **message, int star);
 // plna signatura: int sub_E69DE(int result);
 extern int sub_E69DE();
 // plna signatura: int sub_E69F7(int result);
 extern int sub_E69F7();
-// plna signatura: int16_t CollectCombatShips_E6A0C(int a1, int a2, int a3, _WORD *a4, int16_t *a5, int a6, _WORD *a7, _WORD *a8);
-int16_t CollectCombatShips_E6A0C(int a1, int a2, int a3, _WORD *a4, int16_t *a5, int a6, _WORD *a7, _WORD *a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_E6AA2(int a1, int a2, int a3);
-extern int sub_E6AA2();
-// plna signatura: int16_t *sub_E6B44(int16_t *result, int a2, int a3);
-int16_t *sub_E6B44(int16_t *result, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void CollectCombatShips_E6A0C(int16_t *list, int star, int attacker, int16_t *firstAttacker, int16_t *attackers, int defender, int16_t *firstDefender, int16_t *defenders);
+void sub_E6AA2(int star, int attacker, int defender);
+void sub_E6B44(int16_t *ships, int count);
 // plna signatura: int sub_E6BCD( int a1, int a2);
 extern int sub_E6BCD();
-// plna signatura: unsigned int sub_E6CAA( int a1, int a2, int a3);
-extern unsigned int sub_E6CAA();
-// plna signatura: void sub_E6E52(int a1);
-extern void sub_E6E52();
+void sub_E6CAA(int star, int player, int colony);
+void sub_E6E52();
 // plna signatura: char sub_E7303(int a1, int a2);
 extern char sub_E7303();
 int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, int a7, int a8, char a9, char *a10);   /* wave 184: written from the asm */
 
 // plna signatura: int sub_E7678( int a1, int a2);
 extern int sub_E7678();
-// plna signatura: int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5);
-int16_t sub_E76B2(int a1, unsigned int *a2, int a3, int a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E76B2(unsigned int *strength, unsigned int *firepower, unsigned int *a3, int star, int player);
 // plna signatura: void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t *a7, int a8);
 void sub_E78A7(int a1, int a2, int a3, int a4, int a5, unsigned int *a6, int16_t *a7, int a8);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 char sub_E7B79(int a1, int a2);   /* wave 184: returns the war answer (al) */
@@ -5713,16 +5705,12 @@ void sub_E7CDB(int16_t *a1, int a2, _WORD *a3, _WORD *a4);   /* vlna 105: skutec
 unsigned int sub_E7DCA(int a1, int a2, _WORD *a3, _WORD *a4, _BYTE *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_E8029(int result, int a2, _WORD *a3, _WORD *a4);
 int sub_E8029(int result, int a2, _WORD *a3, _WORD *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_E8194( int a1);
-extern int sub_E8194();
-// plna signatura: _BOOL1 sub_E8231(int a1, int a2);
-extern _BOOL1 sub_E8231();
-// plna signatura: void sub_E82B4( int a1, int a2);
-extern void sub_E82B4();
+int sub_E8194( int star);
+_BOOL1 sub_E8231(int side, int target);
+void sub_E82B4( int star, int attacker);
 // plna signatura: char sub_E841A( int a1);
 extern char sub_E841A();
-// plna signatura: void sub_E84A5(int16_t *a1, int16_t *a2, int a3);
-void sub_E84A5(int16_t *a1, int16_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E84A5(int16_t *star, int16_t *attacker);
 // plna signatura: int ShowCombatResultMessage_E859D(int a1);
 extern int ShowCombatResultMessage_E859D();
 // plna signatura: void sub_E85F7(int a1);
@@ -5735,8 +5723,7 @@ extern int sub_E8739();
 // plna signatura: char sub_E8776(int a1);
 extern char sub_E8776();
 void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4);   /* wave 184: written from the asm */
-// plna signatura: int sub_E9358(int a1);
-extern int sub_E9358();
+void sub_E9358(int player);
 // plna signatura: int16_t ResolveCombatAtStar_E938C(int a1, int a2, int a3, int a4, _BYTE *a5, int a6);
 int16_t ResolveCombatAtStar_E938C(int a1, int a2, int a3, int a4, _BYTE *a5, int a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _BOOL1 sub_E9869(int a1);
@@ -5749,10 +5736,8 @@ extern int sub_E98BB();
 extern int sub_E98F2();
 // plna signatura: void sub_E9927(_BYTE *a1);
 void sub_E9927(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_E9CD3(int a1, int a2, int a3);
-extern int sub_E9CD3();
-// plna signatura: void sub_E9D62(int a1, int16_t *a2);
-void sub_E9D62(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_E9CD3(int player, int star, int target);
+void sub_E9D62();
 // plna signatura: void sub_EA2F1(int a1, int16_t *a2);
 void sub_EA2F1(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void AddBattleReport_EA8CA(int a1, int a2);
@@ -15553,6 +15538,9 @@ extern PoolMemType* dword_192EF4;
 extern uint8_t* dword_193068;
 extern type_star* stars_19306C;
 extern type_planet* planets_1930D4;
+extern uint8_t* combatStars_1AA37C;
+extern uint16_t* starAttackers_1AA3AC;
+extern uint8_t* starMonsters_1AA3B4;
 extern _BYTE* dword_192944;
 extern char* dword_1AA31C;
 extern char* dword_1AA2E4;
@@ -15563,7 +15551,7 @@ extern char* dword_19A2C8;
 extern _WORD* dword_192788;
 extern int16_t* dword_19B874;
 extern PoolMemType* animBuffer_1BC324;
-extern _BYTE* dword_1AA3E4;
+extern uint8_t* combatMonsters_1AA3E4;
 extern int* dword_18A690;
 extern int16_t* dword_19285C;
 extern int16_t* dword_192840;
@@ -15597,7 +15585,7 @@ extern type_leader* leaders_1930DC;
 extern type_mouse_region* mouseList_1B9204;
 extern type_rec_19C5A4* dword_19C5A4;
 extern type_rec_1AD39C* dword_1AD39C;
-extern type_rec_1AA3B0* dword_1AA3B0;
+extern type_star_presence* starPresence_1AA3B0;
 extern type_rec_19D224* dword_19D224;
 extern type_rec_19DEB8* dword_19DEB8;
 extern type_ground_army* dword_19F378;
@@ -15612,7 +15600,7 @@ extern type_rec_19B888* dword_19B888;
 extern type_rec_193184* dword_193184;
 extern type_rec_192694* dword_192694;
 extern type_rec_1B081C* dword_1B081C;
-extern type_rec_1AA3E0* dword_1AA3E0;
+extern type_presence* combatPresence_1AA3E0;
 extern uint8_t (*dword_1AA1B4)[72];
 extern type_ai_route (*dword_1AA1B8)[72][8];
 extern uint16_t (*dword_1AA1BC)[8];

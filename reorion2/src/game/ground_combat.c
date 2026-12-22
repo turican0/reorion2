@@ -219,7 +219,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
 //----- (000CF26E) --------------------------------------------------------
 _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
 {
-  type_rec_1AA3E0 *v5; // eax
+  int transports;
   type_ground_army attacker; // [esp+A8h] [ebp+42h] BYREF
   type_ground_army defender; // [esp+0h] [ebp-66h] BYREF
   type_ground_army firstAttacker; // [esp+70h] [ebp+Ah]
@@ -230,10 +230,10 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   sub_EC831(a2, a3, a4, &attacker, &defender);
-  v5 = &dword_1AA3E0[a1];
-  if ( *(int16_t *)((uint8_t*)v5 + 8) > 0 )
+  transports = combatPresence_1AA3E0[a1].transportsNextTurn;
+  if ( transports > 0 )
   {
-    attacker.troops[1] += 4 * *(_WORD *)((uint8_t*)v5 + 8);
+    attacker.troops[1] += 4 * transports;
     attacker.unit = 1;
     attacker.troops[1] -= 2;
   }

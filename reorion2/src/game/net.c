@@ -1519,7 +1519,6 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   type_star *v5; // ebx
   int v6; // edx
   int v7; // edx
-  void **v8; // eax
   int v9; // eax
   int v10; // eax
   int v11; // eax
@@ -1568,8 +1567,8 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   v28 += 2;
   if ( word_1AAF86 != (uint16_t)players_197F98[v7].networkPlayerId )
   {
-    v8 = sub_E691A((void **)&v28, a5);
-    v9 = ServiceAudioTick_FE8BE(v8, 0, 0, 0);
+    sub_E691A((void **)&v28, a5);
+    v9 = ServiceAudioTick_FE8BE(0, 0, 0, 0);
     if ( (int16_t)v26 < 8 )
     {
       v9 = (uint8_t *)&players_197F98[(int16_t)v26];
@@ -1831,7 +1830,6 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
   char *v6; // eax
   int16_t *v7; // edi
   int v8; // edx
-  void **v9; // eax
   int16_t *v10; // edi
   int v11; // eax
   int v12; // eax
@@ -1894,14 +1892,14 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
     v8 = -1;
     qmemcpy(v40, &v39, 2u);
     v40 += 2;
-    v9 = sub_E691A((void **)&v40, -1);
+    sub_E691A((void **)&v40, -1);
     qmemcpy(v40, &v36, 2u);
     v40 += 2;
     v29 = (int16_t *)v40;
     qmemcpy(v40, &a5, 2u);
     v10 = v29;
     v40 += 2;
-    ServiceAudioTick_FE8BE((int)v9, -1, a3, v29);
+    ServiceAudioTick_FE8BE(0, 0, 0, 0);
     if ( (int16_t)v38 < 8 )
     {
       qmemcpy(v40, (void *)((uint8_t *)&players_197F98[(int16_t)v38] + 279), 0xD4u);
@@ -2046,7 +2044,6 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (000F9C58) --------------------------------------------------------
 void sub_F9C58(char *a1)
 {
-  void **v1; // eax
   int v2; // eax
   int16_t *v3; // edi
   int v4; // edx
@@ -2082,12 +2079,12 @@ void sub_F9C58(char *a1)
   {
     qmemcpy(&v16, v11, sizeof(v16));
     v11 += 2;
-    v1 = sub_E6979((void **)&v11, v16);
+    sub_E6979((void **)&v11, v16);
     qmemcpy(v14, v11, sizeof(v14));
     v11 += 2;
     qmemcpy(&v17, v11, sizeof(v17));
     v11 += 2;
-    ServiceAudioTick_FE8BE(v1, 0, 0, 0);
+    ServiceAudioTick_FE8BE(0, 0, 0, 0);
     if ( v21 < 8 )
     {
       qmemcpy((void *)((uint8_t *)&players_197F98[v21] + 279), v11, 0xD4u);
@@ -4041,9 +4038,9 @@ void sub_FC2D2(int16_t *a1)
   do
     v1 = sub_F55A4(v1, 11, 0, 0);
   while ( netState_1AB03F == 8 );
-  dword_1AA3E0 = (type_rec_1AA3E0 *)(intptr_t)v6;   /* wave 183: var_60..var_8 buffer, was 1 byte */
+  combatPresence_1AA3E0 = (type_presence *)v6;   /* wave 183: var_60..var_8 buffer, was 1 byte */
   v2 = &v8;
-  dword_1AA3E4 = (_BYTE *)&v8;
+  combatMonsters_1AA3E4 = (uint8_t *)&v8;
   while ( 1 )
   {
     LOBYTE(v2) = sub_FC299();
@@ -4053,8 +4050,8 @@ void sub_FC2D2(int16_t *a1)
   }
   sub_F7E95();
   sub_EA2F1(0, a1);
-  dword_1AA3E0 = 0;
-  dword_1AA3E4 = 0;
+  combatPresence_1AA3E0 = 0;
+  combatMonsters_1AA3E4 = 0;
   strcpy((char *)&textBuffer_18FF78, (char *)dword_1AB108);
   while ( !word_1AAF70 )
   {
@@ -4086,8 +4083,8 @@ void sub_FC2D2(int16_t *a1)
       gameMode_199F3A = 0;
     }
   }
-  dword_1AA3E0 = 0;
-  dword_1AA3E4 = 0;
+  combatPresence_1AA3E0 = 0;
+  combatMonsters_1AA3E4 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xFC292 je epilog funkce */
 }
 
