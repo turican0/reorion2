@@ -583,8 +583,8 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
 
   a1 = (int16_t)a1;   /* eax spilled to var_1E4 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* edx spilled to var_1E8 (word ptr): read as a word */
-  v6 = (int16_t)a1;   /* wave 183: push eax -> ebp-1E4h (sub ebp frame, Hex-Rays left it unset) */
-  v5 = (int16_t)a2;   /* wave 183: push edx -> ebp-1E8h */
+  v6 = a1;   /* wave 183: push eax -> ebp-1E4h (sub ebp frame, Hex-Rays left it unset) */
+  v5 = a2;   /* wave 183: push edx -> ebp-1E8h */
   SetDiplomacyScreenHelp_1FD06(614);
   LoadLbxMessage_249F9(aJimtext2Lbx, 59, v7, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 60, v8, 80);
@@ -1390,7 +1390,7 @@ void sub_18B79(int a1, int a2)
   SetFontLineSpacing_120E24(4);
   SetDiplomacyListHelp_1FC13(11, (int)&unk_180E3E);
   sel = 0;
-  r = (int16_t)RunListMenu_11C4C1(10, 118, 245, dword_19A228, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
+  r = RunListMenu_11C4C1(10, 118, 245, dword_19A228, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
   {
     case 0u: list = list5; cnt = cnt5; txt = 71; break;
@@ -1410,12 +1410,12 @@ void sub_18B79(int a1, int a2)
     if ( g_orion150 )   /* 1.50 019030, 01904B: the title in dword 1E2802, 42 bytes */
     {
       LoadLbxMessage_249F9(aJimtextLbx_0, txt, (char *)Hook150_Ecode(0x1E2802), 42);
-      i = (int16_t)DiplomacyChoiceList_19DE8(cnt, (int)names, 1, (int)(uintptr_t)Hook150_Ecode(0x1E2802));
+      i = DiplomacyChoiceList_19DE8(cnt, (int)names, 1, (int)(uintptr_t)Hook150_Ecode(0x1E2802));
     }
     else
     {
     LoadLbxMessage_249F9(aJimtextLbx_0, txt, title, 40);
-    i = (int16_t)DiplomacyChoiceList_19DE8(cnt, (int)names, 1, (int)title);
+    i = DiplomacyChoiceList_19DE8(cnt, (int)names, 1, (int)title);
     }
     if ( i == -1 )
       return;
@@ -1425,14 +1425,14 @@ void sub_18B79(int a1, int a2)
   }
   else if ( r == 6 )
   {
-    i = (int16_t)DiplomacyPagedList_19F26(p1, p2, dword_19A228, techList, techCnt, 0);   /* 192C3 */
+    i = DiplomacyPagedList_19F26(p1, p2, dword_19A228, techList, techCnt, 0);   /* 192C3 */
     if ( i == -1 )
       return;
     item = (uint8_t)techList[i];
   }
   else if ( r == 7 )
   {
-    i = (int16_t)ChooseStarSystem_1C479(p2, p1, 1);   /* 1938C */
+    i = ChooseStarSystem_1C479(p2, p1, 1);   /* 1938C */
     if ( i == -1 )
       return;
     item = i;
@@ -1505,7 +1505,7 @@ void sub_194C5(int a1, int a2)
   SetFontLineSpacing_120E24(4);
   SetDiplomacyListHelp_1FC13(7, (int)&unk_180E54);
   sel = 0;
-  r = (int16_t)RunListMenu_11C4C1(10, 118, 245, dword_19A198, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
+  r = RunListMenu_11C4C1(10, 118, 245, dword_19A198, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
   {
     case 0u:
@@ -1524,7 +1524,7 @@ void sub_194C5(int a1, int a2)
       }
       break;
     case 2u:
-      i = (int16_t)DiplomacyPagedList_19F26(p1, p2, dword_19A198, techList, techCnt, 0);   /* 197A6 */
+      i = DiplomacyPagedList_19F26(p1, p2, dword_19A198, techList, techCnt, 0);   /* 197A6 */
       if ( i == -1 )
       {
         diplomacyText_19A64A = byte_178A64;
@@ -1545,7 +1545,7 @@ void sub_194C5(int a1, int a2)
       }
       break;
     case 3u:
-      i = (int16_t)ChooseStarSystem_1C479(p1, (uint8_t)diplomacyPartner_19AA66, 0);
+      i = ChooseStarSystem_1C479(p1, (uint8_t)diplomacyPartner_19AA66, 0);
       if ( i == -1 )
       {
         diplomacyText_19A64A = byte_178A64;
@@ -1899,7 +1899,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
 
   (void)a2;
   page = ((char)a6 == 1) ? 8 : 11;
-  count = (int16_t)a5;
+  count = a5;
   ClearFields_11C2F0();
   AssignAutoFunction_1191CA(DrawDiplomacyScreen_16F00, 2);
   sub_117174(1);
@@ -1936,7 +1936,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
     }
     for ( si = 0; si < n; ++si )
     {
-      item = (uint8_t)a4[off + si];
+      item = a4[off + si];
       row = si + e;
       sprintf(&byte_19A744[50 * row], "  %s", GetTechNameWithLevel_10F7A1(item, (int16_t)a1));
       ids[row] = item;
@@ -1955,7 +1955,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
     SetFontLineSpacing_120E24(4);
     SetDiplomacyListHelp_1FC13((int16_t)(n + 2), (int)ids);
     sel = 0;
-    r = (int16_t)RunListMenu_11C4C1(10, 118, 245, a3, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
+    r = RunListMenu_11C4C1(10, 118, 245, a3, byte_19A744, 50, (int16_t *)&sel, (int)flags, 17, 0, 0, 0, 0);
     if ( r == -1 || r == n )
     {
       result = -1;
@@ -3251,10 +3251,10 @@ int NegotiateOffer_1BD5B( int a1, int a2)
       }
       else
       {
-        byte_19A190 = (char)v200;   /* 1BF79 */
-        byte_19A191 = (char)v204;
+        byte_19A190 = v200;   /* 1BF79 */
+        byte_19A191 = v204;
         word_19A196 = diplomacyMessageId_19AA40;
-        word_19A192 = (int16_t)v_r;   /* 1BFB2 mov word_192192, dx */
+        word_19A192 = v_r;   /* 1BFB2 mov word_192192, dx */
         word_19A194 = 1007;
         ServiceAudioTick_FE8BE(NetSendMessage_F6816(players_197F98[v204].networkPlayerId, 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
         ShowWaitingForPlayer_1F34B(v204);
@@ -3295,9 +3295,9 @@ int NegotiateOffer_1BD5B( int a1, int a2)
       }
       else
       {
-        byte_19A190 = (char)v200;   /* 1C18A */
-        byte_19A191 = (char)v204;
-        word_19A192 = (int16_t)v10;
+        byte_19A190 = v200;   /* 1C18A */
+        byte_19A191 = v204;
+        word_19A192 = v10;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1008;
         ServiceAudioTick_FE8BE(NetSendMessage_F6816(players_197F98[v204].networkPlayerId, 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
@@ -3340,9 +3340,9 @@ int NegotiateOffer_1BD5B( int a1, int a2)
       }
       else
       {
-        word_19A192 = (int16_t)v_r;   /* 1C341 mov word_192192, dx */
-        byte_19A190 = (char)v200;
-        byte_19A191 = (char)v204;
+        word_19A192 = v_r;   /* 1C341 mov word_192192, dx */
+        byte_19A190 = v200;
+        byte_19A191 = v204;
         word_19A196 = diplomacyMessageId_19AA40;
         word_19A194 = 1013;
         ServiceAudioTick_FE8BE(NetSendMessage_F6816(players_197F98[v204].networkPlayerId, 2000, (int)(intptr_t)&byte_19A190, 8), 2000, (int)(intptr_t)&byte_19A190, 0);
@@ -3379,7 +3379,7 @@ int sub_1C417( int a1, int a2)
   v3 = 0;
   for ( i = 0; i < numStars_19999A && v3 < 3; ++i )
   {
-    if ( (((int)stars_19306C[i].hasColony >> v2) & 1) != 0 && CanGiveStarSystem_E4A09(i, a1, a2) == 1 )
+    if ( ((stars_19306C[i].hasColony >> v2) & 1) != 0 && CanGiveStarSystem_E4A09(i, a1, a2) == 1 )
       ++v3;
   }
   return v3 >= 1;   /* wave 183: 1C469 cmp di, 1 / setge al / movzx ax, al */
@@ -3507,7 +3507,7 @@ LABEL_20:
           v10 = a1;
           v8 = (int)&word_19AA3A;
           v9 = (int)&word_19AA3E;
-          v15 = (int16_t)sub_1CA7C((int16_t)v22, a1, &word_19AA3E, &word_19AA3A, (int)byte_19AA5E);   /* wave 184: 1C759 */
+          v15 = sub_1CA7C((int16_t)v22, a1, &word_19AA3E, &word_19AA3A, (int)byte_19AA5E);   /* wave 184: 1C759 */
           if ( v15 == a1 )
           {
             v9 = (uint8_t)byte_19AA64;
@@ -3662,11 +3662,11 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
   v8 = a1;   /* wave 181: v8 saved by the prologue (push eax) */
   *a3 = -1;
   *a4 = 0;
-  if ( (((int)stars_19306C[v8].hasColony >> a2) & 1) != 0 )
+  if ( ((stars_19306C[v8].hasColony >> a2) & 1) != 0 )
   {
     for ( i = 0; i < 5; ++i )
     {
-      v9 = (uint16_t)stars_19306C[v8].planetIndex[i];
+      v9 = stars_19306C[v8].planetIndex[i];
       if ( v9 != -1 )
       {
         v6 = planets_1930D4[v9].colony;
@@ -3923,8 +3923,8 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
   char v5[400]; // [esp+8h] [ebp+7Eh] BYREF
   char v6[80]; // [esp+198h] [ebp+20Eh] BYREF
 
-  v4 = (int16_t)a1;   /* wave 183: push eax -> ebp-1E4h */
-  v3 = (int16_t)a2;   /* wave 183: push edx -> ebp-1E8h */
+  v4 = a1;   /* wave 183: push eax -> ebp-1E4h */
+  v3 = a2;   /* wave 183: push edx -> ebp-1E8h */
   SetDiplomacyScreenHelp_1FD06(612);
   LoadLbxMessage_249F9(aJimtext2Lbx, 6, v5, 40);
   LoadLbxMessage_249F9(aJimtext2Lbx, 7, v6, 80);
@@ -4769,7 +4769,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
             }
             goto LABEL_56;
           case 4:
-            FormatDeclaredWarMessage_18596((int16_t)((uint8_t)byte_19AA67));
+            FormatDeclaredWarMessage_18596(((uint8_t)byte_19AA67));
             diplomacyMessageId_19AA40 = 0;
             word_19AA36 = 0;
             DeclareWar_51078((uint8_t)byte_19AA67, (uint8_t)byte_19AA68);

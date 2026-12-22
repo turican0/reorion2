@@ -111,7 +111,7 @@ int PlayRandomMapMusic_2484F()
   int result = 0; // eax  // vlna 15: Hex-Rays artefakt neinicializovaneho navratu
                           // (optMusic_199BEF != 1 -> return result). Debug RTC jinak pada.
 
-  PortDebug_Checkpoint("hudba.2484F_vstup", (int)word_180EB4);
+  PortDebug_Checkpoint("hudba.2484F_vstup", word_180EB4);
   if ( optMusic_199BEF == 1 )
   {
     word_180EB8 = -1;
@@ -133,7 +133,7 @@ int PlayRandomMapMusic_2484F()
       SetStreamMusicLoops_113BAC(-1);
       word_180EB8 = -1;
       SetStreamMusicSampleVolume_113AF2(0);
-      PortDebug_Checkpoint("hudba.2484F_pred_113CBD", (int)word_180EB4);
+      PortDebug_Checkpoint("hudba.2484F_pred_113CBD", word_180EB4);
       return FadeInStreamMusic_113CBD(30);
     }
   }

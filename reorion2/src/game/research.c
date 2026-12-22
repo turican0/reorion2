@@ -64,7 +64,7 @@ void sub_10CCC5(int a1)
     v3 = dword_1AD39C;
     v4 = v1;
     if ( (uint16_t)v1 > (uint16_t)dword_1AD39C->unknown12 )
-      v4 = (uint16_t)dword_1AD39C->unknown12;
+      v4 = dword_1AD39C->unknown12;
     if ( v4 )
     {
       *(_WORD *)(a1 + 12) += v4;
@@ -217,7 +217,7 @@ int sub_10CEF6(int16_t *a1, int a2, int a3, int a4)
   v5 = a1[5] + *a1 - 1;
   if ( a2 > v5 )
     a2 = a1[5] + *a1 - 1;
-  if ( a2 < (int)(uint16_t)*a1 )
+  if ( a2 < (uint16_t)*a1 )
     a2 = *a1;
   v6 = (a2 - (uint16_t)*a1) / (uint16_t)a1[9];
   v7 = (uint16_t)a1[6];
@@ -264,7 +264,7 @@ void sub_10CFD7(int a1)
       ++v3;
       v2 += *(_WORD *)(a1 + 18);
     }
-    while ( (int16_t)v3 < (int)*(uint16_t *)(a1 + 12) );
+    while ( (int16_t)v3 < *(uint16_t *)(a1 + 12) );
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10BDE6 je epilog funkce */
 }
@@ -510,7 +510,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
     {
       PlayMusic_24677(117, -2, 1);
       MarkTime_12C2A0();
-      v22 = (int16_t)GetInput_1171AB(0, 0, 0, 0);
+      v22 = GetInput_1171AB(0, 0, 0, 0);
       if ( v22 || v18 == 1 )
       {
         if ( !(int16_t)v15 || v22 == (int16_t)v16 )
@@ -1505,7 +1505,7 @@ void sub_10ED00(int a1)
       v6 = v7 + (v3++ << 6);
       PrintShrinkToFit_102F10(*(_WORD *)(a1 + 364), v5, v6, 208);
     }
-    while ( v3 < (int)*(uint8_t *)(a1 + 107) );
+    while ( v3 < *(uint8_t *)(a1 + 107) );
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10E6C0 je epilog funkce */
 }
@@ -1549,7 +1549,7 @@ int sub_10EF45(int a1, int a2)
     *(_BYTE *)(a1 + 6) = 0;
     if ( v7 && *(_WORD *)(a1 + 81) )
     {
-      for ( i = 0; i < (int)*(uint8_t *)(a1 + 107); ++i )
+      for ( i = 0; i < *(uint8_t *)(a1 + 107); ++i )
       {
         if ( a2 == *(_WORD *)(a1 + 2 * i + 374) )
         {
@@ -1868,7 +1868,7 @@ LABEL_14:
         v12 = 0;
         for ( i = 0; i < 4u; ++i )
         {
-          v14 = (uint8_t)techFields_17D904[v4].techs[i];
+          v14 = techFields_17D904[v4].techs[i];
           v8 = curPlayerPtr_192BD8->techs[v14];
           v15 = v8;
           if ( v8 )

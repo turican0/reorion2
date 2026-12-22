@@ -489,7 +489,7 @@ void sub_63035()
           ++*v2;
           do
           {
-            v4 = (uint16_t)stars_19306C[v11].planetIndex[v12];
+            v4 = stars_19306C[v11].planetIndex[v12];
             v10 = v4;
             v5 = &dword_19B888[i];
             v9 = 4256 * i;
@@ -686,7 +686,7 @@ int sub_6341C( int a1, int a2)
   v4 = -1;
   if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)(uint16_t)dword_19B888[a1].unknown4 )
   {
-    v12 = (uint16_t)dword_19B888[a1].unknown2;
+    v12 = dword_19B888[a1].unknown2;
     v5 = 4 * (int16_t)(uint16_t)dword_19B888[a1].unknown6 / 10;
     if ( (uint8_t)galaxySize_199CB2 + 9 >= v5 )
       LOWORD(v5) = (uint8_t)galaxySize_199CB2 + 9;

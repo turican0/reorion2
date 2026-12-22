@@ -101,7 +101,7 @@ void sub_DC47C(type_ai_player_tech *a1)
     sub_EC15C(p, &army, 1);
     rec->unknown17 = army.poweredArmorBonus + (uint8_t)army.raceBonus + army.harnessBonus + army.armorBonus + army.shieldBonus + army.rifleBonus + (uint8_t)army.gravityBonus;
     rec->unknown17 += army.subterraneanBonus / 2;
-    rec->unknown17 += (int)army.battleoidBonus >> 2;
+    rec->unknown17 += army.battleoidBonus >> 2;
     rec->unknown16 = army.battleoidHits + 4 * (army.poweredArmorHits + army.raceHits + 1);
   }
   /* how far behind the other players each one is */
@@ -406,7 +406,7 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
   {
     v5 = v6 = v7 = v8 = v9 = 0;   /* wave 184: was memset(&v5, 0, 18) - the 18-byte message is 5 separate locals here */
     LOBYTE(v5) = 7;
-    HIWORD(v5) = (uint16_t)a1->planet;
+    HIWORD(v5) = a1->planet;
     LOWORD(v6) = a2;
     HIWORD(v6) = v3;
     LOBYTE(v7) = a1->isOutpost;
@@ -1721,7 +1721,7 @@ void ReplicateFood_DF66F(type_colony *colony)
 //----- (000DF8C1) --------------------------------------------------------
 int IsColonyBlockaded_DF8C1(type_colony *a1)
 {
-  return ((int)stars_19306C[planets_1930D4[a1->planet].star].blockaded >> (uint8_t)a1->owner)
+  return (stars_19306C[planets_1930D4[a1->planet].star].blockaded >> (uint8_t)a1->owner)
        & 1;
 }
 
@@ -1802,14 +1802,14 @@ void sub_DF8F0( int a1, char *a2, int a3)
           v7->foodImported = v10;
           v13 = (uint8_t*)planets_1930D4 + v12;
           v7->foodImported = -(uint16_t)v7->foodImported;
-          if ( (((int)stars_19306C[*(uint8_t *)(v13 + 2)].blockaded >> v7->owner) & 1) == 0 )
+          if ( ((stars_19306C[*(uint8_t *)(v13 + 2)].blockaded >> v7->owner) & 1) == 0 )
             v5 += v44;
         }
         else
         {
           v11 = (uint8_t*)planets_1930D4 + 17 * v7->planet;
           v7->foodImported = 0;
-          if ( (((int)stars_19306C[*(uint8_t *)(v11 + 2)].blockaded >> v7->owner) & 1) == 0 )
+          if ( ((stars_19306C[*(uint8_t *)(v11 + 2)].blockaded >> v7->owner) & 1) == 0 )
           {
             v32[(int16_t)v37++] = v46;
             v39 -= v44;

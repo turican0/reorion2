@@ -338,7 +338,7 @@ int16_t sub_70602(int a1, int a2, int a3, int a4, int a5, int16_t *a6)
   /* wave 164: shared tail loc_705D4 - the bottom frame of the panel. The
      asm loads index 56 into EDX back at 0x70779, i.e. BEFORE calling
      RestoreWindowAndClipping_8FD56, which is why the tail itself shows no index. */
-  *a6 += (int16_t)v23;   /* asm `mov eax, [ebp+var_4]` + `add [esi], ax` */
+  *a6 += v23;   /* asm `mov eax, [ebp+var_4]` + `add [esi], ax` */
   v24 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 56, lbxCachePool_193174);
   FlicDraw_12A478(v14, *a6, v24);
   result = *(_WORD *)(v24 + 2);
@@ -1499,7 +1499,7 @@ char sub_71DD8( int a1)
     v1 = fleetHeads_192248[word_1999B8];
     v2 = shipListEntries_1975D4[v1].ship;
     v3 = GetShipOwner_77FF5(shipListEntries_1975D4[v1].ship);
-    v4 = (uint16_t)ships_197F9C[v2].star;
+    v4 = ships_197F9C[v2].star;
     v12 = 0;
     v5 = v4 > -1 && v4 < 500;
     v10 = v5;
@@ -1555,7 +1555,7 @@ char sub_71F35( int a1)
     v1 = fleetHeads_192248[word_1999B8];
     v2 = shipListEntries_1975D4[v1].ship;
     v3 = GetShipOwner_77FF5(shipListEntries_1975D4[v1].ship);
-    v4 = (uint16_t)ships_197F9C[v2].star;
+    v4 = ships_197F9C[v2].star;
     v13 = 0;
     v5 = v4 > -1 && v4 < 500;
     v6 = v5;
@@ -1616,7 +1616,7 @@ char sub_7209D( int a1)
     v2 = fleetHeads_192248[word_1999B8];
     v3 = shipListEntries_1975D4[v2].ship;
     v4 = GetShipOwner_77FF5(v3);
-    v5 = (uint16_t)ships_197F9C[v3].star;
+    v5 = ships_197F9C[v3].star;
     result = v1;   /* asm `mov [ebp+var_8], bl` at 0x720F1 */
     v6 = v5 > -1 && v5 < 500;
     v7 = v6;
@@ -1743,7 +1743,7 @@ char sub_72346( int a1)
     v1 = fleetHeads_192248[word_1999B8];
     v2 = shipListEntries_1975D4[v1].ship;
     v3 = GetShipOwner_77FF5(v2);
-    v4 = (uint16_t)ships_197F9C[v2].star;
+    v4 = ships_197F9C[v2].star;
     v13 = 0;
     v5 = v4 > -1 && v4 < 500;
     v14 = v5;
@@ -2419,7 +2419,7 @@ int sub_732D6( int a1, int a2, int a3)
   }
   result = ((int)(intptr_t)dword_1975C4);
   LOWORD(a2) = (uint8_t)byte_199F14;
-  LOWORD(a3) = (uint16_t)dword_1975C4->unknown12;
+  LOWORD(a3) = dword_1975C4->unknown12;
   for ( i = a2 * a3; (int16_t)i < word_19992E && !v23; ++i )
   {
     v13 = 13 * (int16_t)i;
@@ -2649,7 +2649,7 @@ void sub_73873()
   int16_t v12; // [esp+18h] [ebp-8h]
   int16_t v13; // [esp+1Ch] [ebp-4h]
 
-  v10 = (uint16_t)dword_1975C4->unknown6;
+  v10 = dword_1975C4->unknown6;
   if ( currentScreen_199A08 == 4 )
   {
     v0 = 606;
@@ -2991,7 +2991,7 @@ LABEL_19:
     }
     else
     {
-      LOWORD(v24) = (uint16_t)dword_1975C4->unknown14;
+      LOWORD(v24) = dword_1975C4->unknown14;
       byte_199EFE = 1;
       dword_1975C4->unknown0 = v24;
       if ( word_1999D8 != word_1999BE )
@@ -3146,7 +3146,7 @@ LABEL_53:
           sub_74502();
       }
       v34 = dword_1975C4;
-      LOWORD(v24) = (uint16_t)dword_1975C4->unknown14;
+      LOWORD(v24) = dword_1975C4->unknown14;
       v95 = 1;
       dword_1975C4->unknown0 = v24;
       byte_199EFA = 1;
@@ -4402,7 +4402,7 @@ int16_t sub_75B80(int16_t *a1, int a2, int a3, int a4, int a5)
   else
   {
     word_1999BE = word_1999D8;
-    word_19992A = (uint16_t)dword_1975C4->unknown12;
+    word_19992A = dword_1975C4->unknown12;
     v6 = word_19992A;
     sub_7563F(word_1999D8);
     v7 = GetShipListOwner_77FE9(fleetHeads_192248[word_1999D8]);
@@ -4411,7 +4411,7 @@ int16_t sub_75B80(int16_t *a1, int a2, int a3, int a4, int a5)
   if ( word_19992E > 0 )
   {
     byte_199EFC = word_19992E / (uint8_t)byte_199F14;
-    if ( word_19992E % (int)(uint8_t)byte_199F14 > 0 )
+    if ( word_19992E % (uint8_t)byte_199F14 > 0 )
       ++byte_199EFC;
   }
   if ( word_19992E <= 0 )

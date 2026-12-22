@@ -450,7 +450,7 @@ void sub_EC15C(int a1, type_army_bonus *a2, int a3)
     a2->battleoidHits = 1;
     a2->poweredArmorBonus = 10;
     a2->poweredArmorHits = 1;
-    a2->armorTech = (uint8_t)armorTypes_17F638[6].tech;
+    a2->armorTech = armorTypes_17F638[6].tech;
     a2->armorBonus = armorTypes_17F638[6].unknown9;
     a2->rifleTech = 138;
     a2->rifleBonus = 30;
@@ -474,7 +474,7 @@ void sub_EC15C(int a1, type_army_bonus *a2, int a3)
       a2->poweredArmorHits = 1;
     }
     v6 = sub_DC323((int)(intptr_t)v5);
-    a2->armorTech = (uint8_t)armorTypes_17F638[v6].tech;
+    a2->armorTech = armorTypes_17F638[v6].tech;
     a2->armorBonus = armorTypes_17F638[v6].unknown9;
     v7 = sub_DC416((int)(intptr_t)v5);
     v7 *= 3;
@@ -948,7 +948,7 @@ int sub_ECB65(int a1, int a2)
   if ( v3 == -1 )
     players_197F98[a1].homePlayerId = -1;
   else
-    players_197F98[a1].homePlayerId = (uint16_t)colonies_192B18[v3].planet;
+    players_197F98[a1].homePlayerId = colonies_192B18[v3].planet;
   return result;
 }
 
@@ -986,7 +986,7 @@ void sub_ECBF7_131(int a1, int a2)
   sub_E53CD(v4);
   v8 = &players_197F98[a2];
   if ( v8->homePlayerId == -1 )
-    v8->homePlayerId = (uint16_t)v4->planet;
+    v8->homePlayerId = v4->planet;
   v9 = a2;
   v10 = players_197F98;
   v4->autobuild = 0;
@@ -1370,7 +1370,7 @@ int sub_ED674(char *a1)
   if ( players_197F98[*a1].traits[30] )
     v1 = (uint8_t)a1[10] / 2;
   else
-    v1 = (int)(uint8_t)a1[10] >> 2;
+    v1 = (uint8_t)a1[10] >> 2;
   v2 = v1;
   if ( !v1 )
     return 1;
@@ -1824,11 +1824,11 @@ char IsShipScrappable_EDD73(int a1)
     if ( v2 != 4 )
       return v3;
 LABEL_6:
-    if ( (((int)stars_19306C[*(int16_t *)(a1 + 101)].hasColony >> *(_BYTE *)(a1 + 99)) & 1) != 0 )
+    if ( ((stars_19306C[*(int16_t *)(a1 + 101)].hasColony >> *(_BYTE *)(a1 + 99)) & 1) != 0 )
       return 1;
     return v3;
   }
-  if ( (((int)stars_19306C[(int16_t)FindStarAt_7A3E3(*(_WORD *)(a1 + 103), *(_WORD *)(a1 + 105))].hasColony >> *(_BYTE *)(a1 + 99))
+  if ( ((stars_19306C[(int16_t)FindStarAt_7A3E3(*(_WORD *)(a1 + 103), *(_WORD *)(a1 + 105))].hasColony >> *(_BYTE *)(a1 + 99))
       & 1) != 0 )
     return 1;
   return v3;
@@ -2132,7 +2132,7 @@ void sub_EE0B0(int a1, int a2)
             if ( v18[--v14] )
             {
               v25 = dword_1AA3F0 + v19;
-              v15 = (uint16_t)CalcShipFirepowerVsShields_5EF17(v12, v14);   /* wave 181: movzx eax, ax */
+              v15 = CalcShipFirepowerVsShields_5EF17(v12, v14);   /* wave 181: movzx eax, ax */
               *(_DWORD *)v25 += v15;
             }
           }

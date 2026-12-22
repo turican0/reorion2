@@ -63,7 +63,7 @@ int16_t SetVideoMode_1248AB( int a1)
   PortDebug_Checkpoint("1248AB.fb_ptr_as_int", videoPage_1BB910[0]); // musi byt != 0
   PortDebug_Checkpoint("1248AB.before_12542A", 0);
   word_1BBA62 = sub_12542A();
-  LOWORD(dword_1BBA4A) = (int)word_1BBA62 /* wave 179: asm 0x124A13 sar of dword unk_1B3A60 */ >= 2 * dword_18453C / 1024;
+  LOWORD(dword_1BBA4A) = word_1BBA62 /* wave 179: asm 0x124A13 sar of dword unk_1B3A60 */ >= 2 * dword_18453C / 1024;
   word_1BBA56 = sub_1254C0();
   word_1BBA5C = 64 / (uint16_t)word_1BBA56;
   drawPage_1BB904 = offPage_1BB90C;

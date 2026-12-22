@@ -328,7 +328,7 @@ int AilRegisterTimer_1400A9(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_timer(0x%X)\n", a1);
-  timerHandle = (int)sub_155542(a1);
+  timerHandle = sub_155542(a1);
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1092,7 +1092,7 @@ int AilSampleBufferReady_141A76(_DWORD *a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_buffer_ready(0x%X)\n", a1);
-  bufferReady = (int)sub_157B90(a1);
+  bufferReady = sub_157B90(a1);
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )

@@ -86,7 +86,7 @@ int sub_AF7B4(int a1, int a2, int a3)
      nakladni lode -> prijem -206 misto +8. Reference z SAVE10.GAM (originalni
      ulozena hra, tez hvezdne datum 3500.0): 17 lodi, kazdy hrac 3, dve
      prisery s vlastnikem 9 a 10. */
-  v18 = (int16_t)a1;
+  v18 = a1;
   v3 = colonies_192B18[a3].planet;
   v21 = 0;
   v4 = planets_1930D4[v3].star;
@@ -410,7 +410,7 @@ int sub_AFE6E( int a1)
   result = 0;
   for ( i = 0; i < 5; ++i )
   {
-    v4 = (uint16_t)stars_19306C[a1].planetIndex[i];
+    v4 = stars_19306C[a1].planetIndex[i];
     if ( v4 != -1 )
     {
       v5 = planets_1930D4[v4].colony;
@@ -1756,7 +1756,7 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  result = (uint16_t)colonies_192B18[a1].buildQueue[a2];
+  result = colonies_192B18[a1].buildQueue[a2];
   if ( a2 != -1 )
   {
     if ( result <= -100 )
@@ -2102,7 +2102,7 @@ int sub_B23FA( int a1, int a2, int a3)
     if ( a1 )
     {
       v5 = i;
-      LOWORD(v5) = (uint16_t)colonies_192B18[curColony_19F7A8].buildQueue[i];
+      LOWORD(v5) = colonies_192B18[curColony_19F7A8].buildQueue[i];
       result = (int16_t)v5;
       if ( (int16_t)v5 <= -100 )
       {

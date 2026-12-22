@@ -1964,8 +1964,8 @@ void sub_7F701(int a1, int a2)
   v3 = a2 + 62;
   v4 = 1;
   v18 = v3;
-  LOWORD(a1) = (uint16_t)dword_19C038->unknown116;
-  LOWORD(v2) = (uint16_t)dword_19C038->unknown118;
+  LOWORD(a1) = dword_19C038->unknown116;
+  LOWORD(v2) = dword_19C038->unknown118;
   v5 = v3 + a1;
   v12[0] = -115;
   v13 = v5;

@@ -218,7 +218,7 @@ int sub_92457( int a1)
 
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v5 = (int16_t)a1;   /* vlna 89e: spillnute EAX */
+  v5 = a1;   /* vlna 89e: spillnute EAX */
   v1 = 999;
   v14 = -1;
   v13 = -1;
@@ -279,7 +279,7 @@ int sub_92457( int a1)
     int eax_;
     if ( (int16_t)edi_ < (int16_t)v9 )
       edi_ = v9;
-    eax_ = (int)v16;
+    eax_ = v16;
     edi_ -= v9;
     eax_ -= v12;
     if ( (int16_t)eax_ > (int16_t)edi_ )
@@ -992,7 +992,7 @@ int sub_933F2( int a1)
   v4 = &leaders_1930DC[v2];
   if ( leaders_1930DC[v2].type == 1 )
   {
-    v5 = (uint16_t)v4->location;
+    v5 = v4->location;
     if ( v5 != -1 )
     {
       if ( v4->status == 5 )
@@ -1007,7 +1007,7 @@ int sub_933F2( int a1)
   }
   else if ( !v4->type && v3 != -1 )
   {
-    v7 = (uint16_t)v4->location;
+    v7 = v4->location;
     v8 = v7;
     if ( v7 != -1 && GetShipOwner_77FF5(v7) == v3 )
     {
@@ -1490,7 +1490,7 @@ void sub_93EB2(_DWORD *a1, _DWORD *a2, int a3, int a4, int a5)
       {
         if ( v9 )
         {
-          if ( (uint16_t)(uint8_t)byte_17D21D[r0] == (uint16_t)a3   /* 93F81 cmp di, word [var_8] */
+          if ( (uint8_t)byte_17D21D[r0] == (uint16_t)a3   /* 93F81 cmp di, word [var_8] */
             && (*a1 & *(int *)((char *)dword_17D219 + r0)) == 0
             && (*a1 & *(int *)((char *)dword_17D219 + r1)) == 0
             && Random_1247A0((int16_t)++v6) == 1 )
@@ -1761,7 +1761,7 @@ void MoveLeaderToPool_943A0( int a1)
   }
   else
   {
-    v8 = (uint16_t)v3->location;
+    v8 = v3->location;
     v9 = v3->playerIndex;
     SetMouseList_123E6C(defaultMouseList_17CF00, 1);
     if ( byte_199F1F )
@@ -1799,7 +1799,7 @@ int UnassignLeader_944A3( int a1, int a2)
   v4 = v3->playerIndex;
   if ( v3->location != -1 && v3->status != 5 )
   {
-    v5 = (uint16_t)v3->location;
+    v5 = v3->location;
     v6 = v3->type;
     if ( v6 )
     {
@@ -2088,10 +2088,10 @@ char sub_949A7( int a1, int a2)
         {
           if ( a2 )
           {
-            v8 = (uint16_t)v7->location;
+            v8 = v7->location;
             if ( !v7->type && v8 > -1 )
             {
-              v9 = (uint16_t)ships_197F9C[v8].star;
+              v9 = ships_197F9C[v8].star;
               if ( v9 < 500 || v9 >= 1000 )
                 v8 = DecodeShipLocation_78E07(v9);
               else
@@ -2567,7 +2567,7 @@ LABEL_57:
         word_1999C0 = v40;
       if ( !v27 && v46 > -1 )
       {
-        v28 = (uint16_t)planets_1930D4[GetStarPlanet_79C54(word_19C53E, v46)].colony;
+        v28 = planets_1930D4[GetStarPlanet_79C54(word_19C53E, v46)].colony;
         if ( v28 > -1 && v28 < numColonies_199996 && byte_19C19D == 39 )
         {
           v29 = GetHString_7A990(0x12Eu);
@@ -3670,7 +3670,7 @@ void sub_968D1(int a1, int16_t *a2)
     v4 = &leaders_1930DC[(int16_t)v3];
     v5 = dword_19C4C8 + 5 * (int16_t)v3;
     *(_BYTE *)v5 = v4->status;
-    *(_WORD *)(v5 + 1) = (uint16_t)v4->location;
+    *(_WORD *)(v5 + 1) = v4->location;
     *(_WORD *)(v5 + 3) = v4->eta;
     if ( v4->type == 1 && (!*(_BYTE *)v5 || *(_BYTE *)v5 == 4) )
       *(_WORD *)(5 * (int16_t)v3 + dword_19C4C8 + 1) = v24;
@@ -4497,7 +4497,7 @@ void sub_979A0( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &leaders_1930DC[a1];
   for ( k = 0; k < 6; ++k )
-    tbl[k] = (int16_t)Hook150_CodeWord(0x925A2 + 2 * k, tbl131[k]);
+    tbl[k] = Hook150_CodeWord(0x925A2 + 2 * k, tbl131[k]);
   v3 = 0;
   if ( v2->playerIndex != -1 )
     v3 = players_197F98[v2->playerIndex].traits[30] != 0;
@@ -4532,10 +4532,10 @@ int GetLeaderHireCost_97A2D( int a1, int a2)
   /* wave 182: rewritten from the asm (0x97A2D + tail 0x94807..0x94872) */
   a1 = (int16_t)a1;
   a2 = (int16_t)a2;
-  v2 = (int16_t)GetLeaderLevel_93D4B((int16_t)leaders_1930DC[a2].experience, 0);
+  v2 = GetLeaderLevel_93D4B((int16_t)leaders_1930DC[a2].experience, 0);
   if ( v2 > 5 )
     v2 = 5;
-  v3 = (int16_t)(leaders_1930DC[a2].skillValue * (10 * ((uint8_t)v2 + 1)));
+  v3 = (leaders_1930DC[a2].skillValue * (10 * ((uint8_t)v2 + 1)));
   v4 = sub_9488F(a1);
   if ( (leaders_1930DC[a2].commonSkills & dword_17D411) != 0 || LeaderHasSkill_9467D(a1, a2, 29) )
     v3 *= 2;
@@ -4778,7 +4778,7 @@ void LocateLeader_97D59( int a1, int16_t *a2, char *a3)
   HIWORD(v4) = HIWORD(((int)(intptr_t)leaders_1930DC));
   v5 = &leaders_1930DC[a1];
   LOWORD(v4) = v5->type;
-  v6 = (uint16_t)v5->location;
+  v6 = v5->location;
   v32[0] = 0;
   v33 = v4;
   v31[0] = 0;
@@ -4914,7 +4914,7 @@ char sub_97F8D(int16_t *a1, int a2, int a3, int16_t a4)
     v7 = &leaders_1930DC[i];
     if ( v7->status == 5 )
     {
-      LOWORD(a3) = (uint16_t)v7->location;
+      LOWORD(a3) = v7->location;
       if ( (int16_t)a3 == v12 )
       {
         if ( v7->type )
@@ -5396,7 +5396,7 @@ void sub_98771( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &leaders_1930DC[a1];
-  v3 = (uint16_t)v2->location;
+  v3 = v2->location;
   if ( v2->type )
   {
     if ( v3 > -1 && v3 < numStars_19999A )
@@ -5835,7 +5835,7 @@ char sub_98F42( int a1, int a2, int a3)
   if ( dword_19C4C8 )
     v5 = *(_WORD *)(dword_19C4C8 + 5 * a2 + 1);
   else
-    v5 = (uint16_t)leaders_1930DC[a2].location;
+    v5 = leaders_1930DC[a2].location;
   if ( dword_19C4C8 )
   {
     v6 = 5 * a2 + dword_19C4C8;
@@ -6015,7 +6015,7 @@ void sub_99223( int a1, int a2)
         if ( IsTechAvailable_E412B((type_player *)(v10 + (uint8_t*)players_197F98), v7) )
         {
           if ( g_orion150 && (int16_t)a1 == 65 )   /* 1.50 0992E8: sub_1E3A57 - word 1E39F8[i] */
-            *(uint16_t *)Hook150_Ecode(0x1E39F8 + 2 * i) = (uint16_t)v7;
+            *(uint16_t *)Hook150_Ecode(0x1E39F8 + 2 * i) = v7;
           GivePlayerTech_E4204((type_player *)(v10 + (uint8_t*)players_197F98), v7, v7);
         }
       }

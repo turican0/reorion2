@@ -571,7 +571,7 @@ void sub_D2754(type_colony *a1)
   {
     if ( a1->population )
     {
-      v1 = (uint16_t)a1->buildQueue[0];
+      v1 = a1->buildQueue[0];
       if ( v1 >= 0xFFDAu && (v1 <= 0xFFDAu || v1 >= 0xFFFDu) )
         sub_D0B08((char *)a1);
     }
@@ -601,7 +601,7 @@ int sub_D27A7(type_planet *a1, type_player *a2)
 
   if ( a1->type != 3 )
     return 0;
-  pop = (int16_t)sub_E0B4F((int16_t *)a1, (int)(a2 - players_197F98));   /* wave 182: 0xD27E8 cwde / add edi, eax */
+  pop = sub_E0B4F((int16_t *)a1, (int)(a2 - players_197F98));   /* wave 182: 0xD27E8 cwde / add edi, eax */
   if ( a2->techs[3] == 3 )
     pop += 5;
   if ( a2->traits[13] || g_orion150 )   /* 1.50 D27F7: jmp */
@@ -656,7 +656,7 @@ int sub_D27A7(type_planet *a1, type_player *a2)
   value = pop * value * ((uint8_t)byte_DD4B5[a1->minerals] + 7) / 10;
   if ( !hostile || !a2->traits[12] )
   {
-    value = value * (100 - ((int)*((uint8_t *)&word_DD4BA + a1->climate) >> 2)) / 100;
+    value = value * (100 - (*((uint8_t *)&word_DD4BA + a1->climate) >> 2)) / 100;
     if ( hostile )
       value = 3 * value / 4;
   }
@@ -763,7 +763,7 @@ int sub_D2AEA(type_colony *a1, type_player *a2)
     return 0;
   range = players_197F98[owner].unknown804;
   from = planets_1930D4[a1->planet].star;
-  p = (int)(a2 - players_197F98);
+  p = (a2 - players_197F98);
   value = 0;
   if ( owner == p )
   {
@@ -837,7 +837,7 @@ int sub_D2CAE(type_colony *a1, type_player *a2)
     if ( gas )
       v = 3 * v / 4;
   }
-  if ( (int16_t)a1->owner != (int16_t)pidx || !a1->buildings[25] )
+  if ( a1->owner != (int16_t)pidx || !a1->buildings[25] )
   {
     ah = a2->techs[131] == 3;
     if ( planet->gravity == 0 ? !opl->traits[10] : planet->gravity == 1 ? opl->traits[10] != 0 : 0 )
@@ -894,7 +894,7 @@ void sub_D302E()
       if ( planet->colony == -1 )
         value = sub_D27A7(planet, &players_197F98[p]);
       else
-        value = (int16_t)sub_D2CAE(&colonies_192B18[planet->colony], &players_197F98[p]);   /* wave 183: D30F9 mov edx, eax */
+        value = sub_D2CAE(&colonies_192B18[planet->colony], &players_197F98[p]);   /* wave 183: D30F9 mov edx, eax */
       off_183554[p][i] = value;
     }
   }
@@ -995,8 +995,8 @@ int sub_D3318(int16_t *a1, int16_t *a2)
     return -1;
   if ( v5 < v4 )
     return 1;
-  v7 = (uint16_t)v2->star;
-  v8 = (uint16_t)v3->star;
+  v7 = v2->star;
+  v8 = v3->star;
   if ( v7 < v8 && v7 < 72 )
     return -1;
   if ( v8 < v7 && v8 < 72 )
@@ -1057,8 +1057,8 @@ int sub_D33D1(type_ship *a1, int a2)
       continue;
     /* D34A3 idiv dword 100 without cdq: edx:eax */
     dividend = ((int64_t)a2 << 32) | (uint32_t)techFields_17D904[techs_17E079[weaponTypes_17F803[weapon].tech].field].cost;
-    result = (int)(dividend / 100);
-    a2 = (int)(dividend % 100);
+    result = (dividend / 100);
+    a2 = (dividend % 100);
     BYTE1(result) = weaponTypes_17F803[weapon].type;
     if ( BYTE1(result) )
     {
@@ -1222,9 +1222,9 @@ int16_t sub_D383F( int a1, int a2, _WORD *a3)
       if ( ship->star >= 72 )
         star = FindStarAt_7A3E3(ship->x, ship->y);
       else
-        star = (uint16_t)ship->star;
+        star = ship->star;
       route->unknown0 = sub_D3576(ship->owner, star, a2, a3, special);
-      route->unknown1 = (uint8_t)*a3;
+      route->unknown1 = *a3;
     }
   }
   if ( a3 )
@@ -1565,7 +1565,7 @@ void sub_D3D34(int a1, int a2)
     ship = &ships_197F9C[s];
     if ( ship->status != 1 )
       continue;
-    from = (int16_t)sub_1003F2((int)(intptr_t)ship, 0);
+    from = sub_1003F2((int)(intptr_t)ship, 0);
     dword_1AA1B4[s][from] = ship->eta;
     if ( !sub_FF6BE(ship) )
       continue;
@@ -1964,7 +1964,7 @@ int sub_D5795()
     --v0;
     if ( v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !v0->isOutpost )
     {
-      *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (int)(v0 - colonies_192B18);
+      *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = (v0 - colonies_192B18);
       if ( (uint8_t)IsColonyBlockaded_DF8C1(v0) )
         ++word_1AA23A;
       else
@@ -5511,7 +5511,7 @@ int sub_DBDB8(int a1, int a2)
       {
         v7 = v4->star;
       }
-      if ( v7 != -1 && (((int)stars_19306C[v7].hasColony >> v11) & 1) != 0 )
+      if ( v7 != -1 && ((stars_19306C[v7].hasColony >> v11) & 1) != 0 )
         v10[v7] = 1;
     }
   }

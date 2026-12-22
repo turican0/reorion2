@@ -445,10 +445,10 @@ int sub_77048(int a1, int a2, int a3, int a4)
      (zmereno: pad 0xC0000094 v sub_911D5 pri otevreni FLEETS; sonda ukazala
      volajiciho sub_77048+0xfd a a5=0).
      Tataz trida jako sub_100010 (vlna 87) nebo sub_85C8A (vlna 89). */
-  v43 = (int16_t)a1;   /* eax -> [ebp-0CEh] */
-  v42 = (int16_t)a2;   /* edx -> [ebp-0D2h] */
-  v41 = (int16_t)a3;   /* ebx -> [ebp-0D6h] */
-  v40 = (int16_t)a4;   /* ecx -> [ebp-0DAh] */
+  v43 = a1;   /* eax -> [ebp-0CEh] */
+  v42 = a2;   /* edx -> [ebp-0D2h] */
+  v41 = a3;   /* ebx -> [ebp-0D6h] */
+  v40 = a4;   /* ecx -> [ebp-0DAh] */
   v46 = GetMapZoomIndex_79917();
   v27 = 0;
   mapScale_199992 = mapScaleMax_1999A0;
@@ -1285,7 +1285,7 @@ int BuildPlayerShipList_7802A(int a1, int a2, int a3)
   {
     id = shipListEntries_1975D4[i].ship;
     ship = (uint8_t *)&ships_197F9C[id];
-    ok = (int16_t)ships_197F9C[id].design.name[0x63] == currentPlayer_19999C
+    ok = ships_197F9C[id].design.name[0x63] == currentPlayer_19999C
       && ((int16_t)a3 == 0xFF || (uint8_t)ships_197F9C[id].design.name[0x11] == (int16_t)a3);   /* 78070..78093 */
     if ( g_orion150 && ship[0x64] == 5 )   /* 1.50 780A1: sub_169169 */
       shipListEntries_1975D4[i].selected = 0;
@@ -1336,7 +1336,7 @@ _BOOL1 sub_780D3()
 _BOOL1 sub_78182( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return (uint16_t)ships_197F9C[a1].design.type == 0;
+  return ships_197F9C[a1].design.type == 0;
 }
 
 
@@ -1364,7 +1364,7 @@ int sub_7819E( int a1, int a2)
   if ( (int16_t)v9 > -1 && (int16_t)v9 < numPlanets_1999A2 )
   {
     HIWORD(v6) = HIWORD(planets_1930D4);
-    LOWORD(v6) = (uint16_t)planets_1930D4[(int16_t)v9].colony;
+    LOWORD(v6) = planets_1930D4[(int16_t)v9].colony;
   }
   if ( (int16_t)v6 == -1 || colonies_192B18[(int16_t)v6].owner != a2 )
   {
@@ -1376,7 +1376,7 @@ int sub_7819E( int a1, int a2)
     else
     {
       HIWORD(v6) = HIWORD(planets_1930D4);
-      LOWORD(v6) = (uint16_t)planets_1930D4[(int16_t)v9].colony;
+      LOWORD(v6) = planets_1930D4[(int16_t)v9].colony;
     }
   }
   return v6;
@@ -2127,7 +2127,7 @@ int sub_78D86(int a1)
   for ( i = 0; (int16_t)i < numStars_19999A; ++i )
   {
     if ( HasColonyAtStar_79D1C(i, currentPlayer_19999C)
-      && (((int)stars_19306C[(int16_t)i].blockaded >> currentPlayer_19999C) & 1) == 0 )
+      && ((stars_19306C[(int16_t)i].blockaded >> currentPlayer_19999C) & 1) == 0 )
     {
       CalcFleetTravel_FF799(v2, i, v3);
       if ( ((char)v3[5]) )

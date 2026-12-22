@@ -224,7 +224,7 @@ void sub_E6170()
     if ( star->colonizePlayer == 8
       || g_orion150 && star->colonizePlayer == (uint8_t)ship->owner )   /* 1.50 E6247: jz loc_E6211 */
     {
-      star->colonizePlayer = (uint8_t)ship->owner;
+      star->colonizePlayer = ship->owner;
       if ( ship->design.type == 4 )
         v21[ship->star] |= 1 << (uint8_t)ship->owner;
       else
@@ -257,9 +257,9 @@ void sub_E6170()
   {
     star = &stars_19306C[s];
     if ( star->colonizePlayer == 8
-      || ((((int)v22[s] >> star->colonizePlayer) & 1) == 0
+      || (((v22[s] >> star->colonizePlayer) & 1) == 0
        || (int16_t)sub_E60C8(star, (int8_t)star->colonizePlayer) <= 0)
-      && ((((int)v21[s] >> star->colonizePlayer) & 1) == 0
+      && (((v21[s] >> star->colonizePlayer) & 1) == 0
        || (int16_t)sub_E6132(star) <= 0) )
     {
       star->colonizePlayer = -1;
@@ -290,7 +290,7 @@ void sub_E6170()
     if ( failed )
     {
       v16 = buildingTypes_17EB3D[11].cost / 2;
-      BYTE2(v23) = (uint8_t)col->planet;
+      BYTE2(v23) = col->planet;
       col->buildings[11] = 0;
       players_197F98[col->owner].bc += v16;
       v20 = col->owner;
@@ -638,7 +638,7 @@ int sub_E6BCD( int a1, int a2)
   while ( v5 > colonies_192B18 )
   {
     --v5;
-    if ( (int16_t)v5->owner == v8 )   /* E6C26 movsx ax, byte [ebx] / cmp ax, [var_14] */
+    if ( v5->owner == v8 )   /* E6C26 movsx ax, byte [ebx] / cmp ax, [var_14] */
     {
       v12 = planets_1930D4[v5->planet].star;   /* E6C3C movzx si, byte */
       if ( (uint16_t)v12 != (uint16_t)a2 && (uint16_t)v12 != (uint16_t)v4 )   /* cmp si, cx / cmp si, di */
@@ -1234,26 +1234,26 @@ char sub_E7B79(int a1, int a2)
       // PORT (vlna 93): tabulka drzi UKAZATEL na retezec v `int` slotu; do
       // varargs se musi predat jako ukazatel, jinak ma horni pulka slotu smeti.
       v8 = sprintf(v5, (char *)&off_17A034, (char *)(intptr_t)dword_199150[(char)v7]);
-      v5 += (int)v8;   /* wave 183: add edx, eax (edx = buffer) */
+      v5 += v8;   /* wave 183: add edx, eax (edx = buffer) */
     }
     if ( players_197F98[a1].tradeTreaties[a2] )
     {
       ++v6;
       v9 = sprintf(v5, (char *)&off_17A034, dword_1AA3C8);
-      v5 += (int)v9;   /* wave 183: add edx, eax (edx = buffer) */
+      v5 += v9;   /* wave 183: add edx, eax (edx = buffer) */
     }
     if ( players_197F98[a1].researchTreaties[a2] )
     {
       ++v6;
       v10 = sprintf(v5, (char *)&off_17A034, dword_1AA3C0);
-      v5 += (int)v10;   /* wave 183: add edx, eax (edx = buffer) */
+      v5 += v10;   /* wave 183: add edx, eax (edx = buffer) */
     }
     v14 = &players_197F98[a2];
     if ( v14->tributes[a1] )
     {
       ++v6;
       v11 = sprintf(v5, (char *)&off_17A034, dword_1AA3D4);
-      v5 += (int)v11;   /* wave 183: add edx, eax (edx = buffer) */
+      v5 += v11;   /* wave 183: add edx, eax (edx = buffer) */
     }
     if ( v6 )
     {
@@ -1409,8 +1409,8 @@ unsigned int sub_E7DCA(int a1, int a2, _WORD *a3, _WORD *a4, _BYTE *a5)
             if ( (v33 = 0, v13 < v12)
               || (v22 = (int16_t)v18,
                   v27 = (uint8_t*)&stars_19306C[v22],
-                  (((int)stars_19306C[v22].hasColony >> v17) & 1) != 0)
-              && (((int)*(uint8_t *)(v27 + v17 + 43) >> v30) & 1) != 0
+                  ((stars_19306C[v22].hasColony >> v17) & 1) != 0)
+              && ((*(uint8_t *)(v27 + v17 + 43) >> v30) & 1) != 0
               || (int16_t)v30 == v28
               || (v14 = players_197F98[v17].personality, v14 <= 1u) )
             {
@@ -1785,7 +1785,7 @@ int sub_E86E7( int a1, int a2)
   v5 = &stars_19306C[numStars_19999A];
   while ( v5 > stars_19306C )
   {
-    v6 = (int)*(uint8_t *)(((unsigned int)(intptr_t)v5) - 57) >> a2;
+    v6 = *(uint8_t *)(((unsigned int)(intptr_t)v5) - 57) >> a2;
     --v5;
     if ( (v6 & 1) != 0 )
     {
@@ -1807,7 +1807,7 @@ int sub_E8739( int a1)
   v2 = 0;
   for ( i = 113 * numStars_19999A + (uint8_t*)stars_19306C; i > (uint8_t*)stars_19306C; i -= 113 )
   {
-    v4 = (int)*(uint8_t *)(i - 57) >> a1;
+    v4 = *(uint8_t *)(i - 57) >> a1;
     if ( (v4 & 1) != 0 )
       ++v2;
   }
@@ -2455,7 +2455,7 @@ void sub_E9927_131(type_star *a1)
   int16_t v32; // [esp+34h] [ebp-8h]
   int v33; // [esp+38h] [ebp-4h]
 
-  v30 = (int)(a1 - stars_19306C);
+  v30 = (a1 - stars_19306C);
   sub_E98F2((int)((_BYTE *)a1));
   if ( a1->special && !starMonsters_1AA3B4[v30] )
   {
@@ -2891,7 +2891,7 @@ void sub_EA2F1(int a1, int16_t *a2)
         sub_E7CDB((int16_t *)byte_1AB040, currentPlayer_19999C, &word_1AB041, &v33);
         v5 = v33;
         if ( v33 != -1 )
-          v5 = (uint16_t)colonies_192B18[v33].planet;
+          v5 = colonies_192B18[v33].planet;
         word_1AB043 = v5;
         sub_F3E42(0);
         netState_1AB03F = 17;
@@ -3254,7 +3254,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
             byte_1AAF94[v28] = v49;
             if ( v49 >= 8
               || players_197F98[v27].objective != 100
-              || (v29 = v46, (((int)stars_19306C[v46].ignoreCombatShips >> v49) & 1) != 0) )
+              || (v29 = v46, ((stars_19306C[v46].ignoreCombatShips >> v49) & 1) != 0) )
             {
               if ( v49 < 8 && players_197F98[v49].objective == 100 )
               {
@@ -3338,7 +3338,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 {
                   v40 = v48;
                   if ( (int16_t)v48 != -1 )
-                    v40 = (uint16_t)colonies_192B18[(int16_t)v48].planet;
+                    v40 = colonies_192B18[(int16_t)v48].planet;
                   ResolveCombatAtStar_E938C(v46, v49, v47, v40, 0, 0);
                   v41 = (int16_t)v50;
                   sub_E6AA2(v46, v49, (int16_t)v50);
@@ -3867,7 +3867,7 @@ int16_t sub_EB87D(int a1)
 
   a1 = (int16_t)a1;   /* eax spilled to var_B0 (word ptr): read as a word */
   v8 = a1;   /* wave 181: v8 saved by the prologue (push eax) */
-  v8 = (int16_t)a1;   /* vlna 79: spillnute eax */
+  v8 = a1;   /* vlna 79: spillnute eax */
   v0 = sub_EB7C5((int)v9);
   v1 = 0;
   v14 = v0;

@@ -1997,7 +1997,7 @@ void sub_574A1(int a1)   /* wave 184: 574AA push eax / movsx edi, [ebp+var_10] -
   int16_t v4; // [esp+Ch] [ebp-4h]
   int16_t v5; // [esp+Ch] [ebp-4h]
 
-  v3 = (int16_t)a1;
+  v3 = a1;
   v0 = 0;
   while ( 1 )
   {

@@ -170,7 +170,7 @@ int sub_CF40D( int a1)
       {
         byte_1A7275[2 * a1] = v30;
         if ( !dword_1AA204[a1].unknown12 )
-          byte_1A7275[2 * a1] = (int)(uint8_t)byte_1A7275[2 * a1] >> 2;
+          byte_1A7275[2 * a1] = (uint8_t)byte_1A7275[2 * a1] >> 2;
       }
     }
     else
@@ -297,7 +297,7 @@ int16_t sub_CFAE5(uint8_t* a1)
   uint32_t v12;
   type_player *v13;
 
-  v2 = (int)((a1 - (uint8_t *)ships_197F9C) / 129);
+  v2 = ((a1 - (uint8_t *)ships_197F9C) / 129);
   v4 = *(char *)(a1 + 99);
   if ( !dword_1AA204[v4].unknown12 )
   {
@@ -608,7 +608,7 @@ int sub_D0036(char *a1, int a2)
     case 3:
       if ( v9 && !dword_1AA1EC[v46].unknown4[1] )
         goto LABEL_61;
-      if ( (((int)stars_19306C[v39].hasWarpFieldInterdictor >> v41) & 1) != 0 )
+      if ( ((stars_19306C[v39].hasWarpFieldInterdictor >> v41) & 1) != 0 )
         goto LABEL_87;
       v20 = v7[1] + *v7 + 10 * dword_1AA1EC[v46].unknown4[1];
       v21 = 3 * v7[2];
@@ -929,7 +929,7 @@ LABEL_59:
     case 45:
       if ( v9 && !dword_1AA1EC[v36].unknown4[1] )
         goto LABEL_61;
-      if ( (((int)stars_19306C[v39].hasWarpFieldInterdictor >> v41) & 1) == 0 )
+      if ( ((stars_19306C[v39].hasWarpFieldInterdictor >> v41) & 1) == 0 )
       {
         v20 = 3 * v7[1] + 2 * *v7 + 5 * dword_1AA1EC[v46].unknown4[1];
         v21 = 4 * v7[2];
@@ -1073,9 +1073,9 @@ void sub_D0B08(char *a1)
 int sub_D0C7F(uint8_t *a1, uint8_t *a2)
 {
   return (int16_t)(colonies_192B18[*a1].netIndustry
-                 + ((int)colonies_192B18[*a1].population >> 3)
+                 + (colonies_192B18[*a1].population >> 3)
                  - colonies_192B18[*a1].industryConsumption)
-       - (int16_t)(((int)colonies_192B18[*a2].population >> 3)
+       - (int16_t)((colonies_192B18[*a2].population >> 3)
                  + colonies_192B18[*a2].netIndustry
                  - colonies_192B18[*a2].industryConsumption);
 }
@@ -1148,7 +1148,7 @@ void sub_D0D2F(int16_t *a1)
       v8 = (int16_t *)((uint8_t*)colonies_192B18 + 361 * (int16_t)--v7);
       if ( *(char *)v8 == (_WORD)a1
         && !v8[150]
-        && (((int)stars_19306C[planets_1930D4[v8[1]].star].blockaded >> (char)a1)
+        && ((stars_19306C[planets_1930D4[v8[1]].star].blockaded >> (char)a1)
           & 1) == 0
         && *(uint16_t *)((char *)v8 + 277) < 0xFFFDu )
       {

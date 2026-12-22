@@ -1310,7 +1310,7 @@ char sub_83D06()
   v10 = v0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v0 = (int)v10 >> i;
+    v0 = v10 >> i;
     if ( (v0 & 1) != 0 )
     {
       v2 = &players_197F98[i];
@@ -2607,7 +2607,7 @@ int16_t sub_85BDD()
   int16_t v1; // bx  (v IDA rozdeleno na v1 a v3)
   int v2; // ecx
 
-  v0 = (uint16_t)players_197F98[currentPlayer_19999C].homePlayerId;
+  v0 = players_197F98[currentPlayer_19999C].homePlayerId;
   v1 = -1;
   if ( sub_918D5(0) )
     v1 = word_192FDE[0];
@@ -2663,7 +2663,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
      Je to SPILLNUTY registrovy argument = cislo hvezdy; telo funkce pouziva
      misto parametru a1 vyhradne jeho. Bez toho slo `113 * v17` mimo pole
      hvezd a padalo to uvnitr sub_7A133 (cteni z 0x17B0B8A1). */
-  v17 = (int16_t)a1;
+  v17 = a1;
   v25 = a2;
   v19 = a4;
   v20 = a3;   /* vlna 89: asm `mov [ebp+var_18], ebx` - chybelo, takze
@@ -3093,7 +3093,7 @@ void MainScreen_86188(char *a1)
   if ( gameMode_199F3A )
   {
     i = currentPlayer_19999C;
-    if ( (((int)(uint8_t)byte_19C19F >> currentPlayer_19999C) & 1) != 0 )
+    if ( (((uint8_t)byte_19C19F >> currentPlayer_19999C) & 1) != 0 )
     {
       LOBYTE(i) = currentPlayer_19999C;
       byte_19C19F &= ~(1 << currentPlayer_19999C);
@@ -3332,7 +3332,7 @@ LABEL_115:
       {
         if ( v77 <= -1 )
         {
-          v36 = (uint16_t)planets_1930D4[GetStarPlanet_79C54(word_192FDE[0], v79)].colony;
+          v36 = planets_1930D4[GetStarPlanet_79C54(word_192FDE[0], v79)].colony;
           if ( v36 > -1 && v36 < numColonies_199996 && colonies_192B18[v36].owner == currentPlayer_19999C )
             TryOpenColonyScreen_8310E((char *)v36, &v74);
         }
@@ -5761,7 +5761,7 @@ void sub_8A571()
       v0 = (int16_t)v6;
       if ( players_197F98[v0].unknown3702[1] )
       {
-        if ( (((int)players_197F98[currentPlayer_19999C].unknown3702[0] >> v6) & 1) == 0 )
+        if ( ((players_197F98[currentPlayer_19999C].unknown3702[0] >> v6) & 1) == 0 )
         {
           strcpy(v4, (char *)((uint8_t*)&players_197F98[v0] + 1));
           strcpy((char *)v5, (char *)((uint8_t*)&players_197F98[v0] + 21));
@@ -6556,7 +6556,7 @@ int sub_8B7A5(int16_t *a1)
   if ( v6 > -1 )
   {
     v4 = 17 * v6;
-    v7 = (uint16_t)planets_1930D4[v6].colony;
+    v7 = planets_1930D4[v6].colony;
     if ( v7 > -1 )
     {
       v8 = v7;

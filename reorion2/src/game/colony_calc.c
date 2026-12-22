@@ -91,7 +91,7 @@ LABEL_16:
   v7 = sub_E0A18(a1, v6, v10);
   v8 = v7;
   if ( a3 < 8 && players_197F98[a3].traits[13] )
-    return v7 + (g_orion150 ? (int16_t)Hook150_Eseg(0x23CD44)[a1]   /* 1.50 0E0B3E: sub_1E432A */
+    return v7 + (g_orion150 ? Hook150_Eseg(0x23CD44)[a1]   /* 1.50 0E0B3E: sub_1E432A */
                             : (int16_t)(2 * (a1 + 1)));
   return v8;
 }
@@ -1660,7 +1660,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
       v19 += (uint8_t)(int8_t)v3->population;
       v4 = v3->totalFood;
       v20 += v4;
-      if ( (((int)stars_19306C[planets_1930D4[v3->planet].star].blockaded >> v3->owner)
+      if ( ((stars_19306C[planets_1930D4[v3->planet].star].blockaded >> v3->owner)
           & 1) == 0 )
       {
         v24 += v4;

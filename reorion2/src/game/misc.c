@@ -267,7 +267,7 @@ char FormatString_C5AC8(char *a1, int a2, const char *a3, ...)
     if ( a2 )
     {
       v6 = (char *)GetEString_CDF5C(71);
-      v4 = (char)sprintf(a1, v6, a1, 13, v8);
+      v4 = sprintf(a1, v6, a1, 13, v8);
     }
     else
     {

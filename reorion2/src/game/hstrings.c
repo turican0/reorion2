@@ -325,7 +325,7 @@ int sub_7AC30( int a1, int a2, _WORD *a3)
   result = 0;
   do
   {
-    v5 = (uint16_t)stars_19306C[a1].planetIndex[(int16_t)result];
+    v5 = stars_19306C[a1].planetIndex[(int16_t)result];
     if ( v5 > -1 )
       *(_WORD *)(a2 + 2 * (int16_t)(*a3)++) = v5;
     ++result;

@@ -95,7 +95,7 @@ int sub_5EB72( int a1, int a2, int a3)
 
         v27 = (int)Hook150_1EA2DF(h, 1) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 0);
         v31 = (int)Hook150_1EA2DF(h, 0) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 2);
-        t = (int)Hook150_1EA2DF((int16_t)v25, 3);
+        t = Hook150_1EA2DF((int16_t)v25, 3);
         LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 16, 0x14u, 0);
         v9 = t % (int)v12;
         v10 = t / (int)v12;
@@ -643,8 +643,8 @@ int sub_5F64C(int a1, int a2)
     v6 = Hook150_CodeDw(0x5F6BD, 6);
     v7 = 0;
   }
-  v8 = (int16_t)(4 * ((g_orion150 ? v5 + v6 : 2 * v5) + v7));   /* 1.50 5F6C6: add eax, edi */
-  v9 = (int16_t)(4 * (3 * v5 / 2 + v6));
+  v8 = (4 * ((g_orion150 ? v5 + v6 : 2 * v5) + v7));   /* 1.50 5F6C6: add eax, edi */
+  v9 = (4 * (3 * v5 / 2 + v6));
   v10 = weaponTypes_17F803[v2].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;

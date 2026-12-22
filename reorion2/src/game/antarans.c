@@ -119,14 +119,14 @@ char sub_63EDD()
   char v10; // bh
 
   v0 = sub_63DDA();
-  v6 = (int16_t)(sub_63E73() + v0);
+  v6 = (sub_63E73() + v0);
   v9 = 0;
   v10 = 0;
   v6 += antaranOffensiveForce_199176;
   v6 += antaranDefensiveForce_199178;
   v2 = 0;
   for ( i = 0; i < 9; ++i )
-    v2 += (int16_t)((uint8_t)byte_181734[i] * word_19918C[i]);
+    v2 += ((uint8_t)byte_181734[i] * word_19918C[i]);
   if ( 4 * v2 < v6 )
     return 0;
   for ( i = 0; i < 9 && !v9; ++i )
@@ -432,11 +432,11 @@ char LogAntaranShips_643A0(int a1)
     CreateAntaranDesign_5514C((type_ship_design *)v21, v8);
     if ( (int16_t)v30 )
     {
-      v11 = (int16_t)sub_100010(8, v21, (int16_t)v27, (int16_t)v28);
+      v11 = sub_100010(8, v21, (int16_t)v27, (int16_t)v28);
     }
     else
     {
-      v11 = (int16_t)sub_A1762((int16_t)v29, 8, v21, 1);
+      v11 = sub_A1762((int16_t)v29, 8, v21, 1);
       if ( v11 == -1 )
         return 0;
       v12 = v11;

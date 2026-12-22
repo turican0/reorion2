@@ -104,7 +104,7 @@ char *GetHoverField_114177()
   v4 = GetFieldUnderMouse_113FB9();
   if ( fields_184480[(int16_t)v4].unknown8 == 9 )
   {
-    *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v4] + 32) = (uint16_t)fields_184480[(int16_t)v4].unknown28;
+    *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v4] + 32) = fields_184480[(int16_t)v4].unknown28;
     v0 = (char *)&fields_184480[(int16_t)v4];
     LOWORD(v0) = *((_WORD *)v0 + 12);
     return v0;
@@ -1036,7 +1036,7 @@ int sub_1166F5(int a1, int a2)
       fields_184480[(int16_t)v17].unknown6,
       HIWORD((uint32_t)fields_184480[(int16_t)v17].unknown30));
   v24[1] = 0;
-  v4 = (uint16_t)fields_184480[(int16_t)v17].unknown40;
+  v4 = fields_184480[(int16_t)v17].unknown40;
   if ( v4 )
   {
     if ( v4 == 1 )
@@ -1252,7 +1252,7 @@ int16_t sub_1173DC( int a1)
 {
   char *v1; // eax
 
-  LOWORD(v1) = (uint16_t)fields_184480[a1].unknown8;
+  LOWORD(v1) = fields_184480[a1].unknown8;
   if ( (uint16_t)v1 < 0xFFFDu )
   {
     if ( (_WORD)v1 == 0xFC17 )
@@ -1499,7 +1499,7 @@ LABEL_46:
           if ( v13 < *(int16_t *)((char *)&fields_184480[v5] + 24) )
             v13 = *(_WORD *)((char *)&fields_184480[v5] + 24);
           if ( v13 > fields_184480[v5].unknown28 )
-            v13 = (uint16_t)fields_184480[v5].unknown28;
+            v13 = fields_184480[v5].unknown28;
           *PORT_PTR32(uint16_t *, (char *)&fields_184480[v5] + 32) = v13;
           goto LABEL_114;
         case 0xA:
@@ -2512,7 +2512,7 @@ int16_t sub_11B05A(char *a1, int a2)
   v9 = (int16_t)a1;
   if ( !(_WORD)dword_1844E6 )
     return (int16_t)a1;
-  LOWORD(a1) = (uint16_t)fields_184480[(int16_t)a1].unknown8;
+  LOWORD(a1) = fields_184480[(int16_t)a1].unknown8;
   if ( (uint16_t)a1 < 3u )
   {
     if ( !(_WORD)a1 )
@@ -2617,7 +2617,7 @@ LABEL_72:
   if ( (uint16_t)a1 <= 3u )
   {
     if ( a2 )
-      *PORT_PTR32(uint16_t *, (char *)&fields_184480[v9] + 32) = (uint16_t)fields_184480[v9].unknown28;
+      *PORT_PTR32(uint16_t *, (char *)&fields_184480[v9] + 32) = fields_184480[v9].unknown28;
     else
       *PORT_PTR32(uint16_t *, (char *)&fields_184480[v9] + 32) = -1000;
     if ( *PORT_PTR32(uint16_t *, (char *)&fields_184480[v9] + 32) != (uint16_t)fields_184480[v9].unknown28 )
@@ -2725,13 +2725,13 @@ LABEL_16:
   v2 = &fields_184480[v9];
   if ( *(int *)(((char *)v2) + 6) >> 16 == 13 )
   {
-    v7 = (uint16_t)v2->unknown28;
+    v7 = v2->unknown28;
     v3 = *(_WORD *)((char *)&fields_184480[v9] + 32);
   }
   else
   {
-    v7 = (uint16_t)v2->unknown0;
-    v3 = (uint16_t)fields_184480[v9].unknown2;
+    v7 = v2->unknown0;
+    v3 = fields_184480[v9].unknown2;
   }
   v8 = v3;
   if ( !a2 )
@@ -3279,7 +3279,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
       }
       sub_118FD4(v47, v39, v42);
       SetMouseHandlerMoveButtons_12386C();
-      v9 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
+      v9 = fields_184480[(int16_t)v47].unknown8;
       if ( v9 < 2u )
       {
         if ( v9 == 1 )
@@ -3385,7 +3385,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
         sub_118FD4(v29, v39, v42);
       }
       SetMouseHandlerMoveButtons_12386C();
-      v12 = (uint16_t)fields_184480[(int16_t)v29].unknown8;
+      v12 = fields_184480[(int16_t)v29].unknown8;
       if ( v12 < 2u )
       {
         if ( v12 == 1 )
@@ -3641,7 +3641,7 @@ LABEL_174:
     }
     if ( (_WORD)v47 )
     {
-      v20 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
+      v20 = fields_184480[(int16_t)v47].unknown8;
       if ( v20 < 4u )
       {
         if ( v20 )
@@ -3837,7 +3837,7 @@ LABEL_234:
     sub_123C48();
     sub_123C84();
   }
-  if ( *(int *)((char *)fields_184480 + 55 * (int)word_1844A6 /* wave 179: sar of dword unk_17C4A4 */ + 6) >> 16 == 6 )
+  if ( *(int *)((char *)fields_184480 + 55 * word_1844A6 /* wave 179: sar of dword unk_17C4A4 */ + 6) >> 16 == 6 )
     CallAutoFunction_1192D1();
   word_1844A6 = 0;
   if ( (_WORD)v47 )
@@ -3847,7 +3847,7 @@ LABEL_234:
     word_1B3E08 = v41;
     LOWORD(dword_1B3E0A) = v44;
     word_1B3E06 = v46;
-    v23 = (uint16_t)fields_184480[(int16_t)v47].unknown8;
+    v23 = fields_184480[(int16_t)v47].unknown8;
     if ( v23 < 2u )
     {
       if ( v23 == 1 )
@@ -4023,7 +4023,7 @@ int sub_11E718()
               {
                 ++rep;
                 PortDebug_CrashLog("okno %d z %d: +44=0x%X typ=%d x=%d y=%d +12=0x%X +53=%d",
-                                   (int)v12, (int)numFields_1B3E0E, src,
+                                   v12, numFields_1B3E0E, src,
                                    *(short *)(slot + 8), *(short *)(slot + 0), *(short *)(slot + 2),
                                    *(unsigned int *)(slot + 12), *(short *)(slot + 53));
                 PortDebug_Backtrace("okno44", 5);
@@ -4198,7 +4198,7 @@ LABEL_46:
           if ( v20 < *(int16_t *)((char *)&fields_184480[v12] + 24) )
             v20 = *(_WORD *)((char *)&fields_184480[v12] + 24);
           if ( v20 > fields_184480[v12].unknown28 )
-            v20 = (uint16_t)fields_184480[v12].unknown28;
+            v20 = fields_184480[v12].unknown28;
           *PORT_PTR32(uint16_t *, (char *)&fields_184480[v12] + 32) = v20;
           goto LABEL_122;
         case 0xA:

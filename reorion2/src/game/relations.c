@@ -1425,7 +1425,7 @@ void sub_50827( int a1, int a2, int a3, int a4)
   {
     sub_50028(a1, a2);
     v8 = &players_197F98[a1];
-    v9 = (uint16_t)v8->unknown2103[a2];
+    v9 = v8->unknown2103[a2];
     if ( v9 == -1 || v8->personality == 4 && v8->betrayed[a2] != 1 )
     {
       v12 = a2 + (uint8_t *)&players_197F98[a1];
@@ -1472,7 +1472,7 @@ void sub_5090C()
     {
       v2 = &players_197F98[i];
       v3 = j;
-      v4 = (uint16_t)v2->eventSizes[j];
+      v4 = v2->eventSizes[j];
       v2->eventSizes[j] = 0;
       v2->unknown1847[j] = v4;
       v2->events[j] = 0;
@@ -1581,7 +1581,7 @@ void sub_50B57()
           v4 = (char *)((uint8_t*)v12 + i);
           if ( v3[1551] )
           {
-            if ( (((int)v2->unknown1420[0] >> j) & 1) != 0 )
+            if ( ((v2->unknown1420[0] >> j) & 1) != 0 )
             {
               if ( v2->objective == 100 && v12->objective == 100 )
               {
@@ -2338,7 +2338,7 @@ void MakePeace_524FB( int a1, int a2)
   if ( *(char *)(v4 + 1559) > 0 )
     *(_BYTE *)(v4 + 1559) = 0;
   v6 = players_197F98;
-  players_197F98[a2].playerRelations[a1] = (uint8_t)players_197F98[a1].playerRelations[a2];
+  players_197F98[a2].playerRelations[a1] = players_197F98[a1].playerRelations[a2];
   v7 = a2;
   v6[a1].unknown1839[a2] = 30;
   v8 = &players_197F98[a2];
@@ -3098,7 +3098,7 @@ void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
       break;
     case 4:
       *a5 = 164;
-      v10 = (int16_t)GetPopulationAtStar_E5B69(a1, a4);   /* 53851 cwde */
+      v10 = GetPopulationAtStar_E5B69(a1, a4);   /* 53851 cwde */
       v7 = v10 / 2 + 1;
       break;
     default:
@@ -3229,7 +3229,7 @@ void sub_539D9( int a1, int a2, int a3, int a4, _WORD *a5, _WORD *a6)
       goto LABEL_16;
     case 7:
       v31 = players_197F98[a2].totalPop;
-      v20 = (int16_t)GetPopulationAtStar_E5B69(a2, a4);   /* 53BFA cwde */
+      v20 = GetPopulationAtStar_E5B69(a2, a4);   /* 53BFA cwde */
       v18 = 1000 * v20 / v31;
       if ( (int16_t)v18 > 300 )
         LOWORD(v18) = 300;
@@ -3776,7 +3776,7 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
     {
       ++v60;
       if ( i != a1 && v52 < v28->totalPop )
-        v52 = (uint16_t)v28->totalPop;
+        v52 = v28->totalPop;
     }
   }
   if ( v60 < 3 && players_197F98[a1].totalPop > v52 || v60 == 1 )

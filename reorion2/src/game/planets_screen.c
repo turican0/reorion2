@@ -112,7 +112,7 @@ LABEL_31:
          se zahazovala a do zaznamu se ukladala neinicializovana `v8` -
          na PLANETS z toho bylo "45 max pop" u obou radku. Stejny vzorec
          uz byl opraven ve `DrawSelectedColonyInfo_C3B3C` (vlna 91). */
-      v8 = (int16_t)sub_E0B4F((int16_t *)(v7 + (uint8_t*)planets_1930D4), currentPlayer_19999C);
+      v8 = sub_E0B4F((int16_t *)(v7 + (uint8_t*)planets_1930D4), currentPlayer_19999C);
       v5[14 * *a1] = v8;
       v9 = v7 + (uint8_t*)planets_1930D4;
       v5[14 * *a1 + 1] = planets_1930D4[v3].foodbase;
@@ -161,7 +161,7 @@ _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3)
   else
     v6 = v5[1];
   v12 = v6;
-  v7 = (uint16_t)ships_197F9C[v6].star;
+  v7 = ships_197F9C[v6].star;
   v8 = v7 >= 1000 && v7 < 1500;
   v9 = v8;
   if ( v7 >= 500 && v7 < 1000 )
@@ -194,9 +194,9 @@ int sub_9A5E8( int a1)
     if ( planets_1930D4[(int16_t)dword_19C5A0[i].unknown10].star == a1 )
     {
       if ( (int16_t)dword_19C5A0[i].unknown16 >= (int16_t)dword_19C5A0[i].unknown18 )
-        v1 = (int16_t)dword_19C5A0[i].unknown16;
+        v1 = dword_19C5A0[i].unknown16;
       else
-        v1 = (int16_t)dword_19C5A0[i].unknown18;
+        v1 = dword_19C5A0[i].unknown18;
     }
   }
   if ( v1 != -1 )
@@ -1181,13 +1181,13 @@ void sub_9B7F1( int a1, int a2)
   _BOOL1 v25; // [esp+30h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = (uint16_t)ships_197F9C[a2].star;
+  v2 = ships_197F9C[a2].star;
   v3 = v2 >= 1000 && v2 < 1500;
   v24 = v3;
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = (uint16_t)dword_19C5A4[a1].unknown0;
+  v6 = dword_19C5A4[a1].unknown0;
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -1279,13 +1279,13 @@ void sub_9B998( int a1, int a2)
   _BOOL1 v25; // [esp+30h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = (uint16_t)ships_197F9C[a2].star;
+  v2 = ships_197F9C[a2].star;
   v3 = v2 >= 1000 && v2 < 1500;
   v24 = v3;
   v4 = v2 >= 500 && v2 < 1000;
   v25 = v4;
   v5 = 0;
-  v6 = (uint16_t)dword_19C5A4[a1].unknown2;
+  v6 = dword_19C5A4[a1].unknown2;
   v19[1] = -1;
   v19[0] = v6;
   while ( 1 )
@@ -1591,7 +1591,7 @@ void DrawPlanetsListRow_9BF70()
     HIWORD(v45) = HIWORD(((int)(intptr_t)dword_1975C4));
     if ( (int16_t)v69 >= (int16_t)v60 - dword_1975C4->unknown12 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9B7DF je epilog funkce */
-    LOWORD(v45) = (uint16_t)dword_1975C4->unknown12;
+    LOWORD(v45) = dword_1975C4->unknown12;
     v2 = v69 + v45;
     v65 = v2;
     LOWORD(v2) = word_1822B8[(int16_t)v69];
@@ -2299,7 +2299,7 @@ void sub_9CFA8()
       v11 = sub_79BEB(j, v5);
       v7 = &ships_197F9C[j];
       if ( (uint16_t)v7->design.weapons[1].type == 1 )
-        v8 = (uint16_t)v7->design.weapons[0].type;
+        v8 = v7->design.weapons[0].type;
       else
         v8 = -1;
       if ( v8 > -1 )
@@ -2682,7 +2682,7 @@ int sub_9D816( int a1)
   if ( scoreScreenState_19C7C0->unknown140 >= 16 )
     v4 = 16;
   else
-    v4 = (uint16_t)scoreScreenState_19C7C0->unknown140;
+    v4 = scoreScreenState_19C7C0->unknown140;
   v5 = 0;
   scoreScreenState_19C7C0->unknown138 = v4;
   while ( v5 < scoreScreenState_19C7C0->unknown138 )

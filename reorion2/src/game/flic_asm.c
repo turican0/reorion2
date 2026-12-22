@@ -758,7 +758,7 @@ int sub_148F57( int a1, int a2, int a3)
   int16_t v29; // [esp+98h] [ebp-Ch]
 
   v17 = 100000000;
-  v29 = (uint16_t)curFlic_1BC2A8->width;
+  v29 = curFlic_1BC2A8->width;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v19 = HIWORD(dword_1BBA4A) - a1;

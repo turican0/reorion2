@@ -44,7 +44,7 @@ int ComputeScoreBreakdown_9D977( int a1)
   v7 = a1;
   v8 = scoreScreenState_19C7C0;
   scoreScreenState_19C7C0->unknown176 = v6;
-  v9 = (uint16_t)players_197F98[a1].unknown514;
+  v9 = players_197F98[a1].unknown514;
   v10 = (uint8_t)galaxySize_199CB2 + 1;
   v8->unknown140 = v9;
   v8->unknown108 = 2 * v9 / v10;
@@ -99,7 +99,7 @@ int sub_9DB51( int a1)
   MarkBlock_1112EC((uint8_t*)dword_192EE8, 293);
   scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(dword_192EE8, 293);
   ComputeScoreBreakdown_9D977(a1);
-  v2 = (uint16_t)scoreScreenState_19C7C0->unknown174;
+  v2 = scoreScreenState_19C7C0->unknown174;
   ReleaseBlock_1113CC((uint8_t*)dword_192EE8, v2);
   return v2;
 }
@@ -189,14 +189,14 @@ void DrawTotalScore_9DC76()
   v0 = scoreScreenState_19C7C0->unknown178 + 6;
   v16 = v0;
   v18 = v0;
-  LOWORD(v0) = (uint16_t)scoreScreenState_19C7C0->unknown178;
+  LOWORD(v0) = scoreScreenState_19C7C0->unknown178;
   v19 = v0 + 6;
   SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
   SetFontCharSpacing_120E8C(1);
   strcpy(v12, GetHString_7A990(0x157u));
   v23 = GetStringWidth_12066F(v12);
   v17 = 498;
-  v1 = (uint16_t)scoreScreenState_19C7C0->unknown174;
+  v1 = scoreScreenState_19C7C0->unknown174;
   i = 140;
   if ( v1 == scoreScreenState_19C7C0->unknown170 )
   {
@@ -287,12 +287,12 @@ void sub_9DEF7(int a1, int a2)
   LOWORD(a2) = scoreScreenState_19C7C0->unknown104;
   v3 = 142;
   v28 = a2;
-  LOWORD(a2) = (uint16_t)scoreScreenState_19C7C0->unknown178;
+  LOWORD(a2) = scoreScreenState_19C7C0->unknown178;
   v31 = 0;
   v4 = a2 + 2;
   v27 = 0;
   v29 = v4;
-  LOWORD(v4) = (uint16_t)scoreScreenState_19C7C0->unknown178;
+  LOWORD(v4) = scoreScreenState_19C7C0->unknown178;
   LOWORD(v2) = v4;
   v30 = v2;
   v24 = v4 + 1;
@@ -486,7 +486,7 @@ int sub_9E3D1( int a1, int a2, int a3)
   int16_t v15; // [esp+2Ch] [ebp-8h]
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  v3 = (uint16_t)scoreScreenState_19C7C0->unknown178;
+  v3 = scoreScreenState_19C7C0->unknown178;
   v4 = LoadColonyGraphic_BBA8E(13);
   RemapPicture_133C9C(v4, a2);
   v12 = 0;
@@ -640,12 +640,12 @@ int DrawScoreTime_9E68B(void)
   _BYTE v4[80]; // [var_50]
 
   v1 = scoreScreenState_19C7C0->unknown172;
-  v2 = (int16_t)stardate_192FD8;
+  v2 = stardate_192FD8;
   SetFontStyle_120BB5(4, (uint8_t*)scoreScreenState_19C7C0 + 0x6E);
   SetFontCharSpacing_120E8C(1);
   v2 -= 35000;   /* 9E6B8 sub ebx, 88B8h */
   v3 = GetFontHeight_122259();
-  sprintf(v4, GetHString_7A990(0x15Eu), (int)v2);
+  sprintf(v4, GetHString_7A990(0x15Eu), v2);
   sub_9EC4A(140, 139, v1, (int)(intptr_t)v4);
   scoreScreenState_19C7C0->unknown178 = v3 + 146;
   return ((int)(intptr_t)scoreScreenState_19C7C0);
@@ -1259,7 +1259,7 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
   while ( 1 )
   {
     v8 = scoreScreenState_19C7C0;
-    LOWORD(v7) = (uint16_t)scoreScreenState_19C7C0->unknown78;
+    LOWORD(v7) = scoreScreenState_19C7C0->unknown78;
     scoreScreenState_19C7C0->unknown82 = v7;
     v9 = GetInput_1171AB(((int)(intptr_t)v8), v7, v4, a4);
     v10 = (uint16_t)GetHoverField_114177();
@@ -1282,7 +1282,7 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
     do
     {
       a4 = 2 * (int16_t)v7;
-      v12 = (uint16_t)scoreScreenState_19C7C0->unknown78;
+      v12 = scoreScreenState_19C7C0->unknown78;
       if ( v12 == *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + a4 + 84)
         && v12 == (int16_t)scoreScreenState_19C7C0->unknown82
         && scoreScreenState_19C7C0->unknown180 > 1000 )

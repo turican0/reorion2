@@ -197,10 +197,10 @@ void GameMain_10057(int argc, char** argv, int16_t *a3)
     {
       int envState = PortDebug_EnvInt("REORION2_STATE", -1);
       if ( envState >= 0 )
-        currentScreen_199A08 = (int16_t)envState;
+        currentScreen_199A08 = envState;
       envState = PortDebug_EnvInt("REORION2_STATE2", -1);
       if ( envState >= 0 )
-        returnScreen_199A10 = (int16_t)envState;
+        returnScreen_199A10 = envState;
     }
     /* TOOL (wave 184): REORION2_GAMEPLAY_FROM=<n> - the run dir holds save n as SAVE10.GAM,
        written by the autosave of TURN (AutoSave_13822, before the turn is processed): load it
@@ -872,7 +872,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
      tedy CISLO SLOTU. Asm: `enter 6C8h,0` / `push eax` / `sub ebp, 82h`,
      takze [ebp+82h+var_6CC] = [ebp-64Ah] = prave `v48`. Bez toho port
      nacital vzdy slot 1 bez ohledu na vyber i na to, ze CONTINUE zada 9. */
-  v48 = (int16_t)a1;
+  v48 = a1;
   v59 = v48;
   v58 = v48 + 1;
   v4 = itoa(v58, v53, 10, a4);
@@ -1758,15 +1758,15 @@ void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
 
   (void)a5;
   (void)a6;
-  v8 = (int16_t)a1;
-  vC = (int16_t)a2;
-  v10 = (int16_t)a3;
+  v8 = a1;
+  vC = a2;
+  v10 = a3;
 
   dword_199CB6 = GetRandomSeed_12484C();
   v4 = 0;
   InitRandomSeed_107CA();
   stardate_192FD8 = 0x88B8;
-  numPlayers_199998 = (int16_t)a4;
+  numPlayers_199998 = a4;
   ClearShips_12268();
   ServiceAudioTick_FE8BE(0, 0, 0, 0);
   ClearColonies_1241A();
@@ -3270,7 +3270,7 @@ LABEL_94:
     {
       if ( a2 == 9 )
       {
-        players_197F98[v4->owner].homePlayerId = (uint16_t)v4->planet;
+        players_197F98[v4->owner].homePlayerId = v4->planet;
         v27 = numColonies_199996;
         v31 = numColonies_199996;
         while ( v27 > 0 )
@@ -3614,7 +3614,7 @@ void sub_1487A( int a1)
   if ( !v2->status )
   {
     v3 = v2->owner;
-    v8 = (uint16_t)v2->star;
+    v8 = v2->star;
     for ( i = 0; i < 5; ++i )
     {
       v5 = stars_19306C[v8].planetIndex[i];

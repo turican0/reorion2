@@ -523,7 +523,7 @@ void sub_1035AF( int a1, int a2, int a3, int a4, unsigned int a5, int a6, int a7
           break;
       }
     }
-    if ( v15 > (int)(uint16_t)textBlockWidth_1ACEBA )
+    if ( v15 > (uint16_t)textBlockWidth_1ACEBA )
       textBlockWidth_1ACEBA = v15;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x102F0A je epilog funkce */
@@ -585,9 +585,9 @@ int PrintWrappedText_10370A(
   // ulozilo. Bez tohohle se cetl text z adresy 0 (pad hned pri vstupu do
   // NEW GAME, jakmile se retez kresleni popisku poprve propojil).
   v46 = a3;                 /* push ecx - retezec */
-  v47 = (int16_t)a4;        /* push ebx - sirka   */
+  v47 = a4;        /* push ebx - sirka   */
   v48 = a2;                 /* push edx - y       */
-  v49 = (int16_t)result;    /* push eax - x       */
+  v49 = result;    /* push eax - x       */
   textBlockWidth_1ACEBA = 0;
   v36 = 0;
   v37 = 0;
@@ -1264,7 +1264,7 @@ LABEL_12:
           v10->unknown0 = v11;
           v10->unknown10 = v11;
           v10->unknown2 = v11;
-          v10->unknown4 = (int16_t)v10->unknown8;
+          v10->unknown4 = v10->unknown8;
         }
       }
 LABEL_30:
@@ -3739,7 +3739,7 @@ int16_t sub_106A6E()
 
   word_1ACF1C = 0;
   word_1ACF1E = 0;
-  result = (uint16_t)fmtTextState_1ACF14->unknown10;
+  result = fmtTextState_1ACF14->unknown10;
   word_1ACF18 = fmtTextState_1ACF14->unknown6;
   word_1ACF1A = result;
   return result;
@@ -3832,7 +3832,7 @@ char sub_106AF3()
   if ( v2 >= v3 )
   {
     dword_1ACF08->unknown6 = 0;
-    v11 = (int16_t)v9->unknown2;
+    v11 = v9->unknown2;
     v9->unknown4 = v11;
     v9->unknown0 = v11;
     v9->unknown10 = v11;
@@ -3846,8 +3846,8 @@ char sub_106AF3()
     v9->unknown8 = v5;
     v9->unknown6 = v12;
     v10 = fmtTextState_1ACF14;
-    fmtTextState_1ACF14->unknown21 = (int16_t)v9->unknown2;
-    v10->unknown23 = (int16_t)v9->unknown4;
+    fmtTextState_1ACF14->unknown21 = v9->unknown2;
+    v10->unknown23 = v9->unknown4;
   }
   return v2 >= v3 ? 0 : 1;   /* asm loc_106C77: `xor al,al`, jinak `mov al,1` */
 }

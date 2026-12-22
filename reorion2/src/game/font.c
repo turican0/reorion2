@@ -1568,7 +1568,7 @@ int sub_1231B1(
       PortDebug_Checkpoint("font.x_a1", a1);
       PortDebug_Checkpoint("font.znak_a3", a3);
       PortDebug_Checkpoint("font.a4", a4);
-      PortDebug_Checkpoint("font.offset_v17", (int)(int16_t)v17);
+      PortDebug_Checkpoint("font.offset_v17", (int16_t)v17);
       PortDebug_Checkpoint("font.sirka_znaku", (uint8_t)byte_1B3EA8[a3]);
       PortDebug_Checkpoint("font.rows_a6", a6);
       PortDebug_Checkpoint("font.rows_a7", a7);
@@ -1587,7 +1587,7 @@ int sub_1231B1(
       if ( ++guard > 0x20000u )
       {
         PortDebug_Checkpoint("font.SCAN_UTEKL.glyph", a3);
-        PortDebug_Checkpoint("font.SCAN_UTEKL.offset", (int)(int16_t)v17);
+        PortDebug_Checkpoint("font.SCAN_UTEKL.offset", (int16_t)v17);
         break;
       }
     }

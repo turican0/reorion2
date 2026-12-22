@@ -84,7 +84,7 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
   *a9 = 12;
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   qmemcpy(buf_2E, BuildColorRamp_8E5C5((uint16_t)loc_3A, 60, 67), 8u);
-  v26 = (uint16_t)planets_1930D4[a5].colony;
+  v26 = planets_1930D4[a5].colony;
   if ( v26 <= -1 )
     v27 = -1;
   else
@@ -101,8 +101,8 @@ int DrawPlanetDescription_A2123(int a1, int a2, int a3, int a4, int16_t a5, int 
     if ( a10 )
     {
 LABEL_10:
-      v28 = (uint16_t)loc_3E;
-      v29 = (uint16_t)loc_42;
+      v28 = loc_3E;
+      v29 = loc_42;
       v30 = vars2;
 LABEL_11:
       Print_1212B3(v29, v28, v30);
@@ -259,9 +259,9 @@ LABEL_12:
     *a9 += loc_52;
     if ( a10 )
     {
-      v28 = (uint16_t)loc_3E;
+      v28 = loc_3E;
       v30 = (char *)dword_18F9B8[(int8_t)planets_1930D4[a5].special];
-      v29 = (uint16_t)loc_42;
+      v29 = loc_42;
       goto LABEL_11;
     }
     v31 = a8;
@@ -477,7 +477,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       else
       {
         v33 = GetHString_7A990(0x165u);
-        v32 = g_orion150 ? sprintf(v49, v33, (int)v55) : sprintf(v49, v33);   /* 1.50 A2A8D..A2A9D: the count too */
+        v32 = g_orion150 ? sprintf(v49, v33, v55) : sprintf(v49, v33);   /* 1.50 A2A8D..A2A9D: the count too */
       }
       LOWORD(v32) = v65;
       v62 += v32;
@@ -751,7 +751,7 @@ void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
   v14 = a6 + a1 + a3 + 16;
   while ( 1 )
   {
-    v9 = (int16_t)dword_193184[v7].unknown0;
+    v9 = dword_193184[v7].unknown0;
     v10 = dword_193184[v7].unknown2[5];
     if ( (int16_t)dword_193184[v7].unknown0 > -1 )
     {
@@ -1139,7 +1139,7 @@ int sub_A3A15( int a1, int a2, int a3, int a4, int a5)
   a2 = (int16_t)a2;   /* edx spilled to var_18 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v6 = (uint16_t)planets_1930D4[a1].colony;
+  v6 = planets_1930D4[a1].colony;
   v26 = 0;
   dword_193190 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 75, lbxCachePool_193174);
   v25 = *(_WORD *)dword_193190;
@@ -1291,7 +1291,7 @@ int sub_A3D84(int *a1, int a2)
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = &planets_1930D4[a2];
   v4 = v3->climate;
-  v5 = (uint16_t)v3->colony;
+  v5 = v3->colony;
   v12 = v3->type == 2;
   v11 = a2;
   if ( planets_1930D4[v11].size >= 4u )
@@ -1471,7 +1471,7 @@ void sub_A404E( int a1)
   byte_19D32D = 1;
   while ( 1 )
   {
-    v11 = (uint16_t)stars_19306C[a1].planetIndex[v29];
+    v11 = stars_19306C[a1].planetIndex[v29];
     if ( v11 <= -1 )
     {
       v19 = 14 * v29;
@@ -1720,7 +1720,7 @@ void ShowColonyInfo_A453F( int16_t a1)
     ++v3;
   while ( *v3 );
   strcpy(v3, (char *)&off_179C5D);
-  v4 = (int16_t)sub_E0B4F((int16_t *)(v0 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xA4615 */
+  v4 = sub_E0B4F((int16_t *)(v0 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xA4615 */
   sprintf(v34, v36, v4);
   if ( g_orion150 )   /* 1.50 0A463A, A4632..A4639, A463F..A4642: sub_1E83EB - halves (x.5) */
     sub_1E83EB((int)(intptr_t)v38, (uint16_t)v42[4]);
@@ -2389,8 +2389,8 @@ void sub_A53DC( int a1, int a2, int a3, int a4)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v18 = (uint16_t)curFlic_1BC2A8->width;
-  v20 = (uint16_t)curFlic_1BC2A8->height;
+  v18 = curFlic_1BC2A8->width;
+  v20 = curFlic_1BC2A8->height;
   v15 = *(uint16_t *)(a3 + 2);
   v5 = 2;
   v6 = a1 + (v15 + a2) * HIDWORD(qword_184530);
@@ -2472,7 +2472,7 @@ void sub_A54F2( int a1, int a2, int a3, int a4)
   uint8_t v37; // [esp+4Ch] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v32 = (uint16_t)curFlic_1BC2A8->width;
+  v32 = curFlic_1BC2A8->width;
   if ( a1 < SHIWORD(dword_1BBA4A) )
   {
     v5 = HIWORD(dword_1BBA4A);

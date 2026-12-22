@@ -632,7 +632,7 @@ void sub_7B631_131()
     v0 = -1;
     if ( g_orion150 )   /* 1.50 07B675: sub_1E03A6 */
       v18 = 0;
-    v1 = (uint16_t)colonies_192B18[(int16_t)v23].planet;
+    v1 = colonies_192B18[(int16_t)v23].planet;
     LOWORD(v2) = colonies_192B18[(int16_t)v23].owner;
     v22 = v2;
     if ( v1 > -1 && !players_197F98[(int16_t)v2].traits[18] )
@@ -900,7 +900,7 @@ int sub_7BBBC()
   v16 = v0;
   for ( i = 0; i < 5; ++i )
   {
-    v2 = (uint16_t)stars_19306C[0].planetIndex[i];
+    v2 = stars_19306C[0].planetIndex[i];
     *(_WORD *)&v15[2 * i + 116] = v2;
     if ( v2 > -1 && i > 2 && Random_1247A0(i - 1) == 1 )
       v17 = i;
@@ -1216,7 +1216,7 @@ void sub_7C107( int a1, int a2, int a3)
       stars_19306C[v12].pictureType = Random_1247A0(3u) - 1;
       if ( g_orion150 )   /* 1.50 07C29F, 07C2A4, 7C31F: sub_1E4234, sub_1E4247 - the planets by the loop of EnsureHomeSystemPlanets_7B11A */
       {
-        for ( v28 = (int16_t)CountStarPlanets_79B2D(v12); (int16_t)v28 < 2; ++v28 )
+        for ( v28 = CountStarPlanets_79B2D(v12); (int16_t)v28 < 2; ++v28 )
         {
           EnsureHomeSystemPlanets_7B11A_body(v12);
           ++v31;   /* 7B1F3 inc [ebp-4] in this frame */
@@ -1718,15 +1718,15 @@ LABEL_3:
   }
   a1->type = 3;
   v8 = RandomWeightedIndex_FE92D((const uint16_t *)v13, 5);
-  if ( v8 > (int)a1->size )
+  if ( v8 > a1->size )
     a1->size = v8;
   v9 = RandomWeightedIndex_FE92D((const uint16_t *)v17, 5);
-  if ( v9 > (int)a1->minerals )
+  if ( v9 > a1->minerals )
     a1->minerals = v9;
   if ( v20 )
   {
     v10 = RandomWeightedIndex_FE92D((const uint16_t *)v12, 10);
-    if ( v10 > (int)a1->climate )
+    if ( v10 > a1->climate )
       a1->climate = v10;
   }
   sub_8C6C0(a1->star, (int)(a1 - planets_1930D4));
@@ -1841,7 +1841,7 @@ int16_t sub_7CCB5( int a1)
     v4 = Random_1247A0(5u) - 1;
     if ( v4 > -1 && v4 < 5 )
     {
-      v5 = (uint16_t)stars_19306C[a1].planetIndex[v4];
+      v5 = stars_19306C[a1].planetIndex[v4];
       if ( v5 == -1 || v5 > -1 && v5 < numPlanets_1999A2 && planets_1930D4[g_orion150 ? v5 : numPlanets_1999A2].type != 3 )   /* 1.50 7CD1A: cwde */
       {
         v3 = 1;
@@ -1853,7 +1853,7 @@ int16_t sub_7CCB5( int a1)
   }
   for ( i = 0; i < 5 && !v3; ++i )
   {
-    v7 = (uint16_t)stars_19306C[a1].planetIndex[i];
+    v7 = stars_19306C[a1].planetIndex[i];
     if ( v7 == -1 || planets_1930D4[v7].type != 3 )
     {
       v3 = 1;

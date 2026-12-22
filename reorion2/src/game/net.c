@@ -818,7 +818,7 @@ void sub_F7E95()
     v13 = (v35 >> v4) & 1;
     BYTE1(((_DWORD *)v34)[v1 - 6]) &= ~1u;
     ((_DWORD *)v34)[v1 - 6] |= v13 << 8;
-    v14 = ((int)*(uint8_t *)(v3 + 64) >> v4) & 1;
+    v14 = (*(uint8_t *)(v3 + 64) >> v4) & 1;
     BYTE1(((_DWORD *)v34)[v1 - 6]) &= ~2u;
     v15 = currentPlayer_19999C;
     ((_DWORD *)v34)[v1 - 6] |= v14 << 9;
@@ -1611,7 +1611,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
     if ( (int16_t)v24 != -1 )
     {
       HIWORD(v12) = HIWORD(colonies_192B18);
-      LOWORD(v12) = (uint16_t)colonies_192B18[(int16_t)v24].planet;
+      LOWORD(v12) = colonies_192B18[(int16_t)v24].planet;
       v33 = v12;
       qmemcpy(v28, &numColonies_199996, 2u);
       v28 += 2;
@@ -2366,7 +2366,7 @@ char sub_FA2C5()
     while ( v1 > 0 )
     {
       --v2;
-      v4[--v1 + 3753] = (uint8_t)stars_19306C[v2].surrenderTo[v3];
+      v4[--v1 + 3753] = stars_19306C[v2].surrenderTo[v3];
     }
     byte_1AB04A = -1;
     result = word_1AB09C;
@@ -2427,7 +2427,7 @@ int sub_FA3F6( int a1)
   _BYTE v4[3828]; // [esp+0h] [ebp-EF4h] BYREF
 
   byte_1AB04A = a1;
-  if ( (((int)(uint8_t)byte_1AB054 >> a1) & 1) != 0 )
+  if ( (((uint8_t)byte_1AB054 >> a1) & 1) != 0 )
   {
     netState_1AB03F = 46;
     byte_1AB0CC = 1;
@@ -2438,7 +2438,7 @@ int sub_FA3F6( int a1)
     netState_1AB03F = 41;
     byte_1AB0CC = 0;
   }
-  if ( (((int)(uint8_t)byte_1AB054 >> a1) & 1) != 0 )
+  if ( (((uint8_t)byte_1AB054 >> a1) & 1) != 0 )
   {
     v1 = ~(1 << a1);
     byte_1AB054 &= v1;
@@ -2458,7 +2458,7 @@ int sub_FA3F6( int a1)
     while ( v2 > 0 )
     {
       --v3;
-      v4[--v2 + 3753] = (uint8_t)stars_19306C[v3].surrenderTo[currentPlayer_19999C];
+      v4[--v2 + 3753] = stars_19306C[v3].surrenderTo[currentPlayer_19999C];
     }
   }
   return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 27, (int)(intptr_t)v4, 0xEF1);   /* wave 184: FA51C jmp FA383 */
@@ -2560,7 +2560,7 @@ int PickAudienceRequester_FA5CE()
     v2 = 0;
     while ( v1 > 0 )
     {
-      if ( (((int)(uint8_t)audienceRequests_1AB069 >> --v1) & 1) != 0 && Random_1247A0(++v2) == 1 )
+      if ( (((uint8_t)audienceRequests_1AB069 >> --v1) & 1) != 0 && Random_1247A0(++v2) == 1 )
         v0 = v1;
     }
     audienceRequests_1AB069 &= ~(1 << v0);
@@ -2580,7 +2580,7 @@ void sub_FA623(int a1, int16_t *a2)
   char v8 = 0; // [esp+4h] [ebp-4h]
 
   v2 = a1;
-  if ( (((int)(uint8_t)byte_1AB054 >> a1) & 1) == 0 )
+  if ( (((uint8_t)byte_1AB054 >> a1) & 1) == 0 )
   {
     ShowMessage_77423(dword_1AAEBC);
     return;
@@ -2708,7 +2708,7 @@ void sub_FA7B0(int a1, int a2, int a3)
   while ( v5 > 0 )
   {
     --v6;
-    v12[--v5 + 3753] = (uint8_t)stars_19306C[v6].surrenderTo[a1];
+    v12[--v5 + 3753] = stars_19306C[v6].surrenderTo[a1];
   }
   memset(v13, 1, numPlayers_199998);
   v13[currentPlayer_19999C] = 0;
@@ -2990,7 +2990,7 @@ char sub_FAC85(int16_t *a1)
     --v11;
     if ( players_197F98[v7].objective == 100 )
     {
-      v8 = (uint16_t)players_197F98[v7].networkPlayerId;
+      v8 = players_197F98[v7].networkPlayerId;
       ++byte_1AAF5D;
       if ( v8 == word_1AAF5E )
         currentPlayer_19999C = v11;
@@ -4016,7 +4016,7 @@ char sub_FC299()
     --v0;
     while ( v1 > 0 )
     {
-      if ( (((int)(uint8_t)byte_1AB055[v0] >> --v1) & 1) != 0 )
+      if ( (((uint8_t)byte_1AB055[v0] >> --v1) & 1) != 0 )
         return 1;
     }
   }
@@ -5110,7 +5110,7 @@ char sub_FD69F(int64_t a1)
            (_UNKNOWN *)(intptr_t)techs_17E079[*(int16_t *)(HIDWORD(a1) + 6)].name,
            3753 * (unsigned int)*(uint8_t *)(HIDWORD(a1) + 5) + (uint8_t*)players_197F98 + 21);
 LABEL_10:
-    v1 += (int)LODWORD(a1);
+    v1 += LODWORD(a1);
     goto LABEL_11;
   }
   if ( v2 == 1 )
@@ -5291,7 +5291,7 @@ char sub_FD95A(int a1, int a2)
     if ( v3 >= 50 )
       v4 = (int16_t)(v3 % 10) == v7;
   }
-  while ( (((int)*(v2 + 52) >> v7) & 1) == 0 && !v4 );
+  while ( ((*(v2 + 52) >> v7) & 1) == 0 && !v4 );
   v5 = v7;
   if ( !players_197F98[v5].traits[27] || v4 )
   {
@@ -5434,7 +5434,7 @@ char sub_FDB01( int a1, int a2)
       break;
     if ( v4 )
     {
-      v3 = (int)stars_19306C[(int16_t)a2].ignoreColonyShips >> v21;
+      v3 = stars_19306C[(int16_t)a2].ignoreColonyShips >> v21;
       if ( (v3 & 1) == 0 )
         break;
     }
@@ -5672,7 +5672,7 @@ char sub_FE0EA( int a1, int a2)
   uint8_t v6; // dl
   char v7; // dl
 
-  if ( (((int)(uint8_t)byte_1AB50F >> a1) & 1) != 0 || sub_EEC02(a1) <= 0 || !settings_199BDC )
+  if ( (((uint8_t)byte_1AB50F >> a1) & 1) != 0 || sub_EEC02(a1) <= 0 || !settings_199BDC )
     return v4 ? 4 : 0;
   v3 = sub_EEC02(a1);
   v4 = 0;
@@ -5890,7 +5890,7 @@ char sub_FE408(int16_t *a1, int a2)
   while ( v3 < numPlayers_199998 )
   {
     if ( v3 != pl
-      && (((int)players_197F98[pl].unknown3680[0] >> v3) & 1) == 0
+      && ((players_197F98[pl].unknown3680[0] >> v3) & 1) == 0
       && players_197F98[v4].diplomacyMessages[pl] )
     {
       v8 = 5;   /* FE464 */
@@ -5932,7 +5932,7 @@ char sub_FE514( int a1, int a2, int a3)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = 0;
-  if ( (((int)(uint8_t)byte_1AB50E >> a1) & 1) == 0 )
+  if ( (((uint8_t)byte_1AB50E >> a1) & 1) == 0 )
   {
     if ( (uint16_t)sub_2023F() )
     {
@@ -5957,7 +5957,7 @@ char sub_FE552( int a1, int16_t *a2)
   type_ship *v6; // eax
 
   v3 = 0;
-  if ( stardate_192FD8 - 1 == dword_1991B1 && (((int)(uint8_t)byte_1991B5 >> currentPlayer_19999C) & 1) == 0 )
+  if ( stardate_192FD8 - 1 == dword_1991B1 && (((uint8_t)byte_1991B5 >> currentPlayer_19999C) & 1) == 0 )
   {
     v3 = 6;
     if ( a1 )
@@ -5975,7 +5975,7 @@ char sub_FE552( int a1, int16_t *a2)
         }
       }
       if ( v4 == -1
-        || (((int)stars_19306C[v4].hasColony >> currentPlayer_19999C) & 1) == 0
+        || ((stars_19306C[v4].hasColony >> currentPlayer_19999C) & 1) == 0
         || (int)Random_1247A0(0xAu) > 4 )
       {
         PlayAntaranAttackFinale_C65E3();
@@ -5999,14 +5999,14 @@ char sub_FE63E( int a1, int16_t *a2, int a3)
   char v3; // bh
   int16_t v4; // [esp+0h] [ebp-8h]
 
-  v4 = (int16_t)a3;   /* wave 182: player in eax (0xFE644 push eax) */
-  if ( (((int)(uint8_t)byte_1AB50D >> v4) & 1) == 0 && stardate_192FD8 != 35000 )
+  v4 = a3;   /* wave 182: player in eax (0xFE644 push eax) */
+  if ( (((uint8_t)byte_1AB50D >> v4) & 1) == 0 && stardate_192FD8 != 35000 )
   {
     v2 = sub_FE552(a1, a2);
     if ( !v2 )
     {
       v3 = 0;
-      if ( (((int)(uint8_t)byte_1AB50E >> v4) & 1) == 0 )
+      if ( (((uint8_t)byte_1AB50E >> v4) & 1) == 0 )
       {
         if ( (uint16_t)sub_2023F() )
         {

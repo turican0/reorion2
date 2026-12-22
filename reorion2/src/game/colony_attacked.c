@@ -115,7 +115,7 @@ int16_t ShowColonyBombed_B494B()
     v4 = (char *)GetEString_CDF5C(29);
     v3 = 2;
     v5 = sprintf(v2, v4, v21);
-    v2 += (int)v5;   /* wave 183: add edx, eax (edx = buffer) */
+    v2 += v5;   /* wave 183: add edx, eax (edx = buffer) */
   }
   if ( (uint16_t)bombingResult_19DEB4->soldiersLost )
   {
@@ -123,7 +123,7 @@ int16_t ShowColonyBombed_B494B()
     v6 = (char *)GetEString_CDF5C(24);
     ++v3;
     v7 = sprintf(v2, v6, v22);
-    v2 += (int)v7;   /* wave 183: add edx, eax (edx = buffer) */
+    v2 += v7;   /* wave 183: add edx, eax (edx = buffer) */
   }
   if ( (uint16_t)bombingResult_19DEB4->tanksLost )
   {
@@ -131,7 +131,7 @@ int16_t ShowColonyBombed_B494B()
     v8 = (char *)GetEString_CDF5C(17);
     ++v3;
     v9 = sprintf(v2, v8, v23);
-    v2 += (int)v9;   /* wave 183: add edx, eax (edx = buffer) */
+    v2 += v9;   /* wave 183: add edx, eax (edx = buffer) */
   }
   if ( bombingResult_19DEB4->spores )
   {
@@ -139,7 +139,7 @@ int16_t ShowColonyBombed_B494B()
     v10 = (char *)GetEString_CDF5C(27);
     ++v3;
     v11 = sprintf(v2, v10, v24);
-    v2 += (int)v11;   /* wave 183: add edx, eax (edx = buffer) */
+    v2 += v11;   /* wave 183: add edx, eax (edx = buffer) */
   }
   for ( i = 0; i < 49 && v3 < 15; ++i )
   {
@@ -155,7 +155,7 @@ int16_t ShowColonyBombed_B494B()
         v19 = (char *)GetEString_CDF5C(55);
         v13 = sprintf(v2, v19, (char *)(intptr_t)v25);
       }
-      v2 += (int)v13;   /* wave 183: add edx, eax (edx = buffer) */
+      v2 += v13;   /* wave 183: add edx, eax (edx = buffer) */
       ++v3;
     }
   }
@@ -163,7 +163,7 @@ int16_t ShowColonyBombed_B494B()
   {
     v14 = (char *)GetEString_CDF5C(378);
     v15 = sprintf(v2, v14);
-    v2 += (int)v15;   /* wave 183: add edx, eax (edx = buffer) */
+    v2 += v15;   /* wave 183: add edx, eax (edx = buffer) */
   }
   if ( bombingResult_19DEB4->destroyed )
   {
@@ -702,7 +702,7 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
      lokalku `v58`, kterou uz nikdy nikdo neinicializoval ("variable v58 is
      possibly undefined"), a pocty ikon ve strednim panelu COLONIES se pak
      cetly z nahodneho indexu kolonie. */
-  v58 = (int16_t)a1;
+  v58 = a1;
   LOWORD(v60) = 0;
   LOWORD(v62) = 0;
   LOWORD(v66) = 0;
@@ -1162,9 +1162,9 @@ int sub_B6352( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int a7)
       *a6 = 0;   /* B655E: the original resets the count before the append */
       if ( v28 )
       {
-        *(_BYTE *)(a5 + 3 * *a6) = (_BYTE)v25;
-        *(_BYTE *)(a5 + 3 * *a6 + 1) = (_BYTE)v24;
-        *(_BYTE *)(a5 + 3 * (*a6)++ + 2) = (_BYTE)v26;
+        *(_BYTE *)(a5 + 3 * *a6) = v25;
+        *(_BYTE *)(a5 + 3 * *a6 + 1) = v24;
+        *(_BYTE *)(a5 + 3 * (*a6)++ + 2) = v26;
       }
       return 1;   /* wave 184: B659F mov al, 1 */
     }
@@ -1172,9 +1172,9 @@ int sub_B6352( int a1, int a2, int a3, int a4, int a5, int16_t *a6, int a7)
     {
       if ( v28 )
       {
-        *(_BYTE *)(a5 + 3 * *a6) = (_BYTE)v25;
-        *(_BYTE *)(a5 + 3 * *a6 + 1) = (_BYTE)v24;
-        *(_BYTE *)(a5 + 3 * (*a6)++ + 2) = (_BYTE)v26;
+        *(_BYTE *)(a5 + 3 * *a6) = v25;
+        *(_BYTE *)(a5 + 3 * *a6 + 1) = v24;
+        *(_BYTE *)(a5 + 3 * (*a6)++ + 2) = v26;
       }
       v27 = 1;
     }
@@ -1997,14 +1997,14 @@ void sub_B7990()
   for ( i = 0; i < 40; ++i )
   {
     soldier = &groundSoldiers_19EB94[0][i];
-    if ( soldier->state > 1 && (int8_t)soldier->type < (int)dword_19F378->unit )
+    if ( soldier->state > 1 && (int8_t)soldier->type < dword_19F378->unit )
     {
       soldier->state = 1;
       soldier->frame = 0;
       soldier->targeted = 0;
     }
     soldier = &groundSoldiers_19EB94[1][i];
-    if ( soldier->state > 1 && (int8_t)soldier->type < (int)dword_19F37C->unit )
+    if ( soldier->state > 1 && (int8_t)soldier->type < dword_19F37C->unit )
     {
       soldier->state = 1;
       soldier->frame = 0;

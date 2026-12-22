@@ -729,7 +729,7 @@ void sub_C6AA4( int a1)
       v4 = PORT_PTR32(int16_t *, (char *)&dword_1A0A10 + v3);
       v5 = *v4;                                            /* movsx edx, word ptr [ebx] */
       v6 = *(int16_t *)((char *)&word_1A0A0E + v3);
-      *v4 = (int16_t)((v5 + 1) % v6);                      /* idiv edi / mov [ebx], dx */
+      *v4 = ((v5 + 1) % v6);                      /* idiv edi / mov [ebx], dx */
     }
   }
   /* vlna 58: loc_C6808 = sdileny epilog, tedy navrat (viz sub_C68C4). */

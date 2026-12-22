@@ -772,12 +772,12 @@ void sub_14A6BC( int a1, unsigned int a2, int a3, int a4)
           if ( v32 > 6 )
           {
 LABEL_15:
-            v29 = (int)*(uint8_t *)(a3 + v4 * v5 + 2) >> 2;
+            v29 = *(uint8_t *)(a3 + v4 * v5 + 2) >> 2;
             v29 = (v7 - v29) * (v7 - v29);
-            v26 = v8 - ((int)*(uint8_t *)(a3 + v4 * v5 + 4) >> 2);
+            v26 = v8 - (*(uint8_t *)(a3 + v4 * v5 + 4) >> 2);
             v11 = v26 * v26 + v29;
             v13 = v36;
-            v12 = (int)*(uint8_t *)(a3 + v4 * v5 + 6) >> 2;
+            v12 = *(uint8_t *)(a3 + v4 * v5 + 6) >> 2;
 LABEL_16:
             v29 = v11;
             v21 = v13 - v12;
@@ -801,10 +801,10 @@ LABEL_17:
               case 5:
                 goto LABEL_15;
               case 2:
-                v14 = v7 - ((int)*(uint8_t *)(a3 + v4 * v5) >> 2);
+                v14 = v7 - (*(uint8_t *)(a3 + v4 * v5) >> 2);
                 v29 = v14 * v14;
-                v15 = v8 - ((int)*(uint8_t *)(a3 + v4 * v5 + 1) >> 2);
-                v16 = (int)*(uint8_t *)(a3 + v4 * v5 + 2) >> 2;
+                v15 = v8 - (*(uint8_t *)(a3 + v4 * v5 + 1) >> 2);
+                v16 = *(uint8_t *)(a3 + v4 * v5 + 2) >> 2;
                 v29 += v15 * v15;
                 v17 = v29 + (v36 - v16) * (v36 - v16);
                 break;
@@ -817,11 +817,11 @@ LABEL_17:
                 v21 = v36 - v20;
                 goto LABEL_17;
               case 6:
-                v22 = v7 - ((int)*(uint8_t *)(a3 + v4 * v5 + 2) >> 2);
+                v22 = v7 - (*(uint8_t *)(a3 + v4 * v5 + 2) >> 2);
                 v29 = v22 * v22;
-                v23 = v8 - ((int)*(uint8_t *)(a3 + v4 * v5 + 1) >> 2);
+                v23 = v8 - (*(uint8_t *)(a3 + v4 * v5 + 1) >> 2);
                 v24 = v23 * v23 + v29;
-                v25 = v36 - ((int)*(uint8_t *)(a3 + v4 * v5) >> 2);
+                v25 = v36 - (*(uint8_t *)(a3 + v4 * v5) >> 2);
                 v29 = v24;
                 v17 = v24 + v25 * v25;
                 break;
@@ -1571,7 +1571,7 @@ LABEL_10:
         PortDebug_Checkpoint("14B620.chunk.n", (int)n);
         PortDebug_CheckpointPtr("14B620.chunk.ptr_v6", (void *)v6);
         PortDebug_Checkpoint("14B620.chunk.len_v7", v7);
-        PortDebug_Checkpoint("14B620.chunk.flagByte75", (int)(signed char)v5[75]);
+        PortDebug_Checkpoint("14B620.chunk.flagByte75", (signed char)v5[75]);
       }
     }
     v30 = v7;

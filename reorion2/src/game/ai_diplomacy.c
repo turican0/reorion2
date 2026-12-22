@@ -1442,7 +1442,7 @@ void sub_277CF()
                   v7 = 3753 * i + (uint8_t*)players_197F98 + k;
                   if ( *(char *)(v7 + 1559) <= -100 )
                     *(_BYTE *)(v7 + 1559) = -100;
-                  players_197F98[k].playerRelations[i] = (uint8_t)players_197F98[i].playerRelations[k];
+                  players_197F98[k].playerRelations[i] = players_197F98[i].playerRelations[k];
                 }
               }
             }
@@ -1550,14 +1550,14 @@ int sub_27A3D( int a1)
       if ( v12 < 26 )
         v13 = v13 * (26 - v12) / 12;
     }
-    v14 = (uint16_t)players_197F98[a1].totalPop;
+    v14 = players_197F98[a1].totalPop;
     if ( v14 < 1 )
       v14 = 1;
     v15 = 0;
     for ( n = 0; n < numPlayers_199998; ++n )
     {
       if ( a1 != n )
-        v15 += (uint16_t)players_197F98[a1].unknown1791[n];
+        v15 += players_197F98[a1].unknown1791[n];
     }
     if ( 100 * v15 * v15 / (v14 + v15) / (v14 + v15) > v13 )
       v13 = 100 * v15 * v15 / (v14 + v15) / (v14 + v15);
@@ -1578,7 +1578,7 @@ int sub_27A3D( int a1)
             && players_197F98[v24].totalPop >= v35 )
           {
             v17 = ii;
-            v35 = (uint16_t)players_197F98[v24].totalPop;
+            v35 = players_197F98[v24].totalPop;
           }
         }
       }
@@ -1596,7 +1596,7 @@ int sub_27A3D( int a1)
               if ( players_197F98[v28].totalPop < v33 )
               {
                 v17 = jj;
-                v33 = (uint16_t)players_197F98[v28].totalPop;
+                v33 = players_197F98[v28].totalPop;
               }
             }
           }
@@ -1618,7 +1618,7 @@ int sub_27A3D( int a1)
             if ( players_197F98[v25].totalPop < v34 )
             {
               v17 = kk;
-              v34 = (uint16_t)players_197F98[v25].totalPop;
+              v34 = players_197F98[v25].totalPop;
             }
           }
         }
@@ -1637,7 +1637,7 @@ int sub_27A3D( int a1)
             if ( players_197F98[v29].totalPop > v32 )
             {
               v17 = mm;   /* wave 184: 27F0E mov ecx, esi */
-              v32 = (uint16_t)players_197F98[v29].totalPop;
+              v32 = players_197F98[v29].totalPop;
             }
           }
         }
@@ -1741,7 +1741,7 @@ char sub_27F9F(int a1)
       v6 = combatUnits_192864[v9].owner;
       if ( sub_3BB3D(v14) == v6 )
       {
-        v7 = (uint16_t)combatMissiles_192B14[v4].unknown15;
+        v7 = combatMissiles_192B14[v4].unknown15;
         if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
           v11 += v7;
         else
@@ -1749,7 +1749,7 @@ char sub_27F9F(int a1)
       }
       else
       {
-        v8 = (uint16_t)combatMissiles_192B14[v4].unknown15;
+        v8 = combatMissiles_192B14[v4].unknown15;
         if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
           v10 += v8;
         else
@@ -1877,7 +1877,7 @@ char sub_28168( int a1)
             if ( sub_3BB3D(v37) == v21 )
             {
               v22 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
-              LOWORD(v22) = (uint16_t)combatMissiles_192B14[v36].unknown15;
+              LOWORD(v22) = combatMissiles_192B14[v36].unknown15;
               if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v47 += v22;
               else
@@ -1886,7 +1886,7 @@ char sub_28168( int a1)
             else
             {
               v23 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
-              LOWORD(v23) = (uint16_t)combatMissiles_192B14[v36].unknown15;
+              LOWORD(v23) = combatMissiles_192B14[v36].unknown15;
               if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v48 += v23;
               else
@@ -2084,7 +2084,7 @@ int sub_2864A( int a1)
   for ( i = (int16_t)GetCombatColonyDefenseFlags_3A142(v9, 0) <= 0; i < numCombatUnits_1998C0; ++i )
   {
     v8 = &combatUnits_192864[i];
-    if ( !v8->status && !v8->captured && (uint16_t)v8->owner != (uint16_t)a1 )
+    if ( !v8->status && !v8->captured && v8->owner != (uint16_t)a1 )
     {
       ++v6;
       if ( IsCombatUnitInStasis_3E563(i) )

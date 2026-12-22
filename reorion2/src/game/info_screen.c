@@ -1353,8 +1353,8 @@ void sub_1086D6(int a1, int a2, int a3, int a4)
   uint8_t *v44; // [ebp+7Ah] arg_6A
   uint32_t v45; // [ebp+7Eh] arg_6E
 
-  v40 = (int16_t)a1;
-  v39 = (int16_t)a2;
+  v40 = a1;
+  v39 = a2;
   v38 = a4;
   if ( (uint16_t)a3 >= numPlayers_199998 )
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x1075A1 je epilog funkce */
@@ -1795,8 +1795,8 @@ int sub_108EC3(int result, int a2, int a3, int a4)
       v5[126] = v7;
       sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * v7] << 32) | (uint32_t)(uintptr_t)v12);   /* wave 183: 108F18 edx = report cx */
       v8 = MeasureTextHeightAlt_103CAF(*(_WORD *)(v4 + 4), (int)v12);
-      v9 = v8 % (int)(uint16_t)v13;
-      v5[73] = v8 / (int)(uint16_t)v13;
+      v9 = v8 % (uint16_t)v13;
+      v5[73] = v8 / (uint16_t)v13;
       v10 = 0;
       do
       {
@@ -2061,7 +2061,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
 
   a2 = (int16_t)a2;   /* edx spilled to var_6C8 (word ptr): read as a word */
   v20 = a2;   /* wave 181: v20 saved by the prologue (push edx) */
-  v20 = (int16_t)a2;
+  v20 = a2;
   (void)a1;   /* eax se v teto funkci nepouziva (v asm se nespilluje) */
   v0 = (int16_t *)unk_183CFC;
   dword_1ACFE0 = (int)v22;
@@ -2368,7 +2368,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     *(_DWORD *)&v26[4 * v4 + 9480] = v7;
   }
   while ( v8 < v9 );
-  for ( i = 0; (int16_t)i < (int)v35; ++i )
+  for ( i = 0; (int16_t)i < v35; ++i )
   {
     for ( j = 0; ; ++j )
     {

@@ -1084,7 +1084,7 @@ void DrawConfirmStartNetGame_F166E()
       else
       {
         v17 = ((int)(intptr_t)netScreenState_192680) + 2 * v11;
-        v18 = (uint16_t)netScreenState_192680->unknown257;
+        v18 = netScreenState_192680->unknown257;
         v32 = 1;
         if ( v18 == *(int16_t *)(v17 + 187) || v18 == *(int16_t *)(v17 + 167) )
         {
@@ -2272,7 +2272,7 @@ int DrawNetGameScreen_F34EA()
       v9 = 0;
       sub_F27B7(v7, v28, 0);
       v12 = ((int)(intptr_t)netScreenState_192680) + 2 * v7;
-      v13 = (uint16_t)netScreenState_192680->unknown257;
+      v13 = netScreenState_192680->unknown257;
       if ( v13 == *(int16_t *)(v12 + 187) || v13 == *(int16_t *)(v12 + 167) )
       {
         v14 = 6 * players_197F98[(int16_t)v29].color;
@@ -2553,7 +2553,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
       a1 = (int16_t *)(int16_t)v1;
       if ( netScreenState_192680->unknown272[(int16_t)v1] == 2 )
       {
-        LOWORD(a1) = (uint16_t)netScreenState_192680->unknown257;
+        LOWORD(a1) = netScreenState_192680->unknown257;
         v2 = ((int)(intptr_t)netScreenState_192680) + 2 * (int16_t)v1;
         if ( (_WORD)a1 == *(_WORD *)(v2 + 187) || (_WORD)a1 == *(_WORD *)(v2 + 167) )
         {
@@ -2565,7 +2565,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
             v8->unknown489 = 1;
           }
           HIWORD(v4) = HIWORD(((int)(intptr_t)netScreenState_192680));
-          LOWORD(v4) = (uint16_t)netScreenState_192680->unknown257;
+          LOWORD(v4) = netScreenState_192680->unknown257;
           v12 = v4;
         }
       }
@@ -3622,7 +3622,7 @@ int sub_F55A4(int a1, int a2, int a3, int a4)
     dword_1844C6 = 0;
     byte_1B071C[0] = 0;
     byte_1B3E18 = 1;
-    v5 = (uint16_t)netScreenState_192680->unknown187[0];
+    v5 = netScreenState_192680->unknown187[0];
     byte_1AAC54 = 0;
     HIWORD(dword_1844CE) = v5;
     netScreenState_192680->unknown268 = 1;
@@ -3637,7 +3637,7 @@ int sub_F55A4(int a1, int a2, int a3, int a4)
       byte_1AAC54 = 0;
     }
     byte_1B3E18 = 1;
-    v6 = (uint16_t)netScreenState_192680->unknown187[0];
+    v6 = netScreenState_192680->unknown187[0];
     word_1844CA = 1;
     HIWORD(dword_1844CE) = v6;
   }
@@ -4083,7 +4083,7 @@ LABEL_57:
           return;
         }
         v39 = 1 << v51;
-        if ( (((int)players_197F98[currentPlayer_19999C].unknown3680[0] >> v51) & 1) != 0 )
+        if ( ((players_197F98[currentPlayer_19999C].unknown3680[0] >> v51) & 1) != 0 )
           goto LABEL_80;
         goto LABEL_81;
       case 29:
@@ -4101,7 +4101,7 @@ LABEL_85:
         else
         {
           v39 = 1 << v51;
-          if ( (((int)players_197F98[currentPlayer_19999C].unknown3680[0] >> v51) & 1) != 0 )
+          if ( ((players_197F98[currentPlayer_19999C].unknown3680[0] >> v51) & 1) != 0 )
           {
 LABEL_80:
             byte_1AB053 |= v39;
@@ -4152,7 +4152,7 @@ LABEL_81:
         qmemcpy((void *)((uint8_t*)v41 + 3753 * *(_DWORD *)(a5 + 3829)), a5 + 3833, 0xEA9u);
         v42 = numStars_19999A;
         v43 = &a5[numStars_19999A];
-        for ( j = numStars_19999A; 113 * j > 0; v43[3757] = (uint8_t)stars_19306C[j].surrenderTo[*(_DWORD *)a5] )
+        for ( j = numStars_19999A; 113 * j > 0; v43[3757] = stars_19306C[j].surrenderTo[*(_DWORD *)a5] )
         {
           --j;
           --v43;
@@ -4161,7 +4161,7 @@ LABEL_81:
         return;
       case 35:
         v45 = colonies_192B18[*(_DWORD *)a5].planet;
-        word_1AB043 = (uint16_t)colonies_192B18[*(_DWORD *)a5].planet;
+        word_1AB043 = colonies_192B18[*(_DWORD *)a5].planet;
         v46 = planets_1930D4[v45].star;
         netState_1AB03F = 28;
         byte_1AB040 = v46;
@@ -4555,7 +4555,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             }
           }
         }
-        if ( !v40 && (((int)(uint8_t)byte_1AB050 >> v31) & 1) != 0 )
+        if ( !v40 && (((uint8_t)byte_1AB050 >> v31) & 1) != 0 )
         {
           v38[0] = byte_1AAF96[12 * v31];
           byte_1AB050 &= ~(1 << v31);
@@ -4570,7 +4570,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
         v34 = 3753 * numPlayers_199998;
         while ( v33 > 0 )
         {
-          v9 = (int)(uint8_t)byte_1AB055[--v33] >> v31;
+          v9 = (uint8_t)byte_1AB055[--v33] >> v31;
           v34 -= 3753;
           if ( (v9 & 1) != 0 )
           {
@@ -4586,7 +4586,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             while ( v12 > 0 )
             {
               --v13;
-              v25[--v12 + 3753] = (uint8_t)stars_19306C[v13].surrenderTo[v33];
+              v25[--v12 + 3753] = stars_19306C[v13].surrenderTo[v33];
             }
             if ( currentPlayer_19999C != v31
               && (uint8_t)byte_1AB05D[v33] != v31
@@ -4602,10 +4602,10 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             byte_1AB055[v33] &= ~v37;
           }
         }
-        if ( !v40 && (((int)(uint8_t)byte_1AB051 >> v31) & 1) != 0 )
+        if ( !v40 && (((uint8_t)byte_1AB051 >> v31) & 1) != 0 )
         {
           v42[0] = byte_1AAF96[12 * v31];
-          if ( (((int)(uint8_t)byte_1AB055[v42[0]] >> v31) & 1) == 0 )
+          if ( (((uint8_t)byte_1AB055[v42[0]] >> v31) & 1) == 0 )
           {
             byte_1AB051 &= ~(1 << v31);
             v15 = players_197F98[v31].networkPlayerId;
@@ -4614,7 +4614,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             NetSendMessage_F6816(v15, 6, (int)v42, 1u);
           }
         }
-        if ( !v40 && (((int)(uint8_t)byte_1AB052 >> v31) & 1) != 0 )
+        if ( !v40 && (((uint8_t)byte_1AB052 >> v31) & 1) != 0 )
         {
           v39[0] = byte_1AAF96[12 * v31];
           byte_1AB052 &= ~(1 << v31);
@@ -4623,7 +4623,7 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
           v40 = 1;
           NetSendMessage_F6816(v16, 9, (int)v39, 1u);
         }
-        if ( !v40 && (((int)(uint8_t)byte_1AB053 >> v31) & 1) != 0 )
+        if ( !v40 && (((uint8_t)byte_1AB053 >> v31) & 1) != 0 )
         {
           byte_1AB053 &= ~(1 << v31);
           v17 = players_197F98[v31].networkPlayerId;

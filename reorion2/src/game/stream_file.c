@@ -495,7 +495,7 @@ int sub_139AF3(int a1, int a2, int a3, int a4)
       v8);
     sub_139D7E(a1, v6, v8);
   }
-  for ( i = 0; (int16_t)i < (int)(uint16_t)dword_1BEB54; ++i )
+  for ( i = 0; (int16_t)i < (uint16_t)dword_1BEB54; ++i )
   {
     *(_BYTE *)(a1 + 4 * ((int16_t)i + a2)) = 1;
     *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) + 1) = ((uint8_t)byte_1BD35A[12 * (int16_t)i]
@@ -788,7 +788,7 @@ int sub_13A84F()
 
   v2 = -1;
   v3 = 0;
-  for ( i = 0; (int16_t)i < (int)(uint16_t)dword_1BEB54; ++i )
+  for ( i = 0; (int16_t)i < (uint16_t)dword_1BEB54; ++i )
   {
     if ( (int16_t)HIWORD(dword_1BD352[3 * (int16_t)i]) != word_1BD356[6 * (int16_t)i] && word_1BD358[6 * (int16_t)i] < 30000 )
     {

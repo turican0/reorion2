@@ -47,7 +47,7 @@ int RandomWeightedIndexBytes_FE8DA(const uint8_t *a1, int a2)
   for ( j = 0; ; ++j )
   {
     v10 = (uint8_t *)&a1[(int16_t)j];
-    if ( *v10 >= (int)v8 )
+    if ( *v10 >= v8 )
       break;
     v8 -= *v10;
   }
@@ -438,7 +438,7 @@ void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
   memset(a4, 0, 15);
   if ( *a1 == (uint8_t)a3->owner )
   {
-    if ( (((int)stars_19306C[v7].blockaded >> *a1) & 1) != 0 )
+    if ( ((stars_19306C[v7].blockaded >> *a1) & 1) != 0 )
     {
       a4[2] = 1;
     }
@@ -473,7 +473,7 @@ void sub_FEE4C(char *a1, int a2, type_colony *a3, _BYTE *a4)
       {
         if ( !sub_FED77((char *)a3, *(_WORD *)&a1[4 * a2 + 12] & 0xF, 1) )
           a4[9] = 1;
-        if ( (((int)stars_19306C[v8].blockaded >> (uint8_t)a3->owner) & 1) != 0 )
+        if ( ((stars_19306C[v8].blockaded >> (uint8_t)a3->owner) & 1) != 0 )
           a4[11] = 1;
         if ( IsEvent25AtColony_2341E((a3 - colonies_192B18)) )
           a4[12] = 1;
@@ -727,7 +727,7 @@ int sub_FF212()
           BYTE1(v12) = v10[v25];
           LOBYTE(v11) = 0;
           HIBYTE(v11) = 5;
-          BYTE2(v12) = ((int)stars_19306C[*(v16 + (uint8_t*)planets_1930D4 + 2)].blockaded >> ((int)(v18 - players_197F98)))
+          BYTE2(v12) = (stars_19306C[*(v16 + (uint8_t*)planets_1930D4 + 2)].blockaded >> ((int)(v18 - players_197F98)))
                      & 1;
           AddTurnMessage_EF629(v11, v12, v13, v14, v15, (int)(v18 - players_197F98));
         }
@@ -789,7 +789,7 @@ char sub_FF4E9(uint8_t* a1, int a2, int a3)
   while ( v6 > stars_19306C )
   {
     v7 -= 113;
-    v8 = (int)*(uint8_t *)(((unsigned int)(intptr_t)v6) - 57) >> a2;
+    v8 = *(uint8_t *)(((unsigned int)(intptr_t)v6) - 57) >> a2;
     --v6;
     if ( (v8 & 1) != 0 && !(uint16_t)GetBit_1276F0(v7, (int16_t)v12) )
     {
@@ -816,10 +816,10 @@ char IsStarInOwnRange_FF593(int a1, int a2, int a3)
   type_star *v5; // eax
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  if ( (((int)*(uint8_t *)(a1 + 56) >> a2) & 1) != 0
+  if ( ((*(uint8_t *)(a1 + 56) >> a2) & 1) != 0
     || sub_FF4E9(a1, a2, a3)
     || (v4 = *(char *)(a1 + 41), v4 != -1)
-    && (v5 = &stars_19306C[v4], (((int)v5->visited >> a2) & 1) != 0)
+    && (v5 = &stars_19306C[v4], ((v5->visited >> a2) & 1) != 0)
     && sub_FF4E9(((int)(intptr_t)v5), a2, a3) )
   {
     return 1;   /* vlna 149: asm `loc_FF58A: mov ch, 1` */
@@ -1047,7 +1047,7 @@ LABEL_21:
   v38 = (int16_t)FindStarAt_7A3E3(v28, v29);
   if ( a2 == numStars_19999A && v38 != -1 )
   {
-    v9 = (int)stars_19306C[v38].hasDimensionalPortal >> (uint8_t)ships_197F9C[*a1].owner;
+    v9 = stars_19306C[v38].hasDimensionalPortal >> (uint8_t)ships_197F9C[*a1].owner;
     if ( (v9 & 1) != 0 )
     {
       a3[4] = 1;
@@ -1078,13 +1078,13 @@ LABEL_21:
       v20 = &stars_19306C[v38];
       if ( v20->wormhole == a2 )
         a3[10] = 1;
-      if ( (((int)v20->hasStargate >> v35) & 1) != 0
-        && (((int)v4->hasStargate >> v35) & 1) != 0 )
+      if ( ((v20->hasStargate >> v35) & 1) != 0
+        && ((v4->hasStargate >> v35) & 1) != 0 )
       {
         a3[12] = 1;
       }
-      if ( (((int)v20->hasJumpgate >> v35) & 1) != 0
-        && (((int)v4->hasJumpgate >> v35) & 1) != 0 )
+      if ( ((v20->hasJumpgate >> v35) & 1) != 0
+        && ((v4->hasJumpgate >> v35) & 1) != 0 )
       {
         a3[11] = 1;
       }
@@ -1126,7 +1126,7 @@ LABEL_55:
     a3[4] = v32;
   }
   LOBYTE(v9) = g_orion150 ? (uint8_t)v37 : v37 > 0;   /* 1.50 FFB69..FFB6F: mov eax, [ebp-24h] */
-  a3[7] = (uint8_t)v9;
+  a3[7] = v9;
   if ( (!*a3 || a3[11] || a3[12] || (uint8_t)v9)
     && !a3[6]
     && (v33 || (v9 = (int16_t)v4->x, v9 == v28) && (v9 = (int16_t)v4->y, v9 == v29)) )
@@ -1177,7 +1177,7 @@ int sub_FFBD6( int a1, int a2, int a3)
   v5 = &stars_19306C[a3];
   if ( a2 == a3 )
     return 0;
-  if ( (((int)v4->hasStargate >> a1) & 1) != 0 && (((int)v5->hasStargate >> a1) & 1) != 0
+  if ( ((v4->hasStargate >> a1) & 1) != 0 && ((v5->hasStargate >> a1) & 1) != 0
     || v4->wormhole == a3 )
   {
     return 1;
@@ -1187,9 +1187,9 @@ int sub_FFBD6( int a1, int a2, int a3)
   v13 = v7;
   v8 = 0;
   v9 = a1;
-  if ( (((int)v4->hasJumpgate >> a1) & 1) != 0 )
+  if ( ((v4->hasJumpgate >> a1) & 1) != 0 )
   {
-    v9 = (int)v5->hasJumpgate >> a1;
+    v9 = v5->hasJumpgate >> a1;
     if ( (v9 & 1) != 0 )
     {
       v8 = 1;
@@ -1276,7 +1276,7 @@ int SetShipsDestination_FFD08(int16_t *a1, int a2, _BYTE *a3)
       BYTE1(a2) = a3[8];
       v9->warpSpeed = BYTE1(a2);   /* wave 183: FFDA5/FFDA8 mov [eax+6Ch], dh / mov [eax+64h], dl (sub_16915C was an IDA artifact) */
       if ( !g_orion150 || v9->status != 5 )   /* 1.50 FFDA5: call sub_16915C (cave) - status 5 is kept */
-        v9->status = (uint8_t)a2;
+        v9->status = a2;
     }
     result = v11;
     ++v12;
@@ -1324,7 +1324,7 @@ int sub_FFDDA(int a1, int a2)
     }
     v7 = stars_19306C;
     result = (uint8_t*)stars_19306C + 113 * *(int16_t *)(a1 + 101);
-    if ( (((int)*(uint8_t *)(result + 51) >> *(_BYTE *)(a1 + 99)) & 1) == 0 )
+    if ( ((*(uint8_t *)(result + 51) >> *(_BYTE *)(a1 + 99)) & 1) == 0 )
     {
       *(_BYTE *)(result + 51) |= 1 << *(_BYTE *)(a1 + 99);
       result = 113 * *(int16_t *)(a1 + 101);
@@ -1441,7 +1441,7 @@ int sub_100010(int a1, void *a2, int a3, int a4)
   // "Memory Corruption! val == 3, ship_id == 63, owner == -37".
   // Zmereno kontrolou vsech 500 zaznamu po kazde fazi `InitNewGame_12479`: pole bylo
   // v poradku az do `sub_122CC`, ktera lodi vytvari.
-  v11 = (char)a1;
+  v11 = a1;
   for ( i = 0; i < 500; ++i )
   {
     v4 = &ships_197F9C[i];
@@ -1718,7 +1718,7 @@ void sub_10041C( int a1)
     if ( (v1->status == 2 || v1->status == 1) && v1->owner != a1 )
     {
       v2 = v1->status;
-      v3 = (uint16_t)v1->star;
+      v3 = v1->star;
       if ( v2 )
       {
         if ( v2 <= 1u )
@@ -1750,7 +1750,7 @@ void sub_10041C( int a1)
           v8 = &v18;
         v11 = v8;
         v10 = v1->warpSpeed;
-        v9 = (uint8_t)v1->owner;
+        v9 = v1->owner;
         ++v16;
       }
       v1->eta = v16;
@@ -2042,8 +2042,8 @@ char sub_1009C3(int a1, int a2)
   }
   while ( v5 != a1
        || v3->status
-       || (((int)stars_19306C[v3->star].hasColony >> a2) & 1) == 0
-       || (((int)stars_19306C[v3->star].hasColony >> a1) & 1) != 0 );
+       || ((stars_19306C[v3->star].hasColony >> a2) & 1) == 0
+       || ((stars_19306C[v3->star].hasColony >> a1) & 1) != 0 );
   return 1;
 }
 
@@ -2282,7 +2282,7 @@ void sub_100D19(type_player *a1)
 
   if ( a1->eliminated || !difficulty_199CB0 )
     return;
-  v33 = (int)(a1 - players_197F98);
+  v33 = (a1 - players_197F98);
   v28 = numPlayers_199998;
   v2 = 0;
   v25 = 0;
@@ -2634,7 +2634,7 @@ int sub_10130A( int a1, int a2, int a3)
   if ( v4 >= 0 )
   {
     RemoveColonyBuilding_145EA(v4, v23, v4);
-    v12 = (uint16_t)colonies_192B18[v4].planet;
+    v12 = colonies_192B18[v4].planet;
     v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);

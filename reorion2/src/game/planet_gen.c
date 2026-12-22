@@ -29,7 +29,7 @@ void TrimPlanets_8BC39_131(int a1)
   // tocil donekonecna (zmereno hlidacem: TrimPlanets_8BC39 <- InitNewGame_12479).
   // POZOR: `LOWORD(a1) = numPlanets_1999A2` prepisuje `a1`, takze se musi ulozit
   // DRIV - v asm je `push eax` uplne prvni instrukce po `enter`.
-  v10 = (int16_t)a1;
+  v10 = a1;
   LOWORD(a1) = numPlanets_1999A2;
   v12 = a1;
   v13 = sub_8BE4D();
@@ -184,12 +184,12 @@ LABEL_11:
         if ( byte_19C31A )
         {
           do
-            v2 = (char)RandomWeightedIndexBytes_FE8DA((const uint8_t *)v10, 10);
+            v2 = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v10, 10);
           while ( !byte_17D81C[v2] );
         }
         else
         {
-          v2 = (char)RandomWeightedIndexBytes_FE8DA((const uint8_t *)v10, 10);
+          v2 = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v10, 10);
         }
       }
       return v2;   /* vlna 89i: epilog vraci DL */
@@ -604,7 +604,7 @@ char PickPlanetOrbit_8C567( int a1)
     // vlna 83: index ze `RandomWeightedIndexBytes_FE8DA` se v asm drzi v ECX a na konci se vraci
     // (`mov al, cl`); dekompilat ho zahazoval.
     char slot = (char)RandomWeightedIndexBytes_FE8DA((const uint8_t *)v9, 5);
-    if ( stars_19306C[a1].planetIndex[(int16_t)slot] == -1 )
+    if ( stars_19306C[a1].planetIndex[slot] == -1 )
       v4 = 1;
     if ( v4 )
       return slot;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8BBFC je epilog */
@@ -1238,7 +1238,7 @@ char sub_8CFFF( int a1, int a2, int a3, int a4, int a5)
   // udelala neinicializovanou lokalku, takze `v34` bylo 0 a rozmistovani
   // hvezd padlo na deleni nulou (zmereno: SEH 0xC0000094 v sub_8CFFF+0x28c).
   // Stejny vzor jako u `sub_8DAE8` ve vlne 81.
-  v34 = (int16_t)a1;
+  v34 = a1;
   v52 = a4;
   v48 = mapMaxX_199A0C / a1;
   v49 = mapMaxY_199A0A / a2;
@@ -1964,9 +1964,9 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   // "Galaxy size 15012 is undefined" (zmereno) hned po vyberu barvy vlajky.
   // Volajici `InitNewGame_12479` posila eax = galaxySize_199CB2 (velikost galaxie),
   // edx = galaxyAge_199CB3, ebx = difficulty_199CB0.
-  v73 = (int16_t)a1;
-  v72 = (int16_t)a2;
-  v71 = (int16_t)a3;
+  v73 = a1;
+  v72 = a2;
+  v71 = a3;
   qmemcpy((char *)&a19 + 2, BuildColorRamp_8E5C5(4u, 119, 121), 8u);
   v25 = BuildColorRamp_8E5C5(4u, 119, 124);
   BYTE6(a23) = 0;

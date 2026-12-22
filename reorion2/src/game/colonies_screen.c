@@ -724,7 +724,7 @@ void DrawColoniesRow_C3111( int a1_idx)
   sub_BAF84(2u, v3 == word_182AB7);
   if ( v5 == -1 )
   {
-    if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[v3].planet].star].blockaded >> currentPlayer_19999C)
+    if ( ((stars_19306C[planets_1930D4[colonies_192B18[v3].planet].star].blockaded >> currentPlayer_19999C)
         & 1) != 0 )
     {
       v11 = (char *)GetEString_CDF5C(70);
@@ -915,7 +915,7 @@ int sub_C3614( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = (uint16_t)colonies_192B18[a2].buildQueue[0];
+  v4 = colonies_192B18[a2].buildQueue[0];
   v5 = sub_C3555((uint16_t)colonies_192B18[a1].buildQueue[0]);
   v6 = sub_C3555(v4);
   if ( v5 >= v6 )
@@ -1289,7 +1289,7 @@ void DrawSelectedColonyInfo_C3B3C()
       w125 = *(int16_t *)(col + 293);
       sum = (w125 & 0xFFFF0000) | (uint16_t)(w125 + *(uint16_t *)(col + 300));
       k = sB4 + v0;
-      sprintf(v19, v10, v11, v12, v13, v14, v15, v16, v17, v18, sub_1E7E53(), (int)sB4, (int)v0,
+      sprintf(v19, v10, v11, v12, v13, v14, v15, v16, v17, v18, sub_1E7E53(), sB4, v0,
               k / 1000 - (k < 0), sum, GetCurrentBuildCost_E0F95((type_colony *)(uintptr_t)((int)(intptr_t)col)), diff, a0_1);
     }
     else
@@ -1845,7 +1845,7 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
       v8 = sub_C48EF(i, v4);
       selectedStar_199960 = i;
       if ( v8 != -1 )
-        word_182AB7 = (uint16_t)planets_1930D4[v8].colony;
+        word_182AB7 = planets_1930D4[v8].colony;
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC2A94 je epilog funkce */
@@ -1932,7 +1932,7 @@ int sub_C49C9(int a1, int a2)
   v20 = a2 + 7;
   do
   {
-    v4 = (uint16_t)stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
+    v4 = stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
     if ( v4 == -1 )
       goto LABEL_14;
     v6 = planets_1930D4[v4].colony;
@@ -2015,7 +2015,7 @@ int FormatPlanetSummary_C4B98(int a1, int a2, int a3)
   v26 = a1;   /* wave 181: v26 saved by the prologue (push eax) */
   v33 = a3;
   v4 = a2;
-  v5 = (uint16_t)planets_1930D4[v4].colony;
+  v5 = planets_1930D4[v4].colony;
   v30[0] = GetEString_CDF5C(361);
   v30[1] = GetEString_CDF5C(12);
   v30[2] = GetEString_CDF5C(603);
@@ -2167,7 +2167,7 @@ void sub_C500B(int a1, int a2)
   int16_t v13; // [esp+4h] [ebp-4h]
 
   v12 = a1;   /* wave 181: v12 saved by the prologue (push eax) */
-  v3 = (uint16_t)colonies_192B18[curColony_19F7A8].planet;
+  v3 = colonies_192B18[curColony_19F7A8].planet;
   v13 = v3;
   if ( v3 != -1 )
   {
@@ -2295,7 +2295,7 @@ int sub_C5426( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   word_1A08C0[a2] = a1;
-  if ( (((int)stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star].blockaded >> currentPlayer_19999C)
+  if ( ((stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star].blockaded >> currentPlayer_19999C)
       & 1) != 0
     || IsEvent16AtColony_234B8(a1) )
   {

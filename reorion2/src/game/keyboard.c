@@ -106,7 +106,7 @@ void InstallKeyboardIsr_12C420(int a1, int a2)
 {
   sub_144A46();
   savedKeyboardVector_1BC2DC.offset = dos_getvect(9);
-  savedKeyboardVector_1BC2DC.segment = (uint16_t)a2;
+  savedKeyboardVector_1BC2DC.segment = a2;
   dos_setvect(9, 9, (unsigned int)(uintptr_t)KeyboardIsr_12C4D8, __CS__);
   dword_1BC2D8 = 1050;
   dword_1BC2D4 = 1052;

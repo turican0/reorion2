@@ -403,7 +403,7 @@ int16_t FindMouseRegion_123EA7()
   }
   else
   {
-    LOWORD(v0) = (uint16_t)mouseList_1B9204[mouseX_1BBA38 >> 16].cursor;
+    LOWORD(v0) = mouseList_1B9204[mouseX_1BBA38 >> 16].cursor;
     word_1BBA3C = v0;
   }
   return v0;

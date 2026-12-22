@@ -714,7 +714,7 @@ int sub_799F7(int a1, int a2, _WORD *a3, int a4)
   // hvezdy. asm: `enter 8, 0 / push eax`. IDA z nej udelala neinicializovanou
   // lokalku, takze `113 * v10` ukazovalo mimo pole hvezd a mapa se nevykreslila
   // (zmereno: SEH pri cteni v sub_799F7 <- GetStarDisplayOwner_7A1A8 <- UpdateStarDisplayOwners2_8A503 <- sub_8B956).
-  v10 = (int16_t)a1;
+  v10 = a1;
   *a3 = 0;
   v5 = 0;
   do
@@ -922,7 +922,7 @@ int16_t sub_79CD2( int a1, int a2)
 //----- (00079CF9) --------------------------------------------------------
 int sub_79CF9(type_player *a1, type_star *a2)
 {
-  return ((int)a2->hasArtemisNet >> ((a1 - players_197F98))) & 1;
+  return (a2->hasArtemisNet >> ((a1 - players_197F98))) & 1;
 }
 
 
@@ -958,7 +958,7 @@ _BOOL1 sub_79D48(type_star *a1)
    na galakticke mape se kreslil znak, ktery original nema. */
 int sub_79D50(int a1, type_star *a2)
 {
-  return ((int)a2->hasDimensionalPortal >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
+  return (a2->hasDimensionalPortal >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
 }
 
 
@@ -967,7 +967,7 @@ int sub_79D68( int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  return ((int)stars_19306C[a2].hasJumpgate >> a1) & 1;
+  return (stars_19306C[a2].hasJumpgate >> a1) & 1;
 }
 
 
@@ -1004,7 +1004,7 @@ _BOOL1 sub_79D86(int a1, int a2)
 int sub_79DEA(int a1, int a2)
 {
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return ((int)stars_19306C[a2].hasStargate >> a1) & 1;
+  return (stars_19306C[a2].hasStargate >> a1) & 1;
 }
 
 
@@ -1049,7 +1049,7 @@ int sub_79E8D( int a1)
   v2 = -1;
   for ( i = 0; i < 5 && (int16_t)v2 == -1; ++i )
   {
-    v6 = (uint16_t)stars_19306C[a1].planetIndex[i];
+    v6 = stars_19306C[a1].planetIndex[i];
     if ( v6 > -1 )
     {
       for ( j = 0; (int16_t)j < numPlayers_199998; ++j )

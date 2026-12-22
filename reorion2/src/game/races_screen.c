@@ -93,7 +93,7 @@ int sub_10A188(int a1)
     for ( i = 0; ; ++i )
     {
       v5 = i;
-      if ( *(uint8_t *)(v2 + 73) <= (int)i )
+      if ( *(uint8_t *)(v2 + 73) <= i )
         break;
       v3 = AddHiddenField_11438B(
              *(_WORD *)v2,
@@ -189,7 +189,7 @@ void sub_10A3AD(int a1, int a2)
       if ( *(_DWORD *)(a1 + 34) )
       {
         SetFontStyle_120BB5(*(uint8_t *)(a1 + 33), v6);
-        for ( i = 0; i < (int)*(uint8_t *)(a2 + 73); ++i )
+        for ( i = 0; i < *(uint8_t *)(a2 + 73); ++i )
         {
           v5 = *(_DWORD *)(a1 + 4 * *(uint8_t *)(i + a2 + 142) + 44);
           if ( v5 != v6 )
@@ -304,7 +304,7 @@ void sub_10A554(int a1, int a2)
   v5 = 0;
   while ( 1 )
   {
-    if ( v4 >= (int)*(uint8_t *)(a1 + 21) )
+    if ( v4 >= *(uint8_t *)(a1 + 21) )
       return;
     if ( *(_BYTE *)(v3 + 4) )
     {
@@ -337,7 +337,7 @@ int sub_10A5A3(int a1, int a2)
     v5 = *(_DWORD *)(a1 + 22);
     if ( a2 == *(_BYTE *)(v5 + 158 * v4 + 71) )
       break;
-    if ( *(uint8_t *)(a1 + 21) <= (int)++v4 )
+    if ( *(uint8_t *)(a1 + 21) <= ++v4 )
       goto LABEL_5;
   }
   v3 = v5 + 158 * v4;
@@ -369,7 +369,7 @@ void sub_10A5E3(int a1, int a2)
     v4[5] = 0;
     if ( v7 )
     {
-      for ( i = 0; i < (int)v4[73]; ++i )
+      for ( i = 0; i < v4[73]; ++i )
       {
         if ( (char)v4[i + 110] == a2 )
         {

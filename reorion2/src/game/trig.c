@@ -31,11 +31,11 @@ int sub_1382BF( int a1, int a2, int a3, int a4, int a5)
   dword_1BD09C = (int)byte_1BC89C;
   sub_1380E0((int16_t)a2, (int16_t)a5);
   for ( i = 0; i < 256; ++i )
-    *(_BYTE *)(dword_1BD09C + i) += (uint8_t)a1;
+    *(_BYTE *)(dword_1BD09C + i) += a1;
   sub_1481C2(drawPage_1BB904, dword_1BD09C);
   sub_1380E0((int16_t)a4, (int16_t)a5);
   for ( i = 0; i < 256; ++i )
-    *(_BYTE *)(dword_1BD09C + i) += (uint8_t)a3;
+    *(_BYTE *)(dword_1BD09C + i) += a3;
   return sub_1481C2(drawPage_1BB904 + 640, dword_1BD09C);
 }
 

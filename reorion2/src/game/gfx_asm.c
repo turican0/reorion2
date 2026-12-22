@@ -1081,7 +1081,7 @@ int64_t sub_147E9F(int a1, int a2, int a3, int a4, int a5, int a6)
   v7 = (uint8_t *)(intptr_t)(a1 + dword_18900C + 1);
   v8 = (uint8_t *)(intptr_t)(a4 + dword_18900C + 1);
   v9 = dword_188FF0;
-  v12 = (uint8_t)dword_188FDC;
+  v12 = dword_188FDC;
   do
   {
     v11 = *v7++;

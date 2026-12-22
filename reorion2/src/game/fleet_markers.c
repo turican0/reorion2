@@ -1610,7 +1610,7 @@ void sub_A200E(int a1)
      index hvezdy, proti kteremu se porovnavaji flotily. Bez nej neprosla ani
      jedna a tabulka 0x1931BC zustala cela -1 - v pohledu na soustavu na
      LEADERS proto chybela ikona flotily. */
-  v6 = (int16_t)a1;
+  v6 = a1;
   v7 = 0;
   sub_A20EC();
   v0 = 0;

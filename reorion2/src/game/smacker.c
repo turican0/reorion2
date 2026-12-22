@@ -3826,7 +3826,7 @@ SmkFrameStatus Smk167320_DecodeBlockTypeAndDispatch(void)
 
   // PORT (wave 25r): see Smk_TraceDispatchEntry - this is loc_1675C0.
   Smk_TraceDispatchEntry((const void *)g_smkFrameCursor, g_smkFrameAccum,
-                         (int)(uint8_t)byte_18A6C0, (const void *)g_smkFrameOutput);
+                         (uint8_t)byte_18A6C0, (const void *)g_smkFrameOutput);
 
   if ( (uint8_t)byte_18A6C0 > 8u )
   {
@@ -4012,7 +4012,7 @@ static unsigned int Smk166830_DecodeSymbol(void)
     ecx += step;
     edx = *(unsigned int *)(uintptr_t)ecx;
   }
-  byte_18A6C0 = (char)al;
+  byte_18A6C0 = al;
   return edx;
 }
 
@@ -4025,7 +4025,7 @@ static void Smk166830_UpdateCache(unsigned int leaf)
     int *p11 = (int *)(uintptr_t)block18A610[11];
     int old9 = *p9;
     int old10 = *p10;
-    *p9 = (int)leaf;
+    *p9 = leaf;
     *p10 = old9;
     *p11 = old10;
   }
@@ -4071,7 +4071,7 @@ SmkFrameStatus sub_166830(int a1)
         *p++ = 1;
       while ( p != e );
     }
-    dword_18A7F0 = (int)(ecx << 4);
+    dword_18A7F0 = (ecx << 4);
   }
 
 LABEL_166880:
@@ -4208,7 +4208,7 @@ SmkFrameStatus sub_167190(int a1)
         *p++ = 1;
       while ( p != e );
     }
-    dword_18A7F0 = (int)(ecx << 4);
+    dword_18A7F0 = (ecx << 4);
   }
 
   // loc_1671E0
@@ -4253,7 +4253,7 @@ LABEL_1671EA:
     }
     edi = (_DWORD *)((char *)edi - dword_18A684);
 
-    dword_18A668 -= (int)edx_cnt;
+    dword_18A668 -= edx_cnt;
     if ( dword_18A668 == 0 )
     {
       // loc_167240
@@ -4261,14 +4261,14 @@ LABEL_1671EA:
         break; // -> loc_167270 (tail)
       edi = (_DWORD *)((char *)edi + dword_18A688);
       // loc_16724E
-      dword_18A664 -= (int)edx_cnt;
+      dword_18A664 -= edx_cnt;
       dword_18A668 = dword_18A674;
       if ( dword_18A664 != 0 )
         continue;
       g_smkFrameOutput = edi;
       return SmkFrame_Continue;
     }
-    dword_18A664 -= (int)edx_cnt;
+    dword_18A664 -= edx_cnt;
     if ( dword_18A664 != 0 )
       continue;
     g_smkFrameOutput = edi;
@@ -4320,7 +4320,7 @@ LABEL_1671EA:
     if ( dword_18A670 == 0 )
       continue;
     // asm: `pop eax; jmp loc_16724E`
-    dword_18A664 -= (int)edx_cnt;
+    dword_18A664 -= edx_cnt;
     dword_18A668 = dword_18A674;
     if ( dword_18A664 == 0 )
     {
@@ -4367,7 +4367,7 @@ SmkFrameStatus sub_167040(int a1)
         *p++ = 0;
       while ( p != e );
     }
-    dword_18A7F0 = (int)(ecx << 4);
+    dword_18A7F0 = (ecx << 4);
   }
 
   for ( ;; )
@@ -4378,10 +4378,10 @@ SmkFrameStatus sub_167040(int a1)
       ecx = (unsigned int)edx;
     // loc_167090
     edi = (_DWORD *)((char *)edi + 4 * ecx);
-    dword_18A668 -= (int)ecx;
+    dword_18A668 -= ecx;
     if ( dword_18A668 )
     {
-      edx -= (int)ecx;
+      edx -= ecx;
       if ( edx )
         continue;
       g_smkFrameOutput = edi;
@@ -4393,7 +4393,7 @@ SmkFrameStatus sub_167040(int a1)
       edi = (_DWORD *)((char *)edi + dword_18A688);
       // loc_1670BE
       dword_18A668 = dword_18A674;
-      edx -= (int)ecx;
+      edx -= ecx;
       if ( edx )
         continue;
       g_smkFrameOutput = edi;
@@ -4446,7 +4446,7 @@ SmkFrameStatus sub_167040(int a1)
         continue;
       // asm: `pop eax; jmp loc_1670BE`
       dword_18A668 = dword_18A674;
-      edx -= (int)ecx;
+      edx -= ecx;
       if ( edx == 0 )
       {
         g_smkFrameOutput = edi;

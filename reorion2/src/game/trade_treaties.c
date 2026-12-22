@@ -978,7 +978,7 @@ int sub_1026F1( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return (int)players_197F98[a1].spies[a2] >> 6;
+  return players_197F98[a1].spies[a2] >> 6;
 }
 
 
@@ -994,7 +994,7 @@ int16_t sub_102711( int a1)
 int sub_102739( int a1)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  return (int)players_197F98[currentPlayer_19999C].spies[a1] >> 6;
+  return players_197F98[currentPlayer_19999C].spies[a1] >> 6;
 }
 
 

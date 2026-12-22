@@ -1377,7 +1377,7 @@ int sub_663B8()
     v0 = (int16_t *)dword_19275C;
   v1 = v0[1];
   if ( dword_1975C4->unknown8 <= 10 )
-    v2 = (uint16_t)dword_1975C4->unknown8;
+    v2 = dword_1975C4->unknown8;
   else
     v2 = 10;
   v3 = *v0;
@@ -1862,7 +1862,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   v4 = GetHString_7A990(0x31u);
   Print_1212B3(v29 + 387, v28 + 3, v4);
   HIWORD(v5) = HIWORD(((int)(intptr_t)dword_1975C4));
-  LOWORD(v5) = (uint16_t)dword_1975C4->unknown12;
+  LOWORD(v5) = dword_1975C4->unknown12;
   v47 = v5;
   v41 = v29 + 305;
   v39 = 0;
@@ -2010,7 +2010,7 @@ LABEL_14:
     }
     result = ((int)(intptr_t)dword_1975C4);
     ++v46;
-    LOWORD(v24) = (uint16_t)dword_1975C4->unknown12;
+    LOWORD(v24) = dword_1975C4->unknown12;
     v27 = v46 + v24;
     v45 += 14;
     v47 = v27;
@@ -2682,7 +2682,7 @@ int sub_68177()
       if ( *v0 < v2 * (int16_t)v1 )
         *v0 = v0[5] * v1;
       if ( (uint16_t)dword_1975C4->unknown0 > (uint16_t)dword_1975C4->unknown14 )
-        dword_1975C4->unknown0 = (uint16_t)dword_1975C4->unknown14;
+        dword_1975C4->unknown0 = dword_1975C4->unknown14;
       if ( dword_1975C4->unknown0 < 0 )
         dword_1975C4->unknown0 = 0;
     }
@@ -2891,7 +2891,7 @@ int sub_68613(int a1, _WORD *a2)
     {
       for ( j = 0; j < 8 && !v6; ++j )
       {
-        v4 = (uint16_t)shipDesignState_1927A8->specials[j];
+        v4 = shipDesignState_1927A8->specials[j];
         if ( v4 == specialDevices_17EEE0[v5].excludes[i]
           && v4 != shipDesignState_1927A8->specials[word_199856] )
         {
@@ -3540,7 +3540,7 @@ LABEL_18:
             *(_DWORD *)((uint8_t*)v10 + 6 * v9->unknown8 + 2) = techFields_17D904[v8].cost;
             v11 = 2 * word_199856 + ((int)(intptr_t)shipDesignState_1927A8);
             if ( *(int16_t *)(v11 + 53) > 0 && *(int16_t *)(v11 + 53) == v4 )
-              word_19B972 = (uint16_t)v9->unknown8;
+              word_19B972 = v9->unknown8;
             ++dword_1975C4->unknown8;
           }
           goto LABEL_23;
@@ -3904,7 +3904,7 @@ LABEL_81:
     if ( v11 == word_199842 || v11 == word_199846 || v11 == word_199844 || v11 == word_199840 )
     {
       HIWORD(v22) = HIWORD(((int)(intptr_t)dword_1975C4));
-      LOWORD(v22) = (uint16_t)dword_1975C4->unknown8;
+      LOWORD(v22) = dword_1975C4->unknown8;
       v39 = v22;
       if ( word_19B972 <= -1 )
       {
@@ -4655,7 +4655,7 @@ int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
     {
       word_199860 = 8;
       v5 = shipDesignState_1927A8->computerCost;
-      word_19985E = (uint16_t)shipDesignState_1927A8->computer;
+      word_19985E = shipDesignState_1927A8->computer;
       dword_19B998 -= v5;
       sub_6603E(a4);
       result = ((int)(intptr_t)shipDesignState_1927A8);
@@ -4680,7 +4680,7 @@ int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
     {
       if ( (uint8_t)GetBestShield_5679E(currentPlayer_19999C) )
       {
-        v8 = (uint16_t)shipDesignState_1927A8->shield;
+        v8 = shipDesignState_1927A8->shield;
         word_199860 = 2;
         word_19985E = v8;
         v9 = shipDesignState_1927A8->shieldSpace;
@@ -5120,7 +5120,7 @@ int sub_6B577(int a1, type_ship_design *a2)
   {
     v10 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * (int16_t)v8;
     v25 = ((int)(intptr_t)shipDesignState_1927A8);
-    *(_WORD *)(v10 + 53) = (uint16_t)a2->weapons[(int16_t)v8].type;
+    *(_WORD *)(v10 + 53) = a2->weapons[(int16_t)v8].type;
     *(_WORD *)(v10 + 69) = a2->weapons[(int16_t)v8].maxCount;
     *(_WORD *)(v10 + 93) = a2->weapons[(int16_t)v8].mods;
     v11 = (int16_t)v8 + v25;
@@ -5344,7 +5344,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     if ( byte_199EF1 && !g_orion150 )   /* 1.50 6BA64: jmp */
       shipDesignState_1927A8->cost = 0;
     dword_19B9A4 = shipDesignState_1927A8->space - shipDesignState_1927A8->usedSpace;
-    v6 = (uint16_t)shipDesignState_1927A8->size;
+    v6 = shipDesignState_1927A8->size;
     dword_19B998 = (uint32_t)shipDesignState_1927A8->cost;
     word_199854 = v6;
     ClearFields_11C2F0();
@@ -5380,7 +5380,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     LoadShipColorPalette_585E0(currentPlayer_19999C, 1);
     ResetWindow_128BE7();
     DisableClipping_12B65C();
-    word_199854 = (uint16_t)shipDesignState_1927A8->size;
+    word_199854 = shipDesignState_1927A8->size;
     ClearFields_11C2F0();
     word_19B9B6 = -1000;
     sub_69E62();
@@ -5467,7 +5467,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
       v16 = shipSizes_18001E[word_199854].space;
       v15->space = v16;
       v37 = 1;
-      LOWORD(v16) = (uint16_t)v15->size;
+      LOWORD(v16) = v15->size;
       v11 = 8 * v16;
       if ( (uint16_t)v15->size == 5 )
         v15->picture = 43;
@@ -5608,7 +5608,7 @@ void sub_6C087( int a1)
   int v19; // [esp+4h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v2 = (uint16_t)shipDesignState_1927A8->shield;
+  v2 = shipDesignState_1927A8->shield;
   v3 = shieldTypes_17F6A1[v2].cost[shipDesignState_1927A8->size];
   if ( v2 > 0 && !v3 )
     v3 = 1;
@@ -5656,7 +5656,7 @@ void sub_6C087( int a1)
         }
         if ( ++v12 >= 8 )
         {
-          v16 = (uint16_t)shipDesignState_1927A8->computer;
+          v16 = shipDesignState_1927A8->computer;
           v17 = computerTypes_17FDEC[v16].space[shipDesignState_1927A8->size];
           if ( !v17 )
             v17 = v16 > 0;
@@ -5712,7 +5712,7 @@ void sub_6C287( int a1)
     if ( ++v6 >= 8 )
     {
       v8 = currentPlayer_19999C;
-      v9 = (uint16_t)shipDesignState_1927A8->shield;
+      v9 = shipDesignState_1927A8->shield;
       v10 = sub_6E369(v9, (uint16_t)shipDesignState_1927A8->size);
       v11 = TechLevel_6E70A(v8, shieldTypes_17F6A1[v9].tech);   /* wave 182: result was dropped */
       v12 = sub_6E60E(v10, v11, 0);
@@ -7272,14 +7272,14 @@ void sub_6EA48( int a1, int a2)
         v16 = 99 * a2;
         v11 = v16 + v17 + (uint8_t*)players_197F98;
         v12 = (int16_t)v18;
-        LOWORD(v3) = (uint16_t)shipDesignState_1927A8->weapons[(int16_t)v18];
+        LOWORD(v3) = shipDesignState_1927A8->weapons[(int16_t)v18];
         *(_WORD *)(v11 + 8 * (int16_t)v18 + 834) = v3;
         LOBYTE(v3) = *((uint8_t*)v10 + 2 * (int16_t)v18 + 69);
         *(_BYTE *)(v11 + 8 * (int16_t)v18 + 836) = v3;
         *(_BYTE *)(v11 + 8 * (int16_t)v18 + 837) = v3;
         LOBYTE(v3) = v10->weaponArcs[(int16_t)v18];
         *(_BYTE *)(v11 + 8 * (int16_t)v18 + 838) = v3;
-        LOWORD(v13) = (uint16_t)v10->weaponMods[(int16_t)v18];
+        LOWORD(v13) = v10->weaponMods[(int16_t)v18];
         *(_WORD *)(v11 + 8 * (int16_t)v18 + 839) = v13;
         LOBYTE(v13) = *(_BYTE *)((int16_t)v18++ + ((int)(intptr_t)v10) + 173);
         *(_BYTE *)(v11 + 8 * v12 + 841) = v13;

@@ -1574,7 +1574,7 @@ int sub_C8D56( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 113 * a1;
   result = v1 + (uint8_t*)stars_19306C;
-  if ( (((int)stars_19306C[a1].justVisited >> currentPlayer_19999C) & 1) != 0 )
+  if ( ((stars_19306C[a1].justVisited >> currentPlayer_19999C) & 1) != 0 )
   {
     byte_1831AE = sub_FD875(result, currentPlayer_19999C);
     result = v1 + (uint8_t*)stars_19306C;
@@ -2435,7 +2435,7 @@ char FormatColonyBonuses_C9FC4( int a1)
   v26 = v29[3];
   v15 = (char *)GetEString_CDF5C(120);
   v16 = &v14[sprintf(v14, v15, &unk_179E6E, &unk_179E6B, v26)];
-  v17 = (int16_t)sub_E0B4F((int16_t *)(17 * a1 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA12F */
+  v17 = sub_E0B4F((int16_t *)(17 * a1 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA12F */
   v27 = v17;
   v18 = (char *)GetEString_CDF5C(110);
   sprintf(v16, v18, &unk_179E6E, &unk_179E6B, v27);
@@ -2535,7 +2535,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a2;
   v4 = a1;
-  LOWORD(a2) = (uint16_t)planets_1930D4[v4].colony;
+  LOWORD(a2) = planets_1930D4[v4].colony;
   v87 = a2;
   if ( (int16_t)a2 == -1 )
   {
@@ -2589,7 +2589,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
     v67 = v81[3];
     v23 = (char *)GetEString_CDF5C(121);
     v24 = sprintf(v22, v23, &unk_179E6E, &unk_179E6B, v67) + v22;
-    v25 = (int16_t)sub_E0B4F((int16_t *)(17 * v80 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA381 */
+    v25 = sub_E0B4F((int16_t *)(17 * v80 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA381 */
     v68 = v25;
     v26 = (char *)GetEString_CDF5C(109);
     v27 = sprintf(v24, v26, &unk_179E6E, &unk_179E6B, v68);
@@ -2629,7 +2629,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       v24 += sprintf(v24, v46, &unk_179E6E, &unk_179E6B, v77);
     }
     v47 = (int16_t)v87;
-    v48 = (int16_t)sub_E0B4F((int16_t *)&planets_1930D4[v80], colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
+    v48 = sub_E0B4F((int16_t *)&planets_1930D4[v80], colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
     v78 = v48;
     v57 = colonies_192B18[v47].population;
     v49 = (char *)GetEString_CDF5C(113);
@@ -2858,8 +2858,8 @@ int sub_CA85C(type_bombardment *bombing, _WORD *a2, int16_t *a3, int16_t *a4)
             }
           }
           v21 = dword_1A11AC;
-          v31 = (uint16_t)dword_1A11AC->unknown0;
-          v22 = (uint16_t)dword_1A11AC->unknown43;
+          v31 = dword_1A11AC->unknown0;
+          v22 = dword_1A11AC->unknown43;
           v32 = dword_1A11AC->unknown11;
           dword_1A11AC->unknown27 = dword_1A11AC->unknown27;
           sub_CA6FB((int16_t *)((int)(intptr_t)v21), ((_BYTE *)(uintptr_t)v21->unknown31), ((_BYTE *)(uintptr_t)v21->unknown35), v21->unknown39, v31, v22, v32);
@@ -3566,8 +3566,8 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
           {
             sub_EC4FE((type_ground_army *)(uintptr_t)dword_1A11AC->unknown31, (type_ground_army *)(uintptr_t)dword_1A11AC->unknown35);
             v18 = dword_1A11AC->unknown11;
-            v16 = (uint16_t)dword_1A11AC->unknown43;
-            v15 = (uint16_t)dword_1A11AC->unknown0;
+            v16 = dword_1A11AC->unknown43;
+            v15 = dword_1A11AC->unknown0;
             v9 = GetRandomSeed_12484C();
             sub_CA6FB(
               (int16_t *)dword_1A11AC,

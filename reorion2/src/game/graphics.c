@@ -43,11 +43,11 @@ int SetWindow_128AB6( int a1, int a2, int a3, int a4)
   // (PrintDisplay_1212EB, sub_125FFB, sub_126224, ResetWindow_128BE7) - viz komentar
   // u PrintDisplay_1212EB.
   if ( (int16_t)a3 >= (int)HIDWORD(qword_184530) )
-    v8 = (int16_t)((uint16_t)HIDWORD(qword_184530) - 1);
+    v8 = ((uint16_t)HIDWORD(qword_184530) - 1);
   v4 = (int16_t)a4;
   if ( (int16_t)a4 >= screenHeight_184538 )
   {
-    LOWORD(v4) = (uint16_t)screenHeight_184538;
+    LOWORD(v4) = screenHeight_184538;
     v9 = v4 - 1;
   }
   HIWORD(dword_1BBA4A) = v6;

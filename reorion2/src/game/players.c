@@ -566,7 +566,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
     v9 = &stars_19306C[numStars_19999A];
     while ( v9 > stars_19306C )
     {
-      v10 = (int)*(uint8_t *)(((unsigned int)(intptr_t)v9) - 57) >> v11;
+      v10 = *(uint8_t *)(((unsigned int)(intptr_t)v9) - 57) >> v11;
       --v9;
       if ( (v10 & 1) != 0 && ((unsigned int)(intptr_t)v9) != v6 + (uint8_t*)stars_19306C )
         v8 = 1;
@@ -604,7 +604,7 @@ void sub_E4AB3( int a1, int a2, int a3)
       --v7;
       v8 = &stars_19306C[a1];
       if ( a3 == v8->surrenderTo[v7] )
-        v8->surrenderTo[v7] = (uint8_t)v8->surrenderTo[v8->surrenderTo[v7]];
+        v8->surrenderTo[v7] = v8->surrenderTo[v8->surrenderTo[v7]];
     }
   }
   for ( i = numPlayers_199998; i > 0; --i )
@@ -681,7 +681,7 @@ void sub_E4B5F_131( int a1, int a2)
       if ( v13 >= 63 )
         LOBYTE(v13) = 63;
       sub_10278D(a2, a2, v13);
-      v3->totalFreighters += (uint16_t)v2->totalFreighters;
+      v3->totalFreighters += v2->totalFreighters;
       v3->bc += v2->bc;
       v2->unknown3680[18] = -1;
       sub_E45FF(((int)(intptr_t)v2));
@@ -976,7 +976,7 @@ void UpdateStarBlockades_E5097()
         {
           --v4;
           --v5;
-          if ( v4 != v11 && (((int)v3->hasColony >> v4) & 1) != 0 )
+          if ( v4 != v11 && ((v3->hasColony >> v4) & 1) != 0 )
           {
             v6 = players_197F98[v11].foreignPolicies[v4];
             if ( v6 >= 4u && v6 <= 6u )
@@ -1001,13 +1001,13 @@ void UpdateStarBlockades_E5097()
       {
         --v13;
         --v8;
-        if ( (((int)*(v7 + 42) >> v13) & 1) != 0 )
+        if ( ((*(v7 + 42) >> v13) & 1) != 0 )
         {
           v12 = numPlayers_199998;
           while ( v12 > 0 )
           {
-            if ( (((int)*(uint8_t *)(v8 + 43) >> --v12) & 1) != 0
-              && (((int)*(v7 + 56) >> v12) & 1) == 0 )
+            if ( ((*(uint8_t *)(v8 + 43) >> --v12) & 1) != 0
+              && ((*(v7 + 56) >> v12) & 1) == 0 )
             {
               v10 = (int)(v7 - (uint8_t*)stars_19306C) / 113;
               v9 = Random_1247A0(5u);
@@ -1390,7 +1390,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   while ( v7 > players_197F98 )
   {
     --v7;
-    stars_19306C[planets_1930D4[v7->homePlayerId].star].colonizePlayer = (int)(v7 - players_197F98);
+    stars_19306C[planets_1930D4[v7->homePlayerId].star].colonizePlayer = (v7 - players_197F98);
     if ( v7->commandPoints < v22 )
       v22 = v7->commandPoints;
   }
@@ -1402,7 +1402,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
     while ( v8 > players_197F98 )
     {
       --v8;
-      v23 = (int)(v8 - players_197F98);
+      v23 = (v8 - players_197F98);
       ServiceAudioTick_FE8BE(v23, (int)((uint8_t*)((unsigned int)(intptr_t)v8) - (uint8_t*)players_197F98) % 3753, 3753, a4);
       v10 = stars_19306C;
       stars_19306C[planets_1930D4[v8->homePlayerId].star].colonizePlayer = v23;
@@ -1432,7 +1432,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
       v8->totalFreighters = 5 * ((v15 + 4) / 5);
       v16 = 0;
       v17 = (uint8_t*)colonies_192B18;
-      v21 = (int)(v8 - players_197F98);
+      v21 = (v8 - players_197F98);
       for ( j = 0; ; j += 361 )
       {
         v18 = *(char *)((uint8_t*)colonies_192B18 + j);
@@ -1465,7 +1465,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
           if ( (int)a4 - 1 < v19 )
             v19 = (int)a4 - 1;
           v17 = v20;
-          ships_197F9C[numShips_199994].owner = (int)(v8 - players_197F98);
+          ships_197F9C[numShips_199994].owner = (v8 - players_197F98);
           v18 = (int16_t)v19;
           sub_57112(v21);
           sub_AF7B4((int16_t)v21, v19, v20);
@@ -1570,7 +1570,7 @@ int sub_E5BE3(int a1, int a2, int a3)
   {
     v_star = v_list[v_i - 1];
     --v_i;
-    v_pairs[2 * v_i] = (uint8_t)v_star;
+    v_pairs[2 * v_i] = v_star;
     v_pairs[2 * v_i + 1] = 0;
     for ( v_k = 10; v_k > 0; )   /* E5C38: the five planet slots, +4Ah */
     {
@@ -1582,8 +1582,8 @@ int sub_E5BE3(int a1, int a2, int a3)
       if ( v_col == -1 )
         continue;
       v_c = (char *)&colonies_192B18[v_col];
-      if ( (int16_t)*v_c == v62 )
-        v_pairs[2 * v_i + 1] += (uint8_t)v_c[10];
+      if ( *v_c == v62 )
+        v_pairs[2 * v_i + 1] += v_c[10];
     }
   }
   qsort(v_pairs, v_n, 2, sub_E5BD8);   /* E5C9C */
@@ -1618,7 +1618,7 @@ int sub_E5CD4( int a1, int a2, int a3)
   v4 = 113 * numStars_19999A + (uint8_t*)stars_19306C;
   while ( v4 > (uint8_t*)stars_19306C )
   {
-    v5 = (int)*(v4 - 57) >> a1;
+    v5 = *(v4 - 57) >> a1;
     v4 -= 113;
     if ( (v5 & 1) != 0 )
     {
