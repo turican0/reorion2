@@ -1227,7 +1227,7 @@ void sub_14AC60(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (0014B1C0) --------------------------------------------------------
-_WORD *sub_14B1C0(_WORD *a1, int a2, unsigned int a3, int a4, int a5)
+_WORD *sub_14B1C0(_WORD *a1, uint16_t a2, unsigned int a3, int16_t a4, uint16_t a5)
 {
   int16_t v5; // cx
   _WORD *result; // eax

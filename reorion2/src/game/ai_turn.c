@@ -7,7 +7,7 @@
 int sub_D1006( int a1)
 {
   int16_t v2; // bx
-  int result; // eax
+  int16_t result; // eax
   int v4; // edx
   uint8_t v5; // dl
 
@@ -44,7 +44,7 @@ int sub_D1006( int a1)
 
 //----- (000D108B) --------------------------------------------------------
 /* price of a refit */
-int sub_D108B_131(int playerId, type_ship_design *from, type_ship_design *to)
+int sub_D108B_131(int16_t playerId, type_ship_design *from, type_ship_design *to)
 {
   int minimum = shipSizes_18001E[to->size].cost / 2;
   int price = 2 * ((int16_t)to->cost - (int16_t)from->cost);
@@ -187,7 +187,7 @@ static bool OrderColonyBase(int planet, uint8_t *waiting, int *count)
 }
 
 /* returns the ship or -1; the colony leaves the list only when the ship exists */
-static int OrderShip(int playerId, int design, uint8_t *waiting, int pos, int *count)
+static int OrderShip(int16_t playerId, int design, uint8_t *waiting, int pos, int *count)
 {
   int ship = (int16_t)sub_AF7B4(playerId, design, waiting[pos]);
 
@@ -234,7 +234,7 @@ static void WeighWarships(int playerId, int threat, int pos, int colonyId, type_
   int turns = 2 * threat;
   int designs = dword_1A72B8[14 * playerId];
   int industry = (int16_t)sub_CFEDC(colony);
-  int missingCommand = 0;
+  int16_t missingCommand = 0;
   bool starBase = false;
   bool battlestation = false;
   bool starFortress = false;
@@ -580,7 +580,7 @@ void sub_D2754(type_colony *a1)
 
 
 //----- (000D2783) --------------------------------------------------------
-void sub_D2783(char *a1, int a2)
+void sub_D2783(char *a1, int16_t a2)
 {
   if ( !g_orion150 )   /* 1.50 D2797: nop */
     UpdateColony_E2A70((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361, a2);
@@ -595,7 +595,7 @@ int sub_D27A7(type_planet *a1, type_player *a2)
   int16_t pop;
   int16_t minerals;
   int16_t food;
-  int scaled;
+  int16_t scaled;
   _BOOL1 hostile;
   _BOOL1 tech131;
 
@@ -721,15 +721,13 @@ int16_t sub_D2A08(type_colony *a1)
 
 
 //----- (000D2AA9) --------------------------------------------------------
-char sub_D2AA9( int a1, int a2, int a3)
+char sub_D2AA9( int16_t a1, int16_t a2, int a3)
 {
   char v5; // cl
   int v6; // eax
   int v7; // eax
   int v8; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v5 = 0;
   v6 = CalcStarDistance_EBEB7(a2, a1);   /* wave 182: result was dropped */
   if ( v6 <= a3 )
@@ -751,7 +749,7 @@ int sub_D2AEA(type_colony *a1, type_player *a2)
   int k;
   int owner;
   int p;
-  int from;
+  int16_t from;
   int range;
   int nearest;
   uint16_t value;
@@ -1029,7 +1027,7 @@ int sub_D33D1(type_ship *a1, int a2)
   int16_t k;
   int16_t weapon;
   int value;
-  int result;
+  int16_t result;
   uint8_t bestBeam;
   uint8_t bestOther;
   type_ai_player_tech *rec;
@@ -1089,7 +1087,7 @@ int sub_D356F(int a1, int a2)
 
 
 //----- (000D3576) --------------------------------------------------------
-int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5)
+int16_t sub_D3576( int a1, int16_t a2, int16_t a3, _WORD *a4, int8_t a5)
 {
   int k;
   int dist;
@@ -1097,9 +1095,6 @@ int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5)
   type_star *st;
   type_ai_route *route;
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   route = &dword_1AA1B8[a2][a3][a1];
   if ( route->unknown1 == 0xFF )
   {
@@ -1172,7 +1167,7 @@ int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5)
 
 
 //----- (000D383F) --------------------------------------------------------
-int16_t sub_D383F( int a1, int a2, _WORD *a3)
+int16_t sub_D383F( int16_t a1, int16_t a2, _WORD *a3)
 {
   int k;
   int owner;
@@ -1184,8 +1179,6 @@ int16_t sub_D383F( int a1, int a2, _WORD *a3)
   type_star *st;
   type_ai_ship_route *route;
 
-  a2 = (int16_t)a2;   /* edx spilled to var_24 (word ptr): read as a word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   ship = &ships_197F9C[a1];
   route = &dword_1AA1C0[a1][a2];
   special = GetBit_1276F0(ship->design.specials, 0xBu);
@@ -1239,7 +1232,7 @@ int16_t sub_D383F( int a1, int a2, _WORD *a3)
 
 
 //----- (000D3A68) --------------------------------------------------------
-char *sub_D3A68( int a1, uint8_t *a2, uint8_t *a3)
+char *sub_D3A68( int16_t a1, uint8_t *a2, uint8_t *a3)
 {
   int k;
   int owner;
@@ -1253,7 +1246,6 @@ char *sub_D3A68( int a1, uint8_t *a2, uint8_t *a3)
   uint32_t range2[8];
   uint32_t range3[8];
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   x = stars_19306C[a1].x;
   y = stars_19306C[a1].y;
   memset(a2, 0, 8);
@@ -1362,7 +1354,7 @@ void sub_D3D34(int a1, int a2)
   uint8_t bit;
   uint8_t mask;
   uint8_t policy;
-  int special;
+  int8_t special;
   char inNebula;
   uint32_t firepower;
   uint32_t threat;
@@ -1995,7 +1987,7 @@ void sub_D589B()
 
 
 //----- (000D58D4) --------------------------------------------------------
-int16_t sub_D58D4( int a1)
+int16_t sub_D58D4( char a1)
 {
   int v1; // eax
   uint8_t *v2; // esi
@@ -2453,11 +2445,11 @@ LABEL_D62C4:
    through loc_D61D2 `sub ecx, eax; mov eax, ecx`). */
 int sub_D6315(uint32_t *a1, uint32_t *a2)
 {
-  int v2; // [ebp-4h] D(a1, 1)
-  int v3; // edi     D(a2, 1)
-  int v4; // [ebp-8h] D(a1, 2)
-  int v5; // eax     D(a2, 2)
-  int v6; // edx
+  int16_t v2; // [ebp-4h] D(a1, 1)
+  int16_t v3; // edi     D(a2, 1)
+  int16_t v4; // [ebp-8h] D(a1, 2)
+  int16_t v5; // eax     D(a2, 2)
+  int16_t v6; // edx
 
   v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
   v3 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
@@ -2478,12 +2470,12 @@ int sub_D6315(uint32_t *a1, uint32_t *a2)
    and returned garbage. */
 int sub_D63A6(uint32_t *a1, uint32_t *a2)
 {
-  int v2; // edi     D(a1, 0)
-  int v3; // [ebp-8h] D(a1, 1)
-  int v4; // [ebp-Ch] score of a1
-  int v5; // [ebp-4h] D(a2, 0)
-  int v6; // [ebp-10h] D(a2, 1)
-  int v7; // eax     score of a2
+  int16_t v2; // edi     D(a1, 0)
+  int16_t v3; // [ebp-8h] D(a1, 1)
+  int16_t v4; // [ebp-Ch] score of a1
+  int16_t v5; // [ebp-4h] D(a2, 0)
+  int16_t v6; // [ebp-10h] D(a2, 1)
+  int16_t v7; // eax     score of a2
 
   if ( !dword_1AA224->foodPerFarmer )
     return sub_D6315(a1, a2);
@@ -2614,7 +2606,7 @@ void sub_D6682(uint8_t *a1)
 
 
 //----- (000D66B3) --------------------------------------------------------
-void sub_D66B3(int a1)
+void sub_D66B3(int16_t a1)
 {
   int v1; // ebx
   int v2; // ecx
@@ -2624,7 +2616,7 @@ void sub_D66B3(int a1)
   type_colony *v6; // esi
   int v7; // eax
   uint8_t *v8; // eax
-  int v9; // edi
+  int16_t v9; // edi
   int16_t v10; // si
   unsigned int v11; // eax
   int v12; // esi
@@ -2946,7 +2938,7 @@ void sub_D6AD4()
 
 
 //----- (000D6D80) --------------------------------------------------------
-void sub_D6D80(int a1)
+void sub_D6D80(int16_t a1)
 {
   uint8_t *v1; // edx
   type_colony *v2; // ebx
@@ -3001,13 +2993,12 @@ void sub_D6E1D(int16_t *a1)
 
 
 //----- (000D6ED4) --------------------------------------------------------
-void sub_D6ED4( int a1, int a2, int16_t *a3)
+void sub_D6ED4( int16_t a1, int a2, int16_t *a3)
 {
   int v3; // edx
   int v4; // eax
   char v5[0xCB4]; // [esp+0h] [ebp-CB4h] BYREF - wave 182: enter 0CB4h, the AI work area (was one char)
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   word_1AA234 = a1;
   v3 = 3753 * a1;
   dword_1AA21C = v3 + (uint8_t*)players_197F98;
@@ -3349,14 +3340,12 @@ static int CompareTargets_D7662(const type_ai_ship_value *a, const type_ai_ship_
 
 
 //----- (000D7669) --------------------------------------------------------
-_BOOL1 sub_D7669( int a1, int a2)
+_BOOL1 sub_D7669( int16_t a1, int16_t a2)
 {
   char v2; // bl
   _BYTE *v3; // eax
   uint8_t v4; // al
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 0;
   if ( a1 != a2 )
   {
@@ -3506,7 +3495,7 @@ static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int star)
   int16_t fleet[2];
   uint8_t travel[16];
   int best = -1;
-  int bestNext = -1;
+  int16_t bestNext = -1;
   int bestTurns = 0x7FFF;
   int i;
 
@@ -3611,7 +3600,7 @@ static int16_t RateShipAtStar_D7D53(int shipId, int star)
 int sub_D7F34(int a1, unsigned int a2, int a3)
 {
   int16_t v3; // di
-  int v4; // esi
+  uint16_t v4; // esi
   int v5; // ebx
   int v8; // edx
   int i; // ebx
@@ -3694,7 +3683,7 @@ static bool SendWithEscort_D7FF7(int16_t *ships, int16_t *numShips, int star, in
   uint8_t travel[16];
   int best = -1;
   int bestTurns = 0x7FFF;
-  int bestStar = -1;
+  int16_t bestStar = -1;
   int bestEscort = 0;
   int bestAll = 0;
   bool anySize;
@@ -3974,7 +3963,7 @@ int FindColonyTarget_D8C79(int playerId)
 
 
 //----- (000D8D11) --------------------------------------------------------
-int sub_D8D11(int a1, int a2)
+int sub_D8D11(int16_t a1, int16_t a2)
 {
   int v3;
   int v4;
@@ -3983,8 +3972,6 @@ int sub_D8D11(int a1, int a2)
   uint16_t *v7;
 
   /* wave 182: rewritten from the asm - Hex-Rays lost the whole body */
-  a1 = (int16_t)a1;
-  a2 = (int16_t)a2;
   v3 = colonies_192B18[a1].owner;
   switch ( *((uint8_t *)&players_197F98[a2] + 1575 + v3) )   /* 0xD8D2F [edx+ebx+627h] */
   {
@@ -4044,7 +4031,7 @@ char sub_D8DE1(int a1, int a2)
 
 
 //----- (000D8E52) --------------------------------------------------------
-int sub_D8E52(int a1, int a2, int a3)
+int sub_D8E52(int a1, int8_t a2, int16_t a3)
 {
   int v3; // ebx
   int v4; // edi
@@ -4053,8 +4040,6 @@ int sub_D8E52(int a1, int a2, int a3)
   int v7; // eax
   int v11; // [esp+Ch] [ebp-4h]
 
-  a2 = (int8_t)a2;   /* edx spilled to var_C (byte ptr): read as a byte */
-  a3 = (int16_t)a3;   /* ebx spilled to var_10 (word ptr): read as a word */
   v3 = numStars_19999A;
   v4 = 0;
   v5 = numStars_19999A;
@@ -4714,7 +4699,7 @@ void SpreadFleets_DA485(void)
     uint32_t weakestNeed = 0;
     int weakest = -1;
     int chosen = -1;
-    int chosenNext = -1;
+    int16_t chosenNext = -1;
     int chosenTurns = nearOnly ? 2 : 255;
 
     ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -4811,7 +4796,7 @@ static void UnloadTransport(int index)
   }
 }
 
-static void SendTransport(int16_t *fleet, int star)
+static void SendTransport(int16_t *fleet, int16_t star)
 {
   uint8_t travel[16];
 
@@ -5418,7 +5403,7 @@ void sub_DBB29(int16_t *a1)
 
 //----- (000DBB9F) --------------------------------------------------------
 /* the best planet of the enemy for the player's fleet at the star; planet = -1: none with more than minScore % */
-static void FindTarget_DBB9F(int playerId, int enemy, int minScore, int star, type_ai_target *target)
+static void FindTarget_DBB9F(int playerId, int16_t enemy, int16_t minScore, int star, type_ai_target *target)
 {
   uint8_t danger[72][10];   /* only written there */
 
@@ -5438,7 +5423,7 @@ static void FindTarget_DBB9F(int playerId, int enemy, int minScore, int star, ty
 
 //----- (000DBC5C) --------------------------------------------------------
 /* the same for the fleet at the home star */
-void FindHomeFleetTarget_DBC5C(int playerId, int enemy, int minScore, type_ai_target *target)
+void FindHomeFleetTarget_DBC5C(int playerId, int16_t enemy, int16_t minScore, type_ai_target *target)
 {
   memset(target, 0, sizeof(*target));
   target->planet = -1;
@@ -5525,7 +5510,7 @@ int sub_DBDB8(int a1, int a2)
 
 
 //----- (000DBE84) --------------------------------------------------------
-void sub_DBE84( int a1)
+void sub_DBE84( int16_t a1)
 {
   int16_t player;
   int16_t s;

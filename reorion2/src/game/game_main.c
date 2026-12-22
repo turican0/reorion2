@@ -609,7 +609,7 @@ int CheckGameFiles_10A72()
 {
   int64_t v0; // rax
   int v1; // ecx
-  unsigned int v2; // kr04_4
+  int16_t v2; // kr04_4
   int16_t v3; // cx
   int v4; // eax
   char *v5; // edi
@@ -863,7 +863,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   int v57; // [esp+6BCh] [ebp+72h] BYREF
   int v58; // [esp+6C0h] [ebp+76h]
   int v59; // [esp+6C4h] [ebp+7Ah]
-  int v60; // [esp+6C8h] [ebp+7Eh]
+  int16_t v60; // [esp+6C8h] [ebp+7Eh]
 
   a1 = (int16_t)a1;   /* eax spilled to var_6CC (word ptr): read as a word */
   v48 = a1;   /* wave 181: v48 saved by the prologue (push eax) */
@@ -1129,7 +1129,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
   int v32; // [esp+48Ch] [ebp+72h] BYREF
   int v33; // [esp+490h] [ebp+76h] BYREF
   int v34; // [esp+494h] [ebp+7Ah]
-  int v35; // [esp+498h] [ebp+7Eh]
+  int16_t v35; // [esp+498h] [ebp+7Eh]
 
   v25 = a1;   /* wave 181: v25 saved by the prologue (push eax) */
   v33 = GetRandomSeed_12484C();
@@ -1412,13 +1412,12 @@ int sub_11E56(int a1)
 
 
 //----- (00011EAE) --------------------------------------------------------
-int ReadSaveSettings_11EAE( int a1, int a2)
+int ReadSaveSettings_11EAE( int16_t a1, int a2)
 {
   int v2; // eax
   int v3; // esi
   _DWORD v5[4]; // [esp+0h] [ebp-10h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   sprintf(v5, "SAVE%d.GAM", a1 + 1);
   v2 = fopen(v5, aRb);
   v3 = v2;
@@ -1438,7 +1437,7 @@ int ReadSaveSettings_11EAE( int a1, int a2)
 
 
 //----- (00011F11) --------------------------------------------------------
-int ExtractSaveSettings_11F11( int a1, int a2)
+int ExtractSaveSettings_11F11( int16_t a1, int a2)
 {
   int v4; // esi
   char v5; // dl
@@ -1448,7 +1447,6 @@ int ExtractSaveSettings_11F11( int a1, int a2)
   char v9[16]; // [esp+22Ch] [ebp-14h] BYREF
   char v10; // [esp+23Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   sprintf(v9, "SAVE%d.GAM", a1);
   v10 = 1;
     v4 = fopen(v9, aRb);
@@ -1483,13 +1481,12 @@ int ExtractSaveSettings_11F11( int a1, int a2)
 
 
 //----- (00011FCC) --------------------------------------------------------
-int8_t GetSaveGameType_11FCC( int a1)
+int8_t GetSaveGameType_11FCC( int16_t a1)
 {
   int v1; // ecx
   _DWORD v2[4]; // [esp+0h] [ebp-14h] BYREF
   char v3[4]; // [esp+10h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3[0] = -1;
   sprintf(v2, "SAVE%d.GAM", a1 + 1);
   v1 = fopen(v2, aRb);
@@ -1689,7 +1686,7 @@ char sub_122CC()
 void sub_123CE()
 {
   int16_t i; // cx
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
   int16_t v3; // [esp+0h] [ebp-4h] BYREF
 
@@ -1745,16 +1742,14 @@ int ClearColonies_1241A()
 //   eax = difficulty_199CB0, edx = galaxySize_199CB2, ebx = galaxyAge_199CB3,
 //   ecx = optNumPlayers_199CB1, push byte_199CB5, push byte_199CB4.
 // Dva zasobnikove argumenty (`retn 8`) telo NEPOUZIVA.
-void InitNewGame_12479_131(int a1, int a2, int a3, int a4, int a5, int a6)
+void InitNewGame_12479_131(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6)
 {
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* ebx spilled to var_10 (word ptr): read as a word */
   int16_t v8;   /* var_8  = spillnute eax */
   int16_t vC;   /* var_C  = spillnute edx */
   int16_t v10;  /* var_10 = spillnute ebx */
   int16_t v4;   /* var_4  - priznak ladiciho vypisu map */
   int16_t si;   /* esi - poradi generovane mapy (ladici smycka) */
-  int di;       /* edi - navratova hodnota GenerateGalaxy_7B8CD */
+  int16_t di;       /* edi - navratova hodnota GenerateGalaxy_7B8CD */
 
   (void)a5;
   (void)a6;
@@ -2272,9 +2267,9 @@ int sub_12E08( int a1, int a2)
   int v14; // edx
   type_ship *v15; // eax
   int v16; // ebx
-  int v17; // eax
+  int16_t v17; // eax
   int v18; // ebx
-  int v19; // edx
+  int16_t v19; // edx
   type_ship *v20; // eax
   int v21; // ebx
   char v22; // dl
@@ -2442,36 +2437,36 @@ int sub_13174(int a1, int a2, int16_t *a3)
 //----- (000131C2) --------------------------------------------------------
 int LoadMainScreenGraphics_131C2(int16_t *a1)
 {
-  int v1; // edx
-  int v2; // eax
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
+  int16_t v1; // edx
+  int16_t v2; // eax
+  int16_t v3; // eax
+  int16_t v4; // eax
+  int16_t v5; // eax
   int v6; // ebx
   _DWORD *v7; // eax
   int v8; // ebx
   int16_t v9; // cx
-  int v10; // edx
-  int v11; // eax
-  int v12; // eax
+  int16_t v10; // edx
+  int16_t v11; // eax
+  int16_t v12; // eax
   int v13; // esi
   _DWORD *v14; // eax
   int v15; // esi
   int v16 = 0; // ebx
   int v17 = 0; // edx
   int v18; // eax
-  int v19; // ecx
-  int v20; // ecx
+  int16_t v19; // ecx
+  int16_t v20; // ecx
   int v21; // edi
   _DWORD *v22; // eax
-  int v23; // ecx
+  int16_t v23; // ecx
   int v24; // esi
   int16_t v25; // si
-  int v26; // ecx
+  int16_t v26; // ecx
   _DWORD *v27; // eax
   int v28; // edi
   int16_t i; // [esp+0h] [ebp-8h]
-  int v31; // [esp+4h] [ebp-4h]
+  int16_t v31; // [esp+4h] [ebp-4h]
 
   GetRemainingBlockSpace_111499(dword_192EF4);
   dword_192EEC = (int)LbxReloadNext_126B42(aBuffer0Lbx, 1, dword_192EF4);
@@ -2622,7 +2617,7 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
 //----- (00013652) --------------------------------------------------------
 int LoadRaceStrings_13652()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   _DWORD *v1; // esi
   int result; // eax
   _BYTE *v3; // edx
@@ -2665,7 +2660,7 @@ int16_t ProcessTurn_136B3(
   int v9; // eax
   int v10; // eax
   int v11; // eax
-  int v12; // eax
+  int16_t v12; // eax
   int i; // edx
   int16_t result; // ax
 
@@ -2799,7 +2794,7 @@ int EndTurn_13870(
         int16_t *a6, int a7)
 {
   int v7 = 0; // eax
-  int v8; // eax
+  int16_t v8; // eax
   int16_t v9; // bx
   type_player *v10; // ebx
   int result; // eax
@@ -2893,7 +2888,7 @@ int FindSurvivingPlayer_139E8()
 
 
 //----- (00013A3D) --------------------------------------------------------
-int64_t CreateColony_13A3D( int a1, int a2, int a3)
+int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int a3)
 {
   int v3; // esi
   int v4; // ebx
@@ -2901,7 +2896,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
   int v6; // ebx
   int v7; // ecx
   type_colony *v8; // ebx
-  int v9; // eax
+  uint8_t v9; // eax
   int v10; // ebx
   type_colony *v11; // eax
   type_colony *v12; // eax
@@ -2927,8 +2922,6 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
   int16_t v34; // [esp+18h] [ebp-Ch]
   char v35; // [esp+1Ch] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_24 (word ptr): read as a word */
   v3 = numColonies_199996;
   v4 = 361 * numColonies_199996++;
   v34 = 0;
@@ -3112,28 +3105,24 @@ LABEL_56:
 
 
 //----- (00013FA7) --------------------------------------------------------
-int sub_13FA7( int a1, int a2)
+int sub_13FA7( int16_t a1, int16_t a2)
 {
   int v2; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = CreateColony_13A3D(a1, a2, 1);
   return nullsub_2(v2);
 }
 
 
 //----- (00013FB8) --------------------------------------------------------
-int sub_13FB8(int a1, int a2)
+int sub_13FB8(int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   return (int)CreateColony_13A3D((int16_t)a1, (int16_t)a2, 0);   /* wave 184: 13FBD xor ebx, ebx; jmp 13FB1 */
 }
 
 
 //----- (00013FD9) --------------------------------------------------------
-void sub_13FD9_131( int a1, unsigned int a2)
+void sub_13FD9_131( int16_t a1, unsigned int a2)
 {
   type_colony *v4; // ebx
   type_star *v5; // eax
@@ -3155,9 +3144,9 @@ void sub_13FD9_131( int a1, unsigned int a2)
   int v21; // eax
   int v22; // eax
   type_colony *v23; // eax
-  int v24; // eax
+  int16_t v24; // eax
   type_colony *v25; // eax
-  int v26; // eax
+  int16_t v26; // eax
   int v27; // [esp+8h] [ebp-3Ch]
   int v28; // [esp+Ch] [ebp-38h]
   type_star *v29; // [esp+10h] [ebp-34h]
@@ -3173,7 +3162,6 @@ void sub_13FD9_131( int a1, unsigned int a2)
   char v39; // [esp+3Ch] [ebp-8h]
   char v40; // [esp+40h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = &colonies_192B18[a1];
   v39 = 1;
   v38 = 0;
@@ -3461,7 +3449,7 @@ LABEL_95:
 
 
 //----- (000145EA) --------------------------------------------------------
-void RemoveColonyBuilding_145EA( int a1, unsigned int a2, int a3)
+void RemoveColonyBuilding_145EA( int16_t a1, unsigned int a2, int16_t a3)
 {
   int v5; // edx
   type_colony *v6; // eax
@@ -3473,7 +3461,6 @@ void RemoveColonyBuilding_145EA( int a1, unsigned int a2, int a3)
   int v12; // eax
   int v13; // esi
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = a1;
   v6 = &colonies_192B18[a1];
   Hook150_1E3193(((char *)v6), (int16_t)a2);   /* 1.50 014605 */
@@ -3572,7 +3559,7 @@ int sub_147E7( int a1)
 {
   int v2; // ecx
   int16_t v3; // ax
-  int v4; // esi
+  int16_t v4; // esi
   char v5; // cl
   int result; // eax
 
@@ -3599,7 +3586,7 @@ int sub_147E7( int a1)
 
 
 //----- (0001487A) --------------------------------------------------------
-void sub_1487A( int a1)
+void sub_1487A( int16_t a1)
 {
   type_ship *v2; // eax
   int16_t v3; // si
@@ -3609,7 +3596,6 @@ void sub_1487A( int a1)
   type_colony *v7; // eax
   int16_t v8; // [esp+0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = &ships_197F9C[a1];
   if ( !v2->status )
   {
@@ -3685,13 +3671,11 @@ LABEL_12:
 
 
 //----- (000149D5) --------------------------------------------------------
-int sub_149D5( int a1, int a2)
+int sub_149D5( int16_t a1, int16_t a2)
 {
   int v4; // edx
   int v5; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = a1;
   sub_1487A(a1);
   v5 = a2 + (int16_t)ships_197F9C[v4].crewExp + 1;

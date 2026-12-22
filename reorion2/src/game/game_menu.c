@@ -34,8 +34,8 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   char v27; // al
   int16_t v28; // ax
   uint16_t v29; // dx
-  int v30; // esi
-  int v31; // edi
+  int16_t v30; // esi
+  int16_t v31; // edi
   int16_t v32; // dx
   int16_t v33; // bx
   int16_t v34; // ax
@@ -50,14 +50,14 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   int v45; // [esp+1Ch] [ebp-2Ch]
   int v46; // [esp+20h] [ebp-28h]
   int v47; // [esp+24h] [ebp-24h]
-  int v48; // [esp+28h] [ebp-20h]
+  int16_t v48; // [esp+28h] [ebp-20h]
   int v49; // [esp+2Ch] [ebp-1Ch]
-  int v50; // [esp+30h] [ebp-18h]
-  int v51; // [esp+34h] [ebp-14h]
+  int16_t v50; // [esp+30h] [ebp-18h]
+  int16_t v51; // [esp+34h] [ebp-14h]
   int v52; // [esp+38h] [ebp-10h]
-  int v53; // [esp+3Ch] [ebp-Ch]
+  int16_t v53; // [esp+3Ch] [ebp-Ch]
   int v54; // [esp+40h] [ebp-8h]
-  int v55; // [esp+44h] [ebp-4h]
+  int16_t v55; // [esp+44h] [ebp-4h]
 
   v55 = 2;
   word_19C05C = -1000;
@@ -347,7 +347,7 @@ _DWORD *sub_7D892()
 
 
 //----- (0007D8F3) --------------------------------------------------------
-int sub_7D8F3( unsigned int a1, int a2, int16_t *a3)
+int sub_7D8F3( unsigned int a1, int16_t a2, int16_t *a3)
 {
   int16_t v4; // ax
   uint16_t v5; // ax
@@ -473,7 +473,7 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
   int16_t i; // bx
   char *v13; // eax
   _BYTE v15[80]; // [esp+4h] [ebp-68h] BYREF
-  int v16; // [esp+54h] [ebp-18h]
+  uint16_t v16; // [esp+54h] [ebp-18h]
   int16_t v17; // [esp+58h] [ebp-14h] BYREF
   int16_t v18; // [esp+5Ch] [ebp-10h] BYREF
   int16_t v19; // [esp+60h] [ebp-Ch]
@@ -617,7 +617,7 @@ void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
 {
   int v3; // edx
   int v4; // eax
-  int v5; // ebx
+  int16_t v5; // ebx
   int v6; // eax
   _WORD *v7; // eax
   int16_t *v8; // edi
@@ -897,7 +897,7 @@ void ChooseSaveSlot_7E154(int a1)
   int16_t v16; // [esp+68h] [ebp+66h] BYREF
   int16_t v17; // [esp+6Ch] [ebp+6Ah]
   int16_t v18; // [esp+70h] [ebp+6Eh] BYREF
-  int v19; // [esp+74h] [ebp+72h]
+  uint16_t v19; // [esp+74h] [ebp+72h]
   char v20; // [esp+78h] [ebp+76h]
   char v21; // [esp+7Ch] [ebp+7Ah]
   char v22; // [esp+80h] [ebp+7Eh]
@@ -1267,7 +1267,7 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a3, int a4)
   char v11[28]; // [esp+8h] [ebp-34h] BYREF
   char v12[8]; // [esp+24h] [ebp-18h] BYREF
   int v13; // [esp+2Ch] [ebp-10h]
-  int v14; // [esp+30h] [ebp-Ch]
+  int16_t v14; // [esp+30h] [ebp-Ch]
   int v15; // [esp+34h] [ebp-8h]
   int v16; // [esp+38h] [ebp-4h]
 
@@ -1708,13 +1708,13 @@ void DrawGameMenuScreen_7F206()
   int16_t v28; // dx
   int16_t v29; // ax
   _BYTE v30[28]; // [esp+0h] [ebp-3Ch] BYREF
-  int v31; // [esp+1Ch] [ebp-20h]
+  uint16_t v31; // [esp+1Ch] [ebp-20h]
   int v32; // [esp+20h] [ebp-1Ch]
   int v33; // [esp+24h] [ebp-18h]
-  int v34; // [esp+28h] [ebp-14h]
+  int16_t v34; // [esp+28h] [ebp-14h]
   int v35; // [esp+2Ch] [ebp-10h]
   int v36; // [esp+30h] [ebp-Ch]
-  int v37; // [esp+34h] [ebp-8h]
+  int16_t v37; // [esp+34h] [ebp-8h]
   _BOOL1 v38; // [esp+38h] [ebp-4h]
 
   v37 = 2;
@@ -1948,14 +1948,14 @@ void sub_7F701(int a1, int a2)
   int16_t v10; // si
   int16_t v11; // di
   _BYTE v12[8]; // [esp+0h] [ebp-28h]
-  int v13; // [esp+8h] [ebp-20h]
-  int v14; // [esp+Ch] [ebp-1Ch]
+  int16_t v13; // [esp+8h] [ebp-20h]
+  int16_t v14; // [esp+Ch] [ebp-1Ch]
   int v15; // [esp+10h] [ebp-18h]
-  int v16; // [esp+14h] [ebp-14h]
-  int v17; // [esp+18h] [ebp-10h]
+  int16_t v16; // [esp+14h] [ebp-14h]
+  int16_t v17; // [esp+18h] [ebp-10h]
   int v18; // [esp+1Ch] [ebp-Ch]
-  int v19; // [esp+20h] [ebp-8h]
-  int v20; // [esp+24h] [ebp-4h]
+  int16_t v19; // [esp+20h] [ebp-8h]
+  int16_t v20; // [esp+24h] [ebp-4h]
 
   LOWORD(v2) = sub_113F8C();
   LOWORD(a2) = word_19983C;
@@ -2066,7 +2066,7 @@ void DrawGameSettingsScreen_7FA28()
   int v4; // edx
   int v5; // eax
   int16_t v6; // bx
-  int v7; // ecx
+  int16_t v7; // ecx
   int16_t v8; // bx
   int16_t v9; // dx
   int v10; // ecx
@@ -2103,7 +2103,7 @@ void DrawGameSettingsScreen_7FA28()
   char *v41; // eax
   int v42; // ecx
   char *v43; // eax
-  int v44; // edi
+  int16_t v44; // edi
   int16_t v45; // si
   int v46; // edx
   int v47; // edx
@@ -2139,8 +2139,8 @@ void DrawGameSettingsScreen_7FA28()
   int v77; // [esp+Ch] [ebp+Eh]
   int v78; // [esp+10h] [ebp+12h]
   int v79; // [esp+14h] [ebp+16h]
-  int v80; // [esp+18h] [ebp+1Ah]
-  int v81; // [esp+1Ch] [ebp+1Eh]
+  int16_t v80; // [esp+18h] [ebp+1Ah]
+  int16_t v81; // [esp+1Ch] [ebp+1Eh]
   int v82; // [esp+20h] [ebp+22h]
   int v83; // [esp+24h] [ebp+26h]
   int v84; // [esp+28h] [ebp+2Ah]
@@ -2148,23 +2148,23 @@ void DrawGameSettingsScreen_7FA28()
   int v86; // [esp+30h] [ebp+32h]
   int v87; // [esp+34h] [ebp+36h]
   int v88; // [esp+38h] [ebp+3Ah]
-  int v89; // [esp+3Ch] [ebp+3Eh]
+  int16_t v89; // [esp+3Ch] [ebp+3Eh]
   int v90; // [esp+40h] [ebp+42h]
-  int v91; // [esp+44h] [ebp+46h]
+  int16_t v91; // [esp+44h] [ebp+46h]
   int v92; // [esp+48h] [ebp+4Ah]
-  int v93; // [esp+4Ch] [ebp+4Eh]
-  int v94; // [esp+50h] [ebp+52h]
-  int v95; // [esp+54h] [ebp+56h]
-  int v96; // [esp+58h] [ebp+5Ah]
-  int v97; // [esp+5Ch] [ebp+5Eh]
-  int v98; // [esp+60h] [ebp+62h]
-  int v99; // [esp+64h] [ebp+66h]
+  int16_t v93; // [esp+4Ch] [ebp+4Eh]
+  int16_t v94; // [esp+50h] [ebp+52h]
+  int16_t v95; // [esp+54h] [ebp+56h]
+  int16_t v96; // [esp+58h] [ebp+5Ah]
+  int16_t v97; // [esp+5Ch] [ebp+5Eh]
+  int16_t v98; // [esp+60h] [ebp+62h]
+  int16_t v99; // [esp+64h] [ebp+66h]
   int v100; // [esp+68h] [ebp+6Ah]
-  int v101; // [esp+6Ch] [ebp+6Eh]
-  int v102; // [esp+70h] [ebp+72h]
-  int v103; // [esp+74h] [ebp+76h]
-  int v104; // [esp+78h] [ebp+7Ah]
-  int v105; // [esp+7Ch] [ebp+7Eh]
+  int16_t v101; // [esp+6Ch] [ebp+6Eh]
+  int16_t v102; // [esp+70h] [ebp+72h]
+  int16_t v103; // [esp+74h] [ebp+76h]
+  int16_t v104; // [esp+78h] [ebp+7Ah]
+  int16_t v105; // [esp+7Ch] [ebp+7Eh]
 
   byte_199F34 = 85;
   v101 = 0;
@@ -2385,14 +2385,14 @@ void DrawGameSettingsScreen_7FA28()
 
 
 //----- (0008012F) --------------------------------------------------------
-void LoadSaveScreen_8012F(int a1, int a2)
+void LoadSaveScreen_8012F(int16_t a1, int a2)
 {
   int v2; // ebx
   int v3; // eax
   int v4; // edx
   _DWORD *v5; // eax
   int v6; // eax
-  int v7 = 0; // eax
+  int16_t v7 = 0; // eax
   int16_t v8[278]; // [esp+0h] [ebp-240h] BYREF
   int16_t v9; // [esp+22Ch] [ebp-14h] BYREF
   int v10; // [esp+230h] [ebp-10h]
@@ -2601,7 +2601,7 @@ void LoadSaveSlotNames_80556()
   char *v6; // eax
   _BOOL1 v7; // bl
   _BYTE v8[25]; // [esp+0h] [ebp-20h] BYREF
-  int v9; // [esp+1Ch] [ebp-4h]
+  int16_t v9; // [esp+1Ch] [ebp-4h]
 
   ReadSaveSlotInfo_11C83(((int)(intptr_t)dword_19C038));   /* vlna 111: asm `mov eax, dword_194038` */
   v0 = 0;
@@ -2778,8 +2778,8 @@ int sub_80841()
 int sub_8086D(void)
 {
   int t1;
-  int t2;
-  int t3;
+  int16_t t2;
+  int16_t t3;
   int r4;
 
   t1 = dword_19C044->unknown96;
@@ -2793,7 +2793,7 @@ int sub_8086D(void)
 //----- (00080892) --------------------------------------------------------
 void sub_80892()
 {
-  int v0; // edx
+  int16_t v0; // edx
 
   v0 = 100 * (100 * dword_19C038->unknown116 / 155) / 100;
   if ( (int16_t)v0 <= 5 )
@@ -2823,7 +2823,7 @@ void sub_80892()
 //----- (00080918) --------------------------------------------------------
 int sub_80918( int a1)
 {
-  int v2; // eax
+  uint8_t v2; // eax
   int result; // eax
 
   v2 = 100 * (100 * dword_19C038->unknown118 / 155) / 100;
@@ -2862,9 +2862,9 @@ void sub_809AE( int a1)
   type_rec_19C038 *v5; // edx
   int16_t v6; // [esp+0h] [ebp-14h]
   int v7; // [esp+4h] [ebp-10h]
-  int v8; // [esp+8h] [ebp-Ch]
-  int v9; // [esp+Ch] [ebp-8h]
-  int v10; // [esp+10h] [ebp-4h]
+  int16_t v8; // [esp+8h] [ebp-Ch]
+  int16_t v9; // [esp+Ch] [ebp-8h]
+  int16_t v10; // [esp+10h] [ebp-4h]
 
   v6 = a1;   /* wave 181: v6 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
@@ -2944,7 +2944,7 @@ int SetupMainMenuButtons_80AE4()
 //----- (00080C6F) --------------------------------------------------------
 int sub_80C6F( int a1, int a2)
 {
-  int v4; // edx
+  int16_t v4; // edx
   int result; // eax
 
   v4 = 1;
@@ -2959,7 +2959,7 @@ int sub_80C6F( int a1, int a2)
 
 
 //----- (00080C8A) --------------------------------------------------------
-char sub_80C8A( int a1, int a2)
+char sub_80C8A( int16_t a1, int a2)
 {
   _BYTE *v2; // eax
   int v3; // eax
@@ -2967,10 +2967,9 @@ char sub_80C8A( int a1, int a2)
   int v5; // eax
   int16_t v6; // bx
   char v9[100]; // [esp+8h] [ebp-6Ch] BYREF
-  int v10; // [esp+6Ch] [ebp-8h]
+  int16_t v10; // [esp+6Ch] [ebp-8h]
   char v11; // [esp+70h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = (_BYTE *)(dword_19C06C + 254 * a1);
   v10 = 0;
   if ( *v2 || v2[127] )
@@ -3033,8 +3032,8 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   int v16; // eax
   _WORD v18[8]; // [esp+0h] [ebp-24h]
   int v19 = 0; // [esp+10h] [ebp-14h]
-  int v20; // [esp+14h] [ebp-10h]
-  int v21; // [esp+18h] [ebp-Ch]
+  uint16_t v20; // [esp+14h] [ebp-10h]
+  uint16_t v21; // [esp+18h] [ebp-Ch]
   int v22; // [esp+1Ch] [ebp-8h]
   char v23; // [esp+20h] [ebp-4h]
 
@@ -3201,21 +3200,21 @@ void sub_81147()
       if ( dword_19C06C )
         PortDebug_Checkpoint("tit.prvni_znak_textu", *(uint8_t *)(uintptr_t)dword_19C06C); } }
   int v0; // eax
-  int v1; // edx
+  int16_t v1; // edx
   char v2; // bl
   int v3; // eax
-  int v4; // edx
+  int16_t v4; // edx
   char v5; // cl
   int v6; // eax
   _DWORD v7[2]; // [esp+0h] [ebp-34h] BYREF
   _DWORD v8[2]; // [esp+8h] [ebp-2Ch] BYREF
   _DWORD v9[2]; // [esp+10h] [ebp-24h] BYREF
   _BYTE v10[8]; // [esp+18h] [ebp-1Ch] BYREF
-  int v11; // [esp+20h] [ebp-14h]
-  int v12; // [esp+24h] [ebp-10h]
+  int16_t v11; // [esp+20h] [ebp-14h]
+  uint16_t v12; // [esp+24h] [ebp-10h]
   int v13; // [esp+28h] [ebp-Ch]
-  int v14; // [esp+2Ch] [ebp-8h]
-  int v15; // [esp+30h] [ebp-4h]
+  uint16_t v14; // [esp+2Ch] [ebp-8h]
+  int16_t v15; // [esp+30h] [ebp-4h]
 
   v9[0] = -707471917;
   v9[1] = dword_80ACC[1];
@@ -3476,7 +3475,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   char v12[20]; // [esp+0h] [ebp-20h] BYREF
   int v13; // [esp+14h] [ebp-Ch]
   int v14; // [esp+18h] [ebp-8h]
-  int v15; // [esp+1Ch] [ebp-4h]
+  int16_t v15; // [esp+1Ch] [ebp-4h]
 
   v3 = GetCreditsLbxName_81B7C(v12);
   ServiceAudioTick_FE8BE((int)v3, a1, a2, a3);
@@ -3532,7 +3531,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
 //----- (000816F2) --------------------------------------------------------
 void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
 {
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   int v5; // ebx
   int v6; // eax
   int16_t v7; // si
@@ -3545,7 +3544,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   void *v14; // eax
   int16_t *v15; // edi
   int v16; // eax
-  int v17; // edx
+  int16_t v17; // edx
   uint16_t v18; // ax
   char *v19; // eax
   int v20; // eax
@@ -3725,12 +3724,12 @@ LABEL_51:
 void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
 {
   int v4; // ebx
-  int v5; // ecx
+  int16_t v5; // ecx
   int16_t v6; // si
   int16_t *v7; // edi
   _DWORD *v8; // eax
   int v9; // ebx
-  int v10; // ecx
+  int16_t v10; // ecx
   _DWORD *v11; // eax
   int v12; // ebx
   _DWORD *v13; // edx
@@ -3836,7 +3835,7 @@ LABEL_7:
 
 
 //----- (00081CD3) --------------------------------------------------------
-int sub_81CD3( unsigned int a1, int a2, unsigned int a3)
+int sub_81CD3( unsigned int a1, int a2, int16_t a3)
 {
   int16_t v3; // dx
   int16_t v4; // ax
@@ -3877,7 +3876,7 @@ int InitCheatCodes_81D15(int a1, int a2)
 //----- (00081D73) --------------------------------------------------------
 unsigned int sub_81D73()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int v1; // eax
   unsigned int result; // eax
   int v3; // edx

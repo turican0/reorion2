@@ -215,7 +215,7 @@ int sub_111CA3()
 
 
 //----- (00111D70) --------------------------------------------------------
-int sub_111D70( int a1, int a2, int a3)
+int sub_111D70( uint8_t a1, int a2, int a3)
 {
   bool v4; // [esp+0h] [ebp-2Ch]
   int v6; // [esp+18h] [ebp-14h]

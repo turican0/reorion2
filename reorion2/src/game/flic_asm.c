@@ -383,7 +383,7 @@ char *sub_148605(char *a1, int a2, int a3)
 // (`*(int *)((char *)&dword_1BBA4A + 2) >> 16`), hromadne opraveny na
 // `(int16_t)dword_1BBA4E` / `(int16_t)dword_1BBA52` - viz komentar u
 // SetWindow_128AB6 v orion_part_19.c.
-int sub_14861D( int a1, int a2, char *a3)
+int sub_14861D( int16_t a1, int16_t a2, char *a3)
 {
   int result; // eax
   int v4; // [esp+0h] [ebp-2Ch]
@@ -393,8 +393,6 @@ int sub_14861D( int a1, int a2, char *a3)
   int v8; // [esp+14h] [ebp-18h]
   char *v9; // [esp+18h] [ebp-14h]
 
-  a1 = (int16_t)a1;   // asm: movsx eax, word ptr [ebp+var_4]
-  a2 = (int16_t)a2;   // asm: movsx eax, word ptr [ebp+var_8]
   v9 = a3;
   v8 = a1 + 640 * a2 + drawPage_1BB904;
   if ( a1 + curFlic_1BC2A8->width - 1 <= (int16_t)dword_1BBA4E )

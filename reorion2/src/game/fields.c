@@ -132,7 +132,7 @@ char *GetHoverField_114177()
 
 
 /* 1.50: every call but EFB34 goes through sub_1E02A2 (the text through sub_1E6D6F first) */
-unsigned int AddHiddenField_11438B( int a1, int a2, int a3, int a4, _BYTE *a5, int a6)
+unsigned int AddHiddenField_11438B( int a1, int a2, int a3, int a4, _BYTE *a5, uint16_t a6)
 {
   if ( g_orion150 )
     a5 = (_BYTE *)sub_1E6D6F((char *)a5);
@@ -140,7 +140,7 @@ unsigned int AddHiddenField_11438B( int a1, int a2, int a3, int a4, _BYTE *a5, i
 }
 
 //----- (0011438B) --------------------------------------------------------
-unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a5, int a6)
+unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int v6; // eax
 
@@ -178,7 +178,7 @@ unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a
 
 
 //----- (001146FD) --------------------------------------------------------
-int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, int a5)
+int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, uint16_t a5)
 {
   int v5; // edx
   unsigned int v6; // eax
@@ -234,7 +234,7 @@ int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, int a5)
 
 
 //----- (00114A00) --------------------------------------------------------
-int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, int a6)
+int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int v6; // eax
 
@@ -307,8 +307,8 @@ unsigned int AddHotKey_114C72(_BYTE *a1, int a2)
 
 
 //----- (00114DCA) --------------------------------------------------------
-unsigned int sub_114DCA( int a1, int a2, int a3, int a4, int a5, int a6,
-        int64_t a7, int a8)
+unsigned int sub_114DCA( int16_t a1, int a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6,
+        int64_t a7, uint16_t a8)
 {
   unsigned int v8; // eax
 
@@ -340,7 +340,7 @@ unsigned int sub_114DCA( int a1, int a2, int a3, int a4, int a5, int a6,
 
 
 //----- (00114FBA) --------------------------------------------------------
-unsigned int InitPictureField_114FBA( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
+unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int result; // eax
 
@@ -376,11 +376,10 @@ unsigned int InitPictureField_114FBA( int a1, int a2, int a3, _WORD *a4, _BYTE *
 
 
 //----- (001151B0) --------------------------------------------------------
-char *AddButtonField_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
+char *AddButtonField_1151B0( int16_t a1, int a2, int a3, _WORD *a4, _BYTE *a5, int16_t a6)
 {
   char *v6; // eax
 
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a5, a6);
@@ -393,11 +392,10 @@ char *AddButtonField_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a
 
 
 //----- (0011523B) --------------------------------------------------------
-int AddToggleButtonField_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
+int AddToggleButtonField_11523B( int16_t a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
 {
   int v7 = 0; // eax
 
-  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
@@ -411,11 +409,10 @@ int AddToggleButtonField_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYT
 
 
 //----- (001152DF) --------------------------------------------------------
-int AddLockableButtonField_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7)
+int AddLockableButtonField_1152DF( int16_t a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
 {
   int v7 = 0; // eax
 
-  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
@@ -429,11 +426,10 @@ int AddLockableButtonField_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _B
 
 
 //----- (00115383) --------------------------------------------------------
-int AddMultiButtonField_115383( int a1, int a2, int a3, _WORD *a4, int a5, int a6, _BYTE *a7, int a8)
+int AddMultiButtonField_115383( int16_t a1, int a2, int a3, _WORD *a4, int a5, int a6, _BYTE *a7, int16_t a8)
 {
   int v8 = 0; // eax
 
-  a8 = (int16_t)a8;   /* wave 185: the stack word arg_C is read as a word */
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields, a2);
   InitPictureField_114FBA(a1, a2, a3, a4, a7, a8);
@@ -448,9 +444,9 @@ int AddMultiButtonField_115383( int a1, int a2, int a3, _WORD *a4, int a5, int a
 
 
 //----- (00115478) --------------------------------------------------------
-unsigned int sub_115478( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+unsigned int sub_115478( int16_t a1, int a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6, int a7, int a8,
         int a9,
-        _BYTE *a10, int a11)
+        _BYTE *a10, uint16_t a11)
 {
   unsigned int v11; // eax
 
@@ -575,7 +571,7 @@ char *sub_115994( int a1)
   char *v1; // eax
   char *v2; // eax
   char *result; // eax
-  int v4; // [esp+4h] [ebp-10h]
+  int16_t v4; // [esp+4h] [ebp-10h]
   char *v6; // [esp+Ch] [ebp-8h]
   int16_t v7; // [esp+10h] [ebp-4h]
 
@@ -648,9 +644,9 @@ char *sub_115AC0( int a1)
 
 
 //----- (00115BEA) --------------------------------------------------------
-char *sub_115BEA( int a1, int a2, int a3, int a4,
-        int a5, int a6, int a7,
-        int a8, int a9, int a10)
+char *sub_115BEA( int16_t a1, int a2, int16_t a3, int16_t a4,
+        int a5, int a6, uint16_t a7,
+        int a8, uint16_t a9, uint16_t a10)
 {
   char *v10; // eax
   int i; // [esp+0h] [ebp-20h]
@@ -691,10 +687,10 @@ char *sub_115BEA( int a1, int a2, int a3, int a4,
 
 
 //----- (00115E3B) --------------------------------------------------------
-char *sub_115E3B( int a1, int a2, int a3,
-        int a4, int a5, int a6, int a7, int a8,
+char *sub_115E3B( int16_t a1, int a2, int16_t a3,
+        int a4, uint16_t a5, uint16_t a6, int16_t a7, int16_t a8,
         int a9,
-        _BYTE *a10, int a11)
+        _BYTE *a10, uint16_t a11)
 {
   char *v11; // eax
 
@@ -730,29 +726,29 @@ char *sub_115E3B( int a1, int a2, int a3,
 
 
 //----- (001160AE) --------------------------------------------------------
-int16_t sub_1160AE(int a1)
+int16_t sub_1160AE(int16_t a1)
 {
   char *v1; // eax
   _WORD *v2; // eax
   int16_t v3; // ax
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   int v5 = 0; // eax
   int v6 = 0; // eax
   int16_t v7; // ax
   int16_t v8; // ax
   int16_t v9; // ax
   int16_t result; // ax
-  int v11; // [esp+0h] [ebp-74h]
+  uint16_t v11; // [esp+0h] [ebp-74h]
   _BYTE v12[68]; // [esp+4h] [ebp-70h] BYREF
-  int v13; // [esp+48h] [ebp-2Ch]
-  int v14; // [esp+4Ch] [ebp-28h]
+  int16_t v13; // [esp+48h] [ebp-2Ch]
+  int16_t v14; // [esp+4Ch] [ebp-28h]
   char *v15; // [esp+50h] [ebp-24h]
-  int v16; // [esp+54h] [ebp-20h]
-  int v17; // [esp+58h] [ebp-1Ch]
-  int v18; // [esp+5Ch] [ebp-18h]
-  int v19; // [esp+60h] [ebp-14h]
-  int i; // [esp+64h] [ebp-10h]
-  int v21; // [esp+68h] [ebp-Ch]
+  uint16_t v16; // [esp+54h] [ebp-20h]
+  int16_t v17; // [esp+58h] [ebp-1Ch]
+  int16_t v18; // [esp+5Ch] [ebp-18h]
+  uint16_t v19; // [esp+60h] [ebp-14h]
+  int16_t i; // [esp+64h] [ebp-10h]
+  uint16_t v21; // [esp+68h] [ebp-Ch]
   int v22; // [esp+6Ch] [ebp-8h]
   _WORD *v23; // [esp+70h] [ebp-4h]
 
@@ -993,7 +989,7 @@ int sub_1166F5(int a1, int a2)
   int16_t v4; // ax
   _WORD *v5; // edx
   int v6; // eax
-  int v7; // eax
+  int16_t v7; // eax
   char *v8; // eax
   _WORD *v9; // edx
   int v10; // eax
@@ -1001,14 +997,14 @@ int sub_1166F5(int a1, int a2)
   _BYTE v13[64]; // [esp+4h] [ebp-7Ch] BYREF
   _BYTE v14[16]; // [esp+44h] [ebp-3Ch] BYREF
   int v15; // [esp+54h] [ebp-2Ch]
-  int v16; // [esp+58h] [ebp-28h]
+  int16_t v16; // [esp+58h] [ebp-28h]
   int v17; // [esp+5Ch] [ebp-24h]
   char *v18; // [esp+60h] [ebp-20h]
   int v19; // [esp+64h] [ebp-1Ch]
   char *v20; // [esp+68h] [ebp-18h]
   _WORD *v21; // [esp+6Ch] [ebp-14h]
-  int v22; // [esp+70h] [ebp-10h]
-  int v23; // [esp+74h] [ebp-Ch]
+  int16_t v22; // [esp+70h] [ebp-10h]
+  int16_t v23; // [esp+74h] [ebp-Ch]
   _BYTE v24[4]; // [esp+78h] [ebp-8h] BYREF
   int v25; // [esp+7Ch] [ebp-4h]
 
@@ -1136,7 +1132,7 @@ int sub_1166F5(int a1, int a2)
 
 
 //----- (00117174) --------------------------------------------------------
-int16_t sub_117174( int a1)
+int16_t sub_117174( uint16_t a1)
 {
   HIWORD(dword_1B3E10) = a1;
   sub_123C48();
@@ -1149,7 +1145,7 @@ int GetInput_1171AB(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
   int v6; // [esp+0h] [ebp-Ch]
-  int v7 = 0; // [esp+4h] [ebp-8h]
+  int16_t v7 = 0; // [esp+4h] [ebp-8h]
 
   if ( SHIWORD(dword_1B3E10) <= 0 )
   {
@@ -1304,8 +1300,8 @@ int sub_1174CB()
   int16_t j; // [esp+10h] [ebp-2Ch]
   int16_t i; // [esp+10h] [ebp-2Ch]
   int16_t v9; // [esp+10h] [ebp-2Ch]
-  int v10; // [esp+14h] [ebp-28h]
-  int v11; // [esp+14h] [ebp-28h]
+  int16_t v10; // [esp+14h] [ebp-28h]
+  int16_t v11; // [esp+14h] [ebp-28h]
   int v12; // [esp+18h] [ebp-24h]
   int16_t v13; // [esp+1Ch] [ebp-20h]
   _BOOL2 v14; // [esp+28h] [ebp-14h]
@@ -1723,7 +1719,7 @@ LABEL_5:
 
 
 //----- (00118FD4) --------------------------------------------------------
-int16_t sub_118FD4( int result, int a2, int a3)
+int16_t sub_118FD4( int16_t result, int a2, int a3)
 {
   int16_t v3; // [esp+0h] [ebp-10h]
   int16_t v4; // [esp+4h] [ebp-Ch]
@@ -1929,7 +1925,7 @@ int sub_1193A0()
 
 
 //----- (00119400) --------------------------------------------------------
-int16_t RestoreFieldCount_119400( int a1)
+int16_t RestoreFieldCount_119400( int16_t a1)
 {
   numFields_1B3E0E = a1 + 1;
   HIWORD(dword_18448E) = -1;
@@ -1947,7 +1943,7 @@ int16_t sub_119441()
 
 
 //----- (0011946A) --------------------------------------------------------
-int16_t sub_11946A( int result)
+int16_t sub_11946A( int16_t result)
 {
   HIWORD(off_1844B2) = result;
   return result;
@@ -2099,16 +2095,16 @@ int sub_11A2C8()
 {
   int result; // eax
   int v1 = 0; // eax
-  int v2; // edx
+  int16_t v2; // edx
   int v3 = 0; // eax
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // eax
   int v6; // eax
   _BYTE v7[200]; // [esp+0h] [ebp-E0h] BYREF
   int v8; // [esp+C8h] [ebp-18h]
   int v9; // [esp+CCh] [ebp-14h]
   int v10; // [esp+D0h] [ebp-10h]
-  int i; // [esp+D4h] [ebp-Ch]
+  int16_t i; // [esp+D4h] [ebp-Ch]
   int v12; // [esp+D8h] [ebp-8h]
   int v13; // [esp+DCh] [ebp-4h]
 
@@ -2264,20 +2260,20 @@ int sub_11A7B9()
 
 //----- (0011A92E) --------------------------------------------------------
 int sub_11A92E(
-        int a1,
+        int16_t a1,
         int a2,
-        int a3,
-        int a4,
+        int16_t a3,
+        int16_t a4,
         int a5,
-        int a6, int a7, int a8,
-        _BYTE *a9, int a10)
+        int a6, int16_t a7, uint16_t a8,
+        _BYTE *a9, uint16_t a10)
 {
   int v10; // eax
   char v12[80]; // [esp+0h] [ebp-68h] BYREF
-  int v13; // [esp+50h] [ebp-18h]
-  int v14; // [esp+54h] [ebp-14h]
-  int v15; // [esp+58h] [ebp-10h]
-  int v16; // [esp+5Ch] [ebp-Ch]
+  int16_t v13; // [esp+50h] [ebp-18h]
+  int16_t v14; // [esp+54h] [ebp-14h]
+  int16_t v15; // [esp+58h] [ebp-10h]
+  int16_t v16; // [esp+5Ch] [ebp-Ch]
   int v17; // [esp+60h] [ebp-8h]
 
   if ( g_orion150 )   /* 1.50: every call goes through sub_1E02FE */
@@ -2506,8 +2502,8 @@ int16_t sub_11B05A(char *a1, int a2)
   int16_t v7; // [esp+4h] [ebp-28h]
   int16_t v8; // [esp+8h] [ebp-24h]
   int16_t v9; // [esp+Ch] [ebp-20h]
-  int v10; // [esp+18h] [ebp-14h]
-  int v11; // [esp+18h] [ebp-14h]
+  int16_t v10; // [esp+18h] [ebp-14h]
+  int16_t v11; // [esp+18h] [ebp-14h]
 
   v9 = (int16_t)a1;
   if ( !(_WORD)dword_1844E6 )
@@ -2794,7 +2790,7 @@ int16_t ClearFields_11C2F0()
 
 
 //----- (0011C358) --------------------------------------------------------
-char sub_11C358( int a1, int a2, int a3)
+char sub_11C358( int a1, int a2, uint8_t a3)
 {
   int16_t v4; // [esp+0h] [ebp-Ch]
 
@@ -2814,7 +2810,7 @@ char sub_11C358( int a1, int a2, int a3)
 
 
 //----- (0011C3C5) --------------------------------------------------------
-int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
+int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, uint16_t a6)
 {
   char *v6; // eax
   int16_t v8; // [esp+10h] [ebp-Ch]
@@ -2857,12 +2853,12 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, int a6)
 
 
 //----- (0011C4C1) --------------------------------------------------------
-int RunListMenu_11C4C1( int a1, int a2, int a3,
+int RunListMenu_11C4C1( int16_t a1, int a2, int a3,
         int a4,
         _BYTE *a5,
         int a6,
         int16_t *a7,
-        int a8, int a9,
+        int a8, int16_t a9,
         int64_t a10,
         int a11,
         int a12,
@@ -2998,9 +2994,9 @@ void sub_11C817()
 
 
 //----- (0011C83D) --------------------------------------------------------
-char *sub_11C83D( int a1, int a2, int a3,
-        int a4, int a5,
-        int a6, int a7, int a8,
+char *sub_11C83D( int16_t a1, int16_t a2, int16_t a3,
+        int a4, uint16_t a5,
+        int a6, int16_t a7, int16_t a8,
         int64_t a9,
         int a10,
         int a11,
@@ -3167,7 +3163,7 @@ int sub_11CACE(int16_t *a1)
 int sub_11CEF5(int a1, int a2, int a3, int a4)
 {
   int v4 = 0; // eax
-  int v5; // eax
+  int16_t v5; // eax
   int v6 = 0; // eax
   int16_t v7; // dx
   int16_t v8; // ax
@@ -3210,7 +3206,7 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
   int16_t v45; // [esp+38h] [ebp-30h]
   int16_t v46; // [esp+38h] [ebp-30h]
   int v47; // [esp+54h] [ebp-14h] BYREF
-  int v48; // [esp+58h] [ebp-10h]
+  int16_t v48; // [esp+58h] [ebp-10h]
   int v49; // [esp+5Ch] [ebp-Ch]
   // PORT: v originale je var_8 na nekterych cestach neinicializovany
   // (viz `return` bez prirazeni nize) - tam cetl smeti ze zasobniku.
@@ -3957,7 +3953,7 @@ int sub_11E718()
   int16_t v6; // ax
   int16_t v7; // ax
   int v8; // ebx
-  int v9; // ecx
+  int16_t v9; // ecx
   int16_t v10; // ax
   int16_t v12; // [esp+Ch] [ebp-30h]
   int16_t k; // [esp+Ch] [ebp-30h]
@@ -3965,7 +3961,7 @@ int sub_11E718()
   int16_t i; // [esp+10h] [ebp-2Ch]
   int16_t v16; // [esp+10h] [ebp-2Ch]
   int v17; // [esp+14h] [ebp-28h]
-  int v18; // [esp+14h] [ebp-28h]
+  int16_t v18; // [esp+14h] [ebp-28h]
   int v19; // [esp+18h] [ebp-24h]
   int16_t v20; // [esp+1Ch] [ebp-20h]
   _BOOL2 v21; // [esp+28h] [ebp-14h]

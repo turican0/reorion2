@@ -13,7 +13,7 @@ void PlayIntro_24ED3(int16_t *a1)
   int16_t v5; // cx
   void *v6; // eax
   int v7; // ebx
-  int v8; // edx
+  int16_t v8; // edx
   int v9; // eax
   int v10; // eax
   int v11; // eax
@@ -203,7 +203,7 @@ void sub_2518F(int a1, int a2, int16_t *a3)
 int sub_251EF(int16_t *a1)
 {
   int v1; // ebx
-  int v2; // edx
+  int16_t v2; // edx
   int16_t v3; // cx
   int v4; // eax
   int v5; // eax

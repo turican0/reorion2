@@ -161,12 +161,12 @@ char sub_14C740(int a1)
   char *v24; // esi
   void *v25; // esi
   int v26; // esi
-  int v27; // ecx
+  uint16_t v27; // ecx
   _BYTE v28[768]; // [esp+0h] [ebp-330h] BYREF
   int v29; // [esp+300h] [ebp-30h]
   _BYTE *v30; // [esp+304h] [ebp-2Ch]
   unsigned int v31; // [esp+308h] [ebp-28h]
-  int v32; // [esp+30Ch] [ebp-24h]
+  uint16_t v32; // [esp+30Ch] [ebp-24h]
   uint8_t v33; // [esp+310h] [ebp-20h]
   uint8_t v34; // [esp+314h] [ebp-1Ch]
 
@@ -1244,9 +1244,9 @@ int sub_14D7A5(int a1, int *a2, uint8_t **a3, _BYTE *a4)
   int v15; // eax
   char v16; // bl
   _BYTE v18[32]; // [esp+0h] [ebp-40h] BYREF
-  int v19; // [esp+20h] [ebp-20h]
+  uint8_t v19; // [esp+20h] [ebp-20h]
   bool v20; // [esp+24h] [ebp-1Ch]
-  int v21; // [esp+28h] [ebp-18h]
+  uint8_t v21; // [esp+28h] [ebp-18h]
 
   v6 = *a3;
   v7 = **a3 != 94;
@@ -1793,7 +1793,7 @@ int sub_14E02A(int a1, int a2, int a3)
 
 
 //----- (0014E069) --------------------------------------------------------
-int sub_14E069(int a1, int a2, int a3, int a4, int a5, int a6)
+int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
 {
   int v6; // ebx
   int v7; // edx
@@ -1804,9 +1804,9 @@ int sub_14E069(int a1, int a2, int a3, int a4, int a5, int a6)
   _WORD *v13; // [esp+24h] [ebp-20h]
   int v14; // [esp+28h] [ebp-1Ch]
   int v15; // [esp+2Ch] [ebp-18h]
-  int v16; // [esp+30h] [ebp-14h]
+  uint16_t v16; // [esp+30h] [ebp-14h]
   int v17; // [esp+34h] [ebp-10h]
-  int v18; // [esp+38h] [ebp-Ch]
+  int16_t v18; // [esp+38h] [ebp-Ch]
   int v20; // [esp+40h] [ebp-4h]
 
   v12 = (_WORD *)a1;
@@ -1853,7 +1853,7 @@ char sub_14E1F2(int a1, int a2, int a3)
   int64_t v3; // rax
   uint16_t *v5; // [esp+4h] [ebp-10h]
   int v6; // [esp+Ch] [ebp-8h]
-  int v7; // [esp+10h] [ebp-4h]
+  uint16_t v7; // [esp+10h] [ebp-4h]
 
   v7 = 40;
   v6 = -1;
@@ -2155,7 +2155,7 @@ int sub_14EA0E(int a1)
 
 
 //----- (0014EA6E) --------------------------------------------------------
-int sub_14EA6E(int a1, unsigned int a2, int a3, unsigned int a4)
+int sub_14EA6E(int a1, int16_t a2, int a3, unsigned int a4)
 {
   int result = 0; // eax
 
@@ -2178,7 +2178,7 @@ int sub_14EAB2()
 
 
 //----- (0014EAF4) --------------------------------------------------------
-int sub_14EAF4(int a1, int a2, int a3)
+int sub_14EAF4(int16_t a1, int a2, int a3)
 {
   int v3; // ebx
   int v4; // edx
@@ -2197,7 +2197,7 @@ int sub_14EAF4(int a1, int a2, int a3)
   int v19; // [esp+28h] [ebp-14h] BYREF
   int j; // [esp+2Ch] [ebp-10h]
   int v21; // [esp+30h] [ebp-Ch]
-  int v22; // [esp+34h] [ebp-8h]
+  int16_t v22; // [esp+34h] [ebp-8h]
   char v23; // [esp+38h] [ebp-4h]
 
   v22 = a1;
@@ -2739,7 +2739,7 @@ int sub_14F887(int a1)
 
 
 //----- (0014F93A) --------------------------------------------------------
-uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, uint16_t a7)
 {
   int v7; // edx
   uint8_t *result; // eax
@@ -2838,7 +2838,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, in
 
 
 //----- (0014FB47) --------------------------------------------------------
-int sub_14FB47(int a1, int a2, int a3, int a4)
+int sub_14FB47(uint8_t a1, int a2, int a3, int a4)
 {
   int result; // eax
   int v5; // [esp+0h] [ebp-2Ch]
@@ -2847,7 +2847,7 @@ int sub_14FB47(int a1, int a2, int a3, int a4)
   int v8; // [esp+14h] [ebp-18h] BYREF
   int v9; // [esp+18h] [ebp-14h]
   _DWORD v10[2]; // [esp+1Ch] [ebp-10h] BYREF
-  int v11; // [esp+24h] [ebp-8h]
+  uint8_t v11; // [esp+24h] [ebp-8h]
   int v12; // [esp+28h] [ebp-4h] BYREF
 
   v11 = a1;
@@ -2977,7 +2977,7 @@ int sub_14FDC5(_DWORD *a1, _DWORD *a2, _WORD *a3)
   _BYTE v5[4]; // [esp+0h] [ebp-48h] BYREF
   int v6; // [esp+4h] [ebp-44h]
   int v7; // [esp+10h] [ebp-38h]
-  int v8; // [esp+1Ch] [ebp-2Ch]
+  uint8_t v8; // [esp+1Ch] [ebp-2Ch]
   int16_t v9; // [esp+22h] [ebp-26h]
   _DWORD *v10; // [esp+34h] [ebp-14h]
   _WORD *v11; // [esp+38h] [ebp-10h]
@@ -3021,7 +3021,7 @@ int sub_14FEE6(int a1)
 {
   int result; // eax
   _DWORD v2[3]; // [esp+0h] [ebp-50h] BYREF
-  int v3; // [esp+Ch] [ebp-44h]
+  int16_t v3; // [esp+Ch] [ebp-44h]
   int v4; // [esp+18h] [ebp-38h]
   _DWORD v5[7]; // [esp+1Ch] [ebp-34h] BYREF
   int v6; // [esp+38h] [ebp-18h]
@@ -4002,7 +4002,7 @@ int sub_152840(int result, int a2)
 //----- (00152850) --------------------------------------------------------
 int sub_152850(int a1, int a2, int a3, int a4)
 {
-  int v5 = 0; // [esp+4h] [ebp-1Ch]
+  int16_t v5 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v6[6]; // [esp+8h] [ebp-18h] BYREF
 
   v6[4] = a4;
@@ -4017,7 +4017,7 @@ int sub_152894(int a1)
 {
   int v1; // ebx
   int v2; // edx
-  int v4 = 0; // [esp+Ch] [ebp-28h]
+  int16_t v4 = 0; // [esp+Ch] [ebp-28h]
   int v5; // [esp+10h] [ebp-24h] BYREF
   int v6; // [esp+14h] [ebp-20h] BYREF
   int v7; // [esp+18h] [ebp-1Ch] BYREF
@@ -4174,7 +4174,7 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
 int sub_152BCC(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
-  int v6 = 0; // [esp+4h] [ebp-1Ch]
+  int16_t v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   LOWORD(v6) = *(_WORD *)(a1 + 4);
@@ -4195,7 +4195,7 @@ int sub_152BCC(int a1, int a2, int a3, int a4)
 int sub_152C3C(int a1, int a2, int a3, int a4)
 {
   int v4; // eax
-  int v6 = 0; // [esp+4h] [ebp-1Ch]
+  int16_t v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   LOWORD(v6) = *(_WORD *)(a1 + 4);
@@ -4318,7 +4318,7 @@ int sub_152F00(int *a1, int a2, int a3, int a4)
   int v13; // [esp+10h] [ebp-52h]
   int v14; // [esp+28h] [ebp-3Ah]
   int v15; // [esp+3Eh] [ebp-24h]
-  int v16 = 0; // [esp+42h] [ebp-20h]
+  int16_t v16 = 0; // [esp+42h] [ebp-20h]
   int v17; // [esp+46h] [ebp-1Ch] BYREF
   int v18; // [esp+4Ah] [ebp-18h]
 
@@ -4442,7 +4442,7 @@ int sub_153118(int a1)
   int v1; // edx
   int v2; // ebx
   int v3; // esi
-  int v5 = 0; // [esp+Ch] [ebp-24h]
+  int16_t v5 = 0; // [esp+Ch] [ebp-24h]
   int v6; // [esp+10h] [ebp-20h] BYREF
   _DWORD v7[7]; // [esp+14h] [ebp-1Ch] BYREF
 
@@ -4469,7 +4469,7 @@ bool sub_1531B8(int *a1, int a2, int a3, int a4)
 {
   int v5; // [esp+10h] [ebp-30h]
   int16_t v6; // [esp+14h] [ebp-2Ch]
-  int v7 = 0; // [esp+1Ch] [ebp-24h]
+  int16_t v7 = 0; // [esp+1Ch] [ebp-24h]
   int v8; // [esp+20h] [ebp-20h] BYREF
   int v9; // [esp+24h] [ebp-1Ch] BYREF
   int v10; // [esp+28h] [ebp-18h]
@@ -4495,7 +4495,7 @@ bool sub_15325C(int *a1, int a2, int a3, int a4)
 {
   int v5; // [esp+10h] [ebp-30h]
   int16_t v6; // [esp+14h] [ebp-2Ch]
-  int v7 = 0; // [esp+1Ch] [ebp-24h]
+  int16_t v7 = 0; // [esp+1Ch] [ebp-24h]
   int v8; // [esp+20h] [ebp-20h] BYREF
   int v9; // [esp+24h] [ebp-1Ch] BYREF
   int v10; // [esp+28h] [ebp-18h]
@@ -4624,7 +4624,7 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
   uint8_t v12[14]; // [esp+0h] [ebp-5Ch] BYREF
   int v13; // [esp+Eh] [ebp-4Eh]
   int v14; // [esp+12h] [ebp-4Ah]
-  int v15; // [esp+16h] [ebp-46h]
+  int16_t v15; // [esp+16h] [ebp-46h]
   int v16; // [esp+22h] [ebp-3Ah]
   int v17; // [esp+2Ah] [ebp-32h]
   int v18; // [esp+3Ch] [ebp-20h]
@@ -4850,7 +4850,7 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
 
 
 //----- (0015396C) --------------------------------------------------------
-int sub_15396C(int *a1, int a2, unsigned int a3, int a4, unsigned int a5)
+int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
 {
   unsigned int v7; // esi
   int result; // eax
@@ -4968,7 +4968,7 @@ int sub_15396C(int *a1, int a2, unsigned int a3, int a4, unsigned int a5)
 
 
 //----- (00153BD8) --------------------------------------------------------
-int *sub_153BD8(unsigned int a1, int a2, unsigned int a3, int a4, unsigned int a5)
+int *sub_153BD8(unsigned int a1, int a2, uint8_t a3, int a4, unsigned int a5)
 {
   int v6; // eax
   int v7; // ebp
@@ -5128,7 +5128,7 @@ int sub_1540EC(unsigned int a1, int a2)
 int sub_154124(int a1, _DWORD *a2, _DWORD *a3, _DWORD *a4)
 {
   _DWORD v5[3]; // [esp+0h] [ebp-48h] BYREF
-  int v6; // [esp+Ch] [ebp-3Ch]
+  uint16_t v6; // [esp+Ch] [ebp-3Ch]
   int v7; // [esp+18h] [ebp-30h]
   _DWORD v8[7]; // [esp+1Ch] [ebp-2Ch] BYREF
   int v9; // [esp+38h] [ebp-10h]

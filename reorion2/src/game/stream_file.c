@@ -41,8 +41,8 @@ void *MemCopyKb_138CE0(void *result, void *a2, int a3)
 //----- (00138CEE) --------------------------------------------------------
 int sub_138CEE(int a1, int a2, int a3, int a4)
 {
-  unsigned int v4; // eax
-  unsigned int v5; // ebx
+  int16_t v4; // eax
+  int16_t v5; // ebx
   int16_t *v6; // edi
   int16_t *v7; // esi
   _WORD *v8; // edi
@@ -1054,7 +1054,7 @@ int sub_13BA86()
 
 //----- (0013BAFB) --------------------------------------------------------
 int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10,
-        int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19)
+        int a11, int a12, int a13, int a14, int a15, int16_t a16, int16_t a17, int16_t a18, int16_t a19)
 {
   int64_t v19; // rax
   int16_t v23; // [esp+10h] [ebp-40h]
@@ -1149,7 +1149,7 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int v19; // [esp+1Ch] [ebp-30h]
   int v20; // [esp+20h] [ebp-2Ch]
   int v21; // [esp+24h] [ebp-28h]
-  int v22 = 0; // [esp+28h] [ebp-24h]
+  char v22 = 0; // [esp+28h] [ebp-24h]
   unsigned int v23; // [esp+34h] [ebp-18h]
   int j; // [esp+38h] [ebp-14h]
   int i; // [esp+38h] [ebp-14h]
@@ -1241,7 +1241,7 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
 //----- (0013C22C) --------------------------------------------------------
 int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
         int a10, int a11, int a12, int a13, int a14,
-        int a15, int a16, int a17, int a18, int a19, int a20, int a21)
+        int a15, int16_t a16, int16_t a17, int a18, int a19, int a20, int a21)
 {
   int16_t v23; // [esp+20h] [ebp-54h]
   int v24 = 0; // [esp+24h] [ebp-50h]
@@ -1269,7 +1269,7 @@ int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   int16_t v46; // [esp+5Ch] [ebp-18h]
   int16_t v47; // [esp+60h] [ebp-14h]
   int16_t v48; // [esp+64h] [ebp-10h]
-  int v49; // [esp+70h] [ebp-4h]
+  int16_t v49; // [esp+70h] [ebp-4h]
 
   v49 = 2 * ((int16_t)(360 - GetAngleDegrees_1384B9(a3 - a1, a4 - a2) + 11) % 360) / 45;
   if ( (int16_t)v49 <= 15 )
@@ -1949,7 +1949,7 @@ LABEL_36:
 
 
 //----- (0013DE7E) --------------------------------------------------------
-int sub_13DE7E(int result, int a2, int a3)
+int sub_13DE7E(int result, int a2, uint16_t a3)
 {
   unsigned int v3; // [esp+Ch] [ebp-10h]
   signed int v4; // [esp+14h] [ebp-8h]
@@ -1980,7 +1980,7 @@ int sub_13DE7E(int result, int a2, int a3)
 
 
 //----- (0013DFBF) --------------------------------------------------------
-int sub_13DFBF( int a1, int a2, unsigned int a3, unsigned int a4)
+int sub_13DFBF( int16_t a1, int a2, unsigned int a3, unsigned int a4)
 {
   int v6; // [esp+Ch] [ebp-14h]
   int v7; // [esp+10h] [ebp-10h]

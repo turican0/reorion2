@@ -25,7 +25,7 @@ void sub_4D141()
 
 //----- (0004D18E) --------------------------------------------------------
 /* weapons of one kind for the given space, at most 99 in a slot; returns the next free slot */
-static int AddGuardianWeapons(type_combat_unit *unit, int slot, int weapon, int mods, int space, int maxCount)
+static int AddGuardianWeapons(type_combat_unit *unit, int slot, int16_t weapon, int16_t mods, int space, int maxCount)
 {
   int count = space / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, 1, 0, mods);
   int inSlot;
@@ -112,7 +112,7 @@ void sub_4D18E()
 
 
 //----- (0004D78E) --------------------------------------------------------
-int sub_4D78E( int a1)
+int sub_4D78E( int16_t a1)
 {
   int16_t i; // di
   type_player *v2; // ebx
@@ -338,7 +338,7 @@ void sub_4DAB2()
 
 //----- (0004DD6B) --------------------------------------------------------
 /* a treaty improves the relation, the more probably the worse the relation is */
-static void TreatyImprovesRelation(int player, int other, int maxChange, int event)
+static void TreatyImprovesRelation(int player, int other, int maxChange, int16_t event)
 {
   int chance = 100 - players_197F98[player].playerRelations[other];
 
@@ -511,7 +511,7 @@ static int16_t ScaleRelationChange(int16_t change, int relation, int personality
 }
 
 /* the player did something the judge likes or dislikes; -10000 = only remember the event */
-void AddRelationEvent_4E3B5(int points, int playerId, int judgeId, int event, int place, int item)
+void AddRelationEvent_4E3B5(int16_t points, int16_t playerId, int16_t judgeId, int16_t event, int place, int16_t item)
 {
   int16_t change = points;
   int16_t rawChange;
@@ -521,7 +521,6 @@ void AddRelationEvent_4E3B5(int points, int playerId, int judgeId, int event, in
   type_player *q;
   int policy;
 
-  event = (int16_t)event;
   if ( player >= 8 || judge >= 8 || player > numPlayers_199998 || judge > numPlayers_199998 || player == judge || !change )
     return;
   p = &players_197F98[player];
@@ -631,7 +630,7 @@ static int HaveTreaty(const type_player *p, int other)
 }
 
 /* the enemy attacked the player: war */
-static void AnswerAttack(int player, int enemy, int message)
+static void AnswerAttack(int player, int enemy, uint8_t message)
 {
   type_player *p = &players_197F98[player];
 
@@ -723,7 +722,7 @@ void sub_4EB06(void)
 
 //----- (0004F0DC) --------------------------------------------------------
 /* the player is angry about an event (1 - 9): a warning, the end of the treaties or a war */
-void sub_4F0DC(int playerId, int otherId)
+void sub_4F0DC(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -792,7 +791,7 @@ void sub_4F0DC(int playerId, int otherId)
 
 //----- (0004F59B) --------------------------------------------------------
 /* the last warning: the player wants the planet he could take, otherwise a war with a weaker one */
-void sub_4F59B(int playerId, int otherId, int event)
+void sub_4F59B(int16_t playerId, int16_t otherId, uint8_t event)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -814,13 +813,13 @@ void sub_4F59B(int playerId, int otherId, int event)
 
 //----- (0004F694) --------------------------------------------------------
 /* after ten turns of a war: the player offers something, asks for something or wants just peace */
-void sub_4F694(int playerId, int otherId)
+void sub_4F694(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
   type_player *p = &players_197F98[player];
   int turns = p->warTurns[other] - 9;
-  int sum;
+  int16_t sum;
   int16_t score;   /* how much the player loses the war */
   int16_t chance;
   int message = 83;
@@ -855,7 +854,7 @@ void sub_4F694(int playerId, int otherId)
 
 
 //----- (0004F93B) --------------------------------------------------------
-int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+int sub_4F93B( int16_t a1, int a2, int a3, int16_t a4, int a5, int a6, int a7)
 {
   int16_t v8; // si
   int v9; // ebx
@@ -868,21 +867,20 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   int v17; // ebx
   type_player *v18; // eax
   int v19; // ebx
-  int v20; // edx
+  int16_t v20; // edx
   int16_t v21; // ax
   int v22[25]; // [esp+0h] [ebp-3CEh] BYREF
   hr_int128_t v23; // [esp+64h] [ebp-36Ah]
   char v24[212]; // [esp+350h] [ebp-7Eh] BYREF
   unsigned int v25; // [esp+424h] [ebp+56h]
   unsigned int v26; // [esp+428h] [ebp+5Ah]
-  int v27; // [esp+42Ch] [ebp+5Eh] BYREF
-  int v28 = 0; // [esp+430h] [ebp+62h]
-  int v29; // [esp+434h] [ebp+66h]
+  int16_t v27; // [esp+42Ch] [ebp+5Eh] BYREF
+  int16_t v28 = 0; // [esp+430h] [ebp+62h]
+  int16_t v29; // [esp+434h] [ebp+66h]
   int16_t v30; // [esp+438h] [ebp+6Ah]
-  unsigned int v31 = 0; // [esp+43Ch] [ebp+6Eh]
+  int16_t v31 = 0; // [esp+43Ch] [ebp+6Eh]
   int v32; // [esp+440h] [ebp+72h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v32 = a2;
   v8 = a3;
   v29 = a4;
@@ -1015,7 +1013,7 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
 //----- (0004FD30) --------------------------------------------------------
 /* an ally at war asks for help against a player the other one knows */
-void sub_4FD30(int playerId, int otherId)
+void sub_4FD30(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1039,7 +1037,7 @@ void sub_4FD30(int playerId, int otherId)
 
 //----- (0004FE25) --------------------------------------------------------
 /* the player is pleased by an event (12 - 16) */
-void sub_4FE25(int playerId, int otherId)
+void sub_4FE25(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1118,13 +1116,11 @@ int sub_5008B( int a1)
 
 
 //----- (000500CF) --------------------------------------------------------
-unsigned int sub_500CF( int a1, int a2)
+unsigned int sub_500CF( int16_t a1, int16_t a2)
 {
   unsigned int v4; // eax
   unsigned int i; // edx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = 100
      * (*(_DWORD *)(4 * a2 + (uint8_t *)&players_197F98[a1] + 1516) + 1)
      / (players_197F98[a2].unknown1516[a1] + 1);
@@ -1140,10 +1136,8 @@ unsigned int sub_500CF( int a1, int a2)
 
 
 //----- (00050164) --------------------------------------------------------
-unsigned int sub_50164( int a1, int a2)
+unsigned int sub_50164( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   return 100
        * *(int16_t *)((uint8_t *)&players_197F98[a1] + 1512)
        / (unsigned int)(*(int16_t *)((uint8_t *)&players_197F98[a2] + 1512) + 1)
@@ -1152,10 +1146,9 @@ unsigned int sub_50164( int a1, int a2)
 
 
 //----- (0005019E) --------------------------------------------------------
-unsigned int sub_5019E(int a1, int a2)
+unsigned int sub_5019E(int16_t a1, int16_t a2)
 {
   /* wave 184: 501AD imul ebx, [rec+0B4h], 64h; jmp 50196 (div ecx; inc eax) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (unsigned int)(100 * (int32_t)players_197F98[(int16_t)a1].totalMaintenance)
        / (unsigned int)((int32_t)players_197F98[(int16_t)a2].totalMaintenance + 1)
        + 1;
@@ -1163,11 +1156,11 @@ unsigned int sub_5019E(int a1, int a2)
 
 
 //----- (000501CA) --------------------------------------------------------
-void sub_501CA( int a1, int a2)
+void sub_501CA( int16_t a1, int16_t a2)
 {
   int v4; // ebx
   int16_t v5; // ax
-  int v6; // ecx
+  int16_t v6; // ecx
   unsigned int v7; // eax
   int v8; // eax
   int v9; // eax
@@ -1198,7 +1191,7 @@ void sub_501CA( int a1, int a2)
   int v34; // [esp+42h] [ebp-38h]
   int v35; // [esp+46h] [ebp-34h]
   int v36; // [esp+4Ah] [ebp-30h]
-  int v37; // [esp+4Eh] [ebp-2Ch]
+  int16_t v37; // [esp+4Eh] [ebp-2Ch]
   type_player *v38; // [esp+52h] [ebp-28h]
   int v39; // [esp+56h] [ebp-24h]
   type_player *v40; // [esp+5Ah] [ebp-20h]
@@ -1206,12 +1199,10 @@ void sub_501CA( int a1, int a2)
   int v42; // [esp+62h] [ebp-18h]
   int v43; // [esp+66h] [ebp-14h]
   int v44; // [esp+6Ah] [ebp-10h]
-  int v45; // [esp+6Eh] [ebp-Ch]
-  int v46; // [esp+72h] [ebp-8h]
+  int16_t v45; // [esp+6Eh] [ebp-Ch]
+  int16_t v46; // [esp+72h] [ebp-8h]
   int16_t v47; // [esp+76h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( (int8_t)players_197F98[a1].foreignPolicies[a2] >= 4 || (v5 = sub_2736E(a1, a2), v4 = 0, !v5) )   /* wave 184: 501F6 call / test ax, ax */
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x4FE0B je epilog funkce */
   v6 = 0;
@@ -1406,7 +1397,7 @@ LABEL_73:
 
 
 //----- (00050827) --------------------------------------------------------
-void sub_50827( int a1, int a2, int a3, int a4)
+void sub_50827( int16_t a1, int16_t a2, int8_t a3, uint8_t a4)
 {
   type_player *v6; // eax
   int v7; // eax
@@ -1416,8 +1407,6 @@ void sub_50827( int a1, int a2, int a3, int a4)
   type_player *v11; // ebx
   int v12; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v6 = &players_197F98[a1];
   if ( v6->personality != 4
     || (v7 = a2 + ((int)(intptr_t)v6), *(_BYTE *)(v7 + 1831))
@@ -1711,7 +1700,7 @@ int GetPlayerRelation_50FDF( int a1, int a2)
 
 
 //----- (00051078) --------------------------------------------------------
-void DeclareWar_51078( int a1, int a2)
+void DeclareWar_51078( int16_t a1, int16_t a2)
 {
   type_player *v4; // eax
   int v5; // eax
@@ -1739,8 +1728,6 @@ void DeclareWar_51078( int a1, int a2)
   int v27; // [esp+1Ch] [ebp-8h]
   char v28; // [esp+20h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = &players_197F98[a1];
   if ( v4->objective == 100 )
   {
@@ -1834,7 +1821,7 @@ void DeclareWar_51078( int a1, int a2)
 
 
 //----- (0005138E) --------------------------------------------------------
-static void LoseReputation(type_player *judge, int player, int victim, int policy)
+static void LoseReputation(type_player *judge, int player, uint8_t victim, uint8_t policy)
 {
   judge->unknown2030[player] -= judge->personality == 4 ? 20 : 10;
   judge->unknown2038[player] = victim;
@@ -1842,7 +1829,7 @@ static void LoseReputation(type_player *judge, int player, int victim, int polic
 }
 
 /* the player breaks the treaty with the other player */
-void BreakTreaty_5138E(int playerId, int otherId)
+void BreakTreaty_5138E(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1909,7 +1896,7 @@ static void LowerRelation(int8_t *relation, int change)
 }
 
 /* the player ends a trade or research treaty, the relations get worse */
-static void CancelTreaty(int player, int other, uint8_t *treaty, uint8_t *otherTreaty, int kind)
+static void CancelTreaty(int player, int other, uint8_t *treaty, uint8_t *otherTreaty, uint8_t kind)
 {
   type_player *p = &players_197F98[player];
   type_player *q = &players_197F98[other];
@@ -1942,7 +1929,7 @@ static void CancelTreaty(int player, int other, uint8_t *treaty, uint8_t *otherT
       p->unknown1751[i] -= 5;
 }
 
-void CancelResearchTreaty_5175B(int playerId, int otherId)
+void CancelResearchTreaty_5175B(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1953,7 +1940,7 @@ void CancelResearchTreaty_5175B(int playerId, int otherId)
 
 
 //----- (000519AC) --------------------------------------------------------
-void CancelTradeTreaty_519AC(int playerId, int otherId)
+void CancelTradeTreaty_519AC(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1965,7 +1952,7 @@ void CancelTradeTreaty_519AC(int playerId, int otherId)
 
 //----- (00051C02) --------------------------------------------------------
 /* the player stops paying the tribute */
-void CancelTribute_51C02(int playerId, int otherId)
+void CancelTribute_51C02(int16_t playerId, int16_t otherId)
 {
   int player = (int16_t)playerId;
   int other = (int16_t)otherId;
@@ -1996,13 +1983,11 @@ void CancelTribute_51C02(int playerId, int otherId)
 
 
 //----- (00051DCE) --------------------------------------------------------
-int sub_51DCE( int a1, int a2)
+int sub_51DCE( int16_t a1, int16_t a2)
 {
   int v2; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v2 = 100
      * (*(_DWORD *)((uint8_t *)&players_197F98[a1] + 4 * a2 + 1516) + 1)
      / (*(_DWORD *)((uint8_t *)&players_197F98[a2] + 4 * a1 + 1516) + 1);
@@ -2019,13 +2004,12 @@ int sub_51DCE( int a1, int a2)
 
 
 //----- (00051E3B) --------------------------------------------------------
-int sub_51E3B( int a1, int a2)
+int sub_51E3B( int16_t a1, int16_t a2)
 {
   int result; // eax
   int v5; // ebx
   int v6; // ebx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( !(uint16_t)sub_DCAEE(a1) )
     return 300;
   v5 = (int16_t)sub_DCAEE(a2);
@@ -2040,12 +2024,11 @@ int sub_51E3B( int a1, int a2)
 
 
 //----- (00051E98) --------------------------------------------------------
-int sub_51E98( int a1, int a2)
+int sub_51E98( int16_t a1, int a2)
 {
   type_player *v2; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &players_197F98[a1];
   if ( !(uint16_t)v2->totalPop )
     return 300;
@@ -2066,7 +2049,7 @@ int sub_51E98( int a1, int a2)
 
 
 //----- (00051F0F) --------------------------------------------------------
-int sub_51F0F(int a1, int a2)
+int sub_51F0F(int16_t a1, int a2)
 {
   int v3; // ebx
   int v4; // ecx
@@ -2109,14 +2092,12 @@ int sub_51F0F(int a1, int a2)
 
 
 //----- (00051FE5) --------------------------------------------------------
-int sub_51FE5( int a1, int a2)
+int sub_51FE5( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   int v3; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = (uint8_t *)&players_197F98[a1] + 2 * a2;
   if ( !*(_WORD *)(v3 + 1775) )
@@ -2133,7 +2114,7 @@ int sub_51FE5( int a1, int a2)
 
 
 //----- (00052049) --------------------------------------------------------
-int sub_52049( int a1, int a2, int a3)
+int sub_52049( int16_t a1, int16_t a2, int16_t a3)
 {
   type_player *v5; // edx
   int v6; // eax
@@ -2146,8 +2127,6 @@ int sub_52049( int a1, int a2, int a3)
   type_player *v13; // [esp+4h] [ebp-8h]
   type_player *v14; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v12 = a1;
   v13 = players_197F98;
   v5 = &players_197F98[a1];
@@ -2174,7 +2153,7 @@ int sub_52049( int a1, int a2, int a3)
 
 
 //----- (00052150) --------------------------------------------------------
-void SignResearchTreaty_52150( int a1, int a2)
+void SignResearchTreaty_52150( int16_t a1, int16_t a2)
 {
   type_player *v4; // eax
   int16_t v5; // cx
@@ -2184,8 +2163,6 @@ void SignResearchTreaty_52150( int a1, int a2)
   type_player *v9; // edi
   int16_t v10; // [esp+8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = &players_197F98[a1];
   if ( v4->personality == 4 && v4->betrayed[a2] == 1 )
     v5 = 6;
@@ -2207,7 +2184,7 @@ void SignResearchTreaty_52150( int a1, int a2)
 
 
 //----- (0005223F) --------------------------------------------------------
-void SignTradeTreaty_5223F( int a1, int a2)
+void SignTradeTreaty_5223F( int16_t a1, int16_t a2)
 {
   type_player *v4; // eax
   int16_t v5; // cx
@@ -2217,8 +2194,6 @@ void SignTradeTreaty_5223F( int a1, int a2)
   type_player *v9; // edi
   int16_t v10; // [esp+8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = &players_197F98[a1];
   if ( v4->personality == 4 && v4->betrayed[a2] == 1 )
     v5 = 6;
@@ -2240,7 +2215,7 @@ void SignTradeTreaty_5223F( int a1, int a2)
 
 
 //----- (0005232E) --------------------------------------------------------
-int sub_5232E( int a1, int a2, int a3)
+int sub_5232E( int16_t a1, int16_t a2, int a3)
 {
   type_player *v4; // esi
   type_player *v5; // edi
@@ -2256,8 +2231,6 @@ int sub_5232E( int a1, int a2, int a3)
   type_player *v15; // [esp+4h] [ebp-10h]
   type_player *v16; // [esp+8h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v14 = a1;
   v4 = players_197F98;
   v5 = &players_197F98[a1];
@@ -2302,12 +2275,10 @@ int sub_5232E( int a1, int a2, int a3)
 
 
 //----- (000524C3) --------------------------------------------------------
-int LowerRelations_524C3( int a1, int a2)
+int LowerRelations_524C3( int16_t a1, int16_t a2)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = 3753 * a1 + (uint8_t*)players_197F98;
   players_197F98[a1].unknown1695[a2] -= 10;
   players_197F98[a1].unknown1679[a2] -= 10;
@@ -2318,7 +2289,7 @@ int LowerRelations_524C3( int a1, int a2)
 
 
 //----- (000524FB) --------------------------------------------------------
-void MakePeace_524FB( int a1, int a2)
+void MakePeace_524FB( int a1, int16_t a2)
 {
   int v3; // ecx
   int v4; // eax
@@ -2328,7 +2299,6 @@ void MakePeace_524FB( int a1, int a2)
   type_player *v8; // edi
   type_player *v9; // edx
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a1;
   v4 = a2 + (uint8_t *)&players_197F98[a1];
   v5 = &players_197F98[a2];
@@ -2382,13 +2352,11 @@ void sub_52602()
 
 
 //----- (0005265E) --------------------------------------------------------
-int CanProposeTreaty_5265E( int a1, int a2, unsigned int a3)
+int CanProposeTreaty_5265E( int16_t a1, int16_t a2, unsigned int a3)
 {
   char *v3; // eax
   _BOOL1 v4; // zf
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = (char *)(a2 + 3753 * a1 + (uint8_t*)players_197F98);
   if ( v3[1575] == a3 )
     return 0;
@@ -2429,7 +2397,7 @@ int CanProposeTreaty_5265E( int a1, int a2, unsigned int a3)
 
 //----- (0005272D) --------------------------------------------------------
 int sub_5272D(
-        int a1, int a2, unsigned int a3,
+        int16_t a1, int a2, unsigned int a3,
         _WORD *a4,
         _WORD *a5,
         _WORD *a6,
@@ -2453,10 +2421,10 @@ int sub_5272D(
   int v24; // eax
   int v25; // edx
   type_player *v26; // eax
-  int v27; // ecx
-  int v28; // ebx
+  uint16_t v27; // ecx
+  uint16_t v28; // ebx
   int v29; // eax
-  int v30; // ebx
+  uint16_t v30; // ebx
   int16_t v31; // ax
   int16_t v32; // ax
   int16_t v33; // ax
@@ -2467,7 +2435,6 @@ int sub_5272D(
   int16_t v39; // [esp+38h] [ebp-8h]
   int v40; // [esp+3Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_40 (word ptr): read as a word */
   v36 = a1;   /* wave 181: v36 saved by the prologue (push eax) */
   v40 = 0;
   v39 = 4;
@@ -2787,7 +2754,7 @@ LABEL_22:
 
 
 //----- (00053146) --------------------------------------------------------
-int sub_53146( int a1, int a2, int a3, int a4)
+int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
 {
   int v6; // edx
   int v7; // eax
@@ -2806,8 +2773,6 @@ int sub_53146( int a1, int a2, int a3, int a4)
   char *v21; // [esp+Ch] [ebp-Ch]
   int v22; // [esp+10h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v6 = 3753 * a1 + (uint8_t*)players_197F98;
   v7 = v6 + a2;
@@ -2892,18 +2857,16 @@ int sub_53146( int a1, int a2, int a3, int a4)
 
 
 //----- (000533F4) --------------------------------------------------------
-int sub_533F4( int a1, int a2, _WORD *a3)
+int sub_533F4( int16_t a1, int16_t a2, _WORD *a3)
 {
   int v5; // ecx
-  unsigned int v6; // edx
+  int16_t v6; // edx
   type_player *v7; // ebx
   int result; // eax
   signed int v10; // [esp+4h] [ebp-8h]
-  int v11; // [esp+8h] [ebp-4h]
-  unsigned int v12; // [esp+8h] [ebp-4h]
+  int16_t v11; // [esp+8h] [ebp-4h]
+  int16_t v12; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v5 = a2;
   v11 = sub_51DCE(a2, a1);
   v12 = Random_1247A0(0xC8u) - v11;
@@ -2924,18 +2887,16 @@ int sub_533F4( int a1, int a2, _WORD *a3)
 
 
 //----- (000534C9) --------------------------------------------------------
-void sub_534C9( int a1, int a2, _WORD *a3)
+void sub_534C9( int16_t a1, int16_t a2, _WORD *a3)
 {
   int v4; // ecx
   int v5; // esi
-  unsigned int v6; // edx
+  int16_t v6; // edx
   int v7; // eax
   signed int v9; // [esp+4h] [ebp-8h]
-  int v10; // [esp+8h] [ebp-4h]
-  unsigned int v11; // [esp+8h] [ebp-4h]
+  int16_t v10; // [esp+8h] [ebp-4h]
+  int16_t v11; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = a1;
   v10 = sub_51DCE(a2, a1);
   v11 = Random_1247A0(0xC8u) - v10;
@@ -2956,18 +2917,16 @@ void sub_534C9( int a1, int a2, _WORD *a3)
 
 
 //----- (0005356C) --------------------------------------------------------
-void sub_5356C( int a1, int a2, _WORD *a3)
+void sub_5356C( int16_t a1, int16_t a2, _WORD *a3)
 {
   int v4; // ecx
   int v5; // esi
-  unsigned int v6; // edx
+  int16_t v6; // edx
   int v7; // eax
   signed int v9; // [esp+4h] [ebp-8h]
-  int v10; // [esp+8h] [ebp-4h]
-  unsigned int v11; // [esp+8h] [ebp-4h]
+  int16_t v10; // [esp+8h] [ebp-4h]
+  int16_t v11; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = a1;
   v10 = sub_51DCE(a2, a1);
   v11 = Random_1247A0(0xC8u) - v10;
@@ -2988,18 +2947,16 @@ void sub_5356C( int a1, int a2, _WORD *a3)
 
 
 //----- (0005360F) --------------------------------------------------------
-int sub_5360F( int a1, int a2, _WORD *a3)
+int sub_5360F( int16_t a1, int16_t a2, _WORD *a3)
 {
   int v6; // ebx
-  int v7; // edx
-  unsigned int v8; // edx
+  int16_t v7; // edx
+  int16_t v8; // edx
   int v9; // eax
   int result; // eax
   signed int v11; // [esp+0h] [ebp-8h]
-  unsigned int v12; // [esp+4h] [ebp-4h]
+  int16_t v12; // [esp+4h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v6 = a2;
   v7 = sub_51DCE(a2, a1);
   v12 = Random_1247A0(0xC8u) - v7;
@@ -3019,12 +2976,10 @@ int sub_5360F( int a1, int a2, _WORD *a3)
 
 
 //----- (000536BC) --------------------------------------------------------
-int sub_536BC( int a1, int a2, _WORD *a3)
+int sub_536BC( int16_t a1, int16_t a2, _WORD *a3)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = (uint8_t *)&players_197F98[a2];
   if ( players_197F98[a2].personality == 4
     && !players_197F98[a1].betrayed[a2]
@@ -3041,7 +2996,7 @@ int sub_536BC( int a1, int a2, _WORD *a3)
 
 
 //----- (00053723) --------------------------------------------------------
-void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
+void sub_53723( int16_t a1, int16_t a2, int a3, int a4, _WORD *a5)
 {
   int v7; // ebx
   int v8; // ebx
@@ -3060,8 +3015,6 @@ void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
   type_player *v22; // [esp+Ch] [ebp-14h]
   int v23; // [esp+14h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v20 = players_197F98;
   players_197F98[a2].unknown1767[a1] = a3;
   v7 = 0;
@@ -3138,21 +3091,21 @@ void sub_53723( int a1, int a2, int a3, int a4, _WORD *a5)
 
 
 //----- (000539D9) --------------------------------------------------------
-void sub_539D9( int a1, int a2, int a3, int a4, _WORD *a5, _WORD *a6)
+void sub_539D9( int16_t a1, int16_t a2, int a3, int a4, _WORD *a5, _WORD *a6)
 {
   int v6; // edi
   int v7; // ebx
   int v8; // ebx
-  int v9; // edx
-  unsigned int v10; // ebx
-  int v11; // ebx
+  int16_t v9; // edx
+  int16_t v10; // ebx
+  int16_t v11; // ebx
   int16_t v12; // ax
   int v13; // eax
   int16_t v14; // bx
-  int v15; // ebx
+  int16_t v15; // ebx
   int16_t v16; // ax
   int v17; // eax
-  int v18 = 0; // eax
+  int16_t v18 = 0; // eax
   int v19; // eax
   int16_t v20; // ax
   int v21; // eax
@@ -3169,8 +3122,6 @@ void sub_539D9( int a1, int a2, int a3, int a4, _WORD *a5, _WORD *a6)
   int v32; // [esp+14h] [ebp-24h]
   int v33; // [esp+18h] [ebp-20h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v6 = a2;
   v33 = a1;
   v7 = (int16_t)sub_51DCE(a1, a2);
@@ -3329,12 +3280,10 @@ LABEL_46:
 
 
 //----- (00053E96) --------------------------------------------------------
-int16_t sub_53E96( int a1, int a2)
+int16_t sub_53E96( int16_t a1, int16_t a2)
 {
   type_player *v3; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = &players_197F98[a1];
   if ( v3->personality == 4 && v3->betrayed[a2] == 1 )
     return 6;
@@ -3384,15 +3333,15 @@ void sub_53EDB()
   _WORD v35[32]; // [esp+0h] [ebp-6Ch] BYREF
   int v36; // [esp+40h] [ebp-2Ch]
   int v37; // [esp+44h] [ebp-28h]
-  int v38; // [esp+48h] [ebp-24h]
+  int16_t v38; // [esp+48h] [ebp-24h]
   int v39; // [esp+4Ch] [ebp-20h]
   int v40; // [esp+50h] [ebp-1Ch]
   int v41; // [esp+54h] [ebp-18h]
-  int v42; // [esp+58h] [ebp-14h]
+  int16_t v42; // [esp+58h] [ebp-14h]
   int v43; // [esp+5Ch] [ebp-10h]
   int v44; // [esp+60h] [ebp-Ch]
-  int v45 = 0; // [esp+64h] [ebp-8h]
-  int v46; // [esp+68h] [ebp-4h]
+  int16_t v45 = 0; // [esp+64h] [ebp-8h]
+  int16_t v46; // [esp+68h] [ebp-4h]
 
   for ( i = 0; ; ++i )
   {
@@ -3596,13 +3545,13 @@ LABEL_67:
 
 
 //----- (000544A1) --------------------------------------------------------
-int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
+int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, int a5)
 {
   int v_ret = 0; // ebx - wave 184: the answer (54B2B xor ebx, ebx)
   int v7; // eax
   int v8; // eax
   int v9; // ebx
-  int v10; // ebx
+  int16_t v10; // ebx
   int v11; // eax
   type_player *v12; // eax
   int v13; // ecx
@@ -3610,27 +3559,27 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
   signed int v15; // edx
   int v16; // eax
   int v17; // eax
-  int v18; // eax
+  int16_t v18; // eax
   signed int v19; // edx
   int v20; // ecx
-  int v21; // eax
-  int v22; // ebx
+  int16_t v21; // eax
+  uint16_t v22; // ebx
   int v23; // eax
   int v24; // eax
   int v25; // eax
-  int v26; // eax
+  int16_t v26; // eax
   int16_t i; // dx
   type_player *v28; // eax
   int16_t v29; // ax
   int16_t v30; // dx
-  int v31; // eax
+  int16_t v31; // eax
   type_player *v32; // eax
   int16_t v33; // ax
-  int v34; // eax
-  int v35; // ebx
-  int v36; // ebx
+  int16_t v34; // eax
+  int16_t v35; // ebx
+  int16_t v36; // ebx
   int v37; // edx
-  int v38; // edx
+  int16_t v38; // edx
   int v39; // eax
   int v40; // eax
   int v41; // edx
@@ -3643,18 +3592,16 @@ int sub_544A1( int a1, int a2, int16_t *a3, int16_t *a4, int a5)
   int v48; // [esp+10h] [ebp-40h]
   int v49; // [esp+14h] [ebp-3Ch]
   int16_t v52; // [esp+20h] [ebp-30h]
-  int v53; // [esp+24h] [ebp-2Ch]
+  int16_t v53; // [esp+24h] [ebp-2Ch]
   int16_t v54; // [esp+28h] [ebp-28h]
   int16_t v55; // [esp+2Ch] [ebp-24h]
-  int v56; // [esp+30h] [ebp-20h]
+  int16_t v56; // [esp+30h] [ebp-20h]
   int16_t v57; // [esp+34h] [ebp-1Ch]
   unsigned int v58; // [esp+3Ch] [ebp-14h]
   int16_t v59; // [esp+40h] [ebp-10h]
   int16_t v60; // [esp+44h] [ebp-Ch]
   int16_t v61; // [esp+48h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v7 = (uint8_t *)&players_197F98[a1] + a2;
   if ( *(char *)(v7 + 1559) > 49 )
   {
@@ -3898,7 +3845,7 @@ LABEL_106:
 
 
 //----- (00054CC0) --------------------------------------------------------
-int sub_54CC0( int a1, int a2)
+int sub_54CC0( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   type_player *v3; // edi
@@ -3910,8 +3857,6 @@ int sub_54CC0( int a1, int a2)
   int result; // eax
   int16_t v10; // dx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = players_197F98;
   v4 = (uint8_t *)&players_197F98[a1];
@@ -3935,14 +3880,12 @@ int sub_54CC0( int a1, int a2)
 
 
 //----- (00054D4D) --------------------------------------------------------
-int sub_54D4D( int a1, int a2)
+int sub_54D4D( int16_t a1, int16_t a2)
 {
   int v3; // ecx
   type_player *v4; // edx
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a1;
   v4 = players_197F98;
   players_197F98[a1].unknown2191[a2] = 0;

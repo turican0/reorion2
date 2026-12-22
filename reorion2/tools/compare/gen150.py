@@ -218,6 +218,10 @@ for m in re.finditer(r'(?m)^(?!//)(?!extern\b)[A-Za-z_][\w \*]*?\b(\w+)\s*\(([^;
     ps = [x for x in split_args(m.group(2)) if x.strip() and x.strip() != 'void']
     if m.group(2).strip() and '...' not in m.group(2):
         nparams[m.group(1)] = len(ps)
+# the extern declarations are the compiled ones: they win over the reference block under #if 0
+for m in re.finditer(r'(?m)^extern\b[\w \*]*?\b(\w+)\s*\(([^;()]*(?:\([^()]*\)[^;()]*)*)\)\s*;', common):
+    if m.group(2).strip() and '...' not in m.group(2):
+        nparams[m.group(1)] = len([x for x in split_args(m.group(2)) if x.strip() and x.strip() != 'void'])
 
 manual = set()
 mp = os.path.join(OUT, 'orion150_manual.c')

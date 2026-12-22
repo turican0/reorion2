@@ -49,7 +49,7 @@ void sub_A75B0()
 
 
 //----- (000A75C3) --------------------------------------------------------
-char sub_A75C3( int a1, int a2, int a3)
+char sub_A75C3( int16_t a1, int16_t a2, int a3)
 {
   int16_t v3; // ax
   int16_t v4; // si
@@ -77,14 +77,14 @@ char sub_A75C3( int a1, int a2, int a3)
    (enter 8Ch; push eax/edx/ebx/ecx; sub ebp, 4Eh), retn 38h: a1..a4 = eax, edx, ebx, ecx and
    14 stack arguments s1..s14 (s3 = the effect type, s13 = flags, s14 unused). The per-type
    parameters live in the slots Hex-Rays called arg_2..arg_3A (they are locals of this frame). */
-void sub_A761C(int a1, int a2, int a3, int a4, int s1, int s2, int s3, int s4, int s5, int s6, int s7,
-               int s8, int s9, int s10, int s11, int s12, int s13, int s14)
+void sub_A761C(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t s1, int16_t s2, int16_t s3, int16_t s4, int16_t s5, int16_t s6, int16_t s7,
+               int16_t s8, int16_t s9, int16_t s10, int16_t s11, int16_t s12, int16_t s13, int s14)
 {
   /* [ebp+..] slots of the frame, named after the IDA offsets */
-  int p2, p6, pA, pE, p12, p16, p1A, p1E, p22, p26, p2A, p2E, p32, p36, p3A, ps2, psE;
+  int16_t p2, p6, pA, pE, p12, p16, p1A, p1E, p22, p26, p2A, p2E, p32, p36, p3A, ps2, psE;
   int v_si, v_di, v_ax;       // esi, edi, eax (the sound id)
-  int v2 = 0;                 // [ebp-2]
-  int vsA = 0;                // [ebp+0Ah]
+  int16_t v2 = 0;                 // [ebp-2]
+  int16_t vsA = 0;                // [ebp+0Ah]
   int v6, vA, vE, vs6;        // [ebp-6] [ebp-0Ah] [ebp-0Eh] [ebp+6]
   _DWORD *v12;                // [ebp-12h]
   uint8_t v3E[44];            // [ebp-3Eh] filled by sub_AB11C (memset 44 B; +20h, +24h read back)
@@ -324,9 +324,9 @@ int sub_A8197(int a1, int a2, int a3, int a4, int a16, int a17, int a18, int a19
   int v77; // eax
   type_combat_missile *v78; // eax
   int v79; // eax
-  int v80; // edx
+  int16_t v80; // edx
   int v81; // eax
-  int v82; // [esp-24h] [ebp-194h]
+  int16_t v82; // [esp-24h] [ebp-194h]
   int16_t v83; // [esp-18h] [ebp-188h]
   int16_t v84; // [esp-18h] [ebp-188h]
   int16_t v85; // [esp-14h] [ebp-184h]
@@ -883,16 +883,16 @@ LABEL_113:
 
 
 //----- (000A9033) --------------------------------------------------------
-char sub_A9033(int a1, int a2, int a3, int a4, int a5, int a6)
+char sub_A9033(int a1, int a2, int a3, int a4, int16_t a5, int16_t a6)
 {
   int v6; // edi
   int16_t *v7; // eax
   int v8; // esi
   int v10; // [esp+14h] [ebp-14h]
   int v11; // [esp+18h] [ebp-10h]
-  int v12; // [esp+1Ch] [ebp-Ch]
+  int16_t v12; // [esp+1Ch] [ebp-Ch]
   int16_t v13; // [esp+20h] [ebp-8h]
-  int v14; // [esp+24h] [ebp-4h]
+  int16_t v14; // [esp+24h] [ebp-4h]
 
   v6 = GetRandomSeed_12484C();
   v13 = 0;
@@ -925,12 +925,10 @@ void sub_A916F()
 
 
 //----- (000A9179) --------------------------------------------------------
-int sub_A9179(int result, int a2, int a3, int a4, int a5, int a6)
+int sub_A9179(int result, int16_t a2, int16_t a3, int16_t a4, int a5, char a6)
 {
   int16_t v6; // si
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   v6 = result;
   if ( numLineEffects_18248E < 35 && (a3 > 0 || a4 > 0 || a5 > 0) )
   {
@@ -997,7 +995,7 @@ _BOOL1 NoLineEffects_A929A()
 
 
 //----- (000A92A6) --------------------------------------------------------
-void DrawLineEffect_A92A6( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void DrawLineEffect_A92A6( int16_t a1, int16_t a2, int16_t a3, int a4, int a5, int a6, int a7)
 {
   int16_t v7; // di
   int16_t v8; // si
@@ -1040,14 +1038,13 @@ void DrawLineEffect_A92A6( int a1, int a2, int a3, int a4, int a5, int a6, int a
 
 
 //----- (000A93AA) --------------------------------------------------------
-void sub_A93AA(int a1, int a2, int a3, int a4, int a5, int a6)
+void sub_A93AA(int a1, int a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   int v7; // ecx
-  int v8; // [esp+0h] [ebp-Ch] BYREF
-  int v9; // [esp+4h] [ebp-8h] BYREF
+  int16_t v8; // [esp+0h] [ebp-Ch] BYREF
+  int16_t v9; // [esp+4h] [ebp-8h] BYREF
   char v10; // [esp+8h] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v10 = a4;
   LOWORD(a4) = combatUnits_192864[a3].size;
   v7 = 8 * a4;
@@ -1065,7 +1062,7 @@ void sub_A93AA(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (000A9412) --------------------------------------------------------
-int sub_A9412( int a1, int a2, int a3, int a4)
+int sub_A9412( int16_t a1, int16_t a2, int a3, int16_t a4)
 {
   int16_t v4; // ax
 
@@ -1078,9 +1075,9 @@ int sub_A9412( int a1, int a2, int a3, int a4)
 
 
 //----- (000A943A) --------------------------------------------------------
-int sub_A943A(int a1, int a2, char a3, int a4)
+int sub_A943A(int16_t a1, int16_t a2, char a3, int16_t a4)
 {
-  int v4; // eax
+  int16_t v4; // eax
 
   /* wave 184: A945E jmp A9433 */
   if ( a3 )
@@ -1092,10 +1089,8 @@ int sub_A943A(int a1, int a2, char a3, int a4)
 
 
 //----- (000A947F) --------------------------------------------------------
-_BOOL1 sub_A947F( int a1, int a2)
+_BOOL1 sub_A947F( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   return ((int16_t)GetAngleBetweenCombatUnits_A956C(a2, a1) + 4) % 16 < 8;
 }
 
@@ -1127,14 +1122,11 @@ _BOOL1 sub_A94A1()
 
 
 //----- (000A94FC) --------------------------------------------------------
-int GetAngleToCombatUnit_A94FC( int a1, int a2, int a3)
+int GetAngleToCombatUnit_A94FC( int16_t a1, int16_t a2, int16_t a3)
 {
-  int v5; // [esp+0h] [ebp-8h] BYREF
-  int v6; // [esp+4h] [ebp-4h] BYREF
+  int16_t v5; // [esp+0h] [ebp-8h] BYREF
+  int16_t v6; // [esp+4h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   GetCombatUnitSize_49ED1(a3, &v6, &v5);
   return (int16_t)GetAngleDegrees_1384B9(
                     a1 - (int16_t)(20 * combatUnits_192864[a3].x + v6),
@@ -1145,16 +1137,14 @@ int GetAngleToCombatUnit_A94FC( int a1, int a2, int a3)
 
 
 //----- (000A956C) --------------------------------------------------------
-int GetAngleBetweenCombatUnits_A956C( int a1, int a2)
+int GetAngleBetweenCombatUnits_A956C( int16_t a1, int16_t a2)
 {
   int v2; // ecx
-  int v4; // [esp+0h] [ebp-10h] BYREF
-  int v5; // [esp+4h] [ebp-Ch] BYREF
-  int v6; // [esp+8h] [ebp-8h] BYREF
-  int v7; // [esp+Ch] [ebp-4h] BYREF
+  int16_t v4; // [esp+0h] [ebp-10h] BYREF
+  int16_t v5; // [esp+4h] [ebp-Ch] BYREF
+  int16_t v6; // [esp+8h] [ebp-8h] BYREF
+  int16_t v7; // [esp+Ch] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   GetCombatUnitSize_49ED1(a1, &v4, &v7);
   GetCombatUnitSize_49ED1(a2, &v5, &v6);
@@ -1219,7 +1209,7 @@ int sub_A9618(int16_t *a1)
 
 
 //----- (000A96C7) --------------------------------------------------------
-_BOOL1 sub_A96C7( int a1, int a2, int a3, int a4, int a5)
+_BOOL1 sub_A96C7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v5; // bx
   int16_t v6; // cx
@@ -1251,9 +1241,9 @@ void sub_A9722()
 {
   int16_t v0; // cx
   int16_t i; // si
-  int v2; // edi
+  int16_t v2; // edi
   _DWORD *v3; // eax
-  int v4; // ecx
+  int16_t v4; // ecx
   char v5; // dl
   int v6; // eax
   _BYTE v7[16]; // [esp+0h] [ebp-14h] BYREF
@@ -1294,7 +1284,7 @@ void sub_A97A2()
   int16_t i; // si
   int v2; // ebx
   int v3; // eax
-  int v4; // [esp+0h] [ebp-4h]
+  int16_t v4; // [esp+0h] [ebp-4h]
 
   v0 = 0;
   while ( 1 )
@@ -1320,15 +1310,13 @@ void sub_A97A2()
 
 
 //----- (000A97F7) --------------------------------------------------------
-int sub_A97F7( int a1, int a2, int a3, int a4)
+int sub_A97F7( int16_t a1, int16_t a2, int a3, int a4)
 {
   int v4; // ecx
   int v5; // edx
   int v6; // eax
   int v8; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 4 )
   {
     v4 = 5 * (a2 - 4);
@@ -1354,7 +1342,7 @@ int sub_A97F7( int a1, int a2, int a3, int a4)
 /* wave 184: from asm (Hex-Rays failed) - combat animation of ship a1 (eax) towards the screen
    point (a3, a4) (ebx, ecx); a2 (edx) goes to sub_A9AED. Runs until word_182483 is clear and
    NoLineEffects_A929A says done. */
-void sub_A9867(int a1, int a2, int a3, int a4)
+void sub_A9867(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v5;   // si - the ship
   int16_t v6;   // [var_18] its type byte
@@ -1364,7 +1352,7 @@ void sub_A9867(int a1, int a2, int a3, int a4)
   int16_t v10;  // [var_10]
   int16_t v11;  // [var_C]
   int16_t v12;  // [var_4]
-  int v13;
+  int16_t v13;
 
   v5 = a1;
   v6 = (uint8_t)combatUnits_192864[v5].name[0x25];
@@ -1399,7 +1387,7 @@ void sub_A9867(int a1, int a2, int a3, int a4)
 
 
 //----- (000A999F) --------------------------------------------------------
-void sub_A999F(int a1, int a2, int a3, int a4, int a5)
+void sub_A999F(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
 {
   int16_t v6; // dx
   int16_t v7; // cx
@@ -1410,10 +1398,8 @@ void sub_A999F(int a1, int a2, int a3, int a4, int a5)
   int16_t v12; // [esp+0h] [ebp-14h]
   int v13; // [esp+0h] [ebp-14h]
   int v14; // [esp+8h] [ebp-Ch] BYREF
-  int v15; // [esp+Ch] [ebp-8h]
+  int16_t v15; // [esp+Ch] [ebp-8h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v12 = a1;   /* wave 181: v12 saved by the prologue (push eax) */
   v15 = a4;
   v6 = combatUnits_192864[a3].size;
@@ -1447,22 +1433,20 @@ void sub_A999F(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (000A9AAD) --------------------------------------------------------
-int16_t GetShipSizeClass_A9AAD( int a1)
+int16_t GetShipSizeClass_A9AAD( int16_t a1)
 {
   /* wave 184: A65F0 is a table of 6 words (IDA showed its first dword as `offset sub_10000`) */
   static const int16_t kA65F0[6] = { 0, 1, 1, 2, 3, 3 };
   _WORD v2[6]; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(v2, kA65F0, sizeof(v2));
   return v2[a1];
 }
 
 
 //----- (000A9AC8) --------------------------------------------------------
-int16_t sub_A9AC8( int a1)
+int16_t sub_A9AC8( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 184: A9ADB jmp A9ABF - dword_A65FC = 5 words */
   static const int16_t kA65FC[5] = { 4, 5, 6, 7, 7 };
   _WORD v2[5]; // [ebp-0Ch]
@@ -1473,7 +1457,7 @@ int16_t sub_A9AC8( int a1)
 
 
 //----- (000A9AED) --------------------------------------------------------
-void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void sub_A9AED( int a1, int a2, int a3, int16_t a4, int a5, int16_t a6, int a7)
 {
   int v7 = 0; // eax
   int v8; // eax
@@ -1506,24 +1490,22 @@ void sub_A9AED( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   int16_t v39; // [esp+24h] [ebp-3Ch] BYREF
   int v40; // [esp+28h] [ebp-38h]
   int v41; // [esp+2Ch] [ebp-34h]
-  int v42; // [esp+30h] [ebp-30h]
+  int16_t v42; // [esp+30h] [ebp-30h]
   int16_t v43; // [esp+34h] [ebp-2Ch] BYREF
   int v44; // [esp+38h] [ebp-28h]
-  int v45; // [esp+3Ch] [ebp-24h]
-  int v46; // [esp+40h] [ebp-20h]
+  int16_t v45; // [esp+3Ch] [ebp-24h]
+  int16_t v46; // [esp+40h] [ebp-20h]
   int16_t v47; // [esp+44h] [ebp-1Ch] BYREF
   int16_t v48; // [esp+48h] [ebp-18h] BYREF
-  int v49; // [esp+4Ch] [ebp-14h] BYREF
-  int v50; // [esp+50h] [ebp-10h]
-  int v51; // [esp+54h] [ebp-Ch]
-  int v52; // [esp+58h] [ebp-8h]
-  int v53; // [esp+5Ch] [ebp-4h] BYREF
+  int16_t v49; // [esp+4Ch] [ebp-14h] BYREF
+  int16_t v50; // [esp+50h] [ebp-10h]
+  int16_t v51; // [esp+54h] [ebp-Ch]
+  int16_t v52; // [esp+58h] [ebp-8h]
+  int16_t v53; // [esp+5Ch] [ebp-4h] BYREF
 
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a1 = (int16_t)a1;   /* eax spilled to var_54 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* edx spilled to var_58 (word ptr): read as a word */
-  a4 = (int16_t)a4;   /* ecx spilled to var_60 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   LOWORD(v7) = sub_A9F9E(a6);
   v50 = v7;
@@ -1669,11 +1651,10 @@ LABEL_21:
 
 
 //----- (000A9F9E) --------------------------------------------------------
-int16_t sub_A9F9E( int a1)
+int16_t sub_A9F9E( int16_t a1)
 {
   _WORD v2[16]; // [esp+0h] [ebp-20h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   /* wave 184: A6606 is a table of 16 words (IDA showed its first dword as `offset sub_10000`) */
   static const int16_t kA6606[16] = { 0, 1, 2, 3, 4, 3, 2, 1, 0, 1, 2, 3, 4, 3, 2, 1 };
   qmemcpy(v2, kA6606, sizeof(v2));
@@ -1682,9 +1663,8 @@ int16_t sub_A9F9E( int a1)
 
 
 //----- (000A9FCB) --------------------------------------------------------
-int16_t sub_A9FCB(int a1)
+int16_t sub_A9FCB(int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 184: A9FEA jmp A9FBD - word_A6626 (16 words, 8 of them align bytes) */
   static const int16_t kA6626[16] = { 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3 };
   _WORD v2[16];
@@ -1769,7 +1749,7 @@ int sub_AA0E1(int result)
 
 
 //----- (000AA109) --------------------------------------------------------
-int sub_AA109( int a1, int a2)
+int sub_AA109( int16_t a1, int16_t a2)
 {
   return LbxCacheLoad_127C27(aBeamsLbx, (int16_t)(5 * a2 + 89 + a1), lbxCachePool_193174);
 }
@@ -1778,7 +1758,7 @@ int sub_AA109( int a1, int a2)
 //----- (000AA127) --------------------------------------------------------
 /* wave 184: written from asm AA127-AA280 (Hex-Rays failed). No caller in the original (dead code):
    a beam animation of ship a1 (eax), a2 = edx, a3 = ebx x, a4 = ecx y */
-void sub_AA127(int a1, int a2, int a3, int a4)
+void sub_AA127(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v_si = (int16_t)a1; // esi
   int16_t v10 = (int16_t)a2;  // [ebp-10h]
@@ -1826,12 +1806,12 @@ void sub_AA127(int a1, int a2, int a3, int a4)
 
 
 //----- (000AA281) --------------------------------------------------------
-char sub_AA281( int a1, int a2, int a3, int a4, int a5)
+char sub_AA281( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int8_t a5)
 {
   int16_t v6; // cx
   int16_t v7; // bx
   int v8; // kr00_4
-  int v9; // esi
+  int16_t v9; // esi
   int v10; // ecx
   int v11; // eax
   int v12; // eax
@@ -1839,13 +1819,9 @@ char sub_AA281( int a1, int a2, int a3, int a4, int a5)
   int16_t v14; // bx
   int16_t v15; // [esp+0h] [ebp-14h]
   _DWORD v16[2]; // [esp+4h] [ebp-10h] BYREF
-  int v17; // [esp+Ch] [ebp-8h]
-  int v18; // [esp+10h] [ebp-4h]
+  int16_t v17; // [esp+Ch] [ebp-8h]
+  int16_t v18; // [esp+10h] [ebp-4h]
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v18 = a3;
   v17 = a4;
   v6 = a3;
@@ -1883,7 +1859,7 @@ char sub_AA281( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (000AA38D) --------------------------------------------------------
-_DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
+_DWORD *sub_AA38D( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
 {
   int16_t v5; // di
   int16_t v6; // ax
@@ -1901,12 +1877,8 @@ _DWORD *sub_AA38D( int a1, int a2, int a3, int a4, int a5)
   int16_t v19; // [esp+0h] [ebp-10h]
   int16_t v21; // [esp+8h] [ebp-8h]
   int16_t v22; // [esp+Ch] [ebp-4h]
-  int v23; // [esp+20h] [ebp+10h]
+  int16_t v23; // [esp+20h] [ebp+10h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_10 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v19 = a2;
   v5 = sub_A9F9E(a4);
   v6 = sub_A9FCB(a4);   /* AA3A8 mov [var_4], eax */
@@ -1980,7 +1952,7 @@ LABEL_16:
 
 
 //----- (000AA55B) --------------------------------------------------------
-_BOOL1 sub_AA55B( int a1, int a2, int a3, int a4, int a5)
+_BOOL1 sub_AA55B( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v5; // bx
   int16_t v6; // cx
@@ -1989,7 +1961,6 @@ _BOOL1 sub_AA55B( int a1, int a2, int a3, int a4, int a5)
   int v9; // eax
   _BOOL1 result; // al
 
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   v5 = a1 - a3;
   v6 = a2 - a4;
   v7 = (uint8_t)byte_182485[GetShipSizeClass_A9AAD(a5)] / 2;
@@ -2763,7 +2734,7 @@ LABEL_30:
 
 //----- (000AB52E) --------------------------------------------------------
 int sub_AB52E(
-        int a1, int a2, int a3, int a4,
+        int16_t a1, int a2, int a3, int a4,
         int a5,
         int a6,
         int a7,
@@ -2796,7 +2767,6 @@ int sub_AB52E(
   int16_t v35; // [esp-8h] [ebp-14h]
   int16_t v36; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
   v36 = a1;   /* wave 181: v36 saved by the prologue (push eax) */
   v23 = a10;
   if ( a5 != a7 || a6 != a8 )
@@ -2878,14 +2848,12 @@ LABEL_12:
 
 
 //----- (000AB850) --------------------------------------------------------
-void sub_AB850( int a1, int a2)
+void sub_AB850( int16_t a1, int16_t a2)
 {
   int16_t v2; // si
   int v3; // eax
   int16_t v4; // [esp+0h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v2 = a1 + 1;
   v3 = (int16_t)(a1 - 1);
   v4 = v3;
@@ -2902,7 +2870,7 @@ void sub_AB850( int a1, int a2)
 /* wave 184: from asm (Hex-Rays failed) - moves the combat view from ship a1's point (a2, a3)
    towards the record a4 of ((int)(intptr_t)combatMissiles_192B14) (26 bytes, x +9, y +0Bh) until it is reached.
    The epilogue is locret_AEBED (retn 4): a5 is a stack argument the body does not read. */
-void sub_AB8BF(int a1, int a2, int a3, int a4, int a5)
+void sub_AB8BF(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
 {
   int16_t v6;   // si - the ship
   int16_t v7;   // [var_4] 20 * combatViewX_1998F0
@@ -2957,7 +2925,7 @@ void sub_AB8BF(int a1, int a2, int a3, int a4, int a5)
    its weapon slot a5 (stack arg_0) at the target record a4 (ecx) of ((int)(intptr_t)combatMissiles_192B14); a6 (arg_4)
    sets the hit chance 70 - ((a6 + 2) * 10 / 3 - 1). Every shot takes rng(100); a hit lowers
    the target's word +0Fh, at 0 RemoveMissile_3BC80 removes it. Then the explosion animation (retn 8). */
-void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
+void sub_ABA09(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   int16_t v7;   // si - the ship
   int16_t v8;   // [var_2C] 20 * combatViewX_1998F0
@@ -2973,8 +2941,6 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
   uint8_t *v18;
   uint8_t *v19;
 
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   v7 = a1;
   v8 = 20 * combatViewX_1998F0;
   v9 = 20 * combatViewY_1998F2;
@@ -3031,7 +2997,7 @@ void sub_ABA09(int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (000ABC5D) --------------------------------------------------------
 /* wave 184: written from asm ABC5D-ABFF2 (Hex-Rays failed) - beam animation for weapon 34
    (CMBTSFX.LBX 8) from ship a1 (eax) to ship a2 (edx), called from sub_AC136 */
-void sub_ABC5D(int a1, int a2)
+void sub_ABC5D(int16_t a1, int16_t a2)
 {
   int16_t v28 = (int16_t)a1;  // [ebp-28h] push eax
   int16_t v2C = (int16_t)a2;  // [ebp-2Ch] push edx
@@ -3194,7 +3160,7 @@ void sub_ABFF3( int a1, int a2)
 /* wave 184: written from asm AC136-AC471 (Hex-Rays failed) - weapon 34 (a damage roll on +0C0h):
    a1 = eax attacker, a2 = edx target, a3 = ebx count. The animation part (only when the combat is
    shown) draws random numbers too. */
-void sub_AC136(int a1, int a2, int a3)
+void sub_AC136(int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v24 = (int16_t)a1;  // [ebp-24h] push eax
   int16_t v_si = (int16_t)a2; // esi
@@ -3295,7 +3261,7 @@ void sub_AC136(int a1, int a2, int a3)
 /* wave 184: written from asm AC472-AC618 (Hex-Rays failed) - a missile hit animation (15 frames of
    CMBTSFX.LBX 0): a1 = eax ship, a2 = edx missile, a3 = ebx x, a4 = ecx y. Only the low words of
    the frame slots are used, so the sums are 16-bit. */
-void sub_AC472(int a1, int a2, int a3, int a4)
+void sub_AC472(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v30 = (int16_t)a1;  // [ebp-30h] push eax
   int16_t v28 = (int16_t)a3;  // [ebp-28h]
@@ -3486,7 +3452,7 @@ LABEL_31:
 //----- (000AC87A) --------------------------------------------------------
 /* wave 184: written from asm AC87A-ACB45 (Hex-Rays failed) - beam animation from ship a1 (eax)
    to ship a2 (edx): CMBTSFX.LBX 1, then 10 frames of sub_AC619 on the target */
-void sub_AC87A(int a1, int a2)
+void sub_AC87A(int16_t a1, int16_t a2)
 {
   int16_t v28 = (int16_t)a1;  // [ebp-28h] push eax
   int16_t v_di = (int16_t)a2; // edi
@@ -3826,11 +3792,11 @@ int sub_ACF83( int a1, int a2, int a3)
   int v39; // [esp+2Ch] [ebp-20h] BYREF
   int v40; // [esp+30h] [ebp-1Ch] BYREF
   int v41; // [esp+34h] [ebp-18h]
-  int v42; // [esp+38h] [ebp-14h]
+  int16_t v42; // [esp+38h] [ebp-14h]
   int v43; // [esp+3Ch] [ebp-10h] BYREF
   int v44; // [esp+40h] [ebp-Ch]
-  int v45; // [esp+44h] [ebp-8h]
-  int v46; // [esp+48h] [ebp-4h]
+  int16_t v45; // [esp+44h] [ebp-8h]
+  int16_t v46; // [esp+48h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v29 = a1;   /* wave 181: v29 saved by the prologue (push eax) */
@@ -4070,7 +4036,7 @@ void sub_AD3CA( int a1, int a2)
 
 
 //----- (000AD580) --------------------------------------------------------
-void sub_AD580(int a1, int a2, int a3)
+void sub_AD580(int16_t a1, int a2, int a3)
 {
   int v3; // eax
   int16_t *v4; // ecx
@@ -4094,7 +4060,6 @@ void sub_AD580(int a1, int a2, int a3)
   int v22; // [esp+4h] [ebp-Ch] BYREF
   int v23; // [esp+8h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v23 = a2;
   MarkBlock_1112EC(mainPool_192ED4, 80);
   v3 = GetPictureBufferSize_12DAA4(80, 80);
@@ -4208,7 +4173,7 @@ LABEL_22:
 /* wave 184: from asm (Hex-Rays failed) - 8 frames of CMBTSFX.LBX entry 15 over combat ship a1
    (eax) at the screen point of GetCombatUnitScreenPos_34543; a2 / a3 (edx / ebx) go to DrawBeamLine_130098. The end is the
    shared tail loc_ACF6A of sub_ACE08 (edx = 10 from AD96A). */
-void sub_AD7F5(int a1, int a2, int a3)
+void sub_AD7F5(int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4;  // [var_18]
   int16_t v5;  // [var_14]
@@ -4422,16 +4387,13 @@ int sub_ADD24()
 
 
 //----- (000ADD40) --------------------------------------------------------
-void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
+void sub_ADD40( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int8_t a5)
 {
   int16_t v6; // si
   _WORD v7[4]; // [esp+4h] [ebp-10h] BYREF
-  int v8; // [esp+Ch] [ebp-8h]
+  int16_t v8; // [esp+Ch] [ebp-8h]
   int16_t v9; // [esp+10h] [ebp-4h] BYREF
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   v8 = a2;
   v6 = a4;
   if ( a4 >= 100 )
@@ -4456,7 +4418,7 @@ void sub_ADD40( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (000ADE18) --------------------------------------------------------
-void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
+void sub_ADE18(int a1, int a2, int a3, int16_t a4, int a5)
 {
   int16_t v5; // di
   int v6; // ebx
@@ -4505,10 +4467,10 @@ void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
   int16_t v50; // si
   int16_t k; // bx
   int16_t m; // bx
-  int v53; // esi
+  int16_t v53; // esi
   int16_t v54; // bx
   int16_t v55; // ax
-  int v56; // eax
+  int16_t v56; // eax
   int16_t v57; // bx
   signed int v58; // edx
   int16_t n; // si
@@ -4535,10 +4497,10 @@ void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
   int16_t mm; // si
   int v81; // eax
   int16_t v82; // ax
-  int v83; // ecx
+  int16_t v83; // ecx
   type_combat_unit *v84; // eax
   _DWORD *v85; // eax
-  int v86; // [esp+0h] [ebp-304h]
+  int16_t v86; // [esp+0h] [ebp-304h]
   int v87; // [esp+4h] [ebp-300h]
   int v88; // [esp+8h] [ebp-2FCh]
   int v89; // [esp+Ch] [ebp-2F8h]
@@ -4550,27 +4512,26 @@ void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
   int v95; // [esp+2ACh] [ebp-58h]
   int v96; // [esp+2B0h] [ebp-54h]
   int v97; // [esp+2B4h] [ebp-50h]
-  int v98; // [esp+2B8h] [ebp-4Ch]
+  int16_t v98; // [esp+2B8h] [ebp-4Ch]
   int v99; // [esp+2BCh] [ebp-48h] BYREF
-  int v100; // [esp+2C0h] [ebp-44h]
+  int16_t v100; // [esp+2C0h] [ebp-44h]
   _DWORD v101[2]; // [esp+2C4h] [ebp-40h] BYREF
   unsigned int v102; // [esp+2CCh] [ebp-38h]
   int v103; // [esp+2D0h] [ebp-34h] BYREF
-  int v104; // [esp+2D4h] [ebp-30h] BYREF
-  int v105; // [esp+2D8h] [ebp-2Ch] BYREF
-  int v106; // [esp+2DCh] [ebp-28h] BYREF
-  int v107; // [esp+2E0h] [ebp-24h]
-  int v108; // [esp+2E4h] [ebp-20h]
+  int16_t v104; // [esp+2D4h] [ebp-30h] BYREF
+  int16_t v105; // [esp+2D8h] [ebp-2Ch] BYREF
+  int16_t v106; // [esp+2DCh] [ebp-28h] BYREF
+  int16_t v107; // [esp+2E0h] [ebp-24h]
+  int16_t v108; // [esp+2E4h] [ebp-20h]
   int v109; // [esp+2E8h] [ebp-1Ch]
-  int v110; // [esp+2ECh] [ebp-18h] BYREF
+  int16_t v110; // [esp+2ECh] [ebp-18h] BYREF
   int v111; // [esp+2F0h] [ebp-14h] BYREF
   int16_t yAE460 = 0;   /* AE460: the y of the DrawCombatUnit_30062 call (ebx) */
   int v112; // [esp+2F4h] [ebp-10h]
-  int v113; // [esp+2F8h] [ebp-Ch]
-  int v114; // [esp+2FCh] [ebp-8h]
+  int16_t v113; // [esp+2F8h] [ebp-Ch]
+  int16_t v114; // [esp+2FCh] [ebp-8h]
   char v115; // [esp+300h] [ebp-4h]
 
-  a4 = (int16_t)a4;   /* ecx spilled to var_304 (word ptr): read as a word */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v89 = a1;
   v88 = a2;
@@ -5096,7 +5057,7 @@ int sub_AEC0B( int a1, int di)   /* 1.50 AEC50: di of the caller (its a1) */
 
 
 //----- (000AEC7B) --------------------------------------------------------
-void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
+void sub_AEC7B( int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
 {
   int64_t *v6; // edx
   int v7; // eax
@@ -5109,10 +5070,10 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
   int v14; // edx
   int16_t v15; // ax
   int v16; // eax
-  int v17; // edx
+  int16_t v17; // edx
   uint8_t v18; // al
   int v19; // edx
-  int v20 = 0; // eax
+  int16_t v20 = 0; // eax
   int16_t v21; // ax
   int v22 = 0; // eax
   int v23; // eax
@@ -5140,7 +5101,7 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
   int v45; // edx
   int v46; // ebx
   int v47; // eax
-  int v48 = 0; // eax
+  int16_t v48 = 0; // eax
   int v49; // eax
   int v50; // eax
   int v51; // eax
@@ -5156,15 +5117,12 @@ void sub_AEC7B( int a1, int a2, int a3, int a4, int a5)
   hr_int128_t v61; // [esp+34h] [ebp-30h]
   int v62; // [esp+44h] [ebp-20h]
   int v63; // [esp+48h] [ebp-1Ch]
-  int v64; // [esp+4Ch] [ebp-18h]
-  int v65 = 0; // [esp+50h] [ebp-14h]
+  int16_t v64; // [esp+4Ch] [ebp-18h]
+  int16_t v65 = 0; // [esp+50h] [ebp-14h]
   int64_t v66; // [esp+54h] [ebp-10h] BYREF
   int64_t v67; // [esp+5Ch] [ebp-8h] BYREF
   _DWORD savedregs[3]; // [esp+64h] [ebp+0h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v63 = a2;
   HIDWORD(v61) = a4;
   LODWORD(v66) = 0;
@@ -5480,7 +5438,7 @@ LABEL_AEF81:
 
 
 //----- (000AF37E) --------------------------------------------------------
-void sub_AF37E( int a1, int a2, int a3, int a4)
+void sub_AF37E( int16_t a1, int a2, int a3, int a4)
 {
   int16_t v5; // cx
   int v7; // edx
@@ -5494,7 +5452,6 @@ void sub_AF37E( int a1, int a2, int a3, int a4)
   int16_t v16; // [esp+8h] [ebp-14h]
   int16_t v18; // [esp+14h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v15 = 8;
   v18 = combatMissiles_192B14[a1].unknown6;
   v5 = 0;
@@ -5603,7 +5560,7 @@ int sub_AF542()
 //----- (000AF5AE) --------------------------------------------------------
 int sub_AF5AE()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int64_t v1; // rax
 
   v0 = 0;
@@ -5656,13 +5613,12 @@ char sub_AF64E()
 
 
 //----- (000AF67A) --------------------------------------------------------
-int sub_AF67A(int a1, int a2)
+int sub_AF67A(int16_t a1, int a2)
 {
   int16_t v2; // bx
   int v3; // edx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = j___clock(a1, a2, a1);
   result = v2;
@@ -5672,13 +5628,11 @@ int sub_AF67A(int a1, int a2)
 
 
 //----- (000AF692) --------------------------------------------------------
-int sub_AF692( int a1, int a2, int a3)
+int sub_AF692( int16_t a1, int a2, int16_t a3)
 {
   int v4; // edx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v4 = 0;
   do
   {

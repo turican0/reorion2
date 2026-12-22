@@ -4,7 +4,7 @@
 /* score, hall of fame, game over (0x9D977 - 0xA0040) */
 
 //----- (0009D977) --------------------------------------------------------
-int ComputeScoreBreakdown_9D977( int a1)
+int ComputeScoreBreakdown_9D977( int16_t a1)
 {
   int16_t v3; // dx
   int16_t v4; // dx
@@ -20,10 +20,9 @@ int ComputeScoreBreakdown_9D977( int a1)
   int16_t v15; // ax
   int16_t *v16; // ebx
   int result; // eax
-  int v18; // [esp+0h] [ebp-8h] BYREF
-  int v19; // [esp+4h] [ebp-4h] BYREF
+  uint16_t v18; // [esp+0h] [ebp-8h] BYREF
+  uint16_t v19; // [esp+4h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   scoreScreenState_19C7C0->unknown118 = sub_9E84C(a1);
   sub_9E90B(a1, &v18, &v19);
   scoreScreenState_19C7C0->unknown168 = 5 * v19 + 3 * v18;
@@ -75,27 +74,24 @@ int ComputeScoreBreakdown_9D977( int a1)
 
 
 //----- (0009DB21) --------------------------------------------------------
-char sub_9DB21( int a1)
+char sub_9DB21( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[1];
 }
 
 
 //----- (0009DB39) --------------------------------------------------------
-char sub_9DB39( int a1)
+char sub_9DB39( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[0];
 }
 
 
 //----- (0009DB51) --------------------------------------------------------
-int sub_9DB51( int a1)
+int sub_9DB51( int16_t a1)
 {
   uint16_t v2; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   MarkBlock_1112EC((uint8_t*)dword_192EE8, 293);
   scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateFirstBlock_110CEE(dword_192EE8, 293);
   ComputeScoreBreakdown_9D977(a1);
@@ -160,31 +156,31 @@ int DrawScoreCouncilVote_9DC3F()
 //----- (0009DC76) --------------------------------------------------------
 void DrawTotalScore_9DC76()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t v1; // dx
-  int v2; // ecx
-  int v3; // eax
+  int16_t v2; // ecx
+  int16_t v3; // eax
   int v4; // edi
   int16_t v5; // si
   char *v6; // eax
-  int v7; // esi
-  int v8; // ecx
+  int16_t v7; // esi
+  int16_t v8; // ecx
   int16_t v9; // di
-  int v10; // ecx
+  int16_t v10; // ecx
   int16_t v11; // si
   char v12[80]; // [esp+0h] [ebp-56h] BYREF
   _BYTE v13[80]; // [esp+50h] [ebp-6h] BYREF
   char v14[12]; // [esp+A0h] [ebp+4Ah] BYREF
   _BYTE v15[8]; // [esp+ACh] [ebp+56h] BYREF
-  int v16; // [esp+B4h] [ebp+5Eh]
-  int v17; // [esp+B8h] [ebp+62h]
-  int v18; // [esp+BCh] [ebp+66h]
-  int v19; // [esp+C0h] [ebp+6Ah]
+  int16_t v16; // [esp+B4h] [ebp+5Eh]
+  int16_t v17; // [esp+B8h] [ebp+62h]
+  int16_t v18; // [esp+BCh] [ebp+66h]
+  uint16_t v19; // [esp+C0h] [ebp+6Ah]
   char *v20; // [esp+C4h] [ebp+6Eh] BYREF
   int v21; // [esp+C8h] [ebp+72h]
-  int v22; // [esp+CCh] [ebp+76h]
-  int v23; // [esp+D0h] [ebp+7Ah]
-  int i; // [esp+D4h] [ebp+7Eh]
+  int16_t v22; // [esp+CCh] [ebp+76h]
+  int16_t v23; // [esp+D0h] [ebp+7Ah]
+  int16_t i; // [esp+D4h] [ebp+7Eh]
 
   v0 = scoreScreenState_19C7C0->unknown178 + 6;
   v16 = v0;
@@ -268,15 +264,15 @@ void sub_9DEF7(int a1, int a2)
   int v15; // ebx
   _BYTE v16[40]; // [esp+0h] [ebp-64h] BYREF
   int v17; // [esp+28h] [ebp-3Ch]
-  int v18; // [esp+2Ch] [ebp-38h]
+  int16_t v18; // [esp+2Ch] [ebp-38h]
   int v19; // [esp+30h] [ebp-34h]
   int v20; // [esp+34h] [ebp-30h]
   int v21; // [esp+38h] [ebp-2Ch]
   int v22; // [esp+3Ch] [ebp-28h]
-  int v23; // [esp+40h] [ebp-24h]
+  int16_t v23; // [esp+40h] [ebp-24h]
   int v24; // [esp+44h] [ebp-20h]
-  int v25; // [esp+48h] [ebp-1Ch]
-  int v26 = 0; // [esp+4Ch] [ebp-18h]
+  int16_t v25; // [esp+48h] [ebp-1Ch]
+  int16_t v26 = 0; // [esp+4Ch] [ebp-18h]
   int v27; // [esp+50h] [ebp-14h]
   int v28; // [esp+54h] [ebp-10h]
   int v29; // [esp+58h] [ebp-Ch]
@@ -392,10 +388,10 @@ void DrawScorePlayersEliminated_9E17C()
 /* wave 184: from asm (Hex-Rays failed) - one GNN text line: eax = x, edx = text, ebx = callback
    run after it (0 = none); y is the word at +0B2h of the GNN block, which moves down by the
    line height + 2. ecx (a4) is not read. Returns eax: the callback's result or the block. */
-int DrawScoreLine_9E207(int a1, int a2, int (*a3)(void), int a4)
+int DrawScoreLine_9E207(int16_t a1, int a2, int (*a3)(void), int a4)
 {
   int16_t v5; // bx
-  int v6;     // [var_8]
+  int16_t v6;     // [var_8]
   int v7;     // eax
 
   SetFontStyle_120BB5(4, (uint8_t*)scoreScreenState_19C7C0 + 0x6E);
@@ -458,7 +454,7 @@ void DrawScoreBreakdown_9E27A()
 int DrawScoreCapturedOrion_9E3AD(void)
 {
   int r1;
-  int t2;
+  int16_t t2;
   int r3;
 
   r1 = GetHString_7A990(347);
@@ -469,23 +465,22 @@ int DrawScoreCapturedOrion_9E3AD(void)
 
 
 //----- (0009E3D1) --------------------------------------------------------
-int sub_9E3D1( int a1, int a2, int a3)
+int sub_9E3D1( int a1, int a2, int16_t a3)
 {
   int16_t v3; // si
   int v4; // eax
-  int v5; // ecx
-  int v6 = 0; // edi
+  int16_t v5; // ecx
+  int16_t v6 = 0; // edi
   _WORD *v7 = 0; // eax
-  int v8; // eax
+  int16_t v8; // eax
   int result; // eax
   int16_t v10; // [esp+0h] [ebp-34h]
   int16_t i; // [esp+8h] [ebp-2Ch]
-  int v12; // [esp+Ch] [ebp-28h]
+  int16_t v12; // [esp+Ch] [ebp-28h]
   int v13; // [esp+24h] [ebp-10h]
   int v14; // [esp+28h] [ebp-Ch]
   int16_t v15; // [esp+2Ch] [ebp-8h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v3 = scoreScreenState_19C7C0->unknown178;
   v4 = LoadColonyGraphic_BBA8E(13);
   RemapPicture_133C9C(v4, a2);
@@ -603,7 +598,7 @@ void DrawScorePopulation_9E601()
    jumps into the tail at 0x9DBD3 */
 int sub_9E64A(void)
 {
-  int t1;
+  int16_t t1;
   int r2;
 
   t1 = (scoreScreenState_19C7C0->unknown158);
@@ -618,7 +613,7 @@ int sub_9E64A(void)
 int DrawScoreTechnology_9E664(void)
 {
   int r1;
-  int t2;
+  int16_t t2;
   int r3;
 
   r1 = GetHString_7A990(349);
@@ -653,11 +648,10 @@ int DrawScoreTime_9E68B(void)
 
 
 //----- (0009E735) --------------------------------------------------------
-int sub_9E735( int a1)
+int sub_9E735( int16_t a1)
 {
   uint16_t v1; // bx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = *(_WORD *)((uint8_t *)&players_197F98[a1] + 514);
   scoreScreenState_19C7C0->unknown140 = v1;
   return 2 * v1 / ((uint8_t)galaxySize_199CB2 + 1);
@@ -760,12 +754,11 @@ int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
 
 
 //----- (0009E973) --------------------------------------------------------
-int sub_9E973( int a1)
+int sub_9E973( int16_t a1)
 {
-  int v2; // [esp+0h] [ebp-8h] BYREF
-  int v3; // [esp+4h] [ebp-4h] BYREF
+  int16_t v2; // [esp+0h] [ebp-8h] BYREF
+  int16_t v3; // [esp+4h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   sub_9E90B(a1, &v3, &v2);
   return 5 * v2 + 3 * v3;
 }
@@ -803,9 +796,9 @@ int sub_9E9DA( int a1)
 
 
 //----- (0009EA3B) --------------------------------------------------------
-int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
+int16_t FinalScoreScreen_9EA3B( int16_t a1, int16_t *a2)
 {
-  int v3; // ecx
+  int16_t v3; // ecx
   char v4; // al
   int16_t v5; // dx
   int v6; // ebx
@@ -814,7 +807,6 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   int16_t v9; // ax
   int v10; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   DeactivateHelpList_1196F7();
   v3 = 0;
   if ( !LoadHallOfFame_9F4AD() )   /* wave 182: 0x9EA4C test al, al */
@@ -868,7 +860,7 @@ int sub_9EB42()
   _DWORD *v3; // eax
   int v4; // ebx
   int16_t v5; // si
-  int v6; // ecx
+  int16_t v6; // ecx
   _DWORD *v7; // eax
   _DWORD *v8; // edx
   int result; // eax
@@ -902,9 +894,8 @@ int sub_9EB42()
 
 
 //----- (0009EC32) --------------------------------------------------------
-char sub_9EC32( int a1)
+char sub_9EC32( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return players_197F98[a1].unknown495[2];
 }
 
@@ -945,7 +936,7 @@ typedef struct {
 #undef SHIWORD
 #define HIWORD(x)  (*((unsigned short*)&(x) + sizeof(x) / 2 - 1))
 #define SHIWORD(x) (*((short*)&(x) + sizeof(x) / 2 - 1))
-int sub_9EC4A(int a1, int a2, int a3, int a4)
+int sub_9EC4A(int16_t a1, int16_t a2, int16_t a3, int a4)
 {
   char *v25; // eax
   int v26; // ecx
@@ -1037,7 +1028,7 @@ int sub_9EC4A(int a1, int a2, int a3, int a4)
 #pragma pop_macro("SHIWORD")
 
 //----- (0009ED88) --------------------------------------------------------
-int16_t CalcPlayerScore_9ED88( int a1)
+int16_t CalcPlayerScore_9ED88( int16_t a1)
 {
   MarkBlock_1112EC(mainPool_192ED4, 293);
   scoreScreenState_19C7C0 = (type_score_screen_state *)AllocateNextBlock_110D3C(mainPool_192ED4, 293);
@@ -1076,7 +1067,7 @@ void DrawHallOfFameScreen_9EE43()
   int16_t v0; // di
   int16_t i; // si
   int16_t v2; // si
-  int v3; // ebx
+  int16_t v3; // ebx
   type_score_screen_state *v4; // edx
   int v5; // eax
   char v6; // cl
@@ -1222,9 +1213,9 @@ LABEL_41:
 
 
 //----- (0009F286) --------------------------------------------------------
-void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
+void HallOfFameScreen_9F286( int16_t a1, int a2, int a3, int a4)
 {
-  int v4; // ebx
+  int16_t v4; // ebx
   char v5; // al
   int16_t v6; // ax
   int v7 = 0; // edx
@@ -1418,8 +1409,8 @@ int sub_9F505()
 //----- (0009F540) --------------------------------------------------------
 void ResetHallOfFame_9F540()
 {
-  int v0; // eax
-  int v1; // ecx
+  int16_t v0; // eax
+  int16_t v1; // ecx
   int16_t v2; // dx
   int16_t v3; // ax
   int v4; // ebx
@@ -1437,9 +1428,9 @@ void ResetHallOfFame_9F540()
   _WORD v16[14]; // [esp+0h] [ebp-40h]
   char v17[20]; // [esp+1Ch] [ebp-24h] BYREF
   int v18; // [esp+30h] [ebp-10h]
-  int v19; // [esp+34h] [ebp-Ch]
-  int v20; // [esp+38h] [ebp-8h]
-  int v21; // [esp+3Ch] [ebp-4h]
+  int16_t v19; // [esp+34h] [ebp-Ch]
+  int16_t v20; // [esp+38h] [ebp-8h]
+  int16_t v21; // [esp+3Ch] [ebp-4h]
 
   v18 = fopen(aHofM2, aWb_2);
   v19 = 10;
@@ -1514,11 +1505,11 @@ void ResetHallOfFame_9F540()
 
 
 //----- (0009F712) --------------------------------------------------------
-void GameOverScreen_9F712(int a1, int16_t *a2)
+void GameOverScreen_9F712(int16_t a1, int16_t *a2)
 {
   int v2; // ecx
   int v3; // ebx
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   int16_t v5; // si
   int16_t v6; // dx
   int64_t v7; // rax
@@ -1538,11 +1529,10 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
   int v21; // [esp+384h] [ebp+6Ah]
   int v22; // [esp+388h] [ebp+6Eh]
   int v23; // [esp+38Ch] [ebp+72h]
-  int v24; // [esp+390h] [ebp+76h]
-  int v25; // [esp+394h] [ebp+7Ah]
+  int16_t v24; // [esp+390h] [ebp+76h]
+  int16_t v25; // [esp+394h] [ebp+7Ah]
   char v26; // [esp+398h] [ebp+7Eh]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = -1;
   LOWORD(v4) = FinalScoreScreen_9EA3B(a1, a2);
@@ -1645,12 +1635,12 @@ void GameOverScreen_9F712(int a1, int16_t *a2)
 void DrawHallOfFameList_9F981()
 {
   type_score_screen_state *v0; // eax
-  int v1; // edx
+  int16_t v1; // edx
   int v2; // eax
   type_score_screen_state *v3; // ecx
   int16_t v4; // bx
   int16_t v5; // di
-  int v6; // esi
+  int16_t v6; // esi
   int16_t v7; // dx
   int16_t v8; // ax
   int16_t v9; // dx
@@ -1662,7 +1652,7 @@ void DrawHallOfFameList_9F981()
   int v15 = 0; // eax
   void *v16; // eax
   int v17; // [esp-4h] [ebp-8h]
-  int v18; // [esp+0h] [ebp-4h]
+  int16_t v18; // [esp+0h] [ebp-4h]
 
   ClearFields_11C2F0();
   v0 = scoreScreenState_19C7C0;
@@ -1738,7 +1728,7 @@ void DrawHallOfFameList_9F981()
 //----- (0009FBE9) --------------------------------------------------------
 int sub_9FBE9(int a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // eax
   int16_t v4; // bx
 
@@ -1786,7 +1776,7 @@ char sub_9FC27(int a1)
   _WORD v7[226]; // [esp+4h] [ebp-14Eh] BYREF
   int v8; // [esp+1C8h] [ebp+76h]
   int v9; // [esp+1CCh] [ebp+7Ah]
-  int v10; // [esp+1D0h] [ebp+7Eh]
+  int16_t v10; // [esp+1D0h] [ebp+7Eh]
 
   v10 = 0;
   v7[0] = word_19C5FC;

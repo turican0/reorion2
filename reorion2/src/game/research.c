@@ -4,11 +4,10 @@
 /* research (0x10CBDF - 0x10FA95) */
 
 //----- (0010CBDF) --------------------------------------------------------
-int sub_10CBDF( int a1, int16_t *a2)
+int sub_10CBDF( int16_t a1, int16_t *a2)
 {
   int v4; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   *a2 = 0;
   if ( a1 == word_1AD490 )
     return dword_1AD398;
@@ -123,7 +122,7 @@ int16_t sub_10CDD8(_WORD *a1)
   int16_t v2; // cx
   int16_t v3; // cx
   int v4; // esi
-  int v5; // eax
+  int16_t v5; // eax
   uint16_t v6; // si
   int16_t result; // ax
 
@@ -156,7 +155,7 @@ int16_t sub_10CDD8(_WORD *a1)
 
 
 //----- (0010CE64) --------------------------------------------------------
-int16_t sub_10CE64(int a1, int a2, int a3, _WORD *a4, int a5)
+int16_t sub_10CE64(int a1, int a2, uint16_t a3, _WORD *a4, int a5)
 {
   *(_WORD *)a1 = *(_WORD *)a2;
   *(_WORD *)(a1 + 2) = *(_WORD *)(a2 + 2);
@@ -198,7 +197,7 @@ int16_t sub_10CEBE(int a1, int a2, unsigned int a3)
 
 
 //----- (0010CEF6) --------------------------------------------------------
-int sub_10CEF6(int16_t *a1, int a2, int a3, int a4)
+int sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int a4)
 {
   int16_t v5; // bx
   int v6; // edi
@@ -247,7 +246,7 @@ int sub_10CEF6(int16_t *a1, int a2, int a3, int a4)
 void sub_10CFD7(int a1)
 {
   int16_t v2; // di
-  int v3; // [esp+0h] [ebp-4h]
+  int16_t v3; // [esp+0h] [ebp-4h]
 
   if ( *(_DWORD *)(a1 + 28) )
     VCALL(a1 + 28, void (*)(void))();
@@ -271,12 +270,11 @@ void sub_10CFD7(int a1)
 
 
 //----- (0010D041) --------------------------------------------------------
-int ShowTechStolen_10D041(int a1, int a2)
+int ShowTechStolen_10D041(int16_t a1, int16_t a2)
 {
   int16_t v2; // [ebp-104h] (push eax) - one-entry tech list
   char v3[256]; // [ebp-100h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v2 = a1;
   MarkBlock_1112EC(mainPool_192ED4, 0x7C830);
   SetAnimBuffer_12D7B7((int)(intptr_t)AllocateFirstBlock_110CEE(mainPool_192ED4, 0x7C830));
@@ -291,7 +289,7 @@ int ShowTechStolen_10D041(int a1, int a2)
 
 
 //----- (0010D0DA) --------------------------------------------------------
-int ShowTechTaken_10D0DA(int16_t *a1, int a2, int a3)
+int ShowTechTaken_10D0DA(int16_t *a1, uint16_t a2, int16_t a3)
 {
   char v3[256]; // [ebp-104h]
 
@@ -308,7 +306,7 @@ int ShowTechTaken_10D0DA(int16_t *a1, int a2, int a3)
 
 
 //----- (0010D167) --------------------------------------------------------
-int ShowTechCaptured_10D167(int a1, int a2)
+int ShowTechCaptured_10D167(int16_t a1, int16_t a2)
 {
   char v2[256]; // [ebp-104h]
   int16_t v3; // [ebp-4h] - one-entry tech list
@@ -336,7 +334,7 @@ int ShowTechCaptured_10D167(int a1, int a2)
 
 
 //----- (0010D1FC) --------------------------------------------------------
-void ShowResearchCompleted_10D1FC( int a1)
+void ShowResearchCompleted_10D1FC( int16_t a1)
 {
   type_player *v2; // edx
   uint16_t v3; // si
@@ -345,7 +343,6 @@ void ShowResearchCompleted_10D1FC( int a1)
   char *v6; // eax
   int v7; // ebx
   int64_t v8; // rax
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 182: v9..v14 are one 256-byte record in the frame (ebp-14Ch) */
   _BYTE blk10D1FC_v9[256];
 #define v9 ((int *)(blk10D1FC_v9 + 0))
@@ -420,11 +417,11 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
   int v9; // arg_4A - 1404 B text record
   int v10; // arg_4E - 175x195 picture
   int v11; // arg_52 - 175x195 picture
-  int v12; // arg_56 - shown techs
-  int v13; // arg_5A - text y
-  int v14; // arg_5E - zoom step
-  int v15; // arg_62 - techs left
-  int v16; // arg_66 - exit button
+  uint16_t v12; // arg_56 - shown techs
+  int16_t v13; // arg_5A - text y
+  int16_t v14; // arg_5E - zoom step
+  int16_t v15; // arg_62 - techs left
+  int16_t v16; // arg_66 - exit button
   char v17; // arg_6A - intro animation done
   char v18; // arg_6E - first pass
   int v19; // esi - SCIENCE.LBX palette / text record
@@ -656,7 +653,7 @@ int sub_10DA98(int a1, int a2, int a3, int a4)
 
 
 //----- (0010DB17) --------------------------------------------------------
-void sub_10DB17(int a1, int a2, unsigned int a3)
+void sub_10DB17(int16_t a1, int16_t a2, int16_t a3)
 {
   char *v3; // esi
   char *v4; // edi
@@ -664,8 +661,6 @@ void sub_10DB17(int a1, int a2, unsigned int a3)
   char v6; // [esp+3h] [ebp-51h] BYREF
   int16_t v7[40]; // [esp+4h] [ebp-50h] BYREF
 
-  a1 = (int16_t)a1;   /* eax spilled to var_54 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
   v7[0] = word_17A3A0;
   v3 = GetTechNameWithLevel_10F7A1(a3, currentPlayer_19999C);
@@ -723,12 +718,12 @@ int16_t ChooseResearchScreen_10DBCE(int a1, int16_t *a2)
 //----- (0010DC12) --------------------------------------------------------
 void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
 {
-  int v4; // edx
+  int16_t v4; // edx
   int16_t v5; // si
   int v6; // eax
   char v7; // bl
   int16_t v8; // cx
-  int v9; // edx
+  int16_t v9; // edx
   type_player *v10 = 0; // ebx
   int v11; // eax
   int v12; // ebx
@@ -752,7 +747,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   uint64_t v30; // rax
   int16_t v31; // si
   int v32; // ebx
-  int v33 = 0; // eax
+  int16_t v33 = 0; // eax
   int v34; // eax
   int v35; // ecx
   int v36; // eax
@@ -760,7 +755,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   int v38 = 0; // eax
   int16_t *v39; // ecx
   int v40; // eax
-  int v41; // edx
+  int16_t v41; // edx
   int16_t v42; // si
   int v43; // ecx
   char v44; // al
@@ -773,8 +768,8 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   int16_t *v58; // [esp+80h] [ebp+66h]
   int v59; // [esp+84h] [ebp+6Ah]
   unsigned int v60; // [esp+88h] [ebp+6Eh]
-  int v61; // [esp+8Ch] [ebp+72h]
-  int v62; // [esp+90h] [ebp+76h]
+  uint16_t v61; // [esp+8Ch] [ebp+72h]
+  int16_t v62; // [esp+90h] [ebp+76h]
   int16_t v63; // [esp+94h] [ebp+7Ah]
   uint8_t v64; // [esp+98h] [ebp+7Eh]
 
@@ -1193,14 +1188,14 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v19; // ecx
   int v20; // edx
   _WORD *v21; // ecx
-  int v22 = 0; // eax
-  int v23; // ecx
+  int16_t v22 = 0; // eax
+  int16_t v23; // ecx
   int v24; // esi
   char *v25; // edi
   int v26; // ebx
   int v27; // edx
-  int v28 = 0; // eax
-  int v29; // eax
+  int16_t v28 = 0; // eax
+  int16_t v29; // eax
   int v30; // ecx
   int v31; // ebx
   int16_t *v32; // edi
@@ -1223,11 +1218,11 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   char *v50; // [esp+B4h] [ebp+5Eh]
   char *v51; // [esp+B8h] [ebp+62h]
   int v52; // [esp+BCh] [ebp+66h]
-  int v53; // [esp+C0h] [ebp+6Ah]
-  int v54; // [esp+C4h] [ebp+6Eh]
-  int v55; // [esp+C8h] [ebp+72h]
-  int v56; // [esp+CCh] [ebp+76h]
-  int v57; // [esp+D0h] [ebp+7Ah]
+  int16_t v53; // [esp+C0h] [ebp+6Ah]
+  int16_t v54; // [esp+C4h] [ebp+6Eh]
+  int16_t v55; // [esp+C8h] [ebp+72h]
+  int16_t v56; // [esp+CCh] [ebp+76h]
+  int16_t v57; // [esp+D0h] [ebp+7Ah]
   char v58; // [esp+D4h] [ebp+7Eh]
 
   v40 = a1;   /* wave 181: v40 saved by the prologue (push eax) */
@@ -1573,7 +1568,7 @@ void sub_10EFC3(int16_t *a1)
   uint16_t v1; // bx
   int v2; // edx
   int16_t v3; // dx
-  int v4; // edx
+  int16_t v4; // edx
   int v5; // ecx
   int16_t v6; // di
 
@@ -1647,9 +1642,9 @@ int DrawResearchStatus_10F089(int a1, int a2)
   char *v26; // [esp+70h] [ebp+62h]
   int v27; // [esp+74h] [ebp+66h]
   char *v28; // [esp+78h] [ebp+6Ah]
-  int v29; // [esp+7Ch] [ebp+6Eh]
-  int v30; // [esp+80h] [ebp+72h]
-  int v31; // [esp+84h] [ebp+76h]
+  uint16_t v29; // [esp+7Ch] [ebp+6Eh]
+  uint16_t v30; // [esp+80h] [ebp+72h]
+  uint16_t v31; // [esp+84h] [ebp+76h]
   int v32; // [esp+88h] [ebp+7Ah]
   uint16_t v33; // [esp+8Ch] [ebp+7Eh]
 
@@ -1958,9 +1953,8 @@ void DrawResearchCost_10F62F(int a1, int a2)
 
 
 //----- (0010F772) --------------------------------------------------------
-char *GetResearchFieldName_10F772( int a1)
+char *GetResearchFieldName_10F772( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 < 75 )
     return ((char *)(intptr_t)techFields_17D904[a1].name);
   strcpy(byte_17D640, (char *)dword_199170);
@@ -1969,14 +1963,13 @@ char *GetResearchFieldName_10F772( int a1)
 
 
 //----- (0010F7A1) --------------------------------------------------------
-char *GetTechNameWithLevel_10F7A1( int a1, int a2)
+char *GetTechNameWithLevel_10F7A1( int16_t a1, int a2)
 {
   int16_t v3; // dx
   char *v4; // edi
   char *v5; // edi
   unsigned int v6; // kr04_4
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a1 < 204 )
     return (char *)(intptr_t)techs_17E079[a1].name;
   v3 = *(a1 + (uint8_t *)&players_197F98[a2] + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
@@ -2023,13 +2016,12 @@ int sub_10F884( int a1)
 
 
 //----- (0010F8B7) --------------------------------------------------------
-char sub_10F8B7( int a1)
+char sub_10F8B7( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // ebx
   char result; // al
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   do
   {
@@ -2043,13 +2035,12 @@ char sub_10F8B7( int a1)
 
 
 //----- (0010F8ED) --------------------------------------------------------
-int sub_10F8ED( int a1)
+int sub_10F8ED( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int result; // eax
   int v4; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   do
   {
@@ -2063,9 +2054,8 @@ int sub_10F8ED( int a1)
 
 
 //----- (0010F919) --------------------------------------------------------
-int sub_10F919(int result, int a2)
+int sub_10F919(int result, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( (int16_t)result >= 75 )
   {
     result = (int16_t)result;
@@ -2076,7 +2066,7 @@ int sub_10F919(int result, int a2)
 
 
 //----- (0010F94B) --------------------------------------------------------
-int sub_10F94B(int result, int a2, int a3, int a4)
+int sub_10F94B(int result, int a2, int a3, int16_t a4)
 {
   int v4; // esi
   int v6; // ebx
@@ -2089,7 +2079,6 @@ int sub_10F94B(int result, int a2, int a3, int a4)
   uint16_t v14; // [esp+1Ch] [ebp-8h]
   uint16_t v15; // [esp+20h] [ebp-4h]
 
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   v4 = result;
   if ( a4 > 0 )
   {
@@ -2149,13 +2138,11 @@ void sub_10F9E0( int a1, int a2)
 
 
 //----- (0010FA35) --------------------------------------------------------
-int sub_10FA35(int result, int a2, unsigned int a3)
+int sub_10FA35(int16_t result, int16_t a2, unsigned int a3)
 {
   int16_t v3; // cx
   int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF
 
-  result = (int16_t)result;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = result;
   if ( a3 <= 0xFAu )
   {
@@ -2169,9 +2156,8 @@ int sub_10FA35(int result, int a2, unsigned int a3)
 
 
 //----- (0010FA95) --------------------------------------------------------
-int sub_10FA95(int a1, int a2)
+int sub_10FA95(int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return sub_108EC3(a1, a2, 4, 10);
 }
 

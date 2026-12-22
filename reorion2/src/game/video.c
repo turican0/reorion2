@@ -867,9 +867,9 @@ int sub_126224( int a1, int a2, int a3, int a4)
   int16_t v14; // [esp+54h] [ebp-10h]
   int16_t v15; // [esp+58h] [ebp-Ch]
   int16_t v16; // [esp+5Ch] [ebp-8h]
-  int v17; // [esp+5Ch] [ebp-8h]
+  int16_t v17; // [esp+5Ch] [ebp-8h]
   int16_t v18; // [esp+60h] [ebp-4h]
-  int v19; // [esp+60h] [ebp-4h]
+  int16_t v19; // [esp+60h] [ebp-4h]
 
   v18 = a1;
   v15 = a2;

@@ -31,16 +31,16 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   uint8_t v6; // al
   int16_t v8; // [esp+10h] [ebp-58h]
   int16_t v9; // [esp+18h] [ebp-50h]
-  int v10; // [esp+20h] [ebp-48h]
+  int16_t v10; // [esp+20h] [ebp-48h]
   int v11; // [esp+24h] [ebp-44h]
   int16_t i; // [esp+28h] [ebp-40h]
-  int v13; // [esp+30h] [ebp-38h]
+  uint16_t v13; // [esp+30h] [ebp-38h]
   int16_t v15; // [esp+38h] [ebp-30h]
   int16_t v16; // [esp+3Ch] [ebp-2Ch]
-  int v17; // [esp+40h] [ebp-28h]
-  int v18; // [esp+44h] [ebp-24h]
+  int16_t v17; // [esp+40h] [ebp-28h]
+  int16_t v18; // [esp+44h] [ebp-24h]
   int v19; // [esp+4Ch] [ebp-1Ch]
-  int v20 = 0; // [esp+50h] [ebp-18h]
+  int16_t v20 = 0; // [esp+50h] [ebp-18h]
   int16_t v21; // [esp+54h] [ebp-14h]
   int16_t v22; // [esp+60h] [ebp-8h]
   int16_t v23; // [esp+64h] [ebp-4h]
@@ -183,7 +183,7 @@ int sub_13EBFE(int a1)
 
 
 //----- (0013EE7E) --------------------------------------------------------
-int sub_13EE7E( int a1, int a2, int a3, int a4, int a5)
+int sub_13EE7E( int a1, int16_t a2, int a3, int a4, int a5)
 {
   int result; // eax
   int16_t i; // [esp+10h] [ebp-8h]

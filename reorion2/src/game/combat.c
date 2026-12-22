@@ -4,9 +4,9 @@
 /* tactical combat loop (0x40148 - 0x4D10E) */
 
 //----- (00040148) --------------------------------------------------------
-int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, int a6, char *a7, _DWORD *a8)
+int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, int16_t a6, char *a7, _DWORD *a8)
 {
-  int v10; // eax
+  int16_t v10; // eax
   int v11; // edx
   int16_t v12; // ax
   int16_t i; // dx
@@ -18,7 +18,7 @@ int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, in
   int16_t v19; // cx
   int16_t v20; // cx
   int16_t m; // bx
-  int n; // ebx
+  int16_t n; // ebx
   type_auto_combat_unit *v23; // eax
   uint8_t v24; // al
   uint16_t v25; // dx
@@ -42,27 +42,27 @@ int RunTacticalCombat_40148(int16_t *a1, int a2, int16_t *a3, int a4, int a5, in
   _WORD v55[28]; // [esp+0h] [ebp-3Eh] BYREF
   int v56; // [esp+38h] [ebp-6h]
   int v58; // [esp+40h] [ebp+2h] BYREF
-  int v59; // [esp+44h] [ebp+6h]
-  int v60; // [esp+48h] [ebp+Ah]
-  int v61; // [esp+4Ch] [ebp+Eh]
-  int v64; // [esp+58h] [ebp+1Ah]
+  int16_t v59; // [esp+44h] [ebp+6h]
+  int16_t v60; // [esp+48h] [ebp+Ah]
+  int16_t v61; // [esp+4Ch] [ebp+Eh]
+  int16_t v64; // [esp+58h] [ebp+1Ah]
   int v65; // [esp+5Ch] [ebp+1Eh] BYREF
-  int v66; // [esp+60h] [ebp+22h]
+  int16_t v66; // [esp+60h] [ebp+22h]
   int v67; // [esp+64h] [ebp+26h]
   int v68; // [esp+68h] [ebp+2Ah] BYREF
   int16_t v69; // [esp+6Ch] [ebp+2Eh]
-  int v70; // [esp+70h] [ebp+32h]
-  int jj; // [esp+74h] [ebp+36h]
-  int v73; // [esp+7Ch] [ebp+3Eh] BYREF
+  int16_t v70; // [esp+70h] [ebp+32h]
+  int16_t jj; // [esp+74h] [ebp+36h]
+  int16_t v73; // [esp+7Ch] [ebp+3Eh] BYREF
   int v74; // [esp+80h] [ebp+42h] BYREF
   int v75; // [esp+84h] [ebp+46h]
-  int ii; // [esp+88h] [ebp+4Ah]
+  int16_t ii; // [esp+88h] [ebp+4Ah]
   int v77; // [esp+8Ch] [ebp+4Eh] BYREF
   int v78; // [esp+90h] [ebp+52h] BYREF
   int v79; // [esp+94h] [ebp+56h]
   int v80; // [esp+98h] [ebp+5Ah] BYREF
-  int v81; // [esp+9Ch] [ebp+5Eh]
-  int v82; // [esp+A0h] [ebp+62h] BYREF
+  int16_t v81; // [esp+9Ch] [ebp+5Eh]
+  int16_t v82; // [esp+A0h] [ebp+62h] BYREF
   char v83; // [esp+A4h] [ebp+66h]
   char v84; // [esp+A8h] [ebp+6Ah]
   char v85; // [esp+ACh] [ebp+6Eh]
@@ -401,12 +401,11 @@ LABEL_91:
 
 
 //----- (00040C2A) --------------------------------------------------------
-void sub_40C2A( int a1, int a2)
+void sub_40C2A( int16_t a1, int a2)
 {
   int16_t v4; // dx
   type_auto_combat_unit *v5; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = &autoCombatUnits_192844[a1];
   if ( v5->shield == 7 )
     v4 = a2 / 4;
@@ -471,14 +470,14 @@ LABEL_7:
 
 
 //----- (00040D40) --------------------------------------------------------
-char sub_40D40(char *a1, _DWORD *a2, int a3, int a4, int a5)
+char sub_40D40(char *a1, _DWORD *a2, int a3, int16_t a4, int16_t a5)
 {
   int v7; // edx
   int v8; // eax
   int16_t i; // dx
   int v10 = 0; // ebx
   uint8_t *v11; // eax
-  int v12; // edx
+  int16_t v12; // edx
   int v13; // eax
   int16_t v14; // cx
   type_star *v15; // esi
@@ -581,12 +580,11 @@ char sub_40D40(char *a1, _DWORD *a2, int a3, int a4, int a5)
   char v112[68]; // [esp+64h] [ebp+1Eh] BYREF
   _BYTE v113[12]; // [esp+A8h] [ebp+62h] BYREF
   _DWORD *v114; // [esp+B4h] [ebp+6Eh]
-  int v115; // [esp+B8h] [ebp+72h]
-  int v116; // [esp+BCh] [ebp+76h]
+  int16_t v115; // [esp+B8h] [ebp+72h]
+  uint16_t v116; // [esp+BCh] [ebp+76h]
   int16_t v117; // [esp+C0h] [ebp+7Ah]
 
   v114 = a2;
-  a5 = (int16_t)a5;   /* 1.50 0415C6: the original compares a word */
   v117 = a4;
   v115 = -1;
   v116 = 1;
@@ -1112,7 +1110,7 @@ char sub_40D40(char *a1, _DWORD *a2, int a3, int a4, int a5)
 
 
 //----- (000416CF) --------------------------------------------------------
-void sub_416CF(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
+void sub_416CF(int16_t *a1, int16_t a2, int a3, int a4, int a5, int a6)
 {
   int16_t v6; // di
   int16_t v7; // cx
@@ -1130,7 +1128,7 @@ void sub_416CF(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
   int v52; // [esp+10h] [ebp-48h]
   int v53; // [esp+14h] [ebp-44h]
   int16_t v54; // [esp+20h] [ebp-38h]
-  int v55; // [esp+24h] [ebp-34h]
+  uint16_t v55; // [esp+24h] [ebp-34h]
   int16_t v56; // [esp+28h] [ebp-30h]
   int16_t v57; // [esp+2Ch] [ebp-2Ch]
   int16_t v58; // [esp+30h] [ebp-28h]
@@ -1144,7 +1142,6 @@ void sub_416CF(int16_t *a1, int a2, int a3, int a4, int a5, int a6)
   int16_t v66; // [esp+50h] [ebp-8h]
   int16_t v67; // [esp+54h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v60 = 0;
   v67 = 0;
   v64 = 0;
@@ -1337,13 +1334,12 @@ LABEL_51:
 
 
 //----- (00041E22) --------------------------------------------------------
-void sub_41E22(int a1)
+void sub_41E22(int16_t a1)
 {
   int16_t v0; // bx
   int16_t v1; // di
   int16_t v2; // [esp+0h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   v2 = a1;   /* wave 184: spilled by `push eax` after enter */
   v0 = 1;
   v1 = 0;
@@ -1362,7 +1358,7 @@ void sub_41E22(int a1)
 
 
 //----- (00041E88) --------------------------------------------------------
-int16_t sub_41E88( int a1)
+int16_t sub_41E88( int16_t a1)
 {
   int16_t v1; // bx
   int16_t v2; // si
@@ -1371,7 +1367,6 @@ int16_t sub_41E88( int a1)
   int v5; // eax
   _WORD v7[503]; // [esp+0h] [ebp-3EEh]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   v2 = autoCombatUnits_192844[a1].owner;
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
@@ -1392,7 +1387,7 @@ int16_t sub_41E88( int a1)
 
 
 //----- (00041F20) --------------------------------------------------------
-int sub_41F20( int a1)
+int sub_41F20( int16_t a1)
 {
   int v1; // ecx
   int v2; // edx
@@ -1400,7 +1395,6 @@ int sub_41F20( int a1)
   int16_t v4; // di
   type_auto_combat_unit *v5; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -1;
   v2 = 1;
   v3 = 0;
@@ -1420,22 +1414,20 @@ int sub_41F20( int a1)
 
 
 //----- (00041F80) --------------------------------------------------------
-void sub_41F80( int a1, int a2)
+void sub_41F80( int16_t a1, int16_t a2)
 {
   int16_t v3; // cx
   int v4; // ebx
   int v5; // edx
   int16_t v6; // bx
   int16_t v7; // di
-  int v8 = 0; // eax
+  int16_t v8 = 0; // eax
   int v9; // edi
   type_player *v10; // eax
   type_auto_combat_unit *v11; // eax
-  int v13; // [esp+Ch] [ebp-8h]
+  int16_t v13; // [esp+Ch] [ebp-8h]
   int16_t v14; // [esp+10h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = a2;
   v4 = a2;
   v5 = a1;
@@ -1495,7 +1487,7 @@ void sub_41F80( int a1, int a2)
 
 
 //----- (000420C0) --------------------------------------------------------
-void sub_420C0( int a1)
+void sub_420C0( int16_t a1)
 {
   type_auto_combat_unit *unit; // eax
   int16_t v2; // dx
@@ -1504,7 +1496,6 @@ void sub_420C0( int a1)
   int16_t v6; // si
   int16_t v7; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   unit = &autoCombatUnits_192844[a1];
   v2 = unit->bomb;
   v3 = shipSizes_18001E[unit->size].unknown22;
@@ -1523,7 +1514,7 @@ void sub_420C0( int a1)
 
 
 //----- (0004213B) --------------------------------------------------------
-void sub_4213B( int a1)
+void sub_4213B( int16_t a1)
 {
   int i; // bx
 
@@ -1533,18 +1524,17 @@ void sub_4213B( int a1)
 
 
 //----- (0004215C) --------------------------------------------------------
-void sub_4215C( int a1, int a2)
+void sub_4215C( int16_t a1, int a2)
 {
   int v4; // edx
   int16_t v5; // cx
-  int v6 = 0; // eax
-  int v7; // ebx
-  int v8; // eax
+  int16_t v6 = 0; // eax
+  int16_t v7; // ebx
+  int16_t v8; // eax
   int v9; // eax
   int16_t v10; // ax
   int v11; // [esp+0h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = a1;
   v5 = autoCombatUnits_192844[v4].fighter;
   LOWORD(v6) = sub_5765D(autoCombatUnits_192844[v4].size);
@@ -1581,7 +1571,7 @@ LABEL_6:
 
 
 //----- (0004221F) --------------------------------------------------------
-void sub_4221F( int a1, int a2)
+void sub_4221F( int16_t a1, int16_t a2)
 {
   int16_t v3; // bx
   type_auto_combat_unit *v4; // eax
@@ -1595,8 +1585,6 @@ void sub_4221F( int a1, int a2)
   int v13; // [esp+Ch] [ebp-8h]
   int16_t v14; // [esp+10h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = a2;
   v4 = &autoCombatUnits_192844[a1];
   v6 = v4->size;
@@ -1652,7 +1640,7 @@ int sub_42371()
 
 
 //----- (000423F6) --------------------------------------------------------
-void sub_423F6(int a1)
+void sub_423F6(int16_t a1)
 {
   _BYTE v3[76]; // [esp+0h] [ebp-4Ch] BYREF
 
@@ -1695,7 +1683,7 @@ void sub_423F6(int a1)
 
 
 //----- (0004257E) --------------------------------------------------------
-int sub_4257E(int16_t *a1, int a2, const type_bombardment *bombing)
+int sub_4257E(int16_t *a1, int16_t a2, const type_bombardment *bombing)
 {
   int16_t i; // cx
   int16_t j; // bx
@@ -1791,8 +1779,8 @@ void sub_42781(int16_t *a1, int a2, type_bombardment *bombing)
   type_combat_weapon *v18; // eax
   char v19; // cl
   int16_t m; // di
-  int v21; // eax
-  int v24; // [esp+0h] [ebp-8h]
+  int16_t v21; // eax
+  int16_t v24; // [esp+0h] [ebp-8h]
 
   word_1998F6 = 0;
   numCombatUnits_1998C0 = 1;
@@ -1890,12 +1878,11 @@ int sub_429EE( int a1)
 
 
 //----- (00042A27) --------------------------------------------------------
-bool sub_42A27( int a1)
+bool sub_42A27( int16_t a1)
 {
   type_combat_unit *v2; // eax
   int v3; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &combatUnits_192864[a1];
   v3 = 0;
   if ( !v2->status && !v2->captured )
@@ -1905,7 +1892,7 @@ bool sub_42A27( int a1)
 
 
 //----- (00042A61) --------------------------------------------------------
-int sub_42A61(int a1)
+int sub_42A61(uint16_t a1)
 {
   int16_t i; // bx
   int v2; // ecx
@@ -1925,12 +1912,11 @@ int sub_42A61(int a1)
 
 
 //----- (00042ABF) --------------------------------------------------------
-int sub_42ABF( int a1)
+int sub_42ABF( int16_t a1)
 {
   int16_t v1; // ax
   int v2; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = combatUnits_192864[a1].owner;
   v2 = 0;
   if ( (v1 >= 8 || players_197F98[v1].objective != 100 || word_199900 == 1) && !word_1998C6 )
@@ -1940,7 +1926,7 @@ int sub_42ABF( int a1)
 
 
 //----- (00042B0F) --------------------------------------------------------
-int sub_42B0F( int a1, int a2, int a3, int a4, int a5)
+int sub_42B0F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   _WORD v7[2]; // [esp+0h] [ebp-10h] BYREF
   int v8; // [esp+4h] [ebp-Ch]
@@ -1949,7 +1935,6 @@ int sub_42B0F( int a1, int a2, int a3, int a4, int a5)
   int16_t v11; // [esp+Ch] [ebp-4h]
   int16_t v12; // [esp+Eh] [ebp-2h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v7[0] = combatViewX_1998F0;
   v7[1] = combatViewY_1998F2;
   v8 = GetRandomSeed_12484C();
@@ -1962,13 +1947,13 @@ int sub_42B0F( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00042B70) --------------------------------------------------------
-int sub_42B70( int a1)
+int sub_42B70( int16_t a1)
 {
   int v2; // esi
   int16_t v3; // ax
   type_combat_unit *v4; // eax
   int result; // eax
-  int v6; // ecx
+  int16_t v6; // ecx
   int v7; // edx
   int16_t v8; // ax
   int16_t v9; // cx
@@ -1985,7 +1970,6 @@ int sub_42B70( int a1)
   type_combat_weapon *v20; // eax
   char v21; // [esp+0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = sub_388CE((int16_t)a1);   /* 42B91 */
   v21 = v3;
@@ -2121,11 +2105,10 @@ void sub_42DE8()
 
 
 //----- (00042E66) --------------------------------------------------------
-int sub_42E66( int a1)
+int sub_42E66( int16_t a1)
 {
   int v1; // ebx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -5;
   if ( a1 != -1 )
     return combatUnits_192864[a1].unknown52 / 10 + combatUnits_192864[a1].speed;
@@ -2160,7 +2143,7 @@ int sub_42E9C(int16_t *a1, int16_t *a2)
 
 //----- (00044C5E) --------------------------------------------------------
 /* the first player loop at the end of TacticalCombatLoop_42F7F; 1.50 runs it in sub_4A575 too (04A577) */
-static void sub_44C5E(int a1)
+static void sub_44C5E(uint16_t a1)
 {
   int16_t k;
   _BOOL2 v109;
@@ -2228,7 +2211,7 @@ static void sub_44CF1_150(int16_t m)
   unit->unknown64 = 1;
 }
 
-static void sub_44CF1(int a1)
+static void sub_44CF1(uint16_t a1)
 {
   int16_t m;
   int16_t n;
@@ -2307,7 +2290,7 @@ static type_combat_unit *CurrentUnit(void)
   return &combatUnits_192864[curCombatUnit_1998F8];
 }
 
-static void TellOpponent(int order, int x, int y, int z)
+static void TellOpponent(int16_t order, int16_t x, int16_t y, int16_t z)
 {
   if ( word_1998CE && word_199908 != currentPlayer_19999C )
     sub_42B0F(word_199908, order, x, y, z);
@@ -2504,7 +2487,7 @@ static void RetreatCurrentUnit(void)
 {
   type_combat_unit *unit = CurrentUnit();
   uint8_t computer = unit->unknown49;
-  int result;
+  int16_t result;
 
   unit->drive = 0;
   unit->unknown49 = 1;
@@ -2745,7 +2728,7 @@ static void WaitForCapture(int side, int *done)
 }
 
 /* after a move: does the unit still belong to `owner` and may it go on */
-static void FinishMove(int side, int owner, int *done)
+static void FinishMove(int side, int16_t owner, int *done)
 {
   if ( (int16_t)sub_4590D() || CurrentUnit()->owner != (int16_t)owner )   /* 448C4 */
   {
@@ -2805,8 +2788,8 @@ static void ClickOnUnit(int target)
 static void ClickOnMap(int side, int *done)
 {
   type_combat_unit *unit = CurrentUnit();
-  int x = combatViewX_1998F0 + word_1998AA / 2;
-  int y = combatViewY_1998F2 + word_19989E / 2;
+  int16_t x = combatViewX_1998F0 + word_1998AA / 2;
+  int16_t y = combatViewY_1998F2 + word_19989E / 2;
   int target;
 
   /* the cursor of a bigger unit covers more cells */
@@ -2829,7 +2812,7 @@ static void ClickOnMap(int side, int *done)
   }
   else if ( target == 2000 )   /* a cell in the range of the unit */
   {
-    int owner = unit->owner;
+    int16_t owner = unit->owner;
 
     TellOpponent(COMBAT_MOVE, x, y, 0);
     MoveCurrentUnit((int16_t)x, (int16_t)y);
@@ -3055,15 +3038,12 @@ static bool ComputerPlaysCurrentUnit(void)
 }
 
 /* the units of `side` move; secondPhase: only the units with the system 34 */
-void TacticalCombatLoop_42F7F(int side, int secondPhase, int input)
+void TacticalCombatLoop_42F7F(int16_t side, int16_t secondPhase, int16_t input)
 {
   int done;   /* also written by the 1.50 code through its address (sub_1FB00F) */
   int result;
   int i;
 
-  side = (int16_t)side;
-  secondPhase = (int16_t)secondPhase;
-  input = (int16_t)input;
   result = sub_2C43A(combatAttacker_1998AC, secondPhase);
   byte_199B4B[combatAttacker_1998AC] = result;
   byte_199B4B[combatDefender_19988E] = sub_2C43A(combatDefender_19988E, result);
@@ -3188,7 +3168,7 @@ void sub_44EA4_131( int a1)
   int16_t v11; // bx
   type_combat_missile *v12; // edx
   int v14; // eax
-  int v15; // edx
+  uint16_t v15; // edx
   int v16; // eax
   int v17; // eax
   int16_t j; // cx
@@ -3206,11 +3186,11 @@ void sub_44EA4_131( int a1)
   int16_t v31; // dx
   type_combat_missile *v32; // eax
   _WORD v33[600]; // [esp+0h] [ebp-4D4h]
-  int v34; // [esp+4B0h] [ebp-24h]
+  int16_t v34; // [esp+4B0h] [ebp-24h]
   int v35; // [esp+4B4h] [ebp-20h]
-  int v36; // [esp+4B8h] [ebp-1Ch]
+  uint16_t v36; // [esp+4B8h] [ebp-1Ch]
   _DWORD v37[2]; // [esp+4BCh] [ebp-18h] BYREF
-  int v38; // [esp+4C4h] [ebp-10h]
+  int16_t v38; // [esp+4C4h] [ebp-10h]
   int v39; // [esp+4C8h] [ebp-Ch]
   int v40; // [esp+4CCh] [ebp-8h]
   int v41; // [esp+4D0h] [ebp-4h] BYREF
@@ -3357,7 +3337,7 @@ int GetCombatUnitSpeed_4528F( int a1)
   int v3 = 0; // ebx
   int16_t v4; // bx
   type_combat_unit *v5; // ecx
-  int v6; // eax
+  uint16_t v6; // eax
   type_combat_unit *v7; // eax
   int16_t i; // cx
   int16_t j; // dx
@@ -3463,14 +3443,13 @@ int sub_4545B(int a1, int a2)
 
 
 //----- (00045507) --------------------------------------------------------
-void sub_45507( int a1, int a2, int a3)
+void sub_45507( int16_t a1, int a2, int a3)
 {
   int v4; // edx
   int i; // ecx
   int v6; // eax
   int j; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a1 || (int16_t)GetCombatColonyDefenseFlags_3A142(a2, a3) > 0 )
   {
     v4 = -1;
@@ -3507,7 +3486,7 @@ void sub_45507( int a1, int a2, int a3)
 int sub_455A4(int a1, int a2)
 {
   int16_t v2; // bx
-  int v3; // ecx
+  int16_t v3; // ecx
   int16_t v4; // ax
   int v5; // eax
   type_combat_unit *v6; // eax
@@ -3597,19 +3576,15 @@ int sub_455A4(int a1, int a2)
 
 
 //----- (0004584C) --------------------------------------------------------
-_BOOL1 sub_4584C( int a1, int a2)
+_BOOL1 sub_4584C( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return combatUnits_192864[a1].weapons[a2].unknown8 == 1;
 }
 
 
 //----- (0004586C) --------------------------------------------------------
-_BOOL1 sub_4586C( int a1, int a2)
+_BOOL1 sub_4586C( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return combatUnits_192864[a1].weapons[a2].unknown8 != 1;
 }
 
@@ -3680,7 +3655,7 @@ int sub_4590D()
 
 
 //----- (00045964) --------------------------------------------------------
-int sub_45964( int a1)
+int sub_45964( int16_t a1)
 {
   int v2; // edx
   int16_t v3; // ax
@@ -3688,7 +3663,6 @@ int sub_45964( int a1)
   int v5; // ecx
   type_combat_unit *v6; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( word_1998F6 == 1 && !word_1998E0 )
   {
     v2 = a1;
@@ -3714,7 +3688,7 @@ int sub_45964( int a1)
 //----- (000459E7) --------------------------------------------------------
 /* wave 184: written from asm 459E7-45EA6 (Hex-Rays failed) - the player's boarding / assault order:
    a1 = eax own ship, a2 = edx target ship */
-void sub_459E7_131(int a1, int a2)
+void sub_459E7_131(int16_t a1, int16_t a2)
 {
   int16_t v60 = (int16_t)a1;  // [ebp-60h] push eax
   int16_t v_si = (int16_t)a2; // esi
@@ -4079,28 +4053,28 @@ void sub_4602A()
 void SetupCombatControls_465D0()
 {
   int v0 = 0; // edx
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // edx
   int16_t v5; // ax
   int16_t v6; // ax
   int16_t v7; // ax
   int v8; // edx
   uint16_t v9; // ax
-  int v10; // eax
+  int16_t v10; // eax
   int v11; // edx
   int16_t v12; // ax
   uint16_t v13; // ax
   int16_t v14; // di
-  int v15; // esi
+  int16_t v15; // esi
   int16_t v16; // dx
   int16_t v17; // ax
   int v18; // edx
   int64_t v19; // [esp-Ch] [ebp-10h]
   int64_t v20; // [esp-Ch] [ebp-10h]
   int64_t v21; // [esp-Ch] [ebp-10h]
-  int v22; // [esp+0h] [ebp-4h]
+  int16_t v22; // [esp+0h] [ebp-4h]
 
   LOWORD(v0) = curCombatUnit_1998F8 > -1 && combatUnits_192864[curCombatUnit_1998F8].owner != combatAttacker_1998AC;
   v0 = (int16_t)v0;
@@ -4264,7 +4238,7 @@ void SetupCombatControls_465D0()
 
 //----- (00046CC8) --------------------------------------------------------
 /* marks the square of the unit on the combat map */
-static void FillCombatCells(const type_combat_unit *unit, int side, int value)
+static void FillCombatCells(const type_combat_unit *unit, int side, int16_t value)
 {
   int dx;
   int dy;
@@ -4813,7 +4787,7 @@ static int16_t PlayCombat(int first, int second)
 
 /* The combat at the star: attackers against the ships and the colony (-1 = none) of the defender.
    star == numStars_19999A is the attack on Antares. Returns 1 = won, -1 = lost, 0 = no result. */
-int16_t RunCombat_47939_131(int16_t *attackers, int numAttackers, int16_t *defenders, int numDefenders, int16_t star, int16_t colonyId, int flag)
+int16_t RunCombat_47939_131(int16_t *attackers, int numAttackers, int16_t *defenders, int numDefenders, int16_t star, int16_t colonyId, int16_t flag)
 {
   type_mouse_region fullScreen = { .x2 = 639, .y2 = 479 };
   const bool antares = star == numStars_19999A;
@@ -5536,12 +5510,11 @@ _BYTE *sub_49043()
 
 //----- (000494A8) --------------------------------------------------------
 /* the strength of one shield of the unit */
-int CalcShieldStrength_494A8(int unitIndex)
+int CalcShieldStrength_494A8(int16_t unitIndex)
 {
   const type_combat_unit *unit;
   int strength;
 
-  unitIndex = (int16_t)unitIndex;
   unit = &combatUnits_192864[unitIndex];
   if ( !unit->shieldType )
     return 0;
@@ -5590,7 +5563,7 @@ int sub_4954A( int a1, int a2)
   int v17; // ecx
   type_combat_weapon *v18; // eax
   int v19; // eax
-  int v20; // eax
+  int16_t v20; // eax
   type_combat_unit *v21; // ecx
   int v22; // esi
   type_ship *v23; // eax
@@ -5770,11 +5743,11 @@ int sub_4954A( int a1, int a2)
 
 
 //----- (00049A41) --------------------------------------------------------
-void ScrollCombatViewByMouse_49A41(int a1, int a2)
+void ScrollCombatViewByMouse_49A41(int a1, int16_t a2)
 {
   int16_t v2; // si
   int16_t v3; // bx
-  int v4; // ecx
+  int16_t v4; // ecx
   int16_t v5; // si
   int16_t v6; // ax
   int16_t v7; // si
@@ -5949,12 +5922,11 @@ void CenterCombatView_49D09(int a1, int a2)
 
 
 //----- (00049ED1) --------------------------------------------------------
-int GetCombatUnitSize_49ED1( int a1, _WORD *a2, _WORD *a3)
+int GetCombatUnitSize_49ED1( int16_t a1, _WORD *a2, _WORD *a3)
 {
   int size;
   uint8_t shipSize;
 
-  a1 = (int16_t)a1;   /* 49EDC test di, di */
   size = 0;
   if ( a1 )
   {
@@ -6001,13 +5973,12 @@ int GetCombatUnitSize_49ED1( int a1, _WORD *a2, _WORD *a3)
 
 //----- (00049F99) --------------------------------------------------------
 /* the palette of the ships of one side goes to the colors 32 (attacker) or 96 (defender) */
-void LoadCombatSideColors_49F99(int side)
+void LoadCombatSideColors_49F99(int16_t side)
 {
   _BYTE shades[32];
   int colors;
   int i;
 
-  side = (int16_t)side;
   for ( i = 0; i < 32; ++i )
     shades[i] = 96 + i;
 
@@ -6058,7 +6029,7 @@ static void LoadFighterPictures(int side, int entry, int count, const _BYTE *sha
 }
 
 /* the fighters and the ships of one side, the same ships share one picture */
-void LoadCombatSidePictures_4A12A(int side)
+void LoadCombatSidePictures_4A12A(int16_t side)
 {
   int pictures[45] = { 0 };
   _BYTE attackerShades[32];
@@ -6066,7 +6037,6 @@ void LoadCombatSidePictures_4A12A(int side)
   const _BYTE *shades;
   int i;
 
-  side = (int16_t)side;
   for ( i = 0; i < 32; ++i )
   {
     attackerShades[i] = 32 + i;
@@ -6113,13 +6083,12 @@ void LoadCombatSidePictures_4A12A(int side)
 
 
 //----- (0004A4E4) --------------------------------------------------------
-void sub_4A4E4( int a1)
+void sub_4A4E4( int16_t a1)
 {
   int16_t i; // di
   int v2; // edx
   uint8_t *v3; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
   for ( i = 1; i < numCombatUnits_1998C0; ++i )
   {
     v2 = i;
@@ -6143,7 +6112,7 @@ void sub_4A4E4( int a1)
 
 //----- (0004A575) --------------------------------------------------------
 /* di = the caller's edi (RunCombat_47939: v132), read by the loops 1.50 runs here */
-int sub_4A575(int di)
+int sub_4A575(uint16_t di)
 {
   int result; // eax
   int16_t i; // dx
@@ -6188,7 +6157,7 @@ int sub_4A575(int di)
 
 //----- (0004A5CE) --------------------------------------------------------
 /* the plasma webs hit all four shields of the ships of a side and lose 5 points */
-void ApplyPlasmaWebs_4A5CE(int side)
+void ApplyPlasmaWebs_4A5CE(int16_t side)
 {
   int i;
 
@@ -6265,7 +6234,7 @@ void RechargeShields_4A790(void)
 
 //----- (0004A884) --------------------------------------------------------
 /* the size class of the base in the orbit of the colony, -1 = none */
-int GetColonyBaseSize_4A884(int colonyId)
+int GetColonyBaseSize_4A884(int16_t colonyId)
 {
   const uint8_t *buildings = colonies_192B18[(int16_t)colonyId].buildings;
 
@@ -6284,10 +6253,10 @@ int SetupAntaresCombatPlanet_4A8D3()
 {
   type_combat_unit *v0; // eax
   type_combat_unit *v1; // edi
-  int v2; // edx
+  int16_t v2; // edx
   type_combat_unit *v3; // eax
   int v4; // ebx
-  int v5; // edx
+  int16_t v5; // edx
   type_combat_unit *v6; // ebx
   int v7; // eax
   type_combat_unit *v8; // eax
@@ -6345,11 +6314,10 @@ int SetupAntaresCombatPlanet_4A8D3()
 
 //----- (0004A9E9) --------------------------------------------------------
 /* the units of the attacked colony: 0 = the planet, then the base; -1 = a combat without a colony */
-void SetupColonyDefense_4A9E9(int colonyId)
+void SetupColonyDefense_4A9E9(int16_t colonyId)
 {
   int size;
 
-  colonyId = (int16_t)colonyId;
   if ( colonyId < 0 )
   {
     combatUnits_192864[0].owner = 8;
@@ -6369,7 +6337,7 @@ void SetupColonyDefense_4A9E9(int colonyId)
 
 
 //----- (0004AA36) --------------------------------------------------------
-static void SetCombatWeapon(type_combat_weapon *slot, int weapon, int count, int mods, int ammo)
+static void SetCombatWeapon(type_combat_weapon *slot, int16_t weapon, uint8_t count, int16_t mods, int16_t ammo)
 {
   slot->unknown0 = weapon;
   slot->workingCount = count;
@@ -6403,11 +6371,11 @@ static int CountCombatActions(const type_combat_unit *unit)
 /* the beams of the ground batteries, returns the number of the used slots */
 static int AddGroundBatteries(type_combat_unit *unit, int owner)
 {
-  int frame = g_orion150 ? 16 : 1;   /* 1.50 4AC5A, 4AD20: sub_1E3CB3 */
+  int16_t frame = g_orion150 ? 16 : 1;   /* 1.50 4AC5A, 4AD20: sub_1E3CB3 */
   int weapon = Hook150_1E3D80(owner);   /* 1.50 4ABCF */
   int level = DefenderWeaponLevel(weapon);
   int16_t mods;
-  int count;
+  uint8_t count;
 
   if ( g_orion150 )   /* 1.50 4AC39: sub_1E3C37 */
     mods = Hook150_1EDD23(level, weapon, 0);
@@ -6432,7 +6400,7 @@ static int AddMissileBase(type_combat_unit *unit, int slot, int owner)
 {
   int weapon = GetBestMissile_56BFA(owner);
   int level = DefenderWeaponLevel(weapon);
-  int ammo = weaponTypes_17F803[weapon].type == 1 ? 125 : 0;
+  int16_t ammo = weaponTypes_17F803[weapon].type == 1 ? 125 : 0;
   int slots = 1;
   int16_t mods;
   int16_t count;
@@ -6453,15 +6421,14 @@ static int AddMissileBase(type_combat_unit *unit, int slot, int owner)
 }
 
 /* the planet of the colony as the unit 0 */
-void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
+void SetupCombatPlanet_4AA36(int16_t colonyId, int16_t loadPicture)
 {
   const type_colony *colony;
   type_combat_unit *unit = combatUnits_192864;
-  int shield = 0;
+  int16_t shield = 0;
   int slot = 0;
   int i;
 
-  colonyId = (int16_t)colonyId;
   colony = &colonies_192B18[colonyId];
   strcpy(unit->name, GetPlanetNameRaw_77B42(colony->planet));
   unit->shipIndex = -1;
@@ -6510,8 +6477,8 @@ void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
   if ( colony->buildings[47] )
   {
     const type_player *owner = &players_197F98[colony->owner];
-    int fighter = 31;
-    int count = 5;
+    int16_t fighter = 31;
+    uint8_t count = 5;
 
     if ( owner->techs[83] == 3 )
     {
@@ -6551,7 +6518,7 @@ void SetupCombatPlanet_4AA36(int colonyId, int loadPicture)
 
 
 //----- (0004B01A) --------------------------------------------------------
-int LoadCombatPlanetPicture_4B01A( int a1)
+int LoadCombatPlanetPicture_4B01A( int16_t a1)
 {
   int v1; // ecx
   int16_t v2; // si
@@ -6559,7 +6526,6 @@ int LoadCombatPlanetPicture_4B01A( int a1)
   int v4; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = colonies_192B18[a1].planet;
   v2 = 6 * planets_1930D4[v1].climate + planets_1930D4[v1].size;
   v3 = LbxCacheLoad_127C27(aCmbtplntLbx, 6 * planets_1930D4[v1].climate + 5, lbxCachePool_193174);
@@ -6585,13 +6551,11 @@ int LoadCombatPlanetPicture_4B01A( int a1)
 
 
 //----- (0004B0D3) --------------------------------------------------------
-bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2)
+bool CombatUnitHasWorkingSystem_4B0D3( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // ecx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 313 * a1;
   v3 = 0;
   if ( (uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 76, a2) == 1 )
@@ -6602,11 +6566,10 @@ bool CombatUnitHasWorkingSystem_4B0D3( int a1, int a2)
 
 //----- (0004B11E) --------------------------------------------------------
 /* the player did something bad to all others */
-void sub_4B11E(int player, int place, int item)
+void sub_4B11E(int16_t player, int place, int16_t item)
 {
   int i;
 
-  player = (int16_t)player;
   if ( player >= 8 )
     return;
   for ( i = 0; i < numPlayers_199998; ++i )
@@ -6707,7 +6670,7 @@ static void ReassignOfficers(const int16_t *officers, int count, int winner, int
 
 /* the losses, officers, experience and the state of the ships after a combat; result < 0: the defender won,
    666: nobody */
-void FinishCombat_4B184(int star, int populationLost, int result)
+void FinishCombat_4B184(int16_t star, int16_t populationLost, int16_t result)
 {
   int16_t officers[8];   /* without a ship */
   int numOfficers = 0;
@@ -6719,9 +6682,6 @@ void FinishCombat_4B184(int star, int populationLost, int result)
   int winner;
   int i;
 
-  star = (int16_t)star;
-  populationLost = (int16_t)populationLost;
-  result = (int16_t)result;
   if ( result < 0 )
     winner = combatDefender_19988E;
   else
@@ -6932,13 +6892,13 @@ static void AddBaseSpecials(type_combat_unit *unit, int playerId)
 }
 
 /* the space of one weapon of the base; 1.50 4C42C, 4C4E7, 4C62D, 4C7F3: ecx 10h */
-static int BaseWeaponSpace(int weapon, int percent, int mods)
+static int BaseWeaponSpace(int16_t weapon, int percent, int16_t mods)
 {
   return CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, g_orion150 ? 16 : 15, percent, mods);
 }
 
 /* beams of one kind for the given space, at most 99 in a slot; returns the next free slot */
-static int AddBaseBeams(type_combat_unit *unit, int slot, int weapon, int mods, int space, int maxCount)
+static int AddBaseBeams(type_combat_unit *unit, int slot, int16_t weapon, int16_t mods, int space, int maxCount)
 {
   int16_t count = space / BaseWeaponSpace(weapon, 0, mods);
 
@@ -6957,11 +6917,11 @@ static void AddBaseMissiles(type_combat_unit *unit, int slot, int space)
 {
   int weapon = GetBestMissile_56BFA(combatDefender_19988E);
   int level = DefenderWeaponLevel(weapon);
-  int ammo = weaponTypes_17F803[weapon].type == 1 ? 20 : 0;
+  int16_t ammo = weaponTypes_17F803[weapon].type == 1 ? 20 : 0;
   int16_t mods;
   int16_t count;
   int slots;
-  int inSlot;
+  int16_t inSlot;
 
   if ( g_orion150 )   /* 1.50 4C76B, 4C7D1, 4C7FA, 4C811, 4C81E: sub_1E3B7E, 1E3B99, 1E3C86, 1E3CF5, 1E3D13 */
   {
@@ -7004,7 +6964,7 @@ void SetupCombatBase_4BBD5(int size)
   int beamSpace;
   int16_t missileSpace;
   int weapon;
-  int mods;
+  int16_t mods;
   int slot;
   int i;
 
@@ -7072,7 +7032,7 @@ void SetupCombatBase_4BBD5(int size)
 
 
 //----- (0004C9F6) --------------------------------------------------------
-int sub_4C9F6( int a1)
+int sub_4C9F6( int16_t a1)
 {
   int v3; // esi
   type_combat_unit *v4; // eax
@@ -7082,7 +7042,6 @@ int sub_4C9F6( int a1)
   int result; // eax
   int16_t j; // cx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = a1;
   v4 = combatUnits_192864;
   if ( g_orion150 )   /* 1.50 04CA3C: sub_1E21D7 - the state bytes by sub_1E915F */
@@ -7146,11 +7105,11 @@ LABEL_4CA8A:
 
 
 //----- (0004CB1E) --------------------------------------------------------
-void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
+void PrepareShipInfoUnit_4CB1E(int16_t a1, int a2, int a3, int a4)
 {
   int v5; // edx
   _BYTE *v6; // eax
-  int v7; // esi
+  int16_t v7; // esi
   int v8; // edx
   int v9; // eax
   int16_t v10; // si
@@ -7159,18 +7118,17 @@ void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
   int v13; // edx
   int v14; // eax
   int v15; // edx
-  int v16; // eax
+  int16_t v16; // eax
   int v17; // edx
   type_ship *v18; // eax
   int v19; // esi
   type_ship *v20; // ecx
   type_ship *v21; // ecx
   int16_t v22; // dx
-  int v23; // eax
+  int16_t v23; // eax
   int v24; // edx
   int v25; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( byte_199CB4 == 1 )
     UpgradeShipToBestParts_5794B(a1);
   v5 = 129 * (int16_t)a1;
@@ -7397,9 +7355,8 @@ int sub_4CFE7()
 
 
 //----- (0004D10E) --------------------------------------------------------
-void sub_4D10E( int a1, int a2)
+void sub_4D10E( int16_t a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   switch ( a2 )
   {
     case 0:

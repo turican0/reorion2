@@ -4,7 +4,7 @@
 /* races screen (0x10A0A7 - 0x10C8E0) */
 
 //----- (0010A0A7) --------------------------------------------------------
-int sub_10A0A7(int a1, int a2, int a3)
+int sub_10A0A7(int a1, int a2, uint16_t a3)
 {
   int v3; // ecx
   unsigned int v4; // edx
@@ -349,7 +349,7 @@ LABEL_5:
 
 
 //----- (0010A5E3) --------------------------------------------------------
-void sub_10A5E3(int a1, int a2)
+void sub_10A5E3(int a1, int16_t a2)
 {
   int v3; // edx
   _BYTE *v4; // eax
@@ -357,7 +357,6 @@ void sub_10A5E3(int a1, int a2)
   int v6; // [esp+4h] [ebp-8h]
   char v7; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v7 = 1;
   v6 = 158 * *(uint8_t *)(a1 + 21);
   v3 = *(_DWORD *)(a1 + 22);
@@ -412,9 +411,8 @@ unsigned int sub_10A659(int a1)
 
 
 //----- (0010A689) --------------------------------------------------------
-int16_t sub_10A689(int a1, int a2, int a3)
+int16_t sub_10A689(int a1, int a2, int16_t a3)
 {
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   if ( *(_BYTE *)(a1 + 31) < *(_BYTE *)(a1 + 30) )
     sub_1173DC(a3);
   else
@@ -433,12 +431,12 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   int v4; // eax
   int v5; // ebx
   int v6; // edx
-  int v7; // esi
+  uint16_t v7; // esi
   _WORD *v8; // ecx
   int v9; // ebx
   _DWORD *v10; // edx
   int v11; // eax
-  int v12 = 0; // eax
+  uint16_t v12 = 0; // eax
   char *v13; // ebx
   int v14; // edx
   int v15; // eax
@@ -473,8 +471,8 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   _BYTE v45[32]; // [esp+2FCh] [ebp+52h] BYREF
   char v46[4]; // [esp+31Ch] [ebp+72h] BYREF
   _DWORD *v47; // [esp+320h] [ebp+76h]
-  int v48; // [esp+324h] [ebp+7Ah]
-  int v49; // [esp+328h] [ebp+7Eh]
+  uint16_t v48; // [esp+324h] [ebp+7Ah]
+  uint16_t v49; // [esp+328h] [ebp+7Eh]
 
   v34 = a1;   /* wave 181: v34 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
@@ -700,7 +698,7 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v34; // ebx
   int v35; // eax
   int v36; // eax
-  int v37 = 0; // eax
+  int16_t v37 = 0; // eax
   int v38; // eax
   int v39; // eax
   int v40; // eax
@@ -722,7 +720,7 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v56; // eax
   int v57; // eax
   char v58; // al
-  int v59; // eax
+  int16_t v59; // eax
   unsigned int v60; // eax
   int v61; // eax
   int v62; // eax
@@ -750,20 +748,20 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v84; // [esp+2E0h] [ebp+32h]
   int16_t *v85; // [esp+2E4h] [ebp+36h]
   int v86; // [esp+2E8h] [ebp+3Ah] BYREF
-  int v87; // [esp+2ECh] [ebp+3Eh]
+  int16_t v87; // [esp+2ECh] [ebp+3Eh]
   int v88; // [esp+2F0h] [ebp+42h] BYREF
   int16_t v89; // [esp+2F4h] [ebp+46h] BYREF
-  int v90; // [esp+2F8h] [ebp+4Ah]
+  int16_t v90; // [esp+2F8h] [ebp+4Ah]
   int v91; // [esp+2FCh] [ebp+4Eh] BYREF
   int16_t v92; // [esp+300h] [ebp+52h] BYREF
   int16_t v93; // [esp+304h] [ebp+56h] BYREF
   int16_t v94; // [esp+308h] [ebp+5Ah] BYREF
   int v95; // [esp+30Ch] [ebp+5Eh] BYREF
-  int v96; // [esp+310h] [ebp+62h] BYREF
-  unsigned int v97; // [esp+314h] [ebp+66h]
+  int16_t v96; // [esp+310h] [ebp+62h] BYREF
+  uint16_t v97; // [esp+314h] [ebp+66h]
   int16_t v98; // [esp+318h] [ebp+6Ah] BYREF
   int v99; // [esp+31Ch] [ebp+6Eh]
-  int v100; // [esp+320h] [ebp+72h]
+  int16_t v100; // [esp+320h] [ebp+72h]
   char v101; // [esp+324h] [ebp+76h]
   char v102; // [esp+328h] [ebp+7Ah]
   char v103; // [esp+32Ch] [ebp+7Eh]
@@ -1481,7 +1479,7 @@ void sub_10BFBD(int a1)
   int v8; // eax
   char *v9; // edi
   char *v10; // edi
-  int v11; // edx
+  int16_t v11; // edx
   char *v12; // edi
   char *v13; // edi
   int v14; // [esp+0h] [ebp-4Eh] BYREF
@@ -1489,9 +1487,9 @@ void sub_10BFBD(int a1)
   char v16[64]; // [esp+CCh] [ebp+7Eh] BYREF
   char v17[4]; // [esp+10Ch] [ebp+BEh] BYREF
   int16_t v18; // [esp+110h] [ebp+C2h] BYREF
-  int v19; // [esp+114h] [ebp+C6h]
-  int v20; // [esp+118h] [ebp+CAh]
-  int v21; // [esp+11Ch] [ebp+CEh]
+  int16_t v19; // [esp+114h] [ebp+C6h]
+  uint16_t v20; // [esp+118h] [ebp+CAh]
+  int16_t v21; // [esp+11Ch] [ebp+CEh]
   int16_t v22; // [esp+120h] [ebp+D2h] BYREF
 
   /* PORT (vlna 122): asm ma `enter 120h, 0` a hned za nim `push eax`, tedy
@@ -1723,7 +1721,7 @@ int sub_10C4E9(
 
 
 //----- (0010C670) --------------------------------------------------------
-char sub_10C670(int a1, int a2)
+char sub_10C670(int a1, int16_t a2)
 {
   int v3; // esi
   int16_t v4; // [esp+0h] [ebp-10h]
@@ -1770,7 +1768,7 @@ char sub_10C670(int a1, int a2)
 
 
 //----- (0010C7F6) --------------------------------------------------------
-char sub_10C7F6(int a1, int a2)
+char sub_10C7F6(int a1, int16_t a2)
 {
   uint16_t i; // di
   int16_t v5; // cx
@@ -1824,7 +1822,7 @@ void DrawRacesScreen_10C8E0()
   int v4 = 0; // eax
   char v5[100]; // [esp+0h] [ebp-78h] BYREF
   int v6; // [esp+64h] [ebp-14h]
-  int v7; // [esp+68h] [ebp-10h]
+  uint16_t v7; // [esp+68h] [ebp-10h]
   int v8; // [esp+6Ch] [ebp-Ch]
   char *v9; // [esp+70h] [ebp-8h]
   int v10; // [esp+74h] [ebp-4h]

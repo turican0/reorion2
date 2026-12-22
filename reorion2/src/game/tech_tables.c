@@ -338,8 +338,8 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
   int v9; // eax
   int v11; // eax
   int v13; // eax
-  int v15; // eax
-  int v17; // eax
+  int16_t v15; // eax
+  int16_t v17; // eax
   int v19; // eax
   int v20 = 0; // edx
   int v21; // ecx
@@ -476,13 +476,11 @@ int sub_5E3FF( int a1, int a2, int a3)
 
 
 //----- (0005E481) --------------------------------------------------------
-int sub_5E481( int a1, int a2)
+int sub_5E481( int16_t a1, int16_t a2)
 {
   int v3; // ecx
-  int result; // eax
+  int16_t result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = a1;
   LOWORD(result) = 1;
   if ( players_197F98[v3].traits[0] == 6 && (a2 == 86 || a2 == 195 || a2 == 141) )
@@ -505,7 +503,7 @@ int sub_5E481( int a1, int a2)
 
 
 //----- (0005E55F) --------------------------------------------------------
-void sub_5E55F( int a1)
+void sub_5E55F( int16_t a1)
 {
   int v2; // edx
   type_player *v3; // eax
@@ -538,7 +536,6 @@ void sub_5E55F( int a1)
   int16_t v33; // [esp+20h] [ebp-8h]
   int16_t v34; // [esp+24h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = players_197F98;
   players_197F98[v2].researchTopics[18] = 2;
@@ -737,14 +734,13 @@ void sub_5E55F( int a1)
 
 
 //----- (0005EAE9) --------------------------------------------------------
-int sub_5EAE9(int a1)
+int sub_5EAE9(int16_t a1)
 {
   int v1; // ebx
   int v2; // ecx
   int v3; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   v2 = (int16_t)a1;
   v3 = GetBestDrive_56726(a1);

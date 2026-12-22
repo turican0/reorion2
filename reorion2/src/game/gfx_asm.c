@@ -665,7 +665,7 @@ int sub_147ABC(int *a1, int a2, int *a3, unsigned int a4, unsigned int a5)
   int v7; // eax
   unsigned int v8; // eax
   unsigned int v9; // ecx
-  int v10; // ebx
+  int16_t v10; // ebx
   int v11; // eax
   int v12; // edx
   int v13; // eax

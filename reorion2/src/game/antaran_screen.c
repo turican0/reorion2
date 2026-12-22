@@ -34,7 +34,7 @@ unsigned int sub_14A27()
 
 
 //----- (00014AAC) --------------------------------------------------------
-int AntaranMessageScreen_14AAC( int a1, int16_t *a2)
+int AntaranMessageScreen_14AAC( int16_t a1, int16_t *a2)
 {
   int16_t v3; // si
   unsigned int v4; // edx
@@ -135,7 +135,7 @@ int16_t LoadAntaranRoom_14C83()
 
 
 //----- (00014D7C) --------------------------------------------------------
-char GetAntaranMessage_14D7C( int a1)
+char GetAntaranMessage_14D7C( int16_t a1)
 {
   int16_t v2; // ax
   char result = 0; // al
@@ -153,7 +153,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
 {
   int64_t v5; // rax
   int v7; // ecx
-  int v8; // ebx
+  int16_t v8; // ebx
   int v9; // eax
   int v10; // eax
 
@@ -256,14 +256,13 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
 
 
 //----- (00015085) --------------------------------------------------------
-int16_t sub_15085( int a1)
+int16_t sub_15085( int16_t a1)
 {
   int16_t result; // ax
   int16_t v2; // bx
   int16_t v3; // dx
   _BOOL1 v4; // zf
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 == 3 )
   {
     result = GetFadeStart_C5BB0();

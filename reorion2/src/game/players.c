@@ -75,7 +75,7 @@ char sub_E41DB(unsigned int a1)
 
 
 //----- (000E4204) --------------------------------------------------------
-char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int a3)
+char GivePlayerTech_E4204(type_player *a1, unsigned int a2, int16_t a3)
 {
   _BOOL1 v5; // zf
   _BYTE *i; // edx
@@ -203,12 +203,12 @@ LABEL_29:
 
 
 //----- (000E4410) --------------------------------------------------------
-void sub_E4410(int a1, unsigned int a2, int a3, int a4)
+void sub_E4410(int a1, unsigned int a2, int a3, int16_t a4)
 {
   _BOOL1 v5; // al
   char v6; // bl
   int v7; // esi
-  int v8; // edi
+  int16_t v8; // edi
   int v9; // eax
 
   if ( (int)a2 < 75 )
@@ -264,7 +264,7 @@ LABEL_21:
 
 
 //----- (000E44E0) --------------------------------------------------------
-void sub_E44E0(type_player *a1, int a2)
+void sub_E44E0(type_player *a1, int16_t a2)
 {
   signed int v3; // edx
   int v4; // eax
@@ -344,7 +344,7 @@ void sub_E4535(int a1)
 //----- (000E45FF) --------------------------------------------------------
 void sub_E45FF(int a1)
 {
-  int v2; // edi
+  int16_t v2; // edi
   int v3; // eax
   type_colony *v4; // ebx
   char *v5; // ebx
@@ -438,7 +438,7 @@ void sub_E45FF(int a1)
 
 
 //----- (000E481F) --------------------------------------------------------
-int sub_E481F(type_colony *a1, int a2, int a3)
+int sub_E481F(type_colony *a1, int a2, int16_t a3)
 {
   int v5; // esi
   int v6; // eax
@@ -486,7 +486,7 @@ int sub_E481F(type_colony *a1, int a2, int a3)
 
 
 //----- (000E493A) --------------------------------------------------------
-int sub_E493A( int a1, int a2, int a3, int a4)
+int sub_E493A( int16_t a1, int a2, int16_t a3, int16_t a4)
 {
   int v5; // ecx
   int v6; // eax
@@ -499,8 +499,6 @@ int sub_E493A( int a1, int a2, int a3, int a4)
   int v13; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v5 = 10;
   do
   {
@@ -578,7 +576,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
 
 
 //----- (000E4AB3) --------------------------------------------------------
-void sub_E4AB3( int a1, int a2, int a3)
+void sub_E4AB3( int16_t a1, int16_t a2, int a3)
 {
   int v5; // edx
   int v6; // eax
@@ -586,8 +584,6 @@ void sub_E4AB3( int a1, int a2, int a3)
   type_star *v8; // edi
   int16_t i; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   stars_19306C[a1].surrenderTo[a2] = a3;
   v5 = numPlayers_199998;
   while ( v5 > 0 )
@@ -614,7 +610,7 @@ void sub_E4AB3( int a1, int a2, int a3)
 
 
 //----- (000E4B5F) --------------------------------------------------------
-void sub_E4B5F_131( int a1, int a2)
+void sub_E4B5F_131( int16_t a1, int16_t a2)
 {
   type_player *v2; // esi
   type_player *v3; // ecx
@@ -630,8 +626,6 @@ void sub_E4B5F_131( int a1, int a2)
   int v13; // ebx
   int v16; // [esp+8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &players_197F98[a1];
   v3 = &players_197F98[a2];
   v4 = &ships_197F9C[numShips_199994];
@@ -699,7 +693,7 @@ _BOOL1 IsIndependentOf_E4CD2(int a1, int a2)
 
 
 //----- (000E4D06) --------------------------------------------------------
-void SubmitToPlayer_E4D06( int a1, int a2)
+void SubmitToPlayer_E4D06( int16_t a1, int a2)
 {
   int v2; // esi
   int v3; // ebx
@@ -707,7 +701,6 @@ void SubmitToPlayer_E4D06( int a1, int a2)
   int v5; // ebx
   int16_t i; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = numPlayers_199998;
   players_197F98[a1].unknown3680[18] = a2;
   v3 = v2;
@@ -1355,11 +1348,11 @@ char sub_E57F4(int a1)
 
 
 //----- (000E5832) --------------------------------------------------------
-void sub_E5832(int a1, int a2, int a3, int16_t *a4)
+void sub_E5832(int16_t a1, int a2, int a3, int16_t *a4)
 {
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   char *i; // ebx
-  int v6 = 0; // eax
+  int16_t v6 = 0; // eax
   type_player *v7; // ebx
   type_player *v8; // esi
   int j; // eax
@@ -1374,7 +1367,7 @@ void sub_E5832(int a1, int a2, int a3, int16_t *a4)
   int v18; // edx
   int v19; // ecx
   int16_t v20; // [esp+4h] [ebp-18h]
-  int v21; // [esp+8h] [ebp-14h]
+  int16_t v21; // [esp+8h] [ebp-14h]
   int v22; // [esp+Ch] [ebp-10h]
   int v23; // [esp+10h] [ebp-Ch]
   int v24; // [esp+14h] [ebp-8h]
@@ -1511,15 +1504,14 @@ int sub_E5B17( int a1)
 
 
 //----- (000E5B69) --------------------------------------------------------
-int GetPopulationAtStar_E5B69( int a1, int a2)
+int GetPopulationAtStar_E5B69( int16_t a1, int a2)
 {
   int v4; // ebx
-  int v5; // edx
+  int16_t v5; // edx
   int v6; // eax
   int v7; // eax
   type_colony *v8; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = 10;
   v5 = 0;
   while ( 1 )
@@ -1553,7 +1545,7 @@ int sub_E5BD8(int a1, int a2)
 /* wave 184: rewritten from asm E5BE3-E5CD3 (moved-ebp frame: enter 0E0h; push eax/ebx;
    sub ebp, 82h). a1 = eax player, a2 = edx, a3 = ebx (1 = take from the best half).
    Picks a star from sub_E5CD4's list by the player's colonies there (random). */
-int sub_E5BE3(int a1, int a2, int a3)
+int sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v62 = (int16_t)a1;  // [ebp-62h] push eax
   int16_t v66 = (int16_t)a3;  // [ebp-66h] push ebx
@@ -1596,7 +1588,7 @@ int sub_E5BE3(int a1, int a2, int a3)
 
 
 //----- (000E5CD4) --------------------------------------------------------
-int sub_E5CD4( int a1, int a2, int a3)
+int sub_E5CD4( int16_t a1, int16_t a2, int a3)
 {
   int v3; // edi
   uint8_t* v4; // esi
@@ -1610,8 +1602,6 @@ int sub_E5CD4( int a1, int a2, int a3)
   int16_t v16; // [esp+18h] [ebp-8h]
   int16_t v17; // [esp+1Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_18 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v17 = *(_WORD *)((uint8_t *)&players_197F98[a2] + 804);
   v16 = 0;
   v3 = 0;

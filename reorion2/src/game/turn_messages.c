@@ -473,7 +473,7 @@ LABEL_67:
 #undef sprintf
 
 //----- (000EF629) --------------------------------------------------------
-uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6)
+uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, uint16_t a5, int16_t a6)
 {
   uint8_t result; // al
   uint8_t v7; // dl
@@ -483,7 +483,6 @@ uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6)
   uint8_t v11; // al
   char *v12; // edi
 
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_14 is read as a word */
   result = a6;
   if ( byte_1AAB24[a6] )
   {
@@ -531,7 +530,7 @@ uint8_t AddTurnMessage_EF629(int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (000EF6BE) --------------------------------------------------------
-uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, int a5)
+uint8_t AddTurnMessageAllPlayers_EF6BE(int a1, int a2, int a3, int a4, uint16_t a5)
 {
   int i; // edx
   uint8_t result = 0; // al
@@ -812,7 +811,7 @@ void sub_EF827()
 
 
 //----- (000EFABA) --------------------------------------------------------
-int sub_EFABA( int a1, int a2)
+int sub_EFABA( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int16_t v3; // di
@@ -821,7 +820,6 @@ int sub_EFABA( int a1, int a2)
   int16_t v6; // dx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = netScreenState_192680->unknown243;
   v4 = 36 * a2 + 65 + netScreenState_192680->unknown245;
@@ -844,7 +842,7 @@ int sub_EFABA( int a1, int a2)
 //----- (000EFB50) --------------------------------------------------------
 int sub_EFB50()
 {
-  int v0; // eax
+  int16_t v0; // eax
   int v1; // edx
   int16_t v2; // di
   type_player *v3; // edx
@@ -854,7 +852,7 @@ int sub_EFB50()
   int result; // eax
   uint16_t v8; // dx
   int v9; // [esp+0h] [ebp-Ch]
-  int v10; // [esp+8h] [ebp-4h]
+  int16_t v10; // [esp+8h] [ebp-4h]
 
   ClearFields_11C2F0();
   v10 = 0;
@@ -931,7 +929,7 @@ int sub_EFCEA(int a1, int a2)
   _BYTE v9[8]; // [esp+50h] [ebp-24h] BYREF
   _BYTE v10[8]; // [esp+58h] [ebp-1Ch] BYREF
   int v11; // [esp+60h] [ebp-14h]
-  int v12; // [esp+64h] [ebp-10h]
+  int16_t v12; // [esp+64h] [ebp-10h]
   _BYTE v13[4]; // [esp+68h] [ebp-Ch] BYREF
   _BYTE v14[4]; // [esp+6Ch] [ebp-8h] BYREF
   char v15[4]; // [esp+70h] [ebp-4h] BYREF

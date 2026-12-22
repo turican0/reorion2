@@ -4,7 +4,7 @@
 /* build list and build queue (0xAF6DC - 0xB4733) */
 
 //----- (000AF6DC) --------------------------------------------------------
-int GetBuildingPicture_AF6DC( int a1, int a2, int a3)
+int GetBuildingPicture_AF6DC( int16_t a1, int16_t a2, int16_t a3)
 {
   int v5; // ebx
   char *v6; // eax
@@ -13,9 +13,6 @@ int GetBuildingPicture_AF6DC( int a1, int a2, int a3)
   _BYTE v10[28]; // [esp+0h] [ebp-20h] BYREF
   int v11; // [esp+1Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v5 = a3 - 1;
   v6 = (char *)GetEString_CDF5C(201);
   sprintf(v10, v6, v5 / 10);
@@ -39,11 +36,10 @@ _DWORD *sub_AF74F()
 
 
 //----- (000AF76F) --------------------------------------------------------
-int sub_AF76F( int a1)
+int sub_AF76F( int16_t a1)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = sub_AF7B4(colonies_192B18[curColony_19F7A8].owner, a1, curColony_19F7A8);
   if ( (int16_t)result != -1 )
     ships_197F9C[(int16_t)result].status = 6;
@@ -52,7 +48,7 @@ int sub_AF76F( int a1)
 
 
 //----- (000AF7B4) --------------------------------------------------------
-int sub_AF7B4(int a1, int a2, int a3)
+int sub_AF7B4(int16_t a1, int a2, int16_t a3)
 {
   int v3; // eax
   int16_t v4; // cx
@@ -73,9 +69,7 @@ int sub_AF7B4(int a1, int a2, int a3)
   int v20; // [esp+1F8h] [ebp-8h]
   int v21; // [esp+1FCh] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_200 (word ptr): read as a word */
   v18 = a1;   /* wave 181: v18 saved by the prologue (push eax) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   /* vlna 89g: `enter 1FCh, 0 / push eax` - ulozene EAX lezi na [ebp-200h],
      coz je var_200 = v18, tedy SPILLNUTY registrovy argument: VLASTNIK lodi.
      IDA ho nechala neinicializovany, takze hledani volneho slotu porovnavalo
@@ -158,7 +152,7 @@ char sub_AFA36( int a1)
 
 
 //----- (000AFA5C) --------------------------------------------------------
-int sub_AFA5C(int a1, int a2, int a3, int a4)
+int sub_AFA5C(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   SetFontStyleShadow_120CCB(3, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
@@ -174,12 +168,11 @@ int sub_AFA5C(int a1, int a2, int a3, int a4)
 
 
 //----- (000AFAB9) --------------------------------------------------------
-void sub_AFAB9(int a1, int a2)
+void sub_AFAB9(int a1, int16_t a2)
 {
   int v2; // ebx
   int v3; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 != word_1828BC )
   {
     word_1828BA = -1;
@@ -194,12 +187,11 @@ void sub_AFAB9(int a1, int a2)
 //----- (000AFB0D) --------------------------------------------------------
 /* wave 182: rewritten from the asm - text a4 of the help file at
    (a1, a2), width a3 (Hex-Rays saw 28 stack arguments). */
-int sub_AFB0D(int a1, int a2, int a3, int a4)
+int sub_AFB0D(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   char v5[1332]; // [ebp-548h]
   char v6[20]; // [ebp-14h]
 
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   GetHelpLbxName_A6547(v6);
   SetFontStyleShadow_120CCB(3, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
@@ -308,9 +300,9 @@ LABEL_3:
 
 
 //----- (000AFD42) --------------------------------------------------------
-void sub_AFD42(int a1)
+void sub_AFD42(int16_t a1)
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int64_t v1; // rax
   char *v2; // eax
   int v3; // [esp-Ch] [ebp-208h]
@@ -321,7 +313,6 @@ void sub_AFD42(int a1)
   char v8[500]; // [esp+4h] [ebp-1F8h] BYREF
   type_player *v9; // [esp+1F8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_1FC (word ptr): read as a word */
   v7 = a1;   /* wave 184: spilled by `push eax` after enter */
   v0 = 0;
   WORD2(v1) = 0;
@@ -967,7 +958,7 @@ _DWORD *LoadColonyBuildingGraphics_B0A24()
 
 
 //----- (000B0A9C) --------------------------------------------------------
-void sub_B0A9C( int a1)
+void sub_B0A9C( int16_t a1)
 {
   SetWindow_128AB6(203, 9, 285, 103);
   EnableClipping_12B634();
@@ -980,11 +971,10 @@ void sub_B0A9C( int a1)
 //----- (000B0AE3) --------------------------------------------------------
 /* wave 182: rewritten from the asm (Hex-Rays: "call analysis failed"); the
    jmp to 0xB065D is the shared epilogue of DrawBuildItemInfo_B3328. */
-void sub_B0AE3(int a1)
+void sub_B0AE3(int16_t a1)
 {
-  int v1; // [ebp-4h]
+  int16_t v1; // [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( buildingTypes_17EB3D[(int16_t)a1].unknown14 == 7 )
     FlicDrawCentered_C5CFF(244, 56, (int16_t *)(intptr_t)sub_BE306(a1));
   else
@@ -1006,7 +996,7 @@ void sub_B0AE3(int a1)
    Hex-Rays read the arguments as uninitialized locals (v4, v16, v17) and the
    bit test ran on garbage (crash). a1 = weapon slot (id, mod bits at +5),
    a2 = output buffer, a3 (bl) = list the other mods, a4 (cl) > 1 = 2nd name set. */
-int64_t sub_B0BAE(int16_t *a1, int a2, int a3, unsigned int a4)
+int64_t sub_B0BAE(int16_t *a1, int a2, char a3, uint8_t a4)
 {
   char v18[500]; // [ebp-5E4h] other mods
   char v19[500]; // [ebp-3F0h] mods 1 and 2, each followed by " "
@@ -1042,7 +1032,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
 {
   char *v4; // eax
   int64_t v5; // rax
-  int v6; // eax
+  int16_t v6; // eax
   int v7; // ebx
   int16_t v8; // ax
   char *v9; // eax
@@ -1072,7 +1062,7 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
   int v33; // eax
   char *v34; // eax
   int v35; // eax
-  int v36; // eax
+  int16_t v36; // eax
   int v37; // edx
   int16_t v38; // cx
   int64_t v39; // rax
@@ -1109,9 +1099,9 @@ char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
   int v73; // [esp+C68h] [ebp-1Ch]
   int v74; // [esp+C6Ch] [ebp-18h]
   int v75; // [esp+C70h] [ebp-14h]
-  int v76; // [esp+C74h] [ebp-10h]
-  int v77; // [esp+C78h] [ebp-Ch]
-  int v78; // [esp+C7Ch] [ebp-8h]
+  int16_t v76; // [esp+C74h] [ebp-10h]
+  int16_t v77; // [esp+C78h] [ebp-Ch]
+  int16_t v78; // [esp+C7Ch] [ebp-8h]
   char v79; // [esp+C80h] [ebp-4h]
 
   memcpy(v65, "\x17t\x07T0,5,124.", 13);   /* B0D06: 13 bytes from word_AF742 */
@@ -1318,16 +1308,15 @@ void sub_B124A(int a1)
 
 
 //----- (000B12AC) --------------------------------------------------------
-void sub_B12AC(int a1)
+void sub_B12AC(int16_t a1)
 {
   int16_t v1; // bx
-  int v2; // esi
+  int16_t v2; // esi
   int16_t v3; // cx
   int v4; // edi
   int16_t v5; // dx
-  int v6; // [esp+0h] [ebp-4h] BYREF
+  int16_t v6; // [esp+0h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   v2 = -(a1 + 50);
   v3 = a1;
@@ -1354,14 +1343,13 @@ void sub_B12AC(int a1)
 
 
 //----- (000B13A0) --------------------------------------------------------
-void sub_B13A0(int a1)
+void sub_B13A0(int16_t a1)
 {
-  int v1; // edi
+  int16_t v1; // edi
   int16_t v2; // cx
   int v3; // esi
-  int v4; // [esp+0h] [ebp-4h] BYREF
+  int16_t v4; // [esp+0h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = -(a1 + 100);
   v2 = a1;
   if ( (int16_t)a1 <= -100 )
@@ -1429,9 +1417,8 @@ void HighlightBuildListItem_B1458()
 
 
 //----- (000B16F0) --------------------------------------------------------
-int sub_B16F0( int a1)
+int sub_B16F0( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   switch ( a1 )
   {
     case -12:
@@ -1663,13 +1650,11 @@ LABEL_45:
 
 
 //----- (000B1C5D) --------------------------------------------------------
-int FindBuildQueueItem_B1C5D( int a1, int a2)
+int FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
 {
   int result; // eax
   int v4; // ebx
 
-  a1 = (int16_t)a1;   /* wave 183: asm uses cx / dx only (callers pass a dirty high word) */
-  a2 = (int16_t)a2;
   for ( result = 0; (int16_t)result < 7; ++result )
   {
     if ( a2 <= 0 || a2 >= 49 )
@@ -1707,11 +1692,10 @@ int FindBuildQueueItem_B1C5D( int a1, int a2)
 
 
 //----- (000B1D57) --------------------------------------------------------
-int sub_B1D57( int a1)
+int sub_B1D57( int16_t a1)
 {
   int i; // edx
 
-  a1 = (int16_t)a1;   /* wave 183: 16-bit compares in asm */
   for ( i = 0; (int16_t)i < 7; ++i )
   {
     if ( a1 <= 0 || a1 >= 49 )
@@ -1748,14 +1732,12 @@ int sub_B1D57( int a1)
 
 
 //----- (000B1E19) --------------------------------------------------------
-int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
+int16_t RemoveBuildQueueItem_B1E19_131( int16_t a1, int16_t a2)
 {
   int16_t result; // ax
   int v4; // eax
   type_ship *v5; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = colonies_192B18[a1].buildQueue[a2];
   if ( a2 != -1 )
   {
@@ -1773,7 +1755,7 @@ int16_t RemoveBuildQueueItem_B1E19_131( int a1, int a2)
 
 
 //----- (000B1E77) --------------------------------------------------------
-int16_t RemoveRefitFromQueue_B1E77( int a1)
+int16_t RemoveRefitFromQueue_B1E77( int16_t a1)
 {
   int16_t v1; // cx
   int v2; // esi
@@ -1792,7 +1774,6 @@ int16_t RemoveRefitFromQueue_B1E77( int a1)
   int v15; // eax
   int16_t v16; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   v2 = a1;
   result = word_1828AC[a1];
@@ -1862,12 +1843,10 @@ LABEL_20:
 
 
 //----- (000B206F) --------------------------------------------------------
-void RemoveBuildItemFromQueue_B206F( int a1, int a2)
+void RemoveBuildItemFromQueue_B206F( int16_t a1, int16_t a2)
 {
   int16_t i; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   for ( i = FindBuildQueueItem_B1C5D(a1, a2); i != -1; i = FindBuildQueueItem_B1C5D(a1, a2) )
     RemoveBuildQueueItem_B1E19(a1, i);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB1E73 je epilog funkce */
@@ -1875,12 +1854,11 @@ void RemoveBuildItemFromQueue_B206F( int a1, int a2)
 
 
 //----- (000B20A1) --------------------------------------------------------
-int16_t ClearBuildQueue_B20A1( int a1)
+int16_t ClearBuildQueue_B20A1( int16_t a1)
 {
   int16_t i; // bx
   int16_t result = 0; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   for ( i = 0; i < 7; ++i )
     result = RemoveBuildQueueItem_B1E19(a1, 0);
   return result;
@@ -1890,7 +1868,7 @@ int16_t ClearBuildQueue_B20A1( int a1)
 //----- (000B20BD) --------------------------------------------------------
 int sub_B20BD()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int16_t i; // dx
   int result = 0; // eax
 
@@ -1967,7 +1945,7 @@ void QueueShipRefit_B2190()
   int v3; // eax
   type_ship *v4; // eax
   int64_t v5; // rax
-  int v6; // eax
+  uint16_t v6; // eax
   int64_t v7; // rax
   int16_t v8; // [esp+4h] [ebp-4h]
 
@@ -2027,7 +2005,7 @@ void QueueShipRefit_B2190()
 
 
 //----- (000B230D) --------------------------------------------------------
-void sub_B230D_131( int a1, int a2)
+void sub_B230D_131( int16_t a1, int a2)
 {
   int16_t v2; // bx
   int16_t v3; // si
@@ -2041,7 +2019,6 @@ void sub_B230D_131( int a1, int a2)
   int v11; // eax
   int16_t v12; // [esp+0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = word_1828AC[a1];
@@ -2086,15 +2063,15 @@ void sub_B230D_131( int a1, int a2)
 
 
 //----- (000B23FA) --------------------------------------------------------
-int sub_B23FA( int a1, int a2, int a3)
+int sub_B23FA( int a1, int16_t a2, int16_t a3)
 {
   int16_t i; // bx
-  int v5; // edx
+  int16_t v5; // edx
   int result = 0; // eax
   int v7; // edx
   int v8; // eax
   int v9; // edx
-  int v10; // edx
+  int16_t v10; // edx
   int v11; // eax
 
   for ( i = 0; i < 7; ++i )
@@ -2155,9 +2132,9 @@ LABEL_13:
 
 
 //----- (000B2501) --------------------------------------------------------
-int16_t sub_B2501(int a1, int a2)
+int16_t sub_B2501(int16_t a1, int16_t a2)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // eax
   int v4; // ebx
   int16_t result; // ax
@@ -2218,7 +2195,7 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
   char v40; // al
   int v41; // eax
   int v42; // eax
-  int v43; // eax
+  uint16_t v43; // eax
   int v44; // eax
   int v45; // eax
   int16_t ii; // bx
@@ -2242,9 +2219,9 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
   _BYTE *v65; // [esp-4h] [ebp-210h]
   _BYTE v66[500]; // [esp+0h] [ebp-20Ch] BYREF
   int v68; // [esp+1F8h] [ebp-14h]
-  int v69; // [esp+1FCh] [ebp-10h]
+  int16_t v69; // [esp+1FCh] [ebp-10h]
   int v70; // [esp+200h] [ebp-Ch]
-  int k; // [esp+204h] [ebp-8h]
+  int16_t k; // [esp+204h] [ebp-8h]
   char v72; // [esp+208h] [ebp-4h]
 
   v72 = 0;
@@ -2682,14 +2659,13 @@ LABEL_113:
 
 
 //----- (000B2FFA) --------------------------------------------------------
-_BYTE *GetBuildItemName_B2FFA( int a1)
+_BYTE *GetBuildItemName_B2FFA( int16_t a1)
 {
   _BYTE *result; // eax
   char *v2; // eax
   int v3; // [esp-Ch] [ebp-Ch]
   _BYTE *v4; // [esp-8h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 > 0 && a1 < 49 )
     return (_BYTE *)GetTechName_BB40D(a1);   /* vlna 89d: uz je to skutecny ukazatel */
   if ( a1 > -100 )
@@ -2769,14 +2745,14 @@ void sub_B306F()
 //----- (000B325A) --------------------------------------------------------
 void sub_B325A()
 {
-  int v0; // edi
-  int v1; // esi
+  int16_t v0; // edi
+  int16_t v1; // esi
   int16_t v2; // cx
   _BYTE *v3; // eax
   int16_t v4; // dx
   int16_t v5; // dx
   int v6; // eax
-  int v7; // [esp+0h] [ebp-4h]
+  int16_t v7; // [esp+0h] [ebp-4h]
 
   v0 = 329;
   v7 = 350;
@@ -2840,7 +2816,7 @@ void DrawBuildItemInfo_B3328()
   char *v23; // eax
   int16_t v24; // dx
   int v25; // eax
-  int v26; // eax
+  int16_t v26; // eax
   _BYTE *v27; // eax
   _BYTE *v28; // eax
   int16_t v29; // dx
@@ -3079,7 +3055,7 @@ LABEL_14:
 
 
 //----- (000B3B56) --------------------------------------------------------
-void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
+void PrintBuildItemCosts_B3B56( int16_t a1, int16_t a2, _WORD *a3)
 {
   char *v5; // eax
   char *v6; // eax
@@ -3095,8 +3071,6 @@ void PrintBuildItemCosts_B3B56( int a1, int a2, _WORD *a3)
   int v16; // [esp+1F4h] [ebp+272h]
   int v17; // [esp+1F8h] [ebp+276h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v16 = a2;
   v11 = (int16_t)GetBuildItemCost_E0DD6(&colonies_192B18[a1], a2);
   v5 = (char *)GetEString_CDF5C(242);
@@ -3422,11 +3396,10 @@ void sub_B4379()
 
 
 //----- (000B4383) --------------------------------------------------------
-_BYTE *sub_B4383( int a1)
+_BYTE *sub_B4383( int16_t a1)
 {
   _BYTE *result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = RemoveArrayItem_1331D2(a1, (int)&dword_19DEC0, 15, 25);
   --word_19DEBC;
   return result;
@@ -3511,9 +3484,8 @@ unsigned int sub_B43A6()
 
 
 //----- (000B44EB) --------------------------------------------------------
-unsigned int sub_B44EB( int a1)
+unsigned int sub_B44EB( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   RemoveArrayItem_1331D2(a1, (int)&dword_19DEC0, 15, 25);
   --word_19DEBC;
   return sub_B43A6();
@@ -3521,11 +3493,10 @@ unsigned int sub_B44EB( int a1)
 
 
 //----- (000B4523) --------------------------------------------------------
-int sub_B4523( int a1)
+int sub_B4523( int16_t a1)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   result = 15 * a1;
   switch ( byte_19DECD[result] )
   {
@@ -3563,11 +3534,10 @@ LABEL_10:
 
 
 //----- (000B45D4) --------------------------------------------------------
-int sub_B45D4( int a1)
+int sub_B45D4( int16_t a1)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 15 * a1;
   if ( !byte_19DECD[result] )
   {
@@ -3579,12 +3549,11 @@ int sub_B45D4( int a1)
 
 
 //----- (000B4606) --------------------------------------------------------
-void sub_B4606( int a1)
+void sub_B4606( int16_t a1)
 {
   int v2; // esi
   int16_t v3; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 15 * a1;
   v3 = *(_WORD *)(*(int *)((char *)&dword_19DEC0 + v2) + 6);
   if ( byte_19DECE[v2] )
@@ -3643,7 +3612,7 @@ void sub_B46CF()
 
 
 //----- (000B4733) --------------------------------------------------------
-int sub_B4733( int a1, int a2, int a3, int a4)
+int sub_B4733( int16_t a1, char a2, char a3, char a4)
 {
   _BOOL2 v5; // di
   int16_t v6; // dx
@@ -3655,7 +3624,6 @@ int sub_B4733( int a1, int a2, int a3, int a4)
   char v12; // [esp+8h] [ebp-8h]
   char v13; // [esp+Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v13 = a2;
   v12 = a3;
   v5 = sub_BBD37(a1, &v10, &v11);

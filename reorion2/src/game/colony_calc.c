@@ -48,7 +48,7 @@ int sub_E0A49(int a1, unsigned int a2)
 
 
 //----- (000E0A93) --------------------------------------------------------
-int sub_E0A93(int a1, unsigned int a2, int a3)
+int sub_E0A93(int a1, unsigned int a2, int16_t a3)
 {
   _BOOL1 v5; // al
   int v6; // eax
@@ -56,7 +56,6 @@ int sub_E0A93(int a1, unsigned int a2, int a3)
   int v8; // ebx
   uint8_t v10; // [esp+0h] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v5 = a3 < 8 && players_197F98[a3].traits[23] || a3 == 8;
   v10 = v5;
   v6 = a2;
@@ -167,11 +166,10 @@ int sub_E0B4F_131(int16_t *a1, int a2)
 
 
 //----- (000E0C1D) --------------------------------------------------------
-int sub_E0C1D_131(char *a1, int a2)
+int sub_E0C1D_131(char *a1, int16_t a2)
 {
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = (int16_t)sub_E0A93(
                       planets_1930D4[*((int16_t *)a1 + 1)].size,
                       (uint8_t)a1[226],
@@ -282,7 +280,7 @@ int sub_E0D98(unsigned int a1, int a2)
 
 
 //----- (000E0DD6) --------------------------------------------------------
-int GetBuildItemCost_E0DD6(type_colony *a1, int a2)
+int GetBuildItemCost_E0DD6(type_colony *a1, int16_t a2)
 {
   int v2; // ebx
   int16_t v3; // ax
@@ -292,7 +290,6 @@ int GetBuildItemCost_E0DD6(type_colony *a1, int a2)
   int v8; // [esp+4h] [ebp-8h] BYREF
   int v9; // [esp+8h] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 0;
   if ( a2 <= 0 || a2 >= 49 )
   {
@@ -467,7 +464,7 @@ int GetColonyBuyCost_E1085(type_colony *a1)
 
 
 //----- (000E109D) --------------------------------------------------------
-int BuyColonyProduction_E109D( int a1)
+int BuyColonyProduction_E109D( int16_t a1)
 {
   type_colony *v1; // ebx
   int v2; // edx
@@ -476,7 +473,6 @@ int BuyColonyProduction_E109D( int a1)
   int v5; // eax
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &colonies_192B18[a1];
   v2 = 3753 * v1->owner + (uint8_t*)players_197F98;
   v3 = GetColonyBuyCost_E1085(v1);   /* wave 182: 0xE10C1 - BUY paid garbage */
@@ -491,12 +487,11 @@ int BuyColonyProduction_E109D( int a1)
 
 
 //----- (000E10EA) --------------------------------------------------------
-_BOOL1 sub_E10EA( int a1)
+_BOOL1 sub_E10EA( int16_t a1)
 {
   type_colony *v1; // ecx
   int v2; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &colonies_192B18[a1];
   v2 = CalcBuyCost_E1002(((char *)v1), v1->buildQueue[0], (int16_t)v1->buildProgress);   /* wave 184: E1120 cmp eax - the cost was dropped */
   return v2 <= players_197F98[v1->owner].bc;
@@ -565,9 +560,8 @@ void sub_E116F(int a1)
 
 
 //----- (000E11BC) --------------------------------------------------------
-int8_t CanColonyBuild_E11BC(type_colony *a1, int a2)
+int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   /* wave 182: rewritten from the asm (0xE11BC..0xE1834). Can colony ((char *)a1) build
      item a2: 0 = no, 1 = yes, 2 = not now (already there / not needed).
      Hex-Rays had lost the whole decision tree and the result (al). */
@@ -1047,7 +1041,7 @@ LABEL_70:
 int UpdateColonyClimate_E1CED(char *a1)
 {
   char v2; // al
-  int result; // eax
+  int16_t result; // eax
 
   v2 = planets_1930D4[*((int16_t *)a1 + 1)].climate;
   a1[226] = v2;
@@ -1141,7 +1135,7 @@ char UpdateColonyMainOutput_E1E1F(type_colony *a1)
 
 
 //----- (000E1E84) --------------------------------------------------------
-void RecalculateColonyFull_E1E84(char *a1, int a2)
+void RecalculateColonyFull_E1E84(char *a1, int16_t a2)
 {
   RecalculateColony_E1D59((type_colony *)a1);
   sub_DF8F0(*a1, a1, a2);
@@ -1149,11 +1143,10 @@ void RecalculateColonyFull_E1E84(char *a1, int a2)
 
 
 //----- (000E1E96) --------------------------------------------------------
-int GetResearchFieldCost_E1E96(int a1, int a2)
+int GetResearchFieldCost_E1E96(int a1, int16_t a2)
 {
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = 0;
   if ( a2 > 0 )
   {
@@ -1264,7 +1257,7 @@ int CalcTribute_E1FC7(int a1, int a2)
 //----- (000E2000) --------------------------------------------------------
 void CalcPlayerExpenses_E2000(int a1, int a2)
 {
-  int v4; // eax
+  int16_t v4; // eax
   unsigned int v5; // ebx
   int16_t v6; // ax
   int v7; // eax
@@ -1295,7 +1288,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   int v32; // ebx
   int v33; // esi
   int v34; // esi
-  int v35; // eax
+  int16_t v35; // eax
   _DWORD v36[9]; // [esp+0h] [ebp-58h] BYREF
   int v37; // [esp+24h] [ebp-34h]
   int v38; // [esp+28h] [ebp-30h]
@@ -1309,7 +1302,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   int v46; // [esp+48h] [ebp-10h]
   int v47; // [esp+4Ch] [ebp-Ch]
   int v48; // [esp+50h] [ebp-8h]
-  int v49; // [esp+54h] [ebp-4h]
+  int16_t v49; // [esp+54h] [ebp-4h]
 
   v4 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
   v42 = -1;
@@ -1395,7 +1388,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   v48 = v9 + 5;
   if ( g_orion150 )   /* 1.50 0E21FF: sub_1E185D - (v9 + 5 - F8) * F9 + F8 + v39 * FA (bytes 23CEF8..FA) */
   {
-    int f8 = *(int8_t *)Hook150_Eseg(0x23CEF8);
+    int16_t f8 = *(int8_t *)Hook150_Eseg(0x23CEF8);
 
     v12 = v41 + v40 + (int16_t)((v9 + 5 - f8) * *(int8_t *)Hook150_Eseg(0x23CEF9) + f8)
         + v39 * *(int8_t *)Hook150_Eseg(0x23CEFA) + 3 * v10 + v44;
@@ -1769,12 +1762,11 @@ LABEL_31:
 
 
 //----- (000E2A70) --------------------------------------------------------
-void UpdateColony_E2A70( int a1, int a2)
+void UpdateColony_E2A70( int16_t a1, int16_t a2)
 {
   int v2; // eax
   char *v3; // ebx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 361 * a1;
   v3 = (char *)(v2 + (uint8_t*)colonies_192B18);
   if ( !colonies_192B18[a1].isOutpost )
@@ -1787,15 +1779,13 @@ void UpdateColony_E2A70( int a1, int a2)
 
 
 //----- (000E2AB1) --------------------------------------------------------
-void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
+void RecalcPlayerColoniesAtStar_E2AB1( int16_t a1, int16_t a2, int16_t a3)
 {
   int i;
   int16_t planet;
   int16_t colonyIndex;
   type_colony *colony;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   /* bug of the original: 092FCA asks for star -1 (a leader who was nowhere before) and reads the memory
      in front of the stars; the port skips it */
   for ( i = 4; i >= 0 && a1 >= 0; --i )
@@ -1818,7 +1808,7 @@ void RecalcPlayerColoniesAtStar_E2AB1( int a1, int a2, int a3)
 
 
 //----- (000E2B31) --------------------------------------------------------
-_BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
+_BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
 {
   type_colony *v2; // edx
   int16_t i; // cx
@@ -1898,12 +1888,11 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int a2)
 
 
 //----- (000E2D09) --------------------------------------------------------
-void RecalcPlayerColonies_E2D09( int a1, int a2)
+void RecalcPlayerColonies_E2D09( int16_t a1, int16_t a2)
 {
   type_colony *v3; // edx
   int v4 = 0; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   sub_DF8F0(a1, 0, a2);
   v3 = &colonies_192B18[numColonies_199996];
   while ( v3 > colonies_192B18 )
@@ -1923,7 +1912,7 @@ void RecalcPlayerColonies_E2D09( int a1, int a2)
 
 
 //----- (000E2D72) --------------------------------------------------------
-int UpdatePlayerColonies_E2D72(int a1, int a2)
+int UpdatePlayerColonies_E2D72(int a1, int16_t a2)
 {
   int16_t v2; // bx
   type_colony *v3; // edx
@@ -1964,7 +1953,7 @@ void sub_E2DCA(char *a1)
   int16_t v13; // bx
   char *v14; // esi
   int16_t v15; // di
-  int j; // esi
+  int16_t j; // esi
   char *v17; // eax
   int16_t v18; // bx
   char v19; // al
@@ -2009,11 +1998,11 @@ void sub_E2DCA(char *a1)
   int v54; // [esp+7Ch] [ebp+5Ah]
   type_player *v55; // [esp+80h] [ebp+5Eh]
   int16_t v56; // [esp+84h] [ebp+62h]
-  int v57; // [esp+88h] [ebp+66h]
-  int v58; // [esp+8Ch] [ebp+6Ah]
-  int v59; // [esp+90h] [ebp+6Eh]
-  int v60; // [esp+94h] [ebp+72h]
-  int v61; // [esp+98h] [ebp+76h]
+  int16_t v57; // [esp+88h] [ebp+66h]
+  int16_t v58; // [esp+8Ch] [ebp+6Ah]
+  int16_t v59; // [esp+90h] [ebp+6Eh]
+  int16_t v60; // [esp+94h] [ebp+72h]
+  int16_t v61; // [esp+98h] [ebp+76h]
   int16_t v62; // [esp+9Ch] [ebp+7Ah]
   char v63; // [esp+A0h] [ebp+7Eh]
 
@@ -2327,7 +2316,7 @@ void sub_E3456(char *a1)
   int v6; // edi
   type_player *v7; // eax
   int16_t v8; // dx
-  int i; // ebx
+  int16_t i; // ebx
   char *v10; // eax
   int v11; // eax
   int v12; // edx
@@ -2341,7 +2330,7 @@ void sub_E3456(char *a1)
   char *v18; // [esp+14h] [ebp-10h]
   char *v19; // [esp+18h] [ebp-Ch]
   unsigned int v20; // [esp+1Ch] [ebp-8h]
-  int v21; // [esp+20h] [ebp-4h]
+  int16_t v21; // [esp+20h] [ebp-4h]
 
   if ( !IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) && a1[303] == 3 )
   {
@@ -2468,7 +2457,7 @@ _BOOL1 sub_E36B7(char *a1)
 
 
 //----- (000E36DF) --------------------------------------------------------
-void sub_E36DF_131(char *a1, int a2)
+void sub_E36DF_131(char *a1, int16_t a2)
 {
   type_player *v2; // ecx
   char *v3; // eax
@@ -2508,7 +2497,7 @@ void sub_E36DF_131(char *a1, int a2)
   uint16_t v37; // ax
   char *v38; // eax
   _BYTE v39[2]; // [esp-6h] [ebp-6Ah] BYREF
-  int v40; // [esp-4h] [ebp-68h]
+  int16_t v40; // [esp-4h] [ebp-68h]
   char *v41; // [esp+0h] [ebp-64h]
   /* wave 182: v42..v43 are one 18-byte record in the frame (ebp-60h) */
   _BYTE blkE36DF_v42[18];

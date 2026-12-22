@@ -118,7 +118,7 @@ void InitMouse_123491()
 // SS:ESP na vlastni zasobnik (dword_1B9E2B/word_1B9E2F), protoze ovladac
 // volal rutinu na svem malinkem zasobniku. V portu bezime na normalnim
 // zasobniku volajiciho, takze prepinani nema smysl a je vynechano.
-void MouseIsr_1236D1(int a1_eventMask, int a2_buttons, int a3_x, int a4_y)
+void MouseIsr_1236D1(int a1_eventMask, int16_t a2_buttons, int16_t a3_x, uint16_t a4_y)
 {
   (void)a1_eventMask; // asm si ji ulozi do [ebp-8] a uz ji nikdy nepouzije
 
@@ -266,7 +266,7 @@ int16_t GetMouseY_123AE7()
 
 
 //----- (00123B14) --------------------------------------------------------
-void SetMousePosition_123B14( int a1, int a2)
+void SetMousePosition_123B14( uint16_t a1, uint16_t a2)
 {
   LOWORD(mouseX_1BBA38) = a1;
   HIWORD(mouseY_1BBA34) = a2;
@@ -275,7 +275,7 @@ void SetMousePosition_123B14( int a1, int a2)
 
 
 //----- (00123B58) --------------------------------------------------------
-void SetMouseDriverPosition_123B58( int a1, int a2)
+void SetMouseDriverPosition_123B58( uint16_t a1, uint16_t a2)
 {
   LOWORD(dword_1BB8E0) = 4;
   LOWORD(dword_1BB8E4) = 0;
@@ -371,7 +371,7 @@ void ShutdownMouse_123DD9()
 
 
 //----- (00123E6C) --------------------------------------------------------
-int16_t SetMouseList_123E6C(type_mouse_region *a1, int a2)
+int16_t SetMouseList_123E6C(type_mouse_region *a1, uint16_t a2)
 {
   mouseList_1B9204 = a1;
   HIWORD(dword_1B9222) = a2;
@@ -382,7 +382,7 @@ int16_t SetMouseList_123E6C(type_mouse_region *a1, int a2)
 //----- (00123EA7) --------------------------------------------------------
 int16_t FindMouseRegion_123EA7()
 {
-  int v0; // eax
+  int16_t v0; // eax
   int i; // [esp+0h] [ebp-4h]
 
   HIWORD(mouseX_1BBA38) = -1;

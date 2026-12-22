@@ -8,8 +8,8 @@ char LoadNetSavedGames_EFE7A()
 {
   char v0; // dl
   char *v1; // eax
-  int v2; // edi
-  int v3; // esi
+  int16_t v2; // edi
+  int16_t v3; // esi
   int16_t v4; // dx
   int v5; // ebx
   int v6; // edx
@@ -60,9 +60,9 @@ char LoadNetSavedGames_EFE7A()
 int sub_EFF87()
 {
   int16_t v0; // ax
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
-  int v3; // edi
+  int16_t v3; // edi
   int16_t i; // si
   int16_t v5; // dx
   int16_t v6; // dx
@@ -259,11 +259,11 @@ void sub_F03F2(int a1)
 {
   type_net_screen_state *v1; // eax
   int16_t v2; // si
-  int v3; // esi
+  int16_t v3; // esi
   int16_t v4; // cx
   int16_t v5; // dx
   int v6; // eax
-  int v7; // esi
+  int16_t v7; // esi
   int16_t v8; // cx
   int16_t v9; // dx
   int v10; // eax
@@ -453,7 +453,7 @@ int sub_F0943(int a1)
   int16_t v1; // dx
   int result; // eax
   int16_t v3; // si
-  int v4; // esi
+  int16_t v4; // esi
   int16_t v5; // cx
   int16_t v6; // dx
   int v7; // eax
@@ -537,12 +537,11 @@ int sub_F0943(int a1)
 
 
 //----- (000F0B8C) --------------------------------------------------------
-char sub_F0B8C( int a1, int a2)
+char sub_F0B8C( int16_t a1, char a2)
 {
   int16_t v3; // dx
   char v4; // cl
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = -1;
   v4 = 0;
   if ( a1 == -netScreenState_192680->unknown167[0] )
@@ -604,12 +603,12 @@ int sub_F0C8E(int16_t *a1)
   int v5; // eax
   int16_t v6; // si
   int v7; // eax
-  int v8; // eax
+  int16_t v8; // eax
   char *v9; // eax
   int v10; // eax
   int v12; // [esp+0h] [ebp-Ch] BYREF
   int v13 = 0; // [esp+4h] [ebp-8h]
-  int v14; // [esp+8h] [ebp-4h]
+  int16_t v14; // [esp+8h] [ebp-4h]
 
   GetAutoFunction_107AF(&v12);
   ClearFields_11C2F0();
@@ -677,14 +676,14 @@ int sub_F0C8E(int16_t *a1)
 
 
 //----- (000F0E17) --------------------------------------------------------
-int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
+int ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
 {
   _DWORD *v5; // eax
   int16_t v6; // ax
   int v7; // ebx
   int16_t *v8; // eax
   type_net_screen_state *v9; // ebx
-  int v10; // eax
+  uint16_t v10; // eax
   int i; // ebx
   _BYTE *v12; // edx
   void *v13; // edi
@@ -697,7 +696,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, int a3, int16_t *a4)
   int v20; // eax
   _BYTE v23[16]; // [esp+4h] [ebp-24h] BYREF
   int v24; // [esp+14h] [ebp-14h] BYREF
-  int v25; // [esp+18h] [ebp-10h]
+  uint16_t v25; // [esp+18h] [ebp-10h]
   int v26; // [esp+1Ch] [ebp-Ch]
   _BYTE v27[4]; // [esp+20h] [ebp-8h] BYREF
   char v28; // [esp+24h] [ebp-4h]
@@ -801,8 +800,8 @@ void sub_F1075(int a1, int a2)
   int v7; // ebx
   int v8; // eax
   type_player *v9; // eax
-  int v10; // edi
-  int v11; // ecx
+  int16_t v10; // edi
+  int16_t v11; // ecx
   int16_t v12; // si
   _BYTE *v13; // edx
   int16_t v14; // cx
@@ -818,18 +817,18 @@ void sub_F1075(int a1, int a2)
   int v24; // [esp+84h] [ebp+3Ah]
   int v25; // [esp+88h] [ebp+3Eh]
   int v26; // [esp+8Ch] [ebp+42h]
-  int i; // [esp+90h] [ebp+46h]
+  int16_t i; // [esp+90h] [ebp+46h]
   int v28; // [esp+94h] [ebp+4Ah]
-  int v29; // [esp+98h] [ebp+4Eh]
+  int16_t v29; // [esp+98h] [ebp+4Eh]
   int v30; // [esp+9Ch] [ebp+52h]
   int v31; // [esp+A0h] [ebp+56h]
-  int v32; // [esp+A4h] [ebp+5Ah]
+  int16_t v32; // [esp+A4h] [ebp+5Ah]
   int v33; // [esp+A8h] [ebp+5Eh]
   int v34; // [esp+ACh] [ebp+62h]
   int v35; // [esp+B0h] [ebp+66h]
   int v36; // [esp+B4h] [ebp+6Ah]
   int v37; // [esp+B8h] [ebp+6Eh]
-  int v38; // [esp+BCh] [ebp+72h]
+  int16_t v38; // [esp+BCh] [ebp+72h]
   _BYTE v39[4]; // [esp+C0h] [ebp+76h] BYREF
   char v40[4]; // [esp+C4h] [ebp+7Ah] BYREF
   char v41[4]; // [esp+C8h] [ebp+7Eh] BYREF
@@ -1197,7 +1196,7 @@ int sub_F19C7()
 //----- (000F1AF4) --------------------------------------------------------
 void sub_F1AF4()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int v1; // edx
   int v2; // eax
   int v3; // ebx
@@ -1212,8 +1211,8 @@ void sub_F1AF4()
   char v12[100]; // [esp+0h] [ebp-2h] BYREF
   _BYTE v13[8]; // [esp+64h] [ebp+62h] BYREF
   _BYTE *v14; // [esp+6Ch] [ebp+6Ah]
-  int v15; // [esp+70h] [ebp+6Eh]
-  int v16; // [esp+74h] [ebp+72h]
+  int16_t v15; // [esp+70h] [ebp+6Eh]
+  int16_t v16; // [esp+74h] [ebp+72h]
   int v17; // [esp+78h] [ebp+76h]
   int v18; // [esp+7Ch] [ebp+7Ah]
   char v19; // [esp+80h] [ebp+7Eh]
@@ -1320,10 +1319,10 @@ int DrawNetSaveSlots_F1CE6()
   _BYTE v23[8]; // [esp+38h] [ebp-24h] BYREF
   int v24; // [esp+40h] [ebp-1Ch]
   int v25; // [esp+44h] [ebp-18h]
-  int v26; // [esp+48h] [ebp-14h]
+  int16_t v26; // [esp+48h] [ebp-14h]
   int v27; // [esp+4Ch] [ebp-10h]
   int v28; // [esp+50h] [ebp-Ch]
-  int v29; // [esp+54h] [ebp-8h]
+  int16_t v29; // [esp+54h] [ebp-8h]
   char v30; // [esp+58h] [ebp-4h]
 
   if ( netScreenState_192680->unknown272[208] || word_19994C )
@@ -1551,10 +1550,10 @@ void sub_F22D5(int a1, int a2)
   int v29; // [esp+90h] [ebp+5Eh]
   int v30; // [esp+94h] [ebp+62h]
   int v31; // [esp+98h] [ebp+66h]
-  int v32; // [esp+9Ch] [ebp+6Ah]
+  int16_t v32; // [esp+9Ch] [ebp+6Ah]
   int v33; // [esp+A0h] [ebp+6Eh]
   int v34; // [esp+A4h] [ebp+72h]
-  int v35; // [esp+A8h] [ebp+76h]
+  int16_t v35; // [esp+A8h] [ebp+76h]
   int v36; // [esp+ACh] [ebp+7Ah]
   int v37; // [esp+B0h] [ebp+7Eh]
 
@@ -1672,13 +1671,12 @@ void sub_F22D5(int a1, int a2)
 
 
 //----- (000F2742) --------------------------------------------------------
-int sub_F2742( int a1)
+int sub_F2742( int16_t a1)
 {
   int v1; // esi
   int v2; // ecx
   int v3; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = netScreenState_192680->unknown243 + 40 + 294 * (a1 % 2);
   v2 = netScreenState_192680->unknown245 + 36 * (a1 / 2) + 65;
   v3 = LbxCacheLoad_127C27(aMultigmLbx, 45, lbxCachePool_193174);
@@ -1688,7 +1686,7 @@ int sub_F2742( int a1)
 
 
 //----- (000F27B7) --------------------------------------------------------
-int sub_F27B7( int a1, int a2, int a3)
+int sub_F27B7( int16_t a1, int16_t a2, int a3)
 {
   int v4; // ebx
   int v5; // eax
@@ -1699,12 +1697,11 @@ int sub_F27B7( int a1, int a2, int a3)
   int v10; // ebx
   int16_t v11; // dx
   int16_t v12; // ax
-  int v13; // esi
-  int v14; // ecx
+  int16_t v13; // esi
+  int16_t v14; // ecx
   int v16; // [esp+0h] [ebp-8h]
   int16_t v17; // [esp+4h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = a1;
   v5 = a1;
   v6 = players_197F98[v5].color;
@@ -1755,15 +1752,15 @@ int sub_F28B4(int a1, int a2)
   _BYTE v18[20]; // [esp+0h] [ebp-4Ch] BYREF
   _BYTE v19[8]; // [esp+14h] [ebp-38h] BYREF
   int v20; // [esp+1Ch] [ebp-30h]
-  int v21; // [esp+20h] [ebp-2Ch]
-  int v22; // [esp+24h] [ebp-28h]
+  int16_t v21; // [esp+20h] [ebp-2Ch]
+  int16_t v22; // [esp+24h] [ebp-28h]
   int v23; // [esp+28h] [ebp-24h]
   int v24; // [esp+2Ch] [ebp-20h]
   int v25; // [esp+30h] [ebp-1Ch]
   int v26; // [esp+34h] [ebp-18h]
   int v27; // [esp+38h] [ebp-14h]
   int v28; // [esp+3Ch] [ebp-10h]
-  int v29; // [esp+40h] [ebp-Ch]
+  int16_t v29; // [esp+40h] [ebp-Ch]
   int v30; // [esp+44h] [ebp-8h]
   int v31; // [esp+48h] [ebp-4h]
 
@@ -1985,7 +1982,7 @@ void DrawRaceSetupWait_F2F4E()
   int v9; // [esp-4h] [ebp-74h]
   _BYTE v10[100]; // [esp+0h] [ebp-70h] BYREF
   _BYTE v11[8]; // [esp+64h] [ebp-Ch] BYREF
-  int v12; // [esp+6Ch] [ebp-4h]
+  int16_t v12; // [esp+6Ch] [ebp-4h]
 
   byte_199F34 = -14;
   qmemcpy(v11, BuildColorRamp_8E5C5(4u, 156, 248), sizeof(v11));
@@ -2026,13 +2023,12 @@ void DrawRaceSetupWait_F2F4E()
 
 
 //----- (000F30B9) --------------------------------------------------------
-char sub_F30B9( int a1, char *a2, _BYTE *a3, _BYTE *a4)
+char sub_F30B9( int16_t a1, char *a2, _BYTE *a3, _BYTE *a4)
 {
   int v4; // esi
   char result; // al
   int16_t v6; // si
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = a1;
   result = (uint8_t*)players_197F98;
   v6 = players_197F98[v4].color;
@@ -2063,7 +2059,7 @@ char sub_F30B9( int a1, char *a2, _BYTE *a3, _BYTE *a4)
 
 
 //----- (000F3119) --------------------------------------------------------
-char *sub_F3119( int a1, char *a2, char *a3, char *a4)
+char *sub_F3119( int16_t a1, char *a2, char *a3, char *a4)
 {
   int16_t v4; // ax
   char *result; // eax
@@ -2151,7 +2147,7 @@ char sub_F33AE(int a1)
 //----- (000F33EE) --------------------------------------------------------
 void sub_F33EE()
 {
-  int v0; // edi
+  int16_t v0; // edi
   int16_t i; // si
   type_player *v2; // eax
   type_net_screen_state *v3; // eax
@@ -2223,8 +2219,8 @@ int DrawNetGameScreen_F34EA()
   char v25[8]; // [esp+10h] [ebp-20h] BYREF
   int16_t v26; // [esp+18h] [ebp-18h]
   int16_t v27; // [esp+1Ch] [ebp-14h]
-  int v28; // [esp+20h] [ebp-10h]
-  int v29; // [esp+24h] [ebp-Ch]
+  int16_t v28; // [esp+20h] [ebp-10h]
+  int16_t v29; // [esp+24h] [ebp-Ch]
   char v30; // [esp+28h] [ebp-8h]
   char v31; // [esp+2Ch] [ebp-4h]
 
@@ -2442,16 +2438,15 @@ int sub_F390E(int a1, int a2)
 
 
 //----- (000F3A27) --------------------------------------------------------
-int sub_F3A27( int a1, int a2, int a3, int a4)
+int sub_F3A27( int16_t a1, int16_t a2, int a3, int16_t a4)
 {
   int16_t v5; // cx
   int16_t *v6; // eax
   int16_t v7; // cx
   _BYTE v9[200]; // [esp+0h] [ebp-194h] BYREF
   char v10[200]; // [esp+C8h] [ebp-CCh] BYREF
-  int v11; // [esp+190h] [ebp-4h]
+  int16_t v11; // [esp+190h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   LOWORD(a4) = netScreenState_192680->unknown243;
   v11 = a4 + 106;
   v5 = netScreenState_192680->unknown245;
@@ -2643,12 +2638,11 @@ int sub_F3D67()
 
 
 //----- (000F3E09) --------------------------------------------------------
-int sub_F3E09( int a1)
+int sub_F3E09( int16_t a1)
 {
   type_player *v1; // eax
   int v2; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = &players_197F98[a1];
   v2 = 0;
   if ( v1->objective == 100 && !v1->eliminated )
@@ -2678,7 +2672,7 @@ int sub_F3E42(int a1)
   int16_t v12; // dx
   type_net_screen_state *v13; // eax
   int v14; // edx
-  int v15 = 0; // eax
+  int16_t v15 = 0; // eax
   int16_t v17; // [esp+0h] [ebp-8h]
   _BYTE v18[4]; // [esp+4h] [ebp-4h] BYREF
 
@@ -2960,7 +2954,7 @@ int InitModemSettings_F46E7()
 //----- (000F4760) --------------------------------------------------------
 int CheckMultiplayerSave_F4760(int a1, int16_t *a2)
 {
-  int v2; // ecx
+  int16_t v2; // ecx
   int v3; // eax
   int v4 = 0; // eax
   int v5; // ebx
@@ -3141,7 +3135,7 @@ char sub_F4D24(int a1, int a2)
 
 
 //----- (000F4D39) --------------------------------------------------------
-char sub_F4D39( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
+char sub_F4D39( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
 {
   byte_178461 |= 1u;
   return sub_8C840(a1, a2, a3, a4, a5);
@@ -3149,7 +3143,7 @@ char sub_F4D39( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
 
 
 //----- (000F4D46) --------------------------------------------------------
-char sub_F4D46( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
+char sub_F4D46( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
 {
   byte_178461 &= ~1u;
   return sub_8C840(a1, a2, a3, a4, a5);
@@ -3166,11 +3160,11 @@ void sub_F4D53()
 //----- (000F4D99) --------------------------------------------------------
 void NetLoadGameScreen_F4D99(int16_t *a1)
 {
-  int v1 = 0; // eax
+  int16_t v1 = 0; // eax
   int v2; // ebx
   int v3; // eax
   int v4; // ebx
-  int v5; // ecx
+  int16_t v5; // ecx
   int64_t v6; // rax
   char *v7; // eax
   char *v8; // eax
@@ -3389,7 +3383,7 @@ int MarkCheatPatternFlag_F4FD5(char *pattern_a1, char *argText_a2)
 void sub_F520A(int j, int a2)
 {
   int v2; // edx
-  int v3; // ecx
+  int16_t v3; // ecx
   int v4; // eax
   int16_t i; // bx
   type_net_screen_state *v6; // eax
@@ -3482,7 +3476,7 @@ int sub_F53CB()
 
 
 //----- (000F53D7) --------------------------------------------------------
-int InitNetScreenState_F53D7( int a1)
+int InitNetScreenState_F53D7( int16_t a1)
 {
   type_net_screen_state *v2; // eax
   type_net_screen_state *v3; // edi
@@ -3493,7 +3487,6 @@ int InitNetScreenState_F53D7( int a1)
   type_net_screen_state *v8; // ebx
   int16_t v9; // cx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   LOBYTE(textBuffer_18FF78) = 0;
   netScreenState_192680 = (type_net_screen_state *)&unk_1AACB4;
   memset(&unk_1AACB4, 0, 491);
@@ -3695,7 +3688,7 @@ LABEL_6:
 //----- (000F5777) --------------------------------------------------------
 void EnterNetGameName_F5777(int16_t *a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // ebx
   void *v3; // eax
   int16_t v4; // ax
@@ -3707,7 +3700,7 @@ void EnterNetGameName_F5777(int16_t *a1)
   int16_t v10; // [esp-4h] [ebp-148h]
   char v11[200]; // [esp+0h] [ebp-144h] BYREF
   _BYTE v12[120]; // [esp+C8h] [ebp-7Ch] BYREF
-  int v13; // [esp+140h] [ebp-4h]
+  int16_t v13; // [esp+140h] [ebp-4h]
 
   if ( sub_139659() >= 10 )
     v1 = 10;
@@ -3766,7 +3759,7 @@ unsigned int sub_F5883(char *a1)
 
 
 //----- (000F5A9F) --------------------------------------------------------
-void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
+void sub_F5A9F(int a1, int16_t a2, unsigned int a3, unsigned int a4, char *a5)
 {
   int v7; // ecx
   int *v8; // edi
@@ -3808,7 +3801,7 @@ void sub_F5A9F(int a1, int a2, unsigned int a3, unsigned int a4, char *a5)
   int j; // edi
   int v45; // edx
   char v46; // al
-  int v47; // edx
+  char v47; // edx
   char v48; // al
   int v49; // eax
   int16_t v50; // [esp+0h] [ebp-52h]
@@ -4346,7 +4339,7 @@ void sub_F67C1( unsigned int a1, unsigned int a2, unsigned int a3, char *a4)
 
 
 //----- (000F6816) --------------------------------------------------------
-int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
+int NetSendMessage_F6816(int a1, uint16_t a2, int a3, unsigned int a4)
 {
   char *v4; // edi
   int v5; // edx
@@ -4365,7 +4358,6 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
   uint16_t v20; // [esp+10h] [ebp-8h]
   char v21; // [esp+14h] [ebp-4h] BYREF
 
-  a2 = (uint16_t)a2;   /* edx spilled to var_18 (word ptr): read as a word */
   v18 = a1;
   v4 = (char *)a3;
   v20 = a4;

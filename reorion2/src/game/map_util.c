@@ -111,9 +111,8 @@ _BOOL1 StarHasContactedColony_78F4B( int a1)
 
 
 //----- (00078FB8) --------------------------------------------------------
-char HasContactWith_78FB8( int a1, int a2)
+char HasContactWith_78FB8( int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 0 && a2 < numPlayers_199998 )
     return players_197F98[a1].playerContacts[a2];
   else
@@ -130,12 +129,11 @@ void DecreaseMapZoom_78FE6()
 
 
 //----- (00079001) --------------------------------------------------------
-_BOOL1 sub_79001( int a1)
+_BOOL1 sub_79001( int16_t a1)
 {
   char v2; // dl
   int16_t i; // ax
 
-  a1 = (int16_t)a1;   /* wave 184: 7900B movsx ebx, si */
   v2 = 0;
   for ( i = 0; i < 5; ++i )
   {
@@ -170,11 +168,10 @@ _BOOL1 sub_79037( int a1)
 
 
 //----- (000790A4) --------------------------------------------------------
-int GetMapScaleForZoom_790A4( int a1)
+int GetMapScaleForZoom_790A4( int16_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 )
   {
     if ( a1 == 1 )
@@ -298,9 +295,8 @@ LABEL_14:
 
 
 //----- (0007926C) --------------------------------------------------------
-int ScaleToMapScale_7926C( int a1)
+int ScaleToMapScale_7926C( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return 10 * a1 / mapScale_199992;
 }
 
@@ -314,25 +310,22 @@ int ScaleToMapScale_7926C( int a1)
    Dusledek pahylu: `sub_8C099` (rozmistovani zvlastnich objektu na mape)
    ukladalo do zaznamu NEINICIALIZOVANE lokalky, takze objekty mely
    souradnice 0 a kreslily se do leveho horniho rohu mapy na (21,22). */
-int ScaleFromMapScale_7927F( int a1)
+int ScaleFromMapScale_7927F( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return (int16_t)a1 * mapScale_199992 / 10;
 }
 
 
 //----- (00079293) --------------------------------------------------------
-int sub_79293(int a1)
+int sub_79293(int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (int16_t)a1 * mapScale_199992 / mapScaleMax_1999A0;   /* wave 184: 792A7 jmp 79279 (cdq; idiv ebx) */
 }
 
 
 //----- (000792A9) --------------------------------------------------------
-_BOOL2 IsNormalStar_792A9( int a1)
+_BOOL2 IsNormalStar_792A9( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return stars_19306C[a1].spectralClass < 6u;
 }
 
@@ -341,12 +334,12 @@ _BOOL2 IsNormalStar_792A9( int a1)
 int sub_792C3()
 {
   int16_t v0; // bx
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // edx
   int v5; // ebx
-  int v6; // eax
+  int16_t v6; // eax
   char v7; // bl
 
   byte_1823E0[0] = 0;
@@ -487,7 +480,7 @@ void sub_7962C()
 //----- (0007966E) --------------------------------------------------------
 int sub_7966E( int a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t i; // ax
   int v4; // ebx
 
@@ -550,7 +543,7 @@ void sub_7971F()
 //----- (00079756) --------------------------------------------------------
 int sub_79756()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int v1; // eax
   int16_t v2; // dx
 
@@ -615,9 +608,8 @@ char sub_7987A( int a1)
 
 
 //----- (000798C4) --------------------------------------------------------
-_BOOL1 sub_798C4( int a1)
+_BOOL1 sub_798C4( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return (int16_t)sub_79E8D(a1) != -1;
 }
 
@@ -699,9 +691,9 @@ int sub_79979( int a1)
 
 
 //----- (000799F7) --------------------------------------------------------
-int sub_799F7(int a1, int a2, _WORD *a3, int a4)
+int sub_799F7(int16_t a1, int a2, _WORD *a3, int a4)
 {
-  int v5; // eax
+  int16_t v5; // eax
   int v6; // edx
   int16_t i; // dx
   int result = 0; // eax
@@ -800,12 +792,11 @@ char CountStarPlanets_79B2D( int a1)
 
 
 //----- (00079B73) --------------------------------------------------------
-int sub_79B73( int a1)
+int sub_79B73( int16_t a1)
 {
   int v2; // ebx
   int16_t i; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   for ( i = 0; i < 500; ++i )
   {
@@ -833,13 +824,12 @@ char sub_79BAE( int a1)
 
 
 //----- (00079BEB) --------------------------------------------------------
-int sub_79BEB( int a1, int a2)
+int sub_79BEB( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   _BYTE v4[16]; // [esp+0h] [ebp-14h] BYREF
   int16_t v5[2]; // [esp+10h] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = -1;
   v5[0] = a1;
   v5[1] = -1;
@@ -851,12 +841,11 @@ int sub_79BEB( int a1, int a2)
 
 
 //----- (00079C1D) --------------------------------------------------------
-_BOOL1 sub_79C1D( int a1)
+_BOOL1 sub_79C1D( int16_t a1)
 {
   char v1; // dl
   int v2; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( a1 != -1 )
   {
@@ -869,10 +858,8 @@ _BOOL1 sub_79C1D( int a1)
 
 
 //----- (00079C54) --------------------------------------------------------
-int16_t GetStarPlanet_79C54( int a1, int a2)
+int16_t GetStarPlanet_79C54( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return (uint16_t)stars_19306C[a1].planetIndex[a2];
 }
 
@@ -911,10 +898,8 @@ char GetPlanetIndexInSystem_79C6B( int a1)
 
 
 //----- (00079CD2) --------------------------------------------------------
-int16_t sub_79CD2( int a1, int a2)
+int16_t sub_79CD2( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return planets_1930D4[stars_19306C[a1].planetIndex[a2]].type;
 }
 
@@ -927,10 +912,8 @@ int sub_79CF9(type_player *a1, type_star *a2)
 
 
 //----- (00079D1C) --------------------------------------------------------
-_BOOL1 HasColonyAtStar_79D1C( int a1, int a2)
+_BOOL1 HasColonyAtStar_79D1C( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return (uint16_t)GetBit_1276F0(&stars_19306C[a2].hasColony, a1) != 0;
 }
 
@@ -963,10 +946,8 @@ int sub_79D50(int a1, type_star *a2)
 
 
 //----- (00079D68) --------------------------------------------------------
-int sub_79D68( int a1, int a2)
+int sub_79D68( int16_t a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (stars_19306C[a2].hasJumpgate >> a1) & 1;
 }
 
@@ -1001,38 +982,34 @@ _BOOL1 sub_79D86(int a1, int a2)
    Pozn.: jediny volajici (sub_83741) navratovou hodnotu zahazuje i
    v originale (movsx eax, word_19199C ji hned prepise), takze to je
    oprava vernosti, ne zmena chovani. */
-int sub_79DEA(int a1, int a2)
+int sub_79DEA(int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return (stars_19306C[a2].hasStargate >> a1) & 1;
 }
 
 
 //----- (00079E06) --------------------------------------------------------
-_BOOL1 IsPlayerOmniscient_79E06( int a1)
+_BOOL1 IsPlayerOmniscient_79E06( int16_t a1)
 {
   int v1; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
   return GetPlayerSeeAllFlag_94877(a1) || players_197F98[v1].traits[27];
 }
 
 
 //----- (00079E32) --------------------------------------------------------
-char IsStarExploredBy_79E32( int a1, int a2)
+char IsStarExploredBy_79E32( int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return (1 << a1) & stars_19306C[a2].visited;
 }
 
 
 //----- (00079E4D) --------------------------------------------------------
-_BOOL1 sub_79E4D( int a1, int a2)
+_BOOL1 sub_79E4D( int a1, int16_t a2)
 {
   char v2; // al
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = (1 << a1) & stars_19306C[a2].visited;
   return stars_19306C[a2].special == 9 && v2;
 }
@@ -1080,10 +1057,10 @@ int sub_79F26(int a1, int a2, int a3)
 {
   int16_t i; // cx
   uint64_t v6; // rax
-  int v7; // eax
+  int16_t v7; // eax
   int16_t v8; // bx
   int result; // eax
-  unsigned int v10; // [esp+0h] [ebp-Ch]
+  int16_t v10; // [esp+0h] [ebp-Ch]
 
   for ( i = 0; ; ++i )
   {
@@ -1194,13 +1171,12 @@ char ApplySoundSettings_7A06C()
 
 
 //----- (0007A0D9) --------------------------------------------------------
-int16_t sub_7A0D9( int a1)
+int16_t sub_7A0D9( int16_t a1)
 {
   int v1; // edx
   int16_t result; // ax
   int v3; // edx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   result = -1;
   if ( v1 > -1 )
@@ -1214,9 +1190,8 @@ int16_t sub_7A0D9( int a1)
 
 
 //----- (0007A115) --------------------------------------------------------
-_BOOL1 IsOrionStar_7A115( int a1)
+_BOOL1 IsOrionStar_7A115( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return strcmp((uint8_t *)&stars_19306C[a1], aOrion) == 0;
 }
 
@@ -1255,7 +1230,7 @@ _BOOL1 sub_7A133( int a1)
 
 
 //----- (0007A1A8) --------------------------------------------------------
-int GetStarDisplayOwner_7A1A8( int a1, int a2)
+int GetStarDisplayOwner_7A1A8( int16_t a1, int16_t a2)
 {
   int v3; // esi
   _BOOL1 v4; // al
@@ -1265,7 +1240,6 @@ int GetStarDisplayOwner_7A1A8( int a1, int a2)
   _WORD v9[8]; // [esp+0h] [ebp-14h] BYREF
   int16_t v10; // [esp+10h] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = -1;
   v4 = GetPlayerSeeAllFlag_94877(a2) || players_197F98[a2].traits[27];
   sub_799F7(a1, (int)v9, &v10, !v4);
@@ -1293,15 +1267,14 @@ int GetStarDisplayOwner_7A1A8( int a1, int a2)
 
 
 //----- (0007A25F) --------------------------------------------------------
-int ShowMessageByType_7A25F(_BYTE *a1, int a2, int a3)
+int ShowMessageByType_7A25F(_BYTE *a1, int a2, int16_t a3)
 {
   int v4; // eax
-  int v5; // ebx
-  int v6; // ebx
+  int16_t v5; // ebx
+  int16_t v6; // ebx
   char v8[100]; // [esp+0h] [ebp-68h] BYREF
   int v9; // [esp+64h] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v9 = -1;
   switch ( a3 )
   {
@@ -1357,7 +1330,7 @@ LABEL_12:
 int sub_7A352(int a1)
 {
   int v2; // [esp+0h] [ebp-8h] BYREF
-  int v3; // [esp+4h] [ebp-4h] BYREF
+  int16_t v3; // [esp+4h] [ebp-4h] BYREF
 
   v3 = 2;
   sub_7A371(a1, (int)&v2, (int16_t *)&v3);
@@ -1435,7 +1408,7 @@ int sub_7A440()
    `void` a nechala tam `v22` neinicializovanou (`variable 'v22' is possibly
    undefined`). Podle smeti se pak na PLANETS obcas vzal blok, ktery kresli
    "(%s)" s prazdnym jmenem - odtud "()" pod nazvem planety. */
-char sub_7A47A( int a1, _WORD *a2)
+char sub_7A47A( int16_t a1, _WORD *a2)
 {
   char v2; // cl
   int16_t i; // si
@@ -1443,7 +1416,6 @@ char sub_7A47A( int a1, _WORD *a2)
   type_ship *v5; // eax
   int16_t j; // [esp+4h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   *a2 = 0;
   v2 = 0;
   for ( i = 0; ; ++i )
@@ -1503,13 +1475,12 @@ int sub_7A54F()
 
 
 //----- (0007A586) --------------------------------------------------------
-_DWORD *sub_7A586(int a1, int a2, int a3, _WORD *a4, _WORD *a5)
+_DWORD *sub_7A586(int a1, int a2, int16_t a3, _WORD *a4, _WORD *a5)
 {
   int v5; // eax
   int16_t v8; // [esp+4h] [ebp-8h] BYREF
   int16_t v9; // [esp+8h] [ebp-4h] BYREF
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   MarkBlock_1112EC(mainPool_192ED4, a2);
   v5 = GetPictureBufferSize_12DAA4(a2, a3);
   dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5 + 100);
@@ -1521,11 +1492,11 @@ _DWORD *sub_7A586(int a1, int a2, int a3, _WORD *a4, _WORD *a5)
 
 
 //----- (0007A5F7) --------------------------------------------------------
-int sub_7A5F7( int a1, int a2, int a3, int a4, int a5, int a6)
+int sub_7A5F7( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6)
 {
   int v7; // eax
-  int v8; // ebx
-  int v9; // esi
+  int16_t v8; // ebx
+  int16_t v9; // esi
   int v10; // edx
   char v11; // al
   int v12; // edi
@@ -1534,7 +1505,7 @@ int sub_7A5F7( int a1, int a2, int a3, int a4, int a5, int a6)
   int v18; // [esp+14h] [ebp-34h]
   int v19; // [esp+18h] [ebp-30h]
   int v20; // [esp+1Ch] [ebp-2Ch]
-  int v21; // [esp+20h] [ebp-28h]
+  int16_t v21; // [esp+20h] [ebp-28h]
   int v22; // [esp+24h] [ebp-24h]
   int v23; // [esp+28h] [ebp-20h]
   int v24; // [esp+2Ch] [ebp-1Ch]
@@ -1542,10 +1513,9 @@ int sub_7A5F7( int a1, int a2, int a3, int a4, int a5, int a6)
   int v26; // [esp+34h] [ebp-14h]
   int v27; // [esp+38h] [ebp-10h]
   int v28; // [esp+3Ch] [ebp-Ch]
-  int v29; // [esp+40h] [ebp-8h]
-  int v30; // [esp+44h] [ebp-4h]
+  int16_t v29; // [esp+40h] [ebp-8h]
+  int16_t v30; // [esp+44h] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v29 = a4;
   v7 = 7 - a6;
   if ( v7 <= 0 )
@@ -1591,7 +1561,7 @@ int sub_7A5F7( int a1, int a2, int a3, int a4, int a5, int a6)
 //----- (0007A795) --------------------------------------------------------
 int sub_7A795()
 {
-  int result; // eax
+  int16_t result; // eax
 
   if ( SHIWORD(dword_1B9222) <= 10 )
     result = SHIWORD(dword_1B9222);

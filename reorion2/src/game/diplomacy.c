@@ -4,7 +4,7 @@
 /* diplomacy screen and messages (0x16C4E - 0x2027E) */
 
 //----- (00016C4E) --------------------------------------------------------
-void DiplomacyScreen_16C4E( int a1, int16_t *a2)
+void DiplomacyScreen_16C4E( char a1, int16_t *a2)
 {
   int16_t v3; // ax
   int v4; // edx
@@ -100,7 +100,7 @@ void DiplomacyScreen_16C4E( int a1, int16_t *a2)
 int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
 {
   char v4; // bl
-  int v5; // eax
+  int16_t v5; // eax
   int v6; // edx
   int16_t *v7; // edi
   int v8; // ebx
@@ -234,9 +234,9 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
 
 
 //----- (00017227) --------------------------------------------------------
-int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
+int16_t sub_17227( int16_t a1, int a2, char a3, int16_t *a4)
 {
-  int v4; // ecx
+  int16_t v4; // ecx
   int v5; // esi
   int16_t v6; // cx
   char *v7; // esi
@@ -251,16 +251,15 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
   uint16_t v16; // dx
   int v17; // eax
   int v18; // eax
-  int v19; // eax
-  int v20; // eax
+  uint16_t v19; // eax
+  uint16_t v20; // eax
   int16_t *v22; // [esp-4h] [ebp-28h]
   int16_t *v23; // [esp-4h] [ebp-28h]
   _BYTE v26[16]; // [esp+8h] [ebp-1Ch] BYREF
-  int v27; // [esp+18h] [ebp-Ch]
+  uint16_t v27; // [esp+18h] [ebp-Ch]
   int v28; // [esp+1Ch] [ebp-8h] BYREF
   char v29; // [esp+20h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
   v29 = a3;
   v27 = 0;
   while ( !(_WORD)v27 )
@@ -394,16 +393,16 @@ int16_t sub_17227( int a1, int a2, int a3, int16_t *a4)
 //----- (0001758C) --------------------------------------------------------
 void DiplomacyMenuLoop_1758C(int16_t *a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
   int16_t v3; // dx
   char *v4; // esi
   char *v5; // edi
-  int v6; // eax
-  int v7; // eax
+  uint16_t v6; // eax
+  uint16_t v7; // eax
   int16_t *v8; // [esp-4h] [ebp-1Ch]
   _BYTE v9[16]; // [esp+0h] [ebp-18h] BYREF
-  int v10; // [esp+10h] [ebp-8h]
+  uint16_t v10; // [esp+10h] [ebp-8h]
   int v11; // [esp+14h] [ebp-4h] BYREF
 
   v10 = 0;
@@ -513,7 +512,7 @@ void DiplomacyMenuLoop_1758C(int16_t *a1)
 
 
 //----- (00017847) --------------------------------------------------------
-_BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
+_BOOL1 sub_17847( int16_t a1, int16_t a2, _BYTE *a3)
 {
   type_player *v3; // ecx
   _BYTE *v4; // eax
@@ -521,11 +520,9 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
   int16_t v6; // [esp+0h] [ebp+76h]
   int16_t v7; // [esp+4h] [ebp+7Ah]
   _DWORD v8[212]; // [esp+8h] [ebp+7Eh] BYREF
-  int v9; // [esp+358h] [ebp+3CEh]
+  int16_t v9; // [esp+358h] [ebp+3CEh]
   int16_t v10; // [esp+35Ch] [ebp+3D2h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v7 = a1;   /* wave 183: push eax -> ebp-35Ch (sub ebp frame, Hex-Rays left it unset) */
   v6 = a2;   /* wave 183: push edx -> ebp-360h */
   if ( (int8_t)players_197F98[a1].foreignPolicies[a2] < 4 )
@@ -571,7 +568,7 @@ _BOOL1 sub_17847( int a1, int a2, _BYTE *a3)
 
 
 //----- (000179F4) --------------------------------------------------------
-int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
+int ConfirmDeclareWar_179F4(int16_t a1, int16_t a2, int16_t *a3)
 {
   int v1; // esi
   int v2; // eax
@@ -581,8 +578,6 @@ int ConfirmDeclareWar_179F4(int a1, int a2, int16_t *a3)
   char v7[400]; // [esp+8h] [ebp+7Eh] BYREF
   char v8[80]; // [esp+198h] [ebp+20Eh] BYREF
 
-  a1 = (int16_t)a1;   /* eax spilled to var_1E4 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_1E8 (word ptr): read as a word */
   v6 = a1;   /* wave 183: push eax -> ebp-1E4h (sub ebp frame, Hex-Rays left it unset) */
   v5 = a2;   /* wave 183: push edx -> ebp-1E8h */
   SetDiplomacyScreenHelp_1FD06(614);
@@ -641,12 +636,11 @@ void *PlayDiplomatAnimation_17B51()
 
 
 //----- (00017BB2) --------------------------------------------------------
-int OpenDiplomatGreetingAnim_17BB2(int a1, int a2, int a3, int a4)
+int OpenDiplomatGreetingAnim_17BB2(int16_t a1, int a2, int a3, int a4)
 {
   int16_t v4; // bx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = a1;
   OpenFileAnimation_12C607(
     (int)aDiplomatLbx_0,
@@ -708,9 +702,9 @@ int DrawDiplomatGreeting_17D1D()
 
 
 //----- (00017D5B) --------------------------------------------------------
-void ProposeTreatyMenu_17D5B( int a1, int a2)
+void ProposeTreatyMenu_17D5B( int a1, int16_t a2)
 {
-  int v2; // eax
+  int16_t v2; // eax
   int v3; // ecx
   int16_t v4; // cx
   char *v5; // esi
@@ -722,7 +716,6 @@ void ProposeTreatyMenu_17D5B( int a1, int a2)
   int v12; // [esp+18h] [ebp-8h]
   int v13; // [esp+1Ch] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* edx spilled to var_20 (word ptr): read as a word */
   v2 = 0;
   do
   {
@@ -828,7 +821,7 @@ LABEL_18:
 //----- (000180D4) --------------------------------------------------------
 void BreakTreatyMenu_180D4( int a1, int a2)
 {
-  int v2; // eax
+  int16_t v2; // eax
   int v3; // edx
   int16_t v4; // dx
   char *v5; // esi
@@ -934,13 +927,11 @@ LABEL_24:
 
 
 //----- (00018309) --------------------------------------------------------
-void ApplyBreakTreaty_18309( int a1, int a2, unsigned int a3, int16_t *a4)
+void ApplyBreakTreaty_18309( int16_t a1, int16_t a2, unsigned int a3, int16_t *a4)
 {
   int v4; // eax
   int v5; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( players_197F98[a2].objective == 100 )
   {
     if ( gameMode_199F3A == 1 )
@@ -1017,10 +1008,9 @@ LABEL_26:
 
 
 //----- (00018560) --------------------------------------------------------
-void FormatSurrenderedMessage_18560(int a1)
+void FormatSurrenderedMessage_18560(int16_t a1)
 {
   LoadLbxMessage_249F9(aJimtext2Lbx, 13, &diplomacyText_19A64A, 250);
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   DecodeMsgPlayer_24D30(&diplomacyText_19A64A, (int16_t)a1, 250);   /* wave 182: 0x18589 edx = a1 */
 }
 
@@ -1028,7 +1018,7 @@ void FormatSurrenderedMessage_18560(int a1)
 //----- (00018596) --------------------------------------------------------
 /* wave 182: generated by tools/compare/jumpout_gen.py - the original
    jumps into the tail at 0x18575 */
-int FormatDeclaredWarMessage_18596(int a1)
+int FormatDeclaredWarMessage_18596(int16_t a1)
 {
   int r1;
 
@@ -1039,9 +1029,8 @@ int FormatDeclaredWarMessage_18596(int a1)
 
 
 //----- (000185BD) --------------------------------------------------------
-void FormatGiftMessage_185BD( int a1, int a2, int a3)
+void FormatGiftMessage_185BD( int16_t a1, int16_t a2, int16_t a3)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   switch ( a2 )
   {
     case 1:
@@ -1072,13 +1061,12 @@ LABEL_8:
 
 
 //----- (000186D3) --------------------------------------------------------
-void FormatDemandMessage_186D3( int a1, int a2, int a3, int a4)   /* wave 182: a4 = ecx (edi) */
+void FormatDemandMessage_186D3( int16_t a1, int a2, int16_t a3, int16_t a4)   /* wave 182: a4 = ecx (edi) */
 {
-  int v4; // edx
-  int v5; // ebx
-  int v6; // edx
+  int16_t v4; // edx
+  int16_t v5; // ebx
+  int16_t v6; // edx
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   switch ( a3 )
   {
     case 0:
@@ -1127,9 +1115,9 @@ LABEL_13:
 
 
 //----- (0001883A) --------------------------------------------------------
-void sub_1883A(int a1, unsigned int a2)
+void sub_1883A(int16_t a1, unsigned int a2)
 {
-  int v2; // edx
+  int16_t v2; // edx
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 7u )
@@ -1171,7 +1159,7 @@ LABEL_15:
 //----- (000188E0) --------------------------------------------------------
 char sub_188E0(int a1, int a2, unsigned int a3, int a4)
 {
-  int v4; // edx
+  int16_t v4; // edx
   char result = 0; // al
 
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
@@ -1228,7 +1216,7 @@ char sub_188E0(int a1, int a2, unsigned int a3, int a4)
 //----- (000189EC) --------------------------------------------------------
 char sub_189EC( unsigned int a1)
 {
-  int v1; // edx
+  int16_t v1; // edx
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 >= 3u )
@@ -1269,21 +1257,17 @@ LABEL_17:
 
 
 //----- (00018A97) --------------------------------------------------------
-int FormatTradeOfferMessage_18A97(int a1, int a2, int a3, int a4)
+int FormatTradeOfferMessage_18A97(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   LoadLbxMessage_249F9(aJimtext2Lbx, 47, &diplomacyText_19A64A, 250);
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   return DecodeMsgPlayerTwoTechs_24DC5(&diplomacyText_19A64A, (int16_t)a1, (int16_t)a2, (int16_t)a4, (int16_t)a3, 250);   /* wave 182: 0x18AD1 */
 }
 
 
 //----- (00018AE2) --------------------------------------------------------
-int FormatTechRequestMessage_18AE2(int a1, int a2, int a3)
+int FormatTechRequestMessage_18AE2(int16_t a1, int16_t a2, int16_t a3)
 {
   LoadLbxMessage_249F9(aJimtext2Lbx, 48, &diplomacyText_19A64A, 250);
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   return DecodeMsgTwoPlayersTech_24D9C(&diplomacyText_19A64A, (int16_t)a1, (int16_t)a2, (int16_t)a3, 250);   /* wave 182: 0x18B1A */
 }
 
@@ -1317,10 +1301,9 @@ int FormatExchangeRefusedMessage_18B3E(void)
    (the other race), pushed at ebp-640h/-644h. Hex-Rays lost both, split the
    11 menu flags and counted the sprintf loops with WORD2 of the result (the
    loops never ended on x64) */
-void sub_18B79(int a1, int a2)
+void sub_18B79(int16_t a1, int16_t a2)
 {
   uint8_t *base = (uint8_t *)players_197F98;
-  a2 = (int16_t)a2;   /* edx spilled to var_644 (word ptr): read as a word */
   int16_t p1 = (int16_t)a1;               /* ebp+82h-640h */
   int16_t p2 = (int16_t)a2;               /* ebp+82h-644h */
   char flags[11];                         /* -60h */
@@ -1336,7 +1319,7 @@ void sub_18B79(int a1, int a2)
   int techAux[0xD4];                      /* -63Ch */
   uint8_t *list = NULL;
   int16_t cnt = 0, i, r, type, item, ediArg;
-  int txt = 0;
+  int16_t txt = 0;
   uint8_t *rel;
 
   memset(flags, 0, sizeof(flags));
@@ -1454,10 +1437,9 @@ void sub_18B79(int a1, int a2)
    ebp-444h/-448h (Hex-Rays lost both: the menu ran with stack garbage as the
    two races), 7 menu flags in one block, sub_1C417 result, case 2 picks a
    tech through DiplomacyPagedList_19F26 */
-void sub_194C5(int a1, int a2)
+void sub_194C5(int16_t a1, int16_t a2)
 {
   uint8_t *base = (uint8_t *)players_197F98;
-  a2 = (int16_t)a2;   /* edx spilled to var_448 (word ptr): read as a word */
   int16_t p1 = (int16_t)a1;               /* ebp+82h-444h */
   int16_t p2 = (int16_t)a2;               /* ebp+82h-448h */
   char flags[7];                          /* -1Ch */
@@ -1604,7 +1586,7 @@ void DiplomacyWaitForClick_19919(int16_t *a1)
 
 
 //----- (00019997) --------------------------------------------------------
-int sub_19997(int a1, int a2, unsigned int a3)
+int sub_19997(int16_t a1, int a2, unsigned int a3)
 {
   int v3; // eax
   int v4; // eax
@@ -1616,9 +1598,8 @@ int sub_19997(int a1, int a2, unsigned int a3)
   int16_t v11 = 0; // [esp+10h] [ebp-10h] BYREF
   uint16_t v12 = 0; // [esp+14h] [ebp-Ch] BYREF
   int16_t v13 = 0; // [esp+18h] [ebp-8h] BYREF
-  int v14; // [esp+1Ch] [ebp-4h]
+  int16_t v14; // [esp+1Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
   LOWORD(a1) = diplomacyMessageId_19AA40;
   v14 = a1;
@@ -1699,15 +1680,15 @@ int sub_19997(int a1, int a2, unsigned int a3)
 
 
 //----- (00019B78) --------------------------------------------------------
-int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
+int sub_19B78( int a1, unsigned int a2, int16_t a3, int16_t a4, int16_t a5)
 {
-  int v5; // eax
+  int16_t v5; // eax
   int v6; // ecx
-  int v7; // edx
+  int16_t v7; // edx
   int16_t v8; // cx
   char *v9; // esi
   char *v10; // edi
-  int v11; // edi
+  int16_t v11; // edi
   int16_t v12; // ax
   type_player *v14; // ebx
   char *v15; // [esp-4h] [ebp-50h]
@@ -1716,8 +1697,6 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
   int v22; // [esp+48h] [ebp-4h] BYREF
 
   a2 = (int16_t)a2;   /* edx spilled to var_44 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* ebx spilled to var_48 (word ptr): read as a word */
-  a4 = (int16_t)a4;   /* ecx spilled to var_4C (word ptr): read as a word */
   v5 = 0;
   do
   {
@@ -1777,9 +1756,9 @@ int sub_19B78( int a1, unsigned int a2, int a3, int a4, int a5)
 
 
 //----- (00019D5F) --------------------------------------------------------
-int sub_19D5F(int a1, int a2, _WORD *a3, int a4)
+int sub_19D5F(int16_t a1, int16_t a2, _WORD *a3, int a4)
 {
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // edx
   int64_t v6; // rax
   _BYTE *v7; // esi
@@ -1789,7 +1768,6 @@ int sub_19D5F(int a1, int a2, _WORD *a3, int a4)
   char v12[212]; // [esp+358h] [ebp-56h] BYREF
   int v13; // [esp+42Ch] [ebp+7Eh] BYREF
 
-  a2 = (int16_t)a2;   /* edx spilled to var_430 (word ptr): read as a word */
   v9 = a2;   /* wave 181: v9 saved by the prologue (push edx) */
   v10 = a1;   /* wave 181: v10 saved by the prologue (push eax) */
   v4 = 0;
@@ -1818,9 +1796,9 @@ int sub_19D5F(int a1, int a2, _WORD *a3, int a4)
 
 
 //----- (00019DE8) --------------------------------------------------------
-int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
+int DiplomacyChoiceList_19DE8( int16_t a1, int a2, int a3, int a4)
 {
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // edx
   int16_t v6; // dx
   char *v7; // esi
@@ -1832,7 +1810,6 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
   _BYTE v14[16]; // [esp+Ch] [ebp-14h] BYREF
   int v15; // [esp+1Ch] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v13 = a1;
   if ( a1 > 8 )
     v13 = 8;
@@ -1885,7 +1862,7 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
    fake args) - eax = player, ebx = menu title, ecx = tech list, stack: count
    and the short page flag (retn 8); edx is not used. Paged pick of a tech,
    returns the list index or -1 */
-int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
+int DiplomacyPagedList_19F26(int16_t a1, int a2, int a3, char *a4, int16_t a5, char a6)
 {
   char cancelText[40];                    /* ebp-80h (var_6) */
   char moreText[40];                      /* ebp-0D0h (var_56) */
@@ -1893,7 +1870,7 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
   int16_t ids[16];                        /* ebp-58h (arg_12) */
   char flags[16];                         /* ebp-38h (arg_32) */
   int16_t page, count, off, n, next, prev, done, row, si, e, r;
-  int result = -1;
+  int16_t result = -1;
   int sel;                                /* ebp-30h (arg_4A) */
   uint8_t item;
 
@@ -1982,10 +1959,10 @@ int DiplomacyPagedList_19F26(int a1, int a2, int a3, char *a4, int a5, int a6)
 
 
 //----- (0001A1FD) --------------------------------------------------------
-int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
+int ChooseSystemOffer_1A1FD( int16_t a1, int16_t a2, int16_t a3, uint16_t a4)
 {
   int16_t v4; // ax
-  int v5; // edi
+  int16_t v5; // edi
   int v6; // eax
   int result; // eax
   char v8[40]; // [esp+0h] [ebp-4Ch] BYREF
@@ -1993,11 +1970,9 @@ int ChooseSystemOffer_1A1FD( int a1, int a2, int a3, int a4)
   int v10; // [esp+38h] [ebp-14h]
   int v11; // [esp+3Ch] [ebp-10h] BYREF
   int16_t v12; // [esp+40h] [ebp-Ch]
-  int v13; // [esp+44h] [ebp-8h]
+  uint16_t v13; // [esp+44h] [ebp-8h]
   int16_t v14; // [esp+48h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v14 = a2;
   v12 = a3;
   v13 = a4;
@@ -2059,14 +2034,13 @@ void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (0001A44D) --------------------------------------------------------
-void sub_1A44D( int a1, int a2, unsigned int a3, _WORD *a4, int a5)
+void sub_1A44D( int16_t a1, int a2, unsigned int a3, _WORD *a4, int a5)
 {
   int v6; // ebx
   int16_t i; // dx
   type_player *v8; // edi
   int v9; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
   v6 = a1;
   *a4 = 0;
   for ( i = 0; ; ++i )
@@ -2124,7 +2098,7 @@ int sub_1A507(int16_t *a1, int a2)
 
 
 //----- (0001ABBE) --------------------------------------------------------
-int sub_1ABBE( int a1, int a2)
+int sub_1ABBE( int16_t a1, int16_t a2)
 {
   int v2; // edi
   int v3; // esi
@@ -2132,8 +2106,6 @@ int sub_1ABBE( int a1, int a2)
   type_player *v5; // edx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a2;
   v3 = a1;
   v4 = Random_1247A0(0xDu);
@@ -2149,7 +2121,7 @@ int sub_1ABBE( int a1, int a2)
 //----- (0001AC12) --------------------------------------------------------
 int AskAcceptExchange_1AC12(int16_t *a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
   int v3; // esi
   int v4; // eax
@@ -2171,7 +2143,7 @@ int AskAcceptExchange_1AC12(int16_t *a1)
   _BYTE v21[16]; // [esp+474h] [ebp-1Ch] BYREF
   int16_t v22; // [esp+484h] [ebp-Ch] BYREF
   int v23; // [esp+488h] [ebp-8h] BYREF
-  int v24; // [esp+48Ch] [ebp-4h]
+  uint16_t v24; // [esp+48Ch] [ebp-4h]
 
   v1 = 0;
   do
@@ -2262,7 +2234,7 @@ LABEL_14:
 
 
 //----- (0001AEB5) --------------------------------------------------------
-void sub_1AEB5( int a1, int a2)
+void sub_1AEB5( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // ecx
@@ -2274,8 +2246,6 @@ void sub_1AEB5( int a1, int a2)
   int v9; // eax
   int v10; // [esp+0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = a2;
   v10 = 3753 * a1;
@@ -2601,14 +2571,12 @@ LABEL_27:
 
 
 //----- (0001B06B) --------------------------------------------------------
-int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
+int sub_1B06B( int16_t a1, int16_t a2, unsigned int a3, int16_t *a4)
 {
   int v4; // edx
   int v5; // eax
   int v6; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_8 (word ptr): read as a word */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 < 3u )
   {
@@ -2668,7 +2636,7 @@ int sub_1B06B( int a1, int a2, unsigned int a3, int16_t *a4)
 
 
 //----- (0001B1A7) --------------------------------------------------------
-int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3)
+int AskAcceptCounterOffer_1B1A7(int16_t a1, int16_t a2, unsigned int a3)
 {
   int v3; // edi
   int16_t v4; // ax
@@ -2679,10 +2647,8 @@ int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3)
   char v10[40]; // [esp+30h] [ebp+2Eh] BYREF
   char v11[320]; // [esp+58h] [ebp+56h] BYREF
   char v12[40]; // [esp+198h] [ebp+196h] BYREF
-  int v13; // [esp+1C0h] [ebp+1BEh]
+  int16_t v13; // [esp+1C0h] [ebp+1BEh]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_1C0 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_1C4 (word ptr): read as a word */
   v7 = a2;   /* wave 181: v7 saved by the prologue (push edx) */
   LoadLbxMessage_249F9(aJimtextLbx_0, 79, v9, 40);
   v13 = 2;
@@ -2756,13 +2722,11 @@ int AskAcceptCounterOffer_1B1A7(int a1, int a2, unsigned int a3)
 /* wave 183: from asm 1B35A-1B3B4 - returns 1 (ax) when sub_1C417 says so, when
    sub_19D5F finds something or when [+50] of a1 is over 100; Hex-Rays made it
    void with a JUMPOUT to a shared epilog */
-int sub_1B35A( int a1, int a2)
+int sub_1B35A( int16_t a1, int16_t a2)
 {
   _BYTE v4[12]; // [esp+0h] [ebp-10h] BYREF
   int16_t v5; // [esp+Ch] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( (int16_t)sub_1C417(a1, a2) == 1 )
     return 1;
   sub_19D5F(a1, a2, &v5, (int)v4);
@@ -2775,17 +2739,13 @@ int sub_1B35A( int a1, int a2)
 
 
 //----- (0001B3B5) --------------------------------------------------------
-int AskAcceptDemand_1B3B5( int a1, int a2, int a3, int a4)
+int AskAcceptDemand_1B3B5( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int v4; // esi
   char v6[40]; // [esp+0h] [ebp-1B8h] BYREF
   char v7[360]; // [esp+28h] [ebp-190h] BYREF
   char v8[40]; // [esp+190h] [ebp-28h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 0;
   if ( a3 != 7 )
   {
@@ -2805,15 +2765,13 @@ int AskAcceptDemand_1B3B5( int a1, int a2, int a3, int a4)
 
 
 //----- (0001B487) --------------------------------------------------------
-void sub_1B487( int a1, int a2, int a3, int a4, int a5)
+void sub_1B487( int a1, int a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v7; // bx
   int v8; // ecx
   int16_t v9; // si
   char v10; // bl
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   switch ( a4 )
   {
     case 0:
@@ -2853,18 +2811,14 @@ LABEL_6:
 
 
 //----- (0001B5B8) --------------------------------------------------------
-void sub_1B5B8( int a1, int a2, int a3, int a4,
-        int a5, int a6,
+void sub_1B5B8( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
+        int a5, int16_t a6,
         _WORD *a7)
 {
   int16_t v7; // ax
   int v8; // eax
   int v9; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_14 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_18 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   switch ( a4 )
   {
     case 0:
@@ -2920,17 +2874,13 @@ void sub_1B5B8( int a1, int a2, int a3, int a4,
 
 
 //----- (0001B724) --------------------------------------------------------
-void sub_1B724( int a1, int a2, int a3, int a4, int16_t *a5)
+void sub_1B724( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a5)
 {
-  int v6; // ebx
-  int v7; // ecx
+  int16_t v6; // ebx
+  int16_t v7; // ecx
   int v8; // eax
   int v9; // eax
 
-  a2 = (int16_t)a2;   /* edx spilled to var_4 (word ptr): read as a word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   if ( gameMode_199F3A == 1 )
   {
     v6 = a3;
@@ -2989,12 +2939,11 @@ _BOOL2 sub_1B7FB()
 
 
 //----- (0001B881) --------------------------------------------------------
-int OpenDiplomatAnimation_1B881(int a1)
+int OpenDiplomatAnimation_1B881(int16_t a1)
 {
   int v2; // ecx
-  int v3; // edx
+  int16_t v3; // edx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   SetMouseList_123E6C(unk_180E62, 1);
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
@@ -3019,35 +2968,35 @@ int OpenDiplomatAnimation_1B881(int a1)
 void DrawDiplomatPortrait_1B92E(int16_t *a1)
 {
   _DWORD *v2; // esi
-  int v3; // esi
+  int16_t v3; // esi
   int v4; // ebx
   _DWORD *v5; // edx
   int v6; // eax
-  int v7; // esi
+  int16_t v7; // esi
   _DWORD *v8; // edx
   int v9; // eax
-  int v10; // esi
+  int16_t v10; // esi
   _DWORD *v11; // edx
   int v12; // eax
-  int v13; // esi
+  int16_t v13; // esi
   _DWORD *v14; // edx
   int v15; // eax
-  int v16; // esi
+  int16_t v16; // esi
   _DWORD *v17; // edx
   int v18; // eax
-  int v19; // esi
+  int16_t v19; // esi
   _DWORD *v20; // edx
   int v21; // eax
-  int v22; // esi
+  int16_t v22; // esi
   _DWORD *v23; // edx
   int v24; // eax
-  int v25; // esi
+  int16_t v25; // esi
   _DWORD *v26; // edx
   int v27; // eax
-  int v28; // esi
+  int16_t v28; // esi
   _DWORD *v29; // edx
   int v30; // eax
-  int v31; // esi
+  int16_t v31; // esi
   _DWORD *v32; // edx
   int v33; // eax
   _DWORD *v34; // eax
@@ -3180,18 +3129,18 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
 //----- (0001BD5B) --------------------------------------------------------
 /* wave 184: rewritten from asm 1BD5B-1C412 - the gift menu of the diplomacy screen: a1 = eax
    giving player, a2 = edx receiver. Returns esi (1 = accepted, else 0 or the answer word). */
-int NegotiateOffer_1BD5B( int a1, int a2)
+int NegotiateOffer_1BD5B( int16_t a1, int16_t a2)
 {
   int16_t v200 = (int16_t)a1;   // [ebp-200h]
   int16_t v204 = (int16_t)a2;   // [ebp-204h]
-  int v_esi;                    // esi - the result
+  int16_t v_esi;                    // esi - the result
   int16_t v_di;                 // edi - menu lines
   a1 = (int16_t)a1;   /* eax spilled to var_200 (word ptr): read as a word */
   a2 = (int16_t)a2;   /* edx spilled to var_204 (word ptr): read as a word */
   int16_t v14, v18, v1C;        // menu line of the system / tech / money item
   int16_t v4;                   // [ebp-4] number of techs
-  int v8;                       // [ebp-8] chosen line
-  int v_r, v10, v24;
+  int16_t v8;                       // [ebp-8] chosen line
+  int16_t v_r, v10, v24;
   int16_t v_cx;
   char v1FC[400];               // [ebp-1FCh] menu lines (40 bytes each)
   char v6C[40];                 // [ebp-6Ch] title
@@ -3368,13 +3317,12 @@ int NegotiateOffer_1BD5B( int a1, int a2)
 
 
 //----- (0001C417) --------------------------------------------------------
-int sub_1C417( int a1, int a2)
+int sub_1C417( int16_t a1, int a2)
 {
   char v2; // cl
   int16_t v3; // di
   int16_t i; // si
 
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   v2 = a1;
   v3 = 0;
   for ( i = 0; i < numStars_19999A && v3 < 3; ++i )
@@ -3387,11 +3335,11 @@ int sub_1C417( int a1, int a2)
 
 
 //----- (0001C479) --------------------------------------------------------
-int ChooseStarSystem_1C479( int a1, int a2, int a3)
+int ChooseStarSystem_1C479( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v3; // ax
-  int v4; // edx
-  int v5; // esi
+  int16_t v4; // edx
+  int16_t v5; // esi
   int16_t v6; // di
   int v7; // edx
   int v8; // ecx
@@ -3404,16 +3352,13 @@ int ChooseStarSystem_1C479( int a1, int a2, int a3)
   int16_t v15; // ax
   int v16; // eax
   int v19; // [esp+10h] [ebp-1Ch]
-  int v20; // [esp+14h] [ebp-18h] BYREF
-  int v21; // [esp+18h] [ebp-14h] BYREF
+  int16_t v20; // [esp+14h] [ebp-18h] BYREF
+  int16_t v21; // [esp+18h] [ebp-14h] BYREF
   char *v22; // [esp+1Ch] [ebp-10h]
   int v23; // [esp+20h] [ebp-Ch]
-  unsigned int v24; // [esp+24h] [ebp-8h]
+  uint16_t v24; // [esp+24h] [ebp-8h]
   int v25; // [esp+28h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_28 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_2C (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v19 = dword_192ED0;
   currentScreen_199A08 = 6;
   dword_192ED0 = dword_19A2B4;
@@ -3566,7 +3511,7 @@ void sub_1C873( int a1)
 
 
 //----- (0001C8D9) --------------------------------------------------------
-void sub_1C8D9( int a1, int a2)
+void sub_1C8D9( int a1, int16_t a2)
 {
   void *v3; // edx
   char *v4; // edi
@@ -3577,12 +3522,11 @@ void sub_1C8D9( int a1, int a2)
   char *v9; // edi
   char *v10; // [esp-4h] [ebp-64h] BYREF
   char v11[80]; // [esp+0h] [ebp-60h] BYREF
-  int v12; // [esp+50h] [ebp-10h]
-  int v13; // [esp+54h] [ebp-Ch]
-  int v14; // [esp+58h] [ebp-8h]
-  int v15; // [esp+5Ch] [ebp-4h]
+  int16_t v12; // [esp+50h] [ebp-10h]
+  uint16_t v13; // [esp+54h] [ebp-Ch]
+  int16_t v14; // [esp+58h] [ebp-8h]
+  int16_t v15; // [esp+5Ch] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v14 = a2;
   v13 = 0;
   if ( (int16_t)a2 == -1 )
@@ -3649,7 +3593,7 @@ void sub_1C8D9( int a1, int a2)
 
 
 //----- (0001CA7C) --------------------------------------------------------
-int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
+int sub_1CA7C(int16_t a1, int16_t a2, _WORD *a3, int16_t *a4, int a5)
 {
   int v6; // edx
   type_colony *v7; // edx
@@ -3657,8 +3601,6 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
   int16_t v9; // [esp+Ch] [ebp-8h]
   int16_t i; // [esp+10h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_14 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v8 = a1;   /* wave 181: v8 saved by the prologue (push eax) */
   *a3 = -1;
   *a4 = 0;
@@ -3690,9 +3632,9 @@ int sub_1CA7C(int a1, int a2, _WORD *a3, int16_t *a4, int a5)
 
 
 //----- (0001CB4D) --------------------------------------------------------
-void ChooseTechTrade_1CB4D(int a1, int a2)
+void ChooseTechTrade_1CB4D(int16_t a1, int16_t a2)
 {
-  int v2; // eax
+  int16_t v2; // eax
   int v3; // edx
   int16_t i; // dx
   char *v5; // esi
@@ -3711,8 +3653,8 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
   int v18; // eax
   int v19; // eax
   int v20; // ebx
-  int v22; // [esp+0h] [ebp-534h]
-  int v24; // [esp+4h] [ebp-530h]
+  int16_t v22; // [esp+0h] [ebp-534h]
+  int16_t v24; // [esp+4h] [ebp-530h]
   int v25; // [esp+8h] [ebp-52Ch] BYREF
   int v26; // [esp+Ch] [ebp-528h]
   int v27; // [esp+10h] [ebp-524h]
@@ -3737,12 +3679,11 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
   _QWORD v46[50]; // [esp+358h] [ebp-1DCh] BYREF
   char v47[56]; // [esp+4E8h] [ebp-4Ch] BYREF
   int v48; // [esp+520h] [ebp-14h]
-  int v49; // [esp+524h] [ebp-10h]
-  int v50; // [esp+528h] [ebp-Ch]
+  int16_t v49; // [esp+524h] [ebp-10h]
+  uint16_t v50; // [esp+528h] [ebp-Ch]
   int v51 = 0; // [esp+52Ch] [ebp-8h]
   int v52 = 0; // [esp+530h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* edx spilled to var_534 (word ptr): read as a word */
   v22 = a2;   /* wave 181: v22 saved by the prologue (push edx) */
   v24 = a1;   /* wave 181: v24 saved by the prologue (push eax) */
   v2 = 0;
@@ -3875,7 +3816,7 @@ LABEL_25:
 /* wave 184: rewritten from asm 1CFB1-1D0D2 (moved-ebp frame: enter 854h; push eax/edx/ebx/ecx;
    sub ebp, 7Eh; retn 4). No caller in the original. a1 = eax, a2 = edx, a3 = ebx counts (words),
    a4 = ecx ids (words), a5 = stack rows of 10 words; returns the number of rows. */
-int sub_1CFB1(int a1, int a2, int16_t *a3, int16_t *a4, int16_t *a5)
+int sub_1CFB1(int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, int16_t *a5)
 {
   int16_t v62;          // [ebp+62h] first list size
   int16_t v66;          // [ebp+66h] second list size
@@ -3911,10 +3852,8 @@ int sub_1CFB1(int a1, int a2, int16_t *a3, int16_t *a4, int16_t *a5)
 
 
 //----- (0001D0F8) --------------------------------------------------------
-int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
+int ConfirmSurrender_1D0F8(int16_t a1, int16_t a2, int16_t *a3)
 {
-  a1 = (int16_t)a1;   /* eax spilled to var_1E4 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_1E8 (word ptr): read as a word */
   int result = 0;   /* esi */
   int v1; // eax
   int v2; // eax
@@ -3960,13 +3899,13 @@ int ConfirmSurrender_1D0F8(int a1, int a2, int16_t *a3)
 
 
 //----- (0001D237) --------------------------------------------------------
-int OfferMoneyDialog_1D237( int a1, int a2, int a3)
+int OfferMoneyDialog_1D237( int a1, int16_t a2, char a3)
 {
   char v3; // dl
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // esi
   int v6; // eax
-  int v7; // eax
+  int16_t v7; // eax
   int16_t i; // dx
   int v9; // edi
   int64_t v10; // rax
@@ -3975,7 +3914,6 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
   type_player *v13; // ecx
   int v14; // eax
   char v17[40]; // [esp+8h] [ebp-60h] BYREF
-  a2 = (int16_t)a2;   /* edx spilled to var_68 (word ptr): read as a word */
   /* wave 183: ebp-38h..-30h is one int16_t[5] (amounts), indexed below */
   int16_t amounts[5];
 #define v18 (amounts[0])
@@ -3984,10 +3922,10 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
 #define v21 (amounts[3])
 #define v22 (amounts[4])
   _BYTE v23[16]; // [esp+44h] [ebp-24h] BYREF
-  int v24; // [esp+54h] [ebp-14h]
+  int16_t v24; // [esp+54h] [ebp-14h]
   int v25; // [esp+58h] [ebp-10h] BYREF
   int v26; // [esp+5Ch] [ebp-Ch]
-  int v27; // [esp+60h] [ebp-8h]
+  int16_t v27; // [esp+60h] [ebp-8h]
   char v28; // [esp+64h] [ebp-4h]
 
   v28 = a3;
@@ -4079,7 +4017,7 @@ int OfferMoneyDialog_1D237( int a1, int a2, int a3)
    arg_5C/60/64/68 = ecx/ebx/edx/eax, arg_6C = LBX record (5204 B),
    arg_14C0 = name / scratch text (52 B), arg_14F4 = record text pointer,
    arg_14F8 = 3753 * race, arg_14FC = output length, arg_1500 = record index */
-int16_t FormatDiplomacyMessage_1D565(int msg, int player, int other, char *out)
+int16_t FormatDiplomacyMessage_1D565(int16_t msg, int16_t player, uint8_t other, char *out)
 {
   char *a24 = out;                        /* arg_5C (ecx) */
   int a25 = (uint8_t)other;               /* arg_60 (ebx, movzx diplomacyPartner_19AA66) */
@@ -4090,8 +4028,8 @@ int16_t FormatDiplomacyMessage_1D565(int msg, int player, int other, char *out)
   char tmp52[0x34];                       /* arg_14C0 */
   uintptr_t rec_text;                     /* arg_14F4 */
   int race3753;                           /* arg_14F8 */
-  int outlen;                             /* arg_14FC */
-  int rec_idx;                            /* arg_1500 */
+  int16_t outlen;                             /* arg_14FC */
+  int16_t rec_idx;                            /* arg_1500 */
   _BYTE *v28 = (_BYTE *)out; // ecx
   char v29; // al
   char *v30; // esi
@@ -4114,10 +4052,10 @@ int16_t FormatDiplomacyMessage_1D565(int msg, int player, int other, char *out)
   char *v47; // edi
   char *v48; // edi
   uint8_t v49; // al
-  int v50; // edx
+  int16_t v50; // edx
   type_player *v51; // ebx
   int v52; // eax
-  int v53; // edx
+  int16_t v53; // edx
   int v54; // eax
   int v55; // eax
   char *v56; // edi
@@ -4481,14 +4419,14 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   int v4; // eax
   int v5; // eax
   int v6; // eax
-  int v7; // eax
+  int16_t v7; // eax
   int v8; // edx
   int16_t v9; // dx
   char *v10; // esi
   char *v11; // edi
   int v12; // eax
   int v13; // eax
-  int v14; // eax
+  uint16_t v14; // eax
   _BOOL1 v15; // zf
   int16_t v16; // si
   int v17; // eax
@@ -4522,7 +4460,7 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   _BYTE v45[16]; // [esp+5DCh] [ebp-1Ch] BYREF
   int16_t v46; // [esp+5ECh] [ebp-Ch] BYREF
   int v47; // [esp+5F0h] [ebp-8h] BYREF
-  int v48; // [esp+5F4h] [ebp-4h]
+  uint16_t v48; // [esp+5F4h] [ebp-4h]
 
   byte_19AA69 = 0;
   word_19AA5A = 10;
@@ -4988,12 +4926,11 @@ void sub_1ED17(int16_t *a1)
 
 
 //----- (0001ED9C) --------------------------------------------------------
-void sub_1ED9C( int a1, int a2, int16_t *a3)
+void sub_1ED9C( int16_t a1, char a2, int16_t *a3)
 {
   int v3; // eax
   int v4; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   byte_19A190 = a1;
   word_19A194 = 1012;
   byte_19A191 = a2;
@@ -5005,7 +4942,7 @@ void sub_1ED9C( int a1, int a2, int16_t *a3)
 
 
 //----- (0001EDE9) --------------------------------------------------------
-void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
+void sub_1EDE9( int16_t a1, int16_t a2, int a3, unsigned int a4, int16_t *a5)
 {
   int16_t v5; // si
   unsigned int v6; // edx
@@ -5014,8 +4951,6 @@ void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
   int v9; // eax
   int v10; // eax
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_8 (word ptr): read as a word */
   AssignAutoFunction_1191CA(sub_1F0BC, 2);
   MarkTime_12C2A0();
   if ( byte_19AA69 )
@@ -5147,7 +5082,7 @@ int sub_1F0BC(int a1, int a2, int a3, int a4)
 //----- (0001F12F) --------------------------------------------------------
 int sub_1F12F(int a1, int a2, int16_t *a3)
 {
-  int v3 = 0; // eax
+  int16_t v3 = 0; // eax
   int v4; // eax
 
   word_19AA36 = 0;
@@ -5255,7 +5190,7 @@ char sub_1F230(int a1, unsigned int a2, int a3, int a4)
 //----- (0001F34B) --------------------------------------------------------
 /* wave 182: generated by tools/compare/jumpout_gen.py - the original
    jumps into the tail at 0x1857A */
-int ShowWaitingForPlayer_1F34B(int a1)
+int ShowWaitingForPlayer_1F34B(int16_t a1)
 {
   int r1;
 
@@ -5487,14 +5422,14 @@ void DiplomacyOptionsMenu_1F37C(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (0001FC13) --------------------------------------------------------
-void SetDiplomacyListHelp_1FC13( int a1, int a2)
+void SetDiplomacyListHelp_1FC13( int16_t a1, int a2)
 {
-  int v3 = 0; // eax
-  int v4; // edx
-  int v5 = 0; // eax
+  int16_t v3 = 0; // eax
+  int16_t v4; // edx
+  int16_t v5 = 0; // eax
   int16_t v6; // si
   int16_t v7; // bx
-  int v8; // ecx
+  int16_t v8; // ecx
   int v9; // edi
   int v10; // edx
   int v11; // eax
@@ -5535,7 +5470,7 @@ void SetDiplomacyListHelp_1FC13( int a1, int a2)
 
 
 //----- (0001FD06) --------------------------------------------------------
-int SetDiplomacyScreenHelp_1FD06( int a1)
+int SetDiplomacyScreenHelp_1FD06( int16_t a1)
 {
   int result; // eax
 
@@ -5674,13 +5609,12 @@ void sub_1FFED()
 
 
 //----- (000200C3) --------------------------------------------------------
-char sub_200C3(int16_t *a1, int a2, int a3, int a4)
+char sub_200C3(int16_t *a1, int16_t a2, int a3, int a4)
 {
   char result; // al
   int v7; // edx
   int v8 = 0; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   do
   {
     MarkTime_12C2A0();
@@ -5704,9 +5638,8 @@ char sub_200C3(int16_t *a1, int a2, int a3, int a4)
 
 
 //----- (00020162) --------------------------------------------------------
-_BOOL1 sub_20162( int a1)
+_BOOL1 sub_20162( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return a1 >= 83 && a1 <= 85
       || a1 >= 97 && a1 <= 104
       || a1 == 125
@@ -5720,7 +5653,7 @@ _BOOL1 sub_20162( int a1)
 //----- (000201A4) --------------------------------------------------------
 int sub_201A4()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int result; // eax
 
   word_19ACEC = 0;
@@ -5764,7 +5697,7 @@ int sub_201F9()
 //----- (0002023F) --------------------------------------------------------
 int sub_2023F()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t i; // bx
 
   v0 = 0;

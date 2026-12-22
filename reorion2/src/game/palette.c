@@ -112,7 +112,7 @@ int sub_1319E4(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 
 
 //----- (00131ACB) --------------------------------------------------------
-char sub_131ACB( int a1, int a2, int a3, int a4, int a5)
+char sub_131ACB( int a1, char a2, char a3, char a4, char a5)
 {
   int v5; // edx
   char result; // al
@@ -135,20 +135,20 @@ void sub_131B34()
 
 
 //----- (00131B5D) --------------------------------------------------------
-char sub_131B5D(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, int a7, int a8)
 {
   char result; // al
   unsigned int v9; // [esp+0h] [ebp-2Ch]
   int v10; // [esp+4h] [ebp-28h]
   int v11; // [esp+8h] [ebp-24h]
-  int v12; // [esp+Ch] [ebp-20h]
-  int v13; // [esp+10h] [ebp-1Ch]
-  int v14 = 0; // [esp+14h] [ebp-18h]
+  char v12; // [esp+Ch] [ebp-20h]
+  char v13; // [esp+10h] [ebp-1Ch]
+  char v14 = 0; // [esp+14h] [ebp-18h]
   int v15; // [esp+18h] [ebp-14h]
-  int v16; // [esp+1Ch] [ebp-10h] BYREF
-  int v17; // [esp+20h] [ebp-Ch] BYREF
-  int v18; // [esp+24h] [ebp-8h] BYREF
-  int v19; // [esp+28h] [ebp-4h]
+  int16_t v16; // [esp+1Ch] [ebp-10h] BYREF
+  int16_t v17; // [esp+20h] [ebp-Ch] BYREF
+  int16_t v18; // [esp+24h] [ebp-8h] BYREF
+  int16_t v19; // [esp+28h] [ebp-4h]
 
   v19 = a1;
   v16 = a2;
@@ -515,7 +515,7 @@ int FreeAligned_132614(int a1)
 
 
 //----- (00132646) --------------------------------------------------------
-_BOOL1 sub_132646_131(int a1, int a2, int a3)
+_BOOL1 sub_132646_131(int a1, char a2, int a3)
 {
   _DWORD v4[25]; // [esp+0h] [ebp-78h] BYREF
   int v5; // [esp+64h] [ebp-14h]
@@ -874,7 +874,7 @@ int SetPaletteDarkness_132C80(int a1)
 
 
 //----- (00132F27) --------------------------------------------------------
-char sub_132F27( int a1, int a2, int a3, int a4)
+char sub_132F27( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   char result; // al
 

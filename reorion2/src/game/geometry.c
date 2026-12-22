@@ -4,7 +4,7 @@
 /* distance, square root (0x134637 - 0x134C92) */
 
 //----- (00134637) --------------------------------------------------------
-int ApproxDistance_134637( int a1, int a2, int a3, int a4)
+int ApproxDistance_134637( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v5; // [esp+10h] [ebp-10h]
   int16_t v6; // [esp+14h] [ebp-Ch]

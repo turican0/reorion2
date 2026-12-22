@@ -27,7 +27,7 @@ int sub_155076()
 
 
 //----- (001550B1) --------------------------------------------------------
-int sub_1550B1(int a1, int a2, int a3, int a4)
+int sub_1550B1(int a1, uint16_t a2, int a3, int a4)
 {
   int v4; // ecx
 
@@ -59,7 +59,7 @@ void sub_155149()
 
 //----- (00155159) --------------------------------------------------------
 // write access to memory has been detected, the output may be wrong!
-int sub_155159(int a1, int a2, int a3)
+int sub_155159(int a1, int a2, int16_t a3)
 {
   int result = 0; // eax
 
@@ -151,7 +151,7 @@ void sub_1553B8(unsigned int a1)
 
 
 //----- (0015541F) --------------------------------------------------------
-int sub_15541F(int a1, int a2, _WORD *a3, _WORD *a4)
+int sub_15541F(int a1, uint16_t a2, _WORD *a3, _WORD *a4)
 {
   int16_t v8; // dx
   int16_t v9; // si
@@ -2665,7 +2665,7 @@ int sub_158450(int a1)
 
 
 //----- (001584A0) --------------------------------------------------------
-int sub_1584A0(int a1, int a2, int a3, int a4)
+int sub_1584A0(int a1, uint8_t a2, uint8_t a3, uint8_t a4)
 {
   unsigned int v4; // eax
   int v5; // eax

@@ -405,7 +405,7 @@ int sub_1E032E(int a1, int a2, int a3, int a4)
   a2 = (int16_t)a2;
   a3 = (int16_t)a3;
   *(_WORD *)(a1 + a4 + 308) += a2;
-  result = CalcShieldStrength_494A8(a3, a1);
+  result = CalcShieldStrength_494A8(a3);
   *(_WORD *)(a1 + 39) = result;
   return result;
 }

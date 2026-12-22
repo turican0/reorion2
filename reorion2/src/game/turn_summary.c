@@ -21,7 +21,7 @@ void DrawTurnSummaryScreen_10FAAC()
 //----- (0010FB02) --------------------------------------------------------
 int16_t TurnSummaryScreen_10FB02()
 {
-  int v0 = 0; // eax
+  int16_t v0 = 0; // eax
   int16_t *v1; // edi
   int v2; // esi
   int16_t v3; // ax
@@ -36,7 +36,7 @@ int16_t TurnSummaryScreen_10FB02()
   _WORD *v13; // [esp+3DBCh] [ebp-1Ch]
   _WORD *v14; // [esp+3DC0h] [ebp-18h]
   _DWORD *v15; // [esp+3DC4h] [ebp-14h]
-  int v16; // [esp+3DC8h] [ebp-10h]
+  int16_t v16; // [esp+3DC8h] [ebp-10h]
   char *v17; // [esp+3DCCh] [ebp-Ch]
   char *v18; // [esp+3DD0h] [ebp-8h]
   char *v19; // [esp+3DD4h] [ebp-4h]

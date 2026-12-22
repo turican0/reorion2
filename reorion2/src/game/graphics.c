@@ -4,7 +4,7 @@
 /* windows, fill, pixels, frames, shading (0x128AB6 - 0x129FF9) */
 
 //----- (00128AB6) --------------------------------------------------------
-int SetWindow_128AB6( int a1, int a2, int a3, int a4)
+int SetWindow_128AB6( int a1, int a2, int16_t a3, int a4)
 {
   int v4; // eax
   int result; // eax
@@ -478,7 +478,7 @@ char sub_129399(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
 
 //----- (0012972D) --------------------------------------------------------
-char PutPixel_12972D( int a1, int a2, int a3)
+char PutPixel_12972D( int a1, int a2, uint8_t a3)
 {
   int16_t v4; // [esp+0h] [ebp-Ch]
 
@@ -499,7 +499,7 @@ char PutPixel_12972D( int a1, int a2, int a3)
 
 
 //----- (001297C3) --------------------------------------------------------
-int DrawFrame_1297C3( int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, uint8_t a6)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-14h]

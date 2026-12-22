@@ -116,10 +116,10 @@ void DrawCouncilScreen_15421()
   char v14[40]; // [esp+0h] [ebp-50h] BYREF
   _WORD v15[6]; // [esp+28h] [ebp-28h]
   _WORD v16[6]; // [esp+34h] [ebp-1Ch]
-  int v17; // [esp+40h] [ebp-10h]
+  int16_t v17; // [esp+40h] [ebp-10h]
   int v18; // [esp+44h] [ebp-Ch]
-  int v19; // [esp+48h] [ebp-8h]
-  int v20; // [esp+4Ch] [ebp-4h]
+  int16_t v19; // [esp+48h] [ebp-8h]
+  int16_t v20; // [esp+4Ch] [ebp-4h]
 
   v15[0] = 44;
   v15[1] = 520;
@@ -417,9 +417,9 @@ int sub_15B90( unsigned int a1)
 //----- (00015BE9) --------------------------------------------------------
 void ShowCouncilResult_15BE9()
 {
-  int v0; // edx
-  int v1; // ebx
-  int v2; // edx
+  int16_t v0; // edx
+  int16_t v1; // ebx
+  int16_t v2; // edx
   char *v3; // edi
   _DWORD v4[20]; // [esp+0h] [ebp-50h] BYREF
 
@@ -588,15 +588,13 @@ void sub_15EBC()
 
 
 //----- (00016021) --------------------------------------------------------
-_BOOL2 sub_16021( int a1, int a2, int a3)
+_BOOL2 sub_16021( int16_t a1, int16_t a2, int a3)
 {
   type_player *v6; // ebx
   char *v7; // eax
-  int v8 = 0; // edx
+  uint16_t v8 = 0; // edx
   int v10; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v6 = &players_197F98[a2];
   v10 = a1;
   v7 = (char *)((uint8_t*)v6 + a1);
@@ -693,9 +691,9 @@ void CouncilVoteDialog_1633C()
   int v0; // ecx
   int16_t v1; // ax
   char v2; // dl
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // ebx
-  int v5; // eax
+  int16_t v5; // eax
   int v6; // ebx
   uint16_t v7; // ax
   type_player *v8; // eax
@@ -783,7 +781,7 @@ LABEL_21:
 //----- (0001660B) --------------------------------------------------------
 int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // ecx
   int16_t v3; // ax
   int16_t v4; // ax
@@ -938,7 +936,7 @@ char DrawCouncilVotes_1695A()
 //----- (000169C9) --------------------------------------------------------
 int16_t CouncilRulingScreen_169C9(int16_t *a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
   int16_t v3; // ax
   int16_t i; // bx
@@ -967,14 +965,13 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
 
 
 //----- (00016A3F) --------------------------------------------------------
-void CouncilRaceSpeech_16A3F( int a1, int a2, int16_t *a3)
+void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
 {
   int v4; // edx
   _BOOL2 v5; // si
   unsigned int v6; // edx
   int v7; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   GetRandomCouncilMessage_16BFC();
   v4 = (int16_t)(players_197F98[a1].picture + 184);
   v5 = 0;

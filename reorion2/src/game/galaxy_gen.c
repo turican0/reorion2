@@ -49,7 +49,7 @@ char sub_7AD13(int a1, int a2)
   int16_t v15; // cx
   int v16; // ebx
   int v17; // edx
-  int v18; // ebx
+  int16_t v18; // ebx
   int v19; // edx
   int16_t v20; // si
   int v21; // eax
@@ -63,9 +63,9 @@ char sub_7AD13(int a1, int a2)
   int16_t v32[4]; // [esp+BE0h] [ebp-20h] BYREF
   int v33; // [esp+BE8h] [ebp-18h]
   int v34; // [esp+BECh] [ebp-14h]
-  int v35; // [esp+BF0h] [ebp-10h]
-  int v36; // [esp+BF4h] [ebp-Ch]
-  unsigned int v37; // [esp+BF8h] [ebp-8h]
+  uint16_t v35; // [esp+BF0h] [ebp-10h]
+  int16_t v36; // [esp+BF4h] [ebp-Ch]
+  int16_t v37; // [esp+BF8h] [ebp-8h]
   char v38; // [esp+BFCh] [ebp-4h]
 
   qmemcpy(v32, BuildColorRamp_8E5C5(4u, 119, 121), sizeof(v32));
@@ -224,7 +224,7 @@ void sub_7B020(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (0007B0B4) --------------------------------------------------------
-int sub_7B0B4( int a1, int a2)
+int sub_7B0B4( int16_t a1, int16_t a2)
 {
   int v2; // eax
   int16_t v3; // cx
@@ -233,8 +233,6 @@ int sub_7B0B4( int a1, int a2)
   int v6; // ecx
   int v7; // ebx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = stars_19306C[v2].x;
   v4 = stars_19306C[v2].y;
@@ -246,12 +244,8 @@ int sub_7B0B4( int a1, int a2)
 
 
 //----- (0007B0FB) --------------------------------------------------------
-int sub_7B0FB( int a1, int a2, int a3, int a4)
+int sub_7B0FB( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 184: 7B109 movsx ebx, si - a2 too */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   return (a1 - a3) * (a1 - a3) + (a2 - a4) * (a2 - a4);
 }
 
@@ -358,10 +352,10 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
 
 
 //----- (0007B22B) --------------------------------------------------------
-int16_t EnforceMinSatellites_7B22B( int a1, int a2, int16_t *a3, int a4)
+int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
 {
   int16_t i; // dx
-  int v7; // eax
+  int16_t v7; // eax
   int v8; // eax
   int16_t v9; // bx
   int64_t v10; // rax
@@ -376,14 +370,14 @@ int16_t EnforceMinSatellites_7B22B( int a1, int a2, int16_t *a3, int a4)
   _WORD v20[4]; // [esp+64h] [ebp+4Eh] BYREF
   int v21; // [esp+6Ch] [ebp+56h]
   int v22; // [esp+70h] [ebp+5Ah]
-  int v23; // [esp+74h] [ebp+5Eh]
-  int v24; // [esp+78h] [ebp+62h]
-  int v25; // [esp+7Ch] [ebp+66h]
-  int v26; // [esp+80h] [ebp+6Ah]
+  int16_t v23; // [esp+74h] [ebp+5Eh]
+  uint16_t v24; // [esp+78h] [ebp+62h]
+  int16_t v25; // [esp+7Ch] [ebp+66h]
+  uint16_t v26; // [esp+80h] [ebp+6Ah]
   int16_t v27; // [esp+84h] [ebp+6Eh]
-  int v28; // [esp+88h] [ebp+72h]
+  uint16_t v28; // [esp+88h] [ebp+72h]
   int v29; // [esp+8Ch] [ebp+76h]
-  int m; // [esp+90h] [ebp+7Ah]
+  int16_t m; // [esp+90h] [ebp+7Ah]
   char v31; // [esp+94h] [ebp+7Eh]
   uint8_t *satFld = 0;   /* vlna 83: skutecny ukazatel misto orezaneho int */
 
@@ -474,14 +468,11 @@ int16_t EnforceMinSatellites_7B22B( int a1, int a2, int16_t *a3, int a4)
 
 
 //----- (0007B45C) --------------------------------------------------------
-int sub_7B45C( int a1, unsigned int a2, int a3)
+int sub_7B45C( int16_t a1, int8_t a2, int16_t a3)
 {
   int result; // eax
   char v4; // dl
 
-  a2 = (int8_t)a2;   /* edx spilled to var_4 (byte ptr): read as a byte */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 17 * a1 + (uint8_t*)planets_1930D4;
   planets_1930D4[a1].gravity = a2;
   if ( planets_1930D4[a1].minerals == 4 && !players_197F98[a3].traits[11] )
@@ -495,11 +486,10 @@ int sub_7B45C( int a1, unsigned int a2, int a3)
 
 
 //----- (0007B4B4) --------------------------------------------------------
-int sub_7B4B4( int a1)
+int sub_7B4B4( int16_t a1)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = (uint8_t *)&planets_1930D4[a1];
   if ( planets_1930D4[a1].size != 2 )
   {
@@ -511,7 +501,7 @@ int sub_7B4B4( int a1)
 
 
 //----- (0007B4DA) --------------------------------------------------------
-uint8_t *sub_7B4DA( int a1, int a2)
+uint8_t *sub_7B4DA( int16_t a1, int a2)
 {
   int v4; // eax
   type_planet *v5; // edx
@@ -522,7 +512,6 @@ uint8_t *sub_7B4DA( int a1, int a2)
   int16_t v10; // [esp+8h] [ebp-8h]
   char v11; // [esp+Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = a1;
   v5 = planets_1930D4;
   planets_1930D4[v4].minerals = a2;
@@ -549,12 +538,10 @@ uint8_t *sub_7B4DA( int a1, int a2)
 
 
 //----- (0007B5B2) --------------------------------------------------------
-int sub_7B5B2( int a1, int a2)
+int sub_7B5B2( int16_t a1, int16_t a2)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   planets_1930D4[a1].special = 10;
   result = (uint8_t*)stars_19306C;
   stars_19306C[a2].special = 10;
@@ -563,11 +550,10 @@ int sub_7B5B2( int a1, int a2)
 
 
 //----- (0007B5D3) --------------------------------------------------------
-int sub_7B5D3( int a1, int a2)
+int sub_7B5D3( int16_t a1, uint8_t a2)
 {
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 17 * a1;
   planets_1930D4[a1].size = a2;
   return result;
@@ -596,12 +582,12 @@ void sub_7B631_131()
   int16_t v0; // si
   int16_t v1; // dx
   char *v2; // eax
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // ecx
-  int v5; // eax
+  int16_t v5; // eax
   int16_t v6; // di
   int16_t v7; // ax
-  int v8; // eax
+  int16_t v8; // eax
   int v9; // esi
   type_planet *v10; // eax
   int16_t v11; // dx
@@ -610,15 +596,15 @@ void sub_7B631_131()
   int16_t v14; // ax
   int v15; // edx
   _WORD v16[360]; // [esp+0h] [ebp-2FCh] BYREF
-  int v17; // [esp+2D0h] [ebp-2Ch]
-  int v18; // [esp+2D4h] [ebp-28h] BYREF
-  int v19; // [esp+2D8h] [ebp-24h]
-  int v20; // [esp+2DCh] [ebp-20h]
-  int v21; // [esp+2E0h] [ebp-1Ch]
+  int16_t v17; // [esp+2D0h] [ebp-2Ch]
+  int16_t v18; // [esp+2D4h] [ebp-28h] BYREF
+  int16_t v19; // [esp+2D8h] [ebp-24h]
+  int16_t v20; // [esp+2DCh] [ebp-20h]
+  int16_t v21; // [esp+2E0h] [ebp-1Ch]
   char *v22; // [esp+2E4h] [ebp-18h]
-  int v23; // [esp+2E8h] [ebp-14h]
+  int16_t v23; // [esp+2E8h] [ebp-14h]
   int16_t v24; // [esp+2ECh] [ebp-10h]
-  int v25; // [esp+2F0h] [ebp-Ch]
+  int16_t v25; // [esp+2F0h] [ebp-Ch]
   char v26; // [esp+2F4h] [ebp-8h]
   char v27; // [esp+2F8h] [ebp-4h]
 
@@ -753,7 +739,7 @@ int GenerateGalaxy_7B8CD()
   int v14; // eax
   int16_t v15; // ax
   int v16; // eax
-  int v17 = 0; // eax
+  uint8_t v17 = 0; // eax
   int16_t j; // dx
   int16_t k; // dx
   int16_t v20; // ax
@@ -765,7 +751,7 @@ int GenerateGalaxy_7B8CD()
   _WORD v26[8]; // [esp+0h] [ebp-28h] BYREF
   int16_t v27[4]; // [esp+10h] [ebp-18h] BYREF
   int16_t v28[4]; // [esp+18h] [ebp-10h] BYREF
-  int v29; // [esp+20h] [ebp-8h]
+  uint16_t v29; // [esp+20h] [ebp-8h]
   char *v30; // [esp+24h] [ebp-4h]
 
   qmemcpy(v27, BuildColorRamp_8E5C5(4u, 119, 121), sizeof(v27));
@@ -890,7 +876,7 @@ int sub_7BBBC()
   type_star *v10; // eax
   int v11; // esi
   type_planet *v12; // eax
-  int v13; // edx
+  int16_t v13; // edx
   _BYTE v15[128]; // [esp+0h] [ebp-6h] BYREF
   int v16; // [esp+80h] [ebp+7Ah]
   int16_t v17; // [esp+84h] [ebp+7Eh]
@@ -974,12 +960,12 @@ int PickOrionSwapStar_7BD87()   /* wave 184: returns the star Orion swaps places
   _BYTE v10[432]; // [esp+0h] [ebp-214h] BYREF
   _BYTE v11[72]; // [esp+1B0h] [ebp-64h] BYREF
   int v12; // [esp+1F8h] [ebp-1Ch]
-  int v13; // [esp+1FCh] [ebp-18h]
-  int v14; // [esp+200h] [ebp-14h]
+  int16_t v13; // [esp+1FCh] [ebp-18h]
+  int16_t v14; // [esp+200h] [ebp-14h]
   int16_t v15; // [esp+204h] [ebp-10h] BYREF
-  int v16; // [esp+208h] [ebp-Ch]
+  int16_t v16; // [esp+208h] [ebp-Ch]
   int16_t v17; // [esp+20Ch] [ebp-8h] BYREF
-  int v18; // [esp+210h] [ebp-4h]
+  int16_t v18; // [esp+210h] [ebp-4h]
 
   v18 = 253 * mapScale_199992 / 10 + 21;
   v16 = 200 * mapScale_199992 / 10 + 21;
@@ -1054,7 +1040,7 @@ int sub_7BF5D(int a1, int a2, int a3, int a4)
   int v16; // [esp+0h] [ebp-38h]
   int16_t v19; // [esp+20h] [ebp-18h]
   int16_t v20; // [esp+24h] [ebp-14h]
-  int v21; // [esp+28h] [ebp-10h]
+  int16_t v21; // [esp+28h] [ebp-10h]
   int16_t v22; // [esp+2Ch] [ebp-Ch]
   int16_t v23; // [esp+30h] [ebp-8h]
   int16_t v24; // [esp+34h] [ebp-4h]
@@ -1112,7 +1098,7 @@ int sub_7BF5D(int a1, int a2, int a3, int a4)
 
 
 //----- (0007C107) --------------------------------------------------------
-void sub_7C107( int a1, int a2, int a3)
+void sub_7C107( int16_t a1, int16_t a2, int a3)
 {
   int16_t v3; // bx
   int v4; // edx
@@ -1127,7 +1113,7 @@ void sub_7C107( int a1, int a2, int a3)
   int16_t j; // ax
   int v14; // edx
   int16_t v15; // bx
-  int v16; // eax
+  int16_t v16; // eax
   int v17; // ebx
   char v18; // al
   char v19; // bl
@@ -1135,13 +1121,11 @@ void sub_7C107( int a1, int a2, int a3)
   type_planet *v22; // edx
   type_star *v23; // edx
   int16_t v24; // ax
-  int v28; // [esp+18h] [ebp-10h]
-  int v29; // [esp+1Ch] [ebp-Ch] BYREF
-  int v30; // [esp+20h] [ebp-8h] BYREF
+  int16_t v28; // [esp+18h] [ebp-10h]
+  int16_t v29; // [esp+1Ch] [ebp-Ch] BYREF
+  int16_t v30; // [esp+20h] [ebp-8h] BYREF
   char v31; // [esp+24h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_24 (word ptr): read as a word */
   v3 = 0;
   dword_19BFE4 = (int)(_DWORD*)AllocateFirstBlock_110CEE(dword_192EE8, 288);
   while ( v3 < numStars_19999A )
@@ -1285,7 +1269,7 @@ _BOOL1 sub_7C396( int a1)
 
 
 //----- (0007C3C4) --------------------------------------------------------
-int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
+int CreatePlanetAtOrbit_7C3C4( int16_t a1, int16_t a2, int a3, int a4)
 {
   int v6; // edx
   int v7; // ecx
@@ -1295,8 +1279,6 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   int v11; // esi
   int v12; // edi
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v6 = a1;
   if ( a4 && stars_19306C[v6].spectralClass >= 5u )
     stars_19306C[v6].spectralClass = Hook150_1E41B8(5u) - 1;   /* 1.50 07C3F2 */
@@ -1338,7 +1320,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
 //----- (0007C4AF) --------------------------------------------------------
 void SetupHomeSystems_7C4AF()
 {
-  int v0; // esi
+  int16_t v0; // esi
   int16_t v1; // cx
   type_star *v2; // edx
   int v3; // eax
@@ -1359,7 +1341,7 @@ void SetupHomeSystems_7C4AF()
   int v18; // esi
   type_star *v19; // edx
   int j; // ebx
-  int v21; // eax
+  int16_t v21; // eax
   type_planet *v22; // ecx
   int v23; // [esp-Ch] [ebp-20h]
   int16_t v24; // [esp-4h] [ebp-18h]
@@ -1507,7 +1489,7 @@ LABEL_23:
 //----- (0007C6EF) --------------------------------------------------------
 void ShufflePlayerOrder_7C6EF(int a1)
 {
-  int v2; // ecx
+  int16_t v2; // ecx
   int16_t v3; // dx
   int16_t v4; // si
   int16_t v5; // di
@@ -1530,14 +1512,13 @@ void ShufflePlayerOrder_7C6EF(int a1)
 
 
 //----- (0007C73D) --------------------------------------------------------
-int sub_7C73D( int a1)
+int sub_7C73D( int16_t a1)
 {
   int v2; // edx
   type_star *v3; // eax
   int result; // eax
   int v5; // edx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = stars_19306C;
   stars_19306C[v2].special = 0;
@@ -1594,13 +1575,12 @@ void PlaceHomeWorlds_7C78E()
 
 
 //----- (0007C8E6) --------------------------------------------------------
-_BOOL1 sub_7C8E6( int a1)
+_BOOL1 sub_7C8E6( int16_t a1)
 {
   _BOOL1 v3; // cl
   int16_t i; // ax
   int v5; // edx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( stars_19306C[a1].spectralClass == 6 )
     return 0;
   v3 = 0;
@@ -1615,13 +1595,12 @@ _BOOL1 sub_7C8E6( int a1)
 
 
 //----- (0007C94E) --------------------------------------------------------
-int16_t PickRandomStarPlanet_7C94E( int a1)
+int16_t PickRandomStarPlanet_7C94E( int16_t a1)
 {
   int16_t i; // ax
   int v3; // ebx
   _WORD v5[6]; // [esp+0h] [ebp-Ch] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   memset(v5, 0, 10);
   for ( i = 0; i < 5; ++i )
   {
@@ -1636,9 +1615,9 @@ int16_t PickRandomStarPlanet_7C94E( int a1)
 //----- (0007C9EE) --------------------------------------------------------
 char UpgradeGuardedPlanet_7C9EE(type_planet *a1, int a2)
 {
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // edx
-  int v6; // eax
+  int16_t v6; // eax
   int v7; // edx
   uint16_t v8; // ax
   uint16_t v9; // ax
@@ -1742,7 +1721,7 @@ LABEL_3:
 
 
 //----- (0007CB7C) --------------------------------------------------------
-char sub_7CB7C(type_star *a1, int a2)
+char sub_7CB7C(type_star *a1, int16_t a2)
 {
   _BOOL1 v3; // ch
   int v4; // edi
@@ -1752,12 +1731,11 @@ char sub_7CB7C(type_star *a1, int a2)
   char *v8; // esi
   char v10[200]; // [esp+0h] [ebp-5Ah] BYREF
   int v11; // [esp+C8h] [ebp+6Eh]
-  int v12; // [esp+CCh] [ebp+72h]
-  int v13; // [esp+D0h] [ebp+76h]
+  int16_t v12; // [esp+CCh] [ebp+72h]
+  int16_t v13; // [esp+D0h] [ebp+76h]
   int16_t v14; // [esp+D4h] [ebp+7Ah] BYREF
   char v15; // [esp+D8h] [ebp+7Eh]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = 0;
   v12 = -1;
   v4 = 2;
@@ -1822,17 +1800,16 @@ char sub_7CB7C(type_star *a1, int a2)
 // `jmp loc_7BF55`, kde je `mov eax, edx` (v `edx` je `v1`). IDA ji
 // prohlasila za `void` a hodnotu zahodila; volajici `EnsureHomeSystemPlanets_7B11A` pak
 // pracoval s neinicializovanym `v4`.
-int16_t sub_7CCB5( int a1)
+int16_t sub_7CCB5( int16_t a1)
 {
   int16_t v1; // dx
-  int v2; // esi
+  int16_t v2; // esi
   int16_t v3; // bx
   int16_t v4; // cx
   int16_t v5; // ax
   int16_t i; // ax
   int16_t v7; // cx
 
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   v1 = -1;
   v2 = 0;
   v3 = 0;
@@ -1911,9 +1888,9 @@ void sub_7CDC5()
   int v21; // [esp+168h] [ebp+6Ah]
   unsigned int v22; // [esp+16Ch] [ebp+6Eh]
   unsigned int v23; // [esp+170h] [ebp+72h]
-  int v24; // [esp+174h] [ebp+76h]
-  int v25; // [esp+178h] [ebp+7Ah]
-  int v26; // [esp+17Ch] [ebp+7Eh]
+  int16_t v24; // [esp+174h] [ebp+76h]
+  int16_t v25; // [esp+178h] [ebp+7Ah]
+  int16_t v26; // [esp+17Ch] [ebp+7Eh]
 
   v0 = ScaleToMapScale_7926C(mapMaxX_199A0C);
   v1 = v0 * v0;

@@ -9,11 +9,11 @@ void InfoScreen_106CAC( int a1)
   int16_t v1; // si
   _DWORD *v2; // edx
   int v3; // eax
-  int v4; // esi
+  uint16_t v4; // esi
   int v5; // eax
   _DWORD *v6; // edx
   int v7; // eax
-  int v8; // esi
+  uint16_t v8; // esi
   int v9; // eax
   _DWORD *v10; // edx
   int v11; // eax
@@ -21,8 +21,8 @@ void InfoScreen_106CAC( int a1)
   _WORD *v13; // ecx
   int16_t v14; // dx
   int16_t v15; // ax
-  int v16 = 0; // eax
-  int v17; // esi
+  int16_t v16 = 0; // eax
+  int16_t v17; // esi
   int v18; // edx
   int v19; // ebx
   int16_t v20; // ax
@@ -46,9 +46,9 @@ void InfoScreen_106CAC( int a1)
   _BYTE v31[16]; // [esp+BCh] [ebp+5Eh] BYREF
   int v32; // [esp+CCh] [ebp+6Eh] BYREF
   int v33; // [esp+D0h] [ebp+72h] BYREF
-  int v34; // [esp+D4h] [ebp+76h]
-  int v35; // [esp+D8h] [ebp+7Ah]
-  int v36; // [esp+DCh] [ebp+7Eh]
+  int16_t v34; // [esp+D4h] [ebp+76h]
+  int16_t v35; // [esp+D8h] [ebp+7Ah]
+  int16_t v36; // [esp+DCh] [ebp+7Eh]
 
   curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
   GetAutoFunction_107AF(&v32);
@@ -189,12 +189,12 @@ LABEL_17:
 
 
 //----- (0010709A) --------------------------------------------------------
-int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
+int DrawIncomeBreakdown_10709A(int *a1, int a2, int16_t a3)
 {
   uint16_t v4; // si
   int v5; // edi
   int *v6; // eax
-  int v7; // esi
+  int16_t v7; // esi
   uint16_t i; // cx
   int16_t v9; // dx
   int v10; // ebx
@@ -205,7 +205,6 @@ int DrawIncomeBreakdown_10709A(int *a1, int a2, int a3)
   char v16[40]; // [esp+68h] [ebp+56h] BYREF
   int v17; // [esp+90h] [ebp+7Eh]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v17 = a2;
   FlicDraw_12A478(30, 212, *a1);
   if ( a3 > 0 )
@@ -264,9 +263,9 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   int64_t v14; // rax
   char *v15; // edi
   int16_t *v16; // ecx
-  int v17; // ebx
+  int16_t v17; // ebx
   int v18; // ecx
-  int v19; // eax
+  char v19; // eax
   _DWORD *result; // eax
   char v21[39]; // [esp+0h] [ebp+2h] BYREF
   char v22; // [esp+27h] [ebp+29h] BYREF
@@ -280,11 +279,11 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   int16_t *v30; // [esp+60h] [ebp+62h]
   int v31; // [esp+64h] [ebp+66h]
   int16_t *v32; // [esp+68h] [ebp+6Ah]
-  int v33; // [esp+6Ch] [ebp+6Eh]
-  int v34; // [esp+70h] [ebp+72h]
+  uint16_t v33; // [esp+6Ch] [ebp+6Eh]
+  uint16_t v34; // [esp+70h] [ebp+72h]
   int16_t v35 = 0; // [esp+74h] [ebp+76h]
-  int v36; // [esp+78h] [ebp+7Ah]
-  int v37; // [esp+7Ch] [ebp+7Eh]
+  int16_t v36; // [esp+78h] [ebp+7Ah]
+  int16_t v37; // [esp+7Ch] [ebp+7Eh]
 
   v25 = a2;
   v31 = a3;
@@ -415,7 +414,7 @@ int sub_1075AB(int a1)
   int v4; // ecx
   int v5; // eax
   _DWORD v7[8]; // [esp+0h] [ebp-24h]
-  int v8; // [esp+20h] [ebp-4h]
+  uint16_t v8; // [esp+20h] [ebp-4h]
 
   v7[0] = (int16_t)curPlayerPtr_192BD8->bcProduced;
   v7[1] = (int16_t)curPlayerPtr_192BD8->buildingMaintenance;
@@ -458,25 +457,25 @@ int sub_1075AB(int a1)
 int sub_10766E()
 {
   int step; // edi (wave 183: x step per turn, returned in eax at 1078A2)
-  int v0; // esi
-  int v1; // edi
+  int16_t v0; // esi
+  uint16_t v1; // edi
   int16_t v2; // ax
   int16_t v3; // ax
-  int v4; // esi
-  int v5; // eax
+  int16_t v4; // esi
+  int16_t v5; // eax
   int v6; // ebx
-  int v7; // edi
+  uint16_t v7; // edi
   int16_t v8; // cx
   int16_t v9; // cx
   int v10; // esi
   int16_t v11; // ax
   int v12; // ecx
   _BYTE v13[16]; // [esp+0h] [ebp-24h] BYREF
-  int v14; // [esp+10h] [ebp-14h]
-  int v15; // [esp+14h] [ebp-10h]
+  int16_t v14; // [esp+10h] [ebp-14h]
+  int16_t v15; // [esp+14h] [ebp-10h]
   int v16; // [esp+18h] [ebp-Ch]
-  int v17; // [esp+1Ch] [ebp-8h]
-  int v18; // [esp+20h] [ebp-4h]
+  int16_t v17; // [esp+1Ch] [ebp-8h]
+  int16_t v18; // [esp+20h] [ebp-4h]
 
   v0 = 237;
   v1 = 0;
@@ -578,7 +577,7 @@ int sub_1078A9(int a1)
 {
   int result; // eax
   int v3 = 0; // edx
-  int v4; // ecx
+  uint16_t v4; // ecx
   int v5; // edx
 
   result = 0;
@@ -615,11 +614,11 @@ int sub_1078ED(int a1)
 
 
 //----- (0010794C) --------------------------------------------------------
-void sub_10794C(int a1)
+void sub_10794C(int16_t a1)
 {
   int v1; // eax
   int v2 = 0; // ebx
-  int v3; // ecx
+  uint16_t v3; // ecx
   int v4; // edx
   int16_t v5; // si
   int16_t v6; // ax
@@ -630,8 +629,8 @@ void sub_10794C(int a1)
   int16_t v11; // cx
   int v12; // eax
   int16_t v13; // cx
-  int v14; // eax
-  int v15; // edi
+  int16_t v14; // eax
+  int16_t v15; // edi
   int16_t i; // si
   int16_t v17; // dx
   int16_t v18; // di
@@ -642,7 +641,7 @@ void sub_10794C(int a1)
   unsigned int v23; // ecx
   int16_t v24; // ax
   int16_t v25; // di
-  int v26; // eax
+  int16_t v26; // eax
   int16_t v27; // si
   int v28; // ebx
   int v29 = 0; // edx
@@ -657,20 +656,20 @@ void sub_10794C(int a1)
   unsigned int v39; // [esp+2BF0h] [ebp-44h]
   int v40; // [esp+2BF4h] [ebp-40h]
   int v41; // [esp+2BF8h] [ebp-3Ch]
-  int v42; // [esp+2BFCh] [ebp-38h]
-  int v43 = 0; // [esp+2C00h] [ebp-34h] BYREF
-  int v44; // [esp+2C04h] [ebp-30h]
-  int v45; // [esp+2C08h] [ebp-2Ch]
-  int v46; // [esp+2C0Ch] [ebp-28h]
-  int v47; // [esp+2C10h] [ebp-24h]
-  int v48; // [esp+2C14h] [ebp-20h]
-  int v49; // [esp+2C18h] [ebp-1Ch]
-  int v50; // [esp+2C1Ch] [ebp-18h]
-  int v51; // [esp+2C20h] [ebp-14h]
-  int v52; // [esp+2C24h] [ebp-10h]
-  int v53; // [esp+2C28h] [ebp-Ch]
-  int v54; // [esp+2C2Ch] [ebp-8h]
-  int v55; // [esp+2C30h] [ebp-4h]
+  int16_t v42; // [esp+2BFCh] [ebp-38h]
+  int16_t v43 = 0; // [esp+2C00h] [ebp-34h] BYREF
+  uint8_t v44; // [esp+2C04h] [ebp-30h]
+  uint16_t v45; // [esp+2C08h] [ebp-2Ch]
+  uint16_t v46; // [esp+2C0Ch] [ebp-28h]
+  uint16_t v47; // [esp+2C10h] [ebp-24h]
+  int16_t v48; // [esp+2C14h] [ebp-20h]
+  int16_t v49; // [esp+2C18h] [ebp-1Ch]
+  int16_t v50; // [esp+2C1Ch] [ebp-18h]
+  int16_t v51; // [esp+2C20h] [ebp-14h]
+  uint16_t v52; // [esp+2C24h] [ebp-10h]
+  int16_t v53; // [esp+2C28h] [ebp-Ch]
+  int16_t v54; // [esp+2C2Ch] [ebp-8h]
+  int16_t v55; // [esp+2C30h] [ebp-4h]
 
   v1 = 0;
   do
@@ -872,7 +871,7 @@ LABEL_60:
 
 
 //----- (00107D5B) --------------------------------------------------------
-unsigned int sub_107D5B(int a1, int a2, int a3)
+unsigned int sub_107D5B(int a1, int16_t a2, int16_t a3)
 {
   int *v6; // eax
   int v7; // edi
@@ -882,8 +881,6 @@ unsigned int sub_107D5B(int a1, int a2, int a3)
   unsigned int v11; // edx
   int v12; // [esp+8h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   if ( a2 >= a3 )
     return 0;
   v6 = (int *)(a1 + 4 * a2);
@@ -908,7 +905,7 @@ unsigned int sub_107D5B(int a1, int a2, int a3)
 //----- (00107DEA) --------------------------------------------------------
 void sub_107DEA()
 {
-  int v0; // edi
+  int16_t v0; // edi
   int16_t v1; // si
   int16_t i; // cx
   int16_t v3; // bx
@@ -946,7 +943,7 @@ void sub_107DEA()
 
 
 //----- (00107E95) --------------------------------------------------------
-int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
+int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
 {
   int v4; // eax
   int v5; // edx
@@ -960,7 +957,7 @@ int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
   int16_t *v13; // eax
   char v15[40]; // [esp+0h] [ebp-34h] BYREF
   int16_t v16a[4]; // [esp+28h] [ebp-Ch] BYREF - v16..v19 of the frame, adjacent (the code indexes them)
-  int v20; // [esp+30h] [ebp-4h]
+  int16_t v20; // [esp+30h] [ebp-4h]
 
   v20 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 5, v15, 40);
@@ -1040,7 +1037,7 @@ int InfoHistoryGraphPage_107E95(int a1, int a2, int a3)
 
 
 //----- (00108029) --------------------------------------------------------
-int sub_108029( unsigned int a1, unsigned int a2, unsigned int a3)
+int sub_108029( unsigned int a1, unsigned int a2, int16_t a3)
 {
   char *v4; // eax
 
@@ -1050,18 +1047,17 @@ int sub_108029( unsigned int a1, unsigned int a2, unsigned int a3)
 
 
 //----- (00108057) --------------------------------------------------------
-int InfoTechReviewPage_108057(int a1, int a2)
+int InfoTechReviewPage_108057(int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   byte_183F42 = 1;
   return DrawTechReview_108073(a1 + 48, a2, currentPlayer_19999C);
 }
 
 
 //----- (00108073) --------------------------------------------------------
-int DrawTechReview_108073(int a1, int a2, int a3)
+int DrawTechReview_108073(int a1, int16_t a2, int a3)
 {
-  int v3; // ebx
+  uint16_t v3; // ebx
   _DWORD *v4; // edx
   int v5; // eax
   int v6; // eax
@@ -1094,10 +1090,9 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   _DWORD *v37; // [esp+148h] [ebp-14h]
   _DWORD *v38; // [esp+14Ch] [ebp-10h]
   char *v39; // [esp+150h] [ebp-Ch]
-  int v40; // [esp+154h] [ebp-8h]
+  int16_t v40; // [esp+154h] [ebp-8h]
   char v41; // [esp+158h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* edx spilled to var_158 (word ptr): read as a word */
   v3 = 0;
   do
   {
@@ -1269,7 +1264,7 @@ char DrawTechReviewHover_10852A()
 
 
 //----- (00108611) --------------------------------------------------------
-void sub_108611(int a1, int a2, int a3)
+void sub_108611(int a1, int a2, uint16_t a3)
 {
   _BYTE *v3; // esi
   uint8_t *v4; // edi
@@ -1332,7 +1327,7 @@ void sub_108611(int a1, int a2, int a3)
    push ecx (bitmap), 0x1086EC movzx eax, bx (player). Hex-Rays had turned the
    locals arg_2A/arg_6A/arg_6E of the enter frame into stack arguments a2..a27
    and left x, y and the bitmap uninitialized. */
-void sub_1086D6(int a1, int a2, int a3, int a4)
+void sub_1086D6(int16_t a1, int16_t a2, uint16_t a3, int a4)
 {
   char v27; // dl
   char *v28; // esi
@@ -1351,7 +1346,7 @@ void sub_1086D6(int a1, int a2, int a3, int a4)
   char v42[64]; // [ebp-6h] .. [ebp+3Ah]: sprintf target
   char v43[64]; // [ebp+3Ah] arg_2A
   uint8_t *v44; // [ebp+7Ah] arg_6A
-  uint32_t v45; // [ebp+7Eh] arg_6E
+  uint16_t v45; // [ebp+7Eh] arg_6E
 
   v40 = a1;
   v39 = a2;
@@ -1460,18 +1455,18 @@ LABEL_39:
 
 
 //----- (001088A0) --------------------------------------------------------
-char sub_1088A0_131( int a1, int a2, unsigned int a3)
+char sub_1088A0_131( int16_t a1, int16_t a2, unsigned int a3)
 {
-  int v4; // ecx
+  int16_t v4; // ecx
   int16_t v5; // di
   uint16_t v6; // bx
   unsigned int v7 = 0; // eax
-  int v8 = 0; // edx
+  int16_t v8 = 0; // edx
   int v9; // eax
   int16_t v10; // dx
   int v12; // [esp+0h] [ebp-10h]
   int16_t v13; // [esp+4h] [ebp-Ch]
-  int v14; // [esp+8h] [ebp-8h]
+  int16_t v14; // [esp+8h] [ebp-8h]
   int16_t v15; // [esp+Ch] [ebp-4h]
 
   v4 = a2;
@@ -1533,7 +1528,7 @@ LABEL_14:
 //----- (001089C6) --------------------------------------------------------
 /* wave 179: two register arguments - asm 0x1089CE push eax (var_108 = v25),
    0x1089CF push edx (var_10C = v24). */
-int InfoRaceStatisticsPage_1089C6(int a1, int a2)
+int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
 {
   int v0; // eax
   _DWORD *v1; // ecx
@@ -1558,7 +1553,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   int v20; // edx
   int v21; // eax
   int v22; // eax
-  int v24; // [esp+0h] [ebp-8Ah]
+  int16_t v24; // [esp+0h] [ebp-8Ah]
   int v25; // [esp+4h] [ebp-86h]
   int v26[8]; // [esp+8h] [ebp-82h] BYREF
   int64_t v27; // [esp+28h] [ebp-62h]
@@ -1574,10 +1569,9 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
   int v37; // [esp+F8h] [ebp+6Eh]
   int v38; // [esp+FCh] [ebp+72h]
   int v39; // [esp+100h] [ebp+76h]
-  int v40; // [esp+104h] [ebp+7Ah]
-  int v41; // [esp+108h] [ebp+7Eh]
+  uint16_t v40; // [esp+104h] [ebp+7Ah]
+  uint16_t v41; // [esp+108h] [ebp+7Eh]
 
-  a2 = (int16_t)a2;   /* edx spilled to var_10C (word ptr): read as a word */
   v25 = a1;
   v24 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 14, (char *)v26, 40);
@@ -1739,13 +1733,11 @@ int InfoRaceStatisticsPage_1089C6(int a1, int a2)
 
 
 //----- (00108E63) --------------------------------------------------------
-int sub_108E63(int result, int a2, unsigned int a3)
+int sub_108E63(int16_t result, int16_t a2, unsigned int a3)
 {
   int16_t v3; // cx
   int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF
 
-  result = (int16_t)result;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = result;
   if ( a3 <= 0xFAu )
   {
@@ -1759,22 +1751,21 @@ int sub_108E63(int result, int a2, unsigned int a3)
 
 
 //----- (00108EC3) --------------------------------------------------------
-int sub_108EC3(int result, int a2, int a3, int a4)
+int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
 {
   int v4; // esi
   _BYTE *v5; // ebx
-  int v6 = 0; // eax
+  uint16_t v6 = 0; // eax
   uint16_t v7; // cx
   int16_t v8; // ax
   int v9; // edx
-  int v10; // eax
+  int16_t v10; // eax
   int v11; // edi
   int64_t v12[32]; // [esp+0h] [ebp-10Ch] BYREF
-  int v13; // [esp+100h] [ebp-Ch]
-  int v14; // [esp+104h] [ebp-8h]
-  int v15; // [esp+108h] [ebp-4h]
+  uint16_t v13; // [esp+100h] [ebp-Ch]
+  uint16_t v14; // [esp+104h] [ebp-8h]
+  uint16_t v15; // [esp+108h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v4 = result;
   v14 = a3;
   v13 = a4;
@@ -1817,11 +1808,10 @@ int sub_108EC3(int result, int a2, int a3, int a4)
 
 
 //----- (00108F81) --------------------------------------------------------
-int sub_108F81(int a1, int a2)
+int sub_108F81(int a1, int16_t a2)
 {
   int v2; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = sub_108EC3(a1, a2, 4, 10);
   return nullsub_18(v2);
 }
@@ -1830,7 +1820,7 @@ int sub_108F81(int a1, int a2)
 //----- (00108F98) --------------------------------------------------------
 /* wave 178: returns the clicked id (tail loc_108E55 `mov eax, edx`), 0 on
    the quit flag (0x10915D `xor eax, eax`). */
-int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
+int16_t InfoTurnSummaryPage_108F98(int a1, int16_t a2)
 {
   int16_t *v3; // eax
   int16_t *v4; // edi
@@ -1850,7 +1840,7 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
   char v18[40]; // [esp+3E20h] [ebp+4Ah] BYREF
   int16_t *v19; // [esp+3E48h] [ebp+72h]
   char *v20 = 0; // [esp+3E4Ch] [ebp+76h]
-  int v21; // [esp+3E50h] [ebp+7Ah]
+  int16_t v21; // [esp+3E50h] [ebp+7Ah]
   char *v22 = 0; // [esp+3E54h] [ebp+7Eh]
 
   v21 = a2;
@@ -1991,7 +1981,7 @@ void sub_1092BD()
    zahodila. */
 /* wave 178: returns what the selected sub-page returns (tail locret_108023);
    byte_1AD207 > 2 goes to loc_107FEE `xor eax, eax`. */
-int16_t InfoReferencePage_109331(int a1, int a2)
+int16_t InfoReferencePage_109331(int a1, int16_t a2)
 {
   char v2[40]; // [esp+0h] [ebp-28h] BYREF
 
@@ -2022,7 +2012,7 @@ int16_t InfoReferencePage_109331(int a1, int a2)
    misto ukonceni si vybrala nahodnou polozku a `dword_192C08[word_1AD1F8]`
    ukazovalo na nulu -> pad ve `strcpy`. */
 /* wave 178: returns the clicked id (loc_108E55) or 0 (loc_10964D). */
-int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
+int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
 {
   int16_t *v0; // edx
   int v1; // ecx
@@ -2030,7 +2020,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
   int v3; // eax
   int16_t v4; // ax
   uint16_t v5; // si
-  int v6; // edi
+  int16_t v6; // edi
   _OWORD *v7; // ebx
   int64_t v8; // rax
   int16_t *v9; // edi
@@ -2051,15 +2041,14 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int a2)
   char v24[20]; // [esp+690h] [ebp+4Ah] BYREF
   _DWORD *v25; // [esp+6A4h] [ebp+5Eh]
   int v26; // [esp+6A8h] [ebp+62h]
-  int v27; // [esp+6ACh] [ebp+66h]
-  int v28; // [esp+6B0h] [ebp+6Ah]
-  int v29; // [esp+6B4h] [ebp+6Eh]
-  int v30; // [esp+6B8h] [ebp+72h]
-  int v31; // [esp+6BCh] [ebp+76h]
-  int v32; // [esp+6C0h] [ebp+7Ah]
+  uint16_t v27; // [esp+6ACh] [ebp+66h]
+  int16_t v28; // [esp+6B0h] [ebp+6Ah]
+  uint16_t v29; // [esp+6B4h] [ebp+6Eh]
+  int16_t v30; // [esp+6B8h] [ebp+72h]
+  int16_t v31; // [esp+6BCh] [ebp+76h]
+  uint16_t v32; // [esp+6C0h] [ebp+7Ah]
   int v33; // [esp+6C4h] [ebp+7Eh]
 
-  a2 = (int16_t)a2;   /* edx spilled to var_6C8 (word ptr): read as a word */
   v20 = a2;   /* wave 181: v20 saved by the prologue (push edx) */
   v20 = a2;
   (void)a1;   /* eax se v teto funkci nepouziva (v asm se nespilluje) */
@@ -2325,8 +2314,8 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   char *v33; // [esp+266Ch] [ebp+6Ah]
   int16_t v34; // [esp+2670h] [ebp+6Eh]
   uint16_t v35; // [esp+2674h] [ebp+72h]
-  int i; // [esp+2678h] [ebp+76h]
-  int j; // [esp+267Ch] [ebp+7Ah]
+  int16_t i; // [esp+2678h] [ebp+76h]
+  int16_t j; // [esp+267Ch] [ebp+7Ah]
   char *v38; // [esp+2680h] [ebp+7Eh]
 
   v25 = a1;

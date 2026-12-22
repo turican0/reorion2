@@ -24,7 +24,7 @@ int ShiftPaletteRange_1381B5(int a1, int a2)
 /* wave 183: rewritten from asm - Hex-Rays used an int64 index whose high
    half was a2, the byte loop wrote at 9<<32 (crash). Two palette tables
    shifted by a1 / a3 are applied to the even / odd lines. */
-int sub_1382BF( int a1, int a2, int a3, int a4, int a5)
+int sub_1382BF( int a1, int16_t a2, int a3, int16_t a4, int16_t a5)
 {
   int i; // [ebp-14h]
 
@@ -124,7 +124,7 @@ int GetAngleDegrees_1384B9(int a1, int a2)
 
 
 //----- (00138615) --------------------------------------------------------
-int SinScale_138615( int a1, int a2)
+int SinScale_138615( int16_t a1, int a2)
 {
   int v4; // [esp+4h] [ebp-Ch]
   int16_t v5; // [esp+Ch] [ebp-4h]
@@ -176,7 +176,7 @@ int SinScale_138615( int a1, int a2)
 
 
 //----- (00138776) --------------------------------------------------------
-int CosScale_138776( int a1, int a2)
+int CosScale_138776( int16_t a1, int a2)
 {
   return SinScale_138615(a1 + 90, a2);
 }
@@ -350,7 +350,7 @@ void sub_138C87()
 
 //----- (00138CB0) --------------------------------------------------------
 // write access to memory has been detected, the output may be wrong!
-int sub_138CB0(int a1, int a2)
+int sub_138CB0(int a1, uint16_t a2)
 {
   unsigned int v2 = 0; // ett
 

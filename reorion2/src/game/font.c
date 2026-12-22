@@ -226,7 +226,7 @@ int sub_120DB3(int a1, const void *a2)
 
 
 //----- (00120DED) --------------------------------------------------------
-int SetFontEffectColors_120DED( int a1, int a2)
+int SetFontEffectColors_120DED( int16_t a1, int a2)
 {
   int result; // eax
 
@@ -253,7 +253,7 @@ int SetFontLineSpacing_120E24(int a1)
 
 
 //----- (00120E60) --------------------------------------------------------
-char sub_120E60( int result)
+char sub_120E60( char result)
 {
   byte_1B3EC8 = result;
   return result;
@@ -261,7 +261,7 @@ char sub_120E60( int result)
 
 
 //----- (00120E8C) --------------------------------------------------------
-int16_t SetFontCharSpacing_120E8C( int result)
+int16_t SetFontCharSpacing_120E8C( int16_t result)
 {
   fontCharSpacing_1B3EA6 = result;
   return result;
@@ -301,7 +301,7 @@ int SetFontColors3_120F07(int result)
 
 
 //----- (00120F55) --------------------------------------------------------
-char sub_120F55( int result)
+char sub_120F55( char result)
 {
   fontColors1_1B3E88[0] = result;
   fontColors2_1B3E90[0] = result;
@@ -330,7 +330,7 @@ int PrintNumber_12102B(int a1, int a2, int a3, int a4)
 //----- (001210B7) --------------------------------------------------------
 /* wave 165: x/y are 16-bit - the asm reloads the saved arguments as
    words (0x1210E6 `movsx edx, word ptr [ebp+var_8]`, 0x1210F0 `cwde`). */
-int PrintRight_1210B7(int a1, int a2, const char *a3)
+int PrintRight_1210B7(int16_t a1, int16_t a2, const char *a3)
 {
   int16_t v3; // ax
 
@@ -343,7 +343,7 @@ int PrintRight_1210B7(int a1, int a2, const char *a3)
 //----- (001210FD) --------------------------------------------------------
 /* wave 165: x/y are 16-bit - the asm reloads the saved arguments as
    words (0x12112B and 0x12113C `movsx ..., word ptr [ebp+var_N]`). */
-int PrintCentered_1210FD(int a1, int a2, const char *a3)
+int PrintCentered_1210FD(int16_t a1, int16_t a2, const char *a3)
 {
   int16_t v3; // ax
 
@@ -386,7 +386,7 @@ int PrintNumberCentered_121199(int a1, int a2, int a3, int a4)
 
 
 //----- (0012126B) --------------------------------------------------------
-int sub_12126B( int a1, int a2, int a3, int a4)
+int sub_12126B( int16_t a1, int16_t a2, int a3, int a4)
 {
   int16_t v5; // [esp+4h] [ebp-Ch]
 
@@ -400,7 +400,7 @@ int sub_12126B( int a1, int a2, int a3, int a4)
 
 
 //----- (001212B3) --------------------------------------------------------
-int Print_1212B3(int a1, int a2, const char *a3)
+int Print_1212B3(int16_t a1, int16_t a2, const char *a3)
 {
   /* wave 165: 0x1212D7 / 0x1212DB `movsx ..., word ptr [ebp+var_N]` */
   return PrintDisplay_1212EB((int16_t)a1, (int16_t)a2, a3, 0);
@@ -556,14 +556,14 @@ int PrintDisplay_1212EB(int a1, int a2, const char *a3, int a4)
 
 
 //----- (00121814) --------------------------------------------------------
-unsigned int sub_121814(int a1, int a2, const char *a3, int a4, int a5)
+unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int a4, int16_t a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-38h]
   int v8 = 0; // [esp+Ch] [ebp-30h]
   int v9 = 0; // [esp+10h] [ebp-2Ch]
   int v10; // [esp+14h] [ebp-28h]
-  int v11 = 0; // [esp+1Ch] [ebp-20h]
+  uint16_t v11 = 0; // [esp+1Ch] [ebp-20h]
   int v12; // [esp+20h] [ebp-1Ch]
   int v13; // [esp+24h] [ebp-18h]
 
@@ -758,7 +758,7 @@ int16_t sub_121C24(int a1, int a2, int a3, int a4)
 
 
 //----- (00121CE5) --------------------------------------------------------
-int16_t DebugPrint_121CE5( int a1, int a2, int a3)
+int16_t DebugPrint_121CE5( int a1, int16_t a2, int a3)
 {
   return DebugPrintAt_121F7B(a1, a2, a3);
 }
@@ -834,7 +834,7 @@ int sub_121E85(int a1, int a2, unsigned int a3)
 
 
 //----- (00121F7B) --------------------------------------------------------
-int16_t DebugPrintAt_121F7B( int a1, int a2, int a3)
+int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
 {
   int16_t result; // ax
   int v4; // ecx
@@ -843,13 +843,13 @@ int16_t DebugPrintAt_121F7B( int a1, int a2, int a3)
   int16_t v7; // ax
   int v8; // [esp-4h] [ebp-34h]
   int16_t v10; // [esp+0h] [ebp-30h]
-  int v11; // [esp+4h] [ebp-2Ch]
+  int16_t v11; // [esp+4h] [ebp-2Ch]
   int v12; // [esp+Ch] [ebp-24h]
   int v13; // [esp+10h] [ebp-20h]
   int v14; // [esp+18h] [ebp-18h]
   int v15; // [esp+1Ch] [ebp-14h]
-  int v16; // [esp+20h] [ebp-10h]
-  int v17; // [esp+24h] [ebp-Ch]
+  int16_t v16; // [esp+20h] [ebp-10h]
+  int16_t v17; // [esp+24h] [ebp-Ch]
   int v18; // [esp+2Ch] [ebp-4h]
 
   result = IsMemPoolReady_110B5C();
@@ -963,14 +963,14 @@ char *sub_1222DE()
 
 
 //----- (00122309) --------------------------------------------------------
-int sub_122309(int a1, int a2, const char *a3, int a4, int a5)
+int sub_122309(uint16_t a1, int a2, const char *a3, int a4, int16_t a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-3Ch]
   int v8 = 0; // [esp+Ch] [ebp-34h]
   int v9 = 0; // [esp+10h] [ebp-30h]
   int v10; // [esp+14h] [ebp-2Ch]
-  int v11 = 0; // [esp+20h] [ebp-20h]
+  uint16_t v11 = 0; // [esp+20h] [ebp-20h]
   int v12; // [esp+24h] [ebp-1Ch]
   int v13; // [esp+28h] [ebp-18h]
 
@@ -1169,23 +1169,19 @@ int sub_12260F(int a1, int a2, unsigned int a3)
 
 
 //----- (001227EC) --------------------------------------------------------
-int sub_1227EC(int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7)
+int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7)
 {
   int v7; // eax
   int v9; // [esp+0h] [ebp-40h]
   int i; // [esp+4h] [ebp-3Ch]
   int j; // [esp+4h] [ebp-3Ch]
   int v12; // [esp+14h] [ebp-2Ch]
-  int v14; // [esp+28h] [ebp-18h]
+  int16_t v14; // [esp+28h] [ebp-18h]
   uint8_t k; // [esp+38h] [ebp-8h]
   int16_t v16; // [esp+58h] [ebp+18h]
 
   /* 12280D-1228C3: x, y, the skipped columns (ecx, var_1C) and the width (arg_0) are read as words;
      sub_12260F passes the skip with 0xFFFF in the high word when x < 0 */
-  a1 = (int16_t)a1;
-  a2 = (int16_t)a2;
-  a4 = (int16_t)a4;
-  a5 = (int16_t)a5;
   v9 = HIDWORD(qword_184530) * a2 + (int16_t)a1 - a4;
   v7 = 4 * a3;
   LOWORD(v7) = *(_WORD *)((char *)dword_1B3FA8 + v7);
@@ -1197,8 +1193,6 @@ int sub_1227EC(int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7)
   // 13 - smycka hledajici zarazku 128 by bezela dva miliony krat a hra
   // zamrzla (cerna obrazovka, okno prestalo odpovidat). Original tam vidi
   // spodni slovo, tedy 0.
-  a6 = (int16_t)a6;
-  a7 = (int16_t)a7;
   if ( a7 > word_1B3EA0 )
     a7 = word_1B3EA0;
   for ( i = 0; a6 > i; ++i )
@@ -1275,7 +1269,7 @@ char PrintToBitmap_122A6E(int a1, int a2, const char *a3, type_flic_header *a4)
 
 
 //----- (00122AAB) --------------------------------------------------------
-char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, type_flic_header *a5)
+char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int16_t a4, type_flic_header *a5)
 {
   int i; // [esp+4h] [ebp-2Ch]
   int j; // [esp+4h] [ebp-2Ch]
@@ -1329,7 +1323,7 @@ char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int a4, type_fl
 
 
 //----- (00122D8A) --------------------------------------------------------
-char sub_122D8A(int a1, int a2, const char *a3, int a4, int a5, int16_t *a6)
+char sub_122D8A(int a1, int a2, const char *a3, int a4, int16_t a5, int16_t *a6)
 {
   int v6 = 0; // eax
   int v8; // [esp+8h] [ebp-3Ch]
@@ -1339,7 +1333,7 @@ char sub_122D8A(int a1, int a2, const char *a3, int a4, int a5, int16_t *a6)
   int v12; // [esp+20h] [ebp-24h]
   int v13; // [esp+24h] [ebp-20h]
   int v14; // [esp+28h] [ebp-1Ch]
-  int v15 = 0; // [esp+2Ch] [ebp-18h]
+  uint16_t v15 = 0; // [esp+2Ch] [ebp-18h]
   uint8_t v17; // [esp+40h] [ebp-4h]
 
   v11 = 0;
@@ -1456,13 +1450,13 @@ LABEL_56:
 
 
 //----- (00123070) --------------------------------------------------------
-int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4)
+int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
 {
   int result; // eax
   int16_t v6; // [esp+Ch] [ebp-30h]
-  int v7 = 0; // [esp+14h] [ebp-28h]
+  int16_t v7 = 0; // [esp+14h] [ebp-28h]
   int16_t v8; // [esp+1Ch] [ebp-20h]
-  int v9 = 0; // [esp+28h] [ebp-14h]
+  int16_t v9 = 0; // [esp+28h] [ebp-14h]
   int16_t v10; // [esp+2Ch] [ebp-10h]
 
   v6 = a2;
@@ -1507,7 +1501,7 @@ int sub_123070(int a1, int a2, unsigned int a3, int16_t *a4)
 
 //----- (001231B1) --------------------------------------------------------
 int sub_1231B1(
-        int a1, int a2, unsigned int a3, int a4, int a5, int a6, int a7,
+        int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7,
         int16_t *a8)
 {
   int v8; // eax
@@ -1517,7 +1511,7 @@ int sub_1231B1(
   char *v13; // [esp+14h] [ebp-3Ch]
   int v14; // [esp+1Ch] [ebp-34h]
   int16_t v15; // [esp+20h] [ebp-30h]
-  int v17; // [esp+38h] [ebp-18h]
+  int16_t v17; // [esp+38h] [ebp-18h]
   uint8_t k; // [esp+48h] [ebp-8h]
   int16_t v19; // [esp+68h] [ebp+18h]
 
@@ -1532,12 +1526,6 @@ int sub_1231B1(
   // znaky, ale ne ty co tam maji byt, a jakoby posunute").
   // `a6`/`a7` uz orezane byly (vlna 26 pokr. 33, tehdy kvuli zamrznuti);
   // chybely `a1`, `a2`, `a4`, `a5`.
-  a1 = (int16_t)a1;
-  a2 = (int16_t)a2;
-  a4 = (int16_t)a4;
-  a5 = (int16_t)a5;
-  a6 = (int16_t)a6;
-  a7 = (int16_t)a7;
   curFlic_1BC2A8 = (type_flic_header *)a8;
   v13 = (char *)a8 + *(_DWORD *)&a8[2 * (*(int *)(a8 + 1) >> 16) + 6];
   v15 = *a8;
@@ -1627,7 +1615,7 @@ int sub_1231B1(
 
 
 //----- (00123387) --------------------------------------------------------
-int16_t sub_123387( int result)
+int16_t sub_123387( int16_t result)
 {
   HIWORD(dword_1B61E8) = result;
   return result;

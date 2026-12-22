@@ -4,13 +4,12 @@
 /* race selection and custom race (0x58F1E - 0x5D2BB) */
 
 //----- (00058F1E) --------------------------------------------------------
-char LoadKenText_58F1E(int a1, char *a2, int a3)
+char LoadKenText_58F1E(int a1, char *a2, int16_t a3)
 {
-  int v3; // ecx
-  int v5; // edx
+  int16_t v3; // ecx
+  int16_t v5; // edx
   char *v6; // eax
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v3 = a3;
   if ( a1 < 80 )
   {
@@ -27,13 +26,12 @@ char LoadKenText_58F1E(int a1, char *a2, int a3)
 
 
 //----- (00058F4A) --------------------------------------------------------
-int sub_58F4A( int a1)
+int sub_58F4A( int16_t a1)
 {
   int v1; // ebx
   int v2; // eax
   int v3; // ecx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = 3753 * a1;
   if ( g_orion150 )   /* 1.50 058F6E: sub_1E0EF1 - sub_1FBD3B sets dword_19B710 to its own table */
   {
@@ -79,7 +77,7 @@ int LoadCustomRaceGraphics_58FC3(int16_t *a1)
 
 
 //----- (00059053) --------------------------------------------------------
-void sub_59053(int a1, int a2, int a3)
+void sub_59053(int a1, int a2, int16_t a3)
 {
   int16_t v3; // si
   int16_t v4; // dx
@@ -144,7 +142,7 @@ void sub_59053(int a1, int a2, int a3)
 //----- (00059105) --------------------------------------------------------
 int DrawCustomRacePicks_59105()
 {
-  int v0; // ecx
+  int16_t v0; // ecx
   int v1; // eax
   int v2; // eax
   int v3; // eax
@@ -157,7 +155,7 @@ int DrawCustomRacePicks_59105()
   int v10; // esi
   int v11; // edx
   int16_t v12; // ax
-  int v13; // eax
+  int16_t v13; // eax
   int v14; // esi
   int16_t v15; // di
   int16_t v16; // ax
@@ -208,17 +206,17 @@ int DrawCustomRacePicks_59105()
   int v56; // [esp+80h] [ebp+4Ah]
   int v57; // [esp+84h] [ebp+4Eh]
   int v58; // [esp+88h] [ebp+52h]
-  int v59; // [esp+8Ch] [ebp+56h]
-  int v60; // [esp+90h] [ebp+5Ah]
-  int i; // [esp+94h] [ebp+5Eh]
-  int v62; // [esp+98h] [ebp+62h]
-  int v63; // [esp+9Ch] [ebp+66h]
-  int v64; // [esp+A0h] [ebp+6Ah]
-  int v65; // [esp+A4h] [ebp+6Eh]
+  int16_t v59; // [esp+8Ch] [ebp+56h]
+  int16_t v60; // [esp+90h] [ebp+5Ah]
+  int16_t i; // [esp+94h] [ebp+5Eh]
+  int16_t v62; // [esp+98h] [ebp+62h]
+  int16_t v63; // [esp+9Ch] [ebp+66h]
+  int16_t v64; // [esp+A0h] [ebp+6Ah]
+  int16_t v65; // [esp+A4h] [ebp+6Eh]
   int v66; // [esp+A8h] [ebp+72h]
   int v67; // [esp+ACh] [ebp+76h]
-  int v68; // [esp+B0h] [ebp+7Ah]
-  int v69; // [esp+B4h] [ebp+7Eh]
+  int16_t v68; // [esp+B0h] [ebp+7Ah]
+  int16_t v69; // [esp+B4h] [ebp+7Eh]
 
   v53[0] = 80;
   v54[0] = 254;
@@ -476,21 +474,21 @@ void DrawCustomRaceScreen_596A5()
   _BYTE v60[8]; // [esp+78h] [ebp+36h]
   int v61; // [esp+80h] [ebp+3Eh]
   char *v62; // [esp+84h] [ebp+42h]
-  int v63; // [esp+88h] [ebp+46h]
-  int v64; // [esp+8Ch] [ebp+4Ah]
-  int v65; // [esp+90h] [ebp+4Eh]
+  int16_t v63; // [esp+88h] [ebp+46h]
+  int16_t v64; // [esp+8Ch] [ebp+4Ah]
+  int16_t v65; // [esp+90h] [ebp+4Eh]
   char *v66; // [esp+94h] [ebp+52h]
   int v67; // [esp+98h] [ebp+56h]
   int v68; // [esp+9Ch] [ebp+5Ah]
-  int v69; // [esp+A0h] [ebp+5Eh]
-  int v70; // [esp+A4h] [ebp+62h]
-  int v71; // [esp+A8h] [ebp+66h]
-  int v72; // [esp+ACh] [ebp+6Ah]
+  int16_t v69; // [esp+A0h] [ebp+5Eh]
+  int16_t v70; // [esp+A4h] [ebp+62h]
+  int16_t v71; // [esp+A8h] [ebp+66h]
+  int16_t v72; // [esp+ACh] [ebp+6Ah]
   int v73; // [esp+B0h] [ebp+6Eh]
-  int v74; // [esp+B4h] [ebp+72h]
-  int v75; // [esp+B8h] [ebp+76h]
+  int16_t v74; // [esp+B4h] [ebp+72h]
+  int16_t v75; // [esp+B8h] [ebp+76h]
   int v76; // [esp+BCh] [ebp+7Ah]
-  int i; // [esp+C0h] [ebp+7Eh]
+  int16_t i; // [esp+C0h] [ebp+7Eh]
 
   v58[0] = 80;
   v59[0] = 254;
@@ -810,9 +808,9 @@ LABEL_20:
 //----- (00059FA1) --------------------------------------------------------
 int sub_59FA1()
 {
-  int v0; // ecx
-  int v1; // ebx
-  int v2; // edx
+  int16_t v0; // ecx
+  int16_t v1; // ebx
+  int16_t v2; // edx
   int v3; // eax
 
   word_192C80[0] = 443;
@@ -947,7 +945,7 @@ int sub_59FA1()
 // otypoval jako `void` a oba volajici pak testovali NEINICIALIZOVANY lokal
 // (`v29`), takze se po vyberu rasy nahodne bralo "uz je vybrana" misto
 // pokracovani na obrazovku custom race.
-int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
+int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
 {
   char *v4; // esi
   int v5; // eax
@@ -967,16 +965,16 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   int v19; // ecx
   int v20; // eax
   int v21; // eax
-  int v22; // esi
+  int16_t v22; // esi
   int16_t v23; // bx
   int v24; // eax
   int16_t i; // si
   _BOOL1 v26; // zf
   int v27; // eax
   int v28; // eax
-  int v29; // esi
+  int16_t v29; // esi
   int v30; // eax
-  int v31; // eax
+  int16_t v31; // eax
   int v32; // ebx
   int v33; // eax
   int v34; // eax
@@ -1002,7 +1000,7 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int a3, int a4)
   void *v54; // [esp+80h] [ebp+72h]
   int v55; // [esp+84h] [ebp+76h]
   char *v56; // [esp+88h] [ebp+7Ah]
-  int v57; // [esp+8Ch] [ebp+7Eh]
+  uint16_t v57; // [esp+8Ch] [ebp+7Eh]
 
   // PORT (vlna 73): `v45` je SPILLNUTY REGISTROVY ARGUMENT, ne neinicializovana
   // lokalka. Asm dela `enter 8Ch,0 / push eax / sub ebp, 82h`, takze ulozeny
@@ -1389,7 +1387,7 @@ LABEL_19:
 void sub_5AAD4()
 {
   int16_t v0; // di
-  int v1; // esi
+  int16_t v1; // esi
   int v2; // ebx
   int16_t v3; // cx
   int16_t v4; // ax
@@ -1421,14 +1419,14 @@ void sub_5AAD4()
   int v29; // [esp+14h] [ebp-2Ch]
   int v30; // [esp+18h] [ebp-28h]
   int v31; // [esp+1Ch] [ebp-24h]
-  int v32; // [esp+20h] [ebp-20h]
-  int v33; // [esp+24h] [ebp-1Ch]
-  int v34; // [esp+28h] [ebp-18h]
-  int v35; // [esp+2Ch] [ebp-14h]
-  int v36; // [esp+30h] [ebp-10h]
-  int v37; // [esp+34h] [ebp-Ch]
-  int v38; // [esp+38h] [ebp-8h]
-  int v39; // [esp+3Ch] [ebp-4h]
+  int16_t v32; // [esp+20h] [ebp-20h]
+  int16_t v33; // [esp+24h] [ebp-1Ch]
+  int16_t v34; // [esp+28h] [ebp-18h]
+  int16_t v35; // [esp+2Ch] [ebp-14h]
+  int16_t v36; // [esp+30h] [ebp-10h]
+  int16_t v37; // [esp+34h] [ebp-Ch]
+  int16_t v38; // [esp+38h] [ebp-8h]
+  int16_t v39; // [esp+3Ch] [ebp-4h]
 
   v27[0] = 80;
   v28[0] = 254;
@@ -1634,7 +1632,7 @@ int StoreCustomRacePicks_5AE38(int a1)
 int sub_5AEF4_131()
 {
   _DWORD *v0; // esi
-  int v1; // ebx
+  int16_t v1; // ebx
   int result; // eax
   _BYTE *v3; // edx
   int v4; // ecx
@@ -1664,17 +1662,16 @@ int sub_5AEF4_131()
 
 
 //----- (0005AF69) --------------------------------------------------------
-int16_t sub_5AF69(int a1)
+int16_t sub_5AF69(int16_t a1)
 {
   int16_t v1; // dx
   int v2; // ecx
-  int v3; // eax
+  uint16_t v3; // eax
   int16_t v4; // cx
   int16_t v5; // cx
   int16_t v6; // cx
   int16_t v7; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   v2 = (int16_t)a1;
   v3 = a1 + 31;
@@ -1744,12 +1741,11 @@ LABEL_38:
 
 
 //----- (0005B0AA) --------------------------------------------------------
-void sub_5B0AA( int a1)
+void sub_5B0AA( int16_t a1)
 {
   char v2; // [esp+4h] [ebp-8h]
   int v3; // [esp+8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = 3753 * a1;
   v2 = players_197F98[0].traits[v3];
   if ( players_197F98[a1].objective == 100 )
@@ -1769,10 +1765,10 @@ void sub_5B0AA( int a1)
 
 
 //----- (0005B14A) --------------------------------------------------------
-int sub_5B14A(int a1, int a2)
+int sub_5B14A(int a1, int16_t a2)
 {
   int16_t v2; // di
-  int v3; // esi
+  int16_t v3; // esi
   uint16_t v4; // ax
   int v5; // ebx
   int v6; // edx
@@ -1783,7 +1779,7 @@ int sub_5B14A(int a1, int a2)
   int v11; // eax
   int16_t v12; // dx
   int v13; // eax
-  int v14; // edx
+  int16_t v14; // edx
   int16_t v15; // si
   int v16; // eax
   int result; // eax
@@ -1801,17 +1797,16 @@ int sub_5B14A(int a1, int a2)
   int v31; // [esp+24h] [ebp-30h]
   int v32; // [esp+28h] [ebp-2Ch]
   int v33; // [esp+2Ch] [ebp-28h]
-  int v34; // [esp+30h] [ebp-24h]
-  int v35; // [esp+34h] [ebp-20h]
-  int v36; // [esp+38h] [ebp-1Ch]
-  int v37; // [esp+3Ch] [ebp-18h]
-  int v38; // [esp+40h] [ebp-14h]
-  int v39; // [esp+44h] [ebp-10h]
-  int v40; // [esp+48h] [ebp-Ch]
+  int16_t v34; // [esp+30h] [ebp-24h]
+  int16_t v35; // [esp+34h] [ebp-20h]
+  int16_t v36; // [esp+38h] [ebp-1Ch]
+  int16_t v37; // [esp+3Ch] [ebp-18h]
+  int16_t v38; // [esp+40h] [ebp-14h]
+  int16_t v39; // [esp+44h] [ebp-10h]
+  int16_t v40; // [esp+48h] [ebp-Ch]
   int v41; // [esp+4Ch] [ebp-8h]
   int v42; // [esp+50h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* edx spilled to var_54 (word ptr): read as a word */
   v27 = 80;
   v28[0] = 254;
   v28[1] = 442;
@@ -2003,7 +1998,7 @@ void sub_5B4CD(char *a1)
 //----- (0005B5A5) --------------------------------------------------------
 void sub_5B5A5(int a1)
 {
-  int v2; // eax
+  int16_t v2; // eax
   _BYTE *v3; // ebx
   _BYTE *v4; // edx
   int16_t v5; // [esp+0h] [ebp-4h]
@@ -2058,10 +2053,10 @@ void sub_5B649(int a1)
   unsigned int v2 = 0; // ecx
   int16_t *v3; // edi
   int v4; // eax
-  int v5 = 0; // eax
-  int v6; // edx
+  int16_t v5 = 0; // eax
+  int16_t v6; // edx
   int v7; // eax
-  int v8; // edx
+  int16_t v8; // edx
   int v9; // eax
   int16_t v10; // bx
   int v11; // eax
@@ -2083,15 +2078,15 @@ void sub_5B649(int a1)
   int v27; // eax
   int v28; // eax
   int v29; // eax
-  int v30; // esi
+  int16_t v30; // esi
   char *v31; // [esp+0h] [ebp-F6h] BYREF
   int16_t v32[100]; // [esp+4h] [ebp-F2h] BYREF
   char v33[100]; // [esp+CCh] [ebp-2Ah] BYREF
   _BYTE v34[52]; // [esp+130h] [ebp+3Ah] BYREF
   int v35; // [esp+164h] [ebp+6Eh] BYREF
   int v36; // [esp+168h] [ebp+72h]
-  int v37; // [esp+16Ch] [ebp+76h]
-  int v38; // [esp+170h] [ebp+7Ah]
+  int16_t v37; // [esp+16Ch] [ebp+76h]
+  uint16_t v38; // [esp+170h] [ebp+7Ah]
   int v39; // [esp+174h] [ebp+7Eh]
 
   v31 = a1;   /* wave 184: eax/edx spilled by push after enter */
@@ -2461,14 +2456,14 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
 //----- (0005BD97) --------------------------------------------------------
 void DrawRaceSelectScreen_5BD97()
 {
-  int v0; // eax
+  int16_t v0; // eax
   int v1; // edx
   int16_t v2; // dx
   int v3; // ebx
   int16_t v4; // ax
   int v5; // eax
   int v6; // eax
-  int v7; // eax
+  int16_t v7; // eax
   int16_t v8; // cx
   int v9; // ecx
   _BYTE *v10; // eax
@@ -2491,7 +2486,7 @@ void DrawRaceSelectScreen_5BD97()
   char v27[8]; // [esp+134h] [ebp+6Eh] BYREF
   int v28; // [esp+13Ch] [ebp+76h]
   int v29; // [esp+140h] [ebp+7Ah] BYREF
-  int v30; // [esp+144h] [ebp+7Eh]
+  int16_t v30; // [esp+144h] [ebp+7Eh]
 
   v26[0] = 120;
   v0 = 1;
@@ -2718,13 +2713,12 @@ LABEL_42:
 
 
 //----- (0005C20E) --------------------------------------------------------
-char sub_5C20E(int16_t *a1, int a2, int a3)
+char sub_5C20E(int16_t *a1, int16_t a2, int a3)
 {
   char *v3; // esi
   char *v4; // edi
   char v6[80]; // [esp+0h] [ebp-50h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 == ++*a1 )
   {
     if ( a2 <= 1 )
@@ -2870,7 +2864,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   int v25; // edx
   int16_t v26; // ax
   int v27; // eax
-  int v29; // eax
+  int16_t v29; // eax
   _DWORD *v30; // eax
   int v31; // eax
   _WORD *v32; // ecx
@@ -2907,8 +2901,8 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   char *v55; // [esp+ACh] [ebp+62h]
   int v56; // [esp+B0h] [ebp+66h]
   char *v57; // [esp+B4h] [ebp+6Ah]
-  int v58; // [esp+B8h] [ebp+6Eh]
-  unsigned int v59; // [esp+BCh] [ebp+72h]
+  uint16_t v58; // [esp+B8h] [ebp+6Eh]
+  uint16_t v59; // [esp+BCh] [ebp+72h]
   int v60 = 0; // [esp+C0h] [ebp+76h]
   int v61; // [esp+C4h] [ebp+7Ah]
   uint8_t v62[4]; // [esp+C8h] [ebp+7Eh] BYREF
@@ -3426,10 +3420,10 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   int v17; // eax
   char v18[96]; // [esp+0h] [ebp-74h] BYREF
   int v19; // [esp+60h] [ebp-14h]
-  int v20; // [esp+64h] [ebp-10h]
+  int16_t v20; // [esp+64h] [ebp-10h]
   int v21; // [esp+68h] [ebp-Ch]
   int16_t i; // [esp+6Ch] [ebp-8h]
-  int v23; // [esp+70h] [ebp-4h]
+  uint16_t v23; // [esp+70h] [ebp-4h]
 
   TogglePagesWithAudio_1077D((int)a1, a2, a3, a1);
   v4 = lbxCachePool_193174;

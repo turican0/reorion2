@@ -2421,8 +2421,7 @@ LABEL_1:
             *(int16_t *)((char *)&word_19ABA9 + 9 * a4) = *(_WORD *)(129 * *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4)
                                                                    + ((int)(intptr_t)ships_197F9C)
                                                                    + 116);
-            DetachLeader_941C6(
-              *(int16_t *)(((int)(intptr_t)ships_197F9C) + 129 * *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4) + 116),
+            DetachLeader_941C6(*(int16_t *)(((int)(intptr_t)ships_197F9C) + 129 * *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4) + 116),
               ((int)(intptr_t)ships_197F9C));
           }
           a3 = 9 * a4;
@@ -2524,7 +2523,7 @@ LABEL_47:
         case 18:
           v24 = *(uint8_t *)(((int)(intptr_t)players_197F98) + 3753 * randomEventPlayer_19ABA4[9 * a4] + 801);
           *(int16_t *)((char *)&randomEventTarget_19ABA7 + 9 * a4) = v24;
-          sub_E4410(((int)(intptr_t)players_197F98) + 3753 * randomEventPlayer_19ABA4[9 * a4], v24, 1);
+          sub_E4410(((int)(intptr_t)players_197F98) + 3753 * randomEventPlayer_19ABA4[9 * a4], v24, 1, 0);
           a3 = ((int)(intptr_t)players_197F98);
           sub_1E2842(3753 * randomEventPlayer_19ABA4[9 * a4], ((int)(intptr_t)players_197F98));
           *(_BYTE *)(a3 + 3753 * randomEventPlayer_19ABA4[9 * a4] + 48) = 1;
@@ -3101,7 +3100,7 @@ int sub_1E3273(int a1, int a2, int a3)
   v8 = v7 - v6;
   v9 = *(_DWORD *)(a3 - 12);
   v5[129] = v8;
-  *(_WORD *)(*(_DWORD *)(a3 - 8) + ((int)(intptr_t)combatUnits_192864) + 39) = CalcShieldStrength_494A8(v9, v8);
+  *(_WORD *)(*(_DWORD *)(a3 - 8) + ((int)(intptr_t)combatUnits_192864) + 39) = CalcShieldStrength_494A8(v9);
   v10 = 0;
   do
   {

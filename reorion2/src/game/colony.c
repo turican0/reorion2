@@ -206,12 +206,11 @@ void sub_DCA69()
 
 
 //----- (000DCAEE) --------------------------------------------------------
-int sub_DCAEE( int a1)
+int sub_DCAEE( int16_t a1)
 {
   int v2; // edx
   int v4; // ebx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 83;
   v4 = 0;
   do
@@ -226,14 +225,13 @@ int sub_DCAEE( int a1)
 
 
 //----- (000DCB47) --------------------------------------------------------
-int sub_DCB47(int a1, int a2)
+int sub_DCB47(int16_t a1, int a2)
 {
   int v2; // ecx
   type_star *v3; // ebx
   uint8_t v4; // al
   int16_t v6; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
   v6 = a1;   /* wave 181: v6 saved by the prologue (push eax) */
   v2 = 0;
   v3 = &stars_19306C[numStars_19999A];
@@ -289,7 +287,7 @@ void sub_DCBB0()
 
 
 //----- (000DCC31) --------------------------------------------------------
-char sub_DCC31(int a1, int a2)
+char sub_DCC31(int a1, int16_t a2)
 {
   int16_t v3; // ax
   char v4; // cl
@@ -310,7 +308,7 @@ char sub_DCC31(int a1, int a2)
 
 
 //----- (000DCC83) --------------------------------------------------------
-char sub_DCC83(int a1, int a2)
+char sub_DCC83(int a1, int16_t a2)
 {
   int16_t v3; // ax
   int16_t v4; // si
@@ -465,7 +463,7 @@ static void KillColonist(type_colony *colony, type_bombardment *bombing, int ind
 int BombColony_DCEBD(type_colony *colony, type_bombardment *bombing, int bombs)
 {
   const type_player *owner = &players_197F98[colony->owner];
-  int colonyId = colony - colonies_192B18;
+  int16_t colonyId = colony - colonies_192B18;
   uint8_t targets[49];
   int numTargets = 0;
   int total;
@@ -642,7 +640,7 @@ void BombardColony_DD2F2(type_bombardment *bombing)
 
 
 //----- (000DD351) --------------------------------------------------------
-int sub_DD351( int a1, char *a2)
+int sub_DD351( uint8_t a1, char *a2)
 {
   int v3; // eax
   int result; // eax
@@ -963,11 +961,10 @@ LABEL_31:
 
 
 //----- (000DDEFB) --------------------------------------------------------
-int16_t sub_DDEFB( int a1)
+int16_t sub_DDEFB( int16_t a1)
 {
   char v2[2000]; // [esp+0h] [ebp-7D0h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   sub_DDB25((char *)(361 * a1 + (uint8_t*)colonies_192B18), v2);
   return ShowTitledMessage_A5EB2(dword_1AA310, (int)v2);
 }
@@ -1294,7 +1291,7 @@ void CalcFood_DE664(type_colony *colony, char *text)
   type_production production = { 0 };
   const int building21 = colony->buildings[21] ? 2 : 0;
   const int building43 = colony->buildings[43] ? 4 : 0;
-  int food = 0;
+  uint16_t food = 0;
   int i;
 
   if ( !colony->population )
@@ -1367,7 +1364,7 @@ void sub_DEB4B(uint8_t *a1)
 {
   int16_t v2; // si
   uint8_t *v3; // edi
-  int v4; // edx
+  int16_t v4; // edx
   type_player *v5; // eax
   char v6; // al
   int16_t v7; // [esp+4h] [ebp-4h]
@@ -1457,9 +1454,9 @@ int16_t GetIndustryPerWorker_DEC95_131(const type_colony *colony, int player, ty
 int16_t GetRaceIndustry_DED47(const type_colony *colony, int player, int race, type_production *production)
 {
   static type_output_cache cache;
-  int industry = colony->owner != player || production ? GetIndustryPerWorker_DEC95(colony, player, production) : colony->industryPerWorker;
+  int16_t industry = colony->owner != player || production ? GetIndustryPerWorker_DEC95(colony, player, production) : colony->industryPerWorker;
   int8_t *cached = GetCachedOutput(&cache, colony, player, race, production);
-  int bonus = 0;
+  int16_t bonus = 0;
 
   if ( !g_orion150 && *cached != 99 )   /* 1.50 DEDC3: nop */
     return *cached;
@@ -1539,7 +1536,7 @@ void CalcIndustry_DEE1B(type_colony *colony, char *text)
   int building7;
   int building36;
   int building12;
-  int total;
+  uint16_t total;
 
   colony->recycledIndustry = 0;
   if ( !colony->population )
@@ -1727,16 +1724,16 @@ int IsColonyBlockaded_DF8C1(type_colony *a1)
 
 
 //----- (000DF8F0) --------------------------------------------------------
-void sub_DF8F0( int a1, char *a2, int a3)
+void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
 {
   int v3 = 0; // eax
   _WORD *v4; // ebx
-  int v5; // esi
-  int v6; // edi
+  int16_t v5; // esi
+  int16_t v6; // edi
   type_colony *v7; // ecx
-  int v8; // edx
-  int v9; // eax
-  int v10; // edx
+  int16_t v8; // edx
+  uint16_t v9; // eax
+  int16_t v10; // edx
   int v11; // eax
   int v12; // eax
   int v13; // eax
@@ -1761,18 +1758,17 @@ void sub_DF8F0( int a1, char *a2, int a3)
   int v34; // [esp+200h] [ebp-34h]
   int v35; // [esp+204h] [ebp-30h]
   int v36; // [esp+208h] [ebp-2Ch]
-  int v37; // [esp+20Ch] [ebp-28h]
-  int v38; // [esp+210h] [ebp-24h]
-  int v39; // [esp+214h] [ebp-20h]
-  int v40; // [esp+218h] [ebp-1Ch]
-  int v41; // [esp+21Ch] [ebp-18h]
-  int v42; // [esp+220h] [ebp-14h]
-  int v43; // [esp+224h] [ebp-10h]
+  int16_t v37; // [esp+20Ch] [ebp-28h]
+  int16_t v38; // [esp+210h] [ebp-24h]
+  int16_t v39; // [esp+214h] [ebp-20h]
+  uint16_t v40; // [esp+218h] [ebp-1Ch]
+  int16_t v41; // [esp+21Ch] [ebp-18h]
+  int16_t v42; // [esp+220h] [ebp-14h]
+  int16_t v43; // [esp+224h] [ebp-10h]
   int v44; // [esp+228h] [ebp-Ch]
-  int v45; // [esp+22Ch] [ebp-8h]
-  int v46; // [esp+230h] [ebp-4h]
+  int16_t v45; // [esp+22Ch] [ebp-8h]
+  int16_t v46; // [esp+230h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   HIWORD(v3) = HIWORD(players_197F98);
   v4 = (_WORD *)&players_197F98[a1];
   LOWORD(a3) = 5 * (uint16_t)players_197F98[a1].settlersFreighted;
@@ -1979,7 +1975,7 @@ LABEL_42:
 //----- (000DFDC6) --------------------------------------------------------
 int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, int player, type_production *production)
 {
-  int research = 3;
+  int16_t research = 3;
   int special;
 
   if ( production )
@@ -2010,9 +2006,9 @@ int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, int player,
 int16_t GetRaceResearch_DFE77(const type_colony *colony, int player, int race, type_production *production)
 {
   static type_output_cache cache;
-  int research = colony->owner != player || production ? GetResearchPerScientist_DFDC6(colony, player, production) : colony->researchPerScientist;
+  int16_t research = colony->owner != player || production ? GetResearchPerScientist_DFDC6(colony, player, production) : colony->researchPerScientist;
   int8_t *cached = GetCachedOutput(&cache, colony, player, race, production);
-  int bonus = 0;
+  int16_t bonus = 0;
   int ownTech = 0;
 
   if ( !g_orion150 && *cached != 99 )   /* 1.50 DFEF3: nop */
@@ -2298,11 +2294,10 @@ LABEL_52:
 
 
 //----- (000E08C8) --------------------------------------------------------
-void sub_E08C8( int a1)
+void sub_E08C8( int16_t a1)
 {
   char v1[3000]; // [esp+0h] [ebp-BB8h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   sub_E03F1((char *)(361 * a1 + (uint8_t*)colonies_192B18), v1);
   ShowTitledMessage_A5EB2(dword_1AA2A0, (int)(intptr_t)v1);   /* wave 184: E08F1 jmp DDF24 */
 }

@@ -9,7 +9,7 @@
    of sub_63EDD on to LogAntaranShips_643A0; a1 is kept for the callers. */
 void UpdateAntarans_63D92( int a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
 
   if ( stardate_192FD8 == 35000 )
     byte_19B89A = 0;
@@ -30,7 +30,7 @@ void UpdateAntarans_63D92( int a1)
 int sub_63DDA()
 {
   int v0; // ebx
-  int v1; // edx
+  int16_t v1; // edx
   int v2; // eax
 
   v0 = 0;
@@ -66,7 +66,7 @@ int sub_63E4C_131()
 int sub_63E73()
 {
   int v0; // ebx
-  int v1; // edx
+  int16_t v1; // edx
   int v2; // eax
 
   v0 = 0;
@@ -87,7 +87,7 @@ int sub_63E73()
 int16_t sub_63E9E()
 {
   int16_t v0; // cx
-  int v1; // eax
+  int16_t v1; // eax
   int16_t v2; // dx
   int16_t v3; // ax
 
@@ -111,7 +111,7 @@ int16_t sub_63E9E()
    (0x63F98). */
 char sub_63EDD()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t v2; // si
   int16_t v6; // di
   int16_t i; // dx
@@ -180,7 +180,7 @@ int16_t BuildAntaranForce_63FF0(int16_t *a1, int a2, int a3, int a4)
   char *v19; // edi
   int64_t v20; // rax
   _WORD *v21; // eax
-  int v22; // esi
+  int16_t v22; // esi
   int v23; // ebx
   int16_t *v25; // [esp-4h] [ebp-58h]
   int16_t *v26; // [esp-4h] [ebp-58h]
@@ -189,7 +189,7 @@ int16_t BuildAntaranForce_63FF0(int16_t *a1, int a2, int a3, int a4)
   char v32[20]; // [esp+20h] [ebp-34h] BYREF
   char v33[20]; // [esp+34h] [ebp-20h] BYREF
   int v34; // [esp+48h] [ebp-Ch]
-  int v35; // [esp+4Ch] [ebp-8h]
+  int16_t v35; // [esp+4Ch] [ebp-8h]
   char v36; // [esp+50h] [ebp-4h]
   /* 1.50 64017, 64076, 64083, 6421D, 6428C, 642FB: working copy of byte_181734, sub_1FBEDB fills it */
   char *cost = g_orion150 ? (char *)Hook150_Eseg(0x23FC6E) : byte_181734;
@@ -383,7 +383,7 @@ int sub_64395()
    (textBuffer_18FF78 overflowed -> __fastfail on TURN). The second sprintf really
    overwrites the first line (edi is reset to textBuffer_18FF78). Returns al:
    0 when sub_A1762 finds no ship (0x644D0), 1 otherwise (0x64596). */
-char LogAntaranShips_643A0(int a1)
+char LogAntaranShips_643A0(int16_t a1)
 {
   int16_t v1; // ax (cwde after sub_22F5C)
   int16_t i; // dx
@@ -396,11 +396,11 @@ char LogAntaranShips_643A0(int a1)
   char v23[20]; // [ebp-40h] BYREF
   _BYTE v24[16]; // [ebp-2Ch] BYREF
   int16_t v25[2]; // [ebp-1Ch] BYREF
-  int v26; // [ebp-18h]
-  int v27 = 0; // [ebp-14h]
-  int v28 = 0; // [ebp-10h]
-  int v29; // [ebp-Ch]
-  int v30; // [ebp-8h]
+  int16_t v26; // [ebp-18h]
+  int16_t v27 = 0; // [ebp-14h]
+  int16_t v28 = 0; // [ebp-10h]
+  int16_t v29; // [ebp-Ch]
+  int16_t v30; // [ebp-8h]
   char v31; // [ebp-4h]
 
   v1 = sub_22F5C(a1);
@@ -471,14 +471,13 @@ char LogAntaranShips_643A0(int a1)
 
 
 //----- (000645A4) --------------------------------------------------------
-int sub_645A4( int a1)
+int sub_645A4( int16_t a1)
 {
   int v1; // ecx
   int16_t i; // dx
   _BYTE v4[144]; // [esp+0h] [ebp-94h] BYREF
   int16_t v5; // [esp+90h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -1;
   sub_64311(a1, (int)v4, &v5);
   for ( i = 0; i < v5; ++i )
@@ -497,7 +496,7 @@ int sub_645A4( int a1)
 char sub_645EC()
 {
   int v0; // edx
-  int v1 = 0; // eax
+  int16_t v1 = 0; // eax
   int v2; // edx
   int v3; // ebx
   int16_t v4; // ax

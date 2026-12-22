@@ -1628,7 +1628,7 @@ void sub_1E50BF(int a1, int a2, int a3, int a4)
   a4 = (int16_t)a4;
   if ( a2 == 20 )
   {
-    *(_DWORD *)(a3 - 28) = CalcShieldStrength_494A8(a4, a1);
+    *(_DWORD *)(a3 - 28) = CalcShieldStrength_494A8(a4);
     for ( i = 0; i < 4; ++i )
     {
       v5 = 2 * i + ((int)(intptr_t)combatUnits_192864) + 313 * a4;

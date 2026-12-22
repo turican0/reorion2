@@ -46,14 +46,12 @@ int sub_EBA96()
 
 
 //----- (000EBAC3) --------------------------------------------------------
-_BOOL1 sub_EBAC3(int a1, int a2, int a3, type_star *a4)
+_BOOL1 sub_EBAC3(int16_t a1, int16_t a2, int a3, type_star *a4)
 {
   char v5; // bh
   int v6; // edx
   int v7; // esi
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v5 = 0;
   if ( (a4->hasWarpFieldInterdictor & (uint8_t)~(1 << a3)) != 0 )
   {
@@ -66,7 +64,7 @@ _BOOL1 sub_EBAC3(int a1, int a2, int a3, type_star *a4)
 
 
 //----- (000EBB0C) --------------------------------------------------------
-_BOOL1 sub_EBB0C( int a1, int a2, int a3,
+_BOOL1 sub_EBB0C( int a1, int a2, int16_t a3,
         int a4, int a5,
         int16_t *a6,
         int16_t *a7,
@@ -87,7 +85,6 @@ _BOOL1 sub_EBB0C( int a1, int a2, int a3,
   char v21; // [esp+30h] [ebp-8h]
   char v22; // [esp+34h] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v9 = &stars_19306C[a4];
   v15 = (int16_t)v9->y;
   v14 = (int16_t)v9->x;
@@ -158,7 +155,7 @@ LABEL_13:
 
 
 //----- (000EBCB2) --------------------------------------------------------
-_BOOL1 sub_EBCB2( int a1, int a2, int a3)
+_BOOL1 sub_EBCB2( int16_t a1, int a2, int a3)
 {
   int16_t v3; // si
   int16_t v5; // dx
@@ -170,7 +167,6 @@ _BOOL1 sub_EBCB2( int a1, int a2, int a3)
   int16_t v11; // di
   int v13; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = a1;
   v5 = a1;
   v6 = a2;
@@ -226,11 +222,11 @@ char sub_EBD80()
   type_star *v3; // ecx
   int16_t v4; // di
   int v5; // eax
-  int v6; // edx
+  int16_t v6; // edx
   int16_t j; // cx
   char v8[0x90]; // [esp+0h] [ebp-16h] BYREF
   int v9; // [esp+90h] [ebp+7Ah]
-  int v10; // [esp+94h] [ebp+7Eh]
+  int16_t v10; // [esp+94h] [ebp+7Eh]
 
   v0 = 0;
   dword_1AA3EC = (int)(intptr_t)v8;   /* wave 183: var_98..var_8 buffer, was 1 byte */
@@ -271,15 +267,11 @@ char sub_EBD80()
 
 
 //----- (000EBE79) --------------------------------------------------------
-int CalcDistanceParsecs_EBE79( int a1, int a2, int a3, int a4)
+int CalcDistanceParsecs_EBE79( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   unsigned int v4; // ebx
   int i; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   v4 = (a1 - a3) * (a1 - a3) + (a2 - a4) * (a2 - a4);
   for ( i = ISqrt_134C92(v4 / 0x384); 900 * i * i < v4; ++i )
     ;
@@ -288,10 +280,8 @@ int CalcDistanceParsecs_EBE79( int a1, int a2, int a3, int a4)
 
 
 //----- (000EBEB7) --------------------------------------------------------
-int CalcStarDistance_EBEB7( int a1, int a2)
+int CalcStarDistance_EBEB7( int16_t a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return CalcDistanceParsecs_EBE79(   /* wave 182: tail call, result in eax */
     stars_19306C[a1].x,
     stars_19306C[a1].y,
@@ -539,7 +529,7 @@ char sub_EC2FD(int a1, int a2, type_army_bonus *a3)
 {
   int v4; // ecx
   int v5; // esi
-  int v6; // eax
+  int16_t v6; // eax
   int v8; // [esp+0h] [ebp-Ch]
   int16_t v9; // [esp+8h] [ebp-4h]
 
@@ -693,7 +683,7 @@ int sub_EC61E(int a1)
 
 
 //----- (000EC65A) --------------------------------------------------------
-void sub_EC65A( int a1, int a2, char *a3, type_ground_army *a4, type_ground_army *a5)
+void sub_EC65A( int16_t a1, int16_t a2, char *a3, type_ground_army *a4, type_ground_army *a5)
 {
   type_colony *colony = (type_colony *)a3;
 
@@ -719,7 +709,7 @@ void sub_EC65A( int a1, int a2, char *a3, type_ground_army *a4, type_ground_army
 
 
 //----- (000EC767) --------------------------------------------------------
-void sub_EC767( int a1, int a2, int a3, int a4, int a5, int a6, type_ground_army *a7, type_ground_army *a8)
+void sub_EC767( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, type_ground_army *a7, type_ground_army *a8)
 {
   memset(a7, 0, sizeof(*a7));
   a7->colony = -1;
@@ -1196,7 +1186,7 @@ void sub_ED260(int a1)
 #define v13 (*(int *)(blkED260_v10 + 12))
 #define v14 (*(int16_t *)(blkED260_v10 + 16))
   _BYTE v15[8]; // [esp+88h] [ebp+6Eh] BYREF
-  unsigned int v17; // [esp+94h] [ebp+7Ah]
+  int16_t v17; // [esp+94h] [ebp+7Ah]
   int v18; // [esp+98h] [ebp+7Eh]
 
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
@@ -1283,14 +1273,13 @@ unsigned int sub_ED44A()
 
 //----- (000ED48B) --------------------------------------------------------
 /* the landing of the transports */
-void InvadeColony_ED48B(int16_t *ships, int shipCount, int colonyId, type_combat_report *report)
+void InvadeColony_ED48B(int16_t *ships, int16_t shipCount, int16_t colonyId, type_combat_report *report)
 {
   type_colony *colony = &colonies_192B18[(int16_t)colonyId];
   type_ground_army attacker;
   type_ground_army defender;
   int i;
 
-  shipCount = (int16_t)shipCount;
   sub_EC831(ships, shipCount, colony, &attacker, &defender);
   report->armies[0] = attacker;
   report->armies[1] = defender;
@@ -1423,9 +1412,9 @@ void sub_ED713(type_colony *a1, type_ground_army *a2)
 
 
 //----- (000ED7A3) --------------------------------------------------------
-char sub_ED7A3(int a1, int a2, int a3)
+char sub_ED7A3(int a1, int a2, int16_t a3)
 {
-  int v4; // eax
+  int16_t v4; // eax
   int v5; // ecx
   int v6; // esi
   int v7; // edi
@@ -1433,7 +1422,6 @@ char sub_ED7A3(int a1, int a2, int a3)
   int16_t v10; // [esp+8h] [ebp-Ch]
   int v11; // [esp+Ch] [ebp-8h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v11 = players_197F98[a3].unknown804;
   v4 = (3 * v11 + 1) / 2;
   v5 = numStars_19999A;
@@ -1620,12 +1608,11 @@ LABEL_25:
 
 
 //----- (000EDAE2) --------------------------------------------------------
-_BOOL1 sub_EDAE2( int a1)
+_BOOL1 sub_EDAE2( int16_t a1)
 {
   _BOOL1 result; // al
   int v4; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   result = 0;
   if ( buildingTypes_17EB3D[a1].unknown12 > 0 )
   {
@@ -1638,9 +1625,8 @@ _BOOL1 sub_EDAE2( int a1)
 
 
 //----- (000EDB1D) --------------------------------------------------------
-_BOOL1 sub_EDB1D( int a1)
+_BOOL1 sub_EDB1D( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return buildingTypes_17EB3D[a1].unknown12 > 0;
 }
 
@@ -1648,7 +1634,7 @@ _BOOL1 sub_EDB1D( int a1)
 //----- (000EDB2D) --------------------------------------------------------
 /* wave 184: IDA took the bytes 66 3D 09 00 for `dd offset loc_93D66`; the code is
    EDB2D cmp ax, 9 / setnz al / retn (ORION2.EXE file offset 0x173181) */
-_BOOL1 sub_EDB2D( int a1)
+_BOOL1 sub_EDB2D( int16_t a1)
 {
   return (int16_t)a1 != 9;
 }
@@ -1676,7 +1662,7 @@ int sub_EDB35(int a1, uint8_t (*a2)(_DWORD))
   uint8_t (*v17)(_DWORD); // [esp+20h] [ebp-14h]
   int v18; // [esp+24h] [ebp-10h]
   char *v19; // [esp+28h] [ebp-Ch]
-  int v20; // [esp+2Ch] [ebp-8h]
+  int16_t v20; // [esp+2Ch] [ebp-8h]
   char v21; // [esp+30h] [ebp-4h]
 
   v17 = a2;
@@ -1761,10 +1747,10 @@ void sub_EDCBF(int a1)
 {
   int v1; // edi
   int v2; // edi
-  int v3; // eax
+  int16_t v3; // eax
   char v4; // bl
   int v5; // [esp+0h] [ebp-10h]
-  int v6; // [esp+4h] [ebp-Ch]
+  int16_t v6; // [esp+4h] [ebp-Ch]
   int v7; // [esp+8h] [ebp-8h]
   int v8; // [esp+Ch] [ebp-4h]
 
@@ -1847,7 +1833,7 @@ int GetShipScrapValue_EDDD8(type_ship *a1)
 
 //----- (000EDDF7) --------------------------------------------------------
 // bad sp value at call has been detected, the output may be wrong!
-int sub_EDDF7(int a1, int a2, int a3, int a4)
+int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
 {
   int result; // eax
   int16_t v5; // di
@@ -1868,8 +1854,8 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
 #define v18 (*(int *)(blkEDDF7_v16 + 8))
 #define v19 (*(int *)(blkEDDF7_v16 + 12))
 #define v20 (*(int16_t *)(blkEDDF7_v16 + 16))
-  int v21; // [esp+18h] [ebp-14h]
-  int v22; // [esp+1Ch] [ebp-10h]
+  uint16_t v21; // [esp+18h] [ebp-14h]
+  int16_t v22; // [esp+1Ch] [ebp-10h]
   char v23; // [esp+20h] [ebp-Ch]
   char v24; // [esp+24h] [ebp-8h]
   char v25; // [esp+28h] [ebp-4h]
@@ -1960,7 +1946,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
 
 
 //----- (000EDF92) --------------------------------------------------------
-void DestroyScrappedShips_EDF92(int a1)
+void DestroyScrappedShips_EDF92(int16_t a1)
 {
   uint8_t* v1; // ebx
 
@@ -2278,7 +2264,7 @@ int sub_EEB3A()
   int v3; // ecx
   int v4; // ebx
   int v5; // edi
-  int v6; // eax
+  char v6; // eax
   int result; // eax
   int i; // [esp+0h] [ebp-4h]
 
@@ -2318,17 +2304,15 @@ int sub_EEB3A()
 
 
 //----- (000EEBF8) --------------------------------------------------------
-int16_t sub_EEBF8( int a1)
+int16_t sub_EEBF8( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return (uint8_t)byte_1AA40C[a1];
 }
 
 
 //----- (000EEC02) --------------------------------------------------------
-int16_t sub_EEC02( int a1)
+int16_t sub_EEC02( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return (uint8_t)byte_1AAB1C[a1];
 }
 

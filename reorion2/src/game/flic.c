@@ -1155,7 +1155,7 @@ int sub_12BC0B( int a1, int a2, int a3)
 
 
 //----- (0012C117) --------------------------------------------------------
-int sub_12C117(int a1, int a2, int a3, int a4)
+int sub_12C117(int a1, uint8_t a2, int a3, int a4)
 {
   int result; // eax
   int v6; // [esp+Ch] [ebp-34h]

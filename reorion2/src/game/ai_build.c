@@ -4,9 +4,8 @@
 /* AI build choices (0xCF398 - 0xD0D2F) */
 
 //----- (000CF398) --------------------------------------------------------
-char *GetBuildItemNameAI_CF398( int a1)
+char *GetBuildItemNameAI_CF398( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   if ( a1 == -37 )
     return aAiTradeGoods;
   else
@@ -15,7 +14,7 @@ char *GetBuildItemNameAI_CF398( int a1)
 
 
 //----- (000CF3BD) --------------------------------------------------------
-int sub_CF3BD( int a1)
+int sub_CF3BD( int16_t a1)
 {
   int v1; // ebx
   int v2; // edx
@@ -23,7 +22,6 @@ int sub_CF3BD( int a1)
   int v4; // edx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a1;
   v2 = (uint8_t *)&players_197F98[a1];
   v3 = 3 * a1;
@@ -42,7 +40,7 @@ int sub_CF3BD( int a1)
 
 
 //----- (000CF40D) --------------------------------------------------------
-int sub_CF40D( int a1)
+int sub_CF40D( int16_t a1)
 {
   int v2; // ecx
   int v3; // eax
@@ -84,7 +82,6 @@ int sub_CF40D( int a1)
   int v41; // [esp+48h] [ebp-Ch]
   _BOOL1 v42; // [esp+4Ch] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = numPlayers_199998;
   v42 = players_197F98[a1].objective == 1;
   v28 = numPlayers_199998;
@@ -1083,7 +1080,7 @@ int sub_D0C7F(uint8_t *a1, uint8_t *a2)
 
 //----- (000D0CF2) --------------------------------------------------------
 /* orders `item` at the colony waiting[pos] and takes the colony out of the list */
-void sub_D0CF2(uint8_t *waiting, int pos, int *count, int item)
+void sub_D0CF2(uint8_t *waiting, int pos, int *count, int16_t item)
 {
   colonies_192B18[waiting[pos]].buildQueue[0] = item;
   --*count;
@@ -1103,9 +1100,9 @@ void sub_D0D2F(int16_t *a1)
   int16_t *v8; // eax
   int v9; // eax
   type_player *v10; // eax
-  int v11; // eax
+  int16_t v11; // eax
   int v12; // eax
-  int v13; // eax
+  int16_t v13; // eax
   type_rec_1AA1EC *v14; // ecx
   int v15; // edx
   int v16; // eax
@@ -1114,9 +1111,9 @@ void sub_D0D2F(int16_t *a1)
   int v19; // [esp+1F8h] [ebp-1Ch]
   int v20; // [esp+1FCh] [ebp-18h]
   int v21; // [esp+200h] [ebp-14h]
-  int v22; // [esp+204h] [ebp-10h]
-  int v23; // [esp+208h] [ebp-Ch]
-  int v24; // [esp+20Ch] [ebp-8h]
+  uint16_t v22; // [esp+204h] [ebp-10h]
+  uint16_t v23; // [esp+208h] [ebp-Ch]
+  int16_t v24; // [esp+20Ch] [ebp-8h]
   char v25; // [esp+210h] [ebp-4h]
 
   HIWORD(v2) = HIWORD(players_197F98);

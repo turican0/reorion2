@@ -4,12 +4,11 @@
 /* ship firepower and ratings (0x5EB39 - 0x616A5) */
 
 //----- (0005EB39) --------------------------------------------------------
-int16_t GetPlayerComputerRating_5EB39( int a1)
+int16_t GetPlayerComputerRating_5EB39( int16_t a1)
 {
   int v2; // ebx
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   result = computerTypes_17FDEC[(int16_t)GetBestComputer_5680D(a1)].strength;
   if ( a1 < 8 )
@@ -19,17 +18,17 @@ int16_t GetPlayerComputerRating_5EB39( int a1)
 
 
 //----- (0005EB72) --------------------------------------------------------
-int sub_5EB72( int a1, int a2, int a3)
+int sub_5EB72( int a1, int16_t a2, int16_t a3)
 {
   unsigned int v2; // esi
   int16_t v3; // ax
-  int v4; // edi
+  int16_t v4; // edi
   int16_t v5; // ax
   int16_t v6; // cx
   int16_t v7; // ax
   int v8; // eax
-  int v9 = 0; // edx
-  int v10 = 0; // ecx
+  uint16_t v9 = 0; // edx
+  int16_t v10 = 0; // ecx
   int v11; // ebx
   int64_t v12; // rax
   int16_t v13; // bx
@@ -43,16 +42,14 @@ int sub_5EB72( int a1, int a2, int a3)
   unsigned int v21; // eax
   int16_t v23; // [esp+0h] [ebp-30h]
   int16_t v24; // [esp+4h] [ebp-2Ch]
-  int v25; // [esp+14h] [ebp-1Ch]
+  int16_t v25; // [esp+14h] [ebp-1Ch]
   int16_t v26; // [esp+18h] [ebp-18h]
-  int v27 = 0; // [esp+1Ch] [ebp-14h]
+  int16_t v27 = 0; // [esp+1Ch] [ebp-14h]
   int16_t v28; // [esp+20h] [ebp-10h]
   int16_t v29; // [esp+24h] [ebp-Ch]
   int16_t v30; // [esp+28h] [ebp-8h]
-  int v31 = 0; // [esp+2Ch] [ebp-4h]
+  int16_t v31 = 0; // [esp+2Ch] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* ebx spilled to var_30 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v23 = a3;   /* wave 184: spilled by `push ebx` after enter */
   v24 = a1;   /* wave 181: v24 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
@@ -180,9 +177,8 @@ unsigned int sub_5EE27( unsigned int a1, int a2)
 
 
 //----- (0005EED4) --------------------------------------------------------
-int sub_5EED4( int a1)
+int sub_5EED4( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 > 100 )
     return ((a1 - 100) / 4) + 100;
   else
@@ -192,22 +188,18 @@ int sub_5EED4( int a1)
 
 //----- (0005EF09) --------------------------------------------------------
 /* wave 181: movsx edx, dx / cwde, returns the result of CalcShipFirepower_5EF4B. */
-unsigned int CalcShipRawFirepower_5EF09( int a1, int a2)
+unsigned int CalcShipRawFirepower_5EF09( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, 0);
 }
 
 
 //----- (0005EF17) --------------------------------------------------------
 /* wave 181: movsx edx, dx / movsx eax, cx, returns the result of CalcShipFirepower_5EF4B. */
-unsigned int CalcShipFirepowerVsShields_5EF17( int a1, int a2)
+unsigned int CalcShipFirepowerVsShields_5EF17( int16_t a1, int16_t a2)
 {
   int16_t v3; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = GetPlayerShieldStrength_5F871((int16_t)a2, (int16_t)a2);
   return CalcShipFirepower_5EF4B((int16_t)a1, (int16_t)a2, v3);
 }
@@ -216,9 +208,9 @@ unsigned int CalcShipFirepowerVsShields_5EF17( int a1, int a2)
 //----- (0005EF4B) --------------------------------------------------------
 /* wave 181: returns min(value, 0xFA00) - shared tail loc_5EE11 / loc_5EE13
    of sub_5EB72 (`mov esi, eax; cmp esi, 0FA00h; ...; mov eax, esi`). */
-unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
+unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
 {
-  int v3; // edi
+  int16_t v3; // edi
   type_ship *v4; // eax
   int v5; // esi
   int16_t v6; // bx
@@ -229,9 +221,9 @@ unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
   int v11 = 0; // ecx
   int v12; // eax
   int16_t v13; // ax
-  int v14; // eax
+  int16_t v14; // eax
   int v15; // eax
-  int v16; // eax
+  int16_t v16; // eax
   unsigned int v17; // ecx
   int16_t v18; // ax
   int16_t v19; // bx
@@ -241,20 +233,18 @@ unsigned int CalcShipFirepower_5EF4B( int a1, int a2, int a3)
   unsigned int v23; // edx
   unsigned int v24; // esi
   int v25; // ecx
-  int v26; // ebx
+  int16_t v26; // ebx
   int16_t v27; // ax
   int16_t v29; // [esp+4h] [ebp-30h]
   int v31; // [esp+14h] [ebp-20h]
   int16_t v32; // [esp+1Ch] [ebp-18h] BYREF
   int v33; // [esp+20h] [ebp-14h] BYREF
   int16_t v34; // [esp+24h] [ebp-10h] BYREF
-  int v35; // [esp+28h] [ebp-Ch]
-  int v36; // [esp+2Ch] [ebp-8h]
-  int v37; // [esp+30h] [ebp-4h]
+  int16_t v35; // [esp+28h] [ebp-Ch]
+  int16_t v36; // [esp+2Ch] [ebp-8h]
+  int16_t v37; // [esp+30h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* edx spilled to var_30 (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* ebx spilled to var_34 (word ptr): read as a word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v29 = a2;
   v3 = a1;
   HIWORD(a2) = HIWORD(ships_197F9C);
@@ -413,14 +403,13 @@ LABEL_27:
 
 
 //----- (0005F2C3) --------------------------------------------------------
-int sub_5F2C3( int a1, int a2, int a3, int a4)
+int sub_5F2C3( int16_t a1, int a2, int a3, int a4)
 {
   int v4; // edx
   int v5; // ebx
   int v6; // eax
   int v7 = 0; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 129 * a1;
   v5 = sub_5F2F6(a1, v4, a3, a4);
   v6 = v4 + (uint8_t*)ships_197F9C;
@@ -433,7 +422,7 @@ int sub_5F2C3( int a1, int a2, int a3, int a4)
 
 
 //----- (0005F2F6) --------------------------------------------------------
-int sub_5F2F6( int a1, int a2, int a3, int a4)
+int sub_5F2F6( int16_t a1, int a2, int a3, int a4)
 {
   int v4; // ebx
   int v5; // edx
@@ -441,7 +430,6 @@ int sub_5F2F6( int a1, int a2, int a3, int a4)
   int16_t v7; // ax
   int v9; // ebx
 
-  a1 = (int16_t)a1;   /* 05F302 movsx ebx, ax / 05F35C movsx edx, ax */
   if ( byte_199CB4 )
   {
     v4 = a1;
@@ -470,10 +458,10 @@ int sub_5F2F6( int a1, int a2, int a3, int a4)
 //----- (0005F379) --------------------------------------------------------
 _WORD *sub_5F379(int a1, uint16_t *a2)
 {
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // edx
   int v5; // edi
-  int v6; // ebx
+  int16_t v6; // ebx
   unsigned int v7; // edx
   int v8; // eax
   int16_t i; // bx
@@ -562,7 +550,7 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
 
 
 //----- (0005F524) --------------------------------------------------------
-int sub_5F524(int a1, int a2)
+int sub_5F524(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int v3;
@@ -570,7 +558,6 @@ int sub_5F524(int a1, int a2)
 
   if ( byte_199CB4 == 1 )
     return 90;
-  a1 = (int16_t)a1;
   v2 = GetBestMissile_56BFA(a1);
   v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
@@ -585,16 +572,15 @@ int sub_5F524(int a1, int a2)
 
 
 //----- (0005F5A3) --------------------------------------------------------
-int sub_5F5A3(int a1, int a2)
+int sub_5F5A3(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int v3;
-  int v4;
+  int16_t v4;
   int v5;
 
   if ( byte_199CB4 == 1 )
     return 120;
-  a1 = (int16_t)a1;
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
   v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
@@ -611,20 +597,19 @@ int sub_5F5A3(int a1, int a2)
 
 
 //----- (0005F64C) --------------------------------------------------------
-int sub_5F64C(int a1, int a2)
+int sub_5F64C(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int16_t v3;
   int16_t v4;
   int16_t v5;
   int16_t v6;
-  int v7;
+  int16_t v7;
   int16_t v8;
   int16_t v9;
   int v10;
   uint32_t v11;
 
-  a1 = (int16_t)a1;
   v2 = sub_5699C(a1);
   v3 = GetBestKnownWeapon_56CA2(a1);
   v4 = GetPlayerShieldStrength_5F871((int16_t)a2, a1);   /* 0x5F674 edx = a1 */
@@ -661,7 +646,7 @@ int sub_5F64C(int a1, int a2)
 
 
 //----- (0005F747) --------------------------------------------------------
-int sub_5F747( int a1, int a2)
+int sub_5F747( int16_t a1, int16_t a2)
 {
   type_colony *v3; // eax
   int v4; // ebx
@@ -671,8 +656,6 @@ int sub_5F747( int a1, int a2)
   type_colony *v8; // eax
   int v9; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = &colonies_192B18[a1];
   v4 = 0;
   if ( (int8_t)v3->buildings[26] )
@@ -706,13 +689,11 @@ int sub_5F747( int a1, int a2)
 
 
 //----- (0005F804) --------------------------------------------------------
-int sub_5F804( int a1, int a2)
+int sub_5F804( int16_t a1, int16_t a2)
 {
   type_colony *v2; // eax
   int16_t v3; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 184: edx -> ecx -> ebx of sub_5EB72 */
   v2 = &colonies_192B18[a1];
   v3 = -1;
   if ( v2->buildings[40] )
@@ -732,11 +713,10 @@ int sub_5F804( int a1, int a2)
 
 
 //----- (0005F871) --------------------------------------------------------
-int GetPlayerShieldStrength_5F871( int a1, int a2)
+int GetPlayerShieldStrength_5F871( int16_t a1, int a2)
 {
   int v2; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 >= 8 )
   {
     if ( (uint16_t)a1 < 9u )
@@ -936,7 +916,7 @@ static bool DeviceAllowed_5FD8C(const type_ship_design *design, int device)
 
 /* mounts `number` weapons in stacks of at most `stack`; returns how many found a slot */
 static int MountWeapons(
-        type_ship_design *design, int16_t *slot, int weapon, int arc, int mods, int ammo, int number, int stack)
+        type_ship_design *design, int16_t *slot, int16_t weapon, uint8_t arc, uint16_t mods, uint8_t ammo, int number, int stack)
 {
   int mounted = 0;
 
@@ -1053,7 +1033,7 @@ static int AddStylePicks_600BF(int playerId, type_ship_design *design, int space
 static int AddFighters_601AC(int playerId, type_ship_design *design, int space, int16_t *slot)
 {
   const type_player *player = &players_197F98[playerId];
-  int weapon = 31;
+  int16_t weapon = 31;
   int number;
 
   if ( player->techs[83] == 3 && space / CalcWeaponDamage_6EE8E(playerId, 29, 1, 16, 1u, 0) > 0 )
@@ -1271,10 +1251,10 @@ typedef struct
 /* the modifications of the beams that suit the fight with the enemy */
 static void ChooseBeamMods(int playerId, int weapon, int hitChance, uint16_t mods[BEAM_COUNT])
 {
-  int flags = weaponTypes_17F803[weapon].flags;
+  uint16_t flags = weaponTypes_17F803[weapon].flags;
   int refinement = WeaponRefinement(playerId, weapon);
-  int defence = 0;
-  int attack = 0;
+  uint16_t defence = 0;
+  uint16_t attack = 0;
 
   if ( weaponMods_17FD0F[4].unknown5 <= refinement )
   {
@@ -1583,14 +1563,12 @@ static int DesignSpace(int playerId, type_ship_design *design)
 
 //----- (000616A5) --------------------------------------------------------
 /* a warship designed by the computer */
-int16_t sub_616A5(int playerId, type_ship_design *design, int size)
+int16_t sub_616A5(int16_t playerId, type_ship_design *design, int16_t size)
 {
   const type_player *player;
   int kind;
   int space;
 
-  playerId = (int16_t)playerId;
-  size = (int16_t)size;
   player = &players_197F98[playerId];
   kind = ChooseDesignKind_5FA87(playerId);
   if ( size == 5 && player->techs[174] == 3 && (int)Random_1247A0(4u) < 4 )

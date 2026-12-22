@@ -102,7 +102,7 @@ _BOOL1 sub_12C3D3()
 // 1:1 dle puvodniho kodu.
 // 1050/1052 (0x41A/0x41C) jsou adresy hlavy/ocasu klavesniceho bufferu
 // v BIOS data area - viz sub_12C3D3.
-void InstallKeyboardIsr_12C420(int a1, int a2)
+void InstallKeyboardIsr_12C420(int a1, uint16_t a2)
 {
   sub_144A46();
   savedKeyboardVector_1BC2DC.offset = dos_getvect(9);

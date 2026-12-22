@@ -30,7 +30,7 @@ int ShowEventScreen_2031D()
 
 
 //----- (000203CB) --------------------------------------------------------
-_DWORD *LoadEventPicture_203CB( int a1)
+_DWORD *LoadEventPicture_203CB( int16_t a1)
 {
   SaveBlockUsage_11127C(((int)(intptr_t)mainPool_192ED4));
   dword_19AA70 = (int)LbxReloadNext_126B42(aEventsLbx, (int16_t)(a1 + 2), mainPool_192ED4);
@@ -552,32 +552,32 @@ LABEL_54:
 
 //----- (00021371) --------------------------------------------------------
 // local variable allocation has failed, the output may be wrong!
-void ShowEventMessage_21371(int a1, int a2)
+void ShowEventMessage_21371(int16_t a1, int a2)
 {
   uint16_t v2; // bx
   int v3; // edx
   int16_t v4; // si
   int v5; // eax
-  int v6; // eax
-  int v7; // eax
+  int16_t v6; // eax
+  int16_t v7; // eax
   int v8 = 0; // eax
-  int v9; // eax
+  int16_t v9; // eax
   int v10; // edx
   char v11; // al
   _BOOL1 v12; // cc
-  int v13; // eax
-  int v14; // eax
-  unsigned int v15; // eax
-  int v16; // eax
+  int16_t v13; // eax
+  int16_t v14; // eax
+  int16_t v15; // eax
+  int16_t v16; // eax
   int v17; // eax
-  int v18; // eax
+  int16_t v18; // eax
   char v19; // al
-  int v20; // eax
+  int16_t v20; // eax
   int v21; // eax
-  int v22; // eax
+  int16_t v22; // eax
   char v23; // al
-  int v24; // eax
-  int v25; // eax
+  int16_t v24; // eax
+  int16_t v25; // eax
   char v26; // al
   int v27; // eax
   int v28; // edx
@@ -591,19 +591,18 @@ void ShowEventMessage_21371(int a1, int a2)
   int v36; // [esp+20h] [ebp-38h]
   int v37; // [esp+24h] [ebp-34h]
   int v38; // [esp+28h] [ebp-30h]
-  int v39; // [esp+2Ch] [ebp-2Ch]
-  int v40 = 0; // [esp+30h] [ebp-28h]
-  int v41 = 0; // [esp+34h] [ebp-24h]
-  int v42; // [esp+38h] [ebp-20h]
-  int v43 = 0; // [esp+3Ch] [ebp-1Ch]
-  int v44 = 0; // [esp+40h] [ebp-18h]
-  int v45 = 0; // [esp+44h] [ebp-14h]
-  int v46 = 0; // [esp+48h] [ebp-10h]
-  int v47 = 0; // [esp+4Ch] [ebp-Ch]
-  int v48 = 0; // [esp+50h] [ebp-8h]
+  int16_t v39; // [esp+2Ch] [ebp-2Ch]
+  int16_t v40 = 0; // [esp+30h] [ebp-28h]
+  int16_t v41 = 0; // [esp+34h] [ebp-24h]
+  int16_t v42; // [esp+38h] [ebp-20h]
+  int16_t v43 = 0; // [esp+3Ch] [ebp-1Ch]
+  int16_t v44 = 0; // [esp+40h] [ebp-18h]
+  int16_t v45 = 0; // [esp+44h] [ebp-14h]
+  int16_t v46 = 0; // [esp+48h] [ebp-10h]
+  int16_t v47 = 0; // [esp+4Ch] [ebp-Ch]
+  int16_t v48 = 0; // [esp+50h] [ebp-8h]
   int64_t var4 = 0; // [esp+54h] [ebp-4h] OVERLAPPED
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   v3 = (int16_t)a1;
   v42 = a1;
@@ -1021,8 +1020,8 @@ LABEL_96:
    eax = message group, edx = index (LBX entry 4 * a1 + a2), ebx / ecx and 9
    stack values are the fields the control bytes 0x80-0x92 put in, last stack
    arg = output buffer (retn 28h). Group 33 appends the player ranking. */
-char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, int s3, int s4,
-               int s5, int s6, int s7, int s8, int s9, char *out)
+char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1, int16_t s2, int16_t s3, int16_t s4,
+               int16_t s5, int16_t s6, int16_t s7, int16_t s8, int16_t s9, char *out)
 {
   char fname[16];                         /* ebp+12h (arg_2), also the temp text */
   char tmp[64];
@@ -1037,9 +1036,6 @@ char FormatEventMessage_21B6D(int a1, int a2, int a3, int a4, int s1, int s2, in
   const char *add;
   int16_t p;
 
-  a1 = (int16_t)a1;
-  a2 = (int16_t)a2;
-  a3 = (int16_t)a3;
   a4 = (int16_t)a4;
   out[0] = 0;
   strcpy(fname, "EVENTMSE.LBX");
@@ -1242,7 +1238,7 @@ int sub_2223D( int a1)
 //----- (0002230A) --------------------------------------------------------
 void StartRandomEvent_2230A( int a1)
 {
-  int v1; // eax
+  int16_t v1; // eax
   _BOOL2 v2; // cx
   int v3; // ebx
   int v4; // eax
@@ -1253,8 +1249,8 @@ void StartRandomEvent_2230A( int a1)
   int16_t v9; // ax
   int16_t v10; // ax
   int v11; // edx
-  int v12; // eax
-  int v13; // eax
+  int16_t v12; // eax
+  int16_t v13; // eax
   int16_t v14; // ax
   int16_t v15; // ax
   int16_t v16; // ax
@@ -1264,10 +1260,10 @@ void StartRandomEvent_2230A( int a1)
   type_colony *v20; // eax
   int v21; // eax
   int16_t v22; // ax
-  int v23; // eax
+  int16_t v23; // eax
   int v24; // ebx
   int v25; // eax
-  int v26; // eax
+  int16_t v26; // eax
   unsigned int v27 = 0; // eax
   int16_t v28; // ax
   int v29; // eax
@@ -1282,7 +1278,7 @@ void StartRandomEvent_2230A( int a1)
   int16_t v38; // ax
   type_player *v39; // edx
   unsigned int v40; // eax
-  unsigned int v41; // edx
+  int16_t v41; // edx
   int16_t v42; // ax
   int16_t v43; // ax
   int16_t v44; // ax
@@ -1296,12 +1292,12 @@ void StartRandomEvent_2230A( int a1)
   _BYTE v52[9]; // [esp+0h] [ebp-2Ch] BYREF - sub_100519 fills 9 bytes
   _WORD v55[2]; // [esp+Ch] [ebp-20h] BYREF
   unsigned int v56; // [esp+10h] [ebp-1Ch]
-  int v57 = 0; // [esp+14h] [ebp-18h]
-  int v58; // [esp+18h] [ebp-14h]
+  int16_t v57 = 0; // [esp+14h] [ebp-18h]
+  int16_t v58; // [esp+18h] [ebp-14h]
   int16_t v59 = 0; // [esp+1Ch] [ebp-10h]
   int16_t v60 = 0; // [esp+20h] [ebp-Ch] BYREF
-  int v61; // [esp+24h] [ebp-8h]
-  int v62 = 0; // [esp+28h] [ebp-4h]
+  uint16_t v61; // [esp+24h] [ebp-8h]
+  int16_t v62 = 0; // [esp+28h] [ebp-4h]
 
   sub_245C4();
   v1 = sub_24511();
@@ -1725,17 +1721,17 @@ LABEL_120:
 
 
 //----- (00022D57) --------------------------------------------------------
-int sub_22D57( int a1)
+int sub_22D57( char a1)
 {
   int16_t v1; // bx
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // eax
   int16_t m; // cx
   int v5; // edi
   int v6; // eax
   type_player *v7; // edx
   int16_t v8; // cx
-  int n; // edx
+  int16_t n; // edx
   int v10; // esi
   int16_t v11; // dx
   int16_t v12; // bx
@@ -1748,7 +1744,7 @@ int sub_22D57( int a1)
   type_player *v19; // eax
   int v20; // edx
   int16_t v21; // di
-  int j; // edx
+  int16_t j; // edx
   type_player *v23; // eax
   int16_t v24; // si
   int v25; // eax
@@ -1757,7 +1753,7 @@ int sub_22D57( int a1)
   int v28; // ecx
   int64_t v29; // rax
   uint16_t v30[16]; // [esp+0h] [ebp-28h] BYREF
-  int v31 = 0; // [esp+20h] [ebp-8h]
+  int16_t v31 = 0; // [esp+20h] [ebp-8h]
   char v32; // [esp+24h] [ebp-4h]
 
   v32 = a1;
@@ -1856,10 +1852,10 @@ int sub_22D57( int a1)
 
 //----- (00022F5C) --------------------------------------------------------
 /* wave 181: returns ax = var_20[sub_586D4(...)] (0x23DA8 mov ax, [ebp+eax*2+var_20]). */
-int16_t sub_22F5C( int a1)
+int16_t sub_22F5C( int16_t a1)
 {
   int16_t v1; // bx
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // eax
   int16_t i; // si
   type_player *v5; // edx
@@ -1957,7 +1953,7 @@ LABEL_8:
 //----- (000230B6) --------------------------------------------------------
 int sub_230B6( int a1)
 {
-  int v1; // edx
+  int16_t v1; // edx
   int16_t i; // si
 
   v1 = 0;
@@ -1971,7 +1967,7 @@ int sub_230B6( int a1)
 
 
 //----- (0002310C) --------------------------------------------------------
-int sub_2310C( int a1)
+int sub_2310C( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -1979,7 +1975,6 @@ int sub_2310C( int a1)
   int16_t j; // bx
   type_colony *v6; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
@@ -2001,7 +1996,7 @@ int sub_2310C( int a1)
 
 
 //----- (000231B4) --------------------------------------------------------
-int sub_231B4( int a1)
+int sub_231B4( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -2009,7 +2004,6 @@ int sub_231B4( int a1)
   int16_t j; // bx
   type_colony *v6; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
@@ -2031,13 +2025,12 @@ int sub_231B4( int a1)
 
 
 //----- (0002325E) --------------------------------------------------------
-int sub_2325E( int a1)
+int sub_2325E( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
   int16_t v4; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
@@ -2050,13 +2043,12 @@ int sub_2325E( int a1)
 
 
 //----- (000232BB) --------------------------------------------------------
-int sub_232BB( int a1)
+int sub_232BB( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
   int16_t v4; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = -1;
   for ( i = 0; v2 == -1 && i < 200; ++i )
   {
@@ -2121,7 +2113,7 @@ LABEL_7:
 
 
 //----- (000233AB) --------------------------------------------------------
-char sub_233AB( int result)
+char sub_233AB( char result)
 {
   byte_19ACAA = 1;
   byte_19ACA9 = result;
@@ -2130,7 +2122,7 @@ char sub_233AB( int result)
 
 
 //----- (000233B8) --------------------------------------------------------
-char sub_233B8( int result)
+char sub_233B8( char result)
 {
   byte_19ACC5 = 1;
   byte_19ACC4 = result;
@@ -2139,7 +2131,7 @@ char sub_233B8( int result)
 
 
 //----- (000233C5) --------------------------------------------------------
-char sub_233C5( int result)
+char sub_233C5( char result)
 {
   byte_19ACCE = 1;
   byte_19ACCD = result;
@@ -2148,7 +2140,7 @@ char sub_233C5( int result)
 
 
 //----- (000233D2) --------------------------------------------------------
-char sub_233D2( int result, int a2)
+char sub_233D2( char result, int16_t a2)
 {
   byte_19ACD7 = 1;
   byte_19ACD6 = result;
@@ -2158,7 +2150,7 @@ char sub_233D2( int result, int a2)
 
 
 //----- (000233E6) --------------------------------------------------------
-char sub_233E6( int result, int a2)
+char sub_233E6( char result, int16_t a2)
 {
   byte_19ACE0 = 1;
   byte_19ACDF = result;
@@ -2175,27 +2167,24 @@ bool IsEvent9Active_233FA()
 
 
 //----- (0002341E) --------------------------------------------------------
-bool IsEvent25AtColony_2341E( int a1)
+bool IsEvent25AtColony_2341E( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC86 == 2 || byte_19AC86 == 4 || byte_19AC86 == 6)
       && planets_1930D4[colonies_192B18[a1].planet].star == word_19AC88;
 }
 
 
 //----- (0002346E) --------------------------------------------------------
-bool sub_2346E( int a1)
+bool sub_2346E( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC23 == 2 || byte_19AC23 == 4 || byte_19AC23 == 6)
       && ((stars_19306C[word_19AC25].hasColony >> a1) & 1) != 0;
 }
 
 
 //----- (000234B8) --------------------------------------------------------
-bool IsEvent16AtColony_234B8( int a1)
+bool IsEvent16AtColony_234B8( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC35 == 2 || byte_19AC35 == 4 || byte_19AC35 == 6) && a1 == word_19AC37;
 }
 
@@ -2208,17 +2197,15 @@ bool sub_234E5()
 
 
 //----- (00023509) --------------------------------------------------------
-bool IsEvent17AtColony_23509( int a1)
+bool IsEvent17AtColony_23509( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC3E == 2 || byte_19AC3E == 4 || byte_19AC3E == 6) && a1 == word_19AC40;
 }
 
 
 //----- (00023536) --------------------------------------------------------
-bool sub_23536( int a1)
+bool sub_23536( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6) && a1 == randomEvents_19ABA4[2].target;
 }
 
@@ -2227,7 +2214,7 @@ bool sub_23536( int a1)
 void sub_23563()
 {
   int16_t v0; // di
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // esi
   int16_t i; // bx
   uint8_t v4; // al
@@ -2240,7 +2227,7 @@ void sub_23563()
   int64_t v11; // rax
   _WORD v12[8]; // [esp+0h] [ebp-1Ch]
   type_star *v13; // [esp+10h] [ebp-Ch]
-  int v14; // [esp+14h] [ebp-8h]
+  uint16_t v14; // [esp+14h] [ebp-8h]
   int16_t v15 = 0; // [esp+18h] [ebp-4h]
 
   if ( word_19ACB7 > 2 )
@@ -2364,7 +2351,7 @@ LABEL_29:
 
 //----- (00023780) --------------------------------------------------------
 /* an event hits the colony; the hits are counted from the number of its targets */
-static void EventHitsColony(type_bombardment *bombing, int colonyId, int spores, int range)
+static void EventHitsColony(type_bombardment *bombing, int16_t colonyId, int spores, int range)
 {
   const type_colony *colony = &colonies_192B18[(int16_t)colonyId];
   int targets = colony->population;
@@ -2392,7 +2379,7 @@ static void EventHitsColony(type_bombardment *bombing, int colonyId, int spores,
   BombardColony_DD2F2(bombing);
 }
 
-void sub_23780(int colonyId)
+void sub_23780(int16_t colonyId)
 {
   type_bombardment bombing;
 
@@ -2401,7 +2388,7 @@ void sub_23780(int colonyId)
 
 
 //----- (00023833) --------------------------------------------------------
-void sub_23833(int colonyId)
+void sub_23833(int16_t colonyId)
 {
   type_bombardment bombing;
 
@@ -2410,7 +2397,7 @@ void sub_23833(int colonyId)
 
 
 //----- (000238A8) --------------------------------------------------------
-void sub_238A8(int colonyId, uint16_t *populationLost, uint16_t *buildingsLost)
+void sub_238A8(int16_t colonyId, uint16_t *populationLost, uint16_t *buildingsLost)
 {
   type_bombardment bombing;
   int i;
@@ -2425,14 +2412,13 @@ void sub_238A8(int colonyId, uint16_t *populationLost, uint16_t *buildingsLost)
 
 
 //----- (00023988) --------------------------------------------------------
-int sub_23988( int a1, int a2)
+int sub_23988( int16_t a1, int16_t a2)
 {
   int16_t v2; // si
   int v3; // ebx
   int v4; // ecx
   int16_t v5; // dx
 
-  a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   v2 = -1;
   v3 = 0;
   v4 = -1;
@@ -2454,7 +2440,7 @@ int sub_23988( int a1, int a2)
 
 
 //----- (000239E8) --------------------------------------------------------
-int sub_239E8( int a1, int a2)
+int sub_239E8( int16_t a1, int16_t a2)
 {
   type_star *v2; // eax
   int16_t v3; // bx
@@ -2464,8 +2450,6 @@ int sub_239E8( int a1, int a2)
   int64_t v7; // rax
   int v8; // ebx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = &stars_19306C[planets_1930D4[colonies_192B18[a1].planet].star];
   v3 = v2->x;
   v4 = v2->y;
@@ -2524,13 +2508,12 @@ int PickRandomColonyStar_23A5F()
 
 
 //----- (00023B28) --------------------------------------------------------
-int sub_23B28( int a1)
+int sub_23B28( int16_t a1)
 {
   int v2; // edx
   int16_t v3; // bx
   int v4; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   v3 = 0;
   while ( 1 )
@@ -2548,9 +2531,8 @@ int sub_23B28( int a1)
 
 
 //----- (00023B64) --------------------------------------------------------
-int16_t GetColonyResearch_23B64( int a1)
+int16_t GetColonyResearch_23B64( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return colonies_192B18[a1].totalResearch;
 }
 
@@ -2558,7 +2540,7 @@ int16_t GetColonyResearch_23B64( int a1)
 //----- (00023B7D) --------------------------------------------------------
 int sub_23B7D( int a1)
 {
-  int v1; // esi
+  int16_t v1; // esi
   int16_t i; // bx
   int v2; // ecx - the picked player
 
@@ -2579,7 +2561,7 @@ int sub_23B7D( int a1)
 
 
 //----- (00023BEC) --------------------------------------------------------
-int PickRandomPlayerStar_23BEC( int a1)
+int PickRandomPlayerStar_23BEC( int16_t a1)
 {
   int16_t v1; // si
   int16_t i; // dx
@@ -2589,7 +2571,6 @@ int PickRandomPlayerStar_23BEC( int a1)
   type_colony *v6; // eax
   int v7; // edi - the picked star
 
-  a1 = (int16_t)a1;   /* eax spilled to var_4 (word ptr): read as a word */
   v7 = -1;
   v1 = 0;
   for ( i = 0; i < numStars_19999A; ++i )
@@ -2620,14 +2601,13 @@ int PickRandomPlayerStar_23BEC( int a1)
 
 
 //----- (00023CA1) --------------------------------------------------------
-int sub_23CA1( int a1)
+int sub_23CA1( int16_t a1)
 {
-  int v2; // esi
+  int16_t v2; // esi
   int16_t v3; // dx
   type_leader *v4; // eax
   int v5; // ebx - the picked index (no caller in the original)
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   v5 = -1;
   for ( v3 = 0; v3 < 67; ++v3 )
@@ -2641,9 +2621,9 @@ int sub_23CA1( int a1)
 
 
 //----- (00023CED) --------------------------------------------------------
-int PickRandomShip_23CED( int a1)
+int PickRandomShip_23CED( int16_t a1)
 {
-  int v2; // ebx
+  int16_t v2; // ebx
   int16_t i; // dx
   type_ship *v4; // eax
   int v5; // esi - the picked ship
@@ -2664,7 +2644,7 @@ int PickRandomShip_23CED( int a1)
 int PickRandomColony_23D44( int a1)
 {
   int v2; // esi
-  int v3; // ebx
+  int16_t v3; // ebx
   int i; // edx
   int v6; // [esp+0h] [ebp-4h]
 
@@ -2681,9 +2661,9 @@ int PickRandomColony_23D44( int a1)
 
 
 //----- (00023DA0) --------------------------------------------------------
-int sub_23DA0( int a1)
+int sub_23DA0( int16_t a1)
 {
-  int v2; // ebx
+  int16_t v2; // ebx
   int16_t i; // dx
   type_colony *v4; // eax
   int v5; // esi - the picked colony
@@ -2701,9 +2681,8 @@ int sub_23DA0( int a1)
 
 
 //----- (00023DFE) --------------------------------------------------------
-bool IsColonyResearchBlocked_23DFE( int a1)
+bool IsColonyResearchBlocked_23DFE( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC35 == 2 || byte_19AC35 == 6) && a1 == word_19AC37
       || (byte_19AC7D == 2 || byte_19AC7D == 6)
       && planets_1930D4[colonies_192B18[a1].planet].star == word_19AC7F;
@@ -2711,9 +2690,8 @@ bool IsColonyResearchBlocked_23DFE( int a1)
 
 
 //----- (00023E60) --------------------------------------------------------
-int GetColonyEvent_23E60( int a1)
+int GetColonyEvent_23E60( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6) && a1 == randomEvents_19ABA4[2].target )
     return 2;
   if ( (byte_19AC35 == 2 || byte_19AC35 == 4 || byte_19AC35 == 6) && a1 == word_19AC37 )
@@ -2740,7 +2718,7 @@ int GetColonyEvent_23E60( int a1)
 
 
 //----- (0002401F) --------------------------------------------------------
-void EndColonyEvents_2401F( int a1)
+void EndColonyEvents_2401F( int16_t a1)
 {
   int16_t v5; // bx
   int16_t i; // dx
@@ -2750,7 +2728,6 @@ void EndColonyEvents_2401F( int a1)
   int16_t v10; // bx
   int16_t k; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6) && a1 == randomEvents_19ABA4[2].target )
   {
     randomEvents_19ABA4[2].status = 3;
@@ -2821,17 +2798,15 @@ void EndColonyEvents_2401F( int a1)
 
 
 //----- (000242CF) --------------------------------------------------------
-bool IsEvent25AtStar_242CF( int a1)
+bool IsEvent25AtStar_242CF( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (byte_19AC86 == 2 || byte_19AC86 == 4 || byte_19AC86 == 6) && a1 == word_19AC88;
 }
 
 
 //----- (000242FC) --------------------------------------------------------
-int GetStarEvent_242FC( int a1)
+int GetStarEvent_242FC( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6)
     && planets_1930D4[colonies_192B18[randomEvents_19ABA4[2].target].planet].star == a1 )
   {

@@ -4,18 +4,16 @@
 /* text printing and layout (0x102DAB - 0x106AF3) */
 
 //----- (00102DAB) --------------------------------------------------------
-void PrintTextShrinkToFit_102DAB( int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7)
+void PrintTextShrinkToFit_102DAB( int16_t a1, int16_t a2, int a3, int16_t a4, int a5, unsigned int a6, int8_t a7)
 {
   uint16_t v8; // [esp+4h] [ebp-1Ch]
   int16_t v9; // [esp+8h] [ebp-18h]
   int16_t v10; // [esp+Ch] [ebp-14h]
   int16_t v11; // [esp+10h] [ebp-10h]
-  int v12 = 0; // [esp+14h] [ebp-Ch]
+  int16_t v12 = 0; // [esp+14h] [ebp-Ch]
   char v13; // [esp+18h] [ebp-8h]
   char v14; // [esp+1Ch] [ebp-4h]
 
-  a7 = (int8_t)a7;   /* wave 185: the stack byte arg_8 is read as a byte */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   v14 = 0;
   if ( (int16_t)GetStringWidth_12066F(a3) <= a4 )
   {
@@ -57,31 +55,22 @@ void PrintTextShrinkToFit_102DAB( int a1, int a2, int a3, int a4, int a5, unsign
 
 
 //----- (00102F10) --------------------------------------------------------
-void PrintShrinkToFit_102F10( int a1, int a2, int a3, int a4)
+void PrintShrinkToFit_102F10( int16_t a1, int16_t a2, int a3, int16_t a4)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   PrintTextShrinkToFit_102DAB(a1, a2, a3, a4, 0, 0, 1);
 }
 
 
 //----- (00102F4F) --------------------------------------------------------
-void PrintShrinkToFitCentered_102F4F( int a1, int a2, int a3, int a4)
+void PrintShrinkToFitCentered_102F4F( int16_t a1, int16_t a2, int a3, int16_t a4)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   PrintTextShrinkToFit_102DAB(a1 - a4 / 2, a2, a3, a4, 0, 2u, 1);
 }
 
 
 //----- (00102F78) --------------------------------------------------------
-void PrintShrinkToFitCenteredEx_102F78( int a1, int a2, int a3, int a4, int a5)
+void PrintShrinkToFitCenteredEx_102F78( int16_t a1, int16_t a2, int a3, int16_t a4, int a5)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   PrintTextShrinkToFit_102DAB(a1 - a4 / 2, a2, a3, a4, a5, 2u, 1);
 }
 
@@ -92,7 +81,7 @@ void PrintShrinkToFitCenteredEx_102F78( int a1, int a2, int a3, int a4, int a5)
    (posledni push je prvni zasobnikovy argument -> a5=0, a6=2, a7=1).
    IDA z nej udelala JUMPOUT, v portu NO-OP, a vsech pet volajicich prislo
    i o ctyri registrove argumenty. */
-void PrintShrinkToFitAlign2_102FA8( int a1, int a2, int a3, int a4)
+void PrintShrinkToFitAlign2_102FA8( int16_t a1, int16_t a2, int a3, int16_t a4)
 {
   PrintTextShrinkToFit_102DAB(a1, a2, a3, a4, 0, 2u, 1);
 }
@@ -318,13 +307,11 @@ int sub_10324A(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 //----- (00103259) --------------------------------------------------------
 /* wave 184: from asm (Hex-Rays failed) - centred text: PrintWrappedText_10370A first only measures
    (eax = edx = 0), then x = a2 - (textBlockHeight_1ACEB8 - word_1B3EA0) / 2, at least 0 */
-int sub_103259(int a1, int a2, int a3, int a4, int a5)
+int sub_103259(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 {
   int16_t v6; // [var_8]
-  int v7;     // esi
+  int16_t v7;     // esi
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v6 = word_1B3EA0;
   /* a3 = ebx = width, a4 = ecx = text; PrintWrappedText_10370A takes (x, y, text = ecx, width = ebx) */
   PrintWrappedText_10370A(0, 0, a4, (int16_t)a3, 0, 0, 0);
@@ -337,11 +324,8 @@ int sub_103259(int a1, int a2, int a3, int a4, int a5)
 
 //----- (001032D8) --------------------------------------------------------
 /* wave 184: 1032DB push [arg_0] - eax, edx, ebx, ecx and one stack argument go on */
-int sub_1032D8(int a1, int a2, int a3, int a4, int a5)
+int sub_1032D8(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   return sub_103259((int16_t)a1, (int16_t)a2, (int16_t)a3, a4, a5);
 }
 
@@ -413,7 +397,7 @@ int CopyFile_103313(int a1, int a2)
 //----- (00103421) --------------------------------------------------------
 /* wave 182: common tail loc_103428..loc_1034BB - "SR_R<race>_<kind>.LBX" of
    a player, falling back to the "SR_R?_<kind>.LBX" name. */
-static char *ScientistLbx_103428(int a1, const char *a2, char *a3)
+static char *ScientistLbx_103428(int16_t a1, const char *a2, char *a3)
 {
   char v3[128]; // [ebp-0B4h]
   _BYTE v4[52]; // [ebp-34h]
@@ -436,7 +420,7 @@ _BYTE *sub_103421()
 }
 
 /* wave 182: entry loc_103428 with the player in eax (ShowTechCaptured_10D167) */
-char *sub_103428(int a1)
+char *sub_103428(int16_t a1)
 {
   return ScientistLbx_103428(a1, "SR_R%x_SC.LBX", aSrRScLbx);
 }
@@ -457,7 +441,7 @@ char *GetTheftReportLbxName_103521()
 
 
 //----- (001035AF) --------------------------------------------------------
-void sub_1035AF( int a1, int a2, int a3, int a4, unsigned int a5, int a6, int a7)
+void sub_1035AF( int16_t a1, int16_t a2, int a3, int a4, unsigned int a5, int8_t a6, int a7)
 {
   uint16_t v9; // cx
   uint16_t v10; // ax
@@ -467,9 +451,6 @@ void sub_1035AF( int a1, int a2, int a3, int a4, unsigned int a5, int a6, int a7
   int16_t v14; // ax
   int16_t v15; // [esp+0h] [ebp-8h]
 
-  a6 = (int8_t)a6;   /* wave 185: the stack byte arg_4 is read as a byte */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v9 = a5;
   if ( a3 >= 10 && a3 <= 640 && (uint16_t)a1 < 0x280u && (uint16_t)a2 < 0x1E0u && a4 )
   {
@@ -548,12 +529,12 @@ void sub_1035AF( int a1, int a2, int a3, int a4, unsigned int a5, int a6, int a7
 int PrintWrappedText_10370A(
         int result, unsigned int a2,
         int a3, int a4,
-        int a34,
-        int a35,
+        int16_t a34,
+        uint8_t a35,
         int a36)
 {
-  int v36; // esi
-  int v37; // eax
+  int16_t v36; // esi
+  int16_t v37; // eax
   uint16_t v38; // bx
   char v39; // dh
   uint8_t v40; // dl
@@ -568,9 +549,9 @@ int PrintWrappedText_10370A(
   int16_t v49; // [esp+72h] [ebp-66h]
   _BYTE v51[200]; // [esp+76h] [ebp-62h] BYREF   /* wave 183: grown to the stack slot (was [98]) */
   int16_t v52; // [esp+13Eh] [ebp+66h]
-  int v53; // [esp+142h] [ebp+6Ah]
+  uint16_t v53; // [esp+142h] [ebp+6Ah]
   int v54; // [esp+146h] [ebp+6Eh]
-  int v55; // [esp+14Ah] [ebp+72h]
+  uint16_t v55; // [esp+14Ah] [ebp+72h]
 
   v47 = a4;   /* wave 181: v47 saved by the prologue (push ebx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
@@ -694,12 +675,8 @@ LABEL_25:
 // ebx = sirka) - stejne jako u sesterske MeasureTextHeight_103952 (vlna 61). Zasobnikove
 // argumenty jdou v poradi "posledni push = prvni argument", tedy (a1, 1, 0).
 // Sesterska sub_103933 se lisi jen tim, ze misto 0 posila svuj druhy parametr.
-int PrintWrappedTextEx_103915(int a1, int x, int y, int str, int w)
+int PrintWrappedTextEx_103915(int16_t a1, int16_t x, int16_t y, int str, int16_t w)
 {
-  w = (int16_t)w;   /* wave 185: the stack word arg_0 is read as a word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  x = (int16_t)x;   /* wave 185: the original reads only the low word */
-  y = (int16_t)y;   /* wave 185: the original reads only the low word */
   return PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, (int16_t)w, (int16_t)a1, 1, 0);
 }
 
@@ -707,12 +684,8 @@ int PrintWrappedTextEx_103915(int a1, int x, int y, int str, int w)
 //----- (00103933) --------------------------------------------------------
 /* wave 184: from asm (Hex-Rays failed) - PrintWrappedTextEx_103915 with the second stack argument
    passed on: eax = x, edx = y, ebx = width, ecx = text, stack arg_0, arg_4 (retn 8) */
-int sub_103933(int a1, int a2, int a3, int a4, int a5, int a6)
+int sub_103933(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int a6)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   return PrintWrappedText_10370A((int16_t)a1, (int16_t)a2, a4, (int16_t)a3, (int16_t)a5, 1, a6);   /* text = ecx = a4, width = ebx = a3 */
 }
 
@@ -738,7 +711,7 @@ int MeasureTextHeight_103952(int a1, int a2)
 //----- (00103971) --------------------------------------------------------
 /* wave 183: from asm 103971-10398F - measure only (PrintWrappedText_10370A with x = y = 0
    and draw flag 0: eax = width, edx = text, ebx = style), result word_1A4EBA */
-int MeasureTextWidth_103971(_DWORD _p0, _DWORD _p1, _DWORD _p2)
+int MeasureTextWidth_103971(int16_t _p0, _DWORD _p1, int16_t _p2)
 {
   PrintWrappedText_10370A(0, 0, (int)_p1, (int16_t)_p0, (int16_t)_p2, 0, 0);
   return textBlockWidth_1ACEBA;
@@ -944,23 +917,19 @@ int sub_103BB3(int a1, int a2)
 
 
 //----- (00103BC4) --------------------------------------------------------
-int PrintWrappedTextAltEx_103BC4( unsigned int a1, unsigned int a2, int a3, int a4, int a5)
+int PrintWrappedTextAltEx_103BC4( unsigned int a1, unsigned int a2, int16_t a3, int a4, int16_t a5)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   return PrintWrappedTextAlt_103D53(a1, a2, a3, a4, a5, 0, 1);
 }
 
 
 //----- (00103BE2) --------------------------------------------------------
-int sub_103BE2( unsigned int a1, unsigned int a2, int a3, int a4, int a5, int a6)
+int sub_103BE2( unsigned int a1, unsigned int a2, int16_t a3, int a4, int16_t a5, int a6)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   return PrintWrappedTextAlt_103D53(a1, a2, a3, a4, a5, a6, 1);
 }
 
@@ -1058,11 +1027,10 @@ int sub_103C93(int result, int a2)
 
 
 //----- (00103CAF) --------------------------------------------------------
-int MeasureTextHeightAlt_103CAF( int a1, int a2)
+int MeasureTextHeightAlt_103CAF( int16_t a1, int a2)
 {
   int v2; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = PrintWrappedTextAlt_103D53(0, 0, a1, a2, 0, 0, 0);
   LOWORD(v2) = word_1ACF1E - word_1ACF1A;
   return v2 + 1;
@@ -1070,12 +1038,10 @@ int MeasureTextHeightAlt_103CAF( int a1, int a2)
 
 
 //----- (00103CD6) --------------------------------------------------------
-int MeasureWrappedTextHeight_103CD6( int a1, int a2, int a3)
+int MeasureWrappedTextHeight_103CD6( int16_t a1, int a2, int16_t a3)
 {
   int v3; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = PrintWrappedTextAlt_103D53(0, 0, a1, a2, a3, 0, 0);
   LOWORD(v3) = word_1ACF1C - word_1ACF18;
   return v3 + 1;
@@ -1092,7 +1058,7 @@ int16_t sub_103D0C()
 //----- (00103D53) --------------------------------------------------------
 
 
-int PrintWrappedTextAlt_103D53( unsigned int a1, unsigned int a2, int a3, int a4, int a5, int a6, int a7)
+int PrintWrappedTextAlt_103D53( unsigned int a1, unsigned int a2, int a3, int a4, uint8_t a5, int a6, uint8_t a7)
 {
   int result; // eax
   char v8; // dl
@@ -1289,14 +1255,13 @@ LABEL_30:
 
 
 //----- (00104141) --------------------------------------------------------
-int sub_104141( int a1)
+int sub_104141( uint8_t a1)
 {
   type_text_glyph *v2; // eax
   type_text_fmt *v3; // edx
   type_text_font *v4; // edx
   int result; // eax
 
-  a1 = (uint8_t)a1;   /* wave 179: asm 0x104144 mov cl, al - only the character */
   v2 = dword_1ACF10;
   v3 = fmtTextState_1ACF14;
   dword_1ACF10->unknown7 = a1;
@@ -1360,7 +1325,7 @@ char sub_1041BB()
 
 
 //----- (00104292) --------------------------------------------------------
-int sub_104292( int a1)
+int sub_104292( uint8_t a1)
 {
   int result; // eax
   type_text_fmt *v3; // ebx
@@ -1368,7 +1333,6 @@ int sub_104292( int a1)
   int16_t v5 = 0; // [esp+0h] [ebp-4h]
   type_text_save *v6; // eax
 
-  a1 = (uint8_t)a1;   /* wave 179: asm 0x10429B mov cl, al - only the character */
   result = (int)(intptr_t)dword_1ACF08;   /* eax */
   if ( !dword_1ACF08->unknown25 && a1 )
   {
@@ -2938,7 +2902,7 @@ char sub_10599E(int *a1, _BYTE *a2)
 
 
 //----- (00105A2C) --------------------------------------------------------
-char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int a5)
+char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int8_t a5)
 {
   type_text_font *v5; // eax
   int16_t v6; // cx
@@ -2949,7 +2913,6 @@ char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int a5)
   type_text_fmt *v11; // eax
   int v12; // ebx
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
     a2 += dword_1ACF00->unknown0;
   if ( a2 <= 5 )
@@ -3021,12 +2984,10 @@ char sub_105B24(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105BA0) --------------------------------------------------------
-char sub_105BA0(int a1, int a2, int a3, int a4, int a5)
+char sub_105BA0(int a1, int a2, int16_t a3, int a4, int8_t a5)
 {
   char result = 0; // al
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 == 1 )
   {
     if ( !a4 )
@@ -3047,12 +3008,11 @@ char sub_105BA0(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105BFB) --------------------------------------------------------
-char sub_105BFB( int a1, int a2, int a3, int a4, int a5)
+char sub_105BFB( char a1, int a2, int a3, int a4, int8_t a5)
 {
   int v5; // eax
   int v6; // edx
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( word_1838F7 >= 10 )
     return 0;
   if ( a5 )
@@ -3067,14 +3027,13 @@ char sub_105BFB( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105CA4) --------------------------------------------------------
-char sub_105CA4(int a1, int a2, int a3, int a4, int a5)
+char sub_105CA4(int a1, int a2, int a3, int a4, int8_t a5)
 {
   int v5; // eax
   int v6; // edx
   int v7; // ebx
   int v8; // edx
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
     v5 = (int16_t)fmtTextState_1ACF14->unknown0;
   else
@@ -3099,11 +3058,10 @@ char sub_105CA4(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105D74) --------------------------------------------------------
-char sub_105D74(int a1, int a2, int a3, int a4, int a5)
+char sub_105D74(int a1, int a2, int a3, int a4, int8_t a5)
 {
   int v5; // esi
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   v5 = a2;
   if ( !a4 )
   {
@@ -3117,12 +3075,11 @@ char sub_105D74(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105DAC) --------------------------------------------------------
-char sub_105DAC(int a1, int a2, int a3, int a4, int a5)
+char sub_105DAC(int a1, int a2, int a3, int a4, int8_t a5)
 {
   int v5; // esi
   type_text_fmt *v6; // eax
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   v5 = a2;
   if ( a4 )
   {
@@ -3144,12 +3101,10 @@ LABEL_7:
 
 
 //----- (00105DEF) --------------------------------------------------------
-char sub_105DEF(int a1, int a2, int a3, int a4, int a5)
+char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5)
 {
   char result = 0; // al
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   if ( !a4 )
   {
     if ( a3 == 1 )
@@ -3179,11 +3134,10 @@ char sub_105DEF(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105E99) --------------------------------------------------------
-char sub_105E99(int a1, int a2, int a3, int a4, int a5)
+char sub_105E99(int a1, int a2, int a3, int a4, int8_t a5)
 {
   int v5; // ebx
 
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( a5 )
     a2 += (int16_t)fmtTextState_1ACF14->unknown33;
   v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown37;
@@ -3198,9 +3152,8 @@ char sub_105E99(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105EDC) --------------------------------------------------------
-void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int a5)
+void sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
 {
-  a5 = (int8_t)a5;   /* wave 185: the stack byte arg_0 is read as a byte */
   if ( !a4 )
   {
     if ( a3 < 2u )
@@ -3290,7 +3243,7 @@ void sub_106053( int a1)
   uint16_t v5; // si
   type_text_glyph *v6; // eax
   uint16_t v7; // [esp+0h] [ebp-Ch]
-  int v8; // [esp+4h] [ebp-8h]
+  uint16_t v8; // [esp+4h] [ebp-8h]
   char v9; // [esp+8h] [ebp-4h]
 
   if ( dword_1ACF08->unknown14
@@ -3639,7 +3592,7 @@ int sub_10683F()
 
 
 //----- (0010688C) --------------------------------------------------------
-int16_t sub_10688C( int result)
+int16_t sub_10688C( int16_t result)
 {
   _BYTE v1[8]; // [esp+0h] [ebp-10h] BYREF
   _BYTE v2[8]; // [esp+8h] [ebp-8h] BYREF

@@ -4,26 +4,26 @@
 /* lines (0x134D2D - 0x1380E0) */
 
 //----- (00134D2D) --------------------------------------------------------
-int DrawLine_134D2D(int a1, int a2, int a3, int a4, int a5)
+int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
 {
   int result; // eax
   _BYTE *v6; // [esp+0h] [ebp-48h] BYREF
   int v7; // [esp+4h] [ebp-44h] BYREF
-  int v8; // [esp+8h] [ebp-40h] BYREF
+  int16_t v8; // [esp+8h] [ebp-40h] BYREF
   int16_t v9[4]; // [esp+Ch] [ebp-3Ch] BYREF
-  int v10; // [esp+14h] [ebp-34h]
+  uint16_t v10; // [esp+14h] [ebp-34h]
   int v11; // [esp+18h] [ebp-30h]
-  int v12; // [esp+1Ch] [ebp-2Ch] BYREF
-  int v13; // [esp+20h] [ebp-28h]
-  int v14; // [esp+24h] [ebp-24h]
-  int v15; // [esp+28h] [ebp-20h]
+  int16_t v12; // [esp+1Ch] [ebp-2Ch] BYREF
+  int16_t v13; // [esp+20h] [ebp-28h]
+  int16_t v14; // [esp+24h] [ebp-24h]
+  int16_t v15; // [esp+28h] [ebp-20h]
   int v16; // [esp+2Ch] [ebp-1Ch]
   int v17; // [esp+30h] [ebp-18h]
   int v18; // [esp+34h] [ebp-14h]
   int i; // [esp+38h] [ebp-10h]
-  int j; // [esp+3Ch] [ebp-Ch]
+  int16_t j; // [esp+3Ch] [ebp-Ch]
   int v21; // [esp+40h] [ebp-8h]
-  int v22; // [esp+44h] [ebp-4h]
+  int16_t v22; // [esp+44h] [ebp-4h]
 
   v8 = a1;
   v7 = a2;
@@ -382,7 +382,7 @@ int sub_135357(int16_t *a1, int16_t *a2, int16_t *a3, int16_t *a4)
 
 
 //----- (0013579C) --------------------------------------------------------
-_BYTE *sub_13579C(_BYTE **a1, int a2, int a3, int a4)
+_BYTE *sub_13579C(_BYTE **a1, int a2, int a3, uint8_t a4)
 {
   _BYTE *result; // eax
   int i; // [esp+4h] [ebp-14h]
@@ -401,7 +401,7 @@ _BYTE *sub_13579C(_BYTE **a1, int a2, int a3, int a4)
 
 
 //----- (00135806) --------------------------------------------------------
-_BYTE *sub_135806(_BYTE **a1, int a2, int a3, int a4)
+_BYTE *sub_135806(_BYTE **a1, int a2, int a3, uint8_t a4)
 {
   _BYTE *result; // eax
   int i; // [esp+4h] [ebp-14h]
@@ -420,24 +420,24 @@ _BYTE *sub_135806(_BYTE **a1, int a2, int a3, int a4)
 
 
 //----- (00135870) --------------------------------------------------------
-int DrawPatternLine_135870(int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16_t a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
-  int v8; // [esp+4h] [ebp-44h] BYREF
-  int v9; // [esp+8h] [ebp-40h] BYREF
+  int16_t v8; // [esp+4h] [ebp-44h] BYREF
+  int16_t v9; // [esp+8h] [ebp-40h] BYREF
   int16_t v10[4]; // [esp+Ch] [ebp-3Ch] BYREF
-  int v11; // [esp+14h] [ebp-34h]
+  uint16_t v11; // [esp+14h] [ebp-34h]
   int v12; // [esp+18h] [ebp-30h] BYREF
-  int v13; // [esp+1Ch] [ebp-2Ch]
-  int v14; // [esp+20h] [ebp-28h]
-  int v15; // [esp+24h] [ebp-24h]
-  int v16; // [esp+28h] [ebp-20h]
+  int16_t v13; // [esp+1Ch] [ebp-2Ch]
+  int16_t v14; // [esp+20h] [ebp-28h]
+  int16_t v15; // [esp+24h] [ebp-24h]
+  int16_t v16; // [esp+28h] [ebp-20h]
   int v17; // [esp+2Ch] [ebp-1Ch]
   int v18; // [esp+30h] [ebp-18h]
   int v19; // [esp+34h] [ebp-14h]
   int i; // [esp+38h] [ebp-10h]
-  int j; // [esp+3Ch] [ebp-Ch]
+  int16_t j; // [esp+3Ch] [ebp-Ch]
   int v22; // [esp+40h] [ebp-8h]
   int v23; // [esp+44h] [ebp-4h]
 
@@ -696,7 +696,7 @@ _BYTE *sub_135F5D(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
 
 
 //----- (00136631) --------------------------------------------------------
-_BYTE *sub_136631(_BYTE **a1, int a2, int a3, int a4, int a5)
+_BYTE *sub_136631(_BYTE **a1, int a2, int a3, uint8_t a4, uint8_t a5)
 {
   _BYTE *v5; // edx
   _BYTE *result; // eax
@@ -718,7 +718,7 @@ _BYTE *sub_136631(_BYTE **a1, int a2, int a3, int a4, int a5)
 
 
 //----- (001366AC) --------------------------------------------------------
-_BYTE *sub_1366AC(_BYTE **a1, int a2, int a3, int a4, int a5)
+_BYTE *sub_1366AC(_BYTE **a1, int a2, int a3, uint8_t a4, uint8_t a5)
 {
   _BYTE *v5; // edx
   _BYTE *result; // eax
@@ -823,24 +823,24 @@ int sub_1368D8(int a1, int a2, int a3)
 
 
 //----- (00136A2F) --------------------------------------------------------
-int DrawLongPatternLine_136A2F(int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, int16_t a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
-  int v8; // [esp+4h] [ebp-44h] BYREF
-  int v9; // [esp+8h] [ebp-40h] BYREF
+  int16_t v8; // [esp+4h] [ebp-44h] BYREF
+  int16_t v9; // [esp+8h] [ebp-40h] BYREF
   int16_t v10[4]; // [esp+Ch] [ebp-3Ch] BYREF
-  int v11; // [esp+14h] [ebp-34h]
+  uint16_t v11; // [esp+14h] [ebp-34h]
   int v12; // [esp+18h] [ebp-30h] BYREF
-  int v13; // [esp+1Ch] [ebp-2Ch]
-  int v14; // [esp+20h] [ebp-28h]
-  int v15; // [esp+24h] [ebp-24h]
-  int v16; // [esp+28h] [ebp-20h]
+  int16_t v13; // [esp+1Ch] [ebp-2Ch]
+  int16_t v14; // [esp+20h] [ebp-28h]
+  int16_t v15; // [esp+24h] [ebp-24h]
+  int16_t v16; // [esp+28h] [ebp-20h]
   int v17; // [esp+2Ch] [ebp-1Ch]
   int v18; // [esp+30h] [ebp-18h]
   int v19; // [esp+34h] [ebp-14h]
   int i; // [esp+38h] [ebp-10h]
-  int j; // [esp+3Ch] [ebp-Ch]
+  int16_t j; // [esp+3Ch] [ebp-Ch]
   int v22; // [esp+40h] [ebp-8h]
   int v23; // [esp+44h] [ebp-4h]
 
@@ -1099,7 +1099,7 @@ _BYTE *sub_137121(_BYTE **a1, int a2, int a3, int a4, _WORD *a5)
 
 
 //----- (0013719F) --------------------------------------------------------
-int sub_13719F(type_flic_header *a1, int a2, int a3)
+int sub_13719F(type_flic_header *a1, int a2, uint8_t a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -1201,7 +1201,7 @@ int sub_13719F(type_flic_header *a1, int a2, int a3)
 
 
 //----- (0013743E) --------------------------------------------------------
-int sub_13743E(int a1, int a2)
+int sub_13743E(int a1, uint8_t a2)
 {
   int result; // eax
   int16_t v3; // ax
@@ -1310,7 +1310,7 @@ void sub_1376CF(int a1, int a2)
 
 
 //----- (00137D86) --------------------------------------------------------
-int sub_137D86(int a1, const uint8_t *a2, int a3, int a4)
+int sub_137D86(int a1, const uint8_t *a2, int a3, int16_t a4)
 {
   int result; // eax
   int16_t v5; // ax

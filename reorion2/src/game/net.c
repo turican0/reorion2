@@ -364,7 +364,7 @@ void sub_F747B(char *a1, void *a2, int16_t *a3)
 
 
 //----- (000F74CD) --------------------------------------------------------
-void sub_F74CD( int a1, int a2, int a3)
+void sub_F74CD( char a1, int a2, int a3)
 {
   int v3; // eax
   int v4; // eax
@@ -1208,7 +1208,7 @@ void sub_F83D8(char *a1, int a2, int a3)
 
 
 //----- (000F88D8) --------------------------------------------------------
-_DWORD *sub_F88D8(int a1, int a2, void *a3)
+_DWORD *sub_F88D8(int16_t a1, int16_t a2, void *a3)
 {
   type_star *v3; // ebx
   int v4; // edx
@@ -1233,7 +1233,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
   int v23; // eax
   int v24; // eax
   int v27; // [esp+4h] [ebp-20h] BYREF
-  int v28; // [esp+8h] [ebp-1Ch]
+  int16_t v28; // [esp+8h] [ebp-1Ch]
   char *v29; // [esp+Ch] [ebp-18h] BYREF
   int v30; // [esp+10h] [ebp-14h]
   char *v31; // [esp+14h] [ebp-10h]
@@ -1241,7 +1241,6 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
   int v33; // [esp+1Ch] [ebp-8h] BYREF
   int v34; // [esp+20h] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v28 = a1;
   v27 = a2;
   v3 = &stars_19306C[(int16_t)a2];
@@ -1514,7 +1513,7 @@ void sub_F8C8E(char *a1)
 
 
 //----- (000F8F98) --------------------------------------------------------
-void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
+void sub_F8F98(int16_t a1, int a2, int a3, int a4, int a5)
 {
   type_star *v5; // ebx
   int v6; // edx
@@ -1537,7 +1536,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   int v24; // [esp+0h] [ebp-28h] BYREF
   int v25; // [esp+4h] [ebp-24h] BYREF
   int v26; // [esp+8h] [ebp-20h] BYREF
-  int v27; // [esp+Ch] [ebp-1Ch]
+  int16_t v27; // [esp+Ch] [ebp-1Ch]
   char *v28; // [esp+10h] [ebp-18h] BYREF
   char *v29; // [esp+14h] [ebp-14h]
   int v30; // [esp+18h] [ebp-10h] BYREF
@@ -1808,7 +1807,7 @@ int sub_F9711(int a1, int a2, int a3)
 
 
 //----- (000F975C) --------------------------------------------------------
-void AddRelationEventOrSend_F975C(int points, int player, int judge, int event, int place, int item)
+void AddRelationEventOrSend_F975C(int16_t points, int16_t player, int16_t judge, int16_t event, int place, int16_t item)
 {
   int16_t message[6];
 
@@ -2050,7 +2049,7 @@ void sub_F9C58(char *a1)
   int v2; // eax
   int16_t *v3; // edi
   int v4; // edx
-  int v5; // edx
+  int16_t v5; // edx
   int v6; // eax
   int16_t v7; // ax
   type_ship *v8; // ebx
@@ -2308,7 +2307,7 @@ int sub_FA1A3(int a1)
 
 
 //----- (000FA270) --------------------------------------------------------
-int sub_FA270( int a1)
+int sub_FA270( char a1)
 {
   int result; // eax
   char v2[4]; // [esp+0h] [ebp-4h] BYREF
@@ -2466,7 +2465,7 @@ int sub_FA3F6( int a1)
 
 
 //----- (000FA521) --------------------------------------------------------
-char sub_FA521( int a1)
+char sub_FA521( char a1)
 {
   if ( (uint8_t)netState_1AB03F < 0x29u )
   {
@@ -2683,7 +2682,7 @@ char sub_FA79B()
 
 
 //----- (000FA7B0) --------------------------------------------------------
-void sub_FA7B0(int a1, int a2, int a3)
+void sub_FA7B0(int a1, uint16_t a2, int16_t a3)
 {
   int v4; // edx
   int v5; // eax
@@ -2695,7 +2694,7 @@ void sub_FA7B0(int a1, int a2, int a3)
   int v11; // eax
   _BYTE v12[3828]; // [esp+0h] [ebp-F04h] BYREF
   _BYTE v13[8]; // [esp+EF4h] [ebp-10h] BYREF
-  int v14; // [esp+EFCh] [ebp-8h]
+  uint16_t v14; // [esp+EFCh] [ebp-8h]
   char v15; // [esp+F00h] [ebp-4h]
 
   v14 = a2;
@@ -2793,14 +2792,14 @@ void sub_FA8A2(int a1, char *a2)
 
 
 //----- (000FA97C) --------------------------------------------------------
-void sub_FA97C(int a1, int a2)
+void sub_FA97C(int a1, int16_t a2)
 {
   sub_FA7B0(a1, 55, a2);
 }
 
 
 //----- (000FA989) --------------------------------------------------------
-void sub_FA989(int a1, int a2)
+void sub_FA989(int a1, int16_t a2)
 {
   sub_FA7B0(a1, 56, a2);   /* wave 184: FA98A mov edx, 38h; jmp FA982 */
 }
@@ -3049,7 +3048,7 @@ char sub_FAEDB(int16_t *a1)
 {
   int v1; // eax
   int v2; // eax
-  int v3 = 0; // eax
+  int16_t v3 = 0; // eax
   int v4; // esi
   int v5; // edx
   int v6; // eax
@@ -3811,7 +3810,7 @@ _BOOL1 sub_FBE75( unsigned int a1, int16_t *a2)
 
 
 //----- (000FBEE1) --------------------------------------------------------
-_BOOL1 sub_FBEE1( int a1, int a2, int a3, int16_t *a4)
+_BOOL1 sub_FBEE1( uint8_t a1, int a2, int a3, int16_t *a4)
 {
   _BYTE v5[4]; // [esp+0h] [ebp-4h] BYREF
 
@@ -4093,7 +4092,7 @@ void sub_FC2D2(int16_t *a1)
 
 
 //----- (000FC470) --------------------------------------------------------
-void sub_FC470_131(int a1, int a2, int a3, int a4)
+void sub_FC470_131(int a1, int a2, int16_t a3, int a4)
 {
   int v4; // ebx
   int v5; // eax
@@ -4800,14 +4799,13 @@ LABEL_32:
 
 
 //----- (000FD199) --------------------------------------------------------
-int sub_FD199( int a1, int a2)
+int sub_FD199( int16_t a1, int a2)
 {
   int v2; // edx
   uint16_t v3; // bx
   int v4; // esi
   int v8; // [esp+8h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
   v2 = 0;
   v3 = 0;
   v8 = 0;
@@ -4836,7 +4834,7 @@ int sub_FD199( int a1, int a2)
 
 
 //----- (000FD219) --------------------------------------------------------
-void sub_FD219( int a1)
+void sub_FD219( int16_t a1)
 {
   int16_t v2; // ax
   int16_t v3; // ax
@@ -4851,7 +4849,6 @@ void sub_FD219( int a1)
   int16_t v12; // ax
   int16_t v13; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = sub_FD199(25, a1);
   word_1AB10C = v2;
   v3 = sub_FD199(18, a1);
@@ -5244,13 +5241,12 @@ char sub_FD8ED( int a1, int a2)
 
 
 //----- (000FD911) --------------------------------------------------------
-char sub_FD911( int a1, int a2, int16_t *a3)
+char sub_FD911( int16_t a1, int a2, int16_t *a3)
 {
   char v4; // dl
   type_player *v5; // eax
   int v6; // ebx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = 0;
   if ( stardate_192FD8 > 35000 )
   {
@@ -5269,7 +5265,7 @@ char sub_FD911( int a1, int a2, int16_t *a3)
 
 //----- (000FD95A) --------------------------------------------------------
 /* wave 183: returns al (FD989 = 0, FDA38 = 1), the event chain sub_FE63E stops on 1 */
-char sub_FD95A(int a1, int a2)
+char sub_FD95A(int16_t a1, int a2)
 {
   uint8_t* v2; // ebx
   char v3; // al
@@ -5278,7 +5274,6 @@ char sub_FD95A(int a1, int a2)
   char v6; // al
   int16_t v7; // [esp+0h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
   v2 = 113 * numStars_19999A + (uint8_t*)stars_19306C;
   do
@@ -5369,25 +5364,25 @@ unsigned int sub_FDAA7( int a1, int a2, int a3, int a4)
 
 
 //----- (000FDB01) --------------------------------------------------------
-char sub_FDB01( int a1, int a2)
+char sub_FDB01( int16_t a1, int a2)
 {
   char *v2; // esi
   int v3; // eax
   _BOOL1 v4; // al
-  int v5; // eax
-  int v6 = 0; // eax
+  int16_t v5; // eax
+  int16_t v6 = 0; // eax
   int16_t *v7; // eax
   char v8; // al
   int16_t v9; // dx
   int16_t v10; // ax
   int v11; // ebx
   char v12; // al
-  int v13 = 0; // eax
+  int16_t v13 = 0; // eax
   int16_t *v14; // eax
   char v15; // al
   int16_t v16; // dx
   int16_t v17; // ax
-  int v18; // eax
+  int16_t v18; // eax
   int16_t v19; // dx
   int16_t v21; // [esp+0h] [ebp-19Ah]
   _BYTE v22[200]; // [esp+4h] [ebp-196h] BYREF
@@ -5398,12 +5393,11 @@ char sub_FDB01( int a1, int a2)
   unsigned int v27; // [esp+200h] [ebp+66h]
   uint8_t* v28; // [esp+204h] [ebp+6Ah]
   unsigned int v29; // [esp+208h] [ebp+6Eh]
-  int v30; // [esp+20Ch] [ebp+72h]
+  int16_t v30; // [esp+20Ch] [ebp+72h]
   char v31; // [esp+210h] [ebp+76h]
   char v32; // [esp+214h] [ebp+7Ah]
   char v33; // [esp+218h] [ebp+7Eh]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_21C (word ptr): read as a word */
   v21 = a1;   /* wave 182: 0xFDB09 push eax - var_21C is the player (was uninitialised) */
   v32 = a2;   /* wave 182: 0xFDB10 mov [var_8], dl - the flag is a2, not a1 */
   LOWORD(a2) = numStars_19999A;
@@ -5582,7 +5576,7 @@ LABEL_57:
 
 
 //----- (000FDF93) --------------------------------------------------------
-char sub_FDF93( int a1, int a2)
+char sub_FDF93( int a1, uint8_t a2)
 {
   int16_t v2; // bx
   type_colony *v3; // edx
@@ -5753,7 +5747,7 @@ LABEL_23:
 
 
 //----- (000FE251) --------------------------------------------------------
-char sub_FE251(int a1, int a2)
+char sub_FE251(int16_t a1, int a2)
 {
   int v3; // ecx
   int v4; // esi
@@ -5762,7 +5756,6 @@ char sub_FE251(int a1, int a2)
   int v8; // [esp+4h] [ebp-Ch]
   char v9; // [esp+8h] [ebp-8h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = (int16_t)a1;
   v8 = (int16_t)a1;
   v4 = (int8_t)players_197F98[v8].unknown1420[21];
@@ -5788,12 +5781,11 @@ char sub_FE251(int a1, int a2)
 
 
 //----- (000FE2E8) --------------------------------------------------------
-char sub_FE2E8( int a1, int a2, int16_t *a3)
+char sub_FE2E8( int16_t a1, int a2, int16_t *a3)
 {
   int v3; // ebx
   char result; // al
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = a1;
   result = 0;
   if ( players_197F98[v3].researchBreakthrough )
@@ -5811,12 +5803,11 @@ char sub_FE2E8( int a1, int a2, int16_t *a3)
 
 
 //----- (000FE31F) --------------------------------------------------------
-char sub_FE31F( int a1, int a2)
+char sub_FE31F( int16_t a1, int a2)
 {
   type_player *v4; // eax
   char v5; // bl
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = &players_197F98[a1];
   v5 = 0;
   if ( v4->techs[62] == 3 && !v4->unknown2238[31] )
@@ -5833,7 +5824,7 @@ char sub_FE31F( int a1, int a2)
 /* wave 183: rewritten from asm - returns cl (FE401): 1 = an event of this
    player exists, 2 = it was shown by ShowTechStolen_10D041 (FE3B4 mov cl, 2); sub_FD69F
    takes eax = text buffer, edx = the 19-byte event record. */
-char sub_FE359( int a1, int a2)
+char sub_FE359( int16_t a1, char a2)
 {
   int16_t i; // bx
   char v3; // cl
@@ -5875,13 +5866,13 @@ char sub_FE359( int a1, int a2)
 //----- (000FE408) --------------------------------------------------------
 /* wave 183: rewritten from asm - returns var_8 (FE2DF): 5 as soon as some
    player has a pending diplomacy message for a1, set before the a2 check. */
-char sub_FE408(int16_t *a1, int a2)
+char sub_FE408(int16_t *a1, char a2)
 {
   int v3; // ebx
   int v4; // esi
   int16_t pl; // di
   char v8; // [ebp-8h]
-  int v6 = 0; // eax
+  uint8_t v6 = 0; // eax
 
   pl = (int16_t)(intptr_t)a1;
   v8 = 0;
@@ -5926,11 +5917,10 @@ char sub_FE408(int16_t *a1, int a2)
 
 
 //----- (000FE514) --------------------------------------------------------
-char sub_FE514( int a1, int a2, int a3)
+char sub_FE514( int16_t a1, int a2, int a3)
 {
   char v5; // dl
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = 0;
   if ( (((uint8_t)byte_1AB50E >> a1) & 1) == 0 )
   {
@@ -5993,7 +5983,7 @@ char sub_FE552( int a1, int16_t *a2)
 
 
 //----- (000FE63E) --------------------------------------------------------
-char sub_FE63E( int a1, int16_t *a2, int a3)
+char sub_FE63E( int a1, int16_t *a2, int16_t a3)
 {
   char v2; // al
   char v3; // bh
@@ -6100,14 +6090,14 @@ char sub_FE63E( int a1, int16_t *a2, int a3)
 
 //----- (000FE785) --------------------------------------------------------
 /* wave 182: player in eax (cwde), returns al */
-char sub_FE785(int16_t *a1, int a2)
+char sub_FE785(int16_t *a1, int16_t a2)
 {
   return sub_FE63E(1, a1, (int16_t)a2);
 }
 
 
 //----- (000FE793) --------------------------------------------------------
-char sub_FE793(int a1)
+char sub_FE793(int16_t a1)
 {
   int v2; // eax
   uint8_t* v3; // ecx
@@ -6154,7 +6144,7 @@ char sub_FE793(int a1)
 
 
 //----- (000FE86B) --------------------------------------------------------
-char sub_FE86B(int a1, int16_t *a2)
+char sub_FE86B(int16_t a1, int16_t *a2)
 {
   int v3; // ebx
   int v4; // eax
@@ -6162,7 +6152,6 @@ char sub_FE86B(int a1, int16_t *a2)
   uint8_t v6; // al
   int v7 = 0; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = (int16_t)a1;
   v4 = (int16_t)a1;
   v5 = (uint8_t*)players_197F98;

@@ -34,15 +34,14 @@ int SetSettingsScreenHelp_6F87A(void)
 
 
 //----- (0006F88F) --------------------------------------------------------
-void sub_6F88F( int a1)
+void sub_6F88F( int16_t a1)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int16_t v2; // cx
   _WORD *v3; // eax
-  int v4; // [esp+0h] [ebp-8h]
-  int v5; // [esp+4h] [ebp-4h]
+  uint16_t v4; // [esp+0h] [ebp-8h]
+  uint16_t v5; // [esp+4h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 12;
   qmemcpy(&unk_19BAD4, &unk_181B3C, 0x140u);
   if ( a1 )
@@ -115,8 +114,8 @@ void sub_6F9BD(int a1, int a2)
   int16_t *v4; // edx
   int16_t v5; // si
   _WORD *v6; // eax
-  int v8; // [esp+8h] [ebp-8h]
-  int v9; // [esp+Ch] [ebp-4h]
+  uint16_t v8; // [esp+8h] [ebp-8h]
+  uint16_t v9; // [esp+Ch] [ebp-4h]
 
   v2 = 18;
   qmemcpy(&unk_19BC90, &off_181D1C, 0x14Au);
@@ -193,10 +192,8 @@ int sub_6FAD5(void)
 
 
 //----- (0006FAEA) --------------------------------------------------------
-void sub_6FAEA( int a1, int a2)
+void sub_6FAEA( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(&unk_19BDDA, &unk_181F06, 0x5Au);
   sub_6FC7E((int)&unk_19BDDA, 9, a1, a2);
   DeactivateHelpList_1196F7();
@@ -205,10 +202,8 @@ void sub_6FAEA( int a1, int a2)
 
 
 //----- (0006FB1F) --------------------------------------------------------
-int sub_6FB1F( int a1, int a2)
+int sub_6FB1F( int16_t a1, int16_t a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(&unk_19B9BC, &unk_181F60, 0x28u);
   sub_6FC7E((int)&unk_19B9BC, 4, a1, a2);
   DeactivateHelpList_1196F7();
@@ -232,7 +227,7 @@ int sub_6FB5E(void)
 
 
 //----- (0006FB73) --------------------------------------------------------
-int sub_6FB73(int a1, int a2)
+int sub_6FB73(int16_t a1, int16_t a2)
 {
   /* wave 184: 6FB86 jmp 6FB32 - unk_19BA0C <- unk_181F92 (28h B) */
   qmemcpy(dseg + 0x23A0C, dseg + 0x09F92, 0x28u);
@@ -243,7 +238,7 @@ int sub_6FB73(int a1, int a2)
 
 
 //----- (0006FB88) --------------------------------------------------------
-int sub_6FB88(int a1, int a2)
+int sub_6FB88(int16_t a1, int16_t a2)
 {
   /* wave 184: 6FB9B jmp 6FB32 - unk_19B9E4 <- off_181FBA (28h B) */
   qmemcpy(dseg + 0x239E4, dseg + 0x09FBA, 0x28u);
@@ -254,12 +249,11 @@ int sub_6FB88(int a1, int a2)
 
 
 //----- (0006FBEA) --------------------------------------------------------
-_DWORD *GetHelpEntryTitle_6FBEA(char *a1, int a2)
+_DWORD *GetHelpEntryTitle_6FBEA(char *a1, int16_t a2)
 {
   _DWORD *v3; // ebx
   char v5[20]; // [esp+0h] [ebp-14h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   GetHelpLbxName_A6547(v5);
   MarkBlock_1112EC(mainPool_192ED4, 2000);
   v3 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 2000);
@@ -270,7 +264,7 @@ _DWORD *GetHelpEntryTitle_6FBEA(char *a1, int a2)
 
 
 //----- (0006FC59) --------------------------------------------------------
-void sub_6FC59(int a1, int a2)
+void sub_6FC59(int16_t a1, int a2)
 {
   char v2[20]; // [esp+0h] [ebp-14h] BYREF
 
@@ -340,7 +334,7 @@ int sub_6FD10(int a1, int a2)
 
 
 //----- (0006FD24) --------------------------------------------------------
-int sub_6FD24( int a1, int a2)
+int sub_6FD24( int16_t a1, int16_t a2)
 {
   int16_t *v3; // eax
   int16_t v4; // si

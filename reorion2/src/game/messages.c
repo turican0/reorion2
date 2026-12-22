@@ -4,18 +4,18 @@
 /* LBX message decoding (0x249F9 - 0x24E96) */
 
 //----- (000249F9) --------------------------------------------------------
-char LoadLbxMessage_249F9(char *a1, int a2, char *a3, int a4)
+char LoadLbxMessage_249F9(char *a1, int16_t a2, char *a3, int16_t a4)
 {
   int16_t v5; // di
   int16_t v6; // di
   _DWORD *v7; // eax
-  unsigned int v8; // kr04_4
+  int16_t v8; // kr04_4
   int16_t v9; // cx
   char result = 0; // al
   char v11[100]; // [esp+0h] [ebp-70h] BYREF
   char *v12; // [esp+64h] [ebp-Ch]
-  int v13; // [esp+68h] [ebp-8h]
-  int v14; // [esp+6Ch] [ebp-4h]
+  int16_t v13; // [esp+68h] [ebp-8h]
+  int16_t v14; // [esp+6Ch] [ebp-4h]
 
   v14 = a2;
   v12 = a3;
@@ -180,78 +180,56 @@ LABEL_12:
 
 
 //----- (00024D30) --------------------------------------------------------
-int DecodeMsgPlayer_24D30(char *a1, int a2, int a3)
+int DecodeMsgPlayer_24D30(char *a1, int16_t a2, int16_t a3)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D30) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, -1, -1, -1, a3);
 }
 
 
 //----- (00024D4C) --------------------------------------------------------
-int DecodeMsgPlayerNum_24D4C(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerNum_24D4C(char *a1, int16_t a2, int16_t a3, int16_t a4)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D4C) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, a3, -1, -1, -1, a4);
 }
 
 
 //----- (00024D6A) --------------------------------------------------------
-int DecodeMsgPlayerStar_24D6A(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerStar_24D6A(char *a1, int16_t a2, int16_t a3, int16_t a4)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D6A) */
   return DecodeMessage_24ACA(a1, a2, a3, -1, -1, -1, -1, -1, a4);
 }
 
 
 //----- (00024D83) --------------------------------------------------------
-int DecodeMsgPlayerTech_24D83(char *a1, int a2, int a3, int a4)
+int DecodeMsgPlayerTech_24D83(char *a1, int16_t a2, int16_t a3, int16_t a4)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D83) */
   return DecodeMessage_24ACA(a1, a2, -1, a3, -1, -1, -1, -1, a4);
 }
 
 
 //----- (00024D9C) --------------------------------------------------------
-int DecodeMsgTwoPlayersTech_24D9C(char *a1, int a2, int a3, int a4, int a5)
+int DecodeMsgTwoPlayersTech_24D9C(char *a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24D9C) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, a3, a4, -1, a5);
 }
 
 
 //----- (00024DC5) --------------------------------------------------------
-int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int a2, int a3, int a4, int a5, int a6)
+int DecodeMsgPlayerTwoTechs_24DC5(char *a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24DC5) */
   return DecodeMessage_24ACA(a1, a2, -1, a4, -1, a3, a5, -1, a6);
 }
 
 
 //----- (00024DF0) --------------------------------------------------------
-int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4)
+int DecodeMsgTwoPlayers_24DF0(char *a1, int16_t a2, int16_t a3, int16_t a4)
 {
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24DF0) */
   return DecodeMessage_24ACA(a1, a2, -1, -1, -1, a3, -1, -1, a4);
 }
@@ -269,7 +247,7 @@ int DecodeMsgTwoPlayers_24DF0(char *a1, int a2, int a3, int a4)
    Posledni `push` lezi nejnize, je to tedy argument 1; sedi to i vyznamove -
    argument 1 jde do `itoa` a argument 5 do kontroly delky bufferu.
    Registrove argumenty: eax = buffer (nemeni se), edx = ebx = ecx = -1. */
-int DecodeMsgNum_24E08(char *a1, int a2, int a3)
+int DecodeMsgNum_24E08(char *a1, int16_t a2, int16_t a3)
 {
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E08) */
   return DecodeMessage_24ACA(a1, -1, -1, -1, a2, -1, -1, -1, a3);
@@ -277,41 +255,32 @@ int DecodeMsgNum_24E08(char *a1, int a2, int a3)
 
 
 //----- (00024E27) --------------------------------------------------------
-int DecodeMsgStar_24E27(char *a1, int a2, int a3)
+int DecodeMsgStar_24E27(char *a1, int16_t a2, int16_t a3)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E27) */
   return DecodeMessage_24ACA(a1, -1, a2, -1, -1, -1, -1, -1, a3);
 }
 
 
 //----- (00024E3E) --------------------------------------------------------
-int DecodeMsgField_24E3E(char *a1, int a2, int a3)
+int DecodeMsgField_24E3E(char *a1, int16_t a2, int16_t a3)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E3E) */
   return DecodeMessage_24ACA(a1, -1, -1, -1, -1, -1, -1, a2, a3);
 }
 
 
 //----- (00024E54) --------------------------------------------------------
-int DecodeMsgPlain_24E54(char *a1, int a2)
+int DecodeMsgPlain_24E54(char *a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E54) */
   return DecodeMessage_24ACA(a1, -1, -1, -1, -1, -1, -1, -1, a2);
 }
 
 
 //----- (00024E73) --------------------------------------------------------
-int DecodeMsgPlayerTechPlayer_24E73(char *a1, int a2, int a3, int a4, int a5)
+int DecodeMsgPlayerTechPlayer_24E73(char *a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
   /* wave 182: thunk into DecodeMessage_24ACA (asm 0x24E73) */
   return DecodeMessage_24ACA(a1, a2, -1, a3, -1, a4, -1, -1, a5);
 }

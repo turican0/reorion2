@@ -4,13 +4,12 @@
 /* small helpers, fades (0xC5560 - 0xC5C85) */
 
 //----- (000C5560) --------------------------------------------------------
-int16_t CountPlayerColonies_C5560( int a1)
+int16_t CountPlayerColonies_C5560( int16_t a1)
 {
   int16_t v2; // si
   int16_t i; // dx
   type_colony *v5; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 0;
   if ( byte_183198 )
     return word_1A0694[a1];
@@ -58,7 +57,7 @@ void sub_C56BB()
 //----- (000C5800) --------------------------------------------------------
 void sub_C5800()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int v1; // eax
   int16_t i; // bx
   int v3; // eax
@@ -299,7 +298,7 @@ void sub_C5B64( unsigned int a1)
 
 
 //----- (000C5B85) --------------------------------------------------------
-char SetFadeStep_C5B85( int result)
+char SetFadeStep_C5B85( char result)
 {
   fadeStep_18319D = result;
   return result;
@@ -378,7 +377,7 @@ void FadeIn_C5C44()
 
 
 //----- (000C5C7F) --------------------------------------------------------
-char sub_C5C7F( int result)
+char sub_C5C7F( char result)
 {
   byte_18319E = result;
   return result;

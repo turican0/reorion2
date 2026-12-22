@@ -851,7 +851,7 @@ int16_t sub_1E3CF5(int a1, int a2, int a3, int a4)
   if ( v24 | v4 )
     *(_WORD *)(v23 + 39) = 0;
   else
-    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 313 * (int16_t)dword_1998C0 + 39) = CalcShieldStrength_494A8(v21, v22);
+    *(_WORD *)(((int)(intptr_t)combatUnits_192864) + 313 * (int16_t)dword_1998C0 + 39) = CalcShieldStrength_494A8(v21);
   v25 = 0;
   do
   {

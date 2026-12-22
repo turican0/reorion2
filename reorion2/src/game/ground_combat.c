@@ -52,9 +52,9 @@ void PrintGroundCombatBonuses_CED9B(type_ground_army *a1, _WORD *a2)
 
 
 //----- (000CEE50) --------------------------------------------------------
-int64_t sub_CEE50(int a1, int a2, type_ground_army *a3)
+int64_t sub_CEE50(int16_t a1, int a2, type_ground_army *a3)
 {
-  int v3; // eax
+  int16_t v3; // eax
   int v4; // esi
   char *v5; // eax
   int64_t v6; // rax
@@ -71,17 +71,17 @@ int64_t sub_CEE50(int a1, int a2, type_ground_army *a3)
   int v18; // [esp-4h] [ebp-228h]
   int16_t v19; // [esp+0h] [ebp-224h]
   _BYTE v20[500]; // [esp+4h] [ebp-220h] BYREF
-  int v21; // [esp+1F8h] [ebp-2Ch]
-  int v22; // [esp+1FCh] [ebp-28h]
+  int16_t v21; // [esp+1F8h] [ebp-2Ch]
+  int16_t v22; // [esp+1FCh] [ebp-28h]
   int v23; // [esp+200h] [ebp-24h]
-  int v24; // [esp+204h] [ebp-20h]
-  int v25; // [esp+208h] [ebp-1Ch]
+  int16_t v24; // [esp+204h] [ebp-20h]
+  int16_t v25; // [esp+208h] [ebp-1Ch]
   int v26; // [esp+20Ch] [ebp-18h]
-  int v27; // [esp+210h] [ebp-14h]
+  int16_t v27; // [esp+210h] [ebp-14h]
   int v28; // [esp+214h] [ebp-10h]
-  int v29; // [esp+218h] [ebp-Ch]
-  int v30; // [esp+21Ch] [ebp-8h]
-  int v31; // [esp+220h] [ebp-4h]
+  int16_t v29; // [esp+218h] [ebp-Ch]
+  int16_t v30; // [esp+21Ch] [ebp-8h]
+  int16_t v31; // [esp+220h] [ebp-4h]
 
   v19 = a1;   /* wave 181: v19 saved by the prologue (push eax) */
   v30 = 0;
@@ -155,7 +155,7 @@ void *DrawGroundCombatInfo_CF0D9()
   _WORD *v1; // eax
   int16_t v2; // ax
   type_ground_army army; // [esp+0h] [ebp-3Ch] BYREF
-  int v4; // [esp+38h] [ebp-4h] BYREF
+  int16_t v4; // [esp+38h] [ebp-4h] BYREF
 
   result = (void *)SetColonyShadowFont_BAEFE();
   if ( redrawBackground_182ACA )
@@ -217,7 +217,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
 
 
 //----- (000CF26E) --------------------------------------------------------
-_BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, type_colony *colony)
+_BOOL1 sub_CF26E( int16_t a1, int16_t *a2, int16_t a3, type_colony *colony)
 {
   int transports;
   type_ground_army attacker; // [esp+A8h] [ebp+42h] BYREF
@@ -227,8 +227,6 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, type_colony *colony)
   int left; // [esp+E0h] [ebp+7Ah]
   int won; // bx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   sub_EC831(a2, a3, colony, &attacker, &defender);
   transports = combatPresence_1AA3E0[a1].transportsNextTurn;
   if ( transports > 0 )
@@ -256,13 +254,11 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, type_colony *colony)
 
 
 //----- (000CF34C) --------------------------------------------------------
-char sub_CF34C(int a1, int16_t *a2, int a3, int a4)
+char sub_CF34C(int a1, int16_t *a2, int16_t a3, int16_t a4)
 {
   type_ground_army defender; // [esp+0h] [ebp-74h] BYREF
   type_ground_army attacker; // [esp+38h] [ebp-3Ch] BYREF
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   sub_EC831(a2, a3, &colonies_192B18[a4], &attacker, &defender);
   return attacker.troops[1] != 0;
 }

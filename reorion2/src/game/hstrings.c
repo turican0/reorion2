@@ -14,9 +14,9 @@ void LoadHStrings_7A816()
   int64_t v5; // rax
   char v6[200]; // [esp+0h] [ebp-66h] BYREF
   char v7[20]; // [esp+C8h] [ebp+62h] BYREF
-  int v8; // [esp+DCh] [ebp+76h]
-  int v9; // [esp+E0h] [ebp+7Ah]
-  int v10; // [esp+E4h] [ebp+7Eh]
+  int16_t v8; // [esp+DCh] [ebp+76h]
+  int16_t v9; // [esp+E0h] [ebp+7Ah]
+  int16_t v10; // [esp+E4h] [ebp+7Eh]
 
   v10 = 0;
   v9 = 0;
@@ -248,7 +248,7 @@ void sub_7AB13(int a1, int a2)
   unsigned int v2; // ecx
   int v3; // esi
   _DWORD v4[5]; // [esp+0h] [ebp-18h] BYREF
-  int v5; // [esp+14h] [ebp-4h]
+  int16_t v5; // [esp+14h] [ebp-4h]
 
   if ( ((int)(intptr_t)mainPool_192ED4) )
   {

@@ -20,7 +20,7 @@ char sub_646BD()
 
 
 //----- (000646F9) --------------------------------------------------------
-int sub_646F9( int a1)
+int sub_646F9( int16_t a1)
 {
   int v2; // eax
   int16_t v3; // bx
@@ -28,7 +28,6 @@ int sub_646F9( int a1)
   int v5; // eax
   int16_t v6; // bx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = word_19917A[a1] - 1;
   if ( v2 <= 0 )
     LOWORD(v2) = 0;
@@ -50,7 +49,7 @@ int sub_646F9( int a1)
 
 
 //----- (0006474B) --------------------------------------------------------
-int sub_6474B( int a1)
+int sub_6474B( int16_t a1)
 {
   int v2; // eax
   int16_t v3; // ax
@@ -58,7 +57,6 @@ int sub_6474B( int a1)
   int16_t v5; // dx
   int result; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = word_19918C[a1] - 1;
   if ( v2 <= 0 )
     LOWORD(v2) = 0;
@@ -138,11 +136,10 @@ int sub_6481B()
 
 
 //----- (0006485F) --------------------------------------------------------
-int16_t sub_6485F( int result)
+int16_t sub_6485F( int16_t result)
 {
   int16_t v1; // dx
 
-  result = (int16_t)result;   /* wave 185: the original reads only the low word */
   v1 = word_19919E[result] - 1;
   if ( word_19919E[result] - 1 <= 0 )
     v1 = 0;
@@ -352,12 +349,12 @@ void sub_64B94(int a1, int a2, int a3)
   char *v52; // [esp+D0h] [ebp+4Ah]
   int v53; // [esp+D4h] [ebp+4Eh]
   int v54; // [esp+D8h] [ebp+52h]
-  int v55; // [esp+DCh] [ebp+56h]
+  int16_t v55; // [esp+DCh] [ebp+56h]
   int v56; // [esp+E0h] [ebp+5Ah]
   int v57; // [esp+E4h] [ebp+5Eh]
-  int v58; // [esp+E8h] [ebp+62h]
-  int v59; // [esp+ECh] [ebp+66h]
-  int v60; // [esp+F0h] [ebp+6Ah]
+  int16_t v58; // [esp+E8h] [ebp+62h]
+  int16_t v59; // [esp+ECh] [ebp+66h]
+  uint16_t v60; // [esp+F0h] [ebp+6Ah]
   int v61; // [esp+F4h] [ebp+6Eh]
   int v62; // [esp+F8h] [ebp+72h]
   int v63; // [esp+FCh] [ebp+76h]
@@ -661,9 +658,8 @@ int16_t sub_65288(_WORD *a1, _WORD *a2)
 
 
 //----- (000654DD) --------------------------------------------------------
-int16_t sub_654DD( int a1)
+int16_t sub_654DD( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return techs_17E079[a1].unknown12;
 }
 
@@ -671,9 +667,9 @@ int16_t sub_654DD( int a1)
 //----- (000654EA) --------------------------------------------------------
 int sub_654EA()
 {
-  int v0; // eax
+  int16_t v0; // eax
   int v1; // edx
-  int v2; // edx
+  int16_t v2; // edx
   int v3; // eax
   int result; // eax
   int v5; // edx
@@ -724,7 +720,7 @@ void sub_65539(int a1, int a2, int16_t *a3)
 
 
 //----- (0006558C) --------------------------------------------------------
-char sub_6558C( int a1, int a2, int a3, int a4)
+char sub_6558C( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v5; // ax
   char v6; // bl
@@ -736,11 +732,9 @@ char sub_6558C( int a1, int a2, int a3, int a4)
   char v14[1332]; // [esp+0h] [ebp-5A4h] BYREF
   char v15[100]; // [esp+534h] [ebp-70h] BYREF
   int v16; // [esp+598h] [ebp-Ch]
-  int v17; // [esp+59Ch] [ebp-8h]
-  int v18; // [esp+5A0h] [ebp-4h]
+  int16_t v17; // [esp+59Ch] [ebp-8h]
+  int16_t v18; // [esp+5A0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v18 = a3;
   v17 = a4;
   v5 = -1;
@@ -903,14 +897,14 @@ void sub_65923(int a1)
 {
   int v1; // eax
   int16_t v2; // di
-  int v3; // edx
+  int16_t v3; // edx
   int16_t v4; // si
   int16_t v5; // di
   int16_t v6; // [esp+0h] [ebp-1Ch] BYREF
-  int v7; // [esp+4h] [ebp-18h]
-  int v8; // [esp+8h] [ebp-14h]
-  int v9; // [esp+Ch] [ebp-10h]
-  int v10; // [esp+10h] [ebp-Ch]
+  int16_t v7; // [esp+4h] [ebp-18h]
+  int16_t v8; // [esp+8h] [ebp-14h]
+  uint8_t v9; // [esp+Ch] [ebp-10h]
+  int16_t v10; // [esp+10h] [ebp-Ch]
   int v11; // [esp+14h] [ebp-8h]
   int v12; // [esp+18h] [ebp-4h]
 
@@ -1140,8 +1134,8 @@ void sub_65F33()
   int16_t v2; // dx
   int16_t v3; // di
   int16_t v4; // si
-  int v5; // [esp+4h] [ebp-18h]
-  int v6; // [esp+8h] [ebp-14h]
+  int16_t v5; // [esp+4h] [ebp-18h]
+  int16_t v6; // [esp+8h] [ebp-14h]
   int16_t v7; // [esp+Ch] [ebp-10h]
   int16_t v8; // [esp+10h] [ebp-Ch]
   int16_t v9; // [esp+14h] [ebp-8h]
@@ -1580,7 +1574,7 @@ int sub_66742()
 char sub_6678C( int a1)
 {
   int16_t v2; // ax
-  int v3 = 0; // edx
+  char v3 = 0; // edx
   int v5; // edx
 
   v2 = -1;
@@ -1618,12 +1612,11 @@ int sub_66810( int a1)
 
 
 //----- (00066870) --------------------------------------------------------
-int sub_66870( int a1)
+int sub_66870( int8_t a1)
 {
-  int v1; // edx
+  int16_t v1; // edx
   int16_t i; // ax
 
-  a1 = (int8_t)a1;   /* eax spilled to var_4 (byte ptr): read as a byte */
   v1 = 0;
   if ( word_19B972 > -1 )
   {
@@ -1643,7 +1636,7 @@ void DesignComputerPopup_668FD(int a1, int a2)
 {
   int16_t v0; // di
   int16_t v1; // si
-  int v2; // ecx
+  int16_t v2; // ecx
   int v3; // eax
   char v4; // dl
   _BYTE *v5; // edx
@@ -1657,10 +1650,10 @@ void DesignComputerPopup_668FD(int a1, int a2)
   int16_t v13; // dx
   int16_t v14; // ax
   int v15; // [esp+0h] [ebp-7Ah]
-  int v16; // [esp+0h] [ebp-7Ah]
-  int v17; // [esp+0h] [ebp-7Ah]
+  int16_t v16; // [esp+0h] [ebp-7Ah]
+  int16_t v17; // [esp+0h] [ebp-7Ah]
   int v18; // [esp+4h] [ebp-76h]
-  int v19; // [esp+4h] [ebp-76h]
+  int16_t v19; // [esp+4h] [ebp-76h]
   char v20[80]; // [esp+8h] [ebp-72h] BYREF
   char v21[80]; // [esp+58h] [ebp-22h] BYREF
   char v22[80]; // [esp+A8h] [ebp+2Eh] BYREF
@@ -1669,11 +1662,11 @@ void DesignComputerPopup_668FD(int a1, int a2)
   _BYTE v25[8]; // [esp+150h] [ebp+D6h] BYREF
   _BYTE v26[8]; // [esp+158h] [ebp+DEh] BYREF
   _BYTE v27[8]; // [esp+160h] [ebp+E6h] BYREF
-  int v28; // [esp+168h] [ebp+EEh]
-  int v29; // [esp+16Ch] [ebp+F2h]
-  int v30; // [esp+170h] [ebp+F6h]
-  int v31; // [esp+174h] [ebp+FAh]
-  int v32; // [esp+178h] [ebp+FEh]
+  int16_t v28; // [esp+168h] [ebp+EEh]
+  int16_t v29; // [esp+16Ch] [ebp+F2h]
+  int16_t v30; // [esp+170h] [ebp+F6h]
+  int16_t v31; // [esp+174h] [ebp+FAh]
+  int16_t v32; // [esp+178h] [ebp+FEh]
 
   v18 = a1;
   v19 = a1;
@@ -1836,7 +1829,7 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   int v40; // [esp+B0h] [ebp+5Ah]
   int v41; // [esp+B4h] [ebp+5Eh]
   int v42; // [esp+B8h] [ebp+62h]
-  int v43; // [esp+BCh] [ebp+66h]
+  int16_t v43; // [esp+BCh] [ebp+66h]
   int v44; // [esp+C0h] [ebp+6Ah]
   int v45; // [esp+C4h] [ebp+6Eh]
   int v46; // [esp+C8h] [ebp+72h]
@@ -2065,7 +2058,7 @@ void DesignShieldPopup_67312(int a1, int a2)
 {
   char *v0; // eax
   int16_t v1; // si
-  int v2; // ecx
+  int16_t v2; // ecx
   int v3; // eax
   char v4; // dl
   _BYTE *v5; // edx
@@ -2079,21 +2072,21 @@ void DesignShieldPopup_67312(int a1, int a2)
   int16_t v13; // ax
   int16_t v14; // ax
   int v15; // [esp+0h] [ebp-5Eh]
-  int v16; // [esp+0h] [ebp-5Eh]
-  int v17; // [esp+0h] [ebp-5Eh]
+  int16_t v16; // [esp+0h] [ebp-5Eh]
+  int16_t v17; // [esp+0h] [ebp-5Eh]
   int v18; // [esp+4h] [ebp-5Ah]
-  int v19; // [esp+4h] [ebp-5Ah]
+  int16_t v19; // [esp+4h] [ebp-5Ah]
   char v20[80]; // [esp+8h] [ebp-56h] BYREF
   char v21[80]; // [esp+58h] [ebp-6h] BYREF
   _BYTE v22[8]; // [esp+A8h] [ebp+4Ah] BYREF
   _BYTE v23[8]; // [esp+B0h] [ebp+52h] BYREF
   _BYTE v24[8]; // [esp+B8h] [ebp+5Ah] BYREF
   _BYTE v25[8]; // [esp+C0h] [ebp+62h] BYREF
-  int v27; // [esp+CCh] [ebp+6Eh]
-  int v28; // [esp+D0h] [ebp+72h]
-  int v29; // [esp+D4h] [ebp+76h]
-  int v30; // [esp+D8h] [ebp+7Ah]
-  int v31; // [esp+DCh] [ebp+7Eh]
+  int16_t v27; // [esp+CCh] [ebp+6Eh]
+  int16_t v28; // [esp+D0h] [ebp+72h]
+  int16_t v29; // [esp+D4h] [ebp+76h]
+  int16_t v30; // [esp+D8h] [ebp+7Ah]
+  int16_t v31; // [esp+DCh] [ebp+7Eh]
 
   v18 = a1;
   v19 = a1;
@@ -2195,7 +2188,7 @@ LABEL_17:
 
 
 //----- (0006767F) --------------------------------------------------------
-void DesignSpecialPopup_6767F(int a1, int a2)
+void DesignSpecialPopup_6767F(int a1, int16_t a2)
 {
   char *v0; // eax
   char *v1; // eax
@@ -2216,8 +2209,8 @@ void DesignSpecialPopup_6767F(int a1, int a2)
   char *v16; // eax
   int16_t v17; // cx
   int v18; // eax
-  int v19; // [esp+0h] [ebp-11Ah]
-  int v20; // [esp+0h] [ebp-11Ah]
+  int16_t v19; // [esp+0h] [ebp-11Ah]
+  int16_t v20; // [esp+0h] [ebp-11Ah]
   int v21; // [esp+4h] [ebp-116h]
   char v22[200]; // [esp+8h] [ebp-112h] BYREF
   char v23[80]; // [esp+D0h] [ebp-4Ah] BYREF
@@ -2227,19 +2220,19 @@ void DesignSpecialPopup_6767F(int a1, int a2)
   _BYTE v27[8]; // [esp+150h] [ebp+36h] BYREF
   _BYTE v28[8]; // [esp+158h] [ebp+3Eh] BYREF
   _BYTE v29[8]; // [esp+160h] [ebp+46h] BYREF
-  int v30; // [esp+168h] [ebp+4Eh] BYREF
+  int16_t v30; // [esp+168h] [ebp+4Eh] BYREF
   int16_t v31; // [esp+16Ch] [ebp+52h] BYREF
   int16_t v32; // [esp+170h] [ebp+56h] BYREF
   int v33; // [esp+174h] [ebp+5Ah]
-  int v34; // [esp+178h] [ebp+5Eh]
-  int v35; // [esp+17Ch] [ebp+62h]
-  int v36; // [esp+180h] [ebp+66h]
-  int i; // [esp+184h] [ebp+6Ah]
+  int16_t v34; // [esp+178h] [ebp+5Eh]
+  int16_t v35; // [esp+17Ch] [ebp+62h]
+  int16_t v36; // [esp+180h] [ebp+66h]
+  int16_t i; // [esp+184h] [ebp+6Ah]
   int v38; // [esp+188h] [ebp+6Eh]
-  int v39; // [esp+18Ch] [ebp+72h]
+  int16_t v39; // [esp+18Ch] [ebp+72h]
   int v40; // [esp+190h] [ebp+76h]
   int v41; // [esp+194h] [ebp+7Ah]
-  int v42; // [esp+198h] [ebp+7Eh]
+  uint16_t v42; // [esp+198h] [ebp+7Eh]
 
   v21 = a1;
   v19 = a2;
@@ -2366,13 +2359,13 @@ void DesignSpecialPopup_6767F(int a1, int a2)
 
 
 //----- (00067BC7) --------------------------------------------------------
-void sub_67BC7(int a1)
+void sub_67BC7(int16_t a1)
 {
   _DWORD *v1; // ebx
   char *v2; // edi
   char *v3; // ebx
   char *v4; // edi
-  int v5; // [esp+0h] [ebp-FB8h] BYREF
+  int16_t v5; // [esp+0h] [ebp-FB8h] BYREF
   char v6[2664]; // [esp+4h] [ebp-FB4h] BYREF
   char v7[1332]; // [esp+A6Ch] [ebp-54Ch] BYREF
   char v8[20]; // [esp+FA0h] [ebp-18h] BYREF
@@ -2403,23 +2396,22 @@ void sub_67BC7(int a1)
 
 
 //----- (00067CCF) --------------------------------------------------------
-void sub_67CCF( int a1)
+void sub_67CCF( int16_t a1)
 {
   char v2; // dl
   int v3; // esi
   int16_t v4; // ax
   int16_t v5; // di
   int16_t v6; // bx
-  int v7; // eax
+  int16_t v7; // eax
   int16_t v8; // cx
   uint16_t v9; // ax
   uint16_t v10; // ax
   int16_t v11; // bx
   char v12[200]; // [esp+0h] [ebp-4Ah] BYREF
   char v13[200]; // [esp+C8h] [ebp+7Eh] BYREF
-  int v14; // [esp+190h] [ebp+146h]
+  int16_t v14; // [esp+190h] [ebp+146h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = byte_19B985[a1] + 7;
   v12[0] = 0;
   v3 = 15 * a1;
@@ -2495,7 +2487,7 @@ void *sub_67E50()
 //----- (00067E9C) --------------------------------------------------------
 int sub_67E9C( int a1, int a2, _WORD *a3, _WORD *a4)
 {
-  int v4; // edx
+  int16_t v4; // edx
   int16_t v5; // si
   int16_t v6; // di
   int v7; // eax
@@ -2574,8 +2566,8 @@ int16_t sub_67F9F()
 {
   _WORD *v0; // ebx
   int v1; // ecx
-  int v2; // esi
-  int v3; // ecx
+  uint16_t v2; // esi
+  uint16_t v3; // ecx
   int16_t result; // ax
 
   v0 = (_WORD *)dword_1975C4;
@@ -2593,7 +2585,7 @@ int16_t sub_67F9F()
 
 
 //----- (00067FFC) --------------------------------------------------------
-void sub_67FFC( int a1)
+void sub_67FFC( int16_t a1)
 {
   int v2; // eax
   int16_t v3; // ax
@@ -2605,7 +2597,6 @@ void sub_67FFC( int a1)
   int16_t v9; // [esp+8h] [ebp-8h]
   int v10; // [esp+Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v8[0] = 327682;
   v8[1] = 983050;
   v9 = 20;
@@ -2665,10 +2656,10 @@ void sub_67FFC( int a1)
 int sub_68177()
 {
   int16_t *v0; // ebx
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // edx
   _WORD *v3; // ebx
-  int v4; // eax
+  int16_t v4; // eax
   int result; // eax
 
   v0 = (int16_t *)dword_1975C4;
@@ -2709,11 +2700,10 @@ int sub_68177()
 
 
 //----- (0006825F) --------------------------------------------------------
-char sub_6825F( int a1)
+char sub_6825F( int16_t a1)
 {
   char v1; // dl
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( byte_19B985[a1] == 1 || byte_19B985[a1] == -7 || byte_19B985[a1] == -4 || byte_19B985[a1] == -5 )
     return 1;
@@ -2746,7 +2736,7 @@ void sub_6828D()
 
 
 //----- (0006831F) --------------------------------------------------------
-int16_t sub_6831F( int a1, int a2, int a3)
+int16_t sub_6831F( int16_t a1, int16_t a2, int16_t a3)
 {
   int v3; // ecx
   char v4; // bl
@@ -2759,7 +2749,6 @@ int16_t sub_6831F( int a1, int a2, int a3)
   int16_t v11; // ax
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 > 0 )
   {
     v3 = a1;
@@ -2792,7 +2781,7 @@ int16_t sub_6831F( int a1, int a2, int a3)
 //----- (00068413) --------------------------------------------------------
 void sub_68413()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int v1; // eax
   int16_t v2; // bx
   type_rec_1975C4 *v3; // eax
@@ -2873,7 +2862,7 @@ void sub_68413()
 
 
 //----- (00068613) --------------------------------------------------------
-int sub_68613(int a1, _WORD *a2)
+int sub_68613(int16_t a1, _WORD *a2)
 {
   int16_t i; // bx
   int16_t j; // cx
@@ -2881,7 +2870,6 @@ int sub_68613(int a1, _WORD *a2)
   int16_t v5; // [esp+0h] [ebp-10h]
   int16_t v6; // [esp+Ch] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_10 (word ptr): read as a word */
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
   v6 = 0;
   *a2 = 0;
@@ -2906,14 +2894,13 @@ int sub_68613(int a1, _WORD *a2)
 
 
 //----- (000686CB) --------------------------------------------------------
-int sub_686CB(int a1, int a2)
+int sub_686CB(int a1, int16_t a2)
 {
   int16_t v2; // si
   int16_t v3; // bx
   int16_t v4; // ax
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = *(_WORD *)(dword_19275C + 2);
   v3 = *(_WORD *)(dword_19277C + 2);
   if ( a2 <= 10 )
@@ -2948,7 +2935,7 @@ int16_t sub_68755(int16_t *a1)
   void *v13; // eax
   int16_t v14; // si
   char *v15; // eax
-  int v16; // eax
+  uint16_t v16; // eax
   int16_t v17; // ax
   int16_t v18; // ax
   _BOOL1 v19; // al
@@ -2971,7 +2958,7 @@ int16_t sub_68755(int16_t *a1)
   int16_t v37; // [esp+80Ch] [ebp+5Ah] BYREF
   int16_t v38; // [esp+810h] [ebp+5Eh] BYREF
   int v39; // [esp+814h] [ebp+62h]
-  int v40; // [esp+818h] [ebp+66h]
+  uint16_t v40; // [esp+818h] [ebp+66h]
   int v41; // [esp+81Ch] [ebp+6Ah]
   char *v42; // [esp+820h] [ebp+6Eh]
   int16_t v43; // [esp+824h] [ebp+72h] BYREF
@@ -3186,7 +3173,7 @@ LABEL_37:
 
 
 //----- (00068D3D) --------------------------------------------------------
-int sub_68D3D( int a1, _WORD *a2, int16_t *a3, int a4)
+int sub_68D3D( int16_t a1, _WORD *a2, int16_t *a3, int a4)
 {
   int16_t v6; // dx
   int v8; // eax
@@ -3197,7 +3184,6 @@ int sub_68D3D( int a1, _WORD *a2, int16_t *a3, int a4)
   int16_t v13; // ax
   int v14; // [esp+0h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v6 = word_18B0E0[a1];
   v8 = shipDesignState_1927A8->size;
   LOWORD(a4) = specialDevices_17EEE0[v6].cost[v8];
@@ -3223,12 +3209,11 @@ int sub_68D3D( int a1, _WORD *a2, int16_t *a3, int a4)
 
 
 //----- (00068DE3) --------------------------------------------------------
-int sub_68DE3( int a1)
+int sub_68DE3( int16_t a1)
 {
   int16_t i; // ax
   int v4; // ecx - the index found
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v4 = -1;
   if ( dword_1975C4->unknown8 > 1 && (int16_t)a1 > -1 )
   {
@@ -3241,7 +3226,7 @@ int sub_68DE3( int a1)
 
 
 //----- (00068E78) --------------------------------------------------------
-int16_t sub_68E78(int a1, int a2, int a3)
+int16_t sub_68E78(int a1, int16_t a2, int16_t a3)
 {
   int16_t result; // ax
   int v4 = 0; // eax
@@ -3261,13 +3246,11 @@ int16_t sub_68E78(int a1, int a2, int a3)
   _DWORD v18[2]; // [esp+58h] [ebp-18h]
   int16_t v19; // [esp+60h] [ebp-10h]
   int v20; // [esp+64h] [ebp-Ch]
-  int v21; // [esp+68h] [ebp-8h]
+  int16_t v21; // [esp+68h] [ebp-8h]
   _BOOL1 v22; // [esp+6Ch] [ebp-4h]
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v16 = a1;   /* wave 181: v16 saved by the prologue (push eax) */
   v15 = a3;   /* wave 181: v15 saved by the prologue (push ebx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v18[0] = 327682;
   v18[1] = 983050;
   v19 = *(_WORD *)((char *)&dword_649F4[1] + 3);
@@ -3564,19 +3547,17 @@ LABEL_17:
 
 
 //----- (00069529) --------------------------------------------------------
-int16_t sub_69529( int a1)
+int16_t sub_69529( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   return dword_192694[a1].unknown0;
 }
 
 
 //----- (0006953B) --------------------------------------------------------
-int sub_6953B( int a1)
+int sub_6953B( int16_t a1)
 {
   char v1; // dl
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( a1 > -1 )
     v1 = IsBeamWeapon_6EDAE(dword_192694[a1].unknown0);
@@ -3627,10 +3608,10 @@ void ChooseWeaponArc_69583()
   int v37; // [esp+890h] [ebp+52h]
   int v38; // [esp+894h] [ebp+56h] BYREF
   int v39; // [esp+898h] [ebp+5Ah]
-  int v40; // [esp+89Ch] [ebp+5Eh]
+  uint16_t v40; // [esp+89Ch] [ebp+5Eh]
   char *v41; // [esp+8A0h] [ebp+62h]
   int16_t v42; // [esp+8A4h] [ebp+66h] BYREF
-  int v43; // [esp+8A8h] [ebp+6Ah]
+  uint16_t v43; // [esp+8A8h] [ebp+6Ah]
   int v44; // [esp+8ACh] [ebp+6Eh]
   int v45; // [esp+8B0h] [ebp+72h] BYREF
   int v46; // [esp+8B4h] [ebp+76h] BYREF
@@ -4003,10 +3984,8 @@ LABEL_81:
 
 
 //----- (00069E2F) --------------------------------------------------------
-int DrawFrameRect_69E2F( int a1, int a2, int a3, int a4, int a5, int a6)
+int DrawFrameRect_69E2F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   return DrawFrame_1297C3(a1, a2, a3 - a1 + 1, a4 - a2 + 1, a5, a6);
 }
 
@@ -4027,15 +4006,15 @@ unsigned int sub_69E62()
   int v3; // ecx
   int16_t v4; // ax
   int16_t v5; // si
-  int v6; // eax
+  uint16_t v6; // eax
   int16_t v7; // di
   int16_t v8; // di
   int v9; // eax
-  int v10; // eax
+  int16_t v10; // eax
   int16_t v11; // bx
   int16_t v12; // dx
   int16_t v13; // ax
-  int v14; // eax
+  uint16_t v14; // eax
   int16_t v15; // di
   int16_t v16; // cx
   int16_t v17; // dx
@@ -4048,14 +4027,14 @@ unsigned int sub_69E62()
   int16_t v25; // [esp+10h] [ebp-30h] BYREF
   int16_t v26; // [esp+14h] [ebp-2Ch] BYREF
   int v27; // [esp+18h] [ebp-28h]
-  int v28; // [esp+1Ch] [ebp-24h]
-  int v29; // [esp+20h] [ebp-20h]
+  uint16_t v28; // [esp+1Ch] [ebp-24h]
+  int16_t v29; // [esp+20h] [ebp-20h]
   int v30; // [esp+24h] [ebp-1Ch]
-  int v31; // [esp+28h] [ebp-18h]
-  int v32; // [esp+2Ch] [ebp-14h]
+  uint16_t v31; // [esp+28h] [ebp-18h]
+  int16_t v32; // [esp+2Ch] [ebp-14h]
   int v33; // [esp+30h] [ebp-10h]
-  int v34; // [esp+34h] [ebp-Ch]
-  int v35; // [esp+38h] [ebp-8h]
+  int16_t v34; // [esp+34h] [ebp-Ch]
+  int16_t v35; // [esp+38h] [ebp-8h]
   int16_t v36; // [esp+3Ch] [ebp-4h] BYREF
 
   for ( i = 0; i < 6; ++i )
@@ -4220,7 +4199,7 @@ char sub_6A3E5()
 
 
 //----- (0006A406) --------------------------------------------------------
-int16_t GetWeaponModDamageBonus_6A406( int result, _WORD *a2, _WORD *a3)
+int16_t GetWeaponModDamageBonus_6A406( int16_t result, _WORD *a2, _WORD *a3)
 {
   int v3; // eax
   int v4; // eax
@@ -4328,7 +4307,7 @@ int16_t GetWeaponModDamageBonus_6A406( int result, _WORD *a2, _WORD *a3)
 
 
 //----- (0006A636) --------------------------------------------------------
-int16_t GetWeaponMountMultiplier_6A636( int result, _WORD *a2, _WORD *a3)
+int16_t GetWeaponMountMultiplier_6A636( int16_t result, _WORD *a2, _WORD *a3)
 {
   int v3; // eax
   int v4; // eax
@@ -4388,7 +4367,7 @@ void GetScreenDesign_6A6A1(type_ship_design *design)
 
 
 //----- (0006A7C8) --------------------------------------------------------
-int sub_6A7C8( int a1, int a2)
+int sub_6A7C8( int16_t a1, int a2)
 {
   int16_t v4; // dx
   type_ship_design_state *v5; // eax
@@ -4396,24 +4375,23 @@ int sub_6A7C8( int a1, int a2)
   int v7; // eax
   int16_t v8; // ax
   int16_t v9; // ax
-  int v10; // ebx
+  int16_t v10; // ebx
   type_ship_design_state *v11; // ecx
   int v12; // eax
   char v13; // al
   type_ship_design_state *v14; // edx
   int v15; // eax
   int v16; // eax
-  int v17; // ebx
+  int16_t v17; // ebx
   type_ship_design_state *v18; // ecx
   int v19; // eax
-  int v20; // ebx
+  uint16_t v20; // ebx
   int16_t v21; // si
   int16_t i; // cx
   int v23; // eax
   int v31; // [esp+8h] [ebp-10h]
   int16_t v32; // [esp+14h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_14 (word ptr): read as a word */
   memset(((int)(intptr_t)shipDesignState_1927A8), 0, 293);
   strcpy((char *)shipDesignState_1927A8, (char *)sub_77AE6(a1, a2));
   v4 = GetBestDrive_56726(a1);
@@ -4704,7 +4682,7 @@ int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
 
 
 //----- (0006AE96) --------------------------------------------------------
-char sub_6AE96( int a1)
+char sub_6AE96( int16_t a1)
 {
   int v2; // eax
   int16_t v3; // si
@@ -4714,7 +4692,6 @@ char sub_6AE96( int a1)
   int16_t v7; // bx
   int16_t v8; // dx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 3753 * currentPlayer_19999C;
   v3 = players_197F98[currentPlayer_19999C].picture;
   if ( a1 == word_199866 )
@@ -4772,7 +4749,7 @@ int16_t sub_6AF9B( int a1, _WORD *a2, int16_t *a3)
   int v9; // edx
   int v10; // eax
   char v14[1332]; // [esp+4h] [ebp-538h] BYREF
-  int v15; // [esp+538h] [ebp-4h]
+  uint16_t v15; // [esp+538h] [ebp-4h]
 
   for ( i = 0; i < 8; ++i )
   {
@@ -4836,7 +4813,7 @@ void sub_6B0EF( int a1, int a2, _WORD *a3)
   int16_t v11; // ax
   char v14[1332]; // [esp+4h] [ebp-53Ch] BYREF
   int v15; // [esp+538h] [ebp-8h]
-  int v16; // [esp+53Ch] [ebp-4h]
+  uint16_t v16; // [esp+53Ch] [ebp-4h]
 
   for ( i = 0; i < 8; ++i )
   {
@@ -4893,11 +4870,11 @@ int sub_6B247()
   int16_t v0; // dx
   type_ship_design_state *v1; // eax
   int16_t v2; // ax
-  int v3; // ebx
+  int16_t v3; // ebx
   int16_t v4; // ax
   type_ship_design_state *v5; // esi
   int v6; // eax
-  int v7; // edx
+  int16_t v7; // edx
   type_ship_design_state *v8; // esi
   int v9; // eax
 
@@ -4939,14 +4916,12 @@ int sub_6B247()
 
 
 //----- (0006B342) --------------------------------------------------------
-void sub_6B342( int a1, int a2)
+void sub_6B342( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   char v3[20]; // [esp+0h] [ebp-18h] BYREF
   int v4; // [esp+14h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 99 * a2;
   v4 = 3753 * a1;
   strcpy(v3, (char *)(v4 + (uint8_t*)players_197F98 + 806 + v2));
@@ -5020,11 +4995,10 @@ void sub_6B428( int a1)
 
 
 //----- (0006B4D7) --------------------------------------------------------
-int16_t sub_6B4D7( int a1)
+int16_t sub_6B4D7( int16_t a1)
 {
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   result = computerTypes_17FDEC[a1].space[shipDesignState_1927A8->size];
   if ( !result )
     return a1 > 0;
@@ -5033,12 +5007,11 @@ int16_t sub_6B4D7( int a1)
 
 
 //----- (0006B519) --------------------------------------------------------
-int sub_6B519( int a1, int a2)
+int sub_6B519( int a1, int16_t a2)
 {
   int16_t v3; // ax
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   switch ( a2 )
   {
     case 0:
@@ -5068,25 +5041,25 @@ int sub_6B519( int a1, int a2)
 
 
 //----- (0006B577) --------------------------------------------------------
-int sub_6B577(int a1, type_ship_design *a2)
+int sub_6B577(int16_t a1, type_ship_design *a2)
 {
   type_ship_design_state *v3; // eax
   int16_t v4; // dx
   int16_t v5; // dx
   int v6; // edx
   type_ship_design_state *v7; // eax
-  int v8; // esi
+  int16_t v8; // esi
   int16_t v9; // ax
   int v10; // edx
   int v11; // edx
   char v12; // al
-  int v13; // edx
+  int16_t v13; // edx
   type_ship_design_state *v14; // eax
   int v15; // ebx
   int v16; // ecx
-  int v17; // esi
+  int16_t v17; // esi
   _BOOL2 v18; // di
-  int i; // ebx
+  int16_t i; // ebx
   type_ship_design_state *v20; // ecx
   uint8_t v21; // bl
   int16_t v23; // [esp+0h] [ebp+7Ah]
@@ -5285,8 +5258,8 @@ int16_t GetDesignCost_6B949()
 //----- (0006B9B2) --------------------------------------------------------
 void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
 {
-  int v3 = 0; // eax
-  int v4 = 0; // eax
+  int16_t v3 = 0; // eax
+  int16_t v4 = 0; // eax
   int v5; // eax
   int16_t v6; // ax
   int v7; // ebx
@@ -5317,8 +5290,8 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   int v32; // [esp+64h] [ebp+66h]
   int v33; // [esp+68h] [ebp+6Ah]
   int v34; // [esp+6Ch] [ebp+6Eh]
-  int v35; // [esp+70h] [ebp+72h]
-  int v36; // [esp+74h] [ebp+76h]
+  int16_t v35; // [esp+70h] [ebp+72h]
+  uint16_t v36; // [esp+74h] [ebp+76h]
   int v37; // [esp+78h] [ebp+7Ah] BYREF
   int v38; // [esp+7Ch] [ebp+7Eh] BYREF
 
@@ -5586,7 +5559,7 @@ LABEL_55:
 
 
 //----- (0006C087) --------------------------------------------------------
-void sub_6C087( int a1)
+void sub_6C087( int16_t a1)
 {
   int16_t v2; // dx
   int16_t v3; // cx
@@ -5607,7 +5580,6 @@ void sub_6C087( int a1)
   int16_t v18; // ax
   int v19; // [esp+4h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = shipDesignState_1927A8->shield;
   v3 = shieldTypes_17F6A1[v2].cost[shipDesignState_1927A8->size];
   if ( v2 > 0 && !v3 )
@@ -5671,7 +5643,7 @@ void sub_6C087( int a1)
 
 
 //----- (0006C287) --------------------------------------------------------
-void sub_6C287( int a1)
+void sub_6C287( int16_t a1)
 {
   char v2; // bl
   int16_t v3; // ax
@@ -5690,7 +5662,6 @@ void sub_6C287( int a1)
   int16_t v16; // ax
   char v17; // [esp+0h] [ebp-10h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = sub_6F11C(driveTypes_17FE70[shipDesignState_1927A8->drive].tech);
   v3 = TechLevel_6E70A(a1, driveTypes_17FE70[shipDesignState_1927A8->drive].tech);   /* wave 182: result was dropped */
   v4 = sub_6E60E(driveTypes_17FE70[shipDesignState_1927A8->drive].space[shipDesignState_1927A8->size], v3, v2);
@@ -5860,7 +5831,7 @@ void sub_6C704()
 
 
 //----- (0006C897) --------------------------------------------------------
-char GetShipName_6C897(int a1, int a2, int a3, char *a4)
+char GetShipName_6C897(int a1, int a2, int16_t a3, char *a4)
 {
   int v4; // edx
   char *v5; // esi
@@ -5876,11 +5847,10 @@ char GetShipName_6C897(int a1, int a2, int a3, char *a4)
 
 
 //----- (0006C8F9) --------------------------------------------------------
-int16_t sub_6C8F9( int a1, _WORD *a2, _WORD *a3, int16_t *a4, int16_t *a5)
+int16_t sub_6C8F9( int16_t a1, _WORD *a2, _WORD *a3, int16_t *a4, int16_t *a5)
 {
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   result = (int16_t)a5;
   switch ( a1 )
   {
@@ -5932,14 +5902,14 @@ int16_t sub_6C8F9( int a1, _WORD *a2, _WORD *a3, int16_t *a4, int16_t *a5)
 void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
 {
   int16_t v4; // cx
-  int v5; // esi
+  int16_t v5; // esi
   _DWORD *v6; // eax
   int v7; // ebx
   int v8; // edi
   _DWORD *v9; // eax
   int v10; // edx
   int v11; // eax
-  int v12; // esi
+  int16_t v12; // esi
   _DWORD *v13; // eax
   int v14; // edx
   int v15; // eax
@@ -5970,18 +5940,18 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   int v40; // ebx
   int v41; // edx
   _DWORD *v42; // eax
-  int v43; // esi
+  int16_t v43; // esi
   _DWORD *v44; // eax
   int16_t v45; // cx
   _DWORD *v46; // eax
   int v47; // edx
   int v48; // eax
-  int v49; // esi
+  int16_t v49; // esi
   int v50; // ebx
   _DWORD *v51; // eax
   int v52; // edx
   int v53; // eax
-  int v54; // esi
+  int16_t v54; // esi
   _DWORD *v55; // eax
   int v56; // edx
   int v57; // eax
@@ -6212,15 +6182,14 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
 
 
 //----- (0006D048) --------------------------------------------------------
-int16_t CountKnownTechPrereqs_6D048( int a1, int a2)
+int16_t CountKnownTechPrereqs_6D048( int a1, int16_t a2)
 {
   int v3; // edx
   int16_t v4; // bx
-  int v5; // eax
+  int16_t v5; // eax
   int16_t v6; // dx
   int v7; // ebx
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = techs_17E079[a2].field;
   v4 = 0;
   v5 = 0;
@@ -6254,12 +6223,11 @@ LABEL_2:
 
 
 //----- (0006D0DE) --------------------------------------------------------
-int sub_6D0DE(int a1, int a2)
+int sub_6D0DE(int a1, int16_t a2)
 {
   int16_t v3; // ax
   int16_t v4; // ax
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = sub_6D10F(a2);
   if ( v3 == 2 )
   {
@@ -6328,7 +6296,7 @@ char sub_6D191()
 
 
 //----- (0006D1B4) --------------------------------------------------------
-int sub_6D1B4( int a1, int a2, unsigned int a3, int a4)
+int sub_6D1B4( int a1, int16_t a2, unsigned int a3, int16_t a4)
 {
   int v6; // ecx
   int16_t v7; // ax
@@ -6408,7 +6376,7 @@ static void SetDesignFont(int style, const char *colors)
   SetFontCharSpacing_120E8C(1);
 }
 
-static void PrintDesignValue(int x, int y, int message, int value)
+static void PrintDesignValue(int16_t x, int16_t y, int message, int value)
 {
   char text[80];
 
@@ -6416,7 +6384,7 @@ static void PrintDesignValue(int x, int y, int message, int value)
   Print_1212B3(x, y, text);
 }
 
-static void PrintPerWeapon(int x, int y, int total, int count)
+static void PrintPerWeapon(int16_t x, int16_t y, int total, int count)
 {
   int value = count ? total / count : 0;
   char text[16];
@@ -6426,7 +6394,7 @@ static void PrintPerWeapon(int x, int y, int total, int count)
 }
 
 /* the line below the weapons or the special devices: another one can be added, or why not */
-static void PrintAddLine(int special, int y, int count, const char *colors)
+static void PrintAddLine(int special, int16_t y, int count, const char *colors)
 {
   int message;
 
@@ -6575,7 +6543,7 @@ static void DrawDesignWeapons(const type_ship_design_state *state, const char *t
 
 static void DrawDesignSpecials(const type_ship_design_state *state, const char *titleColors, const char *colors)
 {
-  int y = 320;
+  int16_t y = 320;
   int addLine = 0;
   int row;
 
@@ -6650,7 +6618,7 @@ void DrawDesignInfo_6D29C(void)
 
 
 //----- (0006E091) --------------------------------------------------------
-int16_t sub_6E091( int a1)
+int16_t sub_6E091( int16_t a1)
 {
   int16_t v1; // bx
   int16_t v2; // dx
@@ -6663,7 +6631,6 @@ int16_t sub_6E091( int a1)
   _BYTE v9[100]; // [esp+C8h] [ebp+1Ah] BYREF
   _BYTE v10[80]; // [esp+12Ch] [ebp+7Eh] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -1;
   v2 = (uint8_t)byte_19B9AC[a1];
   v3 = 0;
@@ -6715,12 +6682,11 @@ int16_t sub_6E091( int a1)
 
 
 //----- (0006E1A0) --------------------------------------------------------
-int sub_6E1A0_131( int a1, int *a2)
+int sub_6E1A0_131( int16_t a1, int *a2)
 {
   int result; // eax
   int v3; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = (uint8_t *)&players_197F98[a1];
   if ( players_197F98[a1].traits[0] )
   {
@@ -6739,12 +6705,11 @@ int sub_6E1A0_131( int a1, int *a2)
 
 
 //----- (0006E1DC) --------------------------------------------------------
-int sub_6E1DC( int a1)
+int sub_6E1DC( int16_t a1)
 {
-  int v2; // ecx
+  int16_t v2; // ecx
   int16_t v3; // bx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1 == 2 || a1 == 5;
   v3 = 0;
   while ( 1 )
@@ -6758,7 +6723,7 @@ int sub_6E1DC( int a1)
 
 
 //----- (0006E240) --------------------------------------------------------
-int16_t SetBlinkingFont_6E240( int a1, int a2)
+int16_t SetBlinkingFont_6E240( int16_t a1, int16_t a2)
 {
   int16_t i; // ax
   int v5; // edx
@@ -6768,8 +6733,6 @@ int16_t SetBlinkingFont_6E240( int a1, int a2)
   _BYTE v9[8]; // [esp+0h] [ebp-Ch] BYREF
   uint8_t v10; // [esp+8h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   GetFontCurrentColors_8F625((int)v9);
   v10 = v9[0];
   for ( i = 1; i < 8; ++i )
@@ -6801,11 +6764,10 @@ int16_t SetBlinkingFont_6E240( int a1, int a2)
 
 
 //----- (0006E2E8) --------------------------------------------------------
-int16_t sub_6E2E8( int a1)
+int16_t sub_6E2E8( int16_t a1)
 {
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   result = shieldTypes_17F6A1[a1].cost[shipDesignState_1927A8->size];
   if ( a1 > 0 && !result )
     return 1;
@@ -6814,12 +6776,11 @@ int16_t sub_6E2E8( int a1)
 
 
 //----- (0006E316) --------------------------------------------------------
-int sub_6E316( int a1)
+int sub_6E316( int16_t a1)
 {
   int16_t v1; // bx
   int16_t v2; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = shieldTypes_17F6A1[a1].cost[shipDesignState_1927A8->size];
   if ( a1 > 0 && !v1 )
     v1 = 1;
@@ -6829,12 +6790,10 @@ int sub_6E316( int a1)
 
 
 //----- (0006E369) --------------------------------------------------------
-int16_t sub_6E369( int a1, int a2)
+int16_t sub_6E369( int16_t a1, int16_t a2)
 {
   int16_t result; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = shieldTypes_17F6A1[a1].space[a2];
   if ( a1 > 0 && !result )
     return 1;
@@ -6843,14 +6802,11 @@ int16_t sub_6E369( int a1, int a2)
 
 
 //----- (0006E38E) --------------------------------------------------------
-int sub_6E38E( int a1, int a2, int a3)
+int sub_6E38E( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // bx
   int16_t v5; // ax
 
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v4 = shieldTypes_17F6A1[a1].space[a2];
   if ( a1 > 0 && !v4 )
     v4 = 1;
@@ -6863,8 +6819,8 @@ int sub_6E38E( int a1, int a2, int a3)
 int CalcDesignShieldPoints_6E3D3(void)
 {
   const type_ship_design_state *state = shipDesignState_1927A8;
-  int strength = shieldTypes_17F6A1[state->shield].strength;
-  int points;
+  int16_t strength = shieldTypes_17F6A1[state->shield].strength;
+  int16_t points;
 
   if ( g_orion150 )   /* 1.50 06E3E7: sub_1E847B - word table 23CF08 by size */
     points = strength * *(uint16_t *)Hook150_Eseg(0x23CF08 + 2 * state->size);
@@ -6919,12 +6875,11 @@ int CanAddWeapon_6E571(void)
 
 
 //----- (0006E60E) --------------------------------------------------------
-int sub_6E60E( int a1, int a2, int a3)
+int sub_6E60E( int a1, int16_t a2, int a3)
 {
   int v4; // eax
   int result; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( a3 )
   {
     if ( a3 == 1 )
@@ -7019,9 +6974,8 @@ int sub_6E69E( int a1, unsigned int a2)
 
 
 //----- (0006E70A) --------------------------------------------------------
-int16_t TechLevel_6E70A( int a1, int a2)
+int16_t TechLevel_6E70A( int a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   if ( a1 > -1 && a1 < numPlayers_199998 )
   {
     if ( (uint16_t)a2 >= 0xD4u )
@@ -7129,10 +7083,10 @@ int sub_6E862()
 
 
 //----- (0006E8DA) --------------------------------------------------------
-int sub_6E8DA( int a1)
+int sub_6E8DA( int16_t a1)
 {
-  int v2; // eax
-  int v3; // eax
+  int16_t v2; // eax
+  int16_t v3; // eax
   int v4; // eax
   int v5; // eax
   int v6; // edx
@@ -7212,13 +7166,13 @@ int sub_6E8DA( int a1)
 
 
 //----- (0006EA48) --------------------------------------------------------
-void sub_6EA48( int a1, int a2)
+void sub_6EA48( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   int v3; // ecx
   type_ship_design_state *v4; // edx
   int v5; // eax
-  int v6; // eax
+  int16_t v6; // eax
   int v7; // edx
   int16_t v8; // bx
   int v9; // eax
@@ -7228,10 +7182,8 @@ void sub_6EA48( int a1, int a2)
   int v13 = 0; // edx
   int v16; // [esp+Ch] [ebp-Ch]
   int v17; // [esp+10h] [ebp-8h]
-  int v18; // [esp+14h] [ebp-4h]
+  int16_t v18; // [esp+14h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_14 (word ptr): read as a word */
-  a2 = (int16_t)a2;   /* edx spilled to var_18 (word ptr): read as a word */
   TrimString_13303E(((int)(intptr_t)shipDesignState_1927A8));
   if ( !(uint8_t)shipDesignState_1927A8->name[0] )
     strcpy((char *)shipDesignState_1927A8, (char *)sub_77AE6(currentPlayer_19999C, a2));
@@ -7298,7 +7250,7 @@ void sub_6EA48( int a1, int a2)
 
 
 //----- (0006EC74) --------------------------------------------------------
-int sub_6EC74( int a1, int a2, int a3, unsigned int a4, int a5)
+int sub_6EC74( int16_t a1, int16_t a2, int16_t a3, unsigned int a4, int16_t a5)
 {
   int v6; // esi
   int v7 = 0; // eax
@@ -7312,12 +7264,10 @@ int sub_6EC74( int a1, int a2, int a3, unsigned int a4, int a5)
   int16_t v16; // [esp+4h] [ebp-10h] BYREF
   int16_t v17; // [esp+8h] [ebp-Ch] BYREF
   int16_t v18; // [esp+Ch] [ebp-8h]
-  int v19; // [esp+10h] [ebp-4h]
+  int16_t v19; // [esp+10h] [ebp-4h]
 
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   v19 = a2;
   v18 = a3;
-  a1 = (int16_t)a1;   /* 6EC83 cwde */
   v6 = weaponTypes_17F803[a1].unknown16;
   if ( GetWeaponType_6EFEB(a1) == 1 )
   {
@@ -7385,15 +7335,14 @@ int sub_6EC74( int a1, int a2, int a3, unsigned int a4, int a5)
 
 
 //----- (0006EDAE) --------------------------------------------------------
-_BOOL2 IsBeamWeapon_6EDAE( int a1)
+_BOOL2 IsBeamWeapon_6EDAE( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return weaponTypes_17F803[a1].type == 1;
 }
 
 
 //----- (0006EDC6) --------------------------------------------------------
-int sub_6EDC6( int a1)
+int sub_6EDC6( int16_t a1)
 {
   int v2; // ecx
   char v3; // bl
@@ -7405,7 +7354,6 @@ int sub_6EDC6( int a1)
   char v9; // bl
   int16_t v10; // ax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   if ( GetWeaponType_6EFEB(a1) == 1 )
   {
@@ -7428,28 +7376,26 @@ int sub_6EDC6( int a1)
 
 
 //----- (0006EE8E) --------------------------------------------------------
-int CalcWeaponDamage_6EE8E(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
+int CalcWeaponDamage_6EE8E(int16_t a1, int16_t a2, int a3, int16_t a4, unsigned int a5, int16_t a6)
 {
   int v7; // ecx
   int v8 = 0; // eax
   int v9; // ecx
   int v10; // ecx
-  int v11; // eax
+  uint16_t v11; // eax
   int v12; // ecx
   char v13; // bl
   int16_t v14; // ax
   int v15; // ecx
   int16_t v17; // [esp+0h] [ebp-18h]
   int16_t v18; // [esp+4h] [ebp-14h] BYREF
-  int v19; // [esp+8h] [ebp-10h]
+  int16_t v19; // [esp+8h] [ebp-10h]
   int16_t v20; // [esp+Ch] [ebp-Ch]
   int16_t v21; // [esp+10h] [ebp-8h] BYREF
   int16_t v22; // [esp+14h] [ebp-4h] BYREF
 
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
   v20 = a4;
-  a2 = (int16_t)a2;   /* 6EEA0 movsx eax, si */
   v7 = weaponTypes_17F803[a2].space;
   if ( GetWeaponType_6EFEB(a2) == 1 )
   {
@@ -7523,9 +7469,8 @@ int CalcWeaponDamage_6EE8E(int a1, int a2, int a3, int a4, unsigned int a5, int 
 
 
 //----- (0006EFEB) --------------------------------------------------------
-int16_t GetWeaponType_6EFEB( int a1)
+int16_t GetWeaponType_6EFEB( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return weaponTypes_17F803[a1].type;
 }
 
@@ -7568,14 +7513,13 @@ void GetWeaponModsText_6F07F(int mods, char *text)
 
 
 //----- (0006F11C) --------------------------------------------------------
-char sub_6F11C_131( int a1)
+char sub_6F11C_131( int16_t a1)
 {
   int16_t v2; // cx
   char v3; // dl
   int v4; // ebx
   int16_t v5; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = techs_17E079[a1].unknown12;
   v3 = 1;
   if ( v2 == 3 )
@@ -7808,15 +7752,13 @@ int sub_6F52D()
 
 
 //----- (0006F544) --------------------------------------------------------
-void sub_6F544( int a1, int a2)
+void sub_6F544( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   int16_t v3; // ax
   int v4; // ebx
   int16_t v5; // ax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(&unk_19BE34, &off_1818F8, 0x82u);
   if ( a1 > 0 )
   {
@@ -7840,7 +7782,7 @@ void sub_6F544( int a1, int a2)
 
 
 //----- (0006F5C1) --------------------------------------------------------
-int sub_6F5C1( int a1, int a2, int a3, int a4)
+int sub_6F5C1( int16_t a1, uint16_t a2, int16_t a3, int a4)
 {
   int16_t v5; // ax
   int16_t v6; // di
@@ -7857,7 +7799,6 @@ int sub_6F5C1( int a1, int a2, int a3, int a4)
   int16_t v17; // bx
   int16_t v19; // [esp+38h] [ebp-Ch]
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v5 = *(_WORD *)(dword_19280C + 2);
   if ( a1 < 7 )
     v5 = 102;

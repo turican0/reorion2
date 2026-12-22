@@ -4,9 +4,8 @@
 /* ESTRINGS (0xCDF5C - 0xCED16) */
 
 //----- (000CDF5C) --------------------------------------------------------
-int GetEString_CDF5C( int a1)
+int GetEString_CDF5C( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 162: asm starts with `cwde` - only AX is used */
   return eStrings_1A6578[a1];
 }
 
@@ -15,7 +14,7 @@ int GetEString_CDF5C( int a1)
 int LoadEStrings_CDF65(int a1, int a2, char *a3)
 {
   char *v3; // eax
-  int i; // edx
+  int16_t i; // edx
   int result; // eax
   _DWORD *v6; // edi
   char *v7; // esi
@@ -319,7 +318,7 @@ int InitEStringTables_CE0E5()
 
 
 //----- (000CEC99) --------------------------------------------------------
-int sub_CEC99(int a1, int a2, _WORD *a3)
+int sub_CEC99(int a1, int16_t a2, _WORD *a3)
 {
   int16_t v3; // cx
   char *v4; // eax
@@ -327,7 +326,6 @@ int sub_CEC99(int a1, int a2, _WORD *a3)
   int result; // eax
   _BYTE v8[500]; // [esp+0h] [ebp-1F4h] BYREF
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = 11 * *a3;
   v4 = (char *)GetEString_CDF5C(75);
   sprintf(v8, v4, &unk_179F43, a1, &unk_179F40, a2);

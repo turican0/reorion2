@@ -4,7 +4,7 @@
 /* file animations, picture headers (0x12C607 - 0x12E1E0) */
 
 //----- (0012C607) --------------------------------------------------------
-int OpenFileAnimation_12C607(int a1, int a2, int a3, int a4)
+int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
 {
   int v4; // ecx
   _BYTE v6[68]; // [esp+0h] [ebp-88h] BYREF
@@ -12,7 +12,7 @@ int OpenFileAnimation_12C607(int a1, int a2, int a3, int a4)
   int v8; // [esp+64h] [ebp-24h]
   int v9; // [esp+70h] [ebp-18h]
   int v10; // [esp+74h] [ebp-14h]
-  int v11; // [esp+7Ch] [ebp-Ch]
+  int16_t v11; // [esp+7Ch] [ebp-Ch]
 
   v7 = a1;
   v11 = a2;
@@ -310,7 +310,7 @@ int DrawNextFileAnimationFrame_12CD2D()
 
 
 //----- (0012D1C5) --------------------------------------------------------
-int sub_12D1C5(int a1, int a2, int a3, int a4)
+int sub_12D1C5(int a1, int a2, int16_t a3, int a4)
 {
   int v4; // eax
   int v5; // ecx
@@ -319,8 +319,8 @@ int sub_12D1C5(int a1, int a2, int a3, int a4)
   int v9; // [esp+64h] [ebp-28h]
   int v10; // [esp+68h] [ebp-24h]
   int v11; // [esp+74h] [ebp-18h]
-  int v12; // [esp+7Ch] [ebp-10h]
-  int v13; // [esp+80h] [ebp-Ch]
+  int16_t v12; // [esp+7Ch] [ebp-10h]
+  int16_t v13; // [esp+80h] [ebp-Ch]
 
   v8 = a1;
   v12 = a2;
@@ -559,7 +559,7 @@ int CreateBlankPicture_12D8F5(int a1, int a2, void *a3)
 
 
 //----- (0012D943) --------------------------------------------------------
-int InitPictureHeader_12D943( int a1, int a2, _WORD *a3)
+int InitPictureHeader_12D943( uint16_t a1, int16_t a2, _WORD *a3)
 {
   int result; // eax
 
@@ -651,14 +651,14 @@ _BYTE *sub_12E0B2(int a1, int16_t *a2)
 
 
 //----- (0012E148) --------------------------------------------------------
-char *sub_12E148(int a1, int a2, int a3, int a4, int a5)
+char *sub_12E148(int a1, int a2, int16_t a3, int16_t a4, int a5)
 {
-  int v6; // [esp+10h] [ebp-24h] BYREF
+  int16_t v6; // [esp+10h] [ebp-24h] BYREF
   int16_t v7[6]; // [esp+14h] [ebp-20h] BYREF
-  int v8; // [esp+20h] [ebp-14h] BYREF
+  int16_t v8; // [esp+20h] [ebp-14h] BYREF
   int16_t v9[4]; // [esp+24h] [ebp-10h] BYREF
-  int v10; // [esp+2Ch] [ebp-8h]
-  int v11; // [esp+30h] [ebp-4h]
+  int16_t v10; // [esp+2Ch] [ebp-8h]
+  int16_t v11; // [esp+30h] [ebp-4h]
 
   *(_DWORD *)v9 = a1;
   *(_DWORD *)v7 = a2;

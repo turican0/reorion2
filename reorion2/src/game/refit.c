@@ -171,7 +171,7 @@ int sub_C12AB()
 
 
 //----- (000C132A) --------------------------------------------------------
-void sub_C132A( int a1, int a2)
+void sub_C132A( int16_t a1, int16_t a2)
 {
   int v3; // esi
   int16_t v4; // ax
@@ -180,8 +180,6 @@ void sub_C132A( int a1, int a2)
   type_ship *v7; // eax
   int v8; // eax
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v3 = a1;
   sub_BAAC5(60 * (a2 % 5) + 188, 61 * (a2 / 5) + 77, a1);
   v4 = GetStarPlanet_79C54(word_199830, word_199832);
@@ -215,13 +213,12 @@ void sub_C132A( int a1, int a2)
 
 
 //----- (000C143E) --------------------------------------------------------
-void sub_C143E( int a1)
+void sub_C143E( int16_t a1)
 {
   int v1; // edx
   type_ship *v2; // ecx
   _BYTE v3[10000]; // [esp+0h] [ebp-2710h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 129 * a1;
   v2 = ships_197F9C;
   SetColonyFont_BB04E(1u);
@@ -284,7 +281,7 @@ void DrawChooseRefitShip_C14E8()
 //----- (000C1576) --------------------------------------------------------
 int RefitListClick_C1576(_WORD *a1, _WORD *a2)
 {
-  int i; // edi
+  int16_t i; // edi
   int v4; // ebx
   int v5; // ecx
   int16_t v6; // ax
@@ -300,9 +297,9 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
   int16_t *v17; // [esp-4h] [ebp-208h]
   _BYTE v18[500]; // [esp+0h] [ebp-204h] BYREF
   int v19; // [esp+1F4h] [ebp-10h]
-  int v20; // [esp+1F8h] [ebp-Ch]
+  int16_t v20; // [esp+1F8h] [ebp-Ch]
   _WORD *v21; // [esp+1FCh] [ebp-8h]
-  int v22; // [esp+200h] [ebp-4h]
+  int16_t v22; // [esp+200h] [ebp-4h]
 
   v21 = a2;
   word_1830E2 = -1;
@@ -406,7 +403,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
   char v4[1000]; // [esp+0h] [ebp-7F0h] BYREF
   char v5[1000]; // [esp+3E8h] [ebp-408h] BYREF
   _BYTE v6[24]; // [esp+7D0h] [ebp-20h] BYREF
-  int v7; // [esp+7E8h] [ebp-8h] BYREF
+  int16_t v7; // [esp+7E8h] [ebp-8h] BYREF
   char *v8; // [esp+7ECh] [ebp-4h] BYREF
 
   v7 = 0;
@@ -755,7 +752,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
 
 
 //----- (000C20AF) --------------------------------------------------------
-int ChooseCustomRefitShip_C20AF( int a1, int16_t *a2)
+int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
 {
   int16_t v3; // bx
   int16_t i; // ax
@@ -765,7 +762,7 @@ int ChooseCustomRefitShip_C20AF( int a1, int16_t *a2)
   char v9[1000]; // [esp+0h] [ebp-7F0h] BYREF
   char v10[1000]; // [esp+3E8h] [ebp-408h] BYREF
   _BYTE v11[24]; // [esp+7D0h] [ebp-20h] BYREF
-  int v12; // [esp+7E8h] [ebp-8h] BYREF
+  int16_t v12; // [esp+7E8h] [ebp-8h] BYREF
   char *v13; // [esp+7ECh] [ebp-4h] BYREF
 
   v12 = 0;

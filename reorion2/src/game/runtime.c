@@ -69,7 +69,7 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
 //----- (001633C4) --------------------------------------------------------
 bool sub_1633C4(int a1, int a2, int a3, int a4)
 {
-  int v5 = 0; // [esp+4h] [ebp-8h]
+  int16_t v5 = 0; // [esp+4h] [ebp-8h]
   _BYTE v6[4]; // [esp+8h] [ebp-4h] BYREF
 
   LOWORD(v5) = sub_15EB44();
@@ -431,11 +431,10 @@ void sub_163C7A()
 
 
 //----- (00163D80) --------------------------------------------------------
-void sub_163D80( int a1, double *a2, double a3)
+void sub_163D80( int16_t a1, double *a2, double a3)
 {
   _BOOL1 v3; // zf
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 != -9734 && a1 != -9743 )
   {
     v3 = a1 == -9736;
@@ -455,7 +454,7 @@ void sub_163D80( int a1, double *a2, double a3)
 
 
 //----- (00163E0D) --------------------------------------------------------
-void sub_163E0D( int a1, int a2, double *a3, int a4, double a5)
+void sub_163E0D( int a1, int a2, double *a3, uint16_t a4, double a5)
 {
   double v5; // st7
 
@@ -483,7 +482,7 @@ void sub_163E0D( int a1, int a2, double *a3, int a4, double a5)
 
 
 //----- (00163E5F) --------------------------------------------------------
-double sub_163E5F( int a1, int a2, int a3, double a4)
+double sub_163E5F( int a1, int a2, uint16_t a3, double a4)
 {
   _BOOL1 v4; // c0
   char v5; // c2

@@ -4,13 +4,11 @@
 /* ship lists, fleet heads (0x5D393 - 0x5DEFD) */
 
 //----- (0005D393) --------------------------------------------------------
-bool ShipHasWorkingSpecial_5D393( int a1, int a2)
+bool ShipHasWorkingSpecial_5D393( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // ecx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 129 * a1;
   v3 = 0;
   if ( (uint16_t)GetBit_1276F0(v2 + (uint8_t*)ships_197F9C + 23, a2) )
@@ -20,11 +18,10 @@ bool ShipHasWorkingSpecial_5D393( int a1, int a2)
 
 
 //----- (0005D3DB) --------------------------------------------------------
-char sub_5D3DB( int a1)
+char sub_5D3DB( int16_t a1)
 {
   char v2; // cl
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 0;
   if ( ShipHasWorkingSpecial_5D393(a1, 31) || ShipHasWorkingSpecial_5D393(a1, 6) || ShipHasWorkingSpecial_5D393(a1, 23) )
     return 1;
@@ -114,7 +111,7 @@ void sub_5D618()
 {
   int16_t i; // si
   int16_t j; // cx
-  int v2; // edx
+  int16_t v2; // edx
   int16_t v3; // ax
   int16_t v4; // di
   int v5; // ecx
@@ -143,7 +140,7 @@ void sub_5D618()
 
 
 //----- (0005D689) --------------------------------------------------------
-int16_t sub_5D689( int a1, int a2, int a3)
+int16_t sub_5D689( int16_t a1, int a2, int16_t a3)
 {
   int16_t v3; // si
   int16_t i; // dx
@@ -156,8 +153,6 @@ int16_t sub_5D689( int a1, int a2, int a3)
   int16_t v19; // [esp+Ch] [ebp-8h]
   int16_t v20; // [esp+10h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
-  a3 = (int16_t)a3;   /* ebx spilled to var_14 (word ptr): read as a word */
   v3 = -1;
   for ( i = 0; i < a3; ++i )
   {
@@ -236,11 +231,10 @@ LABEL_3:
 
 
 //----- (0005D87C) --------------------------------------------------------
-void sub_5D87C( int a1, int a2)
+void sub_5D87C( int16_t a1, int16_t a2)
 {
   int16_t i; // ax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   for ( i = fleetHeads_192248[a1]; i != -1; i = shipListEntries_1975D4[i].next )
   {
     ships_197F9C[shipListEntries_1975D4[i].ship].star = a2;
@@ -255,17 +249,17 @@ void sub_5D953_131()
   int i; // esi
   int16_t v1; // di
   int v2; // eax
-  int v3; // ebx
+  int16_t v3; // ebx
   int16_t v4; // ax
   int16_t v5; // ax
   type_ship *v6; // eax
-  int v7; // eax
+  int16_t v7; // eax
   int16_t v8; // bx
   int16_t m; // cx
   type_ship *v10; // eax
   int v12; // edx
-  int v13; // ebx
-  int v14; // ebx
+  uint16_t v13; // ebx
+  int16_t v14; // ebx
   int16_t v15; // bx
   type_ship *v16; // ebx
   int v17; // [esp+Ch] [ebp-20h]
@@ -432,11 +426,10 @@ LABEL_40:
 
 
 //----- (0005DD84) --------------------------------------------------------
-_BYTE *RemoveFleetHead_5DD84( int a1)
+_BYTE *RemoveFleetHead_5DD84( int16_t a1)
 {
   _BYTE *result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = RemoveArrayItem_1331D2(a1, (int)fleetHeads_192248, 2, numFleetHeads_199A02);
   --numFleetHeads_199A02;
   return result;
@@ -444,11 +437,8 @@ _BYTE *RemoveFleetHead_5DD84( int a1)
 
 
 //----- (0005DDA9) --------------------------------------------------------
-int16_t sub_5DDA9( int result, int a2, int a3)
+int16_t sub_5DDA9( int16_t result, int16_t a2, int16_t a3)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  result = (int16_t)result;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   if ( a2 == -1 )
   {
     fleetHeads_192248[result] = shipListEntries_1975D4[a3].next;
@@ -463,7 +453,7 @@ int16_t sub_5DDA9( int result, int a2, int a3)
 
 
 //----- (0005DDE0) --------------------------------------------------------
-int sub_5DDE0( int a1)
+int sub_5DDE0( int16_t a1)
 {
   int16_t v1; // si
   int result; // eax
@@ -472,7 +462,6 @@ int sub_5DDE0( int a1)
   _WORD v5[1000]; // [esp+0h] [ebp-7D4h] BYREF
   int16_t v6; // [esp+7D0h] [ebp-4h] BYREF
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v1 = a1;
   result = sub_5DE49(a1, (int)v5, &v6);
   if ( v6 > 1 )
@@ -491,7 +480,7 @@ int sub_5DDE0( int a1)
 
 
 //----- (0005DE49) --------------------------------------------------------
-int sub_5DE49( int a1, int a2, int16_t *a3)
+int sub_5DE49( int16_t a1, int a2, int16_t *a3)
 {
   int result; // eax
   int16_t v5; // cx
@@ -499,7 +488,6 @@ int sub_5DE49( int a1, int a2, int16_t *a3)
   int16_t v7; // di
   int16_t v8; // cx
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   *a3 = 0;
   do
   {

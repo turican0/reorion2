@@ -460,7 +460,7 @@ char sub_1642A0(
 int sub_164590(int a1, int a2)
 {
   int v2; // ebp
-  int result; // eax
+  int16_t result; // eax
   char v4; // cl
   unsigned int *v5; // edx
   unsigned int i; // ebp
@@ -1168,7 +1168,7 @@ int16_t sub_1657C0(int a1, int a2)
 
 
 //----- (001657D0) --------------------------------------------------------
-int16_t sub_1657D0(int a1, int a2)
+int16_t sub_1657D0(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1197,7 +1197,7 @@ int sub_1657E8(int a1, int a2)
 
 
 //----- (001657F4) --------------------------------------------------------
-char sub_1657F4( int a1)
+char sub_1657F4( char a1)
 {
   return a1;
 }
@@ -1255,7 +1255,7 @@ int16_t sub_165830(int a1, int a2)
 
 
 //----- (00165840) --------------------------------------------------------
-char sub_165840(int a1, int a2)
+char sub_165840(int a1, char a2)
 {
   return a2;
 }
@@ -1341,7 +1341,7 @@ int sub_1658A4(int a1, int a2)
 
 
 //----- (001658B4) --------------------------------------------------------
-int16_t sub_1658B4(int a1, int a2)
+int16_t sub_1658B4(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1352,7 +1352,7 @@ int16_t sub_1658B4(int a1, int a2)
 
 
 //----- (001658C0) --------------------------------------------------------
-char sub_1658C0( int a1)
+char sub_1658C0( char a1)
 {
   return a1;
 }
@@ -1366,7 +1366,7 @@ int sub_1658CC(int a1, int a2)
 
 
 //----- (001658D8) --------------------------------------------------------
-char sub_1658D8( int a1)
+char sub_1658D8( char a1)
 {
   return a1;
 }
@@ -1457,7 +1457,7 @@ int sub_165940(int a1, int a2)
 
 
 //----- (0016594C) --------------------------------------------------------
-char sub_16594C( int a1)
+char sub_16594C( char a1)
 {
   return a1;
 }
@@ -1507,7 +1507,7 @@ int sub_165988(int a1, int a2)
 
 
 //----- (00165998) --------------------------------------------------------
-int16_t sub_165998(int a1, int a2)
+int16_t sub_165998(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1518,7 +1518,7 @@ int16_t sub_165998(int a1, int a2)
 
 
 //----- (001659A4) --------------------------------------------------------
-char sub_1659A4( int a1)
+char sub_1659A4( char a1)
 {
   return a1;
 }
@@ -1532,7 +1532,7 @@ int sub_1659B0(int a1, int a2)
 
 
 //----- (001659BC) --------------------------------------------------------
-char sub_1659BC( int a1)
+char sub_1659BC( char a1)
 {
   return a1;
 }
@@ -1635,7 +1635,7 @@ int sub_165A2C(int a1, int a2)
 
 
 //----- (00165A38) --------------------------------------------------------
-char sub_165A38(int a1, int a2)
+char sub_165A38(int a1, char a2)
 {
   return a2;
 }
@@ -1649,7 +1649,7 @@ int sub_165A48(int a1, int a2)
 
 
 //----- (00165A58) --------------------------------------------------------
-int16_t sub_165A58(int a1, int a2)
+int16_t sub_165A58(int a1, int16_t a2)
 {
   return a2;
 }
@@ -1667,7 +1667,7 @@ int16_t sub_165A68(int a1, int a2)
 
 
 //----- (00165A78) --------------------------------------------------------
-int16_t sub_165A78(int a1, int a2)
+int16_t sub_165A78(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1678,7 +1678,7 @@ int16_t sub_165A78(int a1, int a2)
 
 
 //----- (00165A84) --------------------------------------------------------
-char sub_165A84( int a1)
+char sub_165A84( char a1)
 {
   return a1;
 }
@@ -1692,7 +1692,7 @@ int sub_165A90(int a1, int a2)
 
 
 //----- (00165A9C) --------------------------------------------------------
-char sub_165A9C( int a1)
+char sub_165A9C( char a1)
 {
   return a1;
 }
@@ -1733,7 +1733,7 @@ int sub_165AC8(int a1, int a2)
 
 
 //----- (00165AD8) --------------------------------------------------------
-int16_t sub_165AD8( int a1)
+int16_t sub_165AD8( uint8_t a1)
 {
   int16_t result; // ax
 
@@ -1780,7 +1780,7 @@ int sub_165B08(int a1, int a2)
 
 
 //----- (00165B18) --------------------------------------------------------
-char sub_165B18( int a1)
+char sub_165B18( char a1)
 {
   return a1;
 }
@@ -1805,7 +1805,7 @@ int sub_165B34(int a1, int a2)
 
 
 //----- (00165B40) --------------------------------------------------------
-int16_t sub_165B40(int a1, int a2)
+int16_t sub_165B40(int a1, int16_t a2)
 {
   return a2;
 }
@@ -1823,7 +1823,7 @@ int16_t sub_165B50(int a1, int a2)
 
 
 //----- (00165B5C) --------------------------------------------------------
-int16_t sub_165B5C(int a1, int a2)
+int16_t sub_165B5C(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1950,7 +1950,7 @@ int sub_165BFC(int a1, int a2)
 
 
 //----- (00165C0C) --------------------------------------------------------
-char sub_165C0C(int a1, int a2)
+char sub_165C0C(int a1, char a2)
 {
   return a2;
 }
@@ -1964,7 +1964,7 @@ int sub_165C18(int a1, int a2)
 
 
 //----- (00165C20) --------------------------------------------------------
-int16_t sub_165C20(int a1, int a2)
+int16_t sub_165C20(int a1, int16_t a2)
 {
   return a2;
 }
@@ -1982,7 +1982,7 @@ int16_t sub_165C2C(int a1, int a2)
 
 
 //----- (00165C38) --------------------------------------------------------
-int16_t sub_165C38(int a1, int a2)
+int16_t sub_165C38(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -1993,7 +1993,7 @@ int16_t sub_165C38(int a1, int a2)
 
 
 //----- (00165C44) --------------------------------------------------------
-int16_t sub_165C44(int a1, int a2)
+int16_t sub_165C44(int a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -2011,7 +2011,7 @@ int sub_165C50(int a1, int a2)
 
 
 //----- (00165C58) --------------------------------------------------------
-char sub_165C58( int a1)
+char sub_165C58( char a1)
 {
   return a1;
 }
@@ -2114,7 +2114,7 @@ int sub_165CD4(int a1, int a2)
 
 
 //----- (00165CE4) --------------------------------------------------------
-char sub_165CE4(int a1, int a2)
+char sub_165CE4(int a1, char a2)
 {
   return a2;
 }
@@ -2128,7 +2128,7 @@ int sub_165CF4(int a1, int a2)
 
 
 //----- (00165D00) --------------------------------------------------------
-int16_t sub_165D00(int a1, int a2)
+int16_t sub_165D00(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2146,7 +2146,7 @@ int16_t sub_165D0C(int a1, int a2)
 
 
 //----- (00165D1C) --------------------------------------------------------
-int16_t sub_165D1C(int a1, int a2)
+int16_t sub_165D1C(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -2171,7 +2171,7 @@ int sub_165D38(int a1, int a2)
 
 
 //----- (00165D44) --------------------------------------------------------
-char sub_165D44( int a1)
+char sub_165D44( char a1)
 {
   return a1;
 }
@@ -2289,7 +2289,7 @@ int sub_165DE0(int a1, int a2)
 
 
 //----- (00165DEC) --------------------------------------------------------
-int16_t sub_165DEC(int a1, int a2)
+int16_t sub_165DEC(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2336,14 +2336,14 @@ int sub_165E20(int a1, int a2)
 
 
 //----- (00165E2C) --------------------------------------------------------
-char sub_165E2C( int a1)
+char sub_165E2C( char a1)
 {
   return a1;
 }
 
 
 //----- (00165E38) --------------------------------------------------------
-char sub_165E38(int a1, int a2)
+char sub_165E38(int a1, char a2)
 {
   return a2;
 }
@@ -2422,7 +2422,7 @@ int sub_165E90(int a1, int a2)
 
 
 //----- (00165E9C) --------------------------------------------------------
-char sub_165E9C( int a1)
+char sub_165E9C( char a1)
 {
   return a1;
 }
@@ -2447,7 +2447,7 @@ int sub_165EB4(int a1, int a2)
 
 
 //----- (00165EC0) --------------------------------------------------------
-int16_t sub_165EC0(int a1, int a2)
+int16_t sub_165EC0(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2465,7 +2465,7 @@ int16_t sub_165ED0(int a1, int a2)
 
 
 //----- (00165EDC) --------------------------------------------------------
-int16_t sub_165EDC(int a1, int a2)
+int16_t sub_165EDC(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -2476,7 +2476,7 @@ int16_t sub_165EDC(int a1, int a2)
 
 
 //----- (00165EE4) --------------------------------------------------------
-int16_t sub_165EE4(int a1, int a2)
+int16_t sub_165EE4(int a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -2494,7 +2494,7 @@ int sub_165EF0(int a1, int a2)
 
 
 //----- (00165EF8) --------------------------------------------------------
-char sub_165EF8( int a1)
+char sub_165EF8( char a1)
 {
   return a1;
 }
@@ -2597,7 +2597,7 @@ int sub_165F58(int a1, int a2)
 
 
 //----- (00165F64) --------------------------------------------------------
-char sub_165F64(int a1, int a2)
+char sub_165F64(int a1, char a2)
 {
   return a2;
 }
@@ -2611,7 +2611,7 @@ int sub_165F74(int a1, int a2)
 
 
 //----- (00165F80) --------------------------------------------------------
-int16_t sub_165F80(int a1, int a2)
+int16_t sub_165F80(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2629,7 +2629,7 @@ int16_t sub_165F8C(int a1, int a2)
 
 
 //----- (00165F9C) --------------------------------------------------------
-int16_t sub_165F9C(int a1, int a2)
+int16_t sub_165F9C(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -2640,7 +2640,7 @@ int16_t sub_165F9C(int a1, int a2)
 
 
 //----- (00165FA8) --------------------------------------------------------
-char sub_165FA8( int a1)
+char sub_165FA8( char a1)
 {
   return a1;
 }
@@ -2654,7 +2654,7 @@ int sub_165FB4(int a1, int a2)
 
 
 //----- (00165FC0) --------------------------------------------------------
-char sub_165FC0( int a1)
+char sub_165FC0( char a1)
 {
   return a1;
 }
@@ -2709,7 +2709,7 @@ int16_t sub_165FF4(int a1, int a2)
 
 
 //----- (00166000) --------------------------------------------------------
-char sub_166000(int a1, int a2)
+char sub_166000(int a1, char a2)
 {
   return a2;
 }
@@ -2738,14 +2738,14 @@ int sub_166018(int a1, int a2)
 
 
 //----- (00166024) --------------------------------------------------------
-char sub_166024( int a1)
+char sub_166024( char a1)
 {
   return a1;
 }
 
 
 //----- (00166030) --------------------------------------------------------
-char sub_166030(int a1, int a2)
+char sub_166030(int a1, char a2)
 {
   return a2;
 }
@@ -2759,7 +2759,7 @@ int sub_16603C(int a1, int a2)
 
 
 //----- (00166044) --------------------------------------------------------
-int16_t sub_166044(int a1, int a2)
+int16_t sub_166044(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2777,7 +2777,7 @@ int16_t sub_166050(int a1, int a2)
 
 
 //----- (0016605C) --------------------------------------------------------
-int16_t sub_16605C(int a1, int a2)
+int16_t sub_16605C(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -2788,7 +2788,7 @@ int16_t sub_16605C(int a1, int a2)
 
 
 //----- (00166064) --------------------------------------------------------
-char sub_166064( int a1)
+char sub_166064( char a1)
 {
   return a1;
 }
@@ -2802,7 +2802,7 @@ int sub_166070(int a1, int a2)
 
 
 //----- (00166078) --------------------------------------------------------
-char sub_166078( int a1)
+char sub_166078( char a1)
 {
   return a1;
 }
@@ -2907,7 +2907,7 @@ int sub_1660D4(int a1, int a2)
 
 
 //----- (001660E0) --------------------------------------------------------
-char sub_1660E0(int a1, int a2)
+char sub_1660E0(int a1, char a2)
 {
   return a2;
 }
@@ -2921,7 +2921,7 @@ int sub_1660EC(int a1, int a2)
 
 
 //----- (001660F8) --------------------------------------------------------
-int16_t sub_1660F8(int a1, int a2)
+int16_t sub_1660F8(int a1, int16_t a2)
 {
   return a2;
 }
@@ -2939,7 +2939,7 @@ int sub_166108(int a1, int a2)
 
 
 //----- (00166114) --------------------------------------------------------
-int16_t sub_166114(int a1, int a2)
+int16_t sub_166114(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -2950,7 +2950,7 @@ int16_t sub_166114(int a1, int a2)
 
 
 //----- (0016611C) --------------------------------------------------------
-char sub_16611C( int a1)
+char sub_16611C( char a1)
 {
   return a1;
 }
@@ -2964,14 +2964,14 @@ int sub_166128(int a1, int a2)
 
 
 //----- (00166130) --------------------------------------------------------
-char sub_166130( int a1)
+char sub_166130( char a1)
 {
   return a1;
 }
 
 
 //----- (00166138) --------------------------------------------------------
-char sub_166138(int a1, int a2)
+char sub_166138(int a1, char a2)
 {
   return a2;
 }
@@ -3120,7 +3120,7 @@ int16_t sub_16615C(int a1, int a2)
 
 
 //----- (00166168) --------------------------------------------------------
-int16_t sub_166168(int a1, int a2)
+int16_t sub_166168(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -3165,7 +3165,7 @@ int sub_166198(int a1, int a2)
 
 
 //----- (001661A8) --------------------------------------------------------
-char sub_1661A8(int a1, int a2)
+char sub_1661A8(int a1, char a2)
 {
   return a2;
 }
@@ -3179,7 +3179,7 @@ int sub_1661B8(int a1, int a2)
 
 
 //----- (001661C8) --------------------------------------------------------
-int16_t sub_1661C8(int a1, int a2)
+int16_t sub_1661C8(int a1, int16_t a2)
 {
   return a2;
 }
@@ -3197,7 +3197,7 @@ int16_t sub_1661D8(int a1, int a2)
 
 
 //----- (001661E8) --------------------------------------------------------
-int16_t sub_1661E8(int a1, int a2)
+int16_t sub_1661E8(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -3208,7 +3208,7 @@ int16_t sub_1661E8(int a1, int a2)
 
 
 //----- (001661F4) --------------------------------------------------------
-int16_t sub_1661F4(int a1, int a2)
+int16_t sub_1661F4(int a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -3226,7 +3226,7 @@ int sub_166200(int a1, int a2)
 
 
 //----- (0016620C) --------------------------------------------------------
-char sub_16620C( int a1)
+char sub_16620C( char a1)
 {
   return a1;
 }
@@ -3347,7 +3347,7 @@ int sub_166298(int a1, int a2)
 
 
 //----- (001662A8) --------------------------------------------------------
-char sub_1662A8(int a1, int a2)
+char sub_1662A8(int a1, char a2)
 {
   return a2;
 }
@@ -3365,7 +3365,7 @@ int sub_1662B8(int a1, int a2)
 
 
 //----- (001662C8) --------------------------------------------------------
-int16_t sub_1662C8(int a1, int a2)
+int16_t sub_1662C8(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -3376,7 +3376,7 @@ int16_t sub_1662C8(int a1, int a2)
 
 
 //----- (001662D4) --------------------------------------------------------
-int16_t sub_1662D4(int a1, int a2)
+int16_t sub_1662D4(int a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -3394,14 +3394,14 @@ int sub_1662E0(int a1, int a2)
 
 
 //----- (001662EC) --------------------------------------------------------
-char sub_1662EC( int a1)
+char sub_1662EC( char a1)
 {
   return a1;
 }
 
 
 //----- (001662F8) --------------------------------------------------------
-char sub_1662F8(int a1, int a2)
+char sub_1662F8(int a1, char a2)
 {
   return a2;
 }
@@ -3510,7 +3510,7 @@ int sub_16637C(int a1, int a2)
 
 
 //----- (0016638C) --------------------------------------------------------
-char sub_16638C(int a1, int a2)
+char sub_16638C(int a1, char a2)
 {
   return a2;
 }
@@ -3528,7 +3528,7 @@ int sub_16639C(int a1, int a2)
 
 
 //----- (001663AC) --------------------------------------------------------
-int16_t sub_1663AC(int a1, int a2)
+int16_t sub_1663AC(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -3539,7 +3539,7 @@ int16_t sub_1663AC(int a1, int a2)
 
 
 //----- (001663B8) --------------------------------------------------------
-int16_t sub_1663B8(int a1, int a2)
+int16_t sub_1663B8(int a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -3557,7 +3557,7 @@ int sub_1663C4(int a1, int a2)
 
 
 //----- (001663D0) --------------------------------------------------------
-char sub_1663D0( int a1)
+char sub_1663D0( char a1)
 {
   return a1;
 }
@@ -3600,7 +3600,7 @@ int sub_1663F8(int a1, int a2)
 
 
 //----- (00166404) --------------------------------------------------------
-char sub_166404( int a1)
+char sub_166404( char a1)
 {
   return a1;
 }
@@ -3698,7 +3698,7 @@ int sub_166480(int a1, int a2)
 
 
 //----- (00166490) --------------------------------------------------------
-int16_t sub_166490(int a1, int a2)
+int16_t sub_166490(int a1, uint8_t a2)
 {
   int16_t result; // ax
 
@@ -3728,7 +3728,7 @@ int sub_1664A8(int a1, int a2)
 
 
 //----- (001664B4) --------------------------------------------------------
-char sub_1664B4( int a1)
+char sub_1664B4( char a1)
 {
   return a1;
 }
@@ -3967,7 +3967,7 @@ LABEL_31:
 static unsigned int Smk166830_DecodeSymbol(void)
 {
   unsigned char al = (unsigned char)byte_18A6C0;
-  unsigned int ebx = (unsigned int)dword_18A6D0;
+  uint16_t ebx = (unsigned int)dword_18A6D0;
   unsigned int ecx;
   unsigned int edx;
 
@@ -5766,10 +5766,10 @@ int sub_168060(int a1, _BYTE *a2)
   int16_t v3; // cx
   int *v4; // esi
   int i; // ecx
-  int v6; // eax
+  uint16_t v6; // eax
   int *v7; // esi
   int j; // ecx
-  int v9; // eax
+  uint16_t v9; // eax
   int result; // eax
   int *v11; // esi
   int k; // ecx
@@ -5944,7 +5944,7 @@ int sub_169020(int result, int a2, int a3)
 
 
 //----- (001690CF) --------------------------------------------------------
-int sub_1690CF(int a1, int a2)
+int sub_1690CF(int a1, int16_t a2)
 {
   int v3; // [esp-4h] [ebp-4h]
 
@@ -5957,13 +5957,13 @@ int sub_1690CF(int a1, int a2)
 
 
 //----- (001690F9) --------------------------------------------------------
-int sub_1690F9(int a1, int a2, uint16_t *a3, int a4)
+int sub_1690F9(int a1, int16_t a2, uint16_t *a3, int16_t a4)
 {
   int v4; // eax
   char v6; // [esp-1Ch] [ebp-20h]
   int v7; // [esp-18h] [ebp-1Ch]
   uint16_t *v8; // [esp-14h] [ebp-18h]
-  int v9; // [esp-10h] [ebp-14h]
+  int16_t v9; // [esp-10h] [ebp-14h]
 
   BYTE1(a2) = *(_BYTE *)(a1 + 6656);
   v4 = *(_DWORD *)a1;
@@ -5992,7 +5992,7 @@ int sub_1690F9(int a1, int a2, uint16_t *a3, int a4)
 
 
 //----- (0016915C) --------------------------------------------------------
-int sub_16915C(int result, int a2)
+int sub_16915C(int result, int16_t a2)
 {
   *(_BYTE *)(result + 108) = BYTE1(a2);
   if ( *(_BYTE *)(result + 100) != 5 )
@@ -6056,7 +6056,7 @@ void sub_169245()
 
 
 //----- (001692A2) --------------------------------------------------------
-_BOOL1 sub_1692A2( int a1, int a2, _BYTE *a3)
+_BOOL1 sub_1692A2( int16_t a1, int16_t a2, _BYTE *a3)
 {
   _BOOL1 result; // al
 
@@ -6070,7 +6070,7 @@ _BOOL1 sub_1692A2( int a1, int a2, _BYTE *a3)
 
 
 //----- (001692C7) --------------------------------------------------------
-void sub_1692C7( int a1, int a2, int a3)
+void sub_1692C7( int16_t a1, int a2, int a3)
 {
   if ( (stars_19306C[0].name[14] & 4) != 0 )
     *(_BYTE *)(a3 + 40) = 0;
@@ -6079,7 +6079,7 @@ void sub_1692C7( int a1, int a2, int a3)
 
 
 //----- (001692E4) --------------------------------------------------------
-int sub_1692E4(int a1, int a2)
+int sub_1692E4(int a1, int16_t a2)
 {
   char v2; // dh
   int v3; // eax
@@ -6263,7 +6263,7 @@ unsigned int sub_1694B7(int offset, int len, int destBase)
 
 
 //----- (001694B9) --------------------------------------------------------
-void sub_1694B9( int a1)
+void sub_1694B9( int16_t a1)
 {
   sub_4A4E4(a1);
   ApplyPlasmaWebs_4A5CE(0);

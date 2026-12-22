@@ -4,7 +4,7 @@
 /* music (0x24677 - 0x2496C) */
 
 //----- (00024677) --------------------------------------------------------
-int PlayMusic_24677(int result, int a2, int a3)
+int PlayMusic_24677(int result, int16_t a2, int a3)
 {
   int v3; // eax
   int v4; // eax

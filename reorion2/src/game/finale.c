@@ -13,7 +13,7 @@ int FlicDrawCentered_C5CFF( int a1, int a2, int16_t *a3)
 //----- (000C5D55) --------------------------------------------------------
 /* wave 182: 0xC5D73 jumps into the tail of FlicDrawCentered_C5CFF - sprite a3 with its
    bottom centre at (a1, a2) */
-int DrawPictureBottomCenter_C5D55(int a1, int a2, int16_t *a3)
+int DrawPictureBottomCenter_C5D55(int16_t a1, int16_t a2, int16_t *a3)
 {
   return FlicDraw_12A478((int16_t)(a1 - *a3 / 2), (int16_t)(a2 - a3[1]), (int)(intptr_t)a3);
 }
@@ -27,9 +27,8 @@ int sub_C5D75( int a1, int a2, int16_t *a3)
 
 
 //----- (000C5D97) --------------------------------------------------------
-unsigned int sub_C5D97(int a1, int a2)
+unsigned int sub_C5D97(int16_t a1, int a2)
 {
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return (unsigned int)(j___clock(a1, 0, a2) / (uint64_t)(unsigned int)(int16_t)a1) % (int16_t)a2;
 }
 
@@ -44,14 +43,8 @@ int sub_C5DB5(int a1, int a2, int a3, int a4)
 
 
 //----- (000C5DE7) --------------------------------------------------------
-char sub_C5DE7( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+char sub_C5DE7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6, int16_t a7)
 {
-  a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
-  a7 = (int16_t)a7;   /* wave 185: the stack word arg_8 is read as a word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   DrawFrame_1297C3(a1, a2, a3, a4, a5, 255);
   return sub_131B5D(255, 19, 16, 9, 32, 40, 21, a7);
 }
@@ -62,9 +55,9 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 {
   int16_t i; // si
   int v6; // edx
-  int v7; // ecx
+  int16_t v7; // ecx
   int v8; // edx
-  int v9; // eax
+  int16_t v9; // eax
   int v10 = 0; // eax
   int v12; // [esp+0h] [ebp-Ch]
 
@@ -83,11 +76,8 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 
 
 //----- (000C5ED3) --------------------------------------------------------
-int PrintWrappedCenteredVEx_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6)
+int PrintWrappedCenteredVEx_C5ED3(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5, int16_t a6)
 {
-  a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
   a2 = a2 + (uint16_t)a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
   return PrintWrappedTextEx_103915((int16_t)a6, (int16_t)a1, (int16_t)a2, a5, a3);
@@ -95,10 +85,8 @@ int PrintWrappedCenteredVEx_C5ED3(int a1, int a2, int a3, int a4, int a5, int a6
 
 
 //----- (000C5F14) --------------------------------------------------------
-int PrintWrappedCenteredV_C5F14(int a1, int a2, int a3, int a4, int a5)
+int PrintWrappedCenteredV_C5F14(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5)
 {
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
   a2 = a2 + (uint16_t)a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
   return PrintWrappedTextEx_103915(2, (int16_t)a1, (int16_t)a2, a5, a3);
@@ -117,7 +105,7 @@ int sub_C5F52()
 int PickRandomPlayerColony_C5F5C( int a1)
 {
   int v2; // ebx
-  int v3; // ecx
+  int16_t v3; // ecx
   int i; // edx
 
   v2 = -1;
@@ -151,7 +139,7 @@ int sub_C5FB0( int a1)
 int PickRandomAlivePlayer_C5FF7()
 {
   int v0; // ebx
-  int v1; // esi
+  int16_t v1; // esi
   int i; // edx
 
   v0 = -1;
@@ -166,9 +154,8 @@ int PickRandomAlivePlayer_C5FF7()
 
 
 //----- (000C603D) --------------------------------------------------------
-char *sub_C603D( int a1)
+char *sub_C603D( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 < 0 )
     return a2_0;
   else
@@ -177,7 +164,7 @@ char *sub_C603D( int a1)
 
 
 //----- (000C6052) --------------------------------------------------------
-char sub_C6052( int a1, int a2, int a3)
+char sub_C6052( int a1, int16_t a2, int a3)
 {
   int16_t i; // cx
   type_leader *v5; // eax
@@ -222,13 +209,12 @@ char sub_C60E9( int a1, int a2, int a3)
 
 
 //----- (000C613B) --------------------------------------------------------
-char sub_C613B( int a1, int a2)
+char sub_C613B( int16_t a1, int a2)
 {
   int16_t v2; // ax
   int v3; // eax
   int v5; // ecx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( !players_197F98[a1].traits[25] )
   {
     v2 = 563;
@@ -265,14 +251,12 @@ LABEL_3:
 
 
 //----- (000C622A) --------------------------------------------------------
-_BOOL1 sub_C622A( int a1, int a2)
+_BOOL1 sub_C622A( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   bool v3; // eax
   _BOOL1 result; // al
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 0;
   if ( players_197F98[a1].traits[25] )
   {
@@ -576,13 +560,11 @@ int sub_C683E()
 
 
 //----- (000C685B) --------------------------------------------------------
-unsigned int sub_C685B( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
+unsigned int sub_C685B( int a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int v7; // edx
   int v8; // eax
 
-  a6 = (uint16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v7 = AddHiddenField_11438B(a1, a2, a1 + *a4, a4[1] + a2, a5, a6);
   v8 = 5 * (uint8_t)byte_1831A4;
   word_1A0904[v8] = a1;
@@ -653,13 +635,12 @@ void sub_C68C4()
 
 
 //----- (000C69B6) --------------------------------------------------------
-int sub_C69B6( int a1, int a2, int a3, int a4, int a5,
-        int a6, int a7,
-        int a8, int a9, int a10)
+int sub_C69B6( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5,
+        int a6, int16_t a7,
+        int a8, int8_t a9, int16_t a10)
 {
   int result; // eax
 
-  a9 = (int8_t)a9;   /* wave 185: the stack byte arg_10 is read as a byte */
   result = 23 * (uint8_t)byte_1831A5;
   *(int16_t *)((char *)&word_1A09FE + result) = a1;
   *(int16_t *)((char *)&word_1A0A00 + result) = a2;
@@ -688,18 +669,13 @@ int sub_C6A26()
 
 
 //----- (000C6A43) --------------------------------------------------------
-unsigned int sub_C6A43( int a1, int a2, int a3, int a4,
-        int a5, int a6,
-        int a7, int a8,
-        _BYTE *a9, int a10, int a11)
+unsigned int sub_C6A43( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
+        int a5, int16_t a6,
+        int a7, int8_t a8,
+        _BYTE *a9, uint16_t a10, uint16_t a11)
 {
   unsigned int v13; // [esp+8h] [ebp-4h]
 
-  a11 = (uint16_t)a11;   /* wave 185: the stack word arg_14 is read as a word */
-  a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v13 = AddHiddenField_11438B(a1, a2, a3, a4, a9, a10);
   sub_C69B6(a1, a2, a3, a4, v13, a5, a6, a7, a8, a11);
   return v13;
@@ -712,7 +688,7 @@ unsigned int sub_C6A43( int a1, int a2, int a3, int a4,
 // v originale NEEXISTUJI - asm ma jediny podmineny skok (shoda klavesy) a pak
 // primo `mov ebx, dword_198A10[eax] / movsx edx, [ebx] / idiv / mov [ebx], dx`.
 // Tez opraveno 32bitove cteni ulozeneho ukazatele (viz PORT_PTR32).
-void sub_C6AA4( int a1)
+void sub_C6AA4( int16_t a1)
 {
   int16_t i; // cx
   int v3; // eax
