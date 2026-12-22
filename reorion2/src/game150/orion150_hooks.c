@@ -1782,10 +1782,10 @@ int16_t Hook150_1E10F7(int a1, int a2, int a3)
 {
   if ( g_orion150 && byte_199CB4 )
   {
-    InitShipDesign_57871(a1, 5, a2);
+    InitShipDesign_57871(a1, 5, (type_ship_design *)(uintptr_t)(a2));
     return (int16_t)a1;
   }
-  return sub_616A5(a1, a2, a3);
+  return sub_616A5(a1, (type_ship_design *)(uintptr_t)(a2), a3);
 }
 
 //----- (001E10BF) --------------------------------------------------------
@@ -1808,9 +1808,9 @@ int Hook150_1E01B0(int a1, int a2)
   int r;
 
   if ( !g_orion150 )
-    return sub_6B577(a1, a2);
+    return sub_6B577(a1, (type_ship_design *)(uintptr_t)(a2));
   currentPlayer_19999C = (int16_t)a1;
-  r = sub_6B577(a1, a2);
+  r = sub_6B577(a1, (type_ship_design *)(uintptr_t)(a2));
   currentPlayer_19999C = w;
   return r;
 }
@@ -1954,10 +1954,10 @@ char Hook150_1E19B1(int a1, int a2, int ebx)
 {
   if ( g_orion150 && *ESEG150(0x23F0E3) == 1 )
   {
-    CreateOutpostShipDesign_56586(a1, a2);
+    CreateOutpostShipDesign_56586(a1, (type_ship_design *)(uintptr_t)(a2));
     sub_AF7B4(a1, 5, ebx);
   }
-  return CreateColonyShipDesign_564CD(a1, a2);
+  return CreateColonyShipDesign_564CD(a1, (type_ship_design *)(uintptr_t)(a2));
 }
 
 //----- (001E0A60) --------------------------------------------------------

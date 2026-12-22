@@ -414,9 +414,9 @@ LABEL_61:
     else
     {
       v14 = (uint8_t *)&ships_197F9C[v18];
-      if ( *(_BYTE *)(v14 + 100) == 1 )
+      if ( ships_197F9C[v18].status == 1 )
       {
-        LOWORD(v14) = *(uint8_t *)(v14 + 16);
+        LOWORD(v14) = ships_197F9C[v18].design.size;
         v13 = -v14;
       }
       else
@@ -526,7 +526,7 @@ int sub_5DE49( int a1, int a2, int16_t *a3)
     {
       *(_WORD *)(a2 + 4 * *a3) = v5;
       result = (uint8_t *)&ships_197F9C[v5];
-      v6 = *(_BYTE *)(result + 17);
+      v6 = ships_197F9C[v5].design.type;
       if ( v6 )
       {
         if ( v6 <= 1u )

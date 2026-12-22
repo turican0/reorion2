@@ -128,7 +128,7 @@ int sub_AF7B4(int a1, int a2, int a3)
     sprintf(v19, v10, (char *)(intptr_t)v14, v16);
     if ( strlen(v19) >= 0xF )
     {
-      v17 = *(int16_t *)(v20 + (uint8_t*)players_197F98 + 2 * *(uint8_t *)(v6 + (uint8_t*)ships_197F9C + 16) + 1400);
+      v17 = *(int16_t *)(v20 + (uint8_t*)players_197F98 + 2 * ships_197F9C[(int16_t)v21].design.size + 1400);
       v15 = v6 + (uint8_t*)ships_197F9C;
       v11 = (char *)GetEString_CDF5C(72);
       sprintf(v19, v11, (char *)(intptr_t)v15, v17);
@@ -1575,7 +1575,7 @@ LABEL_17:
     v15 = 5;
     CreateColonyShipDesign_564CD(
       colonies_192B18[curColony_19F7A8].owner,
-      (uint8_t*)players_197F98 + 3753 * colonies_192B18[curColony_19F7A8].owner + 1301);
+      &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) == 4 )
@@ -1583,7 +1583,7 @@ LABEL_17:
     v15 = 5;
     CreateOutpostShipDesign_56586(
       colonies_192B18[curColony_19F7A8].owner,
-      (uint8_t*)players_197F98 + 3753 * colonies_192B18[curColony_19F7A8].owner + 1301);
+      &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) == 2 )
@@ -1591,7 +1591,7 @@ LABEL_17:
     v15 = 5;
     CreateTransportDesign_5663E(
       colonies_192B18[curColony_19F7A8].owner,
-      (uint8_t*)players_197F98 + 3753 * colonies_192B18[curColony_19F7A8].owner + 1301);
+      &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint);
     goto LABEL_42;
   }
   if ( (uint16_t)sub_B16F0(a1) )
@@ -1994,15 +1994,10 @@ void QueueShipRefit_B2190()
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2,
-             (int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, (int)(intptr_t)src),
+             (int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
              v8);
     else if ( (int)(v5 - (__CFSHL__(HIDWORD(v5), 2) + 4 * HIDWORD(v5))) >> 2 >= 2
-                                                                         * ((int16_t)sub_6B577(
-                                                                                       colonies_192B18[curColony_19F7A8].owner,
-                                                                                       3753
-                                                                                     * colonies_192B18[curColony_19F7A8].owner
-                                                                                     + (uint8_t*)players_197F98
-                                                                                     + 1301)
+                                                                         * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
       v7 = word_18001E[18 * ships_197F9C[v1].design.size];
@@ -2011,9 +2006,7 @@ void QueueShipRefit_B2190()
     else
     {
       v6 = 2
-         * ((int16_t)sub_6B577(
-                       colonies_192B18[curColony_19F7A8].owner,
-                       (uint8_t*)players_197F98 + 3753 * colonies_192B18[curColony_19F7A8].owner + 1301)
+         * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
           - v8);
     }
     ships_197F9C[v0].design.cost = v6;
@@ -2248,7 +2241,6 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
   _BYTE *v64; // [esp-8h] [ebp-214h]
   _BYTE *v65; // [esp-4h] [ebp-210h]
   _BYTE v66[500]; // [esp+0h] [ebp-20Ch] BYREF
-  int v67; // [esp+1F4h] [ebp-18h]
   int v68; // [esp+1F8h] [ebp-14h]
   int v69; // [esp+1FCh] [ebp-10h]
   int v70; // [esp+200h] [ebp-Ch]
@@ -2532,7 +2524,6 @@ LABEL_90:
         {
           v43 = sub_B1D57(v70);
           v69 = v43;
-          v67 = 361 * curColony_19F7A8;
           if ( colonies_192B18[curColony_19F7A8].boughtProgress && !(_WORD)v43 )
           {
 LABEL_95:

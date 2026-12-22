@@ -247,7 +247,7 @@ LABEL_12:
       a10);   /* wave 174: asm 0xA262C `mov [ebp+arg_46], eax` */
   }
   v54 = 17 * a5 + (uint8_t*)planets_1930D4;
-  if ( *(_BYTE *)(v54 + 15) && *(_BYTE *)(v54 + 15) != 11 )
+  if ( planets_1930D4[a5].special && planets_1930D4[a5].special != 11 )
   {
     if ( !(uint16_t)loc_46 )
     {
@@ -410,7 +410,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
     LOWORD(v15) = *(_WORD *)(v15 + (uint8_t*)ships_197F9C + 103);
     LOWORD(v18) = *(_WORD *)(v18 + 105);
     v57 = g_orion150 ? a5 : v18;   /* 1.50 A288B: mov [ebp+var_24], edi */
-    v19 = *(uint8_t *)(v17 + 38);
+    v19 = players_197F98[(int16_t)v16].color;
     LOWORD(v17) = (uint8_t)byte_10010[v19];
     v58 = v15;
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, (uint8_t)byte_10010[v19], v17 + 5), sizeof(v52));
@@ -740,7 +740,6 @@ void sub_A30C5(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
 {
   int16_t v7; // si
-  int16_t *v8; // eax
   int16_t v9; // dx
   int16_t v10; // cx
   int16_t v11; // ax
@@ -752,10 +751,9 @@ void sub_A30FD( int a1, int a2, int a3, int a4, int a5, int a6)
   v14 = a6 + a1 + a3 + 16;
   while ( 1 )
   {
-    v8 = (int16_t *)&dword_193184[v7];
-    v9 = *v8;
-    v10 = *((uint8_t *)v8 + 7);
-    if ( *v8 > -1 )
+    v9 = (int16_t)dword_193184[v7].unknown0;
+    v10 = dword_193184[v7].unknown2[5];
+    if ( (int16_t)dword_193184[v7].unknown0 > -1 )
     {
       v11 = planets_1930D4[v9].type;
       if ( v11 == 3 || v11 == 2 )
@@ -800,7 +798,6 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
   type_rec_193184 *v28; // eax
   int16_t v29; // si
   int16_t v30; // bx
-  int16_t *v31; // eax
   int16_t v32; // si
   int v33; // edx
   int16_t v34; // bx
@@ -970,9 +967,9 @@ void DrawStarSystemInfo_A31DA(int a1, int a2, int a3, int a4, int a5, int a6, in
     sub_A30C5((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
   v16 = 113 * (int16_t)v50 + (uint8_t*)stars_19306C;
-  if ( *(char *)(v16 + 41) > -1 )
+  if ( stars_19306C[(int16_t)v50].wormhole > -1 )
   {
-    LOWORD(v16) = *(char *)(v16 + 41);
+    LOWORD(v16) = stars_19306C[(int16_t)v50].wormhole;
     v92 = v16;
     qmemcpy(v71, BuildColorRamp_8E5C5(1u, 110, 115), sizeof(v71));
     SetFontStyle_120BB5(1, v71);
@@ -1040,15 +1037,14 @@ LABEL_29:
       v28 = &dword_193184[v24];
       v29 = *(_WORD *)(((char *)v28) + 2) + v101;
       v30 = *(_WORD *)(((char *)v28) + 4) + v103;
-      v31 = (int16_t *)(17 * v25 + (uint8_t*)planets_1930D4);
       v32 = v29 - 2;
-      v33 = *v31;
+      v33 = planets_1930D4[v25].colony;
       v34 = v30 - 2;
       if ( v33 > -1 )
       {
-        LOWORD(v33) = *v31;
+        LOWORD(v33) = planets_1930D4[v25].colony;
         v91 = v33;
-        if ( *((_BYTE *)v31 + 4) == 1 )
+        if ( planets_1930D4[v25].type == 1 )
         {
           v35 = (uint8_t)byte_199EC2[v27] / 2;
           v32 += v35;
@@ -1426,7 +1422,6 @@ void sub_A3FE6( int a1)
 void sub_A404E( int a1)
 {
   int v2; // edi
-  int v3; // eax
   int16_t *v4; // eax
   int16_t v5; // dx
   int v6; // eax
@@ -1481,7 +1476,7 @@ void sub_A404E( int a1)
     {
       v19 = 14 * v29;
       v20 = dword_193184;
-      *(_WORD *)((uint8_t*)dword_193184 + v19) = -1;
+      dword_193184[v29].unknown0 = -1;
       *(_WORD *)((uint8_t*)v20 + v19 + 2) = 999;
       *(_WORD *)((uint8_t*)v20 + v19 + 4) = 999;
     }

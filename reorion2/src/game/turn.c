@@ -1043,9 +1043,9 @@ int sub_ECB65(int a1, int a2)
   }
   result = 3753 * a1;
   if ( v3 == -1 )
-    *(_WORD *)((uint8_t*)players_197F98 + result + 41) = -1;
+    players_197F98[a1].homePlayerId = -1;
   else
-    *(_WORD *)((uint8_t*)players_197F98 + result + 41) = (uint16_t)colonies_192B18[v3].planet;
+    players_197F98[a1].homePlayerId = (uint16_t)colonies_192B18[v3].planet;
   return result;
 }
 
@@ -1285,7 +1285,7 @@ int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
   {
     v36 = 0;
     v30 = 125;
-    if ( *(_BYTE *)(v5 + 40) != 100 )
+    if ( players_197F98[a2].objective != 100 )
       v30 = 5 * (uint8_t)difficulty_199CB0 + 115;
     memset(v23, 0, sizeof(v23));
     v6 = 931;
@@ -1395,7 +1395,6 @@ void sub_ED260(int a1)
 #define v13 (*(int *)(blkED260_v10 + 12))
 #define v14 (*(int16_t *)(blkED260_v10 + 16))
   _BYTE v15[8]; // [esp+88h] [ebp+6Eh] BYREF
-  int v16; // [esp+90h] [ebp+76h]
   unsigned int v17; // [esp+94h] [ebp+7Ah]
   int v18; // [esp+98h] [ebp+7Eh]
 
@@ -1413,7 +1412,6 @@ void sub_ED260(int a1)
       if ( (v3[1] & 4) != 0 )
       {
         v4 = *(_DWORD *)v3 & 0xF;
-        v16 = 3753 * v4;
         if ( !players_197F98[v4].eliminated )
         {
           ++v2;
@@ -1539,8 +1537,8 @@ int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
   }
   else
   {
-    *(int16_t *)(v_rec + 306) = *(int16_t *)&v_B[10];   /* ED53D */
-    *(int16_t *)(v_rec + 304) = *(int16_t *)&v_B[12];
+    colonies_192B18[(int16_t)a3].tanks = *(int16_t *)&v_B[10];   /* ED53D */
+    colonies_192B18[(int16_t)a3].soldiers = *(int16_t *)&v_B[12];
     for ( v_bx = (int16_t)a2; v_bx > 0; )
     {
       v_idx = a1[--v_bx];

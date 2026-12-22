@@ -2606,9 +2606,9 @@ int sub_23B28( int a1)
   while ( 1 )
   {
     v4 = (uint8_t *)&ships_197F9C[v3];
-    if ( a1 == *(_WORD *)(v4 + 101) && !*(_BYTE *)(v4 + 100) )
+    if ( a1 == (uint16_t)ships_197F9C[v3].star && !ships_197F9C[v3].status )
     {
-      LOWORD(v4) = *(uint8_t *)(v4 + 16);
+      LOWORD(v4) = ships_197F9C[v3].design.size;
       v2 += v4 + 1;
     }
     if ( ++v3 >= 500 )
@@ -2994,7 +2994,7 @@ int sub_24511()
   {
     v3 = 3753 * i;
     v4 = v3 + (uint8_t*)players_197F98;
-    if ( !*(_BYTE *)(v3 + (uint8_t*)players_197F98 + 36) && *(_BYTE *)(v4 + 2233) == 1 )
+    if ( !players_197F98[i].eliminated && *(_BYTE *)(v4 + 2233) == 1 )
     {
       v5 = *(int16_t *)(v4 + 3699) / v0;
       if ( (int)Random_1247A0(0x3E8u) <= v5 )

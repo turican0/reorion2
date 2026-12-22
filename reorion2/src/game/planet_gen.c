@@ -660,7 +660,7 @@ int sub_8C6C0( int a1, int a2)
   v4 = sub_8BFA3(a1, a2);
   result = (uint8_t*)planets_1930D4;
   planets_1930D4[v2].colony = -1;
-  *(_BYTE *)(17 * v2 + result + 11) = v4;
+  planets_1930D4[v2].foodbase = v4;
   return result;
 }
 
@@ -800,7 +800,7 @@ char sub_8C840( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
   do
   {
     v9 = (uint8_t *)&stars_19306C[a1];
-    LOWORD(v9) = *(_WORD *)(2 * (int16_t)v31 + v9 + 74);
+    LOWORD(v9) = stars_19306C[a1].planetIndex[(int16_t)v31];
     v29 = v9;
     if ( (int16_t)v9 > -1 )
     {
@@ -873,7 +873,7 @@ LABEL_44:
           if ( v34 )
           {
             v14 = 113 * a1 + (uint8_t*)stars_19306C;
-            *(_BYTE *)(v14 + 40) = *a3;
+            stars_19306C[a1].special = *a3;
           }
           goto LABEL_56;
         }
@@ -884,7 +884,7 @@ LABEL_44:
           if ( v34 )
           {
             v14 = 113 * a1 + (uint8_t*)stars_19306C;
-            v16 = 17 * *(int16_t *)(v14 + 2 * v15 + 74);
+            v16 = 17 * stars_19306C[a1].planetIndex[v15];
             v17 = (uint8_t*)planets_1930D4;
             goto LABEL_49;
           }
@@ -904,7 +904,7 @@ LABEL_56:
         if ( !v34 )
           goto LABEL_56;
         v14 = (uint8_t *)&stars_19306C[a1];
-        v17 = 17 * *(int16_t *)(v14 + 2 * v19 + 74);
+        v17 = 17 * stars_19306C[a1].planetIndex[v19];
         v16 = (uint8_t*)planets_1930D4;
 LABEL_49:
         v18 = *a3;
@@ -931,8 +931,8 @@ LABEL_49:
           {
             v14 = (uint8_t *)&stars_19306C[a1];
             v21 = *a3;
-            planets_1930D4[*(int16_t *)(v14 + 2 * v20 + 74)].special = *a3;
-            *(_BYTE *)(v14 + 40) = v21;
+            planets_1930D4[stars_19306C[a1].planetIndex[v20]].special = *a3;
+            stars_19306C[a1].special = v21;
           }
           goto LABEL_56;
         }
@@ -1630,13 +1630,13 @@ int sub_8D6D6( int a1, int a2)
   if ( v24 <= -1 )
   {
     result = 113 * a1;
-    *(_BYTE *)((uint8_t*)stars_19306C + result + 41) = g_orion150 ? -1 : 0;   /* 1.50 8D89A: 0FFh */
+    stars_19306C[a1].wormhole = g_orion150 ? -1 : 0;   /* 1.50 8D89A: 0FFh */
   }
   else if ( g_orion150 && *(uint8_t *)(dseg + 0x3D3) )   /* 1.50 8D871..8D877: loc_F4B56 - byte_1783D3: no link */
   {
     stars_19306C[v24].wormhole = -1;
     result = 113 * a1;
-    *(_BYTE *)((uint8_t*)stars_19306C + result + 41) = -1;
+    stars_19306C[a1].wormhole = -1;
   }
   else
   {

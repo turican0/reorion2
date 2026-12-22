@@ -378,7 +378,6 @@ void sub_E65F8( int a1)
   unsigned int v3; // eax
   int16_t v4; // bx
   int16_t v5; // cx
-  int16_t *v6; // eax
   uint16_t v7; // ax
   int16_t v8; // dx
   type_ship *v9; // ebx
@@ -410,8 +409,7 @@ void sub_E65F8( int a1)
           v5 = *(_WORD *)(v1 + 2 * --v4 + 74);
           if ( v5 != -1 )
           {
-            v6 = (int16_t *)&planets_1930D4[v5];
-            if ( *v6 == -1 )
+            if ( planets_1930D4[v5].colony == -1 )
             {
               v7 = sub_D27A7(&planets_1930D4[v5], &players_197F98[a1]);
               if ( v7 > v12 )
@@ -693,7 +691,6 @@ int sub_E6BCD( int a1, int a2)
   type_star *v3; // ebx
   int v4; // edi
   type_colony *v5; // ebx
-  int v6; // edx
   int16_t v8; // [esp+0h] [ebp-14h]
   int v9; // [esp+4h] [ebp-10h]
   int v10; // [esp+8h] [ebp-Ch]
@@ -715,8 +712,7 @@ int sub_E6BCD( int a1, int a2)
     --v5;
     if ( (int16_t)*((char *)v5) == v8 )   /* E6C26 movsx ax, byte [ebx] / cmp ax, [var_14] */
     {
-      v6 = 17 * v5->planet;
-      v12 = *(uint8_t *)(v6 + (uint8_t*)planets_1930D4 + 2);   /* E6C3C movzx si, byte */
+      v12 = planets_1930D4[v5->planet].star;   /* E6C3C movzx si, byte */
       if ( (uint16_t)v12 != (uint16_t)a2 && (uint16_t)v12 != (uint16_t)v4 )   /* cmp si, cx / cmp si, di */
       {
         if ( !(uint16_t)GetBit_1276F0(stars_19306C[a2].blackHoleBlocks, v12)
@@ -1468,7 +1464,6 @@ char sub_E7B79(int a1, int a2)
   char v12; // al
   _BYTE v13[400]; // [esp+0h] [ebp-19Ch] BYREF
   type_player *v14; // [esp+190h] [ebp-Ch]
-  int v15; // [esp+194h] [ebp-8h]
   char v16; // [esp+198h] [ebp-4h]
 
   v16 = 1;
@@ -1476,7 +1471,6 @@ char sub_E7B79(int a1, int a2)
   {
     v4 = sprintf(v13, (char *)&off_17A034, dword_1AA3CC);
     v5 = v4 + (int)(intptr_t)v13;
-    v15 = 3753 * a1;
     v6 = 0;
     v7 = players_197F98[a1].foreignPolicies[a2];
     if ( v7 && v7 <= 3u )
@@ -2207,11 +2201,11 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
 
   v5 = (char *)&colonies_192B18[a3];
   v6 = ships_197F9C[*a1].owner;
-  v27 = (uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v5 + 2);
-  v8 = v27[2];
-  v7 = *v5;
+  v27 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a3].planet;
+  v8 = planets_1930D4[colonies_192B18[a3].planet].star;
+  v7 = colonies_192B18[a3].owner;
   v16 = 0;
-  if ( v5[6] )
+  if ( colonies_192B18[a3].isOutpost )
   {
     a4[12] = 1;
     DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
@@ -2221,7 +2215,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
   if ( v6 >= 8 )   /* E8853: monsters */
   {
     if ( (uint16_t)v6 >= 10 && (uint16_t)v6 <= 14 )
-      sub_F9711(v6, *(int16_t *)(v5 + 2), -1);
+      sub_F9711(v6, colonies_192B18[a3].planet, -1);
     memset(a4 + 15, 0, 73);
     a4[15] = (char)v6;
     a4[16] = (char)a3;
@@ -2293,12 +2287,12 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         v13 = 1;
         break;
       case 1:   /* E8AD1 */
-        v14 = *(uint8_t *)(v5 + 10);
+        v14 = colonies_192B18[a3].population;
         a4[0x276] = 1;
         DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 2);
         PlayPlanetDestroyedFinale_C6513();
         --dword_1AA3E0[v7].unknown0[7];
-        v27 = (uint8_t*)planets_1930D4 + 17 * *(int16_t *)(v5 + 2);
+        v27 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a3].planet;
         v27[4] = 1;
         if ( v27[15] )
         {
@@ -2341,7 +2335,7 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         if ( *(int16_t *)(a4 + 0x272) )
           ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), *(int16_t *)(a4 + 0x274));
         AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, 0);
-        if ( *v5 == v6 )
+        if ( colonies_192B18[a3].owner == v6 )
         {
           ++dword_1AA3E0[v6].unknown0[7];
           --dword_1AA3E0[v7].unknown0[7];
@@ -2353,8 +2347,8 @@ void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
         sub_ECF41(v5, v6, (int)(intptr_t)(a4 + 0x58), v14);
         a4[0x6CD] = 1;
         if ( *(int16_t *)(a4 + 0x272) )
-          ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), *(int16_t *)(v5 + 2));
-        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(uint8_t *)(v5 + 10));
+          ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), colonies_192B18[a3].planet);
+        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, colonies_192B18[a3].population);
         ++dword_1AA3E0[v6].unknown0[7];
         v13 = 1;
         --dword_1AA3E0[v7].unknown0[7];
@@ -3017,7 +3011,7 @@ int sub_E9CD3(int a1, int a2, int a3)
   SetShipsDestination_FFD08(v11, v7, v10);
   result = (uint8_t *)&players_197F98[a1];
   v9 = dword_1AA3B4;
-  *(_DWORD *)(result + 50) -= 500;
+  players_197F98[a1].bc -= 500;
   *(_BYTE *)(v9 + a2) &= ~0x10u;
   return result;
 }
@@ -3983,7 +3977,6 @@ int16_t sub_EB192(int a1)
   int v24; // [esp+44h] [ebp-1Ch]
   int v25; // [esp+48h] [ebp-18h]
   int v26; // [esp+4Ch] [ebp-14h]
-  int v27; // [esp+50h] [ebp-10h]
   int v28; // [esp+54h] [ebp-Ch]
   int v29; // [esp+58h] [ebp-8h]
   char v30; // [esp+5Ch] [ebp-4h]
@@ -4055,14 +4048,13 @@ int16_t sub_EB192(int a1)
   {
     --v13;
     v14 = 0;
-    v27 = 3753 * v13 + (uint8_t*)players_197F98 + 1412;
     v15 = numPlayers_199998;
     while ( v15 > 0 )
     {
       --v15;
       v28 = v13;
       v18 = v22[8 * v13 + v15];
-      if ( v18 != *(_BYTE *)(v15 + v27) )
+      if ( v18 != players_197F98[v13].playerContacts[v15] )
       {
         v14 = 1;
         if ( !v18 )
@@ -4328,22 +4320,22 @@ int16_t sub_EB87D(int a1)
   {
     HIWORD(v4) = HIWORD(stars_19306C);
     v0 = (uint8_t *)&stars_19306C[i];
-    if ( *(_BYTE *)(v0 + 22) != 6 )
+    if ( stars_19306C[i].spectralClass != 6 )
     {
-      LOWORD(v4) = *(_WORD *)(v0 + 15);
+      LOWORD(v4) = stars_19306C[i].x;
       v5 = 0;
-      LOWORD(v0) = *(_WORD *)(v0 + 17);
+      LOWORD(v0) = stars_19306C[i].y;
       v16 = v4;
       v15 = v0;
       while ( v5 < i )
       {
         HIWORD(v6) = HIWORD(stars_19306C);
         v0 = (uint8_t *)&stars_19306C[v5];
-        if ( *(_BYTE *)(v0 + 22) != 6 )
+        if ( stars_19306C[v5].spectralClass != 6 )
         {
           v11 = 0;
-          LOWORD(v6) = *(_WORD *)(v0 + 15);
-          LOWORD(v0) = *(_WORD *)(v0 + 17);
+          LOWORD(v6) = stars_19306C[v5].x;
+          LOWORD(v0) = stars_19306C[v5].y;
           v13 = v6;
           v12 = v0;
           while ( 1 )

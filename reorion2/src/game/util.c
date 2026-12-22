@@ -1008,7 +1008,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int a2, _BYTE *a3)
       continue;
     v11 = (int16_t *)(129 * v10 + (uint8_t*)ships_197F9C);
     v12 = GetShipSpeed_FF496((int)v11);
-    v13 = v11[58];
+    v13 = (int16_t)ships_197F9C[v10].officer;
     v40 = v12;
     if ( v13 != -1 )
     {
@@ -1183,7 +1183,7 @@ int sub_FFBD6( int a1, int a2, int a3)
     return 1;
   }
   v7 = 3753 * a1;
-  LOWORD(v7) = *(uint8_t *)((uint8_t*)players_197F98 + v7 + 1440);
+  LOWORD(v7) = players_197F98[a1].unknown1420[20];
   v13 = v7;
   v8 = 0;
   v9 = a1;
@@ -1301,8 +1301,8 @@ int sub_FFDDA(int a1, int a2)
   *(_WORD *)(a1 + 101) = a2;
   v3 = stars_19306C;
   result = (uint8_t *)&stars_19306C[a2];
-  *(_WORD *)(a1 + 103) = *(_WORD *)(result + 15);
-  *(_WORD *)(a1 + 105) = *(_WORD *)(result + 17);
+  *(_WORD *)(a1 + 103) = stars_19306C[a2].x;
+  *(_WORD *)(a1 + 105) = stars_19306C[a2].y;
   v5 = 113 * *(int16_t *)(a1 + 101);
   *(_BYTE *)(a1 + 127) = 0;
   if ( g_orion150 )   /* 1.50 0FFE12: sub_1E388C */
@@ -1315,7 +1315,7 @@ int sub_FFDDA(int a1, int a2)
   }
   else
   {
-    if ( *(_BYTE *)(result + 40) == 11 && !*(_BYTE *)(result + 51) )
+    if ( stars_19306C[a2].special == 11 && !stars_19306C[a2].visited )
       sub_233B8(*(_BYTE *)(a1 + 99));
     if ( *(_BYTE *)(a1 + 17) == 1 || *(_BYTE *)(a1 + 17) == 4 )
     {

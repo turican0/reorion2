@@ -3750,11 +3750,11 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
     v8 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v5, mainPool_192ED4);
     v9 = ((int)(intptr_t)mainPool_192ED4);
     v10 = v5 + 1;
-    *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090)) = v8;
+    dword_19C090[v6].unknown0 = v8;
     v11 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v9);
     v12 = ((int)(intptr_t)mainPool_192ED4);
     ++v10;
-    *(_DWORD *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 4) = v11;
+    dword_19C090[v6].unknown4 = v11;
     v13 = LbxReloadNext_126B42(aMainmenuLbx, (int16_t)v10, v12);
     v14 = dword_19C090;
     ++v6;

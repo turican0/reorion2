@@ -352,7 +352,7 @@ int sub_DCCCC(char *a1)
   v11 = *a1;
   v2 = 113 * planets_1930D4[*((int16_t *)a1 + 1)].star;
   v3 = v2 + (uint8_t*)stars_19306C;
-  v4 = *(char *)(v2 + (uint8_t*)stars_19306C + v11 + 66);
+  v4 = stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star].officerIndex[v11];
   v10 = -1;
   if ( v4 != -1 )
   {
@@ -2103,7 +2103,7 @@ char sub_DEE1B(char *a1, char *a2)
         v2[251] = v64;
       }
       v66 = 3753 * *v2;
-      if ( *(_BYTE *)(v66 + (uint8_t*)players_197F98 + 40) != 100 )
+      if ( players_197F98[*v2].objective != 100 )
         v2[251] += (v4 * (uint8_t)difficulty_199CB0
                   + 4
                   - (__CFSHL__((v4 * (uint8_t)difficulty_199CB0 + 4) >> 31, 3)
@@ -2138,7 +2138,6 @@ char sub_DEE1B(char *a1, char *a2)
         }
         if ( v63 != -1 )
         {
-          v66 = 59 * v63;
           v11 = &leaders_1930DC[v63];
           v12 = 0;
           if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 2) != 0 )
@@ -2583,10 +2582,10 @@ void sub_DF8F0( int a1, char *a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   HIWORD(v3) = HIWORD(players_197F98);
   v4 = (_WORD *)&players_197F98[a1];
-  LOWORD(a3) = 5 * v4[32];
+  LOWORD(a3) = 5 * (uint16_t)players_197F98[a1].settlersFreighted;
   v37 = 0;
   v39 = 0;
-  LOWORD(v3) = v4[27];
+  LOWORD(v3) = players_197F98[a1].totalFreighters;
   v5 = 0;
   v46 = 0;
   v6 = v3 - a3;
@@ -2627,7 +2626,7 @@ void sub_DF8F0( int a1, char *a2, int a3)
     }
     ++v46;
   }
-  v4[88] = v5 - v39;
+  players_197F98[a1].surplusFood = v5 - v39;
   if ( (int16_t)v5 < (int16_t)v39 || (int16_t)v6 < (int16_t)v39 )
   {
     v40 = v6;

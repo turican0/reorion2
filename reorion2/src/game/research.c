@@ -2056,7 +2056,7 @@ int sub_10F8ED( int a1)
   {
     result = 3753 * a1 + (uint8_t*)players_197F98;
     v4 = (int16_t)v2++;
-    ++*(_BYTE *)(v4 + result + 540);
+    ++players_197F98[a1].hyperTechLevels[v4];
   }
   while ( (int16_t)v2 < 8 );
   return result;

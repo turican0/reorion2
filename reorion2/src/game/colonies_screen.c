@@ -715,7 +715,7 @@ void DrawColoniesRow_C3111( int a1_idx)
 
   v3 = word_1A0534[a1_idx];
   v4 = 361 * v3;
-  LOWORD(v4) = *(_WORD *)((uint8_t*)colonies_192B18 + v4 + 2);
+  LOWORD(v4) = colonies_192B18[v3].planet;
   v36 = v4;
   SetFontEffectColors_120DED(80, 80);
   if ( v3 == word_182AB7 )
@@ -1229,7 +1229,7 @@ void DrawSelectedColonyInfo_C3B3C()
     v1 = (uint8_t *)&colonies_192B18[word_182AB7];
     v21 = 349;
     v2 = 0;
-    v3 = *(_BYTE *)(v1 + 226);
+    v3 = colonies_192B18[word_182AB7].climate;
     LOWORD(v1) = *(_WORD *)(v1 + 2);
     v22 = v3;
     v20 = v1;
@@ -1457,7 +1457,7 @@ LABEL_5:
       if ( word_1A0598[i] == -*a1 )
       {
         v10 = 17 * colonies_192B18[word_1A0534[i]].planet;
-        word_199830 = *(uint8_t *)(v10 + (uint8_t*)planets_1930D4 + 2);
+        word_199830 = planets_1930D4[colonies_192B18[word_1A0534[i]].planet].star;
         LOWORD(v10) = *(uint8_t *)(v10 + (uint8_t*)planets_1930D4 + 3);
         byte_18315F = 1;
         word_199832 = v10;
@@ -1873,7 +1873,7 @@ int sub_C48EF( int a1, int a2)
     for ( i = 0; i < 5; ++i )
     {
       v6 = 113 * a1 + (uint8_t*)stars_19306C;
-      LOWORD(v6) = *(_WORD *)(v6 + 2 * i + 74);
+      LOWORD(v6) = stars_19306C[a1].planetIndex[i];
       if ( (int16_t)v6 != -1 )
       {
         v7 = planets_1930D4[(int16_t)v6].colony;
@@ -1904,7 +1904,6 @@ int sub_C49C9(int a1, int a2)
   int16_t v2; // di
   int16_t v3; // si
   int16_t v4; // cx
-  int16_t *v5; // eax
   int v6; // edx
   uint8_t v7; // al
   type_planet *v8; // eax
@@ -1937,10 +1936,9 @@ int sub_C49C9(int a1, int a2)
     v4 = (uint16_t)stars_19306C[(int16_t)v17].planetIndex[(int16_t)v21];
     if ( v4 == -1 )
       goto LABEL_14;
-    v5 = (int16_t *)&planets_1930D4[v4];
-    v6 = *v5;
+    v6 = planets_1930D4[v4].colony;
     if ( v6 == -1 )
-      v7 = *((_BYTE *)v5 + 8);
+      v7 = planets_1930D4[v4].climate;
     else
       v7 = colonies_192B18[v6].climate;
     v22 = v7;
@@ -2159,7 +2157,6 @@ unsigned int sub_C4ED1( int a1, int a2, int a3)
 void sub_C500B(int a1, int a2)
 {
   int16_t v3; // ax
-  int16_t *v4; // eax
   int v5; // edx
   uint8_t v6; // dl
   int16_t i; // cx
@@ -2175,10 +2172,9 @@ void sub_C500B(int a1, int a2)
   v13 = v3;
   if ( v3 != -1 )
   {
-    v4 = (int16_t *)&planets_1930D4[v3];
-    v5 = *v4;
+    v5 = planets_1930D4[v3].colony;
     if ( v5 == -1 )
-      v6 = *((_BYTE *)v4 + 8);
+      v6 = planets_1930D4[v3].climate;
     else
       v6 = colonies_192B18[v5].climate;
     for ( i = 0; ; ++i )

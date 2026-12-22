@@ -45,7 +45,7 @@ int sub_58F4A( int a1)
   sub_5B4CD((char *)(v1 + (uint8_t*)players_197F98 + 2207));
   sub_59053(0, 6, v1);
   v3 = 100;
-  if ( *(_BYTE *)(v1 + (uint8_t*)players_197F98 + 341) == 3 )
+  if ( players_197F98[a1].techs[62] == 3 )
     word_19B766 += 4;
   if ( word_19B766 > 0 )
     return 10 * word_19B766 + 100;
@@ -1769,7 +1769,7 @@ void sub_5B0AA( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v3 = 3753 * a1;
   v2 = players_197F98[0].traits[v3];
-  if ( *(_BYTE *)(v3 + (uint8_t*)players_197F98 + 40) == 100 )
+  if ( players_197F98[a1].objective == 100 )
   {
     MemCopy_12779E((_BYTE *)(v3 + (uint8_t*)players_197F98 + 2239), (_BYTE *)(v3 + (uint8_t*)players_197F98 + 2208), 0x1Eu);
     players_197F98[0].unknown2238[v3] = v2 & 0xE;

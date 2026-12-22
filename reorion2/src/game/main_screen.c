@@ -1757,7 +1757,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     if ( word_19C18A != -1 )
     {
       v1 = 113 * word_19C18A;
-      if ( *(_BYTE *)(v1 + (uint8_t*)stars_19306C + 22) != 6 )
+      if ( stars_19306C[word_19C18A].spectralClass != 6 )
       {
         sub_87AF9(word_19C18A);
         byte_199F31 += byte_199F30;
@@ -2846,7 +2846,7 @@ int16_t sub_86076( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 113 * a1;
-  if ( *(_BYTE *)((uint8_t*)stars_19306C + v2 + 22) != 6 )
+  if ( stars_19306C[a1].spectralClass != 6 )
   {
     sub_87AF9(a1);
     byte_199F31 += byte_199F30;
@@ -3003,7 +3003,7 @@ void MainScreen_86188(char *a1)
     v5 = (uint8_t*)stars_19306C;
     stars_19306C[v4].unknown100[0] = -1;
     ++v3;
-    *(_BYTE *)(v5 + 113 * v4 + 101) = -1;
+    stars_19306C[v4].unknown100[1] = -1;
   }
   while ( (int16_t)v3 < 72 );
   word_19C164 = 0;
@@ -3548,7 +3548,7 @@ LABEL_207:
         v5 = (uint8_t*)stars_19306C;
         stars_19306C[v45].unknown100[0] = -1;
         ++v44;
-        *(_BYTE *)(v5 + 113 * v45 + 101) = -1;
+        stars_19306C[v45].unknown100[1] = -1;
       }
       while ( (int16_t)v44 < 72 );
       word_19C164 = 0;
@@ -3841,7 +3841,6 @@ int sub_87768( int a1, int a2, int a3, int a4)
   v31 = a3;
   v5 = a1;
   GetMapZoomIndex_79917();
-  v30 = 113 * v5;
   v6 = stars_19306C[v5].size;
   v7 = (int16_t)(v6 + GetMapZoomIndex_79917());
   LOWORD(v7) = word_1931AC[v7];
@@ -5705,7 +5704,7 @@ int UpdateStarDisplayOwners2_8A503()
   {
     v1 = GetStarDisplayOwner_7A1A8(i, currentPlayer_19999C);
     result = 113 * i;
-    *(_BYTE *)((uint8_t*)stars_19306C + result + 20) = v1;
+    stars_19306C[i].owner = v1;
   }
   return result;
 }
@@ -5737,7 +5736,7 @@ int sub_8A552( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 3753 * a1;
   v3 = players_197F98;
-  *(_BYTE *)((uint8_t*)players_197F98 + result + 3689) = 1;
+  players_197F98[a1].unknown3680[9] = 1;
   *(_BYTE *)((uint8_t*)v3 + result + 3703) = a2;
   return result;
 }
@@ -6363,7 +6362,7 @@ void sub_8B2DE()
     {
       v8 = GetFleetFirstShip_78013(i);
       v3 = 129 * v8 + (uint8_t*)ships_197F9C;
-      if ( *(_BYTE *)(v3 + 17) == 1 )
+      if ( ships_197F9C[v8].design.type == 1 )
       {
         LOBYTE(v2) = 1;
         v11 = v8;
@@ -6557,7 +6556,7 @@ int sub_8B7A5(int16_t *a1)
   if ( v6 > -1 )
   {
     v4 = 17 * v6;
-    v7 = *(_WORD *)(v4 + (uint8_t*)planets_1930D4);
+    v7 = (uint16_t)planets_1930D4[v6].colony;
     if ( v7 > -1 )
     {
       v8 = v7;

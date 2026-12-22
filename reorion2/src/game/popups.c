@@ -523,7 +523,6 @@ int sub_C760E(int a1, int a2, char *a3)
   char *v3; // ebx
   int16_t i; // cx
   uint8_t v4; // [ebp-4h]
-  uint8_t *v5;
   int v6;
 
   a1 = (int16_t)a1;   /* eax spilled to var_C (word ptr): read as a word */
@@ -548,10 +547,9 @@ int sub_C760E(int a1, int a2, char *a3)
   }
   if ( a2 == 47 )
   {
-    v5 = (uint8_t *)&players_197F98[(int16_t)a1];
-    if ( !(*(char *)(v5 + 2207) % 2) )
+    if ( !((int8_t)players_197F98[(int16_t)a1].traits[0] % 2) )
     {
-      v6 = sprintf(v3, (char *)GetEString_CDF5C(207), (char *)(intptr_t)dword_192228[(int16_t)(*(char *)(v5 + 2207) + 1)]);
+      v6 = sprintf(v3, (char *)GetEString_CDF5C(207), (char *)(intptr_t)dword_192228[(int16_t)((int8_t)players_197F98[(int16_t)a1].traits[0] + 1)]);
       v3 += v6;
     }
   }
@@ -1576,7 +1574,7 @@ int sub_C8D56( int a1)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 113 * a1;
   result = v1 + (uint8_t*)stars_19306C;
-  if ( (((int)*(uint8_t *)(v1 + (uint8_t*)stars_19306C + 52) >> currentPlayer_19999C) & 1) != 0 )
+  if ( (((int)stars_19306C[a1].justVisited >> currentPlayer_19999C) & 1) != 0 )
   {
     byte_1831AE = sub_FD875(result, currentPlayer_19999C);
     result = v1 + (uint8_t*)stars_19306C;

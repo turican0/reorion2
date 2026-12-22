@@ -792,9 +792,9 @@ int sub_9E9DA( int a1)
   for ( i = 0; i < numColonies_199996; ++i )
   {
     v4 = 361 * i + (uint8_t*)colonies_192B18;
-    if ( *(char *)v4 == a1 )
+    if ( colonies_192B18[i].owner == a1 )
     {
-      LOWORD(v4) = *(uint8_t *)(v4 + 10);
+      LOWORD(v4) = colonies_192B18[i].population;
       v2 += v4;
     }
   }
@@ -1873,7 +1873,7 @@ void sub_9FCF0( int a1)
       {
         v9 = 361 * v8;
         v12 = v9 + (uint8_t*)colonies_192B18;
-        LOWORD(v9) = *(uint8_t *)(v9 + (uint8_t*)colonies_192B18 + 10);
+        LOWORD(v9) = colonies_192B18[v8].population;
         if ( (int16_t)v9 <= j || v29 )
           break;
         v10 = players_197F98[*(_DWORD *)(v12 + 4 * j + 12) & 0xF].picture;

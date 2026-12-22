@@ -429,7 +429,7 @@ char LogAntaranShips_643A0(int a1)
       v31 = 1;
       continue;
     }
-    CreateAntaranDesign_5514C((int)v21, v8);
+    CreateAntaranDesign_5514C((type_ship_design *)v21, v8);
     if ( (int16_t)v30 )
     {
       v11 = (int16_t)sub_100010(8, v21, (int16_t)v27, (int16_t)v28);

@@ -944,7 +944,7 @@ int sub_102633(int a1, int a2)
       if ( (_BYTE)result == 1 )
       {
         result = 3753 * i;
-        if ( !*(_BYTE *)((uint8_t*)players_197F98 + result + 36) )
+        if ( !players_197F98[i].eliminated )
         {
           v4 = 0;
           for ( result = 0; (int16_t)result < word_199934 && !v4; ++result )

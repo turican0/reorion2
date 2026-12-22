@@ -124,12 +124,9 @@ void sub_54FBF( int a1)
 {
   bool v2; // ecx
   int16_t i; // cx
-  int v4; // ebx
   int16_t v5; // dx
   int16_t v6; // di
   int16_t v7; // bx
-  int v8; // edx
-  int v9; // [esp+4h] [ebp-Ch]
   int v10; // [esp+8h] [ebp-8h]
   int v11; // [esp+Ch] [ebp-4h]
 
@@ -139,11 +136,9 @@ void sub_54FBF( int a1)
   {
     for ( i = 0; i < 6; ++i )
     {
-      v4 = 99 * i;
-      v9 = 3753 * a1;
-      MemClear_127776((_BYTE *)(v4 + v9 + (uint8_t*)players_197F98 + 806), 0x63u);
+      MemClear_127776((_BYTE *)&players_197F98[a1].blueprints[i], sizeof(type_ship_design));
       v5 = i;
-      InitShipDesign_57871(a1, v5, v9 + (uint8_t*)players_197F98 + 806 + v4);
+      InitShipDesign_57871(a1, v5, &players_197F98[a1].blueprints[i]);
     }
   }
   else
@@ -151,29 +146,28 @@ void sub_54FBF( int a1)
     combatViewX_1998F0 = -1000;
     v6 = 1;
     v11 = 1 - v2;
-    sub_616A5(a1, 3753 * a1 + (uint8_t*)players_197F98 + 806, 0);
+    sub_616A5(a1, &players_197F98[a1].blueprints[0], 0);
     combatViewX_1998F0 = 0;
     do
     {
       v10 = a1;
       v7 = v11++;
-      v8 = 99 * v6++ + (uint8_t*)&players_197F98[v10] + 806;
-      sub_616A5(a1, v8, v7);
+      sub_616A5(a1, &players_197F98[v10].blueprints[v6++], v7);
     }
     while ( v6 < (g_orion150 ? 6 : 5) );   /* 1.50 550C9: cmp di, 6 */
     if ( players_197F98[v10].objective == 100 )
     {
       if ( !g_orion150 )   /* 1.50 550E6: nop */
-        MemClear_127776((_BYTE *)((uint8_t*)&players_197F98[v10] + 1301), 0x63u);
+        MemClear_127776((_BYTE *)&players_197F98[v10].selectedBlueprint, sizeof(type_ship_design));
     }
     else
     {
-      sub_616A5(a1, (uint8_t*)&players_197F98[v10] + 1301, 5);
+      sub_616A5(a1, &players_197F98[v10].selectedBlueprint, 5);
       GetShipName_6C897(
         players_197F98[v10].picture,
         players_197F98[v10].selectedBlueprint.size,
         (int8_t)players_197F98[v10].selectedBlueprint.picture % 8,
-        (char *)((uint8_t*)&players_197F98[v10] + 1301));
+        players_197F98[v10].selectedBlueprint.name);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
@@ -181,12 +175,12 @@ void sub_54FBF( int a1)
 
 
 //----- (0005514C) --------------------------------------------------------
-char CreateAntaranDesign_5514C(int a1, int a2)
+char CreateAntaranDesign_5514C(type_ship_design *a1, int a2)
 {
-  int v2; // ebx
+  int driveRow; // eax
   int v3; // ecx
   unsigned int v4; // edx
-  int v5; // ebx
+  char baseSpeed; // al
   unsigned int v6; // edx
   int v7; // ecx
   unsigned int v8; // edx
@@ -196,66 +190,64 @@ char CreateAntaranDesign_5514C(int a1, int a2)
   switch ( a2 )
   {
     case 0:
-      v2 = a1;
-      MemClear_127776((_BYTE *)a1, 0x63u);
-      strcpy((char *)a1, "Raider");
-      *(_BYTE *)(a1 + 17) = 0;
-      *(_BYTE *)(a1 + 18) = 0;
-      *(_BYTE *)(a1 + 21) = 5;
-      *(_BYTE *)(a1 + 16) = 0;
-      *(_BYTE *)(a1 + 22) = 6;
-      *(_BYTE *)(a1 + 20) = 1;
-      *(_BYTE *)(a1 + 19) = 5;
-      *(_WORD *)(a1 + 28) = 4;
-      *(_BYTE *)(a1 + 32) = 1;
-      *(_WORD *)(a1 + 33) = 0;
-      *(_BYTE *)(a1 + 35) = 0;
-      *(_BYTE *)(a1 + 30) = 2;
-      *(_BYTE *)(a1 + 31) = 2;
-      *(_WORD *)(a1 + 36) = 24;
-      *(_BYTE *)(a1 + 40) = Hook150_CodeByte(0x553C1, 15);
-      *(_WORD *)(a1 + 41) = 0;
-      *(_BYTE *)(a1 + 43) = 0;
-      *(_BYTE *)(a1 + 38) = 1;
-      *(_BYTE *)(a1 + 39) = 1;
-      SetBit_127712(a1 + 23, 7u);
-      SetBit_127712(v2 + 23, 0x18u);
+      MemClear_127776((_BYTE *)a1, sizeof(*a1));
+      strcpy(a1->name, "Raider");
+      a1->type = 0;
+      a1->shield = 0;
+      a1->computer = 5;
+      a1->size = 0;
+      a1->armor = 6;
+      a1->speed = 1;
+      a1->drive = 5;
+      a1->weapons[0].type = 4;
+      a1->weapons[0].arc = 1;
+      a1->weapons[0].mods = 0;
+      a1->weapons[0].ammo = 0;
+      a1->weapons[0].maxCount = 2;
+      a1->weapons[0].workingCount = 2;
+      a1->weapons[1].type = 24;
+      a1->weapons[1].arc = Hook150_CodeByte(0x553C1, 15);
+      a1->weapons[1].mods = 0;
+      a1->weapons[1].ammo = 0;
+      a1->weapons[1].maxCount = 1;
+      a1->weapons[1].workingCount = 1;
+      SetBit_127712(a1->specials, 7u);
+      SetBit_127712(a1->specials, 0x18u);
       if ( (uint8_t)difficulty_199CB0 > 2u )
-        SetBit_127712(v2 + 23, 9u);
-      a1 = 46 * *(uint8_t *)(v2 + 19);
-      *(_BYTE *)(v2 + 92) = 0;
+        SetBit_127712(a1->specials, 9u);
+      driveRow = 46 * a1->drive;
+      a1->picture = 0;
       goto LABEL_5;
     case 1:
-      v2 = a1;
-      MemClear_127776((_BYTE *)a1, 0x63u);
-      strcpy((char *)a1, "Marauder");
-      *(_BYTE *)(a1 + 17) = 0;
-      *(_BYTE *)(a1 + 18) = 0;
-      *(_BYTE *)(a1 + 21) = 5;
-      *(_BYTE *)(a1 + 16) = 1;
-      *(_BYTE *)(a1 + 22) = 6;
-      *(_BYTE *)(a1 + 20) = 1;
-      *(_BYTE *)(a1 + 19) = 5;
-      *(_WORD *)(a1 + 28) = 4;
-      *(_BYTE *)(a1 + 32) = 1;
-      *(_WORD *)(a1 + 33) = 0;
-      *(_BYTE *)(a1 + 35) = 0;
-      *(_BYTE *)(a1 + 30) = 3;
-      *(_BYTE *)(a1 + 31) = 3;
-      *(_WORD *)(a1 + 36) = 4;
-      *(_BYTE *)(a1 + 40) = 1;
-      *(_WORD *)(a1 + 41) = 2;
-      *(_BYTE *)(a1 + 43) = 0;
-      *(_BYTE *)(a1 + 38) = 1;
-      *(_BYTE *)(a1 + 39) = 1;
-      *(_WORD *)(a1 + 44) = 24;
-      *(_BYTE *)(a1 + 48) = Hook150_CodeByte(0x556D5, 15);
-      *(_WORD *)(a1 + 49) = 0;
-      *(_BYTE *)(a1 + 51) = 10;
-      *(_BYTE *)(a1 + 46) = 1;
-      *(_BYTE *)(a1 + 47) = 1;
-      SetBit_127712(a1 + 23, 7u);
-      SetBit_127712(v2 + 23, 0x18u);
+      MemClear_127776((_BYTE *)a1, sizeof(*a1));
+      strcpy(a1->name, "Marauder");
+      a1->type = 0;
+      a1->shield = 0;
+      a1->computer = 5;
+      a1->size = 1;
+      a1->armor = 6;
+      a1->speed = 1;
+      a1->drive = 5;
+      a1->weapons[0].type = 4;
+      a1->weapons[0].arc = 1;
+      a1->weapons[0].mods = 0;
+      a1->weapons[0].ammo = 0;
+      a1->weapons[0].maxCount = 3;
+      a1->weapons[0].workingCount = 3;
+      a1->weapons[1].type = 4;
+      a1->weapons[1].arc = 1;
+      a1->weapons[1].mods = 2;
+      a1->weapons[1].ammo = 0;
+      a1->weapons[1].maxCount = 1;
+      a1->weapons[1].workingCount = 1;
+      a1->weapons[2].type = 24;
+      a1->weapons[2].arc = Hook150_CodeByte(0x556D5, 15);
+      a1->weapons[2].mods = 0;
+      a1->weapons[2].ammo = 10;
+      a1->weapons[2].maxCount = 1;
+      a1->weapons[2].workingCount = 1;
+      SetBit_127712(a1->specials, 7u);
+      SetBit_127712(a1->specials, 0x18u);
       if ( (uint8_t)difficulty_199CB0 <= 3u )
       {
         if ( (uint8_t)difficulty_199CB0 <= 2u )
@@ -266,60 +258,59 @@ char CreateAntaranDesign_5514C(int a1, int a2)
       {
         v4 = 21;
       }
-      SetBit_127712(v2 + 23, v4);
+      SetBit_127712(a1->specials, v4);
 LABEL_11:
-      a1 = 46 * *(uint8_t *)(v2 + 19);
-      *(_BYTE *)(v2 + 92) = 1;
+      driveRow = 46 * a1->drive;
+      a1->picture = 1;
 LABEL_5:
-      v3 = *(uint8_t *)(v2 + 16);
-      *(_BYTE *)(v2 + 93) = 8;
-      LOBYTE(v3) = byte_17FE90[v3 + a1];
-      *(_WORD *)(v2 + 94) = 500;
-      *(_BYTE *)(v2 + 96) = v3;
-      return a1;
+      v3 = a1->size;
+      a1->builder = 8;
+      LOBYTE(v3) = byte_17FE90[v3 + driveRow];
+      a1->cost = 500;
+      a1->baseCombatSpeed = v3;
+      return 0;
     case 2:
-      v5 = a1;
-      MemClear_127776((_BYTE *)a1, 0x63u);
-      strcpy((char *)a1, "Intruder");
-      *(_BYTE *)(a1 + 17) = 0;
-      *(_BYTE *)(a1 + 18) = 0;
-      *(_BYTE *)(a1 + 21) = 5;
-      *(_BYTE *)(a1 + 16) = 2;
-      *(_BYTE *)(a1 + 22) = 6;
-      *(_BYTE *)(a1 + 20) = 1;
-      *(_BYTE *)(a1 + 19) = 5;
-      *(_WORD *)(a1 + 28) = 4;
-      *(_BYTE *)(a1 + 32) = 1;
-      *(_WORD *)(a1 + 33) = 0;
-      *(_BYTE *)(a1 + 35) = 0;
-      *(_BYTE *)(a1 + 30) = 4;
-      *(_BYTE *)(a1 + 31) = 4;
-      *(_WORD *)(a1 + 36) = 4;
-      *(_BYTE *)(a1 + 40) = 1;
-      *(_WORD *)(a1 + 41) = 2;
-      *(_BYTE *)(a1 + 43) = 0;
-      *(_BYTE *)(a1 + 38) = 2;
-      *(_BYTE *)(a1 + 39) = 2;
-      *(_WORD *)(a1 + 44) = 24;
-      *(_BYTE *)(a1 + 48) = Hook150_CodeByte(0x55A54, 15);
-      *(_WORD *)(a1 + 49) = 0;
-      *(_BYTE *)(a1 + 51) = 10;
-      *(_BYTE *)(a1 + 46) = 5;
-      *(_BYTE *)(a1 + 47) = 5;
-      *(_WORD *)(a1 + 52) = 13;
-      *(_BYTE *)(a1 + 56) = Hook150_CodeByte(0x55A70, 15);
-      *(_WORD *)(a1 + 57) = 0;
-      *(_BYTE *)(a1 + 59) = 0;
-      *(_BYTE *)(a1 + 54) = 2;
-      *(_BYTE *)(a1 + 55) = 2;
-      *(_WORD *)(a1 + 60) = 31;
-      *(_BYTE *)(a1 + 64) = Hook150_CodeByte(0x55A8C, 15);
-      *(_WORD *)(a1 + 65) = 0;
-      *(_BYTE *)(a1 + 67) = 0;
-      *(_BYTE *)(a1 + 62) = 3;
-      *(_BYTE *)(a1 + 63) = 3;
-      Hook150_1E495D(a1 + 23, 7u);   /* 1.50 55AA9 */
-      SetBit_127712(v5 + 23, 0x18u);
+      MemClear_127776((_BYTE *)a1, sizeof(*a1));
+      strcpy(a1->name, "Intruder");
+      a1->type = 0;
+      a1->shield = 0;
+      a1->computer = 5;
+      a1->size = 2;
+      a1->armor = 6;
+      a1->speed = 1;
+      a1->drive = 5;
+      a1->weapons[0].type = 4;
+      a1->weapons[0].arc = 1;
+      a1->weapons[0].mods = 0;
+      a1->weapons[0].ammo = 0;
+      a1->weapons[0].maxCount = 4;
+      a1->weapons[0].workingCount = 4;
+      a1->weapons[1].type = 4;
+      a1->weapons[1].arc = 1;
+      a1->weapons[1].mods = 2;
+      a1->weapons[1].ammo = 0;
+      a1->weapons[1].maxCount = 2;
+      a1->weapons[1].workingCount = 2;
+      a1->weapons[2].type = 24;
+      a1->weapons[2].arc = Hook150_CodeByte(0x55A54, 15);
+      a1->weapons[2].mods = 0;
+      a1->weapons[2].ammo = 10;
+      a1->weapons[2].maxCount = 5;
+      a1->weapons[2].workingCount = 5;
+      a1->weapons[3].type = 13;
+      a1->weapons[3].arc = Hook150_CodeByte(0x55A70, 15);
+      a1->weapons[3].mods = 0;
+      a1->weapons[3].ammo = 0;
+      a1->weapons[3].maxCount = 2;
+      a1->weapons[3].workingCount = 2;
+      a1->weapons[4].type = 31;
+      a1->weapons[4].arc = Hook150_CodeByte(0x55A8C, 15);
+      a1->weapons[4].mods = 0;
+      a1->weapons[4].ammo = 0;
+      a1->weapons[4].maxCount = 3;
+      a1->weapons[4].workingCount = 3;
+      Hook150_1E495D((int)(intptr_t)a1->specials, 7u);   /* 1.50 55AA9 */
+      SetBit_127712(a1->specials, 0x18u);
       if ( (uint8_t)difficulty_199CB0 < 2u )
         goto LABEL_21;
       if ( (uint8_t)difficulty_199CB0 <= 2u )
@@ -336,62 +327,61 @@ LABEL_5:
           goto LABEL_21;
         v6 = 38;
       }
-      SetBit_127712(v5 + 23, v6);
+      SetBit_127712(a1->specials, v6);
 LABEL_21:
-      a1 = 46 * *(uint8_t *)(v5 + 19);
-      *(_BYTE *)(v5 + 92) = 2;
+      driveRow = 46 * a1->drive;
+      a1->picture = 2;
       goto LABEL_22;
     case 3:
-      v5 = a1;
-      MemClear_127776((_BYTE *)a1, 0x63u);
-      strcpy((char *)a1, "Interdictor");
-      *(_BYTE *)(a1 + 17) = 0;
-      *(_BYTE *)(a1 + 18) = 0;
-      *(_BYTE *)(a1 + 21) = 5;
-      *(_BYTE *)(a1 + 16) = 3;
-      *(_BYTE *)(a1 + 22) = 6;
-      *(_BYTE *)(a1 + 20) = 1;
-      *(_BYTE *)(a1 + 19) = 5;
-      *(_WORD *)(a1 + 28) = 4;
-      *(_BYTE *)(a1 + 32) = 1;
-      *(_WORD *)(a1 + 33) = 0;
-      *(_BYTE *)(a1 + 35) = 0;
-      *(_BYTE *)(a1 + 30) = 10;
-      *(_BYTE *)(a1 + 31) = 10;
-      *(_WORD *)(a1 + 36) = 4;
-      *(_BYTE *)(a1 + 40) = 1;
-      *(_WORD *)(a1 + 41) = 2;
-      *(_BYTE *)(a1 + 43) = 0;
-      *(_BYTE *)(a1 + 38) = 4;
-      *(_BYTE *)(a1 + 39) = 4;
-      *(_WORD *)(a1 + 44) = 24;
-      *(_BYTE *)(a1 + 48) = Hook150_CodeByte(0x55E8E, 1);
-      *(_WORD *)(a1 + 49) = 0;
-      *(_BYTE *)(a1 + 51) = 10;
-      *(_BYTE *)(a1 + 46) = 15;
-      *(_BYTE *)(a1 + 47) = 15;
-      *(_WORD *)(a1 + 52) = 13;
-      *(_BYTE *)(a1 + 56) = Hook150_CodeByte(0x55EAA, 15);
-      *(_WORD *)(a1 + 57) = 0;
-      *(_BYTE *)(a1 + 59) = 0;
-      *(_BYTE *)(a1 + 54) = 2;
-      *(_BYTE *)(a1 + 55) = 2;
-      *(_WORD *)(a1 + 60) = 4;
-      *(_BYTE *)(a1 + 64) = 1;
-      *(_WORD *)(a1 + 65) = 4;
-      *(_BYTE *)(a1 + 67) = 0;
-      *(_BYTE *)(a1 + 62) = 10;
-      *(_BYTE *)(a1 + 63) = 10;
-      *(_WORD *)(a1 + 68) = 11;
-      *(_BYTE *)(a1 + 72) = 1;
-      *(_WORD *)(a1 + 73) = 0;
-      *(_BYTE *)(a1 + 75) = 0;
-      *(_BYTE *)(a1 + 70) = 4;
-      *(_BYTE *)(a1 + 71) = 4;
-      SetBit_127712(a1 + 23, 7u);
-      SetBit_127712(v5 + 23, 0x18u);
-      SetBit_127712(v5 + 23, 0x21u);
-      SetBit_127712(v5 + 23, 0x1Au);
+      MemClear_127776((_BYTE *)a1, sizeof(*a1));
+      strcpy(a1->name, "Interdictor");
+      a1->type = 0;
+      a1->shield = 0;
+      a1->computer = 5;
+      a1->size = 3;
+      a1->armor = 6;
+      a1->speed = 1;
+      a1->drive = 5;
+      a1->weapons[0].type = 4;
+      a1->weapons[0].arc = 1;
+      a1->weapons[0].mods = 0;
+      a1->weapons[0].ammo = 0;
+      a1->weapons[0].maxCount = 10;
+      a1->weapons[0].workingCount = 10;
+      a1->weapons[1].type = 4;
+      a1->weapons[1].arc = 1;
+      a1->weapons[1].mods = 2;
+      a1->weapons[1].ammo = 0;
+      a1->weapons[1].maxCount = 4;
+      a1->weapons[1].workingCount = 4;
+      a1->weapons[2].type = 24;
+      a1->weapons[2].arc = Hook150_CodeByte(0x55E8E, 1);
+      a1->weapons[2].mods = 0;
+      a1->weapons[2].ammo = 10;
+      a1->weapons[2].maxCount = 15;
+      a1->weapons[2].workingCount = 15;
+      a1->weapons[3].type = 13;
+      a1->weapons[3].arc = Hook150_CodeByte(0x55EAA, 15);
+      a1->weapons[3].mods = 0;
+      a1->weapons[3].ammo = 0;
+      a1->weapons[3].maxCount = 2;
+      a1->weapons[3].workingCount = 2;
+      a1->weapons[4].type = 4;
+      a1->weapons[4].arc = 1;
+      a1->weapons[4].mods = 4;
+      a1->weapons[4].ammo = 0;
+      a1->weapons[4].maxCount = 10;
+      a1->weapons[4].workingCount = 10;
+      a1->weapons[5].type = 11;
+      a1->weapons[5].arc = 1;
+      a1->weapons[5].mods = 0;
+      a1->weapons[5].ammo = 0;
+      a1->weapons[5].maxCount = 4;
+      a1->weapons[5].workingCount = 4;
+      SetBit_127712(a1->specials, 7u);
+      SetBit_127712(a1->specials, 0x18u);
+      SetBit_127712(a1->specials, 0x21u);
+      SetBit_127712(a1->specials, 0x1Au);
       if ( !difficulty_199CB0 )
         goto LABEL_32;
       if ( (uint8_t)difficulty_199CB0 <= 1u )
@@ -408,74 +398,73 @@ LABEL_21:
           goto LABEL_32;
         v8 = 38;
       }
-      SetBit_127712(v5 + 23, v8);
+      SetBit_127712(a1->specials, v8);
 LABEL_32:
-      a1 = 46 * *(uint8_t *)(v5 + 19);
-      *(_BYTE *)(v5 + 92) = 3;
+      driveRow = 46 * a1->drive;
+      a1->picture = 3;
       goto LABEL_22;
     case 4:
-      v5 = a1;
-      MemClear_127776((_BYTE *)a1, 0x63u);
-      strcpy((char *)a1, "Harbinger");
-      *(_BYTE *)(a1 + 17) = 0;
-      *(_BYTE *)(a1 + 18) = 0;
-      *(_BYTE *)(a1 + 21) = 5;
-      *(_BYTE *)(a1 + 16) = 4;
-      *(_BYTE *)(a1 + 22) = 6;
-      *(_BYTE *)(a1 + 20) = 1;
-      *(_BYTE *)(a1 + 19) = 5;
-      *(_WORD *)(a1 + 28) = 4;
-      *(_BYTE *)(a1 + 32) = 1;
-      *(_WORD *)(a1 + 33) = 0;
-      *(_BYTE *)(a1 + 35) = 0;
-      *(_BYTE *)(a1 + 30) = 20;
-      *(_BYTE *)(a1 + 31) = 20;
-      *(_WORD *)(a1 + 36) = 4;
-      *(_BYTE *)(a1 + 40) = 1;
-      *(_WORD *)(a1 + 41) = 2;
-      *(_BYTE *)(a1 + 43) = 0;
-      *(_BYTE *)(a1 + 38) = 5;
-      *(_BYTE *)(a1 + 39) = 5;
-      *(_WORD *)(a1 + 44) = 24;
-      *(_BYTE *)(a1 + 48) = Hook150_CodeByte(0x5634F, 1);
-      *(_WORD *)(a1 + 49) = 0;
-      *(_BYTE *)(a1 + 51) = 10;
-      *(_BYTE *)(a1 + 46) = 30;
-      *(_BYTE *)(a1 + 47) = 30;
-      *(_WORD *)(a1 + 52) = 13;
-      *(_BYTE *)(a1 + 56) = Hook150_CodeByte(0x5636B, 15);
-      *(_WORD *)(a1 + 57) = 0;
-      *(_BYTE *)(a1 + 59) = 0;
-      *(_BYTE *)(a1 + 54) = 3;
-      *(_BYTE *)(a1 + 55) = 3;
-      *(_WORD *)(a1 + 60) = 4;
-      *(_BYTE *)(a1 + 64) = 1;
-      *(_WORD *)(a1 + 65) = 4;
-      *(_BYTE *)(a1 + 67) = 0;
-      *(_BYTE *)(a1 + 62) = 20;
-      *(_BYTE *)(a1 + 63) = 20;
-      *(_WORD *)(a1 + 68) = 11;
-      *(_BYTE *)(a1 + 72) = 1;
-      *(_WORD *)(a1 + 73) = 2;
-      *(_BYTE *)(a1 + 75) = 0;
-      *(_BYTE *)(a1 + 70) = 5;
-      *(_BYTE *)(a1 + 71) = 5;
-      *(_WORD *)(a1 + 76) = 37;
-      *(_BYTE *)(a1 + 80) = Hook150_CodeByte(0x563BF, 15);
-      *(_WORD *)(a1 + 81) = 0;
-      *(_BYTE *)(a1 + 83) = 0;
-      *(_BYTE *)(a1 + 78) = Hook150_CodeByte(0x563CD, 1);
-      *(_BYTE *)(a1 + 79) = Hook150_CodeByte(0x563D1, 1);
-      *(_WORD *)(a1 + 84) = Hook150_CodeWord(0x563D6, 37);
-      *(_BYTE *)(a1 + 88) = Hook150_CodeByte(0x563DB, 15);
-      *(_WORD *)(a1 + 89) = 0;
-      *(_BYTE *)(a1 + 91) = 0;
-      *(_BYTE *)(a1 + 86) = 12;
-      *(_BYTE *)(a1 + 87) = 12;
-      Hook150_1E4988(a1 + 23, 7u);   /* 1.50 563F8 */
-      SetBit_127712(v5 + 23, 0x18u);
-      SetBit_127712(v5 + 23, 0x21u);
-      SetBit_127712(v5 + 23, 0x1Au);
+      MemClear_127776((_BYTE *)a1, sizeof(*a1));
+      strcpy(a1->name, "Harbinger");
+      a1->type = 0;
+      a1->shield = 0;
+      a1->computer = 5;
+      a1->size = 4;
+      a1->armor = 6;
+      a1->speed = 1;
+      a1->drive = 5;
+      a1->weapons[0].type = 4;
+      a1->weapons[0].arc = 1;
+      a1->weapons[0].mods = 0;
+      a1->weapons[0].ammo = 0;
+      a1->weapons[0].maxCount = 20;
+      a1->weapons[0].workingCount = 20;
+      a1->weapons[1].type = 4;
+      a1->weapons[1].arc = 1;
+      a1->weapons[1].mods = 2;
+      a1->weapons[1].ammo = 0;
+      a1->weapons[1].maxCount = 5;
+      a1->weapons[1].workingCount = 5;
+      a1->weapons[2].type = 24;
+      a1->weapons[2].arc = Hook150_CodeByte(0x5634F, 1);
+      a1->weapons[2].mods = 0;
+      a1->weapons[2].ammo = 10;
+      a1->weapons[2].maxCount = 30;
+      a1->weapons[2].workingCount = 30;
+      a1->weapons[3].type = 13;
+      a1->weapons[3].arc = Hook150_CodeByte(0x5636B, 15);
+      a1->weapons[3].mods = 0;
+      a1->weapons[3].ammo = 0;
+      a1->weapons[3].maxCount = 3;
+      a1->weapons[3].workingCount = 3;
+      a1->weapons[4].type = 4;
+      a1->weapons[4].arc = 1;
+      a1->weapons[4].mods = 4;
+      a1->weapons[4].ammo = 0;
+      a1->weapons[4].maxCount = 20;
+      a1->weapons[4].workingCount = 20;
+      a1->weapons[5].type = 11;
+      a1->weapons[5].arc = 1;
+      a1->weapons[5].mods = 2;
+      a1->weapons[5].ammo = 0;
+      a1->weapons[5].maxCount = 5;
+      a1->weapons[5].workingCount = 5;
+      a1->weapons[6].type = 37;
+      a1->weapons[6].arc = Hook150_CodeByte(0x563BF, 15);
+      a1->weapons[6].mods = 0;
+      a1->weapons[6].ammo = 0;
+      a1->weapons[6].maxCount = Hook150_CodeByte(0x563CD, 1);
+      a1->weapons[6].workingCount = Hook150_CodeByte(0x563D1, 1);
+      a1->weapons[7].type = Hook150_CodeWord(0x563D6, 37);
+      a1->weapons[7].arc = Hook150_CodeByte(0x563DB, 15);
+      a1->weapons[7].mods = 0;
+      a1->weapons[7].ammo = 0;
+      a1->weapons[7].maxCount = 12;
+      a1->weapons[7].workingCount = 12;
+      Hook150_1E4988((int)(intptr_t)a1->specials, 7u);   /* 1.50 563F8 */
+      SetBit_127712(a1->specials, 0x18u);
+      SetBit_127712(a1->specials, 0x21u);
+      SetBit_127712(a1->specials, 0x1Au);
       if ( difficulty_199CB0 )
       {
         if ( (uint8_t)difficulty_199CB0 <= 1u )
@@ -493,19 +482,19 @@ LABEL_32:
       {
         v9 = 9;
       }
-      SetBit_127712(v5 + 23, v9);
+      SetBit_127712(a1->specials, v9);
 LABEL_41:
-      a1 = 46 * *(uint8_t *)(v5 + 19);
-      *(_BYTE *)(v5 + 92) = 4;
+      driveRow = 46 * a1->drive;
+      a1->picture = 4;
 LABEL_22:
-      v7 = *(uint8_t *)(v5 + 16);
-      *(_BYTE *)(v5 + 93) = 8;
-      LOBYTE(a1) = byte_17FE90[v7 + a1];
-      *(_WORD *)(v5 + 94) = 500;
-      *(_BYTE *)(v5 + 96) = a1;
-      return a1;
+      v7 = a1->size;
+      a1->builder = 8;
+      baseSpeed = byte_17FE90[v7 + driveRow];
+      a1->cost = 500;
+      a1->baseCombatSpeed = baseSpeed;
+      return 0;
     default:
-      return a1;
+      return 0;
   }
 }
 
@@ -1159,7 +1148,7 @@ void TranslateShipNames_56484()
 
 
 //----- (000564CD) --------------------------------------------------------
-char CreateColonyShipDesign_564CD( int a1, int a2)
+char CreateColonyShipDesign_564CD(int a1, type_ship_design *a2)
 {
   int16_t v4; // ax
   char v5; // dl
@@ -1167,61 +1156,61 @@ char CreateColonyShipDesign_564CD( int a1, int a2)
   char result; // al
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  Hook150_1E10BF((_BYTE *)a2, 0x63u);   /* 1.50 0564E0 */
-  strcpy((char *)a2, &aColonyShip[16 * (uint8_t)language_199CAE]);
-  *(_BYTE *)(a2 + 16) = 0;
-  *(_BYTE *)(a2 + 17) = 1;
-  *(_BYTE *)(a2 + 18) = 0;
-  *(_BYTE *)(a2 + 19) = GetBestDrive_56726(a1);
-  *(_BYTE *)(a2 + 21) = 0;
+  Hook150_1E10BF((_BYTE *)((int)(intptr_t)a2), 0x63u);   /* 1.50 0564E0 */
+  strcpy((char *)((int)(intptr_t)a2), &aColonyShip[16 * (uint8_t)language_199CAE]);
+  a2->size = 0;
+  a2->type = 1;
+  a2->shield = 0;
+  a2->drive = GetBestDrive_56726(a1);
+  a2->computer = 0;
   v4 = GetBestArmor_5685F(a1);
   v5 = v4;
   if ( v4 > 1 && !g_orion150 )   /* 1.50 56535: nop */
     v5 = v4 - 1;
-  *(_BYTE *)(a2 + 22) = v5;
-  Hook150_1E0E59(a2 + 23, 0xBu, a1, 0x23F0ED);   /* 1.50 56541 */
-  v6 = 23 * *(uint8_t *)(a2 + 19);
-  *(_BYTE *)(a2 + 92) = 45;
-  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v6];
-  *(_WORD *)(a2 + 94) = sub_E0D98(1u, a1);
-  result = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
-  *(_BYTE *)(a2 + 96) = result;
+  a2->armor = v5;
+  Hook150_1E0E59(((int)(intptr_t)a2) + 23, 0xBu, a1, 0x23F0ED);   /* 1.50 56541 */
+  v6 = 23 * a2->drive;
+  a2->picture = 45;
+  a2->speed = driveSpeedTable_17FE9C[v6];
+  a2->cost = sub_E0D98(1u, a1);
+  result = byte_17FE90[46 * a2->drive + a2->size];
+  a2->baseCombatSpeed = result;
   return result;
 }
 
 
 //----- (00056586) --------------------------------------------------------
-void CreateOutpostShipDesign_56586( int a1, int a2)
+void CreateOutpostShipDesign_56586(int a1, type_ship_design *a2)
 {
   int16_t v4; // ax
   char v5; // dl
   int v6; // edx
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  Hook150_1E10BF((_BYTE *)a2, 0x63u);   /* 1.50 056599 */
-  strcpy((char *)a2, &aOutpostShip[16 * (uint8_t)language_199CAE]);
-  *(_BYTE *)(a2 + 16) = 0;
-  *(_BYTE *)(a2 + 17) = 4;
-  *(_BYTE *)(a2 + 18) = 0;
-  *(_BYTE *)(a2 + 19) = GetBestDrive_56726(a1);
-  *(_BYTE *)(a2 + 21) = 0;
+  Hook150_1E10BF((_BYTE *)((int)(intptr_t)a2), 0x63u);   /* 1.50 056599 */
+  strcpy((char *)((int)(intptr_t)a2), &aOutpostShip[16 * (uint8_t)language_199CAE]);
+  a2->size = 0;
+  a2->type = 4;
+  a2->shield = 0;
+  a2->drive = GetBestDrive_56726(a1);
+  a2->computer = 0;
   v4 = GetBestArmor_5685F(a1);
   v5 = v4;
   if ( v4 > 1 && !g_orion150 )   /* 1.50 565EE: nop */
     v5 = v4 - 1;
-  *(_BYTE *)(a2 + 22) = v5;
-  Hook150_1E0E59(a2 + 23, 0xBu, a1, 0x23F0EE);   /* 1.50 565FA */
-  v6 = 23 * *(uint8_t *)(a2 + 19);
-  *(_BYTE *)(a2 + 92) = 46;
-  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v6];
-  *(_BYTE *)(a2 + 96) = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
-  *(_WORD *)(a2 + 94) = sub_E0D98(4u, a1);
+  a2->armor = v5;
+  Hook150_1E0E59(((int)(intptr_t)a2) + 23, 0xBu, a1, 0x23F0EE);   /* 1.50 565FA */
+  v6 = 23 * a2->drive;
+  a2->picture = 46;
+  a2->speed = driveSpeedTable_17FE9C[v6];
+  a2->baseCombatSpeed = byte_17FE90[46 * a2->drive + a2->size];
+  a2->cost = sub_E0D98(4u, a1);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56580 je epilog funkce */
 }
 
 
 //----- (0005663E) --------------------------------------------------------
-int CreateTransportDesign_5663E( int a1, int a2)
+int CreateTransportDesign_5663E(int a1, type_ship_design *a2)
 {
   int16_t v3; // ax
   char v4; // dl
@@ -1232,43 +1221,43 @@ int CreateTransportDesign_5663E( int a1, int a2)
   int v9; // eax
   int result; // eax
 
-  Hook150_1E10BF((_BYTE *)a2, 0x63u);   /* 1.50 05664E */
-  strcpy((char *)a2, &aTransport[16 * (uint8_t)language_199CAE]);
-  *(_BYTE *)(a2 + 16) = 0;
-  *(_BYTE *)(a2 + 17) = 2;
-  *(_BYTE *)(a2 + 18) = 0;
-  *(_BYTE *)(a2 + 19) = GetBestDrive_56726(a1);
-  *(_BYTE *)(a2 + 21) = 0;
+  Hook150_1E10BF((_BYTE *)((int)(intptr_t)a2), 0x63u);   /* 1.50 05664E */
+  strcpy((char *)((int)(intptr_t)a2), &aTransport[16 * (uint8_t)language_199CAE]);
+  a2->size = 0;
+  a2->type = 2;
+  a2->shield = 0;
+  a2->drive = GetBestDrive_56726(a1);
+  a2->computer = 0;
   v3 = GetBestArmor_5685F(a1);
   v4 = v3;
   if ( v3 > 1 && !g_orion150 )   /* 1.50 5669D: nop */
     v4 = v3 - 1;
   v5 = 0;
-  *(_BYTE *)(a2 + 22) = v4;
+  a2->armor = v4;
   do
   {
     v6 = (int16_t)v5++;
-    *(_BYTE *)(v6 + a2 + 23) = 0;
+    *(_BYTE *)(v6 + ((int)(intptr_t)a2) + 23) = 0;
   }
   while ( (int16_t)v5 < 5 );
   v7 = 0;
   do
   {
     v8 = (int16_t)v7;
-    *(_WORD *)(a2 + 8 * (int16_t)v7++ + 28) = 0;
-    *(_BYTE *)(a2 + 8 * v8 + 30) = 0;
+    *(_WORD *)(((int)(intptr_t)a2) + 8 * (int16_t)v7++ + 28) = 0;
+    *(_BYTE *)(((int)(intptr_t)a2) + 8 * v8 + 30) = 0;
   }
   while ( (int16_t)v7 < 8 );
   if ( g_orion150 && *Hook150_Eseg(0x23F099) == 1 )   /* 1.50 0566CA: sub_1E44F2 */
-    SetBit_127712(a2 + 23, 11);
-  v9 = 23 * *(uint8_t *)(a2 + 19);
-  *(_BYTE *)(a2 + 92) = 47;
-  *(_BYTE *)(a2 + 20) = driveSpeedTable_17FE9C[v9];
-  *(_BYTE *)(a2 + 96) = byte_17FE90[46 * *(uint8_t *)(a2 + 19) + *(uint8_t *)(a2 + 16)];
+    SetBit_127712(((int)(intptr_t)a2) + 23, 11);
+  v9 = 23 * a2->drive;
+  a2->picture = 47;
+  a2->speed = driveSpeedTable_17FE9C[v9];
+  a2->baseCombatSpeed = byte_17FE90[46 * a2->drive + a2->size];
   if ( g_orion150 && *Hook150_Eseg(0x23F0EF) == 1 )   /* 1.50 0566F7: sub_1E0E6F */
-    Hook150_1E0E8B(a2 + 23, a1);
+    Hook150_1E0E8B(((int)(intptr_t)a2) + 23, a1);
   result = sub_E0D98(2u, a1);
-  *(_WORD *)(a2 + 94) = result;
+  a2->cost = result;
   return result;
 }
 
@@ -1916,7 +1905,6 @@ void sub_57112( int a1)
 {
   int16_t i; // cx
   int16_t v4; // bx
-  int v5; // edi
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( byte_199CB4 == 1 )
@@ -1934,8 +1922,7 @@ void sub_57112( int a1)
     for ( i = 0; i <= (g_orion150 ? 5 : 4); ++i )   /* 1.50 5718F: cmp cx, 5 */
     {
       v4 = i;
-      v5 = 99 * i;
-      sub_616A5(a1, v5 + 3753 * a1 + (uint8_t*)players_197F98 + 806, v4);
+      sub_616A5(a1, &players_197F98[a1].blueprints[i], v4);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
@@ -1970,7 +1957,7 @@ void sub_57197( int a1)
       {
         v6 = 129 * v4;
         v7 = (uint8_t *)(v6 + (uint8_t*)ships_197F9C);
-        if ( *(uint8_t *)(v6 + (uint8_t*)ships_197F9C + 19) != v11 )
+        if ( ships_197F9C[v4].design.drive != v11 )
         {
           v8 = v7[96] - byte_17FE90[46 * v7[19] + v7[16]];
           v7[19] = v11;
@@ -2036,8 +2023,6 @@ void sub_573C7()
 {
   int16_t i; // si
   int16_t j; // cx
-  int v2; // ebx
-  int v3; // eax
   int16_t v4; // [esp+Ch] [ebp-4h]
   int16_t v5; // [esp+Ch] [ebp-4h]
 
@@ -2045,10 +2030,9 @@ void sub_573C7()
   {
     for ( j = 0; j < 6; ++j )
     {
-      v2 = 99 * j;
-      v4 = *(char *)(v2 + (uint8_t *)&players_197F98[i] + 898);
-      MemClear_127776((_BYTE *)(v2 + (uint8_t *)&players_197F98[i] + 806), 0x63u);
-      InitShipDesign_57871(i, j, 3753 * i + (uint8_t*)players_197F98 + 806 + v2);
+      v4 = (char)players_197F98[i].blueprints[j].picture;
+      MemClear_127776((_BYTE *)&players_197F98[i].blueprints[j], sizeof(type_ship_design));
+      InitShipDesign_57871(i, j, &players_197F98[i].blueprints[j]);
       if ( j == 5 )
       {
         LOBYTE(v5) = 43;
@@ -2059,8 +2043,7 @@ void sub_573C7()
         if ( v5 == 8 * j + 8 )
           LOBYTE(v5) = 8 * j;
       }
-      v3 = 3753 * i + (uint8_t*)players_197F98 + 99 * j;
-      *(_BYTE *)(v3 + 898) = v5;
+      players_197F98[i].blueprints[j].picture = v5;
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56A34 je epilog funkce */
@@ -2071,7 +2054,6 @@ void sub_573C7()
 void sub_574A1(int a1)   /* wave 184: 574AA push eax / movsx edi, [ebp+var_10] - the player was lost */
 {
   int16_t v0; // cx
-  int v1; // ebx
   int v2; // eax
   int16_t v3; // [esp+0h] [ebp-10h]
   int16_t v4; // [esp+Ch] [ebp-4h]
@@ -2081,10 +2063,9 @@ void sub_574A1(int a1)   /* wave 184: 574AA push eax / movsx edi, [ebp+var_10] -
   v0 = 0;
   while ( 1 )
   {
-    v1 = 99 * v0;
-    v4 = *(char *)(v1 + (uint8_t *)&players_197F98[v3] + 898);
-    MemClear_127776((_BYTE *)(v1 + (uint8_t *)&players_197F98[v3] + 806), 0x63u);
-    InitShipDesign_57871(v3, v0, 3753 * v3 + (uint8_t*)players_197F98 + 806 + v1);
+    v4 = (char)players_197F98[v3].blueprints[v0].picture;
+    MemClear_127776((_BYTE *)&players_197F98[v3].blueprints[v0], sizeof(type_ship_design));
+    InitShipDesign_57871(v3, v0, &players_197F98[v3].blueprints[v0]);
     if ( v0 == 5 )
     {
       LOBYTE(v5) = 43;
@@ -2178,7 +2159,7 @@ int16_t sub_5765D( int a1)
 
 
 //----- (00057675) --------------------------------------------------------
-void AddDefaultWeapons_57675(int a1, int a2, int a3)
+void AddDefaultWeapons_57675(type_ship_design *a1, int a2, int a3)
 {
   int16_t v7; // ax
   int16_t v8; // bx
@@ -2207,13 +2188,13 @@ void AddDefaultWeapons_57675(int a1, int a2, int a3)
   v9 = sub_57617(a2, a3);
   if ( v26 > 0 && v9 > 0 )
   {
-    *(_BYTE *)(a1 + 32) = 16;
-    *(_BYTE *)(a1 + 35) = 5;
-    *(_WORD *)(a1 + 33) = 0;
-    *(_WORD *)(a1 + 28) = v26;
-    *(_BYTE *)(a1 + 30) = v9;
+    a1->weapons[0].arc = 16;
+    a1->weapons[0].ammo = 5;
+    a1->weapons[0].mods = 0;
+    a1->weapons[0].type = v26;
+    a1->weapons[0].maxCount = v9;
     v8 = 1;
-    *(_BYTE *)(a1 + 31) = v9;
+    a1->weapons[0].workingCount = v9;
   }
   v10 = sub_56B26(a2);   /* wave 182: result was dropped */
   v25 = v10;
@@ -2221,61 +2202,61 @@ void AddDefaultWeapons_57675(int a1, int a2, int a3)
   if ( v10 > 0 && word_180030[18 * a3] > 0 )
   {
     v11 = v8;
-    *(_BYTE *)(a1 + 8 * v8 + 32) = 16;
-    *(_WORD *)(a1 + 8 * v8 + 33) = 0;
-    *(_BYTE *)(a1 + 8 * v8 + 35) = 5;
-    *(_WORD *)(a1 + 8 * v8 + 28) = v25;
-    *(_BYTE *)(a1 + 8 * v8++ + 30) = v22;
-    *(_BYTE *)(a1 + 8 * v11 + 31) = v22;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 5;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v25;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8++ + 30) = v22;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v11 + 31) = v22;
   }
   v21 = sub_56D3A(a2, a3);
   v23 = word_180032[18 * a3];
   if ( v21 > 0 && word_180032[18 * a3] > 0 )
   {
     v12 = v8;
-    *(_BYTE *)(a1 + 8 * v8 + 32) = 16;
-    *(_WORD *)(a1 + 8 * v8 + 33) = 0;
-    *(_BYTE *)(a1 + 8 * v8 + 35) = 5;
-    *(_WORD *)(a1 + 8 * v8 + 28) = v21;
-    *(_BYTE *)(a1 + 8 * v8++ + 30) = v23;
-    *(_BYTE *)(a1 + 8 * v12 + 31) = v23;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 5;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v21;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8++ + 30) = v23;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v12 + 31) = v23;
   }
   v13 = GetBestKnownWeapon_56CA2(a2);
   v24 = word_180034[18 * a3];
   if ( v13 > 0 && word_180034[18 * a3] > 0 )
   {
-    *(_BYTE *)(a1 + 8 * v8 + 32) = 16;
-    *(_WORD *)(a1 + 8 * v8 + 33) = 0;
-    *(_BYTE *)(a1 + 8 * v8 + 35) = 10;
-    *(_WORD *)(a1 + 8 * v8 + 28) = v13;
-    *(_BYTE *)(a1 + 8 * v8 + 30) = v24;
-    *(_BYTE *)(a1 + 8 * v8 + 31) = v24;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 32) = 16;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 33) = 0;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 35) = 10;
+    *(_WORD *)(((int)(intptr_t)a1) + 8 * v8 + 28) = v13;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 30) = v24;
+    *(_BYTE *)(((int)(intptr_t)a1) + 8 * v8 + 31) = v24;
   }
   v14 = sub_56E04(a2);   /* wave 182: result was dropped */
   if ( v14 > 0 )
-    SetBit_127712(a1 + 23, v14);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v14);
   v15 = sub_56E72(a2);   /* wave 182: result was dropped */
   if ( v15 > 0 )
-    SetBit_127712(a1 + 23, v15);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v15);
   v16 = sub_56FEC(a2);   /* wave 182: result was dropped */
   if ( v16 > 0 )
-    SetBit_127712(a1 + 23, v16);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v16);
   v17 = 0;
   if ( a2 < 8 && players_197F98[a2].techs[81] == 3 )
     v17 = 13;
   if ( v17 > 0 )
-    SetBit_127712(a1 + 23, v17);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v17);
   v18 = sub_56EF0(a2);   /* wave 182: result was dropped */
   if ( v18 > 0 )
-    SetBit_127712(a1 + 23, v18);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v18);
   v19 = sub_56F6E(a2);   /* wave 182: result was dropped */
   if ( v19 > 0 )
-    SetBit_127712(a1 + 23, v19);
+    SetBit_127712(((int)(intptr_t)a1) + 23, v19);
 }
 
 
 //----- (00057871) --------------------------------------------------------
-int16_t InitShipDesign_57871( int a1, int a2, int a3)
+int16_t InitShipDesign_57871(int a1, int a2, type_ship_design *a3)
 {
   char v3; // al
   int16_t v4; // dx
@@ -2283,26 +2264,26 @@ int16_t InitShipDesign_57871( int a1, int a2, int a3)
   int v7; // [esp+8h] [ebp-4h] BYREF
 
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  strcpy((char *)a3, shipSizeNameA_18003A[a2]);   /* vlna 81 */
-  *(_BYTE *)(a3 + 16) = a2;
-  *(_BYTE *)(a3 + 19) = GetBestDrive_56726(a1);
-  *(_BYTE *)(a3 + 18) = GetBestShield_5679E(a1);
-  *(_BYTE *)(a3 + 21) = GetBestComputer_5680D(a1);
+  strcpy((char *)((int)(intptr_t)a3), shipSizeNameA_18003A[a2]);   /* vlna 81 */
+  a3->size = a2;
+  a3->drive = GetBestDrive_56726(a1);
+  a3->shield = GetBestShield_5679E(a1);
+  a3->computer = GetBestComputer_5680D(a1);
   v3 = GetBestArmor_5685F(a1);
-  *(_BYTE *)(a3 + 22) = v3;
+  a3->armor = v3;
   v7 = 3 * word_18001E[18 * players_197F98[a1].blueprints[a2].size] / 2;
   sub_6E1A0(a1, &v7);
-  *(_WORD *)(a3 + 94) = v7;
+  a3->cost = v7;
   AddDefaultWeapons_57675(a3, a1, a2);
   if ( a2 == 5 )
-    *(_BYTE *)(a3 + 92) = 43;
+    a3->picture = 43;
   else
-    *(_BYTE *)(a3 + 92) = 8 * a2;
-  v4 = *(uint8_t *)(a3 + 19);
-  *(_BYTE *)(a3 + 93) = a1;
-  *(_BYTE *)(a3 + 20) = GetDriveSpeed_575D6(a1, v4);
+    a3->picture = 8 * a2;
+  v4 = a3->drive;
+  a3->builder = a1;
+  a3->speed = GetDriveSpeed_575D6(a1, v4);
   result = stardate_192FD8;
-  *(_WORD *)(a3 + 97) = stardate_192FD8;
+  a3->buildDate = stardate_192FD8;
   return result;
 }
 
@@ -2335,7 +2316,7 @@ void UpgradeShipToBestParts_5794B( int a1)
       v6 = (uint8_t*)&ships_197F9C[v1];
       v7 = ships_197F9C[v1].design.size;
       *(_BYTE *)(v6 + 22) = v5;
-      AddDefaultWeapons_57675(v6, v2, v7);
+      AddDefaultWeapons_57675((type_ship_design *)(uintptr_t)(v6), v2, v7);
     }
   }
 }
@@ -3001,61 +2982,61 @@ int CalcShipArmorPoints_58425( int a1)
 
 
 //----- (00058487) --------------------------------------------------------
-void CreateAvengerDesign_58487(int a1)
+void CreateAvengerDesign_58487(type_ship_design *a1)
 {
-  MemClear_127776((_BYTE *)a1, 0x63u);
-  strcpy((char *)a1, "Avenger");
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 21) = 5;
-  *(_BYTE *)(a1 + 16) = 3;
-  *(_BYTE *)(a1 + 22) = 6;
-  *(_BYTE *)(a1 + 20) = 8;
-  *(_BYTE *)(a1 + 19) = 6;
-  *(_WORD *)(a1 + 28) = 4;
-  *(_BYTE *)(a1 + 32) = 1;
-  *(_WORD *)(a1 + 33) = 2;
-  *(_BYTE *)(a1 + 35) = 0;
-  *(_BYTE *)(a1 + 30) = 4;
-  *(_BYTE *)(a1 + 31) = 4;
-  *(_WORD *)(a1 + 36) = 11;
-  *(_BYTE *)(a1 + 40) = 1;
-  *(_WORD *)(a1 + 41) = 2;
-  *(_BYTE *)(a1 + 43) = 0;
-  *(_BYTE *)(a1 + 38) = 2;
-  *(_BYTE *)(a1 + 39) = 2;
-  *(_WORD *)(a1 + 44) = 4;
-  *(_BYTE *)(a1 + 48) = 1;
-  *(_WORD *)(a1 + 49) = 0;
-  *(_BYTE *)(a1 + 51) = 0;
-  *(_BYTE *)(a1 + 46) = 10;
-  *(_BYTE *)(a1 + 47) = 10;
-  *(_WORD *)(a1 + 52) = 13;
-  *(_BYTE *)(a1 + 56) = Hook150_CodeByte(0x58523, 15);
-  *(_WORD *)(a1 + 57) = 0;
-  *(_BYTE *)(a1 + 59) = 0;
-  *(_BYTE *)(a1 + 54) = 2;
-  *(_BYTE *)(a1 + 55) = 2;
-  *(_WORD *)(a1 + 60) = 4;
-  *(_BYTE *)(a1 + 64) = 1;
-  *(_WORD *)(a1 + 65) = 4;
-  *(_BYTE *)(a1 + 67) = 0;
-  *(_BYTE *)(a1 + 62) = 10;
-  *(_BYTE *)(a1 + 63) = 10;
-  *(_WORD *)(a1 + 68) = 24;
-  *(_BYTE *)(a1 + 72) = Hook150_CodeByte(0x58561, 1);
-  *(_WORD *)(a1 + 73) = 0;
-  *(_BYTE *)(a1 + 75) = 10;
-  *(_BYTE *)(a1 + 70) = 15;
-  *(_BYTE *)(a1 + 71) = 15;
-  SetBit_127712(a1 + 23, 7u);
-  SetBit_127712(a1 + 23, 0x18u);
-  SetBit_127712(a1 + 23, 0x21u);
-  *(_BYTE *)(a1 + 92) = 44;
-  *(_BYTE *)(a1 + 93) = 8;
-  *(_WORD *)(a1 + 94) = 500;
+  MemClear_127776((_BYTE *)((int)(intptr_t)a1), 0x63u);
+  strcpy((char *)((int)(intptr_t)a1), "Avenger");
+  a1->type = 0;
+  a1->shield = 0;
+  a1->computer = 5;
+  a1->size = 3;
+  a1->armor = 6;
+  a1->speed = 8;
+  a1->drive = 6;
+  a1->weapons[0].type = 4;
+  a1->weapons[0].arc = 1;
+  a1->weapons[0].mods = 2;
+  a1->weapons[0].ammo = 0;
+  a1->weapons[0].maxCount = 4;
+  a1->weapons[0].workingCount = 4;
+  a1->weapons[1].type = 11;
+  a1->weapons[1].arc = 1;
+  a1->weapons[1].mods = 2;
+  a1->weapons[1].ammo = 0;
+  a1->weapons[1].maxCount = 2;
+  a1->weapons[1].workingCount = 2;
+  a1->weapons[2].type = 4;
+  a1->weapons[2].arc = 1;
+  a1->weapons[2].mods = 0;
+  a1->weapons[2].ammo = 0;
+  a1->weapons[2].maxCount = 10;
+  a1->weapons[2].workingCount = 10;
+  a1->weapons[3].type = 13;
+  a1->weapons[3].arc = Hook150_CodeByte(0x58523, 15);
+  a1->weapons[3].mods = 0;
+  a1->weapons[3].ammo = 0;
+  a1->weapons[3].maxCount = 2;
+  a1->weapons[3].workingCount = 2;
+  a1->weapons[4].type = 4;
+  a1->weapons[4].arc = 1;
+  a1->weapons[4].mods = 4;
+  a1->weapons[4].ammo = 0;
+  a1->weapons[4].maxCount = 10;
+  a1->weapons[4].workingCount = 10;
+  a1->weapons[5].type = 24;
+  a1->weapons[5].arc = Hook150_CodeByte(0x58561, 1);
+  a1->weapons[5].mods = 0;
+  a1->weapons[5].ammo = 10;
+  a1->weapons[5].maxCount = 15;
+  a1->weapons[5].workingCount = 15;
+  SetBit_127712(((int)(intptr_t)a1) + 23, 7u);
+  SetBit_127712(((int)(intptr_t)a1) + 23, 0x18u);
+  SetBit_127712(((int)(intptr_t)a1) + 23, 0x21u);
+  a1->picture = 44;
+  a1->builder = 8;
+  a1->cost = 500;
   /* wave 184: 5859B..585BD + shared tail 55B09 `mov [ebx+60h], al` (was a JUMPOUT no-op) */
-  *(_BYTE *)(a1 + 96) = byte_17FE90[46 * *(uint8_t *)(a1 + 19) + *(uint8_t *)(a1 + 16)] + 2;
+  a1->baseCombatSpeed = byte_17FE90[46 * a1->drive + a1->size] + 2;
 }
 
 

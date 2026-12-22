@@ -1314,7 +1314,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
         qmemcpy(v29++, (void *)(v13 + (uint8_t*)planets_1930D4 + 8), sizeof(char));
         qmemcpy(v29, (void *)(v13 + (uint8_t*)planets_1930D4), 2u);
         v29 += 2;
-        v14 = *(int16_t *)(v13 + (uint8_t*)planets_1930D4);
+        v14 = planets_1930D4[v12].colony;
         if ( v14 != -1 )
         {
           qmemcpy(v29, (void *)(361 * v14 + (uint8_t*)colonies_192B18), 0x169u);
@@ -1398,7 +1398,6 @@ void sub_F8C8E(char *a1)
   int v7; // eax
   int16_t v8; // dx
   int v9; // ebx
-  int16_t *v10; // eax
   int v11; // esi
   type_colony *v12; // edi
   int v13; // eax
@@ -1467,14 +1466,13 @@ void sub_F8C8E(char *a1)
         v16 += 2;
         qmemcpy((void *)(17 * v9 + (uint8_t*)planets_1930D4 + 4), v16++, 1u);
         qmemcpy((void *)(17 * v9 + (uint8_t*)planets_1930D4 + 8), v16, 1u);
-        v10 = (int16_t *)&planets_1930D4[v9];
         ++v16;
-        v11 = *v10;
+        v11 = planets_1930D4[v9].colony;
         if ( v11 != -1 )
         {
           v12 = colonies_192B18;
           colonies_192B18[v11].owner = -1;
-          v12[*v10].planet = -1;
+          v12[planets_1930D4[v9].colony].planet = -1;
         }
         qmemcpy((void *)(17 * v9 + (uint8_t*)planets_1930D4), v16, 2u);
         v16 += 2;
@@ -1984,9 +1982,9 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
       if ( (int16_t)v45 >= numShips_199994 )
         break;
       v8 = 129 * (int16_t)v45 + (uint8_t*)ships_197F9C;
-      if ( *(_WORD *)(v8 + 101) == (_WORD)v39 && *(_BYTE *)(v8 + 100) != 5 )
+      if ( (uint16_t)ships_197F9C[(int16_t)v45].star == (_WORD)v39 && ships_197F9C[(int16_t)v45].status != 5 )
       {
-        v17 = *(char *)(v8 + 99);
+        v17 = ships_197F9C[(int16_t)v45].owner;
         if ( v17 == (_WORD)v38 || v17 == (_WORD)v37 )
         {
           qmemcpy(v40, &v45, 2u);
@@ -2118,7 +2116,7 @@ void sub_F9C58(char *a1)
     if ( v17 != -1 )
     {
       v3 = (int16_t *)(17 * v17 + (uint8_t*)planets_1930D4);
-      v4 = *v3;
+      v4 = planets_1930D4[v17].colony;
       qmemcpy(v3, v11, sizeof(int16_t));
       v11 += 2;
       qmemcpy((void *)((uint8_t *)&planets_1930D4[v17] + 4), v11++, 1u);
@@ -5354,9 +5352,9 @@ char *sub_FDA3F( int a1, int a2)
       if ( v6 != -1 )
       {
         result = (char *)(361 * v6 + (uint8_t*)colonies_192B18);
-        if ( *result == a1 )
+        if ( colonies_192B18[v6].owner == a1 )
         {
-          if ( result[321] )
+          if ( colonies_192B18[v6].buildings[11] )
             return result;
         }
       }
@@ -5512,7 +5510,7 @@ LABEL_25:
         while ( v2 )
         {
           v27 = 3753 * v21;
-          *(_DWORD *)(v27 + (uint8_t*)players_197F98 + 50) += v11;
+          players_197F98[v21].bc += v11;
           v2[321] = 0;
           v2 = sub_FDA3F(v21, a2);
         }
@@ -5593,8 +5591,8 @@ LABEL_57:
     v18 = 17 * (int16_t)v30 + (uint8_t*)planets_1930D4;
     returnScreen_199A10 = 39;
     word_199A0E = 1;
-    v19 = *(uint8_t *)(v18 + 2);
-    LOWORD(v18) = *(uint8_t *)(v18 + 3);
+    v19 = planets_1930D4[(int16_t)v30].star;
+    LOWORD(v18) = planets_1930D4[(int16_t)v30].orbit;
     word_199830 = v19;
     word_199832 = v18;
     return 3;
@@ -5628,7 +5626,7 @@ char sub_FDF93( int a1, int a2)
     currentScreen_199A08 = 1;
     returnScreen_199A10 = 39;
     word_199A0E = 1;
-    v6 = *(uint8_t *)((uint8_t*)planets_1930D4 + v5 + 2);
+    v6 = planets_1930D4[v3->planet].star;
     LOWORD(v5) = *(uint8_t *)((uint8_t*)planets_1930D4 + v5 + 3);
     word_199830 = v6;
     word_199832 = v5;

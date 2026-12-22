@@ -483,12 +483,12 @@ int sub_7B45C( int a1, unsigned int a2, int a3)
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 17 * a1 + (uint8_t*)planets_1930D4;
-  *(_BYTE *)(result + 6) = a2;
-  if ( *(_BYTE *)(result + 10) == 4 && !players_197F98[a3].traits[11] )
+  planets_1930D4[a1].gravity = a2;
+  if ( planets_1930D4[a1].minerals == 4 && !players_197F98[a3].traits[11] )
   {
-    v4 = RollPlanetMinerals_8C05B(*(uint8_t *)(result + 2));
+    v4 = RollPlanetMinerals_8C05B(planets_1930D4[a1].star);
     result = 17 * a3;
-    *(_BYTE *)((uint8_t*)planets_1930D4 + result + 10) = v4;
+    planets_1930D4[a3].minerals = v4;
   }
   return result;
 }
@@ -501,10 +501,10 @@ int sub_7B4B4( int a1)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = (uint8_t *)&planets_1930D4[a1];
-  if ( *(_BYTE *)(result + 5) != 2 )
+  if ( planets_1930D4[a1].size != 2 )
   {
-    *(_BYTE *)(result + 5) = 2;
-    *(_BYTE *)(result + 13) = byte_17D7FC[*(uint8_t *)(result + 5)];
+    planets_1930D4[a1].size = 2;
+    planets_1930D4[a1].unknown2 = byte_17D7FC[planets_1930D4[a1].size];
   }
   return result;
 }
@@ -543,7 +543,7 @@ uint8_t *sub_7B4DA( int a1, int a2)
       stars_19306C[v10].spectralClass = RollStarColor_8C807((uint8_t)galaxyAge_199CB3);
   }
   result = (uint8_t *)&planets_1930D4[a1];
-  result[6] = gravityTable_17D72A[5 * result[10] + result[5]];
+  planets_1930D4[a1].gravity = gravityTable_17D72A[5 * planets_1930D4[a1].minerals + planets_1930D4[a1].size];
   return result;
 }
 
@@ -569,7 +569,7 @@ int sub_7B5D3( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 17 * a1;
-  *(_BYTE *)((uint8_t*)planets_1930D4 + result + 5) = a2;
+  planets_1930D4[a1].size = a2;
   return result;
 }
 
@@ -632,8 +632,8 @@ void sub_7B631_131()
     v0 = -1;
     if ( g_orion150 )   /* 1.50 07B675: sub_1E03A6 */
       v18 = 0;
-    v1 = *((_WORD *)v2 + 1);
-    LOWORD(v2) = *v2;
+    v1 = (uint16_t)colonies_192B18[(int16_t)v23].planet;
+    LOWORD(v2) = colonies_192B18[(int16_t)v23].owner;
     v22 = v2;
     if ( v1 > -1 && !players_197F98[(int16_t)v2].traits[18] )
     {
@@ -642,7 +642,7 @@ void sub_7B631_131()
       v17 = 999;
       v4 = 1;
       v25 = -1;
-      LOWORD(v3) = *(uint8_t *)((uint8_t*)planets_1930D4 + v3 + 2);
+      LOWORD(v3) = planets_1930D4[v1].star;
       v19 = -1;
       v21 = v3;
       while ( (int16_t)v4 < numStars_19999A && !v27 )
@@ -934,7 +934,7 @@ int sub_7BBBC()
   v10 = &stars_19306C[(int16_t)v16];
   qmemcpy(v15, (void *)((int)(intptr_t)v10), 0x71u);
   v10->x = stars_19306C[0].x;
-  v10->y = *(_WORD *)(v9 + 17);
+  v10->y = stars_19306C[0].y;
   v11 = v4;
   *(_DWORD *)(v9 + 15) = *(_DWORD *)&v15[15];
   memset((uint8_t*)&planets_1930D4[v11], 0, 17);
@@ -1131,7 +1131,6 @@ void sub_7C107( int a1, int a2, int a3)
   int v17; // ebx
   char v18; // al
   char v19; // bl
-  int v20; // edx
   int16_t v21; // ax
   type_planet *v22; // edx
   type_star *v23; // edx
@@ -1237,9 +1236,8 @@ void sub_7C107( int a1, int a2, int a3)
       {
         v18 = PickPlanetOrbit_8C567(v12);
         v19 = v18;
-        v20 = 2 * v18 + 113 * v12 + (uint8_t*)stars_19306C;
         v21 = numPlanets_1999A2;
-        *(_WORD *)(v20 + 74) = numPlanets_1999A2;
+        stars_19306C[v12].planetIndex[v18] = numPlanets_1999A2;
         v22 = &planets_1930D4[v21];
         v22->type = 3;
         v22->orbit = v19;
@@ -1306,7 +1304,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   v7 = 17 * a2;
   memset(v7 + (uint8_t*)planets_1930D4, 0, 17);
   v8 = planets_1930D4;
-  *(_BYTE *)(v7 + (uint8_t*)planets_1930D4 + 4) = 3;
+  planets_1930D4[a2].type = 3;
   *(_BYTE *)((uint8_t*)v8 + v7 + 3) = a3;
   GeneratePlanetAttributes_8C5D7(a1);
   byte_19C31A = 0;

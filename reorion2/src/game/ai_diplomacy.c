@@ -76,7 +76,7 @@ void sub_252D5()
                 v9 = (int16_t)(2 * *(_WORD *)(v8 + 1631));
                 if ( (int)Random_1247A0(0x64u) >= v9 )
                 {
-                  *(_BYTE *)(j + v14 + (uint8_t*)players_197F98 + 1615) = 0;
+                  players_197F98[i].unknown1615[j] = 0;
                 }
                 else
                 {
@@ -741,7 +741,7 @@ void sub_25DF1()
           if ( *(char *)(v50 + 1575) >= 4 )
             ++v47;
           v66 = 3753 * i;
-          if ( *(int16_t *)(v66 + (uint8_t*)players_197F98 + 1991) != -1 )
+          if ( players_197F98[i].unknown1991 != -1 )
             ++v47;
           if ( v54[i5] == 1 )
             ++v48;
@@ -1070,15 +1070,15 @@ int sub_26FBA(int a1, int a2)
   v_rng = Random_1247A0(150);
   v_rec = (uint8_t *)&players_197F98[(int16_t)a1];
   v_eax = (int8_t)v_rec[(int16_t)a2 + 1751] - 25 * (uint8_t)difficulty_199CB0 + v_rng;   /* 26FE4 */
-  if ( v_rec[2227] )
+  if ( players_197F98[(int16_t)a1].traits[20] )
     v_eax += 50;
-  if ( v_rec[479] == 3 )
+  if ( players_197F98[(int16_t)a1].techs[200] == 3 )
     v_eax += 50;
   v_rec2 = (uint8_t *)&players_197F98[(int16_t)a2];
-  if ( v_rec2[39] == 4 && v_rec2[(int16_t)a1 + 1831] == 1 )   /* 2703A */
+  if ( players_197F98[(int16_t)a2].personality == 4 && v_rec2[(int16_t)a1 + 1831] == 1 )   /* 2703A */
     v_eax += word_180CD8;
   else
-    v_eax += word_180CCC[v_rec2[39]];
+    v_eax += word_180CCC[players_197F98[(int16_t)a2].personality];
   if ( v_eax >= 0 )
     return v_eax + 100;
   return 10000 / (100 - v_eax);   /* 27080 */
@@ -1831,11 +1831,11 @@ char sub_28168( int a1)
   v2 = 313 * a1 + ((int)(intptr_t)combatUnits_192864);
   v43 = 0;
   v3 = 0;
-  if ( *(_BYTE *)(v2 + 32) > 8u
+  if ( combatUnits_192864[a1].unknown32 > 8u
     || g_orion150 && sub_3E57C(a1) && *Hook150_Eseg(0x23DD80) != 1   /* 1.50 0281C3, 0281C8: sub_1E397E */
-    || !a1 || !*(_BYTE *)(v2 + 49) )
+    || !a1 || !combatUnits_192864[a1].unknown49 )
     return v52;
-  if ( *(uint8_t *)(v2 + 32) == combatAttacker_1998AC )
+  if ( combatUnits_192864[a1].unknown32 == combatAttacker_1998AC )
     LOWORD(v2) = combatDefender_19988E;
   else
     LOWORD(v2) = combatAttacker_1998AC;
@@ -1900,7 +1900,7 @@ char sub_28168( int a1)
       {
         v35 = 313 * a1;
         v25 = v44 - v43;
-        v26 = *(uint8_t *)((uint8_t*)combatUnits_192864 + v35 + 175);
+        v26 = combatUnits_192864[a1].unknown175;
         if ( (int16_t)(v44 - v43) <= 50 )
         {
           if ( v25 < 40 )

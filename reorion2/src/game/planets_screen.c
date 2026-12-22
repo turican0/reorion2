@@ -31,8 +31,8 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
     ServiceAudioTick_FE8BE(v6, v4, v2, v5);
     v4 = (uint8_t*)planets_1930D4;
     v6 = (uint8_t *)&planets_1930D4[v3];
-    LOBYTE(v2) = *(_BYTE *)(v6 + 4) == 3;
-    if ( *(_BYTE *)(v6 + 4) == 3 )
+    LOBYTE(v2) = planets_1930D4[v3].type == 3;
+    if ( planets_1930D4[v3].type == 3 )
     {
       LOBYTE(v6) = sub_9A9F8(v3);
       if ( (_BYTE)v6 )
@@ -115,7 +115,7 @@ LABEL_31:
       v8 = (int16_t)sub_E0B4F((int16_t *)(v7 + (uint8_t*)planets_1930D4), currentPlayer_19999C);
       v5[14 * *a1] = v8;
       v9 = v7 + (uint8_t*)planets_1930D4;
-      v5[14 * *a1 + 1] = *(uint8_t *)(v7 + (uint8_t*)planets_1930D4 + 11);
+      v5[14 * *a1 + 1] = planets_1930D4[v3].foodbase;
       v10 = 28 * *a1;
       *(int16_t *)((char *)v5 + v10 + 4) = (uint8_t)byte_DD4B5[*(uint8_t *)(v9 + 10)];
       LOWORD(v10) = *(uint8_t *)(v9 + 8);
@@ -185,20 +185,18 @@ int sub_9A5E8( int a1)
   int16_t v1; // si
   int v2; // ecx
   int16_t i; // dx
-  int16_t *v4; // eax
 
   a1 = (int16_t)a1;   /* eax spilled to var_8 (word ptr): read as a word */
   v1 = -1;
   v2 = 0;
   for ( i = 0; i < dword_1975C4->unknown8 && v1 == -1; ++i )
   {
-    v4 = (int16_t *)&dword_19C5A0[i];
-    if ( planets_1930D4[v4[5]].star == a1 )
+    if ( planets_1930D4[(int16_t)dword_19C5A0[i].unknown10].star == a1 )
     {
-      if ( v4[8] >= v4[9] )
-        v1 = v4[8];
+      if ( (int16_t)dword_19C5A0[i].unknown16 >= (int16_t)dword_19C5A0[i].unknown18 )
+        v1 = (int16_t)dword_19C5A0[i].unknown16;
       else
-        v1 = v4[9];
+        v1 = (int16_t)dword_19C5A0[i].unknown18;
     }
   }
   if ( v1 != -1 )
@@ -789,7 +787,7 @@ int sub_9B04D( int a1, int a2, _WORD *a3)
     if ( (int16_t)v8 == -1 )
       continue;
     v10 = 17 * (int16_t)v8 + (uint8_t*)planets_1930D4;
-    LOWORD(v10) = *(uint8_t *)(v10 + 2);
+    LOWORD(v10) = planets_1930D4[(int16_t)v8].star;
     v28 = v10;
     v24 = 2 * i;
     v11 = (_WORD *)((uint8_t*)dword_19C598 + v24);
@@ -973,7 +971,7 @@ void SendColonyShipToPlanet_9B2C7(int a1)
   v2 = 17 * (int16_t)a1;
   v64 = 1;
   v3 = -1;
-  LOWORD(v2) = *(uint8_t *)((uint8_t*)planets_1930D4 + v2 + 2);
+  LOWORD(v2) = planets_1930D4[(int16_t)a1].star;
   v58 = a1;
   v61 = v2;
   v4 = 0;
@@ -1218,9 +1216,9 @@ void sub_9B7F1( int a1, int a2)
           for ( i = 0; i < 5; ++i )
           {
             v12 = 2 * i + 113 * v5 + (uint8_t*)stars_19306C;
-            if ( *(int16_t *)(v12 + 74) > -1 )
+            if ( stars_19306C[v5].planetIndex[i] > -1 )
             {
-              LOWORD(v12) = *(_WORD *)(v12 + 74);
+              LOWORD(v12) = stars_19306C[v5].planetIndex[i];
               v22 = -1;
               v21 = v12;
               for ( j = 0; (int16_t)j < dword_1975C4->unknown8 && (int16_t)v22 == -1; ++j )
@@ -1316,9 +1314,9 @@ void sub_9B998( int a1, int a2)
           for ( i = 0; i < 5; ++i )
           {
             v12 = 2 * i + 113 * v5 + (uint8_t*)stars_19306C;
-            if ( *(int16_t *)(v12 + 74) > -1 )
+            if ( stars_19306C[v5].planetIndex[i] > -1 )
             {
-              LOWORD(v12) = *(_WORD *)(v12 + 74);
+              LOWORD(v12) = stars_19306C[v5].planetIndex[i];
               v22 = -1;
               v21 = v12;
               for ( j = 0; (int16_t)j < dword_1975C4->unknown8 && (int16_t)v22 == -1; ++j )
@@ -1600,7 +1598,7 @@ void DrawPlanetsListRow_9BF70()
     v57 = v2 + 39;
     HIWORD(v4) = HIWORD(((int)(intptr_t)dword_19C5A0));
     v3 = (_WORD *)&dword_19C5A0[(int16_t)v65];
-    LOWORD(v4) = v3[5];
+    LOWORD(v4) = dword_19C5A0[(int16_t)v65].unknown10;
     v5 = 0;
     v66 = v4;
     v68 = 0;
@@ -1611,7 +1609,7 @@ LABEL_40:
   }
   v6 = 17 * (int16_t)v4;
   v7 = v6 + (uint8_t*)planets_1930D4;
-  LOWORD(v6) = *(uint8_t *)(v6 + (uint8_t*)planets_1930D4 + 2);
+  LOWORD(v6) = planets_1930D4[(int16_t)v4].star;
   v64 = v6;
   LOWORD(v6) = v3[3];
   LOWORD(v3) = v3[4];
@@ -2141,7 +2139,6 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
   int16_t v0; // cx
   char v1; // bl
   int64_t v2; // rax
-  _WORD *v3; // eax
   uint16_t v4; // ax
   int v5; // eax
   int v6 = 0; // eax
@@ -2172,13 +2169,12 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
   v24 = -1;
   while ( SWORD2(v2) < dword_1975C4->unknown8 && !v1 )
   {
-    v3 = (_WORD *)((uint8_t*)dword_19C5A0 + 28 * SWORD2(v2));
-    if ( v3[5] == v20 )
+    if ( dword_19C5A0[SWORD2(v2)].unknown10 == v20 )
     {
       if ( v19 == 1 )
-        v0 = v3[8];
+        v0 = dword_19C5A0[SWORD2(v2)].unknown16;
       else
-        v0 = v3[9];
+        v0 = dword_19C5A0[SWORD2(v2)].unknown18;
       if ( !sub_8A16A(v0) )
       {
         if ( v19 == 1 )

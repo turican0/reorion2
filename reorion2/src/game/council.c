@@ -255,7 +255,7 @@ void CouncilSession_156D4(int a1)
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v2 = 3753 * i;
-    if ( !*(_BYTE *)((uint8_t*)players_197F98 + v2 + 36) )
+    if ( !players_197F98[i].eliminated )
     {
       a1 = players_197F98[(uint8_t)i].totalPop % 10;
       v2 = players_197F98[(uint8_t)i].totalPop / 10;
@@ -272,7 +272,7 @@ void CouncilSession_156D4(int a1)
   for ( j = 0; j < numPlayers_199998; ++j )
   {
     v2 = 3753 * j;
-    if ( !*(_BYTE *)((uint8_t*)players_197F98 + v2 + 36) )
+    if ( !players_197F98[j].eliminated )
     {
       LOWORD(v2) = (uint8_t)byte_19A0D8[0];
       if ( j != (uint8_t)byte_19A0D8[0] )

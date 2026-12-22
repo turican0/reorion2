@@ -486,7 +486,7 @@ int sub_5E3FF( int a1, int a2, int a3)
   {
     v5 = *(_WORD *)(a2 + 2 * Random_1247A0(a3) - 2);
     result = (uint8_t *)&players_197F98[a1];
-    *(_BYTE *)(v5 + result + 279) = 1;
+    players_197F98[a1].techs[v5] = 1;
   }
   return result;
 }

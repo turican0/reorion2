@@ -352,7 +352,7 @@ void sub_62C70(int a1, int16_t *a2)
     a1 = 3753 * (int16_t)i;
     LOWORD(a1) = *(_WORD *)(a1 + (uint8_t*)players_197F98 + 41);
     v5 = 17 * (int16_t)a1;
-    LOWORD(v5) = *(uint8_t *)((uint8_t*)planets_1930D4 + v5 + 2);
+    LOWORD(v5) = planets_1930D4[(int16_t)a1].star;
     v17 = (int16_t *)v5;
     v6 = 0;
     do
@@ -467,7 +467,6 @@ void sub_63035()
   _WORD *v3; // edx
   int16_t v4; // ax
   type_rec_19B888 *v5; // edx
-  int16_t *v6; // eax
   int v7; // edi
   int v8; // eax
   int v9; // [esp+4h] [ebp-14h]
@@ -496,8 +495,7 @@ void sub_63035()
             v9 = 4256 * i;
             if ( v4 > -1 )
             {
-              v6 = (int16_t *)&planets_1930D4[v4];
-              if ( *((_BYTE *)v6 + 4) == 3 && !v5->unknown8[v10] && *v6 == -1 )
+              if ( planets_1930D4[v4].type == 3 && !v5->unknown8[v10] && planets_1930D4[v4].colony == -1 )
               {
                 v7 = 10 * v5->unknown2;
                 memset(v7 + ((int)(intptr_t)v5) + 656, 0, 10);
@@ -536,7 +534,7 @@ void sub_63156()
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v1 = 4256 * i;
-    LOWORD(v1) = *(_WORD *)((uint8_t*)dword_19B888 + v1 + 2);
+    LOWORD(v1) = dword_19B888[i].unknown2;
     v2 = 0;
     v7 = v1;
     while ( v2 < (int16_t)v7 )
@@ -672,7 +670,6 @@ _BOOL1 sub_633FE( int a1, int a2)
 //----- (0006341C) --------------------------------------------------------
 int sub_6341C( int a1, int a2)
 {
-  _WORD *v3; // eax
   int16_t v4; // bx
   int v5; // eax
   int16_t i; // dx
@@ -686,12 +683,11 @@ int sub_6341C( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v13 = planets_1930D4[players_197F98[a1].homePlayerId].star;
-  v3 = (_WORD *)&dword_19B888[a1];
   v4 = -1;
-  if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)v3[2] )
+  if ( (int16_t)((10 * (numStars_19999A / 2) / numPlayers_199998 + 9) / 10 - 1) > (int16_t)(uint16_t)dword_19B888[a1].unknown4 )
   {
-    v12 = v3[1];
-    v5 = 4 * (int16_t)v3[3] / 10;
+    v12 = (uint16_t)dword_19B888[a1].unknown2;
+    v5 = 4 * (int16_t)(uint16_t)dword_19B888[a1].unknown6 / 10;
     if ( (uint8_t)galaxySize_199CB2 + 9 >= v5 )
       LOWORD(v5) = (uint8_t)galaxySize_199CB2 + 9;
     v11 = v5;
@@ -809,7 +805,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
           v28 = 4256 * k;
           v16 = v28 + ((int)(intptr_t)dword_19B888);
           LOWORD(v15) = *(_WORD *)((uint8_t*)dword_19B888 + v15 + v28 + 663);
-          LOWORD(v16) = *(_WORD *)((uint8_t*)dword_19B888 + v28 + 2);
+          LOWORD(v16) = dword_19B888[k].unknown2;
           v32 = v16;
           v17 = (char *)(121 * k + dword_19B88C);
           v30 = v15;
@@ -835,7 +831,7 @@ void sub_63577(int a1, int a2, int a3, int a4)
           }
           v6 = 4256 * k;
           v22 = dword_19B888;
-          --*(_WORD *)((uint8_t*)dword_19B888 + v6 + 2);
+          --dword_19B888[k].unknown2;
           if ( *(int16_t *)((uint8_t*)v22 + v6 + 4) >= (int16_t)v31 )
           {
             --a4;

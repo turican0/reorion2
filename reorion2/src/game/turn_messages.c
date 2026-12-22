@@ -568,7 +568,7 @@ char sub_EF6F0(_BYTE *a1)
         v4 = (uint8_t*)planets_1930D4 + 17 * v3->planet;
         currentScreen_199A08 = 1;
         returnScreen_199A10 = 9;
-        v5 = *(uint8_t *)(v4 + 2);
+        v5 = planets_1930D4[v3->planet].star;
         LOWORD(v4) = *(uint8_t *)(v4 + 3);
         word_199830 = v5;
         word_199832 = v4;

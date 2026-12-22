@@ -55,7 +55,7 @@ int sub_B48EB(int a1)
     if ( *(_BYTE *)((uint8_t*)dword_19DEB8 + i + 14) )
     {
       result = 361 * curColony_19F7A8 + (uint8_t*)colonies_192B18;
-      if ( *(_BYTE *)(i + result + 310) )
+      if ( colonies_192B18[curColony_19F7A8].buildings[i] )
       {
         RemoveColonyBuilding_145EA(curColony_19F7A8, i, a1);
         result = ((int)(intptr_t)dword_19DEB8);

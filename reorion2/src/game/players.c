@@ -476,7 +476,7 @@ int sub_E481F(type_colony *a1, int a2, int a3)
   ClearBuildQueue_B20A1((int)(a1 - colonies_192B18));
   v8 = 361 * (int16_t)((int)(a1 - colonies_192B18));
   v9 = (char *)(v8 + (uint8_t*)colonies_192B18);
-  if ( !*(_BYTE *)(v8 + (uint8_t*)colonies_192B18 + 6) )
+  if ( !colonies_192B18[(int16_t)((int)(a1 - colonies_192B18))].isOutpost )
     RecalculateColonyFull_E1E84((char *)(v8 + (uint8_t*)colonies_192B18), a3);
   RecalcPlayerTotals_E2710(&players_197F98[*v9]);
   v10 = 17 * a1->planet;
@@ -534,7 +534,7 @@ int sub_E493A( int a1, int a2, int a3, int a4)
   if ( v13 != -1 )
   {
     UnassignLeader_944A3(v13, a4);
-    *(_BYTE *)(a2 + v9 + (uint8_t*)stars_19306C + 66) = -1;
+    stars_19306C[a1].officerIndex[a2] = -1;
   }
   result = a2;
   stars_19306C[a1].surrenderTo[a2] = -1;
@@ -560,7 +560,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
     return 0;
   v6 = 113 * a1;
   v7 = v6 + (uint8_t*)stars_19306C;
-  if ( *(char *)(a3 + v6 + (uint8_t*)stars_19306C + 103) == a2 || *(char *)(a2 + v7 + 103) != -1 )
+  if ( stars_19306C[a1].surrenderTo[a3] == a2 || *(char *)(a2 + v7 + 103) != -1 )
     return 0;
   result = IsStarInPlayerRange_FF666(v7, a3);
   if ( result )

@@ -27,7 +27,7 @@ int sub_CF3BD( int a1)
   v1 = a1;
   v2 = (uint8_t *)&players_197F98[a1];
   v3 = 3 * a1;
-  LOWORD(v2) = *(_WORD *)(v2 + 56);
+  LOWORD(v2) = players_197F98[a1].surplusFreighters;
   LOWORD(v3) = (uint8_t)byte_1A7236[v3];
   v4 = v2 - v3;
   byte_1A724C[v1] = 0;
@@ -50,7 +50,6 @@ int sub_CF40D( int a1)
   int v5; // edi
   type_player *v6; // edx
   int v7; // eax
-  int16_t *v8; // eax
   int v9; // ecx
   int v10; // ecx
   int v11; // edx
@@ -153,11 +152,10 @@ int sub_CF40D( int a1)
     v7 = (v34 + v27 / v41 + 1) / 2;
     if ( (uint8_t)byte_1A7274[2 * a1] < v7 )
       byte_1A7275[2 * a1] = v7 - byte_1A7274[2 * a1];
-    v8 = (int16_t *)&dword_1AA204[a1];
-    if ( v8[6] > 0 )
+    if ( (int16_t)dword_1AA204[a1].unknown12 > 0 )
     {
-      v9 = v42 + v8[6];
-      v10 = ISqrt_134C92(*v8) + v9;
+      v9 = v42 + (int16_t)dword_1AA204[a1].unknown12;
+      v10 = ISqrt_134C92(dword_1AA204[a1].unknown0) + v9;
       v11 = (uint8_t)byte_1A7274[2 * a1];
       if ( v11 < v10 )
       {

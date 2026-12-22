@@ -846,7 +846,7 @@ char sub_BA5DA_131( int a1, int a2, int a3)
       {
         v8 = 361 * a1 + (uint8_t*)colonies_192B18 + 4 * a2;
         *(_WORD *)(v8 + 12) &= 0xFE7Fu;
-        *(_DWORD *)(v8 + 12) |= (a3 & 3) << 7;
+        colonies_192B18[a1].colonists[a2] |= (a3 & 3) << 7;
         v10 = 1;
         *(_BYTE *)(v8 + 13) |= 2u;
         return v10;
@@ -946,7 +946,7 @@ int RemoveBuildQueueItem_BA9EC( int a1, int a2)
     *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + v3 + 277) = *(_WORD *)(361 * a1 + (uint8_t*)colonies_192B18 + v3 + 279);
   }
   result = 361 * a1;
-  *(_WORD *)((uint8_t*)colonies_192B18 + result + 289) = -1;
+  colonies_192B18[a1].buildQueue[6] = -1;
   return result;
 }
 
@@ -972,8 +972,8 @@ int PurgeColonyBuildQueueAlt_BAA6B( int a1)
   while ( colonies_192B18[a1].buildQueue[0] == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
   result = (uint8_t *)&colonies_192B18[a1];
-  if ( *(int16_t *)(result + 277) == -1 )
-    *(_WORD *)(result + 277) = -2;
+  if ( colonies_192B18[a1].buildQueue[0] == -1 )
+    colonies_192B18[a1].buildQueue[0] = -2;
   return result;
 }
 
@@ -3580,7 +3580,7 @@ int sub_BD8F6( int a1)
   v1 = 361 * a1;
   v2 = GetCurrentBuildCost_E0F95((type_colony *)(v1 + (uint8_t*)colonies_192B18));
   v3 = v1 + (uint8_t*)colonies_192B18;
-  v4 = *(_WORD *)(v1 + (uint8_t*)colonies_192B18 + 293);
+  v4 = colonies_192B18[a1].buildProgress;
   if ( !v4 )
     return -1;
   if ( *(_WORD *)(v3 + 300) )
@@ -5503,7 +5503,7 @@ int sub_C0257( int a1, int a2)
     v4->buildQueue[0] = -2;
   v5 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a1].planet;
   word_199834 = a1;
-  v6 = *(uint8_t *)(v5 + 2);
+  v6 = planets_1930D4[colonies_192B18[a1].planet].star;
   LOWORD(v5) = *(uint8_t *)(v5 + 3);
   word_199830 = v6;
   word_199832 = v5;

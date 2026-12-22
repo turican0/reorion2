@@ -17,9 +17,9 @@ unsigned int sub_14A27()
   do
   {
     result = (uint8_t *)&ships_197F9C[v0];
-    if ( *(char *)(result + 100) < 5 )
+    if ( (int8_t)ships_197F9C[v0].status < 5 )
     {
-      result = *(char *)(result + 99);
+      result = ships_197F9C[v0].owner;
       if ( result < 8 )
       {
         v2 = GetShipOwner_77FF5(v0);

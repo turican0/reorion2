@@ -2140,7 +2140,7 @@ int sub_1ABBE( int a1, int a2)
   AddRelationEvent_4E3B5((int16_t)(v4 + 11), v3, a2, 0, 0, 0);
   v5 = players_197F98;
   result = (uint8_t *)&players_197F98[v3];
-  *(_BYTE *)(v2 + result + 1823) = 0;
+  players_197F98[v3].unknown1823[v2] = 0;
   v5[v2].unknown1823[v3] = 0;
   return result;
 }
@@ -2310,7 +2310,7 @@ void sub_1AEB5( int a1, int a2)
       {
         v9 = *(int16_t *)(v8 + 1975);
         if ( v9 != -1 && CanGiveStarSystem_E4A09(v9, v2, v3) == 1 )
-          sub_E4AB3(*(_WORD *)(2 * v3 + v10 + (uint8_t*)players_197F98 + 1975), v2, v3);
+          sub_E4AB3((uint16_t)players_197F98[a1].unknown1975[v3], v2, v3);
       }
     }
   }
@@ -2345,7 +2345,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v13 = a1;
   result = 3753 * a1;
-  if ( *(_BYTE *)((uint8_t*)players_197F98 + result + 36) != 1 )
+  if ( players_197F98[a1].eliminated != 1 )
   {
     DeactivateHelpList_1196F7();
     sub_1172FC();
@@ -2373,7 +2373,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
     else
     {
       v15 = 3753 * (uint8_t)diplomacyPartner_19AA66 + (uint8_t*)players_197F98;
-      v16 = *(uint8_t *)(v15 + currentPlayer_19999C + 1623);
+      v16 = players_197F98[(uint8_t)diplomacyPartner_19AA66].unknown1623[currentPlayer_19999C];
     }
     diplomacyMessageId_19AA40 = v16;
     ShowDiplomatGreeting_17C07();
@@ -2387,7 +2387,7 @@ int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
     {
       v15 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98;
       a4 = diplomacyMessageId_19AA40;
-      v4 = *(char *)(v15 + (uint8_t)diplomacyPartner_19AA66 + 1559) < -12;
+      v4 = players_197F98[currentPlayer_19999C].playerRelations[(uint8_t)diplomacyPartner_19AA66] < -12;
       byte_19AA65 = 2;
       diplomacyMessageId_19AA40 = v4 + 128;
     }
@@ -3771,7 +3771,7 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
     LOWORD(v9) = (uint8_t)byte_19A2DC[v10];
     v52 = v9;
     v11 = (uint8_t *)&players_197F98[v7];
-    if ( *(_BYTE *)(v11 + 40) == 100 )
+    if ( players_197F98[v7].objective == 100 )
     {
       if ( gameMode_199F3A == 1 )
       {
@@ -3796,7 +3796,7 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
       byte_19A190 = v24;
       byte_19A191 = v22;
       word_19A192 = v52;
-      v13 = *(int16_t *)(v11 + 43);
+      v13 = players_197F98[v7].networkPlayerId;
       word_19A196 = 0;
       v14 = NetSendMessage_F6816(v13, 2000, (int)&byte_19A190, 8u);
       ServiceAudioTick_FE8BE(v14, 2000, (int)&byte_19A190, (int16_t *)v8);

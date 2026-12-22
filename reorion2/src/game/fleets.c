@@ -951,17 +951,15 @@ int sub_71465( int a1)
 char sub_714A1( int a1)
 {
   char v1; // dl
-  int16_t *v2; // eax
   int v3; // eax
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( a1 > -1 )
   {
-    v2 = (int16_t *)(17 * a1 + (uint8_t*)planets_1930D4);
-    if ( *((_BYTE *)v2 + 4) == 3 )
+    if ( planets_1930D4[a1].type == 3 )
     {
-      v3 = *v2;
+      v3 = planets_1930D4[a1].colony;
       if ( v3 == -1 || (uint8_t)colonies_192B18[v3].isOutpost )
         return 1;
     }
@@ -1056,9 +1054,9 @@ void DrawFleetDestinationInfo_71506()
     if ( word_1999CA == -1 )
     {
       v7 = (uint8_t *)&ships_197F9C[v0];
-      if ( !*(_BYTE *)(v7 + 100) )
+      if ( !ships_197F9C[v0].status )
       {
-        LOWORD(v7) = *(_WORD *)(v7 + 101);
+        LOWORD(v7) = ships_197F9C[v0].star;
 LABEL_18:
         v33 = 1;
 LABEL_19:
@@ -1197,10 +1195,10 @@ LABEL_58:
   if ( word_19995C == -1 && v2 )
   {
     v7 = (uint8_t *)&ships_197F9C[v0];
-    if ( !*(_BYTE *)(v7 + 100) )
+    if ( !ships_197F9C[v0].status )
     {
       v33 = 1;
-      LOWORD(v7) = *(_WORD *)(v7 + 101);
+      LOWORD(v7) = ships_197F9C[v0].star;
       goto LABEL_19;
     }
     goto LABEL_20;
@@ -1752,7 +1750,6 @@ char sub_72346( int a1)
   int v8; // ebx
   int16_t j; // bx
   int v10; // eax
-  int16_t *v11; // eax
   char v13; // [esp+8h] [ebp-Ch]
   _BOOL1 v14; // [esp+Ch] [ebp-8h]
   char v15; // [esp+10h] [ebp-4h]
@@ -1784,8 +1781,7 @@ char sub_72346( int a1)
             v10 = stars_19306C[v4].planetIndex[j];
             if ( v10 != -1 )
             {
-              v11 = (int16_t *)(17 * v10 + (uint8_t*)planets_1930D4);
-              if ( *v11 != -1 && colonies_192B18[*v11].owner == currentPlayer_19999C )
+              if ( planets_1930D4[v10].colony != -1 && colonies_192B18[planets_1930D4[v10].colony].owner == currentPlayer_19999C )
               {
                 v15 = 1;
                 v13 = 1;
@@ -3572,7 +3568,7 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
   for ( i = 0; i < a3; ++i )
   {
     v10 = (uint8_t *)ships_197F9C + 129 * a2[i];
-    if ( *(int16_t *)(v10 + 116) > -1 )
+    if ( (int16_t)ships_197F9C[a2[i]].officer > -1 )
     {
       if ( (char)a4 )
       {
@@ -3604,9 +3600,9 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
     for ( i = 0; i < a3; ++i )
     {
       v10 = (uint8_t *)ships_197F9C + 129 * a2[i];
-      if ( *(int16_t *)(v10 + 116) > -1 )
+      if ( (int16_t)ships_197F9C[a2[i]].officer > -1 )
       {
-        v11 = 59 * *(int16_t *)(v10 + 116);
+        v11 = 59 * (int16_t)ships_197F9C[a2[i]].officer;
         v13 = ((int)(intptr_t)leaders_1930DC);
         *(_BYTE *)((uint8_t*)leaders_1930DC + v11 + 57) = 0;
         *(int16_t *)((uint8_t*)leaders_1930DC + v11 + 53) = -1;
@@ -3805,7 +3801,7 @@ char CanRelocateToStar_75035( int a1, int a2)
   v15 = 0;
   v13[0] = 0;
   v4 = 1;
-  if ( *(_BYTE *)(v3 + (uint8_t*)stars_19306C + 22) == 6 )
+  if ( stars_19306C[a1].spectralClass == 6 )
   {
     v4 = 0;
     if ( a2 )
@@ -4627,7 +4623,7 @@ int sub_760D1( int a1, int a2, int a3, int a4)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 129 * a1;
-  LOWORD(a4) = word_17CF38[*(uint8_t *)(v4 + (uint8_t*)ships_197F9C + 16)];
+  LOWORD(a4) = word_17CF38[ships_197F9C[a1].design.size];
   v5 = a4;
   if ( (uint16_t)GetBit_1276F0(v4 + (uint8_t*)ships_197F9C + 23, 0x24u)
     && !(uint16_t)GetBit_1276F0(v4 + (uint8_t*)ships_197F9C + 118, 0x24u) )
@@ -4895,7 +4891,7 @@ LABEL_42:
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x75B59 je epilog funkce */
     }
     v0 = (uint8_t *)&stars_19306C[selectedStar_199960];
-    if ( *(_BYTE *)(v0 + 22) == 6 )
+    if ( stars_19306C[selectedStar_199960].spectralClass == 6 )
     {
 LABEL_10:
       v36 = 3;

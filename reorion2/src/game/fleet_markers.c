@@ -1386,8 +1386,8 @@ int sub_A1B8E( int a1, int a2, int a3)
   for ( i = 0; i < 500; ++i )
   {
     result = (uint8_t *)&ships_197F9C[i];
-    if ( a1 == *(_WORD *)(result + 103) && a2 == *(_WORD *)(result + 105) && *(_BYTE *)(result + 100) == 10 )
-      *(_BYTE *)(result + 100) = a3;
+    if ( a1 == ships_197F9C[i].x && a2 == ships_197F9C[i].y && ships_197F9C[i].status == 10 )
+      ships_197F9C[i].status = a3;
   }
   return result;
 }

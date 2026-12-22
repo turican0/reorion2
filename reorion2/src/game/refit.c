@@ -150,10 +150,10 @@ int sub_C12AB()
   for ( i = 0; i < 500; ++i )
   {
     result = 129 * i + (uint8_t*)ships_197F9C;
-    if ( *(char *)(result + 99) == currentPlayer_19999C
-      && *(char *)(result + 100) < 3
-      && *(_WORD *)(result + 101) == word_199830
-      && !*(_BYTE *)(result + 17)
+    if ( ships_197F9C[i].owner == currentPlayer_19999C
+      && (int8_t)ships_197F9C[i].status < 3
+      && (uint16_t)ships_197F9C[i].star == word_199830
+      && !ships_197F9C[i].design.type
       && v0 < 500 )
     {
       result = v0++;

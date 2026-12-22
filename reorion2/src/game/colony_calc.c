@@ -1030,7 +1030,7 @@ LABEL_70:
     if ( v21 == a1->owner || !v29[v21] )
     {
       v36 = 3753 * a1->owner;
-      if ( *(_BYTE *)(v36 + (uint8_t*)players_197F98 + 40) != 100 )
+      if ( players_197F98[a1->owner].objective != 100 )
         v23 += (uint8_t)difficulty_199CB0;
     }
     else if ( v23 > 0 && !(int8_t)a1->prisonerPolicy )
@@ -1783,7 +1783,7 @@ void UpdateColony_E2A70( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 361 * a1;
   v3 = (char *)(v2 + (uint8_t*)colonies_192B18);
-  if ( !*(_BYTE *)(v2 + (uint8_t*)colonies_192B18 + 6) )
+  if ( !colonies_192B18[a1].isOutpost )
   {
     RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)(v2 + (uint8_t*)colonies_192B18)));
     sub_DF8F0(*v3, v3, a2);
@@ -2620,7 +2620,7 @@ LABEL_99:
       goto LABEL_25;
     v11 = 361 * (int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
-    if ( !*(_BYTE *)(v11 + (uint8_t*)colonies_192B18 + 6) )
+    if ( !colonies_192B18[(int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361)].isOutpost )
       RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), (int16_t)v10);
     RecalcPlayerTotals_E2710(&players_197F98[*v12]);
     v13 = CanColonyBuild_E11BC((type_colony *)v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
@@ -2837,7 +2837,7 @@ LABEL_95:
           v40 = v19 + (uint8_t*)ships_197F9C;
           qmemcpy((void *)(v19 + (uint8_t*)ships_197F9C), v60, 0x63u);
           a2 = v40;
-          *(_BYTE *)(v19 + (uint8_t*)ships_197F9C + 100) = 6;
+          ships_197F9C[v18].status = 6;
           *(_WORD *)(v41 + 277) = -(int16_t)(v18 + 100);
           goto LABEL_42;
         }

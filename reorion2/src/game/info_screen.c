@@ -2641,7 +2641,7 @@ int sub_10A036( int a1)
   v2 = a1 & 7;
   result = (uint8_t*)players_197F98;
   players_197F98[v1].infoPanel &= 0x8Fu;
-  *(_BYTE *)(3753 * v1 + result + 3679) |= 16 * v2;
+  players_197F98[v1].infoPanel |= 16 * v2;
   return result;
 }
 

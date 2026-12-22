@@ -734,7 +734,7 @@ int sub_799F7(int a1, int a2, _WORD *a3, int a4)
         // vlna 88: `int result` dostaval UKAZATEL (`colonies_192B18` je
         // `uint8_t *`), takze se na x64 orezal.
         pRec = 361 * result + (uint8_t*)colonies_192B18;
-        if ( *(char *)pRec > -1 )
+        if ( colonies_192B18[result].owner > -1 )
         {
           LOWORD(result) = *(char *)pRec;
           if ( a4 && (_WORD)result != currentPlayer_19999C )
@@ -888,7 +888,6 @@ char GetPlanetIndexInSystem_79C6B( int a1)
   int16_t v2; // si
   int16_t v3; // bx
   char v4; // dl
-  int v5; // eax
   int16_t v6; // [esp+0h] [ebp-4h]
 
   v2 = 0;
@@ -897,12 +896,11 @@ char GetPlanetIndexInSystem_79C6B( int a1)
   v4 = 0;
   while ( v3 < 5 && !v2 )
   {
-    v5 = 113 * v6 + (uint8_t*)stars_19306C + 2 * v3;
-    if ( a1 == *(_WORD *)(v5 + 74) )
+    if ( a1 == (uint16_t)stars_19306C[v6].planetIndex[v3] )
     {
       v2 = 1;
     }
-    else if ( *(int16_t *)(v5 + 74) > -1 )
+    else if ( stars_19306C[v6].planetIndex[v3] > -1 )
     {
       ++v4;
     }
@@ -1136,7 +1134,7 @@ int sub_79FDB()
   for ( i = 0; i < numStars_19999A; ++i )
   {
     result = 113 * i + (uint8_t*)stars_19306C;
-    *(_BYTE *)(result + 51) |= 1 << currentPlayer_19999C;
+    stars_19306C[i].visited |= 1 << currentPlayer_19999C;
   }
   return result;
 }

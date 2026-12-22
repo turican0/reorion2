@@ -2139,7 +2139,7 @@ void sub_12983(int16_t *a1)
         {
           v18 = 3753 * m;
           HIWORD(v15) = HIWORD(players_197F98);
-          LOWORD(v15) = *(uint8_t *)((uint8_t*)players_197F98 + v18 + 38);
+          LOWORD(v15) = players_197F98[m].color;
           if ( (_WORD)v15 == k )
             v21 = 1;
         }
@@ -2150,7 +2150,7 @@ void sub_12983(int16_t *a1)
       }
       v23 = 3753 * (int16_t)i;
       v24 = players_197F98;
-      *(_BYTE *)(v23 + (uint8_t*)players_197F98 + 38) = k;
+      players_197F98[(int16_t)i].color = k;
       ServiceAudioTick_FE8BE(((int)(intptr_t)v24), v15, v18, (int16_t *)v23);
       MarkBlock_1112EC(mainPool_192ED4, v15);
       v25 = Random_1247A0(8u);
@@ -2974,7 +2974,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
   while ( 1 )
   {
     v18 = v14 + (uint8_t*)colonies_192B18;
-    if ( v13 >= *(uint8_t *)(v14 + (uint8_t*)colonies_192B18 + 10) )
+    if ( v13 >= colonies_192B18[v3].population )
       break;
     if ( !planets_1930D4[a1].foodbase || players_197F98[a2].traits[18] )
     {
@@ -2999,7 +2999,7 @@ int64_t CreateColony_13A3D( int a1, int a2, int a3)
     *(_BYTE *)(v17 + 13) |= 2u;
   }
   memset(v18 + 310, 0, 49);
-  if ( (int8_t)players_197F98[*(char *)(v14 + (uint8_t*)colonies_192B18)].traits[0] < 6 && a3 )
+  if ( (int8_t)players_197F98[colonies_192B18[v3].owner].traits[0] < 6 && a3 )
     sub_13FD9(v3, 9u);
   v35 = 0;
   v19 = 0;
@@ -3100,7 +3100,7 @@ LABEL_56:
   v25 = 361 * v3;
   v26 = v25 + (uint8_t*)colonies_192B18;
   v27 = planets_1930D4;
-  *(_BYTE *)(v26 + 221) = planets_1930D4[*(int16_t *)(v25 + (uint8_t*)colonies_192B18 + 2)].foodbase;
+  *(_BYTE *)(v26 + 221) = planets_1930D4[colonies_192B18[v3].planet].foodbase;
   *(_BYTE *)(v26 + 224) = v27[*(int16_t *)(v26 + 2)].unknown2;
   v28 = 17 * *(int16_t *)(v26 + 2);
   v26 += 231;
@@ -3350,36 +3350,36 @@ LABEL_77:
     switch ( (int8_t)v4->climate )
     {
       case 2:
-        v10 = (int16_t *)(113 * v9[2] + (uint8_t*)stars_19306C);
-        if ( v10[37] == v36 || v10[38] == v36 )
+        v10 = (int16_t *)(113 * planets_1930D4[v36].star + (uint8_t*)stars_19306C);
+        if ( stars_19306C[planets_1930D4[v36].star].planetIndex[0] == v36 || stars_19306C[planets_1930D4[v36].star].planetIndex[1] == v36 )
         {
-          v9[8] = 3;
+          planets_1930D4[v36].climate = 3;
         }
         else if ( v10[40] == v36 || v10[41] == v36 )
         {
-          v9[8] = 4;
+          planets_1930D4[v36].climate = 4;
         }
         else
         {
-          v9[8] = (Random_1247A0(2u) != 1) + 3;
+          planets_1930D4[v36].climate = (Random_1247A0(2u) != 1) + 3;
         }
         break;
       case 3:
-        v9[8] = 7;
+        planets_1930D4[v36].climate = 7;
         break;
       case 4:
-        v9[8] = 6;
+        planets_1930D4[v36].climate = 6;
         break;
       case 5:
       case 6:
       case 7:
-        v9[8] = 8;
+        planets_1930D4[v36].climate = 8;
         break;
       default:
         break;
     }
     v39 = 0;
-    v11 = byte_17D81C[v9[8]] - byte_17D81C[v37];
+    v11 = byte_17D81C[planets_1930D4[v36].climate] - byte_17D81C[v37];
     ++v9[12];
     v9[11] += v11;
     goto LABEL_95;
@@ -3652,10 +3652,10 @@ int sub_14915(int a1)
   for ( i = 0; i < 67; ++i )
   {
     result = ((int)(intptr_t)leaders_1930DC) + 59 * i;
-    v3 = *(char *)(result + 58);
-    if ( *(_BYTE *)(result + 35) == 1 && *(char *)(result + 57) >= 0 && !*(_BYTE *)(result + 55) )
+    v3 = leaders_1930DC[i].playerIndex;
+    if ( leaders_1930DC[i].type == 1 && (int8_t)leaders_1930DC[i].status >= 0 && !leaders_1930DC[i].eta )
     {
-      v4 = *(char *)(result + 58);
+      v4 = leaders_1930DC[i].playerIndex;
       if ( v4 > -1 && v3 < 8 )
       {
         v9 = 0;

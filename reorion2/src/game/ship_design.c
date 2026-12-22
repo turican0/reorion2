@@ -4362,7 +4362,7 @@ int16_t GetWeaponMountMultiplier_6A636( int result, _WORD *a2, _WORD *a3)
 
 
 //----- (0006A6A1) --------------------------------------------------------
-void sub_6A6A1(int a1)
+void sub_6A6A1(type_ship_design *a1)
 {
   type_ship_design_state *v2; // eax
   char v3; // dl
@@ -4376,19 +4376,19 @@ void sub_6A6A1(int a1)
   char v11; // [esp+0h] [ebp-8h]
   int v12; // [esp+4h] [ebp-4h]
 
-  strcpy((char *)a1, (char *)shipDesignState_1927A8);
+  strcpy((char *)((int)(intptr_t)a1), (char *)shipDesignState_1927A8);
   v2 = shipDesignState_1927A8;
   v3 = *(_BYTE *)((uint8_t*)shipDesignState_1927A8 + 229);
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 16) = v3;
-  *(_BYTE *)(a1 + 19) = ((_BYTE *)v2)[27];
-  *(_BYTE *)(a1 + 21) = ((_BYTE *)v2)[43];
-  *(_BYTE *)(a1 + 22) = ((_BYTE *)v2)[49];
+  a1->shield = 0;
+  a1->size = v3;
+  a1->drive = ((_BYTE *)v2)[27];
+  a1->computer = ((_BYTE *)v2)[43];
+  a1->armor = ((_BYTE *)v2)[49];
   v4 = 0;
   do
   {
     v5 = (int16_t)v4++;
-    *(_BYTE *)(v5 + a1 + 23) = 0;
+    *(_BYTE *)(v5 + ((int)(intptr_t)a1) + 23) = 0;
   }
   while ( (int16_t)v4 < 5 );
   v6 = 0;
@@ -4399,7 +4399,7 @@ void sub_6A6A1(int a1)
     if ( *(int16_t *)(v8 + 181) > 0 )
     {
       v7 = *(int16_t *)(v8 + 181);
-      SetBit_127712(a1 + 23, v7);
+      SetBit_127712(((int)(intptr_t)a1) + 23, v7);
     }
     if ( ++v6 >= 8 )
     {
@@ -4408,22 +4408,22 @@ void sub_6A6A1(int a1)
       {
         v9 = shipDesignState_1927A8;
         v10 = (int16_t)v12;
-        *(_WORD *)(a1 + 8 * (int16_t)v12 + 28) = (uint16_t)shipDesignState_1927A8->unknown53[(int16_t)v12];
-        *(_BYTE *)(a1 + 8 * (int16_t)v12 + 30) = *(_BYTE *)((uint8_t*)v9 + 2 * (int16_t)v12 + 69);
-        *(_BYTE *)(a1 + 8 * (int16_t)v12 + 32) = v9->unknown85[(int16_t)v12];
+        *(_WORD *)(((int)(intptr_t)a1) + 8 * (int16_t)v12 + 28) = (uint16_t)shipDesignState_1927A8->unknown53[(int16_t)v12];
+        *(_BYTE *)(((int)(intptr_t)a1) + 8 * (int16_t)v12 + 30) = *(_BYTE *)((uint8_t*)v9 + 2 * (int16_t)v12 + 69);
+        *(_BYTE *)(((int)(intptr_t)a1) + 8 * (int16_t)v12 + 32) = v9->unknown85[(int16_t)v12];
         LOWORD(v7) = (uint16_t)v9->unknown93[(int16_t)v12];
-        *(_WORD *)(a1 + 8 * (int16_t)v12 + 33) = v7;
+        *(_WORD *)(((int)(intptr_t)a1) + 8 * (int16_t)v12 + 33) = v7;
         LOBYTE(v7) = *(_BYTE *)(((int)(intptr_t)v9) + (int16_t)v12++ + 173);
-        *(_BYTE *)(a1 + 8 * v10 + 35) = v7;
+        *(_BYTE *)(((int)(intptr_t)a1) + 8 * v10 + 35) = v7;
       }
       while ( (int16_t)v12 < 8 );
-      *(_BYTE *)(a1 + 92) = *(_BYTE *)((uint8_t*)v9 + 231);
-      *(_WORD *)(a1 + 94) = *(_WORD *)((uint8_t*)v9 + 241);
-      *(_WORD *)(a1 + 97) = stardate_192FD8;
-      v11 = sub_6B86A(((int)(intptr_t)v9), v7, a1, ((int)(intptr_t)v9));
+      a1->picture = *(_BYTE *)((uint8_t*)v9 + 231);
+      a1->cost = *(_WORD *)((uint8_t*)v9 + 241);
+      a1->buildDate = stardate_192FD8;
+      v11 = sub_6B86A(((int)(intptr_t)v9), v7, ((int)(intptr_t)a1), ((int)(intptr_t)v9));
       if ( !g_orion150 && (uint8_t)DesignHasSpecial_6B7FF(((int)(intptr_t)v9), 2) && byte_19B9B8 )   /* 1.50 6A7B6: jmp */
         v11 += 5;
-      *(_BYTE *)(a1 + 96) = v11;
+      a1->baseCombatSpeed = v11;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x6A3DE je epilog funkce */
     }
   }
@@ -4769,7 +4769,7 @@ char sub_6AE96( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 3753 * currentPlayer_19999C;
-  v3 = *(uint8_t *)((uint8_t*)players_197F98 + v2 + 37);
+  v3 = players_197F98[currentPlayer_19999C].picture;
   if ( a1 == word_199866 )
   {
     v2 = ((int)(intptr_t)shipDesignState_1927A8);
@@ -5125,7 +5125,7 @@ int sub_6B519( int a1, int a2)
 
 
 //----- (0006B577) --------------------------------------------------------
-int sub_6B577(int a1, int a2)
+int sub_6B577(int a1, type_ship_design *a2)
 {
   type_ship_design_state *v3; // eax
   int16_t v4; // dx
@@ -5153,23 +5153,23 @@ int sub_6B577(int a1, int a2)
   v23 = a1;   /* wave 183: 6B57F push eax = var_130 (sub ebp frame) */
   memset(v24, 0, 293);
   shipDesignState_1927A8 = (type_ship_design_state *)v24;
-  strcpy(v24, (char *)a2);
+  strcpy(v24, (char *)((int)(intptr_t)a2));
   v3 = shipDesignState_1927A8;
-  v4 = *(uint8_t *)(a2 + 19);
+  v4 = a2->drive;
   shipDesignState_1927A8->unknown27 = v4;
   *(_WORD *)((uint8_t*)v3 + 29) = driveSpeedTable_17FE9C[23 * v4];
-  v5 = *(uint8_t *)(a2 + 16);
+  v5 = a2->size;
   v3->unknown229 = v5;
   if ( g_orion150 )   /* 1.50 06B5D2: sub_1E0A21 */
-    v3->unknown17 = *(uint8_t *)(a2 + 18);
+    v3->unknown17 = a2->shield;
   v6 = word_180020[18 * v5];
   if ( players_197F98[currentPlayer_19999C].techs[89] == 3 )   /* 1.50 06B605, 6B603: sub_1E13C6 */
     v6 = g_orion150 ? v6 * (*(uint16_t *)Hook150_Eseg(0x23D0FA) + 100) / 100 : 125 * v6 / 100;
   v7 = shipDesignState_1927A8;
   shipDesignState_1927A8->unknown233 = v6;
-  v7->unknown43 = *(uint8_t *)(a2 + 21);
-  v7->unknown231 = *(char *)(a2 + 92);
-  v7->unknown49 = *(uint8_t *)(a2 + 22);
+  v7->unknown43 = a2->computer;
+  v7->unknown231 = (int8_t)a2->picture;
+  v7->unknown49 = a2->armor;
   v9 = sub_5709F(v23);   /* vlna 150: asm `mov edx, eax` */
   v8 = 0;
   shipDesignState_1927A8->unknown47 = v9;
@@ -5177,12 +5177,12 @@ int sub_6B577(int a1, int a2)
   {
     v10 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * (int16_t)v8;
     v25 = ((int)(intptr_t)shipDesignState_1927A8);
-    *(_WORD *)(v10 + 53) = *(_WORD *)(a2 + 8 * (int16_t)v8 + 28);
-    *(_WORD *)(v10 + 69) = *(uint8_t *)(a2 + 8 * (int16_t)v8 + 30);
-    *(_WORD *)(v10 + 93) = *(_WORD *)(a2 + 8 * (int16_t)v8 + 33);
+    *(_WORD *)(v10 + 53) = *(_WORD *)(((int)(intptr_t)a2) + 8 * (int16_t)v8 + 28);
+    *(_WORD *)(v10 + 69) = *(uint8_t *)(((int)(intptr_t)a2) + 8 * (int16_t)v8 + 30);
+    *(_WORD *)(v10 + 93) = *(_WORD *)(((int)(intptr_t)a2) + 8 * (int16_t)v8 + 33);
     v11 = (int16_t)v8 + v25;
-    *(_BYTE *)(v11 + 85) = *(_BYTE *)(a2 + 8 * (int16_t)v8 + 32);
-    v12 = *(_BYTE *)(a2 + 8 * (int16_t)v8++ + 35);
+    *(_BYTE *)(v11 + 85) = *(_BYTE *)(((int)(intptr_t)a2) + 8 * (int16_t)v8 + 32);
+    v12 = *(_BYTE *)(((int)(intptr_t)a2) + 8 * (int16_t)v8++ + 35);
     *(_BYTE *)(v11 + 173) = v12;
   }
   while ( (int16_t)v8 < 8 );
@@ -5197,7 +5197,7 @@ int sub_6B577(int a1, int a2)
     *(_WORD *)((uint8_t*)v14 + v15 + 213) = 0;
   }
   while ( (int16_t)v13 < 8 );
-  v16 = a2 + 23;
+  v16 = ((int)(intptr_t)a2) + 23;
   v17 = 0;
   v18 = 0;
   for ( i = 0; (int16_t)i < 39 && !v18; ++i )
@@ -5369,7 +5369,7 @@ int16_t sub_6B949()
 
   if ( !byte_199EF1 )
     return dword_19B998;
-  sub_6A6A1((int)v1);
+  sub_6A6A1((type_ship_design *)(uintptr_t)((int)v1));
   return sub_D108B(currentPlayer_19999C, 99 * word_199838 + (uint8_t *)&players_197F98[currentPlayer_19999C] + 806, (int)v1);
 }
 
@@ -6655,7 +6655,7 @@ void DrawDesignInfo_6D29C()
   char v86; // [esp+1DCh] [ebp+82h]
   char v87; // [esp+1E0h] [ebp+86h]
 
-  sub_6A6A1((int)v64);
+  sub_6A6A1((type_ship_design *)(uintptr_t)((int)v64));
   qmemcpy(v61, v64, 0x63u);
   CalcDesignCombatRatings_54D80((const uint8_t *)v61, &v75, &v78, &v80);   /* wave 182 */
   ResetWindow_128BE7();
@@ -7094,9 +7094,9 @@ int sub_6E1A0_131( int a1, int *a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = (uint8_t *)&players_197F98[a1];
-  if ( *(_BYTE *)(result + 2207) )
+  if ( players_197F98[a1].traits[0] )
   {
-    if ( *(_BYTE *)(result + 2207) != 1 )
+    if ( players_197F98[a1].traits[0] != 1 )
       return result;
     v3 = *a2;
   }

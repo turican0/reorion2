@@ -975,7 +975,7 @@ int sub_77C07( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = 113 * a1 + (uint8_t*)stars_19306C;
-  *(_WORD *)(result + 2 * a2 + 84) = -1;
+  stars_19306C[a1].relocateShipTo[a2] = -1;
   return result;
 }
 
@@ -1287,8 +1287,8 @@ int BuildPlayerShipList_7802A(int a1, int a2, int a3)
   {
     id = *(int16_t *)((char *)&shipList_1975D4 + 5 * i);
     ship = (uint8_t *)&ships_197F9C[id];
-    ok = (int16_t)*(int8_t *)(ship + 0x63) == currentPlayer_19999C
-      && ((int16_t)a3 == 0xFF || *(uint8_t *)(ship + 0x11) == (int16_t)a3);   /* 78070..78093 */
+    ok = (int16_t)ships_197F9C[id].design.name[0x63] == currentPlayer_19999C
+      && ((int16_t)a3 == 0xFF || (uint8_t)ships_197F9C[id].design.name[0x11] == (int16_t)a3);   /* 78070..78093 */
     if ( g_orion150 && ship[0x64] == 5 )   /* 1.50 780A1: sub_169169 */
       byte_1975D8[5 * i] = 0;
     if ( byte_1975D8[5 * i] && ok )
@@ -1477,7 +1477,6 @@ char sub_78398()
   char v0; // bl
   int16_t i; // dx
   int v2; // eax
-  int16_t *v3; // eax
   int v4; // eax
 
   v0 = -1;
@@ -1486,10 +1485,9 @@ char sub_78398()
     v2 = stars_19306C[0].planetIndex[i];
     if ( v2 != -1 )
     {
-      v3 = (int16_t *)&planets_1930D4[v2];
-      if ( *((_BYTE *)v3 + 4) == 3 )
+      if ( planets_1930D4[v2].type == 3 )
       {
-        v4 = *v3;
+        v4 = planets_1930D4[v2].colony;
         if ( v4 != -1 )
           return (uint8_t)colonies_192B18[v4].owner;
       }
@@ -1590,7 +1588,6 @@ void sub_78507()
   type_star *v4; // esi
   int v5; // eax
   int v6; // eax
-  int16_t *v7; // eax
   type_colony *v8; // eax
   int16_t v9; // ax
 
@@ -1609,10 +1606,9 @@ void sub_78507()
         v6 = *(int16_t *)(v5 + 74);
         if ( v6 > -1 )
         {
-          v7 = (int16_t *)(17 * v6 + (uint8_t*)planets_1930D4);
-          if ( *v7 > -1 )
+          if ( planets_1930D4[v6].colony > -1 )
           {
-            v8 = &colonies_192B18[*v7];
+            v8 = &colonies_192B18[planets_1930D4[v6].colony];
             if ( !v8->isOutpost )
             {
               v9 = v8->owner;
@@ -1653,7 +1649,6 @@ int sub_7862B(int a1, int a2, _WORD *a3)
   int16_t v5; // dx
   int v6; // eax
   int16_t v7; // ax
-  int16_t *v8; // eax
   type_colony *v9; // eax
   int result; // eax
   int16_t v11; // [esp+0h] [ebp-10h]
@@ -1676,11 +1671,10 @@ int sub_7862B(int a1, int a2, _WORD *a3)
       *a3 = v7;
       if ( v7 > -1 )
       {
-        v8 = (int16_t *)&planets_1930D4[v7];
-        if ( *v8 > -1 )
+        if ( planets_1930D4[v7].colony > -1 )
         {
-          v4 = *v8;
-          v9 = &colonies_192B18[*v8];
+          v4 = planets_1930D4[v7].colony;
+          v9 = &colonies_192B18[planets_1930D4[v7].colony];
           if ( v9->isOutpost || v9->owner != a2 )
           {
             v4 = -1;
@@ -1711,9 +1705,9 @@ int sub_786E9( int a1, int a2)
   a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = 361 * a1 + (uint8_t*)colonies_192B18;
-  if ( !*(_BYTE *)(result + 6) )
+  if ( !colonies_192B18[a1].isOutpost )
   {
-    v3 = *(int16_t *)(result + 2);
+    v3 = colonies_192B18[a1].planet;
     result = 113 * planets_1930D4[v3].star + (uint8_t*)stars_19306C;
     *(_BYTE *)(a2 + result + 23) = planets_1930D4[v3].orbit;
   }
@@ -1779,7 +1773,7 @@ int sub_787EA( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   result = 113 * a1 + (uint8_t*)stars_19306C;
-  *(_WORD *)(result + 2 * a2 + 84) = a3;
+  stars_19306C[a1].relocateShipTo[a2] = a3;
   return result;
 }
 

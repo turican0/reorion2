@@ -519,14 +519,14 @@ int sub_1156E2( int a1)
       else
       {
         v5 = (char *)&fields_184480[a1];
-        LOWORD(v5) = *((_WORD *)v5 + 20);
+        LOWORD(v5) = fields_184480[a1].unknown40;
         v11 = (int)v5;
       }
     }
     else
     {
       v4 = (char *)&fields_184480[a1];
-      LOWORD(v4) = *((_WORD *)v4 + 18);
+      LOWORD(v4) = fields_184480[a1].unknown36;
       v11 = (int)v4;
     }
   }
@@ -537,7 +537,7 @@ int sub_1156E2( int a1)
     if ( v9 < fields_184480[a1].unknown4 )
     {
       v2 = (char *)&fields_184480[a1];
-      LOWORD(v2) = *((_WORD *)v2 + 18);
+      LOWORD(v2) = fields_184480[a1].unknown36;
       if ( v9 > fields_184480[a1].unknown0 )
         v2 += ((fields_184480[a1].unknown40) - (fields_184480[a1].unknown36))
             * (v9 - fields_184480[a1].unknown0)
@@ -547,7 +547,7 @@ int sub_1156E2( int a1)
     else
     {
       v1 = (char *)&fields_184480[a1];
-      LOWORD(v1) = *((_WORD *)v1 + 20);
+      LOWORD(v1) = fields_184480[a1].unknown40;
       v11 = (int)v1;
     }
   }
@@ -560,7 +560,7 @@ int sub_1156E2( int a1)
   if ( (int16_t)v11 > fields_184480[a1].unknown28 )
   {
     v7 = (char *)&fields_184480[a1];
-    LOWORD(v7) = *((_WORD *)v7 + 14);
+    LOWORD(v7) = fields_184480[a1].unknown28;
     v11 = (int)v7;
   }
   result = v11;
@@ -589,7 +589,7 @@ char *sub_115994( int a1)
   v1 = (char *)&fields_184480[a1];
   if ( (int16_t)v4 <= 100 )
   {
-    LOWORD(v1) = *((_WORD *)v1 + 18);
+    LOWORD(v1) = fields_184480[a1].unknown36;
     v1 += v7 * (int16_t)v4 / 100;
   }
   else
@@ -600,7 +600,7 @@ char *sub_115994( int a1)
   if ( (int16_t)v1 > fields_184480[a1].unknown28 )
   {
     v2 = (char *)&fields_184480[a1];
-    LOWORD(v2) = *((_WORD *)v2 + 14);
+    LOWORD(v2) = fields_184480[a1].unknown28;
     v6 = v2;
   }
   result = v6;
@@ -627,7 +627,7 @@ char *sub_115AC0( int a1)
   v1 = (char *)&fields_184480[a1];
   if ( v4 >= 0 )
   {
-    LOWORD(v1) = *((_WORD *)v1 + 18);
+    LOWORD(v1) = fields_184480[a1].unknown36;
     v1 += v7 * v4 / 100;
   }
   else
@@ -766,7 +766,7 @@ int16_t sub_1160AE(int a1)
   LOWORD(v1) = *((_WORD *)v1 + 22);
   v15 = v1;
   v2 = (_WORD *)&fields_184480[(int16_t)v17];
-  LOWORD(v2) = v2[2] - *v2;
+  LOWORD(v2) = (uint16_t)fields_184480[(int16_t)v17].unknown4 - (uint16_t)fields_184480[(int16_t)v17].unknown0;
   v23 = v2;
   v16 = 0;
   sub_123A30();
@@ -1020,7 +1020,7 @@ int sub_1166F5(int a1, int a2)
   strcpy(v13, v15);
   CallAutoFunction_1192D1();
   v2 = (_WORD *)&fields_184480[(int16_t)v19];
-  LOWORD(v2) = v2[2] - *v2;
+  LOWORD(v2) = (uint16_t)fields_184480[(int16_t)v19].unknown4 - (uint16_t)fields_184480[(int16_t)v19].unknown0;
   v21 = v2;
   v17 = v19;
   SetFontStyle_120BB5(
@@ -1045,7 +1045,7 @@ int sub_1166F5(int a1, int a2)
       v13[dword_1844C2 >> 16] = 0;
       v9 = (_WORD *)&fields_184480[(int16_t)v17];
       v10 = GetStringWidth_12066F(v13);
-      LOWORD(v9) = *v9;
+      LOWORD(v9) = fields_184480[(int16_t)v17].unknown0;
       v18 = (char *)v9 + v10;
       v13[dword_1844C2 >> 16] = v24[0];
       if ( !v24[0] )
@@ -1062,7 +1062,7 @@ int sub_1166F5(int a1, int a2)
         HIWORD(dword_1844C6) = 1;
       }
       v11 = (char *)&fields_184480[(int16_t)v17];
-      LOWORD(v11) = *((_WORD *)v11 + 1);
+      LOWORD(v11) = fields_184480[(int16_t)v17].unknown2;
       v20 = &v11[v25];
       if ( HIWORD(dword_1844C6) )
         DrawLine_134D2D(
@@ -1079,7 +1079,7 @@ int sub_1166F5(int a1, int a2)
     v13[dword_1844C2 >> 16] = 0;
     v5 = (_WORD *)&fields_184480[(int16_t)v17];
     v6 = GetStringWidth_12066F(v13);
-    LOWORD(v5) = *v5;
+    LOWORD(v5) = fields_184480[(int16_t)v17].unknown0;
     v18 = (char *)v5 + v6;
     v13[dword_1844C2 >> 16] = v24[0];
     if ( !v24[0] )
@@ -1091,7 +1091,7 @@ int sub_1166F5(int a1, int a2)
       LOWORD(v7) = dword_1844C6;
       v22 = v7;
       v8 = (char *)&fields_184480[(int16_t)v17];
-      LOWORD(v8) = *((_WORD *)v8 + 1);
+      LOWORD(v8) = fields_184480[(int16_t)v17].unknown2;
       v20 = &v8[v25];
       v16 = 0;
       while ( (int16_t)v22 > 0 )
@@ -1221,24 +1221,24 @@ char *sub_117324( int a1)
   char *result; // eax
 
   result = (char *)&fields_184480[a1];
-  LOWORD(result) = *((_WORD *)result + 4);
+  LOWORD(result) = fields_184480[a1].unknown8;
   switch ( (int16_t)result )
   {
     case 0:
       result = (char *)&fields_184480[a1];
-      *((_WORD *)result + 4) = -1001;
+      fields_184480[a1].unknown8 = -1001;
       break;
     case 1:
       result = (char *)&fields_184480[a1];
-      *((_WORD *)result + 4) = -1;
+      fields_184480[a1].unknown8 = -1;
       break;
     case 2:
       result = (char *)&fields_184480[a1];
-      *((_WORD *)result + 4) = -2;
+      fields_184480[a1].unknown8 = -2;
       break;
     case 3:
       result = (char *)&fields_184480[a1];
-      *((_WORD *)result + 4) = -3;
+      fields_184480[a1].unknown8 = -3;
       break;
     default:
       return result;
@@ -1258,23 +1258,23 @@ int16_t sub_1173DC( int a1)
     if ( (_WORD)v1 == 0xFC17 )
     {
       v1 = (char *)&fields_184480[a1];
-      *((_WORD *)v1 + 4) = 0;
+      fields_184480[a1].unknown8 = 0;
     }
   }
   else if ( (uint16_t)v1 <= 0xFFFDu )
   {
     v1 = (char *)&fields_184480[a1];
-    *((_WORD *)v1 + 4) = 3;
+    fields_184480[a1].unknown8 = 3;
   }
   else if ( (_WORD)v1 == 0xFFFF )
   {
     v1 = (char *)&fields_184480[a1];
-    *((_WORD *)v1 + 4) = 1;
+    fields_184480[a1].unknown8 = 1;
   }
   else
   {
     v1 = (char *)&fields_184480[a1];
-    *((_WORD *)v1 + 4) = 2;
+    fields_184480[a1].unknown8 = 2;
   }
   return (int16_t)v1;
 }
@@ -2124,7 +2124,7 @@ int sub_11A2C8()
       LOWORD(v1) = GetFontHeight_122259();
       v13 = v1;
       v2 = 40 * (int16_t)i + ((int)(intptr_t)dword_1B081C);
-      LOWORD(v2) = *(_WORD *)(v2 + 10) - *(_WORD *)(v2 + 6);
+      LOWORD(v2) = (uint16_t)dword_1B081C[(int16_t)i].unknown10 - (uint16_t)dword_1B081C[(int16_t)i].unknown6;
       v12 = v2 + 1;
       Print_1212B3(
         word_184475 + (uint16_t)dword_1B081C[(int16_t)i].unknown4,
@@ -2139,7 +2139,7 @@ int sub_11A2C8()
       LOWORD(v3) = GetFontHeight_122259();
       v13 = v3;
       v4 = ((int)(intptr_t)dword_1B081C) + 40 * (int16_t)i;
-      LOWORD(v4) = *(_WORD *)(v4 + 10) - *(_WORD *)(v4 + 6);
+      LOWORD(v4) = (uint16_t)dword_1B081C[(int16_t)i].unknown10 - (uint16_t)dword_1B081C[(int16_t)i].unknown6;
       v12 = v4 + 1;
       if ( strlen(dword_1B081C[dword_1B3E02 >> 16].unknown0) < 200 && (uint8_t)byte_1B3E1B < 0xC8u )
       {
