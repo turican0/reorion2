@@ -73,15 +73,18 @@ try {
 Select-String -Path "$run\stderr.txt" -Pattern "GAMEPLAY FROM|END source" | Select-Object -First 2 | ForEach-Object { $_.Line }
 
 # the saves: port <n>_SAVE10.GAM against the record's save<n>_SAVE10.GAM
+# saves_all\ (from replay_dbx.ps1 savecopy\, 1.50) has every save of the original: compared strictly by number
 $rec = @{}
-Get-ChildItem "$sess\saves" -File | ForEach-Object { if ($_.Name -match '^save(\d+)_') { $rec[[int]$Matches[1]] = $_.FullName } }
+$all = $FromSave -eq 0 -and $env:REORION2_150 -eq '1' -and (Test-Path "$sess\saves_all")
+$recDir = if ($all) { "$sess\saves_all" } else { "$sess\saves" }
+Get-ChildItem $recDir -File | ForEach-Object { if ($_.Name -match '^save(\d+)_') { $rec[[int]$Matches[1]] = $_.FullName } }
 foreach ($f in (Get-ChildItem "$run\saves" -File | Sort-Object Name)) {
     if ($f.Name -notmatch '^(\d+)_') { continue }
     $n = [int]$Matches[1]
     # the record polls the game dir and can miss a save written right after another: the port's
     # numbers then run ahead, so an equal save of the record under another number counts too
     $h = (Get-FileHash $f.FullName -Algorithm MD5).Hash
-    $same = $rec.Keys | Sort-Object | Where-Object { (Get-FileHash $rec[$_] -Algorithm MD5).Hash -eq $h } | Select-Object -First 1
+    $same = if ($all) { $null } else { $rec.Keys | Sort-Object | Where-Object { (Get-FileHash $rec[$_] -Algorithm MD5).Hash -eq $h } | Select-Object -First 1 }
     if ($same -and $same -ne $n) { "save {0}: identical to record save {1}" -f $n, $same; continue }
     if (-not $rec.ContainsKey($n)) { "save {0}: not in the record" -f $n; continue }
     $a = [IO.File]::ReadAllBytes($rec[$n]); $b = [IO.File]::ReadAllBytes($f.FullName)
@@ -89,5 +92,10 @@ foreach ($f in (Get-ChildItem "$run\saves" -File | Sort-Object Name)) {
     for ($i = 0; $i -lt [Math]::Min($a.Length, $b.Length); $i++) { if ($a[$i] -ne $b[$i]) { $d++; if ($first -lt 0) { $first = $i } } }
     if ($d -eq 0 -and $a.Length -eq $b.Length) { "save {0}: identical" -f $n }
     else { "save {0}: {1} bytes differ (first 0x{2:X})" -f $n, $d, $first }
+}
+if ($all) {
+    foreach ($n in ($rec.Keys | Sort-Object)) {
+        if (-not (Test-Path ("$run\saves\{0:D3}_*" -f $n))) { "save {0}: not written by the port" -f $n }
+    }
 }
 "run dir: $run"

@@ -95,6 +95,8 @@ try {
     }
     # wave 184: the reads per source at every save - the port continues from a save with it
     if ($Gameplay) { $env:DOSBOX_GR_SAVEPOS = "$out\savepos.txt" }
+    # every save copied as soon as the game closed it: saves\ misses one overwritten within a second
+    if ($Gameplay) { New-Item -ItemType Directory -Force "$out\savecopy" | Out-Null; $env:DOSBOX_GR_SAVECOPY = "$out\savecopy" }
     # wave 185: the sources the record (and live150.txt) has not - clock, block tick, cursor -
     # go live to live.txt; the session keeps the first one, DOSBox and the port read it back
     if ($Gameplay) { $env:DOSBOX_GR_LIVELOG = "$out\live.txt" }
@@ -116,6 +118,7 @@ try {
     Remove-Item env:DOSBOX_FASTHOOK -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_FASTVGA -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_GR_SAVEPOS -ErrorAction SilentlyContinue
+    Remove-Item env:DOSBOX_GR_SAVECOPY -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_GR_LIVELOG -ErrorAction SilentlyContinue
     Remove-Item env:DOSBOX_MOO2_DSEG -ErrorAction SilentlyContinue
     Remove-Item env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN -ErrorAction SilentlyContinue
