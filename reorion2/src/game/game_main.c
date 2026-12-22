@@ -2457,8 +2457,8 @@ int LoadMainScreenGraphics_131C2(int16_t *a1)
   int v13; // esi
   _DWORD *v14; // eax
   int v15; // esi
-  int v16; // ebx
-  int v17; // edx
+  int v16 = 0; // ebx
+  int v17 = 0; // edx
   int v18; // eax
   int v19; // ecx
   int v20; // ecx
@@ -3165,7 +3165,7 @@ void sub_13FD9_131( int a1, unsigned int a2)
   int v31; // [esp+1Ch] [ebp-28h]
   int v32; // [esp+20h] [ebp-24h]
   int v33; // [esp+24h] [ebp-20h]
-  int v34; // [esp+28h] [ebp-1Ch]
+  int v34 = 0; // [esp+28h] [ebp-1Ch]
   int v35; // [esp+2Ch] [ebp-18h]
   int v36; // [esp+30h] [ebp-14h]
   int16_t v37; // [esp+34h] [ebp-10h]

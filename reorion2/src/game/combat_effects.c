@@ -282,7 +282,7 @@ int sub_38B5E(int a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, 
   uint64_t v43; // [esp+0h] [ebp-158h]
   int i; // [esp+124h] [ebp-34h]
   int v70; // [esp+130h] [ebp-28h] BYREF
-  int v71; // [esp+134h] [ebp-24h]
+  int v71 = 0; // [esp+134h] [ebp-24h]
   int v72; // [esp+138h] [ebp-20h] BYREF
   int v73; // [esp+13Ch] [ebp-1Ch]
   int v74; // [esp+140h] [ebp-18h]
@@ -3763,7 +3763,7 @@ int sub_3D2DF(int a1, int a2, int a3)
   int v45; // [esp+18h] [ebp-54h] BYREF
   int v46; // [esp+1Ch] [ebp-50h] BYREF
   int v47; // [esp+20h] [ebp-4Ch] BYREF
-  int v48; // [esp+24h] [ebp-48h]
+  int v48 = 0; // [esp+24h] [ebp-48h]
   int v49; // [esp+28h] [ebp-44h]
   int v50; // [esp+2Ch] [ebp-40h]
   int v51 = 0; // [esp+30h] [ebp-3Ch] BYREF
@@ -5175,9 +5175,9 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
   int v63; // [esp+2B0h] [ebp-24h]
   int v64; // [esp+2B4h] [ebp-20h]
   int v65; // [esp+2B8h] [ebp-1Ch]
-  int v66; // [esp+2BCh] [ebp-18h] BYREF
+  int v66 = 0; // [esp+2BCh] [ebp-18h] BYREF
   int v67; // [esp+2C0h] [ebp-14h]
-  int v68; // [esp+2C4h] [ebp-10h] BYREF
+  int v68 = 0; // [esp+2C4h] [ebp-10h] BYREF
   int v69; // [esp+2C8h] [ebp-Ch]
   int v70; // [esp+2CCh] [ebp-8h]
   int v71; // [esp+2D0h] [ebp-4h] BYREF

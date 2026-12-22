@@ -552,7 +552,7 @@ void sub_5E55F( int a1)
   int v27; // ecx
   int v28; // edx
   int16_t v29; // [esp+Ch] [ebp-1Ch]
-  int16_t v30; // [esp+10h] [ebp-18h]
+  int16_t v30 = 0; // [esp+10h] [ebp-18h]
   int16_t v31; // [esp+18h] [ebp-10h]
   int16_t v32; // [esp+1Ch] [ebp-Ch]
   int16_t v33; // [esp+20h] [ebp-8h]

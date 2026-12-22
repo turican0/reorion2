@@ -282,7 +282,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   int16_t *v32; // [esp+68h] [ebp+6Ah]
   int v33; // [esp+6Ch] [ebp+6Eh]
   int v34; // [esp+70h] [ebp+72h]
-  int16_t v35; // [esp+74h] [ebp+76h]
+  int16_t v35 = 0; // [esp+74h] [ebp+76h]
   int v36; // [esp+78h] [ebp+7Ah]
   int v37; // [esp+7Ch] [ebp+7Eh]
 
@@ -658,7 +658,7 @@ void sub_10794C(int a1)
   int v40; // [esp+2BF4h] [ebp-40h]
   int v41; // [esp+2BF8h] [ebp-3Ch]
   int v42; // [esp+2BFCh] [ebp-38h]
-  int v43; // [esp+2C00h] [ebp-34h] BYREF
+  int v43 = 0; // [esp+2C00h] [ebp-34h] BYREF
   int v44; // [esp+2C04h] [ebp-30h]
   int v45; // [esp+2C08h] [ebp-2Ch]
   int v46; // [esp+2C0Ch] [ebp-28h]
@@ -913,7 +913,7 @@ void sub_107DEA()
   int16_t i; // cx
   int16_t v3; // bx
   int16_t v4; // dx
-  int16_t v5; // [esp+0h] [ebp-4h]
+  int16_t v5 = 0; // [esp+0h] [ebp-4h]
 
   v0 = 64;
   v1 = 351;
@@ -1079,7 +1079,7 @@ int DrawTechReview_108073(int a1, int a2, int a3)
   _BYTE *v18; // eax
   int16_t v19; // ax
   unsigned int v20; // eax
-  int v21; // eax
+  int v21 = 0; // eax
   int16_t v22; // si
   int v23; // ebx
   _DWORD *v24; // ecx
@@ -1849,9 +1849,9 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int a2)
   char v17[40]; // [esp+3DF8h] [ebp+22h] BYREF
   char v18[40]; // [esp+3E20h] [ebp+4Ah] BYREF
   int16_t *v19; // [esp+3E48h] [ebp+72h]
-  char *v20; // [esp+3E4Ch] [ebp+76h]
+  char *v20 = 0; // [esp+3E4Ch] [ebp+76h]
   int v21; // [esp+3E50h] [ebp+7Ah]
-  char *v22; // [esp+3E54h] [ebp+7Eh]
+  char *v22 = 0; // [esp+3E54h] [ebp+7Eh]
 
   v21 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 16, v17, 40);
@@ -2310,7 +2310,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   int16_t v18; // ax
   int v19; // edx
   unsigned int v20; // eax
-  int v21; // eax
+  int v21 = 0; // eax
   _DWORD *v22; // esi
   int v23; // eax
   int v24; // eax

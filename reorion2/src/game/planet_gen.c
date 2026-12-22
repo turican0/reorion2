@@ -1215,7 +1215,7 @@ char sub_8CFFF( int a1, int a2, int a3, int a4, int a5)
   int v39; // [esp+34h] [ebp-3Ch]
   int v40; // [esp+38h] [ebp-38h]
   unsigned int v41; // [esp+3Ch] [ebp-34h]
-  int v42; // [esp+40h] [ebp-30h]
+  int v42 = 0; // [esp+40h] [ebp-30h]
   int v43; // [esp+44h] [ebp-2Ch]
   int v44; // [esp+48h] [ebp-28h]
   int v45; // [esp+4Ch] [ebp-24h]
@@ -1881,7 +1881,7 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   int v32; // eax
   int v33; // eax
   int v34; // ebx
-  int64_t v35; // rax
+  int64_t v35 = 0; // rax
   int v36; // ebx
   int v37; // eax
   int v38; // eax

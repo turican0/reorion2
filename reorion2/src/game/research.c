@@ -729,7 +729,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   char v7; // bl
   int16_t v8; // cx
   int v9; // edx
-  type_player *v10; // ebx
+  type_player *v10 = 0; // ebx
   int v11; // eax
   int v12; // ebx
   _DWORD *v13; // eax
@@ -757,7 +757,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   int v35; // ecx
   int v36; // eax
   int v37; // edx
-  int v38; // eax
+  int v38 = 0; // eax
   int16_t *v39; // ecx
   int v40; // eax
   int v41; // edx
@@ -769,7 +769,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   _WORD *v47a[8]; // [esp+44h] [ebp+2Ah] BYREF - v47..v54 of the frame, adjacent (sub_10F409 walks them)
   _WORD *v55; // [esp+74h] [ebp+5Ah]
   int v56; // [esp+78h] [ebp+5Eh] BYREF
-  _DWORD *v57; // [esp+7Ch] [ebp+62h]
+  _DWORD *v57 = 0; // [esp+7Ch] [ebp+62h]
   int16_t *v58; // [esp+80h] [ebp+66h]
   int v59; // [esp+84h] [ebp+6Ah]
   unsigned int v60; // [esp+88h] [ebp+6Eh]

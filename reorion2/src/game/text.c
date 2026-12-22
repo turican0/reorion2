@@ -1365,7 +1365,7 @@ int sub_104292( int a1)
   int result; // eax
   type_text_fmt *v3; // ebx
   type_text_line *v4; // edx
-  int16_t v5; // [esp+0h] [ebp-4h]
+  int16_t v5 = 0; // [esp+0h] [ebp-4h]
   type_text_save *v6; // eax
 
   a1 = (uint8_t)a1;   /* wave 179: asm 0x10429B mov cl, al - only the character */
@@ -2337,12 +2337,12 @@ void sub_105089(int a1, int a2, int a3)
   _BOOL1 v17; // zf
   char v18; // dl
   uint16_t v19; // ax
-  int v20; // [esp+0h] [ebp-1Ch]
-  int v21; // [esp+4h] [ebp-18h]
+  int v20 = 0; // [esp+0h] [ebp-1Ch]
+  int v21 = 0; // [esp+4h] [ebp-18h]
   uint16_t v22; // [esp+8h] [ebp-14h] BYREF
   uint16_t v23; // [esp+Ch] [ebp-10h] BYREF
   uint16_t v24; // [esp+10h] [ebp-Ch] BYREF
-  int v25; // [esp+14h] [ebp-8h] BYREF
+  int v25 = 0; // [esp+14h] [ebp-8h] BYREF
   uint16_t v26; // [esp+18h] [ebp-4h] BYREF
 
   v3 = fmtTextState_1ACF14;
@@ -2647,7 +2647,7 @@ void sub_105533()
   uint16_t v7; // si
   uint8_t v8; // al
   _BOOL1 v9; // zf
-  char v10; // al
+  char v10 = 0; // al
   int v11; // edx
   int v12; // edx
   uint8_t v13; // dh
@@ -2661,7 +2661,7 @@ void sub_105533()
   type_text_fmt *v21; // eax
   unsigned int v22; // [esp+0h] [ebp-Ch] BYREF
   char v23[4]; // [esp+4h] [ebp-8h] BYREF
-  char v24; // [esp+8h] [ebp-4h]
+  char v24 = 0; // [esp+8h] [ebp-4h]
 
   v0 = (_BYTE *)(intptr_t)fmtTextState_1ACF14->unknown2;
   if ( *v0 == 7 )

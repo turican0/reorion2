@@ -1039,7 +1039,7 @@ void sub_A1455()
   int16_t k; // cx
   int v14; // edx
   int v15; // eax
-  int16_t v16; // [esp+Ch] [ebp-8h]
+  int16_t v16 = 0; // [esp+Ch] [ebp-8h]
   int16_t v17; // [esp+10h] [ebp-4h]
 
   v0 = GetFleetHead_7836A(word_1999B8);   /* vlna 158 */

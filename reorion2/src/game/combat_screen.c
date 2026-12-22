@@ -5105,8 +5105,8 @@ void sub_34AB6()
   int16_t v4; // dx
   int16_t v5; // ax
   int16_t v6; // cx
-  int16_t v7; // [esp+Ch] [ebp-8h]
-  int16_t v8; // [esp+10h] [ebp-4h]
+  int16_t v7 = 0; // [esp+Ch] [ebp-8h]
+  int16_t v8 = 0; // [esp+10h] [ebp-4h]
 
   if ( curCombatUnit_1998F8 )
   {

@@ -608,7 +608,7 @@ int sub_F0C8E(int16_t *a1)
   char *v9; // eax
   int v10; // eax
   int v12; // [esp+0h] [ebp-Ch] BYREF
-  int v13; // [esp+4h] [ebp-8h]
+  int v13 = 0; // [esp+4h] [ebp-8h]
   int v14; // [esp+8h] [ebp-4h]
 
   GetAutoFunction_107AF(&v12);

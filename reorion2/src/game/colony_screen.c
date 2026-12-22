@@ -1076,7 +1076,7 @@ int sub_BAC81( unsigned int a1)
   char v8; // al
   int16_t v9; // dx
   _BYTE v10[32]; // [esp+0h] [ebp-24h] BYREF
-  int v11; // [esp+20h] [ebp-4h]
+  int v11 = 0; // [esp+20h] [ebp-4h]
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(v10, (char *)&dword_BA71C[7] + 1, 0x1Fu);
@@ -3964,7 +3964,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
   int16_t v8; // ax
   int v9; // eax
   int v10; // ebx
-  int v11; // eax
+  int v11 = 0; // eax
   int v13; // [esp-8h] [ebp-204h]
   int v14; // [esp-4h] [ebp-200h]
   char v15[500]; // [esp+0h] [ebp-1FCh] BYREF

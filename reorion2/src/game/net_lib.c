@@ -744,7 +744,7 @@ int sub_14D1D1(int a1, uint8_t *a2, int *a3)
   unsigned int v12; // ebx
   int *v13; // edx
   int v14; // eax
-  int v15; // eax
+  int v15 = 0; // eax
   int v16; // ecx
   int v17; // ebx
   uint8_t *v19; // [esp+0h] [ebp-18h] BYREF
@@ -1335,7 +1335,7 @@ void sub_14D89F(int a1, int *a2)
   int *v28; // [esp+5Ch] [ebp-28h]
   int i; // [esp+60h] [ebp-24h]
   int v30; // [esp+64h] [ebp-20h]
-  int v31; // [esp+68h] [ebp-1Ch]
+  int v31 = 0; // [esp+68h] [ebp-1Ch]
 
   v28 = a2;
   v3 = 0;
@@ -1535,7 +1535,7 @@ int sub_14DBB6(int a1, int *a2, int a3, int a4)
   int v19; // ebp
   int v20; // ebx
   int i; // [esp+0h] [ebp-20h]
-  int v24; // [esp+8h] [ebp-18h]
+  int v24 = 0; // [esp+8h] [ebp-18h]
 
   v6 = 0;
   v7 = 0;

@@ -3032,7 +3032,7 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   int16_t i; // ax
   int v16; // eax
   _WORD v18[8]; // [esp+0h] [ebp-24h]
-  int v19; // [esp+10h] [ebp-14h]
+  int v19 = 0; // [esp+10h] [ebp-14h]
   int v20; // [esp+14h] [ebp-10h]
   int v21; // [esp+18h] [ebp-Ch]
   int v22; // [esp+1Ch] [ebp-8h]

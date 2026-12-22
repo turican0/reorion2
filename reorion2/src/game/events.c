@@ -592,16 +592,16 @@ void ShowEventMessage_21371(int a1, int a2)
   int v37; // [esp+24h] [ebp-34h]
   int v38; // [esp+28h] [ebp-30h]
   int v39; // [esp+2Ch] [ebp-2Ch]
-  int v40; // [esp+30h] [ebp-28h]
-  int v41; // [esp+34h] [ebp-24h]
+  int v40 = 0; // [esp+30h] [ebp-28h]
+  int v41 = 0; // [esp+34h] [ebp-24h]
   int v42; // [esp+38h] [ebp-20h]
-  int v43; // [esp+3Ch] [ebp-1Ch]
-  int v44; // [esp+40h] [ebp-18h]
-  int v45; // [esp+44h] [ebp-14h]
-  int v46; // [esp+48h] [ebp-10h]
-  int v47; // [esp+4Ch] [ebp-Ch]
-  int v48; // [esp+50h] [ebp-8h]
-  int64_t var4; // [esp+54h] [ebp-4h] OVERLAPPED
+  int v43 = 0; // [esp+3Ch] [ebp-1Ch]
+  int v44 = 0; // [esp+40h] [ebp-18h]
+  int v45 = 0; // [esp+44h] [ebp-14h]
+  int v46 = 0; // [esp+48h] [ebp-10h]
+  int v47 = 0; // [esp+4Ch] [ebp-Ch]
+  int v48 = 0; // [esp+50h] [ebp-8h]
+  int64_t var4 = 0; // [esp+54h] [ebp-4h] OVERLAPPED
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
@@ -1296,12 +1296,12 @@ void StartRandomEvent_2230A( int a1)
   _BYTE v52[9]; // [esp+0h] [ebp-2Ch] BYREF - sub_100519 fills 9 bytes
   _WORD v55[2]; // [esp+Ch] [ebp-20h] BYREF
   unsigned int v56; // [esp+10h] [ebp-1Ch]
-  int v57; // [esp+14h] [ebp-18h]
+  int v57 = 0; // [esp+14h] [ebp-18h]
   int v58; // [esp+18h] [ebp-14h]
-  int16_t v59; // [esp+1Ch] [ebp-10h]
-  int16_t v60; // [esp+20h] [ebp-Ch] BYREF
+  int16_t v59 = 0; // [esp+1Ch] [ebp-10h]
+  int16_t v60 = 0; // [esp+20h] [ebp-Ch] BYREF
   int v61; // [esp+24h] [ebp-8h]
-  int v62; // [esp+28h] [ebp-4h]
+  int v62 = 0; // [esp+28h] [ebp-4h]
 
   sub_245C4();
   v1 = sub_24511();
@@ -1757,7 +1757,7 @@ int sub_22D57( int a1)
   int v28; // ecx
   int64_t v29; // rax
   uint16_t v30[16]; // [esp+0h] [ebp-28h] BYREF
-  int v31; // [esp+20h] [ebp-8h]
+  int v31 = 0; // [esp+20h] [ebp-8h]
   char v32; // [esp+24h] [ebp-4h]
 
   v32 = a1;
@@ -2241,7 +2241,7 @@ void sub_23563()
   _WORD v12[8]; // [esp+0h] [ebp-1Ch]
   type_star *v13; // [esp+10h] [ebp-Ch]
   int v14; // [esp+14h] [ebp-8h]
-  int16_t v15; // [esp+18h] [ebp-4h]
+  int16_t v15 = 0; // [esp+18h] [ebp-4h]
 
   if ( word_19ACB7 > 2 )
     return;

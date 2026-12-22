@@ -49,7 +49,7 @@ void RebuildShipList_5D41E()
   int v11; // eax
   int16_t n; // dx
   _DWORD *v13; // [esp+0h] [ebp-10h]
-  int16_t v14; // [esp+8h] [ebp-8h]
+  int16_t v14 = 0; // [esp+8h] [ebp-8h]
   char v15; // [esp+Ch] [ebp-4h]
 
   v0 = 0;

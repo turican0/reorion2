@@ -5508,7 +5508,7 @@ int sub_47939_131(int a1, int a2, int a3, int a4, int a29, int a30, int a31)
   int16_t v139; // ax
   int16_t v140; // dx
   int16_t n; // dx
-  type_combat_missile *v142; // eax
+  type_combat_missile *v142 = 0; // eax
   int v143; // eax
   int16_t v144; // ax
   int16_t v145; // ax
@@ -5527,7 +5527,7 @@ int sub_47939_131(int a1, int a2, int a3, int a4, int a29, int a30, int a31)
   int16_t *v159; // [esp+72h] [ebp-5Eh]
   char v160[108]; // [esp+76h] [ebp-5Ah] BYREF   /* wave 183: grown to the stack slot (was [80]) */
   _DWORD varA[4]; // [esp+C6h] [ebp-Ah] BYREF
-  _BYTE *vars6; // [esp+D6h] [ebp+6h]
+  _BYTE *vars6 = 0; // [esp+D6h] [ebp+6h]
   _BYTE varsA[4]; // [esp+DAh] [ebp+Ah] BYREF - GetAutoFunction_107AF stores a dword here
   int vE; // [ebp+Eh] - was *(&retaddr + 2): a dword local of the frame
   char v165; // [esp+E2h] [ebp+12h]
@@ -6636,7 +6636,7 @@ _BYTE *sub_49043()
   char v28; // [esp+10h] [ebp-18h]
   int16_t v29; // [esp+14h] [ebp-14h]
   int16_t v30; // [esp+18h] [ebp-10h]
-  char v31; // [esp+1Ch] [ebp-Ch]
+  char v31 = 0; // [esp+1Ch] [ebp-Ch]
   int16_t v32; // [esp+20h] [ebp-8h]
   char v33; // [esp+24h] [ebp-4h]
 
@@ -8806,7 +8806,7 @@ void sub_4BBD5( unsigned int a1, int a2)
   int16_t v77; // [esp+8h] [ebp-10h]
   int16_t v78; // [esp+8h] [ebp-10h]
   int16_t v79; // [esp+Ch] [ebp-Ch]
-  int16_t v80; // [esp+10h] [ebp-8h]
+  int16_t v80 = 0; // [esp+10h] [ebp-8h]
   int16_t v81; // [esp+14h] [ebp-4h]
   int st150 = -1;     // 1.50 [ebp-14h] of sub_1E3D13
   int16_t cx150 = 0;  // 1.50 cx of sub_1E3D13

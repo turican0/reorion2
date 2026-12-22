@@ -3305,7 +3305,7 @@ _WORD *sub_58853( int a1, int a2, int16_t *a3)
   int16_t v8; // ax
   _WORD *result; // eax
   int v12; // [esp+8h] [ebp-14h]
-  int16_t v13; // [esp+Ch] [ebp-10h]
+  int16_t v13 = 0; // [esp+Ch] [ebp-10h]
   int16_t v14; // [esp+10h] [ebp-Ch]
   int16_t v15; // [esp+14h] [ebp-8h]
   int16_t v16; // [esp+18h] [ebp-4h]

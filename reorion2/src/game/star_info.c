@@ -1871,7 +1871,7 @@ void DrawStarSystemNotes_A4989(int a1, int a2, int a3, int a4, int a5, int a6, i
   char v27; // [esp+7h] [ebp-6Bh] BYREF
   char v28[200]; // [esp+8h] [ebp-6Ah] BYREF
   _BYTE v29[8]; // [esp+D0h] [ebp+5Eh] BYREF
-  int v30; // [esp+D8h] [ebp+66h]
+  int v30 = 0; // [esp+D8h] [ebp+66h]
   int v31; // [esp+DCh] [ebp+6Ah]
   int v32; // [esp+E0h] [ebp+6Eh]
 
@@ -2238,9 +2238,9 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
   int16_t v14; // dx
   int v15; // [esp+10h] [ebp-14h]
   int v16; // [esp+14h] [ebp-10h]
-  int16_t v17; // [esp+18h] [ebp-Ch]
+  int16_t v17 = 0; // [esp+18h] [ebp-Ch]
   int16_t v18; // [esp+1Ch] [ebp-8h]
-  int16_t v19; // [esp+20h] [ebp-4h]
+  int16_t v19 = 0; // [esp+20h] [ebp-4h]
 
   v18 = 0;
   if ( clippingEnabled_1845D8 == 1 )
@@ -2594,8 +2594,8 @@ void sub_A573B(
   int16_t v7; // ax
   int16_t v8; // [esp+4h] [ebp-10h] BYREF
   int v9; // [esp+8h] [ebp-Ch]
-  int v10; // [esp+Ch] [ebp-8h]
-  int v11; // [esp+10h] [ebp-4h]
+  int v10 = 0; // [esp+Ch] [ebp-8h]
+  int v11 = 0; // [esp+10h] [ebp-4h]
 
   if ( currentScreen_199A08 )
   {

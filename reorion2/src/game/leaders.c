@@ -210,7 +210,7 @@ int sub_92457( int a1)
   int v9; // [esp+10h] [ebp-20h] BYREF
   int v10; // [esp+14h] [ebp-1Ch]
   int v11; // [esp+18h] [ebp-18h] BYREF
-  int v12; // [esp+1Ch] [ebp-14h]
+  int v12 = 0; // [esp+1Ch] [ebp-14h]
   int v13; // [esp+20h] [ebp-10h]
   int v14; // [esp+24h] [ebp-Ch]
   int16_t v15; // [esp+28h] [ebp-8h] BYREF
@@ -487,7 +487,7 @@ char sub_92A92( int a1, int a2, int a3, int a4, int a5)
   int v20; // [esp+18h] [ebp-10h]
   int16_t v21; // [esp+1Ch] [ebp-Ch]
   int v22; // [esp+20h] [ebp-8h]
-  _BOOL1 v23; // [esp+24h] [ebp-4h]
+  _BOOL1 v23 = 0; // [esp+24h] [ebp-4h]
 
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
   v21 = leaders_1930DC[a4].type;
@@ -1681,9 +1681,9 @@ char sub_9427B()
 void sub_942FD()
 {
   int16_t i; // si
-  int v1; // ebx
-  int16_t *v2; // edi
-  _DWORD *v3; // eax
+  int v1 = 0; // ebx
+  int16_t *v2 = 0; // edi
+  _DWORD *v3 = 0; // eax
   int16_t j; // si
   int v5; // edi
   _DWORD *v6; // eax
@@ -6268,7 +6268,7 @@ void sub_995D1()
   int16_t i; // di
   int v23; // esi
   int16_t v24; // dx
-  type_rec_19C598 *v25; // eax
+  type_rec_19C598 *v25 = 0; // eax
   uint16_t v26; // ax
   _WORD *v27; // ecx
   uint16_t v28; // dx

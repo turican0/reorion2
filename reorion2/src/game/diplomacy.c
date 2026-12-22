@@ -1327,7 +1327,7 @@ void sub_18B79(int a1, int a2)
   uint8_t list5[12];                      /* -44h */
   uint8_t list3[12];                      /* -38h */
   uint8_t list2[12];                      /* -50h */
-  int16_t cnt5, cnt3, cnt2, techCnt;      /* -2Ch, -10h, -14h, -28h */
+  int16_t cnt5, cnt3 = 0, cnt2, techCnt;      /* -2Ch, -10h, -14h, -28h */
   _WORD accepted;                         /* -24h */
   int sel;                                /* -4h */
   char title[40];                         /* -88h */
@@ -1611,11 +1611,11 @@ int sub_19997(int a1, int a2, unsigned int a3)
   int16_t v5; // cx
   int16_t v7; // [esp+0h] [ebp-20h]
   int v8; // [esp+4h] [ebp-1Ch]
-  int16_t v9; // [esp+8h] [ebp-18h] BYREF
-  int16_t v10; // [esp+Ch] [ebp-14h] BYREF
-  int16_t v11; // [esp+10h] [ebp-10h] BYREF
-  uint16_t v12; // [esp+14h] [ebp-Ch] BYREF
-  int16_t v13; // [esp+18h] [ebp-8h] BYREF
+  int16_t v9 = 0; // [esp+8h] [ebp-18h] BYREF
+  int16_t v10 = 0; // [esp+Ch] [ebp-14h] BYREF
+  int16_t v11 = 0; // [esp+10h] [ebp-10h] BYREF
+  uint16_t v12 = 0; // [esp+14h] [ebp-Ch] BYREF
+  int16_t v13 = 0; // [esp+18h] [ebp-8h] BYREF
   int v14; // [esp+1Ch] [ebp-4h]
 
   a1 = (int16_t)a1;   /* eax spilled to var_20 (word ptr): read as a word */
@@ -3739,8 +3739,8 @@ void ChooseTechTrade_1CB4D(int a1, int a2)
   int v48; // [esp+520h] [ebp-14h]
   int v49; // [esp+524h] [ebp-10h]
   int v50; // [esp+528h] [ebp-Ch]
-  int v51; // [esp+52Ch] [ebp-8h]
-  int v52; // [esp+530h] [ebp-4h]
+  int v51 = 0; // [esp+52Ch] [ebp-8h]
+  int v52 = 0; // [esp+530h] [ebp-4h]
 
   a2 = (int16_t)a2;   /* edx spilled to var_534 (word ptr): read as a word */
   v22 = a2;   /* wave 181: v22 saved by the prologue (push edx) */

@@ -1530,10 +1530,10 @@ int sub_4F93B( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   unsigned int v25; // [esp+424h] [ebp+56h]
   unsigned int v26; // [esp+428h] [ebp+5Ah]
   int v27; // [esp+42Ch] [ebp+5Eh] BYREF
-  int v28; // [esp+430h] [ebp+62h]
+  int v28 = 0; // [esp+430h] [ebp+62h]
   int v29; // [esp+434h] [ebp+66h]
   int16_t v30; // [esp+438h] [ebp+6Ah]
-  unsigned int v31; // [esp+43Ch] [ebp+6Eh]
+  unsigned int v31 = 0; // [esp+43Ch] [ebp+6Eh]
   int v32; // [esp+440h] [ebp+72h]
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */

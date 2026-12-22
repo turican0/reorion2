@@ -2932,7 +2932,7 @@ void MainScreen_86188(char *a1)
   int16_t v34; // bx
   int16_t v35; // ax
   int16_t v36; // dx
-  int v37; // edx
+  int v37 = 0; // edx
   char *v38; // eax
   int v39 = 0; // eax
   int16_t v40; // ax
@@ -2979,7 +2979,7 @@ void MainScreen_86188(char *a1)
   int16_t v81; // [esp+6B0h] [ebp+66h] BYREF
   int v82; // [esp+6B4h] [ebp+6Ah]
   int v83; // [esp+6B8h] [ebp+6Eh] BYREF
-  int v84; // [esp+6BCh] [ebp+72h]
+  int v84 = 0; // [esp+6BCh] [ebp+72h]
   int v85; // [esp+6C0h] [ebp+76h]
   int v86; // [esp+6C4h] [ebp+7Ah] BYREF
   _BOOL1 v87; // [esp+6C8h] [ebp+7Eh]
@@ -6330,7 +6330,7 @@ void sub_8B2DE()
   int16_t v8; // ax
   int v9; // eax
   int16_t v10; // ax
-  int16_t v11; // [esp+8h] [ebp-Ch]
+  int16_t v11 = 0; // [esp+8h] [ebp-Ch]
   char v12; // [esp+Ch] [ebp-8h]
   char v13; // [esp+10h] [ebp-4h]
   char v14; // [ebp-10h] - wave 173: byte_199BE0 saved on entry

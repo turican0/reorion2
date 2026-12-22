@@ -57,7 +57,7 @@ _DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, void *a3, int a4)
   int v11; // [esp+68h] [ebp-18h]
   int v12; // [esp+6Ch] [ebp-14h]
   int v13; // [esp+70h] [ebp-10h]
-  _DWORD *v14; // [esp+78h] [ebp-8h]
+  _DWORD *v14 = 0; // [esp+78h] [ebp-8h]
 
   v7 = a1;
   v10 = a2;
@@ -133,7 +133,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
   int v14; // [esp+50h] [ebp-38h]
   int v15; // [esp+64h] [ebp-24h]
   int v16; // [esp+6Ch] [ebp-1Ch]
-  _DWORD *v17; // [esp+7Ch] [ebp-Ch]
+  _DWORD *v17 = 0; // [esp+7Ch] [ebp-Ch]
   int v18; // [esp+80h] [ebp-8h] BYREF
   int v19; // [esp+84h] [ebp-4h] BYREF
 

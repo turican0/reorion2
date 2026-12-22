@@ -2432,7 +2432,7 @@ int sub_5BC24(int a1)
 _DWORD *LoadRacePresets_5BC74(int a1, int a2)
 {
   int16_t i; // si
-  int16_t *v3; // edi
+  int16_t *v3 = 0; // edi
   int v4; // ebx
   _DWORD *v5; // eax
   int v6; // esi
@@ -3438,7 +3438,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   int v5; // eax
   int v6; // eax
   int v7; // edx
-  int v8; // ecx
+  int v8 = 0; // ecx
   int v9; // esi
   int16_t v10; // ax
   int16_t v11; // dx

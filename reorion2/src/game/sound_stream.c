@@ -722,7 +722,7 @@ void sub_14A6BC( int a1, unsigned int a2, int a3, int a4)
   int v14; // eax
   int v15; // eax
   int v16; // ebp
-  unsigned int v17; // eax
+  unsigned int v17 = 0; // eax
   int v18; // eax
   int v19; // eax
   int v20; // ebp
@@ -740,7 +740,7 @@ void sub_14A6BC( int a1, unsigned int a2, int a3, int a4)
   unsigned int v32; // [esp+110h] [ebp-20h]
   unsigned int v33; // [esp+114h] [ebp-1Ch]
   unsigned int v34; // [esp+118h] [ebp-18h]
-  char v35; // [esp+11Ch] [ebp-14h]
+  char v35 = 0; // [esp+11Ch] [ebp-14h]
   uint8_t v36; // [esp+120h] [ebp-10h]
 
   if ( a4 )
@@ -1033,7 +1033,7 @@ void sub_14AC60(int a1, int a2, int a3, int a4, int a5, int a6)
   unsigned int v35; // [esp+8h] [ebp-38h]
   int v36; // [esp+Ch] [ebp-34h]
   int v37; // [esp+Ch] [ebp-34h]
-  int v38; // [esp+18h] [ebp-28h]
+  int v38 = 0; // [esp+18h] [ebp-28h]
   int v39; // [esp+1Ch] [ebp-24h]
   int16_t v40; // [esp+20h] [ebp-20h]
   int v41; // [esp+24h] [ebp-1Ch]
@@ -1996,7 +1996,7 @@ _DWORD *sub_14BC40(unsigned int a1, int a2, _DWORD *a3)
   int v65; // [esp+8h] [ebp-24h]
   unsigned int v66; // [esp+Ch] [ebp-20h]
   unsigned int v67; // [esp+10h] [ebp-1Ch]
-  unsigned int v68; // [esp+14h] [ebp-18h]
+  unsigned int v68 = 0; // [esp+14h] [ebp-18h]
   unsigned int v69; // [esp+18h] [ebp-14h]
   unsigned int *v70; // [esp+1Ch] [ebp-10h]
   unsigned int v71; // [esp+30h] [ebp+4h]

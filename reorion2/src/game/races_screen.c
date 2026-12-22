@@ -297,7 +297,7 @@ void sub_10A554(int a1, int a2)
   int v3; // edx
   uint16_t v4; // bx
   char v5; // cl
-  int v6; // [esp+4h] [ebp-4h]
+  int v6 = 0; // [esp+4h] [ebp-4h]
 
   v3 = *(_DWORD *)(a1 + 22);
   v4 = 0;
@@ -694,7 +694,7 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v28; // ebx
   int v29; // edx
   int v30 = 0; // eax
-  int v31; // eax
+  int v31 = 0; // eax
   int v32; // edx
   int v33; // ebx
   int v34; // ebx

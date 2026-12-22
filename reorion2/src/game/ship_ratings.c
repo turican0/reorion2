@@ -1208,7 +1208,7 @@ LABEL_11:
 int16_t sub_60362(int a1, int16_t *a2, int a3, int a4, int a5, uint16_t *a6)
 {
   int16_t i; // bx
-  int v9; // eax
+  int v9 = 0; // eax
   int v10; // eax
   int v11; // edx
   int16_t v12; // dx
@@ -1707,7 +1707,7 @@ signed int sub_60B59(
   _DWORD v70[20]; // [esp+58h] [ebp-4Eh]
   _DWORD v71[10]; // [esp+A8h] [ebp+2h]
   signed int v72; // [esp+D0h] [ebp+2Ah]
-  int v73; // [esp+D4h] [ebp+2Eh]
+  int v73 = 0; // [esp+D4h] [ebp+2Eh]
   int v74; // [esp+D8h] [ebp+32h]
   int v75; // [esp+DCh] [ebp+36h]
   int v76; // [esp+E0h] [ebp+3Ah]

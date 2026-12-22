@@ -597,7 +597,7 @@ int sub_8F0BD( int a1, int a2, int a3, int a4, uint8_t *a5)
 void BeginScreen_8F1C4(void (*a1)(int, int), _BYTE *a2, int a3)
 {
   int v3; // eax
-  int v4; // eax
+  int v4 = 0; // eax
 
   sub_1172D4();
   *a2 = 1;

@@ -4819,7 +4819,7 @@ int16_t sub_6AF9B( int a1, _WORD *a2, int16_t *a3)
 {
   int16_t i; // bx
   int16_t v5; // dx
-  int v6; // eax
+  int v6 = 0; // eax
   int16_t j; // ax
   int v8; // eax
   int v9; // edx

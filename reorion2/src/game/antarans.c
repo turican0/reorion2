@@ -397,8 +397,8 @@ char LogAntaranShips_643A0(int a1)
   _BYTE v24[16]; // [ebp-2Ch] BYREF
   int16_t v25[2]; // [ebp-1Ch] BYREF
   int v26; // [ebp-18h]
-  int v27; // [ebp-14h]
-  int v28; // [ebp-10h]
+  int v27 = 0; // [ebp-14h]
+  int v28 = 0; // [ebp-10h]
   int v29; // [ebp-Ch]
   int v30; // [ebp-8h]
   char v31; // [ebp-4h]

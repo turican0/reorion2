@@ -2579,7 +2579,7 @@ void sub_FA623(int a1, int16_t *a2)
   type_player *v4; // ebx
   int v5; // eax
   int v6; // eax
-  char v8; // [esp+4h] [ebp-4h]
+  char v8 = 0; // [esp+4h] [ebp-4h]
 
   v2 = a1;
   if ( (((int)(uint8_t)byte_1AB054 >> a1) & 1) == 0 )

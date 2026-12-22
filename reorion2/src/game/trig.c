@@ -190,11 +190,11 @@ int sub_1387B2( int a1, int *a2, int *a3)
   int v5; // [esp+4h] [ebp-2Ch]
   int v6; // [esp+8h] [ebp-28h]
   int v7; // [esp+Ch] [ebp-24h]
-  int v8; // [esp+10h] [ebp-20h]
-  int v9; // [esp+1Ch] [ebp-14h]
+  int v8 = 0; // [esp+10h] [ebp-20h]
+  int v9 = 0; // [esp+1Ch] [ebp-14h]
   int v10; // [esp+20h] [ebp-10h]
-  int v11; // [esp+24h] [ebp-Ch]
-  int v12; // [esp+28h] [ebp-8h]
+  int v11 = 0; // [esp+24h] [ebp-Ch]
+  int v12 = 0; // [esp+28h] [ebp-8h]
   int16_t v13; // [esp+2Ch] [ebp-4h]
 
   v13 = a1;

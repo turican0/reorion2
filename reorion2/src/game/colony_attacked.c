@@ -3261,15 +3261,15 @@ char sub_B90BA( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
   int v7; // eax
   int16_t v9; // [esp+0h] [ebp-28h]
-  int v10; // [esp+4h] [ebp-24h]
-  int16_t v11; // [esp+8h] [ebp-20h]
-  int16_t v12; // [esp+Ch] [ebp-1Ch]
-  int16_t v13; // [esp+10h] [ebp-18h]
-  int16_t v14; // [esp+14h] [ebp-14h]
-  int16_t v15; // [esp+18h] [ebp-10h]
-  int16_t v16; // [esp+1Ch] [ebp-Ch]
-  int16_t v17; // [esp+20h] [ebp-8h]
-  int16_t v18; // [esp+24h] [ebp-4h]
+  int v10 = 0; // [esp+4h] [ebp-24h]
+  int16_t v11 = 0; // [esp+8h] [ebp-20h]
+  int16_t v12 = 0; // [esp+Ch] [ebp-1Ch]
+  int16_t v13 = 0; // [esp+10h] [ebp-18h]
+  int16_t v14 = 0; // [esp+14h] [ebp-14h]
+  int16_t v15 = 0; // [esp+18h] [ebp-10h]
+  int16_t v16 = 0; // [esp+1Ch] [ebp-Ch]
+  int16_t v17 = 0; // [esp+20h] [ebp-8h]
+  int16_t v18 = 0; // [esp+24h] [ebp-4h]
 
   a7 = (int8_t)a7;   /* wave 185: the stack byte arg_0 is read as a byte */
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */

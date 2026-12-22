@@ -2112,14 +2112,14 @@ int sub_AA657(
   int16_t v38; // [esp-10h] [ebp-60h]
   int16_t v39; // [esp-Ch] [ebp-5Ch]
   int16_t v40; // [esp-8h] [ebp-58h]
-  int v44; // [esp+10h] [ebp-40h] BYREF
-  int v45; // [esp+14h] [ebp-3Ch] BYREF
-  int v46; // [esp+18h] [ebp-38h] BYREF
+  int v44 = 0; // [esp+10h] [ebp-40h] BYREF
+  int v45 = 0; // [esp+14h] [ebp-3Ch] BYREF
+  int v46 = 0; // [esp+18h] [ebp-38h] BYREF
   int v47[3]; // [esp+1Ch] [ebp-34h] BYREF
   int v48; // [esp+28h] [ebp-28h]
   int v49; // [esp+2Ch] [ebp-24h]
   int v50; // [esp+30h] [ebp-20h]
-  int v51; // [esp+34h] [ebp-1Ch]
+  int v51 = 0; // [esp+34h] [ebp-1Ch]
   int v52; // [esp+38h] [ebp-18h]
   int v53; // [esp+3Ch] [ebp-14h]
   int v54; // [esp+40h] [ebp-10h]
@@ -3593,7 +3593,7 @@ void sub_ACB4A( int a1, unsigned int a2)
   int v14; // [esp+18h] [ebp-14h]
   int v15; // [esp+1Ch] [ebp-10h]
   int v16; // [esp+20h] [ebp-Ch]
-  int v17; // [esp+24h] [ebp-8h]
+  int v17 = 0; // [esp+24h] [ebp-8h]
   int v18; // [esp+28h] [ebp-4h] BYREF
   int v19; // [ebp-28h]
 
@@ -4557,10 +4557,10 @@ void sub_ADE18(int a1, int a2, int a3, int a4, int a5)
   int v88; // [esp+8h] [ebp-2FCh]
   int v89; // [esp+Ch] [ebp-2F8h]
   int v90[163]; // [esp+10h] [ebp-2F4h] BYREF
-  _BYTE *v91; // [esp+29Ch] [ebp-68h]
+  _BYTE *v91 = 0; // [esp+29Ch] [ebp-68h]
   int v92; // [esp+2A0h] [ebp-64h]
   int v93; // [esp+2A4h] [ebp-60h]
-  int16_t *v94; // [esp+2A8h] [ebp-5Ch]
+  int16_t *v94 = 0; // [esp+2A8h] [ebp-5Ch]
   int v95; // [esp+2ACh] [ebp-58h]
   int v96; // [esp+2B0h] [ebp-54h]
   int v97; // [esp+2B4h] [ebp-50h]

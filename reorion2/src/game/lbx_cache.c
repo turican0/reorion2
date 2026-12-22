@@ -94,7 +94,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
   int v6; // [esp+4h] [ebp-1Ch]
   int i; // [esp+Ch] [ebp-14h]
   int j; // [esp+Ch] [ebp-14h]
-  uint8_t v10; // [esp+18h] [ebp-8h]
+  uint8_t v10 = 0; // [esp+18h] [ebp-8h]
   char v11; // [esp+1Ch] [ebp-4h]
 
   v6 = a2;

@@ -276,7 +276,7 @@ void sub_9DEF7(int a1, int a2)
   int v23; // [esp+40h] [ebp-24h]
   int v24; // [esp+44h] [ebp-20h]
   int v25; // [esp+48h] [ebp-1Ch]
-  int v26; // [esp+4Ch] [ebp-18h]
+  int v26 = 0; // [esp+4Ch] [ebp-18h]
   int v27; // [esp+50h] [ebp-14h]
   int v28; // [esp+54h] [ebp-10h]
   int v29; // [esp+58h] [ebp-Ch]
@@ -475,7 +475,7 @@ int sub_9E3D1( int a1, int a2, int a3)
   int v4; // eax
   int v5; // ecx
   int v6 = 0; // edi
-  _WORD *v7; // eax
+  _WORD *v7 = 0; // eax
   int v8; // eax
   int result; // eax
   int16_t v10; // [esp+0h] [ebp-34h]
@@ -537,7 +537,7 @@ int sub_9E3D1( int a1, int a2, int a3)
     if ( i < 97 * a2 )
     {
       if ( a1 )
-        sub_BB53E(scoreScreenState_19C7C0->unknown142[i]);
+        v7 = (_WORD *)sub_BB53E(scoreScreenState_19C7C0->unknown142[i]);   /* 9E507 mov ebx, eax */
       else
         v7 = (_WORD *)GetColonistIcon_BB4A9(*(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 189), *(_WORD *)((uint8_t*)scoreScreenState_19C7C0 + 4 * i + 191));
       if ( a3 > 27 * a2 )

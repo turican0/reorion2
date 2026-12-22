@@ -560,10 +560,10 @@ unsigned int sub_121814(int a1, int a2, const char *a3, int a4, int a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-38h]
-  int v8; // [esp+Ch] [ebp-30h]
-  int v9; // [esp+10h] [ebp-2Ch]
+  int v8 = 0; // [esp+Ch] [ebp-30h]
+  int v9 = 0; // [esp+10h] [ebp-2Ch]
   int v10; // [esp+14h] [ebp-28h]
-  int v11; // [esp+1Ch] [ebp-20h]
+  int v11 = 0; // [esp+1Ch] [ebp-20h]
   int v12; // [esp+20h] [ebp-1Ch]
   int v13; // [esp+24h] [ebp-18h]
 
@@ -967,10 +967,10 @@ int sub_122309(int a1, int a2, const char *a3, int a4, int a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-3Ch]
-  int v8; // [esp+Ch] [ebp-34h]
-  int v9; // [esp+10h] [ebp-30h]
+  int v8 = 0; // [esp+Ch] [ebp-34h]
+  int v9 = 0; // [esp+10h] [ebp-30h]
   int v10; // [esp+14h] [ebp-2Ch]
-  int v11; // [esp+20h] [ebp-20h]
+  int v11 = 0; // [esp+20h] [ebp-20h]
   int v12; // [esp+24h] [ebp-1Ch]
   int v13; // [esp+28h] [ebp-18h]
 

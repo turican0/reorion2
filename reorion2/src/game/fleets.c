@@ -2724,7 +2724,7 @@ void FleetsScreen_73980(int a1, int16_t *a2, char *a3)
   int16_t v8; // ax
   int v9; // ebx
   int v10; // eax
-  int64_t v11; // rax
+  int64_t v11 = 0; // rax
   int16_t v12; // bx
   int16_t v13; // dx
   void *v14; // eax

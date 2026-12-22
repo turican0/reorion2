@@ -9018,7 +9018,7 @@ int sub_162CA3(uint8_t ***a1, int a2, int a3)
   int v6; // edx
   _BYTE *v7; // eax
   char *v8; // edx
-  char v9; // [esp+0h] [ebp-20h]
+  char v9 = 0; // [esp+0h] [ebp-20h]
   int v10; // [esp+8h] [ebp-18h]
   int v11; // [esp+Ch] [ebp-14h]
   unsigned int i; // [esp+1Ch] [ebp-4h]

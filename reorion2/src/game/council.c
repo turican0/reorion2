@@ -110,7 +110,7 @@ void DrawCouncilScreen_15421()
   int16_t v8; // cx
   int v9; // edx
   int16_t i; // si
-  int16_t *v11; // edi
+  int16_t *v11 = 0; // edi
   int v12; // ebx
   int v13; // eax
   char v14[40]; // [esp+0h] [ebp-50h] BYREF
