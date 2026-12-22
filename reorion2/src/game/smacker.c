@@ -4508,7 +4508,6 @@ SmkFrameStatus sub_1664F0(int a1)
   int v36; // edx
   int v37 = 0; // edx
   uint8_t v38; // ch
-  int v39; // eax
   int **v40; // edi
   _DWORD *v41; // edi
   _DWORD *v42; // eax
@@ -4590,7 +4589,6 @@ LABEL_16:
         HIWORD(v18) = HIWORD(dword_18A678);
         *v20 = v21;
       }
-      v22 = (int *)dword_18A6D0;
       if ( (uint8_t)byte_18A6C0 > 0xBu )
       {
         v29 = *(_DWORD *)(dword_18A600 + 4 * (v10 & 0x7FF));
@@ -4748,22 +4746,6 @@ _BYTE *sub_167320(unsigned int *a1, int a2, int a3)
   _BYTE *result; // eax
   uint16_t *v18; // edi
   int v19; // eax
-  unsigned int v20; // edx
-  unsigned int v21; // ebp
-  unsigned int v22; // ecx
-  unsigned int v23; // ebp
-  char v24; // al
-  unsigned int *v25; // ecx
-  unsigned int v26; // edx
-  unsigned int v27; // ecx
-  unsigned int v28; // edx
-  unsigned int v29; // edx
-  char v30; // cf
-  int v31; // edx
-  int v32; // edx
-  int *v33; // ebx
-  int *v34; // ecx
-  int v35; // edx
   int v36; // [esp-18h] [ebp-18h]
 
   dword_18A6A4 = a2;

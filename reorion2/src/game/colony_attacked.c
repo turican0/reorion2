@@ -322,7 +322,6 @@ int sub_B4EF6( int16_t a1,
   int v23; // [esp-8h] [ebp-58h]
   _WORD v25[10]; // [esp+10h] [ebp-40h] - 10 words (B4F08: movsd x5 from byte_B4D47)
   int v28; // [esp+24h] [ebp-2Ch]
-  int v29; // [esp+28h] [ebp-28h]
   int v30; // [esp+2Ch] [ebp-24h]
   int v31; // [esp+30h] [ebp-20h]
   int16_t v32; // [esp+34h] [ebp-1Ch]
@@ -393,7 +392,6 @@ int sub_B4EF6( int16_t a1,
             {
               v14 = v30 + (uint8_t*)&colonies_192B18[v31];
               v28 = *(_DWORD *)(v14 + 12) << 23 >> 30;
-              v29 = k;
               if ( v28 == k
                 && (*(_BYTE *)(v14 + 13) & 2) != 0
                 && *(_DWORD *)(v14 + 12) << 21 >> 31 == j )
@@ -604,14 +602,14 @@ void sub_B55A3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
    jako sub_B55A3, jen s priznakem 1. IDA z nej udelala JUMPOUT (v portu
    NO-OP) a videla jen dva zasobnikove argumenty; ctyri registrove
    (eax/edx/ebx/ecx) zahodila. */
-void sub_B55C7( int a1, int a2, int a3, int a4, int16_t a5, int a6)
+void sub_B55C7( int16_t a1, int a2, int a3, int a4, int16_t a5, int a6)
 {
   sub_B55CF(a1, a2, a3, a4, a5, a6, 1);
 }
 
 
 //----- (000B55CF) --------------------------------------------------------
-void sub_B55CF( int a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
+void sub_B55CF( int16_t a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
 {
   int v8; // esi
   int v9; // ebx
@@ -672,8 +670,6 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
   int16_t v64 = 0; // [esp+30h] [ebp-18h]
   int16_t v66 = 0; // [esp+40h] [ebp-8h]
 
-  v58 = a1;   /* wave 181: v58 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   /* PORT (vlna 129): asm 0xB55D5 - hned za `enter 44h,0` je `push eax`, cimz
      se prvni argument ulozi na [ebp-48h]. IDA z toho udelala samostatnou
      lokalku `v58`, kterou uz nikdy nikdo neinicializoval ("variable v58 is
@@ -1381,6 +1377,7 @@ void sub_B6977()
   int16_t v9; // ax
   int16_t v10; // ax
   int v11; // ebx
+  int16_t v11_w; // low word of v11
   int16_t *v12; // ecx
   int16_t v13; // dx
   int16_t j; // [esp+Ch] [ebp-Ch]
@@ -1420,9 +1417,9 @@ void sub_B6977()
                 v12 = (int16_t *)LbxCacheLoad_127C27(aColveggiLbx, v10, v11);
                 v13 = sub_BC866(v15, i, 0);
                 *(int16_t *)((char *)word_19E044 + v7) = Random_1247A0(*v12) + v13 - *v12 / 2;
-                LOWORD(v11) = sub_BC866(v15, i, 1);
+                v11_w = sub_BC866(v15, i, 1);
                 *(int16_t *)((char *)word_19E046 + v7) = Random_1247A0(v12[1])
-                                                       + v11
+                                                       + v11_w
                                                        - (v12[1] / 4);
               }
             }
@@ -2584,7 +2581,6 @@ void sub_B8575(type_ground_soldier *a1)
 void sub_B861F(type_ground_soldier *a1)
 {
   _DWORD v2[5]; // [esp+0h] [ebp-18h]
-  int16_t v3; // [esp+14h] [ebp-4h]
 
   sub_B81F7(a1->side, a1->state, a1->type);
   v2[0] = 1;
@@ -2592,7 +2588,6 @@ void sub_B861F(type_ground_soldier *a1)
   v2[2] = dword_B6CC4[2];
   v2[3] = 1;
   v2[4] = dword_B6CD0[1];
-  v3 = 0;
   if ( a1->state == 4
     && !a1->type
     && players_197F98[dword_19F37C->owner].techs[24] != 3
@@ -2811,13 +2806,11 @@ int sub_B896D(int16_t a1, int a2, type_ground_army *a3)
       else
       {
         v27 = a3->owner;
-        v26 = i;
         v22 = GetTroopTypeName_BB695(v27, i);
         v18 = a3->troops[i];
         v16 = (char *)GetEString_CDF5C(14);
         sprintf(v25, v16, v18, (char *)(intptr_t)v22);
       }
-      v27 = (int16_t)(185 - 9 * (v33 + 1));
       v13 = (v4 + 1) * (261 / (v32 + 1));
       v26 = v13 + v24;
       v14 = 185 - 9 * ++v33;

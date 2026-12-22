@@ -1726,7 +1726,7 @@ int IsColonyBlockaded_DF8C1(type_colony *a1)
 //----- (000DF8F0) --------------------------------------------------------
 void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
 {
-  int v3 = 0; // eax
+  int16_t v3 = 0; // eax
   _WORD *v4; // ebx
   int16_t v5; // esi
   int16_t v6; // edi
@@ -1769,12 +1769,11 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
   int16_t v45; // [esp+22Ch] [ebp-8h]
   int16_t v46; // [esp+230h] [ebp-4h]
 
-  HIWORD(v3) = HIWORD(players_197F98);
   v4 = (_WORD *)&players_197F98[a1];
   a3 = 5 * players_197F98[a1].settlersFreighted;
   v37 = 0;
   v39 = 0;
-  LOWORD(v3) = players_197F98[a1].totalFreighters;
+  v3 = players_197F98[a1].totalFreighters;
   v5 = 0;
   v46 = 0;
   v6 = v3 - a3;
@@ -1783,8 +1782,6 @@ void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
     v7 = &colonies_192B18[v46];
     if ( v7->owner == a1 && !v7->isOutpost )
     {
-      v36 = 361;
-      v8 = 361 * v46 % 361;
       v9 = IsEvent25AtColony_2341E(361 * v46 / 361);
       if ( !v9 )
       {

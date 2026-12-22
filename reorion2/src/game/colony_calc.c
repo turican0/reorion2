@@ -809,7 +809,6 @@ void sub_E1839(type_colony *a1)
   char *j; // edi
   int v23; // esi
   type_player *v24; // eax
-  char v25; // zf
   type_leader *v26; // eax
   int v27; // eax
   _BYTE v28[12]; // [esp+0h] [ebp-58h] BYREF
@@ -1023,7 +1022,6 @@ LABEL_70:
     }
     if ( v21 == a1->owner || !v29[v21] )
     {
-      v36 = 3753 * a1->owner;
       if ( players_197F98[a1->owner].objective != 100 )
         v23 += (uint8_t)difficulty_199CB0;
     }
@@ -1300,8 +1298,6 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   int v44; // [esp+40h] [ebp-18h]
   int v45; // [esp+44h] [ebp-14h]
   int v46; // [esp+48h] [ebp-10h]
-  int v47; // [esp+4Ch] [ebp-Ch]
-  int v48; // [esp+50h] [ebp-8h]
   int16_t v49; // [esp+54h] [ebp-4h]
 
   v4 = ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753;
@@ -1318,9 +1314,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     v5 -= 59;
     if ( v6 == v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
-      v47 = 59;
       *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59);
-      v47 = 59;
       v7 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       v8 = 0;
       if ( (*(_BYTE *)(v5 + 39) & 8) != 0 )
@@ -1333,7 +1327,6 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       }
       if ( v8 > v41 )
       {
-        v47 = 59;
         v41 = v8;
         v42 = (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59;
       }
@@ -1385,7 +1378,6 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     v40 = 1;
   }
   v40 *= v10 + v9 + v39;
-  v48 = v9 + 5;
   if ( g_orion150 )   /* 1.50 0E21FF: sub_1E185D - (v9 + 5 - F8) * F9 + F8 + v39 * FA (bytes 23CEF8..FA) */
   {
     int16_t f8 = *(int8_t *)Hook150_Eseg(0x23CEF8);
@@ -1916,8 +1908,6 @@ int UpdatePlayerColonies_E2D72(int a1, int16_t a2)
 {
   int16_t v2; // bx
   type_colony *v3; // edx
-  int v4; // eax
-  int v5; // eax
 
   v2 = a1;
   ServiceAudioTick_FE8BE(a1, 0, 0, 0);
@@ -1961,6 +1951,7 @@ void sub_E2DCA(char *a1)
   int16_t v21; // dx
   int16_t v22; // di
   int v23; // eax
+  int16_t v23_w; // low word of v23
   char *v24; // esi
   int v25; // esi
   type_player *v26; // eax
@@ -2111,7 +2102,6 @@ void sub_E2DCA(char *a1)
                 {
                   v17 = &v50[4 * j];
                   v53 = *(_DWORD *)v17 & 0xF;
-                  v54 = v11;
                   if ( v53 == v11 )
                   {
                     if ( (*(_WORD *)v17 & 0x180) != 0 )
@@ -2180,8 +2170,8 @@ void sub_E2DCA(char *a1)
             v24 = &a1[2 * v22];
             if ( *((int16_t *)v24 + 90) < 1000 )
               break;
-            LOWORD(v23) = (uint8_t)a1[10];
-            v57 = v23;
+            v23_w = (uint8_t)a1[10];
+            v57 = v23_w;
             v23 = sub_E0C1D(a1, v22);
             if ( (int16_t)v23 <= v57 )
             {
@@ -2282,7 +2272,6 @@ LABEL_88:
               v33 = *a1 & 7;
               a1[v32 + 12] &= 0x8Fu;
               *(_DWORD *)&a1[v32 + 12] |= 16 * v33;
-              v23 = v22;
               ++a1[10];
               *(_WORD *)&a1[2 * v22 + 180] -= 1000;
             }

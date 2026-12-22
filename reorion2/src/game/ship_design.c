@@ -345,8 +345,6 @@ void sub_64B94(int a1, int a2, int a3)
   _WORD v47[5]; // [esp+B8h] [ebp+32h] - 5 words 2, 5, 10, 15, 20 (was v47[2] + v48)
   int v49; // [esp+C4h] [ebp+3Eh]
   int v50; // [esp+C8h] [ebp+42h]
-  int v51; // [esp+CCh] [ebp+46h]
-  char *v52; // [esp+D0h] [ebp+4Ah]
   int v53; // [esp+D4h] [ebp+4Eh]
   int v54; // [esp+D8h] [ebp+52h]
   int16_t v55; // [esp+DCh] [ebp+56h]
@@ -448,7 +446,6 @@ void sub_64B94(int a1, int a2, int a3)
   }
   LOWORD(v11) = word_19B96E;
   v12 = &v11[v6 + v65];
-  v52 = v12 + 10;
   word_199842 = AddHiddenField_11438B(word_19B96C + 102, (_WORD)v12 + 10, word_19B96C + 197, (_WORD)v12 + 34, aB, 41);
   v49 = (int16_t)((_WORD)v12 + 34);
   word_199846 = AddHiddenField_11438B(word_19B96C + 204, (_WORD)v12 + 10, word_19B96C + 319, (_WORD)v12 + 34, aM, 41);
@@ -487,7 +484,6 @@ void sub_64B94(int a1, int a2, int a3)
         v20 = word_19B96C;
         sub_66810(v64);
         v20 += 119;
-        v51 = (int16_t)(v20 + 92);
         v21 = AddHiddenField_11438B(v20, v19, v20 + 92, v19 + 13, &unk_1791B0, 41);
         word_19B978 = 0;
         byte_19B980[v18] = 1;
@@ -502,7 +498,6 @@ void sub_64B94(int a1, int a2, int a3)
   v22 = v65 + v6 + word_19B96E + 70;
   v23 = word_19B96C + 29 + *(_WORD *)dword_1927E0;
   v24 = v22 + *(_WORD *)(dword_1927E0 + 2);
-  v51 = v22;
   word_19B97E = AddHiddenField_11438B(word_19B96C + 29, v22, v23, v24, &unk_1791B0, 41);
   memset(v45, 0, 30);
   memset(v46, 0, 30);
@@ -522,7 +517,6 @@ void sub_64B94(int a1, int a2, int a3)
         if ( sub_6825F(v27) )
         {
           v28 = v25 + v44[v27];
-          v51 = (int16_t)(v28 + 13);
           v29 = v46[v27];
           v49 = v28;
           word_1991E8[v27] = AddHiddenField_11438B(v26 + v29, v28, v26 + v29 + 140, v28 + 13, &unk_1791B0, 41);
@@ -550,7 +544,6 @@ void sub_64B94(int a1, int a2, int a3)
       {
         v35 = v33 + *(_WORD *)(dword_1927D8 + 2);
         v36 = v32 + *(_WORD *)dword_1927D8;
-        v51 = v33;
         v34 = AddHiddenField_11438B(v32, v33, v36, v35, &unk_1791B0, 41);
       }
       word_199848 = v34;
@@ -896,6 +889,7 @@ void sub_65853()
 void sub_65923(int a1)
 {
   int v1; // eax
+  int16_t v1_w; // low word of v1
   int16_t v2; // di
   int16_t v3; // edx
   int16_t v4; // si
@@ -914,9 +908,9 @@ void sub_65923(int a1)
   LOWORD(v1) = word_19B96E;
   v1 += 92;
   v12 = v1;
-  LOWORD(v1) = word_19B96E;
+  v1_w = word_19B96E;
   v2 = word_19B96C;
-  v7 = v1 + 93;
+  v7 = v1_w + 93;
   GetMouseButtons_124075();
   sub_113F8C();
   SaveWindowAndClipping_8FD71(&v6);
@@ -1129,7 +1123,7 @@ void DrawChooseWeaponArc_65CFA()
 //----- (00065F33) --------------------------------------------------------
 void sub_65F33()
 {
-  int v0 = 0; // eax
+  int16_t v0 = 0; // eax
   int16_t v1; // di
   int16_t v2; // dx
   int16_t v3; // di
@@ -1141,8 +1135,7 @@ void sub_65F33()
   int16_t v9; // [esp+14h] [ebp-8h]
   int16_t v10; // [esp+18h] [ebp-4h] BYREF
 
-  HIWORD(v0) = HIWORD(dword_1927C4);
-  LOWORD(v0) = word_19B96E + *(_WORD *)(dword_1927C4 + 2);
+  v0 = word_19B96E + *(_WORD *)(dword_1927C4 + 2);
   v1 = word_19B96C;
   v8 = v0 + 19;
   v5 = v0 + 20;
@@ -1669,9 +1662,7 @@ void DesignComputerPopup_668FD(int a1, int a2)
   int16_t v32; // [esp+178h] [ebp+FEh]
 
   v18 = a1;
-  v19 = a1;
   v15 = a2;
-  v16 = a2;
   v17 = a2;   /* wave 184: eax/edx spilled by push after enter */
   qmemcpy(v25, BuildColorRamp_8E5C5(4u, 85, 91), sizeof(v25));
   SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
@@ -1820,7 +1811,6 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   _BYTE v31[20]; // [esp+58h] [ebp+2h] BYREF
   _BYTE v32[20]; // [esp+6Ch] [ebp+16h] BYREF
   _DWORD v33[2]; // [esp+80h] [ebp+2Ah]
-  int16_t v34; // [esp+88h] [ebp+32h]
   _BYTE v35[8]; // [esp+8Ch] [ebp+36h] BYREF
   _BYTE v36[8]; // [esp+94h] [ebp+3Eh] BYREF
   _BYTE v37[8]; // [esp+9Ch] [ebp+46h] BYREF
@@ -1841,7 +1831,6 @@ int16_t DesignWeaponPopup_66CEC(int a1, int a2)
   v28 = a2;   /* wave 184: eax/edx spilled by push after enter */
   v33[0] = 327682;
   v33[1] = 983050;
-  v34 = *(_WORD *)((char *)&dword_649E0[1] + 3);
   qmemcpy(v35, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v35));
   SetFontStyle_120BB5(3, v35);
   v0 = GetHString_7A990(0x2Eu);
@@ -2089,9 +2078,7 @@ void DesignShieldPopup_67312(int a1, int a2)
   int16_t v31; // [esp+DCh] [ebp+7Eh]
 
   v18 = a1;
-  v19 = a1;
   v15 = a2;
-  v16 = a2;
   v17 = a2;   /* wave 184: eax/edx spilled by push after enter */
   qmemcpy(v23, BuildColorRamp_8E5C5(4u, 85, 91), sizeof(v23));
   SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
@@ -2236,7 +2223,6 @@ void DesignSpecialPopup_6767F(int a1, int16_t a2)
 
   v21 = a1;
   v19 = a2;
-  v20 = a2;   /* wave 184: eax/edx spilled by push after enter */
   qmemcpy(v27, BuildColorRamp_8E5C5(4u, 85, 92), sizeof(v27));
   SetFontStyle_120BB5(4, v27);
   v0 = GetHString_7A990(0x37u);
@@ -2953,7 +2939,6 @@ int16_t sub_68755(int16_t *a1)
   char v32[200]; // [esp+5FCh] [ebp-1B6h] BYREF
   char v33[200]; // [esp+6C4h] [ebp-EEh] BYREF
   _BYTE v34[120]; // [esp+78Ch] [ebp-26h] BYREF
-  int v35; // [esp+804h] [ebp+52h]
   int v36; // [esp+808h] [ebp+56h]
   int16_t v37; // [esp+80Ch] [ebp+5Ah] BYREF
   int16_t v38; // [esp+810h] [ebp+5Eh] BYREF
@@ -3041,7 +3026,6 @@ int16_t sub_68755(int16_t *a1)
           {
             v36 = (uint8_t)sub_6F11C(specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].tech);
             v17 = specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].tech;
-            v35 = currentPlayer_19999C;
             v18 = TechLevel_6E70A(currentPlayer_19999C, v17);   /* wave 182: result was dropped */
             sub_6E60E(
               specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].space[shipDesignState_1927A8->size],
@@ -3244,7 +3228,6 @@ int16_t sub_68E78(int a1, int16_t a2, int16_t a3)
   _WORD *v16; // [esp+4h] [ebp-6Ch]
   char v17[80]; // [esp+8h] [ebp-68h] BYREF
   _DWORD v18[2]; // [esp+58h] [ebp-18h]
-  int16_t v19; // [esp+60h] [ebp-10h]
   int v20; // [esp+64h] [ebp-Ch]
   int16_t v21; // [esp+68h] [ebp-8h]
   _BOOL1 v22; // [esp+6Ch] [ebp-4h]
@@ -3253,7 +3236,6 @@ int16_t sub_68E78(int a1, int16_t a2, int16_t a3)
   v15 = a3;   /* wave 181: v15 saved by the prologue (push ebx) */
   v18[0] = 327682;
   v18[1] = 983050;
-  v19 = *(_WORD *)((char *)&dword_649F4[1] + 3);
   if ( !a2 )
   {
     if ( shipDesignState_1927A8->weapons[a3] > 0 )
@@ -3601,10 +3583,8 @@ void ChooseWeaponArc_69583()
   char v30[30]; // [esp+7AAh] [ebp-94h] BYREF
   char v31[30]; // [esp+7C8h] [ebp-76h] BYREF
   char v32[30]; // [esp+7E6h] [ebp-58h] BYREF
-  int v33; // [esp+804h] [ebp-3Ah]
   _BYTE v34[100]; // [esp+824h] [ebp-1Ah] BYREF
   int v35; // [esp+888h] [ebp+4Ah]
-  char v36; // [esp+88Ch] [ebp+4Eh]
   int v37; // [esp+890h] [ebp+52h]
   int v38; // [esp+894h] [ebp+56h] BYREF
   int v39; // [esp+898h] [ebp+5Ah]
@@ -3619,13 +3599,11 @@ void ChooseWeaponArc_69583()
   char v48; // [esp+8BCh] [ebp+7Eh]
 
   v35 = 252314882;
-  v36 = 20;
   strcpy(v29, GetHString_7A990(0x46u));
   strcpy(v30, GetHString_7A990(0x47u));
   strcpy(v31, GetHString_7A990(0x48u));
   strcpy(v32, GetHString_7A990(0x49u));
   HIWORD(v1) = (unsigned int)v32 >> 16;
-  v33 = dword_1791DC;
   MarkBlock_1112EC((uint8_t*)dword_192EE8, 29);
   dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
   memset((int)(intptr_t)dword_1975C4, 0, 29);
@@ -4026,7 +4004,6 @@ unsigned int sub_69E62()
   int16_t v24; // [esp+Ch] [ebp-34h] BYREF
   int16_t v25; // [esp+10h] [ebp-30h] BYREF
   int16_t v26; // [esp+14h] [ebp-2Ch] BYREF
-  int v27; // [esp+18h] [ebp-28h]
   uint16_t v28; // [esp+1Ch] [ebp-24h]
   int16_t v29; // [esp+20h] [ebp-20h]
   int v30; // [esp+24h] [ebp-1Ch]
@@ -4094,12 +4071,10 @@ unsigned int sub_69E62()
                                               &byte_1791EB,
                                               40);
       }
-      v10 = v8;
       v10 = *(_WORD *)((uint8_t*)shipDesignState_1927A8 + 4 * v8 + 141);
       v29 = v10;
       v23 = 2 * v8;
       LOWORD(v3) = *(_WORD *)((uint8_t*)shipDesignState_1927A8 + v23 + 53);
-      v27 = v3;
       v11 = CalcWeaponDamage_6EE8E(
               currentPlayer_19999C,
               v3,
@@ -5060,7 +5035,6 @@ int sub_6B577(int16_t a1, type_ship_design *a2)
   int16_t v17; // esi
   _BOOL2 v18; // di
   int16_t i; // ebx
-  type_ship_design_state *v20; // ecx
   uint8_t v21; // bl
   int16_t v23; // [esp+0h] [ebp+7Ah]
   char v24[296]; // [esp+4h] [ebp+7Eh] BYREF
@@ -5287,7 +5261,6 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   int16_t v29; // [esp-4h] [ebp-2h]
   type_ship_design_state *v30; // [esp-4h] [ebp-2h]
   _BYTE v31[100]; // [esp+0h] [ebp+2h] BYREF
-  int v32; // [esp+64h] [ebp+66h]
   int v33; // [esp+68h] [ebp+6Ah]
   int v34; // [esp+6Ch] [ebp+6Eh]
   int16_t v35; // [esp+70h] [ebp+72h]
@@ -5462,7 +5435,6 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
         a1 = *(uint8_t *)(v18 + 85);
         v7 = (int16_t)(*(_WORD *)((uint8_t*)shipDesignState_1927A8 + v34 + 69) + 1);
         v19 = *(_WORD *)((uint8_t*)shipDesignState_1927A8 + v34 + 53);
-        v32 = currentPlayer_19999C;
         v11 = (int16_t)(*(_WORD *)((uint8_t*)shipDesignState_1927A8 + 237)
                       + CalcWeaponDamage_6EE8E(currentPlayer_19999C, v19, v7, a1, v28, v29)
                       - *(_WORD *)(v33 + 141));

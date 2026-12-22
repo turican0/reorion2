@@ -1531,7 +1531,6 @@ void sub_4215C( int16_t a1, int a2)
   int16_t v6 = 0; // eax
   int16_t v7; // ebx
   int16_t v8; // eax
-  int v9; // eax
   int16_t v10; // ax
   int v11; // [esp+0h] [ebp-8h]
 
@@ -1577,6 +1576,7 @@ void sub_4221F( int16_t a1, int16_t a2)
   type_auto_combat_unit *v4; // eax
   int16_t v5; // dx
   int v6; // edi
+  int16_t v6_w; // low word of v6
   int v8; // ecx
   type_auto_combat_unit *v9; // eax
   int16_t v10; // ax
@@ -1591,10 +1591,10 @@ void sub_4221F( int16_t a1, int16_t a2)
   v11 = a2;
   v5 = v4->beam;
   v14 = 40 - (v4->beamAttack - autoCombatUnits_192844[v11].beamDefense);
-  LOWORD(v6) = shipSizes_18001E[v6].unknown16;
+  v6_w = shipSizes_18001E[v6].unknown16;
   if ( v14 > 95 )
     v14 = 95;
-  if ( v5 > 0 && (int16_t)v6 > 0 )
+  if ( v5 > 0 && v6_w > 0 )
   {
     v8 = g_orion150 ? weaponTypes_17F803[v5].unknown24 : weaponTypes_17F803[v5].minDamage;   /* 1.50 042293: bytes +0Ch, +0Dh */
     v13 = g_orion150 ? weaponTypes_17F803[v5].unknown25 : weaponTypes_17F803[v5].maxDamage;   /* 1.50 04229A */
@@ -1614,9 +1614,9 @@ void sub_4221F( int16_t a1, int16_t a2)
         if ( autoCombatUnits_192844[v3].state == 1 )
           v3 = sub_41E88(a1);
       }
-      --v6;
+      --v6_w;
     }
-    while ( (int16_t)v6 > 0 && v3 != -1 );
+    while ( v6_w > 0 && v3 != -1 );
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x3FEEC je epilog funkce */
 }
@@ -1930,16 +1930,12 @@ int sub_42B0F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   _WORD v7[2]; // [esp+0h] [ebp-10h] BYREF
   int v8; // [esp+4h] [ebp-Ch]
-  int16_t v9; // [esp+8h] [ebp-8h]
   int16_t v10; // [esp+Ah] [ebp-6h]
   int16_t v11; // [esp+Ch] [ebp-4h]
-  int16_t v12; // [esp+Eh] [ebp-2h]
 
   v7[0] = combatViewX_1998F0;
   v7[1] = combatViewY_1998F2;
   v8 = GetRandomSeed_12484C();
-  v12 = a5;
-  v9 = a2;
   v10 = a3;
   v11 = a4;
   return NetSendMessage_F6816(players_197F98[a1].networkPlayerId, 1000, (int)v7, 0x10u);
@@ -3245,7 +3241,6 @@ void sub_44EA4_131( int a1)
             if ( weaponTypes_17F803[combatMissiles_192B14[i].unknown0].type != 4 || combatMissiles_192B14[i].unknown25 == 1 )
             {
               v14 = v38;
-              v15 = (int)(intptr_t)combatMissiles_192B14;
               v33[v38] = i;
               v15 = combatMissiles_192B14[i].unknown6;
               ++v38;
@@ -4053,6 +4048,7 @@ void sub_4602A()
 void SetupCombatControls_465D0()
 {
   int v0 = 0; // edx
+  int16_t v0_w; // low word of v0
   int16_t v1; // eax
   int v2; // edx
   int16_t v3; // eax
@@ -4076,8 +4072,8 @@ void SetupCombatControls_465D0()
   int64_t v21; // [esp-Ch] [ebp-10h]
   int16_t v22; // [esp+0h] [ebp-4h]
 
-  LOWORD(v0) = curCombatUnit_1998F8 > -1 && combatUnits_192864[curCombatUnit_1998F8].owner != combatAttacker_1998AC;
-  v0 = (int16_t)v0;
+  v0_w = curCombatUnit_1998F8 > -1 && combatUnits_192864[curCombatUnit_1998F8].owner != combatAttacker_1998AC;
+  v0 = v0_w;
   sub_4602A();
   if ( word_192B10[(int16_t)v0] != 1
     && (gameMode_199F3A == 1
@@ -5574,6 +5570,7 @@ int sub_4954A( int a1, int a2)
   int v28; // edi
   int v29; // edx
   int v30; // esi
+  int16_t v30_w; // low word of v30
   type_combat_unit *v31; // eax
   int v32; // ecx
   type_combat_unit *v33; // eax
@@ -5686,10 +5683,10 @@ int sub_4954A( int a1, int a2)
   v29 = 129 * v41;
   combatUnits_192864[v28].structure = sub_58387(v41, v29, a2, v41);
   v30 = (uint8_t*)ships_197F9C;
-  LOWORD(v30) = CalcShipArmorPoints_58425(v41) - *(_WORD *)(v29 + v30 + 123);
+  v30_w = CalcShipArmorPoints_58425(v41) - *(_WORD *)(v29 + v30 + 123);
   v31 = &combatUnits_192864[v28];
   v32 = v29 + (uint8_t*)ships_197F9C;
-  v31->armor = v30;
+  v31->armor = v30_w;
   v31->unknown51 = *(_BYTE *)(v32 + 22);
   LOWORD(v29) = *(_WORD *)(v32 + 125);
   v31->structureDamage = v29;
@@ -5755,7 +5752,6 @@ void ScrollCombatViewByMouse_49A41(int a1, int16_t a2)
   int v9; // eax
   int v10; // eax
   int v11; // eax
-  int v12; // eax
   int16_t v13; // [esp+0h] [ebp-4h]
 
   v13 = 0;

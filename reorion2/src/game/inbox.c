@@ -43,7 +43,6 @@ void DrawGalaxyMinimap_90C4F(
   int16_t v44; // [esp+3Ch] [ebp-8h]
   int v45; // [esp+40h] [ebp-4h]
 
-  a12 = (int16_t)a12;   /* wave 185: the stack word arg_1C is read as a word */
   v45 = a1;
   v41 = 1000;
   for ( i = 2; i < 8; v31[i - 1] = v13 + 100 )
@@ -128,7 +127,6 @@ void DrawGalaxyMinimap_90C4F(
     }
     v21 = &stars_19306C[k];
     v22 = v41 * (int16_t)v21->x;
-    v35 = mapScaleMax_1999A0;
     v33 = v22 / mapScaleMax_1999A0;
     v32 = v41 * (int16_t)v21->y / mapScaleMax_1999A0;
     v37 = 10 * v33 / v36 + v15 + a6;
@@ -396,6 +394,7 @@ int16_t sub_91349( int16_t a1, int a2, int a3)
   int16_t v6; // ax
   int v7; // edx
   int v8 = 0; // eax
+  int16_t v8_w; // low word of v8
   int16_t v9; // ax
   int v10; // edx
   int16_t v11; // ax
@@ -528,8 +527,8 @@ LABEL_44:
     word_199BAE = word_19301E;
   }
   byte_199F28 = 1;
-  LOWORD(v8) = sub_6F280();
-  return v8;
+  v8_w = sub_6F280();
+  return v8_w;
 }
 
 
@@ -947,7 +946,6 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
   int v13; // eax
   char *v14; // edi
   int v15; // eax
-  int v16; // eax
   char *v18; // [esp-4h] [ebp-80h]
   char v21[100]; // [esp+10h] [ebp-6Ch] BYREF
   int16_t v22; // [esp+74h] [ebp-8h]

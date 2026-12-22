@@ -404,6 +404,7 @@ void sub_A080D()
 {
   int16_t v0; // si
   int v1; // edx
+  int16_t v1_w; // low word of v1
   int16_t v2; // di
   int16_t v3; // ax
   _BOOL1 v4; // ch
@@ -430,9 +431,9 @@ void sub_A080D()
   {
     v1 = 12 * v0;
     v2 = sub_78889(v0);
-    LOWORD(v1) = *(int16_t *)((char *)word_1906C2 + v1);
+    v1_w = *(int16_t *)((char *)word_1906C2 + v1);
     v3 = GetShipOwner_77FF5(v2);
-    v19 = v1;
+    v19 = v1_w;
     v4 = v3 != currentPlayer_19999C;
     v5 = GetShipOwner_77FF5(v2) == currentPlayer_19999C
       && (int16_t)DecodeShipLocation_78E07(ships_197F9C[v2].star) != numStars_19999A;
@@ -566,7 +567,7 @@ LABEL_5:
 _WORD *sub_A0BB0(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8)
 {
   int v8; // ebx
-  int v9 = 0; // edx
+  uint16_t v9 = 0; // edx
   _WORD *result; // eax
   int v11; // [esp+0h] [ebp-2Ch]
   int16_t v12; // [esp+4h] [ebp-28h]
@@ -589,9 +590,8 @@ _WORD *sub_A0BB0(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD 
   v15 = v15 - v8 / 2;
   v16 = 1 - v18 + 10;
   v13 = v20;
-  HIWORD(v9) = (unsigned int)(v17 + v8 - v11 / 2 + v20) >> 16;
   *a3 = v17 + v8 - v11 / 2 + v20;
-  LOWORD(v9) = v20;
+  v9 = v20;
   v18 = v9;
   *a4 = v20 + v15 - 1;
   *a5 = v17 - v11 / 2 - v13 + 2;
@@ -747,6 +747,7 @@ int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
   int64_t v4; // rax
   int64_t v5; // rax
   int v6; // eax
+  int16_t v6_w; // low word of v6
   int16_t v7; // dx
   int16_t v8; // di
   int16_t i; // bx
@@ -825,9 +826,9 @@ int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
     v6 = 12 * *a1;
     v22 = 0;
     v7 = *(int16_t *)((char *)word_1906C8 + v6);
-    LOWORD(v6) = *(int16_t *)((char *)word_1906CA + v6);
+    v6_w = *(int16_t *)((char *)word_1906CA + v6);
     word_1999F2 = v7;
-    word_1999F4 = v6;
+    word_1999F4 = v6_w;
   }
   return v22;
 }
@@ -869,7 +870,6 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
   char v11; // dl
   int v12; // edi
   _BYTE v13[8]; // [esp+0h] [ebp-20h] BYREF
-  int v14; // [esp+8h] [ebp-18h]
   int16_t v15; // [esp+Ch] [ebp-14h]
   int16_t v16; // [esp+10h] [ebp-10h]
   int16_t v17; // [esp+14h] [ebp-Ch]
@@ -888,7 +888,6 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v16 = 0;
     do
     {
-      v14 = v17;
       v11 = *(_BYTE *)(a5 + v16);
       v12 = v17--;
       ++v16;
@@ -904,7 +903,6 @@ int sub_A11C0( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a
     v15 = 0;
     do
     {
-      v14 = v19;
       v9 = *(_BYTE *)(a5 + v15);
       v10 = v19--;
       ++v15;
@@ -1429,6 +1427,7 @@ unsigned int sub_A1C74(
         _WORD *a9,
         _WORD *a10)
 {
+  int16_t v20_w; // low word of v20
   int16_t i; // si
   int16_t v11; // dx
   type_planet *v12; // eax
@@ -1457,7 +1456,6 @@ unsigned int sub_A1C74(
   int v38; // [esp+10h] [ebp-10h] BYREF
   int v39; // [esp+14h] [ebp-Ch] BYREF
   int v40; // [esp+18h] [ebp-8h] BYREF
-  int v41; // [esp+1Ch] [ebp-4h]
 
   v37 = result;
   result = (int16_t)result;
@@ -1494,7 +1492,6 @@ unsigned int sub_A1C74(
         sub_EBEEB(v37, planets_1930D4[v11].orbit, &v39, &v38, &v40);
         v14 = (uint8_t)byte_199EC2[v13];
         v15 = (uint8_t)byte_199EC2[v13];
-        v41 = a3;
         v16 = a2 + a4 + a6 + 161 + v39 - v15 / 2;
         word_1992D4[i] = AddHiddenField_11438B(
                            v16,
@@ -1515,9 +1512,8 @@ unsigned int sub_A1C74(
         dword_1931C4[3 * j] = (int)v20;
         v21 = a5 + a3 + v19;
         v22 = v21 + v20[1];
-        LOWORD(v20) = *v20;
-        v41 = v22;
-        word_1931C0[6 * j] = AddHiddenField_11438B(a4 + a2 + v18, v21, a4 + a2 + v18 + (_WORD)v20, v22, &unk_179C1E, 41);
+        v20_w = *v20;
+        word_1931C0[6 * j] = AddHiddenField_11438B(a4 + a2 + v18, v21, a4 + a2 + v18 + (_WORD)v20_w, v22, &unk_179C1E, 41);
       }
     }
     v23 = 0;
@@ -1578,7 +1574,6 @@ void sub_A200E(int16_t a1)
   int16_t v6; // [esp+0h] [ebp-Ch]
   int16_t v7; // [esp+8h] [ebp-4h] BYREF
 
-  v6 = a1;   /* wave 181: v6 saved by the prologue (push eax) */
   /* PORT (vlna 132): asm 0xA200E - za `enter 8, 0` je `push eax`, tedy prvni
      argument na [ebp-0Ch]. IDA z nej udelala lokalku `v6`, kterou uz nikdo
      neinicializoval ("variable v6 is possibly undefined"), a je to pritom

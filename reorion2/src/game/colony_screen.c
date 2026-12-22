@@ -1118,6 +1118,7 @@ int sub_BADA0(int a1)
 //----- (000BADCC) --------------------------------------------------------
 int16_t GetColonistOwner_BADCC( int16_t a1, int16_t a2)
 {
+  int16_t v4_w; // low word of v4
   char *v4; // eax
   unsigned int v5; // edx
 
@@ -1126,8 +1127,8 @@ int16_t GetColonistOwner_BADCC( int16_t a1, int16_t a2)
   if ( v5 < 8 || v5 > 9 )
     return colonies_192B18[a1].colonists[a2] & 0xF;
   else
-    LOWORD(v4) = *v4;
-  return (int16_t)v4;
+    v4_w = *v4;
+  return v4_w;
 }
 
 
@@ -2458,6 +2459,7 @@ int sub_BC30B(int16_t a1, char a2)
   int v10; // eax
   int16_t v11; // dx
   int v12; // edx
+  int16_t v12_w; // low word of v12
   int v13; // eax
   int v14; // edx
   int v15; // eax
@@ -2498,7 +2500,6 @@ int sub_BC30B(int16_t a1, char a2)
       else
       {
         v4 = v2;
-        v20 = v18;
         ++v2;
         sub_BC05E(v18, v3, v4, v28);
       }
@@ -2534,13 +2535,12 @@ int sub_BC30B(int16_t a1, char a2)
             else
               v11 = 5;
             v22 = v11;
-            v20 = 24 * v11;
             if ( dword_182AFD[7 * v11] && Random_1247A0(3u) == 1 || Random_1247A0(3u) == 1 )
             {
               v12 = 24 * v11;
               v13 = v12 + 4 * v22;
-              LOWORD(v12) = *(_WORD *)((char *)dword_182AFD + v13);
-              v25 = v12;
+              v12_w = *(_WORD *)((char *)dword_182AFD + v13);
+              v25 = v12_w;
               v20 = 24 * v24;
               v14 = v20 + 4 * v23;
               *(int *)((char *)dword_182AFD + v13) = *(int *)((char *)dword_182AFD + v14);
@@ -2680,7 +2680,6 @@ char sub_BC7E3(int16_t *a1)
 {
   int16_t i; // cx
   int v2; // ebx
-  int v3; // eax
   char result = 0; // al
 
   for ( i = 0; i < 6; ++i )
@@ -3992,7 +3991,6 @@ void sub_BE366()
 {
   int16_t i; // cx
   int16_t v1; // ax
-  int v2; // eax
   int v3; // edi
   int16_t v4; // ax
 
@@ -4845,7 +4843,6 @@ void sub_BF627(int16_t *a1, _WORD *a2)
   int16_t j; // cx
   int16_t v4; // di
   int16_t v5; // ax
-  int16_t v6; // ax
   int16_t i; // cx
 
   SetFontEffectColors_120DED(80, 80);
@@ -5080,7 +5077,6 @@ int BuyProduction_BFC0B( int16_t a1)
 {
   int v3; // ebx
   int v4; // eax
-  int v5; // edi
   int v6; // ecx
   int v7; // eax
   int v8; // ecx
@@ -5107,7 +5103,6 @@ int BuyProduction_BFC0B( int16_t a1)
     goto LABEL_20;
   }
   v21 = stars_19306C[planets_1930D4[*(int16_t *)(v4 + 2)].star].blockaded;
-  v5 = v21 >> currentPlayer_19999C;
   if ( ((v21 >> currentPlayer_19999C) & 1) != 0 )
   {
     v13 = 569;
@@ -5381,6 +5376,7 @@ int sub_C0257( int16_t a1, int16_t a2)
   int v3; // edx
   type_colony *v4; // eax
   int v5; // eax
+  int16_t v5_w; // low word of v5
   int16_t v6; // dx
 
   v3 = (int16_t)curColony_19F7A8;
@@ -5391,9 +5387,9 @@ int sub_C0257( int16_t a1, int16_t a2)
   v5 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a1].planet;
   word_199834 = a1;
   v6 = planets_1930D4[colonies_192B18[a1].planet].star;
-  LOWORD(v5) = *(uint8_t *)(v5 + 3);
+  v5_w = *(uint8_t *)(v5 + 3);
   word_199830 = v6;
-  word_199832 = v5;
+  word_199832 = v5_w;
   AbortColonistDrag_BB2CB(a2);
   ClearFields_11C2F0();
   sub_C683E();
@@ -5925,15 +5921,11 @@ void sub_C0E1D( int a1, int16_t a2, int a3)
   int v4; // eax
   int v5; // eax
   _BYTE v6[2000]; // [esp+0h] [ebp-7D8h] BYREF
-  int v7; // [esp+7D0h] [ebp-8h]
-  int v8; // [esp+7D4h] [ebp-4h]
 
-  v8 = a3;
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
   Fill_128C32((int16_t)(a1 + 5), (int16_t)(a2 + 2), (int16_t)(a1 + 176), (int16_t)(a2 + 195), 233);
   v4 = sub_C0DBC(a3);   /* wave 182: 0xC0E73 */
   RemapPicture_133C9C(v4, a2);
-  v7 = a1;
   v5 = LoadColonyGraphic_BBA8E(14);
   FlicDraw_12A478(a1, a2, v5);
   FormatColonyInfo_CA16D(a3, (int)v6);

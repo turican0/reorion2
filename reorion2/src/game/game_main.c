@@ -844,7 +844,6 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   _BYTE *v37; // eax
   int v38 = 0; // eax
   int v39; // esi
-  int v40; // eax
   int v41; // eax
   int v42; // eax
   int v43; // eax
@@ -1123,7 +1122,6 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
 #define v26 ((_BYTE *)(blk1160B_v26 + 0))
 #define v27 (*(char *)(blk1160B_v26 + 999))
   char v28[119]; // [esp+3ECh] [ebp-2Eh] BYREF
-  char v29; // [esp+463h] [ebp+49h] BYREF
   char v30[20]; // [esp+464h] [ebp+4Ah] BYREF
   char v31[20]; // [esp+478h] [ebp+5Eh] BYREF
   int v32; // [esp+48Ch] [ebp+72h] BYREF
@@ -2045,7 +2043,6 @@ void sub_12983(int16_t *a1)
   int v37; // eax
   type_player *v38; // ebx
   type_player *v39; // edx
-  int v40; // eax
   int v41; // eax
   int16_t *v42; // [esp-4h] [ebp-14h]
   int16_t *v43; // [esp-4h] [ebp-14h]
@@ -2417,7 +2414,6 @@ int sub_13174(int a1, int a2, int16_t *a3)
   int v3; // eax
   int v4; // eax
   int v5; // eax
-  int v6; // eax
   int v7; // eax
   v3 = LoadMainScreenGraphics_131C2(a3);
   ServiceAudioTick_FE8BE(v3, a1, a2, a3);
@@ -2654,7 +2650,6 @@ int16_t ProcessTurn_136B3(
         int a4,
         int16_t *a5, int a6)
 {
-  int v6; // eax
   int v7; // eax
   int v8; // eax
   int v9; // eax

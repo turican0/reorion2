@@ -288,10 +288,10 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
   char v7; // al
   int v8; // eax
   char *v9; // eax
-  int16_t v10; // ax
   int v12; // eax
   int16_t j; // di
   int v14; // eax
+  int16_t v14_w; // low word of v14
   int16_t v15; // ax
   int v16; // eax
   int16_t *v17; // [esp-4h] [ebp-208h]
@@ -355,11 +355,10 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
   for ( j = 0; j < 15; ++j )
   {
     v14 = j + word_1830CC;
-    LOWORD(v14) = *(_WORD *)(dword_19FA14 + 2 * v14);
-    v22 = v14;
+    v14_w = *(_WORD *)(dword_19FA14 + 2 * v14);
+    v22 = v14_w;
     if ( *(_WORD *)(dword_19FA20 + 2 * j) == *v21 && v22 != -1 )
     {
-      v20 = 61 * (j / 5) + 49;
       sub_C5DE7(60 * (j % 5) + 161, 61 * (j / 5) + 49, 55, 56, 1, 1, 2);
       word_1830E2 = j + word_1830CC;
     }
@@ -565,7 +564,6 @@ void PickRefitDesign_C1B68()
   int64_t v11; // rax
   type_ship *v12; // [esp-4h] [ebp-1FCh]
   _BYTE v13[500]; // [esp+0h] [ebp-1F8h] BYREF
-  int v14; // [esp+1F4h] [ebp-4h]
 
   v0 = -50;
   v1 = 0;
@@ -582,7 +580,6 @@ void PickRefitDesign_C1B68()
     if ( strcmp(v4, v3) )
     {
       v5 = GetBuildItemName_B2FFA(v0);
-      v14 = v1;
       v6 = (179 * (v1 + 1) / 8) + 49;
       Print_1212B3(183, v6, v5);
       PrintRight_1210B7(

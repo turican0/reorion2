@@ -83,9 +83,7 @@ int DeleteFile_1117BF(int a1)
 bool FileExists_11181C(int a1)
 {
   _BYTE v2[44]; // [esp+4h] [ebp-34h] BYREF
-  int v3; // [esp+30h] [ebp-8h]
 
-  v3 = a1;
   return unknown_libname_1(a1, 0, v2) == 0;
 }
 

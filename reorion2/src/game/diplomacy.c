@@ -108,10 +108,6 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   unsigned int v10; // kr0C_4
   int v11; // eax
   int v13[24]; // [esp+0h] [ebp-7Ch] BYREF
-  int16_t v14; // [esp+60h] [ebp-1Ch]
-  int16_t v15; // [esp+64h] [ebp-18h]
-  int16_t v16; // [esp+68h] [ebp-14h]
-  int v17; // [esp+6Ch] [ebp-10h]
   int v18 = 0; // [esp+78h] [ebp-4h]
 
   SetPageOff_124D41();
@@ -2127,17 +2123,8 @@ int AskAcceptExchange_1AC12(int16_t *a1)
   int v4; // eax
   int v5; // ecx
   int i; // eax
-  int v7; // eax
   int v8; // eax
   int v10[15]; // [esp+0h] [ebp-490h] BYREF
-  hr_int128_t v11; // [esp+3Ch] [ebp-454h]
-  int64_t v12; // [esp+4Ch] [ebp-444h]
-  int64_t v13; // [esp+54h] [ebp-43Ch]
-  int64_t v14; // [esp+5Ch] [ebp-434h]
-  int v15; // [esp+64h] [ebp-42Ch]
-  int v16; // [esp+68h] [ebp-428h]
-  int v17; // [esp+6Ch] [ebp-424h]
-  int64_t v18; // [esp+70h] [ebp-420h]
   char v19[212]; // [esp+350h] [ebp-140h] BYREF
   char v20[80]; // [esp+424h] [ebp-6Ch] BYREF
   _BYTE v21[16]; // [esp+474h] [ebp-1Ch] BYREF
@@ -3345,12 +3332,10 @@ int ChooseStarSystem_1C479( int16_t a1, int16_t a2, int16_t a3)
   int v8; // ecx
   int v9; // ebx
   int v10; // edx
-  int v11; // eax
   int16_t *v12; // edi
   char *v13; // eax
   int16_t v14; // ax
   int16_t v15; // ax
-  int v16; // eax
   int v19; // [esp+10h] [ebp-1Ch]
   int16_t v20; // [esp+14h] [ebp-18h] BYREF
   int16_t v21; // [esp+18h] [ebp-14h] BYREF
@@ -3539,7 +3524,6 @@ void sub_1C8D9( int a1, int16_t a2)
     v13 = 1;
   }
   SetFontStyleShadow_120CCB(4, v3);
-  v10 = v11;
   strcpy(v11, dword_19A2C8);
   if ( !CanGiveStarSystem_E4A09(a1, (uint8_t)byte_19AA63, (uint8_t)byte_19AA64) )
   {
@@ -3656,26 +3640,6 @@ void ChooseTechTrade_1CB4D(int16_t a1, int16_t a2)
   int16_t v22; // [esp+0h] [ebp-534h]
   int16_t v24; // [esp+4h] [ebp-530h]
   int v25; // [esp+8h] [ebp-52Ch] BYREF
-  int v26; // [esp+Ch] [ebp-528h]
-  int v27; // [esp+10h] [ebp-524h]
-  int v28; // [esp+14h] [ebp-520h]
-  int v29; // [esp+18h] [ebp-51Ch]
-  int v30; // [esp+1Ch] [ebp-518h]
-  int v31; // [esp+20h] [ebp-514h]
-  int v32; // [esp+24h] [ebp-510h]
-  int v33; // [esp+28h] [ebp-50Ch]
-  int v34; // [esp+2Ch] [ebp-508h]
-  int v35; // [esp+30h] [ebp-504h]
-  int v36; // [esp+34h] [ebp-500h]
-  int v37; // [esp+38h] [ebp-4FCh]
-  hr_int128_t v38; // [esp+3Ch] [ebp-4F8h]
-  int64_t v39; // [esp+4Ch] [ebp-4E8h]
-  int64_t v40; // [esp+54h] [ebp-4E0h]
-  int64_t v41; // [esp+5Ch] [ebp-4D8h]
-  int v42; // [esp+64h] [ebp-4D0h]
-  int v43; // [esp+68h] [ebp-4CCh]
-  int v44; // [esp+6Ch] [ebp-4C8h]
-  int64_t v45; // [esp+70h] [ebp-4C4h]
   _QWORD v46[50]; // [esp+358h] [ebp-1DCh] BYREF
   char v47[56]; // [esp+4E8h] [ebp-4Ch] BYREF
   int v48; // [esp+520h] [ebp-14h]
@@ -3908,11 +3872,9 @@ int OfferMoneyDialog_1D237( int a1, int16_t a2, char a3)
   int16_t v7; // eax
   int16_t i; // dx
   int v9; // edi
-  int64_t v10; // rax
   int v11; // eax
   int v12; // esi
   type_player *v13; // ecx
-  int v14; // eax
   char v17[40]; // [esp+8h] [ebp-60h] BYREF
   /* wave 183: ebp-38h..-30h is one int16_t[5] (amounts), indexed below */
   int16_t amounts[5];
@@ -3985,7 +3947,6 @@ int OfferMoneyDialog_1D237( int a1, int16_t a2, char a3)
       v13 = players_197F98;
       players_197F98[a1].bc -= (int16_t)v26;
       v24 = a2;
-      v14 = 3753 * a2;
       v13[a2].bc += *(int16_t *)((char *)&v18 + v12);
       word_19AA36 = -1;
       if ( v13[a2].objective == 100 )
@@ -4027,13 +3988,11 @@ int16_t FormatDiplomacyMessage_1D565(int16_t msg, int16_t player, uint8_t other,
 #define a28 (*(int *)a28buf)
   char tmp52[0x34];                       /* arg_14C0 */
   uintptr_t rec_text;                     /* arg_14F4 */
-  int race3753;                           /* arg_14F8 */
   int16_t outlen;                             /* arg_14FC */
   int16_t rec_idx;                            /* arg_1500 */
   _BYTE *v28 = (_BYTE *)out; // ecx
   char v29; // al
   char *v30; // esi
-  char *v31; // esi
   int16_t v32; // ax
   int v33; // eax
   _BYTE *v34; // esi
@@ -4245,7 +4204,6 @@ LABEL_64:
       case 0x95:
         a24[outlen] = 0;
         v51 = &players_197F98[a25];
-        race3753 = 3753 * a25;
         v52 = ((int)(intptr_t)v51) + a26;
         if ( *(_BYTE *)(v52 + 1887) )
         {
@@ -4446,14 +4404,6 @@ void NetDiplomacyScreen_1DEF8(int16_t *a1)
   type_player *v31; // edx
   int16_t *v32; // [esp-4h] [ebp-5FCh]
   int v33[15]; // [esp+0h] [ebp-5F8h] BYREF
-  hr_int128_t v34; // [esp+3Ch] [ebp-5BCh]
-  int64_t v35; // [esp+4Ch] [ebp-5ACh]
-  int64_t v36; // [esp+54h] [ebp-5A4h]
-  int64_t v37; // [esp+5Ch] [ebp-59Ch]
-  int v38; // [esp+64h] [ebp-594h]
-  int v39; // [esp+68h] [ebp-590h]
-  int v40; // [esp+6Ch] [ebp-58Ch]
-  int64_t v41; // [esp+70h] [ebp-588h]
   _BYTE v42[400]; // [esp+350h] [ebp-2A8h] BYREF
   char v43[212]; // [esp+4E0h] [ebp-118h] BYREF
   char v44[40]; // [esp+5B4h] [ebp-44h] BYREF

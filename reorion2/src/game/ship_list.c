@@ -392,7 +392,6 @@ LABEL_61:
     }
     else
     {
-      v14 = (uint8_t *)&ships_197F9C[v18];
       if ( ships_197F9C[v18].status == 1 )
       {
         v14 = ships_197F9C[v18].design.size;

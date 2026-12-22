@@ -285,7 +285,6 @@ void sub_149E40(int a1)
 //----- (00149ED0) --------------------------------------------------------
 unsigned int sub_149ED0(unsigned int *a1)
 {
-  int v1; // eax
   unsigned int v2; // eax
   unsigned int v3; // ecx
 
@@ -822,7 +821,6 @@ LABEL_17:
                 v23 = v8 - (*(uint8_t *)(a3 + v4 * v5 + 1) >> 2);
                 v24 = v23 * v23 + v29;
                 v25 = v36 - (*(uint8_t *)(a3 + v4 * v5) >> 2);
-                v29 = v24;
                 v17 = v24 + v25 * v25;
                 break;
             }

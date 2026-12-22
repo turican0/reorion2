@@ -443,6 +443,7 @@ int sub_290DA( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6)
 {
   type_combat_unit *v8; // edx
   int v9; // eax
+  int16_t v9_w; // low word of v9
   int16_t v10; // cx
   int16_t v11; // bx
   type_combat_unit *v12; // eax
@@ -470,9 +471,9 @@ int sub_290DA( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6)
   v10 = 0;
   v33 = 0;
   v11 = *(_WORD *)((uint8_t*)v8 + v9 + 86);
-  LOWORD(v9) = *(_WORD *)((uint8_t*)v8 + v9 + 82);
+  v9_w = *(_WORD *)((uint8_t*)v8 + v9 + 82);
   v32 = 0;
-  v30 = v9;
+  v30 = v9_w;
   v31 = 0;
   if ( a6 || !CombatUnitHasWorkingSystem_4B0D3(a3, 13) && (v11 & 0x40) != 0 && !g_orion150 )   /* 1.50 029133 */
   {
@@ -1153,7 +1154,6 @@ void sub_2A145(int16_t a1)
 //----- (0002A239) --------------------------------------------------------
 int sub_2A239( int16_t a1, int16_t a2, int16_t a3)
 {
-  int16_t v4; // ax
   int16_t v5; // ax
   int16_t v6; // dx
   int16_t v7; // bx
@@ -1867,6 +1867,7 @@ int sub_2B1FD(int a1, _WORD *a2)
   uint8_t *v6; // eax
   int16_t v7; // si
   int v8; // ecx
+  int16_t v8_w; // low word of v8
   type_combat_weapon *v9; // edi
   int16_t v10; // si
   int v11; // edx
@@ -2065,11 +2066,11 @@ LABEL_45:
     v8 = 11 * (int16_t)v6;
     v7 = *(_WORD *)((uint8_t*)combatUnits_192864 + v8 + 313 * i + 82);
     v37 = v8 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-    LOWORD(v8) = weaponTypes_17F803[v7].type;
-    v45 = v8;
+    v8_w = weaponTypes_17F803[v7].type;
+    v45 = v8_w;
     if ( v7 <= 0
       || !*(_BYTE *)(v37 + 84)
-      || (_WORD)v8 != 1 && (_WORD)v8 != 2 && (_WORD)v8 != 4
+      || (_WORD)v8_w != 1 && (_WORD)v8_w != 2 && (_WORD)v8_w != 4
       || (v45 != 1 && v45 != 4 || combatUnits_192864[i].weapons[(int16_t)v6].unknown6 <= 0)
       && v45 != 2 )
     {
@@ -2481,7 +2482,6 @@ int sub_2BF73(int a1, int16_t a2, int16_t a3)
   int16_t v4;                     // [ebp-4]
   int v8;                     // [ebp-8] (sub_37308 gets its address)
   int16_t v_cx;               // cx
-  uint8_t *v_s;
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a2 = a2;   /* wave 185: the original reads only the low word */
@@ -2490,7 +2490,6 @@ int sub_2BF73(int a1, int16_t a2, int16_t a3)
     return a1;   /* 2BF82 jz locret_2C124 (eax = a1) */
   v4 = Hook150_1E0C69(vC, v_di);   /* 1.50 02BF90 */
   v_cx = CombatUnitHasWorkingSystem_4B0D3(vC, 35) ? Hook150_CodeDw(0x2BFAA, 4) : Hook150_CodeDw(0x2BFB1, 1);   /* 2BF9F */
-  v_s = (uint8_t *)&combatUnits_192864[vC];
   v8 = combatUnits_192864[vC].unknown175 / 2;
   if ( !(int16_t)v8 )
     v8 = 1;
@@ -2515,7 +2514,6 @@ int sub_2BF73(int a1, int16_t a2, int16_t a3)
   {
     sub_388B8(vC);
     sub_388E7(v_di);   /* 2C0D2 eax = edx = di */
-    v_s = (uint8_t *)&combatUnits_192864[v_di];
     sub_37DA8(vC, v_di, v8, 20 * combatUnits_192864[v_di].x, 20 * combatUnits_192864[v_di].y);
   }
   word_1998E8 = 0;

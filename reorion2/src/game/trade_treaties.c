@@ -604,10 +604,10 @@ void StartTradeTreaty_101EE3(type_player *a1, int16_t a2)
 
 
 //----- (00101F82) --------------------------------------------------------
-void StartResearchTreaty_101F82(type_player *a1, int a2)
+void StartResearchTreaty_101F82(type_player *a1, int16_t a2)
 {
   int16_t v3; // cx
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   uint16_t v5; // edi
   type_player *v6; // eax
   uint16_t v7; // edi
@@ -615,14 +615,12 @@ void StartResearchTreaty_101F82(type_player *a1, int a2)
   int v9; // ecx
   int16_t v10; // [esp+0h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   v3 = a2;
-  LOWORD(a2) = *(_WORD *)((uint8_t*)a1 + 1476);
-  HIWORD(v4) = HIWORD(players_197F98);
-  LOWORD(v4) = *(_WORD *)(3753 * v3 + (uint8_t*)players_197F98 + 1476);
-  if ( (int16_t)a2 < (int16_t)v4 )
+  a2 = *(_WORD *)((uint8_t*)a1 + 1476);
+  v4 = *(_WORD *)(3753 * v3 + (uint8_t*)players_197F98 + 1476);
+  if ( a2 < v4 )
     v4 = a2;
-  LOWORD(v4) = (int16_t)v4 / 2;
+  v4 = v4 / 2;
   v10 = a1 - players_197F98;
   v5 = v4;
   v6 = players_197F98;
@@ -742,13 +740,9 @@ int sub_10208A()
   for ( k = 0; k < numPlayers_199998; ++k )
   {
     v8 = k;
-    v22 = v23;
     v20[k + 700] /= (unsigned int)v23;
-    v22 = v1;
     v20[k + 350] /= (unsigned int)v1;
-    v22 = (uint16_t)v25;
     v19[k] /= (unsigned int)(uint16_t)v25;
-    v22 = v2;
     v9 = v20[k] / (unsigned int)v2;
     v20[v8] = v9;
   }
@@ -762,19 +756,15 @@ int sub_10208A()
         v11 = 3753 * m + (uint8_t*)players_197F98 + v24;
         v22 = v11[2971];
         v12 = v22 * (uint16_t)word_17D638;
-        v22 = v23;
         v11[2971] = v12 / v23;
         v22 = v11[3321];
         v13 = v22 * (uint16_t)word_17D63A;
-        v22 = v1;
         v11[3321] = v13 / v1;
         v22 = v11[2621];
         v14 = v22 * (uint16_t)word_17D63E;
-        v22 = (uint16_t)v25;
         v11[2621] = v14 / (uint16_t)v25;
         v22 = v11[2271];
         v15 = v22 * (uint16_t)word_17D63C;
-        v22 = v2;
         ++v24;
         v11[2271] = v15 / v2;
       }

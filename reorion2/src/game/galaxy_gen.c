@@ -44,6 +44,7 @@ char sub_7AD13(int a1, int a2)
   int v10; // eax
   int v11; // eax
   int v12; // eax
+  int16_t v12_w; // low word of v12
   int v13; // eax
   int v14; // eax
   int16_t v15; // cx
@@ -112,10 +113,10 @@ char sub_7AD13(int a1, int a2)
           for ( j = 0; (int16_t)j < v36 && v38; j = (int16_t *)((char *)j + 1) )
           {
             v12 = 42 * v5 + 2 * (int16_t)j;
-            LOWORD(v12) = *(_WORD *)((char *)v30 + v12);
-            v35 = v12;
-            v33 = (int16_t)v12;
-            v34 = sub_7B0B4(v12, i);
+            v12_w = *(_WORD *)((char *)v30 + v12);
+            v35 = v12_w;
+            v33 = v12_w;
+            v34 = sub_7B0B4(v12_w, i);
             v4 = GetBit_1276F0(dword_19BFE0 + 299 * v33, (int16_t)i);
             ServiceAudioTick_FE8BE(v4, v4, i, j);
             if ( (_WORD)i != v35 )
@@ -282,14 +283,10 @@ static void EnsureHomeSystemPlanets_7B11A_body(int a1)
 //----- (0007B11A) --------------------------------------------------------
 void EnsureHomeSystemPlanets_7B11A( int a1)
 {
-  char v2; // sf
-  char v3; // of
   int16_t v4; // ax
   int16_t v5; // bx
   char v6; // dl
-  int v7; // eax
   int16_t v8; // cx
-  int v9; // eax
   int i; // [esp+8h] [ebp-4h]
   int16_t pocet;        /* vlna 84: var_8 - pocet planet typu 3 */
   uint8_t *pStar = 0;   /* vlna 84: skutecne ukazatele misto orezanych intu */
@@ -357,12 +354,14 @@ int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
   int16_t i; // dx
   int16_t v7; // eax
   int v8; // eax
+  int16_t v8_w; // low word of v8
   int16_t v9; // bx
   int64_t v10; // rax
   int16_t j; // ax
   int v12; // edx
   int16_t k; // ax
   int v14; // edx
+  int16_t v14_w; // low word of v14
   int16_t v15; // ax
   char v16; // dl
   int v17; // eax
@@ -376,7 +375,6 @@ int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
   uint16_t v26; // [esp+80h] [ebp+6Ah]
   int16_t v27; // [esp+84h] [ebp+6Eh]
   uint16_t v28; // [esp+88h] [ebp+72h]
-  int v29; // [esp+8Ch] [ebp+76h]
   int16_t m; // [esp+90h] [ebp+7Ah]
   char v31; // [esp+94h] [ebp+7Eh]
   uint8_t *satFld = 0;   /* vlna 83: skutecny ukazatel misto orezaneho int */
@@ -405,10 +403,9 @@ int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
       v9 = v25;
       *(_WORD *)&v19[4 * v23 + 80] = v25;
       *(_WORD *)&v19[4 * v8 + 82] = i;
-      v22 = 17 * v21;
-      LOWORD(v8) = planets_1930D4[v21].climate;
+      v8_w = planets_1930D4[v21].climate;
       ++v23;
-      if ( (int16_t)v8 == v27 )
+      if ( v8_w == v27 )
       {
         v26 = 1;
         *a3 = v9;
@@ -443,9 +440,8 @@ int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
         for ( m = 0; a4 > m && !v28; ++m )
         {
           v14 = k + 5 * v31;
-          LOWORD(v14) = (uint8_t)byte_17D761[v14];
-          v29 = v14;
-          if ( (_WORD)v14 == v20[m] )
+          v14_w = (uint8_t)byte_17D761[v14];
+          if ( (_WORD)v14_w == v20[m] )
             v28 = 1;
         }
       }
@@ -609,7 +605,6 @@ void sub_7B631_131()
   char v27; // [esp+2F8h] [ebp-4h]
 
   v18 = 0;
-  v26 = 1;
   v23 = 0;
   memset(v16, -1, sizeof(v16));
   while ( v23 < numColonies_199996 )
@@ -623,7 +618,6 @@ void sub_7B631_131()
     v22 = v2;
     if ( v1 > -1 && !players_197F98[(int16_t)v2].traits[18] )
     {
-      v3 = 17 * v1;
       v27 = 0;
       v17 = 999;
       v4 = 1;
@@ -675,7 +669,6 @@ void sub_7B631_131()
         v6 = v25;
         if ( v25 <= -1 )
         {
-          v8 = v19;
           if ( v19 > -1 )
           {
             v8 = numPlanets_1999A2;
@@ -729,7 +722,6 @@ int GenerateGalaxy_7B8CD()
   int v4; // eax
   int v5 = 0; // eax
   char *v6; // esi
-  int v7; // eax
   int16_t i; // dx
   int v9; // eax
   int v10; // ecx
@@ -1323,7 +1315,6 @@ void SetupHomeSystems_7C4AF()
   int16_t v0; // esi
   int16_t v1; // cx
   type_star *v2; // edx
-  int v3; // eax
   int v4; // eax
   int i; // ecx
   int v6; // edx
@@ -1355,7 +1346,6 @@ void SetupHomeSystems_7C4AF()
   v2 = stars_19306C;
   while ( v1 < numStars_19999A )
   {
-    v3 = 113 * v1;
     if ( v2[v1].owner > -1 && v2[v1].owner < 8 )
     {
       v4 = v0++;
@@ -1885,7 +1875,6 @@ void sub_7CDC5()
   _WORD v18[72]; // [esp+0h] [ebp-FEh] BYREF
   _WORD v19[72]; // [esp+90h] [ebp-6Eh] BYREF
   _BYTE v20[72]; // [esp+120h] [ebp+22h] BYREF
-  int v21; // [esp+168h] [ebp+6Ah]
   unsigned int v22; // [esp+16Ch] [ebp+6Eh]
   unsigned int v23; // [esp+170h] [ebp+72h]
   int16_t v24; // [esp+174h] [ebp+76h]
@@ -1963,7 +1952,6 @@ LABEL_47:
     while ( v12 < v3 && v11 )
     {
       v13 = v18[v12];
-      v21 = v26;
       if ( sub_7B0B4(v26, v13) < v22 )
         v11 = 0;
       ++v12;

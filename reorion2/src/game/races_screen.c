@@ -11,10 +11,13 @@ int sub_10A0A7(int a1, int a2, uint16_t a3)
   int16_t v5; // cx
   int16_t v6; // si
   int v7; // edi
+  int16_t v7_w; // low word of v7
   int v8; // esi
   int16_t v9; // cx
   int v10; // ecx
+  int16_t v10_w; // low word of v10
   int v11; // ecx
+  int16_t v11_w; // low word of v11
   int result; // eax
   unsigned int v13; // [esp+0h] [ebp-Ch]
   uint16_t v14; // [esp+4h] [ebp-8h]
@@ -48,9 +51,9 @@ int sub_10A0A7(int a1, int a2, uint16_t a3)
       *(_WORD *)(v4 + v8 + 78) = v9;
     }
     v10 = *(_DWORD *)(a1 + 8);
-    LOWORD(v7) = *(uint8_t *)(a1 + 20);
-    LOWORD(v10) = *(_WORD *)(v10 + 2 * v15);
-    a3 += v7 + v10;
+    v7_w = *(uint8_t *)(a1 + 20);
+    v10_w = *(_WORD *)(v10 + 2 * v15);
+    a3 += v7_w + v10_w;
     if ( a3 <= v14 )
     {
       *(_BYTE *)(v4 + 4) = 0;
@@ -62,8 +65,8 @@ int sub_10A0A7(int a1, int a2, uint16_t a3)
       a3 = *(_WORD *)(a1 + 2);
       ++*(_BYTE *)(a1 + 30);
       a3 = *(_WORD *)(v11 + 2 * v15) + a3;
-      LOWORD(v11) = *(uint8_t *)(a1 + 20);
-      a3 += v11;
+      v11_w = *(uint8_t *)(a1 + 20);
+      a3 += v11_w;
       *(_WORD *)(v4 + 2) = *(_WORD *)(a1 + 2);
     }
     v4 += 158;
@@ -428,7 +431,6 @@ int16_t sub_10A689(int a1, int a2, int16_t a3)
 int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
 {
   type_player *v3; // edx
-  int v4; // eax
   int v5; // ebx
   int v6; // edx
   uint16_t v7; // esi
@@ -439,7 +441,6 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   uint16_t v12 = 0; // eax
   char *v13; // ebx
   int v14; // edx
-  int v15; // eax
   uint16_t v16; // si
   char *v17; // esi
   char *v18; // edi
@@ -453,7 +454,6 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   uint16_t v26; // ax
   int v27; // esi
   int v28; // eax
-  int v29; // eax
   int v30; // edx
   _DWORD *v31; // eax
   int result; // eax
@@ -461,9 +461,7 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   int16_t v34; // [esp+0h] [ebp-2AAh]
   _BYTE v35[256]; // [esp+4h] [ebp-2A6h] BYREF
   char v36[127]; // [esp+104h] [ebp-1A6h] BYREF
-  char v37; // [esp+183h] [ebp-127h] BYREF
   char v38[127]; // [esp+184h] [ebp-126h] BYREF
-  char v39; // [esp+203h] [ebp-A7h] BYREF
   char v40[128]; // [esp+204h] [ebp-A6h] BYREF
   int v41[10]; // [esp+284h] [ebp-26h] - the 10 RACERPRT pictures; v42 [esp+28Ch] is v41[2..9]
   char v43[40]; // [esp+2ACh] [ebp+2h] BYREF
@@ -521,7 +519,6 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   v49 = 0;
   while ( 1 )
   {
-    v15 = (uint16_t)v13;
     if ( (uint16_t)v13 >= numPlayers_199998 )
       break;
     if ( (uint16_t)v13 == v34 )
@@ -662,7 +659,6 @@ LABEL_20:
 //----- (0010ACBA) --------------------------------------------------------
 void RacesScreen_10ACBA(int16_t *a1)
 {
-  int v1; // eax
   int v2 = 0; // eax
   int v3 = 0; // eax
   int v4 = 0; // eax
@@ -693,16 +689,13 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v29; // edx
   int v30 = 0; // eax
   int v31 = 0; // eax
+  int16_t v31_w; // low word of v31
   int v32; // edx
   int v33; // ebx
   int v34; // ebx
   int v35; // eax
-  int v36; // eax
   int16_t v37 = 0; // eax
   int v38; // eax
-  int v39; // eax
-  int v40; // eax
-  int v41; // eax
   _DWORD *v42; // eax
   int v43; // eax
   int16_t v44; // cx
@@ -711,22 +704,17 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v47; // eax
   int v48; // eax
   int v49; // esi
-  int v50; // eax
   int16_t v51; // dx
   int v52; // eax
   int v53; // edx
   char v54; // al
   unsigned int v55; // eax
-  int v56; // eax
   int v57; // eax
   char v58; // al
   int16_t v59; // eax
   unsigned int v60; // eax
-  int v61; // eax
   int v62; // eax
   int v63; // eax
-  char v64; // ah
-  int v65; // eax
   int v66; // eax
   _DWORD *v67; // ecx
   int v68; // eax
@@ -737,11 +725,10 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v73; // eax
   int16_t *v74; // edi
   int v75; // eax
+  int16_t v75_w; // low word of v75
   int16_t v76[294]; // [esp+0h] [ebp-2AEh] BYREF
   char v77[80]; // [esp+24Ch] [ebp-62h] BYREF
   _WORD v78[10]; // [esp+29Ch] [ebp-12h] BYREF
-  int v79; // [esp+2B0h] [ebp+2h]
-  _DWORD *v80; // [esp+2B4h] [ebp+6h]
   int (*v81)(); // [esp+2B8h] [ebp+Ah]
   _BYTE v82[32]; // [esp+2BCh] [ebp+Eh] BYREF
   int v83; // [esp+2DCh] [ebp+2Eh] BYREF
@@ -896,9 +883,7 @@ LABEL_88:
       v78[2] = word_18409D;
       v78[8] = 0;
       v78[3] = word_18409F;
-      v79 = 0;
       v78[4] = word_1840A1;
-      v80 = v67;
       v81 = off_1840A3;
       v37 = sub_10CDD8(v78);
       ServiceAudioTick_FE8BE(0, 0, 639, v70);
@@ -1010,7 +995,7 @@ LABEL_37:
           v29 = 0;
           v97 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
           v99 = v49;
-          LOWORD(v31) = PictureToMouseSimple_C0A5F(v85);
+          v31_w = PictureToMouseSimple_C0A5F(v85);
           byte_1AD595 = 1;
           goto LABEL_38;
         }
@@ -1087,9 +1072,9 @@ LABEL_38:
         v100 = v96;
         v75 = 84 * v96;
         byte_1AD594 = 1;
-        LOWORD(v75) = *(int16_t *)((char *)&v76[22] + v75);
+        v75_w = *(int16_t *)((char *)&v76[22] + v75);
         a1 = (int16_t *)v45;
-        v90 = v75;
+        v90 = v75_w;
       }
       v31 = dword_1AD330;
       v29 = dword_1AD330 + 84 * word_199934;
@@ -1469,6 +1454,7 @@ void sub_10BDED(int a1)
 //----- (0010BFBD) --------------------------------------------------------
 void sub_10BFBD(int a1)
 {
+  int16_t a1_w; // low word of a1
   int v1; // ecx
   int16_t v2; // ax
   int v3; // edx
@@ -1503,20 +1489,18 @@ void sub_10BFBD(int a1)
   v20 = 0;
   while ( 1 )
   {
-    LOWORD(a1) = word_184037[2 * v20];
-    v19 = a1;
-    LOWORD(a1) = word_184039[2 * v20];
-    v21 = a1;
+    a1_w = word_184037[2 * v20];
+    v19 = a1_w;
+    a1_w = word_184039[2 * v20];
+    v21 = a1_w;
     if ( *(_BYTE *)(v14 + 10)
       || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !players_197F98[currentPlayer_19999C].playerContacts[*(int16_t *)(v14 + 2)] )
     {
       SetFontStyle_120BB5(4, &unk_1840A7);
       v1 = v20;
       PrintCentered_1210FD(v19 + 91, v21 + 10, (int)&unk_1AD418);
-      a1 = word_199934;
       if ( v1 < word_199934 )
       {
-        a1 = currentPlayer_19999C;
         if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) )
         {
           a1 = (uint8_t *)&players_197F98[currentPlayer_19999C];
@@ -1531,7 +1515,6 @@ void sub_10BFBD(int a1)
     }
     SetFontStyleOutline_120D79(2, &unk_1840AF);
     PrintShrinkToFitAlign2_102FA8(word_183FF1[2 * v20], word_183FF3[2 * v20] + 76, *(_DWORD *)(v14 + 56), 76);   /* vlna 130: asm 0x10C139 */
-    HIWORD(a1) = HIWORD(v14);
     if ( *(_BYTE *)(v14 + 11) )
       goto LABEL_54;
     v2 = *(char *)((uint8_t*)curPlayerPtr_192BD8 + *(int16_t *)(v14 + 2) + 1575);
@@ -1680,7 +1663,6 @@ int sub_10C4E9(
   int v18 = 0; // eax
   _WORD *v20; // [esp+0h] [ebp-8h]
 
-  v20 = a1;   /* wave 181: v20 saved by the prologue (push eax) */
   /* PORT (vlna 122): dalsi spillnuty registrovy argument - asm ma
      `enter 4, 0` + `push eax`, takze var_8 je prvni registrovy argument.
      `mov ebx, [ebp+var_8] / mov [ebx], ax` = zapis navratove hodnoty pres
@@ -1820,6 +1802,7 @@ void DrawRacesScreen_10C8E0()
   int16_t *v2; // edi
   int v3; // eax
   int v4 = 0; // eax
+  int16_t v4_w; // low word of v4
   char v5[100]; // [esp+0h] [ebp-78h] BYREF
   int v6; // [esp+64h] [ebp-14h]
   uint16_t v7; // [esp+68h] [ebp-10h]
@@ -1840,8 +1823,8 @@ void DrawRacesScreen_10C8E0()
   sub_1172D4();
   while ( v0 != (uint16_t *)v6 )
   {
-    LOWORD(v4) = *v0;
-    v7 = v4;
+    v4_w = *v0;
+    v7 = v4_w;
     sub_10CFD7((int)v2);
     if ( byte_1AD595 )
     {

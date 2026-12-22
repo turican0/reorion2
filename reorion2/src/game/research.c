@@ -502,7 +502,6 @@ void ShowTechBreakthrough_10D31C(char *a1, int a2, int16_t *a3, char *a4)
     v17 = 0;
     v21 = 0;
     v14 = 0;
-    v13 = 0;
     for ( ;; )   /* 0x10D684 */
     {
       PlayMusic_24677(117, -2, 1);
@@ -739,8 +738,6 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   int v22; // ebx
   int v23; // ebx
   int v24; // edi
-  int v25; // eax
-  int v26; // eax
   uint16_t v27; // si
   int16_t *v28; // eax
   int v29; // ebx
@@ -1202,16 +1199,13 @@ int16_t *DrawResearchCategories_10E6C7(int a1, int a2, int a3, int16_t *a4)
   int v33; // edx
   int v34; // eax
   int v35; // esi
-  int v36; // eax
   _DWORD *v37; // ebx
-  int v38; // eax
   int v40; // [esp+0h] [ebp-56h]
   char v41[116]; // [esp+4h] [ebp-52h] BYREF
   _DWORD *v42; // [esp+78h] [ebp+22h]
   _DWORD *v43; // [esp+7Ch] [ebp+26h]
   _WORD *v44; // [esp+80h] [ebp+2Ah]
   _WORD *v45; // [esp+84h] [ebp+2Eh]
-  char v46; // [esp+8Bh] [ebp+35h] BYREF
   int16_t v47[16]; // [esp+8Ch] [ebp+36h] BYREF
   int v48; // [esp+ACh] [ebp+56h] BYREF
   _DWORD *v49; // [esp+B0h] [ebp+5Ah]
@@ -1615,6 +1609,7 @@ void sub_10EFC3(int16_t *a1)
 int DrawResearchStatus_10F089(int a1, int a2)
 {
   int v0; // eax
+  int16_t v0_w; // low word of v0
   uint16_t v1; // bx
   char *v2; // eax
   int v3; // edx
@@ -1661,10 +1656,10 @@ int DrawResearchStatus_10F089(int a1, int a2)
   while ( 1 )
   {
     v0 = *(uint16_t *)(v21 + 4);
-    for ( LOWORD(v0) = (uint8_t)byte_17CF18[v0]; ; LOWORD(v0) = techFields_17D904[v31].next )
+    for ( LOWORD(v0_w) = (uint8_t)byte_17CF18[v0]; ; LOWORD(v0_w) = techFields_17D904[v31].next )
     {
-      v31 = v0;
-      if ( !(_WORD)v0
+      v31 = v0_w;
+      if ( !(_WORD)v0_w
         || curPlayerPtr_192BD8->researchTopics[v31] == 2
         && v31 != curPlayerPtr_192BD8->researchTopic )
       {

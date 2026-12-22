@@ -174,7 +174,7 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
        a4=ebx=sirka) - to neni preklep, ma jinou konvenci. */
     sub_103BE2((int16_t)x, (int16_t)y, width, str, a_word, a8);
   else
-    PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, (int16_t)width, a_word, 1, a8);
+    PrintWrappedText_10370A((int16_t)x, (int16_t)y, str, width, a_word, 1, a8);
 
   byte_1B3EC8 = savedSpacing;
   fontCharSpacing_1B3EA6 = savedEA6;
@@ -528,7 +528,7 @@ void sub_1035AF( int16_t a1, int16_t a2, int a3, int a4, unsigned int a5, int8_t
 // na zasobniku ([ebp+10h/14h/18h], protoze pred `enter` jsou push esi/edi).
 int PrintWrappedText_10370A(
         int result, unsigned int a2,
-        int a3, int a4,
+        int a3, int16_t a4,
         int16_t a34,
         uint8_t a35,
         int a36)
@@ -553,9 +553,6 @@ int PrintWrappedText_10370A(
   int v54; // [esp+146h] [ebp+6Eh]
   uint16_t v55; // [esp+14Ah] [ebp+72h]
 
-  v47 = a4;   /* wave 181: v47 saved by the prologue (push ebx) */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  v49 = result;   /* wave 181: v49 saved by the prologue (push eax) */
   if ( a4 < 10 || a4 > 640 || (uint16_t)result >= 0x280u || a2 >= 0x1E0u || !a3 )
     return result;
   // PORT (vlna 61): v46/v47/v48/v49 nechala IDA NEINICIALIZOVANE - jsou to

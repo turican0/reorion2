@@ -24,13 +24,11 @@ int16_t TurnSummaryScreen_10FB02()
   int16_t v0 = 0; // eax
   int16_t *v1; // edi
   int v2; // esi
-  int16_t v3; // ax
   unsigned int v4; // ecx
   int16_t v5; // dx
   int v6; // edx
   int v7; // eax
   void *v8; // eax
-  int v9; // eax
   char v11[0x3DB8]; // [esp+0h] [ebp-3DD8h] BYREF - wave 183: the list item buffer (was 1 byte -> stack overrun)
   int v12; // [esp+3DB8h] [ebp-20h] BYREF
   _WORD *v13; // [esp+3DBCh] [ebp-1Ch]

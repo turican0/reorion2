@@ -83,6 +83,7 @@ int sub_C6BD0(
   int result; // eax
   int16_t v13; // ax
   int v14; // ebx
+  int16_t v14_w; // low word of v14
   int v15; // eax
   int16_t v16; // cx
   int v17; // [esp+0h] [ebp-8h] BYREF
@@ -103,9 +104,9 @@ int sub_C6BD0(
     v14 = dword_1A0C40[v13] + 16 * a7;
     v15 = (a9 + a10) % 4;
     v16 = *(_WORD *)(v14 + 4 * v15);
-    LOWORD(v14) = *(_WORD *)(v14 + 4 * v15 + 2);
+    v14_w = *(_WORD *)(v14 + 4 * v15 + 2);
     v18 = v16 - 26;
-    v17 = (int16_t)v14 - 24;
+    v17 = v14_w - 24;
     sub_1387B2(-(int16_t)(360 * a8 / 16), &v18, &v17);
     *a1 = v18;
     result = v17;
@@ -683,14 +684,12 @@ char HireLeaderDialog_C7ADA(int16_t a1)
   type_player *v6; // esi
   int v7; // eax
   int v8; // edx
-  int v9; // eax
   int v10; // eax
   type_player *v11; // esi
   char *v12; // eax
   int16_t v13; // ax
   int v14; // eax
   char *v15; // eax
-  int v16; // eax
   int v18; // [esp-Ch] [ebp-210h]
   int v19; // [esp-Ch] [ebp-210h]
   type_leader *v20; // [esp-8h] [ebp-20Ch]
@@ -995,9 +994,7 @@ void sub_C8209( int16_t a1, int16_t a2)
   _DWORD *v3; // eax
   int v4; // ebx
   int v5; // edx
-  int v6; // eax
   int v7; // eax
-  int v8; // eax
   _DWORD v9[2]; // [esp+0h] [ebp-8h] BYREF
   _DWORD savedregs[5]; // [esp+8h] [ebp+0h] BYREF
 
@@ -1146,12 +1143,9 @@ void ShowScoutsArrive_C8556( int16_t a1, int8_t a2)
   int v5; // ebx
   int16_t *v6; // eax
   int v7; // edx
-  int v8; // eax
-  int v9; // eax
   int16_t v10; // si
   int16_t v11; // dx
   int16_t v12; // ax
-  int v13; // eax
   _DWORD v15[2]; // [esp+8h] [ebp-14h] BYREF
   int v16; // [esp+10h] [ebp-Ch] BYREF
   int16_t v17; // [esp+14h] [ebp-8h] BYREF
@@ -1570,10 +1564,7 @@ int StarSystemPopup_C8DB8( int a1, char a2)
   int v2; // ecx
   int v3; // ebx
   int16_t *v4; // eax
-  int v5; // eax
   int v6; // edx
-  int v7; // eax
-  int v8; // eax
   uint8_t v9 = 0; // eax
   int16_t v10; // ax
   int16_t v11; // [esp+0h] [ebp-18h]
@@ -1628,7 +1619,6 @@ int StarSystemPopup_C8DB8( int a1, char a2)
   {
     if ( !byte_199BE2 )
     {
-      v9 = v2;
       if ( (int16_t)v2 != -1 )
       {
         v6 = (int16_t)sub_923C4();
@@ -1757,10 +1747,7 @@ void SelectPlanetTarget_C91B8( int16_t a1, int16_t a2)
   int16_t *v4; // eax
   int v5; // edx
   int v6; // eax
-  int v7; // eax
-  int v8; // eax
   int v9 = 0; // eax
-  int v10; // eax
   int v11; // eax
   _DWORD v12[2]; // [esp+0h] [ebp-14h] BYREF
   int v13; // [esp+8h] [ebp-Ch] BYREF
@@ -1988,9 +1975,6 @@ int SelectFleetTarget_C9676( int16_t a1, int16_t a2)
   int *v4; // ebx
   int16_t *v5; // eax
   int v6; // edx
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
   int v10; // eax
   _DWORD v12[2]; // [esp+0h] [ebp-14h] BYREF
   int v13; // [esp+8h] [ebp-Ch] BYREF
@@ -2415,6 +2399,7 @@ char FormatColonyBonuses_C9FC4( int16_t a1)
 //----- (000CA16D) --------------------------------------------------------
 void FormatColonyInfo_CA16D( int a1, int a2)
 {
+  int16_t a2_w; // low word of a2
   int v2; // edi
   int v4; // ecx
   char *v5; // eax
@@ -2502,9 +2487,9 @@ void FormatColonyInfo_CA16D( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a2;
   v4 = a1;
-  LOWORD(a2) = planets_1930D4[v4].colony;
-  v87 = a2;
-  if ( (int16_t)a2 == -1 )
+  a2_w = planets_1930D4[v4].colony;
+  v87 = a2_w;
+  if ( a2_w == -1 )
   {
     if ( planets_1930D4[v4].type != 3 )
     {
@@ -2563,7 +2548,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
   }
   else
   {
-    v31 = (int16_t)a2;
+    v31 = a2_w;
     v32 = 3753 * colonies_192B18[v31].owner;
     v86 = v31;
     v70 = (uint8_t*)players_197F98 + v32 + 21;
@@ -2730,6 +2715,7 @@ int sub_CA85C(type_bombardment *bombing, _WORD *a2, int16_t *a3, int16_t *a4)
   type_rec_1A11AC *v21; // esi
   int16_t v22; // ax
   int v23; // eax
+  int16_t v23_w; // low word of v23
   int v26; // [esp+8h] [ebp-20h]
   int16_t v27; // [esp+Ch] [ebp-1Ch]
   int16_t v28; // [esp+Ch] [ebp-1Ch]
@@ -2821,9 +2807,9 @@ int sub_CA85C(type_bombardment *bombing, _WORD *a2, int16_t *a3, int16_t *a4)
           sub_CA6FB((int16_t *)((int)(intptr_t)v21), (_BYTE *)(uintptr_t)v21->unknown31, (_BYTE *)(uintptr_t)v21->unknown35, v21->unknown39, v31, v22, v32);
           v23 = (int)(intptr_t)dword_1A11AC;
           *(_WORD *)((uint8_t*)v21 + 15) -= *(_WORD *)(dword_1A11AC->unknown27 + 8);
-          LOWORD(v23) = *(_WORD *)(*(_DWORD *)(v23 + 27) + 10);
+          v23_w = *(_WORD *)(*(_DWORD *)(v23 + 27) + 10);
           redrawBackground_182ACA = 1;
-          v21->unknown13 -= v23;
+          v21->unknown13 -= v23_w;
         }
         result = (int)a2;
       }
@@ -3420,9 +3406,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
   int v31; // edx - the answer
   int v4; // eax
   int v5; // ebx
-  int v6; // eax
   int16_t v7 = 0; // eax
-  int v8; // eax
   int v9; // eax
   int64_t v10; // rax
   int16_t *v12; // eax
@@ -4529,7 +4513,6 @@ int sub_CD435_131(int16_t *a1)
     sub_C6AA4(v8);
     if ( (int16_t)v8 == word_1A1348 || (int16_t)v8 == word_1A134A )
     {
-      v10 = returnScreen_199A10;
       v9 = 1;
       currentScreen_199A08 = returnScreen_199A10;
     }
@@ -4542,7 +4525,6 @@ int sub_CD435_131(int16_t *a1)
       byte_199CB4 = word_1A135C == 0;
       byte_199CB5 = word_1A1360;
       byte_199BDE = word_1A1364;
-      LOBYTE(v10) = word_1A135A;
       byte_199CAF = word_1A135A;
       if ( gameMode_199F3A == 1 || gameMode_199F3A == 2 || gameMode_199F3A == 3 )
       {
@@ -4563,7 +4545,6 @@ int sub_CD435_131(int16_t *a1)
         v5 = v11;
         if ( (_WORD)v11 == 1 )
         {
-          v10 = (uint8_t*)players_197F98;
           v9 = v5;
           players_197F98[0].objective = 100;
         }

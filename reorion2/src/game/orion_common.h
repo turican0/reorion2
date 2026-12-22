@@ -2960,7 +2960,7 @@ extern int sub_8CE12(int16_t a1);
 // plna signatura: int sub_8CEAC( int a1);
 extern int sub_8CEAC();
 // plna signatura: char sub_8CFFF( int a1, int a2, int a3, int a4, int a5);  /* vlna 83 */
-extern char sub_8CFFF(int a1, int16_t a2, int16_t a3, char a4, int8_t a5);
+extern char sub_8CFFF(int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5);
 // plna signatura: char sub_8D43D( int a1, int a2, int a3, int a4);
 extern char sub_8D43D();
 // plna signatura: void sub_8D602(int a1);
@@ -3739,7 +3739,7 @@ extern void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5
 // plna signatura: int sub_A3A15( int a1, int a2, int a3, int a4, int a5);
 extern int sub_A3A15(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5);
 // plna signatura: void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int a6);
-extern void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int16_t a6);
+extern void sub_A3BC4(int16_t a1, int a2, int16_t a3, int a4, int a5, int16_t a6);
 // plna signatura: _WORD *sub_A3D2A( int a1, int a2, int a3, int a4, int a5, _WORD *a6, _WORD *a7);
 _WORD *sub_A3D2A( uint16_t a1, uint16_t a2, uint16_t a3, uint16_t a4, int a5, _WORD *a6, _WORD *a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_A3D84(int *a1, int a2);
@@ -4130,9 +4130,9 @@ extern int sub_B53CC(int16_t a1, int a2, int a3, int16_t a4, int8_t a5);
 // plna signatura: void sub_B55A3( int a1, int a2, int a3, int a4, int a5, int a6);
 extern void sub_B55A3(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6);
 // plna signatura: void sub_B55C7(int a1, int a2, int a3, int a4, int a5, int a6);
-extern void sub_B55C7(int a1, int a2, int a3, int a4, int16_t a5, int a6);
+extern void sub_B55C7(int16_t a1, int a2, int a3, int a4, int16_t a5, int a6);
 // plna signatura: void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern void sub_B55CF(int a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7);
+extern void sub_B55CF(int16_t a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7);
 // plna signatura: void sub_B5ED2( int a1, int a2, int a3, int a4);
 extern void sub_B5ED2(int16_t a1, int a2, int16_t a3, int a4);
 // plna signatura: uint8_t sub_B5FBE();
@@ -6204,7 +6204,7 @@ char *sub_101E77();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void StartTradeTreaty_101EE3(int a1, int a2);
 void StartTradeTreaty_101EE3(type_player *a1, int16_t a2);
 // plna signatura: void StartResearchTreaty_101F82(int a1, int a2);
-void StartResearchTreaty_101F82(type_player *a1, int a2);
+void StartResearchTreaty_101F82(type_player *a1, int16_t a2);
 // plna signatura: void sub_102037();
 extern void sub_102037();
 // plna signatura: unsigned int sub_10206E();
@@ -6311,7 +6311,7 @@ char *GetTheftReportLbxName_103521();   /* wave 182 */
 // plna signatura: void sub_1035AF( int a1, int a2, int a3, int a4, unsigned int a5, int a6, int a7);
 extern void sub_1035AF(int16_t a1, int16_t a2, int a3, int a4, unsigned int a5, int8_t a6, int a7);
 // plna signatura: int PrintWrappedText_10370A( int result, unsigned int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int64_t a36);
-extern int PrintWrappedText_10370A(int result, unsigned int a2, int a3, int a4, int16_t a34, uint8_t a35, int a36);
+extern int PrintWrappedText_10370A(int result, unsigned int a2, int a3, int16_t a4, int16_t a34, uint8_t a35, int a36);
 // vlna 73: rekonstruovano z asm - viz orion_part_17.c
 extern int PrintWrappedTextEx_103915(int16_t a1, int16_t x, int16_t y, int str, int16_t w);
 /* vlna 73: mista, kde registrove argumenty jeste nejsou dohledane */

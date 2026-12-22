@@ -11,7 +11,6 @@ int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
   int v7; // [esp+44h] [ebp-44h]
   int v8; // [esp+64h] [ebp-24h]
   int v9; // [esp+70h] [ebp-18h]
-  int v10; // [esp+74h] [ebp-14h]
   int16_t v11; // [esp+7Ch] [ebp-Ch]
 
   v7 = a1;
@@ -44,7 +43,6 @@ int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
     LbxError_1273DC(v7, 8u, v11, v4);
   v9 = *(_DWORD *)(4 * v11 + dword_1BC31C + 8);
   v8 = *(_DWORD *)(dword_1BC31C + 4 * v11 + 12);
-  v10 = v8 - v9;
   dword_1BC328 = v9;
   dword_1BC354 = v8;
   dword_1BC2E8 = v8 - v9;
@@ -60,7 +58,6 @@ int DrawFileAnimationFrame_12C7CC()
   int v1; // edx
   int result; // eax
   int64_t v3; // [esp+0h] [ebp-34h]
-  char *v4 = 0; // [esp+8h] [ebp-2Ch]
   int v5; // [esp+14h] [ebp-20h]
   int v6; // [esp+24h] [ebp-10h]
 
@@ -370,7 +367,6 @@ int sub_12D408( int a1)
   int v3; // edx
   int result; // eax
   int64_t v5; // [esp+0h] [ebp-34h]
-  char *v6; // [esp+8h] [ebp-2Ch]
   int v7; // [esp+14h] [ebp-20h]
   int v8; // [esp+20h] [ebp-14h]
 

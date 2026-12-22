@@ -773,7 +773,6 @@ int sub_9B04D( int a1, int a2, _WORD *a3)
     v27 = v8;
     if ( (int16_t)v8 == -1 )
       continue;
-    v10 = 17 * (int16_t)v8 + (uint8_t*)planets_1930D4;
     v10 = planets_1930D4[(int16_t)v8].star;
     v28 = v10;
     v24 = 2 * i;
@@ -892,7 +891,7 @@ void SendColonyShipToPlanet_9B2C7(int16_t a1)
   int16_t v4; // ecx
   int16_t v5; // ax
   int16_t v6; // bx
-  int v7 = 0; // edx
+  uint16_t v7 = 0; // edx
   type_ship *v8; // eax
   int16_t v9; // ax
   int16_t v10; // cx
@@ -979,9 +978,8 @@ void SendColonyShipToPlanet_9B2C7(int16_t a1)
     v5 = dword_19C5A0[v3].unknown16;
   }
   v6 = v5;
-  HIWORD(v7) = HIWORD(ships_197F9C);
   v8 = &ships_197F9C[v5];
-  LOWORD(v7) = v8->design.type;
+  v7 = v8->design.type;
   v57 = v7;
   v9 = DecodeShipLocation_78E07(v8->star);
   v10 = planets_1930D4[a1].star;
@@ -1199,7 +1197,6 @@ void sub_9B7F1( int a1, int16_t a2)
         {
           for ( i = 0; i < 5; ++i )
           {
-            v12 = 2 * i + 113 * v5 + (uint8_t*)stars_19306C;
             if ( stars_19306C[v5].planetIndex[i] > -1 )
             {
               v12 = stars_19306C[v5].planetIndex[i];
@@ -1296,7 +1293,6 @@ void sub_9B998( int a1, int16_t a2)
         {
           for ( i = 0; i < 5; ++i )
           {
-            v12 = 2 * i + 113 * v5 + (uint8_t*)stars_19306C;
             if ( stars_19306C[v5].planetIndex[i] > -1 )
             {
               v12 = stars_19306C[v5].planetIndex[i];
@@ -1496,6 +1492,7 @@ void DrawPlanetsListRow_9BF70()
   int v4 = 0; // edx
   int16_t v5; // si
   int v6; // edx
+  int16_t v6_w; // low word of v6
   int v7; // ebx
   uint8_t v8; // al
   int v9; // ecx
@@ -1592,13 +1589,13 @@ LABEL_40:
   }
   v6 = 17 * (int16_t)v4;
   v7 = v6 + (uint8_t*)planets_1930D4;
-  LOWORD(v6) = planets_1930D4[(int16_t)v4].star;
-  v64 = v6;
-  LOWORD(v6) = v3[3];
+  v6_w = planets_1930D4[(int16_t)v4].star;
+  v64 = v6_w;
+  v6_w = v3[3];
   LOWORD(v3) = v3[4];
   v59 = v3;
   LOWORD(v3) = *(uint8_t *)(v7 + 6);
-  v61 = v6;
+  v61 = v6_w;
   v58 = v3;
   v8 = 0;
   if ( (uint16_t)word_19C5AC > 1u )
@@ -2601,7 +2598,6 @@ LABEL_62:
     {
       ClearFields_11C2F0();
       sub_995D1();
-      v12 = (int)(intptr_t)dword_19C598;
       dword_19C598->unknown274 = 0;
     }
     if ( !(_WORD)v0 )

@@ -548,6 +548,7 @@ char sub_EF6F0(_BYTE *a1)
   int v2; // eax
   type_colony *v3; // eax
   int v4; // eax
+  int16_t v4_w; // low word of v4
   int16_t v5; // bx
 
   v1 = 0;
@@ -564,9 +565,9 @@ char sub_EF6F0(_BYTE *a1)
         currentScreen_199A08 = 1;
         returnScreen_199A10 = 9;
         v5 = planets_1930D4[v3->planet].star;
-        LOWORD(v4) = *(uint8_t *)(v4 + 3);
+        v4_w = *(uint8_t *)(v4 + 3);
         word_199830 = v5;
-        word_199832 = v4;
+        word_199832 = v4_w;
       }
     }
   }

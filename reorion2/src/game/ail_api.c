@@ -6,14 +6,14 @@
 //----- (0013F640) --------------------------------------------------------
 void AilStartup_13F640()
 {
-  char *v0; // edx
+  int16_t v0_w; // low word of v0
   int v1; // eax
   int v2; // ebx
   int64_t v3; // rax
   char v4; // [esp+0h] [ebp-10h] BYREF
 
   sub_13F486();
-  LOWORD(v0) = 0;
+  v0_w = 0;
   ailLogEnabled_1C0E54 = 0;
   ailLogNested_1C0E58 = 0;
   v1 = getenv(aAilDebug);
@@ -22,7 +22,7 @@ void AilStartup_13F640()
     goto LABEL_2;
   if ( getenv(aAilSysDebug) )
     ailLogNested_1C0E58 = 1;
-  v0 = aWT;
+  v0_w = aWT;
     v1 = fopen(v2, aWT);   /* 13F68B edx = aWT "w+t" */
   ailLogFile_1C0E50 = v1;
   if ( v1 )
@@ -58,7 +58,7 @@ void AilStartup_13F640()
   else
   {
 LABEL_2:
-    sub_155F76(v1, (uint16_t)v0);
+    sub_155F76(v1, (uint16_t)v0_w);
   }
 }
 

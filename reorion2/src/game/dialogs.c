@@ -684,7 +684,6 @@ int ConfirmDialog_77658(int a1)
   int v4; // eax
   int v5; // ecx
   int v6; // eax
-  int v7; // eax
   int v8; // eax
   int v9; // eax
   _BYTE v11[8]; // [esp+4h] [ebp-1Ch] BYREF
@@ -1301,6 +1300,7 @@ int sub_7819E( int16_t a1, int16_t a2)
   int v5; // eax
   int v6; // edx
   int v7; // eax
+  int16_t v7_w; // low word of v7
   int16_t v9; // [esp+4h] [ebp-4h] BYREF
 
   v4 = &stars_19306C[a1];
@@ -1310,8 +1310,8 @@ int sub_7819E( int16_t a1, int16_t a2)
   if ( *(char *)(v5 + 23) > -1 && *(char *)(v5 + 23) < 5 )
   {
     v7 = ((int)(intptr_t)v4) + 2 * *(char *)(v5 + 23);
-    LOWORD(v7) = *(_WORD *)(v7 + 74);
-    v9 = v7;
+    v7_w = *(_WORD *)(v7 + 74);
+    v9 = v7_w;
   }
   if ( v9 > -1 && v9 < numPlanets_1999A2 )
   {

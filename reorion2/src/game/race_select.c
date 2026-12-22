@@ -29,7 +29,6 @@ char LoadKenText_58F1E(int a1, char *a2, int16_t a3)
 int sub_58F4A( int16_t a1)
 {
   int v1; // ebx
-  int v2; // eax
   int v3; // ecx
 
   v1 = 3753 * a1;
@@ -959,12 +958,9 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
   int16_t *v13; // eax
   int16_t *v14; // edi
   int16_t v15; // si
-  int v16; // eax
-  int v17; // eax
   int16_t v18; // bx
   int v19; // ecx
   int v20; // eax
-  int v21; // eax
   int16_t v22; // esi
   int16_t v23; // bx
   int v24; // eax
@@ -976,18 +972,15 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
   int v30; // eax
   int16_t v31; // eax
   int v32; // ebx
-  int v33; // eax
   int v34; // eax
   int v35; // eax
   int16_t v36; // si
   int v37; // eax
   int v38; // ebx
   void *v39; // eax
-  int16_t v40; // ax
   int v41; // eax
   char *v42; // edi
   int v43; // eax
-  int v44; // eax
   int v45; // [esp+0h] [ebp-Eh]
   int16_t *v46; // [esp+0h] [ebp-Eh]
   char v47[128]; // [esp+4h] [ebp-Ah] BYREF - 98 B in the frame, but LoadKenText_58F1E writes up to 120 (into v48 there)
@@ -1102,7 +1095,6 @@ LABEL_76:
   v15 = 0;
   while ( 1 )
   {
-    v16 = v15;
     if ( (int16_t)v14 == word_19B714[v15] )
     {
       if ( v15 / 4 == 1
@@ -1117,7 +1109,6 @@ LABEL_76:
         SetPageOff_124D41();
         DrawCustomRaceScreen_596A5();
         TogglePagesWithAudio_1077D(0, (int)v47, 120, v14);
-        v16 = 1;
         word_19B696 = 0;
       }
       else
@@ -1139,7 +1130,6 @@ LABEL_76:
           if ( word_19B76C
              + *(char *)(v15 - ((v15 + 3) / 4) + ((int)(intptr_t)dword_19B710)) >= -10 )
           {
-            v16 = (int)v52;
             word_19B694[v19] = (int16_t)v52;
             goto LABEL_19;
           }
@@ -1173,7 +1163,6 @@ LABEL_19:
           if ( word_19B6A6 == v22 - 37
             || (v8 = (char *)word_19B76C, word_19B76C + *(char *)((uint8_t*)dword_19B710 + v22 - 10) >= -10) )
           {
-            v16 = v22 - 37;
             word_19B6A6 = v22 - 37;
           }
           else
@@ -1461,7 +1450,6 @@ void sub_5AAD4()
   while ( v1 < 36 )
   {
     v2 = v1;
-    v30 = 4;
     if ( !(v1 % 4) )
     {
       ++v1;
@@ -1492,8 +1480,6 @@ void sub_5AAD4()
   do
   {
     v7 = *((_WORD *)&v23 + v38);
-    v30 = (int16_t)(v36 + v7 + 9);
-    v29 = (int16_t)(v36 + v7);
     v8 = v36 + v7 + 9;
     v9 = v36 + v7;
     v10 = v28[v0] - 50;
@@ -1773,6 +1759,7 @@ int sub_5B14A(int a1, int16_t a2)
   int v5; // ebx
   int v6; // edx
   int v7; // eax
+  int16_t v7_w; // low word of v7
   int v8; // edx
   int16_t v9; // bx
   int v10; // edx
@@ -1788,8 +1775,6 @@ int sub_5B14A(int a1, int16_t a2)
   int16_t v20; // ax
   int v23; // [esp+8h] [ebp-4Ch]
   int16_t v24; // [esp+Ch] [ebp-48h]
-  int16_t v25; // [esp+Eh] [ebp-46h]
-  int16_t v26; // [esp+10h] [ebp-44h]
   int16_t v27; // [esp+14h] [ebp-40h]
   _WORD v28[3]; // [esp+16h] [ebp-3Eh]
   int v29; // [esp+1Ch] [ebp-38h]
@@ -1813,8 +1798,6 @@ int sub_5B14A(int a1, int16_t a2)
   v28[2] = 643;
   v23 = 9633864;
   v24 = 222;
-  v25 = 297;
-  v26 = 372;
   v32 = 22;
   v40 = 0;
   ClearFields_11C2F0();
@@ -1827,7 +1810,6 @@ int sub_5B14A(int a1, int16_t a2)
   while ( v3 < 36 )
   {
     v5 = v3;
-    v31 = 4;
     if ( !(v3 % 4) )
     {
       ++v3;
@@ -1841,8 +1823,8 @@ int sub_5B14A(int a1, int16_t a2)
       if ( *(_BYTE *)(v6 + a1 + 1) )
       {
         v7 = 3 * v6 + *(char *)(v6 + a1 + (g_orion150 ? 1 : 0));   /* 1.50 5B229, 5B22B: byte [eax+1] */
-        LOWORD(v7) = *(char *)((uint8_t*)dword_19B710 + v7 - 1);
-        v34 = v7;
+        v7_w = *(char *)((uint8_t*)dword_19B710 + v7 - 1);
+        v34 = v7_w;
       }
       else
       {
@@ -2064,7 +2046,6 @@ void sub_5B649(int a1)
   int v13; // edx
   char *v14; // edi
   int16_t *v15; // edi
-  int v16; // eax
   int v17; // eax
   int16_t v18; // si
   int v19; // eax
@@ -2074,10 +2055,8 @@ void sub_5B649(int a1)
   int v23; // eax
   int16_t i; // si
   _BOOL1 v25; // zf
-  int v26; // eax
   int v27; // eax
   int v28; // eax
-  int v29; // eax
   int16_t v30; // esi
   char *v31; // [esp+0h] [ebp-F6h] BYREF
   int16_t v32[100]; // [esp+4h] [ebp-F2h] BYREF
@@ -2872,13 +2851,11 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   int16_t v34; // ax
   int v35; // esi
   int16_t v36; // ax
-  int16_t v38; // ax
   _DWORD *v39; // eax
   int v40; // eax
   _WORD *v41; // ecx
   int16_t v42; // dx
   int16_t v43; // ax
-  int v44; // eax
   int16_t *v45; // [esp-4h] [ebp-4Eh]
   char *v46; // [esp-4h] [ebp-4Eh]
   int v47; // [esp+0h] [ebp-4Ah]
@@ -3416,8 +3393,6 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   unsigned int v12; // eax
   int16_t v13; // si
   int16_t v14; // cx
-  int v16; // eax
-  int v17; // eax
   char v18[96]; // [esp+0h] [ebp-74h] BYREF
   int v19; // [esp+60h] [ebp-14h]
   int16_t v20; // [esp+64h] [ebp-10h]

@@ -332,7 +332,6 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
 //----- (0005E1E3) --------------------------------------------------------
 void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
 {
-  int v4; // eax
   int v5; // eax
   int v7; // eax
   int v9; // eax
@@ -347,7 +346,6 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
   int16_t v23; // si
   int16_t i; // dx
   char *v25; // edi
-  int v26; // eax
   int v27; // eax
   char *v28; // [esp-4h] [ebp-30h] BYREF
   char v29[40]; // [esp+0h] [ebp-2Ch] BYREF

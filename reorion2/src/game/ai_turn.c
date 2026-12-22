@@ -1990,6 +1990,7 @@ void sub_D589B()
 int16_t sub_D58D4( char a1)
 {
   int v1; // eax
+  int16_t v1_w; // low word of v1
   uint8_t *v2; // esi
   type_colony *v3; // ecx
   int v4; // eax
@@ -2034,9 +2035,9 @@ int16_t sub_D58D4( char a1)
     if ( v1 <= -100 )
     {
       v5 = -129 * (v1 + 100);
-      LOWORD(v1) = (uint8_t*)ships_197F9C;
+      v1_w = (uint8_t*)ships_197F9C;
       if ( *(v5 + (uint8_t*)ships_197F9C + 100) == 4 )
-        return v1;
+        return v1_w;
     }
     memset(v9, 0, 50);
     v21 = 55;
@@ -2840,7 +2841,6 @@ void sub_D6AD4()
   int v20; // [esp+3F4h] [ebp-Ch]
   char v21; // [esp+3F8h] [ebp-8h]
   char v22; // [esp+3FCh] [ebp-4h]
-  _DWORD savedregs[6]; // [esp+400h] [ebp+0h] BYREF
 
   v22 = 0;
   v21 = 0;
@@ -2860,7 +2860,6 @@ void sub_D6AD4()
         v3 = v1[5];
         v4 = v1[4];
         dword_1AA224 = v2;
-        v17 = v3 - v4;
         dword_1AA228 = (int)v1;
         qsort(&v2->colonists[v4], v3 - v4, 4, sub_D68CB);   /* vlna 84: komparator z asm */
         *((_WORD *)v1 + 4) = sub_D682A(v1, &v2->colonists[v1[4]]);
@@ -2996,7 +2995,6 @@ void sub_D6E1D(int16_t *a1)
 void sub_D6ED4( int16_t a1, int a2, int16_t *a3)
 {
   int v3; // edx
-  int v4; // eax
   char v5[0xCB4]; // [esp+0h] [ebp-CB4h] BYREF - wave 182: enter 0CB4h, the AI work area (was one char)
 
   word_1AA234 = a1;
@@ -3178,7 +3176,6 @@ void sub_D7171(int a1, int a2)
           v12[v5] += v3->population;
         if ( (v2 & 0x400) != 0 || (v2 & 0x800) != 0 )
         {
-          v15 = 361;
           v15 = dword_1AA1EC[v4 / 361].unknown1;
           v6 = v15 - v3->population;
           if ( v6 > 0 )
@@ -5293,7 +5290,6 @@ void sub_DB8D8()
       }
       else if ( !*(_BYTE *)(v0 + 100) )
       {
-        v33 = 0;
         if ( *(_BYTE *)(v0 + 99) == 13 )
         {
           v33 = v15[*(int16_t *)(v0 + 101)] != 0;
@@ -5467,7 +5463,6 @@ int sub_DBDB8(int a1, int a2)
   int v9; // eax
   _BYTE v10[72]; // [esp+0h] [ebp-4Ch] BYREF
   int v11; // [esp+48h] [ebp-4h]
-  _DWORD savedregs[5]; // [esp+4Ch] [ebp+0h] BYREF
 
   v11 = a2;
   memset(v10, 0, sizeof(v10));

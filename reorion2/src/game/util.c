@@ -635,7 +635,6 @@ int sub_FF212()
   type_player *v18; // [esp+2ECh] [ebp-24h]
   int v19; // [esp+2F0h] [ebp-20h]
   int v20; // [esp+2F4h] [ebp-1Ch]
-  int v21; // [esp+2F8h] [ebp-18h]
   int v22; // [esp+2FCh] [ebp-14h]
   unsigned int v23; // [esp+300h] [ebp-10h]
   unsigned int v24; // [esp+304h] [ebp-Ch]
@@ -696,7 +695,6 @@ int sub_FF212()
             if ( !v6->isOutpost )
             {
               v19 = v6->owner;
-              v21 = 3753;
               if ( (int)(v18 - players_197F98) == v19 && !sub_FF015(*(_DWORD *)(v1 + 66), (int)(intptr_t)v6) )
                 ++v10[v3];
             }
@@ -1150,6 +1148,7 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
   int v7; // eax
   char v8; // ch
   int v9; // eax
+  int16_t v9_w; // low word of v9
   int v12; // [esp+8h] [ebp-1Ch] BYREF
   int v13; // [esp+Ch] [ebp-18h]
   uint16_t v14; // [esp+10h] [ebp-14h]
@@ -1191,12 +1190,12 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
     return -1;
   LOWORD(v9) = v4->x;
   v12 = v9;
-  LOWORD(v9) = v4->y;
-  v16 = v9;
-  LOWORD(v9) = v5->x;
-  v15 = v9;
-  LOWORD(v9) = v5->y;
-  v14 = v9;
+  v9_w = v4->y;
+  v16 = v9_w;
+  v9_w = v5->x;
+  v15 = v9_w;
+  v9_w = v5->y;
+  v14 = v9_w;
   v6 = 0;
   while ( (_WORD)v12 != v15 || (_WORD)v16 != v14 )
   {
@@ -1417,7 +1416,6 @@ int sub_100010(int8_t a1, void *a2, int a3, int a4)
   char v11; // [esp+0h] [ebp-10h]
   int16_t i; // [esp+8h] [ebp-8h]
 
-  v11 = a1;   /* wave 181: v11 saved by the prologue (push eax) */
   // PORT (vlna 87): `v11` ([ebp-10h]) je SPILLNUTE EAX, tedy `a1` - VLASTNIK
   // lodi. asm: `enter 0Ch, 0 / push eax`. IDA z nej udelala neinicializovanou
   // lokalku, takze se do zaznamu lodi na +99 (vlastnik) a +93 zapisovalo smeti
@@ -1683,6 +1681,7 @@ void sub_10041C( int16_t a1)
   type_star *v5; // eax
   int v6; // edx
   int v7; // eax
+  int16_t v7_w; // low word of v7
   char *v8; // eax
   char v9; // al
   int16_t v10; // [esp-14h] [ebp-34h]
@@ -1721,8 +1720,8 @@ void sub_10041C( int16_t a1)
       LOWORD(v7) = v1->x;
       v14 = v7;
       v16 = 0;
-      LOWORD(v7) = v1->y;
-      for ( i = v7;
+      v7_w = v1->y;
+      for ( i = v7_w;
             (int16_t)v14 != v6 || i != v13;
             sub_EBB0C(v9, v14, i, v4, v10, (int16_t *)&v14, (int16_t *)&i, v11, v17) )
       {
@@ -2465,14 +2464,10 @@ char sub_10119C(int a1, int a2, char a3)
   int16_t v10; // eax
   char v11; // al
   char v13; // [esp+0h] [ebp-38h] BYREF
-  int16_t v14; // [esp+1h] [ebp-37h]
-  char v15; // [esp+3h] [ebp-35h]
   int16_t v16; // [esp+4h] [ebp-34h]
-  int16_t v17; // [esp+6h] [ebp-32h]
   int v18; // [esp+14h] [ebp-24h]
   signed int v19; // [esp+18h] [ebp-20h]
   int v20; // [esp+1Ch] [ebp-1Ch]
-  int v21; // [esp+20h] [ebp-18h]
   unsigned int v22; // [esp+24h] [ebp-14h]
   int16_t v23; // [esp+28h] [ebp-10h]
   int16_t v24; // [esp+2Ch] [ebp-Ch] BYREF
@@ -2524,25 +2519,18 @@ char sub_10119C(int a1, int a2, char a3)
       sub_100BC5(v4, v20, &v24, v5);
     v8 = v24;
     v9 = (v24 != v4) + 1;
-    v21 = (int16_t)v20;
     v23 = -Random_1247A0(0xFu);
     v10 = v23 - Random_1247A0(5u);
     AddRelationEvent_4E3B5(v10, v8, v20, v9, 0, v5);
     v13 = 1;
     HIBYTE(v16) = v20;
     v11 = v24;
-    v14 = v4;
     if ( v24 == v4 )
       v11 = -1;
-    v15 = 0;
     LOBYTE(v16) = v11;
-    v17 = v5;
     sub_FD846((int)&v13);
     v13 = 2;
-    v14 = v20;
-    v15 = 0;
     v16 = v24;
-    v17 = v5;
     LOBYTE(v6) = sub_FD846((int)&v13);
   }
   return v6;
@@ -2558,19 +2546,12 @@ int sub_10130A( int a1, int a2, int a3)
   signed int v8; // eax
   int result; // eax
   char v10; // al
-  int v11; // edi
   int16_t v12; // [esp-8h] [ebp-44h]
   char v15; // [esp+8h] [ebp-34h] BYREF
-  int16_t v16; // [esp+9h] [ebp-33h]
-  char v17; // [esp+Bh] [ebp-31h]
   int16_t v18; // [esp+Ch] [ebp-30h]
-  char v19; // [esp+Eh] [ebp-2Eh]
-  char v20; // [esp+Fh] [ebp-2Dh]
-  signed int v21; // [esp+1Ch] [ebp-20h]
   unsigned int v22; // [esp+20h] [ebp-1Ch]
   int v23; // [esp+24h] [ebp-18h]
   int v24; // [esp+28h] [ebp-14h]
-  int v25; // [esp+2Ch] [ebp-10h]
   int v26; // [esp+30h] [ebp-Ch]
   int16_t v27; // [esp+34h] [ebp-8h]
   int16_t v28; // [esp+38h] [ebp-4h]
@@ -2597,7 +2578,6 @@ int sub_10130A( int a1, int a2, int a3)
           {
             v8 = buildingTypes_17EB3D[v6].cost;
             v22 += v8;
-            v21 = v8;
             if ( (int)Random_1247A0(v22) <= v8 )
             {
               v4 = v24;
@@ -2617,29 +2597,19 @@ int sub_10130A( int a1, int a2, int a3)
   {
     RemoveColonyBuilding_145EA(v4, v23, v4);
     v12 = colonies_192B18[v4].planet;
-    v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);
     AddRelationEvent_4E3B5(v28 - v27, a3, a2, (a3 != a1) + 3, v12, v23);
-    v16 = a1;
     v15 = 1;
     HIBYTE(v18) = a2;
     if ( a3 == a1 )
       v10 = -1;
     else
       v10 = a3;
-    v11 = 361 * v4;
     LOBYTE(v18) = v10;
-    v17 = 1;
-    v19 = *(v11 + (uint8_t*)colonies_192B18 + 2);
-    v20 = v23;
     sub_FD846((int)&v15);
     v15 = 2;
-    v16 = a2;
-    v17 = 1;
     v18 = a3;
-    v19 = *(v11 + (uint8_t*)colonies_192B18 + 2);
-    v20 = v23;
     return sub_FD846((int)&v15);
   }
   return result;

@@ -916,7 +916,6 @@ int StartCombat_E7343(int16_t a1, int16_t *a2, int16_t a3, int16_t a4, int16_t *
 
   v11 = a1;
   v12 = a4;
-  v13 = 0;
   v17 = gameMode_199F3A != 2 && gameMode_199F3A != 3;
   v15 = byte_199CB4;
   v18 = v11 < 8 && players_197F98[v11].objective == 100;
@@ -1310,6 +1309,7 @@ void sub_E7CDB_131(int16_t *a1, int a2, _WORD *a3, _WORD *a4)
 unsigned int sub_E7DCA(int a1, int16_t a2, _WORD *a3, _WORD *a4, _BYTE *a5)
 {
   unsigned int result; // eax
+  int16_t result_w; // low word of result
   type_player *v7; // eax
   int v8; // edx
   int v9; // edx
@@ -1431,9 +1431,9 @@ LABEL_31:
     result = v26;
     if ( v26 < v23 )
     {
-      LOWORD(result) = v32;
+      result_w = v32;
       *a3 = v32;
-      result = (int16_t)result;
+      result = result_w;
       if ( (int16_t)result != v28 )
         return result;
       goto LABEL_36;
@@ -2168,7 +2168,6 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, uint16_t a2, int16_t a3, int16_t a
   int16_t v24[500]; // [esp+6D0h] [ebp-4E8h] BYREF
   _BYTE v25[200]; // [esp+AB8h] [ebp-100h] BYREF
   int v26; // [esp+B80h] [ebp-38h]
-  int v27; // [esp+B84h] [ebp-34h]
   int16_t v28; // [esp+B88h] [ebp-30h]
   int v29; // [esp+B8Ch] [ebp-2Ch]
   int v30; // [esp+B90h] [ebp-28h]
@@ -2226,7 +2225,6 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, uint16_t a2, int16_t a3, int16_t a
     }
   }
   v26 = (int16_t)v39;
-  v27 = (int16_t)v37;
   v28 = a1;
   CollectCombatShips_E6A0C(v24, a1, v37, &v38, &v31, v39, &v32, &v34);
   v12 = v31;
@@ -2422,7 +2420,6 @@ void sub_E9927_131(type_star *a1)
   int16_t v24 = 0; // [esp+10h] [ebp-2Ch]
   _BYTE v25[8]; // [esp+14h] [ebp-28h] BYREF
   int v26; // [esp+1Ch] [ebp-20h]
-  int v27; // [esp+20h] [ebp-1Ch]
   int v29; // [esp+28h] [ebp-14h]
   int v30; // [esp+2Ch] [ebp-10h]
   type_player *v31; // [esp+30h] [ebp-Ch]
@@ -2530,7 +2527,6 @@ LABEL_18:
       if ( i >= numColonies_199996 )
         numColonies_199996 = i + 1;
       v33 = sub_E9871((int)((_BYTE *)a1), (uint8_t (*)(int))sub_E9869, 113, (int)((_BYTE *)a1));
-      v27 = v33;
       v26 = v32;
       sub_12D75(v8 - colonies_192B18, v33, v32);
       v10 = (int)(intptr_t)v8;
@@ -2783,7 +2779,6 @@ void sub_EA2F1(int a1, int16_t *a2)
   int16_t v15; // ax
   int16_t v16; // dx
   type_player *v17; // eax
-  int v18; // eax
   int v19; // eax
   _BOOL1 v20; // zf
   int16_t v21; // ax
@@ -2808,7 +2803,6 @@ void sub_EA2F1(int a1, int16_t *a2)
   v3 = 0;
   dword_1AB04C = (int)(intptr_t)v27;   /* wave 183: var_DE8..var_718 buffer, was 1 byte */
   memset(v31, 0, sizeof(v31));
-  v4 = v31;
   dword_1AA378 = (int)v31;
   while ( (uint8_t)netState_1AB03F >= 0xEu && (uint8_t)netState_1AB03F < 0x23u )
   {
@@ -2817,7 +2811,6 @@ void sub_EA2F1(int a1, int16_t *a2)
     ServiceAudioTick_FE8BE(v19, v3, v2, a2);
     a1 = 24;
     a2 = &word_EA27A;
-    LOBYTE(v4) = netState_1AB03F;
     do
     {
       if ( !a1 )
@@ -2845,7 +2838,6 @@ void sub_EA2F1(int a1, int16_t *a2)
       case 3:
         while ( 1 )
         {
-          LOWORD(v4) = word_1AAF6E;
           if ( word_1AAF6E >= word_1AAF70 )
             break;
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
@@ -2893,7 +2885,6 @@ LABEL_44:
       case 6:
         while ( 1 )
         {
-          LOWORD(v4) = word_1AAF6E;
           if ( word_1AAF6E >= word_1AAF70 )
             break;
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
@@ -3021,7 +3012,6 @@ LABEL_43:
       case 22:
         while ( 1 )
         {
-          LOWORD(v4) = word_1AAF6E;
           if ( word_1AAF6E >= word_1AAF70 )
             break;
           ServiceAudioTick_FE8BE(0, v3, v2, a2);
@@ -3155,7 +3145,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
   int v27; // esi
   int v28; // edx
   int16_t v29; // edi
-  int v30 = 0; // edx
+  int16_t v30 = 0; // edx
   type_colony *v31; // eax
   int v32; // eax
   int16_t v33; // dx
@@ -3245,9 +3235,8 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 }
                 else
                 {
-                  HIWORD(v30) = HIWORD(colonies_192B18);
                   v31 = &colonies_192B18[v48];
-                  LOWORD(v30) = v31->owner;
+                  v30 = v31->owner;
                   v32 = 3753 * v31->owner;
                   v50 = v30;
                   *(v32 + (uint8_t*)players_197F98 + 516) = v49;
@@ -3817,9 +3806,9 @@ int16_t sub_EB87D(int16_t a1)
   int16_t v1; // si
   int v2; // eax
   int16_t i; // si
-  int v4 = 0; // ebx
+  int16_t v4 = 0; // ebx
   int16_t v5; // di
-  int v6 = 0; // ebx
+  int16_t v6 = 0; // ebx
   int16_t v8; // [esp+0h] [ebp-2Eh]  (vlna 79: spillnute eax = a1)
   _WORD v9[72]; // [esp+4h] [ebp-2Ah] BYREF
   int v10; // [esp+94h] [ebp+66h]
@@ -3830,7 +3819,6 @@ int16_t sub_EB87D(int16_t a1)
   int16_t v15; // [esp+A8h] [ebp+7Ah]
   int16_t v16; // [esp+ACh] [ebp+7Eh]
 
-  v8 = a1;   /* wave 181: v8 saved by the prologue (push eax) */
   v8 = a1;   /* vlna 79: spillnute eax */
   v0 = sub_EB7C5((int)v9);
   v1 = 0;
@@ -3842,23 +3830,21 @@ int16_t sub_EB87D(int16_t a1)
   }
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    HIWORD(v4) = HIWORD(stars_19306C);
     v0 = (uint8_t *)&stars_19306C[i];
     if ( stars_19306C[i].spectralClass != 6 )
     {
-      LOWORD(v4) = stars_19306C[i].x;
+      v4 = stars_19306C[i].x;
       v5 = 0;
       v0 = stars_19306C[i].y;
       v16 = v4;
       v15 = v0;
       while ( v5 < i )
       {
-        HIWORD(v6) = HIWORD(stars_19306C);
         v0 = (uint8_t *)&stars_19306C[v5];
         if ( stars_19306C[v5].spectralClass != 6 )
         {
           v11 = 0;
-          LOWORD(v6) = stars_19306C[v5].x;
+          v6 = stars_19306C[v5].x;
           v0 = stars_19306C[v5].y;
           v13 = v6;
           v12 = v0;

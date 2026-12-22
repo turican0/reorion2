@@ -23,12 +23,8 @@ int16_t sub_8238B( int16_t a1, int16_t a2)
 {
   int16_t v4; // cx
   int16_t v5; // dx
-  int16_t v6; // ax
-  int16_t v7; // ax
   int16_t v8; // ax
-  int16_t v9; // ax
   int16_t v10; // ax
-  int16_t v11; // ax
   int16_t result; // ax
 
   v4 = mapOriginX_19998C;
@@ -807,7 +803,6 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
     }
     sub_9128C(2);
     word_199A04 = 102;
-    v13 = word_1999B8;
     byte_199F1B = 0;
     if ( word_1999B8 > -1 && word_19301C <= 31 && word_19301E <= 31 )
     {
@@ -895,7 +890,6 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
 /* wave 182: returns edi (0x83662 mov eax, edi) */
 int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
 {
-  int v4; // eax
   int v5; // ebx
   int v6; // ecx
   int16_t v7; // si
@@ -903,7 +897,6 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   int v9; // edi
   int v10; // eax
   int16_t v11; // ax
-  int v12; // eax
   int16_t v13; // [esp+0h] [ebp-10h] BYREF
   uint16_t v14; // [esp+4h] [ebp-Ch] BYREF
   int16_t v15; // [esp+8h] [ebp-8h] BYREF
@@ -1010,6 +1003,7 @@ void sub_83741( int a1)
   int v1; // ebx
   int16_t v2; // dx
   int v3; // eax
+  int16_t v3_w; // low word of v3
   int16_t v4; // si
   int16_t v5; // di
   type_star *v6; // edx
@@ -1064,9 +1058,9 @@ void sub_83741( int a1)
   v2 = stars_19306C[v1].size;
   v3 = (int16_t)(v2 + GetMapZoomIndex_79917());
   v41 = 0;
-  LOWORD(v3) = word_1931AC[v3];
+  v3_w = word_1931AC[v3];
   v4 = 0;
-  v36 = v3;
+  v36 = v3_w;
   v27 = 0;
   v5 = ((uint16_t)GetMapZoomIndex_79917() != 0) + 2;
   v33 = 0;
@@ -1175,6 +1169,7 @@ void sub_83B02( int16_t a1)
 {
   int16_t v2; // dx
   int v3; // eax
+  int16_t v3_w; // low word of v3
   int v4; // ecx
   int v5; // eax
   int v6; // ebx
@@ -1191,8 +1186,8 @@ void sub_83B02( int16_t a1)
   v13 = a1;
   v2 = stars_19306C[v13].size;
   v3 = (int16_t)(v2 + GetMapZoomIndex_79917());
-  LOWORD(v3) = word_1931AC[v3];
-  v15 = v3;
+  v3_w = word_1931AC[v3];
+  v15 = v3_w;
   v4 = sub_81CD3(
          stars_19306C[v13].spectralClass,
          stars_19306C[v13].pictureType,
@@ -1394,7 +1389,6 @@ void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a
   int v27; // eax
   int16_t v28; // [esp+0h] [ebp-4Ch]
   _BYTE v30[8]; // [esp+8h] [ebp-44h] BYREF
-  int v31; // [esp+10h] [ebp-3Ch]
   int v32; // [esp+14h] [ebp-38h]
   int16_t v33; // [esp+18h] [ebp-34h] BYREF
   int v34; // [esp+1Ch] [ebp-30h]
@@ -1469,13 +1463,11 @@ void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a
   {
     if ( (int16_t)v8 >= (int16_t)a2 )
     {
-      v31 = (int16_t)v7;
       if ( (int16_t)v7 + v46 <= 527 )
         LOWORD(v7) = v7 + v46;
       LOWORD(v7) = v7 - v45;
       goto LABEL_30;
     }
-    v31 = (int16_t)v7;
     if ( (int16_t)v7 + v46 <= 527 )
       LOWORD(v7) = v7 + v46;
     if ( (int16_t)v8 + v47 <= 459 )
@@ -1617,15 +1609,7 @@ void sub_843B3()
 //----- (0008440E) --------------------------------------------------------
 int DrawMainMapArea_8440E()
 {
-  int v0; // eax
-  int v1; // eax
-  int v2; // eax
-  int v3; // eax
   int16_t i; // dx
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
   int result; // eax
   int v10 = 0; // eax
 
@@ -1688,7 +1672,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
   int v12; // [esp-4h] [ebp-5Ch]
   _BYTE v13[80]; // [esp+0h] [ebp-58h] BYREF
   int v14; // [esp+50h] [ebp-8h]
-  int v15; // [esp+54h] [ebp-4h]
   _DWORD savedregs[6]; // [esp+58h] [ebp+0h] BYREF
 
   if ( word_199964 <= -1 || word_199964 >= 5 )
@@ -1723,7 +1706,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
       // `SetFontStyle_120BB5` dostavala NULL a padala (zmereno: cteni z 0x0).
       // Bajty z Orion2.exe.lst: dd 0E0C0A00h, 16141210h.
       v14 = 0x0E0C0A00;
-      v15 = 0x16141210;
       a1 = savedregs;
       v2 = GetHString_7A990(0xDAu);
       v3 = sprintf(v13, v2, v11, v12);
@@ -2224,7 +2206,6 @@ void DrawAudienceRequest_853D3()
 
   v7 = (506 - *(int16_t *)dword_1975CC) / 2 + 21;
   v0 = 400 - *(int16_t *)(dword_1975CC + 2);
-  v1 = v0 / 2 + 21;
   v2 = word_199830;
   v3 = players_197F98[v2].color;
   v1 = (uint8_t)byte_10010[v3];
@@ -2633,7 +2614,6 @@ void sub_85C8A(int16_t a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
   _BOOL1 v24; // [esp+20h] [ebp-8h]
   char v25; // [esp+24h] [ebp-4h]
 
-  v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
   /* vlna 89: asm `enter 24h, 0 / push eax` - ulozene EAX lezi presne na
      [ebp-28h], coz je var_28 = v17 (`variable 'v17' is possibly undefined`).
      Je to SPILLNUTY registrovy argument = cislo hvezdy; telo funkce pouziva
@@ -2881,11 +2861,8 @@ void MainScreen_86188(char *a1)
   int v8; // esi
   void *v9; // eax
   int v10; // eax
-  int v11; // eax
-  int v12; // eax
   int v13; // eax
   type_player *v14; // edx
-  int v15; // eax
   int v16; // eax
   int16_t v17; // dx
   int16_t v18; // bx
@@ -2912,7 +2889,6 @@ void MainScreen_86188(char *a1)
   int16_t v39 = 0; // eax
   int16_t v40; // ax
   void *v41; // eax
-  int v42; // eax
   int v43; // eax
   int16_t v44; // edx
   int v45; // eax
@@ -2933,12 +2909,8 @@ void MainScreen_86188(char *a1)
   int16_t v60; // ax
   int16_t v61; // ax
   int v62; // eax
-  int v63; // eax
   type_star *v64; // [esp-4h] [ebp-64Eh]
   int16_t v65[500]; // [esp+0h] [ebp-64Ah] BYREF - wave 183: 1000 B ship list (BuildPlayerShipList_7802A(..., 500) memsets it), was int[23]
-  int64_t v66; // [esp+5Ch] [ebp-5EEh]
-  int64_t v67; // [esp+64h] [ebp-5E6h]
-  int v68; // [esp+6Ch] [ebp-5DEh]
   char v69[200]; // [esp+3E8h] [ebp-262h] BYREF
   char v70[200]; // [esp+4B0h] [ebp-19Ah] BYREF
   char v71[200]; // [esp+578h] [ebp-D2h] BYREF
@@ -3776,12 +3748,14 @@ int sub_87768( int16_t a1, char a2, int a3, int a4)
   int v5; // edi
   int16_t v6; // dx
   int v7; // eax
+  int16_t v7_w; // low word of v7
   int16_t v8; // eax
   int16_t v9; // di
   int16_t v10; // bx
   int16_t v11; // si
   int16_t v12; // ax
   int result; // eax
+  int16_t result_w; // low word of result
   uint8_t v14; // cl
   int16_t v15; // eax
   int16_t v16; // dx
@@ -3817,9 +3791,9 @@ int sub_87768( int16_t a1, char a2, int a3, int a4)
   GetMapZoomIndex_79917();
   v6 = stars_19306C[v5].size;
   v7 = (int16_t)(v6 + GetMapZoomIndex_79917());
-  LOWORD(v7) = word_1931AC[v7];
-  v36 = v7;
-  v34 = v7;
+  v7_w = word_1931AC[v7];
+  v36 = v7_w;
+  v34 = v7_w;
   GetStarMapPosition_85B93(v5, &v38, &v37);
   v30 = stars_19306C[v5].size;
   v8 = v37 + v36 / 2 - v30;
@@ -3862,8 +3836,8 @@ int sub_87768( int16_t a1, char a2, int a3, int a4)
     result = (uint8_t*)&stars_19306C[v20] + currentPlayer_19999C;
     if ( (unsigned int)*(char *)(result + 103) < 8 )
     {
-      LOWORD(result) = *(char *)(result + 103);
-      v32 = result;
+      result_w = *(char *)(result + 103);
+      v32 = result_w;
       v29[0] = 746093440;
       v29[1] = dword_81C88[1];
       SetMapLabelFont_7A00A(0, 0, v17);
@@ -4314,7 +4288,6 @@ void sub_87BAE()
   Print_1212B3(v85 + v99 + 2 - v107 / 2, v97, v76);
   SetFontEffectColors_120DED(2, 1);
   v39 = GetStringWidth_12066F(v76);
-  v86 = 3753 * currentPlayer_19999C;
   sprintf(v76, "(%d)", players_197F98[currentPlayer_19999C].totalFreighters);
   SetFontStyleOutline_120D79(v32, v81);
   SetFontCharSpacing_120E8C(v33);
@@ -4498,7 +4471,6 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
   v4 = IsPlayerOmniscient_79E06(currentPlayer_19999C);
   v5 = 0;
   v24 = 0;
-  v17 = a1;
   v6 = (int)v14;
   sub_799F7(a1, (int)v14, &v25, !v4);
   if ( v25 > 1 )
@@ -4584,7 +4556,6 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
   int16_t v9; // dx
   int v10; // ebx
   bool v11; // edx
-  int v12; // eax
 
   if ( a1 )
   {
@@ -4811,7 +4782,6 @@ void sub_89183(int a1, int16_t a2, int16_t a3, int16_t *a4, char *a5)
   char textBuf_5E6[100];    /* arg_5E6 */
   int16_t shipIds_6E[500];  /* arg_6E - 1000 B, matches BuildPlayerShipList_7802A(..., 500) */
   int v27; // edx
-  int v28; // eax
   int v29; // ebx
   int16_t v30; // dx
   int16_t v31; // dx
@@ -5487,7 +5457,6 @@ void sub_8A0B7( int a1)
   int16_t v2; // dx
   int16_t v3; // si
   int16_t i; // cx
-  int v5; // ebx
 
   v2 = word_199BB8;
   v3 = 0;
@@ -5497,7 +5466,6 @@ void sub_8A0B7( int a1)
   {
     if ( a1 == fleetMarkers_197FBC[i].unknown5 )
     {
-      v5 = 5 * fleetMarkers_197FBC[word_1996AC[v3]].firstShip;   /* wave 183: 8A0FF word_1996AC[si], not a save slot */
       if ( sub_7843D(currentPlayer_19999C, &ships_197F9C[shipListEntries_1975D4[fleetMarkers_197FBC[word_1996AC[v3]].firstShip].ship]) )
         shipListEntries_1975D4[fleetMarkers_197FBC[word_1996AC[v3]].firstShip].selected = byte_19C199;
     }
@@ -5600,6 +5568,7 @@ int sub_8A3E7(int a1, _WORD *a2, _WORD *a3, int16_t *a4)
   int16_t v4; // di
   int16_t v5; // dx
   int v6; // eax
+  int16_t v6_w; // low word of v6
   int16_t v7; // ax
   int result; // eax
   char v9[40]; // [esp+0h] [ebp-4Ch] BYREF
@@ -5625,8 +5594,8 @@ int sub_8A3E7(int a1, _WORD *a2, _WORD *a3, int16_t *a4)
   v11 = v4;
   v5 = stars_19306C[v11].size;
   v6 = (int16_t)(v5 + GetMapZoomIndex_79917());
-  LOWORD(v6) = word_1931AC[v6];
-  v17 = v6;
+  v6_w = word_1931AC[v6];
+  v17 = v6_w;
   SetMapLabelFont_7A00A(0, 0, (uint8_t)a3);
   SetFontCharSpacing_120E8C(1);
   sub_85C8A(v4, 0, v18, v9, &v10);
@@ -5753,7 +5722,6 @@ void sub_8A6C2()
 {
   int16_t v0 = 0; // eax
   char v1; // cl
-  int v2; // eax
   int v3; // eax
   int v4; // eax
   unsigned int v5; // eax
@@ -5762,7 +5730,6 @@ void sub_8A6C2()
   int v8; // eax
   int v9; // eax
   int v10; // eax
-  int v11; // eax
 
   v0 = sub_918D5(0);
   v1 = v0;
@@ -5923,7 +5890,6 @@ int sub_8A97A(int16_t *a1)
   int16_t v3 = 0; // eax
   int16_t *v4; // edi
   int16_t v5; // ax
-  int v6; // eax
   int16_t v7; // ax
   int16_t v8; // si
   int16_t v9; // [esp+0h] [ebp-Ch]
@@ -5956,7 +5922,6 @@ int sub_8A97A(int16_t *a1)
       if ( ships_197F9C[v5].design.type == 4 )
       {
         LOBYTE(v1) = 1;
-        v9 = v5;
       }
     }
     if ( (_BYTE)v1 )
@@ -6001,10 +5966,8 @@ void ChooseStarOnMap_8AB6D()
   int v2; // ebx
   int i; // edx
   int16_t v4; // si
-  int v5; // eax
   void *v6; // eax
   int16_t v7; // eax
-  int v8; // eax
   int16_t v9; // [esp+0h] [ebp-8h]
   int16_t v10; // [esp+4h] [ebp-4h]
 
@@ -6286,10 +6249,8 @@ void sub_8B2DE()
   int v3; // ebx
   int16_t v4 = 0; // eax
   int i; // edx
-  int16_t v6; // ax
   int16_t v7; // si
   int16_t v8; // ax
-  int v9; // eax
   int16_t v10; // ax
   int16_t v11 = 0; // [esp+8h] [ebp-Ch]
   char v12; // [esp+Ch] [ebp-8h]
@@ -6491,7 +6452,6 @@ int sub_8B7A5(int16_t *a1)
   int16_t v6; // ax
   int16_t v7; // ax
   int v8; // ecx
-  int v9; // eax
   int16_t v10; // ax
   int16_t v12[500]; // [esp+0h] [ebp-3F0h] BYREF
   int16_t v13; // [esp+3E8h] [ebp-8h]

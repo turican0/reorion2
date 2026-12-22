@@ -20,7 +20,6 @@ void TrimPlanets_8BC39_131(int16_t a1)
   int16_t v12; // [esp+4Ch] [ebp-8h]
   int16_t v13; // [esp+50h] [ebp-4h]
 
-  v10 = a1;   /* wave 181: v10 saved by the prologue (push eax) */
   // PORT (vlna 84): `v10` ([ebp-54h]) je SPILLNUTE EAX, tedy `a1` - maximalni
   // pocet planet. asm: `enter 50h, 0 / push eax`, cteni pres
   // `movsx eax, [ebp+var_54]`. IDA z nej udelala neinicializovanou lokalku,
@@ -274,7 +273,6 @@ void sub_8C099(int a1, unsigned int a2)
   int16_t v11; // ebx
   int v12; // eax
   int v13; // ebx
-  int16_t v14; // eax
   int v15; // eax
   int16_t v16; // esi
   int16_t v17; // ax
@@ -345,7 +343,6 @@ void sub_8C099(int a1, unsigned int a2)
   while ( v3 < 12 );
   for ( i = 0; ; ++i )
   {
-    LOWORD(v4) = (uint8_t)byte_199F0D;
     if ( (int16_t)i >= (uint8_t)byte_199F0D )
       break;
     ServiceAudioTick_FE8BE(0, i, v6, (int16_t *)a2);
@@ -369,7 +366,6 @@ void sub_8C099(int a1, unsigned int a2)
   v12 = ScaleToMapScale_7926C(130);
   v49 = v12 + v11;
   v13 = 400 - v12;
-  v14 = 506 - v10;
   v47 = v13;
   v51 = 506 - v10;
   while ( 1 )
@@ -396,7 +392,6 @@ void sub_8C099(int a1, unsigned int a2)
     v10 = (int16_t)a2;
     v18 = ScaleFromMapScale_7927F(v10);
     v13 = v18;
-    v19 = (_WORD *)dword_193068;
     *(_WORD *)(dword_193068 + 2) = v13;
     if ( (uint8_t)byte_199F0D <= 1u )
       goto LABEL_40;
@@ -406,7 +401,6 @@ void sub_8C099(int a1, unsigned int a2)
     v41 = 0;
     v20 = sub_8E341(v16, a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
     ServiceAudioTick_FE8BE(0, (int16_t)a2, 10, (int16_t *)a2);
-    v14 = (uint8_t)byte_199F0D;
     if ( (uint8_t)byte_199F0D <= v41 )
     {
       v10 = (int)v36;
@@ -450,12 +444,10 @@ void sub_8C099(int a1, unsigned int a2)
         ++v44;
       }
       ServiceAudioTick_FE8BE(v44, v10, v13, (int16_t *)a2);
-      LOWORD(v19) = (uint8_t)byte_199F0D;
       if ( (uint8_t)byte_199F0D <= (int16_t)v46 )
       {
         for ( k = 0; ; ++k )
         {
-          LOWORD(v19) = (uint8_t)byte_199F0D;
           if ( k >= (uint8_t)byte_199F0D )
             break;
           v13 = 5 * k;
@@ -480,7 +472,6 @@ LABEL_40:
       }
       ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
       v13 = 20;
-      v14 = v43 / 20;
       v10 = v43 % 20;
       if ( v10 )
         continue;
@@ -558,9 +549,6 @@ char PickPlanetOrbit_8C567( int a1)
   int v2; // edx
   int v3; // ebx
   char v4; // bl
-  _DWORD v6[3]; // [esp+4h] [ebp-18h]
-  int16_t v7; // [esp+10h] [ebp-Ch]
-  char v8; // [esp+12h] [ebp-Ah]
   _BYTE v9[8]; // [esp+14h] [ebp-8h] BYREF
 
   // PORT (vlna 84): asm kopiruje 15 BAJTU z tabulky `byte_8BB39` v kodovem
@@ -785,7 +773,6 @@ char sub_8C840( int16_t a1, _WORD *a2, _BYTE *a3, char a4, int a5)
   v8 = planets_1930D4;
   do
   {
-    v9 = (uint8_t *)&stars_19306C[a1];
     v9 = stars_19306C[a1].planetIndex[v31];
     v29 = v9;
     if ( v9 > -1 )
@@ -1159,7 +1146,7 @@ int sub_8CEAC( int a1)
 // Volajici `sub_8DAE8` dela `test al, al / jz ...` - bez navratove hodnoty
 // testoval smeti a generovani vesmiru se tocilo donekonecna na obrazovce
 // "Generating Universe ..." (zmereno: GenerateGalaxy_7B8CD se nikdy nezavolala).
-char sub_8CFFF( int a1, int16_t a2, int16_t a3, char a4, int8_t a5)
+char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
 {
   int v5; // ebx
   int v6; // edx
@@ -1169,9 +1156,7 @@ char sub_8CFFF( int a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   int v10; // ebx
   int v11; // eax
   int v12; // ebx
-  int v13; // edx
   char v14; // al
-  int v15; // eax
   char *v16; // edi
   unsigned int v17; // edi
   unsigned int v18; // edi
@@ -1191,7 +1176,6 @@ char sub_8CFFF( int a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   int16_t v32; // ax
   int16_t *v33; // [esp-8h] [ebp-78h]
   int16_t v34; // [esp+0h] [ebp-70h]
-  char v35; // [esp+3h] [ebp-6Dh] BYREF
   _BYTE v36[32]; // [esp+4h] [ebp-6Ch] BYREF
   _BYTE v37[8]; // [esp+24h] [ebp-4Ch] BYREF
   int16_t v38[4]; // [esp+2Ch] [ebp-44h] BYREF
@@ -1211,8 +1195,6 @@ char sub_8CFFF( int a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   char v52; // [esp+68h] [ebp-8h]
   uint8_t v53; // [esp+6Ch] [ebp-4h]
 
-  v34 = a1;   /* wave 181: v34 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   // PORT (vlna 82): `v34` ([ebp-70h]) je SPILLNUTE EAX, tedy tyz `a1`.
   // asm: `enter 6Ch, 0 / push eax` -> ulozeny eax lezi presne na [ebp-70h],
   // a telo ho pak cte pri delenich `i % v34`, `i * v49 / v34`. IDA z nej
@@ -1256,7 +1238,6 @@ LABEL_11:
         }
         v12 = (int16_t)i;
         v44 = (int16_t)i % v34 * v48;
-        v13 = (int16_t)i * v49 % v34;
         v43 = (int16_t)i * v49 / v34;
         if ( v52 )
         {
@@ -1852,12 +1833,9 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
 {
   char *v25; // eax
   int16_t *v26; // edi
-  int v27; // eax
   int16_t *v28; // edx
   int v29; // eax
   int v30; // eax
-  int v31; // eax
-  int v32; // eax
   int v33; // eax
   int v34; // ebx
   int64_t v35 = 0; // rax
@@ -1876,7 +1854,6 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   int16_t i; // si
   int16_t v49; // eax
   int v50; // ecx
-  int v51; // edx
   int16_t v52; // ax
   int v53; // ebx
   int v54; // eax
@@ -1927,9 +1904,6 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   uint8_t *starRec = 0;   /* vlna 82: docasny ukazatel misto 4bajtoveho slotu */
   uint8_t *starFld = 0;   /* vlna 82: dtto pro adresy poli zaznamu hvezdy */
 
-  v71 = a3;   /* wave 181: v71 saved by the prologue (push ebx) */
-  v72 = a2;   /* wave 181: v72 saved by the prologue (push edx) */
-  v73 = a1;   /* wave 181: v73 saved by the prologue (push eax) */
   v70 = a1;
   v69 = a2;
   v68 = a3;

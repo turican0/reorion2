@@ -9,17 +9,7 @@ int sub_1101F0(int a1, int a2, int a3, int a4)
   int result; // eax
   _WORD v5[384]; // [esp+0h] [ebp-41Ch] BYREF
   _BYTE v6[4]; // [esp+300h] [ebp-11Ch] BYREF
-  int16_t v7; // [esp+304h] [ebp-118h]
-  int16_t v8; // [esp+306h] [ebp-116h]
-  int16_t v9; // [esp+308h] [ebp-114h]
-  int16_t v10; // [esp+30Ah] [ebp-112h]
-  int16_t v11; // [esp+30Ch] [ebp-110h]
-  int16_t v12; // [esp+30Eh] [ebp-10Eh]
   _BYTE v13[50]; // [esp+310h] [ebp-10Ch] BYREF
-  int16_t v14; // [esp+342h] [ebp-DAh]
-  int16_t v15; // [esp+344h] [ebp-D8h]
-  int16_t v16; // [esp+346h] [ebp-D6h]
-  int16_t v17; // [esp+348h] [ebp-D4h]
   _BYTE v18[54]; // [esp+34Ah] [ebp-D2h] BYREF
   char v19[32]; // [esp+380h] [ebp-9Ch] BYREF
   _BYTE v20[28]; // [esp+3A0h] [ebp-7Ch] BYREF
@@ -75,19 +65,9 @@ int sub_1101F0(int a1, int a2, int a3, int a4)
     v6[1] = 5;
     v6[2] = 1;
     v6[3] = 8;
-    v7 = 0;
-    v8 = 0;
-    v9 = 639;
-    v10 = 479;
-    v11 = 640;
-    v12 = 480;
     memset(v13, 0, 48);
     v13[48] = 0;
     v13[49] = 1;
-    v14 = 640;
-    v15 = 0;
-    v16 = 0;
-    v17 = 0;
     memset(v18, 0, sizeof(v18));
     fwrite(v6, 128, 1, v25);
     for ( i = 0; i < (unsigned int)sub_10000; i += v31[0] & 0x3F )

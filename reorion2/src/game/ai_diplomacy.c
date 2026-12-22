@@ -543,7 +543,6 @@ void sub_25DF1()
             v11 = sub_500CF(i, m);   /* wave 184: the result was dropped */
             if ( v11 >= 100 && !v54[m] )
             {
-              v66 = numPlayers_199998;
               if ( stardate_192FD8 % numPlayers_199998 == m )
               {
                 v12 = -players_197F98[v61].playerRelations[m];
@@ -643,7 +642,6 @@ void sub_25DF1()
           v65 = i;
           if ( *(_BYTE *)(v33 + 1429) == 1 && !v54[nn] )
           {
-            v66 = numPlayers_199998;
             v34 = stardate_192FD8 % numPlayers_199998;
             if ( v34 == nn && *(char *)(v33 + 1839) < 1 )
             {
@@ -738,7 +736,6 @@ void sub_25DF1()
         {
           if ( *(char *)(v50 + 1575) >= 4 )
             ++v47;
-          v66 = 3753 * i;
           if ( players_197F98[i].unknown1991 != -1 )
             ++v47;
           if ( v54[i5] == 1 )
@@ -1140,7 +1137,6 @@ _DWORD *GetTradeableTechs_27094( int16_t a1, int a2,
 char *sub_2720F( int16_t a1, int16_t a2)
 {
   char *result; // eax
-  int v4; // eax
   int v5; // esi
   int v6; // ecx
   int v7; // ebx
@@ -1785,7 +1781,6 @@ char sub_28168( int16_t a1)
   int v38; // [esp+84h] [ebp+46h]
   int v39; // [esp+88h] [ebp+4Ah]
   int16_t v40; // [esp+8Ch] [ebp+4Eh]
-  int v41; // [esp+90h] [ebp+52h]
   int16_t v42; // [esp+94h] [ebp+56h]
   int16_t v43; // [esp+98h] [ebp+5Ah]
   int16_t v44; // [esp+9Ch] [ebp+5Eh]
@@ -1827,10 +1822,8 @@ char sub_28168( int16_t a1)
     v6 = sub_35FDA(combatUnits_192864[v4].owner);
     v7 = v6;
     v8 = sub_360AA(combatUnits_192864[v4].owner);
-    v41 = v7 + v8;
     v9 = 20 * CombatUnitHasWorkingSystem_4B0D3(a1, 29) + v7 + v8;
     v10 = sub_35CAD(a1);   /* wave 184: 28266 add edx, eax (full eax) */
-    v43 = v10 + v9;
     sub_EC767(v35, 5, v40, combatUnits_192864[v4].owner, 5, v10 + v9, &attacker, &defender);
     v44 = attacker.strength[1];   /* 28294 mov eax, [ebp-2] */
     v43 = defender.strength[1];   /* 2829A mov eax, [ebp-3Ah] */
@@ -1854,7 +1847,6 @@ char sub_28168( int16_t a1)
             v21 = combatUnits_192864[v38].owner;
             if ( sub_3BB3D(v37) == v21 )
             {
-              v22 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
               v22 = combatMissiles_192B14[v36].unknown15;
               if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v47 += v22;
@@ -1863,7 +1855,6 @@ char sub_28168( int16_t a1)
             }
             else
             {
-              v23 = 26 * v36 + ((int)(intptr_t)combatMissiles_192B14);
               v23 = combatMissiles_192B14[v36].unknown15;
               if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
                 v48 += v23;
@@ -1876,7 +1867,6 @@ char sub_28168( int16_t a1)
       v24 = 20 * v50 + 5 * v48 + v51 - 5 * v47 - v42 - 10 * v49;
       if ( v3 > 0 && v45 < numPlayers_199998 )
       {
-        v35 = 313 * a1;
         v25 = v44 - v43;
         v26 = combatUnits_192864[a1].unknown175;
         if ( (int16_t)(v44 - v43) <= 50 )
@@ -1967,7 +1957,6 @@ char sub_28168( int16_t a1)
     v46 = v13;
     v14 = sub_35CAD(i);   /* wave 184: 282FE add [var_24], eax */
     v44 += v14;
-    v35 = (int)(intptr_t)combatUnits_192864;
     v33 = v12;
     if ( combatUnits_192864[v39].owner == combatUnits_192864[v12].owner )
     {

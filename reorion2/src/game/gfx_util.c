@@ -1163,8 +1163,6 @@ void sub_8F99A(char *a1, char *a2)
   char v11[20]; // [esp+14h] [ebp-2Ch] BYREF
   char v12[8]; // [esp+28h] [ebp-18h] BYREF
   char v13; // [esp+30h] [ebp-10h] BYREF
-  char v14; // [esp+31h] [ebp-Fh]
-  char v15; // [esp+32h] [ebp-Eh]
   char *v16; // [esp+38h] [ebp-8h]
   int v17; // [esp+3Ch] [ebp-4h]
 
@@ -1180,9 +1178,7 @@ void sub_8F99A(char *a1, char *a2)
     if ( (int16_t)v17 < 10 )
     {
       v3 = v13;
-      v15 = 0;
       v13 = 48;
-      v14 = v3;
     }
     /* vlna 73: puvodne `v9 = v10; v4 = (char *)&v9 + 3;` -
        v asm lezi v9 tesne pred bufferem v10, takze &v9+4 je
@@ -1216,9 +1212,7 @@ LABEL_11:
   if ( (int16_t)v17 < 10 )
   {
     v6 = v13;
-    v15 = 0;
     v13 = 48;
-    v14 = v6;
   }
   v9 = a1;
   v7 = a1 - 1;
@@ -1661,8 +1655,6 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
   char v15; // bl
   _BYTE v17[8]; // [esp+0h] [ebp-28h] BYREF
   _BYTE v18[8]; // [esp+8h] [ebp-20h] BYREF
-  _BYTE *v19; // [esp+10h] [ebp-18h]
-  _BYTE *v20; // [esp+14h] [ebp-14h]
   _BYTE *v21; // [esp+18h] [ebp-10h]
   int16_t v22; // [esp+1Ch] [ebp-Ch]
   int16_t v23; // [esp+20h] [ebp-8h]
@@ -1689,7 +1681,6 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
     v17[v9] = a3;
   }
   while ( v8 < 8 );
-  v19 = v17;
   v10 = 0;
   do
   {
@@ -1700,7 +1691,6 @@ int sub_900CE(int16_t a1, int16_t a2, uint8_t a3, int a4)
   }
   while ( v10 < 8 );
   Print_1212B3(v23, v24, a4);
-  v20 = v18;
   v13 = 0;
   do
   {

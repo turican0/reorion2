@@ -688,12 +688,10 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
   _BYTE *v12; // edx
   void *v13; // edi
   int v14; // ecx
-  int v15; // eax
   int v16; // eax
   char *v17; // eax
   int16_t v18; // ax
   void *v19; // eax
-  int v20; // eax
   _BYTE v23[16]; // [esp+4h] [ebp-24h] BYREF
   int v24; // [esp+14h] [ebp-14h] BYREF
   uint16_t v25; // [esp+18h] [ebp-10h]
@@ -4352,7 +4350,6 @@ int NetSendMessage_F6816(int a1, uint16_t a2, int a3, unsigned int a4)
   unsigned int v12; // esi
   int v13; // eax
   int v14; // eax
-  int v15; // eax
   int v18; // [esp+4h] [ebp-14h]
   int v19; // [esp+Ch] [ebp-Ch]
   uint16_t v20; // [esp+10h] [ebp-8h]
@@ -4492,7 +4489,6 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
   int v23; // eax
   int v24; // [esp+0h] [ebp-1DDCh] BYREF
   _BYTE v25[3825]; // [esp+4h] [ebp-1DD8h] BYREF
-  int v26; // [esp+EF5h] [ebp-EE7h]
   _BYTE v27[3753]; // [esp+EF9h] [ebp-EE3h] BYREF
   int16_t v28; // [esp+1DA2h] [ebp-3Ah] BYREF
   int v29; // [esp+1DA4h] [ebp-38h] BYREF
@@ -4569,7 +4565,6 @@ int sub_F69FE(int a1, int a2, int a3, int16_t *a4)
             v24 = v33;
             v10 = (uint8_t)byte_1AB05D[v33];
             qmemcpy(v25, (void *)((uint8_t*)players_197F98 + v34), 0xEA9u);
-            v26 = v10;
             v11 = (void *)&players_197F98[v10];
             v12 = numStars_19999A;
             qmemcpy(v27, v11, sizeof(v27));

@@ -326,9 +326,6 @@ void sub_62C70(int a1, int16_t *a2)
   type_rec_19B888 *v9; // esi
   int v10; // eax
   int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
   int v15; // eax
   int j; // ebx
   int16_t *v17; // [esp+0h] [ebp-4h]
@@ -533,7 +530,6 @@ void sub_63156()
   v8 = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v1 = 4256 * i;
     v1 = dword_19B888[i].unknown2;
     v2 = 0;
     v7 = v1;
@@ -709,6 +705,7 @@ void sub_63577(int a1, int a2, int a3, int16_t a4)
   int16_t i; // ax
   int16_t v5; // si
   int v6; // eax
+  int16_t v6_w; // low word of v6
   int16_t v7; // ax
   int v8; // ebx
   int16_t v9; // ax
@@ -718,6 +715,7 @@ void sub_63577(int a1, int a2, int a3, int16_t a4)
   int16_t j; // dx
   int16_t k; // dx
   int v15; // esi
+  int16_t v15_w; // low word of v15
   int16_t v16; // eax
   char *v17; // eax
   int v18; // ebx
@@ -790,18 +788,17 @@ void sub_63577(int a1, int a2, int a3, int16_t a4)
     {
       for ( k = 0; k < numPlayers_199998; ++k )
       {
-        LOWORD(v6) = v26[k];
-        v33 = v6;
-        if ( (int16_t)v6 != -1 )
+        v6_w = v26[k];
+        v33 = v6_w;
+        if ( v6_w != -1 )
         {
-          v15 = 10 * (int16_t)v6;
+          v15 = 10 * v6_w;
           v28 = 4256 * k;
-          v16 = v28 + ((int)(intptr_t)dword_19B888);
-          LOWORD(v15) = *(_WORD *)((uint8_t*)dword_19B888 + v15 + v28 + 663);
+          v15_w = *(_WORD *)((uint8_t*)dword_19B888 + v15 + v28 + 663);
           v16 = dword_19B888[k].unknown2;
           v32 = v16;
           v17 = (char *)(121 * k + dword_19B88C);
-          v30 = v15;
+          v30 = v15_w;
           if ( *v17 < 0 )
             *v17 = 0;
           v18 = 121 * k + dword_19B88C + 6 * *v17;
@@ -822,7 +819,6 @@ void sub_63577(int a1, int a2, int a3, int16_t a4)
             *(_DWORD *)(v20 + 660) = *(_DWORD *)((uint8_t*)v19 + v21 + 660);
             *(_WORD *)(v20 + 664) = *(_WORD *)((uint8_t*)v19 + v21 + 664);
           }
-          v6 = 4256 * k;
           v22 = dword_19B888;
           --dword_19B888[k].unknown2;
           if ( v22[k].unknown4 >= v31 )
@@ -903,7 +899,6 @@ void sub_638A9()
   int16_t v16; // ax
   _WORD v17[8]; // [esp+0h] [ebp-38h] BYREF
   int v18; // [esp+10h] [ebp-28h]
-  int v19; // [esp+14h] [ebp-24h]
   _BYTE v20[4]; // [esp+18h] [ebp-20h] BYREF
   int16_t v21; // [esp+1Ch] [ebp-1Ch]
   int16_t v22; // [esp+20h] [ebp-18h]
@@ -998,7 +993,6 @@ void sub_638A9()
             v26 = sub_63B8F(m, (int)v20);
             sub_8C6C0(planets_1930D4[m].star, m);
             v16 = sub_63CA0(k);   /* 63AFC */
-            v19 = 100;
             if ( v16 >= 90 * v21 / 100 )
               v27 = 1;
           }

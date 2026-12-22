@@ -59,10 +59,6 @@ char sub_922C2( int16_t a1, int16_t a2, int16_t a3, int a4, char *a5)
   char *v10; // eax
   char *v11; // ecx
   type_star *v12; // edi
-  char *v14; // eax
-  char *v15; // eax
-  char v16; // bl
-  int v17; // eax
   char *v18; // [esp-10h] [ebp-38h]
   int16_t v19; // [esp-Ch] [ebp-34h]
   int16_t v20; // [esp-8h] [ebp-30h]
@@ -346,6 +342,7 @@ int64_t sub_9264E(
         _WORD *a11,
         int16_t *a12)
 {
+  int16_t v21_w; // low word of v21
   int16_t v13; // ax
   _WORD *v14; // esi
   int16_t v15; // ax
@@ -437,9 +434,9 @@ int64_t sub_9264E(
     v21 = (_WORD *)dword_193120;
     *a8 = v20;
     v22 = (uint16_t)AddButtonField_1151B0(613, 170, (int)&unk_179AEA, v21, byte_179AF5, 40);
-    LOWORD(v21) = v38;
+    v21_w = v38;
     *a9 = v22;
-    sub_75B80(a12, v34, v35, (int16_t)v21, v37);
+    sub_75B80(a12, v34, v35, v21_w, v37);
     dword_1975C4->unknown8 = (uint8_t)byte_199EFC;
   }
   else
@@ -2182,12 +2179,8 @@ void LeadersScreen_94C1D(int16_t a1, int a2, int16_t *a3, int a4)
   int v5; // ebx
   int16_t v6; // ax
   int16_t v7; // dx
-  int v8; // eax
-  int v9; // ebx
-  int16_t v10; // dx
   int64_t v11; // rax
   int v12; // ebx
-  uint16_t *v13; // ecx
   int v14; // eax
   int16_t v15; // dx
   int v16; // esi
@@ -2208,8 +2201,6 @@ void LeadersScreen_94C1D(int16_t a1, int a2, int16_t *a3, int a4)
   void *v31; // eax
   int16_t v32; // dx
   int v33[25]; // [esp+0h] [ebp-20Ch] BYREF
-  int64_t v34; // [esp+64h] [ebp-1A8h]
-  int v35; // [esp+6Ch] [ebp-1A0h]
   int16_t v36[100]; // [esp+C8h] [ebp-144h] BYREF
   _BYTE v37[8]; // [esp+190h] [ebp-7Ch] BYREF
   _BYTE v38[8]; // [esp+198h] [ebp-74h] BYREF
@@ -2628,7 +2619,6 @@ LABEL_100:
       currentScreen_199A08 = returnScreen_199A10;
     }
     ClearFields_11C2F0();
-    v13 = &v58;
     v12 = (int)&v59;
     v11 = sub_9264E(&v53, &v57, &v59, &v58, &v63, (int)v37, (int)v38, &v56, &v44, &v51, &v50, &v52);
     if ( v64[0] )
@@ -2783,7 +2773,6 @@ LABEL_8:
   {
     StrUpper_132F5C((int)v29);
     strcpy(v28, v29);
-    v26 = (int)v32;
     qmemcpy(v32, BuildColorRamp_8E5C5(4u, 76, 79), sizeof(v32));
     SetFontStyleOutline_120D79(4, v32);
     PrintCentered_1210FD(v43 + 102, v41 + 5, v28);
@@ -2826,7 +2815,6 @@ LABEL_8:
       }
       v13 = GetHString_7A990(v12);
       sprintf(v29, v13, v26);
-      v26 = (int)v27;
       v14 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
       do
         ++v14;
@@ -2847,7 +2835,6 @@ LABEL_8:
       }
       v16 = GetHString_7A990(v15);
       sprintf(v29, v16, v26);
-      v26 = (int)v27;
       v17 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
       do
         ++v17;
@@ -2868,7 +2855,6 @@ LABEL_8:
       }
       v19 = GetHString_7A990(v18);
       sprintf(v29, v19, v26);
-      v26 = (int)v27;
       v20 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
       do
         ++v20;
@@ -2884,7 +2870,6 @@ LABEL_8:
         else
           v22 = shipSizeNameB_18003E[i];   /* vlna 81 */
         sprintf(v29, "%d %s, ", (int16_t)v30[i], v22);
-        v26 = (int)v27;
         v23 = (char *)v27 - 1;   /* vlna 124: cil je sousedni buffer v27, ne &v26 */
         do
           ++v23;
@@ -3259,7 +3244,6 @@ int16_t sub_9636D( int16_t a1, int16_t a2, int16_t a3)
   int v11; // eax
   char v12[256]; // [esp+0h] [ebp-222h] BYREF
   _BYTE v13[255]; // [esp+100h] [ebp-122h] BYREF
-  char v14; // [esp+1FFh] [ebp-23h] BYREF
   _BYTE v15[80]; // [esp+200h] [ebp-22h] BYREF
   int16_t v16[40]; // [esp+250h] [ebp+2Eh] BYREF
   int16_t v17; // [esp+2A0h] [ebp+7Eh]
@@ -4618,6 +4602,7 @@ int sub_97C64( int16_t a1, int16_t a2, int a3)
   int16_t v8; // ax
   type_leader *v9; // eax
   int result; // eax
+  int16_t result_w; // low word of result
   type_leader *v11; // eax
   int v12; // eax
   int16_t v13; // [esp+8h] [ebp-4h]
@@ -4647,9 +4632,9 @@ int sub_97C64( int16_t a1, int16_t a2, int a3)
   v9->experience = v13;
   if ( v9->playerIndex == -1 )
   {
-    LOWORD(result) = GetLeaderLevel_93D4B(v9->experience, 0);
-    if ( (int16_t)result <= 5 )
-      result = (int16_t)result;
+    result_w = GetLeaderLevel_93D4B(v9->experience, 0);
+    if ( result_w <= 5 )
+      result = result_w;
     else
       result = 5;
   }
@@ -5457,7 +5442,6 @@ void AssignLeaderDialog_987FB(int16_t a1, int16_t a2, int a3)
     if ( v63 )
     {
       v38 = 113 * v60;
-      v39 = currentPlayer_19999C;
       v40 = currentPlayer_19999C + v38 + (uint8_t*)stars_19306C;
       v39 = *(char *)(v40 + 66);
       v61 = v39;
@@ -5634,7 +5618,6 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, uint8_t a4)
   int v7; // ecx
   int v8; // eax
   type_leader *v9; // ecx
-  int v10; // eax
   char result; // al
   int16_t v12; // [esp+0h] [ebp-10h]
   uint16_t v13; // [esp+4h] [ebp-Ch]
@@ -5651,7 +5634,6 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, uint8_t a4)
     v8 = v7;
     v9 = (int)(intptr_t)leaders_1930DC;
     leaders_1930DC[v8].eta = 0;
-    v10 = 59 * v15;
     v9[v15].status = 0;
     v9[v15].location = -1;
   }

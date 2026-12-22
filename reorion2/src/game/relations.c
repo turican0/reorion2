@@ -870,7 +870,6 @@ int sub_4F93B( int16_t a1, int a2, int a3, int16_t a4, int a5, int a6, int a7)
   int16_t v20; // edx
   int16_t v21; // ax
   int v22[25]; // [esp+0h] [ebp-3CEh] BYREF
-  hr_int128_t v23; // [esp+64h] [ebp-36Ah]
   char v24[212]; // [esp+350h] [ebp-7Eh] BYREF
   unsigned int v25; // [esp+424h] [ebp+56h]
   unsigned int v26; // [esp+428h] [ebp+5Ah]
@@ -1286,13 +1285,11 @@ void sub_501CA( int16_t a1, int16_t a2)
         goto LABEL_50;
       v15 = &players_197F98[a1];
       v29 = 100 * *(int16_t *)((uint8_t*)v15 + 1512);
-      v30 = a2;
       v28 = v29 / (*(int16_t *)(3753 * a2 + (uint8_t*)players_197F98 + 1512) + 1) + 1;
       v46 = 2 * word_180CCC[v15->personality];
       v16 = 50 * (uint8_t)difficulty_199CB0 + v28 - v46;
       if ( v15->foreignPolicies[a2] == 1 )
         v16 -= 25;
-      v28 = 3753 * a1;
       if ( players_197F98[a1].foreignPolicies[a2] == 2 )
         v16 -= 50;
       if ( v16 <= (int)Random_1247A0(0x12Cu) )
@@ -1308,7 +1305,6 @@ LABEL_50:
           goto LABEL_77;
         v17 = &players_197F98[a1];
         v29 = 100 * v17->totalMaintenance;
-        v28 = a2;
         v30 = players_197F98[a2].totalMaintenance + 1;
         v29 = v29 / v30 + 1;
         v18 = v29 + 50 * (uint8_t)difficulty_199CB0 - 2 * word_180CCC[v17->personality];
@@ -1358,7 +1354,6 @@ LABEL_77:
             if ( v45 > 0 )
             {
               v47 = v27[Random_1247A0(v45)];
-              v30 = a1;
               v28 = players_197F98[i].fleetLosses[a1];
               v23 = players_197F98[a1].fleetLosses[i] / (int)(v28 + 1);
               if ( (int16_t)v23 > 6 )
@@ -2756,10 +2751,10 @@ LABEL_22:
 //----- (00053146) --------------------------------------------------------
 int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
 {
+  int16_t v9_w; // low word of v9
   int v6; // edx
   int v7; // eax
   type_player *v8; // eax
-  char *v9; // ebx
   int v10; // eax
   int v11; // edx
   int v12; // edx
@@ -2789,20 +2784,20 @@ int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
     LOWORD(a3) = a3 - word_180CD8;
   else
     LOWORD(a3) = a3 - word_180CCC[players_197F98[a1].personality];
-  v9 = &v21[Random_1247A0(0x64u) - a3];
+  v9_w = &v21[Random_1247A0(0x64u) - a3];
   switch ( a4 )
   {
     case 0:
-      LOWORD(v9) = players_197F98[a1].unknown1679[a2] + (_WORD)v9;
+      v9_w = players_197F98[a1].unknown1679[a2] + v9_w;
       break;
     case 1:
-      LOWORD(v9) = players_197F98[a1].unknown1695[a2] + (_WORD)v9;
+      v9_w = players_197F98[a1].unknown1695[a2] + v9_w;
       break;
     case 2:
-      LOWORD(v9) = players_197F98[a1].unknown1711[a2] + (_WORD)v9;
+      v9_w = players_197F98[a1].unknown1711[a2] + v9_w;
       break;
     case 3:
-      LOWORD(v9) = players_197F98[a1].unknown1727[a2] + (_WORD)v9;
+      v9_w = players_197F98[a1].unknown1727[a2] + v9_w;
       break;
     default:
       break;
@@ -2834,18 +2829,18 @@ int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
   v16 = &players_197F98[a2];
   if ( v16->traits[20] )
   {
-    LOWORD(v9) = (_WORD)v9 + 50;
+    v9_w = v9_w + 50;
   }
   else if ( v16->traits[19] )
   {
-    LOWORD(v9) = (_WORD)v9 - 50;
+    v9_w = v9_w - 50;
   }
   if ( players_197F98[a2].traits[25] )
-    LOWORD(v9) = (_WORD)v9 + 25;
+    v9_w = v9_w + 25;
   if ( players_197F98[a2].techs[200] == 3 )
-    LOWORD(v9) = (_WORD)v9 + 30;
+    v9_w = v9_w + 30;
   v17 = sub_E5E09(a2);
-  v18 = v17 + (_WORD)v9;
+  v18 = v17 + v9_w;
   if ( v18 < -75 )
     return 0;
   if ( v18 < -50 )
@@ -3519,7 +3514,6 @@ LABEL_67:
             goto LABEL_67;
           v36 = i;
           v40 = 3753 * i;
-          v38 = (uint8_t*)players_197F98 + v40;
           v32 = (uint8_t*)players_197F98 + v40;
           v33 = v37 + (uint8_t*)players_197F98;
           *(_BYTE *)(v32 + 1995) = v45;
@@ -3775,7 +3769,6 @@ int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, int a5)
   v36 = v35 + 15 - v34;
   if ( (v36 & 0x8000u) != 0 )
   {
-    v38 = 3753 * a1 + (uint8_t*)players_197F98;
     v38 = players_197F98[a1].unknown2191[a2];
     v56 = -v36 * v38;
   }
@@ -3850,6 +3843,7 @@ int sub_54CC0( int16_t a1, int16_t a2)
   int v2; // ebx
   type_player *v3; // edi
   int v4; // esi
+  int16_t v4_w; // low word of v4
   char v5; // cl
   int v6; // eax
   int v7; // edi
@@ -3865,7 +3859,7 @@ int sub_54CC0( int16_t a1, int16_t a2)
   *(_BYTE *)(a2 + v4 + 1895) = byte_19B587;
   v6 = v4 + 2 * a2;
   *(_WORD *)(v6 + 1911) = word_19B580;
-  LOWORD(v4) = word_19B582;
+  v4_w = word_19B582;
   v7 = 3753 * a2 + ((int)(intptr_t)v3);
   *(_WORD *)(v6 + 1975) = word_19B582;
   v8 = byte_19B584;
@@ -3873,7 +3867,7 @@ int sub_54CC0( int16_t a1, int16_t a2)
   result = v2;
   *(_BYTE *)(v7 + v2 + 1887) = v8;
   v10 = word_19B580;
-  *(_WORD *)(v7 + 2 * v2 + 1975) = v4;
+  *(_WORD *)(v7 + 2 * v2 + 1975) = v4_w;
   *(_WORD *)(v7 + 2 * v2 + 1911) = v10;
   return result;
 }

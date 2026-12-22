@@ -26,12 +26,10 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   int v19; // eax
   int16_t v20; // dx
   int v21; // esi
-  char v22; // al
   int16_t v23; // dx
   int16_t v24; // bx
   int v25; // esi
   int v26; // esi
-  char v27; // al
   int16_t v28; // ax
   uint16_t v29; // dx
   int16_t v30; // esi
@@ -199,7 +197,6 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           *((uint8_t*)dword_19C038 + v26 + 550) = GetSaveGameType_11FCC(v53);   /* wave 182: 0x7D6D1 */
           v28 = GetFontHeight_122259();
           v29 = (uint16_t)sub_115BEA(v48 - 3, v24, 200, v28, (int)&saveSlotInfo_199699[1 + v26], 30, 0, 0, 41, 0);
-          HIWORD(v19) = HIWORD(v26);
           v50 += 31;
           ++v53;
           dword_19C038->unknown56[v26] = v29;
@@ -626,7 +623,6 @@ void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
   char v11; // al
   int16_t *v12; // edi
   char v13; // al
-  int v14; // eax
   _WORD *v15; // [esp+0h] [ebp-4Eh]
   int16_t v16[100]; // [esp+4h] [ebp-4Ah] BYREF
   int16_t v17[100]; // [esp+CCh] [ebp+7Eh] BYREF
@@ -902,7 +898,6 @@ void ChooseSaveSlot_7E154(int a1)
   char v21; // [esp+7Ch] [ebp+7Ah]
   char v22; // [esp+80h] [ebp+7Eh]
 
-  v14 = a1;   /* wave 181: v14 saved by the prologue (push eax) */
   /* vlna 110: `v14` byla NEINICIALIZOVANA - stejny spillnuty registrovy
      argument jako u GameMenuScreen_7DD41 (asm: enter 80h,0 / push eax / sub ebp,82h).
      Volajici LoadSaveScreen_8012F predava `lea eax, [ebp+var_C]`, IDA z funkce udelala
@@ -918,7 +913,6 @@ void ChooseSaveSlot_7E154(int a1)
   SetSaveScreenHelp_6F865();
   ClearFields_11C2F0();
   v2 = 639;
-  v17 = -1;
   byte_199F09 = AddHiddenField_11438B(0, 0, 639, 479, &aNsqoA[4], 41);
   ClearFields_11C2F0();
   v21 = 0;
@@ -1699,6 +1693,7 @@ void DrawGameMenuScreen_7F206()
   int v19; // ecx
   int v20; // ecx
   int v21; // eax
+  int16_t v21_w; // low word of v21
   int v22; // ecx
   int v23; // edx
   int16_t v24; // ax
@@ -1865,8 +1860,8 @@ LABEL_39:
       LOWORD(v5) = word_19983C;
       v21 = v5 + 32;
       v35 = v21;
-      LOWORD(v21) = word_19983A;
-      v34 = v21 + 24 + v31;
+      v21_w = word_19983A;
+      v34 = v21_w + 24 + v31;
       if ( word_199830 == 2 )
       {
         v22 = v37;
@@ -2141,15 +2136,7 @@ void DrawGameSettingsScreen_7FA28()
   int v79; // [esp+14h] [ebp+16h]
   int16_t v80; // [esp+18h] [ebp+1Ah]
   int16_t v81; // [esp+1Ch] [ebp+1Eh]
-  int v82; // [esp+20h] [ebp+22h]
-  int v83; // [esp+24h] [ebp+26h]
-  int v84; // [esp+28h] [ebp+2Ah]
-  int v85; // [esp+2Ch] [ebp+2Eh]
-  int v86; // [esp+30h] [ebp+32h]
-  int v87; // [esp+34h] [ebp+36h]
-  int v88; // [esp+38h] [ebp+3Ah]
   int16_t v89; // [esp+3Ch] [ebp+3Eh]
-  int v90; // [esp+40h] [ebp+42h]
   int16_t v91; // [esp+44h] [ebp+46h]
   int v92; // [esp+48h] [ebp+4Ah]
   int16_t v93; // [esp+4Ch] [ebp+4Eh]
@@ -2159,7 +2146,6 @@ void DrawGameSettingsScreen_7FA28()
   int16_t v97; // [esp+5Ch] [ebp+5Eh]
   int16_t v98; // [esp+60h] [ebp+62h]
   int16_t v99; // [esp+64h] [ebp+66h]
-  int v100; // [esp+68h] [ebp+6Ah]
   int16_t v101; // [esp+6Ch] [ebp+6Eh]
   int16_t v102; // [esp+70h] [ebp+72h]
   int16_t v103; // [esp+74h] [ebp+76h]
@@ -2221,25 +2207,16 @@ void DrawGameSettingsScreen_7FA28()
     v7 = v5;
   }
   v98 = v7 + 17 * (v101 + 2) + 2;
-  v87 = v101 + 3;
-  v82 = v101 + 4;
   v91 = 17 * (v101 + 1) + v7 + 2;
-  v85 = v101 + 5;
   v81 = 17 * (v101 + 3) + v7;
   v94 = v81 + 2;
   v89 = 17 * (v101 + 4) + v7;
-  v84 = v101 + 7;
   v96 = v89 + 2;
-  v88 = v101 + 8;
   v99 = v7 + 17 * (v101 + 5) + 2;
-  v86 = v101 + 9;
   v97 = 17 * (v101 + 6) + v7 + 2;
   v102 = v7 + 17 * (v101 + 7) + 2;
-  v83 = v101 + 10;
   v105 = v7 + 17 * (v101 + 8) + 2;
   v80 = 17 * (v101 + 9);
-  v100 = v7 + v80;
-  v90 = v101 + 12;
   v95 = v7 + 17 * (v101 + 10) + 2;
   v8 = v6 + 4;
   v9 = 17 * v101 + v7 + 2;
@@ -3547,7 +3524,6 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   int16_t v17; // edx
   uint16_t v18; // ax
   char *v19; // eax
-  int v20; // eax
   _BYTE v21[4]; // [esp+0h] [ebp-4h] BYREF
 
   PortInput_Sync("816F2");   /* wave 183: anchor = DOSBox after=0x002A56F2 */

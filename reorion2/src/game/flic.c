@@ -9,7 +9,6 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
 {
   int v3; // edx
   int result; // eax
-  int64_t v5; // [esp+0h] [ebp-38h]
   char *v6; // [esp+8h] [ebp-30h]
   int v7; // [esp+14h] [ebp-24h]
   int *v8; // [esp+20h] [ebp-18h]

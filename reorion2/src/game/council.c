@@ -73,7 +73,6 @@ void CouncilWaitForClick_153A0()
 {
   _BOOL2 v0; // si
   unsigned int v1; // edx
-  int v2; // eax
 
   AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   v0 = 0;
@@ -105,6 +104,7 @@ void DrawCouncilScreen_15421()
   int64_t v3; // rax
   int16_t v4; // si
   int v5; // eax
+  int16_t v5_w; // low word of v5
   int v6; // ebx
   int16_t v7; // ax
   int16_t v8; // cx
@@ -194,8 +194,8 @@ void DrawCouncilScreen_15421()
   {
     v11 = (int16_t *)i;
     v12 = dword_19A058[i];
-    LOWORD(v5) = *(_WORD *)(v12 + 4);
-    v19 = v5;
+    v5_w = *(_WORD *)(v12 + 4);
+    v19 = v5_w;
     FlicDraw_12A478(v18, 225, v12);
     v5 = (uint8_t)byte_19A0D8[i];
     if ( byte_19A0DA != v5 )
@@ -970,7 +970,6 @@ void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
   int v4; // edx
   _BOOL2 v5; // si
   unsigned int v6; // edx
-  int v7; // eax
 
   GetRandomCouncilMessage_16BFC();
   v4 = players_197F98[a1].picture + 184;

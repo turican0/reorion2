@@ -1091,7 +1091,7 @@ void sub_D0CF2(uint8_t *waiting, int pos, int *count, int16_t item)
 //----- (000D0D2F) --------------------------------------------------------
 void sub_D0D2F(int16_t *a1)
 {
-  int v2 = 0; // edx
+  int16_t v2 = 0; // edx
   type_player *v3; // eax
   int v4; // eax
   int v5; // eax
@@ -1116,9 +1116,8 @@ void sub_D0D2F(int16_t *a1)
   int16_t v24; // [esp+20Ch] [ebp-8h]
   char v25; // [esp+210h] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(players_197F98);
   v3 = &players_197F98[(int16_t)a1];
-  LOWORD(v2) = *(_WORD *)((uint8_t*)v3 + 180);
+  v2 = *(_WORD *)((uint8_t*)v3 + 180);
   v4 = 3 * v3->bc;
   v24 = v2;
   v5 = v4 / 4;
@@ -1167,7 +1166,6 @@ void sub_D0D2F(int16_t *a1)
               v17[(int16_t)v7] = -1;
             else
               v17[(int16_t)v7] = v12 + 1;
-            v13 = 2 * v7;
             if ( dword_1AA1EC[(int16_t)v7].unknown4[1] )
             {
               v25 = 1;

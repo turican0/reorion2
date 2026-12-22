@@ -161,6 +161,7 @@ void DrawTotalScore_9DC76()
   int16_t v2; // ecx
   int16_t v3; // eax
   int v4; // edi
+  int16_t v4_w; // low word of v4
   int16_t v5; // si
   char *v6; // eax
   int16_t v7; // esi
@@ -222,10 +223,10 @@ void DrawTotalScore_9DC76()
   v7 = GetStringWidth_12066F(&v20);
   v21 = v7;
   SetFontStyle_120BB5(4, &scoreScreenState_19C7C0->unknown110);
-  LOWORD(v4) = v19;
+  v4_w = v19;
   v8 = i;
   SetFontCharSpacing_120E8C(1);
-  v9 = v4 + 4;
+  v9 = v4_w + 4;
   v8 += 4;
   Print_1212B3(v8, v9, v12);
   SetFontStyle_120BB5(4, v15);
@@ -319,7 +320,6 @@ void sub_9DEF7(int a1, int a2)
         "%d.%d",
         *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) / 10,
         *(uint16_t *)(v20 + v21 + (uint8_t*)players_197F98 + 498) % 10);
-      v17 = v23;
       v8 = v22 + v7 / 2;
       PrintCentered_1210FD(v8, v23, v16);
       SetFontStyleOutline_120D79(1, &scoreScreenState_19C7C0->unknown110);
@@ -799,13 +799,11 @@ int sub_9E9DA( int a1)
 int16_t FinalScoreScreen_9EA3B( int16_t a1, int16_t *a2)
 {
   int16_t v3; // ecx
-  char v4; // al
   int16_t v5; // dx
   int v6; // ebx
   int v7; // edx
   int v8 = 0; // eax
   int16_t v9; // ax
-  int v10; // eax
 
   DeactivateHelpList_1196F7();
   v3 = 0;
@@ -1224,7 +1222,6 @@ void HallOfFameScreen_9F286( int16_t a1, int a2, int a3, int a4)
   uint16_t v10; // dx
   type_score_screen_state *v11; // eax
   int16_t v12; // si
-  int v13; // eax
 
   word_19C7C4 = a1;
   strcpy(byte_19C7C6, (char *)GetEString_CDF5C(545));
@@ -1997,16 +1994,17 @@ int sub_9FFEC(uint8_t *a1, uint8_t *a2)
 //----- (0009FFF5) --------------------------------------------------------
 int sub_9FFF5(int a1)
 {
+  int16_t a1_w; // low word of a1
   int16_t *v1; // ebx
   int result; // eax
 
   v1 = (int16_t *)a1;
   *(_WORD *)(a1 + 27) = *(_WORD *)a1;
   if ( *(_WORD *)(a1 + 8) >= *(_WORD *)(a1 + 10) )
-    a1 = (*(int16_t *)(a1 + 10) * *(int16_t *)(a1 + 14) + *(int16_t *)(a1 + 10) - 1) / *(int16_t *)(a1 + 8);
+    a1_w = (*(int16_t *)(a1 + 10) * *(int16_t *)(a1 + 14) + *(int16_t *)(a1 + 10) - 1) / *(int16_t *)(a1 + 8);
   else
-    LOWORD(a1) = *(_WORD *)(a1 + 14);
-  v1[3] = a1;
+    a1_w = *(_WORD *)(a1 + 14);
+  v1[3] = a1_w;
   sub_A0125(v1);
   result = sub_A0040((int)v1);
   v1[6] = result;
@@ -2018,26 +2016,27 @@ int sub_9FFF5(int a1)
 int sub_A0040(int a1)
 {
   int v1; // esi
+  int16_t v1_w; // low word of v1
   int v3; // [esp+4h] [ebp-4h]
 
   v1 = 0;
   if ( *(int16_t *)(a1 + 8) > 0 )
   {
     v3 = *(int16_t *)(a1 + 14);
-    v1 = 10
+    v1_w = 10
        * (v3 - (int16_t)(*(_WORD *)a1 + *(int16_t *)(a1 + 6) / 2))
        / (int16_t)(10 * v3 * *(uint8_t *)(a1 + 26) / *(int16_t *)(a1 + 8));
-    if ( (int16_t)v1 + *(int16_t *)(a1 + 10) > *(int16_t *)(a1 + 8)
+    if ( v1_w + *(int16_t *)(a1 + 10) > *(int16_t *)(a1 + 8)
       || *(_WORD *)(a1 + 8) > *(_WORD *)(a1 + 10)
       && (int16_t)(dword_1975C4->unknown14 - (dword_1975C4->unknown6 / 2 + dword_1975C4->unknown0))
        + *(int16_t *)(a1 + 6) >= v3 )
     {
-      LOWORD(v1) = *(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 10);
+      v1_w = *(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 10);
     }
-    if ( (int16_t)v1 <= 0 )
+    if ( v1_w <= 0 )
       return 0;
     else
-      return (int16_t)v1;
+      return v1_w;
   }
   return v1;
 }

@@ -135,6 +135,8 @@ char sub_14C4C0(_DWORD *a1, unsigned int a2)
 //----- (0014C740) --------------------------------------------------------
 char sub_14C740(int a1)
 {
+  int16_t v25_w; // low word of v25
+  int16_t v24_w; // low word of v24
   int v1; // edx
   int v2; // ebx
   int v3; // ebx
@@ -158,7 +160,6 @@ char sub_14C740(int a1)
   char *v21; // edi
   char *v22; // esi
   unsigned int v23; // ecx
-  char *v24; // esi
   void *v25; // esi
   int v26; // esi
   uint16_t v27; // ecx
@@ -284,11 +285,10 @@ LABEL_9:
         v25 = &v30[3 * (uint8_t)v16[1]];
         v33 = result;
         qmemcpy(v15, v25, v31);
-        HIWORD(v25) = HIWORD(v31);
         v15 += v31;
-        LOWORD(v25) = v33;
+        v25_w = v33;
         v16 += 2;
-        v32 += (int)v25;
+        v32 += v25_w;
       }
       else
       {
@@ -312,12 +312,11 @@ LABEL_9:
       v21 = &v15[4 * v20];
       v23 = (3 * v18) & 3;
       qmemcpy(v21, v22, v23);
-      v24 = &v22[v23];
-      LOWORD(v24) = v34;
+      v24_w = v34;
       v15 += v31;
       result = v34 + v32;
       ++v16;
-      v32 += (int)v24;
+      v32 += v24_w;
     }
   }
   while ( v32 < 0x100u );
@@ -1334,7 +1333,6 @@ void sub_14D89F(int a1, int *a2)
   unsigned int j; // [esp+58h] [ebp-2Ch]
   int *v28; // [esp+5Ch] [ebp-28h]
   int i; // [esp+60h] [ebp-24h]
-  int v30; // [esp+64h] [ebp-20h]
   int v31 = 0; // [esp+68h] [ebp-1Ch]
 
   v28 = a2;
@@ -1359,7 +1357,6 @@ void sub_14D89F(int a1, int *a2)
       v23 = v5;
       v4 = v24;
       v6 = sub_14DDCD(a1);
-      i = v8 + 1;
       if ( v6 == -1 )
         goto LABEL_42;
     }
@@ -1466,7 +1463,6 @@ LABEL_17:
             v13 = (uint8_t)*--v12;
             if ( v13 == 46 )
               break;
-            v30 = 10;
             BYTE2(j) = v13 - 48;
           }
           LOWORD(v31) = j;
@@ -1801,7 +1797,6 @@ int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
   _BYTE v10[20]; // [esp+8h] [ebp-3Ch] BYREF
   int16_t v11; // [esp+1Ch] [ebp-28h]
   _WORD *v12; // [esp+20h] [ebp-24h]
-  _WORD *v13; // [esp+24h] [ebp-20h]
   int v14; // [esp+28h] [ebp-1Ch]
   int v15; // [esp+2Ch] [ebp-18h]
   uint16_t v16; // [esp+30h] [ebp-14h]
@@ -1827,12 +1822,10 @@ int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
   dword_1C3C54 = 0;
   v14 = dword_1C3C4C;
   v16 = 0;
-  v13 = v9;
   memcpy(dword_1C3C4C, v9, 30);
   v16 += 30;
   if ( v16 % 4 )
     v16 = 4 - v16 % 4 + v16;
-  v13 = v12;
   v6 = (uint16_t)v20;
   v7 = (int)v12;
   memcpy(v14 + v16, v12, (uint16_t)v20);
@@ -2189,7 +2182,6 @@ int sub_14EAF4(int16_t a1, int a2, int a3)
   int v10; // [esp+6h] [ebp-36h]
   int v11; // [esp+Ah] [ebp-32h]
   int v12; // [esp+Eh] [ebp-2Eh]
-  int16_t v13; // [esp+12h] [ebp-2Ah]
   int v14; // [esp+14h] [ebp-28h]
   int i; // [esp+18h] [ebp-24h]
   int v16; // [esp+1Ch] [ebp-20h]
@@ -2243,7 +2235,6 @@ int sub_14EAF4(int16_t a1, int a2, int a3)
       v7 = 100;
       v9 = dword_1C3CB8;
       v10 = dword_1C3CD0;
-      v13 = v22;
       v14 = dword_1896FE;
       if ( dword_1C3CD0 - 1 == dword_1C3CB8 )
       {
@@ -3028,7 +3019,6 @@ int sub_14FEE6(int a1)
   int v7; // [esp+3Ch] [ebp-14h]
   int v8; // [esp+44h] [ebp-Ch]
   int v9; // [esp+48h] [ebp-8h]
-  int v10; // [esp+4Ch] [ebp-4h]
 
   v7 = a1;
     v6 = fopen(a1, aRb);
@@ -3050,7 +3040,6 @@ int sub_14FEE6(int a1)
     ExitWithMessage_126487(aNullBuffer, (int)v5);
   }
   word_18AC82 = v2[0];
-  v10 = v3;
   word_18AC84 = v3;
   memset(v9, 0, 256);
   fread(v9 + 256, v8, 1, v6);
@@ -4220,7 +4209,6 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   uint8_t v9[20]; // [esp+0h] [ebp-E0h] BYREF
   unsigned int v10; // [esp+14h] [ebp-CCh]
   int16_t v11; // [esp+18h] [ebp-C8h]
-  int v12; // [esp+1Ah] [ebp-C6h]
   unsigned int v13; // [esp+40h] [ebp-A0h] BYREF
   int16_t v14; // [esp+44h] [ebp-9Ch]
   int v15; // [esp+46h] [ebp-9Ah]
@@ -4276,9 +4264,7 @@ LABEL_15:
   }
   if ( v14 )
   {
-    v10 = v13;
     v11 = v14;
-    v12 = v15;
     sub_15E37C(v23, v24, v9, 62);
     sub_168541();
     return 0;
@@ -4555,18 +4541,15 @@ int sub_153388(int *a1, int a2, int a3, int a4)
   uint8_t v7[14]; // [esp+2h] [ebp-50h] BYREF
   int v8; // [esp+10h] [ebp-42h]
   int v9; // [esp+24h] [ebp-2Eh]
-  int v10; // [esp+28h] [ebp-2Ah]
 
   sub_168545();
   sub_15E3A8((int)v7, a1[1], *a1, a4, *a1, a1[1], 58);
   if ( a2 )
   {
     v9 = 2;
-    v10 = 16;
   }
   else
   {
-    v10 = 0;
     v9 = 0;
   }
   sub_15E37C(*a1, a1[1], v7, 58);
@@ -4587,18 +4570,15 @@ int sub_153420(int *a1, int a2, int a3, int a4)
   uint8_t v7[14]; // [esp+2h] [ebp-50h] BYREF
   int v8; // [esp+10h] [ebp-42h]
   int v9; // [esp+24h] [ebp-2Eh]
-  int v10; // [esp+28h] [ebp-2Ah]
 
   sub_168545();
   sub_15E3A8((int)v7, a1[1], *a1, a4, *a1, a1[1], 58);
   if ( a2 )
   {
     v9 = 1;
-    v10 = 32;
   }
   else
   {
-    v10 = 0;
     v9 = 0;
   }
   sub_15E37C(*a1, a1[1], v7, 58);
@@ -4628,7 +4608,6 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
   int v16; // [esp+22h] [ebp-3Ah]
   int v17; // [esp+2Ah] [ebp-32h]
   int v18; // [esp+3Ch] [ebp-20h]
-  int16_t v19; // [esp+40h] [ebp-1Ch]
 
   sub_168545();
   sub_15E3A8((int)v12, a1[1], *a1, a4, *a1, a1[1], 58);
@@ -4641,14 +4620,12 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
       sub_168560(v13 + 4, v16 | v7);
     }
     v18 = *a1;
-    v19 = *((_WORD *)a1 + 2);
     v18 += 58;
     v8 = v18 + v15;
     v9 = hr_readgsbyte(v18 + v15);
     v15 = (v15 + 1) & 0x3FF;
     v11 = a1[1];
     v10 = *a1;
-    v18 = v8;
     sub_15E37C(v10, v11, v12, 58);
     sub_168541();
     return v9;
@@ -4689,7 +4666,6 @@ int sub_153610(int *a1, int a2, int a3, int a4)
   uint8_t v9[14]; // [esp+0h] [ebp-4Ch] BYREF
   int v10; // [esp+Eh] [ebp-3Eh]
   int v11; // [esp+22h] [ebp-2Ah]
-  int v12; // [esp+2Ah] [ebp-22h]
 
   sub_168545();
   sub_15E3A8((int)v9, a1[1], *a1, a4, *a1, a1[1], 58);
@@ -4701,13 +4677,11 @@ int sub_153610(int *a1, int a2, int a3, int a4)
       *(int *)((char *)a1 + 14) = -1;
       return *(int *)((char *)a1 + 14);
     }
-    v12 = 1;
     v6 = sub_168549(v10 + 4);
     v7 = ~v11 & v6;
   }
   else
   {
-    v12 = 0;
     v8 = sub_168549(v10 + 4);
     v7 = v11 | v8;
   }
@@ -4798,7 +4772,6 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   int16_t v14[20]; // [esp+18h] [ebp-2Eh]
   unsigned int v15; // [esp+40h] [ebp-6h] BYREF
   int16_t v16; // [esp+44h] [ebp-2h]
-  int v17; // [esp+46h] [ebp+0h]
   int v18; // [esp+4Ah] [ebp+4h]
   int v19; // [esp+5Ah] [ebp+14h]
   _BYTE v20[60]; // [esp+7Ch] [ebp+36h] BYREF
@@ -4816,8 +4789,6 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
     {
       v15 = v13;
       v16 = v14[0];
-      v17 = *(_DWORD *)&v14[1];
-      v13 = a5;
       v14[0] = a6;
       *(_DWORD *)&v14[1] = sub_15EBF0(*(int *)&v14[1], a6, a5, v7, a5, a6);
       sub_15E37C(v21, v22, v12, 62);
@@ -4835,7 +4806,6 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   {
     v16 = 0;
     v15 = 0;
-    v17 = 0;
     v9 = 8;
     HIWORD(v10) = HIWORD(dword_1C9CAC);
     if ( v19 <= 15 )
@@ -4862,14 +4832,10 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
   uint8_t v14[10]; // [esp+12h] [ebp-50h] BYREF
   int v15; // [esp+1Ch] [ebp-46h]
   int v16; // [esp+20h] [ebp-42h]
-  int v17; // [esp+24h] [ebp-3Eh]
-  int v18; // [esp+28h] [ebp-3Ah]
-  int v19; // [esp+2Ch] [ebp-36h]
   int v20; // [esp+30h] [ebp-32h]
   int v21; // [esp+34h] [ebp-2Eh]
   int v22; // [esp+38h] [ebp-2Ah]
   _WORD v23[3]; // [esp+3Eh] [ebp-24h]
-  int v24; // [esp+44h] [ebp-1Eh]
   int v25; // [esp+48h] [ebp-1Ah]
   int v26; // [esp+4Eh] [ebp-14h]
   uint8_t v27; // [esp+52h] [ebp-10h]
@@ -4895,9 +4861,6 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
     v16 = dword_1897D8[v7];
     v9 = dword_189818[v7];
   }
-  v19 = v9;
-  v17 = 0;
-  v18 = 0;
   v22 = 0;
   if ( (sub_168549(v16 + 2) & 0x30) != 0 )
     return -14;
@@ -4922,15 +4885,12 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
       sub_168560(v16 + 4, 11);
       sub_15E3A8((int)v14, a1[1], *a1, 0, *a1, a1[1], 58);
       *(_DWORD *)&v23[1] = 0;
-      v24 = 0;
-      v25 = 0;
       if ( byte_189858 && !sub_15F1E0() )
       {
         sub_168560(v16 + 2, (uint8_t)byte_189858);
         if ( (sub_168549(v16 + 2) & 0xC0) == 0xC0 )
         {
           *(_DWORD *)&v23[1] = 1;
-          v24 = dword_18985C;
           if ( (uint8_t)byte_189858 < 0x41u )
           {
             if ( byte_189858 == 1 )
@@ -4938,17 +4898,14 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
           }
           else if ( (uint8_t)byte_189858 <= 0x41u )
           {
-            v25 = 4;
           }
           else if ( (uint8_t)byte_189858 >= 0x81u )
           {
             if ( (uint8_t)byte_189858 <= 0x81u )
             {
-              v25 = 8;
             }
             else if ( byte_189858 == -63 )
             {
-              v25 = 14;
             }
           }
         }

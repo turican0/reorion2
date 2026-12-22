@@ -950,6 +950,7 @@ void sub_ECBF7_131(int a1, int a2)
   type_colony *v4; // ebx
   int v5; // eax
   int v6; // edi
+  int16_t v6_w; // low word of v6
   int v7; // eax
   type_player *v8; // eax
   int v9; // edi
@@ -965,10 +966,10 @@ void sub_ECBF7_131(int a1, int a2)
   sub_DCCCC((char *)v4);
   v6 = 3753 * colonies_192B18[v3].owner + (uint8_t*)players_197F98;
   v5 = v6 + 2 * a2;
-  LOWORD(v6) = v4->population;
-  *(_WORD *)(v5 + 1791) += v6;
+  v6_w = v4->population;
+  *(_WORD *)(v5 + 1791) += v6_w;
   if ( (int8_t)v4->buildings[9] )
-    RemoveColonyBuilding_145EA(a1, 9u, v6);
+    RemoveColonyBuilding_145EA(a1, 9u, v6_w);
   v7 = v4->owner;
   if ( (uint16_t)players_197F98[v7].homePlayerId == (uint16_t)v4->planet )
     sub_ECB65(v7, a1);
@@ -1657,7 +1658,6 @@ int sub_EDB35(int a1, uint8_t (*a2)(_DWORD))
 #define v12 (*(int *)(blkEDB35_v9 + 12))
 #define v13 (*(int16_t *)(blkEDB35_v9 + 16))
   unsigned int v14; // [esp+14h] [ebp-20h]
-  int v15; // [esp+18h] [ebp-1Ch]
   int v16; // [esp+1Ch] [ebp-18h]
   uint8_t (*v17)(_DWORD); // [esp+20h] [ebp-14h]
   int v18; // [esp+24h] [ebp-10h]
@@ -1716,7 +1716,6 @@ LABEL_14:
     if ( v4 )
     {
       v8 = buildingTypes_17EB3D[v18].cost / 2;
-      v15 = 361;
       RemoveColonyBuilding_145EA((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361, v18, v8);
       *(_DWORD *)(a1 + 50) += v8;
       if ( *(_BYTE *)(a1 + 40) != 100 )
@@ -2106,7 +2105,6 @@ void sub_EE0B0(int a1, int a2)
         --v21;
         v13 = (uint8_t*)&ships_197F9C[v21];
         v23 = ships_197F9C[v21].owner;
-        v25 = 3753;
         v20 -= 4;
         --v12;
         if ( ((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753 == v23 && *(char *)(v13 + 100) < 5 && !*(_BYTE *)(v13 + 17) )

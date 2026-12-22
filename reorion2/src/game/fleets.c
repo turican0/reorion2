@@ -271,6 +271,7 @@ int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a
   int v24; // ecx - wave 164: sprite 56 from the shared tail loc_705D4
   int16_t result; // ax
   int v6; // eax
+  int16_t v6_w; // low word of v6
   int v7; // eax
   int16_t v8; // di
   int v9; // ebx
@@ -294,10 +295,10 @@ int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a
   if ( v6 > 3 )
     v6 = 3;
   v22 = v6;
-  LOWORD(v6) = word_199BBA;
-  v19 = v6;
-  LOWORD(v6) = word_199BB2;
-  v20 = v6;
+  v6_w = word_199BBA;
+  v19 = v6_w;
+  v6_w = word_199BB2;
+  v20 = v6_w;
   *a6 = a4 + a2;
   SaveWindowAndClipping_8FD71(&v16);
   v7 = a2 + a4 + v19;
@@ -316,7 +317,6 @@ int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a
   v10 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 52, v9);
   FlicDraw_12A478(v8, *a6, v10);
   *a6 += *(_WORD *)(v10 + 2);
-  v11 = v22;
   v11 = sub_71198(v22);
   v23 = v11;
   v12 = *a6 + v11;
@@ -392,6 +392,7 @@ void sub_70875()
   int v6; // eax
   int16_t v7; // eax
   int v8; // eax
+  int16_t v8_w; // low word of v8
   char *v9; // eax
   int16_t v10; // di
   int16_t v11; // dx
@@ -400,7 +401,6 @@ void sub_70875()
   int16_t v15; // eax
   int16_t v16; // di
   int16_t v18; // eax
-  int v19; // eax
   int v20; // esi
   int v21; // ecx
   type_ship *v22; // edx
@@ -419,7 +419,6 @@ void sub_70875()
   char v35[120]; // [esp+0h] [ebp-9Eh] BYREF
   char v36[88]; // [esp+78h] [ebp-26h] BYREF
   char v37[8]; // [esp+D0h] [ebp+32h] BYREF
-  int v38; // [esp+D8h] [ebp+3Ah]
   int16_t v39; // [esp+DCh] [ebp+3Eh]
   int16_t v40; // [esp+E0h] [ebp+42h]
   int16_t v41; // [esp+E4h] [ebp+46h]
@@ -494,8 +493,8 @@ void sub_70875()
   v51 = v8;
   LOWORD(v8) = word_199BAE;
   v50 = v8;
-  LOWORD(v8) = word_199BB2;
-  v54 = v8;
+  v8_w = word_199BB2;
+  v54 = v8_w;
   if ( !byte_199F23 )
   {
     if ( byte_199BC6 )
@@ -543,7 +542,6 @@ void sub_70875()
     v13 = v49;
     fleetMarkers_197FBC[v11].unknown5 = -1000;
     fleetMarkers_197FBC[v11].firstShip = v13;
-    v14 = 5 * v13;
     v14 = shipListEntries_1975D4[v13].next;
     v49 = v14;
     ++v11;
@@ -564,11 +562,9 @@ void sub_70875()
   v42 = v48 + v50;
   while ( v52 < v39 && !byte_199F23 )
   {
-    v18 = 5 * fleetMarkers_197FBC[v52].firstShip;
     v18 = shipListEntries_1975D4[fleetMarkers_197FBC[v52].firstShip].ship;
     v53 = v18;
     word_1996AC[v16] = v52;   /* wave 183: 70CE4 word_1916AC[ecx*2] = fleet slot -> list index, not a save slot */
-    v19 = 129 * v53;
     v20 = v44 + 58 * (v16 % 3) + 14;
     v41 = 2;
     fleetMarkers_197FBC[v52].unknown1 = v20;
@@ -581,7 +577,6 @@ void sub_70875()
     v23 = v52;
     if ( sub_77F5D(v52) == 1 )
     {
-      v38 = dword_19340C;
       FlicDraw_12A478(v20 + (byte_199BC6 == 1), v21, dword_19340C);
       v24 = v41 + v20;
       v25 = fleetMarkers_197FBC[v52].firstShip;
@@ -950,11 +945,11 @@ char sub_714A1( int16_t a1)
 void DrawFleetDestinationInfo_71506()
 {
   int16_t v0; // si
-  int v1 = 0; // eax
+  int16_t v1 = 0; // eax
   _BOOL1 v2; // bl
   int16_t v3; // ecx
   int16_t v4; // edx
-  int v5 = 0; // edx
+  int16_t v5 = 0; // edx
   int16_t v6; // eax
   int16_t v7; // eax
   uint16_t v8; // ax
@@ -1004,9 +999,7 @@ void DrawFleetDestinationInfo_71506()
     v3 = 66;
   if ( word_199BB8 <= 9 )
   {
-    HIWORD(v1) = HIWORD(dword_199BBE);
-    HIWORD(v5) = HIWORD(dword_199BBE);
-    LOWORD(v5) = word_199BB4 + *(_WORD *)(dword_199BBE + 2);
+    v5 = word_199BB4 + *(_WORD *)(dword_199BBE + 2);
     v38 = 112;
     v4 = v5 + 10;
   }
@@ -1015,7 +1008,7 @@ void DrawFleetDestinationInfo_71506()
     v38 = 132;
     v4 = 214;
   }
-  LOWORD(v1) = word_19302C + word_199BAC;
+  v1 = word_19302C + word_199BAC;
   v6 = v3 + v1 + 72;
   v35 = v6;
   v6 = word_19302E + word_19301E;
@@ -1031,7 +1024,6 @@ void DrawFleetDestinationInfo_71506()
       word_1999CA = word_19C186;
     if ( word_1999CA == -1 )
     {
-      v7 = (uint8_t *)&ships_197F9C[v0];
       if ( !ships_197F9C[v0].status )
       {
         v7 = ships_197F9C[v0].star;
@@ -1169,10 +1161,8 @@ LABEL_58:
         goto LABEL_71;
     }
   }
-  v7 = word_19995C;
   if ( word_19995C == -1 && v2 )
   {
-    v7 = (uint8_t *)&ships_197F9C[v0];
     if ( !ships_197F9C[v0].status )
     {
       v33 = 1;
@@ -1252,9 +1242,7 @@ int16_t sub_71A17()
 //----- (00071A37) --------------------------------------------------------
 int16_t sub_71A37( int16_t a1)
 {
-  int16_t v1; // ax
   int16_t result; // ax
-  int16_t v4; // ax
   int16_t v5; // ax
 
   if ( byte_199F00 )
@@ -1656,7 +1644,6 @@ int16_t sub_721EB()
 void sub_7226A( int16_t a1)
 {
   int v2; // eax
-  int16_t v3; // ax
 
   v2 = (a1 - 1) / 3 + 1;
   if ( v2 > 3 )
@@ -2033,7 +2020,6 @@ char sub_72B33(int a1, int16_t a2, char a3)
   char *v27; // esi
   char *v28; // edi
   char *v29; // edi
-  int16_t *v31; // [esp-4h] [ebp-2BEh] BYREF
   _BYTE v32[500]; // [esp+0h] [ebp-2BAh] BYREF
   char v33[200]; // [esp+1F4h] [ebp-C6h] BYREF
   _WORD v34[26]; // [esp+2BCh] [ebp+2h] BYREF
@@ -2142,26 +2128,22 @@ char sub_72B33(int a1, int16_t a2, char a3)
       {
         v24 = (int16_t)v35[k];
         GivePlayerTech_E4204(&players_197F98[v38], v35[k], (int)v32);
-        v31 = (int16_t *)v32;
         v25 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
         do
           ++v25;
         while ( *v25 );
         strcpy(v25, byte_1792DD);
-        v31 = (int16_t *)v32;
         v26 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
         do
           ++v26;
         while ( *v26 );
         strcpy(v26, "^ ");
         v27 = (char *)(intptr_t)techs_17E079[v24].name;
-        v31 = (int16_t *)v32;
         v28 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
         do
           ++v28;
         while ( *v28 );
         strcpy(v28, v27);
-        v31 = (int16_t *)v32;
         v29 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
         do
           ++v29;
@@ -2169,7 +2151,6 @@ char sub_72B33(int a1, int16_t a2, char a3)
         strcpy(v29, "\n");
       }
     }
-    v31 = &textBuffer_18FF78;
     strcpy((char *)&textBuffer_18FF78, (char *)a1);
     if ( v41 )
       LOBYTE(v15) = ShowMessageByType_7A25F(&byte_199EFE, (int)v32, 2);
@@ -4088,7 +4069,6 @@ int16_t sub_7563F( int16_t a1)
     if ( sub_76127(v8) && (int8_t)ships_197F9C[v8].status < 3 )
     {
       *(_WORD *)(dword_192B24 + 13 * word_19992E + 11) = v8;
-      v9 = word_19C53C;
       if ( word_19C53C != -1 && v8 == word_19C53C )
       {
         v9 = word_19992E;
@@ -4405,8 +4385,6 @@ void SendFleetToStar_75D48( int16_t a1)
   char *v3; // eax
   type_star *v4; // [esp-4h] [ebp-4Eh]
   int v5[25]; // [esp+0h] [ebp-4Ah] BYREF
-  int64_t v6; // [esp+64h] [ebp+1Ah]
-  int v7; // [esp+6Ch] [ebp+22h]
   char v8[100]; // [esp+C8h] [ebp+7Eh] BYREF
 
   memset(dword_192B6C, -1, 500);
@@ -4593,6 +4571,7 @@ char sub_76127( int16_t a1)
 void DrawFleetLocationInfo_761A5()
 {
   int v0; // eax
+  int16_t v0_w; // low word of v0
   char *v1; // eax
   uint16_t v2; // ax
   char *v3; // eax
@@ -4607,6 +4586,7 @@ void DrawFleetLocationInfo_761A5()
   char *v12; // eax
   char *v13; // eax
   int v14; // eax
+  int16_t v14_w; // low word of v14
   int v15; // esi
   int16_t v16; // di
   type_leader *v17; // eax
@@ -4658,9 +4638,9 @@ void DrawFleetLocationInfo_761A5()
       || GetPlayerSeeAllFlag_94877(currentPlayer_19999C)
       || StarHasContactedColony_78F4B(selectedStar_199960) )
     {
-      LOWORD(v0) = selectedStar_199960;
+      v0_w = selectedStar_199960;
       v36 = 7;
-      v37 = v0;
+      v37 = v0_w;
     }
     else
     {
@@ -4678,15 +4658,15 @@ void DrawFleetLocationInfo_761A5()
   {
     if ( !v39 )
     {
-      LOWORD(v0) = (uint8_t)byte_1992B1;
+      v0_w = (uint8_t)byte_1992B1;
       v36 = 6;
 LABEL_27:
-      v37 = v0;
+      v37 = v0_w;
       goto LABEL_28;
     }
-    LOWORD(v0) = (uint8_t)byte_1992B1;
-    v37 = v0;
-    LOWORD(v0) = selectedStar_199960;
+    v0_w = (uint8_t)byte_1992B1;
+    v37 = v0_w;
+    v0_w = selectedStar_199960;
     v36 = 5;
   }
   else
@@ -4765,9 +4745,9 @@ LABEL_34:
           goto LABEL_41;
         case 7:
           v14 = 113 * selectedStar_199960;
-          LOWORD(v14) = *(char *)((uint8_t*)stars_19306C + v14 + 20);
-          v34 = v14;
-          if ( (uint16_t)v14 >= 8u )
+          v14_w = *(char *)((uint8_t*)stars_19306C + v14 + 20);
+          v34 = v14_w;
+          if ( (uint16_t)v14_w >= 8u )
           {
             v34 = -1;
             qmemcpy(v31, &unk_182088, sizeof(v31));
@@ -4835,26 +4815,26 @@ LABEL_10:
       v36 = 3;
       goto LABEL_28;
     }
-    LOWORD(v0) = *(char *)(v0 + 20);
-    v34 = v0;
+    v0_w = *(char *)(v0 + 20);
+    v34 = v0_w;
     if ( !byte_1992AC )
     {
-      LOWORD(v0) = selectedStar_199960;
+      v0_w = selectedStar_199960;
       v36 = 0;
       goto LABEL_27;
     }
     if ( !v39 )
     {
-      LOWORD(v0) = (uint8_t)byte_1992AC;
+      v0_w = (uint8_t)byte_1992AC;
       v36 = 2;
       goto LABEL_27;
     }
-    LOWORD(v0) = (uint8_t)byte_1992AC;
-    v37 = v0;
-    LOWORD(v0) = selectedStar_199960;
+    v0_w = (uint8_t)byte_1992AC;
+    v37 = v0_w;
+    v0_w = selectedStar_199960;
     v36 = 1;
   }
-  v35 = v0;
+  v35 = v0_w;
   goto LABEL_28;
 }
 

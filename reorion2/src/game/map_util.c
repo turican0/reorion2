@@ -338,6 +338,7 @@ int sub_792C3()
   int v2; // edx
   int16_t v3; // eax
   int v4; // edx
+  int16_t v4_w; // low word of v4
   int v5; // ebx
   int16_t v6; // eax
   char v7; // bl
@@ -388,8 +389,8 @@ int sub_792C3()
     *(int16_t *)((char *)&word_199BCD + v4) = -1000;
     byte_199BCF[v4] = 0;
     v5 = 14 * v3;
-    LOWORD(v4) = word_1992C0[v3++];
-    word_192FDE[v5] = v4;
+    v4_w = word_1992C0[v3++];
+    word_192FDE[v5] = v4_w;
   }
   while ( v3 < 5 );
   selectedStar_199960 = -1;
@@ -701,7 +702,6 @@ int sub_799F7(int16_t a1, int a2, _WORD *a3, int a4)
   int16_t v10; // [esp+0h] [ebp-Ch]
   uint8_t *pRec = 0;   /* vlna 88: skutecny ukazatel misto orezaneho int */
 
-  v10 = a1;   /* wave 181: v10 saved by the prologue (push eax) */
   // PORT (vlna 88): `v10` ([ebp-0Ch]) je SPILLNUTE EAX, tedy `a1` - index
   // hvezdy. asm: `enter 8, 0 / push eax`. IDA z nej udelala neinicializovanou
   // lokalku, takze `113 * v10` ukazovalo mimo pole hvezd a mapa se nevykreslila
@@ -1043,12 +1043,13 @@ int sub_79E8D( int a1)
 //----- (00079F05) --------------------------------------------------------
 int RandomPreserveSeed_79F05(unsigned int a1)
 {
+  int16_t a1_w; // low word of a1
   int v2; // edx
 
   v2 = GetRandomSeed_12484C();
-  LOWORD(a1) = Random_1247A0(a1);
+  a1_w = Random_1247A0(a1);
   SetRandomSeed_124820(v2);
-  return (int16_t)a1;
+  return a1_w;
 }
 
 

@@ -1169,12 +1169,12 @@ void DrawSelectedColonyInfo_C3B3C()
 {
   int16_t v0; // si
   int v1; // eax
+  int16_t v1_w; // low word of v1
   int16_t v2; // di
   uint8_t v3; // dl
   int16_t v4; // eax
   int v5; // edx
   char *v6; // eax
-  int16_t v7; // ax
   type_planet *v8; // eax
   char *v9; // eax
   char *v10; // eax
@@ -1205,9 +1205,9 @@ void DrawSelectedColonyInfo_C3B3C()
     v21 = 349;
     v2 = 0;
     v3 = colonies_192B18[word_182AB7].climate;
-    LOWORD(v1) = *(_WORD *)(v1 + 2);
+    v1_w = *(_WORD *)(v1 + 2);
     v22 = v3;
-    v20 = v1;
+    v20 = v1_w;
     do
     {
       /* vlna 129: asm 0xC3B7E - ecx=[ebp+var_8] se cte PRED prictenim 18,
@@ -1398,6 +1398,7 @@ char sub_C3F30(int16_t *a1, int16_t *a2)
   int16_t v7; // dx
   int16_t v8; // ax
   int v10; // eax
+  int16_t v10_w; // low word of v10
 
   if ( byte_18315F != 1 )
   {
@@ -1433,9 +1434,9 @@ LABEL_5:
       {
         v10 = 17 * colonies_192B18[word_1A0534[i]].planet;
         word_199830 = planets_1930D4[colonies_192B18[word_1A0534[i]].planet].star;
-        LOWORD(v10) = *(v10 + (uint8_t*)planets_1930D4 + 3);
+        v10_w = *(v10 + (uint8_t*)planets_1930D4 + 3);
         byte_18315F = 1;
-        word_199832 = v10;
+        word_199832 = v10_w;
         goto LABEL_19;
       }
       if ( *a1 == word_1A04E4[i] )
@@ -1670,9 +1671,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   int v3; // eax
   int v4; // eax
   int v5; // edx
-  int v6; // eax
   int v7; // eax
-  int v8; // eax
   /* PORT (vlna 121): v originale `var_200 = byte ptr -200h` a `enter 200h,0`,
      tedy 0x200-0xC = 500 B buffer (250 polozek po 2 B) - presne tolik, kolik
      jich `sub_C58D1` plni. IDA z nej udelala JEDEN bajt, takze seznam kolonii
@@ -1885,7 +1884,6 @@ int sub_C49C9(int a1, int16_t a2)
   int result; // eax
   int v14; // [esp+0h] [ebp-214h]
   _BYTE v15[500]; // [esp+4h] [ebp-210h] BYREF
-  int v16; // [esp+1F8h] [ebp-1Ch]
   int16_t v17; // [esp+1FCh] [ebp-18h]
   int16_t v18; // [esp+200h] [ebp-14h]
   int16_t v19; // [esp+204h] [ebp-10h]
@@ -1923,14 +1921,12 @@ int sub_C49C9(int a1, int16_t a2)
       if ( v8->type == 2 )
       {
         v10 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 62, lbxCachePool_193174);
-        v16 = (int16_t)v14 + 15;
         FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v10);
       }
       if ( planets_1930D4[v4].type != 1 )
         goto LABEL_13;
       v9 = (int16_t *)LbxCacheLoad_127C27(aColsysdiLbx, 63, lbxCachePool_193174);
     }
-    v16 = (int16_t)v14 + 15;
     FlicDrawCentered_C5CFF(v14 + 15, v2 + 14 + 24 * v3, v9);
 LABEL_13:
     SetColonyFont_BB04E(1u);
@@ -1958,7 +1954,6 @@ int FormatPlanetSummary_C4B98(int a1, int16_t a2, int16_t a3)
   type_planet *v8; // eax
   int v9; // edi
   int16_t v10; // dx
-  int16_t v11; // ax
   char *v12; // eax
   type_planet *v13; // eax
   char *v14; // eax

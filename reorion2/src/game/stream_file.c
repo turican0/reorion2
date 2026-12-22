@@ -346,7 +346,6 @@ int sub_139476()
   int j; // [esp+1Ch] [ebp-10h]
   int v5; // [esp+20h] [ebp-Ch]
   int v6; // [esp+24h] [ebp-8h]
-  int v7; // [esp+28h] [ebp-4h]
 
   v6 = (int)(intptr_t)dword_1C40EA;
   dword_184668 = 0;
@@ -383,7 +382,6 @@ int sub_139476()
       }
     }
   }
-  v7 = dword_184668;
   return dword_184668;
 }
 
@@ -968,7 +966,6 @@ int CloseStreamFile_13AE74(int a1)
 //----- (0013AEBB) --------------------------------------------------------
 int sub_13AEBB(int result, int a2, int a3)
 {
-  int v3; // edx
   char v4[40]; // [esp+0h] [ebp-34h] BYREF
   int16_t *v5; // [esp+28h] [ebp-Ch]
   int v6; // [esp+2Ch] [ebp-8h]
@@ -982,7 +979,6 @@ int sub_13AEBB(int result, int a2, int a3)
     result = (int)v5;
     if ( *((_DWORD *)v5 + 2) )
     {
-      v3 = v7 + 1;
       if ( v7 + 1 > *v5 )
       {
         sprintf(v4, "ERROR: Play_Sound(%d)", v7);

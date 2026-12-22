@@ -40,6 +40,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   int v7; // eax
   type_ship *v8; // ebx
   int v9; // eax
+  int16_t v9_w; // low word of v9
   int v10; // eax
   int result; // eax
   _WORD *v13; // [esp+0h] [ebp-1Ch]
@@ -75,8 +76,8 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   if ( v8->owner < 8 )
   {
     v9 = 3753 * v8->owner;
-    LOWORD(v9) = *(char *)((uint8_t*)players_197F98 + v9 + 2213);
-    v17 += v9;
+    v9_w = *(char *)((uint8_t*)players_197F98 + v9 + 2213);
+    v17 += v9_w;
     v18 = (int8_t)players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + v18;   /* 1.50 54F62: nop */
     v10 = 3753 * v8->owner;
     LOWORD(v10) = *(char *)((uint8_t*)players_197F98 + v10 + 2214);
@@ -482,7 +483,6 @@ void CreateAntaranRaider_55161( int16_t a1)
   int v7; // esi
   _BYTE *v8; // eax
   type_combat_unit *v9; // ebx
-  int v10; // eax
   int v11; // edx
   int v12; // eax
 
@@ -569,7 +569,6 @@ void CreateAntaranMarauder_5542C( int16_t a1)
   int v9; // eax
   unsigned int v10; // edx
   type_combat_unit *v11; // ebx
-  int v12; // eax
 
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Marauder");
@@ -674,7 +673,6 @@ void CreateAntaranIntruder_55738( int16_t a1)
   int v9; // eax
   unsigned int v10; // edx
   type_combat_unit *v11; // ebx
-  int v12; // eax
 
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Intruder");
@@ -801,7 +799,6 @@ void CreateAntaranInterdictor_55B12( int16_t a1)
   int v9; // eax
   unsigned int v10; // edx
   type_combat_unit *v11; // ebx
-  int v12; // eax
 
   v2 = &combatUnits_192864[a1];
   strcpy((char *)v2, "Interdictor");
@@ -936,7 +933,6 @@ void CreateAntaranHarbinger_55F67( int16_t a1)
   int v6; // eax
   unsigned int v7; // edx
   type_combat_unit *v8; // ebx
-  int v9; // eax
   int v10; // edx
   int v11; // eax
 
@@ -2801,7 +2797,6 @@ int CalcStructurePoints_58330( int16_t a1, int a2, int16_t a3)
 int sub_58387( int16_t a1, int a2, int a3, int a4)
 {
   type_ship *v4; // esi
-  int v5; // eax
   _BYTE v7[100]; // [esp-64h] [ebp-70h] BYREF
 
   v4 = &ships_197F9C[a1];
@@ -3270,7 +3265,6 @@ int sub_589D6()
 #define v44 f589D6[23]
 #define v45 f589D6[24]
 #define v46 f589D6[25]
-  _DWORD savedregs[6]; // [esp+68h] [ebp+0h] BYREF
 
   v0 = 0;
   for ( i = 0; ; players_197F98[i - 1].unknown516[2] = v27 )

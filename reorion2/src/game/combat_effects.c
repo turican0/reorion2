@@ -669,6 +669,7 @@ int sub_394F7(int a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, _WORD *a6,
   int16_t v11; // ax
   int16_t v12; // ax
   int v13; // eax
+  int16_t v13_w; // low word of v13
   int v14; // ecx
   int v16; // edx
   int16_t v17; // eax
@@ -762,8 +763,8 @@ int sub_394F7(int a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, _WORD *a6,
   }
   else
   {
-    LOWORD(v13) = combatUnits_192864[v35].unknown52 - combatUnits_192864[v8].unknown54;
-    v49 = v13;
+    v13_w = combatUnits_192864[v35].unknown52 - combatUnits_192864[v8].unknown54;
+    v49 = v13_w;
   }
   if ( (v53 & 0x80u) == 0 )
   {
@@ -1411,6 +1412,7 @@ int sub_3A3C3(int16_t *a1, int a2, int16_t a3)
   int v11; // ebx
   type_combat_unit *v12; // eax
   int v13; // eax
+  int16_t v13_w; // low word of v13
   int16_t v14; // ax
   type_combat_unit *v15; // eax
   int16_t v16; // dx
@@ -1522,9 +1524,9 @@ LABEL_8:
     {
       v13 = v12->structureDamage;
       v28 = v8;
-      LOWORD(v13) = v13 / v8;
-      *a1 = v13;
-      sub_3A19E(v13);
+      v13_w = v13 / v8;
+      *a1 = v13_w;
+      sub_3A19E(v13_w);
       combatUnits_192864[0].structureDamage = combatUnits_192864[0].structureDamage % v28;
     }
   }
@@ -2117,9 +2119,7 @@ void sub_3B077(int16_t a1, int16_t a2)
   int64_t v21; // [esp+38h] [ebp-E4h]
   hr_int128_t v22; // [esp+40h] [ebp-DCh]
   int v23; // [esp+50h] [ebp-CCh]
-  int v24; // [esp+54h] [ebp-C8h]
   int v25; // [esp+58h] [ebp-C4h]
-  int v26; // [esp+5Ch] [ebp-C0h]
   hr_int128_t v27; // [esp+60h] [ebp-BCh]
   int v28; // [esp+F4h] [ebp-28h]
   int16_t v29; // [esp+F8h] [ebp-24h]
@@ -3106,7 +3106,6 @@ void sub_3C834()
 
   for ( i = 299; i >= 0; --i )
   {
-    v1 = 26 * i + ((int)(intptr_t)combatMissiles_192B14);
     v2 = combatMissiles_192B14[i].y - 20 * combatViewY_1998F2;
     v3 = combatMissiles_192B14[i].x - 20 * combatViewX_1998F0;
     v1 = i;
@@ -3167,13 +3166,11 @@ void sub_3C892(int a1, int a2, int a3, int a4)
     v29 = v26;
     v7 = &combatUnits_192864[v29];
     LOWORD(v6) = combatUnits_192864[v29].owner;
-    v36 = v6;
     v5[v34].unknown2 = v6;
     v8 = 11 * (int16_t)v35 + ((int)(intptr_t)v7);
     v9 = 26 * v34;
     v5[v34].unknown0 = *(_WORD *)(v8 + 82);
     LOWORD(v9) = *(uint8_t *)(v8 + 84);
-    v36 = v9;
     v5[v34].unknown15 = v9;
     v5[v34].unknown17 = *(_WORD *)(v8 + 86);
     v5[v34].unknown6 = a2;
@@ -3661,7 +3658,6 @@ int sub_3D2DF(int a1, int a2, int a3)
   int64_t v54; // [esp+54h] [ebp-18h]
   int64_t v55; // [esp+5Ch] [ebp-10h] BYREF
   int64_t v56; // [esp+64h] [ebp-8h]
-  int savedregs[4]; // [esp+6Ch] [ebp+0h]
 
   DWORD2(v52) = a2;
   HIDWORD(v56) = a3;
@@ -4399,18 +4395,12 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int16_t a5)
   int v31; // [esp+0h] [ebp-1Eh] BYREF
   int v32; // [esp+4h] [ebp-1Ah]
   int v33; // [esp+8h] [ebp-16h]
-  int v34; // [esp+Ch] [ebp-12h]
   int v35; // [esp+10h] [ebp-Eh]
-  int v36; // [esp+14h] [ebp-Ah]
-  int v37; // [esp+18h] [ebp-6h]
-  int v38; // [esp+1Ch] [ebp-2h]
   int v39; // [esp+20h] [ebp+2h]
   int v40; // [esp+24h] [ebp+6h] BYREF
   int v41; // [esp+28h] [ebp+Ah]
   int v42; // [esp+2Ch] [ebp+Eh]
-  int v43; // [esp+30h] [ebp+12h]
   hr_int128_t v44; // [esp+34h] [ebp+16h] BYREF
-  int v45; // [esp+44h] [ebp+26h]
   int v46; // [esp+48h] [ebp+2Ah]
   int16_t v47; // [esp+4Ch] [ebp+2Eh]
   int v48; // [esp+50h] [ebp+32h]
@@ -4443,7 +4433,6 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int16_t a5)
   {
     v8 = v7;
     v9 = (int16_t)combatMissiles_192B14[v8].x;
-    v47 = 20;
     v59 = v9 / 20;
     if ( !IsInCombatView_3D259(v9 / 20, (int16_t)combatMissiles_192B14[v8].y / 20) )
       CenterCombatView_49D09((int16_t)combatMissiles_192B14[v8].x / 20, (int16_t)combatMissiles_192B14[v8].y / 20);
@@ -4585,7 +4574,6 @@ int16_t sub_3E598( int16_t a1, int16_t a2, int16_t a3)
   int16_t *v10; // esi
   int v11; // eax
   int v12; // edx
-  int v13; // eax
   int16_t v14 = 0; // eax
   int v16; // [esp+0h] [ebp-2Ch]
   int16_t v17; // [esp+8h] [ebp-24h]
@@ -4654,7 +4642,6 @@ int16_t sub_3E598( int16_t a1, int16_t a2, int16_t a3)
       DisableClipping_12B65C();
       v14 = ResetWindow_128BE7();
       TogglePagesWithAudio_1077D(0, 0, 0, 0);
-      v13 = v20;
       v25 += v20;
     }
     DisableClipping_12B65C();
@@ -4907,7 +4894,6 @@ int sub_3EAA5( int a1, _WORD *a2, _WORD *a3, _WORD *a4)
         v12 = v37;
         if ( !v21[v37] )
         {
-          v13 = ((int)(intptr_t)combatMissiles_192B14) + 26 * v37;
           if ( g_orion150 )   /* 1.50 03EC9C: sub_1E3623 - byte +15h kept in the table 1E34F7 */
             Hook150_Ecode(0x1E34F7)[v12] = combatMissiles_192B14[v37].unknown21;
           v20[v37 + 300] = combatMissiles_192B14[v37].x;
@@ -5013,17 +4999,12 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
   type_combat_unit *v33; // eax
   int16_t v34; // ax
   int v36[13]; // [esp+0h] [ebp-2D4h]
-  hr_int128_t v37; // [esp+34h] [ebp-2A0h]
-  int v38; // [esp+44h] [ebp-290h]
   int v39; // [esp+48h] [ebp-28Ch]
   int v40; // [esp+4Ch] [ebp-288h]
   int v41; // [esp+50h] [ebp-284h]
   int64_t v42; // [esp+54h] [ebp-280h]
-  int64_t v43; // [esp+5Ch] [ebp-278h]
-  int64_t v44; // [esp+64h] [ebp-270h]
   _WORD v45[10]; // [esp+258h] [ebp-7Ch]
   int v46; // [esp+26Ch] [ebp-68h]
-  int v47; // [esp+270h] [ebp-64h]
   int16_t v48; // [esp+274h] [ebp-60h]
   int v50; // [esp+27Ch] [ebp-58h]
   int v51; // [esp+280h] [ebp-54h]
@@ -5237,7 +5218,6 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
         while ( v64 < 300 );
         if ( !word_1998E0 )
         {
-          j = 350;
           SetWindow_128AB6(0, 0, 639, 350);
           EnableClipping_12B634();
           v26 = (_BYTE *)SetPageOff_124D41();
@@ -5245,7 +5225,6 @@ unsigned int sub_3EE0F( int a1, int a2, int a3)
           {
             for ( j = 0; j < v5; ++j )
             {
-              v47 = (int16_t)v59;
               v26 = sub_ACE08(v45[j], (int16_t)v59, (int16_t)v52);
             }
             CombatAnimationTick_2F4EE();
@@ -5370,11 +5349,8 @@ int sub_3F628( int a1, int a2, int a3, int a4)
   int result; // eax
   int v22[13]; // [esp+0h] [ebp-280h]
   hr_int128_t v23; // [esp+34h] [ebp-24Ch]
-  int v24; // [esp+44h] [ebp-23Ch]
   int v25; // [esp+48h] [ebp-238h]
-  int v26; // [esp+4Ch] [ebp-234h]
   int v27; // [esp+50h] [ebp-230h]
-  int64_t v28; // [esp+54h] [ebp-22Ch]
   int64_t v29; // [esp+5Ch] [ebp-224h]
   int64_t v30; // [esp+64h] [ebp-21Ch]
   int v31; // [esp+258h] [ebp-28h]
@@ -5579,7 +5555,6 @@ void sub_3FA61( int16_t a1, int a2, int a3)
   type_combat_unit *v10; // ebx
   int v11; // eax
   int16_t v12; // eax
-  int v13; // eax
   int v14; // [esp+0h] [ebp-14h]
   int16_t v15; // [esp+Ch] [ebp-8h]
   int16_t v16; // [esp+10h] [ebp-4h]

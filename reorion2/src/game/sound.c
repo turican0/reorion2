@@ -273,7 +273,6 @@ int sub_111D70( uint8_t a1, int a2, int a3)
 void sub_111F3E()
 {
   int v0 = 0; // eax
-  int v1 = 0; // eax
   int v2; // eax
   int i; // [esp+0h] [ebp-8h]
   int j; // [esp+0h] [ebp-8h]
@@ -317,7 +316,6 @@ void sub_111F3E()
     //     zadny mezi-lokal `v1` v originalu neexistuje.
     dword_184388 = AilInstallDigIni_140979();
     PortDebug_Checkpoint("111F3E.after_140979", dword_184388);
-    v1 = dword_184388;
     if ( dword_184388 )
     {
       OpenStreamFile_13AD33(word_1AE5D4, (int)aSoundLbx);
@@ -1331,7 +1329,6 @@ int SetStreamLbxName_1136EC(_BYTE *a1)
 int PlayStreamMusic_113765(int a1, int a2)
 {
   int v2; // eax
-  int v3; // eax
   int v5; // [esp+0h] [ebp-68h]
   _BYTE v6[80]; // [esp+4h] [ebp-64h] BYREF
   int v7; // [esp+54h] [ebp-14h]

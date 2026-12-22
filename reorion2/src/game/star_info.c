@@ -44,7 +44,6 @@ int DrawPlanetDescription_A2123(int16_t a1, int16_t a2, int16_t a3, int16_t a4, 
   int64_t v41; // rax
   int16_t *v42; // edx
   int16_t v43; // ax
-  int16_t v44; // ax
   char *v45; // eax
   int64_t v46; // rax
   char *v47; // eax
@@ -53,7 +52,6 @@ int DrawPlanetDescription_A2123(int16_t a1, int16_t a2, int16_t a3, int16_t a4, 
   type_planet *v50; // eax
   int16_t *v51; // edx
   int16_t v52; // ax
-  int v53; // eax
   int16_t v54; // eax
   int result; // eax
   int v56; // [esp-18h] [ebp-D0h]
@@ -63,7 +61,6 @@ int DrawPlanetDescription_A2123(int16_t a1, int16_t a2, int16_t a3, int16_t a4, 
   int16_t v60; // [esp+62h] [ebp-56h]
   int16_t v61; // [esp+66h] [ebp-52h]
   char var4E[79]; // [esp+6Ah] [ebp-4Eh] BYREF
-  char _B9; // [esp+B9h] [ebp+1h] BYREF
   char vars2[60]; // [esp+BAh] [ebp+2h] BYREF - up to arg_2E (ebp_real - 2Ch): 3Ch bytes (was 10, overrun by "%s (%s...")
 
   v61 = a1;   /* wave 174: var_52 = spilled eax */
@@ -246,7 +243,6 @@ LABEL_12:
       loc_52,
       a10);   /* wave 174: asm 0xA262C `mov [ebp+arg_46], eax` */
   }
-  v54 = 17 * a5 + (uint8_t*)planets_1930D4;
   if ( planets_1930D4[a5].special && planets_1930D4[a5].special != 11 )
   {
     if ( !loc_46 )
@@ -789,6 +785,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v30; // bx
   int16_t v32; // si
   int v33; // edx
+  int16_t v33_w; // low word of v33
   int16_t v34; // bx
   int16_t v35; // ax
   type_colony *v36; // eax
@@ -808,29 +805,10 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v50; // [esp+0h] [ebp-D6h]
   int v51; // [esp+0h] [ebp-D6h]
   int v52; // [esp+4h] [ebp-D2h] BYREF
-  int v53; // [esp+8h] [ebp-CEh]
-  int v54; // [esp+Ch] [ebp-CAh]
-  int v55; // [esp+10h] [ebp-C6h]
-  int v56; // [esp+14h] [ebp-C2h]
-  int v57; // [esp+18h] [ebp-BEh]
-  hr_int128_t v58; // [esp+1Ch] [ebp-BAh]
-  int64_t v59; // [esp+2Ch] [ebp-AAh]
-  int v60; // [esp+34h] [ebp-A2h]
-  int v61; // [esp+38h] [ebp-9Eh]
-  int v62; // [esp+3Ch] [ebp-9Ah]
-  int v63; // [esp+40h] [ebp-96h]
-  int v64; // [esp+44h] [ebp-92h]
-  int v65; // [esp+48h] [ebp-8Eh]
-  int v66; // [esp+4Ch] [ebp-8Ah]
-  int v67; // [esp+50h] [ebp-86h]
-  hr_int128_t v68; // [esp+54h] [ebp-82h]
-  int v69; // [esp+64h] [ebp-72h]
   char v70[80]; // [esp+68h] [ebp-6Eh] BYREF
   _BYTE v71[8]; // [esp+B8h] [ebp-1Eh] BYREF
   int v72; // [esp+C0h] [ebp-16h]
   int16_t v73; // [esp+C4h] [ebp-12h]
-  int v74; // [esp+C8h] [ebp-Eh]
-  int v75; // [esp+CCh] [ebp-Ah]
   int v76; // [esp+D0h] [ebp-6h]
   int v77; // [esp+D4h] [ebp-2h]
   int v78; // [esp+D8h] [ebp+2h]
@@ -861,7 +839,6 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v103; // [esp+13Ch] [ebp+66h]
   char v104; // [esp+140h] [ebp+6Ah]
 
-  v50 = a1;   /* wave 181: v50 saved by the prologue (push eax) */
   /* PORT (vlna 131): asm 0xA31DA - hned za `enter 140h, 0` je `push eax`,
      cimz se prvni argument ulozi na [ebp-144h] (pri fpd=6Eh tedy [ebp-D6h]).
      IDA z toho slotu udelala lokalky `v50` a `v51`, ktere uz nikdo
@@ -870,7 +847,6 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
      (`CanShowStarPlanets_A44FC(v50, ...)`) rozhodovalo podle obsahu zasobniku a panel
      soustavy na LEADERS zustaval prazdny. */
   v50 = a1;
-  v51 = a1;
   v104 = a2;
   v79 = a3;
   v102 = a4;
@@ -892,8 +868,6 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
       {
         v86 = (int16_t)a9;
         v76 = (int16_t)a8;
-        v75 = (int16_t)a7;
-        v74 = (int16_t)a6;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);
         if ( v104 )
           sub_A30C5(v102, a5, a6, a7, v76, v86, 0);   /* wave 170: asm 0xA32CC */
@@ -955,7 +929,6 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   if ( v104 )
     sub_A30C5(v102, a5, a6, a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
-  v16 = 113 * v50 + (uint8_t*)stars_19306C;
   if ( stars_19306C[v50].wormhole > -1 )
   {
     v16 = stars_19306C[v50].wormhole;
@@ -1031,8 +1004,8 @@ LABEL_29:
       v34 = v30 - 2;
       if ( v33 > -1 )
       {
-        LOWORD(v33) = planets_1930D4[v25].colony;
-        v91 = v33;
+        v33_w = planets_1930D4[v25].colony;
+        v91 = v33_w;
         if ( planets_1930D4[v25].type == 1 )
         {
           v35 = (uint8_t)byte_199EC2[v27] / 2;
@@ -1070,7 +1043,6 @@ LABEL_29:
       v43 = *(_WORD *)((uint8_t*)v41 + 4) + v93 - 2;
       if ( v41->unknown2[5] == word_1999C0 )
       {
-        v44 = v40;
         v44 = (uint8_t)byte_199EC2[v40];
         v94 = v44;
         if ( planets_1930D4[v38].type != 1 )
@@ -1090,7 +1062,7 @@ LABEL_29:
   v83 = a9;
   v85 = a7;
   v78 = (int16_t)a6;
-  sub_A3BC4((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a9, a8);
+  sub_A3BC4(v102, (int16_t)a5, a6, (int16_t)a7, (int16_t)a9, a8);
   v73 = v50;
   sub_A2C66(v50, v45, a5, v78, v85, v77);
   if ( word_1999C0 >= 2000 && word_1999C0 < 2004 )
@@ -1171,11 +1143,11 @@ int sub_A3A15( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5)
 
 
 //----- (000A3BC4) --------------------------------------------------------
-void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int16_t a6)
+void sub_A3BC4(int16_t a1, int a2, int16_t a3, int a4, int a5, int16_t a6)
 {
   int16_t v6; // di
   int v7; // eax
-  int v8 = 0; // edx
+  int16_t v8 = 0; // edx
   int16_t v9; // dx
   int v10; // ebx
   int16_t v11; // ax
@@ -1185,11 +1157,11 @@ void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int16_t a6)
   int16_t v15; // [esp+Ch] [ebp-44h]
   int16_t v16; // [esp+10h] [ebp-40h]
   int16_t v17; // [esp+28h] [ebp-28h]
-  int v18; // [esp+2Ch] [ebp-24h]
+  uint16_t v18; // [esp+2Ch] [ebp-24h]
   int16_t v19; // [esp+30h] [ebp-20h] BYREF
   int16_t v20; // [esp+34h] [ebp-1Ch] BYREF
   int v21; // [esp+38h] [ebp-18h] BYREF
-  int v22; // [esp+3Ch] [ebp-14h]
+  uint16_t v22; // [esp+3Ch] [ebp-14h]
   int v23; // [esp+40h] [ebp-10h]
   int16_t v24; // [esp+44h] [ebp-Ch]
   int16_t v25; // [esp+48h] [ebp-8h]
@@ -1208,11 +1180,9 @@ void sub_A3BC4(int a1, int a2, int a3, int a4, int a5, int16_t a6)
     v7 = word_1931C2[6 * v6];
     if ( v7 > -1 )
     {
-      HIWORD(v8) = HIWORD(v18);
-      LOWORD(v8) = word_1931BC[6 * v6] + v18;
+      v8 = word_1931BC[6 * v6] + v18;
       v24 = v8;
-      HIWORD(v8) = HIWORD(v22);
-      LOWORD(v8) = word_1931BE[6 * v6] + v22;
+      v8 = word_1931BE[6 * v6] + v22;
       v25 = v8;
       if ( word_1999C0 > 999 && word_1999C0 - 1000 == v7 )
       {
@@ -1406,7 +1376,7 @@ void sub_A404E( int a1)
   int v9; // eax
   char v10; // cl
   int16_t v11; // di
-  int v12 = 0; // edx
+  int16_t v12 = 0; // edx
   type_planet *v13; // eax
   int v14; // kr00_4
   uint16_t v15; // eax
@@ -1458,9 +1428,8 @@ void sub_A404E( int a1)
     }
     else
     {
-      HIWORD(v12) = HIWORD(planets_1930D4);
       v13 = &planets_1930D4[v11];
-      LOWORD(v12) = v13->size;
+      v12 = v13->size;
       v30 = v12;
       if ( v13->type == 2 )
         v30 = 4;
@@ -1662,11 +1631,8 @@ void ShowColonyInfo_A453F( int16_t a1)
   int v30; // [esp-4h] [ebp-536h]
   int v31; // [esp-4h] [ebp-536h]
   int16_t v32; // [esp+0h] [ebp-532h]
-  char v33; // [esp+3h] [ebp-52Fh] BYREF
   char v34[999]; // [esp+4h] [ebp-52Eh] BYREF
-  char v35; // [esp+3EBh] [ebp-147h] BYREF
   char v36[199]; // [esp+3ECh] [ebp-146h] BYREF
-  char v37; // [esp+4B3h] [ebp-7Fh] BYREF
   char v38[100]; // [esp+4B4h] [ebp-7Eh] BYREF
   _BYTE v39[80]; // [esp+518h] [ebp-1Ah] BYREF
   char v40[32]; // [esp+568h] [ebp+36h] BYREF
@@ -1835,7 +1801,6 @@ void DrawStarSystemNotes_A4989(int16_t a1, uint16_t a2, int a3, int16_t a4, int 
   int16_t v24; // [esp+0h] [ebp-72h]
   int16_t v25; // [esp+4h] [ebp-6Eh]
   char v26; // [esp+6h] [ebp-6Ch]
-  char v27; // [esp+7h] [ebp-6Bh] BYREF
   char v28[200]; // [esp+8h] [ebp-6Ah] BYREF
   _BYTE v29[8]; // [esp+D0h] [ebp+5Eh] BYREF
   int16_t v30 = 0; // [esp+D8h] [ebp+66h]
@@ -3393,6 +3358,7 @@ char sub_A6B9C(
   int16_t v39 = 0; // ebx
   unsigned int v40; // edx
   unsigned int v41; // eax
+  int16_t v41_w; // low word of v41
   unsigned int v42; // edx
   unsigned int v43; // eax
   int v44; // eax
@@ -3453,7 +3419,6 @@ char sub_A6B9C(
     a31 = 1;
     a7 = v37;
   }
-  v38 = a33;
   v39 = (a33 != -1) + 2;
   if ( a34 )
   {
@@ -3473,7 +3438,7 @@ char sub_A6B9C(
       v41 = 60;
   }
   v42 = (v36 + v41) / a11;
-  LOWORD(v41) = (a33 != -1) + 2;
+  v41_w = (a33 != -1) + 2;
   if ( v39 < v42 )
   {
     v43 = a7;
@@ -3489,10 +3454,10 @@ char sub_A6B9C(
     {
       v44 = v36;
     }
-    v41 = (v36 + v44) / (unsigned int)a11;
+    v41_w = (v36 + v44) / (unsigned int)a11;
   }
-  word_182473 = v41;
-  if ( (int16_t)v41 > 6 )
+  word_182473 = v41_w;
+  if ( v41_w > 6 )
     a11 *= 2;
   v45 = a7;
   if ( (unsigned int)a7 < 0x3C )
