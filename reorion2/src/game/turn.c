@@ -509,7 +509,7 @@ char sub_EC2AF(char *a1, type_army_bonus *a2)
   int v3; // eax
   type_leader *v4; // ecx
 
-  v3 = GetColonyLeader_DD9F2(a1);
+  v3 = GetColonyLeader_DD9F2((type_colony *)a1);
   if ( v3 == -1 )
     return v3;
   v4 = &leaders_1930DC[v3];
@@ -527,7 +527,7 @@ char sub_EC2AF(char *a1, type_army_bonus *a2)
 LABEL_7:
   if ( a2->leaderBonus > 0 )
   {
-    LOBYTE(v3) = g_orion150 ? (char)GetColonyLeader_DD9F2(a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
+    LOBYTE(v3) = g_orion150 ? (char)GetColonyLeader_DD9F2((type_colony *)a1) : a1[4];   /* 1.50 EC2B2, EC2F3: ebx = leader index */
     a2->leader = v3;
   }
   return v3;
@@ -899,7 +899,7 @@ int UpdateColonyRaces_EC97C(char *a1)
       while ( !v23 );
     }
   }
-  result = sub_DE03E((int)a1, *a1, 0);
+  result = GetFoodPerFarmer_DE03E((type_colony *)a1, *a1, 0);
   if ( !(_WORD)result )
   {
     result = 4 * (uint8_t)a1[10];

@@ -63,7 +63,7 @@ _UNKNOWN loc_BFFF4; // weak
    Obsah nacten primo z obrazu hry: tools/compare/dumpdata.py 0xDD4E1 32
    (mapovani soubor = cseg01 + 0x85654). Vsechny se INDEXUJI, takze
    zkraceni znamenalo cteni mimo pole. */
-   /* velikost planety -> pocet (sub_DEE1B) */
+   /* velikost planety -> pocet (CalcIndustry_DEE1B) */
    /* obtiznost -> bonus (sub_E03F1, index difficulty_199CB0) */
    /* klima -> obyvatelnost v % (sub_E0A18, index 0..9) */
    /* sub_E3456 */
@@ -711,7 +711,6 @@ char *off_182314 = "SCORE.LBX"; // weak
    /* vlna 122: barevna rampa z obrazu hry */
 uint16_t (*off_183554)[360] = (uint16_t (*)[360])&unk_1A8B34;   /* AI planet values [player][planet] */
 uint16_t (*off_183558)[360] = (uint16_t (*)[360])&unk_1A74B4;   /* the same with the neighbours */
-int (*funcs_DDFF0[3])() = { &sub_DE0C6, &sub_DED47, &sub_DFE77 }; // weak
 char a1200[5] = "1200"; // weak
 /* PORT (vlna 123): styly oken obrazovky INFO. Kazdy blok ma DESET bajtu
    a sub_103990 (a jeho sest dvojcat) ho kopiruje pres `movsd/movsd/movsw`
@@ -1336,6 +1335,55 @@ uint16_t* starAttackers_1AA3AC;   /* was an int dseg slot */
 uint8_t* starMonsters_1AA3B4;   /* was an int dseg slot */
 _BYTE* dword_192944;   /* was an int dseg slot */
 char* dword_1AA31C;   /* was an int dseg slot */
+char *dword_1AA32C;   /* was an int dseg slot */
+char *dword_1AA2FC;   /* was an int dseg slot */
+char *dword_1AA308;   /* was an int dseg slot */
+char *dword_1AA320;   /* was an int dseg slot */
+char *dword_1AA314;   /* was an int dseg slot */
+char *dword_1AA324;   /* was an int dseg slot */
+char *dword_1AA310;   /* was an int dseg slot */
+char *dword_1AA304;   /* was an int dseg slot */
+char *dword_1AA33C;   /* was an int dseg slot */
+char *dword_1AA318;   /* was an int dseg slot */
+char *dword_1AA2F4;   /* was an int dseg slot */
+char *dword_1AA290;   /* was an int dseg slot */
+char *dword_1AA2CC;   /* was an int dseg slot */
+char *dword_1AA2EC;   /* was an int dseg slot */
+char *dword_1AA294;   /* was an int dseg slot */
+char *dword_1AA2A8;   /* was an int dseg slot */
+char *dword_1AA2BC;   /* was an int dseg slot */
+char *dword_1AA2C4;   /* was an int dseg slot */
+char *dword_1AA2E8;   /* was an int dseg slot */
+char *dword_1AA2C8;   /* was an int dseg slot */
+char *dword_1AA2D4;   /* was an int dseg slot */
+char *dword_1AA2B0;   /* was an int dseg slot */
+char *dword_1AA2B8;   /* was an int dseg slot */
+char *dword_1AA2A4;   /* was an int dseg slot */
+char *dword_1AA298;   /* was an int dseg slot */
+char *dword_1AA2AC;   /* was an int dseg slot */
+char *dword_1AA2D8;   /* was an int dseg slot */
+char *dword_1AA29C;   /* was an int dseg slot */
+char *dword_1AA2C0;   /* was an int dseg slot */
+char *dword_1AA2DC;   /* was an int dseg slot */
+char *dword_1AA2A0;   /* was an int dseg slot */
+char *dword_1AA2E0;   /* was an int dseg slot */
+char *dword_1AA2F0;   /* was an int dseg slot */
+char *dword_1AA2B4;   /* was an int dseg slot */
+char *dword_1AA260;   /* was an int dseg slot */
+char *dword_1AA288;   /* was an int dseg slot */
+char *dword_1AA258;   /* was an int dseg slot */
+char *dword_1AA28C;   /* was an int dseg slot */
+char *dword_1AA270;   /* was an int dseg slot */
+char *dword_1AA264;   /* was an int dseg slot */
+char *dword_1AA274;   /* was an int dseg slot */
+char *dword_1AA284;   /* was an int dseg slot */
+char *dword_1AA254;   /* was an int dseg slot */
+char *dword_1AA26C;   /* was an int dseg slot */
+char *dword_1AA280;   /* was an int dseg slot */
+char *dword_1AA27C;   /* was an int dseg slot */
+char *dword_1AA268;   /* was an int dseg slot */
+char *dword_1AA278;   /* was an int dseg slot */
+char *dword_1AA25C;   /* was an int dseg slot */
 char* dword_1AA2E4;   /* was an int dseg slot */
 char* dword_1AA2F8;   /* was an int dseg slot */
 char* dword_1AA330;   /* was an int dseg slot */

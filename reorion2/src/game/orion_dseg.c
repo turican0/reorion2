@@ -3206,9 +3206,9 @@ static const uint32_t dsegDataFixups[][2] = {
 /* LE relocations to code: slot offset, port function. The original also
    points at 38 labels inside functions (jump tables); those stay 0. */
 static const struct { uint32_t slot; void *target; } dsegCodeFixups[] = {
-  { 0x0B55C, (void *)sub_DE0C6 },
-  { 0x0B560, (void *)sub_DED47 },
-  { 0x0B564, (void *)sub_DFE77 },
+  { 0x0B55C, (void *)GetRaceFood_DE0C6 },
+  { 0x0B560, (void *)GetRaceIndustry_DED47 },
+  { 0x0B564, (void *)GetRaceResearch_DFE77 },
   { 0x0BE37, (void *)sub_108029 },
   { 0x0BEC5, (void *)sub_108E63 },
   { 0x0C0A3, (void *)sub_10CDC1 },

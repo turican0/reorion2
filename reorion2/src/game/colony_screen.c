@@ -5377,17 +5377,17 @@ LABEL_28:
     }
     if ( (_WORD)a1 == word_182AEB )
     {
-      sub_DEB1D(curColony_19F7A8);
+      ShowFood_DEB1D(curColony_19F7A8);
       goto LABEL_27;
     }
     if ( (_WORD)a1 == word_182AED )
     {
-      sub_DF518(curColony_19F7A8);
+      ShowIndustry_DF518(curColony_19F7A8);
       goto LABEL_27;
     }
     if ( (_WORD)a1 == word_182AEF )
     {
-      sub_E03C3(curColony_19F7A8);
+      ShowResearch_E03C3(curColony_19F7A8);
       goto LABEL_27;
     }
     if ( (_WORD)a1 == word_182AD7 )

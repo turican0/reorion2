@@ -811,9 +811,9 @@ int sub_D2CAE(type_colony *a1, type_player *a2)
   gas = planet->climate == 5 || planet->climate == 6;                            /* var_4 */
   if ( a1->isOutpost )
     return (uint16_t)sub_D2AEA(a1, a2);   /* D2D63, eax of sub_D2AEA */
-  r1 = (int16_t)sub_DE0C6((char *)a1, pidx, owner, 0) / 2;                       /* var_18 */
-  r2 = (int16_t)sub_DED47((char *)a1, pidx, owner, 0);                           /* var_14 */
-  r3 = (int16_t)sub_DFE77((char *)a1, pidx, owner, 0);
+  r1 = GetRaceFood_DE0C6(a1, pidx, owner, NULL) / 2;                       /* var_18 */
+  r2 = GetRaceIndustry_DED47(a1, pidx, owner, NULL);                           /* var_14 */
+  r3 = GetRaceResearch_DFE77(a1, pidx, owner, NULL);
   v = r2 + r3;
   if ( opl->traits[18] )
     v *= 6;
@@ -2341,9 +2341,9 @@ int sub_D6125(type_colony *a1, uint32_t *a2)
   int v4; // edi
   int v5; // eax
 
-  v3 = sub_DDFD3(a1, a2, 0);
+  v3 = GetColonistOutput_DDFD3(a1, a2, 0);
   v4 = v3;
-  v5 = sub_DDFD3(a1, a2, 1);
+  v5 = GetColonistOutput_DDFD3(a1, a2, 1);
   return v4 - v5;
 }
 
@@ -2365,19 +2365,19 @@ int sub_D614D(uint32_t *a1, uint32_t *a2)
   int16_t v15; // [esp+4h] [ebp-4h]
 
   v3 = dword_1AA224;
-  v4 = sub_DDFD3(dword_1AA224, a1, 0);
+  v4 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
   v14 = v4;
-  v5 = sub_DDFD3(v3, a1, 1);
+  v5 = GetColonistOutput_DDFD3(v3, a1, 1);
   v13 = v14 - v5;
   v6 = dword_1AA224;
-  v7 = sub_DDFD3(dword_1AA224, a2, 0);
+  v7 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
   v15 = v7;
-  v8 = sub_DDFD3(v6, a2, 1);
+  v8 = GetColonistOutput_DDFD3(v6, a2, 1);
   if ( v15 - v8 != v13 )
     return (int16_t)(v15 - v8) - v13;
-  v9 = sub_DDFD3(dword_1AA224, a1, 0);
+  v9 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
   v10 = v9;
-  v11 = sub_DDFD3(dword_1AA224, a2, 0);
+  v11 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
   return v10 - v11;
 }
 
@@ -2459,10 +2459,10 @@ int sub_D6315(uint32_t *a1, uint32_t *a2)
   int v5; // eax     D(a2, 2)
   int v6; // edx
 
-  v2 = sub_DDFD3(dword_1AA224, a1, 1);
-  v3 = sub_DDFD3(dword_1AA224, a2, 1);
-  v4 = sub_DDFD3(dword_1AA224, a1, 2);
-  v5 = sub_DDFD3(dword_1AA224, a2, 2);
+  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
+  v3 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
+  v4 = GetColonistOutput_DDFD3(dword_1AA224, a1, 2);
+  v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2);
   v5 -= v3;
   v6 = v4 - v2;
   if ( (int16_t)v6 != (int16_t)v5 )
@@ -2487,12 +2487,12 @@ int sub_D63A6(uint32_t *a1, uint32_t *a2)
 
   if ( !dword_1AA224->foodPerFarmer )
     return sub_D6315(a1, a2);
-  v2 = sub_DDFD3(dword_1AA224, a1, 0);
-  v3 = sub_DDFD3(dword_1AA224, a1, 1);
-  v4 = v2 + sub_DDFD3(dword_1AA224, a1, 2) - 2 * v3;
-  v5 = sub_DDFD3(dword_1AA224, a2, 0);
-  v6 = sub_DDFD3(dword_1AA224, a2, 1);
-  v7 = sub_DDFD3(dword_1AA224, a2, 2) + v5 - 2 * v6;
+  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
+  v3 = GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
+  v4 = v2 + GetColonistOutput_DDFD3(dword_1AA224, a1, 2) - 2 * v3;
+  v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
+  v6 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
+  v7 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2) + v5 - 2 * v6;
   if ( (int16_t)v7 != (int16_t)v4 )
     return (int16_t)v7 - (int16_t)v4;
   if ( (int16_t)v2 != (int16_t)v5 )
@@ -2523,12 +2523,12 @@ void sub_D648A(uint8_t *a1)
   }
   else
   {
-    v5 = sub_DDFD3(v2, &v2->colonists[v3], 2);
+    v5 = GetColonistOutput_DDFD3(v2, &v2->colonists[v3], 2);
     v10 = v5;
-    v6 = sub_DDFD3(v2, &v2->colonists[v3], 1);
+    v6 = GetColonistOutput_DDFD3(v2, &v2->colonists[v3], 1);
     *((_WORD *)a1 + 4) = v10 - v6;
-    v7 = sub_DDFD3(v2, &v2->colonists[a1[5] - 1], 2);
-    v8 = sub_DDFD3(v2, &v2->colonists[a1[5] - 1], 1);
+    v7 = GetColonistOutput_DDFD3(v2, &v2->colonists[a1[5] - 1], 2);
+    v8 = GetColonistOutput_DDFD3(v2, &v2->colonists[a1[5] - 1], 1);
     *((_WORD *)a1 + 5) = v7 - v8;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
@@ -2727,11 +2727,11 @@ int sub_D682A(uint8_t *a1, _DWORD *a2)
   int result; // eax
   int16_t v8; // ax
 
-  v3 = sub_DDFD3(&colonies_192B18[*a1], a2, 0);
+  v3 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 0);
   v4 = v3;
   if ( (*a2 & 0x180) == 0x80 )
   {
-    v5 = sub_DDFD3(&colonies_192B18[*a1], a2, 1);
+    v5 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 1);
     v6 = v4 - v5;
     result = v6;
     if ( a1[7] < colonies_192B18[*a1].pollution )
@@ -2739,7 +2739,7 @@ int sub_D682A(uint8_t *a1, _DWORD *a2)
   }
   else
   {
-    v8 = sub_DDFD3(&colonies_192B18[*a1], a2, 2);
+    v8 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 2);
     return v4 - v8;
   }
   return result;
@@ -2757,27 +2757,27 @@ int sub_D68CB(_DWORD *a1, _DWORD *a2)
   unsigned int v6; // eax
   unsigned int v7; // edx
 
-  v2 = (int16_t)sub_DDFD3(dword_1AA224, a1, 0);
-  v3 = (int16_t)sub_DDFD3(dword_1AA224, a2, 0);
+  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
+  v3 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
   if ( (*a1 & 0x180) == 0x80 )
   {
-    v4 = v2 - (int16_t)sub_DDFD3(dword_1AA224, a1, 1);
+    v4 = v2 - GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
     if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
       v4 += 1000;
   }
   else
   {
-    v4 = v2 - (int16_t)sub_DDFD3(dword_1AA224, a1, 2);
+    v4 = v2 - GetColonistOutput_DDFD3(dword_1AA224, a1, 2);
   }
   if ( (*a2 & 0x180) == 0x80 )
   {
-    v5 = v3 - (int16_t)sub_DDFD3(dword_1AA224, a2, 1);
+    v5 = v3 - GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
     if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
       v5 += 1000;
   }
   else
   {
-    v5 = v3 - (int16_t)sub_DDFD3(dword_1AA224, a2, 2);
+    v5 = v3 - GetColonistOutput_DDFD3(dword_1AA224, a2, 2);
   }
   if ( v4 != v5 )
     return v5 - v4;

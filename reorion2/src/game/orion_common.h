@@ -5315,59 +5315,40 @@ int sub_DD351( int a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove 
 int sub_DD3B8(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_DD42A(char *a1);
 void sub_DD42A(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: unsigned int sub_DD4FD(char *a1);
-unsigned int sub_DD4FD(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int GetColonyLeader_DD9F2(char *a1);
-int GetColonyLeader_DD9F2(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 char *FormatSignedFraction_DDA36(int a1, int a2);
+char *SetColonyTexts_DD4FD(char *text);
+int GetColonyLeader_DD9F2(const type_colony *colony);
+/* what a colony produces */
+extern int GetGravityFactor_DDF2C();   /* K&R: the generated 1.50 code passes a third argument */
+int16_t GetColonistOutput_DDFD3(const type_colony *colony, const uint32_t *colonist, int job);
+int16_t GetFoodPerFarmer_DE03E(const type_colony *colony, int player, type_production *production);
+int16_t GetRaceFood_DE0C6(const type_colony *colony, int player, int race, type_production *production);
+int16_t GetUnitOutput_DE22C(const type_colony *colony, const uint32_t *colonist, int job, type_production *production);
+int16_t CalcProduction_DE280(const type_colony *colony, int job, type_production *production);
+void CalcFood_DE664(type_colony *colony, char *text);
+void ShowFood_DEB1D(int16_t colonyId);
+int16_t GetIndustryPerWorker_DEC95(const type_colony *colony, int player, type_production *production);
+int16_t GetRaceIndustry_DED47(const type_colony *colony, int player, int race, type_production *production);
+void CalcIndustry_DEE1B(type_colony *colony, char *text);
+void ShowIndustry_DF518(int16_t colonyId);
+void CalcIndustryConsumption_DF546(type_colony *colony);
+void ReplicateFood_DF66F(type_colony *colony);
+int16_t GetResearchPerScientist_DFDC6(const type_colony *colony, int player, type_production *production);
+int16_t GetRaceResearch_DFE77(const type_colony *colony, int player, int race, type_production *production);
+void CalcResearch_DFF74(type_colony *colony, char *text);
+void ShowResearch_E03C3(int16_t colonyId);
 // plna signatura: int sub_DDAD4(int a1);
 extern int sub_DDAD4();
 // plna signatura: void sub_DDB25(char *a1, char *a2);
 void sub_DDB25(char *a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t sub_DDEFB( int a1);
 extern int16_t sub_DDEFB();
-// plna signatura: int sub_DDF2C(int a1, int a2, int a3);
-extern int sub_DDF2C();
-// plna signatura: int sub_DDFD3(char *a1, int a2, int a3);
-int sub_DDFD3(type_colony *a1, uint32_t *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_DE03E(int a1, int a2, int a3);
-extern int sub_DE03E();
-// plna signatura: int sub_DE0C6(char *a1, int a2, int a3, int a4);
-int sub_DE0C6(char *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_DE22C(char *a1, _WORD *a2, int a3, int a4);   /* vlna 89j */
-extern int sub_DE22C();
-// plna signatura: int sub_DE280(char *a1, int a2, void *a3);
-int sub_DE280(char *a1, int a2, void *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_DE664(int a1, char *a2);
-char sub_DE664(int a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DEB1D( int a1);
-extern void sub_DEB1D();
 // plna signatura: void sub_DEB4B(uint8_t *a1);
 void sub_DEB4B(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_DEC95(int a1, int a2, int a3);
-extern int sub_DEC95();
-// plna signatura: int sub_DED47(char *a1, int a2, int a3, int a4);
-int sub_DED47(char *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_DEE1B(char *a1, char *a2);
-char sub_DEE1B(char *a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DF518( int a1);
-extern void sub_DF518();
-// plna signatura: void sub_DF546(uint8_t *a1);
-void sub_DF546(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DF66F(int a1);
-extern void sub_DF66F();
 // plna signatura: int IsColonyBlockaded_DF8C1(int a1);
 int IsColonyBlockaded_DF8C1(type_colony *a1);
 // plna signatura: void sub_DF8F0( int a1, char *a2, int a3);
 void sub_DF8F0( int a1, char *a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_DFDC6(int a1, int a2, int a3);
-extern int sub_DFDC6();
-// plna signatura: int sub_DFE77(char *a1, int a2, int a3, int a4);
-int sub_DFE77(char *a1, int a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_DFF74(int a1, char *a2);
-void sub_DFF74(int a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_E03C3( int a1);
-extern void sub_E03C3();
 // plna signatura: void sub_E03F1(char *a1, char *a2);
 void sub_E03F1(char *a1, char *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_E08C8( int a1);
@@ -12547,32 +12528,12 @@ void BombardColony_DD2F2(int a1);
 int sub_DD351(char a1, char *a2);
 int sub_DD3B8(char *a1);
 void sub_DD42A(char *a1);
-unsigned int sub_DD4FD(char *a1);
-int GetColonyLeader_DD9F2(char *a1);
 int sub_DDAD4(int a1);
 void sub_DDB25(char *a1, char *a2);
 int16_t sub_DDEFB(int16_t a1);
-int sub_DDF2C(int a1, int16_t a2, int a3);
-int sub_DDFD3(char *a1, int a2, int16_t a3);
-int sub_DE03E(int a1, int16_t a2, int a3);
-int sub_DE0C6(char *a1, int16_t a2, int16_t a3, int a4);
-int sub_DE22C(char *a1, _WORD *a2, int16_t a3, int a4);
-int sub_DE280(char *a1, int a2, void *a3);
-char sub_DE664(int a1, char *a2);
-void sub_DEB1D(int16_t a1);
 void sub_DEB4B(uint8_t *a1);
-int sub_DEC95(int a1, int16_t a2, int a3);
-int sub_DED47(char *a1, int16_t a2, int16_t a3, int a4);
-char sub_DEE1B(char *a1, char *a2);
-void sub_DF518(int16_t a1);
-void sub_DF546(uint8_t *a1);
-void sub_DF66F(int a1);
 int IsColonyBlockaded_DF8C1(int a1);
 // void sub_DF8F0(int16_t a1, char *a2, int a3);
-int sub_DFDC6(int a1, int a2, int a3);
-int sub_DFE77(char *a1, int16_t a2, int16_t a3, int a4);
-void sub_DFF74(int a1, char *a2);
-void sub_E03C3(int16_t a1);
 void sub_E03F1(char *a1, char *a2);
 void sub_E08C8(int16_t a1);
 int sub_E08F6(char *a1);
@@ -15146,7 +15107,6 @@ extern char *off_182314;
 #define byte_1823E9 (byte_1823E0[9])
 extern uint16_t (*off_183554)[360];
 extern uint16_t (*off_183558)[360];
-extern int (*funcs_DDFF0[3])();
 extern char a1200[5];
 extern char *off_183871[21];
 extern char *off_183899[11];
@@ -15407,6 +15367,55 @@ extern uint16_t* starAttackers_1AA3AC;
 extern uint8_t* starMonsters_1AA3B4;
 extern _BYTE* dword_192944;
 extern char* dword_1AA31C;
+extern char *dword_1AA32C;
+extern char *dword_1AA2FC;
+extern char *dword_1AA308;
+extern char *dword_1AA320;
+extern char *dword_1AA314;
+extern char *dword_1AA324;
+extern char *dword_1AA310;
+extern char *dword_1AA304;
+extern char *dword_1AA33C;
+extern char *dword_1AA318;
+extern char *dword_1AA2F4;
+extern char *dword_1AA290;
+extern char *dword_1AA2CC;
+extern char *dword_1AA2EC;
+extern char *dword_1AA294;
+extern char *dword_1AA2A8;
+extern char *dword_1AA2BC;
+extern char *dword_1AA2C4;
+extern char *dword_1AA2E8;
+extern char *dword_1AA2C8;
+extern char *dword_1AA2D4;
+extern char *dword_1AA2B0;
+extern char *dword_1AA2B8;
+extern char *dword_1AA2A4;
+extern char *dword_1AA298;
+extern char *dword_1AA2AC;
+extern char *dword_1AA2D8;
+extern char *dword_1AA29C;
+extern char *dword_1AA2C0;
+extern char *dword_1AA2DC;
+extern char *dword_1AA2A0;
+extern char *dword_1AA2E0;
+extern char *dword_1AA2F0;
+extern char *dword_1AA2B4;
+extern char *dword_1AA260;
+extern char *dword_1AA288;
+extern char *dword_1AA258;
+extern char *dword_1AA28C;
+extern char *dword_1AA270;
+extern char *dword_1AA264;
+extern char *dword_1AA274;
+extern char *dword_1AA284;
+extern char *dword_1AA254;
+extern char *dword_1AA26C;
+extern char *dword_1AA280;
+extern char *dword_1AA27C;
+extern char *dword_1AA268;
+extern char *dword_1AA278;
+extern char *dword_1AA25C;
 extern char* dword_1AA2E4;
 extern char* dword_1AA2F8;
 extern char* dword_1AA330;

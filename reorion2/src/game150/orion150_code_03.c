@@ -1307,13 +1307,13 @@ LABEL_22:
     v12 = sprintf(a5, "%s", aT1565) + a5;
     v13 = sprintf(v12, "%s", byte_179F6E) + v12;
     if ( *(_DWORD *)(a4 - 64) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 64), (char *)dword_1AA2AC);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 64), (char *)((int)(intptr_t)dword_1AA2AC));
     if ( a2 > 0 )
       v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)((int)(intptr_t)dword_1AA334));
     if ( a2 < 0 )
       v13 += sprintf(v13, "\t%+d\t%s\r", a2, (char *)((int)(intptr_t)dword_1AA340));
     if ( *(_DWORD *)(a4 - 4) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 4), (char *)dword_1AA2D8);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 4), (char *)((int)(intptr_t)dword_1AA2D8));
     if ( *(_DWORD *)(a4 - 16) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 16), (char *)((int)(intptr_t)dword_1AA328));
     if ( *(_DWORD *)(a4 - 20) )
@@ -1325,9 +1325,9 @@ LABEL_22:
     if ( *(_DWORD *)(a4 - 12) )
       v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 12), (char *)((int)(intptr_t)dword_1AA2D0));
     if ( *(_DWORD *)(a4 - 8) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 8), (char *)dword_1AA29C);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(_DWORD *)(a4 - 8), (char *)((int)(intptr_t)dword_1AA29C));
     if ( *(_WORD *)(a6 + 295) )
-      v13 += sprintf(v13, "\t%+d\t%s\r", *(int16_t *)(a6 + 295), (char *)dword_1AA2C0);
+      v13 += sprintf(v13, "\t%+d\t%s\r", *(int16_t *)(a6 + 295), (char *)((int)(intptr_t)dword_1AA2C0));
     sprintf(v13, asc_179F93);
     JUMPOUT(0xDEB08);
   }
@@ -1338,12 +1338,12 @@ LABEL_22:
 // 17EC93: using guessed type _UNKNOWN *off_17EC93;
 // 17ED64: using guessed type _UNKNOWN *off_17ED64;
 // 17EE22: using guessed type _UNKNOWN *off_17EE22;
-// 1AA29C: using guessed type int dword_1AA29C;
-// 1AA2AC: using guessed type int dword_1AA2AC;
-// 1AA2C0: using guessed type int dword_1AA2C0;
+// 1AA29C: using guessed type int ((int)(intptr_t)dword_1AA29C);
+// 1AA2AC: using guessed type int ((int)(intptr_t)dword_1AA2AC);
+// 1AA2C0: using guessed type int ((int)(intptr_t)dword_1AA2C0);
 // 1AA2D0: using guessed type int ((int)(intptr_t)dword_1AA2D0);
-// 1AA2D8: using guessed type int dword_1AA2D8;
-// 1AA2DC: using guessed type int dword_1AA2DC;
+// 1AA2D8: using guessed type int ((int)(intptr_t)dword_1AA2D8);
+// 1AA2DC: using guessed type int ((int)(intptr_t)dword_1AA2DC);
 // 1AA328: using guessed type int ((int)(intptr_t)dword_1AA328);
 // 1AA334: using guessed type int ((int)(intptr_t)dword_1AA334);
 // 1AA340: using guessed type int ((int)(intptr_t)dword_1AA340);

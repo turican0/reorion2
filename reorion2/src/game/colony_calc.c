@@ -984,7 +984,7 @@ LABEL_3:
       v30 = 0;
       continue;
     }
-    v39 = GetColonyLeader_DD9F2(((char *)a1));
+    v39 = GetColonyLeader_DD9F2(a1);
     v23 = (int8_t)players_197F98[v38].traits[1] + 100;
     v24 = &players_197F98[*((char *)a1)];
     v31 = 0;
@@ -1060,7 +1060,7 @@ int UpdateColonyClimate_E1CED(char *a1)
     if ( b && !v2 && a1[0x136 + b] )
       a1[226] = 2;
   }
-  result = sub_DE03E((int)a1, *a1, 0);
+  result = GetFoodPerFarmer_DE03E((type_colony *)a1, *a1, NULL);
   if ( (_WORD)result )
     a1[224] = -1;
   else
@@ -1077,23 +1077,23 @@ void RecalculateColony_E1D59(type_colony *a1)
   int16_t v4; // ax
 
   memset(((char *)a1) + 239, 0, 4);
-  a1->foodPerFarmer = sub_DE03E((int)((char *)a1), a1->owner, 0);
+  a1->foodPerFarmer = GetFoodPerFarmer_DE03E(a1, a1->owner, NULL);
   UpdateColonyClimate_E1CED(((char *)a1));
-  v2 = sub_DEC95((int)((char *)a1), a1->owner, 0);
+  v2 = GetIndustryPerWorker_DEC95(a1, a1->owner, NULL);
   v3 = a1->owner;
   a1->industryPerWorker = v2;
-  a1->researchPerScientist = sub_DFDC6((int)((char *)a1), v3, 0);
+  a1->researchPerScientist = GetResearchPerScientist_DFDC6(a1, v3, NULL);
   sub_DDB25(((char *)a1), 0);
-  sub_DF546((uint8_t *)((char *)a1));
-  sub_DEE1B(((char *)a1), 0);
-  sub_DE664((int)((char *)a1), 0);
+  CalcIndustryConsumption_DF546(a1);
+  CalcIndustry_DEE1B(a1, NULL);
+  CalcFood_DE664(a1, NULL);
   sub_DEB4B((uint8_t *)((char *)a1));
-  sub_DF66F((int)((char *)a1));
+  ReplicateFood_DF66F(a1);
   v4 = (uint8_t)(int8_t)a1->industryConsumption;
   if ( v4 >= (int16_t)a1->netIndustry )
     v4 = a1->netIndustry;
   a1->industryConsumed = v4;
-  sub_DFF74((int)((char *)a1), 0);
+  CalcResearch_DFF74(a1, NULL);
   sub_E08F6(((char *)a1));
   sub_E03F1(((char *)a1), 0);
   sub_E094F((int)((char *)a1));
@@ -1410,29 +1410,29 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   }
   if ( a2 )
   {
-    v13 = sprintf(a2, "%d %s\n", 5, (char *)dword_1AA2E0) + a2;
+    v13 = sprintf(a2, "%d %s\n", 5, dword_1AA2E0) + a2;
     if ( v9 )
     {
       if ( v9 == 1 )
-        v14 = sprintf(v13, (char *)dword_1AA2B4, Hook150_Mul8(1, 1, 0x23CEF9));   /* 1.50 E2266 */
+        v14 = sprintf(v13, dword_1AA2B4, Hook150_Mul8(1, 1, 0x23CEF9));   /* 1.50 E2266 */
       else
-        v14 = sprintf(v13, (char *)dword_1AA2F0, Hook150_Mul8(v9, v9, 0x23CEF9), v9);   /* 1.50 E2279 */
+        v14 = sprintf(v13, dword_1AA2F0, Hook150_Mul8(v9, v9, 0x23CEF9), v9);   /* 1.50 E2279 */
       v13 += v14;
     }
     if ( v39 )
     {
       if ( v39 == 1 )
-        v15 = sprintf(v13, (char *)dword_1AA288, 2);
+        v15 = sprintf(v13, dword_1AA288, 2);
       else
-        v15 = sprintf(v13, (char *)dword_1AA260, Hook150_Mul8(2 * v39, (int)((uint32_t)(2 * v39) >> 1), 0x23CEFA), v39);   /* 1.50 E22B2 */
+        v15 = sprintf(v13, dword_1AA260, Hook150_Mul8(2 * v39, (int)((uint32_t)(2 * v39) >> 1), 0x23CEFA), v39);   /* 1.50 E22B2 */
       v13 += v15;
     }
     if ( v10 )
     {
       if ( v10 == 1 )
-        v16 = sprintf(v13, (char *)dword_1AA28C, 3);
+        v16 = sprintf(v13, dword_1AA28C, 3);
       else
-        v16 = sprintf(v13, (char *)dword_1AA258, Hook150_Mul8(3 * v10, v10, 0x23CEFB), v10);   /* 1.50 E22E4 */
+        v16 = sprintf(v13, dword_1AA258, Hook150_Mul8(3 * v10, v10, 0x23CEFB), v10);   /* 1.50 E22E4 */
       v13 += v16;
     }
     if ( v40 )
@@ -1440,11 +1440,11 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     if ( v41 )
       v13 += sprintf(v13, "%d : %s\n", v41, (char *)&leaders_1930DC[v42]);
     if ( v44 )
-      v13 += sprintf(v13, "%d %s\n", v44, (char *)dword_1AA270);
+      v13 += sprintf(v13, "%d %s\n", v44, dword_1AA270);
     if ( v38 )
-      v13 += sprintf(v13, "%d %s\n", v38, (char *)dword_1AA264);
+      v13 += sprintf(v13, "%d %s\n", v38, dword_1AA264);
     if ( *(int16_t *)(a1 + 58) > 5 )
-      v13 += sprintf(v13, "%d %s\n", *(int16_t *)(a1 + 58), (char *)dword_1AA274);
+      v13 += sprintf(v13, "%d %s\n", *(int16_t *)(a1 + 58), dword_1AA274);
     a2 = sprintf(v13, asc_179FF1) + v13;
   }
   if ( *(int16_t *)(a1 + 56) > 0 )
@@ -1482,11 +1482,11 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
       {
         v43 = g_orion150 ? Hook150_Eseg(0x23CDF0)[v20] : v20 + 1;   /* 1.50 0E2452: sub_1E18E4 */
         if ( v36[v21] == 1 )
-          v23 = sprintf(a2, (char *)dword_1AA284, v43, shipSizeNameA_18003A[v22 / 36]);   /* vlna 81 */
+          v23 = sprintf(a2, dword_1AA284, v43, shipSizeNameA_18003A[v22 / 36]);   /* vlna 81 */
         else
           v23 = sprintf(
                   a2,
-                  (char *)dword_1AA254,
+                  dword_1AA254,
                   v43 * v36[v21],
                   v36[v21],
                   shipSizeNameB_18003E[v22 / 36]);   /* vlna 81 */
@@ -1500,15 +1500,15 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     if ( v46 )
     {
       if ( v46 == 1 )
-        v24 = sprintf(a2, (char *)dword_1AA26C, Hook150_1E18EF(1, v46));   /* 1.50 E24BD */
+        v24 = sprintf(a2, dword_1AA26C, Hook150_1E18EF(1, v46));   /* 1.50 E24BD */
       else
-        v24 = sprintf(a2, (char *)dword_1AA280, Hook150_1E18EF(v46, v46), v46);   /* 1.50 E24D4 */
+        v24 = sprintf(a2, dword_1AA280, Hook150_1E18EF(v46, v46), v46);   /* 1.50 E24D4 */
       a2 += v24;
     }
     if ( *(_WORD *)(a1 + 60) == 1 )
-      v25 = (char *)dword_1AA27C;
+      v25 = dword_1AA27C;
     else
-      v25 = (char *)dword_1AA268;
+      v25 = dword_1AA268;
     v26 = sprintf(a2, "%d %s\n", *(int16_t *)(a1 + 60), v25) + a2;
     a2 = sprintf(v26, asc_179FF1) + v26;
   }
@@ -1527,7 +1527,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
         sprintf(
           a2,
           "(%s %d * %d + %d * %d : %d BC)\n",
-          (char *)dword_1AA278,
+          dword_1AA278,
           0,
           *(int16_t *)(a1 + 58),
           v29,
@@ -1538,7 +1538,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
     {
       *(_WORD *)(a1 + 188) = 0;
       if ( a2 )
-        sprintf(a2, "(%s 0 BC)\n", (char *)dword_1AA278);
+        sprintf(a2, "(%s 0 BC)\n", dword_1AA278);
     }
   }
   else

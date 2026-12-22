@@ -352,7 +352,7 @@ unsigned int LoadRStrings_FECDA()
 
   sprintf(v7, "rstring%d.lbx", (uint8_t)language_199CAE);
   LbxLoadRecordsTo_126C91(v7, 0, rStringsData_1AB510, 0, 1u, 6500);
-  v0 = (char *)sub_DD4FD(rStringsData_1AB510);
+  v0 = SetColonyTexts_DD4FD(rStringsData_1AB510);
   v1 = (char *)sub_E6828(v0);
   v2 = (char *)sub_EE4A1(v1);
   v3 = (char *)sub_F5883(v2);

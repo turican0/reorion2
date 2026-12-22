@@ -448,10 +448,6 @@ static unsigned int read_word_18348E() { return (unsigned int)word_18348E; }
 static unsigned int read_dword_183550() { return (unsigned int)dword_183550; }
 static unsigned int read_dword_183568() { return (unsigned int)dword_183568; }
 static unsigned int read_byte_18356C() { return (unsigned int)byte_18356C; }
-static unsigned int read_dword_18356D() { return (unsigned int)dword_18356D; }
-static unsigned int read_byte_183571() { return (unsigned int)byte_183571; }
-static unsigned int read_dword_183572() { return (unsigned int)dword_183572; }
-static unsigned int read_byte_183576() { return (unsigned int)byte_183576; }
 static unsigned int read_byte_183578() { return (unsigned int)byte_183578; }
 static unsigned int read_byte_183579() { return (unsigned int)byte_183579; }
 static unsigned int read_byte_183608() { return (unsigned int)byte_183608; }
@@ -3381,10 +3377,6 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_183550", 0x183550, read_dword_183550 },
     { "dword_183568", 0x183568, read_dword_183568 },
     { "byte_18356C", 0x18356C, read_byte_18356C },
-    { "dword_18356D", 0x18356D, read_dword_18356D },
-    { "byte_183571", 0x183571, read_byte_183571 },
-    { "dword_183572", 0x183572, read_dword_183572 },
-    { "byte_183576", 0x183576, read_byte_183576 },
     { "byte_183578", 0x183578, read_byte_183578 },
     { "byte_183579", 0x183579, read_byte_183579 },
     { "byte_183608", 0x183608, read_byte_183608 },
@@ -5867,4 +5859,4 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_1B9E2B", 0x1B9E2B, read_dword_1B9E2B },
     { "word_1B9E2F", 0x1B9E2F, read_word_1B9E2F },
 };
-static const int g_watch_symbols_count = 2934;
+static const int g_watch_symbols_count = 2930;

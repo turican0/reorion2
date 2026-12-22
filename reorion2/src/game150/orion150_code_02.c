@@ -884,7 +884,7 @@ LABEL_51:
     a4 -= 4;
     if ( (*(_BYTE *)(a4 + 1) & 2) != 0 && *(_DWORD *)a4 << 23 >> 30 == *(_WORD *)(a3 - 16) )
     {
-      v4 = 4 - sub_DDF2C((int)v20, *(_WORD *)a4 & 0xF, a2);
+      v4 = 4 - GetGravityFactor_DDF2C((int)v20, *(_WORD *)a4 & 0xF, a2);
       v5 = *(_BYTE *)(a3 - 12);
       *(_DWORD *)(a3 - 24) = v4;
       *(_BYTE *)(a3 - 8) = v5;
@@ -893,7 +893,7 @@ LABEL_51:
         v6 = a3 - 1236;
       else
         v6 = 0;
-      a1 = sub_DE22C(v20, (_WORD *)a4, *(_WORD *)(a3 - 16), v6);
+      a1 = GetUnitOutput_DE22C(v20, (_WORD *)a4, *(_WORD *)(a3 - 16), v6);
       if ( *(_DWORD *)(a3 - 36) )
       {
         *(_DWORD *)(a3 - 636) += *(_DWORD *)(a3 - 1236);

@@ -308,21 +308,21 @@ int sub_112399(int a1)
 }
 
 //----- (001E2CD5) --------------------------------------------------------
-/* replaces sub_DFDC6: push ecx / mov ecx, ebx / call sub_1E9727 */
-int sub_DFDC6(int a1, int a2, int a3)
+/* replaces GetResearchPerScientist_DFDC6: push ecx / mov ecx, ebx / call sub_1E9727 */
+int16_t GetResearchPerScientist_DFDC6(const type_colony *colony, int player, type_production *production)
 {
   if ( !g_orion150 )
-    return sub_DFDC6_131(a1, a2, a3);
-  return sub_1E9727(a1, a2, a3, (_WORD *)(intptr_t)a3);
+    return GetResearchPerScientist_DFDC6_131(colony, player, production);
+  return sub_1E9727((int)(intptr_t)colony, player, (int)(intptr_t)production, (_WORD *)production);
 }
 
 //----- (001E2D9B) --------------------------------------------------------
-/* replaces sub_DEC95: push ecx / mov ecx, ebx / call sub_1E99A7 */
-int sub_DEC95(int a1, int a2, int a3)
+/* replaces GetIndustryPerWorker_DEC95: push ecx / mov ecx, ebx / call sub_1E99A7 */
+int16_t GetIndustryPerWorker_DEC95(const type_colony *colony, int player, type_production *production)
 {
   if ( !g_orion150 )
-    return sub_DEC95_131(a1, a2, a3);
-  return sub_1E99A7(a1, a2, a3, (_WORD *)(intptr_t)a3);
+    return GetIndustryPerWorker_DEC95_131(colony, player, production);
+  return sub_1E99A7((int)(intptr_t)colony, player, (int)(intptr_t)production, (_WORD *)production);
 }
 
 //----- (001E0415) --------------------------------------------------------

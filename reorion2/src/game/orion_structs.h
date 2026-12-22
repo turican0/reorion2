@@ -115,6 +115,27 @@ typedef struct {
     uint16_t status;                 // +359
 } type_colony;                       // 361 B
 
+/* the parts of the food (in halves), industry or research of a colony */
+typedef struct {
+    int32_t planet;                  // +0
+    int16_t races[10];               // +4   8 = androids, 9 = natives
+    int16_t techs[212];              // +24
+    int16_t buildings[49];           // +448
+    int32_t climate;                 // +546 aquatic races
+    int32_t special;                 // +550 artifacts on the planet
+    int32_t ownTech;                 // +554 technology 84
+    int32_t units;                   // +558 the output of the colonists, from here in twentieths
+    int32_t gravity;                 // +562
+    int32_t prisoners;               // +566
+    int32_t pollution;               // +570
+    int32_t morale;                  // +574
+    int32_t government;              // +578
+    int32_t blockade;                // +582
+    int32_t leader;                  // +586
+    int32_t difficulty;              // +590
+    int32_t total;                   // +594
+} type_production;                   // 598 B
+
 typedef struct {
     int16_t colony;          // +0
     uint8_t star;            // +2

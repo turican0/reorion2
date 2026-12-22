@@ -722,84 +722,39 @@ void sub_DD42A(char *a1)
 
 
 //----- (000DD4FD) --------------------------------------------------------
-unsigned int sub_DD4FD(char *a1)
+/* the texts of the colony screens follow one another; returns the first byte after them */
+char *SetColonyTexts_DD4FD(char *text)
 {
-  dword_1AA31C = a1;
-  dword_1AA32C = (int)&a1[strlen(a1) + 1];
-  dword_1AA2FC = strlen((char *)dword_1AA32C) + 1 + dword_1AA32C;
-  dword_1AA308 = strlen((char *)dword_1AA2FC) + 1 + dword_1AA2FC;
-  dword_1AA320 = strlen((char *)dword_1AA308) + 1 + dword_1AA308;
-  dword_1AA314 = strlen((char *)dword_1AA320) + 1 + dword_1AA320;
-  dword_1AA30C = strlen((char *)dword_1AA314) + 1 + dword_1AA314;
-  dword_1AA328 = strlen(dword_1AA30C) + 1 + ((int)(intptr_t)dword_1AA30C);
-  dword_1AA324 = strlen(dword_1AA328) + 1 + ((int)(intptr_t)dword_1AA328);
-  dword_1AA310 = strlen((char *)dword_1AA324) + 1 + dword_1AA324;
-  dword_1AA304 = strlen((char *)dword_1AA310) + 1 + dword_1AA310;
-  dword_1AA33C = strlen((char *)dword_1AA304) + 1 + dword_1AA304;
-  dword_1AA318 = strlen((char *)dword_1AA33C) + 1 + dword_1AA33C;
-  dword_1AA300 = strlen((char *)dword_1AA318) + 1 + dword_1AA318;
-  dword_1AA2F4 = strlen(dword_1AA300) + 1 + ((int)(intptr_t)dword_1AA300);
-  dword_1AA2F8 = strlen((char *)dword_1AA2F4) + 1 + dword_1AA2F4;
-  dword_1AA330 = strlen(dword_1AA2F8) + 1 + ((int)(intptr_t)dword_1AA2F8);
-  dword_1AA338 = strlen(dword_1AA330) + 1 + ((int)(intptr_t)dword_1AA330);
-  dword_1AA334 = strlen(dword_1AA338) + 1 + ((int)(intptr_t)dword_1AA338);
-  dword_1AA340 = strlen(dword_1AA334) + 1 + ((int)(intptr_t)dword_1AA334);
-  dword_1AA2D0 = strlen(dword_1AA340) + 1 + ((int)(intptr_t)dword_1AA340);
-  dword_1AA2E4 = strlen(dword_1AA2D0) + 1 + ((int)(intptr_t)dword_1AA2D0);
-  dword_1AA290 = strlen(dword_1AA2E4) + 1 + ((int)(intptr_t)dword_1AA2E4);
-  dword_1AA2CC = strlen((char *)dword_1AA290) + 1 + dword_1AA290;
-  dword_1AA2EC = strlen((char *)dword_1AA2CC) + 1 + dword_1AA2CC;
-  dword_1AA294 = strlen((char *)dword_1AA2EC) + 1 + dword_1AA2EC;
-  dword_1AA2A8 = strlen((char *)dword_1AA294) + 1 + dword_1AA294;
-  dword_1AA2BC = strlen((char *)dword_1AA2A8) + 1 + dword_1AA2A8;
-  dword_1AA2C4 = strlen((char *)dword_1AA2BC) + 1 + dword_1AA2BC;
-  dword_1AA2E8 = strlen((char *)dword_1AA2C4) + 1 + dword_1AA2C4;
-  dword_1AA2C8 = strlen((char *)dword_1AA2E8) + 1 + dword_1AA2E8;
-  dword_1AA2D4 = strlen((char *)dword_1AA2C8) + 1 + dword_1AA2C8;
-  dword_1AA2B0 = strlen((char *)dword_1AA2D4) + 1 + dword_1AA2D4;
-  dword_1AA2B8 = strlen((char *)dword_1AA2B0) + 1 + dword_1AA2B0;
-  dword_1AA2A4 = strlen((char *)dword_1AA2B8) + 1 + dword_1AA2B8;
-  dword_1AA298 = strlen((char *)dword_1AA2A4) + 1 + dword_1AA2A4;
-  dword_1AA2AC = strlen((char *)dword_1AA298) + 1 + dword_1AA298;
-  dword_1AA2D8 = strlen((char *)dword_1AA2AC) + 1 + dword_1AA2AC;
-  dword_1AA29C = strlen((char *)dword_1AA2D8) + 1 + dword_1AA2D8;
-  dword_1AA2C0 = strlen((char *)dword_1AA29C) + 1 + dword_1AA29C;
-  dword_1AA2DC = strlen((char *)dword_1AA2C0) + 1 + dword_1AA2C0;
-  dword_1AA2A0 = strlen((char *)dword_1AA2DC) + 1 + dword_1AA2DC;
-  dword_1AA2E0 = strlen((char *)dword_1AA2A0) + 1 + dword_1AA2A0;
-  dword_1AA2F0 = strlen((char *)dword_1AA2E0) + 1 + dword_1AA2E0;
-  dword_1AA2B4 = strlen((char *)dword_1AA2F0) + 1 + dword_1AA2F0;
-  dword_1AA260 = strlen((char *)dword_1AA2B4) + 1 + dword_1AA2B4;
-  dword_1AA288 = strlen((char *)dword_1AA260) + 1 + dword_1AA260;
-  dword_1AA258 = strlen((char *)dword_1AA288) + 1 + dword_1AA288;
-  dword_1AA28C = strlen((char *)dword_1AA258) + 1 + dword_1AA258;
-  dword_1AA270 = strlen((char *)dword_1AA28C) + 1 + dword_1AA28C;
-  dword_1AA264 = strlen((char *)dword_1AA270) + 1 + dword_1AA270;
-  dword_1AA274 = strlen((char *)dword_1AA264) + 1 + dword_1AA264;
-  dword_1AA284 = strlen((char *)dword_1AA274) + 1 + dword_1AA274;
-  dword_1AA254 = strlen((char *)dword_1AA284) + 1 + dword_1AA284;
-  dword_1AA26C = strlen((char *)dword_1AA254) + 1 + dword_1AA254;
-  dword_1AA280 = strlen((char *)dword_1AA26C) + 1 + dword_1AA26C;
-  dword_1AA27C = strlen((char *)dword_1AA280) + 1 + dword_1AA280;
-  dword_1AA268 = strlen((char *)dword_1AA27C) + 1 + dword_1AA27C;
-  dword_1AA278 = strlen((char *)dword_1AA268) + 1 + dword_1AA268;
-  dword_1AA25C = strlen((char *)dword_1AA278) + 1 + dword_1AA278;
-  return dword_1AA25C + strlen((char *)dword_1AA25C) + 1;
+  char **const slots[] = {
+    &dword_1AA31C, &dword_1AA32C, &dword_1AA2FC, &dword_1AA308, &dword_1AA320, &dword_1AA314,
+    &dword_1AA30C, &dword_1AA328, &dword_1AA324, &dword_1AA310, &dword_1AA304, &dword_1AA33C,
+    &dword_1AA318, &dword_1AA300, &dword_1AA2F4, &dword_1AA2F8, &dword_1AA330, &dword_1AA338,
+    &dword_1AA334, &dword_1AA340, &dword_1AA2D0, &dword_1AA2E4, &dword_1AA290, &dword_1AA2CC,
+    &dword_1AA2EC, &dword_1AA294, &dword_1AA2A8, &dword_1AA2BC, &dword_1AA2C4, &dword_1AA2E8,
+    &dword_1AA2C8, &dword_1AA2D4, &dword_1AA2B0, &dword_1AA2B8, &dword_1AA2A4, &dword_1AA298,
+    &dword_1AA2AC, &dword_1AA2D8, &dword_1AA29C, &dword_1AA2C0, &dword_1AA2DC, &dword_1AA2A0,
+    &dword_1AA2E0, &dword_1AA2F0, &dword_1AA2B4, &dword_1AA260, &dword_1AA288, &dword_1AA258,
+    &dword_1AA28C, &dword_1AA270, &dword_1AA264, &dword_1AA274, &dword_1AA284, &dword_1AA254,
+    &dword_1AA26C, &dword_1AA280, &dword_1AA27C, &dword_1AA268, &dword_1AA278, &dword_1AA25C
+  };
+  size_t i;
+
+  for ( i = 0; i < sizeof(slots) / sizeof(slots[0]); ++i )
+  {
+    *slots[i] = text;
+    text += strlen(text) + 1;
+  }
+  return text;
 }
 
 
 //----- (000DD9F2) --------------------------------------------------------
-int GetColonyLeader_DD9F2(char *a1)
+/* the leader of the system who is there already, -1 = none */
+int GetColonyLeader_DD9F2(const type_colony *colony)
 {
-  int result; // eax
+  int leader = stars_19306C[planets_1930D4[colony->planet].star].officerIndex[colony->owner];
 
-  result = stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star].officerIndex[*a1];
-  if ( result != -1 )
-  {
-    if ( (uint8_t)leaders_1930DC[result].eta )
-      return -1;
-  }
-  return result;
+  return leader != -1 && leaders_1930DC[leader].eta ? -1 : leader;
 }
 
 
@@ -914,7 +869,7 @@ void sub_DDB25(char *a1, char *a2)
   a1[7] = byte_DD4C4[(int8_t)v4->traits[0]];
   if ( v5 == 3 )
     goto LABEL_31;
-  v6 = GetColonyLeader_DD9F2(a1);
+  v6 = GetColonyLeader_DD9F2((type_colony *)a1);
   if ( v6 != -1 )
   {
     v7 = &leaders_1930DC[v6];
@@ -965,7 +920,7 @@ LABEL_8:
   }
   else if ( v5 <= 1 )
   {
-    v16 = (char *)dword_1AA32C;
+    v16 = dword_1AA32C;
   }
   a1[7] += v18 + v25 + v19 + v24 + v17;
   a1[7] += v23;
@@ -978,11 +933,11 @@ LABEL_31:
     {
       v13 = &a2[sprintf(a2, "%s", aT1565)];
       v14 = &v13[sprintf(v13, "%s", byte_179F6E)];
-      v15 = &v14[sprintf(v14, "\t%+d%%\t%s%s\r", 5 * byte_DD4C4[(int8_t)v4->traits[0]], (char *)dword_1AA308, v16)];
+      v15 = &v14[sprintf(v14, "\t%+d%%\t%s%s\r", 5 * byte_DD4C4[(int8_t)v4->traits[0]], dword_1AA308, v16)];
       if ( v20 )
-        v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v20, (char *)dword_1AA320);
+        v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v20, dword_1AA320);
       if ( v18 )
-        v15 += sprintf(v15, "\t%d%%\t%s\r", 5 * v18, (char *)dword_1AA314);
+        v15 += sprintf(v15, "\t%d%%\t%s\r", 5 * v18, dword_1AA314);
       if ( v21 )
         v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v21, (char *)off_17EB63);
       if ( v22 )
@@ -998,10 +953,10 @@ LABEL_31:
       if ( v25 )
         v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v25, dword_1AA328);
       v15 += sprintf(v15, asc_179F93);
-      sprintf(v15, "\t%+d%%\t%s\r", 5 * *(char *)(a1 + 7), (char *)(intptr_t)dword_1AA324);   /* wave 184: DDEF6 jmp DEB0E (aDS_4) */
+      sprintf(v15, "\t%+d%%\t%s\r", 5 * *(char *)(a1 + 7), dword_1AA324);   /* wave 184: DDEF6 jmp DEB0E (aDS_4) */
       return;
     }
-    strcpy(a2, (char *)dword_1AA2FC);
+    strcpy(a2, dword_1AA2FC);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
 }
@@ -1019,726 +974,391 @@ int16_t sub_DDEFB( int a1)
 
 
 //----- (000DDF2C) --------------------------------------------------------
-int sub_DDF2C(int a1, int a2, int a3)
-{
-  uint8_t v3; // al
+/* the output of a colonist of each race on the colony used last, 99 = not known */
+typedef struct {
+  const type_colony *colony;
+  int8_t player;
+  int8_t output[10];
+} type_output_cache;
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  if ( *(_BYTE *)(a1 + 335) || a2 >= 8 )
+static int8_t *GetCachedOutput(type_output_cache *cache, const type_colony *colony, int player, int race, bool reset)
+{
+  if ( cache->colony != colony || cache->player != player || reset )
+  {
+    memset(cache->output, 99, sizeof(cache->output));
+    cache->colony = colony;
+    cache->player = player;
+  }
+  return &cache->output[race];
+}
+
+static int AddBuilding(const type_colony *colony, type_production *production, int building, int bonus)
+{
+  if ( !colony->buildings[building] )
+    return 0;
+  if ( production )
+    production->buildings[building] = bonus;
+  return bonus;
+}
+
+/* food, industry, research */
+static int16_t (*const raceOutput[3])(const type_colony *colony, int player, int race, type_production *production) = {
+  GetRaceFood_DE0C6, GetRaceIndustry_DED47, GetRaceResearch_DFE77
+};
+
+/* the quarters of the output a colonist of the race keeps in the gravity of the planet */
+int GetGravityFactor_DDF2C(const type_colony *colony, int race)
+{
+  if ( colony->buildings[25] || race >= 8 )
     return 4;
-  v3 = planets_1930D4[*(int16_t *)(a1 + 2)].gravity;
-  if ( !v3 )
+  switch ( planets_1930D4[colony->planet].gravity )
   {
-    if ( players_197F98[a2].traits[10] )
-      return 4;
-    return 3;
+    case 0:
+      return players_197F98[race].traits[10] ? 4 : 3;
+    case 1:
+      return players_197F98[race].traits[10] ? 3 : 4;
+    case 2:
+      return players_197F98[race].traits[11] ? 4 : 2;
   }
-  if ( v3 <= 1u )
-  {
-    if ( !players_197F98[a2].traits[10] )
-      return 4;
-    return 3;
-  }
-  if ( v3 != 2 )
-    return a3;
-  if ( !players_197F98[a2].traits[11] )
-    return 2;
   return 4;
 }
 
 
 //----- (000DDFD3) --------------------------------------------------------
-/* wave 181: rewritten from the asm. Returns ebx through loc_E0B48 (`mov eax,
-   ebx`); var_8 is a1 (0xDDFDB push eax), which sub_DDF2C gets in eax. For
-   a3 == 0 the low word is halved (cwd / sub ax, dx / sar ax, 1). */
-int sub_DDFD3(type_colony *a1, uint32_t *a2, int a3)
+/* the output of the colonist in the job, in sixteenths */
+int16_t GetColonistOutput_DDFD3(const type_colony *colony, const uint32_t *colonist, int job)
 {
-  int v3; // eax
-  int v4; // ebx
+  int race = *colonist & 0xF;
+  int output = raceOutput[job](colony, colony->owner, race, NULL);
 
-  v3 = ((int (*)(char *, int16_t, int16_t, int))funcs_DDFF0[(int16_t)a3])((char *)a1, a1->owner, *a2 & 0xF, 0);
-  v4 = v3;
-  if ( (int16_t)v3 > 0 )
-  {
-    if ( (*a2 & 0x400) != 0 )
-      v4 = 3 * v3;
-    else
-      v4 = 4 * v3;
-    v4 *= sub_DDF2C((int)(intptr_t)a1, (int16_t)(*a2 & 0xF), v4);
-  }
-  if ( !(int16_t)a3 )
-    v4 = (v4 & 0xFFFF0000) | (uint16_t)((int16_t)v4 / 2);
-  return v4;
+  if ( output > 0 )
+    output *= ((*colonist & 0x400) != 0 ? 3 : 4) * GetGravityFactor_DDF2C(colony, race);
+  return job == 0 ? output / 2 : output;
 }
 
 
 //----- (000DE03E) --------------------------------------------------------
-int sub_DE03E(int a1, int a2, int a3)
+/* food in halves; the parts go to production if it is given */
+int16_t GetFoodPerFarmer_DE03E(const type_colony *colony, int player, type_production *production)
 {
-  int v4; // edx
-  int v5; // edx
+  int food = planets_1930D4[colony->planet].foodbase;
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = 17 * *(int16_t *)(a1 + 2);
-  LOWORD(v4) = *(uint8_t *)(v4 + (uint8_t*)planets_1930D4 + 11);
-  v5 = g_orion150 ? v4 : 2 * v4;   /* 1.50 DE056: nop */
-  if ( a3 )
-    *(_DWORD *)a3 = (int16_t)v5;
-  if ( !(_WORD)v5 && players_197F98[a2].techs[29] == 3 )
+  if ( !g_orion150 )   /* 1.50 DE056: nop */
+    food *= 2;
+  if ( production )
+    production->planet = food;
+  if ( !food && players_197F98[player].techs[29] == 3 )
   {
-    v5 = g_orion150 ? *Hook150_Eseg(0x23CDDD) : 2;   /* 1.50 0DE07E: sub_1E2C4D - byte 23CDDD */
-    if ( a3 )
-      *(_WORD *)(a3 + 82) = v5;
+    food = g_orion150 ? *Hook150_Eseg(0x23CDDD) : 2;   /* 1.50 0DE07E: sub_1E2C4D - byte 23CDDD */
+    if ( production )
+      production->techs[29] = food;
   }
-  if ( (int16_t)v5 > 0 )
+  if ( food > 0 )
   {
-    if ( *(_BYTE *)(a1 + 356) )
-    {
-      v5 += 4;
-      if ( a3 )
-        *(_WORD *)(a3 + 540) = 4;
-    }
-    if ( *(_BYTE *)(a1 + 314) )
-    {
-      int add = g_orion150 ? *Hook150_Eseg(0x23CDDF) : 2;   /* 1.50 0DE0B2: sub_1E2C86 - byte 23CDDF */
-
-      v5 += add;
-      if ( a3 )
-        *(_WORD *)(a3 + 456) = add;
-    }
+    food += AddBuilding(colony, production, 46, 4);
+    food += AddBuilding(colony, production, 4, g_orion150 ? *Hook150_Eseg(0x23CDDF) : 2);   /* 1.50 0DE0B2: sub_1E2C86 */
   }
-  return v5;
+  return food;
 }
 
 
 //----- (000DE0C6) --------------------------------------------------------
-int sub_DE0C6(char *a1, int a2, int a3, int a4)
+/* food in halves of a farmer of the race (9 = natives, 8 = androids) */
+int16_t GetRaceFood_DE0C6(const type_colony *colony, int player, int race, type_production *production)
 {
-  int16_t v6; // ax
-  int16_t v7; // dx
-  int v8; // ebx
-  int v9; // esi
-  uint8_t v10; // al
-  int v11; // eax
-  int v12; // ebx
-  int v14 = 0; // [esp+0h] [ebp-8h]
+  static type_output_cache cache;
+  int food = colony->owner != player || production ? GetFoodPerFarmer_DE03E(colony, player, production) : colony->foodPerFarmer;
+  int8_t *cached;
+  int bonus = 0;
+  int climate = 0;
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  if ( *a1 != a2 || a4 )
-    v6 = sub_DE03E((int)a1, a2, a4);
-  else
-    v6 = (uint8_t)a1[221];
-  LOWORD(v14) = v6;
-  if ( v6 > 0 )
+  if ( food <= 0 )
+    return food;
+  cached = GetCachedOutput(&cache, colony, player, race, production);
+  if ( !g_orion150 && *cached != 99 )   /* 1.50 DE14B: nop */
+    return *cached;
+  if ( race < 8 )
   {
-    if ( a1 != (char *)dword_183568 || (uint8_t)byte_18356C != a2 || a4 )
+    bonus = (int8_t)players_197F98[race].traits[2];
+    if ( players_197F98[race].traits[12] )   /* aquatic: as on a better climate */
     {
-      memset(byte_1AA358, 99, sizeof(byte_1AA358));
-      dword_183568 = (int)a1;
-      byte_18356C = a2;
-    }
-    if ( !g_orion150 && byte_1AA358[a3] != 99 )   /* 1.50 DE14B: nop */
-    {
-      LOWORD(v14) = byte_1AA358[a3];
-      return v14;
-    }
-    v7 = 0;
-    v8 = 0;
-    if ( a3 >= 8 )
-    {
-      if ( a3 == 8 )
+      switch ( colony->climate )
       {
-        v7 = 6;
+        case 4:   /* 1.50 0DE18B: sub_1E441A */
+          climate = byte_17D81C[g_orion150 && *Hook150_Eseg(0x23F0A2) == 1 ? 6 : 8] - byte_17D81C[4];
+          break;
+        case 6:
+          climate = byte_17D81C[8] - byte_17D81C[6];
+          break;
+        case 5:
+        case 8:
+          climate = byte_17D81C[9] - byte_17D81C[colony->climate];
+          break;
       }
-      else if ( a3 == 9 )
-      {
-        v7 = 4;
-      }
-      goto LABEL_26;
+      if ( !g_orion150 )   /* 1.50 DE1BC: nop */
+        climate *= 2;
     }
-    v9 = a3;
-    v7 = (int8_t)players_197F98[v9].traits[2];
-    if ( players_197F98[v9].traits[12] )
-    {
-      v10 = *(_BYTE *)(dword_183568 + 226);
-      if ( v10 >= 5u )
-      {
-        if ( v10 <= 5u )
-        {
-LABEL_21:
-          v11 = (uint8_t)byte_17D81C[*(uint8_t *)(dword_183568 + 226)];
-          v12 = (uint8_t)byte_17D825;
-          goto LABEL_20;
-        }
-        if ( v10 > 6u )
-        {
-          if ( v10 != 8 )
-            goto LABEL_26;
-          goto LABEL_21;
-        }
-LABEL_19:
-        v11 = (uint8_t)byte_17D81C[*(uint8_t *)(dword_183568 + 226)];
-        v12 = (uint8_t)byte_17D824;
-LABEL_20:
-        v8 = (g_orion150 ? 1 : 2) * (v12 - v11);   /* 1.50 DE1BC: nop */
-        goto LABEL_26;
-      }
-      if ( v10 == 4 )
-      {
-        if ( g_orion150 && *Hook150_Eseg(0x23F0A2) == 1 )   /* 1.50 0DE18B: sub_1E441A - byte_17D822 */
-        {
-          v11 = (uint8_t)byte_17D81C[*(uint8_t *)(dword_183568 + 226)];
-          v12 = (uint8_t)byte_17D81C[6];
-          goto LABEL_20;
-        }
-        goto LABEL_19;
-      }
-    }
-LABEL_26:
-    if ( a4 )
-    {
-      *(_WORD *)(a4 + 2 * a3 + 4) = v7;
-      *(_DWORD *)(a4 + 546) = v8;
-    }
-    LOWORD(v14) = v8 + v7 + v14;
-    byte_1AA358[a3] = v14;
   }
-  return v14;
+  else if ( race == 8 )
+    bonus = 6;
+  else if ( race == 9 )
+    bonus = 4;
+  if ( production )
+  {
+    production->races[race] = bonus;
+    production->climate = climate;
+  }
+  food += bonus + climate;
+  *cached = food;
+  return food;
 }
 
 
 //----- (000DE22C) --------------------------------------------------------
-/* vlna 89j: VRACI vyrobu jedne pracovni jednotky kolonie. asm konec:
-     cmp ax, word ptr [var_4]
-     jge locret_DEE17      ; -> vrat EAX tak, jak ho dala funcs_DDFF0
-     jmp loc_DEE14         ; loc_DEE14: mov eax, [var_4] -> vrat v6
-   IDA z funkce udelala `void` (oba vystupy slila do NO-OP `JUMPOUT`), takze
-   volajici `sub_DE280` bral misto vysledku NEINICIALIZOVANOU lokalku
-   (`variable 'v13' is possibly undefined`) - akumulator jidla zustal nulovy
-   a kolonii vychazela nulova vyroba potravin. */
-int sub_DE22C(char *a1, _WORD *a2, int a3, int a4)
+/* the output of a working colonist: at least 1, food only where the planet gives any */
+int16_t GetUnitOutput_DE22C(const type_colony *colony, const uint32_t *colonist, int job, type_production *production)
 {
-  int v5r;    // cele EAX z funcs_DDFF0
-  int16_t v5; // ax
-  int16_t v6; // [esp+4h] [ebp-4h]
+  int16_t output = raceOutput[job](colony, colony->owner, *colonist & 0xF, production);
 
-  v6 = 0;
-  v5r = ((int (*)(char *, int16_t, int16_t, int))funcs_DDFF0[a3])(a1, *a1, *a2 & 0xF, a4);
-  v5 = (int16_t)v5r;
-  if ( v5 <= 0 && (a3 || a1[221]) )
-    v6 = 1;
-  if ( v5 < v6 )
-    return v6;
-  return v5r;
+  if ( output <= 0 )
+    return job || colony->foodPerFarmer ? 1 : 0;
+  return output;
 }
 
 
 //----- (000DE280) --------------------------------------------------------
-int sub_DE280(char *a1, int a2, void *a3)
+/* twentieths of the output the government adds in the job */
+static int GetGovernmentBonus(int government, int job)
 {
-  int v4; // edi
-  int v5; // ebx
-  _BOOL1 v6; // cl
-  type_leader *v7; // eax
-  int v8; // eax
-  _BOOL1 v9; // zf
-  int v10; // edi
-  char *v11; // edi
-  _WORD *v12; // ecx
-  int16_t v13; // ax
-  int16_t v14; // dx
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  int v18; // eax
-  int v19; // edx
-  int v20; // eax
-  int v21; // ebx
-  /* wave 182: v23..v35 are one 598-byte record in the frame (ebp-4D4h) */
-  _BYTE blkDE280_v23[598];
-#define v23 ((_WORD *)(blkDE280_v23 + 0))
-#define v24 (*(int *)(blkDE280_v23 + 550))
-#define v25 (*(int *)(blkDE280_v23 + 554))
-#define v26 (*(int *)(blkDE280_v23 + 558))
-#define v27 (*(int *)(blkDE280_v23 + 562))
-#define v28 (*(int *)(blkDE280_v23 + 566))
-#define v29 (*(int *)(blkDE280_v23 + 570))
-#define v30 (*(int *)(blkDE280_v23 + 574))
-#define v31 (*(int *)(blkDE280_v23 + 578))
-#define v32 (*(int *)(blkDE280_v23 + 582))
-#define v33 (*(int *)(blkDE280_v23 + 586))
-#define v34 (*(int *)(blkDE280_v23 + 590))
-#define v35 (*(int *)(blkDE280_v23 + 594))
-  _DWORD v36[150]; // [esp+258h] [ebp-27Ch] BYREF
-  void *v37; // [esp+4B0h] [ebp-24h]
-  char *v38; // [esp+4B4h] [ebp-20h]
-  unsigned int v39; // [esp+4B8h] [ebp-1Ch]
-  int v40; // [esp+4BCh] [ebp-18h]
-  int v41; // [esp+4C0h] [ebp-14h]
-  int v42; // [esp+4C4h] [ebp-10h]
-  _BOOL1 v43; // [esp+4C8h] [ebp-Ch]
-  _BOOL1 v44; // [esp+4CCh] [ebp-8h]
-  char v45; // [esp+4D0h] [ebp-4h]
+  static const int8_t research[8] = { -10, -5, 0, 0, 10, 15, 0, 0 };
 
-  v42 = a2;
-  v37 = a3;
-  v45 = ((int)stars_19306C[planets_1930D4[*((int16_t *)a1 + 1)].star].blockaded >> *a1)
-      & 1;
-  v4 = GetColonyLeader_DD9F2(a1);
-  v39 = (int8_t)players_197F98[*a1].traits[0];
-  v5 = 598;
-  v6 = (int)v39 / 2 == 3;
-  v41 = 0;
-  memset(v36, 0, 598);
-  if ( v4 == -1 )
-    goto LABEL_17;
-  v7 = &leaders_1930DC[v4];
-  if ( !(_WORD)v42 )
+  if ( job == 2 )
+    return research[government];
+  if ( government < 6 )
+    return 0;
+  if ( g_orion150 && job == 0 )   /* 1.50 0DE500: sub_1E1700 */
+    return (int8_t)*Hook150_Eseg(government == 7 ? 0x23D0E7 : 0x23D0E6);
+  return government == 7 ? 20 : 10;
+}
+
+/* food (job 0), industry (1) or research (2) of all the working colonists; the parts go to production if it is given */
+int16_t CalcProduction_DE280(const type_colony *colony, int job, type_production *production)
+{
+  static const uint32_t leaderSkills[3] = { 4, 0x100, 0x1000 };   /* the advanced skill is the next bit */
+  const type_player *owner = &players_197F98[colony->owner];
+  const bool blockaded = ((stars_19306C[planets_1930D4[colony->planet].star].blockaded >> colony->owner) & 1) != 0;
+  const int government = owner->traits[0];
+  const int leader = GetColonyLeader_DD9F2(colony);
+  type_production sum = { 0 };
+  int leaderBonus = 0;
+  int c;
+  int i;
+
+  if ( leader != -1 )
   {
-    if ( (*(_BYTE *)((uint8_t*)v7 + 42) & 8) == 0 )
+    if ( (leaders_1930DC[leader].specialSkills & (leaderSkills[job] << 1)) != 0 )
+      leaderBonus = 3 * (GetLeaderLevelForPlayer_94951(leader) + 1);
+    else if ( (leaders_1930DC[leader].specialSkills & leaderSkills[job]) != 0 )
+      leaderBonus = 2 * (GetLeaderLevelForPlayer_94951(leader) + 1);
+  }
+  for ( c = colony->population - 1; c >= 0; --c )
+  {
+    const uint32_t *colonist = &colony->colonists[c];
+    const int race = *colonist & 0xF;
+    type_production unit = { 0 };
+    int output;
+
+    if ( (*colonist & 0x200) == 0 || ((*colonist >> 7) & 3) != job )
+      continue;
+    output = GetUnitOutput_DE22C(colony, colonist, job, production ? &unit : NULL);
+    if ( production )
     {
-      v9 = (*(_BYTE *)((uint8_t*)v7 + 42) & 4) == 0;
-      goto LABEL_9;
+      sum.planet += unit.planet;
+      sum.races[race] += unit.races[race];
+      for ( i = 0; i < 204; ++i )
+        sum.techs[i] += unit.techs[i];
+      for ( i = 0; i < 49; ++i )
+        sum.buildings[i] += unit.buildings[i];
+      sum.climate += unit.climate;
+      sum.special += unit.special;
+      sum.ownTech += unit.ownTech;
     }
-LABEL_7:
-    v8 = 3 * (GetLeaderLevelForPlayer_94951(v4) + 1);
-LABEL_16:
-    v41 = v8;
-    goto LABEL_17;
+    /* in twentieths */
+    unit.units = 20 * output;
+    unit.gravity = -5 * output * (4 - GetGravityFactor_DDF2C(colony, race));
+    unit.leader = leaderBonus * output;
+    if ( (*colonist & 0x400) != 0 )
+      unit.prisoners = -5 * output;
+    if ( government / 2 != 3 && (job == 1 || race != 8) )
+      unit.morale = colony->morale * output;
+    unit.government = GetGovernmentBonus(government, job) * output;
+    if ( blockaded && job != 2 )
+      unit.blockade = -10 * output;
+    if ( owner->objective != 100 )
+      unit.difficulty = byte_DD4D7[difficulty_199CB0];
+    unit.total = unit.units + unit.gravity + unit.leader + unit.prisoners + unit.morale + unit.government + unit.blockade + unit.difficulty;
+    if ( !g_orion150 )   /* 1.50 DE609: nop */
+      unit.total += unit.special;
+
+    sum.units += unit.units;
+    sum.gravity += unit.gravity;
+    sum.leader += unit.leader;
+    sum.prisoners += unit.prisoners;
+    sum.morale += unit.morale;
+    sum.government += unit.government;
+    sum.blockade += unit.blockade;
+    sum.difficulty += unit.difficulty;
+    if ( unit.total > 0 )
+      sum.total += unit.total;
   }
-  if ( (uint16_t)v42 <= 1u )
-  {
-    if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 2) == 0 )
-    {
-      v9 = (*(_BYTE *)((uint8_t*)v7 + 43) & 1) == 0;
-LABEL_9:
-      if ( !v9 )
-        goto LABEL_15;
-      goto LABEL_17;
-    }
-    goto LABEL_7;
-  }
-  if ( (_WORD)v42 != 2 )
-    goto LABEL_17;
-  if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x20) != 0 )
-    goto LABEL_7;
-  if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x10) != 0 )
-  {
-LABEL_15:
-    v8 = 2 * (GetLeaderLevelForPlayer_94951(v4) + 1);
-    goto LABEL_16;
-  }
-LABEL_17:
-  v10 = 4 * (uint8_t)a1[10];
-  v38 = a1 + 12;
-  v11 = &a1[v10 + 12];
-  v43 = !v6;
-  while ( v11 > v38 )
-  {
-    v11 -= 4;
-    if ( (v11[1] & 2) != 0 && *(_DWORD *)v11 << 23 >> 30 == (int16_t)v42 )
-    {
-      v40 = 4 - sub_DDF2C((int)a1, *(_WORD *)v11 & 0xF, v5);
-      v44 = v43;
-      memset(v23, 0, 598);
-      if ( v37 )
-        v12 = v23;
-      else
-        v12 = 0;
-      /* vlna 89j: asm `call sub_DE22C / mov edx, eax` */
-      v14 = sub_DE22C(a1, v11, v42, (int)v12);
-      if ( v37 )
-      {
-        v36[0] += *(_DWORD *)v23;
-        *((_WORD *)&v36[1] + (*(_DWORD *)v11 & 0xF)) += v23[(*(_DWORD *)v11 & 0xF) + 2];
-        v15 = 204;
-        do
-        {
-          --v15;
-          *(_WORD *)((char *)&v36[6] + v15 * 2) += v23[v15 + 12];
-        }
-        while ( v15 * 2 );
-        v16 = 49;
-        do
-        {
-          --v16;
-          *(_WORD *)((char *)&v36[112] + v16 * 2) += v23[v16 + 224];
-        }
-        while ( v16 * 2 );
-        *(_DWORD *)((char *)&v36[136] + 2) += *(_DWORD *)&v23[273];
-        *(_DWORD *)((char *)&v36[137] + 2) += v24;
-        *(_DWORD *)((char *)&v36[138] + 2) += v25;
-      }
-      v26 = 20 * v14;
-      *(_DWORD *)((char *)&v36[139] + 2) += v26;
-      if ( (_WORD)v42 != 1 && (*(_DWORD *)v11 & 0xF) == 8 )
-        v44 = 0;
-      v5 = v14;
-      v27 = -5 * v14 * (int16_t)v40;
-      *(_DWORD *)((char *)&v36[140] + 2) += v27;
-      v33 = (int16_t)v41 * v14;
-      *(_DWORD *)((char *)&v36[146] + 2) += v33;
-      if ( (v11[1] & 4) != 0 )
-      {
-        v28 = -5 * v14;
-        *(_DWORD *)((char *)&v36[141] + 2) += v28;
-      }
-      if ( v44 )
-      {
-        v5 = a1[7];
-        v30 = v5 * v14;
-      }
-      *(_DWORD *)((char *)&v36[143] + 2) += v30;
-      if ( g_orion150 && !(_WORD)v42 && (v39 == 6 || v39 == 7) )   /* 1.50 0DE500: sub_1E1700 - bytes 23D0E6 / 23D0E7 */
-      {
-        v31 = v14 * *(int8_t *)Hook150_Eseg(v39 == 7 ? 0x23D0E7 : 0x23D0E6);
-        goto LABEL_46;
-      }
-      if ( (uint16_t)v42 <= 1u )
-      {
-        if ( v39 < 6 )
-          goto LABEL_46;
-        if ( v39 <= 6 )
-        {
-          v17 = 10 * v14;
-        }
-        else
-        {
-          if ( v39 != 7 )
-          {
-LABEL_46:
-            *(_DWORD *)((char *)&v36[144] + 2) += v31;
-            if ( v45 )
-            {
-              v32 = -10 * v14;
-              *(_DWORD *)((char *)&v36[145] + 2) += v32;
-            }
-            goto LABEL_60;
-          }
-          v17 = 20 * v14;
-        }
-        v31 = v17;
-        goto LABEL_46;
-      }
-      if ( (_WORD)v42 == 2 )
-      {
-        if ( !v39 )
-        {
-          v18 = -10 * v14;
-          goto LABEL_58;
-        }
-        if ( v39 > 1 )
-        {
-          if ( v39 >= 4 )
-          {
-            if ( v39 <= 4 )
-            {
-              v18 = 10 * v14;
-            }
-            else
-            {
-              if ( v39 != 5 )
-                goto LABEL_59;
-              v18 = 15 * v14;
-            }
-LABEL_58:
-            v31 = v18;
-          }
-LABEL_59:
-          *(_DWORD *)((char *)&v36[144] + 2) += v31;
-          goto LABEL_60;
-        }
-        v18 = -5 * v14;
-        goto LABEL_58;
-      }
-LABEL_60:
-      if ( players_197F98[*a1].objective != 100 )
-      {
-        v34 = byte_DD4D7[(uint8_t)difficulty_199CB0];
-        *(_DWORD *)((char *)&v36[147] + 2) += v34;
-      }
-      v19 = (g_orion150 ? 0 : v24) + v32 + v31 + v29 + v30 + v28 + v33 + v27 + v26 + v34;   /* 1.50 DE609: nop */
-      v35 = v19;
-      if ( v19 > 0 )
-        *(_DWORD *)((char *)&v36[148] + 2) += v19;
-    }
-  }
-  if ( v37 )
-    qmemcpy(v37, v36, 0x256u);
-  if ( (_WORD)v42 )
-  {
-    v20 = *(_DWORD *)((char *)&v36[148] + 2) + 10;
-    v21 = 20;
-  }
-  else
-  {
-    v20 = *(_DWORD *)((char *)&v36[148] + 2) + 20;
-    v21 = 40;
-  }
-  return v20 / v21;
-#undef v23
-#undef v24
-#undef v25
-#undef v26
-#undef v27
-#undef v28
-#undef v29
-#undef v30
-#undef v31
-#undef v32
-#undef v33
-#undef v28
-#undef v29
-#undef v30
-#undef v31
-#undef v32
-#undef v33
-#undef v34
-#undef v35
+  if ( production )
+    *production = sum;
+  return job == 0 ? (sum.total + 20) / 40 : (sum.total + 10) / 20;
 }
 
 
 //----- (000DE664) --------------------------------------------------------
-char sub_DE664(int a1, char *a2)
+static const char *GetBuildingName(int building)
 {
-  int v2; // esi
-  _DWORD *v3; // ebx
-  char *v4; // edi
-  char *v5; // edi
-  int v6; // ebx
-  int v7; // ecx
-  char *v8; // eax
-  int v9; // ebx
-  int v11; // ebx
-  int v12; // ecx
-  char *v13; // eax
-  char *v14; // eax
-  char *v15; // eax
-  char *v16; // eax
-  char *v17; // eax
-  char *v18; // eax
-  char *v19; // eax
-  char *v20; // eax
-  char *v21; // edi
-  char *v23; // [esp-8h] [ebp-268h]
-  char *v24; // [esp-4h] [ebp-264h]
-  char *v25; // [esp-4h] [ebp-264h]
-  char *v26; // [esp-4h] [ebp-264h]
-  char *v27; // [esp-4h] [ebp-264h]
-  char *v28; // [esp-4h] [ebp-264h]
-  char *v29; // [esp-4h] [ebp-264h]
-  char *v30; // [esp-4h] [ebp-264h]
-  char *v31; // [esp-4h] [ebp-264h]
-  char *v32; // [esp-4h] [ebp-264h]
-  /* wave 182: v33..v43 are one 598-byte record in the frame (ebp-260h) */
-  _BYTE blkDE664_v33[598];
-#define v33 ((_DWORD *)(blkDE664_v33 + 0))
-#define v34 (*(int16_t *)(blkDE664_v33 + 20))
-#define v35 (*(int16_t *)(blkDE664_v33 + 22))
-#define v36 ((_BYTE *)(blkDE664_v33 + 24))
-#define v37 (*(int *)(blkDE664_v33 + 546))
-#define v38 (*(int *)(blkDE664_v33 + 562))
-#define v39 (*(int *)(blkDE664_v33 + 566))
-#define v40 (*(int *)(blkDE664_v33 + 574))
-#define v41 (*(int *)(blkDE664_v33 + 578))
-#define v42 (*(int *)(blkDE664_v33 + 582))
-#define v43 (*(int *)(blkDE664_v33 + 586))
-  int v44; // [esp+258h] [ebp-8h]
-  int v45; // [esp+25Ch] [ebp-4h]
+  return techName_17EB2A[building + 1];
+}
 
-  v2 = a1;
-  if ( *(_BYTE *)(a1 + 10) )
+static const char *GetTechName(int tech)
+{
+  return (const char *)(intptr_t)techs_17E079[tech].name;
+}
+
+/* the lines of the production windows */
+static char *PrintValue(char *text, int value, const char *label)
+{
+  return text + sprintf(text, "\t%+d\t%s\r", value, label);
+}
+
+static char *PrintFraction(char *text, int value, int unit, const char *label)
+{
+  return text + sprintf(text, "\t%s\t%s\r", FormatSignedFraction_DDA36(value, unit), label);
+}
+
+/* 1.50 0DE76F, 0DE794, 0DE854, 0DE881, 0DE8BF, 0DE901: sub_1E2C9D - halves of food with the fraction */
+static char *PrintFood(char *text, int halves, const char *label)
+{
+  return g_orion150 ? PrintFraction(text, halves, 2, label) : PrintValue(text, halves / 2, label);
+}
+
+static char *PrintTechsAndBuildings(char *text, const type_production *production, char *(*print)(char *, int, const char *))
+{
+  int i;
+
+  for ( i = 203; i >= 0; --i )
+    if ( production->techs[i] )
+      text = print(text, production->techs[i], GetTechName(i));
+  for ( i = 48; i >= 0; --i )
+    if ( production->buildings[i] )
+      text = print(text, production->buildings[i], GetBuildingName(i));
+  return text;
+}
+
+/* what the races, techs and buildings add to the industry or research */
+static char *PrintSources(char *text, const type_production *production)
+{
+  int i;
+
+  for ( i = 7; i >= 0; --i )
+    if ( production->races[i] )
+      text += sprintf(text, "\t%+d\t%s %s\r", production->races[i], players_197F98[i].race, dword_1AA30C);
+  if ( production->races[8] )
+    text = PrintValue(text, production->races[8], dword_1AA300);
+  return PrintTechsAndBuildings(text, production, PrintValue);
+}
+
+static char *PrintModifiers(char *text, const type_production *production, int unit)
+{
+  if ( production->gravity )
+    text = PrintFraction(text, production->gravity, unit, dword_1AA2F8);
+  if ( production->prisoners )
+    text = PrintFraction(text, production->prisoners, unit, dword_1AA330);
+  if ( production->blockade )
+    text = PrintFraction(text, production->blockade, unit, dword_1AA338);
+  if ( production->morale )
+    text = PrintFraction(text, production->morale, unit, production->morale > 0 ? dword_1AA334 : dword_1AA340);
+  if ( production->government )
+    text = PrintFraction(text, production->government, unit, production->government > 0 ? dword_1AA2D0 : dword_1AA2E4);
+  if ( production->leader )
+    text = PrintFraction(text, production->leader, unit, dword_1AA328);
+  return text;
+}
+
+/* the food of the colony; with text also the lines of the food window */
+void CalcFood_DE664(type_colony *colony, char *text)
+{
+  type_production production = { 0 };
+  const int building21 = colony->buildings[21] ? 2 : 0;
+  const int building43 = colony->buildings[43] ? 4 : 0;
+  int food = 0;
+  int i;
+
+  if ( !colony->population )
   {
-    a1 = IsEvent25AtColony_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-    if ( (_WORD)a1 )
-    {
-      *(_WORD *)(v2 + 231) = 0;
-      if ( a2 )
-        strcpy(a2, dword_1AA31C);
-    }
+    colony->totalFood = 0;
+    return;
+  }
+  if ( IsEvent25AtColony_2341E(colony - colonies_192B18) )
+  {
+    colony->totalFood = 0;
+    if ( text )
+      strcpy(text, dword_1AA31C);
+    return;
+  }
+  if ( colony->foodPerFarmer )
+    food = CalcProduction_DE280(colony, 0, text ? &production : NULL);
+  colony->totalFood = food + building21 + building43;
+  if ( !text )
+    return;
+
+  text += sprintf(text, "%s%s", aT1565, byte_179F6E);
+  if ( production.planet )
+    text = PrintFood(text, production.planet, dword_1AA304);
+  if ( production.climate )
+    text = PrintFood(text, production.climate, dword_1AA33C);
+  for ( i = 7; i >= 0; --i )
+  {
+    if ( production.races[i] > 0 )
+      text += sprintf(text, "\t%+d\t%s %s\r", production.races[i] / 2, players_197F98[i].race, dword_1AA30C);
+    else if ( production.races[i] < 0 )
+      text += sprintf(text, "\t%s\t%s %s\r", FormatSignedFraction_DDA36(production.races[i], 2), players_197F98[i].race, dword_1AA30C);
+  }
+  if ( production.races[9] )
+  {
+    if ( g_orion150 )
+      text = PrintFood(text, production.races[9], dword_1AA318);
     else
-    {
-      v44 = a1;
-      v45 = a1;
-      if ( *(_BYTE *)(v2 + 221) )
-      {
-        if ( a2 )
-          v3 = v33;
-        else
-          v3 = 0;
-        LOWORD(a1) = sub_DE280((char *)v2, 0, v3);
-      }
-      else
-      {
-        memset(v33, 0, 598);
-        LOWORD(a1) = 0;
-      }
-      if ( *(_BYTE *)(v2 + 331) )
-        v44 = 2;
-      if ( *(_BYTE *)(v2 + 353) )
-        v45 = 4;
-      LOWORD(a1) = v44 + a1;
-      *(_WORD *)(v2 + 231) = a1 + v45;
-      if ( a2 )
-      {
-        v4 = &a2[sprintf(a2, "%s", aT1565)];
-        v5 = &v4[sprintf(v4, "%s", byte_179F6E)];
-        /* 1.50 0DE76F, 0DE794, 0DE854, 0DE881, 0DE8BF, 0DE901: sub_1E2C9D - the value as FormatSignedFraction_DDA36(v, 2), "\t%s\t%s\r" */
-        if ( v33[0] )
-          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v33[0], 2), (char *)dword_1AA304)
-                           : sprintf(v5, "\t%+d\t%s\r", v33[0] / 2, (char *)dword_1AA304);
-        if ( v37 )
-          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v37, 2), (char *)dword_1AA33C)
-                           : sprintf(v5, "\t%+d\t%s\r", v37 / 2, (char *)dword_1AA33C);
-        v6 = 16;
-        v7 = 30024;
-        do
-        {
-          v6 -= 2;
-          v7 -= 3753;
-          if ( *(int16_t *)((char *)&v33[1] + v6) > 0 )
-            v5 += sprintf(
-                    v5,
-                    "\t%+d\t%s %s\r",
-                    *(int16_t *)((char *)&v33[1] + v6) / 2,
-                    (char *)(v7 + (uint8_t*)players_197F98 + 21),
-                    dword_1AA30C);
-          if ( *(int16_t *)((char *)&v33[1] + v6) < 0 )
-          {
-            v24 = dword_1AA30C;
-            v23 = (char *)(v7 + (uint8_t*)players_197F98 + 21);
-            v8 = FormatSignedFraction_DDA36(*(int16_t *)((char *)&v33[1] + v6), 2);   /* returns byte_1AA344 */
-            v5 += sprintf(v5, "\t%s\t%s %s\r", v8, v23, v24);
-          }
-        }
-        while ( v6 );
-        if ( v35 )
-          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v35, 2), (char *)dword_1AA318)
-                           : sprintf(v5, "\t%+d\t %s\r", v35 / 2, (char *)dword_1AA318);
-        if ( v34 )
-          v5 += g_orion150 ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(v34, 2), dword_1AA300)
-                           : sprintf(v5, "\t%+d\t%s\r", v34 / 2, dword_1AA300);
-        v9 = 408;
-        do
-        {
-          v9 -= 2;
-          if ( *(_WORD *)&v36[v9] )
-            v5 += g_orion150
-                ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(*(int16_t *)&v36[v9], 2), (char *)(intptr_t)techs_17E079[v9 / 2].name)
-                : sprintf(v5, "\t%+d\t%s\r", *(int16_t *)&v36[v9] / 2, (char *)(intptr_t)techs_17E079[v9 / 2].name);
-        }
-        while ( v9 );
-        v11 = 98;
-        v12 = 931;
-        do
-        {
-          v11 -= 2;
-          v12 -= 19;
-          if ( *(_WORD *)&v36[v11 + 424] )
-            v5 += g_orion150
-                ? sprintf(v5, "\t%s\t%s\r", FormatSignedFraction_DDA36(*(int16_t *)&v36[v11 + 424], 2), TECHNAME_AT(v12))
-                : sprintf(
-                    v5,
-                    "\t%+d\t%s\r",
-                    *(int16_t *)&v36[v11 + 424] / 2,
-                    TECHNAME_AT(v12));
-        }
-        while ( v11 );
-        if ( v38 )
-        {
-          v25 = dword_1AA2F8;
-          v13 = FormatSignedFraction_DDA36(v38, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v13, v25);
-        }
-        if ( v39 )
-        {
-          v26 = dword_1AA330;
-          v14 = FormatSignedFraction_DDA36(v39, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v14, v26);
-        }
-        if ( v42 )
-        {
-          v27 = dword_1AA338;
-          v15 = FormatSignedFraction_DDA36(v42, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v15, v27);
-        }
-        if ( v40 > 0 )
-        {
-          v28 = dword_1AA334;
-          v16 = FormatSignedFraction_DDA36(v40, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v16, v28);
-        }
-        if ( v40 < 0 )
-        {
-          v29 = dword_1AA340;
-          v17 = FormatSignedFraction_DDA36(v40, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v17, v29);
-        }
-        if ( v41 > 0 )
-        {
-          v30 = dword_1AA2D0;
-          v18 = FormatSignedFraction_DDA36(v41, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v18, v30);
-        }
-        if ( v41 < 0 )
-        {
-          v31 = dword_1AA2E4;
-          v19 = FormatSignedFraction_DDA36(v41, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v19, v31);
-        }
-        if ( v43 )
-        {
-          v32 = dword_1AA328;
-          v20 = FormatSignedFraction_DDA36(v43, 40);   /* returns byte_1AA344 */
-          v5 += sprintf(v5, "\t%s\t%s\r", v20, v32);
-        }
-        if ( (_WORD)v44 )
-          v5 += sprintf(v5, "\t%+d\t%s\r", (int16_t)v44, (char *)off_17ECCC);
-        if ( (_WORD)v45 )
-          v5 += sprintf(v5, "\t%+d\t%s\r", (int16_t)v45, (char *)off_17EE6E);
-        if ( *(_BYTE *)(v2 + 276) )
-        {
-          v5 += sprintf(v5, "\t%+d\t%s\r", *(uint8_t *)(v2 + 276), (char *)off_17EC6D);
-          *(_WORD *)(v2 + 231) += *(uint8_t *)(v2 + 276);
-        }
-        v21 = &v5[sprintf(v5, asc_179F93)];
-        LOBYTE(a1) = sprintf(v21, "\t%+d\t%s\r", *(int16_t *)(v2 + 231), (char *)dword_1AA290);
-      }
-    }
+      text += sprintf(text, "\t%+d\t %s\r", production.races[9] / 2, dword_1AA318);
   }
-  else
+  if ( production.races[8] )
+    text = PrintFood(text, production.races[8], dword_1AA300);
+  text = PrintTechsAndBuildings(text, &production, PrintFood);
+  text = PrintModifiers(text, &production, 40);
+  if ( building21 )
+    text = PrintValue(text, building21, GetBuildingName(21));
+  if ( building43 )
+    text = PrintValue(text, building43, GetBuildingName(43));
+  if ( colony->replicatedFood )
   {
-    *(_WORD *)(a1 + 231) = 0;
+    text = PrintValue(text, colony->replicatedFood, GetBuildingName(16));
+    colony->totalFood += colony->replicatedFood;
   }
-  return a1;
-#undef v33
-#undef v28
-#undef v29
-#undef v30
-#undef v31
-#undef v32
-#undef v33
-#undef v34
-#undef v35
-#undef v36
-#undef v37
-#undef v38
-#undef v39
-#undef v40
-#undef v41
-#undef v42
-#undef v43
+  text += sprintf(text, asc_179F93);
+  PrintValue(text, (int16_t)colony->totalFood, dword_1AA290);
 }
 
 
 //----- (000DEB1D) --------------------------------------------------------
-void sub_DEB1D( int a1)
+void ShowFood_DEB1D(int16_t colonyId)
 {
-  char v1[3000]; // [esp+0h] [ebp-BB8h] BYREF
+  char text[3000];
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sub_DE664(361 * a1 + (uint8_t*)colonies_192B18, v1);
-  ShowTitledMessage_A5EB2(dword_1AA2CC, (int)(intptr_t)v1);   /* wave 184: DEB46 jmp DDF24 */
+  CalcFood_DE664(&colonies_192B18[colonyId], text);
+  ShowTitledMessage_A5EB2(dword_1AA2CC, text);
 }
 
 
@@ -1812,625 +1432,289 @@ void sub_DEB4B(uint8_t *a1)
 
 
 //----- (000DEC95) --------------------------------------------------------
-int sub_DEC95_131(int a1, int a2, int a3)
+int16_t GetIndustryPerWorker_DEC95_131(const type_colony *colony, int player, type_production *production)
 {
-  int v4; // edx
+  int industry = byte_DD4B5[planets_1930D4[colony->planet].minerals];
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v4 = 17 * *(int16_t *)(a1 + 2);
-  LOWORD(v4) = (uint8_t)byte_DD4B5[*(uint8_t *)(v4 + (uint8_t*)planets_1930D4 + 10)];
-  if ( a3 )
-    *(_DWORD *)a3 = (int16_t)v4;
-  if ( *(_BYTE *)(a1 + 314) )
+  if ( production )
+    production->planet = industry;
+  industry += AddBuilding(colony, production, 4, 1);
+  industry += AddBuilding(colony, production, 7, 1);
+  industry += AddBuilding(colony, production, 36, 2);
+  industry += AddBuilding(colony, production, 12, 3);
+  if ( players_197F98[player].techs[108] == 3 )
   {
-    ++v4;
-    if ( a3 )
-      *(_WORD *)(a3 + 456) = 1;
+    ++industry;
+    if ( production )
+      production->techs[108] = 1;
   }
-  if ( *(_BYTE *)(a1 + 317) )
-  {
-    ++v4;
-    if ( a3 )
-      *(_WORD *)(a3 + 462) = 1;
-  }
-  if ( *(_BYTE *)(a1 + 346) )
-  {
-    v4 += 2;
-    if ( a3 )
-      *(_WORD *)(a3 + 520) = 2;
-  }
-  if ( *(_BYTE *)(a1 + 322) )
-  {
-    v4 += 3;
-    if ( a3 )
-      *(_WORD *)(a3 + 472) = 3;
-  }
-  if ( players_197F98[a2].techs[108] == 3 )
-  {
-    ++v4;
-    if ( a3 )
-      *(_WORD *)(a3 + 240) = 1;
-  }
-  return v4;
+  return industry;
 }
 
 
 //----- (000DED47) --------------------------------------------------------
-int sub_DED47(char *a1, int a2, int a3, int a4)
+/* industry of a worker of the race (8 = androids) */
+int16_t GetRaceIndustry_DED47(const type_colony *colony, int player, int race, type_production *production)
 {
-  int16_t v5; // ax
-  int16_t v6; // ax
-  int v8 = 0; // [esp+4h] [ebp-4h]
-  int16_t v9; // [esp+4h] [ebp-4h]
+  static type_output_cache cache;
+  int industry = colony->owner != player || production ? GetIndustryPerWorker_DEC95(colony, player, production) : colony->industryPerWorker;
+  int8_t *cached = GetCachedOutput(&cache, colony, player, race, production);
+  int bonus = 0;
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  if ( *a1 != a2 || a4 )
-    v5 = sub_DEC95((int)a1, a2, a4);
-  else
-    v5 = (uint8_t)a1[222];
-  v9 = v5;
-  if ( a1 != (char *)dword_18356D || (uint8_t)byte_183571 != a2 || a4 )
-  {
-    memset(byte_1AA362, 99, sizeof(byte_1AA362));
-    dword_18356D = (int)a1;
-    byte_183571 = a2;
-  }
-  if ( g_orion150 || byte_1AA362[a3] == 99 )   /* 1.50 DEDC3: nop */
-  {
-    v6 = 0;
-    if ( a3 >= 8 )
-    {
-      if ( a3 == 8 )
-        v6 = 3;
-    }
-    else
-    {
-      v6 = (int8_t)players_197F98[a3].traits[3];
-    }
-    if ( a4 )
-      *(_WORD *)(a4 + 2 * a3 + 4) = v6;
-    LOWORD(v8) = v6 + v9;
-    byte_1AA362[a3] = v8;
-  }
-  else
-  {
-    LOWORD(v8) = byte_1AA362[a3];
-  }
-  return v8;
+  if ( !g_orion150 && *cached != 99 )   /* 1.50 DEDC3: nop */
+    return *cached;
+  if ( race < 8 )
+    bonus = (int8_t)players_197F98[race].traits[3];
+  else if ( race == 8 )
+    bonus = 3;
+  if ( production )
+    production->races[race] = bonus;
+  industry += bonus;
+  *cached = industry;
+  return industry;
 }
 
 
 //----- (000DEE1B) --------------------------------------------------------
-char sub_DEE1B(char *a1, char *a2)
+/* the pollution the industry makes, paid with industry */
+static int CalcPollution(const type_colony *colony, int waste)
 {
-  char *v2; // esi
-  int v4; // ecx
-  _DWORD *v5; // ebx
-  int v6; // ebx
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // ebx
-  type_leader *v11; // eax
-  int v12; // edx
-  int v13; // ebx
-  int v14; // eax
-  char *v15; // edi
-  char *v16; // edi
-  int v17; // ebx
-  int v18; // edx
-  int v19; // ebx
-  int v21; // edx
-  int v22; // ebx
-  char *v23; // eax
-  char *v24; // eax
-  char *v25; // eax
-  char *v26; // eax
-  char *v27; // eax
-  char *v28; // eax
-  char *v29; // eax
-  char *v30; // eax
-  char *v31; // eax
-  int v32; // eax
-  char *v34; // [esp-4h] [ebp-272h]
-  char *v35; // [esp-4h] [ebp-272h]
-  char *v36; // [esp-4h] [ebp-272h]
-  char *v37; // [esp-4h] [ebp-272h]
-  char *v38; // [esp-4h] [ebp-272h]
-  char *v39; // [esp-4h] [ebp-272h]
-  char *v40; // [esp-4h] [ebp-272h]
-  char *v41; // [esp-4h] [ebp-272h]
-  char *v42; // [esp-4h] [ebp-272h]
-  /* sub_DE280 copies 598 bytes (0x256) to a3: v43.. are one record in the frame (ebp-26Eh) */
-  _BYTE blkDEE1B_v43[598];
-#define v43 ((_DWORD *)(blkDEE1B_v43 + 0))
-#define v44 (*(int16_t *)(blkDEE1B_v43 + 20))
-#define v45 ((_BYTE *)(blkDEE1B_v43 + 24))
-#define v46 (*(int *)(blkDEE1B_v43 + 562))
-#define v47 (*(int *)(blkDEE1B_v43 + 566))
-#define v48 (*(int *)(blkDEE1B_v43 + 570))
-#define v49 (*(int *)(blkDEE1B_v43 + 574))
-#define v50 (*(int *)(blkDEE1B_v43 + 578))
-#define v51 (*(int *)(blkDEE1B_v43 + 582))
-#define v52 (*(int *)(blkDEE1B_v43 + 586))
-  char v53[100]; // [esp+258h] [ebp-16h] BYREF
-  char *v54; // [esp+2BCh] [ebp+4Eh]
-  int v55; // [esp+2C0h] [ebp+52h]
-  int v56; // [esp+2C4h] [ebp+56h]
-  int v57; // [esp+2C8h] [ebp+5Ah]
-  int v58; // [esp+2CCh] [ebp+5Eh]
-  int v59; // [esp+2D0h] [ebp+62h]
-  int v60; // [esp+2D4h] [ebp+66h]
-  int v61; // [esp+2D8h] [ebp+6Ah]
-  int v62; // [esp+2DCh] [ebp+6Eh]
-  int v63; // [esp+2E0h] [ebp+72h]
-  int v64; // [esp+2E4h] [ebp+76h]
-  int v65; // [esp+2E8h] [ebp+7Ah]
-  int v66; // [esp+2ECh] [ebp+7Eh]
+  const type_player *owner = &players_197F98[colony->owner];
+  const int leader = GetColonyLeader_DD9F2(colony);
+  int absorbed = byte_DD4E1[planets_1930D4[colony->planet].size];
+  int tolerant = 0;
+  int pollution;
+  int c;
 
-  v2 = a1;
-  v4 = (uint8_t)a1[10];
-  a1[251] = 0;
-  if ( v4 )
+  if ( g_orion150 )   /* 1.50 0DEFD0: sub_1E116C - byte 23D106, words 23D104 / 23D102 */
   {
-    LOWORD(a1) = IsEvent25AtColony_2341E((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361);
-    if ( (_WORD)a1 )
-    {
-      *(_WORD *)(v2 + 233) = 0;
-      if ( g_orion150 )   /* 1.50 0DEE63: sub_1E5063 */
-      {
-        *(_WORD *)(v2 + 8) = 0;
-        *(_WORD *)(v2 + 243) = 0;
-      }
-      if ( a2 )
-        strcpy(a2, dword_1AA31C);
-    }
-    else
-    {
-      if ( a2 )
-        v5 = v43;
-      else
-        v5 = 0;
-      v64 = 0;
-      v6 = (int16_t)sub_DE280(v2, 1, v5);
-      if ( v2[317] )
-        v7 = 5;
-      else
-        v7 = 0;
-      v60 = v7;
-      if ( v2[346] )
-        v8 = 10;
-      else
-        v8 = 0;
-      v55 = v8;
-      if ( v2[322] )
-        v9 = 15;
-      else
-        v9 = 0;
-      v65 = 0;
-      v56 = v9;
-      if ( v2[344] )
-        v65 = (uint8_t)byte_DD4DC[planets_1930D4[*((int16_t *)v2 + 1)].minerals];
-      if ( v2[343] )
-      {
-        v64 = g_orion150 ? v4 * *Hook150_Eseg(0x23CDCB) : v4;   /* 1.50 0DEF22: sub_1E2DB4 */
-        v2[251] = v64;
-      }
-      v66 = 3753 * *v2;
-      if ( players_197F98[*v2].objective != 100 )
-        v2[251] += (v4 * (uint8_t)difficulty_199CB0 + 4) / 8;
-      v61 = v65 + v56 + v55 + v6 + v60 + v64;
-      if ( v2[323] )
-      {
-        *((_WORD *)v2 + 4) = 0;
-      }
-      else
-      {
-        v63 = GetColonyLeader_DD9F2(v2);
-        v58 = (uint8_t)byte_DD4E1[planets_1930D4[*((int16_t *)v2 + 1)].size];
-        v10 = v65 + v6;
-        if ( g_orion150 )   /* 1.50 0DEFD0: sub_1E116C - byte 23D106, words 23D104 / 23D102 */
-        {
-          if ( players_197F98[*v2].techs[113] == 3 )
-            v58 *= *Hook150_Eseg(0x23D106);
-          if ( v2[342] )
-            v10 = (v10 * *(uint16_t *)Hook150_Eseg(0x23D104) + 99) / 100;
-          if ( v2[315] )
-            v10 = (v10 * *(uint16_t *)Hook150_Eseg(0x23D102) + 99) / 100;
-        }
-        else
-        {
-        if ( players_197F98[*v2].techs[113] == 3 )
-          v58 *= 2;
-        if ( v2[342] )
-          v10 = (v10 + 1) / 2;
-        if ( v2[315] )
-          v10 = (v10 + 3) / 4;
-        }
-        if ( v63 != -1 )
-        {
-          v11 = &leaders_1930DC[v63];
-          v12 = 0;
-          if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 2) != 0 )
-          {
-            v12 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v63) + 1);
-          }
-          else if ( (*(_BYTE *)((uint8_t*)v11 + 42) & 1) != 0 )
-          {
-            v12 = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(v63) + 1);
-          }
-          v66 = 100;
-          v10 -= v10 * v12 / 100;
-        }
-        v13 = (v10 - v58 + 1) / 2;
-        if ( v13 > 0 )
-        {
-          v62 = 0;
-          v57 = v4;
-          v54 = &v2[4 * v4];
-          while ( v57 > 0 )
-          {
-            v54 -= 4;
-            v14 = *((_DWORD *)v54 + 3) & 0xF;
-            --v57;
-            v59 = v14;
-            if ( v14 < 8 && (v66 = 3753 * v14, players_197F98[v14].traits[23]) || v59 == 8 )
-              ++v62;
-          }
-          if ( v62 )
-            v13 = ((v4 - v62) * v13 + v4 / 2) / v4;
-        }
-        if ( v13 <= 0 )
-        {
-          LOWORD(v13) = 0;
-        }
-        else
-        {
-          v48 = -20 * v13;
-          v61 -= v13;
-        }
-        *((_WORD *)v2 + 4) = v13;
-      }
-      LOBYTE(a1) = v61;
-      *(_WORD *)(v2 + 233) = v61;
-      if ( a2 )
-      {
-        v15 = &a2[sprintf(a2, "%s", aT1565)];
-        v16 = &v15[sprintf(v15, "%s", byte_179F6E)];
-        if ( v43[0] )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v43[0], (char *)dword_1AA2EC);
-        v17 = 16;
-        v18 = 30024;
-        do
-        {
-          v17 -= 2;
-          v18 -= 3753;
-          if ( *(_WORD *)((char *)&v43[1] + v17) )
-            v16 += sprintf(
-                     v16,
-                     "\t%+d\t%s %s\r",
-                     *(int16_t *)((char *)&v43[1] + v17),
-                     (char *)(v18 + (uint8_t*)players_197F98 + 21),
-                     dword_1AA30C);
-        }
-        while ( v17 );
-        if ( v44 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v44, dword_1AA300);
-        v19 = 408;
-        do
-        {
-          v19 -= 2;
-          if ( *(_WORD *)&v45[v19] )
-            v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)&v45[v19], (char *)(intptr_t)techs_17E079[v19 / 2].name);
-        }
-        while ( v19 );
-        v21 = 98;
-        v22 = 931;
-        do
-        {
-          v21 -= 2;
-          v22 -= 19;
-          if ( *(_WORD *)&v45[v21 + 424] )
-            v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)&v45[v21 + 424], TECHNAME_AT(v22));
-        }
-        while ( v21 );
-        if ( v46 )
-        {
-          v34 = dword_1AA2F8;
-          v23 = FormatSignedFraction_DDA36(v46, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v23, v34);
-        }
-        if ( v47 )
-        {
-          v35 = dword_1AA330;
-          v24 = FormatSignedFraction_DDA36(v47, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v24, v35);
-        }
-        if ( v51 )
-        {
-          v36 = dword_1AA338;
-          v25 = FormatSignedFraction_DDA36(v51, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v25, v36);
-        }
-        if ( v49 > 0 )
-        {
-          v37 = dword_1AA334;
-          v26 = FormatSignedFraction_DDA36(v49, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v26, v37);
-        }
-        if ( v49 < 0 )
-        {
-          v38 = dword_1AA340;
-          v27 = FormatSignedFraction_DDA36(v49, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v27, v38);
-        }
-        if ( v50 > 0 )
-        {
-          v39 = dword_1AA2D0;
-          v28 = FormatSignedFraction_DDA36(v50, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v28, v39);
-        }
-        if ( v50 < 0 )
-        {
-          v40 = dword_1AA2E4;
-          v29 = FormatSignedFraction_DDA36(v50, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v29, v40);
-        }
-        if ( v52 )
-        {
-          v41 = dword_1AA328;
-          v30 = FormatSignedFraction_DDA36(v52, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v30, v41);
-        }
-        if ( v64 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v64, (char *)off_17EDB0);
-        if ( v60 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v60, (char *)off_17EBC2);
-        if ( v55 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v55, (char *)off_17EDE9);
-        if ( v56 )
-          v16 += sprintf(v16, "\t%+d\t%s\r", v56, (char *)off_17EC21);
-        if ( v65 )
-          v16 += sprintf(v16, "\t%+d\t%s %s\r", v65, (char *)off_17EDC3, (char *)dword_1AA294);
-        if ( v48 )
-        {
-          v42 = (char *)dword_1AA2A8;
-          v31 = FormatSignedFraction_DDA36(v48, 20);   /* returns byte_1AA344 */
-          v16 += sprintf(v16, "\t%s\t%s\r", v31, v42);
-        }
-        if ( v2[276] )
-        {
-          sprintf(v53, (char *)dword_1AA2BC, (uint8_t)v2[276]);
-          /* 1.50 0DF47D, 0DF496: sub_1E48B4 - byte 23CD1F instead of 2 */
-          int mul150 = g_orion150 ? *Hook150_Eseg(0x23CD1F) : 2;
-
-          v16 += sprintf(v16, "\t%d\t%s\r", -mul150 * (uint8_t)v2[276], v53);
-          *(_WORD *)(v2 + 233) -= mul150 * (uint8_t)v2[276];
-        }
-        if ( *(_WORD *)(v2 + 295) )
-        {
-          v16 += sprintf(v16, "\t-%d\t%s\r", *(int16_t *)(v2 + 295), (char *)dword_1AA2C0);
-          *(_WORD *)(v2 + 233) -= *(_WORD *)(v2 + 295);
-        }
-        v32 = sprintf(v16, asc_179F93);
-        LOBYTE(a1) = sprintf(&v16[v32], "\t%+d\t%s\r", *(int16_t *)(v2 + 233), (char *)dword_1AA2E8);
-      }
-    }
+    if ( owner->techs[113] == 3 )
+      absorbed *= *Hook150_Eseg(0x23D106);
+    if ( colony->buildings[32] )
+      waste = (waste * *(uint16_t *)Hook150_Eseg(0x23D104) + 99) / 100;
+    if ( colony->buildings[5] )
+      waste = (waste * *(uint16_t *)Hook150_Eseg(0x23D102) + 99) / 100;
   }
   else
   {
-    *(_WORD *)(a1 + 233) = 0;
+    if ( owner->techs[113] == 3 )
+      absorbed *= 2;
+    if ( colony->buildings[32] )
+      waste = (waste + 1) / 2;
+    if ( colony->buildings[5] )
+      waste = (waste + 3) / 4;
   }
-  return (char)a1;
-#undef v43
-#undef v44
-#undef v45
-#undef v46
-#undef v47
-#undef v48
-#undef v49
-#undef v50
-#undef v51
-#undef v52
+  if ( leader != -1 )
+  {
+    int percent = 0;
+
+    if ( (leaders_1930DC[leader].specialSkills & 2) != 0 )
+      percent = 15 * (GetLeaderLevelForPlayer_94951(leader) + 1);
+    else if ( (leaders_1930DC[leader].specialSkills & 1) != 0 )
+      percent = 10 * (GetLeaderLevelForPlayer_94951(leader) + 1);
+    waste -= waste * percent / 100;
+  }
+  pollution = (waste - absorbed + 1) / 2;
+  if ( pollution <= 0 )
+    return 0;
+  for ( c = colony->population - 1; c >= 0; --c )
+  {
+    int race = colony->colonists[c] & 0xF;
+
+    if ( race == 8 || race < 8 && players_197F98[race].traits[23] )
+      ++tolerant;
+  }
+  if ( tolerant )
+    pollution = ((colony->population - tolerant) * pollution + colony->population / 2) / colony->population;
+  return pollution;
+}
+
+/* the industry of the colony; with text also the lines of the industry window */
+void CalcIndustry_DEE1B(type_colony *colony, char *text)
+{
+  type_production production = { 0 };
+  int industry;
+  int minerals = 0;
+  int recycled = 0;
+  int building7;
+  int building36;
+  int building12;
+  int total;
+
+  colony->recycledIndustry = 0;
+  if ( !colony->population )
+  {
+    colony->netIndustry = 0;
+    return;
+  }
+  if ( IsEvent25AtColony_2341E(colony - colonies_192B18) )
+  {
+    colony->netIndustry = 0;
+    if ( g_orion150 )   /* 1.50 0DEE63: sub_1E5063 */
+    {
+      colony->pollution = 0;
+      colony->foodImported = 0;
+    }
+    if ( text )
+      strcpy(text, dword_1AA31C);
+    return;
+  }
+  industry = CalcProduction_DE280(colony, 1, text ? &production : NULL);
+  building7 = colony->buildings[7] ? 5 : 0;
+  building36 = colony->buildings[36] ? 10 : 0;
+  building12 = colony->buildings[12] ? 15 : 0;
+  if ( colony->buildings[34] )
+    minerals = byte_DD4DC[planets_1930D4[colony->planet].minerals];
+  if ( colony->buildings[33] )
+  {
+    recycled = colony->population;
+    if ( g_orion150 )   /* 1.50 0DEF22: sub_1E2DB4 */
+      recycled *= *Hook150_Eseg(0x23CDCB);
+    colony->recycledIndustry = recycled;
+  }
+  if ( players_197F98[colony->owner].objective != 100 )
+    colony->recycledIndustry += (colony->population * difficulty_199CB0 + 4) / 8;
+  total = industry + minerals + recycled + building7 + building36 + building12;
+  colony->pollution = colony->buildings[13] ? 0 : CalcPollution(colony, industry + minerals);
+  total -= colony->pollution;
+  colony->netIndustry = total;
+  if ( !text )
+    return;
+
+  text += sprintf(text, "%s%s", aT1565, byte_179F6E);
+  if ( production.planet )
+    text = PrintValue(text, production.planet, dword_1AA2EC);
+  text = PrintSources(text, &production);
+  text = PrintModifiers(text, &production, 20);
+  if ( recycled )
+    text = PrintValue(text, recycled, GetBuildingName(33));
+  if ( building7 )
+    text = PrintValue(text, building7, GetBuildingName(7));
+  if ( building36 )
+    text = PrintValue(text, building36, GetBuildingName(36));
+  if ( building12 )
+    text = PrintValue(text, building12, GetBuildingName(12));
+  if ( minerals )
+    text += sprintf(text, "\t%+d\t%s %s\r", minerals, GetBuildingName(34), dword_1AA294);
+  if ( colony->pollution )
+    text = PrintFraction(text, -20 * colony->pollution, 20, dword_1AA2A8);
+  if ( colony->replicatedFood )
+  {
+    char label[100];
+    int used = (g_orion150 ? *Hook150_Eseg(0x23CD1F) : 2) * colony->replicatedFood;   /* 1.50 0DF47D, 0DF496: sub_1E48B4 */
+
+    sprintf(label, dword_1AA2BC, colony->replicatedFood);
+    text += sprintf(text, "\t%d\t%s\r", -used, label);
+    colony->netIndustry -= used;
+  }
+  if ( colony->taxRevenue )
+  {
+    text += sprintf(text, "\t-%d\t%s\r", (int16_t)colony->taxRevenue, dword_1AA2C0);
+    colony->netIndustry -= colony->taxRevenue;
+  }
+  text += sprintf(text, asc_179F93);
+  PrintValue(text, (int16_t)colony->netIndustry, dword_1AA2E8);
 }
 
 
 //----- (000DF518) --------------------------------------------------------
-void sub_DF518( int a1)
+void ShowIndustry_DF518(int16_t colonyId)
 {
-  char v1[3000]; // [esp+0h] [ebp-BB8h] BYREF
+  char text[3000];
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sub_DEE1B((char *)(361 * a1 + (uint8_t*)colonies_192B18), v1);
-  ShowTitledMessage_A5EB2(dword_1AA2C8, (int)(intptr_t)v1);   /* wave 184: DF541 jmp DDF24 */
+  CalcIndustry_DEE1B(&colonies_192B18[colonyId], text);
+  ShowTitledMessage_A5EB2(dword_1AA2C8, text);
 }
 
 
 //----- (000DF546) --------------------------------------------------------
-void sub_DF546(uint8_t *a1)
+/* the industry the colonists eat: androids 1, cybernetic races a half */
+void CalcIndustryConsumption_DF546(type_colony *colony)
 {
-  uint8_t *v2; // edi
-  int16_t i; // bx
-  int v4; // edx
-  char v5; // al
-  int16_t v6; // [esp+0h] [ebp-8h]
+  int c;
 
-  v6 = (char)*a1;
-  if ( IsEvent25AtColony_2341E((int)(a1 - (uint8_t*)colonies_192B18) / 361) )
+  if ( IsEvent25AtColony_2341E(colony - colonies_192B18) )
   {
-    a1[240] = 0;
+    colony->industryConsumption = 0;
+    return;
   }
-  else
+  memset(colony->indConsRaces, 0, sizeof(colony->indConsRaces));
+  colony->indConsCitizens = 0;
+  colony->indConsAndroids = 0;
+  colony->indConsPrisoners = 0;
+  colony->indConsAliens = 0;
+  for ( c = 0; c < colony->population; ++c )
   {
-    memset(a1 + 268, 0, 8);
-    a1[256] = 0;
-    a1[257] = 0;
-    a1[259] = 0;
-    v2 = a1 + 12;
-    a1[258] = 0;
-    for ( i = 0; i < a1[10]; ++i )
+    int race = colony->colonists[c] & 0xF;
+
+    if ( race == 8 )
+      colony->indConsAndroids += 2;
+    else if ( race < 8 && players_197F98[race].traits[17] )
     {
-      v4 = *(_DWORD *)&v2[4 * i] & 0xF;
-      if ( (*(_WORD *)&v2[4 * i] & 0xFu) >= 8 )
-      {
-        if ( (_WORD)v4 == 8 )
-          a1[257] += 2;
-      }
+      if ( race == colony->owner )
+        ++colony->indConsCitizens;
+      else if ( (colony->colonists[c] & 0x400) != 0 )
+        ++colony->indConsPrisoners;
       else
-      {
-        v5 = players_197F98[(int16_t)v4].traits[17] != 0;
-        if ( (_WORD)v4 == v6 )
-        {
-          a1[256] += v5;
-        }
-        else if ( (*(_WORD *)&v2[4 * i] & 0x400) != 0 )
-        {
-          a1[259] += v5;
-        }
-        else
-        {
-          a1[258] += v5;
-        }
-        a1[(int16_t)v4 + 268] += v5;
-      }
+        ++colony->indConsAliens;
+      ++colony->indConsRaces[race];
     }
-    a1[240] = ((int16_t)(a1[259] + a1[257] + a1[256] + a1[258]) + 1) / 2;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
+  colony->industryConsumption = (colony->indConsPrisoners + colony->indConsAndroids + colony->indConsCitizens + colony->indConsAliens + 1) / 2;
 }
 
 
 //----- (000DF66F) --------------------------------------------------------
-void sub_DF66F(int a1)
+/* Building 16 makes the missing food from the industry left over: first for the citizens, then the aliens, the
+   prisoners and the natives. Counted in halves. */
+void ReplicateFood_DF66F(type_colony *colony)
 {
-  int v2 = 0; // edi
-  int v3 = 0; // ecx
-  int16_t v4; // si
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // edx
-  int v9; // eax
-  int v10; // kr1C_4
-  int v11; // eax
-  int v12; // edx
-  int v13; // eax
-  int v14; // kr2C_4
-  int16_t v15; // di
-  int v16; // eax
-  int v17; // eax
-  int16_t v18; // ax
-  int16_t v19; // [esp+Ch] [ebp-10h]
-  int16_t v20; // [esp+10h] [ebp-Ch]
-  int16_t v21; // [esp+14h] [ebp-8h]
+  const int citizens = colony->indConsCitizens;
+  const int aliens = citizens + colony->indConsAndroids + colony->indConsAliens;
+  const int prisoners = aliens + colony->indConsPrisoners;
+  const int reserved[4] = { citizens, aliens, prisoners, prisoners };
+  int16_t industry = 2 * colony->netIndustry;
+  int16_t food = 2 * colony->totalFood;
+  int wanted = 0;
+  int made = 0;
+  int i;
 
-  *(_BYTE *)(a1 + 276) = 0;
-  if ( *(_BYTE *)(a1 + 326) )
+  colony->replicatedFood = 0;
+  if ( !colony->buildings[16] )
+    return;
+  for ( i = 0; i < 4; ++i )
   {
-    LOWORD(v2) = 2 * *(_WORD *)(a1 + 233);
-    LOWORD(v3) = 0;
-    v4 = 2 * *(_WORD *)(a1 + 231);
-    v19 = (int16_t)(v2 - *(uint8_t *)(a1 + 256)) / 2;
-    if ( v19 > 0 )
-    {
-      v5 = ((int16_t)(*(uint8_t *)(a1 + 252) - v4) + 1) / 2;
-      if ( (int16_t)v5 > 0 )
-      {
-        v6 = 2 * (int16_t)v5;
-        if ( v6 > v19 )
-          v6 = v19;
-        v3 = 2 * (v6 / 2);
-        v4 += v3;
-        v2 = (int16_t)v2 - v3 / 2;
-      }
-      v21 = (int16_t)(v2
-                    - *(uint8_t *)(a1 + 256)
-                    - *(uint8_t *)(a1 + 257)
-                    - *(uint8_t *)(a1 + 258))
-          / 2;
-      if ( v21 > 0 )
-      {
-        v7 = ((int16_t)(*(uint8_t *)(a1 + 252) + *(uint8_t *)(a1 + 253) - v4) + 1) / 2;
-        if ( (int16_t)v7 > 0 )
-        {
-          v8 = 2 * (int16_t)v7;
-          v9 = v21;
-          if ( v21 >= v8 )
-            v9 = v8;
-          v10 = 2 * (v9 / 2);
-          LOWORD(v3) = v10 + v3;
-          v4 += v10;
-          v2 = (int16_t)v2 - v10 / 2;
-        }
-        v20 = (int16_t)(v2
-                      - *(uint8_t *)(a1 + 256)
-                      - *(uint8_t *)(a1 + 257)
-                      - *(uint8_t *)(a1 + 258)
-                      - *(uint8_t *)(a1 + 259))
-            / 2;
-        if ( v20 > 0 )
-        {
-          v11 = ((int16_t)(*(uint8_t *)(a1 + 253)
-                         + *(uint8_t *)(a1 + 252)
-                         + *(uint8_t *)(a1 + 254)
-                         - v4)
-               + 1)
-              / 2;
-          if ( (int16_t)v11 > 0 )
-          {
-            v12 = 2 * (int16_t)v11;
-            v13 = v20;
-            if ( v20 >= v12 )
-              v13 = v12;
-            v14 = 2 * (v13 / 2);
-            LOWORD(v3) = v14 + v3;
-            v4 += v14;
-            v2 = (int16_t)v2 - v14 / 2;
-          }
-          v15 = (int16_t)(v2
-                        - *(uint8_t *)(a1 + 256)
-                        - *(uint8_t *)(a1 + 257)
-                        - *(uint8_t *)(a1 + 258)
-                        - *(uint8_t *)(a1 + 259))
-              / 2;
-          if ( v15 > 0 )
-          {
-            v16 = ((int16_t)(*(uint8_t *)(a1 + 254)
-                           + *(uint8_t *)(a1 + 252)
-                           + *(uint8_t *)(a1 + 253)
-                           + *(uint8_t *)(a1 + 255)
-                           - v4)
-                 + 1)
-                / 2;
-            if ( (int16_t)v16 > 0 )
-            {
-              v17 = 2 * (int16_t)v16;
-              if ( v15 < v17 )
-                v17 = v15;
-              LOWORD(v3) = 2 * (v17 / 2) + v3;
-            }
-          }
-        }
-      }
-    }
-    if ( g_orion150 )   /* 1.50 0DF89D: sub_1E487C - byte 23CD1F per unit, capped by +E9h */
-    {
-      int half = (int16_t)v3 / 2, b = *Hook150_Eseg(0x23CD1F);
-      int cap = b ? *(int16_t *)(a1 + 233) / b : *(int16_t *)(a1 + 233);
+    int spare = (industry - reserved[i]) / 2;
+    int missing;
 
-      if ( b && half >= cap )
-        half = cap;
-      *(_BYTE *)(a1 + 276) = half;
-      *(_WORD *)(a1 + 233) -= half * b;
-      *(_WORD *)(a1 + 231) += half;
-      return;
+    wanted += i == 0 ? colony->foodConsCitizens : i == 1 ? colony->foodConsAliens : i == 2 ? colony->foodConsPrisoners : colony->foodConsNatives;
+    if ( spare <= 0 )
+      break;
+    missing = (wanted - food + 1) / 2;
+    if ( missing > 0 )
+    {
+      int n = (2 * missing < spare ? 2 * missing : spare) / 2;
+
+      made += n;
+      food += 2 * n;
+      industry -= n;
     }
-    *(_BYTE *)(a1 + 276) = (int16_t)v3 / 2;
-    v18 = *(_WORD *)(a1 + 231);
-    *(_WORD *)(a1 + 233) -= v3;
-    *(_WORD *)(a1 + 231) = (int16_t)v3 / 2 + v18;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xE1F97 je epilog funkce */
+  if ( g_orion150 )   /* 1.50 0DF89D: sub_1E487C - the industry for one food, 0 = free */
+  {
+    const int cost = *Hook150_Eseg(0x23CD1F);
+
+    if ( cost && made > (int16_t)colony->netIndustry / cost )
+      made = (int16_t)colony->netIndustry / cost;
+    colony->replicatedFood = made;
+    colony->netIndustry -= made * cost;
+  }
+  else
+  {
+    colony->replicatedFood = made;
+    colony->netIndustry -= 2 * made;
+  }
+  colony->totalFood += made;
 }
 
 
@@ -2693,342 +1977,124 @@ LABEL_42:
 
 
 //----- (000DFDC6) --------------------------------------------------------
-int sub_DFDC6_131(int a1, int a2, int a3)
+int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, int player, type_production *production)
 {
-  int v3; // edx
-  uint8_t v4; // al
+  int research = 3;
+  int special;
 
-  v3 = 3;
-  if ( a3 )
-    *(_DWORD *)a3 = 3;
-  if ( *(_BYTE *)(a1 + 314) )
+  if ( production )
+    production->planet = 3;
+  research += AddBuilding(colony, production, 4, 1);
+  research += AddBuilding(colony, production, 30, 2);
+  research += AddBuilding(colony, production, 19, 3);
+  research += AddBuilding(colony, production, 35, 1);
+  switch ( planets_1930D4[colony->planet].special )
   {
-    v3 = 4;
-    if ( a3 )
-      *(_WORD *)(a3 + 456) = 1;
+    case 10:
+      special = 2;
+      break;
+    case 11:
+      special = 5;
+      break;
+    default:
+      return research;
   }
-  if ( *(_BYTE *)(a1 + 340) )
-  {
-    v3 += 2;
-    if ( a3 )
-      *(_WORD *)(a3 + 508) = 2;
-  }
-  if ( *(_BYTE *)(a1 + 329) )
-  {
-    v3 += 3;
-    if ( a3 )
-      *(_WORD *)(a3 + 486) = 3;
-  }
-  if ( *(_BYTE *)(a1 + 345) )
-  {
-    ++v3;
-    if ( a3 )
-      *(_WORD *)(a3 + 518) = 1;
-  }
-  v4 = planets_1930D4[*(int16_t *)(a1 + 2)].special;
-  if ( v4 >= 0xAu )
-  {
-    if ( v4 <= 0xAu )
-    {
-      v3 += 2;
-      if ( a3 )
-      {
-        *(_DWORD *)(a3 + 550) += 2;
-        return v3;
-      }
-    }
-    else
-    {
-      if ( v4 != 11 )
-        return v3;
-      v3 += 5;
-      if ( a3 )
-        *(_DWORD *)(a3 + 550) += 5;
-    }
-  }
-  return v3;
+  if ( production )
+    production->special += special;
+  return research + special;
 }
 
 
 //----- (000DFE77) --------------------------------------------------------
-int sub_DFE77(char *a1, int a2, int a3, int a4)
+/* research of a scientist of the race (8 = androids) */
+int16_t GetRaceResearch_DFE77(const type_colony *colony, int player, int race, type_production *production)
 {
-  char v5; // al
-  int16_t v6; // dx
-  type_player *v7; // eax
-  bool v8; // [esp+0h] [ebp-Ch]
-  char v9; // [esp+8h] [ebp-4h]
+  static type_output_cache cache;
+  int research = colony->owner != player || production ? GetResearchPerScientist_DFDC6(colony, player, production) : colony->researchPerScientist;
+  int8_t *cached = GetCachedOutput(&cache, colony, player, race, production);
+  int bonus = 0;
+  int ownTech = 0;
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  if ( *a1 != a2 || a4 )
-    v5 = sub_DFDC6((int)a1, a2, a4);
-  else
-    v5 = a1[223];
-  v9 = v5;
-  if ( a1 != (char *)dword_183572 || (uint8_t)byte_183576 != a2 || a4 )
+  if ( !g_orion150 && *cached != 99 )   /* 1.50 DFEF3: nop */
+    return *cached;
+  if ( race < 8 )
   {
-    memset(byte_1AA36C, 99, 10);
-    dword_183572 = (int)a1;
-    byte_183576 = a2;
+    bonus = (int8_t)players_197F98[race].traits[4];
+    if ( race == colony->owner && players_197F98[race].techs[84] == 3 )
+      ownTech = 1;
   }
-  if ( g_orion150 || byte_1AA36C[a3] == 99 )   /* 1.50 DFEF3: nop */
+  else if ( race == 8 )
+    bonus = 3;
+  if ( production )
   {
-    v6 = 0;
-    v8 = 0;
-    if ( a3 >= 8 )
-    {
-      if ( a3 == 8 )
-        v6 = 3;
-    }
-    else
-    {
-      v7 = &players_197F98[a3];
-      v6 = (int8_t)v7->traits[4];
-      if ( a3 == *a1 )
-        v8 = v7->techs[84] == 3;
-    }
-    if ( a4 )
-    {
-      *(_WORD *)(a4 + 2 * a3 + 4) = v6;
-      *(_DWORD *)(a4 + 554) = v8;
-    }
-    LOWORD(v9) = v9 + v6 + v8;   /* wave 181: asm 0xDFF52 add word ptr [ebp+var_4], dx */
-    byte_1AA36C[a3] = v9;
-    return v9;   /* wave 181: tail loc_DEE14 `mov     eax, [ebp+var_4]` */
+    production->races[race] = bonus;
+    production->ownTech = ownTech;
   }
-  LOWORD(v9) = (char)byte_1AA36C[a3];   /* wave 181: loc_DFF67 movsx ax, byte_1A236C[eax] -> loc_DEE10 */
-  return v9;
+  research += bonus + ownTech;
+  *cached = research;
+  return research;
 }
 
 
 //----- (000DFF74) --------------------------------------------------------
-void sub_DFF74(int a1, char *a2)
+/* the research of the colony; with text also the lines of the research window */
+void CalcResearch_DFF74(type_colony *colony, char *text)
 {
-  _DWORD *v4; // ebx
-  int16_t v5; // dx
-  int v6; // eax
-  int v7; // eax
-  int v8; // ecx
-  int v9; // eax
-  char *v10; // edi
-  char *v11; // edi
-  int v12; // edx
-  int v13; // ebx
-  int v14; // edx
-  int v16; // edx
-  int v17; // ebx
-  char *v18; // eax
-  char *v19; // eax
-  char *v20; // eax
-  char *v21; // eax
-  char *v22; // eax
-  char *v23; // eax
-  char *v24; // eax
-  char *v25; // eax
-  char *v26; // [esp-4h] [ebp-268h]
-  char *v27; // [esp-4h] [ebp-268h]
-  char *v28; // [esp-4h] [ebp-268h]
-  char *v29; // [esp-4h] [ebp-268h]
-  char *v30; // [esp-4h] [ebp-268h]
-  char *v31; // [esp-4h] [ebp-268h]
-  char *v32; // [esp-4h] [ebp-268h]
-  char *v33; // [esp-4h] [ebp-268h]
-  /* sub_DE280 copies 598 bytes (0x256) to a3: v34.. are one record in the frame (ebp-264h) */
-  _BYTE blkDFF74_v34[598];
-#define v34 ((_DWORD *)(blkDFF74_v34 + 0))
-#define v35 (*(int16_t *)(blkDFF74_v34 + 20))
-#define v36 ((_BYTE *)(blkDFF74_v34 + 24))
-#define v37 (*(int *)(blkDFF74_v34 + 550))
-#define v38 (*(int *)(blkDFF74_v34 + 554))
-#define v39 (*(int *)(blkDFF74_v34 + 562))
-#define v40 (*(int *)(blkDFF74_v34 + 566))
-#define v41 (*(int *)(blkDFF74_v34 + 574))
-#define v42 (*(int *)(blkDFF74_v34 + 578))
-#define v43 (*(int *)(blkDFF74_v34 + 582))
-#define v44 (*(int *)(blkDFF74_v34 + 586))
-  int v45; // [esp+258h] [ebp-Ch]
-  int v46; // [esp+25Ch] [ebp-8h]
-  int v47; // [esp+260h] [ebp-4h]
+  type_production production = { 0 };
+  int building35;
+  int building30;
+  int building19;
+  int building6;
 
-  if ( *(_BYTE *)(a1 + 10) )
+  if ( !colony->population )
   {
-    if ( IsEvent25AtColony_2341E(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361) )
-    {
-      *(_WORD *)(a1 + 235) = 0;
-      if ( a2 )
-        strcpy(a2, dword_1AA31C);
-    }
-    else
-    {
-      if ( a2 )
-        v4 = v34;
-      else
-        v4 = 0;
-      v5 = sub_DE280((char *)a1, 2, v4);
-      if ( *(_BYTE *)(a1 + 345) )
-        v6 = 5;
-      else
-        v6 = 0;
-      v47 = v6;
-      if ( *(_BYTE *)(a1 + 340) )
-        v7 = 10;
-      else
-        v7 = 0;
-      v45 = v7;
-      if ( *(_BYTE *)(a1 + 329) )
-        v8 = 15;
-      else
-        v8 = 0;
-      if ( *(_BYTE *)(a1 + 316) )
-        v9 = 30;
-      else
-        v9 = 0;
-      v46 = v9;
-      *(_WORD *)(a1 + 235) = v8 + v45 + v5 + v47 + v9;
-      if ( a2 )
-      {
-        v10 = &a2[sprintf(a2, "%s", aT1565)];
-        v11 = &v10[sprintf(v10, "%s", byte_179F6E)];
-        if ( v34[0] )
-          v11 += sprintf(v11, "\t%+d\t%s\r", v34[0], (char *)dword_1AA2D4);
-        if ( v37 )
-          v11 += sprintf(v11, "\t%+d\t%s\r", v37, (char *)dword_1AA2B0);
-        if ( v38 )
-          v11 += sprintf(v11, "\t%+d\t%s\r", v38, (char *)dword_1AA2B8);
-        v12 = 16;
-        v13 = 30024;
-        while ( 1 )
-        {
-          v12 -= 2;
-          v13 -= 3753;
-          if ( *(_WORD *)((char *)&v34[1] + v12) )
-            v11 += sprintf(
-                     v11,
-                     "\t%+d\t%s %s\r",
-                     *(int16_t *)((char *)&v34[1] + v12),
-                     (char *)(v13 + (uint8_t*)players_197F98 + 21),
-                     dword_1AA30C);
-          if ( !v12 )
-          {
-            if ( v35 )
-              v11 += sprintf(v11, "\t%+d\t%s\r", v35, dword_1AA300);
-            v14 = 408;
-            while ( 1 )
-            {
-              v14 -= 2;
-              if ( *(_WORD *)&v36[v14] )
-                v11 += sprintf(v11, "\t%+d\t%s\r", *(int16_t *)&v36[v14], (char *)(intptr_t)techs_17E079[v14 / 2].name);
-              if ( !v14 )
-              {
-                v16 = 98;
-                v17 = 931;
-                while ( 1 )
-                {
-                  v16 -= 2;
-                  v17 -= 19;
-                  if ( *(_WORD *)&v36[v16 + 424] )
-                    v11 += sprintf(
-                             v11,
-                             "\t%+d\t%s\r",
-                             *(int16_t *)&v36[v16 + 424],
-                             TECHNAME_AT(v17));
-                  if ( !v16 )
-                  {
-                    if ( v39 )
-                    {
-                      v26 = dword_1AA2F8;
-                      v18 = FormatSignedFraction_DDA36(v39, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v18, v26);
-                    }
-                    if ( v40 )
-                    {
-                      v27 = dword_1AA330;
-                      v19 = FormatSignedFraction_DDA36(v40, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v19, v27);
-                    }
-                    if ( v43 )
-                    {
-                      v28 = dword_1AA338;
-                      v20 = FormatSignedFraction_DDA36(v43, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v20, v28);
-                    }
-                    if ( v41 > 0 )
-                    {
-                      v29 = dword_1AA334;
-                      v21 = FormatSignedFraction_DDA36(v41, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v21, v29);
-                    }
-                    if ( v41 < 0 )
-                    {
-                      v30 = dword_1AA340;
-                      v22 = FormatSignedFraction_DDA36(v41, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v22, v30);
-                    }
-                    if ( v42 > 0 )
-                    {
-                      v31 = dword_1AA2D0;
-                      v23 = FormatSignedFraction_DDA36(v42, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v23, v31);
-                    }
-                    if ( v42 < 0 )
-                    {
-                      v32 = dword_1AA2E4;
-                      v24 = FormatSignedFraction_DDA36(v42, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v24, v32);
-                    }
-                    if ( v44 )
-                    {
-                      v33 = dword_1AA328;
-                      v25 = FormatSignedFraction_DDA36(v44, 20);   /* returns byte_1AA344 */
-                      v11 += sprintf(v11, "\t%s\t%s\r", v25, v33);
-                    }
-                    if ( v47 )
-                      v11 += sprintf(v11, "\t+%d\t%s\r", v47, (char *)off_17EDD6);
-                    if ( v45 )
-                      v11 += sprintf(v11, "\t+%d\t%s\r", v45, (char *)off_17ED77);
-                    if ( v8 )
-                      v11 += sprintf(v11, "\t+%d\t%s\r", v8, (char *)off_17ECA6);
-                    if ( v46 )
-                      v11 += sprintf(v11, "\t+%d\t%s\r", v46, (char *)off_17EBAF);
-                    v11 += sprintf(v11, asc_179F93);
-                    sprintf(v11, "\t%+d\t%s\r", *(int16_t *)(a1 + 235), (char *)(intptr_t)dword_1AA2A4);   /* wave 184: E03BE jmp DEB08 (aDS_6) */
-                    return;
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
+    colony->totalResearch = 0;
+    return;
   }
-  else
+  if ( IsEvent25AtColony_2341E(colony - colonies_192B18) )
   {
-    *(_WORD *)(a1 + 235) = 0;
+    colony->totalResearch = 0;
+    if ( text )
+      strcpy(text, dword_1AA31C);
+    return;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
-#undef v34
-#undef v35
-#undef v36
-#undef v37
-#undef v38
-#undef v39
-#undef v40
-#undef v41
-#undef v42
-#undef v43
-#undef v44
+  building35 = colony->buildings[35] ? 5 : 0;
+  building30 = colony->buildings[30] ? 10 : 0;
+  building19 = colony->buildings[19] ? 15 : 0;
+  building6 = colony->buildings[6] ? 30 : 0;
+  colony->totalResearch = CalcProduction_DE280(colony, 2, text ? &production : NULL) + building35 + building30 + building19 + building6;
+  if ( !text )
+    return;
+
+  text += sprintf(text, "%s%s", aT1565, byte_179F6E);
+  if ( production.planet )
+    text = PrintValue(text, production.planet, dword_1AA2D4);
+  if ( production.special )
+    text = PrintValue(text, production.special, dword_1AA2B0);
+  if ( production.ownTech )
+    text = PrintValue(text, production.ownTech, dword_1AA2B8);
+  text = PrintSources(text, &production);
+  text = PrintModifiers(text, &production, 20);
+  if ( building35 )
+    text = PrintValue(text, building35, GetBuildingName(35));
+  if ( building30 )
+    text = PrintValue(text, building30, GetBuildingName(30));
+  if ( building19 )
+    text = PrintValue(text, building19, GetBuildingName(19));
+  if ( building6 )
+    text = PrintValue(text, building6, GetBuildingName(6));
+  text += sprintf(text, asc_179F93);
+  PrintValue(text, (int16_t)colony->totalResearch, dword_1AA2A4);
 }
 
 
 //----- (000E03C3) --------------------------------------------------------
-void sub_E03C3( int a1)
+void ShowResearch_E03C3(int16_t colonyId)
 {
-  char v1[3000]; // [esp+0h] [ebp-BB8h] BYREF
+  char text[3000];
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  sub_DFF74(361 * a1 + (uint8_t*)colonies_192B18, v1);
-  ShowTitledMessage_A5EB2(dword_1AA298, (int)(intptr_t)v1);   /* wave 184: E03EC jmp DDF24 */
+  CalcResearch_DFF74(&colonies_192B18[colonyId], text);
+  ShowTitledMessage_A5EB2(dword_1AA298, text);
 }
 
 
@@ -3080,7 +2146,7 @@ void sub_E03F1(char *a1, char *a2)
   v3 = 0;
   v4 = &players_197F98[*a1];
   v30 = 0;
-  v25 = GetColonyLeader_DD9F2(a1);
+  v25 = GetColonyLeader_DD9F2((type_colony *)a1);
   v27 = 0;
   v24 = 0;
   v26 = 0;
@@ -3202,13 +2268,13 @@ LABEL_52:
     v15 = &a2[sprintf(a2, "%s", aT1565)];
     v16 = &v15[sprintf(v15, "%s", byte_179F6E)];
     if ( v17 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v17, (char *)dword_1AA2AC);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v17, dword_1AA2AC);
     if ( v3 > 0 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v3, dword_1AA334);
     if ( v3 < 0 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v3, dword_1AA340);
     if ( v31 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v31, (char *)dword_1AA2D8);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v31, dword_1AA2D8);
     if ( v28 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v28, dword_1AA328);
     if ( v27 )
@@ -3220,11 +2286,11 @@ LABEL_52:
     if ( v29 )
       v16 += sprintf(v16, "\t%+d\t%s\r", v29, dword_1AA2D0);
     if ( v30 )
-      v16 += sprintf(v16, "\t%+d\t%s\r", v30, (char *)dword_1AA29C);
+      v16 += sprintf(v16, "\t%+d\t%s\r", v30, dword_1AA29C);
     if ( *(_WORD *)(a1 + 295) )
-      v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)(a1 + 295), (char *)dword_1AA2C0);
+      v16 += sprintf(v16, "\t%+d\t%s\r", *(int16_t *)(a1 + 295), dword_1AA2C0);
     v16 += sprintf(v16, asc_179F93);
-    sprintf(v16, "\t%+d\t%s\r", *(int16_t *)(a1 + 237), (char *)(intptr_t)dword_1AA2DC);   /* wave 184: E08C3 jmp DEB08 (aDS_6) */
+    sprintf(v16, "\t%+d\t%s\r", *(int16_t *)(a1 + 237), dword_1AA2DC);   /* wave 184: E08C3 jmp DEB08 (aDS_6) */
     return;
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDEB17 je epilog funkce */
