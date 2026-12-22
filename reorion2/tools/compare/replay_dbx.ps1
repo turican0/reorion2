@@ -15,10 +15,10 @@ param(
     [switch]$StepFrames,  # frame before each press (<label>_a.raw) and 300 ms after release (_b)
     [switch]$Gameplay,    # GAMEPLAY input.txt (the values the game read) - no clicks, frames compared
     [string[]]$CtlExtra,  # extra ctl lines, e.g. "DUMPREGS cond=eip:0x003487A0 label=rng" (into ctl_log.txt)
-    [switch]$Slow,        # GAMEPLAY with the conf's cycles=auto (no speed-ups)
-    [int]$Cycles = 0,     # GAMEPLAY: fixed cycles per emulated ms; 0 = the conf's cycles=auto (the fastest, the runs used
-                          # it all along - the old unquoted -set never applied; fixed 1000000 was slower, same result)
-    [switch]$Turbo,       # GAMEPLAY: DOSBox fast forward as well (slower than fixed cycles alone)
+    [switch]$Slow,        # GAMEPLAY with the conf's core and cycles=auto (no speed-ups)
+    [int]$Cycles = 100000,  # GAMEPLAY: fixed cycles per emulated ms and no waiting for the real time: the run does not
+                          # depend on the load of the computer; 0 = the conf's cycles=auto
+    [switch]$NormalCore,  # GAMEPLAY: the interpreter instead of the dynamic core (several times slower, same result)
     [switch]$V150,        # the 1.50 patch (ORION150.EXE in mastori2_150), output to replay150\
     [string]$OutDir = ""  # another output dir (probe runs: replay150\ keeps the reference frames)
 )
@@ -42,6 +42,25 @@ if ($OutDir) { $out = $OutDir }
 if (-not (Test-Path "$sess\record.cfg")) { throw "no $sess\record.cfg" }
 if (Test-Path $out) { Get-ChildItem $out -File -Recurse | ForEach-Object { [IO.File]::Delete($_.FullName) } }
 New-Item -ItemType Directory -Force "$out\saves", "$out\keep" | Out-Null
+
+# GAMEPLAY runs in a game dir of its own, so several replays can run at once and the real one stays as it is:
+# hard links to the files the game only reads, copies of the small ones
+if ($Gameplay) {
+    $own = "$out\game"
+    New-Item -ItemType Directory -Force $own | Out-Null
+    foreach ($f in (Get-ChildItem $game -File)) {
+        if ($f.Length -ge 1MB -or $f.Extension -eq ".LBX") { New-Item -ItemType HardLink -Path "$own\$($f.Name)" -Target $f.FullName | Out-Null }
+        else { Copy-Item $f.FullName "$own\" }
+    }
+    foreach ($d in (Get-ChildItem $game -Directory)) { Copy-Item $d.FullName "$own\" -Recurse }
+    $mount = "mount c $($game.Replace('\', '/'))/"
+    $text = Get-Content $conf
+    if (-not ($text | Where-Object { $_.Trim() -eq $mount })) { throw "no '$mount' in $conf" }
+    $text = $text | ForEach-Object { if ($_.Trim() -eq $mount) { "mount c `"$($own.Replace('\', '/'))/`"" } else { $_ } }
+    Set-Content -Encoding ascii "$out\dosbox.conf" $text
+    $conf = "$out\dosbox.conf"
+    $game = $own
+}
 
 # back up every small game file (saves, MOX.SET, lastrace.rac, HOF.M2), put the record's
 # start state in
@@ -88,10 +107,14 @@ try {
     $env:SDL_WINDOW_NO_ACTIVATION_WHEN_SHOWN = "1"
     $env:SDL_AUDIODRIVER = "dummy"   # SDL2: no audio device at all, even if nosound were not taken
     if ($Gameplay -and -not $Slow) {
-        if ($Cycles -gt 0) { $dbxArgs += "-set", "`"cpu cycles=fixed $Cycles`"" }
+        if ($Cycles -gt 0) {
+            $dbxArgs += "-set", "`"cpu cycles=fixed $Cycles`"", "-set", '"render frameskip=10"', "-set", '"render scaler=none"'
+            $env:DOSBOX_TURBO = "1"
+        }
+        # the hooks work in the dynamic core too; nodhfpu = the FPU code of the interpreter, so the same rounding
+        if (-not $NormalCore) { $dbxArgs += "-set", '"cpu core=dynamic_nodhfpu"' }
         $env:DOSBOX_FASTHOOK = "1"   # full ctl checks only at the hooked EIPs
         $env:DOSBOX_FASTVGA = "1"    # retrace waits end at once
-        if ($Turbo) { $env:DOSBOX_TURBO = "1" }
     }
     # wave 184: the reads per source at every save - the port continues from a save with it
     if ($Gameplay) { $env:DOSBOX_GR_SAVEPOS = "$out\savepos.txt" }
@@ -110,6 +133,7 @@ try {
         # GAMEPLAY: done once every source ran out (the record ended) and 10 s passed
         if ($Gameplay -and (Select-String -Path "$out\dosbox_stderr.txt" -Pattern "END source" -ErrorAction SilentlyContinue).Count -ge 3) { Start-Sleep 3; break }
     }
+    "replay ended after {0:0} s" -f ((Get-Date) - $t0).TotalSeconds
     if (-not $p.HasExited) { Stop-Process $p -Force }
 } finally {
     Remove-Item env:DOSBOX_CTL_FILE -ErrorAction SilentlyContinue
@@ -133,14 +157,17 @@ try {
     foreach ($f in (Get-ChildItem $game -File)) {
         if (($f.Name -match '^SAVE\d+\.GAM$') -or ($f.LastWriteTime -ge $tStart -and -not (Test-Path (Join-Path "$out\keep" $f.Name)))) { [IO.File]::Delete($f.FullName) }
     }
-    Get-ChildItem "$out\keep" -File | ForEach-Object { Copy-Item $_.FullName "$game\" -Force }
+    if ($Gameplay) { Get-ChildItem $own -File -Recurse | ForEach-Object { [IO.File]::Delete($_.FullName) } }   # links and copies
+    else { Get-ChildItem "$out\keep" -File | ForEach-Object { Copy-Item $_.FullName "$game\" -Force } }
 }
 
 Select-String -Path "$out\dosbox_stderr.txt" -Pattern "CHAIN done|STUCK|NOLOOP|DIFF" | ForEach-Object { $_.Line }
 "steps pressed: " + (Select-String -Path "$out\dosbox_stderr.txt" -Pattern "CHAIN [pk]\d+:").Count + " / $($last - $skipSteps)"
 # saves: compare by order
 $rec = Get-ChildItem "$sess\saves" -File | Sort-Object Name | Select-Object -Skip $recSavesSkip
-$rep = Get-ChildItem "$out\saves" -File | Sort-Object Name
+# GAMEPLAY: savecopy\ has every save, saves\ (the 1 s watch in emulated time) misses some
+$repDir = if ($Gameplay) { "$out\savecopy" } else { "$out\saves" }
+$rep = Get-ChildItem $repDir -File | Sort-Object Name
 # wave 185: a replay save equal to any record save is named by it (the replay may skip some)
 $recHash = @{}
 for ($i = 0; $i -lt $rec.Count; $i++) { $recHash[(Get-FileHash $rec[$i].FullName -Algorithm MD5).Hash] = $i + 1 }
