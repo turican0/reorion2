@@ -168,11 +168,20 @@ for p in glob.glob(os.path.join(GAME, '*.c')):
     for i, l in enumerate(lines):
         m = re.match(r'^//----- \(([0-9A-F]{8})\)', l)
         if m:
-            for k in range(i + 1, min(i + 40, len(lines))):
-                d = re.match(r'^[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$', lines[k])
-                if d and not lines[k].startswith(('//', '/*', '#', ' ', '\t')):
-                    portname[int(m.group(1), 16)] = d.group(1)
+            first = None
+            for k in range(i + 1, len(lines)):
+                if lines[k].startswith('//----- ('):
                     break
+                d = re.match(r'^[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$', lines[k])
+                if d and not lines[k].startswith(('//', '/*', '#', ' ', '\t', 'static ')):
+                    # static helpers can stand before the function itself, its name has the address
+                    if re.search(r'_0*%X(_131)?$' % int(m.group(1), 16), d.group(1)):
+                        first = d.group(1)
+                        break
+                    if first is None and k < i + 40:
+                        first = d.group(1)
+            if first:
+                portname[int(m.group(1), 16)] = first
 # link_stubs.c defines some game functions without a //----- marker
 for m in re.finditer(r'(?m)^[A-Za-z_][\w \*]*?\b(sub_([0-9A-F]{5,6}))\s*\([^;{]*\)\s*\{', open(os.path.join(GAME, 'link_stubs.c'), encoding='latin1').read()):
     portname.setdefault(int(m.group(2), 16), m.group(1))

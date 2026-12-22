@@ -1446,25 +1446,13 @@ int sub_3A3C3(int16_t *a1, int a2, int a3)
   type_combat_unit *v15; // eax
   int16_t v16; // dx
   int result; // eax
-  /* [ebp-58h] is one 0x49-byte record (MemClear_127776 clears it, sub_DD2F2 reads it): v18..v27 are its fields
-     (were separate locals - the clear ran over the stack) */
-  _BYTE r3A3C3[0x49 + 3];
-#define v18 (*(char *)(r3A3C3 + 0x00))
-#define v19 (*(char *)(r3A3C3 + 0x01))
-#define v20 (*(char *)(r3A3C3 + 0x02))
-#define v21 (*(int16_t *)(r3A3C3 + 0x03))
-#define v22 (*(char *)(r3A3C3 + 0x05))
-#define v23 (*(int16_t *)(r3A3C3 + 0x06))
-#define v24 (*(char *)(r3A3C3 + 0x25))
-#define v25 (*(char *)(r3A3C3 + 0x26))
-#define v26 (*(char *)(r3A3C3 + 0x2A))
-#define v27 (*(int *)(r3A3C3 + 0x45))
+  type_bombardment bombing;
   int v28; // [esp+4Ch] [ebp-Ch]
   int v29; // [esp+50h] [ebp-8h]
   int16_t v30; // [esp+54h] [ebp-4h]
 
   v30 = a3;
-  MemClear_127776(&v18, 0x49u);
+  memset(&bombing, 0, sizeof(bombing));
   v4 = GetBestArmor_5685F(combatUnits_192864[0].unknown32);
   v5 = (g_orion150 ? *(int16_t *)Hook150_Eseg(0x23CD3E) : 100)   /* 1.50 03A3F6, 03A3FB: sub_1E4AD9 */
      * (armorTypes_17F638[v4].strength + 100) / 100;
@@ -1475,8 +1463,8 @@ int sub_3A3C3(int16_t *a1, int a2, int a3)
   if ( (v30 & 0x80u) != 0 )
   {
     word_1998E2 = 1;
-    v22 = 1;
-    byte_199B5F = 1;
+    bombing.spores = 1;
+    combatBombing_199B5A.spores = 1;
     if ( combatUnits_192864[0].unknown38 == 23 )
       goto LABEL_47;
     v9 = &players_197F98[combatDefender_19988E];
@@ -1491,18 +1479,18 @@ int sub_3A3C3(int16_t *a1, int a2, int a3)
 LABEL_8:
         if ( (int)Random_1247A0(0x64u) <= *a1 )
         {
-          v20 = 0;
-          v21 = 0;
-          byte_199B5F = 1;
-          v23 = 1;
-          ++word_199B60;
-          v18 = combatAttacker_1998AC;
+          bombing.bombed = 0;
+          bombing.bombs = 0;
+          combatBombing_199B5A.spores = 1;
+          bombing.sporeHits = 1;
+          ++combatBombing_199B5A.sporeHits;
+          bombing.attacker = combatAttacker_1998AC;
           v7 = 1;
-          v19 = combatColony_199878;
+          bombing.colony = combatColony_199878;
           if ( word_1998F6 )
           {
             if ( combatColony_199878 != -1 )
-              sub_DD2F2((int)&v18);
+              BombardColony_DD2F2(&bombing);
           }
         }
         goto LABEL_47;
@@ -1588,33 +1576,33 @@ LABEL_46:
   if ( g_orion150 ? combatUnits_192864[0].unknown170 >= Hook150_1E42BC()   /* 1.50 03A602, 03A607: sub_1E42D6 */
                   : combatUnits_192864[0].unknown170 > 100 )
   {
-    v18 = combatAttacker_1998AC;
-    v20 = 1;
-    v19 = combatColony_199878;
+    bombing.attacker = combatAttacker_1998AC;
+    bombing.bombed = 1;
+    bombing.colony = combatColony_199878;
     v14 = combatUnits_192864[0].unknown170 / (g_orion150 ? Hook150_1E42BC() : 100);   /* 1.50 03A62B: sub_1E42E3 */
-    byte_199B5C = 1;
-    v21 = v14;
+    combatBombing_199B5A.bombed = 1;
+    bombing.bombs = v14;
     if ( word_1998F6 )
     {
       if ( combatColony_199878 != -1 )
       {
-        sub_DD2F2((int)&v18);
-        if ( v26 )
+        BombardColony_DD2F2(&bombing);
+        if ( bombing.buildingsLost[28] )
         {
           v15 = combatUnits_192864;
           v16 = 5;
         }
-        else if ( v24 )
+        else if ( bombing.buildingsLost[23] )
         {
           v15 = combatUnits_192864;
           v16 = 20;
         }
         else
         {
-          if ( !v25 )
+          if ( !bombing.buildingsLost[24] )
           {
 LABEL_45:
-            combatUnits_192864[0].unknown170 -= (g_orion150 ? Hook150_1E42BC() : 100) * v27;   /* 1.50 03A6AD: sub_1E42ED */
+            combatUnits_192864[0].unknown170 -= (g_orion150 ? Hook150_1E42BC() : 100) * bombing.bombsUsed;   /* 1.50 03A6AD: sub_1E42ED */
             goto LABEL_47;
           }
           v15 = combatUnits_192864;
@@ -1631,16 +1619,6 @@ LABEL_47:
   result = v29;
   *a1 = v7 + v6;
   return result;
-#undef v18
-#undef v19
-#undef v20
-#undef v21
-#undef v22
-#undef v23
-#undef v24
-#undef v25
-#undef v26
-#undef v27
 }
 
 

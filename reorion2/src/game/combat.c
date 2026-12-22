@@ -1695,14 +1695,14 @@ void sub_423F6(int a1)
 
 
 //----- (0004257E) --------------------------------------------------------
-int sub_4257E(int16_t *a1, int a2, int a3)
+int sub_4257E(int16_t *a1, int a2, const type_bombardment *bombing)
 {
   int16_t i; // cx
   int16_t j; // bx
 
-  combatColony_199878 = a3;
+  combatColony_199878 = bombing->colony;
   autoCombatUnits_192844 = (type_auto_combat_unit *)AllocateFirstBlock_110CEE(mainPool_192ED4, 16501);
-  combatAttacker_1998AC = ships_197F9C[*a1].owner;
+  combatAttacker_1998AC = bombing->attacker;
   word_1998BE = 0;
   numCombatUnits_1998C0 = 1;
   word_1998A2 = a2;
@@ -1729,47 +1729,31 @@ int sub_4257E(int16_t *a1, int a2, int a3)
 
 
 //----- (0004267B) --------------------------------------------------------
-void sub_4267B(int a1)
+/* the hits the warships of bombing->attacker have for the colony */
+void CalcBombardment_4267B(type_bombardment *bombing)
 {
-  int16_t v2; // si
-  int16_t v3; // dx
-  int16_t v4; // bx
-  _BYTE *v5; // eax
-  int v6; // eax
-  int16_t v7; // ax
-  int16_t v8[500]; // [esp+0h] [ebp-3ECh] BYREF
-  int v9; // [esp+3E8h] [ebp-4h]
+  int star = planets_1930D4[colonies_192B18[bombing->colony].planet].star;
+  int16_t ships[500];
+  int numShips = 0;
+  int i;
 
-  MemClear_127776(byte_199B5A, 0x49u);
-  v2 = 0;
-  v3 = 0;
-  while ( 1 )
+  memset(&combatBombing_199B5A, 0, sizeof(combatBombing_199B5A));
+  for ( i = 0; i < 500; ++i )
   {
-    v4 = planets_1930D4[colonies_192B18[*(uint8_t *)(a1 + 1)].planet].star;
-    v9 = v2;
-    v5 = (_BYTE *)((uint8_t*)&ships_197F9C[v9]);
-    if ( v4 == (uint16_t)ships_197F9C[v9].star && !v5[17] && !v5[100] && v5[99] == *(_BYTE *)a1 )
-    {
-      v6 = v3++;
-      v8[v6] = v2;
-    }
-    if ( ++v2 >= 500 )
-    {
-      if ( byte_199CB4 == 1 )
-      {
-        v7 = sub_4257E(v8, v3, *(uint8_t *)(a1 + 1));
-        *(_BYTE *)(a1 + 2) = 1;
-        *(_BYTE *)(a1 + 5) = 0;
-        *(_WORD *)(a1 + 6) = 0;
-        *(_WORD *)(a1 + 3) = v7;
-      }
-      else
-      {
-        sub_42781(v8, v3, a1);
-      }
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x41F1A je epilog funkce */
-    }
+    const type_ship *ship = &ships_197F9C[i];
+
+    if ( (uint16_t)ship->star == star && !ship->design.type && !ship->status && ship->owner == bombing->attacker )
+      ships[numShips++] = i;
   }
+  if ( byte_199CB4 == 1 )
+  {
+    bombing->bombs = sub_4257E(ships, numShips, bombing);
+    bombing->bombed = 1;
+    bombing->spores = 0;
+    bombing->sporeHits = 0;
+  }
+  else
+    sub_42781(ships, numShips, bombing);
 }
 
 
@@ -1790,9 +1774,8 @@ int sub_42744(int16_t *a1, int16_t *a2)
 
 
 //----- (00042781) --------------------------------------------------------
-_DWORD *sub_42781(int16_t *a1, int a2, int a3)
+void sub_42781(int16_t *a1, int a2, type_bombardment *bombing)
 {
-  int16_t v5; // ax
   int16_t i; // bx
   int v7; // edx
   type_combat_unit *v8; // eax
@@ -1809,22 +1792,20 @@ _DWORD *sub_42781(int16_t *a1, int a2, int a3)
   char v19; // cl
   int16_t m; // di
   int v21; // eax
-  int v22; // edx
   int v24; // [esp+0h] [ebp-8h]
 
   word_1998F6 = 0;
-  v5 = *(uint8_t *)(a3 + 1);
   numCombatUnits_1998C0 = 1;
-  combatColony_199878 = v5;
+  combatColony_199878 = bombing->colony;
   MarkBlock_1112EC(mainPool_192ED4, 65730);
   combatUnits_192864 = (type_combat_unit *)AllocateNextBlock_110D3C(mainPool_192ED4, 65730);
   MemClear_127776((_BYTE *)combatUnits_192864, 0x100C2u);
   combatMissiles_192B14 = (type_combat_missile *)AllocateNextBlock_110D3C(mainPool_192ED4, 7800);
   MemClear_127776((_BYTE *)combatMissiles_192B14, 0x1E78u);
   if ( g_orion150 )   /* 1.50 042804, 042808: the byte 0 of a3, then sub_1E4282 */
-    Hook150_1E4282(*(char *)(intptr_t)a3);
+    Hook150_1E4282(bombing->attacker);
   else
-  combatAttacker_1998AC = ships_197F9C[*a1].owner;
+    combatAttacker_1998AC = bombing->attacker;
   combatDefender_19988E = colonies_192B18[combatColony_199878].owner;
   qsort(a1, a2, 2, sub_42744);   /* vlna 84: komparator z asm */
   for ( i = 0; i < a2; ++i )
@@ -1882,12 +1863,11 @@ _DWORD *sub_42781(int16_t *a1, int a2, int a3)
     ++v24;
   }
   while ( (int16_t)v24 < 10 );
-  v22 = combatUnits_192864[0].unknown170 % (g_orion150 ? Hook150_1E42BC() : 100);   /* 1.50 0429B9: sub_1E42FE */
-  *(_WORD *)(a3 + 3) = combatUnits_192864[0].unknown170 / (g_orion150 ? Hook150_1E42BC() : 100);
-  *(_BYTE *)(a3 + 2) = byte_199B5C;
-  *(_BYTE *)(a3 + 5) = byte_199B5F;
-  *(_WORD *)(a3 + 6) = word_199B60;
-  return ReleaseBlock_1113CC(mainPool_192ED4, v22);
+  bombing->bombs = combatUnits_192864[0].unknown170 / (g_orion150 ? Hook150_1E42BC() : 100);   /* 1.50 0429B9: sub_1E42FE */
+  bombing->bombed = combatBombing_199B5A.bombed;
+  bombing->spores = combatBombing_199B5A.spores;
+  bombing->sporeHits = combatBombing_199B5A.sporeHits;
+  ReleaseBlock_1113CC(mainPool_192ED4, 0);
 }
 
 

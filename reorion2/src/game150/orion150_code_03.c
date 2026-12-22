@@ -97,7 +97,7 @@ void sub_1E24C5(int a1, unsigned int a2, int a3)
         {
           *(_BYTE *)(((int)(intptr_t)combatUnits_192864) + 313 * a3 + 11 * *(int16_t *)(a1 - 8) + 90) = -1;
         }
-        else if ( (int16_t)sub_1E4028(*(_DWORD *)(a1 - 28), v10, *(_WORD *)(a1 - 52)) <= 0 )
+        else if ( (int16_t)sub_289C4(*(_DWORD *)(a1 - 28), v10, *(_WORD *)(a1 - 52), 0, a2) <= 0 )
         {
           *(_BYTE *)(*(_DWORD *)(a1 - 16) + *(_DWORD *)(a1 - 20) + ((int)(intptr_t)combatUnits_192864) + 90) = -1;
         }
@@ -2834,7 +2834,7 @@ int sub_1E3095(int a1, int a2, int a3)
   int v5; // edx
 
   if ( *(_BYTE *)(a3 + 80) )
-    sub_B4D02(a3 + 15);
+    ShowBombardment_B4D02(a3 + 15);
   if ( *(_BYTE *)(a3 + 81) )
     DestroyColony_DCDAC(a2, 1);
   if ( *(_WORD *)(a1 + 74) == 8 )

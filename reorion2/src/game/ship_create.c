@@ -3343,7 +3343,7 @@ int sub_589D6()
   _DWORD savedregs[6]; // [esp+68h] [ebp+0h] BYREF
 
   v0 = 0;
-  for ( i = 0; ; players_197F98[i - 1].unknown495[23] = v27 )
+  for ( i = 0; ; players_197F98[i - 1].unknown516[2] = v27 )
   {
     result = numPlayers_199998;
     if ( v0 >= numPlayers_199998 )
@@ -3581,7 +3581,7 @@ int sub_589D6()
       v20 -= v31[1 + jj];
     }
     v22 = 0;
-    players_197F98[i].unknown495[22] = v19;
+    players_197F98[i].unknown516[1] = v19;
     for ( kk = 0; kk != 7; v22 += v31[1 + kk + 8] )
       ++kk;
     while ( v22 > 1000 )

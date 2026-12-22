@@ -430,292 +430,214 @@ void DestroyColony_DCDAC(type_colony *a1, int a2)
 
 
 //----- (000DCEBD) --------------------------------------------------------
-int sub_DCEBD(char *a1, char *a2, int a3)
+static bool IsBombTarget(int building)
 {
-  int v5; // edi
-  int result; // eax
-  int v7; // ebx
-  char *v8; // edi
-  signed int v9; // edx
-  int v10; // edi
-  int v11; // ebx
-  char *v12; // eax
-  signed int v13; // ebx
-  int v14; // ebx
-  int v15; // eax
-  int v16; // ebx
-  int v17; // eax
-  int v18; // ebx
-  _BYTE v19[52]; // [esp+0h] [ebp-44h]
-  int v20; // [esp+34h] [ebp-10h]
-  _BYTE *v21; // [esp+38h] [ebp-Ch]
-  signed int v22; // [esp+3Ch] [ebp-8h]
-  unsigned int v23; // [esp+40h] [ebp-4h]
+  switch ( building )
+  {
+    case 8:
+    case 9:
+    case 40:
+    case 41:
+      return false;
+    case 26:
+    case 27:
+    case 42:
+    case 47:
+      return g_orion150;   /* 1.50 DCF01, DCF06, DCF0B, DCF10: 1Ah, 1Bh, 2Ah, 2Fh -> 8 */
+  }
+  return true;
+}
 
-  v20 = a3;
-  v5 = 3753 * *a1;
-  result = 0;
-  v23 = 0;
-  v21 = (_BYTE *)(v5 + (uint8_t*)players_197F98);
-  v7 = 49;
-  v22 = 0;
-  v8 = a1 + 49;
-  do
-  {
-    --v8;
-    --v7;
-    if ( v8[310] && v7 != 9   /* 1.50 DCF01, DCF06, DCF0B, DCF10: 1Ah, 1Bh, 2Ah, 2Fh -> 8 */
-      && (g_orion150 || v7 != 26 && v7 != 27 && v7 != 42 && v7 != 47) && v7 != 8 && v7 != 40 && v7 != 41 )
-    {
-      v9 = v22++;
-      v19[v9] = v7;
-    }
-  }
-  while ( v7 > 0 );
-  v10 = *((int16_t *)a1 + 152);
-  v11 = *((int16_t *)a1 + 153);
-  v23 += v22;
-  v23 += v10 + v11;
-  if ( *(_WORD *)(a1 + 293) )
-    ++v23;
-  if ( a1[10] == 1 )
-  {
-    if ( !v23 )
-    {
-      v12 = &a1[2 * (*((_DWORD *)a1 + 3) & 0xF)];
-      if ( *((int16_t *)v12 + 90) > 100 )
-      {
-        *((_WORD *)v12 + 90) -= 100;
-      }
-      else
-      {
-        ++*((_WORD *)a2 + 6);
-        *(_WORD *)&a1[2 * (*((_DWORD *)a1 + 3) & 0xF) + 180] = 0;
-        a1[10] = 0;
-        if ( a1[319] )
-          RemoveColonyBuilding_145EA((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361, 9u, v10);
-        a2[66] = 1;
-        players_197F98[*a1].unknown1791[*a2] += 10;
-      }
-      result = 1;
-      a2[65] = 1;
-    }
-  }
-  else
-  {
-    v23 += (uint8_t)a1[10];
-  }
-  if ( !result && v23 )
-  {
-    v13 = Random_1247A0(v23) - 1;
-    if ( v13 < v22 )
-    {
-      /* 1.50 0DD021, 0DD03B: sub_1E085C / 1E087B - the last building of an empty colony counts as
-         the colony destroyed (loc_DCFBA) */
-      int last150 = g_orion150 && !a1[10] && v22 == 1;
+static void SetColonyDestroyed(const type_colony *colony, type_bombardment *bombing)
+{
+  bombing->destroyed = 1;
+  players_197F98[colony->owner].unknown1791[bombing->attacker] += 10;
+}
 
-      RemoveColonyBuilding_145EA((int)((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361, (uint8_t)v19[v13], (uint8_t)v19[v13]);
-      a2[(uint8_t)v19[v13] + 14] = 1;
-      if ( last150 )
-      {
-        a2[66] = 1;
-        players_197F98[*a1].unknown1791[*a2] += 10;
-      }
-LABEL_46:
-      result = 1;
-      a2[65] = 1;
-      return result;
-    }
-    v14 = v13 - v22;
-    v15 = *((int16_t *)a1 + 152);
-    if ( v14 >= v15 )
-    {
-      v16 = v14 - v15;
-      v17 = *((int16_t *)a1 + 153);
-      if ( v16 >= v17 )
-      {
-        v18 = v16 - v17;
-        if ( v18 >= *(int16_t *)(a1 + 293) )
-        {
-          ++*((_WORD *)a2 + 6);
-          *(_DWORD *)&a1[4 * v18 + 12] = *(_DWORD *)&a1[4 * (uint8_t)--a1[10] + 12];
-          ++players_197F98[*a1].unknown1791[*a2];
-        }
-        else
-        {
-          *(_WORD *)(a2 + 67) = *(_WORD *)(a1 + 293);
-          *(_WORD *)(a1 + 293) = 0;
-        }
-        goto LABEL_46;
-      }
-      result = 2;
-      if ( v21[303] == 3 )
-        result = 3;
-      if ( v21[2218] )
-        ++result;
-      if ( result <= v20 )
-      {
-        --*((_WORD *)a1 + 153);
-        a2[65] = 1;
-        ++*((_WORD *)a2 + 5);
-        return result;
-      }
-    }
+static void KillColonist(type_colony *colony, type_bombardment *bombing, int index)
+{
+  ++bombing->populationLost;
+  colony->colonists[index] = colony->colonists[--colony->population];
+  ++players_197F98[colony->owner].unknown1791[bombing->attacker];
+}
+
+/* one hit on a random target of the colony; returns the number of the bombs used, 0 = not enough of them */
+int BombColony_DCEBD(type_colony *colony, type_bombardment *bombing, int bombs)
+{
+  const type_player *owner = &players_197F98[colony->owner];
+  int colonyId = colony - colonies_192B18;
+  uint8_t targets[49];
+  int numTargets = 0;
+  int total;
+  int hit;
+  int cost;
+  int i;
+
+  for ( i = 48; i >= 0; --i )
+    if ( colony->buildings[i] && IsBombTarget(i) )
+      targets[numTargets++] = i;
+  total = numTargets + colony->soldiers + colony->tanks;
+  if ( colony->buildProgress )
+    ++total;
+  if ( colony->population != 1 )
+    total += colony->population;
+  else if ( !total )
+  {
+    uint16_t *people = &colony->racePopulation[colony->colonists[0] & 0xF];
+
+    if ( (int16_t)*people > 100 )
+      *people -= 100;
     else
     {
-      result = 1;
-      if ( v21[423] == 3 )
-        result = 2;
-      if ( v21[2218] )
-        ++result;
-      if ( result <= v20 )
-      {
-        --*((_WORD *)a1 + 152);
-        a2[65] = 1;
-        ++*((_WORD *)a2 + 4);
-        return result;
-      }
+      ++bombing->populationLost;
+      *people = 0;
+      colony->population = 0;
+      if ( colony->buildings[9] )
+        RemoveColonyBuilding_145EA(colonyId, 9, 0);
+      SetColonyDestroyed(colony, bombing);
     }
-    return 0;
+    bombing->hit = 1;
+    return 1;
   }
-  return result;
+  if ( !total )
+    return 0;
+
+  hit = Random_1247A0(total) - 1;
+  if ( hit < numTargets )
+  {
+    /* 1.50 DD021, DD03B: sub_1E085C, 1E087B - the last building of an empty colony counts as the colony */
+    bool last = g_orion150 && !colony->population && numTargets == 1;
+
+    RemoveColonyBuilding_145EA(colonyId, targets[hit], 0);
+    bombing->buildingsLost[targets[hit]] = 1;
+    if ( last )
+      SetColonyDestroyed(colony, bombing);
+    bombing->hit = 1;
+    return 1;
+  }
+  hit -= numTargets;
+  if ( hit < colony->soldiers )
+  {
+    cost = owner->techs[144] == 3 ? 2 : 1;
+    if ( owner->traits[11] )
+      ++cost;
+    if ( cost > bombs )
+      return 0;
+    --colony->soldiers;
+    ++bombing->soldiersLost;
+    bombing->hit = 1;
+    return cost;
+  }
+  hit -= colony->soldiers;
+  if ( hit < colony->tanks )
+  {
+    cost = owner->techs[24] == 3 ? 3 : 2;
+    if ( owner->traits[11] )
+      ++cost;
+    if ( cost > bombs )
+      return 0;
+    --colony->tanks;
+    ++bombing->tanksLost;
+    bombing->hit = 1;
+    return cost;
+  }
+  hit -= colony->tanks;
+  if ( hit < (int16_t)colony->buildProgress )   /* DD0E8: the amount, not 1 */
+  {
+    bombing->productionLost = colony->buildProgress;
+    colony->buildProgress = 0;
+  }
+  else
+    KillColonist(colony, bombing, hit);
+  bombing->hit = 1;
+  return 1;
 }
 
 
 //----- (000DD13E) --------------------------------------------------------
-void sub_DD13E(char *a1, char *a2)
+static bool ColonyHasBuilding(const type_colony *colony)
 {
-  int v3; // esi
-  int v4; // edi
-  char *v5; // ecx
-  int v6; // eax
-  signed int v7; // ecx
-  signed int v8; // ecx
-  signed int v9; // ecx
-  int v10; // esi
-  char v11; // cl
-  char *v12; // eax
-  int v13; // eax
-  int v14; // [esp+0h] [ebp-4h]
+  int i;
 
-  v3 = (uint8_t)a1[10];
-  v14 = -1;
-  v4 = 0;
-  v5 = &a1[4 * v3];
-  while ( v3 > 0 )
+  for ( i = 0; i < 49; ++i )
+    if ( colony->buildings[i] )
+      return true;
+  return false;
+}
+
+/* one hit of a biological weapon */
+void DropSpores_DD13E(type_colony *colony, type_bombardment *bombing)
+{
+  int victim = -1;
+  int count = 0;
+  int i;
+
+  for ( i = colony->population - 1; i >= 0; --i )
+    if ( (colony->colonists[i] & 0xF) != 8 && Random_1247A0(++count) == 1 )
+      victim = i;
+  if ( victim < 0 )
+    return;
+  bombing->hit = 1;
+  if ( colony->population >= 2
+    && (int)Random_1247A0(colony->population + colony->soldiers + colony->tanks) <= colony->population )
   {
-    v6 = *((_DWORD *)v5 + 2);
-    v5 -= 4;
-    --v3;
-    if ( (v6 & 0xF) != 8 && Random_1247A0(++v4) == 1 )
-      v14 = v3;
+    ++bombing->sporePopulationLost;
+    KillColonist(colony, bombing, victim);
   }
-  if ( v14 >= 0 )
+  else if ( colony->soldiers && (int)Random_1247A0(colony->soldiers + colony->tanks) <= colony->soldiers )
   {
-    a2[65] = 1;
-    if ( (uint8_t)a1[10] >= 2u )
+    --colony->soldiers;
+    ++bombing->soldiersLost;
+  }
+  else if ( colony->population >= 2 || colony->tanks )
+  {
+    --colony->tanks;
+    ++bombing->tanksLost;
+  }
+  else
+  {
+    uint16_t *people = &colony->racePopulation[colony->colonists[0] & 0xF];
+
+    if ( (int16_t)*people > 100 )
     {
-      v7 = (uint8_t)a1[10];
-      if ( (int)Random_1247A0(v7 + *((int16_t *)a1 + 152) + *((int16_t *)a1 + 153)) <= v7 )
-      {
-        ++*((_WORD *)a2 + 6);
-        ++*(_WORD *)(a2 + 63);
-        *(_DWORD *)&a1[4 * v14 + 12] = *(_DWORD *)&a1[4 * (uint8_t)--a1[10] + 12];
-        ++players_197F98[*a1].unknown1791[*a2];
-        return;
-      }
-      if ( *((_WORD *)a1 + 152) )
-      {
-        v8 = *((int16_t *)a1 + 152);
-        if ( (int)Random_1247A0(v8 + *((int16_t *)a1 + 153)) <= v8 )
-          goto LABEL_12;
-      }
-LABEL_13:
-      --*((_WORD *)a1 + 153);
-      ++*((_WORD *)a2 + 5);
+      colony->racePopulation[colony->colonists[victim] & 0xF] -= 100;
       return;
     }
-    if ( *((_WORD *)a1 + 152) )
-    {
-      v9 = *((int16_t *)a1 + 152);
-      if ( (int)Random_1247A0(v9 + *((int16_t *)a1 + 153)) <= v9 )
-      {
-LABEL_12:
-        --*((_WORD *)a1 + 152);
-        ++*((_WORD *)a2 + 4);
-        return;
-      }
-    }
-    if ( *((_WORD *)a1 + 153) )
-      goto LABEL_13;
-    if ( *(int16_t *)&a1[2 * (*((_DWORD *)a1 + 3) & 0xF) + 180] > 100 )
-    {
-      v13 = *(_DWORD *)&a1[4 * v14 + 12] & 0xF;
-      *(_WORD *)&a1[2 * v13 + 180] -= 100;
-    }
-    else
-    {
-      ++*((_WORD *)a2 + 6);
-      ++*(_WORD *)(a2 + 63);
-      v10 = 49;
-      v11 = 0;
-      *(_WORD *)&a1[2 * (*((_DWORD *)a1 + 3) & 0xF) + 180] = 0;
-      v12 = a1 + 49;
-      a1[10] = 0;
-      do
-      {
-        if ( v10 <= 0 )
-          goto LABEL_20;
-        --v12;
-        --v10;
-      }
-      while ( !v12[310] );
-      v11 = 1;
-LABEL_20:
-      if ( !v11 )
-      {
-        a2[66] = 1;
-        players_197F98[*a1].unknown1791[*a2] += 10;
-      }
-    }
+    ++bombing->populationLost;
+    ++bombing->sporePopulationLost;
+    *people = 0;
+    colony->population = 0;
+    if ( !ColonyHasBuilding(colony) )
+      SetColonyDestroyed(colony, bombing);
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDCEB7 je epilog funkce */
 }
 
 
 //----- (000DD2F2) --------------------------------------------------------
-void sub_DD2F2(int a1)
+/* all hits: the biological weapons first, then the bombs */
+void BombardColony_DD2F2(type_bombardment *bombing)
 {
-  int v2; // edi
-  int v3; // esi
-  int v4; // eax
-  type_colony *v5; // [esp+0h] [ebp-4h]
+  type_colony *colony = &colonies_192B18[bombing->colony];
+  int spores = bombing->sporeHits;
+  int bombs = bombing->bombs;
 
-  v2 = *(int16_t *)(a1 + 6);
-  v5 = &colonies_192B18[*(uint8_t *)(a1 + 1)];
-  v3 = *(int16_t *)(a1 + 3);
-  while ( v3 + v2 > 0 )
+  while ( bombs + spores > 0 )
   {
-    if ( v2 )
+    if ( spores )
     {
-      sub_DD13E(((char *)v5), (char *)a1);
-      --v2;
+      DropSpores_DD13E(colony, bombing);
+      --spores;
     }
     else
     {
-      v4 = sub_DCEBD(((char *)v5), (char *)a1, v3);
-      if ( v4 )
-      {
-        v3 -= v4;
-        *(_DWORD *)(a1 + 69) += v4;
-      }
-      else
-      {
-        v3 = 0;
-      }
+      int used = BombColony_DCEBD(colony, bombing, bombs);
+
+      if ( !used )
+        break;
+      bombs -= used;
+      bombing->bombsUsed += used;
     }
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDCDA5 je epilog funkce */
 }
 
 

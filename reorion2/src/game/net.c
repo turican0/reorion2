@@ -4386,7 +4386,7 @@ static int sub_FC845_body(int a1, unsigned int a2)
   if ( v31 > 0x16 )
     v31 = 22;
   v7 = dword_18360C[v31];
-  switch ( players_197F98[a1].unknown495[22] )
+  switch ( players_197F98[a1].unknown516[1] )
   {
     case 0:
       if ( v5 == 26 || v5 == 27 )
@@ -4429,7 +4429,7 @@ LABEL_25:
     default:
       break;
   }
-  switch ( players_197F98[a1].unknown495[23] )
+  switch ( players_197F98[a1].unknown516[2] )
   {
     case 0:
       if ( v5 == 18 || v5 == 23 )
@@ -4669,9 +4669,9 @@ LABEL_172:
                           if ( v23 + sub_FC7AC(a1, 16) < 2 * word_1AB118 )
                             v18 *= 2;
                         }
-                        if ( players_197F98[a1].unknown495[22] == 2 && v5 == 24 && v7 < word_1AB11A )
+                        if ( players_197F98[a1].unknown516[1] == 2 && v5 == 24 && v7 < word_1AB11A )
                           v18 *= word_1AB11A - v7;
-                        v19 = players_197F98[a1].unknown495[22];
+                        v19 = players_197F98[a1].unknown516[1];
                         if ( v19 )
                         {
                           if ( v19 > 1u )

@@ -741,9 +741,8 @@ void sub_EC767( int a1, int a2, int a3, int a4, int a5, int a6, type_ground_army
 
 
 //----- (000EC831) --------------------------------------------------------
-void sub_EC831(int16_t *a1, int a2, char *a3, type_ground_army *a4, type_ground_army *a5)
+void sub_EC831(int16_t *a1, int a2, type_colony *colony, type_ground_army *a4, type_ground_army *a5)
 {
-  type_colony *colony = (type_colony *)a3;
   int16_t v5; // ax
 
   memset(a4, 0, sizeof(*a4));
@@ -765,11 +764,11 @@ void sub_EC831(int16_t *a1, int a2, char *a3, type_ground_army *a4, type_ground_
   a5->shipCount = a2;
   a5->troops[0] = colony->tanks;
   a5->troops[1] = colony->soldiers;
-  a5->troops[2] = sub_EC61E((int)a3);
+  a5->troops[2] = sub_EC61E((int)(intptr_t)colony);
   sub_EC15C(a4->owner, &a4->bonus, 0);
   sub_EC2FD((int)a1, a2, &a4->bonus);
   sub_EC15C(a4->enemy, &a5->bonus, 1);
-  sub_EC2AF(a3, &a5->bonus);
+  sub_EC2AF((char *)colony, &a5->bonus);
   sub_EC3CE(a4, &a4->bonus, &a5->bonus);
   sub_EC3CE(a5, &a5->bonus, &a4->bonus);
 }
@@ -1105,147 +1104,75 @@ void sub_ECECA(type_ground_army *a1)
 
 
 //----- (000ECF41) --------------------------------------------------------
-int16_t sub_ECF41(char *a1, int a2, int a3, int a4)
+/* The colony gets a new owner, who can learn up to 4 techs: from the buildings and from the old owner.
+   Without a report (a revolt) no techs. */
+void ConquerColony_ECF41(type_colony *colony, int playerId, type_combat_report *report)
 {
-  int v5; // eax
-  int v6; // ebx
-  int v7; // esi
-  int v8; // edi
-  int v9; // edx
-  uint16_t v10; // dx
-  int v11; // edi
-  int v12; // esi
-  signed int v13; // ebx
-  int v14; // ebx
-  int v15; // esi
-  int v16; // edx
-  int16_t v17; // ax
-  int v18; // edx
-  int16_t v19; // ax
-  int v21; // [esp+0h] [ebp-1E8h]
-  _WORD v22[212]; // [esp+4h] [ebp-1E4h] BYREF
-  _BYTE v23[8]; // [esp+1ACh] [ebp-3Ch] BYREF
-  int v24; // [esp+1B4h] [ebp-34h]
-  type_player *v25; // [esp+1B8h] [ebp-30h]
-  int v26; // [esp+1BCh] [ebp-2Ch]
-  int v27; // [esp+1C0h] [ebp-28h]
-  int v28; // [esp+1C4h] [ebp-24h]
-  type_player *v29; // [esp+1C8h] [ebp-20h]
-  int v30; // [esp+1CCh] [ebp-1Ch]
-  int v31; // [esp+1D0h] [ebp-18h]
-  int v32; // [esp+1D4h] [ebp-14h]
-  int v33; // [esp+1D8h] [ebp-10h]
-  int v34; // [esp+1DCh] [ebp-Ch]
-  unsigned int v35; // [esp+1E0h] [ebp-8h]
-  int v36; // [esp+1E4h] [ebp-4h]
+  int colonyId = colony - colonies_192B18;
+  int oldOwner = colony->owner;
+  type_player *player = &players_197F98[playerId];
+  bool human;
+  uint16_t weights[212];
+  int numTechs = 0;
+  int chance;
+  int tries;
+  int tech;
+  int i;
 
-  v21 = a1;   /* wave 181: v21 saved by the prologue (push eax) */
-  v24 = a3;
-  v31 = *a1;
-  players_197F98[v31].unknown1791[a2] += 10;
-  sub_ECBF7(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, a2);
-  if ( *(_BYTE *)(v21 + 312) )
-    RemoveColonyBuilding_145EA(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, 2u, a4);
-  if ( *(_BYTE *)(v21 + 332) )
-    RemoveColonyBuilding_145EA(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, 0x16u, a4);
-  if ( *(_BYTE *)(v21 + 311) )
-    RemoveColonyBuilding_145EA(((uint8_t*)v21 - (uint8_t*)colonies_192B18) / 361, 1u, a4);
-  *(_BYTE *)(v21 + 308) = 0;
-  *(_BYTE *)(v21 + 309) = 0;
-  *(_WORD *)(v21 + 304) = 0;
-  *(_WORD *)(v21 + 306) = 0;
-  v5 = 3753 * a2 + (uint8_t*)players_197F98;
-  *(_WORD *)(v5 + 514) += *(uint8_t *)(v21 + 10);
-  if ( v24 )
+  players_197F98[oldOwner].unknown1791[playerId] += 10;
+  sub_ECBF7(colonyId, playerId);
+  if ( colony->buildings[2] )
+    RemoveColonyBuilding_145EA(colonyId, 2, 0);
+  if ( colony->buildings[22] )
+    RemoveColonyBuilding_145EA(colonyId, 22, 0);
+  if ( colony->buildings[1] )
+    RemoveColonyBuilding_145EA(colonyId, 1, 0);
+  colony->tankProgress = 0;
+  colony->soldierProgress = 0;
+  colony->soldiers = 0;
+  colony->tanks = 0;
+  player->unknown514 += colony->population;
+  if ( !report )
+    return;
+
+  human = player->objective == 100;
+  chance = human ? 125 : 5 * (uint8_t)difficulty_199CB0 + 115;
+  for ( i = 48; i >= 0 && numTechs < 4; --i )
   {
-    v36 = 0;
-    v30 = 125;
-    if ( players_197F98[a2].objective != 100 )
-      v30 = 5 * (uint8_t)difficulty_199CB0 + 115;
-    memset(v23, 0, sizeof(v23));
-    v6 = 49;
-    v7 = v21 + 49;
-    v8 = 2 * v36;
-    v33 = 3753 * a2;
-    while ( v6 > 0 )
+    if ( !colony->buildings[i] )
+      continue;
+    tech = buildingTypes_17EB3D[i].tech;
+    if ( IsTechAvailable_E412B(player, tech) && (int)Random_1247A0(1000) <= chance / (numTechs + 1) )
     {
-      --v7;
-      --v6;
-      if ( *(_BYTE *)(v7 + 310) )
-      {
-        v35 = buildingTypes_17EB3D[v6].tech;
-        if ( IsTechAvailable_E412B((type_player *)(v33 + (uint8_t*)players_197F98), v35) )
-        {
-          v34 = v36 + 1;
-          v9 = v30 / (v36 + 1);
-          if ( (int)Random_1247A0(0x3E8u) <= v9 )
-          {
-            v10 = v35;
-            *(_WORD *)&v23[v8] = v35;
-            v25 = players_197F98;
-            v36 = v34;
-            v8 += 2;
-            GivePlayerTech_E4204((type_player *)(v33 + (uint8_t*)players_197F98), v10, v8);
-            if ( v34 == 4 )
-              break;
-          }
-        }
-      }
+      report->techs[numTechs++] = tech;
+      GivePlayerTech_E4204(player, tech, 0);
     }
-    if ( v36 < 4 )
-    {
-      v32 = 65;
-      v11 = *(uint8_t *)(v21 + 10);
-      if ( players_197F98[a2].objective != 100 )
-        v32 = 5 * (uint8_t)difficulty_199CB0 + 55;
-      memset(v22, 0, sizeof(v22));
-      v26 = 3753 * a2;
-      v12 = 204;
-      v13 = 204;
-      v28 = v31;
-      do
-      {
-        --v13;
-        v29 = players_197F98;
-        --v12;
-        if ( players_197F98[v28].techs[v13] == 3 && IsTechAvailable_E412B((type_player *)((uint8_t*)v29 + v26), v13) )
-          v22[v12] = 1;
-      }
-      while ( v13 > 0 );
-      v14 = 2 * v36;
-      v27 = 3753 * a2;
-      do
-      {
-        v15 = v36 + 1;
-        v16 = v32 / (v36 + 1);
-        if ( (int)Random_1247A0(0x3E8u) <= v16 )
-        {
-          v17 = RandomWeightedIndex_FE92D((const uint16_t *)v22, 204);
-          if ( v17 == -1 )
-          {
-            v11 = 0;
-          }
-          else
-          {
-            v22[v17] = 0;
-            *(_WORD *)&v23[v14] = v17;
-            v14 += 2;
-            v36 = v15;
-            GivePlayerTech_E4204((type_player *)(v27 + (uint8_t*)players_197F98), v17, v11);
-          }
-        }
-        --v11;
-      }
-      while ( v11 > 0 && v36 < 4 );
-    }
-    v18 = v24;
-    v19 = v36;
-    qmemcpy((void *)(v24 + 114), v23, 2 * v36);
-    *(_WORD *)(v18 + 538) = v19;
-    LOWORD(v5) = *(_WORD *)(v21 + 2);
-    *(_WORD *)(v18 + 540) = v5;
   }
-  return v5;
+  if ( numTechs < 4 )
+  {
+    chance = human ? 65 : 5 * (uint8_t)difficulty_199CB0 + 55;
+    memset(weights, 0, sizeof(weights));
+    for ( i = 203; i >= 0; --i )
+      if ( players_197F98[oldOwner].techs[i] == 3 && IsTechAvailable_E412B(player, i) )
+        weights[i] = 1;
+    tries = colony->population;
+    do
+    {
+      if ( (int)Random_1247A0(1000) <= chance / (numTechs + 1) )
+      {
+        tech = (int16_t)RandomWeightedIndex_FE92D(weights, 204);
+        if ( tech == -1 )
+          break;
+        weights[tech] = 0;
+        report->techs[numTechs++] = tech;
+        GivePlayerTech_E4204(player, tech, 0);
+      }
+      --tries;
+    }
+    while ( tries > 0 && numTechs < 4 );
+  }
+  report->numTechs = numTechs;
+  report->techPlanet = colony->planet;
 }
 
 
@@ -1319,7 +1246,7 @@ void sub_ED260(int a1)
         AddTurnMessage_EF629(v10, v11, v12, v13, v14, v18);
         if ( attacker.unit < 4u )
         {
-          sub_ECF41(v7, attacker.owner, 0, 0);
+          ConquerColony_ECF41((type_colony *)v7, attacker.owner, 0);
           sub_ECECA(&attacker);
           *(_WORD *)(v7 + 291) = -41;
         }
@@ -1355,43 +1282,36 @@ unsigned int sub_ED44A()
 
 
 //----- (000ED48B) --------------------------------------------------------
-/* wave 184: rewritten from asm ED48B-ED59C (moved-ebp frame: enter 74h; push eax/edx/ecx;
-   sub ebp, 82h). a1 = eax ship list, a2 = edx count, a3 = ebx colony ((uint8_t*)colonies_192B18 record),
-   a4 = ecx output (two 37h-byte combatant records + state). */
-int sub_ED48B(int16_t *a1, int a2, int a3, char *a4)
+/* the landing of the transports */
+void InvadeColony_ED48B(int16_t *ships, int shipCount, int colonyId, type_combat_report *report)
 {
-  type_ground_army attacker; // [ebp+46h]
-  type_ground_army defender; // [ebp+0Eh]
-  char *v_rec;       // [ebp+7Eh]
-  int16_t v_bx;
-  int v_idx;
+  type_colony *colony = &colonies_192B18[(int16_t)colonyId];
+  type_ground_army attacker;
+  type_ground_army defender;
+  int i;
 
-  v_rec = (char *)&colonies_192B18[(int16_t)a3];
-  sub_EC831(a1, (int16_t)a2, v_rec, &attacker, &defender);   /* ED4C5 */
-  ((type_ground_army *)a4)[0] = attacker;
-  ((type_ground_army *)a4)[1] = defender;
-  *(int16_t *)(a4 + 538) = 0;   /* ED4EC */
-  *(int *)(a4 + 110) = GetRandomSeed_12484C();
-  sub_EC601(&attacker, &defender);   /* ED4FB */
-  if ( attacker.unit < 4u )   /* ED512 */
+  shipCount = (int16_t)shipCount;
+  sub_EC831(ships, shipCount, colony, &attacker, &defender);
+  report->armies[0] = attacker;
+  report->armies[1] = defender;
+  report->numTechs = 0;
+  report->seed = GetRandomSeed_12484C();
+  sub_EC601(&attacker, &defender);
+  if ( attacker.unit < 4 )
   {
-    sub_ECF41(v_rec, attacker.owner, (int)(intptr_t)a4, 55);
+    ConquerColony_ECF41(colony, attacker.owner, report);
     sub_ECE05(&attacker);
   }
   else
   {
-    colonies_192B18[(int16_t)a3].tanks = defender.troops[0];   /* ED53D */
-    colonies_192B18[(int16_t)a3].soldiers = defender.troops[1];
-    for ( v_bx = (int16_t)a2; v_bx > 0; )
-    {
-      v_idx = a1[--v_bx];
-      if ( ships_197F9C[v_idx].design.type == 2 )
-        DestroyShip_A163A(v_idx, 0);   /* ED584 */
-    }
+    colony->tanks = defender.troops[0];
+    colony->soldiers = defender.troops[1];
+    for ( i = shipCount - 1; i >= 0; --i )
+      if ( ships_197F9C[ships[i]].design.type == 2 )
+        DestroyShip_A163A(ships[i], 0);
   }
-  return UpdateStarDisplayOwners_8A4C4();
+  UpdateStarDisplayOwners_8A4C4();
 }
-// ED48B: variables would overlap: ^C2.2 and ^C2.4
 
 
 //----- (000ED59D) --------------------------------------------------------

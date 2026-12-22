@@ -2668,7 +2668,7 @@ int sub_CA63E( int a1)
 
 //----- (000CA6A6) --------------------------------------------------------
 /* wave 184: returns the OrbitalAttackScreen_CBAD0 answer (CA6F1, tail shared with sub_CA78F) */
-int sub_CA6A6(_BYTE *a1, _BYTE *a2, int *a3, int a4, int a5, int a6)
+int sub_CA6A6(type_ground_army *a1, type_ground_army *a2, int *a3, int a4, int a5, int a6)
 {
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   a6 = (uint8_t)a6;   /* wave 185: the stack byte arg_4 is read as a byte */
@@ -2680,7 +2680,7 @@ int sub_CA6A6(_BYTE *a1, _BYTE *a2, int *a3, int a4, int a5, int a6)
   GetAutoFunction_107AF(&dword_1A11B0);
   v7 = CallStoredFunction_107C2(&dword_1A11B0);
   TogglePagesWithAudio_1077D(v7, 0, 0, 0);
-  sub_CA6FB((int16_t *)dword_1A11AC, a1, a2, (int)a3, a4, a5, a6);
+  sub_CA6FB((int16_t *)dword_1A11AC, (_BYTE *)a1, (_BYTE *)a2, (int)a3, a4, a5, a6);
   return OrbitalAttackScreen_CBAD0((int)v8, 0, (int)a2, a3);
 }
 
@@ -2753,7 +2753,7 @@ int16_t sub_CA7CF(int a1, int a2, _BYTE *a3, _BYTE *a4, int a5, int a6, int a7, 
 
 
 //----- (000CA85C) --------------------------------------------------------
-int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
+int sub_CA85C(type_bombardment *bombing, _WORD *a2, int16_t *a3, int16_t *a4)
 {
   int result; // eax
   int v6; // eax
@@ -2781,7 +2781,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
   int16_t v31; // [esp+1Ch] [ebp-Ch]
   char v32; // [esp+24h] [ebp-4h]
 
-  v29 = &colonies_192B18[*(uint8_t *)(a1 + 1)];
+  v29 = &colonies_192B18[bombing->colony];
   result = *a2 != 1 && *a2 != 3;
   if ( result )
   {
@@ -2803,7 +2803,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
         {
           if ( *a4 )
           {
-            sub_DD13E(((char *)v29), (char *)a1);
+            DropSpores_DD13E(v29, bombing);
             v15 = dword_1A11AC;
             --*a4;
             v16 = ((int)(intptr_t)dword_1A1120);
@@ -2818,7 +2818,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
           }
           else
           {
-            v6 = sub_DCEBD(((char *)v29), (char *)a1, *a3);
+            v6 = BombColony_DCEBD(v29, bombing, *a3);
             v7 = v6;
             if ( v6 )
             {
@@ -2881,7 +2881,7 @@ int sub_CA85C(int a1, _WORD *a2, int16_t *a3, int16_t *a4)
 //----- (000CAB21) --------------------------------------------------------
 /* wave 184: one 48-byte record at ebp-30h (var_23 = +13, var_21 = +15, var_15 = +27) -
    IDA split it into locals and sub_CA6FB wrote 45 bytes into 12; returns the answer */
-int sub_CAB21(int a1, _BYTE *a2, _BYTE *a3, int *a4, int a5, int a6, int a7)
+int sub_CAB21(type_bombardment *bombing, type_ground_army *a2, type_ground_army *a3, int *a4, int a5, int a6, int a7)
 {
   _BYTE v7[48]; // [esp+0h] [ebp-30h] BYREF
 
@@ -2889,10 +2889,10 @@ int sub_CAB21(int a1, _BYTE *a2, _BYTE *a3, int *a4, int a5, int a6, int a7)
   a6 = (int16_t)a6;   /* wave 185: the stack word arg_4 is read as a word */
   a7 = (uint8_t)a7;   /* wave 185: the stack byte arg_8 is read as a byte */
   dword_1A11AC = (type_rec_1A11AC *)v7;
-  *(int *)(v7 + 27) = a1;   /* CAB42 mov [var_15], esi */
-  sub_CA6FB((int16_t *)v7, a2, a3, (int)a4, a5, a6, a7);
-  *(int16_t *)(v7 + 15) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 8);
-  *(int16_t *)(v7 + 13) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 10);
+  *(int *)(v7 + 27) = (int)(intptr_t)bombing;   /* CAB42 mov [var_15], esi */
+  sub_CA6FB((int16_t *)v7, (_BYTE *)a2, (_BYTE *)a3, (int)a4, a5, a6, a7);
+  *(int16_t *)(v7 + 15) -= bombing->soldiersLost;
+  *(int16_t *)(v7 + 13) -= bombing->tanksLost;
   byte_1831C4 = 0;
   return OrbitalAttackScreen_CBAD0((int)v7, 1, (int)a3, a4);
 }
@@ -3597,7 +3597,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
     }
     else if ( a2 == 1 )
     {
-      sub_CA85C((uint32_t)dword_1A11AC->unknown27, &v25, (int16_t *)&v23, (int16_t *)&v27);
+      sub_CA85C((type_bombardment *)(uintptr_t)dword_1A11AC->unknown27, &v25, (int16_t *)&v23, (int16_t *)&v27);
     }
     a4 = &v25;
     v5 = (int)&v28;

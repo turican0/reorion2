@@ -51,17 +51,17 @@ int sub_B48EB(int a1)
 
   for ( i = 0; i < 49; ++i )
   {
-    result = ((int)(intptr_t)dword_19DEB8);
-    if ( *(_BYTE *)((uint8_t*)dword_19DEB8 + i + 14) )
+    result = ((int)(intptr_t)bombingShown_19DEB8);
+    if ( bombingShown_19DEB8->buildingsLost[i] )
     {
       result = 361 * curColony_19F7A8 + (uint8_t*)colonies_192B18;
       if ( colonies_192B18[curColony_19F7A8].buildings[i] )
       {
         RemoveColonyBuilding_145EA(curColony_19F7A8, i, a1);
-        result = ((int)(intptr_t)dword_19DEB8);
-        dword_19DEB8->unknown3 = 0;
+        result = ((int)(intptr_t)bombingShown_19DEB8);
+        bombingShown_19DEB8->bombs = 0;
         word_19DEBC = 0;
-        *(_WORD *)(result + 6) = 0;
+        bombingShown_19DEB8->sporeHits = 0;
       }
     }
   }
@@ -103,39 +103,39 @@ int16_t ShowColonyBombed_B494B()
   char v29[500]; // [esp+FA0h] [ebp-1F4h] BYREF
 
   SetColonyFont_BB04E(4u);
-  GetPlayerName_784A0(*(char *)dword_19DEB4, v29);
-  v18 = GetPlanetName_77B28((uint16_t)colonies_192B18[dword_19DEB4->unknown1].planet);
+  GetPlayerName_784A0(*(char *)bombingResult_19DEB4, v29);
+  v18 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
   v0 = (char *)GetEString_CDF5C(51);
   v1 = sprintf(v28, v0, v18, v29);
   v2 = v1 + (int)(intptr_t)v28;
   v3 = 1;
-  if ( (uint16_t)dword_19DEB4->unknown12 )
+  if ( (uint16_t)bombingResult_19DEB4->populationLost )
   {
-    v21 = dword_19DEB4->unknown12;
+    v21 = bombingResult_19DEB4->populationLost;
     v4 = (char *)GetEString_CDF5C(29);
     v3 = 2;
     v5 = sprintf(v2, v4, v21);
     v2 += (int)v5;   /* wave 183: add edx, eax (edx = buffer) */
   }
-  if ( (uint16_t)dword_19DEB4->unknown8 )
+  if ( (uint16_t)bombingResult_19DEB4->soldiersLost )
   {
-    v22 = dword_19DEB4->unknown8;
+    v22 = bombingResult_19DEB4->soldiersLost;
     v6 = (char *)GetEString_CDF5C(24);
     ++v3;
     v7 = sprintf(v2, v6, v22);
     v2 += (int)v7;   /* wave 183: add edx, eax (edx = buffer) */
   }
-  if ( (uint16_t)dword_19DEB4->unknown10 )
+  if ( (uint16_t)bombingResult_19DEB4->tanksLost )
   {
-    v23 = dword_19DEB4->unknown10;
+    v23 = bombingResult_19DEB4->tanksLost;
     v8 = (char *)GetEString_CDF5C(17);
     ++v3;
     v9 = sprintf(v2, v8, v23);
     v2 += (int)v9;   /* wave 183: add edx, eax (edx = buffer) */
   }
-  if ( dword_19DEB4->unknown5 )
+  if ( bombingResult_19DEB4->spores )
   {
-    v24 = dword_19DEB4->unknown63;
+    v24 = bombingResult_19DEB4->sporePopulationLost;
     v10 = (char *)GetEString_CDF5C(27);
     ++v3;
     v11 = sprintf(v2, v10, v24);
@@ -143,7 +143,7 @@ int16_t ShowColonyBombed_B494B()
   }
   for ( i = 0; i < 49 && v3 < 15; ++i )
   {
-    if ( dword_19DEB4->unknown14[i] )
+    if ( bombingResult_19DEB4->buildingsLost[i] )
     {
       if ( language_199CAE == 4 )
       {
@@ -165,16 +165,16 @@ int16_t ShowColonyBombed_B494B()
     v15 = sprintf(v2, v14);
     v2 += (int)v15;   /* wave 183: add edx, eax (edx = buffer) */
   }
-  if ( dword_19DEB4->unknown66 )
+  if ( bombingResult_19DEB4->destroyed )
   {
     if ( language_199CAE == 4 )
     {
-      v26 = GetPlanetName_77B28((uint16_t)colonies_192B18[dword_19DEB4->unknown1].planet);
+      v26 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
       sprintf(v2, "Perdita di:%s", v26);
     }
     else
     {
-      v27 = GetPlanetName_77B28((uint16_t)colonies_192B18[dword_19DEB4->unknown1].planet);
+      v27 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
       v20 = (char *)GetEString_CDF5C(55);
       sprintf(v2, v20, v27);
     }
@@ -208,27 +208,27 @@ void DrawBombingResults_B4B51()
   _BYTE v18[500]; // [esp+0h] [ebp+7Eh] BYREF
 
   SetColonyFont_BB04E(4u);
-  v12 = 3753 * *(char *)dword_19DEB4 + (uint8_t*)players_197F98 + 21;
-  v11 = GetPlanetName_77B28((uint16_t)colonies_192B18[dword_19DEB4->unknown1].planet);
+  v12 = 3753 * *(char *)bombingResult_19DEB4 + (uint8_t*)players_197F98 + 21;
+  v11 = GetPlanetName_77B28((uint16_t)colonies_192B18[bombingResult_19DEB4->colony].planet);
   v0 = (char *)GetEString_CDF5C(50);
   sprintf(v18, v0, v11, (char *)(intptr_t)v12);
   Print_1212B3(20, 40, v18);
-  v13 = dword_19DEB4->unknown12;
+  v13 = bombingResult_19DEB4->populationLost;
   v1 = (char *)GetEString_CDF5C(28);
   sprintf(v18, v1, v13);
   Print_1212B3(20, 60, v18);
-  v14 = dword_19DEB4->unknown8;
+  v14 = bombingResult_19DEB4->soldiersLost;
   v2 = (char *)GetEString_CDF5C(34);
   sprintf(v18, v2, v14);
   Print_1212B3(20, 80, v18);
-  v15 = dword_19DEB4->unknown10;
+  v15 = bombingResult_19DEB4->tanksLost;
   v3 = (char *)GetEString_CDF5C(33);
   sprintf(v18, v3, v15);
   Print_1212B3(20, 100, v18);
   v4 = 4;
-  if ( dword_19DEB4->unknown5 )
+  if ( bombingResult_19DEB4->spores )
   {
-    v16 = dword_19DEB4->unknown63;
+    v16 = bombingResult_19DEB4->sporePopulationLost;
     v5 = (char *)GetEString_CDF5C(26);
     v6 = sprintf(v18, v5, v16);
     v4 = 5;
@@ -238,7 +238,7 @@ void DrawBombingResults_B4B51()
   v8 = 20 * v4 + 40;
   while ( 1 )
   {
-    if ( dword_19DEB4->unknown14[v7] )
+    if ( bombingResult_19DEB4->buildingsLost[v7] )
     {
       v17 = TECHNAME_AT(19 * v7);
       v9 = (char *)GetEString_CDF5C(54);
@@ -254,19 +254,16 @@ void DrawBombingResults_B4B51()
 
 
 //----- (000B4D02) --------------------------------------------------------
-int16_t sub_B4D02(_BYTE *a1)
+int16_t ShowBombardment_B4D02(type_bombardment *bombing)
 {
-  int16_t result; // ax
-  _BYTE v2[76]; // [esp+0h] [ebp-4Ch] BYREF
+  type_bombardment copy = *bombing;
 
-  dword_19DEB8 = (type_rec_19DEB8 *)a1;
-  MemCopy_12779E(v2, a1, 0x49u);
-  dword_19DEB4 = (type_rec_19DEB4 *)v2;
+  bombingShown_19DEB8 = bombing;
+  bombingResult_19DEB4 = &copy;
   ShowColonyBombed_B494B();
-  SetCurrentColony_BB16A(dword_19DEB8->unknown1);
-  result = returnScreen_199A10;
+  SetCurrentColony_BB16A(bombing->colony);
   currentScreen_199A08 = returnScreen_199A10;
-  return result;
+  return returnScreen_199A10;
 }
 
 

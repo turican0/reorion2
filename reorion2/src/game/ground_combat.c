@@ -217,7 +217,7 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
 
 
 //----- (000CF26E) --------------------------------------------------------
-_BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
+_BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, type_colony *colony)
 {
   int transports;
   type_ground_army attacker; // [esp+A8h] [ebp+42h] BYREF
@@ -229,7 +229,7 @@ _BOOL1 sub_CF26E( int a1, int16_t *a2, int a3, char *a4)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  sub_EC831(a2, a3, a4, &attacker, &defender);
+  sub_EC831(a2, a3, colony, &attacker, &defender);
   transports = combatPresence_1AA3E0[a1].transportsNextTurn;
   if ( transports > 0 )
   {
@@ -263,7 +263,7 @@ char sub_CF34C(int a1, int16_t *a2, int a3, int a4)
 
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  sub_EC831(a2, a3, (char *)(361 * a4 + (uint8_t*)colonies_192B18), &attacker, &defender);
+  sub_EC831(a2, a3, &colonies_192B18[a4], &attacker, &defender);
   return attacker.troops[1] != 0;
 }
 

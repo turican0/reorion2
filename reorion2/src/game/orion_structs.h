@@ -419,7 +419,9 @@ typedef struct {
     uint8_t researchTopics[83];      // +196
     uint8_t techs[212];              // +279
     uint32_t researchProgress;       // +491
-    uint8_t unknown495[45];          // +495
+    uint8_t unknown495[19];          // +495
+    int16_t unknown514;              // +514 population of the conquered colonies
+    uint8_t unknown516[24];          // +516
     uint8_t hyperTechLevels[8];      // +540
     uint8_t unknown548[253];         // +548
     uint8_t researchTopic;           // +801
@@ -1086,21 +1088,6 @@ typedef struct {
     uint8_t unknown0[45];            // +0
 } type_rec_19B710;                   // 45 B
 
-/* dword_19DEB4; layout from the access widths */
-typedef struct {
-    uint8_t unknown0;                // +0
-    uint8_t unknown1;                // +1
-    uint8_t unknown2[3];             // +2
-    uint8_t unknown5;                // +5
-    uint8_t unknown6[2];             // +6
-    int16_t unknown8;                // +8
-    int16_t unknown10;               // +10
-    int16_t unknown12;               // +12
-    uint8_t unknown14[49];           // +14
-    int16_t unknown63;               // +63
-    uint8_t unknown65[1];            // +65
-    uint8_t unknown66;               // +66
-} type_rec_19DEB4;                   // 67 B
 
 /* what the owner of an army adds to its strength (sub_EC15C) */
 typedef struct {
@@ -1142,19 +1129,48 @@ typedef struct {
     type_army_bonus bonus;           // +36
 } type_ground_army;                  // 55 B
 
-/* dword_19DEB8; layout from the access widths */
+/* a bombardment of a colony: what hits it and what it lost */
 typedef struct {
-    uint8_t unknown0[1];             // +0
-    uint8_t unknown1;                // +1
-    uint8_t unknown2[1];             // +2
-    int16_t unknown3;                // +3
-    uint8_t unknown5[1];             // +5
-    int16_t unknown6;                // +6
-    int16_t unknown8;                // +8
-    int16_t unknown10;               // +10
-    int16_t unknown12;               // +12
-    uint8_t unknown14;               // +14
-} type_rec_19DEB8;                   // 15 B
+    int8_t attacker;                 // +0  player or monster, -1 = an event
+    uint8_t colony;                  // +1
+    uint8_t bombed;                  // +2
+    int16_t bombs;                   // +3
+    uint8_t spores;                  // +5  a biological weapon was used
+    int16_t sporeHits;               // +6
+    int16_t soldiersLost;            // +8
+    int16_t tanksLost;               // +10
+    int16_t populationLost;          // +12
+    uint8_t buildingsLost[49];       // +14
+    int16_t sporePopulationLost;     // +63
+    uint8_t hit;                     // +65
+    uint8_t destroyed;               // +66
+    int16_t productionLost;          // +67
+    int32_t bombsUsed;               // +69
+} type_bombardment;                  // 73 B
+
+/* the result of a combat for the other player (network message 22, 24) */
+typedef struct {
+    uint8_t unknown0[4];             // +0
+    int16_t planet;                  // +4
+    uint8_t unknown6[4];             // +6
+    int8_t result;                   // +10 1 = the attacker won, -1 = the defender
+    uint8_t unknown11;               // +11
+    uint8_t outpostDestroyed;        // +12
+    int16_t unknown13;               // +13
+    type_bombardment bombing;        // +15
+    type_ground_army armies[2];      // +88 attacker, defender
+    int32_t seed;                    // +198 random seed of the ground combat
+    int16_t techs[212];              // +202 techs taken with the colony
+    int16_t numTechs;                // +626
+    int16_t techPlanet;              // +628
+    uint8_t planetDestroyed;         // +630
+    uint8_t unknown631[8];           // +631
+    int16_t unknown639;              // +639
+    char title[100];                 // +641
+    char text[1000];                 // +741
+    uint8_t mindControlled;          // +1741
+} type_combat_report;                // 1742 B
+
 
 /* dword_19D224; layout from the access widths */
 typedef struct {
@@ -1421,9 +1437,9 @@ typedef char type_rec_18AC04_size_check[(sizeof(type_rec_18AC04) == 29714) ? 1 :
 typedef char type_flic_header_size_check[(sizeof(type_flic_header) == 18) ? 1 : -1];
 typedef char type_rec_19C090_size_check[(sizeof(type_rec_19C090) == 14) ? 1 : -1];
 typedef char type_rec_19B710_size_check[(sizeof(type_rec_19B710) == 45) ? 1 : -1];
-typedef char type_rec_19DEB4_size_check[(sizeof(type_rec_19DEB4) == 67) ? 1 : -1];
+typedef char type_bombardment_size_check[(sizeof(type_bombardment) == 73) ? 1 : -1];
 typedef char type_ground_army_size_check[(sizeof(type_ground_army) == 55) ? 1 : -1];
-typedef char type_rec_19DEB8_size_check[(sizeof(type_rec_19DEB8) == 15) ? 1 : -1];
+typedef char type_combat_report_size_check[(sizeof(type_combat_report) == 1742) ? 1 : -1];
 typedef char type_rec_19D224_size_check[(sizeof(type_rec_19D224) == 12) ? 1 : -1];
 typedef char type_presence_size_check[(sizeof(type_presence) == 11) ? 1 : -1];
 typedef char type_star_presence_size_check[(sizeof(type_star_presence) == 88) ? 1 : -1];

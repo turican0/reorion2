@@ -3445,18 +3445,18 @@ unsigned int sub_B43A6()
   char v6; // [esp+4h] [ebp-4h]
 
   v0 = -1;
-  result = ((int)(intptr_t)dword_19DEB8);
+  result = ((int)(intptr_t)bombingShown_19DEB8);
   v6 = 0;
   v2 = 0;
   v3 = 0;
   v4 = 0;
-  if ( dword_19DEB8->unknown3 + dword_19DEB8->unknown6 )
+  if ( bombingShown_19DEB8->bombs + bombingShown_19DEB8->sporeHits )
   {
-    if ( dword_19DEB8->unknown3 > 0 )
+    if ( bombingShown_19DEB8->bombs > 0 )
     {
       for ( i = 0; i < 49; ++i )
       {
-        if ( *(_BYTE *)((uint8_t*)dword_19DEB8 + i + 14) )
+        if ( bombingShown_19DEB8->buildingsLost[i] )
         {
           if ( Random_1247A0(++v2) == 1 )
           {
@@ -3466,24 +3466,24 @@ unsigned int sub_B43A6()
             v4 = 0;
           }
         }
-        if ( !(uint16_t)dword_19DEB8->unknown3 )
+        if ( !(uint16_t)bombingShown_19DEB8->bombs )
           break;
       }
-      if ( dword_19DEB8->unknown8 > 0 && Random_1247A0(++v2) == 1 )
+      if ( bombingShown_19DEB8->soldiersLost > 0 && Random_1247A0(++v2) == 1 )
       {
         v0 = 22;
         v3 = 0;
         v6 = 0;
         v4 = 1;
       }
-      if ( dword_19DEB8->unknown10 > 0 && Random_1247A0(++v2) == 1 )
+      if ( bombingShown_19DEB8->tanksLost > 0 && Random_1247A0(++v2) == 1 )
       {
         v0 = 2;
         v3 = 0;
         v6 = 0;
         v4 = 2;
       }
-      if ( dword_19DEB8->unknown12 > 0 && Random_1247A0(++v2) == 1 )
+      if ( bombingShown_19DEB8->populationLost > 0 && Random_1247A0(++v2) == 1 )
       {
         v0 = 14;
         v3 = 0;
@@ -3491,8 +3491,8 @@ unsigned int sub_B43A6()
         v4 = 0;
       }
     }
-    result = ((int)(intptr_t)dword_19DEB8);
-    if ( dword_19DEB8->unknown6 > 0 )
+    result = ((int)(intptr_t)bombingShown_19DEB8);
+    if ( bombingShown_19DEB8->sporeHits > 0 )
     {
       result = Random_1247A0(++v2);
       if ( result == 1 )
@@ -3535,25 +3535,25 @@ int sub_B4523( int a1)
         || *(int16_t *)((char *)&word_19DECB + result) == 40
         || *(int16_t *)((char *)&word_19DECB + result) == 41 )
       {
-        --dword_19DEB8->unknown12;
+        --bombingShown_19DEB8->populationLost;
       }
       if ( byte_19DECA[15 * a1] )
-        *(_BYTE *)((uint8_t*)dword_19DEB8 + *(int16_t *)((char *)&word_19DECB + 15 * a1) + 14) = 0;
-      result = ((int)(intptr_t)dword_19DEB8);
+        bombingShown_19DEB8->buildingsLost[*(int16_t *)((char *)&word_19DECB + 15 * a1)] = 0;
+      result = ((int)(intptr_t)bombingShown_19DEB8);
       goto LABEL_10;
     case 1:
-      result = ((int)(intptr_t)dword_19DEB8);
-      --dword_19DEB8->unknown8;
+      result = ((int)(intptr_t)bombingShown_19DEB8);
+      --bombingShown_19DEB8->soldiersLost;
       goto LABEL_10;
     case 2:
-      result = ((int)(intptr_t)dword_19DEB8);
-      --dword_19DEB8->unknown10;
+      result = ((int)(intptr_t)bombingShown_19DEB8);
+      --bombingShown_19DEB8->tanksLost;
 LABEL_10:
-      --*(_WORD *)(result + 3);
+      --bombingShown_19DEB8->bombs;
       break;
     case 3:
-      result = ((int)(intptr_t)dword_19DEB8);
-      --dword_19DEB8->unknown6;
+      result = ((int)(intptr_t)bombingShown_19DEB8);
+      --bombingShown_19DEB8->sporeHits;
       break;
     default:
       return result;
@@ -3627,13 +3627,13 @@ void sub_B46CF()
 
   if ( word_19DEBC < 1 )
   {
-    v0 = (uint16_t)dword_19DEB8->unknown6 + (uint16_t)dword_19DEB8->unknown3;
+    v0 = (uint16_t)bombingShown_19DEB8->sporeHits + (uint16_t)bombingShown_19DEB8->bombs;
     v1 = v0 / 2;
     if ( v1 >= 25 )
       LOWORD(v1) = 25;
     v2 = v1;
     if ( v0 < 8 )
-      v2 = (uint16_t)dword_19DEB8->unknown6 + (uint16_t)dword_19DEB8->unknown3;
+      v2 = (uint16_t)bombingShown_19DEB8->sporeHits + (uint16_t)bombingShown_19DEB8->bombs;
     for ( i = 0; i < v2; ++i )
       sub_B43A6();
   }

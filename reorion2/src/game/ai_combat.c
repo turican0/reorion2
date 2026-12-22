@@ -128,7 +128,6 @@ int sub_2885A( int a1, int a2)
 }
 
 
-//----- (000289C4) --------------------------------------------------------
 //----- (001E4028) --------------------------------------------------------
 /* 1.50: avg - def with the modifiers of 1.50 - avg less byte 23D0F3 % (sub_1E1295) when a3 has special 10,
    def + byte 23E2B2 when a3 has special 13, else def 0 when word_1998CA */
@@ -148,6 +147,8 @@ static int sub_1E4028(int a3, int avg, int def)
   return avg - def;
 }
 
+
+//----- (000289C4) --------------------------------------------------------
 unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
 {
   type_combat_weapon *v5; // eax

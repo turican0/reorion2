@@ -852,7 +852,7 @@ static int ChooseDesignKind_5FA87(int playerId)
   bool kind5 = sub_5F9EA(player);
   int basic = player->techs[100] == 3 ? 0 : 3;   /* 5FB78 */
   int carrier = fighters ? 1 : 2;                /* 5FC66 */
-  int style = player->unknown495[22];
+  int style = player->unknown516[1];
   int roll;
 
   if ( combatViewX_1998F0 == -1000 )
@@ -1025,7 +1025,7 @@ static int AddPicks_5FE14(
 //----- (000600BF) --------------------------------------------------------
 static int AddStylePicks_600BF(int playerId, type_ship_design *design, int space, int16_t *slot)
 {
-  switch ( players_197F98[playerId].unknown495[23] )
+  switch ( players_197F98[playerId].unknown516[2] )
   {
     case 0:
       return AddPicks_5FE14(PICKS(designPicks_18115C), playerId, design, space, slot);
@@ -1322,7 +1322,7 @@ static int BeamScore(int playerId, int weapon, int shield, bool heavy)
     score = 5 * score / 4;
   if ( type->unknown18 & 0x200 )
     score *= 2;
-  if ( (type->unknown18 & 0x10) && players_197F98[playerId].unknown495[23] == 1 && (!heavy || g_orion150) )
+  if ( (type->unknown18 & 0x10) && players_197F98[playerId].unknown516[2] == 1 && (!heavy || g_orion150) )
     score *= 2;   /* 1.50 0612EB: sub_1E3E05 for the heavy ones too */
   return score;
 }

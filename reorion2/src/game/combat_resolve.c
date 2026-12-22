@@ -860,7 +860,7 @@ void sub_E6E52()
       if ( player == 10 )
       {
         dies = 1;
-        if ( g_orion150 )   /* 1.50 E71FF: only a monster DestroyColonyInCombat_E87D2 killed (flag 1E3045) */
+        if ( g_orion150 )   /* 1.50 E71FF: only a monster AttackColony_E87D2 killed (flag 1E3045) */
         {
           dies = *(uint8_t *)Hook150_Ecode(0x1E3045) != 0;
           *(uint8_t *)Hook150_Ecode(0x1E3045) = 0;
@@ -916,7 +916,7 @@ char sub_E7303(int a1, int a2)
    edx = attacker ships, ebx = their count, ecx = defender (di); stack arg_0 =
    defender ships, arg_4 = their count, arg_8 = star, arg_C = planet, arg_10 =
    flag, arg_14 = the result block (retn 18h). Returns -1 / 0 / 1 (E765A). */
-int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, int a7, int a8, char a9, char *a10)
+int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, int a7, int a8, char a9, type_combat_report *report)
 {
   int16_t v11; // si
   int16_t v12; // di
@@ -953,13 +953,13 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
     v15 = 1;
   if ( v15 )
   {
-    v13 = (int16_t)RunTacticalCombat_40148(a2, (int16_t)a3, a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, a10 + 0x281, (_DWORD *)(a10 + 0x2E5));
+    v13 = (int16_t)RunTacticalCombat_40148(a2, (int16_t)a3, a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, report->title, (_DWORD *)report->text);
     if ( (v17 || v11 == currentPlayer_19999C)
       && (v12 < 8 && players_197F98[v12].objective == 100
        || v11 < 8 && players_197F98[v11].objective == 100) )
     {
       UpdateStarDisplayOwners_8A4C4();
-      ShowMessageBoxSimple_3FDAA((int)(intptr_t)(a10 + 0x281), (int)(intptr_t)(a10 + 0x2E5));
+      ShowMessageBoxSimple_3FDAA((int)(intptr_t)report->title, (int)(intptr_t)report->text);
       UpdateStarDisplayOwners_8A4C4();
       byte_183578 = 1;
     }
@@ -1007,24 +1007,15 @@ int StartCombat_E7343(int a1, int16_t *a2, int a3, int a4, int16_t *a5, int a6, 
 
 
 //----- (000E7678) --------------------------------------------------------
-int sub_E7678( int a1, int a2)
+int sub_E7678(int playerId, int colonyId)
 {
-  /* wave 182: v4..v6 are one 73-byte record in the frame (ebp-50h) */
-  _BYTE blkE7678_v4[73];
-#define v4 ((_BYTE *)(blkE7678_v4 + 0))
-#define v5 (*(int16_t *)(blkE7678_v4 + 3))
-#define v6 (*(int16_t *)(blkE7678_v4 + 6))
-  int16_t v7; // [esp+4Ch] [ebp-4h]
+  type_bombardment bombing;
 
-  v7 = a2;
-  memset(v4, 0, 73);
-  v4[1] = v7;
-  v4[0] = a1;
-  sub_4267B((int)v4);
-  return v5 + v6;
-#undef v4
-#undef v5
-#undef v6
+  memset(&bombing, 0, sizeof(bombing));
+  bombing.attacker = playerId;
+  bombing.colony = colonyId;
+  CalcBombardment_4267B(&bombing);
+  return bombing.bombs + bombing.sporeHits;
 }
 
 
@@ -1727,78 +1718,60 @@ void sub_E84A5(int16_t *star, int16_t *attacker)
 
 
 //----- (000E859D) --------------------------------------------------------
-int ShowCombatResultMessage_E859D(int a1)
+int ShowCombatResultMessage_E859D(type_combat_report *report)
 {
   PlaySoundEffect_147D7(51);
   UpdateStarDisplayOwners_8A4C4();
-  ShowMessageBoxSimple_3FDAA(a1 + 641, a1 + 741);
-  if ( *(_WORD *)(a1 + 639) )
+  ShowMessageBoxSimple_3FDAA((int)(intptr_t)report->title, (int)(intptr_t)report->text);
+  if ( report->unknown639 )
   {
     PlayOrionFinale_C6650();
-    sub_98282(currentPlayer_19999C, a1 + 631, *(_WORD *)(a1 + 639));
+    sub_98282(currentPlayer_19999C, (int)(intptr_t)report->unknown631, report->unknown639);
   }
   return sub_F3E42(0);
 }
 
 
 //----- (000E85F7) --------------------------------------------------------
-void sub_E85F7(int a1)
+/* what happened to the colony after the combat, for the other human player */
+void ShowColonyReport_E85F7(type_combat_report *report)
 {
-  int v2; // edi
-
-  if ( *(_BYTE *)(a1 + 12) )
-  {
-    Hook150_1E23B5(dword_1AA3D8);   /* 1.50 0E8609 */
-  }
-  else if ( *(_BYTE *)(a1 + 630) )
+  if ( report->outpostDestroyed )
+    Hook150_1E23B5(dword_1AA3D8);   /* 1.50 E8609 */
+  else if ( report->planetDestroyed )
   {
     PlayPlanetDestroyedFinale_C6513();
     byte_183578 = 1;
   }
-  else if ( *(_BYTE *)(a1 + 80) )
+  else if ( report->bombing.hit )
   {
-    if ( *(_BYTE *)(a1 + 15) == 10 )
+    if ( report->bombing.attacker == 10 )
       PlayAmoebaFinale_C64AB();
-    sub_B4D02((_BYTE *)(a1 + 15));
+    ShowBombardment_B4D02(&report->bombing);
   }
-  if ( *(_WORD *)(a1 + 100) )
+  if ( report->armies[0].troops[1] )
   {
-    v2 = GetRandomSeed_12484C();
-    ShowColonyAttacked_B7491((type_ground_army *)(a1 + 88), (type_ground_army *)(a1 + 143), *(_DWORD *)(a1 + 198), (uint16_t)planets_1930D4[*(int16_t *)(a1 + 4)].colony);
+    int seed = GetRandomSeed_12484C();
+
+    ShowColonyAttacked_B7491(&report->armies[0], &report->armies[1], report->seed, (uint16_t)planets_1930D4[report->planet].colony);
     sub_F3E42(1);
-    SetRandomSeed_124820(v2);
+    SetRandomSeed_124820(seed);
   }
-  if ( *(_BYTE *)(a1 + 1741) )
-    Hook150_1E23B5(dword_1AA3B8);   /* 1.50 0E8696 */
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xEA8C4 je epilog funkce */
+  if ( report->mindControlled )
+    Hook150_1E23B5(dword_1AA3B8);   /* 1.50 E8696 */
 }
 
 
 //----- (000E86A0) --------------------------------------------------------
-char sub_E86A0(int a1, int a2)
+/* a ship with a working stellar converter? (special 38) */
+char HasStellarConverter_E86A0(const int16_t *ships, int shipCount)
 {
-  int v2; // ecx
-  int16_t *v3; // ebx
-  int v5; // esi
-  int16_t v6; // ax
+  int i;
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = a2;
-  v3 = (int16_t *)(2 * a2 + a1);
-  while ( 1 )
-  {
-    if ( v2 <= 0 )
-      return 0;
-    v5 = *--v3;
-    --v2;
-    if ( !ships_197F9C[v5].status )
-    {
-      v6 = sub_58270(v5, 38);   /* wave 184: E86D7 result */
-      if ( v6 )
-        break;
-    }
-  }
-  return 1;
+  for ( i = (int16_t)shipCount - 1; i >= 0; --i )
+    if ( !ships_197F9C[ships[i]].status && (int16_t)sub_58270(ships[i], 38) )
+      return 1;
+  return 0;
 }
 
 
@@ -1864,358 +1837,322 @@ char sub_E8776(int a1)
 
 
 //----- (000E87D2) --------------------------------------------------------
-/* wave 184: written from the asm (Hex-Rays failed: enter 0F0h, push eax/edx/ebx, sub ebp, 82h -
-   var_72/76/7A are the pushed eax/edx/ebx, arg_* are locals). The attack on a colony after the
-   space combat: a1 = attacking ships (eax), a2 = their count (edx), a3 = the colony (ebx),
-   a4 = the combat block (ecx = esi). The human attacker gets the BOMBARD / INVADE dialog. */
-#define PL_E87D2(n) ((uint8_t*)players_197F98 + 3753 * (n))
-void DestroyColonyInCombat_E87D2(int16_t *a1, int a2, int a3, char *a4)
+/* a human player at this computer */
+static bool IsLocalHuman(int playerId)
 {
-  char *v5;      // edi - the colony
-  int16_t v6;    // [arg_3A] attacker
-  int16_t v7;    // [arg_36] colony owner
-  int16_t v8;    // [arg_22] star of the colony
-  int16_t v9;    // [var_sA] the same star (human attacker)
-  int16_t v10;   // [arg_1E]
-  char v11;      // [arg_66] = [arg_62]
-  int v12;       // [arg_3E] the dialog answer
-  char v13;      // [arg_46] done
-  int v14;       // ecx at the switch
-  int v15;       // the saved RNG seed
-  int16_t v16;   // [arg_2A] star (AI attacker)
-  char v17;      // [arg_52]
-  char v18;      // [arg_6A]
-  char v19;      // [arg_56]
-  char v20;      // [arg_5E] attacker's people live there
-  int v21;       // [arg_E]
-  int v22;       // [arg_32]
-  char v23;      // [arg_6E] / [arg_4E]
-  char v24;      // [arg_4A] / [arg_5A]
-  int v25;
-  uint32_t *v26;
-  uint8_t *v27;  // the planet
-  int i;
-  _BYTE v28[73]; // [var_6E] - record for sub_4267B
+  const type_player *player = &players_197F98[playerId];
 
-  v5 = (char *)&colonies_192B18[a3];
-  v6 = ships_197F9C[*a1].owner;
-  v27 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a3].planet;
-  v8 = planets_1930D4[colonies_192B18[a3].planet].star;
-  v7 = colonies_192B18[a3].owner;
-  v16 = 0;
-  if ( colonies_192B18[a3].isOutpost )
+  if ( player->objective != 100 )
+    return false;
+  return !byte_199CB4 || gameMode_199F3A != 2 && gameMode_199F3A != 3 || player->networkPlayerId == word_1AAF86;
+}
+
+static void StartBombardment(type_bombardment *bombing, int attacker, int colonyId)
+{
+  memset(bombing, 0, sizeof(*bombing));
+  bombing->attacker = attacker;
+  bombing->colony = colonyId;
+}
+
+static void MoveColonyPresence(int newOwner, int oldOwner)
+{
+  ++combatPresence_1AA3E0[newOwner].colonies;
+  --combatPresence_1AA3E0[oldOwner].colonies;
+}
+
+static void ShowInvasion(type_combat_report *report, int colonyId)
+{
+  int seed = GetRandomSeed_12484C();
+
+  sub_C5C7F(1);
+  ShowColonyAttacked_B7491(&report->armies[0], &report->armies[1], report->seed, colonyId);
+  sub_C5C7F(0);
+  SetRandomSeed_124820(seed);
+}
+
+static void UpdatePoisonedColony(type_colony *colony)
+{
+  UpdateColonyClimate_E1CED((char *)colony);
+  UpdateColonyRaces_EC97C((char *)colony);
+  UpdateColony_E2A70((int)(colony - colonies_192B18), 0);
+}
+
+static void MonsterAttacksColony(int attacker, int colonyId, type_combat_report *report)
+{
+  type_colony *colony = &colonies_192B18[colonyId];
+  type_planet *planet = &planets_1930D4[colony->planet];
+  bool local = IsLocalHuman(colony->owner);
+
+  if ( attacker >= 10 && attacker <= 14 )
+    sub_F9711(attacker, colony->planet, -1);
+  StartBombardment(&report->bombing, attacker, colonyId);
+  if ( attacker == 10 )
   {
-    a4[12] = 1;
-    DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
-    --combatPresence_1AA3E0[v7].colonies;
-    goto LABEL_END;
+    report->bombing.bombs = 20;
+    report->bombing.sporeHits = 0;
   }
-  if ( v6 >= 8 )   /* E8853: monsters */
+  CalcBombardment_4267B(&report->bombing);
+  BombardColony_DD2F2(&report->bombing);
+  if ( attacker == 10 && g_orion150 )   /* 1.50 E88C1, E8948, E896C: for every player, not only the human one */
   {
-    if ( (uint16_t)v6 >= 10 && (uint16_t)v6 <= 14 )
-      sub_F9711(v6, colonies_192B18[a3].planet, -1);
-    memset(a4 + 15, 0, 73);
-    a4[15] = (char)v6;
-    a4[16] = (char)a3;
-    if ( v6 == 10 )
-    {
-      *(int16_t *)(a4 + 18) = 20;
-      *(int16_t *)(a4 + 21) = 0;
-    }
-    sub_4267B((int)(intptr_t)(a4 + 15));
-    sub_DD2F2((int)(intptr_t)(a4 + 15));
-    if ( g_orion150 && v6 == 10 )   /* 1.50 E88C1, E8948, E896C: the planet is freed for every player, not only the human one */
-    {
-      v27[8] = 0;
-      v27[11] = 0;
-      *(uint8_t *)Hook150_Ecode(0x1E3045) = 1;
-      if ( !a4[81] )
-      {
-        UpdateColonyClimate_E1CED(v5);
-        UpdateColonyRaces_EC97C(v5);
-        UpdateColony_E2A70((int16_t)((v5 - (char *)colonies_192B18) / 361), (int)(intptr_t)planets_1930D4);
-      }
-    }
-    if ( PL_E87D2(v7)[40] == 100
-      && (!byte_199CB4 || gameMode_199F3A != 2 && gameMode_199F3A != 3 || *(int16_t *)(PL_E87D2(v7) + 43) == word_1AAF86)
-      && (g_orion150 || (uint8_t)a4[80]) )
-    {
-      if ( v6 == 10 )
-      {
-        PlayAmoebaFinale_C64AB();
-        byte_183578 = 1;
-        if ( !g_orion150 && !a4[81] )   /* 1.50 E891C: jnz loc_E8929 */
-        {
-          v27[8] = 0;
-          v27[11] = 0;
-          UpdateColonyClimate_E1CED(v5);
-          UpdateColonyRaces_EC97C(v5);
-          UpdateColony_E2A70((int16_t)((v5 - (char *)colonies_192B18) / 361), (int)(intptr_t)planets_1930D4);   /* E896C: edx = dword_18B0D4 */
-        }
-      }
-      if ( !g_orion150 || a4[80] )   /* 1.50 E8929 */
-        sub_B4D02((_BYTE *)(a4 + 15));
-    }
-    if ( a4[81] )
-      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
-    goto LABEL_END;
+    planet->climate = 0;
+    planet->foodbase = 0;
+    *(uint8_t *)Hook150_Ecode(0x1E3045) = 1;
+    if ( !report->bombing.destroyed )
+      UpdatePoisonedColony(colony);
   }
-  if ( PL_E87D2(v6)[40] != 100 )
-    goto LABEL_AI;
-  /* E8994: a human attacker - the BOMBARD / INVADE dialog */
-  if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3) && v6 != currentPlayer_19999C )
-    goto LABEL_END;
-  v9 = v8;
-  memset(v28, 0, sizeof(v28));
-  v28[1] = (char)a3;
-  v28[0] = (char)v6;
-  sub_4267B((int)(intptr_t)v28);
-  v10 = *(int16_t *)(v28 + 3) + *(int16_t *)(v28 + 6);
-  v11 = sub_E86A0((int)(intptr_t)a1, (int16_t)a2);
-  sub_EC831(a1, (int16_t)a2, v5, (type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F));
-  v15 = GetRandomSeed_12484C();
-  v12 = sub_CA6A6((_BYTE *)(a4 + 0x58), (_BYTE *)(a4 + 0x8F), (int *)(intptr_t)v15, (int16_t)a3, v10, (uint8_t)v11);
-  v13 = 0;
-  v14 = (int16_t)a3;
-  do
+  if ( attacker == 10 && local && (g_orion150 || report->bombing.hit) )
   {
-    switch ( (uint16_t)(v12 + 1) <= 5 ? (int16_t)v12 : 0 )   /* E8ABB inc eax / cmp ax, 5 / ja default */
+    PlayAmoebaFinale_C64AB();
+    byte_183578 = 1;
+    if ( !g_orion150 && !report->bombing.destroyed )
+    {
+      planet->climate = 0;
+      planet->foodbase = 0;
+      UpdatePoisonedColony(colony);
+    }
+  }
+  if ( local && report->bombing.hit )
+    ShowBombardment_B4D02(&report->bombing);
+  if ( report->bombing.destroyed )
+    DestroyColony_DCDAC(colony, 1);
+}
+
+/* the BOMBARD / INVADE dialog */
+static void HumanAttacksColony(int16_t *ships, int shipCount, int colonyId, type_combat_report *report)
+{
+  type_colony *colony = &colonies_192B18[colonyId];
+  type_planet *planet = &planets_1930D4[colony->planet];
+  int attacker = ships_197F9C[ships[0]].owner;
+  int defender = colony->owner;
+  int star = planet->star;
+  char converter;
+  bool done = false;
+  type_bombardment expected;
+  int hits;
+  int answer;
+  int seed;
+  int people;
+
+  StartBombardment(&expected, attacker, colonyId);
+  CalcBombardment_4267B(&expected);
+  hits = expected.bombs + expected.sporeHits;
+  converter = HasStellarConverter_E86A0(ships, shipCount);
+  sub_EC831(ships, shipCount, colony, &report->armies[0], &report->armies[1]);
+  answer = sub_CA6A6(&report->armies[0], &report->armies[1], (int *)(intptr_t)GetRandomSeed_12484C(), colonyId, hits, converter);
+  while ( !done )
+  {
+    switch ( (int16_t)answer )
     {
       case -1:
-        v13 = 1;
+        done = true;
         break;
-      case 1:   /* E8AD1 */
-        v14 = colonies_192B18[a3].population;
-        a4[0x276] = 1;
-        DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 2);
+      case 1:   /* E8AD1: the stellar converter */
+        people = colony->population;
+        report->planetDestroyed = 1;
+        DestroyColony_DCDAC(colony, 2);
         PlayPlanetDestroyedFinale_C6513();
-        --combatPresence_1AA3E0[v7].colonies;
-        v27 = (uint8_t*)planets_1930D4 + 17 * colonies_192B18[a3].planet;
-        v27[4] = 1;
-        if ( v27[15] )
+        --combatPresence_1AA3E0[defender].colonies;
+        planet->type = 1;
+        if ( planet->special )
         {
-          v27[15] = 0;
-          stars_19306C[v27[2]].special = 0;
+          planet->special = 0;
+          stars_19306C[planet->star].special = 0;
         }
-        v13 = 1;
-        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, (int16_t)v14);
+        AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, people);
+        done = true;
         break;
-      case 2:   /* E8B5A */
-        v15 = GetRandomSeed_12484C();
-        memset(a4 + 15, 0, 73);
-        a4[15] = (char)v6;
-        a4[16] = (char)a3;
-        sub_4267B((int)(intptr_t)(a4 + 15));
-        sub_EC831(a1, (int16_t)a2, v5, (type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F));
-        v12 = sub_CAB21((int)(intptr_t)(a4 + 15), (_BYTE *)(a4 + 0x58), (_BYTE *)(a4 + 0x8F), (int *)(intptr_t)v15,
-                        (int16_t)a3, v10, (uint8_t)v11);
-        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, *(int16_t *)(a4 + 27));
-        if ( a4[81] )
+      case 2:   /* E8B5A: bombs */
+        seed = GetRandomSeed_12484C();
+        StartBombardment(&report->bombing, attacker, colonyId);
+        CalcBombardment_4267B(&report->bombing);
+        sub_EC831(ships, shipCount, colony, &report->armies[0], &report->armies[1]);
+        answer = sub_CAB21(&report->bombing, &report->armies[0], &report->armies[1], (int *)(intptr_t)seed, colonyId, hits, converter);
+        AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, report->bombing.populationLost);
+        if ( report->bombing.destroyed )
         {
-          DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
-          v13 = 1;
-          --combatPresence_1AA3E0[v7].colonies;
+          DestroyColony_DCDAC(colony, 1);
+          --combatPresence_1AA3E0[defender].colonies;
+          done = true;
         }
-        else if ( !*(int16_t *)(a4 + 100) && !v11 && !sub_C622A(v6, (int16_t)a3) )
-        {
-          v13 = 1;
-        }
-        v10 = -1;
-        v14 = 10;   /* ecx of AddRelationEventOrSend_F975C, kept by the callees */
+        else if ( !report->armies[0].troops[1] && !converter && !sub_C622A(attacker, colonyId) )
+          done = true;
+        hits = -1;
         break;
-      case 3:   /* E8C3D */
-        sub_ED48B(a1, (int16_t)a2, (int16_t)a3, a4 + 0x58);   /* wave 184: E8C50 eax = ships, edx = count, ebx = colony */
-        v15 = GetRandomSeed_12484C();
-        sub_C5C7F(1);
-        ShowColonyAttacked_B7491((type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
-        sub_C5C7F(0);
-        SetRandomSeed_124820(v15);
-        if ( *(int16_t *)(a4 + 0x272) )
-          ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), *(int16_t *)(a4 + 0x274));
-        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, 0);
-        if ( colonies_192B18[a3].owner == v6 )
-        {
-          ++combatPresence_1AA3E0[v6].colonies;
-          --combatPresence_1AA3E0[v7].colonies;
-        }
+      case 3:   /* E8C3D: the invasion */
+        InvadeColony_ED48B(ships, shipCount, colonyId, report);
+        ShowInvasion(report, colonyId);
+        if ( report->numTechs )
+          ShowTechTaken_10D0DA(report->techs, report->numTechs, report->techPlanet);
+        AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, 0);
+        if ( colony->owner == attacker )
+          MoveColonyPresence(attacker, defender);
         byte_183578 = 1;
-        v13 = 1;
+        done = true;
         break;
-      case 4:   /* E8D03 */
-        sub_ECF41(v5, v6, (int)(intptr_t)(a4 + 0x58), v14);
-        a4[0x6CD] = 1;
-        if ( *(int16_t *)(a4 + 0x272) )
-          ShowTechTaken_10D0DA((int16_t *)(a4 + 0xCA), *(int16_t *)(a4 + 0x272), colonies_192B18[a3].planet);
-        AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v9, colonies_192B18[a3].population);
-        ++combatPresence_1AA3E0[v6].colonies;
-        v13 = 1;
-        --combatPresence_1AA3E0[v7].colonies;
-        break;
-      default:
+      case 4:   /* E8D03: the mind control */
+        ConquerColony_ECF41(colony, attacker, report);
+        report->mindControlled = 1;
+        if ( report->numTechs )
+          ShowTechTaken_10D0DA(report->techs, report->numTechs, colony->planet);
+        AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, colony->population);
+        MoveColonyPresence(attacker, defender);
+        done = true;
         break;
     }
   }
-  while ( !v13 );
-  if ( *(int16_t *)(a4 + 0x4E) )
-    sub_4B11E(v6, v8, *(int16_t *)(a4 + 0x4E));
-  if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3) && (v6 == currentPlayer_19999C || v7 == currentPlayer_19999C) )
+  if ( report->bombing.sporePopulationLost )
+    sub_4B11E(attacker, star, report->bombing.sporePopulationLost);
+  if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3) && (attacker == currentPlayer_19999C || defender == currentPlayer_19999C) )
   {
-    v25 = sub_F3E42(0);
-    word_19994C = 1;
-    sub_F55A4(v25, 0, 0, 0);
-  }
-  goto LABEL_END;
+    int v = sub_F3E42(0);
 
-LABEL_AI:   /* E8DFE: an AI attacker */
-  if ( sub_C622A(v6, (int16_t)a3) )
-  {
-    a4[0x6CD] = 1;   /* E8E12 add esi, 58h / [esi+675h] */
-    sub_ECF41(v5, v6, (int)(intptr_t)(a4 + 0x58), v6);
-    ++combatPresence_1AA3E0[v6].colonies;
-    --combatPresence_1AA3E0[v7].colonies;
-    goto LABEL_END;
+    word_19994C = 1;
+    sub_F55A4(v, 0, 0, 0);
   }
-  v17 = sub_E86A0((int)(intptr_t)a1, (int16_t)a2);
-  v18 = 0;
-  v19 = 0;
-  v20 = 0;
-  v16 = v8;
-  for ( v26 = (uint32_t *)(v5 + 12) + *(uint8_t *)(v5 + 10); (uint32_t *)(v5 + 12) < v26; )
+}
+
+/* The AI bombs until an invasion would succeed or one colonist is left. A colony with its own people
+   it destroys only if it does not lose much by it. */
+static void AiBombsColony(int16_t *ships, int shipCount, type_colony *colony, type_bombardment *bombing, bool ownPeople)
+{
+  int attacker = bombing->attacker;
+  int bombs = bombing->bombs;
+  int spores = bombing->sporeHits;
+
+  do
   {
-    --v26;
-    if ( (int)(*v26 & 0xF) == v6 )
-      v20 = 1;
-  }
-  memset(a4 + 15, 0, 73);
-  a4[15] = (char)v6;
-  a4[16] = (char)a3;
-  sub_4267B((int)(intptr_t)(a4 + 15));
-  v21 = *(int16_t *)(a4 + 18);
-  v22 = *(int16_t *)(a4 + 21);
-  if ( v21 || v22 || v17 )
-  {
-    if ( PL_E87D2(v7)[40] != 100 && (uint8_t)difficulty_199CB0 >= 3u && CanGiveStarSystem_E4A09(v16, v7, v6)
-      && 2 * *(uint8_t *)(v5 + 10) <= v21 )
-      v19 = 1;
-    if ( v19 )
+    if ( sub_CF26E(attacker, ships, shipCount, colony) )
+      return;
+    if ( colony->population == 1 )
     {
-      stars_19306C[v8].surrenderTo[v7] = v6 + 8;
-      MakePeace_524FB(v7, v6);
-      goto LABEL_91B8;
+      if ( !ownPeople )
+        return;
+      if ( (int)(colony->colonists[0] & 0xF) == attacker && players_197F98[attacker].personality != 1
+        && (sub_E8776(attacker) || players_197F98[attacker].traits[25] && !players_197F98[colony->owner].traits[25]) )
+        return;
     }
-    if ( v20 )
+    if ( spores )
     {
-      v23 = 0;
-      v24 = 0;
-      do
-      {
-        if ( sub_CF26E(v6, a1, (int16_t)a2, v5) )
-        {
-          v23 = 1;
-        }
-        else if ( *(uint8_t *)(v5 + 10) == 1 && (int)(*(uint32_t *)(v5 + 12) & 0xF) == v6 && PL_E87D2(v6)[39] != 1
-               && (sub_E8776(v6) || PL_E87D2(v6)[0x8B8] && !PL_E87D2(v7)[0x8B8]) )
-        {
-          v24 = 1;
-        }
-        else if ( !v22 )
-        {
-          v25 = sub_DCEBD(v5, a4 + 15, v21);
-          v21 = v25 ? v21 - v25 : 0;
-        }
-        else
-        {
-          --v22;
-          sub_DD13E(v5, a4 + 15);
-        }
-      }
-      while ( !v23 && !v24 && v21 + v22 );
-    }
-    else if ( sub_E86E7(v6, v7) >= 2 || sub_E8739(v7) == 1 )
-    {
-      if ( v17 )
-      {
-        v18 = 1;
-        a4[0x276] = 1;
-        DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 2);
-      }
-      else
-      {
-        sub_DD2F2((int)(intptr_t)(a4 + 15));
-      }
+      --spores;
+      DropSpores_DD13E(colony, bombing);
     }
     else
     {
-      v23 = 0;
-      v24 = 0;
-      do
-      {
-        if ( sub_CF26E(v6, a1, (int16_t)a2, v5) )
-          v23 = 1;
-        else if ( *(uint8_t *)(v5 + 10) == 1 )
-          v24 = 1;
-        else if ( !v22 )
-        {
-          v25 = sub_DCEBD(v5, a4 + 15, v21);
-          v21 = v25 ? v21 - v25 : 0;
-        }
-        else
-        {
-          --v22;
-          sub_DD13E(v5, a4 + 15);
-        }
-      }
-      while ( !v23 && !v24 && v21 + v22 );
+      int used = BombColony_DCEBD(colony, bombing, bombs);
+
+      bombs = used ? bombs - used : 0;
     }
-    /* E910B */
-    if ( *(int16_t *)(a4 + 0x4E) )
-      sub_4B11E(v6, v8, *(int16_t *)(a4 + 0x4E));
-    if ( PL_E87D2(v7)[40] == 100
-      && (!byte_199CB4 || gameMode_199F3A != 2 && gameMode_199F3A != 3 || *(int16_t *)(PL_E87D2(v7) + 43) == word_1AAF86)
-      && (uint8_t)a4[80] )
-      sub_B4D02((_BYTE *)(a4 + 15));
-    AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v16, *(int16_t *)(a4 + 27));
-    if ( a4[81] )
+  }
+  while ( bombs + spores );
+}
+
+static void AiAttacksColony(int16_t *ships, int shipCount, int colonyId, type_combat_report *report)
+{
+  type_colony *colony = &colonies_192B18[colonyId];
+  type_bombardment *bombing = &report->bombing;
+  int attacker = ships_197F9C[ships[0]].owner;
+  int defender = colony->owner;
+  int star = planets_1930D4[colony->planet].star;
+  bool ownPeople = false;
+  char converter;
+  int i;
+
+  if ( sub_C622A(attacker, colonyId) )
+  {
+    report->mindControlled = 1;
+    ConquerColony_ECF41(colony, attacker, report);
+    MoveColonyPresence(attacker, defender);
+    return;
+  }
+  converter = HasStellarConverter_E86A0(ships, shipCount);
+  for ( i = 0; i < colony->population; ++i )
+    if ( (int)(colony->colonists[i] & 0xF) == attacker )
+      ownPeople = true;
+  StartBombardment(bombing, attacker, colonyId);
+  CalcBombardment_4267B(bombing);
+  if ( bombing->bombs || bombing->sporeHits || converter )
+  {
+    bool colonyLost = false;
+
+    if ( players_197F98[defender].objective != 100 && (uint8_t)difficulty_199CB0 >= 3 && CanGiveStarSystem_E4A09(star, defender, attacker)
+      && 2 * colony->population <= bombing->bombs )
     {
-      v18 = 1;
-      DestroyColony_DCDAC((type_colony *)(uintptr_t)(v5), 1);
+      stars_19306C[star].surrenderTo[defender] = attacker + 8;
+      MakePeace_524FB(defender, attacker);
+      return;
     }
+    if ( ownPeople )
+      AiBombsColony(ships, shipCount, colony, bombing, true);
+    else if ( sub_E86E7(attacker, defender) < 2 && sub_E8739(defender) != 1 )
+      AiBombsColony(ships, shipCount, colony, bombing, false);
+    else if ( converter )
+    {
+      colonyLost = true;
+      report->planetDestroyed = 1;
+      DestroyColony_DCDAC(colony, 2);
+    }
+    else
+      BombardColony_DD2F2(bombing);
+    if ( bombing->sporePopulationLost )
+      sub_4B11E(attacker, star, bombing->sporePopulationLost);
+    if ( IsLocalHuman(defender) && bombing->hit )
+      ShowBombardment_B4D02(bombing);
+    AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, bombing->populationLost);
+    if ( bombing->destroyed )
+    {
+      colonyLost = true;
+      DestroyColony_DCDAC(colony, 1);
+    }
+    if ( colonyLost )
+      return;
   }
-LABEL_91B8:
-  if ( v18 || v19 || !sub_CF34C(v6, a1, (int16_t)a2, (int16_t)a3) )
-    goto LABEL_END;
-  sub_ED48B(a1, (int16_t)a2, (int16_t)a3, a4 + 0x58);   /* wave 184: E9200 */
-  if ( PL_E87D2(v7)[40] == 100
-    && (!byte_199CB4 || gameMode_199F3A != 2 && gameMode_199F3A != 3 || *(int16_t *)(PL_E87D2(v7) + 43) == word_1AAF86) )
-  {
-    v15 = GetRandomSeed_12484C();
-    sub_C5C7F(1);
-    ShowColonyAttacked_B7491((type_ground_army *)(a4 + 0x58), (type_ground_army *)(a4 + 0x8F), *(int *)(a4 + 0xC6), (int16_t)a3);
-    sub_C5C7F(0);
-    SetRandomSeed_124820(v15);
-  }
-  AddRelationEventOrSend_F975C(-10000, v6, v7, 10, v16, 0);
-  if ( *v5 == v6 )
-  {
-    ++combatPresence_1AA3E0[v6].colonies;
-    --combatPresence_1AA3E0[v7].colonies;
-  }
-  if ( PL_E87D2(v6)[40] == 100 || PL_E87D2(v7)[40] == 100 )
+  if ( !sub_CF34C(attacker, ships, shipCount, colonyId) )
+    return;
+  InvadeColony_ED48B(ships, shipCount, colonyId, report);
+  if ( IsLocalHuman(defender) )
+    ShowInvasion(report, colonyId);
+  AddRelationEventOrSend_F975C(-10000, attacker, defender, 10, star, 0);
+  if ( colony->owner == attacker )
+    MoveColonyPresence(attacker, defender);
+  if ( players_197F98[attacker].objective == 100 || players_197F98[defender].objective == 100 )
     byte_183578 = 1;
-LABEL_END:   /* E9304 */
-  if ( v6 == 8 )
+}
+
+/* the attack on a colony after the space combat */
+void AttackColony_E87D2(int16_t *ships, int shipCount, int colonyId, type_combat_report *report)
+{
+  type_colony *colony = &colonies_192B18[colonyId];
+  int attacker = ships_197F9C[ships[0]].owner;
+  int star = planets_1930D4[colony->planet].star;
+  int i;
+
+  if ( colony->isOutpost )
   {
-    for ( i = a2; i > 0; )
+    int defender = colony->owner;
+
+    report->outpostDestroyed = 1;
+    DestroyColony_DCDAC(colony, 1);
+    --combatPresence_1AA3E0[defender].colonies;
+  }
+  else if ( attacker >= 8 )
+    MonsterAttacksColony(attacker, colonyId, report);
+  else if ( players_197F98[attacker].objective != 100 )
+    AiAttacksColony(ships, shipCount, colonyId, report);
+  else if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 || attacker == currentPlayer_19999C )
+    HumanAttacksColony(ships, shipCount, colonyId, report);
+
+  if ( attacker == 8 )
+  {
+    for ( i = shipCount - 1; i >= 0; --i )
     {
-      --i;
-      sub_6485F(ships_197F9C[a1[i]].design.size);
-      DestroyShip_A163A(a1[i], (int)(intptr_t)ships_197F9C);   /* E9335: edx = dword_18FF9C */
+      sub_6485F(ships_197F9C[ships[i]].design.size);
+      DestroyShip_A163A(ships[i], 0);
     }
-    starMonsters_1AA3B4[v8] &= 0xFE;
+    starMonsters_1AA3B4[star] &= ~1;
   }
   UpdateStarDisplayOwners_8A4C4();
 }
-#undef PL_E87D2
 
 
 //----- (000E9358) --------------------------------------------------------
@@ -2238,7 +2175,7 @@ void sub_E9358(int player)
 //----- (000E938C) --------------------------------------------------------
 int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5, int a6)
 {
-  _BYTE *v6; // esi
+  type_combat_report *report; // esi
   int v8; // eax
   int16_t v9; // ax
   void *v10; // eax
@@ -2253,7 +2190,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
   int16_t v19; // ax
   int v20; // ecx
   void *v22; // [esp-4h] [ebp-BBCh]
-  _BYTE v23[1744]; // [esp+0h] [ebp-BB8h] BYREF
+  type_combat_report localReport; // [esp+0h] [ebp-BB8h]
   int16_t v24[500]; // [esp+6D0h] [ebp-4E8h] BYREF
   _BYTE v25[200]; // [esp+AB8h] [ebp-100h] BYREF
   int v26; // [esp+B80h] [ebp-38h]
@@ -2273,7 +2210,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   a4 = (int16_t)a4;   /* wave 185: the original reads only the low word */
-  v6 = a5;
+  report = (type_combat_report *)a5;
   LOWORD(v37) = a2;
   v33 = a4;
   v8 = (int16_t)a4;
@@ -2289,8 +2226,8 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
     players_197F98[(int16_t)v37].unknown1815[(int16_t)v39] = 0;
   if ( !a5 )
   {
-    v6 = v23;
-    memset(v23, 0, 1742);
+    report = &localReport;
+    memset(report, 0, sizeof(*report));
   }
   if ( (uint8_t)gameMode_199F3A < 2u || (uint8_t)gameMode_199F3A > 3u )
   {
@@ -2324,7 +2261,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
   v13 = v26;
   v14 = &v24[v38];
   /* wave 184: E9551 - eax = attacker, edx = &v24[v38], ebx = v31, ecx = defender, then the stack */
-  v6[10] = StartCombat_E7343((int16_t)v37, &v24[v38], v31, (int16_t)v39, &v24[v32], v34, v28, v35, a6, (char *)v6);
+  report->result = StartCombat_E7343((int16_t)v37, &v24[v38], v31, (int16_t)v39, &v24[v32], v34, v28, v35, a6, report);
   v15 = (int16_t)v33;
   if ( (int16_t)v33 != -1 )
   {
@@ -2340,7 +2277,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
     word_19994C = 1;
     sub_F55A4(v16, (int)v14, v12, v13);
   }
-  if ( (char)v6[10] >= 0 )
+  if ( report->result >= 0 )
   {
     if ( (int16_t)v39 >= 8 )
     {
@@ -2355,18 +2292,18 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
       sub_E6B44(&v24[v32], v34);
     }
   }
-  if ( (char)v6[10] > 0 )
+  if ( report->result > 0 )
   {
     if ( (_WORD)v39 == 9 )
     {
       v19 = v37;
       v20 = (int16_t)v37;
       players_197F98[v20].unknown495[0] = 1;
-      sub_980DB(v19, (int)(v6 + 631), v6 + 639);
+      sub_980DB(v19, (int)(intptr_t)report->unknown631, (uint16_t *)&report->unknown639);
       if ( players_197F98[v20].objective == 100 && ((uint8_t)gameMode_199F3A < 2u || !byte_199CB4) )
       {
         PlayOrionFinale_C6650();
-        sub_98282((int16_t)v37, (int)(v6 + 631), *(_WORD *)(v6 + 639));
+        sub_98282((int16_t)v37, (int)(intptr_t)report->unknown631, report->unknown639);
       }
     }
     if ( (_WORD)a1 == numStars_19999A )
@@ -2386,7 +2323,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
           *combatMonsters_1AA3E4 &= ~(1 << (v37 - 8));
       }
       if ( (int16_t)v36 != -1 && colonies_192B18[(int16_t)v36].owner != -1 )
-        DestroyColonyInCombat_E87D2(&v24[v38], v31, (int16_t)v36, (char *)v6);   /* wave 184: E9859 - ebx = the colony, ecx = esi */
+        AttackColony_E87D2(&v24[v38], v31, (int16_t)v36, report);
     }
   }
   else
@@ -2400,14 +2337,14 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
       v17 = v39;
       v18 = (int16_t)v39;
       players_197F98[v18].unknown495[0] = 1;
-      sub_980DB(v17, (int)(v6 + 631), v6 + 639);
+      sub_980DB(v17, (int)(intptr_t)report->unknown631, (uint16_t *)&report->unknown639);
       if ( players_197F98[v18].objective == 100 && ((uint8_t)gameMode_199F3A < 2u || !byte_199CB4) )
       {
         PlayOrionFinale_C6650();
-        sub_98282((int16_t)v39, (int)(v6 + 631), *(_WORD *)(v6 + 639));
+        sub_98282((int16_t)v39, (int)(intptr_t)report->unknown631, report->unknown639);
       }
     }
-    if ( (char)v6[10] < 0 )
+    if ( report->result < 0 )
     {
       v29 = (int16_t)v39;
       CollectCombatShips_E6A0C(v24, a1, v37, &v38, &v31, v39, &v32, &v34);
@@ -2420,7 +2357,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
       }
     }
   }
-  return (char)v6[10];
+  return report->result;
 }
 
 
@@ -2808,7 +2745,7 @@ void sub_E9D62()
       else
       {
         target = colonies_192B18[(int16_t)colony].owner;
-        players_197F98[target].unknown495[21] = attacker;
+        players_197F98[target].unknown516[0] = attacker;
         if ( attacker == 12 && players_197F98[target].objective == 100 )
         {
           destination = (int16_t)ChooseMonsterAttackStar_CC735(target, star, 0, 0);
@@ -3030,7 +2967,7 @@ LABEL_5:
           netState_1AB03F = 14;
         while ( netState_1AB03F != 26 )
           ServiceAudioTick_FE8BE(0, v11, v10, a2);
-        sub_E85F7(dword_1AB04C);
+        ShowColonyReport_E85F7((type_combat_report *)(uintptr_t)dword_1AB04C);
         NetSendMessage_F6816(players_197F98[byte_1AB048].networkPlayerId, 25, 0, 0);
         a1 = word_1AB041;
         v2 = currentPlayer_19999C;
@@ -3082,9 +3019,9 @@ LABEL_35:
         continue;
       case 13:
         v3 = 23;
-        ShowCombatResultMessage_E859D(dword_1AB04C);
+        ShowCombatResultMessage_E859D((type_combat_report *)(uintptr_t)dword_1AB04C);
         a1 = 0;
-        sub_E85F7(dword_1AB04C);
+        ShowColonyReport_E85F7((type_combat_report *)(uintptr_t)dword_1AB04C);
         v2 = 0;
         sub_F3E42(0);
         goto LABEL_43;

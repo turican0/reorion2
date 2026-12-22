@@ -2363,134 +2363,64 @@ LABEL_29:
 
 
 //----- (00023780) --------------------------------------------------------
-void sub_23780( int a1)
+/* an event hits the colony; the hits are counted from the number of its targets */
+static void EventHitsColony(type_bombardment *bombing, int colonyId, int spores, int range)
 {
-  int16_t v2; // dx
-  int16_t i; // ax
-  int16_t v4; // dx
-  unsigned int v5; // esi
-  int v6; // edx
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  /* wave 182: v7..v10 are one 73-byte record in the frame (ebp-4Ch) */
-  _BYTE blk23780_v7[73];
-#define v7 ((_BYTE *)(blk23780_v7 + 0))
-#define v8 (*(int16_t *)(blk23780_v7 + 3))
-#define v9 (*(char *)(blk23780_v7 + 5))
-#define v10 (*(int16_t *)(blk23780_v7 + 6))
+  const type_colony *colony = &colonies_192B18[(int16_t)colonyId];
+  int targets = colony->population;
+  int hits;
+  int i;
 
-  memset(v7, 0, 73);
-  v7[0] = -1;
-  v7[2] = 1;
-  v7[1] = a1;
-  v2 = 0;
-  for ( i = 0; i < 49; ++i )
+  if ( !spores )
+    for ( i = 0; i < 49; ++i )
+      if ( colony->buildings[i] )
+        ++targets;
+  hits = Random_1247A0(3);
+  hits = targets * (hits + (int)Random_1247A0(range)) / 10;
+  memset(bombing, 0, sizeof(*bombing));
+  bombing->attacker = -1;
+  bombing->bombed = 1;
+  bombing->colony = colonyId;
+  if ( spores )
   {
-    if ( colonies_192B18[a1].buildings[i] )
-      ++v2;
+    bombing->bombs = 1;
+    bombing->spores = 1;
+    bombing->sporeHits = hits;
   }
-  v4 = colonies_192B18[a1].population + v2;
-  v5 = Random_1247A0(3u);
-  v6 = (int)(v4 * (v5 + Random_1247A0(3u))) / 10;
-  if ( !(_WORD)v6 )
-    LOWORD(v6) = 1;
-  v9 = 0;
-  v10 = 0;
-  v8 = v6;
-  sub_DD2F2((int)v7);
-#undef v7
-#undef v8
-#undef v9
-#undef v10
+  else
+    bombing->bombs = hits ? hits : 1;
+  BombardColony_DD2F2(bombing);
+}
+
+void sub_23780(int colonyId)
+{
+  type_bombardment bombing;
+
+  EventHitsColony(&bombing, colonyId, 0, 3);
 }
 
 
 //----- (00023833) --------------------------------------------------------
-void sub_23833( int a1)
+void sub_23833(int colonyId)
 {
-  int v2; // ebx
-  unsigned int v3; // edx
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  /* wave 182: v4..v7 are one 73-byte record in the frame (ebp-4Ch) */
-  _BYTE blk23833_v4[73];
-#define v4 ((_BYTE *)(blk23833_v4 + 0))
-#define v5 (*(int16_t *)(blk23833_v4 + 3))
-#define v6 (*(char *)(blk23833_v4 + 5))
-#define v7 (*(int16_t *)(blk23833_v4 + 6))
+  type_bombardment bombing;
 
-  memset(v4, 0, 73);
-  v4[0] = -1;
-  v4[2] = 1;
-  v5 = 1;
-  v6 = 1;
-  v4[1] = a1;
-  v2 = colonies_192B18[a1].population;
-  v3 = Random_1247A0(3u);
-  v7 = (int)(v2 * (v3 + Random_1247A0(3u))) / 10;
-  sub_DD2F2((int)v4);
-#undef v4
-#undef v5
-#undef v6
-#undef v7
+  EventHitsColony(&bombing, colonyId, 1, 3);
 }
 
 
 //----- (000238A8) --------------------------------------------------------
-int sub_238A8( int a1, _WORD *a2, _WORD *a3)
+void sub_238A8(int colonyId, uint16_t *populationLost, uint16_t *buildingsLost)
 {
-  int16_t v4; // dx
-  int16_t i; // ax
-  int16_t v6; // dx
-  unsigned int v7; // edi
-  int v8; // edx
-  int result; // eax
-  a1 = (int16_t)a1;   /* eax spilled to var_54 (word ptr): read as a word */
-  /* wave 182: v11..v16 are one 73-byte record in the frame (ebp-50h) */
-  _BYTE blk238A8_v11[73];
-#define v11 ((_BYTE *)(blk238A8_v11 + 0))
-#define v12 (*(int16_t *)(blk238A8_v11 + 3))
-#define v13 (*(char *)(blk238A8_v11 + 5))
-#define v14 (*(int16_t *)(blk238A8_v11 + 6))
-#define v15 (*(int16_t *)(blk238A8_v11 + 12))
-#define v16 ((_BYTE *)(blk238A8_v11 + 14))
-  int v17; // [esp+50h] [ebp-4h]
+  type_bombardment bombing;
+  int i;
 
-  memset(v11, 0, 73);
-  v11[0] = -1;
-  v11[2] = 1;
-  v4 = 0;
-  v11[1] = a1;
+  EventHitsColony(&bombing, colonyId, 0, 2);
+  *populationLost = bombing.populationLost;
+  *buildingsLost = 0;
   for ( i = 0; i < 49; ++i )
-  {
-    v17 = a1;
-    if ( colonies_192B18[v17].buildings[i] )
-      ++v4;
-  }
-  v6 = colonies_192B18[a1].population + v4;
-  v7 = Random_1247A0(3u);
-  v8 = (int)(v6 * (v7 + Random_1247A0(2u))) / 10;
-  if ( !(_WORD)v8 )
-    LOWORD(v8) = 1;
-  v13 = 0;
-  v14 = 0;
-  v12 = v8;
-  sub_DD2F2((int)v11);
-  *a2 = v15;
-  *a3 = 0;
-  result = 0;
-  do
-  {
-    if ( v16[(int16_t)result] == 1 )
-      ++*a3;
-    ++result;
-  }
-  while ( (int16_t)result < 49 );
-  return result;
-#undef v11
-#undef v12
-#undef v13
-#undef v14
-#undef v15
-#undef v16
+    if ( bombing.buildingsLost[i] )
+      ++*buildingsLost;
 }
 
 

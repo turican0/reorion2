@@ -1471,9 +1471,6 @@ static unsigned int read_word_199B12() { return (unsigned int)word_199B12; }
 static unsigned int read_word_199B14() { return (unsigned int)word_199B14; }
 static unsigned int read_word_199B46() { return (unsigned int)word_199B46; }
 static unsigned int read_byte_199B4A() { return (unsigned int)byte_199B4A; }
-static unsigned int read_byte_199B5C() { return (unsigned int)byte_199B5C; }
-static unsigned int read_byte_199B5F() { return (unsigned int)byte_199B5F; }
-static unsigned int read_word_199B60() { return (unsigned int)word_199B60; }
 static unsigned int read_word_199BAC() { return (unsigned int)word_199BAC; }
 static unsigned int read_word_199BAE() { return (unsigned int)word_199BAE; }
 static unsigned int read_word_199BB0() { return (unsigned int)word_199BB0; }
@@ -2091,8 +2088,8 @@ static unsigned int read_word_19DEA8() { return (unsigned int)word_19DEA8; }
 static unsigned int read_word_19DEAA() { return (unsigned int)word_19DEAA; }
 static unsigned int read_word_19DEAC() { return (unsigned int)word_19DEAC; }
 static unsigned int read_dword_19DEB0() { return (unsigned int)dword_19DEB0; }
-static unsigned int read_dword_19DEB4() { return (unsigned int)dword_19DEB4; }
-static unsigned int read_dword_19DEB8() { return (unsigned int)dword_19DEB8; }
+static unsigned int read_dword_19DEB4() { return (unsigned int)(uintptr_t)bombingResult_19DEB4; }
+static unsigned int read_dword_19DEB8() { return (unsigned int)(uintptr_t)bombingShown_19DEB8; }
 static unsigned int read_word_19DEBC() { return (unsigned int)word_19DEBC; }
 static unsigned int read_word_19DEBE() { return (unsigned int)word_19DEBE; }
 static unsigned int read_dword_19DEC0() { return (unsigned int)dword_19DEC0; }
@@ -4408,9 +4405,6 @@ static const WatchEntry g_watch_symbols[] = {
     { "word_199B14", 0x199B14, read_word_199B14 },
     { "word_199B46", 0x199B46, read_word_199B46 },
     { "byte_199B4A", 0x199B4A, read_byte_199B4A },
-    { "byte_199B5C", 0x199B5C, read_byte_199B5C },
-    { "byte_199B5F", 0x199B5F, read_byte_199B5F },
-    { "word_199B60", 0x199B60, read_word_199B60 },
     { "word_199BAC", 0x199BAC, read_word_199BAC },
     { "word_199BAE", 0x199BAE, read_word_199BAE },
     { "word_199BB0", 0x199BB0, read_word_199BB0 },
@@ -5028,8 +5022,8 @@ static const WatchEntry g_watch_symbols[] = {
     { "word_19DEAA", 0x19DEAA, read_word_19DEAA },
     { "word_19DEAC", 0x19DEAC, read_word_19DEAC },
     { "dword_19DEB0", 0x19DEB0, read_dword_19DEB0 },
-    { "dword_19DEB4", 0x19DEB4, read_dword_19DEB4 },
-    { "dword_19DEB8", 0x19DEB8, read_dword_19DEB8 },
+    { "bombingResult_19DEB4", 0x19DEB4, read_dword_19DEB4 },
+    { "bombingShown_19DEB8", 0x19DEB8, read_dword_19DEB8 },
     { "word_19DEBC", 0x19DEBC, read_word_19DEBC },
     { "word_19DEBE", 0x19DEBE, read_word_19DEBE },
     { "dword_19DEC0", 0x19DEC0, read_dword_19DEC0 },
