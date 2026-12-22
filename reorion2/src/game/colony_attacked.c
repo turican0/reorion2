@@ -3019,6 +3019,38 @@ int sub_B8EFB(int a1, int a2)
 }
 
 
+//----- (000B90BA) --------------------------------------------------------
+/* how the shot of a rifle looks: the last 10 parameters of sub_13BEC4 */
+typedef struct {
+  uint8_t tech;
+  uint8_t look[10];
+} type_rifle_shot;
+
+static const type_rifle_shot rifleShots[] = {
+  { 145, {  95, 11, 10, 2,  96, 104, 1, 0, 0, 1 } },   /* pulse rifle, also an army without a rifle */
+  { 101, { 236,  4, 10, 1, 236, 239, 0, 1, 0, 0 } },   /* laser rifle */
+  {  73, { 183, 11, 40, 4, 186, 189, 0, 0, 0, 0 } },   /* fusion rifle */
+  { 128, { 236,  4, 40, 2, 236, 239, 0, 1, 1, 1 } },   /* phasor rifle */
+  { 138, { 236,  4, 70, 2, 236, 239, 1, 0, 0, 1 } },   /* plasma rifle */
+};
+
+/* Without a rifle the original (1.31 and 1.50) draws with the garbage of the stack; the first rifle is what 1.50
+   uses there for the sound (B9330). DOSBox has the same fix. */
+static void DrawRifleShot_B90BA(int x1, int y1, int x2, int y2, int side)
+{
+  int tech = (side ? dword_19F37C : dword_19F378)->bonus.rifleTech;
+  const uint8_t *look = rifleShots[0].look;
+  int i;
+
+  if ( x1 == x2 || y1 == y2 )
+    return;
+  for ( i = 1; i < 5; ++i )
+    if ( rifleShots[i].tech == tech )
+      look = rifleShots[i].look;
+  sub_13BEC4(x1, y1, x2, y2, look[0], look[1], look[2], look[3], look[4], look[5], look[6], look[7], look[8], look[9]);
+}
+
+
 //----- (000B8F5F) --------------------------------------------------------
 void sub_B8F5F(type_ground_soldier *a1)
 {
@@ -3062,122 +3094,8 @@ void sub_B8F5F(type_ground_soldier *a1)
   if ( length + (int16_t)start <= distance )
     v17 = length + (int16_t)start;
   sub_A6A2E(&x2, &y2, hitX, hitY, v17);
-  sub_B90BA(x1, y1, y2, x2, distance, 0, a1->side);
+  DrawRifleShot_B90BA(x1, y1, x2, y2, a1->side);
 }
-
-
-//----- (000B90BA) --------------------------------------------------------
-char sub_B90BA( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-{
-  int16_t v9; // [esp+0h] [ebp-28h]
-  int16_t v11 = 0; // [esp+8h] [ebp-20h]
-  int16_t v12 = 0; // [esp+Ch] [ebp-1Ch]
-  int16_t v13 = 0; // [esp+10h] [ebp-18h]
-  int16_t v14 = 0; // [esp+14h] [ebp-14h]
-  int16_t v15 = 0; // [esp+18h] [ebp-10h]
-  int16_t v16 = 0; // [esp+1Ch] [ebp-Ch]
-  int16_t v17 = 0; // [esp+20h] [ebp-8h]
-  int16_t v18 = 0; // [esp+24h] [ebp-4h]
-
-  a7 = (int8_t)a7;   /* wave 185: the stack byte arg_0 is read as a byte */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
-  a4 = (int16_t)a4;   /* wave 181: the original reads only the low word (movsx) */
-  v9 = a1;
-  if ( a4 == a1 && a2 == a3 )
-    return a1;
-  LOBYTE(a1) = (a7 ? dword_19F37C : dword_19F378)->bonus.rifleTech;
-  if ( (uint8_t)a1 < 0x80u )
-  {
-    if ( (uint8_t)a1 >= 0x49u )
-    {
-      if ( (uint8_t)a1 <= 0x49u )
-      {
-        v13 = 183;
-        a5 = 11;
-        v16 = 40;
-        v15 = 4;
-        v14 = 186;
-        a6 = 0;
-        v12 = 189;
-        v17 = 0;
-      }
-      else
-      {
-        if ( (_BYTE)a1 != 101 )
-          goto LABEL_26;
-        v13 = 236;
-        a5 = 4;
-        v16 = 10;
-        v15 = 1;
-        v14 = 236;
-        v12 = 239;
-        a6 = 0;
-        v17 = 1;
-      }
-      v18 = 0;
-LABEL_25:
-      v11 = a6;
-    }
-  }
-  else if ( (uint8_t)a1 <= 0x80u )
-  {
-    v13 = 236;
-    a5 = 4;
-    v16 = 40;
-    v15 = 2;
-    v14 = 236;
-    v12 = 239;
-    v17 = 1;
-    v18 = 1;
-    v11 = 1;
-    a6 = 0;
-  }
-  else if ( (uint8_t)a1 >= 0x8Au )
-  {
-    if ( (uint8_t)a1 <= 0x8Au )
-    {
-      v13 = 236;
-      a5 = 4;
-      v16 = 70;
-      v15 = 2;
-      v14 = 236;
-      v12 = 239;
-      a6 = 1;
-      v17 = 0;
-      v18 = 0;
-    }
-    else
-    {
-      if ( (_BYTE)a1 != 0x91 )
-        goto LABEL_26;
-      v13 = 95;
-      a5 = 11;
-      v16 = 10;
-      v15 = 2;
-      v14 = 96;
-      v12 = 104;
-      a6 = 1;
-      v17 = 0;
-      v18 = 0;
-    }
-    goto LABEL_25;
-  }
-LABEL_26:
-  if ( a4 != v9 && a2 != a3 )
-    LOBYTE(a1) = sub_13BEC4(v9, a2, a4, a3, v13, a5, v16, v15, v14, v12, a6, v17, v18, v11);
-  return a1;
-}
-// B90EF: v10 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v13 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v16 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v15 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v14 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v12 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v17 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v18 (stack slot) is unset on one path - the original reads the same uninitialized slot there
-// B9299: v11 (stack slot) is unset on one path - the original reads the same uninitialized slot there
 
 
 //----- (000B92A4) --------------------------------------------------------

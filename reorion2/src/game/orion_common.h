@@ -4267,8 +4267,6 @@ void PrintGroundCombatBonuses_B8E43(type_ground_army *a1, _WORD *a2);
 // plna signatura: int sub_B8EFB(int a1, int a2);
 extern int sub_B8EFB();
 void sub_B8F5F(type_ground_soldier *a1);
-// plna signatura: char sub_B90BA( int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern char sub_B90BA();
 int sub_B92A4( int a1);
 void sub_B92F8(type_ground_soldier *a1, int a3);
 // plna signatura: unsigned int sub_B937B();

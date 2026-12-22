@@ -542,7 +542,7 @@ int BombColony_DCEBD(type_colony *colony, type_bombardment *bombing, int bombs)
     return cost;
   }
   hit -= colony->tanks;
-  if ( hit < (int16_t)colony->buildProgress )   /* DD0E8: the amount, not 1 */
+  if ( hit < (int16_t)colony->buildProgress )   /* DD0E8: a larger stored production is hit more often (1.50 manual, Planet Hits) */
   {
     bombing->productionLost = colony->buildProgress;
     colony->buildProgress = 0;
