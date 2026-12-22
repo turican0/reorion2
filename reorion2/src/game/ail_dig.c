@@ -1207,7 +1207,7 @@ LABEL_19:
       v10 = 0;
       do
       {
-        if ( (int)abs32(dword_1C9544 - *(int *)((char *)v23a + v10)) <= v30 )
+        if ( abs32(dword_1C9544 - *(int *)((char *)v23a + v10)) <= v30 )
         {
           v30 = abs32(dword_1C9544 - *(int *)((char *)v23a + v10));
           a1 = v8;
@@ -1264,7 +1264,7 @@ LABEL_41:
     v14 = 0x7FFFFFFF;
     for ( i = 8; i <= dword_1C9548 / 2; i *= 2 )
     {
-      if ( (int)abs32(i - *(_DWORD *)(a2 + 16)) <= v14 )
+      if ( abs32(i - *(_DWORD *)(a2 + 16)) <= v14 )
       {
         a1 = i;
         v14 = abs32(i - *(_DWORD *)(a2 + 16));
@@ -2715,7 +2715,7 @@ LABEL_14:
   v5 = 3;
 LABEL_17:
   v6 = v5;
-  if ( (unsigned int)(*(_DWORD *)(a1 + 428) + v5) > 0x200 && *(int *)(a1 + 424) > 0 )
+  if ( (*(_DWORD *)(a1 + 428) + v5) > 0x200 && *(int *)(a1 + 424) > 0 )
   {
     v12[2] = *(_WORD *)(a1 + 424);
     AilCallDriver_13FBC8(*(_DWORD *)a1, 1282, v12, 0);

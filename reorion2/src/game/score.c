@@ -198,7 +198,7 @@ void DrawTotalScore_9DC76()
   v17 = 498;
   v1 = (uint16_t)scoreScreenState_19C7C0->unknown174;
   i = 140;
-  if ( v1 == (int16_t)scoreScreenState_19C7C0->unknown170 )
+  if ( v1 == scoreScreenState_19C7C0->unknown170 )
   {
     sprintf(v13, "%d", v1);
   }
@@ -404,7 +404,7 @@ int DrawScoreLine_9E207(int a1, int a2, int (*a3)(void), int a4)
   v6 = v5 + GetFontHeight_122259();   /* 9E23D lea edx, [ebx+eax] */
   sub_9EC4A(140, v5, (int16_t)a1, a2);
   *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2) = v6 + 2;
-  v7 = (int)((int)(intptr_t)scoreScreenState_19C7C0);
+  v7 = ((int)(intptr_t)scoreScreenState_19C7C0);
   if ( a3 )
     v7 = a3();
   return v7;
@@ -462,7 +462,7 @@ int DrawScoreCapturedOrion_9E3AD(void)
   int r3;
 
   r1 = GetHString_7A990(347);
-  t2 = (int16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 162));
+  t2 = (*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 162));
   r3 = DrawScoreLine_9E207(t2, r1, 0, 0);
   return r3;
 }
@@ -606,7 +606,7 @@ int sub_9E64A(void)
   int t1;
   int r2;
 
-  t1 = (int16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 158));
+  t1 = (*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 158));
   r2 = sub_9E3D1(0, 4, t1);
   return r2;
 }
@@ -622,7 +622,7 @@ int DrawScoreTechnology_9E664(void)
   int r3;
 
   r1 = GetHString_7A990(349);
-  t2 = (int16_t)(*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 168));
+  t2 = (*(int16_t *)(intptr_t)((int)(intptr_t)scoreScreenState_19C7C0 + 168));
   r3 = DrawScoreLine_9E207(t2, r1, 0, 360);
   return r3;
 }
@@ -648,7 +648,7 @@ int DrawScoreTime_9E68B(void)
   sprintf(v4, GetHString_7A990(0x15Eu), (int)v2);
   sub_9EC4A(140, 139, v1, (int)(intptr_t)v4);
   *(int16_t *)((uint8_t*)scoreScreenState_19C7C0 + 0xB2) = v3 + 146;
-  return (int)((int)(intptr_t)scoreScreenState_19C7C0);
+  return ((int)(intptr_t)scoreScreenState_19C7C0);
 }
 
 
@@ -774,7 +774,7 @@ int sub_9E973( int a1)
 //----- (0009E993) --------------------------------------------------------
 int sub_9E993()
 {
-  if ( (uint16_t)scoreScreenState_19C7C0->unknown160 )
+  if ( scoreScreenState_19C7C0->unknown160 )
     return (20 * (int16_t)((uint8_t)galaxySize_199CB2 + 1) + 80) * numPlayers_199998 - (int16_t)(stardate_192FD8 + 30536);
   else
     return 0;
@@ -834,13 +834,13 @@ int16_t FinalScoreScreen_9EA3B( int a1, int16_t *a2)
   SetRandomSeed_124820(v6);
   sub_9D816(v5);
   v7 = ((int)(intptr_t)scoreScreenState_19C7C0) + 107;
-  BeginScreen_8F1C4((void (*)(int, int))DrawScoreBreakdown_9E27A, (_BYTE *)((uint8_t*)scoreScreenState_19C7C0 + 107), 12);
+  BeginScreen_8F1C4((void (*)(int, int))DrawScoreBreakdown_9E27A, ((uint8_t*)scoreScreenState_19C7C0 + 107), 12);
   LOBYTE(v8) = sub_133237();
   while ( 1 )
   {
     v9 = GetInput_1171AB(0, v7, 12, v3);
     v7 = ((int)(intptr_t)scoreScreenState_19C7C0);
-    if ( v9 == (int16_t)scoreScreenState_19C7C0->unknown76 )
+    if ( v9 == scoreScreenState_19C7C0->unknown76 )
       v3 = 1;
     if ( (_WORD)v3 )
       break;
@@ -1161,7 +1161,7 @@ void DrawHallOfFameScreen_9EE43()
     }
     SetWindow_128AB6(364, v19, 449, (int16_t)(v19 + 20));
     EnableClipping_12B634();
-    v8 = (char *)&unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v21];
+    v8 = &unk_19C7C6 + 15 * (uint8_t)byte_19C6EE[v21];
     v9 = GetFontHeight_122259();
     Print_1212B3(364, v19 + 16 - v9, v8);
     if ( language_199CAE )
@@ -1198,7 +1198,7 @@ void DrawHallOfFameScreen_9EE43()
   {
     v14 = scoreScreenState_19C7C0;
     ++scoreScreenState_19C7C0->unknown186;
-    if ( !((uint8_t)v14->unknown186 % 6) )
+    if ( !(v14->unknown186 % 6) )
     {
       v14->unknown184 += v14->unknown185[0];
       if ( (char)v14->unknown184 == -1 )
@@ -1267,11 +1267,11 @@ void HallOfFameScreen_9F286( int a1, int a2, int a3, int a4)
     scoreScreenState_19C7C0->unknown78 = v10;
     if ( v10 != v11->unknown82 )
       v11->unknown187 = -1;
-    if ( v9 == (int16_t)scoreScreenState_19C7C0->unknown76 )
+    if ( v9 == scoreScreenState_19C7C0->unknown76 )
     {
       v4 = 1;
     }
-    else if ( v9 == (int16_t)scoreScreenState_19C7C0->unknown80 )
+    else if ( v9 == scoreScreenState_19C7C0->unknown80 )
     {
       ResetHallOfFame_9F540();
       word_19C7C4 = -1;
@@ -1802,7 +1802,7 @@ char sub_9FC27(int a1)
     v7[v0 + 101] = word_19C6C6[v1];
     v3 = (char *)&v7[126] + v9;
     v7[v0 + 111] = v2;
-    v4 = (char *)&unk_19C6F8 + v8;
+    v4 = &unk_19C6F8 + v8;
     *((_BYTE *)&v7[121] + v0) = byte_19C6EE[v1];
     strcpy(v3, v4);
   }

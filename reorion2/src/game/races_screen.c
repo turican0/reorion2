@@ -199,7 +199,7 @@ void sub_10A3AD(int a1, int a2)
           }
           SetFontStyle_120BB5(*(uint8_t *)(a1 + 33), v6);
           if ( byte_183F42 == 1
-            && *(_BYTE *)(*(uint8_t *)(i + a2 + 126) + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 279) != 3 )
+            && *(*(uint8_t *)(i + a2 + 126) + 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + 279) != 3 )
           {
             SetFontStyle_120BB5(*(uint8_t *)(a1 + 33), *(_DWORD *)(a1 + 60));
           }
@@ -369,7 +369,7 @@ void sub_10A5E3(int a1, int a2)
     v4[5] = 0;
     if ( v7 )
     {
-      for ( i = 0; i < (int)(uint8_t)v4[73]; ++i )
+      for ( i = 0; i < (int)v4[73]; ++i )
       {
         if ( (char)v4[i + 110] == a2 )
         {
@@ -1314,7 +1314,7 @@ void sub_10BA3D(int a1, int a2)
       v20 = curPlayerPtr_192BD8->playerRelations[v6] + 100;
       while ( v20 > (uint8_t)byte_183F7E[v21] )
         ++v21;
-      *(_DWORD *)(v2 + 50) = (char *)&unk_1AD494 + 15 * v21;
+      *(_DWORD *)(v2 + 50) = &unk_1AD494 + 15 * v21;
       v8 = (uint8_t)byte_183F64[v20 / 8];
       *(_DWORD *)(v2 + 4) = ((int)(intptr_t)v7);
       *(_WORD *)v2 = v25;
@@ -1510,7 +1510,7 @@ void sub_10BFBD(int a1)
     LOWORD(a1) = word_184039[2 * (uint16_t)v20];
     v21 = a1;
     if ( *(_BYTE *)(v14 + 10)
-      || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !*(_BYTE *)(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
+      || IsPlayerOmniscient_79E06(currentPlayer_19999C) && !*(3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + *(int16_t *)(v14 + 2) + 1412) )
     {
       SetFontStyle_120BB5(4, &unk_1840A7);
       v1 = (uint16_t)v20;

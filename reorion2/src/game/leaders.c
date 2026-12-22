@@ -121,11 +121,11 @@ char sub_922C2( int a1, int a2, int a3, int a4, char *a5)
   // Cetlo se pritom pres CTYRBAJTOVY slot, ktery je nulovy, takze to sahalo
   // na adresu 0x0E (zmereno: SEH v sub_922C2+0x19d).
   if ( g_orion150 )   /* 1.50 9237B..9237F: jmp loc_16920D - star 0 byte +0Eh kept in byte 1784DC around sub_91F14 */
-    *(uint8_t *)(dseg + 0x4DC) = stars_19306C[0].name[14];
+    *(dseg + 0x4DC) = stars_19306C[0].name[14];
   v22 = sub_91F14(v18, 15, v8, v11, v19, v20, v21);
   if ( g_orion150 )
   {
-    stars_19306C[0].name[14] = *(uint8_t *)(dseg + 0x4DC);
+    stars_19306C[0].name[14] = *(dseg + 0x4DC);
     stars_19306C[0].name[13] = 0;
   }
   v12 = &stars_19306C[a3];
@@ -235,7 +235,7 @@ int sub_92457( int a1)
     if ( (int16_t)v3 != v5 )
     {
       sub_8A3E7((int16_t)v3, &v8, &v7, (int16_t *)&v6);
-      if ( (int)abs32(v7 - v15) < (int16_t)v10 )
+      if ( abs32(v7 - v15) < (int16_t)v10 )
       {
         v4 = v8 - v11;
         if ( (int16_t)(v8 - v11) >= 0 )
@@ -613,7 +613,7 @@ void sub_92C87()
       {
         v5 = &leaders_1930DC[j];
         if ( v5->status == 5 )
-          v3 = i == (int16_t)v5->location;
+          v3 = i == v5->location;
       }
     }
   }
@@ -925,7 +925,7 @@ LABEL_931A4:
       if ( sub_94254(byte_199F15) )
       {
         v22 = byte_199F15;
-        if ( (int16_t)leaders_1930DC[v22].location != word_19C540 )
+        if ( leaders_1930DC[v22].location != word_19C540 )
         {
           AssignLeaderDialog_987FB(byte_199F15, word_19C540, 59 * v22);
           byte_199F11 = 1;
@@ -1019,9 +1019,9 @@ int sub_933F2( int a1)
   result = 59 * a1;
   v11 = ((int)(intptr_t)leaders_1930DC);
   leaders_1930DC[a1].eta = 0;
-  *(_BYTE *)((uint8_t*)v11 + result + 57) = -1;
+  *((uint8_t*)v11 + result + 57) = -1;
   *(_WORD *)((uint8_t*)v11 + result + 53) = -1;
-  *(_BYTE *)((uint8_t*)v11 + result + 58) = -1;
+  *((uint8_t*)v11 + result + 58) = -1;
   return result;
 }
 
@@ -3655,7 +3655,7 @@ void sub_968D1(int a1, int16_t *a2)
 
   GetPictureBufferSize_12DAA4(100, 100);
   v2 = 17 * players_197F98[currentPlayer_19999C].homePlayerId;
-  LOWORD(v2) = *(uint8_t *)((uint8_t*)planets_1930D4 + v2 + 2);
+  LOWORD(v2) = *((uint8_t*)planets_1930D4 + v2 + 2);
   v24 = v2;
   ServiceAudioTick_FE8BE(v2, (uint8_t*)planets_1930D4, a1, a2);
   AllocMainScreenBuffers_82348();
@@ -5727,7 +5727,7 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, int a4)
     v9 = ((int)(intptr_t)leaders_1930DC);
     leaders_1930DC[v8].eta = 0;
     v10 = 59 * v15;
-    *(_BYTE *)((uint8_t*)v9 + v10 + 57) = 0;
+    *((uint8_t*)v9 + v10 + 57) = 0;
     *(_WORD *)((uint8_t*)v9 + v10 + 53) = -1;
   }
   if ( *(int16_t *)(a2 + 53) > -1 )
@@ -5736,7 +5736,7 @@ char sub_98CEB(int a1, int a2, uint8_t* a3, int a4)
   *(_BYTE *)(a2 + 55) = a4;
   *(_BYTE *)(a2 + 57) = 1;
   result = v12;
-  *(_BYTE *)((int16_t)v5 + a3 + 66) = v12;
+  *((int16_t)v5 + a3 + 66) = v12;
   return result;
 }
 
@@ -5806,7 +5806,7 @@ char sub_98E4B( int a1, int a2, int a3)
     else
     {
       v8 = &ships_197F9C[v4];
-      if ( (int16_t)v8->star == v11 || (int16_t)FindStarAt_7A3E3(v8->x, v8->y) == v11 )
+      if ( v8->star == v11 || (int16_t)FindStarAt_7A3E3(v8->x, v8->y) == v11 )
         goto LABEL_15;
     }
   }
@@ -6294,7 +6294,7 @@ void sub_995D1()
     {
       v21 = 2 * v19;
       sub_9953F((_WORD *)((uint8_t*)dword_19C598 + v21 + 92), v19);
-      byte_199F09 = *(_BYTE *)((uint8_t*)dword_19C598 + v21 + 92);
+      byte_199F09 = *((uint8_t*)dword_19C598 + v21 + 92);
     }
     if ( dword_19C5A0[v20].unknown26[1] >= 0 )
       sub_9958B((_WORD *)((uint8_t*)dword_19C598 + 108 + 2 * v19), v19);
@@ -6449,11 +6449,11 @@ void sub_99AFA()
           {
             byte_19C5EA = 1;
             sub_9B7F1(word_19C5B0, v3);
-            *(_BYTE *)((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 6) = 1;
+            *((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 6) = 1;
           }
           else
           {
-            *(_BYTE *)((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 6) = 0;
+            *((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 6) = 0;
           }
         }
         else
@@ -6471,11 +6471,11 @@ void sub_99AFA()
             {
               byte_19C5E9 = 1;
               sub_9B998(word_19C5B0, v3);
-              *(_BYTE *)((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 7) = 1;
+              *((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 7) = 1;
             }
             else
             {
-              *(_BYTE *)((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 7) = 0;
+              *((uint8_t*)dword_19C5A4 + 8 * word_19C5B0 + 7) = 0;
             }
           }
         }
@@ -6520,7 +6520,7 @@ void sub_99E07()
       v8 = shipListEntries_1975D4[v3].ship;
       v5 = sub_7843D(currentPlayer_19999C, (type_ship *)(v4 + (uint8_t*)ships_197F9C));
       v6 = v4 + (uint8_t*)ships_197F9C;
-      if ( *(_BYTE *)(v4 + (uint8_t*)ships_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
+      if ( *(v4 + (uint8_t*)ships_197F9C + 17) == 1 && v5 && *(_BYTE *)(v6 + 100) != 1 && sub_9BB95((_WORD *)v6) )
       {
         byte_19C5E0 = 1;
         byte_19C5EA = 1;
@@ -6593,7 +6593,7 @@ LABEL_18:
     {
       byte_199F34 = (_BYTE)a1 + 3;
       v4 = a2;
-      v7 = (uint8_t)*a4 + 5;
+      v7 = *a4 + 5;
     }
     else
     {
@@ -6601,14 +6601,14 @@ LABEL_18:
         return (char)a1;
       byte_199F34 = (_BYTE)a1 + 1;
       v4 = a2;
-      v7 = (uint8_t)*a4 + 3;
+      v7 = *a4 + 3;
     }
-    v5 = (uint8_t)*a4;
+    v5 = *a4;
   }
   else
   {
     v4 = a2;
-    v5 = (uint8_t)*a4;
+    v5 = *a4;
     v6 = (_BYTE)a1 + 2;
     v7 = (uint8_t)a1 + 4;
     byte_199F34 = v6;

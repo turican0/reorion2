@@ -161,7 +161,7 @@ void DrawShipDetails_7670E( int a1)
     v11 = GetHString_7A990(0x99u);
     Print_1212B3(18, v10 + 287, v11);
     if ( v73 < 0 )
-      v12 = (char *)&unk_1792E8;
+      v12 = &unk_1792E8;
     else
       v12 = asc_17931F;
     sprintf(v60, "%s%d", v12, v73);
@@ -173,7 +173,7 @@ void DrawShipDetails_7670E( int a1)
       v10 += GetFontHeight_122259() + 2;
       Print_1212B3(v83, v10 + v82, v60);
       if ( v78 < 0 )
-        v14 = (char *)&unk_1792E8;
+        v14 = &unk_1792E8;
       else
         v14 = asc_17931F;
       sprintf(v60, "%s%d", v14, v78);
@@ -189,7 +189,7 @@ void DrawShipDetails_7670E( int a1)
         v17 = 115;
       Print_1212B3(v83 + 155, v10 + v82, v60);
       if ( v78 < 0 )
-        v18 = (char *)&unk_1792E8;
+        v18 = &unk_1792E8;
       else
         v18 = asc_17931F;
       sprintf(v60, "%s%d", v18, v78);
@@ -276,9 +276,9 @@ void DrawShipDetails_7670E( int a1)
         GetWeaponArcText_6EFF8(*(_BYTE *)(v45 + 32), v68);
         v46 = v44 + v70 + (uint8_t*)ships_197F9C;
         if ( *(_BYTE *)(v46 + 30) == 1 )
-          v47 = (char *)WEAPON_NAME(0x7803, *(int16_t *)(v46 + 28));
+          v47 = WEAPON_NAME(0x7803, *(int16_t *)(v46 + 28));
         else
-          v47 = (char *)WEAPON_NAME(0x7807, *(int16_t *)(v46 + 28));
+          v47 = WEAPON_NAME(0x7807, *(int16_t *)(v46 + 28));
         sprintf(v60, "%d %s (%s)", ships_197F9C[v59].design.weapons[v42].maxCount, v47, v68);
         Print_1212B3(v75, v43 + v82, v60);
         v48 = GetFontHeight_122259();
@@ -1001,7 +1001,7 @@ char sub_77C97( int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 900);
+  return *(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 900);
 }
 
 
@@ -1069,7 +1069,7 @@ char sub_77D8E( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 841);
+  return *(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 841);
 }
 
 
@@ -1079,7 +1079,7 @@ char sub_77DB2( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 836);
+  return *(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 836);
 }
 
 
@@ -1089,7 +1089,7 @@ char sub_77DD6( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
-  return *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 838);
+  return *(3753 * a1 + (uint8_t*)players_197F98 + 99 * a2 + 8 * a3 + 838);
 }
 
 
@@ -2132,8 +2132,8 @@ int sub_78D86(int a1)
       CalcFleetTravel_FF799(v2, i, v3);
       if ( ((char)v3[5]) )
       {
-        LOWORD(v1) = ((uint8_t)v3[4]);
-        if ( ((uint8_t)v3[4]) < (int16_t)v6 )
+        LOWORD(v1) = (v3[4]);
+        if ( (v3[4]) < (int16_t)v6 )
         {
           v7 = i;
           v6 = v1;

@@ -1054,7 +1054,7 @@ int sub_79E8D( int a1)
     {
       for ( j = 0; (int16_t)j < numPlayers_199998; ++j )
       {
-        if ( (int16_t)players_197F98[(int16_t)j].homePlayerId == v6 )
+        if ( players_197F98[(int16_t)j].homePlayerId == v6 )
           v2 = j;
       }
     }

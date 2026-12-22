@@ -236,7 +236,7 @@ LABEL_17:
       if ( v10 )
       {
         v11 = (int16_t)v21;
-        MemCopy_12779E((_BYTE *)((uint8_t*)&players_197F98[v11]), v17, 0xEA9u);
+        MemCopy_12779E(((uint8_t*)&players_197F98[v11]), v17, 0xEA9u);
         ++v21;
         ++word_19B880;
         players_197F98[v11].objective = 100;
@@ -375,7 +375,7 @@ void sub_62C70(int a1, int16_t *a2)
     *(_WORD *)((uint8_t*)v9 + 4 * (int16_t)v17 + 368) = (_WORD)v17;
     *(_BYTE *)((int16_t)v17 + dword_19B890) = i;
     v3 = 10 * (int16_t)a1;
-    *(_BYTE *)((uint8_t*)v9 + v3 + 656) = 1;
+    *((uint8_t*)v9 + v3 + 656) = 1;
     v9->unknown665[v3] = 1;
     *(_DWORD *)((uint8_t*)v9 + v3 + 659) = -32766;
     *(_WORD *)((uint8_t*)v9 + v3 + 663) = a1;
@@ -972,7 +972,7 @@ void sub_638A9()
           {
             v12 = &players_197F98[v18];
             v22 = 0;
-            if ( m == (int16_t)v12->homePlayerId && v12->traits[16] )
+            if ( m == v12->homePlayerId && v12->traits[16] )
             {
               v25[0] = 0;
             }

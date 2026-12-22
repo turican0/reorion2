@@ -207,10 +207,10 @@ LABEL_57:
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
         {
           result = ((int)(intptr_t)curFlic_1BC2A8);
-          curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+          curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
@@ -218,7 +218,7 @@ LABEL_57:
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;
@@ -956,10 +956,10 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
         {
           result = ((int)(intptr_t)curFlic_1BC2A8);
-          curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+          curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
@@ -967,7 +967,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;

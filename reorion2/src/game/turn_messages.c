@@ -154,7 +154,7 @@ char sub_EEC98(int64_t a1)
           HIDWORD(a1) = a1;
           if ( *(_BYTE *)(v1 + 6) )
           {
-            v8 = (char *)&v29[a1 - 1];
+            v8 = &v29[a1 - 1];
             do
               ++v8;
             while ( *v8 );
@@ -554,7 +554,7 @@ char sub_EF6F0(_BYTE *a1)
   v1 = 0;
   if ( !*a1 )
   {
-    v2 = planets_1930D4[(uint8_t)a1[2]].colony;
+    v2 = planets_1930D4[a1[2]].colony;
     if ( v2 != -1 )
     {
       v3 = &colonies_192B18[v2];
@@ -744,7 +744,7 @@ void sub_EF827()
       {
         memset(v7, 0, 18);
         LOBYTE(v7[0]) = 0;
-        BYTE2(v7[0]) = *(_BYTE *)(v28 + (uint8_t*)colonies_192B18 + 2);
+        BYTE2(v7[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
         HIBYTE(v7[0]) = 6;
         AddTurnMessage_EF629(v7[0], v7[1], v7[2], v7[3], v8, v27);
       }
@@ -752,7 +752,7 @@ void sub_EF827()
       {
         memset(v23, 0, 18);
         LOBYTE(v23[0]) = 0;
-        BYTE2(v23[0]) = *(_BYTE *)(v28 + (uint8_t*)colonies_192B18 + 2);
+        BYTE2(v23[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
         HIBYTE(v23[0]) = 7;
         AddTurnMessage_EF629(v23[0], v23[1], v23[2], v23[3], v24, v27);
       }
@@ -760,7 +760,7 @@ void sub_EF827()
       {
         memset(v25, 0, 18);
         LOBYTE(v25[0]) = 0;
-        BYTE2(v25[0]) = *(_BYTE *)(v28 + (uint8_t*)colonies_192B18 + 2);
+        BYTE2(v25[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
         HIBYTE(v25[0]) = 8;
         AddTurnMessage_EF629(v25[0], v25[1], v25[2], v25[3], v26, v27);
       }
@@ -823,8 +823,8 @@ int sub_EFABA( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
-  v3 = (uint16_t)netScreenState_192680->unknown243;
-  v4 = 36 * a2 + 65 + (uint16_t)netScreenState_192680->unknown245;
+  v3 = netScreenState_192680->unknown243;
+  v4 = 36 * a2 + 65 + netScreenState_192680->unknown245;
   v5 = (_WORD *)LbxCacheLoad_127C27(
                   aMultigmLbx,
                   (int16_t)(8 * players_197F98[a1].picture
@@ -832,7 +832,7 @@ int sub_EFABA( int a1, int a2)
                           + players_197F98[a1].color),
                   lbxCachePool_193174);
   if ( g_orion150 )   /* 1.50 EFB34 call 1E0224: the player's 2-byte text from 23E686, no text hook */
-    v6 = AddHiddenField_11438B_131(v3 + 40, v4, v3 + 40 + *v5, v4 + v5[1], (_BYTE *)Hook150_Eseg(0x23E686 + 2 * v2), 41);
+    v6 = AddHiddenField_11438B_131(v3 + 40, v4, v3 + 40 + *v5, v4 + v5[1], Hook150_Eseg(0x23E686 + 2 * v2), 41);
   else
     v6 = AddHiddenField_11438B(v3 + 40, v4, v3 + 40 + *v5, v4 + v5[1], &unk_17A061, 41);
   result = v2;
@@ -880,10 +880,10 @@ int sub_EFB50()
     else
     {
       netScreenState_192680->unknown187[v2] = AddHiddenField_11438B(
-                                                  (uint16_t)netScreenState_192680->unknown243 + 106,
-                                                  v9 + (uint16_t)netScreenState_192680->unknown245,
-                                                  (uint16_t)netScreenState_192680->unknown243 + 435,
-                                                  v9 + (uint16_t)netScreenState_192680->unknown245 + 29,
+                                                  netScreenState_192680->unknown243 + 106,
+                                                  v9 + netScreenState_192680->unknown245,
+                                                  netScreenState_192680->unknown243 + 435,
+                                                  v9 + netScreenState_192680->unknown245 + 29,
                                                   &unk_17A061,
                                                   41);
       v9 += 36;
@@ -937,8 +937,8 @@ int sub_EFCEA(int a1, int a2)
   char v15[4]; // [esp+70h] [ebp-4h] BYREF
 
   HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = (uint16_t)netScreenState_192680->unknown243;
-  LOWORD(v2) = (uint16_t)netScreenState_192680->unknown245;
+  LOWORD(a2) = netScreenState_192680->unknown243;
+  LOWORD(v2) = netScreenState_192680->unknown245;
   v11 = v2;
   ClearFields_11C2F0();
   v12 = a2;

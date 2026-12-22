@@ -89,7 +89,7 @@ int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
       v9 = a3 - *v7;
       v10 = a4 - *a2;
       v5 = abs(v9);
-      if ( v5 <= 255 && (int)abs(v10) <= 255 )
+      if ( v5 <= 255 && abs(v10) <= 255 )
         v11 = GetAngleDegrees_1384B9(v9, v10);
       else
         v11 = GetAngleDegrees_1384B9(v9 / 2, v10 / 2);

@@ -261,8 +261,8 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
       ShowMessageByType_7A25F(&byte_199F28, (int)v14, 0);
       a1 = 3753 * currentPlayer_19999C;
       v5 = players_197F98;
-      *(_BYTE *)((uint8_t*)players_197F98 + a1 + 3689) = 1;
-      *(_BYTE *)((uint8_t*)v5 + a1 + 3703) = 1;
+      *((uint8_t*)players_197F98 + a1 + 3689) = 1;
+      *((uint8_t*)v5 + a1 + 3703) = 1;
     }
     else
     {
@@ -285,8 +285,8 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
     v7 = players_197F98;
     v8 = 2;
 LABEL_12:
-    *(_BYTE *)((uint8_t*)v7 + a1 + 3689) = 1;
-    *(_BYTE *)((uint8_t*)v7 + a1 + 3703) = v8;
+    *((uint8_t*)v7 + a1 + 3689) = 1;
+    *((uint8_t*)v7 + a1 + 3703) = v8;
     return a1;
   }
   if ( v2 == word_182159 )
@@ -467,7 +467,7 @@ int sub_82D9B()
     v2 = stars_19306C;
     stars_19306C[0].unknown100[result] = -1;
     ++v0;
-    *(_BYTE *)((uint8_t*)v2 + result + 101) = -1;
+    *((uint8_t*)v2 + result + 101) = -1;
   }
   while ( (int16_t)v0 < 72 );
   word_19C164 = 0;
@@ -2704,7 +2704,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
       {
         for ( i = 1; i < 8; ++i )
         {
-          v10 = 9 * (int16_t)v21 / 5 + (uint8_t)v18[i];
+          v10 = 9 * (int16_t)v21 / 5 + v18[i];
           v18[i] = v10;
           if ( (uint8_t)v10 < v18[0] )
             v18[i] = v18[0];
@@ -2744,7 +2744,7 @@ void sub_85C8A(int a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
       {
         for ( j = 1; j < 8; ++j )
         {
-          v15 = 9 * (int16_t)v21 / 5 + (uint8_t)v18[j];
+          v15 = 9 * (int16_t)v21 / 5 + v18[j];
           v18[j] = v15;
           if ( (uint8_t)v15 < v18[0] )
             v18[j] = v18[0];
@@ -3672,9 +3672,9 @@ LABEL_207:
     v3 = -word_1999C8;
     if ( (int16_t)v85 == v3 && !word_199976 && mapScale_199992 != mapScaleMax_1999A0 )
     {
-      v60 = ScaleFromMapScale_7927F((int16_t)word_1999C2);   /* wave 182: 0x874CE */
+      v60 = ScaleFromMapScale_7927F(word_1999C2);   /* wave 182: 0x874CE */
       v3 = (int16_t)(mapOriginY_199990 + v60);
-      v61 = ScaleFromMapScale_7927F((int16_t)word_1999C4);   /* wave 182: 0x874E4 */
+      v61 = ScaleFromMapScale_7927F(word_1999C4);   /* wave 182: 0x874E4 */
       CenterMapOnPoint_89DF9((int16_t)(mapOriginX_19998C + v61), v3);
     }
     if ( !(_WORD)v74 && !word_199A0E )
@@ -4165,7 +4165,7 @@ void sub_87BAE()
   sub_7ABA6((int)v84);
   v63 = sub_8E6DE(players_197F98[currentPlayer_19999C].surplusBc);   /* vlna 89e: asm +0B2h */
   if ( players_197F98[currentPlayer_19999C].surplusBc < 0 )
-    v7 = (char *)&unk_179716;
+    v7 = &unk_179716;
   else
     v7 = asc_179714;
   v8 = v103;
@@ -4200,7 +4200,7 @@ void sub_87BAE()
   PrintCentered_1210FD(v99 + (int16_t)v100 / 2, v95, v76);
   v64 = sub_8E6DE(players_197F98[currentPlayer_19999C].surplusBc);   /* vlna 89e: asm +0B2h */
   if ( players_197F98[currentPlayer_19999C].surplusBc < 0 )
-    v14 = (char *)&unk_179716;
+    v14 = &unk_179716;
   else
     v14 = asc_179714;
   sprintf(v76, "%s%s %s", v14, (char *)v64, v84);
@@ -4228,7 +4228,7 @@ void sub_87BAE()
   v19 = (uint16_t)players_197F98[v18].commandPoints - players_197F98[v18].usedCommandPoints;
   v68 = players_197F98[v18].commandPoints;
   if ( v19 < 0 )
-    v20 = (char *)&unk_179716;
+    v20 = &unk_179716;
   else
     v20 = asc_179714;
   sprintf(v76, "%s%d (%d)", v20, v19, v68);
@@ -4240,7 +4240,7 @@ void sub_87BAE()
   CopyColorRamp_8F6F8(v21, 75, 77, (char *)v79a);
   CopyColorRamp_8F6F8(v86, 14, v112, v81);
   if ( v19 < 0 )
-    v23 = (char *)&unk_179716;
+    v23 = &unk_179716;
   else
     v23 = asc_179714;
   sprintf(v76, "%s%d", v23, v19);
@@ -4275,7 +4275,7 @@ void sub_87BAE()
   {
     v71 = sub_8E6DE(players_197F98[currentPlayer_19999C].surplusFood);   /* vlna 89e: asm +0B0h */
     if ( players_197F98[currentPlayer_19999C].surplusFood < 0 )
-      v29 = (char *)&unk_179716;
+      v29 = &unk_179716;
     else
       v29 = asc_179714;
     sprintf(v76, "%s%s", v29, (char *)v71);
@@ -4287,7 +4287,7 @@ void sub_87BAE()
   {
     v70 = sub_8E6DE(players_197F98[currentPlayer_19999C].surplusFood);   /* vlna 89e: asm +0B0h */
     if ( players_197F98[currentPlayer_19999C].surplusFood < 0 )
-      v28 = (char *)&unk_179716;
+      v28 = &unk_179716;
     else
       v28 = asc_179714;
     sprintf(v76, "%s%s", v28, (char *)v70);
@@ -4301,7 +4301,7 @@ void sub_87BAE()
   v72 = v30->totalFreighters;
   v65 = v30->surplusFreighters;
   if ( v30->surplusFreighters < 0 )
-    v31 = (char *)&unk_179716;
+    v31 = &unk_179716;
   else
     v31 = asc_179714;
   sprintf(v76, "%s%d (%d)", v31, v65, v72);
@@ -4314,7 +4314,7 @@ void sub_87BAE()
   v34 = &players_197F98[currentPlayer_19999C];
   v73 = v34->surplusFreighters;
   if ( v34->surplusFreighters < 0 )
-    v35 = (char *)&unk_179716;
+    v35 = &unk_179716;
   else
     v35 = asc_179714;
   sprintf(v76, "%s%d", v35, v73);
@@ -4901,7 +4901,7 @@ LABEL_9:
       word_192FDE[14 * v27] = word_1992C0[v27];
       goto LABEL_67;
     }
-    if ( !a1 && word_1992E8[0] != (int16_t)panelIndex_64E )
+    if ( !a1 && word_1992E8[0] != panelIndex_64E )
     {
       v29 = panelIndex_64E;
       if ( (uint16_t)sub_90605(panelIndex_64E, (int16_t)a2) )
@@ -5737,7 +5737,7 @@ int sub_8A552( int a1, int a2)
   result = 3753 * a1;
   v3 = players_197F98;
   players_197F98[a1].unknown3680[9] = 1;
-  *(_BYTE *)((uint8_t*)v3 + result + 3703) = a2;
+  *((uint8_t*)v3 + result + 3703) = a2;
   return result;
 }
 

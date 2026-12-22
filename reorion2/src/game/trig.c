@@ -154,7 +154,7 @@ int SinScale_138615( int a1, int a2)
       if ( v5 == 270 )
         return -v4;
       else
-        return -((v4 * (unsigned int)(uint16_t)word_138405[360 - v5] + 0x8000) >> 16);
+        return -((v4 * (unsigned int)word_138405[360 - v5] + 0x8000) >> 16);
     }
     else
     {
@@ -166,11 +166,11 @@ int SinScale_138615( int a1, int a2)
     if ( v5 == 90 )
       return v4;
     else
-      return (v4 * (unsigned int)(uint16_t)word_138405[180 - v5] + 0x8000) >> 16;
+      return (v4 * (unsigned int)word_138405[180 - v5] + 0x8000) >> 16;
   }
   else
   {
-    return (v4 * (unsigned int)(uint16_t)word_138405[v5] + 0x8000) >> 16;
+    return (v4 * (unsigned int)word_138405[v5] + 0x8000) >> 16;
   }
 }
 
@@ -229,8 +229,8 @@ int sub_1387B2( int a1, int *a2, int *a3)
       }
       else
       {
-        v9 = -(uint16_t)word_138405[360 - v13] * *a2;
-        v8 = -(uint16_t)word_138405[360 - v13] * *a3;
+        v9 = -word_138405[360 - v13] * *a2;
+        v8 = -word_138405[360 - v13] * *a3;
         v11 = word_138405[v13 - 270] * *a2;
         result = word_138405[v13 - 270] * *a3;
         v12 = result;
@@ -247,8 +247,8 @@ int sub_1387B2( int a1, int *a2, int *a3)
     {
       v9 = -word_138405[v13 - 180] * *a2;
       v8 = -word_138405[v13 - 180] * *a3;
-      v11 = -(uint16_t)word_138405[270 - v13] * *a2;
-      result = -(uint16_t)word_138405[270 - v13] * *a3;
+      v11 = -word_138405[270 - v13] * *a2;
+      result = -word_138405[270 - v13] * *a3;
       v12 = result;
     }
   }
@@ -267,8 +267,8 @@ int sub_1387B2( int a1, int *a2, int *a3)
       }
       else
       {
-        v9 = (uint16_t)word_138405[180 - v13] * *a2;
-        v8 = (uint16_t)word_138405[180 - v13] * *a3;
+        v9 = word_138405[180 - v13] * *a2;
+        v8 = word_138405[180 - v13] * *a3;
         v11 = -word_138405[v13 - 90] * *a2;
         result = -word_138405[v13 - 90] * *a3;
         v12 = result;
@@ -276,10 +276,10 @@ int sub_1387B2( int a1, int *a2, int *a3)
     }
     else if ( v13 )
     {
-      v9 = (uint16_t)word_138405[v13] * *a2;
-      v8 = (uint16_t)word_138405[v13] * *a3;
-      v11 = (uint16_t)word_138405[90 - v13] * *a2;
-      result = (uint16_t)word_138405[90 - v13] * *a3;
+      v9 = word_138405[v13] * *a2;
+      v8 = word_138405[v13] * *a3;
+      v11 = word_138405[90 - v13] * *a2;
+      result = word_138405[90 - v13] * *a3;
       v12 = result;
     }
     else

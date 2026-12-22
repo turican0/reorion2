@@ -257,9 +257,9 @@ void sub_E6170()
   {
     star = &stars_19306C[s];
     if ( star->colonizePlayer == 8
-      || ((((int)(uint8_t)v22[s] >> star->colonizePlayer) & 1) == 0
+      || ((((int)v22[s] >> star->colonizePlayer) & 1) == 0
        || (int16_t)sub_E60C8(star, (int8_t)star->colonizePlayer) <= 0)
-      && ((((int)(uint8_t)v21[s] >> star->colonizePlayer) & 1) == 0
+      && ((((int)v21[s] >> star->colonizePlayer) & 1) == 0
        || (int16_t)sub_E6132(star) <= 0) )
     {
       star->colonizePlayer = -1;
@@ -357,7 +357,7 @@ int sub_E64F4()
     }
     else
     {
-      v10 = (uint8_t)v11[(int16_t)v8++];
+      v10 = v11[(int16_t)v8++];
       colonies_192B18[v10].unknown1 = v7;
       v9 = 0;
       ++v13[(int16_t)v7];
@@ -476,7 +476,7 @@ void UpdateAIPlayers_E67F6()
   v0 = numPlayers_199998;
   while ( v0 > 0 )
   {
-    if ( *(_BYTE *)(3753 * --v0 + (uint8_t*)players_197F98 + 40) != 100 )
+    if ( *(3753 * --v0 + (uint8_t*)players_197F98 + 40) != 100 )
       sub_E65F8(v0);
   }
 }
@@ -862,8 +862,8 @@ void sub_E6E52()
         dies = 1;
         if ( g_orion150 )   /* 1.50 E71FF: only a monster AttackColony_E87D2 killed (flag 1E3045) */
         {
-          dies = *(uint8_t *)Hook150_Ecode(0x1E3045) != 0;
-          *(uint8_t *)Hook150_Ecode(0x1E3045) = 0;
+          dies = *Hook150_Ecode(0x1E3045) != 0;
+          *Hook150_Ecode(0x1E3045) = 0;
         }
       }
       else if ( player == 11 || player == 12 || player == 14 )
@@ -1629,7 +1629,7 @@ void sub_E82B4( int star, int attacker)
       planet = stars_19306C[star].planetIndex[i];
       if ( planet >= 0 )
       {
-        colony = (int16_t)planets_1930D4[planet].colony;
+        colony = planets_1930D4[planet].colony;
         if ( colony >= 0 && sub_E8231(attacker, colonies_192B18[colony].owner) )
           word_1AA380[word_1AA38A[0]++] = colony;
       }
@@ -1895,7 +1895,7 @@ static void MonsterAttacksColony(int attacker, int colonyId, type_combat_report 
   {
     planet->climate = 0;
     planet->foodbase = 0;
-    *(uint8_t *)Hook150_Ecode(0x1E3045) = 1;
+    *Hook150_Ecode(0x1E3045) = 1;
     if ( !report->bombing.destroyed )
       UpdatePoisonedColony(colony);
   }
@@ -3277,7 +3277,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                   LOWORD(v30) = v31->owner;
                   v32 = 3753 * v31->owner;
                   v50 = v30;
-                  *(_BYTE *)(v32 + (uint8_t*)players_197F98 + 516) = v49;
+                  *(v32 + (uint8_t*)players_197F98 + 516) = v49;
                 }
               }
               word_1AAF8D[6 * v49] = v47;
@@ -3362,7 +3362,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
         v5 = 0;
         while ( v4 > 0 )
         {
-          if ( *(_BYTE *)(3753 * --v4 + (uint8_t*)players_197F98 + 40) == 100 && byte_1AAF8B[12 * v4] != 14 )
+          if ( *(3753 * --v4 + (uint8_t*)players_197F98 + 40) == 100 && byte_1AAF8B[12 * v4] != 14 )
           {
             ServiceAudioTick_FE8BE(12 * v4, 0, 0, 0);
             v5 = 1;
@@ -3409,7 +3409,7 @@ LABEL_89:
         else
         {
           v10 = 113 * byte_1AAF8C[12 * v51];
-          *(_BYTE *)((uint8_t*)stars_19306C + v10 + 54) = 0;
+          *((uint8_t*)stars_19306C + v10 + 54) = 0;
           v11 = &word_1AAF8D[6 * v8];
           v12 = numPlayers_199998;
           *(_DWORD *)v11 = *(_DWORD *)&word_1AAF8D[v6 / 2];
@@ -3621,7 +3621,7 @@ int16_t sub_EB192(int a1)
         {
           v19 = &players_197F98[v28];
           v19->unknown1420[0] |= 1 << v15;
-          ++*(_BYTE *)((uint8_t*)v19 + v15 + 1421);
+          ++*((uint8_t*)v19 + v15 + 1421);
         }
         break;
       }

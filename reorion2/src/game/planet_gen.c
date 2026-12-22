@@ -394,7 +394,7 @@ void sub_8C099(int a1, unsigned int a2)
     v40 = Random_1247A0((int16_t)(506 - v31[0]));
     a2 = Random_1247A0((int16_t)(400 - v30[0]));
     v16 = (int16_t)v40;
-    *(_BYTE *)(dword_193068 + 4) = v33[0];
+    *(dword_193068 + 4) = v33[0];
     /* vlna 89k: asm `mov eax, esi / call ScaleFromMapScale_7927F / mov edx, eax /
        mov [dword_18B068], dx` a pak totez pro `di` do +2 - navratove hodnoty
        IDA zahodila a nechala v17/v18 neinicializovane */
@@ -467,7 +467,7 @@ void sub_8C099(int a1, unsigned int a2)
             break;
           v13 = 5 * k;
           a2 = (int16_t)RandomWeightedIndex_FE92D((const uint16_t *)v35, v46);
-          *(_BYTE *)(dword_193068 + v13 + 4) = v33[k];
+          *(dword_193068 + v13 + 4) = v33[k];
           /* vlna 89k: asm `mov edx, edi / shl edx, 2 / add edx, [var_44] /
              movsx eax, word ptr [edx] / call ScaleFromMapScale_7927F` - souradnice se berou
              z vybraneho kandidata (v36) a navratova hodnota jde do zaznamu */
@@ -804,7 +804,7 @@ char sub_8C840( int a1, _WORD *a2, _BYTE *a3, int a4, int a5)
     v29 = v9;
     if ( (int16_t)v9 > -1 )
     {
-      v10 = (_BYTE *)((uint8_t*)v8 + 17 * (int16_t)v9);
+      v10 = ((uint8_t*)v8 + 17 * (int16_t)v9);
       if ( v10[4] == 3 && !v10[15] )
       {
         v26[(int16_t)v31] = 1;
@@ -1282,7 +1282,7 @@ LABEL_11:
           /* wave 184: 8D18E movsx eax, word [var_38] (a3) / call RollStarColor_8C807 / imul eax, ebx, 71h /
              mov [dword_18B06C+eax+16h], dl - IDA read an uninitialised v40 and a phantom sub_F4B41 */
           v14 = RollStarColor_8C807((int16_t)a3);
-          if ( g_orion150 && (uint8_t)v14 == 6 && *(uint8_t *)(dseg + 0x3DA) == 0xFF )   /* 1.50 8D197: sub_F4B41 / loc_169148 */
+          if ( g_orion150 && (uint8_t)v14 == 6 && *(dseg + 0x3DA) == 0xFF )   /* 1.50 8D197: sub_F4B41 / loc_169148 */
             v14 = Hook150_1E41B8(6u) - 1;   /* 1.50 16914F: call sub_1E41B8 / dec al */
           stars_19306C[(int16_t)i].spectralClass = v14;
         }
@@ -1450,8 +1450,8 @@ char sub_8D43D( int a1, int a2, int a3, int a4)
     {
       v17 = ScaleToMapScale_7926C(60);
       v16 = v10 * v10 + v8 * v8;
-      v12 = (int)abs32(v10) < a3 && (int)abs32(v8) < a2;
-      v13 = (int)abs32(v10) < 15 && (int)abs32(v8) < v17;
+      v12 = abs32(v10) < a3 && abs32(v8) < a2;
+      v13 = abs32(v10) < 15 && abs32(v8) < v17;
       if ( v16 <= 800 || v12 || v13 || a4 + 2 * a2 / 3 > v18 )
       {
         word_19C204 += v16 <= 800;
@@ -1632,7 +1632,7 @@ int sub_8D6D6( int a1, int a2)
     result = 113 * a1;
     stars_19306C[a1].wormhole = g_orion150 ? -1 : 0;   /* 1.50 8D89A: 0FFh */
   }
-  else if ( g_orion150 && *(uint8_t *)(dseg + 0x3D3) )   /* 1.50 8D871..8D877: loc_F4B56 - byte_1783D3: no link */
+  else if ( g_orion150 && *(dseg + 0x3D3) )   /* 1.50 8D871..8D877: loc_F4B56 - byte_1783D3: no link */
   {
     stars_19306C[v24].wormhole = -1;
     result = 113 * a1;
@@ -1792,7 +1792,7 @@ int SetGalaxySize_8CF09()
 {
   int v = sub_798D2();
 
-  if ( g_orion150 && (*(uint8_t *)(dseg + 0x4DD + 2) & 1) )   /* 1.50 8CF09..8CF0D: jmp sub_1693B6 */
+  if ( g_orion150 && (*(dseg + 0x4DD + 2) & 1) )   /* 1.50 8CF09..8CF0D: jmp sub_1693B6 */
   {
     mapMaxX_199A0C = 1011;
     mapMaxY_199A0A = 800;
@@ -2067,7 +2067,7 @@ LABEL_13:
   ServiceAudioTick_FE8BE(v43, SHIDWORD(v43), v73, v26);
   numPlanets_1999A2 = 0;
   sub_8C4D3(v73);   /* wave 183: 8DDF6 call sub_8C4D3 (sub_16933A was an IDA artifact) */
-  if ( g_orion150 && *(uint8_t *)(dseg + 0x4DD + 620) )   /* 1.50 8DDF7..8DDFA: call sub_16933A (a 1.50 cave) */
+  if ( g_orion150 && *(dseg + 0x4DD + 620) )   /* 1.50 8DDF7..8DDFA: call sub_16933A (a 1.50 cave) */
     byte_199F0D = 0;
   if ( byte_199F0D )
     sub_8C099(v73, (unsigned int)v26);
@@ -2146,7 +2146,7 @@ LABEL_13:
         }
         while ( (int16_t)v49 < 8 );
         memset(starRec + 66, -1, 8);
-        *(_BYTE *)(v50 + (uint8_t*)stars_19306C + 41) = -1;
+        *(v50 + (uint8_t*)stars_19306C + 41) = -1;
         if ( dword_19C2CC == 1 && (int16_t)v26 < 1 )
         {
           SetFontStyle_120BB5(4, (int)&a19 + 2);
@@ -2205,7 +2205,7 @@ LABEL_13:
             ++dword_19C20C[(uint8_t)v58];
         }
         v44 = 113 * i;
-        if ( *(_BYTE *)((uint8_t*)stars_19306C + v44 + 22) != 6 && vars2[i] && i > 0 )
+        if ( *((uint8_t*)stars_19306C + v44 + 22) != 6 && vars2[i] && i > 0 )
         {
           v44 = (int)&unk_19C2D4;
           sub_8CB93(i, (_WORD *)&a22 + 3, (int)&unk_19C2D4);

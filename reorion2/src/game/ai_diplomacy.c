@@ -157,7 +157,7 @@ LABEL_72:
         && v0 != i
         && Random_1247A0(250 - 40 * (uint8_t)difficulty_199CB0) == 1 )
       {
-        v3 = (_BYTE *)((uint8_t*)&players_197F98[v28] + i);
+        v3 = ((uint8_t*)&players_197F98[v28] + i);
         if ( v3[1412] == 1 )
           break;
       }
@@ -190,7 +190,7 @@ LABEL_68:
         v5 += 10;
       if ( (int8_t)players_197F98[i].foreignPolicies[j] >= 4 )
         v5 += 20;
-      if ( (int8_t)players_197F98[i].warnings[j] > 0 )
+      if ( players_197F98[i].warnings[j] > 0 )
         v5 += 5;
     }
   }
@@ -320,7 +320,7 @@ int sub_25AD2( int a1, int a2)
         break;
       if ( a1 != (_WORD)v7 && (int8_t)players_197F98[a2].foreignPolicies[(int16_t)v7] >= 4 )
       {
-        v6 = (_BYTE *)((int16_t)v7 + (uint8_t *)&players_197F98[a1]);
+        v6 = ((int16_t)v7 + (uint8_t *)&players_197F98[a1]);
         if ( (char)v6[1575] < 4 && v6[1412] == 1 && v6[1429] == 1 )
         {
           if ( players_197F98[(int16_t)v7].objective == 100 )
@@ -539,7 +539,7 @@ void sub_25DF1()
         if ( v9->objective != 100 && !v9->eliminated && i != m )
         {
           v61 = i;
-          v10 = (_BYTE *)((uint8_t*)&players_197F98[v61] + m);
+          v10 = ((uint8_t*)&players_197F98[v61] + m);
           if ( v10[1412] == 1 && v10[1429] == 1 && (char)v10[1839] < 1 )
           {
             v11 = sub_500CF(i, m);   /* wave 184: the result was dropped */
@@ -610,7 +610,7 @@ void sub_25DF1()
         if ( v24->objective != 100 && !v24->eliminated && i != jj )
         {
           v25 = &players_197F98[i];
-          v26 = (_BYTE *)((uint8_t*)v25 + jj);
+          v26 = ((uint8_t*)v25 + jj);
           if ( v26[1412] == 1
             && v26[1429] == 1
             && (char)v26[1839] < 1
@@ -859,7 +859,7 @@ void sub_2689D( int a1, int a2)
         v5 = a2 + 3753 * i + (uint8_t*)players_197F98;
         if ( *(_BYTE *)(v5 + 1575) == 4 || *(_BYTE *)(v5 + 1575) == 5 )
         {
-          v6 = (_BYTE *)(i + 3753 * a1 + (uint8_t*)players_197F98);
+          v6 = (i + 3753 * a1 + (uint8_t*)players_197F98);
           if ( v6[1412] == 1 && v6[1429] == 1 && (char)v6[1575] < 4 )
             v8 = i;
         }
@@ -900,7 +900,7 @@ int sub_26BBD( int a1, int a2, int a3)
   if ( players_197F98[a1].techs[200] == 3 )
     v7 += 50;
   v14 = a2;
-  if ( players_197F98[v14].personality == 4 && *(_BYTE *)(a1 + (uint8_t*)&players_197F98[v14] + 1831) == 1 )
+  if ( players_197F98[v14].personality == 4 && *(a1 + (uint8_t*)&players_197F98[v14] + 1831) == 1 )
     v8 = word_180CD8;
   else
     v8 = word_180CCC[players_197F98[a2].personality];
@@ -973,7 +973,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
       if ( v10 )
       {
         v9 += 5;
-        *(_DWORD *)((char *)&unk_19ACF3 + v9) = v10;
+        *(_DWORD *)(&unk_19ACF3 + v9) = v10;
         ++v8;
         byte_19ACF7[v9] = v25;
       }
@@ -983,7 +983,7 @@ void sub_26D19( int a1, int a2, int16_t *a3, int a4, int a5)
   while ( v25 < 204 );
   v23 = 0;
   v26 = 0;
-  for ( i = 0; i < 5 * v8; *(_DWORD *)((char *)&unk_19ACF3 + i) = v12 )
+  for ( i = 0; i < 5 * v8; *(_DWORD *)(&unk_19ACF3 + i) = v12 )
   {
     v12 = v7 * *(int *)((char *)&dword_19ACF8 + i) / 100;
     if ( v12 > v23 )
@@ -1140,7 +1140,7 @@ _DWORD *GetTradeableTechs_27094( int a1, int a2,
     *a5 = v16;
     ++v14;
     ++a5;
-    *result++ = *(_DWORD *)((char *)&unk_19ACF3 + v15);
+    *result++ = *(_DWORD *)(&unk_19ACF3 + v15);
   }
   return result;
 }
@@ -1197,7 +1197,7 @@ char *sub_2720F( int a1, int a2)
           v7 += 5;
           byte_19ACF7[v7] = v6;
           ++v5;
-          *(_DWORD *)((char *)&unk_19ACF3 + v7) = result;
+          *(_DWORD *)(&unk_19ACF3 + v7) = result;
         }
       }
       ++v6;
@@ -1251,7 +1251,7 @@ int sub_2736E( int a1, int a2)
   v -= sub_E5E09(a2) / 15;
   v += 3 * *(int16_t *)(p + 2 * a2 + 2087);
   v += 4 * (uint8_t)difficulty_199CB0;
-  v -= word_180CCC[*(uint8_t *)(p + 39)] / 5;
+  v -= word_180CCC[*(p + 39)] / 5;
   if ( *(char *)(base + 3753 * a2 + a1 + 1575) == 1 )
     v -= 4;
   if ( *(char *)(base + 3753 * a2 + a1 + 1575) == 2 )
@@ -1431,7 +1431,7 @@ void sub_277CF()
             v5 = &players_197F98[k];
             if ( v5->objective != 100 )
             {
-              v6 = (_BYTE *)(k + 3753 * i + (uint8_t*)players_197F98);
+              v6 = (k + 3753 * i + (uint8_t*)players_197F98);
               if ( v6[1412] )
               {
                 if ( !v6[1575] && !v6[1591] && !v6[1583] && v5->personality != 5 )

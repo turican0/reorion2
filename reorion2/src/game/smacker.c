@@ -1055,7 +1055,7 @@ LABEL_42:
       v50 += 5;
       dword_18A670 = v50[2];
       v44 = *(_DWORD **)v50;
-      dword_18A6A0 = (_WORD *)(v50 + 3);
+      dword_18A6A0 = (v50 + 3);
       a3 = v44;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -4153,7 +4153,7 @@ LABEL_166880:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (_WORD *)(p + 3);
+      dword_18A6A0 = (p + 3);
     }
     // loc_167023
     if ( dword_18A670 == 0 )
@@ -4314,7 +4314,7 @@ LABEL_1671EA:
       p += 5;
       dword_18A670 = p[2];
       edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-      dword_18A6A0 = (_WORD *)(p + 3);
+      dword_18A6A0 = (p + 3);
     }
     // loc_167303
     if ( dword_18A670 == 0 )
@@ -4439,7 +4439,7 @@ SmkFrameStatus sub_167040(int a1)
         dword_18A670 = p[2];
         // 32-bit stored pointer - widen explicitly (x64 pointer-width class)
         edi = (_DWORD *)(uintptr_t)*(uint32_t *)p;
-        dword_18A6A0 = (_WORD *)(p + 3);
+        dword_18A6A0 = (p + 3);
       }
       // loc_167173
       if ( dword_18A670 == 0 )
@@ -4679,7 +4679,7 @@ LABEL_27:
         v40 = (int **)((char *)g_smkFrameOutput + dword_18A660);
         *(unsigned int *)v40 = rowEbx0;
         v41 = (int **)((char *)v40 + dword_18A660);
-        *(unsigned int *)v41 = rowEax1;
+        *v41 = rowEax1;
         v43 = (int **)((char *)v41 + dword_18A660);
         *(unsigned int *)v43 = rowEbx1;
       }
@@ -4717,7 +4717,7 @@ LABEL_42:
       v46 += 5;
       dword_18A670 = v46[2];
       v42 = *(_DWORD **)v46;
-      dword_18A6A0 = (_WORD *)(v46 + 3);
+      dword_18A6A0 = (v46 + 3);
       g_smkFrameOutput = v42;
       if ( dword_18A670 )
         goto LABEL_34;
@@ -4979,7 +4979,7 @@ LABEL_19:
     v18 += 5;
     dword_18A670 = v18[2];
     v15 = *(_DWORD *)v18;
-    dword_18A6A0 = (_WORD *)(v18 + 3);
+    dword_18A6A0 = (v18 + 3);
     if ( dword_18A670 )
     {
       g_smkBlockTypeSymbol = (g_smkBlockTypeSymbol & 0xFFFF) | (HIWORD(v36) << 16);

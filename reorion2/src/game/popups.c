@@ -727,7 +727,7 @@ char HireLeaderDialog_C7ADA(int a1)
   v3 = 17 * (int16_t)sub_C5FB0(a1);
   v27 = 0;
   v4 = 0;
-  LOWORD(v3) = *(uint8_t *)((uint8_t*)planets_1930D4 + v3 + 2);
+  LOWORD(v3) = *((uint8_t*)planets_1930D4 + v3 + 2);
   word_1831B0 = v1;
   v26 = v3;
   v25[0] = -1566465889;
@@ -750,7 +750,7 @@ char HireLeaderDialog_C7ADA(int a1)
   if ( (int16_t)v26 == -1 )
   {
     v7 = 17 * colonies_192B18[(int16_t)PickRandomPlayerColony_C5F5C(v1)].planet;
-    LOWORD(v7) = *(uint8_t *)((uint8_t*)planets_1930D4 + v7 + 2);
+    LOWORD(v7) = *((uint8_t*)planets_1930D4 + v7 + 2);
     v26 = v7;
   }
   dword_19F82C = (int16_t)v26;
@@ -2405,7 +2405,7 @@ char FormatColonyBonuses_C9FC4( int a1)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = a1;
   sub_CDBD9();
-  sub_E5430(&players_197F98[currentPlayer_19999C], (_BYTE *)(17 * v2 + (uint8_t*)planets_1930D4), v29);
+  sub_E5430(&players_197F98[currentPlayer_19999C], (17 * v2 + (uint8_t*)planets_1930D4), v29);
   v20 = GetPlanetName_77B28(v2);
   v3 = (char *)GetEString_CDF5C(209);
   v4 = &v28[sprintf(v28, v3, v20)];
@@ -2549,7 +2549,7 @@ void FormatColonyInfo_CA16D( int a1, int a2)
       return;
     }
     v85 = &players_197F98[currentPlayer_19999C];
-    sub_E5430(v85, (_BYTE *)((uint8_t*)&planets_1930D4[v4]), v81);
+    sub_E5430(v85, ((uint8_t*)&planets_1930D4[v4]), v81);
     v58 = GetPlanetName_77B28(a1);
     v5 = (char *)GetEString_CDF5C(82);
     v6 = v2 + sprintf(v2, v5, &unk_179E6E, v58);
@@ -2745,7 +2745,7 @@ int16_t sub_CA7CF(int a1, int a2, _BYTE *a3, _BYTE *a4, int a5, int a6, int a7, 
   *(_DWORD *)(a1 + 27) = a2;
   sub_CA6FB((int16_t *)dword_1A11AC, a3, a4, a5, a6, a7, a8);
   v9 = dword_1A11AC;
-  *(_WORD *)(a1 + 15) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 8);
+  *(_WORD *)(a1 + 15) -= *(_WORD *)(dword_1A11AC->unknown27 + 8);
   result = *(_WORD *)(v9->unknown27 + 10);
   *(_WORD *)(a1 + 13) -= result;
   return result;
@@ -2861,10 +2861,10 @@ int sub_CA85C(type_bombardment *bombing, _WORD *a2, int16_t *a3, int16_t *a4)
           v31 = *(_WORD *)dword_1A11AC;
           v22 = (uint16_t)dword_1A11AC->unknown43;
           v32 = dword_1A11AC->unknown11;
-          dword_1A11AC->unknown27 = (uint32_t)dword_1A11AC->unknown27;
+          dword_1A11AC->unknown27 = dword_1A11AC->unknown27;
           sub_CA6FB((int16_t *)((int)(intptr_t)v21), ((_BYTE *)(uintptr_t)v21->unknown31), ((_BYTE *)(uintptr_t)v21->unknown35), v21->unknown39, v31, v22, v32);
           v23 = ((int)(intptr_t)dword_1A11AC);
-          *(_WORD *)((uint8_t*)v21 + 15) -= *(_WORD *)((uint32_t)dword_1A11AC->unknown27 + 8);
+          *(_WORD *)((uint8_t*)v21 + 15) -= *(_WORD *)(dword_1A11AC->unknown27 + 8);
           LOWORD(v23) = *(_WORD *)(*(_DWORD *)(v23 + 27) + 10);
           redrawBackground_182ACA = 1;
           v21->unknown13 -= v23;
@@ -3527,7 +3527,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
   }
   else if ( a2 == 1 )
   {
-    a4 = (int *)(intptr_t)(uint32_t)dword_1A11AC->unknown27;
+    a4 = (int *)(intptr_t)dword_1A11AC->unknown27;
     LOWORD(v7) = *(_WORD *)((char *)a4 + 3);
     v23 = v7;
     LOWORD(v7) = *((_WORD *)a4 + 3);
@@ -3541,7 +3541,7 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
     *((_BYTE *)a4 + 65) = 0;
     *((_BYTE *)a4 + 66) = 0;
   }
-  SetRandomSeed_124820((uint32_t)dword_1A11AC->unknown39);
+  SetRandomSeed_124820(dword_1A11AC->unknown39);
   word_1A1230 = a2;
   while ( 1 )
   {
@@ -3558,8 +3558,8 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
         v30 = 1;
       do
       {
-        if ( *(_BYTE *)((uint32_t)dword_1A11AC->unknown31 + 22) < 4u
-          && *(_BYTE *)((uint32_t)dword_1A11AC->unknown35 + 22) < 4u
+        if ( *(_BYTE *)(dword_1A11AC->unknown31 + 22) < 4u
+          && *(_BYTE *)(dword_1A11AC->unknown35 + 22) < 4u
           && v29 )
         {
           if ( !(word_1828CC % 10) || v30 )
@@ -3571,8 +3571,8 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
             v9 = GetRandomSeed_12484C();
             sub_CA6FB(
               (int16_t *)dword_1A11AC,
-              (_BYTE *)(intptr_t)(uint32_t)dword_1A11AC->unknown31,
-              (_BYTE *)(intptr_t)(uint32_t)dword_1A11AC->unknown35,
+              (_BYTE *)(intptr_t)dword_1A11AC->unknown31,
+              (_BYTE *)(intptr_t)dword_1A11AC->unknown35,
               v9,
               v15,
               v16,
@@ -3592,8 +3592,8 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
         }
       }
       while ( v30
-           && *(_BYTE *)((uint32_t)dword_1A11AC->unknown31 + 22) < 4u
-           && *(_BYTE *)((uint32_t)dword_1A11AC->unknown35 + 22) < 4u );
+           && *(_BYTE *)(dword_1A11AC->unknown31 + 22) < 4u
+           && *(_BYTE *)(dword_1A11AC->unknown35 + 22) < 4u );
     }
     else if ( a2 == 1 )
     {
@@ -3607,11 +3607,11 @@ int OrbitalAttackScreen_CBAD0(int a1, int a2, int a3, int *a4)
     TogglePagesWithAudio_1077D(0, 0, 0, 0);
     if ( a2 == 2 )
     {
-      a4 = (int *)(intptr_t)(uint32_t)dword_1A11AC->unknown31;
-      if ( *((_BYTE *)a4 + 22) >= 4u || *(_BYTE *)((uint32_t)dword_1A11AC->unknown35 + 22) >= 4u )
+      a4 = (int *)(intptr_t)dword_1A11AC->unknown31;
+      if ( *((_BYTE *)a4 + 22) >= 4u || *(_BYTE *)(dword_1A11AC->unknown35 + 22) >= 4u )
       {
         a4 = (int *)((int)(intptr_t)dword_1A11AC);
-        v12 = (int16_t *)(intptr_t)(uint32_t)dword_1A11AC->unknown31;
+        v12 = (int16_t *)(intptr_t)dword_1A11AC->unknown31;
         v19 = 3753 * *v12 + (uint8_t*)players_197F98 + 21;
         if ( *((_BYTE *)v12 + 22) >= 4u )
         {
@@ -4476,7 +4476,7 @@ void sub_CCE2E()
   v16 = (_WORD *)dword_1A12C8;
   v17 = GetEString_CDF5C(12);
   word_1A1348 = (uint16_t)AddButtonField_1151B0(word_1831D4 + 100, word_1831D6 + 386, v17, v16, v25, 40);
-  v26 = g_orion150 ? (_BYTE *)Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 CD302: " " */
+  v26 = g_orion150 ? Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 CD302: " " */
   v18 = (_WORD *)dword_1A12CC;
   v19 = GetEString_CDF5C(12);
   v20 = (int16_t)(word_1831D6 + 387);

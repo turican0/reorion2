@@ -794,7 +794,7 @@ _BYTE* AllocGameTables_10CB5(int a1, int a2)
     // puvodni "LABEL_7" - spolecne pokracovani pro vsechny tri vetve vyse
     dword_192EE8 = PoolAllocFallback_110C62(10240);
     dword_193068 = (uint8_t*)PoolAllocFallback_110C62(20);
-    MemClear_127776((_BYTE*)dword_193068, 0x14u);
+    MemClear_127776(dword_193068, 0x14u);
     stars_19306C = (type_star*)PoolAllocFallback_110C62(8136);
     MemClear_127776((_BYTE*)stars_19306C, 0x1FC8u);
     ships_197F9C = (type_ship*)PoolAllocFallback_110C62(64500);
@@ -1032,8 +1032,8 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   fread(v49, v34, 1, v10);
   if ( g_orion150 )   /* 1.50 0114B7: the file stays open for sub_1FEADB, sub_1E1ED8 (115ED) closes it */
   {
-    *(int32_t *)Hook150_Eseg(0x23FC5A) = (int32_t)v10;
-    v35 = (int32_t)v10;
+    *(int32_t *)Hook150_Eseg(0x23FC5A) = v10;
+    v35 = v10;
   }
   else
   v35 = fclose(v10);
@@ -1080,7 +1080,7 @@ char LoadGame_10E2F(int a1, int a2, int a3, int a4)
   v46 = 0;
   while ( v45 < numPlayers_199998 )
   {
-    for ( ii = 0; ii < numPlayers_199998; *(_BYTE *)(v46 + (uint8_t*)players_197F98 + ii + 2198) = -1 )
+    for ( ii = 0; ii < numPlayers_199998; *(v46 + (uint8_t*)players_197F98 + ii + 2198) = -1 )
       ++ii;
     v46 += 3753;
     ++v45;
@@ -1231,7 +1231,7 @@ void SaveGame_1160B(int a1, int a2, int a3, int a4)
   {
     strcpy(v28, "Error saving game.\n");
     v8 = sub_129C88();
-    v9 = (char *)strerror(*v8);
+    v9 = strerror(*v8);
     v10 = v28;
     while ( *v10 )
       ++v10;
@@ -1659,15 +1659,15 @@ char sub_122CC()
   while ( v1 > (uint8_t*)stars_19306C )
   {
     v1 -= 113;
-    if ( *(_BYTE *)(v1 + 40) == 9 )
+    if ( *(v1 + 40) == 9 )
     {
       v2 = Random_1247A0(5u) + 9;
       v3 = PickRandomStarPlanet_7C94E((int)(v1 - (uint8_t*)stars_19306C) / 113);
       ships_197F9C[numShips_199994].owner = 8;
       sub_A16BF(v2, (int)(v1 - (uint8_t*)stars_19306C) / 113, 0);
-      *(_BYTE *)(v1 + 40) = *(_BYTE *)(v1 + 100);
+      *(v1 + 40) = *(v1 + 100);
       v4 = &planets_1930D4[v3];
-      *(_BYTE *)(v1 + 100) = 0;
+      *(v1 + 100) = 0;
       result = UpgradeGuardedPlanet_7C9EE(v4, v2);
     }
   }
@@ -1720,7 +1720,7 @@ int ClearColonies_1241A()
     result = 361 * numColonies_199996;
     v1 = colonies_192B18;
     *(_WORD *)((uint8_t*)colonies_192B18 + result + 2) = -1;
-    *(_BYTE *)((uint8_t*)v1 + result) = -1;
+    *((uint8_t*)v1 + result) = -1;
     ++numColonies_199996;
     *(_WORD *)((uint8_t*)v1 + result + 4) = -1;
   }
@@ -2101,9 +2101,9 @@ void sub_12983(int16_t *a1)
       *(_BYTE *)(v11 + 37) = v45;
       v42 = (int16_t *)(v11 + 21);
       strcpy((char *)(v11 + 21), (char *)dword_192630[v45]);
-      MemCopy_12779E((_BYTE *)(v44 + (uint8_t*)players_197F98 + 2207), (_BYTE *)dword_19B7DC[v45], 0x1Fu);
+      MemCopy_12779E((v44 + (uint8_t*)players_197F98 + 2207), (_BYTE *)dword_19B7DC[v45], 0x1Fu);
       v12 = (_BYTE *)dword_19B7DC[v45];
-      v13 = MemCopy_12779E((_BYTE *)(v44 + (uint8_t*)players_197F98 + 2238), v12, 0x1Fu);
+      v13 = MemCopy_12779E((v44 + (uint8_t*)players_197F98 + 2238), v12, 0x1Fu);
       ServiceAudioTick_FE8BE((int)v13, (int)v12, 31, v42);
       v14 = sub_150FB((int16_t)i);
       ServiceAudioTick_FE8BE(v14, (int)v12, 31, v42);
@@ -2362,7 +2362,7 @@ int sub_12E08( int a1, int a2)
   v22 = 8 * v20->design.size;
   v23 = Random_1247A0(8u) - 1 + v22;
   result = 129 * numShips_199994++;
-  *(_BYTE *)((uint8_t*)ships_197F9C + result + 92) = v23;
+  *((uint8_t*)ships_197F9C + result + 92) = v23;
   return result;
 }
 
@@ -3104,7 +3104,7 @@ LABEL_56:
   *(_BYTE *)(v26 + 224) = v27[*(int16_t *)(v26 + 2)].unknown2;
   v28 = 17 * *(int16_t *)(v26 + 2);
   v26 += 231;
-  *(_BYTE *)(v26 - 5) = *(_BYTE *)((uint8_t*)v27 + v28 + 8);
+  *(_BYTE *)(v26 - 5) = *((uint8_t*)v27 + v28 + 8);
   *(_WORD *)(v26 + 73) = 3;
   memset(v26, 0, 8);
   return (unsigned int)memset(v25 + (uint8_t*)colonies_192B18 + 239, 0, 4);
@@ -3491,7 +3491,7 @@ void RemoveColonyBuilding_145EA( int a1, unsigned int a2, int a3)
           for ( i = 0; (int16_t)i < 7; ++i )
           {
             v12 = colonies_192B18[a1].buildQueue[(int16_t)i];
-            if ( v12 <= -100 && *(_BYTE *)(-129 * (v12 + 100) + (uint8_t*)ships_197F9C + 17) == 2 )
+            if ( v12 <= -100 && *(-129 * (v12 + 100) + (uint8_t*)ships_197F9C + 17) == 2 )
               RemoveBuildQueueItem_B1E19(a1, i--);
           }
           return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x145E4 je epilog funkce */
@@ -3512,7 +3512,7 @@ LABEL_20:
         for ( j = 0; (int16_t)j < 7; ++j )
         {
           v9 = colonies_192B18[a1].buildQueue[(int16_t)j];
-          if ( v9 <= -100 && *(_BYTE *)(-129 * (v9 + 100) + (uint8_t*)ships_197F9C + 16) >= 2u )
+          if ( v9 <= -100 && *(-129 * (v9 + 100) + (uint8_t*)ships_197F9C + 16) >= 2u )
             RemoveBuildQueueItem_B1E19(a1, j--);
         }
 LABEL_26:

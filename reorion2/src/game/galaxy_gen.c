@@ -278,8 +278,8 @@ static void EnsureHomeSystemPlanets_7B11A_body(int a1)
     v8 = numPlanets_1999A2;
     numPlanets_1999A2 = *(_WORD *)(pStar + 74);
     pPlanet = (uint8_t *)&planets_1930D4[numPlanets_1999A2];
-    *(_BYTE *)(pPlanet + 4) = 3;
-    *(_BYTE *)(pPlanet + 3) = v6;
+    *(pPlanet + 4) = 3;
+    *(pPlanet + 3) = v6;
     GeneratePlanetAttributes_8C5D7(a1);
     numPlanets_1999A2 = v8;
   }
@@ -346,8 +346,8 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
         v8 = numPlanets_1999A2;
         numPlanets_1999A2 = *(_WORD *)(pStar + 74);
         pPlanet = (uint8_t *)&planets_1930D4[numPlanets_1999A2];
-        *(_BYTE *)(pPlanet + 4) = 3;
-        *(_BYTE *)(pPlanet + 3) = v6;
+        *(pPlanet + 4) = 3;
+        *(pPlanet + 3) = v6;
         GeneratePlanetAttributes_8C5D7(a1);
         numPlanets_1999A2 = v8;
       }
@@ -1305,7 +1305,7 @@ int CreatePlanetAtOrbit_7C3C4( int a1, int a2, int a3, int a4)
   memset(v7 + (uint8_t*)planets_1930D4, 0, 17);
   v8 = planets_1930D4;
   planets_1930D4[a2].type = 3;
-  *(_BYTE *)((uint8_t*)v8 + v7 + 3) = a3;
+  *((uint8_t*)v8 + v7 + 3) = a3;
   GeneratePlanetAttributes_8C5D7(a1);
   byte_19C31A = 0;
   if ( a2 == numPlanets_1999A2 && (v9 = (uint8_t *)&stars_19306C[a1] + 2 * a3, *(int16_t *)(v9 + 74) >= 0) )
@@ -1792,7 +1792,7 @@ char sub_7CB7C(type_star *a1, int a2)
         if ( v5 > -1 )
         {
           v5 *= 17;
-          *(_BYTE *)((uint8_t*)planets_1930D4 + v5 + 15) = 0;
+          *((uint8_t*)planets_1930D4 + v5 + 15) = 0;
         }
       }
     }

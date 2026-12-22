@@ -310,8 +310,8 @@ void sub_7ABD7()
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     v1 = &players_197F98[i];
-    if ( v1->objective != 100 && (uint8_t)v1->picture < 0x14u )
-      strcpy(((_BYTE *)v1) + 21, (char *)dword_192630[(uint8_t)v1->picture]);
+    if ( v1->objective != 100 && v1->picture < 0x14u )
+      strcpy(((_BYTE *)v1) + 21, (char *)dword_192630[v1->picture]);
   }
 }
 

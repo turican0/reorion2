@@ -126,25 +126,25 @@ int DrawColonyBuiltInfo_B953E( int a1)
     }
     if ( language_199CAE == 4 )
     {
-      v22 = dword_18F990[(uint8_t)v5->climate];
-      v8 = (uint8_t)v5->size;
+      v22 = dword_18F990[v5->climate];
+      v8 = v5->size;
       goto LABEL_7;
     }
-    v23 = dword_18F990[(uint8_t)v5->climate];
-    v9 = (uint8_t)v5->size;
+    v23 = dword_18F990[v5->climate];
+    v9 = v5->size;
   }
   else
   {
     v7 = v6;
     if ( language_199CAE == 4 )
     {
-      v8 = (uint8_t)v5->size;
+      v8 = v5->size;
       v22 = (char *)(intptr_t)dword_18F990[colonies_192B18[v7].climate];
 LABEL_7:
       sprintf(v27, "%s, %s", (char *)(intptr_t)dword_192BE0[v8], v22);
       goto LABEL_10;
     }
-    v9 = (uint8_t)v5->size;
+    v9 = v5->size;
     v23 = (char *)(intptr_t)dword_18F990[colonies_192B18[v7].climate];
   }
   v19 = (char *)(intptr_t)dword_192BE0[v9];
@@ -304,7 +304,7 @@ int FindPickedColonist_B9AD7( int a1)
     v3 = &colonies_192B18[a1];
     if ( (int16_t)result >= v3->population )
       break;
-    if ( (*(_BYTE *)((uint8_t*)v3 + 4 * (int16_t)result + 13) & 2) == 0 )
+    if ( (*((uint8_t*)v3 + 4 * (int16_t)result + 13) & 2) == 0 )
       return result;
   }
   return -1;
@@ -324,7 +324,7 @@ int sub_B9B0F( int a1)
     v4 = &colonies_192B18[a1];
     if ( i >= v4->population )
       break;
-    if ( (*(_BYTE *)((uint8_t*)v4 + 4 * i + 13) & 2) == 0 )
+    if ( (*((uint8_t*)v4 + 4 * i + 13) & 2) == 0 )
       ++v2;
   }
   return v2;
@@ -360,7 +360,7 @@ void sub_B9B49(int a1, int a2)
       v9 = &colonies_192B18[word_182974];
       if ( i >= v9->population )
         break;
-      if ( (*(_BYTE *)((uint8_t*)v9 + 4 * i + 13) & 2) == 0 )
+      if ( (*((uint8_t*)v9 + 4 * i + 13) & 2) == 0 )
       {
         v7 = GetColonistIcon_BB4A9(word_182974, i);
         v8 = v5;
@@ -397,7 +397,7 @@ void PickUpColonists_B9C3D( int a1, int a2, int a3)
       if ( (int16_t)v5 >= colonies_192B18[v6].population )
         break;
       if ( sub_B9CE3(a1, a2, a1, v5) )
-        *(_BYTE *)((uint8_t*)&colonies_192B18[v6] + 4 * (int16_t)v5 + 13) &= ~2u;
+        *((uint8_t*)&colonies_192B18[v6] + 4 * (int16_t)v5 + 13) &= ~2u;
       ++v5;
     }
     UpdateColony_E2A70(a1, v5);
@@ -641,7 +641,7 @@ LABEL_28:
           if ( !(_BYTE)v3 )
             return v3;
           v72 = 1;
-          *(_BYTE *)(v70 + (uint8_t *)&colonies_192B18[word_182974] + 13) &= ~2u;
+          *(v70 + (uint8_t *)&colonies_192B18[word_182974] + 13) &= ~2u;
         }
         ++v71;
         sub_FF116((char *)(361 * word_182974 + (uint8_t*)colonies_192B18), v5, &colonies_192B18[v57], 361 * word_182974);
@@ -751,7 +751,7 @@ LABEL_28:
     v69 = v56;
     if ( v56 == -1 || (v68 = 361 * word_182974, *(_DWORD *)((uint8_t*)colonies_192B18 + v68 + 4 * v5 + 12) << 23 >> 30 == v56) )
     {
-      *(_BYTE *)(361 * word_182974 + (uint8_t*)colonies_192B18 + 4 * v5 + 13) |= 2u;
+      *(361 * word_182974 + (uint8_t*)colonies_192B18 + 4 * v5 + 13) |= 2u;
     }
     else
     {
@@ -1435,7 +1435,7 @@ int UpdateColonyScreen_BB1A6( int a1, int a2)
       v4 = &colonies_192B18[a1];
       if ( (int16_t)result >= v4->population )
         break;
-      if ( (*(_BYTE *)((uint8_t*)v4 + 4 * (int16_t)result + 13) & 2) == 0 )
+      if ( (*((uint8_t*)v4 + 4 * (int16_t)result + 13) & 2) == 0 )
         word_182AC6 = result;
     }
   }
@@ -1595,7 +1595,7 @@ int GetColonistIcon_BB4A9( int a1, int a2)
   v7 = colonies_192B18[v3].colonists[a2] << 23 >> 30;
   v8 = GetColonistKind_BCACF(a1, a2);
   v5 = players_197F98[GetColonistOwner_BADCC(a1, a2)].picture;
-  if ( (*(_BYTE *)((uint8_t*)&colonies_192B18[v3] + 4 * v4 + 13) & 4) != 0 )
+  if ( (*((uint8_t*)&colonies_192B18[v3] + 4 * v4 + 13) & 4) != 0 )
     return LbxCacheLoad_127C27(aRaceiconLbx, (int16_t)(13 * v5 + 12), lbxCachePool_193174);
   else
     return GetColonistPicture_BB54D(v7, v8, v5);
@@ -2879,7 +2879,7 @@ int16_t sub_BC972( int a1, int a2, int a3, int a4, int a5, int a6)
     if ( ((uint16_t)GetColonistKind_BCACF(a1, i) == a3 || a3 == -1)
       && (colonies_192B18[a1].colonists[i] << 23 >> 30 == a2 || a2 == -1)
       && (colonies_192B18[a1].colonists[i] << 21 >> 31 == a6 || a6 == -1)
-      && (*(_BYTE *)(361 * a1 + (uint8_t*)colonies_192B18 + 4 * i + 13) & 2) != 0 )
+      && (*(361 * a1 + (uint8_t*)colonies_192B18 + 4 * i + 13) & 2) != 0 )
     {
       ++word_19F9FA;
     }
@@ -4135,8 +4135,8 @@ unsigned int sub_BE44A()
   qmemcpy(v6, dword_BA784, sizeof(v6));
   for ( i = 70; i != -2; i -= 2 )
   {
-    v1 = (uint8_t)v6[i];
-    v2 = (uint8_t)v6[i + 1];
+    v1 = v6[i];
+    v2 = v6[i + 1];
     result = 24 * v1 + 4 * v2;
     v7 = 12 * v1 + 2 * v2;
     if ( *(int *)((char *)dword_182AFD + result) )
@@ -4441,8 +4441,8 @@ int16_t sub_BEBAE( int a1, _WORD *a2, _WORD *a3)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(v4, dword_BA7CC, sizeof(v4));
-  *a2 = (uint8_t)v4[2 * a1];
-  result = (uint8_t)v4[2 * a1 + 1];
+  *a2 = v4[2 * a1];
+  result = v4[2 * a1 + 1];
   *a3 = result;
   return result;
 }
@@ -4684,15 +4684,15 @@ unsigned int sub_BF01B(int a1, int a2)
   word_182AE1 = -1000;
   v2 = (_BYTE *)GetEString_CDF5C(135);
   word_182AD3 = AddHotKey_114C72(v2, a2);
-  v3 = g_orion150 ? (_BYTE *)Hook150_Ecode(0x1E021C) : (_BYTE *)GetEString_CDF5C(139);   /* 1.50 BF04A: "," */
+  v3 = g_orion150 ? Hook150_Ecode(0x1E021C) : (_BYTE *)GetEString_CDF5C(139);   /* 1.50 BF04A: "," */
   word_182ADB = AddHotKey_114C72(v3, a2);
-  v4 = g_orion150 ? (_BYTE *)Hook150_Ecode(0x1E021E) : (_BYTE *)GetEString_CDF5C(140);   /* 1.50 BF05F: "." */
+  v4 = g_orion150 ? Hook150_Ecode(0x1E021E) : (_BYTE *)GetEString_CDF5C(140);   /* 1.50 BF05F: "." */
   word_182ADD = AddHotKey_114C72(v4, a2);
   v5 = GetEString_CDF5C(245);
   word_182AF5 = sub_11ADB4(v5, a2);
   v6 = GetEString_CDF5C(536);
   word_182AF7 = sub_11ADB4(v6, a2);
-  v29 = g_orion150 ? (_BYTE *)Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 BF09B: " " */
+  v29 = g_orion150 ? Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 BF09B: " " */
   v7 = (_WORD *)LoadColonyGraphic_BBA8E(21);
   v8 = GetEString_CDF5C(12);
   word_182AD1 = (uint16_t)AddButtonField_1151B0(556, 459, v8, v7, v29, 40);

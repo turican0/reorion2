@@ -342,7 +342,7 @@ void sub_111F3E()
       /* DOCASNA SONDA (vlna 107): odkud je handle 0x01010101? */
       PortDebug_CrashLog("AIL init: drv=0x%X  +92=0x%X  +96=%d  h1=0x%X h2=0x%X h16=0x%X",
                          (unsigned)dword_184388,
-                         (unsigned)*(_DWORD *)((uintptr_t)dword_184388 + 92),
+                         *(_DWORD *)((uintptr_t)dword_184388 + 92),
                          *(int *)((uintptr_t)dword_184388 + 96),
                          (unsigned)dword_1B0670[1], (unsigned)dword_1B0670[2],
                          (unsigned)dword_1B0670[16]);

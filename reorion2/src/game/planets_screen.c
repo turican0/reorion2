@@ -480,7 +480,7 @@ _BOOL1 sub_9AAED( int a1)
         else
         {
           v8 = shipListEntries_1975D4[v7].ship;
-          if ( (int16_t)ships_197F9C[v8].star == v10 && GetShipOwner_77FF5(v8) != currentPlayer_19999C )
+          if ( ships_197F9C[v8].star == v10 && GetShipOwner_77FF5(v8) != currentPlayer_19999C )
           {
             v6 = 1;
             v1 = 1;
@@ -2203,7 +2203,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
       if ( (int16_t)v6 != -1 )
         goto LABEL_20;
       v6 = 17 * players_197F98[currentPlayer_19999C].homePlayerId;
-      LOWORD(v6) = *(uint8_t *)((uint8_t*)planets_1930D4 + v6 + 2);
+      LOWORD(v6) = *((uint8_t*)planets_1930D4 + v6 + 2);
     }
     v25 = v6;
 LABEL_20:
@@ -2285,7 +2285,7 @@ void sub_9CFA8()
     v1 = 28 * i;
     v2 = dword_19C5A0;
     dword_19C5A0[0].unknown26[v1] = -1;
-    *(_BYTE *)((uint8_t*)v2 + v1 + 27) = -1;
+    *((uint8_t*)v2 + v1 + 27) = -1;
   }
   for ( j = 0; j < numShips_199994; ++j )
   {
@@ -2533,12 +2533,12 @@ void PlanetsScreen_9D252()
       if ( byte_19C5EA || sub_9B7EB() )
         sub_99AFA();
     }
-    if ( (_WORD)v10 == (uint16_t)dword_19C598->unknown124 && dword_1975C4->unknown8 > 8 )
+    if ( (_WORD)v10 == dword_19C598->unknown124 && dword_1975C4->unknown8 > 8 )
     {
       ScrollBarDown_A01C6((int16_t *)dword_1975C4);
       v31 = -1;
     }
-    if ( (_WORD)v10 == (uint16_t)dword_19C598->unknown126 && dword_1975C4->unknown8 > 8 )
+    if ( (_WORD)v10 == dword_19C598->unknown126 && dword_1975C4->unknown8 > 8 )
     {
       ScrollBarUp_A015D((int16_t *)dword_1975C4);
       v31 = -1;
@@ -2674,7 +2674,7 @@ int sub_9D816( int a1)
   memset(v8, 0, sizeof(v8));
   for ( i = 0; i < 8; ++i )
   {
-    if ( i != a1 && *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + i + 1551) == 1 )
+    if ( i != a1 && *(3753 * a1 + (uint8_t*)players_197F98 + i + 1551) == 1 )
       v8[i] = 2;
     if ( *(_WORD *)(2 * i + (uint8_t *)&players_197F98[a1] + 498) )
       v8[i] = 5;

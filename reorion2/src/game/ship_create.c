@@ -1297,7 +1297,7 @@ int GetBestShield_5679E( int a1)
     v3 = 1;
     do
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + shieldTypes_17F6A1[(int16_t)v3].tech + 279) == 3 )
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + shieldTypes_17F6A1[(int16_t)v3].tech + 279) == 3 )
         result = v3;
       ++v3;
     }
@@ -1698,7 +1698,7 @@ int16_t sub_56E04(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
         && (specialDevices_17EEE0[i].bonusType == 1)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1725,7 +1725,7 @@ int16_t sub_56E72(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
         && (specialDevices_17EEE0[i].bonusType == 2 || specialDevices_17EEE0[i].bonusType == 7)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1752,7 +1752,7 @@ int16_t sub_56EF0(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
         && (specialDevices_17EEE0[i].bonusType == 3 || specialDevices_17EEE0[i].bonusType == 6)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1779,7 +1779,7 @@ int16_t sub_56F6E(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
         && (specialDevices_17EEE0[i].bonusType == 4 || specialDevices_17EEE0[i].bonusType == 6)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -1806,7 +1806,7 @@ int16_t sub_56FEC(int a1)
   {
     for ( i = 0; i < 39; ++i )
     {
-      if ( *(_BYTE *)(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
+      if ( *(3753 * a1 + (uint8_t*)players_197F98 + specialDevices_17EEE0[i].tech + 279) == 3
         && (specialDevices_17EEE0[i].bonusType == 5 || specialDevices_17EEE0[i].bonusType == 7)
         && specialDevices_17EEE0[i].bonus > v2 )
       {
@@ -2274,49 +2274,49 @@ int sub_57A02(uint8_t *a1, int a2)
 
   MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192674);
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 21) = 5;
+  *(a1 + 17) = 0;
+  *(a1 + 18) = 0;
+  *(a1 + 21) = 5;
   if ( a2 )
   {
-    *(_BYTE *)(a1 + 16) = 4;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 20) = 1;
+    *(a1 + 16) = 4;
+    *(a1 + 22) = 0;
+    *(a1 + 20) = 1;
     result = GetBestDrive_56726(12);
     *(_WORD *)(a1 + 28) = 41;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 4;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 20;
-    *(_BYTE *)(a1 + 31) = 20;
-    *(_BYTE *)(a1 + 19) = result;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 20;
+    *(a1 + 31) = 20;
+    *(a1 + 19) = result;
     *(_WORD *)(a1 + 36) = 40;
-    *(_BYTE *)(a1 + 40) = 15;
+    *(a1 + 40) = 15;
     *(_WORD *)(a1 + 41) = 0x4000;
-    *(_BYTE *)(a1 + 43) = 0;
-    *(_BYTE *)(a1 + 38) = 1;
-    *(_BYTE *)(a1 + 39) = 1;
+    *(a1 + 43) = 0;
+    *(a1 + 38) = 1;
+    *(a1 + 39) = 1;
     if ( g_orion150 )   /* 1.50 057A8B: sub_1E4A69 - a third weapon from 23E10E */
       Hook150_Slot(a1 + 44, 0x23E10E);
-    v5 = driveTypes_17FE70[*(uint8_t *)(a1 + 19)].combatSpeed[*(uint8_t *)(a1 + 16)] + 4;
-    *(_BYTE *)(a1 + 92) = 10;
+    v5 = driveTypes_17FE70[*(a1 + 19)].combatSpeed[*(a1 + 16)] + 4;
+    *(a1 + 92) = 10;
   }
   else
   {
-    *(_BYTE *)(a1 + 16) = 2;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 20) = 0;
+    *(a1 + 16) = 2;
+    *(a1 + 22) = 0;
+    *(a1 + 20) = 0;
     *(_WORD *)(a1 + 28) = 41;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 4;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 8;
-    *(_BYTE *)(a1 + 31) = 8;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 8;
+    *(a1 + 31) = 8;
     *(_WORD *)(a1 + 36) = 40;
-    *(_BYTE *)(a1 + 40) = 15;
-    *(_BYTE *)(a1 + 43) = 0;
-    *(_BYTE *)(a1 + 39) = 1;
-    *(_BYTE *)(a1 + 38) = 1;
+    *(a1 + 40) = 15;
+    *(a1 + 43) = 0;
+    *(a1 + 39) = 1;
+    *(a1 + 38) = 1;
     *(_WORD *)(a1 + 41) = 0;
     if ( g_orion150 )   /* 1.50 057AE4: sub_1E4A26 - mods word 23E0F6, a third weapon from 23E0FA */
     {
@@ -2324,11 +2324,11 @@ int sub_57A02(uint8_t *a1, int a2)
       Hook150_Slot(a1 + 44, 0x23E0FA);
     }
     result = GetBestDrive_56726(12);
-    v5 = driveTypes_17FE70[(int16_t)result].combatSpeed[*(uint8_t *)(a1 + 16)] + 4;
-    *(_BYTE *)(a1 + 92) = 22;
+    v5 = driveTypes_17FE70[(int16_t)result].combatSpeed[*(a1 + 16)] + 4;
+    *(a1 + 92) = 22;
   }
-  *(_BYTE *)(a1 + 96) = v5;
-  *(_BYTE *)(a1 + 93) = 12;
+  *(a1 + 96) = v5;
+  *(a1 + 93) = 12;
   *(_WORD *)(a1 + 94) = 0;
   return result;
 }
@@ -2351,45 +2351,45 @@ int sub_57B1C(uint8_t *a1, int a2)
 
   MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_19267C);
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 21) = 2;
+  *(a1 + 17) = 0;
+  *(a1 + 18) = 0;
+  *(a1 + 21) = 2;
   if ( a2 )
   {
-    *(_BYTE *)(a1 + 16) = 4;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = GetBestDrive_56726(14);
-    v4 = *(uint8_t *)(a1 + 19);
-    *(_BYTE *)(a1 + 20) = 1;
+    *(a1 + 16) = 4;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = GetBestDrive_56726(14);
+    v4 = *(a1 + 19);
+    *(a1 + 20) = 1;
     *(_WORD *)(a1 + 28) = 43;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 2;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 5;
-    v5 = *(uint8_t *)(a1 + 16);
-    *(_BYTE *)(a1 + 31) = 5;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 5;
+    v5 = *(a1 + 16);
+    *(a1 + 31) = 5;
     v6 = driveTypes_17FE70[v4].combatSpeed[v5];
-    *(_BYTE *)(a1 + 92) = 12;
+    *(a1 + 92) = 12;
   }
   else
   {
-    *(_BYTE *)(a1 + 16) = 2;
+    *(a1 + 16) = 2;
     v7 = GetBestArmor_5685F(14);   /* wave 182: result was dropped */
-    *(_BYTE *)(a1 + 20) = 0;
+    *(a1 + 20) = 0;
     *(_WORD *)(a1 + 28) = 43;
-    *(_BYTE *)(a1 + 32) = 15;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 3;
-    *(_BYTE *)(a1 + 31) = 3;
-    *(_BYTE *)(a1 + 22) = v7;
+    *(a1 + 32) = 15;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 3;
+    *(a1 + 31) = 3;
+    *(a1 + 22) = v7;
     *(_WORD *)(a1 + 33) = g_orion150 ? *(_WORD *)Hook150_Eseg(0x23E11C) : 0;   /* 1.50 057BC9: sub_1E4A16 */
-    v6 = driveTypes_17FE70[(int16_t)GetBestDrive_56726(14)].combatSpeed[*(uint8_t *)(a1 + 16)];
-    *(_BYTE *)(a1 + 92) = 24;
+    v6 = driveTypes_17FE70[(int16_t)GetBestDrive_56726(14)].combatSpeed[*(a1 + 16)];
+    *(a1 + 92) = 24;
   }
-  *(_BYTE *)(a1 + 96) = v6;
+  *(a1 + 96) = v6;
   result = SetBit_127712(a1 + 23, 0xAu);
   *(_WORD *)(a1 + 94) = 0;
-  *(_BYTE *)(a1 + 93) = 14;
+  *(a1 + 93) = 14;
   return result;
 }
 
@@ -2411,44 +2411,44 @@ int sub_57C0B(uint8_t *a1, int a2)
   strcpy((char *)a1, (char *)dword_19266C);
   if ( a2 )
   {
-    *(_BYTE *)(a1 + 16) = 3;
-    *(_BYTE *)(a1 + 17) = 0;
-    *(_BYTE *)(a1 + 18) = 0;
-    *(_BYTE *)(a1 + 19) = GetBestDrive_56726(10);
-    v4 = 46 * *(uint8_t *)(a1 + 19);
-    *(_BYTE *)(a1 + 21) = 2;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 20) = 1;
+    *(a1 + 16) = 3;
+    *(a1 + 17) = 0;
+    *(a1 + 18) = 0;
+    *(a1 + 19) = GetBestDrive_56726(10);
+    v4 = 46 * *(a1 + 19);
+    *(a1 + 21) = 2;
+    *(a1 + 22) = 0;
+    *(a1 + 20) = 1;
     *(_WORD *)(a1 + 28) = 45;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 0;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 2;
-    *(_BYTE *)(a1 + 31) = 2;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 2;
+    *(a1 + 31) = 2;
     *(_WORD *)(a1 + 36) = 23;
-    *(_BYTE *)(a1 + 40) = 15;
+    *(a1 + 40) = 15;
     *(_WORD *)(a1 + 41) = 0;
-    *(_BYTE *)(a1 + 43) = 10;
-    *(_BYTE *)(a1 + 38) = 5;
-    *(_BYTE *)(a1 + 39) = 5;
-    v5 = *(uint8_t *)(a1 + 16);
-    *(_BYTE *)(a1 + 92) = 8;
+    *(a1 + 43) = 10;
+    *(a1 + 38) = 5;
+    *(a1 + 39) = 5;
+    v5 = *(a1 + 16);
+    *(a1 + 92) = 8;
   }
   else
   {
-    *(_BYTE *)(a1 + 16) = 2;
-    *(_BYTE *)(a1 + 17) = 0;
-    *(_BYTE *)(a1 + 18) = 0;
-    *(_BYTE *)(a1 + 21) = 2;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = 0;
-    *(_BYTE *)(a1 + 20) = 0;
+    *(a1 + 16) = 2;
+    *(a1 + 17) = 0;
+    *(a1 + 18) = 0;
+    *(a1 + 21) = 2;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = 0;
+    *(a1 + 20) = 0;
     *(_WORD *)(a1 + 28) = 45;
-    *(_BYTE *)(a1 + 32) = 15;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 1;
-    *(_BYTE *)(a1 + 31) = 1;
-    *(_BYTE *)(a1 + 92) = 20;
+    *(a1 + 32) = 15;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 1;
+    *(a1 + 31) = 1;
+    *(a1 + 92) = 20;
     *(_WORD *)(a1 + 33) = 0;
     if ( g_orion150 )   /* 1.50 057CD8: sub_1E499C - mods word 23E16E, a second weapon from 23E172 */
     {
@@ -2456,12 +2456,12 @@ int sub_57C0B(uint8_t *a1, int a2)
       Hook150_Slot(a1 + 36, 0x23E172);
     }
     v5 = (int16_t)GetBestDrive_56726(10);
-    v4 = *(uint8_t *)(a1 + 16);
+    v4 = *(a1 + 16);
   }
-  *(_BYTE *)(a1 + 96) = driveTypes_17FE70[v5].combatSpeed[v4];
+  *(a1 + 96) = driveTypes_17FE70[v5].combatSpeed[v4];
   result = SetBit_127712(a1 + 23, 0x27u);
   *(_WORD *)(a1 + 94) = 0;
-  *(_BYTE *)(a1 + 93) = 10;
+  *(a1 + 93) = 10;
   return result;
 }
 
@@ -2482,47 +2482,47 @@ void sub_57D14(uint8_t *a1, int a2)
 
   MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192678);
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 21) = 4;
+  *(a1 + 17) = 0;
+  *(a1 + 18) = 0;
+  *(a1 + 21) = 4;
   if ( a2 )
   {
-    *(_BYTE *)(a1 + 16) = 3;
+    *(a1 + 16) = 3;
     v3 = GetBestDrive_56726(13);
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = v3;
-    *(_BYTE *)(a1 + 20) = 1;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = v3;
+    *(a1 + 20) = 1;
     SetBit_127712(a1 + 23, 0x13u);
-    v4 = *(uint8_t *)(a1 + 19);
+    v4 = *(a1 + 19);
     *(_WORD *)(a1 + 28) = 44;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 0;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 2;
-    v5 = *(uint8_t *)(a1 + 16);
-    *(_BYTE *)(a1 + 31) = 2;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 2;
+    v5 = *(a1 + 16);
+    *(a1 + 31) = 2;
     v6 = driveTypes_17FE70[v4].combatSpeed[v5] + 8;
-    *(_BYTE *)(a1 + 92) = 11;
+    *(a1 + 92) = 11;
   }
   else
   {
-    *(_BYTE *)(a1 + 16) = 2;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = 0;
-    *(_BYTE *)(a1 + 20) = 0;
+    *(a1 + 16) = 2;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = 0;
+    *(a1 + 20) = 0;
     SetBit_127712(a1 + 23, 0x13u);
     *(_WORD *)(a1 + 28) = 44;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 0;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 1;
-    *(_BYTE *)(a1 + 31) = 1;
-    v6 = driveTypes_17FE70[(int16_t)GetBestDrive_56726(13)].combatSpeed[*(uint8_t *)(a1 + 16)] + 8;
-    *(_BYTE *)(a1 + 92) = 23;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 1;
+    *(a1 + 31) = 1;
+    v6 = driveTypes_17FE70[(int16_t)GetBestDrive_56726(13)].combatSpeed[*(a1 + 16)] + 8;
+    *(a1 + 92) = 23;
   }
-  *(_BYTE *)(a1 + 96) = v6;
+  *(a1 + 96) = v6;
   *(_WORD *)(a1 + 94) = 0;
-  *(_BYTE *)(a1 + 93) = 13;
+  *(a1 + 93) = 13;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x56580 je epilog funkce */
 }
 
@@ -2542,58 +2542,58 @@ char sub_57E1B(uint8_t *a1, int a2)
 
   MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192670);
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 0;
-  *(_BYTE *)(a1 + 21) = 5;
+  *(a1 + 17) = 0;
+  *(a1 + 18) = 0;
+  *(a1 + 21) = 5;
   if ( a2 )
   {
-    *(_BYTE *)(a1 + 16) = 4;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = GetBestDrive_56726(11);
-    v4 = *(uint8_t *)(a1 + 19);
-    *(_BYTE *)(a1 + 20) = 1;
+    *(a1 + 16) = 4;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = GetBestDrive_56726(11);
+    v4 = *(a1 + 19);
+    *(a1 + 20) = 1;
     *(_WORD *)(a1 + 28) = 42;
-    *(_BYTE *)(a1 + 32) = 15;
+    *(a1 + 32) = 15;
     *(_WORD *)(a1 + 33) = 2;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 1;
-    *(_BYTE *)(a1 + 31) = 1;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 1;
+    *(a1 + 31) = 1;
     *(_WORD *)(a1 + 36) = 26;
-    *(_BYTE *)(a1 + 40) = 15;
+    *(a1 + 40) = 15;
     *(_WORD *)(a1 + 41) = 0;
-    *(_BYTE *)(a1 + 43) = 10;
-    *(_BYTE *)(a1 + 38) = 5;
-    v5 = *(uint8_t *)(a1 + 16);
-    *(_BYTE *)(a1 + 39) = 5;
+    *(a1 + 43) = 10;
+    *(a1 + 38) = 5;
+    v5 = *(a1 + 16);
+    *(a1 + 39) = 5;
     result = driveTypes_17FE70[v4].combatSpeed[v5];
-    *(_BYTE *)(a1 + 92) = 9;
+    *(a1 + 92) = 9;
   }
   else
   {
-    *(_BYTE *)(a1 + 16) = 2;
-    *(_BYTE *)(a1 + 22) = 0;
-    *(_BYTE *)(a1 + 19) = 0;
-    *(_BYTE *)(a1 + 20) = 0;
+    *(a1 + 16) = 2;
+    *(a1 + 22) = 0;
+    *(a1 + 19) = 0;
+    *(a1 + 20) = 0;
     *(_WORD *)(a1 + 28) = 42;
-    *(_BYTE *)(a1 + 32) = 15;
-    *(_BYTE *)(a1 + 35) = 0;
-    *(_BYTE *)(a1 + 30) = 1;
-    *(_BYTE *)(a1 + 31) = 1;
+    *(a1 + 32) = 15;
+    *(a1 + 35) = 0;
+    *(a1 + 30) = 1;
+    *(a1 + 31) = 1;
     *(_WORD *)(a1 + 36) = 25;
-    *(_BYTE *)(a1 + 40) = 15;
-    *(_BYTE *)(a1 + 43) = 10;
-    *(_BYTE *)(a1 + 38) = 5;
-    *(_BYTE *)(a1 + 39) = 5;
+    *(a1 + 40) = 15;
+    *(a1 + 43) = 10;
+    *(a1 + 38) = 5;
+    *(a1 + 39) = 5;
     *(_WORD *)(a1 + 33) = g_orion150 ? *(_WORD *)Hook150_Eseg(0x23E130) : 0;   /* 1.50 057EF5: sub_1E49DD */
     *(_WORD *)(a1 + 41) = g_orion150 ? *(_WORD *)Hook150_Eseg(0x23E136) : 0;
-    result = driveTypes_17FE70[(int16_t)GetBestDrive_56726(11)].combatSpeed[*(uint8_t *)(a1 + 16)];
-    *(_BYTE *)(a1 + 92) = 21;
+    result = driveTypes_17FE70[(int16_t)GetBestDrive_56726(11)].combatSpeed[*(a1 + 16)];
+    *(a1 + 92) = 21;
   }
-  *(_BYTE *)(a1 + 96) = result;
+  *(a1 + 96) = result;
   if ( g_orion150 && *Hook150_Eseg(0x23CC4C) )   /* 1.50 057F1D: sub_1E49F7 */
     SetBit_127712(a1 + 23, *Hook150_Eseg(0x23CC4C));
   *(_WORD *)(a1 + 94) = 0;
-  *(_BYTE *)(a1 + 93) = 11;
+  *(a1 + 93) = 11;
   return result;
 }
 
@@ -2611,43 +2611,43 @@ void sub_57F2C(uint8_t *a1)
 
   MemClear_127776(a1, 0x63u);
   strcpy((char *)a1, (char *)dword_192668);
-  *(_BYTE *)(a1 + 17) = 0;
-  *(_BYTE *)(a1 + 18) = 3;
-  *(_BYTE *)(a1 + 21) = 5;
-  *(_BYTE *)(a1 + 16) = 4;
-  *(_BYTE *)(a1 + 22) = 6;
-  *(_BYTE *)(a1 + 19) = 0;
-  *(_BYTE *)(a1 + 20) = 0;
+  *(a1 + 17) = 0;
+  *(a1 + 18) = 3;
+  *(a1 + 21) = 5;
+  *(a1 + 16) = 4;
+  *(a1 + 22) = 6;
+  *(a1 + 19) = 0;
+  *(a1 + 20) = 0;
   *(_WORD *)(a1 + 28) = 11;
-  *(_BYTE *)(a1 + 32) = 15;
+  *(a1 + 32) = 15;
   *(_WORD *)(a1 + 33) = 2;
-  *(_BYTE *)(a1 + 35) = 0;
-  *(_BYTE *)(a1 + 30) = 2;
-  *(_BYTE *)(a1 + 31) = 2;
+  *(a1 + 35) = 0;
+  *(a1 + 30) = 2;
+  *(a1 + 31) = 2;
   *(_WORD *)(a1 + 36) = 4;
-  *(_BYTE *)(a1 + 40) = 15;
+  *(a1 + 40) = 15;
   *(_WORD *)(a1 + 41) = 4;
-  *(_BYTE *)(a1 + 43) = 0;
-  *(_BYTE *)(a1 + 38) = 10;
-  *(_BYTE *)(a1 + 39) = 10;
+  *(a1 + 43) = 0;
+  *(a1 + 38) = 10;
+  *(a1 + 39) = 10;
   *(_WORD *)(a1 + 44) = 20;
-  *(_BYTE *)(a1 + 48) = 15;
+  *(a1 + 48) = 15;
   *(_WORD *)(a1 + 49) = 17664;
-  *(_BYTE *)(a1 + 51) = 0;
-  *(_BYTE *)(a1 + 46) = 1;
-  *(_BYTE *)(a1 + 47) = 1;
+  *(a1 + 51) = 0;
+  *(a1 + 46) = 1;
+  *(a1 + 47) = 1;
   *(_WORD *)(a1 + 52) = 20;
-  *(_BYTE *)(a1 + 56) = 15;
+  *(a1 + 56) = 15;
   *(_WORD *)(a1 + 57) = 17664;
-  *(_BYTE *)(a1 + 59) = 0;
-  *(_BYTE *)(a1 + 54) = 1;
-  *(_BYTE *)(a1 + 55) = 1;
+  *(a1 + 59) = 0;
+  *(a1 + 54) = 1;
+  *(a1 + 55) = 1;
   *(_WORD *)(a1 + 60) = 13;
-  *(_BYTE *)(a1 + 64) = 15;
+  *(a1 + 64) = 15;
   *(_WORD *)(a1 + 65) = 0;
-  *(_BYTE *)(a1 + 67) = 0;
-  *(_BYTE *)(a1 + 62) = 2;
-  *(_BYTE *)(a1 + 63) = 2;
+  *(a1 + 67) = 0;
+  *(a1 + 62) = 2;
+  *(a1 + 63) = 2;
   SetBit_127712(a1 + 23, 3u);
   SetBit_127712(a1 + 23, 0xDu);
   SetBit_127712(a1 + 23, 1u);
@@ -2659,10 +2659,10 @@ void sub_57F2C(uint8_t *a1)
   /* wave 184: 5805A..58083 + shared tail 55B09 `mov [ebx+60h], al` - the JUMPOUT
      no-op dropped the Guardian's +96 */
   v_lvl = (int16_t)GetBestDrive_56726(9);
-  *(_BYTE *)(a1 + 92) = 7;
+  *(a1 + 92) = 7;
   *(_WORD *)(a1 + 94) = 0;
-  *(_BYTE *)(a1 + 93) = 9;
-  *(_BYTE *)(a1 + 96) = driveTypes_17FE70[v_lvl].combatSpeed[*(uint8_t *)(a1 + 16)];
+  *(a1 + 93) = 9;
+  *(a1 + 96) = driveTypes_17FE70[v_lvl].combatSpeed[*(a1 + 16)];
 }
 
 
@@ -2716,14 +2716,14 @@ void UpgradeShipDrives_580F5()
   for ( j = 0; j < numShips_199994; ++j )
   {
     v4 = &ships_197F9C[j];
-    if ( (char)(uint8_t)v4->owner < 8 && !v4->status && (uint8_t)v4->design.drive != v13[(char)(uint8_t)v4->owner] )
+    if ( (char)(uint8_t)v4->owner < 8 && !v4->status && v4->design.drive != v13[(char)(uint8_t)v4->owner] )
     {
       v5 = v13[(char)(uint8_t)v4->owner];
-      v6 = driveTypes_17FE70[(uint8_t)v4->design.drive].combatSpeed[(uint8_t)v4->design.size];
-      v7 = (uint8_t)v4->design.baseCombatSpeed;
+      v6 = driveTypes_17FE70[v4->design.drive].combatSpeed[v4->design.size];
+      v7 = v4->design.baseCombatSpeed;
       v4->design.drive = v5;
       v8 = v7 - v6;
-      v10 = (uint8_t)v4->design.size;
+      v10 = v4->design.size;
       v13[8] = v8;
       v4->design.baseCombatSpeed = driveTypes_17FE70[v5].combatSpeed[v10] + v8;
     }
@@ -3088,7 +3088,7 @@ LABEL_1:
       v6 = a1;
       for ( j = 0; j < a2; ++j )
       {
-        *v6 = (uint16_t)*v6 / 2;
+        *v6 = *v6 / 2;
         ++v6;
       }
       goto LABEL_1;

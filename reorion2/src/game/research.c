@@ -138,7 +138,7 @@ int16_t sub_10CDD8(_WORD *a1)
   }
   else
   {
-    v4 = (uint16_t)a1[8];
+    v4 = a1[8];
     v5 = (v3 - v4) / ((int16_t)a1[6] - 1);
     if ( (int16_t)v5 > v4 )
       LOWORD(v5) = a1[8];
@@ -789,7 +789,7 @@ void ResearchScreen_10DC12_131(int a1, int a2, int a3, int16_t *a4)
   do
   {
     v6 = (int16_t)v4;
-    v7 = *(_BYTE *)(3753 * v5 + (uint8_t*)players_197F98 + (int16_t)v4++ + 540);
+    v7 = *(3753 * v5 + (uint8_t*)players_197F98 + (int16_t)v4++ + 540);
     byte_1AD59C[v6] = v7;
   }
   while ( (int16_t)v4 < 8 );
@@ -1846,7 +1846,7 @@ void sub_10F49B(int a1, unsigned int a2)
     {
       v5 = 4;
     }
-    else if ( v4 >= 0x4Bu && *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + v4 + 465) > 0x14u )
+    else if ( v4 >= 0x4Bu && *((uint8_t*)curPlayerPtr_192BD8 + v4 + 465) > 0x14u )
     {
       v5 = 3;
     }
@@ -1855,7 +1855,7 @@ void sub_10F49B(int a1, unsigned int a2)
       if ( !v5 )
       {
         v6 = 0;
-        while ( *(_BYTE *)((uint8_t*)curPlayerPtr_192BD8 + techFields_17D904[v4].techs[v6] + 279) != 3 )
+        while ( *((uint8_t*)curPlayerPtr_192BD8 + techFields_17D904[v4].techs[v6] + 279) != 3 )
         {
           if ( ++v6 >= 4u )
             goto LABEL_14;
@@ -1979,7 +1979,7 @@ char *GetTechNameWithLevel_10F7A1( int a1, int a2)
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   if ( a1 < 204 )
     return (char *)(intptr_t)techs_17E079[a1].name;
-  v3 = *(uint8_t *)(a1 + (uint8_t *)&players_197F98[a2] + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
+  v3 = *(a1 + (uint8_t *)&players_197F98[a2] + 336) + (g_orion150 ? 1 : 0);   /* 1.50 10F7C5..10F7D8: inc dx */
   strcpy(byte_17D640, (char *)(intptr_t)techs_17E079[a1].name);
   v4 = &byte_17D640[-1];
   do
@@ -2014,7 +2014,7 @@ int sub_10F884( int a1)
   do
   {
     v3 = (int16_t)result;
-    v4 = *(_BYTE *)((int16_t)result++ + (uint8_t *)&players_197F98[a1] + 540);
+    v4 = *((int16_t)result++ + (uint8_t *)&players_197F98[a1] + 540);
     byte_1AD59C[v3] = v4;
   }
   while ( (int16_t)result < 8 );
@@ -2069,7 +2069,7 @@ int sub_10F919(int result, int a2)
   if ( (int16_t)result >= 75 )
   {
     result = (int16_t)result;
-    ++*(_BYTE *)(3753 * a2 + (uint8_t*)players_197F98 + (int16_t)result + 465);
+    ++*(3753 * a2 + (uint8_t*)players_197F98 + (int16_t)result + 465);
   }
   return result;
 }

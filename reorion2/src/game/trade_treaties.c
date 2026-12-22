@@ -267,7 +267,7 @@ void sub_10192B()
   v0 = numPlayers_199998;
   while ( v0 > 0 )
   {
-    v1 = (_BYTE *)((uint8_t*)players_197F98 + 3753 * --v0);
+    v1 = ((uint8_t*)players_197F98 + 3753 * --v0);
     if ( !v1[36] )
     {
       v5[v6++] = v0;
@@ -278,14 +278,14 @@ void sub_10192B()
   ShuffleByteArray_FE9B5(v5, v6);
   while ( v2 > 0 )
   {
-    v3 = &players_197F98[(uint8_t)v5[--v2]];
+    v3 = &players_197F98[v5[--v2]];
     if ( v3->objective != 100 )
       sub_100D19(v3);
   }
   v4 = v6;
   ShuffleByteArray_FE9B5(v5, v6);
   while ( v4 > 0 )
-    sub_1014A4(&players_197F98[(uint8_t)v5[--v4]]);
+    sub_1014A4(&players_197F98[v5[--v4]]);
 }
 
 
@@ -767,7 +767,7 @@ int sub_10208A()
       v24 = 0;
       do
       {
-        v11 = (uint8_t *)(3753 * m + (uint8_t*)players_197F98 + (int16_t)v24);
+        v11 = (3753 * m + (uint8_t*)players_197F98 + (int16_t)v24);
         v22 = v11[2971];
         v12 = v22 * (uint16_t)word_17D638;
         v22 = (uint16_t)v23;
@@ -789,7 +789,7 @@ int sub_10208A()
       while ( (int16_t)v24 < 350 );
     }
     v22 = 3753 * m;
-    v16 = (_BYTE *)((uint16_t)word_17D636 + v22 + (uint8_t*)players_197F98);
+    v16 = ((uint16_t)word_17D636 + v22 + (uint8_t*)players_197F98);
     v16[2971] = v20[m + 700];
     v16[3321] = v20[m + 350];
     v16[2621] = v19[m];
@@ -907,7 +907,7 @@ int sub_102597(int a1, int a2)
   {
     if ( i != currentPlayer_19999C )
     {
-      if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) || (result = 3753 * i, *(_BYTE *)((uint8_t*)players_197F98 + result + 36)) )
+      if ( IsPlayerOmniscient_79E06(currentPlayer_19999C) || (result = 3753 * i, *((uint8_t*)players_197F98 + result + 36)) )
       {
         v4 = 0;
         for ( result = 0; (int16_t)result < word_199934 && !v4; ++result )
@@ -1040,7 +1040,7 @@ void sub_1027B5( int a1, int a2, int a3)
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   v1 = a2 + 3753 * a1 + (uint8_t*)players_197F98;
-  *(_BYTE *)(v1 + 3671) = (*(_BYTE *)(v1 + 3671) & 0x3F) | (uint8_t)(a3 << 6);   /* wave 184: 1027D7 jmp 1027AC */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a3 << 6);   /* wave 184: 1027D7 jmp 1027AC */
 }
 
 
@@ -1064,7 +1064,7 @@ void sub_10280D( int a1, int a2)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 3753 * currentPlayer_19999C + (uint8_t*)players_197F98 + a1;
-  *(_BYTE *)(v1 + 3671) = (*(_BYTE *)(v1 + 3671) & 0x3F) | (uint8_t)(a2 << 6);   /* wave 184: 10283B jmp 102804 */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a2 << 6);   /* wave 184: 10283B jmp 102804 */
 }
 
 
@@ -1086,7 +1086,7 @@ void sub_102872(int a1)
   uint8_t *v1; // eax
 
   v1 = (uint8_t *)&players_197F98[currentPlayer_19999C] + currentPlayer_19999C;
-  *(_BYTE *)(v1 + 3671) = (*(_BYTE *)(v1 + 3671) & 0x3F) | (uint8_t)(a1 << 6);   /* wave 184: 1028A0 jmp 102868 */
+  *(v1 + 3671) = (*(v1 + 3671) & 0x3F) | (uint8_t)(a1 << 6);   /* wave 184: 1028A0 jmp 102868 */
 }
 
 

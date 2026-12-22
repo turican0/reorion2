@@ -811,10 +811,10 @@ LABEL_54:
       else
       {
         result = ((int)(intptr_t)curFlic_1BC2A8);
-        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+        if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
         {
           result = ((int)(intptr_t)curFlic_1BC2A8);
-          curFlic_1BC2A8->unknown4 = (uint16_t)curFlic_1BC2A8->unknown6 - 1;
+          curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown6 - 1;
         }
       }
     }
@@ -822,7 +822,7 @@ LABEL_54:
   else
   {
     result = ((int)(intptr_t)curFlic_1BC2A8);
-    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= (uint16_t)curFlic_1BC2A8->unknown6 )
+    if ( (uint16_t)curFlic_1BC2A8->unknown4 >= curFlic_1BC2A8->unknown6 )
     {
       result = ((int)(intptr_t)curFlic_1BC2A8);
       curFlic_1BC2A8->unknown4 = curFlic_1BC2A8->unknown8;

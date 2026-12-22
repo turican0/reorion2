@@ -1158,7 +1158,7 @@ char sub_147F7B(char *a1, int a2, int a3, _BYTE *a4, int a5, int a6)
       {
         if ( *a4 )
         {
-          result = *(_BYTE *)(dword_1845E8 + (uint8_t)*a4 + ((uint8_t)(result - dword_1BC358) << 8));
+          result = *(_BYTE *)(dword_1845E8 + *a4 + ((uint8_t)(result - dword_1BC358) << 8));
           *a4 = result;
         }
       }

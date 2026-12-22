@@ -513,13 +513,13 @@ char sub_EC2AF(char *a1, type_army_bonus *a2)
   if ( v3 == -1 )
     return v3;
   v4 = &leaders_1930DC[v3];
-  if ( (*(_BYTE *)((uint8_t*)v4 + 38) & 8) != 0 )
+  if ( (*((uint8_t*)v4 + 38) & 8) != 0 )
   {
     v3 = 3 * (Hook150_1E490B(v3) + 1);   /* 1.50 0EC2CF */
   }
   else
   {
-    if ( (*(_BYTE *)((uint8_t*)v4 + 38) & 4) == 0 )
+    if ( (*((uint8_t*)v4 + 38) & 4) == 0 )
       goto LABEL_7;
     v3 = 2 * (Hook150_1E48F4(v3) + 1);   /* 1.50 0EC2E0 */
   }
@@ -1020,7 +1020,7 @@ void sub_ECBF7_131(int a1, int a2)
       v4->prisonerPolicy = 4;
       v15 = planets_1930D4;
       v4->buildings[11] = 0;
-      UpdateStarSummary_E5296(&stars_19306C[*(uint8_t *)((uint8_t*)v15 + v14 + 2)]);
+      UpdateStarSummary_E5296(&stars_19306C[*((uint8_t*)v15 + v14 + 2)]);
       v4->age = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xECBF1 je epilog funkce */
     }
@@ -1893,7 +1893,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
       v8 = (char)*(((_BYTE *)v7) - 30);
       --v7;
       if ( v8 == (int16_t)v22
-        && (uint8_t)v7->design.type == (_WORD)v21
+        && v7->design.type == (_WORD)v21
         && (char)v7->status < 3
         && (!v24 || IsShipScrappable_EDD73((int)(intptr_t)v7))
         && (!v25 || !v7->mission || v7->mission == 3 || v7->mission == 7)
@@ -1916,7 +1916,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
         *(_DWORD *)(v10 + 50) += (uint8_t)difficulty_199CB0;
       v12 = v22;
       if ( g_orion150 )   /* 1.50 0EDF1E: sub_1E39A1 */
-        *(_BYTE *)(v6 + 100) = 7;
+        *(v6 + 100) = 7;
       RecalcPlayerColonies_E2D09(v22, (int16_t)v22);
       v16 = v17 = v18 = v19 = v20 = 0;   /* wave 184: was memset(&v16, 0, 18) - the 18-byte message is 5 separate locals here */
       LOBYTE(v16) = 6;
@@ -1925,16 +1925,16 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
       HIWORD(v17) = (v6 - (uint8_t*)ships_197F9C) / 129;
       AddTurnMessage_EF629(v16, v17, v18, v19, v20, v12);
       v13 = *(int16_t *)(v6 + 116);
-      *(_BYTE *)(v6 + 100) = 7;
+      *(v6 + 100) = 7;
       if ( v13 != -1 )
       {
         if ( g_orion150 )   /* 1.50 EDF79: sub_1E39CC - first sub_D7078 (D710F takes the first ship), UnassignLeader_944A3 only if none */
         {
-          *(uint8_t *)Hook150_Ecode(0x1E39AB) = 1;
+          *Hook150_Ecode(0x1E39AB) = 1;
           sub_D7078((int16_t)v22, v13);
-          if ( *(uint8_t *)Hook150_Ecode(0x1E39AB) )
+          if ( *Hook150_Ecode(0x1E39AB) )
           {
-            *(uint8_t *)Hook150_Ecode(0x1E39AB) = 0;
+            *Hook150_Ecode(0x1E39AB) = 0;
             UnassignLeader_944A3(v13, (int)&v14);
           }
         }
@@ -1970,7 +1970,7 @@ void DestroyScrappedShips_EDF92(int a1)
   while ( v1 > (uint8_t*)ships_197F9C )
   {
     v1 -= 129;
-    if ( *(_BYTE *)(v1 + 100) == 7 || *(_BYTE *)(v1 + 100) == 8 )
+    if ( *(v1 + 100) == 7 || *(v1 + 100) == 8 )
       DestroyShip_A163A((int)(v1 - (uint8_t*)ships_197F9C) / 129, a1);
   }
 }
@@ -2102,7 +2102,7 @@ void sub_EE0B0(int a1, int a2)
         {
           --v9;
           v11 -= 3753;
-          if ( v9 != v22 && !*(_BYTE *)((uint8_t*)v10 + v11 + 36) )
+          if ( v9 != v22 && !*((uint8_t*)v10 + v11 + 36) )
           {
             ++v3;
             v18[v9] = 1;

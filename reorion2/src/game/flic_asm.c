@@ -491,8 +491,8 @@ int sub_1487E0(int a1, int a2, _BYTE *a3)
     {
       if ( *v11 )
       {
-        if ( (uint8_t)*v11 >= 0xF0u )
-          *v12 = byte_1AB358[256 * (uint8_t)*v11 + (uint8_t)*v12];
+        if ( *v11 >= 0xF0u )
+          *v12 = byte_1AB358[256 * *v11 + *v12];
         else
           *v12 = *v11;
       }
@@ -678,8 +678,8 @@ int sub_148C33(int a1, int a2, int *a3)
             {
               if ( *v20 )
               {
-                if ( (uint8_t)*v20 >= 0xF0u )
-                  *v21 = byte_1AB358[256 * (uint8_t)*v20 + (uint8_t)*v21];
+                if ( *v20 >= 0xF0u )
+                  *v21 = byte_1AB358[256 * *v20 + *v21];
                 else
                   *v21 = *v20;
               }
@@ -694,8 +694,8 @@ int sub_148C33(int a1, int a2, int *a3)
           {
             if ( *v20 )
             {
-              if ( (uint8_t)*v20 >= 0xF0u )
-                *v21 = byte_1AB358[256 * (uint8_t)*v20 + (uint8_t)*v21];
+              if ( *v20 >= 0xF0u )
+                *v21 = byte_1AB358[256 * *v20 + *v21];
               else
                 *v21 = *v20;
             }

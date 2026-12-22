@@ -581,7 +581,7 @@ void sub_70875()
     v22 = ships_197F9C;
     fleetMarkers_197FBC[(int16_t)v52].unknown3 = v21;
     v45 = 2;
-    if ( *(_BYTE *)((uint8_t*)v22 + v19 + 16) == 5 )
+    if ( *((uint8_t*)v22 + v19 + 16) == 5 )
       v45 = 0;
     v23 = (int16_t)v52;
     if ( sub_77F5D(v52) == 1 )
@@ -3586,9 +3586,9 @@ char ConfirmScrapShip_74AFE(int a1, int16_t *a2, int a3, int a4)
       {
         v11 = 59 * (int16_t)ships_197F9C[a2[i]].officer;
         v13 = ((int)(intptr_t)leaders_1930DC);
-        *(_BYTE *)((uint8_t*)leaders_1930DC + v11 + 57) = 0;
+        *((uint8_t*)leaders_1930DC + v11 + 57) = 0;
         *(int16_t *)((uint8_t*)leaders_1930DC + v11 + 53) = -1;
-        *(_BYTE *)((uint8_t*)leaders_1930DC + v11 + 55) = 0;
+        *((uint8_t*)leaders_1930DC + v11 + 55) = 0;
         *(int16_t *)(v10 + 116) = -1;
       }
     }
@@ -4384,7 +4384,7 @@ int16_t sub_75B80(int16_t *a1, int a2, int a3, int a4, int a5)
 
   a5 = (int16_t)a5;   /* wave 185: the stack word arg_0 is read as a word */
   if ( word_1999D8 <= -1
-    || word_1999BE == word_1999D8 && word_19992A == (int16_t)dword_1975C4->unknown12 && word_19992A != -1 )
+    || word_1999BE == word_1999D8 && word_19992A == dword_1975C4->unknown12 && word_19992A != -1 )
   {
     if ( word_19C53C > -1 && word_19992E > 1 )
     {

@@ -94,7 +94,7 @@ void sub_59053(int a1, int a2, int a3)
   // PORT (vlna 73): `a3` NENI parametr - asm hned na zacatku dela `mov ebx, 0Ah`,
   // takze pocitadlo zbyvajicich piku zacina na 10. IDA jen videla, ze se cte
   // registr EBX (watcomovska pozice argumentu), a udelala z nej parametr.
-  a3 = g_orion150 ? *(uint8_t *)(dseg + 0x513) : 10;   /* 1.50 5905C: call sub_F4D53 - byte_178513 */
+  a3 = g_orion150 ? *(dseg + 0x513) : 10;   /* 1.50 5905C: call sub_F4D53 - byte_178513 */
   sub_F4D53();
   v3 = 0;
   v4 = 0;
@@ -1754,14 +1754,14 @@ void sub_5B0AA( int a1)
   v2 = players_197F98[0].traits[v3];
   if ( players_197F98[a1].objective == 100 )
   {
-    MemCopy_12779E((_BYTE *)(v3 + (uint8_t*)players_197F98 + 2239), (_BYTE *)(v3 + (uint8_t*)players_197F98 + 2208), 0x1Eu);
+    MemCopy_12779E((v3 + (uint8_t*)players_197F98 + 2239), (v3 + (uint8_t*)players_197F98 + 2208), 0x1Eu);
     players_197F98[0].unknown2238[v3] = v2 & 0xE;
     sub_5B649((int)(intptr_t)(v3 + (uint8_t*)players_197F98 + 2238));   /* 5B0FF add eax, 8BEh */
     players_197F98[0].traits[v3] = v2;
   }
   else
   {
-    MemCopy_12779E((_BYTE *)(v3 + (uint8_t*)players_197F98 + 2208), (_BYTE *)(v3 + (uint8_t*)players_197F98 + 2239), 0x1Eu);
+    MemCopy_12779E((v3 + (uint8_t*)players_197F98 + 2208), (v3 + (uint8_t*)players_197F98 + 2239), 0x1Eu);
   }
   players_197F98[a1].unknown2238[31] = 1;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x590FF je epilog funkce */

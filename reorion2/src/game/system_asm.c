@@ -349,8 +349,8 @@ void sub_144A91()
   if ( v1 >= (int)sub_10000 )
   {
     byte_188D94 = 1;
-    dword_188D8C = 24 - (unsigned int)(v1 - (_DWORD)sub_10000) / 640LL;
-    LOWORD(dword_1BBA3E) = 24 - (unsigned int)(v1 - (_DWORD)sub_10000) / 640LL;
+    dword_188D8C = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
+    LOWORD(dword_1BBA3E) = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
     v1 = 640;
     v2 = dword_188D84 + 640 * dword_188D8C;
     dword_188D90 = 0;
@@ -536,8 +536,8 @@ void sub_144EAC()
   if ( v1 >= (int)sub_10000 )
   {
     byte_188D94 = 1;
-    dword_188D8C = 24 - (unsigned int)(v1 - (_DWORD)sub_10000) / 640LL;
-    LOWORD(dword_1BBA3E) = 24 - (unsigned int)(v1 - (_DWORD)sub_10000) / 640LL;
+    dword_188D8C = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
+    LOWORD(dword_1BBA3E) = 24 - (v1 - (_DWORD)sub_10000) / 640LL;
     v2 = dword_188D84 + 640 * dword_188D8C;
     dword_188D90 = 0;
     if ( v2 < 0xFFFF )

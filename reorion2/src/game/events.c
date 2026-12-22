@@ -211,7 +211,7 @@ void UpdateRandomEvents_206A2(int a1)
         case 2:
           if ( randomEvents_19ABA4[i].status == 6 )
             continue;
-          v4 = sub_23B28(*(uint8_t *)((uint8_t*)planets_1930D4   /* 20893 */
+          v4 = sub_23B28(*((uint8_t*)planets_1930D4   /* 20893 */
                                        + 17
                                        * colonies_192B18[randomEvents_19ABA4[i].target].planet
                                        + 2));
@@ -241,7 +241,7 @@ LABEL_22:
           v9 = 3753 * randomEvents_19ABA4[v8].player;
           v10 = players_197F98;
           randomEvents_19ABA4[v8].target = v7;
-          randomEvents_19ABA4[v8].unknown5 = *(uint8_t *)((uint8_t*)v10 + v9 + 801);
+          randomEvents_19ABA4[v8].unknown5 = *((uint8_t*)v10 + v9 + 801);
           v10[randomEvents_19ABA4[v8].player].researchProgress -= v7;
           goto LABEL_93;
         case 4:
@@ -714,7 +714,7 @@ LABEL_18:
       if ( g_orion150 )   /* 1.50 0215D7: jmp loc_213ED (case 1) */
         goto LABEL_213ED;
       v5 = 17 * randomEvents_19ABA4[(int16_t)v2].target;
-      LOWORD(v5) = *(uint8_t *)((uint8_t*)planets_1930D4 + v5 + 2);
+      LOWORD(v5) = *((uint8_t*)planets_1930D4 + v5 + 2);
       goto LABEL_30;
     case 0xBu:
       v20 = (uint16_t)randomEvents_19ABA4[(int16_t)v2].player;
@@ -730,7 +730,7 @@ LABEL_33:
       }
       else
       {
-      LOWORD(v21) = *(uint8_t *)((uint8_t*)planets_1930D4 + v21 + 2);
+      LOWORD(v21) = *((uint8_t*)planets_1930D4 + v21 + 2);
       v48 = v21;
       }
       v4 = 0;
@@ -791,7 +791,7 @@ LABEL_16:
             goto LABEL_97;
           }
           v5 = 17 * randomEvents_19ABA4[(int16_t)v2].target;
-          LOWORD(v5) = *(uint8_t *)((uint8_t*)planets_1930D4 + v5 + 2);
+          LOWORD(v5) = *((uint8_t*)planets_1930D4 + v5 + 2);
           v4 = 3;
 LABEL_31:
           v48 = v5;

@@ -87,7 +87,7 @@ _DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, void *a3, int a4)
       LbxError_1273DC(v7, 7u, v10, a4);
     dword_184576 = 1;
   }
-  if ( (int)unk_1BBA6A >> 16 <= v10 )
+  if ( unk_1BBA6A >> 16 <= v10 )
     LbxError_1273DC(v7, 8u, v10, a4);
   v11 = dword_1BBA74[v10];
   v12 = dword_1BBA78[v10];
@@ -165,7 +165,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
       LbxError_1273DC(v12, 7u, v10, a4);
     dword_184576 = 1;
   }
-  if ( (int)unk_1BBA6A >> 16 <= v10 )
+  if ( unk_1BBA6A >> 16 <= v10 )
     LbxError_1273DC(v12, 8u, v10, a4);
   v16 = dword_1BBA74[v10];
   v13 = dword_1BBA78[v10];
@@ -256,7 +256,7 @@ int sub_127233_131(const char *a1, int a2, void *a3, int a4)
       LbxError_1273DC(v6, 7u, v7, a4);
     dword_184576 = 1;
   }
-  if ( (int)unk_1BBA6A >> 16 <= v7 )
+  if ( unk_1BBA6A >> 16 <= v7 )
     LbxError_1273DC(v6, 8u, v7, a4);
   v8 = dword_1BBA74[v7];
   v9 = dword_1BBA78[v7];

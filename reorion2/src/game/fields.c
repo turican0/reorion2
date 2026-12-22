@@ -1101,7 +1101,7 @@ int sub_1166F5(int a1, int a2)
           (int16_t)((_WORD)v20 - v22 + 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
           (int16_t)((_WORD)v20 - v22 + 1),
-          (uint8_t)v14[(int16_t)v16++]);
+          v14[(int16_t)v16++]);
         --v22;
       }
     }
@@ -1117,7 +1117,7 @@ int sub_1166F5(int a1, int a2)
           (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
           (int16_t)(v23 + (_WORD)v18 + 1),
           (int16_t)(v22 + (uint16_t)fields_184480[(int16_t)v17].unknown2 - 1),
-          (uint8_t)v13[(int16_t)v25 - (int16_t)v16++ + 63]);
+          v13[(int16_t)v25 - (int16_t)v16++ + 63]);
         --v22;
       }
     }

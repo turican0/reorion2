@@ -729,7 +729,7 @@ void sub_B55CF( int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   }
   v66 = v11 % 10;
 LABEL_8:
-  v12 = *(uint8_t *)(361 * v58 + (uint8_t*)colonies_192B18 + a2 + 239)
+  v12 = *(361 * v58 + (uint8_t*)colonies_192B18 + a2 + 239)
       - (*(_WORD *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 231)
        + *(_WORD *)(361 * v58 + (uint8_t*)colonies_192B18 + 2 * a2 + 243));
   if ( v12 <= 0 )
@@ -1038,8 +1038,8 @@ int16_t sub_B6227( int a1, _WORD *a2, _WORD *a3)
 
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   qmemcpy(v4, &byte_B4D5B, 0x62u);
-  *a2 = (uint8_t)v4[2 * a1];
-  result = (uint8_t)v4[2 * a1 + 1];
+  *a2 = v4[2 * a1];
+  result = v4[2 * a1 + 1];
   *a3 = result;
   return result;
 }
@@ -1331,7 +1331,7 @@ int sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int a4)
   char *v23; // [esp+34h] [ebp-4h]
 
   v12 = a1;
-  v5 = (char *)&unk_B4E01;
+  v5 = &unk_B4E01;
   v4 = (int)&v15;
   LOWORD(a1) = *a1;
   v20 = (char *)a1;
@@ -2142,7 +2142,7 @@ char sub_B7C8D(type_ground_soldier *a1, _WORD *a2, _WORD *a3)
     if ( !(_BYTE)v6 )
     {
       v6 = 3753 * dword_19F37C->owner;
-      if ( *(_BYTE *)((uint8_t*)players_197F98 + v6 + 303) == 3 )
+      if ( *((uint8_t*)players_197F98 + v6 + 303) == 3 )
       {
         *a2 = 9;
         goto LABEL_9;
@@ -2202,7 +2202,7 @@ LABEL_22:
       return v6;
     }
     v6 = 3753 * dword_19F37C->owner;
-    if ( *(_BYTE *)((uint8_t*)players_197F98 + v6 + 303) == 3 )
+    if ( *((uint8_t*)players_197F98 + v6 + 303) == 3 )
     {
       *a2 = 15;
       goto LABEL_9;

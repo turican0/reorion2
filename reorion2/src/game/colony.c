@@ -677,7 +677,7 @@ int sub_DD3B8(char *a1)
     v4 -= 3753;
     result = v4 + (uint8_t*)players_197F98;
     --v5;
-    if ( *(_BYTE *)(v4 + (uint8_t*)players_197F98 + 40) == 100 )
+    if ( *(v4 + (uint8_t*)players_197F98 + 40) == 100 )
     {
       v3 = NetSendMessage_F6816(*(int16_t *)(v4 + (uint8_t*)players_197F98 + 43), 39, (int)a1, strlen(a1) + 1);
       result = ServiceAudioTick_FE8BE(v3, 0, 0, 0);
@@ -787,7 +787,7 @@ char *FormatSignedFraction_DDA36(int a1, int a2)
     if ( i )
       sprintf(v6, ".%d", v3 * i / a2);
   }
-  return (char *)&byte_1AA344;   /* wave 184: DDACA mov eax, offset byte_1A2344 */
+  return &byte_1AA344;   /* wave 184: DDACA mov eax, offset byte_1A2344 */
 }
 
 
@@ -865,7 +865,7 @@ void sub_DDB25(char *a1, char *a2)
   v5 = (int8_t)v4->traits[0] / 2;
   v22 = 0;
   v18 = Hook150_1E2AE8((int)a1, (char *)(uintptr_t)((int)(intptr_t)v4));   /* 1.50 DDB8A: call sub_1E2AE8 */
-  v16 = (char *)&unk_179F5F;
+  v16 = &unk_179F5F;
   a1[7] = byte_DD4C4[(int8_t)v4->traits[0]];
   if ( v5 == 3 )
     goto LABEL_31;
@@ -880,7 +880,7 @@ LABEL_7:
       v25 = v8;
       goto LABEL_8;
     }
-    if ( (*(_BYTE *)((uint8_t*)v7 + 43) & 0x40) != 0 )
+    if ( (*((uint8_t*)v7 + 43) & 0x40) != 0 )
     {
       v8 = (int16_t)GetLeaderLevelForPlayer_94951(v6) + 1;
       goto LABEL_7;
@@ -953,7 +953,7 @@ LABEL_31:
       if ( v25 )
         v15 += sprintf(v15, "\t%+d%%\t%s\r", 5 * v25, dword_1AA328);
       v15 += sprintf(v15, asc_179F93);
-      sprintf(v15, "\t%+d%%\t%s\r", 5 * *(char *)(a1 + 7), dword_1AA324);   /* wave 184: DDEF6 jmp DEB0E (aDS_4) */
+      sprintf(v15, "\t%+d%%\t%s\r", 5 * *(a1 + 7), dword_1AA324);   /* wave 184: DDEF6 jmp DEB0E (aDS_4) */
       return;
     }
     strcpy(a2, dword_1AA2FC);
@@ -2248,14 +2248,14 @@ LABEL_46:
   if ( v25 == -1 )
     goto LABEL_52;
   v12 = &leaders_1930DC[v25];
-  if ( (*(_BYTE *)((uint8_t*)v12 + 42) & 0x20) != 0 )
+  if ( (*((uint8_t*)v12 + 42) & 0x20) != 0 )
   {
     v13 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951(v25) + 1) * v9 + 10;
     v14 = 20;
   }
   else
   {
-    if ( (*(_BYTE *)((uint8_t*)v12 + 42) & 0x10) == 0 )
+    if ( (*((uint8_t*)v12 + 42) & 0x10) == 0 )
       goto LABEL_52;
     v13 = v9 * ((int16_t)GetLeaderLevelForPlayer_94951(v25) + 1) + 5;
     v14 = 10;

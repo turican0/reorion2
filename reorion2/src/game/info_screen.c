@@ -1803,7 +1803,7 @@ int sub_108EC3(int result, int a2, int a3, int a4)
         v11 = (int16_t)v10++;
         v5[v11 + 142] = 0;
         v5[(int16_t)v10 + 126] = -1;
-        LOWORD(v9) = (uint8_t)v5[73];
+        LOWORD(v9) = v5[73];
       }
       while ( (int16_t)v10 < (int16_t)v9 );
       ++v7;

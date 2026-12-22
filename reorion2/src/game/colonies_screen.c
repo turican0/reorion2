@@ -192,7 +192,7 @@ int DrawEmpireSummary_C26F4()
       val += *(int32_t *)(base + 0x1EB);
       if ( mode != 1 )
       {
-        int cost = GetResearchFieldCost_E1E96((int)(intptr_t)base, *(uint8_t *)(base + 0x321));
+        int cost = GetResearchFieldCost_E1E96((int)(intptr_t)base, *(base + 0x321));
         val = mode == 4 ? cost - val : 2 * cost - val;
       }
     }
@@ -567,7 +567,7 @@ void sub_C2E4D_131()
   v16 = (_WORD *)dword_183112;
   v17 = GetEString_CDF5C(12);
   word_1830EC = (uint16_t)AddButtonField_1151B0(619, 316, v17, v16, v39, 40);
-  v40 = g_orion150 ? (_BYTE *)Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 C2EF3: " " */
+  v40 = g_orion150 ? Hook150_Ecode(0x1E0220) : (_BYTE *)GetEString_CDF5C(12);   /* 1.50 C2EF3: " " */
   v18 = (_WORD *)dword_18310A;
   v19 = GetEString_CDF5C(12);
   word_1830EE = (uint16_t)AddButtonField_1151B0(531, 445, v19, v18, v40, 40);
@@ -869,7 +869,7 @@ int sub_C3555( int a1)
   if ( a1 <= -100 )
   {
     HIWORD(v1) = HIWORD(ships_197F9C);
-    LOWORD(v1) = *(uint8_t *)(-129 * (a1 + 100) + (uint8_t*)ships_197F9C + 16);
+    LOWORD(v1) = *(-129 * (a1 + 100) + (uint8_t*)ships_197F9C + 16);
     return v1 + 10000;
   }
   if ( a1 == -15 )
@@ -1255,7 +1255,7 @@ void DrawSelectedColonyInfo_C3B3C()
     if ( v0 < 0 )
       v6 = a2;
     else
-      v6 = (char *)&unk_179E17;
+      v6 = &unk_179E17;
     v18 = v6;
     // PORT (vlna 91): asm `call sub_E0B4F / cwde / push eax` - navratova hodnota
     // jde primo jako argument do sprintf. IDA ji zahodila a nechala tu
@@ -1270,7 +1270,7 @@ void DrawSelectedColonyInfo_C3B3C()
     if ( v0 < 0 )
       v9 = a2;
     else
-      v9 = (char *)&unk_179E17;
+      v9 = &unk_179E17;
     v11 = v9;
     v10 = (char *)GetEString_CDF5C(74);
     if ( g_orion150 )   /* 1.50 0C3BCF, 0C3BE8, 0C3BF8, 0C3C0F, C3C14, C3CD3: sub_1E4677, 1E4681, 1E4692, 1E469C - six more arguments */
@@ -1457,7 +1457,7 @@ LABEL_5:
       {
         v10 = 17 * colonies_192B18[word_1A0534[i]].planet;
         word_199830 = planets_1930D4[colonies_192B18[word_1A0534[i]].planet].star;
-        LOWORD(v10) = *(uint8_t *)(v10 + (uint8_t*)planets_1930D4 + 3);
+        LOWORD(v10) = *(v10 + (uint8_t*)planets_1930D4 + 3);
         byte_18315F = 1;
         word_199832 = v10;
         goto LABEL_19;

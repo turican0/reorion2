@@ -41,7 +41,7 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
   v11 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   if ( a2 == a1 )
   {
-    v10 = (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
+    v10 = ((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   }
   else
   {
@@ -534,13 +534,13 @@ int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
 
   curFlic_1BC2A8 = a2;
   v13 = a2->width;
-  v14 = (int16_t)a2->height;
+  v14 = a2->height;
   CreateBlankPicture_12D8F5((uint16_t)a2->width, v14, a1);
   curFlic_1BC2A8 = a2;
   if ( (a2->unknown11 & 3) == 1 )
     return (int)MemCopy_12779E(
                   (_BYTE *)a1 + 16,
-                  (_BYTE *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4)),
+                  ((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4)),
                   v14 * v13);
   if ( curFlic_1BC2A8->unknown9 )
     v15 = curFlic_1BC2A8->unknown9
@@ -1043,7 +1043,7 @@ int DrawBeamLine_130098(int a1, int a2, int a3, int a4, int a5)
               if ( v39 >= 0xF0u )
               {
                 v32 = (_BYTE *)(v33 + 640 * i + j);
-                *v32 = byte_1AB358[256 * v39 + (uint8_t)*v32];
+                *v32 = byte_1AB358[256 * v39 + *v32];
               }
               else
               {

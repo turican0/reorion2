@@ -459,7 +459,7 @@ int sub_14A090(int a1, int a2, int a3, int a4, _DWORD *a5)
       static unsigned n = 0;
       if ( (++n % 200000) == 1 )
       {
-        PortDebug_Checkpoint("14A090.played", (int)dword_1C3C38(a5[v6 + 257]));
+        PortDebug_Checkpoint("14A090.played", dword_1C3C38(a5[v6 + 257]));
         PortDebug_Checkpoint("14A090.threshold", (int)(*(_DWORD *)(uintptr_t)(a5[a5[264] + 257] + 32) >> 7));
         PortDebug_Checkpoint("14A090.startStamp_27", *(int *)(uintptr_t)(a5[v6 + 257] + 108));
       }
@@ -610,11 +610,11 @@ int sub_14A2D0(int a1, int a2, int a3, int a4, int a5, int a6)
   }
   else
   {
-    v12 = (unsigned int)(5 * *(_DWORD *)(a6 + 1012) * *(_DWORD *)(a6 + 1008)) >> 2;
+    v12 = (5 * *(_DWORD *)(a6 + 1012) * *(_DWORD *)(a6 + 1008)) >> 2;
     while ( (uint8_t)sub_167F40(*(_DWORD *)(a6 + 928), (unsigned int *)(a6 + 1000)) )
     {
       v13 = *(_DWORD *)(a6 + 1000);
-      v12 += (unsigned int)(5 * *(_DWORD *)(a6 + 1012) * *(_DWORD *)(a6 + 1008)) >> 2;
+      v12 += (5 * *(_DWORD *)(a6 + 1012) * *(_DWORD *)(a6 + 1008)) >> 2;
       if ( v10 <= v13 )
         v13 = v10;
       v14 = *(_DWORD *)(a6 + 1008) + *(_DWORD *)(a6 + 1000);
@@ -1295,7 +1295,7 @@ int sub_14B2B0(_DWORD *a1, _DWORD *a2)
   a1[7] = a2[289];
   v3 = a2[275] + a2[277];
   if ( v3 )
-    v4 = 1000 * (uint64_t)(unsigned int)(a2[276] + a2[274]) / (unsigned int)v3;
+    v4 = 1000 * (uint64_t)(a2[276] + a2[274]) / (unsigned int)v3;
   else
     v4 = 0;
   a1[9] = v4;
@@ -1450,7 +1450,7 @@ char sub_14B5B0(_DWORD *a1)
       PortDebug_Checkpoint("14B5B0.ready_265", a1[265]);
       PortDebug_Checkpoint("14B5B0.gate_256", a1[256]);
       PortDebug_Checkpoint("14B5B0.starved_68", *(_DWORD *)(uintptr_t)(a1[a1[264] + 257] + 68));
-      PortDebug_Checkpoint("14B5B0.played", (int)dword_1C3C38(a1[a1[264] + 257]));
+      PortDebug_Checkpoint("14B5B0.played", dword_1C3C38(a1[a1[264] + 257]));
       PortDebug_Checkpoint("14B5B0.threshold", (int)(*(_DWORD *)(uintptr_t)(a1[a1[264] + 257] + 36) >> 7));
     }
   }
@@ -1659,7 +1659,7 @@ LABEL_10:
         if ( v30 > 0 )
         {
           unsigned int firstPart = ( (unsigned int)(v19 + v30) > v21 )
-                                     ? (unsigned int)(v21 - v19)
+                                     ? (v21 - v19)
                                      : (unsigned int)v30;
           PortSound_FeedStream((const void *)(uintptr_t)v19, (int)firstPart);
           if ( (unsigned int)v30 > firstPart )

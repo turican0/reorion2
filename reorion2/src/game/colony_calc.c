@@ -114,7 +114,7 @@ int sub_E0B4F_131(int16_t *a1, int a2)
   int result = 0; // ecx  (vlna 91)
 
   v3 = *a1;
-  if ( v3 == -1 || (v4 = 361 * v3, v5 = v4 + (uint8_t*)colonies_192B18, *(_BYTE *)(v4 + (uint8_t*)colonies_192B18 + 6)) )
+  if ( v3 == -1 || (v4 = 361 * v3, v5 = v4 + (uint8_t*)colonies_192B18, *(v4 + (uint8_t*)colonies_192B18 + 6)) )
   {
     // PORT (vlna 91): funkce VRACI hodnotu (sirku/max. populaci), IDA ji
     // zahodila a udelala z funkce `void`. asm (loc_E0B75):
@@ -1002,14 +1002,14 @@ LABEL_3:
     if ( v39 != -1 )
     {
       v26 = &leaders_1930DC[v39];
-      if ( (*(_BYTE *)((uint8_t*)v26 + 43) & 8) != 0 )
+      if ( (*((uint8_t*)v26 + 43) & 8) != 0 )
       {
         v27 = 15 * ((int16_t)GetLeaderLevelForPlayer_94951(v39) + 1);
 LABEL_69:
         v23 += v27;
         goto LABEL_70;
       }
-      if ( (*(_BYTE *)((uint8_t*)v26 + 43) & 4) != 0 )
+      if ( (*((uint8_t*)v26 + 43) & 4) != 0 )
       {
         v27 = 10 * ((int16_t)GetLeaderLevelForPlayer_94951(v39) + 1);
         goto LABEL_69;
@@ -1017,7 +1017,7 @@ LABEL_69:
     }
 LABEL_70:
     if ( (int8_t)a1->buildings[10] )
-      v31 += 100 * (uint8_t)v28[v21] / v43;
+      v31 += 100 * v28[v21] / v43;
     if ( v45 )
       v23 += 100;
     if ( v44 )
@@ -1035,10 +1035,10 @@ LABEL_70:
     }
     else if ( v23 > 0 && !(int8_t)a1->prisonerPolicy )
     {
-      v36 = (uint8_t)v28[v21];
-      v23 = v23 * (v36 - (uint8_t)v29[v21]) / v36;
+      v36 = v28[v21];
+      v23 = v23 * (v36 - v29[v21]) / v36;
     }
-    v30 = v23 * ISqrt_134C92(2000 * (uint8_t)v28[v21] * (v35 - v43) / v35) / 100 + v31;
+    v30 = v23 * ISqrt_134C92(2000 * v28[v21] * (v35 - v43) / v35) / 100 + v31;
   }
 }
 
@@ -1458,15 +1458,15 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   v18 = 0;
   while ( numShips_199994 > v37 )
   {
-    v19 = (_BYTE *)((uint8_t*)&ships_197F9C[v18]);
+    v19 = ((uint8_t*)&ships_197F9C[v18]);
     if ( ships_197F9C[v18].owner == (_WORD)v49 && (char)v19[100] <= 2 && !v19[128] )
     {
       if ( v19[17] )
         ++v46;
       else
-        ++v36[(uint8_t)v19[16]];
-      *(_WORD *)(a1 + 60) += g_orion150 ? Hook150_Eseg(0x23CDF0)[(uint8_t)v19[16]]   /* 1.50 0E241E: sub_1E18D8 */
-                                        : (uint8_t)v19[16] + 1;
+        ++v36[v19[16]];
+      *(_WORD *)(a1 + 60) += g_orion150 ? Hook150_Eseg(0x23CDF0)[v19[16]]   /* 1.50 0E241E: sub_1E18D8 */
+                                        : v19[16] + 1;
     }
     ++v37;
     ++v18;
@@ -2108,11 +2108,11 @@ void sub_E2DCA(char *a1)
               v14 = &a1[2 * v11];
               if ( *((int16_t *)v14 + 90) >= 0 )
                 break;
-              if ( (uint8_t)v48[v11] < (int16_t)v34[v11]
+              if ( v48[v11] < (int16_t)v34[v11]
                 || g_orion150   /* 1.50 0E2EDF, 0E2FE4: sub_1E08D8 / 1E08A9 - byte 23F0F3, race +28h == 100 */
                    && *(int8_t *)Hook150_Eseg(0x23F0F3) >= 1
                    && *((uint8_t *)(intptr_t)((int)(intptr_t)v55) + 40) == 100
-                   && (uint8_t)v48[v11] == (int16_t)v34[v11] )
+                   && v48[v11] == (int16_t)v34[v11] )
               {
                 v60 = -1;
                 v58 = 0;
@@ -2595,7 +2595,7 @@ LABEL_99:
     }
     else if ( v41[348] )
     {
-      *(_WORD *)(v9 + 114) = word_17D16E[4 * (uint8_t)++*(_BYTE *)(v9 + 113)];
+      *(_WORD *)(v9 + 114) = word_17D16E[4 * ++*(_BYTE *)(v9 + 113)];
     }
   }
   if ( *(int16_t *)(v41 + 279) == -1 )
@@ -2802,7 +2802,7 @@ LABEL_95:
     }
     goto LABEL_95;
   }
-  v15 = (_BYTE *)(129 * (int16_t)-(int16_t)(*(_WORD *)(v41 + 277) + 100) + (uint8_t*)ships_197F9C);
+  v15 = (129 * (int16_t)-(int16_t)(*(_WORD *)(v41 + 277) + 100) + (uint8_t*)ships_197F9C);
   v16 = v15[100];
   v60 = v15;
   if ( v16 >= 4u )

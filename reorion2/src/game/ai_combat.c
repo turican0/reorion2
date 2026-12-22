@@ -798,7 +798,7 @@ void sub_29790( int a1)
   if ( a1 )
   {
     v2 = a1;
-    v3 = (uint8_t *)((uint8_t*)&combatUnits_192864[v2]);
+    v3 = ((uint8_t*)&combatUnits_192864[v2]);
     if ( !combatUnits_192864[v2].status && !v3[175] )
     {
       sub_38312(a1, (int16_t)(20 * v3[33]), 20 * v3[34]);
@@ -2001,7 +2001,7 @@ LABEL_60:
                     if ( (uint16_t)sub_3A7AA(v17, v11) && !weaponTypes_17F803[v17].type )
                     {
                       v18 = v15 + ((int)(intptr_t)combatUnits_192864);
-                      LOWORD(v18) = *(uint8_t *)((uint8_t*)combatUnits_192864 + v16 + v15 + 84);
+                      LOWORD(v18) = *((uint8_t*)combatUnits_192864 + v16 + v15 + 84);
                       v46 = v18;
                       do
                       {
@@ -2302,7 +2302,7 @@ int sub_2BB06( int a1, int a2)
   if ( a1 )
   {
     v7 = &combatUnits_192864[a1];   /* wave 184: 2BB1D, the 16-bit sums on bx */
-    v2 = (int16_t)((int16_t)sub_36B64(a1) + v7->armor + v7->structure
+    v2 = (int16_t)(sub_36B64(a1) + v7->armor + v7->structure
                  - v7->structureDamage);
     v2 += CalcShieldStrength_494A8(a1);   /* wave 184: 2BB48 add ebx, eax */
   }
@@ -2476,12 +2476,12 @@ int sub_2BE25( int a1)
             v7 = 0;
             if ( (weaponTypes_17F803[combatUnits_192864[i].weapons[j].unknown0].unknown18 & 4) != 0
               || CombatUnitHasWorkingSystem_4B0D3(i, 15)
-              || (*(_BYTE *)((uint8_t*)combatUnits_192864 + 11 * j + 313 * i + 86) & 0x20) != 0 )
+              || (*((uint8_t*)combatUnits_192864 + 11 * j + 313 * i + 86) & 0x20) != 0 )
             {
               v7 = 1;
             }
             if ( v7 && CombatUnitHasWorkingSystem_4B0D3(i, 25)
-              || (v3 = 11 * j, (*(_BYTE *)((uint8_t *)&combatUnits_192864[i] + v3 + 86) & 2) != 0)
+              || (v3 = 11 * j, (*((uint8_t *)&combatUnits_192864[i] + v3 + 86) & 2) != 0)
               || v6 == 19 )
             {
               LOWORD(v3) = sub_2B9E3(i, j);

@@ -8514,7 +8514,7 @@ int sub_162000(int a1)
   HIDWORD(v4) = *(_DWORD *)(a1 + 60);
   if ( SHIDWORD(v4) <= 0 )
     HIDWORD(v4) = 1;
-  v5 = v4 / (unsigned int)(v2[5] << 16);
+  v5 = v4 / (v2[5] << 16);
   v6 = (char *)(v5 - (_DWORD)sub_10000);
   if ( v5 <= (int)sub_10000 )
     v6 = (char *)sub_10000 - v5;

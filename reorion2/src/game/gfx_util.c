@@ -381,7 +381,7 @@ int sub_8EBFE( int a1)
   for ( i = 1; i < 8; ++i )
   {
     v6 = v12[i] - a1;
-    if ( (uint8_t)v12[i] - a1 <= 0 )
+    if ( v12[i] - a1 <= 0 )
       v6 = 0;
     v7 = v6;
     v8 = i;
@@ -1025,7 +1025,7 @@ void sub_8F7DF( int a1)
   v5 = 1;
   while ( 1 )
   {
-    v6 = (uint8_t)v12[v5] + a1;
+    v6 = v12[v5] + a1;
     if ( v6 >= 255 )
       LOBYTE(v6) = -1;
     v7 = v6;
@@ -1157,7 +1157,7 @@ int16_t sub_8F950(int a1, unsigned int a2, int a3)
     if ( i >= a2 )
       break;
     v5 = (_BYTE *)(a1 + i);
-    v6 = (uint8_t)*v5 + a3;
+    v6 = *v5 + a3;
     if ( v6 >= 0 )
     {
       if ( v6 <= 255 )
@@ -1360,7 +1360,7 @@ void sub_8FBEF(char *a1, char *a2)
       ;
     if ( !j )
     {
-      v8 = (char *)&a1[v4++];
+      v8 = &a1[v4++];
       *v8 = a1[i];
     }
   }
@@ -1431,7 +1431,7 @@ char *sub_8FD21(char *a1, int a2, int a3)
   v6 = strlen(a1) + 1;
   for ( i = 0; i < (int16_t)(v6 - 1); ++i )
   {
-    result = (char *)&a1[i];
+    result = &a1[i];
     if ( *result == a2 )
       *result = a3;
   }

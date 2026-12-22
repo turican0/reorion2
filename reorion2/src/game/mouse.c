@@ -261,7 +261,7 @@ int16_t GetMouseX_123ABA()
 //----- (00123AE7) --------------------------------------------------------
 int16_t GetMouseY_123AE7()
 {
-  return (int16_t)PortGr_Value(9, (uint16_t)HIWORD(mouseY_1BBA34));   /* wave 183: GAMEPLAY point */
+  return (int16_t)PortGr_Value(9, HIWORD(mouseY_1BBA34));   /* wave 183: GAMEPLAY point */
 }
 
 
@@ -468,7 +468,7 @@ int sub_12435C()
 
   if ( word_1BBA3C > 0 )
   {
-    result = 576 * (((int16_t)word_1BBA3C) - 1);
+    result = 576 * ((word_1BBA3C) - 1);
     dword_1BBA18 = result + dword_1BB900;
     sub_14595F();
   }
@@ -484,7 +484,7 @@ int sub_12439D()
 
   if ( word_1BBA3C > 0 )
   {
-    result = 576 * (((int16_t)word_1BBA3C) - 1);
+    result = 576 * ((word_1BBA3C) - 1);
     dword_1BBA18 = result + dword_1BB900;
     sub_14529D();
   }

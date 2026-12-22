@@ -95,7 +95,7 @@ int AilSetPreference_13F84F(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_set_preference(%d,%d)\n", a1, a2);
-  v_ailres = (int)sub_155C19(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_155C19(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -122,7 +122,7 @@ int AilGetRealVect_13F953(int a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_get_real_vect(0x%X)\n", a3);
-  v_ailres = (int)sub_1550B1(a3, v3, a2, a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1550B1(a3, v3, a2, a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -356,7 +356,7 @@ int AilSetTimerUser_140194(int a1, int32_t a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_set_timer_user(%u,%u)\n", a1, a2);
-  v_ailres = (int)sub_155589(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_155589(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -411,7 +411,7 @@ int AilInterruptDivisor_1403E9()
   v0 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v0 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_interrupt_divisor()\n");
-  v_ailres = (int)sub_155746();   /* wave 184: mov esi, eax */
+  v_ailres = sub_155746();   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -890,7 +890,7 @@ int AilSampleStatus_1413FF(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_status(0x%X)\n", a1);
-  sampleStatus = (int)sub_157740(a1);
+  sampleStatus = sub_157740(a1);
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -918,7 +918,7 @@ int AilSamplePlaybackRate_1414E4(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_playback_rate(0x%X)\n", a1);
-  v_ailres = (int)sub_1577B0(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1577B0(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -973,7 +973,7 @@ int AilSamplePan_1416BA(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_pan(0x%X)\n", a1);
-  v_ailres = (int)sub_157800(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_157800(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1000,7 +1000,7 @@ int AilSampleLoopCount_14179F(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_loop_count(0x%X)\n", a1);
-  v_ailres = (int)sub_157870(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_157870(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1060,7 +1060,7 @@ int AilMinimumSampleBufferSize_14197D(_DWORD *a1, int a2, int a3)
     v3 = ailLogFile_1C0E50;
     fprintf(ailLogFile_1C0E50, "AIL_minimum_sample_buffer_size(0x%X,%d,%d)\n", a1, a2, a3);
   }
-  minBufferSize = (int)sub_157A60(v3, a1, a2, a3);
+  minBufferSize = sub_157A60(v3, a1, a2, a3);
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1135,7 +1135,7 @@ int AilSamplePosition_141C60(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_position(0x%X)\n", a1);
-  v_ailres = (int)sub_157830(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_157830(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1162,7 +1162,7 @@ int AilRegisterSobCallback_141D45(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_SOB_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_1579B0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1579B0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1189,7 +1189,7 @@ int AilRegisterEobCallback_141E32(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_EOB_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_1579D0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1579D0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1216,7 +1216,7 @@ int AilRegisterEosCallback_141F1F(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_EOS_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_1579F0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1579F0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1243,7 +1243,7 @@ int AilRegisterEofCallback_14200C(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_EOF_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_1582A6(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1582A6(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1285,7 +1285,7 @@ int AilSampleUserData_14217B(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sample_user_data(0x%X,%u)\n", a1, a2);
-  v_ailres = (int)sub_157A30(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_157A30(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1312,7 +1312,7 @@ int AilActiveSampleCount_142268(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_active_sample_count(0x%X)\n", a1);
-  v_ailres = (int)sub_1575E0(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1575E0(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1364,7 +1364,7 @@ int AilInstallMdiDriverFile_142425(char *a1, void *a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_install_MDI_driver_file(%s,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15A340((int)a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15A340((int)a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1420,7 +1420,7 @@ int AilInitSequence_1426D1(int **a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_init_sequence(0x%X,0x%X,%d)\n", a1, a2, a3);
-  v_ailres = (int)sub_15A590(a1, a2, a3);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15A590(a1, a2, a3);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1548,7 +1548,7 @@ int AilSequenceStatus_142AF8(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sequence_status(0x%X)\n", a1);
-  v_ailres = (int)sub_15AC10(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AC10(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1575,7 +1575,7 @@ int AilSequenceTempo_142BDD(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sequence_tempo(0x%X)\n", a1);
-  v_ailres = (int)sub_15AC40(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AC40(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1602,7 +1602,7 @@ int AilSequenceVolume_142CC2(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sequence_volume(0x%X)\n", a1);
-  v_ailres = (int)sub_15AC50(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AC50(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1629,7 +1629,7 @@ int AilSequenceLoopCount_142DA7(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sequence_loop_count(0x%X)\n", a1);
-  v_ailres = (int)sub_15AC20(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AC20(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1679,7 +1679,7 @@ int AilTimbreStatus_142FF2(int *a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_timbre_status(0x%X,%d,%d)\n", a1, a2, a3);
-  v_ailres = (int)sub_15AC60(a1, a2, a3);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AC60(a1, a2, a3);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1706,7 +1706,7 @@ int AilInstallTimbre_1430EB(int *a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_install_timbre(0x%X,%d,%d)\n", a1, a2, a3);
-  v_ailres = (int)sub_15ACA0(a1, a2, a3);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15ACA0(a1, a2, a3);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1763,7 +1763,7 @@ int AilActiveSequenceCount_1432E8(int a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_active_sequence_count(0x%X)\n", a1);
-  v_ailres = (int)sub_15AE20(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AE20(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1790,7 +1790,7 @@ int AilControllerValue_1433CD(int a1, int a2, unsigned int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_controller_value(0x%X,%d,%d)\n", a1, a2, a3);
-  v_ailres = (int)sub_15AE50(a1, a2, a3);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AE50(a1, a2, a3);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1817,7 +1817,7 @@ int AilChannelNotes_1434C6(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_channel_notes(0x%X,%d)\n", a1, a2);
-  v_ailres = (int)sub_15AE80(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AE80(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1884,7 +1884,7 @@ int AilRegisterPrefixCallback_143731(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_prefix_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15AFC0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AFC0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1911,7 +1911,7 @@ int AilRegisterTriggerCallback_14381E(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_trigger_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15AFE0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15AFE0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1938,7 +1938,7 @@ int AilRegisterSequenceCallback_14390B(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_sequence_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15B000(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B000(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1965,7 +1965,7 @@ int AilRegisterEventCallback_1439F8(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_event_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15B020(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B020(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -1992,7 +1992,7 @@ int AilRegisterTimbreCallback_143AE5(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_register_timbre_callback(0x%X,0x%X)\n", a1, a2);
-  v_ailres = (int)sub_15B040(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B040(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -2034,7 +2034,7 @@ int AilSequenceUserData_143C54(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_sequence_user_data(0x%X,%u)\n", a1, a2);
-  v_ailres = (int)sub_15B080(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B080(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -2061,7 +2061,7 @@ int AilLockChannel_143DB7(_DWORD *a1)
   v1 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v1 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_lock_channel(0x%X)\n", a1);
-  v_ailres = (int)sub_15B0B0(a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B0B0(a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -2117,7 +2117,7 @@ int AilTrueSequenceChannel_143F94(int a1, int a2)
   v2 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v2 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_true_sequence_channel(0x%X,%d)\n", a1, a2);
-  v_ailres = (int)sub_15B3C0(a1, a2);   /* wave 184: mov esi, eax */
+  v_ailres = sub_15B3C0(a1, a2);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )

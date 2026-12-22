@@ -790,7 +790,7 @@ int sub_A0FA8(int16_t *a1, int a2, int a3)
     {
       v10 = word_1906C8[6 * i] - word_1906C8[6 * *a1];
       if ( (int)((HIDWORD(v10) ^ v10) - HIDWORD(v10)) < (int16_t)v19
-        && (int)abs32(word_1906CA[6 * i] - word_1906CA[6 * *a1]) < (int16_t)v21 )
+        && abs32(word_1906CA[6 * i] - word_1906CA[6 * *a1]) < (int16_t)v21 )
       {
         v11 = v8++;
         *((_WORD *)v17 + v11) = i;
@@ -1620,7 +1620,7 @@ void sub_A200E(int a1)
   {
     v2 = word_1906C2[6 * v1];
     v3 = &ships_197F9C[shipListEntries_1975D4[v2].ship];
-    if ( (int16_t)v3->star == v6 && (int8_t)v3->status < 3 )
+    if ( v3->star == v6 && (int8_t)v3->status < 3 )
     {
       v4 = v3->owner;
       word_1931C2[6 * v3->owner] = v2;

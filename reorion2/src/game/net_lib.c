@@ -85,7 +85,7 @@ char sub_14C4C0(_DWORD *a1, unsigned int a2)
   v12 = v9 << 16;
   LOWORD(v12) = 0;
   memset32((void *)a1[a2 + 257], v12, 0x1Du);
-  *(_DWORD *)(a1[a2 + 257] + 28) = (unsigned int)(a1[256] << 7)
+  *(_DWORD *)(a1[a2 + 257] + 28) = (a1[256] << 7)
                                  * (uint64_t)(unsigned int)v20
                                  / 100000u; // FIX: was 0x186A0
                                             // -- same decompiler artifact, this
@@ -1218,7 +1218,7 @@ _BYTE *sub_14D762(uint8_t *a1, int a2)
     do
     {
       *(_BYTE *)((v3 >> 3) + a2) |= byte_17CD98[v3 & 7];
-      v3 = (uint8_t)*v4;
+      v3 = *v4;
       if ( !*v4 )
         break;
       ++v4;
@@ -1288,7 +1288,7 @@ int sub_14D7A5(int a1, int *a2, uint8_t **a3, _BYTE *a4)
     v21 = v15;
     if ( (v16 & 2) != 0 )
       break;
-    v19 = (uint8_t)v18[v15 >> 3];
+    v19 = v18[v15 >> 3];
     if ( ((uint8_t)(v19 & byte_17CD98[v15 & 7]) == 0) != v20 )
     {
       sub_14D1C9(v15, a1);
@@ -3113,7 +3113,7 @@ int sub_151D54(char *a1, int a2)
   v3 = sub_15E124(12);   /* 151D67 */
   v4 = (char *)v3;
   itoa(a2, v3, 10, a2);
-  v5 = (char *)&a1[strlen(a1)];
+  v5 = &a1[strlen(a1)];
   do
   {
     v6 = *v4;
@@ -3422,7 +3422,7 @@ int sub_1520A4(int a1, char *a2)
   }
   while ( v8 );
   v9 = (char *)&unk_17C240;
-  v10 = (char *)&v3[strlen(v3)];
+  v10 = &v3[strlen(v3)];
   do
   {
     v11 = *v9;
@@ -3487,7 +3487,7 @@ int sub_15215C(int a1, char *a2)
   }
   while ( v8 );
   v9 = (char *)&unk_17C244;
-  v10 = (char *)&v3[strlen(v3)];
+  v10 = &v3[strlen(v3)];
   do
   {
     v11 = *v9;
@@ -3553,7 +3553,7 @@ int sub_152230(int a1, char *a2, int a3)
   v15 = sub_15E124(12);   /* 152271 */
   v8 = (char *)v15;
   itoa(a3, v15, 10, a3);
-  v9 = (char *)&v14[strlen(v14)];
+  v9 = &v14[strlen(v14)];
   do
   {
     v10 = *v8;

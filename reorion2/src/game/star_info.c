@@ -144,7 +144,7 @@ LABEL_12:
       ++v36;
     while ( *v36 );
     strcpy(v36, var4E);
-    if ( *(_BYTE *)((uint32_t)v35 + (uint8_t*)colonies_192B18 + 6) )
+    if ( *((uint32_t)v35 + (uint8_t*)colonies_192B18 + 6) )
       v37 = GetHString_7A990(0x161u);
     else
       v37 = asc_179C33;
@@ -477,7 +477,7 @@ int16_t DrawFleetDescription_A26E3(int a1, int a2, int a3, int a4, int a5, int16
       else
       {
         v33 = GetHString_7A990(0x165u);
-        v32 = g_orion150 ? sprintf(v49, v33, (int)(int16_t)v55) : sprintf(v49, v33);   /* 1.50 A2A8D..A2A9D: the count too */
+        v32 = g_orion150 ? sprintf(v49, v33, (int)v55) : sprintf(v49, v33);   /* 1.50 A2A8D..A2A9D: the count too */
       }
       LOWORD(v32) = v65;
       v62 += v32;
@@ -1707,7 +1707,7 @@ void ShowColonyInfo_A453F( int16_t a1)
   v0 = 17 * v32;
   strcpy(v40, GetHString_7A990(0x16Eu));
   strcpy(v41, GetHString_7A990(0x16Fu));
-  sub_E5430(&players_197F98[currentPlayer_19999C], (_BYTE *)(v0 + (uint8_t*)planets_1930D4), v42);
+  sub_E5430(&players_197F98[currentPlayer_19999C], (v0 + (uint8_t*)planets_1930D4), v42);
   v1 = GetHString_7A990(0x170u);
   sprintf(v36, aM2530, v1);
   v2 = (char *)v36 - 1;   /* vlna 124: cil je sousedni buffer v36, ne &v35 */
@@ -2844,7 +2844,7 @@ int16_t ShowHelpPage_A59A1(int a1)
       v13 = v35;
       v35 = (int)&v30[1403 * v10 + 80];
       v14 = LbxReloadNext_126B42(v35, v13, dword_19D354);
-      v15 = (uint8_t)v32[v10 + 16];
+      v15 = v32[v10 + 16];
       *(_DWORD *)&v30[4 * v10 + 11224] = v14;
       FlicSetFrame_12B753((int)v14, v15);
       DrawPictureToBitmap_12F578(dword_19D36B, *(_DWORD *)&v30[4 * v10 + 11224]);
@@ -2891,7 +2891,7 @@ int16_t ShowHelpPage_A59A1(int a1)
     PrintWrappedTextAltEx_103BC4(v49 + 20, *(_WORD *)&v31[v25 + 52] + v47, 339, (int)&v30[1403 * (uint16_t)v44 + 103], 0);
     if ( v32[v24 + 8] )
     {
-      FlicSetFrame_12B753(*(_DWORD *)&v30[4 * v24 + 11224], (uint8_t)v32[v24 + 16]);
+      FlicSetFrame_12B753(*(_DWORD *)&v30[4 * v24 + 11224], v32[v24 + 16]);
       FlicDraw_12A478(*(_WORD *)&v31[v25 + 84] + v49, *(_WORD *)&v31[v25 + 20] + v47, *(_DWORD *)&v30[4 * v24 + 11224]);
     }
     ++v44;

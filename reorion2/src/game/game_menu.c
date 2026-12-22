@@ -67,7 +67,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
     if ( (uint16_t)word_199830 <= 1u )
     {
       v7 = dword_19C044;
-      v8 = *(_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown32;
+      v8 = *(_WORD *)(intptr_t)dword_19C044->unknown32;
       word_19983C = 144;
       *a1 = v8;
       word_19983A = 25;
@@ -113,7 +113,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
     {
       if ( currentScreen_199A08 == 10 )
       {
-        v15 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown44;
+        v15 = (int16_t *)(intptr_t)dword_19C044->unknown44;
         word_19983C = (640 - *v15) / 2;
         word_19983A = (480 - v15[1]) / 2;
       }
@@ -125,12 +125,12 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
       v16 = dword_19C044;
       if ( word_199830 == 2 )
       {
-        *a1 = *(_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown44;
+        *a1 = *(_WORD *)(intptr_t)dword_19C044->unknown44;
         v17 = v16->unknown44;
       }
       else
       {
-        *a1 = *(_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown56;
+        *a1 = *(_WORD *)(intptr_t)dword_19C044->unknown56;
         v17 = v16->unknown56;
       }
       *a2 = *(_WORD *)(v17 + 2);
@@ -165,7 +165,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           if ( dword_19C038->unknown170[(int16_t)v54] == 2 )
             strcpy(&saveSlotInfo_199699[1 + v54], "* INVALID *");   /* wave 182: 0x7D58E */
           v21 = (int16_t)v54;
-          *(_BYTE *)((uint8_t*)dword_19C038 + v21 + 550) = GetSaveGameType_11FCC(v54);   /* wave 182: 0x7D5A2 */
+          *((uint8_t*)dword_19C038 + v21 + 550) = GetSaveGameType_11FCC(v54);   /* wave 182: 0x7D5A2 */
           v23 = AddHiddenField_11438B(v49, v20, v49 + 197, v20 + 24, &unk_179597, 41);
           HIWORD(v19) = HIWORD(v21);
           v51 += 31;
@@ -196,7 +196,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
           if ( dword_19C038->unknown170[v25] == 2 )
             strcpy(&saveSlotInfo_199699[v25 + 1], "* INVALID *");
           v26 = (int16_t)v53;
-          *(_BYTE *)((uint8_t*)dword_19C038 + v26 + 550) = GetSaveGameType_11FCC(v53);   /* wave 182: 0x7D6D1 */
+          *((uint8_t*)dword_19C038 + v26 + 550) = GetSaveGameType_11FCC(v53);   /* wave 182: 0x7D6D1 */
           v28 = GetFontHeight_122259();
           v29 = (uint16_t)sub_115BEA(v48 - 3, v24, 200, v28, (int)&saveSlotInfo_199699[1 + v26], 30, 0, 0, 41, 0);
           HIWORD(v19) = HIWORD(v26);
@@ -522,12 +522,12 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
     {
       if ( j >= 10 )
         goto LABEL_11;
-      if ( v7 == (int16_t)dword_19C038->unknown56[j] )
+      if ( v7 == dword_19C038->unknown56[j] )
         break;
     }
     v19 = j;
 LABEL_11:
-    if ( v7 == (int16_t)dword_19C038->unknown560 && v19 == -1 && byte_199BF1 > -1 && byte_199BF1 < 10 )
+    if ( v7 == dword_19C038->unknown560 && v19 == -1 && byte_199BF1 > -1 && byte_199BF1 < 10 )
     {
       byte_1820B8 = 1;
       v19 = byte_199BF1;
@@ -550,7 +550,7 @@ LABEL_11:
           SetPageOff_124D41();
           a4 = 1;
           a3 = -1;
-          sub_7EDF2((int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown44, *(int16_t *)((uint32_t)dword_19C044->unknown44 + 2), -1, 1u);
+          sub_7EDF2((int16_t *)(intptr_t)dword_19C044->unknown44, *(int16_t *)(dword_19C044->unknown44 + 2), -1, 1u);
         }
         v4 = v19;
         LOBYTE(a3) = LoadGame_10E2F(v19, v19, a3, a4);
@@ -584,7 +584,7 @@ LABEL_11:
       }
     }
     v5 = (_WORD *)dword_19C038;
-    if ( v7 == (int16_t)dword_19C038->unknown110 )
+    if ( v7 == dword_19C038->unknown110 )
     {
       word_199830 = 0;
       v16 = 1;
@@ -595,7 +595,7 @@ LABEL_37:
         *v5 = 1;
       }
     }
-    else if ( v7 == (int16_t)dword_19C038->unknown112 )
+    else if ( v7 == dword_19C038->unknown112 )
     {
       v5 = a1;
       v21 = 0;
@@ -938,7 +938,7 @@ void ChooseSaveSlot_7E154(int a1)
       if ( v22 && byte_199BE2 )
       {
         ClearFields_11C2F0();
-        sub_7EDF2((int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown56, *(int16_t *)((uint32_t)dword_19C044->unknown56 + 2), -1, 1u);
+        sub_7EDF2((int16_t *)(intptr_t)dword_19C044->unknown56, *(int16_t *)(dword_19C044->unknown56 + 2), -1, 1u);
         dword_19C044->unknown100 = 1;
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7DA0D je epilog funkce */
@@ -1653,9 +1653,9 @@ char sub_7F14C()
 {
   char result; // al
 
-  settings_199BDC = *(_BYTE *)((uint8_t*)dword_19C038 + 144);
+  settings_199BDC = *((uint8_t*)dword_19C038 + 144);
   byte_199BDD = dword_19C038->unknown146;
-  byte_199BDF = *(_BYTE *)((uint8_t*)dword_19C038 + 148);
+  byte_199BDF = *((uint8_t*)dword_19C038 + 148);
   byte_199BE0 = dword_19C038->unknown150;
   byte_199BE1 = dword_19C038->unknown152;
   byte_199BE2 = dword_19C038->unknown154;
@@ -1719,9 +1719,9 @@ void DrawGameMenuScreen_7F206()
 
   v37 = 2;
   if ( word_199830 == 2 )
-    v0 = (uint32_t)dword_19C044->unknown44;
+    v0 = dword_19C044->unknown44;
   else
-    v0 = (uint32_t)dword_19C044->unknown56;
+    v0 = dword_19C044->unknown56;
   v1 = v0;
   if ( currentScreen_199A08 == 10 )
   {
@@ -1769,7 +1769,7 @@ LABEL_12:
       v5 = v4 + 228;
       LOWORD(v6) = v31 + word_19983A + 24 + 12;
     }
-    v7 = *(_BYTE *)((uint8_t*)dword_19C038 + (int16_t)v36 + 550);
+    v7 = *((uint8_t*)dword_19C038 + (int16_t)v36 + 550);
     if ( !v7 )
     {
       if ( byte_19C062 )
@@ -2178,7 +2178,7 @@ void DrawGameSettingsScreen_7FA28()
     word_19994C = 0;
   }
   if ( !byte_19C062 )
-    FlicDraw_12A478(word_19983C, word_19983A, (uint32_t)dword_19C044->unknown32);
+    FlicDraw_12A478(word_19983C, word_19983A, dword_19C044->unknown32);
   SetFontStyleOutline_120D79(2, v75);
   v0 = v75[0];
   v1 = 0;
@@ -2783,8 +2783,8 @@ int sub_8086D(void)
   int r4;
 
   t1 = *(int *)(intptr_t)((int)(intptr_t)dword_19C044 + 96);
-  t2 = (((int)(intptr_t)dword_19C044 & ~0xFFFF) | (uint16_t)((int16_t)word_19983A));
-  t3 = (((t2 + 88) & ~0xFFFF) | (uint16_t)((int16_t)word_19983C));
+  t2 = (((int)(intptr_t)dword_19C044 & ~0xFFFF) | (uint16_t)(word_19983A));
+  t3 = (((t2 + 88) & ~0xFFFF) | (uint16_t)(word_19983C));
   r4 = FlicDraw_12A478((int16_t)((t3 + 40)), (int16_t)((t2 + 88)), t1);
   return r4;
 }
@@ -3192,7 +3192,7 @@ void sub_81147()
 {
   { static int n = 0; ++n; if ( (n % 50) == 1 ) {
       PortDebug_Checkpoint("tit.81147_volani", n);
-      PortDebug_Checkpoint("tit.radku_19C098", (int16_t)word_19C098);
+      PortDebug_Checkpoint("tit.radku_19C098", word_19C098);
       PortDebug_Checkpoint("tit.pozice_19C078", dword_19C078);
       // zdroj blitu (FlicDraw_12A478 tise zahazuje blit s nulovym zdrojem)
       // a buffer s textem titulku
@@ -3293,7 +3293,7 @@ void sub_81147()
       v13 += 14;
     }
   }
-  if ( (int)abs32(dword_19C078 - 179) > 14 * word_19C098 )
+  if ( abs32(dword_19C078 - 179) > 14 * word_19C098 )
   {
     word_19C096 = 10;
     dword_19C07C = 66;

@@ -112,7 +112,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
   // pamet (pad pri MULTI PLAYER). `word_1BC290` se pritom spravne nuluje
   // i inkrementuje, jen ho do ted NIKDO NECETL. Opraveno na vsech 19 mistech
   // v tomhle souboru. Stejna trida jako 37 oprav ve vlne 55.
-  for ( i = 0; (int16_t)word_1BC290 > i; ++i )
+  for ( i = 0; word_1BC290 > i; ++i )
   {
     a2 = 4530 * i + dword_1BC28C;
     if ( !stricmp(a1, a2) )
@@ -153,32 +153,32 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
   }
   else
   {
-    if ( ((int16_t)word_1BC290) + 1 >= 50 )
+    if ( (word_1BC290) + 1 >= 50 )
       ExitWithMessage_126487(aMaxFileBufferC, a2);
     ++dword_184580;
-    strcpy(4530 * ((int16_t)word_1BC290) + dword_1BC28C, a1);
-    *(_DWORD *)(dword_1BC28C + 4530 * ((int16_t)word_1BC290) + 4526) = 0;
-    *(_WORD *)(4530 * ((int16_t)word_1BC290)
+    strcpy(4530 * (word_1BC290) + dword_1BC28C, a1);
+    *(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526) = 0;
+    *(_WORD *)(4530 * (word_1BC290)
              + dword_1BC28C
-             + 11 * *(_DWORD *)(dword_1BC28C + 4530 * ((int16_t)word_1BC290) + 4526)
+             + 11 * *(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526)
              + 17) = v6;
-    *(_DWORD *)(4530 * ((int16_t)word_1BC290)
+    *(_DWORD *)(4530 * (word_1BC290)
               + dword_1BC28C
-              + 11 * *(_DWORD *)(dword_1BC28C + 4530 * ((int16_t)word_1BC290) + 4526)
+              + 11 * *(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526)
               + 19) = dword_184580;
-    *(_DWORD *)(11 * *(_DWORD *)(dword_1BC28C + 4530 * ((int16_t)word_1BC290) + 4526)
-              + 4530 * ((int16_t)word_1BC290)
+    *(_DWORD *)(11 * *(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526)
+              + 4530 * (word_1BC290)
               + dword_1BC28C
               + 23) = sub_12816C(a1, v6, a3, (int *)2);
-    *(_BYTE *)(11 * (*(_DWORD *)(dword_1BC28C + 4530 * ((int16_t)word_1BC290) + 4526))++
+    *(_BYTE *)(11 * (*(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526))++
              + dword_1BC28C
-             + 4530 * ((int16_t)word_1BC290)
+             + 4530 * (word_1BC290)
              + 16) = 1;
     ++word_1BC290;
     return *(_DWORD *)(11
-                     * (*(_DWORD *)(4530 * (((int16_t)word_1BC290) - 1) + dword_1BC28C + 4526) - 1)
+                     * (*(_DWORD *)(4530 * ((word_1BC290) - 1) + dword_1BC28C + 4526) - 1)
                      + dword_1BC28C
-                     + 4530 * (((int16_t)word_1BC290) - 1)
+                     + 4530 * ((word_1BC290) - 1)
                      + 23);
   }
 }
@@ -237,7 +237,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
       LbxError_1273DC(v6, 7u, v12, (int)a4);
     dword_184576 = 1;
   }
-  if ( (int)unk_1BBA6A >> 16 <= v12 )
+  if ( unk_1BBA6A >> 16 <= v12 )
     LbxError_1273DC(v6, 8u, v12, (int)a4);
   v9 = dword_1BBA74[v12];
   v10 = dword_1BBA78[v12];
@@ -272,7 +272,7 @@ _DWORD *sub_12816C_131(const char *a1, int a2, void *a3, int *a4)
       {
         a4 = (int *)(dword_1BC28C + 4530 * v15);
         MemCopy_12779E(((_BYTE *)(uintptr_t)*(uint32_t *)((char *)a4 + 11 * v16 + 23)), ((_BYTE *)(uintptr_t)*(uint32_t *)(4530 * v17 + dword_1BC28C + 11 * v18 + 23)), v20);
-        for ( i = 0; (int16_t)word_1BC290 > i; ++i )
+        for ( i = 0; word_1BC290 > i; ++i )
         {
           for ( j = 0; j < *(_DWORD *)(dword_1BC28C + 4530 * i + 4526); ++j )
           {
@@ -310,8 +310,8 @@ int sub_12857C(int a1, int a2, int *a3, _DWORD *a4, int a5)
   *a3 = 1000;
   for ( i = 0; ; ++i )
   {
-    result = (int16_t)word_1BC290;
-    if ( (int16_t)word_1BC290 <= i )
+    result = word_1BC290;
+    if ( word_1BC290 <= i )
       break;
     for ( j = 0; j < *(_DWORD *)(dword_1BC28C + 4530 * i + 4526); ++j )
     {
@@ -340,8 +340,8 @@ int sub_1286BB(int *a1, _DWORD *a2)
   v6 = -1;
   for ( i = 0; ; ++i )
   {
-    result = (int16_t)word_1BC290;
-    if ( (int16_t)word_1BC290 <= i )
+    result = word_1BC290;
+    if ( word_1BC290 <= i )
       break;
     for ( j = 0; j < *(_DWORD *)(dword_1BC28C + 4530 * i + 4526); ++j )
     {

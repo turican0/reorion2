@@ -384,7 +384,7 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
   v4 = 0;
   memset(byte_1A7274, 0, 16);
   v5 = 129 * numShips_199994;
-  v6 = (_BYTE *)(v5 + (uint8_t*)ships_197F9C);
+  v6 = (v5 + (uint8_t*)ships_197F9C);
   while ( (unsigned int)v6 > (uint8_t*)ships_197F9C )
   {
     v6 -= 129;
@@ -420,16 +420,16 @@ int sub_CFCB6(int a1, int a2, int a3, int16_t *a4)
           v10 = sub_CFAE5(v6);   /* wave 182: result was dropped */
           dword_1A7458[v9] += v10;
         }
-        ++dword_1A7294[14 * (char)v6[99] + (uint8_t)v6[16]];
-        dword_1A72C8[14 * (char)v6[99]] += (uint8_t)byte_CF38F[(uint8_t)v6[16]];
-        v4 = (uint8_t)v6[16] + 1;
+        ++dword_1A7294[14 * (char)v6[99] + v6[16]];
+        dword_1A72C8[14 * (char)v6[99]] += (uint8_t)byte_CF38F[v6[16]];
+        v4 = v6[16] + 1;
         dword_1A72C0[14 * (char)v6[99]] += v4;
         v5 = 56 * (char)v6[99];
         ++*(int *)((char *)&dword_1A72BC + v5);
         if ( v6[100] != 6 )
         {
           v5 = 56 * (char)v6[99];
-          v4 = (uint8_t)v6[16] + 1;
+          v4 = v6[16] + 1;
           *(int *)((char *)dword_1A72C4 + v5) += v4;
         }
       }
@@ -1200,14 +1200,14 @@ void sub_D0D2F(int16_t *a1)
           if ( v25 )
           {
             if ( !v14[(int16_t)v7].unknown4[1]
-              || 4 * (uint16_t)v17[(int16_t)v7] < 3 * (uint16_t)v23 )
+              || 4 * v17[(int16_t)v7] < 3 * (uint16_t)v23 )
             {
               v17[(int16_t)v7] = 0;
             }
           }
           else
           {
-            v18 = 4 * (uint16_t)v17[(int16_t)v7];
+            v18 = 4 * v17[(int16_t)v7];
             if ( 3 * (uint16_t)v22 > v18 )
               v17[(int16_t)v7] = 0;
           }

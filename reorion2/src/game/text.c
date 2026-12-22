@@ -328,7 +328,7 @@ int sub_103259(int a1, int a2, int a3, int a4, int a5)
   v6 = word_1B3EA0;
   /* a3 = ebx = width, a4 = ecx = text; PrintWrappedText_10370A takes (x, y, text = ecx, width = ebx) */
   PrintWrappedText_10370A(0, 0, a4, (int16_t)a3, 0, 0, 0);
-  v7 = (int16_t)a2 - ((int16_t)textBlockHeight_1ACEB8 - v6) / 2;   /* 10328D sub / cdq / sar */
+  v7 = (int16_t)a2 - (textBlockHeight_1ACEB8 - v6) / 2;   /* 10328D sub / cdq / sar */
   if ( (int16_t)v7 < 0 )
     v7 = 0;
   return PrintWrappedText_10370A((int16_t)a1, (int16_t)v7, a4, (int16_t)a3, 2, 1, a5);
@@ -731,7 +731,7 @@ int MeasureTextHeight_103952(int a1, int a2)
 {
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   PrintWrappedText_10370A(0, 0, a2, (int16_t)a1, 0, 0, 0);
-  return (int16_t)textBlockHeight_1ACEB8;
+  return textBlockHeight_1ACEB8;
 }
 
 
@@ -2788,7 +2788,7 @@ LABEL_8:
         {
           if ( v23[0] )
             v17 = v22 + (int16_t)fmtTextState_1ACF14->unknown31;
-          if ( (int)abs32(v17) < 64 )
+          if ( abs32(v17) < 64 )
             fmtTextState_1ACF14->unknown31 = v17;
         }
         goto LABEL_68;
@@ -2802,7 +2802,7 @@ LABEL_8:
           {
             if ( v23[0] )
               v16 = v22 + (int16_t)fmtTextState_1ACF14->unknown29;
-            if ( (int)abs32(v16) < 64 )
+            if ( abs32(v16) < 64 )
               fmtTextState_1ACF14->unknown29 = v16;
           }
           v4 = 80;
@@ -3109,7 +3109,7 @@ char sub_105D74(int a1, int a2, int a3, int a4, int a5)
   {
     if ( a5 )
       v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown29;
-    if ( (int)abs32(v5) < 64 )
+    if ( abs32(v5) < 64 )
       fmtTextState_1ACF14->unknown29 = v5;
   }
   return 80;
@@ -3134,7 +3134,7 @@ LABEL_7:
   }
   if ( a5 )
     v5 = a2 + (int16_t)fmtTextState_1ACF14->unknown31;
-  if ( (int)abs32(v5) < 64 )
+  if ( abs32(v5) < 64 )
   {
     v6 = fmtTextState_1ACF14;
     goto LABEL_7;

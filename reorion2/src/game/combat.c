@@ -356,7 +356,7 @@ LABEL_91:
   {
     if ( a5 == numStars_19999A && (v48 = &autoCombatUnits_192844[kk], v48->owner == 8) && v48->state && v48->size <= 5u )
     {
-      sub_646F9((uint8_t)v48->size);
+      sub_646F9(v48->size);
     }
     else
     {
@@ -1349,7 +1349,7 @@ void sub_41E22(int a1)
   v1 = 0;
   while ( 1 )
   {
-    if ( *(_BYTE *)(armorTypes_17F638[v0].tech + (uint8_t *)&players_197F98[v2] + 279) == 3
+    if ( *(armorTypes_17F638[v0].tech + (uint8_t *)&players_197F98[v2] + 279) == 3
       && armorTypes_17F638[v0].unknown14 > v1 )
     {
       v1 = armorTypes_17F638[v0].unknown14;
@@ -3292,7 +3292,7 @@ void sub_44EA4_131( int a1)
         if ( !(g_orion150 && combatMissiles_192B14[v35].unknown8 == 1)   /* 1.50 04512C: sub_1E1CD2 */
           && (combatUnits_192864[v22].status
           || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (int16_t)v23)
-          && v22 != (int16_t)combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
+          && v22 != combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
         {
           RemoveMissile_3BC80(v33[j]);
         }
@@ -3367,14 +3367,14 @@ int GetCombatUnitSpeed_4528F( int a1)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v2 = 313 * a1;
-  if ( (g_orion150 ? *(_BYTE *)((uint8_t*)combatUnits_192864 + v2 + 31) == 0xFF : !combatUnits_192864[a1].unknown49)   /* 1.50 452A8: byte +1Fh == FFh */
+  if ( (g_orion150 ? *((uint8_t*)combatUnits_192864 + v2 + 31) == 0xFF : !combatUnits_192864[a1].unknown49)   /* 1.50 452A8: byte +1Fh == FFh */
     || sub_3E57C(a1) )
   {
 LABEL_3:
     LOWORD(v3) = 0;
     goto LABEL_28;
   }
-  v4 = *(uint8_t *)((uint8_t*)combatUnits_192864 + v2 + 58);
+  v4 = *((uint8_t*)combatUnits_192864 + v2 + 58);
   if ( (uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 76, 2u) == 1
     && !(uint16_t)GetBit_1276F0(v2 + (uint8_t*)combatUnits_192864 + 178, 2u) )
   {
@@ -4108,7 +4108,7 @@ void SetupCombatControls_465D0()
   if ( word_192B10[(int16_t)v0] != 1
     && (gameMode_199F3A == 1
      || (v0 = curCombatUnit_1998F8, curCombatUnit_1998F8 <= -1)
-     || (v0 = 313 * curCombatUnit_1998F8, *(uint8_t *)((uint8_t*)combatUnits_192864 + v0 + 32) == currentPlayer_19999C)
+     || (v0 = 313 * curCombatUnit_1998F8, *((uint8_t*)combatUnits_192864 + v0 + 32) == currentPlayer_19999C)
      || word_1998C6) )
   {
     ClearFields_11C2F0();
@@ -4151,9 +4151,9 @@ void SetupCombatControls_465D0()
       word_1998AE = -100;
       dword_19B574 = v7;
       if ( combatAttacker_1998AC < 8
-        && (v8 = 3753 * combatAttacker_1998AC, *(_BYTE *)((uint8_t*)players_197F98 + v8 + 40) == 100)
+        && (v8 = 3753 * combatAttacker_1998AC, *((uint8_t*)players_197F98 + v8 + 40) == 100)
         && combatDefender_19988E < 8
-        && (v8 = 3753 * combatDefender_19988E, *(_BYTE *)((uint8_t*)players_197F98 + v8 + 40) == 100)
+        && (v8 = 3753 * combatDefender_19988E, *((uint8_t*)players_197F98 + v8 + 40) == 100)
         || combatAttacker_1998AC < 8
         && (v8 = players_197F98[combatAttacker_1998AC].objective != 100,
             players_197F98[combatAttacker_1998AC].objective == 100)
@@ -5620,7 +5620,7 @@ int sub_4954A( int a1, int a2)
   v3 = 129 * a1;
   v43 = 313 * (int16_t)a2;
   strcpy((char *)((uint8_t*)combatUnits_192864 + v43), (char *)(v3 + (uint8_t*)ships_197F9C));
-  v4 = (_BYTE *)((uint8_t*)ships_197F9C + v3);
+  v4 = ((uint8_t*)ships_197F9C + v3);
   v5 = v43 + ((int)(intptr_t)combatUnits_192864);
   *(_BYTE *)(v5 + 32) = v4[99];
   *(_BYTE *)(v5 + 312) = v4[93];
@@ -5679,7 +5679,7 @@ int sub_4954A( int a1, int a2)
     if ( (uint16_t)v18->unknown0 == 33 )
       (uint16_t)v18->unknown6 *= v18->workingCount;
     v19 = 11 * i;
-    *(_BYTE *)((uint8_t *)&combatUnits_192864[(int16_t)a2] + v19 + 92) = 0;
+    *((uint8_t *)&combatUnits_192864[(int16_t)a2] + v19 + 92) = 0;
   }
   v20 = 0;
   do
@@ -5733,7 +5733,7 @@ int sub_4954A( int a1, int a2)
   CalcDesignCombatStats_36470(((int)(intptr_t)v34));
   v35 = &ships_197F9C[v41];
   v36 = (int16_t *)((uint8_t*)&combatUnits_192864[v42]);
-  v36[154] = (int16_t)combatUnits_192864[v42].shieldMax * (100 - v35->shieldDamage) / 100;
+  v36[154] = combatUnits_192864[v42].shieldMax * (100 - v35->shieldDamage) / 100;
   v36[128] = v36[101] * (100 - v35->driveDamage) / 100;
   v36[129] = v36[102] - v35->computerDamage;
   combatUnits_192864[v42].shieldStrength = CalcShieldStrength_494A8(a2);
@@ -6128,7 +6128,7 @@ void sub_4A4E4( int a1)
       && !IsCombatUnitInStasis_3E563(i)
       && sub_3E57C(i) )
     {
-      v3 = (uint8_t *)((uint8_t*)&combatUnits_192864[v2]);
+      v3 = ((uint8_t*)&combatUnits_192864[v2]);
       if ( ++v3[310] == 3 )
       {
         if ( g_orion150 )   /* 1.50 04A554: sub_1E29A4 */
@@ -6161,7 +6161,7 @@ int sub_4A575(int di)
   {
     if ( word_17D853 == 0 )
       result = eax150;   /* the jump skips mov eax, dword_18A864 */
-    else if ( *(uint8_t *)Hook150_Ecode(0x1E1B04) == 1 )
+    else if ( *Hook150_Ecode(0x1E1B04) == 1 )
       return result;
   }
   if ( !Hook150_Byte(result + 36) )
@@ -6886,8 +6886,8 @@ void StoreUnitToShip_4B9E1(int unitIndex)
     return;
   }
   ship->computerDamage = 0;
-  if ( (int16_t)unit->shieldMax > 0 )
-    ship->shieldDamage = 100 - 100 * unit->shield / (int16_t)unit->shieldMax;
+  if ( unit->shieldMax > 0 )
+    ship->shieldDamage = 100 - 100 * unit->shield / unit->shieldMax;
   if ( unit->driveMax > 0 )
     ship->driveDamage = 100 - 100 * unit->drive / unit->driveMax;
 }
@@ -7175,7 +7175,7 @@ void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
     UpgradeShipToBestParts_5794B(a1);
   v5 = 129 * (int16_t)a1;
   strcpy(byte_199A12, (char *)(v5 + (uint8_t*)ships_197F9C));
-  v6 = (_BYTE *)(v5 + (uint8_t*)ships_197F9C);
+  v6 = (v5 + (uint8_t*)ships_197F9C);
   byte_199A32 = (uint8_t)ships_197F9C[(int16_t)a1].owner;
   LOBYTE(v5) = ships_197F9C[(int16_t)a1].design.builder;
   byte_199A36 = 0;
@@ -7295,7 +7295,7 @@ void PrepareShipInfoUnit_4CB1E(int a1, int a2, int a3, int a4)
           && !(uint16_t)GetBit_1276F0((int)byte_199AC4, 0x14u) )
         {
           if ( g_orion150 )   /* 1.50 04CEC5: sub_1E11CB, word 23D100 % more */
-            word_199A39 = (int16_t)word_199A39 * (*(uint16_t *)Hook150_Eseg(0x23D100) + 100) / 100;
+            word_199A39 = word_199A39 * (*(uint16_t *)Hook150_Eseg(0x23D100) + 100) / 100;
           else
             word_199A39 = 3 * word_199A39 / 2;
         }

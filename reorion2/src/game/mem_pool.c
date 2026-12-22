@@ -425,7 +425,7 @@ unsigned int GetFreeMemoryKb_110F89()
   v5[5] = v3;
   v0 = int386(49, v5, v4);
   v1 = memavl(v0);
-  return (unsigned int)(v3[0] + v1) >> 10;
+  return (v3[0] + v1) >> 10;
 }
 
 
