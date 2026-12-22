@@ -121,7 +121,7 @@ int16_t *sub_8E6DE(int a1)
   {
     for ( i = v1 + v0 - 1; i >= 0; --i )
     {
-      if ( i == (_WORD)v12 )
+      if ( i == (int16_t)v12 )
       {
         --v2;
         v10[i] = 0;
@@ -2167,7 +2167,7 @@ int sub_909AF()
   if ( word_19990E > -1 )
   {
     result = sub_78ABA(word_19990E);
-    if ( (int16_t)result > -1 && (_WORD)result != word_1999D8 )
+    if ( (int16_t)result > -1 && (int16_t)result != word_1999D8 )
       return sub_90658();
   }
   return result;

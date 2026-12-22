@@ -1461,7 +1461,7 @@ int sub_1E2D19(int result, int a2, int a3, int a4)
   a2 = (char)a2;
   if ( *(_BYTE *)(result + 128)
     && *(char *)(result + 113) < 2
-    && (*(_WORD *)(result + 114) == word_17D16E[0] || *(_WORD *)(result + 114) == word_17D176[0]) )
+    && (*(int16_t *)(result + 114) == word_17D16E[0] || *(int16_t *)(result + 114) == word_17D176[0]) )
   {
     v5 = result;
     v4 = !sub_1E2CF9(*(char *)(result + 99));
@@ -1678,7 +1678,7 @@ char sub_1E2E68(int a1, int a2, int a3)
     *(_WORD *)(a2 + 2 * v11 + 54) = v12;
     for ( j = 0; j < a3; ++j )
     {
-      if ( j != *(_WORD *)(a2 + 118) )
+      if ( j != *(int16_t *)(a2 + 118) )
       {
         v14 = *(int16_t *)(a2 + 110);
         if ( Random_1247A0(100) - 1 < 25 - 5 * (v14 - 1) )

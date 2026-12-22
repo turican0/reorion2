@@ -849,7 +849,7 @@ void sub_F7E95()
     v18 = 361 * (int16_t)--v42;
     i = (uint8_t*)colonies_192B18;
     LOWORD(v18) = *(char *)((uint8_t*)colonies_192B18 + v18);
-    if ( (_WORD)v18 == currentPlayer_19999C )
+    if ( (int16_t)v18 == currentPlayer_19999C )
     {
       qmemcpy(v38, &v42, sizeof(int16_t));
       v18 = 361 * (int16_t)v42;
@@ -874,7 +874,7 @@ void sub_F7E95()
     HIWORD(i) = HIWORD(ships_197F9C);
     v20 = &ships_197F9C[(int16_t)v40];
     LOWORD(i) = v20->owner;
-    if ( (_WORD)i == currentPlayer_19999C && v20->status != 5 )
+    if ( (int16_t)i == currentPlayer_19999C && v20->status != 5 )
     {
       qmemcpy(v38, &v40, sizeof(int16_t));
       v38 = (int16_t *)((char *)v22 + 129);
@@ -897,7 +897,7 @@ void sub_F7E95()
     i = 59 * (int16_t)v41;
     HIWORD(v23) = HIWORD(((int)(intptr_t)leaders_1930DC));
     LOWORD(v23) = *(char *)((uint8_t*)leaders_1930DC + i + 58);
-    if ( (_WORD)v23 == currentPlayer_19999C
+    if ( (int16_t)v23 == currentPlayer_19999C
       || g_orion150 && Hook150_Eseg(0x23FF7E)[(int16_t)v41] == 1 )   /* 1.50 0F829E, F829C: sub_1E3200 - byte 23FF7E[leader] */
     {
       qmemcpy(v38, &v41, sizeof(int16_t));
@@ -1246,7 +1246,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
   v27 = a2;
   v3 = &stars_19306C[(int16_t)a2];
   MarkBlock_1112EC(mainPool_192ED4, a2);
-  if ( (_WORD)v28 == currentPlayer_19999C )
+  if ( (int16_t)v28 == currentPlayer_19999C )
     v4 = 20;
   else
     v4 = g_orion150 ? 0xFF00 : 30720;   /* 1.50 F890F: 0FF00h */
@@ -1258,7 +1258,7 @@ _DWORD *sub_F88D8(int a1, int a2, void *a3)
   qmemcpy(v29, a3, 0x2Cu);
   v6 = (uint8_t*)&players_197F98[v5];
   v29 += 44;
-  if ( word_1AAF86 != (uint16_t)players_197F98[v5].networkPlayerId )
+  if ( word_1AAF86 != (int16_t)players_197F98[v5].networkPlayerId )
   {
     sub_E691A((void **)&v29, v27);
     v7 = numPlayers_199998;
@@ -1551,7 +1551,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   v24 = a4;
   v5 = &stars_19306C[a5];
   MarkBlock_1112EC(mainPool_192ED4, a2);
-  if ( (_WORD)v27 == currentPlayer_19999C )
+  if ( (int16_t)v27 == currentPlayer_19999C )
     v6 = 30;
   else
     v6 = g_orion150 ? 0xFF00 : 30720;   /* 1.50 F8FD0: 0FF00h */
@@ -1565,7 +1565,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
   v28 += 2;
   qmemcpy(v28, &v24, 2u);
   v28 += 2;
-  if ( word_1AAF86 != (uint16_t)players_197F98[v7].networkPlayerId )
+  if ( word_1AAF86 != (int16_t)players_197F98[v7].networkPlayerId )
   {
     sub_E691A((void **)&v28, a5);
     v9 = ServiceAudioTick_FE8BE(0, 0, 0, 0);
@@ -1638,7 +1638,7 @@ void sub_F8F98(int a1, int a2, int a3, int a4, int a5)
       if ( (uint16_t)v13->star == a5 && v13->status != 5 )
       {
         v14 = v13->owner;
-        if ( v14 == (_WORD)v26 || v14 == (_WORD)v27 )
+        if ( v14 == (int16_t)v26 || v14 == (int16_t)v27 )
         {
           qmemcpy(v28, &v30, 2u);
           v28 += 2;
@@ -1986,7 +1986,7 @@ _DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
       if ( (uint16_t)ships_197F9C[(int16_t)v45].star == (_WORD)v39 && ships_197F9C[(int16_t)v45].status != 5 )
       {
         v17 = ships_197F9C[(int16_t)v45].owner;
-        if ( v17 == (_WORD)v38 || v17 == (_WORD)v37 )
+        if ( v17 == (int16_t)v38 || v17 == (int16_t)v37 )
         {
           qmemcpy(v40, &v45, 2u);
           v40 += 2;
@@ -2078,7 +2078,7 @@ void sub_F9C58(char *a1)
   v11 += 2;
   byte_1AAF95[12 * v20] = (char)a1;
   ServiceAudioTick_FE8BE(a1, 0, 0, 0);
-  if ( (_WORD)v18 != currentPlayer_19999C && ((_WORD)v18 != v20 || v21 >= 8 || players_197F98[v21].objective != 100) )
+  if ( (int16_t)v18 != currentPlayer_19999C && ((int16_t)v18 != v20 || v21 >= 8 || players_197F98[v21].objective != 100) )
   {
     qmemcpy(&v16, v11, sizeof(v16));
     v11 += 2;
@@ -2153,7 +2153,7 @@ void sub_F9C58(char *a1)
           if ( v7 == v21 || v7 == v20 )
           {
             v8 = &ships_197F9C[(int16_t)v5];
-            if ( v8->status != 5 && (uint16_t)v8->star == v16 )
+            if ( v8->status != 5 && (int16_t)v8->star == v16 )
             {
               v8->officer = -1;
               DestroyShip_A163A(v5, (int16_t)v5);
@@ -2175,7 +2175,7 @@ void sub_F9C58(char *a1)
       if ( v9 == v21 || v9 == v20 )
       {
         v10 = &ships_197F9C[(int16_t)v5];
-        if ( v10->status != 5 && (uint16_t)v10->star == v16 )
+        if ( v10->status != 5 && (int16_t)v10->star == v16 )
         {
           v10->officer = -1;
           DestroyShip_A163A(v5, (int16_t)v5);
@@ -2763,7 +2763,7 @@ void sub_FA8A2(int a1, char *a2)
   char *v5; // eax
   char v6; // cl
 
-  if ( word_1AB09C == (uint16_t)players_197F98[a1].networkPlayerId )
+  if ( word_1AB09C == (int16_t)players_197F98[a1].networkPlayerId )
     word_1AB09C = -1;
   sub_FEC20(a1, 3753 * a1);
   v3 = numStars_19999A;

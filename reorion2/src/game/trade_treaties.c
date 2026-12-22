@@ -762,7 +762,7 @@ int sub_10208A()
   }
   for ( m = 0; m < numPlayers_199998; ++m )
   {
-    if ( (_WORD)v23 != word_17D638 || v1 != word_17D63A || v2 != word_17D63C || (_WORD)v25 != word_17D63E )
+    if ( (int16_t)v23 != word_17D638 || (int16_t)v1 != word_17D63A || (int16_t)v2 != word_17D63C || (int16_t)v25 != word_17D63E )
     {
       v24 = 0;
       do
@@ -843,7 +843,7 @@ int sub_10248B(int a1, int a2)
 
   for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
   {
-    if ( (_WORD)result != currentPlayer_19999C
+    if ( (int16_t)result != currentPlayer_19999C
       && !players_197F98[(int16_t)result].eliminated
       && players_197F98[currentPlayer_19999C].playerContacts[(int16_t)result] )
     {
@@ -855,7 +855,7 @@ int sub_10248B(int a1, int a2)
     v4 = players_197F98;
     for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
     {
-      if ( (_WORD)result != currentPlayer_19999C && !v4[(int16_t)result].eliminated )
+      if ( (int16_t)result != currentPlayer_19999C && !v4[(int16_t)result].eliminated )
       {
         v5 = (int16_t)result + ((int)(intptr_t)v4) + 3753 * currentPlayer_19999C;
         if ( !*(_BYTE *)(v5 + 1412) )
@@ -880,7 +880,7 @@ int sub_102547(int a1, int a2)
   sub_10248B(a1, a2);
   for ( result = 0; (int16_t)result < numPlayers_199998; ++result )
   {
-    if ( (_WORD)result != currentPlayer_19999C )
+    if ( (int16_t)result != currentPlayer_19999C )
     {
       if ( players_197F98[(int16_t)result].eliminated )
       {
@@ -1217,7 +1217,7 @@ void sub_1029FA(int a1)
   if ( !*(_WORD *)(a1 + 8) )
     return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x102421 je epilog funkce */
   v2 = sub_113F8C();
-  if ( v2 == *(_WORD *)(a1 + 28) && *(int16_t *)(a1 + 16) > 0 )
+  if ( v2 == *(int16_t *)(a1 + 28) && *(int16_t *)(a1 + 16) > 0 )
   {
     *(_WORD *)(a1 + 16) -= *(_WORD *)(a1 + 14);
     if ( *(int16_t *)(a1 + 16) < 0 )

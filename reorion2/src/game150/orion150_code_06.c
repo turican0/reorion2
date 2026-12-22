@@ -433,7 +433,7 @@ int sub_1E8663(int result)
       {
         result = 313 * v2;
         LOWORD(result) = *(char *)(v3 + 313 * v2 + 32);
-        if ( v1 == (_WORD)result )
+        if ( v1 == (int16_t)result )
           *v4 = -1;
       }
       v2 = *++v4;
@@ -454,7 +454,7 @@ int sub_1E8663(int result)
       {
         result = 313 * v5;
         LOWORD(result) = *(char *)(v6 + 313 * v5 + 32);
-        if ( v1 == (_WORD)result )
+        if ( v1 == (int16_t)result )
           *v7 = -1;
       }
       v5 = *++v7;
@@ -5160,7 +5160,7 @@ LABEL_8:
   v8 = (_WORD *)(v3 + 291);
   do
   {
-    if ( *v7 == v5 )
+    if ( (int16_t)*v7 == v5 )
       goto LABEL_14;
     ++v7;
   }

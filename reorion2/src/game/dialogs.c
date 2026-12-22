@@ -541,7 +541,7 @@ int16_t sub_772C4( int a1)
     v2 = 0;
     for ( i = 0; i < word_1999F8 && !v2; ++i )
     {
-      if ( (uint16_t)GetShipListOwner_77FE9(word_1906C2[6 * i]) == currentPlayer_19999C )
+      if ( (int16_t)GetShipListOwner_77FE9(word_1906C2[6 * i]) == currentPlayer_19999C )
       {
         word_1999D8 = sub_78ABA(i);
         v2 = word_1999D8 > -1;
@@ -742,7 +742,7 @@ int ConfirmDialog_77658(int a1)
         if ( !(_WORD)v8 )
           TogglePagesWithAudio_1077D(v8, 0, 0, 0);
         v9 = ReleaseTime_12C2C6(2);
-        if ( (_WORD)v5 == word_19BF02 || (_WORD)v5 == (_WORD)v13 )
+        if ( (int16_t)v5 == word_19BF02 || (_WORD)v5 == (_WORD)v13 )
         {
           sub_779FC(v9, 2);
           word_19994C = 1;

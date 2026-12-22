@@ -1424,6 +1424,8 @@ int16_t* dword_19283C;   /* was an int dseg slot */
 int16_t* dword_192824;   /* was an int dseg slot */
 PoolMemType* mainPool_192ED4;   /* was an int dseg slot */
 type_leader* leaders_1930DC;   /* was an int dseg slot */
+int16_t *leaderStars_1930EC;
+int16_t *leaderStars2_193114;
 type_mouse_region* mouseList_1B9204;   /* was an int dseg slot */
 type_rec_19C5A4* dword_19C5A4;   /* was an int dseg slot */
 type_rec_1AD39C* dword_1AD39C;   /* was an int dseg slot */

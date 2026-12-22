@@ -2145,7 +2145,7 @@ int sub_42E9C(int16_t *a1, int16_t *a2)
   v4 = -5;
   if ( v3 != -1 )
     v4 = combatUnits_192864[v3].unknown52 / 10 + (uint16_t)combatUnits_192864[v3].speed;
-  if ( v4 == (uint16_t)sub_42E66(*a2) )
+  if ( v4 == (int16_t)sub_42E66(*a2) )
     return 0;
   v6 = *a1;
   v7 = -5;
@@ -3231,7 +3231,7 @@ void sub_44EA4_131( int a1)
           || !word_17D853
           && (combatUnits_192864[v4].owner == a1
            || a1 == combatDefender_19988E
-           && (v5 = &combatMissiles_192B14[i], v6 = (uint16_t)v5->unknown4, v6 == v5->unknown6)
+           && (v5 = &combatMissiles_192B14[i], v6 = (uint16_t)v5->unknown4, v6 == (int16_t)v5->unknown6)
            && combatUnits_192864[v6].owner != a1) )
         {
           if ( combatMissiles_192B14[i].unknown8 )
@@ -3286,13 +3286,13 @@ void sub_44EA4_131( int a1)
       v21 = j;
       v35 = (int16_t)v33[v21];
       v22 = combatMissiles_192B14[v35].unknown6;
-      if ( v22 == v33[v21 + 300] )
+      if ( v22 == (int16_t)v33[v21 + 300] )
       {
         v23 = ((int)(intptr_t)combatUnits_192864) + 313 * v22;
         if ( !(g_orion150 && combatMissiles_192B14[v35].unknown8 == 1)   /* 1.50 04512C: sub_1E1CD2 */
           && (combatUnits_192864[v22].status
-          || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (_WORD)v23)
-          && v22 != (uint16_t)combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
+          || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (int16_t)v23)
+          && v22 != (int16_t)combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
         {
           RemoveMissile_3BC80(v33[j]);
         }
@@ -3339,7 +3339,7 @@ void sub_44EA4_131( int a1)
     else if ( word_17D853 ? Hook150_1E1CB2()   /* 1.50 04520A */
            : combatUnits_192864[(int16_t)v39].owner == a1
            || a1 == combatDefender_19988E
-           && (v31 = combatMissiles_192B14[v28].unknown4, v31 == (_WORD)v39)
+           && (v31 = combatMissiles_192B14[v28].unknown4, v31 == (int16_t)v39)
            && combatUnits_192864[v31].owner != a1 )
     {
       ++combatMissiles_192B14[v28].unknown23;
@@ -5854,7 +5854,7 @@ void ScrollCombatViewByMouse_49A41(int a1, int a2)
       a1 = word_199880 - v8;
       word_199880 -= v8;
     }
-    if ( (_WORD)v4 != combatViewY_1998F2 )
+    if ( (int16_t)v4 != combatViewY_1998F2 )
     {
       word_19988A -= 80 * v7;
       word_199884 -= 40 * v7;

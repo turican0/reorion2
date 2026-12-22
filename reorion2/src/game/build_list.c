@@ -3351,12 +3351,12 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
     v16 = GetHoverField_114177();
     HandleBuildListClick_B2542((int16_t *)&v15, (int16_t *)&v16, (int)a2);
   }
-  while ( (_WORD)v15 != word_19DE96
-       && (_WORD)v15 != word_19DE90
-       && (_WORD)v15 != word_19DE92
+  while ( (int16_t)v15 != word_19DE96
+       && (int16_t)v15 != word_19DE90
+       && (int16_t)v15 != word_19DE92
        && !byte_1827BD
-       && (_WORD)v15 != word_19DEA2
-       && (_WORD)v15 != word_19DEA0 );
+       && (int16_t)v15 != word_19DEA2
+       && (int16_t)v15 != word_19DEA0 );
   ClearFields_11C2F0();
   if ( word_1828AA[0] != -1 )
     ResetMouseCursor_C0AF4();
@@ -3364,7 +3364,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
   CopyBackToOff_124E36();
-  if ( (_WORD)v15 != word_19DEA2 && (_WORD)v15 != word_19DEA0 )
+  if ( (int16_t)v15 != word_19DEA2 && (int16_t)v15 != word_19DEA0 )
   {
     if ( byte_1827BD )
     {

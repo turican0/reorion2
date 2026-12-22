@@ -1323,7 +1323,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   {
     v6 = *(char *)(v5 - 1);
     v5 -= 59;
-    if ( v6 == (_WORD)v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
+    if ( v6 == (int16_t)v49 && *(_BYTE *)(v5 + 57) < 3u && !IsLeaderBlockedByEvent_E1F9E(v5) )
     {
       v47 = 59;
       *(_WORD *)(a1 + 194) += GetLeaderUpkeep_94A9D(v49, (int)(v5 - ((int)(intptr_t)leaders_1930DC)) / 59);
@@ -2251,7 +2251,7 @@ LABEL_88:
               {
                 v29 = (uint8_t)a1[240];
                 if ( v29 > *(int16_t *)(a1 + 233)
-                  || v29 == *(_WORD *)(a1 + 233)
+                  || v29 == *(int16_t *)(a1 + 233)
                   && players_197F98[v22].traits[17]
                   && !(((uint8_t)a1[259]
                       + (uint8_t)a1[257]

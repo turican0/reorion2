@@ -653,7 +653,7 @@ LABEL_20:
     ServiceAudioTick_FE8BE((int)v31, v30, v34, (int16_t *)a3);
     byte_183F42 = 0;
   }
-  while ( (_WORD)v30 != word_1AD204 );
+  while ( (int16_t)v30 != word_1AD204 );
   FadeOut_C5BB9();
   result = 3753 * currentPlayer_19999C;
   curPlayerPtr_192BD8 = result + (uint8_t*)players_197F98;
@@ -958,7 +958,7 @@ LABEL_10:
       v31 = ReleaseTime_12C2C6(2);
       goto LABEL_38;
     }
-    if ( (_WORD)v49 == v94 )
+    if ( (int16_t)v49 == v94 )
       goto LABEL_38;
     if ( (int16_t)v49 <= (int16_t)v87 )
     {
@@ -972,20 +972,20 @@ LABEL_10:
       }
       if ( !byte_1AD595 )
       {
-        if ( (_WORD)v49 == v98 )
+        if ( (int16_t)v49 == v98 )
         {
           v86 = 0;
           v91 = 0;
           goto LABEL_32;
         }
-        if ( (_WORD)v49 != v92 )
+        if ( (int16_t)v49 != v92 )
         {
-          if ( (_WORD)v49 == v93 )
+          if ( (int16_t)v49 == v93 )
           {
             v91 = 0;
             goto LABEL_31;
           }
-          if ( (_WORD)v49 == v89 )
+          if ( (int16_t)v49 == v89 )
           {
             v91 = 0;
             v95 = 0;
@@ -1032,7 +1032,7 @@ LABEL_37:
       byte_1AD595 = 0;
       v97 = v31;
 LABEL_38:
-      if ( (_WORD)v49 == v94 )
+      if ( (int16_t)v49 == v94 )
       {
         if ( byte_1AD594 )
         {
@@ -1109,14 +1109,14 @@ LABEL_38:
     v29 = (int)&v76[42 * (int16_t)v100];
     v31 = v99;
     v84 = v29;
-    if ( (_WORD)v99 == v98 )
+    if ( (int16_t)v99 == v98 )
     {
       v31 = ((int)(intptr_t)curPlayerPtr_192BD8);
       LOBYTE(v29) = 1 << *(_BYTE *)(v29 + 2);
       curPlayerPtr_192BD8->unknown3680[0] ^= v29;
       goto LABEL_88;
     }
-    if ( (_WORD)v99 == v92 )
+    if ( (int16_t)v99 == v92 )
     {
       sub_24E96(dword_1AD328);
       FadeOut_C5BB9();
@@ -1125,7 +1125,7 @@ LABEL_38:
       ServiceAudioTick_FE8BE(v52, v29, v28, a1);
       goto LABEL_88;
     }
-    if ( (_WORD)v99 == v89 )
+    if ( (int16_t)v99 == v89 )
     {
       sub_10C88D(v76);
       v31 = *(int16_t *)(v29 + 2);
@@ -1149,7 +1149,7 @@ LABEL_38:
     }
     else
     {
-      if ( (_WORD)v99 != v93 )
+      if ( (int16_t)v99 != v93 )
         goto LABEL_88;
       sub_10C88D(v76);
       v29 = (uint8_t*)players_197F98;
@@ -1873,7 +1873,7 @@ void DrawRacesScreen_10C8E0()
     v0 += 42;
   }
   sub_10CFD7(dword_1AD398);
-  if ( word_1AD490 == (_WORD)v9 && (*(_WORD *)(dword_1AD398 + 12) || byte_1AD594) )
+  if ( word_1AD490 == (int16_t)v9 && (*(_WORD *)(dword_1AD398 + 12) || byte_1AD594) )
   {
     SetFontStyleOutline_120D79(2, &unk_1840AF);
     word_1AD492 = sub_10CEF6((int16_t *)dword_1AD398, v8, 255, 1);

@@ -1086,7 +1086,7 @@ void DrawConfirmStartNetGame_F166E()
         v17 = ((int)(intptr_t)netScreenState_192680) + 2 * v11;
         v18 = (uint16_t)netScreenState_192680->unknown257;
         v32 = 1;
-        if ( v18 == *(_WORD *)(v17 + 187) || v18 == *(_WORD *)(v17 + 167) )
+        if ( v18 == *(int16_t *)(v17 + 187) || v18 == *(int16_t *)(v17 + 167) )
         {
           v19 = (uint8_t)v26[0];
           v33 = v26[0] + 5;
@@ -2273,7 +2273,7 @@ int DrawNetGameScreen_F34EA()
       sub_F27B7(v7, v28, 0);
       v12 = ((int)(intptr_t)netScreenState_192680) + 2 * v7;
       v13 = (uint16_t)netScreenState_192680->unknown257;
-      if ( v13 == *(_WORD *)(v12 + 187) || v13 == *(_WORD *)(v12 + 167) )
+      if ( v13 == *(int16_t *)(v12 + 187) || v13 == *(int16_t *)(v12 + 167) )
       {
         v14 = 6 * players_197F98[(int16_t)v29].color;
         v27 = v14 + 112;
@@ -2541,7 +2541,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
       if ( netScreenState_192680->unknown272[(int16_t)v1] == 2 )
       {
         v7 = ((int)(intptr_t)netScreenState_192680) + 2 * (int16_t)v1;
-        if ( v11 == *(_WORD *)(v7 + 187) || v11 == *(_WORD *)(v7 + 167) )
+        if ( v11 == *(int16_t *)(v7 + 187) || v11 == *(int16_t *)(v7 + 167) )
         {
           v6 = 1;
           byte_19C1A2 = 1;
@@ -2637,7 +2637,7 @@ int sub_F3D67()
     }
   }
   result = ((int)(intptr_t)netScreenState_192680);
-  netScreenState_192680->unknown487 = v0 == (uint16_t)netScreenState_192680->unknown483;
+  netScreenState_192680->unknown487 = v0 == (int16_t)netScreenState_192680->unknown483;
   return result;
 }
 
@@ -4404,7 +4404,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
       {
         v10 = *(int16_t *)(((unsigned int)(intptr_t)v9) - 3710);
         --v9;
-        if ( v10 != -1 && (uint16_t)v9->networkPlayerId != word_1AAF5E )
+        if ( v10 != -1 && (int16_t)v9->networkPlayerId != word_1AAF5E )
         {
           ++v7;
           v19 = v10;
@@ -4445,7 +4445,7 @@ int NetSendMessage_F6816(int a1, int a2, int a3, unsigned int a4)
           if ( *(int16_t *)(v12 + 43) > 0 )
           {
             LOWORD(v11) = *(_WORD *)(v12 + 43);
-            if ( (_WORD)v11 != word_1AAF5E )
+            if ( (int16_t)v11 != word_1AAF5E )
             {
               sub_1131F0(v11, v5);
               if ( !byte_1AB0DF )

@@ -790,7 +790,7 @@ int sub_13A84F()
   v3 = 0;
   for ( i = 0; (int16_t)i < (int)(uint16_t)dword_1BEB54; ++i )
   {
-    if ( HIWORD(dword_1BD352[3 * (int16_t)i]) != word_1BD356[6 * (int16_t)i] && word_1BD358[6 * (int16_t)i] < 30000 )
+    if ( (int16_t)HIWORD(dword_1BD352[3 * (int16_t)i]) != word_1BD356[6 * (int16_t)i] && word_1BD358[6 * (int16_t)i] < 30000 )
     {
       v6 = byte_1BD35B[12 * (int16_t)i] - byte_1BD35A[12 * (int16_t)i];
       v5 = byte_1BD35F[12 * (int16_t)i] - byte_1BD35E[12 * (int16_t)i];

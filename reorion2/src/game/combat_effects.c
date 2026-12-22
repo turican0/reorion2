@@ -3755,7 +3755,7 @@ int sub_3D2DF(int a1, int a2, int a3)
       curCombatUnit_1998F8 = (int16_t)v54;
     v7 = (uint16_t)v5->unknown4;
     LODWORD(v56) = v6;
-    if ( v7 == (_WORD)v54 && !(_WORD)v6 )
+    if ( v7 == (int16_t)v54 && !(_WORD)v6 )
     {
       LOWORD(v51) = v5->unknown15 / 4;
       while ( (_WORD)v51 && v4 < 8 )
@@ -3999,7 +3999,7 @@ LABEL_41:
                 CombatAnimationTick_2F4EE();
                 SetWindow_128AB6(0, 0, 639, 350);
                 EnableClipping_12B634();
-                if ( (_WORD)v54 == word_1998FC )
+                if ( (int16_t)v54 == word_1998FC )
                 {
                   v29 = (int16_t)v54;
                   GetCombatUnitSize_49ED1(v54, &v45, &v47);
@@ -4183,7 +4183,7 @@ void sub_3DBD1( int a1, int a2, int a3, int a4)
     LOWORD(v9) = g_orion150 ? (uint16_t)Hook150_1E89BF(v17 + ((int)(intptr_t)combatMissiles_192B14))   /* 1.50 03DCF7: sub_1E1A50 */
                             : combatMissiles_192B14[a1].unknown6;
     v21 = HIDWORD(v9);
-    if ( (_WORD)v9 == curCombatUnit_1998F8 )
+    if ( (int16_t)v9 == curCombatUnit_1998F8 )
     {
       v18 = (v20 + word_19987A) % 3;
       v17 = 16 * (int16_t)v11;
@@ -4570,7 +4570,7 @@ _BOOL1 sub_3E1A4( int a1, int a2, int a3, int a4, int a5)
     CombatAnimationTick_2F4EE();
     v20 = v48 + ((int)(intptr_t)combatMissiles_192B14);
     *(_WORD *)v20 = v50;
-    if ( !*(_BYTE *)(v20 + 8) && word_1998FC == *(_WORD *)(v20 + 6) )
+    if ( !*(_BYTE *)(v20 + 8) && word_1998FC == *(int16_t *)(v20 + 6) )
     {
       GetCombatUnitSize_49ED1(word_1998FC, &v53, &v57);
       SetWindow_128AB6(0, 0, 639, 350);

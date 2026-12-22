@@ -182,12 +182,12 @@ void HumanPlayersScreen_628E2(int16_t *a1)
     v22 = GetInput_1171AB(v4, SHIDWORD(v4), (int)v1, v3);
     if ( !word_19B880 )
       v22 = v18;
-    if ( (_WORD)v22 == v19 )
+    if ( (int16_t)v22 == v19 )
     {
       currentScreen_199A08 = 15;
       v3 = 1;
     }
-    if ( (_WORD)v22 == v23 )
+    if ( (int16_t)v22 == v23 )
     {
       if ( word_19B880 == 1 )
       {
@@ -950,7 +950,7 @@ void sub_638A9()
   }
   for ( k = 0; k < numPlayers_199998; ++k )
   {
-    if ( k != (_WORD)v24 )
+    if ( k != (int16_t)v24 )
     {
       v27 = 0;
       for ( m = 0; m < numPlanets_1999A2 && !v27; ++m )
@@ -972,7 +972,7 @@ void sub_638A9()
           {
             v12 = &players_197F98[v18];
             v22 = 0;
-            if ( m == (uint16_t)v12->homePlayerId && v12->traits[16] )
+            if ( m == (int16_t)v12->homePlayerId && v12->traits[16] )
             {
               v25[0] = 0;
             }

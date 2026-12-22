@@ -480,7 +480,7 @@ _BOOL1 sub_9AAED( int a1)
         else
         {
           v8 = shipListEntries_1975D4[v7].ship;
-          if ( (uint16_t)ships_197F9C[v8].star == v10 && GetShipOwner_77FF5(v8) != currentPlayer_19999C )
+          if ( (int16_t)ships_197F9C[v8].star == v10 && GetShipOwner_77FF5(v8) != currentPlayer_19999C )
           {
             v6 = 1;
             v1 = 1;
@@ -2169,7 +2169,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
   v24 = -1;
   while ( SWORD2(v2) < dword_1975C4->unknown8 && !v1 )
   {
-    if ( dword_19C5A0[SWORD2(v2)].unknown10 == v20 )
+    if ( (int16_t)dword_19C5A0[SWORD2(v2)].unknown10 == v20 )
     {
       if ( v19 == 1 )
         v0 = dword_19C5A0[SWORD2(v2)].unknown16;
@@ -2495,7 +2495,7 @@ void PlanetsScreen_9D252()
     v17 = dword_19C598;
     dword_19C598->unknown275 = (_WORD)v16;
     v30 = v16;
-    if ( v15 == v17->unknown128 )
+    if ( v15 == (int16_t)v17->unknown128 )
     {
       currentScreen_199A08 = 0;
       v0 = 1;
@@ -2543,7 +2543,7 @@ void PlanetsScreen_9D252()
       ScrollBarUp_A015D((int16_t *)dword_1975C4);
       v31 = -1;
     }
-    if ( (_WORD)v10 == word_19C5AE )
+    if ( (int16_t)v10 == word_19C5AE )
     {
       byte_19C5E7 = 1;
       v31 = -1;

@@ -522,12 +522,12 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
     {
       if ( j >= 10 )
         goto LABEL_11;
-      if ( v7 == (uint16_t)dword_19C038->unknown56[j] )
+      if ( v7 == (int16_t)dword_19C038->unknown56[j] )
         break;
     }
     v19 = j;
 LABEL_11:
-    if ( v7 == (uint16_t)dword_19C038->unknown560 && v19 == -1 && byte_199BF1 > -1 && byte_199BF1 < 10 )
+    if ( v7 == (int16_t)dword_19C038->unknown560 && v19 == -1 && byte_199BF1 > -1 && byte_199BF1 < 10 )
     {
       byte_1820B8 = 1;
       v19 = byte_199BF1;
@@ -584,7 +584,7 @@ LABEL_11:
       }
     }
     v5 = (_WORD *)dword_19C038;
-    if ( v7 == (uint16_t)dword_19C038->unknown110 )
+    if ( v7 == (int16_t)dword_19C038->unknown110 )
     {
       word_199830 = 0;
       v16 = 1;
@@ -595,7 +595,7 @@ LABEL_37:
         *v5 = 1;
       }
     }
-    else if ( v7 == (uint16_t)dword_19C038->unknown112 )
+    else if ( v7 == (int16_t)dword_19C038->unknown112 )
     {
       v5 = a1;
       v21 = 0;
@@ -749,11 +749,11 @@ LABEL_6:
         word_199830 = 3;
         goto LABEL_13;
       }
-      if ( (_WORD)v6 == word_19C05C )
+      if ( (int16_t)v6 == word_19C05C )
       {
         sub_80892();
       }
-      else if ( (_WORD)v6 == word_19C060 )
+      else if ( (int16_t)v6 == word_19C060 )
       {
         sub_80918(1);
       }
@@ -957,7 +957,7 @@ void ChooseSaveSlot_7E154(int a1)
           break;
         if ( (_WORD)v2 == *(_WORD *)((uint32_t)v3 + 124) )
         {
-          if ( WORD2(v3) == v17 )
+          if ( (int16_t)WORD2(v3) == v17 )
           {
             v21 = 1;
             byte_1820B8 = 2;
@@ -973,7 +973,7 @@ void ChooseSaveSlot_7E154(int a1)
           byte_1B3E18 = 1;
         }
       }
-      if ( WORD2(v3) == v17 )
+      if ( (int16_t)WORD2(v3) == v17 )
       {
         v20 = 1;
         v21 = 1;
@@ -2044,11 +2044,11 @@ void sub_7F701(int a1, int a2)
     ResetWindow_128BE7();
     DisableClipping_12B65C();
   }
-  if ( (_WORD)v15 == word_19C05C )
+  if ( (int16_t)v15 == word_19C05C )
   {
     sub_80892();
   }
-  else if ( (_WORD)v15 == word_19C060 )
+  else if ( (int16_t)v15 == word_19C060 )
   {
     sub_80918(0);
   }
@@ -3099,7 +3099,7 @@ LABEL_9:
       goto LABEL_9;
     }
 LABEL_10:
-    if ( v12 == (_WORD)v10 || v12 == (_WORD)v8 )
+    if ( v12 == (int16_t)v10 || v12 == (int16_t)v8 )
     {
       v23 = 1;
 LABEL_14:
@@ -3112,7 +3112,7 @@ LABEL_15:
     for ( i = 0; i < 6 && !(_WORD)v21; ++i )
     {
       v9 = i;
-      if ( v12 == v18[i] )
+      if ( v12 == (int16_t)v18[i] )
       {
         v9 = (uint16_t)i;
         switch ( i )
@@ -3359,34 +3359,34 @@ void DrawMainMenuScreen_813A4(int16_t *a1)
     dword_19C078 = 422;
     word_19994C = 0;
   }
-  if ( word_1999BC == dword_19C090[0].unknown12 )
+  if ( word_1999BC == (int16_t)dword_19C090[0].unknown12 )
   {
     v3 = 172;
     v4 = dword_19C090[0].unknown4;
   }
-  else if ( word_1999BC == dword_19C090[1].unknown12 )
+  else if ( word_1999BC == (int16_t)dword_19C090[1].unknown12 )
   {
     v3 = 195;
     v4 = dword_19C090[1].unknown4;
   }
-  else if ( word_1999BC == dword_19C090[2].unknown12 )
+  else if ( word_1999BC == (int16_t)dword_19C090[2].unknown12 )
   {
     v3 = 217;
     v4 = dword_19C090[2].unknown4;
   }
-  else if ( word_1999BC == dword_19C090[3].unknown12 )
+  else if ( word_1999BC == (int16_t)dword_19C090[3].unknown12 )
   {
     v3 = 240;
     v4 = dword_19C090[3].unknown4;
   }
-  else if ( word_1999BC == dword_19C090[4].unknown12 )
+  else if ( word_1999BC == (int16_t)dword_19C090[4].unknown12 )
   {
     v3 = 262;
     v4 = dword_19C090[4].unknown4;
   }
   else
   {
-    if ( word_1999BC != dword_19C090[5].unknown12 )
+    if ( word_1999BC != (int16_t)dword_19C090[5].unknown12 )
       goto LABEL_16;
     v3 = 285;
     v4 = dword_19C090[5].unknown4;

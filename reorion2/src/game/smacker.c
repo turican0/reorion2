@@ -419,17 +419,17 @@ char sub_1642A0(
         PortDebug_Checkpoint("1642A0.build.nonzeroV56", (int)s_nonzeroV56);
       }
     }
-    if ( word_18A7E0 == (_WORD)v56 )
+    if ( word_18A7E0 == (int16_t)v56 )
     {
       v56 = 0;
       outStruct[1] = (int)a4;
     }
-    else if ( word_18A7E2 == (_WORD)v56 )
+    else if ( word_18A7E2 == (int16_t)v56 )
     {
       v56 = 0;
       outStruct[2] = (int)a4;
     }
-    else if ( word_18A7E4 == (_WORD)v56 )
+    else if ( word_18A7E4 == (int16_t)v56 )
     {
       v56 = 0;
       outStruct[3] = (int)a4;

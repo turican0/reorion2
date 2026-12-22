@@ -437,7 +437,7 @@ void sub_8C099(int a1, unsigned int a2)
           v42 = v10;
           LOWORD(v10) = *v24;
           v25 = v24[1];
-          if ( (_WORD)v10 != (_WORD)v42 || (_WORD)a2 != v25 )
+          if ( (_WORD)v10 != (_WORD)v42 || (int16_t)a2 != v25 )
           {
             v13 = (int16_t)v10;
             v10 = (int16_t)a2;
@@ -1745,7 +1745,7 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
         a1 = i;
         a2 = dword_193068;
         LOWORD(v4) = *(char *)(dword_193068 + 5 * i + 4);
-        if ( j == (_WORD)v4 )
+        if ( j == (int16_t)v4 )
         {
           v6 = 16 * i;
           a2 = dword_192EF0;

@@ -1518,7 +1518,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int a3)
   v4 = 0;
   do
   {
-    if ( *a1 == word_1A04F8[3 * a3 + (int16_t)v4] )
+    if ( (int16_t)*a1 == word_1A04F8[3 * a3 + (int16_t)v4] )
     {
       if ( word_182974 == -1 )
       {
@@ -1788,7 +1788,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
     TogglePagesWithAudio_1077D(0, (int)&v11, 255, a2);
     ReleaseTime_12C2C6(1);
   }
-  while ( (_WORD)v12 != word_1830EE );
+  while ( (int16_t)v12 != word_1830EE );
   sub_C683E();
   sub_BF52F();
   ClearFields_11C2F0();
@@ -1817,7 +1817,7 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
     v4 = i;
     v5 = sub_C48EF(i, i);
     v10 = v5;
-    if ( *a1 == word_190178[i] && (int16_t)v5 != -1 )
+    if ( (int16_t)*a1 == word_190178[i] && (int16_t)v5 != -1 )
     {
       for ( j = 0; j < numColonies_199996; ++j )
       {
@@ -1840,7 +1840,7 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
         }
       }
     }
-    if ( *a2 == word_190178[i] )
+    if ( (int16_t)*a2 == word_190178[i] )
     {
       v8 = sub_C48EF(i, v4);
       selectedStar_199960 = i;

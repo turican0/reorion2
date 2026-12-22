@@ -1322,7 +1322,7 @@ int sub_1174CB()
     v5 = 1;
     while ( v5 < numFields_1B3E0E )
     {
-      if ( HIWORD(dword_18448E) == v5
+      if ( (int16_t)HIWORD(dword_18448E) == v5
         && fields_184480[v5].unknown8 != 4
         && fields_184480[v5].unknown8 != 12
         && fields_184480[v5].unknown8 != 10 )
@@ -1471,7 +1471,7 @@ LABEL_46:
           }
           goto LABEL_114;
         case 4:
-          if ( HIWORD(dword_18448E) != v5 )
+          if ( (int16_t)HIWORD(dword_18448E) != v5 )
           {
             SetFontStyle_120BB5(fields_184480[v5].unknown10, fields_184480[v5].unknown12);
             SetFontColors2_120EB9(fields_184480[v5].unknown20);
@@ -1538,7 +1538,7 @@ LABEL_46:
           }
           goto LABEL_114;
         case 0xB:
-          if ( HIWORD(dword_1844CE) == v5 )
+          if ( (int16_t)HIWORD(dword_1844CE) == v5 )
           {
             v3 = fields_184480[v5].unknown48;
             if ( v3 < 0 )
@@ -1741,7 +1741,7 @@ int16_t sub_118FD4( int result, int a2, int a3)
       if ( a3 < 480 )
       {
         sub_123A30();
-        if ( v3 != HIWORD(dword_18448E) )
+        if ( v3 != (int16_t)HIWORD(dword_18448E) )
         {
           if ( dword_18448E >> 16 == -1 )
           {
@@ -1756,7 +1756,7 @@ LABEL_23:
             SetMousePosition_123B14(v4, v5);
             return sub_123A64();
           }
-          if ( HIWORD(dword_18448E) != v3 )
+          if ( (int16_t)HIWORD(dword_18448E) != v3 )
           {
             if ( fields_184480[dword_18448E >> 16].unknown8 != 3
               || fields_184480[v3].unknown8 == 3 )
@@ -2487,7 +2487,7 @@ int sub_11AF64( int a1)
     if ( fields_184480[(int16_t)i].unknown8 == 8
       && *(uint8_t *)(fields_184480[(int16_t)i].unknown28
                             + fields_184480[(int16_t)i].unknown24) == a1
-      && ++fields_184480[(int16_t)i].unknown28 == *(_WORD *)((char *)&fields_184480[(int16_t)i] + 32) )
+      && ++fields_184480[(int16_t)i].unknown28 == *(int16_t *)((char *)&fields_184480[(int16_t)i] + 32) )
     {
       v3 = i;
     }
@@ -3997,7 +3997,7 @@ int sub_11E718()
     v12 = 1;
     while ( v12 < numFields_1B3E0E )
     {
-      if ( HIWORD(dword_18448E) == v12
+      if ( (int16_t)HIWORD(dword_18448E) == v12
         && fields_184480[v12].unknown8 != 4
         && fields_184480[v12].unknown8 != 12
         && fields_184480[v12].unknown8 != 10 )
@@ -4168,7 +4168,7 @@ LABEL_46:
           }
           goto LABEL_122;
         case 4:
-          if ( HIWORD(dword_18448E) != v12 )
+          if ( (int16_t)HIWORD(dword_18448E) != v12 )
           {
             SetFontStyle_120BB5(
               fields_184480[v12].unknown10,
@@ -4233,7 +4233,7 @@ LABEL_46:
             fields_184480[v12].unknown24);
           goto LABEL_122;
         case 0xB:
-          if ( HIWORD(dword_1844CE) == v12 )
+          if ( (int16_t)HIWORD(dword_1844CE) == v12 )
           {
             v7 = fields_184480[v12].unknown48;
             if ( v7 < 0 )

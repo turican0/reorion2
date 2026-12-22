@@ -613,7 +613,7 @@ int sub_293D8(int a1)
   v2 = 0;
   for ( v5 = 0; v5 < 300; ++v5 )
   {
-    if ( (_WORD)a1 == (int16_t)combatMissiles_192B14[v5].unknown6 && (_WORD)a1 != combatMissiles_192B14[v5].unknown4 && combatMissiles_192B14[v5].unknown0 > 0 )
+    if ( (int16_t)a1 == (int16_t)combatMissiles_192B14[v5].unknown6 && (int16_t)a1 != combatMissiles_192B14[v5].unknown4 && combatMissiles_192B14[v5].unknown0 > 0 )
       /* wave 184: 29433 edx = type, ebx = +0Fh, ecx = +11h, push owner, esi = a1 */
       v2 += (int16_t)sub_28EAE(
                        (int16_t)a1,
@@ -1438,7 +1438,7 @@ LABEL_14:
       ++*a6;
       return a9;
     }
-    if ( v9 == (_WORD)a9 && *a6 < 20 )
+    if ( v9 == (int16_t)a9 && *a6 < 20 )
     {
       a7[*a6] = a2;
       a8[*a6] = a4;
@@ -1673,7 +1673,7 @@ int sub_2ACF9( int a1, int a2, int a3, int *a4, int a5)
           else
             v10 = 60000;
         }
-        if ( (_WORD)a5 == word_19B540 && v10 > 0 )
+        if ( (int16_t)a5 == word_19B540 && v10 > 0 )
         {
           if ( v10 <= 12000 )
             v10 *= 5;
@@ -1919,7 +1919,7 @@ int sub_2B1FD(int a1, _WORD *a2)
 
   a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   v27 = a1;
-  if ( (_WORD)a1 == combatAttacker_1998AC )
+  if ( (int16_t)a1 == combatAttacker_1998AC )
     LOWORD(a1) = combatDefender_19988E;
   else
     LOWORD(a1) = combatAttacker_1998AC;
@@ -1987,7 +1987,7 @@ LABEL_60:
               if ( !combatUnits_192864[(int16_t)v38].status && !combatUnits_192864[(int16_t)v38].captured )
               {
                 LOWORD(v14) = combatUnits_192864[(int16_t)v38].owner;
-                if ( (_WORD)v14 != v27 )
+                if ( (int16_t)v14 != v27 )
                 {
                   for ( k = 0; (int16_t)k < 8 && j <= 6; ++k )
                   {
@@ -2073,7 +2073,7 @@ LABEL_60:
     if ( !combatUnits_192864[i].status && !combatUnits_192864[i].captured )
     {
       LOWORD(v6) = combatUnits_192864[i].owner;
-      if ( (_WORD)v6 == v27 )
+      if ( (int16_t)v6 == v27 )
         break;
     }
 LABEL_45:

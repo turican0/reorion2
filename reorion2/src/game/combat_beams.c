@@ -3753,7 +3753,7 @@ _BYTE *sub_ACE08( int a1, int a2, int a3)
   v11 = &v23;
   GetCombatUnitSize_49ED1(v26, &v23, &v22);
   HIWORD(v12) = HIWORD(v26);
-  if ( (_WORD)v26 == curCombatUnit_1998F8 )
+  if ( (int16_t)v26 == curCombatUnit_1998F8 )
   {
     LOWORD(v12) = 20 * combatViewX_1998F0;
     v13 = a2 - v12;
@@ -4679,7 +4679,7 @@ LABEL_27:
     v16 = v15;
     if ( !combatUnits_192864[v16].status
       && !IsCombatUnitInStasis_3E563(v15)
-      && v15 != (_WORD)v89
+      && v15 != (int16_t)v89
       && combatUnits_192864[v16].status != 5
       && !(g_orion150 && combatUnits_192864[v16].unknown64 == 4) )   /* 1.50 0AE012: sub_1E12E1 */
     {

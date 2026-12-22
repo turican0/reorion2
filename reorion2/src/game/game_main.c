@@ -2140,7 +2140,7 @@ void sub_12983(int16_t *a1)
           v18 = 3753 * m;
           HIWORD(v15) = HIWORD(players_197F98);
           LOWORD(v15) = players_197F98[m].color;
-          if ( (_WORD)v15 == k )
+          if ( (int16_t)v15 == k )
             v21 = 1;
         }
         if ( !v21 )

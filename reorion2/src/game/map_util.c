@@ -207,7 +207,7 @@ LABEL_3:
     result = 10;
   }
 LABEL_13:
-  if ( (_WORD)result == mapScaleMax_1999A0 )
+  if ( (int16_t)result == mapScaleMax_1999A0 )
   {
     word_199980 = 0;
     word_19997E = 0;
@@ -737,7 +737,7 @@ int sub_799F7(int a1, int a2, _WORD *a3, int a4)
         if ( colonies_192B18[result].owner > -1 )
         {
           LOWORD(result) = *(char *)pRec;
-          if ( a4 && (_WORD)result != currentPlayer_19999C )
+          if ( a4 && (int16_t)result != currentPlayer_19999C )
           {
             if ( (result & 0x8000u) == 0 && (int16_t)result < numPlayers_199998 )
               v9 = players_197F98[currentPlayer_19999C].playerContacts[(int16_t)result];
@@ -1054,7 +1054,7 @@ int sub_79E8D( int a1)
     {
       for ( j = 0; (int16_t)j < numPlayers_199998; ++j )
       {
-        if ( (uint16_t)players_197F98[(int16_t)j].homePlayerId == v6 )
+        if ( (int16_t)players_197F98[(int16_t)j].homePlayerId == v6 )
           v2 = j;
       }
     }

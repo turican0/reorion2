@@ -12,7 +12,7 @@ int PlayMusic_24677(int result, int a2, int a3)
   result = (int16_t)result;   /* wave 185: the original reads only the low word */
   if ( optMusic_199BEF == 1 )
   {
-    if ( (_WORD)result != word_180EB8 )
+    if ( (int16_t)result != word_180EB8 )
     {
       word_180EB6 = 1;
       word_180EB8 = result;

@@ -207,7 +207,7 @@ int64_t sub_1E01E1(int64_t a1, uint32_t *a2, int a3, unsigned int a4)
   LODWORD(v7) = v4;
   v5 = dword_1828A8;
   sub_AFF9E();
-  if ( v5 != LOWORD(dword_1828A8) )
+  if ( v5 != (int16_t)LOWORD(dword_1828A8) )
   {
     ClearFields_11C2F0();
     sub_B3E7A();

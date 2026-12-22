@@ -1535,7 +1535,7 @@ int sub_50AD1()
   {
     for ( i = 0; i < numPlayers_199998; ++i )
     {
-      if ( (_WORD)result != i )
+      if ( (int16_t)result != i )
       {
         if ( players_197F98[(int16_t)result].unknown1679[i] > 120 )
           players_197F98[(int16_t)result].unknown1679[i] = 120;

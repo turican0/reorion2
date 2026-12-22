@@ -168,7 +168,7 @@ LABEL_3:
     v6 = fleetHeads_192248[v5];
     while ( v6 != -1 && v19 == 1 )
     {
-      if ( v6 == *(_WORD *)(a2 + 2 * i) )
+      if ( v6 == *(int16_t *)(a2 + 2 * i) )
       {
         v19 = 0;
         if ( v6 == fleetHeads_192248[a1] )

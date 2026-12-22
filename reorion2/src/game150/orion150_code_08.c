@@ -2396,7 +2396,7 @@ char sub_229DBF(int a1, char *a2, uint32_t *a3, unsigned int a4)
   LOBYTE(a2) = sub_202557(a2, a3, a1, a4, (int16_t)a1, (void (*)(int *))sub_1E56F7);
   if ( (_BYTE)a2 )
     return (char)a2;
-  if ( word_240722[33] == v4 )
+  if ( (int16_t)word_240722[33] == v4 )
   {
     if ( LOWORD(dword_17D853) )
       sub_1FB0FB((uint16_t)a2, v5);
@@ -2404,7 +2404,7 @@ char sub_229DBF(int a1, char *a2, uint32_t *a3, unsigned int a4)
     return (char)a2;
   }
   v6 = 0;
-  while ( *(_WORD *)(2 * v6 + ((int)(intptr_t)(eseg + 0x16130))) != v5 )
+  while ( *(int16_t *)(2 * v6 + ((int)(intptr_t)(eseg + 0x16130))) != v5 )
   {
     if ( ++v6 == 10 )
       return (char)a2;

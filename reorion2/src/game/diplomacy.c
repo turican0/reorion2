@@ -1692,7 +1692,7 @@ int sub_19997(int a1, int a2, unsigned int a3)
   {
     sub_2755F(a2, v7, &diplomacyMessageId_19AA40);
   }
-  if ( diplomacyMessageId_19AA40 == (_WORD)v14 )
+  if ( diplomacyMessageId_19AA40 == (int16_t)v14 )
     diplomacyMessageId_19AA40 = 138;
   return v8;
 }
@@ -1873,7 +1873,7 @@ int DiplomacyChoiceList_19DE8( int a1, int a2, int a3, int a4)
   SetFontLineSpacing_120E24(4);
   v15 = 0;
   result = RunListMenu_11C4C1(10, 118, 245, a4, byte_19A744, 50, (int16_t *)&v15, (int)v14, 17, 0, 0, 0, 0);
-  if ( (int16_t)result == -1 || (_WORD)result == v13 )
+  if ( (int16_t)result == -1 || (int16_t)result == v13 )
     return -1;
   return result;
 }
@@ -3502,7 +3502,7 @@ LABEL_20:
         if ( (int16_t)v25 >= numStars_19999A || (_WORD)v5 )
           break;
         v10 = (int16_t)v25;
-        if ( (_WORD)v12 == word_19A100[(int16_t)v25] )
+        if ( (int16_t)v12 == word_19A100[(int16_t)v25] )
         {
           v10 = a1;
           v8 = (int)&word_19AA3A;
@@ -5043,7 +5043,7 @@ void sub_1EDE9( int a1, int a2, int a3, unsigned int a4, int16_t *a5)
     ServiceAudioTick_FE8BE(v9, 2000, (int)&byte_19A190, a5);
     word_19AA48 = 1;
   }
-  if ( (_WORD)a5 == v5 )
+  if ( (int16_t)a5 == v5 )
   {
 LABEL_6:
     v6 = a2;
@@ -5076,7 +5076,7 @@ char sub_1EF5B( int a1, int a2, int a3, int a4)
     v5 = GetInput_1171AB(a1, a2, a1, a4);
     if ( word_19AA48 == 1 )
       byte_19AA69 = 0;
-    if ( v5 == word_19AA54 || v5 == word_19AA50 )
+    if ( (int16_t)v5 == word_19AA54 || (int16_t)v5 == word_19AA50 )
     {
       ClearFields_11C2F0();
       byte_19AA69 = 0;

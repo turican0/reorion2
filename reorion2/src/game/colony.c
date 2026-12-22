@@ -1409,7 +1409,7 @@ void sub_DEB4B(uint8_t *a1)
         {
           v6 = 2;
         }
-        if ( (_WORD)v4 == v7 )
+        if ( (int16_t)v4 == v7 )
         {
           a1[252] += v6;
         }
@@ -1845,7 +1845,7 @@ void sub_DF8F0( int a1, char *a2, int a3)
         LOWORD(v6) = v6 - 1;
         ++colonies_192B18[v33].foodImported;
       }
-      if ( ++v17 == (_WORD)v37 )
+      if ( ++v17 == (int16_t)v37 )
         v17 = 0;
     }
     v18 = 0;
@@ -1871,7 +1871,7 @@ void sub_DF8F0( int a1, char *a2, int a3)
         LOWORD(v6) = v6 - 1;
         ++v19->foodImported;
       }
-      if ( ++v18 == (_WORD)v37 )
+      if ( ++v18 == (int16_t)v37 )
         v18 = 0;
     }
     v20 = 0;
@@ -1900,7 +1900,7 @@ LABEL_42:
         LOWORD(v6) = v6 - 1;
         ++v21->foodImported;
       }
-      if ( ++v20 == (_WORD)v37 )
+      if ( ++v20 == (int16_t)v37 )
         v20 = 0;
     }
     v22 = 0;
@@ -1924,7 +1924,7 @@ LABEL_42:
         LOWORD(v6) = v6 - 1;
         ++v23->foodImported;
       }
-      if ( ++v22 == (_WORD)v37 )
+      if ( ++v22 == (int16_t)v37 )
         v22 = 0;
     }
     v24 = v41 - v5;

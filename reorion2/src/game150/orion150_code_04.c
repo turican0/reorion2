@@ -960,9 +960,9 @@ int16_t sub_1E3DC7(int a1, int16_t *a2)
 
   v2 = a2[14];
   if ( v2 == -1
-    || (LOWORD(v2) = *(uint8_t *)(((int)(intptr_t)planets_1930D4) + 17 * v2 + 2), *(int16_t *)((char *)a2 + 101) != (_WORD)v2)
-    && (LOWORD(v2) = v2 + 500, *(int16_t *)((char *)a2 + 101) != (_WORD)v2)
-    && (LOWORD(v2) = v2 + 500, *(int16_t *)((char *)a2 + 101) != (_WORD)v2) )
+    || (LOWORD(v2) = *(uint8_t *)(((int)(intptr_t)planets_1930D4) + 17 * v2 + 2), *(int16_t *)((char *)a2 + 101) != (int16_t)v2)
+    && (LOWORD(v2) = v2 + 500, *(int16_t *)((char *)a2 + 101) != (int16_t)v2)
+    && (LOWORD(v2) = v2 + 500, *(int16_t *)((char *)a2 + 101) != (int16_t)v2) )
   {
     a2[14] = -1;
     a2[18] = 0;
@@ -1558,7 +1558,7 @@ LABEL_22:
   }
   if ( (int16_t)(a6 + 1) >= numPlanets_1999A2 )
   {
-    if ( (uint16_t)*(_DWORD *)(a4 - 4) != *ecx0 )
+    if ( (int16_t)*(_DWORD *)(a4 - 4) != *ecx0 )
     {
       qmemcpy((void *)((int)(intptr_t)dword_19C5A0), a5, 0x2760u);
       sub_9BBED();
@@ -2120,7 +2120,7 @@ LABEL_26:
     {
       v10 = *(uint8_t *)(a1 + 240);
       if ( v10 > *(int16_t *)(a1 + 233)
-        || v10 == *(_WORD *)(a1 + 233)
+        || v10 == *(int16_t *)(a1 + 233)
         && *(_BYTE *)(((int)(intptr_t)players_197F98) + 3753 * a4 + 2224)
         && !((*(uint8_t *)(a1 + 259)
             + *(uint8_t *)(a1 + 257)
@@ -2269,7 +2269,7 @@ LABEL_12:
       if ( sub_918D5(2) )
       {
         GetFleetHead_7836A(word_1999B8);
-        if ( v9 == *(_WORD *)(a3 - 12) )
+        if ( v9 == *(int16_t *)(a3 - 12) )
           v10 = 1;
       }
       if ( *(_BYTE *)(a3 - 4) || v8 || v10 )
@@ -2311,8 +2311,8 @@ LABEL_12:
       LOWORD(v5) = *(int16_t *)((char *)((int)(intptr_t)word_1906C2) + v5);
       v6 = GetShipOwner_77FF5(a4);
       *(_DWORD *)(a3 - 12) = v5;
-      a2 = v6 != HIWORD(dword_19999A);
-      v7 = GetShipOwner_77FF5(a4) == HIWORD(dword_19999A)
+      a2 = v6 != (int16_t)HIWORD(dword_19999A);
+      v7 = GetShipOwner_77FF5(a4) == (int16_t)HIWORD(dword_19999A)
         && (uint16_t)DecodeShipLocation_78E07(*(int16_t *)(((int)(intptr_t)ships_197F9C) + 129 * a4 + 101)) != (_WORD)dword_19999A;
       *(_BYTE *)(a3 - 4) = v7;
     }

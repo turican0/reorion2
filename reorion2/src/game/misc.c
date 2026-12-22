@@ -161,16 +161,16 @@ int sub_C5934(int a1, int a2, int a3)
   {
     v7 = GetInput_1171AB(v5, v6, a3, v3);
     v3 = v7;
-    if ( (_WORD)v7 == word_1A06A8 )
+    if ( (int16_t)v7 == word_1A06A8 )
     {
       sub_C42B4(6);
     }
-    else if ( (_WORD)v7 != word_1A06AA || (a3 = (int)(intptr_t)dword_1A08B0, *(int16_t *)(dword_1A08B0 + 2 * word_18315A + 12) == -1) )
+    else if ( (int16_t)v7 != word_1A06AA || (a3 = (int)(intptr_t)dword_1A08B0, *(int16_t *)(dword_1A08B0 + 2 * word_18315A + 12) == -1) )
     {
       a3 = 0;
       do
       {
-        if ( (_WORD)v7 == word_1A08E4[(int16_t)a3] )
+        if ( (int16_t)v7 == word_1A08E4[(int16_t)a3] )
           LOWORD(v6) = word_1A08C0[(int16_t)a3];
         ++a3;
       }
@@ -190,7 +190,7 @@ int sub_C5934(int a1, int a2, int a3)
     ClearFields_11C2F0();
     v8 = sub_C534E();
     TogglePagesWithAudio_1077D(v8, v6, a3, (int16_t *)savedregs);
-    if ( (_WORD)v3 != word_1A06A6 )
+    if ( (int16_t)v3 != word_1A06A6 )
     {
       v5 = (int16_t)v6;
       if ( (int16_t)v6 == -1 )

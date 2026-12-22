@@ -754,7 +754,7 @@ void sub_25DF1()
         v52 = v51;
         while ( (int16_t)v68 < numPlayers_199998 )
         {
-          if ( v54[(int16_t)v68] == 1 && i != (_WORD)v68 && !--v52 )
+          if ( v54[(int16_t)v68] == 1 && i != (int16_t)v68 && !--v52 )
           {
             if ( players_197F98[(int16_t)v68].objective == 100 )
               AddRelationEvent_4E3B5(-10000, v68, i, v54[(int16_t)v68 + 8], 0, 0);

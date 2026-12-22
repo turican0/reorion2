@@ -399,7 +399,7 @@ void sub_E45FF(int a1)
       {
         v10 = *(char *)(v9 - 30);
         v9 -= 129;
-        if ( v10 == (_WORD)v2 )
+        if ( v10 == (int16_t)v2 )
           DestroyShip_A163A((int)(v9 - (uint8_t*)ships_197F9C) / 129, v2);
       }
       UpdateStarDisplayOwners_8A4C4();

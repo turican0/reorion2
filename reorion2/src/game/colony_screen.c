@@ -429,7 +429,7 @@ _BOOL1 sub_B9CE3( int a1, int a2, int a3, int a4)
   if ( *(_DWORD *)(v6 + v11 + (uint8_t*)colonies_192B18 + 12) << 23 >> 30 == colonies_192B18[v12].colonists[a2] << 23 >> 30 )
   {
     v7 = GetColonistKind_BCACF(a1, a2);
-    if ( v7 == (uint16_t)GetColonistKind_BCACF(a3, a4) )
+    if ( v7 == (int16_t)GetColonistKind_BCACF(a3, a4) )
     {
       v8 = 4 * a2 + (uint8_t*)&colonies_192B18[v12];
       v9 = v6 + v11 + (uint8_t*)colonies_192B18;
@@ -1110,7 +1110,7 @@ int sub_BAC81( unsigned int a1)
     return LoadColonyGraphic_BBA8E(29);
   }
 LABEL_15:
-  if ( word_182C9A != (_WORD)v11 )
+  if ( word_182C9A != (int16_t)v11 )
   {
     word_182C9A = v11;
     v2 = lbxCachePool_193174;
@@ -4015,7 +4015,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
       ShowTitledMessage_A5EB2(TECHNAME_AT(v10), (int)v15);
     }
     v11 = 2 * i;
-    if ( *(int16_t *)((char *)word_19F984 + v11) == *a2 )
+    if ( *(int16_t *)((char *)word_19F984 + v11) == (int16_t)*a2 )
     {
       LOWORD(v11) = word_19F99C[i];
       word_182AC0 = v11;
@@ -4279,7 +4279,7 @@ LABEL_21:
         }
         return v8;
       }
-      if ( *a2 == word_19F71C[v5]
+      if ( (int16_t)*a2 == word_19F71C[v5]
         || (LOBYTE(v8) = sub_BC768(v23, v22, v3, v20), (_BYTE)v8) && (LOBYTE(v8) = v21, dword_182AFD[v21 / 4]) )
       {
         LOBYTE(v8) = v20;
@@ -4993,7 +4993,7 @@ void sub_BF627(int16_t *a1, _WORD *a2)
           *a1 = 0;
         }
       }
-      if ( *a2 == word_19F9E0[j] )
+      if ( (int16_t)*a2 == word_19F9E0[j] )
       {
         word_182ABC = sub_BCBE6(j);   /* wave 182: 0xBF6B7 */
       }
@@ -5024,7 +5024,7 @@ int sub_BF72C(_WORD *a1, _WORD *a2, int16_t *a3)
   v5 = 0;
   do
   {
-    if ( *a1 == word_182AF9[(int16_t)v5] )
+    if ( (int16_t)*a1 == word_182AF9[(int16_t)v5] )
     {
       sub_CF1E0(v5, (int)a1, a3);
       word_19994C = 0;
@@ -5035,7 +5035,7 @@ int sub_BF72C(_WORD *a1, _WORD *a2, int16_t *a3)
       *a1 = 0;
     }
     result = (int16_t)v5;
-    if ( *a2 == word_182AF9[(int16_t)v5] )
+    if ( (int16_t)*a2 == word_182AF9[(int16_t)v5] )
       word_182ABE = v5;
     ++v5;
   }
@@ -5285,10 +5285,10 @@ char sub_BFDEE(_WORD *a1, int a2, int a3)
   int16_t v13; // ax
 
   v3 = a1;
-  if ( *a1 != word_182ADF )
+  if ( (int16_t)*a1 != word_182ADF )
   {
     v4 = *a1;
-    if ( *v3 == word_182AF1 )
+    if ( (int16_t)*v3 == word_182AF1 )
     {
       word_199836 = 1;
       word_199838 = curColonyStar_19F7B8;
@@ -5305,14 +5305,14 @@ LABEL_11:
       redrawBackground_182ACA = 1;
       return 1;
     }
-    if ( *v3 == word_182AE3 && byte_182AC8 == 1 )
+    if ( (int16_t)*v3 == word_182AE3 && byte_182AC8 == 1 )
     {
       byte_182AC8 = 0;
       word_19F9EE = -1;
       goto LABEL_11;
     }
     LOWORD(a1) = *v3;
-    if ( *v3 == word_182AE5 )
+    if ( (int16_t)*v3 == word_182AE5 )
     {
       v6 = sub_C5934((int)a1, a2, (int)v3);   /* BFEE4 mov ebx, eax */
       word_19994C = 0;
@@ -5325,7 +5325,7 @@ LABEL_11:
         MovePickedColonists_B9E94(v7, -1);
       goto LABEL_3;
     }
-    if ( (_WORD)a1 == word_182AF3 )
+    if ( (int16_t)a1 == word_182AF3 )
     {
       v8 = colonies_192B18[curColony_19F7A8].autobuild == 0;
       word_19994C = 0;
@@ -5337,7 +5337,7 @@ LABEL_29:
       SetColonyScreenHelp_CDB01();
       return 1;
     }
-    if ( (_WORD)a1 == word_182AD5 )
+    if ( (int16_t)a1 == word_182AD5 )
     {
       BuyProduction_BFC0B(curColony_19F7A8);
       ClearFields_11C2F0();
@@ -5353,7 +5353,7 @@ LABEL_29:
       sub_117174(3);
       return 1;
     }
-    if ( (_WORD)a1 == word_182AD9 )
+    if ( (int16_t)a1 == word_182AD9 )
     {
       if ( !byte_182ACB )
         goto LABEL_4;
@@ -5361,7 +5361,7 @@ LABEL_29:
       word_19994C = 0;
       goto LABEL_28;
     }
-    if ( (_WORD)a1 == word_182AE7 )
+    if ( (int16_t)a1 == word_182AE7 )
     {
       sub_DDEFB(curColony_19F7A8);
 LABEL_27:
@@ -5370,33 +5370,33 @@ LABEL_28:
       DeactivateAutoFunction_119281();
       goto LABEL_29;
     }
-    if ( (_WORD)a1 == word_182AE9 )
+    if ( (int16_t)a1 == word_182AE9 )
     {
       sub_E08C8(curColony_19F7A8);
       goto LABEL_27;
     }
-    if ( (_WORD)a1 == word_182AEB )
+    if ( (int16_t)a1 == word_182AEB )
     {
       ShowFood_DEB1D(curColony_19F7A8);
       goto LABEL_27;
     }
-    if ( (_WORD)a1 == word_182AED )
+    if ( (int16_t)a1 == word_182AED )
     {
       ShowIndustry_DF518(curColony_19F7A8);
       goto LABEL_27;
     }
-    if ( (_WORD)a1 == word_182AEF )
+    if ( (int16_t)a1 == word_182AEF )
     {
       ShowResearch_E03C3(curColony_19F7A8);
       goto LABEL_27;
     }
-    if ( (_WORD)a1 == word_182AD7 )
+    if ( (int16_t)a1 == word_182AD7 )
     {
       v5 = currentScreen_199A08;
       currentScreen_199A08 = 25;
       goto LABEL_7;
     }
-    if ( (_WORD)a1 == word_182ADB )
+    if ( (int16_t)a1 == word_182ADB )
     {
       v9 = (int16_t)curColony_19F7A8;
       v10 = 0;
@@ -5407,14 +5407,14 @@ LABEL_42:
       sub_C0257(v11, a3);
       return 0;
     }
-    if ( (_WORD)a1 == word_182AF7 && IsMemPoolReady_110B5C() )
+    if ( (int16_t)a1 == word_182AF7 && IsMemPoolReady_110B5C() )
     {
       byte_182ACB = byte_182ACB == 0;
     }
     else
     {
       v13 = *v3;
-      if ( *v3 != word_182AF5 )
+      if ( (int16_t)*v3 != word_182AF5 )
       {
         if ( v13 != word_182ADD )
         {
@@ -5478,7 +5478,7 @@ int sub_C01FC(int result, int a2)
     }
     v4 = &colonies_192B18[(int16_t)result];
   }
-  while ( ((uint8_t)colonies_192B18[v2].owner != (uint8_t)v4->owner || (uint8_t)v4->isOutpost) && (_WORD)result != v2 );
+  while ( ((uint8_t)colonies_192B18[v2].owner != (uint8_t)v4->owner || (uint8_t)v4->isOutpost) && (int16_t)result != v2 );
   return result;
 }
 
@@ -5758,8 +5758,8 @@ int16_t ColonyScreen_C058A(int a1, int16_t *a2)
       ReleaseTime_12C2C6(1);
     }
     while ( !v23
-         && (byte_182AC9 && (_WORD)v20 != word_182AD1
-          || !byte_182AC9 && ((_WORD)v20 != word_182ACF[0] || (_WORD)v20 != word_182AD1)) );
+         && (byte_182AC9 && (int16_t)v20 != word_182AD1
+          || !byte_182AC9 && ((int16_t)v20 != word_182ACF[0] || (int16_t)v20 != word_182AD1)) );
     AbortColonistDrag_BB2CB((uint16_t)a2);
     ClearFields_11C2F0();
     sub_C683E();

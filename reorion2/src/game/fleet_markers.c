@@ -368,7 +368,7 @@ void sub_A070F( int a1)
     v6 = LoadFleetIcon_A0D78(v4, 0);
     word_1906C8[v5] = v8;
     word_1906CA[v5] = v7;
-    if ( v3 != (_WORD)v9 && v3 != word_19C180 || v10 )
+    if ( v3 != (int16_t)v9 && v3 != word_19C180 || v10 )
     {
       sub_12B726(v6);
       FlicDraw_12A478(v8, v7, v6);
@@ -435,7 +435,7 @@ void sub_A080D()
     v19 = v1;
     v4 = v3 != currentPlayer_19999C;
     v5 = GetShipOwner_77FF5(v2) == currentPlayer_19999C
-      && (uint16_t)DecodeShipLocation_78E07(ships_197F9C[v2].star) != numStars_19999A;
+      && (int16_t)DecodeShipLocation_78E07(ships_197F9C[v2].star) != numStars_19999A;
     v21 = v5;
     v6 = v4 && ships_197F9C[v2].status && Hook150_1E4544(word_1906C2[6 * v0]);   /* 1.50 A08AA */
     v7 = v6;
@@ -443,7 +443,7 @@ void sub_A080D()
     if ( sub_918D5(2) )
     {
       v8 = GetFleetHead_7836A(word_1999B8);   /* vlna 158 */
-      if ( v8 == (_WORD)v19 )
+      if ( v8 == (int16_t)v19 )
         v9 = 1;
     }
     if ( v21 || v7 || v9 )
@@ -452,7 +452,7 @@ void sub_A080D()
       v11 = (uint8_t*)&ships_197F9C[v10];
       if ( ships_197F9C[v10].star >= 500
         && *(int16_t *)(v11 + 101) < 1500
-        && (uint16_t)DecodeShipLocation_78E07(*(int16_t *)(v11 + 101)) != numStars_19999A )
+        && (int16_t)DecodeShipLocation_78E07(*(int16_t *)(v11 + 101)) != numStars_19999A )
       {
         v12 = DecodeShipLocation_78E07(ships_197F9C[v10].star);
         GetStarMapPosition_85B93(v12, &v17, &v20);
@@ -729,7 +729,7 @@ int16_t sub_A0F2A(int16_t *a1, int a2, int16_t *a3)
     v8 = fleetHeads_192248[i];
     a1 = (int16_t *)((uint8_t*)ships_197F9C + 129 * shipListEntries_1975D4[v8].ship);
     v5 = &stars_19306C[v3];
-    if ( *(int16_t *)((char *)a1 + 103) == v5->x )
+    if ( *(int16_t *)((char *)a1 + 103) == (int16_t)v5->x )
     {
       LOWORD(a1) = *(int16_t *)((char *)a1 + 105);
       if ( (_WORD)a1 == v5->y )
@@ -1620,7 +1620,7 @@ void sub_A200E(int a1)
   {
     v2 = word_1906C2[6 * v1];
     v3 = &ships_197F9C[shipListEntries_1975D4[v2].ship];
-    if ( (uint16_t)v3->star == v6 && (int8_t)v3->status < 3 )
+    if ( (int16_t)v3->star == v6 && (int8_t)v3->status < 3 )
     {
       v4 = v3->owner;
       word_1931C2[6 * v3->owner] = v2;

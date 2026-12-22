@@ -1892,7 +1892,7 @@ int sub_EDDF7(int a1, int a2, int a3, int a4)
     {
       v8 = (char)*(((_BYTE *)v7) - 30);
       --v7;
-      if ( v8 == (_WORD)v22
+      if ( v8 == (int16_t)v22
         && (uint8_t)v7->design.type == (_WORD)v21
         && (char)v7->status < 3
         && (!v24 || IsShipScrappable_EDD73((int)(intptr_t)v7))

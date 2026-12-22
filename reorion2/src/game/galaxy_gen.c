@@ -102,7 +102,7 @@ char sub_7AD13(int a1, int a2)
       LOWORD(v11) = *(_WORD *)((char *)&v30[20] + v11);
       v36 = v11;
       ServiceAudioTick_FE8BE(v11, v5, i, j);
-      if ( v5 != (_WORD)i )
+      if ( v5 != (int16_t)i )
       {
         v4 = (int16_t)i;
         v6 = GetBit_1276F0(dword_19BFE0 + 299 * v5, (int16_t)i);
@@ -414,7 +414,7 @@ int16_t EnforceMinSatellites_7B22B( int a1, int a2, int16_t *a3, int a4)
       v22 = 17 * v21;
       LOWORD(v8) = planets_1930D4[v21].climate;
       ++v23;
-      if ( (_WORD)v8 == v27 )
+      if ( (int16_t)v8 == v27 )
       {
         v26 = 1;
         *a3 = v9;
@@ -1175,7 +1175,7 @@ void sub_7C107( int a1, int a2, int a3)
       v12 = *(_WORD *)(dword_19BFE4 + 4 * v9 + 2);
       for ( j = 0; j < numPlayers_199998; ++j )
       {
-        if ( v12 == *(_WORD *)(a3 + 2 * j) )
+        if ( v12 == *(int16_t *)(a3 + 2 * j) )
         {
           v11 = 0;
           break;

@@ -3947,11 +3947,11 @@ void sub_32D94( int a1)
   LOWORD(v2) = combatUnits_192864[a1].owner;
   v33 = 53;
   LODWORD(v45) = v2;
-  if ( (_WORD)v2 == combatAttacker_1998AC )
+  if ( (int16_t)v2 == combatAttacker_1998AC )
     v3 = 8;
   else
     v3 = 0;
-  if ( (_WORD)v45 == combatAttacker_1998AC )
+  if ( (int16_t)v45 == combatAttacker_1998AC )
     v4 = 28;
   else
     v4 = 31;
@@ -3987,7 +3987,7 @@ void sub_32D94( int a1)
     word_1998FC = a1;
     GetCombatUnitScreenPos_34543(a1, &v27, &v38);
     SetPageOff_124D41();
-    if ( combatAttacker_1998AC == (_WORD)v45 )
+    if ( combatAttacker_1998AC == (int16_t)v45 )
       v10 = v27 - ((int16_t)v37 / 2 + v40 + v42);
     else
       v10 = v27 + v40 + (int16_t)v37 / 2;
@@ -4052,7 +4052,7 @@ void sub_32D94( int a1)
       DrawCombatUnit_30062(a1, (int16_t)(HIDWORD(v44) + (int)(intptr_t)v36 - 20 * combatViewX_1998F0), (int16_t)(v34 - 20 * combatViewY_1998F2), 0);   /* 330E3: edx = var_20 + var_50 - 20 * combatViewX_1998F0, ebx = var_58 - 20 * combatViewY_1998F2 */
       TogglePagesWithAudio_1077D(0, 0, 0, 0);
       ReleaseTime_12C2C6(1);
-      if ( (_WORD)v45 == combatAttacker_1998AC )
+      if ( (int16_t)v45 == combatAttacker_1998AC )
         HIDWORD(v44) -= HIDWORD(v39);
       else
         HIDWORD(v44) += HIDWORD(v39);
@@ -5319,7 +5319,7 @@ int CombatSliderDialog_34FC3( int a1, int a2, int a3, _WORD *a4)
       ++word_19B56E;
     if ( (_WORD)v9 == v20 && word_19B56E > 0 )
       --word_19B56E;
-    if ( (_WORD)v9 == v19 )
+    if ( (int16_t)v9 == v19 )
     {
       v23 = 0;
       v8 = 1;
@@ -5735,9 +5735,9 @@ LABEL_27:
       }
       HIWORD(v26) = HIWORD(((int)(intptr_t)combatUnits_192864));
       v27 = &combatUnits_192864[a1];
-      if ( (uint16_t)v27->shield < v27->shieldMax && (int16_t)result > 0 )
+      if ( v27->shield < v27->shieldMax && (int16_t)result > 0 )
       {
-        LOWORD(v26) = v27->shieldMax - (uint16_t)v27->shield;
+        LOWORD(v26) = v27->shieldMax - v27->shield;
         if ( (int16_t)v26 > (int16_t)result )
           v26 = result;
         result -= v26;

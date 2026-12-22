@@ -54,7 +54,7 @@ void sub_20400(int16_t *a1)
     v2 = AddHiddenField_11438B(0, 0, 639, 479, &unk_178B33, 0);
     v3 = GetInput_1171AB(v2, v2, 639, 479);
     v1 = v3 == (int16_t)v2;
-    if ( v3 != (_WORD)v2 )
+    if ( v3 != (int16_t)v2 )
     {
       v4 = DrawEventScreen_20460();
       TogglePagesWithAudio_1077D(v4, v2, 639, a1);

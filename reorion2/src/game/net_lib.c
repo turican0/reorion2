@@ -1872,7 +1872,7 @@ char sub_14E1F2(int a1, int a2, int a3)
     if ( *(_WORD *)dword_1C3C5C < 0x40u )
     {
 LABEL_13:
-      if ( *(_WORD *)(dword_1C3C5C + 4) == word_189708 )
+      if ( *(int16_t *)(dword_1C3C5C + 4) == word_189708 )
       {
         LOBYTE(v3) = v6--;
       }
@@ -1905,9 +1905,9 @@ LABEL_13:
 //----- (0014E30F) --------------------------------------------------------
 char sub_14E30F(uint16_t *a1)
 {
-  if ( a1[2] == word_189708 )
+  if ( (int16_t)a1[2] == word_189708 )
     return 1;
-  if ( a1[3] != 0x7FFF && a1[3] != 32766 && a1[3] != word_189708 )
+  if ( a1[3] != 0x7FFF && a1[3] != 32766 && (int16_t)a1[3] != word_189708 )
     return 1;
   memcpy(dword_1C3C70, a1 + 16, a1[1]);
   if ( dword_1C3C68 )
@@ -1960,7 +1960,7 @@ int sub_14E579(int a1, int a2, int a3)
   int v6; // eax
   uint8_t *v8; // [esp+4h] [ebp-4h]
 
-  if ( *(_WORD *)(a1 + 4) == word_189708 )
+  if ( *(int16_t *)(a1 + 4) == word_189708 )
   {
     result = *(_DWORD *)(a1 + 30);
     if ( result < (unsigned int)dword_1C3C7C )
@@ -4248,7 +4248,7 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   if ( !(_WORD)v24 )
     goto LABEL_15;
   sub_15E3A8((int)v9, a6, a5, v6, v23, v24, 62);
-  if ( (_WORD)a6 != v11 || a5 != v10 )
+  if ( (int16_t)a6 != v11 || a5 != v10 )
   {
     v21 = v10;
     LOWORD(v22) = v11;

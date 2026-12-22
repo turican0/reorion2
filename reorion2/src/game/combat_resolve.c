@@ -363,7 +363,7 @@ int sub_E64F4()
       ++v13[(int16_t)v7];
     }
     LOWORD(v7) = v7 + 1;
-    if ( (_WORD)v7 == numPlayers_199998 )
+    if ( (int16_t)v7 == numPlayers_199998 )
       LOWORD(v7) = 0;
   }
   return result;
@@ -1279,7 +1279,7 @@ void sub_E7CDB_131(int16_t *a1, int a2, _WORD *a3, _WORD *a4)
 
   *a4 = -1;
   *a3 = -1;
-  if ( (_WORD)a1 == numStars_19999A )
+  if ( (int16_t)a1 == numStars_19999A )
   {
     *a3 = 8;
   }
@@ -1363,7 +1363,7 @@ unsigned int sub_E7DCA(int a1, int a2, _WORD *a3, _WORD *a4, _BYTE *a5)
   *a4 = -1;
   result = v18;
   *a3 = -1;
-  if ( (_WORD)v18 == numStars_19999A )
+  if ( (int16_t)v18 == numStars_19999A )
   {
     *a3 = 8;
     return result;
@@ -1498,7 +1498,7 @@ int sub_E8029(int result, int a2, _WORD *a3, _WORD *a4)
   *a3 = -1;
   if ( a2 != 13 )
   {
-    if ( (_WORD)result == numStars_19999A )
+    if ( (int16_t)result == numStars_19999A )
     {
       *a3 = 8;
     }
@@ -2239,7 +2239,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
       combatPresence_1AA3E0 = starPresence_1AA3B0[(int16_t)a1].players;
       combatMonsters_1AA3E4 = &starMonsters_1AA3B4[(int16_t)a1];
     }
-    if ( (_WORD)v39 == currentPlayer_19999C && !byte_199CB4 )
+    if ( (int16_t)v39 == currentPlayer_19999C && !byte_199CB4 )
     {
       if ( (int16_t)v33 == -1 )
         v10 = GetStarNameOrAntares_FEB51((int16_t)a1);
@@ -2269,7 +2269,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
   v36 = v15;
   if ( (uint8_t)gameMode_199F3A >= 2u
     && (uint8_t)gameMode_199F3A <= 3u
-    && ((_WORD)v37 == currentPlayer_19999C || (_WORD)v39 == currentPlayer_19999C) )
+    && ((int16_t)v37 == currentPlayer_19999C || (int16_t)v39 == currentPlayer_19999C) )
   {
     v16 = sub_F3E42(1);
     word_19994C = 1;
@@ -2304,7 +2304,7 @@ int16_t ResolveCombatAtStar_E938C_131(int a1, int a2, int a3, int a4, _BYTE *a5,
         sub_98282((int16_t)v37, (int)(intptr_t)report->unknown631, report->unknown639);
       }
     }
-    if ( (_WORD)a1 == numStars_19999A )
+    if ( (int16_t)a1 == numStars_19999A )
     {
       players_197F98[(int16_t)v37].unknown495[1] = 1;
       memset(starAttackers_1AA3AC, 0, 144);
@@ -3293,7 +3293,7 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 while ( v36 > 0 )
                 {
                   LOWORD(v34) = byte_1AAF94[12 * --v36];
-                  if ( (_WORD)v34 == v49
+                  if ( (int16_t)v34 == v49
                     && (!g_orion150 || byte_1AAF8C[12 * v36] == v46) )   /* 1.50 0EB04C: sub_1E242E - same star */
                   {
                     v34 = ServiceAudioTick_FE8BE(v34, 0, 0, 0);
@@ -3311,10 +3311,10 @@ void sub_EAAA1_131(int a1, int a2, int a3)
                 v38[2] = *(int16_t *)((char *)&word_1AAF8D[2] + v37);
                 while ( v39 > 0 )
                 {
-                  if ( --v39 != v49 && v39 != (_WORD)v50 )
+                  if ( --v39 != v49 && v39 != (int16_t)v50 )
                   {
                     LOWORD(v37) = byte_1AAF94[12 * v39];
-                    if ( (_WORD)v37 == v49
+                    if ( (int16_t)v37 == v49
                       && (!g_orion150 || byte_1AAF8C[12 * v39] == v46) )   /* 1.50 0EB0B8: sub_1E240E - same star */
                     {
                       v37 = ServiceAudioTick_FE8BE(v37, 0, 0, 0);
@@ -3395,7 +3395,7 @@ LABEL_89:
           while ( v9 > 0 )
           {
             LOWORD(v3) = byte_1AAF94[12 * --v9];
-            if ( (_WORD)v3 == v51 )
+            if ( (int16_t)v3 == v51 )
             {
               v3 = ServiceAudioTick_FE8BE(v3, 0, 0, 0);
               byte_1AAF94[12 * v9] = -1;
@@ -3419,7 +3419,7 @@ LABEL_89:
             if ( --v12 != v51 && v12 != v45 )
             {
               LOWORD(v10) = byte_1AAF94[12 * v12];
-              if ( (_WORD)v10 == v51 )
+              if ( (int16_t)v10 == v51 )
               {
                 v10 = ServiceAudioTick_FE8BE(v10, 0, 0, 0);
                 byte_1AAF94[12 * v12] = -1;

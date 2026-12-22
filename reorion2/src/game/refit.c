@@ -152,7 +152,7 @@ int sub_C12AB()
     result = 129 * i + (uint8_t*)ships_197F9C;
     if ( ships_197F9C[i].owner == currentPlayer_19999C
       && (int8_t)ships_197F9C[i].status < 3
-      && (uint16_t)ships_197F9C[i].star == word_199830
+      && (int16_t)ships_197F9C[i].star == word_199830
       && !ships_197F9C[i].design.type
       && v0 < 500 )
     {
@@ -367,7 +367,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
       word_1830E2 = j + word_1830CC;
     }
   }
-  if ( word_19F9FE == *a1 && *(int16_t *)(dword_19FA14 + 2 * word_1830CC + 30) != -1 )
+  if ( word_19F9FE == (int16_t)*a1 && *(int16_t *)(dword_19FA14 + 2 * word_1830CC + 30) != -1 )
   {
     v15 = word_1830CC + 5;
     if ( word_1830CC + 5 > 500 )
@@ -377,7 +377,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
     redrawBackground_182ACA = 1;
     sub_C0F3E(&word_1830CC, &word_1830CE);
   }
-  if ( word_19FA00 == *a1 )
+  if ( word_19FA00 == (int16_t)*a1 )
   {
     v16 = word_1830CC - 5;
     if ( v16 < 0 )
@@ -387,7 +387,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
     sub_C0F3E(&word_1830CC, &word_1830CE);
     redrawBackground_182ACA = 1;
   }
-  if ( word_19FA02 == *a1 )
+  if ( word_19FA02 == (int16_t)*a1 )
     word_1830D0 = 1;
   if ( word_19994C )
   {
@@ -685,7 +685,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
   word_1830E6 = -1000;
   for ( i = 0; i < (g_orion150 ? 6 : 5); ++i )   /* 1.50 C1FDF: 6 */
   {
-    if ( word_19FA06[i] == *a2 )
+    if ( word_19FA06[i] == (int16_t)*a2 )
     {
       word_1830E6 = word_19FA06[i];
       word_1830E4 = i;
@@ -716,7 +716,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
       ShowTitledMessage_A5EB2(v7, (int)v16);
     }
   }
-  if ( word_19FA12 == *a2 )
+  if ( word_19FA12 == (int16_t)*a2 )
     word_1830E6 = word_19FA12;
   if ( word_19FA12 == *a1 )
   {

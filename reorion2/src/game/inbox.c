@@ -1051,7 +1051,7 @@ char sub_91F14(char *a1, int a2, int a3, char *a4, int a5, int a6, int a7)
   {
     v13 = GetInput_1171AB(v13, v9, v8, v12);
     v9 = v13;
-    if ( (_WORD)v13 == word_19C401 )
+    if ( (int16_t)v13 == word_19C401 )
     {
       if ( (int16_t)v22 > 0 )
         v23 = 1;
@@ -1065,7 +1065,7 @@ char sub_91F14(char *a1, int a2, int a3, char *a4, int a5, int a6, int a7)
       v14 = v18;
       LOBYTE(v12) = 0;
     }
-    if ( (_WORD)v9 == word_19C403 )
+    if ( (int16_t)v9 == word_19C403 )
       v23 = 2;
     if ( !(_WORD)v23 )
     {

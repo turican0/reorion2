@@ -2683,7 +2683,7 @@ void sub_58088( int a1)
   if ( v3 == v4 )
   {
     v5 = ships_197F9C[v1].design.computer;
-    if ( v5 == (uint16_t)GetBestComputer_5680D(v2) )
+    if ( v5 == (int16_t)GetBestComputer_5680D(v2) )
       GetBestShield_5679E(v2);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x55B0C je epilog funkce */

@@ -785,7 +785,7 @@ char HireLeaderDialog_C7ADA(int a1)
     }
     else
     {
-      if ( (_WORD)v1 == word_1A11D2 )
+      if ( (int16_t)v1 == word_1A11D2 )
       {
         v8 = word_1831C6;
         v11 = &players_197F98[word_1831B0];
@@ -810,7 +810,7 @@ LABEL_19:
           goto LABEL_22;
         goto LABEL_24;
       }
-      if ( (_WORD)v1 == word_1A11D4 )
+      if ( (int16_t)v1 == word_1A11D4 )
       {
         word_1A1238 = 1;
         v4 = 0;
@@ -1822,7 +1822,7 @@ void SelectPlanetTarget_C91B8( int a1, int a2)
     MarkTime_12C2A0();
     v13 = GetInput_1171AB(0, v5, (int)v3, v2);
     v15 = GetHoverField_114177();
-    if ( (_WORD)v13 == word_1A11CE )
+    if ( (int16_t)v13 == word_1A11CE )
     {
       v14 = 1;
       v2 = -1;
@@ -1975,7 +1975,7 @@ LABEL_19:
     return -1;
   v11 = sub_788A2(v18);
   LOWORD(v4) = ships_197F9C[v11].owner;
-  if ( (_WORD)v4 != word_1831B0 )
+  if ( (int16_t)v4 != word_1831B0 )
   {
     if ( !sub_C6EBF(ships_197F9C[v11].owner, dword_19F82C) )
     {
@@ -2057,7 +2057,7 @@ int SelectFleetTarget_C9676( int a1, int a2)
     MarkTime_12C2A0();
     v15 = GetInput_1171AB(0, v6, (int)v4, v2);
     v14 = GetHoverField_114177();
-    if ( (_WORD)v15 == word_1A11D0 )
+    if ( (int16_t)v15 == word_1A11D0 )
     {
       v13 = 1;
       v6 = -1;
@@ -2350,17 +2350,17 @@ int16_t SliderPopup_C9EB0( int a1, int a2,
     TogglePagesWithAudio_1077D(v7, (int)&v10, (int)v6, a5);
     WORD1(v7) = HIWORD(v10);
     v6 = (int16_t *)&v9;
-    if ( (_WORD)v10 == word_1A11CA )
+    if ( (int16_t)v10 == word_1A11CA )
       v9 = 1;
-    if ( (_WORD)v10 == word_1A11C8 )
+    if ( (int16_t)v10 == word_1A11C8 )
     {
       LOWORD(v9) = 1;
       word_1A1234 = -1;
     }
-    if ( (_WORD)v10 == word_1A11D6 )
+    if ( (int16_t)v10 == word_1A11D6 )
       ++word_1A1234;
     LOWORD(v7) = v10;
-    if ( (_WORD)v10 == word_1A11D8 )
+    if ( (int16_t)v10 == word_1A11D8 )
       --word_1A1234;
   }
   while ( !(_WORD)v9 );
@@ -3749,7 +3749,7 @@ int sub_CC198(int result, _WORD *a2, int a3)
   int v3; // eax
   int v4; // ebx
 
-  if ( *(_WORD *)result == word_1A11F6 )
+  if ( *(int16_t *)result == word_1A11F6 )
   {
     v3 = 3753 * currentPlayer_19999C;
     *a2 = 1;
@@ -4578,13 +4578,13 @@ int sub_CD435_131(int16_t *a1)
     v8 = GetInput_1171AB(0, v8, v3, v5);
     v3 = v8;
     sub_C6AA4(v8);
-    if ( (_WORD)v8 == word_1A1348 || (_WORD)v8 == word_1A134A )
+    if ( (int16_t)v8 == word_1A1348 || (int16_t)v8 == word_1A134A )
     {
       LOWORD(v10) = returnScreen_199A10;
       v9 = 1;
       currentScreen_199A08 = returnScreen_199A10;
     }
-    if ( (_WORD)v8 == word_1A134C )
+    if ( (int16_t)v8 == word_1A134C )
     {
       difficulty_199CB0 = word_1A1362;
       galaxySize_199CB2 = word_1A135E;
@@ -4640,7 +4640,7 @@ int sub_CD435_131(int16_t *a1)
         }
       }
     }
-    if ( (_WORD)a1 != word_1A1360 )
+    if ( (int16_t)a1 != word_1A1360 )
     {
       LOWORD(a1) = word_1A1360;
       v10 = sub_CDB72(word_1A1360);

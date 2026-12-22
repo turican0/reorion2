@@ -12324,7 +12324,7 @@ int sub_2004B7(int16_t *a1)
   int result; // eax
 
   result = sub_2002FB(*a1, 1);
-  if ( !(_BYTE)result && *a1 == word_240722[29] )
+  if ( !(_BYTE)result && *a1 == (int16_t)word_240722[29] )
     *a1 = word_1A0598[0];
   return result;
 }
