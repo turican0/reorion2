@@ -7,7 +7,7 @@
 /* wave 181: tests al of sub_63EDD and of LogAntaranShips_643A0 (0x63DBB / 0x63DCB). The
    original has no argument - eax is overwritten at once - and passes the eax
    of sub_63EDD on to LogAntaranShips_643A0; a1 is kept for the callers. */
-void UpdateAntarans_63D92( int a1)
+void UpdateAntarans_63D92(void)
 {
   int16_t v1; // eax
 

@@ -1144,7 +1144,7 @@ void sub_1E91DB(int a1, int a2)
   {
     ApplyPaletteChanges_131F7B();
     v2 = sub_77433(((int)(intptr_t)(eseg + 0x1C000)));
-    RedrawCombatScreen_2C601(v2, a2);
+    RedrawCombatScreen_2C601(a2);
   }
 }
 // 1998F6: using guessed type int16_t word_1998F6;
@@ -1156,13 +1156,13 @@ int sub_1E9203(int a1, int a2)
   int j; // ebx
   int result; // eax
 
-  word_240722[27] = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1BF96)), a2);
-  word_240722[28] = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1C014)), a2);
+  word_240722[27] = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1BF96)));
+  word_240722[28] = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1C014)));
   for ( i = 0; i != 20; i += 2 )
-    *(_WORD *)(i + ((int)(intptr_t)(eseg + 0x16130))) = AddHotKey_114C72(i + ((int)(intptr_t)(eseg + 0x14084)), a2);
+    *(_WORD *)(i + ((int)(intptr_t)(eseg + 0x16130))) = AddHotKey_114C72(i + ((int)(intptr_t)(eseg + 0x14084)));
   for ( j = 0; j != 20; j += 2 )
-    *(_WORD *)(j + ((int)(intptr_t)(eseg + 0x16144))) = AddHotKey_114C72(j + ((int)(intptr_t)(eseg + 0x14070)), a2);
-  result = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1C017)), a2);
+    *(_WORD *)(j + ((int)(intptr_t)(eseg + 0x16144))) = AddHotKey_114C72(j + ((int)(intptr_t)(eseg + 0x14070)));
+  result = AddHotKey_114C72(((int)(intptr_t)(eseg + 0x1C017)));
   word_240722[29] = result;
   return result;
 }
@@ -1817,7 +1817,7 @@ LABEL_12:
         v11 = SetPageOff_124D41();
         byte_199F11 = 1;
         DrawLeadersScreen_93550(v11);
-        return TogglePagesWithAudio_1077D(v12, v7, a1, a4);
+        return TogglePagesWithAudio_1077D(v12);
       }
 LABEL_11:
       byte_23FA46[528] = v7;
@@ -2910,7 +2910,7 @@ void sub_1EADBB(int16_t *a1, int a2, int a3, int a4)
     do
     {
       byte_23FA46[0] = 0;
-      sub_E36DF_131((int)a1, a2);
+      sub_E36DF_131((int)a1);
     }
     while ( byte_23FA46[0] );
     v6 = *(uint16_t *)((char *)a1 + 293);
@@ -2920,7 +2920,7 @@ void sub_1EADBB(int16_t *a1, int a2, int a3, int a4)
   }
   else
   {
-    sub_E36DF_131((int)a1, a4);
+    sub_E36DF_131((int)a1);
   }
 }
 // 23FA46: using guessed type _BYTE byte_23FA46[532];

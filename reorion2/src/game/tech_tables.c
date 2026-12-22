@@ -4,7 +4,7 @@
 /* tech names and tables (0x5DF0A - 0x5EAE9) */
 
 //----- (0005DF0A) --------------------------------------------------------
-int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
+int LoadTechNames_5DF0A(void)
 {
   int v3; // eax
   int v4; // esi
@@ -43,10 +43,10 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
   _BYTE *v37; // esi
 
   v3 = LoadRaceStrings_13652();
-  ServiceAudioTick_FE8BE(v3, a1, a2, a3);
+  ServiceAudioTick_FE8BE(v3);
   v4 = 23;
   v5 = LbxReload_126AFD(aTechnameLbx, (uint8_t)language_199CAE, dword_193178);
-  ServiceAudioTick_FE8BE((int)v5, (int)v5, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v5);
   techFields_17D904[0].name = (int)(intptr_t)v5;
   v6 = 0;
   do
@@ -67,7 +67,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     *(int *)((char *)&dword_17D8ED + v4) = (int)v7;
   }
   while ( v4 != 1909 );
-  ServiceAudioTick_FE8BE((int)v7, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v7);
   for ( i = 0; i != 2756; *(int *)((char *)&dword_17E06C + i) = (int)v9 )
   {
     while ( 1 )
@@ -84,7 +84,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     i += 13;
   }
-  ServiceAudioTick_FE8BE((int)v9, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v9);
   /* vlna 89d: ukazatel do postranniho pole, viz TECHNAME_AT v orion_common.h */
   /* wave 180: asm 0x5DFB3 mov dword_176B2A[eax], esi - the slot in the table as well */
   for ( j = 0; j != 931; techName_17EB2A[j / 19] = v11, *(uint32_t *)(dseg + 0x6B2A + j) = (uint32_t)(uintptr_t)v11 )
@@ -103,7 +103,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     j += 19;
   }
-  ServiceAudioTick_FE8BE(931, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE(931);
   for ( k = 0; k != 1880; *(uint32_t *)((char *)&off_17EEB1 + k) = (uint32_t)(uintptr_t)(v13))
   {
     while ( 1 )
@@ -120,7 +120,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     k += 47;
   }
-  ServiceAudioTick_FE8BE(1880, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE(1880);
   for ( m = 0; m != 105; *(int *)((char *)&dword_17F629 + m) = (int)v15 )
   {
     while ( 1 )
@@ -137,7 +137,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     m += 15;
   }
-  ServiceAudioTick_FE8BE((int)v15, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v15);
   for ( n = 0; n != 354; *(uint32_t *)((char *)&off_17F665 + n + 1) = (uint32_t)(uintptr_t)(v17))
   {
     while ( 1 )
@@ -154,7 +154,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     n += 59;
   }
-  ServiceAudioTick_FE8BE((int)v17, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v17);
   for ( ii = 0; ii != 322; dword_17F7E7[ii] = (int)v19 )
   {
     while ( 1 )
@@ -171,7 +171,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     ii += 7;
   }
-  ServiceAudioTick_FE8BE((int)v19, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v19);
   for ( jj = 0; jj != 132; *(int *)((char *)&dword_17FDD6 + jj) = (int)v21 )
   {
     while ( 1 )
@@ -220,7 +220,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     mm += 3;
   }
-  ServiceAudioTick_FE8BE(48, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE(48);
   for ( nn = 0; nn != 60; *(uint32_t *)((char *)&off_17FFD6 + nn + 2) = (uint32_t)(uintptr_t)(v27))
   {
     while ( 1 )
@@ -253,7 +253,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     i1 += 15;
   }
-  ServiceAudioTick_FE8BE((int)v29, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v29);
   for ( i2 = 0; i2 != 225; *(int *)((char *)&dword_17FD00 + i2) = (int)v31 )
   {
     while ( 1 )
@@ -270,7 +270,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     i2 += 15;
   }
-  ServiceAudioTick_FE8BE(225, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE(225);
   for ( i3 = 0; i3 != 322; dword_17F7EB[i3] = (int)v33 )
   {
     while ( 1 )
@@ -287,7 +287,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     i3 += 7;
   }
-  ServiceAudioTick_FE8BE((int)v33, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE((int)v33);
   // vlna 81: puvodne 8bajtovy zapis do 36bajtoveho zaznamu - viz orion_data.c
   /* wave 180: asm 0x5E1A7 mov (off_178014+2)[eax], esi - the slot in the table as well */
   for ( i4 = 0; i4 != 324; shipSizeNameA_18003A[i4 / 36 - 1] = v35, *(uint32_t *)(dseg + 0x8016 + i4) = (uint32_t)(uintptr_t)v35 )
@@ -306,7 +306,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
     }
     i4 += 36;
   }
-  ServiceAudioTick_FE8BE(324, v6, (int)v5, a3);
+  ServiceAudioTick_FE8BE(324);
   // vlna 81: totez pro druhy ukazatel zaznamu (+4)
   /* wave 180: asm 0x5E1D2 mov dword_17801A[eax], esi (eax = 4 * result) - the slot as well */
   for ( result = 0; result != 81; shipSizeNameB_18003E[result / 9 - 1] = v37, *(uint32_t *)(dseg + 0x801A + 4 * result) = (uint32_t)(uintptr_t)v37 )
@@ -330,7 +330,7 @@ int LoadTechNames_5DF0A(int a1, int a2, int16_t *a3)
 
 
 //----- (0005E1E3) --------------------------------------------------------
-void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
+void InitTechTables_5E1E3(int a1)
 {
   int v5; // eax
   int v7; // eax
@@ -350,43 +350,43 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
   char *v28; // [esp-4h] [ebp-30h] BYREF
   char v29[40]; // [esp+0h] [ebp-2Ch] BYREF
 
-  ServiceAudioTick_FE8BE(a1, a2, a3, a4);
-  ServiceAudioTick_FE8BE(0, a2, a3, a4);
+  ServiceAudioTick_FE8BE(a1);
+  ServiceAudioTick_FE8BE(0);
   v5 = 1;
   do
   {
     techs_17E079[*(int16_t *)((uint8_t*)buildingTypes_17EB3D + 19 * (int16_t)v5++ + 6)].unknown12 = 1;
   }
   while ( (int16_t)v5 < 49 );
-  ServiceAudioTick_FE8BE(v5, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v5);
   v7 = 1;
   do
   {
     techs_17E079[specialDevices_17EEE0[(int16_t)v7++].tech].unknown12 = 9;
   }
   while ( (int16_t)v7 < 40 );
-  ServiceAudioTick_FE8BE(v7, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v7);
   v9 = 1;
   do
   {
     techs_17E079[armorTypes_17F638[(int16_t)v9++].tech].unknown12 = 7;
   }
   while ( (int16_t)v9 < 7 );
-  ServiceAudioTick_FE8BE(v9, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v9);
   v11 = 1;
   do
   {
     techs_17E079[shieldTypes_17F6A1[(int16_t)v11++].tech].unknown12 = 2;
   }
   while ( (int16_t)v11 < 6 );
-  ServiceAudioTick_FE8BE(v11, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v11);
   v13 = 1;
   do
   {
     techs_17E079[*(int16_t *)((uint8_t*)weaponTypes_17F803 + 28 * (int16_t)v13++ + 10)].unknown12 = 3;
   }
   while ( (int16_t)v13 < 46 );
-  ServiceAudioTick_FE8BE(v13, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v13);
   v15 = 1;
   do
   {
@@ -405,7 +405,7 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
     techs_17E079[*(int16_t *)((uint8_t*)fuelTypes_17FFE2 + 10 * (int16_t)v19++ + 6)].unknown12 = 4;
   }
   while ( (int16_t)v19 < 6 );
-  ServiceAudioTick_FE8BE(v19, 0, a3, a4);
+  ServiceAudioTick_FE8BE(v19);
   v21 = 0;
   do
   {
@@ -434,22 +434,21 @@ void InitTechTables_5E1E3(int a1, int a2, int a3, int16_t *a4)
           while ( *v25 )
             ++v25;
           strcpy(v25, aTechHasTooMany);
-          ExitWithMessage_126487(v29, (int)v29);
+          ExitWithMessage_126487(v29);
         }
-        a3 = 23 * (int16_t)v22;
         techFields_17D904[(int16_t)v22].techs[v23] = v21;
         v22 = v23;
       }
     }
     ++v21;
-    ServiceAudioTick_FE8BE(v22, 0, a3, a4);
+    ServiceAudioTick_FE8BE(v22);
   }
   while ( (int16_t)v21 < 212 );
-  ServiceAudioTick_FE8BE(0, v20, a3, a4);
+  ServiceAudioTick_FE8BE(0);
   v27 = 0;
   if ( !g_orion150 || Hook150_1E0638() )   /* 1.50 5E3EE: call sub_1E0638 */
-    v27 = LoadTechNames_5DF0A(v20, a3, a4);
-  ServiceAudioTick_FE8BE(v27, v20, a3, a4);
+    v27 = LoadTechNames_5DF0A();
+  ServiceAudioTick_FE8BE(v27);
 }
 
 

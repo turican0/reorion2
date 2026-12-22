@@ -10,7 +10,6 @@ void DrawShipDetails_7670E( int a1)
   _DWORD *v2; // esi
   int16_t v3; // cx
   _DWORD *v4; // esi
-  int v5; // edx
   int16_t v6; // cx
   int16_t *v7; // eax
   int16_t v8; // ax
@@ -109,7 +108,7 @@ void DrawShipDetails_7670E( int a1)
   if ( v84 || v86 || v85 )
   {
     v1 = ships_197F9C[v59].design.type;
-    MarkBlock_1112EC(mainPool_192ED4, 10000);
+    MarkBlock_1112EC(mainPool_192ED4);
     v76 = 282;
     v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 10000);
     v3 = 0;
@@ -132,9 +131,8 @@ void DrawShipDetails_7670E( int a1)
     byte_199F34 = 114;
     CopyColorRamp_8F6F8(3u, 111, 116, v67);
     SetFontStyle_120BB5(3, v67);
-    v5 = v76;
     PrintWrappedCenteredVEx_C5ED3(18, v76, 299, 183, (int)v4 + 103, 0);
-    ReleaseBlock_1113CC(mainPool_192ED4, v5);
+    ReleaseBlock_1113CC(mainPool_192ED4);
   }
   else
   {
@@ -613,11 +611,9 @@ int16_t ShowWarningDialog_7743A(int a1)
   int v1; // eax
   int16_t v2; // cx
   int v3; // eax
-  int v4; // ebx
   int v5; // ecx
-  int v6; // edx
   int i; // eax
-  int v8; // eax
+  uint16_t v8; // eax
   int v9; // eax
   _BYTE v12[8]; // [esp+4h] [ebp-14h] BYREF
   int v13; // [esp+Ch] [ebp-Ch]
@@ -628,7 +624,7 @@ int16_t ShowWarningDialog_7743A(int a1)
   SetFontStyle_120BB5(4, &unk_182098);
   SetFontLineSpacing_120E24(18);
   dword_19BEDC[0] = LbxCacheLoad_127C27(aWarningLbx, 0, lbxCachePool_193174);
-  RemapPicture_133C9C(dword_19BEDC[0], 191);
+  RemapPicture_133C9C(dword_19BEDC[0]);
   v1 = GetPictureBufferSize_12DAA4(331, 191);
   dword_19BED4 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
   CreateBlankPicture_12D8F5(331, 191, dword_19BED4);
@@ -653,25 +649,21 @@ int16_t ShowWarningDialog_7743A(int a1)
   sub_77A74(0xD0u, 232, 226, a1, 0);
   CopyOffToBack_124DEC();
   v3 = sub_138CEE(0, 0, 639, 479);
-  TogglePagesWithAudio_1077D(v3, 0, 0, 0);
-  v4 = 434;
+  TogglePagesWithAudio_1077D(v3);
   v5 = (int16_t)(word_19BF06 + 157);
   sub_12E148(208, (int16_t)(word_19BF06 + 37), 434, v5, dword_19BED4);
-  v6 = 2;
   for ( i = AssignAutoFunction_1191CA(DrawWarningDialog_77860, 2); ; i = ReleaseTime_12C2C6(2) )
   {
-    v8 = GetInput_1171AB(i, v6, v4, v5);
-    if ( (_WORD)v8 )
+    v8 = GetInput_1171AB(v5);
+    if ( v8 )
       break;
     MarkTime_12C2A0();
     DrawWarningDialog_77860();
     v5 = 459;
-    v4 = 589;
-    v6 = 20;
     v9 = sub_138CEE(5, 20, 589, 459);
-    TogglePagesWithAudio_1077D(v9, 0, 0, 0);
+    TogglePagesWithAudio_1077D(v9);
   }
-  return sub_779FC(v8, v6);
+  return sub_779FC();
 }
 
 
@@ -702,7 +694,7 @@ int ConfirmDialog_77658(int a1)
   {
     dword_19BEDC[v1] = LbxCacheLoad_127C27(aConfirmLbx, v1, lbxCachePool_193174);
     if ( !v1 )
-      RemapPicture_133C9C(dword_19BEDC[0], 0);
+      RemapPicture_133C9C(dword_19BEDC[0]);
     if ( ++v1 >= 3 )
     {
       word_19BF02 = AddHiddenField_11438B(235, 302, 286, 323, aY, 41);
@@ -730,19 +722,19 @@ int ConfirmDialog_77658(int a1)
       CopyOffToBack_124DEC();
       v5 = 479;
       v6 = sub_138CEE(0, 0, 639, 479);
-      TogglePagesWithAudio_1077D(v6, 0, 0, 0);
+      TogglePagesWithAudio_1077D(v6);
       AssignAutoFunction_1191CA(DrawConfirmDialog_778E4, 2);
       while ( 1 )
       {
         MarkTime_12C2A0();
-        v8 = GetInput_1171AB(0, 2, 639, v5);
+        v8 = GetInput_1171AB(v5);
         v5 = v8;
         if ( !(_WORD)v8 )
-          TogglePagesWithAudio_1077D(v8, 0, 0, 0);
+          TogglePagesWithAudio_1077D(v8);
         v9 = ReleaseTime_12C2C6(2);
         if ( (int16_t)v5 == word_19BF02 || (_WORD)v5 == v13 )
         {
-          sub_779FC(v9, 2);
+          sub_779FC();
           word_19994C = 1;
           return (int16_t)v5 == word_19BF02;   /* wave 182: 0x7784E setz al - YES */
         }
@@ -804,7 +796,7 @@ void sub_77961()
   sub_7A795();
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   FadeIn_C5C44();
-  MarkBlock_1112EC(mainPool_192ED4, 1);
+  MarkBlock_1112EC(mainPool_192ED4);
   GetAutoFunction_107AF(&dword_19BED8);
   word_19BEFA = helpListActive_1844D8;
   helpListActive_1844D8 = 0;
@@ -823,11 +815,11 @@ void sub_77961()
 
 
 //----- (000779FC) --------------------------------------------------------
-int16_t sub_779FC(int a1, int a2)
+int16_t sub_779FC(void)
 {
   RestoreInputContext_10FEC1((int)&unk_19BEE8);
   SetAutoFunction_107BA((int *)&dword_19BED8);
-  ReleaseBlock_1113CC(mainPool_192ED4, a2);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   if ( (uint16_t)word_19BF00 < 2u )
   {
     if ( !word_19BF00 )
@@ -1205,7 +1197,7 @@ int16_t GetShipOwner_77FF5( int a1)
   {
     v5 = ships_197F9C[a1].owner;
     sprintf(v6, "Memory Corruption! val == %d, ship_id == %d, owner == %d stardate = %ld\n", v2, a1, v5, stardate_192FD8);
-    ExitWithMessage_126487(v6, v5);
+    ExitWithMessage_126487(v6);
   }
   return ships_197F9C[a1].owner;
 }

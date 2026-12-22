@@ -71,7 +71,7 @@ void LoadHStrings_7A816()
     if ( v4 > v2 )
     {
       v5 = sprintf(v6, "(%s) String #%d Too Long, check terminator (strlen: %i)", v7, v9, v4);
-      ExitWithMessage_126487(v6, SHIDWORD(v5));
+      ExitWithMessage_126487(v6);
     }
     ++v10;
     hStringOffsets_1992FC[v9++] = v8;
@@ -97,7 +97,7 @@ char *GetHString_7A990( unsigned int a1)
 
 
 //----- (0007A9B1) --------------------------------------------------------
-void sub_7A9B1(int a1, char *a2, int16_t *a3)
+void sub_7A9B1(char *a2, int16_t *a3)
 {
   unsigned int v3; // eax
   int v4; // eax
@@ -111,13 +111,13 @@ void sub_7A9B1(int a1, char *a2, int16_t *a3)
   }
   LoadHStrings_7A816();
   v3 = LoadRStrings_FECDA();
-  LoadEStrings_CDF65(v3, a1, a2);
+  LoadEStrings_CDF65(a2);
   v5[0] = 0;
   GetFontsLbxName_7AA33(v5);
   v4 = sub_120526((int)v5);
-  sub_7AB13(v4, a1);
+  sub_7AB13();
   sub_7ABD7();
-  LoadTechNames_5DF0A(a1, (int)a2, a3);
+  LoadTechNames_5DF0A();
   TranslateShipNames_56484();
 }
 
@@ -243,7 +243,7 @@ int GetHeroDataLbxName_7AAD3(_DWORD *a1)
 
 
 //----- (0007AB13) --------------------------------------------------------
-void sub_7AB13(int a1, int a2)
+void sub_7AB13(void)
 {
   unsigned int v2; // ecx
   int v3; // esi
@@ -258,11 +258,10 @@ void sub_7AB13(int a1, int a2)
     {
       v2 = v5;
       v3 = 59 * v5;
-      MarkBlock_1112EC(mainPool_192ED4, a2);
-      a2 = 0;
+      MarkBlock_1112EC(mainPool_192ED4);
       strcpy((char *)((uint8_t*)leaders_1930DC + v3 + 15), (char *)LbxReloadNextRecords_126C37(v4, 0, mainPool_192ED4, v2, 1u, 59) + 15);
       ++v5;
-      ReleaseBlock_1113CC(mainPool_192ED4, 0);
+      ReleaseBlock_1113CC(mainPool_192ED4);
     }
     while ( v5 < 67 );
   }

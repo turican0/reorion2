@@ -34,10 +34,10 @@ unsigned int sub_14A27()
 
 
 //----- (00014AAC) --------------------------------------------------------
-int AntaranMessageScreen_14AAC( int16_t a1, int16_t *a2)
+int AntaranMessageScreen_14AAC( int16_t a1)
 {
   int16_t v3; // si
-  unsigned int v4; // edx
+  uint16_t v4; // edx
   int v5; // eax
   int v6; // eax
 
@@ -65,12 +65,12 @@ int AntaranMessageScreen_14AAC( int16_t a1, int16_t *a2)
     MarkTime_12C2A0();
     ClearFields_11C2F0();
     v4 = AddHiddenField_11438B(0, 0, 639, 479, &unk_178A08, 0);
-    if ( (uint16_t)GetInput_1171AB(v4, v4, 639, 479) == (_WORD)v4 || (v5 = (uint8_t)KeyPressed_12C392(), v5 == 1) )
+    if ( (uint16_t)GetInput_1171AB(479) == v4 || (v5 = (uint8_t)KeyPressed_12C392(), v5 == 1) )
       v3 = 1;
     if ( !v3 )
     {
       v6 = DrawAntaranMessageScreen_14BFD();
-      TogglePagesWithAudio_1077D(v6, v4, 639, a2);
+      TogglePagesWithAudio_1077D(v6);
       ReleaseTime_12C2C6(2);
     }
   }
@@ -83,7 +83,7 @@ int AntaranMessageScreen_14AAC( int16_t a1, int16_t *a2)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8((int)(intptr_t)mainPool_192ED4, 1);
+  sub_FE8C8((int)(intptr_t)mainPool_192ED4);
   return SetAutoFunction_107BA(&dword_19ABA0);
 }
 
@@ -98,7 +98,7 @@ int DrawAntaranMessageScreen_14BFD()
   SetFontEffectColors_120DED(0, 250);
   SetFontStyleOutline_120D79(4, &unk_180170);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, dword_19A014, 550), dword_19A014, 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, dword_19A014), dword_19A014, 550);
   return PlayMusic_24677(120, -1, 1);
 }
 
@@ -124,7 +124,7 @@ int16_t LoadAntaranRoom_14C83()
   v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1 - 100);
   SetAnimBuffer_12D7B7((int)v2);
   sub_124C08();
-  OpenFileAnimation_12C607((int)aAntaroomLbx, 1, 639, 0);
+  OpenFileAnimation_12C607((int)aAntaroomLbx, 1, 0);
   SetPageOff_124D41();
   DrawFileAnimationFrame_12C7CC();
   ApplyPaletteChanges_131F7B();
@@ -196,7 +196,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     TogglePages_124ECB();
     Fill_128C32(0, 0, 639, 479, 0);
     HIDWORD(v5) = word_19A01C;
-    sub_132869(word_19A01E, word_19A01C, 639, 479);
+    sub_132869(word_19A01E, word_19A01C);
     ApplyPaletteChanges_131F7B();
     SetPaletteDarkness_132C80(100);
     TogglePages_124ECB();
@@ -221,9 +221,9 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     if ( GetMouseButtons_124075() )
       v8 = 1;
     SetPageOff_124D41();
-    sub_132869(word_19A01E, word_19A01C, v8, v7);
+    sub_132869(word_19A01E, word_19A01C);
     v10 = TogglePages_124ECB();
-    ServiceAudioTick_FE8BE(v10, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v10);
     HIDWORD(v5) = (int16_t)v7;
     if ( (int16_t)sub_132825() == (int16_t)v7 - 1 )
       v8 = 1;
@@ -242,8 +242,8 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     FadeOut_C5BB9();
   }
   sub_1329D4();
-  lbxCachePool_193174 = (int)sub_1279AF(dword_193170, SHIDWORD(v5));
-  ServiceAudioTick_FE8BE(lbxCachePool_193174, 0, 0, 0);
+  lbxCachePool_193174 = (int)sub_1279AF(dword_193170);
+  ServiceAudioTick_FE8BE(lbxCachePool_193174);
   word_180EB4 = -1;
   PlayRandomMapMusic_2484F();
   if ( !a3 )
@@ -293,9 +293,9 @@ int16_t sub_15085( int16_t a1)
 
 
 //----- (000150E5) --------------------------------------------------------
-void DrawFinaleFrame_150E5(int a1, int a2, int a3, int a4)
+void DrawFinaleFrame_150E5(void)
 {
-  sub_132869(word_19A01E, word_19A01C, a3, a4);
+  sub_132869(word_19A01E, word_19A01C);
 }
 
 

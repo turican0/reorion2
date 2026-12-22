@@ -14,13 +14,13 @@ _BYTE *GetPictureColor_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
 
   curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
-    ExitWithMessage_126487(aGetPictureColo, a2);
+    ExitWithMessage_126487(aGetPictureColo);
   v5 = 4 * ((int16_t)curFlic_1BC2A8->unknown6);
   dword_1BC2A4 = v5 + ((int)(intptr_t)curFlic_1BC2A8) + 16;
   v8 = *(int16_t *)((uint8_t*)curFlic_1BC2A8 + v5 + 16);
   v10 = v5 + ((int)(intptr_t)curFlic_1BC2A8) + 16 + 4;
   if ( v8 > a2 || (v5 = *(int *)dword_1BC2A4 >> 16, v5 + *(int16_t *)dword_1BC2A4 <= a2) )
-    ExitWithMessage_126487(aErrorGetcolorC, v5);
+    ExitWithMessage_126487(aErrorGetcolorC);
   v9 = 4 * (a2 - v8);
   *a3 = *(_BYTE *)(v9 + v10 + 1);
   *a4 = *(_BYTE *)(v9 + v10 + 2);
@@ -31,11 +31,11 @@ _BYTE *GetPictureColor_133BAE(int a1, int a2, _BYTE *a3, _BYTE *a4, _BYTE *a5)
 
 
 //----- (00133C9C) --------------------------------------------------------
-int RemapPicture_133C9C(int a1, int a2)
+int RemapPicture_133C9C(int a1)
 {
   curFlic_1BC2A8 = a1;
   if ( (*(_BYTE *)(a1 + 11) & 0x10) == 0 )
-    ExitWithMessage_126487(aRemappedPictur, a2);
+    ExitWithMessage_126487(aRemappedPictur);
   dword_1BC2A4 = 4 * ((int16_t)curFlic_1BC2A8->unknown6) + ((int)(intptr_t)curFlic_1BC2A8) + 16;
   return sub_133D16(dword_1BC2A4 + 4, (int)byte_1BC79C);
 }

@@ -26,13 +26,13 @@ char LoadLbxMessage_249F9(char *a1, int16_t a2, char *a3, int16_t a4)
   v6 = 6 * v14 + v5;
   ((void (*)(void))ServiceAudioTick_FE8BE)();
   v7 = LbxLoadRecordsTo_126C91(a1, v6, v11, 0, 1u, 100);
-  ServiceAudioTick_FE8BE(v7, 0, 0, 0);
+  ServiceAudioTick_FE8BE(v7);
   v8 = strlen(v11) + 1;
   v9 = v8 - 1;
   if ( (int16_t)(v8 - 1) >= v13 - 1 || v9 >= 99 )
   {
     sprintf(v11, "Message #%d in %s too long (%d).", v14, a1, v9);
-    ExitWithMessage_126487(v11, (int16_t)(v8 - 1));
+    ExitWithMessage_126487(v11);
   }
   strcpy(v12, v11);
   return result;
@@ -172,7 +172,7 @@ LABEL_12:
   if ( strlen(v54) >= v47 - 1 )
   {
     v48 = sprintf(v54, "Decode message too long (%d).\n%s", v47, v53);
-    ExitWithMessage_126487(v54, SHIDWORD(v48));
+    ExitWithMessage_126487(v54);
   }
   strcpy(v53, v54);
   return result;

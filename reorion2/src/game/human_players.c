@@ -19,9 +19,8 @@ _DWORD *LoadHumanPlayersGraphics_625CA()
 
 
 //----- (0006264E) --------------------------------------------------------
-void *sub_6264E(int16_t *a1)
+void *sub_6264E(void)
 {
-  int v1; // ebx
   int v2; // eax
 
   FadeOut_C5BB9();
@@ -31,10 +30,9 @@ void *sub_6264E(int16_t *a1)
   SetPaletteDarkness_132C80(100);
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   SetPageOff_124D41();
-  v1 = dword_19B87C;
   FlicDraw_12A478(0, 0, dword_19B87C);
   v2 = ClearPaletteChanged_131922(0, 255);
-  TogglePagesWithAudio_1077D(v2, 255, v1, a1);
+  TogglePagesWithAudio_1077D(v2);
   FadeIn_C5C44();
   SetPageBack_124D7A();
   FlicDraw_12A478(0, 0, dword_19B87C);
@@ -101,13 +99,13 @@ int16_t DrawHumanPlayersScreen_626D6()
 //----- (000627DD) --------------------------------------------------------
 int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3)
 {
-  int v4; // eax
+  int16_t v4; // eax
   int16_t v6; // [esp+4h] [ebp-8h]
   int16_t v7; // [esp+8h] [ebp-4h]
 
   LoadHumanPlayersGraphics_625CA();
   if ( word_19B880 > 0 )
-    sub_6264E(a2);
+    sub_6264E();
   ClearFields_11C2F0();
   v6 = (640 - *dword_19B874) / 2;
   v4 = (480 - *(int16_t *)(((int)(intptr_t)dword_19B874) + 2)) / 2;
@@ -123,9 +121,8 @@ int sub_627DD(_WORD *a1, int16_t *a2, _WORD *a3)
 
 
 //----- (000628E2) --------------------------------------------------------
-void HumanPlayersScreen_628E2(int16_t *a1)
+void HumanPlayersScreen_628E2(void)
 {
-  int16_t *v1; // ebx
   int16_t v2; // eax
   int16_t v3; // ecx
   int64_t v4; // rax
@@ -152,13 +149,12 @@ void HumanPlayersScreen_628E2(int16_t *a1)
 
   word_1999AA = 3;
   sub_627DD(&v18, &v23, &v19);
-  v1 = dword_19B874;
   v20 = (640 - *dword_19B874) / 2;
   v2 = (480 - *(int16_t *)(((int)(intptr_t)dword_19B874) + 2)) / 2;
   v21 = 0;
   word_19B880 = 0;
   v24 = v2;
-  MarkBlock_1112EC((uint8_t*)dword_192EE8, 3753);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8);
   v3 = 0;
   LODWORD(v4) = (_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 3753);
   v17 = (_BYTE *)v4;
@@ -168,7 +164,7 @@ void HumanPlayersScreen_628E2(int16_t *a1)
     if ( (_WORD)v3 )
     {
       ClearFields_11C2F0();
-      ReleaseBlock_1113CC((uint8_t*)dword_192EE8, SHIDWORD(v4));
+      ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
       DeactivateAutoFunction_119281();
       if ( (_WORD)v3 == 2 )
       {
@@ -179,7 +175,7 @@ void HumanPlayersScreen_628E2(int16_t *a1)
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x627D6 je epilog funkce */
     }
-    v22 = GetInput_1171AB(v4, SHIDWORD(v4), (int)v1, v3);
+    v22 = GetInput_1171AB(v3);
     if ( !word_19B880 )
       v22 = v18;
     if ( (int16_t)v22 == v19 )
@@ -209,7 +205,6 @@ LABEL_11:
         else
           v7 = 165;
         strcpy(v16, GetHString_7A990(v7));
-        a1 = (int16_t *)v16;
         v13 = (uint8_t)optNumPlayers_199CB1 - word_19B880;
         v12 = word_19B880;
         v8 = GetHString_7A990(0xA3u);
@@ -219,7 +214,6 @@ LABEL_11:
           goto LABEL_11;
       }
       SetPageBack_124D7A();
-      v1 = (int16_t *)dword_19B87C;
       HIDWORD(v4) = 0;
       FlicDraw_12A478(0, 0, dword_19B87C);
       CopyBackToOff_124E36();
@@ -230,7 +224,7 @@ LABEL_17:
     {
       currentPlayer_19999C = v21;
       /* vlna 69: asm HumanPlayersScreen_628E2 predava alokovany zaznam (0EA9h = 3753 B) */
-      v9 = RaceSelectScreen_5C510((int)(intptr_t)v17, a1);   /* wave 184: 62AAF mov eax, [var_20] - the allocated record */
+      v9 = RaceSelectScreen_5C510((int)(intptr_t)v17);   /* wave 184: 62AAF mov eax, [var_20] - the allocated record */
       v10 = v9;
       sub_6FB88(v20, v24);   /* 62ABD movsx eax, [var_14]; edx = [var_4] */
       if ( v10 )
@@ -246,7 +240,6 @@ LABEL_17:
         v3 = 1;
         currentScreen_199A08 = 15;
       }
-      v1 = &v19;
       v4 = __PAIR64__(&v23, sub_627DD(&v18, &v23, &v19));
       LOWORD(v4) = (uint8_t)optNumPlayers_199CB1;
       if ( (uint8_t)optNumPlayers_199CB1 == word_19B880 )
@@ -256,7 +249,7 @@ LABEL_17:
     {
       SetPageOff_124D41();
       LOWORD(v4) = DrawHumanPlayersScreen_626D6();
-      LODWORD(v4) = TogglePagesWithAudio_1077D(v4, SHIDWORD(v4), (int)v1, a1);
+      LODWORD(v4) = TogglePagesWithAudio_1077D(v4);
     }
   }
 }
@@ -314,11 +307,12 @@ int sub_62BEA(int a1)
 
 
 //----- (00062C70) --------------------------------------------------------
-void sub_62C70(int a1, int16_t *a2)
+void sub_62C70(void)
 {
-  int v2; // ebx
+  int a1;
+  int16_t a1_w; // low word of a1
   int v3; // eax
-  int i; // edx
+  int16_t i; // edx
   int v5; // eax
   int16_t v6; // eax
   int v7; // esi
@@ -327,12 +321,12 @@ void sub_62C70(int a1, int16_t *a2)
   int v10; // eax
   int v11; // eax
   int v15; // eax
-  int j; // ebx
+  int16_t j; // ebx
   int16_t *v17; // [esp+0h] [ebp-4h]
 
   SetRandomSeed_124820(dword_199CB6);
   GetRandomSeed_12484C();
-  MarkBlock_1112EC(mainPool_192ED4, 34048);
+  MarkBlock_1112EC(mainPool_192ED4);
   dword_19B888 = (type_rec_19B888 *)AllocateNextBlock_110D3C(mainPool_192ED4, 34048);
   dword_19B884 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20736);
   dword_19B894 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 360);
@@ -342,60 +336,56 @@ void sub_62C70(int a1, int16_t *a2)
   memset(dword_19B884, 0, 20736);
   memset(dword_19B894, -1, 360);
   memset(dword_19B890, -1, 72);
-  v2 = 968;
   v3 = memset(dword_19B88C, -1, 968);
-  for ( i = 0; (int16_t)i < numPlayers_199998; ++i )
+  for ( i = 0; i < numPlayers_199998; ++i )
   {
-    a1 = 3753 * (int16_t)i;
-    LOWORD(a1) = *(_WORD *)(a1 + (uint8_t*)players_197F98 + 41);
-    v5 = 17 * (int16_t)a1;
-    LOWORD(v5) = planets_1930D4[(int16_t)a1].star;
+    a1 = 3753 * i;
+    a1_w = *(_WORD *)(a1 + (uint8_t*)players_197F98 + 41);
+    v5 = 17 * a1_w;
+    LOWORD(v5) = planets_1930D4[a1_w].star;
     v17 = (int16_t *)v5;
     v6 = 0;
     do
     {
       v7 = 10 * v6++;
-      *(_WORD *)((uint8_t*)dword_19B888 + v7 + 4256 * (int16_t)i + 663) = -1;
+      *(_WORD *)((uint8_t*)dword_19B888 + v7 + 4256 * i + 663) = -1;
     }
     while ( v6 < 360 );
     v8 = 0;
     do
     {
-      v9 = &dword_19B888[(int16_t)i];
+      v9 = &dword_19B888[i];
       v10 = v8;
       *(_WORD *)(((int)(intptr_t)v9) + 4 * v8++ + 370) = 9999;
       *(_WORD *)((uint8_t*)v9 + 4 * v10 + 368) = -1;
     }
     while ( v8 < 72 );
-    v2 = (int16_t)v17;
-    a2 = v17;
     *(_WORD *)((uint8_t*)v9 + 4 * (int16_t)v17 + 368) = (_WORD)v17;
     *(_BYTE *)((int16_t)v17 + dword_19B890) = i;
-    v3 = 10 * (int16_t)a1;
+    v3 = 10 * a1_w;
     *((uint8_t*)v9 + v3 + 656) = 1;
     v9->unknown665[v3] = 1;
     *(_DWORD *)((uint8_t*)v9 + v3 + 659) = -32766;
-    *(_WORD *)((uint8_t*)v9 + v3 + 663) = a1;
+    *(_WORD *)((uint8_t*)v9 + v3 + 663) = a1_w;
   }
-  ServiceAudioTick_FE8BE(v3, i, v2, a2);
+  ServiceAudioTick_FE8BE(v3);
   v11 = sub_62BEA(dword_19B884);
-  ServiceAudioTick_FE8BE(v11, i, v2, a2);
-  sub_63577(0, i, v2, a1);
-  ServiceAudioTick_FE8BE(0, i, v2, a2);
+  ServiceAudioTick_FE8BE(v11);
+  sub_63577();
+  ServiceAudioTick_FE8BE(0);
   sub_638A9();
-  ServiceAudioTick_FE8BE(0, i, v2, a2);
-  for ( j = 0; (int16_t)j < numPlanets_1999A2; ++j )
+  ServiceAudioTick_FE8BE(0);
+  for ( j = 0; j < numPlanets_1999A2; ++j )
   {
-    LOWORD(i) = *(char *)((int16_t)j + dword_19B894);
-    v15 = *(char *)((int16_t)j + dword_19B894);
+    v15 = *(char *)(j + dword_19B894);
     if ( v15 != -1 )
     {
-      i = *(char *)((int16_t)j + dword_19B894);
+      i = *(char *)(j + dword_19B894);
       sub_13FB8(j, i);   /* 62E73 mov eax, ecx */
     }
   }
-  ServiceAudioTick_FE8BE(0, i, j, a2);
-  ReleaseBlock_1113CC(mainPool_192ED4, i);
+  ServiceAudioTick_FE8BE(0);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x62C69 je epilog funkce */
 }
 
@@ -700,8 +690,9 @@ int sub_6341C( int16_t a1, int a2)
 
 
 //----- (00063577) --------------------------------------------------------
-void sub_63577(int a1, int a2, int a3, int16_t a4)
+void sub_63577(void)
 {
+  int16_t a4;
   int16_t i; // ax
   int16_t v5; // si
   int v6; // eax
@@ -1092,7 +1083,7 @@ int sub_63CA0( int a1)
 
 
 //----- (00063D0A) --------------------------------------------------------
-int sub_63D0A(int a1, int16_t a2, int16_t a3, int a4)
+int sub_63D0A(int16_t a2, int16_t a3, int a4)
 {
   int v4; // eax
   int v5; // edx

@@ -953,7 +953,7 @@ int sub_79D68( int16_t a1, int16_t a2)
 
 
 //----- (00079D86) --------------------------------------------------------
-_BOOL1 sub_79D86(int a1, int a2)
+_BOOL1 sub_79D86(int a2)
 {
   _BOOL1 v3; // dl
   int16_t i; // ax
@@ -1070,9 +1070,9 @@ int sub_79F26(int a1, int a2, int a3)
       break;
     if ( a3 )
     {
-      v6 = j___clock(result, 0, a2);
+      v6 = j___clock();
       v10 = v6 % (unsigned int)a2;
-      v7 = j___clock(v6 / (unsigned int)a2, 0, a2) % (uint64_t)(unsigned int)a2;
+      v7 = j___clock() % (uint64_t)(unsigned int)a2;
     }
     else
     {
@@ -1482,13 +1482,13 @@ _DWORD *sub_7A586(int a1, int a2, int16_t a3, _WORD *a4, _WORD *a5)
   int16_t v8; // [esp+4h] [ebp-8h] BYREF
   int16_t v9; // [esp+8h] [ebp-4h] BYREF
 
-  MarkBlock_1112EC(mainPool_192ED4, a2);
+  MarkBlock_1112EC(mainPool_192ED4);
   v5 = GetPictureBufferSize_12DAA4(a2, a3);
   dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5 + 100);
   CreateBlankPicture_12D8F5(a2, a3, dword_1932D0);
   DrawPictureToBitmap_12F578(dword_1932D0, a1);
   sub_131528((_WORD *)dword_1932D0, &v9, &v8, a4, a5);
-  return ReleaseBlock_1113CC(mainPool_192ED4, (int)&v9);
+  return ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 

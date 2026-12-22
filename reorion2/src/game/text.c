@@ -124,14 +124,14 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
 
   do
   {
-    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952(width, str);
     if ( (int16_t)measured <= (int16_t)maxHeight )
       break;
     fits = 1;
     /* 1) zmensuj rozestup radku, dokud je vetsi nez minimum pro dany font */
     while ( 1 )
     {
-      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952(width, str);
       if ( (int16_t)measured <= (int16_t)maxHeight )
         break;
       if ( (uint8_t)byte_1B3EC8 <= (uint8_t)byte_183684[CUR_FONT_102FD8] )
@@ -142,14 +142,14 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
     /* 2) pak word_1B3EA4, ale nikdy pod 2 */
     while ( 1 )
     {
-      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+      measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952(width, str);
       if ( (int16_t)measured <= (int16_t)maxHeight || word_1B3EA4 <= 2 )
         break;
       fits = 0;
       --word_1B3EA4;
     }
     /* 3) a nakonec o font niz */
-    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952((int16_t)width, str, 0);
+    measured = useAlt ? MeasureTextHeightAlt_103CAF(width, str) : MeasureTextHeight_103952(width, str);
     if ( (int16_t)measured > (int16_t)maxHeight && CUR_FONT_102FD8 > 0 )
     {
       fontChanged = 1;
@@ -366,25 +366,25 @@ int CopyFile_103313(int a1, int a2)
   if ( !v14 )
   {
     v3 = sprintf(v12, "Could not open %s", v10);
-    ExitWithMessage_126487(v12, SHIDWORD(v3));
+    ExitWithMessage_126487(v12);
   }
   if ( !v1 )
   {
     v4 = sprintf(v12, "Could not open %s", v9);
-    ExitWithMessage_126487(v12, SHIDWORD(v4));
+    ExitWithMessage_126487(v12);
   }
   v15 = 0;
   do
   {
     v5 = fread(v11, 1, 4096, v14);
     v13 = v5;
-    ServiceAudioTick_FE8BE(v5, 1, 4096, (int16_t *)v5);
+    ServiceAudioTick_FE8BE(v5);
     v6 = fwrite(v11, 1, v5, v2);
     v15 += v5;
     if ( v5 != v6 )
     {
       v7 = sprintf(v12, "Error copying %s to %s (bytes: %i)", v10, v9, v15);
-      ExitWithMessage_126487(v12, SHIDWORD(v7));
+      ExitWithMessage_126487(v12);
     }
   }
   while ( v13 == 4096 );
@@ -697,10 +697,9 @@ int sub_103933(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int a6)
 // ebx = sirka) - overeno jeho vlastnimi vstupnimi kontrolami
 // (`cmp bx, 0Ah` / `cmp bx, 280h` = sirka, eax < 640, edx < 480, !ecx).
 // Sesterska MeasureTextHeightAlt_103CAF ma tutez signaturu (a1 = sirka, a2 = retezec).
-int MeasureTextHeight_103952(int a1, int a2)
+int MeasureTextHeight_103952(int16_t a1, int a2)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  PrintWrappedText_10370A(0, 0, a2, (int16_t)a1, 0, 0, 0);
+  PrintWrappedText_10370A(0, 0, a2, a1, 0, 0, 0);
   return textBlockHeight_1ACEB8;
 }
 
@@ -2731,7 +2730,7 @@ LABEL_8:
       }
       if ( v4 <= 0x43u )
       {
-        v10 = sub_105F89(v4, v22, v7, v8, (uint8_t)v23[0]);
+        v10 = sub_105F89(v4, v22, v7, v8);
         goto LABEL_93;
       }
       v9 = v4 == 70;
@@ -2786,12 +2785,12 @@ LABEL_8:
         }
         if ( v4 <= 0x59u )
         {
-          v10 = sub_105CA4(v4, v22, v7, v8, v23[0]);
+          v10 = sub_105CA4(v22, v23[0]);
           goto LABEL_93;
         }
         if ( v4 == 94 )
         {
-          v10 = sub_105B24(94, v22, v7, v8, (uint8_t)v23[0]);
+          v10 = sub_105B24(v22);
           goto LABEL_93;
         }
         goto LABEL_94;
@@ -2819,7 +2818,7 @@ LABEL_68:
         if ( v4 == 84 )
         {
           v24 = 1;
-          v10 = sub_105BFB(84, v22, v7, v8, v23[0]);
+          v10 = sub_105BFB(84, v22, v8, v23[0]);
           goto LABEL_93;
         }
         goto LABEL_94;
@@ -2828,7 +2827,7 @@ LABEL_68:
     }
     if ( v9 )
     {
-      v10 = sub_105A2C(v4, v22, v7, v8, v23[0]);
+      v10 = sub_105A2C(v4, v22, v23[0]);
 LABEL_93:
       v4 = v10;
     }
@@ -2899,7 +2898,7 @@ char sub_10599E(int *a1, _BYTE *a2)
 
 
 //----- (00105A2C) --------------------------------------------------------
-char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int8_t a5)
+char sub_105A2C( int a1, unsigned int a2, int8_t a5)
 {
   type_text_font *v5; // eax
   int16_t v6; // cx
@@ -2947,7 +2946,7 @@ char sub_105A2C( int a1, unsigned int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105B24) --------------------------------------------------------
-char sub_105B24(int a1, int a2, int a3, int a4, int a5)
+char sub_105B24(int a2)
 {
   int v6; // ebx
   type_text_font *v7; // eax
@@ -2981,7 +2980,7 @@ char sub_105B24(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00105BA0) --------------------------------------------------------
-char sub_105BA0(int a1, int a2, int16_t a3, int a4, int8_t a5)
+char sub_105BA0(char a1, int a2, int16_t a3, int a4, int8_t a5)
 {
 
   if ( a3 == 1 )
@@ -3004,7 +3003,7 @@ char sub_105BA0(int a1, int a2, int16_t a3, int a4, int8_t a5)
 
 
 //----- (00105BFB) --------------------------------------------------------
-char sub_105BFB( char a1, int a2, int a3, int a4, int8_t a5)
+char sub_105BFB( char a1, int a2, int a4, int8_t a5)
 {
   int v5; // eax
   int v6; // edx
@@ -3023,7 +3022,7 @@ char sub_105BFB( char a1, int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105CA4) --------------------------------------------------------
-char sub_105CA4(int a1, int a2, int a3, int a4, int8_t a5)
+char sub_105CA4(int a2, int8_t a5)
 {
   int v5; // eax
   int v6; // edx
@@ -3054,7 +3053,7 @@ char sub_105CA4(int a1, int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105D74) --------------------------------------------------------
-char sub_105D74(int a1, int a2, int a3, int a4, int8_t a5)
+char sub_105D74(int a2, int a4, int8_t a5)
 {
   int v5; // esi
 
@@ -3071,7 +3070,7 @@ char sub_105D74(int a1, int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105DAC) --------------------------------------------------------
-char sub_105DAC(int a1, int a2, int a3, int a4, int8_t a5)
+char sub_105DAC(int a2, int a4, int8_t a5)
 {
   int v5; // esi
   type_text_fmt *v6; // eax
@@ -3097,7 +3096,7 @@ LABEL_7:
 
 
 //----- (00105DEF) --------------------------------------------------------
-char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5)
+char sub_105DEF(char a1, int a2, int16_t a3, int a4, int8_t a5)
 {
 
   if ( !a4 )
@@ -3129,7 +3128,7 @@ char sub_105DEF(int a1, int a2, int16_t a3, int a4, int8_t a5)
 
 
 //----- (00105E99) --------------------------------------------------------
-char sub_105E99(int a1, int a2, int a3, int a4, int8_t a5)
+char sub_105E99(int a2, int8_t a5)
 {
   int v5; // ebx
 
@@ -3147,7 +3146,7 @@ char sub_105E99(int a1, int a2, int a3, int a4, int8_t a5)
 
 
 //----- (00105EDC) --------------------------------------------------------
-char sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
+char sub_105EDC(char a1, int a2, unsigned int a3, int a4, int8_t a5)
 {
   if ( !a4 )
   {
@@ -3181,7 +3180,7 @@ char sub_105EDC(int a1, int a2, unsigned int a3, int a4, int8_t a5)
 
 
 //----- (00105F89) --------------------------------------------------------
-char sub_105F89(int a1, int a2, int a3, int a4, int a5)
+char sub_105F89(char a1, int a2, int a3, int a4)
 {
 
   if ( !dword_1ACF70 )

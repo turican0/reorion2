@@ -425,7 +425,7 @@ char *sub_14A010(unsigned int a1, int a2, char *a3, char *a4, char *a5)
 
 
 //----- (0014A090) --------------------------------------------------------
-int sub_14A090(int a1, int a2, int a3, int a4, _DWORD *a5)
+int sub_14A090(int a1, _DWORD *a5)
 {
   int v6; // ebx
   int v7; // edx
@@ -541,7 +541,7 @@ LABEL_13:
 
 
 //----- (0014A2D0) --------------------------------------------------------
-int sub_14A2D0(int a1, int a2, int a3, int a4, int a5, int a6)
+int sub_14A2D0(int a1, int a5, int a6)
 {
   int result; // eax
   int v7; // eax
@@ -1374,7 +1374,7 @@ int sub_14B3B0(_DWORD *a1)
 
 
 //----- (0014B4D0) --------------------------------------------------------
-int sub_14B4D0(int a1, int a2, int a3, int a4, int a5)
+int sub_14B4D0(int a1, int a5)
 {
   int v6; // eax
   int v7; // edx

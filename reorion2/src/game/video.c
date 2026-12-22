@@ -6,7 +6,6 @@
 //----- (001248AB) --------------------------------------------------------
 int16_t SetVideoMode_1248AB( int a1)
 {
-  int v1; // edx
 
   dword_1BB880 = (int)byte_1BB358;
   word_1BBA68 = a1;
@@ -36,7 +35,6 @@ int16_t SetVideoMode_1248AB( int a1)
       break;
   }
   dword_18453C = screenHeight_184538 * HIDWORD(qword_184530);
-  v1 = screenHeight_184538;
   PortDebug_Checkpoint("1248AB.before_12537D", dword_18453C);
   AllocScreenBuffers_12537D(screenHeight_184538 * HIDWORD(qword_184530), screenHeight_184538);
   PortDebug_Checkpoint("1248AB.after_12537D", 0);
@@ -52,7 +50,7 @@ int16_t SetVideoMode_1248AB( int a1)
   (void)word_1BBA68;
   HIWORD(dword_1BBA52) = sub_1252C2();   // sub_145FD2()==true -> vraci 5
   if ( dword_1BBA52 >> 16 == -1 )
-    ExitWithMessage_126487(aYouMustRunVesa, v1);
+    ExitWithMessage_126487(aYouMustRunVesa);
   HIWORD(dword_1BBA64) = 0;
   // PORT (vlna 21): original zde ukladal adresu VESA okna A000:0000 (vyraz
   // "&loc_9FFFD + 3" = 0xA0000). V portu je loc_9FFFD 1B symbol v BSS - 300KB

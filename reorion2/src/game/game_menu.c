@@ -344,7 +344,7 @@ _DWORD *sub_7D892()
 
 
 //----- (0007D8F3) --------------------------------------------------------
-int sub_7D8F3( unsigned int a1, int16_t a2, int16_t *a3)
+int sub_7D8F3( unsigned int a1, int16_t a2)
 {
   int16_t v4; // ax
   uint16_t v5; // ax
@@ -363,7 +363,7 @@ int sub_7D8F3( unsigned int a1, int16_t a2, int16_t *a3)
     else
     {
       if ( a1 != 3 )
-        return sub_7E59A((int)v9, 3u, a3);
+        return sub_7E59A((int)v9, 3u);
       v8 = v4;
       v5 = 180;
     }
@@ -377,7 +377,7 @@ LABEL_9:
     v6 = GetHString_7A990(v5);
     sprintf(v9, v6, v8);
   }
-  return sub_7E59A((int)v9, 3u, a3);
+  return sub_7E59A((int)v9, 3u);
 }
 
 
@@ -457,7 +457,7 @@ void sub_7DA13()
 
 
 //----- (0007DA76) --------------------------------------------------------
-char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
+char LoadGameSlots_7DA76(_WORD *a1, uint8_t a3, int a4)
 {
   int v4; // edx
   _WORD *v5; // eax
@@ -492,7 +492,6 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
     sub_6F850();
     ClearFields_11C2F0();
     a4 = 479;
-    a3 = 639;
     byte_199F09 = AddHiddenField_11438B(0, 0, 639, 479, &aNsqoA[4], 41);
   }
   AssignAutoFunction_1191CA(DrawGameMenuScreen_7F206, 1);
@@ -511,7 +510,7 @@ char LoadGameSlots_7DA76(_WORD *a1, int a2, int a3, int a4)
       }
       return v21;   /* wave 184: 7DD39 mov al, [var_4] */
     }
-    v6 = GetInput_1171AB((int)v5, v4, a3, a4);
+    v6 = GetInput_1171AB(a4);
     v19 = -1;
     a3 = (int)(intptr_t)dword_19C038;
     v7 = v6;
@@ -536,7 +535,7 @@ LABEL_11:
       {
         v9 = dword_19C038->unknown170[v19];
         v16 = 2;
-        sub_7D8F3(v9, v19, word_19C048);
+        sub_7D8F3(v9, v19);
       }
       else
       {
@@ -550,11 +549,11 @@ LABEL_11:
           sub_7EDF2((int16_t *)(intptr_t)dword_19C044->unknown44, *(int16_t *)(dword_19C044->unknown44 + 2), -1, 1u);
         }
         v4 = v19;
-        LOBYTE(a3) = LoadGame_10E2F(v19, v19, a3, a4);
+        LOBYTE(a3) = LoadGame_10E2F(v19, a4);
         v21 = a3;
         byte_199BF1 = v19;
         LoadSettings_12030();
-        if ( (_BYTE)a3 )
+        if ( a3 )
         {
           byte_19C066 = 1;
           if ( gameMode_199F3A == 1 )
@@ -567,13 +566,12 @@ LABEL_11:
           v10 = GetHString_7A990(0xB8u);
           sprintf(v15, v10, v4);
           v4 = 3;
-          sub_7E59A((int)v15, 3u, word_19C048);
+          sub_7E59A((int)v15, 3u);
           returnScreen_199A10 = (uint8_t)lastScreen_199F19;
         }
         if ( v20 && dword_1975B8 )
         {
           v4 = (int)&byte_199F28;
-          a3 = 0;
           BeginScreen_8F1C4((void (*)(int, int))DrawMainScreen_84E9D, &byte_199F28, 0);
         }
         v16 = 1;
@@ -603,15 +601,16 @@ LABEL_37:
     {
       SetPageOff_124D41();
       v11 = CallAutoFunction_1192D1();
-      v5 = (_WORD *)TogglePagesWithAudio_1077D(v11, v4, a3, word_19C048);
+      v5 = (_WORD *)TogglePagesWithAudio_1077D(v11);
     }
   }
 }
 
 
 //----- (0007DD41) --------------------------------------------------------
-void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
+void GameMenuScreen_7DD41(int a1, char *a3)
 {
+  int16_t *a2;
   int v3; // edx
   int v4; // eax
   int16_t v5; // ebx
@@ -654,7 +653,7 @@ void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7E50B je epilog funkce */
     }
-    v6 = GetInput_1171AB(0, v3, v5, a1);
+    v6 = GetInput_1171AB(a1);
     v19 = v6;
     if ( (_WORD)v6 == (uint16_t)dword_19C038->unknown50 )
     {
@@ -679,14 +678,14 @@ void GameMenuScreen_7DD41(int a1, int16_t *a2, char *a3)
       }
       while ( v11 );
       a2 = v16;
-      if ( (uint16_t)sub_7E59A((int)v16, 1u, v16) )
+      if ( (uint16_t)sub_7E59A((int)v16, 1u) )
       {
-        SaveGame_1160B(9, 1, v5, a1);
+        SaveGame_1160B(9, a1);
         byte_199BF1 = 10;
         LoadSettings_12030();
         if ( gameMode_199F3A == 2 || gameMode_199F3A == 3 )
         {
-          sub_FA97C(currentPlayer_19999C, (int)v16);
+          sub_FA97C(currentPlayer_19999C);
           sub_139062();
         }
         v7 = v15;
@@ -734,7 +733,7 @@ LABEL_13:
           }
           while ( v13 );
           a2 = v17;
-          sub_7E59A((int)v17, 0, v17);
+          sub_7E59A((int)v17, 0);
           v7 = v15;
           v5 = 1;
 LABEL_6:
@@ -768,7 +767,7 @@ LABEL_36:
     {
       SetPageOff_124D41();
       sub_7F701(v3, (int)a3);
-      v4 = TogglePagesWithAudio_1077D(0, v3, v5, a2);
+      v4 = TogglePagesWithAudio_1077D(0);
     }
   }
   v8 = v18;
@@ -781,7 +780,7 @@ LABEL_36:
   }
   while ( v9 );
   a2 = v18;
-  if ( (uint16_t)sub_7E59A((int)v18, 1u, v18) )
+  if ( (uint16_t)sub_7E59A((int)v18, 1u) )
   {
     gameMode_199F3A = 0;
     returnScreen_199A10 = 13;
@@ -831,12 +830,12 @@ void GameSettingsScreen_7E00F(_WORD *a1)
         language_199CAE = dword_19C038->unknown606;
         if ( (uint8_t)language_199CAE >= 5u )
           language_199CAE = 0;
-        sub_7A9B1((int)i, (char *)v2, (int16_t *)v4);
+        sub_7A9B1((char *)v2, (int16_t *)v4);
         SaveLanguageIni_7AA79();
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7DA0C je epilog funkce */
     }
-    v2 = GetInput_1171AB(v5, (int)i, v2, 479);
+    v2 = GetInput_1171AB(479);
     for ( i = 0; ; i = (int16_t *)((char *)i + 1) )
     {
       if ( (int16_t)i >= 13 )
@@ -865,7 +864,7 @@ LABEL_9:
     {
       SetPageOff_124D41();
       DrawGameSettingsScreen_7FA28();
-      v5 = TogglePagesWithAudio_1077D(0, (int)i, v2, (int16_t *)v4);
+      v5 = TogglePagesWithAudio_1077D(0);
     }
   }
 }
@@ -876,7 +875,7 @@ void ChooseSaveSlot_7E154(int a1)
 {
   int v0; // ecx
   char *v1; // edi
-  int v2; // ebx
+  uint16_t v2; // ebx
   uint64_t v3; // rax
   int v4; // eax
   int64_t v5; // rax
@@ -937,8 +936,8 @@ void ChooseSaveSlot_7E154(int a1)
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7DA0D je epilog funkce */
     }
-    v2 = GetInput_1171AB(v3, SHIDWORD(v3), v2, v0);
-    if ( (_WORD)v2 )
+    v2 = GetInput_1171AB(v0);
+    if ( v2 )
     {
       v1 = byte_1B071C;
       for ( HIDWORD(v3) = 0; ; ++HIDWORD(v3) )
@@ -947,9 +946,9 @@ void ChooseSaveSlot_7E154(int a1)
           goto LABEL_15;
         v0 = 2 * SWORD2(v3);
         LODWORD(v3) = v0 + ((int)(intptr_t)dword_19C038);
-        if ( (_WORD)v2 == *(_WORD *)((uint8_t*)dword_19C038 + v0 + 56) )
+        if ( v2 == *(_WORD *)((uint8_t*)dword_19C038 + v0 + 56) )
           break;
-        if ( (_WORD)v2 == *(_WORD *)((uint32_t)v3 + 124) )
+        if ( v2 == *(_WORD *)((uint32_t)v3 + 124) )
         {
           if ( (int16_t)WORD2(v3) == v17 )
           {
@@ -975,7 +974,7 @@ void ChooseSaveSlot_7E154(int a1)
       v17 = WORD2(v3);
     }
 LABEL_15:
-    if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown562 )
+    if ( v2 == (uint16_t)dword_19C038->unknown562 )
     {
       if ( v17 <= -1 || v17 >= 10 )
       {
@@ -994,7 +993,7 @@ LABEL_15:
       break;
 LABEL_37:
     LODWORD(v3) = (int)(intptr_t)dword_19C038;
-    if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown110
+    if ( v2 == (uint16_t)dword_19C038->unknown110
       || (v2 & 0x8000u) != 0
       && (v1 = (char *)(int16_t)v2, v0 = dword_19C038->unknown56[0], v3 = (int16_t)v2, abs16(v2) >= v0)
       && (v0 = dword_19C038->unknown56[9], v3 = (int16_t)v2, LODWORD(v3) = abs16(v2), (int)v3 <= v0) )
@@ -1005,7 +1004,7 @@ LABEL_37:
     else
     {
       LODWORD(v3) = (int)(intptr_t)dword_19C038;
-      if ( (_WORD)v2 == (uint16_t)dword_19C038->unknown112 )
+      if ( v2 == (uint16_t)dword_19C038->unknown112 )
       {
         LODWORD(v3) = v14;
         v19 = 1;
@@ -1016,7 +1015,7 @@ LABEL_37:
     {
       SetPageOff_124D41();
       DrawGameMenuScreen_7F206();
-      LODWORD(v3) = TogglePagesWithAudio_1077D(v3, SHIDWORD(v3), v2, (int16_t *)v1);
+      LODWORD(v3) = TogglePagesWithAudio_1077D(v3);
     }
   }
   v4 = 37 * v17;
@@ -1027,11 +1026,11 @@ LABEL_37:
     if ( !v20 )
     {
 LABEL_36:
-      SaveGame_1160B(v17, SHIDWORD(v5), v2, v0);
+      SaveGame_1160B(v17, v0);
       LoadSettings_12030();
       sub_7E752(dword_19268C);
       HIDWORD(v3) = dword_192688;
-      DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, v2, v0);
+      DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, v0);
       v22 = 1;
       v19 = 1;
       *v14 = 1;
@@ -1078,8 +1077,9 @@ LABEL_36:
 
 
 //----- (0007E514) --------------------------------------------------------
-int sub_7E514(int a1, int a2, int16_t *a3)
+int sub_7E514(void)
 {
+  int a2;
   int v3; // eax
 
   if ( currentScreen_199A08 == 10 )
@@ -1087,7 +1087,6 @@ int sub_7E514(int a1, int a2, int16_t *a3)
     SetPageBack_124D7A();
     Fill_128C32(0, 0, 639, 479, 0);
     a2 = dword_19C088;
-    a1 = 0;
     FlicDraw_12A478(0, 0, dword_19C088);
   }
   else
@@ -1100,12 +1099,12 @@ int sub_7E514(int a1, int a2, int16_t *a3)
   }
   SetPageOff_124D41();
   v3 = CallAutoFunction_1192D1();
-  return TogglePagesWithAudio_1077D(v3, a1, a2, a3);
+  return TogglePagesWithAudio_1077D(v3);
 }
 
 
 //----- (0007E59A) --------------------------------------------------------
-int sub_7E59A(int a1, unsigned int a2, int16_t *a3)
+int sub_7E59A(int a1, unsigned int a2)
 {
   int v5; // edx
   int v7; // eax
@@ -1136,7 +1135,7 @@ int sub_7E59A(int a1, unsigned int a2, int16_t *a3)
     ShowMessage_77423(a1);
   }
   ClearFields_11C2F0();
-  sub_7E514(v5, a1, a3);
+  sub_7E514();
   return v5;
 }
 
@@ -1251,7 +1250,7 @@ void sub_7E752(int a1)
 
 
 //----- (0007E7FF) --------------------------------------------------------
-void DrawSaveGameList_7E7FF(int a1, int a2, int a3, int a4)
+void DrawSaveGameList_7E7FF(int a1, int a2, int a4)
 {
   _DWORD *v4; // edx
   unsigned int v5; // ebx
@@ -1336,7 +1335,7 @@ char LoadMonthNames_7E913()
 
 
 //----- (0007EA5C) --------------------------------------------------------
-_DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
+_DWORD *sub_7EA5C(int a1)
 {
   _DWORD *v4; // eax
   int v5; // ebx
@@ -1382,7 +1381,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   int16_t *v45; // vlna 110: baze bloku (ctyrbajtovy slot)
   _DWORD *result; // eax
 
-  ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  ServiceAudioTick_FE8BE(a1);
   v4 = LbxReloadNext_126B42(off_1820B4, 0, mainPool_192ED4);
   v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown0 = v4;
@@ -1401,7 +1400,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   v14 = LbxReloadNext_126B42(off_1820B4, 5, v13);
   v15 = dword_19C044;
   dword_19C044->unknown20 = v14;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v15, (int)v14, v13, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v15);
   v16 = LbxReloadNext_126B42(off_1820B4, 6, mainPool_192ED4);
   v17 = (int)(intptr_t)mainPool_192ED4;
   dword_19C044->unknown24 = v16;
@@ -1417,7 +1416,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   v24 = LbxReloadNext_126B42(off_1820B4, 10, v23);
   v25 = dword_19C044;
   dword_19C044->unknown40 = v24;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v25, (int)v24, v23, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v25);
   dword_19C044->unknown44 = LbxReloadNext_126B42(off_1820B4, 11, mainPool_192ED4);
   v26 = LbxReloadNext_126B42(off_1820B4, 12, mainPool_192ED4);
   v27 = (int)(intptr_t)mainPool_192ED4;
@@ -1434,7 +1433,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   v34 = LbxReloadNext_126B42(off_1820B4, 16, v33);
   v35 = dword_19C044;
   dword_19C044->unknown64 = v34;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v35, (int)v34, v33, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v35);
   dword_19C044->unknown68 = LbxReloadNext_126B42(off_1820B4, 17, mainPool_192ED4);
   v36 = LbxReloadNext_126B42(off_1820B4, 18, mainPool_192ED4);
   v37 = (int)(intptr_t)mainPool_192ED4;
@@ -1448,7 +1447,7 @@ _DWORD *sub_7EA5C(int a1, int a2, int a3, int16_t *a4)
   v42 = LbxReloadNext_126B42(off_1820B4, 28, v41);
   v43 = dword_19C044;
   dword_19C044->unknown96 = v42;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v43, (int)v42, v41, a4);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v43);
   /* vlna 110: totez - asm 0x7ED2E: `mov eax, dword_194044 / mov eax, [eax] /
      mov dx, [eax+2] / mov ax, [eax] / inc edx / inc eax / movsx edx, dx / cwde`.
      Baze je CTYRBAJTOVY slot (plni se `*(_DWORD *)dword_19C044 = v4;` vyse),
@@ -1519,7 +1518,7 @@ _DWORD *sub_7EDF2(int16_t *a1, int a2, int a3, unsigned int a4)
   v19 = *a1;
   LOWORD(a1) = a1[1];
   v18 = a1;
-  MarkBlock_1112EC(mainPool_192ED4, a2);
+  MarkBlock_1112EC(mainPool_192ED4);
   v6 = GetPictureBufferSize_12DAA4(v19, (int16_t)v18);
   v7 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v6 + 100);
   CreateBlankPicture_12D8F5(v19, (int16_t)v18, v7);
@@ -1595,12 +1594,12 @@ LABEL_9:
       LOBYTE(v13) = v12 > (int16_t)v18;
     }
     LOBYTE(v12) = v13;
-    TogglePagesWithAudio_1077D(v13, v12, v10, v5);
+    TogglePagesWithAudio_1077D(v13);
     ++v16;
   }
   while ( !(_BYTE)v12 );
   CopyOffToBack_124DEC();
-  return ReleaseBlock_1113CC(mainPool_192ED4, v12);
+  return ReleaseBlock_1113CC(mainPool_192ED4);
 }
 // 7EDF2: could not find valid save-restore pair for ebx
 
@@ -2101,7 +2100,7 @@ void DrawGameSettingsScreen_7FA28()
   int16_t v44; // edi
   int16_t v45; // si
   int v46; // edx
-  int v47; // edx
+  int16_t v47; // edx
   int16_t v48; // cx
   char *v49; // eax
   int16_t v50; // si
@@ -2362,9 +2361,10 @@ void DrawGameSettingsScreen_7FA28()
 
 
 //----- (0008012F) --------------------------------------------------------
-void LoadSaveScreen_8012F(int16_t a1, int a2)
+void LoadSaveScreen_8012F(void)
 {
-  int v2; // ebx
+  int16_t a1;
+  uint8_t v2; // ebx
   int v3; // eax
   int v4; // edx
   _DWORD *v5; // eax
@@ -2395,7 +2395,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
   sub_124C08();
   word_19994C = 0;
   v2 = 632;
-  sub_7EA5C(0, a2, 632, v8);
+  sub_7EA5C(0);
   v4 = -1;
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   memset((int)(intptr_t)dword_19C038, -1, 632);
@@ -2433,7 +2433,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
     }
     if ( word_199830 == 2 || word_199830 == 3 )
     {
-      sub_1131F0(0, v4);
+      sub_1131F0(0);
       LoadSaveSlotNames_80556();
       returnScreen_199A10 = (uint8_t)lastScreen_199F19;
     }
@@ -2443,13 +2443,13 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
     switch ( word_199830 )
     {
       case 0:
-        GameMenuScreen_7DD41((int)&v11, v8, byte_199E05);
+        GameMenuScreen_7DD41((int)&v11, byte_199E05);
         break;
       case 1:
         GameSettingsScreen_7E00F(&v11);
         break;
       case 2:
-        LoadGameSlots_7DA76(&v11, (int)&v9, v2, 0);
+        LoadGameSlots_7DA76(&v11, v2, 0);
         break;
       case 3:
         ChooseSaveSlot_7E154((int)&v11);
@@ -2472,7 +2472,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
         byte_19C064 = 1;
         SetPageOff_124D41();
         sub_7F701((int)&v9, (int)byte_199E05);
-        TogglePagesWithAudio_1077D(0, (int)&v9, v2, v8);
+        TogglePagesWithAudio_1077D(0);
         MarkTime_12C2A0();
         ReleaseTime_12C2C6(7);
         SetPageOff_124D41();
@@ -2492,7 +2492,7 @@ void LoadSaveScreen_8012F(int16_t a1, int a2)
         AllocMainScreenBuffers_82348();
         SetPageOff_124D41();
         v7 = DrawMainScreen_84E9D();
-        TogglePagesWithAudio_1077D(0, v4, v2, v8);
+        TogglePagesWithAudio_1077D(0);
         sub_1172FC();
       }
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7DA0C je epilog funkce */
@@ -2559,7 +2559,7 @@ char InitMainMenu_804B7(_WORD *a1)
   LoadMonthNames_7E913();
   sub_803D9();
   LoadSaveSlotNames_80556();
-  v2 = LoadGameSlots_7DA76(a1, -1, 632, (int)a1);   /* wave 184: 80544 result */
+  v2 = LoadGameSlots_7DA76(a1, 632, (int)a1);   /* wave 184: 80544 result */
   LOBYTE(a1) = v2;
   ClearFields_11C2F0();
   return (char)a1;
@@ -2569,7 +2569,7 @@ char InitMainMenu_804B7(_WORD *a1)
 //----- (00080556) --------------------------------------------------------
 void LoadSaveSlotNames_80556()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int v1; // ecx
   int i; // eax
   int v3; // ebx
@@ -2584,10 +2584,10 @@ void LoadSaveSlotNames_80556()
   v0 = 0;
   do
   {
-    v1 = strlen(&saveSlotInfo_199699[1 + (int16_t)v0]);
+    v1 = strlen(&saveSlotInfo_199699[1 + v0]);
     for ( i = v1; (int16_t)i < 37; ++i )
     {
-      v1 = 37 * (int16_t)v0;
+      v1 = 37 * v0;
       v3 = (int16_t)i;
       /* vlna 111: asm ma `mov byte_1916BE[ecx+ebx], 0` s ecx = 37*v0 (BAJTOVY
          posun slotu) a ebx = i (bajt UVNITR slotu) - je to dopnuti zbytku
@@ -2597,12 +2597,12 @@ void LoadSaveSlotNames_80556()
     }
     ++v0;
   }
-  while ( (int16_t)v0 < 10 );
-  sub_1131F0(i, v0);
+  while ( v0 < 10 );
+  sub_1131F0(i);
   sub_7E752(dword_19268C);
-  sub_1131F0(0, v0);
+  sub_1131F0(0);
   v5 = 0;
-  DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, 0, v1);
+  DrawSaveGameList_7E7FF((int)(intptr_t)dword_19C038, dword_192688, v1);
   v9 = 0;
   while ( 1 )
   {
@@ -2693,7 +2693,7 @@ int16_t ConfirmSaveGame_80715(_WORD *a1)
   result = ShowMessageByType_7A25F(&byte_199F28, (int)v6, 1);
   if ( result )
   {
-    SaveGame_1160B(byte_199BF1, (int)v6, 1, (int)a1);
+    SaveGame_1160B(byte_199BF1, (int)a1);
     byte_19C1A2 = 1;
     result = currentScreen_199A08;
     *a1 = 1;
@@ -2726,7 +2726,7 @@ char ConfirmLoadGame_807A6(_WORD *a1)
   v3 = ShowMessageByType_7A25F(&byte_199F28, (int)v7, 1);
   if ( v3 )
   {
-    LOBYTE(v3) = LoadGame_10E2F(byte_199BF1, (int)v7, 1, (int)a1);
+    LOBYTE(v3) = LoadGame_10E2F(byte_199BF1, (int)a1);
     if ( gameMode_199F3A == 1 )
       returnScreen_199A10 = 17;
     else
@@ -2992,18 +2992,18 @@ char sub_80C8A( int16_t a1, int a2)
 
 
 //----- (00080DB4) --------------------------------------------------------
-int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
+int PlayMainMenuAnimation_80DB4(int a4)
 {
   int v4; // edx
   char *v5; // eax
   int v6 = 0; // eax
   _DWORD *v7; // eax
   int16_t *v8; // edi
-  int v9; // edx
-  unsigned int v10; // ebx
+  uint16_t v9; // edx
+  int16_t v10; // ebx
   int v11; // eax
   int16_t v12; // si
-  int v13 = 0; // eax
+  uint16_t v13 = 0; // eax
   int v14; // eax
   int16_t i; // ax
   int v16; // eax
@@ -3017,12 +3017,12 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   v21 = 0;
   v22 = -1;
   v23 = 0;
-  OpenFileAnimation_12C607((int)aMainmenuLbx, 0, a3, a4);
+  OpenFileAnimation_12C607((int)aMainmenuLbx, 0, a4);
   v4 = sub_8152B();
   if ( !(_WORD)dword_1845E0 )
   {
     v5 = GetHString_7A990(0xCEu);
-    ExitWithMessage_126487(v5, v4);
+    ExitWithMessage_126487(v5);
   }
   HIWORD(v6) = HIWORD(dword_1B06FC);
   LOWORD(v6) = *(_WORD *)(dword_1B06FC + 6);
@@ -3038,7 +3038,7 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   v18[3] = AddHiddenField_11438B(40, 50, 55, 65, &aLnmhq[2], 41);
   v18[4] = AddHiddenField_11438B(50, 60, 65, 75, &aLnmhq[3], 41);
   v18[5] = AddHiddenField_11438B(60, 70, 75, 85, &aLnmhq[4], 41);
-  v8 = (int16_t *)AddHotKey_114C72(&off_1796B7, 70);
+  v8 = (int16_t *)AddHotKey_114C72(&off_1796B7);
   v9 = 1;
   v10 = AddHiddenField_11438B(0, 0, 639, 479, (_BYTE *)&off_1796B7 + 2, 41);
   AssignAutoFunction_1191CA(sub_8139F, 1);
@@ -3057,32 +3057,32 @@ int PlayMainMenuAnimation_80DB4(int a1, int a2, int a3, int a4)
   {
     { static int n = 0; PortDebug_Checkpoint("anim.iterace", ++n); }
     MarkTime_12C2A0();
-    v12 = GetInput_1171AB(0, v9, v10, 479);
-    LOWORD(v13) = sub_12D70B();
+    v12 = GetInput_1171AB(479);
+    v13 = sub_12D70B();
     PortDebug_Checkpoint("anim.snimek_12D70B", (int16_t)v13);
     v9 = v13;
-    if ( (_WORD)v13 == 5 )
+    if ( v13 == 5 )
     {
       v14 = 53;
 LABEL_9:
       v19 = PlaySoundEffect_147D7(v14);
       goto LABEL_10;
     }
-    if ( (_WORD)v13 == 46 )
+    if ( v13 == 46 )
     {
       StopSoundFx_1127A3(v19);
       v14 = 54;
       goto LABEL_9;
     }
 LABEL_10:
-    if ( v12 == (int16_t)v10 || v12 == (int16_t)v8 )
+    if ( v12 == v10 || v12 == (int16_t)v8 )
     {
       v23 = 1;
 LABEL_14:
       v21 = 1;
       goto LABEL_15;
     }
-    if ( (_WORD)v9 == v20 )
+    if ( v9 == v20 )
       goto LABEL_14;
 LABEL_15:
     for ( i = 0; i < 6 && !v21; ++i )
@@ -3090,7 +3090,7 @@ LABEL_15:
       v9 = i;
       if ( v12 == (int16_t)v18[i] )
       {
-        v9 = (uint16_t)i;
+        v9 = i;
         switch ( i )
         {
           case 0:
@@ -3124,7 +3124,7 @@ LABEL_15:
     {
       SetPageOff_124D41();
       v16 = DrawFileAnimationFrame_12C7CC();
-      TogglePagesWithAudio_1077D(v16, v9, v10, v8);
+      TogglePagesWithAudio_1077D(v16);
     }
     ReleaseTime_12C2C6(1);
   }
@@ -3138,7 +3138,7 @@ LABEL_15:
 
 
 //----- (000810C7) --------------------------------------------------------
-char sub_810C7(int16_t *a1)
+char sub_810C7(void)
 {
   int v1; // ebx
   void *v2; // eax
@@ -3153,7 +3153,7 @@ char sub_810C7(int16_t *a1)
   v1 = dword_19C080;
   FlicDraw_12A478(0, 0, dword_19C080);
   v2 = CopyBackToOff_124E36();
-  TogglePagesWithAudio_1077D((int)v2, 0, v1, a1);
+  TogglePagesWithAudio_1077D((int)v2);
   DeactivateHelpList_1196F7();
   lastScreen_199F19 = 10;
   do
@@ -3313,7 +3313,7 @@ void sub_81395()
 
 
 //----- (000813A4) --------------------------------------------------------
-void DrawMainMenuScreen_813A4(int16_t *a1)
+void DrawMainMenuScreen_813A4(void)
 {
   int v1; // ebx
   void *v2; // eax
@@ -3329,7 +3329,7 @@ void DrawMainMenuScreen_813A4(int16_t *a1)
     v1 = dword_19C08C;
     FlicDraw_12A478(0, 0, dword_19C08C);
     v2 = CopyOffToBack_124DEC();
-    TogglePagesWithAudio_1077D((int)v2, 0, v1, a1);
+    TogglePagesWithAudio_1077D((int)v2);
     word_19C096 = 10;
     dword_19C07C = 66;
     dword_19C078 = 422;
@@ -3403,14 +3403,14 @@ int sub_8152B()
 
 
 //----- (00081547) --------------------------------------------------------
-int sub_81547(int a1, int a2)
+int sub_81547(void)
 {
   char *v2; // eax
 
   if ( !(_WORD)dword_1845E0 )
   {
     v2 = GetHString_7A990(0xCEu);
-    ExitWithMessage_126487(v2, a2);
+    ExitWithMessage_126487(v2);
   }
   // PORT (wave 25f): asm is `mov eax, dword_1A86FC; mov ax, [eax+6]; dec eax;
   // retn` - `mov ax, ...` only writes AX (the low 16 bits), so EAX's upper
@@ -3438,7 +3438,7 @@ int sub_81547(int a1, int a2)
 
 
 //----- (0008156B) --------------------------------------------------------
-void ShowCredits_8156B(int a1, int a2, int16_t *a3)
+void ShowCredits_8156B(void)
 {
   char *v3; // eax
   int v4; // ebx
@@ -3455,10 +3455,10 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   int16_t v15; // [esp+1Ch] [ebp-4h]
 
   v3 = GetCreditsLbxName_81B7C(v12);
-  ServiceAudioTick_FE8BE((int)v3, a1, a2, a3);
+  ServiceAudioTick_FE8BE((int)v3);
   v4 = (int)(intptr_t)mainPool_192ED4;
   v5 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, 0, 1u, 127);
-  ServiceAudioTick_FE8BE((int)v5, (int)v5, v4, a3);
+  ServiceAudioTick_FE8BE((int)v5);
   v6 = sub_12760B(v5);
   v7 = 254 * v6;
   v15 = 1;
@@ -3467,23 +3467,22 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   dword_19C06C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   while ( (int16_t)v14 < word_19C098 )
   {
-    ServiceAudioTick_FE8BE(v14, v7, v4, a3);
-    MarkBlock_1112EC(mainPool_192ED4, v7);
+    ServiceAudioTick_FE8BE(v14);
+    MarkBlock_1112EC(mainPool_192ED4);
     v8 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, v15, 1u, 127);
-    ReleaseBlock_1113CC(mainPool_192ED4, 0);
+    ReleaseBlock_1113CC(mainPool_192ED4);
     v13 = 254 * (int16_t)v14;
     strcpy((char *)(v13 + dword_19C06C), v8);
     ++v15;
-    MarkBlock_1112EC(mainPool_192ED4, 0);
+    MarkBlock_1112EC(mainPool_192ED4);
     v7 = 0;
     v4 = (int)(intptr_t)mainPool_192ED4;
     v9 = (char *)LbxReloadNextRecords_126C37(v12, 0, mainPool_192ED4, v15, 1u, 127);
-    ReleaseBlock_1113CC(mainPool_192ED4, 0);
+    ReleaseBlock_1113CC(mainPool_192ED4);
     ++v15;
     ++v14;
     v11 = (char *)(v13 + dword_19C06C + 127);
     strcpy(v11, v9);
-    a3 = (int16_t *)v11;
   }
   byte_19C09D = 1;
   word_19C096 = 0;
@@ -3494,7 +3493,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
   dword_19C078 = 422;
   v10 = GetPictureBufferSize_12DAA4(289, 14);
   dword_19C070 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v10);
-  ServiceAudioTick_FE8BE(dword_19C070, v10, v4, a3);
+  ServiceAudioTick_FE8BE(dword_19C070);
   // PORT (vlna 26 pokr. 52): `locret_810C0` je SDILENY EPILOG PlayMainMenuAnimation_80DB4
   // (`leave / pop edi / pop esi / pop edx / pop ecx / pop ebx / retn`),
   // ktery Watcom sdili mezi funkcemi se shodnym prologem - skok tam
@@ -3506,7 +3505,7 @@ void ShowCredits_8156B(int a1, int a2, int16_t *a3)
 
 
 //----- (000816F2) --------------------------------------------------------
-void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
+void MainMenuScreen_816F2(int a2)
 {
   int16_t v4 = 0; // eax
   int v5; // ebx
@@ -3517,7 +3516,6 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   int v10; // ebx
   int v11; // eax
   int v12; // ecx
-  int v13; // ebx
   void *v14; // eax
   int16_t *v15; // edi
   int v16; // eax
@@ -3529,29 +3527,29 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
   PortInput_Sync("816F2");   /* wave 183: anchor = DOSBox after=0x002A56F2 */
   sub_124B65();
   v4 = ClearFields_11C2F0();
-  ServiceAudioTick_FE8BE(0, a1, a3, a4);
+  ServiceAudioTick_FE8BE(0);
   v5 = (int)(intptr_t)mainPool_192ED4;
   dword_19C088 = (int)LbxReload_126AFD(aMainmenuLbx, 1, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19C088, 210, v5, a4);
-  ShowCredits_8156B(210, v5, a4);
-  ServiceAudioTick_FE8BE(0, 210, v5, a4);
+  ServiceAudioTick_FE8BE(dword_19C088);
+  ShowCredits_8156B();
+  ServiceAudioTick_FE8BE(0);
   gameMode_199F3A = 0;
   dword_19C090 = (type_rec_19C090 *)AllocateFirstBlock_110CEE(dword_192EE8, 210);
   dword_19C084 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 40);
-  ServiceAudioTick_FE8BE(dword_19C084, -1, 210, a4);
+  ServiceAudioTick_FE8BE(dword_19C084);
   memset((int)(intptr_t)dword_19C090, -1, 210);
   dword_19C038 = (type_rec_19C038 *)AllocateNextBlock_110D3C(dword_192EE8, 632);
   dword_19268C = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 1000);
   v7 = -1;
   dword_192688 = (int)(_DWORD*)AllocateNextBlock_110D3C(dword_192EE8, 1000);
-  ServiceAudioTick_FE8BE(dword_192688, 1000, 210, a4);
+  ServiceAudioTick_FE8BE(dword_192688);
   if ( byte_19A005 )
   {
-    sub_81ABE(0, 1000, 210, a4);
+    sub_81ABE(0);
     byte_19A005 = 0;
     BeginScreen_8F1C4((void (*)(int, int))sub_81395, v21, 5);
     sub_124B65();
-    v7 = PlayMainMenuAnimation_80DB4(0, (int)v21, 5, a2);
+    v7 = PlayMainMenuAnimation_80DB4(a2);
   }
   else if ( lastScreen_199F19 == 8
          || lastScreen_199F19 == 14
@@ -3561,7 +3559,7 @@ void MainMenuScreen_816F2(int a1, int a2, int a3, int16_t *a4)
          || word_19994C )
   {
     word_19994C = 0;
-    sub_81ABE(0, (int)v21, 5, a4);
+    sub_81ABE(0);
     BeginScreen_8F1C4((void (*)(int, int))sub_81381, v21, 5);
   }
   else
@@ -3573,11 +3571,10 @@ LABEL_13:
       SetPageBack_124D7A();
       v12 = 479;
       Fill_128C32(0, 0, 639, 479, 0);
-      v13 = dword_19C08C;
       FlicDraw_12A478(0, 0, dword_19C08C);
       v14 = CopyBackToOff_124E36();
-      TogglePagesWithAudio_1077D((int)v14, 0, v13, a4);
-      v15 = (int16_t *)AddHotKey_114C72(&aLnmhq[1], 2);
+      TogglePagesWithAudio_1077D((int)v14);
+      v15 = (int16_t *)AddHotKey_114C72(&aLnmhq[1]);
       AssignAutoFunction_1191CA(DrawMainMenuScreen_813A4, 2);
       sub_6FAC0();
       word_19C096 = 10;
@@ -3604,8 +3601,7 @@ LABEL_13:
           // JUMPOUT stoji az na konci tela, takze se choval spravne.)
           return;
         }
-        v12 = GetInput_1171AB(0, v17, v13, v12);
-        v13 = v12;
+        v12 = GetInput_1171AB(v12);
         word_1999BC = (uint16_t)GetHoverField_114177();
         MarkTime_12C2A0();
         if ( (_WORD)v12 == dword_19C090[0].unknown12 || v7 == 67 && (int16_t)dword_19C090[0].unknown12 != -1000 )
@@ -3618,7 +3614,7 @@ LABEL_13:
         }
         if ( (_WORD)v12 == dword_19C090[1].unknown12 || v7 == 76 )
         {
-          if ( sub_810C7(v15) )
+          if ( sub_810C7() )
           {
             if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
             {
@@ -3670,12 +3666,12 @@ LABEL_51:
         if ( !(_WORD)v17 )
         {
           SetPageOff_124D41();
-          DrawMainMenuScreen_813A4(v15);
-          TogglePagesWithAudio_1077D(0, v17, v12, v15);
+          DrawMainMenuScreen_813A4();
+          TogglePagesWithAudio_1077D(0);
         }
         v16 = ReleaseTime_12C2C6(3);
       }
-      if ( LoadGame_10E2F(9, v17, v12, v12) )
+      if ( LoadGame_10E2F(9, v12) )
       {
         if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
           goto LABEL_24;
@@ -3684,12 +3680,12 @@ LABEL_51:
       }
       goto LABEL_23;
     }
-    sub_81ABE(0, 1000, 210, a4);
+    sub_81ABE(0);
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
     v10 = dword_19C08C;
     v11 = FlicDraw_12A478(0, 0, dword_19C08C);
-    TogglePagesWithAudio_1077D(v11, 0, v10, a4);
+    TogglePagesWithAudio_1077D(v11);
   }
   SetupMainMenuButtons_80AE4();
   goto LABEL_13;
@@ -3697,7 +3693,7 @@ LABEL_51:
 
 
 //----- (00081ABE) --------------------------------------------------------
-void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
+void sub_81ABE(int a1)
 {
   int v4; // ebx
   int16_t v5; // ecx
@@ -3711,12 +3707,12 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v13; // edx
   type_rec_19C090 *v14; // eax
 
-  ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  ServiceAudioTick_FE8BE(a1);
   v4 = (int)(intptr_t)mainPool_192ED4;
   v5 = 3;
   v6 = 0;
   dword_19C08C = (int)LbxReloadNext_126B42(aMainmenuLbx, 2, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19C08C, 2, v4, a4);
+  ServiceAudioTick_FE8BE(dword_19C08C);
   do
   {
     v7 = (int16_t *)(14 * v6);
@@ -3734,7 +3730,7 @@ void sub_81ABE(int a1, int a2, int a3, int16_t *a4)
     *(int16_t *)((char *)v7 + ((int)(intptr_t)dword_19C090) + 12) = -1000;
     v5 = v10 + 1;
     *(_DWORD *)((char *)v7 + ((int)(intptr_t)v14) + 8) = v13;
-    ServiceAudioTick_FE8BE((int)(intptr_t)v14, (int)v13, v12, v7);
+    ServiceAudioTick_FE8BE((int)(intptr_t)v14);
   }
   while ( v6 < 6 );
   // PORT (vlna 26 pokr. 52): `loc_810C1` je tyz sdileny epilog PlayMainMenuAnimation_80DB4,
@@ -3811,7 +3807,7 @@ LABEL_7:
 
 
 //----- (00081CD3) --------------------------------------------------------
-int sub_81CD3( unsigned int a1, int a2, int16_t a3)
+int sub_81CD3( unsigned int a1, int16_t a3)
 {
   int16_t v3; // dx
   int16_t v4; // ax
@@ -3831,15 +3827,15 @@ int sub_81CD3( unsigned int a1, int a2, int16_t a3)
 
 
 //----- (00081D15) --------------------------------------------------------
-int InitCheatCodes_81D15(int a1, int a2)
+int InitCheatCodes_81D15(int a2)
 {
   int v2; // eax
   int result; // eax
 
-  word_182155 = sub_11ADB4((int)aEinstein, a2);
-  word_182159 = sub_11ADB4((int)aMoola, a2);
-  word_18215B = sub_11ADB4((int)aMenlo, a2);
-  word_18215D = sub_11ADB4((int)aIseeall, a2);
+  word_182155 = sub_11ADB4((int)aEinstein);
+  word_182159 = sub_11ADB4((int)aMoola);
+  word_18215B = sub_11ADB4((int)aMenlo);
+  word_18215D = sub_11ADB4((int)aIseeall);
   v2 = Hook150_1E6F7F((int)aScore, a2);   /* 1.50 081D5A */
   word_182163 = v2;
   LOWORD(v2) = numFields_1B3E0E;
@@ -3914,7 +3910,7 @@ unsigned int sub_81D73()
     ResetWindow_128BE7();
     HIDWORD(v4) = &word_1999C2;
     LODWORD(v4) = &word_1999C4;
-    word_19C170 = sub_11ADB4((int)aQ, v3);
+    word_19C170 = sub_11ADB4((int)aQ);
     result = sub_114DCA(22, 22, 1, 1, 506, 400, v4, 0);
     word_1999C8 = result;
   }

@@ -128,8 +128,7 @@ void InfoScreen_106CAC( int a1)
     SetFontStyle_120BB5(4, &unk_183B1E);
     PrintCentered_1210FD(151, 27, v31);
     DrawIncomeBreakdown_10709A(v28, (int)v29, v34);
-    v18 = (int)&unk_183B1E;
-    MarkBlock_1112EC(mainPool_192ED4, (int)&unk_183B1E);
+    MarkBlock_1112EC(mainPool_192ED4);
     v19 = dword_184378;
     RestoreFieldCount_119400(v35);
     sub_131B34();
@@ -138,23 +137,19 @@ void InfoScreen_106CAC( int a1)
     {
       case 0:
         sub_103A1B();
-        v18 = v17;
-        v20 = InfoHistoryGraphPage_107E95((int)(intptr_t)v24, v17, a1);
+        v20 = InfoHistoryGraphPage_107E95((int)(intptr_t)v24, v17);
         goto LABEL_17;
       case 1:
         sub_103A0C();
-        v18 = v17;
         v20 = InfoTechReviewPage_108057((int)(intptr_t)v24, v17);
         byte_183F42 = 0;
         goto LABEL_17;
       case 2:
         sub_1039FD();
-        v18 = v17;
         v20 = InfoRaceStatisticsPage_1089C6((int)(intptr_t)v24, v17);   /* wave 179: asm 0x107007 eax = &var_E0, edx = si */
         goto LABEL_17;
       case 3:
         sub_1039EE();
-        v18 = v17;
         v20 = InfoTurnSummaryPage_108F98((int)(intptr_t)v24, v17);   /* wave 178: asm 0x106FD7 `mov edi, eax` */
         goto LABEL_17;
       case 4:
@@ -168,7 +163,7 @@ LABEL_17:
     }
     while ( v19 < dword_184378 )
       --dword_184378;
-    ReleaseBlock_1113CC(mainPool_192ED4, v18);
+    ReleaseBlock_1113CC(mainPool_192ED4);
     DeactivateHelpList_1196F7();
     if ( a1 == word_1AD204 )
     {
@@ -286,7 +281,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
   v25 = a2;
   v31 = a3;
   v26 = a4;
-  MarkBlock_1112EC(mainPool_192ED4, 9);
+  MarkBlock_1112EC(mainPool_192ED4);
   v5 = GetPictureBufferSize_12DAA4(24, 9);
   v28 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v5);
   CreateBlankPicture_12D8F5(24, 9, v28);
@@ -314,7 +309,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
       /* vlna 122: pole ctyrbajtovych handlu - na x64 se nesmi cist jako 8 B */
       v10 = (int16_t *)(intptr_t)*(uint32_t *)(v24 + v25);
       CreateBlankPicture_12D8F5(24, 108, v10);
-      AddPictureToBitmap_12F7E6(0, (int16_t)(100 - *(_WORD *)(v24 + v26)), v27, v10);
+      AddPictureToBitmap_12F7E6(0, 100 - *(_WORD *)(v24 + v26), v27, v10);
       sub_12EFBD(0, 99, v10, (int *)v28, 1);
       AddPictureToBitmap_12F7E6(0, 102, v32, v10);
       /* vlna 122: off_183B77 je tabulka sedmi ukazatelu - v24 je 4*i */
@@ -398,7 +393,7 @@ _DWORD *DrawIncomeChart_107214(int a1, int a2, int a3, int a4)
     ++v37;
   }
   while ( v33 < 7u );
-  result = ReleaseBlock_1113CC(mainPool_192ED4, 3);
+  result = ReleaseBlock_1113CC(mainPool_192ED4);
   byte_183B36 = -80;
   return result;
 }
@@ -937,8 +932,9 @@ void sub_107DEA()
 
 
 //----- (00107E95) --------------------------------------------------------
-int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
+int InfoHistoryGraphPage_107E95(int a1, int16_t a2)
 {
+  int16_t a3;
   int v4; // eax
   int v5; // edx
   int16_t *v6; // edi
@@ -997,22 +993,22 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
     v10 = sub_10766E();   /* wave 183: 107FC3 call / cwde / call sub_10794C */
     sub_10794C(v10);
     CopyOffToBack_124DEC();
-    sub_109DB5((int)word_183C63, v6);
+    sub_109DB5();
     do
     {
       MarkTime_12C2A0();
-      v12 = GetInput_1171AB(0, (int)i, (int)word_183C63, (int)word_183C63);
+      v12 = GetInput_1171AB((int)word_183C63);
       i = (int16_t *)v12;
       if ( word_19994C )
       {
         v13 = 0;
-        return nullsub_16(v13, i);
+        return nullsub_16(v13);
       }
       if ( (int16_t)v12 < v20 )
       {
         if ( !(_WORD)v12 )
         {
-          TogglePagesWithAudio_1077D(v12, v12, (int)word_183C63, v6);
+          TogglePagesWithAudio_1077D(v12);
           ReleaseTime_12C2C6(2);
         }
       }
@@ -1025,7 +1021,7 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2, int16_t a3)
   }
   while ( (int16_t)i >= v20 );
   v13 = i;
-  return nullsub_16(v13, i);
+  return nullsub_16(v13);
 }
 
 
@@ -1063,7 +1059,6 @@ int DrawTechReview_108073(int a1, int16_t a2, int a3)
   int16_t *v13; // edi
   int16_t *i; // edx
   int v15; // ecx
-  int v16; // ebx
   int v17; // edx
   _BYTE *v18; // eax
   unsigned int v20; // eax
@@ -1127,7 +1122,6 @@ int DrawTechReview_108073(int a1, int16_t a2, int a3)
     sub_109E01(i);
   v15 = 253;
   Fill_128C32(433, 115, 612, 253, 0);
-  v16 = (int)v38;
   FlicDraw_12A478(433, 115, v38);
 LABEL_9:
   v17 = word_183E55 << 6;
@@ -1135,7 +1129,7 @@ LABEL_9:
   LOBYTE(v15) = 0;
   dword_1AD1E0 = (int)&v34[v17];
 LABEL_10:
-  ServiceAudioTick_FE8BE((int)v18, v17, v16, v13);
+  ServiceAudioTick_FE8BE((int)v18);
   sub_109E01(word_183C63);
   FlicDraw_12A478(410, 65, *(_DWORD *)a1);
   FlicDraw_12A478(410, 395, *(_DWORD *)(a1 + 4));
@@ -1146,20 +1140,17 @@ LABEL_10:
   word_1AD200 = sub_10A188(dword_1AD1E0);   /* wave 183: mov word_1A5200, ax */
   if ( (_BYTE)v15 )
     sub_10A5E3(dword_1AD1E0, word_1AD1FC);
-  v17 = (int16_t)v39;
-  v16 = (int16_t)v13;
   sub_10A689(dword_1AD1E0, (int16_t)v39, (int16_t)v13);
   v20 = sub_10A659(dword_1AD1E0);
   word_1AD202 = 0;
   byte_1AD206 = 1;
   dword_1AD1E4 = v20;
-  sub_109DB5((int16_t)v13, v13);
+  sub_109DB5();
   while ( 1 )
   {
     MarkTime_12C2A0();
     if ( byte_1AD206 )
     {
-      v21 = dword_1AD1E0;
       if ( *(_BYTE *)(dword_1AD1E0 + 21) )
       {
         CreateBlankPicture_12D8F5(180, 150, dword_1AD1F0);
@@ -1175,19 +1166,17 @@ LABEL_10:
         v30 = dword_1AD1EC;
         v15 = (int)GetTechNameWithLevel_10F7A1(word_1AD1FE, a3);
         v25 = sub_103BE2(0, 0xCu, 176, v15, 2, v30);
-        ServiceAudioTick_FE8BE(v25, 12, 176, v13);
+        ServiceAudioTick_FE8BE(v25);
         if ( v41 )
-          ReleaseBlock_1113CC(mainPool_192ED4, 12);
-        MarkBlock_1112EC(mainPool_192ED4, 12);
-        v17 = v22;
-        v16 = (int)(intptr_t)mainPool_192ED4;
+          ReleaseBlock_1113CC(mainPool_192ED4);
+        MarkBlock_1112EC(mainPool_192ED4);
         v41 = 1;
         dword_1AD1E8 = (int)LbxReloadNext_126B42(aAppPicsLbx_0, v22, mainPool_192ED4);
         FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
         v21 = ApplyPaletteChanges_131F7B();
       }
     }
-    v26 = GetInput_1171AB(v21, v17, v16, v15);
+    v26 = GetInput_1171AB(v15);
     v15 = v26;
     if ( word_19994C )
       break;
@@ -1196,7 +1185,7 @@ LABEL_10:
       if ( !(_WORD)v26 )
       {
         LOBYTE(v27) = DrawTechReviewHover_10852A();
-        TogglePagesWithAudio_1077D(0, v17, v16, v13);
+        TogglePagesWithAudio_1077D(0);
         ReleaseTime_12C2C6(2);
       }
     }
@@ -1212,14 +1201,12 @@ LABEL_10:
       if ( (int16_t)v15 >= a2 )
         goto LABEL_9;
       FlicDraw_12A478(434, 264, dword_1AD1F0);
-      v17 = 60;
-      v16 = dword_1AD1EC;
       FlicDraw_12A478(434, 60, dword_1AD1EC);
       v26 = TogglePages_124ECB();
       break;
     }
   }
-  ServiceAudioTick_FE8BE(v26, v17, v16, v13);
+  ServiceAudioTick_FE8BE(v26);
   return v15;
 }
 // 1084DC: conditional instruction was optimized away because cx.2!=0
@@ -1310,7 +1297,7 @@ void sub_108611(int a1, int a2, uint16_t a3)
   }
   if ( !v3[73] )
     --*(_BYTE *)(v8 + 21);
-  sub_10A0A7(v8, (uint16_t)a2, a3);   /* 1086D1 jmp locret_108023 */
+  sub_10A0A7(v8);   /* 1086D1 jmp locret_108023 */
 }
 
 
@@ -1534,7 +1521,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   int v9; // eax
   int16_t *v10; // ecx
   int16_t *v11; // edi
-  int v12; // edi
+  uint16_t v12; // edi
   int v13; // esi
   int v14; // ecx
   int v15; // ebx
@@ -1644,20 +1631,19 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
         (int16_t)(v39 + 173),
         v9 + 17,
         byte_183B24);
-      v14 = (uint16_t)v12;
-      v15 = *(_DWORD *)&v32[4 * (uint16_t)v12 + 32];
+      v14 = v12;
+      v15 = *(_DWORD *)&v32[4 * v12 + 32];
       v34 = (int16_t)v39;
       FlicDraw_12A478(v39, v38, v15);
-      v16 = (uint8_t)byte_199BA3[(uint16_t)v12];
+      v16 = (uint8_t)byte_199BA3[v12];
       if ( players_197F98[v16].eliminated )
       {
-        v16 = (int)v33;
         v9 = FlicDraw_12A478(v34, v38 + 11, v33);
       }
       else
       {
         v9 = word_199934;
-        if ( (uint16_t)v12 < word_199934 )
+        if ( v12 < word_199934 )
           sub_1088A0(word_183E57[v13], (int16_t)(word_183E5F[v13] + 22), v16);
       }
       ++v41;
@@ -1686,25 +1672,24 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
     ++word_1AD1FA;
     word_1ACFF4[v19] = 479;
     DeactivateHelpList_1196F7();
-    v20 = word_1AD1FA;
     SetHelpList_1196B8((int)word_1ACFEC, word_1AD1FA);
     CopyOffToBack_124DEC();
-    sub_109DB5(v16, (int16_t *)v12);
+    sub_109DB5();
     do
     {
-      v9 = GetInput_1171AB(v9, v20, v16, v14);
+      v9 = GetInput_1171AB(v14);
       v20 = v9;
       if ( word_19994C )
       {
         v21 = 0;
-        return nullsub_17(v21, v20);
+        return nullsub_17(v21);
       }
       if ( (int16_t)v9 < v24 )
       {
         if ( !(_WORD)v9 )
         {
           MarkTime_12C2A0();
-          TogglePagesWithAudio_1077D(0, v20, v16, (int16_t *)v12);
+          TogglePagesWithAudio_1077D(0);
           v9 = ReleaseTime_12C2C6(2);
         }
       }
@@ -1718,7 +1703,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   }
   while ( (int16_t)v20 >= v24 );
   v21 = v20;
-  return nullsub_17(v21, v20);
+  return nullsub_17(v21);
 }
 
 
@@ -1748,7 +1733,7 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
   uint16_t v6 = 0; // eax
   uint16_t v7; // cx
   int16_t v8; // ax
-  int v9; // edx
+  int16_t v9_w; // low word of v9
   int16_t v10; // eax
   int v11; // edi
   int64_t v12[32]; // [esp+0h] [ebp-10Ch] BYREF
@@ -1776,7 +1761,6 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
       v5[126] = v7;
       sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * v7] << 32) | (uint32_t)(uintptr_t)v12);   /* wave 183: 108F18 edx = report cx */
       v8 = MeasureTextHeightAlt_103CAF(*(_WORD *)(v4 + 4), (int)v12);
-      v9 = v8 % v13;
       v5[73] = v8 / v13;
       v10 = 0;
       do
@@ -1784,14 +1768,14 @@ int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
         v11 = v10++;
         v5[v11 + 142] = 0;
         v5[v10 + 126] = -1;
-        LOWORD(v9) = v5[73];
+        v9_w = v5[73];
       }
-      while ( v10 < (int16_t)v9 );
+      while ( v10 < v9_w );
       ++v7;
       v5 += 158;
     }
     while ( v7 < v15 );
-    return sub_10A0A7(v4, v9, (int)v5);
+    return sub_10A0A7(v4);
   }
   return result;
 }
@@ -1815,11 +1799,10 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int16_t a2)
   int16_t *v3; // eax
   int16_t *v4; // edi
   char *v5; // ebx
-  int v6; // edx
   int v7; // eax
-  int v9; // ebx
+  int16_t v9; // ebx
   int16_t v11; // dx
-  int v12; // edx
+  int16_t v12; // edx
   void *v13; // eax
   char v15[0x3DB8]; // [esp+0h] [ebp-3DD6h] BYREF - wave 183: list item buffer (was 1 byte -> stack overrun)
   char v16[64]; // [esp+3DB8h] [ebp-1Eh] BYREF
@@ -1866,10 +1849,10 @@ LABEL_3:
     v12 = 2;
     AssignAutoFunction_1191CA(sub_1092BD, 2);
     CopyOffToBack_124DEC();
-    sub_109DB5(v9, v4);
+    sub_109DB5();
     while ( 1 )
     {
-      v13 = (void *)GetInput_1171AB(0, v12, v9, 81);
+      v13 = (void *)GetInput_1171AB(81);
       v12 = (int)v13;
       if ( word_19994C )
         break;
@@ -1881,7 +1864,7 @@ LABEL_3:
           {
             MarkTime_12C2A0();
             sub_1092BD();
-            TogglePagesWithAudio_1077D(0, v12, v9, v4);
+            TogglePagesWithAudio_1077D(0);
             v13 = (void *)ReleaseTime_12C2C6(2);
           }
         }
@@ -1904,39 +1887,34 @@ LABEL_3:
       }
       else
       {
-        v9 = dword_1ACFE8;
         LOBYTE(v13) = sub_EF6F0(&byte_1AA414[18 * *(uint8_t *)(dword_1ACFE8 + 71)]);
         if ( (_BYTE)v13 )
         {
-          v9 = dword_1ACFE8;
           currentScreen_199A08 = 1;
           returnScreen_199A10 = 9;
           LOBYTE(v13) = *(_BYTE *)(dword_1ACFE8 + 71);
-          LOWORD(v12) = word_1AD204;
+          v12 = word_1AD204;
           byte_1AD208 = (char)v13;
         }
       }
-      if ( (_WORD)v12 && (int16_t)v12 < v21 )
+      if ( (_WORD)v12 && v12 < v21 )
         return v12;   /* wave 178: asm 0x1092B8 -> loc_108E55 */
     }
   }
   else
   {
-    v5 = v17;
     SetFontStyle_120BB5(4, &unk_183B1E);
     PrintCentered_1210FD(414, 216, v17);
-    v6 = 2;
     AssignAutoFunction_1191CA(nullsub_18, 2);
     CopyOffToBack_124DEC();
-    sub_109DB5((int)v17, v4);
+    sub_109DB5();
     while ( 1 )
     {
-      v5 = (char *)GetInput_1171AB(0, v6, (int)v5, 81);
-      v6 = (int)v5;
+      v5 = (char *)GetInput_1171AB(81);
       if ( word_19994C )
         break;
       MarkTime_12C2A0();
-      TogglePagesWithAudio_1077D(0, (int)v5, (int)v5, v4);
+      TogglePagesWithAudio_1077D(0);
       v7 = ReleaseTime_12C2C6(2);
       if ( (_WORD)v5 )
         return (int16_t)(intptr_t)v5;   /* wave 178: asm 0x10917D -> loc_108E55 */
@@ -2003,7 +1981,6 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
 {
   int16_t *v0; // edx
   int v1; // ecx
-  int v2; // ebx
   int v3; // eax
   int16_t v4; // ax
   uint16_t v5; // si
@@ -2052,7 +2029,6 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
   v1 = 40;
   Print_1212B3(224, 67, v23);
   LoadLbxMessage_249F9(aBilltextLbx, 11, v23, 40);
-  v2 = (int)v23;
   Print_1212B3(424, 67, v23);
   if ( language_199CAE == 1 || language_199CAE == 2 )
     v3 = 3;
@@ -2083,7 +2059,6 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
       v8 = sprintf(v7, "^ %s", v19);
       v31 += 20;
       Print_1212B3(221, y31, v7);
-      v2 = 411;
       v6 += 20;
       AddHiddenField_11438B(221, v33, 411, v1, &unk_17A28B, 0);
       ++v27;
@@ -2101,7 +2076,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
   word_1AD1F4 = GetFieldCount_113E65();
   GetHelpLbxName_A6547(v24);
   v10 = 0;
-  v32 = sub_127233(v24, 15, v2, v1);
+  v32 = sub_127233(v24, 15, v1);
   while ( v10 < v32 )
   {
     v11 = (char *)LbxReloadRecords_126BDD(v24, 15, v25, (int16_t)v10++, 1u, 84);
@@ -2117,27 +2092,24 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
     v28 += 20;
     Print_1212B3(421, y30, v12);
     WORD2(v13) = v29;
-    v2 = 611;
     v29 += 20;
     AddHiddenField_11438B(421, SWORD2(v13), 611, v1, &unk_17A28B, 0);
   }
   CopyOffToBack_124DEC();
   AssignAutoFunction_1191CA(DrawReferenceCategoriesHover_1096D9, 2);
-  sub_109DB5(v2, v9);
+  sub_109DB5();
   if ( language_199CAE == 1 || language_199CAE == 2 )
   {
-    v14 = &unk_183B26;
     v15 = 3;
   }
   else
   {
-    v14 = &unk_183B26;
     v15 = 4;
   }
   v16 = SetFontStyle_120BB5(v15, &unk_183B26);
   while ( 1 )
   {
-    v16 = GetInput_1171AB(v16, (int)v14, v2, v1);
+    v16 = GetInput_1171AB(v1);
     v14 = (void *)v16;
     if ( word_19994C )
       return 0;
@@ -2147,7 +2119,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
     {
       MarkTime_12C2A0();
       DrawReferenceCategoriesHover_1096D9();
-      TogglePagesWithAudio_1077D(0, (int)v14, v2, v9);
+      TogglePagesWithAudio_1077D(0);
       v16 = ReleaseTime_12C2C6(2);
     }
     if ( (_WORD)v14 && (int16_t)v14 < v20 )
@@ -2209,7 +2181,6 @@ int16_t ReferenceHowToPage_109762(int a1)
   char *v2; // esi
   char *v3; // edi
   _WORD *v4; // ecx
-  int v5; // edx
   int v6; // eax
   int v7; // eax
   int v8; // [esp+0h] [ebp-6Ch] BYREF
@@ -2241,17 +2212,15 @@ int16_t ReferenceHowToPage_109762(int a1)
   CopyOffToBack_124DEC();
   v4 = (_WORD *)(uintptr_t)*(uint32_t *)(v8 + 84);
   AddButtonField_1151B0(386, 427, (int)&unk_17A28B, v4, &unk_17A28B, 40);
-  v5 = 2;
   AssignAutoFunction_1191CA(nullsub_18, 2);
   byte_1AD207 = 0;
-  sub_109DB5((int)&unk_17A28B, v9);
+  sub_109DB5();
   while ( 1 )
   {
-    v7 = GetInput_1171AB(0, v5, (int)&unk_17A28B, (int)v4);
-    v5 = v7;
+    v7 = GetInput_1171AB((int)v4);
     if ( (_WORD)v7 || word_19994C )
       break;
-    v6 = TogglePagesWithAudio_1077D(v7, v7, (int)&unk_17A28B, v9);
+    v6 = TogglePagesWithAudio_1077D(v7);
   }
   return v7;   /* wave 178: loc_108021 `mov eax, edx` */
 }
@@ -2265,7 +2234,6 @@ int16_t ReferenceCategoryPage_10988E(int a1)
 {
   char *v0; // edi
   int v1; // eax
-  int v2; // ebx
   char *v3; // eax
   int v4; // ecx
   int v5; // edx
@@ -2278,13 +2246,13 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   int16_t *v12; // edi
   _WORD *v13; // ecx
   int16_t *v14; // edx
-  int v16; // ebx
+  int16_t v16; // ebx
   int16_t v18; // ax
-  int v19; // edx
+  int16_t v19; // edx
   unsigned int v20; // eax
   int v21 = 0; // eax
   _DWORD *v22; // esi
-  int v23; // eax
+  uint16_t v23; // eax
   int v25; // [esp+0h] [ebp-2602h]
   _BYTE v26[9719]; // [esp+4h] [ebp-25FEh] BYREF
   char v27; // [esp+25FBh] [ebp-7h] BYREF
@@ -2314,11 +2282,10 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   PrintCentered_1210FD(416, 67, v28);
   dword_183EFD = (int)v26;
   v1 = GetPictureBufferSize_12DAA4(190, 314);
-  v2 = (int)(intptr_t)mainPool_192ED4;
   dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
   v32 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v29);
-  v34 = sub_127233(v29, word_1AD1F8, v2, 80);
+  v34 = sub_127233(v29, word_1AD1F8, 80);
   v35 = 0;
   byte_183EFC = v34;
   do
@@ -2360,7 +2327,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       }
     }
   }
-  sub_10A0A7((int)&unk_183EE7, i, (int)v7);
+  sub_10A0A7((int)&unk_183EE7);
   v33 = AddButtonField_1151B0(386, 427, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 84), &unk_17A28B, 40);
   v12 = (int16_t *)AddButtonField_1151B0(398, 96, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 56), asc_17A289, 40);
   v13 = (_WORD *)(intptr_t)*(uint32_t *)(v25 + 60);
@@ -2390,12 +2357,11 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     word_1AD202 = v18;
     if ( v18 < word_1AD1FC || v18 > word_1AD200 )
       word_1AD202 = word_1AD1FC;
-    v19 = word_1AD202;
     sub_10A5E3((int)&unk_183EE7, word_1AD202);
     v20 = sub_10A659((int)&unk_183EE7);
     byte_1AD206 = 1;
     dword_1AD1E4 = v20;
-    sub_109DB5(v16, v12);
+    sub_109DB5();
     while ( 1 )
     {
       MarkTime_12C2A0();
@@ -2411,30 +2377,28 @@ int16_t ReferenceCategoryPage_10988E(int a1)
                 1403);
         SetFontStyle_120BB5(4, &unk_183B1E);
         sub_1032D8(0, 24, 186, (int)(intptr_t)v22, dword_1AD1F0);   /* wave 184: 109C7D eax = 0, edx = 18h, ebx = 0BAh, ecx = esi */
-        v16 = 186;
         SetFontStyle_120BB5(3, &unk_183B1E);
         v13 = (_WORD *)((char *)v22 + 103);
-        v19 = 64;
         v21 = sub_103BE2(0, 0x40u, 186, (int)v22 + 103, 3, dword_1AD1F0);
       }
-      v23 = GetInput_1171AB(v21, v19, v16, (int)v13);
+      v23 = GetInput_1171AB((int)v13);
       v19 = v23;
       if ( word_19994C )
         return 0;   /* wave 178: asm 0x109CBE `xor eax, eax` */
-      if ( (_WORD)v23 == (_WORD)v38 && ScrollListNext_10A527((int)&unk_183EE7)
+      if ( v23 == (_WORD)v38 && ScrollListNext_10A527((int)&unk_183EE7)
         || (_WORD)v19 == (_WORD)v12 && ScrollListPrev_10A540((int)&unk_183EE7) )
       {
         break;
       }
       if ( (_WORD)v19 )
       {
-        if ( (int16_t)v19 <= (int16_t)v33 )
+        if ( v19 <= (int16_t)v33 )
           return v19;   /* wave 178: asm 0x109D20 -> loc_108E55 */
       }
       else
       {
         DrawReferenceCategoryHover_109D25();
-        TogglePagesWithAudio_1077D(0, v19, v16, v12);
+        TogglePagesWithAudio_1077D(0);
         ReleaseTime_12C2C6(2);
       }
     }
@@ -2468,14 +2432,14 @@ void DrawReferenceCategoryHover_109D25()
 
 
 //----- (00109DB5) --------------------------------------------------------
-void sub_109DB5(int a1, int16_t *a2)
+void sub_109DB5(void)
 {
   int v2; // eax
 
   if ( GetFadeStart_C5BB0() )
   {
     v2 = ClearPaletteChanged_131922(0, 255);
-    TogglePagesWithAudio_1077D(v2, 255, a1, a2);
+    TogglePagesWithAudio_1077D(v2);
     ResetPaletteDarkness_102CDF();
     FadeIn_C5C44();
   }

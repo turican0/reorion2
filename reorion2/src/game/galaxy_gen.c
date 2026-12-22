@@ -33,14 +33,13 @@ void AssignHomeStarNames_7AC71()
 //----- (0007AD13) --------------------------------------------------------
 char sub_7AD13(int a1, int a2)
 {
-  int i; // ebx
+  int16_t i; // ebx
   int16_t *j; // edi
   int v4; // edx
   int16_t v5; // si
   int v6; // eax
   int v7; // eax
   int16_t v8; // ax
-  int v9; // ebx
   int v10; // eax
   int v11; // eax
   int v12; // eax
@@ -48,8 +47,8 @@ char sub_7AD13(int a1, int a2)
   int v13; // eax
   int v14; // eax
   int16_t v15; // cx
-  int v16; // ebx
-  int v17; // edx
+  int16_t v16; // ebx
+  int16_t v17; // edx
   int16_t v18; // ebx
   int v19; // edx
   int16_t v20; // si
@@ -70,15 +69,12 @@ char sub_7AD13(int a1, int a2)
   char v38; // [esp+BFCh] [ebp-4h]
 
   qmemcpy(v32, BuildColorRamp_8E5C5(4u, 119, 121), sizeof(v32));
-  i = 3024;
   qmemcpy(v31, BuildColorRamp_8E5C5(4u, 119, 124), sizeof(v31));
-  j = (int16_t *)v31;
-  v4 = 0;
   v5 = 1;
   v6 = memset(v30, 0, sizeof(v30));
   while ( v5 < numStars_19999A )
   {
-    ServiceAudioTick_FE8BE(v6, v4, i, j);
+    ServiceAudioTick_FE8BE(v6);
     v7 = 21 * v5;
     v30[v7 + 20] = 1;
     v30[v7] = v5;
@@ -91,22 +87,18 @@ char sub_7AD13(int a1, int a2)
       SetFontStyle_120BB5(4, v32);
       v27 = dword_19C2E4;
       v8 = GetStringWidth_12066F(byte_19C2F4);
-      v9 = (int16_t)dword_19BFD8;
-      v4 = (int)&word_19C2F0;
       v10 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v32, (int)v31, (640 - v8) / 2, 215, byte_19C2F4, v27, 0);
-      v6 = TogglePagesWithAudio_1077D(v10, (int)&word_19C2F0, v9, j);
+      v6 = TogglePagesWithAudio_1077D(v10);
     }
-    for ( i = 1; (int16_t)i < numStars_19999A; ++i )
+    for ( i = 1; i < numStars_19999A; ++i )
     {
-      v4 = v5;
       v11 = 42 * v5;
       LOWORD(v11) = *(_WORD *)((char *)&v30[20] + v11);
       v36 = v11;
-      ServiceAudioTick_FE8BE(v11, v5, i, j);
-      if ( v5 != (int16_t)i )
+      ServiceAudioTick_FE8BE(v11);
+      if ( v5 != i )
       {
-        v4 = (int16_t)i;
-        v6 = GetBit_1276F0(dword_19BFE0 + 299 * v5, (int16_t)i);
+        v6 = GetBit_1276F0(dword_19BFE0 + 299 * v5, i);
         if ( (_WORD)v6 )
         {
           v38 = 1;
@@ -117,8 +109,8 @@ char sub_7AD13(int a1, int a2)
             v35 = v12_w;
             v33 = v12_w;
             v34 = sub_7B0B4(v12_w, i);
-            v4 = GetBit_1276F0(dword_19BFE0 + 299 * v33, (int16_t)i);
-            ServiceAudioTick_FE8BE(v4, v4, i, j);
+            v4 = GetBit_1276F0(dword_19BFE0 + 299 * v33, i);
+            ServiceAudioTick_FE8BE(v4);
             if ( (_WORD)i != v35 )
             {
               if ( !(_BYTE)v4 || (v6 = v34, v34 < a2) )
@@ -146,12 +138,12 @@ char sub_7AD13(int a1, int a2)
   v17 = 0;
   do
   {
-    ServiceAudioTick_FE8BE(v6, v17, v16, j);
-    v6 = 42 * (int16_t)v17;
+    ServiceAudioTick_FE8BE(v6);
+    v6 = 42 * v17;
     LOWORD(v6) = *(_WORD *)((char *)&v30[20] + v6);
     if ( (int16_t)v6 >= numPlayers_199998 )
     {
-      v6 = Random_1247A0((int16_t)v16);
+      v6 = Random_1247A0(v16);
       if ( v6 == 1 )
       {
         v15 = v17;
@@ -160,7 +152,7 @@ char sub_7AD13(int a1, int a2)
     }
     ++v17;
   }
-  while ( (int16_t)v17 < 72 );
+  while ( v17 < 72 );
   if ( v15 <= -1 )
     return 1;
   v18 = 0;
@@ -188,8 +180,9 @@ char sub_7AD13(int a1, int a2)
 
 
 //----- (0007B020) --------------------------------------------------------
-void sub_7B020(int a1, int a2, int a3, int16_t *a4)
+void sub_7B020(int a1)
 {
+  int16_t *a4;
   int16_t i; // cx
   int16_t v5; // si
   int v6; // [esp+0h] [ebp-Ch]
@@ -197,21 +190,17 @@ void sub_7B020(int a1, int a2, int a3, int16_t *a4)
   v6 = a1;
   for ( i = 0; i < numStars_19999A; ++i )
   {
-    ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+    ServiceAudioTick_FE8BE(a1);
     a1 = 299 * i;
-    a3 = dword_19BFE0;
     v5 = 0;
     *(_WORD *)(dword_19BFE0 + a1 + 297) = 0;
     while ( v5 < numStars_19999A )
     {
-      ServiceAudioTick_FE8BE(a1, a2, a3, a4);
-      a3 = v5;
-      a2 = v5;
+      ServiceAudioTick_FE8BE(a1);
       a1 = sub_7B0B4(i, v5);
       a4 = (int16_t *)a1;
       if ( a1 >= v6 )
       {
-        a2 = v5;
         SetBit_127712(299 * i + dword_19BFE0, v5);
         a1 = 299 * i + dword_19BFE0;
         *(_DWORD *)(a1 + 4 * v5 + 9) = a4;
@@ -415,7 +404,7 @@ int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
   if ( v23 <= 0 )
   {
     v10 = sprintf(v19, "Found no satellites after 3_MIN enforcement: Star: %d", a1);
-    ExitWithMessage_126487(v19, SHIDWORD(v10));
+    ExitWithMessage_126487(v19);
   }
   if ( !v26 )
   {
@@ -718,15 +707,13 @@ int GenerateGalaxy_7B8CD()
 {
   char *v0; // eax
   int v1; // edi
-  int v2; // ebx
-  int v3; // edx
+  uint8_t v3; // edx
   int v4; // eax
   int v5 = 0; // eax
   char *v6; // esi
   int16_t i; // dx
   int v9; // eax
   int v10; // ecx
-  int v11; // edx
   int v12; // eax
   int16_t v13; // ax
   int v14; // eax
@@ -736,7 +723,6 @@ int GenerateGalaxy_7B8CD()
   int16_t j; // dx
   int16_t k; // dx
   int16_t v20; // ax
-  int v21; // ebx
   int v22; // eax
   int16_t *v23; // [esp-8h] [ebp-30h]
   int16_t *v24; // [esp-8h] [ebp-30h]
@@ -751,13 +737,10 @@ int GenerateGalaxy_7B8CD()
   v0 = BuildColorRamp_8E5C5(4u, 119, 124);
   qmemcpy(v28, v0, sizeof(v28));
   v6 = v0 + 8;
-  v1 = (int)v28;
   dword_19BFE0 = (int)(_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, 21528);
   memset(dword_19BFE0, 0, 288);
-  v2 = 16;
-  v3 = -1;
   v4 = memset(word_19BFC8, -1, sizeof(word_19BFC8));
-  ServiceAudioTick_FE8BE(v4, -1, 16, v28);
+  ServiceAudioTick_FE8BE(v4);
   sub_124B65();
   LOWORD(v6) = numPlayers_199998;
   v29 = 0;
@@ -767,19 +750,17 @@ int GenerateGalaxy_7B8CD()
     v6 += v5;
   }
   v30 = v6 + 4;
-  ServiceAudioTick_FE8BE((int)(v6 + 4), -1, 16, v28);
+  ServiceAudioTick_FE8BE((int)(v6 + 4));
   PlaceHomeWorlds_7C78E();
   while ( !v29 )
   {
-    ServiceAudioTick_FE8BE(0, v3, v2, (int16_t *)v1);
+    ServiceAudioTick_FE8BE(0);
     for ( i = 0; i < numStars_19999A; ++i )
     {
       v9 = i;
       stars_19306C[v9].owner = -1;
     }
     v10 = 10 * (int16_t)v6;
-    v2 = mapScaleMax_1999A0;
-    v11 = mapScaleMax_1999A0 * mapMaxY_199A0A % v10;
     v1 = mapScaleMax_1999A0 * mapMaxY_199A0A / v10 * (mapScaleMax_1999A0 * mapMaxY_199A0A / v10)
        + mapScaleMax_1999A0 * mapMaxX_199A0C / v10 * (mapScaleMax_1999A0 * mapMaxX_199A0C / v10);
     if ( v1 <= 15000 )
@@ -790,27 +771,24 @@ int GenerateGalaxy_7B8CD()
       SetFontStyle_120BB5(4, v27);
       v23 = dword_19C2E4;
       v13 = GetStringWidth_12066F(byte_19C2F4);
-      v2 = (int16_t)dword_19BFD8;
-      v11 = (int)&word_19C2F0;
       v14 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v13) / 2, 215, byte_19C2F4, v23, 0);
-      v12 = TogglePagesWithAudio_1077D(v14, (int)&word_19C2F0, v2, (int16_t *)v1);
+      v12 = TogglePagesWithAudio_1077D(v14);
     }
-    ServiceAudioTick_FE8BE(v12, v11, v2, (int16_t *)v1);
-    sub_7B020(v1, v11, v2, (int16_t *)v1);
+    ServiceAudioTick_FE8BE(v12);
+    sub_7B020(v1);
     if ( word_19C2F0 < dword_19BFD8 )
     {
       SetFontStyle_120BB5(4, v27);
       v24 = dword_19C2E4;
       v15 = GetStringWidth_12066F(byte_19C2F4);
-      v2 = (int16_t)dword_19BFD8;
       v16 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v15) / 2, 215, byte_19C2F4, v24, 0);
-      TogglePagesWithAudio_1077D(v16, (int)&word_19C2F0, v2, (int16_t *)v1);
+      TogglePagesWithAudio_1077D(v16);
     }
     v3 = v1;
     LOBYTE(v17) = sub_7AD13((int)v26, v1);
     LOBYTE(v3) = v17;
-    ServiceAudioTick_FE8BE(0, v3, v2, (int16_t *)v1);
-    if ( (_BYTE)v3 )
+    ServiceAudioTick_FE8BE(0);
+    if ( v3 )
     {
       LOWORD(v6) = (_WORD)v6 + 1;
       if ( (int16_t)v6 > (int16_t)v30 )
@@ -830,9 +808,8 @@ int GenerateGalaxy_7B8CD()
   SetFontStyle_120BB5(4, v27);
   v25 = dword_19C2E4;
   v20 = GetStringWidth_12066F(byte_19C2F4);
-  v21 = (int16_t)dword_19BFD8;
   v22 = sub_8EFE1(4u, &word_19C2F0, dword_19BFD8, v27, (int)v28, (640 - v20) / 2, 215, byte_19C2F4, v25, 1);
-  TogglePagesWithAudio_1077D(v22, (int)&word_19C2F0, v21, (int16_t *)v1);
+  TogglePagesWithAudio_1077D(v22);
   // PORT (vlna 84): asm ma na konci `GenerateGalaxy_7B8CD` prosté `call sub_7BBBC`.
   // Port sem volal `sub_169245` - artefakt IDA z neprelozene oblasti
   // orion_part_26 (adresa 0x169245 v asm dumpu vubec neni). Ta funkce

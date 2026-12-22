@@ -1134,10 +1134,10 @@ char UpdateColonyMainOutput_E1E1F(type_colony *a1)
 
 
 //----- (000E1E84) --------------------------------------------------------
-void RecalculateColonyFull_E1E84(char *a1, int16_t a2)
+void RecalculateColonyFull_E1E84(char *a1)
 {
   RecalculateColony_E1D59((type_colony *)a1);
-  sub_DF8F0(*a1, a1, a2);
+  sub_DF8F0(*a1, a1);
 }
 
 
@@ -1158,7 +1158,7 @@ int GetResearchFieldCost_E1E96(int a1, int16_t a2)
 
 
 //----- (000E1EC6) --------------------------------------------------------
-int sub_E1EC6(int a1, int a2, int a3)
+int sub_E1EC6(int a1, int a3)
 {
   int result; // eax
 
@@ -1186,7 +1186,7 @@ int sub_E1EF4(type_player *a1)
   int v2; // eax
 
   v2 = GetResearchFieldCost_E1E96((int)(intptr_t)a1, a1->researchTopic);
-  return sub_E1EC6(a1->researchProduced + a1->researchProgress, a1->researchProduced, v2);
+  return sub_E1EC6(a1->researchProduced + a1->researchProgress, v2);
 }
 
 
@@ -1221,7 +1221,7 @@ int sub_E1F24(type_player *a1)
   {
     v6 += v4;
     ++v3;
-    v9 += sub_E1EC6(v6, v4, v8);
+    v9 += sub_E1EC6(v6, v8);
   }
   return v3;
 }
@@ -1761,7 +1761,7 @@ LABEL_31:
 
 
 //----- (000E2A70) --------------------------------------------------------
-void UpdateColony_E2A70( int16_t a1, int16_t a2)
+void UpdateColony_E2A70( int16_t a1)
 {
   int v2; // eax
   char *v3; // ebx
@@ -1771,14 +1771,14 @@ void UpdateColony_E2A70( int16_t a1, int16_t a2)
   if ( !colonies_192B18[a1].isOutpost )
   {
     RecalculateColony_E1D59((type_colony *)(uintptr_t)((char *)(v2 + (uint8_t*)colonies_192B18)));
-    sub_DF8F0(*v3, v3, a2);
+    sub_DF8F0(*v3, v3);
   }
   RecalcPlayerTotals_E2710(&players_197F98[*v3]);
 }
 
 
 //----- (000E2AB1) --------------------------------------------------------
-void RecalcPlayerColoniesAtStar_E2AB1( int16_t a1, int16_t a2, int16_t a3)
+void RecalcPlayerColoniesAtStar_E2AB1( int16_t a1, int16_t a2)
 {
   int i;
   int16_t planet;
@@ -1799,7 +1799,7 @@ void RecalcPlayerColoniesAtStar_E2AB1( int16_t a1, int16_t a2, int16_t a3)
     if ( colony->owner == a2 && !colony->isOutpost )
     {
       RecalculateColony_E1D59(colony);
-      sub_DF8F0(colony->owner, (char *)colony, a3);
+      sub_DF8F0(colony->owner, (char *)colony);
     }
   }
   RecalcPlayerTotals_E2710(&players_197F98[a2]);
@@ -1807,7 +1807,7 @@ void RecalcPlayerColoniesAtStar_E2AB1( int16_t a1, int16_t a2, int16_t a3)
 
 
 //----- (000E2B31) --------------------------------------------------------
-_BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
+_BYTE *RecalculateAllColonies_E2B31(int a1)
 {
   type_colony *v2; // edx
   int16_t i; // cx
@@ -1832,7 +1832,7 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
       RecalculateColony_E1D59(v2);
   }
   for ( i = 0; i < numPlayers_199998; ++i )
-    sub_DF8F0(i, 0, a2);
+    sub_DF8F0(i, 0);
   v4 = &colonies_192B18[numColonies_199996];
   while ( v4 > colonies_192B18 )
   {
@@ -1887,12 +1887,12 @@ _BYTE *RecalculateAllColonies_E2B31(int a1, int16_t a2)
 
 
 //----- (000E2D09) --------------------------------------------------------
-void RecalcPlayerColonies_E2D09( int16_t a1, int16_t a2)
+void RecalcPlayerColonies_E2D09( int16_t a1)
 {
   type_colony *v3; // edx
   int v4 = 0; // eax
 
-  sub_DF8F0(a1, 0, a2);
+  sub_DF8F0(a1, 0);
   v3 = &colonies_192B18[numColonies_199996];
   while ( v3 > colonies_192B18 )
   {
@@ -1901,7 +1901,7 @@ void RecalcPlayerColonies_E2D09( int16_t a1, int16_t a2)
     {
       sub_E1839(v3);
       LOBYTE(v4) = UpdateColonyMainOutput_E1E1F(v3);
-      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      ServiceAudioTick_FE8BE(0);
     }
   }
   /* wave 183: E2D6D jmp loc_E2AA9 = call RecalcPlayerTotals_E2710(player) - the player totals
@@ -1911,13 +1911,13 @@ void RecalcPlayerColonies_E2D09( int16_t a1, int16_t a2)
 
 
 //----- (000E2D72) --------------------------------------------------------
-int UpdatePlayerColonies_E2D72(int a1, int16_t a2)
+int UpdatePlayerColonies_E2D72(int a1)
 {
   int16_t v2; // bx
   type_colony *v3; // edx
 
   v2 = a1;
-  ServiceAudioTick_FE8BE(a1, 0, 0, 0);
+  ServiceAudioTick_FE8BE(a1);
   v3 = &colonies_192B18[numColonies_199996];
   while ( v3 > colonies_192B18 )
   {
@@ -1925,11 +1925,11 @@ int UpdatePlayerColonies_E2D72(int a1, int16_t a2)
     if ( v3->owner == v2 && !v3->isOutpost )
     {
       RecalculateColony_E1D59(v3);
-      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      ServiceAudioTick_FE8BE(0);
     }
   }
-  RecalcPlayerColonies_E2D09(v2, a2);
-  return ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  RecalcPlayerColonies_E2D09(v2);
+  return ServiceAudioTick_FE8BE(0);
 }
 
 
@@ -2453,7 +2453,7 @@ _BOOL1 sub_E36B7(char *a1)
 
 
 //----- (000E36DF) --------------------------------------------------------
-void sub_E36DF_131(char *a1, int16_t a2)
+void sub_E36DF_131(char *a1)
 {
   type_player *v2; // ecx
   char *v3; // eax
@@ -2492,8 +2492,6 @@ void sub_E36DF_131(char *a1, int16_t a2)
   int v36; // eax
   uint16_t v37; // ax
   char *v38; // eax
-  _BYTE v39[2]; // [esp-6h] [ebp-6Ah] BYREF
-  int16_t v40; // [esp-4h] [ebp-68h]
   char *v41; // [esp+0h] [ebp-64h]
   /* wave 182: v42..v43 are one 18-byte record in the frame (ebp-60h) */
   _BYTE blkE36DF_v42[18];
@@ -2529,7 +2527,7 @@ void sub_E36DF_131(char *a1, int16_t a2)
   if ( IsEvent25AtColony_2341E((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361) )
     return;
   if ( v41[297] && *(_WORD *)(v41 + 277) >= 0xFFFDu )
-    sub_D2783(v41, a2);
+    sub_D2783(v41);
   v58 = (int16_t)GetBuildItemCost_E0DD6((type_colony *)v41, *(_WORD *)(v41 + 277));
   v3 = v41;
   *(_WORD *)(v41 + 291) = -1;
@@ -2588,7 +2586,6 @@ LABEL_99:
   if ( *(int16_t *)(v41 + 277) > 0 && *(int16_t *)(v41 + 277) < 49 )
   {
     v10 = *(int16_t *)(v41 + 277);
-    a2 = v10;
     sub_13FD9((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361, v10);
     if ( !g_orion150 )   /* 1.50 E392E: nop */
       v2->bc += buildingTypes_17EB3D[v10].unknown12;
@@ -2597,7 +2594,7 @@ LABEL_99:
     v11 = 361 * (int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     v12 = (char *)(v11 + (uint8_t*)colonies_192B18);
     if ( !colonies_192B18[(int16_t)((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361)].isOutpost )
-      RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18), v10);
+      RecalculateColonyFull_E1E84((char *)(v11 + (uint8_t*)colonies_192B18));
     RecalcPlayerTotals_E2710(&players_197F98[*v12]);
     v13 = CanColonyBuild_E11BC((type_colony *)v41, *(_WORD *)(v41 + 277));   /* wave 182: result in al */
     if ( !v13 )
@@ -2621,7 +2618,7 @@ LABEL_95:
     PurgeColonyBuildQueue_BAA3B((int)((uint8_t*)v41 - (uint8_t*)colonies_192B18) / 361);
     if ( *(int16_t *)(v41 + 277) == -1 && v41[297] )
     {
-      sub_D2783(v41, a2);
+      sub_D2783(v41);
       BYTE1(v51) = 1;
     }
     HIWORD(v50) = *(_WORD *)(v41 + 277);
@@ -2718,7 +2715,6 @@ LABEL_95:
             HIBYTE(v44) = 11;
             BYTE2(v44) = v41[2];
             LOBYTE(v45) = *(_DWORD *)v29 & 0xF;
-            a2 = (int)v39;
             AddTurnMessage_EF629(v44, v45, v46, v47, v48, *v41);
             v33 = v41;
             --v41[10];
@@ -2767,7 +2763,6 @@ LABEL_95:
         LOBYTE(v42[0]) = 0;
         HIBYTE(v42[0]) = 10;
         BYTE2(v42[0]) = v41[2];
-        a2 = (int)v39;
         AddTurnMessage_EF629(v42[0], v42[1], v42[2], v42[3], v43, *v41);
         v56 += v58;
       }
@@ -2810,9 +2805,7 @@ LABEL_95:
         if ( v18 != -1 )
         {
           v19 = 129 * v18;
-          v40 = v19 + (uint8_t*)ships_197F9C;
           qmemcpy((void *)(v19 + (uint8_t*)ships_197F9C), v60, 0x63u);
-          a2 = v40;
           ships_197F9C[v18].status = 6;
           *(_WORD *)(v41 + 277) = -(v18 + 100);
           goto LABEL_42;
@@ -2869,7 +2862,7 @@ void sub_E3E9A(int a1)
     if ( *(_BYTE *)(v4 + 310) )
     {
       if ( Random_1247A0(0xAu) == 1 )
-        RemoveColonyBuilding_145EA(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361, v2, v3);
+        RemoveColonyBuilding_145EA(((uint8_t*)a1 - (uint8_t*)colonies_192B18) / 361, v2);
       else
         ++v3;
     }

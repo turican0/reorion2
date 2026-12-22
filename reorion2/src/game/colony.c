@@ -369,12 +369,12 @@ int sub_DCCCC(char *a1)
     {
       if ( leaders_1930DC[v4].eta <= 0 )
       {
-        DetachLeader_941C6(v4, v3);
+        DetachLeader_941C6(v4);
         v10 = v4;
       }
       else
       {
-        UnassignLeader_944A3(v4, v3);
+        UnassignLeader_944A3(v4);
       }
       *(_BYTE *)(v11 + v3 + 66) = -1;
     }
@@ -491,7 +491,7 @@ int BombColony_DCEBD(type_colony *colony, type_bombardment *bombing, int bombs)
       *people = 0;
       colony->population = 0;
       if ( colony->buildings[9] )
-        RemoveColonyBuilding_145EA(colonyId, 9, 0);
+        RemoveColonyBuilding_145EA(colonyId, 9);
       SetColonyDestroyed(colony, bombing);
     }
     bombing->hit = 1;
@@ -506,7 +506,7 @@ int BombColony_DCEBD(type_colony *colony, type_bombardment *bombing, int bombs)
     /* 1.50 DD021, DD03B: sub_1E085C, 1E087B - the last building of an empty colony counts as the colony */
     bool last = g_orion150 && !colony->population && numTargets == 1;
 
-    RemoveColonyBuilding_145EA(colonyId, targets[hit], 0);
+    RemoveColonyBuilding_145EA(colonyId, targets[hit]);
     bombing->buildingsLost[targets[hit]] = 1;
     if ( last )
       SetColonyDestroyed(colony, bombing);
@@ -678,7 +678,7 @@ int sub_DD3B8(char *a1)
     if ( *(v4 + (uint8_t*)players_197F98 + 40) == 100 )
     {
       v3 = NetSendMessage_F6816(*(int16_t *)(v4 + (uint8_t*)players_197F98 + 43), 39, (int)a1, strlen(a1) + 1);
-      result = ServiceAudioTick_FE8BE(v3, 0, 0, 0);
+      result = ServiceAudioTick_FE8BE(v3);
     }
   }
   return result;
@@ -712,7 +712,7 @@ void sub_DD42A(char *a1)
         *v6 = 0;
       }
       v4 = NetSendMessage_F6816(players_197F98[v7].networkPlayerId, 45, (int)a1, v3 + 1);
-      ServiceAudioTick_FE8BE(v4, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v4);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xDD423 je epilog funkce */
@@ -1724,8 +1724,9 @@ int IsColonyBlockaded_DF8C1(type_colony *a1)
 
 
 //----- (000DF8F0) --------------------------------------------------------
-void sub_DF8F0( int16_t a1, char *a2, int16_t a3)
+void sub_DF8F0( int16_t a1, char *a2)
 {
+  int16_t a3;
   int16_t v3 = 0; // eax
   _WORD *v4; // ebx
   int16_t v5; // esi
@@ -1971,7 +1972,7 @@ LABEL_42:
 
 
 //----- (000DFDC6) --------------------------------------------------------
-int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, int player, type_production *production)
+int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, type_production *production)
 {
   int16_t research = 3;
   int special;

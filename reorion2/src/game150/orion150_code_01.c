@@ -107,8 +107,8 @@ int sub_1E010C(int a1, int a2, int a3, int a4)
   _UNKNOWN *retaddr = 0; // [esp+0h] [ebp+0h] BYREF
 
   nullsub_41(a1, a2, a4, a3, &retaddr);
-  v4 = sub_1131F0(v6, v7);
-  return sub_F69FE(v4, v7, v9, v8);
+  v4 = sub_1131F0(v6);
+  return sub_F69FE(v4);
 }
 // 1E0113: variable 'v6' is possibly undefined
 // 1E0113: variable 'v7' is possibly undefined
@@ -203,7 +203,7 @@ int64_t sub_1E01E1(int64_t a1, uint32_t *a2, int a3, unsigned int a4)
 
   v7 = a1;
   sub_2027EB((int16_t *)a1, (char *)HIDWORD(a1), a2, a4);
-  HandleBuildListClick_B2542_131(v7, SHIDWORD(a1), a3);
+  HandleBuildListClick_B2542_131(v7, SHIDWORD(a1));
   LODWORD(v7) = v4;
   v5 = dword_1828A8;
   sub_AFF9E();
@@ -247,7 +247,7 @@ int sub_1E0238(int a1, int a2)
 {
   int v3; // [esp-4h] [ebp-4h]
 
-  v3 = AddHotKey_114C72(a1, a2);
+  v3 = AddHotKey_114C72(a1);
   sub_1E6F3F(v3, a2);
   return v3;
 }
@@ -260,7 +260,7 @@ uint64_t sub_1E0249(uint64_t result, uint32_t *a2, int a3, unsigned int a4)
 
   do
   {
-    v5 = __PAIR64__(HIDWORD(result), GetInput_1171AB(result, SHIDWORD(result), a3, (int)a2));
+    v5 = __PAIR64__(HIDWORD(result), GetInput_1171AB((int)a2));
     v4 = sub_229DBF(v5, (char *)HIDWORD(result), a2, a4) == 0;
     result = v5;
   }
@@ -295,7 +295,7 @@ char sub_1E0265(int16_t *a1, int a2, int a3)
 int sub_1E0276(char *a1, int a2)
 {
   sub_1E6D6F(a1);
-  return AddHotKey_114C72((int)a1, a2);
+  return AddHotKey_114C72((int)a1);
 }
 
 //----- (001E028A) --------------------------------------------------------
@@ -394,7 +394,7 @@ int sub_1E0316(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   a7 = (int16_t)a7;
   a8 = (int16_t)a8;
   v14 = sub_1E6D6F(a12);
-  return sub_11C83D(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, (int)v14, a13);
+  return sub_11C83D(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, (int)v14);
 }
 
 //----- (001E032E) --------------------------------------------------------
@@ -451,7 +451,7 @@ uint64_t sub_1E0380(int a1, unsigned int a2)
   unsigned int v2; // kr00_4
   uint64_t v4; // [esp-20h] [ebp-20h]
 
-  v4 = __PAIR64__(a2, sub_1691E7(a1, a2));
+  v4 = __PAIR64__(a2, sub_1691E7(a1));
   v2 = hr_readeflags();
   sub_1E711F();
   hr_writeeflags(v2);
@@ -730,7 +730,7 @@ void sub_1E0622(int a1, int a2, int a3, int a4)
 int sub_1E0638(int a1, int a2, int a3, int a4)
 {
   if ( algn_1E0621 == 1 )
-    return LoadTechNames_5DF0A(a1, a2, a3);
+    return LoadTechNames_5DF0A();
   return a1;
 }
 // 1E0621: using guessed type _BYTE algn_1E0621;
@@ -761,7 +761,7 @@ int sub_1E0662(int a1, int a2, int a3, int a4)
   int v4; // eax
 
   v4 = sub_1EC7CF(a1);
-  return sub_127233_131(v4, a2, a3, a4);
+  return sub_127233_131(v4, a2, a4);
 }
 
 //----- (001E0670) --------------------------------------------------------

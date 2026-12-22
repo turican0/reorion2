@@ -40,7 +40,7 @@ int sub_58F4A( int16_t a1)
   else
     dword_19B710 = (type_rec_19B710 *)LbxReloadNext_126B42(aRacestufLbx_2, 6, mainPool_192ED4);
   sub_5B4CD((char *)(v1 + (uint8_t*)players_197F98 + 2207));
-  sub_59053(0, 6, v1);
+  sub_59053();
   v3 = 100;
   if ( players_197F98[a1].techs[62] == 3 )
     word_19B766 += 4;
@@ -51,33 +51,28 @@ int sub_58F4A( int16_t a1)
 
 
 //----- (00058FC3) --------------------------------------------------------
-int LoadCustomRaceGraphics_58FC3(int16_t *a1)
+int LoadCustomRaceGraphics_58FC3(void)
 {
-  int v1; // ebx
-  int v2; // ebx
-  int v3; // ebx
   int v4; // ebx
 
-  MarkBlock_1112EC(mainPool_192ED4, 1);
-  v1 = (int)(intptr_t)mainPool_192ED4;
+  MarkBlock_1112EC(mainPool_192ED4);
   dword_19B70C = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 1, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19B70C, 2, v1, a1);
-  v2 = (int)(intptr_t)mainPool_192ED4;
+  ServiceAudioTick_FE8BE(dword_19B70C);
   dword_19B690 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 2, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19B690, 3, v2, a1);
-  v3 = (int)(intptr_t)mainPool_192ED4;
+  ServiceAudioTick_FE8BE(dword_19B690);
   dword_19B6D4 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 3, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19B6D4, 5, v3, a1);
+  ServiceAudioTick_FE8BE(dword_19B6D4);
   v4 = (int)(intptr_t)mainPool_192ED4;
   dword_19B6D8 = (int)LbxReloadNext_126B42(aRaceoptLbx_0, 5, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_19B6D8, 5, v4, a1);
+  ServiceAudioTick_FE8BE(dword_19B6D8);
   return sub_5AEF4();
 }
 
 
 //----- (00059053) --------------------------------------------------------
-void sub_59053(int a1, int a2, int16_t a3)
+void sub_59053(void)
 {
+  int16_t a3;
   int16_t v3; // si
   int16_t v4; // dx
   int v5; // eax
@@ -944,29 +939,28 @@ int sub_59FA1()
 // otypoval jako `void` a oba volajici pak testovali NEINICIALIZOVANY lokal
 // (`v29`), takze se po vyberu rasy nahodne bralo "uz je vybrana" misto
 // pokracovani na obrazovku custom race.
-int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
+int CustomRaceScreen_5A3BC(int a1, int a4)
 {
   char *v4; // esi
   int v5; // eax
   int v6; // eax
   int v7; // ebx
   char *v8; // edx
-  int v9; // ebx
+  int16_t v9; // ebx
   int v10; // eax
   int v11; // eax
   int v12; // eax
   int16_t *v13; // eax
   int16_t *v14; // edi
   int16_t v15; // si
-  int16_t v18; // bx
   int v19; // ecx
   int v20; // eax
+  int16_t v20_w; // low word of v20
   int16_t v22; // esi
-  int16_t v23; // bx
   int v24; // eax
   int16_t i; // si
   _BOOL1 v26; // zf
-  int v27; // eax
+  int16_t v27; // eax
   int v28; // eax
   int16_t v29; // esi
   int v30; // eax
@@ -1007,10 +1001,10 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
   ClearFields_11C2F0();
   LoadCustomRacePicks_5AD97(v45);
   v4 = (char *)(v45 + 21);
-  v5 = LoadCustomRaceGraphics_58FC3(word_19B772);
+  v5 = LoadCustomRaceGraphics_58FC3();
   v46 = word_19B772;
   strcpy((char *)word_19B772, v4);
-  sub_59053(0, 1, a3);
+  sub_59053();
   AssignAutoFunction_1191CA(DrawCustomRaceScreen_596A5, 1);
   byte_19B688[0] = -114;
   byte_19B689 = -99;
@@ -1022,27 +1016,27 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
     byte_19B688[v7] = -99;
   }
   while ( (int16_t)v6 < 8 );
-  ServiceAudioTick_FE8BE(v6, 1, v7, word_19B772);
+  ServiceAudioTick_FE8BE(v6);
   v8 = byte_19B688;
   SetFontStyle_120BB5(4, byte_19B688);
   sub_5AAD4();
   v9 = 0;
   do
   {
-    v10 = (int16_t)v9;
-    LOWORD(v8) = word_19B694[(int16_t)v9++];
+    v10 = v9;
+    LOWORD(v8) = word_19B694[v9++];
     *(_WORD *)&v47[2 * v10 + 80] = (_WORD)v8;
   }
-  while ( (int16_t)v9 < 10 );
-  ServiceAudioTick_FE8BE(v10, (int)v8, v9, word_19B772);
+  while ( v9 < 10 );
+  ServiceAudioTick_FE8BE(v10);
   sub_5AAD4();
-  ServiceAudioTick_FE8BE(0, (int)v8, v9, word_19B772);
+  ServiceAudioTick_FE8BE(0);
   SetPageBack_124D7A();
   DrawCustomRacePicks_59105();
   CopyBackToOff_124E36();
   SetPageOff_124D41();
   DrawCustomRaceScreen_596A5();
-  TogglePagesWithAudio_1077D(0, (int)v8, v9, word_19B772);
+  TogglePagesWithAudio_1077D(0);
   // PORT (vlna 75): vsech pet ukazatelu ma za zaklad ZAZNAM RASY (a1), ne
   // `word_19B772`. V asm je to petkrat `mov eax, [ebp+82h+var_90]` (spillnuty
   // registrovy argument, viz vlna 73) + konstanta:
@@ -1058,7 +1052,6 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
   v53 = (char *)(intptr_t)(a1 + 37);
   v49 = (char *)(intptr_t)(a1 + 21);
   v48ptr = (int16_t *)(intptr_t)(a1 + 38);
-  v13 = (int16_t *)(intptr_t)(a1 + 1);
   v57 = 0;
   v56 = (char *)(intptr_t)(a1 + 1);
   while ( 1 )
@@ -1067,13 +1060,13 @@ int CustomRaceScreen_5A3BC(int a1, int a2, int16_t a3, int a4)
     {
       DeactivateHelpList_1196F7();
       DeactivateAutoFunction_119281();
-      ReleaseBlock_1113CC(mainPool_192ED4, (int)v8);
+      ReleaseBlock_1113CC(mainPool_192ED4);
 LABEL_81:
       /* vlna 70: asm `mov eax, 1 / jmp loc_59698` (loc_59698 = epilog) */
       return 1;
     }
     word_19994C = 0;
-    v13 = (int16_t *)GetInput_1171AB((int)v13, (int)v8, v9, a4);
+    v13 = (int16_t *)GetInput_1171AB(a4);
     v14 = v13;
     if ( (_WORD)v13 )
       break;
@@ -1089,7 +1082,7 @@ LABEL_76:
       sub_5AAD4();
       SetPageOff_124D41();
       DrawCustomRaceScreen_596A5();
-      v13 = (int16_t *)TogglePagesWithAudio_1077D(0, (int)v8, v9, v14);
+      v13 = (int16_t *)TogglePagesWithAudio_1077D(0);
     }
   }
   v15 = 0;
@@ -1108,17 +1101,15 @@ LABEL_76:
         CopyBackToOff_124E36();
         SetPageOff_124D41();
         DrawCustomRaceScreen_596A5();
-        TogglePagesWithAudio_1077D(0, (int)v47, 120, v14);
+        TogglePagesWithAudio_1077D(0);
         word_19B696 = 0;
       }
       else
       {
-        v18 = v15;
         v19 = v15 / 4;
         v50 = *(int16_t *)&v47[v19 * 2 + 80];
         v51 = 4;
         v8 = (char *)(v15 % 4);
-        v20 = v50;
         v52 = v8;
         if ( (char *)v50 == v8 )
         {
@@ -1133,7 +1124,6 @@ LABEL_76:
             word_19B694[v19] = (int16_t)v52;
             goto LABEL_19;
           }
-          v18 = 80;
           v8 = v47;
           LoadKenText_58F1E(74, v47, 80);
           sub_77433(v47);
@@ -1142,11 +1132,11 @@ LABEL_76:
           CopyBackToOff_124E36();
           SetPageOff_124D41();
           DrawCustomRaceScreen_596A5();
-          v20 = TogglePagesWithAudio_1077D(0, (int)v47, 80, v14);
-          LOWORD(v20) = *(_WORD *)&v47[v19 * 2 + 80];
-          word_19B694[v19] = v20;
+          v20 = TogglePagesWithAudio_1077D(0);
+          v20_w = *(_WORD *)&v47[v19 * 2 + 80];
+          word_19B694[v19] = v20_w;
         }
-        sub_59053(v20, (int)v8, v18);
+        sub_59053();
       }
     }
 LABEL_19:
@@ -1155,10 +1145,9 @@ LABEL_19:
       v22 = 37;
       do
       {
-        v23 = v22;
         if ( (int16_t)v14 == word_19B714[v22] )
         {
-          sub_59053(0, (int)v8, v22);
+          sub_59053();
           v8 = (char *)word_19B6A6;
           if ( word_19B6A6 == v22 - 37
             || (v8 = (char *)word_19B76C, word_19B76C + *(char *)((uint8_t*)dword_19B710 + v22 - 10) >= -10) )
@@ -1167,7 +1156,6 @@ LABEL_19:
           }
           else
           {
-            v23 = 80;
             v8 = v47;
             LoadKenText_58F1E(74, v47, 80);
             sub_77433(v47);
@@ -1176,9 +1164,9 @@ LABEL_19:
             CopyBackToOff_124E36();
             SetPageOff_124D41();
             DrawCustomRaceScreen_596A5();
-            TogglePagesWithAudio_1077D(0, (int)v47, 80, v14);
+            TogglePagesWithAudio_1077D(0);
             word_19B6A6 = *(_WORD *)&v47[98];   /* saved word_19B694[9] */
-            sub_59053(*(int *)&v47[98], (int)v47, 80);
+            sub_59053();
           }
         }
         ++v22;
@@ -1189,19 +1177,18 @@ LABEL_19:
         a4 = 2 * i;
         if ( (int16_t)v14 == *(int16_t *)((char *)word_19B6A8 + a4) )
         {
-          v27 = (uint16_t)(1 - word_19B6DC[i]);
+          v27 = 1 - word_19B6DC[i];
           v26 = word_19B6DC[i] == 1;
           word_19B6DC[i] = v27;
           if ( v26 )
           {
-            sub_59053(v27, (int)v8, v23);
+            sub_59053();
           }
           else
           {
-            sub_59053(v27, (int)v8, v23);
+            sub_59053();
             if ( word_19B76C < -10 )
             {
-              v23 = 80;
               v8 = v47;
               LoadKenText_58F1E(74, v47, 80);
               sub_77433(v47);
@@ -1210,7 +1197,7 @@ LABEL_19:
               CopyBackToOff_124E36();
               SetPageOff_124D41();
               DrawCustomRaceScreen_596A5();
-              TogglePagesWithAudio_1077D(0, (int)v47, 80, v14);
+              TogglePagesWithAudio_1077D(0);
               word_19B6DC[i] = 0;
             }
             if ( i == 5 )
@@ -1278,7 +1265,7 @@ LABEL_19:
       {
         ClearFields_11C2F0();
         DeactivateAutoFunction_119281();
-        ReleaseBlock_1113CC(mainPool_192ED4, (int)v8);
+        ReleaseBlock_1113CC(mainPool_192ED4);
         /* vlna 70: tahle vetev dela v asm `xor eax, eax` - vraci NULU */
         return 0;
       }
@@ -1297,7 +1284,7 @@ LABEL_19:
           do
           {
             DeactivateHelpList_1196F7();
-            a4 = RaceNameScreen_5D2BB(v56, *((uint8_t *)v45 + 37), v14);   /* wave 184: 5A930 mov edx, [var_90] / movzx edx, [edx+25h] */
+            a4 = RaceNameScreen_5D2BB(v56, *((uint8_t *)v45 + 37));   /* wave 184: 5A930 mov edx, [var_90] / movzx edx, [edx+25h] */
             v36 = a4;
             SetPageBack_124D7A();
             v37 = LbxCacheLoad_127C27(aRaceoptLbx_0, 4, lbxCachePool_193174);
@@ -1305,11 +1292,11 @@ LABEL_19:
             v38 = LbxCacheLoad_127C27(aRaceoptLbx_0, 6, lbxCachePool_193174);
             FlicDraw_12A478(0, 430, v38);
             v39 = CopyBackToOff_124E36();
-            TogglePagesWithAudio_1077D((int)v39, 430, v38, v14);
+            TogglePagesWithAudio_1077D((int)v39);
             if ( (_WORD)a4 == 1 )
             {
               // vlna 75: asm `mov eax, [var_28] / call sub_5D03C / add esi, eax`
-              v36 += sub_5D03C(v48ptr, 430, v38);
+              v36 += sub_5D03C(v48ptr);
             }
           }
           while ( v36 == 1 );
@@ -1353,18 +1340,18 @@ LABEL_19:
           CopyBackToOff_124E36();
           SetPageOff_124D41();
           DrawCustomRaceScreen_596A5();
-          TogglePagesWithAudio_1077D(0, (int)v47, 80, v14);
+          TogglePagesWithAudio_1077D(0);
         }
       }
       v9 = 0;
       do
       {
-        v43 = (int16_t)v9;
-        LOWORD(v8) = word_19B694[(int16_t)v9++];
+        v43 = v9;
+        LOWORD(v8) = word_19B694[v9++];
         *(_WORD *)&v47[2 * v43 + 80] = (_WORD)v8;
       }
-      while ( (int16_t)v9 < 10 );
-      sub_59053(v43, (int)v8, v9);
+      while ( v9 < 10 );
+      sub_59053();
       goto LABEL_76;
     }
   }
@@ -1442,7 +1429,7 @@ void sub_5AAD4()
     RestoreFieldCount_119400(word_19B770);
   }
   v0 = 0;
-  word_19B76A = AddHotKey_114C72(asc_178F36, 448);
+  word_19B76A = AddHotKey_114C72(asc_178F36);
   v1 = 0;
   word_19B76E = (uint16_t)AddButtonField_1151B0(506, 448, (int)&byte_178F21, (_WORD *)dword_19B6D4, aA, 40);
   v38 = 0;
@@ -2032,7 +2019,7 @@ void sub_5B5A5(int a1)
 void sub_5B649(int a1)
 {
   int16_t v0; // bx
-  int v1; // edx
+  int16_t v1; // edx
   unsigned int v2 = 0; // ecx
   int16_t *v3; // edi
   int v4; // eax
@@ -2044,7 +2031,8 @@ void sub_5B649(int a1)
   int16_t v10; // bx
   int v11; // eax
   int v12; // ebx
-  int v13; // edx
+  int16_t v13; // edx
+  int16_t v13_w; // low word of v13
   char *v14; // edi
   int16_t *v15; // edi
   int v17; // eax
@@ -2067,7 +2055,7 @@ void sub_5B649(int a1)
   int v36; // [esp+168h] [ebp+72h]
   int16_t v37; // [esp+16Ch] [ebp+76h]
   uint16_t v38; // [esp+170h] [ebp+7Ah]
-  int v39; // [esp+174h] [ebp+7Eh]
+  int16_t v39; // [esp+174h] [ebp+7Eh]
 
   v31 = a1;   /* wave 184: eax/edx spilled by push after enter */
   GetAutoFunction_107AF(&v35);
@@ -2083,7 +2071,7 @@ void sub_5B649(int a1)
     do
     {
       BYTE1(v2) = v34[v0];
-      v3 = (int16_t *)(3 * v0 + (int16_t)v1);
+      v3 = (int16_t *)(3 * v0 + v1);
       if ( BYTE1(v2) == byte_17D1FA[(_DWORD)v3] )
         v34[v0] = v2;
       --v1;
@@ -2095,8 +2083,8 @@ void sub_5B649(int a1)
       sub_59FA1();
       ClearFields_11C2F0();
       sub_5AEF4();
-      v4 = LoadCustomRaceGraphics_58FC3(v3);
-      sub_59053(v4, v1, v0);
+      v4 = LoadCustomRaceGraphics_58FC3();
+      sub_59053();
       word_19B766 += 4;
       v5 = word_19B766;
       v37 = v5;
@@ -2128,12 +2116,11 @@ void sub_5B649(int a1)
       DrawCustomRaceScreen_596A5();
       SetPaletteDarkness_132C80(100);
       v11 = ClearPaletteChanged_131922(0, 255);
-      TogglePagesWithAudio_1077D(v11, 255, 100, v3);
+      TogglePagesWithAudio_1077D(v11);
       FadeIn_C5C44();
       LoadKenText_58F1E(77, v33, 100);
       strcpy((char *)v32, v33);
       v12 = 100;
-      v13 = (int)v33;
       LoadKenText_58F1E(78, v33, 100);
       v14 = (char *)v32 - 1;   /* vlna 124: cil je sousedni buffer v32, ne &v31 */
       do
@@ -2148,15 +2135,15 @@ void sub_5B649(int a1)
       CopyBackToOff_124E36();
       SetPageOff_124D41();
       DrawCustomRaceScreen_596A5();
-      v17 = TogglePagesWithAudio_1077D(0, (int)v33, 100, v32);
+      v17 = TogglePagesWithAudio_1077D(0);
       while ( !v38 )
       {
         word_19994C = 0;
         v18 = 0;
-        v39 = GetInput_1171AB(v17, v13, v12, (uint16_t)v2);
+        v39 = GetInput_1171AB((uint16_t)v2);
         do
         {
-          if ( (int16_t)v39 == word_19B714[v18] )
+          if ( v39 == word_19B714[v18] )
           {
             if ( v18 / 4 == 1
               && word_19B6EE == 1 )
@@ -2168,7 +2155,7 @@ void sub_5B649(int a1)
               CopyBackToOff_124E36();
               SetPageOff_124D41();
               DrawCustomRaceScreen_596A5();
-              TogglePagesWithAudio_1077D(0, (int)v32, 120, v15);
+              TogglePagesWithAudio_1077D(0);
               word_19B696 = 0;
             }
             else
@@ -2180,7 +2167,7 @@ void sub_5B649(int a1)
               if ( v21 == v36 )
               {
                 word_19B694[v20] = 0;
-                sub_59053(v18 / 4, v21, v18);
+                sub_59053();
                 word_19B766 += 4;
               }
               else if ( word_19B76C
@@ -2199,7 +2186,7 @@ void sub_5B649(int a1)
                 CopyBackToOff_124E36();
                 SetPageOff_124D41();
                 DrawCustomRaceScreen_596A5();
-                TogglePagesWithAudio_1077D(0, (int)v32, 80, (int16_t *)v21);
+                TogglePagesWithAudio_1077D(0);
                 word_19B694[v20] = *(_WORD *)&v34[v20 * 2 + 32];
               }
             }
@@ -2220,28 +2207,25 @@ void sub_5B649(int a1)
         for ( i = 0; i < 22; ++i )
         {
           v2 = 2 * i;
-          v13 = v39;
-          if ( (int16_t)v39 == word_19B6A8[v2 / 2] )
+          if ( v39 == word_19B6A8[v2 / 2] )
           {
-            v13 = (uint16_t)(1 - word_19B6DC[i]);
+            v13 = 1 - word_19B6DC[i];
             v25 = word_19B6DC[i] == 1;
             word_19B6DC[i] = v13;
             if ( v25 )
             {
-              v13 = (int)(intptr_t)dword_19B710;
               if ( *(char *)((uint8_t*)dword_19B710 + i + 31) < 0 )
                 word_19B6DC[i] = 1;
-              sub_59053(i, v13, v12);
+              sub_59053();
               word_19B766 += 4;
             }
             else
             {
-              sub_59053(i, v13, v12);
+              sub_59053();
               word_19B766 += 4;
               if ( word_19B76C < -10 )
               {
                 v12 = 80;
-                v13 = (int)v32;
                 LoadKenText_58F1E(74, (char *)v32, 80);
                 sub_77433(v32);
                 SetPageBack_124D7A();
@@ -2249,7 +2233,7 @@ void sub_5B649(int a1)
                 CopyBackToOff_124E36();
                 SetPageOff_124D41();
                 DrawCustomRaceScreen_596A5();
-                TogglePagesWithAudio_1077D(0, (int)v32, 80, v15);
+                TogglePagesWithAudio_1077D(0);
                 word_19B6DC[i] = 0;
               }
               if ( i )
@@ -2288,7 +2272,7 @@ void sub_5B649(int a1)
           }
         }
         v27 = v39;
-        if ( (int16_t)v39 == word_19B76E )
+        if ( v39 == word_19B76E )
         {
           if ( word_19B766 >= 0 )
           {
@@ -2297,7 +2281,6 @@ void sub_5B649(int a1)
           else
           {
             v12 = 80;
-            v13 = (int)v32;
             LoadKenText_58F1E(75, (char *)v32, 80);
             sub_77433(v32);
             SetPageBack_124D7A();
@@ -2305,10 +2288,10 @@ void sub_5B649(int a1)
             CopyBackToOff_124E36();
             SetPageOff_124D41();
             DrawCustomRaceScreen_596A5();
-            v27 = TogglePagesWithAudio_1077D(0, (int)v32, 80, v15);
+            v27 = TogglePagesWithAudio_1077D(0);
           }
         }
-        sub_59053(v27, v13, v12);
+        sub_59053();
         word_19B766 += 4;
         if ( word_19994C )
         {
@@ -2318,17 +2301,16 @@ void sub_5B649(int a1)
         }
         if ( !v38 )
         {
-          v13 = v37;
           sub_5B14A((int)v34, v37);
           SetPageOff_124D41();
           DrawCustomRaceScreen_596A5();
-          TogglePagesWithAudio_1077D(0, v13, v12, v15);
+          TogglePagesWithAudio_1077D(0);
           v30 = 0;
           do
           {
             v17 = v30;
-            LOWORD(v13) = word_19B694[v30++];
-            *(_WORD *)&v34[2 * v17 + 32] = v13;
+            v13_w = word_19B694[v30++];
+            *(_WORD *)&v34[2 * v17 + 32] = v13_w;
           }
           while ( v30 < 10 );
         }
@@ -2338,7 +2320,7 @@ void sub_5B649(int a1)
       DeactivateAutoFunction_119281();
       SetAutoFunction_107BA(&v35);
       ClearFields_11C2F0();
-      ReleaseBlock_1113CC(mainPool_192ED4, (int)&byte_199F28);
+      ReleaseBlock_1113CC(mainPool_192ED4);
       BeginScreen_8F1C4((void (*)(int, int))DrawMainScreen_84E9D, &byte_199F28, 0);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x59698 je epilog funkce */
     }
@@ -2381,7 +2363,7 @@ int sub_5BC24(int a1)
 
 
 //----- (0005BC74) --------------------------------------------------------
-_DWORD *LoadRacePresets_5BC74(int a1, int a2)
+_DWORD *LoadRacePresets_5BC74(void)
 {
   int16_t i; // si
   int16_t *v3 = 0; // edi
@@ -2391,19 +2373,18 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
   int v7; // eax
   int v8; // eax
   int16_t *v9; // edi
-  int v10; // ebx
   _DWORD *v11; // eax
   _DWORD *result; // eax
   _BYTE v13[4]; // [esp+0h] [ebp-4h] BYREF
 
-  MarkBlock_1112EC(mainPool_192ED4, a2);
+  MarkBlock_1112EC(mainPool_192ED4);
   for ( i = 0; i < 13; ++i )
   {
     v3 = (int16_t *)i;
     v4 = (int)(intptr_t)mainPool_192ED4;
     v5 = LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, i, 1u, 31);
     dword_19B7DC[(_DWORD)v3] = (int)v5;
-    ServiceAudioTick_FE8BE((int)v5, 7, v4, v3);
+    ServiceAudioTick_FE8BE((int)v5);
   }
     v6 = Hook150_1E1307(aLastraceRac, aRb);   /* 1.50 5BCC4 */
   if ( v6 )
@@ -2411,19 +2392,18 @@ _DWORD *LoadRacePresets_5BC74(int a1, int a2)
     dword_19B810 = (int)LbxReloadNextRecords_126C37(aRacestufLbx_1, 7, mainPool_192ED4, 0xCu, 1u, 31);
     fread(dword_19B810, 31, 1, v6);
     v7 = sub_5BC24(dword_19B810);
-    ServiceAudioTick_FE8BE(v7, 31, 1, v3);
+    ServiceAudioTick_FE8BE(v7);
     fread(v13, 1, 1, v6);
     v8 = fread(unk_19B85C, 15, 1, v6);
-    ServiceAudioTick_FE8BE(v8, 15, 1, v3);
+    ServiceAudioTick_FE8BE(v8);
     fclose(v6);
   }
   v9 = 0;
   do
   {
-    v10 = (int)(intptr_t)mainPool_192ED4;
     v11 = LbxReloadNext_126B42(aRaceselLbx, (int16_t)((_WORD)v9 + 1), mainPool_192ED4);
     dword_19B7A4[(int16_t)v9] = (int)v11;
-    ServiceAudioTick_FE8BE((int16_t)v9, (int)v11, v10, v9);
+    ServiceAudioTick_FE8BE((int16_t)v9);
     v9 = (int16_t *)((char *)v9 + 1);
   }
   while ( (int16_t)v9 < 14 );
@@ -2816,9 +2796,9 @@ int sub_5C25B()
 // V asm konci vetev s vybranou rasou `mov edx, 1` a vetev ESC `xor edx, edx`,
 // spolecny konec je `loc_5CF30: mov eax, edx`. Volajici `sub_CD435` dela
 // `cmp ax, 1` a jen pri 1 pokracuje na generovani vesmiru.
-int RaceSelectScreen_5C510_131(int base, int16_t *a1)
+int RaceSelectScreen_5C510_131(int base)
 {
-  int v1; // eax
+  int16_t v1; // eax
   int v2; // ebx
   int v3; // ebx
   void *v4; // eax
@@ -2827,7 +2807,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   int v7; // ebx
   int16_t v8; // dx
   int16_t v9; // ax
-  int v10; // edx
+  int16_t v10; // edx
   int v11; // eax
   int v12; // eax
   int v14; // esi
@@ -2839,9 +2819,8 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   _BYTE *v20; // esi
   _BYTE *v21; // eax
   int v22; // eax
-  int v23; // edx
+  int16_t v23; // edx
   int v24; // eax
-  int v25; // edx
   int16_t v26; // ax
   int v27; // eax
   int16_t v29; // eax
@@ -2877,7 +2856,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   int16_t *v53; // [esp+A4h] [ebp+5Ah]
   _BYTE *v54; // [esp+A8h] [ebp+5Eh]
   char *v55; // [esp+ACh] [ebp+62h]
-  int v56; // [esp+B0h] [ebp+66h]
+  int16_t v56; // [esp+B0h] [ebp+66h]
   char *v57; // [esp+B4h] [ebp+6Ah]
   uint16_t v58; // [esp+B8h] [ebp+6Eh]
   uint16_t v59; // [esp+BCh] [ebp+72h]
@@ -2895,16 +2874,16 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1++;
+    v2 = v1++;
     word_19B820[v2] = 0;
   }
-  while ( (int16_t)v1 < 14 );
+  while ( v1 < 14 );
   word_19B826 = 1;
-  LoadRacePresets_5BC74(v1, 0);
+  LoadRacePresets_5BC74();
   sub_5C25B();
   SetPageBack_124D7A();
   v3 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
-  ServiceAudioTick_FE8BE(v3, 0, v3, a1);
+  ServiceAudioTick_FE8BE(v3);
   FlicDraw_12A478(0, 0, v3);
   v4 = CopyBackToOff_124E36();
   if ( (uint8_t)gameMode_199F3A > 1u )
@@ -2913,17 +2892,16 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   }
   else
   {
-    v4 = (void *)AddHotKey_114C72(asc_178F88, 0);
+    v4 = (void *)AddHotKey_114C72(asc_178F88);
     v59 = (unsigned int)v4;
   }
-  ServiceAudioTick_FE8BE((int)v4, 0, v3, a1);
+  ServiceAudioTick_FE8BE((int)v4);
   LOWORD(v60) = 0;
   do
   {
     v5 = (int16_t *)(2 * (int16_t)v60);
     v56 = 48 * ((int16_t)v60 % 7) + 90;
     v6 = dword_19B7A4[(int16_t)v60];
-    v7 = (int)&unk_178F8A;
     v8 = 48 * ((int16_t)v60 % 7) + 90;
     v9 = 126 * ((int16_t)v60 / 7) + 351;
     LOWORD(v60) = v60 + 1;
@@ -2941,10 +2919,9 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
   word_19B858 = 0;
   SetPageOff_124D41();
   DrawRaceSelectScreen_5BD97();
-  v10 = 255;
   SetPaletteDarkness_132C80(100);
   v11 = ClearPaletteChanged_131922(0, 255);
-  TogglePagesWithAudio_1077D(v11, 255, (int)&unk_178F8A, v5);
+  TogglePagesWithAudio_1077D(v11);
   FadeIn_C5C44();
   v47 = base;   /* vlna 69: spillnuty EAX, viz komentar u hlavicky */
   v57 = (char *)(v47 + 21);
@@ -2959,7 +2936,7 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
     {
       ClearFields_11C2F0();
       DeactivateAutoFunction_119281();
-      ReleaseBlock_1113CC(mainPool_192ED4, 1);
+      ReleaseBlock_1113CC(mainPool_192ED4);
       FadeOut_C5BB9();
       /* vlna 75: navesti LABEL_95 uz nikdo nepouziva */
       // vlna 70: `JUMPOUT(0x5BD91)` je NO-OP - obrazovka vyberu rasy se
@@ -2967,41 +2944,36 @@ int RaceSelectScreen_5C510_131(int base, int16_t *a1)
       // loc_5BD91 = `pop edi/esi/edx/ecx/ebx / retn`, tedy navrat.
       return 1;   /* vlna 75: asm `mov edx, 1` -> `mov eax, edx` */
     }
-    v61 = GetInput_1171AB(v12, v10, v7, v6);
+    v61 = GetInput_1171AB(v6);
     word_19B85A = (uint16_t)GetHoverField_114177() - v50[0];
     if ( (uint16_t)word_19B85A >= 0xEu )
       word_19B85A = word_19B858;
     LOWORD(v60) = 0;
     while ( (int16_t)v60 < 13 )
     {
-      v10 = v61;
       if ( (_WORD)v61 == v50[(int16_t)v60] && !byte_19B848[(int16_t)v60] )
       {
         if ( word_19B856 )
         {
-          if ( (uint8_t)gameMode_199F3A > 1u && !sub_FBEE1(v60, v61, v7, v5) )
+          if ( (uint8_t)gameMode_199F3A > 1u && !sub_FBEE1(v60) )
           {
 LABEL_58:
             LoadKenText_58F1E(72, v48, 100);
             ShowMessage_77423((int)v48);
             SetPageBack_124D7A();
             v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
-            v10 = 0;
             FlicDraw_12A478(0, 0, v7);
             CopyBackToOff_124E36();
             goto LABEL_59;
           }
           v6 = (int16_t)v60;
-          v7 = 31;
           MemCopy_12779E(v54, (_BYTE *)dword_19B7DC[(int16_t)v60], 0x1Fu);
-          v10 = v47;
           *(_BYTE *)(v47 + 37) = v60;
           v46 = v57;
           strcpy(v57, (char *)dword_192630[v6]);
-          v5 = (int16_t *)v46;
           DeactivateAutoFunction_119281();
           ClearFields_11C2F0();
-          v29 = CustomRaceScreen_5A3BC(v47, v47, 31, v6);   /* vlna 70: `cmp ax, 1` v asm */
+          v29 = CustomRaceScreen_5A3BC(v47, v6);   /* vlna 70: `cmp ax, 1` v asm */
           if ( (_WORD)v29 == 1 )
           {
             v58 = v29;
@@ -3013,8 +2985,8 @@ LABEL_58:
               byte_19B848[(int16_t)v60] = 0;
             else
               sub_FBF76(v60);
-            v30 = ReleaseBlock_1113CC(mainPool_192ED4, v47);
-            LoadRacePresets_5BC74((int)v30, v47);
+            v30 = ReleaseBlock_1113CC(mainPool_192ED4);
+            LoadRacePresets_5BC74();
             SetPageBack_124D7A();
             v31 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v31);
@@ -3022,7 +2994,7 @@ LABEL_58:
             if ( (uint8_t)gameMode_199F3A > 1u )
               v59 = -1000;
             else
-              v59 = AddHotKey_114C72(asc_178F88, 0);
+              v59 = AddHotKey_114C72(asc_178F88);
             LOWORD(v60) = 0;
             do
             {
@@ -3042,9 +3014,7 @@ LABEL_58:
                                                        40);
             }
             while ( (int16_t)v60 < 13 );
-            v7 = (int)&unk_178F8A;
             v6 = dword_19B7D8;
-            v10 = 2;
             v52 = AddToggleButtonField_11523B(
                     477,
                     378,
@@ -3060,7 +3030,7 @@ LABEL_58:
         }
         else
         {
-          if ( (uint8_t)gameMode_199F3A > 1u && !sub_FBEE1(v60, v61, v7, v5) )
+          if ( (uint8_t)gameMode_199F3A > 1u && !sub_FBEE1(v60) )
             goto LABEL_58;
           MarkTime_12C2A0();
           v14 = (int16_t)v60;
@@ -3070,18 +3040,17 @@ LABEL_58:
           *(_BYTE *)(v47 + 37) = v60;
           v45 = (int16_t *)v57;
           strcpy(v57, (char *)dword_192630[v14]);
-          v5 = v45;
           DeactivateHelpList_1196F7();
           do
           {
-            v15 = RaceNameScreen_5D2BB(v55, (int16_t)v60, v45);
+            v15 = RaceNameScreen_5D2BB(v55, v60);
             v16 = v15;
             v6 = v15;
             SetPageBack_124D7A();
             v17 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v17);
             v18 = CopyBackToOff_124E36();
-            TogglePagesWithAudio_1077D((int)v18, 0, v17, v45);
+            TogglePagesWithAudio_1077D((int)v18);
             word_19B858 = v60;
             if ( v16 == 1 )
             {
@@ -3094,10 +3063,10 @@ LABEL_58:
               // ktera vraci zpet na vyber rasy - a protoze `sub_5D03C` pred
               // odchodem stmiva paletu (`SetMouseList_123E6C`) a tahle vetev uz zadny
               // fade-in nedela, byla obrazovka pokazde tmavsi.
-              v19 = sub_5D03C(v53, 0, v17);
+              v19 = sub_5D03C(v53);
               v6 += v19;
               if ( (_WORD)v6 != 2 )
-                LoadRacePresets_5BC74(v19, 0);   /* wave 184: 5C7E8 - eax is still the sub_5D03C result */
+                LoadRacePresets_5BC74();   /* wave 184: 5C7E8 - eax is still the sub_5D03C result */
             }
           }
           while ( (_WORD)v6 == 1 );
@@ -3107,11 +3076,10 @@ LABEL_58:
             v10 = 1;
             do
             {
-              v7 = (int16_t)v10;
-              v21 = &v20[(int16_t)v10];
+              v21 = &v20[v10];
               if ( *v21 )
               {
-                v7 = 3 * (int16_t)v10;
+                v7 = 3 * v10;
                 v6 = (char)*v21;
                 LOBYTE(v7) = byte_17D1F9[v6 + v7];
                 *v21 = v7;
@@ -3122,7 +3090,7 @@ LABEL_58:
               }
               ++v10;
             }
-            while ( (int16_t)v10 < 10 );
+            while ( v10 < 10 );
             v58 = 1;
             byte_19B848[(int16_t)v60] = 1;
           }
@@ -3141,23 +3109,21 @@ LABEL_58:
             v23 = 0;
             do
             {
-              v24 = (int16_t)v23++;
+              v24 = v23++;
               word_19B820[v24] = 0;
             }
-            while ( (int16_t)v23 < 14 );
+            while ( v23 < 14 );
             word_19B820[word_19B85A] = 1;
             if ( (uint8_t)gameMode_199F3A > 1u )
               v59 = -1000;
             else
-              v59 = AddHotKey_114C72(asc_178F88, v23);
+              v59 = AddHotKey_114C72(asc_178F88);
             LOWORD(v60) = 0;
             do
             {
               v5 = (int16_t *)(2 * (int16_t)v60);
               v56 = 48 * ((int16_t)v60 % 7) + 90;
               v6 = dword_19B7A4[(int16_t)v60];
-              v7 = (int)&unk_178F8A;
-              v25 = v56;
               v26 = 126 * ((int16_t)v60 / 7) + 351;
               LOWORD(v60) = v60 + 1;
               *(_WORD *)((char *)v50 + (_DWORD)v5) = AddToggleButtonField_11523B(
@@ -3172,8 +3138,7 @@ LABEL_58:
             while ( (int16_t)v60 < 14 );
             SetPageOff_124D41();
             DrawRaceSelectScreen_5BD97();
-            TogglePagesWithAudio_1077D(0, v25, (int)&unk_178F8A, v5);
-            v10 = 2;
+            TogglePagesWithAudio_1077D(0);
             AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
           }
         }
@@ -3187,20 +3152,17 @@ LABEL_59:
       {
         ClearFields_11C2F0();
         DeactivateAutoFunction_119281();
-        ReleaseBlock_1113CC(mainPool_192ED4, v10);
+        ReleaseBlock_1113CC(mainPool_192ED4);
         return 0;   /* vlna 75: asm `xor edx, edx` */
       }
       word_19B856 = 0;
       RestoreFieldCount_119400(v51);
-      v7 = (int)&unk_178F8A;
-      v10 = 378;
       v6 = dword_19B7D8;
       v52 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B7D8, (int)&unk_19B83A, &unk_178F8A, 40);
     }
     v12 = v61;
     if ( (_WORD)v61 == v52 )
     {
-      v10 = (int)aRb_0;
     v12 = fopen(aLastraceRac, aRb);
       v35 = v12;
       v5 = (int16_t *)v12;
@@ -3213,17 +3175,15 @@ LABEL_59:
           v6 = v35;
           fread(v62, 1, 1, v35);
           *(_BYTE *)(v47 + 37) = v62[0];
-          if ( (uint8_t)gameMode_199F3A <= 1u || sub_FBEE1(v60, v47, 1, v5) )
+          if ( (uint8_t)gameMode_199F3A <= 1u || sub_FBEE1(v60) )
           {
-            v7 = 1;
-            v10 = 15;
             v6 = (int)v5;
             fread(v57, 15, 1, v5);
             DeactivateAutoFunction_119281();
             ClearFields_11C2F0();
             word_19B858 = v62[0];
             fclose(v5);
-            v29 = CustomRaceScreen_5A3BC(v47, 15, 1, (int)v5);   /* vlna 70 */
+            v29 = CustomRaceScreen_5A3BC(v47, (int)v5);   /* vlna 70 */
             if ( v29 == 1 )   /* wave 184: 5CD0E cmp ax, 1 */
             {
               v12 = v62[0];
@@ -3236,8 +3196,8 @@ LABEL_59:
                 byte_19B848[v62[0]] = 0;
               else
                 sub_FBF76(v62[0]);
-              v39 = ReleaseBlock_1113CC(mainPool_192ED4, 15);
-              LoadRacePresets_5BC74((int)v39, 15);
+              v39 = ReleaseBlock_1113CC(mainPool_192ED4);
+              LoadRacePresets_5BC74();
               SetPageBack_124D7A();
               v40 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
               FlicDraw_12A478(0, 0, v40);
@@ -3245,7 +3205,7 @@ LABEL_59:
               if ( (uint8_t)gameMode_199F3A > 1u )
                 v59 = -1000;
               else
-                v59 = AddHotKey_114C72(asc_178F88, 0);
+                v59 = AddHotKey_114C72(asc_178F88);
               LOWORD(v60) = 0;
               do
               {
@@ -3265,9 +3225,7 @@ LABEL_59:
                                                          40);
               }
               while ( (int16_t)v60 < 13 );
-              v7 = (int)&unk_178F8A;
               v6 = dword_19B7D8;
-              v10 = 2;
               v52 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B7D8, (int)&unk_19B83A, &unk_178F8A, 40);
               AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
               v12 = sub_5C25B();
@@ -3281,7 +3239,6 @@ LABEL_59:
             ShowMessage_77423((int)v48);
             SetPageBack_124D7A();
             v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
-            v10 = 0;
             FlicDraw_12A478(0, 0, v7);
             v12 = (int)CopyBackToOff_124E36();
           }
@@ -3293,13 +3250,10 @@ LABEL_59:
         LOWORD(v12) = RestoreFieldCount_119400(v51);
         if ( v35 )
         {
-          v10 = 378;
           v36 = 477;
           v6 = dword_19B840;
-          v7 = (int)&currentScreen_199A08;
           if ( (char)currentScreen_199A08 < 15 )   /* 1.50 5CC51: loc_F4F8D - the 1.40 source already has it */
           {
-            v7 = (int)&unk_178F8A;
             v36 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B840, (int)&unk_19B83A, &unk_178F8A, 40);
           }
           v52 = v36;
@@ -3319,14 +3273,13 @@ LABEL_59:
         v6 = 479;
         Fill_128C32(0, 0, 639, 479, 0);
         v7 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
-        v10 = 0;
         FlicDraw_12A478(0, 0, v7);
         CopyBackToOff_124E36();
         word_19994C = 0;
       }
       SetPageOff_124D41();
       DrawRaceSelectScreen_5BD97();
-      v12 = TogglePagesWithAudio_1077D(0, v10, v7, v5);
+      v12 = TogglePagesWithAudio_1077D(0);
     }
   }
 }
@@ -3381,7 +3334,7 @@ void sub_5CF37()
 // smycka `do { ... } while (v36 == 1)` v CustomRaceScreen_5A3BC nikdy neukoncila a hra
 // se po vyberu barvy vlajky vratila na obrazovku vlastnosti rasy misto
 // toho, aby zacala generovat vesmir.
-int sub_5D03C(int16_t *a1, int a2, int a3)
+int sub_5D03C(int16_t *a1)
 {
   int v4; // ebx
   int v5; // eax
@@ -3391,7 +3344,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   int v9; // esi
   int16_t v10; // ax
   int16_t v11; // dx
-  unsigned int v12; // eax
+  int16_t v12; // eax
   int16_t v13; // si
   int16_t v14; // cx
   char v18[96]; // [esp+0h] [ebp-74h] BYREF
@@ -3401,18 +3354,17 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   int16_t i; // [esp+6Ch] [ebp-8h]
   uint16_t v23; // [esp+70h] [ebp-4h]
 
-  TogglePagesWithAudio_1077D((int)a1, a2, a3, a1);
+  TogglePagesWithAudio_1077D((int)a1);
   v4 = lbxCachePool_193174;
   v5 = LbxCacheLoad_127C27(aRaceselLbx_0, 32, lbxCachePool_193174);
   v6 = FlicUnpackIfNeeded_12B79D(v5);
-  TogglePagesWithAudio_1077D(v6, 32, v4, a1);
+  TogglePagesWithAudio_1077D(v6);
   v23 = 0;
   AssignAutoFunction_1191CA(sub_5CF37, 2);
   word_192C80[0] = 676;
   word_192C82[0] = 0;
   word_192C84[0] = 0;
   word_192C86[0] = 639;
-  v7 = 1;
   word_192C88[0] = 479;
   SetHelpList_1196B8((int)word_192C80, 1);
   while ( !v23 )
@@ -3444,14 +3396,14 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
       }
     }
     i = 0;
-    v12 = AddHotKey_114C72(asc_178F88, v7);
+    v12 = AddHotKey_114C72(asc_178F88);
     v13 = v12;
-    v14 = GetInput_1171AB(v12, v7, v4, v8);
+    v14 = GetInput_1171AB(v8);
     do
     {
       if ( v14 == *(int16_t *)&v18[2 * i + 80] )
       {
-        if ( (uint8_t)gameMode_199F3A <= 1u || sub_FBE75(i, a1) )
+        if ( (uint8_t)gameMode_199F3A <= 1u || sub_FBE75(i) )
         {
           *(_BYTE *)a1 = i;
           v23 = 1;
@@ -3460,7 +3412,6 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
         else
         {
           v4 = 80;
-          v7 = (int)v18;
           LoadKenText_58F1E(105, v18, 80);
           ShowMessage_77423((int)v18);
         }
@@ -3479,7 +3430,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
     {
       SetPageOff_124D41();
       sub_5CF37();
-      TogglePagesWithAudio_1077D(0, v7, v4, a1);
+      TogglePagesWithAudio_1077D(0);
     }
   }
   ClearFields_11C2F0();
@@ -3488,7 +3439,7 @@ int sub_5D03C(int16_t *a1, int a2, int a3)
   SetMouseList_123E6C(waitMouseList_17CF82, 1);
   SetPageOff_124D41();
   sub_5CF37();
-  TogglePagesWithAudio_1077D(0, 1, v4, a1);
+  TogglePagesWithAudio_1077D(0);
   return 1;   /* vlna 75: asm `mov eax, 1`, pak locret_5BD90 */
 }
 
@@ -3511,7 +3462,7 @@ int DrawRaceNameScreen_5D273()
 
 
 //----- (0005D2BB) --------------------------------------------------------
-int RaceNameScreen_5D2BB(char *a1, int a2, int16_t *a3)
+int RaceNameScreen_5D2BB(char *a1, int16_t a2)
 {
   int v3 = 0; // eax
   int16_t v4; // ax
@@ -3524,9 +3475,9 @@ int RaceNameScreen_5D2BB(char *a1, int a2, int16_t *a3)
   char v13[20]; // [esp+54h] [ebp-14h] BYREF
 
   LOWORD(v3) = ClearFields_11C2F0();
-  TogglePagesWithAudio_1077D(v3, a2, a2, a3);
+  TogglePagesWithAudio_1077D(v3);
   AssignAutoFunction_1191CA(DrawRaceNameScreen_5D273, 1);
-  MarkBlock_1112EC(mainPool_192ED4, 1);
+  MarkBlock_1112EC(mainPool_192ED4);
   v4 = Random_1247A0(8u);
   dword_19B81C = (int)LbxReloadNextRecords_126C37(aRacenameLbx_0, 0, mainPool_192ED4, (int16_t)(8 * a2 + v4 - 1), 1u, 20);
   strcpy(v13, (char *)dword_19B81C);
@@ -3540,7 +3491,7 @@ int RaceNameScreen_5D2BB(char *a1, int a2, int16_t *a3)
   if ( !*(_BYTE *)dword_19B81C )
     v7 = v13;
   strcpy(a1, v7);
-  ReleaseBlock_1113CC(mainPool_192ED4, v8);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   ClearFields_11C2F0();
   return v8;
 }

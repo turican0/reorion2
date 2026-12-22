@@ -7,7 +7,6 @@
 
 int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
 {
-  int v3; // edx
   int result; // eax
   char *v6; // [esp+8h] [ebp-30h]
   int v7; // [esp+14h] [ebp-24h]
@@ -65,7 +64,6 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
   v11 = a3->height + a2 - 1;
   if ( (a3->unknown11 & 0x10) != 0 )
     sub_12AE00();
-  v3 = (int)(intptr_t)curFlic_1BC2A8;
   v8 = (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   if ( clippingEnabled_1845D8 )
   {
@@ -102,7 +100,6 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
     {
       if ( dword_1BBA28 >= 2 )
       {
-        v3 = a2;
         sub_138CEE(a1, a2, v12, v11);
       }
       switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -120,9 +117,9 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
             sub_14861D(a1, a2, (char *)v8);
           break;
         case 2:
-          ExitWithMessage_126487(aScreenBackgrou_0, v3);
+          ExitWithMessage_126487(aScreenBackgrou_0);
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }
@@ -138,7 +135,6 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
       result = (int)(intptr_t)curFlic_1BC2A8;
       if ( !(uint16_t)curFlic_1BC2A8->height )
         return result;
-      v3 = a2;
       sub_138CEE(a1, a2, curFlic_1BC2A8->width + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
     }
     if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
@@ -160,7 +156,7 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
             sub_138CEE(0, 0, 639, 479);
           break;
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }
@@ -185,7 +181,7 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
             sub_138CEE(0, 0, 639, 479);
           break;
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }
@@ -849,7 +845,6 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
 {
   int v3 = 0; // edx
   int v4 = 0; // edx
-  int v5; // edx
   int v6; // [esp+8h] [ebp-24h]
   int16_t v8; // [esp+1Ch] [ebp-10h]
   int16_t v9; // [esp+20h] [ebp-Ch]
@@ -892,7 +887,6 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         v8 = dword_1BBA52;
     }
   }
-  v5 = (int)(intptr_t)curFlic_1BC2A8;
   v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 4 * curFlic_1BC2A8->unknown4 + 12);
   if ( v9 )
   {
@@ -900,7 +894,6 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
     {
       if ( dword_1BBA28 >= 2 )
       {
-        v5 = (int16_t)a2;
         sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
       }
       switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -909,11 +902,11 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
           sub_12BC0B(v10, a2, v6);
           break;
         case 1:
-          ExitWithMessage_126487(aRemapDrawNotSu_7, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_7);
         case 2:
-          ExitWithMessage_126487(aRemapDrawNotSu_8, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_8);
         case 3:
-          ExitWithMessage_126487(aRemapDrawNotSu_6, v5);
+          ExitWithMessage_126487(aRemapDrawNotSu_6);
         default:
           break;
       }
@@ -923,7 +916,6 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
   {
     if ( dword_1BBA28 >= 2 )
     {
-      v5 = (int16_t)a2;
       sub_138CEE(v10, (int16_t)a2, (int16_t)v11, v8);
     }
     switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -932,11 +924,11 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
         sub_12BAEB(v10, a2, v6);
         break;
       case 1:
-        ExitWithMessage_126487(aRemapDrawNotSu_4, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_4);
       case 2:
-        ExitWithMessage_126487(aRemapDrawNotSu_5, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_5);
       case 3:
-        ExitWithMessage_126487(aRemapDrawNotSu_6, v5);
+        ExitWithMessage_126487(aRemapDrawNotSu_6);
       default:
         break;
     }

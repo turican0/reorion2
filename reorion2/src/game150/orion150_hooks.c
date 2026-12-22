@@ -312,7 +312,7 @@ int sub_112399(int a1)
 int16_t GetResearchPerScientist_DFDC6(const type_colony *colony, int player, type_production *production)
 {
   if ( !g_orion150 )
-    return GetResearchPerScientist_DFDC6_131(colony, player, production);
+    return GetResearchPerScientist_DFDC6_131(colony, production);
   return sub_1E9727((int)(intptr_t)colony, player, (int)(intptr_t)production, (_WORD *)production);
 }
 
@@ -354,11 +354,11 @@ int sub_CD435(int16_t *a1)
 
 //----- (001E3A3A) --------------------------------------------------------
 /* edx = buffer 1E39FE unless byte_199CB4 == 1 and gameMode_199F3A > 1 */
-void sub_98282(int a1, int a2, int a3)
+void sub_98282(int a2, int a3)
 {
   if ( g_orion150 && !(byte_199CB4 == 1 && (int8_t)gameMode_199F3A > 1) )
     a2 = (int)(intptr_t)ECODE150(0x1E39FE);
-  sub_98282_131(a1, a2, a3);
+  sub_98282_131(a2, a3);
 }
 
 //----- (001E3A0A) --------------------------------------------------------
@@ -387,11 +387,11 @@ int16_t sub_82DFF(int16_t *a1, int16_t *a2, int a3)
 
 //----- (001E4EF2) --------------------------------------------------------
 /* dword 1E4EEE = randomSeed_1B9E34 / jmp sub_FC470 */
-void sub_FC470(int a1, int a2, int a3, int a4)
+void sub_FC470(int a4)
 {
   if ( g_orion150 )
     *(int32_t *)ECODE150(0x1E4EEE) = randomSeed_1B9E34;
-  sub_FC470_131(a1, a2, a3, a4);
+  sub_FC470_131(a4);
 }
 
 //----- (001E1B05) --------------------------------------------------------
@@ -451,10 +451,10 @@ void sub_ECBF7(int a1, int a2)
 
 //----- (001E4B27) --------------------------------------------------------
 /* only while byte 1E4AE7 == 0 */
-void sub_EAAA1(int a1, int a2, int a3)
+void sub_EAAA1(int a1, int a2)
 {
   if ( !g_orion150 || !*ECODE150(0x1E4AE7) )
-    sub_EAAA1_131(a1, a2, a3);
+    sub_EAAA1_131(a1, a2);
 }
 
 //----- (001E2A07) --------------------------------------------------------
@@ -729,7 +729,7 @@ void Hook150_1E2A62(int value, int tech)
 void Hook150_1E2A20(int player, int b)
 {
   if ( g_orion150 )
-    sub_1E96EB(player, b, 0, (uint16_t)sub_E9871(dword_1E2A1C, (uint8_t (*)(int))sub_1E2A48, 0, 0));
+    sub_1E96EB(player, b, 0, (uint16_t)sub_E9871(dword_1E2A1C, (uint8_t (*)(int))sub_1E2A48, 0));
 }
 
 //----- (001E43B0) --------------------------------------------------------
@@ -789,9 +789,9 @@ void TrimPlanets_8BC39(int a1)
 
 //----- (001E2945) --------------------------------------------------------
 /* call sub_85FF2 / bytes +30h and +321h of the current player's record = 0 */
-void sub_85FF2(int a1)
+void sub_85FF2(void)
 {
-  sub_85FF2_131(a1);
+  sub_85FF2_131();
   if ( g_orion150 )
   {
     uint8_t *p = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
@@ -839,10 +839,10 @@ void sub_755D2(void)
 
 //----- (001E3457) --------------------------------------------------------
 /* only with numFleetHeads_199A02 */
-void sub_745A5(int a1, int a2)
+void sub_745A5(void)
 {
   if ( !g_orion150 || numFleetHeads_199A02 )
-    sub_745A5_131(a1, a2);
+    sub_745A5_131();
 }
 
 //----- (001E38A3) --------------------------------------------------------
@@ -899,9 +899,9 @@ int sub_35C3A(int result)
 
 //----- (001E1914) --------------------------------------------------------
 /* call sub_35821 / sub_1E893F(eax) / eax unchanged */
-int sub_35821(int a1, int a2, int a3, int a4)
+int sub_35821(int a1, int a2, int a4)
 {
-  int r = sub_35821_131(a1, a2, a3, a4);
+  int r = sub_35821_131(a1, a2, a4);
 
   if ( !g_orion150 )
     return r;
@@ -912,19 +912,19 @@ int sub_35821(int a1, int a2, int a3, int a4)
 //----- (001E2906) --------------------------------------------------------
 /* eax = 1 for ResearchScreen_10DC12; a changed byte +321h of the current player's record clears byte +30h
    (not at 10DB96) */
-void ResearchScreen_10DC12(int a1, int a2, int a3, int16_t *a4)
+void ResearchScreen_10DC12(int a1)
 {
   uint8_t *p;
   uint8_t c;
 
   if ( !g_orion150 )
   {
-    ResearchScreen_10DC12_131(a1, a2, a3, a4);
+    ResearchScreen_10DC12_131(a1);
     return;
   }
   p = (uint8_t*)players_197F98 + 3753 * currentPlayer_19999C;
   c = p[0x321];
-  ResearchScreen_10DC12_131(1, a2, a3, a4);
+  ResearchScreen_10DC12_131(1);
   if ( p[0x321] != c )
     p[0x30] = 0;
 }
@@ -966,11 +966,11 @@ void sub_A432F(int a1, int a2, int a3, uint16_t *a4, uint16_t *a5, uint16_t *a6,
 
 //----- (001E4BE0) --------------------------------------------------------
 /* pusha / call sub_22A3A7 / popa / jmp RaceSelectScreen_5C510 (not at FAAF6) */
-int RaceSelectScreen_5C510(int base, int16_t *a1)
+int RaceSelectScreen_5C510(int base)
 {
   if ( g_orion150 )
     sub_22A3A7(0, 0, 0);
-  return RaceSelectScreen_5C510_131(base, a1);
+  return RaceSelectScreen_5C510_131(base);
 }
 
 //----- (001E113C) --------------------------------------------------------
@@ -1130,17 +1130,17 @@ void Hook150_1FBD3B(void)
 
 //----- (001E01E1) --------------------------------------------------------
 /* sub_2027EB(eax), call HandleBuildListClick_B2542, sub_AFF9E; a changed word_1828A8 -> ClearFields_11C2F0, sub_B3E7A */
-void HandleBuildListClick_B2542(int16_t *a1, int16_t *a2, int a3)
+void HandleBuildListClick_B2542(int16_t *a1, int16_t *a2)
 {
   int16_t w;
 
   if ( !g_orion150 )
   {
-    HandleBuildListClick_B2542_131(a1, a2, a3);
+    HandleBuildListClick_B2542_131(a1, a2);
     return;
   }
   sub_2027EB((int64_t)(uint32_t)(uintptr_t)a1, 0, 0, 0);
-  HandleBuildListClick_B2542_131(a1, a2, a3);
+  HandleBuildListClick_B2542_131(a1, a2);
   w = word_1828A8;
   sub_AFF9E();
   if ( w != word_1828A8 )
@@ -1168,7 +1168,7 @@ void RollLeaderOffer_97A66(int a1)
 int16_t ApplyCheatCode_82809(int a1, char *a2)
 {
   if ( !g_orion150 )
-    return ApplyCheatCode_82809_131(a1, a2);
+    return ApplyCheatCode_82809_131(a1);
   sub_229EC7((char *)(intptr_t)a1, (int)(intptr_t)a2, 0, 0);   /* edx = the text, back to ApplyCheatCode_82809 */
   return 0;
 }
@@ -1179,7 +1179,7 @@ void sub_E36DF(char *a1, int a2)
 {
   if ( !g_orion150 )
   {
-    sub_E36DF_131(a1, a2);
+    sub_E36DF_131(a1);
     return;
   }
   sub_1EADBB((int16_t *)a1, a2, 0, 0);
@@ -1324,24 +1324,24 @@ _BOOL1 Hook150_1E22FC(int a1, int a2)
 /* replaces sub_455A4: sub_1FB0DB (no register arguments) */
 int Hook150_1E17BD(int a1, int a2)
 {
-  return g_orion150 ? sub_1FB0DB(a1, a2) : sub_455A4(a1, a2);
+  return g_orion150 ? sub_1FB0DB(a1, a2) : sub_455A4(a2);
 }
 
 //----- (001E17C7) --------------------------------------------------------
 /* replaces sub_455A4: sub_1FB0EB */
 int Hook150_1E17C7(int a1, int a2)
 {
-  return g_orion150 ? sub_1FB0EB(a1, a2) : sub_455A4(a1, a2);
+  return g_orion150 ? sub_1FB0EB(a1, a2) : sub_455A4(a2);
 }
 
 //----- (001E0249) --------------------------------------------------------
 /* GetInput_1171AB again while sub_229DBF(its result) */
-int Hook150_1E0249(int a1, int a2, int a3, int a4)
+int Hook150_1E0249(int a4)
 {
   int r;
 
   do
-    r = GetInput_1171AB(a1, a2, a3, a4);
+    r = GetInput_1171AB(a4);
   while ( g_orion150 && sub_229DBF((int64_t)(uint32_t)r, 0, 0, 0) );
   return r;
 }
@@ -1711,7 +1711,7 @@ int Hook150_1E079A(int a1, int a2)
 /* call AddHotKey_114C72 / sub_1E6F3F */
 unsigned int Hook150_1E0238(uint8_t *a1, int a2)
 {
-  unsigned int r = AddHotKey_114C72(a1, a2);
+  unsigned int r = AddHotKey_114C72(a1);
 
   if ( g_orion150 )
     sub_1E6F3F(0, a2);
@@ -1734,7 +1734,7 @@ int16_t Hook150_1E3D80(int a1)
 
 //----- (001E1971) --------------------------------------------------------
 /* byte 1E1932 1 -> 2 with eax, edx kept in 1E1933, 1E1937 */
-void Hook150_1E1971(int a1, unsigned int a2, int a3)
+void Hook150_1E1971(int a1, unsigned int a2)
 {
   if ( g_orion150 && *ECODE150(0x1E1932) == 1 )
   {
@@ -1742,16 +1742,16 @@ void Hook150_1E1971(int a1, unsigned int a2, int a3)
     *(int32_t *)ECODE150(0x1E1933) = a1;
     *(uint32_t *)ECODE150(0x1E1937) = a2;
   }
-  RemoveColonyBuilding_145EA(a1, a2, a3);
+  RemoveColonyBuilding_145EA(a1, a2);
 }
 
 //----- (001E1526) --------------------------------------------------------
 /* byte_199CB4 -> sub_5F2F6 instead of sub_58387 */
-int Hook150_1E1526(int a1, int a2, int a3, int a4)
+int Hook150_1E1526(int a1, int a4)
 {
   if ( g_orion150 && byte_199CB4 )
-    return sub_5F2F6(a1, a2, a3, a4);
-  return sub_58387(a1, a2, a3, a4);
+    return sub_5F2F6(a1, a4);
+  return sub_58387(a1, a4);
 }
 
 //----- (001E10F7) --------------------------------------------------------
@@ -1851,7 +1851,7 @@ int Hook150_1EE553(int a1, int a2, int a3)
 /* replaces sub_11ADB4 */
 int Hook150_1E6F7F(int a1, int a2)
 {
-  return g_orion150 ? sub_1E6F7F(0, a2) : sub_11ADB4(a1, a2);
+  return g_orion150 ? sub_1E6F7F(0, a2) : sub_11ADB4(a1);
 }
 
 //----- (001E04DF) --------------------------------------------------------
@@ -1865,9 +1865,9 @@ void Hook150_1E04DF(void)
 
 //----- (001E38B2) --------------------------------------------------------
 /* call ShowLeaderDialog_94B3A; ax -> sub_1FD613(byte_199F15, -1) */
-int Hook150_1E38B2(int a1, unsigned int a2, int a3, int16_t *a4, int a5)
+int Hook150_1E38B2(int a1, unsigned int a2, int a5)
 {
-  int r = ShowLeaderDialog_94B3A(a1, a2, a3, a4, a5);
+  int r = ShowLeaderDialog_94B3A(a1, a2, a5);
 
   if ( g_orion150 && (int16_t)r )
     sub_1FD613((int8_t)byte_199F15, -1);
@@ -1894,9 +1894,9 @@ int Hook150_1E30F6(void)
 
 //----- (001E3103) --------------------------------------------------------
 /* call GetInput_1171AB; byte 23F0D6 -> sub_1E9C6F(its result) */
-int Hook150_1E3103(int a1, int a2, int a3, int a4)
+int Hook150_1E3103(int a4)
 {
-  int r = GetInput_1171AB(a1, a2, a3, a4);
+  int r = GetInput_1171AB(a4);
 
   if ( g_orion150 && *ESEG150(0x23F0D6) )
     sub_1E9C6F(r, 0, 0, 0);
@@ -1913,17 +1913,17 @@ uint8_t *Hook150_Ecode(uint32_t addr)
    then sub_1E711F */
 void Hook150_1E0380(void)
 {
-  sub_1691E7((int *)&dword_199CB6, 0);
+  sub_1691E7((int *)&dword_199CB6);
   sub_1E711F();
 }
 
 //----- (001E12FB) --------------------------------------------------------
 /* pusha / sub_1E80C7 / popa / jmp FE8BE */
-int Hook150_1E12FB(int a1, int a2, int a3, int16_t *a4)
+int Hook150_1E12FB(int a1)
 {
   if ( g_orion150 )
     sub_1E80C7();
-  return ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  return ServiceAudioTick_FE8BE(a1);
 }
 
 //----- (001E19B1) --------------------------------------------------------
@@ -2028,28 +2028,32 @@ void Hook150_1E21E5(int a4)
 {
   sub_3891E(a4);
   if ( g_orion150 )
-    RedrawCombatScreen_2C601(sub_4588C((int16_t)a4), a4);
+  {
+    int r = sub_4588C((int16_t)a4);
+
+    RedrawCombatScreen_2C601(a4);
+  }
 }
 
 //----- (001E1A24) --------------------------------------------------------
 /* 43078: pusha / sub_1E7F27(di) / popa / call FE8BE */
-int Hook150_1E1A24(int a1, int a2, int a3, int16_t *a4, int di)
+int Hook150_1E1A24(int a1, int di)
 {
   if ( g_orion150 )
     sub_1E7F27((int16_t)di);
-  return ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  return ServiceAudioTick_FE8BE(a1);
 }
 
 //----- (001E1788) --------------------------------------------------------
 /* 4319C: dword 23FDAA = lea [ebp+4Ah] (a local of TacticalCombatLoop_42F7F), sub_1E8717, jmp FE8BE */
-int Hook150_1E1788(int a1, int a2, int a3, int16_t *a4, uint8_t *var4A)
+int Hook150_1E1788(int a1, uint8_t *var4A)
 {
   if ( g_orion150 )
   {
     *(uint32_t *)ESEG150(0x23FDAA) = (uint32_t)(uintptr_t)var4A;
     sub_1E8717();
   }
-  return ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  return ServiceAudioTick_FE8BE(a1);
 }
 
 //----- (001E1AAF) --------------------------------------------------------
@@ -2324,9 +2328,9 @@ int Hook150_1E3A6B(int a2, uint16_t *a3)
 
 //----- (001E3906) --------------------------------------------------------
 /* 9893F, 989F7 (1E3923): call ShowLeaderDialog_94B3A; ax -> sub_1FD613(ecx, word [ebp+14Eh] / -1) */
-int Hook150_1E3906(int a1, unsigned int a2, int a3, int16_t *a4, int a5, int ecx, int arg)
+int Hook150_1E3906(int a1, unsigned int a2, int a5, int ecx, int arg)
 {
-  int r = ShowLeaderDialog_94B3A(a1, a2, a3, a4, a5);
+  int r = ShowLeaderDialog_94B3A(a1, a2, a5);
 
   if ( g_orion150 && (int16_t)r )
     sub_1FD613(ecx, arg);
@@ -2823,11 +2827,11 @@ uint32_t *LbxLoadEntry_126CEB(const char *a1, int a2, void *a3, int a4)
 }
 
 //----- (001E0662) --------------------------------------------------------
-int sub_127233(const char *a1, int a2, void *a3, int a4)
+int sub_127233(const char *a1, int a2, int a4)
 {
   if ( g_orion150 )
     a1 = (const char *)(intptr_t)sub_1EC7CF((int)(intptr_t)a1);   /* 1.50 code: int addresses */
-  return sub_127233_131(a1, a2, a3, a4);
+  return sub_127233_131(a1, a2, a4);
 }
 
 //----- (001E067E) --------------------------------------------------------

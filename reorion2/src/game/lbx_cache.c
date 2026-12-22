@@ -43,7 +43,7 @@ int sub_127969()
 
 
 //----- (001279AF) --------------------------------------------------------
-_DWORD *sub_1279AF(int a1, int a2)
+_DWORD *sub_1279AF(int a1)
 {
   int v3; // [esp+0h] [ebp-1Ch]
   _DWORD *v4; // [esp+4h] [ebp-18h]
@@ -52,7 +52,7 @@ _DWORD *sub_1279AF(int a1, int a2)
   int j; // [esp+14h] [ebp-8h]
 
   if ( a1 - 226488 <= 0 )
-    ExitWithMessage_126487(aNotEnoughSpace, a2);
+    ExitWithMessage_126487(aNotEnoughSpace);
   v3 = a1 - 226500;
   v5 = a1 - 226500;
   if ( ((a1 - 226500) & 3) != 0 )
@@ -99,9 +99,9 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
 
   v6 = a2;
   if ( a3 != dword_1BC288 )
-    ExitWithMessage_126487(aErrorCacheCorr, a2);
+    ExitWithMessage_126487(aErrorCacheCorr);
   if ( a3[-1].header.requestedSize != dword_1BC284 )
-    ExitWithMessage_126487(aErrorCacheCorr, a2);
+    ExitWithMessage_126487(aErrorCacheCorr);
   v11 = 0;
   // PORT (vlna 59): pocet polozek cache se cetl vyrazem
   // `*(int *)((char *)&dword_1BC28C + 2) >> 16`, coz je znamenkove rozsirene
@@ -143,7 +143,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
     }
     v3 = 4530 * v10;
     if ( *(_DWORD *)(v3 + dword_1BC28C + 4526) + 1 >= 410 )
-      ExitWithMessage_126487(aMaxBufferSegsW, v3);
+      ExitWithMessage_126487(aMaxBufferSegsW);
     ++dword_184580;
     *(_WORD *)(4530 * v10 + dword_1BC28C + 11 * *(_DWORD *)(4530 * v10 + dword_1BC28C + 4526) + 17) = v6;
     *(_DWORD *)(11 * *(_DWORD *)(dword_1BC28C + 4530 * v10 + 4526) + dword_1BC28C + 4530 * v10 + 19) = dword_184580;
@@ -154,7 +154,7 @@ int LbxCacheLoad_127C27(const char *a1, int a2, PoolMemType *a3)
   else
   {
     if ( (word_1BC290) + 1 >= 50 )
-      ExitWithMessage_126487(aMaxFileBufferC, a2);
+      ExitWithMessage_126487(aMaxFileBufferC);
     ++dword_184580;
     strcpy(4530 * (word_1BC290) + dword_1BC28C, a1);
     *(_DWORD *)(dword_1BC28C + 4530 * (word_1BC290) + 4526) = 0;

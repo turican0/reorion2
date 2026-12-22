@@ -354,7 +354,7 @@ int sub_1E4BBB()
 {
   int r = (uint8_t)sub_1FA583(*(uint32_t *)(ecode + 0x4BA3));
 
-  return ServiceAudioTick_FE8BE(r, 0, 0, 0);
+  return ServiceAudioTick_FE8BE(r);
 }
 
 //----- (001F8F2B) --------------------------------------------------------

@@ -230,7 +230,6 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
   int16_t v20; // ax
   int16_t v21; // dx
   unsigned int v22; // eax
-  unsigned int v23; // edx
   unsigned int v24; // esi
   int v25; // ecx
   int16_t v26; // ebx
@@ -325,12 +324,11 @@ LABEL_43:
       else
         v21 = v20;
       v22 = v5 * v21 / 0x64u;
-      v23 = v5 * v21 % 0x64u;
       v24 = v22;
       if ( !byte_199CB4 )
       {
         v25 = a1;
-        v26 = sub_5F2F6(a1, v23, 100, 129 * v25);
+        v26 = sub_5F2F6(a1, 129 * v25);
         v26 = v26 - ships_197F9C[v25].structureDamage;
         if ( !byte_199CB4 )
           v26 = v26 - ships_197F9C[v25].armorDamage;
@@ -403,7 +401,7 @@ LABEL_27:
 
 
 //----- (0005F2C3) --------------------------------------------------------
-int sub_5F2C3( int16_t a1, int a2, int a3, int a4)
+int sub_5F2C3( int16_t a1, int a4)
 {
   int v4; // edx
   int v5; // ebx
@@ -411,7 +409,7 @@ int sub_5F2C3( int16_t a1, int a2, int a3, int a4)
   int v7 = 0; // edx
 
   v4 = 129 * a1;
-  v5 = sub_5F2F6(a1, v4, a3, a4);
+  v5 = sub_5F2F6(a1, a4);
   v6 = v4 + (uint8_t*)ships_197F9C;
   HIWORD(v7) = HIWORD(v5);
   LOWORD(v7) = v5 - *(_WORD *)(v6 + 125);
@@ -422,7 +420,7 @@ int sub_5F2C3( int16_t a1, int a2, int a3, int a4)
 
 
 //----- (0005F2F6) --------------------------------------------------------
-int sub_5F2F6( int16_t a1, int a2, int a3, int a4)
+int sub_5F2F6( int16_t a1, int a4)
 {
   int v4; // ebx
   int v5; // edx
@@ -448,7 +446,7 @@ int sub_5F2F6( int16_t a1, int a2, int a3, int a4)
   }
   else
   {
-    v9 = sub_58387(a1, a1, a3, a4);
+    v9 = sub_58387(a1, a4);
     return CalcShipArmorPoints_58425(a1) + v9;
   }
   return v5;
@@ -536,8 +534,8 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
   {
     v21 = k;
     v16 = k;
-    v17 = (int16_t)sub_5F2C3(a1, (int16_t)a1, v16 * 4, a1) * v19[v16];
-    v22 = (int16_t)sub_5F2F6(a1, (int16_t)a1, v16 * 4, a1);
+    v17 = (int16_t)sub_5F2C3(a1, a1) * v19[v16];
+    v22 = (int16_t)sub_5F2F6(a1, a1);
     v19[v16] = v17 / v22;
     result = &v23[v21];
     if ( v19[v16] <= 0xFA00u )

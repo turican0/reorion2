@@ -145,7 +145,7 @@ unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a
   unsigned int v6; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   /* PORT (vlna 102): hlaska hry sama o sobe nerika, KDO obdelnik poslal ani
      jak vypadal - a je to fatalni konec, takze uz se to jinak nezjisti.
      Tyhle dva radky to doplni (a jdou i do reorion2_crash.log). */
@@ -153,7 +153,7 @@ unsigned int AddHiddenField_11438B_131( int a1, int a2, int a3, int a4, _BYTE *a
   {
     PortDebug_CrashLog("AddHiddenField_11438B: obdelnik (%d,%d)-(%d,%d)", a1, a2, a3, a4);
     PortDebug_Symbolize("AddHiddenField_11438B.volajici", _ReturnAddress());
-    ExitWithMessage_126487(aErrorBadRectIn, a2);
+    ExitWithMessage_126487(aErrorBadRectIn);
   }
   fields_184480[numFields_1B3E0E].unknown0 = a1;
   fields_184480[numFields_1B3E0E].unknown2 = a2;
@@ -191,7 +191,7 @@ int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, uint16_t a5)
   v10 = a2 - a3;
   v5 = a3 + a2;
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, v5);
+    ExitWithMessage_126487(aTooManyFields);
   if ( dword_1BBA4A >> 16 > v9 || (int16_t)dword_1BBA4E < v8 )
     return -10000;
   if ( dword_1BBA4E >> 16 > v5 || (int16_t)dword_1BBA52 < v10 )
@@ -239,7 +239,7 @@ int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, uin
   unsigned int v6; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   if ( a3 < SHIWORD(dword_1BBA4A) || a1 > (int16_t)dword_1BBA4E )
     return -10000;
   if ( a4 < SHIWORD(dword_1BBA4E) || a2 > (int16_t)dword_1BBA52 )
@@ -279,12 +279,12 @@ int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, uin
 
 
 //----- (00114C72) --------------------------------------------------------
-unsigned int AddHotKey_114C72(_BYTE *a1, int a2)
+unsigned int AddHotKey_114C72(_BYTE *a1)
 {
   unsigned int v2; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   fields_184480[numFields_1B3E0E].unknown0 = 5000;
   fields_184480[numFields_1B3E0E].unknown2 = 5000;
   fields_184480[numFields_1B3E0E].unknown4 = 5000;
@@ -307,13 +307,13 @@ unsigned int AddHotKey_114C72(_BYTE *a1, int a2)
 
 
 //----- (00114DCA) --------------------------------------------------------
-unsigned int sub_114DCA( int16_t a1, int a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6,
+unsigned int sub_114DCA( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6,
         int64_t a7, uint16_t a8)
 {
   unsigned int v8; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   fields_184480[numFields_1B3E0E].unknown0 = a1;
   fields_184480[numFields_1B3E0E].unknown2 = a2;
   fields_184480[numFields_1B3E0E].unknown4 = a1 + a5 * a3 - 1;
@@ -376,12 +376,12 @@ unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4,
 
 
 //----- (001151B0) --------------------------------------------------------
-char *AddButtonField_1151B0( int16_t a1, int a2, int a3, _WORD *a4, _BYTE *a5, int16_t a6)
+char *AddButtonField_1151B0( int16_t a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, int16_t a6)
 {
   char *v6; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   InitPictureField_114FBA(a1, a2, a3, a4, a5, a6);
   v6 = (char *)&fields_184480[numFields_1B3E0E];
   *((_WORD *)v6 + 4) = 0;
@@ -392,12 +392,12 @@ char *AddButtonField_1151B0( int16_t a1, int a2, int a3, _WORD *a4, _BYTE *a5, i
 
 
 //----- (0011523B) --------------------------------------------------------
-int AddToggleButtonField_11523B( int16_t a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
+int AddToggleButtonField_11523B( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
 {
   int v7 = 0; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
   fields_184480[numFields_1B3E0E].unknown8 = 1;
   HIWORD(v7) = HIWORD(a5);
@@ -409,12 +409,12 @@ int AddToggleButtonField_11523B( int16_t a1, int a2, int a3, _WORD *a4, int a5, 
 
 
 //----- (001152DF) --------------------------------------------------------
-int AddLockableButtonField_1152DF( int16_t a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
+int AddLockableButtonField_1152DF( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
 {
   int v7 = 0; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   InitPictureField_114FBA(a1, a2, a3, a4, a6, a7);
   fields_184480[numFields_1B3E0E].unknown8 = 2;
   HIWORD(v7) = HIWORD(a5);
@@ -426,12 +426,12 @@ int AddLockableButtonField_1152DF( int16_t a1, int a2, int a3, _WORD *a4, int a5
 
 
 //----- (00115383) --------------------------------------------------------
-int AddMultiButtonField_115383( int16_t a1, int a2, int a3, _WORD *a4, int a5, int a6, _BYTE *a7, int16_t a8)
+int AddMultiButtonField_115383( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, int a6, _BYTE *a7, int16_t a8)
 {
   int v8 = 0; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   InitPictureField_114FBA(a1, a2, a3, a4, a7, a8);
   fields_184480[numFields_1B3E0E].unknown8 = 3;
   *(_DWORD *)((char *)&fields_184480[numFields_1B3E0E] + 32) = a5;
@@ -444,7 +444,7 @@ int AddMultiButtonField_115383( int16_t a1, int a2, int a3, _WORD *a4, int a5, i
 
 
 //----- (00115478) --------------------------------------------------------
-unsigned int sub_115478( int16_t a1, int a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6, int a7, int a8,
+unsigned int sub_115478( int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6, int a7, int a8,
         int a9,
         _BYTE *a10, uint16_t a11)
 {
@@ -453,7 +453,7 @@ unsigned int sub_115478( int16_t a1, int a2, int16_t a3, int16_t a4, uint16_t a5
   if ( g_orion150 )   /* 1.50: every call goes through sub_1E02CE */
     a10 = (_BYTE *)sub_1E6D6F((char *)a10);
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   fields_184480[numFields_1B3E0E].unknown0 = a1;
   fields_184480[numFields_1B3E0E].unknown2 = a2;
   fields_184480[numFields_1B3E0E].unknown4 = a7
@@ -644,7 +644,7 @@ char *sub_115AC0( int a1)
 
 
 //----- (00115BEA) --------------------------------------------------------
-char *sub_115BEA( int16_t a1, int a2, int16_t a3, int16_t a4,
+char *sub_115BEA( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
         int a5, int a6, uint16_t a7,
         int a8, uint16_t a9, uint16_t a10)
 {
@@ -654,7 +654,7 @@ char *sub_115BEA( int16_t a1, int a2, int16_t a3, int16_t a4,
   char *v14; // [esp+8h] [ebp-18h]
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   v13 = GetFontColors_12222E();
   v14 = GetFontColors_12222E();
   for ( i = 0; i < 8; ++i )
@@ -687,7 +687,7 @@ char *sub_115BEA( int16_t a1, int a2, int16_t a3, int16_t a4,
 
 
 //----- (00115E3B) --------------------------------------------------------
-char *sub_115E3B( int16_t a1, int a2, int16_t a3,
+char *sub_115E3B( int16_t a1, int16_t a2, int16_t a3,
         int a4, uint16_t a5, uint16_t a6, int16_t a7, int16_t a8,
         int a9,
         _BYTE *a10, uint16_t a11)
@@ -697,7 +697,7 @@ char *sub_115E3B( int16_t a1, int a2, int16_t a3,
   if ( g_orion150 )   /* 1.50: every call goes through sub_1E02E6 */
     a10 = (_BYTE *)sub_1E6D6F((char *)a10);
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, a2);
+    ExitWithMessage_126487(aTooManyFields);
   fields_184480[numFields_1B3E0E].unknown0 = a1;
   fields_184480[numFields_1B3E0E].unknown2 = a2;
   fields_184480[numFields_1B3E0E].unknown10 = GetFontIndex_122201();
@@ -1140,7 +1140,7 @@ int16_t sub_117174( uint16_t a1)
 
 
 //----- (001171AB) --------------------------------------------------------
-int GetInput_1171AB(int a1, int a2, int a3, int a4)
+int GetInput_1171AB(int a4)
 {
   int v4; // eax
   int v6; // [esp+0h] [ebp-Ch]
@@ -1152,7 +1152,7 @@ int GetInput_1171AB(int a1, int a2, int a3, int a4)
       HIWORD(dword_1B3E10) = 0;
     if ( numFields_1B3E0E > 1 )
     {
-      v4 = sub_11CEF5(numFields_1B3E0E, a2, a3, a4);
+      v4 = sub_11CEF5(a4);
       v6 = v4;
       SetPageOff_124D41();
       if ( (_WORD)v6 )
@@ -1190,9 +1190,9 @@ int16_t sub_117262()
 
 
 //----- (001172B0) --------------------------------------------------------
-void sub_1172B0(int a1, int a2)
+void sub_1172B0(void)
 {
-  ExitWithMemoryInfo_12643D(a1, a2);
+  ExitWithMemoryInfo_12643D();
 }
 
 
@@ -1512,9 +1512,7 @@ LABEL_46:
               v1 + (uint16_t)fields_184480[v5].unknown2 + 1,
               fields_184480[v5].unknown16,
               (uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v5] + 36),
-              *(_DWORD *)((char *)&fields_184480[v5] + 40),
-              fields_184480[v5].unknown44,
-              *(_DWORD *)((char *)&fields_184480[v5] + 48));
+              *(_DWORD *)((char *)&fields_184480[v5] + 40));
             Print_1212B3(
               fields_184480[v5].unknown0,
               fields_184480[v5].unknown2 + 1,
@@ -2259,7 +2257,7 @@ int sub_11A7B9()
 //----- (0011A92E) --------------------------------------------------------
 int sub_11A92E(
         int16_t a1,
-        int a2,
+        int16_t a2,
         int16_t a3,
         int16_t a4,
         int a5,
@@ -2283,7 +2281,7 @@ int sub_11A92E(
   if ( numFields_1B3E0E > maxFields_18447E )
   {
     sprintf(v12, "Maximum number of button fields exceeded (%d)", *(int *)((char *)&dword_18447A + 2) >> 16);
-    ExitWithMessage_126487(v12, a2);
+    ExitWithMessage_126487(v12);
   }
   v17 = 0;
   fields_184480[numFields_1B3E0E].unknown0 = v13;
@@ -2429,12 +2427,12 @@ char sub_11AB8A( int a1)
 
 
 //----- (0011ADB4) --------------------------------------------------------
-int sub_11ADB4(int a1, int a2)
+int sub_11ADB4(int a1)
 {
   int v2; // eax
 
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aYouExceededThe, a2);
+    ExitWithMessage_126487(aYouExceededThe);
   memset((char *)&fields_184480[numFields_1B3E0E], 0, 55);
   fields_184480[numFields_1B3E0E].unknown0 = -1;
   fields_184480[numFields_1B3E0E].unknown4 = -1;
@@ -2840,7 +2838,7 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, uint16_t a6)
       return -1000;
   }
   if ( numFields_1B3E0E >= maxFields_18447E )
-    ExitWithMessage_126487(aTooManyFields, (uint16_t)a2);
+    ExitWithMessage_126487(aTooManyFields);
   InitPictureField_114FBA(a1, v8, a3, a4, a5, a6);
   v6 = (char *)&fields_184480[numFields_1B3E0E];
   *((_WORD *)v6 + 4) = 0;
@@ -2851,7 +2849,7 @@ int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, uint16_t a6)
 
 
 //----- (0011C4C1) --------------------------------------------------------
-int RunListMenu_11C4C1( int16_t a1, int a2, int a3,
+int RunListMenu_11C4C1( int16_t a1, int16_t a2, int16_t a3,
         int a4,
         _BYTE *a5,
         int a6,
@@ -2906,9 +2904,9 @@ int RunListMenu_11C4C1( int16_t a1, int a2, int a3,
       }
       v26 += v24;
       if ( a8 )
-        sub_11C83D(a1, v26, a3, (int)a5, *(char *)(v20 + a8), (int)a7, v20, a9, a10, a11, a12, &unk_17A59C, a13);
+        sub_11C83D(a1, v26, a3, (int)a5, *(char *)(v20 + a8), (int)a7, v20, a9, a10, a11, &unk_17A59C);
       else
-        sub_11C83D(a1, v26, a3, (int)a5, 1, (int)a7, v20, a9, a10, a11, a12, &unk_17A59C, a13);
+        sub_11C83D(a1, v26, a3, (int)a5, 1, (int)a7, v20, a9, a10, a11, &unk_17A59C);
       ++v20;
     }
     else
@@ -2930,7 +2928,7 @@ int RunListMenu_11C4C1( int16_t a1, int a2, int a3,
     byte_1B0704[i] = v34[i];
   }
   v36 = 0;
-  v13 = (uint16_t)sub_11C83D(a1, a2, a3, a4, 1, (int)&v36, 1, 0, 0, 0, 0, &unk_17A59C, dword_18447A);
+  v13 = (uint16_t)sub_11C83D(a1, a2, a3, a4, 1, (int)&v36, 1, 0, 0, 0, &unk_17A59C);
   v27 = v13;
   if ( *a7 < 0 || *a7 >= v23 || *a7 < v28 )
   {
@@ -2947,7 +2945,7 @@ int RunListMenu_11C4C1( int16_t a1, int a2, int a3,
   while ( 1 )
   {
     MarkTime_12C2A0();
-    v15 = GetInput_1171AB(0, a2, a3, a4);
+    v15 = GetInput_1171AB(a4);
     v29 = v15;
     v19 = v15 != 0;
     if ( v15 > 0 && !*(_BYTE *)(v15 + a8 - 1) && a8 || v15 == v27 )
@@ -2997,9 +2995,7 @@ char *sub_11C83D( int16_t a1, int16_t a2, int16_t a3,
         int a6, int16_t a7, int16_t a8,
         int64_t a9,
         int a10,
-        int a11,
-        _BYTE *a12,
-        int a13)
+        _BYTE *a12)
 {
   char *v13; // eax
 
@@ -3158,11 +3154,11 @@ int sub_11CACE(int16_t *a1)
 // volajici pak cetl neinicializovanou promennou. Klasicky vzor "ztracena
 // navratova hodnota" z katalogu chyb dekompilatoru.
 // `v50` = asm var_8 (navratovy slot), `v49` = asm var_C (vysledek vetvi).
-int sub_11CEF5(int a1, int a2, int a3, int a4)
+int sub_11CEF5(int a4)
 {
   int v4 = 0; // eax
   int16_t v5; // eax
-  int v6 = 0; // eax
+  int16_t v6_w; // low word of v6
   int16_t v7; // dx
   int16_t v8; // ax
   uint16_t v9; // ax
@@ -3242,12 +3238,12 @@ int sub_11CEF5(int a1, int a2, int a3, int a4)
     {
       v5 = IsMemPoolReady_110B5C();
       if ( v5 != 1 )
-        sub_1172B0(v5, a2);
+        sub_1172B0();
     }
     if ( v48 == -31232 )
     {
-      LOWORD(v6) = sub_123A30();
-      sub_1101F0(v6, a2, a3, a4);
+      v6_w = sub_123A30();
+      sub_1101F0(a4);
       v7 = GetMouseY_123AE7();
       v8 = GetMouseX_123ABA();
       SetMousePosition_123B14(v8, v7);
@@ -4213,9 +4209,7 @@ LABEL_46:
                 v1 + (uint16_t)fields_184480[v12].unknown2 + 1,
                 fields_184480[v12].unknown16,
                 (uint8_t *)(uintptr_t)*(uint32_t *)((char *)&fields_184480[v12] + 36),
-                *(_DWORD *)((char *)&fields_184480[v12] + 40),
-                fields_184480[v12].unknown44,
-                *(_DWORD *)((char *)&fields_184480[v12] + 48));
+                *(_DWORD *)((char *)&fields_184480[v12] + 40));
           }
           else if ( !fields_184480[v12].unknown18 )
           {

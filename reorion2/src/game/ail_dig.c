@@ -27,7 +27,7 @@ int sub_155076()
 
 
 //----- (001550B1) --------------------------------------------------------
-int sub_1550B1(int a1, uint16_t a2, int a3, int a4)
+int sub_1550B1(uint16_t a2, int a4)
 {
   int v4; // ecx
 
@@ -59,7 +59,7 @@ void sub_155149()
 
 //----- (00155159) --------------------------------------------------------
 // write access to memory has been detected, the output may be wrong!
-int sub_155159(int a1, int a2, int16_t a3)
+int sub_155159(int a1, int16_t a3)
 {
   int result = 0; // eax
 
@@ -621,7 +621,7 @@ int *sub_155C32(int a1, int a2)
     if ( strnicmp(v3[3], aAil3mdi, 7) )
     {
       strcpy(&byte_1C9440, "Invalid driver type\n");
-      sub_1541D2(v3[2], *v3, v3[1]);
+      sub_1541D2(v3[1]);
 LABEL_9:
       sub_1540EC((unsigned int)v3, 40);
       return 0;
@@ -640,13 +640,13 @@ LABEL_9:
   if ( i == 16 )
   {
     strcpy(&byte_1C9440, "Out of driver handles\n");
-    sub_1541D2(v3[2], *v3, v3[1]);
+    sub_1541D2(v3[1]);
     goto LABEL_9;
   }
   *(_WORD *)(v3[3] + 48) = 0;
   v3[5] = 0;
   v3[6] = -1;
-  v6 = AilGetRealVect_13F953(i, 7, 102);   /* 155D90 mov ecx, eax */
+  v6 = AilGetRealVect_13F953(i, 102);   /* 155D90 mov ecx, eax */
   *(_DWORD *)(v3[3] + 54) = v6;
   AilSetRealVect_13FA3E(102, *v3 + *(uint16_t *)(v3[3] + 52));
   v3[8] = 0;
@@ -660,7 +660,7 @@ LABEL_9:
     {
       strcpy(&byte_1C9440, "Out of timer handles\n");
       AilSetRealVect_13FA3E(102, *(_DWORD *)(v3[3] + 54));
-      sub_1541D2(v3[2], *v3, v3[1]);
+      sub_1541D2(v3[1]);
       goto LABEL_9;
     }
     AilSetTimerUser_140194(v7, (int32_t)v3);
@@ -692,7 +692,7 @@ int sub_155E62(unsigned int a1)
     AilCallDriver_13FBC8(a1, 774, 0, 0);
   }
   AilSetRealVect_13FA3E(102, *(_DWORD *)(*(_DWORD *)(a1 + 12) + 54));
-  sub_1541D2(*(_DWORD *)(a1 + 8), *(_DWORD *)a1, *(_DWORD *)(a1 + 4));
+  sub_1541D2(*(_DWORD *)(a1 + 4));
   result = sub_1540EC(a1, 40);
   for ( i = 0; i < 16; ++i )
   {
@@ -733,7 +733,7 @@ void *sub_155F05(int a1)
 
 
 //----- (00155F76) --------------------------------------------------------
-void sub_155F76(int a1, unsigned int a2)
+void sub_155F76(unsigned int a2)
 {
   int i; // eax
 
@@ -760,7 +760,7 @@ void sub_155F76(int a1, unsigned int a2)
     dword_1C9400[i] = 0;
   BYTE1(i) = 0;
   byte_1C9440 = 0;
-  sub_154F88(i, a2);
+  sub_154F88(a2);
 }
 
 
@@ -1370,7 +1370,7 @@ int sub_156DF0(int *a1)
     AilDelay_13FCDE(10);
   }
   AilReleaseTimerHandle_140665(a1[3]);
-  sub_1541D2(a1[10], a1[8], a1[9]);
+  sub_1541D2(a1[9]);
   sub_1540EC(a1[23], 2196 * a1[24]);
   sub_1540EC(a1[20], a1[19]);
   return sub_1540EC((unsigned int)a1, 136);
@@ -1499,7 +1499,7 @@ int *sub_156EA0(int a1, void *a2)
           }
           v10 = v3[10];
           if ( v10 )
-            sub_1541D2(v10, v3[8], v3[9]);
+            sub_1541D2(v3[9]);
           v3[10] = v23;
           v3[8] = v22;
           v3[9] = v21;
@@ -1546,7 +1546,7 @@ int *sub_156EA0(int a1, void *a2)
                   AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
                 AilCallDriver_13FBC8(*v3, 774, 0, 0);
                 *(_DWORD *)(*v3 + 20) = 0;
-                sub_1541D2(v3[10], v3[8], v3[9]);
+                sub_1541D2(v3[9]);
                 sub_1540EC(v3[23], 2196 * v3[24]);
                 sub_1540EC(v3[20], v3[19]);
                 sub_1540EC((unsigned int)v3, 136);
@@ -1572,7 +1572,7 @@ int *sub_156EA0(int a1, void *a2)
                 AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
               AilCallDriver_13FBC8(*v3, 774, 0, 0);
               *(_DWORD *)(*v3 + 20) = 0;
-              sub_1541D2(v3[10], v3[8], v3[9]);
+              sub_1541D2(v3[9]);
               sub_1540EC(v3[20], v3[19]);
               sub_1540EC((unsigned int)v3, 136);
               return 0;
@@ -1585,14 +1585,14 @@ int *sub_156EA0(int a1, void *a2)
               AilRestoreUse16Isr_13FB41(*(_DWORD *)(a1 + 24));
             AilCallDriver_13FBC8(*v3, 774, 0, 0);
             *(_DWORD *)(*v3 + 20) = 0;
-            sub_1541D2(v3[10], v3[8], v3[9]);
+            sub_1541D2(v3[9]);
             sub_1540EC((unsigned int)v3, 136);
             return 0;
           }
         }
         else
         {
-          sub_1541D2(v3[10], v3[8], v3[9]);
+          sub_1541D2(v3[9]);
           sub_1540EC((unsigned int)v3, 136);
           return 0;
         }

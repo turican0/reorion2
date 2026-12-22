@@ -530,7 +530,6 @@ void sub_C2E4D_131()
   int v30; // eax
   _WORD *v31; // ecx
   int v32; // eax
-  int v33; // edx
   _WORD *v34; // ecx
   int v35; // eax
   _BYTE *v36; // eax
@@ -568,7 +567,7 @@ void sub_C2E4D_131()
   v19 = GetEString_CDF5C(12);
   word_1830EE = (uint16_t)AddButtonField_1151B0(531, 445, v19, v18, v40, 40);
   v20 = (_BYTE *)GetEString_CDF5C(135);
-  word_1830F0 = AddHotKey_114C72(v20, 445);
+  word_1830F0 = AddHotKey_114C72(v20);
   v41 = (_BYTE *)GetEString_CDF5C(384);
   v21 = (_WORD *)dword_183116;
   v22 = GetEString_CDF5C(12);
@@ -591,7 +590,6 @@ void sub_C2E4D_131()
   v32 = GetEString_CDF5C(12);
   word_1830FC = AddMultiButtonField_115383(393, 446, v32, v31, (int)&word_183104, 5, v43, 41);
   v44 = (_BYTE *)GetEString_CDF5C(193);
-  v33 = 446;
   v34 = (_WORD *)dword_18312E;
   v35 = GetEString_CDF5C(12);
   word_1830FE = AddMultiButtonField_115383(480, 446, v35, v34, (int)&word_183104, 6, v44, 41);
@@ -602,14 +600,13 @@ void sub_C2E4D_131()
   else
   {
     v36 = (_BYTE *)GetEString_CDF5C(12);
-    v33 = 40;
     word_183100 = sub_115478(621, 40, 0, v55, 0, v55 - 10, 5, 271, (int)&word_18315C, v36, 0);
   }
   v56 = 35;
   v54 = 65;
   v0 = (_BYTE *)GetEString_CDF5C(596);
   v1 = 0;
-  word_183102 = AddHotKey_114C72(v0, v33);
+  word_183102 = AddHotKey_114C72(v0);
   while ( 1 )
   {
     v52 = v1;
@@ -1227,7 +1224,7 @@ void DrawSelectedColonyInfo_C3B3C()
       v0 += colonies_192B18[word_182AB7].popGrowth[v5];
     }
     while ( v4 < 10 );
-    sub_BC972(word_182AB7, -1, -1, -1, -1, -1);
+    sub_BC972(word_182AB7, -1, -1, -1, -1);
     if ( v0 < 0 )
       v6 = a2;
     else
@@ -1500,7 +1497,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int16_t a3)
       {
         v5 = sub_C2A9A(a3, v4);   /* wave 182: dragged colonist */
         if ( v5 != -1 )
-          PickUpColonists_B9C3D(word_1A0534[a3], v5, v4);
+          PickUpColonists_B9C3D(word_1A0534[a3], v5);
         redrawBackground_182ACA = 1;
       }
       else
@@ -1666,11 +1663,10 @@ char sub_C4343_131(int16_t *a1, int16_t *a2, int a3)
 
 
 //----- (000C4562) --------------------------------------------------------
-void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
+void ColoniesScreen_C4562(int a1, int a3)
 {
   int v3; // eax
   int v4; // eax
-  int v5; // edx
   int v7; // eax
   /* PORT (vlna 121): v originale `var_200 = byte ptr -200h` a `enter 200h,0`,
      tedy 0x200-0xC = 500 B buffer (250 polozek po 2 B) - presne tolik, kolik
@@ -1731,9 +1727,8 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   ClearPaletteChanged_131922(0, 255);
   sub_124C08();
   v4 = sub_11E718();
-  TogglePagesWithAudio_1077D(v4, 255, 255, a2);
+  TogglePagesWithAudio_1077D(v4);
   redrawBackground_182ACA = 0;
-  v5 = 1;
   FadeIn_C5C44();
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_124C08();
@@ -1741,8 +1736,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
   do
   {
     MarkTime_12C2A0();
-    v7 = GetInput_1171AB(0, v5, 255, a1);
-    v5 = (int)&v11;
+    v7 = GetInput_1171AB(a1);
     v12 = v7;
     v11 = GetHoverField_114177();
     if ( !sub_C4343((int16_t *)&v12, (int16_t *)&v11, a3) )
@@ -1759,7 +1753,7 @@ void ColoniesScreen_C4562(int a1, int16_t *a2, int a3)
       sub_C3996();
       redrawBackground_182ACA = 0;
     }
-    TogglePagesWithAudio_1077D(0, (int)&v11, 255, a2);
+    TogglePagesWithAudio_1077D(0);
     ReleaseTime_12C2C6(1);
   }
   while ( (int16_t)v12 != word_1830EE );

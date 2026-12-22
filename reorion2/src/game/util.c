@@ -6,19 +6,19 @@
 //----- (000FE8BE) --------------------------------------------------------
 /* wave 185: FE8BE call sub_1131F0 / jmp sub_F69FE - the result is the eax both leave
    (callers read it: sound off = a1 back) */
-int ServiceAudioTick_FE8BE(int a1, int a2, int a3, int16_t *a4)
+int ServiceAudioTick_FE8BE(int a1)
 {
-  return sub_F69FE(sub_1131F0(a1, a2), a2, a3, a4);   /* 1.50 FE8BE: call sub_1E010C - nullsub_41 first, the same */
+  return sub_F69FE(sub_1131F0(a1));   /* 1.50 FE8BE: call sub_1E010C - nullsub_41 first, the same */
 }
 
 
 //----- (000FE8C8) --------------------------------------------------------
-int sub_FE8C8(int a1, int a2)
+int sub_FE8C8(int a1)
 {
   _DWORD *v2; // eax
 
   v2 = (_DWORD*)AllocateFirstBlock_110CEE((PoolMemType*)a1, 1);
-  return nullsub_15(v2, a2);
+  return nullsub_15(v2);
 }
 
 
@@ -306,7 +306,7 @@ LABEL_11:
 
 
 //----- (000FEC20) --------------------------------------------------------
-int sub_FEC20(int a1, int16_t a2)
+int sub_FEC20(int a1)
 {
   type_colony *v3; // ebx
 
@@ -319,12 +319,12 @@ int sub_FEC20(int a1, int16_t a2)
     if ( v3->owner == a1 )
       ClearBuildQueue_B20A1((int)(v3 - colonies_192B18));
   }
-  return UpdatePlayerColonies_E2D72((int16_t)a1, a2);
+  return UpdatePlayerColonies_E2D72((int16_t)a1);
 }
 
 
 //----- (000FEC99) --------------------------------------------------------
-int16_t CheatGiveCurrentPlayer_FEC99(int16_t a1)
+int16_t CheatGiveCurrentPlayer_FEC99(void)
 {
   int16_t result; // ax
 
@@ -333,7 +333,7 @@ int16_t CheatGiveCurrentPlayer_FEC99(int16_t a1)
   result = currentPlayer_19999C;
   cheatUsed_1ACE74 = 1;
   if ( players_197F98[currentPlayer_19999C].objective == 100 )
-    return sub_FEC20(currentPlayer_19999C, a1);
+    return sub_FEC20(currentPlayer_19999C);
   return result;
 }
 
@@ -1802,8 +1802,9 @@ void sub_100519(int a1, int a2)
 
 
 //----- (00100618) --------------------------------------------------------
-void sub_100618(int a1, int a2)
+void sub_100618(int a1)
 {
+  int a2;
   uint8_t* v2; // ebx
   int v3; // ecx
   type_ship *v4; // edx
@@ -1857,7 +1858,7 @@ LABEL_35:
     *(v2 + 100) = 8;
     goto LABEL_36;
   }
-  UnassignLeader_944A3(v19, a2);
+  UnassignLeader_944A3(v19);
   if ( leaders_1930DC[v19].eta > 0 )
     goto LABEL_12;
   if ( players_197F98[*(char *)(v2 + 99)].techs[179] == 3 )
@@ -1917,7 +1918,7 @@ LABEL_12:
   }
 LABEL_33:
   if ( !BYTE2(v15) )
-    DetachLeader_941C6(v19, a2);
+    DetachLeader_941C6(v19);
   goto LABEL_35;
 }
 
@@ -2469,7 +2470,6 @@ char sub_10119C(int a1, int a2, char a3)
   int v18; // [esp+14h] [ebp-24h]
   signed int v19; // [esp+18h] [ebp-20h]
   int v20; // [esp+1Ch] [ebp-1Ch]
-  int v21; // [esp+20h] [ebp-18h]
   unsigned int v22; // [esp+24h] [ebp-14h]
   int16_t v23; // [esp+28h] [ebp-10h]
   int16_t v24; // [esp+2Ch] [ebp-Ch] BYREF
@@ -2516,12 +2516,11 @@ char sub_10119C(int a1, int a2, char a3)
   if ( v5 >= 0 )
   {
     v24 = v4;
-    GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), v5, v4);
+    GivePlayerTech_E4204((type_player *)(uintptr_t)(a1), v5);
     if ( v26 )
       sub_100BC5(v4, v20, &v24, v5);
     v8 = v24;
     v9 = (v24 != v4) + 1;
-    v21 = (int16_t)v20;
     v23 = -Random_1247A0(0xFu);
     v10 = v23 - Random_1247A0(5u);
     AddRelationEvent_4E3B5(v10, v8, v20, v9, 0, v5);
@@ -2556,11 +2555,9 @@ int sub_10130A( int a1, int a2, int a3)
   int v11; // edi
   int16_t v12; // [esp-8h] [ebp-44h]
   type_net_event ev = {0};
-  signed int v21; // [esp+1Ch] [ebp-20h]
   unsigned int v22; // [esp+20h] [ebp-1Ch]
   int v23; // [esp+24h] [ebp-18h]
   int v24; // [esp+28h] [ebp-14h]
-  int v25; // [esp+2Ch] [ebp-10h]
   int v26; // [esp+30h] [ebp-Ch]
   int16_t v27; // [esp+34h] [ebp-8h]
   int16_t v28; // [esp+38h] [ebp-4h]
@@ -2587,7 +2584,6 @@ int sub_10130A( int a1, int a2, int a3)
           {
             v8 = buildingTypes_17EB3D[v6].cost;
             v22 += v8;
-            v21 = v8;
             if ( (int)Random_1247A0(v22) <= v8 )
             {
               v4 = v24;
@@ -2605,9 +2601,8 @@ int sub_10130A( int a1, int a2, int a3)
   }
   if ( v4 >= 0 )
   {
-    RemoveColonyBuilding_145EA(v4, v23, v4);
+    RemoveColonyBuilding_145EA(v4, v23);
     v12 = colonies_192B18[v4].planet;
-    v25 = a1;
     v28 = -Random_1247A0(0xFu);
     v27 = Random_1247A0(5u);
     AddRelationEvent_4E3B5(v28 - v27, a3, a2, (a3 != a1) + 3, v12, v23);

@@ -41,7 +41,7 @@ void AilStartup_13F640()
     LODWORD(v3) = fprintf(
                     ailLogFile_1C0E50,
                     "-------------------------------------------------------------------------------\n\n");
-    sub_155F76(v3, WORD2(v3));
+    sub_155F76(WORD2(v3));
     dword_1C0E38 = 0;
     dword_1C0E48 = 0;
     dword_1C0E44 = 0;
@@ -58,7 +58,7 @@ void AilStartup_13F640()
   else
   {
 LABEL_2:
-    sub_155F76(v1, (uint16_t)v0_w);
+    sub_155F76((uint16_t)v0_w);
   }
 }
 
@@ -112,7 +112,7 @@ int AilSetPreference_13F84F(int a1, int a2)
 
 
 //----- (0013F953) --------------------------------------------------------
-int AilGetRealVect_13F953(int a1, int a2, int a3)
+int AilGetRealVect_13F953(int a1, int a3)
 {
   int v_ailres; // esi
   int v3; // edx
@@ -122,7 +122,7 @@ int AilGetRealVect_13F953(int a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_get_real_vect(0x%X)\n", a3);
-  v_ailres = sub_1550B1(a3, v3, a2, a1);   /* wave 184: mov esi, eax */
+  v_ailres = sub_1550B1(v3, a1);   /* wave 184: mov esi, eax */
   if ( ailLogEnabled_1C0E54 && (ailCallDepth_1C0E40 == 1 || ailLogNested_1C0E58) && !sub_155536() )
   {
     for ( i = 0; i < 0xE; ++i )
@@ -160,7 +160,7 @@ void AilSetUse16Isr_13FAB7(int a1, int a2, int a3)
   v3 = ++ailCallDepth_1C0E40;
   if ( ailLogEnabled_1C0E54 && (v3 == 1 || ailLogNested_1C0E58) && !sub_155536() && sub_13F59A() )
     fprintf(ailLogFile_1C0E50, "AIL_set_USE16_ISR(%d,0x%X,%u)\n", a1, a2, a3);
-  sub_155159(a1, a2, a3);
+  sub_155159(a1, a3);
   --ailCallDepth_1C0E40;
   return;   /* wave 184: 13FB34 - shared AIL API epilogue */
 }

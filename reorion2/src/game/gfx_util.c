@@ -515,10 +515,10 @@ int sub_8EFE1( unsigned int a1,
 
   SetFontStyle_120BB5(a1, a4);
   v10 = sub_8F399(*a2, a3, &v17, &v16, &v14, &v15, a8, a10);
-  ServiceAudioTick_FE8BE((int)v10, a3, (int)&v17, a4);
+  ServiceAudioTick_FE8BE((int)v10);
   v11 = v14;
   v12 = sub_8FC82(0, 0, v14, v15, 0, (int)a4, a5, 8u, a9);
-  ServiceAudioTick_FE8BE(0, 0, v11, a4);
+  ServiceAudioTick_FE8BE(0);
   result = FlicDraw_12A478(a6, a7, a9);
   ++*a2;
   return result;
@@ -608,26 +608,26 @@ void BeginScreen_8F1C4(void (*a1)(int, int), _BYTE *a2, int a3)
   {
     FadeIn_C5C44();
   }
-  TogglePagesWithAudio_1077D(v4, 0, 0, 0);
+  TogglePagesWithAudio_1077D(v4);
   byte_199F38 = 0;
   sub_1172FC();
 }
 
 
 //----- (0008F26E) --------------------------------------------------------
-int FadeOutAndClear_8F26E(int16_t *a1)
+int FadeOutAndClear_8F26E(void)
 {
   int v1 = 0; // eax
 
   FadeOut_C5BB9();
   SetPageOff_124D41();
   LOBYTE(v1) = Fill_128C32(0, 0, 639, 479, 0);
-  return TogglePagesWithAudio_1077D(0, 0, 639, a1);
+  return TogglePagesWithAudio_1077D(0);
 }
 
 
 //----- (0008F299) --------------------------------------------------------
-int sub_8F299( int16_t a1, int16_t *a2)
+int sub_8F299( int16_t a1)
 {
   int v3 = 0; // eax
 
@@ -635,7 +635,7 @@ int sub_8F299( int16_t a1, int16_t *a2)
   FadeOut_C5BB9();
   SetPageOff_124D41();
   LOBYTE(v3) = Fill_128C32(0, 0, 639, 479, 0);
-  TogglePagesWithAudio_1077D(0, 0, 639, a2);
+  TogglePagesWithAudio_1077D(0);
   return LoadPalette_1205E6(a1, 0, 255);
 }
 
@@ -970,7 +970,7 @@ void ClearScreen_8F7D7()
 {
   /* wave 184: 8F7DA jmp 8F276 */
   SetPageOff_124D41();
-  TogglePagesWithAudio_1077D(Fill_128C32(0, 0, 639, 479, 0), 0, 639, 0);
+  TogglePagesWithAudio_1077D(Fill_128C32(0, 0, 639, 479, 0));
 }
 
 
@@ -1761,9 +1761,7 @@ void sub_90184( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6, 
 
 
 //----- (0009023B) --------------------------------------------------------
-int16_t sub_9023B( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6,
-        int a7,
-        int a8, int16_t a9,
+int16_t sub_9023B( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a9,
         _WORD *a10,
         int a11,
         _WORD *a12)
@@ -1797,9 +1795,7 @@ int16_t sub_9023B( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6,
 
 
 //----- (00090371) --------------------------------------------------------
-void sub_90371( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6,
-        int a7,
-        int a8, int16_t a9,
+void sub_90371( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a9,
         int a10)
 {
   int16_t i; // di
@@ -1839,7 +1835,7 @@ void sub_90430()
       if ( v1 == -1 )
         ResetMapFields_91A40();
       else
-        sub_6FF08(v1, word_192FDC[34] == 0);   /* 904D9 setz dl - word_193020 */
+        sub_6FF08(word_192FDC[34] == 0);   /* 904D9 setz dl - word_193020 */
     }
   }
   ResetWindow_128BE7();

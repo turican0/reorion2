@@ -6,7 +6,7 @@
 //----- (0009A2BA) --------------------------------------------------------
 void BuildPlanetsList_9A2BA(int16_t *a1)
 {
-  int v2; // ebx
+  uint8_t v2; // ebx
   int16_t v3; // si
   int v4; // edx
   int16_t *v5; // edi
@@ -15,12 +15,13 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
   int16_t v8; // ax
   int v9; // eax
   int v10; // edx
-  int v11; // [esp+4h] [ebp-8h]
+  int16_t v10_w; // low word of v10
+  int16_t v11; // [esp+4h] [ebp-8h]
   int16_t v12; // [esp+8h] [ebp-4h]
 
   v12 = *a1;
   v2 = 10080;
-  MarkBlock_1112EC(mainPool_192ED4, 10080);
+  MarkBlock_1112EC(mainPool_192ED4);
   v3 = 0;
   v4 = -1;
   v5 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 10080);
@@ -28,7 +29,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
   *a1 = 0;
   while ( v3 < numPlanets_1999A2 )
   {
-    ServiceAudioTick_FE8BE(v6, v4, v2, v5);
+    ServiceAudioTick_FE8BE(v6);
     v4 = (uint8_t*)planets_1930D4;
     v6 = (uint8_t *)&planets_1930D4[v3];
     LOBYTE(v2) = planets_1930D4[v3].type == 3;
@@ -38,19 +39,19 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
       if ( (_BYTE)v6 )
         LOBYTE(v2) = 0;
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       LOBYTE(v6) = sub_9AC0D(v3);
       if ( (_BYTE)v6 )
         LOBYTE(v2) = 0;
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       LOBYTE(v6) = IsPlanetVisible_9A9AC(v3);
       if ( !(_BYTE)v6 )
         LOBYTE(v2) = 0;
     }
-    if ( !(_BYTE)v2 )
+    if ( !v2 )
       goto LABEL_31;
     v4 = v3;
     if ( !g_orion150 || word_18230E )   /* 1.50 09A35F: sub_1E421B - no test without word_18230E */
@@ -65,7 +66,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
       if ( !(_BYTE)v6 )
         LOBYTE(v2) = 0;
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       if ( word_182308 )
       {
@@ -75,7 +76,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
           LOBYTE(v2) = 0;
       }
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       if ( word_18230E )   /* vlna 127 */
       {
@@ -85,7 +86,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
           LOBYTE(v2) = 0;
       }
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       if ( word_18230A )
       {
@@ -94,7 +95,7 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
           LOBYTE(v2) = 0;
       }
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       if ( word_18230C )
       {
@@ -105,7 +106,7 @@ LABEL_31:
           LOBYTE(v2) = 0;
       }
     }
-    if ( (_BYTE)v2 )
+    if ( v2 )
     {
       v7 = 17 * v3;
       /* PORT (vlna 126): navratova hodnota sub_E0B4F (maximalni populace)
@@ -118,8 +119,8 @@ LABEL_31:
       v5[14 * *a1 + 1] = planets_1930D4[v3].foodbase;
       v10 = 28 * *a1;
       *(int16_t *)((char *)v5 + v10 + 4) = (uint8_t)byte_DD4B5[*(uint8_t *)(v9 + 10)];
-      LOWORD(v10) = *(uint8_t *)(v9 + 8);
-      v11 = v10;
+      v10_w = *(uint8_t *)(v9 + 8);
+      v11 = v10_w;
       v4 = 28 * *a1;
       v2 = v11;
       *(int16_t *)((char *)v5 + v4 + 8) = v11;
@@ -137,7 +138,7 @@ LABEL_31:
     sub_9BBED();
     word_1999BC = -1;
   }
-  ReleaseBlock_1113CC(mainPool_192ED4, v4);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
 }
 // 9A379: conditional instruction was optimized away because bl.1==1
@@ -218,9 +219,9 @@ _DWORD *sub_9A66B( int16_t a1)
 
 
 //----- (0009A6A0) --------------------------------------------------------
-void sub_9A6A0(int16_t *a1)
+void sub_9A6A0(void)
 {
-  int v1; // edx
+  int16_t v1; // edx
   int v2; // ebx
   _DWORD *v3; // ecx
   int v4; // eax
@@ -228,14 +229,14 @@ void sub_9A6A0(int16_t *a1)
   v1 = 0;
   do
   {
-    v2 = (int16_t)v1;
+    v2 = v1;
     v3 = sub_9A66B(v1);
     v4 = dword_19C594;
     ++v1;
     *(_DWORD *)(dword_19C594 + 4 * v2) = v3;
-    ServiceAudioTick_FE8BE(v4, v1, v2, a1);
+    ServiceAudioTick_FE8BE(v4);
   }
-  while ( (int16_t)v1 < 50 );
+  while ( v1 < 50 );
 }
 
 
@@ -256,7 +257,7 @@ int sub_9A6C9()
 
 
 //----- (0009A709) --------------------------------------------------------
-int sub_9A709(int16_t *a1)
+int sub_9A709(void)
 {
   _DWORD *v1; // eax
   int v2; // ebx
@@ -281,7 +282,6 @@ int sub_9A709(int16_t *a1)
   type_rec_19C598 *v21; // eax
   int16_t v22; // si
   int16_t v23; // cx
-  int v24; // edx
   _DWORD *v25; // eax
   int v26; // ebx
   int v27; // eax
@@ -299,7 +299,7 @@ int sub_9A709(int16_t *a1)
   v7 = LbxReloadNext_126B42(off_1822FA, 3, v6);
   v8 = dword_19C598;
   dword_19C598->unknown12 = v7;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v8, (int)v7, v6, a1);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v8);
   v9 = LbxReloadNext_126B42(off_1822FA, 4, mainPool_192ED4);
   v10 = (int)(intptr_t)mainPool_192ED4;
   dword_19C598->unknown16 = v9;
@@ -310,7 +310,7 @@ int sub_9A709(int16_t *a1)
   v13 = LbxReloadNext_126B42(off_1822FA, 7, v12);
   v14 = dword_19C598;
   dword_19C598->unknown28 = v13;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v14, (int)v13, v12, a1);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v14);
   v15 = LbxReloadNext_126B42(off_1822FA, 8, mainPool_192ED4);
   v16 = (int)(intptr_t)mainPool_192ED4;
   dword_19C598->unknown32 = v15;
@@ -324,19 +324,18 @@ int sub_9A709(int16_t *a1)
   v20 = LbxReloadNext_126B42(off_1822FA, 13, mainPool_192ED4);
   v21 = dword_19C598;
   dword_19C598->unknown48 = v20;
-  ServiceAudioTick_FE8BE((int)(intptr_t)v21, (int)v20, v19, a1);
+  ServiceAudioTick_FE8BE((int)(intptr_t)v21);
   v22 = 15;
   dword_19C598->unknown44 = LbxReloadNext_126B42(off_1822FA, 14, mainPool_192ED4);
   v23 = 0;
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   do
   {
-    v24 = v22;
     v25 = LbxReloadNext_126B42(off_1822FA, v22++, mainPool_192ED4);
     v26 = (int)v25;
     v27 = v23++;
     dword_197588[v27] = v26;
-    ServiceAudioTick_FE8BE(v27, v24, v26, a1);
+    ServiceAudioTick_FE8BE(v27);
   }
   while ( v23 < 11 );
   GetRemainingBlockSpace_111499(mainPool_192ED4);
@@ -522,7 +521,7 @@ int sub_9AC37( int a1)
 
 
 //----- (0009AC79) --------------------------------------------------------
-char sub_9AC79(int16_t a1, int16_t a2, int a3, char a4, int8_t a5)
+char sub_9AC79(int16_t a1, int16_t a2, char a4, int8_t a5)
 {
   int16_t v5; // dx
   int16_t v6; // ax
@@ -1984,7 +1983,7 @@ int sub_9C9F2( int a1)
 
 
 //----- (0009CA34) --------------------------------------------------------
-int sub_9CA34(int a1, int16_t a2)
+int sub_9CA34(int16_t a2)
 {
   return FlicDraw_12A478(
            102 - *(_WORD *)(intptr_t)(uint32_t)dword_19C598->unknown52,
@@ -1994,7 +1993,7 @@ int sub_9CA34(int a1, int16_t a2)
 
 
 //----- (0009CA6F) --------------------------------------------------------
-int sub_9CA6F(int a1, int16_t a2)
+int sub_9CA6F(int16_t a2)
 {
   return FlicDraw_12A478(
            18,
@@ -2070,7 +2069,7 @@ LABEL_13:
     if ( v7 || v9 )
     {
       sub_9A4F1(i, &v14, &v12);
-      sub_9AC79(v14, v12, i, v7, v10);
+      sub_9AC79(v14, v12, v7, v10);
     }
   }
   DisableClipping_12B65C();
@@ -2411,10 +2410,10 @@ void PlanetsScreen_9D252()
     byte_19C5E2 = 1;
   AssignAutoFunction_1191CA(DrawPlanetsScreen_9D0C6, 1);
   ClearFields_11C2F0();
-  FadeOutAndClear_8F26E(0);
+  FadeOutAndClear_8F26E();
   LoadPalette_1205E6(6, 0, 254);
   sub_99A6F();
-  sub_9A709(0);
+  sub_9A709();
   sub_995D1();
   v1 = dword_19C5A0;
   dword_19C5A0[0].unknown23 = 0;
@@ -2444,7 +2443,7 @@ void PlanetsScreen_9D252()
     v11 = dword_19C594;
     v8 = (int *)((char *)v8 + 1);
     *(_DWORD *)(dword_19C594 + 4 * v9) = v10;
-    ServiceAudioTick_FE8BE(v11, v9, (int)v8, 0);
+    ServiceAudioTick_FE8BE(v11);
   }
   while ( (int16_t)v8 < 50 );
   LOBYTE(v12) = sub_9A07B();
@@ -2456,7 +2455,7 @@ void PlanetsScreen_9D252()
       sub_1172D4();
       sub_124C08();
       SetMouseList_123E6C(defaultMouseList_17CF00, 1);
-      FadeOutAndClear_8F26E((int16_t *)v0);
+      FadeOutAndClear_8F26E();
       sub_1172FC();
       dword_1975C4 = 0;
       if ( sub_918D5(2) && word_19C5AA != -1 )
@@ -2466,7 +2465,7 @@ void PlanetsScreen_9D252()
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
     }
     v13 = word_182306;
-    v14 = GetInput_1171AB(0, v9, (int)v8, (int)v10);
+    v14 = GetInput_1171AB((int)v10);
     v15 = v14;
     v10 = (_DWORD *)v14;
     v16 = GetHoverField_114177();
@@ -2614,7 +2613,7 @@ LABEL_62:
       {
         SetPageOff_124D41();
         v26 = DrawPlanetsScreen_9D0C6();
-        v12 = TogglePagesWithAudio_1077D(v26, (int16_t)v10, (int)&v31, (int16_t *)v0);
+        v12 = TogglePagesWithAudio_1077D(v26);
       }
     }
   }

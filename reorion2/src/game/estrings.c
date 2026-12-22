@@ -11,7 +11,7 @@ int GetEString_CDF5C( int16_t a1)
 
 
 //----- (000CDF65) --------------------------------------------------------
-int LoadEStrings_CDF65(int a1, int a2, char *a3)
+int LoadEStrings_CDF65(char *a3)
 {
   char *v3; // eax
   int16_t i; // edx

@@ -918,7 +918,7 @@ int sub_EFB50()
 
 
 //----- (000EFCEA) --------------------------------------------------------
-int sub_EFCEA(int a1, int a2)
+int sub_EFCEA(int a2)
 {
   int v2 = 0; // eax
   int v3 = 0; // edx

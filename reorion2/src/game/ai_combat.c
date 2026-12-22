@@ -810,7 +810,7 @@ void sub_29790( int16_t a1)
       strcpy(v5, v4);
       ApplyPaletteChanges_131F7B();
       v6 = ShowMessage_77423((int)v8);
-      RedrawCombatScreen_2C601(0, (int)v8);
+      RedrawCombatScreen_2C601((int)v8);
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x2BAFF je epilog funkce */
@@ -839,7 +839,7 @@ void sub_29837(void)
   v4 = 0;
   if ( IsCombatUnitInStasis_3E563(curCombatUnit_1998F8) )
     return;
-  if ( !(int16_t)GetCombatUnitScreenPos_339A7(curCombatUnit_1998F8, 0, 0) )
+  if ( !(int16_t)GetCombatUnitScreenPos_339A7(curCombatUnit_1998F8, 0) )
     CenterCombatView_49D09(SHIP_29837(curCombatUnit_1998F8)[33], SHIP_29837(curCombatUnit_1998F8)[34]);
   if ( (int16_t)sub_294DF(curCombatUnit_1998F8) || byte_199B4B[SHIP_29837(curCombatUnit_1998F8)[32]] == -1 )   /* 2988B */
   {
@@ -856,7 +856,7 @@ void sub_29837(void)
   {
     vC = 0;   /* 2993A */
     v_t = sub_2A4E8(curCombatUnit_1998F8);
-    if ( (int16_t)GetInput_1171AB(0, 0, 0, 0) == word_199898 )
+    if ( (int16_t)GetInput_1171AB(0) == word_199898 )
       sub_29616();
     if ( (int16_t)v_t != -1 )
     {
@@ -881,7 +881,7 @@ void sub_29837(void)
     {
       v4 = 0;
     }
-    if ( (int16_t)GetInput_1171AB(0, 0, 0, 0) == word_199898 )   /* 299BC */
+    if ( (int16_t)GetInput_1171AB(0) == word_199898 )   /* 299BC */
       sub_29616();
     v_s = SHIP_29837(curCombatUnit_1998F8);
     if ( !v_s[36] && !v_s[176] )
@@ -971,7 +971,7 @@ void sub_29837(void)
         }
         SetPageOff_124D41();   /* 29D6F */
         CombatAnimationTick_2F4EE();
-        TogglePagesWithAudio_1077D(0, 0, 0, 0);
+        TogglePagesWithAudio_1077D(0);
         sub_2864A(SHIP_29837(curCombatUnit_1998F8)[32]);
       }
       while ( v_si < 8 && !(int16_t)sub_3897A(curCombatUnit_1998F8) );
@@ -989,7 +989,7 @@ void sub_29837(void)
         sub_2BF73(curCombatUnit_1998F8, v_cx, v_r);
     }
   }
-  if ( (int16_t)GetInput_1171AB(0, 0, 0, 0) == word_199898 )
+  if ( (int16_t)GetInput_1171AB(0) == word_199898 )
     sub_29616();
   if ( !sub_28168(curCombatUnit_1998F8) )   /* 29E68 */
     return;
@@ -1947,7 +1947,7 @@ LABEL_59:
         }
 LABEL_60:
         ++v10;
-        ServiceAudioTick_FE8BE(v12, 0, 0, 0);
+        ServiceAudioTick_FE8BE(v12);
         if ( v10 >= 300 )
         {
           if ( v4 <= 0 )
@@ -2007,7 +2007,7 @@ LABEL_60:
                   }
                 }
               }
-              ServiceAudioTick_FE8BE(v14, 0, 0, 0);
+              ServiceAudioTick_FE8BE(v14);
               ++v38;
             }
           }
@@ -2058,7 +2058,7 @@ LABEL_60:
         break;
     }
 LABEL_45:
-    ServiceAudioTick_FE8BE(v6, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v6);
   }
   v6 = 0;
   while ( 1 )
@@ -2257,7 +2257,7 @@ int sub_2BA5E( int a1)
         }
       }
     }
-    ServiceAudioTick_FE8BE(v4, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v4);
   }
   return v2;
 }
@@ -2298,7 +2298,7 @@ int sub_2BB06( int16_t a1, int a2)
 
 
 //----- (0002BBA1) --------------------------------------------------------
-int sub_2BBA1( int a1, int a2, int a3, int a4)
+int sub_2BBA1( int a1, int a4)
 {
   int16_t v4; // ax
   int i; // esi
@@ -2465,7 +2465,7 @@ int sub_2BE25( int16_t a1)
         }
       }
     }
-    ServiceAudioTick_FE8BE(v3, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v3);
   }
   return v1;   /* wave 181: tail loc_2BAFD `mov     eax, esi` */
 }
@@ -2598,7 +2598,7 @@ int sub_2C129_131( int16_t a1, int16_t a2)
 //----- (0002C43A) --------------------------------------------------------
 /* wave 184: rewritten from asm 2C43A-2C548 - the combat decision of side a1 (eax):
    0FFh, 0 .. 3 (Hex-Rays lost everything after the calls) */
-int sub_2C43A( int16_t a1, int a2)
+int sub_2C43A( int16_t a1)
 {
   int16_t v3; // cx - the other side
   int16_t v6; // [ebp-10h]
@@ -2611,7 +2611,7 @@ int sub_2C43A( int16_t a1, int a2)
     v3 = combatDefender_19988E;
   else
     v3 = combatAttacker_1998AC;
-  if ( (int16_t)sub_2BBA1(a1, a2, a1, v3) )   /* 2C463 */
+  if ( (int16_t)sub_2BBA1(a1, v3) )   /* 2C463 */
     return 255;
   v18 = sub_2B1FD(a1, (_WORD *)&v9);
   v7 = sub_2BE25(a1);
@@ -2659,7 +2659,7 @@ int sub_2C555()
   CombatAnimationTick_2F4EE();
   sub_11E718();
   v1 = CopyOffToBack_124DEC();
-  result = TogglePagesWithAudio_1077D(v1, 0, 0, 0);
+  result = TogglePagesWithAudio_1077D(v1);
   word_1998E0 = 1;
   return result;
 }

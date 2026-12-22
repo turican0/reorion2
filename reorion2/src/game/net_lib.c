@@ -724,7 +724,7 @@ int sub_14D1C2(int (**a1)(void))
 
 
 //----- (0014D1C9) --------------------------------------------------------
-int sub_14D1C9(int a1, int a2)
+int sub_14D1C9(int a2)
 {
   return VCALL(a2 + 4, int (*)(void))();
 }
@@ -794,7 +794,7 @@ LABEL_53:
             {
 LABEL_7:
               if ( (*(_BYTE *)(a1 + 16) & 2) == 0 )
-                sub_14D1C9(v10, a1);
+                sub_14D1C9(a1);
               break;
             }
             goto LABEL_53;
@@ -819,7 +819,7 @@ LABEL_43:
           {
             if ( v12 <= 0x63 )
             {
-              v15 = sub_14D54C(a1, a3, v12, v8);
+              v15 = sub_14D54C(a1, a3, v8);
               goto LABEL_48;
             }
             v16 = 1;
@@ -880,7 +880,7 @@ LABEL_48:
           {
             if ( v12 == 115 )
             {
-              sub_14D5E1(a1, a3, 115, v8);
+              sub_14D5E1(a1, a3, v8);
               goto LABEL_48;
             }
           }
@@ -989,7 +989,7 @@ uint8_t *sub_14D418(uint8_t *result, int a2)
 int sub_14D50D(int a1)
 {
   int i; // esi
-  int v3; // eax
+  uint8_t v3; // eax
 
   for ( i = 0; ; ++i )
   {
@@ -998,13 +998,13 @@ int sub_14D50D(int a1)
       break;
   }
   if ( (*(_BYTE *)(a1 + 16) & 2) == 0 )
-    sub_14D1C9(v3, a1);
+    sub_14D1C9(a1);
   return i;
 }
 
 
 //----- (0014D54C) --------------------------------------------------------
-int sub_14D54C(int a1, int *a2, int a3, _WORD *a4)
+int sub_14D54C(int a1, int *a2, _WORD *a4)
 {
   char v5; // cl
   int v6; // edi
@@ -1070,7 +1070,7 @@ int sub_14D54C(int a1, int *a2, int a3, _WORD *a4)
 
 
 //----- (0014D5E1) --------------------------------------------------------
-void sub_14D5E1(int a1, int *a2, int a3, _BYTE *a4)
+void sub_14D5E1(int a1, int *a2, _BYTE *a4)
 {
   char v5; // al
   int v6; // edi
@@ -1147,7 +1147,7 @@ void sub_14D5E1(int a1, int *a2, int a3, _BYTE *a4)
     else
     {
 LABEL_23:
-      sub_14D1C9(v11, a1);
+      sub_14D1C9(a1);
     }
   }
   if ( (*(_BYTE *)(a1 + 16) & 1) != 0 && i > 0 )
@@ -1290,7 +1290,7 @@ int sub_14D7A5(int a1, int *a2, uint8_t **a3, _BYTE *a4)
     v19 = v18[v15 >> 3];
     if ( ((v19 & byte_17CD98[v15 & 7]) == 0) != v20 )
     {
-      sub_14D1C9(v15, a1);
+      sub_14D1C9(a1);
       break;
     }
     --v13;
@@ -1510,7 +1510,7 @@ LABEL_17:
     }
   }
 LABEL_41:
-  sub_14D1C9(v6, a1);
+  sub_14D1C9(a1);
   goto LABEL_42;
 }
 
@@ -1631,7 +1631,7 @@ LABEL_25:
       }
     }
 LABEL_33:
-    sub_14D1C9(v8, a1);
+    sub_14D1C9(a1);
   }
 LABEL_34:
   if ( v24 == 45 )
@@ -1706,7 +1706,7 @@ int sub_14DDCD(int a1)
 
 
 //----- (0014DDF3) --------------------------------------------------------
-int sub_14DDF3( unsigned int a1, char *a2, int a3, int (*a4)(_DWORD, _DWORD, _DWORD, _DWORD))
+int sub_14DDF3( unsigned int a1, char *a2, char a3, int (*a4)(_DWORD, _DWORD, _DWORD, _DWORD))
 {
   int v4; // eax
 
@@ -1735,7 +1735,7 @@ int sub_14DDF3( unsigned int a1, char *a2, int a3, int (*a4)(_DWORD, _DWORD, _DW
   dword_1C40E4 = 0;
   strcpy(&byte_1C3C88, a2);
   dword_1C3C92 = a1;
-  if ( sub_14F297((int *)&word_1C3C84, a2, a3) )
+  if ( sub_14F297((int *)&word_1C3C84) )
   {
     sub_14F4CE();
     return -201;
@@ -1745,7 +1745,7 @@ int sub_14DDF3( unsigned int a1, char *a2, int a3, int (*a4)(_DWORD, _DWORD, _DW
     word_189708 = word_1C3C84;
     dword_1C3C6C = 0;
     dword_189174 = 0;
-    sub_14E46B(0, (int)a2, a3);
+    sub_14E46B();
     return 1;
   }
 }
@@ -1777,16 +1777,16 @@ int sub_14DF7A()
 
 
 //----- (0014E02A) --------------------------------------------------------
-int sub_14E02A(int a1, int a2, int a3)
+int sub_14E02A(void)
 {
   int v3; // eax
   unsigned int v4; // eax
   int v5; // eax
 
-  v3 = sub_14E46B(a1, a2, a3);
-  v4 = sub_14E6C8(v3, a2, a3);
+  v3 = sub_14E46B();
+  v4 = sub_14E6C8();
   v5 = sub_13D6D8();
-  sub_14E1F2(v5, a2, a3);
+  sub_14E1F2();
   return 1;
 }
 
@@ -1838,7 +1838,7 @@ int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
   v16 += v20;
   dword_1C3C50 = v16;
   do
-    v15 = sub_14F2F3(&dword_1C3C48, v7, v6);
+    v15 = sub_14F2F3(&dword_1C3C48);
   while ( v15 == 5 );
   if ( v15 == 1 )
     exit(1);
@@ -1847,7 +1847,7 @@ int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
 
 
 //----- (0014E1F2) --------------------------------------------------------
-char sub_14E1F2(int a1, int a2, int a3)
+char sub_14E1F2(void)
 {
   int64_t v3; // rax
   uint16_t *v5; // [esp+4h] [ebp-10h]
@@ -1856,7 +1856,7 @@ char sub_14E1F2(int a1, int a2, int a3)
 
   v7 = 40;
   v6 = -1;
-  v3 = j___clock(a1, a2, a3);
+  v3 = j___clock();
   while ( --v7 != 0xFFFF )
   {
     LODWORD(v3) = sub_14F435((int)&unk_1C3C58);
@@ -1877,7 +1877,7 @@ LABEL_13:
       }
       else
       {
-        sub_14E853(*(_WORD *)(dword_1C3C5C + 4), SHIDWORD(v3), a3);
+        sub_14E853(*(_WORD *)(dword_1C3C5C + 4));
         if ( v5[3] == 0x7FFF || (v3 = __PAIR64__(&byte_184654, strcmp(v5 + 4, &byte_184654)), !(_DWORD)v3) )
         {
           LODWORD(v3) = *v5;
@@ -1888,13 +1888,13 @@ LABEL_13:
     }
     else if ( (uint16_t)v3 <= 0x40u )
     {
-      LOBYTE(v3) = sub_14E579(dword_1C3C5C, SHIDWORD(v3), a3);
+      LOBYTE(v3) = sub_14E579(dword_1C3C5C);
     }
     else
     {
       if ( (_WORD)v3 != 66 )
         goto LABEL_13;
-      LOBYTE(v3) = sub_14E46B(v3, SHIDWORD(v3), a3);
+      LOBYTE(v3) = sub_14E46B();
     }
   }
   return v3;
@@ -1916,15 +1916,15 @@ char sub_14E30F(uint16_t *a1)
 
 
 //----- (0014E46B) --------------------------------------------------------
-int sub_14E46B(int a1, int a2, int a3)
+int sub_14E46B(void)
 {
   int64_t v3; // rax
   int v5; // [esp+4h] [ebp-4h]
 
-  v3 = j___clock(a1, a2, a3);
+  v3 = j___clock();
   if ( (unsigned int)v3 >= dword_1C3C6C )
   {
-    dword_1C3C6C = j___clock(v3, HIDWORD(v3), a3) + 100;
+    dword_1C3C6C = j___clock() + 100;
     v5 = dword_1C3C4C;
     memcpy(dword_1C3C4C + 8, &byte_184654, 10);
     *(_WORD *)(v5 + 4) = *(uint8_t *)dword_18970E;
@@ -1941,7 +1941,7 @@ int sub_14E46B(int a1, int a2, int a3)
     dword_1C3C50 = *(uint16_t *)(v5 + 2);
     dword_1C3C54 = 0;
     do
-      LODWORD(v3) = sub_14F2F3(&dword_1C3C48, SHIDWORD(v3), 10);
+      LODWORD(v3) = sub_14F2F3(&dword_1C3C48);
     while ( (_DWORD)v3 == 5 );
     if ( (_DWORD)v3 == 1 )
       exit(1);
@@ -1951,7 +1951,7 @@ int sub_14E46B(int a1, int a2, int a3)
 
 
 //----- (0014E579) --------------------------------------------------------
-int sub_14E579(int a1, int a2, int a3)
+int sub_14E579(int a1)
 {
   uint8_t *v3; // eax
   int result; // eax
@@ -1967,7 +1967,7 @@ int sub_14E579(int a1, int a2, int a3)
       v5 = dword_18970E;
       v6 = *(_DWORD *)(a1 + 30);
       *(_DWORD *)(dword_18970E + 26) = v6;
-      *(_DWORD *)(dword_18970E + 22) = j___clock(v6, v5, a3);
+      *(_DWORD *)(dword_18970E + 22) = j___clock();
       word_189708 = sub_14FD3B((uint16_t)word_189708);
       return sub_14FB47(word_189708, dword_1C3C7C, 0, (int)&byte_184654);
     }
@@ -1978,7 +1978,7 @@ int sub_14E579(int a1, int a2, int a3)
     v8 = v3;
     if ( v3 )
     {
-      *(_DWORD *)(v3 + 22) = j___clock(v3, a2, a3);
+      *(_DWORD *)(v3 + 22) = j___clock();
       strcpy(v8 + 2, a1 + 8);
       v8[1] = *(_BYTE *)(a1 + 28);
       result = *(uint16_t *)(a1 + 28);
@@ -2009,23 +2009,23 @@ int sub_14E579(int a1, int a2, int a3)
 
 
 //----- (0014E6C8) --------------------------------------------------------
-unsigned int sub_14E6C8(int a1, int a2, int a3)
+unsigned int sub_14E6C8(void)
 {
   unsigned int result; // eax
   int v4; // edx
   uint8_t *v5; // [esp+0h] [ebp-4h]
 
   v5 = dword_1C40EA;
-  result = j___clock((int)(intptr_t)dword_1C40EA, a2, a3);
+  result = j___clock();
   if ( result > dword_189174 + 3000 )
   {
-    result = j___clock(result, dword_189174 + 3000, a3);
+    result = j___clock();
     dword_189174 = result;
     while ( v5 )
     {
       v4 = *v5;
       if ( v4 != (uint16_t)word_189708
-        && (unsigned int)j___clock((uint16_t)word_189708, v4, a3) - *(_DWORD *)(v5 + 22) > 0x1770 )
+        && (unsigned int)j___clock() - *(_DWORD *)(v5 + 22) > 0x1770 )
       {
         sub_14FCB0(*v5);
       }
@@ -2052,7 +2052,7 @@ uint8_t *sub_14E7F3( int a1)
 
 
 //----- (0014E853) --------------------------------------------------------
-int sub_14E853( unsigned int a1, int a2, int a3)
+int sub_14E853( unsigned int a1)
 {
   int result; // eax
   int v4; // edx
@@ -2065,7 +2065,7 @@ int sub_14E853( unsigned int a1, int a2, int a3)
     v4 = *i;
     if ( v4 == a1 )
     {
-      v5 = j___clock(a1, v4, a3);
+      v5 = j___clock();
       result = (int)i;
       *(_DWORD *)(i + 22) = v5;
       return result;
@@ -2077,7 +2077,7 @@ int sub_14E853( unsigned int a1, int a2, int a3)
 
 
 //----- (0014E8B0) --------------------------------------------------------
-char sub_14E8B0(int a1, int a2, int a3, int a4)
+char sub_14E8B0(int a1, int a4)
 {
   if ( !a1 )
     return 0;
@@ -2089,7 +2089,7 @@ char sub_14E8B0(int a1, int a2, int a3, int a4)
   dword_1C3CC8 = a1;
   byte_1896F8 = 1;
   dword_1C3CD8 = 0;
-  sub_1527B0(dword_18497C, a2, a3, a4);
+  sub_1527B0(dword_18497C, a4);
   dword_1896FE = 0;
   return 1;
 }
@@ -2269,7 +2269,7 @@ int sub_14EAF4(int16_t a1, int a2, int a3)
         v5 = VCALL(dword_18497C + 71, int (*)(int))(dword_18497C);
       }
     }
-    while ( !sub_14ED47(v5, v4, v3) );
+    while ( !sub_14ED47(v5) );
     if ( v10 - 1 == v9 )
       v23 = 1;
     ++dword_1C3CB8;
@@ -2279,16 +2279,16 @@ int sub_14EAF4(int16_t a1, int a2, int a3)
 
 
 //----- (0014ED47) --------------------------------------------------------
-bool sub_14ED47(int a1, int a2, int a3)
+bool sub_14ED47(int a1)
 {
   byte_1C3C98 = 0;
-  sub_14EE75(a1, a2, a3);
+  sub_14EE75();
   return byte_1C3C98 == 101 && dword_1C3CAC == dword_1896FE;
 }
 
 
 //----- (0014EDD9) --------------------------------------------------------
-void sub_14EDD9(int a1, int a2, int a3)
+void sub_14EDD9(void)
 {
   int v3; // edx
   unsigned int v4; // eax
@@ -2299,7 +2299,7 @@ void sub_14EDD9(int a1, int a2, int a3)
     v4 = VCALL(dword_18497C + 79, int (*)(int))(dword_18497C);
     if ( v4 >= 0x18 )
     {
-      sub_14EE75(v4, v3, a3);
+      sub_14EE75();
       if ( dword_1896FA == 1 )
       {
         dword_1BF388(
@@ -2315,7 +2315,7 @@ void sub_14EDD9(int a1, int a2, int a3)
 
 
 //----- (0014EE75) --------------------------------------------------------
-int sub_14EE75(int a1, int a2, int a3)
+int sub_14EE75(void)
 {
   int v3; // edx
   int v4; // eax
@@ -2332,7 +2332,7 @@ int sub_14EE75(int a1, int a2, int a3)
 
   v10 = 2000;
   v16 = 0;
-  v13 = j___clock(a1, a2, a3);
+  v13 = j___clock();
   v14 = 0;
   do
   {
@@ -2341,12 +2341,12 @@ int sub_14EE75(int a1, int a2, int a3)
     v12 = v4;
     if ( v4 == v14 )
     {
-      if ( (unsigned int)j___clock(v4, v3, a3) - v13 >= v10 )
+      if ( (unsigned int)j___clock() - v13 >= v10 )
         return 0;
     }
     else
     {
-      v13 = j___clock(v4, v3, a3);
+      v13 = j___clock();
       v14 = v12;
     }
   }
@@ -2375,7 +2375,7 @@ int sub_14EE75(int a1, int a2, int a3)
     }
   }
   sprintf(v7, aClearingBuffer);
-  sub_1527B0(dword_18497C, (int)&byte_1C3C98, 24, v5);
+  sub_1527B0(dword_18497C, v5);
   fclose(dword_1C3CB0);
 LABEL_17:
   sprintf(v7, "Receiving %d of %d\n", dword_1C3C9A, dword_1C3C9E - 1);
@@ -2440,8 +2440,9 @@ LABEL_17:
 
 
 //----- (0014F19F) --------------------------------------------------------
-int sub_14F19F(int *a1, char *a2, int a3)
+int sub_14F19F(int *a1)
 {
+  char *a2;
   int v3; // eax
   int v4; // eax
   char v6[120]; // [esp+0h] [ebp-80h] BYREF
@@ -2457,7 +2458,7 @@ int sub_14F19F(int *a1, char *a2, int a3)
       a2 = aRkernelCom;
       strcat(v6, aRkernelCom);
       if ( !FileExists_11181C((int)v6) )
-        ExitWithMessage_126487(aRkernelComNotF, (int)aRkernelCom);
+        ExitWithMessage_126487(aRkernelComNotF);
     }
     dword_18AC7A = (int)v6;
     sub_14FEE6((int)v6);
@@ -2474,7 +2475,7 @@ int sub_14F19F(int *a1, char *a2, int a3)
   byte_1C40EE = 1;
   word_1C40E8 = 0;
   dword_1C40EA = 0;
-  v4 = sub_14F591(v3, (int)a2, a3);
+  v4 = sub_14F591();
   *v7 = v4;
   byte_1C40EE = 0;
   return 0;
@@ -2482,18 +2483,18 @@ int sub_14F19F(int *a1, char *a2, int a3)
 
 
 //----- (0014F297) --------------------------------------------------------
-int sub_14F297(int *a1, char *a2, int a3)
+int sub_14F297(int *a1)
 {
   if ( !byte_189712 )
     return 0;
   if ( byte_189712 == 1 )
-    return sub_14F19F(a1, a2, a3);
+    return sub_14F19F(a1);
   return 0;
 }
 
 
 //----- (0014F2F3) --------------------------------------------------------
-int sub_14F2F3(_DWORD *a1, int a2, int a3)
+int sub_14F2F3(_DWORD *a1)
 {
   int v3; // eax
   int v5; // [esp+0h] [ebp-18h]
@@ -2505,7 +2506,7 @@ int sub_14F2F3(_DWORD *a1, int a2, int a3)
   dword_18ACC0 = a1[2] + 4;
   if ( dword_18ACC0 > 500 )
     return -2;
-  j___clock(v3, a2, a3);
+  j___clock();
   if ( byte_189712 == 1 )
   {
     v5 = 0;
@@ -2579,7 +2580,7 @@ int sub_14F4CE()
     v2 = word_18AC84;
     int386(49, v1, v1);
     if ( v3 )
-      ExitWithMessage_126487(aMemoryReleaseE, (int)v1);
+      ExitWithMessage_126487(aMemoryReleaseE);
   }
   while ( v5 )
   {
@@ -2593,8 +2594,9 @@ int sub_14F4CE()
 
 
 //----- (0014F591) --------------------------------------------------------
-int sub_14F591(int a1, int a2, int a3)
+int sub_14F591(void)
 {
+  uint16_t a3;
   int64_t v3; // rax
   int64_t v4; // rax
   int64_t v5; // rax
@@ -2607,12 +2609,12 @@ int sub_14F591(int a1, int a2, int a3)
   uint16_t v13; // [esp+38h] [ebp-4h]
 
   v10 = 0;
-  v3 = j___clock(a1, a2, a3);
+  v3 = j___clock();
   v11 = v3;
-  v4 = j___clock(v3, HIDWORD(v3), a3);
+  v4 = j___clock();
   while ( 1 )
   {
-    LODWORD(v4) = j___clock(v4, HIDWORD(v4), a3);
+    LODWORD(v4) = j___clock();
     HIDWORD(v4) = v11 + 500;
     if ( (unsigned int)v4 >= v11 + 500 )
       break;
@@ -2628,7 +2630,7 @@ int sub_14F591(int a1, int a2, int a3)
         sub_14F93A(
           *(_WORD *)(dword_1C3C5C + 4),
           SHIDWORD(v4),
-          (uint16_t)a3,
+          a3,
           dword_1C3C5C + 8,
           *(_DWORD *)(dword_1C3C5C + 18),
           *(_DWORD *)(dword_1C3C5C + 22),
@@ -2643,7 +2645,7 @@ int sub_14F591(int a1, int a2, int a3)
   LODWORD(v4) = v13;
   if ( v13 > 0x40u )
     _assert(0, aTempstationidN, aNetNetC, 426);
-  v5 = j___clock(v4, HIDWORD(v4), a3);
+  v5 = j___clock();
   v12 = v5;
   while ( v10 < 5 )
   {
@@ -2701,7 +2703,7 @@ int sub_14F591(int a1, int a2, int a3)
         }
       }
     }
-    v5 = j___clock(v5, HIDWORD(v5), a3);
+    v5 = j___clock();
     if ( (unsigned int)(v5 - v12) > 0x32 )
     {
       v12 = v5;
@@ -2731,14 +2733,14 @@ int sub_14F887(int a1)
   memcpy(v3 + 28, &dword_1C3C7C, 4);
   v2[1] = v3 + 32;
   memcpy(v3 + 32, v2, 4);
-  while ( sub_14F2F3(&dword_1C3C48, (int)v2, 4) == 5 )
+  while ( sub_14F2F3(&dword_1C3C48) == 5 )
     ;
   return 0;
 }
 
 
 //----- (0014F93A) --------------------------------------------------------
-uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, uint16_t a7)
+uint8_t *sub_14F93A( unsigned int a1, int a2, uint8_t a3, int a4, int a5, int a6, uint16_t a7)
 {
   int v7; // edx
   uint8_t *result; // eax
@@ -2762,7 +2764,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, ui
       a2 = *i;
       if ( a2 == a1 )
       {
-        v9 = j___clock(a1, a2, a3);
+        v9 = j___clock();
         result = i;
         *(_DWORD *)(i + 22) = v9;
         return result;
@@ -2779,7 +2781,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, ui
     *(_WORD *)(v12 + 20) = a7;
     strcpy(v12 + 2, a4);
     *(_DWORD *)(v12 + 26) = v10;
-    *(_DWORD *)(v12 + 22) = j___clock(v10, v12, a3);
+    *(_DWORD *)(v12 + 22) = j___clock();
     ++word_1C40E8;
     result = (uint8_t *)v15;
     if ( *(_BYTE *)v12 >= *(_BYTE *)v15 )
@@ -2827,7 +2829,7 @@ uint8_t *sub_14F93A( unsigned int a1, int a2, int a3, int a4, int a5, int a6, ui
     *(_DWORD *)(v16 + 16) = a6;
     *(_WORD *)(v16 + 20) = a7;
     *(_DWORD *)(v16 + 26) = a2;
-    v7 = j___clock(a2, v16, a3);
+    v7 = j___clock();
     result = (uint8_t *)v16;
     *(_DWORD *)(v16 + 22) = v7;
     word_1C40E8 = 1;
@@ -3010,7 +3012,7 @@ int sub_14FDC5(_DWORD *a1, _DWORD *a2, _WORD *a3)
   v4 = (int)v11;
   *v11 = *v14;
   if ( v8 )
-    ExitWithMessage_126487(aErrorGettingLo, v4);
+    ExitWithMessage_126487(aErrorGettingLo);
   return result;
 }
 
@@ -3032,7 +3034,7 @@ int sub_14FEE6(int a1)
   v7 = a1;
     v6 = fopen(a1, aRb);
   if ( !v6 )
-    ExitWithMessage_126487(aCanTFindRkerne, (int)aRb_7);
+    ExitWithMessage_126487(aCanTFindRkerne);
   fseek(v6, 0, SEEK_END);
   v8 = ftell(v6);
   dword_18AC7E = v8;
@@ -3041,12 +3043,12 @@ int sub_14FEE6(int a1)
   v5[1] = ((v8 + 256) >> 4) + 1;
   int386(49, v5, v2);
   if ( v4 )
-    ExitWithMessage_126487(aErrorDpmiInt0x, (int)v5);
+    ExitWithMessage_126487(aErrorDpmiInt0x);
   v9 = 16 * LOWORD(v2[0]);
   if ( !v9 )
   {
     NetLog_13E186((int)aNullBuffer, v2[0]);
-    ExitWithMessage_126487(aNullBuffer, (int)v5);
+    ExitWithMessage_126487(aNullBuffer);
   }
   word_18AC82 = v2[0];
   v10 = v3;
@@ -3702,7 +3704,7 @@ int sub_1523FC(int a1, char *a2)
       goto LABEL_4;
     if ( dword_1897C0 > 0 )
     {
-      v7 = sub_15E1D4(a1, dword_1897C0, dword_1897C0, v3);
+      v7 = sub_15E1D4(a1, dword_1897C0, v3);
       j__nfree(v3);
       return v7;
     }
@@ -3727,7 +3729,7 @@ LABEL_4:
       }
       if ( !strcmp(off_1897C4, v3) )
       {
-        v4 = sub_15E1D4(a1, 500, v3, 40);
+        v4 = sub_15E1D4(a1, 500, 40);
         break;
       }
     }
@@ -3868,7 +3870,7 @@ int sub_152690(int a1, int a2, int a3, int a4)
   _BYTE *v11; // ebx
   int v13; // [esp+4h] [ebp-10h]
 
-  v5 = sub_15E270(a1, a2, a3, a4);
+  v5 = sub_15E270(a4);
   v6 = a4 - 1;
   v7 = 0;
   v13 = a2 + v5;
@@ -3894,7 +3896,7 @@ int sub_152690(int a1, int a2, int a3, int a4)
       if ( (int)v9 < 0 )
         break;
       a2 = v13;
-      v9 = (_BYTE *)sub_15E270((int)v9, v13, v7, v6);
+      v9 = (_BYTE *)sub_15E270(v6);
       if ( (int)v9 >= v13 )
         break;
     }
@@ -3919,7 +3921,7 @@ int sub_152690(int a1, int a2, int a3, int a4)
   *v11 = 0;
   if ( v10 < 0 )
     return v10;
-  result = v13 - sub_15E270((int)v9, v13, (int)v11, v6);
+  result = v13 - sub_15E270(v6);
   if ( result < 0 )
     return 0;
   return result;
@@ -3957,7 +3959,7 @@ int sub_152790(int a1, unsigned int a2)
 
 
 //----- (001527B0) --------------------------------------------------------
-int sub_1527B0(int a1, int a2, int a3, int a4)
+int sub_1527B0(int a1, int a4)
 {
   int result; // eax
   _DWORD v6[19]; // [esp-48h] [ebp-4Ch] BYREF
@@ -4006,7 +4008,7 @@ int sub_152850(int a1, int a2, int a3, int a4)
 
   v6[4] = a4;
   v5 = *(_WORD *)(a1 + 4);
-  sub_15E3A8((int)v6, *(_DWORD *)a1 + 14, 0, a4, *(_DWORD *)a1 + 14, 0, 4);
+  sub_15E3A8((int)v6, *(_DWORD *)a1 + 14, 4);
   return sub_168549(v6[0] + 6);
 }
 
@@ -4024,12 +4026,12 @@ int sub_152894(int a1)
   v4 = *(_WORD *)(a1 + 4);
   v1 = *(_DWORD *)a1 + 14;
   v2 = *(_DWORD *)a1 + 30;
-  sub_15E3A8((int)&v5, v2, v1, 0, v1, 0, 4);
+  sub_15E3A8((int)&v5, v1, 4);
   sub_168545();
   v6 = sub_168549(v5 + 5);
-  sub_15E3A8((int)&v7, v2, v1, 0, v2, 0, 4);
+  sub_15E3A8((int)&v7, v2, 4);
   v6 |= v7;
-  sub_15E37C(v2, 0, (uint8_t *)&v6, 4);
+  sub_15E37C(v2, (uint8_t *)&v6, 4);
   sub_168541();
   return v6 & 0x1E;
 }
@@ -4050,9 +4052,9 @@ int sub_152934(int *a1)
   v6 = 0;
   v5 = *((_WORD *)a1 + 2);
   v4 = *a1 + 30;
-  sub_15E3A8((int)v7, 0, v4, v2 + 14, v2 + 14, v3, 4);
+  sub_15E3A8((int)v7, v2 + 14, 4);
   sub_168545();
-  sub_15E37C(v4, v5, (uint8_t *)&v6, 4);
+  sub_15E37C(v4, (uint8_t *)&v6, 4);
   sub_168549(v7[0] + 5);
   sub_168541();
   return 0;
@@ -4071,7 +4073,7 @@ int sub_1529B8(int a1, int a2)
   int v9; // [esp+Ch] [ebp-18h]
 
   LOWORD(v7) = *(_WORD *)(a1 + 4);
-  sub_15E3A8((int)&v8, a2, *(_DWORD *)a1 + 14, v7, *(_DWORD *)a1 + 14, v7, 4);
+  sub_15E3A8((int)&v8, *(_DWORD *)a1 + 14, 4);
   v2 = 18 * a2 / 1000;
   v3 = 18 * a2 % 1000;
   v4 = v2;
@@ -4081,7 +4083,7 @@ int sub_1529B8(int a1, int a2)
   LOBYTE(v5) = v5 | 0x40;
   v9 = v5;
   sub_168560(v8 + 3, v5);
-  sub_15E1A0(v4, v3, 1000, v7);
+  sub_15E1A0(v4, v7);
   LOBYTE(v9) = v9 & 0xBF;
   sub_168560(v8 + 3, v9);
   return 0;
@@ -4116,7 +4118,7 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
   {
     sub_168545();
     v5 = *a1;
-    sub_15E3A8((int)v12, a2, a1[1], *a1, *a1, a1[1], 58);
+    sub_15E3A8((int)v12, *a1, 58);
     sub_168541();
     v6 = v14 - v15[0] + (v14 - v15[0] < 0 ? 0x400 : 0);
     while ( 1 )
@@ -4130,9 +4132,8 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
       if ( v8 > 1024 - v15[0] )
         v8 = 1024 - v15[0];
       v18 = *a1;
-      LOWORD(v19) = *((_WORD *)a1 + 2);
       v18 += 58 + v15[0];
-      sub_15E3A8(v21, v8, v6, v5, v18, v19, v8);
+      sub_15E3A8(v21, v18, v8);
       v15[0] += v8;
       v6 -= v8;
       v9 = v21;
@@ -4152,10 +4153,9 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
       sub_168541();
     }
     v16 = *a1;
-    LOWORD(v17) = *((_WORD *)a1 + 2);
     v11 = v20;
     v16 += 22;
-    sub_15E37C(v16, v17, (uint8_t *)v15, 4);
+    sub_15E37C(v16, (uint8_t *)v15, 4);
     if ( v11 <= *(int *)((char *)a1 + 23) )
       return 0;
     else
@@ -4170,14 +4170,14 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
 
 
 //----- (00152BCC) --------------------------------------------------------
-int sub_152BCC(int a1, int a2, int a3, int a4)
+int sub_152BCC(int a1, int a2)
 {
   int v4; // eax
   int16_t v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   v6 = *(_WORD *)(a1 + 4);
-  sub_15E3A8((int)v7, *(_DWORD *)a1 + 14, 0, a4, *(_DWORD *)a1 + 14, 0, 4);
+  sub_15E3A8((int)v7, *(_DWORD *)a1 + 14, 4);
   sub_168545();
   v4 = sub_168549(v7[0] + 4);
   if ( a2 )
@@ -4191,14 +4191,14 @@ int sub_152BCC(int a1, int a2, int a3, int a4)
 
 
 //----- (00152C3C) --------------------------------------------------------
-int sub_152C3C(int a1, int a2, int a3, int a4)
+int sub_152C3C(int a1, int a2)
 {
   int v4; // eax
   int16_t v6 = 0; // [esp+4h] [ebp-1Ch]
   _DWORD v7[6]; // [esp+8h] [ebp-18h] BYREF
 
   v6 = *(_WORD *)(a1 + 4);
-  sub_15E3A8((int)v7, *(_DWORD *)a1 + 14, 0, a4, *(_DWORD *)a1 + 14, 0, 4);
+  sub_15E3A8((int)v7, *(_DWORD *)a1 + 14, 4);
   sub_168545();
   v4 = sub_168549(v7[0] + 4);
   if ( a2 )
@@ -4212,7 +4212,7 @@ int sub_152C3C(int a1, int a2, int a3, int a4)
 
 
 //----- (00152CAC) --------------------------------------------------------
-int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
+int sub_152CAC(unsigned int a5, int16_t a6)
 {
   int v6; // ecx
   int v8; // eax
@@ -4229,11 +4229,11 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   _WORD v19[3]; // [esp+80h] [ebp-60h]
   int v20; // [esp+86h] [ebp-5Ah]
   unsigned int v21; // [esp+B8h] [ebp-28h]
-  int v22 = 0; // [esp+BCh] [ebp-24h]
+  int16_t v22 = 0; // [esp+BCh] [ebp-24h]
   unsigned int v23; // [esp+C0h] [ebp-20h] BYREF
-  int v24; // [esp+C4h] [ebp-1Ch]
+  uint16_t v24; // [esp+C4h] [ebp-1Ch]
 
-  sub_15E3A8((int)&v13, a6, a5, a4, a5, a6, 58);
+  sub_15E3A8((int)&v13, a5, 58);
   v6 = v16;
   if ( !v16 )
     return -6;
@@ -4244,16 +4244,16 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   v16 = 0;
   sub_168545();
   sub_15E918(v17, (int)&v23);
-  if ( !(_WORD)v24 )
+  if ( !v24 )
     goto LABEL_15;
-  sub_15E3A8((int)v9, a6, a5, v6, v23, v24, 62);
-  if ( (int16_t)a6 != v11 || a5 != v10 )
+  sub_15E3A8((int)v9, v23, 62);
+  if ( a6 != v11 || a5 != v10 )
   {
     v21 = v10;
-    LOWORD(v22) = v11;
+    v22 = v11;
     do
     {
-      sub_15E3A8((int)&v18, a5, a5, v6, v21, v22, 58);
+      sub_15E3A8((int)&v18, v21, 58);
       if ( v20 != 16634 )
         break;
       if ( v19[0] == (_WORD)a6 && a5 == v18 )
@@ -4261,12 +4261,12 @@ int sub_152CAC(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
         v18 = v13;
         v19[0] = v14;
         *(_DWORD *)&v19[1] = v15;
-        sub_15E37C(v21, v22, (uint8_t *)&v18, 58);
+        sub_15E37C(v21, (uint8_t *)&v18, 58);
         sub_168541();
         return 0;
       }
       v21 = v18;
-      LOWORD(v22) = v19[0];
+      v22 = v19[0];
     }
     while ( v19[0] );
 LABEL_15:
@@ -4278,7 +4278,7 @@ LABEL_15:
     v10 = v13;
     v11 = v14;
     v12 = v15;
-    sub_15E37C(v23, v24, v9, 62);
+    sub_15E37C(v23, v9, 62);
     sub_168541();
     return 0;
   }
@@ -4297,15 +4297,15 @@ int sub_152EC0(int a1)
 
   if ( *(_BYTE *)(a1 + 18) == 0xFF )
     return -5;
-  v3 = sub_152CAC(a1, a1, *(_DWORD *)(a1 + 4), *(_DWORD *)a1, *(_DWORD *)a1, *(_DWORD *)(a1 + 4));
-  sub_15EB04(*(_DWORD *)a1, *(_DWORD *)(a1 + 4));
+  v3 = sub_152CAC(*(_DWORD *)a1, *(_DWORD *)(a1 + 4));
+  sub_15EB04(*(_DWORD *)(a1 + 4));
   sub_15F014(a1);
   return v3;
 }
 
 
 //----- (00152F00) --------------------------------------------------------
-int sub_152F00(int *a1, int a2, int a3, int a4)
+int sub_152F00(int *a1, int a2)
 {
   int v5; // edx
   int v6; // ebx
@@ -4324,7 +4324,7 @@ int sub_152F00(int *a1, int a2, int a3, int a4)
   v18 = a2;
   v5 = a1[1];
   v6 = *a1;
-  sub_15E3A8((int)v12, v5, *a1, a4, *a1, v5, 58);
+  sub_15E3A8((int)v12, *a1, 58);
   v15 = *a1;
   v16 = *((_WORD *)a1 + 2);
   v7 = v15 + 30;
@@ -4334,11 +4334,11 @@ int sub_152F00(int *a1, int a2, int a3, int a4)
   {
     sub_168545();
     v9 = sub_168549(v13 + 5);
-    sub_15E3A8((int)&v17, v5, v6, v7, v15, v8, 4);
+    sub_15E3A8((int)&v17, v15, 4);
     v7 = v15;
     v5 = v9 | v17;
     v17 |= v9;
-    sub_15E37C(v15, v8, (uint8_t *)&v17, 4);
+    sub_15E37C(v15, (uint8_t *)&v17, 4);
     sub_168541();
   }
   while ( (v9 & 0x20) == 0 );
@@ -4372,6 +4372,7 @@ int sub_152FCC(int *a1, int a2, unsigned int a3)
   int v15; // [esp+34h] [ebp-2Eh]
   unsigned int v16; // [esp+3Eh] [ebp-24h]
   int v17 = 0; // [esp+42h] [ebp-20h]
+  int16_t v17_w; // low word of v17
   unsigned int v18; // [esp+46h] [ebp-1Ch]
   int v19; // [esp+4Ah] [ebp-18h] BYREF
   uint8_t *v20; // [esp+4Eh] [ebp-14h]
@@ -4384,9 +4385,9 @@ int sub_152FCC(int *a1, int a2, unsigned int a3)
     *(int *)((char *)a1 + 14) = -7;
     return *(int *)((char *)a1 + 14);
   }
-  sub_15E3A8((int)v12, a2, a1[1], *a1, *a1, a1[1], 58);
+  sub_15E3A8((int)v12, *a1, 58);
   v16 = *a1;
-  LOWORD(v17) = *((_WORD *)a1 + 2);
+  v17_w = *((_WORD *)a1 + 2);
   v5 = *(int *)((char *)a1 + 23);
   v16 += 30;
   if ( v5 < v18 )
@@ -4395,11 +4396,11 @@ int sub_152FCC(int *a1, int a2, unsigned int a3)
     {
       v6 = sub_168549(v13 + 5);
       sub_168545();
-      v7 = v17;
+      v7 = v17_w;
       v8 = v16;
-      sub_15E3A8((int)&v19, a2, v17, v16, v16, v17, 4);
+      sub_15E3A8((int)&v19, v16, 4);
       v19 |= v6;
-      sub_15E37C(v8, v7, (uint8_t *)&v19, 4);
+      sub_15E37C(v8, (uint8_t *)&v19, 4);
       sub_168541();
       if ( (v6 & 0x20) != 0 )
       {
@@ -4448,14 +4449,14 @@ int sub_153118(int a1)
   v5 = *(_WORD *)(a1 + 4);
   v1 = *(_DWORD *)a1 + 30;
   v2 = *(_DWORD *)a1 + 14;
-  sub_15E3A8((int)v7, v1, v2, 0, v2, 0, 4);
+  sub_15E3A8((int)v7, v2, 4);
   do
   {
     v3 = sub_168549(v7[0] + 5);
     sub_168545();
-    sub_15E3A8((int)&v6, v1, v2, 0, v1, 0, 4);
+    sub_15E3A8((int)&v6, v1, 4);
     v6 |= v3;
-    sub_15E37C(v1, 0, (uint8_t *)&v6, 4);
+    sub_15E37C(v1, (uint8_t *)&v6, 4);
     sub_168541();
   }
   while ( (v3 & 0x20) == 0 );
@@ -4478,12 +4479,12 @@ bool sub_1531B8(int *a1, int a2, int a3, int a4)
   v5 = *a1;
   v6 = *((_WORD *)a1 + 2);
   v7 = v6;
-  sub_15E3A8((int)&v8, v5 + 14, 0, a4, v5 + 14, v6, 4);
+  sub_15E3A8((int)&v8, v5 + 14, 4);
   sub_168545();
   v10 = sub_168549(v8 + 5);
-  sub_15E3A8((int)&v9, v5 + 14, 0, a4, v5 + 30, v6, 4);
+  sub_15E3A8((int)&v9, v5 + 30, 4);
   v9 |= v10;
-  sub_15E37C(v5 + 30, v6, (uint8_t *)&v9, 4);
+  sub_15E37C(v5 + 30, (uint8_t *)&v9, 4);
   sub_168541();
   return (v10 & 0x20) != 0;
 }
@@ -4504,12 +4505,12 @@ bool sub_15325C(int *a1, int a2, int a3, int a4)
   v5 = *a1;
   v6 = *((_WORD *)a1 + 2);
   v7 = v6;
-  sub_15E3A8((int)&v8, v5 + 14, 0, a4, v5 + 14, v6, 4);
+  sub_15E3A8((int)&v8, v5 + 14, 4);
   sub_168545();
   v10 = sub_168549(v8 + 5);
-  sub_15E3A8((int)&v9, v5 + 14, 0, a4, v5 + 30, v6, 4);
+  sub_15E3A8((int)&v9, v5 + 30, 4);
   v9 |= v10;
-  sub_15E37C(v5 + 30, v6, (uint8_t *)&v9, 4);
+  sub_15E37C(v5 + 30, (uint8_t *)&v9, 4);
   sub_168541();
   return (v10 & 0x20) == 0;
 }
@@ -4525,7 +4526,7 @@ int sub_153300(int *a1, int a2, int a3, int a4)
 
   v9 = a4;
   sub_168545();
-  sub_15E3A8((int)v6, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v6, *a1, 58);
   sub_168541();
   return 1023 - (v7 - v8 + (v7 - v8 < 0 ? 0x400 : 0));
 }
@@ -4541,14 +4542,14 @@ int sub_153348(int *a1, int a2, int a3, int a4)
 
   v9 = a4;
   sub_168545();
-  sub_15E3A8((int)v6, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v6, *a1, 58);
   sub_168541();
   return v7 - v8 + (v7 - v8 < 0 ? 0x400 : 0);
 }
 
 
 //----- (00153388) --------------------------------------------------------
-int sub_153388(int *a1, int a2, int a3, int a4)
+int sub_153388(int *a1, int a2)
 {
   int v5; // eax
   uint8_t v7[14]; // [esp+2h] [ebp-50h] BYREF
@@ -4557,7 +4558,7 @@ int sub_153388(int *a1, int a2, int a3, int a4)
   int v10; // [esp+28h] [ebp-2Ah]
 
   sub_168545();
-  sub_15E3A8((int)v7, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v7, *a1, 58);
   if ( a2 )
   {
     v9 = 2;
@@ -4568,7 +4569,7 @@ int sub_153388(int *a1, int a2, int a3, int a4)
     v10 = 0;
     v9 = 0;
   }
-  sub_15E37C(*a1, a1[1], v7, 58);
+  sub_15E37C(*a1, v7, 58);
   sub_168541();
   sub_168545();
   v5 = sub_168549(v8 + 4);
@@ -4580,7 +4581,7 @@ int sub_153388(int *a1, int a2, int a3, int a4)
 
 
 //----- (00153420) --------------------------------------------------------
-int sub_153420(int *a1, int a2, int a3, int a4)
+int sub_153420(int *a1, int a2)
 {
   int v5; // eax
   uint8_t v7[14]; // [esp+2h] [ebp-50h] BYREF
@@ -4589,7 +4590,7 @@ int sub_153420(int *a1, int a2, int a3, int a4)
   int v10; // [esp+28h] [ebp-2Ah]
 
   sub_168545();
-  sub_15E3A8((int)v7, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v7, *a1, 58);
   if ( a2 )
   {
     v9 = 1;
@@ -4600,7 +4601,7 @@ int sub_153420(int *a1, int a2, int a3, int a4)
     v10 = 0;
     v9 = 0;
   }
-  sub_15E37C(*a1, a1[1], v7, 58);
+  sub_15E37C(*a1, v7, 58);
   sub_168541();
   sub_168545();
   v5 = sub_168549(v8 + 4);
@@ -4612,7 +4613,7 @@ int sub_153420(int *a1, int a2, int a3, int a4)
 
 
 //----- (001534B8) --------------------------------------------------------
-int sub_1534B8(int *a1, int a2, int a3, int a4)
+int sub_1534B8(int *a1)
 {
   int v5; // eax
   int v7; // eax
@@ -4630,7 +4631,7 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
   int16_t v19; // [esp+40h] [ebp-1Ch]
 
   sub_168545();
-  sub_15E3A8((int)v12, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v12, *a1, 58);
   v5 = v14 - v15 + (v14 - v15 < 0 ? 0x400 : 0);
   if ( v5 )
   {
@@ -4648,7 +4649,7 @@ int sub_1534B8(int *a1, int a2, int a3, int a4)
     v11 = a1[1];
     v10 = *a1;
     v18 = v8;
-    sub_15E37C(v10, v11, v12, 58);
+    sub_15E37C(v10, v12, 58);
     sub_168541();
     return v9;
   }
@@ -4670,7 +4671,7 @@ int sub_153598(int *a1, int a2, int a3, int a4)
 
   v9 = a4;
   sub_168545();
-  sub_15E3A8((int)v6, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v6, *a1, 58);
   sub_168541();
   if ( v7 - v8 + (v7 - v8 < 0 ? 0x400 : 0) )
     return hr_readgsbyte(*a1 + 58 + v8);
@@ -4680,7 +4681,7 @@ int sub_153598(int *a1, int a2, int a3, int a4)
 
 
 //----- (00153610) --------------------------------------------------------
-int sub_153610(int *a1, int a2, int a3, int a4)
+int sub_153610(int *a1, int a2)
 {
   int v6; // eax
   int v7; // eax
@@ -4691,7 +4692,7 @@ int sub_153610(int *a1, int a2, int a3, int a4)
   int v12; // [esp+2Ah] [ebp-22h]
 
   sub_168545();
-  sub_15E3A8((int)v9, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v9, *a1, 58);
   if ( a2 )
   {
     if ( !v11 )
@@ -4711,7 +4712,7 @@ int sub_153610(int *a1, int a2, int a3, int a4)
     v7 = v11 | v8;
   }
   sub_168560(v10 + 4, v7);
-  sub_15E37C(*a1, a1[1], v9, 58);
+  sub_15E37C(*a1, v9, 58);
   sub_168541();
   return 0;
 }
@@ -4773,7 +4774,7 @@ int sub_1536B8(int *a1, int a2, unsigned int a3, int a4, unsigned int a5)
 LABEL_23:
   if ( a2 < 1 || a2 > 115200 )
     return -25;
-  sub_15E3A8((int)v9, a1[1], *a1, v7, *a1, a1[1], 58);
+  sub_15E3A8((int)v9, *a1, 58);
   if ( !v10 )
     return -6;
   sub_168560(v10 + 3, 128);
@@ -4785,7 +4786,7 @@ LABEL_23:
 
 
 //----- (00153800) --------------------------------------------------------
-int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
+int sub_153800(unsigned int a5, int a6)
 {
   int v6; // ebx
   int v7; // ecx
@@ -4801,24 +4802,24 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   int v19; // [esp+5Ah] [ebp+14h]
   _BYTE v20[60]; // [esp+7Ch] [ebp+36h] BYREF
   unsigned int v21; // [esp+B8h] [ebp+72h] BYREF
-  int v22; // [esp+BCh] [ebp+76h]
+  uint16_t v22; // [esp+BCh] [ebp+76h]
 
-  sub_15E3A8((int)&v15, a6, a5, a4, a5, a6, 58);
-  if ( sub_15F090() && (sub_168545(), sub_15E918(v19, (int)&v21), (_WORD)v22) )
+  sub_15E3A8((int)&v15, a5, 58);
+  if ( sub_15F090() && (sub_168545(), sub_15E918(v19, (int)&v21), v22) )
   {
     v6 = v22;
     v7 = v21;
-    sub_15E3A8((int)v12, a6, v22, v21, v21, v22, 62);
-    sub_15E3A8((int)v20, a6, v6, v7, v13, v14[0], 58);
+    sub_15E3A8((int)v12, v21, 62);
+    sub_15E3A8((int)v20, v13, 58);
     if ( v18 == 16634 )
     {
       v15 = v13;
       v16 = v14[0];
       v13 = a5;
       v14[0] = a6;
-      *(_DWORD *)&v14[1] = sub_15EBF0(*(int *)&v14[1], a6, a5, v7, a5, a6);
-      sub_15E37C(v21, v22, v12, 62);
-      sub_15E37C(a5, a6, (uint8_t *)&v15, 58);
+      *(_DWORD *)&v14[1] = sub_15EBF0(v7, a5, a6);
+      sub_15E37C(v21, v12, 62);
+      sub_15E37C(a5, (uint8_t *)&v15, 58);
       sub_168541();
       return 0;
     }
@@ -4840,7 +4841,7 @@ int sub_153800(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
       v11 = 160;
     LOWORD(v10) = 0x32A;   /* wave 181: loc_16845A - byte_168130, the size of a code block */
     LOBYTE(v9) = v19 % 8;
-    return sub_15E3F0(v19, (int)sub_168577, v10, v9, a5, a6, 0, 32, v11, 1 << v9);
+    return sub_15E3F0(v19, (int)sub_168577, v10, a5, a6, 0, 32, v11, 1 << v9);
   }
 }
 
@@ -4851,9 +4852,7 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
   unsigned int v7; // esi
   int result; // eax
   int v9; // eax
-  int v10; // edx
   int v11; // esi
-  int v12; // ebx
   int v13; // eax
   uint8_t v14[10]; // [esp+12h] [ebp-50h] BYREF
   int v15; // [esp+1Ch] [ebp-46h]
@@ -4872,7 +4871,7 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
 
   v27 = a3;
   v26 = a4;
-  sub_15E3A8((int)v14, a1[1], *a1, 16634, *a1, a1[1], 58);
+  sub_15E3A8((int)v14, *a1, 58);
   v15 = 16634;
   v7 = *(int *)((char *)a1 + 10);
   v20 = 0;
@@ -4898,25 +4897,23 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
   if ( (sub_168549(v16 + 2) & 0x30) != 0 )
     return -14;
   sub_168560(v16 + 1, 0);
-  v10 = *a1;
-  sub_15E37C(*a1, a1[1], v14, 58);
+  sub_15E37C(*a1, v14, 58);
   v11 = 0;
   sub_168560(v16 + 2, 0);
   do
   {
-    v12 = v16;
     ++v11;
     v13 = sub_168549(v16);
   }
   while ( v11 < 16 );
-  result = sub_153800(v13, v10, v12, a1[1], *a1, a1[1]);
+  result = sub_153800(*a1, a1[1]);
   if ( result >= 0 )
   {
     result = sub_1536B8(a1, a2, v27, v26, a5);
     if ( result >= 0 )
     {
       sub_168560(v16 + 4, 11);
-      sub_15E3A8((int)v14, a1[1], *a1, 0, *a1, a1[1], 58);
+      sub_15E3A8((int)v14, *a1, 58);
       *(_DWORD *)&v23[1] = 0;
       v24 = 0;
       v25 = 0;
@@ -4953,7 +4950,7 @@ int sub_15396C(int *a1, int a2, uint8_t a3, int a4, unsigned int a5)
           sub_168560(v16 + 2, 0);
         }
       }
-      sub_15E37C(*a1, a1[1], v14, 58);
+      sub_15E37C(*a1, v14, 58);
       sub_168549(v16 + 5);
       sub_168560(v16 + 1, 1);
       return 0;
@@ -5156,7 +5153,7 @@ int sub_154124(int a1, _DWORD *a2, _DWORD *a3, _DWORD *a4)
 
 
 //----- (001541D2) --------------------------------------------------------
-int sub_1541D2(int a1, int a2, unsigned int a3)
+int sub_1541D2(unsigned int a3)
 {
   _BYTE v4[28]; // [esp+0h] [ebp-38h] BYREF
   _DWORD v5[7]; // [esp+1Ch] [ebp-1Ch] BYREF
@@ -5536,7 +5533,7 @@ void sub_154F23()
 
 
 //----- (00154F88) --------------------------------------------------------
-void sub_154F88(int a1, unsigned int a2)
+void sub_154F88(unsigned int a2)
 {
   unsigned int v2; // kr00_4
   _BOOL1 v3; // zf

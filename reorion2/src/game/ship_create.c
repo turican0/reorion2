@@ -2794,7 +2794,7 @@ int CalcStructurePoints_58330( int16_t a1, int a2, int16_t a3)
 
 
 //----- (00058387) --------------------------------------------------------
-int sub_58387( int16_t a1, int a2, int a3, int a4)
+int sub_58387( int16_t a1, int a4)
 {
   type_ship *v4; // esi
   _BYTE v7[100]; // [esp-64h] [ebp-70h] BYREF

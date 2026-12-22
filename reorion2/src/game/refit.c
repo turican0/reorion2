@@ -334,7 +334,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
             }
             else
             {
-              UnassignLeader_944A3(ships_197F9C[v5].officer, i);
+              UnassignLeader_944A3(ships_197F9C[v5].officer);
               word_1830D0 = 1;
               ships_197F9C[v5].officer = -1;
             }
@@ -360,7 +360,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
     if ( *(_WORD *)(dword_19FA20 + 2 * j) == *v21 && v22 != -1 )
     {
       v20 = 61 * (j / 5) + 49;
-      sub_C5DE7(60 * (j % 5) + 161, 61 * (j / 5) + 49, 55, 56, 1, 1, 2);
+      sub_C5DE7(60 * (j % 5) + 161, 61 * (j / 5) + 49, 55, 56, 1, 2);
       word_1830E2 = j + word_1830CC;
     }
   }
@@ -396,7 +396,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
 
 
 //----- (000C187B) --------------------------------------------------------
-int ChooseRefitShip_C187B(int16_t *a1)
+int ChooseRefitShip_C187B(void)
 {
   int v1; // edx
   int v2; // eax
@@ -414,7 +414,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
   sub_C12AB();
   word_1830CE = 5 * ((word_19FA28 + 5) / 5) - 15;
   word_1830CC = 0;
-  MarkBlock_1112EC(mainPool_192ED4, (word_19FA28 + 5) % 5);
+  MarkBlock_1112EC(mainPool_192ED4);
   SetColonyShadowFont_BAEFE();
   word_1830D0 = 0;
   LoadRefitGraphics_C0ED4();
@@ -424,7 +424,6 @@ int ChooseRefitShip_C187B(int16_t *a1)
   sub_CDB2A();
   ClearFields_11C2F0();
   sub_C10EA();
-  v1 = 0;
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
   DrawChooseRefitShip_C14E8();
@@ -432,11 +431,11 @@ int ChooseRefitShip_C187B(int16_t *a1)
   redrawBackground_182ACA = 1;
   do
   {
-    v7 = GetInput_1171AB(0, v1, 639, 479);
+    v7 = GetInput_1171AB(479);
     v8 = GetHoverField_114177();
     DrawChooseRefitShip_C14E8();
     v1 = RefitListClick_C1576(&v7, &v8);
-    v2 = TogglePagesWithAudio_1077D(v1, v1, 639, a1);
+    v2 = TogglePagesWithAudio_1077D(v1);
   }
   while ( !word_1830D0 );
   ClearFields_11C2F0();
@@ -444,7 +443,7 @@ int ChooseRefitShip_C187B(int16_t *a1)
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA((int *)&dword_19FA1C);
   CopyBackToOff_124E36();
-  ReleaseBlock_1113CC(mainPool_192ED4, v1);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   DisableClipping_12B65C();
   return v1;
 }
@@ -752,7 +751,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
 
 
 //----- (000C20AF) --------------------------------------------------------
-int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
+int ChooseCustomRefitShip_C20AF( int16_t a1)
 {
   int16_t v3; // bx
   int16_t i; // ax
@@ -779,7 +778,7 @@ int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
   }
   if ( !v3 )
     return -2;
-  MarkBlock_1112EC(mainPool_192ED4, 1);
+  MarkBlock_1112EC(mainPool_192ED4);
   SetColonyShadowFont_BAEFE();
   word_1830D0 = 0;
   LoadCustomRefitGraphics_C19BA();
@@ -788,7 +787,6 @@ int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
   AssignAutoFunction_1191CA(DrawChooseCustomRefitShip_C1D6B, 1);
   ClearFields_11C2F0();
   sub_C19D6();
-  v6 = 0;
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
   DrawChooseCustomRefitShip_C1D6B();
@@ -796,12 +794,12 @@ int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
   redrawBackground_182ACA = 1;
   do
   {
-    v12 = GetInput_1171AB(0, v6, 639, 479);
+    v12 = GetInput_1171AB(479);
     v13 = GetHoverField_114177();
     DrawChooseCustomRefitShip_C1D6B();
     v8 = QuickRefitPopup_C1E74((int16_t *)&v12, (_WORD *)&v13);   /* C21D9 mov edx, eax */
     v6 = v8;
-    v7 = TogglePagesWithAudio_1077D(v8, v8, 639, a2);
+    v7 = TogglePagesWithAudio_1077D(v8);
   }
   while ( !word_1830D0 );
   ClearFields_11C2F0();
@@ -809,7 +807,7 @@ int ChooseCustomRefitShip_C20AF( int16_t a1, int16_t *a2)
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA((int *)&dword_19FA1C);
   CopyBackToOff_124E36();
-  ReleaseBlock_1113CC(mainPool_192ED4, v6);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   DisableClipping_12B65C();
   return v6;
 }

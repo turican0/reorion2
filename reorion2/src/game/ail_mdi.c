@@ -2479,19 +2479,18 @@ int sub_15E184(unsigned int a1, int a2)
 
 
 //----- (0015E1A0) --------------------------------------------------------
-int sub_15E1A0(int a1, int a2, int a3, int a4)
+int sub_15E1A0(int a1, int a4)
 {
   int v5; // ebx
   int v6; // eax
   int v7; // edx
   int result; // eax
 
-  v5 = sub_15E270(a1, a1, a3, a4);
-  v6 = 55 * a1;
+  v5 = sub_15E270(a4);
   v7 = v5 + 55 * a1;
   while ( 1 )
   {
-    result = sub_15E270(v6, v7, 0, a4);
+    result = sub_15E270(a4);
     if ( v7 <= result )
       break;
     v6 = off_18ACD8();
@@ -2501,14 +2500,14 @@ int sub_15E1A0(int a1, int a2, int a3, int a4)
 
 
 //----- (0015E1D4) --------------------------------------------------------
-int sub_15E1D4(int a1, int a2, int a3, int a4)
+int sub_15E1D4(int a1, int a2, int a4)
 {
   int result; // eax
   int v6; // edx
 
-  result = sub_15E270(a1, a2, a1, a4);
+  result = sub_15E270(a4);
   v6 = result + a2;
-  while ( v6 > sub_15E270(result, v6, a1, a4) )
+  while ( v6 > sub_15E270(a4) )
   {
     result = off_18ACD8();
     if ( result < 0 )
@@ -2549,7 +2548,7 @@ int sub_15E200(int a1, char *a2, int a3)
 
 
 //----- (0015E270) --------------------------------------------------------
-int sub_15E270(int a1, int a2, int a3, int a4)
+int sub_15E270(int a4)
 {
   int16_t v5 = 0; // [esp+4h] [ebp-18h]
   int v6; // [esp+8h] [ebp-14h] BYREF
@@ -2559,8 +2558,8 @@ int sub_15E270(int a1, int a2, int a3, int a4)
   v5 = sub_15EB44();
   do
   {
-    sub_15E3A8((int)&v6, 4, 0, 1132, 0x46Cu, 0, 4);
-    sub_15E3A8((int)v7, 4, 0, 1132, 0x46Cu, 0, 4);
+    sub_15E3A8((int)&v6, 0x46Cu, 4);
+    sub_15E3A8((int)v7, 0x46Cu, 4);
   }
   while ( v6 != v7[0] );
   if ( v6 < dword_18ACCC )
@@ -2571,18 +2570,19 @@ int sub_15E270(int a1, int a2, int a3, int a4)
 
 
 //----- (0015E2F0) --------------------------------------------------------
-int sub_15E2F0(int a1, int a2)
+int sub_15E2F0(void)
 {
+  int a1;
   bool v2; // eax
 
   if ( dword_1897CC != 0xFFFF )
   {
     while ( 1 )
     {
-      v2 = sub_16356C(a1, a2);
+      v2 = sub_16356C();
       if ( !v2 )
         break;
-      a1 = sub_1634AC(v2, a2);
+      a1 = sub_1634AC();
       if ( a1 == dword_1897CC )
         return -16;
     }
@@ -2617,7 +2617,7 @@ int (*sub_15E340(int (*result)()))()
 
 
 //----- (0015E350) --------------------------------------------------------
-int sub_15E350(unsigned int a1, int a2, uint8_t a3, int a4)
+int sub_15E350(unsigned int a1, uint8_t a3, int a4)
 {
   int result; // eax
 
@@ -2629,7 +2629,7 @@ int sub_15E350(unsigned int a1, int a2, uint8_t a3, int a4)
 
 
 //----- (0015E37C) --------------------------------------------------------
-void sub_15E37C(unsigned int a1, int a2, uint8_t *a3, int a4)
+void sub_15E37C(unsigned int a1, uint8_t *a3, int a4)
 {
   int v6; // ecx
 
@@ -2645,7 +2645,7 @@ void sub_15E37C(unsigned int a1, int a2, uint8_t *a3, int a4)
 
 
 //----- (0015E3A8) --------------------------------------------------------
-int sub_15E3A8(int result, int a2, int a3, int a4, unsigned int a5, int a6, int a7)
+int sub_15E3A8(int result, unsigned int a5, int a7)
 {
   int v8; // ebx
   uint8_t v9; // bl
@@ -2678,7 +2678,7 @@ int sub_15E3E4()
 
 
 //----- (0015E3F0) --------------------------------------------------------
-int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+int sub_15E3F0(int a1, int a2, int a3, int a5, int a6, int a7, int a8, int a9, int a10)
 {
   int v10; // eax
   int v11; // ebp
@@ -2688,7 +2688,6 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   unsigned int v16; // edx
   int v17; // ebx
   int v18; // ebx
-  int v19; // edx
   int v20; // esi
   int v21; // eax
   uint8_t v22[6]; // [esp+0h] [ebp-68h] BYREF
@@ -2722,7 +2721,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     dword_18ACDC = 0;
     v10 = atexit(sub_15E7C8);
     if ( v42 != 27 && v42 != 35 )
-      sub_16371C(v10, a2, 0, v42, 0);
+      sub_16371C(v10, a2, v42, 0);
   }
   v11 = -1;
   v12 = v42;
@@ -2732,11 +2731,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   {
     sub_15E3A8(
       (int)v22,
-      v14,
-      v13,
-      v12,
       *(int *)((char *)&dword_1C9C70 + v14),
-      *(int *)((char *)&dword_1C9C74 + v14),
       62);
     if ( v31 == v12 )
       return -39;
@@ -2750,7 +2745,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     return -38;
   v16 = *(int *)((char *)&dword_1C9C70 + 6 * v11);
   v17 = v41;
-  sub_15E3A8((int)v22, v16, v41, v12, v16, *(int *)((char *)&dword_1C9C74 + 6 * v11), 62);
+  sub_15E3A8((int)v22, v16, 62);
   if ( v17 )
   {
     v25 = sub_15E3D8();
@@ -2763,7 +2758,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   v24 = v41;
   v27 = a5;
   v28 = a6;
-  v29 = sub_15EBF0(v41, v16, v17, a6, a5, a6);
+  v29 = sub_15EBF0(a6, a5, a6);
   v30 = a7;
   v33 = a8;
   v34 = a9;
@@ -2785,7 +2780,6 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
   {
     HIDWORD(v40) = 0;
   }
-  v19 = v41;
   if ( v41 )
   {
     LOWORD(v39) = sub_15E3D8();
@@ -2796,7 +2790,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     v38 = 0;
     LOWORD(v39) = 0;
   }
-  sub_15ED18(v42, v19, v18, SHIDWORD(v40), v38, v39, SHIDWORD(v40));
+  sub_15ED18(v42, v18, SHIDWORD(v40), v38, v39, SHIDWORD(v40));
   sub_168545();
   if ( a9 )
   {
@@ -2813,7 +2807,7 @@ LABEL_27:
     goto LABEL_27;
   }
 LABEL_28:
-  sub_15E37C(*(int *)((char *)&dword_1C9C70 + 6 * v11), *(int *)((char *)&dword_1C9C74 + 6 * v11), v22, 62);
+  sub_15E37C(*(int *)((char *)&dword_1C9C70 + 6 * v11), v22, 62);
   sub_168541();
   return 0;
 }
@@ -2841,7 +2835,6 @@ int sub_15E68C()
   char *v4; // edi
   int v5; // ecx
   unsigned int v7; // [esp-10h] [ebp-48h]
-  int16_t v8; // [esp-Ch] [ebp-44h]
   int v9; // [esp+0h] [ebp-38h] BYREF
   int v10; // [esp+4h] [ebp-34h]
   int v11; // [esp+8h] [ebp-30h]
@@ -2859,14 +2852,13 @@ int sub_15E68C()
     LOWORD(dword_1C9CB6) = v10;
     v1 = (char *)&dword_16853C - &byte_168130 + 1;
     v2 = 0;
-    dword_1C9CAC = sub_15EBF0(v0, v1, 0, v10, v9, v10);
+    dword_1C9CAC = sub_15EBF0(v10, v9, v10);
     v12 = dword_1C9CB6;
-    v8 = dword_1C9CB6;
     v11 = dword_1C9CB2 + byte_168131 - &byte_168130;
     v7 = dword_1C9CB2;
     *(_DWORD *)byte_18B040 = v11;
     *(_WORD *)&byte_18B040[4] = dword_1C9CB6;
-    sub_15E37C(v7, v8, (uint8_t *)&byte_168130, v1);
+    sub_15E37C(v7, (uint8_t *)&byte_168130, v1);
     v3 = byte_168131;
     do
     {
@@ -2882,8 +2874,6 @@ int sub_15E68C()
     v5 = v16;
     sub_15EDB4(
       (char *)dword_168694 - &byte_168540 + 1,
-      (int)v3,
-      (int)&byte_168540,
       v16,
       (int)&byte_168540,
       v16,
@@ -2892,8 +2882,6 @@ int sub_15E68C()
     v15 = &off_18B018;
     sub_15EDB4(
       &unk_18B072 - (_UNKNOWN *)&off_18B018 + 1,
-      (int)v3,
-      (int)&byte_168540,
       v5,
       (int)&off_18B018,
       v16,
@@ -2919,11 +2907,7 @@ int sub_15E7C8(int a1, int a2, int a3, int a4)
   {
     result = sub_15E3A8(
                (int)v6,
-               i,
-               *(int *)((char *)&dword_1C9C74 + i),
                *(int *)((char *)&dword_1C9C70 + i),
-               *(int *)((char *)&dword_1C9C70 + i),
-               *(int *)((char *)&dword_1C9C74 + i),
                62);
     if ( v7 )
       result = sub_15E814(v7);
@@ -2941,7 +2925,6 @@ int sub_15E814(int a1)
   int v6; // eax
   int v7; // eax
   unsigned int v8; // [esp-8h] [ebp-68h]
-  int v9; // [esp-4h] [ebp-64h]
   int v10; // [esp+8h] [ebp-58h] BYREF
   _BYTE v11[16]; // [esp+Ch] [ebp-54h]   /* wave 183: grown to the stack slot (was [6]) */
   int v12; // [esp+1Ch] [ebp-44h]
@@ -2957,7 +2940,7 @@ int sub_15E814(int a1)
   for ( i = 0; i < 60; i += 6 )
   {
     v4 = *(int *)((char *)&dword_1C9C74 + i);
-    sub_15E3A8((int)&v10, i, a1, v4, *(int *)((char *)&dword_1C9C70 + i), v4, 62);
+    sub_15E3A8((int)&v10, *(int *)((char *)&dword_1C9C70 + i), 62);
     if ( a1 == v15 )
       break;
     ++v2;
@@ -2966,11 +2949,10 @@ int sub_15E814(int a1)
     return -38;
   if ( v14 )
   {
-    i = v13;
     v4 = v12;
     v14(v12, v13);
   }
-  sub_15ED18(a1, i, a1, v4, v10, *(int *)v11, *(int *)&v11[2]);
+  sub_15ED18(a1, a1, v4, v10, *(int *)v11, *(int *)&v11[2]);
   if ( v18 )
   {
     v6 = sub_168549(v18 + 1);
@@ -2981,10 +2963,9 @@ int sub_15E814(int a1)
     v7 = sub_168549(v17 + 1);
     sub_168560(v17 + 1, v16 | ~v19 & v7);
   }
-  v9 = *(int *)((char *)&dword_1C9C74 + 6 * v2);
   v8 = *(int *)((char *)&dword_1C9C70 + 6 * v2);
   v15 = 0;
-  sub_15E37C(v8, v9, (uint8_t *)&v10, 62);
+  sub_15E37C(v8, (uint8_t *)&v10, 62);
   return 0;
 }
 
@@ -3005,7 +2986,7 @@ int sub_15E918(int a1, int a2)
   v10 = 0;
   while ( 1 )
   {
-    sub_15E3A8((int)v7, a1, a2, 0, *(int *)((char *)&dword_1C9C70 + v4), *(int *)((char *)&dword_1C9C74 + v4), 62);
+    sub_15E3A8((int)v7, *(int *)((char *)&dword_1C9C70 + v4), 62);
     if ( a1 == v8 )
       break;
     v4 += 6;
@@ -3024,7 +3005,7 @@ LABEL_5:
 
 
 //----- (0015E990) --------------------------------------------------------
-int16_t sub_15E990(int a1, int a2, int a3, int a4)
+int16_t sub_15E990(int a4)
 {
   int v5; // [esp+0h] [ebp-40h] BYREF
   int v6; // [esp+4h] [ebp-3Ch]
@@ -3066,7 +3047,6 @@ int16_t sub_15E990(int a1, int a2, int a3, int a4)
 //----- (0015EA74) --------------------------------------------------------
 int sub_15EA74(int a1, int a2)
 {
-  int16_t v4; // bp
   _DWORD v6[3]; // [esp+0h] [ebp-40h] BYREF
   int v7; // [esp+Ch] [ebp-34h]
   int v8; // [esp+18h] [ebp-28h]
@@ -3082,9 +3062,8 @@ int sub_15EA74(int a1, int a2)
   if ( !v8 )
   {
     v11 = v7;
-    v4 = v7;
-    sub_15EDB4(v10, (int)v6, (int)v6, a2, v10, v7, a1);
-    sub_15E350(v10, v4, 0, a1);
+    sub_15EDB4(v10, a2, v10, v7, a1);
+    sub_15E350(v10, 0, a1);
   }
   v9 = v11;
   *(_DWORD *)a2 = v10;
@@ -3094,7 +3073,7 @@ int sub_15EA74(int a1, int a2)
 
 
 //----- (0015EB04) --------------------------------------------------------
-int sub_15EB04(int a1, unsigned int a2)
+int sub_15EB04(unsigned int a2)
 {
   _DWORD v3[9]; // [esp+0h] [ebp-24h] BYREF
 
@@ -3138,7 +3117,7 @@ int16_t sub_15EB44()
 
 
 //----- (0015EBF0) --------------------------------------------------------
-int sub_15EBF0(int a1, int a2, int a3, int a4, int a5, unsigned int a6)
+int sub_15EBF0(int a4, int a5, unsigned int a6)
 {
   int v6; // eax
   _DWORD v8[2]; // [esp+0h] [ebp-2Ch] BYREF
@@ -3209,7 +3188,7 @@ int sub_15ECC8( char a1)
 
 
 //----- (0015ED18) --------------------------------------------------------
-int sub_15ED18(char a1, int a2, int a3, int a4, int a5, int a6, int a7)
+int sub_15ED18(char a1, int a3, int a4, int a5, int a6, int a7)
 {
   int v8 = 0; // [esp+0h] [ebp-38h] BYREF
   char v9; // [esp+4h] [ebp-34h]
@@ -3240,7 +3219,7 @@ int sub_15ED18(char a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
 
 //----- (0015EDB4) --------------------------------------------------------
-int sub_15EDB4(int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7)
+int sub_15EDB4(int a1, int a4, int a5, unsigned int a6, int a7)
 {
   int v8; // edx
   int v9; // [esp+0h] [ebp-2Ch] BYREF
@@ -3281,7 +3260,7 @@ int sub_15EE80(int a1)
 
 
 //----- (0015EE8C) --------------------------------------------------------
-int sub_15EE8C(int a1, int a2, int a3, int a4, int a5)
+int sub_15EE8C(int a1)
 {
   *(_DWORD *)(a1 + 14) = -24;
   return *(_DWORD *)(a1 + 14);
@@ -3466,7 +3445,7 @@ int sub_15F090()
     int386(49, v20, v20);
     v23 = v20[0];
     v22 = v2 + 5;
-    sub_15E3A8((int)v24, v2 + 5, (int)v20, (int)v21, v2 + 5, v20[0], 1);
+    sub_15E3A8((int)v24, v2 + 5, 1);
     dword_18ACF0 = (v24[0] & 2) != 0;
   }
   return dword_18ACF0;
@@ -3650,11 +3629,10 @@ int sub_15F4D4(int a1, int a2, int (*a3)(_BYTE *, _DWORD))
 
   v14 = a3;
   v12 = *(_DWORD *)a1;
-  LOWORD(v13) = *(_WORD *)(a1 + 4);
   v4 = *(_DWORD *)(a2 + 22);
   v12 += 58;
   v5 = v12 + v4;
-  sub_15E3A8((int)v15, a2, v12, a1, v12 + v4, v13, 1);
+  sub_15E3A8((int)v15, v12 + v4, 1);
   v6 = *(_DWORD *)(a2 + 18) - *(_DWORD *)(a2 + 22);
   v12 = v5;
   v7 = v6 + (v6 < 0 ? 0x400 : 0);
@@ -3794,7 +3772,7 @@ int sub_15F6F4(int a1, int (*a2)(_BYTE *))
 
 
 //----- (0015F738) --------------------------------------------------------
-int sub_15F738(int a1, void (*a2)(_BYTE *, _DWORD), int a3, int a4)
+int sub_15F738(int a1, void (*a2)(_BYTE *, _DWORD))
 {
   int64_t v4; // rax
   int64_t v5; // rax
@@ -3824,7 +3802,7 @@ int sub_15F738(int a1, void (*a2)(_BYTE *, _DWORD), int a3, int a4)
 
   v29 = a2;
   sub_15E918(*(_DWORD *)(a1 + 26), (int)&v27);
-  sub_15E3A8((int)&v10, v28, v27, a4, v27, v28, 62);
+  sub_15E3A8((int)&v10, v27, 62);
   v4 = sprintf(
          v9,
          "8259: %02x  Sec 8259: %02x  8259 bit: %04x Int count: %04x  Real count: %04x",
@@ -3852,7 +3830,7 @@ int sub_15F738(int a1, void (*a2)(_BYTE *, _DWORD), int a3, int a4)
 
 
 //----- (0015F884) --------------------------------------------------------
-int sub_15F884(int *a1, int (*a2)(_BYTE *), int a3, int a4)
+int sub_15F884(int *a1, int (*a2)(_BYTE *))
 {
   int (*v5)(_BYTE *); // ebx
   int (*v6)(_BYTE *); // ebx
@@ -3862,7 +3840,7 @@ int sub_15F884(int *a1, int (*a2)(_BYTE *), int a3, int a4)
 
   v10 = a2;
   sub_168545();
-  sub_15E3A8((int)v9, a1[1], *a1, a4, *a1, a1[1], 58);
+  sub_15E3A8((int)v9, *a1, 58);
   sub_168541();
   v5 = v10;
   v10(&aD_15[1]);
@@ -3876,7 +3854,7 @@ int sub_15F884(int *a1, int (*a2)(_BYTE *), int a3, int a4)
   v7 = v10;
   sub_15F6F4((int)a1, v10);
   sub_15F6A0((int)a1, (int)v9, v7);
-  sub_15F738((int)v9, (void (*)(_BYTE *, _DWORD))v10, (int)v7, a4);
+  sub_15F738((int)v9, (void (*)(_BYTE *, _DWORD))v10);
   return 0;
 }
 

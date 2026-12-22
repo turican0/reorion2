@@ -13,7 +13,7 @@ int ShiftPaletteRange_1381B5(int a1, int a2)
   v2 = 4 * (*(int *)(a1 + 4) >> 16);
   dword_1BC2A4 = v2 + a1 + 16;
   if ( a2 + (*(int *)(v2 + a1 + 16) >> 16) > 256 )
-    ExitWithMessage_126487(aShiftPaletteRa, v2);
+    ExitWithMessage_126487(aShiftPaletteRa);
   result = a2;
   *(_WORD *)dword_1BC2A4 = a2;
   return result;

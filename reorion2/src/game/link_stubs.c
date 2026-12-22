@@ -396,7 +396,7 @@ int sub_1655B0(void) { return 0; }
 /* PORT (wave 25q): real implementation now lives in orion_part_26.c */
 int sub_702E5(void) { return sub_77BF1(); }   /* wave 177: asm `jmp sub_77BF1` */
 /* wave 177: asm `mov eax, 1` and no retn - falls into sub_772C4(al). */
-int sub_772BF(int a1, int a2, int a3, int a4) { return sub_772C4(1); }
+int sub_772BF(void) { return sub_772C4(1); }
 /* wave 177: asm `mov byte_193F08, 1` and no retn - falls into ShowWarningDialog_7743A(eax). */
 int sub_77433(int a1) { byte_19BF08 = 1; return ShowWarningDialog_7743A(a1); }
 int sub_8139F(void) { return DrawFileAnimationFrame_12C7CC(); }   /* wave 177: asm `jmp DrawFileAnimationFrame_12C7CC` */
@@ -410,7 +410,7 @@ int sub_A162D(const void *a, const void *b)
 /* wave 177: asm `movsx ebx, bx` and no retn - falls into ShowMessageBox_A5EBF. */
 int sub_A5EBC(int a1, int a2, int16_t a3) { return ShowMessageBox_A5EBF(a1, a2, a3); }
 /* wave 177: asm `call ClearFields_11C2F0` and no retn - falls into sub_B3E7A. */
-int sub_B3E75(int a1) { ClearFields_11C2F0(); return sub_B3E7A(); }
+int sub_B3E75(void) { ClearFields_11C2F0(); return sub_B3E7A(); }
 /* wave 176: not a stub - asm 0xC5B5F is `jmp ShowMessage_77423` (message dialog). */
 int16_t sub_C5B5F(int a1) { return ShowMessage_77423(a1); }
 /* PORT (vlna 58): SWORD1..SWORD6 -> makra v decomp_compat.h. SWORD2 tu byl

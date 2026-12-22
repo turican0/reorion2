@@ -157,7 +157,7 @@ int sub_AFA5C(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   SetFontStyleShadow_120CCB(3, &unk_1827AD);
   SetFontCharSpacing_120E8C(1);
   sub_120E60(2);
-  sub_AFAB9((int)byte_19DA6C, a4);
+  sub_AFAB9(a4);
   PrintWrappedTextEx_103915(3, a1, a2, (int)byte_19DA6C, a3);   /* wave 182: 0xAFAA2 */
   a1 = a1;   /* wave 185: the original reads only the low word */
   a2 = a2;   /* wave 185: the original reads only the low word */
@@ -168,7 +168,7 @@ int sub_AFA5C(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 
 
 //----- (000AFAB9) --------------------------------------------------------
-void sub_AFAB9(int a1, int16_t a2)
+void sub_AFAB9(int16_t a2)
 {
   int v2; // ebx
   int v3; // eax
@@ -430,8 +430,9 @@ int CompareTechNames_AFEE0(int16_t *a1, int16_t *a2)
 
 
 //----- (000AFEFC) --------------------------------------------------------
-int sub_AFEFC(int a1, int a2, int a3)
+int sub_AFEFC(void)
 {
+  int a3;
   char v3; // al
   int v4; // eax
 
@@ -1516,7 +1517,7 @@ LABEL_17:
       sub_C5B5F(v29);
       DeactivateAutoFunction_119281();
       v30 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v30);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
       return 0;
     }
@@ -1544,7 +1545,7 @@ LABEL_17:
       sub_C5B5F(v27);
       DeactivateAutoFunction_119281();
       v28 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v28);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
       if ( g_orion150 )   /* 1.50 B1BBC: jmp loc_B1A15 */
         byte_1827BF = 0;
@@ -1593,7 +1594,7 @@ LABEL_17:
       sub_C5B5F(v18);
       DeactivateAutoFunction_119281();
       v19 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v19);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
       return 1;
     }
@@ -1606,7 +1607,7 @@ LABEL_43:
       sub_C5B5F(v21);
       DeactivateAutoFunction_119281();
       v22 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v22);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
       byte_1827BF = 0;
       goto LABEL_45;
@@ -1629,7 +1630,7 @@ LABEL_45:
         sub_C5B5F(v23);
         DeactivateAutoFunction_119281();
         v24 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-        sub_B3E75(v24);
+        sub_B3E75();
         redrawBackground_182ACA = 1;
         if ( byte_1827BF )
         {
@@ -1796,7 +1797,7 @@ int16_t RemoveRefitFromQueue_B1E77( int16_t a1)
       }
       DeactivateAutoFunction_119281();
       v9 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v9);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
     }
     if ( v1 && word_1828AC[v1] == -10 )
@@ -1815,14 +1816,14 @@ int16_t RemoveRefitFromQueue_B1E77( int16_t a1)
           }
           DeactivateAutoFunction_119281();
           v15 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-          sub_B3E75(v15);
+          sub_B3E75();
           redrawBackground_182ACA = 1;
           goto LABEL_20;
         }
 LABEL_7:
         DeactivateAutoFunction_119281();
         v8 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-        result = sub_B3E75(v8);
+        result = sub_B3E75();
         redrawBackground_182ACA = 1;
         return result;
       }
@@ -1994,7 +1995,7 @@ void QueueShipRefit_B2190()
     sub_C5B5F(v2);
     DeactivateAutoFunction_119281();
     v3 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-    sub_B3E75(v3);
+    sub_B3E75();
     redrawBackground_182ACA = 1;
   }
   Hook150_1E1019();   /* 1.50 B2303: call sub_1E1019 */
@@ -2062,8 +2063,9 @@ void sub_B230D_131( int16_t a1, int a2)
 
 
 //----- (000B23FA) --------------------------------------------------------
-int sub_B23FA( int a1, int16_t a2, int16_t a3)
+int sub_B23FA( int a1)
 {
+  int16_t a3;
   int16_t i; // bx
   int16_t v5; // edx
   int result = 0; // eax
@@ -2089,7 +2091,7 @@ int sub_B23FA( int a1, int16_t a2, int16_t a3)
           v8 = (int16_t)ships_197F9C[v7].officer;
           if ( v8 != -1 )
           {
-            UnassignLeader_944A3(v8, a2);
+            UnassignLeader_944A3(v8);
             ships_197F9C[v7].officer = -1;
           }
           result = 129 * a3;
@@ -2111,11 +2113,10 @@ LABEL_13:
         if ( (int16_t)result == -1 )
         {
           v10 = -(a3 + 100);
-          a3 = 129 * v10;
           v11 = (int16_t)ships_197F9C[v10].officer;
           if ( v11 != -1 )
           {
-            UnassignLeader_944A3(v11, a2);
+            UnassignLeader_944A3(v11);
             ships_197F9C[v10].officer = -1;
           }
           v9 = 129 * v10;
@@ -2130,14 +2131,14 @@ LABEL_13:
 
 
 //----- (000B2501) --------------------------------------------------------
-int16_t sub_B2501(int16_t a1, int16_t a2)
+int16_t sub_B2501(void)
 {
   int16_t v2; // edx
   int v3; // eax
   int v4; // ebx
   int16_t result; // ax
 
-  sub_B23FA(1, a1, a2);
+  sub_B23FA(1);
   v2 = 0;
   do
   {
@@ -2153,8 +2154,9 @@ int16_t sub_B2501(int16_t a1, int16_t a2)
 
 
 //----- (000B2542) --------------------------------------------------------
-void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2, int a3)
+void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2)
 {
+  int a3;
   int16_t v5; // ax
   int16_t v6; // ax
   int16_t v7; // bx
@@ -2297,15 +2299,15 @@ LABEL_18:
       }
       DeactivateAutoFunction_119281();
       v15 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-      sub_B3E75(v15);
+      sub_B3E75();
       redrawBackground_182ACA = 1;
     }
     DeactivateAutoFunction_119281();
     v14 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-    sub_B3E75(v14);
+    sub_B3E75();
     redrawBackground_182ACA = 1;
 LABEL_30:
-    sub_B2501(a3, (int)a2);
+    sub_B2501();
     goto LABEL_79;
   }
   if ( v6 == word_19DE90 || v6 == word_19DE92 )
@@ -2329,7 +2331,7 @@ LABEL_30:
           DeactivateAutoFunction_119281();
           v72 = 1;
           v19 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-          sub_B3E75(v19);
+          sub_B3E75();
           redrawBackground_182ACA = 1;
         }
       }
@@ -2342,7 +2344,7 @@ LABEL_30:
         ++a3;
       }
       while ( (int16_t)a3 < 7 );
-      sub_B23FA(0, a3, (int)a2);
+      sub_B23FA(0);
     }
     else
     {
@@ -2370,16 +2372,16 @@ LABEL_30:
         {
           byte_1827BF = 0;
           ResetMouseCursor_C0AF4();
-          v22 = ChooseRefitShip_C187B((int16_t *)a3);
+          v22 = ChooseRefitShip_C187B();
           a3 = v22;
           v23 = v22;
           if ( v22 != -1 )
           {
             DeactivateAutoFunction_119281();
             v24 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-            sub_B3E75(v24);
+            sub_B3E75();
             redrawBackground_182ACA = 1;
-            v25 = ChooseCustomRefitShip_C20AF(a3, (int16_t *)a3);
+            v25 = ChooseCustomRefitShip_C20AF(a3);
             if ( v25 == -3 )
             {
               byte_199EF1 = 1;
@@ -2391,7 +2393,6 @@ LABEL_30:
             {
               v26 = &ships_197F9C[a3];
               v27 = 3753 * colonies_192B18[curColony_19F7A8].owner;
-              a3 = (uint8_t*)players_197F98;
               word_19DEA8 = v23;
               byte_199EF1 = 1;
               Hook150_1E10DC((uint8_t*)players_197F98 + v27 + 1301, (_BYTE *)v26, 0x63u);   /* 1.50 0B2998 */
@@ -2408,7 +2409,7 @@ LABEL_30:
           DeactivateAutoFunction_119281();
         }
         v28 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-        sub_B3E75(v28);
+        sub_B3E75();
       }
       else
       {
@@ -2416,11 +2417,11 @@ LABEL_30:
           goto LABEL_79;
         if ( v6 == word_19DEA4 )
         {
-          sub_B2501(a3, (int)a2);
+          sub_B2501();
           BuyProduction_BFC0B(curColony_19F7A8);
           DeactivateAutoFunction_119281();
           v30 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-          sub_B3E75(v30);
+          sub_B3E75();
           redrawBackground_182ACA = 1;
           sub_119441();
           if ( g_orion150 )   /* 1.50 0B2A32: sub_1E2591 */
@@ -2434,21 +2435,20 @@ LABEL_30:
           byte_1827BF = 0;
           v32 = v31;
           ResetMouseCursor_C0AF4();
-          a3 = (uint8_t*)colonies_192B18;
           colonies_192B18[curColony_19F7A8].autobuild = word_19DEAC;
-          sub_B2501(a3, (int)a2);
+          sub_B2501();
           if ( v32 != curColony_19F7A8 )
-            sub_C0257(v32, a3);
+            sub_C0257(v32);
         }
         else if ( v6 == word_19DEA2 )
         {
           v33 = sub_C01FC((int16_t)curColony_19F7A8, 1);
           if ( v33 != curColony_19F7A8 )
-            sub_C0257(v33, a3);
+            sub_C0257(v33);
           byte_1827BF = 0;
           ResetMouseCursor_C0AF4();
           colonies_192B18[curColony_19F7A8].autobuild = word_19DEAC;
-          sub_B2501(a3, (int)a2);
+          sub_B2501();
         }
         else
         {
@@ -2459,7 +2459,7 @@ LABEL_30:
           sub_C5B5F(v34);
           DeactivateAutoFunction_119281();
           v35 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-          sub_B3E75(v35);
+          sub_B3E75();
         }
       }
       redrawBackground_182ACA = 1;
@@ -2489,7 +2489,6 @@ LABEL_79:
             v40 = 0;
             goto LABEL_90;
           }
-          a3 = n;
           if ( v38 == word_1828AC[n] )
             break;
         }
@@ -2506,7 +2505,7 @@ LABEL_95:
             sub_C5B5F(v44);
             DeactivateAutoFunction_119281();
             v45 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-            sub_B3E75(v45);
+            sub_B3E75();
             redrawBackground_182ACA = 1;
             word_1828AA[0] = -1;
 LABEL_96:
@@ -2523,7 +2522,7 @@ LABEL_96:
           sub_C5B5F(v41);
           DeactivateAutoFunction_119281();
           v42 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-          sub_B3E75(v42);
+          sub_B3E75();
           redrawBackground_182ACA = 1;
         }
       }
@@ -2550,7 +2549,7 @@ LABEL_96:
               sub_C5B5F(v61);
               DeactivateAutoFunction_119281();
               v62 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-              sub_B3E75(v62);
+              sub_B3E75();
               redrawBackground_182ACA = 1;
               return;
             }
@@ -2597,11 +2596,11 @@ LABEL_96:
       {
         DeactivateAutoFunction_119281();
         v63 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-        sub_B3E75(v63);
+        sub_B3E75();
         redrawBackground_182ACA = 1;
         word_19994C = 0;
       }
-      UpdateColony_E2A70(curColony_19F7A8, a3);
+      UpdateColony_E2A70(curColony_19F7A8);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xAFC1F je epilog funkce */
     }
     if ( *a2 == word_19DE20[ii] && word_18283C[ii] != -9 )
@@ -2629,7 +2628,7 @@ LABEL_113:
             sub_C5B5F(v51);
             DeactivateAutoFunction_119281();
             v52 = AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-            sub_B3E75(v52);
+            sub_B3E75();
             redrawBackground_182ACA = 1;
             continue;
           }
@@ -3195,13 +3194,13 @@ int sub_B3E7A()
   v3 = GetEString_CDF5C(12);
   word_19DE96 = (uint16_t)AddButtonField_1151B0(560, 447, v3, v2, v19, 40);
   v4 = (_BYTE *)GetEString_CDF5C(135);
-  word_19DE92 = AddHotKey_114C72(v4, 447);
+  word_19DE92 = AddHotKey_114C72(v4);
   v5 = g_orion150 ? Hook150_Ecode(0x1E021C) : (_BYTE *)GetEString_CDF5C(139);   /* 1.50 B3EFF: "," */
-  word_19DEA0 = AddHotKey_114C72(v5, 447);
+  word_19DEA0 = AddHotKey_114C72(v5);
   v6 = g_orion150 ? Hook150_Ecode(0x1E021E) : (_BYTE *)GetEString_CDF5C(140);   /* 1.50 B3F14: "." */
-  word_19DEA2 = AddHotKey_114C72(v6, 447);
+  word_19DEA2 = AddHotKey_114C72(v6);
   v7 = (_BYTE *)GetEString_CDF5C(193);
-  word_19DEA4 = AddHotKey_114C72(v7, 447);
+  word_19DEA4 = AddHotKey_114C72(v7);
   v20 = (_BYTE *)GetEString_CDF5C(12);
   v8 = (_WORD *)dword_19DDA0;
   v9 = GetEString_CDF5C(12);
@@ -3234,17 +3233,17 @@ int sub_B3E7A()
 
 
 //----- (000B4041) --------------------------------------------------------
-void BuildListScreen_B4041( int a1, int16_t *a2)
+void BuildListScreen_B4041(void)
 {
+  int16_t a1;
   int v2; // ecx
   int v3; // eax
   int v4; // eax
   char *v5; // edx
-  int v6 = 0; // eax
+  int16_t v6_w; // low word of v6
   int v7; // eax
   int v8; // eax
   int v9; // esi
-  int v10; // edx
   int v12; // eax
   int v13; // eax
   int16_t v14; // ax
@@ -3264,19 +3263,17 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   if ( byte_199CB4 )
   {
     v4 = colonies_192B18[v3].owner;
-    a1 = 3753 * v4;
     sub_56460(v4, (char *)(3753 * v4 + (uint8_t*)players_197F98 + 1301));
   }
   if ( currentScreen_199A08 != returnScreen_199A10 && !byte_1827BD )
     word_19DEA6 = returnScreen_199A10;
   dword_19F82C = curColonyStar_19F7B8;
   sub_AFBC1();
-  v5 = (char *)&unk_1827AD;
   dword_19DE8C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 2806);
   SetFontStyleShadow_120CCB(4, &unk_1827AD);
-  LOWORD(v6) = SetFontCharSpacing_120E8C(1);
-  v7 = sub_BB954(v6, (int)&unk_1827AD);
-  nullsub_7(v7, &unk_1827AD);
+  v6_w = SetFontCharSpacing_120E8C(1);
+  v7 = sub_BB954();
+  nullsub_7(v7);
   sub_CDB3C();
   if ( !byte_1827BD )
   {
@@ -3292,7 +3289,7 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   }
   if ( !byte_1827BD )
     word_1828AA[0] = -1;
-  sub_AFEFC(0, (int)v5, a1);
+  sub_AFEFC();
   sub_AFF9E();
   if ( !byte_1827BD )
     word_19DEAC = colonies_192B18[curColony_19F7A8].autobuild;
@@ -3307,7 +3304,6 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   redrawBackground_182ACA = 1;
   AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
   sub_CDB3C();
-  v10 = 255;
   ClearPaletteChanged_131922(0, 255);
   DrawBuildListScreen_B3CF7();
   FadeIn_C5C44();
@@ -3315,12 +3311,11 @@ void BuildListScreen_B4041( int a1, int16_t *a2)
   do
   {
     DrawBuildListScreen_B3CF7();
-    v12 = TogglePagesWithAudio_1077D(0, v10, a1, a2);
-    v13 = GetInput_1171AB(v12, v10, a1, v2);
-    v10 = (int)&v16;
+    v12 = TogglePagesWithAudio_1077D(0);
+    v13 = GetInput_1171AB(v2);
     v15 = v13;
     v16 = GetHoverField_114177();
-    HandleBuildListClick_B2542((int16_t *)&v15, (int16_t *)&v16, (int)a2);
+    HandleBuildListClick_B2542((int16_t *)&v15, (int16_t *)&v16);
   }
   while ( (int16_t)v15 != word_19DE96
        && (int16_t)v15 != word_19DE90

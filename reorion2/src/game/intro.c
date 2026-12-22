@@ -12,14 +12,14 @@ void PlayIntro_24ED3(int16_t *a1)
   int v4; // eax
   int16_t v5; // cx
   void *v6; // eax
-  int v7; // ebx
+  int16_t v7; // ebx
   int16_t v8; // edx
   int v9; // eax
   int v10; // eax
   int v11; // eax
   int16_t v12; // cx
   void *v13; // eax
-  int v14; // ebx
+  int16_t v14; // ebx
   int v15; // eax
   int v16; // eax
 
@@ -31,13 +31,12 @@ void PlayIntro_24ED3(int16_t *a1)
   sub_124C08();
   SetPageOff_124D41();
   Fill_128C32(0, 0, 639, 479, 0);
-  MarkBlock_1112EC(dword_192EF4, 0);
+  MarkBlock_1112EC(dword_192EF4);
   v2 = GetRemainingBlockSpace_111499(dword_192EF4);
   v3 = (_DWORD*)AllocateNextBlock_110D3C(dword_192EF4, v2 - 100);
   SetAnimBuffer_12D7B7((int)v3);
   if ( FindSimtexLbx_25259() )
   {
-    v7 = 0;
     v8 = 0;
     PlayFinaleAnimation_14DF7((int)aSimtexLbx, 0, 0);
     StopStreamMusic_113A4E();
@@ -45,19 +44,19 @@ void PlayIntro_24ED3(int16_t *a1)
   }
   else
   {
-    OpenFileAnimation_12C607((int)aLogoLbx, 0, 639, 479);
+    OpenFileAnimation_12C607((int)aLogoLbx, 0, 479);
     SetPageOff_124D41();
     SetPaletteDarkness_132C80(100);
     SetMouseList_123E6C(unk_180EBC, 1);
     ClearPaletteChanged_131922(0, 255);
     v4 = TogglePages_124ECB();
-    v5 = sub_81547(v4, 255);
+    v5 = sub_81547();
     DrawFileAnimationFrame_12C7CC();
     v6 = CopyOffToBack_124DEC();
-    ServiceAudioTick_FE8BE((int)v6, 1, 639, a1);
+    ServiceAudioTick_FE8BE((int)v6);
     TogglePages_124ECB();
     word_19ACF4 = 0;
-    v1 = sub_251EF(a1);
+    v1 = sub_251EF();
     v7 = 15;
     SetMouseList_123E6C(unk_180EBC, 1);
     v8 = 0;
@@ -85,7 +84,7 @@ void PlayIntro_24ED3(int16_t *a1)
         SetPageOff_124D41();
         if ( sub_12D70B() == v5 )
         {
-          if ( (int16_t)--v7 < 1 )
+          if ( --v7 < 1 )
             v8 = 1;
         }
         else
@@ -93,7 +92,7 @@ void PlayIntro_24ED3(int16_t *a1)
           DrawFileAnimationFrame_12C7CC();
         }
         v10 = TogglePages_124ECB();
-        ServiceAudioTick_FE8BE(v10, v8, v7, a1);
+        ServiceAudioTick_FE8BE(v10);
         ReleaseTime_12C2C6(1);
       }
     }
@@ -101,14 +100,14 @@ void PlayIntro_24ED3(int16_t *a1)
   PortDebug_Checkpoint("24ED3.loop1.exit", (v1 << 16) | (uint16_t)v8);
   if ( !v1 )
   {
-    sub_2518F(v8, v7, a1);
+    sub_2518F(a1);
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
-    v11 = OpenFileAnimation_12C607((int)aLogoLbx, 1, 639, 479);
-    v12 = sub_81547(v11, 1);
+    v11 = OpenFileAnimation_12C607((int)aLogoLbx, 1, 479);
+    v12 = sub_81547();
     DrawFileAnimationFrame_12C7CC();
     v13 = CopyOffToBack_124DEC();
-    ServiceAudioTick_FE8BE((int)v13, 1, 639, a1);
+    ServiceAudioTick_FE8BE((int)v13);
     TogglePages_124ECB();
     FadeIn_C5C44();
     v14 = 5;
@@ -138,7 +137,7 @@ void PlayIntro_24ED3(int16_t *a1)
         SetPageOff_124D41();
         if ( sub_12D70B() == v12 )
         {
-          if ( (int16_t)--v14 < 1 )
+          if ( --v14 < 1 )
             v8 = 1;
         }
         else
@@ -146,20 +145,20 @@ void PlayIntro_24ED3(int16_t *a1)
           DrawNextFileAnimationFrame_12CD2D();
         }
         v16 = TogglePages_124ECB();
-        ServiceAudioTick_FE8BE(v16, v8, v14, a1);
+        ServiceAudioTick_FE8BE(v16);
         ReleaseTime_12C2C6(1);
       }
     }
     PortDebug_Checkpoint("24ED3.loop2.exit", (v1 << 16) | (uint16_t)v8);
   }
   PortDebug_Checkpoint("24ED3.after_loops", 0);
-  ReleaseBlock_1113CC(dword_192EF4, v8);
+  ReleaseBlock_1113CC(dword_192EF4);
   PortDebug_Checkpoint("24ED3.after_1113CC", 0);
   SetAnimBufferToBackPage_12D78E();
   PortDebug_Checkpoint("24ED3.after_12D78E", 0);
-  sub_2518F(v8, 639, a1);
+  sub_2518F(a1);
   PortDebug_Checkpoint("24ED3.after_2518F", 0);
-  ServiceAudioTick_FE8BE(0, v8, 639, a1);
+  ServiceAudioTick_FE8BE(0);
   PortDebug_Checkpoint("24ED3.after_FE8BE", 0);
   SetPageOff_124D41();
   PortDebug_Checkpoint("24ED3.after_124D41", 0);
@@ -176,32 +175,33 @@ void PlayIntro_24ED3(int16_t *a1)
 
 
 //----- (0002518F) --------------------------------------------------------
-void sub_2518F(int a1, int a2, int16_t *a3)
+void sub_2518F(int16_t *a3)
 {
+  int16_t a1_w; // low word of a1
   int v3; // eax
   int v4; // eax
 
   sub_124B65();
-  LOWORD(a1) = word_19ACF4;
-  while ( (int16_t)a1 <= 100 )
+  a1_w = word_19ACF4;
+  while ( a1_w <= 100 )
   {
-    v3 = SetPaletteDarkness_132C80((int16_t)a1);
-    ServiceAudioTick_FE8BE(v3, a1, a2, a3);
-    a1 += 10;
+    v3 = SetPaletteDarkness_132C80(a1_w);
+    ServiceAudioTick_FE8BE(v3);
+    a1_w += 10;
   }
   SetPageBack_124D7A();
   Fill_128C32(0, 0, 639, 479, 0);
   CopyBackToOff_124E36();
   v4 = ClearPaletteChanged_131922(0, 255);
-  TogglePagesWithAudio_1077D(v4, 255, 639, a3);
+  TogglePagesWithAudio_1077D(v4);
   sub_124C08();
 }
 
 
 //----- (000251EF) --------------------------------------------------------
-int sub_251EF(int16_t *a1)
+int sub_251EF(void)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int16_t v2; // edx
   int16_t v3; // cx
   int v4; // eax
@@ -225,8 +225,9 @@ int sub_251EF(int16_t *a1)
       v3 = 1;
       v2 = 1;
     }
-    v5 = SetPaletteDarkness_132C80((int16_t)v1);
-    ServiceAudioTick_FE8BE(v5, v2, v1--, a1);
+    v5 = SetPaletteDarkness_132C80(v1);
+    ServiceAudioTick_FE8BE(v5);
+    v1--;
   }
   sub_124C08();
   if ( (_WORD)v2 == 1 )
@@ -247,7 +248,7 @@ bool FindSimtexLbx_25259()
 
 
 //----- (000252A7) --------------------------------------------------------
-void sub_252A7(int a1)
+void sub_252A7(void)
 {
   int v_bp[4] = { 0 };   /* 252A7 enter 10h: [ebp-10h..-4] - Hex-Rays took ebp for a1 */
   int16_t i; // bx
@@ -344,8 +345,8 @@ void sub_252A7(int a1)
                     v14 = (int16_t)v_bp[2];
                     if ( v14 != -1 )
                     {
-                      GivePlayerTech_E4204(&players_197F98[i], v14, v13);
-                      GivePlayerTech_E4204(&players_197F98[j], v13, v13);
+                      GivePlayerTech_E4204(&players_197F98[i], v14);
+                      GivePlayerTech_E4204(&players_197F98[j], v13);
                     }
                   }
                 }

@@ -960,7 +960,7 @@ char sub_A1341( int16_t a1)
     if ( v3->status )
     {
       v4 = DecodeShipLocation_78E07(v3->star);
-      if ( HasColonyAtStar_79D1C(currentPlayer_19999C, v4) || sub_79D86(currentPlayer_19999C, v4) )
+      if ( HasColonyAtStar_79D1C(currentPlayer_19999C, v4) || sub_79D86(v4) )
         return 1;
     }
   }
@@ -1107,7 +1107,7 @@ void sub_A1455()
 
 
 //----- (000A163A) --------------------------------------------------------
-void DestroyShip_A163A( int16_t a1, int16_t a2)
+void DestroyShip_A163A( int16_t a1)
 {
   char v3; // cl
   int16_t i; // dx
@@ -1123,7 +1123,7 @@ void DestroyShip_A163A( int16_t a1, int16_t a2)
     if ( !v5->type && a1 == (uint16_t)v5->location && v5->eta > 0 )
     {
       v3 = 1;
-      UnassignLeader_944A3(i, a2);
+      UnassignLeader_944A3(i);
     }
   }
   v6 = a1;
@@ -1603,7 +1603,7 @@ void sub_A200E(int16_t a1)
       if ( v4 == currentPlayer_19999C )
         byte_199F26 = 1;
       v5 = v0++;
-      sub_A3E3D(v5, v4, &word_1931BC[6 * v4], &word_1931BC[6 * v4 + 1], &v7);
+      sub_A3E3D(v4, &word_1931BC[6 * v4], &word_1931BC[6 * v4 + 1], &v7);
     }
     ++v1;
   }

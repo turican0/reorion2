@@ -4,8 +4,9 @@
 /* races screen (0x10A0A7 - 0x10C8E0) */
 
 //----- (0010A0A7) --------------------------------------------------------
-int sub_10A0A7(int a1, int a2, uint16_t a3)
+int sub_10A0A7(int a1)
 {
+  uint16_t a3;
   int v3; // ecx
   unsigned int v4; // edx
   int16_t v5; // cx
@@ -428,19 +429,18 @@ int16_t sub_10A689(int a1, int a2, int16_t a3)
 
 
 //----- (0010A6C0) --------------------------------------------------------
-int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
+int DrawRaceRelations_10A6C0( int a1)
 {
+  char *a3;
   type_player *v3; // edx
-  int v5; // ebx
   int v6; // edx
   uint16_t v7; // esi
   _WORD *v8; // ecx
-  int v9; // ebx
   _DWORD *v10; // edx
   int v11; // eax
   uint16_t v12 = 0; // eax
   char *v13; // ebx
-  int v14; // edx
+  uint16_t v14; // edx
   uint16_t v16; // si
   char *v17; // esi
   char *v18; // edi
@@ -454,10 +454,9 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   uint16_t v26; // ax
   int v27; // esi
   int v28; // eax
-  int v30; // edx
+  int16_t v30; // edx
   _DWORD *v31; // eax
   int result; // eax
-  char *v33; // [esp-4h] [ebp-2AEh]
   int16_t v34; // [esp+0h] [ebp-2AAh]
   _BYTE v35[256]; // [esp+4h] [ebp-2A6h] BYREF
   char v36[127]; // [esp+104h] [ebp-1A6h] BYREF
@@ -481,7 +480,6 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   if ( v3->objective == 100 )
   {
     strcpy(v36, (char *)dword_197FA0[v3->personality]);
-    a3 = v36;
   }
   else
   {
@@ -495,20 +493,18 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
   ClearFields_11C2F0();
   sub_103AB7();
   sub_1172FC();
-  ServiceAudioTick_FE8BE(0, (int)v46, a2, (int16_t *)a3);
+  ServiceAudioTick_FE8BE(0);
   v47 = LbxReload_126AFD(aRacesLbx_0, curPlayerPtr_192BD8->picture + 32, mainPool_192ED4);
-  v5 = (int)(intptr_t)mainPool_192ED4;
   v6 = players_197F98[v34].picture + 46;
   v7 = 0;
   v8 = LbxReloadNext_126B42(aRacesLbx_0, v6, mainPool_192ED4);
-  ServiceAudioTick_FE8BE((int)v8, v6, v5, (int16_t *)a3);
+  ServiceAudioTick_FE8BE((int)v8);
   do
   {
-    v9 = (int)(intptr_t)mainPool_192ED4;
     v10 = LbxReloadNext_126B42(aRacerprtLbx, (int16_t)v7, mainPool_192ED4);
     v11 = v7++;
     v41[v11] = (int)v10;
-    ServiceAudioTick_FE8BE(v11, (int)v10, v9, (int16_t *)a3);
+    ServiceAudioTick_FE8BE(v11);
   }
   while ( v7 < 0xAu );
   v12 = sub_1026CF(v34, currentPlayer_19999C);
@@ -551,44 +547,36 @@ int DrawRaceRelations_10A6C0( int a1, int a2, char *a3)
       v19 = v40;
       ++v49;
     }
-    v33 = v19;
     v22 = v19 - 1;
     do
       ++v22;
     while ( *v22 );
     strcpy(v22, asc_17A31B);
-    a3 = v33;
 LABEL_20:
     ++v13;
   }
-  if ( !(_WORD)v14 )
+  if ( !v14 )
   {
-    v13 = v38;
-    v14 = 29;
     LoadLbxMessage_249F9(aBilltextLbx_1, 29, v38, 40);
     v23 = (char *)v38 - 1;   /* vlna 124: cil je sousedni buffer v38, ne &v37 */
     do
       ++v23;
     while ( *v23 );
     strcpy(v23, asc_17A31B);
-    a3 = v38;
   }
   if ( !v49 )
   {
-    v13 = v40;
-    v14 = 30;
     LoadLbxMessage_249F9(aBilltextLbx_1, 30, v40, 40);
     v24 = (char *)v40 - 1;   /* vlna 124: cil je sousedni buffer v40, ne &v39 */
     do
       ++v24;
     while ( *v24 );
     strcpy(v24, asc_17A31B);
-    a3 = v40;
   }
-  ServiceAudioTick_FE8BE(0, v14, (int)v13, (int16_t *)a3);
+  ServiceAudioTick_FE8BE(0);
   LoadLbxMessage_249F9(aBilltextLbx_1, 31, v43, 40);
   LOBYTE(v25) = LoadLbxMessage_249F9(aBilltextLbx_1, 32, v44, 40);
-  ServiceAudioTick_FE8BE(0, 32, (int)v44, (int16_t *)a3);
+  ServiceAudioTick_FE8BE(0);
   sprintf(v35, "%s\n%s\n%s\n%s", v43, v38, v44, v40);
   v26 = (uint16_t)AddButtonField_1151B0(534, 433, (int)&unk_17A32C, (_WORD *)v41[1], asc_17A32A, 40);
   byte_199F00 = 1;
@@ -607,7 +595,7 @@ LABEL_20:
     v27 = v34;
     FlicDraw_12A478(70, 28, v47);
     v28 = DrawFrame_1297C3(70, 28, 76, 88, 1, byte_1840B7[players_197F98[v27].color]);
-    ServiceAudioTick_FE8BE(v28, 28, 76, (int16_t *)a3);
+    ServiceAudioTick_FE8BE(v28);
     DrawFrame_1297C3(71, 29, 74, 86, 1, byte_1840BF[players_197F98[v27].color]);
     SetFontStyle_120BB5(3, &unk_183F3A);
     /* vlna 122: asm 0x10AF0E - eax=2Ah, edx=87h, ebx=80h, ecx=1Ah */
@@ -635,7 +623,7 @@ LABEL_20:
       LoadLbxMessage_249F9(aBilltextLbx_1, 28, v43, 40);
     }
     PrintShrinkToFitAlign2_102FA8(24, 222, (int)v43, 164);   /* vlna 130: asm 0x10ABDE */
-    ServiceAudioTick_FE8BE(0, 222, (int)v43, (int16_t *)a3);
+    ServiceAudioTick_FE8BE(0);
     SetFontStyle_120BB5(4, &unk_183F3A);
     /* vlna 121: asm 0x10ABF6 - eax=18h, edx=123h, ebx=0A4h, ecx=0AAh
        (ecx zustava z `mov ecx, 0AAh` pred SetFontStyle_120BB5) */
@@ -647,10 +635,10 @@ LABEL_20:
     Hook150_1E1F26((int)(intptr_t)mainPool_192ED4);   /* 1.50 10AC36 */
     v30 = DrawTechReview_108073((int)&v41[2], word_1AD204 + 1, v34);
     v31 = Hook150_1E1F37((int)(intptr_t)mainPool_192ED4);   /* 1.50 10AC5B */
-    ServiceAudioTick_FE8BE((int)v31, v30, v34, (int16_t *)a3);
+    ServiceAudioTick_FE8BE((int)v31);
     byte_183F42 = 0;
   }
-  while ( (int16_t)v30 != word_1AD204 );
+  while ( v30 != word_1AD204 );
   FadeOut_C5BB9();
   result = 3753 * currentPlayer_19999C;
   curPlayerPtr_192BD8 = result + (uint8_t*)players_197F98;
@@ -687,14 +675,12 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v25 = 0; // eax
   int v26 = 0; // eax
   int v27 = 0; // eax
-  int v28; // ebx
+  int16_t v28; // ebx
   int v29; // edx
   int v30 = 0; // eax
   int v31 = 0; // eax
   int16_t v31_w; // low word of v31
   int v32; // edx
-  int v33; // ebx
-  int v34; // ebx
   int v35; // eax
   int16_t v37 = 0; // eax
   int v38; // eax
@@ -720,10 +706,7 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v66; // eax
   _DWORD *v67; // ecx
   int v68; // eax
-  int v69; // ebx
   int16_t *v70; // edi
-  int v71; // ebx
-  int v72; // ebx
   int v73; // eax
   int16_t *v74; // edi
   int v75; // eax
@@ -758,66 +741,64 @@ void RacesScreen_10ACBA(int16_t *a1)
   GetAutoFunction_107AF(&v83);
   SavePalette_131970();
   sub_1172D4();
-  ServiceAudioTick_FE8BE(0, 33, (int)byte_1AD494, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v2) = LoadLbxMessage_249F9(aBilltextLbx_0, 33, byte_1AD494, 15);
-  ServiceAudioTick_FE8BE(0, 33, (int)byte_1AD494, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v3) = LoadLbxMessage_249F9(aBilltextLbx_0, 34, byte_1AD4A3, 15);
-  ServiceAudioTick_FE8BE(0, 34, (int)byte_1AD4A3, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v4) = LoadLbxMessage_249F9(aBilltextLbx_0, 35, byte_1AD4B2, 15);
-  ServiceAudioTick_FE8BE(0, 35, (int)byte_1AD4B2, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v5) = LoadLbxMessage_249F9(aBilltextLbx_0, 36, byte_1AD4C1, 15);
-  ServiceAudioTick_FE8BE(0, 36, (int)byte_1AD4C1, a1);
+  ServiceAudioTick_FE8BE(0);
   v100 = -1;
   LOBYTE(v6) = LoadLbxMessage_249F9(aBilltextLbx_0, 37, byte_1AD4D0, 15);
-  ServiceAudioTick_FE8BE(0, 37, (int)byte_1AD4D0, a1);
+  ServiceAudioTick_FE8BE(0);
   v90 = -1;
   LOBYTE(v7) = LoadLbxMessage_249F9(aBilltextLbx_0, 38, byte_1AD4DF, 15);
-  ServiceAudioTick_FE8BE(0, 38, (int)byte_1AD4DF, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v8) = LoadLbxMessage_249F9(aBilltextLbx_0, 39, byte_1AD4EE, 15);
-  ServiceAudioTick_FE8BE(0, 39, (int)byte_1AD4EE, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v9) = LoadLbxMessage_249F9(aBilltextLbx_0, 40, byte_1AD4FD, 15);
-  ServiceAudioTick_FE8BE(0, 40, (int)byte_1AD4FD, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v10) = LoadLbxMessage_249F9(aBilltextLbx_0, 41, byte_1AD50C, 15);
-  ServiceAudioTick_FE8BE(0, 41, (int)byte_1AD50C, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v11) = LoadLbxMessage_249F9(aBilltextLbx_0, 42, byte_1AD51B, 15);
-  ServiceAudioTick_FE8BE(0, 42, (int)byte_1AD51B, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v12) = LoadLbxMessage_249F9(aBilltextLbx_0, 43, byte_1AD52A, 15);
-  ServiceAudioTick_FE8BE(0, 43, (int)byte_1AD52A, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v13) = LoadLbxMessage_249F9(aBilltextLbx_0, 44, byte_1AD539, 15);
-  ServiceAudioTick_FE8BE(0, 44, (int)byte_1AD539, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v14) = LoadLbxMessage_249F9(aBilltextLbx_0, 45, byte_1AD548, 15);
-  ServiceAudioTick_FE8BE(0, 45, (int)byte_1AD548, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v15) = LoadLbxMessage_249F9(aBilltextLbx_0, 46, byte_1AD557, 15);
-  ServiceAudioTick_FE8BE(0, 46, (int)byte_1AD557, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v16) = LoadLbxMessage_249F9(aBilltextLbx_0, 47, byte_1AD566, 15);
-  ServiceAudioTick_FE8BE(0, 47, (int)byte_1AD566, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v17) = LoadLbxMessage_249F9(aBilltextLbx_0, 48, byte_1AD575, 15);
-  ServiceAudioTick_FE8BE(0, 48, (int)byte_1AD575, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v18) = LoadLbxMessage_249F9(aBilltextLbx_0, 49, byte_1AD584, 15);
-  ServiceAudioTick_FE8BE(0, 49, (int)byte_1AD584, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v19) = LoadLbxMessage_249F9(aBilltextLbx_0, 50, byte_1AD404, 20);
-  ServiceAudioTick_FE8BE(0, 50, (int)byte_1AD404, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v20) = LoadLbxMessage_249F9(aBilltextLbx_0, 51, byte_1AD418, 20);
-  ServiceAudioTick_FE8BE(0, 51, (int)byte_1AD418, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v21) = LoadLbxMessage_249F9(aBilltextLbx_0, 52, byte_1AD440, 20);
-  ServiceAudioTick_FE8BE(0, 52, (int)byte_1AD440, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v22) = LoadLbxMessage_249F9(aBilltextLbx_0, 53, byte_1AD42C, 20);
-  ServiceAudioTick_FE8BE(0, 53, (int)byte_1AD42C, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v23) = LoadLbxMessage_249F9(aBilltextLbx_0, 57, byte_1AD472, 30);
-  ServiceAudioTick_FE8BE(0, 57, (int)byte_1AD472, a1);
+  ServiceAudioTick_FE8BE(0);
   LoadLbxMessage_249F9(aBilltextLbx_0, 58, byte_1AD454, 30);
   LOBYTE(v24) = LoadLbxMessage_249F9(aBilltextLbx_0, 59, byte_1AD2D4, 80);
-  ServiceAudioTick_FE8BE(0, 59, (int)byte_1AD2D4, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v25) = LoadLbxMessage_249F9(aBilltextLbx_0, 60, byte_1AD284, 80);
-  ServiceAudioTick_FE8BE(0, 60, (int)byte_1AD284, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v26) = LoadLbxMessage_249F9(aBilltextLbx_0, 76, byte_1AD3A0, 100);
-  ServiceAudioTick_FE8BE(0, 76, (int)byte_1AD3A0, a1);
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v27) = LoadLbxMessage_249F9(aBilltextLbx_0, 77, byte_1AD334, 100);
-  ServiceAudioTick_FE8BE(0, 77, (int)byte_1AD334, a1);
-  v28 = (int)byte_1AD20C;
-  v29 = 26;
+  ServiceAudioTick_FE8BE(0);
   LOBYTE(v30) = LoadLbxMessage_249F9(aBilltex2Lbx_0, 26, byte_1AD20C, 120);
-  ServiceAudioTick_FE8BE(0, 26, (int)byte_1AD20C, a1);
+  ServiceAudioTick_FE8BE(0);
   FadeOut_C5BB9();
   while ( 1 )
   {
@@ -825,30 +806,27 @@ void RacesScreen_10ACBA(int16_t *a1)
     {
 LABEL_88:
       word_19994C = 0;
-      ServiceAudioTick_FE8BE(v31, v29, v28, a1);
+      ServiceAudioTick_FE8BE(v31);
       curPlayerPtr_192BD8 = &players_197F98[currentPlayer_19999C];
       dword_1AD330 = (int)v76;
       dword_1AD398 = (int)v82;
       dword_1AD39C = (type_rec_1AD39C *)v78;
-      ServiceAudioTick_FE8BE((int)v78, 25, v28, a1);
+      ServiceAudioTick_FE8BE((int)v78);
       sub_103AA2();
       ClearFields_11C2F0();
       SetPageOff_124D41();
       sub_124C08();
-      ServiceAudioTick_FE8BE(0, 25, v28, a1);
+      ServiceAudioTick_FE8BE(0);
       v66 = GetPictureBufferSize_12DAA4(187, 25);
       v67 = (_DWORD*)AllocateFirstBlock_110CEE(mainPool_192ED4, v66);
       v68 = CreateBlankPicture_12D8F5(187, 25, v67);
-      ServiceAudioTick_FE8BE(v68, 25, (int)v67, a1);
-      v69 = (int)(intptr_t)mainPool_192ED4;
+      ServiceAudioTick_FE8BE(v68);
       v70 = (int16_t *)LbxReloadNext_126B42(aRacesLbx, 0, mainPool_192ED4);
-      ServiceAudioTick_FE8BE((int)v70, 1, v69, v70);
-      v71 = (int)(intptr_t)mainPool_192ED4;
+      ServiceAudioTick_FE8BE((int)v70);
       dword_1AD32C = (int)LbxReloadNext_126B42(aRacesLbx, 1, mainPool_192ED4);
-      ServiceAudioTick_FE8BE(dword_1AD32C, 4, v71, v70);
-      v72 = (int)(intptr_t)mainPool_192ED4;
+      ServiceAudioTick_FE8BE(dword_1AD32C);
       dword_1AD328 = (int)LbxReloadNext_126B42(aRacesLbx, 4, mainPool_192ED4);
-      ServiceAudioTick_FE8BE(dword_1AD328, 4, v72, v70);
+      ServiceAudioTick_FE8BE(dword_1AD328);
       switch ( language_199CAE )
       {
         case 0:
@@ -868,17 +846,15 @@ LABEL_88:
           v32 = 5;
           break;
       }
-      v33 = (int)(intptr_t)mainPool_192ED4;
       v85 = (int16_t *)LbxReloadNext_126B42(aRacesLbx, v32, mainPool_192ED4);
-      ServiceAudioTick_FE8BE((int)v85, v32, v33, v70);
-      v34 = (int)(intptr_t)mainPool_192ED4;
+      ServiceAudioTick_FE8BE((int)v85);
       dword_1AD324 = (int)LbxReloadNext_126B42(aRacesLbx, 59, mainPool_192ED4);
-      ServiceAudioTick_FE8BE(dword_1AD324, 59, v34, v70);
+      ServiceAudioTick_FE8BE(dword_1AD324);
       sub_24E96(dword_1AD328);
       v35 = sub_102597(0, 0);
-      ServiceAudioTick_FE8BE(v35, 0, v34, v70);
+      ServiceAudioTick_FE8BE(v35);
       sub_10BA3D((int)v76, (int)v82);
-      ServiceAudioTick_FE8BE(0, (int)v82, v34, v70);
+      ServiceAudioTick_FE8BE(0);
       v78[0] = word_184099;
       v78[1] = word_18409B;
       v78[6] = 0;
@@ -888,44 +864,42 @@ LABEL_88:
       v78[4] = word_1840A1;
       v81 = off_1840A3;
       v37 = sub_10CDD8(v78);
-      ServiceAudioTick_FE8BE(0, 0, 639, v70);
+      ServiceAudioTick_FE8BE(0);
       Fill_128C32(0, 0, 639, 479, 0);
       v38 = FlicDraw_12A478(0, 0, v70);
-      ServiceAudioTick_FE8BE(v38, 0, (int)v70, v70);
+      ServiceAudioTick_FE8BE(v38);
       if ( GetFadeStart_C5BB0() > 0 )
         ResetPaletteDarkness_102CDF();
       sub_131B34();
-      ServiceAudioTick_FE8BE(0, 177, (int)v70, v70);
+      ServiceAudioTick_FE8BE(0);
       SetFontEffectColors_120DED(177, 177);
       sub_10BDED((int)v76);
-      ServiceAudioTick_FE8BE(0, 177, (int)v70, v70);
+      ServiceAudioTick_FE8BE(0);
       sub_10BFBD((int)v76);
-      ServiceAudioTick_FE8BE(0, 0, (int)v70, v70);
+      ServiceAudioTick_FE8BE(0);
       sub_10248B(0, 0);
       v42 = LoadRacesScreenGraphics_10BD50((int)v76);
-      ServiceAudioTick_FE8BE((int)v42, 0, (int)v70, v70);
+      ServiceAudioTick_FE8BE((int)v42);
       CopyOffToBack_124DEC();
       v43 = sub_10C4E9((int)&v94, &v93, &v86, &v92, &v91, &v98, &v95, &v89, &v88);
       v44 = v43;
       v87 = v43;
-      ServiceAudioTick_FE8BE(v43, (int)&v93, (int)&v86, v70);
+      ServiceAudioTick_FE8BE(v43);
       v47 = sub_10C670((int)v76, v44);
-      v28 = 639;
       v45 = 479;
       v97 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
       v46 = AssignAutoFunction_1191CA(DrawRacesScreen_10C8E0, 2);
-      ServiceAudioTick_FE8BE(v46, 2, 639, v70);
+      ServiceAudioTick_FE8BE(v46);
       DrawRacesScreen_10C8E0();
-      ServiceAudioTick_FE8BE(v47, 2, 639, v70);
-      v29 = 255;
+      ServiceAudioTick_FE8BE(v47);
       a1 = 0;
       v48 = ClearPaletteChanged_131922(0, 255);
-      TogglePagesWithAudio_1077D(v48, 255, 639, 0);
+      TogglePagesWithAudio_1077D(v48);
       FadeIn_C5C44();
       byte_1AD594 = 0;
       byte_1AD595 = 0;
 LABEL_10:
-      v31 = GetInput_1171AB(0, v29, v28, v45);
+      v31 = GetInput_1171AB(v45);
       v49 = v31;
       if ( !word_19994C )
         break;
@@ -939,7 +913,7 @@ LABEL_10:
     {
       MarkTime_12C2A0();
       DrawRacesScreen_10C8E0();
-      TogglePagesWithAudio_1077D(0, v29, v28, a1);
+      TogglePagesWithAudio_1077D(0);
       v31 = ReleaseTime_12C2C6(2);
       goto LABEL_38;
     }
@@ -993,8 +967,6 @@ LABEL_37:
           CopyOffToBack_124DEC();
           sub_10C7F6((int)v76, v87);
           v45 = 479;
-          v28 = 639;
-          v29 = 0;
           v97 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
           v99 = v49;
           v31_w = PictureToMouseSimple_C0A5F(v85);
@@ -1010,8 +982,6 @@ LABEL_37:
       v95 = 0;
       v88 = 0;
       v31 = sub_10C670((int)v76, v51);
-      v28 = 639;
-      v29 = 0;
       v99 = 0;
       v31 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
       byte_1AD595 = 0;
@@ -1067,7 +1037,6 @@ LABEL_38:
       }
       else if ( v73 && *(_WORD *)(v73 + 12) )
       {
-        v28 = (uint16_t)word_1AD492;
         v74 = (int16_t *)dword_1AD32C;
         sub_10CEBE(v73, (int)(intptr_t)dword_1AD39C, word_1AD492);
         sub_10CC4D(v74);
@@ -1106,15 +1075,14 @@ LABEL_38:
       sub_24E96(dword_1AD328);
       FadeOut_C5BB9();
       sub_10C88D(v76);
-      v52 = DrawRaceRelations_10A6C0(*(_WORD *)(v29 + 2), v28, (char *)a1);
-      ServiceAudioTick_FE8BE(v52, v29, v28, a1);
+      v52 = DrawRaceRelations_10A6C0(*(_WORD *)(v29 + 2));
+      ServiceAudioTick_FE8BE(v52);
       goto LABEL_88;
     }
     if ( (int16_t)v99 == v89 )
     {
       sub_10C88D(v76);
       v31 = *(int16_t *)(v29 + 2);
-      v29 = (int)(intptr_t)curPlayerPtr_192BD8;
       if ( (int8_t)curPlayerPtr_192BD8->foreignPolicies[v31] < 4 )
       {
         v53 = v84;
@@ -1142,10 +1110,9 @@ LABEL_38:
       players_197F98[currentPlayer_19999C].unknown3680[0] &= v29;
       if ( gameMode_199F3A != 2 && gameMode_199F3A != 3 )
       {
-        DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2), a1);
+        DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2));
         goto LABEL_88;
       }
-      v29 = (uint8_t*)players_197F98;
       if ( players_197F98[*(int16_t *)(v84 + 2)].objective == 100 )
       {
         v102 = 0;
@@ -1157,31 +1124,27 @@ LABEL_38:
         {
           MarkTime_12C2A0();
           ClearFields_11C2F0();
-          v28 = 639;
-          v29 = 0;
           v60 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
-          if ( (uint16_t)GetInput_1171AB(v60, 0, 639, 479) && sub_FA54B() )
+          if ( (uint16_t)GetInput_1171AB(479) && sub_FA54B() )
             v101 = 1;
           if ( sub_FA5B9() )
             byte_1AD593 = 2;
           if ( sub_FA79B() )
             v102 = 1;
           DrawRacesScreen_10C8E0();
-          v62 = TogglePagesWithAudio_1077D(0, 0, 639, a1);
-          ServiceAudioTick_FE8BE(v62, 0, 639, a1);
+          v62 = TogglePagesWithAudio_1077D(0);
+          ServiceAudioTick_FE8BE(v62);
           v59 = ReleaseTime_12C2C6(2);
         }
         v63 = *(int16_t *)(v84 + 2);
         byte_1AD593 = 0;
         if ( sub_FA5A3(v63) )
         {
-          v28 = (int)v77;
           v29 = 55;
           goto LABEL_86;
         }
         if ( v102 )
         {
-          v28 = (int)v77;
           v29 = 56;
 LABEL_86:
           LoadLbxMessage_249F9(aBilltextLbx_0, v29, v77, 80);
@@ -1194,7 +1157,7 @@ LABEL_86:
             LOBYTE(v31) = sub_FA556();
             goto LABEL_88;
           }
-          DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2), a1);
+          DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2));
         }
         sub_FA5AA();
         goto LABEL_88;
@@ -1207,14 +1170,12 @@ LABEL_86:
       {
         MarkTime_12C2A0();
         ClearFields_11C2F0();
-        v28 = 639;
-        v29 = 0;
         v55 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A354, 0);
-        if ( (uint16_t)GetInput_1171AB(v55, 0, 639, 479) )
+        if ( (uint16_t)GetInput_1171AB(479) )
           v103 = 1;
         DrawRacesScreen_10C8E0();
-        v57 = TogglePagesWithAudio_1077D(0, 0, 639, a1);
-        ServiceAudioTick_FE8BE(v57, 0, 639, a1);
+        v57 = TogglePagesWithAudio_1077D(0);
+        ServiceAudioTick_FE8BE(v57);
         ReleaseTime_12C2C6(2);
       }
       byte_1AD593 = 0;
@@ -1226,19 +1187,17 @@ LABEL_86:
           LOBYTE(v31) = sub_FA3D1();
           if ( (_BYTE)v31 )
             break;
-          ServiceAudioTick_FE8BE(v31, v29, v28, a1);
+          ServiceAudioTick_FE8BE(v31);
         }
       }
       else if ( sub_FA3DC() )
       {
-        v28 = (int)v77;
-        v29 = 27;
         LoadLbxMessage_249F9(aBilltex2Lbx_0, 27, v77, 80);
         LOWORD(v31) = ShowMessage_77423((int)v77);
       }
       else
       {
-        DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2), a1);
+        DiplomacyScreen_16C4E(*(_WORD *)(v84 + 2));
         LOBYTE(v31) = sub_FA2C5();
       }
     }
@@ -1382,7 +1341,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
   int v4; // edx
   _DWORD *v6; // [esp+0h] [ebp-4h]
 
-  MarkBlock_1112EC(mainPool_192ED4, 3);
+  MarkBlock_1112EC(mainPool_192ED4);
   v2 = 0;
   v6 = LbxReloadNext_126B42(aRacesLbx, 3, mainPool_192ED4);
   do
@@ -1402,7 +1361,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
     a1 += 84;
   }
   while ( v2 != 7 );
-  return ReleaseBlock_1113CC(mainPool_192ED4, v4);
+  return ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 

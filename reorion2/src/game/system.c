@@ -11,12 +11,12 @@ void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vra
 
   v3 = a1;
   PortDebug_Checkpoint("RunGame.enter", a1);
-  sub_113E08(a1, (int)a2);
+  sub_113E08();
   PortDebug_Checkpoint("RunGame.after_113E08", 0);
   SetVideoMode_1248AB(v3);
   PortDebug_Checkpoint("RunGame.after_1248AB", 0);
   LOBYTE(v2) = sub_13372A();
-  InstallKeyboardIsr_12C420(v2, (int16_t)a2);
+  InstallKeyboardIsr_12C420((int16_t)a2);
   PortDebug_Checkpoint("RunGame.after_InstallKbd", 0);
   sub_117262();
   PortDebug_Checkpoint("RunGame.after_117262", 0);
@@ -25,7 +25,7 @@ void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vra
   if ( *a2 )
     sub_120526((int)a2);
   else
-    sub_144348((int)a2, (int)a2);
+    sub_144348();
   PortDebug_Checkpoint("RunGame.after_mainloop", 0);
   SetAnimBufferToBackPage_12D78E();
   atexit(ShutdownSystems_113DBD);
@@ -62,7 +62,7 @@ int ShutdownSystems_113DBD()
 
 
 //----- (00113E08) --------------------------------------------------------
-int sub_113E08(int a1, int a2)
+int sub_113E08(void)
 {
   int result; // eax
 

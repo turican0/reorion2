@@ -280,6 +280,16 @@ def rename_calls(text):
     return re.sub(r'\b(sub_[0-9A-F]{5,6})\s*\(', fn, text)
 
 
+# parameters nobody reads, removed from the port (rename/phantom.py): the calls of the block still have them
+dropped = collections.defaultdict(list)
+_dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dropped_params.tsv')
+if os.path.exists(_dp):
+    for _l in open(_dp, encoding='utf-8'):
+        if _l.strip() and _l[0] != '#':
+            _n, _k, _d = _l.split()
+            dropped[_n].append((int(_k), set(int(x) - 1 for x in _d.split(','))))
+
+
 def fit_args(text):
     """calls to functions with a known parameter count: extra arguments dropped, missing ones = 0"""
     out, i = [], 0
@@ -310,6 +320,14 @@ def fit_args(text):
             j += 1
         args = split_args(text[m.end():j - 1])
         n = nparams[name]
+        if name in dropped:
+            n = dropped[name][0][0] - sum(len(_d) for _, _d in dropped[name])      # also without a full prototype
+            args = [x for x in args if x.strip()]
+            args = (args + [' 0'] * dropped[name][0][0])[:dropped[name][0][0]]
+            for _k, _d in dropped[name]:
+                args = [x for i, x in enumerate(args) if i not in _d]
+            args = [x.strip() if i == 0 else x for i, x in enumerate(args)]
+            assert len(args) == n, (name, len(args), n)
         if len(args) > n:
             stats['args dropped'] += 1
             args = args[:n]

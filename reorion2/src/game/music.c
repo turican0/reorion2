@@ -59,7 +59,7 @@ int PlayMusic_24677(int result, int16_t a2, int a3)
           StopStreamMusic_113A4E();
           if ( word_180EBA == -2 )
           {
-            word_180EB4 = j___clock(-2, 0, a3) % 3uLL + 1;
+            word_180EB4 = j___clock() % 3uLL + 1;
             SetStreamLbxName_1136EC(aStreamLbx);
             PlayStreamMusicDefaultVolume_113A20(word_180EB4);
           }
@@ -124,10 +124,10 @@ int PlayRandomMapMusic_2484F()
       {
         v1 = GetStreamMusicSampleVolume_113B56();
         v0 = v1;
-        ServiceAudioTick_FE8BE(v1, 0, 0, 0);
+        ServiceAudioTick_FE8BE(v1);
       }
       v2 = StopStreamMusic_113A4E();
-      word_180EB4 = j___clock(v2, 0, 3) % 3uLL + 1;
+      word_180EB4 = j___clock() % 3uLL + 1;
       SetStreamLbxName_1136EC(aStreamLbx);
       PlayStreamMusicDefaultVolume_113A20(word_180EB4);
       SetStreamMusicLoops_113BAC(-1);
@@ -144,7 +144,7 @@ int PlayRandomMapMusic_2484F()
 //----- (0002490D) --------------------------------------------------------
 int sub_2490D(int16_t *a1)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int16_t v2; // cx
   int result = 0; // eax
 
@@ -157,8 +157,8 @@ int sub_2490D(int16_t *a1)
     while ( v2 > 0 )
     {
       v2 = GetStreamMusicSampleVolume_113B56();
-      if ( !((int16_t)v1 % 18) )
-        ServiceAudioTick_FE8BE((int16_t)v1 / 18, 0, v1, a1);
+      if ( !(v1 % 18) )
+        ServiceAudioTick_FE8BE(v1 / 18);
       ++v1;
     }
     result = StopStreamMusic_113A4E();
@@ -185,10 +185,10 @@ int PlayRandomCombatMusic_2496C()
     {
       v1 = GetStreamMusicSampleVolume_113B56();
       v0 = v1;
-      ServiceAudioTick_FE8BE(v1, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v1);
     }
     v2 = StopStreamMusic_113A4E();
-    word_180EB4 = j___clock(v2, 0, 3) % 3uLL + 4;
+    word_180EB4 = j___clock() % 3uLL + 4;
     SetStreamLbxName_1136EC(aStreamLbx);
     PlayStreamMusicDefaultVolume_113A20(word_180EB4);
     SetStreamMusicLoops_113BAC(-1);

@@ -1085,8 +1085,9 @@ void sub_1131BB(int a1)
 int g_ailSnapshot[17];
 int g_ailSnapshotValid;
 
-int sub_1131F0(int a1, int a2)
+int sub_1131F0(int a1)
 {
+  int a2;
   /* DOCASNA SONDA (vlna 107): kontrola invariantu po fazich (recept z vlny 87).
      Handle 0x01010101 v `dword_1B0670` nevznika pri inicializaci (zmereno),
      takze ho nekdo prepisuje az za behu - tohle rekne KDY a na kterem indexu. */
@@ -1137,7 +1138,6 @@ int sub_1131F0(int a1, int a2)
       if ( dword_1B06B4[i] && sub_1128EA(i) )
       {
         v5 = sub_11299D(i) - dword_1B06B4[i] <= 0 ? 0 : sub_11299D(i) - dword_1B06B4[i];
-        a2 = v5;
         sub_1129FA(i, v5);
         if ( !v5 )
         {
@@ -1194,7 +1194,7 @@ int sub_1131F0(int a1, int a2)
             if ( dword_184443 >= 1 )
               r = PlayStreamMusic_113765(dword_184443, v8);   /* 113458 */
             else
-              r = sub_113475(byte_1AE054, a2);   /* 113449 */
+              r = sub_113475(byte_1AE054);   /* 113449 */
             if ( streamMusicLoops_18443B > 0 )
               --streamMusicLoops_18443B;
           }
@@ -1203,7 +1203,7 @@ int sub_1131F0(int a1, int a2)
       else
       {
         if ( v3 > 1 )
-          ExitWithMessage_126487(aAilError, a2);
+          ExitWithMessage_126487(aAilError);
         if ( dword_18443F <= dword_184433 )
           v4 = dword_18443F;
         else
@@ -1226,7 +1226,7 @@ int sub_1131F0(int a1, int a2)
 
 
 //----- (00113475) --------------------------------------------------------
-int sub_113475(char *a1, int a2)
+int sub_113475(char *a1)
 {
   int v2; // eax
   char v4[80]; // [esp+0h] [ebp-60h] BYREF
@@ -1251,7 +1251,7 @@ int sub_113475(char *a1, int a2)
     dword_1AE0A4[0] = nmalloc(32 * v2);
     dword_1AE0A8 = nmalloc(dword_184433);
     if ( !dword_1AE0A4[0] || !dword_1AE0A4[1] )
-      ExitWithMessage_126487(aOutOfMemory, a2);
+      ExitWithMessage_126487(aOutOfMemory);
     dword_184427 = 1;
   }
   if ( streamMusicSample_18442B )
@@ -1281,7 +1281,7 @@ int sub_113475(char *a1, int a2)
   if ( !dword_18442F )
   {
     sprintf(v4, "\nError opening %s\n", v5);
-    ExitWithMessage_126487(v4, (int)aRb_2);
+    ExitWithMessage_126487(v4);
   }
   fread(dword_1AE0A4[0], 1, 44, dword_18442F);
   dword_18443F = *(_DWORD *)(dword_1AE0A4[0] + 40);
@@ -1362,14 +1362,13 @@ int PlayStreamMusic_113765(int a1, int a2)
       // `dword_184433` (a tim i velikosti obou nmalloc bufferu) vysly ze
       // smeti - alokace pak selhala a hudba menu se nerozjela.
       v2 = AilMinimumSampleBufferSize_14197D((_DWORD *)dword_184388, 22050, 2);
-      a2 = v2 * v5;
       dword_184433 = v2 * v5;
       dword_1AE0A4[0] = nmalloc(v2 * v5);
       dword_1AE0A8 = nmalloc(dword_184433);
       v5 -= 2;
     }
     if ( !dword_1AE0A4[0] || !dword_1AE0A8 )
-      ExitWithMessage_126487(aOutOfMemory, a2);
+      ExitWithMessage_126487(aOutOfMemory);
     dword_184427 = 1;
   }
   if ( streamMusicSample_18442B )
@@ -1408,7 +1407,7 @@ int PlayStreamMusic_113765(int a1, int a2)
   AilSetSampleType_140FF1(streamMusicSample_18442B, 2, 0);
   AilSetSamplePlaybackRate_141227(streamMusicSample_18442B, 22050);
   SetStreamMusicSampleVolume_113AF2(v7);
-  sub_1131F0(0, (int)aStreamLbx_0);
+  sub_1131F0(0);
   PortDebug_Checkpoint("hudba.113765_hotovo_handle", streamMusicSample_18442B);
   return v9;
 }

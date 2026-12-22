@@ -97,7 +97,7 @@ _DWORD *LbxLoadEntry_126CEB_131(const char *a1, int a2, void *a3, int a4)
   switch ( v9 )
   {
     case 0:
-      v14 = PoolAllocNoHeader_111131(v13, v4);
+      v14 = PoolAllocNoHeader_111131(v13);
       if ( !v14 )
         LbxError_1273DC(v7, 3u, v10, a4);
       goto LABEL_28;
@@ -194,7 +194,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
   switch ( v14 )
   {
     case 0:
-      v17 = PoolAllocNoHeader_111131(v15, a6 * (uint16_t)v19);
+      v17 = PoolAllocNoHeader_111131(v15);
       if ( !v17 )
         LbxError_1273DC(v12, 3u, v10, v7);
       break;
@@ -220,7 +220,7 @@ _DWORD *sub_126F3B_131(const char *a1, int a2, void *a3, int a4, unsigned int a5
 
 
 //----- (00127233) --------------------------------------------------------
-int sub_127233_131(const char *a1, int a2, void *a3, int a4)
+int sub_127233_131(const char *a1, int a2, int a4)
 {
   _BYTE v5[60]; // [esp+0h] [ebp-80h] BYREF
   const char *v6; // [esp+3Ch] [ebp-44h]
@@ -346,7 +346,7 @@ void LbxError_1273DC(const char *a1, unsigned int a2, int a3, int a4)
     v4 = aVgaFileAnimati;
     strcat(v5, aVgaFileAnimati);
   }
-  ExitWithMessage_126487(v5, (int)v4);   /* 1.50 127588: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
+  ExitWithMessage_126487(v5);   /* 1.50 127588: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
 
 

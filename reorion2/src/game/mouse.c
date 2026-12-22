@@ -59,7 +59,7 @@ void InitMouse_123491()
   if ( !(_WORD)dword_1BB8E0 )
   {
     sub_144A48();
-    ExitWithMessage_126487(aMouseDriverReq, (int)&dword_1BB8E0);
+    ExitWithMessage_126487(aMouseDriverReq);
   }
   GetMouseSensitivity_1233B4();
   LOWORD(dword_1BB8E0) = 3;

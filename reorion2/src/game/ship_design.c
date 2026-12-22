@@ -149,7 +149,7 @@ int16_t sub_6485F( int16_t result)
 
 
 //----- (00064883) --------------------------------------------------------
-char sub_64883(int a1, char *a2, char *a3, int a4)
+char sub_64883(char *a2, char *a3, int a4)
 {
   int v4; // eax
   int v5; // edx
@@ -185,7 +185,7 @@ char sub_64883(int a1, char *a2, char *a3, int a4)
     {
       if ( (uint8_t)v7 <= 9u )
       {
-        LOBYTE(v7) = sub_1101F0(0, 0, (int)byte_19B89C, v6);
+        LOBYTE(v7) = sub_1101F0(v6);
       }
       else if ( (_BYTE)v7 == 27 )
       {
@@ -204,7 +204,7 @@ LABEL_11:
         if ( !v8 )
           goto LABEL_20;
 LABEL_17:
-        ExitWithMessage_126487(byte_19B89C, 0);
+        ExitWithMessage_126487(byte_19B89C);
       }
       if ( (uint8_t)v7 > 0x64u )
       {
@@ -230,9 +230,9 @@ char DebugPause_6497C()
   v0 = WaitForKey_12C574();
   v1 = v0;
   if ( (v0 == 27 || v0 == 81 || v0 == 113) && byte_199F09 != 117 )
-    ExitWithMemoryInfo_12643D(v0, 24);
+    ExitWithMemoryInfo_12643D();
   if ( v0 == 9 )
-    sub_1101F0(9, 24, (int)asc_1791A9, 9);
+    sub_1101F0(9);
   DebugPrint_121CE5(0, 24, (int)asc_1791AB);
   return v1;
 }
@@ -354,7 +354,7 @@ void sub_64B94(int a1, int a2, int a3)
   int16_t v59; // [esp+ECh] [ebp+66h]
   uint16_t v60; // [esp+F0h] [ebp+6Ah]
   int v61; // [esp+F4h] [ebp+6Eh]
-  int v62; // [esp+F8h] [ebp+72h]
+  int16_t v62; // [esp+F8h] [ebp+72h]
   int v63; // [esp+FCh] [ebp+76h]
   int v64; // [esp+100h] [ebp+7Ah]
   int v65; // [esp+104h] [ebp+7Eh]
@@ -694,13 +694,13 @@ int sub_654EA()
 
 
 //----- (00065539) --------------------------------------------------------
-void sub_65539(int a1, int a2, int16_t *a3)
+void sub_65539(int a2)
 {
   int v3; // eax
 
   SetPageOff_124D41();
   v3 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v3, a1, a2, a3);
+  TogglePagesWithAudio_1077D(v3);
   CopyOffToBack_124DEC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
@@ -1168,15 +1168,16 @@ void sub_65F33()
 
 
 //----- (0006603E) --------------------------------------------------------
-void sub_6603E(int16_t *a1)
+void sub_6603E(void)
 {
   int16_t v1; // si
   int v2; // ecx
   int v3; // eax
   int16_t *v4; // ebx
-  int v5; // edx
+  int16_t v5; // edx
   int i; // eax
-  int v7; // edi
+  int16_t i_w; // low word of i
+  int16_t v7; // edi
   int v8; // eax
   int16_t v9; // dx
   int16_t v10; // [esp+8h] [ebp-18h] BYREF
@@ -1189,13 +1190,13 @@ void sub_6603E(int16_t *a1)
   byte_19B995 = 1;
   v1 = 0;
   mapAnimFrame_19995E = 0;
-  MarkBlock_1112EC((uint8_t*)dword_192EE8, 29);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8);
   v2 = 479;
   dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
   memset((int)(intptr_t)dword_1975C4, 0, 29);
   SetPageOff_124D41();
   v3 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v3, 0, 29, a1);
+  TogglePagesWithAudio_1077D(v3);
   CopyOffToBack_124DEC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
@@ -1213,7 +1214,6 @@ void sub_6603E(int16_t *a1)
   v5 = (int)&v10;
   v15 = 1;
   sub_64A02((uint16_t *)&v13, &v10, &v11);
-  i = word_199856;
   v14 = 1;
   if ( word_199856 == -1 )
   {
@@ -1223,9 +1223,9 @@ void sub_6603E(int16_t *a1)
   }
   else
   {
-    LOWORD(i) = word_19985E;
+    i_w = word_19985E;
     word_19B972 = word_19985E;
-    v7 = i;
+    v7 = i_w;
   }
   while ( 1 )
   {
@@ -1235,20 +1235,20 @@ void sub_6603E(int16_t *a1)
       {
         if ( (uint16_t)word_199860 <= 2u )
         {
-          v5 = (int16_t)v7;
-          LOWORD(v5) = word_18B0E0[(int16_t)v7];
+          v5 = v7;
+          v5 = word_18B0E0[v7];
           shipDesignState_1927A8->shield = v5;
         }
         else if ( word_199860 == 8 )
         {
           v5 = (int)(intptr_t)shipDesignState_1927A8;
-          shipDesignState_1927A8->computer = word_18B0E0[(int16_t)v7];
+          shipDesignState_1927A8->computer = word_18B0E0[v7];
         }
       }
-      ReleaseBlock_1113CC((uint8_t*)dword_192EE8, v5);
+      ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D37 je epilog funkce */
     }
-    v8 = GetInput_1171AB(i, v5, (int)v4, v2);
+    v8 = GetInput_1171AB(v2);
     v9 = v8;
     v12 = (int16_t *)v8;
     word_19B97C = (uint16_t)GetHoverField_114177();
@@ -1287,7 +1287,7 @@ LABEL_11:
       if ( v15 )
         v15 = 0;
       else
-        i = TogglePagesWithAudio_1077D(i, v5, (int)v4, (int16_t *)v7);
+        i = TogglePagesWithAudio_1077D(i);
     }
   }
   v7 = -1;
@@ -2359,7 +2359,7 @@ void sub_67BC7(int16_t a1)
 
   v5 = a1;
   GetHelpLbxName_A6547(v8);
-  MarkBlock_1112EC(mainPool_192ED4, 5000);
+  MarkBlock_1112EC(mainPool_192ED4);
   v9 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
   (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
   strcpy(v6, (char *)LbxReloadNextRecords_126C37(v8, 0, v9, 0x190u, 1u, 1403) + 103);
@@ -2377,7 +2377,7 @@ void sub_67BC7(int16_t a1)
   while ( *v4 );
   strcpy(v4, v7);
   ShowTitledMessage_A5EB2((int)v3, (int)v6);
-  ReleaseBlock_1113CC(mainPool_192ED4, 0);   /* wave 184: 67CB2 jmp 66263 */
+  ReleaseBlock_1113CC(mainPool_192ED4);   /* wave 184: 67CB2 jmp 66263 */
 }
 
 
@@ -2880,7 +2880,7 @@ int sub_68613(int16_t a1, _WORD *a2)
 
 
 //----- (000686CB) --------------------------------------------------------
-int sub_686CB(int a1, int16_t a2)
+int sub_686CB(int16_t a2)
 {
   int16_t v2; // si
   int16_t v3; // bx
@@ -2904,7 +2904,7 @@ int sub_686CB(int a1, int16_t a2)
 
 
 //----- (00068755) --------------------------------------------------------
-int16_t sub_68755(int16_t *a1)
+int16_t sub_68755(void)
 {
   int v1; // eax
   int v2; // eax
@@ -2951,7 +2951,7 @@ int16_t sub_68755(int16_t *a1)
   char v45; // [esp+82Ch] [ebp+7Ah]
   _BOOL1 v46; // [esp+830h] [ebp+7Eh]
 
-  MarkBlock_1112EC((uint8_t*)dword_192EE8, 29);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8);
   dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
   memset((int)(intptr_t)dword_1975C4, 0, 29);
   v1 = (int)(intptr_t)dword_1975C4;
@@ -2966,7 +2966,7 @@ int16_t sub_68755(int16_t *a1)
   *(_BYTE *)(v1 + 26) = 1;
   SetPageOff_124D41();
   v2 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v2, 255, 29, a1);
+  TogglePagesWithAudio_1077D(v2);
   CopyOffToBack_124DEC();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
@@ -2992,7 +2992,7 @@ int16_t sub_68755(int16_t *a1)
   v10 = *(_WORD *)(v4 + 8);
   *(_WORD *)(v4 + 2) = v9;
   *(_WORD *)(v4 + 4) = v9;
-  sub_686CB(610, v10);
+  sub_686CB(v10);
   AssignAutoFunction_1191CA(sub_65853, 3);
   ClearFields_11C2F0();
   v11 = &v38;
@@ -3001,7 +3001,7 @@ int16_t sub_68755(int16_t *a1)
   byte_19B994 = 0;
   while ( !(_WORD)v12 )
   {
-    v14 = GetInput_1171AB(0, (int)&v38, v4, v9);
+    v14 = GetInput_1171AB(v9);
     v15 = GetHoverField_114177();
     v44 = v12;
     word_19B97C = -1;
@@ -3139,7 +3139,7 @@ LABEL_37:
       if ( (_WORD)v39 )
         v39 = v12;
       else
-        v13 = (void *)TogglePagesWithAudio_1077D(0, (int)&v38, v4, (int16_t *)v12);
+        v13 = (void *)TogglePagesWithAudio_1077D(0);
     }
   }
   v24 = (_WORD *)dword_1975C4;
@@ -3148,7 +3148,7 @@ LABEL_37:
   shipDesignState_1927A8->unknown250[40] = (_BYTE)v11;
   v25->unknown291 = *v24;
   dword_1975C4 = 0;
-  ReleaseBlock_1113CC((uint8_t*)dword_192EE8, (int)v11);
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
   currentScreen_199A08 = 3;
   sub_6E8DA(currentPlayer_19999C);
   return ClearFields_11C2F0();
@@ -3548,8 +3548,8 @@ int sub_6953B( int16_t a1)
 //----- (00069583) --------------------------------------------------------
 void ChooseWeaponArc_69583()
 {
+  int16_t v1_w; // low word of v1
   type_rec_1975C4 *v0; // eax
-  int16_t *v1; // edi
   int v2; // eax
   _WORD *v3; // eax
   int16_t v4; // ax
@@ -3602,9 +3602,8 @@ void ChooseWeaponArc_69583()
   strcpy(v30, GetHString_7A990(0x47u));
   strcpy(v31, GetHString_7A990(0x48u));
   strcpy(v32, GetHString_7A990(0x49u));
-  HIWORD(v1) = (unsigned int)v32 >> 16;
   v33 = dword_1791DC;
-  MarkBlock_1112EC((uint8_t*)dword_192EE8, 29);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8);
   dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
   memset((int)(intptr_t)dword_1975C4, 0, 29);
   word_19B972 = -1;
@@ -3613,12 +3612,12 @@ void ChooseWeaponArc_69583()
   byte_19B995 = 1;
   byte_19B994 = 0;
   v0 = dword_1975C4;
-  LOWORD(v1) = word_199856;
+  v1_w = word_199856;
   dword_1975C4->unknown12 = 0;
   v0->unknown20[4] = 3;
   SetPageOff_124D41();
   v2 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v2, 0, 80, v1);
+  TogglePagesWithAudio_1077D(v2);
   CopyOffToBack_124DEC();
   memset(word_18B0E0, 0, sizeof(word_18B0E0));
   v38 = 0;
@@ -3652,7 +3651,7 @@ void ChooseWeaponArc_69583()
   HIDWORD(v9) = 1;
   AssignAutoFunction_1191CA(DrawChooseWeaponArc_65CFA, 1);
   sub_6667C();
-  sub_67FFC((int16_t)v1);
+  sub_67FFC(v1_w);
   v40 = 1;
   LODWORD(v9) = sub_6953B(word_199856);
   while ( 1 )
@@ -3660,13 +3659,13 @@ void ChooseWeaponArc_69583()
     if ( (_WORD)v38 )
     {
       dword_1975C4 = 0;
-      ReleaseBlock_1113CC((uint8_t*)dword_192EE8, SHIDWORD(v9));
+      ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
       DeactivateAutoFunction_119281();
       ClearFields_11C2F0();
       currentScreen_199A08 = 3;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D30 je epilog funkce */
     }
-    v10 = GetInput_1171AB(0, SHIDWORD(v9), v8, v6);
+    v10 = GetInput_1171AB(v6);
     v11 = v10;
     v41 = GetHoverField_114177();
     if ( v10 == v47 || v10 == v42 )
@@ -3784,8 +3783,8 @@ LABEL_24:
       }
       if ( (int16_t)v45 <= -1 || word_19B972 == (int16_t)v45 )
       {
-        v8 = (int16_t)v1;
-        sub_68E78((int)&v38, word_19B972, (int16_t)v1);
+        v8 = v1_w;
+        sub_68E78((int)&v38, word_19B972, v1_w);
       }
       else
       {
@@ -3799,7 +3798,7 @@ LABEL_24:
         }
         else
         {
-          v8 = 2 * (int16_t)v1;
+          v8 = 2 * v1_w;
           if ( *(int16_t *)((uint8_t*)shipDesignState_1927A8 + v8 + 53) > 0 && (_WORD)v17 == *(_WORD *)((uint8_t*)shipDesignState_1927A8 + v8 + 53) )
           {
             sub_67FFC(word_199856);
@@ -3924,8 +3923,8 @@ LABEL_81:
     if ( v11 == word_199848 )
     {
       HIDWORD(v9) = word_19B972;
-      v8 = (int16_t)v1;
-      LOWORD(v9) = sub_68E78((int)&v38, word_19B972, (int16_t)v1);
+      v8 = v1_w;
+      LOWORD(v9) = sub_68E78((int)&v38, word_19B972, v1_w);
     }
     if ( !(_WORD)v38 )
     {
@@ -3955,7 +3954,7 @@ LABEL_81:
       if ( v40 )
         v40 = 0;
       else
-        LODWORD(v9) = TogglePagesWithAudio_1077D(v9, SHIDWORD(v9), v8, v1);
+        LODWORD(v9) = TogglePagesWithAudio_1077D(v9);
     }
   }
 }
@@ -4592,7 +4591,7 @@ _BOOL1 sub_6AD3E()
 
 
 //----- (0006AD7C) --------------------------------------------------------
-int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
+int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3)
 {
   int16_t v4; // cx
   int v5; // eax
@@ -4612,7 +4611,7 @@ int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
       v5 = shipDesignState_1927A8->computerCost;
       word_19985E = shipDesignState_1927A8->computer;
       dword_19B998 -= v5;
-      sub_6603E(a4);
+      sub_6603E();
       result = (int)(intptr_t)shipDesignState_1927A8;
       shipDesignState_1927A8->unknown245 = 1;
       *a2 = 1;
@@ -4641,7 +4640,7 @@ int DesignComputerClick_6AD7C(int result, _WORD *a2, _WORD *a3, int16_t *a4)
         v9 = shipDesignState_1927A8->shieldSpace;
         dword_19B998 -= shipDesignState_1927A8->shieldCost;
         dword_19B9A4 += v9;
-        sub_6603E(a4);
+        sub_6603E();
         result = (int)(intptr_t)shipDesignState_1927A8;
         shipDesignState_1927A8->unknown245 = 1;
         *a2 = 1;
@@ -4757,7 +4756,7 @@ int16_t sub_6AF9B( int a1, _WORD *a2, int16_t *a3)
       dword_19B9A4 += v9;
       dword_19B998 -= v10;
       DeactivateHelpList_1196F7();
-      sub_68755(a3);
+      sub_68755();
       LOWORD(v6) = (int)(intptr_t)shipDesignState_1927A8;
       shipDesignState_1927A8->unknown245 = 1;
       currentScreen_199A08 = 3;
@@ -4778,7 +4777,7 @@ int16_t sub_6AF9B( int a1, _WORD *a2, int16_t *a3)
 
 
 //----- (0006B0EF) --------------------------------------------------------
-void sub_6B0EF( int a1, int a2, _WORD *a3)
+void sub_6B0EF( int a1, _WORD *a3)
 {
   int16_t i; // bx
   int16_t v5; // cx
@@ -5232,7 +5231,7 @@ int16_t GetDesignCost_6B949()
 
 
 //----- (0006B9B2) --------------------------------------------------------
-void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
+void ShipDesignScreen_6B9B2(int a1, int16_t *a3)
 {
   int16_t v3 = 0; // eax
   int16_t v4 = 0; // eax
@@ -5254,7 +5253,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   int v20; // eax
   int v21; // eax
   int v22; // eax
-  int v23; // eax
+  int16_t v23; // eax
   int v24; // ebx
   int v25; // eax
   int v26; // eax
@@ -5286,7 +5285,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
   if ( byte_199EF2 )
   {
     byte_199EEF = 1;
-    sub_6C98D(0, 1, a2, a3);
+    sub_6C98D(0);
     sub_6A7C8(currentPlayer_19999C, word_199838);
     dword_19274C = sub_6E777();   /* wave 183: 6BA58 mov dword_18A74C, eax */
     if ( byte_199EF1 && !g_orion150 )   /* 1.50 6BA64: jmp */
@@ -5315,7 +5314,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     PlayMusic_24677(8, -1, 1);
     v36 = 1;
     v8 = ClearPaletteChanged_131922(0, 255);
-    TogglePagesWithAudio_1077D(v8, 255, 1, a3);
+    TogglePagesWithAudio_1077D(v8);
     FadeIn_C5C44();
     sub_1172FC();
     byte_199EF2 = 0;
@@ -5344,7 +5343,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     v7 = 1;
     v36 = 1;
     v10 = PlayMusic_24677(8, -1, 1);
-    TogglePagesWithAudio_1077D(v10, -1, 1, a3);
+    TogglePagesWithAudio_1077D(v10);
   }
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   v11 = shipDesignState_1927A8->specialTotal;
@@ -5362,7 +5361,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x6A3DF je epilog funkce */
     }
     MarkTime_12C2A0();
-    v13 = GetInput_1171AB(0, v11, v7, a1);
+    v13 = GetInput_1171AB(a1);
     word_1999BC = (uint16_t)GetHoverField_114177();
     if ( !byte_19B9BA )
     {
@@ -5400,8 +5399,8 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
       sprintf(v31, "cstdes%d.log", shipDesignState_1927A8->size);
     a1 = v13;
     v37 = 0;
-    DesignComputerClick_6AD7C(v13, &v37, &v38, a3);
-    sub_6B0EF(v13, (int)&v37, &v38);
+    DesignComputerClick_6AD7C(v13, &v37, &v38);
+    sub_6B0EF(v13, &v38);
     v7 = (int)&v38;
     sub_6AF9B(v13, &v38, a3);
     v11 = (int)&v37;
@@ -5516,7 +5515,7 @@ void ShipDesignScreen_6B9B2(int a1, int a2, int16_t *a3)
     v7 = 1;
     v11 = -1;
     v26 = PlayMusic_24677(8, -1, 1);
-    TogglePagesWithAudio_1077D(v26, -1, 1, a3);
+    TogglePagesWithAudio_1077D(v26);
 LABEL_55:
     TrimString_13303E((int)(intptr_t)shipDesignState_1927A8);
     if ( !(uint8_t)shipDesignState_1927A8->name[0] )
@@ -5805,16 +5804,16 @@ void sub_6C704()
 
 
 //----- (0006C897) --------------------------------------------------------
-char GetShipName_6C897(int a1, int a2, int16_t a3, char *a4)
+char GetShipName_6C897(int16_t a1, int16_t a2, int16_t a3, char *a4)
 {
-  int v4; // edx
+  int16_t v4; // edx
   char *v5; // esi
   char result = 0; // al
 
   v4 = 48 * a1 + 8 * a2;
-  MarkBlock_1112EC((uint8_t*)dword_192EE8, v4);
+  MarkBlock_1112EC((uint8_t*)dword_192EE8);
   v5 = (char *)LbxReloadNextRecords_126C37(aShipnameLbx, 0, (uint8_t*)dword_192EE8, (int16_t)(a3 + v4), 1u, 16);
-  ReleaseBlock_1113CC((uint8_t*)dword_192EE8, 0);
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
   strcpy(a4, v5);
   return result;
 }
@@ -5873,13 +5872,13 @@ int16_t sub_6C8F9( int16_t a1, _WORD *a2, _WORD *a3, int16_t *a4, int16_t *a5)
 
 
 //----- (0006C98D) --------------------------------------------------------
-void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
+void sub_6C98D(int a1)
 {
   int16_t v4; // cx
   int16_t v5; // esi
   _DWORD *v6; // eax
   int v7; // ebx
-  int v8; // edi
+  int16_t v8; // edi
   _DWORD *v9; // eax
   int v10; // edx
   int v11; // eax
@@ -5887,7 +5886,6 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v13; // eax
   int v14; // edx
   int v15; // eax
-  int v16; // ebx
   int v17; // edx
   _DWORD *v18; // eax
   int16_t v19; // cx
@@ -5905,13 +5903,10 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v31; // eax
   _DWORD *v32; // eax
   _DWORD *v33; // eax
-  int v34; // ebx
-  int v35; // edx
   _DWORD *v36; // eax
   _DWORD *v37; // eax
   _DWORD *v38; // eax
   _DWORD *v39; // eax
-  int v40; // ebx
   int v41; // edx
   _DWORD *v42; // eax
   int16_t v43; // esi
@@ -5921,7 +5916,6 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   int v47; // edx
   int v48; // eax
   int16_t v49; // esi
-  int v50; // ebx
   _DWORD *v51; // eax
   int v52; // edx
   int v53; // eax
@@ -5948,23 +5942,19 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   _DWORD *v74; // eax
   _DWORD *v75; // eax
   _DWORD *v76; // eax
-  int v77; // ebx
-  int v78; // edx
   _DWORD *v79; // eax
   _DWORD *v80; // eax
   _DWORD *v81; // eax
   _DWORD *v82; // eax
   int16_t v83; // si
   int16_t *v84; // edi
-  int v85; // ebx
   _DWORD *v86; // eax
   int16_t i; // si
   int16_t *v88; // edi
-  int v89; // ebx
   _DWORD *v90; // eax
   char v91[20]; // [esp+0h] [ebp-14h] BYREF
 
-  ServiceAudioTick_FE8BE(a1, a2, a3, a4);
+  ServiceAudioTick_FE8BE(a1);
   dword_1927F4 = (int)LbxReload_126AFD(off_18175C, 0, mainPool_192ED4);
   dword_192810 = (int)LbxReloadNext_126B42(off_18175C, 1, mainPool_192ED4);
   dword_1927D0 = (int)LbxReloadNext_126B42(off_18175C, 2, mainPool_192ED4);
@@ -5976,10 +5966,10 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   dword_1927F0 = (int)v6;
   v8 = 6;
   dword_1927E4 = (int)LbxReloadNext_126B42(off_18175C, 5, mainPool_192ED4);
-  ServiceAudioTick_FE8BE(dword_1927E4, 5, v7, (int16_t *)6);
+  ServiceAudioTick_FE8BE(dword_1927E4);
   do
   {
-    v9 = LbxReloadNext_126B42(off_18175C, (int16_t)v8++, mainPool_192ED4);
+    v9 = LbxReloadNext_126B42(off_18175C, v8++, mainPool_192ED4);
     v10 = (int)v9;
     v11 = v5++;
     dword_18B248[v11] = v10;
@@ -5994,12 +5984,11 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
     dword_18B230[v15] = v14;
   }
   while ( v12 < 6 );
-  v16 = (int)(intptr_t)mainPool_192ED4;
   v17 = v4;
   v18 = LbxReloadNext_126B42(off_18175C, v4, mainPool_192ED4);
   v19 = v4 + 1;
   dword_19B9A0 = (int)v18;
-  ServiceAudioTick_FE8BE((int)v18, v17, v16, (int16_t *)v8);
+  ServiceAudioTick_FE8BE((int)v18);
   v20 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927F8 = (int)v20;
   v21 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
@@ -6027,25 +6016,22 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v32 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927DC = (int)v32;
   v33 = LbxReloadNext_126B42(off_18175C, v19, mainPool_192ED4);
-  v34 = (int)(intptr_t)mainPool_192ED4;
   ++v19;
   dword_192804 = (int)v33;
-  v35 = v19;
   v36 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927D8 = (int)v36;
-  ServiceAudioTick_FE8BE((int)v36, v35, v34, (int16_t *)v8);
+  ServiceAudioTick_FE8BE((int)v36);
   v37 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927C4 = (int)v37;
   v38 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_19280C = (int)v38;
   v39 = LbxReloadNext_126B42(off_18175C, v19, mainPool_192ED4);
-  v40 = (int)(intptr_t)mainPool_192ED4;
   ++v19;
   dword_1927C8 = (int)v39;
   v41 = v19;
   v42 = LbxReloadNext_126B42(off_18175C, v19++, mainPool_192ED4);
   dword_1927FC = (int)v42;
-  ServiceAudioTick_FE8BE((int)v42, v41, v40, (int16_t *)v8);
+  ServiceAudioTick_FE8BE((int)v42);
   v43 = 0;
   v44 = LbxReloadNext_126B42(off_18175C, v19, mainPool_192ED4);
   v45 = v19 + 1;
@@ -6061,14 +6047,13 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v49 = 0;
   do
   {
-    v50 = (int)(intptr_t)mainPool_192ED4;
     v51 = LbxReloadNext_126B42(off_18175C, v45++, mainPool_192ED4);
     v52 = (int)v51;
     v53 = v49++;
     dword_1927B0[v53] = v52;
   }
   while ( v49 < 5 );
-  ServiceAudioTick_FE8BE(v53, v52, v50, (int16_t *)v8);
+  ServiceAudioTick_FE8BE(v53);
   v54 = 0;
   do
   {
@@ -6114,13 +6099,11 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   v75 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
   dword_18B29C = (int)v75;
   v76 = LbxReloadNext_126B42(off_18175C, v59, mainPool_192ED4);
-  v77 = (int)(intptr_t)mainPool_192ED4;
   ++v59;
   dword_18B2A0 = (int)v76;
-  v78 = v59;
   v79 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
   dword_18B2A4 = (int)v79;
-  ServiceAudioTick_FE8BE((int)v79, v78, v77, (int16_t *)v8);
+  ServiceAudioTick_FE8BE((int)v79);
   v80 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
   dword_192698 = (int)v80;
   v81 = LbxReloadNext_126B42(off_18175C, v59++, mainPool_192ED4);
@@ -6137,19 +6120,17 @@ void sub_6C98D(int a1, int a2, int a3, int16_t *a4)
   do
   {
     v84 = (int16_t *)v83;
-    v85 = (uint8_t*)dword_192EE8;
     v86 = LbxReloadNextRecords_126C37(v91, 1, (uint8_t*)dword_192EE8, v83++, 1u, 100);
     dword_19269C[(_DWORD)v84] = (int)v86;
-    ServiceAudioTick_FE8BE((int)v86, 1, v85, v84);
+    ServiceAudioTick_FE8BE((int)v86);
   }
   while ( v83 < 39 );
   for ( i = 0; i < 40; ++i )
   {
     v88 = (int16_t *)i;
-    v89 = (uint8_t*)dword_192EE8;
     v90 = LbxReloadNextRecords_126C37(v91, 3, (uint8_t*)dword_192EE8, i, 1u, 100);
     dword_18B130[(_DWORD)v88] = (int)v90;
-    ServiceAudioTick_FE8BE((int)v90, 3, v89, v88);
+    ServiceAudioTick_FE8BE((int)v90);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x6A3DE je epilog funkce */
 }

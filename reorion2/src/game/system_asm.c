@@ -4,7 +4,7 @@
 /* low level helpers (startup, interrupts, chars) (0x144348 - 0x144EAC) */
 
 //----- (00144348) --------------------------------------------------------
-_DWORD *sub_144348(int a1, int a2)
+_DWORD *sub_144348(void)
 {
   _DWORD *result; // eax
   int v3a[8]; // [esp+0h] [ebp-3Ch] - v3..v10 of the frame, adjacent (the code indexes them)

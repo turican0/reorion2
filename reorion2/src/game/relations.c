@@ -3398,7 +3398,7 @@ void sub_53EDB()
           else
           {
             v9 = v41;
-            v10 = sub_544A1(v42, v41, &v35[v41 + 24], &v35[v41 + 8], (int)&v35[v41 + 16]);   /* wave 184: 54092 result */
+            v10 = sub_544A1(v42, v41, &v35[v41 + 24], &v35[v41 + 8]);   /* wave 184: 54092 result */
             v35[v9] = v10;
           }
           v45 = v45 + 1;
@@ -3545,7 +3545,7 @@ LABEL_67:
 
 
 //----- (000544A1) --------------------------------------------------------
-int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, int a5)
+int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
 {
   int v_ret = 0; // ebx - wave 184: the answer (54B2B xor ebx, ebx)
   int v7; // eax

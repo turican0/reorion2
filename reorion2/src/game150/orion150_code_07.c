@@ -10443,7 +10443,7 @@ LABEL_112:
           v5 = word_1828AC[0];
           if ( (unsigned int)(v5 + 3) > 1 && v5 != -1 && v5 != -10 )
           {
-            sub_B2501(v5, v5 + 3);
+            sub_B2501();
             v52 = ((int)(intptr_t)colonies_192B18);
             v6 = GetBuildItemCost_E0DD6((int)a1, *(_WORD *)(a1 + 277));
             v7 = *(uint16_t *)(a1 + 293);
@@ -10492,7 +10492,7 @@ LABEL_24:
       }
       else if ( (_BYTE)v4 == 7 )
       {
-        sub_B2501(v4, v4 - 10);
+        sub_B2501();
         if ( a2 <= ++v2 )
           goto LABEL_25;
       }
@@ -10746,7 +10746,7 @@ char sub_1FE753(int a1, int a2, int a3, int a4)
       }
       v9 = (uint8_t)(sub_1FDD07(a2, a3));
       v12 = v9;
-      sub_B2501(v9, a1);
+      sub_B2501();
       result = v12;
       if ( !v12 )
         break;
@@ -12163,9 +12163,9 @@ LABEL_50:
   else
   {
     v11 = (uint8_t)(sub_1FDD07((int)((_BYTE *)(frame150 + 0x8)), v3));
-    sub_B2501(v11, a1);
+    sub_B2501();
   }
-  UpdatePlayerColonies_E2D72(HIWORD(dword_19999A), a1);
+  UpdatePlayerColonies_E2D72(HIWORD(dword_19999A));
   return 1;
 }
 // 2000B1: variable 'v11' was only partly set (gen150: widened)

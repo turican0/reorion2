@@ -5826,7 +5826,7 @@ int sub_168549(int a1)
   uint8_t v1; // al
 
   v1 = hr_inbyte(a1);
-  return (uint8_t)nullsub_22(v1, a1);
+  return (uint8_t)nullsub_22(v1);
 }
 
 
@@ -5834,7 +5834,7 @@ int sub_168549(int a1)
 int sub_168560(int a1, int a2)
 {
   hr_outbyte(a1, a2);
-  return (uint8_t)nullsub_22(a2, a1);
+  return (uint8_t)nullsub_22(a2);
 }
 
 
@@ -5864,7 +5864,7 @@ char sub_168577(int a1, int a2)
     {
       v7 = v3 + 5;
       v8 = hr_inbyte(v7);
-      v9 = nullsub_22(v8, v7);
+      v9 = nullsub_22(v8);
       v3 = v7 - 5;
       *MK_FP(a2, a1 + 30) = v9 | *MK_FP(a2, a1 + 30);
       LOBYTE(v9) = v9 & 1;
@@ -5883,7 +5883,7 @@ char sub_168577(int a1, int a2)
     {
       v11 = v3 + 4;
       LOBYTE(v9) = hr_inbyte(v11);
-      LOBYTE(v9) = ~*MK_FP(a2, a1 + 34) & nullsub_22(v9, v11);
+      LOBYTE(v9) = ~*MK_FP(a2, a1 + 34) & nullsub_22(v9);
       hr_outbyte(v11, v9);
     }
     a1 = *MK_FP(a2, a1);
@@ -5926,20 +5926,20 @@ int sub_169020(int result, int a2, int a3)
 
 
 //----- (001690CF) --------------------------------------------------------
-int sub_1690CF(int a1, int16_t a2)
+int sub_1690CF(int a1)
 {
   int v3; // [esp-4h] [ebp-4h]
 
   v3 = a1;
   if ( *(_BYTE *)(a1 + 37828) == 1 )
-    a1 = sub_1690F9(a1, 5, (uint16_t *)(a1 - 128918), a2);
-  sub_1690F9(a1, 23, (uint16_t *)(a1 - 128908), a2);
+    a1 = sub_1690F9(a1, 5, (uint16_t *)(a1 - 128918));
+  sub_1690F9(a1, 23, (uint16_t *)(a1 - 128908));
   return v3;
 }
 
 
 //----- (001690F9) --------------------------------------------------------
-int sub_1690F9(int a1, int16_t a2, uint16_t *a3, int16_t a4)
+int sub_1690F9(int a1, int16_t a2, uint16_t *a3)
 {
   int v4; // eax
   char v6; // [esp-1Ch] [ebp-20h]
@@ -5957,7 +5957,7 @@ int sub_1690F9(int a1, int16_t a2, uint16_t *a3, int16_t a4)
     {
       v7 = v4;
       v6 = a2;
-      GivePlayerTech_E4204((type_player *)(uintptr_t)(v4), *a3, a4);
+      GivePlayerTech_E4204((type_player *)(uintptr_t)(v4), *a3);
       v4 = v7;
       ++a3;
       LOBYTE(a2) = a2 - 1;
@@ -6008,15 +6008,15 @@ void sub_1691A0()
 
 
 //----- (001691E7) --------------------------------------------------------
-int sub_1691E7(int *a1, int16_t a2)
+int sub_1691E7(int *a1)
 {
   int v3; // eax
 
   v3 = (int)a1 - 7454;
   if ( *(_BYTE *)(v3 - 129003) == 0xFF )
-    sub_1690F9(v3, 3, (uint16_t *)(v3 - 128982), a2);
+    sub_1690F9(v3, 3, (uint16_t *)(v3 - 128982));
   if ( *((_BYTE *)a1 - 137176) == 1 )
-    sub_1692E4((int)a1 - 7454, a2);
+    sub_1692E4((int)a1 - 7454);
   return SetRandomSeed_124820(*a1);
 }
 
@@ -6061,13 +6061,13 @@ void sub_1692C7( int16_t a1, int a2, int a3)
 
 
 //----- (001692E4) --------------------------------------------------------
-int sub_1692E4(int a1, int16_t a2)
+int sub_1692E4(int a1)
 {
   char v2; // dh
   int v3; // eax
   int v5; // [esp-4h] [ebp-4h]
 
-  v5 = sub_1690CF(a1, a2);
+  v5 = sub_1690CF(a1);
   v2 = *(_BYTE *)(v5 + 6656);
   v3 = *(_DWORD *)v5;
   do

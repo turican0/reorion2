@@ -1191,7 +1191,7 @@ int sub_13719F(type_flic_header *a1, int a2, uint8_t a3)
         }
         break;
       case 3u:
-        sub_1376CF(v5, (int)(intptr_t)curFlic_1BC2A8);
+        sub_1376CF();
       default:
         continue;
     }
@@ -1293,7 +1293,7 @@ int sub_13743E(int a1, uint8_t a2)
         }
         break;
       case 3u:
-        sub_1376CF(v4, (int)(intptr_t)curFlic_1BC2A8);
+        sub_1376CF();
       default:
         continue;
     }
@@ -1303,9 +1303,9 @@ int sub_13743E(int a1, uint8_t a2)
 
 
 //----- (001376CF) --------------------------------------------------------
-void sub_1376CF(int a1, int a2)
+void sub_1376CF(void)
 {
-  ExitWithMessage_126487(aCannotColorRep, a2);   /* 1.50 1376ED: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
+  ExitWithMessage_126487(aCannotColorRep);   /* 1.50 1376ED: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
 
 
@@ -1419,7 +1419,7 @@ int sub_137D86(int a1, const uint8_t *a2, int a3, int16_t a4)
         }
         break;
       case 3u:
-        sub_1376CF(v6, (int)(intptr_t)curFlic_1BC2A8);
+        sub_1376CF();
       default:
         continue;
     }

@@ -595,8 +595,10 @@ int sub_132825()
 
 
 //----- (00132869) --------------------------------------------------------
-void sub_132869(int a1, int a2, int a3, int a4)
+void sub_132869(int a1, int a2)
 {
+  int a3;
+  int a4;
   int v5; // eax
   int v6; // [esp+0h] [ebp-8h]
 
@@ -610,7 +612,7 @@ void sub_132869(int a1, int a2, int a3, int a4)
       static unsigned spin = 0;
       do
       {
-        a1 = sub_14A090(a1, a2, a3, a4, (_DWORD *)dword_1845F0);
+        a1 = sub_14A090(a1, (_DWORD *)dword_1845F0);
         if ( ++spin % 20000 == 0 )
           PortDebug_Checkpoint("132869.serviceLoop.spin", spin);
       }
@@ -622,8 +624,8 @@ void sub_132869(int a1, int a2, int a3, int a4)
                             (sub_132825() << 16) | ((uint8_t)byte_1BB359[4*10] << 8) | (uint8_t)byte_1BB358[4*10]);
     }
     sub_14AA40(0, drawPage_1BB904, (uint32_t)dword_1845F0->unknown8, 640, a2, v6, (int)(intptr_t)dword_1845F0);
-    v5 = sub_14B4D0(0, a2, a3, a4, (int)(intptr_t)dword_1845F0);
-    while ( sub_14A2D0(v5, a2, a3, a4, 0, (int)(intptr_t)dword_1845F0) )
+    v5 = sub_14B4D0(0, (int)(intptr_t)dword_1845F0);
+    while ( sub_14A2D0(v5, 0, (int)(intptr_t)dword_1845F0) )
     {
       a4 = dword_1845F0->unknown896 + dword_1845F0->unknown888;
       a3 = dword_1845F0->unknown892 + dword_1845F0->unknown884;

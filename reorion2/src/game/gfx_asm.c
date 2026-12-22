@@ -613,7 +613,7 @@ unsigned int sub_147935(int a1, int a2, int a3, int a4, int a5, unsigned int a6,
 
 
 //----- (00147A12) --------------------------------------------------------
-int16_t sub_147A12(int a1, int a2, int a3, _BYTE *a4, int a5, int a6, int a7, int a8)
+int16_t sub_147A12(int a1, int a2, int a3, _BYTE *a4, int a5, int a7, int a8)
 {
   _BYTE *v8; // esi
   unsigned int v10; // edx

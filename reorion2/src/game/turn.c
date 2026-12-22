@@ -969,7 +969,7 @@ void sub_ECBF7_131(int a1, int a2)
   v6_w = v4->population;
   *(_WORD *)(v5 + 1791) += v6_w;
   if ( (int8_t)v4->buildings[9] )
-    RemoveColonyBuilding_145EA(a1, 9u, v6_w);
+    RemoveColonyBuilding_145EA(a1, 9u);
   v7 = v4->owner;
   if ( (uint16_t)players_197F98[v7].homePlayerId == (uint16_t)v4->planet )
     sub_ECB65(v7, a1);
@@ -985,12 +985,12 @@ void sub_ECBF7_131(int a1, int a2)
   {
     if ( (int8_t)v4->buildings[20] )
     {
-      RemoveColonyBuilding_145EA(a1, 0x14u, 3753 * v9);
+      RemoveColonyBuilding_145EA(a1, 0x14u);
       players_197F98[v9].bc += buildingTypes_17EB3D[20].cost / 2;
     }
     if ( (int8_t)v4->buildings[31] )
     {
-      RemoveColonyBuilding_145EA(a1, 0x1Fu, 3753 * a2);
+      RemoveColonyBuilding_145EA(a1, 0x1Fu);
       players_197F98[a2].bc += buildingTypes_17EB3D[31].cost / 2;
     }
   }
@@ -1064,7 +1064,7 @@ void sub_ECE05(type_ground_army *a1)
     if ( ships_197F9C[v16[v14]].design.type == 2 )
     {
       if ( v19 < 4 )
-        DestroyShip_A163A(v16[v14], 129);
+        DestroyShip_A163A(v16[v14]);
       else
         v19 -= 4;
     }
@@ -1113,11 +1113,11 @@ void ConquerColony_ECF41(type_colony *colony, int playerId, type_combat_report *
   players_197F98[oldOwner].unknown1791[playerId] += 10;
   sub_ECBF7(colonyId, playerId);
   if ( colony->buildings[2] )
-    RemoveColonyBuilding_145EA(colonyId, 2, 0);
+    RemoveColonyBuilding_145EA(colonyId, 2);
   if ( colony->buildings[22] )
-    RemoveColonyBuilding_145EA(colonyId, 22, 0);
+    RemoveColonyBuilding_145EA(colonyId, 22);
   if ( colony->buildings[1] )
-    RemoveColonyBuilding_145EA(colonyId, 1, 0);
+    RemoveColonyBuilding_145EA(colonyId, 1);
   colony->tankProgress = 0;
   colony->soldierProgress = 0;
   colony->soldiers = 0;
@@ -1136,7 +1136,7 @@ void ConquerColony_ECF41(type_colony *colony, int playerId, type_combat_report *
     if ( IsTechAvailable_E412B(player, tech) && (int)Random_1247A0(1000) <= chance / (numTechs + 1) )
     {
       report->techs[numTechs++] = tech;
-      GivePlayerTech_E4204(player, tech, 0);
+      GivePlayerTech_E4204(player, tech);
     }
   }
   if ( numTechs < 4 )
@@ -1156,7 +1156,7 @@ void ConquerColony_ECF41(type_colony *colony, int playerId, type_combat_report *
           break;
         weights[tech] = 0;
         report->techs[numTechs++] = tech;
-        GivePlayerTech_E4204(player, tech, 0);
+        GivePlayerTech_E4204(player, tech);
       }
       --tries;
     }
@@ -1298,7 +1298,7 @@ void InvadeColony_ED48B(int16_t *ships, int16_t shipCount, int16_t colonyId, typ
     colony->soldiers = defender.troops[1];
     for ( i = shipCount - 1; i >= 0; --i )
       if ( ships_197F9C[ships[i]].design.type == 2 )
-        DestroyShip_A163A(ships[i], 0);
+        DestroyShip_A163A(ships[i]);
   }
   UpdateStarDisplayOwners_8A4C4();
 }
@@ -1378,7 +1378,7 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
   v8 = (int16_t)sub_ED59D(a1);
   while ( *((int16_t *)a1 + 152) < v8 && v6 < a3 )
   {
-    DestroyShip_A163A(*a2, a3);
+    DestroyShip_A163A(*a2);
     ++v6;
     ++a2;
     *((_WORD *)a1 + 152) += 4;
@@ -1480,7 +1480,7 @@ int16_t sub_ED82F(int a1, int a2, int a3)
 
 
 //----- (000ED8BF) --------------------------------------------------------
-void sub_ED8BF(int a1)
+void sub_ED8BF(void)
 {
   int16_t v1; // cx
   _BYTE v2[72]; // [esp+0h] [ebp-90h] BYREF
@@ -1497,8 +1497,9 @@ void sub_ED8BF(int a1)
 
 
 //----- (000ED908) --------------------------------------------------------
-int sub_ED908(int a1, int a2)
+int sub_ED908(int a1)
 {
+  int a2;
   int result; // eax
   char v4; // dl
   char *v5; // ecx
@@ -1523,7 +1524,7 @@ int sub_ED908(int a1, int a2)
         if ( v5[a2 + 310] )
         {
           v7 = buildingTypes_17EB3D[a2].cost / 2;
-          RemoveColonyBuilding_145EA((int)((uint8_t*)v5 - (uint8_t*)colonies_192B18) / 361, a2, a2);
+          RemoveColonyBuilding_145EA((int)((uint8_t*)v5 - (uint8_t*)colonies_192B18) / 361, a2);
           *(_DWORD *)(a1 + 50) += v7;
           v4 = 1;
           if ( *(_BYTE *)(a1 + 40) != 100 )
@@ -1537,7 +1538,7 @@ int sub_ED908(int a1, int a2)
     }
   }
   if ( v4 )
-    return UpdatePlayerColonies_E2D72((int16_t)v8, a2);
+    return UpdatePlayerColonies_E2D72((int16_t)v8);
   return result;
 }
 
@@ -1716,11 +1717,11 @@ LABEL_14:
     if ( v4 )
     {
       v8 = buildingTypes_17EB3D[v18].cost / 2;
-      RemoveColonyBuilding_145EA((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361, v18, v8);
+      RemoveColonyBuilding_145EA((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361, v18);
       *(_DWORD *)(a1 + 50) += v8;
       if ( *(_BYTE *)(a1 + 40) != 100 )
         *(_DWORD *)(a1 + 50) += (uint8_t)difficulty_199CB0;
-      UpdateColony_E2A70((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361, v8);
+      UpdateColony_E2A70((int)((uint8_t*)v4 - (uint8_t*)colonies_192B18) / 361);
       v9 = v10 = v11 = v12 = v13 = 0;   /* wave 184: was memset(&v9, 0, 18) - the 18-byte message is 5 separate locals here */
       LOBYTE(v9) = 0;
       HIWORD(v9) = (uint8_t)v4[2];
@@ -1784,7 +1785,7 @@ void sub_EDCBF(int a1)
       ++v7;
       ++v8;
     }
-    RecalcPlayerColonies_E2D09(v6, v2);
+    RecalcPlayerColonies_E2D09(v6);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xED9E5 je epilog funkce */
 }
@@ -1844,7 +1845,6 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
   int16_t v11; // si
   int16_t v12; // di
   int v13; // eax
-  int16_t v14; // [esp-6h] [ebp-32h] BYREF
   int v15; // [esp+0h] [ebp-2Ch]
   /* wave 182: v16..v20 are one 18-byte record in the frame (ebp-28h) */
   _BYTE blkEDDF7_v16[18];
@@ -1902,7 +1902,7 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
       v12 = v22;
       if ( g_orion150 )   /* 1.50 0EDF1E: sub_1E39A1 */
         *(v6 + 100) = 7;
-      RecalcPlayerColonies_E2D09(v22, v22);
+      RecalcPlayerColonies_E2D09(v22);
       v16 = v17 = v18 = v19 = v20 = 0;   /* wave 184: was memset(&v16, 0, 18) - the 18-byte message is 5 separate locals here */
       LOBYTE(v16) = 6;
       HIWORD(v16) = *(_WORD *)(v6 + 101);
@@ -1920,11 +1920,11 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
           if ( *Hook150_Ecode(0x1E39AB) )
           {
             *Hook150_Ecode(0x1E39AB) = 0;
-            UnassignLeader_944A3(v13, (int)&v14);
+            UnassignLeader_944A3(v13);
           }
         }
         else
-        UnassignLeader_944A3(v13, (int)&v14);
+        UnassignLeader_944A3(v13);
         *(_WORD *)(v6 + 116) = -1;
       }
       UpdateStarDisplayOwners_8A4C4();
@@ -1945,7 +1945,7 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
 
 
 //----- (000EDF92) --------------------------------------------------------
-void DestroyScrappedShips_EDF92(int16_t a1)
+void DestroyScrappedShips_EDF92(void)
 {
   uint8_t* v1; // ebx
 
@@ -1956,7 +1956,7 @@ void DestroyScrappedShips_EDF92(int16_t a1)
   {
     v1 -= 129;
     if ( *(v1 + 100) == 7 || *(v1 + 100) == 8 )
-      DestroyShip_A163A((int)(v1 - (uint8_t*)ships_197F9C) / 129, a1);
+      DestroyShip_A163A((int)(v1 - (uint8_t*)ships_197F9C) / 129);
   }
 }
 
@@ -2002,7 +2002,7 @@ LABEL_2:
       }
     }
     sub_933F2(v5);
-    UpdatePlayerColonies_E2D72((int16_t)(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753), v2);
+    UpdatePlayerColonies_E2D72((int16_t)(((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753));
     memset(v6, 0, 18);
     LOBYTE(v6[0]) = 22;
     BYTE2(v6[0]) = v9;
@@ -2015,7 +2015,7 @@ LABEL_2:
 
 
 //----- (000EE0B0) --------------------------------------------------------
-void sub_EE0B0(int a1, int a2)
+void sub_EE0B0(int a1)
 {
   int v3; // ecx
   int v4; // ebx
@@ -2042,7 +2042,7 @@ void sub_EE0B0(int a1, int a2)
   int v25; // [esp+7F0h] [ebp-4h]
 
   if ( *(_BYTE *)(a1 + 1437) )
-    sub_ED908(a1, a2);
+    sub_ED908(a1);
   if ( *(int32_t *)(a1 + 50) + *(int16_t *)(a1 + 178) < 0 )   /* wave 182: 0xEE0D5 jge */
   {
     memset(v17, 0, sizeof(v17));

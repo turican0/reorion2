@@ -409,7 +409,7 @@ char sub_1E39CC(int a1, int a2)
   if ( algn_1E39AB )
   {
     algn_1E39AB = 0;
-    return UnassignLeader_944A3(a1, a1);
+    return UnassignLeader_944A3(a1);
   }
   return result;
 }
@@ -443,7 +443,7 @@ void sub_1E3A3A(int a1, int a2, int a3)
   a3 = (int16_t)a3;
   if ( byte_199CB4 != 1 || gameMode_199F3A <= 1 )
     a2 = ((int)(intptr_t)(ecode + 0x39FE));
-  sub_98282_131(a1, a2, a3);
+  sub_98282_131(a2, a3);
 }
 // 199CB4: using guessed type char byte_199CB4;
 // 199F3A: using guessed type char gameMode_199F3A;
@@ -1564,7 +1564,7 @@ LABEL_22:
       sub_9BBED();
       word_1999BC = -1;
     }
-    ReleaseBlock_1113CC(0, 0);
+    ReleaseBlock_1113CC(0);
     JUMPOUT(0x99A68);
   }
   JUMPOUT(0x9A301);

@@ -15,7 +15,7 @@ int NetLog_13E186(int a1, int a2)
     dword_1849E6 = fopen(aLownetLog, aA);
   vsprintf(v3, a1, &v4);
   if ( fprintf(dword_1849E6, "%s", v3) == -1 )
-    ExitWithMessage_126487(aLownetLogError, a1);
+    ExitWithMessage_126487(aLownetLogError);
   fclose(dword_1849E6);
     result = fopen(aLownetLog, aA);
   dword_1849E6 = result;

@@ -13,12 +13,12 @@ void FatalError_163233(int a1, int a2)
   sprintf(v2, aFatalError);
   vsprintf(v2, a1, &v3);
   v3 = 0;
-  ExitWithMessage_126487(v2, a1);   /* 1.50 16327C: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
+  ExitWithMessage_126487(v2);   /* 1.50 16327C: sub_16957E - Hook150_Exit inside ExitWithMessage_126487 */
 }
 
 
 //----- (001632B0) --------------------------------------------------------
-int sub_1632B0(int a1, int a2)
+int sub_1632B0(int a1)
 {
   int result = 0; // eax
   _DWORD v3[3]; // [esp+0h] [ebp-24h] BYREF
@@ -35,7 +35,7 @@ int sub_1632B0(int a1, int a2)
 
 
 //----- (001632E8) --------------------------------------------------------
-int sub_1632E8(int a1, int a2, int a3, int a4)
+int sub_1632E8(int a1, int a4)
 {
   int result = 0; // eax
   _DWORD v5[3]; // [esp+0h] [ebp-3Ch] BYREF
@@ -50,9 +50,9 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
   {
     LOWORD(v8) = sub_15E3E4();
     v9 = 0;
-    sub_15E3F0(&dword_18AD70, v8, sub_1632B0, 0, 0, 0);
+    sub_15E3F0(&dword_18AD70, v8, sub_1632B0, 0, 0);
     v7 = &dword_18AD6C;
-    sub_15E3F0(&dword_18AD6C, v8, sub_1632B0, 0, 0, 0);
+    sub_15E3F0(&dword_18AD6C, v8, sub_1632B0, 0, 0);
     dword_18AD64 = 1;
     dword_18AD5C = 0;
     v5[0] = 13056;
@@ -67,34 +67,32 @@ int sub_1632E8(int a1, int a2, int a3, int a4)
 
 
 //----- (001633C4) --------------------------------------------------------
-bool sub_1633C4(int a1, int a2, int a3, int a4)
+bool sub_1633C4(void)
 {
   int16_t v5 = 0; // [esp+4h] [ebp-8h]
   _BYTE v6[4]; // [esp+8h] [ebp-4h] BYREF
 
   v5 = sub_15EB44();
-  sub_15E3A8((int)v6, 1174, 0, a4, 0x496u, 0, 1);
+  sub_15E3A8((int)v6, 0x496u, 1);
   return (v6[0] & 0x10) != 0;
 }
 // 1633C4: could not find valid save-restore pair for ebx
 
 
 //----- (00163400) --------------------------------------------------------
-bool sub_163400(int a1, int a2, int a3, int a4)
+bool sub_163400(int a4)
 {
-  int v4; // ebx
   bool result = 0; // eax
   int16_t v6; // [esp+4h] [ebp-18h]
   _BYTE v7[12]; // [esp+8h] [ebp-14h] BYREF
   int v8; // [esp+14h] [ebp-8h]
 
   v8 = a4;
-  v4 = dword_18AD60;
   dword_18AD4C = 1;
   if ( dword_18AD60 )
   {
     v6 = sub_15EB44();
-    sub_15E3A8((int)v7, 1, v4, 1174, 0x496u, v6, 1);
+    sub_15E3A8((int)v7, 0x496u, 1);
     result = (v7[0] & 0x10) != 0;
     if ( (v7[0] & 0x10) != 0 )
     {
@@ -123,7 +121,7 @@ int sub_163484()
 
 
 //----- (001634AC) --------------------------------------------------------
-int sub_1634AC(int a1, int a2)
+int sub_1634AC(void)
 {
   _DWORD v3[7]; // [esp+0h] [ebp-38h] BYREF
   _BYTE v4[28]; // [esp+1Ch] [ebp-1Ch] BYREF
@@ -133,7 +131,7 @@ int sub_1634AC(int a1, int a2)
     dword_18AD4C = 1;
     if ( dword_18AD60 )
     {
-      if ( sub_1633C4(a1, a2, 1, dword_18AD60) )
+      if ( sub_1633C4() )
       {
         byte_18AD54 |= 0x10u;
         LOBYTE(dword_18AD50) = dword_18AD50 | 0x10;
@@ -159,7 +157,7 @@ int sub_1634AC(int a1, int a2)
 
 
 //----- (0016356C) --------------------------------------------------------
-bool sub_16356C(int a1, int a2)
+bool sub_16356C(void)
 {
   char v2; // zf
   bool v3; // eax
@@ -173,7 +171,7 @@ bool sub_16356C(int a1, int a2)
     v2 = dword_18AD60 == 0;
     if ( dword_18AD60 )
     {
-      v3 = sub_1633C4(a1, a2, 1, dword_18AD60);
+      v3 = sub_1633C4();
       v2 = !v3;
       if ( v3 )
       {
@@ -195,7 +193,7 @@ bool sub_16356C(int a1, int a2)
 
 
 //----- (00163608) --------------------------------------------------------
-int sub_163608(int a1, int a2)
+int sub_163608(void)
 {
   _DWORD v3[7]; // [esp+0h] [ebp-38h] BYREF
   _BYTE v4[28]; // [esp+1Ch] [ebp-1Ch] BYREF
@@ -205,7 +203,7 @@ int sub_163608(int a1, int a2)
     dword_18AD4C = 1;
     if ( dword_18AD60 )
     {
-      if ( sub_1633C4(a1, a2, 1, dword_18AD60) )
+      if ( sub_1633C4() )
       {
         byte_18AD54 |= 0x10u;
         LOBYTE(dword_18AD50) = dword_18AD50 | 0x10;
@@ -225,7 +223,7 @@ int sub_163608(int a1, int a2)
 
 
 //----- (001636A0) --------------------------------------------------------
-int sub_1636A0(int a1, int a2)
+int sub_1636A0(void)
 {
   _WORD v3[14]; // [esp+0h] [ebp-1Ch] BYREF
 
@@ -234,7 +232,7 @@ int sub_1636A0(int a1, int a2)
     dword_18AD4C = 1;
     if ( dword_18AD60 )
     {
-      if ( sub_1633C4(a1, a2, 1, dword_18AD60) )
+      if ( sub_1633C4() )
       {
         byte_18AD54 |= 0x10u;
         LOBYTE(dword_18AD50) = dword_18AD50 | 0x10;
@@ -249,19 +247,18 @@ int sub_1636A0(int a1, int a2)
 
 
 //----- (0016371C) --------------------------------------------------------
-int sub_16371C(int a1, int a2, int a3, int a4, unsigned int a5)
+int sub_16371C(int a1, int16_t a2, int a4, unsigned int a5)
 {
   _DWORD v6[3]; // [esp+0h] [ebp-24h] BYREF
   uint8_t v7; // [esp+Ch] [ebp-18h]
 
   if ( !dword_18AD4C )
   {
-    a3 = 1;
     a4 = dword_18AD60;
     dword_18AD4C = 1;
     if ( dword_18AD60 )
     {
-      a1 = sub_1633C4(a1, a2, 1, dword_18AD60);
+      a1 = sub_1633C4();
       if ( a1 )
       {
         LOBYTE(a2) = byte_18AD54 | 0x10;
@@ -279,7 +276,7 @@ int sub_16371C(int a1, int a2, int a3, int a4, unsigned int a5)
   }
   if ( !a5 )
   {
-    sub_1632E8(a1, a2, a3, a4);
+    sub_1632E8(a1, a4);
     return 0;
   }
   if ( a5 <= 1 )
@@ -454,7 +451,7 @@ void sub_163D80( int16_t a1, double *a2, double a3)
 
 
 //----- (00163E0D) --------------------------------------------------------
-void sub_163E0D( int a1, int a2, double *a3, uint16_t a4, double a5)
+void sub_163E0D( int a1, int a2, double *a3, uint16_t a4)
 {
   double v5; // st7
 
@@ -462,7 +459,7 @@ void sub_163E0D( int a1, int a2, double *a3, uint16_t a4, double a5)
   {
     if ( (a1 & 0x110) == 0x110 )
     {
-      v5 = sub_163E5F(SBYTE1(a1), a2, a4, a5);
+      v5 = sub_163E5F(SBYTE1(a1), a2, a4);
       if ( (a1 & 0xC0) != 0xC0 )
         sub_163EAA(a1, a3, v5);
       if ( (a1 & 8) != 0 )
@@ -474,7 +471,7 @@ void sub_163E0D( int a1, int a2, double *a3, uint16_t a4, double a5)
     }
     else
     {
-      sub_163E5F(SBYTE1(a1), a2, a4, a5);
+      sub_163E5F(SBYTE1(a1), a2, a4);
     }
   }
 }
@@ -482,7 +479,7 @@ void sub_163E0D( int a1, int a2, double *a3, uint16_t a4, double a5)
 
 
 //----- (00163E5F) --------------------------------------------------------
-double sub_163E5F( int a1, int a2, uint16_t a3, double a4)
+double sub_163E5F( int a1, int a2, uint16_t a3)
 {
   double result; // st7
 

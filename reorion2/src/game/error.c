@@ -4,7 +4,7 @@
 /* exit with message (0x12643D - 0x126487) */
 
 //----- (0012643D) --------------------------------------------------------
-void ExitWithMemoryInfo_12643D(int a1, int a2)
+void ExitWithMemoryInfo_12643D(void)
 {
   unsigned int v2; // eax
   int v3; // [esp-4h] [ebp-Ch]
@@ -19,7 +19,7 @@ void ExitWithMemoryInfo_12643D(int a1, int a2)
 
 
 //----- (00126487) --------------------------------------------------------
-void ExitWithMessage_126487(char *a1, int a2)
+void ExitWithMessage_126487(char *a1)
 {
   // PORT (vlna 26 pokr. 48): hlaska sla jen pres printf na stdout a pri
   // exit(1) se ztratila - hra se jevila, ze "tise skonci". Duplikujeme ji

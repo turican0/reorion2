@@ -1277,7 +1277,7 @@ char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int16_t a4, typ
 
   curFlic_1BC2A8 = a5;
   if ( (a5->unknown11 & 3) != 1 )
-    ExitWithMessage_126487(aPrintOnlyWorks, a2);
+    ExitWithMessage_126487(aPrintOnlyWorks);
   v8 = *(int *)((char *)&fontHeight_1B3E82 + 2) >> 16;
   if ( *(int *)((char *)&fontHeight_1B3E82 + 2) >> 16 )
   {

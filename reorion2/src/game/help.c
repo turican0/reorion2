@@ -255,11 +255,11 @@ _DWORD *GetHelpEntryTitle_6FBEA(char *a1, int16_t a2)
   char v5[20]; // [esp+0h] [ebp-14h] BYREF
 
   GetHelpLbxName_A6547(v5);
-  MarkBlock_1112EC(mainPool_192ED4, 2000);
+  MarkBlock_1112EC(mainPool_192ED4);
   v3 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 2000);
   (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
   strcpy(a1, (char *)LbxReloadNextRecords_126C37(v5, 0, v3, a2, 1u, 1403) + 103);
-  return ReleaseBlock_1113CC(mainPool_192ED4, 0);
+  return ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 
@@ -270,13 +270,13 @@ void sub_6FC59(int16_t a1, int a2)
 
   int v3; // ebx
 
-  MarkBlock_1112EC(mainPool_192ED4, a2);
+  MarkBlock_1112EC(mainPool_192ED4);
   GetHelpLbxName_A6547(v2);
   /* wave 184: 6FC7C jmp 6FC0D - same tail as GetHelpEntryTitle_6FBEA, edx = 1388h from the GetHelpLbxName_A6547 call */
   v3 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
   AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
   strcpy((char *)(intptr_t)a2, (char *)LbxReloadNextRecords_126C37((int)(intptr_t)v2, 0, v3, a1, 1u, 1403) + 103);
-  ReleaseBlock_1113CC(mainPool_192ED4, 0);
+  ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 

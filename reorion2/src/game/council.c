@@ -4,7 +4,7 @@
 /* Galactic council (0x15239 - 0x16BFC) */
 
 //----- (00015239) --------------------------------------------------------
-void CouncilScreen_15239(int16_t *a1)
+void CouncilScreen_15239(void)
 {
   DeactivateHelpList_1196F7();
   sub_1172FC();
@@ -21,7 +21,7 @@ void CouncilScreen_15239(int16_t *a1)
   GetAutoFunction_107AF(&dword_19ABA0);
   DeactivateAutoFunction_119281();
   ClearFields_11C2F0();
-  CouncilSession_156D4((int)a1);
+  CouncilSession_156D4();
   word_19A0E2 = 1;
   byte_19A0DE = 0;
   word_19A0C8[0] = 0;
@@ -51,7 +51,7 @@ void CouncilScreen_15239(int16_t *a1)
     {
       sub_15EBC();
       sub_15DF8();
-      CouncilAcceptRulingDialog_1660B(a1);
+      CouncilAcceptRulingDialog_1660B();
     }
   }
   DeactivateAutoFunction_119281();
@@ -62,7 +62,7 @@ void CouncilScreen_15239(int16_t *a1)
   SetFadeStart_C5B94(0);
   SetFadeStep_C5B85(10);
   FadeOut_C5BB9();
-  sub_FE8C8((int)(intptr_t)mainPool_192ED4, (int)&byte_199F28);
+  sub_FE8C8((int)(intptr_t)mainPool_192ED4);
   SetAutoFunction_107BA(&dword_19ABA0);
   BeginScreen_8F1C4((void (*)(int, int))DrawMainScreenView_84555, &byte_199F28, 0);
 }
@@ -72,7 +72,7 @@ void CouncilScreen_15239(int16_t *a1)
 void CouncilWaitForClick_153A0()
 {
   _BOOL2 v0; // si
-  unsigned int v1; // edx
+  uint16_t v1; // edx
 
   AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   v0 = 0;
@@ -81,11 +81,11 @@ void CouncilWaitForClick_153A0()
     MarkTime_12C2A0();
     ClearFields_11C2F0();
     v1 = AddHiddenField_11438B(0, 0, 639, 479, &byte_178A24, 0);
-    v0 = (uint16_t)GetInput_1171AB(v1, v1, 639, 479) == (uint16_t)v1;
+    v0 = (uint16_t)GetInput_1171AB(479) == v1;
     if ( !v0 )
     {
       DrawCouncilScreen_15421();
-      TogglePagesWithAudio_1077D(0, v1, 639, 0);
+      TogglePagesWithAudio_1077D(0);
       ReleaseTime_12C2C6(2);
     }
   }
@@ -110,7 +110,6 @@ void DrawCouncilScreen_15421()
   int16_t v8; // cx
   int v9; // edx
   int16_t i; // si
-  int16_t *v11 = 0; // edi
   int v12; // ebx
   int v13; // eax
   char v14[40]; // [esp+0h] [ebp-50h] BYREF
@@ -192,7 +191,6 @@ void DrawCouncilScreen_15421()
   v18 = 115;
   for ( i = 0; i < 2; ++i )
   {
-    v11 = (int16_t *)i;
     v12 = dword_19A058[i];
     v5_w = *(_WORD *)(v12 + 4);
     v19 = v5_w;
@@ -205,20 +203,21 @@ void DrawCouncilScreen_15421()
   SetFontEffectColors_120DED(0, 0);
   SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4, 550), (int)(intptr_t)dword_19A0C4, 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4), (int)(intptr_t)dword_19A0C4, 550);
   v13 = PlayMusic_24677(119, -1, 1);
-  ServiceAudioTick_FE8BE(v13, -1, 1, v11);
+  ServiceAudioTick_FE8BE(v13);
 }
 
 
 //----- (000156D4) --------------------------------------------------------
-void CouncilSession_156D4(int a1)
+void CouncilSession_156D4(void)
 {
+  int a1;
   _DWORD *v1; // esi
   int v2; // eax
   int16_t v3; // bx
   int16_t i; // cx
-  int v5; // ebx
+  int16_t v5; // ebx
   int16_t j; // cx
   type_player *v7; // edx
   int16_t k; // cx
@@ -226,14 +225,15 @@ void CouncilSession_156D4(int a1)
   int v10; // esi
   int16_t v11; // ax
   int16_t v12; // ax
-  int v13; // edi
+  int16_t v13; // edi
   int ii; // ebx
   int v15; // eax
   int v16; // edx
+  int16_t v16_w; // low word of v16
   int16_t n; // cx
   int v18; // eax
   int jj; // ecx
-  int v20 = 0; // eax
+  int16_t v20 = 0; // eax
   int16_t v21; // ax
   _DWORD *v22; // eax
   int v23; // eax
@@ -281,7 +281,7 @@ void CouncilSession_156D4(int a1)
         v2 = players_197F98[(uint8_t)j].totalPop / 10;
         if ( a1 )
           ++v2;
-        if ( (int16_t)v2 > (int16_t)v5 )
+        if ( (int16_t)v2 > v5 )
         {
           v5 = v2;
           byte_19A0D9 = j;
@@ -308,7 +308,7 @@ void CouncilSession_156D4(int a1)
       }
     }
   }
-  ServiceAudioTick_FE8BE(v2, (int)(intptr_t)v7, v5, (int16_t *)a1);
+  ServiceAudioTick_FE8BE(v2);
   word_19A0D6 = 0;
   for ( m = 0; m < (uint8_t)byte_19A0DB; ++m )
   {
@@ -322,10 +322,8 @@ void CouncilSession_156D4(int a1)
     ++v12;
   word_19A0B4 = v12;
   word_19A0D6 += v12;
-  v13 = 10;
   ii = players_197F98[(uint8_t)byte_19A0D9].totalPop % 10;
   v15 = players_197F98[(uint8_t)byte_19A0D9].totalPop / 10;
-  v16 = ii;
   if ( ii )
     ++v15;
   word_19A0B6 = v15;
@@ -338,8 +336,8 @@ void CouncilSession_156D4(int a1)
       if ( (int16_t)ii >= v15 )
         break;
       v18 = (int16_t)ii;
-      LOWORD(v16) = word_19A020[v18];
-      if ( (int16_t)v16 < word_19A022[v18] )
+      v16_w = word_19A020[v18];
+      if ( v16_w < word_19A022[v18] )
       {
         SwapWord_133111(&word_19A020[v18], &word_19A020[v18 + 1]);
         v16 = (int)&byte_19A030[(int16_t)ii + 1];
@@ -352,8 +350,7 @@ void CouncilSession_156D4(int a1)
     LOWORD(v15) = (uint8_t)byte_19A0DB;
     if ( (int16_t)jj >= (uint8_t)byte_19A0DB )
       break;
-    HIWORD(v20) = HIWORD(players_197F98);
-    LOWORD(v20) = players_197F98[(uint8_t)byte_19A030[(int16_t)jj]].picture;
+    v20 = players_197F98[(uint8_t)byte_19A030[(int16_t)jj]].picture;
     v20 *= 6;
     v13 = jj + v20 + 80;
     v21 = jj + v20 + 2;
@@ -362,12 +359,11 @@ void CouncilSession_156D4(int a1)
     else
       v22 = LbxReload_126AFD(aCouncilLbx_0, v21, mainPool_192ED4);
     ii = (int)(intptr_t)mainPool_192ED4;
-    v16 = (int16_t)v13;
     dword_19A060[(int16_t)jj] = (int)v22;
-    v15 = (int)LbxReloadNext_126B42(aCouncilLbx_0, (int16_t)v13, ii);
+    v15 = (int)LbxReloadNext_126B42(aCouncilLbx_0, v13, ii);
     dword_19A080[(int16_t)jj] = v15;
   }
-  ServiceAudioTick_FE8BE(v15, v16, ii, (int16_t *)v13);
+  ServiceAudioTick_FE8BE(v15);
   dword_19A058[0] = (int)LbxReloadNext_126B42(
                            aCouncilLbx_0,
                            (2
@@ -391,10 +387,10 @@ void CouncilSession_156D4(int a1)
   SetPageOff_124D41();
   sub_12D408(0);
   v25 = CopyOffToBack_124DEC();
-  ServiceAudioTick_FE8BE((int)v25, 1, 0, (int16_t *)v13);
+  ServiceAudioTick_FE8BE((int)v25);
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   LOBYTE(v26) = DrawCouncilVotes_1695A();
-  ServiceAudioTick_FE8BE(0, 1, 0, (int16_t *)v13);
+  ServiceAudioTick_FE8BE(0);
   byte_19A0DA = -1;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x156CE je epilog funkce */
 }
@@ -779,7 +775,7 @@ LABEL_21:
 
 
 //----- (0001660B) --------------------------------------------------------
-int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
+int16_t CouncilAcceptRulingDialog_1660B(void)
 {
   int16_t v1; // eax
   int v2; // ecx
@@ -874,7 +870,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
       word_19A0E0 = v4;
       if ( v4 == currentPlayer_19999C )
       {
-        CouncilRulingScreen_169C9(a1);
+        CouncilRulingScreen_169C9();
         PlayWinFinale_C66BD();
       }
       players_197F98[word_19A0E0].unknown495[2] = 1;
@@ -886,7 +882,7 @@ int16_t CouncilAcceptRulingDialog_1660B(int16_t *a1)
 
 
 //----- (000168AF) --------------------------------------------------------
-int CheckCouncilMeeting_168AF(int16_t *a1)
+int CheckCouncilMeeting_168AF(void)
 {
   int16_t v1; // dx
   int16_t v2; // bx
@@ -913,7 +909,7 @@ int CheckCouncilMeeting_168AF(int16_t *a1)
     result = numStars_19999A / 2;
     if ( v2 >= result )
     {
-      CouncilScreen_15239(a1);
+      CouncilScreen_15239();
       LOWORD(v6) = stardate_192FD8;
       result = v6 - 34975;
       nextCouncilStardate_19A0E4 = result;
@@ -934,7 +930,7 @@ char DrawCouncilVotes_1695A()
 
 
 //----- (000169C9) --------------------------------------------------------
-int16_t CouncilRulingScreen_169C9(int16_t *a1)
+int16_t CouncilRulingScreen_169C9(void)
 {
   int16_t v1; // eax
   int v2; // edx
@@ -953,7 +949,7 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
   v3 = (uint8_t)byte_19A0D8[byte_19A0DD == 0];
   for ( i = 0; ; ++i )
   {
-    CouncilRaceSpeech_16A3F(v3, 0, a1);
+    CouncilRaceSpeech_16A3F(v3, 0);
     result = (uint8_t)byte_19A0DB;
     if ( i >= (uint8_t)byte_19A0DB )
       break;
@@ -965,11 +961,11 @@ int16_t CouncilRulingScreen_169C9(int16_t *a1)
 
 
 //----- (00016A3F) --------------------------------------------------------
-void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
+void CouncilRaceSpeech_16A3F( int a1, int16_t a2)
 {
-  int v4; // edx
+  int16_t v4; // edx
   _BOOL2 v5; // si
-  unsigned int v6; // edx
+  uint16_t v6; // edx
 
   GetRandomCouncilMessage_16BFC();
   v4 = players_197F98[a1].picture + 184;
@@ -980,11 +976,11 @@ void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
     MarkTime_12C2A0();
     ClearFields_11C2F0();
     v6 = AddHiddenField_11438B(0, 0, 639, 479, &byte_178A24, 0);
-    v5 = (uint16_t)GetInput_1171AB(v6, v6, 639, 479) == (uint16_t)v6;
+    v5 = (uint16_t)GetInput_1171AB(479) == v6;
     if ( !v5 )
     {
-      DrawCouncilRulingScreen_16AD2(a3);
-      TogglePagesWithAudio_1077D(0, v6, 639, a3);
+      DrawCouncilRulingScreen_16AD2();
+      TogglePagesWithAudio_1077D(0);
       ReleaseTime_12C2C6(2);
     }
   }
@@ -993,7 +989,7 @@ void CouncilRaceSpeech_16A3F( int a1, int16_t a2, int16_t *a3)
 
 
 //----- (00016AD2) --------------------------------------------------------
-void DrawCouncilRulingScreen_16AD2(int16_t *a1)
+void DrawCouncilRulingScreen_16AD2(void)
 {
   int16_t i; // cx
   int v2; // eax
@@ -1029,9 +1025,9 @@ void DrawCouncilRulingScreen_16AD2(int16_t *a1)
   SetFontEffectColors_120DED(0, 0);
   SetFontStyleOutline_120D79(4, &unk_180CBC);
   /* wave 182: 0x14C4F - y = 470 - lines, x = 55, width 550 */
-  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4, 550), (int)(intptr_t)dword_19A0C4, 550);
+  PrintWrappedTextEx_103915(2, 55, 470 - MeasureTextHeight_103952(550, (int)(intptr_t)dword_19A0C4), (int)(intptr_t)dword_19A0C4, 550);
   v2 = PlayMusic_24677(119, -1, 1);
-  ServiceAudioTick_FE8BE(v2, -1, 1, a1);
+  ServiceAudioTick_FE8BE(v2);
 }
 
 

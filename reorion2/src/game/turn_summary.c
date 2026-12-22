@@ -23,10 +23,10 @@ int16_t TurnSummaryScreen_10FB02()
 {
   int16_t v0 = 0; // eax
   int16_t *v1; // edi
-  int v2; // esi
+  int16_t v2; // esi
   unsigned int v4; // ecx
   int16_t v5; // dx
-  int v6; // edx
+  uint16_t v6; // edx
   int v7; // eax
   void *v8; // eax
   char v11[0x3DB8]; // [esp+0h] [ebp-3DD8h] BYREF - wave 183: the list item buffer (was 1 byte -> stack overrun)
@@ -86,13 +86,12 @@ LABEL_7:
     sub_10A4A7((int)&unk_184324);
     sub_10A689((int)&unk_184324, v5, v2);
     CopyOffToBack_124DEC();
-    v6 = 255;
     v7 = ClearPaletteChanged_131922(0, 255);
-    TogglePagesWithAudio_1077D(v7, 255, v2, v1);
+    TogglePagesWithAudio_1077D(v7);
     FadeIn_C5C44();
     do
     {
-      v8 = (void *)GetInput_1171AB(0, v6, v2, v4);
+      v8 = (void *)GetInput_1171AB(v4);
       v6 = (int)v8;
       if ( word_19994C )
         goto LABEL_6;
@@ -104,7 +103,7 @@ LABEL_7:
           {
             MarkTime_12C2A0();
             DrawTurnSummaryScreen_10FAAC();
-            TogglePagesWithAudio_1077D(0, v6, v2, v1);
+            TogglePagesWithAudio_1077D(0);
             v8 = (void *)ReleaseTime_12C2C6(2);
           }
         }
@@ -117,7 +116,7 @@ LABEL_7:
             if ( (_BYTE)v8 )
               goto LABEL_7;
           }
-          if ( (_WORD)v6 == (_WORD)v19 )
+          if ( v6 == (_WORD)v19 )
           {
             LOBYTE(v8) = ScrollListPrev_10A540((int)&unk_184324);
             if ( (_BYTE)v8 )
@@ -138,7 +137,7 @@ LABEL_7:
         }
       }
     }
-    while ( (int16_t)v6 < (int16_t)v4 && (_WORD)v6 != (_WORD)v18 );
+    while ( (int16_t)v6 < (int16_t)v4 && v6 != (_WORD)v18 );
     SetAutoFunction_107BA(&v12);
     v0 = ClearFields_11C2F0();
   }

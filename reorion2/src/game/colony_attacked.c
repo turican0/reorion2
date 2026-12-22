@@ -44,7 +44,7 @@ void ShowEnemyShipsBomb_B4800()
 
 
 //----- (000B48EB) --------------------------------------------------------
-int sub_B48EB(int16_t a1)
+int sub_B48EB(void)
 {
   int16_t i; // bx
   int result = 0; // eax
@@ -57,7 +57,7 @@ int sub_B48EB(int16_t a1)
       result = 361 * curColony_19F7A8 + (uint8_t*)colonies_192B18;
       if ( colonies_192B18[curColony_19F7A8].buildings[i] )
       {
-        RemoveColonyBuilding_145EA(curColony_19F7A8, i, a1);
+        RemoveColonyBuilding_145EA(curColony_19F7A8, i);
         result = (int)(intptr_t)bombingShown_19DEB8;
         bombingShown_19DEB8->bombs = 0;
         word_19DEBC = 0;
@@ -1068,7 +1068,7 @@ void sub_B62D3()
       if ( v3 == -1 )
         v3 = v2;
       else
-        sub_B634B((int)&unk_19E538, (int)&unk_19E562);
+        sub_B634B();
     }
     if ( v0 <= 0 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB6092 je epilog funkce */
@@ -1077,7 +1077,7 @@ void sub_B62D3()
 
 
 //----- (000B634B) --------------------------------------------------------
-void sub_B634B(int a1, int a2)
+void sub_B634B(void)
 {
   ;
 }
@@ -1479,7 +1479,7 @@ unsigned int sub_B6D05()
   v0 = (_BYTE *)GetEString_CDF5C(12);
   word_19F380 = AddHiddenField_11438B(0, 0, 639, 479, v0, 0);
   v1 = (_BYTE *)GetEString_CDF5C(135);
-  result = AddHotKey_114C72(v1, 0);
+  result = AddHotKey_114C72(v1);
   word_19F382 = result;
   return result;
 }
@@ -1722,14 +1722,14 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
   dword_19F378 = a1;
   dword_19F37C = a2;
   v6 = SetColonyShadowFont_BAEFE();
-  sub_BB954(v6, 0);
+  sub_BB954();
   sub_B6D51();
   byte_182ACE = 1;
   SetCurrentColony_BB16A(a4);
   byte_182AC9 = 1;
   byte_182AC8 = 0;
   dword_19F82C = curColonyStar_19F7B8;
-  nullsub_7(curColonyStar_19F7B8, 0);
+  nullsub_7(curColonyStar_19F7B8);
   sub_C6CA4();
   v13 = 0;
   memset(groundSoldiers_19EB94, 0, sizeof(groundSoldiers_19EB94));
@@ -1754,7 +1754,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
   DrawColonyAttacked_B7289();
   SetPaletteDarkness_132C80(100);
   v7 = ClearPaletteChanged_131922(0, 255);
-  TogglePagesWithAudio_1077D(v7, 0, 0, 0);
+  TogglePagesWithAudio_1077D(v7);
   FadeIn_C5C44();
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   sub_124C08();
@@ -1770,8 +1770,8 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
     ClearFields_11C2F0();
     sub_B6D05();
     LOBYTE(v8) = DrawColonyAttacked_B7289();
-    v9 = TogglePagesWithAudio_1077D(v8, 0, 0, 0);
-    v10 = GetInput_1171AB(v9, -1, 1, 479);
+    v9 = TogglePagesWithAudio_1077D(v8);
+    v10 = GetInput_1171AB(479);
     GetHoverField_114177();
     if ( v10 )
     {
@@ -1791,7 +1791,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
   while ( !v13 );
   PlayRandomMapMusic_2484F();
   StopAllSoundFx_112816();
-  AbortColonistDrag_BB2CB(0);
+  AbortColonistDrag_BB2CB();
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
@@ -2726,7 +2726,7 @@ void sub_B88B2( unsigned int a1)
 
 
 //----- (000B896D) --------------------------------------------------------
-int sub_B896D(int16_t a1, int a2, type_ground_army *a3)
+int sub_B896D(int16_t a1, type_ground_army *a3)
 {
   int16_t v4; // di
   int16_t v5; // si
@@ -2846,7 +2846,7 @@ void DrawAttackSummary_B8BC7()
     PrintCentered_1210FD(130, 11 * v1++ + 50, v0);
     sub_B8DBE(dword_19F378, &v1);
     PrintGroundCombatBonuses_B8E43(dword_19F378, &v1);
-    sub_B896D(1, (int16_t)(11 * (v1 + 1) + 50), dword_19F378);
+    sub_B896D(1, dword_19F378);
   }
 }
 
@@ -2867,7 +2867,7 @@ void DrawDefenseSummary_B8C8B()
     PrintCentered_1210FD(508, 11 * v1++ + 50, v0);
     sub_B8DBE(dword_19F37C, &v1);
     PrintGroundCombatBonuses_B8E43(dword_19F37C, &v1);
-    sub_B896D(378, (int16_t)(11 * (v1 + 1) + 50), dword_19F37C);
+    sub_B896D(378, dword_19F37C);
   }
 }
 
@@ -2947,7 +2947,7 @@ void PrintGroundCombatBonuses_B8E43(type_ground_army *a1, _WORD *a2)
   }
   if ( a1->bonus.leader > 0 )
   {
-    CopyLeaderTitle_97565(v13, a1->owner, a1->bonus.leader);
+    CopyLeaderTitle_97565(v13, a1->bonus.leader);
     PrintGroundCombatLine_B8D4A((int)v13, a1->bonus.leaderBonus, a2, a1);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xB8777 je epilog funkce */
@@ -2999,7 +2999,7 @@ static void DrawRifleShot_B90BA(int x1, int y1, int x2, int y2, int side)
   for ( i = 1; i < 5; ++i )
     if ( rifleShots[i].tech == tech )
       look = rifleShots[i].look;
-  sub_13BEC4(x1, y1, x2, y2, look[0], look[1], look[2], look[3], look[4], look[5], look[6], look[7], look[8], look[9]);
+  sub_13BEC4(x1, y1, x2, y2, look[0], look[1], look[2], look[3], look[4], look[5], look[7], look[8], look[9]);
 }
 
 

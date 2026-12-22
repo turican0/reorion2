@@ -4,7 +4,7 @@
 /* file animations, picture headers (0x12C607 - 0x12E1E0) */
 
 //----- (0012C607) --------------------------------------------------------
-int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
+int OpenFileAnimation_12C607(int a1, int16_t a2, int a4)
 {
   int v4; // ecx
   _BYTE v6[68]; // [esp+0h] [ebp-88h] BYREF
@@ -57,7 +57,6 @@ int OpenFileAnimation_12C607(int a1, int16_t a2, int a3, int a4)
 int DrawFileAnimationFrame_12C7CC()
 {
   _DWORD *v0; // edx
-  int v1; // edx
   int result; // eax
   int64_t v3; // [esp+0h] [ebp-34h]
   char *v4 = 0; // [esp+8h] [ebp-2Ch]
@@ -70,7 +69,7 @@ int DrawFileAnimationFrame_12C7CC()
   v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v6 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v6 )
-    ExitWithMessage_126487(aFileAnimationF, (int)v0);
+    ExitWithMessage_126487(aFileAnimationF);
   v5 = (int)(intptr_t)animBuffer_1BC324;
   // Seek to the frame inside the LBX archive: the frame offset *v0 from the
   // per-frame table is RELATIVE to this animation record's base offset
@@ -80,11 +79,9 @@ int DrawFileAnimationFrame_12C7CC()
   // reconstructed the fseek but dropped the base, so the fread landed at the
   // wrong file position and the RLE decode in sub_14852C ran off into garbage.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
-  v1 = v6;
   fread(v5, v6, 1, dword_1BC338);
   if ( dword_1BBA28 >= 2 )
   {
-    v1 = 0;
     sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
@@ -106,7 +103,7 @@ int DrawFileAnimationFrame_12C7CC()
           sub_138CEE(0, 0, 639, 479);
         break;
       case 3:
-        ExitWithMessage_126487(aRefreshMaskCan_0, v1);
+        ExitWithMessage_126487(aRefreshMaskCan_0);
       default:
         break;
     }
@@ -131,7 +128,7 @@ int DrawFileAnimationFrame_12C7CC()
           sub_138CEE(0, 0, 639, 479);
         break;
       case 3:
-        ExitWithMessage_126487(aRefreshMaskCan_0, v1);
+        ExitWithMessage_126487(aRefreshMaskCan_0);
       default:
         break;
     }
@@ -172,7 +169,6 @@ int sub_12CAD6( int a1)
 {
   int v1; // edx
   _DWORD *v2; // edx
-  int v3; // edx
   int result; // eax
   int v5; // [esp+14h] [ebp-20h]
   int v6; // [esp+20h] [ebp-14h]
@@ -180,13 +176,13 @@ int sub_12CAD6( int a1)
   v1 = 2730 * a1;
   curFlic_1BC2A8 = v1 + dword_1B06FC;
   if ( *(int *)(v1 + dword_1B06FC + 4) >> 16 >= 678 )
-    ExitWithMessage_126487(aTooManyFramesF, v1);
+    ExitWithMessage_126487(aTooManyFramesF);
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     sub_12AE00();
   v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v5 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v5 )
-    ExitWithMessage_126487(aFileAnimationF_0, (int)v2);
+    ExitWithMessage_126487(aFileAnimationF_0);
   v6 = (int)(intptr_t)animBuffer_1BC324;
   // Multi-file animation: frame `a1` lives in file dword_1BC310[a1]; its frame
   // offset *v2 (from the per-frame table) is RELATIVE to that file's record base
@@ -195,11 +191,9 @@ int sub_12CAD6( int a1)
   // the fread landed at the wrong position and sub_12A914 decoded garbage
   // (v13 ran negative). Same class as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC310[a1], dword_1BC348[a1] + *v2, SEEK_SET);
-  v3 = v5;
   fread(v6, v5, 1, dword_1BC310[a1]);
   if ( dword_1BBA28 >= 2 )
   {
-    v3 = 0;
     sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -208,11 +202,11 @@ int sub_12CAD6( int a1)
       sub_12A914(0, 0, v6);
       break;
     case 1:
-      ExitWithMessage_126487(aDifferentailFi, v3);
+      ExitWithMessage_126487(aDifferentailFi);
     case 2:
-      ExitWithMessage_126487(aDifferentailFi_0, v3);
+      ExitWithMessage_126487(aDifferentailFi_0);
     case 3:
-      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0);
     default:
       break;
   }
@@ -266,25 +260,25 @@ int DrawNextFileAnimationFrame_12CD2D()
   v0 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v3 = v0[1] - *v0;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v3 )
-    ExitWithMessage_126487(aFileAnimationF_1, (int)v0);
+    ExitWithMessage_126487(aFileAnimationF_1);
   v4 = (int)(intptr_t)animBuffer_1BC324;
   // frame offset *v0 is relative to the record base dword_1BC328 (asm DrawNextFileAnimationFrame_12CD2D:
   // `mov eax, dword_1B4328; add eax, [edx]`); same dropped-base bug as DrawFileAnimationFrame_12C7CC.
   fseek(dword_1BC338, dword_1BC328 + *v0, SEEK_SET);
   fread(v4, v3, 1, dword_1BC338);
   if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
-    ExitWithMessage_126487(aDifferentailFi_1, v3);
+    ExitWithMessage_126487(aDifferentailFi_1);
   switch ( curFlic_1BC2A8->unknown11 & 3 )
   {
     case 0:
       sub_12A914(0, 0, v4);
       break;
     case 1:
-      ExitWithMessage_126487(aDifferentailFi_2, v3);
+      ExitWithMessage_126487(aDifferentailFi_2);
     case 2:
-      ExitWithMessage_126487(aDifferentailFi_3, v3);
+      ExitWithMessage_126487(aDifferentailFi_3);
     case 3:
-      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0);
     default:
       break;
   }
@@ -310,7 +304,7 @@ int DrawNextFileAnimationFrame_12CD2D()
 
 
 //----- (0012D1C5) --------------------------------------------------------
-int sub_12D1C5(int a1, int a2, int16_t a3, int a4)
+int sub_12D1C5(int a1, int16_t a2, int16_t a3, int a4)
 {
   int v4; // eax
   int v5; // ecx
@@ -326,7 +320,7 @@ int sub_12D1C5(int a1, int a2, int16_t a3, int a4)
   v12 = a2;
   v13 = a3;
   if ( a3 >= 3 )
-    ExitWithMessage_126487(aMax3FileAnimat, a2);
+    ExitWithMessage_126487(aMax3FileAnimat);
   dword_1BC31C = 2730 * v13 + dword_1B06FC;
   if ( (v12 & 0x8000u) != 0 )
     LbxError_1273DC(v8, 4u, v12, a4);
@@ -367,7 +361,6 @@ int sub_12D408( int a1)
 {
   int v1; // edx
   _DWORD *v2; // edx
-  int v3; // edx
   int result; // eax
   int64_t v5; // [esp+0h] [ebp-34h]
   char *v6; // [esp+8h] [ebp-2Ch]
@@ -377,24 +370,22 @@ int sub_12D408( int a1)
   v1 = 2730 * a1;
   curFlic_1BC2A8 = v1 + dword_1B06FC;
   if ( *(int *)(v1 + dword_1B06FC + 4) >> 16 >= 678 )
-    ExitWithMessage_126487(aTooManyFramesF_0, v1);
+    ExitWithMessage_126487(aTooManyFramesF_0);
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     sub_12AE00();
   HIDWORD(v5) = ((int)(intptr_t)curFlic_1BC2A8) + 12;
   v2 = (_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4);
   v7 = v2[1] - *v2;
   if ( GetBlockRequestedSize_110C29(animBuffer_1BC324) < v7 )
-    ExitWithMessage_126487(aFileAnimationF_3, (int)v2);
+    ExitWithMessage_126487(aFileAnimationF_3);
   v8 = (int)(intptr_t)animBuffer_1BC324;
   // frame offset *v2 is relative to the per-file record base dword_1BC348[a1]
   // (asm sub_12D408: `mov eax, dword_1B4348[eax]; ... var_1C`); same dropped-base
   // bug as sub_12CAD6 (this function is its twin, the non-differential variant).
   fseek(dword_1BC310[a1], dword_1BC348[a1] + *v2, SEEK_SET);
-  v3 = v7;
   fread(v8, v7, 1, dword_1BC310[a1]);
   if ( dword_1BBA28 >= 2 )
   {
-    v3 = 0;
     sub_138CEE(0, 0, curFlic_1BC2A8->width - 1, (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
   }
   LOBYTE(v5) = curFlic_1BC2A8->unknown11 & 3;
@@ -415,7 +406,7 @@ int sub_12D408( int a1)
         sub_138CEE(0, 0, 639, 479);
       break;
     case 3:
-      ExitWithMessage_126487(aRefreshMaskCan_0, v3);
+      ExitWithMessage_126487(aRefreshMaskCan_0);
     default:
       break;
   }
@@ -517,7 +508,7 @@ int sub_12D7E3(int a1)
 
   curFlic_1BC2A8 = 2730 * a1 + dword_1B06FC;
   if ( *(int *)(2730 * a1 + dword_1B06FC + 4) >> 16 >= 678 )
-    ExitWithMessage_126487(aTooManyFramesF_1, 2730 * a1);
+    ExitWithMessage_126487(aTooManyFramesF_1);
   result = curFlic_1BC2A8->unknown11 & 0x10;
   if ( (curFlic_1BC2A8->unknown11 & 0x10) != 0 )
     return sub_12AE00();

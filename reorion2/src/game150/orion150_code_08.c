@@ -2468,7 +2468,7 @@ int16_t sub_229EC7(char *a1, int edx0, uint32_t *a3, unsigned int a4)
       else
       {
         if ( sub_202557(v6, a3, (int)a1, a4, (int16_t)a1, (void (*)(int *))sub_1E54F3) )
-          return ApplyCheatCode_82809_131((int)a1, edx0);
+          return ApplyCheatCode_82809_131((int)a1);
         if ( (char *)word_240720 == a1 )
         {
           v13 = HIWORD(dword_19999A);
@@ -2481,7 +2481,7 @@ int16_t sub_229EC7(char *a1, int edx0, uint32_t *a3, unsigned int a4)
           while ( *(_BYTE *)(((int)(intptr_t)players_197F98) + 3753 * v15 + 36) );
           HIWORD(dword_19999A) = v15;
           v16 = UpdateStarDisplayOwners_8A4C4();
-          sub_88D39(v16, v15, (int)a1, v14);
+          sub_88D39(v16, v14);
         }
         else if ( (char *)word_240722[4] == a1 )
         {
@@ -2493,15 +2493,15 @@ int16_t sub_229EC7(char *a1, int edx0, uint32_t *a3, unsigned int a4)
           {
             if ( (char *)word_240722[6] == a1 )
               sub_1E8DBF((int (*)(int))sub_1E54F3);
-            return ApplyCheatCode_82809_131((int)a1, edx0);
+            return ApplyCheatCode_82809_131((int)a1);
           }
-          CheatGiveCurrentPlayer_FEC99(HIWORD(dword_19999A));
+          CheatGiveCurrentPlayer_FEC99();
         }
       }
       v10 = ((int)(intptr_t)players_197F98) + 3753 * HIWORD(dword_19999A);
       *(_BYTE *)(v10 + 3689) = 1;
       *(_BYTE *)(v10 + 3703) = 7;
-      return ApplyCheatCode_82809_131((int)a1, edx0);
+      return ApplyCheatCode_82809_131((int)a1);
     }
   }
   v11 = dword_23F17A;
@@ -2518,7 +2518,7 @@ int16_t sub_229EC7(char *a1, int edx0, uint32_t *a3, unsigned int a4)
   if ( byte_2400A6[500] )
     BYTE1(((_DWORD *)(frame150 + 0x0))[2]) = 1;
   sub_22997F((int16_t)v12, 0, ((char *)(frame150 + 0x27)), (int)((_DWORD *)(frame150 + 0x0)));
-  return ApplyCheatCode_82809_131((int)a1, edx0);
+  return ApplyCheatCode_82809_131((int)a1);
 }
 // 199998: using guessed type int16_t numPlayers_199998;
 // 19999A: using guessed type int dword_19999A;
@@ -2718,7 +2718,7 @@ LABEL_5:
   BYTE1(v9[2]) = 1;
   LOBYTE(v9[4]) = 1;
   sub_22A0C3(((_DWORD *)(uintptr_t)dword_23F0CA), (unsigned int)v9);
-  SaveGame_1160B(9, a2, (uint8_t)v3, 0);
+  SaveGame_1160B(9, 0);
 }
 // 13CAF6: using guessed type int nfree(_DWORD);
 // 199CB0: using guessed type char difficulty_199CB0;

@@ -27,23 +27,23 @@ int sub_C5D75( int a1, int a2, int16_t *a3)
 
 
 //----- (000C5D97) --------------------------------------------------------
-unsigned int sub_C5D97(int16_t a1, int a2)
+unsigned int sub_C5D97(int16_t a1, int16_t a2)
 {
-  return (unsigned int)(j___clock(a1, 0, a2) / (uint64_t)(unsigned int)a1) % (int16_t)a2;
+  return (unsigned int)(j___clock() / (uint64_t)(unsigned int)a1) % a2;
 }
 
 
 //----- (000C5DB5) --------------------------------------------------------
-int sub_C5DB5(int a1, int a2, int a3, int a4)
+int sub_C5DB5(int a4)
 {
   dword_1A08F8 = dword_1A08FC;
-  dword_1A08FC = j___clock(dword_1A08FC, a2, a3);
+  dword_1A08FC = j___clock();
   return PrintNumber_12102B(0, 0, (int16_t)(dword_1A08FC - dword_1A08F8), a4);
 }
 
 
 //----- (000C5DE7) --------------------------------------------------------
-char sub_C5DE7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6, int16_t a7)
+char sub_C5DE7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a7)
 {
   DrawFrame_1297C3(a1, a2, a3, a4, a5, 255);
   return sub_131B5D(255, 19, 16, 9, 32, 40, 21, a7);
@@ -51,7 +51,7 @@ char sub_C5DE7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int 
 
 
 //----- (000C5E2D) --------------------------------------------------------
-int sub_C5E2D(int a1, int a2, int a3, int a4)
+int sub_C5E2D(int a1, int a2, int a4)
 {
   int16_t i; // si
   int v6; // edx
@@ -79,7 +79,7 @@ int sub_C5E2D(int a1, int a2, int a3, int a4)
 int PrintWrappedCenteredVEx_C5ED3(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5, int16_t a6)
 {
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
-  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
+  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5) / 2;
   return PrintWrappedTextEx_103915(a6, a1, a2, a5, a3);
 }
 
@@ -88,7 +88,7 @@ int PrintWrappedCenteredVEx_C5ED3(int16_t a1, int16_t a2, int16_t a3, uint16_t a
 int PrintWrappedCenteredV_C5F14(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int a5)
 {
   /* wave 182: text a5 centred vertically on a2 + a4 / 2 */
-  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5, a3) / 2;
+  a2 = a2 + a4 / 2 - (int16_t)MeasureTextHeight_103952(a3, a5) / 2;
   return PrintWrappedTextEx_103915(2, a1, a2, a5, a3);
 }
 
@@ -178,7 +178,7 @@ char sub_C6052( int a1, int16_t a2, int a3)
       if ( !v5->type && a3 == (uint16_t)ships_197F9C[v5->location].star
         || (v6 = &leaders_1930DC[i], v6->type == 1) && a3 == (uint16_t)v6->location )
       {
-        if ( LeaderHasSkill_9467D(a1, i, a2) )
+        if ( LeaderHasSkill_9467D(i, a2) )
           return 1;
       }
     }
@@ -322,7 +322,7 @@ void *PrepareFinale_C63BB()
   SetMouseList_123E6C(unk_17CF4A, 1);
   DrawFinaleBackground_C6313();
   AssignAutoFunction_1191CA(DrawFinaleBackground_C6313, 1);
-  MarkBlock_1112EC(mainPool_192ED4, 1);
+  MarkBlock_1112EC(mainPool_192ED4);
   return CopyOffToBack_124DEC();
 }
 
@@ -337,7 +337,7 @@ uint8_t PlayAmoebaFinale_C64AB()
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
-  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
+  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4);
   if ( word_18319F || word_1831A1 )
   {
     optSoundFxVolume_199BEE = word_18319F;
@@ -358,7 +358,7 @@ uint8_t PlayPlanetDestroyedFinale_C6513()
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
-  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
+  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4);
   if ( word_18319F || word_1831A1 )
   {
     optSoundFxVolume_199BEE = word_18319F;
@@ -379,7 +379,7 @@ uint8_t PlayDimensionalFinale_C657B()
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
-  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
+  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4);
   if ( word_18319F || word_1831A1 )
   {
     optSoundFxVolume_199BEE = word_18319F;
@@ -402,7 +402,7 @@ uint8_t PlayAntaranAttackFinale_C65E3()
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
-  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
+  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4);
   if ( word_18319F || word_1831A1 )
   {
     optSoundFxVolume_199BEE = word_18319F;
@@ -425,7 +425,7 @@ uint8_t PlayOrionFinale_C6650()
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   DeactivateAutoFunction_119281();
   SetAutoFunction_107BA(&dword_1A08F4);
-  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4, 1);
+  result = (uint8_t)ReleaseBlock_1113CC(mainPool_192ED4);
   if ( word_18319F || word_1831A1 )
   {
     optSoundFxVolume_199BEE = word_18319F;
@@ -560,7 +560,7 @@ int sub_C683E()
 
 
 //----- (000C685B) --------------------------------------------------------
-unsigned int sub_C685B( int a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, uint16_t a6)
+unsigned int sub_C685B( int a1, int16_t a2, _WORD *a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int v7; // edx
   int v8; // eax

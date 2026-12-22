@@ -4,7 +4,7 @@
 /* memory pool (0x1101F0 - 0x111499) */
 
 //----- (001101F0) --------------------------------------------------------
-int sub_1101F0(int a1, int a2, int a3, int a4)
+int sub_1101F0(int a4)
 {
   int result; // eax
   _WORD v5[384]; // [esp+0h] [ebp-41Ch] BYREF
@@ -473,7 +473,7 @@ int GetDosSpaceFree_111090()
 
 
 //----- (00111131) --------------------------------------------------------
-_DWORD *PoolAllocNoHeader_111131(int a1, int a2)
+_DWORD *PoolAllocNoHeader_111131(int a1)
 {
   _DWORD *v4; // [esp+4h] [ebp-8h]
 
@@ -539,12 +539,12 @@ _DWORD *RestoreBlockUsage_1112B4(int a1)
 
 
 //----- (001112EC) --------------------------------------------------------
-int MarkBlock_1112EC(PoolMemType *a1, int a2)
+int MarkBlock_1112EC(PoolMemType *a1)
 {
   int result; // eax
 
   if ( dword_184378 >= 40 )
-    ExitWithMessage_126487(aMarkBlockStack, a2);
+    ExitWithMessage_126487(aMarkBlockStack);
   dword_1AD6C4[2 * dword_184378] = (int)(intptr_t)a1;   /* 32-bit mark stack */
   result = a1[-1].header.reservedSize;
   dword_1AD6C8[2 * dword_184378++] = a1[-1].header.reservedSize;
@@ -553,12 +553,12 @@ int MarkBlock_1112EC(PoolMemType *a1, int a2)
 
 
 //----- (001113CC) --------------------------------------------------------
-_DWORD *ReleaseBlock_1113CC(PoolMemType *a1, int a2)
+_DWORD *ReleaseBlock_1113CC(PoolMemType *a1)
 {
   _DWORD *result; // eax
 
   if ( dword_184378 <= 0 )
-    ExitWithMessage_126487(aMarkBlockStack_0, a2);
+    ExitWithMessage_126487(aMarkBlockStack_0);
   --dword_184378;
   result = (_DWORD *)(dword_1AD6C4[2 * dword_184378] - 12);
   *result = dword_1AD6C8[2 * dword_184378];

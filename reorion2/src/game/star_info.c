@@ -568,7 +568,7 @@ int sub_A2C11( int16_t a1, int16_t a2, int16_t a3)
 
 
 //----- (000A2C66) --------------------------------------------------------
-char sub_A2C66( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6)
+char sub_A2C66( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v7; // cx
   int16_t v8; // si
@@ -615,7 +615,7 @@ _DWORD *sub_A2D7C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
 {
   int v8; // esi
   type_rec_193184 *v9; // eax
-  int v10 = 0; // edx
+  uint16_t v10 = 0; // edx
   int v11; // eax
   int v12; // eax
   int16_t *v13; // esi
@@ -638,12 +638,11 @@ _DWORD *sub_A2D7C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
   v9 = &dword_193184[a2];
   v28 = v9->unknown2[5];
   v21 = *(_WORD *)((uint8_t*)v9 + 2);
-  HIWORD(v10) = HIWORD(planets_1930D4);
   v22 = *(_WORD *)((uint8_t*)v9 + 4);
   v24 = v9->unknown2[4];
-  LOWORD(v10) = planets_1930D4[v8].type;
-  MarkBlock_1112EC(mainPool_192ED4, v10);
-  if ( (_WORD)v10 == 3 )
+  v10 = planets_1930D4[v8].type;
+  MarkBlock_1112EC(mainPool_192ED4);
+  if ( v10 == 3 )
     v26 = planets_1930D4[v8].size;
   else
     v26 = 4;
@@ -664,7 +663,7 @@ _DWORD *sub_A2D7C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
   v23 = a2;
   v29 = v22 + v14 + 90 - 2;
   sub_A3D84((int *)((uint8_t*)&dword_193184[v23] + 10), dword_193184[v23].unknown0);
-  RemapPicture_133C9C(dword_193184[v23].unknown10, 35);
+  RemapPicture_133C9C(dword_193184[v23].unknown10);
   CreateBlankPicture_12D8F5(35, 35, v13);
   /* PORT (vlna 131): pole na +10 je v herni strukture 32bitovy ukazatel -
      sousedni radky ho ctou `*(_DWORD *)`, jen tyhle dve mista mela
@@ -681,12 +680,12 @@ _DWORD *sub_A2D7C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
   sub_A3D84((int *)((uint8_t*)&dword_193184[v23] + 10), dword_193184[v23].unknown0);
   FlicSetFrame_12B753(dword_193184[v23].unknown10, word_19987A % *(int16_t *)(dword_193184[v23].unknown10 + 6));
   DrawRemappedPicture_A512E(v21 + v25 + 161 - 2, v29, PORT_PTR32(int16_t *, 14 * v23 + ((int)(intptr_t)dword_193184) + 10), dword_1933F8[v18]);
-  return ReleaseBlock_1113CC(mainPool_192ED4, v29);
+  return ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 
 //----- (000A3025) --------------------------------------------------------
-int sub_A3025( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6, int16_t a7)
+int sub_A3025( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   _WORD *v9; // ebx
   int16_t v10; // dx
@@ -712,7 +711,7 @@ int sub_A3025( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a
 /* wave 170: fastcall(eax=x, edx=y, ebx=w, ecx=h) plus three unused stack
    arguments (`retn 0Ch`). The JUMPOUT was the tail shared with sub_A3025,
    which blits the loaded sprite - the frame of the Star System window. */
-void sub_A30C5(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, int a7)
+void sub_A30C5(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   FlicDraw_12A478((int16_t)(a1 + a3), (int16_t)(a2 + a4), dword_193070);   /* loc_A30BA */
@@ -836,9 +835,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v81; // [esp+E4h] [ebp+Eh]
   int16_t v82; // [esp+E8h] [ebp+12h]
   int16_t v83; // [esp+ECh] [ebp+16h]
-  int v84; // [esp+F0h] [ebp+1Ah]
   int16_t v85; // [esp+F4h] [ebp+1Eh]
-  int v86; // [esp+F8h] [ebp+22h]
   int16_t v87; // [esp+FCh] [ebp+26h]
   int v88; // [esp+100h] [ebp+2Ah]
   int16_t v89; // [esp+104h] [ebp+2Eh]
@@ -885,13 +882,12 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
     {
       if ( sub_79E4D(currentPlayer_19999C, v80) )
       {
-        v86 = (int16_t)a9;
         v76 = (int16_t)a8;
         v75 = (int16_t)a7;
         v74 = (int16_t)a6;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);
         if ( v104 )
-          sub_A30C5(v102, a5, a6, a7, v76, v86, 0);   /* wave 170: asm 0xA32CC */
+          sub_A30C5(v102, a5, a6, a7);   /* wave 170: asm 0xA32CC */
         v9 = a6 + v102;
         v87 = a7 + a5 + a9;
         if ( currentScreen_199A08 == 29 )
@@ -916,13 +912,12 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
       {
         v72 = (int16_t)a9;
         v11 = v102;
-        v84 = (int16_t)a8;
         v82 = a6;
         v81 = a5;
         sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 0);
         if ( v104 )
         {
-          sub_A30C5(v102, v81, v82, a7, v84, v72, 1);   /* wave 170: asm 0xA3408 */
+          sub_A30C5(v102, v81, v82, a7);   /* wave 170: asm 0xA3408 */
           if ( StarHasContactedColony_78F4B(v80) )
           {
             v47 = &stars_19306C[v80];
@@ -941,14 +936,14 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
             v14 = a7;
             sub_A4C41(v102, v81, v82, a7, (int)v48);
           }
-          sub_A573B(v50, v15, v14, v13, v11, a7);
+          sub_A573B(v15, v14, v13, v11, a7);
         }
       }
       return;
     }
   }
   if ( v104 )
-    sub_A30C5(v102, a5, a6, a7, (int16_t)a8, (int16_t)a9, 1);   /* wave 170: asm 0xA3494 */
+    sub_A30C5(v102, a5, a6, a7);   /* wave 170: asm 0xA3494 */
   word_1999D0 = v50;
   if ( stars_19306C[v50].wormhole > -1 )
   {
@@ -993,7 +988,7 @@ LABEL_29:
       PrintRight_1210B7(v17, v18, v70);
   }
   if ( byte_19D32D )
-    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, a8);
+    sub_A3025(v50, v102, a5, a6, a7);
   if ( byte_19D32C )
   {
     byte_19D32C = 0;
@@ -1004,7 +999,7 @@ LABEL_29:
     clippingEnabled_1845D8 = 1;
   }
   if ( !byte_19D32D )
-    sub_A3025(v50, v102, a5, a6, a7, (int16_t)a9, a8);
+    sub_A3025(v50, v102, a5, a6, a7);
   v101 = a8 + a6 + v102 + 161;
   v24 = 0;
   v103 = a9 + a7 + a5 + 90;
@@ -1085,7 +1080,7 @@ LABEL_29:
   v78 = (int16_t)a6;
   sub_A3BC4(v102, (int16_t)a5, a6, (int16_t)a7, (int16_t)a9, a8);
   v73 = v50;
-  sub_A2C66(v50, v45, a5, v78, v85, v77);
+  sub_A2C66(v50, v45, a5, v78, v85);
   if ( word_1999C0 >= 2000 && word_1999C0 < 2004 )
     DrawStarSystemNotes_A4989(v73, word_1999C0 - 2000, v45, a5, v78, v85, v77, v83);
   if ( currentScreen_199A08 != 29 )
@@ -1234,7 +1229,7 @@ void sub_A3BC4(int16_t a1, int a2, int16_t a3, int a4, int a5, int16_t a6)
 
 
 //----- (000A3D2A) --------------------------------------------------------
-_WORD *sub_A3D2A( uint16_t a1, uint16_t a2, uint16_t a3, uint16_t a4, int a5, _WORD *a6, _WORD *a7)
+_WORD *sub_A3D2A( uint16_t a1, uint16_t a2, uint16_t a3, uint16_t a4, _WORD *a6, _WORD *a7)
 {
   _WORD *result; // eax
 
@@ -1291,7 +1286,7 @@ int sub_A3D84(int *a1, int16_t a2)
 
 
 //----- (000A3E3D) --------------------------------------------------------
-void sub_A3E3D(int a1, int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5)
+void sub_A3E3D(int16_t a2, _WORD *a3, _WORD *a4, _WORD *a5)
 {
   _WORD *v6; // eax
   int v7; // ebx
@@ -1402,7 +1397,7 @@ void sub_A404E( int a1)
   int v14; // kr00_4
   uint16_t v15; // eax
   int v16; // edx
-  int v17; // edx
+  int16_t v17; // edx
   int v18; // eax
   int v19; // eax
   type_rec_193184 *v20; // edx
@@ -1420,7 +1415,7 @@ void sub_A404E( int a1)
   v2 = a1;
   MarkPaletteChanged_1318D4(0, 255);
   sub_13AAC1();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   dword_193184 = (type_rec_193184 *)AllocateNextBlock_110D3C((PoolMemType*)dword_19D214, 70);
   v4 = (int16_t *)LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v5 = *v4;
@@ -1434,7 +1429,7 @@ void sub_A404E( int a1)
   v29 = 0;
   v10 = 0;
   dword_19D218 = dword_190470[v9];
-  ServiceAudioTick_FE8BE(dword_19D218, 0, 0, 0);
+  ServiceAudioTick_FE8BE(dword_19D218);
   byte_19D32D = 1;
   while ( 1 )
   {
@@ -1473,11 +1468,11 @@ void sub_A404E( int a1)
       v10 = 1;
       v18 = dword_193184[v28].unknown10;
       dword_193184[v28].unknown8 = v17;
-      v19 = sub_13AAE9(v18, v17);
+      v19 = sub_13AAE9(v18);
     }
     if ( ++v29 >= 5 )
     {
-      ServiceAudioTick_FE8BE(v19, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v19);
       if ( v10 )
       {
         sub_13AC01(192, 64);
@@ -1488,14 +1483,14 @@ void sub_A404E( int a1)
           ResetMapFields_91A40();
           sub_1172D4();
           v21 = SetPageOff_124D41();
-          v22 = DrawMainScreen_84E9D(v21);
-          TogglePagesWithAudio_1077D(v22, 0, 0, 0);
+          v22 = DrawMainScreen_84E9D();
+          TogglePagesWithAudio_1077D(v22);
           sub_1172FC();
         }
       }
       v23 = GetRemainingBlockSpace_111499(dword_19D214);
       byte_199F1D = 0;
-      ServiceAudioTick_FE8BE(v23, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v23);
       qsort((int)(intptr_t)dword_193184, 5, 14, sub_A5045);
       if ( !byte_199F18 && !CanShowStarPlanets_A44FC(a1, currentPlayer_19999C) )
         CopyHString_8F6DF(stars_19306C[a1].spectralClass + 15, byte_19D228);
@@ -2090,8 +2085,10 @@ void sub_A4F58()
 
 
 //----- (000A4FBE) --------------------------------------------------------
-void ShowStarSystemPanel_A4FBE(int a1, int16_t a2, int16_t a3)
+void ShowStarSystemPanel_A4FBE(void)
 {
+  int16_t a2;
+  int16_t a3;
   int16_t v3; // esi
   int16_t v4; // cx
   char *v5; // eax
@@ -2231,7 +2228,6 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
   {
     if ( dword_1BBA28 >= 2 )
     {
-      v10 = a2;
       sub_138CEE(a1, a2, v19, v17);
     }
     switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -2240,14 +2236,14 @@ void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
         sub_A54F2(a1, a2, v16, v15);
         return;
       case 1:
-        ExitWithMessage_126487(aRemapDrawNotSu_2, v10);
+        ExitWithMessage_126487(aRemapDrawNotSu_2);
       case 2:
-        ExitWithMessage_126487(aRemapDrawNotSu_3, v10);
+        ExitWithMessage_126487(aRemapDrawNotSu_3);
       case 3:
 LABEL_22:
         v12 = aRemapDrawNotSu_1;
 LABEL_23:
-        ExitWithMessage_126487(v12, v10);
+        ExitWithMessage_126487(v12);
       default:
         break;
     }
@@ -2514,10 +2510,10 @@ void sub_A54F2( int16_t a1, int a2, int a3, int a4)
 
 
 //----- (000A573B) --------------------------------------------------------
-void sub_A573B(
-        int16_t a1, int16_t a2,
+void sub_A573B(int16_t a2,
         int16_t a3, int16_t a4, int16_t a5, int a6)
 {
+  int16_t a1;
   int16_t v6; // eax
   int16_t v7; // ax
   int16_t v8; // [esp+4h] [ebp-10h] BYREF
@@ -2709,7 +2705,7 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   GetFontHeight_122259();
   sub_120940(2, (int)v32);
   v0 = 4172;
-  MarkBlock_1112EC(dword_19D354, 4172);
+  MarkBlock_1112EC(dword_19D354);
   v37 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)dword_19D354, 4172);
   v39 = 0;
   v38 = v29;
@@ -2717,14 +2713,14 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   GetHelpLbxName_A6547(v31);
   do
   {
-    MarkBlock_1112EC(dword_19D354, v0);
+    MarkBlock_1112EC(dword_19D354);
     v1 = LbxReloadNextRecords_126C37(v31, 0, dword_19D354, (int16_t)v38, 1u, 1403);
     v34 = v48;
     v2 = 1403 * v48;
     qmemcpy(&v30[v2], v1, 0x57Bu);
     MeasureTextHeightAlt_103CAF(339, (int)&v30[v2 + 103]);
     v0 = v34;
-    ReleaseBlock_1113CC(dword_19D354, v34);
+    ReleaseBlock_1113CC(dword_19D354);
     v3 = v30[v2 + 80] != 0;
     v32[v0 + 8] = v3;
     if ( v3 )
@@ -2743,7 +2739,7 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
     ++v48;
   }
   while ( v38 && v48 <= 8u );
-  ReleaseBlock_1113CC(dword_19D354, v0);
+  ReleaseBlock_1113CC(dword_19D354);
   v5 = GetRemainingBlockSpace_111499(dword_19D354);
   if ( v5 < v39 )
   {
@@ -2830,11 +2826,11 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   while ( v44 < v48 );
   CopyOffToBack_124DEC();
   AddHiddenField_11438B(0, 0, 639, 479, asc_179D48, 41);
-  sub_A644D(0, 1, 639, 479);
+  sub_A644D(0, 479);
   FlicSetFrame_12B753((int)v36, 1);
   v26 = (int16_t)(word_19D35C - 27);
   v27 = sub_12B7E1((int16_t)(v49 + 158), v26, v36);
-  result = sub_A63DD(v27, v26);
+  result = sub_A63DD();
   word_19994C = 1;
   return result;
 }
@@ -2929,11 +2925,11 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   RestoreWindowAndClipping_8FD56(v23);
   CopyOffToBack_124DEC();
   AddHiddenField_11438B(0, 0, 639, 479, asc_179D48, 41);
-  sub_A644D(a3, 1, 639, 479);
+  sub_A644D(a3, 479);
   FlicSetFrame_12B753((int)v20, 1);
   v11 = (int16_t)(word_19D35C - 27);
   v12 = sub_12B7E1((int16_t)(v27 + 158), v11, v20);
-  result = sub_A63DD(v12, v11);
+  result = sub_A63DD();
   word_19994C = 1;
   return result;
 }
@@ -2978,7 +2974,7 @@ int sub_A6166(int16_t *a1, _WORD *a2, int a3)
   LOWORD(v5) = *a2;
   v16 = v5;
   v9 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 0, lbxCachePool_193174);
-  RemapPicture_133C9C((int)v9, 0);
+  RemapPicture_133C9C((int)v9);
   sub_129130(
     (int16_t)(*a1 + 5),
     (int16_t)(*a2 + 5),
@@ -3028,7 +3024,7 @@ int ShowTextBox_A62E0(int a1)
   ++word_182433;
   if ( a1 <= GetRemainingBlockSpace_111499(mainPool_192ED4) - 512 )
   {
-    MarkBlock_1112EC(mainPool_192ED4, 1);
+    MarkBlock_1112EC(mainPool_192ED4);
     byte_19D36A = 0;
     v2 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, a1 + 384);
   }
@@ -3040,21 +3036,21 @@ int ShowTextBox_A62E0(int a1)
   }
   dword_19D354 = (int)v2;
   v3 = LbxCacheLoad_127C27(aTextboxLbx, 0, lbxCachePool_193174);
-  return RemapPicture_133C9C(v3, 0);
+  return RemapPicture_133C9C(v3);
 }
 
 
 //----- (000A63DD) --------------------------------------------------------
-int16_t sub_A63DD(int a1, int a2)
+int16_t sub_A63DD(void)
 {
-  TogglePagesWithAudio_1077D(0, 0, 0, 0);
+  TogglePagesWithAudio_1077D(0);
   --word_182433;
   RestoreInputContext_10FEC1((int)&unk_19D330);
   sub_1172FC();
   if ( byte_19D36A )
     sub_13BA86();
   else
-    ReleaseBlock_1113CC(mainPool_192ED4, a2);
+    ReleaseBlock_1113CC(mainPool_192ED4);
   SetAutoFunction_107BA((int *)&dword_19D358);
   ActivateAutoFunction_1192A9();
   sub_119441();
@@ -3066,7 +3062,7 @@ int16_t sub_A63DD(int a1, int a2)
 
 
 //----- (000A644D) --------------------------------------------------------
-int16_t sub_A644D( int16_t a1, int a2, int a3, int a4)
+int16_t sub_A644D( int16_t a1, int a4)
 {
   int v4; // eax
   int16_t result; // ax
@@ -3082,16 +3078,16 @@ int16_t sub_A644D( int16_t a1, int a2, int a3, int a4)
     while ( GetMouseButtons_124075() )
     {
       MarkTime_12C2A0();
-      TogglePagesWithAudio_1077D(0, 0, 0, 0);
+      TogglePagesWithAudio_1077D(0);
       ReleaseTime_12C2C6(1);
     }
     sub_119441();
     do
     {
       MarkTime_12C2A0();
-      TogglePagesWithAudio_1077D(0, 0, 0, 0);
+      TogglePagesWithAudio_1077D(0);
       v4 = ReleaseTime_12C2C6(1);
-      result = GetInput_1171AB(v4, a2, a3, a4);
+      result = GetInput_1171AB(a4);
     }
     while ( !result );
   }
@@ -3368,8 +3364,7 @@ char sub_A6B9C(
         int a1,
         int16_t a2,
         int a3,
-        int16_t a4,
-        int a5, int16_t a6, int a7, int a8, int a9, int a10,
+        int16_t a4, int16_t a6, int a7, int a8, int a9, int a10,
         int16_t a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25,
         int a26, int16_t a27, int a28, int a29, int a30, int16_t a31, int a32, int a33,
         _DWORD *a34)
@@ -3597,7 +3592,6 @@ LABEL_64:
             (int16_t)v72,
             (int16_t)v71,
             (int16_t)v69,
-            a28 == 0,
             (int16_t)a26,
             a8,
             *a34,
@@ -3609,7 +3603,6 @@ LABEL_64:
             a34[6],
             a34[7],
             a34[8],
-            a34[9],
             a34[10]);
           goto LABEL_103;
         }
@@ -3684,7 +3677,6 @@ LABEL_96:
               a10,
               a12,
               a13,
-              a14,
               a15,
               a16,
               a17,
@@ -3705,12 +3697,10 @@ LABEL_96:
               a9,
               a10,
               a12,
-              a13,
               a14,
               a15,
               a16,
               a17,
-              a18,
               a22,
               a23,
               (a24 + a22) / 2,

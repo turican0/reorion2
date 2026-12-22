@@ -50,9 +50,9 @@ int16_t sub_8238B( int16_t a1, int16_t a2)
 
 
 //----- (0008249C) --------------------------------------------------------
-int sub_8249C(int16_t *a1)
+int sub_8249C(void)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int v2; // edx
   int16_t v3; // ax
   int v4; // eax
@@ -64,21 +64,21 @@ int sub_8249C(int16_t *a1)
   EnterHomeStarName_922A2(v3, v2, v1);
   ClearFields_11C2F0();
   v4 = ResetMainScreenFields_89F8A();
-  InitCheatCodes_81D15(v4, v2);
+  InitCheatCodes_81D15(v2);
   sub_81D73();
   SetPageOff_124D41();
   v5 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, v2, v1, a1);
+  TogglePagesWithAudio_1077D(0);
   return AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
 }
 
 
 //----- (0008250C) --------------------------------------------------------
-int ProcessAudienceRequests_8250C(int16_t *a1)
+int ProcessAudienceRequests_8250C(void)
 {
   int16_t v1; // dx
   int v2; // ecx
-  int v3; // ebx
+  int16_t v3; // ebx
   uint16_t v4; // ax
 
   v1 = PickAudienceRequester_FA5CE();
@@ -86,16 +86,16 @@ int ProcessAudienceRequests_8250C(int16_t *a1)
   v3 = 0;
   while ( v1 != -1 )
   {
-    if ( (int16_t)v3 > 0 )
+    if ( v3 > 0 )
       sub_8A6C2();
     v2 = 1;
-    v4 = HandleAudienceRequest_8354E(v1, v3, a1);   /* wave 182: 0x8253B cmp ax, 2 */
+    v4 = HandleAudienceRequest_8354E(v1);   /* wave 182: 0x8253B cmp ax, 2 */
     if ( v4 < 2u )
     {
       if ( v4 == 1 )
       {
         byte_19C1A2 = 1;
-        sub_FA623(v1, a1);
+        sub_FA623(v1);
       }
     }
     else if ( v4 <= 2u )
@@ -114,10 +114,10 @@ int ProcessAudienceRequests_8250C(int16_t *a1)
 
 
 //----- (000825A8) --------------------------------------------------------
-void sub_825A8(int a1, _WORD *a2, int a3, int a4)
+void sub_825A8(int16_t a1, _WORD *a2, int a4)
 {
   int16_t v5; // di
-  int v6; // ebx
+  int16_t v6; // ebx
   int16_t v7; // bx
   char v8; // al
   uint16_t v9; // ax
@@ -129,12 +129,12 @@ void sub_825A8(int a1, _WORD *a2, int a3, int a4)
   int16_t v15; // [esp+118h] [ebp-4h] BYREF
 
   v5 = -1;
-  if ( (int16_t)a1 != -1110 )
+  if ( a1 != -1110 )
   {
-    if ( (int16_t)a1 > -1109 && (int16_t)a1 <= -1101 )
+    if ( a1 > -1109 && a1 <= -1101 )
       sub_8A216(-1101 - a1, (char)a2);
     v6 = a1 + 1010;
-    switch ( (int16_t)v6 )
+    switch ( v6 )
     {
       case 0:
         if ( word_1999E4 )
@@ -143,7 +143,7 @@ void sub_825A8(int a1, _WORD *a2, int a3, int a4)
         }
         else
         {
-          SaveGame_1160B(9, (int)a2, v6, a4);
+          SaveGame_1160B(9, a4);
           v12 = 211;
         }
         v10 = v13;
@@ -225,7 +225,7 @@ LABEL_7:
 
 
 //----- (00082809) --------------------------------------------------------
-int16_t ApplyCheatCode_82809_131(int a1, char *a2)
+int16_t ApplyCheatCode_82809_131(int a1)
 {
   int16_t v2; // cx
   type_player *v3; // eax
@@ -253,7 +253,6 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
     if ( v4 )
     {
       strcpy(v14, GetHString_7A990(0xD5u));
-      a2 = v14;
       ShowMessageByType_7A25F(&byte_199F28, (int)v14, 0);
       a1 = 3753 * currentPlayer_19999C;
       v5 = players_197F98;
@@ -263,7 +262,6 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
     else
     {
       strcpy(v14, GetHString_7A990(0xD6u));
-      a2 = v14;
       LOWORD(a1) = ShowMessageByType_7A25F(&byte_199F28, (int)v14, 0);
     }
     byte_199F28 = 1;
@@ -276,7 +274,7 @@ int16_t ApplyCheatCode_82809_131(int a1, char *a2)
   }
   if ( v2 == word_182155 )
   {
-    sub_85FF2((int)a2);
+    sub_85FF2();
     a1 = 3753 * currentPlayer_19999C;
     v7 = players_197F98;
     v8 = 2;
@@ -310,7 +308,7 @@ LABEL_12:
   }
   if ( v2 == word_18215F )
   {
-    LOWORD(a1) = CheatGiveCurrentPlayer_FEC99((int)a2);
+    LOWORD(a1) = CheatGiveCurrentPlayer_FEC99();
   }
   else if ( v2 == word_182163 )
   {
@@ -711,17 +709,17 @@ int16_t TryOpenColonyScreen_8310E(char *a1, _WORD *a2)
 
 
 //----- (000831B1) --------------------------------------------------------
-void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
+void sub_831B1(int16_t a1, uint8_t a2, uint8_t a3, int16_t *a4)
 {
   int16_t v4; // esi
-  int v5; // edx
+  int16_t v5; // edx
   int16_t v6; // ax
-  int v7; // edx
+  int16_t v7; // edx
   int16_t v8; // ax
   int v9 = 0; // eax
-  int v10; // edx
-  int v11; // eax
-  int v12; // ebx
+  uint8_t v10; // edx
+  uint16_t v11; // eax
+  int16_t v12; // ebx
   int16_t v13; // eax
   int16_t v14; // cx
   int16_t v15; // di
@@ -745,10 +743,9 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
   byte_199F33 = 0;
   v7 = 1 - v5 + 12;
   v8 = v6 + 8;
-  if ( (_BYTE)a3 )
+  if ( a3 )
   {
-    a3 = v8;
-    v7 = (int16_t)v7;
+    v7 = v7;
     if ( (uint16_t)sub_A0FA8((int16_t *)&v16, v7, v8) )
       byte_199F28 = 1;
   }
@@ -758,7 +755,7 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
     sub_1172D4();
     SetPageOff_124D41();
     LOWORD(v9) = DrawMainScreen_84E9D();
-    TogglePagesWithAudio_1077D(v9, v7, a3, a4);
+    TogglePagesWithAudio_1077D(v9);
     sub_1172FC();
     word_199A06 = -1;
   }
@@ -782,9 +779,9 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
       byte_199F23 = 1;
     v11 = GetShipListOwner_77FE9(fleetHeads_192248[word_1999B8]);
     v12 = v11;
-    if ( (_WORD)v11 != (_WORD)v4 || byte_199F1D != 2 )
+    if ( v11 != (_WORD)v4 || byte_199F1D != 2 )
     {
-      LOBYTE(v10) = (_WORD)v11 != (uint16_t)currentPlayer_19999C;
+      LOBYTE(v10) = v11 != (uint16_t)currentPlayer_19999C;
       if ( byte_19BFC4 )
       {
         SetFadeStart_C5B94(0);
@@ -795,11 +792,11 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
       {
         sub_1172D4();
         ResetMapFields_91A40();
-        sub_88D39(0, v10, v12, a4);
+        sub_88D39(0, a4);
         sub_1172FC();
       }
       word_193016 = 1;
-      sub_71B0E(v12, (uint8_t)v10);
+      sub_71B0E(v12, v10);
     }
     sub_9128C(2);
     word_199A04 = 102;
@@ -824,7 +821,7 @@ void sub_831B1(int16_t a1, uint8_t a2, int a3, int16_t *a4)
 
 
 //----- (00083411) --------------------------------------------------------
-int16_t sub_83411(_WORD *a1, int a2, int a3)
+int16_t sub_83411(_WORD *a1, int a2)
 {
   char v4; // cl
   int16_t result; // ax
@@ -840,7 +837,6 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
     sub_88F5D();
   if ( gameMode_199F3A == 1 )
   {
-    a3 = (uint8_t*)players_197F98;
     currentScreen_199A08 = 17;
     players_197F98[currentPlayer_19999C].playerDoneFlags = 1;
   }
@@ -859,7 +855,7 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
   {
     byte_19C196 = 1;
     v6 = sub_8F855();
-    result = GetInput_1171AB(0, a2, a3, v4);
+    result = GetInput_1171AB(v4);
     byte_199F2D = result;
     if ( (_BYTE)result )
     {
@@ -888,12 +884,11 @@ int16_t sub_83411(_WORD *a1, int a2, int a3)
 
 //----- (0008354E) --------------------------------------------------------
 /* wave 182: returns edi (0x83662 mov eax, edi) */
-int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
+int HandleAudienceRequest_8354E(int16_t a1)
 {
-  int v5; // ebx
   int v6; // ecx
   int16_t v7; // si
-  int v8; // edx
+  int16_t v8; // edx
   int v9; // edi
   int v10; // eax
   int16_t v11; // ax
@@ -908,7 +903,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   DrawMainScreen_84E9D();
   CopyOffToBack_124DEC();
   sub_124C08();
-  TogglePagesWithAudio_1077D(0, a1, a2, a3);
+  TogglePagesWithAudio_1077D(0);
   LOBYTE(textBuffer_18FF78) = 0;
   word_199830 = a1;
   ClearFields_11C2F0();
@@ -916,7 +911,6 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   sub_86111();
   sub_821A6(&v14, &v16, &v13, &v15);
   AssignAutoFunction_1191CA(DrawAudienceRequest_853D3, 1);
-  v5 = dword_1975CC;
   v6 = (506 - *(int16_t *)dword_1975CC) / 2 + 21;
   v7 = 0;
   v8 = (400 - *(int16_t *)(dword_1975CC + 2)) / 2 + 21;
@@ -924,7 +918,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
   v10 = sub_6FB73(v6, v8);   /* 835F9 */
   while ( 1 )
   {
-    v11 = GetInput_1171AB(v10, v8, v5, v6);
+    v11 = GetInput_1171AB(v6);
     if ( v11 == (int16_t)v14 )
     {
       v9 = 1;
@@ -945,7 +939,7 @@ int HandleAudienceRequest_8354E(int a1, int a2, int16_t *a3)
 LABEL_9:
     if ( v7 )
     {
-      ReleaseBlock_1113CC(mainPool_192ED4, v8);
+      ReleaseBlock_1113CC(mainPool_192ED4);
       sub_6F280();
       word_19994C = 1;
       byte_19C18E = 0;
@@ -953,7 +947,7 @@ LABEL_9:
     }
     SetPageOff_124D41();
     DrawAudienceRequest_853D3();
-    v10 = TogglePagesWithAudio_1077D(0, v8, v5, (int16_t *)v9);
+    v10 = TogglePagesWithAudio_1077D(0);
   }
 }
 
@@ -989,8 +983,8 @@ void sub_83669( int16_t a1)
     ResetMainScreenFields_89F8A();
     sub_1172D4();
     v2 = SetPageOff_124D41();
-    v3 = DrawMainScreen_84E9D(v2);
-    TogglePagesWithAudio_1077D(v3, 0, 0, 0);
+    v3 = DrawMainScreen_84E9D();
+    TogglePagesWithAudio_1077D(v3);
     sub_1172FC();
   }
   sub_9128C(0);
@@ -1073,13 +1067,12 @@ void sub_83741( int a1)
      hodnota sla do v39; IDA ji zahodila a dosadila prazdne v7. */
   v39 = sub_79D50(v25 + (uint8_t*)players_197F98, v6);
   v8 = 0;
-  MarkBlock_1112EC(mainPool_192ED4, (int)(intptr_t)v6);
+  MarkBlock_1112EC(mainPool_192ED4);
   do
   {
     v9 = GetPictureBufferSize_12DAA4(18, 18);
     v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     v23a[v8] = v10;
-    v11 = 18;
     ++v8;
     CreateBlankPicture_12D8F5(18, 18, v10);
   }
@@ -1106,7 +1099,6 @@ void sub_83741( int a1)
   }
   if ( v41 )
   {
-    v11 = (int)&v30;
     GetStarMapPosition_85B93(v22, &v30, &v29);
     if ( v41 )
     {
@@ -1159,7 +1151,7 @@ void sub_83741( int a1)
     }
   }
 LABEL_29:
-  ReleaseBlock_1113CC(mainPool_192ED4, v11);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   return;
 }
 
@@ -1190,7 +1182,6 @@ void sub_83B02( int16_t a1)
   v15 = v3_w;
   v4 = sub_81CD3(
          stars_19306C[v13].spectralClass,
-         stars_19306C[v13].pictureType,
          stars_19306C[v13].size);
   GetStarMapPosition_85B93(a1, &v14, &v16);
   v5 = v15 / 2;
@@ -1263,7 +1254,6 @@ void sub_83BF9()
       v9 = (int16_t)v9 - v3 / 2;
       v4 = sub_81CD3(
              stars_19306C[v2].spectralClass,
-             stars_19306C[v2].pictureType,
              stars_19306C[v2].size);
       v8 = 2 * *(int16_t *)(v4 + 6);
       v5 = ((uint8_t)byte_1992F2[v0] + 1) % v8;
@@ -1542,7 +1532,7 @@ LABEL_39:
     sub_136728(v43, v39, v18, v20, v42, v14, v44, (int)v30);
     v23 = Random_1247A0(0xAu);
     v24 = (int)(v14 + v23) % 256;
-    TogglePagesWithAudio_1077D((int)(v14 + v23) / 256, 0, 0, 0);
+    TogglePagesWithAudio_1077D((int)(v14 + v23) / 256);
     ++v38;
     v35 += v40;
     v14 = v24;
@@ -1569,7 +1559,7 @@ LABEL_39:
       v47 = dword_1BBA52 - v37;
   }
   v27 = sub_136728(v36, v37, v46, v47, v42, v24, v44, (int)v30);
-  TogglePagesWithAudio_1077D(v27, 0, 0, 0);
+  TogglePagesWithAudio_1077D(v27);
   sub_1172FC();
   byte_199F28 = 1;
   SetRandomSeed_124820(v32);
@@ -1619,40 +1609,40 @@ int DrawMainMapArea_8440E()
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_85593();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_85320();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   DrawMapStars_85550();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   for ( i = 0; i < numStars_19999A; ++i )
     sub_83741(i);
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_88CB7();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_83BF9();
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
   sub_A070F(1);
-  ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  ServiceAudioTick_FE8BE(0);
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   sub_87BAE();
-  result = ServiceAudioTick_FE8BE(0, 0, 0, 0);
+  result = ServiceAudioTick_FE8BE(0);
   if ( gameMode_199F3A )
   {
     LOBYTE(v10) = sub_83D06();
-    return ServiceAudioTick_FE8BE(0, 0, 0, 0);
+    return ServiceAudioTick_FE8BE(0);
   }
   return result;
 }
@@ -1670,7 +1660,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
   int16_t k; // bx
   int16_t v8; // si
   int v9; // ecx
-  int v10; // eax
   int v11; // [esp-8h] [ebp-60h]
   int v12; // [esp-4h] [ebp-5Ch]
   _BYTE v13[80]; // [esp+0h] [ebp-58h] BYREF
@@ -1692,7 +1681,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
       sub_85320();
       sub_88CB7();
     }
-    v1 = 22;
     SetWindow_128AB6(22, 22, 527, 421);
     EnableClipping_12B634();
     if ( byte_199BDD )
@@ -1703,7 +1691,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
       v2 = GetHString_7A990(0xDAu);
       v3 = sprintf(v13, v2, v11, v12);
       SetFontStyle_120BB5(1, dateColors);
-      v1 = 0;
       PrintRight_1210B7(639, 0, v13);
     }
     sub_83BF9();
@@ -1713,7 +1700,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
     if ( word_19995C > -1 && word_1999CA == -1 )
     {
       sub_83DEA();
-      v1 = word_19995C;
       if ( stars_19306C[word_19995C].spectralClass != 6 )
       {
         sub_87AF9(word_19995C);
@@ -1724,7 +1710,6 @@ void DrawMainScreenView_84555(_DWORD *a1)
     }
     if ( word_19C18A != -1 )
     {
-      v1 = 113 * word_19C18A;
       if ( stars_19306C[word_19C18A].spectralClass != 6 )
       {
         sub_87AF9(word_19C18A);
@@ -1773,19 +1758,16 @@ void DrawMainScreenView_84555(_DWORD *a1)
           v9 = 14 * word_1992E8[k];
           if ( sub_113F8C() == word_192FEA[v9] || word_192FE8[14 * word_1992E8[k]] == 1 )
           {
-            v1 = v8;
             sub_91349(word_1992E8[k], v8, (int16_t)a1);
           }
         }
         sub_91099(word_1992E8[k]);
       }
     }
-    v10 = selectedStar_199960;
     if ( selectedStar_199960 > -1 )
     {
-      LOWORD(v10) = selectedStar_199960;
       if ( selectedStar_199960 < numStars_19999A )
-        DrawSelectedStarLabel_879BC(v10, v1, k);
+        DrawSelectedStarLabel_879BC(k);
     }
     DisableClipping_12B65C();
     ResetWindow_128BE7();
@@ -2750,8 +2732,7 @@ void sub_85F2F()
     while ( v4 < v0 )
     {
       v8 = v4 + 1;
-      v6 = j___clock(v5, 0, v4);
-      v5 = v6 / (unsigned int)v8;
+      v6 = j___clock();
       ++v4;
     }
   }
@@ -2760,7 +2741,7 @@ void sub_85F2F()
 
 
 //----- (00085FF2) --------------------------------------------------------
-void sub_85FF2_131(int16_t a1)
+void sub_85FF2_131(void)
 {
   int16_t v1; // bx
   int16_t v2; // si
@@ -2775,7 +2756,7 @@ void sub_85FF2_131(int16_t a1)
     if ( IsTechAvailable_E412B(&players_197F98[currentPlayer_19999C], v1) )
     {
       ++v2;
-      GivePlayerTech_E4204(&players_197F98[currentPlayer_19999C], v1, a1);
+      GivePlayerTech_E4204(&players_197F98[currentPlayer_19999C], v1);
     }
     if ( ++v1 >= 204 )
     {
@@ -2831,7 +2812,7 @@ _DWORD *sub_86111()
 {
   _DWORD *result; // eax
 
-  MarkBlock_1112EC(mainPool_192ED4, 15);
+  MarkBlock_1112EC(mainPool_192ED4);
   dword_1975CC = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 15, mainPool_192ED4);
   dword_1975D0 = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 16, mainPool_192ED4);
   dword_1975B4 = (int)LbxReloadNext_126B42(aBuffer0Lbx_2, 17, mainPool_192ED4);
@@ -2855,7 +2836,6 @@ void MainScreen_86188(char *a1)
   void *v9; // eax
   int v10; // eax
   int v13; // eax
-  type_player *v14; // edx
   int v16; // eax
   int16_t v17; // dx
   int16_t v18; // bx
@@ -2877,7 +2857,7 @@ void MainScreen_86188(char *a1)
   int16_t v34; // bx
   int16_t v35; // ax
   int16_t v36; // dx
-  int v37 = 0; // edx
+  uint16_t v37 = 0; // edx
   char *v38; // eax
   int16_t v39 = 0; // eax
   int16_t v40; // ax
@@ -2943,7 +2923,6 @@ void MainScreen_86188(char *a1)
   do
   {
     v4 = (int16_t)v3;
-    v5 = (uint8_t*)stars_19306C;
     stars_19306C[v4].unknown100[0] = -1;
     ++v3;
     stars_19306C[v4].unknown100[1] = -1;
@@ -2972,14 +2951,13 @@ void MainScreen_86188(char *a1)
   mapZoom_19999E = GetMapZoomIndex_79917();
   ClearFields_11C2F0();
   v6 = ResetMainScreenFields_89F8A();
-  InitCheatCodes_81D15(v6, v3);
+  InitCheatCodes_81D15(v3);
   if ( !v87 && lastScreen_199F19 == 39 && sub_918D5(0) && byte_199F2C )
     byte_19D32C = 1;
   for ( i = 0; (int16_t)i < numStars_19999A; ++i )
   {
     v8 = (int16_t)i;
     v3 = GetStarDisplayOwner_7A1A8(i, currentPlayer_19999C);
-    v5 = (uint8_t*)stars_19306C;
     stars_19306C[v8].owner = v3;
   }
   BuildFleetMarkers_A0305();
@@ -3004,15 +2982,13 @@ void MainScreen_86188(char *a1)
       word_1999C6 = -1;
       sub_A20CD();
     }
-    v5 = 173;
-    v3 = 0;
     LoadPalette_1205E6(0, 0, 173);
     if ( lastScreen_199F19 == 36 )
     {
       SetPageOff_124D41();
       DrawMainScreen_84E9D();
       v9 = CopyOffToBack_124DEC();
-      TogglePagesWithAudio_1077D((int)v9, 0, 173, (int16_t *)a1);
+      TogglePagesWithAudio_1077D((int)v9);
       sub_124C08();
     }
     sub_81D73();
@@ -3026,7 +3002,7 @@ void MainScreen_86188(char *a1)
     if ( stardate_192FD8 == 35000 )
     {
       DeactivateHelpList_1196F7();
-      sub_8249C((int16_t *)a1);
+      sub_8249C();
       sub_6F280();
     }
     byte_190488[currentPlayer_19999C] = 1;
@@ -3063,13 +3039,12 @@ void MainScreen_86188(char *a1)
       byte_199F38 = 0;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x83D00 je epilog funkce */
     }
-    if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3) && (uint16_t)ProcessAudienceRequests_8250C((int16_t *)a1) == 1 )
+    if ( (gameMode_199F3A == 2 || gameMode_199F3A == 3) && (uint16_t)ProcessAudienceRequests_8250C() == 1 )
     {
-      v3 = 1;
       AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
       ClearFields_11C2F0();
       v10 = ResetMainScreenFields_89F8A();
-      InitCheatCodes_81D15(v10, 1);
+      InitCheatCodes_81D15(1);
       FadeOut_C5BB9();
       sub_81D73();
       if ( sub_918D5(2) )
@@ -3085,14 +3060,13 @@ void MainScreen_86188(char *a1)
     }
     byte_19C195 = -1;
     MarkTime_12C2A0();
-    v85 = GetInput_1171AB(0, v3, v5, i);
+    v85 = GetInput_1171AB(i);
     if ( (v85 & 0x8000u) != 0 && byte_19C19C )
       byte_19C19C = 0;
     if ( (v85 & 0x8000u) != 0 && byte_199F0C == 1 )
     {
       byte_199F0C = 0;
       SetMouseList_123E6C(defaultMouseList_17CF00, 1);
-      v3 = 1;
       v82 = 0;
       AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
       sub_6F280();
@@ -3101,16 +3075,15 @@ void MainScreen_86188(char *a1)
     {
       SetPageOff_124D41();
       DrawMainScreenView_84555(a1);
-      v13 = TogglePagesWithAudio_1077D(0, v3, v5, (int16_t *)a1);
+      v13 = TogglePagesWithAudio_1077D(0);
       LOWORD(v13) = word_19C162;
       v85 = v13;
     }
-    v14 = players_197F98;
     if ( (int8_t)players_197F98[currentPlayer_19999C].unknown3680[18] != -1 )
     {
       SetPageOff_124D41();
       DrawMainScreenView_84555(a1);
-      v16 = TogglePagesWithAudio_1077D(0, (int)(intptr_t)v14, v5, (int16_t *)a1);
+      v16 = TogglePagesWithAudio_1077D(0);
       LOWORD(v16) = word_19C162;
       v85 = v16;
     }
@@ -3296,22 +3269,19 @@ LABEL_115:
     sub_89183(word_199976, v85, (int16_t)v76, (int16_t *)&v74, a1);
     if ( !word_199976 )
     {
-      v5 = (int)&v81;
       v37 = sub_857F8(1, (int16_t *)&v83, &v81);
       word_19C180 = v83;
       if ( v83 != -1 )
         word_19995C = -1;
-      if ( !(_WORD)v37 )
+      if ( !v37 )
       {
-        v37 = 1;
         sub_831B1(v81, 1, (int16_t)&v81, (int16_t *)a1);
       }
     }
     if ( !word_199976 )
     {
       i = (int16_t)v85;
-      sub_825A8((int16_t)v85, &v74, v5, (int16_t)v85);
-      v37 = (int)&v74;
+      sub_825A8(v85, &v74, (int16_t)v85);
       ApplyCheatCode_82809(i, a1);
     }
     if ( (int16_t)v85 == word_19C170 && !word_199976 )
@@ -3319,7 +3289,7 @@ LABEL_115:
       v38 = GetHString_7A990(0xDEu);
       if ( g_orion150 )
         Hook150_Exit(v38, 1);   /* 1.50 86BA9: call sub_16957E, a normal end */
-      ExitWithMessage_126487(v38, v37);
+      ExitWithMessage_126487(v38);
     }
     if ( (int16_t)v85 != word_19C17C || word_199976 )
     {
@@ -3330,8 +3300,6 @@ LABEL_115:
       }
       else if ( (uint8_t)gameMode_199F3A > 1u )
       {
-        v5 = 3;
-        v37 = (int)v71;
         strcpy(v71, GetHString_7A990(0x20u));   /* the 1.50 change is in sub_89183 (894C8) */
         a1 = v71;
         ShowMessageByType_7A25F(&byte_199F28, (int)v71, 3);
@@ -3355,7 +3323,7 @@ LABEL_115:
         ClearFields_11C2F0();
         SetPageOff_124D41();
         v39 = DrawMainScreen_84E9D();
-        TogglePagesWithAudio_1077D(0, v37, v5, (int16_t *)a1);
+        TogglePagesWithAudio_1077D(0);
       }
       currentScreen_199A08 = 4;
       returnScreen_199A10 = 0;
@@ -3379,9 +3347,8 @@ LABEL_115:
       nullsub_14(v85);
       byte_19C198 = 1;
       byte_199F2D = 0;
-      v37 = 0;
       word_1999DE = -1000;
-      sub_83411(&v74, 0, v5);
+      sub_83411(&v74, 0);
     }
     if ( (int16_t)v85 == word_19C172 && !word_199976 )
     {
@@ -3430,7 +3397,7 @@ LABEL_115:
       SetPageOff_124D41();
       DrawMainScreen_84E9D();
       v41 = CopyOffToBack_124DEC();
-      TogglePagesWithAudio_1077D((int)v41, v37, v5, (int16_t *)a1);
+      TogglePagesWithAudio_1077D((int)v41);
       sub_124C08();
       if ( sub_918D5(2) )
         byte_19C1A2 = 1;
@@ -3441,7 +3408,6 @@ LABEL_115:
     {
       if ( players_197F98[currentPlayer_19999C].totalFreighters <= 0 )
       {
-        v5 = 3;
         strcpy(v70, GetHString_7A990(0xDFu));
         a1 = v70;
         ShowMessageByType_7A25F(&byte_199F28, (int)v70, 3);
@@ -3473,10 +3439,10 @@ LABEL_197:
       DrawMainScreen_84E9D();
       CopyOffToBack_124DEC();
       sub_124C08();
-      v43 = TogglePagesWithAudio_1077D(0, 1, v5, (int16_t *)a1);
-      TaxRatePopup_CC20B(v43, 1, (int *)v5, i);
+      v43 = TogglePagesWithAudio_1077D(0);
+      TaxRatePopup_CC20B(i);
       v85 = -1;
-      UpdatePlayerColonies_E2D72(currentPlayer_19999C, (int)a1);
+      UpdatePlayerColonies_E2D72(currentPlayer_19999C);
       v74 = 1;
       byte_19C18F = 0;
       currentScreen_199A08 = 0;
@@ -3488,7 +3454,6 @@ LABEL_207:
       do
       {
         v45 = v44;
-        v5 = (uint8_t*)stars_19306C;
         stars_19306C[v45].unknown100[0] = -1;
         ++v44;
         stars_19306C[v45].unknown100[1] = -1;
@@ -3574,7 +3539,6 @@ LABEL_207:
           mapOriginY_199990 = mapMaxY_199A0A - v55;
         }
         v56 = mapOriginX_19998C - v48;
-        v5 = 1;
         byte_199F28 = 1;
         sub_8590A(v56, mapOriginY_199990 - v49, 1);
       }
@@ -3593,13 +3557,12 @@ LABEL_207:
         sub_124B65();
         SetPageOff_124D41();
         DrawMainScreen_84E9D();
-        MarkBlock_1112EC(mainPool_192ED4, 401);
+        MarkBlock_1112EC(mainPool_192ED4);
         v46 = GetPictureBufferSize_12DAA4(507, 401);
         dword_19C150 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v46);
         sub_12E148(22, 22, 527, 421, (int)(intptr_t)dword_19C150);
         i = 421;
-        v5 = 527;
-        ReleaseBlock_1113CC(mainPool_192ED4, 22);
+        ReleaseBlock_1113CC(mainPool_192ED4);
         ShadeRectClipped_90006(22, 22, 527, 421);
         CopyOffToBack_124DEC();
         sub_124C08();
@@ -3628,7 +3591,7 @@ LABEL_207:
         sub_1172D4();
         ClearFields_11C2F0();
         v62 = ResetMainScreenFields_89F8A();
-        InitCheatCodes_81D15(v62, v3);
+        InitCheatCodes_81D15(v3);
       }
       else
       {
@@ -3647,7 +3610,7 @@ LABEL_207:
         SetPageOff_124D41();
         DrawMainScreenView_84555(a1);
       }
-      TogglePagesWithAudio_1077D(0, v3, v5, (int16_t *)a1);
+      TogglePagesWithAudio_1077D(0);
     }
     if ( sub_918D5(2) )
     {
@@ -3679,13 +3642,13 @@ void sub_87644(int a1, int a2, int16_t *a3)
     v4 = DrawMainScreen_84E9D();
   else
     DrawMainScreenView_84555(a3);
-  TogglePagesWithAudio_1077D(0, 0, 639, a3);
+  TogglePagesWithAudio_1077D(0);
   sub_124C08();
 }
 
 
 //----- (00087698) --------------------------------------------------------
-void sub_87698(int a1, int a2, int16_t *a3)
+void sub_87698(int a1, int a2)
 {
   int16_t v4 = 0; // eax
 
@@ -3694,7 +3657,7 @@ void sub_87698(int a1, int a2, int16_t *a3)
   SetPageOff_124D41();
   Fill_128C32(0, 0, 639, 479, 0);
   v4 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, 0, 639, a3);
+  TogglePagesWithAudio_1077D(0);
   sub_124C08();
   byte_199F28 = 1;
 }
@@ -3862,7 +3825,7 @@ int sub_87768( int16_t a1, char a2, int a3, int a4)
 
 
 //----- (000879BC) --------------------------------------------------------
-void DrawSelectedStarLabel_879BC(int a1, int a2, unsigned int a3)
+void DrawSelectedStarLabel_879BC(unsigned int a3)
 {
   int v3; // edx
   int16_t v4; // cx
@@ -4441,7 +4404,6 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
   int v9; // eax
   int16_t *v10; // eax
   int v11; // ecx
-  int v12; // edx
   _WORD v14[8]; // [esp+0h] [ebp-58h] BYREF
   _BYTE v15[8]; // [esp+10h] [ebp-48h] BYREF
   char v16[8]; // [esp+18h] [ebp-40h] BYREF
@@ -4484,14 +4446,13 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
     GetFontCurrentColors_8F625((int)v15);
     SetFontCharSpacing_120E8C(1);
     v8 = v29;
-    MarkBlock_1112EC(mainPool_192ED4, v6);
+    MarkBlock_1112EC(mainPool_192ED4);
     v17 = v23;
     v9 = GetPictureBufferSize_12DAA4(v23, v8);
     v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
     *a3 = v10;
     CreateBlankPicture_12D8F5(v17, v8, v10);
     v11 = (int)*a3;
-    v12 = 0;
     v28 = 0;
     PrintToBitmap_122A6E(0, 0, v19, v11);
     do
@@ -4501,14 +4462,13 @@ char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
       {
         sub_8F4CA(v14[v28], v26, (int16_t *)&v20, &v22, &v27, &v21, v19);
         sub_79138(v18, HIWORD(fontIndex_1B61E4), v16, 0);
-        v12 = v24;
         sub_8FE88(v5, v24, v5 + v20, v21, (int)v15, (int)v16, 8, *a3);
         v5 += v20;
       }
       ++v28;
     }
     while ( v28 < 8 );
-    ReleaseBlock_1113CC(mainPool_192ED4, v12);
+    ReleaseBlock_1113CC(mainPool_192ED4);
   }
   return v30;
 }
@@ -4543,15 +4503,15 @@ void sub_88CB7()
 
 
 //----- (00088D39) --------------------------------------------------------
-int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
+int16_t sub_88D39( int a1, int16_t *a4)
 {
   int v4 = 0; // eax
   int16_t result; // ax
   int16_t v6; // ax
   int16_t v7 = 0; // eax
-  int v8; // eax
+  int16_t v8; // eax
   int16_t v9; // dx
-  int v10; // ebx
+  int16_t v10; // ebx
   bool v11; // edx
 
   if ( a1 )
@@ -4559,7 +4519,7 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
     FadeOut_C5BB9();
     SetPageOff_124D41();
     LOBYTE(v4) = Fill_128C32(0, 0, 649, 479, 0);
-    TogglePagesWithAudio_1077D(0, 0, 649, a4);
+    TogglePagesWithAudio_1077D(0);
     sub_124B65();
     SetPageOff_124D41();
     DrawMainScreenFrame_84A95(1);
@@ -4577,7 +4537,7 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
   {
     SetPageOff_124D41();
     v7 = DrawMainScreen_84E9D();
-    TogglePagesWithAudio_1077D(0, a2, a3, a4);
+    TogglePagesWithAudio_1077D(0);
     result = sub_918D5(2);
     if ( result )
     {
@@ -4590,7 +4550,7 @@ int16_t sub_88D39( int a1, int a2, int a3, int16_t *a4)
       v11 = v9 != currentPlayer_19999C;
       sub_71B0E(v10, v11);
       DrawMainScreenView_84555(a4);
-      return TogglePagesWithAudio_1077D(0, v11, v10, a4);
+      return TogglePagesWithAudio_1077D(0);
     }
   }
   return result;
@@ -4823,7 +4783,7 @@ void sub_89183(int a1, int16_t a2, int16_t a3, int16_t *a4, char *a5)
            reconstructible statically. The port used an undefined local and
            a phantom pointer; zeros are the safe equivalent (the same call
            shape already appears as TogglePagesWithAudio_1077D(0, 0, 0, 0) elsewhere). */
-        TogglePagesWithAudio_1077D(0, 0, 0, 0);
+        TogglePagesWithAudio_1077D(0);
         sub_91ABC();
         goto LABEL_67;
       }
@@ -5372,7 +5332,7 @@ void CenterMapOnPoint_89DF9( int16_t a1, int16_t a2)
       ++v13;
       DrawMainScreenFrame_84A95(0);
       DrawMainScreenView_84555((_DWORD *)(intptr_t)v6);   /* 0x89F32: edi = y */
-      TogglePagesWithAudio_1077D(0, (int)&mapOriginY_199990, v4, (int16_t *)(intptr_t)v6);
+      TogglePagesWithAudio_1077D(0);
     }
     word_199988 = -1;
     SetPageOff_124D41();
@@ -5701,7 +5661,7 @@ void sub_8A571()
           ShowMessageByType_7A25F(&byte_199F28, (int)v2, 3);
           SetPageOff_124D41();
           v1 = DrawMainScreen_84E9D();
-          TogglePagesWithAudio_1077D(0, (int)v2, 3, v5);
+          TogglePagesWithAudio_1077D(0);
           players_197F98[currentPlayer_19999C].unknown3702[0] |= 1 << v6;
         }
       }
@@ -5736,7 +5696,7 @@ void sub_8A6C2()
   }
   else
   {
-    ServiceAudioTick_FE8BE(0, 0, 0, 0);
+    ServiceAudioTick_FE8BE(0);
     byte_19C1A0 = 0;
     byte_19C1A2 = 0;
     byte_19C18E = 1;
@@ -5744,13 +5704,13 @@ void sub_8A6C2()
     sub_124C08();
     SetMouseList_123E6C(unk_17CF4A, 1);
     FadeOut_C5BB9();
-    ServiceAudioTick_FE8BE(0, 0, 0, 0);
+    ServiceAudioTick_FE8BE(0);
     v3 = LoadPalette_1205E6(0, 0, 255);
-    ServiceAudioTick_FE8BE(v3, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v3);
     v4 = SetPaletteDarkness_132C80(100);
-    ServiceAudioTick_FE8BE(v4, 0, 0, 0);
+    ServiceAudioTick_FE8BE(v4);
     v5 = sub_81D73();
-    v6 = ServiceAudioTick_FE8BE(v5, 0, 0, 0);
+    v6 = ServiceAudioTick_FE8BE(v5);
     if ( v1 )
     {
       v7 = 0;
@@ -5759,16 +5719,16 @@ void sub_8A6C2()
         byte_199BE0 = 0;
         v7 = 1;
       }
-      ServiceAudioTick_FE8BE(v6, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v6);
       sub_83669(word_192FDE[0]);
       if ( v7 )
         byte_199BE0 = 1;
     }
     v8 = SetPageOff_124D41();
-    v9 = DrawMainScreen_84E9D(v8);
-    ServiceAudioTick_FE8BE(v9, 0, 0, 0);
+    v9 = DrawMainScreen_84E9D();
+    ServiceAudioTick_FE8BE(v9);
     v10 = ClearPaletteChanged_131922(0, 255);
-    TogglePagesWithAudio_1077D(v10, 0, 0, 0);
+    TogglePagesWithAudio_1077D(v10);
     SetMouseList_123E6C(defaultMouseList_17CF00, 1);
     if ( byte_199F38 && !sub_918D5(2) )
     {
@@ -5777,7 +5737,7 @@ void sub_8A6C2()
     else
     {
       FadeIn_C5C44();
-      ServiceAudioTick_FE8BE(0, 0, 0, 0);
+      ServiceAudioTick_FE8BE(0);
     }
     byte_199F38 = 0;
     sub_1172FC();
@@ -5830,7 +5790,7 @@ void sub_8A84B(char *a1, int16_t *a2)
   int16_t v4; // ax
 
   *a1 = 0;
-  sub_8B17B(a1, (int)a1, a2);
+  sub_8B17B(a1, a2);
   if ( word_199A0E != 1 )
   {
     AllocMainScreenBuffers_82348();
@@ -5880,9 +5840,9 @@ void sub_8A84B(char *a1, int16_t *a2)
 
 
 //----- (0008A97A) --------------------------------------------------------
-int sub_8A97A(int16_t *a1)
+int sub_8A97A(void)
 {
-  int v1; // ebx
+  uint8_t v1; // ebx
   int i; // edx
   int16_t v3 = 0; // eax
   int16_t *v4; // edi
@@ -5907,13 +5867,13 @@ int sub_8A97A(int16_t *a1)
   i = 0;
   Fill_128C32(0, 0, 639, 479, 0);
   v3 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, 0, 639, a1);
+  TogglePagesWithAudio_1077D(0);
   sub_1172FC();
   v4 = (int16_t *)sub_C8D49(v8);   /* wave 184: 8AA2F movsx eax, si */
   if ( (int16_t)v4 > -1 )
   {
     LOBYTE(v1) = 0;
-    for ( i = 0; (int16_t)i < word_199BB8 && !(_BYTE)v1; ++i )
+    for ( i = 0; (int16_t)i < word_199BB8 && !v1; ++i )
     {
       v5 = GetFleetFirstShip_78013(i);
       if ( ships_197F9C[v5].design.type == 4 )
@@ -5921,7 +5881,7 @@ int sub_8A97A(int16_t *a1)
         LOBYTE(v1) = 1;
       }
     }
-    if ( (_BYTE)v1 )
+    if ( v1 )
     {
       v9 = sub_E607F((int16_t)(intptr_t)v4, currentPlayer_19999C);   /* 8AA8E */
       i = (uint8_t*)ships_197F9C;
@@ -5937,7 +5897,7 @@ int sub_8A97A(int16_t *a1)
     SetPageOff_124D41();
     DrawMainScreenFrame_84A95(1);
     DrawMainScreenView_84555(v4);
-    TogglePagesWithAudio_1077D(0, i, v1, v4);
+    TogglePagesWithAudio_1077D(0);
     LoadShipColorPalette_585E0(currentPlayer_19999C, i);
     word_193016 = 1;
     BuildFleetMarkers_A0305();
@@ -5960,7 +5920,7 @@ void ChooseStarOnMap_8AB6D()
 {
   int16_t *v0; // edi
   int v1; // ecx
-  int v2; // ebx
+  int16_t v2; // ebx
   int i; // edx
   int16_t v4; // si
   void *v6; // eax
@@ -5975,7 +5935,7 @@ void ChooseStarOnMap_8AB6D()
   sub_822AF();
   DisableClipping_12B65C();
   ResetWindow_128BE7();
-  v9 = AddHotKey_114C72(asc_1797E0, 22);
+  v9 = AddHotKey_114C72(asc_1797E0);
   v10 = AddHiddenField_11438B(22, 22, 506, 400, byte_1797E2, 41);
   v0 = (int16_t *)AddHiddenField_11438B(0, 0, 639, 479, byte_1797E2, 0);
   AssignAutoFunction_1191CA(DrawChooseStarOnMap_8AF4E, 2);
@@ -5989,8 +5949,6 @@ void ChooseStarOnMap_8AB6D()
   ShadeRectClipped_90006(0, 0, 639, 21);
   ShadeRectClipped_90006(527, 0, 639, 479);
   v1 = 479;
-  v2 = 527;
-  i = 421;
   v4 = 0;
   ShadeRectClipped_90006(21, 421, 527, 479);
   CopyOffToBack_124DEC();
@@ -5998,38 +5956,38 @@ void ChooseStarOnMap_8AB6D()
   while ( !v4 )
   {
     MarkTime_12C2A0();
-    v2 = GetInput_1171AB(0, i, v2, v1);
+    v2 = GetInput_1171AB(v1);
     word_1999BC = (uint16_t)GetHoverField_114177();
     if ( word_199836 == -1 )
       v6 = &unk_1821CC;
     else
       v6 = &unk_182208;
     SetMouseList_123E6C(v6, 5);
-    v1 = (int16_t)v2;
+    v1 = v2;
     for ( i = 0; (int16_t)i < numStars_19999A; ++i )
     {
-      if ( (int16_t)v2 == word_190208[(int16_t)i] )
+      if ( v2 == word_190208[(int16_t)i] )
       {
         word_199836 = i;
       }
-      else if ( -word_190208[(int16_t)i] == (int16_t)v2 )
+      else if ( -word_190208[(int16_t)i] == v2 )
       {
         v4 = 1;
       }
     }
     if ( (_WORD)v2 == (_WORD)v0
-      || (i = -(int16_t)v0, (int16_t)v2 == i)
-      || (i = -v10, (int16_t)v2 == i)
-      || (int16_t)v2 == -1009
-      || (int16_t)v2 == v9 )
+      || (i = -(int16_t)v0, v2 == i)
+      || (i = -v10, v2 == i)
+      || v2 == -1009
+      || v2 == v9 )
     {
       v4 = 1;
     }
     if ( !v4 )
     {
       v7 = SetPageOff_124D41();
-      DrawChooseStarOnMap_8AF4E(v7);
-      TogglePagesWithAudio_1077D(0, i, v2, v0);
+      DrawChooseStarOnMap_8AF4E();
+      TogglePagesWithAudio_1077D(0);
     }
     ReleaseTime_12C2C6(1);
   }
@@ -6090,9 +6048,9 @@ void sub_8AD82(int16_t *a1)
     sub_8F055((506 - v3) / 2 + 21, (400 - v4) / 2 + 21, v3, v4, v11[1]);
     v5 = (int16_t *)((400 - v4) / 2 + 27);
     v6 = Print_1212B3((506 - v3) / 2 + 29, (int16_t)v5, v10);
-    TogglePagesWithAudio_1077D(v6, (int16_t)v5, (int)v10, v5);
+    TogglePagesWithAudio_1077D(v6);
     sub_1172FC();
-    sub_83411(&v12, 1, (int)v10);
+    sub_83411(&v12, 1);
   }
   byte_19C1A1 = 0;
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8AB3C je epilog funkce */
@@ -6100,8 +6058,9 @@ void sub_8AD82(int16_t *a1)
 
 
 //----- (0008AF4E) --------------------------------------------------------
-void DrawChooseStarOnMap_8AF4E(int16_t a1)
+void DrawChooseStarOnMap_8AF4E(void)
 {
+  int16_t a1;
   int v1; // ecx
   int v2; // eax
   int v3; // ebx
@@ -6174,7 +6133,7 @@ void DrawChooseStarOnMap_8AF4E(int16_t a1)
 
 
 //----- (0008B17B) --------------------------------------------------------
-void sub_8B17B(char *a1, int a2, int16_t *a3)
+void sub_8B17B(char *a1, int16_t *a3)
 {
   int16_t v4 = 0; // eax
   char v5; // al
@@ -6195,7 +6154,7 @@ void sub_8B17B(char *a1, int a2, int16_t *a3)
       {
         SetPageOff_124D41();
         v4 = DrawMainScreen_84E9D();
-        TogglePagesWithAudio_1077D(0, 1, a2, a3);
+        TogglePagesWithAudio_1077D(0);
       }
       else
       {
@@ -6243,7 +6202,6 @@ void sub_8B2DE()
   int16_t *v0; // eax
   int16_t *v1; // edi
   int v2; // ecx
-  int v3; // ebx
   int16_t v4 = 0; // eax
   int i; // edx
   int16_t v7; // si
@@ -6268,10 +6226,9 @@ void sub_8B2DE()
   sub_1172D4();
   SetPageOff_124D41();
   v2 = 479;
-  v3 = 639;
   Fill_128C32(0, 0, 639, 479, 0);
   v4 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, 0, 639, v1);
+  TogglePagesWithAudio_1077D(0);
   sub_1172FC();
   i = 1;
   v7 = StarSystemPopup_C8DB8((int16_t)v1, 1);   /* wave 172: asm 0x8B3A9 `mov esi, eax` */
@@ -6281,7 +6238,6 @@ void sub_8B2DE()
     for ( i = 0; (int16_t)i < word_199BB8 && !(_BYTE)v2; ++i )
     {
       v8 = GetFleetFirstShip_78013(i);
-      v3 = 129 * v8 + (uint8_t*)ships_197F9C;
       if ( ships_197F9C[v8].design.type == 1 )
       {
         LOBYTE(v2) = 1;
@@ -6294,7 +6250,6 @@ void sub_8B2DE()
         v12 = 1;
       i = currentPlayer_19999C;
       sub_E6071(v7, currentPlayer_19999C);
-      v3 = (uint8_t*)ships_197F9C;
       ships_197F9C[v11].status = 5;
       if ( word_199BB8 == 1 )
         v13 = 1;
@@ -6306,9 +6261,8 @@ void sub_8B2DE()
   {
     i = (int)&byte_199F28;
     word_199830 = (int16_t)v1;
-    v3 = 0;
     word_199832 = sub_783ED(v7);
-    ShowColonyBuilt_B9802((int)&byte_199F28, v2, v1);
+    ShowColonyBuilt_B9802(v2);
     BeginScreen_8F1C4((void (*)(int, int))DrawMainScreen_84E9D, &byte_199F28, 0);
   }
   if ( !v13 )
@@ -6316,7 +6270,7 @@ void sub_8B2DE()
     SetPageOff_124D41();
     DrawMainScreenFrame_84A95(1);
     DrawMainScreenView_84555(v1);
-    TogglePagesWithAudio_1077D(0, i, v3, v1);
+    TogglePagesWithAudio_1077D(0);
     LoadShipColorPalette_585E0(currentPlayer_19999C, i);
     word_193016 = 1;
     BuildFleetMarkers_A0305();
@@ -6355,7 +6309,6 @@ void ScrapFreightersDialog_8B519()
   int v13; // eax
   int16_t v14; // cx
   int v15; // eax
-  type_player *v16; // edi
   int v17; // [esp-10h] [ebp-26Ch]
   char *v18; // [esp-Ch] [ebp-268h]
   char *v19; // [esp-4h] [ebp-260h]
@@ -6378,7 +6331,7 @@ void ScrapFreightersDialog_8B519()
     SetPageOff_124D41();
     Fill_128C32(0, 0, 639, 479, 0);
     v2 = DrawMainScreen_84E9D();
-    TogglePagesWithAudio_1077D(0, 0, 639, (int16_t *)1);
+    TogglePagesWithAudio_1077D(0);
     sub_1172FC();
     v3 = GetHString_7A990(0xEDu);
     v4 = SliderPopup_C9EB0(0, v1, (int)v3, 0, (int16_t *)1, 0);
@@ -6419,9 +6372,8 @@ void ScrapFreightersDialog_8B519()
         LOWORD(v13) = 0;
       v14 = v13;
       v15 = currentPlayer_19999C;
-      v16 = players_197F98;
       players_197F98[currentPlayer_19999C].totalFreighters = v14;
-      UpdatePlayerColonies_E2D72(v15, (int)(intptr_t)v16);
+      UpdatePlayerColonies_E2D72(v15);
     }
   }
   else
@@ -6465,11 +6417,10 @@ int sub_8B7A5(int16_t *a1)
   ResetMapFields_91A40();
   sub_1172D4();
   SetPageOff_124D41();
-  v3 = 639;
   v4 = 0;
   Fill_128C32(0, 0, 639, 479, 0);
   v5 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, 0, 639, a1);
+  TogglePagesWithAudio_1077D(0);
   sub_1172FC();
   v6 = sub_C8D3C(v2);   /* wave 184: 8B860 cwde - the result was dropped */
   if ( v6 > -1 )
@@ -6496,7 +6447,7 @@ int sub_8B7A5(int16_t *a1)
     SetPageOff_124D41();
     DrawMainScreenFrame_84A95(1);
     DrawMainScreenView_84555(a1);
-    TogglePagesWithAudio_1077D(0, v4, v3, a1);
+    TogglePagesWithAudio_1077D(0);
     LoadShipColorPalette_585E0(currentPlayer_19999C, v4);
     word_193016 = 1;
     v10 = sub_789D4();   /* vlna 158 */
@@ -6586,7 +6537,7 @@ LABEL_14:
 
 
 //----- (0008BAB9) --------------------------------------------------------
-int16_t sub_8BAB9(int16_t *a1)
+int16_t sub_8BAB9(void)
 {
   int16_t v1 = 0; // eax
   int16_t result; // ax
@@ -6599,7 +6550,7 @@ int16_t sub_8BAB9(int16_t *a1)
   SetPageOff_124D41();
   Fill_128C32(0, 0, 639, 479, 0);
   v1 = DrawMainScreen_84E9D();
-  TogglePagesWithAudio_1077D(0, 0, 639, a1);
+  TogglePagesWithAudio_1077D(0);
   sub_1172FC();
   sub_E2644(currentPlayer_19999C);
   result = returnScreen_199A10;

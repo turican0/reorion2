@@ -253,7 +253,7 @@ void sub_91099( int16_t a1)
       }
       else
       {
-        ShowStarSystemPanel_A4FBE(v2 * 2, 0, v1);
+        ShowStarSystemPanel_A4FBE();
       }
     }
   }
@@ -784,17 +784,17 @@ char sub_91B0B()
 
 
 //----- (00091B89) --------------------------------------------------------
-void DrawInboxScreen_91B89(int64_t a1, int a2, int16_t *a3)
+void DrawInboxScreen_91B89(int64_t a1)
 {
   _DWORD *v3; // eax
 
   if ( word_19994C )
   {
-    v3 = ReleaseBlock_1113CC(mainPool_192ED4, SHIDWORD(a1));
-    a1 = InboxScreen_91BD4(v3, 0);
+    v3 = ReleaseBlock_1113CC(mainPool_192ED4);
+    a1 = InboxScreen_91BD4();
     word_19994C = 0;
   }
-  ServiceAudioTick_FE8BE(a1, SHIDWORD(a1), a2, a3);
+  ServiceAudioTick_FE8BE(a1);
 }
 
 
@@ -806,12 +806,10 @@ char sub_91BB4(char *a1, int16_t a2, int16_t a3, char *a4, int16_t a5, int16_t a
 
 
 //----- (00091BD4) --------------------------------------------------------
-int InboxScreen_91BD4(int a1, int16_t *a2)
+int InboxScreen_91BD4(void)
 {
   _DWORD *v2; // eax
-  int v3; // ebx
   void *v4; // eax
-  int v5 = 0; // edx
   int16_t v6; // dx
   int16_t v7; // bx
   uint16_t v8; // ax
@@ -819,7 +817,7 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   int v10; // kr00_4
   int v11; // edx
   int16_t v12; // ebx
-  int v13; // edx
+  int16_t v13; // edx
   void *v14; // eax
   uint16_t v15; // ax
   uint16_t v16; // ax
@@ -828,24 +826,21 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   int16_t v20; // [esp+8h] [ebp-4h]
 
   ClearFields_11C2F0();
-  MarkBlock_1112EC(mainPool_192ED4, a1);
+  MarkBlock_1112EC(mainPool_192ED4);
   v2 = LbxReloadNext_126B42(aInboxLbx, 0, mainPool_192ED4);
-  HIWORD(v5) = 0;
-  v3 = (int)(intptr_t)mainPool_192ED4;
   dword_19C334 = (int)v2;
   dword_19C330 = (int)LbxReloadNext_126B42(aInboxLbx, 1, mainPool_192ED4);
   SetPageOff_124D41();
   sub_119300();
   v4 = CopyOffToBack_124DEC();
-  TogglePagesWithAudio_1077D((int)v4, 1, v3, a2);
+  TogglePagesWithAudio_1077D((int)v4);
   sub_124C08();
   SetPageOff_124D41();
-  LOWORD(v5) = *(_WORD *)dword_19C334;
   v19 = *(_WORD *)dword_19C334;
   if ( byte_19C386 )
   {
-    RemapPicture_133C9C(dword_19C334, v5);
-    RemapPicture_133C9C(dword_19C330, v5);
+    RemapPicture_133C9C(dword_19C334);
+    RemapPicture_133C9C(dword_19C330);
     sub_12B7E1(word_19C391, word_19C393, (_WORD *)dword_19C334);
     sub_12B726(dword_19C330);
     sub_12B7E1(word_19C389, word_19C38B, (_WORD *)dword_19C330);
@@ -882,14 +877,14 @@ int InboxScreen_91BD4(int a1, int16_t *a2)
   v10 = v19 - (int16_t)GetStringWidth_12066F(byte_19C348);
   v11 = word_19C384;
   v12 = word_19C391 + v10 / 2;
-  v13 = (int16_t)(word_19C387 + (v11 - GetFontHeight_122259()) / 2);
+  v13 = word_19C387 + (v11 - GetFontHeight_122259()) / 2;
   // PORT (vlna 73): `unk_19C348` je TATAZ adresa jako `byte_19C348` (v asm
   // `mov ebx, offset byte_194348`), jen ji IDA v tomhle miste pojmenovala
   // jinak. V portu to byl samostatny prazdny symbol, takze se nadpis
   // dialogu (napr. "Enter Ruler Name") nikdy nevypsal.
   Print_1212B3(v12, v13, byte_19C348);
   v14 = CopyOffToBack_124DEC();
-  TogglePagesWithAudio_1077D((int)v14, v13, (int)byte_19C348, (int16_t *)&byte_19C340);
+  TogglePagesWithAudio_1077D((int)v14);
   SetPageOff_124D41();
   byte_19C340[0] = 1;   /* vlna 81: asm `mov byte_194340, 1` */
   if ( byte_19C386 )
@@ -941,7 +936,6 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
   int16_t v7; // ax
   int v8; // ebx
   int v9; // edx
-  char *v10; // edi
   unsigned int v11; // kr0C_4
   int v12; // ecx
   int v13; // eax
@@ -1007,26 +1001,22 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
   }
   qmemcpy(&unk_19C338, BuildColorRamp_8E5C5(3u, v9, v8), 8u);
   v11 = strlen(byte_19C39D) + 1;
-  v10 = &byte_19C39D[v11];
   v12 = v11 - 1;
   if ( v11 - 1 < 0x64 )
   {
     strcpy(v21, byte_19C39D);
-    v10 = v21;
   }
   else
   {
-    v8 = 100;
-    v9 = (int)byte_19C39D;
     strncpy(v21, byte_19C39D, 100);
     v21[99] = 0;
   }
-  v13 = InboxScreen_91BD4(v9, (int16_t *)v10);
+  v13 = InboxScreen_91BD4();
   LOBYTE(v12) = 1;
   v14 = byte_19C39D;
   while ( !v23 )
   {
-    v13 = GetInput_1171AB(v13, v9, v8, v12);
+    v13 = GetInput_1171AB(v12);
     v9 = v13;
     if ( (int16_t)v13 == word_19C401 )
     {
@@ -1053,23 +1043,21 @@ char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, i
     {
       SetPageOff_124D41();
       FlicSetFrame_12B753(dword_19C330, 1);
-      v8 = dword_19C330;
-      v9 = word_19C38B;
       v15 = sub_12B7E1(word_19C389, word_19C38B, (_WORD *)dword_19C330);
 LABEL_29:
       if ( word_19994C )
       {
-        ReleaseBlock_1113CC(mainPool_192ED4, v9);
-        v15 = InboxScreen_91BD4(v9, (int16_t *)v14);
+        ReleaseBlock_1113CC(mainPool_192ED4);
+        v15 = InboxScreen_91BD4();
         word_19994C = 0;
       }
-      ServiceAudioTick_FE8BE(v15, v9, v8, (int16_t *)v14);
-      v13 = TogglePagesWithAudio_1077D(0, v9, v8, (int16_t *)v14);
+      ServiceAudioTick_FE8BE(v15);
+      v13 = TogglePagesWithAudio_1077D(0);
     }
   }
   TrimString_13303E((int)byte_19C39D);
   strcpy(a1, byte_19C39D);
-  ReleaseBlock_1113CC(mainPool_192ED4, v9);
+  ReleaseBlock_1113CC(mainPool_192ED4);
   ClearFields_11C2F0();
   DeactivateAutoFunction_119281();
   RestoreHelpList_6FCCE();

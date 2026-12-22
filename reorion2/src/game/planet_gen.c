@@ -259,17 +259,19 @@ char RollPlanetMinerals_8C05B( int16_t a1)
 
 
 //----- (0008C099) --------------------------------------------------------
-void sub_8C099(int a1, unsigned int a2)
+void sub_8C099(unsigned int a2)
 {
+  int16_t a2_w; // low word of a2
   int16_t v2; // si
   int16_t v3; // ecx
   _WORD *v4; // eax
   int v5; // edx
-  int v6 = 0; // ebx
-  int i; // edx
+  int16_t v6 = 0; // ebx
+  int16_t i; // edx
   int16_t v8; // si
   int16_t v9; // ebx
   int v10; // edx
+  int16_t v10_w; // low word of v10
   int16_t v11; // ebx
   int v12; // eax
   int v13; // ebx
@@ -321,20 +323,18 @@ void sub_8C099(int a1, unsigned int a2)
   // spadla v uklidovem retezu (zmereno: sub_8C099 -> AllocateNextBlock_110D3C ->
   // AbortBlockTooSmall_110F3A -> ShutdownSystems_113DBD). Trida chyby je v prirucce jako
   // "Konstanta jako navesti".
-  MarkBlock_1112EC(mainPool_192ED4, 120000);
+  MarkBlock_1112EC(mainPool_192ED4);
   v43 = 0;
   v39 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 120000);
   v2 = 6;
   v36 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 40000);
   v3 = 0;
   v35 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 20000);
-  ServiceAudioTick_FE8BE((int)v35, 20000, a1, (int16_t *)a2);
+  ServiceAudioTick_FE8BE((int)v35);
   do
   {
-    HIWORD(v6) = HIWORD(dword_192EF0);
     v4 = LbxReload_126AFD(aStarbgLbx_0, v2, dword_192EF0);
     v5 = v3;
-    LOWORD(v6) = *v4;
     v31[v3] = *v4;
     v2 += 4;
     ++v3;
@@ -343,21 +343,21 @@ void sub_8C099(int a1, unsigned int a2)
   while ( v3 < 12 );
   for ( i = 0; ; ++i )
   {
-    if ( (int16_t)i >= (uint8_t)byte_199F0D )
+    if ( i >= (uint8_t)byte_199F0D )
       break;
-    ServiceAudioTick_FE8BE(0, i, v6, (int16_t *)a2);
+    ServiceAudioTick_FE8BE(0);
     v6 = 0;
     do
     {
       v8 = Random_1247A0(0xCu) - 1;
       if ( !v32[v8] )
         a2 = 1;
-      if ( (int16_t)++v6 > 240 )
+      if ( ++v6 > 240 )
         a2 = 1;
     }
     while ( !(_WORD)a2 );
-    v33[(int16_t)i] = v8;
-    ServiceAudioTick_FE8BE((int16_t)i, i, v6, (int16_t *)a2);
+    v33[i] = v8;
+    ServiceAudioTick_FE8BE(i);
   }
   v9 = v45;
   v10 = ScaleToMapScale_7926C(165);
@@ -371,7 +371,7 @@ void sub_8C099(int a1, unsigned int a2)
   while ( 1 )
   {
     ++v43;
-    ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
+    ServiceAudioTick_FE8BE(0);
     if ( v43 > 100 )
       break;
     memset(v32, 0, sizeof(v32));
@@ -379,7 +379,7 @@ void sub_8C099(int a1, unsigned int a2)
     memset(v39, 0, 120000);
     memset(v36, 0, 40000);
     v15 = memset(v35, 0, 20000);
-    ServiceAudioTick_FE8BE(v15, 0, 20000, (int16_t *)a2);
+    ServiceAudioTick_FE8BE(v15);
     v40 = Random_1247A0((int16_t)(506 - v31[0]));
     a2 = Random_1247A0((int16_t)(400 - v30[0]));
     v16 = v40;
@@ -397,10 +397,9 @@ void sub_8C099(int a1, unsigned int a2)
       goto LABEL_40;
     v37 = (v45 + v48) * (v45 + v48);
     v38 = (v45 + v49) * (v45 + v49) + v37;
-    v13 = 10;
     v41 = 0;
     v20 = sub_8E341(v16, a2, 10, 10, v51, v47, v38, (int)v39, (int16_t *)&v41, 30000);
-    ServiceAudioTick_FE8BE(0, (int16_t)a2, 10, (int16_t *)a2);
+    ServiceAudioTick_FE8BE(0);
     if ( (uint8_t)byte_199F0D <= v41 )
     {
       v10 = (int)v36;
@@ -411,24 +410,23 @@ void sub_8C099(int a1, unsigned int a2)
       *(_WORD *)(v10 + 2) = a2;
       v44 = 0;
       *v21 = 1;
-      ServiceAudioTick_FE8BE((int)v21, v10, 10, (int16_t *)a2);
+      ServiceAudioTick_FE8BE((int)v21);
       while ( (int16_t)v44 < v41 && !v50 )
       {
         v52 = 1;
         for ( j = 0; j < (int16_t)v46 && !v50 && v52; ++j )
         {
           v23 = &v39[(int16_t)v44];
-          LOWORD(v10) = *v23;
-          LOWORD(a2) = v23[1];
+          v10_w = *v23;
+          a2_w = v23[1];
           v24 = &v36[j];
-          v42 = v10;
-          LOWORD(v10) = *v24;
+          v42 = v10_w;
+          v10_w = *v24;
           v25 = v24[1];
-          if ( (_WORD)v10 != (_WORD)v42 || (int16_t)a2 != v25 )
+          if ( (_WORD)v10_w != (_WORD)v42 || a2_w != v25 )
           {
-            v13 = (int16_t)v10;
-            v10 = (int16_t)a2;
-            if ( sub_7B0FB(v42, a2, v13, v25) < v38 )
+            v13 = v10_w;
+            if ( sub_7B0FB(v42, a2_w, v13, v25) < v38 )
               v52 = 0;
           }
         }
@@ -443,7 +441,7 @@ void sub_8C099(int a1, unsigned int a2)
         }
         ++v44;
       }
-      ServiceAudioTick_FE8BE(v44, v10, v13, (int16_t *)a2);
+      ServiceAudioTick_FE8BE(v44);
       if ( (uint8_t)byte_199F0D <= (int16_t)v46 )
       {
         for ( k = 0; ; ++k )
@@ -459,19 +457,17 @@ void sub_8C099(int a1, unsigned int a2)
           v28 = ScaleFromMapScale_7927F(*(int16_t *)((char *)v36 + 4 * (int16_t)a2));
           *(_WORD *)(v13 + dword_193068) = v28;
           v29 = ScaleFromMapScale_7927F(*(int16_t *)((char *)v36 + 4 * (int16_t)a2 + 2));
-          v10 = dword_193068;
           *(_WORD *)(dword_193068 + v13 + 2) = v29;
           v19 = (_WORD *)v35 + a2;
           *v19 = 0;
         }
 LABEL_40:
-        ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
-        ReleaseBlock_1113CC(mainPool_192ED4, v10);
-        LoadStarBackgrounds_8DA07(v10, v13, (int16_t *)a2);
+        ServiceAudioTick_FE8BE(0);
+        ReleaseBlock_1113CC(mainPool_192ED4);
+        LoadStarBackgrounds_8DA07();
         return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8BBFD je epilog funkce */
       }
-      ServiceAudioTick_FE8BE(0, v10, v13, (int16_t *)a2);
-      v13 = 20;
+      ServiceAudioTick_FE8BE(0);
       v10 = v43 % 20;
       if ( v10 )
         continue;
@@ -1148,12 +1144,11 @@ int sub_8CEAC( int a1)
 // "Generating Universe ..." (zmereno: GenerateGalaxy_7B8CD se nikdy nezavolala).
 char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
 {
-  int v5; // ebx
-  int v6; // edx
+  uint8_t v6; // edx
   int16_t *v7; // edi
   int v8; // eax
   int16_t v9; // ax
-  int v10; // ebx
+  int16_t v10; // ebx
   int v11; // eax
   int v12; // ebx
   char v14; // al
@@ -1207,11 +1202,8 @@ char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   v49 = mapMaxY_199A0A / a2;
   v45 = ScaleToMapScale_7926C(mapMaxX_199A0C);
   v47 = ScaleToMapScale_7926C(mapMaxY_199A0A);
-  v5 = 124;
   qmemcpy(v38, BuildColorRamp_8E5C5(4u, 119, 121), sizeof(v38));
-  v6 = 0;
   qmemcpy(v37, BuildColorRamp_8E5C5(4u, 119, 124), sizeof(v37));
-  v7 = (int16_t *)v37;
   SetMapLabelFont_7A00A(0, 0, 0x7Cu);
   v8 = GetMapZoomIndex_79917();
   LOWORD(v8) = mapScale_199992;
@@ -1226,15 +1218,15 @@ LABEL_11:
         if ( (int16_t)i >= numStars_19999A )
           return 0;   /* vlna 83: asm `xor al, al` - mapa hotova */
         word_19C2EC = i;
-        ServiceAudioTick_FE8BE(i, v6, v5, v7);
+        ServiceAudioTick_FE8BE(i);
         if ( dword_19C2CC == 1 )
         {
           SetFontStyle_120BB5(4, v38);
           v33 = dword_19C2E4;
           v9 = GetStringWidth_12066F(byte_19C2F4);
-          v10 = (int16_t)(2 * numStars_19999A);
+          v10 = 2 * numStars_19999A;
           v11 = sub_8EFE1(4u, &word_19C2F0, v10, v38, (int)v37, (640 - v9) / 2, 215, byte_19C2F4, v33, 0);
-          TogglePagesWithAudio_1077D(v11, (int)&word_19C2F0, v10, v7);
+          TogglePagesWithAudio_1077D(v11);
         }
         v12 = (int16_t)i;
         v44 = (int16_t)i % v34 * v48;
@@ -1309,7 +1301,6 @@ LABEL_25:
           v39 = (int16_t)i;
           v27 = v46;
           stars_19306C[(int16_t)i].y = v25;
-          v5 = (int16_t)v42;
           v6 = (int16_t)v7;
           LOBYTE(v28) = sub_8D43D(v39, (int16_t)v7, v42, v27);
           LOBYTE(v6) = v28;
@@ -1319,7 +1310,7 @@ LABEL_25:
             v20 = 0;
             do
             {
-              ServiceAudioTick_FE8BE(0, v6, v5, v7);
+              ServiceAudioTick_FE8BE(0);
               v29 = Random_1247A0(0x189u) + 20;
               v41 = Random_1247A0(0x155u) + 20;
               v31 = ScaleFromMapScale_7927F(v29);   /* wave 182: 0x8D3B8 */
@@ -1328,7 +1319,6 @@ LABEL_25:
               stars_19306C[v30].x = v31;
               v32 = ScaleFromMapScale_7927F(v41);   /* wave 182: 0x8D3D7 */
               stars_19306C[v30].y = v32;
-              v5 = (int16_t)v42;
               v6 = (int16_t)v7;
               LOBYTE(v28) = sub_8D43D(v39, (int16_t)v7, v42, v29);
               if ( v28 )
@@ -1345,7 +1335,7 @@ LABEL_25:
             LOBYTE(v6) = 0;
           }
         }
-        while ( (_BYTE)v6 == 1 );
+        while ( v6 == 1 );
       }
     }
   }
@@ -1676,8 +1666,9 @@ void sub_8D8A1( int16_t a1)
 
 
 //----- (0008DA07) --------------------------------------------------------
-void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
+void LoadStarBackgrounds_8DA07(void)
 {
+  int16_t *a3;
   int16_t j; // si
   uint16_t v4 = 0; // eax
   int16_t v5; // cx
@@ -1696,19 +1687,16 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
     v7 = 0;
     for ( j = 0; j < 12; ++j )
     {
-      ServiceAudioTick_FE8BE(v4, a1, a2, a3);
+      ServiceAudioTick_FE8BE(v4);
       v5 = 0;
       a3 = (int16_t *)(v7 + 6);
       do
       {
-        ServiceAudioTick_FE8BE(v4, a1, a2, a3);
-        a1 = i;
-        a2 = dword_193068;
+        ServiceAudioTick_FE8BE(v4);
         v4 = *(char *)(dword_193068 + 5 * i + 4);
         if ( j == (int16_t)v4 )
         {
           v6 = 16 * i;
-          a2 = dword_192EF0;
           // vlna 85: bajtovy offset `16*i + 4*v5` = INDEX `4*i + v5`; tabulka
           // je ted pole skutecnych ukazatelu (viz orion_data.c).
           if ( v9 )
@@ -1722,7 +1710,6 @@ void LoadStarBackgrounds_8DA07(int a1, int a2, int16_t *a3)
             pSpr = LbxReloadNext_126B42(aStarbgLbx_0, (int16_t)a3, dword_192EF0);
             v4 = v6 + 4 * v5;
           }
-          a1 = (int)(intptr_t)pSpr;
           dword_190298[4 * i + v5] = pSpr;
         }
         ++v7;
@@ -1829,40 +1816,37 @@ typedef struct {
   int a25;
 } frame8DAE8_t;
 #pragma pack(pop)
-int sub_8DAE8(int a1, int a2, int a3, int a4)
+int sub_8DAE8(int a1, int a2, int a3)
 {
   char *v25; // eax
   int16_t *v26; // edi
-  int16_t *v28; // edx
   int v29; // eax
   int v30; // eax
   int v33; // eax
-  int v34; // ebx
   int64_t v35 = 0; // rax
   int v36; // ebx
   int v37; // eax
   int v38; // eax
-  int v39; // ebx
   int v40; // eax
   int v41 = 0; // eax
   int64_t v42; // rax
   int64_t v43; // rax
   int v44; // ebx
   int16_t v45; // ax
-  int v46; // ebx
+  int16_t v46; // ebx
   int v47; // eax
   int16_t i; // si
   int16_t v49; // eax
   int v50; // ecx
   int16_t v52; // ax
-  int v53; // ebx
+  int16_t v53; // ebx
   int v54; // eax
   int v55; // edx
   int16_t v56; // bx
   int16_t v57; // eax
-  int v58 = 0; // ebx
+  uint8_t v58 = 0; // ebx
   int v59 = 0; // eax
-  int j; // edx
+  int16_t j; // edx
   int v61; // eax
   int v62; // esi
   int v63; // ebx
@@ -1873,7 +1857,6 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   int v68; // [esp-Ch] [ebp-DCh]
   int v69; // [esp-8h] [ebp-D8h]
   int v70; // [esp-4h] [ebp-D4h]
-  int16_t v71; // [esp+76h] [ebp-5Ah]
   int16_t v72; // [esp+7Ah] [ebp-56h]
   int16_t v73; // [esp+7Eh] [ebp-52h]
   char var4E[80]; // [esp+82h] [ebp-4Eh] BYREF
@@ -1919,70 +1902,66 @@ int sub_8DAE8(int a1, int a2, int a3, int a4)
   // edx = galaxyAge_199CB3, ebx = difficulty_199CB0.
   v73 = a1;
   v72 = a2;
-  v71 = a3;
   qmemcpy((char *)&a19 + 2, BuildColorRamp_8E5C5(4u, 119, 121), 8u);
   v25 = BuildColorRamp_8E5C5(4u, 119, 124);
   BYTE6(a23) = 0;
   qmemcpy((char *)&a17 + 2, v25, 8u);
   v26 = (int16_t *)&a17 + 1;
-  ServiceAudioTick_FE8BE((int)v25, 119, 124, (int16_t *)&a17 + 1);
-  *(_DWORD *)((char *)&a21 + 2) = j___clock(0, 119, 124);
+  ServiceAudioTick_FE8BE((int)v25);
+  *(_DWORD *)((char *)&a21 + 2) = j___clock();
   byte_199F2B = v73;
-  v28 = 0;
   byte_199F2F = v72;
   byte_19C318 = 0;
   v29 = memset(&word_19C204, 0, 8);
-  ServiceAudioTick_FE8BE(v29, 0, 8, (int16_t *)&a17 + 1);
+  ServiceAudioTick_FE8BE(v29);
 LABEL_2:
   dword_19C2E8 = (int)mineralModTable_17D817;
   byte_19C31A = 0;
   dword_19C2CC = 1;
   ++byte_19C318;
-  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
-  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
-  ServiceAudioTick_FE8BE(0, (int)v28, 6120, v26);
+  ServiceAudioTick_FE8BE(0);
+  ServiceAudioTick_FE8BE(0);
+  ServiceAudioTick_FE8BE(0);
   word_19996E = 37;
   word_199954 = 37;
   word_19C2F2 = 0;
   v33 = memset((uint8_t*)planets_1930D4, 0, 6120);
-  ServiceAudioTick_FE8BE(v33, 0, 6120, v26);
-  v34 = (int)(intptr_t)mainPool_192ED4;
+  ServiceAudioTick_FE8BE(v33);
   HIDWORD(v35) = 3316;
   dword_19C2C0 = (int)LbxReloadRecords_126BDD(aStarnameLbx_0, 1, mainPool_192ED4, 0, 0x33Du, 15);
-  ServiceAudioTick_FE8BE(dword_19C2C0, 3316, v34, v26);
+  ServiceAudioTick_FE8BE(dword_19C2C0);
   dword_19C2BC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 3316);
-  ServiceAudioTick_FE8BE(dword_19C2BC, 3316, v34, v26);
-  ServiceAudioTick_FE8BE(0, 3316, v34, v26);
+  ServiceAudioTick_FE8BE(dword_19C2BC);
+  ServiceAudioTick_FE8BE(0);
   if ( word_1999E0 )
   {
     dword_19C2CC = (uint16_t)word_1999E0;
-    v35 = j___clock((uint16_t)word_1999E0, 3316, v34);
+    v35 = j___clock();
     *(_DWORD *)((char *)&a21 + 6) = v35;
   }
-  ServiceAudioTick_FE8BE(v35, SHIDWORD(v35), v34, v26);
+  ServiceAudioTick_FE8BE(v35);
   sub_8D602(dword_19C2BC);
   if ( dword_19C2CC == 1 )
   {
     if ( GetFadeStart_C5BB0() )
       FadeIn_C5C44();
     LODWORD(v35) = SetPageBack_124D7A();
-    ServiceAudioTick_FE8BE(v35, SHIDWORD(v35), v34, v26);
+    ServiceAudioTick_FE8BE(v35);
     v36 = LbxCacheLoad_127C27(aRaceoptLbx_2, 0, lbxCachePool_193174);
     v37 = FlicDraw_12A478(0, 0, v36);
-    ServiceAudioTick_FE8BE(v37, 0, v36, v26);
+    ServiceAudioTick_FE8BE(v37);
     CopyBackToOff_124E36();
     strcpy(byte_19C2F4, GetHString_7A990(0xF2u));
     v26 = (int16_t *)byte_19C2F4;
     v38 = GetPictureBufferSize_12DAA4(325, 30);
     dword_19C2E4 = (int16_t *)AllocateNextBlock_110D3C(mainPool_192ED4, v38);
-    v39 = (int)(intptr_t)dword_19C2E4;
     v40 = CreateBlankPicture_12D8F5(325, 30, dword_19C2E4);
     word_19C2F0 = 0;
-    ServiceAudioTick_FE8BE(v40, (int)&a19 + 2, v39, (int16_t *)byte_19C2F4);
+    ServiceAudioTick_FE8BE(v40);
     sub_120DB3(4, (int)&a19 + 2);
     SetFontEffectColors_120DED(2, 1);
     LOBYTE(v41) = PrintToBitmap_122A6E(0, 0, byte_19C2F4, dword_19C2E4);
-    ServiceAudioTick_FE8BE(v41, 0, (int)byte_19C2F4, (int16_t *)byte_19C2F4);
+    ServiceAudioTick_FE8BE(v41);
   }
   if ( byte_182246 )
   {
@@ -2013,17 +1992,17 @@ LABEL_13:
       break;
     default:
       v42 = sprintf(var4E, "Galaxy size %d is undefined", v73);
-      ExitWithMessage_126487(var4E, SHIDWORD(v42));
+      ExitWithMessage_126487(var4E);
   }
-  v43 = SetGalaxySize_8CF09(v73, v71);
-  ServiceAudioTick_FE8BE(v43, SHIDWORD(v43), v73, v26);
-  ServiceAudioTick_FE8BE(v43, SHIDWORD(v43), v73, v26);
+  v43 = SetGalaxySize_8CF09();
+  ServiceAudioTick_FE8BE(v43);
+  ServiceAudioTick_FE8BE(v43);
   numPlanets_1999A2 = 0;
   sub_8C4D3(v73);   /* wave 183: 8DDF6 call sub_8C4D3 (sub_16933A was an IDA artifact) */
   if ( g_orion150 && *(dseg + 0x4DD + 620) )   /* 1.50 8DDF7..8DDFA: call sub_16933A (a 1.50 cave) */
     byte_199F0D = 0;
   if ( byte_199F0D )
-    sub_8C099(v73, (unsigned int)v26);
+    sub_8C099((unsigned int)v26);
   ScaleToMapScale_7926C(mapMaxX_199A0C);
   v26 = 0;
   ScaleToMapScale_7926C(mapMaxY_199A0A);
@@ -2051,7 +2030,6 @@ LABEL_13:
       memset((uint8_t*)planets_1930D4, 0, 6120);
       memset((uint8_t*)stars_19306C, 0, 8136);
       memset(vars2, 0, 72);
-      v44 = v72;
       HIDWORD(v43) = SWORD1(a23);
       LOBYTE(v43) = sub_8CFFF(SWORD1(a22), SWORD1(a23), v72, 1, 1);   /* vlna 83: asm `test al, al` */
       if ( (_BYTE)v43 )
@@ -2059,8 +2037,7 @@ LABEL_13:
         SetFontStyle_120BB5(4, (int)&a19 + 2);
         v66 = dword_19C2E4;
         v45 = GetStringWidth_12066F(byte_19C2F4);
-        v28 = &word_19C2F0;
-        v46 = (int16_t)(2 * numStars_19999A);
+        v46 = 2 * numStars_19999A;
         v47 = sub_8EFE1(
                 4u,
                 &word_19C2F0,
@@ -2072,13 +2049,13 @@ LABEL_13:
                 byte_19C2F4,
                 v66,
                 1);
-        v30 = TogglePagesWithAudio_1077D(v47, (int)&word_19C2F0, v46, v26);
+        v30 = TogglePagesWithAudio_1077D(v47);
         goto LABEL_2;
       }
       for ( i = 0; i < numStars_19999A; ++i )
       {
         word_19C2EC = i;
-        ServiceAudioTick_FE8BE(v43, SHIDWORD(v43), v44, v26);
+        ServiceAudioTick_FE8BE(v43);
         v49 = 0;
         do
         {
@@ -2105,7 +2082,7 @@ LABEL_13:
           SetFontStyle_120BB5(4, (int)&a19 + 2);
           v67 = dword_19C2E4;
           v52 = GetStringWidth_12066F(byte_19C2F4);
-          v53 = (int16_t)(2 * numStars_19999A);
+          v53 = 2 * numStars_19999A;
           v54 = sub_8EFE1(
                   4u,
                   &word_19C2F0,
@@ -2117,7 +2094,7 @@ LABEL_13:
                   byte_19C2F4,
                   v67,
                   0);
-          TogglePagesWithAudio_1077D(v54, (int)&word_19C2F0, v53, v26);
+          TogglePagesWithAudio_1077D(v54);
         }
         v55 = i;
         stars_19306C[v55].owner = -1;
@@ -2148,19 +2125,17 @@ LABEL_13:
           vars2[i] = v58;
           for ( j = 0; ; ++j )
           {
-            LOWORD(v59) = (uint8_t)v58;
-            if ( (int16_t)j >= (uint8_t)v58 )
+            LOWORD(v59) = v58;
+            if ( j >= v58 )
               break;
-            ServiceAudioTick_FE8BE(v59, j, v58, v26);
+            ServiceAudioTick_FE8BE(v59);
             AddRandomPlanet_8E280_131(i);   /* 1.50 8E0E6: not hooked */
           }
           if ( word_1999E0 )
-            ++dword_19C20C[(uint8_t)v58];
+            ++dword_19C20C[v58];
         }
-        v44 = 113 * i;
         if ( stars_19306C[i].spectralClass != 6 && vars2[i] && i > 0 )
         {
-          v44 = (int)&unk_19C2D4;
           sub_8CB93(i, (_WORD *)&a22 + 3, (int)&unk_19C2D4);
         }
         LODWORD(v43) = 113 * i;
@@ -2185,7 +2160,6 @@ LABEL_13:
         }
         else
         {
-          v44 = v72;
           HIDWORD(v43) = SWORD1(a23);
           sub_8CFFF(SWORD1(a22), SWORD1(a23), v72, 0, 0);
         }
@@ -2203,7 +2177,7 @@ LABEL_13:
               LODWORD(v43) = (int16_t)v26 / v44,
               (HIDWORD(v43) = (int16_t)v26 % v44) == 0) )
         {
-          v61 = j___clock(v43, HIDWORD(v43), v44);
+          v61 = j___clock();
           v62 = *(_DWORD *)((char *)&a21 + 2);
           *(_DWORD *)((char *)&a21 + 14) = 100;
           v63 = v61;
@@ -2226,7 +2200,7 @@ LABEL_13:
     v26 = (int16_t *)((char *)v26 + 1);
   }
   if ( BYTE6(a23) )
-    ExitWithMessage_126487(aMapTestDone, SHIDWORD(v43));
+    ExitWithMessage_126487(aMapTestDone);
   return result;
 #undef a5
 #undef a6

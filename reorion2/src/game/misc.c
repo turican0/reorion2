@@ -129,8 +129,9 @@ int sub_C58D1()
 
 
 //----- (000C5934) --------------------------------------------------------
-int sub_C5934(int a1, int a2, int a3)
+int sub_C5934(void)
 {
+  int16_t a3;
   int v3; // ecx
   unsigned int v4; // eax
   int v5; // eax
@@ -138,7 +139,6 @@ int sub_C5934(int a1, int a2, int a3)
   int v7; // eax
   unsigned int v8; // eax
   _BYTE v9[500]; // [esp+0h] [ebp-1F4h] BYREF
-  _DWORD savedregs[6]; // [esp+1F4h] [ebp+0h] BYREF
 
   redrawBackground_182ACA = 1;
   dword_1A08B0 = (uint8_t *)v9;   /* vlna 89: byl (int) - orez adresy zasobniku */
@@ -154,11 +154,11 @@ int sub_C5934(int a1, int a2, int a3)
   sub_124C08();
   ClearFields_11C2F0();
   v4 = sub_C534E();
-  v5 = TogglePagesWithAudio_1077D(v4, 1, a3, (int16_t *)savedregs);
+  v5 = TogglePagesWithAudio_1077D(v4);
   v6 = -1;
   while ( 1 )
   {
-    v7 = GetInput_1171AB(v5, v6, a3, v3);
+    v7 = GetInput_1171AB(v3);
     v3 = v7;
     if ( (int16_t)v7 == word_1A06A8 )
     {
@@ -169,11 +169,11 @@ int sub_C5934(int a1, int a2, int a3)
       a3 = 0;
       do
       {
-        if ( (int16_t)v7 == word_1A08E4[(int16_t)a3] )
-          LOWORD(v6) = word_1A08C0[(int16_t)a3];
+        if ( (int16_t)v7 == word_1A08E4[a3] )
+          LOWORD(v6) = word_1A08C0[a3];
         ++a3;
       }
-      while ( (int16_t)a3 < 6 );
+      while ( a3 < 6 );
     }
     else
     {
@@ -188,10 +188,9 @@ int sub_C5934(int a1, int a2, int a3)
     sub_C5800();
     ClearFields_11C2F0();
     v8 = sub_C534E();
-    TogglePagesWithAudio_1077D(v8, v6, a3, (int16_t *)savedregs);
+    TogglePagesWithAudio_1077D(v8);
     if ( (int16_t)v3 != word_1A06A6 )
     {
-      v5 = (int16_t)v6;
       if ( (int16_t)v6 == -1 )
         continue;
     }
@@ -257,7 +256,7 @@ char FormatString_C5AC8(char *a1, int a2, const char *a3, ...)
     {
       va_end(ap);
       v5 = (char *)GetEString_CDF5C(408);
-      ExitWithMessage_126487(v5, (int)a3);
+      ExitWithMessage_126487(v5);
     }
     else
     {
@@ -340,7 +339,7 @@ void FadeOut_C5BB9()
     {
       v2 = SetPaletteDarkness_132C80(i);
       fadeStart_18319C = i;
-      ServiceAudioTick_FE8BE(v2, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v2);
       v0 = 1;
     }
     if ( v0 )
@@ -349,7 +348,7 @@ void FadeOut_C5BB9()
       Fill_128C32(0, 0, 639, 479, 0);
       CopyBackToOff_124E36();
       v3 = ClearPaletteChanged_131922(0, 255);
-      TogglePagesWithAudio_1077D(v3, 0, 0, 0);
+      TogglePagesWithAudio_1077D(v3);
     }
     sub_124C08();
   }
@@ -369,7 +368,7 @@ void FadeIn_C5C44()
     {
       v1 = SetPaletteDarkness_132C80(i);
       fadeStart_18319C = i;
-      ServiceAudioTick_FE8BE(v1, 0, 0, 0);
+      ServiceAudioTick_FE8BE(v1);
     }
   }
   sub_124C08();

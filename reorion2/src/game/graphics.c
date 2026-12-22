@@ -623,9 +623,7 @@ char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5)
 //----- (00129B84) --------------------------------------------------------
 char sub_129B84( int a1, int a2, int a3, int a4,
         unsigned int a5,
-        uint8_t *a6, int a7,
-        int a8,
-        int a9)
+        uint8_t *a6, int a7)
 {
   if ( a5 < 3 )
   {
@@ -668,7 +666,6 @@ void *sub_129C8E()
 //----- (00129FF9) --------------------------------------------------------
 int sub_129FF9( int a1, int a2, int a3)
 {
-  int v3; // edx
   int result; // eax
   char *v6; // [esp+8h] [ebp-30h]
   int v7; // [esp+14h] [ebp-24h]
@@ -682,7 +679,6 @@ int sub_129FF9( int a1, int a2, int a3)
   v11 = *(_WORD *)(a3 + 2) + a2 - 1;
   if ( (*(_BYTE *)(a3 + 11) & 0x10) != 0 )
     sub_12AE00();
-  v3 = (int)(intptr_t)curFlic_1BC2A8;
   v8 = (int *)((uint8_t*)curFlic_1BC2A8 + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * curFlic_1BC2A8->unknown4));
   if ( clippingEnabled_1845D8 )
   {
@@ -712,7 +708,6 @@ int sub_129FF9( int a1, int a2, int a3)
     {
       if ( dword_1BBA28 >= 2 )
       {
-        v3 = a2;
         sub_138CEE(a1, a2, v12, v11);
       }
       switch ( curFlic_1BC2A8->unknown11 & 3 )
@@ -730,9 +725,9 @@ int sub_129FF9( int a1, int a2, int a3)
             sub_14861D(a1, a2, (char *)v8);
           break;
         case 2:
-          ExitWithMessage_126487(aScreenBackgrou, v3);
+          ExitWithMessage_126487(aScreenBackgrou);
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }
@@ -742,7 +737,6 @@ int sub_129FF9( int a1, int a2, int a3)
   {
     if ( dword_1BBA28 >= 2 )
     {
-      v3 = a2;
       sub_138CEE(a1, a2, curFlic_1BC2A8->width + a1 - 1, a2 + (*(int *)((int)(intptr_t)curFlic_1BC2A8) >> 16) - 1);
     }
     if ( (curFlic_1BC2A8->unknown11 & 8) != 0 )
@@ -764,7 +758,7 @@ int sub_129FF9( int a1, int a2, int a3)
             sub_138CEE(0, 0, 639, 479);
           break;
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }
@@ -789,7 +783,7 @@ int sub_129FF9( int a1, int a2, int a3)
             sub_138CEE(0, 0, 639, 479);
           break;
         case 3:
-          ExitWithMessage_126487(aRefreshMaskCan, v3);
+          ExitWithMessage_126487(aRefreshMaskCan);
         default:
           break;
       }

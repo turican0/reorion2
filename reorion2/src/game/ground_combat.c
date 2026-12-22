@@ -45,14 +45,14 @@ void PrintGroundCombatBonuses_CED9B(type_ground_army *a1, _WORD *a2)
   }
   if ( a1->bonus.leader > 0 )
   {
-    CopyLeaderTitle_97565(v13, a1->owner, a1->bonus.leader);
+    CopyLeaderTitle_97565(v13, a1->bonus.leader);
     sub_CEC99((int)v13, a1->bonus.leaderBonus, a2);
   }
 }
 
 
 //----- (000CEE50) --------------------------------------------------------
-int64_t sub_CEE50(int16_t a1, int a2, type_ground_army *a3)
+int64_t sub_CEE50(int16_t a1, type_ground_army *a3)
 {
   int16_t v3; // eax
   int v4; // esi
@@ -171,7 +171,8 @@ void *DrawGroundCombatInfo_CF0D9()
     sub_ED713(&colonies_192B18[planets_1930D4[v2].colony], &army);
     sub_CED16(&army, &v4);
     PrintGroundCombatBonuses_CED9B(&army, &v4);
-    sub_CEE50(2, (int16_t)(11 * ++v4 + 339), &army);
+    ++v4;
+    sub_CEE50(2, &army);
     ++v4;
     result = CopyOffToBack_124DEC();
     redrawBackground_182ACA = 0;
@@ -181,16 +182,15 @@ void *DrawGroundCombatInfo_CF0D9()
 
 
 //----- (000CF1E0) --------------------------------------------------------
-int sub_CF1E0(int a1, int a2, int16_t *a3)
+int sub_CF1E0(int a1)
 {
-  int v3; // edx
+  uint16_t v3; // edx
   unsigned int v4; // eax
   int v5; // eax
   unsigned int v6; // eax
 
   redrawBackground_182ACA = 1;
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
-  v3 = 1;
   GetAutoFunction_107AF(dword_1A722C);
   DeactivateAutoFunction_119281();
   AssignAutoFunction_1191CA(DrawGroundCombatInfo_CF0D9, 1);
@@ -199,16 +199,16 @@ int sub_CF1E0(int a1, int a2, int16_t *a3)
   sub_124C08();
   ClearFields_11C2F0();
   v4 = sub_CF0AC();
-  v5 = TogglePagesWithAudio_1077D(v4, 1, a2, a3);
+  v5 = TogglePagesWithAudio_1077D(v4);
   do
   {
-    v3 = GetInput_1171AB(v5, v3, a2, a1);
+    v3 = GetInput_1171AB(a1);
     DrawGroundCombatInfo_CF0D9();
     ClearFields_11C2F0();
     v6 = sub_CF0AC();
-    v5 = TogglePagesWithAudio_1077D(v6, v3, a2, a3);
+    v5 = TogglePagesWithAudio_1077D(v6);
   }
-  while ( !(_WORD)v3 );
+  while ( !v3 );
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
@@ -254,7 +254,7 @@ _BOOL1 sub_CF26E( int16_t a1, int16_t *a2, int16_t a3, type_colony *colony)
 
 
 //----- (000CF34C) --------------------------------------------------------
-char sub_CF34C(int a1, int16_t *a2, int16_t a3, int16_t a4)
+char sub_CF34C(int16_t *a2, int16_t a3, int16_t a4)
 {
   type_ground_army defender; // [esp+0h] [ebp-74h] BYREF
   type_ground_army attacker; // [esp+38h] [ebp-3Ch] BYREF
