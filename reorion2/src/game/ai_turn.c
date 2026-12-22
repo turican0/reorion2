@@ -3436,131 +3436,66 @@ static void RemoveTakenTargets_D7764(type_ai_ship_value *targets, int16_t *numTa
 
 
 //----- (000D7923) --------------------------------------------------------
-int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4)
+/* the next star of the fleet on the way to the star and the turns to it: directly or over a colony, -1 = no way */
+static void FindRoute_D7923(int16_t *fleet, int star, int16_t *nextStar, int16_t *turns)
 {
-  int v6 = 0; // edx
-  int v7; // eax
-  int result; // eax
-  int v9; // eax
-  int v10 = 0; // eax
-  int16_t v11; // bx
-  int v12; // edx
-  int v13; // eax
-  int16_t *v14; // eax
-  int v15; // edx
-  int v16; // eax
-  int v17; // eax
-  type_ship *v18; // edx
-  char v19[16]; // [esp+0h] [ebp-40h] BYREF - the 16-byte record CalcFleetTravel_FF799 fills (v20, v21 = its bytes 4, 5)
-  type_colony *v22; // [esp+10h] [ebp-30h]
-  type_ship *v23; // [esp+14h] [ebp-2Ch]
-  int v24; // [esp+18h] [ebp-28h]
-  int v25; // [esp+1Ch] [ebp-24h]
-  int v26; // [esp+20h] [ebp-20h]
-  int v27; // [esp+24h] [ebp-1Ch]
-  int v28; // [esp+28h] [ebp-18h]
-  int v29; // [esp+2Ch] [ebp-14h]
-  int v30; // [esp+30h] [ebp-10h]
-  int v31; // [esp+34h] [ebp-Ch]
-  int v32; // [esp+38h] [ebp-8h]
-  int v33; // [esp+3Ch] [ebp-4h]
+  const int16_t fromStar = ships_197F9C[fleet[0]].star;
+  const int16_t fromX = ships_197F9C[fleet[0]].x;
+  const int16_t fromY = ships_197F9C[fleet[0]].y;
+  uint8_t travel[16];   /* [4] turns, [5] in range */
+  int bestStar = -1;
+  int bestTurns = 0x7FFF;
+  int c;
 
-  v30 = a2;
-  HIWORD(v6) = HIWORD(ships_197F9C);
-  v7 = (uint8_t*)ships_197F9C + 129 * *a1;
-  LOWORD(v6) = ships_197F9C[*a1].star;
-  v29 = v6;
-  LOWORD(v6) = ships_197F9C[*a1].x;
-  v27 = v6;
-  LOWORD(v7) = ships_197F9C[*a1].y;
-  LOWORD(v6) = v30;
-  v25 = v7;
-  *a3 = -1;
-  *a4 = 0x7FFF;
-  CalcFleetTravel_FF799(a1, v6, v19);
-  if ( ((uint8_t)v19[5]) )
+  *nextStar = -1;
+  *turns = 0x7FFF;
+  CalcFleetTravel_FF799(fleet, star, travel);
+  if ( travel[5] )
   {
-    *a4 = ((uint8_t)v19[4]);
-    result = v30;
-LABEL_22:
-    *a3 = result;
-    return result;
+    *turns = travel[4];
+    *nextStar = star;
+    return;
   }
-  v26 = 0x7FFF;
-  v32 = -1;
-  v22 = &colonies_192B18[numColonies_199996];
-  while ( (uint8_t*)colonies_192B18 < (unsigned int)((char *)v22) )
+  for ( c = numColonies_199996 - 1; c >= 0; --c )
   {
-    --v22;
-    if ( v22->owner == word_1AA24C )
+    int via;
+    int total;
+    int i;
+
+    if ( colonies_192B18[c].owner != word_1AA24C )
+      continue;
+    via = planets_1930D4[colonies_192B18[c].planet].star;
+    if ( via == fromStar || via == star )
+      continue;
+    CalcFleetTravel_FF799(fleet, via, travel);
+    if ( !travel[5] || travel[5] >= bestTurns )   /* the original compares the flag, not the turns */
+      continue;
+    total = travel[4];
+    for ( i = 0; fleet[i] != -1; ++i )
     {
-      v9 = 17 * v22->planet;
-      LOWORD(v9) = *(uint8_t *)((uint8_t*)planets_1930D4 + v9 + 2);
-      v31 = v9;
-      if ( (_WORD)v9 != (_WORD)v29 && (_WORD)v9 != (_WORD)v30 )
-      {
-        CalcFleetTravel_FF799(a1, v9, v19);
-        if ( ((uint8_t)v19[5]) )
-        {
-          if ( ((uint8_t)v19[5]) < (int16_t)v26 )
-          {
-            LOWORD(v10) = ((uint8_t)v19[4]);
-            v28 = 0;
-            v33 = v10;
-            while ( 1 )
-            {
-              v14 = &a1[(int16_t)v28];
-              v15 = *v14;
-              if ( v15 == -1 )
-                break;
-              v23 = ships_197F9C;
-              v11 = v31;
-              ships_197F9C[v15].star = v31;
-              v12 = 129 * *v14;
-              v24 = 113 * v11 + (uint8_t*)stars_19306C;
-              *(_WORD *)((uint8_t*)v23 + v12 + 103) = stars_19306C[v11].x;
-              v13 = 129 * *v14;
-              ++v28;
-              *(_WORD *)((uint8_t*)v23 + v13 + 105) = stars_19306C[v11].y;
-            }
-            CalcFleetTravel_FF799(a1, v30, v19);
-            while ( (int16_t)v28 > 0 )
-            {
-              v17 = (int16_t)--v28;
-              v18 = &ships_197F9C[a1[(int16_t)v28]];
-              v24 = (uint8_t*)ships_197F9C;
-              v18->star = v29;
-              ships_197F9C[a1[v17]].x = v27;
-              v16 = v24 + 129 * a1[v17];
-              *(_WORD *)(v16 + 105) = v25;
-            }
-            if ( ((uint8_t)v19[5]) )
-            {
-              LOWORD(v16) = ((uint8_t)v19[4]);
-              v33 += v16;
-              if ( (int16_t)v33 < (int16_t)v26 )
-              {
-                v26 = v33;
-                v32 = v31;
-              }
-            }
-          }
-        }
-      }
+      ships_197F9C[fleet[i]].star = via;
+      ships_197F9C[fleet[i]].x = stars_19306C[via].x;
+      ships_197F9C[fleet[i]].y = stars_19306C[via].y;
+    }
+    CalcFleetTravel_FF799(fleet, star, travel);
+    while ( i > 0 )
+    {
+      --i;
+      ships_197F9C[fleet[i]].star = fromStar;
+      ships_197F9C[fleet[i]].x = fromX;
+      ships_197F9C[fleet[i]].y = fromY;
+    }
+    if ( travel[5] && total + travel[4] < bestTurns )
+    {
+      bestTurns = total + travel[4];
+      bestStar = via;
     }
   }
-  result = (int16_t)v32;
-  if ( (int16_t)v32 != -1 )
+  if ( bestStar != -1 )
   {
-    result = v26;
-    if ( (int16_t)v26 < *a4 )
-    {
-      *a4 = v26;
-      result = v32;
-      goto LABEL_22;
-    }
+    *turns = bestTurns;
+    *nextStar = bestStar;
   }
-  return result;
 }
 
 
@@ -3582,7 +3517,7 @@ static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int star)
     int16_t turns;
 
     fleet[0] = ships[i];
-    sub_D7923(fleet, star, (_WORD *)&next, &turns);
+    FindRoute_D7923(fleet, star, &next, &turns);
     if ( next != -1 && turns < bestTurns )
     {
       best = i;
@@ -3600,102 +3535,75 @@ static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int star)
 
 
 //----- (000D7C04) --------------------------------------------------------
-_DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3)
+/* the firepower of the others against the player at the star: arriving in n turns and there within n turns */
+static void CountArrivingFirepower_D7C04(int star, uint32_t arriving[10], uint32_t within[10])
 {
-  int16_t s;
-  int16_t k;
-  int16_t star;
-  type_ship *ship;
-  uint16_t (*firepower)[8];
+  const uint16_t (*firepower)[8] = stars_19306C[star].inNebula ? dword_1AA1F4 : dword_1AA1DC;
+  int i;
 
-  star = a1;   /* wave 181: v13 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  firepower = stars_19306C[a1].inNebula ? dword_1AA1F4 : dword_1AA1DC;
-  /* a2[n]: enemy firepower arriving at the star in n turns, a3[n]: within n turns */
-  memset(a2, 0, 40);
-  for ( s = numShips_199994 - 1; s >= 0; --s )
+  memset(arriving, 0, 10 * sizeof(*arriving));
+  for ( i = numShips_199994 - 1; i >= 0; --i )
   {
-    ship = &ships_197F9C[s];
+    const type_ship *ship = &ships_197F9C[i];
+
     if ( ship->owner == word_1AA24C || (int8_t)ship->status >= 3 )
       continue;
     if ( ship->star == star )
-      *a2 += firepower[s][word_1AA24C];
-    else if ( (ship->star == star + 500 || ship->star == star + 1000) && ship->eta < 0xAu )
-      a2[ship->eta] += firepower[s][word_1AA24C];
+      arriving[0] += firepower[i][word_1AA24C];
+    else if ( (ship->star == star + 500 || ship->star == star + 1000) && ship->eta < 10 )
+      arriving[ship->eta] += firepower[i][word_1AA24C];
   }
-  *a3 = *a2;
-  for ( k = 1; k < 10; ++k )
-    a3[k] = a2[k] + a3[k - 1];
-  return &a3[9];
+  within[0] = arriving[0];
+  for ( i = 1; i < 10; ++i )
+    within[i] = within[i - 1] + arriving[i];
 }
 
 
 //----- (000D7D53) --------------------------------------------------------
-int sub_D7D53( int a1, int a2)
+/* What the ship is worth in a fight at the star: the mean of its lowest and its average firepower against the
+   players there, without them against the enemies; monsters at the star cap the lowest one. */
+static int16_t RateShipAtStar_D7D53(int shipId, int star)
 {
-  int v3; // eax
-  unsigned int v4; // ebx
-  int v5; // edx
-  unsigned int v7; // ecx
-  int v8; // ecx
-  unsigned int v9; // ecx
-  int v10; // [esp+Ch] [ebp-1Ch]
-  unsigned int v11; // [esp+10h] [ebp-18h]
-  int v12; // [esp+14h] [ebp-14h]
-  int v13; // [esp+18h] [ebp-10h]
-  char v16; // [esp+24h] [ebp-4h]
+  const uint16_t *firepower = (stars_19306C[star].inNebula ? dword_1AA1F4 : dword_1AA1DC)[shipId];
+  const type_rec_1AA204 *info = &dword_1AA204[word_1AA24C];
+  uint32_t lowest = 0xFFFFFFFF;
+  uint32_t lowestEnemy = 0xFFFFFFFF;
+  uint32_t sum = 0;
+  uint32_t sumEnemy = 0;
+  int count = 0;
+  int player;
 
-  a1 = (int16_t)a1;   /* wave 182: movsx si */
-  a2 = (int16_t)a2;
-  v16 = stars_19306C[a2].inNebula;
-  v3 = numPlayers_199998;
-  v4 = -1;
-  v12 = 0;
-  v11 = -1;
-  v5 = 0;
-  v13 = numPlayers_199998;
-  v10 = 0;
-  while ( v3 > 0 )
+  for ( player = numPlayers_199998 - 1; player >= 0; --player )
   {
-    --v13;
-    --v3;
-    if ( v3 != word_1AA24C )
+    if ( player == word_1AA24C )
+      continue;
+    if ( ((dword_1AA200[star] >> player) & 1) != 0
+      && (((dword_1AA214[star] >> player) & 1) != 0 || players_197F98[player].objective == 100) )
     {
-      if ( (((int)dword_1AA200[a2] >> v3) & 1) != 0
-        && ((((int)dword_1AA214[a2] >> v3) & 1) != 0 || players_197F98[v13].objective == 100) )
-      {
-        ++v5;
-        v7 = (v16 ? dword_1AA1F4 : dword_1AA1DC)[a1][v3];
-        v12 += v7;
-        if ( v7 < v4 )
-          v4 = v7;
-      }
-      if ( dword_1AA204[word_1AA24C].unknown14[v3] )
-      {
-        v9 = (v16 ? dword_1AA1F4 : dword_1AA1DC)[a1][v3];
-        v10 += v9;
-        if ( v9 < v11 )
-          v11 = v9;
-      }
+      ++count;
+      sum += firepower[player];
+      if ( firepower[player] < lowest )
+        lowest = firepower[player];
+    }
+    if ( info->unknown14[player] )
+    {
+      sumEnemy += firepower[player];
+      if ( firepower[player] < lowestEnemy )
+        lowestEnemy = firepower[player];
     }
   }
-  if ( aiStarMonster_1AA23C[a2] )
+  if ( aiStarMonster_1AA23C[star] )
   {
-    /* wave 182: 0xD7EB7 - the known garrison caps the estimate */
-    if ( v16 )
-      v7 = (uint16_t)CalcShipRawFirepower_5EF09(a1, aiStarMonster_1AA23C[a2]);
-    else
-      v7 = (uint16_t)CalcShipFirepowerVsShields_5EF17(a1, aiStarMonster_1AA23C[a2]);
-    if ( v7 < v4 )
-      v4 = v7;
-    return v4;
+    uint16_t againstMonster = stars_19306C[star].inNebula ? CalcShipRawFirepower_5EF09(shipId, aiStarMonster_1AA23C[star])
+                                                          : CalcShipFirepowerVsShields_5EF17(shipId, aiStarMonster_1AA23C[star]);
+
+    return againstMonster < lowest ? againstMonster : lowest;
   }
-  if ( v5 > 0 )   /* 0xD7ECC */
-    return ((v4 + 2) * v5 + v12 - 1) / (unsigned int)(2 * v5);
-  v8 = (int16_t)dword_1AA204[word_1AA24C].unknown12;
-  if ( v8 > 0 )   /* 0xD7EE5 */
-    return ((v11 + 2) * v8 + v10 - 1) / (unsigned int)(2 * v8);
-  return ships_197F9C[a1].design.size + 1;   /* 0xD7F18 */
+  if ( count > 0 )
+    return ((lowest + 2) * count + sum - 1) / (2 * count);
+  if ( info->unknown12 > 0 )
+    return ((lowestEnemy + 2) * info->unknown12 + sumEnemy - 1) / (2 * info->unknown12);
+  return ships_197F9C[shipId].design.size + 1;
 }
 
 
@@ -3747,396 +3655,170 @@ int sub_D7F34(int a1, unsigned int a2, int a3)
 
 
 //----- (000D7FF7) --------------------------------------------------------
-char sub_D7FF7(int a1, int16_t *a2, int a3, int a4)
+/* adds the ships of the player at the place of fleet[0] (that one too, a second time); returns their firepower */
+static uint32_t AddShipsAtSamePlace(int16_t *fleet, int star)
 {
-  int v6; // ebx
-  uint8_t v7; // al
-  int i; // eax
-  int v9 = 0; // eax
-  int v10; // ecx
-  int v11; // ecx
-  _BOOL1 v12; // al
-  int16_t v13; // bx
-  type_ship *v14; // eax
-  int16_t v15; // ax
-  uint8_t* v16; // ebx
-  int16_t v17; // ax
-  unsigned int v18; // edx
-  int v19; // edx
-  int v20; // eax
-  _BOOL1 v21; // bl
-  int16_t v22; // ax
-  int v23; // ecx
-  uint8_t* v24; // ebx
-  int16_t v25; // ax
-  type_ship *v26; // eax
-  int16_t v27; // ax
-  type_ship *v28; // eax
-  int v29; // ebx
-  int16_t v30; // bx
-  int v31; // eax
-  int16_t v32; // ax
-  char v33; // bl
-  int16_t v34; // ax
-  int v35; // edi
-  uint8_t* v36; // ebx
-  int16_t v37; // ax
-  type_ship *v38; // eax
-  int v39; // eax
-  int v40; // eax
-  int v41; // edx
-  int v42; // ebx
-  _WORD *v43; // ecx
-  int v44; // eax
-  _WORD *v45; // eax
-  int16_t v46; // cx
-  int16_t v47; // dx
-  int v49; // [esp+0h] [ebp-48Eh]
-  int16_t v50[502]; // [esp+4h] [ebp-48Ah] BYREF
-  _DWORD v51[10]; // [esp+3F0h] [ebp-9Eh] BYREF
-  _DWORD v52[10]; // [esp+418h] [ebp-76h] BYREF
-  _DWORD v53[10]; // [esp+440h] [ebp-4Eh] BYREF
-  _BYTE v54[16]; // [esp+468h] [ebp-26h] BYREF
-  int v56; // [esp+47Ch] [ebp-12h]
-  unsigned int v57; // [esp+480h] [ebp-Eh]
-  int v58; // [esp+484h] [ebp-Ah]
-  int v59; // [esp+488h] [ebp-6h]
-  type_ship *v60; // [esp+48Ch] [ebp-2h]
-  type_ship *v61; // [esp+490h] [ebp+2h]
-  int v64; // [esp+49Ch] [ebp+Eh]
-  int v65; // [esp+4A0h] [ebp+12h]
-  unsigned int v66; // [esp+4A4h] [ebp+16h]
-  int v67; // [esp+4A8h] [ebp+1Ah]
-  int v68; // [esp+4ACh] [ebp+1Eh]
-  int v69; // [esp+4B0h] [ebp+22h]
-  int16_t *v71; // [esp+4B8h] [ebp+2Ah]
-  int v72; // [esp+4BCh] [ebp+2Eh]
-  int v73; // [esp+4C0h] [ebp+32h]
-  int v74; // [esp+4C4h] [ebp+36h]
-  int v75; // [esp+4C8h] [ebp+3Ah]
-  int v76; // [esp+4CCh] [ebp+3Eh]
-  unsigned int v77; // [esp+4D0h] [ebp+42h]
-  int16_t v78; // [esp+4D4h] [ebp+46h] BYREF
-  int v79; // [esp+4D8h] [ebp+4Ah]
-  int v80; // [esp+4DCh] [ebp+4Eh]
-  int v81; // [esp+4E0h] [ebp+52h]
-  int v82; // [esp+4E4h] [ebp+56h]
-  int v83; // [esp+4E8h] [ebp+5Ah] BYREF
-  int v84; // [esp+4ECh] [ebp+5Eh]
-  int v85; // [esp+4F0h] [ebp+62h] BYREF
-  int16_t v86; // [esp+4F4h] [ebp+66h] BYREF
-  char v87; // [esp+4F8h] [ebp+6Ah]
-  char v88; // [esp+4FCh] [ebp+6Eh]
-  _BOOL1 v89; // [esp+500h] [ebp+72h]
-  char v90; // [esp+504h] [ebp+76h]
-  char v91; // [esp+508h] [ebp+7Ah]
-  char v92; // [esp+50Ch] [ebp+7Eh]
+  const type_ship *first = &ships_197F9C[fleet[0]];
+  uint32_t firepower = 0;
+  int count = 1;
+  int i;
 
-  v49 = a1;   /* wave 181: v49 saved by the prologue (push eax) */
-  v76 = a4;
-  memset(v51, 0, sizeof(v51));
-  sub_D7C04(a3, v53, v52);
-  v6 = numPlayers_199998;
-  v87 = 0;
-  v65 = 0x7FFF;
-  v64 = -1;
-  v92 = -1;
-  v75 = -1;
-  v58 = -1;
-  v72 = -1;
-  while ( v6 > 0 )
+  for ( i = numShips_199994 - 1; i >= 0; --i )
   {
-    --v6;
-    if ( v6 != word_1AA24C )
+    const type_ship *ship = &ships_197F9C[i];
+
+    if ( ship->owner == word_1AA24C && ship->star == first->star && (int8_t)ship->status < 3 && ship->x == first->x && ship->y == first->y )
     {
-      v7 = dword_1AA248->foreignPolicies[v6];
-      if ( !v7 || v7 > 3u || players_197F98[v6].objective == 100 )
-      {
-        for ( i = 9; i >= 0; --i )
-          v51[i] += dword_1AA208[a3][v6][word_1AA24C][i];
-      }
+      firepower += RateShipAtStar_D7D53(i, star);
+      fleet[count++] = i;
     }
   }
-  v67 = *a2;
-  v71 = (int16_t *)(v49 + 2 * v67);
-  while ( v67 > 0 )
+  fleet[count] = -1;
+  return firepower;
+}
+
+static bool IsCombatShipAt(int index, int star)
+{
+  return index < word_1AA218 && ships_197F9C[dword_1AA1D4[index]].owner == word_1AA24C && ships_197F9C[dword_1AA1D4[index]].star == star;
+}
+
+/* The colony ship of the list that gets to the star first with an escort strong enough goes there within maxTurns
+   and leaves the list. */
+static bool SendWithEscort_D7FF7(int16_t *ships, int16_t *numShips, int star, int maxTurns)
+{
+  enum { ON_THE_WAY, WITH_NEIGHBOURS, WITH_ESCORT } bestKind = ON_THE_WAY;
+  uint32_t threat[10] = { 0 };
+  uint32_t arriving[10];
+  uint32_t within[10];
+  int16_t fleet[502];
+  uint8_t travel[16];
+  int best = -1;
+  int bestTurns = 0x7FFF;
+  int bestStar = -1;
+  int bestEscort = 0;
+  int bestAll = 0;
+  bool anySize;
+  int player;
+  int s;
+  int i;
+
+  CountArrivingFirepower_D7C04(star, arriving, within);
+  for ( player = numPlayers_199998 - 1; player >= 0; --player )
   {
-    --v71;
-    HIWORD(v9) = HIWORD(v71);
-    LOWORD(v9) = *v71;
-    v10 = 129 * *v71;
-    --v67;
-    v69 = 0;
-    v11 = (uint8_t*)ships_197F9C + v10;
-    v50[0] = v9;
-    v73 = 1;
-    if ( *(int16_t *)(v11 + 101) >= 72 )
+    uint8_t policy = dword_1AA248->foreignPolicies[player];
+
+    if ( player != word_1AA24C && (!policy || policy > 3 || players_197F98[player].objective == 100) )
+      for ( i = 0; i < 10; ++i )
+        threat[i] += dword_1AA208[star][player][word_1AA24C][i];
+  }
+  anySize = maxTurns < 10 || within[9];
+
+  for ( s = *numShips - 1; s >= 0; --s )
+  {
+    const type_ship *ship = &ships_197F9C[ships[s]];
+    uint32_t firepower = 0;
+    int16_t nextStar;
+    int16_t turns;
+    int t;
+
+    fleet[0] = ships[s];
+    if ( ship->star >= 72 )
     {
-      v77 = 0;
-      v23 = 1;
-      v24 = 129 * numShips_199994 + (uint8_t*)ships_197F9C;
-      while ( v24 > (uint8_t*)ships_197F9C )
+      bool onTheWay = ship->star - 500 == star;
+
+      firepower = AddShipsAtSamePlace(fleet, star);
+      if ( onTheWay )
       {
-        v25 = *(char *)(v24 - 30);
-        v24 -= 129;
-        if ( v25 == word_1AA24C )
-        {
-          v61 = ships_197F9C;
-          v26 = &ships_197F9C[v50[0]];
-          if ( *(_WORD *)(v24 + 101) == (uint16_t)v26->star
-            && *(char *)(v24 + 100) < 3
-            && *(_WORD *)(v24 + 103) == v26->x
-            && *(_WORD *)(v24 + 105) == v26->y )
-          {
-            v59 = (int16_t)a3;
-            v74 = 129;
-            v27 = sub_D7D53((int)(v24 - ((int)(intptr_t)v61)) / 129, a3);   /* wave 182: result was dropped */
-            v77 += v27;
-            v74 = 129;
-            ++v23;
-            ++v73;
-            v50[v23 - 1] = (int)(v24 - (uint8_t*)ships_197F9C) / 129;
-          }
-        }
-      }
-      v50[v23] = -1;
-      v28 = &ships_197F9C[v50[0]];
-      if ( v28->star - 500 == a3 )
-      {
-        if ( v28->eta < 0xAu )
-        {
-          v29 = v28->eta;
-          if ( v29 <= v76 && v29 < v65 && v52[v29] < v77 )
-          {
-            v90 = 1;
-            v30 = v28->eta;
-LABEL_65:
-            ++v30;
-            while ( v30 < 10 && v90 )
-            {
-              if ( v77 > v53[v30] )
-                goto LABEL_65;
-              v90 = 0;
-            }
-            if ( v90 )
-            {
-              v65 = v28->eta;
-              v64 = v67;
-              v92 = 0;
-              v31 = v73 - 1;
-              v75 = a3;
-              goto LABEL_85;
-            }
-          }
-        }
+        nextStar = star;
+        turns = ship->eta;
       }
       else
-      {
-        sub_D7923(v50, (int16_t)a3, &v78, (int16_t *)&v83);
-        if ( v78 != -1 && (int16_t)v83 < 10 && (int16_t)v83 <= v76 && (int16_t)v83 < v65 && v52[(int16_t)v83] < v77 )
-        {
-          v32 = v83;
-          v33 = 1;
-LABEL_78:
-          ++v32;
-          while ( v32 < 10 && v33 )
-          {
-            if ( v77 > v53[v32] )
-              goto LABEL_78;
-            v33 = 0;
-          }
-          if ( v33 )
-          {
-            v65 = (int16_t)v83;
-            v64 = v67;
-            v75 = v78;
-            v31 = v73 - 1;
-            v92 = 1;
-LABEL_85:
-            v58 = v31;
-            v72 = v31;
-          }
-        }
-      }
+        FindRoute_D7923(fleet, star, &nextStar, &turns);
+      if ( nextStar == -1 || turns >= 10 || turns > maxTurns || turns >= bestTurns || within[turns] >= firepower )
+        continue;
+      for ( t = turns + 1; t < 10 && firepower > arriving[t]; ++t )
+        ;
+      if ( t < 10 )
+        continue;
+      best = s;
+      bestTurns = turns;
+      bestStar = nextStar;
+      bestKind = onTheWay ? ON_THE_WAY : WITH_NEIGHBOURS;
     }
     else
     {
-      LOWORD(v9) = *(_WORD *)(v11 + 101);
-      v82 = v9;
-      v9 = (int16_t)v9;
-      LOWORD(v9) = (_WORD)dword_1AA1C8[word_1AA24C][(int16_t)v9];
-      v79 = v9;
-      if ( (int16_t)v9 != -1 )
+      int first = dword_1AA1C8[word_1AA24C][ship->star];
+      int all = 0;
+      int allFirepower = 0;
+      int escort;
+
+      if ( first == -1 )
+        continue;
+      while ( IsCombatShipAt(first + all, ship->star) )
+        allFirepower += RateShipAtStar_D7D53(dword_1AA1D4[first + all++], star);
+      for ( escort = 1; escort <= all; ++escort )
       {
-        v57 = 0;
-        v56 = 0;
-        v12 = v76 < 10 || v52[9];
-        v88 = 0;
-        v13 = v79;
-        v89 = v12;
-        while ( !v88 )
+        fleet[escort] = dword_1AA1D4[first + escort - 1];
+        fleet[escort + 1] = -1;
+        firepower += RateShipAtStar_D7D53(fleet[escort], star);
+        FindRoute_D7923(fleet, star, &nextStar, &turns);
+        if ( nextStar == -1 || turns > maxTurns )
+          break;
+        if ( !anySize && (int)(2 * firepower) < allFirepower )
+          continue;
+        if ( turns >= 10 || turns >= bestTurns )
+          break;
+        if ( within[turns + 2 < 10 ? turns + 2 : 9] < firepower && (firepower >= threat[turns] || (int)firepower >= allFirepower) )
         {
-          if ( v13 < word_1AA218
-            && (v14 = &ships_197F9C[dword_1AA1D4[v13]],
-                v60 = ships_197F9C,
-                v14->owner == word_1AA24C)
-            && (uint16_t)v14->star == (_WORD)v82 )
+          for ( t = turns + 1; t < 10 && firepower >= arriving[t]; ++t )
+            ;
+          if ( t >= 10 )
           {
-            v74 = 129;
-            ++v69;
-            v15 = sub_D7D53((((int)(intptr_t)v14) - ((int)(intptr_t)v60)) / 129, a3);   /* wave 182: result was dropped */
-            ++v13;
-            v56 += v15;
-          }
-          else
-          {
-            v88 = 1;
+            best = s;
+            bestTurns = turns;
+            bestStar = nextStar;
+            bestKind = WITH_ESCORT;
+            bestEscort = escort;
+            bestAll = all;
           }
         }
-        v81 = v79;
-        v66 = 2 * v73;
-        v91 = 0;
-        v68 = v73 - 1;
-        while ( !v91 )
-        {
-          if ( word_1AA218 > (int16_t)v81 )
-          {
-            v16 = (uint8_t*)ships_197F9C + 129 * dword_1AA1D4[(int16_t)v81];
-            if ( *(char *)(v16 + 99) == word_1AA24C && *(_WORD *)(v16 + 101) == (_WORD)v82 )
-            {
-              v59 = (int16_t)a3;
-              v17 = sub_D7D53((v16 - (uint8_t*)ships_197F9C) / 129, a3);   /* wave 182: result was dropped */
-              v57 += v17;
-              ++v81;
-              v18 = v66;
-              v66 += 2;
-              *(int16_t *)((char *)v50 + v18) = (v16 - (uint8_t*)ships_197F9C) / 129;
-              v19 = v59;
-              v50[v66 / 2] = -1;
-              ++v68;
-              sub_D7923(v50, v19, &v86, (int16_t *)&v85);
-              ++v73;
-              if ( v86 != -1 && (int16_t)v85 <= v76 )
-              {
-                if ( !v89 && (int)(2 * v57) < v56 )
-                  continue;
-                if ( (int16_t)v85 >= 10 || (int16_t)v85 >= v65 )
-                {
-                  v91 = 1;
-                }
-                else
-                {
-                  v20 = (int16_t)v85 + 2;
-                  if ( v20 >= 10 )
-                    v20 = 9;
-                  if ( v52[v20] < v57 )
-                  {
-                    v21 = 1;
-                    v22 = v85 + 1;
-                    if ( v57 < v51[(int16_t)v85] )
-                      v21 = (int)v57 >= v56;
-                    while ( v22 < 10 && v21 )
-                    {
-                      if ( v57 >= v53[v22] )
-                        ++v22;
-                      else
-                        v21 = 0;
-                    }
-                    if ( v21 )
-                    {
-                      v65 = (int16_t)v85;
-                      v64 = v67;
-                      v75 = v86;
-                      v58 = v68;
-                      v92 = 2;
-                      v72 = v69;
-                    }
-                  }
-                }
-                if ( v89 || (int)(2 * v57) < v56 )
-                  continue;
-              }
-            }
-          }
-          v91 = 1;
-        }
+        if ( !anySize )
+          break;
       }
     }
   }
-  if ( v64 != -1 )
+  if ( best == -1 )
+    return false;
+
+  fleet[0] = ships[best];
+  if ( bestKind == WITH_NEIGHBOURS )
   {
-    v34 = *(_WORD *)(v49 + 2 * v64);
-    v50[0] = v34;
-    if ( v92 )
-    {
-      if ( (uint8_t)v92 <= 1u )
-      {
-        v35 = 1;
-        v36 = 129 * numShips_199994 + (uint8_t*)ships_197F9C;
-        while ( v36 > (uint8_t*)ships_197F9C )
-        {
-          v37 = *(char *)(v36 - 30);
-          v36 -= 129;
-          if ( v37 == word_1AA24C )
-          {
-            v38 = &ships_197F9C[v50[0]];
-            if ( *(_WORD *)(v36 + 101) == (uint16_t)v38->star
-              && *(char *)(v36 + 100) < 3
-              && *(_WORD *)(v36 + 103) == v38->x
-              && *(_WORD *)(v36 + 105) == v38->y )
-            {
-              v39 = (int)(v36 - (uint8_t*)ships_197F9C) / 129;
-              ++v35;
-              *(_BYTE *)(v36 + 127) = 4;
-              v50[v35 - 1] = v39;
-            }
-          }
-        }
-        v50[v35] = -1;
-      }
-      else if ( v92 == 2 )
-      {
-        v40 = 129 * v34;
-        LOWORD(v40) = ships_197F9C[v34].star;
-        v84 = v40;
-        v41 = (int16_t)v40;
-        v42 = 0;
-        v43 = (_WORD *)(2 * dword_1AA1C8[word_1AA24C][(int16_t)v40] + ((int)(intptr_t)dword_1AA1D4));
-        v44 = 1;
-        while ( v42 < v58 )
-        {
-          LOWORD(v41) = *v43;
-          v80 = v41;
-          ++v44;
-          ++v42;
-          ships_197F9C[(int16_t)v41].mission = 4;
-          HIWORD(v41) = HIWORD(v80);
-          ++v43;
-          v50[v44 - 1] = v80;
-        }
-        v50[v44] = -1;
-        if ( v58 >= v72 )
-        {
-          dword_1AA1C8[word_1AA24C][(int16_t)v84] = -1;
-        }
-        else
-        {
-          v45 = (_WORD *)&dword_1AA1C8[word_1AA24C][(int16_t)v84];
-          *v45 += v58;
-        }
-      }
-    }
-    if ( v92 )
-    {
-      v46 = v75;
-      CalcFleetTravel_FF799(v50, v75, v54);
-      SetShipsDestination_FFD08(v50, v46, v54);
-    }
-    v47 = *(_WORD *)(2 * --*a2 + v49);
-    v87 = 1;
-    *(_WORD *)(v49 + 2 * v64) = v47;
+    AddShipsAtSamePlace(fleet, star);
+    for ( i = 1; fleet[i] != -1; ++i )
+      ships_197F9C[fleet[i]].mission = 4;
   }
-  return v87;
+  else if ( bestKind == WITH_ESCORT )
+  {
+    int16_t *first = &dword_1AA1C8[word_1AA24C][ships_197F9C[fleet[0]].star];
+
+    for ( i = 0; i < bestEscort; ++i )
+    {
+      fleet[i + 1] = dword_1AA1D4[*first + i];
+      ships_197F9C[fleet[i + 1]].mission = 4;
+    }
+    fleet[i + 1] = -1;
+    if ( bestEscort < bestAll )
+      *first += bestEscort;
+    else
+      *first = -1;
+  }
+  if ( bestKind != ON_THE_WAY )
+  {
+    CalcFleetTravel_FF799(fleet, bestStar, travel);
+    SetShipsDestination_FFD08(fleet, bestStar, travel);
+  }
+  ships[best] = ships[--*numShips];
+  return true;
 }
 
 
@@ -4239,7 +3921,7 @@ static void SendColonyShips_D896F(const type_ai_ship_value *targets, int16_t *nu
     {
       int first = FindFirstShip_D87BB(others, numOthers, star);
 
-      if ( !sub_D7FF7((int)(intptr_t)ships, &numShips, star, first == -1 ? 0x7FFF : ships_197F9C[others[first]].eta) && first != -1 )
+      if ( !SendWithEscort_D7FF7(ships, &numShips, star, first == -1 ? 0x7FFF : ships_197F9C[others[first]].eta) && first != -1 )
       {
         others[first] = others[0];
         ++others;
@@ -4996,7 +4678,7 @@ void SpreadFleets_DA485(void)
     {
       star = (int16_t)sub_1003F2((int)(intptr_t)ship, 0);
       if ( postOfStar[star] != -1 )
-        posts[postOfStar[star]].strength += (int16_t)sub_D7D53(i, star);
+        posts[postOfStar[star]].strength += RateShipAtStar_D7D53(i, star);
     }
   }
   if ( !numPosts )
@@ -5013,7 +4695,7 @@ void SpreadFleets_DA485(void)
 
       fleet[0] = ships[i];
       if ( ship->star >= 72 )
-        sub_D7923(fleet, posts[0].star, (_WORD *)&next, &turns);
+        FindRoute_D7923(fleet, posts[0].star, &next, &turns);
       else
         sub_D3576(word_1AA24C, ship->star, posts[0].star, (_WORD *)&next, GetBit_1276F0(ship->design.specials, 11));
       if ( next == -1 )
@@ -5061,7 +4743,7 @@ void SpreadFleets_DA485(void)
         if ( ship->star >= 72 )
         {
           fleet[0] = ships[i];
-          sub_D7923(fleet, star, (_WORD *)&next, &turns);
+          FindRoute_D7923(fleet, star, &next, &turns);
         }
         else
           turns = sub_D3576(word_1AA24C, ship->star, star, (_WORD *)&next, GetBit_1276F0(ship->design.specials, 11));
@@ -5084,7 +4766,7 @@ void SpreadFleets_DA485(void)
     ships_197F9C[fleet[0]].mission = 3;
     CalcFleetTravel_FF799(fleet, chosenNext, travel);
     SetShipsDestination_FFD08(fleet, chosenNext, travel);
-    posts[weakest].strength += (int16_t)sub_D7D53(fleet[0], star);
+    posts[weakest].strength += RateShipAtStar_D7D53(fleet[0], star);
     ships[chosen] = ships[--count];
   }
 }
@@ -5232,7 +4914,7 @@ void SendTransports_DA99C(void)
       continue;
     if ( fleetHere[from] )
     {
-      sub_D7923(fleet, from, (_WORD *)&next, &turns);
+      FindRoute_D7923(fleet, from, &next, &turns);
       if ( next != -1 )
       {
         if ( arrival6[from] - 1 <= turns || arrival1[from] - 1 == turns )
@@ -5249,7 +4931,7 @@ void SendTransports_DA99C(void)
         || arrival1[from] >= 2 && IsArrivalDangerous(star, arrival1[star])
         || arrival6[from] >= 2 && IsArrivalDangerous(star, arrival6[star]) )
         continue;
-      sub_D7923(fleet, star, (_WORD *)&next, &turns);
+      FindRoute_D7923(fleet, star, &next, &turns);
       if ( next == -1 )
         continue;
       score = turns;
@@ -5308,7 +4990,7 @@ void SendScouts_DAFD4(void)
     if ( ((dword_1AA200[star] >> word_1AA24C) & 1) == 0 || ((stars_19306C[star].visited >> word_1AA24C) & 1) != 0
       || taken[star] || !difficulty_199CB0 && stars_19306C[star].hasColony )
       continue;
-    sub_D7C04(star, arriving, within);
+    CountArrivingFirepower_D7C04(star, arriving, within);
     for ( i = count - 1; i >= 0; --i )
     {
       const type_ship *ship = &ships_197F9C[ships[i]];

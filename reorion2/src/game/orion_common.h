@@ -5241,16 +5241,8 @@ extern void sub_D73D4();
 extern void sub_D7439();
 // plna signatura: _BOOL1 sub_D7669( int a1, int a2);
 extern _BOOL1 sub_D7669();
-// plna signatura: int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);
-int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3);
-_DWORD *sub_D7C04( int a1, _DWORD *a2, _DWORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_D7D53( int a1, int a2);
-extern int sub_D7D53();   /* wave 182 */
 // plna signatura: int sub_D7F34(int a1, unsigned int a2, int a3);
 extern int sub_D7F34();
-// plna signatura: char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);
-char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: void sub_D8D11();
 extern int sub_D8D11();   /* wave 182 */
 // plna signatura: char sub_D8DE1(int a1, int a2);
@@ -12524,11 +12516,7 @@ void sub_D7171(int a1, int a2);
 void sub_D73D4(int a1);
 void sub_D7439();
 _BOOL1 sub_D7669(int16_t a1, int16_t a2);
-int sub_D7923(int16_t *a1, int a2, _WORD *a3, int16_t *a4);
-_DWORD *sub_D7C04(int16_t a1, _DWORD *a2, _DWORD *a3);
-int sub_D7D53(int16_t a1, int16_t a2);
 int sub_D7F34(int a1, uint16_t a2, int a3);
-char sub_D7FF7(int a1, int16_t *a2, int a3, int a4);
 int sub_D8D11(int a1, int a2);
 char sub_D8DE1(int a1, int a2);
 int sub_D8E52(int a1, char a2, int16_t a3);
