@@ -20,7 +20,6 @@ void BuildPlanetsList_9A2BA(int16_t *a1)
   int16_t v12; // [esp+8h] [ebp-4h]
 
   v12 = *a1;
-  v2 = 10080;
   MarkBlock_1112EC(mainPool_192ED4);
   v3 = 0;
   v4 = -1;

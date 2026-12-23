@@ -1103,7 +1103,7 @@ int sub_39E15( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   }
   else if ( !combatUnits_192864[v6].status )
   {
-    sub_AEC7B(a1, a2, a4, a3, a1);
+    sub_AEC7B(a1, a2, a4, a3);
   }
   result = (int)(intptr_t)combatUnits_192864;
   if ( g_orion150 )   /* 1.50 039EC4, 039EC9: sub_1E0D56 */
@@ -2160,8 +2160,7 @@ int sub_3B3ED( int16_t a1, int16_t a2, int16_t a3)
   v5 = LbxCacheLoad_127C27(aCmbtsfxLbx, v4, lbxCachePool_193174);
   v6 = v5;
   v7 = (int16_t *)v5;
-  LOWORD(v5) = *(_WORD *)(v5 + 6);
-  v14 = v5;
+  v14 = v7[3];
   GetCombatUnitSize_49ED1(v11, &v12, &v13);
   v15 += v13;
   v8 = v12 + a2;

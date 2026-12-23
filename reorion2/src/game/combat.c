@@ -3170,7 +3170,6 @@ void sub_44EA4_131( int a1)
   int v20; // edx
   int v21; // edx
   int16_t v22; // si
-  int v23; // eax
   int16_t v24; // ax
   int v25; // esi
   int16_t v26; // edx
@@ -3183,7 +3182,7 @@ void sub_44EA4_131( int a1)
   int16_t v34; // [esp+4B0h] [ebp-24h]
   int v35; // [esp+4B4h] [ebp-20h]
   uint16_t v36; // [esp+4B8h] [ebp-1Ch]
-  _DWORD v37[2]; // [esp+4BCh] [ebp-18h] BYREF
+  int16_t v37;
   int16_t v38; // [esp+4C4h] [ebp-10h]
   int16_t v39; // [esp+4C8h] [ebp-Ch]
   uint16_t v40; // [esp+4CCh] [ebp-8h]
@@ -3215,23 +3214,23 @@ void sub_44EA4_131( int a1)
             v9 = combatMissiles_192B14[v4].x;
             v41 = v9;
             v9 = *(_WORD *)(v10 + 11);
-            v37[0] = v9;
+            v37 = v9;
           }
           else
           {
-            GetCombatUnitSize_49ED1(v4, &v41, v37);
+            GetCombatUnitSize_49ED1(v4, &v41, &v37);
             v8 = ((int)(intptr_t)combatUnits_192864) + 313 * v4;
             v7 = combatUnits_192864[v4].x;
             v41 += 20 * v7;
             v8 = combatUnits_192864[v4].y;
-            v37[0] += 20 * v8;
+            v37 += 20 * v8;
           }
           v34 = i;
-          v11 = (uint8_t)sub_3CEB7(i, v41, SLOWORD(v37[0]), combatMissiles_192B14[i].speed);
+          v11 = (uint8_t)sub_3CEB7(i, v41, v37, combatMissiles_192B14[i].speed);
           if ( sub_3CE4F(v34) )
             v36 = 1;
           v12 = &combatMissiles_192B14[i];
-          if ( (_WORD)v41 != v12->x || LOWORD(v37[0]) != v12->y )
+          if ( (_WORD)v41 != v12->x || (uint16_t)v37 != v12->y )
             v40 = 0;
           if ( v11 == 1 )
           {
@@ -3260,10 +3259,9 @@ void sub_44EA4_131( int a1)
       v22 = combatMissiles_192B14[v35].target;
       if ( v22 == (int16_t)v33[v21 + 300] )
       {
-        v23 = ((int)(intptr_t)combatUnits_192864) + 313 * v22;
         if ( !(g_orion150 && combatMissiles_192B14[v35].targetIsMissile == 1)   /* 1.50 04512C: sub_1E1CD2 */
           && (combatUnits_192864[v22].status
-          || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (int16_t)v23)
+          || sub_3BB3D(v35) == combatUnits_192864[v22].owner
           && v22 != combatMissiles_192B14[(int16_t)v33[j]].shooter) )
         {
           RemoveMissile_3BC80(v33[j]);
@@ -3277,19 +3275,19 @@ void sub_44EA4_131( int a1)
             v19 = combatMissiles_192B14[v22].x;
             v41 = v19;
             v19 = *(_WORD *)(v20 + 11);
-            v37[0] = v19;
+            v37 = v19;
           }
           else
           {
             v24 = v22;
             v25 = v22;
-            GetCombatUnitSize_49ED1(v24, &v41, v37);
+            GetCombatUnitSize_49ED1(v24, &v41, &v37);
             v26 = combatUnits_192864[v25].x;
             v41 += 20 * v26;
             v27 = combatUnits_192864[v25].y;
-            v37[0] += 20 * v27;
+            v37 += 20 * v27;
           }
-          sub_3D2DF(v33[j], (int16_t)v41, SLOWORD(v37[0]));
+          sub_3D2DF(v33[j], v41, v37);
         }
       }
     }
@@ -5678,9 +5676,8 @@ int sub_4954A( int a1, int16_t a2)
   v32 = v29 + (uint8_t*)ships_197F9C;
   v31->armor = v30_w;
   v31->unknown51 = *(_BYTE *)(v32 + 22);
-  LOWORD(v29) = *(_WORD *)(v32 + 125);
-  v31->structureDamage = v29;
-  if ( (int16_t)v29 > v31->structure )
+  v31->structureDamage = *(int16_t *)(v32 + 125);
+  if ( v31->structureDamage > v31->structure )
     v31->structureDamage = v31->structure - 1;
   v33 = &combatUnits_192864[a2];
   if ( v33->size == 5 && (g_orion150 ? (int8_t)v33->originalOwner < 8 : v33->owner < 8u) )   /* 1.50 0498F5: sub_1E3273 byte +138h */

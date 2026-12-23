@@ -3920,7 +3920,7 @@ extern void sub_ADE18(int16_t a1, int a2, int a3, int16_t a4, int16_t a5);
 // plna signatura: int sub_AEC0B( int a1, int di);
 extern int sub_AEC0B(uint16_t a1, int di);
 // plna signatura: void sub_AEC7B( int a1, int a2, int a3, int a4, int a5);
-extern void sub_AEC7B(int16_t a1, int a2, int16_t a3, int16_t a4, int a5);
+void sub_AEC7B(int16_t unitIndex, int16_t x, int16_t explosion, int16_t y);
 // plna signatura: void sub_AF37E( int a1, int a2, int a3, int a4);
 extern void sub_AF37E(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
 // plna signatura: int sub_AF542();
