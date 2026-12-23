@@ -1422,6 +1422,21 @@ typedef struct {
     uint8_t unknown1[8][6];          // +1 per player; [5] an enemy can arrive
 } type_ai_star_info;                 // 49 B
 
+/* a colony of the computer player whose colonists get their jobs */
+typedef struct {
+    uint8_t colony;              // +0
+    uint8_t farmers;             // +1
+    uint8_t workers;             // +2
+    uint8_t fixed;               // +3 the colonists before this one are races 8 and 9, they keep their job
+    uint8_t first;               // +4 the colonists first .. end - 1 have no final job yet
+    uint8_t end;                 // +5
+    uint8_t scientistsEnd;       // +6 end before the scientists were chosen
+    uint8_t pollution;           // +7 with the needed workers only
+    int16_t scienceGain;         // +8 the colonist first: science - industry (or food - his work)
+    int16_t scienceLoss;         // +10 the colonist end - 1: science - industry
+    uint8_t unknown12;           // +12
+} type_ai_colony;                    // 13 B
+
 /* one entry of type_ai_ship_list */
 typedef struct {
     int16_t ship;                // +0 ship
@@ -1463,6 +1478,7 @@ typedef char type_ai_player_tech_size_check[(sizeof(type_ai_player_tech) == 21) 
 typedef char type_ai_route_size_check[(sizeof(type_ai_route) == 4) ? 1 : -1];
 typedef char type_ai_ship_route_size_check[(sizeof(type_ai_ship_route) == 2) ? 1 : -1];
 typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];
+typedef char type_ai_colony_size_check[(sizeof(type_ai_colony) == 13) ? 1 : -1];
 typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
 typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1];

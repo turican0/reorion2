@@ -1342,7 +1342,7 @@ void sub_E5832(void)
   int v23; // [esp+10h] [ebp-Ch]
   int v24; // [esp+14h] [ebp-8h]
 
-  v4 = sub_EB192();
+  sub_EB192();
   ServiceAudioTick_FE8BE(0);
   v22 = 30000;
   for ( i = (char *)&colonies_192B18[numColonies_199996]; (unsigned int)i > (uint8_t*)colonies_192B18; sub_E55BE((type_colony *)i) )

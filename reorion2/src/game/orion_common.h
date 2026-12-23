@@ -4127,7 +4127,7 @@ extern int16_t sub_B66D0(int16_t a1);
 // plna signatura: int sub_B67E4( int a1, int a2);
 extern int16_t sub_B67E4(int16_t a1, int16_t a2);
 // plna signatura: int sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int a4);
-int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int16_t sub_B6860(int16_t *x, int16_t *y, int16_t *layer, int16_t count);
 // plna signatura: int sub_B6932();
 extern int sub_B6932();
 // plna signatura: void sub_B6977();
@@ -5101,13 +5101,13 @@ extern void sub_D3D34();
 // plna signatura: _DWORD *sub_D574D(int a1, int a2);
 _DWORD *sub_D574D(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int CompareColoniesByBlockade_D5761(uint8_t *a1, uint8_t *a2);
-int CompareColoniesByBlockade_D5761(uint8_t *a1, uint8_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int CompareColoniesByBlockade_D5761(const type_ai_colony *a, const type_ai_colony *b);
 // plna signatura: int sub_D5795();
-extern int sub_D5795();
+void sub_D5795(void);
 // plna signatura: void sub_D589B();
 extern void sub_D589B();
 // plna signatura: int16_t sub_D58D4( int a1);
-extern int16_t sub_D58D4(char a1);
+void sub_D58D4(char all);
 // plna signatura: void sub_D5CEE();
 extern void sub_D5CEE();
 // plna signatura: _WORD *sub_D5D99(int a1);
@@ -5117,33 +5117,33 @@ extern void sub_D5E19();
 // plna signatura: void sub_D5FA9();
 extern int sub_D5FA9(const void *a, const void *b);
 // plna signatura: void sub_D5FE1(uint8_t *a1);
-void sub_D5FE1(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D5FE1(type_ai_colony *entry);
 // plna signatura: int sub_D6125(char *a1, int a2);
 int sub_D6125(type_colony *a1, uint32_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_D614D(int a1, int a2);
 int sub_D614D(uint32_t *a1, uint32_t *a2);
 // plna signatura: void sub_D61E7(uint8_t *a1);
-void sub_D61E7(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D61E7(type_ai_colony *entry);
 // plna signatura: int sub_D6315(int a1, int a2);
 int sub_D6315(uint32_t *a1, uint32_t *a2);
 // plna signatura: int sub_D63A6(int a1, int a2);
 int sub_D63A6(uint32_t *a1, uint32_t *a2);
 // plna signatura: void sub_D648A(uint8_t *a1);
-void sub_D648A(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D648A(type_ai_colony *entry);
 // plna signatura: void sub_D652C(uint8_t *a1);
-void sub_D652C(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D652C(type_ai_colony *entry);
 // plna signatura: void sub_D664B(uint8_t *a1);
-void sub_D664B(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D664B(type_ai_colony *entry);
 // plna signatura: void sub_D6682(uint8_t *a1);
-void sub_D6682(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D6682(type_ai_colony *entry);
 // plna signatura: void sub_D66B3(int a1);
 extern void sub_D66B3(void);
 // plna signatura: int sub_D682A(uint8_t *a1, _DWORD *a2);
-int16_t sub_D682A(uint8_t *a1, _DWORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int16_t sub_D682A(const type_ai_colony *entry, const uint32_t *colonist);
 // plna signatura: int sub_D68CB(_DWORD *a1, _DWORD *a2);
-int sub_D68CB(_DWORD *a1, _DWORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int sub_D68CB(const uint32_t *a, const uint32_t *b);
 // plna signatura: void sub_D6A00(uint8_t *a1);
-void sub_D6A00(uint8_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void sub_D6A00(type_ai_colony *entry);
 // plna signatura: void sub_D6AD4();
 extern void sub_D6AD4();
 // plna signatura: void sub_D6D80(int a1);
@@ -5553,7 +5553,7 @@ extern void sub_EA91B();
 // plna signatura: void sub_EAAA1(int a1, int a2, int a3);
 extern void sub_EAAA1();
 // plna signatura: int16_t sub_EB192(int a1);
-extern int16_t sub_EB192(void);
+void sub_EB192(void);
 // plna signatura: int sub_EB4DD(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 extern int sub_EB4DD();
 // plna signatura: char sub_EB531( int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -15420,7 +15420,11 @@ extern type_rec_1AA204* dword_1AA204;
 extern type_rec_1AA1EC* dword_1AA1EC;
 extern type_rec_19C5A0* dword_19C5A0;
 extern type_auto_combat_unit* autoCombatUnits_192844;
-extern type_colony* dword_1AA224;
+extern type_ai_colony* aiBlockadedColonies_1AA220;
+extern type_ai_colony* aiColonyEntry_1AA228;
+extern type_ai_colony* aiColonies_1AA22C;
+extern type_ai_colony* aiOpenColonies_1AA230;
+extern type_colony* aiColony_1AA224;
 extern type_player* dword_1AA21C;
 extern type_player* dword_1AA248;
 extern type_player* curPlayerPtr_192BD8;

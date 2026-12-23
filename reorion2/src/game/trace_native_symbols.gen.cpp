@@ -2349,15 +2349,15 @@ static unsigned int read_dword_1AA210() { return (unsigned int)dword_1AA210; }
 static unsigned int read_dword_1AA214() { return (unsigned int)dword_1AA214; }
 static unsigned int read_word_1AA218() { return (unsigned int)word_1AA218; }
 static unsigned int read_dword_1AA21C() { return (unsigned int)dword_1AA21C; }
-static unsigned int read_dword_1AA220() { return (unsigned int)dword_1AA220; }
-static unsigned int read_dword_1AA224() { return (unsigned int)dword_1AA224; }
-static unsigned int read_dword_1AA228() { return (unsigned int)dword_1AA228; }
-static unsigned int read_dword_1AA22C() { return (unsigned int)dword_1AA22C; }
-static unsigned int read_dword_1AA230() { return (unsigned int)dword_1AA230; }
+static unsigned int read_aiBlockadedColonies_1AA220() { return (unsigned int)aiBlockadedColonies_1AA220; }
+static unsigned int read_aiColony_1AA224() { return (unsigned int)aiColony_1AA224; }
+static unsigned int read_aiColonyEntry_1AA228() { return (unsigned int)aiColonyEntry_1AA228; }
+static unsigned int read_aiColonies_1AA22C() { return (unsigned int)aiColonies_1AA22C; }
+static unsigned int read_aiOpenColonies_1AA230() { return (unsigned int)aiOpenColonies_1AA230; }
 static unsigned int read_word_1AA234() { return (unsigned int)word_1AA234; }
-static unsigned int read_word_1AA236() { return (unsigned int)word_1AA236; }
-static unsigned int read_word_1AA238() { return (unsigned int)word_1AA238; }
-static unsigned int read_word_1AA23A() { return (unsigned int)word_1AA23A; }
+static unsigned int read_numAiOpen_1AA236() { return (unsigned int)numAiOpen_1AA236; }
+static unsigned int read_numAiColonies_1AA238() { return (unsigned int)numAiColonies_1AA238; }
+static unsigned int read_numAiBlockaded_1AA23A() { return (unsigned int)numAiBlockaded_1AA23A; }
 static unsigned int read_aiStarMonster_1AA23C() { return (unsigned int)aiStarMonster_1AA23C; }
 static unsigned int read_aiStarDanger_1AA240() { return (unsigned int)aiStarDanger_1AA240; }
 static unsigned int read_dword_1AA248() { return (unsigned int)dword_1AA248; }
@@ -5278,15 +5278,15 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_1AA214", 0x1AA214, read_dword_1AA214 },
     { "word_1AA218", 0x1AA218, read_word_1AA218 },
     { "dword_1AA21C", 0x1AA21C, read_dword_1AA21C },
-    { "dword_1AA220", 0x1AA220, read_dword_1AA220 },
-    { "dword_1AA224", 0x1AA224, read_dword_1AA224 },
-    { "dword_1AA228", 0x1AA228, read_dword_1AA228 },
-    { "dword_1AA22C", 0x1AA22C, read_dword_1AA22C },
-    { "dword_1AA230", 0x1AA230, read_dword_1AA230 },
+    { "aiBlockadedColonies_1AA220", 0x1AA220, read_aiBlockadedColonies_1AA220 },
+    { "aiColony_1AA224", 0x1AA224, read_aiColony_1AA224 },
+    { "aiColonyEntry_1AA228", 0x1AA228, read_aiColonyEntry_1AA228 },
+    { "aiColonies_1AA22C", 0x1AA22C, read_aiColonies_1AA22C },
+    { "aiOpenColonies_1AA230", 0x1AA230, read_aiOpenColonies_1AA230 },
     { "word_1AA234", 0x1AA234, read_word_1AA234 },
-    { "word_1AA236", 0x1AA236, read_word_1AA236 },
-    { "word_1AA238", 0x1AA238, read_word_1AA238 },
-    { "word_1AA23A", 0x1AA23A, read_word_1AA23A },
+    { "numAiOpen_1AA236", 0x1AA236, read_numAiOpen_1AA236 },
+    { "numAiColonies_1AA238", 0x1AA238, read_numAiColonies_1AA238 },
+    { "numAiBlockaded_1AA23A", 0x1AA23A, read_numAiBlockaded_1AA23A },
     { "aiStarMonster_1AA23C", 0x1AA23C, read_aiStarMonster_1AA23C },
     { "aiStarDanger_1AA240", 0x1AA240, read_aiStarDanger_1AA240 },
     { "dword_1AA248", 0x1AA248, read_dword_1AA248 },

@@ -3463,145 +3463,88 @@ LABEL_32:
 
 
 //----- (000EB192) --------------------------------------------------------
-int16_t sub_EB192(void)
+/* who knows whom: the colonies in range make a contact, a lost contact ends the treaties */
+void sub_EB192(void)
 {
-  int16_t a1;
-  void *v1; // eax
-  int v2; // ebx
-  int v3; // eax
-  type_colony *v4; // ecx
-  int v5; // eax
-  int v6; // edi
-  type_star *v7; // esi
-  type_colony *v8; // ebx
-  int v9; // eax
-  type_star *v10; // eax
-  type_star *v11; // eax
-  int16_t v12; // dx
-  int16_t v13; // dx
-  char v14; // bl
-  int16_t v15; // cx
-  int v16; // eax
-  unsigned int v17; // ecx
-  char v18; // bh
-  type_player *v19; // eax
-  int16_t v20; // si
-  _BYTE v22[64]; // [esp+0h] [ebp-60h] BYREF
-  void *v23; // [esp+40h] [ebp-20h]
-  int v24; // [esp+44h] [ebp-1Ch]
-  int v25; // [esp+48h] [ebp-18h]
-  int v26; // [esp+4Ch] [ebp-14h]
-  int v28; // [esp+54h] [ebp-Ch]
-  int16_t v29; // [esp+58h] [ebp-8h]
-  char v30; // [esp+5Ch] [ebp-4h]
+  uint8_t oldContacts[8][8];
 
-  a1 = numPlayers_199998;
-  v29 = a1;
-  while ( v29 > 0 )
+  for ( int p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    v24 = --v29;
-    v25 = 3753 * v29;
-    v23 = (void *)(v25 + (uint8_t*)players_197F98 + 1412);
-    v1 = v23;
-    qmemcpy(&v22[8 * v29], v23, 8u);
-    memset(v1, 0, 8);
-    memset(v25 + (uint8_t*)players_197F98 + 1429, 0, 8);
-    v2 = v24;
-    v3 = v25 + (uint8_t*)players_197F98;
-    *(_BYTE *)(v24 + v3 + 1429) = 1;
-    *(_BYTE *)(v3 + 1420) = 0;
-    *((_BYTE *)v23 + v2) = 1;
+    type_player *player = &players_197F98[p];
+
+    memcpy(oldContacts[p], player->playerContacts, 8);
+    memset(player->playerContacts, 0, 8);
+    memset(&player->unknown1420[9], 0, 8);
+    player->unknown1420[9 + p] = 1;
+    player->unknown1420[0] = 0;
+    player->playerContacts[p] = 1;
   }
-  v4 = &colonies_192B18[numColonies_199996];
-  while ( v4 > colonies_192B18 )
+  for ( type_colony *a = &colonies_192B18[numColonies_199996 - 1]; a >= colonies_192B18; --a )
   {
-    v5 = *(int16_t *)(((char *)v4) - 359);
-    --v4;
-    if ( v5 != -1 )
+    type_player *ownerA = &players_197F98[a->owner];
+    type_star *starA;
+
+    if ( a->planet == -1 )
+      continue;
+    starA = &stars_19306C[planets_1930D4[a->planet].star];
+    for ( type_colony *b = a - 1; b >= colonies_192B18; --b )
     {
-      v6 = 3753 * v4->owner + (uint8_t*)players_197F98;
-      v7 = &stars_19306C[planets_1930D4[v5].star];
-      v8 = v4;
-      while ( v8 > colonies_192B18 )
+      type_player *ownerB = &players_197F98[b->owner];
+      type_star *starB;
+      bool contact = false;
+
+      if ( b->planet == -1 )
+        continue;
+      starB = &stars_19306C[planets_1930D4[b->planet].star];
+      if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)starB, a->owner) )
       {
-        v9 = *(int16_t *)(((char *)v8) - 359);
-        --v8;
-        if ( v9 != -1 )
-        {
-          v25 = 3753 * v8->owner;
-          v26 = v25 + (uint8_t*)players_197F98;
-          v25 = v4->owner;
-          v10 = &stars_19306C[planets_1930D4[v9].star];
-          v30 = 0;
-          if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)v10, v25) )
-          {
-            v25 = v4->owner;
-            v11 = &stars_19306C[planets_1930D4[v8->planet].star];
-            v30 = 1;
-            if ( IsStarInPlayerRange_FF666((int)(intptr_t)v11, v25) )
-              *(_BYTE *)(v6 + v8->owner + 1429) = 1;
-          }
-          if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)v7, v8->owner) )
-          {
-            v12 = v8->owner;
-            v30 = 1;
-            if ( IsStarInPlayerRange_FF666((int)(intptr_t)v7, v12) )
-              *(_BYTE *)(v26 + v4->owner + 1429) = 1;
-          }
-          if ( v30 )
-          {
-            *(_BYTE *)(v6 + v8->owner + 1412) = 1;
-            *(_BYTE *)(v26 + v4->owner + 1412) = 1;
-          }
-        }
+        contact = true;
+        if ( IsStarInPlayerRange_FF666((int)(intptr_t)starB, a->owner) )
+          ownerA->unknown1420[9 + b->owner] = 1;
+      }
+      if ( IsStarWithinExtendedRange_FF68A((int)(intptr_t)starA, b->owner) )
+      {
+        contact = true;
+        if ( IsStarInPlayerRange_FF666((int)(intptr_t)starA, b->owner) )
+          ownerB->unknown1420[9 + a->owner] = 1;
+      }
+      if ( contact )
+      {
+        ownerA->playerContacts[b->owner] = 1;
+        ownerB->playerContacts[a->owner] = 1;
       }
     }
   }
-  v13 = numPlayers_199998;
-  while ( v13 > 0 )
+  for ( int p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    --v13;
-    v14 = 0;
-    v15 = numPlayers_199998;
-    while ( v15 > 0 )
+    type_player *player = &players_197F98[p];
+
+    for ( int other = numPlayers_199998 - 1; other >= 0; --other )
     {
-      --v15;
-      v28 = v13;
-      v18 = v22[8 * v13 + v15];
-      if ( v18 != players_197F98[v13].playerContacts[v15] )
+      if ( oldContacts[p][other] == player->playerContacts[other] )
+        continue;
+      if ( !oldContacts[p][other] )
       {
-        v14 = 1;
-        if ( !v18 )
-        {
-          v19 = &players_197F98[v28];
-          v19->unknown1420[0] |= 1 << v15;
-          ++*((uint8_t*)v19 + v15 + 1421);
-        }
-        break;
+        player->unknown1420[0] |= 1 << other;
+        ++player->unknown1420[1 + other];
       }
+      byte_1AB124[p] = 1;
+      break;   /* only the last changed contact is noted */
     }
-    if ( v14 )
-      byte_1AB124[v13] = 1;
   }
-  v16 = 3753 * numPlayers_199998;
-  v17 = v16 + (uint8_t*)players_197F98;
-  while ( v17 > (uint8_t*)players_197F98 )
+  for ( int p = numPlayers_199998 - 1; p >= 0; --p )
   {
-    v20 = numPlayers_199998;
-    v17 -= 3753;
-    while ( v20 > 0 )
+    for ( int other = numPlayers_199998 - 1; other >= 0; --other )
     {
-      v16 = v17 + --v20;
-      if ( !*(_BYTE *)(v16 + 1412) )
+      if ( !players_197F98[p].playerContacts[other] )
       {
-        *(_BYTE *)(v16 + 1583) = 0;
-        *(_BYTE *)(v16 + 1591) = 0;
-        sub_1019F0((int)((uint8_t*)v17 - (uint8_t*)players_197F98) / 3753, v20);
-        LOWORD(v16) = sub_1019F0(v20, (int)((uint8_t*)v17 - (uint8_t*)players_197F98) / 3753);
+        players_197F98[p].tradeTreaties[other] = 0;
+        players_197F98[p].researchTreaties[other] = 0;
+        sub_1019F0(p, other);
+        sub_1019F0(other, p);
       }
     }
   }
-  return v16;
 }
 
 

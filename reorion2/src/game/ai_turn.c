@@ -1912,251 +1912,176 @@ _DWORD *sub_D574D(int a1)
 
 
 //----- (000D5761) --------------------------------------------------------
-int CompareColoniesByBlockade_D5761(uint8_t *a1, uint8_t *a2)
+int CompareColoniesByBlockade_D5761(const type_ai_colony *a, const type_ai_colony *b)
 {
-  type_colony *v2; // ebx
-  int v3; // edx
-
-  v2 = &colonies_192B18[*a1];
-  v3 = (uint8_t)IsColonyBlockaded_DF8C1(&colonies_192B18[*a2]);
-  return v3 - (uint8_t)IsColonyBlockaded_DF8C1(v2);
+  return (uint8_t)IsColonyBlockaded_DF8C1(&colonies_192B18[b->colony])
+       - (uint8_t)IsColonyBlockaded_DF8C1(&colonies_192B18[a->colony]);
 }
 
 
 //----- (000D5795) --------------------------------------------------------
-int sub_D5795()
+/* lists the colonies of the player, the blockaded ones first */
+void sub_D5795(void)
 {
-  type_colony *v0; // ebx
-  int result; // eax
-
-  word_1AA238 = 0;
-  word_1AA23A = 0;
-  word_1AA236 = 0;
-  memset(dword_1AA22C, 0, 13 * numColonies_199996);
-  v0 = &colonies_192B18[numColonies_199996];
-  while ( v0 > colonies_192B18 )
+  numAiColonies_1AA238 = 0;
+  numAiBlockaded_1AA23A = 0;
+  numAiOpen_1AA236 = 0;
+  memset(aiColonies_1AA22C, 0, sizeof(*aiColonies_1AA22C) * numColonies_199996);
+  for ( int c = numColonies_199996 - 1; c >= 0; --c )
   {
-    --v0;
-    if ( v0->owner == word_1AA234 && !IsEvent25AtColony_2341E((int)(v0 - colonies_192B18)) && !v0->isOutpost )
+    type_colony *colony = &colonies_192B18[c];
+
+    if ( colony->owner == word_1AA234 && !IsEvent25AtColony_2341E(c) && !colony->isOutpost )
     {
-      *(_BYTE *)(dword_1AA22C + 13 * word_1AA238) = v0 - colonies_192B18;
-      if ( (uint8_t)IsColonyBlockaded_DF8C1(v0) )
-        ++word_1AA23A;
+      aiColonies_1AA22C[numAiColonies_1AA238].colony = c;
+      if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) )
+        ++numAiBlockaded_1AA23A;
       else
-        ++word_1AA236;
-      ++word_1AA238;
+        ++numAiOpen_1AA236;
+      ++numAiColonies_1AA238;
     }
   }
-  qsort(dword_1AA22C, word_1AA238, 13, CompareColoniesByBlockade_D5761);   /* vlna 84: komparator z asm */
-  dword_1AA220 = dword_1AA22C;
-  result = 13 * word_1AA23A + dword_1AA22C;
-  dword_1AA230 = result;
-  return result;
+  qsort(aiColonies_1AA22C, numAiColonies_1AA238, sizeof(*aiColonies_1AA22C), CompareColoniesByBlockade_D5761);
+  aiBlockadedColonies_1AA220 = aiColonies_1AA22C;
+  aiOpenColonies_1AA230 = &aiColonies_1AA22C[numAiBlockaded_1AA23A];
 }
 
 
 //----- (000D589B) --------------------------------------------------------
 void sub_D589B()
 {
-  uint8_t *i; // edx
-
-  for ( i = (uint8_t *)(13 * word_1AA238 + dword_1AA22C);
-        (unsigned int)i > dword_1AA22C;
-        sub_D2754(&colonies_192B18[*i]) )
-  {
-    i -= 13;
-  }
+  for ( int i = numAiColonies_1AA238 - 1; i >= 0; --i )
+    sub_D2754(&colonies_192B18[aiColonies_1AA22C[i].colony]);
 }
 
 
 //----- (000D58D4) --------------------------------------------------------
-int16_t sub_D58D4( char a1)
+static bool CanBuild(const type_colony *colony, int building, int tech)
 {
-  int v1; // eax
-  int16_t v1_w; // low word of v1
-  uint8_t *v2; // esi
-  type_colony *v3; // ecx
-  int v4; // eax
-  int v5; // edx
-  uint8_t v6; // dl
-  int16_t v7; // bx
-  /* wave 182: v9..v21 are one 50-byte record in the frame (ebp-38h) */
-  _BYTE blkD58D4_v9[50];
-#define v9 ((_BYTE *)(blkD58D4_v9 + 0))
-#define v10 (*(char *)(blkD58D4_v9 + 25))
-#define v11 (*(char *)(blkD58D4_v9 + 29))
-#define v12 (*(char *)(blkD58D4_v9 + 30))
-#define v13 (*(char *)(blkD58D4_v9 + 31))
-#define v14 (*(char *)(blkD58D4_v9 + 32))
-#define v15 (*(char *)(blkD58D4_v9 + 33))
-#define v16 (*(char *)(blkD58D4_v9 + 34))
-#define v17 (*(char *)(blkD58D4_v9 + 35))
-#define v18 (*(char *)(blkD58D4_v9 + 36))
-#define v19 (*(char *)(blkD58D4_v9 + 39))
-#define v20 (*(char *)(blkD58D4_v9 + 43))
-#define v21 (*(char *)(blkD58D4_v9 + 49))
-  char v22; // [esp+34h] [ebp-4h]
+  return dword_1AA21C->techs[tech] == 3 && !colony->buildings[building];
+}
 
-  v22 = a1;
-  v1 = 13 * word_1AA238;
-  v2 = (uint8_t *)(v1 + dword_1AA22C);
-  while ( (unsigned int)v2 > dword_1AA22C )
+/* the wish of the computer player for each building the colony can have; 49 = none */
+static void WeighBuildings(const type_colony *colony, bool ignorePollution, uint8_t *weights)
+{
+  int government = (int8_t)dword_1AA21C->traits[0] / 2;
+
+  memset(weights, 0, 50);
+  weights[49] = 55;
+  if ( colony->population >= 5u )
   {
-    v2 -= 13;
-    v3 = &colonies_192B18[*v2];
-    if ( !v22 )
+    if ( CanBuild(colony, 39, 164) )
+      weights[39] = colony->population + 25;
+    if ( CanBuild(colony, 29, 135) )
+      weights[29] = colony->population + 20;
+    if ( CanBuild(colony, 33, 152) )
+      weights[33] = colony->population + 15;
+    if ( !dword_1AA21C->unknown1420[17] )
     {
-      v4 = v3->buildQueue[0];
-      if ( v4 != -1 )
-      {
-        v1 = v4 != -3 && v4 != -2 && v4 != -10;
-        if ( v1 )
-          continue;
-      }
-    }
-    v1 = v3->buildQueue[0];
-    if ( v1 <= -100 )
-    {
-      v5 = -129 * (v1 + 100);
-      v1_w = (uint8_t*)ships_197F9C;
-      if ( *(v5 + (uint8_t*)ships_197F9C + 100) == 4 )
-        return v1_w;
-    }
-    memset(v9, 0, 50);
-    v21 = 55;
-    if ( v3->population >= 5u && dword_1AA21C->techs[164] == 3 && !v3->buildings[39] )
-      v19 = v3->population + 25;
-    if ( v3->population >= 5u && dword_1AA21C->techs[135] == 3 && !v3->buildings[29] )
-      v11 = v3->population + 20;
-    if ( dword_1AA21C->techs[178] == 3 && !v3->buildings[43] )
-      v20 = 20;
-    if ( dword_1AA21C->techs[87] == 3 && !v3->buildings[21] )
-      v9[21] = 20;
-    if ( dword_1AA21C->techs[22] == 3 && !v3->buildings[7] )
-      v9[7] = 35;
-    if ( dword_1AA21C->techs[156] == 3 && !v3->buildings[36] )
-      v18 = 20;
-    if ( dword_1AA21C->techs[49] == 3 && !v3->buildings[12] )
-      v9[12] = 10;
-    if ( dword_1AA21C->techs[154] == 3 && !v3->buildings[34] )
-      v16 = 7;
-    if ( v3->population >= 5u && dword_1AA21C->techs[152] == 3 && !v3->buildings[33] )
-      v15 = v3->population + 15;
-    if ( v3->population >= 5u && !dword_1AA21C->unknown1420[17] )
-    {
-      if ( dword_1AA21C->techs[155] == 3 && !v3->buildings[35] )
-        v17 = 20;
-      if ( dword_1AA21C->techs[136] == 3 && !v3->buildings[30] )
-        v12 = 10;
-    }
-    if ( (int8_t)players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2 != 3 )
-    {
-      if ( (unsigned int)((int8_t)players_197F98[((uint8_t*)dword_1AA21C - (uint8_t*)players_197F98) / 3753].traits[0] / 2) <= 1 )
-      {
-        if ( dword_1AA21C->techs[103] == 3 && !v3->buildings[22] && !v3->buildings[2] )
-          v9[22] = 37;
-        if ( dword_1AA21C->techs[14] == 3 && !v3->buildings[2] && !v3->buildings[22] )
-          v9[2] = 10;
-      }
-      if ( v3->population >= 3u && dword_1AA21C->techs[86] == 3 && !v3->buildings[20] )
-        v9[20] = v3->population + 25;
-      if ( v3->population >= 3u && dword_1AA21C->techs[141] == 3 && !v3->buildings[31] )
-        v13 = v3->population + 10;
-    }
-    if ( dword_1AA21C->techs[61] == 3 && !v3->buildings[15] )
-      v9[15] = 30;
-    if ( v3->pollution >= 5 && !v2[12] )
-    {
-      if ( dword_1AA21C->techs[50] == 3 && !v3->buildings[13] )
-        v9[13] = ISqrt_134C92(v3->pollution) + 8;
-      if ( dword_1AA21C->techs[19] == 3 && !v3->buildings[5] )
-        v9[5] = ISqrt_134C92(v3->pollution) + 8;
-      if ( dword_1AA21C->techs[142] == 3 && !v3->buildings[32] )
-        v14 = 10;
-    }
-    if ( dword_1AA21C->techs[131] == 3 && !v3->buildings[25] )
-    {
-      v6 = planets_1930D4[v3->planet].gravity;
-      if ( v6 )
-      {
-        if ( v6 <= 1u )
-        {
-          if ( !dword_1AA21C->traits[10] )
-            goto LABEL_94;
-LABEL_89:
-          v10 = 10;
-          goto LABEL_94;
-        }
-        if ( v6 == 2 && !dword_1AA21C->traits[11] )
-          v10 = 20;
-      }
-      else if ( !dword_1AA21C->traits[10] )
-      {
-        goto LABEL_89;
-      }
-    }
-LABEL_94:
-    LOWORD(v1) = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v9, 50);
-    v7 = v1;
-    if ( (int16_t)v1 < 49 )
-    {
-      LOWORD(v1) = ClearBuildQueue_B20A1(v3 - colonies_192B18);
-      v3->buildQueue[0] = v7;
+      if ( CanBuild(colony, 35, 155) )
+        weights[35] = 20;
+      if ( CanBuild(colony, 30, 136) )
+        weights[30] = 10;
     }
   }
-  return v1;
-#undef v9
-#undef v10
-#undef v11
-#undef v12
-#undef v13
-#undef v14
-#undef v15
-#undef v16
-#undef v17
-#undef v18
-#undef v19
-#undef v20
-#undef v21
+  if ( CanBuild(colony, 43, 178) )
+    weights[43] = 20;
+  if ( CanBuild(colony, 21, 87) )
+    weights[21] = 20;
+  if ( CanBuild(colony, 7, 22) )
+    weights[7] = 35;
+  if ( CanBuild(colony, 36, 156) )
+    weights[36] = 20;
+  if ( CanBuild(colony, 12, 49) )
+    weights[12] = 10;
+  if ( CanBuild(colony, 34, 154) )
+    weights[34] = 7;
+  if ( CanBuild(colony, 15, 61) )
+    weights[15] = 30;
+  if ( government == 0 || government == 1 )
+  {
+    if ( CanBuild(colony, 22, 103) && !colony->buildings[2] )
+      weights[22] = 37;
+    if ( CanBuild(colony, 2, 14) && !colony->buildings[22] )
+      weights[2] = 10;
+  }
+  if ( government != 3 && colony->population >= 3u )
+  {
+    if ( CanBuild(colony, 20, 86) )
+      weights[20] = colony->population + 25;
+    if ( CanBuild(colony, 31, 141) )
+      weights[31] = colony->population + 10;
+  }
+  if ( colony->pollution >= 5 && !ignorePollution )
+  {
+    if ( CanBuild(colony, 13, 50) )
+      weights[13] = ISqrt_134C92(colony->pollution) + 8;
+    if ( CanBuild(colony, 5, 19) )
+      weights[5] = ISqrt_134C92(colony->pollution) + 8;
+    if ( CanBuild(colony, 32, 142) )
+      weights[32] = 10;
+  }
+  if ( CanBuild(colony, 25, 131) )
+  {
+    uint8_t gravity = planets_1930D4[colony->planet].gravity;
+
+    if ( gravity == 0 && !dword_1AA21C->traits[10] || gravity == 1 && dword_1AA21C->traits[10] )
+      weights[25] = 10;
+    else if ( gravity == 2 && !dword_1AA21C->traits[11] )
+      weights[25] = 20;
+  }
+}
+
+/* chooses a building for the colonies of the player, all = also where something else is being built */
+void sub_D58D4(char all)
+{
+  uint8_t weights[50];
+
+  for ( int i = numAiColonies_1AA238 - 1; i >= 0; --i )
+  {
+    type_colony *colony = &colonies_192B18[aiColonies_1AA22C[i].colony];
+    int item = colony->buildQueue[0];
+    int16_t building;
+
+    if ( !all && item != -1 && item != -2 && item != -3 && item != -10 )
+      continue;
+    if ( item <= -100 && ships_197F9C[-100 - item].status == 4 )
+      return;
+    WeighBuildings(colony, aiColonies_1AA22C[i].unknown12, weights);
+    building = RandomWeightedIndexBytes_FE8DA(weights, 50);
+    if ( building < 49 )
+    {
+      ClearBuildQueue_B20A1(colony - colonies_192B18);
+      colony->buildQueue[0] = building;
+    }
+  }
 }
 
 
 //----- (000D5CEE) --------------------------------------------------------
+/* the warships being built get the newest design */
 void sub_D5CEE()
 {
-  uint8_t *v0; // ebx
-  int v1; // eax
-  uint8_t *v2; // edi
-  char *v3; // esi
-  char v4[94]; // [esp+0h] [ebp-64h] BYREF
-  int16_t v5; // [esp+5Eh] [ebp-6h]
+  type_ship_design newDesign;
 
-  v5 = 0;
-  v0 = (uint8_t *)(13 * word_1AA238 + dword_1AA22C);
-  while ( (unsigned int)v0 > dword_1AA22C )
+  for ( int i = numAiColonies_1AA238 - 1; i >= 0; --i )
   {
-    v0 -= 13;
-    v1 = colonies_192B18[*v0].buildQueue[0];
-    if ( v1 <= -100 )
+    int item = colonies_192B18[aiColonies_1AA22C[i].colony].buildQueue[0];
+    type_ship *ship;
+
+    if ( item > -100 )
+      continue;
+    ship = &ships_197F9C[-100 - item];
+    if ( ship->design.type )
+      continue;
+    if ( ship->design.size < 5u )
     {
-      v2 = -129 * (v1 + 100) + (uint8_t*)ships_197F9C;
-      if ( !v2[17] )
-      {
-        if ( v2[16] >= 5u )
-        {
-          if ( !v5 )
-            sub_56460(word_1AA234, v4);
-          v3 = v4;
-        }
-        else
-        {
-          v3 = (char *)((uint8_t*)dword_1AA21C + 806 + 99 * v2[16]);
-        }
-        qmemcpy(v2, v3, 0x63u);
-      }
+      ship->design = dword_1AA21C->blueprints[ship->design.size];
+      continue;
     }
+    sub_56460(word_1AA234, (char *)&newDesign);   /* the original makes it again for each ship */
+    ship->design = newDesign;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
 }
 
 
@@ -2226,6 +2151,14 @@ void sub_D5E19()
 }
 
 
+enum { JOB_FARMER, JOB_WORKER, JOB_SCIENTIST };
+
+/* bits 7 and 8 = the job, bit 9 = the job is final */
+static void SetFinalJob(uint32_t *colonist, int job)
+{
+  *colonist = (*colonist & ~0x180u) | (job << 7) | 0x200;
+}
+
 //----- (000D5FA9) --------------------------------------------------------
 /* wave 183: qsort comparator - (b is type 8/9) - (a is type 8/9), tail loc_D578F `sub edx, eax` */
 int sub_D5FA9(const void *a, const void *b)
@@ -2237,57 +2170,48 @@ int sub_D5FA9(const void *a, const void *b)
 
 
 //----- (000D5FE1) --------------------------------------------------------
-void sub_D5FE1(uint8_t *a1)
+/* starts the choice of the jobs: only the races 8 and 9 have a final one */
+void sub_D5FE1(type_ai_colony *entry)
 {
-  type_colony *col;
-  type_player *owner;
-  int k;
-  int16_t count;
-  unsigned int race;
-  unsigned int job;
-  char v14;
+  type_colony *colony = &colonies_192B18[entry->colony];
+  type_player *owner = &players_197F98[colony->owner];
+  int16_t count = 0;
 
-  col = &colonies_192B18[*a1];
-  v14 = players_197F98[col->owner].unknown1420[17];
-  a1[3] = 0;
-  a1[1] = 0;
-  a1[2] = 0;
-  count = 0;
-  for ( k = col->population - 1; k >= 0; --k )
+  entry->fixed = 0;
+  entry->farmers = 0;
+  entry->workers = 0;
+  for ( int k = colony->population - 1; k >= 0; --k )
   {
-    /* races 8 and 9 counted by job; the flag 0x200 cleared except for them */
-    race = col->colonists[k] & 0xF;
+    uint32_t *colonist = &colony->colonists[k];
+    unsigned int race = *colonist & 0xF;
+
     if ( race == 8 || race == 9 )
     {
-      ++a1[3];
-      job = col->colonists[k] << 23 >> 30;
-      if ( !job )
-        ++a1[1];
-      else if ( job <= 1 )
-        ++a1[2];
-      else if ( job == 2 && v14 )
-        col->colonists[k] &= ~0x200u;
+      unsigned int job = (*colonist >> 7) & 3;
+
+      ++entry->fixed;
+      if ( job == JOB_FARMER )
+        ++entry->farmers;
+      else if ( job == JOB_WORKER )
+        ++entry->workers;
+      else if ( job == JOB_SCIENTIST && owner->unknown1420[17] )
+        *colonist &= ~0x200u;
     }
     else
     {
-      col->colonists[k] &= ~0x200u;
+      *colonist &= ~0x200u;
     }
-    race = col->colonists[k] & 0xF;
     if ( race < 8 && !players_197F98[race].traits[23]
-      && ((col->colonists[k] & 0x400) == 0 || col->prisonerPolicy >= 2u && col->prisonerPolicy <= 3u) )
+      && ((*colonist & 0x400) == 0 || colony->prisonerPolicy >= 2u && colony->prisonerPolicy <= 3u) )
       ++count;
   }
-  if ( 2 * count < col->population )
-  {
-    owner = &players_197F98[col->owner];
-    if ( owner->traits[18] && owner->surplusFood >= 0 )
-      a1[12] = 1;
-  }
-  dword_1AA224 = col;
-  qsort(col->colonists, col->population, 4, sub_D5FA9);   /* vlna 84: komparator z asm */
-  a1[4] = a1[3];
-  a1[5] = col->population;
-  a1[6] = col->population;
+  if ( 2 * count < colony->population && owner->traits[18] && owner->surplusFood >= 0 )
+    entry->unknown12 = 1;
+  aiColony_1AA224 = colony;
+  qsort(colony->colonists, colony->population, 4, sub_D5FA9);
+  entry->first = entry->fixed;
+  entry->end = colony->population;
+  entry->scientistsEnd = colony->population;
 }
 
 
@@ -2321,87 +2245,64 @@ int sub_D614D(uint32_t *a1, uint32_t *a2)
   int16_t v14; // [esp+4h] [ebp-4h]
   int16_t v15; // [esp+4h] [ebp-4h]
 
-  v3 = dword_1AA224;
-  v4 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
+  v3 = aiColony_1AA224;
+  v4 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 0);
   v14 = v4;
   v5 = GetColonistOutput_DDFD3(v3, a1, 1);
   v13 = v14 - v5;
-  v6 = dword_1AA224;
-  v7 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
+  v6 = aiColony_1AA224;
+  v7 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 0);
   v15 = v7;
   v8 = GetColonistOutput_DDFD3(v6, a2, 1);
   if ( v15 - v8 != v13 )
     return (int16_t)(v15 - v8) - v13;
-  v9 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
+  v9 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 0);
   v10 = v9;
-  v11 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
+  v11 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 0);
   return v10 - v11;
 }
 
 
 //----- (000D61E7) --------------------------------------------------------
-void sub_D61E7(uint8_t *a1)
+/* a blockaded colony feeds itself first: 2 * food for its people, the others work or do research */
+void sub_D61E7(type_ai_colony *entry)
 {
-  type_colony *v2; // edi
-  int v3; // eax
-  char v4; // al
-  int v5; // edx
-  uint8_t v6; // al
+  type_colony *colony = &colonies_192B18[entry->colony];
 
-  v2 = &colonies_192B18[*a1];
-  sub_D5FE1(a1);
-  dword_1AA224 = v2;
-  qsort(&v2->colonists[a1[3]], v2->population - a1[3], 4, sub_D614D);   /* vlna 84: komparator z asm */
-  if ( v2->foodPerFarmer )
+  sub_D5FE1(entry);
+  aiColony_1AA224 = colony;
+  qsort(&colony->colonists[entry->fixed], colony->population - entry->fixed, 4, sub_D614D);
+  if ( colony->foodPerFarmer )
   {
     while ( 1 )
     {
-      RecalculateColony_E1D59(v2);
-      if ( a1[4] >= a1[5] )
+      RecalculateColony_E1D59(colony);
+      if ( entry->first >= entry->end )
         break;
-      if ( 2 * (int16_t)v2->totalFood >= v2->foodConsPrisoners
-                                       + v2->foodConsAliens
-                                       + v2->foodConsCitizens
-                                       + v2->foodConsNatives )
+      if ( 2 * (int16_t)colony->totalFood >= colony->foodConsPrisoners + colony->foodConsAliens
+                                           + colony->foodConsCitizens + colony->foodConsNatives )
       {
-        v3 = --a1[5];
-        *(_WORD *)((uint8_t*)v2 + 4 * v3 + 12) &= 0xFE7Fu;
-        *((uint8_t*)v2 + 4 * v3 + 12) |= 0x80u;
-        *((uint8_t*)v2 + 4 * a1[5] + 13) |= 2u;
+        SetFinalJob(&colony->colonists[--entry->end], JOB_WORKER);
       }
-      else if ( a1[1] < v2->maxFarms )
+      else if ( entry->farmers < colony->maxFarms )
       {
-        *(_WORD *)((uint8_t*)v2 + 4 * a1[4] + 12) &= 0xFE7Fu;
-        *((uint8_t*)v2 + 4 * a1[4] + 13) |= 2u;
-        ++a1[1];
-        ++a1[4];
+        SetFinalJob(&colony->colonists[entry->first++], JOB_FARMER);
+        ++entry->farmers;
       }
-      else if ( g_orion150 && !v2->foodPerFarmer )   /* 1.50 D6286: jnb loc_D622D */
+      else if ( g_orion150 && !colony->foodPerFarmer )   /* 1.50 D6286: jnb loc_D622D */
       {
-        goto LABEL_D62C4;
+        break;
       }
     }
   }
-  else
+  if ( entry->first < entry->end )
   {
-LABEL_D62C4:
-    if ( IsColonyResearchBlocked_23DFE(*a1) )
-      v4 = 2;
-    else
-      v4 = 1;
-    v5 = (v4 & 3) << 7;
-    while ( 1 )
-    {
-      v6 = a1[4];
-      if ( v6 >= a1[5] )
-        break;
-      *(_WORD *)((uint8_t*)v2 + 4 * v6 + 12) &= 0xFE7Fu;
-      v2->colonists[v6] |= v5;
-      *(_BYTE *)(((int)(intptr_t)v2) + 4 * a1[4]++ + 13) |= 2u;
-    }
+    int job = IsColonyResearchBlocked_23DFE(entry->colony) ? JOB_SCIENTIST : JOB_WORKER;
+
+    while ( entry->first < entry->end )
+      SetFinalJob(&colony->colonists[entry->first++], job);
   }
-  RecalculateColony_E1D59(v2);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE8 je epilog funkce */
+  RecalculateColony_E1D59(colony);
 }
 
 
@@ -2416,10 +2317,10 @@ int sub_D6315(uint32_t *a1, uint32_t *a2)
   int16_t v5; // eax     D(a2, 2)
   int16_t v6; // edx
 
-  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
-  v3 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
-  v4 = GetColonistOutput_DDFD3(dword_1AA224, a1, 2);
-  v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2);
+  v2 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 1);
+  v3 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 1);
+  v4 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 2);
+  v5 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 2);
   v5 -= v3;
   v6 = v4 - v2;
   if ( v6 != v5 )
@@ -2442,14 +2343,14 @@ int sub_D63A6(uint32_t *a1, uint32_t *a2)
   int16_t v6; // [ebp-10h] D(a2, 1)
   int16_t v7; // eax     score of a2
 
-  if ( !dword_1AA224->foodPerFarmer )
+  if ( !aiColony_1AA224->foodPerFarmer )
     return sub_D6315(a1, a2);
-  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
-  v3 = GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
-  v4 = v2 + GetColonistOutput_DDFD3(dword_1AA224, a1, 2) - 2 * v3;
-  v5 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
-  v6 = GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
-  v7 = GetColonistOutput_DDFD3(dword_1AA224, a2, 2) + v5 - 2 * v6;
+  v2 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 0);
+  v3 = GetColonistOutput_DDFD3(aiColony_1AA224, a1, 1);
+  v4 = v2 + GetColonistOutput_DDFD3(aiColony_1AA224, a1, 2) - 2 * v3;
+  v5 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 0);
+  v6 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 1);
+  v7 = GetColonistOutput_DDFD3(aiColony_1AA224, a2, 2) + v5 - 2 * v6;
   if ( v7 != v4 )
     return v7 - v4;
   if ( v2 != v5 )
@@ -2461,466 +2362,291 @@ int sub_D63A6(uint32_t *a1, uint32_t *a2)
 
 
 //----- (000D648A) --------------------------------------------------------
-void sub_D648A(uint8_t *a1)
+/* what the player gains and loses when the first and the last free colonist changes from industry to science */
+void sub_D648A(type_ai_colony *entry)
 {
-  type_colony *v2; // esi
-  uint8_t v3; // al
-  int16_t v5; // ax
-  int16_t v6; // ax
-  int16_t v7; // ax
-  int16_t v8; // ax
-  int16_t v10; // [esp+4h] [ebp-4h]
+  type_colony *colony = &colonies_192B18[entry->colony];
+  const uint32_t *first = &colony->colonists[entry->first];
+  const uint32_t *last = &colony->colonists[entry->end - 1];
 
-  v2 = &colonies_192B18[*a1];
-  v3 = a1[4];
-  if ( v3 >= a1[5] )
+  if ( entry->first >= entry->end )
   {
-    *((_WORD *)a1 + 4) = -32767;
-    *((_WORD *)a1 + 5) = 0x7FFF;
+    entry->scienceGain = -32767;
+    entry->scienceLoss = 0x7FFF;
+    return;
   }
-  else
-  {
-    v5 = GetColonistOutput_DDFD3(v2, &v2->colonists[v3], 2);
-    v10 = v5;
-    v6 = GetColonistOutput_DDFD3(v2, &v2->colonists[v3], 1);
-    *((_WORD *)a1 + 4) = v10 - v6;
-    v7 = GetColonistOutput_DDFD3(v2, &v2->colonists[a1[5] - 1], 2);
-    v8 = GetColonistOutput_DDFD3(v2, &v2->colonists[a1[5] - 1], 1);
-    *((_WORD *)a1 + 5) = v7 - v8;
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
+  entry->scienceGain = GetColonistOutput_DDFD3(colony, first, JOB_SCIENTIST) - GetColonistOutput_DDFD3(colony, first, JOB_WORKER);
+  entry->scienceLoss = GetColonistOutput_DDFD3(colony, last, JOB_SCIENTIST) - GetColonistOutput_DDFD3(colony, last, JOB_WORKER);
 }
 
 
 //----- (000D652C) --------------------------------------------------------
-void sub_D652C(uint8_t *a1)
+/* the workers a colony needs: every fifth colonist and the industry its people consume */
+void sub_D652C(type_ai_colony *entry)
 {
-  type_colony *v2; // edi
-  char *v3; // eax
-  int v4; // eax
-  int v5; // [esp+0h] [ebp-4h]
+  type_colony *colony = &colonies_192B18[entry->colony];
+  int minWorkers = (colony->population + 4) / 5;
 
-  v2 = &colonies_192B18[*a1];
-  v5 = (v2->population + 4) / 5;
-  sub_D5FE1(a1);
-  dword_1AA224 = v2;
-  qsort(&v2->colonists[a1[3]], v2->population - a1[3], 4, sub_D63A6);   /* vlna 84: komparator z asm */
-  if ( IsColonyResearchBlocked_23DFE(*a1) )
-    v5 = 0;
-  v3 = (char *)v2;
+  sub_D5FE1(entry);
+  aiColony_1AA224 = colony;
+  qsort(&colony->colonists[entry->fixed], colony->population - entry->fixed, 4, sub_D63A6);
+  if ( IsColonyResearchBlocked_23DFE(entry->colony) )
+    minWorkers = 0;
   while ( 1 )
   {
-    RecalculateColony_E1D59((type_colony *)v3);
-    if ( a1[4] >= a1[6]
-      || a1[2] >= v5
-      && 2 * (int16_t)v2->netIndustry >= v2->indConsPrisoners
-                                     + v2->indConsAliens
-                                     + v2->indConsCitizens
-                                     + v2->indConsAndroids )
-    {
+    RecalculateColony_E1D59(colony);
+    if ( entry->first >= entry->scientistsEnd )
       break;
-    }
-    v4 = --a1[6];
-    *(_WORD *)((uint8_t*)v2 + 4 * v4 + 12) &= 0xFE7Fu;
-    *((uint8_t*)v2 + 4 * v4 + 12) |= 0x80u;
-    *((uint8_t*)v2 + 4 * a1[6] + 13) |= 2u;
-    v3 = (char *)v2;
-    ++a1[2];
+    if ( entry->workers >= minWorkers
+      && 2 * (int16_t)colony->netIndustry >= colony->indConsPrisoners + colony->indConsAliens
+                                           + colony->indConsCitizens + colony->indConsAndroids )
+      break;
+    SetFinalJob(&colony->colonists[--entry->scientistsEnd], JOB_WORKER);
+    ++entry->workers;
   }
-  a1[5] = a1[6];
-  a1[7] = *((uint8_t*)v2 + 8);
-  dword_1AA224 = v2;
-  qsort(&v2->colonists[a1[3]], a1[5] - a1[4], 4, sub_D6315);   /* vlna 84: komparator z asm */
-  sub_D648A(a1);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
+  entry->end = entry->scientistsEnd;
+  entry->pollution = colony->pollution;
+  aiColony_1AA224 = colony;
+  qsort(&colony->colonists[entry->fixed], entry->end - entry->first, 4, sub_D6315);
+  sub_D648A(entry);
 }
 
 
 //----- (000D664B) --------------------------------------------------------
-void sub_D664B(uint8_t *a1)
+/* the last free colonist becomes a worker */
+void sub_D664B(type_ai_colony *entry)
 {
-  int v1; // edx
-  type_colony *v2; // ebx
-  int v3; // ebx
-  int v4; // edx
-
-  v1 = 361 * *a1;
-  v2 = colonies_192B18;
-  --a1[5];
-  v3 = v1 + ((int)(intptr_t)v2);
-  v4 = a1[5];
-  *(_WORD *)(v3 + 4 * v4 + 12) &= 0xFE7Fu;
-  *(_BYTE *)(v3 + 4 * v4 + 12) |= 0x80u;
-  *(_BYTE *)(v3 + 4 * a1[5] + 13) |= 2u;
-  sub_D648A(a1);
+  SetFinalJob(&colonies_192B18[entry->colony].colonists[--entry->end], JOB_WORKER);
+  sub_D648A(entry);
 }
 
 
 //----- (000D6682) --------------------------------------------------------
-void sub_D6682(uint8_t *a1)
+/* the first free colonist becomes a scientist */
+void sub_D6682(type_ai_colony *entry)
 {
-  type_colony *col;
-  uint32_t *colonist;
-
-  /* the next colonist gets job 2 and the flag 0x200 */
-  col = &colonies_192B18[*a1];
-  colonist = &col->colonists[a1[4]++];
-  *colonist = (*colonist & ~0x180u) | 0x100u | 0x200u;
-  sub_D648A(a1);   /* wave 184: D66B1 jmp D667A */
+  SetFinalJob(&colonies_192B18[entry->colony].colonists[entry->first++], JOB_SCIENTIST);
+  sub_D648A(entry);
 }
 
 
 //----- (000D66B3) --------------------------------------------------------
+/* divides the free colonists between science and industry in the ratio the player wants */
 void sub_D66B3(void)
 {
-  int v1; // ebx
-  int v2; // ecx
-  unsigned int v3; // eax
-  uint8_t *v4; // edx
-  int16_t v5; // si
-  type_colony *v6; // esi
-  int v7; // eax
-  uint8_t *v8; // eax
-  int16_t v10; // si
-  unsigned int v11; // eax
-  int v12; // esi
-  type_colony *v13; // eax
-  int v14; // esi
-  int v15; // eax
-  char v16; // [esp+0h] [ebp-4h]
+  int industry = 10;
+  int science = 18;
 
-  v1 = 10;
-  v2 = 18;
-  v16 = 0;
   if ( dword_1AA21C->surplusBc < 0 )
-    v2 = ISqrt_134C92(-dword_1AA21C->surplusBc) + 18;
+    science = ISqrt_134C92(-dword_1AA21C->surplusBc) + 18;
   if ( dword_1AA21C->unknown1420[17] )
-  {
-    v1 = 0;
-  }
+    industry = 0;
   else if ( dword_1AA21C->objective == 3 )
-  {
-    v1 = 12;
-  }
+    industry = 12;
   else if ( dword_1AA21C->objective == 4 )
-  {
-    v2 += 2;
-  }
+    science += 2;
   UpdatePlayerColonies_E2D72(word_1AA234);
   while ( 1 )
   {
-    while ( 1 )
+    type_ai_colony *best = 0;
+
+    if ( science * dword_1AA21C->researchProduced >= (unsigned int)(industry * dword_1AA21C->industryProduced) )
     {
-      if ( v16 )
-        return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
-      if ( v2 * dword_1AA21C->researchProduced >= (unsigned int)(v1 * dword_1AA21C->industryProduced) )
-        break;
-      v5 = -32767;
-      v4 = 0;
-      v3 = dword_1AA230 + 13 * word_1AA236;
-      while ( v3 > dword_1AA230 )
+      int16_t loss = 0x7FFF;
+
+      for ( int i = numAiOpen_1AA236 - 1; i >= 0; --i )
       {
-        v3 -= 13;
-        if ( v5 < *(int16_t *)(v3 + 8) )
+        if ( loss > aiOpenColonies_1AA230[i].scienceLoss )
         {
-          v4 = (uint8_t *)v3;
-          v5 = *(_WORD *)(v3 + 8);
+          best = &aiOpenColonies_1AA230[i];
+          loss = best->scienceLoss;
         }
       }
-      if ( !v4 )
-        goto LABEL_14;
-      v6 = &colonies_192B18[*v4];
-      v7 = v4[4];
-      *(_WORD *)((uint8_t*)v6 + 4 * v7 + 12) &= 0xFE7Fu;
-      *((uint8_t*)v6 + 4 * v7 + 13) |= 1u;
-      *((uint8_t*)v6 + 4 * v4[4] + 13) |= 2u;
-      v8 = v4;
-      ++v4[4];
-LABEL_16:
-      sub_D648A(v8);
-      UpdateColony_E2A70(*v4);
+      if ( !best )
+        return;
+      sub_D664B(best);
     }
-    v10 = 0x7FFF;
-    v4 = 0;
-    v11 = dword_1AA230 + 13 * word_1AA236;
-    while ( v11 > dword_1AA230 )
+    else
     {
-      v11 -= 13;
-      if ( v10 > *(int16_t *)(v11 + 10) )
+      int16_t gain = -32767;
+
+      for ( int i = numAiOpen_1AA236 - 1; i >= 0; --i )
       {
-        v4 = (uint8_t *)v11;
-        v10 = *(_WORD *)(v11 + 10);
+        if ( gain < aiOpenColonies_1AA230[i].scienceGain )
+        {
+          best = &aiOpenColonies_1AA230[i];
+          gain = best->scienceGain;
+        }
       }
+      if ( !best )
+        return;
+      sub_D6682(best);
     }
-    if ( v4 )
-    {
-      v12 = 361 * *v4;
-      v13 = colonies_192B18;
-      --v4[5];
-      v14 = ((int)(intptr_t)v13) + v12;
-      v15 = v4[5];
-      *(_WORD *)(v14 + 4 * v15 + 12) &= 0xFE7Fu;
-      *(_BYTE *)(v14 + 4 * v15 + 12) |= 0x80u;
-      *(_BYTE *)(v14 + 4 * v4[5] + 13) |= 2u;
-      v8 = v4;
-      goto LABEL_16;
-    }
-LABEL_14:
-    v16 = 1;
+    UpdateColony_E2A70(best->colony);
   }
 }
 
 
 //----- (000D682A) --------------------------------------------------------
-int16_t sub_D682A(uint8_t *a1, _DWORD *a2)
+/* food the colonist would make - what he makes now; + 1000 for a worker who pollutes the planet */
+int16_t sub_D682A(const type_ai_colony *entry, const uint32_t *colonist)
 {
-  int16_t v3; // ax
-  int16_t v4; // edi
-  int16_t v5; // ax
-  int16_t v6; // edi
-  int16_t result; // eax
-  int16_t v8; // ax
+  const type_colony *colony = &colonies_192B18[entry->colony];
+  int16_t food = GetColonistOutput_DDFD3(colony, colonist, JOB_FARMER);
 
-  v3 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 0);
-  v4 = v3;
-  if ( (*a2 & 0x180) == 0x80 )
-  {
-    v5 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 1);
-    v6 = v4 - v5;
-    result = v6;
-    if ( a1[7] < colonies_192B18[*a1].pollution )
-      return v6 + 1000;
-  }
-  else
-  {
-    v8 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 2);
-    return v4 - v8;
-  }
-  return result;
+  if ( ((*colonist >> 7) & 3) != JOB_WORKER )
+    return food - GetColonistOutput_DDFD3(colony, colonist, JOB_SCIENTIST);
+  food -= GetColonistOutput_DDFD3(colony, colonist, JOB_WORKER);
+  return entry->pollution < colony->pollution ? food + 1000 : food;
 }
 
 
 //----- (000D68CB) --------------------------------------------------------
 /* wave 181: qsort comparator, rewritten from the asm. */
-int sub_D68CB(_DWORD *a1, _DWORD *a2)
+int sub_D68CB(const uint32_t *a, const uint32_t *b)
 {
-  int v2; // [ebp-Ch]
-  int v3; // [ebp-8h]
-  int v4; // edi
-  int v5; // eax
-  unsigned int v6; // eax
-  unsigned int v7; // edx
+  const uint32_t *colonists[2] = { a, b };
+  int food[2];
+  int gain[2];
+  unsigned int jobA = (*a >> 7) & 3;
+  unsigned int jobB = (*b >> 7) & 3;
 
-  v2 = GetColonistOutput_DDFD3(dword_1AA224, a1, 0);
-  v3 = GetColonistOutput_DDFD3(dword_1AA224, a2, 0);
-  if ( (*a1 & 0x180) == 0x80 )
+  for ( int i = 0; i < 2; ++i )
   {
-    v4 = v2 - GetColonistOutput_DDFD3(dword_1AA224, a1, 1);
-    if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
-      v4 += 1000;
+    food[i] = GetColonistOutput_DDFD3(aiColony_1AA224, colonists[i], JOB_FARMER);
+    if ( ((*colonists[i] >> 7) & 3) == JOB_WORKER )
+    {
+      gain[i] = food[i] - GetColonistOutput_DDFD3(aiColony_1AA224, colonists[i], JOB_WORKER);
+      if ( aiColonyEntry_1AA228->pollution < aiColony_1AA224->pollution )
+        gain[i] += 1000;
+    }
+    else
+    {
+      gain[i] = food[i] - GetColonistOutput_DDFD3(aiColony_1AA224, colonists[i], JOB_SCIENTIST);
+    }
   }
-  else
-  {
-    v4 = v2 - GetColonistOutput_DDFD3(dword_1AA224, a1, 2);
-  }
-  if ( (*a2 & 0x180) == 0x80 )
-  {
-    v5 = v3 - GetColonistOutput_DDFD3(dword_1AA224, a2, 1);
-    if ( *(uint8_t *)(dword_1AA228 + 7) < dword_1AA224->pollution )
-      v5 += 1000;
-  }
-  else
-  {
-    v5 = v3 - GetColonistOutput_DDFD3(dword_1AA224, a2, 2);
-  }
-  if ( v4 != v5 )
-    return v5 - v4;
-  if ( v2 != v3 )
-    return v2 - v3;
-  v6 = (*a1 << 23) >> 30;
-  v7 = (*a2 << 23) >> 30;
-  if ( v6 == v7 )
-  {
-    v6 = *a1 & 0xF;
-    v7 = *a2 & 0xF;
-  }
-  return v6 - v7;
+  if ( gain[0] != gain[1] )
+    return gain[1] - gain[0];
+  if ( food[0] != food[1] )
+    return food[0] - food[1];
+  if ( jobA != jobB )
+    return jobA - jobB;
+  return (*a & 0xF) - (*b & 0xF);
 }
 
 
 //----- (000D6A00) --------------------------------------------------------
-void sub_D6A00(uint8_t *a1)
+/* the next free colonist becomes a farmer */
+void sub_D6A00(type_ai_colony *entry)
 {
-  type_colony *col;
-  int oldPollution;
-  int first;
+  type_colony *colony = &colonies_192B18[entry->colony];
+  int oldPollution = colony->pollution;
 
-  /* the next colonist gets job 0 (counted in a1[1]) and the flag 0x200 */
-  col = &colonies_192B18[*a1];
-  oldPollution = col->pollution;
-  col->colonists[a1[4]] = (col->colonists[a1[4]] & ~0x180u) | 0x200u;
-  ++a1[4];
-  ++a1[1];
-  RecalculateColony_E1D59(col);
-  if ( col->pollution < oldPollution )
+  SetFinalJob(&colony->colonists[entry->first++], JOB_FARMER);
+  ++entry->farmers;
+  RecalculateColony_E1D59(colony);
+  if ( colony->pollution < oldPollution )
   {
-    dword_1AA224 = &colonies_192B18[*a1];
-    first = a1[4];
-    dword_1AA228 = (int)a1;
-    qsort(&dword_1AA224->colonists[first], a1[5] - first, 4, sub_D68CB);   /* vlna 84: komparator z asm */
+    aiColony_1AA224 = colony;
+    aiColonyEntry_1AA228 = entry;
+    qsort(&colony->colonists[entry->first], entry->end - entry->first, 4, sub_D68CB);
   }
-  if ( a1[1] >= col->maxFarms || a1[4] >= col->population )
-    *((_WORD *)a1 + 4) = -32767;
+  if ( entry->farmers >= colony->maxFarms || entry->first >= colony->population )
+    entry->scienceGain = -32767;
   else
-    *((_WORD *)a1 + 4) = sub_D682A(a1, &colonies_192B18[*a1].colonists[a1[4]]);
+    entry->scienceGain = sub_D682A(entry, &colony->colonists[entry->first]);
 }
 
 
 //----- (000D6AD4) --------------------------------------------------------
+static bool HasFreeFarm(const type_ai_colony *entry)
+{
+  return entry->first < entry->end && entry->farmers < colonies_192B18[entry->colony].maxFarms;
+}
+
+/* makes farmers until the player has enough food and freighters */
 void sub_D6AD4()
 {
-  int v0; // edi
-  uint8_t *v1; // esi
-  type_colony *v2; // edx
-  int v3; // ebx
-  int v4; // eax
-  int v5; // eax
-  int v6; // ebx
-  int v7; // eax
-  int v8; // edx
-  int v9; // esi
-  int v10; // esi
-  int v11; // ebx
-  uint8_t *v12; // eax
-  type_colony *v13; // esi
-  uint8_t *v14; // esi
-  signed int v15; // edx
-  _DWORD v16[250]; // [esp+0h] [ebp-400h] BYREF
-  int v17; // [esp+3E8h] [ebp-18h]
-  int v18; // [esp+3ECh] [ebp-14h]
-  int v19; // [esp+3F0h] [ebp-10h]
-  int v20; // [esp+3F4h] [ebp-Ch]
-  char v21; // [esp+3F8h] [ebp-8h]
-  char v22; // [esp+3FCh] [ebp-4h]
+  type_ai_colony *entries[250];
+  int count = 0;
+  bool needFreighters = false;
 
-  v22 = 0;
-  v21 = 0;
-  if ( word_1AA236 > 0 )
+  if ( numAiOpen_1AA236 > 0 )
   {
-    v0 = 0;
-    v19 = 0;
-    v1 = (uint8_t *)(13 * word_1AA236 + dword_1AA230);
-    while ( (unsigned int)v1 > dword_1AA230 )
+    for ( int i = numAiOpen_1AA236 - 1; i >= 0; --i )
     {
-      v1 -= 13;
-      v2 = &colonies_192B18[*v1];
-      v1[4] = v1[3];
-      v1[5] = v1[6];
-      if ( v1[4] < v1[5] && v1[1] < v2->maxFarms && v2->foodPerFarmer )
+      type_ai_colony *entry = &aiOpenColonies_1AA230[i];
+      type_colony *colony = &colonies_192B18[entry->colony];
+
+      entry->first = entry->fixed;
+      entry->end = entry->scientistsEnd;
+      if ( HasFreeFarm(entry) && colony->foodPerFarmer )
       {
-        v3 = v1[5];
-        v4 = v1[4];
-        dword_1AA224 = v2;
-        v17 = v3 - v4;
-        dword_1AA228 = (int)v1;
-        qsort(&v2->colonists[v4], v3 - v4, 4, sub_D68CB);   /* vlna 84: komparator z asm */
-        *((_WORD *)v1 + 4) = sub_D682A(v1, &v2->colonists[v1[4]]);
-        v5 = v19;
-        ++v0;
-        v19 += 4;
-        *(_DWORD *)((char *)v16 + v5) = v1;
+        aiColony_1AA224 = colony;
+        aiColonyEntry_1AA228 = entry;
+        qsort(&colony->colonists[entry->first], entry->end - entry->first, 4, sub_D68CB);
+        entry->scienceGain = sub_D682A(entry, &colony->colonists[entry->first]);
+        entries[count++] = entry;
       }
     }
     RecalcPlayerColonies_E2D09(word_1AA234);
-    while ( (dword_1AA21C->surplusFood < 0 || dword_1AA21C->surplusFreighters < 0) && v0 > 0 && !v21 )
+    while ( (dword_1AA21C->surplusFood < 0 || dword_1AA21C->surplusFreighters < 0) && count > 0 )
     {
+      int best;
+
       if ( dword_1AA21C->surplusFreighters <= 0 )
       {
-        v8 = -1;
-        v22 = 1;
-        v20 = v0;
-        v11 = v0;
-        while ( v20 > 0 )
+        best = -1;
+        needFreighters = true;
+        for ( int i = count - 1; i >= 0; --i )
         {
-          v12 = (uint8_t *)(intptr_t)v16[v11 - 1];   /* wave 181: savedregs[v11 - 257] = [ebp-404h + 4*v11] */
-          v13 = &colonies_192B18[*v12];
-          v18 = v13->foodConsCitizens;
-          v17 = v13->foodConsAliens;
-          v18 += v17;
-          v17 = v13->foodConsPrisoners;
-          --v20;
-          v17 += v18;
-          --v11;
-          v18 = v13->foodConsNatives;
-          if ( 2 * (int16_t)v13->totalFood < v18 + v17 && (v8 == -1 || *(int16_t *)(v16[v8] + 8) < *((int16_t *)v12 + 4)) )   /* D6CC3 cmp si, [eax+8] / jge (signed) */
-            v8 = v20;
+          const type_colony *colony = &colonies_192B18[entries[i]->colony];
+
+          if ( 2 * (int16_t)colony->totalFood < colony->foodConsCitizens + colony->foodConsAliens
+                                              + colony->foodConsPrisoners + colony->foodConsNatives
+            && (best == -1 || entries[best]->scienceGain < entries[i]->scienceGain) )
+            best = i;
         }
+        if ( best == -1 )
+          break;
       }
       else
       {
-        v6 = v0;
-        v7 = v0;
-        v8 = 0;
-        while ( 1 )
+        best = 0;
+        for ( int i = count - 1; i > 0; --i )
         {
-          v10 = v6;
-          --v7;
-          --v6;
-          if ( v10 <= 1 )
-            break;
-          v9 = v16[v8];
-          v17 = v16[v7];
-          if ( *(int16_t *)(v9 + 8) < *(int16_t *)(v17 + 8) )   /* D6C1D cmp cx, [esi+8] / jge (signed) */
-            v8 = v6;
+          if ( entries[best]->scienceGain < entries[i]->scienceGain )
+            best = i;
         }
       }
-      if ( v8 == -1 )
+      sub_D6A00(entries[best]);
+      UpdateColony_E2A70(entries[best]->colony);
+      if ( !HasFreeFarm(entries[best]) )
       {
-        v21 = 1;
-      }
-      else
-      {
-        v14 = (uint8_t *)v16[v8];
-        sub_D6A00(v14);
-        UpdateColony_E2A70(*v14);
-        if ( v14[4] >= v14[5] || v14[1] >= colonies_192B18[*v14].maxFarms )
-          memmove(&v16[v8], &v16[v8 + 1], 4 * (--v0 - v8));
+        --count;
+        memmove(&entries[best], &entries[best + 1], sizeof(entries[0]) * (count - best));
       }
     }
   }
-  if ( v22 )
-  {
-    v15 = (uint8_t)difficulty_199CB0;
-    if ( (int)Random_1247A0(0xAu) <= v15 )
-      dword_1AA21C->totalFreighters += 5;
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
+  if ( needFreighters && (int)Random_1247A0(0xAu) <= (uint8_t)difficulty_199CB0 )
+    dword_1AA21C->totalFreighters += 5;
 }
 
 
 //----- (000D6D80) --------------------------------------------------------
+/* the colonies with trade goods or without a use for industry: the workers do research */
 void sub_D6D80(void)
 {
-  uint8_t *v1; // edx
-  type_colony *v2; // ebx
-  int v3; // ecx
-  int i; // eax
-
-  v1 = (uint8_t *)(dword_1AA230 + 13 * word_1AA236);
-  while ( (unsigned int)v1 > dword_1AA230 )
+  for ( int i = numAiOpen_1AA236 - 1; i >= 0; --i )
   {
-    v1 -= 13;
-    v2 = &colonies_192B18[*v1];
-    if ( v2->buildQueue[0] == -2 && !dword_1AA21C->unknown1420[17] || IsColonyResearchBlocked_23DFE(*v1) )
+    const type_ai_colony *entry = &aiOpenColonies_1AA230[i];
+    type_colony *colony = &colonies_192B18[entry->colony];
+
+    if ( colony->buildQueue[0] == -2 && !dword_1AA21C->unknown1420[17] || IsColonyResearchBlocked_23DFE(entry->colony) )
     {
-      v3 = v1[6] - 1;
-      for ( i = ((int)(intptr_t)v2) + 4 * v3; v1[3] <= v3 && (*(_DWORD *)(i + 12) & 0x180) == 0x80; *(_BYTE *)(i + 17) |= 1u )
-      {
-        i -= 4;
-        *(_WORD *)(i + 16) &= 0xFE7Fu;
-        --v3;
-      }
-      UpdateColony_E2A70(*v1);
+      for ( int k = entry->scientistsEnd - 1; k >= entry->fixed && (colony->colonists[k] & 0x180) == JOB_WORKER << 7; --k )
+        colony->colonists[k] = (colony->colonists[k] & ~0x180u) | JOB_SCIENTIST << 7;
+      UpdateColony_E2A70(entry->colony);
     }
   }
 }
@@ -2929,24 +2655,16 @@ void sub_D6D80(void)
 //----- (000D6E1D) --------------------------------------------------------
 void sub_D6E1D(void)
 {
-  uint8_t *i; // edx
-  uint8_t *j; // edx
-  uint8_t *k; // edx
-
-  for ( i = (uint8_t *)(dword_1AA220 + 13 * word_1AA23A); (unsigned int)i > dword_1AA220; sub_D61E7(i) )
-    i -= 13;
-  for ( j = (uint8_t *)(dword_1AA230 + 13 * word_1AA236); (unsigned int)j > dword_1AA230; sub_D652C(j) )
-    j -= 13;
+  for ( int i = numAiBlockaded_1AA23A - 1; i >= 0; --i )
+    sub_D61E7(&aiBlockadedColonies_1AA220[i]);
+  for ( int i = numAiOpen_1AA236 - 1; i >= 0; --i )
+    sub_D652C(&aiOpenColonies_1AA230[i]);
   sub_D66B3();
   sub_D10EE(word_1AA234);
-  for ( k = (uint8_t *)(13 * word_1AA238 + dword_1AA22C);
-        (unsigned int)k > dword_1AA22C;
-        sub_D2754(&colonies_192B18[*k]) )
-  {
-    k -= 13;
-  }
+  for ( int i = numAiColonies_1AA238 - 1; i >= 0; --i )
+    sub_D2754(&colonies_192B18[aiColonies_1AA22C[i].colony]);
   sub_D6D80();
-  if ( word_1AA236 <= 0 )
+  if ( numAiOpen_1AA236 <= 0 )
     RecalcPlayerColonies_E2D09(word_1AA234);
   else
     sub_D6AD4();
@@ -2954,15 +2672,13 @@ void sub_D6E1D(void)
 
 
 //----- (000D6ED4) --------------------------------------------------------
-void sub_D6ED4( int16_t a1)
+void sub_D6ED4( int16_t player)
 {
-  int v3; // edx
-  char v5[0xCB4]; // [esp+0h] [ebp-CB4h] BYREF - wave 182: enter 0CB4h, the AI work area (was one char)
+  type_ai_colony colonies[250];
 
-  word_1AA234 = a1;
-  v3 = 3753 * a1;
-  dword_1AA21C = v3 + (uint8_t*)players_197F98;
-  dword_1AA22C = (int)v5;
+  word_1AA234 = player;
+  dword_1AA21C = &players_197F98[player];
+  aiColonies_1AA22C = colonies;
   sub_D5795();
   if ( difficulty_199CB0 && sub_D1006(word_1AA234) < 3 )
     sub_D58D4(dword_1AA21C->unknown803);
@@ -2972,7 +2688,7 @@ void sub_D6ED4( int16_t a1)
   sub_D0D2F((int16_t *)word_1AA234);
   sub_D6E1D();
   ServiceAudioTick_FE8BE(0);
-  dword_1AA22C = 0;
+  aiColonies_1AA22C = 0;
 }
 
 

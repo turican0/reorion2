@@ -1275,64 +1275,32 @@ int16_t sub_B67E4( int16_t a1, int16_t a2)
 
 
 //----- (000B6860) --------------------------------------------------------
-int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4)
+/* chooses one of the places next to x, y whose value is *layer (reservoir choice); returns their number */
+int16_t sub_B6860(int16_t *x, int16_t *y, int16_t *layer, int16_t count)
 {
-  int v4; // edi
-  char *v5; // esi
-  int16_t v6; // ecx
-  int v7; // eax
-  int v8 = 0; // esi
-  int v9; // edi
-  _WORD *v12; // [esp+4h] [ebp-34h]
-  uint8_t v13[12] = { 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1 };   /* wave 182: byte_B4DF5 (0xB686B) */
-  int v15; // [esp+14h] [ebp-24h] BYREF
-  int v16; // [esp+18h] [ebp-20h]
-  char *v17; // [esp+1Ch] [ebp-1Ch]
-  char *v18; // [esp+20h] [ebp-18h]
-  _WORD *v19; // [esp+24h] [ebp-14h]
-  char *v20; // [esp+28h] [ebp-10h]
-  int16_t v21; // [esp+2Ch] [ebp-Ch]
-  _WORD *v22; // [esp+30h] [ebp-8h]
-  char *v23; // [esp+34h] [ebp-4h]
+  static const uint8_t offsets[4][3] = { { 0, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 }, { 1, 0, 1 } };   /* 1.50 byte_B4DF5 */
+  int16_t newX = *x;
+  int16_t newY = *y;
+  int16_t newLayer = *layer;
+  int16_t found = 0;
 
-  v12 = a1;
-  v5 = &unk_B4E01;
-  v4 = (int)&v15;
-  LOWORD(a1) = *a1;
-  v20 = (char *)a1;
-  LOWORD(a1) = *a2;
-  v6 = 0;
-  v23 = (char *)a1;
-  LOWORD(a1) = *a3;
-  v21 = 0;
-  v19 = a1;
-  while ( v21 < a4 )
+  for ( int i = 0; i < count; ++i )
   {
-    v7 = 3 * v21;
-    LOWORD(v5) = v13[v7];
-    v17 = v5;
-    v8 = *v12;
-    v5 = &v17[v8];
-    LOWORD(v4) = v13[v7 + 2];
-    v18 = v5;
-    v22 = (_WORD *)v4;
-    v9 = 203 * (int16_t)v5;
-    LOWORD(v5) = *a2 + v13[v7 + 1];
-    v15 = v9;
-    v16 = 29 * (int16_t)v5;
-    v4 = v16 + v9;
-    if ( (uint8_t)byte_19E57C[v4 + v13[v7 + 2]] == *a3 && Random_1247A0(++v6) == 1 )
+    int16_t placeX = *x + offsets[i][0];
+    int16_t placeY = *y + offsets[i][1];
+    int16_t placeLayer = offsets[i][2];
+
+    if ( (uint8_t)byte_19E57C[203 * placeX + 29 * placeY + placeLayer] == *layer && Random_1247A0(++found) == 1 )
     {
-      v20 = v18;
-      v23 = v5;
-      v19 = v22;
+      newX = placeX;
+      newY = placeY;
+      newLayer = placeLayer;
     }
-    ++v21;
   }
-  *v12 = (_WORD)v20;
-  *a2 = (_WORD)v23;
-  *a3 = (_WORD)v19;
-  return v6;
+  *x = newX;
+  *y = newY;
+  *layer = newLayer;
+  return found;
 }
 
 

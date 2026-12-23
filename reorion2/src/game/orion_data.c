@@ -1474,7 +1474,11 @@ type_rec_1AA204* dword_1AA204;   /* was an int dseg slot */
 type_rec_1AA1EC* dword_1AA1EC;   /* was an int dseg slot */
 type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */
 type_auto_combat_unit* autoCombatUnits_192844;   /* was an int dseg slot */
-type_colony* dword_1AA224;   /* was an int dseg slot */
+type_ai_colony* aiBlockadedColonies_1AA220;   /* was an int dseg slot */
+type_ai_colony* aiColonyEntry_1AA228;   /* was an int dseg slot */
+type_ai_colony* aiColonies_1AA22C;   /* was an int dseg slot */
+type_ai_colony* aiOpenColonies_1AA230;   /* was an int dseg slot */
+type_colony* aiColony_1AA224;   /* was an int dseg slot */
 type_player* dword_1AA21C;   /* was an int dseg slot */
 type_player* dword_1AA248;   /* was an int dseg slot */
 type_player* curPlayerPtr_192BD8;   /* was an int dseg slot */
