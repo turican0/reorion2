@@ -50,9 +50,9 @@ int sub_13E47F(int a1, uint8_t *a2, int a3, int a4)
   word_1C0E34 = 0;
   v21 = -1;
   v9 = HIWORD(fontHeight_1B3E82);
-  LOWORD(a1) = fontCharSpacing_1B3EA6;
+  a1 = fontCharSpacing_1B3EA6;
   v10 = a1;
-  LOWORD(a1) = fontLineSpacing_1B3EA2;
+  a1 = fontLineSpacing_1B3EA2;
   v11 = a1;
   while ( *(_BYTE *)(a4 + (int16_t)v13) )
   {

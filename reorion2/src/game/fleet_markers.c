@@ -347,7 +347,7 @@ void sub_A070F( char a1)
   int v5; // edx
   int v6; // ebx
   int16_t v7; // [esp+0h] [ebp-10h] BYREF
-  int v8; // [esp+4h] [ebp-Ch] BYREF
+  int16_t v8; // [esp+4h] [ebp-Ch] BYREF
   int16_t v9; // [esp+8h] [ebp-8h]
   char v10; // [esp+Ch] [ebp-4h]
 
@@ -385,7 +385,7 @@ int UpdateFleetMarkerPositions_A07C8()
   int v1; // edx
   int result = 0; // eax
   int16_t v3; // [esp+0h] [ebp-8h] BYREF
-  int v4; // [esp+4h] [ebp-4h] BYREF
+  int16_t v4; // [esp+4h] [ebp-4h] BYREF
 
   for ( i = word_1999F8 - 1; i > -1; --i )
   {
@@ -483,7 +483,7 @@ void AddFleetMarkerFields_A09D8()
   int v1; // esi
   int16_t v2; // ax
   _WORD *v3; // eax
-  int v4; // [esp+0h] [ebp-8h] BYREF
+  int16_t v4; // [esp+0h] [ebp-8h] BYREF
   int16_t v5; // [esp+4h] [ebp-4h] BYREF
 
   for ( i = 0; i < word_1999F8; ++i )
@@ -546,7 +546,7 @@ int16_t GetFleetMarkerPos_A0A5C( int16_t a1, _WORD *a2, int16_t *a3)
     case 4:
       v7 = word_1906C6[6 * a1] - 2;
       if ( v7 >= 2 )
-        LOWORD(v7) = 2;
+        v7 = 2;
       *v3 = v10[(int16_t)v7];
       result = v9[(int16_t)v7];
       goto LABEL_5;
@@ -927,7 +927,7 @@ int sub_A1299( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
 
   v6 = 3 - (int16_t)GetMapZoomIndex_79917();
   if ( v6 <= 0 )
-    LOWORD(v6) = 0;
+    v6 = 0;
   if ( !currentScreen_199A08 || currentScreen_199A08 == 39 || currentScreen_199A08 == 12 )
   {
     v7 = (int16_t)v6;
@@ -1596,7 +1596,7 @@ void sub_A200E(int16_t a1)
   {
     v2 = word_1906C2[6 * v1];
     v3 = &ships_197F9C[shipListEntries_1975D4[v2].ship];
-    if ( v3->star == v6 && (int8_t)v3->status < 3 )
+    if ( v3->star == v6 && v3->status < 3 )
     {
       v4 = v3->owner;
       word_1931C2[6 * v3->owner] = v2;

@@ -98,7 +98,7 @@ int64_t sub_CEE50(int16_t a1, type_ground_army *a3)
   {
     v4 = v29;
     v26 = GetJobIcon_BB723(a3->owner, v29, players_197F98[a3->owner].picture);
-    SetPlayerColorFont_BAF3C(1u, (uint8_t)a3->owner);
+    SetPlayerColorFont_BAF3C(1u, a3->owner);
     v15 = a3->strength[v4] - (g_orion150 ? 0 : a3->bonus.difficultyBonus);   /* 1.50 CEEB7: nop */
     v5 = (char *)GetEString_CDF5C(13);
     v6 = sprintf(v20, v5, v15);

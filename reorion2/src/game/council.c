@@ -274,7 +274,7 @@ void CouncilSession_156D4(void)
     v2 = 3753 * j;
     if ( !players_197F98[j].eliminated )
     {
-      LOWORD(v2) = (uint8_t)byte_19A0D8[0];
+      v2 = (uint8_t)byte_19A0D8[0];
       if ( j != (uint8_t)byte_19A0D8[0] )
       {
         a1 = players_197F98[(uint8_t)j].totalPop % 10;
@@ -296,10 +296,10 @@ void CouncilSession_156D4(void)
     v2 = 3753 * k;
     if ( !v7[k].eliminated )
     {
-      LOWORD(v2) = (uint8_t)byte_19A0D8[0];
+      v2 = (uint8_t)byte_19A0D8[0];
       if ( k != (uint8_t)byte_19A0D8[0] )
       {
-        LOWORD(v2) = (uint8_t)byte_19A0D9;
+        v2 = (uint8_t)byte_19A0D9;
         if ( k != (uint8_t)byte_19A0D9 )
         {
           v2 = (uint8_t)byte_19A0DB++;
@@ -347,7 +347,7 @@ void CouncilSession_156D4(void)
   }
   for ( jj = 0; ; ++jj )
   {
-    LOWORD(v15) = (uint8_t)byte_19A0DB;
+    v15 = (uint8_t)byte_19A0DB;
     if ( (int16_t)jj >= (uint8_t)byte_19A0DB )
       break;
     v20 = players_197F98[(uint8_t)byte_19A030[(int16_t)jj]].picture;
@@ -400,7 +400,7 @@ void CouncilSession_156D4(void)
 int16_t sub_15B90( uint8_t a1)
 {
   int v1; // ecx
-  int result; // eax
+  int16_t result; // eax
 
   v1 = players_197F98[a1].totalPop % 10;
   result = players_197F98[a1].totalPop / 10;
@@ -699,7 +699,7 @@ void CouncilVoteDialog_1633C()
   char v12[50]; // [esp+32h] [ebp+14h] BYREF
   char v13[48]; // [esp+64h] [ebp+46h] BYREF
   _BYTE v14[4]; // [esp+94h] [ebp+76h] BYREF
-  int v15; // [esp+98h] [ebp+7Ah] BYREF
+  int16_t v15; // [esp+98h] [ebp+7Ah] BYREF
   int16_t v16; // [esp+9Ch] [ebp+7Eh]
 
   AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
@@ -742,7 +742,7 @@ void CouncilVoteDialog_1633C()
   SetFontLineSpacing_120E24(4);
   *(_BYTE *)dword_19A0C4 = byte_178A24;
   v15 = 0;
-  v7 = RunListMenu_11C4C1(214, 388, 180, (int)v13, v10, 25, (int16_t *)&v15, (int)v14, 17, 0, 0, 0, 0);
+  v7 = RunListMenu_11C4C1(214, 388, 180, (int)v13, v10, 25, &v15, (int)v14, 17, 0, 0, 0, 0);
   if ( !v7 )
   {
     byte_19A0DC = byte_19A0D8[0];
@@ -787,7 +787,7 @@ int16_t CouncilAcceptRulingDialog_1660B(void)
   char v9[75]; // [esp+19h] [ebp+7h] BYREF
   char v10[40]; // [esp+64h] [ebp+52h] BYREF
   _BYTE v11[4]; // [esp+8Ch] [ebp+7Ah] BYREF
-  int v12; // [esp+90h] [ebp+7Eh] BYREF
+  int16_t v12; // [esp+90h] [ebp+7Eh] BYREF
 
   AssignAutoFunction_1191CA(DrawCouncilScreen_15421, 2);
   if ( word_19A0E2 != 1 )
@@ -809,7 +809,7 @@ int16_t CouncilAcceptRulingDialog_1660B(void)
     }
     while ( v1 < 4 );
     v12 = 0;
-    v3 = RunListMenu_11C4C1(214, 388, 180, (int)v10, v8, 25, (int16_t *)&v12, (int)v11, 17, 0, 0, 0, 0);
+    v3 = RunListMenu_11C4C1(214, 388, 180, (int)v10, v8, 25, &v12, (int)v11, 17, 0, 0, 0, 0);
     if ( v3 )
     {
       if ( v3 == 1 )
@@ -910,7 +910,7 @@ int CheckCouncilMeeting_168AF(void)
     if ( v2 >= result )
     {
       CouncilScreen_15239();
-      LOWORD(v6) = stardate_192FD8;
+      v6 = (int16_t)(stardate_192FD8);
       result = v6 - 34975;
       nextCouncilStardate_19A0E4 = result;
     }

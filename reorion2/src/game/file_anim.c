@@ -456,8 +456,7 @@ int SetFileAnimationFrame_12D6B2(int a1)
   dword_1BC320 = dword_1B06FC;
   if ( (int16_t)a1 >= *(int16_t *)(dword_1B06FC + 6) )
   {
-    HIWORD(v1) = HIWORD(dword_1BC320);
-    LOWORD(v1) = *(_WORD *)(dword_1BC320 + 6);
+    v1 = *(_WORD *)(dword_1BC320 + 6);
     v3 = v1 - 1;
   }
   result = v3;
@@ -519,16 +518,15 @@ int sub_12D7E3(int a1)
 //----- (0012D88F) --------------------------------------------------------
 int sub_12D88F( int16_t a1, int16_t a2)
 {
-  int v2 = 0; // eax
+  int16_t v2 = 0; // eax
   int result; // eax
   int16_t v4; // [esp+4h] [ebp-4h]
 
   v4 = a2;
   dword_1BC320 = 2730 * a1 + dword_1B06FC;
-  if ( (int16_t)a2 >= *(int16_t *)(2730 * a1 + dword_1B06FC + 6) )
+  if ( a2 >= *(int16_t *)(2730 * a1 + dword_1B06FC + 6) )
   {
-    HIWORD(v2) = HIWORD(dword_1BC320);
-    LOWORD(v2) = *(_WORD *)(dword_1BC320 + 6);
+    v2 = *(_WORD *)(dword_1BC320 + 6);
     v4 = v2 - 1;
   }
   result = v4;

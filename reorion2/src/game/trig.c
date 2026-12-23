@@ -92,11 +92,11 @@ int16_t GetAngleDegrees_1384B9(int a1, int a2)
       else
       {
         v2 = (v5 << 7) / (unsigned int)v6;
-        LOWORD(v2) = (uint8_t)byte_138385[v2];
+        v2 = (uint8_t)byte_138385[v2];
         v8 = 90 - v2;
       }
       v7 = v4 + v8;
-      if ( (int16_t)v7 == 360 )
+      if ( v7 == 360 )
         return 0;
     }
     else if ( a1 >= 0 )

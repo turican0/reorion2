@@ -281,7 +281,7 @@ LABEL_22:
           if ( planets_1930D4[randomEvents_19ABA4[i].target].colony == -1 )
             goto LABEL_54;
           sub_23833(planets_1930D4[randomEvents_19ABA4[i].target].colony);
-          LOWORD(v13) = planets_1930D4[randomEvents_19ABA4[i].target].colony;
+          v13 = planets_1930D4[randomEvents_19ABA4[i].target].colony;
           goto LABEL_53;
         case 11:
           if ( planets_1930D4[randomEvents_19ABA4[i].target].minerals - 1 <= 0 )
@@ -561,7 +561,7 @@ void ShowEventMessage_21371(int16_t a1, int16_t a2)
   int16_t v5_w; // low word of v5
   int16_t v6; // eax
   int16_t v7; // eax
-  int v8 = 0; // eax
+  int16_t v8 = 0; // eax
   int16_t v9; // eax
   int v10; // edx
   char v11; // al
@@ -629,8 +629,7 @@ void ShowEventMessage_21371(int16_t a1, int16_t a2)
       goto LABEL_97;
     case 1u:
 LABEL_213ED:
-      HIWORD(v8) = HIWORD(planets_1930D4);
-      LOWORD(v8) = planets_1930D4[randomEvents_19ABA4[(int16_t)v2].target].colony;
+      v8 = planets_1930D4[randomEvents_19ABA4[(int16_t)v2].target].colony;
       v4 = 0;
       v46 = v8;
       goto LABEL_97;
@@ -918,9 +917,9 @@ LABEL_97:
       }
       goto LABEL_63;
     case 0x18u:
-      LOWORD(v5) = randomEvents_19ABA4[v3].target;
+      v5 = randomEvents_19ABA4[v3].target;
       v48 = v5;
-      LOWORD(v5) = randomEvents_19ABA4[v3].unknown5;
+      v5 = randomEvents_19ABA4[v3].unknown5;
       LODWORD(var4) = v5;
       v11 = randomEvents_19ABA4[v3].status;
       a2 = randomEvents_19ABA4[v3].unknown2;
@@ -1231,7 +1230,7 @@ int sub_2223D( int16_t a1)
   for ( i = 0; i < numShips_199994; ++i )
   {
     v4 = &ships_197F9C[i];
-    if ( v4->owner == a1 && (int8_t)v4->status <= 1 )
+    if ( v4->owner == a1 && v4->status <= 1 )
       v2 += v4->design.size + 1;
   }
   return v2;
@@ -1482,7 +1481,7 @@ LABEL_2257F:
         goto LABEL_99;
       if ( byte_19AC3E == 2 && v17 == word_19AC40 )
         v7 = -1;
-      if ( (int16_t)GetColonyEvent_23E60(v17) != -1 )
+      if ( GetColonyEvent_23E60(v17) != -1 )
 LABEL_99:
         v7 = -1;
     }
@@ -1494,7 +1493,7 @@ LABEL_99:
         goto LABEL_108;
       if ( byte_19AC35 == 2 && v18 == word_19AC37 )
         v7 = -1;
-      if ( (int16_t)GetColonyEvent_23E60(v18) != -1 )
+      if ( GetColonyEvent_23E60(v18) != -1 )
         v7 = -1;
       v20 = &colonies_192B18[a1];
       v19 = v20->population;
@@ -1538,7 +1537,7 @@ LABEL_108:
           if ( v60 <= 1 )
             continue;
           v24 = v7;
-          LOWORD(v27) = v55[1];
+          v27 = v55[1];
           goto LABEL_120;
         case 1:
           randomEvents_19ABA4[v7].target = colonies_192B18[a1].planet;
@@ -1547,7 +1546,7 @@ LABEL_108:
           v28 = sub_23DA0(v59);
           randomEvents_19ABA4[v7].target = v28;
           if ( randomEvents_19ABA4[v7].target == -1
-            || (int16_t)GetColonyEvent_23E60(randomEvents_19ABA4[v7].target) != -1 )
+            || GetColonyEvent_23E60(randomEvents_19ABA4[v7].target) != -1 )
           {
             goto LABEL_131;
           }
@@ -1598,7 +1597,7 @@ LABEL_138:
         case 14:
           v35 = PickRandomPlayerStar_23BEC(v59);   /* wave 184: 22AEE result */
           randomEvents_19ABA4[v7].target = v35;
-          if ( v35 == -1 || (int16_t)GetStarEvent_242FC(v35) != -1 )
+          if ( v35 == -1 || GetStarEvent_242FC(v35) != -1 )
             goto LABEL_131;
           v36 = sub_2448F(randomEvents_19ABA4[v7].target);
           randomEvents_19ABA4[v7].unknown5 = v36;
@@ -1661,7 +1660,7 @@ LABEL_152:
         case 24:
           v44 = PickRandomColonyStar_23A5F();
           randomEvents_19ABA4[v7].target = v44;
-          if ( v44 == -1 || (int16_t)GetStarEvent_242FC(v44) != -1 )
+          if ( v44 == -1 || GetStarEvent_242FC(v44) != -1 )
             goto LABEL_131;
           v45 = Random_1247A0(5u);
           randomEvents_19ABA4[v7].unknown5 = 0;
@@ -1689,7 +1688,7 @@ LABEL_152:
           randomEvents_19ABA4[v7].target = v50;
           v51 = randomEvents_19ABA4[v7].target;
           randomEvents_19ABA4[v7].unknown2 = 0;
-          if ( v51 != -1 && (int16_t)GetStarEvent_242FC(v51) == -1 )
+          if ( v51 != -1 && GetStarEvent_242FC(v51) == -1 )
             continue;
 LABEL_131:
           v29 = v7;
@@ -1709,7 +1708,7 @@ LABEL_145:
           continue;
         case 28:
           randomEvents_19ABA4[v7].target = *(int *)&v52[1];
-          LOWORD(v27) = *(int *)&v52[5];
+          v27 = (int16_t)(*(int *)&v52[5]);
 LABEL_120:
           randomEvents_19ABA4[v24].unknown5 = v27;
           continue;
@@ -1844,7 +1843,7 @@ int16_t sub_22D57( char a1)
       v30[v16] = v17;
     }
   }
-  v1 = v30[(int16_t)sub_586D4(v30, v12) + 8];   /* wave 184: 22F12 mov ax, [var_18 + 2*r] */
+  v1 = v30[sub_586D4(v30, v12) + 8];   /* wave 184: 22F12 mov ax, [var_18 + 2*r] */
   if ( !v32 && players_197F98[v1].traits[26] == 1 )
     return -1;   /* wave 184: 22F3E */
   return v1;
@@ -1891,7 +1890,7 @@ int16_t sub_22F5C( int16_t a1)
     if ( !v5->eliminated )
     {
       v19[v1] = i;
-      LOWORD(v6) = v5->totalPop;
+      v6 = v5->totalPop;
       if ( v5->objective == 100 )
       {
         switch ( difficulty_199CB0 )
@@ -1907,17 +1906,17 @@ LABEL_8:
             v6 /= v7;
             break;
           case 3:
-            LOWORD(v6) = v6 + (int16_t)v6 / 2;
+            v6 = (int16_t)(v6 + (int16_t)v6 / 2);
             break;
           case 4:
-            LOWORD(v6) = 3 * v6;
+            v6 = (int16_t)(3 * v6);
             break;
           default:
             break;
         }
       }
       if ( players_197F98[i].traits[26] == 1 )
-        LOWORD(v6) = (int16_t)v6 / 3;
+        v6 = (int16_t)v6 / 3;
       v8 = v1++;
       v20[v8] = v6;
     }
@@ -1947,7 +1946,7 @@ LABEL_8:
     v18 = (v20[k] - v9) * (v20[k] - v9);
     v20[v17] = v18;
   }
-  return v19[(int16_t)sub_586D4(v20, v13)];
+  return v19[sub_586D4(v20, v13)];
 }
 
 
@@ -2511,7 +2510,7 @@ int16_t PickRandomColonyStar_23A5F()
 //----- (00023B28) --------------------------------------------------------
 int16_t sub_23B28( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t v3; // bx
   int v4; // eax
 
@@ -2522,7 +2521,7 @@ int16_t sub_23B28( int16_t a1)
     v4 = (uint8_t *)&ships_197F9C[v3];
     if ( a1 == (uint16_t)ships_197F9C[v3].star && !ships_197F9C[v3].status )
     {
-      LOWORD(v4) = ships_197F9C[v3].design.size;
+      v4 = ships_197F9C[v3].design.size;
       v2 += v4 + 1;
     }
     if ( ++v3 >= 500 )
@@ -2570,7 +2569,7 @@ int16_t PickRandomPlayerStar_23BEC( int16_t a1)
   int v4; // eax
   int v5; // eax
   type_colony *v6; // eax
-  int v7; // edi - the picked star
+  int16_t v7; // edi - the picked star
 
   v7 = -1;
   v1 = 0;
@@ -2614,7 +2613,7 @@ int sub_23CA1( int16_t a1)
   for ( v3 = 0; v3 < 67; ++v3 )
   {
     v4 = &leaders_1930DC[v3];
-    if ( a1 == v4->playerIndex && (int8_t)v4->status >= 0 && Random_1247A0(++v2) == 1 )
+    if ( a1 == v4->playerIndex && v4->status >= 0 && Random_1247A0(++v2) == 1 )
       v5 = v3;   /* wave 184: 23CDD mov ebx, edx */
   }
   return v5;   /* wave 184: 23CE6 mov eax, ebx */
@@ -2644,16 +2643,16 @@ int PickRandomShip_23CED( int16_t a1)
 //----- (00023D44) --------------------------------------------------------
 int16_t PickRandomColony_23D44( int16_t a1)
 {
-  int v2; // esi
+  int16_t v2; // esi
   int16_t v3; // ebx
-  int i; // edx
+  int16_t i; // edx
   int v6; // [esp+0h] [ebp-4h]
 
   v2 = -1;
   v3 = 0;
-  for ( i = 0; (int16_t)i < numColonies_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
   {
-    v6 = (int16_t)i;
+    v6 = i;
     if ( a1 == colonies_192B18[v6].owner && !(uint8_t)colonies_192B18[v6].isOutpost && Random_1247A0(++v3) == 1 )
       v2 = i;
   }
@@ -2667,7 +2666,7 @@ int16_t sub_23DA0( int16_t a1)
   int16_t v2; // ebx
   int16_t i; // dx
   type_colony *v4; // eax
-  int v5; // esi - the picked colony
+  int16_t v5; // esi - the picked colony
 
   v2 = 0;
   v5 = -1;
@@ -2839,11 +2838,11 @@ int16_t sub_2448F( int16_t a1)
   int v2 = 0; // eax
   int16_t i; // dx
 
-  LOWORD(v2) = 0;
+  v2 = 0;
   for ( i = 0; i < numPlayers_199998; ++i )
   {
     if ( ((stars_19306C[a1].hasColony >> i) & 1) != 0 )
-      LOWORD(v2) = players_197F98[i].usedCommandPoints + v2;
+      v2 = (int16_t)(players_197F98[i].usedCommandPoints + v2);
   }
   switch ( difficulty_199CB0 )
   {
@@ -2865,7 +2864,7 @@ LABEL_8:
       break;
   }
   if ( (int16_t)v2 < 5 )
-    LOWORD(v2) = 0;
+    v2 = 0;
   return v2;
 }
 

@@ -15,15 +15,15 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   int16_t v8; // dx
   int16_t v9; // si
   int v10; // eax
-  int v11; // eax
-  int v12; // edx
+  int16_t v11; // eax
+  int16_t v12; // edx
   _WORD *v13; // eax
   int16_t v14; // ax
   int16_t *v15; // ebx
   type_rec_19C044 *v16; // eax
   int v17; // eax
   int16_t v18; // cx
-  int v19; // eax
+  int16_t v19; // eax
   int16_t v20; // dx
   int v21; // esi
   int16_t v23; // dx
@@ -45,8 +45,8 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   char v42[8]; // [esp+8h] [ebp-40h] BYREF
   char v43[8]; // [esp+10h] [ebp-38h] BYREF
   int v44; // [esp+18h] [ebp-30h]
-  int v45; // [esp+1Ch] [ebp-2Ch]
-  int v46; // [esp+20h] [ebp-28h]
+  int16_t v45; // [esp+1Ch] [ebp-2Ch]
+  int16_t v46; // [esp+20h] [ebp-28h]
   int16_t v47; // [esp+24h] [ebp-24h]
   int16_t v48; // [esp+28h] [ebp-20h]
   int16_t v49; // [esp+2Ch] [ebp-1Ch]
@@ -79,14 +79,14 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
         LOWORD(v10) = word_19983C;
         v11 = v10 + 26;
         v47 = v11;
-        LOWORD(v11) = word_19983A;
+        v11 = word_19983A;
         v12 = v11 + 41 + v52;
         v13 = (_WORD *)(intptr_t)(uint32_t)dword_19C044->unknown36;
         v46 = v12;
         v14 = AddHiddenField_11438B(v47, v12, *v13 + v47, v13[1] + v12, &unk_179597, 40);
         v44 = 2 * v9;
         *(_WORD *)((uint8_t*)dword_19C038 + v44 + 82) = v14;
-        LOWORD(v12) = AddHiddenField_11438B(
+        v12 = AddHiddenField_11438B(
                         v47 + 23,
                         v12,
                         v47 + 217,
@@ -157,20 +157,19 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
         v51 = 0;
         do
         {
-          LOWORD(v19) = word_19983C;
+          v19 = word_19983C;
           v49 = v19 + 29;
           v20 = v51 + word_19983A + 24;
-          if ( dword_19C038->unknown170[(int16_t)v54] == 2 )
+          if ( dword_19C038->unknown170[v54] == 2 )
             strcpy(&saveSlotInfo_199699[1 + v54], "* INVALID *");   /* wave 182: 0x7D58E */
-          v21 = (int16_t)v54;
+          v21 = v54;
           *((uint8_t*)dword_19C038 + v21 + 550) = GetSaveGameType_11FCC(v54);   /* wave 182: 0x7D5A2 */
           v23 = AddHiddenField_11438B(v49, v20, v49 + 197, v20 + 24, &unk_179597, 41);
-          HIWORD(v19) = HIWORD(v21);
           v51 += 31;
           ++v54;
           dword_19C038->unknown56[v21] = v23;
         }
-        while ( (int16_t)v54 < 10 );
+        while ( v54 < 10 );
         dword_19C038->unknown56[10] = AddHiddenField_11438B(629, 469, 639, 479, aD_0, 51);
         dword_19C038->unknown560 = (uint16_t)AddButtonField_1151B0(
                                                              word_19983C + 37,
@@ -186,7 +185,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
         v50 = 0;
         do
         {
-          LOWORD(v19) = word_19983C;
+          v19 = word_19983C;
           v48 = v19 + 29;
           v24 = word_19983A + 24 + v50;
           v25 = v53;
@@ -208,7 +207,7 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
         {
           v32 = v31 + word_19983A + 24;
           v33 = word_19983C + 29;
-          v45 = (int16_t)(v32 + 2 * GetFontHeight_122259());
+          v45 = v32 + 2 * GetFontHeight_122259();
           v44 = (int16_t)(v33 + 215);
           v34 = GetFontHeight_122259();
           v31 += 31;
@@ -1106,7 +1105,7 @@ int sub_7E514(void)
 //----- (0007E59A) --------------------------------------------------------
 int16_t sub_7E59A(int a1, unsigned int a2)
 {
-  int v5; // edx
+  int16_t v5; // edx
   int v7; // eax
 
   v5 = 0;
@@ -1305,7 +1304,7 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a4)
     }
     v16 += 25;
     ++v14;
-    qmemcpy((void *)(a2 + (int16_t)v15), v11, 0x19u);
+    qmemcpy((void *)(a2 + v15), v11, 0x19u);
     a4 = 0;
     if ( v14 >= 10 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7D88C je epilog funkce */
@@ -1453,7 +1452,7 @@ _DWORD *sub_7EA5C(int a1)
      Baze je CTYRBAJTOVY slot (plni se `*(_DWORD *)dword_19C044 = v4;` vyse),
      obe slozky jsou 16bitove se znamenkovym rozsirenim. */
   v45 = (int16_t *)(intptr_t)*(uint32_t *)dword_19C044;
-  v44 = GetPictureBufferSize_12DAA4((int16_t)(v45[0] + 1), (int16_t)(v45[1] + 1));
+  v44 = GetPictureBufferSize_12DAA4(v45[0] + 1, v45[1] + 1);
   result = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v44);
   dword_19C150 = (int16_t *)result;
   return result;
@@ -1676,7 +1675,7 @@ void DrawGameMenuScreen_7F206()
   int16_t v3; // ax
   int v4 = 0; // eax
   int v5; // eax
-  int v6 = 0; // edx
+  int16_t v6 = 0; // edx
   uint8_t v7; // cl
   int v8; // ebx
   int16_t *v9; // esi
@@ -1691,7 +1690,7 @@ void DrawGameMenuScreen_7F206()
   int16_t v18; // ax
   int v19; // ecx
   int v20; // ecx
-  int v21; // eax
+  int16_t v21; // eax
   int16_t v21_w; // low word of v21
   int v22; // ecx
   int v23; // edx
@@ -1749,27 +1748,26 @@ LABEL_12:
   while ( 1 )
   {
     v32 = v33;
-    qmemcpy(v30, (void *)(dword_192688 + (int16_t)v33), 0x19u);
-    HIWORD(v4) = HIWORD(((int)(intptr_t)dword_19C038));
-    v38 = dword_19C038->unknown170[(int16_t)v36] == 2;
+    qmemcpy(v30, (void *)(dword_192688 + v33), 0x19u);
+    v38 = dword_19C038->unknown170[v36] == 2;
     if ( byte_19C062 )
     {
       v5 = 228;
-      LOWORD(v6) = v31 + 36;
+      v6 = v31 + 36;
     }
     else
     {
-      LOWORD(v4) = word_19983C;
+      v4 = word_19983C;
       v5 = v4 + 228;
-      LOWORD(v6) = v31 + word_19983A + 24 + 12;
+      v6 = v31 + word_19983A + 24 + 12;
     }
-    v7 = *((uint8_t*)dword_19C038 + (int16_t)v36 + 550);
+    v7 = *((uint8_t*)dword_19C038 + v36 + 550);
     if ( !v7 )
     {
       if ( byte_19C062 )
       {
         v8 = (int)(intptr_t)dword_19C034;
-        v6 = (int16_t)v6;
+        v6 = v6;
         v5 = (int16_t)v5;
         v9 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown64;
 LABEL_22:
@@ -1788,7 +1786,7 @@ LABEL_23:
     {
       if ( byte_19C062 )
       {
-        v6 = (int16_t)v6;
+        v6 = v6;
         v5 = (int16_t)v5;
         v11 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown72;
         v10 = dword_19C034;
@@ -1822,7 +1820,7 @@ LABEL_39:
           PrintToBitmap_122A6E(v18, v15, v16, v17);
           goto LABEL_54;
         }
-        v19 = 37 * (int16_t)v36;
+        v19 = 37 * v36;
         if (saveSlotInfo_199699[1 + v19/37].name[0])
         {
           v15 = v34;
@@ -1834,7 +1832,7 @@ LABEL_39:
       }
       else
       {
-        v20 = 37 * (int16_t)v36;
+        v20 = 37 * v36;
         if (saveSlotInfo_199699[1 + v20/37].name[0])
         {
           v15 = v34;
@@ -1856,7 +1854,7 @@ LABEL_39:
     }
     else
     {
-      LOWORD(v5) = word_19983C;
+      v5 = word_19983C;
       v21 = v5 + 32;
       v35 = v21;
       v21_w = word_19983A;
@@ -1877,14 +1875,14 @@ LABEL_39:
         }
         else
         {
-          v25 = &saveSlotInfo_199699[1 + (int16_t)v36];
+          v25 = &saveSlotInfo_199699[1 + v36];
           v24 = v35;
         }
         Print_1212B3(v24, v34, v25);
       }
     }
 LABEL_54:
-    qmemcpy(v30, (void *)((int16_t)v32 + dword_192688), 0x19u);
+    qmemcpy(v30, (void *)(v32 + dword_192688), 0x19u);
     sub_7E6C1(1u, (char *)((uint8_t*)dword_19C038 + 564), (char *)((uint8_t*)dword_19C038 + 572));
     if ( byte_199BF1 == (_WORD)v36 )
       v26 = ((int)(intptr_t)dword_19C038) + 572;
@@ -1898,11 +1896,11 @@ LABEL_54:
     {
       PrintToBitmap_122A6E(v35, v27, v30, dword_19C034);
     }
-    else if ( strcmp(&unk_19C048, &saveSlotInfo_199699[1 + (int16_t)v36]) )
+    else if ( strcmp(&unk_19C048, &saveSlotInfo_199699[1 + v36]) )
     {
       Print_1212B3(v35, v27, v30);
     }
-    qmemcpy(v30, (void *)(dword_19268C + (int16_t)v32), 0x19u);
+    qmemcpy(v30, (void *)(dword_19268C + v32), 0x19u);
     v28 = v34 + 14;
     v29 = v35 + 100;
     if ( byte_19C062 )
@@ -1912,13 +1910,13 @@ LABEL_54:
     v33 += 25;
     ++v36;
     v31 += 31;
-    if ( (int16_t)v36 >= 10 )
+    if ( v36 >= 10 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7DA0C je epilog funkce */
   }
   if ( byte_19C062 )
   {
     v8 = (int)(intptr_t)dword_19C034;
-    v6 = (int16_t)v6;
+    v6 = v6;
     v5 = (int16_t)v5;
     v9 = (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown68;
     goto LABEL_22;
@@ -1932,56 +1930,55 @@ LABEL_54:
 void sub_7F701(int a1, int a2)
 {
   int v2 = 0; // eax
-  int v3; // esi
-  int v4; // edi
-  int v5; // edx
-  int v6; // eax
+  int16_t v3; // esi
+  int16_t v4; // edi
+  int16_t v5; // edx
+  int16_t v6; // eax
   int v7; // ebx
-  int v8; // eax
+  uint8_t v8; // eax
   int16_t v9; // di
   int16_t v10; // si
   int16_t v11; // di
   _BYTE v12[8]; // [esp+0h] [ebp-28h]
   int16_t v13; // [esp+8h] [ebp-20h]
   int16_t v14; // [esp+Ch] [ebp-1Ch]
-  int v15; // [esp+10h] [ebp-18h]
+  int16_t v15; // [esp+10h] [ebp-18h]
   int16_t v16; // [esp+14h] [ebp-14h]
   int16_t v17; // [esp+18h] [ebp-10h]
   int16_t v18; // [esp+1Ch] [ebp-Ch]
   int16_t v19; // [esp+20h] [ebp-8h]
   int16_t v20; // [esp+24h] [ebp-4h]
 
-  LOWORD(v2) = sub_113F8C();
-  LOWORD(a2) = word_19983C;
+  v2 = sub_113F8C();
+  a2 = word_19983C;
   v15 = v2;
-  HIWORD(v2) = HIWORD(((int)(intptr_t)dword_19C038));
   v3 = a2 + 62;
   v4 = 1;
   v18 = v3;
-  LOWORD(a1) = dword_19C038->unknown116;
-  LOWORD(v2) = dword_19C038->unknown118;
+  a1 = dword_19C038->unknown116;
+  v2 = dword_19C038->unknown118;
   v5 = v3 + a1;
   v12[0] = -115;
   v13 = v5;
   v6 = v3 + v2;
-  LOWORD(v5) = word_19983A;
+  v5 = word_19983A;
   v14 = v6;
   v5 += 194;
-  LOWORD(v6) = word_19983A;
+  v6 = word_19983A;
   v19 = v5;
   v6 += 216;
-  LOWORD(v5) = word_19983A;
+  v5 = word_19983A;
   v20 = v6;
-  LOWORD(v6) = word_19983A;
+  v6 = word_19983A;
   v16 = v5 + 207;
   v17 = v6 + 229;
   do
   {
-    v7 = (int16_t)v4;
-    v8 = (int16_t)v4++ / 2 + 153;
+    v7 = v4;
+    v8 = v4++ / 2 + 153;
     v12[v7] = v8;
   }
-  while ( (int16_t)v4 < 8 );
+  while ( v4 < 8 );
   if ( !byte_19C062 )
   {
     DrawMainScreen_84E9D();
@@ -2009,40 +2006,40 @@ void sub_7F701(int a1, int a2)
        jsou 16bitove. v13/v3/v16/v19 vznikly z `mov si, word_19183C` a
        `mov dx, [eax+74h]`, takze horni pulka je neinicializovana - bez orezu
        slo do CreateBlankPicture_12D8F5 obrovske w/h a memset32 prestrelil buffer. */
-    CreateBlankPicture_12D8F5((int16_t)(v13 - v3 + 1), (int16_t)(v16 - v19 + 1), dword_19C150);
+    CreateBlankPicture_12D8F5(v13 - v3 + 1, v16 - v19 + 1, dword_19C150);
     AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown28, dword_19C150);
-    AddPictureToBitmap_12F7E6((int16_t)v3, v19, dword_19C150, dword_19C034);
+    AddPictureToBitmap_12F7E6(v3, v19, dword_19C150, dword_19C034);
   }
   else
   {
     v9 = v19;
-    SetWindow_128AB6((int16_t)v3, v19, v13, v16);
+    SetWindow_128AB6(v3, v19, v13, v16);
     EnableClipping_12B634();
-    FlicDraw_12A478((int16_t)v3, v9, (uint32_t)dword_19C044->unknown28);
+    FlicDraw_12A478(v3, v9, (uint32_t)dword_19C044->unknown28);
     ResetWindow_128BE7();
     DisableClipping_12B65C();
   }
   if ( byte_19C062 )
   {
-    CreateBlankPicture_12D8F5((int16_t)(v14 - v18 + 1), (int16_t)(v17 - v20 + 1), dword_19C150);
+    CreateBlankPicture_12D8F5(v14 - v18 + 1, v17 - v20 + 1, dword_19C150);
     AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown28, dword_19C150);
-    AddPictureToBitmap_12F7E6((int16_t)v18, v20, dword_19C150, dword_19C034);
+    AddPictureToBitmap_12F7E6(v18, v20, dword_19C150, dword_19C034);
   }
   else
   {
     v10 = v20;
     v11 = v18;
-    SetWindow_128AB6((int16_t)v18, v20, v14, v17);
+    SetWindow_128AB6(v18, v20, v14, v17);
     EnableClipping_12B634();
     FlicDraw_12A478(v11, v10, (uint32_t)dword_19C044->unknown28);
     ResetWindow_128BE7();
     DisableClipping_12B65C();
   }
-  if ( (int16_t)v15 == word_19C05C )
+  if ( v15 == word_19C05C )
   {
     sub_80892();
   }
-  else if ( (int16_t)v15 == word_19C060 )
+  else if ( v15 == word_19C060 )
   {
     sub_80918(0);
   }
@@ -2053,12 +2050,12 @@ void sub_7F701(int a1, int a2)
 //----- (0007FA28) --------------------------------------------------------
 void DrawGameSettingsScreen_7FA28()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t v1; // si
-  int v2; // edi
+  int16_t v2; // edi
   int v3 = 0; // eax
-  int v4; // edx
-  int v5; // eax
+  int16_t v4; // edx
+  int16_t v5; // eax
   int16_t v6; // bx
   int16_t v7; // ecx
   int16_t v8; // bx
@@ -2067,24 +2064,24 @@ void DrawGameSettingsScreen_7FA28()
   int16_t v11; // di
   char *v12; // eax
   int16_t v13; // si
-  int v14; // edx
+  int16_t v14; // edx
   int v15; // ecx
   char *v16; // eax
-  int v17; // edx
+  int16_t v17; // edx
   int v18; // ecx
   char *v19; // eax
   int v20; // ecx
   char *v21; // eax
-  int v22; // edx
+  int16_t v22; // edx
   int v23; // ecx
   char *v24; // eax
-  int v25; // edx
+  int16_t v25; // edx
   int v26; // ecx
   char *v27; // eax
-  int v28; // edx
+  int16_t v28; // edx
   int v29; // ecx
   char *v30; // eax
-  int v31; // edx
+  int16_t v31; // edx
   int v32; // ecx
   char *v33; // eax
   int v34; // ecx
@@ -2172,8 +2169,8 @@ void DrawGameSettingsScreen_7FA28()
   SetFontCharSpacing_120E8C(1);
   while ( 1 )
   {
-    LOWORD(v0) = word_19983C;
-    LOWORD(v3) = word_19983A;
+    v0 = word_19983C;
+    v3 = word_19983A;
     v4 = v0 + 26;
     v5 = v3 + 41;
     v79 = v4;
@@ -2184,12 +2181,12 @@ void DrawGameSettingsScreen_7FA28()
     if ( byte_19C062 )
     {
       AddPictureToBitmap_12F7E6(0, 0, (int16_t *)(intptr_t)(uint32_t)dword_19C044->unknown36, dword_19C150);
-      v0 = (int16_t)(v92 - word_19983A);
+      v0 = v92 - word_19983A;
       v3 = AddPictureToBitmap_12F7E6((int16_t)(v79 - word_19983C), v0, dword_19C150, dword_19C034);
     }
     else
     {
-      v0 = (int16_t)v92;
+      v0 = v92;
       v3 = FlicDraw_12A478(v79, v92, (uint32_t)dword_19C044->unknown36);
     }
     v2 += 17;
@@ -2244,7 +2241,7 @@ void DrawGameSettingsScreen_7FA28()
     v77 = v17;
     PrintToBitmap_122A6E(v13, v17, v19, v18);
     PrintToBitmap_122A6E(v11, v77, aAltF3, dword_19C034);
-    LOWORD(v17) = v94;
+    v17 = v94;
     v20 = (int)(intptr_t)dword_19C034;
     v21 = GetHString_7A990(0xA9u);
     PrintToBitmap_122A6E(v13, v17, v21, v20);
@@ -2272,23 +2269,23 @@ void DrawGameSettingsScreen_7FA28()
     v76 = v31;
     PrintToBitmap_122A6E(v13, v31, v33, v32);
     PrintToBitmap_122A6E(v11, v76, aAltF8, dword_19C034);
-    LOWORD(v31) = v105;
+    v31 = v105;
     v34 = (int)(intptr_t)dword_19C034;
     v35 = GetHString_7A990(0xAEu);
     PrintToBitmap_122A6E(v13, v31, v35, v34);
-    LOWORD(v31) = v103;
+    v31 = v103;
     v36 = (int)(intptr_t)dword_19C034;
     v37 = GetHString_7A990(0xAFu);
     PrintToBitmap_122A6E(v13, v31, v37, v36);
-    LOWORD(v31) = v95;
+    v31 = v95;
     v38 = (int)(intptr_t)dword_19C034;
     v39 = GetHString_7A990(0xB0u);
     PrintToBitmap_122A6E(v13, v31, v39, v38);
-    LOWORD(v31) = v104;
+    v31 = v104;
     v40 = (int)(intptr_t)dword_19C034;
     v41 = GetHString_7A990(0xB1u);
     PrintToBitmap_122A6E(v13, v31, v41, v40);
-    LOWORD(v31) = v93;
+    v31 = v93;
     v42 = (int)(intptr_t)dword_19C034;
     v43 = GetHString_7A990(0x187u);
     v44 = 41;
@@ -2633,7 +2630,7 @@ void sub_80658(char *a1)
   if ( *a1 == 3 )
   {
     memmove(a1, a1 + 1, (int16_t)strlen(a1));
-    a1[(int16_t)sub_8FE65(a1, "\x01")] = 0;   /* wave 182: 0x8068A var_4 = "\1" - cut at the cursor mark */
+    a1[sub_8FE65(a1, "\x01")] = 0;   /* wave 182: 0x8068A var_4 = "\1" - cut at the cursor mark */
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x7D88C je epilog funkce */
 }
@@ -2762,7 +2759,7 @@ int sub_8086D(void)
   t1 = dword_19C044->unknown96;
   t2 = ((int)(intptr_t)dword_19C044 & ~0xFFFF) | (word_19983A);
   t3 = ((t2 + 88) & ~0xFFFF) | (word_19983C);
-  r4 = FlicDraw_12A478((int16_t)(t3 + 40), (int16_t)(t2 + 88), t1);
+  r4 = FlicDraw_12A478(t3 + 40, t2 + 88, t1);
   return r4;
 }
 
@@ -2996,7 +2993,7 @@ int16_t PlayMainMenuAnimation_80DB4(int a4)
 {
   int v4; // edx
   char *v5; // eax
-  int v6 = 0; // eax
+  uint16_t v6 = 0; // eax
   _DWORD *v7; // eax
   int16_t *v8; // edi
   uint16_t v9; // edx
@@ -3024,8 +3021,7 @@ int16_t PlayMainMenuAnimation_80DB4(int a4)
     v5 = GetHString_7A990(0xCEu);
     ExitWithMessage_126487(v5);
   }
-  HIWORD(v6) = HIWORD(dword_1B06FC);
-  LOWORD(v6) = *(_WORD *)(dword_1B06FC + 6);
+  v6 = *(_WORD *)(dword_1B06FC + 6);
   v20 = v6 - 1;
   v7 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v4);
   SetAnimBuffer_12D7B7((int)v7);
@@ -3143,7 +3139,7 @@ char sub_810C7(void)
   int v1; // ebx
   void *v2; // eax
   char result; // al
-  int v4; // [esp+0h] [ebp-4h] BYREF
+  int16_t v4; // [esp+0h] [ebp-4h] BYREF
 
   v4 = 0;
   dword_19C080 = (int)LbxReload_126AFD(aMainmenuLbx, 21, mainPool_192ED4);
@@ -3176,7 +3172,7 @@ void sub_81147()
       PortDebug_Checkpoint("tit.text_buffer_19C06C", dword_19C06C);
       if ( dword_19C06C )
         PortDebug_Checkpoint("tit.prvni_znak_textu", *(uint8_t *)(uintptr_t)dword_19C06C); } }
-  int v0; // eax
+  int16_t v0; // eax
   int16_t v1; // edx
   char v2; // bl
   int v3; // eax
@@ -3214,7 +3210,7 @@ void sub_81147()
       v14 = (179 - dword_19C078) / 14;
     v0 = (422 - dword_19C078) / 14;
     v12 = v0;
-    LOWORD(v0) = dword_19C078;
+    v0 = dword_19C078;
     v15 = 0;
     v13 = v0;
     while ( v15 < word_19C098 )
@@ -3258,7 +3254,7 @@ void sub_81147()
       ++v15;
       { static int n = 0; if ( n++ < 4 ) {
           PortDebug_Checkpoint("tit.blit_x", v11);
-          PortDebug_Checkpoint("tit.blit_y", (int16_t)v13);
+          PortDebug_Checkpoint("tit.blit_y", v13);
           // hlavicka sprite bufferu radku: +0 sirka, +2 vyska, +11 priznaky
           PortDebug_Checkpoint("tit.sprite_sirka",  *(uint16_t *)(uintptr_t)dword_19C070);
           PortDebug_Checkpoint("tit.sprite_vyska",  *(uint16_t *)(uintptr_t)(dword_19C070 + 2));
@@ -3838,7 +3834,7 @@ int InitCheatCodes_81D15(int a2)
   word_18215D = sub_11ADB4((int)aIseeall);
   v2 = Hook150_1E6F7F((int)aScore, a2);   /* 1.50 081D5A */
   word_182163 = v2;
-  LOWORD(v2) = numFields_1B3E0E;
+  v2 = numFields_1B3E0E;
   result = v2 - 1;
   word_19C154 = result;
   return result;

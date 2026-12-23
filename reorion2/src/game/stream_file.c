@@ -244,7 +244,7 @@ int sub_139127()
 
 
 //----- (00139153) --------------------------------------------------------
-int sub_139153(int a1, int16_t a2, int a3, unsigned int a4)
+int sub_139153(int a1, int16_t a2, int a3, int16_t a4)
 {
   if ( dword_1BD150 )
   {
@@ -333,7 +333,7 @@ void sub_139387()
 //----- (00139447) --------------------------------------------------------
 int16_t sub_139447()
 {
-  return (uint16_t)word_189708;
+  return word_189708;
 }
 
 
@@ -495,28 +495,28 @@ int sub_139AF3(int a1, int16_t a2, int a3, int16_t a4)
       v8);
     sub_139D7E(a1, v6, v8);
   }
-  for ( i = 0; (int16_t)i < (uint16_t)dword_1BEB54; ++i )
+  for ( i = 0; i < (uint16_t)dword_1BEB54; ++i )
   {
-    *(_BYTE *)(a1 + 4 * ((int16_t)i + a2)) = 1;
-    *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) + 1) = ((uint8_t)byte_1BD35A[12 * (int16_t)i]
-                                                + (uint8_t)byte_1BD35B[12 * (int16_t)i])
+    *(_BYTE *)(a1 + 4 * (i + a2)) = 1;
+    *(_BYTE *)(a1 + 4 * (i + a2) + 1) = ((uint8_t)byte_1BD35A[12 * i]
+                                                + (uint8_t)byte_1BD35B[12 * i])
                                                / 2;
-    *(_BYTE *)(a1 + 4 * (a2 + (int16_t)i) + 2) = ((uint8_t)byte_1BD35D[12 * (int16_t)i]
-                                                + (uint8_t)byte_1BD35C[12 * (int16_t)i])
+    *(_BYTE *)(a1 + 4 * (a2 + i) + 2) = ((uint8_t)byte_1BD35D[12 * i]
+                                                + (uint8_t)byte_1BD35C[12 * i])
                                                / 2;
-    *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) + 3) = ((uint8_t)byte_1BD35E[12 * (int16_t)i]
-                                                + (uint8_t)byte_1BD35F[12 * (int16_t)i])
+    *(_BYTE *)(a1 + 4 * (i + a2) + 3) = ((uint8_t)byte_1BD35E[12 * i]
+                                                + (uint8_t)byte_1BD35F[12 * i])
                                                / 2;
   }
   while ( 1 )
   {
     result = i;
-    if ( (int16_t)i >= a4 )
+    if ( i >= a4 )
       break;
-    *(_BYTE *)(a1 + 4 * ((int16_t)i + a2)) = 1;
-    *(_BYTE *)(a1 + 4 * (a2 + (int16_t)i) + 1) = *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) - 3);
-    *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) + 2) = *(_BYTE *)(a1 + 4 * ((int16_t)i + a2) - 2);
-    *(_BYTE *)(a1 + 4 * (a2 + (int16_t)i) + 3) = *(_BYTE *)(4 * ((int16_t)i + a2) + a1 - 1);
+    *(_BYTE *)(a1 + 4 * (i + a2)) = 1;
+    *(_BYTE *)(a1 + 4 * (a2 + i) + 1) = *(_BYTE *)(a1 + 4 * (i + a2) - 3);
+    *(_BYTE *)(a1 + 4 * (i + a2) + 2) = *(_BYTE *)(a1 + 4 * (i + a2) - 2);
+    *(_BYTE *)(a1 + 4 * (a2 + i) + 3) = *(_BYTE *)(4 * (i + a2) + a1 - 1);
     ++i;
   }
   return result;
@@ -668,15 +668,15 @@ int sub_13A4A9(int a1, int a2, int16_t a3, uint16_t a4)
   int16_t v14; // [esp+1Ch] [ebp-4h]
 
   result = a4;
-  if ( (_WORD)a4 )
+  if ( a4 )
   {
-    if ( (uint16_t)a4 <= 1u )
+    if ( a4 <= 1u )
     {
       v13 = 1;
       for ( i = 0; ; ++i )
       {
         result = i;
-        if ( (int16_t)i >= a3 )
+        if ( i >= a3 )
           break;
         result = v13;
         if ( v13 != 1 )
@@ -692,13 +692,13 @@ int sub_13A4A9(int a1, int a2, int16_t a3, uint16_t a4)
         }
       }
     }
-    else if ( (_WORD)a4 == 2 )
+    else if ( a4 == 2 )
     {
       v14 = 1;
       for ( k = 0; ; ++k )
       {
         result = k;
-        if ( (int16_t)k >= a3 )
+        if ( k >= a3 )
           break;
         result = v14;
         if ( v14 != 1 )
@@ -721,7 +721,7 @@ int sub_13A4A9(int a1, int a2, int16_t a3, uint16_t a4)
     for ( n = 0; ; ++n )
     {
       result = n;
-      if ( (int16_t)n >= a3 )
+      if ( n >= a3 )
         break;
       result = v12;
       if ( v12 != 1 )
@@ -788,13 +788,13 @@ int16_t sub_13A84F()
 
   v2 = -1;
   v3 = 0;
-  for ( i = 0; (int16_t)i < (uint16_t)dword_1BEB54; ++i )
+  for ( i = 0; i < (uint16_t)dword_1BEB54; ++i )
   {
-    if ( (int16_t)HIWORD(dword_1BD352[3 * (int16_t)i]) != word_1BD356[6 * (int16_t)i] && word_1BD358[6 * (int16_t)i] < 30000 )
+    if ( (int16_t)HIWORD(dword_1BD352[3 * i]) != word_1BD356[6 * i] && word_1BD358[6 * i] < 30000 )
     {
-      v6 = byte_1BD35B[12 * (int16_t)i] - byte_1BD35A[12 * (int16_t)i];
-      v5 = byte_1BD35F[12 * (int16_t)i] - byte_1BD35E[12 * (int16_t)i];
-      v4 = byte_1BD35D[12 * (int16_t)i] - byte_1BD35C[12 * (int16_t)i];
+      v6 = byte_1BD35B[12 * i] - byte_1BD35A[12 * i];
+      v5 = byte_1BD35F[12 * i] - byte_1BD35E[12 * i];
+      v4 = byte_1BD35D[12 * i] - byte_1BD35C[12 * i];
       if ( v6 > v3 )
       {
         v3 = v6;
@@ -838,9 +838,9 @@ int sub_13A993(int a1, int a2)
   for ( i = a1; ; ++i )
   {
     result = i;
-    if ( (int16_t)i > *(int16_t *)(v3 + 2) )
+    if ( i > *(int16_t *)(v3 + 2) )
       break;
-    v5 = word_1BDF54[(int16_t)i];
+    v5 = word_1BDF54[i];
     v7 = *(_BYTE *)(a2 + 4 * v5 + 1);
     if ( v7 < *(_BYTE *)(v3 + 6) )
       *(_BYTE *)(v3 + 6) = v7;
@@ -1100,7 +1100,7 @@ int sub_13BAFB( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
   }
   /* 13BCDB: edx = |a3 - a1|, eax = |a4 - a2| (words), `cmp edx, eax / jle` - Hex-Rays dropped the first abs */
   {
-    int dx13B = (int16_t)a3 - (int16_t)a1, dy13B = (int16_t)a4 - (int16_t)a2;
+    int dx13B = a3 - a1, dy13B = a4 - a2;
     if ( dx13B < 0 ) dx13B = -dx13B;
     if ( dy13B < 0 ) dy13B = -dy13B;
     v19 = ((int64_t)dx13B << 32) | (uint32_t)dy13B;
@@ -1124,11 +1124,11 @@ int sub_13BAFB( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
     sub_13BEC4(a1 - v29, a2 - v30, a3 - v29, a4 - v30, v24, v23, a7, a8 / 2, a5, a5 + a6 - 1, a14, a9, 0);
     sub_13BEC4(v29 + a1, v30 + a2, v29 + a3, v30 + a4, v24, v23, a7, a8 / 2, a5, a5 + a6 - 1, a14, a9, 0);
   }
-  LOWORD(v28) = a17 + a5;
+  v28 = a17 + a5;
   v27 = a16 - a17;
   if ( !a13 )
   {
-    v28 = (int16_t)v28 + (3 * v27 / 4);
+    v28 = v28 + (3 * v27 / 4);
     v27 = 0;
   }
   return sub_13BEC4(a1, a2, a3, a4, v28, v27, a7, a8, a5, a5 + a6 - 1, a14, a9, a12);
@@ -1337,11 +1337,11 @@ int sub_13C22C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
   sub_13BEC4(v28, v32, v36, v40, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, a14, a9, a12);
   sub_13BEC4(v41, v43, v42, v44, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, a14, a9, a12);
   sub_13BEC4(v45, v47, v46, v48, a19 + a5, a18 - a19, a7, a8 / 2, a5, a6 + a5 - 1, a14, a9, a12);
-  LOWORD(v24) = a17 + a5;
+  v24 = a17 + a5;
   v23 = a16 - a17;
   if ( !a13 )
   {
-    v24 = (int16_t)v24 + (3 * v23 / 4);
+    v24 = v24 + (3 * v23 / 4);
     v23 = 0;
   }
   return sub_13BEC4(a1, a2, a3, a4, v24, v23, a7, a8, a5, a6 + a5 - 1, a14, a9, a12);
@@ -1747,7 +1747,7 @@ int sub_13D805()
 
 
 //----- (0013D867) --------------------------------------------------------
-int sub_13D867( unsigned int a1, int a2, int a3)
+int sub_13D867( int16_t a1, int a2, int a3)
 {
   int64_t v3; // rax
   char v5; // [esp+0h] [ebp-14h]
@@ -1840,10 +1840,10 @@ int16_t sub_13DABB( int16_t a1, int16_t a2, int a3)
   int i; // [esp+14h] [ebp-18h]
   int j; // [esp+14h] [ebp-18h]
 
-  LOWORD(v3) = a3;
+  v3 = (int16_t)(a3);
   if ( dword_184984 )
   {
-    LOWORD(v3) = word_189708;
+    v3 = word_189708;
     if ( *(uint8_t *)(a3 + 8) != word_189708 && (a1 == 1970 || a1 == 1983) )
     {
       if ( a1 == 1983 )
@@ -1869,7 +1869,7 @@ int16_t sub_13DABB( int16_t a1, int16_t a2, int a3)
           if ( v3 )
           {
             dword_1849AC = 1;
-            LOWORD(v3) = sub_13D75B();
+            v3 = (int16_t)(sub_13D75B());
           }
         }
       }
@@ -1880,7 +1880,7 @@ int16_t sub_13DABB( int16_t a1, int16_t a2, int a3)
         {
           if ( *(_DWORD *)a3 == dword_1C0690[*(uint8_t *)(a3 + 8)] )
           {
-            LOWORD(v3) = sub_13D867(*(_BYTE *)(a3 + 8), *(_DWORD *)a3, 1);
+            v3 = (int16_t)(sub_13D867(*(_BYTE *)(a3 + 8), *(_DWORD *)a3, 1));
           }
           else
           {
@@ -1940,7 +1940,7 @@ LABEL_36:
 
 
 //----- (0013DE7E) --------------------------------------------------------
-int sub_13DE7E(int result, int a2, uint16_t a3)
+int sub_13DE7E(int result, int16_t a2, uint16_t a3)
 {
   unsigned int v3; // [esp+Ch] [ebp-10h]
   signed int v4; // [esp+14h] [ebp-8h]

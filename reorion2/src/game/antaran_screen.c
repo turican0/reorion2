@@ -17,7 +17,7 @@ unsigned int sub_14A27()
   do
   {
     result = (uint8_t *)&ships_197F9C[v0];
-    if ( (int8_t)ships_197F9C[v0].status < 5 )
+    if ( ships_197F9C[v0].status < 5 )
     {
       result = ships_197F9C[v0].owner;
       if ( result < 8 )
@@ -225,7 +225,7 @@ void PlayFinaleAnimation_14DF7(int a1, int a2, int a3)
     v10 = TogglePages_124ECB();
     ServiceAudioTick_FE8BE(v10);
     HIDWORD(v5) = (int16_t)v7;
-    if ( (int16_t)sub_132825() == (int16_t)v7 - 1 )
+    if ( sub_132825() == (int16_t)v7 - 1 )
       v8 = 1;
   }
   PortDebug_Checkpoint("14DF7.loop3.exit", v8);

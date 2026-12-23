@@ -29,7 +29,7 @@ void UpdateAntarans_63D92(void)
 //----- (00063DDA) --------------------------------------------------------
 int16_t sub_63DDA()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int16_t v1; // edx
   int v2; // eax
 
@@ -38,7 +38,7 @@ int16_t sub_63DDA()
   do
   {
     v2 = v1;
-    LOWORD(v2) = word_19917A[v1] * (uint8_t)byte_181734[v1];
+    v2 = (int16_t)(word_19917A[v1] * (uint8_t)byte_181734[v1]);
     ++v1;
     v0 += v2;
   }
@@ -65,7 +65,7 @@ int sub_63E4C_131()
 /* wave 181: returns ebx through loc_63E00 `mov eax, ebx`. */
 int16_t sub_63E73()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int16_t v1; // edx
   int v2; // eax
 
@@ -74,7 +74,7 @@ int16_t sub_63E73()
   do
   {
     v2 = v1;
-    LOWORD(v2) = word_19918C[v1] * (uint8_t)byte_181734[v1];
+    v2 = (int16_t)(word_19918C[v1] * (uint8_t)byte_181734[v1]);
     ++v1;
     v0 += v2;
   }
@@ -211,7 +211,7 @@ LABEL_2:
     v8 = byte_199CB5 == 2;
     do
     {
-      v9 = (v8 || (int16_t)sub_647D7() >= v34) && (v8 != 1 || (int16_t)sub_6481B() >= v34);
+      v9 = (v8 || sub_647D7() >= v34) && (v8 != 1 || sub_6481B() >= v34);
       if ( v9
         && cost[v8]
         && (WORD2(v6) = (uint8_t)cost[v8], v35 = HIDWORD(v6),
@@ -485,7 +485,7 @@ int16_t sub_645A4( int16_t a1)
     if ( Random_1247A0(i + 1) == 1 )
     {
       v1 = 2 * i;
-      LOWORD(v1) = *(_WORD *)&v4[v1];
+      v1 = *(_WORD *)&v4[v1];
     }
   }
   return v1;

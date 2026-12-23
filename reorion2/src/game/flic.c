@@ -165,10 +165,10 @@ int FlicDraw_12A478(int16_t a1, int16_t a2, type_flic_header *a3)
       switch ( (char)v6 )
       {
         case 0:
-          sub_14852C((int16_t)a1, (int16_t)a2, (int)(intptr_t)v8); // wave 20: args from original asm
+          sub_14852C(a1, a2, (int)(intptr_t)v8); // wave 20: args from original asm
           break;
         case 1:
-          sub_1485B3((int16_t)a1, (int16_t)a2, (char *)v8); // wave 20
+          sub_1485B3(a1, a2, (char *)v8); // wave 20
           break;
         case 2:
           if ( dword_1BBA42 >> 16 == 1 )

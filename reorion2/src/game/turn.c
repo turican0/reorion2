@@ -1083,7 +1083,7 @@ void sub_ECECA(type_ground_army *a1)
   int v15; // ebx
 
   v14 = &colonies_192B18[a1->colony];
-  v15 = (int16_t)sub_ED59D((char *)v14);
+  v15 = sub_ED59D((char *)v14);
   if ( a1->troops[3] >= 4 )
     v14->soldiers = 4;
   else
@@ -1214,7 +1214,7 @@ void sub_ED260(int a1)
     if ( v2 > 0 )
     {
       v5 = 10 * v2;
-      v18 = (int16_t)RandomWeightedIndexBytes_FE8DA((const uint8_t *)v15, numPlayers_199998);
+      v18 = RandomWeightedIndexBytes_FE8DA((const uint8_t *)v15, numPlayers_199998);
       if ( players_197F98[*v7].objective == 100 && players_197F98[v18].objective != 100 )
         v5 += 4 * (uint8_t)difficulty_199CB0 - 8;
       if ( v7[311] )
@@ -1337,7 +1337,7 @@ int16_t sub_ED61D(char *a1)
 {
   int v1; // ebx
   int v2; // eax
-  int v3; // ebx
+  int16_t v3; // ebx
 
   v1 = (uint8_t)byte_17D806[planets_1930D4[*((int16_t *)a1 + 1)].size];
   if ( players_197F98[*a1].traits[30] )
@@ -1355,7 +1355,7 @@ int16_t sub_ED61D(char *a1)
 int16_t sub_ED674(char *a1)
 {
   int v1; // eax
-  int v2; // ebx
+  int16_t v2; // ebx
 
   if ( players_197F98[*a1].traits[30] )
     v1 = (uint8_t)a1[10] / 2;
@@ -1375,7 +1375,7 @@ int sub_ED6B7(char *a1, int16_t *a2, int a3)
   int v8; // [esp+0h] [ebp-4h]
 
   v6 = 0;
-  v8 = (int16_t)sub_ED59D(a1);
+  v8 = sub_ED59D(a1);
   while ( *((int16_t *)a1 + 152) < v8 && v6 < a3 )
   {
     DestroyShip_A163A(*a2);
@@ -1460,14 +1460,14 @@ int16_t sub_ED82F(int a1, int a2, int16_t a3)
     v7 -= 129;
     if ( !*(_BYTE *)(v6 + 100) )
     {
-      LOWORD(v5) = *(char *)(v6 + 99);
+      v5 = *(char *)(v6 + 99);
       if ( (_WORD)v5 == a3 )
       {
         v9 = *(int16_t *)(v6 + 101);
-        LOWORD(v5) = v9 + a2;
+        v5 = (int16_t)(v9 + a2);
         if ( !*(_BYTE *)(v9 + a2)
-          || (LOWORD(v5) = *(_WORD *)(v6 + 101), !*(_BYTE *)(a1 + v9))
-          && (LOWORD(v5) = GetBit_1276F0(v7, 0xBu), !(_WORD)v5) )
+          || (v5 = *(_WORD *)(v6 + 101), !*(_BYTE *)(a1 + v9))
+          && (v5 = (int16_t)(GetBit_1276F0(v7, 0xBu)), !(_WORD)v5) )
         {
           *(_BYTE *)(v6 + 100) = 9;
         }
@@ -1549,7 +1549,7 @@ int sub_ED9EC(type_colony *a1, int16_t a2)
   int v3; // ebx
   int v4; // eax
 
-  v3 = buildingTypes_17EB3D[(int16_t)a2].cost;
+  v3 = buildingTypes_17EB3D[a2].cost;
   if ( a2 < 0x14u )
   {
     if ( a2 >= 7u )
@@ -1879,7 +1879,7 @@ int sub_EDDF7(int a1, char a2, char a3, uint16_t a4)
       --v7;
       if ( v8 == v22
         && v7->design.type == v21
-        && (char)v7->status < 3
+        && v7->status < 3
         && (!v24 || IsShipScrappable_EDD73((int)(intptr_t)v7))
         && (!v25 || !v7->mission || v7->mission == 3 || v7->mission == 7)
         && *(int16_t *)(dword_1AA3F0 + 4 * ((int)(v7 - ships_197F9C))) < v5 )
@@ -1997,7 +1997,7 @@ LABEL_2:
       if ( v4 == v8 )
       {
         v5 = v9;
-        if ( (int16_t)GetLeaderUpkeep_94A9D(v3, v9) > 0 )
+        if ( GetLeaderUpkeep_94A9D(v3, v9) > 0 )
           break;
       }
     }

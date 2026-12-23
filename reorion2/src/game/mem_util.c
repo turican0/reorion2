@@ -18,7 +18,7 @@ unsigned int MemSet_127678(char *a1, unsigned int result, int a3)
     BYTE1(a3) = a3;
     v4 = a3;
     v5 = a3 << 16;
-    LOWORD(v5) = v4;
+    v5 = v4;
     if ( ((uint8_t)a1 & 1) != 0 )
     {
       *a1 = v4;

@@ -29,7 +29,7 @@ char LoadKenText_58F1E(int a1, char *a2, int16_t a3)
 int16_t sub_58F4A( int16_t a1)
 {
   int v1; // ebx
-  int v3; // ecx
+  int16_t v3; // ecx
 
   v1 = 3753 * a1;
   if ( g_orion150 )   /* 1.50 058F6E: sub_1E0EF1 - sub_1FBD3B sets dword_19B710 to its own table */
@@ -199,7 +199,7 @@ int DrawCustomRacePicks_59105()
   _BYTE v55[8]; // [esp+78h] [ebp+42h] BYREF
   int v56; // [esp+80h] [ebp+4Ah]
   int v57; // [esp+84h] [ebp+4Eh]
-  int v58; // [esp+88h] [ebp+52h]
+  int16_t v58; // [esp+88h] [ebp+52h]
   int16_t v59; // [esp+8Ch] [ebp+56h]
   int16_t v60; // [esp+90h] [ebp+5Ah]
   int16_t i; // [esp+94h] [ebp+5Eh]
@@ -279,8 +279,8 @@ int DrawCustomRacePicks_59105()
       v11 = (int16_t)(v66 + *((_WORD *)&v47 + v68));
       Print_1212B3(v54[v69 - 1], v11, dword_19B588[v56]);
       v12 = GetStringWidth_12066F(dword_19B588[v9]);
-      LOWORD(v11) = v54[v10];
-      LOWORD(v9) = v54[v10 - 1] + v12;
+      v11 = v54[v10];
+      v9 = (int16_t)(v54[v10 - 1] + v12);
       v13 = GetStringWidth_12066F(v46);
       v14 = v68;
       v15 = v9 - 1;
@@ -332,7 +332,7 @@ int DrawCustomRacePicks_59105()
     strcpy(v46, v51);
     v24 = v56;
     v25 = *(_WORD *)((char *)&v54[-1] + v24) + GetStringWidth_12066F(dword_19B588[v57]);
-    LOWORD(v24) = *(_WORD *)((char *)v54 + v24);
+    v24 = *(_WORD *)((char *)v54 + v24);
     v26 = v25 - 1;
     v59 = v24 - 50 - GetStringWidth_12066F(v46);
     v62 = v65;
@@ -363,7 +363,7 @@ int DrawCustomRacePicks_59105()
   while ( (int16_t)v34 < 64 )
   {
     v64 = 0;
-    while ( v64 < *((int16_t *)&v58 + v63) )
+    while ( v64 < *(&v58 + v63) )
     {
       FlicSetFrame_12B753(dword_19B70C, 0);
       v57 = 2 * (int16_t)v69;
@@ -375,7 +375,7 @@ int DrawCustomRacePicks_59105()
       strcpy(v46, v51);
       v35 = v57;
       v36 = *(_WORD *)((char *)&v54[-1] + v35) + GetStringWidth_12066F(dword_19B588[v56]);
-      LOWORD(v35) = *(_WORD *)((char *)v54 + v35);
+      v35 = *(_WORD *)((char *)v54 + v35);
       v37 = v36 - 1;
       v38 = v35 - 50 - GetStringWidth_12066F(v46);
       while ( v37 < v38 - 4 )
@@ -481,7 +481,7 @@ void DrawCustomRaceScreen_596A5()
   int16_t v73; // [esp+B0h] [ebp+6Eh]
   int16_t v74; // [esp+B4h] [ebp+72h]
   int16_t v75; // [esp+B8h] [ebp+76h]
-  int v76; // [esp+BCh] [ebp+7Ah]
+  int16_t v76; // [esp+BCh] [ebp+7Ah]
   int16_t i; // [esp+C0h] [ebp+7Eh]
 
   v58[0] = 80;
@@ -528,7 +528,7 @@ LABEL_43:
                            + (int16_t)v19
                            - (((int16_t)v19 + 3) / 4));
       v20 = word_19B6A6;
-      LOWORD(v20) = *(char *)((uint8_t*)dword_19B710 + word_19B6A6 + 27);
+      v20 = *(char *)((uint8_t*)dword_19B710 + word_19B6A6 + 27);
       v21 = &v3[-v20];
       v66 = v21;
       if ( word_19B714[(int16_t)v19] >= 0
@@ -543,13 +543,13 @@ LABEL_43:
           goto LABEL_54;
         FlicSetFrame_12B753(dword_19B70C, 1);
         v22 = v67 + *((_WORD *)&v53 + v72);
-        v23 = v59[(int16_t)v73 - 1] - 20;
+        v23 = v59[v73 - 1] - 20;
         v24 = dword_19B70C;
       }
       else
       {
         v22 = v67 + *((_WORD *)&v53 + v72);
-        v23 = v59[(int16_t)v73 - 1] - 20;
+        v23 = v59[v73 - 1] - 20;
         v24 = dword_19B6D8;
       }
       FlicDraw_12A478(v23, v22, v24);
@@ -592,8 +592,8 @@ LABEL_54:
           v32 += 4;
         }
         v34 = v72;
-        v35 = (int16_t)v73;
-        Print_1212B3(v59[(int16_t)v73 - 1], i + *((_WORD *)&v53 + v72), dword_19B588[(int16_t)v19]);
+        v35 = v73;
+        Print_1212B3(v59[v73 - 1], i + *((_WORD *)&v53 + v72), dword_19B588[(int16_t)v19]);
         v3 = v51;
         PrintRight_1210B7(v59[v35] - 50, i + *((_WORD *)&v53 + v34), v51);
       }
@@ -620,14 +620,14 @@ LABEL_54:
             return;
           }
           v65 = 0;
-          while ( v65 < *((int16_t *)&v76 + v64) )
+          while ( v65 < *(&v76 + v64) )
           {
             v37 = v75;
             if ( word_19B6DC[v37] == 1 )
             {
               FlicSetFrame_12B753(dword_19B70C, 1);
               v38 = v69;
-              v39 = v59[(int16_t)v73 - 1] - 20;
+              v39 = v59[v73 - 1] - 20;
               v40 = dword_19B70C;
 LABEL_73:
               FlicDraw_12A478(v39, v38, v40);
@@ -640,7 +640,7 @@ LABEL_73:
               || word_19B76C + *(char *)((uint8_t*)dword_19B710 + (int16_t)v36 - 11) < -10 )
             {
               v38 = v69;
-              v39 = v59[(int16_t)v73 - 1] - 20;
+              v39 = v59[v73 - 1] - 20;
               v40 = dword_19B6D8;
               goto LABEL_73;
             }
@@ -670,8 +670,8 @@ LABEL_74:
                 v46 += 4;
               }
               v48 = v69;
-              v49 = (int16_t)v73;
-              Print_1212B3(v59[(int16_t)v73 - 1], v69, dword_19B588[(int16_t)v36]);
+              v49 = v73;
+              Print_1212B3(v59[v73 - 1], v69, dword_19B588[(int16_t)v36]);
               PrintRight_1210B7(v59[v49] - 50, v48, v51);
             }
             v69 += 16;
@@ -715,13 +715,13 @@ LABEL_74:
         goto LABEL_20;
       FlicSetFrame_12B753(dword_19B70C, 1);
       v9 = v68 + *((_WORD *)&v53 + v72);
-      v10 = v59[(int16_t)v73 - 1] - 20;
+      v10 = v59[v73 - 1] - 20;
       v3 = (char *)dword_19B70C;
     }
     else
     {
       v9 = v68 + *((_WORD *)&v53 + v72);
-      v10 = v59[(int16_t)v73 - 1] - 20;
+      v10 = v59[v73 - 1] - 20;
       v3 = (char *)dword_19B6D8;
     }
     FlicDraw_12A478(v10, v9, v3);
@@ -729,7 +729,7 @@ LABEL_20:
     if ( (int16_t)v4 >= 4 && (int16_t)v4 < 8 && word_19B6EE == 1 )
     {
       HIWORD(v3) = HIWORD(dword_19B6D8);
-      FlicDraw_12A478(v59[(int16_t)v73 - 1] - 20, v68 + *((_WORD *)&v53 + v72), dword_19B6D8);
+      FlicDraw_12A478(v59[v73 - 1] - 20, v68 + *((_WORD *)&v53 + v72), dword_19B6D8);
     }
     if ( word_19B694[(int16_t)v4 / 4]
        - 1 == v71
@@ -765,11 +765,11 @@ LABEL_20:
         ++v12;
       strcpy(v12, v52);
       v13 = v61;
-      v14 = (int16_t)v73;
+      v14 = v73;
       v15 = (int16_t)(v68 + *((_WORD *)&v53 + v72));
-      Print_1212B3(v59[(int16_t)v73 - 1], v15, dword_19B588[v61]);
+      Print_1212B3(v59[v73 - 1], v15, dword_19B588[v61]);
       v16 = GetStringWidth_12066F(dword_19B588[v13]);
-      LOWORD(v15) = v59[v14];
+      v15 = v59[v14];
       v17 = v59[v14 - 1] + v16 - 1;
       v63 = v15 - 50 - GetStringWidth_12066F(v51);
       v74 = v68;
@@ -780,7 +780,7 @@ LABEL_20:
         Print_1212B3(v18, v74 + *((_WORD *)&v53 + v72), asc_178F22);
       }
       v3 = v51;
-      PrintRight_1210B7(v59[(int16_t)v73] - 50, v74 + *((_WORD *)&v53 + v72), v51);
+      PrintRight_1210B7(v59[v73] - 50, v74 + *((_WORD *)&v53 + v72), v51);
     }
     v68 += 13;
     ++v71;
@@ -1393,8 +1393,8 @@ void sub_5AAD4()
   _WORD v27[4]; // [esp+Ch] [ebp-34h]
 #define v28 (v27 + 1)
   int v29; // [esp+14h] [ebp-2Ch]
-  int v30; // [esp+18h] [ebp-28h]
-  int v31; // [esp+1Ch] [ebp-24h]
+  int16_t v30; // [esp+18h] [ebp-28h]
+  int16_t v31; // [esp+1Ch] [ebp-24h]
   int16_t v32; // [esp+20h] [ebp-20h]
   int16_t v33; // [esp+24h] [ebp-1Ch]
   int16_t v34; // [esp+28h] [ebp-18h]
@@ -1448,7 +1448,7 @@ void sub_5AAD4()
     {
       v29 = v1;
       v3 = v37 + *((_WORD *)&v23 + v38) + 9;
-      v30 = (int16_t)(v37 + *((_WORD *)&v23 + v38));
+      v30 = v37 + *((_WORD *)&v23 + v38);
       v4 = AddHiddenField_11438B(v28[v0 - 1] - 20, v30, v28[v0] - 50, v3, &byte_178F21, 41);
       ++v1;
       v37 += 13;
@@ -1468,7 +1468,7 @@ void sub_5AAD4()
   do
   {
     v7 = *((_WORD *)&v23 + v38);
-    v30 = (int16_t)(v36 + v7 + 9);
+    v30 = v36 + v7 + 9;
     v29 = (int16_t)(v36 + v7);
     v8 = v36 + v7 + 9;
     v9 = v36 + v7;
@@ -1489,7 +1489,7 @@ void sub_5AAD4()
   {
     v35 = 0;
     v33 = v39 + 9;
-    while ( v35 < *((int16_t *)&v31 + v34) )
+    while ( v35 < *(&v31 + v34) )
     {
       v16 = v33;
       ++v35;
@@ -1769,8 +1769,8 @@ int sub_5B14A(int a1, int16_t a2)
   int v29; // [esp+1Ch] [ebp-38h]
   int v30; // [esp+20h] [ebp-34h]
   int v31; // [esp+24h] [ebp-30h]
-  int v32; // [esp+28h] [ebp-2Ch]
-  int v33; // [esp+2Ch] [ebp-28h]
+  int16_t v32; // [esp+28h] [ebp-2Ch]
+  int16_t v33; // [esp+2Ch] [ebp-28h]
   int16_t v34; // [esp+30h] [ebp-24h]
   int16_t v35; // [esp+34h] [ebp-20h]
   int16_t v36; // [esp+38h] [ebp-1Ch]
@@ -1778,7 +1778,7 @@ int sub_5B14A(int a1, int16_t a2)
   int16_t v38; // [esp+40h] [ebp-14h]
   int16_t v39; // [esp+44h] [ebp-10h]
   int16_t v40; // [esp+48h] [ebp-Ch]
-  int v41; // [esp+4Ch] [ebp-8h]
+  int16_t v41; // [esp+4Ch] [ebp-8h]
   int16_t v42; // [esp+50h] [ebp-4h]
 
   v27 = 80;
@@ -1881,7 +1881,7 @@ int sub_5B14A(int a1, int16_t a2)
     while ( 1 )
     {
       result = v36;
-      if ( v37 >= *((int16_t *)&v32 + v36) )
+      if ( v37 >= *(&v32 + v36) )
         break;
       if ( v19 == 4
         || v19 == 5
@@ -2445,7 +2445,7 @@ void DrawRaceSelectScreen_5BD97()
   _BYTE v26[8]; // [esp+12Ch] [ebp+66h] BYREF
   char v27[8]; // [esp+134h] [ebp+6Eh] BYREF
   int v28; // [esp+13Ch] [ebp+76h]
-  int v29; // [esp+140h] [ebp+7Ah] BYREF
+  int16_t v29; // [esp+140h] [ebp+7Ah] BYREF
   int16_t v30; // [esp+144h] [ebp+7Eh]
 
   v26[0] = 120;
@@ -2563,7 +2563,7 @@ LABEL_49:
       {
         if ( *(_BYTE *)((int16_t)v9 + dword_19B7DC[word_19B85A]) == 1 )
         {
-          sub_5C20E((int16_t *)&v29, v30, (int)v24);
+          sub_5C20E(&v29, v30, (int)v24);
           v18 = (char *)dword_192190[(int16_t)v9];
           /* vlna 73: puvodne `v23 = v24; v19 = (char *)&v23 + 3;` -
              v asm lezi ukazatel v23 tesne pred bufferem v24, takze &v23+4
@@ -2576,9 +2576,9 @@ LABEL_49:
             ++v19;
           strcpy(v19, v18);
         }
-        LOWORD(v9) = v9 + 1;
+        v9 = (int16_t)(v9 + 1);
       }
-      sub_5C20E((int16_t *)&v29, v30, (int)v24);
+      sub_5C20E(&v29, v30, (int)v24);
       v20 = (char *)dword_192228[*(char *)dword_19B7DC[word_19B85A]];
       /* vlna 73: puvodne `v23 = v24; v21 = (char *)&v23 + 3;` -
          v asm lezi ukazatel v23 tesne pred bufferem v24, takze &v23+4
@@ -2608,7 +2608,7 @@ LABEL_49:
       goto LABEL_61;
     }
   }
-  sub_5C20E((int16_t *)&v29, v30, (int)v24);
+  sub_5C20E(&v29, v30, (int)v24);
   v11 = 3 * v28;
   v12 = (char *)dword_192190[v28];
   /* vlna 73: puvodne `v23 = v24; v13 = (char *)&v23 + 3;` -
@@ -2860,7 +2860,7 @@ int RaceSelectScreen_5C510_131(int base)
   char *v57; // [esp+B4h] [ebp+6Ah]
   uint16_t v58; // [esp+B8h] [ebp+6Eh]
   uint16_t v59; // [esp+BCh] [ebp+72h]
-  int v60 = 0; // [esp+C0h] [ebp+76h]
+  int16_t v60 = 0; // [esp+C0h] [ebp+76h]
   int v61; // [esp+C4h] [ebp+7Ah]
   uint8_t v62[4]; // [esp+C8h] [ebp+7Eh] BYREF
 
@@ -2896,15 +2896,15 @@ int RaceSelectScreen_5C510_131(int base)
     v59 = (unsigned int)v4;
   }
   ServiceAudioTick_FE8BE((int)v4);
-  LOWORD(v60) = 0;
+  v60 = 0;
   do
   {
-    v5 = (int16_t *)(2 * (int16_t)v60);
-    v56 = 48 * ((int16_t)v60 % 7) + 90;
-    v6 = dword_19B7A4[(int16_t)v60];
-    v8 = 48 * ((int16_t)v60 % 7) + 90;
-    v9 = 126 * ((int16_t)v60 / 7) + 351;
-    LOWORD(v60) = v60 + 1;
+    v5 = (int16_t *)(2 * v60);
+    v56 = 48 * (v60 % 7) + 90;
+    v6 = dword_19B7A4[v60];
+    v8 = 48 * (v60 % 7) + 90;
+    v9 = 126 * (v60 / 7) + 351;
+    v60 = v60 + 1;
     *(_WORD *)((char *)v50 + (_DWORD)v5) = AddToggleButtonField_11523B(
                                              v9,
                                              v8,
@@ -2914,7 +2914,7 @@ int RaceSelectScreen_5C510_131(int base)
                                              &unk_178F8A,
                                              40);
   }
-  while ( (int16_t)v60 < 14 );
+  while ( v60 < 14 );
   AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
   word_19B858 = 0;
   SetPageOff_124D41();
@@ -2948,10 +2948,10 @@ int RaceSelectScreen_5C510_131(int base)
     word_19B85A = (uint16_t)GetHoverField_114177() - v50[0];
     if ( (uint16_t)word_19B85A >= 0xEu )
       word_19B85A = word_19B858;
-    LOWORD(v60) = 0;
-    while ( (int16_t)v60 < 13 )
+    v60 = 0;
+    while ( v60 < 13 )
     {
-      if ( (_WORD)v61 == v50[(int16_t)v60] && !byte_19B848[(int16_t)v60] )
+      if ( (_WORD)v61 == v50[v60] && !byte_19B848[v60] )
       {
         if ( word_19B856 )
         {
@@ -2966,8 +2966,8 @@ LABEL_58:
             CopyBackToOff_124E36();
             goto LABEL_59;
           }
-          v6 = (int16_t)v60;
-          MemCopy_12779E(v54, (_BYTE *)dword_19B7DC[(int16_t)v60], 0x1Fu);
+          v6 = v60;
+          MemCopy_12779E(v54, (_BYTE *)dword_19B7DC[v60], 0x1Fu);
           *(_BYTE *)(v47 + 37) = v60;
           v46 = v57;
           strcpy(v57, (char *)dword_192630[v6]);
@@ -2982,7 +2982,7 @@ LABEL_58:
           else
           {
             if ( (uint8_t)gameMode_199F3A < 2u )
-              byte_19B848[(int16_t)v60] = 0;
+              byte_19B848[v60] = 0;
             else
               sub_FBF76(v60);
             v30 = ReleaseBlock_1113CC(mainPool_192ED4);
@@ -2995,15 +2995,15 @@ LABEL_58:
               v59 = -1000;
             else
               v59 = AddHotKey_114C72(asc_178F88);
-            LOWORD(v60) = 0;
+            v60 = 0;
             do
             {
-              v5 = (int16_t *)(2 * (int16_t)v60);
-              v56 = 48 * ((int16_t)v60 % 7) + 90;
-              v32 = (_WORD *)dword_19B7A4[(int16_t)v60];
-              v33 = 48 * ((int16_t)v60 % 7) + 90;
-              v34 = 126 * ((int16_t)v60 / 7) + 351;
-              LOWORD(v60) = v60 + 1;
+              v5 = (int16_t *)(2 * v60);
+              v56 = 48 * (v60 % 7) + 90;
+              v32 = (_WORD *)dword_19B7A4[v60];
+              v33 = 48 * (v60 % 7) + 90;
+              v34 = 126 * (v60 / 7) + 351;
+              v60 = v60 + 1;
               *(_WORD *)((char *)v50 + (_DWORD)v5) = AddToggleButtonField_11523B(
                                                        v34,
                                                        v33,
@@ -3013,14 +3013,14 @@ LABEL_58:
                                                        &unk_178F8A,
                                                        40);
             }
-            while ( (int16_t)v60 < 13 );
+            while ( v60 < 13 );
             v6 = dword_19B7D8;
             v52 = AddToggleButtonField_11523B(
                     477,
                     378,
                     (int)&unk_178F8A,
                     (_WORD *)dword_19B7D8,
-                    (int)&word_19B820[(int16_t)v60],
+                    (int)&word_19B820[v60],
                     &unk_178F8A,
                     40);
             AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
@@ -3033,7 +3033,7 @@ LABEL_58:
           if ( (uint8_t)gameMode_199F3A > 1u && !sub_FBEE1(v60) )
             goto LABEL_58;
           MarkTime_12C2A0();
-          v14 = (int16_t)v60;
+          v14 = v60;
           ReleaseTime_12C2C6(5);
           ClearFields_11C2F0();
           MemCopy_12779E(v54, (_BYTE *)dword_19B7DC[v14], 0x1Fu);
@@ -3092,12 +3092,12 @@ LABEL_58:
             }
             while ( v10 < 10 );
             v58 = 1;
-            byte_19B848[(int16_t)v60] = 1;
+            byte_19B848[v60] = 1;
           }
           else
           {
             if ( (uint8_t)gameMode_199F3A < 2u )
-              byte_19B848[(int16_t)v60] = 0;
+              byte_19B848[v60] = 0;
             else
               sub_FBF76(v60);
             sub_5C25B();
@@ -3118,14 +3118,14 @@ LABEL_58:
               v59 = -1000;
             else
               v59 = AddHotKey_114C72(asc_178F88);
-            LOWORD(v60) = 0;
+            v60 = 0;
             do
             {
-              v5 = (int16_t *)(2 * (int16_t)v60);
-              v56 = 48 * ((int16_t)v60 % 7) + 90;
-              v6 = dword_19B7A4[(int16_t)v60];
-              v26 = 126 * ((int16_t)v60 / 7) + 351;
-              LOWORD(v60) = v60 + 1;
+              v5 = (int16_t *)(2 * v60);
+              v56 = 48 * (v60 % 7) + 90;
+              v6 = dword_19B7A4[v60];
+              v26 = 126 * (v60 / 7) + 351;
+              v60 = v60 + 1;
               *(_WORD *)((char *)v50 + (_DWORD)v5) = AddToggleButtonField_11523B(
                                                        v26,
                                                        v56,
@@ -3135,7 +3135,7 @@ LABEL_58:
                                                        &unk_178F8A,
                                                        40);
             }
-            while ( (int16_t)v60 < 14 );
+            while ( v60 < 14 );
             SetPageOff_124D41();
             DrawRaceSelectScreen_5BD97();
             TogglePagesWithAudio_1077D(0);
@@ -3144,7 +3144,7 @@ LABEL_58:
         }
       }
 LABEL_59:
-      LOWORD(v60) = v60 + 1;
+      v60 = v60 + 1;
     }
     if ( (_WORD)v61 == v59 )
     {
@@ -3206,15 +3206,15 @@ LABEL_59:
                 v59 = -1000;
               else
                 v59 = AddHotKey_114C72(asc_178F88);
-              LOWORD(v60) = 0;
+              v60 = 0;
               do
               {
-                v5 = (int16_t *)(2 * (int16_t)v60);
-                v56 = 48 * ((int16_t)v60 % 7) + 90;
-                v41 = (_WORD *)dword_19B7A4[(int16_t)v60];
-                v42 = 48 * ((int16_t)v60 % 7) + 90;
-                v43 = 126 * ((int16_t)v60 / 7) + 351;
-                LOWORD(v60) = v60 + 1;
+                v5 = (int16_t *)(2 * v60);
+                v56 = 48 * (v60 % 7) + 90;
+                v41 = (_WORD *)dword_19B7A4[v60];
+                v42 = 48 * (v60 % 7) + 90;
+                v43 = 126 * (v60 / 7) + 351;
+                v60 = v60 + 1;
                 *(_WORD *)((char *)v50 + (_DWORD)v5) = AddToggleButtonField_11523B(
                                                          v43,
                                                          v42,
@@ -3224,7 +3224,7 @@ LABEL_59:
                                                          &unk_178F8A,
                                                          40);
               }
-              while ( (int16_t)v60 < 13 );
+              while ( v60 < 13 );
               v6 = dword_19B7D8;
               v52 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B7D8, (int)&unk_19B83A, &unk_178F8A, 40);
               AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
@@ -3339,7 +3339,7 @@ int sub_5D03C(int16_t *a1)
   int v4; // ebx
   int v5; // eax
   int v6; // eax
-  int v7; // edx
+  int16_t v7; // edx
   int v8 = 0; // ecx
   int v9; // esi
   int16_t v10; // ax
@@ -3390,7 +3390,7 @@ int sub_5D03C(int16_t *a1)
         v11 = v8 + 179;
         v8 = v19;
         v4 = (int16_t)(v21 + v11);
-        v7 = (int16_t)(v20 + 144);
+        v7 = v20 + 144;
         v9 = 2 * i;
         *(_WORD *)&v18[v9 + 80] = AddHiddenField_11438B(v21 + v10 + 96, v7, v4, v19, &unk_178F8A, 41);
       }
@@ -3474,7 +3474,7 @@ int RaceNameScreen_5D2BB(char *a1, int16_t a2)
   char v12[80]; // [esp+4h] [ebp-64h] BYREF
   char v13[20]; // [esp+54h] [ebp-14h] BYREF
 
-  LOWORD(v3) = ClearFields_11C2F0();
+  v3 = ClearFields_11C2F0();
   TogglePagesWithAudio_1077D(v3);
   AssignAutoFunction_1191CA(DrawRaceNameScreen_5D273, 1);
   MarkBlock_1112EC(mainPool_192ED4);

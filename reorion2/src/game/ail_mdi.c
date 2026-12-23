@@ -1895,7 +1895,7 @@ int sub_15CB10(int result, int a2, int a3, _DWORD *a4)
       do
       {
         sub_15D5B2(v11, (int)v4);
-        v9 = (int16_t)sub_15D8AB((int)v4);
+        v9 = sub_15D8AB((int)v4);
         v10 = sub_15D5F1(v9, v11, v4);
         sub_15CBEE(v13, v4);
         v11 = v10;
@@ -2782,13 +2782,13 @@ int sub_15E3F0(int a1, int a2, int a3, int a5, int a6, int a7, int a8, int a9, i
   }
   if ( v41 )
   {
-    LOWORD(v39) = sub_15E3D8();
+    v39 = sub_15E3D8();
     v38 = (int)*(&off_18B018 + v11);
   }
   else
   {
     v38 = 0;
-    LOWORD(v39) = 0;
+    v39 = 0;
   }
   sub_15ED18(v42, v18, SHIDWORD(v40), v38, v39, SHIDWORD(v40));
   sub_168545();
@@ -2870,7 +2870,7 @@ int sub_15E68C()
       *((_WORD *)v4 + 2) = v14;
     }
     while ( v2 != 60 );
-    LOWORD(v16) = sub_15E3D8();
+    v16 = sub_15E3D8();
     v5 = v16;
     sub_15EDB4(
       (char *)dword_168694 - &byte_168540 + 1,
@@ -2878,7 +2878,7 @@ int sub_15E68C()
       (int)&byte_168540,
       v16,
       (char *)dword_168694 - &byte_168540 + 1);
-    LOWORD(v16) = sub_15E3E4();
+    v16 = sub_15E3E4();
     v15 = &off_18B018;
     sub_15EDB4(
       &unk_18B072 - (_UNKNOWN *)&off_18B018 + 1,

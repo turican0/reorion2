@@ -4,11 +4,11 @@
 /* lines (0x134D2D - 0x1380E0) */
 
 //----- (00134D2D) --------------------------------------------------------
-int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
+int DrawLine_134D2D(int16_t a1, int16_t a2, int a3, int16_t a4, uint8_t a5)
 {
   int result; // eax
   _BYTE *v6; // [esp+0h] [ebp-48h] BYREF
-  int v7; // [esp+4h] [ebp-44h] BYREF
+  int16_t v7; // [esp+4h] [ebp-44h] BYREF
   int16_t v8; // [esp+8h] [ebp-40h] BYREF
   int16_t v9[4]; // [esp+Ch] [ebp-3Ch] BYREF
   uint16_t v10; // [esp+14h] [ebp-34h]
@@ -17,12 +17,12 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
   int16_t v13; // [esp+20h] [ebp-28h]
   int16_t v14; // [esp+24h] [ebp-24h]
   int16_t v15; // [esp+28h] [ebp-20h]
-  int v16; // [esp+2Ch] [ebp-1Ch]
-  int v17; // [esp+30h] [ebp-18h]
-  int v18; // [esp+34h] [ebp-14h]
+  int16_t v16; // [esp+2Ch] [ebp-1Ch]
+  int16_t v17; // [esp+30h] [ebp-18h]
+  int16_t v18; // [esp+34h] [ebp-14h]
   int i; // [esp+38h] [ebp-10h]
   int16_t j; // [esp+3Ch] [ebp-Ch]
-  int v21; // [esp+40h] [ebp-8h]
+  int16_t v21; // [esp+40h] [ebp-8h]
   int16_t v22; // [esp+44h] [ebp-4h]
 
   v8 = a1;
@@ -30,14 +30,14 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
   *(_DWORD *)v9 = a3;
   v12 = a4;
   if ( clippingEnabled_1845D8 != 1
-    || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v7, v9, (int16_t *)&v12), (int16_t)result != 1) )
+    || (result = sub_135357((int16_t *)&v8, &v7, v9, (int16_t *)&v12), (int16_t)result != 1) )
   {
-    if ( (int16_t)v7 > v12 )
+    if ( v7 > v12 )
     {
-      SwapWord_133111((int16_t *)&v7, (int16_t *)&v12);
+      SwapWord_133111(&v7, (int16_t *)&v12);
       SwapWord_133111((int16_t *)&v8, v9);
     }
-    v6 = (_BYTE *)((int16_t)v7 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
+    v6 = (_BYTE *)(v7 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
     v14 = *(_DWORD *)v9 - v8;
     if ( (int16_t)(v9[0] - v8) >= 0 )
     {
@@ -72,7 +72,7 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
                 result = i;
                 if ( (int16_t)i > v12 )
                   break;
-                sub_125E13(v8 - ((int16_t)i - (int16_t)v7), (int16_t)i);
+                sub_125E13(v8 - ((int16_t)i - v7), (int16_t)i);
               }
             }
             else
@@ -82,7 +82,7 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
                 result = i;
                 if ( (int16_t)i > v12 )
                   break;
-                sub_125E13((int16_t)i - (int16_t)v7 + v8, (int16_t)i);
+                sub_125E13((int16_t)i - v7 + v8, (int16_t)i);
               }
             }
           }
@@ -93,7 +93,7 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           v10 = 2 * (v15 % v14);
           v11 = 2 * v14;
           v22 = v15 % v14 - 2 * v14;
-          v17 = ((int16_t)v16 >> 1) + 1;
+          v17 = (v16 >> 1) + 1;
           v18 = v17;
           if ( !v10 && (v16 & 1) == 0 )
             --v17;
@@ -102,8 +102,8 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           sub_135806(&v6, v13, v17, a5);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v17; ++i )
-              sub_125E13(v8, (int16_t)v7 + (int16_t)i);
+            for ( i = 0; (int16_t)i < v17; ++i )
+              sub_125E13(v8, v7 + (int16_t)i);
             v7 += v17;
             v8 += v13;
           }
@@ -119,8 +119,8 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
             sub_135806(&v6, v13, v21, a5);
             if ( dword_1BBA28 >= 2 )
             {
-              for ( j = 0; j < (int16_t)v21; ++j )
-                sub_125E13(v8, (int16_t)v7 + j);
+              for ( j = 0; j < v21; ++j )
+                sub_125E13(v8, v7 + j);
               v7 += v21;
               v8 += v13;
             }
@@ -128,8 +128,8 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           result = (int)sub_135806(&v6, v13, v18, a5);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v18; ++i )
-              sub_125E13(v8, (int16_t)v7 + (int16_t)i);
+            for ( i = 0; (int16_t)i < v18; ++i )
+              sub_125E13(v8, v7 + (int16_t)i);
             v7 += v18;
             result = v13;
             v8 += v13;
@@ -141,7 +141,7 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           v10 = 2 * (v14 % v15);
           v11 = 2 * v15;
           v22 = v14 % v15 - 2 * v15;
-          v17 = ((int16_t)v16 >> 1) + 1;
+          v17 = (v16 >> 1) + 1;
           v18 = v17;
           if ( !v10 && (v16 & 1) == 0 )
             --v17;
@@ -152,12 +152,12 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           {
             if ( v13 <= 0 )
             {
-              sub_138CEE(v8 - (int16_t)v17, (int16_t)v7, v8, (int16_t)v7);
+              sub_138CEE(v8 - v17, v7, v8, v7);
               v8 -= v17;
             }
             else
             {
-              sub_138CEE(v8, (int16_t)v7, (int16_t)v17 + v8, (int16_t)v7);
+              sub_138CEE(v8, v7, v17 + v8, v7);
               v8 += v17;
             }
             ++v7;
@@ -176,12 +176,12 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
             {
               if ( v13 <= 0 )
               {
-                sub_138CEE(v8 - (int16_t)v21, (int16_t)v7, v8, (int16_t)v7);
+                sub_138CEE(v8 - v21, v7, v8, v7);
                 v8 -= v21;
               }
               else
               {
-                sub_138CEE(v8, (int16_t)v7, (int16_t)v21 + v8, (int16_t)v7);
+                sub_138CEE(v8, v7, v21 + v8, v7);
                 v8 += v21;
               }
               ++v7;
@@ -191,9 +191,9 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
           if ( dword_1BBA28 >= 2 )
           {
             if ( v13 <= 0 )
-              return sub_138CEE(v8 - (int16_t)v18, (int16_t)v7, v8, (int16_t)v7);
+              return sub_138CEE(v8 - v18, v7, v8, v7);
             else
-              return sub_138CEE(v8, (int16_t)v7, (int16_t)v18 + v8, (int16_t)v7);
+              return sub_138CEE(v8, v7, v18 + v8, v7);
           }
         }
       }
@@ -211,7 +211,7 @@ int DrawLine_134D2D(int16_t a1, int a2, int a3, int16_t a4, uint8_t a5)
         {
           if ( v9[0] < v8 )
             SwapWord_133111((int16_t *)&v8, v9);
-          return sub_138CEE(v8, (int16_t)v7, v9[0], (int16_t)v7);
+          return sub_138CEE(v8, v7, v9[0], v7);
         }
       }
     }
@@ -420,7 +420,7 @@ _BYTE *sub_135806(_BYTE **a1, int16_t a2, int16_t a3, uint8_t a4)
 
 
 //----- (00135870) --------------------------------------------------------
-int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16_t a6)
+int DrawPatternLine_135870(int16_t a1, int16_t a2, int a3, int16_t a4, int a5, int16_t a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
@@ -428,17 +428,17 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
   int16_t v9; // [esp+8h] [ebp-40h] BYREF
   int16_t v10[4]; // [esp+Ch] [ebp-3Ch] BYREF
   uint16_t v11; // [esp+14h] [ebp-34h]
-  int v12; // [esp+18h] [ebp-30h] BYREF
+  int16_t v12; // [esp+18h] [ebp-30h] BYREF
   int16_t v13; // [esp+1Ch] [ebp-2Ch]
   int16_t v14; // [esp+20h] [ebp-28h]
   int16_t v15; // [esp+24h] [ebp-24h]
   int16_t v16; // [esp+28h] [ebp-20h]
-  int v17; // [esp+2Ch] [ebp-1Ch]
-  int v18; // [esp+30h] [ebp-18h]
-  int v19; // [esp+34h] [ebp-14h]
+  int16_t v17; // [esp+2Ch] [ebp-1Ch]
+  int16_t v18; // [esp+30h] [ebp-18h]
+  int16_t v19; // [esp+34h] [ebp-14h]
   int16_t i; // [esp+38h] [ebp-10h]
   int16_t j; // [esp+3Ch] [ebp-Ch]
-  int v22; // [esp+40h] [ebp-8h]
+  int16_t v22; // [esp+40h] [ebp-8h]
   int16_t v23; // [esp+44h] [ebp-4h]
 
   v8 = a1;
@@ -446,14 +446,14 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
   *(_DWORD *)v10 = a3;
   v9 = a4;
   if ( clippingEnabled_1845D8 != 1
-    || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
+    || (result = sub_135357((int16_t *)&v8, &v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
   {
-    if ( (int16_t)v12 > v9 )
+    if ( v12 > v9 )
     {
-      SwapWord_133111((int16_t *)&v12, (int16_t *)&v9);
+      SwapWord_133111(&v12, (int16_t *)&v9);
       SwapWord_133111((int16_t *)&v8, v10);
     }
-    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
+    v7 = (_BYTE *)(v12 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
     v15 = *(_DWORD *)v10 - v8;
     if ( (int16_t)(v10[0] - v8) >= 0 )
     {
@@ -474,7 +474,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           for ( i = 0; ; ++i )
           {
             result = i;
-            if ( (int16_t)i > v15 )
+            if ( i > v15 )
               break;
             *v7 = *(_BYTE *)(a5 + (a6++ & 7));
             v7 += HIDWORD(qword_184530) + v14;
@@ -486,9 +486,9 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
               for ( i = v12; ; ++i )
               {
                 result = i;
-                if ( (int16_t)i > v9 )
+                if ( i > v9 )
                   break;
-                sub_125E13(v8 - ((int16_t)i - (int16_t)v12), (int16_t)i);
+                sub_125E13(v8 - (i - v12), i);
               }
             }
             else
@@ -496,9 +496,9 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
               for ( i = v12; ; ++i )
               {
                 result = i;
-                if ( (int16_t)i > v9 )
+                if ( i > v9 )
                   break;
-                sub_125E13((int16_t)i - (int16_t)v12 + v8, (int16_t)i);
+                sub_125E13(i - v12 + v8, i);
               }
             }
           }
@@ -509,7 +509,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           v11 = 2 * (v16 % v15);
           v23 = 2 * v15;
           v13 = v16 % v15 - 2 * v15;
-          v18 = ((int16_t)v17 >> 1) + 1;
+          v18 = (v17 >> 1) + 1;
           v19 = v18;
           if ( !v11 && (v17 & 1) == 0 )
             --v18;
@@ -518,12 +518,12 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           sub_135F5D(&v7, v14, v18, a5, &a6);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v18; ++i )
-              sub_125E13(v8, (int16_t)v12 + (int16_t)i);
+            for ( i = 0; i < v18; ++i )
+              sub_125E13(v8, v12 + i);
             v12 += v18;
             v8 += v14;
           }
-          for ( i = 0; (int16_t)i < v15 - 1; ++i )
+          for ( i = 0; i < v15 - 1; ++i )
           {
             v22 = v17;
             v13 += v11;
@@ -535,8 +535,8 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
             sub_135F5D(&v7, v14, v22, a5, &a6);
             if ( dword_1BBA28 >= 2 )
             {
-              for ( j = 0; j < (int16_t)v22; ++j )
-                sub_125E13(v8, (int16_t)v12 + j);
+              for ( j = 0; j < v22; ++j )
+                sub_125E13(v8, v12 + j);
               v12 += v22;
               v8 += v14;
             }
@@ -544,8 +544,8 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           result = (int)sub_135F5D(&v7, v14, v19, a5, &a6);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v19; ++i )
-              sub_125E13(v8, (int16_t)v12 + (int16_t)i);
+            for ( i = 0; i < v19; ++i )
+              sub_125E13(v8, v12 + i);
             v12 += v19;
             result = v14;
             v8 += v14;
@@ -557,7 +557,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           v11 = 2 * (v15 % v16);
           v23 = 2 * v16;
           v13 = v15 % v16 - 2 * v16;
-          v18 = ((int16_t)v17 >> 1) + 1;
+          v18 = (v17 >> 1) + 1;
           v19 = v18;
           if ( !v11 && (v17 & 1) == 0 )
             --v18;
@@ -568,17 +568,17 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           {
             if ( v14 <= 0 )
             {
-              sub_138CEE(v8 - (int16_t)v18, (int16_t)v12, v8, (int16_t)v12);
+              sub_138CEE(v8 - v18, v12, v8, v12);
               v8 -= v18;
             }
             else
             {
-              sub_138CEE(v8, (int16_t)v12, (int16_t)v18 + v8, (int16_t)v12);
+              sub_138CEE(v8, v12, v18 + v8, v12);
               v8 += v18;
             }
             ++v12;
           }
-          for ( i = 0; (int16_t)i < v16 - 1; ++i )
+          for ( i = 0; i < v16 - 1; ++i )
           {
             v22 = v17;
             v13 += v11;
@@ -592,12 +592,12 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
             {
               if ( v14 <= 0 )
               {
-                sub_138CEE(v8 - (int16_t)v22, (int16_t)v12, v8, (int16_t)v12);
+                sub_138CEE(v8 - v22, v12, v8, v12);
                 v8 -= v22;
               }
               else
               {
-                sub_138CEE(v8, (int16_t)v12, (int16_t)v22 + v8, (int16_t)v12);
+                sub_138CEE(v8, v12, v22 + v8, v12);
                 v8 += v22;
               }
               ++v12;
@@ -607,9 +607,9 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
           if ( dword_1BBA28 >= 2 )
           {
             if ( v14 <= 0 )
-              return sub_138CEE(v8 - (int16_t)v19, (int16_t)v12, v8, (int16_t)v12);
+              return sub_138CEE(v8 - v19, v12, v8, v12);
             else
-              return sub_138CEE(v8, (int16_t)v12, (int16_t)v19 + v8, (int16_t)v12);
+              return sub_138CEE(v8, v12, v19 + v8, v12);
           }
         }
       }
@@ -618,7 +618,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
         for ( i = 0; ; ++i )
         {
           result = i;
-          if ( (int16_t)i > v15 )
+          if ( i > v15 )
             break;
           *v7 = *(_BYTE *)(a5 + (a6++ & 7));
           v7 += v14;
@@ -627,7 +627,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
         {
           if ( v10[0] < v8 )
             SwapWord_133111((int16_t *)&v8, v10);
-          return sub_138CEE(v8, (int16_t)v12, v10[0], (int16_t)v12);
+          return sub_138CEE(v8, v12, v10[0], v12);
         }
       }
     }
@@ -636,7 +636,7 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
       for ( i = 0; ; ++i )
       {
         result = i;
-        if ( (int16_t)i > v16 )
+        if ( i > v16 )
           break;
         *v7 = *(_BYTE *)(a5 + (a6++ & 7));
         v7 += HIDWORD(qword_184530);
@@ -646,9 +646,9 @@ int DrawPatternLine_135870(int16_t a1, int a2, int a3, int16_t a4, int a5, int16
         for ( i = v12; ; ++i )
         {
           result = i;
-          if ( (int16_t)i > v9 )
+          if ( i > v9 )
             break;
-          sub_125E13(v8, (int16_t)i);
+          sub_125E13(v8, i);
         }
       }
     }
@@ -823,7 +823,7 @@ int sub_1368D8(int a1, int8_t a2, int a3)
 
 
 //----- (00136A2F) --------------------------------------------------------
-int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, int16_t a6)
+int DrawLongPatternLine_136A2F(int16_t a1, int16_t a2, int a3, int16_t a4, int a5, int16_t a6)
 {
   int result; // eax
   _BYTE *v7; // [esp+0h] [ebp-48h] BYREF
@@ -831,17 +831,17 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
   int16_t v9; // [esp+8h] [ebp-40h] BYREF
   int16_t v10[4]; // [esp+Ch] [ebp-3Ch] BYREF
   uint16_t v11; // [esp+14h] [ebp-34h]
-  int v12; // [esp+18h] [ebp-30h] BYREF
+  int16_t v12; // [esp+18h] [ebp-30h] BYREF
   int16_t v13; // [esp+1Ch] [ebp-2Ch]
   int16_t v14; // [esp+20h] [ebp-28h]
   int16_t v15; // [esp+24h] [ebp-24h]
   int16_t v16; // [esp+28h] [ebp-20h]
-  int v17; // [esp+2Ch] [ebp-1Ch]
-  int v18; // [esp+30h] [ebp-18h]
-  int v19; // [esp+34h] [ebp-14h]
+  int16_t v17; // [esp+2Ch] [ebp-1Ch]
+  int16_t v18; // [esp+30h] [ebp-18h]
+  int16_t v19; // [esp+34h] [ebp-14h]
   int16_t i; // [esp+38h] [ebp-10h]
   int16_t j; // [esp+3Ch] [ebp-Ch]
-  int v22; // [esp+40h] [ebp-8h]
+  int16_t v22; // [esp+40h] [ebp-8h]
   int16_t v23; // [esp+44h] [ebp-4h]
 
   v8 = a1;
@@ -849,14 +849,14 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
   *(_DWORD *)v10 = a3;
   v9 = a4;
   if ( clippingEnabled_1845D8 != 1
-    || (result = (int16_t)sub_135357((int16_t *)&v8, (int16_t *)&v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
+    || (result = sub_135357((int16_t *)&v8, &v12, v10, (int16_t *)&v9), (int16_t)result != 1) )
   {
-    if ( (int16_t)v12 > v9 )
+    if ( v12 > v9 )
     {
-      SwapWord_133111((int16_t *)&v12, (int16_t *)&v9);
+      SwapWord_133111(&v12, (int16_t *)&v9);
       SwapWord_133111((int16_t *)&v8, v10);
     }
-    v7 = (_BYTE *)((int16_t)v12 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
+    v7 = (_BYTE *)(v12 * HIDWORD(qword_184530) + v8 + drawPage_1BB904);
     v15 = *(_DWORD *)v10 - v8;
     if ( (int16_t)(v10[0] - v8) >= 0 )
     {
@@ -877,7 +877,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           for ( i = 0; ; ++i )
           {
             result = i;
-            if ( (int16_t)i > v15 )
+            if ( i > v15 )
               break;
             *v7 = *(_BYTE *)(a5 + (a6++ & 0x3FF));
             v7 += HIDWORD(qword_184530) + v14;
@@ -889,9 +889,9 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
               for ( i = v12; ; ++i )
               {
                 result = i;
-                if ( (int16_t)i > v9 )
+                if ( i > v9 )
                   break;
-                sub_125E13(v8 - ((int16_t)i - (int16_t)v12), (int16_t)i);
+                sub_125E13(v8 - (i - v12), i);
               }
             }
             else
@@ -899,9 +899,9 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
               for ( i = v12; ; ++i )
               {
                 result = i;
-                if ( (int16_t)i > v9 )
+                if ( i > v9 )
                   break;
-                sub_125E13((int16_t)i - (int16_t)v12 + v8, (int16_t)i);
+                sub_125E13(i - v12 + v8, i);
               }
             }
           }
@@ -912,7 +912,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           v11 = 2 * (v16 % v15);
           v23 = 2 * v15;
           v13 = v16 % v15 - 2 * v15;
-          v18 = ((int16_t)v17 >> 1) + 1;
+          v18 = (v17 >> 1) + 1;
           v19 = v18;
           if ( !v11 && (v17 & 1) == 0 )
             --v18;
@@ -921,12 +921,12 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           sub_137121(&v7, v14, v18, a5, &a6);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v18; ++i )
-              sub_125E13(v8, (int16_t)v12 + (int16_t)i);
+            for ( i = 0; i < v18; ++i )
+              sub_125E13(v8, v12 + i);
             v12 += v18;
             v8 += v14;
           }
-          for ( i = 0; (int16_t)i < v15 - 1; ++i )
+          for ( i = 0; i < v15 - 1; ++i )
           {
             v22 = v17;
             v13 += v11;
@@ -938,8 +938,8 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
             sub_137121(&v7, v14, v22, a5, &a6);
             if ( dword_1BBA28 >= 2 )
             {
-              for ( j = 0; j < (int16_t)v22; ++j )
-                sub_125E13(v8, (int16_t)v12 + j);
+              for ( j = 0; j < v22; ++j )
+                sub_125E13(v8, v12 + j);
               v12 += v22;
               v8 += v14;
             }
@@ -947,8 +947,8 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           result = (int)sub_137121(&v7, v14, v19, a5, &a6);
           if ( dword_1BBA28 >= 2 )
           {
-            for ( i = 0; (int16_t)i < (int16_t)v19; ++i )
-              sub_125E13(v8, (int16_t)v12 + (int16_t)i);
+            for ( i = 0; i < v19; ++i )
+              sub_125E13(v8, v12 + i);
             v12 += v19;
             result = v14;
             v8 += v14;
@@ -960,7 +960,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           v11 = 2 * (v15 % v16);
           v23 = 2 * v16;
           v13 = v15 % v16 - 2 * v16;
-          v18 = ((int16_t)v17 >> 1) + 1;
+          v18 = (v17 >> 1) + 1;
           v19 = v18;
           if ( !v11 && (v17 & 1) == 0 )
             --v18;
@@ -971,17 +971,17 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           {
             if ( v14 <= 0 )
             {
-              sub_138CEE(v8 - (int16_t)v18, (int16_t)v12, v8, (int16_t)v12);
+              sub_138CEE(v8 - v18, v12, v8, v12);
               v8 -= v18;
             }
             else
             {
-              sub_138CEE(v8, (int16_t)v12, (int16_t)v18 + v8, (int16_t)v12);
+              sub_138CEE(v8, v12, v18 + v8, v12);
               v8 += v18;
             }
             ++v12;
           }
-          for ( i = 0; (int16_t)i < v16 - 1; ++i )
+          for ( i = 0; i < v16 - 1; ++i )
           {
             v22 = v17;
             v13 += v11;
@@ -995,12 +995,12 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
             {
               if ( v14 <= 0 )
               {
-                sub_138CEE(v8 - (int16_t)v22, (int16_t)v12, v8, (int16_t)v12);
+                sub_138CEE(v8 - v22, v12, v8, v12);
                 v8 -= v22;
               }
               else
               {
-                sub_138CEE(v8, (int16_t)v12, (int16_t)v22 + v8, (int16_t)v12);
+                sub_138CEE(v8, v12, v22 + v8, v12);
                 v8 += v22;
               }
               ++v12;
@@ -1010,9 +1010,9 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
           if ( dword_1BBA28 >= 2 )
           {
             if ( v14 <= 0 )
-              return sub_138CEE(v8 - (int16_t)v19, (int16_t)v12, v8, (int16_t)v12);
+              return sub_138CEE(v8 - v19, v12, v8, v12);
             else
-              return sub_138CEE(v8, (int16_t)v12, (int16_t)v19 + v8, (int16_t)v12);
+              return sub_138CEE(v8, v12, v19 + v8, v12);
           }
         }
       }
@@ -1021,7 +1021,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
         for ( i = 0; ; ++i )
         {
           result = i;
-          if ( (int16_t)i > v15 )
+          if ( i > v15 )
             break;
           *v7 = *(_BYTE *)(a5 + (a6++ & 0x3FF));
           v7 += v14;
@@ -1030,7 +1030,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
         {
           if ( v10[0] < v8 )
             SwapWord_133111((int16_t *)&v8, v10);
-          return sub_138CEE(v8, (int16_t)v12, v10[0], (int16_t)v12);
+          return sub_138CEE(v8, v12, v10[0], v12);
         }
       }
     }
@@ -1039,7 +1039,7 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
       for ( i = 0; ; ++i )
       {
         result = i;
-        if ( (int16_t)i > v16 )
+        if ( i > v16 )
           break;
         *v7 = *(_BYTE *)(a5 + (a6++ & 0x3FF));
         v7 += HIDWORD(qword_184530);
@@ -1049,9 +1049,9 @@ int DrawLongPatternLine_136A2F(int16_t a1, int a2, int a3, int16_t a4, int a5, i
         for ( i = v12; ; ++i )
         {
           result = i;
-          if ( (int16_t)i > v9 )
+          if ( i > v9 )
             break;
-          sub_125E13(v8, (int16_t)i);
+          sub_125E13(v8, i);
         }
       }
     }
@@ -1127,9 +1127,9 @@ int sub_13719F(type_flic_header *a1, int16_t a2, uint8_t a3)
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= curFlic_1BC2A8->unknown6 )
+    if ( i >= curFlic_1BC2A8->unknown6 )
       break;
-    v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v6 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * i);
     v5 = curFlic_1BC2A8->unknown11 & 3;
     switch ( v5 )
     {
@@ -1229,9 +1229,9 @@ int sub_13743E(int a1, uint8_t a2)
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= curFlic_1BC2A8->unknown6 )
+    if ( i >= curFlic_1BC2A8->unknown6 )
       break;
-    v5 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * (int16_t)i);
+    v5 = ((int)(intptr_t)curFlic_1BC2A8) + *(_DWORD *)((uint8_t*)curFlic_1BC2A8 + 12 + 4 * i);
     v4 = curFlic_1BC2A8->unknown11 & 3;
     switch ( v4 )
     {

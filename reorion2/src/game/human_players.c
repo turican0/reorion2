@@ -178,12 +178,12 @@ void HumanPlayersScreen_628E2(void)
     v22 = GetInput_1171AB(v3);
     if ( !word_19B880 )
       v22 = v18;
-    if ( (int16_t)v22 == v19 )
+    if ( v22 == v19 )
     {
       currentScreen_199A08 = 15;
       v3 = 1;
     }
-    if ( (int16_t)v22 == v23 )
+    if ( v22 == v23 )
     {
       if ( word_19B880 == 1 )
       {
@@ -568,7 +568,7 @@ int sub_63259(int result, int16_t a2, int *a3, _BYTE *a4, int16_t *a5)
   {
     v5 = &planets_1930D4[a2];
     v8 = v5->star;
-    *a3 = (uint16_t)sub_D27A7(v5, &players_197F98[v9]);
+    *a3 = sub_D27A7(v5, &players_197F98[v9]);
     v6 = sub_63312(v9, a2);
     v7 = dword_19B890;
     *a5 = *a3 * v6 / 100;
@@ -588,9 +588,9 @@ int sub_63259(int result, int16_t a2, int *a3, _BYTE *a4, int16_t *a5)
 int16_t sub_63312( int16_t a1, int16_t a2)
 {
   int16_t v3; // bx
-  int result; // eax
+  int16_t result; // eax
   int16_t v5; // si
-  int v6; // edx
+  uint16_t v6; // edx
   int16_t v7; // [esp+0h] [ebp-8h]
 
   v3 = 0;
@@ -602,19 +602,19 @@ int16_t sub_63312( int16_t a1, int16_t a2)
     if ( *(char *)(dword_19B890 + v5) == a1 )
     {
       v6 = v7;
-      LOWORD(v6) = *(_WORD *)(dword_19B884 + 288 * v5 + 4 * v7);
+      v6 = *(_WORD *)(dword_19B884 + 288 * v5 + 4 * v7);
       if ( (int16_t)v6 <= 9 )
       {
-        if ( (uint16_t)v6 < 3u )
+        if ( v6 < 3u )
         {
-          if ( (_WORD)v6 )
+          if ( v6 )
             result += 20;
         }
-        else if ( (uint16_t)v6 <= 4u )
+        else if ( v6 <= 4u )
         {
           result += 10;
         }
-        else if ( (_WORD)v6 == 5 )
+        else if ( v6 == 5 )
         {
           result += v6;
         }
@@ -668,7 +668,7 @@ int16_t sub_6341C( int16_t a1, int a2)
     v12 = dword_19B888[a1].unknown2;
     v5 = 4 * dword_19B888[a1].unknown6 / 10;
     if ( (uint8_t)galaxySize_199CB2 + 9 >= v5 )
-      LOWORD(v5) = (uint8_t)galaxySize_199CB2 + 9;
+      v5 = (uint8_t)galaxySize_199CB2 + 9;
     v11 = v5;
     for ( i = 0; i < v12 && v4 == -1; ++i )
     {
@@ -871,7 +871,7 @@ int sub_63861( int16_t a1, int16_t a2)
 //----- (000638A9) --------------------------------------------------------
 void sub_638A9()
 {
-  int v0; // edi
+  int16_t v0; // edi
   int v1; // ebx
   int v2; // eax
   int16_t i; // di
@@ -905,7 +905,7 @@ void sub_638A9()
   memset(v17, 0, sizeof(v17));
   v0 = 0;
   byte_182247 = 0;
-  while ( (int16_t)v0 < numPlayers_199998 )
+  while ( v0 < numPlayers_199998 )
   {
     v1 = v21;
     v2 = sub_63CA0(v0);   /* 638E1 */
@@ -1078,7 +1078,7 @@ int sub_63CA0( int16_t a1)
     }
   }
   /* wave 184: 63CEA - 10 * sum / [rec+4], rec = dword_193888 + 10A0h * a1 */
-  return 10 * v4 / dword_19B888[(int16_t)a1].unknown4;
+  return 10 * v4 / dword_19B888[a1].unknown4;
 }
 
 

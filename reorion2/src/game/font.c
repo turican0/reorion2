@@ -51,7 +51,7 @@ int GetStringWidth_12066F(const char *a1)
   v4 = 0;
   v5 = 0;
   v6 = (int)(intptr_t)a1;   /* the original reused the register: high word = address */
-  LOWORD(v6) = fontCharSpacing_1B3EA6;
+  v6 = fontCharSpacing_1B3EA6;
   while ( *(_BYTE *)(v3 + v4) && *(_BYTE *)(v3 + v4) != 21 )
   {
     if ( *(uint8_t *)(v3 + v4) >= 0x20u )
@@ -245,7 +245,7 @@ int SetFontLineSpacing_120E24(int a1)
 
   v2 = a1;
   fontLineSpacing_1B3EA2 = a1;
-  LOWORD(a1) = word_1B3EA0;
+  a1 = word_1B3EA0;
   result = v2 + a1;
   HIWORD(fontHeight_1B3E82) = result;
   return result;
@@ -623,7 +623,7 @@ unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int16_t a4, in
       {
         if ( v5 <= 0x15 )
         {
-          LOWORD(v5) = dword_1B61E8;
+          v5 = (int16_t)(dword_1B61E8);
           return v5;
         }
         if ( v5 >= 0x19 && (v5 <= 0x19 || v5 == 29) )
@@ -635,9 +635,9 @@ unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int16_t a4, in
       }
 LABEL_57:
       if ( (_WORD)dword_184510 )
-        LOWORD(dword_1B61E8) = sub_121E85((int16_t)dword_1B61E8, SHIWORD(dword_1B61E0), v5);
+        LOWORD(dword_1B61E8) = sub_121E85(dword_1B61E8, SHIWORD(dword_1B61E0), v5);
       else
-        LOWORD(dword_1B61E8) = DrawChar_121DEB((int16_t)dword_1B61E8, SHIWORD(dword_1B61E0), v5);
+        LOWORD(dword_1B61E8) = DrawChar_121DEB(dword_1B61E8, SHIWORD(dword_1B61E0), v5);
       if ( (_WORD)a5 && v7 == 32 )
       {
         LOWORD(dword_1B61E8) = v11 + dword_1B61E8;
@@ -674,7 +674,7 @@ LABEL_57:
 LABEL_66:
     ++v10;
   }
-  LOWORD(v5) = dword_1B61E8;
+  v5 = (int16_t)(dword_1B61E8);
   return v5;
 }
 // 121AE3: v11 (stack slot) is unset on one path - the original reads the same uninitialized slot there
@@ -797,7 +797,7 @@ int16_t DrawChar_121DEB(int16_t a1, int16_t a2, int8_t a3)
   // dword_1B3FA8[a3] (per-glyph offset table); ECX = word_1B3EA0; EBX =
   // &byte_1B3E7C. Without this the source pointer was uninitialized garbage,
   // crashing sub_1449CC's byte-stream read on the very first character drawn.
-  LODWORD(v5) = drawPage_1BB904 + (int16_t)a1 + a2 * HIDWORD(qword_184530);
+  LODWORD(v5) = drawPage_1BB904 + a1 + a2 * HIDWORD(qword_184530);
   HIDWORD(v5) = dword_1B3E74 + dword_1B3FA8[a3];
   // a2 = EBX = &byte_1B3E7C (color/pattern lookup table, used as [run+a2-1]);
   // a3 = ECX = word_1B3EA0 (glyph row count - drives the x86 `loop` instruction,
@@ -822,7 +822,7 @@ int16_t sub_121E85(int16_t a1, int16_t a2, int8_t a3)
 
   // PORT: same missing-HIDWORD(v5) bug as DrawChar_121DEB (see comment there);
   // verified identical in Debug/diss/Orion2.exe.asm (sub_121E85 @ 0x121E85).
-  LODWORD(v5) = drawPage_1BB904 + (int16_t)a1 + a2 * HIDWORD(qword_184530);
+  LODWORD(v5) = drawPage_1BB904 + a1 + a2 * HIDWORD(qword_184530);
   HIDWORD(v5) = dword_1B3E74 + dword_1B3FA8[a3];
   // a2 = &byte_1B3E7C (color table), a3 = word_1B3EA0 (row count) - see DrawChar_121DEB.
   v6 = (int)byte_1B3E7C;
@@ -839,9 +839,9 @@ int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
   int16_t result; // ax
   int v4; // ecx
   int16_t v5; // ax
-  int v6; // ecx
+  int16_t v6; // ecx
   int16_t v7; // ax
-  int v8; // [esp-4h] [ebp-34h]
+  int16_t v8; // [esp-4h] [ebp-34h]
   int16_t v10; // [esp+0h] [ebp-30h]
   int16_t v11; // [esp+4h] [ebp-2Ch]
   int v12; // [esp+Ch] [ebp-24h]
@@ -876,9 +876,9 @@ int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
     sub_120705(dword_1B61E8 >> 16, 0);
     FindBrightestColor_122119();
     Print_1212B3(v10, v11, a3);
-    v6 = (int16_t)(HIWORD(fontHeight_1B3E82) + v11);
+    v6 = HIWORD(fontHeight_1B3E82) + v11;
     v7 = GetStringWidth_12066F(a3);
-    sub_124E80(v10, v11, (int16_t)(v10 + v7), v6);
+    sub_124E80(v10, v11, v10 + v7, v6);
     SetWindow_128AB6(v14, v15, v16, v17);
     sub_120705(v13, v12);
     result = v18;
@@ -1015,7 +1015,7 @@ int sub_122309(uint16_t a1, int16_t a2, const char *a3, int16_t a4, int16_t a5)
       v7 = v5;
       if ( !*(_BYTE *)(v10 + a3) )
       {
-        LOWORD(v5) = dword_1B61E8;
+        v5 = (int16_t)(dword_1B61E8);
         return v5;
       }
       if ( v5 >= 8 )
@@ -1062,7 +1062,7 @@ LABEL_66:
     {
       if ( v5 <= 0x15 )
       {
-        LOWORD(v5) = dword_1B61E8;
+        v5 = (int16_t)(dword_1B61E8);
         return v5;
       }
       if ( v5 >= 0x19 && (v5 <= 0x19 || v5 == 29) )
@@ -1073,7 +1073,7 @@ LABEL_66:
       }
     }
 LABEL_60:
-    LOWORD(dword_1B61E8) = sub_12260F((int16_t)dword_1B61E8, SHIWORD(dword_1B61E0), v5);
+    LOWORD(dword_1B61E8) = sub_12260F(dword_1B61E8, SHIWORD(dword_1B61E0), v5);
     if ( (_WORD)a5 && v7 == 32 )
     {
       LOWORD(dword_1B61E8) = v11 + dword_1B61E8;
@@ -1093,10 +1093,10 @@ LABEL_60:
 //----- (0012260F) --------------------------------------------------------
 int16_t sub_12260F(int16_t a1, int16_t a2, int8_t a3)
 {
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  int v7; // [esp+0h] [ebp-34h]
+  int16_t v3; // eax
+  int16_t v4; // eax
+  int16_t v5; // eax
+  int16_t v7; // [esp+0h] [ebp-34h]
   int16_t v8; // [esp+4h] [ebp-30h]
   int16_t v9; // [esp+8h] [ebp-2Ch]
   int16_t v10 = 0; // [esp+Ch] [ebp-28h]
@@ -1111,40 +1111,39 @@ int16_t sub_12260F(int16_t a1, int16_t a2, int8_t a3)
   {
     v3 = (uint8_t)byte_1B3EA8[a3];
     v11 = v3;
-    LOWORD(v3) = fontCharSpacing_1B3EA6;
+    v3 = fontCharSpacing_1B3EA6;
     v12 = v3;
-    if ( (int16_t)v7 >= SHIWORD(dword_1BBA4A)
-      && (int16_t)v11 + (int16_t)v7 <= (int16_t)dword_1BBA4E
+    if ( v7 >= SHIWORD(dword_1BBA4A)
+      && v11 + v7 <= (int16_t)dword_1BBA4E
       && a2 >= SHIWORD(dword_1BBA4E)
       && SHIWORD(fontHeight_1B3E82) + a2 <= (int16_t)dword_1BBA52 )
     {
-      DrawChar_121DEB((int16_t)v7, a2, a3);
+      DrawChar_121DEB(v7, a2, a3);
     }
     else
     {
       v15 = v11 + v7 + v3;
-      HIWORD(v3) = HIWORD(v7);
-      if ( (int16_t)v7 >= SHIWORD(dword_1BBA4A) )
+      if ( v7 >= SHIWORD(dword_1BBA4A) )
       {
-        LOWORD(v10) = 0;
+        v10 = 0;
       }
       else
       {
-        LOWORD(v3) = HIWORD(dword_1BBA4A);
+        v3 = HIWORD(dword_1BBA4A);
         v10 = v3 - v7;
         v4 = v3 - v7;
-        if ( (int16_t)v4 >= (int16_t)v11 )
+        if ( v4 >= v11 )
           return v11 + v7 + v12;
-        LOWORD(v4) = HIWORD(dword_1BBA4A);
+        v4 = HIWORD(dword_1BBA4A);
         v7 = v4;
         v11 -= v10;
       }
-      v5 = (int16_t)dword_1BBA4E;
-      if ( (int16_t)v11 + (int16_t)v7 > (int16_t)dword_1BBA4E )
+      v5 = dword_1BBA4E;
+      if ( v11 + v7 > (int16_t)dword_1BBA4E )
       {
-        LOWORD(v5) = dword_1BBA4E;
+        v5 = dword_1BBA4E;
         v11 = v5 + 1 - v7;
-        if ( (int16_t)v11 < 1 )
+        if ( v11 < 1 )
           return v15;
       }
       if ( a2 >= SHIWORD(dword_1BBA4E) )
@@ -1184,7 +1183,7 @@ int sub_1227EC(int16_t a1, int16_t a2, int8_t a3, int16_t a4, int16_t a5, int16_
      sub_12260F passes the skip with 0xFFFF in the high word when x < 0 */
   v9 = HIDWORD(qword_184530) * a2 + a1 - a4;
   v7 = 4 * a3;
-  LOWORD(v7) = *(_WORD *)((char *)dword_1B3FA8 + v7);
+  v7 = *(_WORD *)((char *)dword_1B3FA8 + v7);
   v14 = v7;
   // PORT (vlna 26 pokr. 33): pocty radku `a6`/`a7` cte original jako
   // 16BITOVE (asm: `movsx eax, word ptr [ebp+arg_4]` a stejne u arg_8), ale
@@ -1474,7 +1473,7 @@ int sub_123070(int a1, int16_t a2, int8_t a3, int16_t *a4)
       result = -a1;
       if ( (int16_t)-a1 >= v8 )
         return result;
-      LOWORD(a1) = 0;
+      a1 = 0;
       v8 -= v7;
     }
     if ( v8 + (int16_t)a1 <= (int16_t)(*a4 - 1) || (v8 = *a4 - a1, result = v8, v8 >= 1) )
@@ -1531,7 +1530,7 @@ int sub_1231B1(
   v15 = *a8;
   v14 = a1 + *a8 * a2 - a4;
   v8 = 4 * a3;
-  LOWORD(v8) = *(_WORD *)((char *)dword_1B3FA8 + v8);
+  v8 = *(_WORD *)((char *)dword_1B3FA8 + v8);
   v17 = v8;
   // Pozn. (vlna 26 pokr. 33): tady se drive orezavaly jen `a6`/`a7` - tehdy
   // kvuli zamrznuti (do portu prisel a6 = 0x1E0000 = 1966080 pri stropu 13,

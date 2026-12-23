@@ -216,7 +216,7 @@ LABEL_6:
 //----- (0008E94D) --------------------------------------------------------
 int16_t sub_8E94D(int a1, int16_t a2)
 {
-  int v4; // edx
+  int16_t v4; // edx
   char v5; // ch
   int i; // eax
 
@@ -304,7 +304,7 @@ char sub_8EB08( unsigned int a1, unsigned int a2, int a3, char *a4, int a5)
     v6 = GetStringWidth_12066F(v11);
     v13 = (int16_t)a1;
     if ( (int16_t)a1 + v6 <= 639 && a2 < 0x1E0u && (int16_t)a2 + GetFontHeight_122259() <= 479 )
-      return PrintNumber_12102B(v13, (int16_t)a2, a3, a3);
+      return PrintNumber_12102B(v13, a2, a3, a3);
   }
   v10 = v12;
   v9 = GetFontHeight_122259();
@@ -546,7 +546,7 @@ int sub_8F0BD( int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint8_t *a5)
   v8 = (int16_t)(a4 + a2 - 1);
   DrawLine_134D2D(v6, v5, v6, v8, v15);
   DrawLine_134D2D(v10, v5, v10, a4 + a2, v17);
-  DrawLine_134D2D(v10, (int16_t)(a4 + a2), v9, a4 + a2, v17);
+  DrawLine_134D2D(v10, a4 + a2, v9, a4 + a2, v17);
   DrawLine_134D2D(v12, v5, v12, v8, v16);
   return DrawLine_134D2D(v12, v8, v6, v8, v16);
 }
@@ -1826,7 +1826,7 @@ int sub_905B8( int16_t a1)
 int16_t sub_90605( int16_t a1, int16_t a2)
 {
   int v3; // eax
-  int v4; // ebx
+  int16_t v4; // ebx
 
   v3 = 14 * a1;
   v4 = 0;
@@ -1933,11 +1933,11 @@ int16_t sub_9086B( int16_t a1)
     if ( a1 == 1 )
     {
       word_19997A = -1000;
-      LOWORD(v2) = 0;
+      v2 = 0;
       while ( (int16_t)v2 < numStars_19999A )
       {
         v4 = (int16_t)v2;
-        LOWORD(v2) = v2 + 1;
+        v2 = (int16_t)(v2 + 1);
         word_190178[v4] = -1000;
       }
     }
@@ -1948,25 +1948,25 @@ int16_t sub_9086B( int16_t a1)
       word_199A00 = -1000;
       word_193024 = -1000;
       word_193022 = -1000;
-      LOWORD(v2) = word_193016 > word_1992C4;
+      v2 = word_193016 > word_1992C4;
       if ( word_193016 > word_1992C4 )
       {
-        LOWORD(v2) = 0;
+        v2 = 0;
         while ( (int16_t)v2 < word_199BB8 )
         {
           fleetMarkers_197FBC[(int16_t)v2].unknown5 = -1000;
-          LOWORD(v2) = v2 + 1;
+          v2 = (int16_t)(v2 + 1);
         }
       }
     }
   }
   else
   {
-    LOWORD(v2) = 0;
+    v2 = 0;
     do
     {
       v3 = (int16_t)v2;
-      LOWORD(v2) = v2 + 1;
+      v2 = (int16_t)(v2 + 1);
       word_1992D4[v3] = -1000;
     }
     while ( (int16_t)v2 < 5 );

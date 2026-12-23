@@ -57,7 +57,7 @@ void sub_10CCC5(int a1)
     v2 = *(uint16_t *)(a1 + 12);
     if ( v2 + v1 > 63 )
     {
-      LOWORD(v1) = 63 - v2;
+      v1 = (int16_t)(63 - v2);
       word_1AD492 = dword_1AD39C->unknown12 - (63 - v2);
     }
     v3 = dword_1AD39C;
@@ -200,10 +200,10 @@ int16_t sub_10CEBE(int a1, int a2, unsigned int a3)
 int16_t sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int8_t a4)
 {
   int16_t v5; // bx
-  int v6; // edi
+  int16_t v6; // edi
   int v7; // edx
   int16_t v8; // ax
-  int v9; // edx
+  int16_t v9; // edx
   int v10; // ecx
   int16_t v12; // [esp+0h] [ebp-Ch]
 
@@ -220,23 +220,23 @@ int16_t sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int8_t a4)
     a2 = *a1;
   v6 = (a2 - (uint16_t)*a1) / (uint16_t)a1[9];
   v7 = (uint16_t)a1[6];
-  if ( (int16_t)v6 >= v7 )
+  if ( v6 >= v7 )
   {
-    LOWORD(v6) = a1[6];
+    v6 = a1[6];
     --v6;
   }
   v8 = v6 * a1[9];
-  LOWORD(v7) = a1[6];
+  v7 = a1[6];
   v9 = v7 - v6;
-  if ( (int16_t)v9 <= 0 )
+  if ( v9 <= 0 )
     return 0;
   v10 = a1[4];
   v12 = v8 + *a1;
   DrawFrame_1297C3(v12, a1[1], v5 - v12 + 1, v10, 1, a3);
   if ( a4 )
   {
-    if ( (int16_t)v9 > 1 )
-      PrintNumber_12102B((int16_t)(v12 + 3), (int16_t)(a1[1] + 3), (int16_t)v9, v10);
+    if ( v9 > 1 )
+      PrintNumber_12102B(v12 + 3, a1[1] + 3, v9, v10);
   }
   return v9;
 }
@@ -546,7 +546,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int16_t a2, int16_t *a3, char *a4)
             v24 >>= 1;
             ++v25;
           }
-          sub_103BE2(2u, (int16_t)(v13 + 15), 171, (int)(intptr_t)v4, 2, v11);
+          sub_103BE2(2u, v13 + 15, 171, (int)(intptr_t)v4, 2, v11);
         }
         else
         {
@@ -1102,7 +1102,7 @@ char DrawResearchScreen_10E4B2(int a1)
 
 
 //----- (0010E563) --------------------------------------------------------
-int sub_10E563(int result, int a2)
+int sub_10E563(int result, int16_t a2)
 {
   int v2; // esi
   int v3; // [esp+4h] [ebp-20h]
@@ -1116,7 +1116,7 @@ int sub_10E563(int result, int a2)
   v2 = result;
   if ( result && *(_BYTE *)(result + 6) && *(_WORD *)(result + 81) )
   {
-    LOWORD(a2) = *(_WORD *)(result + 7);
+    a2 = *(_WORD *)(result + 7);
     v7 = a2 + 1;
     if ( players_197F98[currentPlayer_19999C].traits[22] == 1
       || *(_WORD *)(result + 81) == 55
@@ -1132,17 +1132,17 @@ int sub_10E563(int result, int a2)
     for ( i = a2; ; ++i )
     {
       result = i;
-      if ( (int16_t)i >= v7 )
+      if ( i >= v7 )
         break;
       v9 = *(_WORD *)(v2 + 364) - 2;
-      v4 = *(_WORD *)(v2 + 2 * (int16_t)i + 366) + 5;
+      v4 = *(_WORD *)(v2 + 2 * i + 366) + 5;
       v6 = *(_WORD *)(v2 + 364) - 5;
       v5 = (uint8_t)byte_1AD6BB;
       v3 = (int16_t)(*(_WORD *)(v2 + 364) - 9);
-      DrawLine_134D2D(v3, (int16_t)(*(_WORD *)(v2 + 366) - 3), v3, v4, byte_1AD6BB);
+      DrawLine_134D2D(v3, *(_WORD *)(v2 + 366) - 3, v3, v4, byte_1AD6BB);
       DrawLine_134D2D(v3, v4, v9, v4, v5);
-      DrawLine_134D2D(v6, (int16_t)(v4 - 3), v9, v4, v5);
-      DrawLine_134D2D(v6, (int16_t)(v4 + 3), v9, v4, v5);
+      DrawLine_134D2D(v6, v4 - 3, v9, v4, v5);
+      DrawLine_134D2D(v6, v4 + 3, v9, v4, v5);
     }
   }
   return result;
@@ -1163,17 +1163,17 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   int v12; // edx
   _DWORD *v13; // eax
   _DWORD *v16; // eax
-  int v17 = 0; // edx
+  int16_t v17 = 0; // edx
   int v18; // eax
   _DWORD *v19; // ecx
-  int v20; // edx
+  uint16_t v20; // edx
   _WORD *v21; // ecx
   int16_t v22 = 0; // eax
   int16_t v23; // ecx
   int v24; // esi
   char *v25; // edi
   int16_t v26; // ebx
-  int v27; // edx
+  int16_t v27; // edx
   int16_t v28 = 0; // eax
   int16_t v29; // eax
   int v30; // ecx
@@ -1247,8 +1247,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   v45 = LbxReloadNext_126B42(aTechselLbx, v12, mainPool_192ED4);
   ServiceAudioTick_FE8BE((int)v45);
   v16 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 13280);
-  HIWORD(v17) = HIWORD(v40);
-  LOWORD(v17) = *(_WORD *)(v40 + 390);
+  v17 = *(_WORD *)(v40 + 390);
   dword_1842AD = (int)v16;
   v52 = v17;
   word_184297 = v17 + 16;
@@ -1287,7 +1286,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   v54 = v52 + 134;
 LABEL_12:
   word_19994C = 0;
-  v24 = (int16_t)v52;
+  v24 = v52;
   Fill_128C32(84, 40, 519, 439, 0);
   FlicDraw_12A478(84, 40, v49);
   Fill_128C32(v24, 31, v57, 449, 0);
@@ -1340,7 +1339,7 @@ LABEL_12:
           if ( v34 )
           {
             v35 = *(uint8_t *)(v34 + 6);
-            LOWORD(v31) = *(uint8_t *)(v35 + v34 + 126);
+            v31 = *(uint8_t *)(v35 + v34 + 126);
             if ( *(_BYTE *)(v35 + v34 + 126) )
             {
               sub_10A21D((int)&word_184297, v34);
@@ -1651,7 +1650,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
       {
         v11 = (int16_t)v31;
         v12 = currentPlayer_19999C;
-        v13 = sub_1032FB((int16_t)v31);
+        v13 = sub_1032FB(v31);
         strcpy(v28, GetTechNameWithLevel_10F7A1(v13, v12));
         *(_WORD *)(v21 + 382) = sub_1032FB(v11);
         v14 = AddHiddenField_11438B(
@@ -1679,7 +1678,7 @@ int DrawResearchStatus_10F089(int a1, int a2)
             v4 = 2 * v3 + v21;
             *(_WORD *)(v4 + 382) = v1;
             v5 = word_1841FD[v3] + *(_WORD *)(v21 + 2) + 21;
-            LOWORD(v3) = word_1841F5[v3] + *(_WORD *)(v21 + 2) + 21;
+            v3 = (int16_t)(word_1841F5[v3] + *(_WORD *)(v21 + 2) + 21);
             LOWORD(v2) = *(_WORD *)v21;
             v6 = *(_WORD *)v21 + 218;
             ++v33;
@@ -2119,7 +2118,7 @@ int sub_10FA35(int16_t result, int16_t a2, uint8_t a3)
   if ( a3 <= 0xFAu )
   {
     SetFontLineSpacing_120E24(10);
-    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * (uint8_t)a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 10FA57 eax = buffer, edx = report bl */
+    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 10FA57 eax = buffer, edx = report bl */
     Print_1212B3(v3, a2, asc_17A3EC);
     return PrintWrappedTextAltEx_103BC4(v3 + 13, a2, 320, (int)v4, 0);
   }

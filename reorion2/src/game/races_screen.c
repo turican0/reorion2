@@ -146,10 +146,10 @@ void sub_10A21D(int a1, int a2)
           v8 = *(uint8_t *)(a1 + 39);
           v6 = (int16_t)(*(_WORD *)a2 + 2);
           v5 = (int16_t)(v4 + 6);
-          DrawLine_134D2D(v6, (int16_t)(*(_WORD *)(a2 + 78) + *(_WORD *)(a2 + 2) - 3), v6, v5, v8);
+          DrawLine_134D2D(v6, *(_WORD *)(a2 + 78) + *(_WORD *)(a2 + 2) - 3, v6, v5, v8);
           DrawLine_134D2D(v6, v5, v7, v5, v8);
-          DrawLine_134D2D(v9, (int16_t)(v4 + 3), v7, v5, v8);
-          DrawLine_134D2D(v9, (int16_t)(v4 + 9), v7, v5, v8);
+          DrawLine_134D2D(v9, v4 + 3, v7, v5, v8);
+          DrawLine_134D2D(v9, v4 + 9, v7, v5, v8);
         }
       }
     }
@@ -718,16 +718,16 @@ void RacesScreen_10ACBA(int16_t *a1)
   int v83; // [esp+2DCh] [ebp+2Eh] BYREF
   int v84; // [esp+2E0h] [ebp+32h]
   int16_t *v85; // [esp+2E4h] [ebp+36h]
-  int v86; // [esp+2E8h] [ebp+3Ah] BYREF
+  int16_t v86; // [esp+2E8h] [ebp+3Ah] BYREF
   int16_t v87; // [esp+2ECh] [ebp+3Eh]
-  int v88; // [esp+2F0h] [ebp+42h] BYREF
+  int16_t v88; // [esp+2F0h] [ebp+42h] BYREF
   int16_t v89; // [esp+2F4h] [ebp+46h] BYREF
   int16_t v90; // [esp+2F8h] [ebp+4Ah]
-  int v91; // [esp+2FCh] [ebp+4Eh] BYREF
+  int16_t v91; // [esp+2FCh] [ebp+4Eh] BYREF
   int16_t v92; // [esp+300h] [ebp+52h] BYREF
   int16_t v93; // [esp+304h] [ebp+56h] BYREF
   int16_t v94; // [esp+308h] [ebp+5Ah] BYREF
-  int v95; // [esp+30Ch] [ebp+5Eh] BYREF
+  int16_t v95; // [esp+30Ch] [ebp+5Eh] BYREF
   int16_t v96; // [esp+310h] [ebp+62h] BYREF
   uint16_t v97; // [esp+314h] [ebp+66h]
   int16_t v98; // [esp+318h] [ebp+6Ah] BYREF
@@ -1337,7 +1337,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
 {
   uint16_t v2; // di
   int v3; // ebx
-  int v4; // edx
+  int16_t v4; // edx
   _DWORD *v6; // [esp+0h] [ebp-4h]
 
   MarkBlock_1112EC(mainPool_192ED4);
@@ -1348,7 +1348,7 @@ _DWORD *LoadRacesScreenGraphics_10BD50(int a1)
     if ( v2 >= word_199934 )
     {
       v3 = *(_DWORD *)(a1 + 64);
-      v4 = (int16_t)(word_18400F[2 * v2] + 75);
+      v4 = word_18400F[2 * v2] + 75;
     }
     else
     {
@@ -1657,7 +1657,7 @@ int sub_10C4E9(
     v17 = LbxReloadNext_126B42(aRacesLbx, 60, v16);
     *a8 = AddToggleButtonField_11523B(334, 444, (int)&byte_17A356, v17, (int)a9, &aRad[2], 40);
   }
-  LOWORD(v18) = GetFieldCount_113E65();
+  v18 = GetFieldCount_113E65();
   return v18 - 1;
 }
 
@@ -1768,7 +1768,7 @@ void DrawRacesScreen_10C8E0()
   uint16_t v7; // [esp+68h] [ebp-10h]
   int v8; // [esp+6Ch] [ebp-Ch]
   char *v9; // [esp+70h] [ebp-8h]
-  int v10; // [esp+74h] [ebp-4h]
+  int16_t v10; // [esp+74h] [ebp-4h]
 
   v0 = (uint16_t *)dword_1AD330;
   v6 = dword_1AD330 + 84 * word_199934;

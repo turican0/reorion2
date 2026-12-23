@@ -175,7 +175,7 @@ _DWORD *sub_12E9A1(int a1, int a2, int a3)
 {
   int v3; // edx
   _DWORD *result; // eax
-  int v5; // edx
+  uint8_t v5; // edx
   int j; // [esp+Ch] [ebp-30h]
   int i; // [esp+10h] [ebp-2Ch]
   int v9; // [esp+18h] [ebp-24h]
@@ -196,7 +196,7 @@ _DWORD *sub_12E9A1(int a1, int a2, int a3)
     ExitWithMessage_126487(aNotEnoughSpace_0);
   for ( i = 0; i < 256; ++i )
   {
-    v5 = (uint8_t)byte_1BB35A[4 * i];
+    v5 = byte_1BB35A[4 * i];
     sub_132137(byte_1BB359[4 * i], v5, byte_1BB35B[4 * i], &v12, &v11, &v10);
     for ( j = 0; v13 > j; ++j )
     {
@@ -535,7 +535,7 @@ int DrawPictureToBitmap_12F578(void *a1, type_flic_header *a2)
   curFlic_1BC2A8 = a2;
   v13 = a2->width;
   v14 = a2->height;
-  CreateBlankPicture_12D8F5((uint16_t)a2->width, v14, a1);
+  CreateBlankPicture_12D8F5(a2->width, v14, a1);
   curFlic_1BC2A8 = a2;
   if ( (a2->unknown11 & 3) == 1 )
     return (int)MemCopy_12779E(
@@ -953,7 +953,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
       v14 = i;
     j = v29 - v19;
     i = v22 - v20;
-    sub_1387B2(-(int16_t)v31, &j, &i);
+    sub_1387B2(-v31, &j, &i);
     j += v19;
     i += v20;
     if ( j < v11 )
@@ -966,7 +966,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
       v14 = i;
     j = v29 - v19;
     i = v24 - v20;
-    sub_1387B2(-(int16_t)v31, &j, &i);
+    sub_1387B2(-v31, &j, &i);
     j += v19;
     i += v20;
     if ( j < v11 )
@@ -979,7 +979,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
       v14 = i;
     j = v30 - v19;
     i = v22 - v20;
-    sub_1387B2(-(int16_t)v31, &j, &i);
+    sub_1387B2(-v31, &j, &i);
     j += v19;
     i += v20;
     if ( j < v11 )
@@ -992,7 +992,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
       v14 = i;
     j = v30 - v19;
     i = v24 - v20;
-    sub_1387B2(-(int16_t)v31, &j, &i);
+    sub_1387B2(-v31, &j, &i);
     j += v19;
     i += v20;
     if ( j < v11 )
@@ -1122,31 +1122,31 @@ int sub_1308A1(
   v24 = a4;
   v28 = a1;
   v30 = a1;
-  if ( (int16_t)a3 < (int16_t)a1 )
+  if ( a3 < a1 )
     v28 = v21;
-  if ( (int16_t)v21 > (int16_t)v30 )
+  if ( v21 > (int16_t)v30 )
     v30 = v21;
-  if ( (int16_t)a5 < (int16_t)v28 )
+  if ( a5 < (int16_t)v28 )
     v28 = a5;
-  if ( (int16_t)a5 > (int16_t)v30 )
+  if ( a5 > (int16_t)v30 )
     v30 = a5;
-  if ( (int16_t)a7 < (int16_t)v28 )
+  if ( a7 < (int16_t)v28 )
     v28 = a7;
-  if ( (int16_t)a7 > (int16_t)v30 )
+  if ( a7 > (int16_t)v30 )
     v30 = a7;
   v29 = v23;
   v31 = v23;
-  if ( (int16_t)v24 < (int16_t)v23 )
+  if ( v24 < v23 )
     v29 = v24;
-  if ( (int16_t)v24 > (int16_t)v31 )
+  if ( v24 > (int16_t)v31 )
     v31 = v24;
-  if ( (int16_t)a6 < (int16_t)v29 )
+  if ( a6 < (int16_t)v29 )
     v29 = a6;
-  if ( (int16_t)a6 > (int16_t)v31 )
+  if ( a6 > (int16_t)v31 )
     v31 = a6;
-  if ( (int16_t)a8 < (int16_t)v29 )
+  if ( a8 < (int16_t)v29 )
     v29 = a8;
-  if ( (int16_t)a8 > (int16_t)v31 )
+  if ( a8 > (int16_t)v31 )
     v31 = a8;
   HIWORD(v11) = HIWORD(v28);
   if ( (int16_t)v28 < SHIWORD(dword_1BBA4A) )
@@ -1359,12 +1359,12 @@ int sub_1311D5( int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int16_t a6)
     for ( i = 0; ; ++i )
     {
       result = i;
-      if ( (int16_t)i >= v23 )
+      if ( i >= v23 )
         break;
       v13 = v9;
       v11 = (v20 >> 16) + v9;
       v28 = ((unsigned int)(v21 - v20) >> 16) + 1;
-      if ( (int16_t)i >= v31 )
+      if ( i >= v31 )
       {
         v22 = (v20 + (dword_1BC370 << 16)) >> 16;
         if ( (int16_t)((unsigned int)(v20 + (dword_1BC370 << 16)) >> 16) >= SHIWORD(dword_1BBA4A) )
@@ -1401,7 +1401,7 @@ int sub_1311D5( int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int16_t a6)
     for ( j = 0; ; ++j )
     {
       result = j;
-      if ( (int16_t)j >= a3 )
+      if ( j >= a3 )
         break;
       v12 = v9;
       v10 = (v20 >> 16) + v9;

@@ -509,17 +509,17 @@ int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5
     result = a5;
     if ( a5 <= i )
       break;
-    DrawLine_134D2D(i + a1, (int16_t)(i + a2), (int16_t)(a3 + a1 - 1 - i), i + a2, a6);
-    DrawLine_134D2D(i + a1, (int16_t)(i + a2), (int16_t)(i + a1), a4 + a2 - 1 - i, a6);
+    DrawLine_134D2D(i + a1, i + a2, (int16_t)(a3 + a1 - 1 - i), i + a2, a6);
+    DrawLine_134D2D(i + a1, i + a2, (int16_t)(i + a1), a4 + a2 - 1 - i, a6);
     DrawLine_134D2D(
       a3 + a1 - 1 - i,
-      (int16_t)(i + a2),
+      i + a2,
       (int16_t)(a3 + a1 - 1 - i),
       a4 + a2 - 1 - i,
       a6);
     DrawLine_134D2D(
       i + a1,
-      (int16_t)(a4 + a2 - 1 - i),
+      a4 + a2 - 1 - i,
       (int16_t)(a3 + a1 - 1 - i),
       a4 + a2 - 1 - i,
       a6);
@@ -769,10 +769,10 @@ int sub_129FF9( int16_t a1, int16_t a2, int a3)
       switch ( (char)v6 )
       {
         case 0:
-          sub_14852C((int16_t)a1, (int16_t)a2, (int)(intptr_t)v8); // wave 20: args from original asm
+          sub_14852C(a1, a2, (int)(intptr_t)v8); // wave 20: args from original asm
           break;
         case 1:
-          sub_1485B3((int16_t)a1, (int16_t)a2, (char *)v8); // wave 20
+          sub_1485B3(a1, a2, (char *)v8); // wave 20
           break;
         case 2:
           if ( dword_1BBA42 >> 16 == 1 )

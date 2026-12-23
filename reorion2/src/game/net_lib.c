@@ -1968,7 +1968,7 @@ int sub_14E579(int a1)
       v6 = *(_DWORD *)(a1 + 30);
       *(_DWORD *)(dword_18970E + 26) = v6;
       *(_DWORD *)(dword_18970E + 22) = j___clock();
-      word_189708 = sub_14FD3B((uint16_t)word_189708);
+      word_189708 = sub_14FD3B(word_189708);
       return sub_14FB47(word_189708, dword_1C3C7C, 0, (int)&byte_184654);
     }
   }
@@ -4072,7 +4072,7 @@ int sub_1529B8(int a1, int a2)
   int v8; // [esp+8h] [ebp-1Ch] BYREF
   int v9; // [esp+Ch] [ebp-18h]
 
-  LOWORD(v7) = *(_WORD *)(a1 + 4);
+  v7 = *(_WORD *)(a1 + 4);
   sub_15E3A8((int)&v8, *(_DWORD *)a1 + 14, 4);
   v2 = 18 * a2 / 1000;
   v3 = 18 * a2 % 1000;
@@ -5248,7 +5248,7 @@ bool sub_1543D5(unsigned int a1, int a2)
 
 
 //----- (00154409) --------------------------------------------------------
-int sub_154409(int a1, int a2)
+int sub_154409(int a1, int8_t a2)
 {
   _BYTE v3[64]; // [esp+0h] [ebp-E0h] BYREF
   int v4; // [esp+40h] [ebp-A0h]

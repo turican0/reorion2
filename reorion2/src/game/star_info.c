@@ -80,7 +80,7 @@ int DrawPlanetDescription_A2123(int16_t a1, int16_t a2, int16_t a3, int16_t a4, 
   *a8 = 0;
   *a9 = 12;
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
-  qmemcpy(buf_2E, BuildColorRamp_8E5C5((uint16_t)loc_3A, 60, 67), 8u);
+  qmemcpy(buf_2E, BuildColorRamp_8E5C5(loc_3A, 60, 67), 8u);
   v26 = planets_1930D4[a5].colony;
   if ( v26 <= -1 )
     v27 = -1;
@@ -296,7 +296,7 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
   int16_t v14; // ax
   int v15; // ebx
   int16_t v16 = 0; // eax
-  int v17; // edx
+  int16_t v17; // edx
   int v18; // eax
   int v19; // eax
   int16_t v20; // si
@@ -401,13 +401,12 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
     v16 = GetShipOwner_77FF5(shipListEntries_1975D4[a5].ship);
     v64 = v16;
     v53 = v16;
-    v17 = 3753 * v16 + (uint8_t*)players_197F98;
     v18 = v15 + (uint8_t*)ships_197F9C;
     LOWORD(v15) = *(_WORD *)(v15 + (uint8_t*)ships_197F9C + 103);
     LOWORD(v18) = *(_WORD *)(v18 + 105);
     v57 = g_orion150 ? a5 : v18;   /* 1.50 A288B: mov [ebp+var_24], edi */
     v19 = players_197F98[v16].color;
-    LOWORD(v17) = (uint8_t)byte_10010[v19];
+    v17 = (uint8_t)byte_10010[v19];
     v58 = v15;
     qmemcpy(v52, BuildColorRamp_8E5C5(1u, (uint8_t)byte_10010[v19], v17 + 5), sizeof(v52));
     SetFontStyle_120BB5(v61, v52);
@@ -606,7 +605,7 @@ void sub_A2D2D(int16_t a1, int16_t a2, int16_t a3)
   v3 = a3;
   v4 = players_197F98[v3].color;
   dword_1904D8[v4] = LbxCacheLoad_127C27(aBuffer0Lbx_4, players_197F98[v3].color + 43, lbxCachePool_193174);
-  FlicDraw_12A478((int16_t)(a1 - *(int16_t *)(intptr_t)dword_1904D8[v4]), a2, dword_1904D8[v4]);   /* wave 184: A2D77 jmp A2C5D */
+  FlicDraw_12A478(a1 - *(int16_t *)(intptr_t)dword_1904D8[v4], a2, dword_1904D8[v4]);   /* wave 184: A2D77 jmp A2C5D */
 }
 
 
@@ -714,7 +713,7 @@ int sub_A3025( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 void sub_A30C5(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
-  FlicDraw_12A478((int16_t)(a1 + a3), (int16_t)(a2 + a4), dword_193070);   /* loc_A30BA */
+  FlicDraw_12A478(a1 + a3, a2 + a4, dword_193070);   /* loc_A30BA */
 }
 // A30FB: PORT (wave 170): the JUMPOUT to A30BA is the tail shared with
 //        sub_A3025 (`call FlicDraw_12A478`), inlined above.
@@ -793,7 +792,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int16_t a4, int16_t a
   type_planet *v39; // eax
   int16_t v40; // dx
   type_rec_193184 *v41; // eax
-  int v42 = 0; // ebx
+  int16_t v42 = 0; // ebx
   int16_t v43; // bx
   int16_t v44; // eax
   int v45; // edi
@@ -844,10 +843,10 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int16_t a4, int16_t a
   int16_t v92; // [esp+110h] [ebp+3Ah]
   int16_t v93; // [esp+114h] [ebp+3Eh]
   int16_t v94; // [esp+118h] [ebp+42h]
-  int v95; // [esp+11Ch] [ebp+46h] BYREF
-  int v96; // [esp+120h] [ebp+4Ah] BYREF
+  int16_t v95; // [esp+11Ch] [ebp+46h] BYREF
+  int16_t v96; // [esp+120h] [ebp+4Ah] BYREF
   int16_t v97; // [esp+124h] [ebp+4Eh]
-  int v98; // [esp+128h] [ebp+52h]
+  int16_t v98; // [esp+128h] [ebp+52h]
   _BYTE v99[4]; // [esp+12Ch] [ebp+56h] BYREF
   _BYTE v100[4]; // [esp+130h] [ebp+5Ah] BYREF
   int16_t v101; // [esp+134h] [ebp+5Eh]
@@ -882,10 +881,10 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int16_t a4, int16_t a
     {
       if ( sub_79E4D(currentPlayer_19999C, v80) )
       {
-        v76 = (int16_t)a8;
-        v75 = (int16_t)a7;
-        v74 = (int16_t)a6;
-        sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 1);
+        v76 = a8;
+        v75 = a7;
+        v74 = a6;
+        sub_A3F21(v102, a5, a6, a7, a8, a9, 1);
         if ( v104 )
           sub_A30C5(v102, a5, a6, a7);   /* wave 170: asm 0xA32CC */
         v9 = a6 + v102;
@@ -910,11 +909,11 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int16_t a4, int16_t a
       }
       else
       {
-        v72 = (int16_t)a9;
+        v72 = a9;
         v11 = v102;
         v82 = a6;
         v81 = a5;
-        sub_A3F21((int16_t)v102, (int16_t)a5, (int16_t)a6, (int16_t)a7, (int16_t)a8, (int16_t)a9, 0);
+        sub_A3F21(v102, a5, a6, a7, a8, a9, 0);
         if ( v104 )
         {
           sub_A30C5(v102, v81, v82, a7);   /* wave 170: asm 0xA3408 */
@@ -1053,8 +1052,7 @@ LABEL_29:
       if ( v39->type == 2 )
         v40 = 4;
       v41 = &dword_193184[v37];
-      HIWORD(v42) = HIWORD(v98);
-      LOWORD(v42) = *(_WORD *)((uint8_t*)v41 + 2) + v98;
+      v42 = *(_WORD *)((uint8_t*)v41 + 2) + v98;
       v90 = v42 - 2;
       v43 = *(_WORD *)((uint8_t*)v41 + 4) + v93 - 2;
       if ( v41->unknown2[5] == word_1999C0 )
@@ -1063,22 +1061,22 @@ LABEL_29:
         v94 = v44;
         if ( planets_1930D4[v38].type != 1 )
           sub_A3A15(v38, v94, v94, v90, v43);
-        DrawPlanetDescription_A2123(0, 0, 0, 0, v38, 0, 0, (int16_t *)&v95, (int16_t *)&v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
+        DrawPlanetDescription_A2123(0, 0, 0, 0, v38, 0, 0, &v95, &v96, 0);   /* wave 174: asm 0xA38C6-0xA38E0 */
         /* wave 174: asm 0xA38E5 `mov eax,[var_24] / add eax,4 / movsx ecx, ax` -
            the height is narrowed to 16 bits; v96 only has its low word written. */
-        sub_8F055(v97, v88, v95 + 9, (int16_t)(v96 + 4), 0x3Fu);
+        sub_8F055(v97, v88, v95 + 9, v96 + 4, 0x3Fu);
         DrawPlanetDescription_A2123(v102, a5, a6, a7, v38, a8, a9, (int16_t *)v100, (int16_t *)v99, 1);   /* wave 174: asm 0xA390A-0xA393B */
       }
     }
     ++v37;
   }
   while ( v37 < 5 );
-  v77 = (int16_t)a8;
-  v45 = (int16_t)v102;
+  v77 = a8;
+  v45 = v102;
   v83 = a9;
   v85 = a7;
-  v78 = (int16_t)a6;
-  sub_A3BC4(v102, (int16_t)a5, a6, (int16_t)a7, (int16_t)a9, a8);
+  v78 = a6;
+  sub_A3BC4(v102, a5, a6, a7, a9, a8);
   v73 = v50;
   sub_A2C66(v50, v45, a5, v78, v85);
   if ( word_1999C0 >= 2000 && word_1999C0 < 2004 )
@@ -1159,7 +1157,7 @@ int sub_A3A15( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 
 
 //----- (000A3BC4) --------------------------------------------------------
-void sub_A3BC4(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a6)
+void sub_A3BC4(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   int16_t v6; // di
   int v7; // eax
@@ -1176,7 +1174,7 @@ void sub_A3BC4(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a
   uint16_t v18; // [esp+2Ch] [ebp-24h]
   int16_t v19; // [esp+30h] [ebp-20h] BYREF
   int16_t v20; // [esp+34h] [ebp-1Ch] BYREF
-  int v21; // [esp+38h] [ebp-18h] BYREF
+  int16_t v21; // [esp+38h] [ebp-18h] BYREF
   uint16_t v22; // [esp+3Ch] [ebp-14h]
   int16_t v23; // [esp+40h] [ebp-10h]
   int16_t v24; // [esp+44h] [ebp-Ch]
@@ -1203,7 +1201,7 @@ void sub_A3BC4(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a
       if ( word_1999C0 > 999 && word_1999C0 - 1000 == v7 )
       {
         v16 = word_1931C2[6 * v6];
-        DrawFleetDescription_A26E3(v15, v14, v13, a4, v16, (int16_t *)&v26, (int16_t *)&v21, 0);
+        DrawFleetDescription_A26E3(v15, v14, v13, a4, v16, (int16_t *)&v26, &v21, 0);
         sub_8F055(v17, v23, v26 + 9, v21 + 4, 0x3Fu);
         DrawFleetDescription_A26E3(v15, v14, v13, a4, v16, &v20, &v19, 1);
         v9 = v25;
@@ -1326,7 +1324,7 @@ int16_t sub_A3EFC( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
 //----- (000A3F21) --------------------------------------------------------
 void sub_A3F21(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int8_t a7)
 {
-  int v7; // eax
+  int16_t v7; // eax
   int16_t v8; // ax
   _BYTE v9[8]; // [esp+0h] [ebp-18h] BYREF
   int16_t v10; // [esp+8h] [ebp-10h]
@@ -1523,7 +1521,7 @@ void sub_A432F_131( uint16_t a1, uint16_t a2, uint16_t a3, _WORD *a4, _WORD *a5,
     if ( (uint16_t)GetShipOwner_77FF5(i) == a3 )
     {
       v9 = &ships_197F9C[i];
-      if ( (int8_t)v9->status < 3 && v9->x == a1 && v9->y == a2 )
+      if ( v9->status < 3 && v9->x == a1 && v9->y == a2 )
         break;
     }
 LABEL_19:
@@ -1688,7 +1686,7 @@ void DrawStarSystemNotes_A4989(int16_t a1, uint16_t a2, int a3, int16_t a4, int 
   _BYTE v29[8]; // [esp+D0h] [ebp+5Eh] BYREF
   int16_t v30 = 0; // [esp+D8h] [ebp+66h]
   int16_t v31; // [esp+DCh] [ebp+6Ah]
-  int v32; // [esp+E0h] [ebp+6Eh]
+  int16_t v32; // [esp+E0h] [ebp+6Eh]
 
   v24 = a2;   /* wave 181: v24 saved by the prologue (push edx) */
   v25 = a1;   /* wave 181: v25 saved by the prologue (push eax) */
@@ -1805,7 +1803,7 @@ void sub_A4C41( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
   int16_t v17; // [esp+1Ch] [ebp-18h]
   int v18; // [esp+20h] [ebp-14h]
   int16_t v19; // [esp+24h] [ebp-10h]
-  int v20; // [esp+28h] [ebp-Ch]
+  int16_t v20; // [esp+28h] [ebp-Ch]
   int16_t v21; // [esp+2Ch] [ebp-8h]
   int16_t v22; // [esp+30h] [ebp-4h]
 
@@ -1821,22 +1819,22 @@ void sub_A4C41( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
     v6 = 4;
   SetFontCharSpacing_120E8C(v6);
   v7 = GetFontCharSpacing_8F645();
-  LOWORD(v8) = HIWORD(fontIndex_1B61E4);
+  v8 = HIWORD(fontIndex_1B61E4);
   v18 = v8;
   v9 = GetFontHeight_122259();
   dword_193070 = LbxCacheLoad_127C27(aBuffer0Lbx_4, 73, lbxCachePool_193174);
   v21 = a1 + a3 + *(int16_t *)dword_193070 / 2;
   v19 = a2 + a4 + 17 + (20 - (int16_t)(v9 + 1)) / 2;
   FitFontToWidth_8FDA1(a5, v15, v18, v7, 0, v17, 1);
-  LOWORD(v10) = GetFontStyle_8F64C();
+  v10 = GetFontStyle_8F64C();
   v20 = v10;
   v11 = GetFontCharSpacing_8F645();
   v22 = v11;
-  v16 = (int16_t)v20;
+  v16 = v20;
   qmemcpy(v15, BuildColorRamp_8E5C5(v20, 60, 65), sizeof(v15));
   SetFontStyle_120BB5(v16, v15);
   SetFontCharSpacing_120E8C(v22);
-  if ( (int16_t)v20 < 3 )
+  if ( v20 < 3 )
     v19 += 3 - v20;
   sub_90089(v21, v19, 61, a5);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA3BBE je epilog funkce */
@@ -1993,7 +1991,7 @@ void sub_A5050()
   int v1; // edi
   int j; // ecx
   int v3; // eax
-  int v4; // [esp+0h] [ebp-10h]
+  int8_t v4; // [esp+0h] [ebp-10h]
   int i; // [esp+8h] [ebp-8h]
   uint8_t v6; // [esp+Ch] [ebp-4h]
 
@@ -2546,7 +2544,7 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   uint16_t v40; // [esp+2C98h] [ebp+52h] BYREF
   _DWORD *v41; // [esp+2C9Ch] [ebp+56h]
   int16_t v42; // [esp+2CA0h] [ebp+5Ah] BYREF
-  int v43; // [esp+2CA4h] [ebp+5Eh] BYREF
+  int16_t v43; // [esp+2CA4h] [ebp+5Eh] BYREF
   uint16_t v44; // [esp+2CA8h] [ebp+62h]
   int16_t v45; // [esp+2CACh] [ebp+66h] BYREF
   int v46; // [esp+2CB0h] [ebp+6Ah]
@@ -2666,7 +2664,7 @@ int16_t ShowHelpPage_A59A1(int16_t a1)
   }
   while ( (uint16_t)v46 < v48 );
   v44 = 0;
-  sub_A6166((int16_t *)&v49, &v47, (uint16_t)(v8 - 42));
+  sub_A6166((int16_t *)&v49, &v47, v8 - 42);
   do
   {
     v22 = v44;
@@ -2716,8 +2714,8 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   int16_t v6; // dx
   int16_t v7; // bx
   int16_t v8; // bx
-  int v9 = 0; // esi
-  int v10 = 0; // edi
+  int16_t v9 = 0; // esi
+  int16_t v10 = 0; // edi
   int v11; // edx
   int v12; // eax
   int16_t result; // ax
@@ -2726,12 +2724,12 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   int v19; // [esp+1Ch] [ebp-34h]
   _WORD *v20; // [esp+20h] [ebp-30h]
   uint16_t v21; // [esp+24h] [ebp-2Ch]
-  int v22; // [esp+28h] [ebp-28h] BYREF
+  int16_t v22; // [esp+28h] [ebp-28h] BYREF
   int16_t v23; // [esp+2Ch] [ebp-24h] BYREF
   int16_t v24; // [esp+30h] [ebp-20h]
   int16_t v25; // [esp+34h] [ebp-1Ch]
   int16_t v26; // [esp+38h] [ebp-18h]
-  int v27; // [esp+3Ch] [ebp-14h] BYREF
+  int16_t v27; // [esp+3Ch] [ebp-14h] BYREF
   int16_t v28; // [esp+40h] [ebp-10h]
   _BYTE v29[4]; // [esp+44h] [ebp-Ch] BYREF
   _BOOL1 v30; // [esp+48h] [ebp-8h]
@@ -2753,7 +2751,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   else
     v3 = sub_103D0C();
   v26 = v3;
-  sub_A6166((int16_t *)&v27, &v22, v21);
+  sub_A6166(&v27, &v22, v21);
   v20 = LbxReloadNext_126B42(aTextboxLbx, 3, dword_19D354);
   if ( v30 )
   {
@@ -2775,12 +2773,12 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
   v7 = v21;
   sub_120940(3, (int)v18);
   v8 = v7 + 43;
-  LOWORD(v9) = v27 + 20;
-  LOWORD(v10) = v22 + 42;
+  v9 = v27 + 20;
+  v10 = v22 + 42;
   if ( !v30 )
   {
-    v9 = (int16_t)v27 + 8 + (362 - (uint16_t)v26) / 2;
-    v10 = (int16_t)v22 + 12 + (v8 - v21) / 2;
+    v9 = v27 + 8 + (362 - (uint16_t)v26) / 2;
+    v10 = v22 + 12 + (v8 - v21) / 2;
   }
   SaveWindowAndClipping_8FD71(&v23);
   SetWindow_128AB6(v27 + 20, v22 + 42, v27 + 359, (int16_t)(v22 + 418));
@@ -2835,7 +2833,7 @@ int sub_A6166(int16_t *a1, _WORD *a2, int16_t a3)
       v5 = 5;
   }
   *a2 = v5;
-  LOWORD(v5) = *a2;
+  v5 = *a2;
   v16 = v5;
   v9 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 0, lbxCachePool_193174);
   RemapPicture_133C9C((int)v9);
@@ -2847,12 +2845,12 @@ int sub_A6166(int16_t *a1, _WORD *a2, int16_t a3)
     (uint8_t)byte_1BC79E,
     (uint8_t)byte_1BC79F,
     (uint8_t)byte_1BC7A0);
-  sub_12B7E1(*a1, (int16_t)v16, v9);
+  sub_12B7E1(*a1, v16, v9);
   v16 += v17;
   v10 = (_WORD *)LbxCacheLoad_127C27(aTextboxLbx, 1, lbxCachePool_193174);
   SaveWindowAndClipping_8FD71(&v12);
   v15 = v13 + v16;
-  v6 = (int16_t)v16;
+  v6 = v16;
   v11 = (int16_t)(v13 + v16);
   SetWindow_128AB6(*a1, v16, *a1 + 380, v11);
   EnableClipping_12B634();
@@ -3102,7 +3100,7 @@ int sub_A6A2E(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4, int16_t a5)
   result = a4 - *a2;
   v19 = v7;
   v20 = result;
-  if ( (int16_t)a5 >= 1 )
+  if ( a5 >= 1 )
   {
     if ( v7 >= 0 )
       v9 = v7;
@@ -3132,7 +3130,7 @@ int sub_A6A2E(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4, int16_t a5)
     }
     result = -v11;
 LABEL_16:
-    if ( result <= (int16_t)a5 )
+    if ( result <= a5 )
     {
       *a1 = a3;
       *a2 = a4;
@@ -3189,13 +3187,13 @@ LABEL_36:
         result = v13;
       }
 LABEL_41:
-      if ( result == (int16_t)a5 )
+      if ( result == a5 )
       {
         *a1 += v12;
         *a2 += v13;
         return result;
       }
-      if ( result <= (int16_t)a5 )
+      if ( result <= a5 )
       {
         v17 = v12;
         v12 += (v19 - v12) / 2;
@@ -3224,11 +3222,11 @@ int16_t sub_A6B95()
 
 //----- (000A6B9C) --------------------------------------------------------
 char sub_A6B9C(
-        int a1,
+        int16_t a1,
         int16_t a2,
-        int a3,
-        int16_t a4, int16_t a6, int a7, int a8, int a9, int a10,
-        int16_t a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25,
+        int16_t a3,
+        int16_t a4, int16_t a6, int a7, int a8, int16_t a9, int16_t a10,
+        int16_t a11, int16_t a12, int16_t a13, int16_t a14, int16_t a15, int16_t a16, int16_t a17, int16_t a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25,
         int a26, int16_t a27, int a28, int a29, int a30, int16_t a31, int a32, int a33,
         _DWORD *a34)
 {
@@ -3254,12 +3252,12 @@ char sub_A6B9C(
   int v52; // edx
   int16_t v53 = 0; // ebx
   int16_t v54; // ax
-  int v55; // ebx
-  int v56; // ebx
+  int16_t v55; // ebx
+  int16_t v56; // ebx
   int16_t v57; // ax
   int16_t v58; // ax
-  int v59; // ebx
-  int v60; // ebx
+  int16_t v59; // ebx
+  int16_t v60; // ebx
   int16_t v61; // dx
   int16_t v62; // cx
   int16_t v63; // bx
@@ -3267,30 +3265,30 @@ char sub_A6B9C(
   int16_t v66; // [esp-Ch] [ebp-3Ch]
   int16_t v67; // [esp-8h] [ebp-38h]
   int16_t v68; // [esp-4h] [ebp-34h]
-  int v69; // [esp+4h] [ebp-2Ch] BYREF
-  int v70; // [esp+8h] [ebp-28h] BYREF
-  int v71; // [esp+Ch] [ebp-24h] BYREF
-  int v72; // [esp+10h] [ebp-20h] BYREF
+  int16_t v69; // [esp+4h] [ebp-2Ch] BYREF
+  int16_t v70; // [esp+8h] [ebp-28h] BYREF
+  int16_t v71; // [esp+Ch] [ebp-24h] BYREF
+  int16_t v72; // [esp+10h] [ebp-20h] BYREF
   int16_t v73; // [esp+14h] [ebp-1Ch]
   int v74; // [esp+18h] [ebp-18h]
-  int v75; // [esp+1Ch] [ebp-14h]
-  int v76; // [esp+20h] [ebp-10h]
+  int16_t v75; // [esp+1Ch] [ebp-14h]
+  int16_t v76; // [esp+20h] [ebp-10h]
   int16_t v77; // [esp+24h] [ebp-Ch]
-  int v78; // [esp+28h] [ebp-8h]
+  int16_t v78; // [esp+28h] [ebp-8h]
   int16_t v79; // [esp+2Ch] [ebp-4h]
 
   v75 = a1;
   v76 = a2;
   v78 = a3;
   v77 = a4;
-  v34 = GetAngleDegrees_1384B9((int16_t)a1 - (int16_t)a3, a4 - a2);
+  v34 = GetAngleDegrees_1384B9(a1 - a3, a4 - a2);
   HIWORD(v35) = (unsigned int)((v34 / 22 + 8) / 16) >> 16;
   byte_18243F[0] = 0;
   byte_182440 = 0;
   v73 = (v34 / 22 + 8) % 16;
   LOWORD(v35) = a8 != 144;
   v74 = v35;
-  v36 = sub_A7342((int16_t)v75, a2, (int16_t)a3, a4);
+  v36 = sub_A7342(v75, a2, a3, a4);
   if ( a33 == -1 )
   {
     v37 = a7;
@@ -3386,7 +3384,7 @@ char sub_A6B9C(
       v79 = v36;
     v71 = v75;
     v69 = v76;
-    sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, v79);
+    sub_A6A2E(&v71, &v69, v78, v77, v79);
     if ( (_WORD)v71 == (_WORD)v78 && (_WORD)v69 == (_WORD)v77 || (int16_t)a26 >= word_182473 - 2 )
     {
       byte_18243F[(int16_t)v74] = 1;
@@ -3410,7 +3408,7 @@ LABEL_64:
         if ( v51 <= v52 )
           v52 = v51;
         v79 = v79 - v52;
-        sub_A6A2E((int16_t *)&v71, (int16_t *)&v69, v78, v77, v79);
+        sub_A6A2E(&v71, &v69, v78, v77, v79);
         v70 = v75;
         v53 = a11 * a26 - a7;
         v72 = v76;
@@ -3429,7 +3427,7 @@ LABEL_64:
           v53 = (uint8_t)byte_182485[GetShipSizeClass_A9AAD(v54)] / 3 + v53;
         }
         if ( (_WORD)v53 )
-          sub_A6A2E((int16_t *)&v70, (int16_t *)&v72, v78, v77, v53);
+          sub_A6A2E(&v70, &v72, v78, v77, v53);
         if ( a19 && !a34 )
         {
           v55 = v70;
@@ -3451,10 +3449,10 @@ LABEL_64:
             v76,
             v78,
             v77,
-            (int16_t)v70,
-            (int16_t)v72,
-            (int16_t)v71,
-            (int16_t)v69,
+            v70,
+            v72,
+            v71,
+            v69,
             (int16_t)a26,
             a8,
             *a34,

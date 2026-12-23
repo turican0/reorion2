@@ -187,7 +187,7 @@ LABEL_17:
 int DrawIncomeBreakdown_10709A(int *a1, int a2, int16_t a3)
 {
   uint16_t v4; // si
-  int v5; // edi
+  int16_t v5; // edi
   int *v6; // eax
   int16_t v7; // esi
   uint16_t i; // cx
@@ -449,7 +449,7 @@ int sub_1075AB(int a1)
 //----- (0010766E) --------------------------------------------------------
 int16_t sub_10766E()
 {
-  int step; // edi (wave 183: x step per turn, returned in eax at 1078A2)
+  int16_t step; // edi (wave 183: x step per turn, returned in eax at 1078A2)
   int16_t v0; // esi
   uint16_t v1; // edi
   int16_t v2; // ax
@@ -498,7 +498,7 @@ int16_t sub_10766E()
         v9 = 238 - v8;
         if ( v7 >= 0xAu )
           v7 = 0;
-        v10 = (int16_t)v16;
+        v10 = v16;
         PutPixel_12972D(v9 - 1, v16, 177);
         v16 -= 10;
         DrawLine_134D2D(v9, v10, 239, v10, 185);
@@ -804,7 +804,7 @@ void sub_10794C(int16_t a1)
             v34 = 390 - *(_WORD *)&v36[v33 + 4];
             v48 = a1 + v51;
             v53 = v34;
-            DrawLine_134D2D(v51 + 1, (int16_t)(v42 + 1), (int16_t)(a1 + v51 + 1), v34 + 1, 177);
+            DrawLine_134D2D(v51 + 1, v42 + 1, (int16_t)(a1 + v51 + 1), v34 + 1, 177);
             v29 = v42;
             DrawLine_134D2D(v51, v42, v48, v53, v44);
             ++v32;
@@ -1621,19 +1621,19 @@ int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
     do
     {
       v13 = v41;
-      LOWORD(v9) = word_183E57[v13];
+      v9 = word_183E57[v13];
       v39 = v9;
-      LOWORD(v9) = word_183E5F[v13];
+      v9 = word_183E5F[v13];
       v38 = v9;
       DrawLine_134D2D(
         v39 + 10,
-        (int16_t)(v9 + 17),
+        v9 + 17,
         (int16_t)(v39 + 173),
         v9 + 17,
         byte_183B24);
       v14 = v12;
       v15 = *(_DWORD *)&v32[4 * v12 + 32];
-      v34 = (int16_t)v39;
+      v34 = v39;
       FlicDraw_12A478(v39, v38, v15);
       v16 = (uint8_t)byte_199BA3[v12];
       if ( players_197F98[v16].eliminated )
@@ -1717,7 +1717,7 @@ int sub_108E63(int16_t result, int16_t a2, uint8_t a3)
   if ( a3 <= 0xFAu )
   {
     SetFontLineSpacing_120E24(10);
-    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * (uint8_t)a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 108E85 eax = buffer, edx = report bl */
+    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 108E85 eax = buffer, edx = report bl */
     Print_1212B3(v3, a2, asc_17A2F9);
     return PrintWrappedTextAltEx_103BC4(v3 + 13, a2, 345, (int)v4, 0);
   }
@@ -2010,7 +2010,7 @@ int16_t ReferenceCategoriesPage_1093CD(int a1, int16_t a2)
   int16_t v30; // [esp+6B8h] [ebp+72h]
   int16_t v31; // [esp+6BCh] [ebp+76h]
   uint16_t v32; // [esp+6C0h] [ebp+7Ah]
-  int v33; // [esp+6C4h] [ebp+7Eh]
+  int16_t v33; // [esp+6C4h] [ebp+7Eh]
 
   v20 = a2;
   (void)a1;   /* eax se v teto funkci nepouziva (v asm se nespilluje) */

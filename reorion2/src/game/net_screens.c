@@ -102,7 +102,7 @@ int sub_EFF87()
   v8 = LbxCacheLoad_127C27(aMultigmLbx, 41, lbxCachePool_193174);
   v9 = netScreenState_192680;
   netScreenState_192680->unknown27 = v8;
-  LOWORD(v8) = (uint16_t)AddButtonField_1151B0(
+  v8 = (uint16_t)AddButtonField_1151B0(
                                    v9->unknown243 + 191,
                                    v9->unknown245 + 344,
                                    (int)&unk_17A061,
@@ -255,7 +255,7 @@ LABEL_12:
 
 
 //----- (000F03F2) --------------------------------------------------------
-void sub_F03F2(int a1)
+void sub_F03F2(int16_t a1)
 {
   type_net_screen_state *v1; // eax
   int16_t v2; // si
@@ -273,13 +273,13 @@ void sub_F03F2(int a1)
   int16_t v14; // [esp+Ch] [ebp-1Ch]
   int16_t v15; // [esp+10h] [ebp-18h]
   int16_t v16; // [esp+14h] [ebp-14h]
-  int v17; // [esp+1Ch] [ebp-Ch]
-  int v18; // [esp+20h] [ebp-8h]
+  int16_t v17; // [esp+1Ch] [ebp-Ch]
+  int16_t v18; // [esp+20h] [ebp-8h]
 
   v1 = netScreenState_192680;
   netScreenState_192680->unknown223 = -1000;
   v2 = v1->unknown243;
-  LOWORD(a1) = v1->unknown245;
+  a1 = v1->unknown245;
   if ( v1->unknown249 == 1 )
   {
     v18 = 0;
@@ -291,10 +291,10 @@ void sub_F03F2(int a1)
       v4 = v3;
       v3 += 15;
       v5 = AddHiddenField_11438B(v15, a1 + 86 + 15 * v18, v13, v4, &unk_17A061, 40);
-      v6 = (int16_t)v18++;
+      v6 = v18++;
       netScreenState_192680->unknown167[v6] = v5;
     }
-    while ( (int16_t)v18 < 8 );
+    while ( v18 < 8 );
   }
   else if ( v1->unknown249 == 2 )
   {
@@ -307,10 +307,10 @@ void sub_F03F2(int a1)
       v8 = v7;
       v7 += 15;
       v9 = AddHiddenField_11438B(v14, a1 + 96 + 15 * v17, v16, v8, &unk_17A061, 40);
-      v10 = (int16_t)v17++;
+      v10 = v17++;
       netScreenState_192680->unknown167[v10] = v9;
     }
-    while ( (int16_t)v17 < 8 );
+    while ( v17 < 8 );
   }
   else
   {
@@ -347,13 +347,12 @@ int sub_F0678(int a2)
   uint16_t v4; // dx
   int result; // eax
   _BYTE v6[8]; // [esp+0h] [ebp-10h] BYREF
-  int v7; // [esp+8h] [ebp-8h]
-  int v8; // [esp+Ch] [ebp-4h]
+  int16_t v7; // [esp+8h] [ebp-8h]
+  int16_t v8; // [esp+Ch] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = netScreenState_192680->unknown243;
+  a2 = netScreenState_192680->unknown243;
   v7 = a2;
-  LOWORD(v2) = netScreenState_192680->unknown245;
+  v2 = netScreenState_192680->unknown245;
   v8 = v2;
   qmemcpy(v6, BuildColorRamp_8E5C5(1u, 146, 152), sizeof(v6));
   SetFontStyle_120BB5(netScreenState_192680->unknown270, v6);
@@ -421,18 +420,17 @@ int sub_F0801()
 
 
 //----- (000F084F) --------------------------------------------------------
-void sub_F084F(int a2)
+void sub_F084F(int16_t a2)
 {
-  int v2 = 0; // eax
+  int16_t v2 = 0; // eax
   int16_t v3; // cx
   _BYTE v4[8]; // [esp+0h] [ebp-10h] BYREF
   int16_t v5; // [esp+8h] [ebp-8h]
   int16_t v6; // [esp+Ch] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = netScreenState_192680->unknown243;
+  a2 = netScreenState_192680->unknown243;
   v5 = a2;
-  LOWORD(v2) = netScreenState_192680->unknown245;
+  v2 = netScreenState_192680->unknown245;
   v6 = v2;
   qmemcpy(v4, BuildColorRamp_8E5C5(1u, 146, 152), sizeof(v4));
   SetFontStyle_120BB5(1, v4);
@@ -448,7 +446,7 @@ void sub_F084F(int a2)
 
 
 //----- (000F0943) --------------------------------------------------------
-int sub_F0943(int a1)
+int sub_F0943(int16_t a1)
 {
   int16_t v1; // dx
   int result; // eax
@@ -475,7 +473,7 @@ int sub_F0943(int a1)
   int16_t v23; // [esp+1Ch] [ebp-4h]
 
   v3 = netScreenState_192680->unknown243;
-  LOWORD(a1) = netScreenState_192680->unknown245;
+  a1 = netScreenState_192680->unknown245;
   if ( netScreenState_192680->unknown251 == 1 )
   {
     v20 = 0;
@@ -487,10 +485,10 @@ int sub_F0943(int a1)
       v5 = v4;
       v4 += 15;
       v6 = AddHiddenField_11438B(v19, a1 + 116 + 15 * v20, v23, v5, &unk_17A061, 41);
-      v7 = (int16_t)v20++;
+      v7 = v20++;
       netScreenState_192680->unknown167[v7] = v6;
     }
-    while ( (int16_t)v20 < 8 );
+    while ( v20 < 8 );
   }
   else if ( netScreenState_192680->unknown251 == 2 )
   {
@@ -501,12 +499,12 @@ int sub_F0943(int a1)
     do
     {
       v9 = AddHiddenField_11438B(v22, a1 + 115 + 15 * v21, v18, v8, &unk_17A061, 41);
-      v10 = 2 * (int16_t)v21;
+      v10 = 2 * v21;
       v8 += 15;
       ++v21;
       *(_WORD *)((uint8_t*)netScreenState_192680 + v10 + 167) = v9;
     }
-    while ( (int16_t)v21 < 8 );
+    while ( v21 < 8 );
   }
   else
   {
@@ -783,7 +781,7 @@ int16_t ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
 
 
 //----- (000F1075) --------------------------------------------------------
-void sub_F1075(int a1, int a2)
+void sub_F1075(int a1, int16_t a2)
 {
   int16_t v2; // cx
   int16_t v3; // dx
@@ -827,10 +825,10 @@ void sub_F1075(int a1, int a2)
   char v41[4]; // [esp+C8h] [ebp+7Eh] BYREF
 
   v29 = 4;
-  LOWORD(a2) = netScreenState_192680->unknown243;
+  a2 = netScreenState_192680->unknown243;
   v38 = 0;
   v28 = a2;
-  LOWORD(a2) = netScreenState_192680->unknown245;
+  a2 = netScreenState_192680->unknown245;
   ++netScreenState_192680->unknown490;
   v37 = a2;
   v34 = a2;
@@ -864,10 +862,10 @@ void sub_F1075(int a1, int a2)
   if ( v6->unknown272[208] )
   {
     v7 = v5;
-    v5 = (int16_t)v34;
+    v5 = v34;
     FlicDraw_12A478(v28, v34, v7);
   }
-  LOWORD(v5) = *(_WORD *)(netScreenState_192680->unknown39 + 2);
+  v5 = *(_WORD *)(netScreenState_192680->unknown39 + 2);
   v34 += v5;
   v33 = v34;
   if ( netScreenState_192680->unknown272[208] )
@@ -989,7 +987,7 @@ void DrawConfirmStartNetGame_F166E()
   _BYTE *v10; // ebx
   int16_t v11; // si
   type_player *v12; // eax
-  int v13 = 0; // edx
+  int16_t v13 = 0; // edx
   int16_t v14; // ax
   char *v15; // edx
   int v16; // eax
@@ -1005,8 +1003,8 @@ void DrawConfirmStartNetGame_F166E()
   char v26[8]; // [esp+74h] [ebp+5Ah] BYREF
   int v27; // [esp+7Ch] [ebp+62h]
   _BYTE *v28; // [esp+80h] [ebp+66h]
-  int v29; // [esp+84h] [ebp+6Ah]
-  int v30; // [esp+88h] [ebp+6Eh]
+  int16_t v29; // [esp+84h] [ebp+6Ah]
+  int16_t v30; // [esp+88h] [ebp+6Eh]
   int16_t v31; // [esp+8Ch] [ebp+72h]
   char v32; // [esp+90h] [ebp+76h]
   char v33; // [esp+94h] [ebp+7Ah]
@@ -1060,10 +1058,9 @@ void DrawConfirmStartNetGame_F166E()
     v12 = &players_197F98[v11];
     if ( v12->objective == 100 && !v12->eliminated )
     {
-      HIWORD(v13) = HIWORD(((int)(intptr_t)netScreenState_192680));
       LOWORD(v10) = netScreenState_192680->unknown243;
       v14 = v12->color;
-      LOWORD(v13) = netScreenState_192680->unknown245;
+      v13 = netScreenState_192680->unknown245;
       v28 = v10 + 106;
       v31 = v30 + v13;
       sub_F3119(v14, v26, v24, v25);
@@ -1118,7 +1115,7 @@ void DrawConfirmStartNetGame_F166E()
       v22 = GetPlayerNameStr_78477(v11);
       sprintf(v23, "%s (%s)", (char *)((uint8_t *)&players_197F98[v11] + 1), (char *)v22);
       v10 = v23;
-      v31 = (int16_t)v31 + (29 - GetFontHeight_122259()) / 2;
+      v31 = v31 + (29 - GetFontHeight_122259()) / 2;
       Print_1212B3((int16_t)v28, v31, v23);
       if ( v32 )
       {
@@ -1197,7 +1194,7 @@ void sub_F1AF4()
   int v5; // ebx
   char *v6; // eax
   int v7 = 0; // edx
-  int v8; // edx
+  int16_t v8; // edx
   char *v9; // esi
   type_net_screen_state *v10; // eax
   int16_t v11; // ax
@@ -1207,7 +1204,7 @@ void sub_F1AF4()
   int16_t v15; // [esp+70h] [ebp+6Eh]
   int16_t v16; // [esp+74h] [ebp+72h]
   int16_t v17; // [esp+78h] [ebp+76h]
-  int v18; // [esp+7Ch] [ebp+7Ah]
+  int16_t v18; // [esp+7Ch] [ebp+7Ah]
   char v19; // [esp+80h] [ebp+7Eh]
 
   if ( sub_139659() >= 10 )
@@ -1220,22 +1217,21 @@ void sub_F1AF4()
   v18 = 0;
   netScreenState_192680->unknown27 = v1;
   v3 = v1;
-  LOWORD(v1) = *(_WORD *)(v2 + 245);
+  v1 = *(_WORD *)(v2 + 245);
   LOWORD(v2) = *(_WORD *)(v2 + 243);
   v17 = 67;
   FlicDraw_12A478(v2, v1, v3);
   qmemcpy(&unk_1BB598, &unk_183580, 0x40u);
   v4 = &unk_1BB598;
-  while ( (int16_t)v18 < v16 )
+  while ( v18 < v16 )
   {
-    v5 = (int16_t)v18;
+    v5 = v18;
     v19 = 0;
-    v6 = sub_13968A((int16_t)v18);
+    v6 = sub_13968A(v18);
     if ( *v6 )
     {
-      HIWORD(v7) = HIWORD(((int)(intptr_t)netScreenState_192680));
       LOWORD(v4) = netScreenState_192680->unknown243;
-      LOWORD(v7) = netScreenState_192680->unknown245;
+      v7 = netScreenState_192680->unknown245;
       v14 = v4 + 38;
       v8 = v17 + v7;
       strcpy(v12, v6);
@@ -1290,15 +1286,15 @@ int DrawNetSaveSlots_F1CE6()
   int v1; // eax
   int v2; // edx
   int v3; // ebx
-  int v4; // edx
+  int16_t v4; // edx
   int16_t v5; // ax
-  int v6 = 0; // eax
+  int16_t v6 = 0; // eax
   char v7; // dl
   type_net_screen_state *v8; // eax
   int v9; // kr00_4
   int v10; // eax
   int16_t v11; // bx
-  int v12; // edx
+  int16_t v12; // edx
   char *v13; // eax
   int16_t v14; // cx
   int16_t v15; // dx
@@ -1356,11 +1352,10 @@ LABEL_14:
   qmemcpy(&unk_1BB598, &unk_183580, 0x40u);
   do
   {
-    HIWORD(v6) = HIWORD(((int)(intptr_t)netScreenState_192680));
-    LOWORD(v4) = netScreenState_192680->unknown243;
-    LOWORD(v6) = netScreenState_192680->unknown245;
+    v4 = netScreenState_192680->unknown243;
+    v6 = netScreenState_192680->unknown245;
     v28 = v25 + v6 + 2;
-    v24 = (int16_t)v29;
+    v24 = v29;
     v27 = v4 + 38;
     sub_80658(&saveSlotInfo_199699[1 + v29]);
     qmemcpy(v22, (void *)(v26 + dword_192688), 0x19u);
@@ -1441,7 +1436,7 @@ LABEL_14:
       {
         v19 = LbxCacheLoad_127C27(off_17CF22, (int16_t)result, lbxCachePool_193174);
         v20 = v28 + 2;
-        v4 = (int16_t)(v20 + GetFontHeight_122259());
+        v4 = v20 + GetFontHeight_122259();
         result = FlicDraw_12A478(v27 + 380, v4, v19);
       }
     }
@@ -1525,34 +1520,33 @@ void sub_F22D5(int a2)
   int v11; // edi
   int v12; // edx
   int v13; // esi
-  int v14; // ecx
+  int16_t v14; // ecx
   int v15; // eax
   int v16; // eax
   int64_t v17; // rax
-  int v18; // ecx
+  int16_t v18; // ecx
   int v19; // eax
   int v20; // eax
   int16_t v21; // dx
   char *v22; // ebx
   _BYTE v23[120]; // [esp+0h] [ebp-32h] BYREF
   _BYTE v24[8]; // [esp+78h] [ebp+46h] BYREF
-  int v25; // [esp+80h] [ebp+4Eh]
-  int v26; // [esp+84h] [ebp+52h]
-  int v27; // [esp+88h] [ebp+56h]
-  int v28; // [esp+8Ch] [ebp+5Ah]
-  int v29; // [esp+90h] [ebp+5Eh]
-  int v30; // [esp+94h] [ebp+62h]
-  int v31; // [esp+98h] [ebp+66h]
+  int16_t v25; // [esp+80h] [ebp+4Eh]
+  int16_t v26; // [esp+84h] [ebp+52h]
+  int16_t v27; // [esp+88h] [ebp+56h]
+  int16_t v28; // [esp+8Ch] [ebp+5Ah]
+  int16_t v29; // [esp+90h] [ebp+5Eh]
+  int16_t v30; // [esp+94h] [ebp+62h]
+  int16_t v31; // [esp+98h] [ebp+66h]
   int16_t v32; // [esp+9Ch] [ebp+6Ah]
   int v33; // [esp+A0h] [ebp+6Eh]
-  int v34; // [esp+A4h] [ebp+72h]
+  int16_t v34; // [esp+A4h] [ebp+72h]
   int16_t v35; // [esp+A8h] [ebp+76h]
-  int v36; // [esp+ACh] [ebp+7Ah]
-  int v37; // [esp+B0h] [ebp+7Eh]
+  int16_t v36; // [esp+ACh] [ebp+7Ah]
+  int16_t v37; // [esp+B0h] [ebp+7Eh]
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = netScreenState_192680->unknown243;
-  LOWORD(v2) = netScreenState_192680->unknown245;
+  a2 = netScreenState_192680->unknown243;
+  v2 = netScreenState_192680->unknown245;
   v34 = a2;
   v33 = v2;
   SetPageOff_124D41();
@@ -1638,7 +1632,7 @@ void sub_F22D5(int a2)
     v26 = v18 + 5;
     do
     {
-      if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v31] )
+      if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[v31] )
       {
         qmemcpy(v24, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v24));
         SetFontStyle_120BB5(3, v24);
@@ -1654,10 +1648,10 @@ void sub_F22D5(int a2)
       v21 = v36;
       v28 += 15;
       v36 += 15;
-      v22 = &a1200[6 * (int16_t)v31++];
+      v22 = &a1200[6 * v31++];
       PrintRight_1210B7(v35, v21, v22);
     }
-    while ( (int16_t)v31 < 8 );
+    while ( v31 < 8 );
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xF1662 je epilog funkce */
 }
@@ -1666,8 +1660,8 @@ void sub_F22D5(int a2)
 //----- (000F2742) --------------------------------------------------------
 int sub_F2742( int16_t a1)
 {
-  int v1; // esi
-  int v2; // ecx
+  int16_t v1; // esi
+  int16_t v2; // ecx
   int v3; // eax
 
   v1 = netScreenState_192680->unknown243 + 40 + 294 * (a1 % 2);
@@ -1731,13 +1725,13 @@ int sub_F28B4(int a1, int a2)
   int v4; // eax
   int16_t v5; // cx
   int result; // eax
-  int v7; // ecx
-  int v8; // esi
+  int16_t v7; // ecx
+  int16_t v8; // esi
   int v9; // eax
   int v10; // eax
   int64_t v11; // rax
-  int v12; // esi
-  int v13; // ecx
+  int16_t v12; // esi
+  int16_t v13; // ecx
   int v14; // eax
   int v15; // eax
   int16_t v16; // dx
@@ -1750,16 +1744,15 @@ int sub_F28B4(int a1, int a2)
   int16_t v23; // [esp+28h] [ebp-24h]
   int16_t v24; // [esp+2Ch] [ebp-20h]
   int16_t v25; // [esp+30h] [ebp-1Ch]
-  int v26; // [esp+34h] [ebp-18h]
-  int v27; // [esp+38h] [ebp-14h]
+  int16_t v26; // [esp+34h] [ebp-18h]
+  int16_t v27; // [esp+38h] [ebp-14h]
   int16_t v28; // [esp+3Ch] [ebp-10h]
   int16_t v29; // [esp+40h] [ebp-Ch]
   int16_t v30; // [esp+44h] [ebp-8h]
   int16_t v31; // [esp+48h] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = netScreenState_192680->unknown243;
-  LOWORD(v2) = netScreenState_192680->unknown245;
+  a2 = netScreenState_192680->unknown243;
+  v2 = netScreenState_192680->unknown245;
   v27 = a2;
   v26 = v2;
   SetPageOff_124D41();
@@ -1831,7 +1824,7 @@ int sub_F28B4(int a1, int a2)
     v23 = v13 + 15;
     do
     {
-      if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[(int16_t)v28] )
+      if ( (uint16_t)netScreenState_192680->unknown257 == (uint16_t)netScreenState_192680->unknown167[v28] )
       {
         qmemcpy(v19, BuildColorRamp_8E5C5(3u, 146, 154), sizeof(v19));
         SetFontStyle_120BB5(3, v19);
@@ -1847,10 +1840,10 @@ int sub_F28B4(int a1, int a2)
       v16 = v22;
       v23 += 15;
       v22 += 15;
-      v17 = &a1200[6 * (int16_t)v28++];
+      v17 = &a1200[6 * v28++];
       result = PrintRight_1210B7(v21, v16, v17);
     }
-    while ( (int16_t)v28 < 8 );
+    while ( v28 < 8 );
   }
   return result;
 }
@@ -2083,10 +2076,10 @@ int sub_F31BB()
   for ( i = 0; ; ++i )
   {
     result = i;
-    if ( (int16_t)i >= numPlayers_199998 )
+    if ( i >= numPlayers_199998 )
       break;
-    v0 = &players_197F98[(int16_t)i];
-    v3 = 8 * (int16_t)i;
+    v0 = &players_197F98[i];
+    v3 = 8 * i;
     v4 = (uint8_t)byte_10010[v0->color];
     if ( v0->color == 3 )
     {
@@ -2373,7 +2366,7 @@ int sub_F37FC()
 //----- (000F38DC) --------------------------------------------------------
 int16_t sub_F38DC()
 {
-  int v0; // ebx
+  int16_t v0; // ebx
   int16_t i; // dx
   int v2; // eax
 
@@ -2421,7 +2414,7 @@ int sub_F390E(void)
   netScreenState_192680->unknown481 = v9;
   v10 = (480 - (int16_t)(v4 + v6 * v9 + v8)) / 2;
   if ( v10 <= 0 )
-    LOWORD(v10) = 0;
+    v10 = 0;
   netScreenState_192680->unknown245 = v10;
   return sub_F37FC();
 }
@@ -2466,7 +2459,7 @@ void NetGameScreen_F3AE4(int16_t *a1)
   int16_t v3_w; // low word of v3
   int v4; // eax
   int16_t v5; // si
-  int v6; // ecx
+  int16_t v6; // ecx
   int v7; // eax
   type_net_screen_state *v8; // eax
   int v9; // eax
@@ -2694,7 +2687,7 @@ int sub_F3E42(int a1)
   netScreenState_192680->unknown187[2] = v7 + v17;
   v11 = (480 - (int16_t)(v2 + v7 + v17)) / 2;
   if ( v11 <= 0 )
-    LOWORD(v11) = 0;
+    v11 = 0;
   v12 = v11;
   v13 = netScreenState_192680;
   netScreenState_192680->unknown270 = 2;
@@ -2735,7 +2728,7 @@ int sub_F3FC6(int a1)
   netScreenState_192680->unknown43 = LbxCacheLoad_127C27(aMultigmLbx, 29, lbxCachePool_193174);
   netScreenState_192680->unknown143 = LbxReloadNext_126B42(aMultigmLbx, 16, mainPool_192ED4);
   netScreenState_192680->unknown115 = LbxReloadNext_126B42(aMultigmLbx, 257, mainPool_192ED4);
-  LOWORD(v6) = sub_7A54F();
+  v6 = sub_7A54F();
   result = (int)(intptr_t)netScreenState_192680;
   netScreenState_192680->unknown481 = v6;
   return result;
@@ -2972,7 +2965,7 @@ int CheckMultiplayerSave_F4760(void)
   }
   GetAutoFunction_107AF(&v13);
   ClearFields_11C2F0();
-  LOWORD(v4) = sub_11946A(240);
+  v4 = sub_11946A(240);
   sub_F41AD(v4);
   AssignAutoFunction_1191CA(DrawNetSaveSlots_F1CE6, 1);
   netScreenState_192680->unknown270 = 2;
@@ -4422,7 +4415,7 @@ int NetSendMessage_F6816(int a1, uint16_t a2, int a3, unsigned int a4)
           v12 -= 3753;
           if ( *(int16_t *)(v12 + 43) > 0 )
           {
-            LOWORD(v11) = *(_WORD *)(v12 + 43);
+            v11 = *(_WORD *)(v12 + 43);
             if ( (int16_t)v11 != word_1AAF5E )
             {
               sub_1131F0(v11);

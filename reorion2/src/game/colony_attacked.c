@@ -308,7 +308,7 @@ int16_t sub_B4EF6( int16_t a1,
         int16_t *a10,
         _WORD *a11)
 {
-  int v11; // esi
+  int16_t v11; // esi
   int16_t n; // di
   int v13; // eax
   int v14; // eax
@@ -349,8 +349,8 @@ int16_t sub_B4EF6( int16_t a1,
       a2,
       2,
       a4,
-      (int16_t)a5,
-      (int16_t)a6,
+      a5,
+      a6,
       a7,
       a8,
       a9,
@@ -371,7 +371,7 @@ int16_t sub_B4EF6( int16_t a1,
     SetColonyFont_BB04E(3u);
     v23 = GetEString_CDF5C(387);
     /* vlna 122: asm loc_B4FF8 - eax=var_50(=ecx=a4), edx=arg_0+5, ebx=arg_4-var_50, ecx=1Ch */
-    sub_10315D(a4, (int16_t)(a5 + 5), (int16_t)(a6 - a4), 28, v23, 2);
+    sub_10315D(a4, a5 + 5, a6 - a4, 28, v23, 2);
   }
   for ( i = 0; i < 7; ++i )
   {
@@ -389,7 +389,7 @@ int16_t sub_B4EF6( int16_t a1,
             v28 = colonies_192B18[v31].colonists[n] & 0xF;
             v13 = *((int16_t *)v25 + m);
             v30 = 4 * n;
-            if ( v13 == v28 && (uint16_t)GetColonistKind_BCACF(a1, n) == (_WORD)i )
+            if ( v13 == v28 && GetColonistKind_BCACF(a1, n) == (_WORD)i )
             {
               v14 = v30 + (uint8_t*)&colonies_192B18[v31];
               v28 = *(_DWORD *)(v14 + 12) << 23 >> 30;
@@ -415,22 +415,22 @@ int16_t sub_B4EF6( int16_t a1,
                     ++v11;
                     continue;
                   case 1:
-                    v16 = 2 * (int16_t)v11++;
+                    v16 = 2 * v11++;
                     *(_WORD *)(a8 + v16) = n;
                     continue;
                   case 2:
                     goto LABEL_39;
                   case 3:
-                    if ( a4 + ((int16_t)v11 + 1) * (30 - word_182AB9) < *a10 && (_WORD)v11 != *a9 )
+                    if ( a4 + (v11 + 1) * (30 - word_182AB9) < *a10 && (_WORD)v11 != *a9 )
                       goto LABEL_39;
-                    LOWORD(v11) = *(_WORD *)(a8 + 2 * (int16_t)v11);
+                    v11 = *(_WORD *)(a8 + 2 * v11);
                     if ( byte_182978 )
                       DebugPause_6497C();
                     return v11;
                   case 4:
-                    if ( a4 + ((int16_t)v11 + 1) * (30 - word_182AB9) >= GetMouseX_123ABA() || (_WORD)v11 == *a9 )
+                    if ( a4 + (v11 + 1) * (30 - word_182AB9) >= GetMouseX_123ABA() || (_WORD)v11 == *a9 )
                     {
-                      LOWORD(v11) = *(_WORD *)(a8 + 2 * (int16_t)v11);
+                      v11 = *(_WORD *)(a8 + 2 * v11);
                       return v11;
                     }
 LABEL_39:
@@ -454,14 +454,14 @@ LABEL_39:
         if ( !(_WORD)a2 )
         {
           v17 = &colonies_192B18[a1];
-          if ( v17->maxFarms != 0xFF && (int16_t)v11 < v17->maxFarms )
+          if ( v17->maxFarms != 0xFF && v11 < v17->maxFarms )
           {
             sub_C0B09();
-            while ( (int16_t)v11 < colonies_192B18[a1].maxFarms )
+            while ( v11 < colonies_192B18[a1].maxFarms )
             {
               v18 = sub_C0B81();
               v19 = a4 + v11 * (30 - word_182AB9);
-              LOWORD(v11) = v11 + 1;
+              v11 = v11 + 1;
               FlicDraw_12A478(v19, a5, v18);
             }
           }
@@ -480,7 +480,7 @@ LABEL_39:
         {
           v21 = &colonies_192B18[a1];
           if ( v21->maxFarms != 0xFF )
-            LOWORD(v11) = v21->maxFarms;
+            v11 = v21->maxFarms;
         }
       }
       sub_B4E64(a4, a6, v11, 30);
@@ -604,7 +604,7 @@ void sub_B55A3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
    jako sub_B55A3, jen s priznakem 1. IDA z nej udelala JUMPOUT (v portu
    NO-OP) a videla jen dva zasobnikove argumenty; ctyri registrove
    (eax/edx/ebx/ecx) zahodila. */
-void sub_B55C7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6)
+void sub_B55C7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   sub_B55CF(a1, a2, a3, a4, a5, a6, 1);
 }
@@ -613,7 +613,7 @@ void sub_B55C7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int 
 //----- (000B55CF) --------------------------------------------------------
 void sub_B55CF( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, uint8_t a7)
 {
-  int v8; // esi
+  int16_t v8; // esi
   int v9; // ebx
   int v10; // ebx
   int v11; // eax
@@ -633,10 +633,10 @@ void sub_B55CF( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
   int v25; // ebx
   int16_t v26; // ax
   int16_t v27; // cx
-  int v28; // eax
+  int16_t v28; // eax
   int v29; // ebx
   int16_t v30; // cx
-  int v31; // eax
+  int16_t v31; // eax
   int v32; // ebx
   int16_t v33; // cx
   int v34; // ebx
@@ -644,12 +644,12 @@ void sub_B55CF( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
   int16_t v36; // cx
   int v37; // ebx
   int16_t v38; // ax
-  int v39; // esi
+  int16_t v39; // esi
   int16_t v40; // cx
-  int v41; // eax
+  int16_t v41; // eax
   int v42; // ebx
   int16_t v43; // cx
-  int v44; // eax
+  int16_t v44; // eax
   int v45; // ebx
   int16_t v46; // cx
   int v47; // ebx
@@ -868,7 +868,7 @@ LABEL_8:
 void sub_B5ED2( int16_t a1, int16_t a2, int16_t a3, int a4)
 {
   int16_t v4; // ax
-  int v5; // esi
+  int16_t v5; // esi
   int v6; // eax
   int v7; // eax
   int v8; // eax
@@ -884,7 +884,7 @@ void sub_B5ED2( int16_t a1, int16_t a2, int16_t a3, int a4)
     a4 = a3;
   v11 = 50 * a4 / v4;
   v12 = -50 * (a3 - a4) / v4 + 50;
-  v5 = -10 * (v4 - a4) / v4 + 10 + (int16_t)(((a3 - a4) << 6) / v4 - (a3 << 6) / v4);
+  v5 = -10 * (v4 - a4) / v4 + 10 + (((a3 - a4) << 6) / v4 - (a3 << 6) / v4);
   SetWindow_128AB6(0, 0, 639, 479);
   EnableClipping_12B634();
   v6 = LoadColonyGraphic_BBA8E(35);
@@ -944,7 +944,7 @@ void sub_B6099()
   int v6; // edx
   int v7; // edx
   int16_t v8; // [esp+0h] [ebp-Ch] BYREF
-  int v9; // [esp+4h] [ebp-8h] BYREF
+  int16_t v9; // [esp+4h] [ebp-8h] BYREF
   int16_t v10; // [esp+8h] [ebp-4h] BYREF
 
   sub_B62D3();
@@ -1164,7 +1164,7 @@ int GetColonyVegetationPicture_B65D8( int16_t a1, int16_t a2)
 int16_t sub_B6647( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // si
-  int v5; // ecx
+  int16_t v5; // ecx
   int v6; // eax
 
   v4 = Random_1247A0(8u);
@@ -1179,7 +1179,7 @@ int16_t sub_B6647( int16_t a1, int16_t a2, int16_t a3)
 //----- (000B66D0) --------------------------------------------------------
 int16_t sub_B66D0( int16_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
 
   switch ( planets_1930D4[colonies_192B18[a1].planet].climate )
   {
@@ -1251,7 +1251,7 @@ LABEL_19:
 //----- (000B67E4) --------------------------------------------------------
 int16_t sub_B67E4( int16_t a1, int16_t a2)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t v3; // bx
   int v4; // eax
   int16_t v5; // cx
@@ -1279,7 +1279,7 @@ int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4)
 {
   int v4; // edi
   char *v5; // esi
-  int v6; // ecx
+  int16_t v6; // ecx
   int v7; // eax
   int v8 = 0; // esi
   int v9; // edi
@@ -1311,8 +1311,7 @@ int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4)
     v7 = 3 * v21;
     LOWORD(v5) = v13[v7];
     v17 = v5;
-    HIWORD(v8) = HIWORD(v12);
-    LOWORD(v8) = *v12;
+    v8 = *v12;
     v5 = &v17[v8];
     LOWORD(v4) = v13[v7 + 2];
     v18 = v5;
@@ -1322,7 +1321,7 @@ int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4)
     v15 = v9;
     v16 = 29 * (int16_t)v5;
     v4 = v16 + v9;
-    if ( (uint8_t)byte_19E57C[v4 + v13[v7 + 2]] == *a3 && Random_1247A0((int16_t)++v6) == 1 )
+    if ( (uint8_t)byte_19E57C[v4 + v13[v7 + 2]] == *a3 && Random_1247A0(++v6) == 1 )
     {
       v20 = v18;
       v23 = v5;
@@ -1388,7 +1387,7 @@ void sub_B6977()
 
   v0 = GetStarPlanet_79C54(word_199830, word_199832);
   v15 = 0;
-  sub_BA96D((uint16_t)planets_1930D4[v0].colony);
+  sub_BA96D(planets_1930D4[v0].colony);
   sub_B6932();
   while ( 1 )
   {
@@ -1398,7 +1397,7 @@ void sub_B6977()
       {
         v1 = sub_B67E4(v15, i);
         v2 = GetStarPlanet_79C54(word_199830, word_199832);
-        v3 = sub_BA96D((uint16_t)planets_1930D4[v2].colony);
+        v3 = sub_BA96D(planets_1930D4[v2].colony);
         if ( (int)(Random_1247A0(7u) - 2) < v1 || !v1 && Random_1247A0(v3 + 2) )
         {
           v4 = 29 * i + 203 * v15;
@@ -1807,7 +1806,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
 //----- (000B771D) --------------------------------------------------------
 int16_t sub_B771D( uint8_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
   int i; // dx
 
   result = 0;
@@ -1834,7 +1833,7 @@ int16_t sub_B774D()
 //----- (000B776D) --------------------------------------------------------
 int16_t sub_B776D( uint8_t a1)
 {
-  int v2; // [esp+0h] [ebp-4h]
+  int16_t v2; // [esp+0h] [ebp-4h]
 
   v2 = 25624818;
   return *((_WORD *)&v2 + a1);
@@ -1902,7 +1901,7 @@ void sub_B7825()
     while ( !v5 )
     {
       sub_B88B2(i);
-      if ( !--v4 || (int16_t)sub_B877D(i) == -1 )
+      if ( !--v4 || sub_B877D(i) == -1 )
         v5 = 1;
     }
     sub_B7B92(i);
@@ -2031,7 +2030,7 @@ void sub_B7ACC()
 int16_t sub_B7B1C(type_ground_soldier *a1)
 {
   type_ground_soldier *v1; // edx
-  int v2; // ebx
+  int16_t v2; // ebx
 
   v2 = 0;
   for ( v1 = a1; v1 < &groundSoldiers_19EB94[a1->side][40]; ++v1 )
@@ -2047,7 +2046,7 @@ int16_t sub_B7B1C(type_ground_soldier *a1)
 int16_t sub_B7B57(type_ground_soldier *a1)
 {
   type_ground_soldier *v1; // edx
-  int v2; // ebx
+  int16_t v2; // ebx
 
   v2 = 0;
   for ( v1 = a1; v1 < &groundSoldiers_19EB94[a1->side][40]; ++v1 )
@@ -2633,7 +2632,7 @@ type_ground_soldier *sub_B86F6( uint8_t a1)
 //----- (000B8732) --------------------------------------------------------
 int16_t sub_B8732( int16_t a1, uint8_t a2)
 {
-  int v4; // edx
+  int16_t v4; // edx
   int i; // bx
 
   v4 = 0;
@@ -2655,7 +2654,7 @@ int16_t sub_B877D( uint8_t a1)
   army = a1 ? dword_19F37C : dword_19F378;
   for ( i = 0; i < 4; ++i )
   {
-    if ( (int16_t)sub_B8732(i, a1) < army->troops[i] )
+    if ( sub_B8732(i, a1) < army->troops[i] )
       return i;
   }
   return -1;
@@ -2751,7 +2750,7 @@ int sub_B896D(int16_t a1, type_ground_army *a3)
   int16_t v24; // [esp+0h] [ebp-218h]
   _BYTE v25[500]; // [esp+4h] [ebp-214h] BYREF
   int v26; // [esp+1F8h] [ebp-20h]
-  int v27; // [esp+1FCh] [ebp-1Ch]
+  int16_t v27; // [esp+1FCh] [ebp-1Ch]
   int v28; // [esp+200h] [ebp-18h]
   int16_t v30; // [esp+208h] [ebp-10h]
   int16_t v31; // [esp+20Ch] [ebp-Ch]
@@ -2777,7 +2776,7 @@ int sub_B896D(int16_t a1, type_ground_army *a3)
     {
       v26 = a3->owner;
       v28 = GetJobIcon_BB723(v26, v31, players_197F98[v26].picture);
-      SetPlayerColorFont_BAF3C(1u, (uint8_t)dword_19F378->owner);
+      SetPlayerColorFont_BAF3C(1u, dword_19F378->owner);
       v19 = a3->strength[i] - (g_orion150 ? 0 : a3->bonus.difficultyBonus);   /* 1.50 B89EF: nop */
       v8 = (char *)GetEString_CDF5C(13);
       v9 = v32;
@@ -2809,7 +2808,7 @@ int sub_B896D(int16_t a1, type_ground_army *a3)
         v16 = (char *)GetEString_CDF5C(14);
         sprintf(v25, v16, v18, (char *)(intptr_t)v22);
       }
-      v27 = (int16_t)(185 - 9 * (v33 + 1));
+      v27 = 185 - 9 * (v33 + 1);
       v13 = (v4 + 1) * (261 / (v32 + 1));
       v26 = v13 + v24;
       v14 = 185 - 9 * ++v33;
@@ -2841,7 +2840,7 @@ void DrawAttackSummary_B8BC7()
   {
     ShadeRect_1298DE(2, 41, 259, 184);
     FlicDraw_12A478(1, 40, dword_19F36C);
-    SetPlayerColorFont_BAF3C(2u, (uint8_t)dword_19F378->owner);
+    SetPlayerColorFont_BAF3C(2u, dword_19F378->owner);
     v0 = GetEString_CDF5C(187);
     PrintCentered_1210FD(130, 11 * v1++ + 50, v0);
     sub_B8DBE(dword_19F378, &v1);
@@ -2862,7 +2861,7 @@ void DrawDefenseSummary_B8C8B()
   {
     ShadeRect_1298DE(379, 41, 638, 184);
     FlicDraw_12A478(378, 40, dword_19F36C);
-    SetPlayerColorFont_BAF3C(2u, (uint8_t)dword_19F37C->owner);
+    SetPlayerColorFont_BAF3C(2u, dword_19F37C->owner);
     v0 = GetEString_CDF5C(256);
     PrintCentered_1210FD(508, 11 * v1++ + 50, v0);
     sub_B8DBE(dword_19F37C, &v1);
@@ -2888,7 +2887,7 @@ int PrintGroundCombatLine_B8D4A(int a1, int16_t a2, _WORD *a3, type_ground_army 
   v5 = (char *)GetEString_CDF5C(75);
   sprintf(v9, v5, &unk_179DC6, a1, &unk_179DC3, a2);
   v6 = 11 * *a3 + 50;   /* B8D5D imul dx, [ebx], 0Bh / B8D70 add edx, 32h: sprintf_ keeps edx */
-  result = PrintWrappedTextAltEx_103BC4(v4 + 9, (int16_t)v6, 243, (int)v9, 0);
+  result = PrintWrappedTextAltEx_103BC4(v4 + 9, v6, 243, (int)v9, 0);
   ++*a3;
   return result;
 }

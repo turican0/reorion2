@@ -32,7 +32,7 @@ int16_t RandomWeightedIndexBytes_FE8DA(const uint8_t *a1, int16_t a2)
   int16_t i; // dx
   int v6; // ebx
   uint16_t v8; // bx
-  int j; // edx
+  int16_t j; // edx
   uint8_t *v10; // eax
 
   v4 = 0;
@@ -46,7 +46,7 @@ int16_t RandomWeightedIndexBytes_FE8DA(const uint8_t *a1, int16_t a2)
   v8 = Random_1247A0(v4);
   for ( j = 0; ; ++j )
   {
-    v10 = (uint8_t *)&a1[(int16_t)j];
+    v10 = (uint8_t *)&a1[j];
     if ( *v10 >= v8 )
       break;
     v8 -= *v10;
@@ -101,7 +101,7 @@ int16_t sub_FE96F(int a1, int16_t a2)
   int16_t i; // dx
   int v6; // ebx
   unsigned int v8; // ebx
-  int j; // edx
+  int16_t j; // edx
   unsigned int *v10; // eax
 
   v4 = 0;
@@ -115,7 +115,7 @@ int16_t sub_FE96F(int a1, int16_t a2)
   v8 = Random_1247A0(v4);
   for ( j = 0; ; ++j )
   {
-    v10 = (unsigned int *)(a1 + 4 * (int16_t)j);
+    v10 = (unsigned int *)(a1 + 4 * j);
     if ( v8 <= *v10 )
       break;
     v8 -= *v10;
@@ -182,7 +182,7 @@ void ShuffleDwordArray_FEA3C(int a1, int16_t a2)
 
 
 //----- (000FEA82) --------------------------------------------------------
-void sub_FEA82(_BYTE *a1, int16_t a2, int a3)
+void sub_FEA82(_BYTE *a1, int16_t a2, int16_t a3)
 {
   int16_t i; // ebx
   void *v4; // esi
@@ -219,10 +219,10 @@ void sub_FEA82(_BYTE *a1, int16_t a2, int a3)
     v8 = i + Random_1247A0(v5 - i) - 1;
     if ( (_WORD)i != (_WORD)v8 )
     {
-      qmemcpy(v7, (void *)((int16_t)a2 * i + v6), (int16_t)a2);
-      v4 = (void *)((int16_t)a2 * v8 + v6);
-      qmemcpy((void *)((int16_t)a2 * i + v6), v4, (int16_t)a2);
-      qmemcpy(v4, v7, (int16_t)a2);
+      qmemcpy(v7, (void *)(a2 * i + v6), a2);
+      v4 = (void *)(a2 * v8 + v6);
+      qmemcpy((void *)(a2 * i + v6), v4, a2);
+      qmemcpy(v4, v7, a2);
     }
   }
 }
@@ -754,7 +754,7 @@ int16_t GetShipSpeed_FF496(int a1)
   if ( *(char *)(a1 + 99) >= 8 )
     return 255;
   v2 = 3753 * *(char *)(a1 + 99);
-  LOWORD(v2) = *(_WORD *)((uint8_t*)players_197F98 + v2 + 804);
+  v2 = *(_WORD *)((uint8_t*)players_197F98 + v2 + 804);
   if ( (uint16_t)GetBit_1276F0(a1 + 23, 0xBu) )
     return (3 * (int16_t)v2 + 1) / 2;
   return v2;
@@ -941,7 +941,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int16_t a2, _BYTE *a3)
   int v36; // [esp+34h] [ebp-28h]
   int16_t v37; // [esp+38h] [ebp-24h]
   int v38; // [esp+3Ch] [ebp-20h]
-  int v39; // [esp+40h] [ebp-1Ch] BYREF
+  int16_t v39; // [esp+40h] [ebp-1Ch] BYREF
   int16_t v40; // [esp+44h] [ebp-18h]
   int16_t v41; // [esp+48h] [ebp-14h]
   int16_t v42; // [esp+4Ch] [ebp-10h] BYREF
@@ -978,7 +978,7 @@ char CalcFleetTravel_FF799(int16_t *a1, int16_t a2, _BYTE *a3)
     && !(g_orion150 && ships_197F9C[v5].status == 1)   /* 1.50 0FF830, FF82E: sub_1E3786 */
     && v35 < 8 && !players_197F98[v35].traits[29] )
   {
-    LOWORD(v9) = IsEvent9Active_233FA();
+    v9 = IsEvent9Active_233FA();
     if ( (_WORD)v9 )
     {
       a3[13] = 1;
@@ -1098,7 +1098,7 @@ LABEL_55:
     v27 = v37 + v33;
     if ( a3[11] )
       v27 += 3;
-    while ( (int16_t)v39 != v30 || v42 != v31 )
+    while ( v39 != v30 || v42 != v31 )
     {
       if ( v37 )
         v21 = 0;
@@ -1108,7 +1108,7 @@ LABEL_55:
       else
         v21 = &v44;
       ++v32;
-      sub_EBB0C(v35, v39, v42, a2, v27, (int16_t *)&v39, (int16_t *)&v42, v21, v45);
+      sub_EBB0C(v35, v39, v42, a2, v27, &v39, (int16_t *)&v42, v21, v45);
     }
     a3[4] = v32;
   }
@@ -1146,11 +1146,11 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
   type_star *v4; // ebx
   type_star *v5; // esi
   int v6; // esi
-  int v7; // eax
+  int16_t v7; // eax
   char v8; // ch
-  int v9; // eax
+  int16_t v9; // eax
   int16_t v9_w; // low word of v9
-  int v12; // [esp+8h] [ebp-1Ch] BYREF
+  int16_t v12; // [esp+8h] [ebp-1Ch] BYREF
   int16_t v13; // [esp+Ch] [ebp-18h]
   uint16_t v14; // [esp+10h] [ebp-14h]
   uint16_t v15; // [esp+14h] [ebp-10h]
@@ -1168,7 +1168,7 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
     return 1;
   }
   v7 = 3753 * a1;
-  LOWORD(v7) = players_197F98[a1].unknown1420[20];
+  v7 = players_197F98[a1].unknown1420[20];
   v13 = v7;
   v8 = 0;
   v9 = a1;
@@ -1189,7 +1189,7 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
   }
   if ( !(_WORD)v13 )
     return -1;
-  LOWORD(v9) = v4->x;
+  v9 = v4->x;
   v12 = v9;
   v9_w = v4->y;
   v16 = v9_w;
@@ -1201,7 +1201,7 @@ int sub_FFBD6( int16_t a1, int16_t a2, int16_t a3)
   while ( (_WORD)v12 != v15 || (_WORD)v16 != v14 )
   {
     ++v6;
-    sub_EBB0C(a1, v12, v16, a3, v13, (int16_t *)&v12, (int16_t *)&v16, v18, v17);
+    sub_EBB0C(a1, v12, v16, a3, v13, &v12, (int16_t *)&v16, v18, v17);
   }
   return v6;
 }
@@ -1647,7 +1647,7 @@ int16_t UpdatePlayerDriveSpeeds_10038C()
     i -= 3753;
     sub_10034D(i);
     *(_BYTE *)(i + 1439) = GetBestDrive_56726((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
-    LOWORD(v0) = GetPlayerDriveSpeed_57597((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
+    v0 = GetPlayerDriveSpeed_57597((int)((uint8_t*)i - (uint8_t*)players_197F98) / 3753);
   }
   return v0;
 }
@@ -1658,7 +1658,7 @@ int sub_1003F2(int a1, int a2)
 {
   uint8_t v2; // al
 
-  LOWORD(a2) = *(_WORD *)(a1 + 101);
+  a2 = *(_WORD *)(a1 + 101);
   v2 = *(_BYTE *)(a1 + 100);
   if ( v2 )
   {
@@ -1688,7 +1688,7 @@ void sub_10041C( int16_t a1)
   int16_t v10; // [esp-14h] [ebp-34h]
   char *v11; // [esp-8h] [ebp-28h]
   int v13; // [esp+8h] [ebp-18h]
-  int v14; // [esp+Ch] [ebp-14h] BYREF
+  int16_t v14; // [esp+Ch] [ebp-14h] BYREF
   int16_t i; // [esp+10h] [ebp-10h] BYREF
   int16_t v16; // [esp+14h] [ebp-Ch]
   _BYTE v17[4]; // [esp+18h] [ebp-8h] BYREF
@@ -1718,13 +1718,13 @@ void sub_10041C( int16_t a1)
       v6 = (int16_t)v5->x;
       v7 = (int16_t)v5->y;
       v13 = v7;
-      LOWORD(v7) = v1->x;
+      v7 = v1->x;
       v14 = v7;
       v16 = 0;
       v7_w = v1->y;
       for ( i = v7_w;
-            (int16_t)v14 != v6 || i != v13;
-            sub_EBB0C(v9, v14, i, v4, v10, (int16_t *)&v14, (int16_t *)&i, v11, v17) )
+            v14 != v6 || i != v13;
+            sub_EBB0C(v9, v14, i, v4, v10, &v14, (int16_t *)&i, v11, v17) )
       {
         if ( v1->groupHasNavigator
           || g_orion150 && *Hook150_Eseg(0x23F0B1) == 1 && (v1->damagedSpecials[0] & 1) )   /* 1.50 1004CE: sub_1E3852 */
@@ -2035,7 +2035,7 @@ char sub_1009C3(int a1, int8_t a2)
 //----- (00100A3E) --------------------------------------------------------
 int16_t sub_100A3E(_BYTE *a1)
 {
-  int v1; // edx
+  int16_t v1; // edx
 
   v1 = 0;
   if ( a1[322] == 3 )
@@ -2057,8 +2057,8 @@ int16_t sub_100A3E(_BYTE *a1)
 //----- (00100A83) --------------------------------------------------------
 _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
 {
-  int v4; // ebx
-  int v5; // edi
+  int16_t v4; // ebx
+  int16_t v5; // edi
   _BYTE *v6; // ebx
   int v7; // edi
   int v8; // eax
@@ -2075,7 +2075,7 @@ _BYTE *sub_100A83(_BYTE *a1, _WORD *a2, _WORD *a3)
   v5 = (char)a1[2216];
   v14 = 0;
   v17 = 0;
-  v13 = v4 + v5 + (int16_t)sub_100A3E(a1);
+  v13 = v4 + v5 + sub_100A3E(a1);
   v6 = (uint8_t*)leaders_1930DC + 3953;
   while ( (unsigned int)v6 > ((int)(intptr_t)leaders_1930DC) )
   {
@@ -2273,7 +2273,7 @@ void sub_100D19(type_player *a1)
   v27 = numPlayers_199998;
   while ( v28 > 0 )
   {
-    v22 = (int16_t)--v28;
+    v22 = --v28;
     v3 = GetSpyCount_1026CF(v28, v33);
     v32 = v3;
     v2 += GetSpyCount_1026CF(v33, v28);
@@ -2555,7 +2555,7 @@ int sub_10130A( int16_t a1, int16_t a2, int a3)
   int16_t v12; // [esp-8h] [ebp-44h]
   type_net_event ev = {0};
   unsigned int v22; // [esp+20h] [ebp-1Ch]
-  int v23; // [esp+24h] [ebp-18h]
+  int16_t v23; // [esp+24h] [ebp-18h]
   int v24; // [esp+28h] [ebp-14h]
   int v26; // [esp+30h] [ebp-Ch]
   int16_t v27; // [esp+34h] [ebp-8h]

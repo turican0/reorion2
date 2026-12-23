@@ -410,7 +410,7 @@ void InitTechTables_5E1E3(int a1)
   do
   {
     v22 = 13 * (int16_t)v21;
-    LOWORD(v22) = techs_17E079[(int16_t)v21].field;
+    v22 = techs_17E079[(int16_t)v21].field;
     if ( (_WORD)v22 )
     {
       v20 = (int16_t)v22;
@@ -675,7 +675,7 @@ void sub_5E55F( int16_t a1)
               {
                 if ( k >= 6 )
                 {
-                  v24 = (int16_t)sub_FD335(a1);
+                  v24 = sub_FD335(a1);
                   v31 = techs_17E079[v24].field;
                   v25 = &players_197F98[a1];
                   v25->researchTopics[v31] = 3;
@@ -733,7 +733,7 @@ void sub_5E55F( int16_t a1)
 //----- (0005EAE9) --------------------------------------------------------
 int sub_5EAE9(int16_t a1)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int v2; // ecx
   int v3; // eax
   int result; // eax
@@ -741,11 +741,11 @@ int sub_5EAE9(int16_t a1)
   v1 = a1;
   v2 = a1;
   v3 = GetBestDrive_56726(a1);
-  LOWORD(v3) = driveTypes_17FE70[(int16_t)v3].combatSpeed[2];
+  v3 = driveTypes_17FE70[(int16_t)v3].combatSpeed[2];
   result = 5 * v3;
-  if ( (int16_t)v1 < 8 )
+  if ( v1 < 8 )
   {
-    LOWORD(v1) = (int8_t)players_197F98[v2].traits[6];
+    v1 = (int8_t)players_197F98[v2].traits[6];
     result += v1;
     if ( players_197F98[v2].traits[29] )
       result += 20;

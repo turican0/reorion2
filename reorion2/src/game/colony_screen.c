@@ -288,15 +288,15 @@ void sub_B9A8C()
 //----- (000B9AD7) --------------------------------------------------------
 int16_t FindPickedColonist_B9AD7( int16_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
   type_colony *v3; // edx
 
   for ( result = 0; ; ++result )
   {
     v3 = &colonies_192B18[a1];
-    if ( (int16_t)result >= v3->population )
+    if ( result >= v3->population )
       break;
-    if ( (*((uint8_t*)v3 + 4 * (int16_t)result + 13) & 2) == 0 )
+    if ( (*((uint8_t*)v3 + 4 * result + 13) & 2) == 0 )
       return result;
   }
   return -1;
@@ -306,7 +306,7 @@ int16_t FindPickedColonist_B9AD7( int16_t a1)
 //----- (000B9B0F) --------------------------------------------------------
 int16_t sub_B9B0F( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t i; // ax
   type_colony *v4; // ebx
 
@@ -334,7 +334,7 @@ void sub_B9B49(int16_t a1, int16_t a2)
   int16_t v8; // ax
   type_colony *v9; // eax
 
-  if ( word_182974 != -1 && !redrawBackground_182ACA && (int16_t)FindPickedColonist_B9AD7(word_182974) != -1 && !sub_7A7F6() && byte_182976 != 1 )
+  if ( word_182974 != -1 && !redrawBackground_182ACA && FindPickedColonist_B9AD7(word_182974) != -1 && !sub_7A7F6() && byte_182976 != 1 )
   {
     sub_1172FC();
     sub_11E718();
@@ -444,16 +444,16 @@ int64_t sub_B9DA2( int16_t a1, int16_t a2, int a3)
   if ( language_199CAE == 4 )
   {
     v4 = sub_BB147(GetColonistKind_BCACF(a1, a2));
-    v5 = sub_BB121((uint8_t)((v3 << 21) >> 31));
+    v5 = sub_BB121((v3 << 21) >> 31);
     v6 = sub_BAE1A(a1, a2);
-    v7 = GetJobName_BB0F0((int16_t)((v3 << 23) >> 30));
+    v7 = GetJobName_BB0F0((v3 << 23) >> 30);
     return sprintf((char *)(intptr_t)a3, (char *)(intptr_t)GetEString_CDF5C(76), (char *)(intptr_t)v7,
                    (char *)(intptr_t)v6, (char *)(intptr_t)v5, (char *)(intptr_t)v4);
   }
-  v7 = GetJobName_BB0F0((int16_t)((v3 << 23) >> 30));
+  v7 = GetJobName_BB0F0((v3 << 23) >> 30);
   v4 = sub_BB147(GetColonistKind_BCACF(a1, a2));
   v6 = sub_BAE1A(a1, a2);
-  v5 = sub_BB121((uint8_t)((v3 << 21) >> 31));
+  v5 = sub_BB121((v3 << 21) >> 31);
   return sprintf((char *)(intptr_t)a3, (char *)(intptr_t)GetEString_CDF5C(76), (char *)(intptr_t)v5,
                  (char *)(intptr_t)v6, (char *)(intptr_t)v4, (char *)(intptr_t)v7);
 }
@@ -844,7 +844,7 @@ char sub_BA5DA_131( int16_t a1, int16_t a2, int16_t a3)
 //----- (000BA8BF) --------------------------------------------------------
 int16_t sub_BA8BF( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t i; // ax
   int v4; // ebx
 
@@ -876,7 +876,7 @@ int sub_BA90B( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 int16_t sub_BA96D( int16_t a1)
 {
   int16_t v2; // dx
-  int result; // eax
+  int16_t result; // eax
 
   v2 = 1;
   result = 0;
@@ -996,7 +996,7 @@ void sub_BABA4(int16_t a1, int16_t a2, int16_t a3)
   int16_t v5; // si
   char v6; // bl
   _BYTE v7[32]; // [esp+0h] [ebp-24h] BYREF
-  int v8; // [esp+20h] [ebp-4h]
+  int16_t v8; // [esp+20h] [ebp-4h]
 
   qmemcpy(v7, &word_BA71A, 0x1Fu);
   if ( a3 != word_182C1D )
@@ -1254,7 +1254,7 @@ void sub_BAFC9( int8_t a1, uint8_t a2)
       {
 LABEL_8:
         SetFontColors2_120EB9((int)&unk_182C26);
-        SetFontColors3_120F07((int)&unk_182C46 + 8 * (uint8_t)a2);   /* wave 184: BB010 jmp BAFBA */
+        SetFontColors3_120F07((int)&unk_182C46 + 8 * a2);   /* wave 184: BB010 jmp BAFBA */
         return;
       }
       v3 = &unk_182C3E;
@@ -1416,7 +1416,7 @@ int AbortColonistDrag_BB2CB(void)
   int v2; // eax
   int16_t v3; // eax
 
-  result = (int16_t)FindPickedColonist_B9AD7(curColony_19F7A8);
+  result = FindPickedColonist_B9AD7(curColony_19F7A8);
   if ( (int16_t)result != -1 )
   {
     if ( byte_182ABB == 1 )
@@ -1455,7 +1455,7 @@ int16_t sub_BB39F( int16_t a1)
   int16_t v3; // [esp+0h] [ebp-8h] BYREF
   int16_t v4; // [esp+4h] [ebp-4h] BYREF
 
-  LOWORD(v1) = sub_BBD37(a1, &v3, &v4);
+  v1 = (int16_t)(sub_BBD37(a1, &v3, &v4));
   if ( (_BYTE)v1 )
   {
     v1 = 24 * v3;
@@ -1972,7 +1972,7 @@ int sub_BBB9F( int16_t a1)
 //----- (000BBBBA) --------------------------------------------------------
 int16_t sub_BBBBA( int16_t a1)
 {
-  int v1; // edx
+  int16_t v1; // edx
 
   v1 = -1;
   if ( a1 >= 0xEu )
@@ -2203,7 +2203,7 @@ void sub_BBDC9()
 //----- (000BBF5E) --------------------------------------------------------
 int16_t sub_BBF5E()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t v1; // bx
   int16_t i; // cx
   int v3; // eax
@@ -2517,7 +2517,7 @@ int sub_BC30B(int16_t a1, char a2)
           {
             v10 = v24 - j;
             if ( v10 < 0 )
-              LOWORD(v10) = 0;
+              v10 = 0;
             if ( (int16_t)v10 <= 5 )
               v11 = v10;
             else
@@ -2711,7 +2711,7 @@ int16_t sub_BC866(int a1, int a2, int a3)
 //----- (000BC8A6) --------------------------------------------------------
 int16_t sub_BC8A6(int16_t a1, int a2)
 {
-  int v3; // eax
+  int16_t v3; // eax
 
   v3 = 6 * a2;
   if ( a2 % 2 )
@@ -2792,7 +2792,7 @@ int16_t sub_BC972( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a6)
       if ( v9 < 0xE || v9 != a4 )
         continue;
     }
-    if ( ((uint16_t)GetColonistKind_BCACF(a1, i) == a3 || a3 == -1)
+    if ( (GetColonistKind_BCACF(a1, i) == a3 || a3 == -1)
       && (colonies_192B18[a1].colonists[i] << 23 >> 30 == a2 || a2 == -1)
       && (colonies_192B18[a1].colonists[i] << 21 >> 31 == a6 || a6 == -1)
       && (*(361 * a1 + (uint8_t*)colonies_192B18 + 4 * i + 13) & 2) != 0 )
@@ -2827,7 +2827,7 @@ int sub_BCB07(int16_t a1)
            a1,
            0,
            310,
-           (int16_t)(30 * a1 + 62),
+           30 * a1 + 62,
            510,
            1,
            (int)&unk_19F888 + 84 * a1,
@@ -2864,7 +2864,7 @@ int16_t sub_BCBA0(int16_t a1)
            a1,
            3,
            310,
-           (int16_t)(30 * a1 + 62),
+           30 * a1 + 62,
            510,
            1,
            (int)&unk_19F888 + 84 * a1,
@@ -2884,7 +2884,7 @@ int16_t sub_BCBE6(int16_t a1)
            a1,
            4,
            310,
-           (int16_t)(30 * a1 + 62),
+           30 * a1 + 62,
            510,
            1,
            (int)&unk_19F888 + 84 * a1,
@@ -3041,7 +3041,7 @@ int sub_BCEA2(int a1, int a2, unsigned int a4)
   int v24; // [esp+1FCh] [ebp-14h]
   unsigned int v25; // [esp+200h] [ebp-10h]
   char *v26; // [esp+204h] [ebp-Ch]
-  int v27; // [esp+208h] [ebp-8h]
+  int16_t v27; // [esp+208h] [ebp-8h]
   int16_t v28; // [esp+20Ch] [ebp-4h]
 
   v22 = a1;   /* wave 181: v22 saved by the prologue (push eax) */
@@ -3266,7 +3266,7 @@ void sub_BD3E3()
   if ( redrawBackground_182ACA )
   {
     ShadeRect_1298DE(0, 0, 640, 150);
-    if ( (int16_t)FindPickedColonist_B9AD7(curColony_19F7A8) == -1 )
+    if ( FindPickedColonist_B9AD7(curColony_19F7A8) == -1 )
       v0 = 3;
     else
       v0 = 4;
@@ -3654,13 +3654,13 @@ int sub_BDC18( int16_t a1, int16_t a2)
 int16_t GetColonyBuildTurns_BDC93( int16_t a1)
 {
   int v1; // edx
-  int result; // eax
+  int16_t result; // eax
 
   v1 = a1;
   result = CanCompleteBuildItem_E0FA4(&colonies_192B18[v1]);
   if ( colonies_192B18[v1].boughtProgress )
     return 1;
-  if ( (int16_t)result == -1 )
+  if ( result == -1 )
     return 10000;
   return result;
 }
@@ -3915,7 +3915,7 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
     v11 = 2 * i;
     if ( *(int16_t *)((char *)word_19F984 + v11) == (int16_t)*a2 )
     {
-      LOWORD(v11) = word_19F99C[i];
+      v11 = word_19F99C[i];
       word_182AC0 = v11;
     }
   }
@@ -4158,7 +4158,7 @@ LABEL_21:
       v12 = *a1;
       if ( v12 == -word_19F71C[v5] || v12 == -word_182ACF[0] && sub_BC768(v23, v22, v3, v20) && dword_182AFD[v21 / 4] )
       {
-        LOWORD(v8) = dword_182AFD[6 * v3 + v20];
+        v8 = (int16_t)(dword_182AFD[6 * v3 + v20]);
         v13 = (_WORD)v8 != 3 && (_WORD)v8 != 14 && (_WORD)v8 != 40 && (_WORD)v8 != 41;
         if ( v13 && (_WORD)v8 != 8 )
         {
@@ -4213,7 +4213,7 @@ void sub_BE896( int16_t a1, int16_t a2)
 
 
 //----- (000BE960) --------------------------------------------------------
-void sub_BE960( int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
+void sub_BE960( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5)
 {
   int16_t v7; // bx
   int16_t v8; // si
@@ -4225,7 +4225,7 @@ void sub_BE960( int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
   int16_t v14; // [esp+8h] [ebp-10h] BYREF
   int16_t v15; // [esp+Ch] [ebp-Ch] BYREF
   int16_t v16; // [esp+10h] [ebp-8h] BYREF
-  int v17; // [esp+14h] [ebp-4h]
+  int16_t v17; // [esp+14h] [ebp-4h]
 
   v17 = a4;
   v7 = a1;
@@ -4658,7 +4658,7 @@ char *sub_BF399()
     v0 = (_BYTE *)GetEString_CDF5C(12);
     word_182ADF = AddHiddenField_11438B(0, 0, 639, 19, v0, 40);
   }
-  result = (char *)(int16_t)FindPickedColonist_B9AD7(curColony_19F7A8);
+  result = (char *)FindPickedColonist_B9AD7(curColony_19F7A8);
   if ( (int16_t)result == -1 || !byte_182AC9 )
   {
     word_182AE5 = -1000;
@@ -5029,7 +5029,7 @@ LABEL_4:
         return 0;
       }
       v9 = GetStarPlanet_79C54(dword_19F82C, i);
-      MovePickedColonists_B9E94((uint16_t)planets_1930D4[v9].colony, -1);
+      MovePickedColonists_B9E94(planets_1930D4[v9].colony, -1);
       word_19994C = 0;
       DeactivateAutoFunction_119281();
       redrawBackground_182ACA = 1;
@@ -5328,27 +5328,26 @@ LABEL_4:
 
 
 //----- (000C01FC) --------------------------------------------------------
-int16_t sub_C01FC(int result, int16_t a2)
+int16_t sub_C01FC(int16_t result, int16_t a2)
 {
   int16_t v2; // bx
   type_colony *v4; // edx
 
-  result = (int16_t)result;   /* wave 185: the original reads only the low word */
   v2 = result;
   do
   {
     if ( a2 )
     {
       if ( (--result & 0x8000u) != 0 )
-        LOWORD(result) = numColonies_199996;
+        result = numColonies_199996;
     }
     else
     {
-      result = ((int16_t)result + 1) % numColonies_199996;
+      result = (result + 1) % numColonies_199996;
     }
-    v4 = &colonies_192B18[(int16_t)result];
+    v4 = &colonies_192B18[result];
   }
-  while ( ((uint8_t)colonies_192B18[v2].owner != (uint8_t)v4->owner || (uint8_t)v4->isOutpost) && (int16_t)result != v2 );
+  while ( ((uint8_t)colonies_192B18[v2].owner != (uint8_t)v4->owner || (uint8_t)v4->isOutpost) && result != v2 );
   return result;
 }
 
@@ -5513,7 +5512,7 @@ int16_t ColonyScreen_C058A(int16_t *a2)
   int v17; // eax
   int v18; // edx
   type_colony *v19; // eax
-  int v20; // [esp+0h] [ebp-10h] BYREF
+  int16_t v20; // [esp+0h] [ebp-10h] BYREF
   char *v21; // [esp+4h] [ebp-Ch] BYREF
   _BOOL1 v22; // [esp+8h] [ebp-8h]
   char v23; // [esp+Ch] [ebp-4h]
@@ -5618,13 +5617,13 @@ int16_t ColonyScreen_C058A(int16_t *a2)
       v20 = GetInput_1171AB(479);
       v21 = GetHoverField_114177();
       v22 = (_WORD)v20 != 0;
-      if ( !sub_C02F9((int16_t *)&v20, (int16_t *)&v21) )
+      if ( !sub_C02F9(&v20, (int16_t *)&v21) )
         v23 = 1;
       ReleaseTime_12C2C6(1);
     }
     while ( !v23
-         && (byte_182AC9 && (int16_t)v20 != word_182AD1
-          || !byte_182AC9 && ((int16_t)v20 != word_182ACF[0] || (int16_t)v20 != word_182AD1)) );
+         && (byte_182AC9 && v20 != word_182AD1
+          || !byte_182AC9 && (v20 != word_182ACF[0] || v20 != word_182AD1)) );
     AbortColonistDrag_BB2CB();
     ClearFields_11C2F0();
     sub_C683E();
@@ -5742,7 +5741,7 @@ void CancelColonistPick_C0ABC()
 {
   ClearCursorImage_12E332(19);
   SetMouseList_123E6C(unk_17CF0C, 1);
-  if ( word_182974 != -1 && (int16_t)FindPickedColonist_B9AD7(word_182974) != -1 )
+  if ( word_182974 != -1 && FindPickedColonist_B9AD7(word_182974) != -1 )
     sub_1172D4();
 }
 
@@ -5909,7 +5908,7 @@ void sub_C0E1D( int16_t a1, int16_t a2, int16_t a3)
   FlicDraw_12A478(a1, a2, v5);
   FormatColonyInfo_CA16D(a3, (char *)v6);
   /* wave 182: 0xC0ECA - esi = a1, edi = a2 */
-  sub_1031AA((int16_t)(a1 + 14), (int16_t)(a2 + 45), 154, 140, (int)v6, 0);
+  sub_1031AA(a1 + 14, a2 + 45, 154, 140, (int)v6, 0);
 }
 
 

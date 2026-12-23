@@ -174,7 +174,7 @@ static bool OrderColonyBase(int planet, uint8_t *waiting, int *count)
     type_colony *colony = &colonies_192B18[waiting[pos]];
 
     if ( (uint8_t)IsColonyBlockaded_DF8C1(colony)
-      || (int16_t)sub_CFEDC(colony) < 13
+      || sub_CFEDC(colony) < 13
       || planets_1930D4[colony->planet].star != planets_1930D4[planet].star )
     {
       continue;
@@ -187,7 +187,7 @@ static bool OrderColonyBase(int planet, uint8_t *waiting, int *count)
 }
 
 /* returns the ship or -1; the colony leaves the list only when the ship exists */
-static int OrderShip(int16_t playerId, int design, uint8_t *waiting, int pos, int *count)
+static int OrderShip(int16_t playerId, int16_t design, uint8_t *waiting, int pos, int *count)
 {
   int ship = (int16_t)sub_AF7B4(playerId, design, waiting[pos]);
 
@@ -213,7 +213,7 @@ static void OrderColonyShip(int playerId, uint8_t *waiting, int *count, bool *no
     type_colony *colony = &colonies_192B18[waiting[pos]];
 
     if ( (uint8_t)IsColonyBlockaded_DF8C1(colony)
-      || (int16_t)sub_CFEDC(colony) < 20
+      || sub_CFEDC(colony) < 20
       || (int)Random_1247A0(100) <= dword_1AA204[playerId].unknown2 + 50 )
     {
       continue;
@@ -233,7 +233,7 @@ static void WeighWarships(int playerId, int threat, int pos, int colonyId, type_
   uint8_t *danger = dword_1AA1F8[planets_1930D4[colony->planet].star].unknown1[playerId];
   int turns = 2 * threat;
   int designs = dword_1A72B8[14 * playerId];
-  int industry = (int16_t)sub_CFEDC(colony);
+  int industry = sub_CFEDC(colony);
   int16_t missingCommand = 0;
   bool starBase = false;
   bool battlestation = false;
@@ -390,7 +390,7 @@ static bool OrderRefit(int playerId, int threat, uint8_t *waiting, int *count, t
       design = &player->blueprints[ship->design.size];
     }
     cost = sub_D108B(playerId, &ship->design, design);
-    if ( cost > (int16_t)design->cost || cost > (threat + 10) * (int16_t)sub_CFEDC(colony) )
+    if ( cost > (int16_t)design->cost || cost > (threat + 10) * sub_CFEDC(colony) )
       continue;
     if ( ship->officer != 0xFFFF )
     {
@@ -413,7 +413,7 @@ void sub_D10EE(int16_t playerId)
 {
   type_player *player = &players_197F98[playerId];
   bool deficit = player->surplusBc + player->bc < (int32_t)player->totalMaintenance;
-  int threat = (int16_t)sub_D1006(playerId);
+  int threat = sub_D1006(playerId);
   int wealth = 0;
   int spies = 0;
   uint8_t waiting[252];
@@ -495,7 +495,7 @@ void sub_D10EE(int16_t playerId)
     while ( count == start )
     {
       ServiceAudioTick_FE8BE(0);
-      switch ( (int16_t)sub_FE96F(weights, 6) )
+      switch ( sub_FE96F(weights, 6) )
       {
         case -1:
         case 5:
@@ -506,7 +506,7 @@ void sub_D10EE(int16_t playerId)
             weights[0] = 0;
           break;
         case 1:
-          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || (int16_t)sub_CFEDC(colony) < 12 )
+          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || sub_CFEDC(colony) < 12 )
           {
             weights[1] = 0;
           }
@@ -522,7 +522,7 @@ void sub_D10EE(int16_t playerId)
             weights[2] = 0;
           break;
         case 3:
-          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || (int16_t)sub_CFEDC(colony) < 15 )
+          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || sub_CFEDC(colony) < 15 )
           {
             weights[3] = 0;
           }
@@ -533,7 +533,7 @@ void sub_D10EE(int16_t playerId)
           }
           break;
         case 4:
-          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || (int16_t)sub_CFEDC(colony) < 14 )
+          if ( (uint8_t)IsColonyBlockaded_DF8C1(colony) || sub_CFEDC(colony) < 14 )
           {
             weights[4] = 0;
           }
@@ -808,7 +808,7 @@ int16_t sub_D2CAE(type_colony *a1, type_player *a2)
   avg = (m1 + m2 + 1) / 2;                                                       /* var_10 */
   gas = planet->climate == 5 || planet->climate == 6;                            /* var_4 */
   if ( a1->isOutpost )
-    return (uint16_t)sub_D2AEA(a1, a2);   /* D2D63, eax of sub_D2AEA */
+    return sub_D2AEA(a1, a2);   /* D2D63, eax of sub_D2AEA */
   r1 = GetRaceFood_DE0C6(a1, pidx, owner, NULL) / 2;                       /* var_18 */
   r2 = GetRaceIndustry_DED47(a1, pidx, owner, NULL);                           /* var_14 */
   r3 = GetRaceResearch_DFE77(a1, pidx, owner, NULL);
@@ -860,7 +860,7 @@ int16_t sub_D2CAE(type_colony *a1, type_player *a2)
   v /= 64;
   if ( (uint8_t)difficulty_199CB0 >= 2u )
   {
-    s = (uint16_t)sub_D2AEA(a1, a2);
+    s = sub_D2AEA(a1, a2);
     v += s / 8;
     if ( v < s )
       v = s;
@@ -1416,7 +1416,7 @@ void sub_D3D34(int a1)
   for ( s = numShips_199994 - 1; s >= 0; --s )
   {
     ship = &ships_197F9C[s];
-    if ( (int8_t)ship->status >= 3 )
+    if ( ship->status >= 3 )
       continue;
     owner = ship->owner;
     star = -1;
@@ -1728,7 +1728,7 @@ void sub_D3D34(int a1)
   for ( s = numShips_199994 - 1; s >= 0; --s )
   {
     ship = &ships_197F9C[s];
-    if ( ship->design.type || ship->owner >= numPlayers_199998 || (int8_t)ship->status >= 3 || ship->mission == 4 )
+    if ( ship->design.type || ship->owner >= numPlayers_199998 || ship->status >= 3 || ship->mission == 4 )
       continue;
     value = 2 * word_1AA218;   /* edx of sub_D33D1 (its idiv without cdq) */
     dword_1AA1D4[word_1AA218++] = s;
@@ -1787,7 +1787,7 @@ void sub_D3D34(int a1)
     else
     {
       eta = 0;
-      star = (int16_t)FindStarAt_7A3E3((int16_t)ship->x, (int16_t)ship->y);
+      star = (int16_t)FindStarAt_7A3E3(ship->x, ship->y);
     }
     inNebula = stars_19306C[star].inNebula;
     for ( p = numPlayers_199998 - 1; p >= 0; --p )
@@ -2711,10 +2711,10 @@ LABEL_14:
 int16_t sub_D682A(uint8_t *a1, _DWORD *a2)
 {
   int16_t v3; // ax
-  int v4; // edi
+  int16_t v4; // edi
   int16_t v5; // ax
-  int v6; // edi
-  int result; // eax
+  int16_t v6; // edi
+  int16_t result; // eax
   int16_t v8; // ax
 
   v3 = GetColonistOutput_DDFD3(&colonies_192B18[*a1], a2, 0);
@@ -3000,7 +3000,7 @@ void sub_D6ED4( int16_t a1)
   dword_1AA21C = v3 + (uint8_t*)players_197F98;
   dword_1AA22C = (int)v5;
   sub_D5795();
-  if ( difficulty_199CB0 && (int16_t)sub_D1006(word_1AA234) < 3 )
+  if ( difficulty_199CB0 && sub_D1006(word_1AA234) < 3 )
     sub_D58D4(dword_1AA21C->unknown803);
   sub_D5CEE();
   sub_D5D99(word_1AA234);
@@ -3047,7 +3047,7 @@ void sub_D6FDA(int a1, int a2)
   {
     --ship;
     if ( ship->owner == a1
-      && (int8_t)ship->status <= 2
+      && ship->status <= 2
       && !ship->design.type
       && (int16_t)ship->officer == -1
       && (!best
@@ -3088,7 +3088,7 @@ char sub_D7078(int a1, int a2)
       v3 = *(int16_t *)(v5 + 116);
       if ( v3 == -1 )
       {
-        LOWORD(v3) = sub_97287((int)(v5 - (uint8_t*)ships_197F9C) / 129, v8);
+        v3 = sub_97287((int)(v5 - (uint8_t*)ships_197F9C) / 129, v8);
         if ( (_WORD)v3 && g_orion150 && *Hook150_Ecode(0x1E39AB) )   /* 1.50 D710F: called from sub_1E39CC - the first ship */
         {
           *Hook150_Ecode(0x1E39AB) = 0;
@@ -3108,7 +3108,7 @@ char sub_D7078(int a1, int a2)
                 LOBYTE(v3) = *(_BYTE *)(v4 + 21);
                 if ( (uint8_t)v3 <= *(v5 + 21) )
                 {
-                  LOWORD(v3) = *(_WORD *)(v4 + 114);
+                  v3 = *(_WORD *)(v4 + 114);
                   if ( (int16_t)v3 < *(int16_t *)(v5 + 114) )
                     v4 = v5;
                 }
@@ -3293,7 +3293,7 @@ void sub_D7439()
         }
         if ( v12 )
         {
-          v5 = (int16_t)sub_97A29(v0, v3);
+          v5 = sub_97A29(v0, v3);
           if ( v5 + 50 < players_197F98[v1].bc )
           {
             v11 = 1;
@@ -3531,7 +3531,7 @@ static void CountArrivingFirepower_D7C04(int16_t star, uint32_t arriving[10], ui
   {
     const type_ship *ship = &ships_197F9C[i];
 
-    if ( ship->owner == word_1AA24C || (int8_t)ship->status >= 3 )
+    if ( ship->owner == word_1AA24C || ship->status >= 3 )
       continue;
     if ( ship->star == star )
       arriving[0] += firepower[i][word_1AA24C];
@@ -3641,7 +3641,7 @@ int16_t sub_D7F34(int a1, unsigned int a2, int a3)
 
 //----- (000D7FF7) --------------------------------------------------------
 /* adds the ships of the player at the place of fleet[0] (that one too, a second time); returns their firepower */
-static uint32_t AddShipsAtSamePlace(int16_t *fleet, int star)
+static uint32_t AddShipsAtSamePlace(int16_t *fleet, int16_t star)
 {
   const type_ship *first = &ships_197F9C[fleet[0]];
   uint32_t firepower = 0;
@@ -3652,7 +3652,7 @@ static uint32_t AddShipsAtSamePlace(int16_t *fleet, int star)
   {
     const type_ship *ship = &ships_197F9C[i];
 
-    if ( ship->owner == word_1AA24C && ship->star == first->star && (int8_t)ship->status < 3 && ship->x == first->x && ship->y == first->y )
+    if ( ship->owner == word_1AA24C && ship->star == first->star && ship->status < 3 && ship->x == first->x && ship->y == first->y )
     {
       firepower += RateShipAtStar_D7D53(i, star);
       fleet[count++] = i;
@@ -3811,7 +3811,7 @@ static bool SendWithEscort_D7FF7(int16_t *ships, int16_t *numShips, int star, in
 /* index of the ship that is at the star or arrives there first, -1 = none */
 static int16_t FindFirstShip_D87BB(const int16_t *ships, int16_t numShips, int16_t star)
 {
-  int best = -1;
+  int16_t best = -1;
   int bestEta = 0x7FFF;
   int i;
 
@@ -3879,7 +3879,7 @@ static void SendColonyShips_D896F(const type_ai_ship_value *targets, int16_t *nu
   uint8_t posts[72];
   uint8_t travel[16];
   int16_t numShips = 0;
-  int numOthers = 0;
+  int16_t numOthers = 0;
   int numPosts = 0;
   int star;
   int i;
@@ -3892,7 +3892,7 @@ static void SendColonyShips_D896F(const type_ai_ship_value *targets, int16_t *nu
       continue;
     if ( ship->owner == word_1AA24C && sub_FF6BE(ship) )
       ships[numShips++] = i;
-    else if ( (int8_t)ship->status < 3 )
+    else if ( ship->status < 3 )
     {
       *--others = i;
       ++numOthers;
@@ -4141,7 +4141,7 @@ int RateTarget_D8ED2(int16_t colonyId, const int16_t *ships, int16_t turns, uint
       if ( (colony->colonists[i] & 0xF) == word_1AA24C )
         return 0;
 
-  race = (int16_t)sub_E5AE7((char *)colony);
+  race = sub_E5AE7((char *)colony);
   for ( i = 0; ships[i] != -1; ++i )
   {
     attack += (stars_19306C[star].inNebula ? dword_1AA1F4 : dword_1AA1DC)[ships[i]][owner];
@@ -4160,8 +4160,8 @@ int RateTarget_D8ED2(int16_t colonyId, const int16_t *ships, int16_t turns, uint
   }
 
   value = sub_D8D11(colonyId, word_1AA24C);
-  bases = (uint16_t)sub_5F804(colonyId, word_1AA24C);
-  garrison = (uint16_t)sub_5F747(colonyId, word_1AA24C);
+  bases = sub_5F804(colonyId, word_1AA24C);
+  garrison = sub_5F747(colonyId, word_1AA24C);
   if ( defence + bases >= attack + margin || garrison >= soldiers + margin )
   {
     *mission = 2;
@@ -4635,13 +4635,13 @@ void SpreadFleets_DA485(void)
     posts[numPosts++].strength = 0;
     need += dword_1AA1E0[star][word_1AA24C];
   }
-  dword_1AA1E0[(int8_t)dword_1AA248->unknown1420[18]][word_1AA24C] += need * ((int16_t)sub_D1006(word_1AA24C) + 1);
+  dword_1AA1E0[(int8_t)dword_1AA248->unknown1420[18]][word_1AA24C] += need * (sub_D1006(word_1AA24C) + 1);
 
   for ( i = numShips_199994 - 1; i >= 0; --i )
   {
     type_ship *ship = &ships_197F9C[i];
 
-    if ( ship->owner != word_1AA24C || (int8_t)ship->status > 2 || ship->design.type )
+    if ( ship->owner != word_1AA24C || ship->status > 2 || ship->design.type )
       continue;
     switch ( ship->mission )
     {
@@ -4858,7 +4858,7 @@ void SendTransports_DA99C(void)
   {
     const type_ship *ship = &ships_197F9C[i];
 
-    if ( ship->owner != word_1AA24C || (int8_t)ship->status > 2 )
+    if ( ship->owner != word_1AA24C || ship->status > 2 )
       continue;
     if ( ship->design.type == 2 )
     {
@@ -5452,7 +5452,7 @@ void FindThreatenedStar_DBCC8(int playerId, int enemy, int *star, type_ai_target
 //----- (000DBDB8) --------------------------------------------------------
 int16_t sub_DBDB8(int a1, int8_t a2)
 {
-  int v3; // esi
+  int16_t v3; // esi
   type_ship *v4; // eax
   int v5; // edx
   uint8_t v6; // bl

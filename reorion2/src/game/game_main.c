@@ -574,7 +574,7 @@ void ParseCommandLine_107E6(int argCount_a1, char** argValues_a2)
     sprintf(messageBuffer_v15, "Unable to open SAVE%d.GAM", saveSlotNumber_v2);
     ExitWithMessage_126487(messageBuffer_v15);
   }
-  LoadGame_10E2F((int16_t)(saveSlotNumber_v2 - 1), argIndex_v1);
+  LoadGame_10E2F(saveSlotNumber_v2 - 1, argIndex_v1);
   if ( (uint8_t)ExtractSaveSettings_11F11(saveSlotNumber_v2, (int)aSetTmp) )
     sprintf(messageBuffer_v15, "settings from SAVE%d.GAM saved to SET.TMP", saveSlotNumber_v2);
   else
@@ -844,7 +844,7 @@ char LoadGame_10E2F(int16_t a1, int a4)
   int v35; // eax
   int v36; // eax
   _BYTE *v37; // eax
-  int v38 = 0; // eax
+  int16_t v38 = 0; // eax
   int v39; // esi
   int v41; // eax
   int v42; // eax
@@ -1045,9 +1045,9 @@ char LoadGame_10E2F(int16_t a1, int a4)
   if ( byte_199F0D )
     LoadStarBackgrounds_8DA07();
   UpdateStarDisplayOwners_8A4C4();
-  LOWORD(v38) = sub_918D5(2);
+  v38 = sub_918D5(2);
   if ( (_WORD)v38 )
-    LOWORD(v38) = sub_71A17();
+    v38 = sub_71A17();
   nullsub_12(v38);
   byte_199CAF = v50[211];
   difficulty_199CB0 = v50[212];
@@ -1221,7 +1221,7 @@ void SaveGame_1160B(int16_t a1, int a4)
     fwrite(&mapOriginY_199990, 2, 1, v7);
     fwrite(v26, 1000 - v35, 1, v7);
     Hook150_1E1ECB(v7);   /* 1.50 11BCB */
-    LOWORD(v24) = sub_7A7CF();
+    v24 = sub_7A7CF();
     nullsub_14(v24);
     sub_11BE4();
   }
@@ -1363,7 +1363,7 @@ void ReadSaveSlotInfo_11C83(int a1)
         fclose(v13);
       }
     }
-    if ( (int16_t)++v14 >= 10 )
+    if ( ++v14 >= 10 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x11605 je epilog funkce */
   }
 }
@@ -2007,7 +2007,7 @@ void sub_12983(void)
   int v2 = 0; // esi
   int v3; // edx
   int16_t *v4; // edi
-  int v5; // ebx
+  int16_t v5; // ebx
   _DWORD *v6; // eax
   int v7; // eax
   type_player *v8; // eax
@@ -2031,7 +2031,7 @@ void sub_12983(void)
   int16_t *v26; // edi
   char v27; // al
   int v28; // eax
-  int n; // edx
+  int16_t n; // edx
   int v30; // eax
   char *v31; // eax
   int ii; // eax
@@ -2157,24 +2157,24 @@ void sub_12983(void)
   ServiceAudioTick_FE8BE(i);
   v28 = sub_589D6();
   ServiceAudioTick_FE8BE(v28);
-  for ( n = 0; (int16_t)n < numPlayers_199998; ++n )
+  for ( n = 0; n < numPlayers_199998; ++n )
   {
-    v4 = (int16_t *)(3753 * (int16_t)n);
+    v4 = (int16_t *)(3753 * n);
     v30 = (int)v4 + (uint8_t*)players_197F98;
     *(_BYTE *)(v30 + 1441) = -1;
     *(_BYTE *)(v30 + 1438) = -1;
-    *(_BYTE *)((int16_t)n + v30 + 1412) = 1;
+    *(_BYTE *)(n + v30 + 1412) = 1;
     *(_BYTE *)(v30 + 45) = 0;
     *(_DWORD *)(v30 + 50) = 50;
     ServiceAudioTick_FE8BE(v30);
     v31 = (intptr_t)v4 + (uint8_t*)players_197F98;
-    v31[(int16_t)n + 3671] = 0;
+    v31[n + 3671] = 0;
     v31[3679] = 79;
     v31[3680] = 0;
     *((_WORD *)v31 + 27) = 0;
     for ( ii = 0; (int16_t)ii < numPlayers_199998; ++ii )
     {
-      v33 = 4 * (int16_t)ii + 3753 * (int16_t)n + (uint8_t*)players_197F98;
+      v33 = 4 * (int16_t)ii + 3753 * n + (uint8_t*)players_197F98;
       v5 = stardate_192FD8;
       *(_DWORD *)(v33 + 553) = stardate_192FD8;
     }
@@ -2184,9 +2184,8 @@ void sub_12983(void)
     sub_54FBF(n);
     v35 = sub_5709F(n);   /* vlna 150: asm `movsx esi, ax; imul esi, 0Ah` */
     v2 = 10 * v35;
-    HIWORD(v5) = HIWORD(players_197F98);
-    v36 = &players_197F98[(int16_t)n];
-    LOWORD(v5) = fuelTypes_17FFE2[v35].range;
+    v36 = &players_197F98[n];
+    v5 = fuelTypes_17FFE2[v35].range;
     v36->unknown804 = v5;
   }
   v37 = currentPlayer_19999C;
@@ -2793,7 +2792,7 @@ LABEL_10:
       currentScreen_199A08 = 10;
       goto LABEL_20;
     }
-    if ( (int16_t)CountAlivePlayers_E502A() <= 1 )
+    if ( CountAlivePlayers_E502A() <= 1 )
     {
       v9 = FindSurvivingPlayer_139E8();
       FadeOut_C5BB9();
@@ -2850,7 +2849,7 @@ int FindSurvivingPlayer_139E8()
   }
   else
   {
-    LOWORD(v0) = word_19A0E0;
+    v0 = word_19A0E0;
   }
   return v0;
 }
@@ -3432,8 +3431,8 @@ void RemoveColonyBuilding_145EA( int16_t a1, int16_t a2)
 
   v5 = a1;
   v6 = &colonies_192B18[a1];
-  Hook150_1E3193((char *)v6, (int16_t)a2);   /* 1.50 014605 */
-  ((char *)v6)[(int16_t)a2 + 310] = 0;
+  Hook150_1E3193((char *)v6, a2);   /* 1.50 014605 */
+  ((char *)v6)[a2 + 310] = 0;
   if ( a2 >= 0xFu )
   {
     if ( a2 > 0xFu )
@@ -3608,7 +3607,7 @@ int sub_14915(int a1)
   {
     result = ((int)(intptr_t)leaders_1930DC) + 59 * i;
     v3 = leaders_1930DC[i].playerIndex;
-    if ( leaders_1930DC[i].type == 1 && (int8_t)leaders_1930DC[i].status >= 0 && !leaders_1930DC[i].eta )
+    if ( leaders_1930DC[i].type == 1 && leaders_1930DC[i].status >= 0 && !leaders_1930DC[i].eta )
     {
       v4 = leaders_1930DC[i].playerIndex;
       if ( v4 > -1 && v3 < 8 )
@@ -3649,7 +3648,7 @@ int sub_149D5( int16_t a1, int16_t a2)
   sub_1487A(a1);
   v5 = a2 + (int16_t)ships_197F9C[v4].crewExp + 1;
   if ( v5 > word_17D186 )
-    LOWORD(v5) = word_17D186;
+    v5 = word_17D186;
   ships_197F9C[a1].crewExp = v5;
   return sub_147E7(a1);
 }

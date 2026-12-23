@@ -151,7 +151,7 @@ int sub_C12AB()
   {
     result = 129 * i + (uint8_t*)ships_197F9C;
     if ( ships_197F9C[i].owner == currentPlayer_19999C
-      && (int8_t)ships_197F9C[i].status < 3
+      && ships_197F9C[i].status < 3
       && ships_197F9C[i].star == word_199830
       && !ships_197F9C[i].design.type
       && v0 < 500 )
@@ -207,7 +207,7 @@ void sub_C132A( int16_t a1, int16_t a2)
   }
   v8 = GetEString_CDF5C(v6);
   /* wave 185: C141E eax = cx = edi + 0A1h (C13A3), edx = bx = var_8 + 31h (C13B5), ebx = 37h, ecx = 38h */
-  sub_1031C6(60 * (a2 % 5) + 161, (int16_t)(61 * (a2 / 5) + 49), 55, 56, v8, 2);
+  sub_1031C6(60 * (a2 % 5) + 161, 61 * (a2 / 5) + 49, 55, 56, v8, 2);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC1875 je epilog funkce */
 }
 
@@ -378,7 +378,7 @@ int RefitListClick_C1576(_WORD *a1, _WORD *a2)
   {
     v16 = word_1830CC - 5;
     if ( v16 < 0 )
-      LOWORD(v16) = 0;
+      v16 = 0;
     word_1830CC = v16;
     word_1830CE = 5 * ((word_19FA28 + 5) / 5) - 15 - v16;
     sub_C0F3E(&word_1830CC, &word_1830CE);

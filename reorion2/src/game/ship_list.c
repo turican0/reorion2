@@ -58,7 +58,7 @@ void RebuildShipList_5D41E()
   word_1999F6 = 0;
   for ( i = 0; i < numShips_199994; ++i )
   {
-    if ( (int8_t)ships_197F9C[i].status >= 3 )
+    if ( ships_197F9C[i].status >= 3 )
       *((_BYTE *)v13 + i) = 1;
   }
   for ( j = 0; j < numShips_199994; ++j )
@@ -246,7 +246,7 @@ void sub_5D87C( int16_t a1, int16_t a2)
 //----- (0005D953) --------------------------------------------------------
 void sub_5D953_131()
 {
-  int i; // esi
+  int16_t i; // esi
   int16_t v1; // di
   int v2; // eax
   int16_t v3; // ebx
@@ -281,7 +281,7 @@ void sub_5D953_131()
     v20 = 9;
   for ( i = 0; ; ++i )
   {
-    if ( (int16_t)i >= numFleetHeads_199A02 )
+    if ( i >= numFleetHeads_199A02 )
     {
       // PORT (vlna 75): `JUMPOUT(0x5D611)` je NO-OP, takze se `for (i = 0; ; ++i)`
       // nikdy neukoncil - `fleetHeads_192248[i]` se cetlo mimo pole a generovani
@@ -289,7 +289,7 @@ void sub_5D953_131()
       // retn`, tedy navrat.
       return;
     }
-    v23 = shipListEntries_1975D4[fleetHeads_192248[(int16_t)i]].ship;
+    v23 = shipListEntries_1975D4[fleetHeads_192248[i]].ship;
     if ( ships_197F9C[v23].owner != currentPlayer_19999C )
       break;
 LABEL_61:
@@ -331,7 +331,7 @@ LABEL_61:
   for ( k = 0; k < numShips_199994; ++k )
   {
     v6 = &ships_197F9C[k];
-    if ( v6->owner == currentPlayer_19999C && (int8_t)v6->status < 3 )
+    if ( v6->owner == currentPlayer_19999C && v6->status < 3 )
     {
       v7 = ((int16_t)ApproxDistance_134637(
                        ships_197F9C[v23].x,
@@ -357,11 +357,11 @@ LABEL_61:
     }
   }
   v22 = -1;
-  for ( m = fleetHeads_192248[(int16_t)i]; ; m = shipListEntries_1975D4[m].next )
+  for ( m = fleetHeads_192248[i]; ; m = shipListEntries_1975D4[m].next )
   {
     if ( m == -1 )
     {
-      if ( fleetHeads_192248[(int16_t)i] == -1 )
+      if ( fleetHeads_192248[i] == -1 )
       {
         RemoveArrayItem_1331D2(i--, (int)fleetHeads_192248, 2, numFleetHeads_199A02);
         --numFleetHeads_199A02;

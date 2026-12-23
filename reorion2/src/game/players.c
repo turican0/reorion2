@@ -85,7 +85,7 @@ char GivePlayerTech_E4204(type_player *a1, int16_t a2)
   int v11; // [esp+0h] [ebp-8h]
   char v12; // [esp+4h] [ebp-4h]
 
-  a1->techs[(int16_t)a2] = 3;
+  a1->techs[a2] = 3;
   a1->unknown803 = 1;
   if ( a2 >= 0x5Cu )
   {
@@ -152,7 +152,7 @@ LABEL_28:
   }
 LABEL_29:
   UpdatePlayerColonies_E2D72((int16_t)(a1 - players_197F98));
-  LOWORD(j) = a1->researchItem;
+  j = a1->researchItem;
   if ( a2 == (_WORD)j && (v8 = a1->researchTopic, a1->researchTopics[v8] == 2) )
   {
     v12 = 1;
@@ -168,7 +168,7 @@ LABEL_29:
       for ( j = 0; j != 8; j += 2 )
       {
         v11 = techFields_17D904[a1->researchTopic].techs[j / 2];
-        if ( (int16_t)a2 != v11 && a1->techs[v11] == 1 )
+        if ( a2 != v11 && a1->techs[v11] == 1 )
         {
           v12 = 0;
           a1->researchItem = v11;
@@ -192,9 +192,9 @@ LABEL_29:
   }
   else
   {
-    v9 = techs_17E079[(int16_t)a2].field;
+    v9 = techs_17E079[a2].field;
     if ( a1->traits[21] )
-      LOBYTE(j) = sub_E408F((int)(intptr_t)a1, techs_17E079[(int16_t)a2].field);
+      LOBYTE(j) = sub_E408F((int)(intptr_t)a1, techs_17E079[a2].field);
     if ( a1->researchTopics[v9] == 2 )
       LOBYTE(j) = sub_E401D((int)(intptr_t)a1, v9, 1);
   }
@@ -887,7 +887,7 @@ void sub_E4F49(int16_t *a1)
 //----- (000E502A) --------------------------------------------------------
 int16_t CountAlivePlayers_E502A()
 {
-  int v0; // edx
+  int16_t v0; // edx
   type_player *v1; // eax
 
   v0 = 0;
@@ -1455,7 +1455,7 @@ int16_t sub_E5AE7(_BYTE *a1)
 //----- (000E5B17) --------------------------------------------------------
 int16_t sub_E5B17( int16_t a1)
 {
-  int v2; // ecx
+  int16_t v2; // ecx
   type_colony *v3; // ebx
 
   v2 = 0;
@@ -1464,7 +1464,7 @@ int16_t sub_E5B17( int16_t a1)
   {
     --v3;
     if ( v3->owner == a1 && !v3->isOutpost )
-      v2 += (int16_t)sub_E0C1D((char *)v3, a1);
+      v2 += sub_E0C1D((char *)v3, a1);
   }
   return v2;
 }
@@ -1522,7 +1522,7 @@ int16_t sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
   int v_star, v_pl, v_col;
   char *v_c;
 
-  v_n = (int16_t)sub_E5CD4(v62, a2, (int)(intptr_t)v_list);
+  v_n = sub_E5CD4(v62, a2, (int)(intptr_t)v_list);
   if ( !v_n )
     return -1;   /* E5C08 */
   for ( v_i = v_n; v_i > 0; )   /* E5C18 */
@@ -1557,7 +1557,7 @@ int16_t sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
 //----- (000E5CD4) --------------------------------------------------------
 int16_t sub_E5CD4( int16_t a1, int16_t a2, int a3)
 {
-  int v3; // edi
+  int16_t v3; // edi
   uint8_t* v4; // esi
   int v5; // eax
   unsigned int v6; // edx
@@ -1608,7 +1608,7 @@ int16_t sub_E5CD4( int16_t a1, int16_t a2, int a3)
         if ( !v7 )
         {
           if ( a3 )
-            *(_BYTE *)(a3 + (int16_t)v3) = (int)(v4 - (uint8_t*)stars_19306C) / 113;
+            *(_BYTE *)(a3 + v3) = (int)(v4 - (uint8_t*)stars_19306C) / 113;
           ++v3;
         }
       }

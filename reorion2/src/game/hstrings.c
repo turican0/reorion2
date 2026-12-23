@@ -90,7 +90,7 @@ char *GetHString_7A990( int16_t a1)
 
   v1 = 0;
   if ( a1 <= 0x18Cu )
-    v1 = hStringOffsets_1992FC[(int16_t)a1];
+    v1 = hStringOffsets_1992FC[a1];
   return &hStringsData_19341C[v1];
 }
 

@@ -484,7 +484,7 @@ int16_t IncreaseMapZoomChecked_796E2()
 
   v0 = mapZoom_19999E + 1;
   if ( mapZoomMax_19997C <= v0 )
-    LOWORD(v0) = mapZoomMax_19997C;
+    v0 = mapZoomMax_19997C;
   mapZoom_19999E = v0;
   v1 = GetMapZoomIndex_79917();
   if ( v1 > mapZoom_19999E )
@@ -576,7 +576,7 @@ char sub_7987A( int16_t a1)
 //----- (000798C4) --------------------------------------------------------
 _BOOL1 sub_798C4( int16_t a1)
 {
-  return (int16_t)sub_79E8D(a1) != -1;
+  return sub_79E8D(a1) != -1;
 }
 
 
@@ -723,13 +723,13 @@ char CountStarPlanets_79B2D( int16_t a1)
 //----- (00079B73) --------------------------------------------------------
 int16_t sub_79B73( int16_t a1)
 {
-  int v2; // ebx
+  int16_t v2; // ebx
   int16_t i; // dx
 
   v2 = 0;
   for ( i = 0; i < 500; ++i )
   {
-    if ( GetShipOwner_77FF5(i) == a1 && (int8_t)ships_197F9C[i].status < 3 )
+    if ( GetShipOwner_77FF5(i) == a1 && ships_197F9C[i].status < 3 )
       ++v2;
   }
   return v2;
@@ -764,7 +764,7 @@ int16_t sub_79BEB( int16_t a1, int16_t a2)
   v5[1] = -1;
   CalcFleetTravel_FF799(v5, a2, v4);
   if ( v4[5] )
-    LOWORD(v2) = v4[4];
+    v2 = v4[4];
   return nullsub_4(v2);
 }
 
@@ -947,20 +947,20 @@ _BOOL1 sub_79E4D( int8_t a1, int16_t a2)
 //----- (00079E8D) --------------------------------------------------------
 int16_t sub_79E8D( int16_t a1)
 {
-  int v2; // ebx
+  int16_t v2; // ebx
   int16_t i; // dx
-  int j; // eax
+  int16_t j; // eax
   int16_t v6; // [esp+4h] [ebp-4h]
 
   v2 = -1;
-  for ( i = 0; i < 5 && (int16_t)v2 == -1; ++i )
+  for ( i = 0; i < 5 && v2 == -1; ++i )
   {
     v6 = stars_19306C[a1].planetIndex[i];
     if ( v6 > -1 )
     {
-      for ( j = 0; (int16_t)j < numPlayers_199998; ++j )
+      for ( j = 0; j < numPlayers_199998; ++j )
       {
-        if ( players_197F98[(int16_t)j].homePlayerId == v6 )
+        if ( players_197F98[j].homePlayerId == v6 )
           v2 = j;
       }
     }
@@ -1366,7 +1366,7 @@ char sub_7A523( int a1)
 //----- (0007A54F) --------------------------------------------------------
 int16_t sub_7A54F()
 {
-  int v0; // edx
+  int16_t v0; // edx
   int16_t i; // bx
   type_player *v2; // eax
 
@@ -1382,7 +1382,7 @@ int16_t sub_7A54F()
 
 
 //----- (0007A586) --------------------------------------------------------
-_DWORD *sub_7A586(int a1, int a2, int16_t a3, _WORD *a4, _WORD *a5)
+_DWORD *sub_7A586(int a1, int16_t a2, int16_t a3, _WORD *a4, _WORD *a5)
 {
   int v5; // eax
   int16_t v8; // [esp+4h] [ebp-8h] BYREF

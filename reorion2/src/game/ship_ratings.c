@@ -10,7 +10,7 @@ int16_t GetPlayerComputerRating_5EB39( int16_t a1)
   int16_t result; // ax
 
   v2 = a1;
-  result = computerTypes_17FDEC[(int16_t)GetBestComputer_5680D(a1)].strength;
+  result = computerTypes_17FDEC[GetBestComputer_5680D(a1)].strength;
   if ( a1 < 8 )
     result += (int8_t)players_197F98[v2].traits[7];
   return result;
@@ -55,7 +55,7 @@ int sub_5EB72( int16_t a1, int16_t a2, int16_t a3)
   v2 = 0;
   if ( a1 != -1 )
   {
-    v3 = computerTypes_17FDEC[(int16_t)GetBestComputer_5680D(a2)].strength;
+    v3 = computerTypes_17FDEC[GetBestComputer_5680D(a2)].strength;
     if ( a2 < 8 )
       v3 += (int8_t)players_197F98[a2].traits[7];
     v30 = v3 + 100 - sub_5EAE9(v23);
@@ -129,7 +129,7 @@ int sub_5EB72( int16_t a1, int16_t a2, int16_t a3)
       if ( v2 * v20 / 0x64 <= 1 )
         v21 = 1;
       else
-        v21 = v2 * (int16_t)sub_5EED4(v19) / 0x64;
+        v21 = v2 * sub_5EED4(v19) / 0x64;
       v2 = 75 * v21 / 0x64;
     }
     if ( v2 > 0xFA00 )
@@ -217,7 +217,7 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
   int16_t v8; // di
   int v9; // eax
   int16_t v10; // bx
-  int v11 = 0; // ecx
+  int16_t v11 = 0; // ecx
   int v12; // eax
   int16_t v13; // ax
   int16_t v14; // eax
@@ -236,7 +236,7 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
   int16_t v29; // [esp+4h] [ebp-30h]
   int v31; // [esp+14h] [ebp-20h]
   int16_t v32; // [esp+1Ch] [ebp-18h] BYREF
-  int v33; // [esp+20h] [ebp-14h] BYREF
+  int16_t v33; // [esp+20h] [ebp-14h] BYREF
   int16_t v34; // [esp+24h] [ebp-10h] BYREF
   int16_t v35; // [esp+28h] [ebp-Ch]
   int16_t v36; // [esp+2Ch] [ebp-8h]
@@ -245,18 +245,16 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
   a2 = (int16_t)a2;   /* edx spilled to var_30 (word ptr): read as a word */
   v29 = a2;
   v3 = a1;
-  HIWORD(a2) = HIWORD(ships_197F9C);
   v4 = &ships_197F9C[a1];
   v5 = 0;
   v31 = (int)(intptr_t)v4;
   v6 = v4->owner;
   if ( byte_199CB4 )
   {
-    LOWORD(a2) = computerTypes_17FDEC[(int16_t)GetBestComputer_5680D(v4->owner)].strength;
+    a2 = computerTypes_17FDEC[GetBestComputer_5680D(v4->owner)].strength;
     if ( v6 < 8 )
     {
-      HIWORD(v7) = HIWORD(players_197F98);
-      LOWORD(v7) = (int8_t)players_197F98[v6].traits[7];
+      v7 = (int8_t)players_197F98[v6].traits[7];
       a2 += v7;
     }
     v33 = a2;
@@ -274,7 +272,7 @@ unsigned int CalcShipFirepower_5EF4B( int16_t a1, int a2, int16_t a3)
     v10 = *(_WORD *)(v9 + 28);
     if ( v10 <= 0 )
       goto LABEL_43;
-    LOWORD(v11) = *(uint8_t *)(v9 + 31);
+    v11 = *(uint8_t *)(v9 + 31);
     if ( (*(_BYTE *)(v9 + 33) & 0x40) == 0 && v10 != 34 && v10 != 13 )
       break;
     v11 = *(uint8_t *)(v9 + 31);
@@ -304,13 +302,13 @@ LABEL_33:
           v17 = (3 * v17) >> 2;
           break;
         case 3:
-          LOWORD(v17) = 0;
+          v17 = 0;
           break;
         default:
           break;
       }
     }
-    v5 += (uint16_t)sub_5EE27(v17, *(_WORD *)(v31 + 8 * v8 + 33));
+    v5 += sub_5EE27(v17, *(_WORD *)(v31 + 8 * v8 + 33));
 LABEL_43:
     if ( ++v8 >= 8 )
     {
@@ -339,7 +337,7 @@ LABEL_43:
           v27 = v26 + (100 - v26) / 10;
         /* asm 0x5F295: ecx = (v24 != 0); ecx < v24 * v27 / 100 ? sub_5EED4 * v24 / 100 : ecx */
         if ( (v24 != 0) < v24 * v27 / 0x64 )
-          v24 = (int16_t)sub_5EED4(v37) * v24 / 0x64;
+          v24 = sub_5EED4(v37) * v24 / 0x64;
         else
           v24 = v24 != 0;
       }
@@ -348,7 +346,7 @@ LABEL_43:
   }
   if ( v10 == 31 )
   {
-    LOWORD(v11) = 3 * v11;
+    v11 = 3 * v11;
     v13 = sub_5699C(ships_197F9C[a1].owner);   /* wave 182: result was dropped */
   }
   else
@@ -358,11 +356,11 @@ LABEL_43:
       if ( v10 == 28 )
       {
         v10 = 27;
-        LOWORD(v11) = 3 * v11;
+        v11 = 3 * v11;
       }
       else if ( v10 == 36 )
       {
-        LOWORD(v11) = 3 * v11;
+        v11 = 3 * v11;
       }
 LABEL_22:
       v14 = 28 * v10;
@@ -381,7 +379,7 @@ LABEL_27:
           v12 = v35 - a3;
           if ( v12 < 0 )
             v12 = 0;
-          v11 = (int16_t)v11;
+          v11 = v11;
           goto LABEL_30;
         }
         v16 = (50 * v35 + 50) / 100;
@@ -389,7 +387,7 @@ LABEL_27:
       v35 = v16;
       goto LABEL_27;
     }
-    LOWORD(v11) = 3 * v11;
+    v11 = 3 * v11;
     v13 = GetBestKnownWeapon_56CA2(ships_197F9C[a1].owner);
   }
   v10 = v13;
@@ -403,17 +401,16 @@ LABEL_27:
 int16_t sub_5F2C3( int16_t a1, int16_t a4)
 {
   int v4; // edx
-  int v5; // ebx
+  int16_t v5; // ebx
   int v6; // eax
-  int v7 = 0; // edx
+  int16_t v7 = 0; // edx
 
   v4 = 129 * a1;
   v5 = sub_5F2F6(a1, a4);
   v6 = v4 + (uint8_t*)ships_197F9C;
-  HIWORD(v7) = HIWORD(v5);
-  LOWORD(v7) = v5 - *(_WORD *)(v6 + 125);
+  v7 = v5 - *(_WORD *)(v6 + 125);
   if ( !byte_199CB4 )
-    LOWORD(v7) = v7 - *(_WORD *)(v6 + 123);
+    v7 = v7 - *(_WORD *)(v6 + 123);
   return v7;
 }
 
@@ -422,16 +419,16 @@ int16_t sub_5F2C3( int16_t a1, int16_t a4)
 int16_t sub_5F2F6( int16_t a1, int16_t a4)
 {
   int v4; // ebx
-  int v5; // edx
+  int16_t v5; // edx
   int16_t v6; // ax
   int16_t v7; // ax
-  int v9; // ebx
+  int16_t v9; // ebx
 
   if ( byte_199CB4 )
   {
     v4 = a1;
     v5 = ships_197F9C[v4].design.size;
-    LOWORD(v5) = shipSizes_18001E[v5].unknown26;
+    v5 = shipSizes_18001E[v5].unknown26;
     /* PORT (vlna 101): asm dela `call GetBestArmor_5685F / test ax, ax` a o kus dal
        `call GetBestArmor_5685F / ... 15 * ax`. IDA obe navratove hodnoty ZAHODILA a
        nechala neinicializovane `v6`/`v7`; s nimi vychazelo `v20 = 0` a
@@ -440,7 +437,7 @@ int16_t sub_5F2F6( int16_t a1, int16_t a4)
     if ( v6 > 0 )
     {
       v7 = GetBestArmor_5685F(ships_197F9C[v4].owner);
-      return (int16_t)v5 + (int16_t)v5 * armorTypes_17F638[v7].strength / 100;
+      return v5 + v5 * armorTypes_17F638[v7].strength / 100;
     }
   }
   else
@@ -492,8 +489,8 @@ _WORD *sub_5F379(int16_t a1, uint16_t *a2)
   if ( byte_199CB4 == 1 )
   {
     v5 = 10
-       * ships_197F9C[(int16_t)a1].design.size
-       * ships_197F9C[(int16_t)a1].design.size;
+       * ships_197F9C[a1].design.size
+       * ships_197F9C[a1].design.size;
     v6 = 1;
     v19[0] = v5;
     do
@@ -508,17 +505,17 @@ _WORD *sub_5F379(int16_t a1, uint16_t *a2)
   {
     for ( i = 0; i < 8; ++i )
     {
-      v10 = 8 * i + (uint8_t *)&ships_197F9C[(int16_t)a1];
+      v10 = 8 * i + (uint8_t *)&ships_197F9C[a1];
       if ( *(int16_t *)(v10 + 28) > 0 )
       {
         v11 = *(int16_t *)(v10 + 28);
         if ( weaponTypes_17F803[v11].type && weaponTypes_17F803[v11].type != 2 )
           v12 = weaponTypes_17F803[v11].maxDamage;
         else
-          v12 = weaponTypes_17F803[ships_197F9C[(int16_t)a1].design.weapons[i].type].maxDamage / 2;
+          v12 = weaponTypes_17F803[ships_197F9C[a1].design.weapons[i].type].maxDamage / 2;
         for ( j = 0; j < 4; ++j )
         {
-          v24 = ships_197F9C[(int16_t)a1].design.weapons[i].workingCount;
+          v24 = ships_197F9C[a1].design.weapons[i].workingCount;
           if ( v24 * (v12 - *((int16_t *)v20 + j)) <= 0 )
             v25 = 0;
           else
@@ -533,8 +530,8 @@ _WORD *sub_5F379(int16_t a1, uint16_t *a2)
   {
     v21 = k;
     v16 = k;
-    v17 = (int16_t)sub_5F2C3(a1, a1) * v19[v16];
-    v22 = (int16_t)sub_5F2F6(a1, a1);
+    v17 = sub_5F2C3(a1, a1) * v19[v16];
+    v22 = sub_5F2F6(a1, a1);
     v19[v16] = v17 / v22;
     result = &v23[v21];
     if ( v19[v16] <= 0xFA00u )
@@ -550,7 +547,7 @@ _WORD *sub_5F379(int16_t a1, uint16_t *a2)
 uint16_t sub_5F524(int16_t a1, int16_t a2)
 {
   int16_t v2;
-  int v3;
+  int16_t v3;
   int v4;
 
   if ( byte_199CB4 == 1 )
@@ -558,10 +555,10 @@ uint16_t sub_5F524(int16_t a1, int16_t a2)
   v2 = GetBestMissile_56BFA(a1);
   v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
-  v4 = weaponTypes_17F803[v2].maxDamage - (int16_t)GetPlayerShieldStrength_5F871(a2, v3);
+  v4 = weaponTypes_17F803[v2].maxDamage - GetPlayerShieldStrength_5F871(a2, v3);
   if ( v4 < 0 )
     v4 = 0;
-  v4 = 2 * v4 * (int16_t)v3;
+  v4 = 2 * v4 * v3;
   if ( (uint32_t)v4 > 0xFA00 )
     v4 = 0xFA00;
   return v4;
@@ -581,7 +578,7 @@ int16_t sub_5F5A3(int16_t a1, int16_t a2)
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
   v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
-  v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - (int16_t)GetPlayerShieldStrength_5F871(a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
+  v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - GetPlayerShieldStrength_5F871(a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
     v5 = 0;
   v5 *= v4;
@@ -605,7 +602,7 @@ int16_t sub_5F64C(int16_t a1, int16_t a2)
   int16_t v8;
   int16_t v9;
   int v10;
-  uint32_t v11;
+  uint16_t v11;
 
   v2 = sub_5699C(a1);
   v3 = GetBestKnownWeapon_56CA2(a1);
@@ -634,9 +631,9 @@ int16_t sub_5F64C(int16_t a1, int16_t a2)
   v10 = weaponTypes_17F803[v3].maxDamage - v4;
   if ( v10 < 0 )
     v10 = 0;
-  v11 = (uint16_t)v11 + (v10 * v9);
-  v11 = (v11 & 0xFFFF0000u) | ((uint16_t)v11 >> 1);   /* 0x5F72F shr bx, 1 */
-  if ( (uint16_t)v11 > 0xFA00 )
+  v11 = v11 + (v10 * v9);
+  v11 = (v11 & 0xFFFF0000u) | (v11 >> 1);   /* 0x5F72F shr bx, 1 */
+  if ( v11 > 0xFA00 )
     v11 = 0xFA00;
   return v11;
 }
@@ -646,7 +643,7 @@ int16_t sub_5F64C(int16_t a1, int16_t a2)
 uint16_t sub_5F747( int16_t a1, int16_t a2)
 {
   type_colony *v3; // eax
-  int v4; // ebx
+  uint16_t v4; // ebx
   int v5; // eax
   type_colony *v6; // eax
   int v7; // eax
@@ -679,7 +676,7 @@ uint16_t sub_5F747( int16_t a1, int16_t a2)
     v9 = sub_5F64C(v8->owner, a2);   /* wave 182: result was dropped */
     v4 += v9;
   }
-  if ( (uint16_t)v4 > 0xFA00u )
+  if ( v4 > 0xFA00u )
     return 64000;
   return v4;
 }
@@ -736,7 +733,7 @@ int16_t GetPlayerShieldStrength_5F871( int16_t a1, int16_t a2)
   else
   {
     v2 = (int16_t)GetBestShield_5679E(a1);
-    LOWORD(v2) = shieldTypes_17F6A1[v2].strength;
+    v2 = shieldTypes_17F6A1[v2].strength;
     return v2;
   }
 }
@@ -1071,7 +1068,7 @@ static void AddKnownWeapon(type_known_weapons *known, int playerId, int weapon)
 }
 
 /* how far the player is behind the tech of the weapon, 5 at most: smaller weapons and more modifications */
-static int WeaponRefinement(int playerId, int weapon)
+static int WeaponRefinement(int16_t playerId, int weapon)
 {
   int count = CountKnownTechPrereqs_6D048(playerId, weaponTypes_17F803[weapon].tech);
 
@@ -1103,12 +1100,12 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
   if ( (uint8_t)difficulty_199CB0 < 2u )
   {
     *weapon = known.weapon[known.count - 1];
-    if ( weaponTypes_17F803[*weapon].maxDamage < (int16_t)GetPlayerShieldStrength_5F871(FirstPlayerAlive(), 28) + 4 )
+    if ( weaponTypes_17F803[*weapon].maxDamage < GetPlayerShieldStrength_5F871(FirstPlayerAlive(), 28) + 4 )
       *weapon = 0;
     return;
   }
   enemy = FirstPlayerAlive();
-  shield = (int16_t)GetPlayerShieldStrength_5F871(enemy, 28);
+  shield = GetPlayerShieldStrength_5F871(enemy, 28);
   jammer = sub_5F8D1(enemy, 28);
   for ( i = 0; i < known.count; ++i )
   {
@@ -1217,7 +1214,7 @@ static int ChooseBomb_608AF(int16_t playerId)
 
 
 //----- (00060A5D) --------------------------------------------------------
-static int AddBombs_60A5D(int playerId, type_ship_design *design, int space, int16_t *slot)
+static int AddBombs_60A5D(int16_t playerId, type_ship_design *design, int space, int16_t *slot)
 {
   int weapon = ChooseBomb_608AF(playerId);
   int weaponSpace;
@@ -1339,7 +1336,7 @@ static void ChooseBeams_60B59(int16_t playerId, int16_t size, type_beam_choice b
   }
   if ( !known.count )
     return;
-  hitChance = (int8_t)player->traits[7] + computerTypes_17FDEC[(int16_t)GetBestComputer_5680D(playerId)].strength;
+  hitChance = (int8_t)player->traits[7] + computerTypes_17FDEC[GetBestComputer_5680D(playerId)].strength;
   if ( player->objective == 100 )
   {
     shield = 1;
@@ -1349,7 +1346,7 @@ static void ChooseBeams_60B59(int16_t playerId, int16_t size, type_beam_choice b
   {
     int enemy = FirstPlayerAlive();
 
-    shield = (int16_t)GetPlayerShieldStrength_5F871(enemy, enemy);
+    shield = GetPlayerShieldStrength_5F871(enemy, enemy);
     hitChance -= 5 * driveTypes_17FE70[(int16_t)GetBestDrive_56726(enemy)].combatSpeed[2]
                + (int8_t)players_197F98[enemy].traits[6];
   }
@@ -1437,7 +1434,7 @@ static void ChooseBeams_60B59(int16_t playerId, int16_t size, type_beam_choice b
 
 
 //----- (0006147F) --------------------------------------------------------
-static int AddBeams_6147F(int playerId, type_ship_design *design, int space, int16_t *slot, int use)
+static int AddBeams_6147F(int16_t playerId, type_ship_design *design, int space, int16_t *slot, int use)
 {
   type_beam_choice beams[BEAM_COUNT] = { { 0 } };
   const type_beam_choice *beam = &beams[use];
@@ -1554,7 +1551,7 @@ static int DesignSpace(int playerId, type_ship_design *design)
   }
   if ( g_orion150 && player->techs[89] == 3 )   /* 1.50 06185E: sub_1E09B0 */
     space += hull * (*(uint16_t *)Hook150_Eseg(0x23D0FA) + 100) / 100 - hull;
-  return space - (int16_t)sub_6E38E(design->shield, design->size, playerId);
+  return space - sub_6E38E(design->shield, design->size, playerId);
 }
 
 

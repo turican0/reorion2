@@ -109,7 +109,7 @@ void sub_1014A4(type_player *a1)
         v11 = v33;
         v12 = Random_1247A0(0x64u);
         v13 = v23 + *(int16_t *)((char *)word_1ACE78 + v11) + v10 - (v24 + word_1ACE7A[v28 / 2] + v12 + 20);
-        if ( (uint16_t)sub_1026F1(v29, v27) == 2 )
+        if ( sub_1026F1(v29, v27) == 2 )
           v13 += 20;
         if ( v13 >= 80 || v10 == 100 )
           ++v31;
@@ -361,7 +361,7 @@ int16_t CalcTradeTreatyIncome_101BA4(int a1, int16_t a2)
   int base_v; // edi
   int mult; // esi
 
-  base_v = (int16_t)CalcTradeTreatyBase_101B3C(a1, a2);   /* 101BB6 movsx edi, ax */
+  base_v = CalcTradeTreatyBase_101B3C(a1, a2);   /* 101BB6 movsx edi, ax */
   mult = 100;
   if ( *(uint8_t *)(a1 + 2207) == 4 )   /* 101BB9 [ecx+89Fh] */
     mult = 150;
@@ -416,23 +416,21 @@ int16_t sub_101C93(int a1, int16_t a2)
 
 
 //----- (00101CC5) --------------------------------------------------------
-int16_t CalcResearchTreatyBonus_101CC5(int a1, int a2)
+int16_t CalcResearchTreatyBonus_101CC5(int a1, int16_t a2)
 {
   int v3; // ecx
-  int v4 = 0; // eax
+  int16_t v4 = 0; // eax
   int16_t v5; // cx
-  int v6; // edx
+  int16_t v6; // edx
   uint8_t v7; // al
   int v9; // eax
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  v3 = 3753 * (int16_t)a2;
-  HIWORD(v4) = HIWORD(players_197F98);
-  LOWORD(a2) = *(_WORD *)(a1 + 1476);
-  LOWORD(v4) = *(_WORD *)(v3 + (uint8_t*)players_197F98 + 1476);
-  if ( (int16_t)a2 < (int16_t)v4 )
+  v3 = 3753 * a2;
+  a2 = *(_WORD *)(a1 + 1476);
+  v4 = *(_WORD *)(v3 + (uint8_t*)players_197F98 + 1476);
+  if ( a2 < v4 )
     v4 = a2;
-  LOWORD(v4) = (int16_t)v4 / 2;
+  v4 = (int16_t)v4 / 2;
   v5 = v4;
   v6 = v4;
   v7 = *(_BYTE *)(a1 + 2207);
@@ -642,7 +640,7 @@ unsigned int sub_10206E()
 //----- (0010208A) --------------------------------------------------------
 int sub_10208A()
 {
-  int v0 = 0; // eax
+  uint16_t v0 = 0; // eax
   uint16_t v1; // si
   uint16_t v2; // di
   int16_t i; // dx
@@ -678,17 +676,17 @@ int sub_10208A()
     word_17D63C = 1;
   if ( !word_17D63E )
     word_17D63E = 1;
-  LOWORD(v0) = word_17D638;
+  v0 = word_17D638;
   v1 = word_17D63A;
   v23 = v0;
-  LOWORD(v0) = word_17D63E;
+  v0 = word_17D63E;
   v25 = v0;
   v2 = word_17D63C;
   memset(v20, 0, 1400);
   for ( i = 0; i < numShips_199994; ++i )
   {
     v4 = &ships_197F9C[i];
-    if ( (char)v4->status <= 1 )
+    if ( v4->status <= 1 )
       v20[v4->owner] += 10 * (1 << (v4->design.size + 1));
   }
   for ( j = 0; j < numPlayers_199998; ++j )
@@ -701,7 +699,7 @@ int sub_10208A()
       ++v23;
     while ( v20[j + 350] / (unsigned int)v1 > 0xFA )
       ++v1;
-    while ( v19[j] / (unsigned int)(uint16_t)v25 > 0xFA )
+    while ( v19[j] / (unsigned int)v25 > 0xFA )
       ++v25;
     while ( v20[j] / (unsigned int)v2 > 0xFA )
       ++v2;
@@ -713,8 +711,8 @@ int sub_10208A()
     v20[k + 700] /= (unsigned int)v23;
     v22 = v1;
     v20[k + 350] /= (unsigned int)v1;
-    v22 = (uint16_t)v25;
-    v19[k] /= (unsigned int)(uint16_t)v25;
+    v22 = v25;
+    v19[k] /= (unsigned int)v25;
     v22 = v2;
     v9 = v20[k] / (unsigned int)v2;
     v20[v8] = v9;
@@ -737,8 +735,8 @@ int sub_10208A()
         v11[3321] = v13 / v1;
         v22 = v11[2621];
         v14 = v22 * (uint16_t)word_17D63E;
-        v22 = (uint16_t)v25;
-        v11[2621] = v14 / (uint16_t)v25;
+        v22 = v25;
+        v11[2621] = v14 / v25;
         v22 = v11[2271];
         v15 = v22 * (uint16_t)word_17D63C;
         v22 = v2;
@@ -772,8 +770,7 @@ int sub_102428( int16_t a1, int a2)
 {
   int v2 = 0; // eax
 
-  HIWORD(v2) = HIWORD(players_197F98);
-  LOWORD(v2) = players_197F98[a1].unknown3680[0];
+  v2 = players_197F98[a1].unknown3680[0];
   return (1 << a2) & v2;
 }
 
@@ -829,7 +826,7 @@ int sub_10248B(int a1, int8_t a2)
 
 
 //----- (00102547) --------------------------------------------------------
-int sub_102547(int a1, int a2)
+int sub_102547(int a1, int8_t a2)
 {
   int result; // eax
   int16_t v3; // bx
@@ -884,7 +881,7 @@ int sub_102597(int a1, int8_t a2)
 
 
 //----- (00102633) --------------------------------------------------------
-int sub_102633(int a1, int a2)
+int sub_102633(int a1, int8_t a2)
 {
   int result; // eax
   int16_t i; // dx
@@ -1075,16 +1072,15 @@ int sub_102912()
 
 
 //----- (0010294B) --------------------------------------------------------
-int16_t sub_10294B( int16_t a1, int a2)
+int16_t sub_10294B( int16_t a1, int16_t a2)
 {
   int v2; // eax
-  int v3; // edx
+  int16_t v3; // edx
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = 3753 * a1 + (uint8_t*)players_197F98 + (int16_t)a2;
-  LOWORD(a2) = *(_BYTE *)(v2 + 3671) & 0x3F;
+  v2 = 3753 * a1 + (uint8_t*)players_197F98 + a2;
+  a2 = *(_BYTE *)(v2 + 3671) & 0x3F;
   v3 = a2 + 1;
-  if ( (int16_t)v3 > 63 )
+  if ( v3 > 63 )
     return 0;
   *(_BYTE *)(v2 + 3671) = v3;
   return v3;
@@ -1100,7 +1096,7 @@ int sub_102994()
 
   v0 = (uint8_t *)&players_197F98[currentPlayer_19999C];
   v1 = v0 + currentPlayer_19999C;
-  LOWORD(v0) = *(_BYTE *)(v1 + 3671) & 0x3F;
+  v0 = *(_BYTE *)(v1 + 3671) & 0x3F;
   v2 = v0 + 1;
   if ( (int16_t)v2 > 63 )
     return 0;

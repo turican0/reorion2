@@ -314,14 +314,14 @@ int sub_25AD2( int16_t a1, int16_t a2)
     for ( LOWORD(v7) = 0; ; LOWORD(v7) = v7 + 1 )
     {
       result = v7;
-      if ( (int16_t)v7 >= numPlayers_199998 )
+      if ( v7 >= numPlayers_199998 )
         break;
-      if ( a1 != (_WORD)v7 && (int8_t)players_197F98[a2].foreignPolicies[(int16_t)v7] >= 4 )
+      if ( a1 != (_WORD)v7 && (int8_t)players_197F98[a2].foreignPolicies[v7] >= 4 )
       {
-        v6 = (int16_t)v7 + (uint8_t *)&players_197F98[a1];
+        v6 = v7 + (uint8_t *)&players_197F98[a1];
         if ( (char)v6[1575] < 4 && v6[1412] == 1 && v6[1429] == 1 )
         {
-          if ( players_197F98[(int16_t)v7].objective == 100 )
+          if ( players_197F98[v7].objective == 100 )
             AddRelationEvent_4E3B5(-10000, v7, a1, 19, 0, 0);
           players_197F98[a1].messagePlayers[a2] = v7;
           DeclareWar_51078(a1, v7);
@@ -1747,7 +1747,7 @@ char sub_27F9F(int16_t a1)
 //----- (00028168) --------------------------------------------------------
 char sub_28168( int16_t a1)
 {
-  int v2; // eax
+  int16_t v2; // eax
   int v3; // esi
   int v4; // ecx
   int16_t v5; // eax
@@ -1812,11 +1812,11 @@ char sub_28168( int16_t a1)
     || !a1 || !combatUnits_192864[a1].unknown49 )
     return v52;
   if ( combatUnits_192864[a1].owner == combatAttacker_1998AC )
-    LOWORD(v2) = combatDefender_19988E;
+    v2 = combatDefender_19988E;
   else
-    LOWORD(v2) = combatAttacker_1998AC;
+    v2 = combatAttacker_1998AC;
   v45 = v2;
-  if ( (int16_t)v2 < numPlayers_199998 )
+  if ( v2 < numPlayers_199998 )
   {
     v4 = a1;
     v35 = v2;
@@ -2049,7 +2049,7 @@ int16_t sub_2864A( int16_t a1)
   v5 = 0;
   v6 = 0;
   v9 = a1 == combatAttacker_1998AC ? combatDefender_19988E : combatAttacker_1998AC;   /* wave 184: 28659 */
-  for ( i = (int16_t)GetCombatColonyDefenseFlags_3A142(v9, 0) <= 0; i < numCombatUnits_1998C0; ++i )
+  for ( i = (int16_t)GetCombatColonyDefenseFlags_3A142() <= 0; i < numCombatUnits_1998C0; ++i )
   {
     v8 = &combatUnits_192864[i];
     if ( !v8->status && !v8->captured && v8->owner != (uint16_t)a1 )
@@ -2083,17 +2083,15 @@ int sub_286E8( int16_t a1, int16_t a2, int16_t a3)
   int v15; // esi
   int v16; // ebx
   int v17; // esi
-  int v20; // [esp+18h] [ebp-Ch] BYREF
-  int v21; // [esp+1Ch] [ebp-8h] BYREF
+  int16_t v20; // [esp+18h] [ebp-Ch] BYREF
+  int16_t v21; // [esp+1Ch] [ebp-8h] BYREF
   int16_t v22; // [esp+20h] [ebp-4h]
 
   v3 = a1;
   GetCombatUnitSize_49ED1(a1, &v20, &v21);
-  HIWORD(v4) = HIWORD(v20);
-  LOWORD(v4) = (int16_t)v20 / 20;
+  v4 = (int16_t)v20 / 20;
   v20 = v4;
-  HIWORD(v4) = HIWORD(v21);
-  LOWORD(v4) = (int16_t)v21 / 20;
+  v4 = (int16_t)v21 / 20;
   v21 = v4;
   v5 = &combatUnits_192864[v3];
   v6 = v5->x;
@@ -2103,43 +2101,43 @@ int sub_286E8( int16_t a1, int16_t a2, int16_t a3)
   v22 = 0;
   if ( v6 <= a2 / 20 )
   {
-    v11 = v6 + (int16_t)v20;
+    v11 = v6 + v20;
     if ( v11 > v8 )
-      LOWORD(v11) = v8;
+      v11 = v8;
   }
   else
   {
-    v10 = v6 - (int16_t)v20;
-    LOWORD(v11) = a2 / 20;
+    v10 = v6 - v20;
+    v11 = a2 / 20;
     if ( v10 >= v8 )
-      LOWORD(v11) = v10;
+      v11 = (int16_t)(v10);
   }
   v12 = v11;
   if ( v7 <= v9 )
   {
-    v14 = (int16_t)v21 + v7;
-    LOWORD(v13) = a3 / 20;
+    v14 = v21 + v7;
+    v13 = a3 / 20;
     if ( v14 <= v9 )
-      LOWORD(v13) = v14;
+      v13 = (int16_t)(v14);
   }
   else
   {
-    v13 = v7 - (int16_t)v21;
+    v13 = v7 - v21;
     if ( v13 < v9 )
-      LOWORD(v13) = a3 / 20;
+      v13 = a3 / 20;
   }
   if ( v8 <= v12 )
   {
     v16 = v8 + v22;
     if ( v16 > v12 )
-      LOWORD(v16) = v12;
+      v16 = v12;
   }
   else
   {
     v15 = v8 - v22;
-    LOWORD(v16) = v12;
+    v16 = v12;
     if ( v15 >= v12 )
-      LOWORD(v16) = v15;
+      v16 = (int16_t)(v15);
   }
   if ( v9 <= (int16_t)v13 )
   {

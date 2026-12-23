@@ -49,7 +49,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   int16_t v16; // [esp+Ch] [ebp-10h]
   uint16_t v17; // [esp+10h] [ebp-Ch] BYREF
   int16_t v18; // [esp+14h] [ebp-8h] BYREF
-  int v19; // [esp+18h] [ebp-4h] BYREF
+  int16_t v19; // [esp+18h] [ebp-4h] BYREF
 
   v16 = a1;
   v15 = a2;
@@ -59,7 +59,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   v17 = 0;
   v18 = 0;
   v19 = 0;
-  CalcDesignCombatRatings_54D80(&ships_197F9C[v4].design, (int16_t *)&v19, (int16_t *)&v17, (int16_t *)&v18);
+  CalcDesignCombatRatings_54D80(&ships_197F9C[v4].design, &v19, (int16_t *)&v17, (int16_t *)&v18);
   v5 = (int16_t)ships_197F9C[v4].officer;
   if ( v5 > -1 )
   {
@@ -72,7 +72,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
   v8 = &ships_197F9C[v16];
   v17 += word_17D172[4 * v8->crewLevel];
   v18 = word_17D172[4 * v8->crewLevel] / 2 + v18;
-  v19 += (uint16_t)word_17D170[4 * v8->crewLevel];
+  v19 += word_17D170[4 * v8->crewLevel];
   if ( v8->owner < 8 )
   {
     v9 = 3753 * v8->owner;
@@ -80,7 +80,7 @@ int CalcShipCombatRatings_54E5B(int16_t a1, _WORD *a2, _WORD *a3, _WORD *a4)
     v17 += v9_w;
     v18 = (int8_t)players_197F98[v8->owner].traits[6] / (g_orion150 ? 1 : 2) + v18;   /* 1.50 54F62: nop */
     v10 = 3753 * v8->owner;
-    LOWORD(v10) = *(char *)((uint8_t*)players_197F98 + v10 + 2214);
+    v10 = *(char *)((uint8_t*)players_197F98 + v10 + 2214);
     v19 += v10;
     if ( g_orion150 && v8->design.type )   /* 1.50 054F8C: sub_1E157B */
     {
@@ -1296,8 +1296,8 @@ int GetBestShield_5679E( int16_t a1)
 //----- (0005680D) --------------------------------------------------------
 int16_t GetBestComputer_5680D( int16_t a1)
 {
-  int v2; // edx
-  int v3; // eax
+  int16_t v2; // edx
+  int16_t v3; // eax
 
   v2 = 0;
   if ( a1 >= 8 )
@@ -1305,11 +1305,11 @@ int16_t GetBestComputer_5680D( int16_t a1)
   v3 = 1;
   do
   {
-    if ( players_197F98[a1].techs[computerTypes_17FDEC[(int16_t)v3].tech] == 3 )
+    if ( players_197F98[a1].techs[computerTypes_17FDEC[v3].tech] == 3 )
       v2 = v3;
     ++v3;
   }
-  while ( (int16_t)v3 < 6 );
+  while ( v3 < 6 );
   return v2;
 }
 
@@ -1579,8 +1579,8 @@ int16_t GetBestMissile_56BFA_131(int16_t a1)
 //----- (00056CA2) --------------------------------------------------------
 int16_t GetBestKnownWeapon_56CA2( int16_t a1)
 {
-  int v1; // ebx
-  int v2; // edx
+  int16_t v1; // ebx
+  int16_t v2; // edx
   int16_t v4; // [esp+4h] [ebp-4h]
 
   v1 = 21;
@@ -1590,16 +1590,16 @@ int16_t GetBestKnownWeapon_56CA2( int16_t a1)
   v2 = 0;
   do
   {
-    if ( players_197F98[a1].techs[weaponTypes_17F803[(int16_t)v2].tech] == 3
-      && weaponTypes_17F803[(int16_t)v2].type == 3
-      && (g_orion150 && byte_199CB4 == 1 ? weaponTypes_17F803[(int16_t)v2].unknown25 : weaponTypes_17F803[(int16_t)v2].maxDamage) > v4 )   /* 1.50 056CFD: sub_1E3AAD */
+    if ( players_197F98[a1].techs[weaponTypes_17F803[v2].tech] == 3
+      && weaponTypes_17F803[v2].type == 3
+      && (g_orion150 && byte_199CB4 == 1 ? weaponTypes_17F803[v2].unknown25 : weaponTypes_17F803[v2].maxDamage) > v4 )   /* 1.50 056CFD: sub_1E3AAD */
     {
       v1 = v2;
-      v4 = g_orion150 && byte_199CB4 == 1 ? weaponTypes_17F803[(int16_t)v2].unknown25 : weaponTypes_17F803[(int16_t)v2].maxDamage;
+      v4 = g_orion150 && byte_199CB4 == 1 ? weaponTypes_17F803[v2].unknown25 : weaponTypes_17F803[v2].maxDamage;
     }
     ++v2;
   }
-  while ( (int16_t)v2 < 40 );
+  while ( v2 < 40 );
   return v1;
 }
 
@@ -1607,8 +1607,8 @@ int16_t GetBestKnownWeapon_56CA2( int16_t a1)
 //----- (00056D3A) --------------------------------------------------------
 int16_t sub_56D3A( int16_t a1, int16_t a2)
 {
-  int v2; // ebx
-  int v3; // edx
+  int16_t v2; // ebx
+  int16_t v3; // edx
   int16_t v5; // [esp+4h] [ebp-8h]
 
   v2 = 0;
@@ -1643,16 +1643,16 @@ int16_t sub_56D3A( int16_t a1, int16_t a2)
     {
       if ( ((_WORD)v3 != 37 || a2 >= 4)
         && ((_WORD)v3 != 38 || a2 >= 5)
-        && players_197F98[a1].techs[weaponTypes_17F803[(int16_t)v3].tech] == 3
-        && (weaponTypes_17F803[(int16_t)v3].type == 5 || weaponTypes_17F803[(int16_t)v3].type == 4)
-        && weaponTypes_17F803[(int16_t)v3].unknown25 > v5 )
+        && players_197F98[a1].techs[weaponTypes_17F803[v3].tech] == 3
+        && (weaponTypes_17F803[v3].type == 5 || weaponTypes_17F803[v3].type == 4)
+        && weaponTypes_17F803[v3].unknown25 > v5 )
       {
         v2 = v3;
-        v5 = weaponTypes_17F803[(int16_t)v3].unknown25;
+        v5 = weaponTypes_17F803[v3].unknown25;
       }
       ++v3;
     }
-    while ( (int16_t)v3 < 40 );
+    while ( v3 < 40 );
   }
   return v2;
 }
@@ -1863,7 +1863,7 @@ void sub_57112( int16_t a1)
 
 
 /* another drive; what the design had over the speed of the old one stays */
-static void ChangeDesignDrive(type_ship_design *design, int playerId, int drive)
+static void ChangeDesignDrive(type_ship_design *design, int16_t playerId, int drive)
 {
   uint8_t bonus;
 
@@ -2638,7 +2638,7 @@ void sub_58088( int16_t a1)
   if ( v3 == v4 )
   {
     v5 = ships_197F9C[v1].design.computer;
-    if ( v5 == (int16_t)GetBestComputer_5680D(v2) )
+    if ( v5 == GetBestComputer_5680D(v2) )
       GetBestShield_5679E(v2);
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x55B0C je epilog funkce */
@@ -2782,7 +2782,7 @@ int16_t CalcStructurePoints_58330( int16_t a1, int8_t a2, int16_t a3)
 {
   int16_t v4; // ax
   int v5; // ebx
-  int result; // eax
+  int16_t result; // eax
 
   v4 = GetBestArmor_5685F(a3);
   v5 = shipSizes_18001E[a1].structure;
@@ -2794,7 +2794,7 @@ int16_t CalcStructurePoints_58330( int16_t a1, int8_t a2, int16_t a3)
 
 
 //----- (00058387) --------------------------------------------------------
-int16_t sub_58387( int16_t a1, int a4)
+int16_t sub_58387( int16_t a1, int16_t a4)
 {
   type_ship *v4; // esi
   _BYTE v7[100]; // [esp-64h] [ebp-70h] BYREF

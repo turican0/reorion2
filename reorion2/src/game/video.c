@@ -223,7 +223,7 @@ int sub_124E80(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   int result; // eax
 
   byte_1B922A = 1;
-  result = dword_1BB888((int16_t)a1, (int16_t)a2, (int16_t)a3, (int16_t)a4, a1, a2, a3, a4);
+  result = dword_1BB888(a1, a2, a3, a4, a1, a2, a3, a4);
   byte_1B922A = 0;
   return result;
 }

@@ -227,7 +227,7 @@ int16_t sub_DCAEE( int16_t a1)
 //----- (000DCB47) --------------------------------------------------------
 int16_t sub_DCB47(int16_t a1, int8_t a2)
 {
-  int v2; // ecx
+  int16_t v2; // ecx
   type_star *v3; // ebx
   uint8_t v4; // al
   int16_t v6; // [esp+0h] [ebp-Ch]
@@ -301,7 +301,7 @@ char sub_DCC31(int a1, int16_t a2)
     if ( *(_BYTE *)(--v3 + a1 + 1583) )
       v5 += *(_WORD *)(2 * v3 + a1 + 1444);
   }
-  if ( v5 >= 0 && (int16_t)CalcTradeTreatyBase_101B3C(a1, a2) < *(int16_t *)(a1 + 178) )
+  if ( v5 >= 0 && CalcTradeTreatyBase_101B3C(a1, a2) < *(int16_t *)(a1 + 178) )
     return 1;
   return v4;
 }

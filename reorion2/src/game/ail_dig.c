@@ -460,7 +460,7 @@ int16_t sub_1558B0(int a1, int a2, _DWORD *a3)
   int j; // edx
   int v6; // ebx
   int v8; // [esp+0h] [ebp-10h]
-  int v9; // [esp+4h] [ebp-Ch]
+  int16_t v9; // [esp+4h] [ebp-Ch]
 
   v8 = 0;
   v9 = 1;
@@ -1343,7 +1343,7 @@ int sub_156CF0(int *a1, void *a2)
       HIWORD(v7[1]) = v3[3];
     for ( i = 0; i != 16; i += 4 )
     {
-      if ( (int)v7[i / 4 + 2] < 0 )
+      if ( v7[i / 4 + 2] < 0 )
         v7[i / 4 + 2] = *(_DWORD *)&v3[i / 2 + 4];
     }
   }

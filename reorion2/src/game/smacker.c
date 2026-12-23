@@ -5643,7 +5643,7 @@ int8_t sub_167F40(int a1, unsigned int *a2)
   unsigned int v4; // ecx
   unsigned int v5; // eax
   unsigned int v6; // eax
-  int result; // eax
+  int8_t result; // eax
   unsigned int v8; // eax
   unsigned int v9; // ecx
 

@@ -4,7 +4,7 @@
 /* finales (0xC5CFF - 0xC6AA4) */
 
 //----- (000C5CFF) --------------------------------------------------------
-int FlicDrawCentered_C5CFF( int16_t a1, int a2, int16_t *a3)
+int FlicDrawCentered_C5CFF( int16_t a1, int16_t a2, int16_t *a3)
 {
   return FlicDraw_12A478(a1 - *a3 / 2, a2 - a3[1] / 2, a3);
 }
@@ -15,12 +15,12 @@ int FlicDrawCentered_C5CFF( int16_t a1, int a2, int16_t *a3)
    bottom centre at (a1, a2) */
 int DrawPictureBottomCenter_C5D55(int16_t a1, int16_t a2, int16_t *a3)
 {
-  return FlicDraw_12A478((int16_t)(a1 - *a3 / 2), (int16_t)(a2 - a3[1]), (int)(intptr_t)a3);
+  return FlicDraw_12A478(a1 - *a3 / 2, a2 - a3[1], (int)(intptr_t)a3);
 }
 
 
 //----- (000C5D75) --------------------------------------------------------
-int sub_C5D75( int a1, int16_t a2, int16_t *a3)
+int sub_C5D75( int16_t a1, int16_t a2, int16_t *a3)
 {
   return sub_129FF9(a1 - *a3 / 2, a2 - a3[1], (int)a3);
 }
@@ -104,15 +104,15 @@ int sub_C5F52()
 //----- (000C5F5C) --------------------------------------------------------
 int16_t PickRandomPlayerColony_C5F5C( int16_t a1)
 {
-  int v2; // ebx
+  int16_t v2; // ebx
   int16_t v3; // ecx
-  int i; // edx
+  int16_t i; // edx
 
   v2 = -1;
   v3 = 0;
-  for ( i = 0; (int16_t)i < numColonies_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
   {
-    if ( colonies_192B18[(int16_t)i].owner == a1 && Random_1247A0(++v3) == 1 )
+    if ( colonies_192B18[i].owner == a1 && Random_1247A0(++v3) == 1 )
       v2 = i;
   }
   return v2;
@@ -122,12 +122,12 @@ int16_t PickRandomPlayerColony_C5F5C( int16_t a1)
 //----- (000C5FB0) --------------------------------------------------------
 int16_t sub_C5FB0( int16_t a1)
 {
-  int i; // edx
+  int16_t i; // edx
   int v2; // ecx
 
-  for ( i = 0; (int16_t)i < numColonies_199996; ++i )
+  for ( i = 0; i < numColonies_199996; ++i )
   {
-    v2 = (int16_t)i;
+    v2 = i;
     if ( colonies_192B18[v2].buildings[9] && colonies_192B18[v2].owner == a1 )
       return i;
   }
@@ -282,7 +282,7 @@ _BOOL1 sub_C622A( int16_t a1, int16_t a2)
 //----- (000C6313) --------------------------------------------------------
 int DrawFinaleBackground_C6313()
 {
-  int v0; // esi
+  int16_t v0; // esi
   int v1; // kr04_4
   _DWORD *v2; // eax
 
@@ -674,7 +674,7 @@ int16_t sub_C6A43( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
         int a7, int8_t a8,
         _BYTE *a9, uint16_t a10, uint16_t a11)
 {
-  unsigned int v13; // [esp+8h] [ebp-4h]
+  int16_t v13; // [esp+8h] [ebp-4h]
 
   v13 = AddHiddenField_11438B(a1, a2, a3, a4, a9, a10);
   sub_C69B6(a1, a2, a3, a4, v13, a5, a6, a7, a8, a11);

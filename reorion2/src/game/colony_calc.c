@@ -52,8 +52,8 @@ int16_t sub_E0A93(int a1, unsigned int a2, int16_t a3)
 {
   _BOOL1 v5; // al
   int v6; // eax
-  int v7; // eax
-  int v8; // ebx
+  int16_t v7; // eax
+  int16_t v8; // ebx
   uint8_t v10; // [esp+0h] [ebp-4h]
 
   v5 = a3 < 8 && players_197F98[a3].traits[23] || a3 == 8;
@@ -91,7 +91,7 @@ LABEL_16:
   v8 = v7;
   if ( a3 < 8 && players_197F98[a3].traits[13] )
     return v7 + (g_orion150 ? Hook150_Eseg(0x23CD44)[a1]   /* 1.50 0E0B3E: sub_1E432A */
-                            : (int16_t)(2 * (a1 + 1)));
+                            : (2 * (a1 + 1)));
   return v8;
 }
 
@@ -122,7 +122,7 @@ int sub_E0B4F_131(int16_t *a1, int a2)
     //   jnz loc_E0C16 / add ecx, 5      ; loc_E0C16: mov eax, ecx / retn
     // Volajici `DrawSelectedColonyInfo_C3B3C` z ni bere `%d` do hlasky o kolonii - do vlny 91
     // tam sla neinicializovana lokalka (`variable 'v7' is possibly undefined`).
-    result = (int16_t)sub_E0A93(*((uint8_t *)a1 + 5), *((uint8_t *)a1 + 8), a2);
+    result = sub_E0A93(*((uint8_t *)a1 + 5), *((uint8_t *)a1 + 8), a2);
     if ( *((uint8_t *)&players_197F98[a2] + 282) == 3 )
       result += 5;
   }
@@ -170,7 +170,7 @@ int sub_E0C1D_131(char *a1, int16_t a2)
 {
   int result; // eax
 
-  result = (int16_t)sub_E0A93(
+  result = sub_E0A93(
                       planets_1930D4[*((int16_t *)a1 + 1)].size,
                       (uint8_t)a1[226],
                       a2);
@@ -403,7 +403,7 @@ int GetCurrentBuildCost_E0F95(type_colony *a1)
 int16_t CanCompleteBuildItem_E0FA4(type_colony *a1)
 {
   int16_t v2; // ax
-  int result; // eax
+  int16_t result; // eax
   int16_t v4; // cx
 
   v2 = GetBuildItemCost_E0DD6(a1, a1->buildQueue[0]);
@@ -413,7 +413,7 @@ int16_t CanCompleteBuildItem_E0FA4(type_colony *a1)
   if ( v4 <= 0 )
     return -1;
   result = (v4 + v2 - (int16_t)a1->buildProgress - 1) / v4;
-  if ( (int16_t)result <= 0 )
+  if ( result <= 0 )
     return 1;
   return result;
 }
@@ -479,7 +479,7 @@ int BuyColonyProduction_E109D( int16_t a1)
   *(_DWORD *)(v2 + 50) -= v3;
   v4 = v1->buildQueue[0];
   v5 = GetBuildItemCost_E0DD6(v1, v4);
-  LOWORD(v4) = v1->buildProgress;
+  v4 = v1->buildProgress;
   result = v5 - v4;
   v1->boughtProgress = result;
   return result;
@@ -622,7 +622,7 @@ int8_t CanColonyBuild_E11BC(type_colony *a1, int16_t a2)
           other = (uint8_t *)&colonies_192B18[col];
           if ( other[0] != (uint8_t)a1->owner )
             continue;
-          if ( other[id + 0x136] || (int16_t)sub_AFE0C(col, g_orion150 ? id : 3) >= 1 )   /* 1.50 0E1504, E1550: edx = id */
+          if ( other[id + 0x136] || sub_AFE0C(col, g_orion150 ? id : 3) >= 1 )   /* 1.50 0E1504, E1550: edx = id */
             r = 2;
         }
         return r;
@@ -1194,7 +1194,7 @@ int sub_E1EF4(type_player *a1)
 int16_t sub_E1F24(type_player *a1)
 {
   int v2; // edx
-  int v3; // esi
+  int16_t v3; // esi
   int v4; // edi
   int v5; // eax
   int v6; // ecx
@@ -1671,7 +1671,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
     v25 -= 129;
     v6 = *(char *)(((unsigned int)(intptr_t)v5) - 30);
     --v5;
-    if ( v6 == v22 && (uint16_t)GetBit_1276F0(v25, 0x1Cu) && (int8_t)v5->status < 4 )
+    if ( v6 == v22 && (uint16_t)GetBit_1276F0(v25, 0x1Cu) && v5->status < 4 )
       v29 += g_orion150 ? Hook150_Eseg(0x23D0EC)[v5->design.size]   /* 1.50 E2861..E2867: byte 23D0EC[size] */
                         : 1 << v5->design.size;
   }
@@ -1726,7 +1726,7 @@ void RecalcPlayerTotals_E2710(type_player *a1)
           v17 += v18;
         }
         if ( v17 > 0x7FFF )
-          LOWORD(v17) = 0x7FFF;
+          v17 = 0x7FFF;
         a1->bcProduced = v17;
         CalcPlayerExpenses_E2000((int)(intptr_t)a1, 0);
         a1->surplusBc = v17 - *(_WORD *)((uint8_t*)a1 + 180);

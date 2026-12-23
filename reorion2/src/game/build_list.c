@@ -18,7 +18,7 @@ int GetBuildingPicture_AF6DC( int16_t a1, int16_t a2, int16_t a3)
   sprintf(v10, v6, v5 / 10);
   v11 = 10;
   v7 = lbxCachePool_193174;
-  v8 = 36 * (v5 % 10) + (int16_t)sub_BC8A6(a1, a2);
+  v8 = 36 * (v5 % 10) + sub_BC8A6(a1, a2);
   return LbxCacheLoad_127C27(v10, v8, v7);
 }
 
@@ -38,11 +38,11 @@ _DWORD *sub_AF74F()
 //----- (000AF76F) --------------------------------------------------------
 int16_t sub_AF76F( int16_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
 
   result = sub_AF7B4(colonies_192B18[curColony_19F7A8].owner, a1, curColony_19F7A8);
-  if ( (int16_t)result != -1 )
-    ships_197F9C[(int16_t)result].status = 6;
+  if ( result != -1 )
+    ships_197F9C[result].status = 6;
   return result;
 }
 
@@ -343,7 +343,7 @@ void sub_AFD42(int16_t a1)
 //----- (000AFDE9) --------------------------------------------------------
 int16_t sub_AFDE9( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t v3; // ax
 
   v2 = 0;
@@ -361,7 +361,7 @@ int16_t sub_AFDE9( int16_t a1)
 //----- (000AFE0C) --------------------------------------------------------
 int16_t sub_AFE0C( int16_t a1, int16_t a2)
 {
-  int v4; // edx
+  int16_t v4; // edx
   int16_t i; // ax
 
   v4 = 0;
@@ -393,7 +393,7 @@ int sub_AFE48(int a1, int a2)
 //----- (000AFE6E) --------------------------------------------------------
 int16_t sub_AFE6E( int16_t a1)
 {
-  int result; // eax
+  int16_t result; // eax
   int16_t i; // dx
   int16_t v4; // di
   int v5; // ebx
@@ -1652,27 +1652,27 @@ LABEL_45:
 //----- (000B1C5D) --------------------------------------------------------
 int16_t FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
 {
-  int result; // eax
+  int16_t result; // eax
   int v4; // ebx
 
-  for ( result = 0; (int16_t)result < 7; ++result )
+  for ( result = 0; result < 7; ++result )
   {
     if ( a2 <= 0 || a2 >= 49 )
     {
       if ( a2 > -100 && a2 <= -50 )
         return -1;
-      v4 = 2 * (int16_t)result + (uint8_t *)&colonies_192B18[a1];
+      v4 = 2 * result + (uint8_t *)&colonies_192B18[a1];
       if ( *(int16_t *)(v4 + 277) > -100 )
       {
         if ( a2 < 49 )
         {
           if ( (a2 == -6 || a2 == -4 || a2 == -5 || a2 == -7 || a2 == -3 || a2 == -2 || a2 == -10 || a2 == -15)
-            && a2 == colonies_192B18[a1].buildQueue[(int16_t)result] )
+            && a2 == colonies_192B18[a1].buildQueue[result] )
           {
             return result;
           }
         }
-        else if ( a2 - 49 == (int16_t)result )
+        else if ( a2 - 49 == result )
         {
           return result;
         }
@@ -1682,7 +1682,7 @@ int16_t FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
         return result;
       }
     }
-    else if ( a2 == colonies_192B18[a1].buildQueue[(int16_t)result] )
+    else if ( a2 == colonies_192B18[a1].buildQueue[result] )
     {
       return result;
     }
@@ -1694,35 +1694,35 @@ int16_t FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
 //----- (000B1D57) --------------------------------------------------------
 int16_t sub_B1D57( int16_t a1)
 {
-  int i; // edx
+  int16_t i; // edx
 
-  for ( i = 0; (int16_t)i < 7; ++i )
+  for ( i = 0; i < 7; ++i )
   {
     if ( a1 <= 0 || a1 >= 49 )
     {
       if ( a1 > -100 && a1 <= -50 )
         return -1;
-      if ( word_1828AC[(int16_t)i] > -100 )
+      if ( word_1828AC[i] > -100 )
       {
         if ( a1 < 49 )
         {
           if ( (a1 == -6 || a1 == -4 || a1 == -5 || a1 == -7 || a1 == -3 || a1 == -2 || a1 == -10 || a1 == -15)
-            && a1 == word_1828AC[(int16_t)i] )
+            && a1 == word_1828AC[i] )
           {
             return i;
           }
         }
-        else if ( a1 - 49 == (int16_t)i )
+        else if ( a1 - 49 == i )
         {
           return i;
         }
       }
-      else if ( a1 == word_1828AC[(int16_t)i] )
+      else if ( a1 == word_1828AC[i] )
       {
         return i;
       }
     }
-    else if ( a1 == word_1828AC[(int16_t)i] )
+    else if ( a1 == word_1828AC[i] )
     {
       return i;
     }
@@ -1972,10 +1972,10 @@ void QueueShipRefit_B2190()
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              v5 / 4,
-             (int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
+             sub_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
              v8);
     else if ( v5 / 4 >= 2
-                                                                         * ((int16_t)sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
+                                                                         * (sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
       v7 = shipSizes_18001E[ships_197F9C[v1].design.size].cost;
@@ -2083,7 +2083,7 @@ int sub_B23FA( int8_t a1)
       result = v5;
       if ( v5 <= -100 )
       {
-        result = (int16_t)sub_B1D57(v5);
+        result = sub_B1D57(v5);
         if ( (int16_t)result == -1 )
         {
           a3 = -(v5 + 100);
@@ -2109,7 +2109,7 @@ LABEL_13:
       a3 = word_1828AC[i];
       if ( a3 <= -100 )
       {
-        result = (int16_t)FindBuildQueueItem_B1C5D(curColony_19F7A8, a3);
+        result = FindBuildQueueItem_B1C5D(curColony_19F7A8, a3);
         if ( (int16_t)result == -1 )
         {
           v10 = -(a3 + 100);
@@ -2431,7 +2431,7 @@ LABEL_30:
         }
         if ( v6 == word_19DEA0 )
         {
-          v31 = sub_C01FC((int16_t)curColony_19F7A8, 0);
+          v31 = sub_C01FC(curColony_19F7A8, 0);
           byte_1827BF = 0;
           v32 = v31;
           ResetMouseCursor_C0AF4();
@@ -2442,7 +2442,7 @@ LABEL_30:
         }
         else if ( v6 == word_19DEA2 )
         {
-          v33 = sub_C01FC((int16_t)curColony_19F7A8, 1);
+          v33 = sub_C01FC(curColony_19F7A8, 1);
           if ( v33 != curColony_19F7A8 )
             sub_C0257(v33);
           byte_1827BF = 0;
@@ -2478,7 +2478,7 @@ LABEL_79:
       v37 = 2 * m;
       if ( *a1 == *(int16_t *)((char *)word_19DDB4 + v37) )
       {
-        LOWORD(v37) = word_1827CE[m];
+        v37 = word_1827CE[m];
         v70 = v37;
         v68 = v37;
         v38 = v37;
@@ -2857,7 +2857,7 @@ void DrawBuildItemInfo_B3328()
   int v67; // [esp+64h] [ebp-194h]
   int v68; // [esp+68h] [ebp-190h]
   int v69; // [esp+6Ch] [ebp-18Ch]
-  int v70; // [esp+1F4h] [ebp-4h] BYREF
+  int16_t v70; // [esp+1F4h] [ebp-4h] BYREF
 
   v70 = 0;
   if ( word_19DEAA == -1 )
@@ -3083,7 +3083,7 @@ void PrintBuildItemCosts_B3B56( int16_t a1, int16_t a2, _WORD *a3)
     ++*a3;
   }
   v17 = a1;
-  v13 = (int16_t)sub_BDBB9(a1, a2);
+  v13 = sub_BDBB9(a1, a2);
   v7 = (char *)GetEString_CDF5C(211);
   sprintf(v15, v7, v13);
   PrintShrinkToFit_102F10(306, 13 * *a3 + 21, (int)v15, 156);
@@ -3091,7 +3091,7 @@ void PrintBuildItemCosts_B3B56( int16_t a1, int16_t a2, _WORD *a3)
   ++*a3;
   if ( a2 == v8->buildQueue[0] )
   {
-    v14 = (int16_t)GetColonyBuildTurns_BDC93(v17);
+    v14 = GetColonyBuildTurns_BDC93(v17);
     v9 = 544;
   }
   else
@@ -3245,9 +3245,9 @@ void BuildListScreen_B4041(void)
   int v8; // eax
   int v9; // esi
   int v12; // eax
-  int v13; // eax
+  int16_t v13; // eax
   int16_t v14; // ax
-  int v15; // [esp+0h] [ebp-8h] BYREF
+  int16_t v15; // [esp+0h] [ebp-8h] BYREF
   char *v16; // [esp+4h] [ebp-4h] BYREF
 
   v15 = 0;
@@ -3315,14 +3315,14 @@ void BuildListScreen_B4041(void)
     v13 = GetInput_1171AB(v2);
     v15 = v13;
     v16 = GetHoverField_114177();
-    HandleBuildListClick_B2542((int16_t *)&v15, (int16_t *)&v16);
+    HandleBuildListClick_B2542(&v15, (int16_t *)&v16);
   }
-  while ( (int16_t)v15 != word_19DE96
-       && (int16_t)v15 != word_19DE90
-       && (int16_t)v15 != word_19DE92
+  while ( v15 != word_19DE96
+       && v15 != word_19DE90
+       && v15 != word_19DE92
        && !byte_1827BD
-       && (int16_t)v15 != word_19DEA2
-       && (int16_t)v15 != word_19DEA0 );
+       && v15 != word_19DEA2
+       && v15 != word_19DEA0 );
   ClearFields_11C2F0();
   if ( word_1828AA[0] != -1 )
     ResetMouseCursor_C0AF4();
@@ -3330,7 +3330,7 @@ void BuildListScreen_B4041(void)
   DeactivateHelpList_1196F7();
   DeactivateAutoFunction_119281();
   CopyBackToOff_124E36();
-  if ( (int16_t)v15 != word_19DEA2 && (int16_t)v15 != word_19DEA0 )
+  if ( v15 != word_19DEA2 && v15 != word_19DEA0 )
   {
     if ( byte_1827BD )
     {
@@ -3534,7 +3534,7 @@ int sub_B45D4( int16_t a1)
   if ( !byte_19DECD[result] )
   {
     if ( byte_19DECA[result] )
-      LOWORD(result) = sub_BB39F(*(int16_t *)((char *)&word_19DECB + result));
+      result = sub_BB39F(*(int16_t *)((char *)&word_19DECB + result));
   }
   return result;
 }
@@ -3591,7 +3591,7 @@ void sub_B46CF()
     v0 = bombingShown_19DEB8->sporeHits + bombingShown_19DEB8->bombs;
     v1 = v0 / 2;
     if ( v1 >= 25 )
-      LOWORD(v1) = 25;
+      v1 = 25;
     v2 = v1;
     if ( v0 < 8 )
       v2 = bombingShown_19DEB8->sporeHits + bombingShown_19DEB8->bombs;

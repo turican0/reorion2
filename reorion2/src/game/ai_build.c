@@ -25,8 +25,8 @@ int sub_CF3BD( int16_t a1)
   v1 = a1;
   v2 = (uint8_t *)&players_197F98[a1];
   v3 = 3 * a1;
-  LOWORD(v2) = players_197F98[a1].surplusFreighters;
-  LOWORD(v3) = (uint8_t)byte_1A7236[v3];
+  v2 = players_197F98[a1].surplusFreighters;
+  v3 = (uint8_t)byte_1A7236[v3];
   v4 = v2 - v3;
   byte_1A724C[v1] = 0;
   result = v4;
@@ -440,7 +440,7 @@ int sub_CFCB6(int a1)
     while ( v15 > 0 )
     {
       v12 = --v15;
-      LOWORD(v13) = GetSpyCount_1026CF(v14, v15);
+      v13 = GetSpyCount_1026CF(v14, v15);
       byte_1A7284[2 * v14] += v13;
     }
   }
@@ -470,7 +470,7 @@ void BuildCanBuildTable_CFEAB(type_colony *a1, int a2)
 /* spare industry of a colony */
 int16_t sub_CFEDC(type_colony *colony)
 {
-  return (int16_t)colony->netIndustry + colony->population / 8 - colony->industryConsumption;
+  return colony->netIndustry + colony->population / 8 - colony->industryConsumption;
 }
 
 

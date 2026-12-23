@@ -414,7 +414,7 @@ void sub_8C099(unsigned int a2)
       while ( (int16_t)v44 < v41 && !v50 )
       {
         v52 = 1;
-        for ( j = 0; j < (int16_t)v46 && !v50 && v52; ++j )
+        for ( j = 0; j < v46 && !v50 && v52; ++j )
         {
           v23 = &v39[(int16_t)v44];
           v10_w = *v23;
@@ -432,17 +432,17 @@ void sub_8C099(unsigned int a2)
         }
         if ( v52 )
         {
-          a2 = (unsigned int)&v36[(int16_t)v46];
-          v26 = (_WORD *)v35 + (int16_t)v46++;
+          a2 = (unsigned int)&v36[v46];
+          v26 = (_WORD *)v35 + v46++;
           qmemcpy((void *)a2, &v39[(int16_t)v44], 4u);
           *v26 = 1;
-          if ( (int16_t)v46 >= 10000 )
+          if ( v46 >= 10000 )
             v50 = 1;
         }
         ++v44;
       }
       ServiceAudioTick_FE8BE(v44);
-      if ( (uint8_t)byte_199F0D <= (int16_t)v46 )
+      if ( (uint8_t)byte_199F0D <= v46 )
       {
         for ( k = 0; ; ++k )
         {
@@ -1146,7 +1146,7 @@ char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
 {
   uint8_t v6; // edx
   int16_t *v7; // edi
-  int v8; // eax
+  int16_t v8; // eax
   int16_t v9; // ax
   int16_t v10; // ebx
   int v11; // eax
@@ -1174,7 +1174,7 @@ char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   _BYTE v36[32]; // [esp+4h] [ebp-6Ch] BYREF
   _BYTE v37[8]; // [esp+24h] [ebp-4Ch] BYREF
   int16_t v38[4]; // [esp+2Ch] [ebp-44h] BYREF
-  int v39; // [esp+34h] [ebp-3Ch]
+  int16_t v39; // [esp+34h] [ebp-3Ch]
   int16_t v40; // [esp+38h] [ebp-38h]
   int16_t v41; // [esp+3Ch] [ebp-34h]
   int16_t v42 = 0; // [esp+40h] [ebp-30h]
@@ -1206,7 +1206,7 @@ char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   qmemcpy(v37, BuildColorRamp_8E5C5(4u, 119, 124), sizeof(v37));
   SetMapLabelFont_7A00A(0, 0, 0x7Cu);
   v8 = GetMapZoomIndex_79917();
-  LOWORD(v8) = mapScale_199992;
+  v8 = mapScale_199992;
   v53 = 0;
   if ( (uint16_t)mapScale_199992 < 0xFu )
   {
@@ -1298,7 +1298,7 @@ LABEL_25:
             while ( v26 < 22 );
           }
           while ( v26 > v47 - (word_199954 / 2 + v53) );
-          v39 = (int16_t)i;
+          v39 = i;
           v27 = v46;
           stars_19306C[(int16_t)i].y = v25;
           v6 = (int16_t)v7;
@@ -1314,7 +1314,7 @@ LABEL_25:
               v29 = Random_1247A0(0x189u) + 20;
               v41 = Random_1247A0(0x155u) + 20;
               v31 = ScaleFromMapScale_7927F(v29);   /* wave 182: 0x8D3B8 */
-              v39 = (int16_t)i;
+              v39 = i;
               v30 = (int16_t)i;
               stars_19306C[v30].x = v31;
               v32 = ScaleFromMapScale_7927F(v41);   /* wave 182: 0x8D3D7 */
@@ -2125,7 +2125,7 @@ LABEL_13:
           vars2[i] = v58;
           for ( j = 0; ; ++j )
           {
-            LOWORD(v59) = v58;
+            v59 = v58;
             if ( j >= v58 )
               break;
             ServiceAudioTick_FE8BE(v59);
@@ -2320,7 +2320,7 @@ int16_t sub_8E341(
   }
   sub_79F26((int)v17, 640, 0);
   v21 = 0;
-  LOWORD(v12) = sub_79F26((int)v18, 480, 0);
+  v12 = (int16_t)(sub_79F26((int)v18, 480, 0));
   while ( v21 < 640 && !v24 )
   {
     for ( i = 0; i < 480 && !v24; ++i )
@@ -2339,7 +2339,7 @@ int16_t sub_8E341(
           {
             *(_WORD *)(a8 + 4 * *a9) = *(_WORD *)((char *)v17 + v19);
             *(_WORD *)(4 * (*a9)++ + a8 + 2) = v18[v14];
-            LOWORD(v12) = *a9;
+            v12 = *a9;
             if ( *a9 >= a10 )
               v24 = 1;
           }

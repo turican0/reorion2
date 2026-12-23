@@ -48,7 +48,7 @@ int sub_1632E8(int a1, int a4)
   v10 = a4;
   if ( !dword_18AD64 )
   {
-    LOWORD(v8) = sub_15E3E4();
+    v8 = sub_15E3E4();
     v9 = 0;
     sub_15E3F0(&dword_18AD70, v8, sub_1632B0, 0, 0);
     v7 = &dword_18AD6C;

@@ -5,7 +5,7 @@
 
 //----- (00090C4F) --------------------------------------------------------
 void DrawGalaxyMinimap_90C4F(
-        int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8,
+        int16_t a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8,
         int16_t a9, int16_t a10, int16_t a11, int16_t a12)
 {
   int i; // eax
@@ -91,7 +91,7 @@ void DrawGalaxyMinimap_90C4F(
       {
         v38 = (int16_t)(v45 + v16);
         v39 = (int16_t)(v15 + v14);
-        v42 = (int16_t)v45;
+        v42 = v45;
         v40 = v15;
         SetWindow_128AB6(v15, v45, v15 + v14, v38);
         EnableClipping_12B634();
@@ -131,7 +131,7 @@ void DrawGalaxyMinimap_90C4F(
     v33 = v22 / mapScaleMax_1999A0;
     v32 = v41 * (int16_t)v21->y / mapScaleMax_1999A0;
     v37 = 10 * v33 / v36 + v15 + a6;
-    v35 = a7 + (int16_t)v45;
+    v35 = a7 + v45;
     v23 = 10 * v32 / v34;
     v24 = v23 + v35;
     v23 = v21->owner;
@@ -456,10 +456,10 @@ int16_t sub_91349( int16_t a1, int16_t a2, int a3)
     if ( a2 != 2 || a1 )
     {
       v7 = 14 * a1;
-      LOWORD(v8) = v5;
+      v8 = v5;
       if ( word_192FE6[v7] + word_192FF6[v7] > 420 - v5 )
       {
-        LOWORD(v8) = 421 - v5 - word_192FE6[14 * a1];
+        v8 = (int16_t)(421 - v5 - word_192FE6[14 * a1]);
         goto LABEL_28;
       }
     }
@@ -469,7 +469,7 @@ int16_t sub_91349( int16_t a1, int16_t a2, int a3)
       v8 = word_192FE6[0] + word_192FF6[0] + a3;
       if ( v8 > 420 )
       {
-        LOWORD(v8) = 421 - word_192FE6[0] - a3;
+        v8 = (int16_t)(421 - word_192FE6[0] - a3);
 LABEL_28:
         word_192FF6[v7] = v8;
       }
@@ -566,10 +566,10 @@ int sub_917DD( int16_t a1, int16_t a2)
   int16_t v2; // di
   int v3; // esi
   int16_t v4; // bx
-  int v6; // [esp+0h] [ebp-20h] BYREF
+  int16_t v6; // [esp+0h] [ebp-20h] BYREF
   int16_t v7; // [esp+4h] [ebp-1Ch] BYREF
   int16_t v8; // [esp+8h] [ebp-18h] BYREF
-  int v9; // [esp+Ch] [ebp-14h] BYREF
+  int16_t v9; // [esp+Ch] [ebp-14h] BYREF
   int16_t v10; // [esp+10h] [ebp-10h] BYREF
   int16_t v11; // [esp+14h] [ebp-Ch] BYREF
   int16_t v12; // [esp+18h] [ebp-8h] BYREF
@@ -934,11 +934,11 @@ int InboxScreen_91BD4(void)
 char sub_91F14(char *a1, int16_t a2, int16_t a3, char *a4, int16_t a5, int16_t a6, int8_t a7)
 {
   int16_t v7; // ax
-  int v8; // ebx
-  int v9; // edx
+  int16_t v8; // ebx
+  int16_t v9; // edx
   unsigned int v11; // kr0C_4
   int v12; // ecx
-  int v13; // eax
+  int16_t v13; // eax
   char *v14; // edi
   int v15; // eax
   char *v18; // [esp-4h] [ebp-80h]
@@ -1018,7 +1018,7 @@ char sub_91F14(char *a1, int16_t a2, int16_t a3, char *a4, int16_t a5, int16_t a
   {
     v13 = GetInput_1171AB(v12);
     v9 = v13;
-    if ( (int16_t)v13 == word_19C401 )
+    if ( v13 == word_19C401 )
     {
       if ( v22 > 0 )
         v23 = 1;
@@ -1032,7 +1032,7 @@ char sub_91F14(char *a1, int16_t a2, int16_t a3, char *a4, int16_t a5, int16_t a
       v14 = v18;
       LOBYTE(v12) = 0;
     }
-    if ( (int16_t)v9 == word_19C403 )
+    if ( v9 == word_19C403 )
       v23 = 2;
     if ( !v23 )
     {

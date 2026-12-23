@@ -771,7 +771,7 @@ int sub_EFB50()
   int v6; // edx
   int result; // eax
   uint16_t v8; // dx
-  int v9; // [esp+0h] [ebp-Ch]
+  int16_t v9; // [esp+0h] [ebp-Ch]
   int16_t v10; // [esp+8h] [ebp-4h]
 
   ClearFields_11C2F0();
@@ -837,7 +837,7 @@ int sub_EFB50()
 
 
 //----- (000EFCEA) --------------------------------------------------------
-int sub_EFCEA(int a2)
+int sub_EFCEA(int16_t a2)
 {
   int v2 = 0; // eax
   int v3 = 0; // edx
@@ -848,20 +848,18 @@ int sub_EFCEA(int a2)
   _BYTE v8[80]; // [esp+0h] [ebp-74h] BYREF
   _BYTE v9[8]; // [esp+50h] [ebp-24h] BYREF
   _BYTE v10[8]; // [esp+58h] [ebp-1Ch] BYREF
-  int v11; // [esp+60h] [ebp-14h]
+  int16_t v11; // [esp+60h] [ebp-14h]
   int16_t v12; // [esp+64h] [ebp-10h]
   _BYTE v13[4]; // [esp+68h] [ebp-Ch] BYREF
   _BYTE v14[4]; // [esp+6Ch] [ebp-8h] BYREF
   char v15[4]; // [esp+70h] [ebp-4h] BYREF
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
-  LOWORD(a2) = netScreenState_192680->unknown243;
-  LOWORD(v2) = netScreenState_192680->unknown245;
+  a2 = netScreenState_192680->unknown243;
+  v2 = netScreenState_192680->unknown245;
   v11 = v2;
   ClearFields_11C2F0();
   v12 = a2;
-  HIWORD(v3) = HIWORD(v11);
-  LOWORD(v3) = netScreenState_192680->unknown187[2] + v11;
+  v3 = (int16_t)(netScreenState_192680->unknown187[2] + v11);
   v11 = v3 + 187;
   sub_F30B9(currentPlayer_19999C, v15, v14, v13);
   byte_199F34 = v14[0] + 1;

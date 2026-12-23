@@ -135,7 +135,7 @@ int sub_C5934(void)
   int v3; // ecx
   unsigned int v4; // eax
   int v5; // eax
-  int v6; // edx
+  int16_t v6; // edx
   int v7; // eax
   unsigned int v8; // eax
   _BYTE v9[500]; // [esp+0h] [ebp-1F4h] BYREF
@@ -170,7 +170,7 @@ int sub_C5934(void)
       do
       {
         if ( (int16_t)v7 == word_1A08E4[a3] )
-          LOWORD(v6) = word_1A08C0[a3];
+          v6 = word_1A08C0[a3];
         ++a3;
       }
       while ( a3 < 6 );
@@ -191,7 +191,7 @@ int sub_C5934(void)
     TogglePagesWithAudio_1077D(v8);
     if ( (int16_t)v3 != word_1A06A6 )
     {
-      if ( (int16_t)v6 == -1 )
+      if ( v6 == -1 )
         continue;
     }
     ClearFields_11C2F0();
@@ -221,11 +221,11 @@ char WordArrayContains_C5A84( int16_t a1, int a2, uint16_t a3)
 //----- (000C5AA7) --------------------------------------------------------
 int16_t WordArrayIndexOf_C5AA7( int16_t a1, int a2, uint16_t a3)
 {
-  int result; // eax
+  uint16_t result; // eax
 
-  for ( result = 0; (uint16_t)result < a3; ++result )
+  for ( result = 0; result < a3; ++result )
   {
-    if ( a1 == *(_WORD *)(a2 + 2 * (uint16_t)result) )
+    if ( a1 == *(_WORD *)(a2 + 2 * result) )
       return result;
   }
   return -1;

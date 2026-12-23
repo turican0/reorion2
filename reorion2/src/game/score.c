@@ -213,8 +213,8 @@ void DrawTotalScore_9DC76()
   v22 = v3 + 2;
   v5 = 500 - (v3 + 2);
   DrawLine_134D2D(v5, v16, v17, v2, 209);
-  DrawLine_134D2D(v5, (int16_t)(v16 + 1), v4, v18 + 1, 210);
-  DrawLine_134D2D(v5, (int16_t)(v16 + 2), v4, v18 + 2, 209);
+  DrawLine_134D2D(v5, v16 + 1, v4, v18 + 1, 210);
+  DrawLine_134D2D(v5, v16 + 2, v4, v18 + 2, 209);
   GetFontHeight_122259();
   v6 = BuildColorRamp_8E5C5(4u, 208, 209);
   qmemcpy(v15, v6, sizeof(v15));
@@ -247,12 +247,12 @@ void DrawTotalScore_9DC76()
 
 
 //----- (0009DEF7) --------------------------------------------------------
-void sub_9DEF7(int a1, int a2)
+void sub_9DEF7(int a1, int16_t a2)
 {
-  int v2 = 0; // eax
+  int16_t v2 = 0; // eax
   int16_t v3; // si
-  int v4; // edx
-  int v5 = 0; // eax
+  int16_t v4; // edx
+  int16_t v5 = 0; // eax
   int16_t *v6; // ebx
   int16_t v7; // di
   int16_t v8; // cx
@@ -274,39 +274,37 @@ void sub_9DEF7(int a1, int a2)
   int16_t v24; // [esp+44h] [ebp-20h]
   int16_t v25; // [esp+48h] [ebp-1Ch]
   int16_t v26 = 0; // [esp+4Ch] [ebp-18h]
-  int v27; // [esp+50h] [ebp-14h]
+  int16_t v27; // [esp+50h] [ebp-14h]
   int16_t v28; // [esp+54h] [ebp-10h]
   int16_t v29; // [esp+58h] [ebp-Ch]
   int16_t v30; // [esp+5Ch] [ebp-8h]
   char v31; // [esp+60h] [ebp-4h]
 
-  HIWORD(v2) = HIWORD(((int)(intptr_t)scoreScreenState_19C7C0));
-  LOWORD(a2) = scoreScreenState_19C7C0->unknown104;
+  a2 = scoreScreenState_19C7C0->unknown104;
   v3 = 142;
   v28 = a2;
-  LOWORD(a2) = scoreScreenState_19C7C0->unknown178;
+  a2 = scoreScreenState_19C7C0->unknown178;
   v31 = 0;
   v4 = a2 + 2;
   v27 = 0;
   v29 = v4;
-  LOWORD(v4) = scoreScreenState_19C7C0->unknown178;
-  LOWORD(v2) = v4;
+  v4 = scoreScreenState_19C7C0->unknown178;
+  v2 = v4;
   v30 = v2;
   v24 = v4 + 1;
   v23 = v2 + 3;
-  while ( (int16_t)v27 < numPlayers_199998 )
+  while ( v27 < numPlayers_199998 )
   {
-    v21 = 3753 * (int16_t)v28;
-    v20 = 2 * (int16_t)v27;
+    v21 = 3753 * v28;
+    v20 = 2 * v27;
     if ( *(_WORD *)(v20 + (uint8_t*)players_197F98 + v21 + 498) )
     {
-      HIWORD(v5) = HIWORD(((int)(intptr_t)scoreScreenState_19C7C0));
-      v6 = (int16_t *)(intptr_t)(uint32_t)scoreScreenState_19C7C0->unknown12[players_197F98[(int16_t)v27].picture];
-      LOWORD(v5) = v6[1];
-      v19 = 3753 * (int16_t)v27;
+      v6 = (int16_t *)(intptr_t)(uint32_t)scoreScreenState_19C7C0->unknown12[players_197F98[v27].picture];
+      v5 = v6[1];
+      v19 = 3753 * v27;
       v26 = v5;
       v7 = *v6;
-      v17 = (int16_t)v29;
+      v17 = v29;
       v22 = v3;
       FlicDraw_12A478(v3, v29, v6);
       v25 = v26 + v29;
@@ -343,7 +341,7 @@ void sub_9DEF7(int a1, int a2)
       ResetWindow_128BE7();
       DisableClipping_12B65C();
       v15 = scoreScreenState_19C7C0->unknown12[14];
-      v17 = (int16_t)v24;
+      v17 = v24;
       v18 = v3 - 1;
       FlicDraw_12A478(v3 - 1, v24, v15);
       DrawFrame_1297C3(v3 - 2, v30, v7 + 3, v26 + 3, 1, 75);
@@ -688,7 +686,7 @@ void sub_9E7C0()
 //----- (0009E84C) --------------------------------------------------------
 int16_t sub_9E84C( int16_t a1)
 {
-  int v1; // ebx
+  int16_t v1; // ebx
   int16_t v2; // dx
 
   v1 = 0;
@@ -778,7 +776,7 @@ int sub_9E993()
 //----- (0009E9DA) --------------------------------------------------------
 int16_t sub_9E9DA( int16_t a1)
 {
-  int v2; // edx
+  int16_t v2; // edx
   int16_t i; // bx
   int v4; // eax
 
@@ -788,7 +786,7 @@ int16_t sub_9E9DA( int16_t a1)
     v4 = 361 * i + (uint8_t*)colonies_192B18;
     if ( colonies_192B18[i].owner == a1 )
     {
-      LOWORD(v4) = colonies_192B18[i].population;
+      v4 = colonies_192B18[i].population;
       v2 += v4;
     }
   }
@@ -1776,7 +1774,7 @@ char sub_9FC27(int a1)
     v2 = 20 * v10++;
     v9 = v2;
     strcpy((char *)&v7[1] + v2, &byte_19C5FE[20 * v1]);
-    LOWORD(v2) = word_19C6DA[v1];
+    v2 = word_19C6DA[v1];
     v7[v0 + 101] = word_19C6C6[v1];
     v3 = (char *)&v7[126] + v9;
     v7[v0 + 111] = v2;
@@ -1793,7 +1791,7 @@ char sub_9FC27(int a1)
 //----- (0009FCF0) --------------------------------------------------------
 void sub_9FCF0( int a1)
 {
-  int v3; // esi
+  int16_t v3; // esi
   int16_t i; // bx
   int v5; // eax
   int16_t v6; // di
@@ -1838,7 +1836,7 @@ void sub_9FCF0( int a1)
   memset(v22, 0, sizeof(v22));
   v6 = 0;
   MarkBlock_1112EC(mainPool_192ED4);
-  v7 = 5 * (int16_t)v3;
+  v7 = 5 * v3;
   v8 = 0;
   v26 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
   memset(v26, 0, v7);
@@ -1856,7 +1854,7 @@ void sub_9FCF0( int a1)
         v10 = players_197F98[*(_DWORD *)(v12 + 4 * j + 12) & 0xF].picture;
         if ( v10 < 0xEu )
         {
-          if ( v6 == (int16_t)v27 )
+          if ( v6 == v27 )
           {
             v29 = 1;
           }
@@ -1874,10 +1872,10 @@ void sub_9FCF0( int a1)
     }
     ++v8;
   }
-  for ( k = 0; k < (int16_t)v27; ++k )
+  for ( k = 0; k < v27; ++k )
   {
-    v14 = (int16_t)v27;
-    v15 = Random_1247A0((int16_t)v27) - 1;
+    v14 = v27;
+    v15 = Random_1247A0(v27) - 1;
     v16 = Random_1247A0(v14) - 1;
     v17 = (char *)v26 + 5 * v15;
     v23 = *(_DWORD *)v17;
@@ -1893,7 +1891,7 @@ void sub_9FCF0( int a1)
   {
     if ( (int16_t)v22[v18] > 0 )
     {
-      v19 = (160 * (int16_t)v22[v18] / (int16_t)v27 + 5) / 10;
+      v19 = (160 * (int16_t)v22[v18] / v27 + 5) / 10;
       v20 = scoreScreenState_19C7C0->unknown158;
       if ( v20 + v19 > 16 && v19 > 1 )
         v19 = 16 - v20;
