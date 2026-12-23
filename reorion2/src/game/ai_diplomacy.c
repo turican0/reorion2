@@ -1641,9 +1641,9 @@ char sub_27F26(int16_t a1)
   for ( i = 0; v0 < 300; ++i, ++v0 )
   {
     v2 = &combatMissiles_192B14[i];
-    if ( combatMissiles_192B14[i].unknown6 == (uint16_t)v3
-      && v2->unknown0 > 0
-      && !v2->unknown8
+    if ( combatMissiles_192B14[i].target == (uint16_t)v3
+      && v2->weapon > 0
+      && !v2->targetIsMissile
       && (uint16_t)sub_2AED2(v3, (int16_t)v0)
       && (uint16_t)sub_3BB3D(v0) != combatUnits_192864[v3].owner )   /* wave 184: 27F82 */
       v4 = 1;
@@ -1712,23 +1712,23 @@ char sub_27F9F(int16_t a1)
   {
     v4 = v14;
     v5 = (int16_t *)((uint8_t*)&combatMissiles_192B14[v4]);
-    if ( combatMissiles_192B14[v4].unknown0 > 0
+    if ( combatMissiles_192B14[v4].weapon > 0
       && weaponTypes_17F803[*v5].type != 2
       && (int16_t)Hook150_1E25C8(v9, *(int16_t *)((char *)v5 + 9), *(int16_t *)((char *)v5 + 11)) < 3 )   /* 1.50 0280AD */
     {
       v6 = combatUnits_192864[v9].owner;
       if ( sub_3BB3D(v14) == v6 )
       {
-        v7 = combatMissiles_192B14[v4].unknown15;
-        if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
+        v7 = combatMissiles_192B14[v4].count;
+        if ( weaponTypes_17F803[combatMissiles_192B14[v4].weapon].type == 4 )
           v11 += v7;
         else
           v13 += v7;
       }
       else
       {
-        v8 = combatMissiles_192B14[v4].unknown15;
-        if ( weaponTypes_17F803[combatMissiles_192B14[v4].unknown0].type == 4 )
+        v8 = combatMissiles_192B14[v4].count;
+        if ( weaponTypes_17F803[combatMissiles_192B14[v4].weapon].type == 4 )
           v10 += v8;
         else
           v12 += v8;
@@ -1840,7 +1840,7 @@ char sub_28168( int16_t a1)
         v37 = j;
         v36 = j;
         v18 = (int16_t *)((uint8_t*)&combatMissiles_192B14[v36]);
-        if ( combatMissiles_192B14[v36].unknown0 > 0 && weaponTypes_17F803[*v18].type != 2 )
+        if ( combatMissiles_192B14[v36].weapon > 0 && weaponTypes_17F803[*v18].type != 2 )
         {
           v19 = *(int16_t *)((char *)v18 + 11);
           v20 = *(int16_t *)((char *)v18 + 9);
@@ -1850,16 +1850,16 @@ char sub_28168( int16_t a1)
             v21 = combatUnits_192864[v38].owner;
             if ( sub_3BB3D(v37) == v21 )
             {
-              v22 = combatMissiles_192B14[v36].unknown15;
-              if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
+              v22 = combatMissiles_192B14[v36].count;
+              if ( weaponTypes_17F803[combatMissiles_192B14[v36].weapon].type == 4 )
                 v47 += v22;
               else
                 v42 += v22;
             }
             else
             {
-              v23 = combatMissiles_192B14[v36].unknown15;
-              if ( weaponTypes_17F803[combatMissiles_192B14[v36].unknown0].type == 4 )
+              v23 = combatMissiles_192B14[v36].count;
+              if ( weaponTypes_17F803[combatMissiles_192B14[v36].weapon].type == 4 )
                 v48 += v23;
               else
                 v51 += v23;

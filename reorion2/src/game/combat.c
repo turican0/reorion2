@@ -2192,8 +2192,8 @@ static void sub_44CF1_150(int16_t m)
       RedrawCombatScreen_2C601(0);
       for ( i = 0; i < 300; ++i )
       {
-        if ( combatMissiles_192B14[i].unknown0 > 0 && m == (int16_t)combatMissiles_192B14[i].unknown6
-          && m != combatMissiles_192B14[i].unknown4 )
+        if ( combatMissiles_192B14[i].weapon > 0 && m == (int16_t)combatMissiles_192B14[i].target
+          && m != combatMissiles_192B14[i].shooter )
           RetargetMissile_3DDD8(i);
       }
       return;
@@ -2247,8 +2247,8 @@ static void sub_44CF1(uint16_t a1)
         unit->unknown64 = 4;
         for ( i = 0; i < 300; ++i )
         {
-          if ( combatMissiles_192B14[i].unknown0 > 0 && m == (int16_t)combatMissiles_192B14[i].unknown6
-            && m != combatMissiles_192B14[i].unknown4 )
+          if ( combatMissiles_192B14[i].weapon > 0 && m == (int16_t)combatMissiles_192B14[i].target
+            && m != combatMissiles_192B14[i].shooter )
             RetargetMissile_3DDD8(i);
         }
       }
@@ -3198,17 +3198,17 @@ void sub_44EA4_131( int a1)
     for ( i = 0; i < 300; ++i )
     {
       v3 = &combatMissiles_192B14[i];
-      v4 = v3->unknown6;
-      if ( v3->unknown0 > 0 && v3->unknown19 > 0 && Hook150_1E1C33((int)(intptr_t)v3) )   /* 1.50 044F03 */
+      v4 = v3->target;
+      if ( v3->weapon > 0 && v3->range > 0 && Hook150_1E1C33((int)(intptr_t)v3) )   /* 1.50 044F03 */
       {
         if ( word_17D853 && Hook150_1E1C76((int)(intptr_t)v3)   /* 1.50 044F13 */
           || !word_17D853
           && (combatUnits_192864[v4].owner == a1
            || a1 == combatDefender_19988E
-           && (v5 = &combatMissiles_192B14[i], v6 = v5->unknown4, v6 == (int16_t)v5->unknown6)
+           && (v5 = &combatMissiles_192B14[i], v6 = v5->shooter, v6 == (int16_t)v5->target)
            && combatUnits_192864[v6].owner != a1) )
         {
-          if ( combatMissiles_192B14[i].unknown8 )
+          if ( combatMissiles_192B14[i].targetIsMissile )
           {
             v9 = 26 * v4;
             v10 = ((int)(intptr_t)combatMissiles_192B14) + v9;
@@ -3227,7 +3227,7 @@ void sub_44EA4_131( int a1)
             v37[0] += 20 * v8;
           }
           v34 = i;
-          v11 = (uint8_t)sub_3CEB7(i, v41, SLOWORD(v37[0]), combatMissiles_192B14[i].unknown22);
+          v11 = (uint8_t)sub_3CEB7(i, v41, SLOWORD(v37[0]), combatMissiles_192B14[i].speed);
           if ( sub_3CE4F(v34) )
             v36 = 1;
           v12 = &combatMissiles_192B14[i];
@@ -3235,11 +3235,11 @@ void sub_44EA4_131( int a1)
             v40 = 0;
           if ( v11 == 1 )
           {
-            if ( weaponTypes_17F803[combatMissiles_192B14[i].unknown0].type != 4 || combatMissiles_192B14[i].unknown25 == 1 )
+            if ( weaponTypes_17F803[combatMissiles_192B14[i].weapon].type != 4 || combatMissiles_192B14[i].active == 1 )
             {
               v14 = v38;
               v33[v38] = i;
-              v15 = combatMissiles_192B14[i].unknown6;
+              v15 = combatMissiles_192B14[i].target;
               ++v38;
               v33[v14 + 300] = v15;
             }
@@ -3257,20 +3257,20 @@ void sub_44EA4_131( int a1)
     {
       v21 = j;
       v35 = (int16_t)v33[v21];
-      v22 = combatMissiles_192B14[v35].unknown6;
+      v22 = combatMissiles_192B14[v35].target;
       if ( v22 == (int16_t)v33[v21 + 300] )
       {
         v23 = ((int)(intptr_t)combatUnits_192864) + 313 * v22;
-        if ( !(g_orion150 && combatMissiles_192B14[v35].unknown8 == 1)   /* 1.50 04512C: sub_1E1CD2 */
+        if ( !(g_orion150 && combatMissiles_192B14[v35].targetIsMissile == 1)   /* 1.50 04512C: sub_1E1CD2 */
           && (combatUnits_192864[v22].status
           || (LOWORD(v23) = *(uint8_t *)(v23 + 32), v37[1] = v23, sub_3BB3D(v35) == (int16_t)v23)
-          && v22 != combatMissiles_192B14[(int16_t)v33[j]].unknown4) )
+          && v22 != combatMissiles_192B14[(int16_t)v33[j]].shooter) )
         {
           RemoveMissile_3BC80(v33[j]);
         }
         else
         {
-          if ( combatMissiles_192B14[j].unknown8 )
+          if ( combatMissiles_192B14[j].targetIsMissile )
           {
             v19 = 26 * v22;
             v20 = v19 + ((int)(intptr_t)combatMissiles_192B14);
@@ -3297,21 +3297,21 @@ void sub_44EA4_131( int a1)
   v28 = 0;
   while ( 1 )
   {
-    v29 = combatMissiles_192B14[v28].unknown6;
+    v29 = combatMissiles_192B14[v28].target;
     v39 = v29;
-    if ( combatMissiles_192B14[v28].unknown0 <= 0 || weaponTypes_17F803[combatMissiles_192B14[v28].unknown0].type == 4 || combatMissiles_192B14[v28].unknown23 == 0xFF || combatMissiles_192B14[v28].unknown8 )
+    if ( combatMissiles_192B14[v28].weapon <= 0 || weaponTypes_17F803[combatMissiles_192B14[v28].weapon].type == 4 || combatMissiles_192B14[v28].shots == 0xFF || combatMissiles_192B14[v28].targetIsMissile )
     {
       v32 = &combatMissiles_192B14[v28];
-      if ( v32->unknown23 == 0xFF )
-        v32->unknown23 = 0;
+      if ( v32->shots == 0xFF )
+        v32->shots = 0;
     }
     else if ( word_17D853 ? Hook150_1E1CB2()   /* 1.50 04520A */
            : combatUnits_192864[v39].owner == a1
            || a1 == combatDefender_19988E
-           && (v31 = combatMissiles_192B14[v28].unknown4, v31 == v39)
+           && (v31 = combatMissiles_192B14[v28].shooter, v31 == v39)
            && combatUnits_192864[v31].owner != a1 )
     {
-      ++combatMissiles_192B14[v28].unknown23;
+      ++combatMissiles_192B14[v28].shots;
     }
     if ( ++v28 >= 300 )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x42DE1 je epilog funkce */
@@ -3804,7 +3804,7 @@ void AddMissileFields_45EA7(void)
     const type_combat_missile *missile = &combatMissiles_192B14[i];
     type_mouse_region *region = &combatMouseList_19287C[577 + i];
 
-    if ( missile->unknown0 > 0 && IsInCombatView_3D259(((int16_t)missile->x - 8) / 20, ((int16_t)missile->y - 8) / 20) )
+    if ( missile->weapon > 0 && IsInCombatView_3D259(((int16_t)missile->x - 8) / 20, ((int16_t)missile->y - 8) / 20) )
     {
       int16_t x = missile->x - 20 * combatViewX_1998F0;
       int16_t y = missile->y - 20 * combatViewY_1998F2;
@@ -4692,11 +4692,11 @@ static void StartCombatTurn(void)
   {
     type_combat_missile *missile = &combatMissiles_192B14[i];
 
-    if ( missile->unknown0 > 0 )
+    if ( missile->weapon > 0 )
     {
-      if ( !missile->unknown19 )
-        missile->unknown19 = 20 * missile->unknown22;
-      missile->unknown25 = 1;
+      if ( !missile->range )
+        missile->range = 20 * missile->speed;
+      missile->active = 1;
     }
   }
   ServiceAudioTick_FE8BE(0);

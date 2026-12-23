@@ -5085,7 +5085,7 @@ extern void sub_D302E();
 extern void sub_D3125();
 // plna signatura: int sub_D3318(int16_t *a1, int16_t *a2);
 int sub_D3318(int16_t *a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int sub_D33D1(type_ship *a1, int a2);   /* wave 184: returns ebx, a2 = caller's edx */
+int sub_D33D1(const type_ship *ship);
 // plna signatura: int sub_D356F(int a1, int a2);
 extern int sub_D356F();
 // plna signatura: int16_t sub_D3576( int a1, int a2, int a3, _WORD *a4, int a5);

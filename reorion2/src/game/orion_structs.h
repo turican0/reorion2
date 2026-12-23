@@ -614,22 +614,22 @@ typedef struct {
 
 /* missile in combat (combatMissiles_192B14); layout from the access widths */
 typedef struct {
-    int16_t unknown0;                // +0
-    uint16_t unknown2;                // +2
-    int16_t unknown4;                // +4
-    uint16_t unknown6;                // +6
-    uint8_t unknown8;                // +8
+    int16_t weapon;                // +0
+    uint16_t owner;                // +2
+    int16_t shooter;                // +4
+    uint16_t target;                // +6
+    uint8_t targetIsMissile;                // +8
     uint16_t x;                // +9
     uint16_t y;               // +11
-    uint16_t unknown13;               // +13
-    int16_t unknown15;               // +15
-    int16_t unknown17;               // +17
-    int16_t unknown19;               // +19
-    uint8_t unknown21;               // +21
-    uint8_t unknown22;               // +22
-    uint8_t unknown23;               // +23
+    uint16_t partialDamage;               // +13
+    int16_t count;               // +15
+    int16_t mods;               // +17
+    int16_t range;               // +19
+    uint8_t direction;               // +21
+    uint8_t speed;               // +22
+    uint8_t shots;               // +23
     uint8_t unknown24;               // +24
-    uint8_t unknown25;               // +25
+    uint8_t active;               // +25
 } type_combat_missile;               // 26 B
 
 /* netScreenState_192680; layout from the access widths */
@@ -1371,11 +1371,11 @@ typedef struct type_text_frame {     // the locals of PrintWrappedTextAlt_103D53
 
 /* dword_1AA1D0[player]: best technology levels and how far behind the others (sub_DC47C) */
 typedef struct {
-    uint8_t unknown0;                // +0
+    uint8_t shield;                // +0
     uint8_t unknown1;                // +1
-    uint8_t unknown2;                // +2
+    uint8_t armor;                // +2
     uint8_t unknown3;                // +3
-    uint8_t unknown4;                // +4
+    uint8_t computer;                // +4
     uint8_t unknown5;                // +5
     uint8_t unknown6;                // +6
     uint8_t unknown7;                // +7
@@ -1383,9 +1383,9 @@ typedef struct {
     uint8_t unknown9;                // +9
     uint8_t unknown10;               // +10
     uint8_t unknown11;               // +11
-    uint8_t unknown12;               // +12
+    uint8_t beam;               // +12
     uint8_t unknown13;               // +13
-    uint8_t unknown14;               // +14
+    uint8_t otherWeapon;               // +14
     uint8_t unknown15;               // +15
     uint8_t unknown16;               // +16
     uint16_t unknown17;              // +17
@@ -1424,14 +1424,14 @@ typedef struct {
 
 /* one entry of type_ai_ship_list */
 typedef struct {
-    int16_t unknown0;                // +0 ship
-    uint32_t unknown2;               // +2 value (sub_D33D1)
+    int16_t ship;                // +0 ship
+    uint32_t value;               // +2 value (sub_D33D1)
 } type_ai_ship_value;                // 6 B
 
 /* dword_1AA1C4: the idle combat ships of a player, sorted by value */
 typedef struct {
-    int16_t unknown0;                // +0 count
-    type_ai_ship_value unknown2[500];   // +2
+    int16_t count;                // +0 count
+    type_ai_ship_value ships[500];   // +2
 } type_ai_ship_list;                 // 3002 B
 
 #pragma pack(pop)

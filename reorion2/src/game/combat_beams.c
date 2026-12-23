@@ -788,8 +788,8 @@ LABEL_113:
                   1,
                   *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8));
                 v78 = &combatMissiles_192B14[v109];
-                v78->unknown15 -= *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8);
-                if ( v78->unknown15 <= 0 )
+                v78->count -= *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8);
+                if ( v78->count <= 0 )
                   RemoveMissile_3BC80(v109);
                 if ( *(_WORD *)(a18 + 15 * *((int16_t *)&vars6 + j) + 8) )
                   PlaySoundEffect_147D7(28);
@@ -4713,9 +4713,9 @@ LABEL_103:
   do
   {
     v39 = (int)(intptr_t)combatMissiles_192B14;
-    if ( combatMissiles_192B14[(int16_t)v38].unknown0 <= 0 )
+    if ( combatMissiles_192B14[(int16_t)v38].weapon <= 0 )
       goto LABEL_133;
-    v41 = combatMissiles_192B14[(int16_t)v38].unknown0;
+    v41 = combatMissiles_192B14[(int16_t)v38].weapon;
     if ( weaponTypes_17F803[v41].type == 2 || weaponTypes_17F803[v41].type == 4 && Random_1247A0(2u) == 1 )
       goto LABEL_133;
     v42 = 26 * (int16_t)v38;
@@ -4773,22 +4773,22 @@ LABEL_114:
 LABEL_126:
     v53 = (100 - v49_w) * v50 / 100;
     v96 = 26 * (int16_t)v38;
-    v54 = combatMissiles_192B14[(int16_t)v38].unknown17;
+    v54 = combatMissiles_192B14[(int16_t)v38].mods;
     v55 = sub_3BB3D(v38);
-    v114 = 25 * v53 / (int16_t)sub_3E095((uint16_t)combatMissiles_192B14[(int16_t)v38].unknown0, v55, v38, SHIBYTE(v54));
-    v56 = combatMissiles_192B14[(int16_t)v38].unknown15;
+    v114 = 25 * v53 / (int16_t)sub_3E095((uint16_t)combatMissiles_192B14[(int16_t)v38].weapon, v55, v38, SHIBYTE(v54));
+    v56 = combatMissiles_192B14[(int16_t)v38].count;
     v57 = 0;
     v108 = v56;
     while ( v57 < v108 )
     {
       v58 = v114;
       if ( (int)Random_1247A0(0x64u) <= v58 )
-        --combatMissiles_192B14[(int16_t)v38].unknown15;
+        --combatMissiles_192B14[(int16_t)v38].count;
       ++v57;
     }
     v24 = 26 * (int16_t)v38;
     v39 = (int)(intptr_t)combatMissiles_192B14;
-    if ( !combatMissiles_192B14[(int16_t)v38].unknown15 )
+    if ( !combatMissiles_192B14[(int16_t)v38].count )
       RemoveMissile_3BC80(v38);
 LABEL_133:
     ++v38;
@@ -5334,20 +5334,20 @@ void sub_AF37E( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   int16_t v18; // [esp+14h] [ebp-8h]
 
   v15 = 8;
-  v18 = combatMissiles_192B14[a1].unknown6;
+  v18 = combatMissiles_192B14[a1].target;
   v5 = 0;
   if ( word_19987E == 1 || word_1998CE )
     v16 = 9;
   else
     v16 = 3;
-  if ( combatMissiles_192B14[a1].unknown0 == 19 || combatMissiles_192B14[a1].unknown0 == 40 )
+  if ( combatMissiles_192B14[a1].weapon == 19 || combatMissiles_192B14[a1].weapon == 40 )
   {
     v15 = 10000;
-    combatMissiles_192B14[a1].unknown19 = 10000;
+    combatMissiles_192B14[a1].range = 10000;
   }
   if ( !word_1998E0 )
   {
-    switch ( (uint16_t)combatMissiles_192B14[a1].unknown0 )
+    switch ( (uint16_t)combatMissiles_192B14[a1].weapon )
     {
       case 0xE:
         v7 = 500;
@@ -5391,13 +5391,13 @@ LABEL_19:
     }
     if ( a4 == 1 )
     {
-      if ( combatMissiles_192B14[v18].unknown15 > 0 )
+      if ( combatMissiles_192B14[v18].count > 0 )
         goto LABEL_29;
       v13 = a1;
     }
     else
     {
-      if ( !combatUnits_192864[(int16_t)combatMissiles_192B14[a1].unknown6].status )
+      if ( !combatUnits_192864[(int16_t)combatMissiles_192B14[a1].target].status )
         goto LABEL_29;
       v13 = a1;
     }

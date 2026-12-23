@@ -72,9 +72,9 @@ void sub_DC47C(type_ai_player_tech *a1)
     if ( player->eliminated )
       continue;
     rec = &a1[p];
-    rec->unknown0 = sub_DC2F3((int)(intptr_t)player);
-    rec->unknown2 = sub_DC323((int)(intptr_t)player);
-    rec->unknown4 = sub_DC34F((int)(intptr_t)player);
+    rec->shield = sub_DC2F3((int)(intptr_t)player);
+    rec->armor = sub_DC323((int)(intptr_t)player);
+    rec->computer = sub_DC34F((int)(intptr_t)player);
     rec->unknown6 = sub_DC37B((int)(intptr_t)player);
     rec->unknown7 = sub_DC3AA((_BYTE *)player);
     rec->unknown11 = sub_DC3E3((int)(intptr_t)player);
@@ -84,8 +84,8 @@ void sub_DC47C(type_ai_player_tech *a1)
       if ( player->techs[item] == 3 )
       {
         level = techFields_17D904[techs_17E079[item].field].cost / 100;
-        if ( level > rec->unknown12 )
-          rec->unknown12 = level;
+        if ( level > rec->beam )
+          rec->beam = level;
       }
     }
     for ( k = 14; k <= 20; ++k )
@@ -94,8 +94,8 @@ void sub_DC47C(type_ai_player_tech *a1)
       if ( player->techs[item] == 3 )
       {
         level = techFields_17D904[techs_17E079[item].field].cost / 100;
-        if ( level > rec->unknown14 )
-          rec->unknown14 = level;
+        if ( level > rec->otherWeapon )
+          rec->otherWeapon = level;
       }
     }
     sub_EC15C(p, &army, 1);
@@ -117,12 +117,12 @@ void sub_DC47C(type_ai_player_tech *a1)
       {
         other = &a1[q];
         contact = player->playerContacts[q];
-        d0 = other->unknown0 - rec->unknown0;
-        d2 = other->unknown2 - rec->unknown2;
-        d4 = other->unknown4 - rec->unknown4;
+        d0 = other->shield - rec->shield;
+        d2 = other->armor - rec->armor;
+        d4 = other->computer - rec->computer;
         d7 = other->unknown7 - rec->unknown7;
-        d12 = other->unknown12 - rec->unknown12;
-        d14 = other->unknown14 - rec->unknown14;
+        d12 = other->beam - rec->beam;
+        d14 = other->otherWeapon - rec->otherWeapon;
         d16 = other->unknown16 - rec->unknown16;
         d17 = other->unknown17 - rec->unknown17;
         if ( d0 > 0 )

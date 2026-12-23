@@ -370,9 +370,9 @@ static bool OrderRefit(int playerId, int threat, uint8_t *waiting, int *count, t
   int star = planets_1930D4[colony->planet].star;
   int i;
 
-  for ( i = list->unknown0 - 1; i >= 0; --i )
+  for ( i = list->count - 1; i >= 0; --i )
   {
-    int shipId = list->unknown2[i].unknown0;
+    int shipId = list->ships[i].ship;
     type_ship *ship = &ships_197F9C[shipId];
     type_ship_design *design;
     int16_t cost;
@@ -401,8 +401,8 @@ static bool OrderRefit(int playerId, int threat, uint8_t *waiting, int *count, t
     ship->design.cost = cost;
     ship->status = 4;
     sub_D0CF2(waiting, pos, count, -(shipId + 100));
-    --list->unknown0;
-    memmove(&list->unknown2[i], &list->unknown2[i + 1], (list->unknown0 - i) * sizeof(list->unknown2[0]));
+    --list->count;
+    memmove(&list->ships[i], &list->ships[i + 1], (list->count - i) * sizeof(list->ships[0]));
     return true;
   }
   return false;
@@ -1018,63 +1018,47 @@ int sub_D3318(int16_t *a1, int16_t *a2)
 
 
 //----- (000D33D1) --------------------------------------------------------
-/* wave 184: rewritten from asm - returns ebx (D3568, the caller keeps it, D4E64);
-   a2 = the caller's edx (2 * word_1AA218): idiv at D34A3 has no cdq, edx:eax is
-   divided with edx = (a2 & ~0xFF) | [a1+22] (D3443 mov dl), then the remainder. */
-int sub_D33D1(type_ship *a1, int a2)
+/* how far the design of a ship is behind the best technology of its owner; 0 = nothing to refit */
+int sub_D33D1(const type_ship *ship)
 {
-  int16_t owner;
-  int16_t k;
-  int16_t weapon;
-  int value;
-  int16_t result;
-  uint8_t bestBeam;
-  uint8_t bestOther;
-  type_ai_player_tech *rec;
-  int64_t dividend; // edx:eax
+  int16_t owner = ship->owner;
+  const type_ai_player_tech *best = &dword_1AA1D0[owner];
+  uint8_t beam = 0;
+  uint8_t otherWeapon = 0;
+  int value = 0;
 
-  owner = a1->owner;
-  value = 0;
-  if ( (int8_t)a1->design.builder != owner )
+  if ( (int8_t)ship->design.builder != owner )
     return 0;
-  /* how far the design is behind the player's best technology */
-  rec = &dword_1AA1D0[owner];
-  if ( a1->design.shield < rec->unknown0 )
-    value = 10 * (rec->unknown0 - a1->design.shield);
-  if ( a1->design.computer < rec->unknown4 )
-    value += 7 * (rec->unknown4 - a1->design.computer);
-  if ( a1->design.armor < rec->unknown2 )
-    value += 5 * (rec->unknown2 - a1->design.armor);
-  a2 = (a2 & ~0xFF) | a1->design.armor;   /* D3443 mov dl, [esi+16h] */
-  bestBeam = 0;
-  bestOther = 0;
-  for ( k = 7; k >= 0; --k )
+  if ( ship->design.shield < best->shield )
+    value += 10 * (best->shield - ship->design.shield);
+  if ( ship->design.computer < best->computer )
+    value += 7 * (best->computer - ship->design.computer);
+  if ( ship->design.armor < best->armor )
+    value += 5 * (best->armor - ship->design.armor);
+  for ( int k = 7; k >= 0; --k )
   {
-    weapon = a1->design.weapons[k].type;
+    int16_t weapon = ship->design.weapons[k].type;
+    uint8_t level;
+
     if ( !weapon )
       continue;
-    /* D34A3 idiv dword 100 without cdq: edx:eax */
-    dividend = ((int64_t)a2 << 32) | (uint32_t)techFields_17D904[techs_17E079[weaponTypes_17F803[weapon].tech].field].cost;
-    result = dividend / 100;
-    a2 = dividend % 100;
-    BYTE1(result) = weaponTypes_17F803[weapon].type;
-    if ( BYTE1(result) )
+    level = techFields_17D904[techs_17E079[weaponTypes_17F803[weapon].tech].field].cost / 100;
+    if ( !weaponTypes_17F803[weapon].type )
     {
-      if ( BYTE1(result) <= 2u && (uint8_t)result > bestOther )
-        bestOther = result;
+      if ( level > beam )
+        beam = level;
     }
-    else if ( (uint8_t)result > bestBeam )
+    else if ( weaponTypes_17F803[weapon].type <= 2u && level > otherWeapon )
     {
-      bestBeam = result;
+      otherWeapon = level;
     }
   }
-  if ( bestBeam && bestBeam < rec->unknown12 )
-    value += 8 * (rec->unknown12 - bestBeam);
-  if ( bestOther && bestOther < rec->unknown14 )
-    value += 6 * (rec->unknown14 - bestOther);
-  /* D3559 repe cmpsb: same as the player's design -> 0 */
-  if ( value && a1->design.size < 5u && !memcmp(a1, &players_197F98[owner].blueprints[a1->design.size], 99) )
-    value = 0;
+  if ( beam && beam < best->beam )
+    value += 8 * (best->beam - beam);
+  if ( otherWeapon && otherWeapon < best->otherWeapon )
+    value += 6 * (best->otherWeapon - otherWeapon);
+  if ( ship->design.size < 5u && !memcmp(&ship->design, &players_197F98[owner].blueprints[ship->design.size], sizeof(ship->design)) )
+    return 0;
   return value;
 }
 
@@ -1730,25 +1714,24 @@ void sub_D3D34(int a1)
     ship = &ships_197F9C[s];
     if ( ship->design.type || ship->owner >= numPlayers_199998 || ship->status >= 3 || ship->mission == 4 )
       continue;
-    value = 2 * word_1AA218;   /* edx of sub_D33D1 (its idiv without cdq) */
     dword_1AA1D4[word_1AA218++] = s;
     if ( !ship->status )
     {
       ServiceAudioTick_FE8BE(0);
-      dword_1AA1CC[s] = sub_D33D1(ship, value);
+      dword_1AA1CC[s] = sub_D33D1(ship);
       list = &dword_1AA1C4[ship->owner];
-      list->unknown2[list->unknown0].unknown2 = dword_1AA1CC[s];
-      if ( list->unknown2[list->unknown0].unknown2 )
+      list->ships[list->count].value = dword_1AA1CC[s];
+      if ( list->ships[list->count].value )
       {
-        list->unknown2[list->unknown0].unknown0 = s;
-        ++list->unknown0;
+        list->ships[list->count].ship = s;
+        ++list->count;
       }
     }
   }
   for ( p = numPlayers_199998 - 1; p >= 0; --p )
   {
     ServiceAudioTick_FE8BE(0);
-    qsort(dword_1AA1C4[p].unknown2, dword_1AA1C4[p].unknown0, 6, sub_D356F);   /* vlna 84: komparator z asm */
+    qsort(dword_1AA1C4[p].ships, dword_1AA1C4[p].count, 6, sub_D356F);   /* vlna 84: komparator z asm */
   }
   ServiceAudioTick_FE8BE(0);
   memset(dword_1AA1C8, -1, 1168);
@@ -2209,56 +2192,37 @@ _WORD *sub_D5D99(int a1)
 
 
 //----- (000D5E19) --------------------------------------------------------
+/* the AI refits the ships that are furthest behind, at most one a turn */
 void sub_D5E19()
 {
-  int16_t *v0; // edx
-  unsigned int v1; // edx
-  type_ship *v2; // eax
-  int v3; // ebx
-  int v4; // [esp+0h] [ebp-18h]
-  int16_t *v5; // [esp+4h] [ebp-14h]
-  int v6; // [esp+8h] [ebp-10h]
-  int v7; // [esp+Ch] [ebp-Ch]
-  int v8; // [esp+10h] [ebp-8h]
-  int16_t *v9; // [esp+14h] [ebp-4h]
+  type_ai_ship_list *list = &dword_1AA1C4[word_1AA234];
+  int count = list->count;
+  uint32_t limit;
+  bool refit;
 
-  v0 = (int16_t *)&dword_1AA1C4[word_1AA234];
-  v9 = v0;
-  v8 = *v0;
-  if ( stardate_192FD8 > 35035 && *v0 )
+  if ( stardate_192FD8 <= 35035 || !count )
+    return;
+  limit = 2 * (list->ships[count - 1].value + (uint8_t)byte_D575C[(uint8_t)difficulty_199CB0]);
+  refit = (uint32_t)Random_1247A0(900) <= limit;
+  if ( dword_1AA204[word_1AA234].unknown0 < 2
+    || (int)Random_1247A0(players_197F98[word_1AA234].totalPop) <= 8 )
   {
-    v1 = 2 * (*(_DWORD *)&v0[3 * *v0 - 1] + (uint8_t)byte_D575C[(uint8_t)difficulty_199CB0]);
-    v7 = Random_1247A0(0x384u) <= v1;
-    if ( dword_1AA204[word_1AA234].unknown0 < 2
-      || (int)Random_1247A0(players_197F98[word_1AA234].totalPop) <= 8 )
-    {
-      v7 = 0;
-    }
-    v5 = &v9[3 * v8];
-    v4 = (int)&v9[3 * v8 + 1];
-    v6 = (int)&v9[3 * v8 + 4];
-    while ( v8 && v7 )
-    {
-      v5 -= 3;
-      v2 = &ships_197F9C[v5[1]];
-      v3 = v2->star;
-      v4 -= 6;
-      v6 -= 6;
-      --v8;
-      if ( !dword_1AA1D8[v3][3]
-        && (~(1 << word_1AA234) & stars_19306C[v3].hasColony) == 0 )
-      {
-        if ( v2->design.size >= 5u )
-          sub_56460(word_1AA234, (char *)v2);
-        else
-          qmemcpy(v2, &dword_1AA21C->blueprints[v2->design.size], 0x63u);
-        --*v9;
-        --v7;
-        memmove(v4, v6, 6 * (*v9 - v8));
-      }
-    }
+    refit = false;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xD5CE7 je epilog funkce */
+  for ( int i = count - 1; i >= 0 && refit; --i )
+  {
+    type_ship *ship = &ships_197F9C[list->ships[i].ship];
+
+    if ( dword_1AA1D8[ship->star][3] || (~(1 << word_1AA234) & stars_19306C[ship->star].hasColony) != 0 )
+      continue;
+    if ( ship->design.size >= 5u )
+      sub_56460(word_1AA234, (char *)ship);
+    else
+      ship->design = dword_1AA21C->blueprints[ship->design.size];
+    --list->count;
+    memmove(&list->ships[i], &list->ships[i + 1], sizeof(list->ships[0]) * (list->count - i));
+    refit = false;
+  }
 }
 
 
@@ -3331,7 +3295,7 @@ void sub_D7439()
 //----- (000D7662) --------------------------------------------------------
 static int CompareTargets_D7662(const type_ai_ship_value *a, const type_ai_ship_value *b)
 {
-  return a->unknown2 - b->unknown2;
+  return a->value - b->value;
 }
 
 
@@ -3370,8 +3334,8 @@ static void ListColonyTargets_D76B8(type_ai_ship_value *targets, int16_t *numTar
 
     if ( planet->colony == -1 && planet->type == 3 && (dword_1AA200[planet->star] & 1 << word_1AA24C) != 0 )
     {
-      targets[*numTargets].unknown0 = i;
-      targets[*numTargets].unknown2 = off_183558[word_1AA24C][i];
+      targets[*numTargets].ship = i;
+      targets[*numTargets].value = off_183558[word_1AA24C][i];
       ++*numTargets;
     }
   }
@@ -3385,7 +3349,7 @@ static bool RemoveTargetAt(type_ai_ship_value *targets, int16_t *numTargets, int
   int i;
 
   for ( i = *numTargets - 1; i >= 0; --i )
-    if ( planets_1930D4[targets[i].unknown0].star == star )
+    if ( planets_1930D4[targets[i].ship].star == star )
     {
       --*numTargets;
       memmove(&targets[i], &targets[i + 1], (*numTargets - i) * sizeof(*targets));
@@ -3901,7 +3865,7 @@ static void SendColonyShips_D896F(const type_ai_ship_value *targets, int16_t *nu
 
   for ( ; *numTargets > 0 && numShips > 0; --*numTargets )
   {
-    star = planets_1930D4[targets[*numTargets - 1].unknown0].star;
+    star = planets_1930D4[targets[*numTargets - 1].ship].star;
     if ( (dword_1AA200[star] & ~(1 << word_1AA24C)) != 0 || dword_1AA1F8[star].unknown1[word_1AA24C][5] || AreMonstersAtStar_D892B(star) )
     {
       int first = FindFirstShip_D87BB(others, numOthers, star);
@@ -3954,7 +3918,7 @@ int16_t FindColonyTarget_D8C79(int16_t playerId)
   ListColonyTargets_D76B8(targets, &word_1AA24E);
   qsort(targets, word_1AA24E, sizeof(*targets), CompareTargets_D7662);
   RemoveTakenTargets_D7764(targets, &word_1AA24E);
-  return word_1AA24E > 0 ? targets[word_1AA24E - 1].unknown0 : -1;
+  return word_1AA24E > 0 ? targets[word_1AA24E - 1].ship : -1;
 }
 
 

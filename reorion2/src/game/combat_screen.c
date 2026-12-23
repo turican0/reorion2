@@ -1469,7 +1469,7 @@ void sub_2F172()
   v10 = 0;
   while ( 1 )
   {
-    if ( combatMissiles_192B14[v10].unknown0 > 0 )
+    if ( combatMissiles_192B14[v10].weapon > 0 )
       PutPixel_12972D(
         3 * ((int16_t)combatMissiles_192B14[v10].x / 20) / 2 + 500,
         3 * ((int16_t)combatMissiles_192B14[v10].y / 20) / 2 + 364,
@@ -1566,7 +1566,7 @@ int CombatAnimationTick_2F4EE(void)
     v_si = 0;
     for ( v_cx = 0; v_cx < 300 && v_si < word_1998FA; ++v_cx )   /* 2F57C */
     {
-      if ( combatMissiles_192B14[v_cx].unknown0 > 0
+      if ( combatMissiles_192B14[v_cx].weapon > 0
         && IsInCombatView_3D259(((int16_t)combatMissiles_192B14[v_cx].x - 8) / 20, ((int16_t)combatMissiles_192B14[v_cx].y - 8) / 20) )
       {
         if ( ++v_si == v_di )
@@ -1616,7 +1616,7 @@ int CombatAnimationTick_2F4EE(void)
     sub_128EDE(401, 362, 489, 374, 0, 199);
     SetFontStyleShadow_120CCB(1, &unk_17D879);
     SetFontEffectColors_120DED(0, 0);
-    PrintShrinkToFitCentered_102F4F(445, 365, (int)(intptr_t)WEAPON_NAME(0x7803, combatMissiles_192B14[v_di].unknown0), 89);
+    PrintShrinkToFitCentered_102F4F(445, 365, (int)(intptr_t)WEAPON_NAME(0x7803, combatMissiles_192B14[v_di].weapon), 89);
     sub_3C539(401, 379, v_di);
     word_1998F4 = -1;
     goto LABEL_2FAA7;
@@ -6669,7 +6669,7 @@ int16_t sub_36C9C( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   if ( (_WORD)v7 )
   {
     v7 = ((int)(intptr_t)combatMissiles_192B14) + 26 * v6;
-    if ( weaponTypes_17F803[combatMissiles_192B14[v6].unknown0].type != 2 && combatMissiles_192B14[v6].unknown15 > 0 )
+    if ( weaponTypes_17F803[combatMissiles_192B14[v6].weapon].type != 2 && combatMissiles_192B14[v6].count > 0 )
     {
       v8 = 0;
       do
@@ -6679,7 +6679,7 @@ int16_t sub_36C9C( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
         v9->unknown8 = -1;
       }
       while ( v8 < 8 );
-      for ( i = 0; i < 8 && combatMissiles_192B14[v31].unknown0 > 0; ++i )
+      for ( i = 0; i < 8 && combatMissiles_192B14[v31].weapon > 0; ++i )
       {
         v11 = combatUnits_192864[a1].weapons[i].unknown0;
         v35 = v11 == 13;
