@@ -41,7 +41,9 @@ $set = @{
 $live = if ($env:REORION2_150 -eq '1') { "$sess\live150.txt" } else { "$sess\live.txt" }
 if (Test-Path $live) { $set.REORION2_GAMEPLAY_LIVE = $live }
 if ($FromSave -gt 0) {
-    $save = Get-ChildItem "$sess\saves" -File | Where-Object { $_.Name -match ('^save{0:D3}_' -f $FromSave) } | Select-Object -First 1
+    # savepos150.txt counts every save, saves\ may have only some of them
+    $from = if ($env:REORION2_150 -eq '1' -and (Test-Path "$sess\saves_all")) { "$sess\saves_all" } else { "$sess\saves" }
+    $save = Get-ChildItem $from -File | Where-Object { $_.Name -match ('^save{0:D3}_' -f $FromSave) } | Select-Object -First 1
     if (-not $save) { throw "save $FromSave is not in $sess\saves" }
     if (-not $SavePos) { $SavePos = if ($env:REORION2_150 -eq '1') { "$sess\savepos150.txt" } else { "$sess\savepos.txt" } }
     if (-not (Test-Path $SavePos)) { throw "$SavePos is missing - run replay_dbx.ps1 -Name $Name -Gameplay" }

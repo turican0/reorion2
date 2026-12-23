@@ -16,6 +16,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Name,
     [switch]$PackOnly,
+    [switch]$Mute,    # no sound from DOSBox (the sound card is still emulated)
     [switch]$V150     # the 1.50 patch (ORION150.EXE in mastori2_150)
 )
 $ErrorActionPreference = "Stop"
@@ -54,7 +55,9 @@ if (-not $PackOnly) {
     $env:DOSBOX_GR_SAVEPOS = "$sess\savepos.txt"   # wave 184: reads per source at every save
     # the dynamic core with the FPU code of the interpreter; the hooks only at their EIPs
     $env:DOSBOX_FASTHOOK = "1"
-    $p = Start-Process $dbx -ArgumentList "-conf", $conf, "-set", '"cpu core=dynamic_nodhfpu"' -PassThru -RedirectStandardError "$sess\dosbox_stderr.txt"
+    $opt = @("-conf", $conf, "-set", '"cpu core=dynamic_nodhfpu"')
+    if ($Mute) { $opt += "-set", '"mixer nosound=true"' }
+    $p = Start-Process $dbx -ArgumentList $opt -PassThru -RedirectStandardError "$sess\dosbox_stderr.txt"
     "DOSBox pid $($p.Id) - recording to $sess"
     $p.WaitForExit()
     [Environment]::SetEnvironmentVariable("DOSBOX_CTL_FILE", $null)
@@ -76,5 +79,11 @@ $files += (Get-ChildItem "$sess\before" -File | Where-Object { $_.Name -match '^
 # the frames the player saw (<label>_a before each press, _b 300 ms after release) - own pack
 $fr = @(Get-ChildItem "$sess\frames" -File -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object { "frames/" + $_.Name })
 $fr += @(Get-ChildItem "$sess\grframes" -File -Filter *.raw -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object { "grframes/" + $_.Name })
-if ($fr.Count) { & $pack pack "$outDir\${Name}_frames.binz" $sess @fr | Select-Object -Last 1 }
+# a long game has more names than one command line takes (32 KB): then <Name>_frames1.binz, _frames2.binz, ...
+$part = 1000
+for ($i = 0; $i -lt $fr.Count; $i += $part) {
+    $n = if ($fr.Count -gt $part) { [string](1 + $i / $part) } else { "" }
+    $some = $fr[$i..([Math]::Min($i + $part, $fr.Count) - 1)]
+    & $pack pack "$outDir\${Name}_frames$n.binz" $sess @some | Select-Object -Last 1
+}
 "steps: " + (Select-String -Path "$sess\record.cfg" -Pattern '^SENDCLICK').Count + ", saves: " + (Get-ChildItem "$sess\saves" -File).Count

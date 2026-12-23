@@ -27,6 +27,7 @@ extern "C" void PortDebug_CrashLog(const char* fmt, ...);
 extern "C" void PortDebug_Backtrace(const char* tag, int frames);
 extern "C" void PortDebug_WatchEnable(int on);
 namespace Port::Memory { int FenceFault(void* exceptionPointers); }   // port_memory.cpp
+extern "C" void PortDebug_RngRingFlush();
 extern "C" unsigned PortGr_Clicks(void);   /* port_rec.cpp: GAMEPLAY position for the watchpoint report */
 extern "C" unsigned PortGr_Waits(void);
 extern "C" void PortCtl_Init();   /* vlna 112: srovnavaci harness (port_ctl.cpp) */
@@ -242,6 +243,7 @@ static LONG __stdcall DebugVectoredHandler(EXCEPTION_POINTERS* ep)
             SymCleanup(process);
         }
         std::fflush(stderr);
+        PortDebug_RngRingFlush();   // the rings show where the run left the original
     }
     return EXCEPTION_CONTINUE_SEARCH;
 }

@@ -1225,6 +1225,12 @@ void PortGr_FrameWait(void)
     if (g_grClickDump) {
         g_grClickDump = false;
         GrDump(std::string(d) + "/c" + std::to_string(++g_grClicks) + ".raw");
+        // REORION2_GAMEPLAY_EXIT=<n>: ends after click frame n with the rings written (they show what ran before a difference)
+        static const char* stop = SDL_getenv("REORION2_GAMEPLAY_EXIT");
+        if (stop && *stop && g_grClicks >= (uint64_t)std::atoi(stop)) {
+            PortDebug_RngRingFlush();
+            std::_Exit(0);
+        }
     }
     if ((++g_grWaits % 200) == 0) GrDump(std::string(d) + "/t" + std::to_string(g_grWaits / 200) + ".raw");
 }
