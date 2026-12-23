@@ -5636,7 +5636,7 @@ unsigned int sub_167F20(int a1, int a2)
 
 
 //----- (00167F40) --------------------------------------------------------
-int sub_167F40(int a1, unsigned int *a2)
+int8_t sub_167F40(int a1, unsigned int *a2)
 {
   _WORD *v2; // edi
   unsigned int v3; // ebx
@@ -5805,7 +5805,7 @@ int sub_168060(int a1, _BYTE *a2)
 
 
 //----- (00168541) --------------------------------------------------------
-int sub_168541()
+int16_t sub_168541()
 {
   _enable();
   return 0;
@@ -5917,7 +5917,7 @@ void sub_1685E9(int a1)
 
 
 //----- (00169020) --------------------------------------------------------
-int sub_169020(int result, int a2, int a3)
+int sub_169020(int result, int a2, int8_t a3)
 {
   if ( a3 == 1 )
     result -= 66154;
@@ -5988,7 +5988,7 @@ int sub_16915C(int result, int16_t a2)
    se adresa orezavala. A `*(_DWORD *)(a1 + 2500)` spolehalo na to, ze hned
    za blokem blk_1975D4 lezi `(uint8_t*)ships_197F9C` (0x1975D4 + 4 + 2500 = 0x197F9C);
    v portu jsou to samostatne objekty, takze se cetla smetim. */
-int sub_169169(char *a1, int a2)
+int sub_169169(char *a1, int16_t a2)
 {
   int v3; // [esp-8h] [ebp-Ch]
 
@@ -6052,7 +6052,7 @@ _BOOL1 sub_1692A2( int16_t a1, int16_t a2, _BYTE *a3)
 
 
 //----- (001692C7) --------------------------------------------------------
-void sub_1692C7( int16_t a1, int a2, int a3)
+void sub_1692C7( int16_t a1, int16_t a2, int a3)
 {
   if ( (stars_19306C[0].name[14] & 4) != 0 )
     *(_BYTE *)(a3 + 40) = 0;
@@ -6083,7 +6083,7 @@ int sub_1692E4(int a1)
 
 
 //----- (0016933A) --------------------------------------------------------
-int sub_16933A( int a1)
+int sub_16933A( uint16_t a1)
 {
   int v1 = 0; // eax
   _BYTE *v2; // eax

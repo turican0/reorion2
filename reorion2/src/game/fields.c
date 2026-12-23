@@ -132,7 +132,7 @@ char *GetHoverField_114177()
 
 
 /* 1.50: every call but EFB34 goes through sub_1E02A2 (the text through sub_1E6D6F first) */
-unsigned int AddHiddenField_11438B( int a1, int a2, int a3, int a4, _BYTE *a5, uint16_t a6)
+unsigned int AddHiddenField_11438B( int16_t a1, int16_t a2, int a3, int16_t a4, _BYTE *a5, uint16_t a6)
 {
   if ( g_orion150 )
     a5 = (_BYTE *)sub_1E6D6F((char *)a5);
@@ -234,7 +234,7 @@ int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, uint16_t a5)
 
 
 //----- (00114A00) --------------------------------------------------------
-int AddHiddenFieldClipped_114A00( int a1, int a2, int a3, int a4, _BYTE *a5, uint16_t a6)
+int16_t AddHiddenFieldClipped_114A00( int16_t a1, int16_t a2, int a3, int16_t a4, _BYTE *a5, uint16_t a6)
 {
   unsigned int v6; // eax
 
@@ -409,7 +409,7 @@ int AddToggleButtonField_11523B( int16_t a1, int16_t a2, int a3, _WORD *a4, int 
 
 
 //----- (001152DF) --------------------------------------------------------
-int AddLockableButtonField_1152DF( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
+int16_t AddLockableButtonField_1152DF( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7)
 {
   int v7 = 0; // eax
 
@@ -485,7 +485,7 @@ unsigned int sub_115478( int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint16_
 
 
 //----- (001156E2) --------------------------------------------------------
-int sub_1156E2( int a1)
+int sub_1156E2( int16_t a1)
 {
   char *v1; // eax
   char *v2; // eax
@@ -496,7 +496,7 @@ int sub_1156E2( int a1)
   char *v7; // eax
   int result; // eax
   int16_t v9; // [esp+4h] [ebp-10h]
-  int v11; // [esp+Ch] [ebp-8h]
+  int16_t v11; // [esp+Ch] [ebp-8h]
   int16_t v12; // [esp+10h] [ebp-4h]
   int16_t v13; // [esp+10h] [ebp-4h]
 
@@ -566,7 +566,7 @@ int sub_1156E2( int a1)
 
 
 //----- (00115994) --------------------------------------------------------
-char *sub_115994( int a1)
+char *sub_115994( int16_t a1)
 {
   char *v1; // eax
   char *v2; // eax
@@ -606,7 +606,7 @@ char *sub_115994( int a1)
 
 
 //----- (00115AC0) --------------------------------------------------------
-char *sub_115AC0( int a1)
+char *sub_115AC0( int16_t a1)
 {
   char *v1; // eax
   char *v2; // eax
@@ -997,7 +997,7 @@ int sub_1166F5(int a1, int a2)
   _BYTE v14[16]; // [esp+44h] [ebp-3Ch] BYREF
   int v15; // [esp+54h] [ebp-2Ch]
   int16_t v16; // [esp+58h] [ebp-28h]
-  int v17; // [esp+5Ch] [ebp-24h]
+  int16_t v17; // [esp+5Ch] [ebp-24h]
   char *v18; // [esp+60h] [ebp-20h]
   int v19; // [esp+64h] [ebp-1Ch]
   char *v20; // [esp+68h] [ebp-18h]
@@ -1005,7 +1005,7 @@ int sub_1166F5(int a1, int a2)
   int16_t v22; // [esp+70h] [ebp-10h]
   int16_t v23; // [esp+74h] [ebp-Ch]
   _BYTE v24[4]; // [esp+78h] [ebp-8h] BYREF
-  int v25; // [esp+7Ch] [ebp-4h]
+  int16_t v25; // [esp+7Ch] [ebp-4h]
 
   v19 = a1;
   v15 = a2;
@@ -1211,7 +1211,7 @@ void sub_1172FC()
 
 
 //----- (00117324) --------------------------------------------------------
-char *sub_117324( int a1)
+char *sub_117324( int16_t a1)
 {
   char *result; // eax
 
@@ -1243,7 +1243,7 @@ char *sub_117324( int a1)
 
 
 //----- (001173DC) --------------------------------------------------------
-int16_t sub_1173DC( int a1)
+int16_t sub_1173DC( int16_t a1)
 {
   int16_t v1_w; // low word of v1
 
@@ -1716,7 +1716,7 @@ LABEL_5:
 
 
 //----- (00118FD4) --------------------------------------------------------
-int16_t sub_118FD4( int16_t result, int a2, int a3)
+int16_t sub_118FD4( int16_t result, int16_t a2, int a3)
 {
   int16_t v3; // [esp+0h] [ebp-10h]
   int16_t v4; // [esp+4h] [ebp-Ch]
@@ -2070,7 +2070,7 @@ void *RestoreFieldState_1198F9()
 
 
 //----- (00119D61) --------------------------------------------------------
-int sub_119D61( int a1, int a2, int a3)
+int sub_119D61( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int16_t i; // [esp+Ch] [ebp-4h]
@@ -2098,12 +2098,12 @@ int sub_11A2C8()
   int v5; // eax
   int v6; // eax
   _BYTE v7[200]; // [esp+0h] [ebp-E0h] BYREF
-  int v8; // [esp+C8h] [ebp-18h]
-  int v9; // [esp+CCh] [ebp-14h]
-  int v10; // [esp+D0h] [ebp-10h]
+  int16_t v8; // [esp+C8h] [ebp-18h]
+  int16_t v9; // [esp+CCh] [ebp-14h]
+  int16_t v10; // [esp+D0h] [ebp-10h]
   int16_t i; // [esp+D4h] [ebp-Ch]
   int v12; // [esp+D8h] [ebp-8h]
-  int v13; // [esp+DCh] [ebp-4h]
+  int16_t v13; // [esp+DCh] [ebp-4h]
 
   sub_11A7B9();
   for ( i = 0; ; ++i )
@@ -2184,10 +2184,10 @@ int sub_11A558()
 
 
 //----- (0011A5D0) --------------------------------------------------------
-int sub_11A5D0( int a1, int a2)
+int sub_11A5D0( int16_t a1, int16_t a2)
 {
   int v4; // [esp+Ch] [ebp-Ch]
-  int i; // [esp+10h] [ebp-8h]
+  int16_t i; // [esp+10h] [ebp-8h]
   char v6; // [esp+14h] [ebp-4h]
 
   v6 = sub_11A6C4(a1, a2, (int16_t *)&dword_1B3E02 + 1, &byte_1B3E1B, &byte_1B3E1D);
@@ -2211,7 +2211,7 @@ int sub_11A5D0( int a1, int a2)
 
 
 //----- (0011A6C4) --------------------------------------------------------
-char sub_11A6C4( int a1, int a2, int16_t *a3, _BYTE *a4, _BYTE *a5)
+char sub_11A6C4( int16_t a1, int16_t a2, int16_t *a3, _BYTE *a4, _BYTE *a5)
 {
   int16_t i; // [esp+10h] [ebp-Ch]
   char v8; // [esp+14h] [ebp-8h]
@@ -2310,7 +2310,7 @@ int sub_11A92E(
 
 
 //----- (0011AB8A) --------------------------------------------------------
-char sub_11AB8A( int a1)
+char sub_11AB8A( int16_t a1)
 {
   char v2; // [esp+8h] [ebp-8h]
 
@@ -2427,7 +2427,7 @@ char sub_11AB8A( int a1)
 
 
 //----- (0011ADB4) --------------------------------------------------------
-int sub_11ADB4(int a1)
+int16_t sub_11ADB4(int a1)
 {
   int v2; // eax
 
@@ -2453,7 +2453,7 @@ int sub_11ADB4(int a1)
 int sub_11AEF7()
 {
   int result; // eax
-  int i; // [esp+0h] [ebp-4h]
+  int16_t i; // [esp+0h] [ebp-4h]
 
   for ( i = 0; ; ++i )
   {
@@ -2468,10 +2468,10 @@ int sub_11AEF7()
 
 
 //----- (0011AF64) --------------------------------------------------------
-int sub_11AF64( int a1)
+int16_t sub_11AF64( int16_t a1)
 {
-  int i; // [esp+8h] [ebp-10h]
-  int v3; // [esp+10h] [ebp-8h]
+  int16_t i; // [esp+8h] [ebp-10h]
+  int16_t v3; // [esp+10h] [ebp-8h]
 
   v3 = -1;
   for ( i = 0; (int16_t)i < numFields_1B3E0E && (int16_t)v3 == -1; ++i )
@@ -2806,7 +2806,7 @@ char sub_11C358( int a1, int a2, uint8_t a3)
 
 
 //----- (0011C3C5) --------------------------------------------------------
-int sub_11C3C5( int a1, int a2, int a3, int16_t *a4, _BYTE *a5, uint16_t a6)
+int16_t sub_11C3C5( int16_t a1, int a2, int a3, int16_t *a4, _BYTE *a5, uint16_t a6)
 {
   char *v6; // eax
   int16_t v8; // [esp+10h] [ebp-Ch]
@@ -3954,7 +3954,7 @@ int sub_11E718()
   int16_t j; // [esp+10h] [ebp-2Ch]
   int16_t i; // [esp+10h] [ebp-2Ch]
   int16_t v16; // [esp+10h] [ebp-2Ch]
-  int v17; // [esp+14h] [ebp-28h]
+  int16_t v17; // [esp+14h] [ebp-28h]
   int16_t v18; // [esp+14h] [ebp-28h]
   int v19; // [esp+18h] [ebp-24h]
   int16_t v20; // [esp+1Ch] [ebp-20h]

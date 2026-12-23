@@ -223,7 +223,7 @@ LABEL_150:
 
 
 //----- (000C28A8) --------------------------------------------------------
-void sub_C28A8( int a1)
+void sub_C28A8( int16_t a1)
 {
   int16_t v2; // si
   unsigned int v3; // eax
@@ -294,7 +294,7 @@ void sub_C28A8( int a1)
 
 
 //----- (000C2994) --------------------------------------------------------
-int sub_C2994( int a1, int16_t a2)
+int16_t sub_C2994( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   unsigned int v3; // esi
@@ -310,7 +310,6 @@ int sub_C2994( int a1, int16_t a2)
   int16_t v13; // [esp+8h] [ebp-4h]
 
   v12 = a1;   /* wave 181: v12 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   v3 = 6 * a1;
   v13 = word_1A0534[a1];
@@ -421,7 +420,7 @@ int16_t sub_C2A9A( int16_t a1, int16_t a2)
 
 
 //----- (000C2B72) --------------------------------------------------------
-void sub_C2B72( int a1)
+void sub_C2B72( int16_t a1)
 {
   int16_t v2; // si
   unsigned int v3; // ebx
@@ -664,163 +663,79 @@ void sub_C2E4D_131()
 
 
 //----- (000C3111) --------------------------------------------------------
-/* vlna 89: parametr se puvodne jmenoval `a1` a STINIL retezcovy global
-   `char a1[3]` = ESC + "1" (IDA takhle pojmenovala retezcove literaly).
-   Vsechna mista, kde asm dela `push offset a1`, tak dostavala misto retezce
-   cislo hvezdy. Parametr je proto prejmenovan na a1_idx. */
-void DrawColoniesRow_C3111( int a1_idx)
+void DrawColoniesRow_C3111(int16_t row)
 {
-  int16_t v3; // di
-  int16_t v4; // eax
-  int16_t v5; // cx
-  char *v6; // eax
-  char *v7; // eax   /* vlna 89: navratova hodnota GetPlanetNameRaw_77B42 (retezec) */
-  char *v8; // eax
-  char *v9; // eax
-  int16_t v10; // ax
-  char *v11; // eax
-  char *v12; // eax
-  char *v13; // eax  /* vlna 89: navratova hodnota GetPlanetNameRaw_77B42 (retezec) */
-  char *v14; // eax
-  int16_t v15; // bx
-  type_colony *v16; // eax
-  int v17; // edx
-  char *v18; // eax
-  char *v19; // eax
-  type_colony *v20; // eax
-  char *v21; // eax
-  char *v22; // eax
-  char *v23; // eax
-  char *v24; // [esp-Ch] [ebp-376h]
-  char *v25; // [esp-8h] [ebp-372h]
-  _BYTE *v26; // [esp-8h] [ebp-372h]
-  _BYTE *v27; // [esp-8h] [ebp-372h]
-  char *v28; // [esp-4h] [ebp-36Eh]
-  int v29; // [esp-4h] [ebp-36Eh]
-  _BYTE *v30; // [esp-4h] [ebp-36Eh]
-  _BYTE *v31; // [esp-4h] [ebp-36Eh]
-  _BYTE *v32; // [esp-4h] [ebp-36Eh]
-  _BYTE v33[500]; // [esp+0h] [ebp-36Ah] BYREF
-  _BYTE v34[500]; // [esp+1F4h] [ebp-176h] BYREF
-  _BYTE v35[500]; // [esp+3E8h] [ebp+7Eh] BYREF
-  int16_t v36; // [esp+5DCh] [ebp+272h]
-  int16_t v37_w; // vlna 121: ebx (sirka textoveho pole) - v asm se lisi podle vetve
+  char text[500];
+  char color[500];
+  char state[500];
+  int16_t colonyIndex = word_1A0534[row];
+  type_colony *colony = &colonies_192B18[colonyIndex];
+  int16_t y = 31 * row + 38;
+  int16_t event;
+  int16_t width;
+  int16_t turns;
+  int16_t item;
 
-  v3 = word_1A0534[a1_idx];
-  v4 = 361 * v3;
-  v4 = colonies_192B18[v3].planet;
-  v36 = v4;
   SetFontEffectColors_120DED(80, 80);
-  if ( v3 == word_182AB7 )
-    sub_C28A8(a1_idx);
-  v5 = GetColonyEvent_23E60(v3);
-  sub_BAF84(2u, v3 == word_182AB7);
-  if ( v5 == -1 )
+  if ( colonyIndex == word_182AB7 )
+    sub_C28A8(row);
+  event = GetColonyEvent_23E60(colonyIndex);
+  sub_BAF84(2u, colonyIndex == word_182AB7);
+  if ( event == -1 )
   {
-    if ( ((stars_19306C[planets_1930D4[colonies_192B18[v3].planet].star].blockaded >> currentPlayer_19999C)
-        & 1) != 0 )
-    {
-      v11 = (char *)GetEString_CDF5C(70);
-      sprintf(v34, v11, a2);
-      v10 = 134;
-    }
+    bool blockaded = (stars_19306C[planets_1930D4[colony->planet].star].blockaded >> currentPlayer_19999C) & 1;
+
+    if ( blockaded )
+      sprintf(color, (char *)GetEString_CDF5C(70), a2);
     else
-    {
-      v9 = (char *)GetEString_CDF5C(12);
-      sprintf(v34, v9);
-      v10 = 12;
-    }
-    v12 = (char *)GetEString_CDF5C(v10);
-    sprintf(v33, v12);
-    /* vlna 89: asm `movsx eax, word ptr [var_4] / call GetPlanetNameRaw_77B42 / push eax` */
-    v13 = GetPlanetNameRaw_77B42(v36);
-    v25 = v13;
-    v14 = (char *)GetEString_CDF5C(81);
-    /* vlna 89: poradi argumentu podle asm - push var_5E0(v33), push 77B42, 
-       push var_3EC(v34), push fmt, push var_1F8(v35) */
-    sprintf(v35, v14, v25, v34, v33);
-    v37_w = 89;   /* asm 0xC32FC: `mov ebx, 59h` */
+      sprintf(color, (char *)GetEString_CDF5C(12));
+    sprintf(state, (char *)GetEString_CDF5C(blockaded ? 134 : 12));
+    sprintf(text, (char *)GetEString_CDF5C(81), color, GetPlanetNameRaw_77B42(colony->planet), state);
+    width = 89;
   }
   else
   {
-    if ( byte_183160[v5] )
-      v28 = a1;   /* vlna 89: asm `push offset a1` = retezec ESC+"1", ne index */
-    else
-      v28 = a2;
-    v6 = (char *)GetEString_CDF5C(70);
-    sprintf(v34, v6, v28);
-    v29 = dword_19FA2C[v5];
-    /* vlna 89: asm `movsx eax, word ptr [var_4] / call GetPlanetNameRaw_77B42 / push eax` */
-    v7 = GetPlanetNameRaw_77B42(v36);
-    v24 = v7;
-    v8 = (char *)GetEString_CDF5C(85);
-    sprintf(v35, v8, v24, v34, (char *)(intptr_t)v29);
-    v37_w = 87;   /* asm 0xC3216: `mov ebx, 57h` */
+    sprintf(color, (char *)GetEString_CDF5C(70), byte_183160[event] ? a1 : a2);
+    sprintf(text, (char *)GetEString_CDF5C(85), GetPlanetNameRaw_77B42(colony->planet), color, (char *)dword_19FA2C[event]);
+    width = 87;
   }
-  /* vlna 121: asm loc_C3305 - eax=0Ch, edx=31*radek+26h, ebx=viz vyse, ecx=17h.
-     ecx vznika jako ((radek+1)*31 + 38) - (radek*31 + 38) - 8 = 23. */
-  sub_10323B(12, 31 * (int16_t)a1_idx + 38, v37_w, 23, (int)v35, 0);
-  if ( redrawBackground_182ACA )
+  sub_10323B(12, y, width, 23, (int)text, 0);
+  if ( !redrawBackground_182ACA )
+    return;
+
+  SetFontStyleShadow_120CCB(0, &unk_182C2E);
+  sub_C28A8(row);
+  turns = GetColonyBuildTurns_BDC93(colonyIndex);
+  SetColonyFont_BB04E(1u);
+  item = colony->buildQueue[0];
+  if ( item == -1 )
   {
-    SetFontStyleShadow_120CCB(0, &unk_182C2E);
-    sub_C28A8(a1_idx);
-    v15 = GetColonyBuildTurns_BDC93(v3);
-    SetColonyFont_BB04E(1u);
-    v16 = &colonies_192B18[v3];
-    v17 = v16->buildQueue[0];
-    if ( v17 == -1 )
-    {
-      if ( !v16->autobuild )
-        return;
-      v32 = GetBuildItemName_B2FFA(v16->buildQueue[0]);
-      v23 = (char *)GetEString_CDF5C(93);
-      sprintf(v35, v23, a1, a0_0, v32);
-      /* vlna 95: asm 0xC34BD - eax=200h, ebx=055h, ecx=016h; edx (y) =
-         31*radek + 26h (vlna 183 doplneno). */
-      sub_1031AA(512, 31 * (int16_t)a1_idx + 38, 85, 22, (int)v35, 0);   /* wave 183: C3456/C3476 edx = 31*esi + 26h */
-    }
-    else
-    {
-      if ( v15 <= 0 || v15 >= 10000 )
-      {
-        v20 = &colonies_192B18[v3];
-        if ( v20->autobuild )
-        {
-          v30 = GetBuildItemName_B2FFA(v20->buildQueue[0]);
-          v21 = (char *)GetEString_CDF5C(93);
-          sprintf(v35, v21, a1, a0_0, v30);
-        }
-        else
-        {
-          v31 = GetBuildItemName_B2FFA(v20->buildQueue[0]);
-          v22 = (char *)GetEString_CDF5C(70);
-          sprintf(v35, v22, v31);
-        }
-      }
-      else if ( v16->autobuild )
-      {
-        v26 = GetBuildItemName_B2FFA(v17);
-        v18 = (char *)GetEString_CDF5C(92);
-        sprintf(v35, v18, a1, a0_0, v26, v15);
-      }
-      else
-      {
-        v27 = GetBuildItemName_B2FFA(v17);
-        v19 = (char *)GetEString_CDF5C(39);
-        sprintf(v35, v19, v27, v15);
-      }
-      sub_BAF84(2u, 0);
-      /* vlna 95: tentyz asm call 0xC34BD (dve vetve se tam sbihaji). */
-      sub_1031AA(512, 31 * (int16_t)a1_idx + 38, 85, 22, (int)v35, 0);   /* wave 183: C3456/C3476 edx = 31*esi + 26h */
-    }
-    SetFontStyleShadow_120CCB(1, &unk_182C2E);
+    if ( !colony->autobuild )
+      return;
+    sprintf(text, (char *)GetEString_CDF5C(93), a1, a0_0, GetBuildItemName_B2FFA(item));
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC267F je epilog funkce */
+  else
+  {
+    if ( turns > 0 && turns < 10000 )
+    {
+      if ( colony->autobuild )
+        sprintf(text, (char *)GetEString_CDF5C(92), a1, a0_0, GetBuildItemName_B2FFA(item), turns);
+      else
+        sprintf(text, (char *)GetEString_CDF5C(39), GetBuildItemName_B2FFA(item), turns);
+    }
+    else if ( colony->autobuild )
+      sprintf(text, (char *)GetEString_CDF5C(93), a1, a0_0, GetBuildItemName_B2FFA(item));
+    else
+      sprintf(text, (char *)GetEString_CDF5C(70), GetBuildItemName_B2FFA(item));
+    sub_BAF84(2u, 0);
+  }
+  sub_1031AA(512, y, 85, 22, (int)text, 0);
+  SetFontStyleShadow_120CCB(1, &unk_182C2E);
 }
 
 
 //----- (000C34DD) --------------------------------------------------------
-int sub_C34DD( int16_t a1, int16_t a2)
+int16_t sub_C34DD( int16_t a1, int16_t a2)
 {
   if ( a1 >= a2 )
     return a1 > a2;
@@ -839,7 +754,7 @@ int sub_C34DD( int16_t a1, int16_t a2)
      movsx eax, dx / imul edx, eax, 169h / mov eax, dword_18AB18
      movsx eax, word ptr [edx+eax+2] / call GetPlanetNameRaw_77B42   ; -> var_68
      lea eax, [ebp+var_34] / call stricmp_              ; stricmp(var_34, var_68) */
-int sub_C34F3( int16_t a1, int16_t a2)
+int16_t sub_C34F3( int16_t a1, int16_t a2)
 {
   char v3[52]; // [esp+0h] [ebp-68h] BYREF
   char v4[52]; // [esp+34h] [ebp-34h] BYREF
@@ -851,7 +766,7 @@ int sub_C34F3( int16_t a1, int16_t a2)
 
 
 //----- (000C3555) --------------------------------------------------------
-int sub_C3555( int16_t a1)
+int16_t sub_C3555( int16_t a1)
 {
   int v1 = 0; // eax
   int v3; // eax
@@ -891,7 +806,7 @@ int sub_C3555( int16_t a1)
 
 
 //----- (000C3614) --------------------------------------------------------
-int sub_C3614( int16_t a1, int16_t a2)
+int16_t sub_C3614( int16_t a1, int16_t a2)
 {
   int16_t v4; // cx
   int16_t v5; // dx
@@ -1003,7 +918,7 @@ int sub_C3809( int16_t a1, int16_t a2)
 
 
 //----- (000C386B) --------------------------------------------------------
-int sub_C386B( int16_t a1, int16_t a2)
+int16_t sub_C386B( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // ecx
@@ -1192,7 +1107,7 @@ void DrawSelectedColonyInfo_C3B3C()
   char *v18; // [esp-Ch] [ebp-400h]
   _BYTE v19[1000]; // [esp+0h] [ebp-3F4h] BYREF
   int16_t v20; // [esp+3E8h] [ebp-Ch]
-  int v21; // [esp+3ECh] [ebp-8h]
+  int16_t v21; // [esp+3ECh] [ebp-8h]
   uint8_t v22; // [esp+3F0h] [ebp-4h]
 
   v0 = 0;
@@ -1778,7 +1693,7 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
   int16_t j; // si
   int v7; // eax
   int16_t v8; // ax
-  int v10; // [esp+4h] [ebp-4h]
+  int16_t v10; // [esp+4h] [ebp-4h]
 
   for ( i = 0; i < numStars_19999A; ++i )
   {
@@ -1822,7 +1737,7 @@ void sub_C47C1(_WORD *a1, _WORD *a2)
 
 
 //----- (000C48EF) --------------------------------------------------------
-int sub_C48EF( int16_t a1, int a2)
+int16_t sub_C48EF( int16_t a1, int a2)
 {
   type_star *v3; // ebx
   int v4; // eax
@@ -1876,7 +1791,7 @@ int sub_C49C9(int a1, int16_t a2)
   int16_t *v11; // eax
   int16_t v12; // dx
   int result; // eax
-  int v14; // [esp+0h] [ebp-214h]
+  int16_t v14; // [esp+0h] [ebp-214h]
   _BYTE v15[500]; // [esp+4h] [ebp-210h] BYREF
   int v16; // [esp+1F8h] [ebp-1Ch]
   int16_t v17; // [esp+1FCh] [ebp-18h]
@@ -2065,7 +1980,7 @@ int FormatPlanetSummary_C4B98(int a1, int16_t a2, int16_t a3)
 
 
 //----- (000C4ED1) --------------------------------------------------------
-unsigned int sub_C4ED1( int16_t a1, int16_t a2, int a3)
+unsigned int sub_C4ED1( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v3; // ecx
   unsigned int result = 0; // eax
@@ -2114,7 +2029,7 @@ unsigned int sub_C4ED1( int16_t a1, int16_t a2, int a3)
 
 
 //----- (000C500B) --------------------------------------------------------
-void sub_C500B(int16_t a1, int a2)
+void sub_C500B(int16_t a1, int16_t a2)
 {
   int16_t v3; // ax
   int v5; // edx
@@ -2231,7 +2146,7 @@ unsigned int sub_C534E()
 
 
 //----- (000C53C9) --------------------------------------------------------
-int sub_C53C9( int a1)
+int sub_C53C9( int16_t a1)
 {
   return sub_B4EF6(
            word_1A08C0[a1],

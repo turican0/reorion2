@@ -20,7 +20,7 @@ extern int sub_155536(void);
 extern int sub_77BF1(void);
 extern int DrawFileAnimationFrame_12C7CC(void);
 extern int16_t ShowWarningDialog_7743A(int a1);
-extern int16_t sub_772C4(int a1);
+extern int16_t sub_772C4(int8_t a1);
 extern int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3);
 extern int sub_B3E7A(void);
 extern int16_t ClearFields_11C2F0(void);

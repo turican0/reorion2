@@ -149,7 +149,7 @@ int sub_702C5()
 
 
 //----- (000702EA) --------------------------------------------------------
-void sub_702EA( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a6)
+void sub_702EA( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   int16_t v6; // ebx
   int16_t v7; // edx
@@ -213,7 +213,7 @@ void sub_702EA( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t 
 
 
 //----- (000704A6) --------------------------------------------------------
-int16_t sub_704A6(int a1, int a2, int a3, int a4, int16_t *a6)
+int16_t sub_704A6(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a6)
 {
   int16_t v7; // eax
   int v8; // edi
@@ -266,7 +266,7 @@ int16_t sub_704A6(int a1, int a2, int a3, int a4, int16_t *a6)
 
 
 //----- (00070602) --------------------------------------------------------
-int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a6)
+int16_t sub_70602(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t *a6)
 {
   int v24; // ecx - wave 164: sprite 56 from the shared tail loc_705D4
   int16_t result; // ax
@@ -282,13 +282,13 @@ int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a
   int16_t v14; // di
   int16_t v15; // [esp+8h] [ebp-24h]
   int16_t v16; // [esp+Ch] [ebp-20h] BYREF
-  int v17; // [esp+10h] [ebp-1Ch]
+  int16_t v17; // [esp+10h] [ebp-1Ch]
   int16_t v18; // [esp+14h] [ebp-18h]
   int16_t v19; // [esp+18h] [ebp-14h]
   int16_t v20; // [esp+1Ch] [ebp-10h]
   int16_t v21; // [esp+20h] [ebp-Ch]
-  int v22; // [esp+24h] [ebp-8h]
-  int v23; // [esp+28h] [ebp-4h]
+  uint16_t v22; // [esp+24h] [ebp-8h]
+  int16_t v23; // [esp+28h] [ebp-4h]
 
   v17 = a1;
   v6 = (a5 - 1) / 3 + 1;
@@ -426,7 +426,7 @@ void sub_70875()
   int16_t v41; // [esp+E4h] [ebp+46h]
   int v42; // [esp+E8h] [ebp+4Ah]
   int16_t v43; // [esp+ECh] [ebp+4Eh] BYREF
-  int v44; // [esp+F0h] [ebp+52h]
+  int16_t v44; // [esp+F0h] [ebp+52h]
   int16_t v45; // [esp+F4h] [ebp+56h]
   int16_t v46; // [esp+F8h] [ebp+5Ah]
   int v47; // [esp+FCh] [ebp+5Eh]
@@ -717,7 +717,7 @@ void sub_70F02( int16_t a1, int a2)
 
 
 //----- (0007109B) --------------------------------------------------------
-int sub_7109B()
+int16_t sub_7109B()
 {
   int v0; // ebx
   char v1; // cl
@@ -738,7 +738,7 @@ int sub_7109B()
 
 
 //----- (00071198) --------------------------------------------------------
-int16_t sub_71198( unsigned int a1)
+int16_t sub_71198( uint16_t a1)
 {
   int16_t result; // ax
 
@@ -771,7 +771,7 @@ int16_t sub_71198( unsigned int a1)
    Without it `word_199BB0` (the height) stayed garbage, and so did
    `word_199BAE` (the panel y) - the top of the fleet panel landed on
    top of the buttons. */
-int16_t sub_711E6( int a1)
+int16_t sub_711E6( int16_t a1)
 {
   int v2; // eax
   int v3; // eax
@@ -908,7 +908,7 @@ void sub_713CE(char *a1)
 
 
 //----- (00071465) --------------------------------------------------------
-int sub_71465( int16_t a1)
+int16_t sub_71465( int16_t a1)
 {
   int i; // ebx
 
@@ -980,9 +980,9 @@ void DrawFleetDestinationInfo_71506()
   int16_t v31; // [esp+60h] [ebp+5Eh] BYREF
   int16_t v32; // [esp+64h] [ebp+62h] BYREF
   int16_t v33; // [esp+68h] [ebp+66h] BYREF
-  int v34; // [esp+6Ch] [ebp+6Ah]
+  int16_t v34; // [esp+6Ch] [ebp+6Ah]
   int16_t v35; // [esp+70h] [ebp+6Eh]
-  int v36; // [esp+74h] [ebp+72h]
+  int16_t v36; // [esp+74h] [ebp+72h]
   int16_t v37; // [esp+78h] [ebp+76h]
   int16_t v38; // [esp+7Ch] [ebp+7Ah]
   char v39; // [esp+80h] [ebp+7Eh]
@@ -1656,7 +1656,7 @@ void sub_7226A( int16_t a1)
 
 
 //----- (0007229E) --------------------------------------------------------
-void sub_7229E( int a1, int a2)
+void sub_7229E( int16_t a1, int8_t a2)
 {
   int16_t i; // cx
   int16_t v5; // di
@@ -1784,7 +1784,7 @@ int sub_724E8(int a1, uint16_t a2)
 
 
 //----- (0007252F) --------------------------------------------------------
-char sub_7252F( int a1)
+char sub_7252F( int16_t a1)
 {
   int v2; // eax
   char v3; // bl
@@ -1864,7 +1864,7 @@ int64_t sub_7267D(
   uint16_t v17; // ax
   uint16_t *v18; // edx
   int16_t v20; // [esp+8h] [ebp-14h] BYREF
-  int v21; // [esp+Ch] [ebp-10h]
+  int16_t v21; // [esp+Ch] [ebp-10h]
   int16_t v22; // [esp+10h] [ebp-Ch]
   int16_t v23; // [esp+14h] [ebp-8h]
   int16_t v24; // [esp+18h] [ebp-4h]
@@ -2359,12 +2359,12 @@ int sub_732D6( int16_t a1)
      y = 19731 (zachytila je brzda v sub_14852C). */
   int16_t v14; // [esp+8h] [ebp-28h] BYREF
   _WORD *v15; // [esp+Ch] [ebp-24h]
-  int v16; // [esp+10h] [ebp-20h]
+  int16_t v16; // [esp+10h] [ebp-20h]
   int16_t v17; // [esp+14h] [ebp-1Ch]
   int16_t v18; // [esp+18h] [ebp-18h]
   int16_t v19; // [esp+1Ch] [ebp-14h]
   int16_t v20; // [esp+20h] [ebp-10h]
-  int v21; // [esp+24h] [ebp-Ch]
+  int16_t v21; // [esp+24h] [ebp-Ch]
   int16_t v22; // [esp+28h] [ebp-8h] BYREF
   char v23; // [esp+2Ch] [ebp-4h]
 
@@ -2476,7 +2476,7 @@ void sub_734F1( int16_t a1)
   int16_t v18; // [esp+30h] [ebp-14h] BYREF
   int16_t v19; // [esp+34h] [ebp-10h]
   uint16_t v20; // [esp+38h] [ebp-Ch]
-  int v21; // [esp+3Ch] [ebp-8h]
+  int16_t v21; // [esp+3Ch] [ebp-8h]
   int16_t v22; // [esp+40h] [ebp-4h]
 
   v17 = 0;
@@ -3395,7 +3395,7 @@ void sub_74937()
 
 
 //----- (000749F0) --------------------------------------------------------
-int sub_749F0(int16_t a1, int a2, _WORD *a3, _WORD *a4)
+int sub_749F0(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4)
 {
   int16_t v6; // edx
   char v7; // bl
@@ -3443,7 +3443,7 @@ int sub_749F0(int16_t a1, int a2, _WORD *a3, _WORD *a4)
 
 
 //----- (00074AB4) --------------------------------------------------------
-char sub_74AB4(int a1, int a2, char a3)
+char sub_74AB4(int a1, int16_t a2, char a3)
 {
   int v3; // esi
   int16_t i; // cx
@@ -3581,7 +3581,7 @@ int sub_74E04(int result)
 
 
 //----- (00074E4A) --------------------------------------------------------
-int sub_74E4A()
+int16_t sub_74E4A()
 {
   int v0; // edx
   int16_t i; // bx
@@ -3611,7 +3611,7 @@ int sub_74E4A()
 
 
 //----- (00074ED8) --------------------------------------------------------
-int sub_74ED8()
+int16_t sub_74ED8()
 {
   int v0; // edx
   int16_t i; // bx
@@ -3647,7 +3647,7 @@ _BOOL1 sub_74F14()
 
 
 //----- (00074F51) --------------------------------------------------------
-int sub_74F51( int a1)
+int16_t sub_74F51( int16_t a1)
 {
   int v2; // ebx
   char v3; // cl
@@ -3709,7 +3709,7 @@ char CanRelocateBetweenStars_74FAA( int16_t a1, int16_t a2)
 
 
 //----- (00075035) --------------------------------------------------------
-char CanRelocateToStar_75035( int16_t a1, int a2)
+char CanRelocateToStar_75035( int16_t a1, int8_t a2)
 {
   int v3; // esi
   char v4; // cl
@@ -3841,7 +3841,7 @@ void sub_7527A( int16_t a1)
   _DWORD v4[2]; // [esp+0h] [ebp-3Ch] BYREF
   int16_t v5; // [esp+8h] [ebp-34h]
   int16_t v6; // [esp+Ch] [ebp-30h]
-  int v7; // [esp+10h] [ebp-2Ch]
+  int16_t v7; // [esp+10h] [ebp-2Ch]
   int16_t v8; // [esp+14h] [ebp-28h]
   int16_t v9; // [esp+18h] [ebp-24h]
   int16_t v10; // [esp+1Ch] [ebp-20h] BYREF
@@ -3892,7 +3892,7 @@ void sub_7527A( int16_t a1)
 
 
 //----- (00075398) --------------------------------------------------------
-int sub_75398()
+int16_t sub_75398()
 {
   int v0; // edx
   int16_t i; // ax
@@ -3942,7 +3942,7 @@ LABEL_7:
 
 
 //----- (0007545C) --------------------------------------------------------
-void sub_7545C( int a1)
+void sub_7545C( int16_t a1)
 {
   int16_t v2; // edx
   int v3; // eax
@@ -4205,7 +4205,7 @@ int sub_759D3()
 
 
 //----- (000759D9) --------------------------------------------------------
-char sub_759D9( int a1)
+char sub_759D9( int16_t a1)
 {
   int16_t v2; // bx
   int16_t v3; // si
@@ -4220,7 +4220,7 @@ char sub_759D9( int a1)
   _BYTE v13[80]; // [esp+0h] [ebp-2h] BYREF
   _DWORD v14[2]; // [esp+50h] [ebp+4Eh] BYREF
   int v15; // [esp+58h] [ebp+56h]
-  int v16; // [esp+5Ch] [ebp+5Ah]
+  int16_t v16; // [esp+5Ch] [ebp+5Ah]
   int16_t v17; // [esp+60h] [ebp+5Eh]
   int16_t v18; // [esp+64h] [ebp+62h]
   int16_t v19; // [esp+68h] [ebp+66h]
@@ -4228,7 +4228,7 @@ char sub_759D9( int a1)
   int16_t v21; // [esp+70h] [ebp+6Eh]
   int16_t v22; // [esp+74h] [ebp+72h]
   _WORD *v23; // [esp+78h] [ebp+76h]
-  int v24; // [esp+7Ch] [ebp+7Ah]
+  int16_t v24; // [esp+7Ch] [ebp+7Ah]
   char v25; // [esp+80h] [ebp+7Eh]
 
   v19 = 242;
@@ -4496,7 +4496,7 @@ char sub_75F79(_WORD *a1, _WORD *a2)
 
 
 //----- (00075FE2) --------------------------------------------------------
-int sub_75FE2()
+uint16_t sub_75FE2()
 {
   int result; // eax
 
@@ -4596,8 +4596,8 @@ void DrawFleetLocationInfo_761A5()
   int v29; // [esp-4h] [ebp-80h]
   char v30[80]; // [esp+0h] [ebp-7Ch] BYREF
   _BYTE v31[8]; // [esp+50h] [ebp-2Ch] BYREF
-  int v32; // [esp+58h] [ebp-24h]
-  int v33; // [esp+5Ch] [ebp-20h]
+  int16_t v32; // [esp+58h] [ebp-24h]
+  int16_t v33; // [esp+5Ch] [ebp-20h]
   int16_t v34; // [esp+60h] [ebp-1Ch]
   int16_t v35; // [esp+64h] [ebp-18h]
   int16_t v36; // [esp+68h] [ebp-14h]

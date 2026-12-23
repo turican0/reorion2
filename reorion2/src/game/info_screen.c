@@ -447,7 +447,7 @@ int sub_1075AB(int a1)
 
 
 //----- (0010766E) --------------------------------------------------------
-int sub_10766E()
+int16_t sub_10766E()
 {
   int step; // edi (wave 183: x step per turn, returned in eax at 1078A2)
   int16_t v0; // esi
@@ -466,7 +466,7 @@ int sub_10766E()
   _BYTE v13[16]; // [esp+0h] [ebp-24h] BYREF
   int16_t v14; // [esp+10h] [ebp-14h]
   int16_t v15; // [esp+14h] [ebp-10h]
-  int v16; // [esp+18h] [ebp-Ch]
+  int16_t v16; // [esp+18h] [ebp-Ch]
   int16_t v17; // [esp+1Ch] [ebp-8h]
   int16_t v18; // [esp+20h] [ebp-4h]
 
@@ -932,7 +932,7 @@ void sub_107DEA()
 
 
 //----- (00107E95) --------------------------------------------------------
-int InfoHistoryGraphPage_107E95(int a1, int16_t a2)
+int16_t InfoHistoryGraphPage_107E95(int a1, int16_t a2)
 {
   int16_t a3;
   int v4; // eax
@@ -1026,7 +1026,7 @@ int InfoHistoryGraphPage_107E95(int a1, int16_t a2)
 
 
 //----- (00108029) --------------------------------------------------------
-int sub_108029( unsigned int a1, unsigned int a2, int16_t a3)
+int sub_108029( int16_t a1, int16_t a2, int16_t a3)
 {
   char *v4; // eax
 
@@ -1036,7 +1036,7 @@ int sub_108029( unsigned int a1, unsigned int a2, int16_t a3)
 
 
 //----- (00108057) --------------------------------------------------------
-int InfoTechReviewPage_108057(int a1, int16_t a2)
+int16_t InfoTechReviewPage_108057(int a1, int16_t a2)
 {
   byte_183F42 = 1;
   return DrawTechReview_108073(a1 + 48, a2, currentPlayer_19999C);
@@ -1044,7 +1044,7 @@ int InfoTechReviewPage_108057(int a1, int16_t a2)
 
 
 //----- (00108073) --------------------------------------------------------
-int DrawTechReview_108073(int a1, int16_t a2, int a3)
+int DrawTechReview_108073(int a1, int16_t a2, int16_t a3)
 {
   uint16_t v3; // ebx
   _DWORD *v4; // edx
@@ -1507,7 +1507,7 @@ LABEL_14:
 //----- (001089C6) --------------------------------------------------------
 /* wave 179: two register arguments - asm 0x1089CE push eax (var_108 = v25),
    0x1089CF push edx (var_10C = v24). */
-int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
+int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
 {
   int v0; // eax
   _DWORD *v1; // ecx
@@ -1541,12 +1541,12 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   char v31[40]; // [esp+80h] [ebp-Ah] BYREF
   char v32[64]; // [esp+A8h] [ebp+1Eh] BYREF
   _DWORD *v33; // [esp+E8h] [ebp+5Eh]
-  int v34; // [esp+ECh] [ebp+62h]
+  int16_t v34; // [esp+ECh] [ebp+62h]
   int16_t *v35; // [esp+F0h] [ebp+66h]
   uint16_t v36; // [esp+F4h] [ebp+6Ah]
   int v37; // [esp+F8h] [ebp+6Eh]
-  int v38; // [esp+FCh] [ebp+72h]
-  int v39; // [esp+100h] [ebp+76h]
+  int16_t v38; // [esp+FCh] [ebp+72h]
+  int16_t v39; // [esp+100h] [ebp+76h]
   uint16_t v40; // [esp+104h] [ebp+7Ah]
   uint16_t v41; // [esp+108h] [ebp+7Eh]
 
@@ -1708,7 +1708,7 @@ int InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
 
 
 //----- (00108E63) --------------------------------------------------------
-int sub_108E63(int16_t result, int16_t a2, unsigned int a3)
+int sub_108E63(int16_t result, int16_t a2, uint8_t a3)
 {
   int16_t v3; // cx
   int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF
@@ -2565,7 +2565,7 @@ int sub_109FBA(int a1)
 
 
 //----- (0010A036) --------------------------------------------------------
-int sub_10A036( int a1)
+int sub_10A036( int8_t a1)
 {
   int v1; // ebx
   char v2; // dl
@@ -2581,7 +2581,7 @@ int sub_10A036( int a1)
 
 
 //----- (0010A064) --------------------------------------------------------
-int16_t *sub_10A064(int16_t *result, int a2, unsigned int a3, unsigned int a4)
+int16_t *sub_10A064(int16_t *result, int a2, uint8_t a3, uint8_t a4)
 {
   int v5; // edx
 

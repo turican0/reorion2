@@ -120,7 +120,7 @@ int sub_8BE4D()
    prave +8 (max 222 misto 9) a od nej odvozene +11 (max 64 misto 3, pocita se
    jako `byte_17D81C[planeta[+8]]` v sub_8BFA3). Odtud slo cele rozbite
    hospodarstvi: farmaru 128 misto 4 a nulove jidlo kolonie. */
-char PickPlanetPicture_8BEAB( int a1)
+char PickPlanetPicture_8BEAB( int16_t a1)
 {
   char v2; // dl
   int v3; // edi
@@ -306,7 +306,7 @@ void sub_8C099(unsigned int a2)
   int16_t v43; // [esp+68h] [ebp+5Ah]
   int v44; // [esp+6Ch] [ebp+5Eh]
   int16_t v45; // [esp+70h] [ebp+62h]
-  int v46; // [esp+74h] [ebp+66h]
+  int16_t v46; // [esp+74h] [ebp+66h]
   int16_t v47; // [esp+78h] [ebp+6Ah]
   int16_t v48; // [esp+7Ch] [ebp+6Eh]
   int16_t v49; // [esp+80h] [ebp+72h]
@@ -539,7 +539,7 @@ char RollStarPlanetCount_8C527( int16_t a1)
 // zapisoval planetu na neinicializovany index a pole satelitu zustalo
 // prazdne -> hra skoncila hlaskou "Found no satellites after 3_MIN
 // enforcement".
-char PickPlanetOrbit_8C567( int a1)
+char PickPlanetOrbit_8C567( int16_t a1)
 {
   int16_t v1; // eax
   int v2; // edx
@@ -706,7 +706,7 @@ char RollPlanetSize_8C7D1()
 
 
 //----- (0008C807) --------------------------------------------------------
-int RollStarColor_8C807( int16_t a1)
+int8_t RollStarColor_8C807( int16_t a1)
 {
   int16_t v2; // edx
   int v3; // eax
@@ -1012,7 +1012,7 @@ int16_t sub_8CC15()
 
 
 //----- (0008CD02) --------------------------------------------------------
-char GetClimateMineralModifier_8CD02( int a1)
+char GetClimateMineralModifier_8CD02( int8_t a1)
 {
   char v1; // dl
 
@@ -1114,7 +1114,7 @@ int sub_8CE12( int16_t a1)
 
 
 //----- (0008CEAC) --------------------------------------------------------
-int sub_8CEAC( int a1)
+int sub_8CEAC( int16_t a1)
 {
   int v2; // edx
   int16_t v3; // si
@@ -1175,9 +1175,9 @@ char sub_8CFFF( int16_t a1, int16_t a2, int16_t a3, char a4, int8_t a5)
   _BYTE v37[8]; // [esp+24h] [ebp-4Ch] BYREF
   int16_t v38[4]; // [esp+2Ch] [ebp-44h] BYREF
   int v39; // [esp+34h] [ebp-3Ch]
-  int v40; // [esp+38h] [ebp-38h]
+  int16_t v40; // [esp+38h] [ebp-38h]
   int16_t v41; // [esp+3Ch] [ebp-34h]
-  int v42 = 0; // [esp+40h] [ebp-30h]
+  int16_t v42 = 0; // [esp+40h] [ebp-30h]
   int16_t v43; // [esp+44h] [ebp-2Ch]
   int16_t v44; // [esp+48h] [ebp-28h]
   int16_t v45; // [esp+4Ch] [ebp-24h]
@@ -1363,7 +1363,7 @@ LABEL_25:
 
 
 //----- (0008D43D) --------------------------------------------------------
-char sub_8D43D( int a1, int a2, int a3, int a4)
+char sub_8D43D( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v5; // si
   int v6; // edx

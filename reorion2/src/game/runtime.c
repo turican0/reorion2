@@ -41,7 +41,7 @@ int sub_1632E8(int a1, int a4)
   _DWORD v5[3]; // [esp+0h] [ebp-3Ch] BYREF
   uint8_t v6; // [esp+Ch] [ebp-30h]
   int *v7; // [esp+1Ch] [ebp-20h]
-  int v8 = 0; // [esp+20h] [ebp-1Ch]
+  uint16_t v8 = 0; // [esp+20h] [ebp-1Ch]
   int v9; // [esp+24h] [ebp-18h]
   int v10; // [esp+34h] [ebp-8h]
 

@@ -4,7 +4,7 @@
 /* dialogs, names, ship list helpers (0x7670E - 0x78D86) */
 
 //----- (0007670E) --------------------------------------------------------
-void DrawShipDetails_7670E( int a1)
+void DrawShipDetails_7670E( int16_t a1)
 {
   uint8_t v1; // bl
   _DWORD *v2; // esi
@@ -94,7 +94,6 @@ void DrawShipDetails_7670E( int a1)
   char v87; // [esp+140h] [ebp+7Eh]
 
   v59 = a1;   /* wave 181: v59 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v71 = a1;
   v72 = a1;
   v84 = ships_197F9C[v72].design.type == 2;
@@ -329,7 +328,7 @@ void DrawShipDetails_7670E( int a1)
 
 
 //----- (00076F22) --------------------------------------------------------
-int sub_76F22( int a1, int a2, int16_t *a3, int16_t *a4)
+int sub_76F22( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
 {
   int16_t v4; // dx
   int16_t v5; // esi
@@ -442,7 +441,7 @@ int sub_77048(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
      souradnice a rozmery do `sub_911D5`, kde `400000 / v40` delilo NULOU
      (zmereno: pad 0xC0000094 v sub_911D5 pri otevreni FLEETS; sonda ukazala
      volajiciho sub_77048+0xfd a a5=0).
-     Tataz trida jako sub_100010 (vlna 87) nebo sub_85C8A (vlna 89). */
+     Tataz trida jako sub_100010 (vlna 87) nebo PrepareStarName_85C8A (vlna 89). */
   v43 = a1;   /* eax -> [ebp-0CEh] */
   v42 = a2;   /* edx -> [ebp-0D2h] */
   v41 = a3;   /* ebx -> [ebp-0D6h] */
@@ -517,7 +516,7 @@ LABEL_15:
 
 
 //----- (000772C4) --------------------------------------------------------
-int16_t sub_772C4( int a1)
+int16_t sub_772C4( int8_t a1)
 {
   _BOOL2 v2; // cx
   int16_t i; // dx
@@ -842,7 +841,7 @@ int16_t sub_779FC(void)
 
 
 //----- (00077A74) --------------------------------------------------------
-int sub_77A74( unsigned int a1, int16_t a2, int16_t a3, int a4, int a5)
+int sub_77A74( int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 {
   int16_t v6; // ax
   int v7; // esi
@@ -1056,7 +1055,7 @@ int16_t sub_77DFA( int16_t a1, int16_t a2, int16_t a3)
 
 
 //----- (00077E1F) --------------------------------------------------------
-char FormatPlanetName_77E1F( int16_t a1, char *a2, int a3)
+char FormatPlanetName_77E1F( int16_t a1, char *a2, int8_t a3)
 {
   int16_t v3; // si
   uint8_t v4; // al
@@ -1161,7 +1160,7 @@ int GetShipListOwner_77FE9( int16_t a1)
 
 
 //----- (00077FF5) --------------------------------------------------------
-int16_t GetShipOwner_77FF5( int a1)
+int16_t GetShipOwner_77FF5( int16_t a1)
 {
   int16_t v2; // ax
   type_ship *v3; // edx
@@ -1215,7 +1214,7 @@ int16_t GetFleetFirstShip_78013( int16_t a1)
    and the third argument (ebx = required byte +11h of the ship, 0FFh = any).
    Collects the ids of the current player's ships from the 5-byte table
    shipList_1975D4 (id, +4 = in use). */
-int BuildPlayerShipList_7802A(int a1, int16_t a2, int16_t a3)
+int16_t BuildPlayerShipList_7802A(int a1, int16_t a2, int16_t a3)
 {
   int16_t cnt; // cx
   int16_t i; // dx
@@ -1286,7 +1285,7 @@ _BOOL1 sub_78182( int16_t a1)
 
 
 //----- (0007819E) --------------------------------------------------------
-int sub_7819E( int16_t a1, int16_t a2)
+int16_t sub_7819E( int16_t a1, int16_t a2)
 {
   type_star *v4; // esi
   int v5; // eax
@@ -1328,7 +1327,7 @@ int sub_7819E( int16_t a1, int16_t a2)
 
 
 //----- (0007826A) --------------------------------------------------------
-char sub_7826A( int16_t a1, int a2)
+char sub_7826A( int16_t a1, int16_t a2)
 {
   char v4; // bl
   int16_t i; // dx
@@ -1356,7 +1355,7 @@ char sub_7826A( int16_t a1, int a2)
 
 
 //----- (000782ED) --------------------------------------------------------
-char sub_782ED( int a1)
+char sub_782ED( int16_t a1)
 {
   char v2; // dl
   int16_t i; // ax
@@ -1559,7 +1558,7 @@ void sub_78507()
 
 
 //----- (000785EC) --------------------------------------------------------
-int RedirectAllRelocations_785EC(int result, int a2)
+int RedirectAllRelocations_785EC(int result, int16_t a2)
 {
   int16_t v2; // bx
   int16_t i; // dx
@@ -1576,7 +1575,7 @@ int RedirectAllRelocations_785EC(int result, int a2)
 
 
 //----- (0007862B) --------------------------------------------------------
-int sub_7862B(int16_t a1, int a2, _WORD *a3)
+int sub_7862B(int16_t a1, int16_t a2, _WORD *a3)
 {
   int16_t v4; // si
   int16_t v5; // dx
@@ -1646,7 +1645,7 @@ int sub_786E9( int16_t a1, int16_t a2)
 
 
 //----- (0007872E) --------------------------------------------------------
-int sub_7872E( int a1)
+int sub_7872E( int16_t a1)
 {
   int result; // eax
 
@@ -1711,7 +1710,7 @@ int sub_787EA( int16_t a1, int16_t a2, int16_t a3)
    nesledoval, takze vsichni volajici cetli neinicializovanou promennou -
    odtud pad v sub_831B1 pri kliku na flotilu. Pozor: `for` provede `++i`
    i pri nalezeni, takze `i` ukazuje o jedna dal - proto samostatne `v5`. */
-int sub_78800( int a1)
+int sub_78800( int16_t a1)
 {
   int16_t v2; // cx
   int16_t i; // ax
@@ -1751,7 +1750,7 @@ int sub_78800( int a1)
 
 
 //----- (00078879) --------------------------------------------------------
-int sub_78879( int16_t a1)
+int16_t sub_78879( int16_t a1)
 {
   return GetShipListOwner_77FE9(word_1906C2[6 * a1]);
 }
@@ -1842,7 +1841,7 @@ int16_t sub_789D4()
 
 
 //----- (00078ABA) --------------------------------------------------------
-int sub_78ABA( int a1)
+int sub_78ABA( int16_t a1)
 {
   int v1; // edx
   char v2; // bl
@@ -1997,7 +1996,7 @@ int sub_78CF2( int16_t a1)
 
 
 //----- (00078D3E) --------------------------------------------------------
-int sub_78D3E( int a1)
+int sub_78D3E( int16_t a1)
 {
   int v2; // ebx
   char v3; // cl

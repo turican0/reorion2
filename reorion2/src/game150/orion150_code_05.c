@@ -2402,7 +2402,7 @@ _DWORD * sub_1E59AC(int a1, _DWORD *a2)
     || (v4 = (_DWORD *)HIWORD(dword_19999A), result == v4)
     || a2 == v4 && !*(_BYTE *)&unk_23F191 )
   {
-    v5 = (uint16_t)sub_1026CF((int16_t)result, (int16_t)a2);
+    v5 = (uint16_t)GetSpyCount_1026CF((int16_t)result, (int16_t)a2);
     v6 = ((_DWORD *)(uintptr_t)*(uint32_t *)(a1 + 12));
     *v6 = v5;
     v6[1] = 19;

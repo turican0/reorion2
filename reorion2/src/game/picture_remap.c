@@ -66,14 +66,14 @@ int sub_133D16(int a1, int a2)
 
 
 //----- (00133DE1) --------------------------------------------------------
-char GetRemapColor_133DE1( unsigned int a1)
+char GetRemapColor_133DE1( int8_t a1)
 {
   return byte_1BC79C[a1];
 }
 
 
 //----- (0013432D) --------------------------------------------------------
-int16_t sub_13432D(int16_t *a1, int16_t *a2, int a3, int a4, int a5)
+int16_t sub_13432D(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int v5; // eax
   int16_t *v7; // [esp+0h] [ebp-1Ch]

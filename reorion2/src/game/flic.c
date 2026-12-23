@@ -5,7 +5,7 @@
 
 //----- (0012A478) --------------------------------------------------------
 
-int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
+int FlicDraw_12A478(int16_t a1, int16_t a2, type_flic_header *a3)
 {
   int result; // eax
   char *v6; // [esp+8h] [ebp-30h]
@@ -56,8 +56,6 @@ int FlicDraw_12A478(int a1, int a2, type_flic_header *a3)
   // `a2 > clip` vyjde true a blit se ZAHODI. Presne proto se titulky po
   // chvilce prestaly kreslit.
   // Orez tady je ekvivalent toho `movsx` a plati pro celou funkci naraz.
-  a1 = (int16_t)a1;
-  a2 = (int16_t)a2;
   v7 = 0;
   curFlic_1BC2A8 = a3;
   v12 = a3->width + a1 - 1;
@@ -224,7 +222,7 @@ LABEL_57:
 
 
 //----- (0012A914) --------------------------------------------------------
-int sub_12A914( int a1, int a2, int a3)
+int sub_12A914( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -287,7 +285,7 @@ int sub_12A914( int a1, int a2, int a3)
 
 
 //----- (0012AAA1) --------------------------------------------------------
-int sub_12AAA1( int a1, int a2, int a3)
+int sub_12AAA1( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -341,7 +339,7 @@ int sub_12AAA1( int a1, int a2, int a3)
 
 
 //----- (0012ABCC) --------------------------------------------------------
-int sub_12ABCC( int a1, int a2, int a3)
+int sub_12ABCC( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int j; // [esp+0h] [ebp-38h]
@@ -381,7 +379,7 @@ int sub_12ABCC( int a1, int a2, int a3)
 
 
 //----- (0012ACA4) --------------------------------------------------------
-int sub_12ACA4( int a1, int a2, int a3)
+int sub_12ACA4( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -465,7 +463,7 @@ int sub_12AE00()
 
 
 //----- (0012AEC0) --------------------------------------------------------
-int sub_12AEC0( int a1, int a2, int a3)
+int sub_12AEC0( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int j; // [esp+0h] [ebp-38h]
@@ -544,7 +542,7 @@ int sub_12AFCC(int a1)
 
 
 //----- (0012B0B7) --------------------------------------------------------
-int sub_12B0B7( int a1, int a2, int a3)
+int sub_12B0B7( int16_t a1, int a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -969,7 +967,7 @@ int sub_12B7E1(int result, int a2, _WORD *a3)
 
 
 //----- (0012BAEB) --------------------------------------------------------
-int sub_12BAEB( int a1, int a2, int a3)
+int sub_12BAEB( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   int16_t v4; // ax
@@ -1020,7 +1018,7 @@ int sub_12BAEB( int a1, int a2, int a3)
 
 
 //----- (0012BC0B) --------------------------------------------------------
-int sub_12BC0B( int a1, int a2, int a3)
+int sub_12BC0B( int16_t a1, int16_t a2, int a3)
 {
   int16_t v3; // ax
   int result; // eax
@@ -1146,7 +1144,7 @@ int sub_12BC0B( int a1, int a2, int a3)
 
 
 //----- (0012C117) --------------------------------------------------------
-int sub_12C117(int a1, uint8_t a2, int a3, int a4)
+int sub_12C117(int a1, uint8_t a2, int16_t a3, int16_t a4)
 {
   int result; // eax
   int v6; // [esp+Ch] [ebp-34h]

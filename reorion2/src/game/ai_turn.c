@@ -4,7 +4,7 @@
 /* AI player turn (0xD1006 - 0xDC3AA) */
 
 //----- (000D1006) --------------------------------------------------------
-int sub_D1006( int a1)
+int16_t sub_D1006( int16_t a1)
 {
   int16_t v2; // bx
   int16_t result; // eax
@@ -409,7 +409,7 @@ static bool OrderRefit(int playerId, int threat, uint8_t *waiting, int *count, t
 }
 
 /* AI: orders for the colonies whose build queue is empty */
-void sub_D10EE(int playerId)
+void sub_D10EE(int16_t playerId)
 {
   type_player *player = &players_197F98[playerId];
   bool deficit = player->surplusBc + player->bc < (int32_t)player->totalMaintenance;
@@ -589,7 +589,7 @@ void sub_D2783(char *a1)
 
 
 //----- (000D27A7) --------------------------------------------------------
-int sub_D27A7(type_planet *a1, type_player *a2)
+uint16_t sub_D27A7(type_planet *a1, type_player *a2)
 {
   int value;
   int16_t pop;
@@ -744,7 +744,7 @@ char sub_D2AA9( int16_t a1, int16_t a2, int a3)
 
 
 //----- (000D2AEA) --------------------------------------------------------
-int sub_D2AEA(type_colony *a1, type_player *a2)
+uint16_t sub_D2AEA(type_colony *a1, type_player *a2)
 {
   int k;
   int owner;
@@ -794,7 +794,7 @@ int sub_D2AEA(type_colony *a1, type_player *a2)
 /* wave 183: rewritten from asm D2CAE-D3029 - Hex-Rays kept only the calls and
    dropped the whole value formula; the result (colony value for player a2,
    0..0xFFFF) fills off_183554 in sub_D302E and through it the AI star choice */
-int sub_D2CAE(type_colony *a1, type_player *a2)
+int16_t sub_D2CAE(type_colony *a1, type_player *a2)
 {
   int pidx = (int)(a2 - players_197F98);                                         /* var_8 */
   type_planet *planet = &planets_1930D4[a1->planet];                              /* edi */
@@ -1087,7 +1087,7 @@ int sub_D356F(int a1, int a2)
 
 
 //----- (000D3576) --------------------------------------------------------
-int16_t sub_D3576( int a1, int16_t a2, int16_t a3, _WORD *a4, int8_t a5)
+int16_t sub_D3576( int16_t a1, int16_t a2, int16_t a3, _WORD *a4, int8_t a5)
 {
   int k;
   int dist;
@@ -2708,7 +2708,7 @@ LABEL_14:
 
 
 //----- (000D682A) --------------------------------------------------------
-int sub_D682A(uint8_t *a1, _DWORD *a2)
+int16_t sub_D682A(uint8_t *a1, _DWORD *a2)
 {
   int16_t v3; // ax
   int v4; // edi
@@ -3486,7 +3486,7 @@ static void FindRoute_D7923(int16_t *fleet, int star, int16_t *nextStar, int16_t
 
 //----- (000D7B48) --------------------------------------------------------
 /* the ship of the list that gets to the star first goes there and leaves the list */
-static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int star)
+static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int16_t star)
 {
   int16_t fleet[2];
   uint8_t travel[16];
@@ -3521,7 +3521,7 @@ static void SendNearestShip_D7B48(int16_t *ships, int16_t *numShips, int star)
 
 //----- (000D7C04) --------------------------------------------------------
 /* the firepower of the others against the player at the star: arriving in n turns and there within n turns */
-static void CountArrivingFirepower_D7C04(int star, uint32_t arriving[10], uint32_t within[10])
+static void CountArrivingFirepower_D7C04(int16_t star, uint32_t arriving[10], uint32_t within[10])
 {
   const uint16_t (*firepower)[8] = stars_19306C[star].inNebula ? dword_1AA1F4 : dword_1AA1DC;
   int i;
@@ -3547,7 +3547,7 @@ static void CountArrivingFirepower_D7C04(int star, uint32_t arriving[10], uint32
 //----- (000D7D53) --------------------------------------------------------
 /* What the ship is worth in a fight at the star: the mean of its lowest and its average firepower against the
    players there, without them against the enemies; monsters at the star cap the lowest one. */
-static int16_t RateShipAtStar_D7D53(int shipId, int star)
+static int16_t RateShipAtStar_D7D53(int16_t shipId, int16_t star)
 {
   const uint16_t *firepower = (stars_19306C[star].inNebula ? dword_1AA1F4 : dword_1AA1DC)[shipId];
   const type_rec_1AA204 *info = &dword_1AA204[word_1AA24C];
@@ -3593,7 +3593,7 @@ static int16_t RateShipAtStar_D7D53(int shipId, int star)
 
 
 //----- (000D7F34) --------------------------------------------------------
-int sub_D7F34(int a1, unsigned int a2, int a3)
+int16_t sub_D7F34(int a1, unsigned int a2, int a3)
 {
   int16_t v3; // di
   uint16_t v4; // esi
@@ -3809,7 +3809,7 @@ static bool SendWithEscort_D7FF7(int16_t *ships, int16_t *numShips, int star, in
 
 //----- (000D87BB) --------------------------------------------------------
 /* index of the ship that is at the star or arrives there first, -1 = none */
-static int FindFirstShip_D87BB(const int16_t *ships, int numShips, int star)
+static int16_t FindFirstShip_D87BB(const int16_t *ships, int16_t numShips, int16_t star)
 {
   int best = -1;
   int bestEta = 0x7FFF;
@@ -3945,7 +3945,7 @@ static void SendColonyShips_D896F(const type_ai_ship_value *targets, int16_t *nu
 
 //----- (000D8C79) --------------------------------------------------------
 /* the planet the next colony ship would go to, -1 = none */
-int FindColonyTarget_D8C79(int playerId)
+int16_t FindColonyTarget_D8C79(int16_t playerId)
 {
   type_ai_ship_value targets[360];
 
@@ -4118,7 +4118,7 @@ static int CountNewDefenders(const type_colony *colony, int turns)
 
 /* How good is the colony as a target of the fleet that arrives there in the given turns, 0 = not at all.
    mission: 1 = invade, 6 = invade, the ships win for sure, 2 = blockade. */
-int RateTarget_D8ED2(int colonyId, const int16_t *ships, int turns, uint8_t *mission, uint8_t *hopeless,
+int RateTarget_D8ED2(int16_t colonyId, const int16_t *ships, int16_t turns, uint8_t *mission, uint8_t *hopeless,
                      type_ai_target *target, int minPopulation)
 {
   const type_colony *colony = &colonies_192B18[colonyId];
@@ -4202,7 +4202,7 @@ int RateTarget_D8ED2(int colonyId, const int16_t *ships, int turns, uint8_t *mis
 
 //----- (000D93F8) --------------------------------------------------------
 /* the ships of the player's fleet at the star, -1 at the end; returns the count */
-static int ListFleet_D93F8(int playerId, int star, int16_t *ships)
+static int ListFleet_D93F8(int16_t playerId, int16_t star, int16_t *ships)
 {
   int first = dword_1AA1C8[playerId][star];
   int count = 0;
@@ -5397,7 +5397,7 @@ void sub_DBB29(void)
 
 //----- (000DBB9F) --------------------------------------------------------
 /* the best planet of the enemy for the player's fleet at the star; planet = -1: none with more than minScore % */
-static void FindTarget_DBB9F(int playerId, int16_t enemy, int16_t minScore, int star, type_ai_target *target)
+static void FindTarget_DBB9F(int16_t playerId, int16_t enemy, int16_t minScore, int star, type_ai_target *target)
 {
   uint8_t danger[72][10];   /* only written there */
 
@@ -5417,7 +5417,7 @@ static void FindTarget_DBB9F(int playerId, int16_t enemy, int16_t minScore, int 
 
 //----- (000DBC5C) --------------------------------------------------------
 /* the same for the fleet at the home star */
-void FindHomeFleetTarget_DBC5C(int playerId, int16_t enemy, int16_t minScore, type_ai_target *target)
+void FindHomeFleetTarget_DBC5C(int16_t playerId, int16_t enemy, int16_t minScore, type_ai_target *target)
 {
   memset(target, 0, sizeof(*target));
   target->planet = -1;
@@ -5450,7 +5450,7 @@ void FindThreatenedStar_DBCC8(int playerId, int enemy, int *star, type_ai_target
 
 
 //----- (000DBDB8) --------------------------------------------------------
-int sub_DBDB8(int a1, int a2)
+int16_t sub_DBDB8(int a1, int8_t a2)
 {
   int v3; // esi
   type_ship *v4; // eax
@@ -5460,7 +5460,7 @@ int sub_DBDB8(int a1, int a2)
   int i; // edx
   int v9; // eax
   _BYTE v10[72]; // [esp+0h] [ebp-4Ch] BYREF
-  int v11; // [esp+48h] [ebp-4h]
+  int8_t v11; // [esp+48h] [ebp-4h]
 
   v11 = a2;
   memset(v10, 0, sizeof(v10));
@@ -5649,7 +5649,7 @@ char sub_DC288(type_player *a1)
 
 
 //----- (000DC2F3) --------------------------------------------------------
-int sub_DC2F3(int a1)
+int8_t sub_DC2F3(int a1)
 {
   int v2; // edx
 
@@ -5673,7 +5673,7 @@ int sub_DC323(int a1)
 
 
 //----- (000DC34F) --------------------------------------------------------
-int sub_DC34F(int a1)
+int8_t sub_DC34F(int a1)
 {
   int v2; // edx
 
@@ -5685,7 +5685,7 @@ int sub_DC34F(int a1)
 
 
 //----- (000DC37B) --------------------------------------------------------
-int sub_DC37B(int a1)
+int8_t sub_DC37B(int a1)
 {
   int v2; // edx
 
@@ -5697,7 +5697,7 @@ int sub_DC37B(int a1)
 
 
 //----- (000DC3AA) --------------------------------------------------------
-int sub_DC3AA(_BYTE *a1)
+int8_t sub_DC3AA(_BYTE *a1)
 {
   if ( a1[408] == 3 )
     return 3;

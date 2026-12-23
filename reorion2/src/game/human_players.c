@@ -56,8 +56,8 @@ int16_t DrawHumanPlayersScreen_626D6()
   _BYTE v10[8]; // [esp+8h] [ebp-20h] BYREF
   _BYTE v11[8]; // [esp+10h] [ebp-18h] BYREF
   int16_t v12; // [esp+18h] [ebp-10h]
-  int v13; // [esp+1Ch] [ebp-Ch]
-  int v14; // [esp+20h] [ebp-8h]
+  int16_t v13; // [esp+1Ch] [ebp-Ch]
+  int16_t v14; // [esp+20h] [ebp-8h]
   int16_t v15; // [esp+24h] [ebp-4h]
 
   v14 = (640 - *dword_19B874) / 2;
@@ -143,7 +143,7 @@ void HumanPlayersScreen_628E2(void)
   int16_t v19; // [esp+F8h] [ebp-18h] BYREF
   int16_t v20; // [esp+FCh] [ebp-14h]
   int16_t v21; // [esp+100h] [ebp-10h]
-  int v22; // [esp+104h] [ebp-Ch]
+  int16_t v22; // [esp+104h] [ebp-Ch]
   int16_t v23; // [esp+108h] [ebp-8h] BYREF
   int16_t v24; // [esp+10Ch] [ebp-4h]
 
@@ -585,7 +585,7 @@ int sub_63259(int result, int16_t a2, int *a3, _BYTE *a4, int16_t *a5)
 
 
 //----- (00063312) --------------------------------------------------------
-int sub_63312( int a1, int16_t a2)
+int16_t sub_63312( int16_t a1, int16_t a2)
 {
   int16_t v3; // bx
   int result; // eax
@@ -648,7 +648,7 @@ _BOOL1 sub_633FE( int16_t a1, int16_t a2)
 
 
 //----- (0006341C) --------------------------------------------------------
-int sub_6341C( int16_t a1, int a2)
+int16_t sub_6341C( int16_t a1, int a2)
 {
   int16_t v4; // bx
   int v5; // eax
@@ -851,7 +851,7 @@ int sub_63848()
 
 
 //----- (00063861) --------------------------------------------------------
-int sub_63861( int a1, int a2)
+int sub_63861( int16_t a1, int16_t a2)
 {
   int v4; // edx
   int16_t i; // bx
@@ -1011,7 +1011,7 @@ void sub_63B5A()
 
 
 //----- (00063B8F) --------------------------------------------------------
-char sub_63B8F( int a1, int a2)
+char sub_63B8F( int16_t a1, int a2)
 {
   uint16_t v3; // ax
   int v5; // esi
@@ -1060,7 +1060,7 @@ char sub_63B8F( int a1, int a2)
 
 
 //----- (00063CA0) --------------------------------------------------------
-int sub_63CA0( int a1)
+int sub_63CA0( int16_t a1)
 {
   int16_t i; // si
   int v3; // [esp+0h] [ebp-10h] BYREF

@@ -4,7 +4,7 @@
 /* windows, fill, pixels, frames, shading (0x128AB6 - 0x129FF9) */
 
 //----- (00128AB6) --------------------------------------------------------
-int SetWindow_128AB6( int a1, int a2, int16_t a3, int a4)
+int SetWindow_128AB6( int16_t a1, int16_t a2, int16_t a3, int a4)
 {
   int v4; // eax
   int result; // eax
@@ -100,7 +100,7 @@ int16_t ResetWindow_128BE7()
 
 //----- (00128C32) --------------------------------------------------------
 extern unsigned g_blitCount; /* PORT (wave 25r-4): defined at sub_125814 */
-char Fill_128C32(int a1, int a2, int a3, int a4, int a5)
+char Fill_128C32(int a1, int a2, int a3, int a4, int16_t a5)
 {
   char result; // al
   int v6 = 0; // eax
@@ -231,7 +231,7 @@ char Fill_128C32(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00128EDE) --------------------------------------------------------
-char sub_128EDE( int a1, int a2, int a3, int a4, int a5, int a6)
+char sub_128EDE( int a1, int a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   char result; // al
   int v7; // [esp+28h] [ebp-3Ch]
@@ -314,7 +314,7 @@ char sub_128EDE( int a1, int a2, int a3, int a4, int a5, int a6)
 
 
 //----- (00129130) --------------------------------------------------------
-int sub_129130(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+int sub_129130(int a1, int a2, int a3, int a4, int16_t a5, int16_t a6, int16_t a7)
 {
   int v7 = 0; // eax
   int v8 = 0; // eax
@@ -412,7 +412,7 @@ int sub_129130(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 
 
 //----- (00129399) --------------------------------------------------------
-char sub_129399(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+char sub_129399(int a1, int a2, int a3, int a4, int a5, int16_t a6, int16_t a7)
 {
   int v7 = 0; // eax
   int v8 = 0; // eax
@@ -499,7 +499,7 @@ char PutPixel_12972D( int a1, int a2, uint8_t a3)
 
 
 //----- (001297C3) --------------------------------------------------------
-int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, uint8_t a6)
+int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, uint8_t a6)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-14h]
@@ -529,14 +529,14 @@ int DrawFrame_1297C3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, ui
 
 
 //----- (001298DE) --------------------------------------------------------
-char ShadeRect_1298DE( int a1, int a2, int a3, int a4)
+char ShadeRect_1298DE( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   return RemapRect_12991D(a1, a2, a3, a4, 0);
 }
 
 
 //----- (0012991D) --------------------------------------------------------
-char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5)
+char RemapRect_12991D(int a1, int a2, int a3, int a4, int16_t a5)
 {
   int v5 = 0; // eax
   int v6 = 0; // eax
@@ -621,9 +621,9 @@ char RemapRect_12991D(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00129B84) --------------------------------------------------------
-char sub_129B84( int a1, int a2, int a3, int a4,
+char sub_129B84( int a1, int16_t a2, int16_t a3, int16_t a4,
         unsigned int a5,
-        uint8_t *a6, int a7)
+        uint8_t *a6, int16_t a7)
 {
   if ( a5 < 3 )
   {
@@ -664,7 +664,7 @@ void *sub_129C8E()
 
 
 //----- (00129FF9) --------------------------------------------------------
-int sub_129FF9( int a1, int a2, int a3)
+int sub_129FF9( int16_t a1, int16_t a2, int a3)
 {
   int result; // eax
   char *v6; // [esp+8h] [ebp-30h]

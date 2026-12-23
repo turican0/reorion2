@@ -84,11 +84,10 @@ void LoadHStrings_7A816()
 
 
 //----- (0007A990) --------------------------------------------------------
-char *GetHString_7A990( unsigned int a1)
+char *GetHString_7A990( int16_t a1)
 {
   uint16_t v1; // dx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = 0;
   if ( a1 <= 0x18Cu )
     v1 = hStringOffsets_1992FC[(int16_t)a1];
@@ -316,7 +315,7 @@ void sub_7ABD7()
 
 
 //----- (0007AC30) --------------------------------------------------------
-int sub_7AC30( int a1, int a2, _WORD *a3)
+int sub_7AC30( int16_t a1, int a2, _WORD *a3)
 {
   int result; // eax
   int16_t v5; // di

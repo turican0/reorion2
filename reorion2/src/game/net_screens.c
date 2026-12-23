@@ -426,8 +426,8 @@ void sub_F084F(int a2)
   int v2 = 0; // eax
   int16_t v3; // cx
   _BYTE v4[8]; // [esp+0h] [ebp-10h] BYREF
-  int v5; // [esp+8h] [ebp-8h]
-  int v6; // [esp+Ch] [ebp-4h]
+  int16_t v5; // [esp+8h] [ebp-8h]
+  int16_t v6; // [esp+Ch] [ebp-4h]
 
   HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
   LOWORD(a2) = netScreenState_192680->unknown243;
@@ -469,8 +469,8 @@ int sub_F0943(int a1)
   _WORD *v17; // ecx
   int16_t v18; // [esp+0h] [ebp-20h]
   int16_t v19; // [esp+Ch] [ebp-14h]
-  int v20; // [esp+10h] [ebp-10h]
-  int v21; // [esp+14h] [ebp-Ch]
+  int16_t v20; // [esp+10h] [ebp-10h]
+  int16_t v21; // [esp+14h] [ebp-Ch]
   int16_t v22; // [esp+18h] [ebp-8h]
   int16_t v23; // [esp+1Ch] [ebp-4h]
 
@@ -673,7 +673,7 @@ int sub_F0C8E(void)
 
 
 //----- (000F0E17) --------------------------------------------------------
-int ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
+int16_t ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
 {
   _DWORD *v5; // eax
   int16_t v6; // ax
@@ -692,7 +692,7 @@ int ConfirmStartNetGame_F0E17(void *a1, int a2, char a3, int16_t *a4)
   _BYTE v23[16]; // [esp+4h] [ebp-24h] BYREF
   int v24; // [esp+14h] [ebp-14h] BYREF
   uint16_t v25; // [esp+18h] [ebp-10h]
-  int v26; // [esp+1Ch] [ebp-Ch]
+  int16_t v26; // [esp+1Ch] [ebp-Ch]
   _BYTE v27[4]; // [esp+20h] [ebp-8h] BYREF
   char v28; // [esp+24h] [ebp-4h]
 
@@ -811,16 +811,16 @@ void sub_F1075(int a1, int a2)
   int v25; // [esp+88h] [ebp+3Eh]
   int v26; // [esp+8Ch] [ebp+42h]
   int16_t i; // [esp+90h] [ebp+46h]
-  int v28; // [esp+94h] [ebp+4Ah]
+  int16_t v28; // [esp+94h] [ebp+4Ah]
   int16_t v29; // [esp+98h] [ebp+4Eh]
-  int v30; // [esp+9Ch] [ebp+52h]
-  int v31; // [esp+A0h] [ebp+56h]
+  int16_t v30; // [esp+9Ch] [ebp+52h]
+  int16_t v31; // [esp+A0h] [ebp+56h]
   int16_t v32; // [esp+A4h] [ebp+5Ah]
-  int v33; // [esp+A8h] [ebp+5Eh]
-  int v34; // [esp+ACh] [ebp+62h]
-  int v35; // [esp+B0h] [ebp+66h]
-  int v36; // [esp+B4h] [ebp+6Ah]
-  int v37; // [esp+B8h] [ebp+6Eh]
+  int16_t v33; // [esp+A8h] [ebp+5Eh]
+  int16_t v34; // [esp+ACh] [ebp+62h]
+  int16_t v35; // [esp+B0h] [ebp+66h]
+  int16_t v36; // [esp+B4h] [ebp+6Ah]
+  int16_t v37; // [esp+B8h] [ebp+6Eh]
   int16_t v38; // [esp+BCh] [ebp+72h]
   _BYTE v39[4]; // [esp+C0h] [ebp+76h] BYREF
   char v40[4]; // [esp+C4h] [ebp+7Ah] BYREF
@@ -1007,7 +1007,7 @@ void DrawConfirmStartNetGame_F166E()
   _BYTE *v28; // [esp+80h] [ebp+66h]
   int v29; // [esp+84h] [ebp+6Ah]
   int v30; // [esp+88h] [ebp+6Eh]
-  int v31; // [esp+8Ch] [ebp+72h]
+  int16_t v31; // [esp+8Ch] [ebp+72h]
   char v32; // [esp+90h] [ebp+76h]
   char v33; // [esp+94h] [ebp+7Ah]
   char v34; // [esp+98h] [ebp+7Eh]
@@ -1206,7 +1206,7 @@ void sub_F1AF4()
   _BYTE *v14; // [esp+6Ch] [ebp+6Ah]
   int16_t v15; // [esp+70h] [ebp+6Eh]
   int16_t v16; // [esp+74h] [ebp+72h]
-  int v17; // [esp+78h] [ebp+76h]
+  int16_t v17; // [esp+78h] [ebp+76h]
   int v18; // [esp+7Ch] [ebp+7Ah]
   char v19; // [esp+80h] [ebp+7Eh]
 
@@ -1311,10 +1311,10 @@ int DrawNetSaveSlots_F1CE6()
   _BYTE v22[28]; // [esp+1Ch] [ebp-40h] BYREF
   _BYTE v23[8]; // [esp+38h] [ebp-24h] BYREF
   int v24; // [esp+40h] [ebp-1Ch]
-  int v25; // [esp+44h] [ebp-18h]
+  int16_t v25; // [esp+44h] [ebp-18h]
   int16_t v26; // [esp+48h] [ebp-14h]
-  int v27; // [esp+4Ch] [ebp-10h]
-  int v28; // [esp+50h] [ebp-Ch]
+  int16_t v27; // [esp+4Ch] [ebp-10h]
+  int16_t v28; // [esp+50h] [ebp-Ch]
   int16_t v29; // [esp+54h] [ebp-8h]
   char v30; // [esp+58h] [ebp-4h]
 
@@ -1679,7 +1679,7 @@ int sub_F2742( int16_t a1)
 
 
 //----- (000F27B7) --------------------------------------------------------
-int sub_F27B7( int16_t a1, int16_t a2, int a3)
+int sub_F27B7( int16_t a1, int16_t a2, int8_t a3)
 {
   int v4; // ebx
   int v5; // eax
@@ -1744,18 +1744,18 @@ int sub_F28B4(int a1, int a2)
   char *v17; // ebx
   _BYTE v18[20]; // [esp+0h] [ebp-4Ch] BYREF
   _BYTE v19[8]; // [esp+14h] [ebp-38h] BYREF
-  int v20; // [esp+1Ch] [ebp-30h]
+  int16_t v20; // [esp+1Ch] [ebp-30h]
   int16_t v21; // [esp+20h] [ebp-2Ch]
   int16_t v22; // [esp+24h] [ebp-28h]
-  int v23; // [esp+28h] [ebp-24h]
-  int v24; // [esp+2Ch] [ebp-20h]
-  int v25; // [esp+30h] [ebp-1Ch]
+  int16_t v23; // [esp+28h] [ebp-24h]
+  int16_t v24; // [esp+2Ch] [ebp-20h]
+  int16_t v25; // [esp+30h] [ebp-1Ch]
   int v26; // [esp+34h] [ebp-18h]
   int v27; // [esp+38h] [ebp-14h]
-  int v28; // [esp+3Ch] [ebp-10h]
+  int16_t v28; // [esp+3Ch] [ebp-10h]
   int16_t v29; // [esp+40h] [ebp-Ch]
-  int v30; // [esp+44h] [ebp-8h]
-  int v31; // [esp+48h] [ebp-4h]
+  int16_t v30; // [esp+44h] [ebp-8h]
+  int16_t v31; // [esp+48h] [ebp-4h]
 
   HIWORD(v2) = HIWORD(((int)(intptr_t)netScreenState_192680));
   LOWORD(a2) = netScreenState_192680->unknown243;
@@ -2078,7 +2078,7 @@ int sub_F31BB()
   int result; // eax
   int v3; // [esp+4h] [ebp-10h]
   int16_t v4; // [esp+8h] [ebp-Ch]
-  int i; // [esp+Ch] [ebp-8h]
+  int16_t i; // [esp+Ch] [ebp-8h]
 
   for ( i = 0; ; ++i )
   {
@@ -2371,7 +2371,7 @@ int sub_F37FC()
 
 
 //----- (000F38DC) --------------------------------------------------------
-int sub_F38DC()
+int16_t sub_F38DC()
 {
   int v0; // ebx
   int16_t i; // dx
@@ -3072,7 +3072,7 @@ void sub_F4981()
 
 
 //----- (000F4B41) --------------------------------------------------------
-int sub_F4B41( int a1, int a3)
+int sub_F4B41( int8_t a1, int a3)
 {
   _BOOL1 v3; // zf
 
@@ -3110,7 +3110,7 @@ void sub_F4D0E()
 
 
 //----- (000F4D24) --------------------------------------------------------
-char sub_F4D24(int a1, int a2)
+char sub_F4D24(int a1, int16_t a2)
 {
   char result; // al
 
@@ -4302,7 +4302,7 @@ LABEL_51:
 
 
 //----- (000F67C1) --------------------------------------------------------
-void sub_F67C1( unsigned int a1, unsigned int a2, unsigned int a3, char *a4)
+void sub_F67C1( uint16_t a1, uint16_t a2, uint16_t a3, char *a4)
 {
   int v4; // esi
   int v5; // eax

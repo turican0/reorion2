@@ -155,6 +155,17 @@ typedef struct {
     uint8_t flags;           // +16
 } type_planet;               // 17 B
 
+/* what a planet gives to a player's colonists before there is a colony (GetPlanetYield_E5430) */
+typedef struct {
+    int16_t growth;
+    int16_t maintenancePenalty;      // %
+    int16_t unknown4;
+    int16_t workerPenalty;           // %, from the gravity
+    int16_t food;                    // 1.50: in halves
+    int16_t industry;
+    int16_t research;
+} type_planet_yield;
+
 typedef struct {
     char name[15];           // +0
     char title[20];          // +15
@@ -169,7 +180,7 @@ typedef struct {
     int16_t location;        // +53
     int8_t  eta;             // +55
     uint8_t displayLevelUp;  // +56
-    uint8_t status;           // +57
+    int8_t status;            // +57
     int8_t playerIndex;      // +58
 } type_leader;               // 59 B
 
@@ -376,7 +387,7 @@ typedef struct {
 typedef struct {
     type_ship_design design;         // +0
     int8_t owner;                    // +99
-    uint8_t status;                  // +100
+    int8_t status;                   // +100
     int16_t star;                    // +101
     uint16_t x;                      // +103
     uint16_t y;                      // +105

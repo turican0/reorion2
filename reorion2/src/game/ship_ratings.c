@@ -18,7 +18,7 @@ int16_t GetPlayerComputerRating_5EB39( int16_t a1)
 
 
 //----- (0005EB72) --------------------------------------------------------
-int sub_5EB72( int a1, int16_t a2, int16_t a3)
+int sub_5EB72( int16_t a1, int16_t a2, int16_t a3)
 {
   unsigned int v2; // esi
   int16_t v3; // ax
@@ -52,7 +52,6 @@ int sub_5EB72( int a1, int16_t a2, int16_t a3)
 
   v23 = a3;   /* wave 184: spilled by `push ebx` after enter */
   v24 = a1;   /* wave 181: v24 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = 0;
   if ( a1 != -1 )
   {
@@ -141,7 +140,7 @@ int sub_5EB72( int a1, int16_t a2, int16_t a3)
 
 
 //----- (0005EE27) --------------------------------------------------------
-unsigned int sub_5EE27( unsigned int a1, int a2)
+uint16_t sub_5EE27( uint16_t a1, int16_t a2)
 {
   int16_t v3; // ax
   unsigned int result; // eax
@@ -177,7 +176,7 @@ unsigned int sub_5EE27( unsigned int a1, int a2)
 
 
 //----- (0005EED4) --------------------------------------------------------
-int sub_5EED4( int16_t a1)
+int16_t sub_5EED4( int16_t a1)
 {
   if ( a1 > 100 )
     return ((a1 - 100) / 4) + 100;
@@ -401,7 +400,7 @@ LABEL_27:
 
 
 //----- (0005F2C3) --------------------------------------------------------
-int sub_5F2C3( int16_t a1, int a4)
+int16_t sub_5F2C3( int16_t a1, int16_t a4)
 {
   int v4; // edx
   int v5; // ebx
@@ -420,7 +419,7 @@ int sub_5F2C3( int16_t a1, int a4)
 
 
 //----- (0005F2F6) --------------------------------------------------------
-int sub_5F2F6( int16_t a1, int a4)
+int16_t sub_5F2F6( int16_t a1, int16_t a4)
 {
   int v4; // ebx
   int v5; // edx
@@ -454,7 +453,7 @@ int sub_5F2F6( int16_t a1, int a4)
 
 
 //----- (0005F379) --------------------------------------------------------
-_WORD *sub_5F379(int a1, uint16_t *a2)
+_WORD *sub_5F379(int16_t a1, uint16_t *a2)
 {
   int16_t v3; // eax
   int v4; // edx
@@ -548,7 +547,7 @@ _WORD *sub_5F379(int a1, uint16_t *a2)
 
 
 //----- (0005F524) --------------------------------------------------------
-int sub_5F524(int16_t a1, int16_t a2)
+uint16_t sub_5F524(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int v3;
@@ -570,7 +569,7 @@ int sub_5F524(int16_t a1, int16_t a2)
 
 
 //----- (0005F5A3) --------------------------------------------------------
-int sub_5F5A3(int16_t a1, int16_t a2)
+int16_t sub_5F5A3(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int v3;
@@ -595,7 +594,7 @@ int sub_5F5A3(int16_t a1, int16_t a2)
 
 
 //----- (0005F64C) --------------------------------------------------------
-int sub_5F64C(int16_t a1, int16_t a2)
+int16_t sub_5F64C(int16_t a1, int16_t a2)
 {
   int16_t v2;
   int16_t v3;
@@ -644,7 +643,7 @@ int sub_5F64C(int16_t a1, int16_t a2)
 
 
 //----- (0005F747) --------------------------------------------------------
-int sub_5F747( int16_t a1, int16_t a2)
+uint16_t sub_5F747( int16_t a1, int16_t a2)
 {
   type_colony *v3; // eax
   int v4; // ebx
@@ -687,7 +686,7 @@ int sub_5F747( int16_t a1, int16_t a2)
 
 
 //----- (0005F804) --------------------------------------------------------
-int sub_5F804( int16_t a1, int16_t a2)
+uint16_t sub_5F804( int16_t a1, int16_t a2)
 {
   type_colony *v2; // eax
   int16_t v3; // dx
@@ -711,7 +710,7 @@ int sub_5F804( int16_t a1, int16_t a2)
 
 
 //----- (0005F871) --------------------------------------------------------
-int GetPlayerShieldStrength_5F871( int16_t a1, int a2)
+int16_t GetPlayerShieldStrength_5F871( int16_t a1, int16_t a2)
 {
   int v2; // edx
 
@@ -746,7 +745,7 @@ int GetPlayerShieldStrength_5F871( int16_t a1, int a2)
 
 //----- (0005F8D1) --------------------------------------------------------
 /* the best level of the techs of one kind; the original ignores the player and reads player 0 */
-int sub_5F8D1(int playerId, int kind)
+int16_t sub_5F8D1(int playerId, int16_t kind)
 {
   int best = 0;
   int i;
@@ -822,7 +821,7 @@ static bool sub_5F9EA(const type_player *player)
 
 //----- (0005FA87) --------------------------------------------------------
 /* the kind of a design: a row of designShares_1812B0, 7 = the row 0 with a device more */
-static int ChooseDesignKind_5FA87(int playerId)
+static int ChooseDesignKind_5FA87(int16_t playerId)
 {
   const type_player *player = &players_197F98[playerId];
   bool fighters = KnowsFighters_5F968(player);
@@ -893,7 +892,7 @@ static int ChooseDesignKind_5FA87(int playerId)
 
 
 //----- (0005FD8C) --------------------------------------------------------
-static bool DeviceAllowed_5FD8C(const type_ship_design *design, int device)
+static bool DeviceAllowed_5FD8C(const type_ship_design *design, int16_t device)
 {
   int i;
   int j;
@@ -939,8 +938,8 @@ static int MountWeapons(
 
 //----- (0005FE14) --------------------------------------------------------
 /* adds what the player knows and what fits, in the order of the list; returns the space used (as all Add functions) */
-static int AddPicks_5FE14(
-        const type_design_pick *picks, int count, int playerId, type_ship_design *design, int space, int16_t *slot)
+static int16_t AddPicks_5FE14(
+        const type_design_pick *picks, int16_t count, int16_t playerId, type_ship_design *design, int16_t space, int16_t *slot)
 {
   const type_player *player = &players_197F98[playerId];
   int left = space;
@@ -1001,7 +1000,7 @@ static int AddPicks_5FE14(
 
 
 //----- (000600BF) --------------------------------------------------------
-static int AddStylePicks_600BF(int playerId, type_ship_design *design, int space, int16_t *slot)
+static int16_t AddStylePicks_600BF(int16_t playerId, type_ship_design *design, int16_t space, int16_t *slot)
 {
   switch ( players_197F98[playerId].unknown516[2] )
   {
@@ -1192,7 +1191,7 @@ static int AddMissiles_60779(int playerId, type_ship_design *design, int space, 
 
 
 //----- (000608AF) --------------------------------------------------------
-static int ChooseBomb_608AF(int playerId)
+static int ChooseBomb_608AF(int16_t playerId)
 {
   type_known_weapons known = { 0 };
   int enemy;
@@ -1320,7 +1319,7 @@ static bool RollWiderArc(int chance, int mods)
 
 
 //----- (00060B59) --------------------------------------------------------
-static void ChooseBeams_60B59(int playerId, int size, type_beam_choice beams[BEAM_COUNT])
+static void ChooseBeams_60B59(int16_t playerId, int16_t size, type_beam_choice beams[BEAM_COUNT])
 {
   const type_player *player = &players_197F98[playerId];
   type_known_weapons known = { 0 };

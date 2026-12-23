@@ -305,7 +305,7 @@ int sub_25AD2( int16_t a1, int16_t a2)
   type_player *v4; // edx
   int result; // eax
   _BYTE *v6; // eax
-  int v7 = 0; // [esp+4h] [ebp-4h]
+  int16_t v7 = 0; // [esp+4h] [ebp-4h]
 
   v4 = &players_197F98[a1];
   result = a2;
@@ -873,7 +873,7 @@ void sub_2689D( int16_t a1, int16_t a2)
 
 
 //----- (00026BBD) --------------------------------------------------------
-int sub_26BBD( int16_t a1, int a2, int a3)
+int16_t sub_26BBD( int16_t a1, int16_t a2, int16_t a3)
 {
   int v5; // edi
   int v6; // eax
@@ -1078,7 +1078,7 @@ int sub_26FBA(int16_t a1, int16_t a2)
 
 
 //----- (00027094) --------------------------------------------------------
-_DWORD *GetTradeableTechs_27094( int16_t a1, int a2,
+_DWORD *GetTradeableTechs_27094( int16_t a1, int16_t a2,
         unsigned int a3,
         unsigned int a4,
         char *a5,
@@ -1222,7 +1222,7 @@ char *sub_2720F( int16_t a1, int16_t a2)
 /* wave 184: rewritten from the asm (2736E..27502) - IDA kept only the calls; the
    computation and the result (AX, tested by sub_501CA) were lost behind the
    shared epilog 25BC0 */
-int sub_2736E( int16_t a1, int16_t a2)
+int16_t sub_2736E( int16_t a1, int16_t a2)
 {
   uint8_t *base = (uint8_t *)players_197F98;
   uint8_t *p;
@@ -1317,7 +1317,7 @@ int16_t sub_2755F( int16_t a1, int16_t a2, _WORD *a3)
 
 
 //----- (000276E6) --------------------------------------------------------
-int sub_276E6( int16_t a1, int16_t a2, int a3)
+int sub_276E6( int16_t a1, int16_t a2, int8_t a3)
 {
   type_player *player;
   int result;
@@ -1436,7 +1436,7 @@ void sub_277CF()
 
 
 //----- (00027A3D) --------------------------------------------------------
-int sub_27A3D( int16_t a1)
+int16_t sub_27A3D( int16_t a1)
 {
   int16_t i; // si
   int v3; // edx
@@ -2038,7 +2038,7 @@ int sub_285C6(int16_t a1)
 
 
 //----- (0002864A) --------------------------------------------------------
-int sub_2864A( int16_t a1)
+int16_t sub_2864A( int16_t a1)
 {
   int16_t v5; // si
   int16_t v6; // dx

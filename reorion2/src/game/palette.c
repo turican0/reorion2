@@ -41,7 +41,7 @@ int MarkPaletteChanged_1318D4( int a1, int a2)
 
 
 //----- (00131922) --------------------------------------------------------
-int ClearPaletteChanged_131922( int a1, int a2)
+int ClearPaletteChanged_131922( int16_t a1, int16_t a2)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-Ch]
@@ -112,7 +112,7 @@ int sub_1319E4(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 
 
 //----- (00131ACB) --------------------------------------------------------
-char sub_131ACB( int a1, char a2, char a3, char a4, char a5)
+char sub_131ACB( int16_t a1, char a2, char a3, char a4, char a5)
 {
   int v5; // edx
   char result; // al
@@ -135,7 +135,7 @@ void sub_131B34()
 
 
 //----- (00131B5D) --------------------------------------------------------
-char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, int a7, int a8)
+char sub_131B5D(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6, int a7, int16_t a8)
 {
   char result; // al
   unsigned int v9; // [esp+0h] [ebp-2Ch]
@@ -345,7 +345,7 @@ _BYTE *sub_1320E9(_BYTE *a1)
 
 
 //----- (00132137) --------------------------------------------------------
-int sub_132137( unsigned int a1, unsigned int a2, unsigned int a3, int *a4, int *a5, int *a6)
+int sub_132137( int8_t a1, int8_t a2, int8_t a3, int *a4, int *a5, int *a6)
 {
   int64_t v6; // rtt
   int result; // eax
@@ -585,7 +585,7 @@ int sub_1327E4()
 
 
 //----- (00132825) --------------------------------------------------------
-int sub_132825()
+int16_t sub_132825()
 {
   if ( ((int)(intptr_t)dword_1845F0) )
     return dword_1845F0->unknown880;

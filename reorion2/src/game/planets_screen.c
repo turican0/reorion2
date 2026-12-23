@@ -180,7 +180,7 @@ _WORD *sub_9A4F1( int16_t a1, _WORD *a2, _WORD *a3)
 
 
 //----- (0009A5E8) --------------------------------------------------------
-int sub_9A5E8( int16_t a1)
+int16_t sub_9A5E8( int16_t a1)
 {
   int16_t v1; // si
   int v2; // ecx
@@ -392,7 +392,7 @@ _BOOL1 sub_9A9F8( int16_t a1)
 
 
 //----- (0009AA2E) --------------------------------------------------------
-int sub_9AA2E( int a1)
+int16_t sub_9AA2E( int16_t a1)
 {
   int v2; // edx
   int i; // eax
@@ -408,7 +408,7 @@ int sub_9AA2E( int a1)
 
 
 //----- (0009AA83) --------------------------------------------------------
-int sub_9AA83( int a1)
+int16_t sub_9AA83( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // ax
@@ -505,7 +505,7 @@ char sub_9AC0D( int16_t a1)
 
 
 //----- (0009AC37) --------------------------------------------------------
-int sub_9AC37( int a1)
+int16_t sub_9AC37( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // ax
@@ -666,7 +666,7 @@ char sub_9AC79(int16_t a1, int16_t a2, char a4, int8_t a5)
 
 
 //----- (0009AF07) --------------------------------------------------------
-int sub_9AF07( int16_t a1, int a2)
+int sub_9AF07( int16_t a1, int16_t a2)
 {
   type_player *v2; // eax
   char v3; // bl
@@ -726,7 +726,7 @@ void sub_9AF72()
 
 
 //----- (0009B04D) --------------------------------------------------------
-int sub_9B04D( int a1, int a2, _WORD *a3)
+int sub_9B04D( int16_t a1, int16_t a2, _WORD *a3)
 {
   int v4; // edx
   int v5; // eax
@@ -748,8 +748,8 @@ int sub_9B04D( int a1, int a2, _WORD *a3)
   int16_t v23[2]; // [esp+Ch] [ebp-18h] BYREF
   int v24; // [esp+10h] [ebp-14h]
   int v25; // [esp+14h] [ebp-10h]
-  int v26; // [esp+18h] [ebp-Ch]
-  int v27; // [esp+1Ch] [ebp-8h]
+  int16_t v26; // [esp+18h] [ebp-Ch]
+  int16_t v27; // [esp+1Ch] [ebp-8h]
   int16_t v28; // [esp+20h] [ebp-4h]
 
   v4 = dword_1975C4->unknown12;
@@ -1137,7 +1137,7 @@ char sub_9B7EB()
 
 
 //----- (0009B7F1) --------------------------------------------------------
-void sub_9B7F1( int a1, int16_t a2)
+void sub_9B7F1( int16_t a1, int16_t a2)
 {
   int16_t v2; // ax
   _BOOL1 v3; // dl
@@ -1233,7 +1233,7 @@ void sub_9B7F1( int a1, int16_t a2)
 
 
 //----- (0009B998) --------------------------------------------------------
-void sub_9B998( int a1, int16_t a2)
+void sub_9B998( int16_t a1, int16_t a2)
 {
   int16_t v2; // ax
   _BOOL1 v3; // dl
@@ -1390,7 +1390,7 @@ int16_t sub_9BBED()
 
 
 //----- (0009BC46) --------------------------------------------------------
-void sub_9BC46( int a1)
+void sub_9BC46( int16_t a1)
 {
   int16_t v1; // ax
   char v2; // cl
@@ -1410,7 +1410,6 @@ void sub_9BC46( int a1)
   _BOOL1 v16; // [esp+30h] [ebp-4h]
 
   v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v12 = 0;
   v13 = 0;
   v11 = 0;
@@ -1466,7 +1465,7 @@ void sub_9BC46( int a1)
 
 
 //----- (0009BF1C) --------------------------------------------------------
-int sub_9BF1C( int a1)
+int16_t sub_9BF1C( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // ax
@@ -1545,7 +1544,7 @@ void DrawPlanetsListRow_9BF70()
   int v57; // [esp+FCh] [ebp+4Ah]
   _WORD *v58; // [esp+100h] [ebp+4Eh]
   _WORD *v59; // [esp+104h] [ebp+52h]
-  int v60; // [esp+108h] [ebp+56h]
+  int16_t v60; // [esp+108h] [ebp+56h]
   int16_t v61; // [esp+10Ch] [ebp+5Ah]
   int16_t v62; // [esp+110h] [ebp+5Eh]
   int16_t v63; // [esp+114h] [ebp+62h]
@@ -1553,7 +1552,7 @@ void DrawPlanetsListRow_9BF70()
   int v65; // [esp+11Ch] [ebp+6Ah]
   int16_t v66; // [esp+120h] [ebp+6Eh]
   int16_t v67; // [esp+124h] [ebp+72h]
-  int v68; // [esp+128h] [ebp+76h]
+  int16_t v68; // [esp+128h] [ebp+76h]
   int16_t v70_fontH;   /* vlna 127: vyska fontu z GetFontHeight_122259 (asm: mov edi, eax) */
   int v69; // [esp+12Ch] [ebp+7Ah]
   _BOOL1 v70; // [esp+130h] [ebp+7Eh]
@@ -2020,11 +2019,11 @@ void sub_9CAA0()
   int v12; // [esp+8h] [ebp-20h] BYREF
   int16_t v13; // [esp+Ch] [ebp-1Ch]
   int16_t v14; // [esp+10h] [ebp-18h] BYREF
-  int v15; // [esp+14h] [ebp-14h]
+  int16_t v15; // [esp+14h] [ebp-14h]
   int16_t v16; // [esp+18h] [ebp-10h]
   int16_t v17; // [esp+1Ch] [ebp-Ch]
-  int v18; // [esp+20h] [ebp-8h]
-  int v19; // [esp+24h] [ebp-4h]
+  int16_t v18; // [esp+20h] [ebp-8h]
+  int16_t v19; // [esp+24h] [ebp-4h]
 
   v18 = 0;
   v19 = 0;

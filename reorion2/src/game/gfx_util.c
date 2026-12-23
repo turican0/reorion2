@@ -4,7 +4,7 @@
 /* graphics and font helpers (0x8E5C5 - 0x909FA) */
 
 //----- (0008E5C5) --------------------------------------------------------
-char *BuildColorRamp_8E5C5( unsigned int a1, int a2, int a3)
+char *BuildColorRamp_8E5C5( uint16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // esi
   int v5; // eax
@@ -214,7 +214,7 @@ LABEL_6:
 
 
 //----- (0008E94D) --------------------------------------------------------
-int sub_8E94D(int a1, int a2)
+int16_t sub_8E94D(int a1, int16_t a2)
 {
   int v4; // edx
   char v5; // ch
@@ -324,7 +324,7 @@ char sub_8EB08( unsigned int a1, unsigned int a2, int a3, char *a4, int a5)
 
 
 //----- (0008EBBB) --------------------------------------------------------
-void sub_8EBBB( int a1)
+void sub_8EBBB( int16_t a1)
 {
   int16_t v2; // cx
   int16_t v3; // eax
@@ -348,52 +348,24 @@ void sub_8EBBB( int a1)
 
 
 //----- (0008EBFE) --------------------------------------------------------
-int sub_8EBFE( int16_t a1)
+void DarkenFontColors_8EBFE(int16_t amount)
 {
-  int16_t v2; // edx
-  char *v3; // ebx
-  char v4; // al
-  int16_t i; // ax
-  char v6; // dl
-  char v7; // bl
-  int v8; // edx
-  int16_t v9; // ebx
-  int result; // eax
-  char v11; // cl
-  _BYTE v12[8]; // [esp+0h] [ebp-8h] BYREF
+  int16_t i;
 
-  v2 = 0;
-  do
+  for ( i = 0; i < 8; ++i )
   {
-    v3 = &v12[v2];
-    v4 = byte_1B3E7C[v2++];
-    *v3 = v4;
+    int16_t color = (uint8_t)byte_1B3E7C[i];
+
+    if ( i > 0 )
+      color = color > amount ? color - amount : 0;
+    fontColors1_1B3E88[i] = color;
+    byte_1B3E7C[i] = color;
   }
-  while ( v2 < 8 );
-  for ( i = 1; i < 8; ++i )
-  {
-    v6 = v12[i] - a1;
-    if ( v12[i] - a1 <= 0 )
-      v6 = 0;
-    v7 = v6;
-    v8 = i;
-    v12[v8] = v7;
-  }
-  v9 = 0;
-  do
-  {
-    result = v9;
-    v11 = v12[v9];
-    fontColors1_1B3E88[v9++] = v11;
-    byte_1B3E7C[result] = v11;
-  }
-  while ( v9 < 8 );
-  return result;
 }
 
 
 //----- (0008EC70) --------------------------------------------------------
-void sub_8EC70( int a1, int a2, int16_t a3, int a4,
+void sub_8EC70( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
         uint16_t a5, uint8_t a6, uint8_t a7)
 {
   int16_t v7; // esi
@@ -497,7 +469,7 @@ void sub_8EC70( int a1, int a2, int16_t a3, int a4,
 
 
 //----- (0008EFE1) --------------------------------------------------------
-int sub_8EFE1( unsigned int a1,
+int sub_8EFE1( uint8_t a1,
         int16_t *a2, int16_t a3,
         int16_t *a4,
         int a5, int16_t a6, int16_t a7,
@@ -526,7 +498,7 @@ int sub_8EFE1( unsigned int a1,
 
 
 //----- (0008F055) --------------------------------------------------------
-int sub_8F055( int a1, int a2, int16_t a3, int a4, uint8_t a5)
+int sub_8F055( int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint8_t a5)
 {
   int16_t v5; // di
   int16_t v7; // [esp+4h] [ebp-8h]
@@ -544,7 +516,7 @@ int sub_8F055( int a1, int a2, int16_t a3, int a4, uint8_t a5)
 
 
 //----- (0008F0BD) --------------------------------------------------------
-int sub_8F0BD( int a1, int16_t a2, int16_t a3, int16_t a4, uint8_t *a5)
+int sub_8F0BD( int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint8_t *a5)
 {
   int v5; // esi
   int v6; // edi
@@ -686,7 +658,7 @@ void sub_8F328( int a1, int a2, int a3, int a4, int8_t a5, _WORD *a6)
 
 
 //----- (0008F399) --------------------------------------------------------
-int16_t *sub_8F399( int a1, int a2,
+int16_t *sub_8F399( int a1, int16_t a2,
         int16_t *a3,
         _WORD *a4,
         int16_t *a5,
@@ -756,29 +728,14 @@ int16_t sub_8F4BA(_WORD *a1, _WORD *a2, _WORD *a3)
 
 
 //----- (0008F4CA) --------------------------------------------------------
-int16_t *sub_8F4CA( int16_t a1, int a2, int16_t *a3, _WORD *a4, int16_t *a5, int16_t *a6, char *a7)
+/* width of the part of a text that belongs to an owner of count colonies out of total */
+int16_t GetOwnerNameWidth_8F4CA(int16_t count, int16_t total, const char *text)
 {
-  int16_t v7; // si
-  int16_t v8; // edx
-  int16_t v9; // cx
-  int16_t v10; // ax
-  int16_t *result; // eax
+  int16_t textWidth = GetStringWidth_12066F(text);
+  int16_t unit = (10 * textWidth / total + 9) / 10;
+  int16_t width = unit * count;
 
-  v7 = GetStringWidth_12066F(a7);
-  strlen(a7);
-  v8 = (10 * v7 / a2 + 9) / 10;
-  v9 = GetFontHeight_122259();
-  *a3 = v8 * a1;
-  if ( v7 < (int16_t)(v8 * a1) )
-    *a3 = v7;
-  v10 = v8 + *a3;
-  *a5 = v10;
-  if ( v10 > v7 )
-    *a5 = v7;
-  *a4 = 0;
-  result = a6;
-  *a6 = v9;
-  return result;
+  return textWidth < width ? textWidth : width;
 }
 
 
@@ -836,21 +793,9 @@ LABEL_13:
 
 
 //----- (0008F625) --------------------------------------------------------
-int GetFontCurrentColors_8F625(int a1)
+void GetFontCurrentColors_8F625(uint8_t *ramp)
 {
-  int result; // eax
-  char *v3; // ebx
-  char v4; // dl
-
-  result = 0;
-  do
-  {
-    v3 = (char *)(a1 + (int16_t)result);
-    v4 = byte_1B3E7C[(int16_t)result++];
-    *v3 = v4;
-  }
-  while ( (int16_t)result < 8 );
-  return result;
+  memcpy(ramp, byte_1B3E7C, 8);
 }
 
 
@@ -909,22 +854,20 @@ void sub_8F653(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16
 
 
 //----- (0008F6DF) --------------------------------------------------------
-char CopyHString_8F6DF( unsigned int a1, char *a2)
+char CopyHString_8F6DF( int16_t a1, char *a2)
 {
   char result = 0; // al
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   strcpy(a2, GetHString_7A990(a1));
   return result;
 }
 
 
 //----- (0008F6F8) --------------------------------------------------------
-char *CopyColorRamp_8F6F8( unsigned int a1, int16_t a2, int16_t a3, char *a4)
+char *CopyColorRamp_8F6F8( int16_t a1, int16_t a2, int16_t a3, char *a4)
 {
   char *result; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   result = BuildColorRamp_8E5C5(a1, a2, a3);
   qmemcpy(a4, result, 8u);
   return result;
@@ -1037,7 +980,7 @@ int16_t sub_8F855()
 
 
 //----- (0008F8DC) --------------------------------------------------------
-char sub_8F8DC( unsigned int a1)
+char sub_8F8DC( uint16_t a1)
 {
   char v1; // ah
   _BOOL1 v2; // zf
@@ -1336,7 +1279,7 @@ int16_t sub_8FC82(
         int16_t a1, int16_t a2,
         int16_t a3, int a4, int8_t a5,
         int a6,
-        int a7, unsigned int a8,
+        int a7, uint8_t a8,
         int16_t *a9)
 {
   int16_t result; // ax
@@ -1382,7 +1325,7 @@ int16_t sub_8FC82(
 
 
 //----- (0008FD21) --------------------------------------------------------
-char *sub_8FD21(char *a1, int a2, char a3)
+char *sub_8FD21(char *a1, int8_t a2, char a3)
 {
   char *result; // eax
   int16_t v6; // kr04_4
@@ -1500,7 +1443,7 @@ int sub_8FE44(int a1, int a2)
 
 
 //----- (0008FE65) --------------------------------------------------------
-unsigned int sub_8FE65(char *a1, const char *a2)
+int16_t sub_8FE65(char *a1, const char *a2)
 {
   char *v2; // eax
 
@@ -1513,68 +1456,58 @@ unsigned int sub_8FE65(char *a1, const char *a2)
 
 
 //----- (0008FE88) --------------------------------------------------------
-void sub_8FE88(int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a7, int16_t *a8)
+/* replaces the colours from[] by to[] in a rectangle of a picture */
+void RecolorPictureRect_8FE88(int16_t x0, int16_t y0, int16_t x1, int16_t y1, const uint8_t *from, const uint8_t *to, int16_t numColors, type_flic_header *picture)
 {
-  int16_t i; // bx
-  int16_t j; // ax
-  int16_t v10; // [esp+4h] [ebp-1Ch]
-  int16_t v11; // [esp+8h] [ebp-18h]
-  _WORD *v12; // [esp+10h] [ebp-10h]
-  int16_t v13; // [esp+14h] [ebp-Ch]
-  char v14; // [esp+18h] [ebp-8h]
-  char v15; // [esp+1Ch] [ebp-4h]
+  uint8_t *pixels = (uint8_t *)picture + 16;
+  int16_t x;
+  int16_t y;
+  int16_t i;
 
-  v10 = a3;   /* wave 181: v10 saved by the prologue (push ebx) */
-  v11 = a1;   /* wave 181: v11 saved by the prologue (push eax) */
-  v13 = *a8;
-  v12 = a8 + 8;
-  while ( a2 < a4 )
+  for ( y = y0; y < y1; ++y )
   {
-    for ( i = v11; i < v10; ++i )
+    for ( x = x0; x < x1; ++x )
     {
-      v14 = 0;
-      v15 = *((_BYTE *)v12 + v13 * a2 + i);
-      for ( j = 0; j < a7 && !v14; ++j )
+      uint8_t *pixel = &pixels[picture->width * y + x];
+
+      for ( i = 0; i < numColors; ++i )
       {
-        if ( v15 == *(_BYTE *)(j + a5) )
+        if ( *pixel == from[i] )
         {
-          v14 = 1;
-          *((_BYTE *)v12 + v13 * a2 + i) = *(_BYTE *)(j + a6);
+          *pixel = to[i];
+          break;
         }
       }
     }
-    ++a2;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8F4B4 je epilog funkce */
 }
 
 
 //----- (0008FF08) --------------------------------------------------------
-void sub_8FF08( int16_t a1, int a2, int a3, int a4, int8_t a5, int8_t a6, int16_t *a7)
+/* adds a value to the colours of a picture (whole = all of it), transparent pixels stay */
+void ShiftPictureColors_8FF08(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int8_t whole, int8_t add, type_flic_header *picture)
 {
-  int16_t i; // cx
-  _BYTE *v10; // eax
-  int16_t v11; // [esp+Ch] [ebp-8h]
+  uint8_t *pixels = (uint8_t *)picture + 16;
+  int16_t x;
+  int16_t y;
 
-  v11 = *a7;
-  if ( a5 )
+  if ( whole )
   {
-    a4 = a7[1];
-    a1 = 0;
-    a2 = 0;
-    a3 = *a7;
+    x0 = 0;
+    y0 = 0;
+    x1 = picture->width;
+    y1 = picture->height;
   }
-  while ( a2 < a4 )
+  for ( y = y0; y < y1; ++y )
   {
-    for ( i = a1; i < a3; ++i )
+    for ( x = x0; x < x1; ++x )
     {
-      v10 = (char *)a7 + v11 * a2 + i + 16;
-      if ( *v10 )
-        *v10 += a6;
+      uint8_t *pixel = &pixels[picture->width * y + x];
+
+      if ( *pixel )
+        *pixel += add;
     }
-    ++a2;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8F542 je epilog funkce */
 }
 
 
@@ -1761,7 +1694,7 @@ void sub_90184( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6, 
 
 
 //----- (0009023B) --------------------------------------------------------
-int16_t sub_9023B( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a9,
+int16_t sub_9023B( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a9,
         _WORD *a10,
         int a11,
         _WORD *a12)
@@ -1890,7 +1823,7 @@ int sub_905B8( int16_t a1)
 
 
 //----- (00090605) --------------------------------------------------------
-int sub_90605( int16_t a1, int16_t a2)
+int16_t sub_90605( int16_t a1, int16_t a2)
 {
   int v3; // eax
   int v4; // ebx
@@ -1929,7 +1862,7 @@ int sub_9068F()
 
 
 //----- (0009070A) --------------------------------------------------------
-int sub_9070A( int16_t a1, int16_t a2, int a3, int a4)
+int sub_9070A( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v5; // [esp-4h] [ebp-10h]
 

@@ -571,9 +571,9 @@ void Hook150_1EAE8B(int a1)
 
 //----- (001E1A44) --------------------------------------------------------
 /* 03C3AA in sub_3C2DC: the ship behind a chain of missiles (sub_1E89BF) */
-int Hook150_1E89BF(int rec)
+int16_t Hook150_1E89BF(const type_combat_missile *missile)
 {
-  return sub_1E89BF(rec);
+  return sub_1E89BF((int)(intptr_t)missile);
 }
 
 //----- (001E2672) --------------------------------------------------------

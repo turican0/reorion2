@@ -36,7 +36,7 @@ _DWORD *sub_AF74F()
 
 
 //----- (000AF76F) --------------------------------------------------------
-int sub_AF76F( int16_t a1)
+int16_t sub_AF76F( int16_t a1)
 {
   int result; // eax
 
@@ -48,7 +48,7 @@ int sub_AF76F( int16_t a1)
 
 
 //----- (000AF7B4) --------------------------------------------------------
-int sub_AF7B4(int16_t a1, int a2, int16_t a3)
+int sub_AF7B4(int16_t a1, int16_t a2, int16_t a3)
 {
   int v3; // eax
   int16_t v4; // cx
@@ -215,7 +215,7 @@ void sub_AFBC1()
 
 
 //----- (000AFBCB) --------------------------------------------------------
-char sub_AFBCB(char *a1, int a2)
+char sub_AFBCB(char *a1, int16_t a2)
 {
   char result = 0; // al
   char v4[20]; // [esp+0h] [ebp-14h] BYREF
@@ -232,7 +232,7 @@ char sub_AFBCB(char *a1, int a2)
 
 
 //----- (000AFC6D) --------------------------------------------------------
-int GetSpecialBuildItemName_AFC6D( int a1)
+int GetSpecialBuildItemName_AFC6D( int16_t a1)
 {
   int16_t v1; // ax
   int result; // eax
@@ -341,7 +341,7 @@ void sub_AFD42(int16_t a1)
 
 
 //----- (000AFDE9) --------------------------------------------------------
-int sub_AFDE9( int a1)
+int16_t sub_AFDE9( int16_t a1)
 {
   int v2; // edx
   int16_t v3; // ax
@@ -359,7 +359,7 @@ int sub_AFDE9( int a1)
 
 
 //----- (000AFE0C) --------------------------------------------------------
-int sub_AFE0C( int a1, int a2)
+int16_t sub_AFE0C( int16_t a1, int16_t a2)
 {
   int v4; // edx
   int16_t i; // ax
@@ -391,7 +391,7 @@ int sub_AFE48(int a1, int a2)
 
 
 //----- (000AFE6E) --------------------------------------------------------
-int sub_AFE6E( int a1)
+int16_t sub_AFE6E( int16_t a1)
 {
   int result; // eax
   int16_t i; // dx
@@ -1028,7 +1028,7 @@ int64_t sub_B0BAE(int16_t *a1, int a2, char a3, uint8_t a4)
 
 
 //----- (000B0CF6) --------------------------------------------------------
-char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int a3)
+char FormatShipDesignSpecs_B0CF6(uint8_t* a1, int a2, int8_t a3)
 {
   char *v4; // eax
   int64_t v5; // rax
@@ -1417,7 +1417,7 @@ void HighlightBuildListItem_B1458()
 
 
 //----- (000B16F0) --------------------------------------------------------
-int sub_B16F0( int16_t a1)
+int16_t sub_B16F0( int16_t a1)
 {
   switch ( a1 )
   {
@@ -1650,7 +1650,7 @@ LABEL_45:
 
 
 //----- (000B1C5D) --------------------------------------------------------
-int FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
+int16_t FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
 {
   int result; // eax
   int v4; // ebx
@@ -1692,7 +1692,7 @@ int FindBuildQueueItem_B1C5D( int16_t a1, int16_t a2)
 
 
 //----- (000B1D57) --------------------------------------------------------
-int sub_B1D57( int16_t a1)
+int16_t sub_B1D57( int16_t a1)
 {
   int i; // edx
 
@@ -1889,7 +1889,7 @@ int sub_B20BD()
 
 
 //----- (000B20ED) --------------------------------------------------------
-int sub_B20ED( int a1, int a2)
+int sub_B20ED( int16_t a1, int16_t a2)
 {
   int16_t i; // cx
   int v4; // eax
@@ -1913,7 +1913,7 @@ int sub_B20ED( int a1, int a2)
 
 
 //----- (000B2150) --------------------------------------------------------
-int ShiftBuildListItems_B2150( int a1)
+int ShiftBuildListItems_B2150( int16_t a1)
 {
   int16_t i; // bx
   int v3; // eax
@@ -2063,7 +2063,7 @@ void sub_B230D_131( int16_t a1, int a2)
 
 
 //----- (000B23FA) --------------------------------------------------------
-int sub_B23FA( int a1)
+int sub_B23FA( int8_t a1)
 {
   int16_t a3;
   int16_t i; // bx

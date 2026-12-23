@@ -24,7 +24,7 @@ char sub_14C490(_DWORD *a1)
 
 
 //----- (0014C4C0) --------------------------------------------------------
-char sub_14C4C0(_DWORD *a1, unsigned int a2)
+char sub_14C4C0(_DWORD *a1, int8_t a2)
 {
   char result; // al
   _DWORD *v4; // eax
@@ -1706,7 +1706,7 @@ int sub_14DDCD(int a1)
 
 
 //----- (0014DDF3) --------------------------------------------------------
-int sub_14DDF3( unsigned int a1, char *a2, char a3, int (*a4)(_DWORD, _DWORD, _DWORD, _DWORD))
+int sub_14DDF3( int16_t a1, char *a2, char a3, int (*a4)(_DWORD, _DWORD, _DWORD, _DWORD))
 {
   int v4; // eax
 
@@ -1792,7 +1792,7 @@ int sub_14E02A(void)
 
 
 //----- (0014E069) --------------------------------------------------------
-int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
+int sub_14E069(int a1, int16_t a2, int16_t a3, uint16_t a4, int8_t a5, int16_t a6)
 {
   int v6; // ebx
   int v7; // edx
@@ -1804,9 +1804,9 @@ int sub_14E069(int a1, int a2, int a3, uint16_t a4, int a5, int16_t a6)
   int v14; // [esp+28h] [ebp-1Ch]
   int v15; // [esp+2Ch] [ebp-18h]
   uint16_t v16; // [esp+30h] [ebp-14h]
-  int v17; // [esp+34h] [ebp-10h]
+  int16_t v17; // [esp+34h] [ebp-10h]
   int16_t v18; // [esp+38h] [ebp-Ch]
-  int v20; // [esp+40h] [ebp-4h]
+  int16_t v20; // [esp+40h] [ebp-4h]
 
   v12 = (_WORD *)a1;
   v20 = a2;
@@ -2038,7 +2038,7 @@ unsigned int sub_14E6C8(void)
 
 
 //----- (0014E7F3) --------------------------------------------------------
-uint8_t *sub_14E7F3( int a1)
+uint8_t *sub_14E7F3( int16_t a1)
 {
   uint8_t *i; // [esp+0h] [ebp-Ch]
 
@@ -2052,7 +2052,7 @@ uint8_t *sub_14E7F3( int a1)
 
 
 //----- (0014E853) --------------------------------------------------------
-int sub_14E853( unsigned int a1)
+int sub_14E853( int16_t a1)
 {
   int result; // eax
   int v4; // edx
@@ -2154,7 +2154,7 @@ int sub_14EA0E(int a1)
 
 
 //----- (0014EA6E) --------------------------------------------------------
-int sub_14EA6E(int a1, int16_t a2, int a3, unsigned int a4)
+int sub_14EA6E(int a1, int16_t a2, int a3, int16_t a4)
 {
   int result = 0; // eax
 
@@ -2740,7 +2740,7 @@ int sub_14F887(int a1)
 
 
 //----- (0014F93A) --------------------------------------------------------
-uint8_t *sub_14F93A( unsigned int a1, int a2, uint8_t a3, int a4, int a5, int a6, uint16_t a7)
+uint8_t *sub_14F93A( int16_t a1, int a2, uint8_t a3, int a4, int a5, int a6, uint16_t a7)
 {
   int v7; // edx
   uint8_t *result; // eax
@@ -2915,7 +2915,7 @@ int sub_14FB47(uint8_t a1, int a2, int a3, int a4)
 
 
 //----- (0014FCB0) --------------------------------------------------------
-int sub_14FCB0( int a1)
+int sub_14FCB0( int16_t a1)
 {
   int result; // eax
   uint8_t *v2; // [esp+0h] [ebp-Ch]
@@ -2945,11 +2945,11 @@ int sub_14FCB0( int a1)
 
 
 //----- (0014FD3B) --------------------------------------------------------
-int sub_14FD3B(int a1)
+int16_t sub_14FD3B(int16_t a1)
 {
   uint8_t *v2; // [esp+0h] [ebp-10h]
   int v3; // [esp+4h] [ebp-Ch]
-  int i; // [esp+8h] [ebp-8h]
+  int16_t i; // [esp+8h] [ebp-8h]
 
   for ( i = a1 + 1; (uint16_t)i <= 0x40u; ++i )
   {
@@ -3029,7 +3029,7 @@ int sub_14FEE6(int a1)
   int v7; // [esp+3Ch] [ebp-14h]
   int v8; // [esp+44h] [ebp-Ch]
   int v9; // [esp+48h] [ebp-8h]
-  int v10; // [esp+4Ch] [ebp-4h]
+  int16_t v10; // [esp+4Ch] [ebp-4h]
 
   v7 = a1;
     v6 = fopen(a1, aRb);
@@ -4068,7 +4068,7 @@ int sub_1529B8(int a1, int a2)
   int v3; // edx
   int v4; // esi
   int v5; // eax
-  int v7 = 0; // [esp+4h] [ebp-20h]
+  uint16_t v7 = 0; // [esp+4h] [ebp-20h]
   int v8; // [esp+8h] [ebp-1Ch] BYREF
   int v9; // [esp+Ch] [ebp-18h]
 
@@ -4103,7 +4103,7 @@ int sub_152A5C(int *a1, int a2, unsigned int a3)
   char v12[14]; // [esp+0h] [ebp-64h] BYREF
   int v13; // [esp+Eh] [ebp-56h]
   int v14; // [esp+12h] [ebp-52h]
-  _DWORD v15[9]; // [esp+16h] [ebp-4Eh] BYREF
+  int v15[9]; // [esp+16h] [ebp-4Eh] BYREF
   unsigned int v16; // [esp+3Ch] [ebp-28h]
   int v17 = 0; // [esp+40h] [ebp-24h]
   unsigned int v18; // [esp+44h] [ebp-20h]
@@ -4719,7 +4719,7 @@ int sub_153610(int *a1, int a2)
 
 
 //----- (001536B8) --------------------------------------------------------
-int sub_1536B8(int *a1, int a2, unsigned int a3, int a4, unsigned int a5)
+int sub_1536B8(int *a1, int a2, int8_t a3, int a4, unsigned int a5)
 {
   int v7; // ecx
   unsigned int v8; // eax
@@ -5079,7 +5079,7 @@ char *sub_153E1B()
 
 
 //----- (00153FD7) --------------------------------------------------------
-int sub_153FD7(int a1, int a2, int a3, int a4, int a5)
+int sub_153FD7(int a1, int a2, int8_t a3, int a4, int a5)
 {
   if ( (a3 & 1) != 0 )
   {

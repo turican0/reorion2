@@ -239,7 +239,7 @@ LABEL_68:
   byte_1A7285[2 * a1] = 0;
   if ( dword_1A7454[3 * a1] > 0 )
   {
-    v21 = 63 - sub_1026CF(a1, a1);
+    v21 = 63 - GetSpyCount_1026CF(a1, a1);
     if ( dword_1AA204[a1].unknown10 > 0 && v21 > 0 )
     {
       if ( (uint8_t)byte_1A7284[2 * a1] < v40 )
@@ -440,7 +440,7 @@ int sub_CFCB6(int a1)
     while ( v15 > 0 )
     {
       v12 = --v15;
-      LOWORD(v13) = sub_1026CF(v14, v15);
+      LOWORD(v13) = GetSpyCount_1026CF(v14, v15);
       byte_1A7284[2 * v14] += v13;
     }
   }
@@ -468,7 +468,7 @@ void BuildCanBuildTable_CFEAB(type_colony *a1, int a2)
 
 //----- (000CFEDC) --------------------------------------------------------
 /* spare industry of a colony */
-int sub_CFEDC(type_colony *colony)
+int16_t sub_CFEDC(type_colony *colony)
 {
   return (int16_t)colony->netIndustry + colony->population / 8 - colony->industryConsumption;
 }
@@ -505,7 +505,7 @@ char sub_CFF02(char *a1)
 
 
 //----- (000D0036) --------------------------------------------------------
-int sub_D0036(char *a1, int a2)
+int16_t sub_D0036(char *a1, uint16_t a2)
 {
   type_player *v3; // edi
   char v4; // al

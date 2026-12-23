@@ -47,14 +47,14 @@ int DrawSaveSlotList_7D061(_WORD *a1, _WORD *a2)
   int v44; // [esp+18h] [ebp-30h]
   int v45; // [esp+1Ch] [ebp-2Ch]
   int v46; // [esp+20h] [ebp-28h]
-  int v47; // [esp+24h] [ebp-24h]
+  int16_t v47; // [esp+24h] [ebp-24h]
   int16_t v48; // [esp+28h] [ebp-20h]
-  int v49; // [esp+2Ch] [ebp-1Ch]
+  int16_t v49; // [esp+2Ch] [ebp-1Ch]
   int16_t v50; // [esp+30h] [ebp-18h]
   int16_t v51; // [esp+34h] [ebp-14h]
-  int v52; // [esp+38h] [ebp-10h]
+  int16_t v52; // [esp+38h] [ebp-10h]
   int16_t v53; // [esp+3Ch] [ebp-Ch]
-  int v54; // [esp+40h] [ebp-8h]
+  int16_t v54; // [esp+40h] [ebp-8h]
   int16_t v55; // [esp+44h] [ebp-4h]
 
   v55 = 2;
@@ -344,7 +344,7 @@ _DWORD *sub_7D892()
 
 
 //----- (0007D8F3) --------------------------------------------------------
-int sub_7D8F3( unsigned int a1, int16_t a2)
+int sub_7D8F3( uint16_t a1, int16_t a2)
 {
   int16_t v4; // ax
   uint16_t v5; // ax
@@ -1104,7 +1104,7 @@ int sub_7E514(void)
 
 
 //----- (0007E59A) --------------------------------------------------------
-int sub_7E59A(int a1, unsigned int a2)
+int16_t sub_7E59A(int a1, unsigned int a2)
 {
   int v5; // edx
   int v7; // eax
@@ -1174,7 +1174,7 @@ void GetFileDateString_7E609(int a1, _BYTE *a2)
 
 
 //----- (0007E6C1) --------------------------------------------------------
-char *sub_7E6C1( unsigned int a1, char *a2, char *a3)
+char *sub_7E6C1( uint16_t a1, char *a2, char *a3)
 {
   int16_t v4; // bx
   int16_t v5; // dx
@@ -1261,8 +1261,8 @@ void DrawSaveGameList_7E7FF(int a1, int a2, int a4)
   char v12[8]; // [esp+24h] [ebp-18h] BYREF
   int v13; // [esp+2Ch] [ebp-10h]
   int16_t v14; // [esp+30h] [ebp-Ch]
-  int v15; // [esp+34h] [ebp-8h]
-  int v16; // [esp+38h] [ebp-4h]
+  int16_t v15; // [esp+34h] [ebp-8h]
+  int16_t v16; // [esp+38h] [ebp-4h]
 
   v14 = 0;
   v16 = 0;
@@ -1703,11 +1703,11 @@ void DrawGameMenuScreen_7F206()
   int16_t v29; // ax
   _BYTE v30[28]; // [esp+0h] [ebp-3Ch] BYREF
   uint16_t v31; // [esp+1Ch] [ebp-20h]
-  int v32; // [esp+20h] [ebp-1Ch]
-  int v33; // [esp+24h] [ebp-18h]
+  int16_t v32; // [esp+20h] [ebp-1Ch]
+  int16_t v33; // [esp+24h] [ebp-18h]
   int16_t v34; // [esp+28h] [ebp-14h]
-  int v35; // [esp+2Ch] [ebp-10h]
-  int v36; // [esp+30h] [ebp-Ch]
+  int16_t v35; // [esp+2Ch] [ebp-10h]
+  int16_t v36; // [esp+30h] [ebp-Ch]
   int16_t v37; // [esp+34h] [ebp-8h]
   _BOOL1 v38; // [esp+38h] [ebp-4h]
 
@@ -1947,7 +1947,7 @@ void sub_7F701(int a1, int a2)
   int v15; // [esp+10h] [ebp-18h]
   int16_t v16; // [esp+14h] [ebp-14h]
   int16_t v17; // [esp+18h] [ebp-10h]
-  int v18; // [esp+1Ch] [ebp-Ch]
+  int16_t v18; // [esp+1Ch] [ebp-Ch]
   int16_t v19; // [esp+20h] [ebp-8h]
   int16_t v20; // [esp+24h] [ebp-4h]
 
@@ -2129,15 +2129,15 @@ void DrawGameSettingsScreen_7FA28()
   int16_t v73; // dx
   char *v74; // eax
   _BYTE v75[8]; // [esp+0h] [ebp+2h] BYREF
-  int v76; // [esp+8h] [ebp+Ah]
-  int v77; // [esp+Ch] [ebp+Eh]
-  int v78; // [esp+10h] [ebp+12h]
-  int v79; // [esp+14h] [ebp+16h]
+  int16_t v76; // [esp+8h] [ebp+Ah]
+  int16_t v77; // [esp+Ch] [ebp+Eh]
+  int16_t v78; // [esp+10h] [ebp+12h]
+  int16_t v79; // [esp+14h] [ebp+16h]
   int16_t v80; // [esp+18h] [ebp+1Ah]
   int16_t v81; // [esp+1Ch] [ebp+1Eh]
   int16_t v89; // [esp+3Ch] [ebp+3Eh]
   int16_t v91; // [esp+44h] [ebp+46h]
-  int v92; // [esp+48h] [ebp+4Ah]
+  int16_t v92; // [esp+48h] [ebp+4Ah]
   int16_t v93; // [esp+4Ch] [ebp+4Eh]
   int16_t v94; // [esp+50h] [ebp+52h]
   int16_t v95; // [esp+54h] [ebp+56h]
@@ -2640,7 +2640,7 @@ void sub_80658(char *a1)
 
 
 //----- (000806A2) --------------------------------------------------------
-int sub_806A2(char *a1, int a2)
+int sub_806A2(char *a1, int16_t a2)
 {
   int16_t v2; // cx
   int result; // eax
@@ -2798,7 +2798,7 @@ void sub_80892()
 
 
 //----- (00080918) --------------------------------------------------------
-int sub_80918( int a1)
+int sub_80918( int8_t a1)
 {
   uint8_t v2; // eax
   int result; // eax
@@ -2992,7 +2992,7 @@ char sub_80C8A( int16_t a1, int a2)
 
 
 //----- (00080DB4) --------------------------------------------------------
-int PlayMainMenuAnimation_80DB4(int a4)
+int16_t PlayMainMenuAnimation_80DB4(int a4)
 {
   int v4; // edx
   char *v5; // eax
@@ -3011,7 +3011,7 @@ int PlayMainMenuAnimation_80DB4(int a4)
   int v19 = 0; // [esp+10h] [ebp-14h]
   uint16_t v20; // [esp+14h] [ebp-10h]
   uint16_t v21; // [esp+18h] [ebp-Ch]
-  int v22; // [esp+1Ch] [ebp-8h]
+  int16_t v22; // [esp+1Ch] [ebp-8h]
   char v23; // [esp+20h] [ebp-4h]
 
   v21 = 0;
@@ -3189,7 +3189,7 @@ void sub_81147()
   _BYTE v10[8]; // [esp+18h] [ebp-1Ch] BYREF
   int16_t v11; // [esp+20h] [ebp-14h]
   uint16_t v12; // [esp+24h] [ebp-10h]
-  int v13; // [esp+28h] [ebp-Ch]
+  int16_t v13; // [esp+28h] [ebp-Ch]
   uint16_t v14; // [esp+2Ch] [ebp-8h]
   int16_t v15; // [esp+30h] [ebp-4h]
 
@@ -3807,7 +3807,7 @@ LABEL_7:
 
 
 //----- (00081CD3) --------------------------------------------------------
-int sub_81CD3( unsigned int a1, int16_t a3)
+int sub_81CD3( uint8_t a1, int16_t a3)
 {
   int16_t v3; // dx
   int16_t v4; // ax

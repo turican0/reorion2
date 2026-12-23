@@ -286,7 +286,7 @@ void sub_B9A8C()
 
 
 //----- (000B9AD7) --------------------------------------------------------
-int FindPickedColonist_B9AD7( int a1)
+int16_t FindPickedColonist_B9AD7( int16_t a1)
 {
   int result; // eax
   type_colony *v3; // edx
@@ -304,7 +304,7 @@ int FindPickedColonist_B9AD7( int a1)
 
 
 //----- (000B9B0F) --------------------------------------------------------
-int sub_B9B0F( int a1)
+int16_t sub_B9B0F( int16_t a1)
 {
   int v2; // edx
   int16_t i; // ax
@@ -460,7 +460,7 @@ int64_t sub_B9DA2( int16_t a1, int16_t a2, int a3)
 
 
 //----- (000B9E94) --------------------------------------------------------
-char MovePickedColonists_B9E94( int a1, int16_t a2)
+char MovePickedColonists_B9E94( int16_t a1, int16_t a2)
 {
   int16_t v1; // edi
   int v2; // eax
@@ -536,7 +536,6 @@ char MovePickedColonists_B9E94( int a1, int16_t a2)
 
   v57 = a1;   /* wave 181: v57 saved by the prologue (push eax) */
   v56 = a2;   /* wave 182: push edx - the target job (-1 = none) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v72 = 0;
   v1 = 0;
   if ( a1 < 0 )
@@ -843,7 +842,7 @@ char sub_BA5DA_131( int16_t a1, int16_t a2, int16_t a3)
 
 
 //----- (000BA8BF) --------------------------------------------------------
-int sub_BA8BF( int a1)
+int16_t sub_BA8BF( int16_t a1)
 {
   int v2; // edx
   int16_t i; // ax
@@ -861,7 +860,7 @@ int sub_BA8BF( int a1)
 
 
 //----- (000BA90B) --------------------------------------------------------
-int sub_BA90B( int16_t a1, int a2, int16_t a3, int16_t a4)
+int sub_BA90B( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t *v5; // esi
 
@@ -874,7 +873,7 @@ int sub_BA90B( int16_t a1, int a2, int16_t a3, int16_t a4)
 
 
 //----- (000BA96D) --------------------------------------------------------
-int sub_BA96D( int a1)
+int16_t sub_BA96D( int16_t a1)
 {
   int16_t v2; // dx
   int result; // eax
@@ -909,7 +908,7 @@ int RemoveEmptyBuildQueueItems_BA9A5( int16_t a1)
 
 
 //----- (000BA9EC) --------------------------------------------------------
-int RemoveBuildQueueItem_BA9EC( int a1, int a2)
+int RemoveBuildQueueItem_BA9EC( int16_t a1, int a2)
 {
   int v3; // eax
   int result; // eax
@@ -926,10 +925,9 @@ int RemoveBuildQueueItem_BA9EC( int a1, int a2)
 
 
 //----- (000BAA3B) --------------------------------------------------------
-void PurgeColonyBuildQueue_BAA3B( int a1)
+void PurgeColonyBuildQueue_BAA3B( int16_t a1)
 {
   RemoveEmptyBuildQueueItems_BA9A5(a1);
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   while ( colonies_192B18[a1].buildQueue[0] == -10 )
     RemoveBuildQueueItem_BA9EC(a1, 0);
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xBA9E8 je epilog funkce */
@@ -962,7 +960,7 @@ int sub_BAAC5( int16_t a1, int16_t a2, int16_t a3)
   int16_t v8; // si
   char v9; // bl
   _BYTE v12[32]; // [esp+8h] [ebp-24h] BYREF
-  int v13; // [esp+28h] [ebp-4h]
+  int16_t v13; // [esp+28h] [ebp-4h]
 
   v3 = a3;
   qmemcpy(v12, &byte_BA6FB, 0x1Fu);
@@ -1213,7 +1211,7 @@ int SetColonyShadowFont_BAEFE()
 
 
 //----- (000BAF3C) --------------------------------------------------------
-void SetPlayerColorFont_BAF3C( unsigned int a1, unsigned int a2)
+void SetPlayerColorFont_BAF3C( int8_t a1, uint8_t a2)
 {
   SetFontEffectColors_120DED(80, 80);
   SetFontStyleShadow_120CCB(a1, (int)&unk_182C56 + 8 * players_197F98[a2].color);
@@ -1223,7 +1221,7 @@ void SetPlayerColorFont_BAF3C( unsigned int a1, unsigned int a2)
 
 
 //----- (000BAF84) --------------------------------------------------------
-int sub_BAF84( unsigned int a1, unsigned int a2)
+int sub_BAF84( uint8_t a1, int8_t a2)
 {
   void *v4; // edx
 
@@ -1239,7 +1237,7 @@ int sub_BAF84( unsigned int a1, unsigned int a2)
 
 
 //----- (000BAFC9) --------------------------------------------------------
-void sub_BAFC9( unsigned int a1, int a2)
+void sub_BAFC9( int8_t a1, uint8_t a2)
 {
   void *v3; // edx
 
@@ -1272,7 +1270,7 @@ LABEL_8:
 
 
 //----- (000BB012) --------------------------------------------------------
-int sub_BB012( unsigned int a1, unsigned int a2)
+int sub_BB012( uint8_t a1, uint8_t a2)
 {
   char *v3; // edx
 
@@ -1285,7 +1283,7 @@ int sub_BB012( unsigned int a1, unsigned int a2)
 
 
 //----- (000BB04E) --------------------------------------------------------
-int SetColonyFont_BB04E( unsigned int a1)
+int SetColonyFont_BB04E( uint8_t a1)
 {
   SetFontEffectColors_120DED(80, 80);
   SetFontStyleShadow_120CCB(a1, &unk_182C2E);
@@ -1331,9 +1329,8 @@ int sub_BB0C4()
 
 
 //----- (000BB0F0) --------------------------------------------------------
-int GetJobName_BB0F0( unsigned int a1)
+int GetJobName_BB0F0( int16_t a1)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( !a1 )
     return GetEString_CDF5C(291);
   if ( a1 <= 1u )
@@ -1343,7 +1340,7 @@ int GetJobName_BB0F0( unsigned int a1)
 
 
 //----- (000BB121) --------------------------------------------------------
-int sub_BB121( int a1)
+int sub_BB121( int8_t a1)
 {
   if ( a1 )
     return GetEString_CDF5C(598);
@@ -1566,13 +1563,12 @@ int sub_BB53E(int16_t a1)
 
 
 //----- (000BB54D) --------------------------------------------------------
-int GetColonistPicture_BB54D( int16_t a1, unsigned int a2, int16_t a3)
+int GetColonistPicture_BB54D( int16_t a1, int16_t a2, int16_t a3)
 {
   int v3; // edx
   int v4; // eax
   int v6; // edx
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 == 2 )
   {
     v3 = lbxCachePool_193174;
@@ -1655,7 +1651,7 @@ int sub_BB670( int16_t a1, int16_t a2)
 
 
 //----- (000BB695) --------------------------------------------------------
-int GetTroopTypeName_BB695( int a1, int16_t a2)
+int GetTroopTypeName_BB695( int16_t a1, int16_t a2)
 {
   int result; // eax
 
@@ -1688,7 +1684,7 @@ int GetTroopTypeName_BB695( int a1, int16_t a2)
 
 
 //----- (000BB723) --------------------------------------------------------
-int GetJobIcon_BB723( int a1, int16_t a2, int16_t a3)
+int GetJobIcon_BB723( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // ax
   int16_t v5; // si
@@ -1974,11 +1970,10 @@ int sub_BBB9F( int16_t a1)
 
 
 //----- (000BBBBA) --------------------------------------------------------
-int sub_BBBBA( unsigned int a1)
+int16_t sub_BBBBA( int16_t a1)
 {
   int v1; // edx
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v1 = -1;
   if ( a1 >= 0xEu )
   {
@@ -2014,7 +2009,7 @@ int sub_BBC16()
 
 
 //----- (000BBC46) --------------------------------------------------------
-int sub_BBC46( int16_t a1, int16_t a2, int a3)
+int sub_BBC46( int16_t a1, int16_t a2, int8_t a3)
 {
   int v3; // edx
 
@@ -2032,7 +2027,7 @@ int sub_BBC46( int16_t a1, int16_t a2, int a3)
    tedy BERE tri registrove argumenty (eax/dx/bl) a VRACI ukazatel na sprite.
    IDA z ni udelala `void ... { JUMPOUT }`, v portu NO-OP. Proti sub_BBC46 se
    lisi jen konstantou: 8 misto 0 a 35 (23h) misto 27 (1Bh). */
-int sub_BBC6F( int a1, int a2, int a3)
+int sub_BBC6F( int a1, int a2, int8_t a3)
 {
   int v3; // edx
 
@@ -2049,7 +2044,7 @@ int sub_BBC6F( int a1, int a2, int a3)
    volanim sub_BBC6F, tedy tri registrove argumenty se predavaji dal, a
    `mov esi, eax` za nim, tedy se pouziva navratova hodnota. IDA nechala
    `sub_BBC6F();` a `v1 = v0;` s neinicializovanym v0. */
-int sub_BBC8B( int16_t a1, int16_t a2, int a3)
+int sub_BBC8B( int16_t a1, int16_t a2, int8_t a3)
 {
   int16_t *v1; // esi
 
@@ -2206,7 +2201,7 @@ void sub_BBDC9()
 
 
 //----- (000BBF5E) --------------------------------------------------------
-int sub_BBF5E()
+int16_t sub_BBF5E()
 {
   int v0; // edx
   int16_t v1; // bx
@@ -2277,7 +2272,7 @@ int sub_BBFAE(int result, _WORD *a2, int16_t *a3)
 
 
 //----- (000BC05E) --------------------------------------------------------
-int sub_BC05E( int16_t a1, int16_t a2, int a3, int a4)
+int sub_BC05E( int16_t a1, int16_t a2, int16_t a3, uint8_t a4)
 {
   int16_t v6; // ax
   int16_t v7; // edi
@@ -2707,14 +2702,14 @@ void sub_BC811( int16_t a1, int16_t a2)
 
 
 //----- (000BC866) --------------------------------------------------------
-int sub_BC866(int a1, int a2, int a3)
+int16_t sub_BC866(int a1, int a2, int a3)
 {
   return (dword_182E2C[14 * a1 + 14 + 2 * a2 + a3] + dword_182E24[14 * a1 + 2 * a2 + a3]) / 2;
 }
 
 
 //----- (000BC8A6) --------------------------------------------------------
-int sub_BC8A6(int a1, int a2)
+int16_t sub_BC8A6(int16_t a1, int a2)
 {
   int v3; // eax
 
@@ -2761,7 +2756,7 @@ void sub_BC928()
 
 
 //----- (000BC932) --------------------------------------------------------
-char sub_BC932( int a1)
+char sub_BC932( int16_t a1)
 {
   int16_t i; // ax
   type_colony *v4; // edx
@@ -2779,7 +2774,7 @@ char sub_BC932( int a1)
 
 
 //----- (000BC972) --------------------------------------------------------
-int16_t sub_BC972( int a1, int a2, int a3, int a4, int16_t a6)
+int16_t sub_BC972( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a6)
 {
   int16_t i; // bx
   int16_t v8; // ax
@@ -2810,7 +2805,7 @@ int16_t sub_BC972( int a1, int a2, int a3, int a4, int16_t a6)
 
 
 //----- (000BCACF) --------------------------------------------------------
-int GetColonistKind_BCACF( int16_t a1, int16_t a2)
+uint16_t GetColonistKind_BCACF( int16_t a1, int16_t a2)
 {
   int v2; // eax
 
@@ -2843,7 +2838,7 @@ int sub_BCB07(int16_t a1)
 
 
 //----- (000BCB4B) --------------------------------------------------------
-int sub_BCB4B( int a1)
+int sub_BCB4B( int16_t a1)
 {
   return sub_B4EF6(
            curColony_19F7A8,
@@ -2862,7 +2857,7 @@ int sub_BCB4B( int a1)
 
 //----- (000BCBA0) --------------------------------------------------------
 /* wave 182: jumps into the tail of sub_BCB4B - sub_B4EF6 with ebx = 3 */
-int sub_BCBA0(int16_t a1)
+int16_t sub_BCBA0(int16_t a1)
 {
   return sub_B4EF6(
            curColony_19F7A8,
@@ -2881,7 +2876,7 @@ int sub_BCBA0(int16_t a1)
 
 //----- (000BCBE6) --------------------------------------------------------
 /* wave 182: jumps into the tail of sub_BCB4B - sub_B4EF6 with ebx = 4 */
-int sub_BCBE6(int16_t a1)
+int16_t sub_BCBE6(int16_t a1)
 {
   word_182AB7 = curColony_19F7A8;
   return sub_B4EF6(
@@ -2922,7 +2917,7 @@ int sub_BCC3D()
 
 
 //----- (000BCC6D) --------------------------------------------------------
-int sub_BCC6D( int a1)
+int sub_BCC6D( int16_t a1)
 {
   _BYTE *v2; // eax
   int16_t v3; // dx
@@ -3520,7 +3515,7 @@ int sub_BD947( int16_t a1)
 
 
 //----- (000BD988) --------------------------------------------------------
-int sub_BD988( int16_t a1, int a2, int16_t a3, int16_t a4, int16_t a5)
+int sub_BD988( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t *v5; // edi
   int16_t v6; // si
@@ -3556,7 +3551,7 @@ void sub_BDA57()
 
 
 //----- (000BDAB4) --------------------------------------------------------
-void sub_BDAB4( int a1, int a2, int16_t a3)
+void sub_BDAB4( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // ax
   int16_t *v5; // ebx
@@ -3602,7 +3597,7 @@ void sub_BDB79( int16_t a1)
 
 
 //----- (000BDBB9) --------------------------------------------------------
-int sub_BDBB9( int16_t a1, int16_t a2)
+int16_t sub_BDBB9( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   int16_t v3; // cx
@@ -3656,7 +3651,7 @@ int sub_BDC18( int16_t a1, int16_t a2)
 
 
 //----- (000BDC93) --------------------------------------------------------
-int GetColonyBuildTurns_BDC93( int16_t a1)
+int16_t GetColonyBuildTurns_BDC93( int16_t a1)
 {
   int v1; // edx
   int result; // eax
@@ -3929,12 +3924,11 @@ int16_t ConfirmDestroyBuilding_BE09C(int16_t *a1, _WORD *a2)
 
 
 //----- (000BE271) --------------------------------------------------------
-void sub_BE271( int16_t a1, int16_t a2, unsigned int a3)
+void sub_BE271( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v3; // ax
   int16_t *v4; // esi
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v3 = sub_BBBBA(a3);
   v4 = (int16_t *)sub_BBB9F(v3);
   CreateBlankPicture_12D8F5(120, 120, dword_19DD8C);
@@ -4029,7 +4023,7 @@ unsigned int sub_BE44A()
   _BYTE *v5; // eax
   _BYTE v6[72]; // [esp+0h] [ebp-50h] BYREF
   int v7; // [esp+48h] [ebp-8h]
-  int v8; // [esp+4Ch] [ebp-4h]
+  int16_t v8; // [esp+4Ch] [ebp-4h]
 
   qmemcpy(v6, dword_BA784, sizeof(v6));
   for ( i = 70; i != -2; i -= 2 )
@@ -4947,7 +4941,7 @@ char sub_BF802(int16_t *a1, int16_t *a2)
     {
       if ( byte_182AC8 == 2 )
       {
-        FormatColonyInfo_CA16D(word_182ACC, (int)v14);
+        FormatColonyInfo_CA16D(word_182ACC, (char *)v14);
         byte_182AC8 = 0;
         word_182ACC = -1;
         sub_C5B5F((int)v14);
@@ -5334,7 +5328,7 @@ LABEL_4:
 
 
 //----- (000C01FC) --------------------------------------------------------
-int sub_C01FC(int result, int16_t a2)
+int16_t sub_C01FC(int result, int16_t a2)
 {
   int16_t v2; // bx
   type_colony *v4; // edx
@@ -5897,13 +5891,13 @@ int sub_C0DBC(int16_t a1)
 
 
 //----- (000C0E1D) --------------------------------------------------------
-void sub_C0E1D( int a1, int16_t a2, int a3)
+void sub_C0E1D( int16_t a1, int16_t a2, int16_t a3)
 {
   int v4; // eax
   int v5; // eax
   _BYTE v6[2000]; // [esp+0h] [ebp-7D8h] BYREF
   int v7; // [esp+7D0h] [ebp-8h]
-  int v8; // [esp+7D4h] [ebp-4h]
+  int16_t v8; // [esp+7D4h] [ebp-4h]
 
   v8 = a3;
   SetFontStyleShadow_120CCB(1, &unk_182C2E);
@@ -5913,7 +5907,7 @@ void sub_C0E1D( int a1, int16_t a2, int a3)
   v7 = a1;
   v5 = LoadColonyGraphic_BBA8E(14);
   FlicDraw_12A478(a1, a2, v5);
-  FormatColonyInfo_CA16D(a3, (int)v6);
+  FormatColonyInfo_CA16D(a3, (char *)v6);
   /* wave 182: 0xC0ECA - esi = a1, edi = a2 */
   sub_1031AA((int16_t)(a1 + 14), (int16_t)(a2 + 45), 154, 140, (int)v6, 0);
 }

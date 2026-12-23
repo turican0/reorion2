@@ -22,20 +22,13 @@ int StrUpper_132F5C(int a1)
 
 
 //----- (00132FCD) --------------------------------------------------------
-int StrLower_132FCD(int a1)
+void StrLower_132FCD(char *text)
 {
-  int result; // eax
-  int i; // [esp+4h] [ebp-4h]
-
-  for ( i = 0; ; ++i )
+  for ( ; *text; ++text )
   {
-    result = i + a1;
-    if ( !*(_BYTE *)(i + a1) )
-      break;
-    if ( *(uint8_t *)(i + a1) >= 0x41u && *(uint8_t *)(i + a1) <= 0x5Au )
-      *(_BYTE *)(i + a1) += 32;
+    if ( *text >= 'A' && *text <= 'Z' )
+      *text += 32;
   }
-  return result;
 }
 
 
@@ -109,7 +102,7 @@ char SwapByte_133154(char *a1, char *a2)
 
 
 //----- (001331D2) --------------------------------------------------------
-_BYTE *RemoveArrayItem_1331D2( int a1, int a2, int a3, int a4)
+_BYTE *RemoveArrayItem_1331D2( int16_t a1, int a2, int a3, int a4)
 {
   _BYTE *result; // eax
 
@@ -228,7 +221,7 @@ char sub_13372A()
 
 
 //----- (001338C9) --------------------------------------------------------
-int sub_1338C9( unsigned int a1, unsigned int a2, unsigned int a3)
+int8_t sub_1338C9( int8_t a1, int8_t a2, int8_t a3)
 {
   int v4; // [esp+200h] [ebp-60h]
   int v5; // [esp+204h] [ebp-5Ch]

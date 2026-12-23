@@ -535,7 +535,7 @@ void sub_F74CD( char a1)
 
 
 //----- (000F79F6) --------------------------------------------------------
-char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int a3)
+char DecodeNetBroadcast_F79F6(char *a1, int16_t *a2, int8_t a3)
 {
   int16_t *v3; // edi
   char *v6; // esi
@@ -1470,7 +1470,7 @@ void sub_F8C8E(char *a1)
 
 
 //----- (000F8F98) --------------------------------------------------------
-void sub_F8F98(int16_t a1, int a2, int a3, int a4, int a5)
+void sub_F8F98(int16_t a1, int16_t a2, int a3, int a4, int a5)
 {
   type_star *v5; // ebx
   int v6; // edx
@@ -1749,7 +1749,7 @@ void sub_F93E3(char *a1)
 
 
 //----- (000F9711) --------------------------------------------------------
-int sub_F9711(int a1, int a2, int a3)
+int sub_F9711(int a1, int16_t a2, int16_t a3)
 {
   _DWORD v4[3]; // [esp+0h] [ebp-Ch] BYREF
 
@@ -1763,7 +1763,7 @@ int sub_F9711(int a1, int a2, int a3)
 
 
 //----- (000F975C) --------------------------------------------------------
-void AddRelationEventOrSend_F975C(int16_t points, int16_t player, int16_t judge, int16_t event, int place, int16_t item)
+void AddRelationEventOrSend_F975C(int16_t points, int16_t player, int16_t judge, int16_t event, int16_t place, int16_t item)
 {
   int16_t message[6];
 
@@ -1783,7 +1783,7 @@ void AddRelationEventOrSend_F975C(int16_t points, int16_t player, int16_t judge,
 
 
 //----- (000F97CD) --------------------------------------------------------
-_DWORD *sub_F97CD(int a1, int a2, int a3, int a4, int a5, int a6)
+_DWORD *sub_F97CD(int a1, int16_t a2, int a3, int a4, int a5, int a6)
 {
   char *v6; // eax
   int v8; // edx
@@ -2453,7 +2453,7 @@ char sub_FA5B9()
 
 
 //----- (000FA5C6) --------------------------------------------------------
-int sub_FA5C6()
+int16_t sub_FA5C6()
 {
   return byte_1AB04A;
 }
@@ -2917,7 +2917,7 @@ char sub_FAC85(void)
 
 
 //----- (000FAE80) --------------------------------------------------------
-int sub_FAE80(void)
+int8_t sub_FAE80(void)
 {
   int v4; // ebx
   int64_t v5; // rax
@@ -3677,7 +3677,7 @@ char sub_FB7E5(int16_t *a1)
 
 
 //----- (000FBE75) --------------------------------------------------------
-_BOOL1 sub_FBE75( unsigned int a1)
+_BOOL1 sub_FBE75( uint8_t a1)
 {
   _BYTE v3[4]; // [esp+0h] [ebp-4h] BYREF
 
@@ -3710,7 +3710,7 @@ _BOOL1 sub_FBEE1( uint8_t a1)
 
 
 //----- (000FBF76) --------------------------------------------------------
-int sub_FBF76( unsigned int a1)
+int sub_FBF76( uint8_t a1)
 {
   _BYTE v2[4]; // [esp+0h] [ebp-4h] BYREF
 
@@ -4159,7 +4159,7 @@ int sub_FC734()
 
 
 //----- (000FC7AC) --------------------------------------------------------
-unsigned int sub_FC7AC( int a1, int a2)
+unsigned int sub_FC7AC( int16_t a1, int16_t a2)
 {
   unsigned int v3; // ebx
   int v4; // ecx
@@ -4187,7 +4187,7 @@ static int sub_FC845_body(int a1, unsigned int a2);
 
 /* 1.50 0FC872, 0FD194: sub_1E410C / 1E4118 - between two human players the low byte of the result
    becomes (result == 0) */
-int sub_FC845(int a1, unsigned int a2)
+int sub_FC845(int16_t a1, int16_t a2)
 {
   int r;
 
@@ -4657,7 +4657,7 @@ LABEL_32:
 
 
 //----- (000FD199) --------------------------------------------------------
-int sub_FD199( int16_t a1, int a2)
+int16_t sub_FD199( int16_t a1, int16_t a2)
 {
   int v2; // edx
   uint16_t v3; // bx
@@ -4742,7 +4742,7 @@ _BOOL1 sub_FD2F9(_BYTE *a1)
 
 
 //----- (000FD335) --------------------------------------------------------
-int sub_FD335( int a1)
+int16_t sub_FD335( int16_t a1)
 {
   int v2; // edi
   unsigned int v4; // esi
@@ -4768,7 +4768,6 @@ int sub_FD335( int a1)
   char v27; // [esp+6C0h] [ebp-4h]
 
   v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v25 = 0;
   v23 = &players_197F98[a1];
   v26 = sub_FD2F9((_BYTE *)v23);
@@ -5034,7 +5033,7 @@ int sub_FD846(int result)
 
 
 //----- (000FD875) --------------------------------------------------------
-char sub_FD875(int a1, int a2)
+char sub_FD875(int a1, int16_t a2)
 {
   char v2; // bl
   char result; // al
@@ -5099,7 +5098,7 @@ char sub_FD8ED( int a1, int a2)
 
 
 //----- (000FD911) --------------------------------------------------------
-char sub_FD911( int16_t a1, int a2)
+char sub_FD911( int16_t a1, int16_t a2)
 {
   char v4; // dl
   type_player *v5; // eax
@@ -5123,7 +5122,7 @@ char sub_FD911( int16_t a1, int a2)
 
 //----- (000FD95A) --------------------------------------------------------
 /* wave 183: returns al (FD989 = 0, FDA38 = 1), the event chain sub_FE63E stops on 1 */
-char sub_FD95A(int16_t a1, int a2)
+char sub_FD95A(int16_t a1, int8_t a2)
 {
   uint8_t* v2; // ebx
   char v3; // al
@@ -5168,7 +5167,7 @@ char sub_FD95A(int16_t a1, int a2)
 
 
 //----- (000FDA3F) --------------------------------------------------------
-char *sub_FDA3F( int a1, int a2)
+char *sub_FDA3F( int16_t a1, int16_t a2)
 {
   int16_t v4; // dx
   int v5; // eax
@@ -5198,7 +5197,7 @@ char *sub_FDA3F( int a1, int a2)
 
 
 //----- (000FDAA7) --------------------------------------------------------
-unsigned int sub_FDAA7( int a1, int a2, int a3, int a4)
+unsigned int sub_FDAA7( int16_t a1, int16_t a2, int16_t a3, int8_t a4)
 {
   unsigned int result; // eax
   int16_t v6; // di
@@ -5246,7 +5245,7 @@ char sub_FDB01( int16_t a1, int a2)
   _BYTE v22[200]; // [esp+4h] [ebp-196h] BYREF
   _BYTE v23[200]; // [esp+CCh] [ebp-CEh] BYREF
   _BYTE v24[100]; // [esp+194h] [ebp-6h] BYREF
-  int v25; // [esp+1F8h] [ebp+5Eh]
+  int16_t v25; // [esp+1F8h] [ebp+5Eh]
   uint8_t* v26; // [esp+1FCh] [ebp+62h]
   unsigned int v27; // [esp+200h] [ebp+66h]
   uint8_t* v28; // [esp+204h] [ebp+6Ah]
@@ -5467,7 +5466,7 @@ char sub_FDF93( int a1, uint8_t a2)
 
 
 //----- (000FE02C) --------------------------------------------------------
-char sub_FE02C( int a1, int a2, int16_t *a3)
+char sub_FE02C( int16_t a1, int8_t a2, int16_t *a3)
 {
   type_colony *v5; // edx
   unsigned int v6; // ebx
@@ -5515,7 +5514,7 @@ char sub_FE02C( int a1, int a2, int16_t *a3)
 /* wave 183: returns ch (FE24A mov al, ch) = 4 when the TURN SUMMARY is due -
    the event chain in sub_FE63E stops on it; void let sub_FE02C open the
    colony screen over dispatcher state 40. */
-char sub_FE0EA( int a1, int a2)
+char sub_FE0EA( int16_t a1, int8_t a2)
 {
   int v3; // esi
   _BOOL1 v4 = 0; // dh
@@ -5604,7 +5603,7 @@ LABEL_23:
 
 
 //----- (000FE251) --------------------------------------------------------
-char sub_FE251(int16_t a1, int a2)
+char sub_FE251(int16_t a1, int8_t a2)
 {
   int v3; // ecx
   int v4; // esi
@@ -5638,7 +5637,7 @@ char sub_FE251(int16_t a1, int a2)
 
 
 //----- (000FE2E8) --------------------------------------------------------
-char sub_FE2E8( int16_t a1, int a2)
+char sub_FE2E8( int16_t a1, int8_t a2)
 {
   int v3; // ebx
   char result; // al
@@ -5660,7 +5659,7 @@ char sub_FE2E8( int16_t a1, int a2)
 
 
 //----- (000FE31F) --------------------------------------------------------
-char sub_FE31F( int16_t a1, int a2)
+char sub_FE31F( int16_t a1, int8_t a2)
 {
   type_player *v4; // eax
   char v5; // bl

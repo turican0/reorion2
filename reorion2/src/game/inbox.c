@@ -5,8 +5,8 @@
 
 //----- (00090C4F) --------------------------------------------------------
 void DrawGalaxyMinimap_90C4F(
-        int a1, int16_t a2, int a3, int a4, int a5, int a6, int a7, int16_t a8,
-        int a9, int a10, int16_t a11, int a12)
+        int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8,
+        int16_t a9, int16_t a10, int16_t a11, int16_t a12)
 {
   int i; // eax
   char v13; // dl
@@ -41,7 +41,7 @@ void DrawGalaxyMinimap_90C4F(
   int v42; // [esp+34h] [ebp-10h]
   int16_t v43; // [esp+38h] [ebp-Ch]
   int16_t v44; // [esp+3Ch] [ebp-8h]
-  int v45; // [esp+40h] [ebp-4h]
+  int16_t v45; // [esp+40h] [ebp-4h]
 
   v45 = a1;
   v41 = 1000;
@@ -279,7 +279,7 @@ _WORD *sub_91151( int16_t a1, int16_t a2, uint16_t a3, int16_t a4, int16_t a5, _
 
 
 //----- (000911D5) --------------------------------------------------------
-int sub_911D5( int16_t a1, uint16_t a2, int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8,
+int sub_911D5( int16_t a1, uint16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8,
         _WORD *a9,
         _WORD *a10)
 {
@@ -327,7 +327,7 @@ int sub_911D5( int16_t a1, uint16_t a2, int a3, int16_t a4, int16_t a5, int16_t 
 
 
 //----- (0009128C) --------------------------------------------------------
-void sub_9128C( int a1)
+void sub_9128C( int16_t a1)
 {
   int16_t v2; // bx
   int16_t i; // ax
@@ -388,7 +388,7 @@ LABEL_6:
 
 
 //----- (00091349) --------------------------------------------------------
-int16_t sub_91349( int16_t a1, int a2, int a3)
+int16_t sub_91349( int16_t a1, int16_t a2, int a3)
 {
   int16_t v4; // cx
   int16_t v5; // si
@@ -660,7 +660,7 @@ int sub_9191D()
 
 
 //----- (00091999) --------------------------------------------------------
-int sub_91999( int16_t a1)
+int8_t sub_91999( int16_t a1)
 {
   int v1; // eax
 
@@ -931,7 +931,7 @@ int InboxScreen_91BD4(void)
 
 
 //----- (00091F14) --------------------------------------------------------
-char sub_91F14(char *a1, int16_t a2, int a3, char *a4, int16_t a5, int16_t a6, int8_t a7)
+char sub_91F14(char *a1, int16_t a2, int16_t a3, char *a4, int16_t a5, int16_t a6, int8_t a7)
 {
   int16_t v7; // ax
   int v8; // ebx

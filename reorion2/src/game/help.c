@@ -107,7 +107,7 @@ void sub_6F95F(int a1)
 
 
 //----- (0006F9BD) --------------------------------------------------------
-void sub_6F9BD(int a1, int a2)
+void sub_6F9BD(int a1, int16_t a2)
 {
   int16_t v2; // bx
   int16_t v3; // si
@@ -281,7 +281,7 @@ void sub_6FC59(int16_t a1, int a2)
 
 
 //----- (0006FC7E) --------------------------------------------------------
-int sub_6FC7E(int result, int a2, int a3, int a4)
+int sub_6FC7E(int result, int16_t a2, int16_t a3, int16_t a4)
 {
   int v4; // esi
   int16_t i; // dx

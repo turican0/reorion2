@@ -285,7 +285,7 @@ LABEL_62:
 
 
 //----- (000A26E3) --------------------------------------------------------
-int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t *a6, int16_t *a7, int a8)
+int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t *a6, int16_t *a7, int8_t a8)
 {
   int16_t v8; // edx
   int16_t v9; // eax
@@ -336,7 +336,7 @@ int16_t DrawFleetDescription_A26E3(int16_t a1, int16_t a2, int16_t a3, int16_t a
   int16_t v54; // [esp+130h] [ebp+42h] BYREF
   int16_t v55; // [esp+134h] [ebp+46h] BYREF
   int16_t v56; // [esp+138h] [ebp+4Ah] BYREF
-  int v57; // [esp+13Ch] [ebp+4Eh]
+  int16_t v57; // [esp+13Ch] [ebp+4Eh]
   int v58; // [esp+140h] [ebp+52h]
   int16_t v59; // [esp+144h] [ebp+56h] BYREF
   int16_t v60; // [esp+148h] [ebp+5Ah]
@@ -758,7 +758,7 @@ void sub_A30FD( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
 
 
 //----- (000A31DA) --------------------------------------------------------
-void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8, int16_t a9)
 {
   int16_t v9; // di
   char *v10; // eax
@@ -802,7 +802,7 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   char *v48; // [esp-4h] [ebp-DAh]
   type_star *v49; // [esp-4h] [ebp-DAh]
   int16_t v50; // [esp+0h] [ebp-D6h]
-  int v51; // [esp+0h] [ebp-D6h]
+  int16_t v51; // [esp+0h] [ebp-D6h]
   int v52; // [esp+4h] [ebp-D2h] BYREF
   int v53; // [esp+8h] [ebp-CEh]
   int v54; // [esp+Ch] [ebp-CAh]
@@ -823,11 +823,11 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int v69; // [esp+64h] [ebp-72h]
   char v70[80]; // [esp+68h] [ebp-6Eh] BYREF
   _BYTE v71[8]; // [esp+B8h] [ebp-1Eh] BYREF
-  int v72; // [esp+C0h] [ebp-16h]
+  int16_t v72; // [esp+C0h] [ebp-16h]
   int16_t v73; // [esp+C4h] [ebp-12h]
-  int v74; // [esp+C8h] [ebp-Eh]
-  int v75; // [esp+CCh] [ebp-Ah]
-  int v76; // [esp+D0h] [ebp-6h]
+  int16_t v74; // [esp+C8h] [ebp-Eh]
+  int16_t v75; // [esp+CCh] [ebp-Ah]
+  int16_t v76; // [esp+D0h] [ebp-6h]
   int v77; // [esp+D4h] [ebp-2h]
   int v78; // [esp+D8h] [ebp+2h]
   int v79; // [esp+DCh] [ebp+6h]
@@ -837,21 +837,21 @@ void DrawStarSystemInfo_A31DA(int16_t a1, char a2, int a3, int a4, int a5, int a
   int16_t v83; // [esp+ECh] [ebp+16h]
   int16_t v85; // [esp+F4h] [ebp+1Eh]
   int16_t v87; // [esp+FCh] [ebp+26h]
-  int v88; // [esp+100h] [ebp+2Ah]
+  int16_t v88; // [esp+100h] [ebp+2Ah]
   int16_t v89; // [esp+104h] [ebp+2Eh]
-  int v90; // [esp+108h] [ebp+32h]
+  int16_t v90; // [esp+108h] [ebp+32h]
   int16_t v91; // [esp+10Ch] [ebp+36h]
   int16_t v92; // [esp+110h] [ebp+3Ah]
   int16_t v93; // [esp+114h] [ebp+3Eh]
   int16_t v94; // [esp+118h] [ebp+42h]
   int v95; // [esp+11Ch] [ebp+46h] BYREF
   int v96; // [esp+120h] [ebp+4Ah] BYREF
-  int v97; // [esp+124h] [ebp+4Eh]
+  int16_t v97; // [esp+124h] [ebp+4Eh]
   int v98; // [esp+128h] [ebp+52h]
   _BYTE v99[4]; // [esp+12Ch] [ebp+56h] BYREF
   _BYTE v100[4]; // [esp+130h] [ebp+5Ah] BYREF
   int16_t v101; // [esp+134h] [ebp+5Eh]
-  int v102; // [esp+138h] [ebp+62h]
+  int16_t v102; // [esp+138h] [ebp+62h]
   int16_t v103; // [esp+13Ch] [ebp+66h]
   char v104; // [esp+140h] [ebp+6Ah]
 
@@ -1090,7 +1090,7 @@ LABEL_29:
 
 
 //----- (000A3A15) --------------------------------------------------------
-int sub_A3A15( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5)
+int sub_A3A15( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v6; // cx
   int v7; // edx
@@ -1159,7 +1159,7 @@ int sub_A3A15( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5)
 
 
 //----- (000A3BC4) --------------------------------------------------------
-void sub_A3BC4(int16_t a1, int a2, int16_t a3, int a4, int a5, int16_t a6)
+void sub_A3BC4(int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a6)
 {
   int16_t v6; // di
   int v7; // eax
@@ -1178,7 +1178,7 @@ void sub_A3BC4(int16_t a1, int a2, int16_t a3, int a4, int a5, int16_t a6)
   int16_t v20; // [esp+34h] [ebp-1Ch] BYREF
   int v21; // [esp+38h] [ebp-18h] BYREF
   uint16_t v22; // [esp+3Ch] [ebp-14h]
-  int v23; // [esp+40h] [ebp-10h]
+  int16_t v23; // [esp+40h] [ebp-10h]
   int16_t v24; // [esp+44h] [ebp-Ch]
   int16_t v25; // [esp+48h] [ebp-8h]
   int16_t v26; // [esp+4Ch] [ebp-4h] BYREF
@@ -1324,14 +1324,14 @@ int16_t sub_A3EFC( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, i
 
 
 //----- (000A3F21) --------------------------------------------------------
-void sub_A3F21(int a1, int a2, int a3, int a4, int a5, int a6, int8_t a7)
+void sub_A3F21(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int8_t a7)
 {
   int v7; // eax
   int16_t v8; // ax
   _BYTE v9[8]; // [esp+0h] [ebp-18h] BYREF
-  int v10; // [esp+8h] [ebp-10h]
+  int16_t v10; // [esp+8h] [ebp-10h]
   int16_t v11; // [esp+Ch] [ebp-Ch]
-  int v12; // [esp+10h] [ebp-8h]
+  int16_t v12; // [esp+10h] [ebp-8h]
   int16_t v13; // [esp+14h] [ebp-4h]
 
   if ( currentScreen_199A08 == 29 )
@@ -1381,7 +1381,7 @@ void sub_A3FE6( int16_t a1)
 
 
 //----- (000A404E) --------------------------------------------------------
-void sub_A404E( int a1)
+void sub_A404E( int16_t a1)
 {
   int v2; // edi
   int16_t *v4; // eax
@@ -1609,191 +1609,55 @@ _BOOL1 CanShowStarPlanets_A44FC( int16_t a1, int16_t a2)
 
 
 //----- (000A453F) --------------------------------------------------------
-/* vlna 89: `enter 5CCh, 0 / push eax` - var_5D0 (=v32) je SPILLNUTY registrovy
-   argument, ktery IDA nechala neinicializovany (`variable 'v32' is possibly
-   undefined`). Index rasy/vladce. */
-void ShowColonyInfo_A453F( int16_t a1)
+/* adds "label  +n%" or, without a penalty, "label  --" */
+static void AddPenalty(char *text, int penalty, int16_t noneLabel, int16_t positive, int16_t negative)
 {
-  int v0; // ecx
-  char *v1; // eax
-  char *v2; // edi
-  char *v3; // edi
-  int16_t v4; // ax
-  char *v5; // eax
-  char *v6; // eax
-  char *v7; // edi
-  char *v8; // eax
-  char *v9; // edi
-  char *v10; // eax
-  char *v11; // edi
-  char *v12; // edi
-  char *v13; // eax
-  char *v14; // edi
-  char *v15; // eax
-  uint16_t v16; // ax
-  char *v17; // eax
-  char *v18; // edi
-  char *v19; // edi
-  char *v20; // edi
-  char *v21; // eax
-  char *v22; // edi
-  char *v23; // eax
-  uint16_t v24; // ax
-  char *v25; // eax
-  char *v26; // edi
-  char *v27; // edi
-  int v28; // eax
-  int v29; // [esp-4h] [ebp-536h]
-  int v30; // [esp-4h] [ebp-536h]
-  int v31; // [esp-4h] [ebp-536h]
-  int16_t v32; // [esp+0h] [ebp-532h]
-  char v34[999]; // [esp+4h] [ebp-52Eh] BYREF
-  char v35; // [esp+3EBh] [ebp-147h] BYREF
-  char v36[199]; // [esp+3ECh] [ebp-146h] BYREF
-  char v37; // [esp+4B3h] [ebp-7Fh] BYREF
-  char v38[100]; // [esp+4B4h] [ebp-7Eh] BYREF
-  _BYTE v39[80]; // [esp+518h] [ebp-1Ah] BYREF
-  char v40[32]; // [esp+568h] [ebp+36h] BYREF
-  char v41[32]; // [esp+588h] [ebp+56h] BYREF
-  int16_t v42[7]; // [esp+5A8h] [ebp+76h] BYREF   sub_E5430 fills all 7 words
-  char v48[12]; // [esp+5B8h] [ebp+86h] BYREF
-  char v49[12]; // [esp+5C4h] [ebp+92h] BYREF
+  char line[100];
 
-  v32 = a1;   /* vlna 89: spillnute EAX */
-  v0 = 17 * v32;
-  strcpy(v40, GetHString_7A990(0x16Eu));
-  strcpy(v41, GetHString_7A990(0x16Fu));
-  sub_E5430(&players_197F98[currentPlayer_19999C], v0 + (uint8_t*)planets_1930D4, v42);
-  v1 = GetHString_7A990(0x170u);
-  sprintf(v36, aM2530, v1);
-  v2 = (char *)v36 - 1;   /* vlna 124: cil je sousedni buffer v36, ne &v35 */
-  do
-    ++v2;
-  while ( *v2 );
-  strcpy(v2, byte_179C5A);
-  v3 = (char *)v36 - 1;   /* vlna 124: cil je sousedni buffer v36, ne &v35 */
-  do
-    ++v3;
-  while ( *v3 );
-  strcpy(v3, (char *)&off_179C5D);
-  v4 = sub_E0B4F((int16_t *)(v0 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xA4615 */
-  sprintf(v34, v36, v4);
-  if ( g_orion150 )   /* 1.50 0A463A, A4632..A4639, A463F..A4642: sub_1E83EB - halves (x.5) */
-    sub_1E83EB((int)(intptr_t)v38, (uint16_t)v42[4]);
-  else if ( v42[4] )
+  if ( penalty )
   {
-    v29 = v42[4] / 2;
-    v6 = GetHString_7A990(0x171u);
-    sprintf(v38, byte_179C6A, v6, v29);
+    strcat(text, aM2517);
+    sprintf(line, byte_179C95, GetHString_7A990(penalty > 0 ? positive : negative));
+    sprintf(line + strlen(line), "%d%%\n", abs(penalty));
   }
   else
   {
-    v5 = GetHString_7A990(0x171u);
-    sprintf(v38, byte_179C61, v5);
+    strcat(text, aM2527);
+    sprintf(line, byte_179C7D, GetHString_7A990(noneLabel));
   }
-  v7 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-  do
-    ++v7;
-  while ( *v7 );
-  strcpy(v7, v38);
-  v30 = v42[5];
-  v8 = GetHString_7A990(0x172u);
-  sprintf(v38, byte_179C6A, v8, v30);
-  v9 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-  do
-    ++v9;
-  while ( *v9 );
-  strcpy(v9, v38);
-  v31 = v42[6];
-  v10 = GetHString_7A990(0x173u);
-  sprintf(v38, byte_179C6A, v10, v31);
-  v11 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-  do
-    ++v11;
-  while ( *v11 );
-  strcpy(v11, v38);
-  if ( v42[1] )
-  {
-    v14 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-    do
-      ++v14;
-    while ( *v14 );
-    strcpy(v14, aM2517);
-    v15 = GetHString_7A990(0x175u);
-    sprintf(v38, byte_179C90, v15);
-    if ( v42[1] <= 0 )
-      v16 = 393;
-    else
-      v16 = 394;
-    v17 = GetHString_7A990(v16);
-    sprintf(v38, byte_179C95, v17);
-    sprintf(v49, "%d%%\n", abs16(v42[1]));
-    v18 = (char *)v38 - 1;   /* vlna 124: cil je sousedni buffer v38, ne &v37 */
-    do
-      ++v18;
-    while ( *v18 );
-    strcpy(v18, v49);
-  }
+  strcat(text, line);
+}
+
+/* the window with what the planet would give to a colony of the player */
+void ShowColonyInfo_A453F( int16_t planetId)
+{
+  type_planet *planet = &planets_1930D4[planetId];
+  type_planet_yield yield;
+  char text[1000];
+  char format[200];
+  char line[100];
+  char title[80];
+
+  GetPlanetYield_E5430(&players_197F98[currentPlayer_19999C], planet, &yield);
+  sprintf(format, aM2530, GetHString_7A990(368));
+  strcat(format, byte_179C5A);
+  strcat(format, (const char *)&off_179C5D);
+  sprintf(text, format, (int16_t)sub_E0B4F(planet, currentPlayer_19999C));
+  if ( g_orion150 )   /* 1.50 0A463A: sub_1E83EB - halves (x.5) */
+    sub_1E83EB((int)(intptr_t)line, (uint16_t)yield.food);
+  else if ( yield.food )
+    sprintf(line, byte_179C6A, GetHString_7A990(369), yield.food / 2);
   else
-  {
-    v12 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-    do
-      ++v12;
-    while ( *v12 );
-    strcpy(v12, aM2527);
-    v13 = GetHString_7A990(0x174u);
-    sprintf(v38, byte_179C7D, v13);
-  }
-  strlen(v34);
-  v19 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-  do
-    ++v19;
-  while ( *v19 );
-  strcpy(v19, v38);
-  if ( v42[3] )
-  {
-    v22 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-    do
-      ++v22;
-    while ( *v22 );
-    strcpy(v22, aM2517);
-    v23 = GetHString_7A990(0x177u);
-    sprintf(v38, byte_179C90, v23);
-    if ( v42[3] <= 0 )
-      v24 = 396;
-    else
-      v24 = 395;
-    v25 = GetHString_7A990(v24);
-    sprintf(v38, byte_179C95, v25);
-    sprintf(v48, "%d%%\n", abs16(v42[3]));
-    v26 = (char *)v38 - 1;   /* vlna 124: cil je sousedni buffer v38, ne &v37 */
-    do
-      ++v26;
-    while ( *v26 );
-    strcpy(v26, v48);
-  }
-  else
-  {
-    v20 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-    do
-      ++v20;
-    while ( *v20 );
-    strcpy(v20, aM2527);
-    v21 = GetHString_7A990(0x176u);
-    sprintf(v38, byte_179C7D, v21);
-  }
-  strlen(v34);
-  v27 = (char *)v34 - 1;   /* vlna 124: cil je sousedni buffer v34, ne &v33 */
-  do
-    ++v27;
-  while ( *v27 );
-  strcpy(v27, v38);
-  strcpy(v36, GetHString_7A990(0x178u));
-  /* vlna 89: asm `movsx eax, [var_5D0] / call GetPlanetNameRaw_77B42 / push eax` */
-  v28 = GetPlanetNameRaw_77B42(v32);
-  sprintf(v39, v36, v28);
-  ShowTitledMessage_A5EB2((int)v39, (int)v34);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xA20C7 je epilog funkce */
+    sprintf(line, byte_179C61, GetHString_7A990(369));
+  strcat(text, line);
+  sprintf(line, byte_179C6A, GetHString_7A990(370), yield.industry);
+  strcat(text, line);
+  sprintf(line, byte_179C6A, GetHString_7A990(371), yield.research);
+  strcat(text, line);
+  AddPenalty(text, yield.maintenancePenalty, 372, 394, 393);
+  AddPenalty(text, yield.workerPenalty, 374, 395, 396);
+  sprintf(title, GetHString_7A990(376), GetPlanetNameRaw_77B42(planetId));
+  ShowTitledMessage_A5EB2((int)title, (int)text);
 }
 
 
@@ -2051,7 +1915,7 @@ int64_t sub_A4E93( int16_t a1, int16_t a2, int16_t a3, _BYTE *a4)
 
 
 //----- (000A4F1F) --------------------------------------------------------
-unsigned int sub_A4F1F( int16_t a1, int a2, int16_t a3, int16_t a4, int16_t a5, _WORD *a6)
+unsigned int sub_A4F1F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, _WORD *a6)
 {
   unsigned int v6; // esi
   int16_t v8; // [esp+0h] [ebp-8h] BYREF
@@ -2154,7 +2018,7 @@ void sub_A5050()
 
 
 //----- (000A512E) --------------------------------------------------------
-void DrawRemappedPicture_A512E( int a1, int a2, int16_t *a3, int a4)
+void DrawRemappedPicture_A512E( int a1, int16_t a2, int16_t *a3, int a4)
 {
   int16_t v7; // bx
   int16_t v8; // dx
@@ -2367,7 +2231,7 @@ void sub_A53DC( int16_t a1, int16_t a2, int a3, int a4)
 
 
 //----- (000A54F2) --------------------------------------------------------
-void sub_A54F2( int16_t a1, int a2, int a3, int a4)
+void sub_A54F2( int16_t a1, int16_t a2, int a3, int a4)
 {
   int16_t v5; // bx
   int16_t v6; // ax
@@ -2591,7 +2455,7 @@ int LoadFleetBanner_A5844( int16_t a1)
 
 
 //----- (000A58CE) --------------------------------------------------------
-int16_t sub_A58CE( int a1, int16_t a2, int16_t *a3, int16_t *a4, _WORD *a5, int a6, int a7)   /* wave 175: returns the line count */
+int16_t sub_A58CE( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, _WORD *a5, int16_t a6, int8_t a7)   /* wave 175: returns the line count */
 {
   int16_t v7; // si
   int16_t v8; // dx
@@ -2937,7 +2801,7 @@ int16_t ShowMessageBox_A5EBF(int a1, int a2, int16_t a3)
 
 
 //----- (000A6166) --------------------------------------------------------
-int sub_A6166(int16_t *a1, _WORD *a2, int a3)
+int sub_A6166(int16_t *a1, _WORD *a2, int16_t a3)
 {
   int16_t v4; // cx
   int v5; // eax
@@ -2948,11 +2812,11 @@ int sub_A6166(int16_t *a1, _WORD *a2, int a3)
   _WORD *v10; // [esp+0h] [ebp-20h]
   int v11; // [esp+4h] [ebp-1Ch]
   int16_t v12; // [esp+8h] [ebp-18h] BYREF
-  int v13; // [esp+Ch] [ebp-14h]
-  int v14; // [esp+10h] [ebp-10h]
-  int v15; // [esp+14h] [ebp-Ch]
-  int v16; // [esp+18h] [ebp-8h]
-  int v17; // [esp+1Ch] [ebp-4h]
+  int16_t v13; // [esp+Ch] [ebp-14h]
+  int16_t v14; // [esp+10h] [ebp-10h]
+  int16_t v15; // [esp+14h] [ebp-Ch]
+  int16_t v16; // [esp+18h] [ebp-8h]
+  int16_t v17; // [esp+1Ch] [ebp-4h]
 
   v17 = 42;
   v14 = 43;
@@ -3096,7 +2960,7 @@ int16_t sub_A644D( int16_t a1, int a4)
 
 
 //----- (000A64AB) --------------------------------------------------------
-char sub_A64AB( unsigned int a1, _BYTE *a2, _BYTE *a3)
+char sub_A64AB( int16_t a1, _BYTE *a2, _BYTE *a3)
 {
   char v3; // cl
   _BOOL1 v4; // zf
@@ -3104,7 +2968,6 @@ char sub_A64AB( unsigned int a1, _BYTE *a2, _BYTE *a3)
   char v6; // cl
   char result; // al
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( !a1 )
     goto LABEL_4;
   if ( a1 <= 1u )
@@ -3216,7 +3079,7 @@ LABEL_6:
 
 
 //----- (000A6A2E) --------------------------------------------------------
-int sub_A6A2E(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4, int a5)
+int sub_A6A2E(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int v7; // edx
   int result; // eax
@@ -3768,7 +3631,7 @@ int sub_A7364( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int a6)
 
 
 //----- (000A73B7) --------------------------------------------------------
-int sub_A73B7( int a1, int a2, int16_t a3, int16_t a4, int a5)
+int sub_A73B7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
 {
   int v6; // ebx
 

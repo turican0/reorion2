@@ -26,7 +26,7 @@ char LoadKenText_58F1E(int a1, char *a2, int16_t a3)
 
 
 //----- (00058F4A) --------------------------------------------------------
-int sub_58F4A( int16_t a1)
+int16_t sub_58F4A( int16_t a1)
 {
   int v1; // ebx
   int v3; // ecx
@@ -207,8 +207,8 @@ int DrawCustomRacePicks_59105()
   int16_t v63; // [esp+9Ch] [ebp+66h]
   int16_t v64; // [esp+A0h] [ebp+6Ah]
   int16_t v65; // [esp+A4h] [ebp+6Eh]
-  int v66; // [esp+A8h] [ebp+72h]
-  int v67; // [esp+ACh] [ebp+76h]
+  int16_t v66; // [esp+A8h] [ebp+72h]
+  int16_t v67; // [esp+ACh] [ebp+76h]
   int16_t v68; // [esp+B0h] [ebp+7Ah]
   int16_t v69; // [esp+B4h] [ebp+7Eh]
 
@@ -473,12 +473,12 @@ void DrawCustomRaceScreen_596A5()
   int16_t v65; // [esp+90h] [ebp+4Eh]
   char *v66; // [esp+94h] [ebp+52h]
   int v67; // [esp+98h] [ebp+56h]
-  int v68; // [esp+9Ch] [ebp+5Ah]
+  int16_t v68; // [esp+9Ch] [ebp+5Ah]
   int16_t v69; // [esp+A0h] [ebp+5Eh]
   int16_t v70; // [esp+A4h] [ebp+62h]
   int16_t v71; // [esp+A8h] [ebp+66h]
   int16_t v72; // [esp+ACh] [ebp+6Ah]
-  int v73; // [esp+B0h] [ebp+6Eh]
+  int16_t v73; // [esp+B0h] [ebp+6Eh]
   int16_t v74; // [esp+B4h] [ebp+72h]
   int16_t v75; // [esp+B8h] [ebp+76h]
   int v76; // [esp+BCh] [ebp+7Ah]
@@ -1779,7 +1779,7 @@ int sub_5B14A(int a1, int16_t a2)
   int16_t v39; // [esp+44h] [ebp-10h]
   int16_t v40; // [esp+48h] [ebp-Ch]
   int v41; // [esp+4Ch] [ebp-8h]
-  int v42; // [esp+50h] [ebp-4h]
+  int16_t v42; // [esp+50h] [ebp-4h]
 
   v27 = 80;
   v28[0] = 254;
@@ -3350,7 +3350,7 @@ int sub_5D03C(int16_t *a1)
   char v18[96]; // [esp+0h] [ebp-74h] BYREF
   int v19; // [esp+60h] [ebp-14h]
   int16_t v20; // [esp+64h] [ebp-10h]
-  int v21; // [esp+68h] [ebp-Ch]
+  int16_t v21; // [esp+68h] [ebp-Ch]
   int16_t i; // [esp+6Ch] [ebp-8h]
   uint16_t v23; // [esp+70h] [ebp-4h]
 

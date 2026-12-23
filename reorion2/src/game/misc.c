@@ -205,7 +205,7 @@ int sub_C5934(void)
 
 
 //----- (000C5A84) --------------------------------------------------------
-char WordArrayContains_C5A84( int a1, int a2, unsigned int a3)
+char WordArrayContains_C5A84( int16_t a1, int a2, uint16_t a3)
 {
   uint16_t i; // ax
 
@@ -219,7 +219,7 @@ char WordArrayContains_C5A84( int a1, int a2, unsigned int a3)
 
 
 //----- (000C5AA7) --------------------------------------------------------
-int WordArrayIndexOf_C5AA7( int a1, int a2, unsigned int a3)
+int16_t WordArrayIndexOf_C5AA7( int16_t a1, int a2, uint16_t a3)
 {
   int result; // eax
 

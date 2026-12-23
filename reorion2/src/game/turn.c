@@ -4,7 +4,7 @@
 /* distances, colony races, scrapping (0xEBA3A - 0xEEC02) */
 
 //----- (000EBA3A) --------------------------------------------------------
-_BOOL1 sub_EBA3A( int a1, int a2)
+_BOOL1 sub_EBA3A( uint16_t a1, uint16_t a2)
 {
   _BOOL1 v3; // cl
   int16_t i; // si
@@ -46,7 +46,7 @@ int sub_EBA96()
 
 
 //----- (000EBAC3) --------------------------------------------------------
-_BOOL1 sub_EBAC3(int16_t a1, int16_t a2, int a3, type_star *a4)
+_BOOL1 sub_EBAC3(int16_t a1, int16_t a2, int16_t a3, type_star *a4)
 {
   char v5; // bh
   int v6; // edx
@@ -64,8 +64,8 @@ _BOOL1 sub_EBAC3(int16_t a1, int16_t a2, int a3, type_star *a4)
 
 
 //----- (000EBB0C) --------------------------------------------------------
-_BOOL1 sub_EBB0C( int a1, int a2, int16_t a3,
-        int a4, int a5,
+_BOOL1 sub_EBB0C( int16_t a1, int16_t a2, int16_t a3,
+        int a4, int16_t a5,
         int16_t *a6,
         int16_t *a7,
         _BYTE *a8,
@@ -155,7 +155,7 @@ LABEL_13:
 
 
 //----- (000EBCB2) --------------------------------------------------------
-_BOOL1 sub_EBCB2( int16_t a1, int a2, int a3)
+_BOOL1 sub_EBCB2( int16_t a1, int a2, int8_t a3)
 {
   int16_t v3; // si
   int16_t v5; // dx
@@ -325,7 +325,7 @@ int sub_EBEEB(int a1, int a2, int *a3, int *a4, int *a5)
 //----- (000EBFCB) --------------------------------------------------------
 /* wave 184: returns var_C (EC0D6) - the nearest of the 7 points: esi - 1 when 0 < esi < 6,
    else -1; the callers (sub_899AB) use it as the orbit under the cursor */
-int sub_EBFCB(int a1, int a2)
+int16_t sub_EBFCB(int a1, int a2)
 {
   int v2; // edi
   int v3; // ebx
@@ -340,7 +340,7 @@ int sub_EBFCB(int a1, int a2)
   int16_t v12; // [esp+Ch] [ebp-10h]
   unsigned int v13; // [esp+14h] [ebp-8h]
   int v14; // esi
-  int v15; // [ebp-Ch]
+  int16_t v15; // [ebp-Ch]
 
   v9 = a1;   /* wave 181: v9 saved by the prologue (push eax) */
   v15 = -1;
@@ -425,7 +425,7 @@ int sub_EC0DE(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (000EC15C) --------------------------------------------------------
-void sub_EC15C(int a1, type_army_bonus *a2, int a3)
+void sub_EC15C(int a1, type_army_bonus *a2, int8_t a3)
 {
   type_player *v5; // edx
   int v6; // eax
@@ -579,7 +579,7 @@ void sub_EC3CE(type_ground_army *a1, type_army_bonus *a2, type_army_bonus *a3)
 {
   int16_t equipment; // [esp+0h] [ebp-Ch]
   int16_t morale; // [esp+8h] [ebp-4h]
-  int i; // [esp+4h] [ebp-8h]
+  int16_t i; // [esp+4h] [ebp-8h]
 
   equipment = a2->rifleBonus + a2->shieldBonus + a2->harnessBonus + a2->armorBonus;
   morale = a2->subterraneanBonus + a2->gravityBonus + a2->raceBonus + a2->difficultyBonus + a2->leaderBonus;
@@ -663,7 +663,7 @@ void sub_EC601(type_ground_army *a1, type_ground_army *a2)
 
 
 //----- (000EC61E) --------------------------------------------------------
-int sub_EC61E(int a1)
+int16_t sub_EC61E(int a1)
 {
   unsigned int v1; // ebx
   unsigned int v2; // eax
@@ -731,7 +731,7 @@ void sub_EC767( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
 
 
 //----- (000EC831) --------------------------------------------------------
-void sub_EC831(int16_t *a1, int a2, type_colony *colony, type_ground_army *a4, type_ground_army *a5)
+void sub_EC831(int16_t *a1, int16_t a2, type_colony *colony, type_ground_army *a4, type_ground_army *a5)
 {
   int16_t v5; // ax
 
@@ -1305,7 +1305,7 @@ void InvadeColony_ED48B(int16_t *ships, int16_t shipCount, int16_t colonyId, typ
 
 
 //----- (000ED59D) --------------------------------------------------------
-int sub_ED59D(char *a1)
+int16_t sub_ED59D(char *a1)
 {
   int v1; // ebx
 
@@ -1319,7 +1319,7 @@ int sub_ED59D(char *a1)
 
 
 //----- (000ED5E7) --------------------------------------------------------
-int sub_ED5E7(char *a1)
+int16_t sub_ED5E7(char *a1)
 {
   int v1; // ebx
 
@@ -1333,7 +1333,7 @@ int sub_ED5E7(char *a1)
 
 
 //----- (000ED61D) --------------------------------------------------------
-int sub_ED61D(char *a1)
+int16_t sub_ED61D(char *a1)
 {
   int v1; // ebx
   int v2; // eax
@@ -1352,7 +1352,7 @@ int sub_ED61D(char *a1)
 
 
 //----- (000ED674) --------------------------------------------------------
-int sub_ED674(char *a1)
+int16_t sub_ED674(char *a1)
 {
   int v1; // eax
   int v2; // ebx
@@ -1444,7 +1444,7 @@ char sub_ED7A3(int a1, int a2, int16_t a3)
 
 
 //----- (000ED82F) --------------------------------------------------------
-int16_t sub_ED82F(int a1, int a2, int a3)
+int16_t sub_ED82F(int a1, int a2, int16_t a3)
 {
   int v5; // eax
   unsigned int v6; // ebx
@@ -1544,7 +1544,7 @@ int sub_ED908(int a1)
 
 
 //----- (000ED9EC) --------------------------------------------------------
-int sub_ED9EC(type_colony *a1, unsigned int a2)
+int sub_ED9EC(type_colony *a1, int16_t a2)
 {
   int v3; // ebx
   int v4; // eax
@@ -1765,7 +1765,7 @@ void sub_EDCBF(int a1)
     {
       if ( !players_197F98[v7].eliminated )
       {
-        v3 = sub_1026CF(v6, v8);
+        v3 = GetSpyCount_1026CF(v6, v8);
         v5 = v3;
         if ( (_WORD)v3 )
         {
@@ -1773,11 +1773,11 @@ void sub_EDCBF(int a1)
           {
             v4 = v3 - v2;
             v2 = 0;
-            sub_10278D(v6, v8, v4);
+            SetSpyCount_10278D(v6, v8, v4);
           }
           else
           {
-            sub_10278D(v6, v8, 0);
+            SetSpyCount_10278D(v6, v8, 0);
             v2 -= v5;
           }
         }

@@ -4,7 +4,7 @@
 /* cursor, bitmaps, beam lines (0x12E332 - 0x13165C) */
 
 //----- (0012E332) --------------------------------------------------------
-char *ClearCursorImage_12E332( int a1)
+char *ClearCursorImage_12E332( int16_t a1)
 {
   char *result; // eax
 
@@ -15,7 +15,7 @@ char *ClearCursorImage_12E332( int a1)
 
 
 //----- (0012E374) --------------------------------------------------------
-int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
+int sub_12E374(int16_t *a1, int16_t *a2, int16_t a3, int16_t a4)
 {
   int result; // eax
   int v6; // [esp+Ch] [ebp-34h]
@@ -74,7 +74,7 @@ int sub_12E374(int16_t *a1, int16_t *a2, int a3, int a4)
 
 
 //----- (0012E550) --------------------------------------------------------
-int16_t *sub_12E550(int16_t *a1, int16_t *a2, int a3)
+int16_t *sub_12E550(int16_t *a1, int16_t *a2, int16_t a3)
 {
   int16_t *result; // eax
   int *v5; // [esp+Ch] [ebp-18h]
@@ -118,7 +118,7 @@ int16_t *sub_12E550(int16_t *a1, int16_t *a2, int a3)
 
 
 //----- (0012E64F) --------------------------------------------------------
-char sub_12E64F(int16_t *a1, int16_t *a2, int a3, int a4)
+char sub_12E64F(int16_t *a1, int16_t *a2, int16_t a3, int a4)
 {
   uint8_t *v6; // [esp+Ch] [ebp-1Ch]
   _BYTE *v7; // [esp+10h] [ebp-18h]
@@ -145,7 +145,7 @@ char sub_12E64F(int16_t *a1, int16_t *a2, int a3, int a4)
 
 
 //----- (0012E8D4) --------------------------------------------------------
-char sub_12E8D4(int16_t *a1, int16_t *a2, int a3)
+char sub_12E8D4(int16_t *a1, int16_t *a2, int16_t a3)
 {
   char *v5; // [esp+Ch] [ebp-18h]
   _BYTE *v6; // [esp+10h] [ebp-14h]
@@ -217,7 +217,7 @@ _DWORD *sub_12E9A1(int a1, int a2, int a3)
 
 
 //----- (0012EB23) --------------------------------------------------------
-char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
+char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, int8_t a5)
 {
   int16_t v5; // eax
   int v8; // [esp+18h] [ebp-5Ch]
@@ -329,7 +329,7 @@ char sub_12EB23(int a1, int a2, _WORD *a3, int *a4, unsigned int a5)
 
 
 //----- (0012EEE7) --------------------------------------------------------
-int sub_12EEE7(int16_t *a1, int16_t *a2, int a3, int a4)
+int sub_12EEE7(int16_t *a1, int16_t *a2, int16_t a3, int a4)
 {
   int v6; // [esp+Ch] [ebp-20h]
   int v7; // [esp+10h] [ebp-1Ch]
@@ -358,7 +358,7 @@ int sub_12EEE7(int16_t *a1, int16_t *a2, int a3, int a4)
 
 
 //----- (0012EFBD) --------------------------------------------------------
-char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5)
+char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int16_t a5)
 {
   int16_t v5; // ax
   int v8; // [esp+10h] [ebp-5Ch]
@@ -482,7 +482,7 @@ char sub_12EFBD(int a1, int a2, _WORD *a3, int *a4, int a5)
 
 
 //----- (0012F2A2) --------------------------------------------------------
-int sub_12F2A2(int16_t *a1, int a2, int a3)
+int sub_12F2A2(int16_t *a1, int16_t a2, int16_t a3)
 {
   curFlic_1BC2A8 = (type_flic_header *)a1;
   return sub_14801C(
@@ -495,7 +495,7 @@ int sub_12F2A2(int16_t *a1, int a2, int a3)
 
 
 //----- (0012F498) --------------------------------------------------------
-char sub_12F498(int16_t *a1, int a2, int a3, int a4, int a5)
+char sub_12F498(int16_t *a1, int a2, int16_t a3, int a4, int16_t a5)
 {
   int i; // [esp+30h] [ebp-4Ch]
   char *v7; // [esp+4Ch] [ebp-30h]
@@ -767,7 +767,7 @@ int AddPictureToBitmap_12F7E6(int result, int16_t a2, int16_t *a3, int16_t *a4)
 
 
 //----- (0012FDFF) --------------------------------------------------------
-int sub_12FDFF( int16_t a1, int a2, int a3,
+int sub_12FDFF( int16_t a1, int16_t a2, int16_t a3,
         int16_t *a4,
         int16_t *a5,
         int16_t *a6,
@@ -855,7 +855,7 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
   int v28; // [esp+54h] [ebp-34h]
   int v29; // [esp+58h] [ebp-30h]
   int v30; // [esp+5Ch] [ebp-2Ch]
-  int v31; // [esp+60h] [ebp-28h]
+  int16_t v31; // [esp+60h] [ebp-28h]
   _BYTE *v32; // [esp+64h] [ebp-24h]
   int v33; // [esp+68h] [ebp-20h]
   int v34; // [esp+6Ch] [ebp-1Ch]
@@ -1085,15 +1085,15 @@ int DrawBeamLine_130098(int16_t a1, int a2, int16_t a3, int16_t a4, int a5)
 
 //----- (001308A1) --------------------------------------------------------
 int sub_1308A1(
-        int a1,
-        int a2,
-        int a3,
-        int a4,
-        int a5,
-        int a6,
-        int a7,
-        int a8,
-        int a9, uint16_t a10, int a11)
+        int16_t a1,
+        int16_t a2,
+        int16_t a3,
+        int16_t a4,
+        int16_t a5,
+        int16_t a6,
+        int16_t a7,
+        int16_t a8,
+        int a9, uint16_t a10, int16_t a11)
 {
   int v11 = 0; // eax
   int v12 = 0; // eax
@@ -1104,13 +1104,13 @@ int sub_1308A1(
   int64_t v18; // [esp+8h] [ebp-44h] BYREF
   _WORD v19[4]; // [esp+10h] [ebp-3Ch] BYREF
   _WORD v20[4]; // [esp+18h] [ebp-34h] BYREF
-  int v21; // [esp+20h] [ebp-2Ch]
+  int16_t v21; // [esp+20h] [ebp-2Ch]
   int16_t v22; // [esp+24h] [ebp-28h]
-  int v23; // [esp+28h] [ebp-24h]
-  int v24; // [esp+2Ch] [ebp-20h]
+  int16_t v23; // [esp+28h] [ebp-24h]
+  int16_t v24; // [esp+2Ch] [ebp-20h]
   int16_t i; // [esp+30h] [ebp-1Ch]
   int16_t j; // [esp+34h] [ebp-18h]
-  int v27; // [esp+38h] [ebp-14h]
+  int16_t v27; // [esp+38h] [ebp-14h]
   int v28; // [esp+3Ch] [ebp-10h]
   int v29; // [esp+40h] [ebp-Ch]
   int v30; // [esp+44h] [ebp-8h]
@@ -1241,7 +1241,7 @@ int sub_1308A1(
 
 
 //----- (00130E33) --------------------------------------------------------
-int sub_130E33(uint16_t a1, int16_t a2, uint16_t a3, int16_t a4, int a5, int a6, int a7, int a8, int a9)
+int sub_130E33(uint16_t a1, int16_t a2, uint16_t a3, int16_t a4, int16_t a5, int a6, int a7, int a8, int a9)
 {
   int v9; // eax
   int result; // eax
@@ -1312,7 +1312,7 @@ int sub_130E33(uint16_t a1, int16_t a2, uint16_t a3, int16_t a4, int a5, int a6,
 
 
 //----- (001311D5) --------------------------------------------------------
-int sub_1311D5( int a1, int a2, int a3, int a4, int a5, int a6)
+int sub_1311D5( int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int16_t a6)
 {
   int result; // eax
   int v7; // [esp+0h] [ebp-5Ch]
@@ -1332,8 +1332,8 @@ int sub_1311D5( int a1, int a2, int a3, int a4, int a5, int a6)
   int v21; // [esp+30h] [ebp-2Ch]
   int16_t v22; // [esp+38h] [ebp-24h]
   int16_t v23; // [esp+3Ch] [ebp-20h]
-  int j; // [esp+44h] [ebp-18h]
-  int i; // [esp+44h] [ebp-18h]
+  int16_t j; // [esp+44h] [ebp-18h]
+  int16_t i; // [esp+44h] [ebp-18h]
   int16_t v27; // [esp+4Ch] [ebp-10h]
   int16_t v28; // [esp+4Ch] [ebp-10h]
   int16_t v29; // [esp+4Ch] [ebp-10h]
@@ -1476,7 +1476,7 @@ _WORD *sub_131528(_WORD *a1, int16_t *a2, int16_t *a3, _WORD *a4, _WORD *a5)
 
 
 //----- (0013165C) --------------------------------------------------------
-void sub_13165C( int a1, int a2,
+void sub_13165C( int16_t a1, int16_t a2,
         int a3,
         int a4,
         int a7,

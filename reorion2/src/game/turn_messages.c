@@ -681,133 +681,52 @@ int sub_EF81F(int a1, int a2)
 
 
 //----- (000EF827) --------------------------------------------------------
-void sub_EF827()
+void AddEventMessages_EF827()
 {
-  int i; // ecx
-  int v1; // ecx
-  int v2; // ecx
-  int v3; // edx
-  int64_t v4; // rax
-  int v5; // eax
-  int v6; // ecx
-  /* wave 182: v7..v8 are one 18-byte record in the frame (ebp-16h) */
-  _BYTE blkEF827_v7[18];
-#define v7 ((int *)(blkEF827_v7 + 0))
-#define v8 (*(int16_t *)(blkEF827_v7 + 16))
-  int v9 = 0; // [esp+14h] [ebp-2h]
-  int v10 = 0; // [esp+18h] [ebp+2h]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
-  int v11 = 0; // [esp+1Ch] [ebp+6h]
-  int v12 = 0; // [esp+20h] [ebp+Ah]
-  int16_t v13 = 0; // [esp+24h] [ebp+Eh]
-  int v14; // [esp+28h] [ebp+12h]
-  int v15; // [esp+2Ch] [ebp+16h]
-  int v16; // [esp+30h] [ebp+1Ah]
-  int v17; // [esp+34h] [ebp+1Eh]
-  int16_t v18; // [esp+38h] [ebp+22h]
-  /* wave 182: v19..v20 are one 18-byte record in the frame (ebp+26h) */
-  _BYTE blkEF827_v19[18];
-#define v19 ((int *)(blkEF827_v19 + 0))
-#define v20 (*(int16_t *)(blkEF827_v19 + 16))
-  /* wave 182: v21..v22 are one 18-byte record in the frame (ebp+3Ah) */
-  _BYTE blkEF827_v21[18];
-#define v21 ((int *)(blkEF827_v21 + 0))
-#define v22 (*(int16_t *)(blkEF827_v21 + 16))
-  /* wave 182: v23..v24 are one 18-byte record in the frame (ebp+4Eh) */
-  _BYTE blkEF827_v23[18];
-#define v23 ((int *)(blkEF827_v23 + 0))
-#define v24 (*(int16_t *)(blkEF827_v23 + 16))
-  /* wave 182: v25..v26 are one 18-byte record in the frame (ebp+62h) */
-  _BYTE blkEF827_v25[18];
-#define v25 ((int *)(blkEF827_v25 + 0))
-#define v26 (*(int16_t *)(blkEF827_v25 + 16))
-  int v27; // [esp+8Ch] [ebp+76h]
-  int v28; // [esp+90h] [ebp+7Ah]
-  int v29; // [esp+94h] [ebp+7Eh] BYREF
+  int i;
+  int owner;
+  int player;
 
+  /* message = type | planet or star << 16 | colony event << 24, the rest of the 18 bytes is zero */
   if ( IsEvent9Active_233FA() )
   {
-    memset(v21, 0, 18);
-    LOBYTE(v21[0]) = 8;
-    for ( i = numPlayers_199998; i > 0; AddTurnMessage_EF629(v21[0], v21[1], v21[2], v21[3], v22, i) )
-      --i;
+    for ( player = numPlayers_199998 - 1; player >= 0; --player )
+      AddTurnMessage_EF629(8, 0, 0, 0, 0, player);
   }
-  v1 = numColonies_199996;
-  v28 = 361 * numColonies_199996;
-  while ( v1 > 0 )
+  for ( i = numColonies_199996 - 1; i >= 0; --i )
   {
-    v28 -= 361;
-    --v1;
-    v27 = *(char *)(v28 + (uint8_t*)colonies_192B18);
-    if ( v27 >= 0 )
+    owner = colonies_192B18[i].owner;
+    if ( owner >= 0 )
     {
-      if ( IsEvent16AtColony_234B8(v1) )
-      {
-        memset(v7, 0, 18);
-        LOBYTE(v7[0]) = 0;
-        BYTE2(v7[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
-        HIBYTE(v7[0]) = 6;
-        AddTurnMessage_EF629(v7[0], v7[1], v7[2], v7[3], v8, v27);
-      }
-      if ( IsEvent17AtColony_23509(v1) )
-      {
-        memset(v23, 0, 18);
-        LOBYTE(v23[0]) = 0;
-        BYTE2(v23[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
-        HIBYTE(v23[0]) = 7;
-        AddTurnMessage_EF629(v23[0], v23[1], v23[2], v23[3], v24, v27);
-      }
-      if ( sub_23536(v1) )
-      {
-        memset(v25, 0, 18);
-        LOBYTE(v25[0]) = 0;
-        BYTE2(v25[0]) = *(v28 + (uint8_t*)colonies_192B18 + 2);
-        HIBYTE(v25[0]) = 8;
-        AddTurnMessage_EF629(v25[0], v25[1], v25[2], v25[3], v26, v27);
-      }
+      int planet = (uint8_t)colonies_192B18[i].planet << 16;
+
+      if ( IsEvent16AtColony_234B8(i) )
+        AddTurnMessage_EF629(planet | (6 << 24), 0, 0, 0, 0, owner);
+      if ( IsEvent17AtColony_23509(i) )
+        AddTurnMessage_EF629(planet | (7 << 24), 0, 0, 0, 0, owner);
+      if ( sub_23536(i) )
+        AddTurnMessage_EF629(planet | (8 << 24), 0, 0, 0, 0, owner);
     }
   }
-  v2 = numStars_19999A;
-  while ( v2 > 0 )
+  for ( i = numStars_19999A - 1; i >= 0; --i )
   {
-    if ( IsEvent25AtStar_242CF(--v2) )
+    if ( IsEvent25AtStar_242CF(i) )
     {
-      memset(v19, 0, 18);
-      LOBYTE(v19[0]) = 16;
-      v3 = numPlayers_199998;
-      BYTE2(v19[0]) = v2;
-      while ( v3 > 0 )
-        AddTurnMessage_EF629(v19[0], v19[1], v19[2], v19[3], v20, --v3);
+      for ( player = numPlayers_199998 - 1; player >= 0; --player )
+        AddTurnMessage_EF629(16 | ((uint8_t)i << 16), 0, 0, 0, 0, player);
     }
   }
   if ( stardate_192FD8 == 35023 )
   {
-    v4 = time(0);
-    v29 = v4;
-    v5 = ((int(*)())(void*)localtime)((int)&v29, (time_t *)HIDWORD(v4));
-    if ( *(_DWORD *)(v5 + 16) == 3 && *(_DWORD *)(v5 + 12) == 1 )
+    time_t now = (uint32_t)time(0);
+    struct tm *date = localtime(&now);
+
+    if ( date && date->tm_mon == 3 && date->tm_mday == 1 )   /* 1 April */
     {
-      LOBYTE(v9) = 21;
-      v6 = numPlayers_199998;
-      v14 = v9;
-      v15 = v10;
-      v16 = v11;
-      v17 = v12;
-      v18 = v13;
-      while ( v6 > 0 )
-        AddTurnMessage_EF629(v14, v15, v16, v17, v18, --v6);
+      for ( player = numPlayers_199998 - 1; player >= 0; --player )
+        AddTurnMessage_EF629(21, 0, 0, 0, 0, player);
     }
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xEEBF2 je epilog funkce */
-#undef v21
-#undef v22
-#undef v7
-#undef v8
-#undef v23
-#undef v24
-#undef v25
-#undef v26
-#undef v19
-#undef v20
 }
 
 

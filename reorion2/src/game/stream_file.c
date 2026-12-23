@@ -331,7 +331,7 @@ void sub_139387()
 
 
 //----- (00139447) --------------------------------------------------------
-int sub_139447()
+int16_t sub_139447()
 {
   return (uint16_t)word_189708;
 }
@@ -470,11 +470,11 @@ void sub_13998F(void)
 
 
 //----- (00139AF3) --------------------------------------------------------
-int sub_139AF3(int a1, int a2, int a3, int a4)
+int sub_139AF3(int a1, int16_t a2, int a3, int16_t a4)
 {
   int result; // eax
   int16_t v6; // [esp+10h] [ebp-28h]
-  int i; // [esp+14h] [ebp-24h]
+  int16_t i; // [esp+14h] [ebp-24h]
   int16_t v8; // [esp+1Ch] [ebp-1Ch]
 
   if ( a3 > 512 )
@@ -524,7 +524,7 @@ int sub_139AF3(int a1, int a2, int a3, int a4)
 
 
 //----- (00139D7E) --------------------------------------------------------
-int sub_139D7E(int a1, int a2, unsigned int a3)
+int sub_139D7E(int a1, int16_t a2, uint16_t a3)
 {
   int result; // eax
   int v5; // [esp+8h] [ebp-24h]
@@ -654,12 +654,12 @@ int sub_139D7E(int a1, int a2, unsigned int a3)
 
 
 //----- (0013A4A9) --------------------------------------------------------
-int sub_13A4A9(int a1, int a2, int a3, int a4)
+int sub_13A4A9(int a1, int a2, int16_t a3, uint16_t a4)
 {
   int result; // eax
-  int n; // [esp+14h] [ebp-Ch]
-  int i; // [esp+14h] [ebp-Ch]
-  int k; // [esp+14h] [ebp-Ch]
+  int16_t n; // [esp+14h] [ebp-Ch]
+  int16_t i; // [esp+14h] [ebp-Ch]
+  int16_t k; // [esp+14h] [ebp-Ch]
   int16_t ii; // [esp+18h] [ebp-8h]
   int16_t j; // [esp+18h] [ebp-8h]
   int16_t m; // [esp+18h] [ebp-8h]
@@ -742,7 +742,7 @@ int sub_13A4A9(int a1, int a2, int a3, int a4)
 
 
 //----- (0013A711) --------------------------------------------------------
-int sub_13A711( int a1)
+uint16_t sub_13A711( int16_t a1)
 {
   uint8_t v3; // [esp+8h] [ebp-Ch]
   uint8_t v4; // [esp+Ch] [ebp-8h]
@@ -760,7 +760,7 @@ int sub_13A711( int a1)
 
 
 //----- (0013A7CC) --------------------------------------------------------
-int sub_13A7CC(int a1, int a2)
+int sub_13A7CC(int a1, int16_t a2)
 {
   int result; // eax
   int16_t i; // [esp+8h] [ebp-4h]
@@ -777,10 +777,10 @@ int sub_13A7CC(int a1, int a2)
 
 
 //----- (0013A84F) --------------------------------------------------------
-int sub_13A84F()
+int16_t sub_13A84F()
 {
-  int i; // [esp+4h] [ebp-1Ch]
-  int v2; // [esp+8h] [ebp-18h]
+  int16_t i; // [esp+4h] [ebp-1Ch]
+  int16_t v2; // [esp+8h] [ebp-18h]
   int16_t v3; // [esp+Ch] [ebp-14h]
   uint8_t v4; // [esp+14h] [ebp-Ch]
   uint8_t v5; // [esp+18h] [ebp-8h]
@@ -821,7 +821,7 @@ int sub_13A993(int a1, int a2)
 {
   int result; // eax
   int v3; // [esp+0h] [ebp-1Ch]
-  int i; // [esp+8h] [ebp-14h]
+  int16_t i; // [esp+8h] [ebp-14h]
   int16_t v5; // [esp+Ch] [ebp-10h]
   uint8_t v6; // [esp+10h] [ebp-Ch]
   uint8_t v7; // [esp+14h] [ebp-8h]
@@ -899,7 +899,7 @@ int sub_13AAE9(int a1)
 
 
 //----- (0013AC01) --------------------------------------------------------
-int sub_13AC01( int a1, int a2)
+int sub_13AC01( int16_t a1, int16_t a2)
 {
   int result; // eax
   int i; // [esp+8h] [ebp-4h]
@@ -1051,7 +1051,7 @@ int sub_13BA86()
 
 
 //----- (0013BAFB) --------------------------------------------------------
-int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a12, int a13, int a14, int a15, int16_t a16, int16_t a17, int16_t a18, int16_t a19)
+int sub_13BAFB( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8, int16_t a9, int16_t a10, int16_t a12, int16_t a13, int16_t a14, int16_t a15, int16_t a16, int16_t a17, int16_t a18, int16_t a19)
 {
   int64_t v19; // rax
   int16_t v23; // [esp+10h] [ebp-40h]
@@ -1059,7 +1059,7 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
   char v25; // [esp+18h] [ebp-38h]
   int16_t v26; // [esp+1Ch] [ebp-34h]
   int16_t v27; // [esp+20h] [ebp-30h]
-  int v28 = 0; // [esp+24h] [ebp-2Ch]
+  int16_t v28 = 0; // [esp+24h] [ebp-2Ch]
   int16_t v29; // [esp+48h] [ebp-8h]
   int16_t v30; // [esp+4Ch] [ebp-4h]
 
@@ -1136,7 +1136,7 @@ int sub_13BAFB( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
 
 
 //----- (0013BEC4) --------------------------------------------------------
-int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a12, int a13, int a14)
+int sub_13BEC4( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8, int16_t a9, int16_t a10, int16_t a12, int16_t a13, int16_t a14)
 {
   int v15; // [esp+0h] [ebp-4Ch]
   int v16; // [esp+4h] [ebp-48h]
@@ -1235,10 +1235,10 @@ int sub_13BEC4( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, 
 
 
 //----- (0013C22C) --------------------------------------------------------
-int sub_13C22C( int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a11, int a12, int a13, int a14, int16_t a16, int16_t a17, int a18, int a19, int a20, int a21)
+int sub_13C22C( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7, int16_t a8, int16_t a9, int16_t a11, int16_t a12, int16_t a13, int16_t a14, int16_t a16, int16_t a17, int16_t a18, int16_t a19, int16_t a20, int16_t a21)
 {
   int16_t v23; // [esp+20h] [ebp-54h]
-  int v24 = 0; // [esp+24h] [ebp-50h]
+  int16_t v24 = 0; // [esp+24h] [ebp-50h]
   int16_t v25; // [esp+28h] [ebp-4Ch]
   int16_t v26; // [esp+28h] [ebp-4Ch]
   int16_t v27; // [esp+2Ch] [ebp-48h]
@@ -1379,7 +1379,7 @@ int sub_13CCC5()
 
 
 //----- (0013CDA5) --------------------------------------------------------
-int sub_13CDA5()
+int8_t sub_13CDA5()
 {
   if ( !dword_18497C )
     return 0;
@@ -1478,7 +1478,7 @@ int sub_13D0F1(char *a1)
 
 
 //----- (0013D190) --------------------------------------------------------
-int sub_13D190( unsigned int a1)
+int sub_13D190( int8_t a1)
 {
   return VCALL(dword_18497C + 35, int (*)(int, _DWORD))(dword_18497C, a1);
 }
@@ -1519,7 +1519,7 @@ int sub_13D266()
 
 
 //----- (0013D2A6) --------------------------------------------------------
-int sub_13D2A6( unsigned int a1)
+int sub_13D2A6( int16_t a1)
 {
   if ( !a1 )
     return 0;
@@ -1832,7 +1832,7 @@ bool sub_13D97D()
 
 
 //----- (0013DABB) --------------------------------------------------------
-int16_t sub_13DABB( int a1, unsigned int a2, int a3)
+int16_t sub_13DABB( int16_t a1, int16_t a2, int a3)
 {
   int v3 = 0; // eax
   bool v5; // [esp+0h] [ebp-2Ch]
@@ -1971,7 +1971,7 @@ int sub_13DE7E(int result, int a2, uint16_t a3)
 
 
 //----- (0013DFBF) --------------------------------------------------------
-int sub_13DFBF( int16_t a1, int a2, unsigned int a3, unsigned int a4)
+int sub_13DFBF( int16_t a1, int a2, int16_t a3, unsigned int a4)
 {
   int v6; // [esp+Ch] [ebp-14h]
   int v7; // [esp+10h] [ebp-10h]

@@ -555,7 +555,7 @@ char *sub_14791B(char *result, unsigned int a2, int a3, char *a4)
 
 
 //----- (00147935) --------------------------------------------------------
-unsigned int sub_147935(int a1, int a2, int a3, int a4, int a5, unsigned int a6, int a7, int a8)
+unsigned int sub_147935(int a1, int a2, int a3, int a4, int a5, uint16_t a6, int a7, int a8)
 {
   int v9; // edx
   int v10; // eax

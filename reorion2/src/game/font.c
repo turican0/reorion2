@@ -182,7 +182,7 @@ int SetFontStyle_120BB5(int a1, const void *a2)
 
 
 //----- (00120CCB) --------------------------------------------------------
-int SetFontStyleShadow_120CCB(int a1, const void *a2)
+int SetFontStyleShadow_120CCB(int16_t a1, const void *a2)
 {
   int result; // eax
 
@@ -193,7 +193,7 @@ int SetFontStyleShadow_120CCB(int a1, const void *a2)
 
 
 //----- (00120D05) --------------------------------------------------------
-int sub_120D05(int a1, const void *a2)
+int sub_120D05(int16_t a1, const void *a2)
 {
   int result; // eax
 
@@ -204,7 +204,7 @@ int sub_120D05(int a1, const void *a2)
 
 
 //----- (00120D79) --------------------------------------------------------
-int SetFontStyleOutline_120D79(int a1, const void *a2)
+int SetFontStyleOutline_120D79(int16_t a1, const void *a2)
 {
   int result; // eax
 
@@ -215,7 +215,7 @@ int SetFontStyleOutline_120D79(int a1, const void *a2)
 
 
 //----- (00120DB3) --------------------------------------------------------
-int sub_120DB3(int a1, const void *a2)
+int sub_120DB3(int16_t a1, const void *a2)
 {
   int result; // eax
 
@@ -241,7 +241,7 @@ int SetFontEffectColors_120DED( int16_t a1, int a2)
 int SetFontLineSpacing_120E24(int a1)
 {
   int result; // eax
-  int v2; // [esp+0h] [ebp-4h]
+  int16_t v2; // [esp+0h] [ebp-4h]
 
   v2 = a1;
   fontLineSpacing_1B3EA2 = a1;
@@ -312,12 +312,12 @@ char sub_120F55( char result)
 
 
 //----- (0012102B) --------------------------------------------------------
-int PrintNumber_12102B(int a1, int a2, int a3, int a4)
+int PrintNumber_12102B(int16_t a1, int16_t a2, int a3, int a4)
 {
   _BYTE v5[12]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+Ch] [ebp-10h]
-  int v7; // [esp+14h] [ebp-8h]
-  int v8; // [esp+18h] [ebp-4h]
+  int16_t v7; // [esp+14h] [ebp-8h]
+  int16_t v8; // [esp+18h] [ebp-4h]
 
   v8 = a1;
   v7 = a2;
@@ -354,12 +354,12 @@ int PrintCentered_1210FD(int16_t a1, int16_t a2, const char *a3)
 
 
 //----- (00121153) --------------------------------------------------------
-int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
+int PrintNumberRight_121153(int16_t a1, int16_t a2, int a3, int a4)
 {
   _BYTE v5[12]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+Ch] [ebp-10h]
-  int v7; // [esp+14h] [ebp-8h]
-  int v8; // [esp+18h] [ebp-4h]
+  int16_t v7; // [esp+14h] [ebp-8h]
+  int16_t v8; // [esp+18h] [ebp-4h]
 
   v8 = a1;
   v7 = a2;
@@ -370,12 +370,12 @@ int PrintNumberRight_121153(int a1, int a2, int a3, int a4)
 
 
 //----- (00121199) --------------------------------------------------------
-int PrintNumberCentered_121199(int a1, int a2, int a3, int a4)
+int PrintNumberCentered_121199(int16_t a1, int16_t a2, int a3, int a4)
 {
   _BYTE v5[12]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+Ch] [ebp-10h]
-  int v7; // [esp+14h] [ebp-8h]
-  int v8; // [esp+18h] [ebp-4h]
+  int16_t v7; // [esp+14h] [ebp-8h]
+  int16_t v8; // [esp+18h] [ebp-4h]
 
   v8 = a1;
   v7 = a2;
@@ -410,7 +410,7 @@ int Print_1212B3(int16_t a1, int16_t a2, const char *a3)
 //----- (001212EB) --------------------------------------------------------
 
 
-int PrintDisplay_1212EB(int a1, int a2, const char *a3, int a4)
+int PrintDisplay_1212EB(int16_t a1, int16_t a2, const char *a3, int16_t a4)
 {
   int result; // eax
   int i; // [esp+0h] [ebp-30h]
@@ -556,7 +556,7 @@ int PrintDisplay_1212EB(int a1, int a2, const char *a3, int a4)
 
 
 //----- (00121814) --------------------------------------------------------
-unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int a4, int16_t a5)
+unsigned int sub_121814(uint16_t a1, uint16_t a2, const char *a3, int16_t a4, int16_t a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-38h]
@@ -728,10 +728,10 @@ int UseFontColors3_121BD8()
 
 
 //----- (00121C24) --------------------------------------------------------
-int16_t sub_121C24(int a1, int a2, int a3, int a4)
+int16_t sub_121C24(int a1, int16_t a2, int a3, int a4)
 {
   _BYTE v5[16]; // [esp+0h] [ebp-30h] BYREF
-  int v6; // [esp+10h] [ebp-20h]
+  int16_t v6; // [esp+10h] [ebp-20h]
   int v7; // [esp+14h] [ebp-1Ch]
   int v8; // [esp+18h] [ebp-18h]
   int v9; // [esp+1Ch] [ebp-14h]
@@ -765,12 +765,12 @@ int16_t DebugPrint_121CE5( int a1, int16_t a2, int a3)
 
 
 //----- (00121D19) --------------------------------------------------------
-int16_t sub_121D19(int a1, int a2, int a3, int a4)
+int16_t sub_121D19(int a1, int16_t a2, int a3, int a4)
 {
   _BYTE v5[16]; // [esp+0h] [ebp-1Ch] BYREF
   int v6; // [esp+10h] [ebp-Ch]
   int v7; // [esp+14h] [ebp-8h]
-  int v8; // [esp+18h] [ebp-4h]
+  int16_t v8; // [esp+18h] [ebp-4h]
 
   v6 = a1;
   v8 = a2;
@@ -782,7 +782,7 @@ int16_t sub_121D19(int a1, int a2, int a3, int a4)
 
 //----- (00121DEB) --------------------------------------------------------
 
-int DrawChar_121DEB(int a1, int a2, unsigned int a3)
+int16_t DrawChar_121DEB(int16_t a1, int16_t a2, int8_t a3)
 {
   int64_t v3; // rax
   int64_t v5; // [esp+0h] [ebp-38h] - dest ptr (low dword) : src glyph ptr (high dword)
@@ -813,7 +813,7 @@ int DrawChar_121DEB(int a1, int a2, unsigned int a3)
 
 
 //----- (00121E85) --------------------------------------------------------
-int sub_121E85(int a1, int a2, unsigned int a3)
+int16_t sub_121E85(int16_t a1, int16_t a2, int8_t a3)
 {
   int64_t v3; // rax
   int64_t v5; // [esp+0h] [ebp-38h] - dest ptr (low dword) : src glyph ptr (high dword)
@@ -846,8 +846,8 @@ int16_t DebugPrintAt_121F7B( int a1, int16_t a2, int a3)
   int16_t v11; // [esp+4h] [ebp-2Ch]
   int v12; // [esp+Ch] [ebp-24h]
   int v13; // [esp+10h] [ebp-20h]
-  int v14; // [esp+18h] [ebp-18h]
-  int v15; // [esp+1Ch] [ebp-14h]
+  int16_t v14; // [esp+18h] [ebp-18h]
+  int16_t v15; // [esp+1Ch] [ebp-14h]
   int16_t v16; // [esp+20h] [ebp-10h]
   int16_t v17; // [esp+24h] [ebp-Ch]
   int v18; // [esp+2Ch] [ebp-4h]
@@ -963,7 +963,7 @@ char *sub_1222DE()
 
 
 //----- (00122309) --------------------------------------------------------
-int sub_122309(uint16_t a1, int a2, const char *a3, int a4, int16_t a5)
+int sub_122309(uint16_t a1, int16_t a2, const char *a3, int16_t a4, int16_t a5)
 {
   unsigned int v5; // eax
   unsigned int v7; // [esp+4h] [ebp-3Ch]
@@ -1091,7 +1091,7 @@ LABEL_60:
 
 
 //----- (0012260F) --------------------------------------------------------
-int sub_12260F(int a1, int a2, unsigned int a3)
+int16_t sub_12260F(int16_t a1, int16_t a2, int8_t a3)
 {
   int v3; // eax
   int v4; // eax
@@ -1099,11 +1099,11 @@ int sub_12260F(int a1, int a2, unsigned int a3)
   int v7; // [esp+0h] [ebp-34h]
   int16_t v8; // [esp+4h] [ebp-30h]
   int16_t v9; // [esp+8h] [ebp-2Ch]
-  int v10 = 0; // [esp+Ch] [ebp-28h]
-  int v11; // [esp+14h] [ebp-20h]
-  int v12; // [esp+18h] [ebp-1Ch]
+  int16_t v10 = 0; // [esp+Ch] [ebp-28h]
+  int16_t v11; // [esp+14h] [ebp-20h]
+  int16_t v12; // [esp+18h] [ebp-1Ch]
   int16_t v14; // [esp+24h] [ebp-10h]
-  int v15; // [esp+28h] [ebp-Ch]
+  int16_t v15; // [esp+28h] [ebp-Ch]
 
   v7 = a1;
   v8 = a2;
@@ -1169,7 +1169,7 @@ int sub_12260F(int a1, int a2, unsigned int a3)
 
 
 //----- (001227EC) --------------------------------------------------------
-int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7)
+int sub_1227EC(int16_t a1, int16_t a2, int8_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7)
 {
   int v7; // eax
   int v9; // [esp+0h] [ebp-40h]
@@ -1227,7 +1227,7 @@ int sub_1227EC(int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, 
 
 
 //----- (0012297B) --------------------------------------------------------
-char PrintToBitmapRight_12297B( int a1, int a2, int a3, int a4)
+char PrintToBitmapRight_12297B( int16_t a1, int16_t a2, int a3, int a4)
 {
   int16_t v4; // ax
 
@@ -1238,7 +1238,7 @@ char PrintToBitmapRight_12297B( int a1, int a2, int a3, int a4)
 
 
 //----- (001229C5) --------------------------------------------------------
-char PrintToBitmapCentered_1229C5( int a1, int a2, int a3, int a4)
+char PrintToBitmapCentered_1229C5( int16_t a1, int16_t a2, int a3, int a4)
 {
   int16_t v4; // ax
 
@@ -1249,7 +1249,7 @@ char PrintToBitmapCentered_1229C5( int a1, int a2, int a3, int a4)
 
 
 //----- (00122A1F) --------------------------------------------------------
-char sub_122A1F( int a1, int a2, int a3, int a4, int a5)
+char sub_122A1F( int16_t a1, int16_t a2, int a3, int16_t a4, int a5)
 {
   int16_t v6; // [esp+Ch] [ebp-4h]
 
@@ -1262,14 +1262,14 @@ char sub_122A1F( int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (00122A6E) --------------------------------------------------------
-char PrintToBitmap_122A6E(int a1, int a2, const char *a3, type_flic_header *a4)
+char PrintToBitmap_122A6E(int16_t a1, int16_t a2, const char *a3, type_flic_header *a4)
 {
   return PrintToBitmapDisplay_122AAB(a1, a2, a3, 0, a4);
 }
 
 
 //----- (00122AAB) --------------------------------------------------------
-char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int16_t a4, type_flic_header *a5)
+char PrintToBitmapDisplay_122AAB(int16_t a1, int16_t a2, const char *a3, int16_t a4, type_flic_header *a5)
 {
   int i; // [esp+4h] [ebp-2Ch]
   int j; // [esp+4h] [ebp-2Ch]
@@ -1323,7 +1323,7 @@ char PrintToBitmapDisplay_122AAB(int a1, int a2, const char *a3, int16_t a4, typ
 
 
 //----- (00122D8A) --------------------------------------------------------
-char sub_122D8A(int a1, int a2, const char *a3, int a4, int16_t a5, int16_t *a6)
+char sub_122D8A(int a1, int a2, const char *a3, int16_t a4, int16_t a5, int16_t *a6)
 {
   int v6 = 0; // eax
   int v8; // [esp+8h] [ebp-3Ch]
@@ -1450,7 +1450,7 @@ LABEL_56:
 
 
 //----- (00123070) --------------------------------------------------------
-int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
+int sub_123070(int a1, int16_t a2, int8_t a3, int16_t *a4)
 {
   int result; // eax
   int16_t v6; // [esp+Ch] [ebp-30h]
@@ -1501,7 +1501,7 @@ int sub_123070(int a1, int16_t a2, unsigned int a3, int16_t *a4)
 
 //----- (001231B1) --------------------------------------------------------
 int sub_1231B1(
-        int16_t a1, int16_t a2, unsigned int a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7,
+        int16_t a1, int16_t a2, int8_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7,
         int16_t *a8)
 {
   int v8; // eax

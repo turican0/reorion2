@@ -24,7 +24,7 @@ int ShiftPaletteRange_1381B5(int a1, int a2)
 /* wave 183: rewritten from asm - Hex-Rays used an int64 index whose high
    half was a2, the byte loop wrote at 9<<32 (crash). Two palette tables
    shifted by a1 / a3 are applied to the even / odd lines. */
-int sub_1382BF( int a1, int16_t a2, int a3, int16_t a4, int16_t a5)
+int sub_1382BF( int8_t a1, int16_t a2, int8_t a3, int16_t a4, int16_t a5)
 {
   int i; // [ebp-14h]
 
@@ -41,14 +41,14 @@ int sub_1382BF( int a1, int16_t a2, int a3, int16_t a4, int16_t a5)
 
 
 //----- (001384B9) --------------------------------------------------------
-int GetAngleDegrees_1384B9(int a1, int a2)
+int16_t GetAngleDegrees_1384B9(int a1, int a2)
 {
   int v2; // eax
-  int v4; // [esp+10h] [ebp-14h]
+  int16_t v4; // [esp+10h] [ebp-14h]
   int v5; // [esp+14h] [ebp-10h]
   int v6; // [esp+18h] [ebp-Ch]
-  int v7; // [esp+1Ch] [ebp-8h]
-  int v8; // [esp+1Ch] [ebp-8h]
+  int16_t v7; // [esp+1Ch] [ebp-8h]
+  int16_t v8; // [esp+1Ch] [ebp-8h]
 
   v5 = a1;
   v6 = a2;
@@ -183,7 +183,7 @@ int CosScale_138776( int16_t a1, int a2)
 
 
 //----- (001387B2) --------------------------------------------------------
-int sub_1387B2( int a1, int *a2, int *a3)
+int sub_1387B2( int16_t a1, int *a2, int *a3)
 {
   int result; // eax
   int v4; // [esp+0h] [ebp-30h]

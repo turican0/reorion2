@@ -4,7 +4,7 @@
 /* run and shutdown (0x113D47 - 0x113E08) */
 
 //----- (00113D47) --------------------------------------------------------
-void RunGameAndExit_113D47(int a1, _BYTE *a2) // vlna 13: odebran, funkce se vraci
+void RunGameAndExit_113D47(int16_t a1, _BYTE *a2) // vlna 13: odebran, funkce se vraci
 {
   int v2 = 0; // eax
   int16_t v3; // [esp+0h] [ebp-8h]

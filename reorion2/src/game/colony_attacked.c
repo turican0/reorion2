@@ -301,8 +301,8 @@ int sub_B4E64( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 
 
 //----- (000B4EF6) --------------------------------------------------------
-int sub_B4EF6( int16_t a1,
-        int16_t a2, int16_t a3, int16_t a4, int a5, int a6, uint8_t a7,
+int16_t sub_B4EF6( int16_t a1,
+        int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, uint8_t a7,
         int a8,
         _WORD *a9,
         int16_t *a10,
@@ -508,14 +508,14 @@ int sub_B53B6( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 /* PORT (vlna 129): thunk. asm: `push 1 / jmp loc_B53B8`, tedy stejne telo
    jako sub_B53B6, jen s priznakem 1. IDA z nej udelala JUMPOUT (v portu
    NO-OP) a funkce nedelala nic. */
-int sub_B53C8( int16_t a1, int a2, int a3, int16_t a4)
+int sub_B53C8( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   return sub_B53CC(a1, a2, a3, a4, 1);
 }
 
 
 //----- (000B53CC) --------------------------------------------------------
-int sub_B53CC( int16_t a1, int a2, int a3, int16_t a4, int8_t a5)
+int sub_B53CC( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int8_t a5)
 {
   int16_t v6; // si
   uint16_t v7; // cx
@@ -604,14 +604,14 @@ void sub_B55A3( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
    jako sub_B55A3, jen s priznakem 1. IDA z nej udelala JUMPOUT (v portu
    NO-OP) a videla jen dva zasobnikove argumenty; ctyri registrove
    (eax/edx/ebx/ecx) zahodila. */
-void sub_B55C7( int16_t a1, int a2, int a3, int a4, int16_t a5, int a6)
+void sub_B55C7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int a6)
 {
   sub_B55CF(a1, a2, a3, a4, a5, a6, 1);
 }
 
 
 //----- (000B55CF) --------------------------------------------------------
-void sub_B55CF( int16_t a1, int a2, int a3, int a4, int16_t a5, int a6, uint8_t a7)
+void sub_B55CF( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, uint8_t a7)
 {
   int v8; // esi
   int v9; // ebx
@@ -865,7 +865,7 @@ LABEL_8:
 
 
 //----- (000B5ED2) --------------------------------------------------------
-void sub_B5ED2( int16_t a1, int a2, int16_t a3, int a4)
+void sub_B5ED2( int16_t a1, int16_t a2, int16_t a3, int a4)
 {
   int16_t v4; // ax
   int v5; // esi
@@ -1084,7 +1084,7 @@ void sub_B634B(void)
 
 
 //----- (000B6352) --------------------------------------------------------
-int sub_B6352( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t *a6, int16_t a7)
+int8_t sub_B6352( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t *a6, int16_t a7)
 {
   /* B4DC1: step (dx, dy); B4DD1: wall cell (dx, dy, side) */
   static const signed char kStep[16] = { 1, 1, -1, -1, -1, 1, 1, -1, 0, 1, 1, 0, 0, -1, -1, 0 };
@@ -1161,7 +1161,7 @@ int GetColonyVegetationPicture_B65D8( int16_t a1, int16_t a2)
 
 
 //----- (000B6647) --------------------------------------------------------
-int sub_B6647( int16_t a1, int a2, int16_t a3)
+int16_t sub_B6647( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // si
   int v5; // ecx
@@ -1177,7 +1177,7 @@ int sub_B6647( int16_t a1, int a2, int16_t a3)
 
 
 //----- (000B66D0) --------------------------------------------------------
-int sub_B66D0( int16_t a1)
+int16_t sub_B66D0( int16_t a1)
 {
   int result; // eax
 
@@ -1249,7 +1249,7 @@ LABEL_19:
 
 
 //----- (000B67E4) --------------------------------------------------------
-int sub_B67E4( int16_t a1, int16_t a2)
+int16_t sub_B67E4( int16_t a1, int16_t a2)
 {
   int v2; // edx
   int16_t v3; // bx
@@ -1275,7 +1275,7 @@ int sub_B67E4( int16_t a1, int16_t a2)
 
 
 //----- (000B6860) --------------------------------------------------------
-int sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int a4)
+int16_t sub_B6860(_WORD *a1, _WORD *a2, _WORD *a3, int16_t a4)
 {
   int v4; // edi
   char *v5; // esi
@@ -1436,7 +1436,7 @@ void sub_B6977()
 
 
 //----- (000B6B95) --------------------------------------------------------
-void sub_B6B95( int16_t a1, int a2, unsigned int a3)
+void sub_B6B95( int16_t a1, int16_t a2, uint8_t a3)
 {
   int16_t j; // di
   int v4; // ecx
@@ -1805,7 +1805,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
 
 
 //----- (000B771D) --------------------------------------------------------
-int sub_B771D( unsigned int a1)
+int16_t sub_B771D( uint8_t a1)
 {
   int result; // eax
   int i; // dx
@@ -1832,7 +1832,7 @@ int16_t sub_B774D()
 
 
 //----- (000B776D) --------------------------------------------------------
-int16_t sub_B776D( unsigned int a1)
+int16_t sub_B776D( uint8_t a1)
 {
   int v2; // [esp+0h] [ebp-4h]
 
@@ -1911,7 +1911,7 @@ void sub_B7825()
 
 
 //----- (000B78BE) --------------------------------------------------------
-type_ground_soldier *sub_B78BE( unsigned int a1)
+type_ground_soldier *sub_B78BE( uint8_t a1)
 {
   int i; // dx
   type_ground_soldier *soldier; // esi
@@ -1927,7 +1927,7 @@ type_ground_soldier *sub_B78BE( unsigned int a1)
 
 
 //----- (000B7908) --------------------------------------------------------
-type_ground_soldier *sub_B7908( unsigned int a1, int a2, int a3)
+type_ground_soldier *sub_B7908( uint8_t a1, int16_t a2, int8_t a3)
 {
   int16_t v4; // si
   type_ground_soldier *v5; // ebx
@@ -1981,7 +1981,7 @@ void sub_B7A12()
 {
   type_ground_soldier *v0; // ecx
   type_ground_soldier *v1; // eax
-  int v2; // [esp+0h] [ebp-4h]
+  uint8_t v2; // [esp+0h] [ebp-4h]
 
   for ( v2 = 0; v2 < 2; ++v2 )
   {
@@ -2028,7 +2028,7 @@ void sub_B7ACC()
 
 
 //----- (000B7B1C) --------------------------------------------------------
-int sub_B7B1C(type_ground_soldier *a1)
+int16_t sub_B7B1C(type_ground_soldier *a1)
 {
   type_ground_soldier *v1; // edx
   int v2; // ebx
@@ -2044,7 +2044,7 @@ int sub_B7B1C(type_ground_soldier *a1)
 
 
 //----- (000B7B57) --------------------------------------------------------
-int sub_B7B57(type_ground_soldier *a1)
+int16_t sub_B7B57(type_ground_soldier *a1)
 {
   type_ground_soldier *v1; // edx
   int v2; // ebx
@@ -2060,14 +2060,14 @@ int sub_B7B57(type_ground_soldier *a1)
 
 
 //----- (000B7B92) --------------------------------------------------------
-void sub_B7B92( unsigned int a1)
+void sub_B7B92( uint8_t a1)
 {
   type_ground_soldier *v8; // ecx
   type_ground_soldier v11; // [esp+0h] [ebp-34h]
   int v5; // edi
   int v6; // esi
-  int i; // [esp+2Ch] [ebp-8h]
-  int j; // [esp+28h] [ebp-Ch]
+  int16_t i; // [esp+2Ch] [ebp-8h]
+  int16_t j; // [esp+28h] [ebp-Ch]
 
   /* sorts by the lower edge of the picture */
   for ( i = 0; i < 40; ++i )
@@ -2202,7 +2202,7 @@ LABEL_9:
 
 
 //----- (000B7E22) --------------------------------------------------------
-type_ground_soldier *sub_B7E22( unsigned int a1)
+type_ground_soldier *sub_B7E22( uint8_t a1)
 {
   int i; // dx
   type_ground_soldier *soldier; // eax
@@ -2366,7 +2366,7 @@ LABEL_21:
 
 
 //----- (000B81F7) --------------------------------------------------------
-int sub_B81F7( unsigned int a1, int a2, unsigned int a3)
+int sub_B81F7( uint8_t a1, uint8_t a2, uint8_t a3)
 {
   int result; // eax
 
@@ -2598,7 +2598,7 @@ void sub_B861F(type_ground_soldier *a1)
 
 
 //----- (000B86B4) --------------------------------------------------------
-void sub_B86B4( unsigned int a1)
+void sub_B86B4( uint8_t a1)
 {
   int16_t v2; // dx
   _BOOL2 v3; // cx
@@ -2617,7 +2617,7 @@ void sub_B86B4( unsigned int a1)
 
 
 //----- (000B86F6) --------------------------------------------------------
-type_ground_soldier *sub_B86F6( unsigned int a1)
+type_ground_soldier *sub_B86F6( uint8_t a1)
 {
   int i; // ax
 
@@ -2631,7 +2631,7 @@ type_ground_soldier *sub_B86F6( unsigned int a1)
 
 
 //----- (000B8732) --------------------------------------------------------
-int sub_B8732( int a1, unsigned int a2)
+int16_t sub_B8732( int16_t a1, uint8_t a2)
 {
   int v4; // edx
   int i; // bx
@@ -2647,7 +2647,7 @@ int sub_B8732( int a1, unsigned int a2)
 
 
 //----- (000B877D) --------------------------------------------------------
-int sub_B877D( unsigned int a1)
+int16_t sub_B877D( uint8_t a1)
 {
   type_ground_army *army; // edx
   int i; // ebx
@@ -2663,7 +2663,7 @@ int sub_B877D( unsigned int a1)
 
 
 //----- (000B87CD) --------------------------------------------------------
-void sub_B87CD( unsigned int a1)
+void sub_B87CD( uint8_t a1)
 {
   static const int16_t startX[2] = { -10, 640 };
   type_ground_soldier *v2; // ecx
@@ -2695,7 +2695,7 @@ void sub_B87CD( unsigned int a1)
 
 
 //----- (000B88B2) --------------------------------------------------------
-void sub_B88B2( unsigned int a1)
+void sub_B88B2( uint8_t a1)
 {
   static const int16_t startX[2] = { 50, 590 };
   type_ground_soldier *v2; // eax
@@ -2988,7 +2988,7 @@ static const type_rifle_shot rifleShots[] = {
 
 /* Without a rifle the original (1.31 and 1.50) draws with the garbage of the stack; the first rifle is what 1.50
    uses there for the sound (B9330). DOSBox has the same fix. */
-static void DrawRifleShot_B90BA(int x1, int y1, int x2, int y2, int side)
+static void DrawRifleShot_B90BA(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t side)
 {
   int tech = (side ? dword_19F37C : dword_19F378)->bonus.rifleTech;
   const uint8_t *look = rifleShots[0].look;
@@ -3017,7 +3017,7 @@ void sub_B8F5F(type_ground_soldier *a1)
   int16_t y2; // [esp+Ch] [ebp-24h] BYREF
   int16_t distance; // di
   int16_t start; // [esp+28h] [ebp-8h]
-  int length; // [esp+8h] [ebp-28h]
+  int16_t length; // [esp+8h] [ebp-28h]
   int v17; // eax
 
   target = a1->target;
@@ -3051,7 +3051,7 @@ void sub_B8F5F(type_ground_soldier *a1)
 
 
 //----- (000B92A4) --------------------------------------------------------
-int sub_B92A4( int a1)
+int16_t sub_B92A4( uint8_t a1)
 {
   uint8_t v2; // al
 

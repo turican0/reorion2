@@ -634,7 +634,7 @@ int sub_A0CD5( int16_t a1, _WORD *a2, _WORD *a3)
 
 
 //----- (000A0D78) --------------------------------------------------------
-int LoadFleetIcon_A0D78( int a1, int a2)
+int LoadFleetIcon_A0D78( int16_t a1, int8_t a2)
 {
   int16_t v3; // dx
   int16_t v4; // cx
@@ -742,7 +742,7 @@ int16_t sub_A0F2A(int16_t *a1, int a2, int16_t *a3)
 
 
 //----- (000A0FA8) --------------------------------------------------------
-int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
+int16_t sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
 {
   int64_t v4; // rax
   int64_t v5; // rax
@@ -769,7 +769,7 @@ int sub_A0FA8(int16_t *a1, int16_t a2, int16_t a3)
   int16_t v19; // [esp+64h] [ebp-14h]
   uint16_t v20; // [esp+68h] [ebp-10h]
   int16_t v21; // [esp+6Ch] [ebp-Ch]
-  int v22; // [esp+70h] [ebp-8h]
+  int16_t v22; // [esp+70h] [ebp-8h]
   int16_t v23; // [esp+74h] [ebp-4h]
 
   v19 = a2;
@@ -995,7 +995,7 @@ int sub_A13B0( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
   v15 = v7;
   v16 = v6;
   SetMapLabelFont_7A00A(v5, 0, v5);
-  GetFontCurrentColors_8F625((int)v14);
+  GetFontCurrentColors_8F625((uint8_t *)v14);
   SetFontStyle_120BB5(v3 <= 1, v14);
   v12 = ships_197F9C[v17].eta;
   v8 = GetHString_7A990(0x133u);
@@ -1135,7 +1135,7 @@ void DestroyShip_A163A( int16_t a1)
 
 
 //----- (000A16BF) --------------------------------------------------------
-int sub_A16BF( int a1, int16_t a2, unsigned int a3)
+int sub_A16BF( uint16_t a1, int16_t a2, uint8_t a3)
 {
   int16_t v5; // dx
   int16_t v6; // si
@@ -1181,7 +1181,7 @@ LABEL_8:
 
 
 //----- (000A1762) --------------------------------------------------------
-int sub_A1762( int16_t a1, int8_t a2, void *a3, int a4)
+int sub_A1762( int16_t a1, int8_t a2, void *a3, int8_t a4)
 {
   int16_t v5; // si
   int16_t v6; // ebx
@@ -1283,7 +1283,7 @@ LABEL_21:
 
 
 //----- (000A1A23) --------------------------------------------------------
-void SendMonsterToStar_A1A23( int16_t a1, int16_t a2, int a3)
+void SendMonsterToStar_A1A23( int16_t a1, int16_t a2, int8_t a3)
 {
   int v5; // esi
   type_ship *v6; // eax
@@ -1425,7 +1425,7 @@ int sub_A1C0D(int a1)
 
 //----- (000A1C74) --------------------------------------------------------
 unsigned int sub_A1C74(
-        unsigned int result, int a2, int a3, int a4, int a5, int16_t a6, int16_t a7,
+        unsigned int result, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int16_t a7,
         _WORD *a8,
         _WORD *a9,
         _WORD *a10)

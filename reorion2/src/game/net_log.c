@@ -183,7 +183,7 @@ int sub_13EBFE(int a1)
 
 
 //----- (0013EE7E) --------------------------------------------------------
-int sub_13EE7E( int a1, int16_t a2, int a3, int a4, int a5)
+int sub_13EE7E( int16_t a1, int16_t a2, int a3, int a4, int a5)
 {
   int result; // eax
   int16_t i; // [esp+10h] [ebp-8h]

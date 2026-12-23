@@ -106,7 +106,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
   int16_t v15; // [esp+64h] [ebp-18h]
   int16_t v16; // [esp+68h] [ebp-14h]
   int v17; // [esp+6Ch] [ebp-10h]
-  int v18 = 0; // [esp+78h] [ebp-4h]
+  int16_t v18 = 0; // [esp+78h] [ebp-4h]
 
   SetPageOff_124D41();
   if ( word_19994C == 1 )
@@ -218,7 +218,7 @@ int DrawDiplomacyScreen_16F00(int a1, int a2, int a3, int a4)
 
 
 //----- (00017227) --------------------------------------------------------
-int16_t sub_17227( int16_t a1, int a2, char a3)
+int16_t sub_17227( int16_t a1, int16_t a2, char a3)
 {
   int16_t *a4;
   int16_t v4; // ecx
@@ -544,7 +544,7 @@ _BOOL1 sub_17847( int16_t a1, int16_t a2, _BYTE *a3)
 
 
 //----- (000179F4) --------------------------------------------------------
-int ConfirmDeclareWar_179F4(int16_t a1, int16_t a2)
+int16_t ConfirmDeclareWar_179F4(int16_t a1, int16_t a2)
 {
   int v1; // esi
   int v2; // eax
@@ -677,7 +677,7 @@ int DrawDiplomatGreeting_17D1D()
 
 
 //----- (00017D5B) --------------------------------------------------------
-void ProposeTreatyMenu_17D5B( int a1, int16_t a2)
+void ProposeTreatyMenu_17D5B( int16_t a1, int16_t a2)
 {
   int16_t v2; // eax
   int v3; // ecx
@@ -794,7 +794,7 @@ LABEL_18:
 
 
 //----- (000180D4) --------------------------------------------------------
-void BreakTreatyMenu_180D4( int a1, int a2)
+void BreakTreatyMenu_180D4( int16_t a1, int16_t a2)
 {
   int16_t v2; // eax
   int v3; // edx
@@ -898,7 +898,7 @@ LABEL_24:
 
 
 //----- (00018309) --------------------------------------------------------
-void ApplyBreakTreaty_18309( int16_t a1, int16_t a2, unsigned int a3)
+void ApplyBreakTreaty_18309( int16_t a1, int16_t a2, uint16_t a3)
 {
   int v4; // eax
   int v5; // eax
@@ -1086,11 +1086,10 @@ LABEL_13:
 
 
 //----- (0001883A) --------------------------------------------------------
-void sub_1883A(int16_t a1, unsigned int a2)
+void sub_1883A(int16_t a1, int16_t a2)
 {
   int16_t v2; // edx
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 7u )
   {
     if ( a2 <= 7u )
@@ -1128,12 +1127,11 @@ LABEL_15:
 
 
 //----- (000188E0) --------------------------------------------------------
-char sub_188E0(int a1, unsigned int a3, int a4)
+char sub_188E0(int a1, int16_t a3, int16_t a4)
 {
   int16_t v4; // edx
   char result = 0; // al
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 >= 7u )
   {
     if ( a3 <= 7u )
@@ -1555,13 +1553,13 @@ void DiplomacyWaitForClick_19919(void)
 
 
 //----- (00019997) --------------------------------------------------------
-int sub_19997(int16_t a1, int16_t a2, unsigned int a3)
+int16_t sub_19997(int16_t a1, int16_t a2, int16_t a3)
 {
   int v3; // eax
   int v4; // eax
   int16_t v5; // cx
   int16_t v7; // [esp+0h] [ebp-20h]
-  int v8; // [esp+4h] [ebp-1Ch]
+  uint16_t v8; // [esp+4h] [ebp-1Ch]
   int16_t v9 = 0; // [esp+8h] [ebp-18h] BYREF
   int16_t v10 = 0; // [esp+Ch] [ebp-14h] BYREF
   int16_t v11 = 0; // [esp+10h] [ebp-10h] BYREF
@@ -1647,7 +1645,7 @@ int sub_19997(int16_t a1, int16_t a2, unsigned int a3)
 
 
 //----- (00019B78) --------------------------------------------------------
-int sub_19B78( int a1, unsigned int a2, int16_t a3, int16_t a4, int16_t a5)
+uint16_t sub_19B78( uint16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   int16_t v5; // eax
   int v6; // ecx
@@ -1661,7 +1659,6 @@ int sub_19B78( int a1, unsigned int a2, int16_t a3, int16_t a4, int16_t a5)
   _BYTE v21[16]; // [esp+38h] [ebp-14h] BYREF
   int v22; // [esp+48h] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* edx spilled to var_44 (word ptr): read as a word */
   v5 = 0;
   do
   {
@@ -1759,7 +1756,7 @@ int sub_19D5F(int16_t a1, int16_t a2, _WORD *a3, int a4)
 
 
 //----- (00019DE8) --------------------------------------------------------
-int DiplomacyChoiceList_19DE8( int16_t a1, int a2, int a3, int a4)
+int DiplomacyChoiceList_19DE8( int16_t a1, int a2, int8_t a3, int a4)
 {
   int16_t v4; // eax
   int v5; // edx
@@ -1922,7 +1919,7 @@ int DiplomacyPagedList_19F26(int16_t a1, int a2, int a3, char *a4, int16_t a5, c
 
 
 //----- (0001A1FD) --------------------------------------------------------
-int ChooseSystemOffer_1A1FD( int16_t a1, int16_t a2, int16_t a3, uint16_t a4)
+int16_t ChooseSystemOffer_1A1FD( int16_t a1, int16_t a2, int16_t a3, uint16_t a4)
 {
   int16_t v4; // ax
   int16_t v5; // edi
@@ -1997,7 +1994,7 @@ void DrawChooseSystemOffer_1A42D(int a1, int a2, int a3, int a4, int a5)
 
 
 //----- (0001A44D) --------------------------------------------------------
-void sub_1A44D( int16_t a1, int a2, unsigned int a3, _WORD *a4, int a5)
+void sub_1A44D( int16_t a1, int a2, uint16_t a3, _WORD *a4, int a5)
 {
   int v6; // ebx
   int16_t i; // dx
@@ -2082,7 +2079,7 @@ int sub_1ABBE( int16_t a1, int16_t a2)
 
 
 //----- (0001AC12) --------------------------------------------------------
-int AskAcceptExchange_1AC12(void)
+int16_t AskAcceptExchange_1AC12(void)
 {
   int16_t v1; // eax
   int v2; // edx
@@ -2257,7 +2254,7 @@ int sub_1AFA0(__int16 a1, __int16 a2)
 
 
 //----- (0001AFA6) --------------------------------------------------------
-int sub_1AFA6( int a1, int a2, /*int16_t *a3,*/ int a4)
+int sub_1AFA6( int a1, int8_t a2, /*int16_t *a3,*/ int a4)
 {
   _BOOL2 v4; // ax
   int16_t v5; // ax
@@ -2518,13 +2515,12 @@ LABEL_27:
 
 
 //----- (0001B06B) --------------------------------------------------------
-int sub_1B06B( int16_t a1, int16_t a2, unsigned int a3)
+int16_t sub_1B06B( int16_t a1, int16_t a2, int16_t a3)
 {
   int v4; // edx
   int v5; // eax
   int v6; // eax
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 < 3u )
   {
     if ( a3 )
@@ -2583,7 +2579,7 @@ int sub_1B06B( int16_t a1, int16_t a2, unsigned int a3)
 
 
 //----- (0001B1A7) --------------------------------------------------------
-int AskAcceptCounterOffer_1B1A7(int16_t a1, int16_t a2, unsigned int a3)
+int AskAcceptCounterOffer_1B1A7(int16_t a1, int16_t a2, int16_t a3)
 {
   int v3; // edi
   int16_t v4; // ax
@@ -2669,7 +2665,7 @@ int AskAcceptCounterOffer_1B1A7(int16_t a1, int16_t a2, unsigned int a3)
 /* wave 183: from asm 1B35A-1B3B4 - returns 1 (ax) when sub_1C417 says so, when
    sub_19D5F finds something or when [+50] of a1 is over 100; Hex-Rays made it
    void with a JUMPOUT to a shared epilog */
-int sub_1B35A( int16_t a1, int16_t a2)
+int16_t sub_1B35A( int16_t a1, int16_t a2)
 {
   _BYTE v4[12]; // [esp+0h] [ebp-10h] BYREF
   int16_t v5; // [esp+Ch] [ebp-4h] BYREF
@@ -2686,7 +2682,7 @@ int sub_1B35A( int16_t a1, int16_t a2)
 
 
 //----- (0001B3B5) --------------------------------------------------------
-int AskAcceptDemand_1B3B5( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
+int16_t AskAcceptDemand_1B3B5( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int v4; // esi
   char v6[40]; // [esp+0h] [ebp-1B8h] BYREF
@@ -2712,7 +2708,7 @@ int AskAcceptDemand_1B3B5( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 
 
 //----- (0001B487) --------------------------------------------------------
-void sub_1B487( int a1, int a2, int16_t a3, int16_t a4)
+void sub_1B487( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int16_t v7; // bx
   int v8; // ecx
@@ -3074,7 +3070,7 @@ void DrawDiplomatPortrait_1B92E(int16_t *a1)
 //----- (0001BD5B) --------------------------------------------------------
 /* wave 184: rewritten from asm 1BD5B-1C412 - the gift menu of the diplomacy screen: a1 = eax
    giving player, a2 = edx receiver. Returns esi (1 = accepted, else 0 or the answer word). */
-int NegotiateOffer_1BD5B( int16_t a1, int16_t a2)
+uint16_t NegotiateOffer_1BD5B( int16_t a1, int16_t a2)
 {
   int16_t v200 = a1;   // [ebp-200h]
   int16_t v204 = a2;   // [ebp-204h]
@@ -3262,7 +3258,7 @@ int NegotiateOffer_1BD5B( int16_t a1, int16_t a2)
 
 
 //----- (0001C417) --------------------------------------------------------
-int sub_1C417( int16_t a1, int a2)
+int16_t sub_1C417( int16_t a1, int16_t a2)
 {
   char v2; // cl
   int16_t v3; // di
@@ -3454,7 +3450,7 @@ void sub_1C873( int a1)
 
 
 //----- (0001C8D9) --------------------------------------------------------
-void sub_1C8D9( int a1, int16_t a2)
+void sub_1C8D9( int16_t a1, int16_t a2)
 {
   void *v3; // edx
   char *v4; // edi
@@ -3623,8 +3619,8 @@ void ChooseTechTrade_1CB4D(int16_t a1, int16_t a2)
   int v48; // [esp+520h] [ebp-14h]
   int16_t v49; // [esp+524h] [ebp-10h]
   uint16_t v50; // [esp+528h] [ebp-Ch]
-  int v51 = 0; // [esp+52Ch] [ebp-8h]
-  int v52 = 0; // [esp+530h] [ebp-4h]
+  int16_t v51 = 0; // [esp+52Ch] [ebp-8h]
+  int16_t v52 = 0; // [esp+530h] [ebp-4h]
 
   v22 = a2;   /* wave 181: v22 saved by the prologue (push edx) */
   v24 = a1;   /* wave 181: v24 saved by the prologue (push eax) */
@@ -3794,7 +3790,7 @@ int sub_1CFB1(int16_t a1, int16_t a2, int16_t *a3, int16_t *a4, int16_t *a5)
 
 
 //----- (0001D0F8) --------------------------------------------------------
-int ConfirmSurrender_1D0F8(int16_t a1, int16_t a2)
+int16_t ConfirmSurrender_1D0F8(int16_t a1, int16_t a2)
 {
   int result = 0;   /* esi */
   int v1; // eax
@@ -3841,7 +3837,7 @@ int ConfirmSurrender_1D0F8(int16_t a1, int16_t a2)
 
 
 //----- (0001D237) --------------------------------------------------------
-int OfferMoneyDialog_1D237( int a1, int16_t a2, char a3)
+int16_t OfferMoneyDialog_1D237( int16_t a1, int16_t a2, char a3)
 {
   char v3; // dl
   int16_t v4; // eax
@@ -3864,7 +3860,7 @@ int OfferMoneyDialog_1D237( int a1, int16_t a2, char a3)
   _BYTE v23[16]; // [esp+44h] [ebp-24h] BYREF
   int16_t v24; // [esp+54h] [ebp-14h]
   int v25; // [esp+58h] [ebp-10h] BYREF
-  int v26; // [esp+5Ch] [ebp-Ch]
+  int16_t v26; // [esp+5Ch] [ebp-Ch]
   int16_t v27; // [esp+60h] [ebp-8h]
   char v28; // [esp+64h] [ebp-4h]
 
@@ -5066,11 +5062,10 @@ char sub_1F17D()
 
 
 //----- (0001F230) --------------------------------------------------------
-char sub_1F230(int a1, unsigned int a2, int a4)
+char sub_1F230(int a1, int16_t a2, int a4)
 {
   char result = 0; // al
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   if ( a2 >= 0x7D0u && a2 < 0xBB8u )
   {
     if ( a2 == 2000 )

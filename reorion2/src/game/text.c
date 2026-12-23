@@ -4,7 +4,7 @@
 /* text printing and layout (0x102DAB - 0x106AF3) */
 
 //----- (00102DAB) --------------------------------------------------------
-void PrintTextShrinkToFit_102DAB( int16_t a1, int16_t a2, int a3, int16_t a4, int a5, unsigned int a6, int8_t a7)
+void PrintTextShrinkToFit_102DAB( int16_t a1, int16_t a2, int a3, int16_t a4, int a5, int16_t a6, int8_t a7)
 {
   uint16_t v8; // [esp+4h] [ebp-1Ch]
   int16_t v9; // [esp+8h] [ebp-18h]
@@ -198,7 +198,7 @@ int PrintFittedText_102FD8(int x, int centerY, int width, int maxHeight,
    PrintWrappedText_10370A hned na kontrole `a4 < 10`, takze VSECHEN text kresleny pres
    tuhle obalku tise mizel - napr. nazev planety na obrazovce PLANETS.
    Stejny tvar uz ma sub_1031AA/sub_1031C6. */
-int sub_10315D(int x, int y, int w, int h, int str, int a_word)
+int sub_10315D(int16_t x, int16_t y, int16_t w, int16_t h, int str, int a_word)
 {
   a_word = (int16_t)a_word;   /* wave 185: the stack word arg_4 is read as a word */
   return PrintFittedText_102FD8((int16_t)x, (int16_t)y, (int16_t)w, (int16_t)h,
@@ -233,7 +233,7 @@ int sub_103183(int a1, int a2, int a3)
 // ktere IDA zahodila - stejny deficit, jaky mela sub_1031C6 pred vlnou 61.
 // Do vlny 95 tahle funkce v portu NEDELALA VUBEC NIC, takze se nekreslil
 // popis kolonie ani dalsi texty v okenkach.
-int sub_1031AA(int x, int y, int w, int h, int str, int a_word)
+int sub_1031AA(int16_t x, int16_t y, int16_t w, int16_t h, int str, int a_word)
 {
   a_word = (int16_t)a_word;   /* wave 185: the stack word arg_4 is read as a word */
   return PrintFittedText_102FD8((int16_t)x, (int16_t)y, (int16_t)w, (int16_t)h,
@@ -257,12 +257,9 @@ int sub_1031B8(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 // a teprve to jde do PrintFittedText_102FD8 jako edx. Stack: arg_0 = retezec, arg_4 = word,
 // dal 0, 0, 1 (= centrovat svisle).
 // Bez tohohle se popisky v rameccich NEW GAME nekreslily vubec.
-int sub_1031C6(int x, int y, int w, int h, int str, int a_word)
+int sub_1031C6(int16_t x, int16_t y, int16_t w, int16_t h, int str, int a_word)
 {
   a_word = (int16_t)a_word;   /* wave 185: the stack word arg_4 is read as a word */
-  w = (int16_t)w;   /* wave 185: the original reads only the low word */
-  h = (int16_t)h;   /* wave 185: the original reads only the low word */
-  x = (int16_t)x;   /* wave 185: the original reads only the low word */
   return PrintFittedText_102FD8((int16_t)x, (int16_t)((int16_t)y + (int16_t)h / 2),
                     (int16_t)w, (int16_t)h, str, a_word, 0, 0, 1);
 }
@@ -289,7 +286,7 @@ void sub_103200(int a1, int a2, int a3)
    Ctyri registrove argumenty (eax=x, edx=y, ebx=sirka, ecx=vyska) IDA
    zahodila - v hlavicce zbyly jen dva zasobnikove. Doplneny podle asm,
    stejnym tvarem, jaky uz ma sub_1031C6: svisle se centruje pres y + h/2. */
-void sub_10323B(int x, int y, int w, int h, int str, int a6)
+void sub_10323B(int16_t x, int16_t y, int16_t w, int16_t h, int str, int a6)
 {
   PrintFittedText_102FD8((int16_t)x, (int16_t)((int16_t)y + (int16_t)h / 2),
              (int16_t)w, (int16_t)h, str, a6, 0, 1, 1);
@@ -331,7 +328,7 @@ int sub_1032D8(int16_t a1, int16_t a2, int16_t a3, int a4, int a5)
 
 
 //----- (001032FB) --------------------------------------------------------
-int sub_1032FB(int result)
+int16_t sub_1032FB(int result)
 {
   result = (int16_t)result;   /* wave 185: the original reads only the low word */
   if ( (int16_t)result >= 75 )
@@ -707,7 +704,7 @@ int MeasureTextHeight_103952(int16_t a1, int a2)
 //----- (00103971) --------------------------------------------------------
 /* wave 183: from asm 103971-10398F - measure only (PrintWrappedText_10370A with x = y = 0
    and draw flag 0: eax = width, edx = text, ebx = style), result word_1A4EBA */
-int MeasureTextWidth_103971(int16_t _p0, _DWORD _p1, int16_t _p2)
+int16_t MeasureTextWidth_103971(int16_t _p0, _DWORD _p1, int16_t _p2)
 {
   PrintWrappedText_10370A(0, 0, _p1, _p0, _p2, 0, 0);
   return textBlockWidth_1ACEBA;
@@ -913,19 +910,15 @@ int sub_103BB3(int a1, int a2)
 
 
 //----- (00103BC4) --------------------------------------------------------
-int PrintWrappedTextAltEx_103BC4( unsigned int a1, unsigned int a2, int16_t a3, int a4, int16_t a5)
+int PrintWrappedTextAltEx_103BC4( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return PrintWrappedTextAlt_103D53(a1, a2, a3, a4, a5, 0, 1);
 }
 
 
 //----- (00103BE2) --------------------------------------------------------
-int sub_103BE2( unsigned int a1, unsigned int a2, int16_t a3, int a4, int16_t a5, int a6)
+int sub_103BE2( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int a6)
 {
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
   return PrintWrappedTextAlt_103D53(a1, a2, a3, a4, a5, a6, 1);
 }
 
@@ -1034,7 +1027,7 @@ int MeasureTextHeightAlt_103CAF( int16_t a1, int a2)
 
 
 //----- (00103CD6) --------------------------------------------------------
-int MeasureWrappedTextHeight_103CD6( int16_t a1, int a2, int16_t a3)
+int16_t MeasureWrappedTextHeight_103CD6( int16_t a1, int a2, int16_t a3)
 {
   int v3; // eax
 
@@ -1054,7 +1047,7 @@ int16_t sub_103D0C()
 //----- (00103D53) --------------------------------------------------------
 
 
-int PrintWrappedTextAlt_103D53( unsigned int a1, unsigned int a2, int a3, int a4, uint8_t a5, int a6, uint8_t a7)
+int PrintWrappedTextAlt_103D53( int16_t a1, int16_t a2, int16_t a3, int a4, uint8_t a5, int a6, uint8_t a7)
 {
   int result; // eax
   char v8; // dl
@@ -1375,7 +1368,7 @@ int sub_104292( uint8_t a1)
 
 
 //----- (001043B0) --------------------------------------------------------
-char HandleTextFormatCode_1043B0( unsigned int a1, int a2, int a3, int a4)
+char HandleTextFormatCode_1043B0( uint8_t a1, int a2, int a3, int a4)
 {
   type_text_fmt *v4; // eax
   _BYTE *v5; // edx
@@ -1816,7 +1809,7 @@ char sub_1048FF()
 
 
 //----- (0010494E) --------------------------------------------------------
-char sub_10494E( int a1)
+char sub_10494E( int16_t a1)
 {
   int16_t v1; // bx
   char v2; // al
@@ -2212,7 +2205,7 @@ int sub_104F19()
 
 
 //----- (00104F6A) --------------------------------------------------------
-int sub_104F6A( unsigned int a1)
+int sub_104F6A( uint16_t a1)
 {
   int result; // eax
 
@@ -2243,13 +2236,12 @@ int sub_104F6A( unsigned int a1)
 
 
 //----- (00104FEB) --------------------------------------------------------
-char sub_104FEB( unsigned int a1, int a2)
+char sub_104FEB( int16_t a1, int a2)
 {
   char result; // al
   char v3; // bl
   int v4; // eax
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   if ( a1 >= 0x10u )
     return 0;
   v3 = byte_1ACF60[a1] - 1;
@@ -2491,7 +2483,7 @@ char sub_1053DA( int a1, int a2)
 
 
 //----- (0010541B) --------------------------------------------------------
-int sub_10541B( unsigned int a1, int a2, int a3)
+int sub_10541B( uint16_t a1, int8_t a2, int a3)
 {
   int result; // eax
 
@@ -2898,7 +2890,7 @@ char sub_10599E(int *a1, _BYTE *a2)
 
 
 //----- (00105A2C) --------------------------------------------------------
-char sub_105A2C( int a1, unsigned int a2, int8_t a5)
+char sub_105A2C( int8_t a1, unsigned int a2, int8_t a5)
 {
   type_text_font *v5; // eax
   int16_t v6; // cx
@@ -2980,7 +2972,7 @@ char sub_105B24(int a2)
 
 
 //----- (00105BA0) --------------------------------------------------------
-char sub_105BA0(char a1, int a2, int16_t a3, int a4, int8_t a5)
+char sub_105BA0(char a1, int a2, int16_t a3, int8_t a4, int8_t a5)
 {
 
   if ( a3 == 1 )
@@ -3003,7 +2995,7 @@ char sub_105BA0(char a1, int a2, int16_t a3, int a4, int8_t a5)
 
 
 //----- (00105BFB) --------------------------------------------------------
-char sub_105BFB( char a1, int a2, int a4, int8_t a5)
+char sub_105BFB( char a1, int a2, int8_t a4, int8_t a5)
 {
   int v5; // eax
   int v6; // edx
@@ -3096,7 +3088,7 @@ LABEL_7:
 
 
 //----- (00105DEF) --------------------------------------------------------
-char sub_105DEF(char a1, int a2, int16_t a3, int a4, int8_t a5)
+char sub_105DEF(char a1, int a2, int16_t a3, int8_t a4, int8_t a5)
 {
 
   if ( !a4 )
@@ -3146,7 +3138,7 @@ char sub_105E99(int a2, int8_t a5)
 
 
 //----- (00105EDC) --------------------------------------------------------
-char sub_105EDC(char a1, int a2, unsigned int a3, int a4, int8_t a5)
+char sub_105EDC(char a1, int a2, uint16_t a3, int8_t a4, int8_t a5)
 {
   if ( !a4 )
   {
@@ -3180,7 +3172,7 @@ char sub_105EDC(char a1, int a2, unsigned int a3, int a4, int8_t a5)
 
 
 //----- (00105F89) --------------------------------------------------------
-char sub_105F89(char a1, int a2, int a3, int a4)
+char sub_105F89(char a1, int a2, int16_t a3, int8_t a4)
 {
 
   if ( !dword_1ACF70 )
@@ -3204,7 +3196,7 @@ char sub_105F89(char a1, int a2, int a3, int a4)
 
 
 //----- (00105FE9) --------------------------------------------------------
-void sub_105FE9( unsigned int a1)
+void sub_105FE9( uint8_t a1)
 {
   int16_t v1; // bx
 

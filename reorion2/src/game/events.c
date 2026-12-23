@@ -1221,7 +1221,7 @@ char FormatEventMessage_21B6D(int16_t a1, int16_t a2, int16_t a3, int a4, int s1
 
 
 //----- (0002223D) --------------------------------------------------------
-int sub_2223D( int a1)
+int sub_2223D( int16_t a1)
 {
   int v2; // edx
   int16_t i; // bx
@@ -1722,7 +1722,7 @@ LABEL_120:
 
 
 //----- (00022D57) --------------------------------------------------------
-int sub_22D57( char a1)
+int16_t sub_22D57( char a1)
 {
   int16_t v1; // bx
   int16_t v2; // edx
@@ -1952,7 +1952,7 @@ LABEL_8:
 
 
 //----- (000230B6) --------------------------------------------------------
-int sub_230B6( int a1)
+int16_t sub_230B6( int16_t a1)
 {
   int16_t v1; // edx
   int16_t i; // si
@@ -1968,7 +1968,7 @@ int sub_230B6( int a1)
 
 
 //----- (0002310C) --------------------------------------------------------
-int sub_2310C( int16_t a1)
+int16_t sub_2310C( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -1997,7 +1997,7 @@ int sub_2310C( int16_t a1)
 
 
 //----- (000231B4) --------------------------------------------------------
-int sub_231B4( int16_t a1)
+int16_t sub_231B4( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -2026,7 +2026,7 @@ int sub_231B4( int16_t a1)
 
 
 //----- (0002325E) --------------------------------------------------------
-int sub_2325E( int16_t a1)
+int16_t sub_2325E( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -2044,7 +2044,7 @@ int sub_2325E( int16_t a1)
 
 
 //----- (000232BB) --------------------------------------------------------
-int sub_232BB( int16_t a1)
+int16_t sub_232BB( int16_t a1)
 {
   int16_t v2; // dx
   int16_t i; // bx
@@ -2464,7 +2464,7 @@ int sub_239E8( int16_t a1, int16_t a2)
 
 
 //----- (00023A5F) --------------------------------------------------------
-int PickRandomColonyStar_23A5F()
+int16_t PickRandomColonyStar_23A5F()
 {
   int16_t v0; // di
   int16_t v1; // si
@@ -2509,7 +2509,7 @@ int PickRandomColonyStar_23A5F()
 
 
 //----- (00023B28) --------------------------------------------------------
-int sub_23B28( int16_t a1)
+int16_t sub_23B28( int16_t a1)
 {
   int v2; // edx
   int16_t v3; // bx
@@ -2562,7 +2562,7 @@ int sub_23B7D( int a1)
 
 
 //----- (00023BEC) --------------------------------------------------------
-int PickRandomPlayerStar_23BEC( int16_t a1)
+int16_t PickRandomPlayerStar_23BEC( int16_t a1)
 {
   int16_t v1; // si
   int16_t i; // dx
@@ -2642,7 +2642,7 @@ int PickRandomShip_23CED( int16_t a1)
 
 
 //----- (00023D44) --------------------------------------------------------
-int PickRandomColony_23D44( int a1)
+int16_t PickRandomColony_23D44( int16_t a1)
 {
   int v2; // esi
   int16_t v3; // ebx
@@ -2662,7 +2662,7 @@ int PickRandomColony_23D44( int a1)
 
 
 //----- (00023DA0) --------------------------------------------------------
-int sub_23DA0( int16_t a1)
+int16_t sub_23DA0( int16_t a1)
 {
   int16_t v2; // ebx
   int16_t i; // dx
@@ -2691,7 +2691,7 @@ bool IsColonyResearchBlocked_23DFE( int16_t a1)
 
 
 //----- (00023E60) --------------------------------------------------------
-int GetColonyEvent_23E60( int16_t a1)
+int16_t GetColonyEvent_23E60( int16_t a1)
 {
   if ( (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6) && a1 == randomEvents_19ABA4[2].target )
     return 2;
@@ -2806,7 +2806,7 @@ bool IsEvent25AtStar_242CF( int16_t a1)
 
 
 //----- (000242FC) --------------------------------------------------------
-int GetStarEvent_242FC( int16_t a1)
+int16_t GetStarEvent_242FC( int16_t a1)
 {
   if ( (randomEvents_19ABA4[2].status == 2 || randomEvents_19ABA4[2].status == 4 || randomEvents_19ABA4[2].status == 6)
     && planets_1930D4[colonies_192B18[randomEvents_19ABA4[2].target].planet].star == a1 )
@@ -2834,7 +2834,7 @@ int GetStarEvent_242FC( int16_t a1)
 
 
 //----- (0002448F) --------------------------------------------------------
-int16_t sub_2448F( int a1)
+int16_t sub_2448F( int16_t a1)
 {
   int v2 = 0; // eax
   int16_t i; // dx

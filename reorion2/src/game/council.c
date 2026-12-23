@@ -116,7 +116,7 @@ void DrawCouncilScreen_15421()
   _WORD v15[6]; // [esp+28h] [ebp-28h]
   _WORD v16[6]; // [esp+34h] [ebp-1Ch]
   int16_t v17; // [esp+40h] [ebp-10h]
-  int v18; // [esp+44h] [ebp-Ch]
+  int16_t v18; // [esp+44h] [ebp-Ch]
   int16_t v19; // [esp+48h] [ebp-8h]
   int16_t v20; // [esp+4Ch] [ebp-4h]
 
@@ -397,7 +397,7 @@ void CouncilSession_156D4(void)
 
 
 //----- (00015B90) --------------------------------------------------------
-int sub_15B90( unsigned int a1)
+int16_t sub_15B90( uint8_t a1)
 {
   int v1; // ecx
   int result; // eax
@@ -584,7 +584,7 @@ void sub_15EBC()
 
 
 //----- (00016021) --------------------------------------------------------
-_BOOL2 sub_16021( int16_t a1, int16_t a2, int a3)
+_BOOL2 sub_16021( int16_t a1, int16_t a2, int16_t a3)
 {
   type_player *v6; // ebx
   char *v7; // eax
@@ -634,7 +634,7 @@ _BOOL2 sub_16021( int16_t a1, int16_t a2, int a3)
 
 
 //----- (000161E4) --------------------------------------------------------
-void sub_161E4( unsigned int a1, unsigned int a2)
+void sub_161E4( uint8_t a1, uint8_t a2)
 {
   int v2; // ebx
   int v3; // esi
@@ -961,7 +961,7 @@ int16_t CouncilRulingScreen_169C9(void)
 
 
 //----- (00016A3F) --------------------------------------------------------
-void CouncilRaceSpeech_16A3F( int a1, int16_t a2)
+void CouncilRaceSpeech_16A3F( int16_t a1, int16_t a2)
 {
   int16_t v4; // edx
   _BOOL2 v5; // si

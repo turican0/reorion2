@@ -4,7 +4,7 @@
 /* colony output, costs, player totals (0xE0A18 - 0xE408F) */
 
 //----- (000E0A18) --------------------------------------------------------
-int sub_E0A18(int a1, int a2, unsigned int a3)
+int16_t sub_E0A18(int a1, int a2, uint8_t a3)
 {
   int v3; // ecx
   int v4; // eax
@@ -48,7 +48,7 @@ int sub_E0A49(int a1, unsigned int a2)
 
 
 //----- (000E0A93) --------------------------------------------------------
-int sub_E0A93(int a1, unsigned int a2, int16_t a3)
+int16_t sub_E0A93(int a1, unsigned int a2, int16_t a3)
 {
   _BOOL1 v5; // al
   int v6; // eax
@@ -260,7 +260,7 @@ int8_t sub_E0C9B_131(int a1, int a2)
 
 
 //----- (000E0D98) --------------------------------------------------------
-int sub_E0D98(unsigned int a1, int a2)
+int16_t sub_E0D98(unsigned int a1, int16_t a2)
 {
   int v3; // [esp+0h] [ebp-4h] BYREF
 
@@ -400,7 +400,7 @@ int GetCurrentBuildCost_E0F95(type_colony *a1)
 
 
 //----- (000E0FA4) --------------------------------------------------------
-int CanCompleteBuildItem_E0FA4(type_colony *a1)
+int16_t CanCompleteBuildItem_E0FA4(type_colony *a1)
 {
   int16_t v2; // ax
   int result; // eax
@@ -813,8 +813,8 @@ void sub_E1839(type_colony *a1)
   int v27; // eax
   _BYTE v28[12]; // [esp+0h] [ebp-58h] BYREF
   _BYTE v29[12]; // [esp+Ch] [ebp-4Ch] BYREF
-  int v30; // [esp+18h] [ebp-40h]
-  int v31; // [esp+1Ch] [ebp-3Ch]
+  int16_t v30; // [esp+18h] [ebp-40h]
+  int16_t v31; // [esp+1Ch] [ebp-3Ch]
   int v32; // [esp+20h] [ebp-38h]
   int v33; // [esp+24h] [ebp-34h]
   int v34; // [esp+28h] [ebp-30h]
@@ -1191,7 +1191,7 @@ int sub_E1EF4(type_player *a1)
 
 
 //----- (000E1F24) --------------------------------------------------------
-int sub_E1F24(type_player *a1)
+int16_t sub_E1F24(type_player *a1)
 {
   int v2; // edx
   int v3; // esi
@@ -1539,7 +1539,7 @@ void CalcPlayerExpenses_E2000(int a1, int a2)
   }
   for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v31 = sub_1026CF(v49, i);
+    v31 = GetSpyCount_1026CF(v49, i);
     *(_WORD *)(a1 + 190) += v31;
   }
   v32 = numPlayers_199998;
@@ -2850,7 +2850,7 @@ void sub_E3E9A(int a1)
   type_player *v6; // eax
   int v7; // esi
   unsigned int v8; // ecx
-  int v9; // [esp+0h] [ebp-8h]
+  int16_t v9; // [esp+0h] [ebp-8h]
 
   v2 = 49;
   v3 = 0;

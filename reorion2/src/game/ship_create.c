@@ -1213,7 +1213,7 @@ int CreateTransportDesign_5663E(int a1, type_ship_design *a2)
 
 
 //----- (00056726) --------------------------------------------------------
-int GetBestDrive_56726( int a1)
+int GetBestDrive_56726( int16_t a1)
 {
   int result; // eax
   int v3; // edx
@@ -1256,7 +1256,7 @@ int GetBestDrive_56726( int a1)
 
 
 //----- (0005679E) --------------------------------------------------------
-int GetBestShield_5679E( int a1)
+int GetBestShield_5679E( int16_t a1)
 {
   int result; // eax
   int v3; // ebx
@@ -1294,7 +1294,7 @@ int GetBestShield_5679E( int a1)
 
 
 //----- (0005680D) --------------------------------------------------------
-int GetBestComputer_5680D( int16_t a1)
+int16_t GetBestComputer_5680D( int16_t a1)
 {
   int v2; // edx
   int v3; // eax
@@ -1442,7 +1442,7 @@ int16_t sub_5699C(int16_t a1)
 
 
 //----- (00056A3A) --------------------------------------------------------
-int sub_56A3A( int16_t a1, int16_t a2)
+int16_t sub_56A3A( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // edi
@@ -1577,7 +1577,7 @@ int16_t GetBestMissile_56BFA_131(int16_t a1)
 
 
 //----- (00056CA2) --------------------------------------------------------
-int GetBestKnownWeapon_56CA2( int16_t a1)
+int16_t GetBestKnownWeapon_56CA2( int16_t a1)
 {
   int v1; // ebx
   int v2; // edx
@@ -1605,7 +1605,7 @@ int GetBestKnownWeapon_56CA2( int16_t a1)
 
 
 //----- (00056D3A) --------------------------------------------------------
-int sub_56D3A( int16_t a1, int a2)
+int16_t sub_56D3A( int16_t a1, int16_t a2)
 {
   int v2; // ebx
   int v3; // edx
@@ -1811,7 +1811,7 @@ int sub_57072( int a1)
    POZOR: vraci se INDEX polozky (0..5), ne nalezeny dosah `v2` - ten je
    v asm jen `var_4` a slouzi k porovnavani. Volajici si dosah dohleda sam
    jako fuelTypes_17FFE2[index].range. */
-int16_t sub_5709F( int a1)
+int16_t sub_5709F( int16_t a1)
 {
   int16_t i; // dx
   int16_t v3; // ebx - vlna 150: index nejlepsi polozky
@@ -2016,7 +2016,7 @@ int16_t GetPlayerDriveSpeed_57597( int16_t a1)
 
 
 //----- (000575D6) --------------------------------------------------------
-int16_t GetDriveSpeed_575D6( int a1, int16_t a2)
+int16_t GetDriveSpeed_575D6( int16_t a1, int16_t a2)
 {
   int16_t result; // ax
 
@@ -2056,7 +2056,7 @@ int16_t sub_5765D( int16_t a1)
 
 
 //----- (00057675) --------------------------------------------------------
-void AddDefaultWeapons_57675(type_ship_design *a1, int16_t a2, int a3)
+void AddDefaultWeapons_57675(type_ship_design *a1, int16_t a2, int16_t a3)
 {
   int16_t v7; // ax
   int16_t v8; // bx
@@ -2152,7 +2152,7 @@ void AddDefaultWeapons_57675(type_ship_design *a1, int16_t a2, int a3)
 
 
 //----- (00057871) --------------------------------------------------------
-int16_t InitShipDesign_57871(int a1, int16_t a2, type_ship_design *a3)
+int16_t InitShipDesign_57871(int16_t a1, int16_t a2, type_ship_design *a3)
 {
   char v3; // al
   int16_t v4; // dx
@@ -2217,7 +2217,7 @@ void UpgradeShipToBestParts_5794B( int16_t a1)
 
 
 //----- (00057A02) --------------------------------------------------------
-int sub_57A02(uint8_t *a1, int a2)
+int sub_57A02(uint8_t *a1, int16_t a2)
 // PORT (vlna 87): a1 je UKAZATEL na 100bajtovou sablonu lodi na ZASOBNIKU
 // (asm `mov ebx, eax` a pak zapisy pres nej). Volajici `sub_A16BF` ho
 // predaval jako `(int)v10`, coz na x64 orezalo adresu zasobniku - zapisy
@@ -2291,7 +2291,7 @@ int sub_57A02(uint8_t *a1, int a2)
 
 
 //----- (00057B1C) --------------------------------------------------------
-int sub_57B1C(uint8_t *a1, int a2)
+int sub_57B1C(uint8_t *a1, int16_t a2)
 // PORT (vlna 87): a1 je UKAZATEL na 100bajtovou sablonu lodi na ZASOBNIKU
 // (asm `mov ebx, eax` a pak zapisy pres nej). Volajici `sub_A16BF` ho
 // predaval jako `(int)v10`, coz na x64 orezalo adresu zasobniku - zapisy
@@ -2351,7 +2351,7 @@ int sub_57B1C(uint8_t *a1, int a2)
 
 
 //----- (00057C0B) --------------------------------------------------------
-int sub_57C0B(uint8_t *a1, int a2)
+int sub_57C0B(uint8_t *a1, int16_t a2)
 // PORT (vlna 87): a1 je UKAZATEL na 100bajtovou sablonu lodi na ZASOBNIKU
 // (asm `mov ebx, eax` a pak zapisy pres nej). Volajici `sub_A16BF` ho
 // predaval jako `(int)v10`, coz na x64 orezalo adresu zasobniku - zapisy
@@ -2423,7 +2423,7 @@ int sub_57C0B(uint8_t *a1, int a2)
 
 
 //----- (00057D14) --------------------------------------------------------
-void sub_57D14(uint8_t *a1, int a2)
+void sub_57D14(uint8_t *a1, int16_t a2)
 // PORT (vlna 87): a1 je UKAZATEL na 100bajtovou sablonu lodi na ZASOBNIKU
 // (asm `mov ebx, eax` a pak zapisy pres nej). Volajici `sub_A16BF` ho
 // predaval jako `(int)v10`, coz na x64 orezalo adresu zasobniku - zapisy
@@ -2484,7 +2484,7 @@ void sub_57D14(uint8_t *a1, int a2)
 
 
 //----- (00057E1B) --------------------------------------------------------
-char sub_57E1B(uint8_t *a1, int a2)
+char sub_57E1B(uint8_t *a1, int16_t a2)
 // PORT (vlna 87): a1 je UKAZATEL na 100bajtovou sablonu lodi na ZASOBNIKU
 // (asm `mov ebx, eax` a pak zapisy pres nej). Volajici `sub_A16BF` ho
 // predaval jako `(int)v10`, coz na x64 orezalo adresu zasobniku - zapisy
@@ -2739,7 +2739,7 @@ int sub_581F3( int16_t a1)
 
 
 //----- (00058270) --------------------------------------------------------
-int sub_58270( int16_t a1, int16_t a2)
+int16_t sub_58270( int16_t a1, int16_t a2)
 {
   _BOOL2 v4; // dx
   int16_t i; // ax
@@ -2778,7 +2778,7 @@ int16_t sub_582BF(const uint8_t *a1)
 
 
 //----- (00058330) --------------------------------------------------------
-int CalcStructurePoints_58330( int16_t a1, int a2, int16_t a3)
+int16_t CalcStructurePoints_58330( int16_t a1, int8_t a2, int16_t a3)
 {
   int16_t v4; // ax
   int v5; // ebx
@@ -2794,7 +2794,7 @@ int CalcStructurePoints_58330( int16_t a1, int a2, int16_t a3)
 
 
 //----- (00058387) --------------------------------------------------------
-int sub_58387( int16_t a1, int a4)
+int16_t sub_58387( int16_t a1, int a4)
 {
   type_ship *v4; // esi
   _BYTE v7[100]; // [esp-64h] [ebp-70h] BYREF
@@ -2990,7 +2990,7 @@ int sub_58697( int16_t a1, int16_t a2)
 
 
 //----- (0005869B) --------------------------------------------------------
-int GetShipPicture_5869B( int16_t a1, int a2)
+int GetShipPicture_5869B( int16_t a1, int16_t a2)
 {
   uint8_t v2; // al
   int v3; // eax
@@ -3011,7 +3011,7 @@ int GetShipPicture_5869B( int16_t a1, int a2)
 
 
 //----- (000586D4) --------------------------------------------------------
-int sub_586D4(uint16_t *a1, int a2)
+int16_t sub_586D4(uint16_t *a1, int16_t a2)
 {
   uint16_t *v3; // ebx
   unsigned int v4; // eax

@@ -197,7 +197,7 @@ int16_t sub_10CEBE(int a1, int a2, unsigned int a3)
 
 
 //----- (0010CEF6) --------------------------------------------------------
-int sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int a4)
+int16_t sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int8_t a4)
 {
   int16_t v5; // bx
   int v6; // edi
@@ -625,7 +625,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int16_t a2, int16_t *a3, char *a4)
 
 
 //----- (0010DA98) --------------------------------------------------------
-int sub_10DA98(int a2, int a3, int a4)
+int sub_10DA98(int16_t a2, int a3, int a4)
 {
   int v4; // eax
   int v5; // ebx
@@ -1110,7 +1110,7 @@ int sub_10E563(int result, int a2)
   int16_t v5; // [esp+10h] [ebp-14h]
   int16_t v6; // [esp+14h] [ebp-10h]
   int16_t v7; // [esp+18h] [ebp-Ch]
-  int i; // [esp+1Ch] [ebp-8h]
+  int16_t i; // [esp+1Ch] [ebp-8h]
   int16_t v9; // [esp+20h] [ebp-4h]
 
   v2 = result;
@@ -1193,7 +1193,7 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   _DWORD *v49; // [esp+B0h] [ebp+5Ah]
   char *v50; // [esp+B4h] [ebp+5Eh]
   char *v51; // [esp+B8h] [ebp+62h]
-  int v52; // [esp+BCh] [ebp+66h]
+  int16_t v52; // [esp+BCh] [ebp+66h]
   int16_t v53; // [esp+C0h] [ebp+6Ah]
   int16_t v54; // [esp+C4h] [ebp+6Eh]
   int16_t v55; // [esp+C8h] [ebp+72h]
@@ -1501,7 +1501,7 @@ int sub_10EE6F(int result)
 
 
 //----- (0010EF45) --------------------------------------------------------
-int sub_10EF45(int a1, int a2)
+int sub_10EF45(int a1, int16_t a2)
 {
   int v3; // ecx
   uint16_t i; // dx
@@ -1779,7 +1779,7 @@ void sub_10F409(int a1, _WORD **a2)
 
 
 //----- (0010F49B) --------------------------------------------------------
-void sub_10F49B(int a1, unsigned int a2)
+void sub_10F49B(int a1, uint16_t a2)
 {
   int v3; // edx
   uint16_t v4; // cx
@@ -1864,7 +1864,7 @@ LABEL_14:
 
 
 //----- (0010F62F) --------------------------------------------------------
-void DrawResearchCost_10F62F(int a2)
+void DrawResearchCost_10F62F(int16_t a2)
 {
   _DWORD *v2; // ebx
   int v3; // esi
@@ -1878,7 +1878,6 @@ void DrawResearchCost_10F62F(int a2)
   char v11[20]; // [esp+5F0h] [ebp-18h] BYREF
   _DWORD *v12; // [esp+604h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
   DeactivateAutoFunction_119281();
   MarkBlock_1112EC(mainPool_192ED4);
   sub_1172D4();
@@ -1936,7 +1935,7 @@ char *GetResearchFieldName_10F772( int16_t a1)
 
 
 //----- (0010F7A1) --------------------------------------------------------
-char *GetTechNameWithLevel_10F7A1( int16_t a1, int a2)
+char *GetTechNameWithLevel_10F7A1( int16_t a1, int16_t a2)
 {
   int16_t v3; // dx
   char *v4; // edi
@@ -2111,7 +2110,7 @@ void sub_10F9E0( int a1, int a2)
 
 
 //----- (0010FA35) --------------------------------------------------------
-int sub_10FA35(int16_t result, int16_t a2, unsigned int a3)
+int sub_10FA35(int16_t result, int16_t a2, uint8_t a3)
 {
   int16_t v3; // cx
   int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF

@@ -2193,7 +2193,7 @@ LABEL_11:
 
 
 //----- (0015D8AB) --------------------------------------------------------
-int sub_15D8AB(int a1)
+int16_t sub_15D8AB(int a1)
 {
   return (*(uint16_t *)(a1 + 4) * (unk_1C9C4C - (uint16_t)word_1C9C4A + 1) - 1)
        / ((uint16_t)word_1C9C48 - (uint16_t)word_1C9C4A + 1);
@@ -2671,7 +2671,7 @@ int sub_15E3D8()
 
 
 //----- (0015E3E4) --------------------------------------------------------
-int sub_15E3E4()
+int16_t sub_15E3E4()
 {
   return __DS__;
 }
@@ -2707,7 +2707,7 @@ int sub_15E3F0(int a1, int a2, int a3, int a5, int a6, int a7, int a8, int a9, i
   int v36; // [esp+36h] [ebp-32h]
   int v37; // [esp+3Ah] [ebp-2Eh]
   int v38; // [esp+40h] [ebp-28h]
-  int v39 = 0; // [esp+44h] [ebp-24h]
+  uint16_t v39 = 0; // [esp+44h] [ebp-24h]
   int64_t v40; // [esp+48h] [ebp-20h]
   int v41; // [esp+50h] [ebp-18h]
   int v42; // [esp+54h] [ebp-14h]
@@ -2842,7 +2842,7 @@ int sub_15E68C()
   int v13; // [esp+10h] [ebp-28h] BYREF
   int16_t v14; // [esp+14h] [ebp-24h]
   _UNKNOWN **v15; // [esp+18h] [ebp-20h]
-  int v16 = 0; // [esp+1Ch] [ebp-1Ch]
+  uint16_t v16 = 0; // [esp+1Ch] [ebp-1Ch]
 
   if ( !dword_18ACE0 )
   {
@@ -3309,7 +3309,7 @@ int sub_15EF04()
 
 
 //----- (0015EF24) --------------------------------------------------------
-int sub_15EF24(int a1)
+int16_t sub_15EF24(int a1)
 {
   int result; // eax
 
@@ -3498,7 +3498,7 @@ int sub_15F248()
 
 
 //----- (0015F300) --------------------------------------------------------
-int sub_15F300()
+int16_t sub_15F300()
 {
   int result; // eax
   _DWORD v1[9]; // [esp+0h] [ebp-24h] BYREF
@@ -8823,7 +8823,7 @@ int sub_162459(int result, int a2)
 
 
 //----- (00162559) --------------------------------------------------------
-int sub_162559(int a1, int a2, int a3)
+int sub_162559(int a1, int a2, int8_t a3)
 {
   int result; // eax
   _BYTE *v4; // eax

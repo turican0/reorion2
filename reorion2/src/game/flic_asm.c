@@ -725,7 +725,7 @@ int sub_148C33(int a1, int a2, int *a3)
 
 
 //----- (00148F57) --------------------------------------------------------
-int sub_148F57( int a1, int a2, int a3)
+int sub_148F57( int16_t a1, int16_t a2, int a3)
 {
   int16_t v3; // ax
   int result; // eax

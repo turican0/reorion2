@@ -58,7 +58,7 @@ void sub_1014A4(type_player *a1)
 
   v18 = (int)(intptr_t)a1;   /* wave 181: v18 saved by the prologue (push eax) */
   v27 = a1 - players_197F98;
-  v30 = sub_1026CF(v27, v27);
+  v30 = GetSpyCount_1026CF(v27, v27);
   v24 = sub_101483(v30);
   v29 = numPlayers_199998;
   v28 = 4 * v27;
@@ -73,7 +73,7 @@ void sub_1014A4(type_player *a1)
     if ( v29 != v27 )
     {
       v1 = players_197F98;
-      v2 = sub_1026CF(v29, v27);
+      v2 = GetSpyCount_1026CF(v29, v27);
       v3 = v32 + ((int)(intptr_t)v1);
       v4 = sub_101483(v2);
       v23 = v4;
@@ -116,7 +116,7 @@ void sub_1014A4(type_player *a1)
         if ( v13 <= -80 || v12 == 100 )
         {
           v14 = v29;
-          sub_10278D(v29, v27, v2 - 1);
+          SetSpyCount_10278D(v29, v27, v2 - 1);
           memset(v21, 0, 18);
           LOBYTE(v21[0]) = 10;
           HIWORD(v21[0]) = v27;
@@ -131,7 +131,7 @@ void sub_1014A4(type_player *a1)
     if ( v30 - v31 < 0 )
       v15 = 0;
     v16 = v27;
-    sub_10278D(v27, v27, v15);
+    SetSpyCount_10278D(v27, v27, v15);
     v17 = v30 - v15;
     if ( v17 > 0 )
     {
@@ -150,103 +150,72 @@ void sub_1014A4(type_player *a1)
 
 
 //----- (00101768) --------------------------------------------------------
-void sub_101768(int a1)
+/* An assassin leader kills one spy: of a random player spying on the leader's owner, or, when nobody does,
+   a spy at home of a player the owner spies on. */
+void AssassinateSpy_101768(const type_leader *leader)
 {
-  int v1; // esi
-  int v2; // ebx
-  unsigned int v3; // edi
-  int16_t v4; // ax
-  int16_t v5; // ax
-  char v6; // al
-  int v7; // [esp+0h] [ebp-28h]
-  int v8 = 0; // [esp+4h] [ebp-24h]
-  int v9 = 0; // [esp+8h] [ebp-20h]
-  int v10 = 0; // [esp+Ch] [ebp-1Ch]   /* stack garbage in the original, zeroed (dosbox hook kOrigFixZero) */
-  int v11 = 0; // [esp+10h] [ebp-18h]
-  int16_t v12 = 0; // [esp+14h] [ebp-14h]
-  int16_t v13; // [esp+18h] [ebp-10h]
-  int v14; // [esp+1Ch] [ebp-Ch]
-  unsigned int v15; // [esp+20h] [ebp-8h]
-  int v16; // [esp+24h] [ebp-4h]
+  int16_t owner = leader->playerIndex;
+  int16_t victim = -1;
+  int16_t target = -1;
+  int hostileSpies = 0;
+  int homeSpies = 0;
 
-  v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
-  v1 = numPlayers_199998;
-  v2 = *(char *)(a1 + 58);
-  v16 = -1;
-  v3 = 0;
-  v13 = -1;
-  v15 = 0;
-  v14 = numPlayers_199998;
-  while ( v1 > 0 )
+  for ( int16_t player = numPlayers_199998 - 1; player >= 0; --player )
   {
-    --v1;
-    --v14;
-    if ( v1 != v2 && !players_197F98[v14].eliminated )
+    if ( player == owner || players_197F98[player].eliminated )
+      continue;
+    int spies = GetSpyCount_1026CF(player, owner);
+    if ( spies > 0 )
     {
-      v4 = sub_1026CF(v1, v2);
-      if ( v4 > 0 )
+      hostileSpies += spies;
+      if ( (int)Random_1247A0(hostileSpies) <= spies )
       {
-        v3 += v4;
-        if ( (int)Random_1247A0(v3) <= v4 )
-        {
-          v16 = v1;
-          v13 = v2;
-        }
+        victim = player;
+        target = owner;
       }
-      if ( !v3 && sub_1026CF(v2, v1) > 0 )
+    }
+    if ( !hostileSpies && GetSpyCount_1026CF(owner, player) > 0 )
+    {
+      spies = GetSpyCount_1026CF(player, player);
+      if ( spies > 0 )
       {
-        v5 = sub_1026CF(v1, v1);
-        if ( v5 > 0 )
+        homeSpies += spies;
+        if ( (int)Random_1247A0(homeSpies) <= spies )
         {
-          v15 += v5;
-          if ( (int)Random_1247A0(v15) <= v5 )
-          {
-            v16 = v1;
-            v13 = v1;
-          }
+          victim = player;
+          target = player;
         }
       }
     }
   }
-  if ( v16 != -1 )
+  if ( victim != -1 )
   {
-    BYTE2(v8) = v16;
-    HIBYTE(v8) = v13;
-    LOBYTE(v9) = (v7 - ((int)(intptr_t)leaders_1930DC)) / 59;
-    LOBYTE(v8) = 15;
-    BYTE1(v9) = v2;
-    AddTurnMessage_EF629(v8, v9, v10, v11, v12, v2);
-    AddTurnMessage_EF629(v8, v9, v10, v11, v12, v16);
-    v6 = sub_1026CF(v16, v13);
-    sub_10278D(v16, v13, v6 - 1);
+    /* message 15: byte 2 the victim, 3 where the spy was, 4 the leader, 5 the leader's owner */
+    int head = 15 | (uint8_t)victim << 16 | (uint8_t)target << 24;
+    int data = (uint8_t)(leader - leaders_1930DC) | (uint8_t)owner << 8;
+    AddTurnMessage_EF629(head, data, 0, 0, 0, owner);
+    AddTurnMessage_EF629(head, data, 0, 0, 0, victim);
+    SetSpyCount_10278D(victim, target, GetSpyCount_1026CF(victim, target) - 1);
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x101195 je epilog funkce */
 }
 
 
 //----- (001018A3) --------------------------------------------------------
-void sub_1018A3()
+void RollLeaderAssassins_1018A3(void)
 {
-  unsigned int v0; // ebx
-  int v1; // eax
-  int v2; // ecx
-
-  v0 = ((int)(intptr_t)leaders_1930DC) + 3953;
-  while ( v0 > ((int)(intptr_t)leaders_1930DC) )
+  for ( int i = 66; i >= 0; --i )
   {
-    v1 = *(char *)(v0 - 1);
-    v0 -= 59;
-    if ( v1 != -1 && *(_BYTE *)(v0 + 57) <= 1u )
-    {
-      v2 = 0;
-      if ( (*(_BYTE *)(v0 + 38) & (g_orion150 ? 1 : 2)) != 0 )   /* 1.50 1018F7: test 1 */
-        v2 = 3 * ((int16_t)GetLeaderLevelForPlayer_94951((int)(v0 - ((int)(intptr_t)leaders_1930DC)) / 59) + 1);
-      if ( v2 )
-      {
-        if ( (int)Random_1247A0(0x64u) <= v2 )
-          sub_101768(v0);
-      }
-    }
+    const type_leader *leader = &leaders_1930DC[i];
+    int chance = 0;
+
+    if ( leader->playerIndex == -1 || (leader->status != 0 && leader->status != 1) )
+      continue;
+    if ( leader->commonSkills & 2 )        /* advanced assassin */
+      chance = 3 * (GetLeaderLevelForPlayer_94951(i) + 1);
+    else if ( (leader->commonSkills & 1) && g_orion150 )   /* 1018F4: 1.31 tests 2 again, the skill does nothing there */
+      chance = 2 * (GetLeaderLevelForPlayer_94951(i) + 1);
+    if ( chance && (int)Random_1247A0(100) <= chance )
+      AssassinateSpy_101768(leader);
   }
 }
 
@@ -262,7 +231,7 @@ void sub_10192B()
   _BYTE v5[8]; // [esp+0h] [ebp-Ch] BYREF
   uint8_t v6; // [esp+8h] [ebp-4h]
 
-  sub_1018A3();
+  RollLeaderAssassins_1018A3();
   v6 = 0;
   v0 = numPlayers_199998;
   while ( v0 > 0 )
@@ -295,14 +264,14 @@ int16_t sub_1019F0( int16_t a1, int16_t a2)
   int16_t result; // ax
   int v5; // ebx
 
-  result = sub_1026CF(a1, a2);
+  result = GetSpyCount_1026CF(a1, a2);
   if ( result )
   {
-    v5 = sub_1026CF(a1, a1) + result;
+    v5 = GetSpyCount_1026CF(a1, a1) + result;
     if ( v5 > 63 )
       LOBYTE(v5) = 63;
-    sub_10278D(a1, a1, v5);
-    return sub_10278D(a1, a2, 0);
+    SetSpyCount_10278D(a1, a1, v5);
+    return SetSpyCount_10278D(a1, a2, 0);
   }
   return result;
 }
@@ -361,7 +330,7 @@ char *sub_101A42()
 
 
 //----- (00101B3C) --------------------------------------------------------
-int CalcTradeTreatyBase_101B3C(int a1, int16_t a2)
+int16_t CalcTradeTreatyBase_101B3C(int a1, int16_t a2)
 {
   int v3; // ebx
   int v4; // eax
@@ -381,7 +350,7 @@ int CalcTradeTreatyBase_101B3C(int a1, int16_t a2)
 //----- (00101BA4) --------------------------------------------------------
 /* wave 184: returns AX (101C7B..101C8C) - IDA dropped the result and the
    race / leader multiplier behind the shared epilog 101F7C */
-int CalcTradeTreatyIncome_101BA4(int a1, int16_t a2)
+int16_t CalcTradeTreatyIncome_101BA4(int a1, int16_t a2)
 {
   unsigned int v3; // ebx
   int v4; // edx
@@ -447,7 +416,7 @@ int16_t sub_101C93(int a1, int16_t a2)
 
 
 //----- (00101CC5) --------------------------------------------------------
-int CalcResearchTreatyBonus_101CC5(int a1, int a2)
+int16_t CalcResearchTreatyBonus_101CC5(int a1, int a2)
 {
   int v3; // ecx
   int v4 = 0; // eax
@@ -698,7 +667,7 @@ int sub_10208A()
   int v22; // [esp+1600h] [ebp-10h]
   uint16_t v23; // [esp+1604h] [ebp-Ch]
   int16_t v24; // [esp+1608h] [ebp-8h]
-  int v25; // [esp+160Ch] [ebp-4h]
+  uint16_t v25; // [esp+160Ch] [ebp-4h]
 
   sub_E2671((int)v21);
   if ( !word_17D638 )
@@ -823,7 +792,7 @@ int sub_10244D( int16_t a1, int a2)
 
 
 //----- (0010248B) --------------------------------------------------------
-int sub_10248B(int a1, int a2)
+int sub_10248B(int a1, int8_t a2)
 {
   int result; // eax
   type_player *v4; // esi
@@ -883,7 +852,7 @@ int sub_102547(int a1, int a2)
 
 
 //----- (00102597) --------------------------------------------------------
-int sub_102597(int a1, int a2)
+int sub_102597(int a1, int8_t a2)
 {
   int result; // eax
   int16_t i; // dx
@@ -953,14 +922,14 @@ int sub_102633(int a1, int a2)
 
 
 //----- (001026CF) --------------------------------------------------------
-int16_t sub_1026CF( int16_t a1, int16_t a2)
+int16_t GetSpyCount_1026CF( int16_t a1, int16_t a2)
 {
   return players_197F98[a1].spies[a2] & 0x3F;
 }
 
 
 //----- (001026F1) --------------------------------------------------------
-int sub_1026F1( int16_t a1, int16_t a2)
+uint16_t sub_1026F1( int16_t a1, int16_t a2)
 {
   return players_197F98[a1].spies[a2] >> 6;
 }
@@ -974,7 +943,7 @@ int16_t sub_102711( int16_t a1)
 
 
 //----- (00102739) --------------------------------------------------------
-int sub_102739( int16_t a1)
+int16_t sub_102739( int16_t a1)
 {
   return players_197F98[currentPlayer_19999C].spies[a1] >> 6;
 }
@@ -999,7 +968,7 @@ int sub_102776()
 
 
 //----- (0010278D) --------------------------------------------------------
-int sub_10278D( int16_t a1, int16_t a2, int a3)
+int SetSpyCount_10278D( int16_t a1, int16_t a2, int8_t a3)
 {
   type_player *v3; // ecx
   int result; // eax
@@ -1023,7 +992,7 @@ void sub_1027B5( int16_t a1, int16_t a2, uint8_t a3)
 
 
 //----- (001027D9) --------------------------------------------------------
-int sub_1027D9( int16_t a1, int a2)
+int sub_1027D9( int16_t a1, int8_t a2)
 {
   int result; // eax
 
@@ -1045,7 +1014,7 @@ void sub_10280D( int16_t a1, uint8_t a2)
 
 
 //----- (0010283D) --------------------------------------------------------
-int sub_10283D( int a1)
+int sub_10283D( int8_t a1)
 {
   int result; // eax
 
@@ -1106,7 +1075,7 @@ int sub_102912()
 
 
 //----- (0010294B) --------------------------------------------------------
-int sub_10294B( int16_t a1, int a2)
+int16_t sub_10294B( int16_t a1, int a2)
 {
   int v2; // eax
   int v3; // edx

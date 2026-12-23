@@ -4,7 +4,7 @@
 /* video modes and pages (0x1248AB - 0x12641A) */
 
 //----- (001248AB) --------------------------------------------------------
-int16_t SetVideoMode_1248AB( int a1)
+int16_t SetVideoMode_1248AB( int16_t a1)
 {
 
   dword_1BB880 = (int)byte_1BB358;
@@ -218,7 +218,7 @@ void *CopyBackToOff_124E36()
 
 
 //----- (00124E80) --------------------------------------------------------
-int sub_124E80(int a1, int a2, int a3, int a4)
+int sub_124E80(int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int result; // eax
 
@@ -372,7 +372,7 @@ int sub_125064(int a1)
 
 
 //----- (001252C2) --------------------------------------------------------
-int sub_1252C2()
+int16_t sub_1252C2()
 {
   if ( sub_145FD2() )
     return 5;
@@ -430,9 +430,9 @@ int AllocScreenBuffers_12537D(int a1, int a2)
 
 
 //----- (0012542A) --------------------------------------------------------
-int sub_12542A()
+int16_t sub_12542A()
 {
-  int v1; // [esp+4h] [ebp-4h]
+  int16_t v1; // [esp+4h] [ebp-4h]
 
   switch ( HIWORD(dword_1BBA52) )
   {
@@ -460,9 +460,9 @@ int sub_12542A()
 
 
 //----- (001254C0) --------------------------------------------------------
-int sub_1254C0()
+int16_t sub_1254C0()
 {
-  int v1; // [esp+4h] [ebp-4h]
+  int16_t v1; // [esp+4h] [ebp-4h]
 
   switch ( HIWORD(dword_1BBA52) )
   {
@@ -850,7 +850,7 @@ int sub_125FFB(int a1, int a2, int a3)
 
 
 //----- (00126224) --------------------------------------------------------
-int sub_126224( int a1, int a2, int a3, int a4)
+int sub_126224( int16_t a1, int16_t a2, int16_t a3, int a4)
 {
   int result; // eax
   int j; // [esp+2Ch] [ebp-38h]

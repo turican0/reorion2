@@ -809,7 +809,7 @@ _BYTE* AllocGameTables_10CB5(int a1)
 
 
 //----- (00010E2F) --------------------------------------------------------
-char LoadGame_10E2F(int a1, int a4)
+char LoadGame_10E2F(int16_t a1, int a4)
 {
   int v4; // eax
   char *v5; // edi
@@ -866,7 +866,6 @@ char LoadGame_10E2F(int a1, int a4)
   int v59; // [esp+6C4h] [ebp+7Ah]
   int16_t v60; // [esp+6C8h] [ebp+7Eh]
 
-  a1 = (int16_t)a1;   /* eax spilled to var_6CC (word ptr): read as a word */
   v48 = a1;   /* wave 181: v48 saved by the prologue (push eax) */
   sub_7A795();
   /* vlna 113: `v48` byla NEINICIALIZOVANA - je to SPILLNUTY prvni argument,
@@ -1094,7 +1093,7 @@ char LoadGame_10E2F(int a1, int a4)
 
 //----- (0001160B) --------------------------------------------------------
 // bad sp value at call has been detected, the output may be wrong!
-void SaveGame_1160B(int a1, int a4)
+void SaveGame_1160B(int16_t a1, int a4)
 {
   int v4; // eax
   char *v5; // edi
@@ -1118,7 +1117,6 @@ void SaveGame_1160B(int a1, int a4)
   int v23; // eax
   int v24 = 0; // eax
   int16_t v25; // [esp+0h] [ebp-41Ah]
-  a1 = (int16_t)a1;   /* eax spilled to var_49C (word ptr): read as a word */
   /* wave 182: v26..v27 are one 1000-byte record in the frame (ebp-416h) */
   _BYTE blk1160B_v26[1000];
 #define v26 ((_BYTE *)(blk1160B_v26 + 0))
@@ -1303,7 +1301,7 @@ void ReadSaveSlotInfo_11C83(int a1)
   int v11; // [esp+20h] [ebp-10h] BYREF
   _DWORD *v12; // [esp+24h] [ebp-Ch]
   int v13; // [esp+28h] [ebp-8h]
-  int v14; // [esp+2Ch] [ebp-4h]
+  int16_t v14; // [esp+2Ch] [ebp-4h]
 
   /* vlna 111: `v7` byla NEINICIALIZOVANA. Asm ma `enter 2Ch,0` + `push eax`,
      takze [ebp+var_30] je SPILLNUTY prvni argument - ukazatel na pole 10
@@ -1437,7 +1435,7 @@ int ReadSaveSettings_11EAE( int16_t a1, int a2)
 
 
 //----- (00011F11) --------------------------------------------------------
-int ExtractSaveSettings_11F11( int16_t a1, int a2)
+int8_t ExtractSaveSettings_11F11( int16_t a1, int a2)
 {
   int v4; // esi
   char v5; // dl
@@ -2204,7 +2202,7 @@ void sub_12983(void)
 
 
 //----- (00012D75) --------------------------------------------------------
-int sub_12D75(int a1, int a2, int a3)
+int sub_12D75(int a1, int a2, int8_t a3)
 {
   int16_t v3; // si
   int16_t v4; // di
@@ -2730,7 +2728,7 @@ LABEL_E5097:
     CheckCouncilMeeting_168AF();
   for ( i = 0; i < numPlayers_199998; ++i )
     RollLeaderOffer_97A66(i);
-  sub_EF827();
+  AddEventMessages_EF827();
   if ( !IsMemPoolReady_110B5C() )
     sub_92C87();
   result = sub_10208A();
@@ -2859,7 +2857,7 @@ int FindSurvivingPlayer_139E8()
 
 
 //----- (00013A3D) --------------------------------------------------------
-int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int a3)
+int64_t CreateColony_13A3D( int16_t a1, int16_t a2, int8_t a3)
 {
   int v3; // esi
   int v4; // ebx
@@ -3420,7 +3418,7 @@ LABEL_95:
 
 
 //----- (000145EA) --------------------------------------------------------
-void RemoveColonyBuilding_145EA( int16_t a1, unsigned int a2)
+void RemoveColonyBuilding_145EA( int16_t a1, int16_t a2)
 {
   int v5; // edx
   type_colony *v6; // eax
@@ -3526,7 +3524,7 @@ int PlaySoundEffect_147D7(int a1)
 
 
 //----- (000147E7) --------------------------------------------------------
-int sub_147E7( int a1)
+int sub_147E7( int16_t a1)
 {
   int v2; // ecx
   int16_t v3; // ax

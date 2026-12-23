@@ -75,7 +75,7 @@ char sub_E41DB(unsigned int a1)
 
 
 //----- (000E4204) --------------------------------------------------------
-char GivePlayerTech_E4204(type_player *a1, unsigned int a2)
+char GivePlayerTech_E4204(type_player *a1, int16_t a2)
 {
   _BOOL1 v5; // zf
   _BYTE *i; // edx
@@ -203,7 +203,7 @@ LABEL_29:
 
 
 //----- (000E4410) --------------------------------------------------------
-void sub_E4410(int a1, unsigned int a2, int a3)
+void sub_E4410(int a1, unsigned int a2, int8_t a3)
 {
   _BOOL1 v5; // al
   char v6; // bl
@@ -408,7 +408,7 @@ void sub_E45FF(int a1)
       {
         v15 -= 2;
         v16 -= 3753;
-        sub_10278D(v2, --v11, 0);
+        SetSpyCount_10278D(v2, --v11, 0);
         if ( v11 != v2 )
           sub_1019F0(v11, v2);
         v17 = players_197F98;
@@ -436,7 +436,7 @@ void sub_E45FF(int a1)
 
 
 //----- (000E481F) --------------------------------------------------------
-int sub_E481F(type_colony *a1, int a2)
+int sub_E481F(type_colony *a1, int8_t a2)
 {
   int v5; // esi
   int v6; // eax
@@ -484,7 +484,7 @@ int sub_E481F(type_colony *a1, int a2)
 
 
 //----- (000E493A) --------------------------------------------------------
-int sub_E493A( int16_t a1, int a2, int16_t a3)
+int sub_E493A( int16_t a1, int16_t a2, int16_t a3)
 {
   int v5; // ecx
   int v6; // eax
@@ -574,7 +574,7 @@ char CanGiveStarSystem_E4A09(int a1, int a2, int a3)
 
 
 //----- (000E4AB3) --------------------------------------------------------
-void sub_E4AB3( int16_t a1, int16_t a2, int a3)
+void sub_E4AB3( int16_t a1, int16_t a2, int16_t a3)
 {
   int v5; // edx
   int v6; // eax
@@ -664,15 +664,15 @@ void sub_E4B5F_131( int16_t a1, int16_t a2)
         }
       }
       v16 = 0;
-      v10 = sub_1026CF(a2, a2);
+      v10 = GetSpyCount_1026CF(a2, a2);
       v11 = numPlayers_199998;
       v12 = v10;
       while ( v11 > 0 )
-        v16 += sub_1026CF(a1, --v11);
+        v16 += GetSpyCount_1026CF(a1, --v11);
       v13 = v16 + v12;
       if ( v13 >= 63 )
         LOBYTE(v13) = 63;
-      sub_10278D(a2, a2, v13);
+      SetSpyCount_10278D(a2, a2, v13);
       v3->totalFreighters += v2->totalFreighters;
       v3->bc += v2->bc;
       v2->unknown3680[18] = -1;
@@ -691,7 +691,7 @@ _BOOL1 IsIndependentOf_E4CD2(int a1, int a2)
 
 
 //----- (000E4D06) --------------------------------------------------------
-void SubmitToPlayer_E4D06( int16_t a1, int a2)
+void SubmitToPlayer_E4D06( int16_t a1, int16_t a2)
 {
   int v2; // esi
   int v3; // ebx
@@ -885,7 +885,7 @@ void sub_E4F49(int16_t *a1)
 
 
 //----- (000E502A) --------------------------------------------------------
-int CountAlivePlayers_E502A()
+int16_t CountAlivePlayers_E502A()
 {
   int v0; // edx
   type_player *v1; // eax
@@ -1099,101 +1099,73 @@ void UpdateAllStarSummaries_E5408()
 
 
 //----- (000E5430) --------------------------------------------------------
-uint8_t sub_E5430(type_player *a1, _BYTE *a2, _WORD *a3)
+void GetPlanetYield_E5430(const type_player *player, const type_planet *planet, type_planet_yield *yield)
 {
-  uint8_t v4; // al
-  int16_t v5; // ax
-  uint8_t v6; // al
-  uint8_t result; // al
+  const int8_t *traits = (const int8_t *)player->traits;
+  const uint8_t *climateFood = (const uint8_t *)byte_17D81C;
+  bool usualGravity = false;
 
-  memset(a3, 0, 14);
-  *a3 = (char)a1->traits[1];
-  if ( g_orion150 || !a1->traits[23] )   /* 1.50 E5459: nop */
-    a3[1] += *((uint8_t *)&word_DD4BA + a2[8]);
-  v4 = a2[6];
-  if ( !v4 )
+  memset(yield, 0, sizeof(*yield));
+  yield->growth = traits[1];
+  if ( g_orion150 || !traits[23] )   /* 1.50 E5459: nop */
+    yield->maintenancePenalty = ((const uint8_t *)&word_DD4BA)[planet->climate];
+  if ( planet->gravity == 0 )
   {
-    if ( a1->traits[10] )
-      goto LABEL_13;
-LABEL_8:
-    a3[3] = -25;
-    goto LABEL_13;
+    usualGravity = !traits[10];
+    if ( !traits[10] )
+      yield->workerPenalty = -25;
   }
-  if ( v4 <= 1u )
+  else if ( planet->gravity == 1 )
   {
-    if ( !a1->traits[10] )
-      goto LABEL_13;
-    goto LABEL_8;
+    usualGravity = !traits[10];
+    if ( traits[10] )
+      yield->workerPenalty = -25;
   }
-  if ( v4 == 2 && !a1->traits[11] )
-    a3[3] = -50;
-LABEL_13:
-  v5 = a2[11];
-  a3[4] = g_orion150 ? v5 : 2 * v5;   /* 1.50 E54AE: nop */
-  /* without the add 1.50 E54B5 tests the zero flag left by the cmp of a2[6] above */
-  if ( (g_orion150 ? (v4 <= 1u ? !a1->traits[10] : v4 == 2 && !a1->traits[11]) : !(2 * v5)) && a1->techs[29] == 3 )
-    a3[4] = g_orion150 ? a3[4] + *Hook150_Eseg(0x23CDDD) : 2;   /* 1.50 0E54C0: sub_1E2C69 */
-  if ( (int16_t)a3[4] > 0 )
+  else if ( planet->gravity == 2 )
   {
-    a3[4] += (char)a1->traits[2];
-    if ( !a1->traits[12] )
-      goto LABEL_26;
-    v6 = a2[8];
-    if ( v6 < 5u )
-    {
-      if ( v6 != 4 )
-        goto LABEL_26;
-      if ( g_orion150 && *Hook150_Eseg(0x23F0A2) == 1 )   /* 1.50 0E54E9: sub_1E445F - byte_17D822 */
-      {
-        a3[4] += (g_orion150 ? 1 : 2) * ((uint8_t)byte_17D81C[6] - (uint8_t)byte_17D81C[a2[8]]);
-        goto LABEL_26;
-      }
-    }
-    else
-    {
-      if ( v6 <= 5u )
-        goto LABEL_25;
-      if ( v6 > 6u )
-      {
-        if ( v6 != 8 )
-        {
-LABEL_26:
-          if ( (int16_t)a3[4] <= 0 )
-            a3[4] = 1;
-          goto LABEL_28;
-        }
-LABEL_25:
-        a3[4] += (g_orion150 ? 1 : 2) * ((uint8_t)byte_17D825 - (uint8_t)byte_17D81C[a2[8]]);   /* 1.50 E5533: nop */
-        goto LABEL_26;
-      }
-    }
-    a3[4] += (g_orion150 ? 1 : 2) * ((uint8_t)byte_17D824 - (uint8_t)byte_17D81C[a2[8]]);   /* 1.50 E5513: nop */
-    goto LABEL_26;
+    usualGravity = !traits[11];
+    if ( !traits[11] )
+      yield->workerPenalty = -50;
   }
-LABEL_28:
-  a3[5] = (uint8_t)byte_DD4B5[a2[10]];
-  if ( a1->techs[108] == 3 )
-    a3[5] += g_orion150 ? *Hook150_Eseg(0x23CDCE) : 1;   /* 1.50 0E555D: sub_1E2DA5 */
-  a3[5] += (char)a1->traits[3];
-  if ( (int16_t)a3[5] <= 0 )
-    a3[5] = 1;
-  a3[6] = 3;
-  a3[6] += (char)a1->traits[4];
-  if ( a1->techs[84] == 3 )
-    a3[6] += g_orion150 ? *Hook150_Eseg(0x23CDD8) : 1;   /* 1.50 0E5595: sub_1E2CDF */
-  result = a2[15];
-  if ( result >= 0xAu )
+
+  yield->food = g_orion150 ? planet->foodbase : 2 * planet->foodbase;
+  /* without the add 1.50 E54B5 tests the zero flag left by the test of the gravity above */
+  if ( (g_orion150 ? usualGravity : !planet->foodbase) && player->techs[29] == 3 )
+    yield->food = g_orion150 ? yield->food + *Hook150_Eseg(0x23CDDD) : 2;   /* 1.50 0E54C0: sub_1E2C69 */
+  if ( yield->food > 0 )
   {
-    if ( result <= 0xAu )
+    yield->food += traits[2];
+    if ( traits[12] )   /* aquatic: the wet climates count as better ones */
     {
-      a3[6] += 2;
+      int as = -1;
+
+      if ( planet->climate == 4 )
+        as = g_orion150 && *Hook150_Eseg(0x23F0A2) == 1 ? 6 : 8;   /* 1.50 0E54E9: sub_1E445F */
+      else if ( planet->climate == 6 )
+        as = 8;
+      else if ( planet->climate == 5 || planet->climate == 8 )
+        as = 9;
+      if ( as >= 0 )   /* 1.50 E5513, E5533: nop */
+        yield->food += (g_orion150 ? 1 : 2) * (climateFood[as] - climateFood[planet->climate]);
     }
-    else if ( result == 11 )
-    {
-      a3[6] += 5;
-    }
+    if ( yield->food <= 0 )
+      yield->food = 1;
   }
-  return result;
+
+  yield->industry = (uint8_t)byte_DD4B5[planet->minerals];
+  if ( player->techs[108] == 3 )
+    yield->industry += g_orion150 ? *Hook150_Eseg(0x23CDCE) : 1;   /* 1.50 0E555D: sub_1E2DA5 */
+  yield->industry += traits[3];
+  if ( yield->industry <= 0 )
+    yield->industry = 1;
+
+  yield->research = 3 + traits[4];
+  if ( player->techs[84] == 3 )
+    yield->research += g_orion150 ? *Hook150_Eseg(0x23CDD8) : 1;   /* 1.50 0E5595: sub_1E2CDF */
+  if ( planet->special == 10 )
+    yield->research += 2;
+  else if ( planet->special == 11 )
+    yield->research += 5;
 }
 
 
@@ -1470,7 +1442,7 @@ void sub_E5832(void)
 
 
 //----- (000E5AE7) --------------------------------------------------------
-int sub_E5AE7(_BYTE *a1)
+int16_t sub_E5AE7(_BYTE *a1)
 {
   if ( a1[333] )
     return 3;
@@ -1481,7 +1453,7 @@ int sub_E5AE7(_BYTE *a1)
 
 
 //----- (000E5B17) --------------------------------------------------------
-int sub_E5B17( int a1)
+int16_t sub_E5B17( int16_t a1)
 {
   int v2; // ecx
   type_colony *v3; // ebx
@@ -1499,7 +1471,7 @@ int sub_E5B17( int a1)
 
 
 //----- (000E5B69) --------------------------------------------------------
-int GetPopulationAtStar_E5B69( int16_t a1, int a2)
+int16_t GetPopulationAtStar_E5B69( int16_t a1, int16_t a2)
 {
   int v4; // ebx
   int16_t v5; // edx
@@ -1540,7 +1512,7 @@ int sub_E5BD8(int a1, int a2)
 /* wave 184: rewritten from asm E5BE3-E5CD3 (moved-ebp frame: enter 0E0h; push eax/ebx;
    sub ebp, 82h). a1 = eax player, a2 = edx, a3 = ebx (1 = take from the best half).
    Picks a star from sub_E5CD4's list by the player's colonies there (random). */
-int sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
+int16_t sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v62 = a1;  // [ebp-62h] push eax
   int16_t v66 = a3;  // [ebp-66h] push ebx
@@ -1583,7 +1555,7 @@ int sub_E5BE3(int16_t a1, int16_t a2, int16_t a3)
 
 
 //----- (000E5CD4) --------------------------------------------------------
-int sub_E5CD4( int16_t a1, int16_t a2, int a3)
+int16_t sub_E5CD4( int16_t a1, int16_t a2, int a3)
 {
   int v3; // edi
   uint8_t* v4; // esi

@@ -305,7 +305,7 @@ int Hook150_1E966B(int ship, int target, int weapon);
 int Hook150_1E8397(int ship, int target, int range);
 int Hook150_1E42BC(void);
 int Hook150_1E9377(int a1, int a2);
-int Hook150_1E89BF(int rec);
+int16_t Hook150_1E89BF(const type_combat_missile *missile);
 void Hook150_1EAE8B(int a1);
 void Hook150_1E8587(int a1);
 void Hook150_1E2150(int b35, int16_t *dir, int16_t *diff);

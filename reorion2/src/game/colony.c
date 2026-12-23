@@ -4,7 +4,7 @@
 /* colony destruction, blockades (0xDC3E3 - 0xE0A14) */
 
 //----- (000DC3E3) --------------------------------------------------------
-int sub_DC3E3(int a1)
+int8_t sub_DC3E3(int a1)
 {
   int v2; // edx
 
@@ -206,7 +206,7 @@ void sub_DCA69()
 
 
 //----- (000DCAEE) --------------------------------------------------------
-int sub_DCAEE( int16_t a1)
+int16_t sub_DCAEE( int16_t a1)
 {
   int v2; // edx
   int v4; // ebx
@@ -225,7 +225,7 @@ int sub_DCAEE( int16_t a1)
 
 
 //----- (000DCB47) --------------------------------------------------------
-int sub_DCB47(int16_t a1, int a2)
+int16_t sub_DCB47(int16_t a1, int8_t a2)
 {
   int v2; // ecx
   type_star *v3; // ebx
@@ -1004,7 +1004,7 @@ static int16_t (*const raceOutput[3])(const type_colony *colony, int player, int
 };
 
 /* the quarters of the output a colonist of the race keeps in the gravity of the planet */
-int GetGravityFactor_DDF2C(const type_colony *colony, int race)
+int GetGravityFactor_DDF2C(const type_colony *colony, int16_t race)
 {
   if ( colony->buildings[25] || race >= 8 )
     return 4;
@@ -1023,7 +1023,7 @@ int GetGravityFactor_DDF2C(const type_colony *colony, int race)
 
 //----- (000DDFD3) --------------------------------------------------------
 /* the output of the colonist in the job, in sixteenths */
-int16_t GetColonistOutput_DDFD3(const type_colony *colony, const uint32_t *colonist, int job)
+int16_t GetColonistOutput_DDFD3(const type_colony *colony, const uint32_t *colonist, int16_t job)
 {
   int race = *colonist & 0xF;
   int output = raceOutput[job](colony, colony->owner, race, NULL);
@@ -1036,7 +1036,7 @@ int16_t GetColonistOutput_DDFD3(const type_colony *colony, const uint32_t *colon
 
 //----- (000DE03E) --------------------------------------------------------
 /* food in halves; the parts go to production if it is given */
-int16_t GetFoodPerFarmer_DE03E(const type_colony *colony, int player, type_production *production)
+int16_t GetFoodPerFarmer_DE03E(const type_colony *colony, int16_t player, type_production *production)
 {
   int food = planets_1930D4[colony->planet].foodbase;
 
@@ -1061,7 +1061,7 @@ int16_t GetFoodPerFarmer_DE03E(const type_colony *colony, int player, type_produ
 
 //----- (000DE0C6) --------------------------------------------------------
 /* food in halves of a farmer of the race (9 = natives, 8 = androids) */
-int16_t GetRaceFood_DE0C6(const type_colony *colony, int player, int race, type_production *production)
+int16_t GetRaceFood_DE0C6(const type_colony *colony, int16_t player, int16_t race, type_production *production)
 {
   static type_output_cache cache;
   int food = colony->owner != player || production ? GetFoodPerFarmer_DE03E(colony, player, production) : colony->foodPerFarmer;
@@ -1113,7 +1113,7 @@ int16_t GetRaceFood_DE0C6(const type_colony *colony, int player, int race, type_
 
 //----- (000DE22C) --------------------------------------------------------
 /* the output of a working colonist: at least 1, food only where the planet gives any */
-int16_t GetUnitOutput_DE22C(const type_colony *colony, const uint32_t *colonist, int job, type_production *production)
+int16_t GetUnitOutput_DE22C(const type_colony *colony, const uint32_t *colonist, int16_t job, type_production *production)
 {
   int16_t output = raceOutput[job](colony, colony->owner, *colonist & 0xF, production);
 
@@ -1139,7 +1139,7 @@ static int GetGovernmentBonus(int government, int job)
 }
 
 /* food (job 0), industry (1) or research (2) of all the working colonists; the parts go to production if it is given */
-int16_t CalcProduction_DE280(const type_colony *colony, int job, type_production *production)
+int16_t CalcProduction_DE280(const type_colony *colony, int16_t job, type_production *production)
 {
   static const uint32_t leaderSkills[3] = { 4, 0x100, 0x1000 };   /* the advanced skill is the next bit */
   const type_player *owner = &players_197F98[colony->owner];
@@ -1451,7 +1451,7 @@ int16_t GetIndustryPerWorker_DEC95_131(const type_colony *colony, int player, ty
 
 //----- (000DED47) --------------------------------------------------------
 /* industry of a worker of the race (8 = androids) */
-int16_t GetRaceIndustry_DED47(const type_colony *colony, int player, int race, type_production *production)
+int16_t GetRaceIndustry_DED47(const type_colony *colony, int16_t player, int16_t race, type_production *production)
 {
   static type_output_cache cache;
   int16_t industry = colony->owner != player || production ? GetIndustryPerWorker_DEC95(colony, player, production) : colony->industryPerWorker;
@@ -1766,7 +1766,7 @@ void sub_DF8F0( int16_t a1, char *a2)
   int16_t v41; // [esp+21Ch] [ebp-18h]
   int16_t v42; // [esp+220h] [ebp-14h]
   int16_t v43; // [esp+224h] [ebp-10h]
-  int v44; // [esp+228h] [ebp-Ch]
+  int16_t v44; // [esp+228h] [ebp-Ch]
   int16_t v45; // [esp+22Ch] [ebp-8h]
   int16_t v46; // [esp+230h] [ebp-4h]
 
@@ -2002,7 +2002,7 @@ int16_t GetResearchPerScientist_DFDC6_131(const type_colony *colony, type_produc
 
 //----- (000DFE77) --------------------------------------------------------
 /* research of a scientist of the race (8 = androids) */
-int16_t GetRaceResearch_DFE77(const type_colony *colony, int player, int race, type_production *production)
+int16_t GetRaceResearch_DFE77(const type_colony *colony, int16_t player, int16_t race, type_production *production)
 {
   static type_output_cache cache;
   int16_t research = colony->owner != player || production ? GetResearchPerScientist_DFDC6(colony, player, production) : colony->researchPerScientist;
@@ -2362,7 +2362,7 @@ void sub_E094F(int a1)
 
 
 //----- (000E0A14) --------------------------------------------------------
-int sub_E0A14(int a1)
+int16_t sub_E0A14(int16_t a1)
 {
   return 2 * (a1 + 1);
 }

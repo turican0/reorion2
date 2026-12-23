@@ -88,7 +88,7 @@ void ValidatePlanetOrbits_78E67()
 
 
 //----- (00078F4B) --------------------------------------------------------
-_BOOL1 StarHasContactedColony_78F4B( int a1)
+_BOOL1 StarHasContactedColony_78F4B( int16_t a1)
 {
   _BOOL1 v2; // cl
   int16_t i; // bx
@@ -111,7 +111,7 @@ _BOOL1 StarHasContactedColony_78F4B( int a1)
 
 
 //----- (00078FB8) --------------------------------------------------------
-char HasContactWith_78FB8( int a1, int16_t a2)
+char HasContactWith_78FB8( int16_t a1, int16_t a2)
 {
   if ( a2 >= 0 && a2 < numPlayers_199998 )
     return players_197F98[a1].playerContacts[a2];
@@ -168,7 +168,7 @@ _BOOL1 sub_79037( int a1)
 
 
 //----- (000790A4) --------------------------------------------------------
-int GetMapScaleForZoom_790A4( int16_t a1)
+int16_t GetMapScaleForZoom_790A4( int16_t a1)
 {
   int16_t result; // eax
 
@@ -218,79 +218,44 @@ LABEL_13:
 
 
 //----- (00079138) --------------------------------------------------------
-int sub_79138( int a1, unsigned int a2, char *a3, int a4)
+void BuildPlayerColorRamp_79138(int16_t player, int16_t font, uint8_t *ramp, int8_t brighten)
 {
-  int16_t v6; // ax
-  int16_t v7; // bx
-  int16_t v8; // bx
-  type_player *v9; // eax
-  int16_t v10; // cx
-  int16_t i; // bx
-  int v12; // eax
-  int v13; // eax
-  char v14; // dl
-  int result = 0; // eax
-  int16_t v16; // [esp+0h] [ebp-14h]
-  int16_t v17; // [esp+Ch] [ebp-8h]
-  char v18; // [esp+10h] [ebp-4h]
+  int16_t bright = brighten ? byte_199F31 : 0;
+  int16_t first = 1;
+  int16_t last = 14;
+  int16_t add;
+  int16_t i;
 
-  v6 = 11;
-  v17 = 14;
-  v7 = 1;
-  v18 = 0;
-  if ( a4 )
-    v16 = byte_199F31;
+  if ( player >= 8 && player < 15 )   /* monsters */
+  {
+    first = 4;
+    last = 11;
+    add = bright;
+  }
+  else if ( players_197F98[player].color == 3 )
+  {
+    first = 12;
+    last = 22;
+    add = 7 * bright / 4;
+  }
   else
-    v16 = 0;
-  if ( a1 >= 8 && a1 < 15 )
   {
-    v8 = 4;
-    v18 = 1;
-LABEL_7:
-    v17 = v6;
-    CopyColorRamp_8F6F8(a2, v8, v6, a3);
-    goto LABEL_14;
+    if ( player < 8 )
+    {
+      int16_t base = (uint8_t)byte_10010[players_197F98[player].color];
+
+      first = base + 1;
+      last = base + (players_197F98[player].color == 4 ? 5 : 6);
+    }
+    add = 3 * bright / 2;
   }
-  v9 = &players_197F98[a1];
-  if ( v9->color == 3 )
-  {
-    v8 = 12;
-    v6 = 22;
-    v18 = 2;
-    goto LABEL_7;
-  }
-  if ( a1 < 8 )
-  {
-    v10 = (uint8_t)byte_10010[v9->color];
-    v7 = v10 + 1;
-    v17 = v10 + 6;
-    if ( v9->color == 4 )
-      v17 = v10 + 5;
-  }
-  CopyColorRamp_8F6F8(a2, v7, v17, a3);
-LABEL_14:
+  CopyColorRamp_8F6F8(font, first, last, (char *)ramp);
   for ( i = 1; i < 8; ++i )
   {
-    if ( v18 == 1 )
-    {
-      a3[i] += v16;
-    }
-    else
-    {
-      if ( v18 == 2 )
-        v12 = 7 * v16 / 4;
-      else
-        v12 = 3 * v16 / 2;
-      a3[i] += v12;
-    }
-    v13 = v17 + 8;
-    if ( (uint8_t)a3[i] <= v13 )
-      LOBYTE(v13) = a3[i];
-    v14 = v13;
-    result = i;
-    a3[result] = v14;
+    ramp[i] += add;
+    if ( ramp[i] > last + 8 )
+      ramp[i] = last + 8;
   }
-  return result;
 }
 
 
@@ -512,7 +477,7 @@ int16_t IncreaseMapZoom_796BF()
 
 
 //----- (000796E2) --------------------------------------------------------
-int IncreaseMapZoomChecked_796E2()
+int16_t IncreaseMapZoomChecked_796E2()
 {
   int v0; // eax
   char v1; // al
@@ -591,7 +556,7 @@ int sub_797DD()
 
 
 //----- (0007987A) --------------------------------------------------------
-char sub_7987A( int a1)
+char sub_7987A( int16_t a1)
 {
   char v2; // bl
   int16_t i; // ax
@@ -659,99 +624,63 @@ int GetMapZoomIndex_79917()
 
 
 //----- (00079979) --------------------------------------------------------
-/* vlna 89: funkce VRACI pocet ruznych typu planet - asm konci
-   `mov eax, ecx / jmp locret_78F44`. Davkova zmena z vlny 79 ji povazovala
-   za void, takze volajici sub_85C8A testoval smeti. */
-int sub_79979( int a1)
+/* number of players with a colony in the system */
+int16_t CountStarOwners_79979(int16_t star)
 {
-  int v2; // ecx
-  int16_t v3; // dx
-  int v4; // eax
-  int v5; // eax
-  _BYTE v6[8]; // [esp+0h] [ebp-8h] BYREF
+  uint8_t counted[8] = {0};
+  int16_t numOwners = 0;
+  int16_t i;
 
-  memset(v6, 0, sizeof(v6));
-  v2 = 0;
-  v3 = 0;
-  while ( 1 )
+  for ( i = 0; i < 5; ++i )
   {
-    v4 = stars_19306C[a1].planetIndex[v3];
-    if ( v4 > -1 )
+    int16_t planet = stars_19306C[star].planetIndex[i];
+
+    if ( planet > -1 && planets_1930D4[planet].colony > -1 )
     {
-      v5 = planets_1930D4[v4].colony;
-      if ( v5 > -1 && !v6[colonies_192B18[v5].owner] )
+      int8_t owner = colonies_192B18[planets_1930D4[planet].colony].owner;
+
+      if ( !counted[owner] )
       {
-        ++v2;
-        v6[colonies_192B18[v5].owner] = 1;
+        ++numOwners;
+        counted[owner] = 1;
       }
     }
-    if ( ++v3 >= 5 )
-      return v2;   /* vlna 89: epilog vraci ECX (= v2) */
   }
+  return numOwners;
 }
 
 
 //----- (000799F7) --------------------------------------------------------
-int sub_799F7(int16_t a1, int a2, _WORD *a3, int a4)
+/* counts[8] = colonies of every player in the system; knownOnly = only of the players the current one has met */
+void CountStarColonies_799F7(int16_t star, int16_t *counts, int16_t *numOwners, int8_t knownOnly)
 {
-  int16_t v5; // eax
-  int v6; // edx
-  int16_t i; // dx
-  int result = 0; // eax
-  char v9; // cl
-  int16_t v10; // [esp+0h] [ebp-Ch]
-  uint8_t *pRec = 0;   /* vlna 88: skutecny ukazatel misto orezaneho int */
+  int16_t i;
 
-  // PORT (vlna 88): `v10` ([ebp-0Ch]) je SPILLNUTE EAX, tedy `a1` - index
-  // hvezdy. asm: `enter 8, 0 / push eax`. IDA z nej udelala neinicializovanou
-  // lokalku, takze `113 * v10` ukazovalo mimo pole hvezd a mapa se nevykreslila
-  // (zmereno: SEH pri cteni v sub_799F7 <- GetStarDisplayOwner_7A1A8 <- UpdateStarDisplayOwners2_8A503 <- sub_8B956).
-  v10 = a1;
-  *a3 = 0;
-  v5 = 0;
-  do
-  {
-    v6 = v5++;
-    *(_WORD *)(a2 + 2 * v6) = 0;
-  }
-  while ( v5 < 8 );
+  *numOwners = 0;
+  for ( i = 0; i < 8; ++i )
+    counts[i] = 0;
   for ( i = 0; i < 5; ++i )
   {
-    result = stars_19306C[v10].planetIndex[i];
-    if ( result > -1 )
+    int16_t planet = stars_19306C[star].planetIndex[i];
+    int16_t owner;
+    bool known;
+
+    if ( planet <= -1 || planets_1930D4[planet].colony <= -1 )
+      continue;
+    owner = colonies_192B18[planets_1930D4[planet].colony].owner;
+    if ( owner <= -1 )
+      continue;
+    if ( !knownOnly || owner == currentPlayer_19999C )
+      known = true;
+    else
+      known = owner < numPlayers_199998 && players_197F98[currentPlayer_19999C].playerContacts[owner];
+    if ( known )
     {
-      result = planets_1930D4[result].colony;
-      if ( result > -1 )
-      {
-        // vlna 88: `int result` dostaval UKAZATEL (`colonies_192B18` je
-        // `uint8_t *`), takze se na x64 orezal.
-        pRec = 361 * result + (uint8_t*)colonies_192B18;
-        if ( colonies_192B18[result].owner > -1 )
-        {
-          LOWORD(result) = *(char *)pRec;
-          if ( a4 && (int16_t)result != currentPlayer_19999C )
-          {
-            if ( (result & 0x8000u) == 0 && (int16_t)result < numPlayers_199998 )
-              v9 = players_197F98[currentPlayer_19999C].playerContacts[(int16_t)result];
-            else
-              v9 = 0;
-          }
-          else
-          {
-            v9 = 1;
-          }
-          if ( v9 )
-          {
-            if ( !*(_WORD *)(a2 + 2 * (int16_t)result) )
-              ++*a3;
-            result = (int16_t)result;
-            ++*(_WORD *)(a2 + 2 * (int16_t)result);
-          }
-        }
-      }
+      if ( !counts[owner] )
+        ++*numOwners;
+      ++counts[owner];
     }
   }
-  return result;
 }
 
 
@@ -774,7 +703,7 @@ char sub_79AE8_131( int a1)
 
 
 //----- (00079B2D) --------------------------------------------------------
-char CountStarPlanets_79B2D( int a1)
+char CountStarPlanets_79B2D( int16_t a1)
 {
   char v3; // dl
   int16_t i; // ax
@@ -792,7 +721,7 @@ char CountStarPlanets_79B2D( int a1)
 
 
 //----- (00079B73) --------------------------------------------------------
-int sub_79B73( int16_t a1)
+int16_t sub_79B73( int16_t a1)
 {
   int v2; // ebx
   int16_t i; // dx
@@ -808,7 +737,7 @@ int sub_79B73( int16_t a1)
 
 
 //----- (00079BAE) --------------------------------------------------------
-char sub_79BAE( int a1)
+char sub_79BAE( int16_t a1)
 {
   char v3; // dl
   int16_t i; // ax
@@ -824,7 +753,7 @@ char sub_79BAE( int a1)
 
 
 //----- (00079BEB) --------------------------------------------------------
-int sub_79BEB( int16_t a1, int16_t a2)
+int16_t sub_79BEB( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   _BYTE v4[16]; // [esp+0h] [ebp-14h] BYREF
@@ -870,7 +799,7 @@ int16_t GetStarPlanet_79C54( int16_t a1, int16_t a2)
    tedy index rimske cislice v `off_17D5E4`. IDA ji udelala `void` a v
    `FormatPlanetName_77E1F` nechala `v4` neinicializovanou (`variable 'v4' is possibly
    undefined`), takze kazda planeta dostala tutez cislici. */
-char GetPlanetIndexInSystem_79C6B( int a1)
+char GetPlanetIndexInSystem_79C6B( int16_t a1)
 {
   int16_t v2; // si
   int16_t v3; // bx
@@ -905,7 +834,7 @@ int16_t sub_79CD2( int16_t a1, int16_t a2)
 
 
 //----- (00079CF9) --------------------------------------------------------
-int sub_79CF9(type_player *a1, type_star *a2)
+int8_t sub_79CF9(type_player *a1, type_star *a2)
 {
   return (a2->hasArtemisNet >> (a1 - players_197F98)) & 1;
 }
@@ -939,7 +868,7 @@ _BOOL1 sub_79D48(type_star *a1)
    IDA z nej udelala `JUMPOUT(0x79D0F)`, coz je v portu NO-OP: funkce nic
    nevracela a oba volajici cetli neinicializovanou promennou. Dusledek:
    na galakticke mape se kreslil znak, ktery original nema. */
-int sub_79D50(int a1, type_star *a2)
+int8_t sub_79D50(int a1, type_star *a2)
 {
   return (a2->hasDimensionalPortal >> (((uint8_t*)a1 - (uint8_t*)players_197F98) / 3753)) & 1;
 }
@@ -953,7 +882,7 @@ int sub_79D68( int16_t a1, int16_t a2)
 
 
 //----- (00079D86) --------------------------------------------------------
-_BOOL1 sub_79D86(int a2)
+_BOOL1 sub_79D86(int16_t a2)
 {
   _BOOL1 v3; // dl
   int16_t i; // ax
@@ -982,7 +911,7 @@ _BOOL1 sub_79D86(int a2)
    Pozn.: jediny volajici (sub_83741) navratovou hodnotu zahazuje i
    v originale (movsx eax, word_19199C ji hned prepise), takze to je
    oprava vernosti, ne zmena chovani. */
-int sub_79DEA(int a1, int16_t a2)
+int sub_79DEA(int8_t a1, int16_t a2)
 {
   return (stars_19306C[a2].hasStargate >> a1) & 1;
 }
@@ -999,14 +928,14 @@ _BOOL1 IsPlayerOmniscient_79E06( int16_t a1)
 
 
 //----- (00079E32) --------------------------------------------------------
-char IsStarExploredBy_79E32( int a1, int16_t a2)
+char IsStarExploredBy_79E32( int8_t a1, int16_t a2)
 {
   return (1 << a1) & stars_19306C[a2].visited;
 }
 
 
 //----- (00079E4D) --------------------------------------------------------
-_BOOL1 sub_79E4D( int a1, int16_t a2)
+_BOOL1 sub_79E4D( int8_t a1, int16_t a2)
 {
   char v2; // al
 
@@ -1016,7 +945,7 @@ _BOOL1 sub_79E4D( int a1, int16_t a2)
 
 
 //----- (00079E8D) --------------------------------------------------------
-int sub_79E8D( int a1)
+int16_t sub_79E8D( int16_t a1)
 {
   int v2; // ebx
   int16_t i; // dx
@@ -1054,7 +983,7 @@ int RandomPreserveSeed_79F05(unsigned int a1)
 
 
 //----- (00079F26) --------------------------------------------------------
-int sub_79F26(int a1, int a2, int a3)
+int sub_79F26(int a1, int16_t a2, int8_t a3)
 {
   int16_t i; // cx
   uint64_t v6; // rax
@@ -1119,25 +1048,25 @@ int sub_79FDB()
 
 
 //----- (0007A00A) --------------------------------------------------------
-int SetMapLabelFont_7A00A( int a1, int a2, unsigned int a3)
+void SetMapLabelFont_7A00A(int16_t player, int8_t brighten, uint8_t font)
 {
-  char v4[8]; // [esp+0h] [ebp-8h] BYREF
+  uint8_t ramp[8];
 
   switch ( mapScale_199992 )
   {
     case 10:
-      a3 = 3;
+      font = 3;
       break;
     case 15:
     case 20:
-      a3 = 2;
+      font = 2;
       break;
     case 30:
-      a3 = 1;
+      font = 1;
       break;
   }
-  sub_79138(a1, a3, v4, a2);
-  return SetFontStyle_120BB5(a3, v4);
+  BuildPlayerColorRamp_79138(player, font, ramp, brighten);
+  SetFontStyle_120BB5(font, ramp);
 }
 
 
@@ -1198,72 +1127,51 @@ _BOOL1 IsOrionStar_7A115( int16_t a1)
 
 
 //----- (0007A133) --------------------------------------------------------
-_BOOL1 sub_7A133( int a1)
+/* true = there are colonies in the system and all of them are outposts */
+bool HasStarOnlyOutposts_7A133(int16_t star)
 {
-  char v2; // bl
-  int16_t v3; // ax
-  char v4; // bh
-  int v5; // edx
-  int v6; // edx
+  int8_t numOutposts = 0;
+  int8_t numColonies = 0;
+  int16_t i;
 
-  v2 = 0;
-  v3 = 0;
-  v4 = 0;
-  do
+  for ( i = 0; i < 5; ++i )
   {
-    v5 = stars_19306C[a1].planetIndex[v3];
-    if ( v5 != -1 )
+    int16_t planet = stars_19306C[star].planetIndex[i];
+
+    if ( planet != -1 && planets_1930D4[planet].colony != -1 )
     {
-      v6 = planets_1930D4[v5].colony;
-      if ( v6 != -1 )
-      {
-        if ( (uint8_t)colonies_192B18[v6].isOutpost )
-          ++v2;
-        else
-          ++v4;
-      }
+      if ( colonies_192B18[planets_1930D4[planet].colony].isOutpost )
+        ++numOutposts;
+      else
+        ++numColonies;
     }
-    ++v3;
   }
-  while ( v3 < 5 );
-  return v2 && !v4;
+  return numOutposts && !numColonies;
 }
 
 
 //----- (0007A1A8) --------------------------------------------------------
-int GetStarDisplayOwner_7A1A8( int16_t a1, int16_t a2)
+int16_t GetStarDisplayOwner_7A1A8(int16_t star, int16_t player)
 {
-  int v3; // esi
-  _BOOL1 v4; // al
-  int v5; // ebx
-  int16_t v6; // cx
-  int i; // edx
-  _WORD v9[8]; // [esp+0h] [ebp-14h] BYREF
-  int16_t v10; // [esp+10h] [ebp-4h] BYREF
+  int16_t counts[8];
+  int16_t numOwners;
+  int16_t owner = -1;
+  int16_t most = 0;
+  int16_t i;
+  bool seeAll = GetPlayerSeeAllFlag_94877(player) || players_197F98[player].traits[27];
 
-  v3 = -1;
-  v4 = GetPlayerSeeAllFlag_94877(a2) || players_197F98[a2].traits[27];
-  sub_799F7(a1, (int)v9, &v10, !v4);
-  if ( (int16_t)v9[currentPlayer_19999C] <= 0 )
+  CountStarColonies_799F7(star, counts, &numOwners, !seeAll);
+  if ( counts[currentPlayer_19999C] > 0 )
+    return currentPlayer_19999C;
+  for ( i = 0; i < numPlayers_199998; ++i )
   {
-    v5 = -1;
-    v6 = 0;
-    for ( i = 0; (int16_t)i < numPlayers_199998; ++i )
+    if ( most < counts[i] )
     {
-      if ( v6 < (int16_t)v9[(int16_t)i] )
-      {
-        v5 = i;
-        v6 = v9[(int16_t)i];
-      }
+      owner = i;
+      most = counts[i];
     }
-    if ( (int16_t)v5 > -1 )
-      return v5;
   }
-  else
-  {
-    LOWORD(v3) = currentPlayer_19999C;
-  }
-  return v3;
+  return owner;
 }
 
 
@@ -1328,7 +1236,7 @@ LABEL_12:
 
 
 //----- (0007A352) --------------------------------------------------------
-int sub_7A352(int a1)
+int16_t sub_7A352(int a1)
 {
   int v2; // [esp+0h] [ebp-8h] BYREF
   int16_t v3; // [esp+4h] [ebp-4h] BYREF
@@ -1361,7 +1269,7 @@ int sub_7A371(int result, int a2, int16_t *a3)
 
 
 //----- (0007A3E3) --------------------------------------------------------
-int FindStarAt_7A3E3( int a1, int a2)
+int FindStarAt_7A3E3( int16_t a1, int16_t a2)
 {
   int v3; // ebx
   int16_t v4; // si
@@ -1384,10 +1292,8 @@ int FindStarAt_7A3E3( int a1, int a2)
 
 
 //----- (0007A440) --------------------------------------------------------
-int sub_7A440()
+uint8_t GetMapLabelFont_7A440()
 {
-  int result = 0; // eax
-
   switch ( mapScale_199992 )
   {
     case 10:
@@ -1398,7 +1304,7 @@ int sub_7A440()
     case 30:
       return 1;
   }
-  return result;
+  return 0;
 }
 
 
@@ -1458,7 +1364,7 @@ char sub_7A523( int a1)
 
 
 //----- (0007A54F) --------------------------------------------------------
-int sub_7A54F()
+int16_t sub_7A54F()
 {
   int v0; // edx
   int16_t i; // bx
@@ -1493,7 +1399,7 @@ _DWORD *sub_7A586(int a1, int a2, int16_t a3, _WORD *a4, _WORD *a5)
 
 
 //----- (0007A5F7) --------------------------------------------------------
-int sub_7A5F7( int a1, int a2, int16_t a3, int16_t a4, int a5, int a6)
+int sub_7A5F7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5, int16_t a6)
 {
   int v7; // eax
   int16_t v8; // ebx

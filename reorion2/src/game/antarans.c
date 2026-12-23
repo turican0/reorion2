@@ -27,7 +27,7 @@ void UpdateAntarans_63D92(void)
 
 
 //----- (00063DDA) --------------------------------------------------------
-int sub_63DDA()
+int16_t sub_63DDA()
 {
   int v0; // ebx
   int16_t v1; // edx
@@ -63,7 +63,7 @@ int sub_63E4C_131()
 
 //----- (00063E73) --------------------------------------------------------
 /* wave 181: returns ebx through loc_63E00 `mov eax, ebx`. */
-int sub_63E73()
+int16_t sub_63E73()
 {
   int v0; // ebx
   int16_t v1; // edx
@@ -161,7 +161,7 @@ int16_t BuildAntaranOffensiveForce_63FCB()
 
 
 //----- (00063FF0) --------------------------------------------------------
-int16_t BuildAntaranForce_63FF0(int16_t *a1, int a2, int a3, int a4)
+int16_t BuildAntaranForce_63FF0(int16_t *a1, int a2, int a3, int16_t a4)
 {
   char v5; // cl
   int64_t v6; // rax
@@ -337,7 +337,7 @@ LABEL_2:
 
 
 //----- (00064311) --------------------------------------------------------
-int sub_64311( int a1, int a2, int16_t *a3)
+int sub_64311( int16_t a1, int a2, int16_t *a3)
 {
   int16_t i; // cx
   int16_t j; // di
@@ -471,7 +471,7 @@ char LogAntaranShips_643A0(int16_t a1)
 
 
 //----- (000645A4) --------------------------------------------------------
-int sub_645A4( int16_t a1)
+int16_t sub_645A4( int16_t a1)
 {
   int v1; // ecx
   int16_t i; // dx

@@ -14440,7 +14440,7 @@ _DWORD * sub_202FF0(int arg0, int64_t a1)
     || (v3 = HIWORD(dword_19999A), v3 == (_DWORD)a1)
     || v3 == HIDWORD(a1) && !*(_BYTE *)&unk_23F191 )
   {
-    v4 = (uint16_t)sub_1026CF(a1, SWORD2(a1));
+    v4 = (uint16_t)GetSpyCount_1026CF(a1, SWORD2(a1));
     v5 = ((_DWORD *)(uintptr_t)*(uint32_t *)(arg0 + 12));
     *v5 = v4;
     v5[1] = 19;

@@ -366,7 +366,7 @@ LABEL_12:
 
 
 //----- (00082BE8) --------------------------------------------------------
-int sub_82BE8(int result, int a2, char a3)
+int sub_82BE8(int result, int16_t a2, char a3)
 {
   int16_t v3; // di
   int16_t i; // cx
@@ -884,7 +884,7 @@ int16_t sub_83411(_WORD *a1, int a2)
 
 //----- (0008354E) --------------------------------------------------------
 /* wave 182: returns edi (0x83662 mov eax, edi) */
-int HandleAudienceRequest_8354E(int16_t a1)
+uint16_t HandleAudienceRequest_8354E(int16_t a1)
 {
   int v6; // ecx
   int16_t v7; // si
@@ -992,7 +992,7 @@ void sub_83669( int16_t a1)
 
 
 //----- (00083741) --------------------------------------------------------
-void sub_83741( int a1)
+void sub_83741( int16_t a1)
 {
   int v1; // ebx
   int16_t v2; // dx
@@ -1025,9 +1025,9 @@ void sub_83741( int a1)
   int16_t v29; // [esp+24h] [ebp-34h] BYREF
   int v30; // [esp+28h] [ebp-30h] BYREF
   int v31; // [esp+2Ch] [ebp-2Ch] BYREF
-  int v32; // [esp+30h] [ebp-28h]
+  int16_t v32; // [esp+30h] [ebp-28h]
   int16_t v33; // [esp+34h] [ebp-24h] BYREF
-  int v34; // [esp+38h] [ebp-20h]
+  int16_t v34; // [esp+38h] [ebp-20h]
   int16_t v35; // [esp+3Ch] [ebp-1Ch]
   int16_t v36; // [esp+40h] [ebp-18h]
   int16_t v37; // [esp+44h] [ebp-14h]
@@ -1037,7 +1037,6 @@ void sub_83741( int a1)
   uint8_t v41; // [esp+54h] [ebp-4h]
 
   v22 = a1;   /* wave 181: v22 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v28 = 0;
   v31 = 0;
   v35 = 0;
@@ -1354,7 +1353,7 @@ void sub_83DEA()
 
 
 //----- (00083EFD) --------------------------------------------------------
-void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a7)
+void sub_83EFD(int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a7)
 {
   int v7; // edi
   int v8; // esi
@@ -1382,17 +1381,17 @@ void sub_83EFD(int a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int16_t a
   int v31; // [esp+10h] [ebp-3Ch]
   int v32; // [esp+14h] [ebp-38h]
   int16_t v33; // [esp+18h] [ebp-34h] BYREF
-  int v34; // [esp+1Ch] [ebp-30h]
-  int v35; // [esp+20h] [ebp-2Ch]
+  int16_t v34; // [esp+1Ch] [ebp-30h]
+  int16_t v35; // [esp+20h] [ebp-2Ch]
   int v36; // [esp+24h] [ebp-28h]
   int v37; // [esp+28h] [ebp-24h]
   int16_t v38; // [esp+2Ch] [ebp-20h]
-  int v39; // [esp+30h] [ebp-1Ch]
-  int v40; // [esp+34h] [ebp-18h]
-  int v41; // [esp+38h] [ebp-14h]
-  int v42; // [esp+3Ch] [ebp-10h]
-  int v43; // [esp+40h] [ebp-Ch]
-  unsigned int v44; // [esp+44h] [ebp-8h]
+  int16_t v39; // [esp+30h] [ebp-1Ch]
+  int16_t v40; // [esp+34h] [ebp-18h]
+  int16_t v41; // [esp+38h] [ebp-14h]
+  int16_t v42; // [esp+3Ch] [ebp-10h]
+  int16_t v43; // [esp+40h] [ebp-Ch]
+  int8_t v44; // [esp+44h] [ebp-8h]
   uint8_t v45; // [esp+48h] [ebp-4h]
   int16_t v46; // [esp+5Ch] [ebp+10h]
   int16_t v47; // [esp+60h] [ebp+14h]
@@ -1625,7 +1624,7 @@ int DrawMainMapArea_8440E()
   ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
-  sub_88CB7();
+  DrawStarNames_88CB7();
   ServiceAudioTick_FE8BE(0);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
@@ -1679,7 +1678,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       sub_85593();
       sub_85320();
-      sub_88CB7();
+      DrawStarNames_88CB7();
     }
     SetWindow_128AB6(22, 22, 527, 421);
     EnableClipping_12B634();
@@ -1702,7 +1701,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
       sub_83DEA();
       if ( stars_19306C[word_19995C].spectralClass != 6 )
       {
-        sub_87AF9(word_19995C);
+        DrawSelectedStarName_87AF9(word_19995C);
         byte_199F31 += byte_199F30;
         if ( byte_199F31 == 3 || byte_199F31 == -1 )
           byte_199F30 = -byte_199F30;
@@ -1712,7 +1711,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       if ( stars_19306C[word_19C18A].spectralClass != 6 )
       {
-        sub_87AF9(word_19C18A);
+        DrawSelectedStarName_87AF9(word_19C18A);
         byte_199F31 += byte_199F30;
         if ( byte_199F31 == 3 || byte_199F31 == -1 )
           byte_199F30 = -byte_199F30;
@@ -1736,7 +1735,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       if ( sub_918D5(word_1992E8[j]) && !word_1992E8[j] && stars_19306C[word_192FDE[0]].spectralClass != 6 )
       {
-        sub_87AF9(word_192FDE[0]);
+        DrawSelectedStarName_87AF9(word_192FDE[0]);
         byte_199F31 += byte_199F30;
         if ( byte_199F31 == 3 || byte_199F31 == -1 )
           byte_199F30 = -byte_199F30;
@@ -1856,7 +1855,7 @@ void DrawMainScreenFrame_84A95( int16_t a1)
   ResetWindow_128BE7();
   if ( a1 == 1 )
     CopyOffToBack_124DEC();
-  sub_88CB7();
+  DrawStarNames_88CB7();
   sub_87BAE();
 }
 
@@ -2037,7 +2036,7 @@ void sub_84F8F()
   int v2; // ebx
   int16_t v3; // ax
   int v4; // ebx
-  int v5; // [esp+0h] [ebp-4h]
+  int16_t v5; // [esp+0h] [ebp-4h]
 
   for ( i = 0; i < (uint8_t)byte_199F0D; ++i )
   {
@@ -2176,7 +2175,7 @@ void DrawAudienceRequest_853D3()
   int v4; // esi
   char *v5; // eax
   char v6[8]; // [esp+0h] [ebp-10h] BYREF
-  int v7; // [esp+8h] [ebp-8h]
+  int16_t v7; // [esp+8h] [ebp-8h]
   int16_t v8; // [esp+Ch] [ebp-4h]
 
   v7 = (506 - *(int16_t *)dword_1975CC) / 2 + 21;
@@ -2481,7 +2480,7 @@ int MapPosToScreen_85ABF( int16_t a1, int16_t a2, _WORD *a3, _WORD *a4)
 
 
 //----- (00085AEC) --------------------------------------------------------
-int sub_85AEC()
+int16_t sub_85AEC()
 {
   int16_t v0; // dx
   int16_t i; // bx
@@ -2565,137 +2564,69 @@ int16_t sub_85BDD()
 
 
 //----- (00085C8A) --------------------------------------------------------
-void sub_85C8A(int16_t a1, int a2, _BYTE *a3, char *a4, int16_t **a5)
+/* font of the name of a star without an owner */
+static void SetNeutralLabelFont(int16_t bright)
 {
-  _BOOL1 v5; // al
-  _BOOL1 v6; // dl
-  int16_t v7; // eax
-  int16_t v8; // cx
-  int16_t i; // si
-  uint8_t v10; // eax
-  int16_t v11; // ax
-  char v12; // al
-  int v13; // edx
-  int16_t j; // si
-  uint8_t v15; // eax
-  char *v16; // [esp-4h] [ebp-2Ch]
-  int16_t v17; // [esp+0h] [ebp-28h]
-  _BYTE v18[8]; // [esp+4h] [ebp-24h] BYREF
-  char *v19; // [esp+Ch] [ebp-1Ch]
-  char *v20; // [esp+10h] [ebp-18h]
-  int16_t v21; // [esp+14h] [ebp-14h]
-  int16_t v22; // [esp+18h] [ebp-10h]
-  int16_t v23; // [esp+1Ch] [ebp-Ch]
-  _BOOL1 v24; // [esp+20h] [ebp-8h]
-  char v25; // [esp+24h] [ebp-4h]
+  uint8_t font = GetMapLabelFont_7A440();
+  uint8_t ramp[8];
+  int16_t i;
 
-  /* vlna 89: asm `enter 24h, 0 / push eax` - ulozene EAX lezi presne na
-     [ebp-28h], coz je var_28 = v17 (`variable 'v17' is possibly undefined`).
-     Je to SPILLNUTY registrovy argument = cislo hvezdy; telo funkce pouziva
-     misto parametru a1 vyhradne jeho. Bez toho slo `113 * v17` mimo pole
-     hvezd a padalo to uvnitr sub_7A133 (cteni z 0x17B0B8A1). */
-  v17 = a1;
-  v25 = a2;
-  v19 = a4;
-  v20 = a3;   /* vlna 89: asm `mov [ebp+var_18], ebx` - chybelo, takze
-                 `*v20 = v12` nize zapisovalo pres neinicializovany ukazatel */
-  v5 = IsPlayerOmniscient_79E06(currentPlayer_19999C);
-  *a4 = 0;
-  v6 = v5;
-  *a3 = 0;
-  v7 = GetMapZoomIndex_79917();
-  if ( v25 )
+  memcpy(ramp, BuildColorRamp_8E5C5(font, 1, 12), sizeof(ramp));
+  if ( bright > 0 )
   {
-    v7 = byte_199F31;
-    v21 = v7;
-  }
-  else
-  {
-    v21 = 0;
-  }
-  v24 = sub_7A133(v17);
-  v8 = stars_19306C[v17].owner;
-  if ( v6 || stars_19306C[v17].owner > -1 && v8 < 8 && StarHasContactedColony_78F4B(v17) )
-  {
-    if ( !v6 || v8 == currentPlayer_19999C || (a2 = v17, IsStarExploredBy_79E32(currentPlayer_19999C, v17)) )
+    for ( i = 1; i < 8; ++i )
     {
-      strcpy(v19, (char *)(113 * v17 + (uint8_t*)stars_19306C));
-    }
-    else
-    {
-      HIWORD(a2) = HIWORD(stars_19306C);
-      sprintf(v19, "(%s)", (char *)&stars_19306C[v17]);
-    }
-    if ( v8 <= -1 || v8 >= 8 )
-    {
-      LOWORD(a2) = (uint8_t)sub_7A440();
-      v23 = a2;
-      qmemcpy(v18, BuildColorRamp_8E5C5(a2, 1, 12), sizeof(v18));
-      if ( v21 > 0 )
-      {
-        for ( i = 1; i < 8; ++i )
-        {
-          v10 = 9 * v21 / 5 + v18[i];
-          v18[i] = v10;
-          if ( v10 < v18[0] )
-            v18[i] = v18[0];
-          if ( v18[i] > 0x10u )
-            v18[i] = 16;
-        }
-      }
-      SetFontStyle_120BB5(v23, v18);
-    }
-    else
-    {
-      SetMapLabelFont_7A00A(v8, v25, v17);
-    }
-    if ( v24 )
-    {
-      sub_8EBFE(1);
-      StrLower_132FCD((int)v19);
-    }
-    /* vlna 89: asm `call sub_79979 / cmp ax, 1 / jle return` - navratovou
-       hodnotu IDA zahodila (`variable 'v11' is possibly undefined`) */
-    v11 = sub_79979(v17);
-    if ( v11 > 1 )
-    {
-      v12 = sub_88B5B(v17, v19, a5);
-      *v20 = v12;
+      ramp[i] += 9 * bright / 5;
+      if ( ramp[i] < ramp[0] )
+        ramp[i] = ramp[0];
+      if ( ramp[i] > 16 )
+        ramp[i] = 16;
     }
   }
-  else
-  {
-    v13 = v17;
-    if ( IsStarExploredBy_79E32(currentPlayer_19999C, v17) )
-    {
-      LOWORD(v13) = (uint8_t)sub_7A440();
-      v22 = v13;
-      qmemcpy(v18, BuildColorRamp_8E5C5(v13, 1, 12), sizeof(v18));
-      if ( v21 > 0 )
-      {
-        for ( j = 1; j < 8; ++j )
-        {
-          v15 = 9 * v21 / 5 + v18[j];
-          v18[j] = v15;
-          if ( v15 < v18[0] )
-            v18[j] = v18[0];
-          if ( v18[j] > 0x10u )
-            v18[j] = 16;
-        }
-      }
-      SetFontStyle_120BB5(v22, v18);
-      v16 = v19;
-      strcpy(v19, (char *)&stars_19306C[v17]);
-      if ( v24 )
-      {
-        sub_8EBFE(2);
-        StrLower_132FCD((int)v16);
-      }
-    }
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x857F2 je epilog funkce */
+  SetFontStyle_120BB5(font, ramp);
 }
-// 85EA0: conditional instruction was optimized away because %var_14.2>=1
+
+/* name of a star as the current player sees it (empty = unknown), sets its font; the name of a system with several
+   owners is painted into *picture and *shared is set */
+void PrepareStarName_85C8A(int16_t star, int8_t selected, bool *shared, char *name, type_flic_header **picture)
+{
+  bool omniscient = IsPlayerOmniscient_79E06(currentPlayer_19999C);
+  bool onlyOutposts = HasStarOnlyOutposts_7A133(star);
+  int16_t bright = selected ? byte_199F31 : 0;
+  int16_t owner = stars_19306C[star].owner;
+  bool owned = owner > -1 && owner < 8;
+
+  *name = 0;
+  *shared = false;
+  if ( omniscient || owned && StarHasContactedColony_78F4B(star) )
+  {
+    if ( !omniscient || owner == currentPlayer_19999C || IsStarExploredBy_79E32(currentPlayer_19999C, star) )
+      strcpy(name, stars_19306C[star].name);
+    else
+      sprintf(name, "(%s)", stars_19306C[star].name);
+    if ( owned )
+      SetMapLabelFont_7A00A(owner, selected, 0);
+    else
+      SetNeutralLabelFont(bright);
+    if ( onlyOutposts )
+    {
+      DarkenFontColors_8EBFE(1);
+      StrLower_132FCD(name);
+    }
+    if ( CountStarOwners_79979(star) > 1 )
+      *shared = PaintSharedStarName_88B5B(star, name, picture);
+  }
+  else if ( IsStarExploredBy_79E32(currentPlayer_19999C, star) )
+  {
+    SetNeutralLabelFont(bright);
+    strcpy(name, stars_19306C[star].name);
+    if ( onlyOutposts )
+    {
+      DarkenFontColors_8EBFE(2);
+      StrLower_132FCD(name);
+    }
+  }
+}
 
 
 //----- (00085F2F) --------------------------------------------------------
@@ -2777,7 +2708,7 @@ int16_t sub_86076( int16_t a1)
   v2 = 113 * a1;
   if ( stars_19306C[a1].spectralClass != 6 )
   {
-    sub_87AF9(a1);
+    DrawSelectedStarName_87AF9(a1);
     byte_199F31 += byte_199F30;
     if ( byte_199F31 == 3 || (LOWORD(v2) = byte_199F31, byte_199F31 == -1) )
     {
@@ -3702,130 +3633,65 @@ void sub_87720()
 
 
 //----- (00087768) --------------------------------------------------------
-int sub_87768( int16_t a1, char a2, int a3, int a4)
+void DrawStarName_87768(int16_t star, bool shared, const char *name, type_flic_header *picture)
 {
-  int v5; // edi
-  int16_t v6; // dx
-  int v7; // eax
-  int16_t v7_w; // low word of v7
-  int16_t v8; // eax
-  int16_t v9; // di
-  int16_t v10; // bx
-  int16_t v11; // si
-  int16_t v12; // ax
-  int result; // eax
-  int16_t result_w; // low word of result
-  uint8_t v14; // cl
-  int16_t v15; // eax
-  int16_t v16; // dx
-  uint8_t v17; // bl
-  int16_t v18; // dx
-  int16_t v19; // dx
-  int v20; // ecx
-  int16_t v21; // eax
-  int16_t v22; // bx
-  int16_t v23; // cx
-  int16_t v24; // esi
-  int16_t v25; // edx
-  int16_t v26; // di
-  int16_t v27; // ax
-  _BYTE v28[8]; // [esp+0h] [ebp-40h] BYREF
-  _DWORD v29[2]; // [esp+8h] [ebp-38h]
-  int16_t v30; // [esp+10h] [ebp-30h]
-  int v31; // [esp+14h] [ebp-2Ch]
-  int16_t v32; // [esp+18h] [ebp-28h]
-  int16_t v33; // [esp+1Ch] [ebp-24h]
-  int16_t v34; // [esp+20h] [ebp-20h]
-  int16_t v35; // [esp+24h] [ebp-1Ch]
-  int16_t v36; // [esp+28h] [ebp-18h]
-  int16_t v37; // [esp+2Ch] [ebp-14h] BYREF
-  int16_t v38; // [esp+30h] [ebp-10h] BYREF
-  char v39; // [esp+34h] [ebp-Ch]
-  uint8_t v40; // [esp+38h] [ebp-8h]
-  uint8_t v41; // [esp+3Ch] [ebp-4h]
+  static const uint8_t lineColors[8] = { 0x80, 0x7B, 0x78, 0x2C, 0x86, 0x9F, 0x83, 0x7E };   /* cseg 81C88, by player colour */
+  int16_t size = stars_19306C[star].size;
+  int16_t pictureSize = word_1931AC[(int16_t)(size + GetMapZoomIndex_79917())];
+  int16_t starX;
+  int16_t starY;
+  int16_t x;
+  int16_t y;
+  int16_t width;
+  int16_t left;
+  int8_t surrenderTo;
 
-  v39 = a2;
-  v31 = a3;
-  v5 = a1;
-  GetMapZoomIndex_79917();
-  v6 = stars_19306C[v5].size;
-  v7 = (int16_t)(v6 + GetMapZoomIndex_79917());
-  v7_w = word_1931AC[v7];
-  v36 = v7_w;
-  v34 = v7_w;
-  GetStarMapPosition_85B93(v5, &v38, &v37);
-  v30 = stars_19306C[v5].size;
-  v8 = v37 + v36 / 2 - v30;
-  v9 = v38 + 1;
-  v10 = v8;
-  if ( v39 )
+  GetStarMapPosition_85B93(star, &starX, &starY);
+  x = starX + 1;
+  y = starY + pictureSize / 2 - size;
+  width = GetStringWidth_12066F(name);
+  if ( shared )
   {
-    v11 = v8;
-    v12 = GetStringWidth_12066F(v31);
-    return FlicDraw_12A478(v9 - v12 / 2, v11, a4);
+    FlicDraw_12A478((int16_t)(x - width / 2), y, picture);
+    return;
   }
+
+  uint8_t outline[8];
+  GetFontCurrentColors_8F625(outline);
+  SetFontEffectColors_120DED(2, 1);
+  SetFontStyleOutline_120D79(GetMapLabelFont_7A440(), outline);
+  SetFontCharSpacing_120E8C(1);
+  width = GetStringWidth_12066F(name);
+  left = x - width / 2;
+  if ( mapScale_199992 == mapScaleMax_1999A0 && left < 22 )
+    Print_1212B3(22, y, name);
+  else if ( mapScale_199992 == mapScaleMax_1999A0 && left + width > 527 )
+    PrintRight_1210B7(527, y, name);
   else
+    PrintCentered_1210FD(x, y, name);
+
+  /* a surrendered system is underlined with the colour of its new owner */
+  surrenderTo = stars_19306C[star].surrenderTo[currentPlayer_19999C];
+  if ( surrenderTo >= 0 && surrenderTo < 8 )
   {
-    v14 = sub_7A440();
-    GetFontCurrentColors_8F625((int)v28);
-    SetFontEffectColors_120DED(2, 1);
-    SetFontStyleOutline_120D79(v14, v28);
+    uint8_t playerColor = players_197F98[surrenderTo].color;
+    uint8_t lineColor = lineColors[playerColor];
+
+    SetMapLabelFont_7A00A(0, 0, 0);
     SetFontCharSpacing_120E8C(1);
-    v33 = GetStringWidth_12066F(v31);
-    v15 = v9 - v33 / 2;
-    if ( mapScale_199992 == mapScaleMax_1999A0 && v15 < 22 )
-    {
-      v16 = v10;
-      v17 = v31;
-      Print_1212B3(22, v16, v31);
-    }
-    else if ( mapScale_199992 == mapScaleMax_1999A0 && v15 + v33 > 527 )
-    {
-      v18 = v10;
-      v17 = v31;
-      PrintRight_1210B7(527, v18, v31);
-    }
-    else
-    {
-      v19 = v10;
-      v17 = v31;
-      PrintCentered_1210FD(v9, v19, v31);
-    }
-    v20 = a1;
-    result = (uint8_t*)&stars_19306C[v20] + currentPlayer_19999C;
-    if ( (unsigned int)*(char *)(result + 103) < 8 )
-    {
-      result_w = *(char *)(result + 103);
-      v32 = result_w;
-      v29[0] = 746093440;
-      v29[1] = dword_81C88[1];
-      SetMapLabelFont_7A00A(0, 0, v17);
-      SetFontCharSpacing_120E8C(1);
-      v21 = GetStringWidth_12066F(v31);
-      v22 = v21;
-      v35 = v21;
-      v41 = players_197F98[v32].color;
-      v40 = *((_BYTE *)v29 + v41);
-      v23 = stars_19306C[v20].size;
-      v24 = v38 - v21 / 2;
-      v25 = v34 / 2 + v37;
-      v26 = v25 - v23 + GetFontHeight_122259();
-      result = DrawLine_134D2D(v24, v26, (int16_t)(v24 + v22), v26, v40);
-      if ( mapScale_199992 < 30 )
-      {
-        v27 = v40 + 1;
-        if ( v41 == 3 || v41 == 5 )
-          v27 = v40 - 3;
-        return DrawLine_134D2D(v24, (int16_t)(v26 + 1), (int16_t)(v24 + v35), v26 + 1, v27);
-      }
-    }
+    width = GetStringWidth_12066F(name);
+    left = starX - width / 2;
+    y = pictureSize / 2 + starY - size + GetFontHeight_122259();
+    DrawLine_134D2D(left, y, (int16_t)(left + width), y, lineColor);
+    if ( mapScale_199992 < 30 )
+      DrawLine_134D2D(left, (int16_t)(y + 1), (int16_t)(left + width), y + 1,
+                      playerColor == 3 || playerColor == 5 ? lineColor - 3 : lineColor + 1);
   }
-  return result;
 }
 
 
 //----- (000879BC) --------------------------------------------------------
-void DrawSelectedStarLabel_879BC(unsigned int a3)
+void DrawSelectedStarLabel_879BC(uint8_t a3)
 {
   int v3; // edx
   int16_t v4; // cx
@@ -3878,31 +3744,29 @@ void DrawSelectedStarLabel_879BC(unsigned int a3)
 
 
 //----- (00087AF9) --------------------------------------------------------
-void sub_87AF9( int16_t a1)
+void DrawSelectedStarName_87AF9(int16_t star)
 {
-  char v2[32]; // [esp+0h] [ebp-2Ch] BYREF
-  int16_t *v3; // [esp+20h] [ebp-Ch] BYREF
-  int16_t v4; // [esp+24h] [ebp-8h] BYREF
-  char v5[4]; // [esp+28h] [ebp-4h] BYREF
+  char name[32];
+  type_flic_header *picture = 0;
+  int16_t window;
+  bool shared;
 
-  v3 = 0;
-  SaveWindowAndClipping_8FD71(&v4);
+  SaveWindowAndClipping_8FD71(&window);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
-  sub_85C8A(a1, 1, v5, v2, &v3);
-  if ( v2[0] )
+  PrepareStarName_85C8A(star, 1, &shared, name, &picture);
+  if ( name[0] )
   {
-    if ( v5[0] )
+    if ( shared )
     {
-      sub_8FF08(0, 0, 0, 0, 1, byte_182146, v3);
+      ShiftPictureColors_8FF08(0, 0, 0, 0, 1, byte_182146, picture);
       byte_182146 += byte_182145;
       if ( !byte_182146 || byte_182146 == 3 )
         byte_182145 = -byte_182145;
     }
-    sub_87768(a1, v5[0], (int)v2, (int)v3);
+    DrawStarName_87768(star, shared, name, picture);
   }
-  RestoreWindowAndClipping_8FD56(v4);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x8373B je epilog funkce */
+  RestoreWindowAndClipping_8FD56(window);
 }
 
 
@@ -4394,111 +4258,66 @@ void sub_88B0A( int16_t a1, int16_t a2)
 
 
 //----- (00088B5B) --------------------------------------------------------
-char sub_88B5B( int16_t a1, char *a2, int16_t **a3)
+/* paints the name of a system with several known owners, a part in the colour of each; false = only one owner is known */
+bool PaintSharedStarName_88B5B(int16_t star, const char *name, type_flic_header **picture)
 {
-  _BOOL1 v4; // al
-  int16_t v5; // edi
-  int v6; // edx
-  int16_t v7; // eax
-  int16_t v8; // cx
-  int v9; // eax
-  int16_t *v10; // eax
-  int v11; // ecx
-  _WORD v14[8]; // [esp+0h] [ebp-58h] BYREF
-  _BYTE v15[8]; // [esp+10h] [ebp-48h] BYREF
-  char v16[8]; // [esp+18h] [ebp-40h] BYREF
-  int v17; // [esp+20h] [ebp-38h]
-  int v18; // [esp+24h] [ebp-34h]
-  char *v19; // [esp+28h] [ebp-30h]
-  int16_t v20; // [esp+2Ch] [ebp-2Ch] BYREF
-  int16_t v21; // [esp+30h] [ebp-28h] BYREF
-  int16_t v22; // [esp+34h] [ebp-24h] BYREF
-  int16_t v23; // [esp+38h] [ebp-20h]
-  int16_t v24; // [esp+3Ch] [ebp-1Ch]
-  int16_t v25; // [esp+40h] [ebp-18h] BYREF
-  int v26; // [esp+44h] [ebp-14h]
-  int16_t v27; // [esp+48h] [ebp-10h] BYREF
-  int16_t v28; // [esp+4Ch] [ebp-Ch]
-  int16_t v29; // [esp+50h] [ebp-8h]
-  char v30; // [esp+54h] [ebp-4h]
+  int16_t counts[8];
+  uint8_t fromColors[8];
+  uint8_t toColors[8];
+  int16_t numOwners;
+  int16_t total = 0;
+  int16_t x = 0;
+  int16_t i;
 
-  v19 = a2;
-  v30 = 0;
-  v23 = 200;
-  v29 = 20;
-  v4 = IsPlayerOmniscient_79E06(currentPlayer_19999C);
-  v5 = 0;
-  v24 = 0;
-  v17 = a1;
-  v6 = (int)v14;
-  sub_799F7(a1, (int)v14, &v25, !v4);
-  if ( v25 > 1 )
+  CountStarColonies_799F7(star, counts, &numOwners, !IsPlayerOmniscient_79E06(currentPlayer_19999C));
+  if ( numOwners <= 1 )
+    return false;
+  for ( i = 0; i < 8; ++i )
+    total += counts[i];
+  GetFontCurrentColors_8F625(fromColors);
+  SetFontCharSpacing_120E8C(1);
+  MarkBlock_1112EC(mainPool_192ED4);
+  *picture = (type_flic_header *)AllocateNextBlock_110D3C(mainPool_192ED4, GetPictureBufferSize_12DAA4(200, 20));
+  CreateBlankPicture_12D8F5(200, 20, *picture);
+  PrintToBitmap_122A6E(0, 0, name, *picture);
+  for ( i = 0; i < 8; ++i )
   {
-    v30 = 1;
-    v26 = 0;
-    v7 = 0;
-    do
+    if ( counts[i] > 0 )
     {
-      LOWORD(v6) = v14[v7++];
-      v26 += v6;
+      int16_t width = GetOwnerNameWidth_8F4CA(counts[i], total, name);
+
+      BuildPlayerColorRamp_79138(i, HIWORD(fontIndex_1B61E4), toColors, 0);
+      RecolorPictureRect_8FE88(x, 0, x + width, GetFontHeight_122259(), fromColors, toColors, 8, *picture);
+      x += width;
     }
-    while ( v7 < 8 );
-    GetFontCurrentColors_8F625((int)v15);
-    SetFontCharSpacing_120E8C(1);
-    v8 = v29;
-    MarkBlock_1112EC(mainPool_192ED4);
-    v17 = v23;
-    v9 = GetPictureBufferSize_12DAA4(v23, v8);
-    v10 = (int16_t *)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v9);
-    *a3 = v10;
-    CreateBlankPicture_12D8F5(v17, v8, v10);
-    v11 = (int)*a3;
-    v28 = 0;
-    PrintToBitmap_122A6E(0, 0, v19, v11);
-    do
-    {
-      v18 = v28;
-      if ( (int16_t)v14[v28] > 0 )
-      {
-        sub_8F4CA(v14[v28], v26, (int16_t *)&v20, &v22, &v27, &v21, v19);
-        sub_79138(v18, HIWORD(fontIndex_1B61E4), v16, 0);
-        sub_8FE88(v5, v24, v5 + v20, v21, (int)v15, (int)v16, 8, *a3);
-        v5 += v20;
-      }
-      ++v28;
-    }
-    while ( v28 < 8 );
-    ReleaseBlock_1113CC(mainPool_192ED4);
   }
-  return v30;
+  ReleaseBlock_1113CC(mainPool_192ED4);   /* the picture stays readable until the next allocation */
+  return true;
 }
 
 
 //----- (00088CB7) --------------------------------------------------------
-void sub_88CB7()
+void DrawStarNames_88CB7()
 {
-  int16_t v0; // di
-  char v1[32]; // [esp+0h] [ebp-2Ch] BYREF
-  int16_t *v2; // [esp+20h] [ebp-Ch] BYREF
-  int16_t v3; // [esp+24h] [ebp-8h] BYREF
-  char v4[4]; // [esp+28h] [ebp-4h] BYREF
+  char name[32];
+  type_flic_header *picture = 0;
+  int16_t window;
+  bool shared;
+  int16_t i;
 
-  v2 = 0;
-  SaveWindowAndClipping_8FD71(&v3);
-  v0 = 0;
+  SaveWindowAndClipping_8FD71(&window);
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
-  while ( v0 < numStars_19999A )
+  for ( i = 0; i < numStars_19999A; ++i )
   {
-    if ( stars_19306C[v0].spectralClass != 6 )
+    if ( stars_19306C[i].spectralClass != 6 )
     {
-      sub_85C8A(v0, 0, v4, v1, &v2);
-      if ( v1[0] )
-        sub_87768(v0, v4[0], (int)v1, (int)v2);
+      PrepareStarName_85C8A(i, 0, &shared, name, &picture);
+      if ( name[0] )
+        DrawStarName_87768(i, shared, name, picture);
     }
-    ++v0;
   }
-  RestoreWindowAndClipping_8FD56(v3);   /* wave 184: 88D34 jmp 83CF6 */
+  RestoreWindowAndClipping_8FD56(window);
 }
 
 
@@ -4610,7 +4429,7 @@ int sub_88F5D()
 
 
 //----- (00088FDD) --------------------------------------------------------
-int sub_88FDD( int a1, int a2, int16_t *a3, _WORD *a4)
+int16_t sub_88FDD( int16_t a1, int16_t a2, int16_t *a3, _WORD *a4)
 {
   int16_t v4; // esi
   int v5; // edi
@@ -4971,7 +4790,7 @@ LABEL_67:
 
 
 //----- (000896A7) --------------------------------------------------------
-void sub_896A7( int a1, int a2)
+void sub_896A7( int a1, int16_t a2)
 {
   int16_t i; // si
   int16_t v3; // ax
@@ -5039,7 +4858,7 @@ int sub_897CC(int16_t a1, int16_t a2)
   _DWORD v14[2]; // [esp+454h] [ebp+66h] BYREF
   int16_t v15; // [esp+45Ch] [ebp+6Eh] BYREF
   int16_t v16; // [esp+460h] [ebp+72h] BYREF
-  int v17; // [esp+464h] [ebp+76h]
+  int16_t v17; // [esp+464h] [ebp+76h]
   char v18; // [esp+468h] [ebp+7Ah]
   char v19; // [esp+46Ch] [ebp+7Eh]
 
@@ -5105,7 +4924,7 @@ int sub_897CC(int16_t a1, int16_t a2)
 
 
 //----- (000899AB) --------------------------------------------------------
-int sub_899AB( int a1, int a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _WORD *a7, int16_t *a8)
+int sub_899AB( int16_t a1, int16_t a2, int a3, int16_t *a4, int16_t *a5, int16_t *a6, _WORD *a7, int16_t *a8)
 {
   int16_t v8; // ebx
   int16_t *v9; // eax
@@ -5409,7 +5228,7 @@ int ResetMainScreenFields_89F8A()
 
 
 //----- (0008A0B7) --------------------------------------------------------
-void sub_8A0B7( int a1)
+void sub_8A0B7( int16_t a1)
 {
   int16_t v2; // dx
   int16_t v3; // si
@@ -5520,50 +5339,27 @@ int sub_8A216( int16_t a1, int a2)
 
 
 //----- (0008A3E7) --------------------------------------------------------
-int sub_8A3E7(int a1, _WORD *a2, _WORD *a3, int16_t *a4)
+void GetStarNameRect_8A3E7(int16_t star, int16_t *x, int16_t *y, int16_t *width)
 {
-  int16_t v4; // di
-  int16_t v5; // dx
-  int v6; // eax
-  int16_t v6_w; // low word of v6
-  int16_t v7; // ax
-  int result; // eax
-  char v9[40]; // [esp+0h] [ebp-4Ch] BYREF
-  int16_t *v10; // [esp+28h] [ebp-24h] BYREF
-  int v11; // [esp+2Ch] [ebp-20h]
-  _WORD *v12; // [esp+30h] [ebp-1Ch]
-  _WORD *v13; // [esp+34h] [ebp-18h]
-  int v14; // [esp+38h] [ebp-14h]
-  int16_t v15; // [esp+3Ch] [ebp-10h] BYREF
-  int16_t v16; // [esp+40h] [ebp-Ch] BYREF
-  int16_t v17; // [esp+44h] [ebp-8h]
-  _BYTE v18[4]; // [esp+48h] [ebp-4h] BYREF
+  char name[40];
+  type_flic_header *picture = 0;
+  int16_t scale = mapScale_199992;
+  int16_t size = stars_19306C[star].size;
+  int16_t pictureSize;
+  int16_t starX;
+  int16_t starY;
+  bool shared;
 
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  v4 = a1;
-  v13 = a2;
-  v12 = a3;
-  LOWORD(a1) = mapScale_199992;
-  v10 = 0;
-  v14 = a1;
   mapScale_199992 = mapScaleMax_1999A0;
-  GetMapZoomIndex_79917();
-  v11 = v4;
-  v5 = stars_19306C[v11].size;
-  v6 = (int16_t)(v5 + GetMapZoomIndex_79917());
-  v6_w = word_1931AC[v6];
-  v17 = v6_w;
-  SetMapLabelFont_7A00A(0, 0, (uint8_t)a3);
+  pictureSize = word_1931AC[(int16_t)(size + GetMapZoomIndex_79917())];
+  SetMapLabelFont_7A00A(0, 0, 0);
   SetFontCharSpacing_120E8C(1);
-  sub_85C8A(v4, 0, v18, v9, &v10);
-  GetStarMapPosition_85B93(v4, &v15, &v16);
-  v7 = GetStringWidth_12066F(v9);
-  *a4 = v7;
-  *v13 = v15 + 1 - v7 / 2;
-  *v12 = v16 + v17 / 2 - stars_19306C[v11].size;
-  result = v14;
-  mapScale_199992 = v14;
-  return result;
+  PrepareStarName_85C8A(star, 0, &shared, name, &picture);
+  GetStarMapPosition_85B93(star, &starX, &starY);
+  *width = GetStringWidth_12066F(name);
+  *x = starX + 1 - *width / 2;
+  *y = starY + pictureSize / 2 - size;
+  mapScale_199992 = scale;
 }
 
 
@@ -5639,7 +5435,7 @@ void sub_8A571()
   char v3[500]; // [esp+1F4h] [ebp-260h] BYREF
   char v4[52]; // [esp+3E8h] [ebp-6Ch] BYREF
   int16_t v5[26]; // [esp+41Ch] [ebp-38h] BYREF
-  int v6 = 0; // [esp+450h] [ebp-4h]
+  int16_t v6 = 0; // [esp+450h] [ebp-4h]
 
   LOWORD(v6) = 0;
   while ( (int16_t)v6 < numPlayers_199998 )
@@ -6034,7 +5830,7 @@ void sub_8AD82(int16_t *a1)
     AssignAutoFunction_1191CA(DrawMainScreen_84E9D, 1);
     SetPageOff_124D41();
     DrawMainScreen_84E9D();
-    sub_79138(currentPlayer_19999C, 3u, v11, 0);
+    BuildPlayerColorRamp_79138(currentPlayer_19999C, 3u, v11, 0);
     SetFontStyle_120BB5(3, v11);
     v9 = stardate_192FD8 % 10;
     v8 = stardate_192FD8 / 10;

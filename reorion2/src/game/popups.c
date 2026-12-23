@@ -33,7 +33,7 @@ _DWORD *LoadFirePoints_C6AF9()
 
 
 //----- (000C6B6B) --------------------------------------------------------
-int sub_C6B6B( int a1, int16_t a2, int a3)
+int sub_C6B6B( int16_t a1, int16_t a2, int a3)
 {
   if ( a2 <= 10 || byte_18248D )
   {
@@ -76,7 +76,7 @@ int sub_C6B6B( int a1, int16_t a2, int a3)
 int sub_C6BD0(
         _WORD *a1,
         _WORD *a2,
-        int16_t a3, int16_t a4, int16_t a5, int16_t a7, unsigned int a8, unsigned int a9, int16_t a10)
+        int16_t a3, int16_t a4, int16_t a5, int16_t a7, uint8_t a8, uint8_t a9, int16_t a10)
 {
   int v11; // ebx
   int result; // eax
@@ -220,7 +220,7 @@ int16_t PushInputContext_C6E7E()
 
 
 //----- (000C6EBF) --------------------------------------------------------
-char sub_C6EBF( int a1, int a2)
+char sub_C6EBF( int16_t a1, int16_t a2)
 {
   int16_t i; // ax
   int v5; // edx
@@ -415,7 +415,7 @@ LABEL_8:
 
 
 //----- (000C7318) --------------------------------------------------------
-int sub_C7318( int a1, int16_t a2, int a3, int a4, int a5)
+int sub_C7318( int16_t a1, int16_t a2, int a3, int a4, int a5)
 {
   _DWORD v7[2]; // [esp+10h] [ebp-8h] BYREF
 
@@ -1494,7 +1494,7 @@ int HandleStarSystemPopupClick_C8BE0(int16_t *a1, int16_t *a2, _WORD *a3)
 
 //----- (000C8D3C) --------------------------------------------------------
 /* wave 184: returns eax of StarSystemPopup_C8DB8 (shared tail loc_C8D2E) */
-int sub_C8D3C( int16_t a1)
+int16_t sub_C8D3C( int16_t a1)
 {
   int result; // eax
 
@@ -1507,7 +1507,7 @@ int sub_C8D3C( int16_t a1)
 
 //----- (000C8D49) --------------------------------------------------------
 /* wave 184: C8D4A cwde, C8D4B xor edx, edx - StarSystemPopup_C8DB8(ax, 0) */
-int sub_C8D49( int16_t a1)
+int16_t sub_C8D49( int16_t a1)
 {
   int result; // eax
 
@@ -1543,7 +1543,7 @@ int sub_C8D56( int16_t a1)
 
 
 //----- (000C8DB8) --------------------------------------------------------
-int StarSystemPopup_C8DB8( int a1, char a2)
+int16_t StarSystemPopup_C8DB8( int a1, char a2)
 {
   int v2; // ecx
   int16_t *v4; // eax
@@ -1943,7 +1943,7 @@ LABEL_29:
 
 
 //----- (000C9676) --------------------------------------------------------
-int SelectFleetTarget_C9676( int16_t a1, int16_t a2)
+int16_t SelectFleetTarget_C9676( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   _DWORD *v3; // eax
@@ -2004,7 +2004,7 @@ int SelectFleetTarget_C9676( int16_t a1, int16_t a2)
 
 
 //----- (000C97DB) --------------------------------------------------------
-int ShowCombatInSystem_C97DB(int16_t a1, int a2, int a3, int16_t a4)
+int ShowCombatInSystem_C97DB(int16_t a1, int16_t a2, int a3, int16_t a4)
 {
   int16_t *v4; // esi
   int v5; // eax
@@ -2293,285 +2293,93 @@ int16_t SliderPopup_C9EB0( int16_t a1, int16_t a2,
 
 
 //----- (000C9FC4) --------------------------------------------------------
-char FormatColonyBonuses_C9FC4( int16_t a1)
+static char *EString(int16_t id)
 {
-  char v33; // ebx - ConfirmDialog_77658 result
-  int v2; // ecx
-  char *v3; // eax
-  _BYTE *v4; // ebx
-  char *v5; // eax
-  int v6; // eax
-  char *v7; // eax
-  _BYTE *v8; // ebx
-  char *v9; // eax
-  _BYTE *v10; // ebx
-  char *v11; // eax
-  _BYTE *v12; // ebx
-  char *v13; // eax
-  _BYTE *v14; // ebx
-  char *v15; // eax
-  _BYTE *v16; // ebx
-  int16_t v17; // ax
-  char *v18; // eax
-  int v19; // [esp-8h] [ebp-7E8h]
-  int16_t *v20; // [esp-4h] [ebp-7E4h]
-  int v21; // [esp-4h] [ebp-7E4h]
-  int v22; // [esp-4h] [ebp-7E4h]
-  int v23; // [esp-4h] [ebp-7E4h]
-  int v24; // [esp-4h] [ebp-7E4h]
-  int v25; // [esp-4h] [ebp-7E4h]
-  int v26; // [esp-4h] [ebp-7E4h]
-  int v27; // [esp-4h] [ebp-7E4h]
-  _BYTE v28[2000]; // [esp+0h] [ebp-7E0h] BYREF
-  _WORD v29[8]; // [esp+7D0h] [ebp-10h] BYREF
+  return (char *)(intptr_t)GetEString_CDF5C(id);
+}
 
-  v2 = a1;
+/* the food of a farmer, in halves */
+static char *AddFoodPerFarmer(char *text, int food)
+{
+  if ( food % 2 )
+    return text + sprintf(text, EString(100), unk_179E6E, unk_179E6B, food / 2, food % 2);
+  return text + sprintf(text, EString(101), unk_179E6E, unk_179E6B, food / 2);
+}
+
+/* asks whether to build a colony on the planet and shows what it would give */
+char FormatColonyBonuses_C9FC4( int16_t planetId)
+{
+  type_planet *planet = &planets_1930D4[planetId];
+  type_planet_yield yield;
+  char message[2000];
+  char *text = message;
+  char answer;
+
   sub_CDBD9();
-  sub_E5430(&players_197F98[currentPlayer_19999C], 17 * v2 + (uint8_t*)planets_1930D4, v29);
-  v20 = GetPlanetName_77B28(v2);
-  v3 = (char *)GetEString_CDF5C(209);
-  v4 = &v28[sprintf(v28, v3, v20)];
-  if ( v29[4] % 2 )
-  {
-    v22 = v29[4] % 2;
-    v19 = v29[4] / 2;
-    v7 = (char *)GetEString_CDF5C(100);
-    v6 = sprintf(v4, v7, &unk_179E6E, &unk_179E6B, v19, v22);
-  }
-  else
-  {
-    v21 = v29[4] / 2;
-    v5 = (char *)GetEString_CDF5C(101);
-    v6 = sprintf(v4, v5, &unk_179E6E, &unk_179E6B, v21);
-  }
-  v8 = &v4[v6];
-  v23 = v29[5];
-  v9 = (char *)GetEString_CDF5C(107);
-  v10 = &v8[sprintf(v8, v9, &unk_179E6E, &unk_179E6B, v23)];
-  v24 = v29[6];
-  v11 = (char *)GetEString_CDF5C(115);
-  v12 = &v10[sprintf(v10, v11, &unk_179E6E, &unk_179E6B, v24)];
-  v25 = v29[1];
-  v13 = (char *)GetEString_CDF5C(108);
-  v14 = &v12[sprintf(v12, v13, &unk_179E6E, &unk_179E6B, v25)];
-  v26 = v29[3];
-  v15 = (char *)GetEString_CDF5C(120);
-  v16 = &v14[sprintf(v14, v15, &unk_179E6E, &unk_179E6B, v26)];
-  v17 = sub_E0B4F((int16_t *)(17 * a1 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA12F */
-  v27 = v17;
-  v18 = (char *)GetEString_CDF5C(110);
-  sprintf(v16, v18, &unk_179E6E, &unk_179E6B, v27);
-  v33 = ConfirmDialog_77658((int)v28);
+  GetPlanetYield_E5430(&players_197F98[currentPlayer_19999C], planet, &yield);
+  text += sprintf(text, EString(209), GetPlanetName_77B28(planetId));
+  text = AddFoodPerFarmer(text, yield.food);
+  text += sprintf(text, EString(107), unk_179E6E, unk_179E6B, yield.industry);
+  text += sprintf(text, EString(115), unk_179E6E, unk_179E6B, yield.research);
+  text += sprintf(text, EString(108), unk_179E6E, unk_179E6B, yield.maintenancePenalty);
+  text += sprintf(text, EString(120), unk_179E6E, unk_179E6B, yield.workerPenalty);
+  sprintf(text, EString(110), unk_179E6E, unk_179E6B, (int16_t)sub_E0B4F(planet, currentPlayer_19999C));
+  answer = ConfirmDialog_77658((int)message);
   DeactivateHelpList_1196F7();
-  return v33;   /* wave 184: CA166 mov al, bl */
+  return answer;
 }
 
 
 //----- (000CA16D) --------------------------------------------------------
-void FormatColonyInfo_CA16D( int a1, int a2)
+/* the description of a planet or of the colony on it */
+void FormatColonyInfo_CA16D( int16_t planetId, char *text)
 {
-  int16_t a2_w; // low word of a2
-  int v2; // edi
-  int v4; // ecx
-  char *v5; // eax
-  int v6; // ebx
-  char *v7; // eax
-  int v8; // ebx
-  char *v9; // eax
-  int v10; // ebx
-  char *v11; // eax
-  int v12; // ebx
-  char *v13; // eax
-  int v14; // eax
-  char *v15; // eax
-  int v16; // ebx
-  char *v17; // eax
-  int v18; // ebx
-  char *v19; // eax
-  int v20; // ebx
-  char *v21; // eax
-  int v22; // ebx
-  char *v23; // eax
-  int v24; // ebx
-  int16_t v25; // ax
-  char *v26; // eax
-  int v27; // eax
-  char *v28; // eax
-  int v29; // edi
-  char *v30; // eax
-  int v31; // edx
-  int v32; // eax
-  char *v33; // eax
-  int v34; // ebx
-  char *v35; // eax
-  int v36; // ebx
-  char *v37; // eax
-  int v38; // ebx
-  char *v39; // eax
-  int v40; // ebx
-  char *v41; // eax
-  int v42; // ebx
-  char *v43; // eax
-  int v44; // ebx
-  char *v45; // eax
-  char *v46; // eax
-  int v47; // ecx
-  int16_t v48; // ax
-  char *v49; // eax
-  int v50; // ebx
-  int v51; // edx
-  char *v52; // eax
-  int v53; // [esp-8h] [ebp-28h]
-  int v54; // [esp-8h] [ebp-28h]
-  int16_t *v55; // [esp-8h] [ebp-28h]
-  int v56; // [esp-8h] [ebp-28h]
-  int v57; // [esp-8h] [ebp-28h]
-  int16_t *v58; // [esp-4h] [ebp-24h]
-  int v59; // [esp-4h] [ebp-24h]
-  int v60; // [esp-4h] [ebp-24h]
-  int v61; // [esp-4h] [ebp-24h]
-  int v62; // [esp-4h] [ebp-24h]
-  int v63; // [esp-4h] [ebp-24h]
-  int v64; // [esp-4h] [ebp-24h]
-  int v65; // [esp-4h] [ebp-24h]
-  int v66; // [esp-4h] [ebp-24h]
-  int v67; // [esp-4h] [ebp-24h]
-  int v68; // [esp-4h] [ebp-24h]
-  int16_t *v69; // [esp-4h] [ebp-24h]
-  int v70; // [esp-4h] [ebp-24h]
-  int v71; // [esp-4h] [ebp-24h]
-  int v72; // [esp-4h] [ebp-24h]
-  int v73; // [esp-4h] [ebp-24h]
-  int v74; // [esp-4h] [ebp-24h]
-  int v75; // [esp-4h] [ebp-24h]
-  int v76; // [esp-4h] [ebp-24h]
-  int v77; // [esp-4h] [ebp-24h]
-  int v78; // [esp-4h] [ebp-24h]
-  int v79; // [esp-4h] [ebp-24h]
-  int16_t v80; // [esp+0h] [ebp-20h]
-  _WORD v81[8]; // [esp+4h] [ebp-1Ch] BYREF
-  type_player *v85; // [esp+14h] [ebp-Ch]
-  int v86; // [esp+18h] [ebp-8h]
-  int16_t v87; // [esp+1Ch] [ebp-4h]
+  type_planet *planet = &planets_1930D4[planetId];
 
-  v80 = a1;   /* wave 181: v80 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
-  v2 = a2;
-  v4 = a1;
-  a2_w = planets_1930D4[v4].colony;
-  v87 = a2_w;
-  if ( a2_w == -1 )
+  if ( planet->colony != -1 )
   {
-    if ( planets_1930D4[v4].type != 3 )
-    {
-      v69 = GetPlanetName_77B28(a1);
-      v28 = (char *)GetEString_CDF5C(86);
-      v29 = sprintf(v2, v28, v69) + v2;
-      v30 = (char *)GetEString_CDF5C(307);
-      sprintf(v29, v30);
-      return;
-    }
-    v85 = &players_197F98[currentPlayer_19999C];
-    sub_E5430(v85, (uint8_t*)&planets_1930D4[v4], v81);
-    v58 = GetPlanetName_77B28(a1);
-    v5 = (char *)GetEString_CDF5C(82);
-    v6 = v2 + sprintf(v2, v5, &unk_179E6E, v58);
-    v59 = dword_18F990[planets_1930D4[v4].climate];
-    v53 = dword_192BE0[planets_1930D4[v4].size];
-    v7 = (char *)GetEString_CDF5C(77);
-    v8 = sprintf(v6, v7, &unk_179E6E, v53, v59) + v6;
-    v60 = dword_192BF4[planets_1930D4[v4].minerals];
-    v9 = (char *)GetEString_CDF5C(111);
-    v10 = sprintf(v8, v9, &unk_179E6E, v60) + v8;
-    v61 = dword_192C74[planets_1930D4[v4].gravity];
-    v11 = (char *)GetEString_CDF5C(83);
-    v12 = sprintf(v10, v11, &unk_179E6E, v61) + v10;
-    if ( v81[4] % 2 )
-    {
-      v63 = v81[4] % 2;
-      v54 = v81[4] / 2;
-      v15 = (char *)GetEString_CDF5C(100);
-      v14 = sprintf(v12, v15, &unk_179E6E, &unk_179E6B, v54, v63);
-    }
-    else
-    {
-      v62 = v81[4] / 2;
-      v13 = (char *)GetEString_CDF5C(101);
-      v14 = sprintf(v12, v13, &unk_179E6E, &unk_179E6B, v62);
-    }
-    v16 = v14 + v12;
-    v64 = v81[5];
-    v17 = (char *)GetEString_CDF5C(107);
-    v18 = sprintf(v16, v17, &unk_179E6E, &unk_179E6B, v64) + v16;
-    v65 = v81[6];
-    v19 = (char *)GetEString_CDF5C(116);
-    v20 = sprintf(v18, v19, &unk_179E6E, &unk_179E6B, v65) + v18;
-    v66 = v81[1];
-    v21 = (char *)GetEString_CDF5C(108);
-    v22 = sprintf(v20, v21, &unk_179E6E, &unk_179E6B, v66) + v20;
-    v67 = v81[3];
-    v23 = (char *)GetEString_CDF5C(121);
-    v24 = sprintf(v22, v23, &unk_179E6E, &unk_179E6B, v67) + v22;
-    v25 = sub_E0B4F((int16_t *)(17 * v80 + (uint8_t*)planets_1930D4), currentPlayer_19999C);   /* wave 182: 0xCA381 */
-    v68 = v25;
-    v26 = (char *)GetEString_CDF5C(109);
-    v27 = sprintf(v24, v26, &unk_179E6E, &unk_179E6B, v68);
+    type_colony *colony = &colonies_192B18[planet->colony];
+
+    text += sprintf(text, EString(73), unk_179E6E, GetPlanetName_77B28(planetId), players_197F98[colony->owner].race);
+    text += sprintf(text, EString(77), unk_179E6E, dword_192BE0[planet->size], dword_18F990[colony->climate]);
+    text += sprintf(text, EString(111), unk_179E6E, dword_192BF4[planet->minerals]);
+    text += sprintf(text, EString(83), unk_179E6E, dword_192C74[planet->gravity]);
+    text += sprintf(text, EString(94), unk_179E6E, unk_179E6B, colony->foodPerFarmer / 2);
+    text += sprintf(text, EString(95), unk_179E6E, unk_179E6B, colony->industryPerWorker);
+    text += sprintf(text, EString(96), unk_179E6E, unk_179E6B, colony->researchPerScientist);
+    if ( colony->owner == currentPlayer_19999C )
+      text += sprintf(text, EString(112), unk_179E6E, unk_179E6B, 5 * colony->morale);
+    text += sprintf(text, EString(113), unk_179E6E, unk_179E6B, colony->population, (int16_t)sub_E0B4F(planet, colony->owner));
+  }
+  else if ( planet->type == 3 )
+  {
+    type_planet_yield yield;
+
+    GetPlanetYield_E5430(&players_197F98[currentPlayer_19999C], planet, &yield);
+    text += sprintf(text, EString(82), unk_179E6E, GetPlanetName_77B28(planetId));
+    text += sprintf(text, EString(77), unk_179E6E, dword_192BE0[planet->size], dword_18F990[planet->climate]);
+    text += sprintf(text, EString(111), unk_179E6E, dword_192BF4[planet->minerals]);
+    text += sprintf(text, EString(83), unk_179E6E, dword_192C74[planet->gravity]);
+    text = AddFoodPerFarmer(text, yield.food);
+    text += sprintf(text, EString(107), unk_179E6E, unk_179E6B, yield.industry);
+    text += sprintf(text, EString(116), unk_179E6E, unk_179E6B, yield.research);
+    text += sprintf(text, EString(108), unk_179E6E, unk_179E6B, yield.maintenancePenalty);
+    text += sprintf(text, EString(121), unk_179E6E, unk_179E6B, yield.workerPenalty);
+    text += sprintf(text, EString(109), unk_179E6E, unk_179E6B, (int16_t)sub_E0B4F(planet, currentPlayer_19999C));
   }
   else
   {
-    v31 = a2_w;
-    v32 = 3753 * colonies_192B18[v31].owner;
-    v86 = v31;
-    v70 = (uint8_t*)players_197F98 + v32 + 21;
-    v55 = GetPlanetName_77B28(a1);
-    v33 = (char *)GetEString_CDF5C(73);
-    v34 = v2 + sprintf(v2, v33, &unk_179E6E, v55, (char *)(intptr_t)v70);
-    v71 = dword_18F990[colonies_192B18[v86].climate];
-    v56 = dword_192BE0[planets_1930D4[v4].size];
-    v35 = (char *)GetEString_CDF5C(77);
-    v36 = sprintf(v34, v35, &unk_179E6E, v56, v71) + v34;
-    v72 = dword_192BF4[planets_1930D4[v4].minerals];
-    v37 = (char *)GetEString_CDF5C(111);
-    v38 = sprintf(v36, v37, &unk_179E6E, v72) + v36;
-    v73 = dword_192C74[planets_1930D4[v4].gravity];
-    v39 = (char *)GetEString_CDF5C(83);
-    v40 = sprintf(v38, v39, &unk_179E6E, v73) + v38;
-    v74 = colonies_192B18[v86].foodPerFarmer / 2;
-    v41 = (char *)GetEString_CDF5C(94);
-    v42 = sprintf(v40, v41, &unk_179E6E, &unk_179E6B, v74) + v40;
-    v75 = colonies_192B18[v86].industryPerWorker;
-    v43 = (char *)GetEString_CDF5C(95);
-    v44 = sprintf(v42, v43, &unk_179E6E, &unk_179E6B, v75) + v42;
-    v76 = colonies_192B18[v86].researchPerScientist;
-    v45 = (char *)GetEString_CDF5C(96);
-    v24 = sprintf(v44, v45, &unk_179E6E, &unk_179E6B, v76) + v44;
-    if ( colonies_192B18[v86].owner == currentPlayer_19999C )
-    {
-      v77 = 5 * colonies_192B18[planets_1930D4[v4].colony].morale;
-      v46 = (char *)GetEString_CDF5C(112);
-      v24 += sprintf(v24, v46, &unk_179E6E, &unk_179E6B, v77);
-    }
-    v47 = v87;
-    v48 = sub_E0B4F((int16_t *)&planets_1930D4[v80], colonies_192B18[v47].owner);   /* wave 182: 0xCA5CB */
-    v78 = v48;
-    v57 = colonies_192B18[v47].population;
-    v49 = (char *)GetEString_CDF5C(113);
-    v27 = sprintf(v24, v49, &unk_179E6E, &unk_179E6B, v57, v78);
+    text += sprintf(text, EString(86), GetPlanetName_77B28(planetId));
+    sprintf(text, EString(307));
+    return;
   }
-  v50 = v27 + v24;
-  v51 = v80;
-  if ( planets_1930D4[v51].special )
-  {
-    v79 = dword_18F9B8[(int8_t)planets_1930D4[v51].special];
-    v52 = (char *)GetEString_CDF5C(80);
-    sprintf(v50, v52, &unk_179E6E, (char *)(intptr_t)v79);
-  }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0xC97B9 je epilog funkce */
+  if ( planet->special )
+    sprintf(text, EString(80), unk_179E6E, dword_18F9B8[planet->special]);
 }
 
 
 //----- (000CA63E) --------------------------------------------------------
-int sub_CA63E( int16_t a1)
+int16_t sub_CA63E( int16_t a1)
 {
   int v2; // ebx
   int result; // eax
@@ -2605,7 +2413,7 @@ int sub_CA6A6(type_ground_army *a1, type_ground_army *a2, int *a3, int16_t a4, i
 
 
 //----- (000CA6FB) --------------------------------------------------------
-int sub_CA6FB(int16_t *a1, _BYTE *a2, _BYTE *a3, int a4, int a5, int16_t a6, int8_t a7)
+int sub_CA6FB(int16_t *a1, _BYTE *a2, _BYTE *a3, int a4, int16_t a5, int16_t a6, int8_t a7)
 {
   int v8; // eax
   int result; // eax
@@ -3372,7 +3180,7 @@ LABEL_39:
 
 //----- (000CBAD0) --------------------------------------------------------
 /* wave 184: returns edx (loc_C97B7 mov eax, edx) = the SetBombardHelp_CB88C answer (CBD95 mov edx, eax) */
-int OrbitalAttackScreen_CBAD0(int a2, int *a4)
+int OrbitalAttackScreen_CBAD0(int16_t a2, int *a4)
 {
   int v31; // edx - the answer
   int v4; // eax
@@ -3881,7 +3689,7 @@ int ValidateMonsterAttackStar_CC64B(int16_t *a1, int16_t *a2, _WORD *a3, uint16_
 
 
 //----- (000CC735) --------------------------------------------------------
-int ChooseMonsterAttackStar_CC735( int16_t a1, int16_t a2, int a4)
+int16_t ChooseMonsterAttackStar_CC735( int16_t a1, int16_t a2, int a4)
 {
   int v4; // edx
   int v5; // eax
@@ -4583,7 +4391,7 @@ void *ConfirmAnnihilateConquered_CD969()
 
 
 //----- (000CDAED) --------------------------------------------------------
-int sub_CDAED(int a1, int a2)
+int sub_CDAED(int a1, int16_t a2)
 {
   DeactivateHelpList_1196F7();
   return SetHelpList_1196B8(a1, a2);

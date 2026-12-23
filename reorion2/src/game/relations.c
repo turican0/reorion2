@@ -511,7 +511,7 @@ static int16_t ScaleRelationChange(int16_t change, int relation, int personality
 }
 
 /* the player did something the judge likes or dislikes; -10000 = only remember the event */
-void AddRelationEvent_4E3B5(int16_t points, int16_t playerId, int16_t judgeId, int16_t event, int place, int16_t item)
+void AddRelationEvent_4E3B5(int16_t points, int16_t playerId, int16_t judgeId, int16_t event, int16_t place, int16_t item)
 {
   int16_t change = points;
   int16_t rawChange;
@@ -607,7 +607,7 @@ void AddRelationEvent_4E3B5(int16_t points, int16_t playerId, int16_t judgeId, i
 //----- (0004EA03) --------------------------------------------------------
 /* the player attacked the enemy: who asked for the war is grateful
    (the asm has a second branch for the haters of the enemy, never reached: 4EAAC cmp ax, ax / jle) */
-void sub_4EA03(int player, int enemy, int place)
+void sub_4EA03(int player, int16_t enemy, int16_t place)
 {
   int i;
 
@@ -854,7 +854,7 @@ void sub_4F694(int16_t playerId, int16_t otherId)
 
 
 //----- (0004F93B) --------------------------------------------------------
-int sub_4F93B( int16_t a1, int a2, int a3, int16_t a4, int a5, int a6, int a7)
+int16_t sub_4F93B( int16_t a1, int a2, int16_t a3, int16_t a4, int a5, int a6, int a7)
 {
   int16_t v8; // si
   int v9; // ebx
@@ -1080,7 +1080,7 @@ void sub_4FE25(int16_t playerId, int16_t otherId)
 
 
 //----- (00050028) --------------------------------------------------------
-int sub_50028( int a1, int a2)
+int16_t sub_50028( int16_t a1, int16_t a2)
 {
   int v3; // edx
   int16_t i; // ax
@@ -1675,7 +1675,7 @@ void sub_50DAC()
 
 
 //----- (00050FDF) --------------------------------------------------------
-int GetPlayerRelation_50FDF( int a1, int a2)
+int16_t GetPlayerRelation_50FDF( int16_t a1, int16_t a2)
 {
   int v5; // eax
   int v6; // edx
@@ -1983,7 +1983,7 @@ void CancelTribute_51C02(int16_t playerId, int16_t otherId)
 
 
 //----- (00051DCE) --------------------------------------------------------
-int sub_51DCE( int16_t a1, int16_t a2)
+int16_t sub_51DCE( int16_t a1, int16_t a2)
 {
   int v2; // eax
   int result; // eax
@@ -2004,7 +2004,7 @@ int sub_51DCE( int16_t a1, int16_t a2)
 
 
 //----- (00051E3B) --------------------------------------------------------
-int sub_51E3B( int16_t a1, int16_t a2)
+int16_t sub_51E3B( int16_t a1, int16_t a2)
 {
   int result; // eax
   int v5; // ebx
@@ -2024,7 +2024,7 @@ int sub_51E3B( int16_t a1, int16_t a2)
 
 
 //----- (00051E98) --------------------------------------------------------
-int sub_51E98( int16_t a1, int a2)
+int sub_51E98( int16_t a1, int16_t a2)
 {
   type_player *v2; // eax
   int result; // eax
@@ -2049,7 +2049,7 @@ int sub_51E98( int16_t a1, int a2)
 
 
 //----- (00051F0F) --------------------------------------------------------
-int sub_51F0F(int16_t a1, int a2)
+int16_t sub_51F0F(int16_t a1, int16_t a2)
 {
   int v3; // ebx
   int v4; // ecx
@@ -2215,7 +2215,7 @@ void SignTradeTreaty_5223F( int16_t a1, int16_t a2)
 
 
 //----- (0005232E) --------------------------------------------------------
-int sub_5232E( int16_t a1, int16_t a2, int a3)
+int sub_5232E( int16_t a1, int16_t a2, int16_t a3)
 {
   type_player *v4; // esi
   type_player *v5; // edi
@@ -2289,7 +2289,7 @@ int LowerRelations_524C3( int16_t a1, int16_t a2)
 
 
 //----- (000524FB) --------------------------------------------------------
-void MakePeace_524FB( int a1, int16_t a2)
+void MakePeace_524FB( int16_t a1, int16_t a2)
 {
   int v3; // ecx
   int v4; // eax
@@ -2352,7 +2352,7 @@ void sub_52602()
 
 
 //----- (0005265E) --------------------------------------------------------
-int CanProposeTreaty_5265E( int16_t a1, int16_t a2, unsigned int a3)
+int16_t CanProposeTreaty_5265E( int16_t a1, int16_t a2, uint16_t a3)
 {
   char *v3; // eax
   _BOOL1 v4; // zf
@@ -2396,8 +2396,8 @@ int CanProposeTreaty_5265E( int16_t a1, int16_t a2, unsigned int a3)
 
 
 //----- (0005272D) --------------------------------------------------------
-int sub_5272D(
-        int16_t a1, int a2, unsigned int a3,
+int16_t sub_5272D(
+        int16_t a1, int16_t a2, uint16_t a3,
         _WORD *a4,
         _WORD *a5,
         _WORD *a6,
@@ -2433,7 +2433,7 @@ int sub_5272D(
   int v37; // [esp+18h] [ebp-28h]
   int v38; // [esp+24h] [ebp-1Ch]
   int16_t v39; // [esp+38h] [ebp-8h]
-  int v40; // [esp+3Ch] [ebp-4h]
+  uint16_t v40; // [esp+3Ch] [ebp-4h]
 
   v36 = a1;   /* wave 181: v36 saved by the prologue (push eax) */
   v40 = 0;
@@ -2754,7 +2754,7 @@ LABEL_22:
 
 
 //----- (00053146) --------------------------------------------------------
-int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
+uint16_t sub_53146( int16_t a1, int16_t a2, int a3, uint16_t a4)
 {
   int16_t v9_w; // low word of v9
   int v6; // edx
@@ -2771,7 +2771,7 @@ int sub_53146( int16_t a1, int16_t a2, int a3, int a4)
   int16_t v18; // bx
   int v20; // [esp+0h] [ebp-18h]
   char *v21; // [esp+Ch] [ebp-Ch]
-  int v22; // [esp+10h] [ebp-8h]
+  int16_t v22; // [esp+10h] [ebp-8h]
 
   a3 = (int16_t)a3;   /* wave 185: the original reads only the low word */
   v6 = 3753 * a1 + (uint8_t*)players_197F98;
@@ -2996,7 +2996,7 @@ int sub_536BC( int16_t a1, int16_t a2, _WORD *a3)
 
 
 //----- (00053723) --------------------------------------------------------
-void sub_53723( int16_t a1, int16_t a2, int a3, int a4, _WORD *a5)
+void sub_53723( int16_t a1, int16_t a2, uint16_t a3, int16_t a4, _WORD *a5)
 {
   int v7; // ebx
   int v8; // ebx
@@ -3091,7 +3091,7 @@ void sub_53723( int16_t a1, int16_t a2, int a3, int a4, _WORD *a5)
 
 
 //----- (000539D9) --------------------------------------------------------
-void sub_539D9( int16_t a1, int16_t a2, int a3, int a4, _WORD *a5, _WORD *a6)
+void sub_539D9( int16_t a1, int16_t a2, uint16_t a3, int16_t a4, _WORD *a5, _WORD *a6)
 {
   int v6; // edi
   int v7; // ebx
@@ -3545,7 +3545,7 @@ LABEL_67:
 
 
 //----- (000544A1) --------------------------------------------------------
-int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
+int16_t sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
 {
   int v_ret = 0; // ebx - wave 184: the answer (54B2B xor ebx, ebx)
   int v7; // eax
@@ -3597,7 +3597,7 @@ int sub_544A1( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
   int16_t v55; // [esp+2Ch] [ebp-24h]
   int16_t v56; // [esp+30h] [ebp-20h]
   int16_t v57; // [esp+34h] [ebp-1Ch]
-  unsigned int v58; // [esp+3Ch] [ebp-14h]
+  int16_t v58; // [esp+3Ch] [ebp-14h]
   int16_t v59; // [esp+40h] [ebp-10h]
   int16_t v60; // [esp+44h] [ebp-Ch]
   int16_t v61; // [esp+48h] [ebp-8h]

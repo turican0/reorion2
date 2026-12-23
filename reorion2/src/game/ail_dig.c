@@ -453,7 +453,7 @@ void sub_155861(int a1)
 
 
 //----- (001558B0) --------------------------------------------------------
-int sub_1558B0(int a1, int a2, _DWORD *a3)
+int16_t sub_1558B0(int a1, int a2, _DWORD *a3)
 {
   unsigned int i; // ecx
   int v4; // edx
@@ -1324,7 +1324,7 @@ int sub_156CF0(int *a1, void *a2)
   _WORD *v3; // ebx
   unsigned int i; // eax
   int v5; // ebx
-  _DWORD v7[6]; // [esp+0h] [ebp-30h] BYREF
+  int v7[6]; // [esp+0h] [ebp-30h] BYREF
   _WORD v8[3]; // [esp+18h] [ebp-18h] BYREF
   int16_t v9; // [esp+1Eh] [ebp-12h]
 

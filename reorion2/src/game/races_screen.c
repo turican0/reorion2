@@ -4,7 +4,7 @@
 /* races screen (0x10A0A7 - 0x10C8E0) */
 
 //----- (0010A0A7) --------------------------------------------------------
-int sub_10A0A7(int a1)
+int16_t sub_10A0A7(int a1)
 {
   uint16_t a3;
   int v3; // ecx
@@ -80,7 +80,7 @@ int sub_10A0A7(int a1)
 
 
 //----- (0010A188) --------------------------------------------------------
-int sub_10A188(int a1)
+int16_t sub_10A188(int a1)
 {
   unsigned int v2; // esi
   char v3; // al
@@ -328,7 +328,7 @@ void sub_10A554(int a1, int a2)
 
 
 //----- (0010A5A3) --------------------------------------------------------
-int sub_10A5A3(int a1, int a2)
+int sub_10A5A3(int a1, int8_t a2)
 {
   int v3; // ebx
   uint16_t v4; // dx
@@ -415,7 +415,7 @@ unsigned int sub_10A659(int a1)
 
 
 //----- (0010A689) --------------------------------------------------------
-int16_t sub_10A689(int a1, int a2, int16_t a3)
+int16_t sub_10A689(int a1, int16_t a2, int16_t a3)
 {
   if ( *(_BYTE *)(a1 + 31) < *(_BYTE *)(a1 + 30) )
     sub_1173DC(a3);
@@ -429,7 +429,7 @@ int16_t sub_10A689(int a1, int a2, int16_t a3)
 
 
 //----- (0010A6C0) --------------------------------------------------------
-int DrawRaceRelations_10A6C0( int a1)
+int DrawRaceRelations_10A6C0( int16_t a1)
 {
   char *a3;
   type_player *v3; // edx
@@ -474,7 +474,6 @@ int DrawRaceRelations_10A6C0( int a1)
   uint16_t v49; // [esp+328h] [ebp+7Eh]
 
   v34 = a1;   /* wave 181: v34 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v3 = &players_197F98[a1];
   curPlayerPtr_192BD8 = v3;
   if ( v3->objective == 100 )
@@ -507,7 +506,7 @@ int DrawRaceRelations_10A6C0( int a1)
     ServiceAudioTick_FE8BE(v11);
   }
   while ( v7 < 0xAu );
-  v12 = sub_1026CF(v34, currentPlayer_19999C);
+  v12 = GetSpyCount_1026CF(v34, currentPlayer_19999C);
   v48 = v12;
   sub_10CE64((int)v45, (int)&unk_183F43, v12, v8, 0);
   v38[0] = 0;

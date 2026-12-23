@@ -635,7 +635,7 @@ bool sub_145FD2()
 
 
 //----- (001460C1) --------------------------------------------------------
-int sub_1460C1()
+int16_t sub_1460C1()
 {
   // Same int386x register block as sub_145FD2 (Int386xRegs): v2/v3 are fields
   // v1.status (+28) and v1.f34 (+34). v4 ([ebp-8h]) is past the block -> local.
@@ -673,7 +673,7 @@ int sub_1460C1()
 
 
 //----- (001461F0) --------------------------------------------------------
-int sub_1461F0()
+int16_t sub_1461F0()
 {
   // Same int386x register block (Int386xRegs): v2/v3/v4/v5 are fields v1.f20
   // (+20), v1.f24 (+24), v1.status (+28), v1.f34 (+34). v6 ([ebp-8h]) is the

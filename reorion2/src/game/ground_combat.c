@@ -224,7 +224,7 @@ _BOOL1 sub_CF26E( int16_t a1, int16_t *a2, int16_t a3, type_colony *colony)
   type_ground_army defender; // [esp+0h] [ebp-66h] BYREF
   type_ground_army firstAttacker; // [esp+70h] [ebp+Ah]
   type_ground_army firstDefender; // [esp+38h] [ebp-2Eh]
-  int left; // [esp+E0h] [ebp+7Ah]
+  int16_t left; // [esp+E0h] [ebp+7Ah]
   int won; // bx
 
   sub_EC831(a2, a3, colony, &attacker, &defender);

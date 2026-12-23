@@ -270,7 +270,7 @@ static void EnsureHomeSystemPlanets_7B11A_body(int a1)
 }
 
 //----- (0007B11A) --------------------------------------------------------
-void EnsureHomeSystemPlanets_7B11A( int a1)
+void EnsureHomeSystemPlanets_7B11A( int16_t a1)
 {
   int16_t v4; // ax
   int16_t v5; // bx
@@ -338,7 +338,7 @@ void EnsureHomeSystemPlanets_7B11A( int a1)
 
 
 //----- (0007B22B) --------------------------------------------------------
-int16_t EnforceMinSatellites_7B22B( int a1, int16_t a2, int16_t *a3, int a4)
+int16_t EnforceMinSatellites_7B22B( int16_t a1, int16_t a2, int16_t *a3, int a4)
 {
   int16_t i; // dx
   int16_t v7; // eax
@@ -486,7 +486,7 @@ int sub_7B4B4( int16_t a1)
 
 
 //----- (0007B4DA) --------------------------------------------------------
-uint8_t *sub_7B4DA( int16_t a1, int a2)
+uint8_t *sub_7B4DA( int16_t a1, int16_t a2)
 {
   int v4; // eax
   type_planet *v5; // edx
@@ -546,7 +546,7 @@ int sub_7B5D3( int16_t a1, uint8_t a2)
 
 
 //----- (0007B5E4) --------------------------------------------------------
-int sub_7B5E4( int a1, int a2)
+int sub_7B5E4( int16_t a1, int16_t a2)
 {
   _BOOL2 v3; // cx
   int16_t i; // ax
@@ -848,7 +848,7 @@ int sub_7BBBC()
   type_planet *v12; // eax
   int16_t v13; // edx
   _BYTE v15[128]; // [esp+0h] [ebp-6h] BYREF
-  int v16; // [esp+80h] [ebp+7Ah]
+  int16_t v16; // [esp+80h] [ebp+7Ah]
   int16_t v17; // [esp+84h] [ebp+7Eh]
 
   v0 = PickOrionSwapStar_7BD87();   /* wave 184: 7BBD6 mov [ebp+82h+var_8], eax - was dropped */
@@ -916,7 +916,7 @@ int sub_7BBBC()
 
 
 //----- (0007BD87) --------------------------------------------------------
-int PickOrionSwapStar_7BD87()   /* wave 184: returns the star Orion swaps places with (EAX) */
+int16_t PickOrionSwapStar_7BD87()   /* wave 184: returns the star Orion swaps places with (EAX) */
 {
   int16_t i; // ax
   int16_t j; // di
@@ -1226,7 +1226,7 @@ LABEL_7C320:
 
 
 //----- (0007C396) --------------------------------------------------------
-_BOOL1 sub_7C396( int a1)
+_BOOL1 sub_7C396( int16_t a1)
 {
   _BOOL1 v2; // dl
   int16_t i; // ax
@@ -1239,7 +1239,7 @@ _BOOL1 sub_7C396( int a1)
 
 
 //----- (0007C3C4) --------------------------------------------------------
-int CreatePlanetAtOrbit_7C3C4( int16_t a1, int16_t a2, int a3, int a4)
+int CreatePlanetAtOrbit_7C3C4( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
   int v6; // edx
   int v7; // ecx
@@ -1581,7 +1581,7 @@ int16_t PickRandomStarPlanet_7C94E( int16_t a1)
 
 
 //----- (0007C9EE) --------------------------------------------------------
-char UpgradeGuardedPlanet_7C9EE(type_planet *a1, int a2)
+char UpgradeGuardedPlanet_7C9EE(type_planet *a1, int16_t a2)
 {
   int16_t v4; // eax
   int v5; // edx

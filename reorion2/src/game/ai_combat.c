@@ -4,16 +4,14 @@
 /* AI tactical combat (0x28836 - 0x2C555) */
 
 //----- (00028836) --------------------------------------------------------
-int sub_28836( int a1, int a2)
+int sub_28836( int16_t a1, int16_t a2)
 {
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
   return Hook150_1E25C8(a1, combatMissiles_192B14[a2].x, combatMissiles_192B14[a2].y);   /* 1.50 028852 */
 }
 
 
 //----- (0002885A) --------------------------------------------------------
-int sub_2885A( int a1, int a2)
+int sub_2885A( int16_t a1, int16_t a2)
 {
   int v2; // ecx
   type_combat_unit *v3; // eax
@@ -38,8 +36,6 @@ int sub_2885A( int a1, int a2)
   int16_t v22; // [esp+18h] [ebp-8h] BYREF
   int16_t v23; // [esp+1Ch] [ebp-4h] BYREF
 
-  a2 = (int16_t)a2;   /* edx spilled to var_20 (word ptr): read as a word */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v2 = a1;
   GetCombatUnitSize_49ED1(a1, &v22, &v23);
   v19 = 0;
@@ -149,7 +145,7 @@ static int sub_1E4028(int a3, int avg, int def)
 
 
 //----- (000289C4) --------------------------------------------------------
-unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
+int16_t sub_289C4( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
 {
   type_combat_weapon *v5; // eax
   int16_t v6; // di
@@ -168,7 +164,6 @@ unsigned int sub_289C4( int a1, int a2, int a3, int a4, int a5)
   int16_t v23; // [esp+30h] [ebp-Ch]
   int16_t v24; // [esp+38h] [ebp-4h]
 
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v5 = &combatUnits_192864[a1].weapons[a2];
   v6 = v5->unknown0;
   v7 = v5->unknown4;
@@ -329,7 +324,7 @@ LABEL_56:
    a1 = eax target ship, a2 = edx weapon, a3 = ebx count, a4 = ecx weapon flags,
    a5 = stack owner (retn 4), a6 = the caller's esi (read for a type 4 weapon outside 28..31).
    Only the low words matter (the result is test si, si / movsx eax, si). */
-int sub_28EAE( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a6)
+int16_t sub_28EAE( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a6)
 {
   int16_t v14 = a1;   // [ebp-14h] push eax
   int16_t v_di = a2;  // edi
@@ -439,7 +434,7 @@ int sub_28EAE( int16_t a1, int16_t a2, int16_t a3, int a4, int16_t a5, int16_t a
 
 
 //----- (000290DA) --------------------------------------------------------
-int sub_290DA( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6)
+int sub_290DA( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6)
 {
   type_combat_unit *v8; // edx
   int v9; // eax
@@ -601,7 +596,7 @@ int sub_290DA( int16_t a1, int a2, int16_t a3, int a4, int16_t a5, int16_t a6)
 
 
 //----- (000293D8) --------------------------------------------------------
-int sub_293D8(int16_t a1)
+int16_t sub_293D8(int16_t a1)
 {
   int16_t v2; // di
   int16_t v4; // ax
@@ -631,7 +626,7 @@ int sub_293D8(int16_t a1)
 
 
 //----- (00029480) --------------------------------------------------------
-int sub_29480( int a1)
+int16_t sub_29480( int16_t a1)
 {
   int16_t v1; // edx
   int16_t i; // bx
@@ -649,7 +644,7 @@ int sub_29480( int a1)
 
 
 //----- (000294DF) --------------------------------------------------------
-int sub_294DF( int16_t a1)
+int16_t sub_294DF( int16_t a1)
 {
   int result;
   int16_t i;
@@ -701,7 +696,7 @@ int sub_294DF( int16_t a1)
 
 
 //----- (000295D0) --------------------------------------------------------
-int sub_295D0( int a1)
+int16_t sub_295D0( int16_t a1)
 {
   _BOOL2 v2; // dx
   int16_t i; // bx
@@ -1009,7 +1004,7 @@ void sub_29837(void)
 
 
 //----- (00029F1B) --------------------------------------------------------
-int sub_29F1B( int a1, int a2, int a3)
+int sub_29F1B( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t v4; // si
   int16_t v5; // dx
@@ -1024,9 +1019,6 @@ int sub_29F1B( int a1, int a2, int a3)
   int16_t v16; // [esp+10h] [ebp-8h]
   int16_t v17; // [esp+14h] [ebp-4h]
 
-  a2 = (int16_t)a2;   /* wave 185: the original reads only the low word */
-  a1 = (int16_t)a1;   /* wave 185: the original reads only the low word */
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   v4 = 0;
   if ( a3 <= 0 )
   {
@@ -1307,7 +1299,7 @@ int sub_2A4E8( int16_t a1)
 
 
 //----- (0002A545) --------------------------------------------------------
-int sub_2A545( int a1, int16_t a2)
+int8_t sub_2A545( int16_t a1, int16_t a2)
 {
   int16_t k;
   int16_t weapon;
@@ -1386,8 +1378,8 @@ int sub_2A545( int a1, int16_t a2)
 
 
 //----- (0002A77D) --------------------------------------------------------
-int sub_2A77D(
-        int a1, uint16_t a2, unsigned int a3, int16_t a4,
+int16_t sub_2A77D(
+        int16_t a1, uint16_t a2, int16_t a3, int16_t a4,
         int a5,
         int16_t *a6,
         _WORD *a7,
@@ -1396,7 +1388,6 @@ int sub_2A77D(
 {
   int16_t v9; // si
 
-  a3 = (int16_t)a3;   /* wave 181: the original reads only the low word (movsx) */
   if ( a3 )
   {
     if ( a3 <= 1u )
@@ -1437,7 +1428,7 @@ LABEL_14:
 
 
 //----- (0002A810) --------------------------------------------------------
-int sub_2A810( int16_t a1, int a2, int a3, int16_t *a4)
+int sub_2A810( int16_t a1, int16_t a2, int16_t a3, int16_t *a4)
 {
   int v5; // eax
   int16_t v6; // dx
@@ -1504,14 +1495,14 @@ int sub_2A810( int16_t a1, int a2, int a3, int16_t *a4)
 //----- (0002A9A5) --------------------------------------------------------
 /* wave 184: rewritten from asm 2A9A5-2ACF4 - a1 = eax ship, a2 = edx target (ship or missile);
    returns var_14 (1 = the ship moved) */
-int sub_2A9A5( int16_t a1, int16_t a2)
+int16_t sub_2A9A5( int16_t a1, int16_t a2)
 {
   int16_t v29 = a1;   // [ebp-74h] push eax
   int16_t v_t = a2;   // esi
   int16_t v_di = a1;  // edi - the caller's edi is the ship too (29978)
   int v4; // cx
   int16_t v36; // [ebp-10h] count of the best hexes
-  int v35; // [ebp-14h]
+  int16_t v35; // [ebp-14h]
   _WORD v30[20]; // [ebp-70h] rows
   _WORD v31[20]; // [ebp-48h] columns
   uint8_t *v8;
@@ -1607,7 +1598,7 @@ int sub_2A9A5( int16_t a1, int16_t a2)
 
 
 //----- (0002ACF9) --------------------------------------------------------
-int sub_2ACF9( int16_t a1, int16_t a2, int a3, int *a4, int a5)
+int16_t sub_2ACF9( int16_t a1, int16_t a2, int a3, int *a4, int a5)
 {
   type_combat_unit *v6; // ebx
   int16_t v8; // ax
@@ -1617,7 +1608,7 @@ int sub_2ACF9( int16_t a1, int16_t a2, int a3, int *a4, int a5)
   char v14; // [esp+10h] [ebp-14h]
   int16_t v15; // [esp+14h] [ebp-10h]
   int16_t v16; // [esp+18h] [ebp-Ch]
-  int v17; // [esp+1Ch] [ebp-8h]
+  int16_t v17; // [esp+1Ch] [ebp-8h]
   int16_t i; // [esp+20h] [ebp-4h]
 
   v17 = -1;
@@ -1727,7 +1718,7 @@ LABEL_13:
 
 
 //----- (0002AFA9) --------------------------------------------------------
-int sub_2AFA9( int a1, int *a2)
+int16_t sub_2AFA9( int16_t a1, int *a2)
 {
   int v2; // edi
   int v3; // esi
@@ -1738,7 +1729,6 @@ int sub_2AFA9( int a1, int *a2)
   int v9; // [esp+14h] [ebp-4h]
 
   v7 = a1;   /* wave 181: v7 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v9 = -5000;
   v2 = -1;
   v3 = 0;
@@ -1774,7 +1764,7 @@ int sub_2AFA9( int a1, int *a2)
 
 
 //----- (0002B09E) --------------------------------------------------------
-int sub_2B09E( int16_t a1, int16_t a2)
+int16_t sub_2B09E( int16_t a1, int16_t a2)
 {
   int v3; // ecx
   int v4; // esi
@@ -1812,7 +1802,7 @@ int sub_2B09E( int16_t a1, int16_t a2)
 
 
 //----- (0002B191) --------------------------------------------------------
-int sub_2B191( int16_t a1, int a2)
+int16_t sub_2B191( int16_t a1, int a2)
 {
   int result; // eax
 
@@ -1858,7 +1848,7 @@ LABEL_12:
 
 
 //----- (0002B1FD) --------------------------------------------------------
-int sub_2B1FD(int a1, _WORD *a2)
+int16_t sub_2B1FD(int a1, _WORD *a2)
 {
   int16_t v2; // ax
   int v3; // eax
@@ -1889,11 +1879,11 @@ int sub_2B1FD(int a1, _WORD *a2)
   int16_t v28a[11]; // [esp+8h] [ebp-40h] BYREF - v28..v36 of the frame, adjacent (the code indexes them, 2B263 zeroes 16h bytes)
   int v37; // [esp+20h] [ebp-28h]
   int16_t v38; // [esp+24h] [ebp-24h]
-  int v39; // [esp+28h] [ebp-20h]
+  int16_t v39; // [esp+28h] [ebp-20h]
   int16_t v40; // [esp+2Ch] [ebp-1Ch]
-  int v41; // [esp+30h] [ebp-18h]
+  int16_t v41; // [esp+30h] [ebp-18h]
   int16_t v42; // [esp+34h] [ebp-14h]
-  int v43; // [esp+38h] [ebp-10h]
+  int16_t v43; // [esp+38h] [ebp-10h]
   int16_t k; // [esp+3Ch] [ebp-Ch]
   uint16_t v45; // [esp+40h] [ebp-8h]
   int v46; // [esp+44h] [ebp-4h] BYREF
@@ -2142,7 +2132,7 @@ LABEL_44:
 
 
 //----- (0002B7CC) --------------------------------------------------------
-int sub_2B7CC( int16_t a1, int16_t a2, int a3, int a4, int16_t *a5, int16_t a6)
+int16_t sub_2B7CC( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a5, int16_t a6)
 {
   type_combat_weapon *v8; // eax
   int16_t v9; // dx
@@ -2228,7 +2218,7 @@ int16_t sub_2B9E3( int16_t a1, int16_t a2)
 
 
 //----- (0002BA5E) --------------------------------------------------------
-int sub_2BA5E( int a1)
+int16_t sub_2BA5E( int16_t a1)
 {
   int v2; // esi
   int16_t i; // bx
@@ -2264,7 +2254,7 @@ int sub_2BA5E( int a1)
 
 
 //----- (0002BB06) --------------------------------------------------------
-int sub_2BB06( int16_t a1, int a2)
+int16_t sub_2BB06( int16_t a1, int a2)
 {
   int v2; // ebx
   int16_t v4; // ax
@@ -2298,7 +2288,7 @@ int sub_2BB06( int16_t a1, int a2)
 
 
 //----- (0002BBA1) --------------------------------------------------------
-int sub_2BBA1( int a1, int a4)
+int16_t sub_2BBA1( int16_t a1, int a4)
 {
   int16_t v4; // ax
   int i; // esi
@@ -2323,11 +2313,10 @@ int sub_2BBA1( int a1, int a4)
   int16_t v24; // [esp+1BCh] [ebp-14h]
   int16_t v25; // [esp+1C0h] [ebp-10h]
   int16_t v26; // [esp+1C4h] [ebp-Ch]
-  int v27; // [esp+1C8h] [ebp-8h]
+  int16_t v27; // [esp+1C8h] [ebp-8h]
   int16_t v28; // [esp+1CCh] [ebp-4h]
 
   v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v27 = 0;
   v23 = 0;
   v21 = 0;
@@ -2423,7 +2412,7 @@ int sub_2BBA1( int a1, int a4)
 
 
 //----- (0002BE25) --------------------------------------------------------
-int sub_2BE25( int16_t a1)
+int16_t sub_2BE25( int16_t a1)
 {
   int v1; // esi
   int16_t i; // bx
@@ -2598,7 +2587,7 @@ int sub_2C129_131( int16_t a1, int16_t a2)
 //----- (0002C43A) --------------------------------------------------------
 /* wave 184: rewritten from asm 2C43A-2C548 - the combat decision of side a1 (eax):
    0FFh, 0 .. 3 (Hex-Rays lost everything after the calls) */
-int sub_2C43A( int16_t a1)
+int8_t sub_2C43A( int16_t a1)
 {
   int16_t v3; // cx - the other side
   int16_t v6; // [ebp-10h]

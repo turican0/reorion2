@@ -88,7 +88,7 @@ char sub_9DB39( int16_t a1)
 
 
 //----- (0009DB51) --------------------------------------------------------
-int sub_9DB51( int16_t a1)
+int16_t sub_9DB51( int16_t a1)
 {
   uint16_t v2; // dx
 
@@ -264,20 +264,20 @@ void sub_9DEF7(int a1, int a2)
   int16_t v14; // ax
   int v15; // ebx
   _BYTE v16[40]; // [esp+0h] [ebp-64h] BYREF
-  int v17; // [esp+28h] [ebp-3Ch]
+  int16_t v17; // [esp+28h] [ebp-3Ch]
   int16_t v18; // [esp+2Ch] [ebp-38h]
   int v19; // [esp+30h] [ebp-34h]
   int v20; // [esp+34h] [ebp-30h]
   int v21; // [esp+38h] [ebp-2Ch]
-  int v22; // [esp+3Ch] [ebp-28h]
+  int16_t v22; // [esp+3Ch] [ebp-28h]
   int16_t v23; // [esp+40h] [ebp-24h]
-  int v24; // [esp+44h] [ebp-20h]
+  int16_t v24; // [esp+44h] [ebp-20h]
   int16_t v25; // [esp+48h] [ebp-1Ch]
   int16_t v26 = 0; // [esp+4Ch] [ebp-18h]
   int v27; // [esp+50h] [ebp-14h]
-  int v28; // [esp+54h] [ebp-10h]
-  int v29; // [esp+58h] [ebp-Ch]
-  int v30; // [esp+5Ch] [ebp-8h]
+  int16_t v28; // [esp+54h] [ebp-10h]
+  int16_t v29; // [esp+58h] [ebp-Ch]
+  int16_t v30; // [esp+5Ch] [ebp-8h]
   char v31; // [esp+60h] [ebp-4h]
 
   HIWORD(v2) = HIWORD(((int)(intptr_t)scoreScreenState_19C7C0));
@@ -466,7 +466,7 @@ int DrawScoreCapturedOrion_9E3AD(void)
 
 
 //----- (0009E3D1) --------------------------------------------------------
-int sub_9E3D1( int a1, int a2, int16_t a3)
+int sub_9E3D1( int8_t a1, int16_t a2, int16_t a3)
 {
   int16_t v3; // si
   int v4; // eax
@@ -478,8 +478,8 @@ int sub_9E3D1( int a1, int a2, int16_t a3)
   int16_t v10; // [esp+0h] [ebp-34h]
   int16_t i; // [esp+8h] [ebp-2Ch]
   int16_t v12; // [esp+Ch] [ebp-28h]
-  int v13; // [esp+24h] [ebp-10h]
-  int v14; // [esp+28h] [ebp-Ch]
+  int16_t v13; // [esp+24h] [ebp-10h]
+  int16_t v14; // [esp+28h] [ebp-Ch]
   int16_t v15; // [esp+2Ch] [ebp-8h]
 
   v3 = scoreScreenState_19C7C0->unknown178;
@@ -686,7 +686,7 @@ void sub_9E7C0()
 
 
 //----- (0009E84C) --------------------------------------------------------
-int sub_9E84C( int a1)
+int16_t sub_9E84C( int16_t a1)
 {
   int v1; // ebx
   int16_t v2; // dx
@@ -727,7 +727,7 @@ int sub_9E8C7( int a1)
 
 
 //----- (0009E90B) --------------------------------------------------------
-int sub_9E90B( int a1, _WORD *a2, _WORD *a3)
+int sub_9E90B( int16_t a1, _WORD *a2, _WORD *a3)
 {
   int16_t v4; // ax
   int result; // eax
@@ -776,7 +776,7 @@ int sub_9E993()
 
 
 //----- (0009E9DA) --------------------------------------------------------
-int sub_9E9DA( int a1)
+int16_t sub_9E9DA( int16_t a1)
 {
   int v2; // edx
   int16_t i; // bx
@@ -1818,7 +1818,7 @@ void sub_9FCF0( int a1)
   char v24; // [esp+20h] [ebp-18h]
   int v25; // [esp+24h] [ebp-14h]
   _DWORD *v26; // [esp+28h] [ebp-10h]
-  int v27; // [esp+2Ch] [ebp-Ch]
+  int16_t v27; // [esp+2Ch] [ebp-Ch]
   int16_t j; // [esp+30h] [ebp-8h]
   char v29; // [esp+34h] [ebp-4h]
 
@@ -1916,7 +1916,7 @@ void sub_9FCF0( int a1)
 
 
 //----- (0009FF36) --------------------------------------------------------
-int16_t sub_9FF36(int a1, int a2, int a3, _WORD *a4, int16_t *a5)
+int16_t sub_9FF36(int a1, int16_t a2, int16_t a3, _WORD *a4, int16_t *a5)
 {
   int v5; // esi
   int16_t v6; // dx

@@ -4,7 +4,7 @@
 /* finales (0xC5CFF - 0xC6AA4) */
 
 //----- (000C5CFF) --------------------------------------------------------
-int FlicDrawCentered_C5CFF( int a1, int a2, int16_t *a3)
+int FlicDrawCentered_C5CFF( int16_t a1, int a2, int16_t *a3)
 {
   return FlicDraw_12A478(a1 - *a3 / 2, a2 - a3[1] / 2, a3);
 }
@@ -20,14 +20,14 @@ int DrawPictureBottomCenter_C5D55(int16_t a1, int16_t a2, int16_t *a3)
 
 
 //----- (000C5D75) --------------------------------------------------------
-int sub_C5D75( int a1, int a2, int16_t *a3)
+int sub_C5D75( int a1, int16_t a2, int16_t *a3)
 {
   return sub_129FF9(a1 - *a3 / 2, a2 - a3[1], (int)a3);
 }
 
 
 //----- (000C5D97) --------------------------------------------------------
-unsigned int sub_C5D97(int16_t a1, int16_t a2)
+int16_t sub_C5D97(int16_t a1, int16_t a2)
 {
   return (unsigned int)(j___clock() / (uint64_t)(unsigned int)a1) % a2;
 }
@@ -51,7 +51,7 @@ char sub_C5DE7( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int1
 
 
 //----- (000C5E2D) --------------------------------------------------------
-int sub_C5E2D(int a1, int a2, int a4)
+int sub_C5E2D(int a1, int a2, int16_t a4)
 {
   int16_t i; // si
   int v6; // edx
@@ -102,7 +102,7 @@ int sub_C5F52()
 
 
 //----- (000C5F5C) --------------------------------------------------------
-int PickRandomPlayerColony_C5F5C( int a1)
+int16_t PickRandomPlayerColony_C5F5C( int16_t a1)
 {
   int v2; // ebx
   int16_t v3; // ecx
@@ -120,7 +120,7 @@ int PickRandomPlayerColony_C5F5C( int a1)
 
 
 //----- (000C5FB0) --------------------------------------------------------
-int sub_C5FB0( int a1)
+int16_t sub_C5FB0( int16_t a1)
 {
   int i; // edx
   int v2; // ecx
@@ -164,7 +164,7 @@ char *sub_C603D( int16_t a1)
 
 
 //----- (000C6052) --------------------------------------------------------
-char sub_C6052( int a1, int16_t a2, int a3)
+char sub_C6052( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t i; // cx
   type_leader *v5; // eax
@@ -188,7 +188,7 @@ char sub_C6052( int a1, int16_t a2, int a3)
 
 
 //----- (000C60E9) --------------------------------------------------------
-char sub_C60E9( int a1, int a2, int a3)
+char sub_C60E9( int16_t a1, int16_t a2, int16_t a3)
 {
   int16_t i; // dx
   type_ship *v6; // eax
@@ -209,7 +209,7 @@ char sub_C60E9( int a1, int a2, int a3)
 
 
 //----- (000C613B) --------------------------------------------------------
-char sub_C613B( int16_t a1, int a2)
+char sub_C613B( int16_t a1, int16_t a2)
 {
   int16_t v2; // ax
   int v3; // eax
@@ -669,7 +669,7 @@ int sub_C6A26()
 
 
 //----- (000C6A43) --------------------------------------------------------
-unsigned int sub_C6A43( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
+int16_t sub_C6A43( int16_t a1, int16_t a2, int16_t a3, int16_t a4,
         int a5, int16_t a6,
         int a7, int8_t a8,
         _BYTE *a9, uint16_t a10, uint16_t a11)

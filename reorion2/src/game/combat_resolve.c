@@ -41,7 +41,7 @@ int sub_E5E09(int a1)
 
 
 //----- (000E5EB3) --------------------------------------------------------
-void sub_E5EB3( int a1, int a2, int16_t a3)
+void sub_E5EB3( int16_t a1, int16_t a2, int16_t a3)
 {
   type_planet *planet;
   type_colony *col;
@@ -52,7 +52,6 @@ void sub_E5EB3( int a1, int a2, int16_t a3)
   char v13;
 
   planetIndex = a1;   /* wave 181: v12 saved by the prologue (push eax) */
-  a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
   v13 = 0;
   planet = &planets_1930D4[a1];
   if ( a3 || planet->colony == -1 )
@@ -127,7 +126,7 @@ int sub_E607F(int16_t a1, int16_t a2)
 
 
 //----- (000E608B) --------------------------------------------------------
-int sub_E608B(type_star *a1)
+int16_t sub_E608B(type_star *a1)
 {
   int16_t k;
   int count;
@@ -146,7 +145,7 @@ int sub_E608B(type_star *a1)
 
 
 //----- (000E60C8) --------------------------------------------------------
-int sub_E60C8(type_star *a1, int a2)
+int sub_E60C8(type_star *a1, int16_t a2)
 {
   int16_t k;
   int count;
@@ -169,7 +168,7 @@ int sub_E60C8(type_star *a1, int a2)
 
 
 //----- (000E6132) --------------------------------------------------------
-int sub_E6132(type_star *a1)
+int16_t sub_E6132(type_star *a1)
 {
   int16_t k;
   int count;
@@ -537,7 +536,7 @@ int sub_E69DE(int result)
 
 
 //----- (000E69F7) --------------------------------------------------------
-int sub_E69F7(int result)
+int16_t sub_E69F7(int result)
 {
   if ( result != -1 )
     return planets_1930D4[result].colony;
@@ -547,7 +546,7 @@ int sub_E69F7(int result)
 
 //----- (000E6A0C) --------------------------------------------------------
 /* the attacker's ships go to the start of the list, the defender's to its end (500 entries) */
-void CollectCombatShips_E6A0C(int16_t *list, int star, int16_t attacker, int16_t *firstAttacker, int16_t *attackers, int16_t defender, int16_t *firstDefender, int16_t *defenders)
+void CollectCombatShips_E6A0C(int16_t *list, int16_t star, int16_t attacker, int16_t *firstAttacker, int16_t *attackers, int16_t defender, int16_t *firstDefender, int16_t *defenders)
 {
   int16_t i; // si
   type_ship *ship; // eax
@@ -605,7 +604,7 @@ void sub_E6B44(int16_t *ships, int16_t count)
 
 
 //----- (000E6BCD) --------------------------------------------------------
-int sub_E6BCD( int16_t a1, int16_t a2)
+int16_t sub_E6BCD( int16_t a1, int16_t a2)
 {
   type_star *v3; // ebx
   int v4; // edi
@@ -650,7 +649,7 @@ int sub_E6BCD( int16_t a1, int16_t a2)
 
 //----- (000E6CAA) --------------------------------------------------------
 /* a player lost the space combat at a star: the rest of the ships retreats */
-void sub_E6CAA(int star, int16_t player, int16_t colony)
+void sub_E6CAA(int16_t star, int16_t player, int16_t colony)
 {
   type_presence *presence;
   type_ship *ship; // ebx
@@ -903,7 +902,7 @@ char sub_E7303(int a1, int a2)
    edx = attacker ships, ebx = their count, ecx = defender (di); stack arg_0 =
    defender ships, arg_4 = their count, arg_8 = star, arg_C = planet, arg_10 =
    flag, arg_14 = the result block (retn 18h). Returns -1 / 0 / 1 (E765A). */
-int StartCombat_E7343(int16_t a1, int16_t *a2, int16_t a3, int16_t a4, int16_t *a5, int16_t a6, int16_t a7, int16_t a8, char a9, type_combat_report *report)
+int8_t StartCombat_E7343(int16_t a1, int16_t *a2, int16_t a3, int16_t a4, int16_t *a5, int16_t a6, int16_t a7, int16_t a8, char a9, type_combat_report *report)
 {
   int16_t v11; // si
   int16_t v12; // di
@@ -1060,7 +1059,7 @@ void sub_E76B2(unsigned int *strength, unsigned int *firepower, unsigned int *a3
 
 
 //----- (000E78A7) --------------------------------------------------------
-void sub_E78A7(int a1, int a2, int a3, int a4, int16_t a5, unsigned int *a6, int16_t *a7, int a8)
+void sub_E78A7(int a1, int a2, int a3, int16_t a4, int16_t a5, unsigned int *a6, int16_t *a7, int a8)
 {
   type_colony *v8; // ebx
   int16_t v9; // ax
@@ -1306,7 +1305,7 @@ void sub_E7CDB_131(int16_t *a1, int a2, _WORD *a3, _WORD *a4)
 
 
 //----- (000E7DCA) --------------------------------------------------------
-unsigned int sub_E7DCA(int a1, int16_t a2, _WORD *a3, _WORD *a4, _BYTE *a5)
+unsigned int sub_E7DCA(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4, _BYTE *a5)
 {
   unsigned int result; // eax
   int16_t result_w; // low word of result
@@ -1321,19 +1320,19 @@ unsigned int sub_E7DCA(int a1, int16_t a2, _WORD *a3, _WORD *a4, _BYTE *a5)
   unsigned int v15; // eax
   int16_t v16; // ax
   int16_t v17; // [esp+0h] [ebp-42h]
-  unsigned int v18; // [esp+4h] [ebp-3Eh]
+  int16_t v18; // [esp+4h] [ebp-3Eh]
   _DWORD v19[15]; // [esp+8h] [ebp-3Ah] BYREF
   unsigned int v20[15]; // [esp+44h] [ebp+2h] BYREF
   _BYTE v21[16]; // [esp+80h] [ebp+3Eh] BYREF
   int v22; // [esp+90h] [ebp+4Eh]
   unsigned int v23; // [esp+94h] [ebp+52h]
   int16_t v24; // [esp+98h] [ebp+56h]
-  int v25; // [esp+9Ch] [ebp+5Ah]
+  int16_t v25; // [esp+9Ch] [ebp+5Ah]
   unsigned int v26; // [esp+A0h] [ebp+5Eh] BYREF
   int v27; // [esp+A4h] [ebp+62h]
   int v28; // [esp+A8h] [ebp+66h]
   int16_t v29; // [esp+ACh] [ebp+6Ah] BYREF
-  int v30; // [esp+B0h] [ebp+6Eh]
+  int16_t v30; // [esp+B0h] [ebp+6Eh]
   int16_t v31; // [esp+B4h] [ebp+72h]
   uint16_t v32; // [esp+B8h] [ebp+76h]
   char v33; // [esp+BCh] [ebp+7Ah]
@@ -1545,7 +1544,7 @@ int sub_E8029(int16_t result, int16_t a2, _WORD *a3, _WORD *a4)
 
 //----- (000E8194) --------------------------------------------------------
 /* a random attacker at the star, monsters first; -1 = none */
-int sub_E8194( int16_t star)
+int16_t sub_E8194( int16_t star)
 {
   int attacker; // esi
   int count; // edx
@@ -1627,7 +1626,7 @@ void sub_E82B4( int16_t star, int16_t attacker)
 
 
 //----- (000E841A) --------------------------------------------------------
-char sub_E841A( int a1)
+char sub_E841A( int16_t a1)
 {
   int16_t v2; // dx
   type_presence *v3; // eax
@@ -1751,7 +1750,7 @@ char HasStellarConverter_E86A0(const int16_t *ships, int16_t shipCount)
 
 //----- (000E86E7) --------------------------------------------------------
 /* wave 184: returns esi (E8732 mov eax, esi) - the count */
-int sub_E86E7( int16_t a1, int a2)
+int sub_E86E7( int16_t a1, int8_t a2)
 {
   int v4; // esi
   type_star *v5; // ebx
@@ -1774,7 +1773,7 @@ int sub_E86E7( int16_t a1, int a2)
 
 
 //----- (000E8739) --------------------------------------------------------
-int sub_E8739( int a1)
+int sub_E8739( int8_t a1)
 {
   int v2; // edx
   unsigned int i; // eax
@@ -2336,7 +2335,7 @@ _BOOL1 sub_E9869(int a1)
 
 
 //----- (000E9871) --------------------------------------------------------
-int sub_E9871(int a1, uint8_t (*a2)(int), int a4)
+int16_t sub_E9871(int a1, uint8_t (*a2)(int), int a4)
 {
   int16_t i; // dx
 

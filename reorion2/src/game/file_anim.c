@@ -165,7 +165,7 @@ int DrawFileAnimationFrame_12C7CC()
 
 
 //----- (0012CAD6) --------------------------------------------------------
-int sub_12CAD6( int a1)
+int sub_12CAD6( int16_t a1)
 {
   int v1; // edx
   _DWORD *v2; // edx
@@ -357,7 +357,7 @@ int sub_12D1C5(int a1, int16_t a2, int16_t a3, int a4)
 
 
 //----- (0012D408) --------------------------------------------------------
-int sub_12D408( int a1)
+int sub_12D408( int16_t a1)
 {
   int v1; // edx
   _DWORD *v2; // edx
@@ -475,7 +475,7 @@ int16_t sub_12D70B()
 
 
 //----- (0012D745) --------------------------------------------------------
-int16_t sub_12D745( int a1)
+int16_t sub_12D745( int16_t a1)
 {
   dword_1BC320 = 2730 * a1 + dword_1B06FC;
   return *(_WORD *)(dword_1BC320 + 4);
@@ -517,11 +517,11 @@ int sub_12D7E3(int a1)
 
 
 //----- (0012D88F) --------------------------------------------------------
-int sub_12D88F( int a1, int a2)
+int sub_12D88F( int16_t a1, int16_t a2)
 {
   int v2 = 0; // eax
   int result; // eax
-  int v4; // [esp+4h] [ebp-4h]
+  int16_t v4; // [esp+4h] [ebp-4h]
 
   v4 = a2;
   dword_1BC320 = 2730 * a1 + dword_1B06FC;
@@ -538,7 +538,7 @@ int sub_12D88F( int a1, int a2)
 
 
 //----- (0012D8F5) --------------------------------------------------------
-int CreateBlankPicture_12D8F5(int a1, int a2, void *a3)
+int CreateBlankPicture_12D8F5(int16_t a1, int16_t a2, void *a3)
 {
   int result; // eax
 
@@ -570,7 +570,7 @@ int InitPictureHeader_12D943( uint16_t a1, int16_t a2, _WORD *a3)
 
 
 //----- (0012DAA4) --------------------------------------------------------
-int GetPictureBufferSize_12DAA4( int a1, int a2)
+int GetPictureBufferSize_12DAA4( int16_t a1, int16_t a2)
 {
   return 4 * ((a1 * a2 + 19) / 4);
 }
@@ -591,7 +591,7 @@ int sub_12DAFC(int a1)
 
 
 //----- (0012DFB2) --------------------------------------------------------
-_BYTE *sub_12DFB2(int a1, int16_t *a2, int a3)
+_BYTE *sub_12DFB2(int a1, int16_t *a2, int16_t a3)
 {
   _BYTE *v5; // [esp+18h] [ebp-28h]
   int16_t v6; // [esp+2Ch] [ebp-14h]
@@ -672,7 +672,7 @@ char *sub_12E148(int a1, int a2, int16_t a3, int16_t a4, int a5)
 
 
 //----- (0012E1E0) --------------------------------------------------------
-int sub_12E1E0( int a1, int a2, int16_t *a3, int a4)
+int sub_12E1E0( int16_t a1, int16_t a2, int16_t *a3, int16_t a4)
 {
   int result; // eax
   int v5; // [esp+4h] [ebp-38h]
