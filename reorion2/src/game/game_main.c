@@ -251,7 +251,7 @@ void MainGameLoop_1049B(int a1, int a3, char *a6)
         lastScreen_199F19 = 1;
         break;
       case 3:
-        ShipDesignScreen_6B9B2(a3, (int16_t *)a6);
+        ShipDesignScreen_6B9B2();
         lastScreen_199F19 = 3;
         break;
       case 4:

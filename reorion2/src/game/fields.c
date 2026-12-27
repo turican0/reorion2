@@ -376,7 +376,7 @@ unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4,
 
 
 //----- (001151B0) --------------------------------------------------------
-char *AddButtonField_1151B0( int16_t a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, int16_t a6)
+char *AddButtonField_1151B0( int16_t a1, int16_t a2, int a3, void *a4, _BYTE *a5, int16_t a6)
 {
   char *v6; // eax
 
@@ -424,7 +424,7 @@ int16_t AddLockableButtonField_1152DF( int16_t a1, int16_t a2, int a3, _WORD *a4
 
 
 //----- (00115383) --------------------------------------------------------
-int AddMultiButtonField_115383( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, int16_t a6, _BYTE *a7, int16_t a8)
+int AddMultiButtonField_115383( int16_t a1, int16_t a2, int a3, void *a4, int a5, int16_t a6, _BYTE *a7, int16_t a8)
 {
   int v8 = 0; // eax
 

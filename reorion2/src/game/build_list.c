@@ -1643,7 +1643,7 @@ LABEL_45:
     return 1;
   }
   byte_1827BD = 1;
-  word_199838 = 4;
+  curBlueprint_199838 = 4;
   colonies_192B18[v16].autobuild = word_19DEAC;
   return 1;
 }
@@ -1955,7 +1955,7 @@ void QueueShipRefit_B2190()
   v0 = word_19DEA8;
   v1 = word_19DEA8;
   v8 = ships_197F9C[v1].design.cost;
-  byte_199EF1 = 0;
+  refitDesign_199EF1 = 0;
   ok = AddToBuildQueue_B1715(-(int16_t)(word_19DEA8 + 100));
   src = (uint8_t*)players_197F98 + 3753 * colonies_192B18[curColony_19F7A8].owner + 1301;
   if ( g_orion150 )   /* 1.50 B21CF, B2238: jmp sub_1E104F (edi = ok, on at B2205), jmp sub_1E0FFA */
@@ -1972,10 +1972,10 @@ void QueueShipRefit_B2190()
     if ( g_orion150 )   /* 1.50 B2296: call sub_1E05D8 */
       v6 = Hook150_1E05D8(
              v5 / 4,
-             sub_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
+             CalcShipDesignCost_6B577(colonies_192B18[curColony_19F7A8].owner, (type_ship_design *)(uintptr_t)((int)(intptr_t)src)),
              v8);
     else if ( v5 / 4 >= 2
-                                                                         * (sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
+                                                                         * (CalcShipDesignCost_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
                                                                           - v8) )
     {
       v7 = shipSizes_18001E[ships_197F9C[v1].design.size].cost;
@@ -1984,7 +1984,7 @@ void QueueShipRefit_B2190()
     else
     {
       v6 = 2
-         * (sub_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
+         * (CalcShipDesignCost_6B577(colonies_192B18[curColony_19F7A8].owner, &players_197F98[colonies_192B18[curColony_19F7A8].owner].selectedBlueprint)
           - v8);
     }
     ships_197F9C[v0].design.cost = v6;
@@ -2236,21 +2236,21 @@ void HandleBuildListClick_B2542_131(int16_t *a1, int16_t *a2)
     ResetMouseCursor_C0AF4();
     if ( g_orion150 )   /* 1.50 B2598, 0B25A1: nop, sub_1E1062 */
     {
-      if ( byte_199EF1 && word_199838 )
+      if ( refitDesign_199EF1 && curBlueprint_199838 )
         QueueShipRefit_B2190();
       else
         Hook150_1E1062();
       *Hook150_Ecode(0x1E0F83) = 0;
-      byte_199EF1 = 0;
+      refitDesign_199EF1 = 0;
       goto LABEL_7;
     }
-    if ( word_199838 )
+    if ( curBlueprint_199838 )
     {
-      if ( !byte_199EF1 )
+      if ( !refitDesign_199EF1 )
         goto LABEL_7;
       QueueShipRefit_B2190();
     }
-    byte_199EF1 = 0;
+    refitDesign_199EF1 = 0;
   }
 LABEL_7:
   v6 = *a1;
@@ -2384,9 +2384,9 @@ LABEL_30:
             v25 = ChooseCustomRefitShip_C20AF(a3);
             if ( v25 == -3 )
             {
-              byte_199EF1 = 1;
+              refitDesign_199EF1 = 1;
               byte_1827BE = 1;
-              word_199838 = 1;
+              curBlueprint_199838 = 1;
               word_19DEA8 = v23;
             }
             else if ( v25 == -2 )
@@ -2394,10 +2394,10 @@ LABEL_30:
               v26 = &ships_197F9C[a3];
               v27 = 3753 * colonies_192B18[curColony_19F7A8].owner;
               word_19DEA8 = v23;
-              byte_199EF1 = 1;
+              refitDesign_199EF1 = 1;
               Hook150_1E10DC((uint8_t*)players_197F98 + v27 + 1301, (_BYTE *)v26, 0x63u);   /* 1.50 0B2998 */
               byte_1827BD = 1;
-              word_199838 = 5;
+              curBlueprint_199838 = 5;
             }
           }
           DeactivateAutoFunction_119281();
@@ -2640,7 +2640,7 @@ LABEL_113:
           {
             v54 = word_18283C[ii];
             byte_1827BD = 1;
-            word_199838 = -(v54 + 50);
+            curBlueprint_199838 = -(v54 + 50);
             goto LABEL_96;
           }
         }
@@ -3334,7 +3334,7 @@ void BuildListScreen_B4041(void)
   {
     if ( byte_1827BD )
     {
-      byte_199EF2 = 1;
+      enterDesignScreen_199EF2 = 1;
       v14 = currentScreen_199A08;
       currentScreen_199A08 = 3;
 LABEL_31:

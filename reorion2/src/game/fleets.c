@@ -3011,7 +3011,7 @@ LABEL_53:
         currentScreen_199A08 = 29;
         returnScreen_199A10 = 4;
         v83 = 1;
-        word_199838 = word_1999C6;
+        curBlueprint_199838 = word_1999C6;
       }
       else
       {
@@ -3601,7 +3601,7 @@ int16_t sub_74E4A()
         if ( !v0 )
           word_199836 = *(_WORD *)(v2 + 11);
         if ( v0 == 1 )
-          word_199838 = *(_WORD *)(13 * i + dword_192B24 + 11);
+          curBlueprint_199838 = *(_WORD *)(13 * i + dword_192B24 + 11);
         ++v0;
       }
     }

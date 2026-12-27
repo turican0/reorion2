@@ -1812,7 +1812,7 @@ void sub_9453C(_BYTE *a1, int a3)
   {
     if ( word_19C53E == -1 && lastScreen_199F19 == 1 )
     {
-      v4 = word_199838;
+      v4 = curBlueprint_199838;
     }
     else
     {
@@ -2266,9 +2266,9 @@ void LeadersScreen_94C1D(int a4)
   if ( lastScreen_199F19 == (g_orion150 ? 4 : 1) )   /* 1.50 94D10: 4 */
   {
     byte_199F1F = g_orion150 ? 0 : 1;   /* 1.50 94D20: 0 */
-    if ( word_199838 > -1 )
+    if ( curBlueprint_199838 > -1 )
     {
-      word_1999D8 = word_199838;
+      word_1999D8 = curBlueprint_199838;
       if ( g_orion150 )   /* 1.50 094D2D: sub_1E340F */
         Hook150_1E33D1();
     }
@@ -2283,9 +2283,9 @@ void LeadersScreen_94C1D(int a4)
   v4 = sub_77048(306, 235, 318, 169);
   if ( byte_199F1F )
   {
-    word_19C53E = word_199838;
-    word_19C540 = word_199838;
-    if ( word_199838 == -1 )
+    word_19C53E = curBlueprint_199838;
+    word_19C540 = curBlueprint_199838;
+    if ( curBlueprint_199838 == -1 )
     {
       word_19C540 = planets_1930D4[players_197F98[currentPlayer_19999C].homePlayerId].star;
       if ( g_orion150 )   /* 1.50 094DC8: sub_1E347B */

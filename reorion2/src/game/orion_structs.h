@@ -767,7 +767,7 @@ typedef struct {
     int16_t shieldSpace;             // +21
     uint8_t unknown23[4];            // +23
     int16_t drive;                   // +27
-    uint8_t unknown29[2];            // +29
+    int16_t mapSpeed;                // +29
     int16_t driveCost;               // +31
     int16_t driveSpace;              // +33
     uint8_t unknown35[2];            // +35
@@ -794,11 +794,12 @@ typedef struct {
     int32_t space;                   // +233
     int32_t usedSpace;               // +237
     int32_t cost;                    // +241
-    uint8_t unknown245;              // +245
+    uint8_t helpChanged;             // +245 the help areas have to be made again
     int16_t weaponTotal;             // +246
     int16_t specialTotal;            // +248
-    uint8_t unknown250[41];          // +250
-    int16_t unknown291;              // +291
+    uint8_t listAvailable[40];       // +250 of the open list
+    uint8_t listFirst;               // +290 the first row seen
+    int16_t listThumb;               // +291 the place of the scroll bar
 } type_ship_design_state;            // 293 B
 
 /* dword_1975C4; layout from the access widths */

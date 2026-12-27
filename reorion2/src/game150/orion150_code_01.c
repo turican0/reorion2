@@ -179,7 +179,7 @@ int sub_1E01B0(int a1, int a2)
 
   v3 = HIWORD(dword_19999A);
   HIWORD(dword_19999A) = a1;
-  result = sub_6B577(a1, a2);
+  result = CalcShipDesignCost_6B577(a1, a2);
   HIWORD(dword_19999A) = v3;
   return result;
 }
@@ -1271,7 +1271,7 @@ int sub_1E0A09(int a1, int a2, int a3)
 {
   a1 = (int16_t)a1;
   a2 = (char)a2;
-  return sub_6E60E(*(_WORD *)(2 * *(uint8_t *)(*(_DWORD *)(a3 - 40) + 16) + ((int)(intptr_t)(dseg + 0x70ED))), a1, a2);
+  return ReduceSpaceByLevel_6E60E(*(_WORD *)(2 * *(uint8_t *)(*(_DWORD *)(a3 - 40) + 16) + ((int)(intptr_t)(dseg + 0x70ED))), a1, a2);
 }
 
 //----- (001E0A21) --------------------------------------------------------
@@ -1440,7 +1440,7 @@ void sub_1E0AB0(int a1, int a2)
   v7 = SetFontStyle_120BB5(2, a2 + 42);
   while ( 1 )
   {
-    LOWORD(v7) = (uint8_t)byte_199EF5;
+    LOWORD(v7) = (uint8_t)weaponRowOffset_199EF5;
     v8 = v7 + *(_DWORD *)(a2 + 102);
     v9 = *(int16_t *)(a2 + 102);
     *(_DWORD *)(a2 + 122) = v8;
@@ -1546,10 +1546,10 @@ void sub_1E0AB0(int a1, int a2)
     ++*(_DWORD *)(a2 + 102);
     if ( *(int16_t *)(a2 + 102) >= 8 )
     {
-      if ( *(_BYTE *)(a2 + 134) && 8 - (uint8_t)byte_199EED > 0 )
+      if ( *(_BYTE *)(a2 + 134) && 8 - (uint8_t)designWeaponCount_199EED > 0 )
       {
-        if ( 8 - (uint8_t)byte_199EED > 1 )
-          *(_DWORD *)(a2 + 110) = (127 - *(int16_t *)(a2 + 114) * (uint8_t)byte_199EED) / 2
+        if ( 8 - (uint8_t)designWeaponCount_199EED > 1 )
+          *(_DWORD *)(a2 + 110) = (127 - *(int16_t *)(a2 + 114) * (uint8_t)designWeaponCount_199EED) / 2
                                 - 14
                                 + *(int16_t *)(a2 + 110);
         if ( CanAddWeapon_6E571() )
@@ -1563,7 +1563,7 @@ void sub_1E0AB0(int a1, int a2)
           qmemcpy((void *)(a2 + 70), BuildColorRamp_8E5C5(2u, 73, 77), 8u);
           SetFontStyle_120BB5(2, a2 + 70);
           SetBlinkingFont_6E240(2, 2);
-          if ( dword_19B9A4 > 0 )
+          if ( designFreeSpace_19B9A4 > 0 )
             v33 = 24;
           else
             v33 = 26;
@@ -1587,7 +1587,7 @@ void sub_1E0AB0(int a1, int a2)
       SetFontStyle_120BB5(2, a2 + 42);
       while ( 1 )
       {
-        v38 = v37 + (uint8_t)byte_199EF4;
+        v38 = v37 + (uint8_t)specialRowOffset_199EF4;
         if ( word_1999BC == v37 + 2000 && *(int16_t *)(((int)(intptr_t)shipDesignState_1927A8) + 2 * v38 + 181) > 0 )
         {
           SetFontStyle_120BB5(2, a2 + 42);
@@ -1612,10 +1612,10 @@ void sub_1E0AB0(int a1, int a2)
         }
         if ( ++v37 >= 8 )
         {
-          if ( *(_BYTE *)(a2 + 130) && 8 - (uint8_t)byte_199EF3 > 0 )
+          if ( *(_BYTE *)(a2 + 130) && 8 - (uint8_t)designSpecialCount_199EF3 > 0 )
           {
-            if ( 8 - (uint8_t)byte_199EF3 > 1 )
-              *(_DWORD *)(a2 + 118) = (125 - (uint8_t)byte_199EF3 * *(int16_t *)(a2 + 126)) / 2
+            if ( 8 - (uint8_t)designSpecialCount_199EF3 > 1 )
+              *(_DWORD *)(a2 + 118) = (125 - (uint8_t)designSpecialCount_199EF3 * *(int16_t *)(a2 + 126)) / 2
                                     - 14
                                     + *(int16_t *)(a2 + 118);
             CanAddSpecial_6E42E();
@@ -1630,7 +1630,7 @@ void sub_1E0AB0(int a1, int a2)
               qmemcpy((void *)(a2 + 78), BuildColorRamp_8E5C5(2u, 73, 78), 8u);
               SetFontStyle_120BB5(2, a2 + 78);
               SetBlinkingFont_6E240(2, 2);
-              if ( dword_19B9A4 > 0 )
+              if ( designFreeSpace_19B9A4 > 0 )
                 v43 = 25;
               else
                 v43 = 27;
@@ -1656,7 +1656,7 @@ void sub_1E0AB0(int a1, int a2)
           PrintNumberRight_121153(135, (int16_t)v47, v49, 0);
           v50 = GetHString_7A990(0x63u);
           Print_1212B3(163, v47, v50);
-          PrintNumberRight_121153(352, (int16_t)v47, dword_19B9A4, 0);
+          PrintNumberRight_121153(352, (int16_t)v47, designFreeSpace_19B9A4, 0);
           JUMPOUT(0x6C081);
         }
       }
@@ -1674,11 +1674,11 @@ void sub_1E0AB0(int a1, int a2)
 // 19269C: using guessed type int dword_19269C[39];
 // 19999A: using guessed type int dword_19999A;
 // 1999BC: using guessed type int16_t word_1999BC;
-// 199EED: using guessed type char byte_199EED;
-// 199EF3: using guessed type char byte_199EF3;
-// 199EF4: using guessed type char byte_199EF4;
-// 199EF5: using guessed type char byte_199EF5;
-// 19B9A4: using guessed type int dword_19B9A4;
+// 199EED: using guessed type char designWeaponCount_199EED;
+// 199EF3: using guessed type char designSpecialCount_199EF3;
+// 199EF4: using guessed type char specialRowOffset_199EF4;
+// 199EF5: using guessed type char weaponRowOffset_199EF5;
+// 19B9A4: using guessed type int designFreeSpace_19B9A4;
 // 23E20C: using guessed type uint8_t byte_23E20C[2];
 
 //----- (001E0ADF) --------------------------------------------------------
@@ -3004,7 +3004,7 @@ void sub_1E0FFA(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
   LODWORD(v9) = *(char *)(361 * curColony_19F7A8 + ((int)(intptr_t)colonies_192B18));
   *(_DWORD *)(a5 - 8) = 3753 * v9;
   v11 = *(int16_t *)(a5 - 4);
-  LOWORD(v9) = sub_6B577(v9, *(_DWORD *)(a5 - 8) + ((int)(intptr_t)players_197F98) + 1301);
+  LOWORD(v9) = CalcShipDesignCost_6B577(v9, *(_DWORD *)(a5 - 8) + ((int)(intptr_t)players_197F98) + 1301);
   *(_WORD *)(129 * a7 + ((int)(intptr_t)ships_197F9C) + 94) = sub_1E05D8((int16_t)v9, v10, a5, v11);
   sub_1E1019();
   JUMPOUT(0xAFDE3);

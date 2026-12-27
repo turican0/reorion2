@@ -3296,7 +3296,7 @@ LABEL_115:
       if ( byte_199F1F )
       {
         /* PORT (vlna 130): asm 0x86E39 `call sub_85BDD` -> loc_86E3E
-           `mov word_191838, ax` - navratova hodnota jde do `word_199838`, coz je
+           `mov word_191838, ax` - navratova hodnota jde do `curBlueprint_199838`, coz je
            soustava, kterou ukaze obrazovka LEADERS (nastavuje se currentScreen_199A08 = 29).
            IDA ji zahodila a nechala `v40` neinicializovanou ("variable v40 is
            possibly undefined"); vychazela z ni 0, takze LEADERS ukazovaly "Orion"
@@ -3312,7 +3312,7 @@ LABEL_115:
       {
         v40 = sub_85AEC();
       }
-      word_199838 = v40;
+      curBlueprint_199838 = v40;
       byte_19C19D = 0;
       currentScreen_199A08 = 29;
       returnScreen_199A10 = 0;
@@ -5734,7 +5734,7 @@ void ChooseStarOnMap_8AB6D()
   v0 = (int16_t *)AddHiddenField_11438B(0, 0, 639, 479, byte_1797E2, 0);
   AssignAutoFunction_1191CA(DrawChooseStarOnMap_8AF4E, 2);
   word_199836 = -1;
-  word_199838 = -1;
+  curBlueprint_199838 = -1;
   SetPageOff_124D41();
   DrawMainScreenFrame_84A95(0);
   MarkPaletteChanged_1318D4(0, 255);
@@ -5877,7 +5877,7 @@ void DrawChooseStarOnMap_8AF4E(void)
   DrawMainMapArea_8440E();
   SetWindow_128AB6(22, 22, 527, 421);
   EnableClipping_12B634();
-  byte_199F09 = word_199838;
+  byte_199F09 = curBlueprint_199838;
   if ( v12 > -1 )
   {
     sub_86076(v12);
@@ -5887,16 +5887,16 @@ void DrawChooseStarOnMap_8AF4E(void)
       if ( word_190208[i] == word_1999BC && (_WORD)i != (_WORD)v12 )
       {
         v14 = 1;
-        word_199838 = i;
+        curBlueprint_199838 = i;
       }
-      if ( word_199838 > -1 && v12 != word_199838 && byte_199F09 == word_199838 )
+      if ( curBlueprint_199838 > -1 && v12 != curBlueprint_199838 && byte_199F09 == curBlueprint_199838 )
       {
         v1 = v12;
         GetStarMapPosition_85B93(v12, &v8, &v9);
-        GetStarMapPosition_85B93(word_199838, &v13, &v10);
-        v2 = CalcStarDistance_EBEB7(v1, word_199838);   /* wave 182: result was dropped */
+        GetStarMapPosition_85B93(curBlueprint_199838, &v13, &v10);
+        v2 = CalcStarDistance_EBEB7(v1, curBlueprint_199838);   /* wave 182: result was dropped */
         v3 = v2;
-        if ( (uint16_t)GetBit_1276F0(stars_19306C[v1].blackHoleBlocks, word_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
+        if ( (uint16_t)GetBit_1276F0(stars_19306C[v1].blackHoleBlocks, curBlueprint_199838) && !g_orion150 )   /* 1.50 8B06E: jmp */
         {
           SetFontEffectColors_120DED(0, 0);
           SetFontStyleOutline_120D79(2, v7);

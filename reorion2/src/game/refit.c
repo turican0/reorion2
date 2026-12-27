@@ -693,7 +693,7 @@ int QuickRefitPopup_C1E74(int16_t *a1, _WORD *a2)
       if ( ships_197F9C[word_19FA26].design.size == *((uint8_t*)v19 + v18 + 822) )
       {
         Hook150_1E10DC((uint8_t*)v19 + 1301, (uint8_t*)v19 + v18 + 806, 0x63u);   /* 1.50 0C1F25 */
-        word_199838 = 5;
+        curBlueprint_199838 = 5;
         word_1830D0 = 1;
         return -3;   /* wave 184: C1F3C mov eax, 0FFFFFFFDh */
       }

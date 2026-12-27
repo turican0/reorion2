@@ -978,7 +978,7 @@ static int16_t AddPicks_5FE14(
 
       if ( player->techs[tech] != 3 || !DeviceAllowed_5FD8C(design, item) || player->traits[28] && item == 31 )
         continue;
-      deviceSpace = sub_6E60E(
+      deviceSpace = ReduceSpaceByLevel_6E60E(
                       specialDevices_17EEE0[item].space[design->size],
                       TechLevel_6E70A(playerId, tech),
                       sub_6F11C(tech));
@@ -1587,7 +1587,7 @@ int16_t sub_616A5(int16_t playerId, type_ship_design *design, int16_t size)
   if ( kind == 7 && player->techs[63] == 3 )
   {
     SetBit_127712(design->specials, 11u);
-    space -= sub_6E60E(
+    space -= ReduceSpaceByLevel_6E60E(
                specialDevices_17EEE0[11].space[g_orion150 ? design->size : 0],   /* 1.50 618E8: sub_1E0A09 */
                CountKnownTechPrereqs_6D048(playerId, 63),
                sub_6F11C(63));

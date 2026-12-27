@@ -1779,16 +1779,16 @@ unsigned int Hook150_1E10BF(uint8_t *a1, unsigned int a2)
 }
 
 //----- (001E01B0) --------------------------------------------------------
-/* currentPlayer_19999C = ax during sub_6B577 */
+/* currentPlayer_19999C = ax during CalcShipDesignCost_6B577 */
 int Hook150_1E01B0(int a1, type_ship_design *design)
 {
   int16_t w = currentPlayer_19999C;
   int r;
 
   if ( !g_orion150 )
-    return sub_6B577(a1, design);
+    return CalcShipDesignCost_6B577(a1, design);
   currentPlayer_19999C = (int16_t)a1;
-  r = sub_6B577(a1, design);
+  r = CalcShipDesignCost_6B577(a1, design);
   currentPlayer_19999C = w;
   return r;
 }
@@ -2223,7 +2223,7 @@ int Hook150_1E1307(char *name, char *mode)
 }
 
 //----- (001E415C) --------------------------------------------------------
-/* 6A890: byte 23F0B3 -> movzx sub_77C78(eax, word [ebp-18h] = a2 of sub_6A7C8) instead of GetBestComputer_5680D */
+/* 6A890: byte 23F0B3 -> movzx sub_77C78(eax, word [ebp-18h] = a2 of LoadBlueprint_6A7C8) instead of GetBestComputer_5680D */
 int Hook150_1E415C(int a1, int a2)
 {
   if ( g_orion150 && *ESEG150(0x23F0B3) )
@@ -2250,11 +2250,11 @@ char *Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 }
 
 //----- (001E096A) --------------------------------------------------------
-/* 6B72E: pusha / sub_6E8DA(word [ebp+7Ah] = v23 of sub_6B577) / popa / call CalcSpeedByLoad_6B86A */
+/* 6B72E: pusha / UpdateDesign_6E8DA(word [ebp+7Ah] = v23 of CalcShipDesignCost_6B577) / popa / call CalcSpeedByLoad_6B86A */
 void Hook150_1E096A(int v23)
 {
   if ( g_orion150 )
-    sub_6E8DA((int16_t)v23);
+    UpdateDesign_6E8DA((int16_t)v23);
 }
 
 //----- (001E3719) --------------------------------------------------------

@@ -1389,7 +1389,6 @@ char* dword_1AA2F8;   /* was an int dseg slot */
 char* dword_1AA330;   /* was an int dseg slot */
 char* dword_1AA338;   /* was an int dseg slot */
 char* dword_19A2C8;   /* was an int dseg slot */
-_WORD* dword_192788;   /* was an int dseg slot */
 int16_t* dword_19B874;   /* was an int dseg slot */
 PoolMemType* animBuffer_1BC324;   /* was an int dseg slot */
 uint8_t* combatMonsters_1AA3E4;   /* was an int dseg slot */
@@ -1496,6 +1495,46 @@ type_rec_19C598* dword_19C598;   /* was an int dseg slot */
 type_rec_19C038* dword_19C038;   /* was an int dseg slot */
 type_rec_19C044* dword_19C044;   /* was an int dseg slot */
 type_rec_1975C4* dword_1975C4;   /* was an int dseg slot */
+/* the pictures of the design screen, were int dseg slots */
+type_flic_header *designBackground_1927F4;
+type_flic_header *prevPictureButton_192810;
+type_flic_header *nextPictureButton_1927D0;
+type_flic_header *designClearButton_1927E8;
+type_flic_header *designCancelButton_1927F0;
+type_flic_header *designAcceptButton_1927E4;
+type_flic_header *sizeButtons_18B248[6];
+type_flic_header *sizeButtonsOff_18B230[6];
+type_flic_header *designAcceptButtonOff_19B9A0;
+type_flic_header *plusButton_1927F8;
+type_flic_header *minusButton_1927EC;
+type_flic_header *listUpButton_192800;
+type_flic_header *listDownButton_192760;
+type_flic_header *plusButtonOff_19B9A8;
+type_flic_header *minusButtonOff_19B99C;
+type_flic_header *listUpButtonOff_192784;
+type_flic_header *listDownButtonOff_1927A4;
+type_flic_header *weaponScrollFrame_1927A0;
+type_flic_header *beamsButton_1927D4;
+type_flic_header *missilesButton_192808;
+type_flic_header *bombsButton_1927CC;
+type_flic_header *specialsButton_1927DC;
+type_flic_header *weaponCancelButton_192804;
+type_flic_header *weaponAcceptButton_1927D8;
+type_flic_header *weaponPopupTop_1927C4;
+type_flic_header *weaponPopupMiddle_19280C;
+type_flic_header *weaponPopupBottom_1927C8;
+type_flic_header *weaponMarker_1927FC;
+type_flic_header *arcFrame_1927E0;
+type_flic_header *arcPictures_19278C[5];
+type_flic_header *arcButtons_1927B0[5];
+type_flic_header *ammoButtons_192764[5];
+type_flic_header *modsFrame_192778;
+type_flic_header *modButtons_18B260[18];
+type_flic_header *listScrollFrame_192698;
+type_flic_header *listPopupTop_19275C;
+type_flic_header *listPopupMiddle_192780;
+type_flic_header *listPopupBottom_19277C;
+type_flic_header *listCancelButton_192788;
 type_ship_design_state* shipDesignState_1927A8;   /* was an int dseg slot */
 type_score_screen_state* scoreScreenState_19C7C0;   /* was an int dseg slot */
 type_net_screen_state* netScreenState_192680;   /* was an int dseg slot */

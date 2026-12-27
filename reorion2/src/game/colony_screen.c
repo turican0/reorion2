@@ -5162,7 +5162,7 @@ char sub_BFDEE(_WORD *a1)
     if ( (int16_t)*v3 == word_182AF1 )
     {
       word_199836 = 1;
-      word_199838 = curColonyStar_19F7B8;
+      curBlueprint_199838 = curColonyStar_19F7B8;
       v5 = currentScreen_199A08;
       currentScreen_199A08 = 29;
 LABEL_7:
