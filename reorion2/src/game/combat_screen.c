@@ -912,7 +912,7 @@ int sub_2E2CD(int a1, int a2)
     v4 = v51;
     result = 11 * (int16_t)v51 + 313 * curCombatUnit_1998F8 + ((int)(intptr_t)combatUnits_192864);
     v49 = 11 * (int16_t)v51;
-    if ( !combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown0 )
+    if ( !combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].weapon )
       goto LABEL_103;
     v52 = combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown3;
     if ( (uint16_t)sub_42ABF(curCombatUnit_1998F8) )
@@ -968,10 +968,10 @@ LABEL_8:
       v6 = 2;
 LABEL_23:
     v14 = &combatUnits_192864[curCombatUnit_1998F8];
-    if ( (weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 1
-       || weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 3
-       || weaponTypes_17F803[v14->weapons[(int16_t)v51].unknown0].type == 4)
-      && !(uint16_t)combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown6
+    if ( (weaponTypes_17F803[v14->weapons[(int16_t)v51].weapon].type == 1
+       || weaponTypes_17F803[v14->weapons[(int16_t)v51].weapon].type == 3
+       || weaponTypes_17F803[v14->weapons[(int16_t)v51].weapon].type == 4)
+      && !(uint16_t)combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].shots
       || (v15 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51, weaponTypes_17F803[*(int16_t *)(v15 + 82)].type == 2)
       && *(int16_t *)(v15 + 88) > 0
       || (v16 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51, !*(_BYTE *)(v16 + 91))
@@ -1038,9 +1038,9 @@ LABEL_43:
 LABEL_49:
     v24 = &combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51];
     if ( v24->unknown9 == 1 )
-      v25 = WEAPON_NAME(0x7803, v24->unknown0);
+      v25 = WEAPON_NAME(0x7803, v24->weapon);
     else
-      v25 = WEAPON_NAME(0x7807, v24->unknown0);
+      v25 = WEAPON_NAME(0x7807, v24->weapon);
     v26 = (char *)v44 - 1;   /* vlna 124: cil je sousedni buffer v44, ne &v43 */
     do
       ++v26;
@@ -1078,7 +1078,7 @@ LABEL_62:
       while ( *v30 );
       strcpy(v30, asc_178C54);
       v31 = v45;
-      itoa(combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].unknown6, v45, 10, v6);
+      itoa(combatUnits_192864[curCombatUnit_1998F8].weapons[(int16_t)v51].shots, v45, 10, v6);
       goto LABEL_99;
     }
     if ( weaponTypes_17F803[*(int16_t *)(v29 + 82)].type != 2 )
@@ -5385,7 +5385,7 @@ LABEL_72:
           }
         }
         v27 = &combatUnits_192864[a1].weapons[a4];
-        if ( (uint16_t)v27->unknown0 == 37 )
+        if ( (uint16_t)v27->weapon == 37 )
         {
           v28 = v27->workingCount;
           if ( v28 != v58 )
@@ -6681,7 +6681,7 @@ int16_t sub_36C9C( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
       while ( v8 < 8 );
       for ( i = 0; i < 8 && combatMissiles_192B14[v31].weapon > 0; ++i )
       {
-        v11 = combatUnits_192864[a1].weapons[i].unknown0;
+        v11 = combatUnits_192864[a1].weapons[i].weapon;
         v35 = v11 == 13;
         v12 = (int16_t)v23[i];
         if ( g_orion150 )   /* 1.50 36D60: call sub_1E2502 - sub_27F9F is not called, eax stays a1; v12 == -1 jumps to the
@@ -6876,7 +6876,7 @@ int sub_37173( int16_t a1)
   while ( 1 )
   {
     v3 = 11 * v2 + ((int)(intptr_t)combatUnits_192864) + 313 * a1;
-    v4 = combatUnits_192864[a1].weapons[v2].unknown0;
+    v4 = combatUnits_192864[a1].weapons[v2].weapon;
     if ( v4 > 0
       && !(int8_t)weaponTypes_17F803[v4].type
       && (*(_BYTE *)(v3 + 86) & 2) == 0

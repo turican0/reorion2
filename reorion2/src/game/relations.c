@@ -37,11 +37,11 @@ static int AddGuardianWeapons(type_combat_unit *unit, int slot, int16_t weapon, 
     type_combat_weapon *w = &unit->weapons[slot++];
 
     inSlot = count > 99 ? 99 : count;
-    w->unknown0 = weapon;
+    w->weapon = weapon;
     w->workingCount = inSlot;
     w->unknown3 = 15;
-    w->unknown4 = mods;
-    w->unknown6 = -1;
+    w->mods = mods;
+    w->shots = -1;
     w->unknown8 = 1;
     w->unknown9 = inSlot;
     count -= inSlot;

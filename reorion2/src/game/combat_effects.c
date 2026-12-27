@@ -457,7 +457,7 @@ int16_t sub_38B5E(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, in
                     v66 = sub_3A6CA(v61, i);
                     v29 = &combatUnits_192864[v61];
                     *((_BYTE *)v11 + 9) = 0;
-                    --v29->weapons[v13].unknown6;
+                    --v29->weapons[v13].shots;
                     break;
                   case 5:
                     v13 = a4;
@@ -1139,8 +1139,8 @@ int16_t sub_39F1D( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a5)
   int16_t v12; // [esp+0h] [ebp-8h]
 
   v6 = &combatUnits_192864[a2].weapons[a1];
-  v12 = v6->unknown4;
-  v7 = v6->unknown0;
+  v12 = v6->mods;
+  v7 = v6->weapon;
   if ( g_orion150 && v7 == 39 && (int8_t)combatUnits_192864[a2].unknown66 == a3 )   /* 1.50 039F41: sub_1E0DD1 */
     return 0;
   if ( a5 )
@@ -3505,9 +3505,9 @@ static void LandFighters(const type_combat_missile *m)
 
   for ( int i = 0; left && i < 8; ++i, ++bay )
   {
-    if ( bay->unknown0 != m->weapon || bay->unknown6 )
+    if ( bay->weapon != m->weapon || bay->shots )
       continue;
-    bay->unknown6 = 1;
+    bay->shots = 1;
     bay->unknown9 = 0;
     if ( bay->workingCount > left )
     {

@@ -165,8 +165,8 @@ int16_t sub_289C4( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
   int16_t v24; // [esp+38h] [ebp-4h]
 
   v5 = &combatUnits_192864[a1].weapons[a2];
-  v6 = v5->unknown0;
-  v7 = v5->unknown4;
+  v6 = v5->weapon;
+  v7 = v5->mods;
   v23 = v5->workingCount;
   v8 = 0;
   v22 = weaponTypes_17F803[v6].type;
@@ -191,7 +191,7 @@ int16_t sub_289C4( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5)
     {
       v11 = &combatUnits_192864[a1].weapons[a2];
       if ( (v21 & v11->unknown3) != 0
-        && (v22 != 2 && (uint16_t)v11->unknown6 || v22 == 2 && !(uint16_t)combatUnits_192864[a1].weapons[a2].unknown6) )
+        && (v22 != 2 && (uint16_t)v11->shots || v22 == 2 && !(uint16_t)combatUnits_192864[a1].weapons[a2].shots) )
       {
         if ( (uint16_t)sub_39F1D(a2, a1, a3, a4, v24) )
           v23 = combatUnits_192864[a1].weapons[a2].unknown9;
@@ -511,8 +511,8 @@ int sub_290DA( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16
     sub_39434(
       a1,
       a5,
-      combatUnits_192864[a1].weapons[a2].unknown4,
-      combatUnits_192864[a1].weapons[a2].unknown0,
+      combatUnits_192864[a1].weapons[a2].mods,
+      combatUnits_192864[a1].weapons[a2].weapon,
       &v31,
       &v33);
     v13 = 40 - v31;
@@ -660,7 +660,7 @@ int16_t sub_294DF( int16_t a1)
   for ( i = 0; i < 8 && result == 1; ++i )
   {
     slot = &combatUnits_192864[a1].weapons[i];
-    weapon = slot->unknown0;
+    weapon = slot->weapon;
     if ( !weapon || !slot->workingCount )
       continue;
     switch ( weaponTypes_17F803[weapon].type )
@@ -670,21 +670,21 @@ int16_t sub_294DF( int16_t a1)
         result = 0;
         break;
       case 1:
-        if ( slot->unknown6 > 0 )
+        if ( slot->shots > 0 )
           result = 0;
         break;
       case 3:
-        if ( slot->unknown6 > 0 && combatUnits_192864[a1].owner == combatAttacker_1998AC )
+        if ( slot->shots > 0 && combatUnits_192864[a1].owner == combatAttacker_1998AC )
           result = 0;
         break;
       case 4:
-        if ( slot->unknown6 > 0 )
+        if ( slot->shots > 0 )
           result = 0;
         else
           result = (uint16_t)sub_29480(a1) == 0;
         break;
       case 5:
-        if ( weapon != 33 || slot->unknown6 > 0 )
+        if ( weapon != 33 || slot->shots > 0 )
           result = 0;
         break;
       default:
@@ -1184,7 +1184,7 @@ int sub_2A239( int16_t a1, int16_t a2, int16_t a3)
   {
     v6 = sub_289C4(v16, i, a1, 0, v20);
     v7 = v6;
-    if ( a1 && weaponTypes_17F803[combatUnits_192864[v16].weapons[i].unknown0].type == 4 )
+    if ( a1 && weaponTypes_17F803[combatUnits_192864[v16].weapons[i].weapon].type == 4 )
       v7 = 2 * v6;
     v17 += v7;
     if ( !combatUnits_192864[a1].captured )
@@ -1317,7 +1317,7 @@ int8_t sub_2A545( int16_t a1, int16_t a2)
   /* damage of the unit's weapons at range 1, 5 and 12 */
   for ( k = 0; k < 8; ++k )
   {
-    weapon = combatUnits_192864[a1].weapons[k].unknown0;
+    weapon = combatUnits_192864[a1].weapons[k].weapon;
     if ( !weapon )
       continue;
     switch ( weaponTypes_17F803[weapon].type )
@@ -1622,15 +1622,15 @@ int16_t sub_2ACF9( int16_t a1, int16_t a2, int a3, int *a4, int a5)
       v16 = 0;
       for ( i = 0; i < 8 && !v16; ++i )
       {
-        if ( combatUnits_192864[a1].weapons[i].unknown0 )
+        if ( combatUnits_192864[a1].weapons[i].weapon )
         {
           v8 = sub_32A20(a1, a5);
           v14 = sub_32AD1(v8);
-          v15 = weaponTypes_17F803[combatUnits_192864[a1].weapons[i].unknown0].type;
+          v15 = weaponTypes_17F803[combatUnits_192864[a1].weapons[i].weapon].type;
           if ( sub_4584C(a1, i)
             && combatUnits_192864[a1].weapons[i].unknown9
             && (v14 & combatUnits_192864[a1].weapons[i].unknown3) != 0
-            && (v15 != 2 && combatUnits_192864[a1].weapons[i].unknown6 || v15 == 2 && !combatUnits_192864[a1].weapons[i].unknown6) )
+            && (v15 != 2 && combatUnits_192864[a1].weapons[i].shots || v15 == 2 && !combatUnits_192864[a1].weapons[i].shots) )
           {
             if ( (uint16_t)sub_39F1D(i, a1, a5, 0, 0) )
               v16 = 1;
@@ -1802,325 +1802,145 @@ int16_t sub_2B09E( int16_t a1, int16_t a2)
 
 
 //----- (0002B191) --------------------------------------------------------
-int16_t sub_2B191( int16_t a1, int a2)
-{
-  int16_t result; // eax
+/* the weapons the computer player counts against missiles and fighters: 0 - 3 missiles, 4 - 6 fighters */
+enum { NUM_AI_WEAPON_GROUPS = 10, FIRST_AI_FIGHTER_GROUP = 4, LAST_AI_FIGHTER_GROUP = 6 };
+static const uint8_t aiWeaponGroups[NUM_AI_WEAPON_GROUPS] = { 14, 15, 16, 17, 29, 30, 31, 18, 20, 38 };
 
-  switch ( a1 )
-  {
-    case 0:
-      result = 14;
-      break;
-    case 1:
-      result = 15;
-      break;
-    case 2:
-      result = 16;
-      break;
-    case 3:
-      result = 17;
-      break;
-    case 4:
-      result = 29;
-      break;
-    case 5:
-      result = 30;
-      break;
-    case 6:
-      result = 31;
-      break;
-    case 7:
-      result = 18;
-      break;
-    case 8:
-      a2 = 20;
-      goto LABEL_12;
-    case 9:
-      result = 38;
-      break;
-    default:
-LABEL_12:
-      result = a2;
-      break;
-  }
-  return result;
+int16_t sub_2B191(int16_t group)
+{
+  return aiWeaponGroups[group];
 }
 
 
 //----- (0002B1FD) --------------------------------------------------------
-int16_t sub_2B1FD(int16_t a1, _WORD *a2)
+/* adds the working weapons of the player's ships to their groups; returns the number of missiles and fighters */
+static int16_t CountMissileWeapons(int16_t player, int16_t *groups)
 {
-  int16_t v2; // ax
-  int16_t v3; // eax
-  int16_t v4; // bx
-  int16_t i; // dx
-  uint8_t *v6; // eax
-  int16_t v7; // si
-  int v8; // ecx
-  int16_t v8_w; // low word of v8
-  type_combat_weapon *v9; // edi
-  int16_t v10; // si
-  int v11; // edx
-  int v12 = 0; // eax
-  int16_t j; // si
-  int v14; // eax
-  int v15; // ebx
-  int v16; // ecx
-  int v17; // edi
-  int v18; // eax
-  int16_t v19; // ax
-  int v21; // ecx
-  int16_t v22; // bx
-  int64_t v23; // rax
-  int v24; // eax
-  int v25; // edx
-  int16_t v27; // [esp+4h] [ebp-44h]
-  int16_t v28a[11]; // [esp+8h] [ebp-40h] BYREF - v28..v36 of the frame, adjacent (the code indexes them, 2B263 zeroes 16h bytes)
-  int v37; // [esp+20h] [ebp-28h]
-  int16_t v38; // [esp+24h] [ebp-24h]
-  int16_t v39; // [esp+28h] [ebp-20h]
-  int16_t v40; // [esp+2Ch] [ebp-1Ch]
-  int16_t v41; // [esp+30h] [ebp-18h]
-  int16_t v42; // [esp+34h] [ebp-14h]
-  int16_t v43; // [esp+38h] [ebp-10h]
-  int16_t k; // [esp+3Ch] [ebp-Ch]
-  uint16_t v45; // [esp+40h] [ebp-8h]
-  int16_t v46; // [esp+44h] [ebp-4h] BYREF
+  int16_t total = 0;
 
-  v27 = a1;
-  if ( a1 == combatAttacker_1998AC )
-    a1 = combatDefender_19988E;
-  else
-    a1 = combatAttacker_1998AC;
-  v41 = a1;
-  v2 = GetBestShield_5679E(a1);
-  if ( v2 == 7 )
+  for ( int16_t i = 0; i < numCombatUnits_1998C0; ++i )
   {
-    v42 = 100;
+    const type_combat_unit *unit = &combatUnits_192864[i];
+
+    if ( !unit->status && !unit->captured && unit->owner == player )
+    {
+      for ( int w = 0; w < 8; ++w )
+      {
+        const type_combat_weapon *slot = &unit->weapons[w];
+        int type;
+
+        if ( slot->weapon <= 0 || !slot->workingCount )
+          continue;
+        type = weaponTypes_17F803[slot->weapon].type;
+        if ( type != 2 && (type != 1 && type != 4 || slot->shots <= 0) )
+          continue;
+        for ( int g = 0; g < NUM_AI_WEAPON_GROUPS - 1; ++g )
+        {
+          if ( slot->weapon != aiWeaponGroups[g] )
+            continue;
+          groups[g] += g >= FIRST_AI_FIGHTER_GROUP && g <= LAST_AI_FIGHTER_GROUP ? 4 * slot->workingCount : slot->workingCount;
+          if ( g <= LAST_AI_FIGHTER_GROUP )
+            total += slot->workingCount;
+        }
+      }
+    }
+    ServiceAudioTick_FE8BE(0);
+  }
+  return total;
+}
+
+/* the fighters already flying */
+static int16_t CountFlyingFighters(int16_t player, int16_t *groups)
+{
+  int16_t total = 0;
+
+  for ( int m = 0; m < 300; ++m )
+  {
+    const type_combat_missile *missile = &combatMissiles_192B14[m];
+
+    if ( missile->weapon > 0 && weaponTypes_17F803[missile->weapon].type == 4
+      && combatUnits_192864[missile->shooter].owner == player )
+    {
+      for ( int g = FIRST_AI_FIGHTER_GROUP; g <= LAST_AI_FIGHTER_GROUP; ++g )
+      {
+        if ( missile->weapon == aiWeaponGroups[g] )
+        {
+          groups[g] += missile->count;
+          total += missile->count;
+        }
+      }
+    }
+    ServiceAudioTick_FE8BE(0);
+  }
+  return total;
+}
+
+/* the damage the missiles, fighters and torpedoes of the player can do;
+   *beamDamage = the damage of the enemy beams which are not needed to shoot them down */
+int16_t sub_2B1FD(int16_t player, int16_t *beamDamage)
+{
+  int16_t enemy = player == combatAttacker_1998AC ? combatDefender_19988E : combatAttacker_1998AC;
+  int16_t bestShield = GetBestShield_5679E(enemy);
+  int16_t shieldStrength = bestShield == 7 ? 100 : shieldTypes_17F6A1[bestShield].strength;
+  int16_t groups[NUM_AI_WEAPON_GROUPS] = { 0 };
+  int16_t total;
+  int16_t result = 0;
+
+  *beamDamage = 0;
+  total = CountMissileWeapons(player, groups);
+  total += CountFlyingFighters(player, groups);
+  if ( total <= 0 )
+  {
+    *beamDamage = sub_2BA5E(enemy);
   }
   else
   {
-    v3 = 59 * v2;
-    v3 = shieldTypes_17F6A1[v2].strength;
-    v42 = v3;
+    /* the enemy beams shoot down one group after another */
+    int16_t g = 0;
+
+    while ( !groups[g] && g <= LAST_AI_FIGHTER_GROUP )
+      ++g;
+    for ( int16_t i = 0; i < numCombatUnits_1998C0 && g <= LAST_AI_FIGHTER_GROUP; ++i )
+    {
+      const type_combat_unit *unit = &combatUnits_192864[i];
+
+      if ( !unit->status && !unit->captured && unit->owner != player )
+      {
+        for ( int16_t w = 0; w < 8 && g <= LAST_AI_FIGHTER_GROUP; ++w )
+        {
+          const type_combat_weapon *slot = &unit->weapons[w];
+          const type_weapon_type *weapon = &weaponTypes_17F803[slot->weapon];
+          int16_t weaponsLeft = 0;
+
+          if ( sub_3A7AA(slot->weapon, slot->mods) && !weapon->type )
+          {
+            weaponsLeft = slot->workingCount;
+            do
+            {
+              groups[g] -= sub_2B7CC(i, w, groups[g], sub_2B191(g), &weaponsLeft, -1);
+              while ( !groups[g] && g <= LAST_AI_FIGHTER_GROUP )
+                ++g;
+            }
+            while ( groups[g] && g <= LAST_AI_FIGHTER_GROUP && weaponsLeft > 0 );
+          }
+          if ( !weapon->type )
+            *beamDamage += weapon->maxDamage * weaponsLeft;
+        }
+      }
+      ServiceAudioTick_FE8BE(0);
+    }
   }
-  v4 = 0;
-  *a2 = 0;
-  v43 = 0;
-  MemClear_127776(v28a, 0x16u);
-  for ( i = 0; ; ++i )
+  for ( int g = 0; g < NUM_AI_WEAPON_GROUPS; ++g )
   {
-    if ( i >= numCombatUnits_1998C0 )
-    {
-      v10 = 0;
-      while ( 1 )
-      {
-        v11 = ((int)(intptr_t)combatMissiles_192B14) + 26 * v10;
-        v12 = combatMissiles_192B14[v10].weapon;
-        if ( combatMissiles_192B14[v10].weapon <= 0
-          || weaponTypes_17F803[(int16_t)v12].type != 4
-          || combatUnits_192864[combatMissiles_192B14[v10].shooter].owner != v27 )
-        {
-          goto LABEL_60;
-        }
-        if ( (uint16_t)v12 >= 0x1Eu )
-          break;
-        if ( (_WORD)v12 == 29 )
-        {
-          v12 = combatMissiles_192B14[v10].count;
-          v28a[4] += v12;
-LABEL_59:
-          v4 += *(_WORD *)(v11 + 15);
-        }
-LABEL_60:
-        ++v10;
-        ServiceAudioTick_FE8BE(v12);
-        if ( v10 >= 300 )
-        {
-          if ( v4 <= 0 )
-          {
-            v11 = (int)a2;
-            *a2 = sub_2BA5E(v41);
-          }
-          else
-          {
-            for ( j = 0; !*(v28a + j) && j <= 6; ++j )
-              ;
-            v38 = 0;
-            v39 = sub_2B191(j, v11);
-            while ( v38 < numCombatUnits_1998C0 && j <= 6 )
-            {
-              v11 = (int)(intptr_t)combatUnits_192864;
-              v14 = ((int)(intptr_t)combatUnits_192864) + 313 * v38;
-              if ( !combatUnits_192864[v38].status && !combatUnits_192864[v38].captured )
-              {
-                v14 = combatUnits_192864[v38].owner;
-                if ( (int16_t)v14 != v27 )
-                {
-                  for ( k = 0; k < 8 && j <= 6; ++k )
-                  {
-                    v15 = 313 * v38;
-                    v16 = 11 * k;
-                    LOWORD(v11) = *(_WORD *)((uint8_t*)combatUnits_192864 + v16 + v15 + 82);
-                    v40 = v11;
-                    v46 = 0;
-                    v17 = (int16_t)v11;
-                    v11 = *(int16_t *)((uint8_t*)combatUnits_192864 + v16 + v15 + 86);
-                    if ( (uint16_t)sub_3A7AA(v17, v11) && !weaponTypes_17F803[v17].type )
-                    {
-                      v18 = v15 + ((int)(intptr_t)combatUnits_192864);
-                      v18 = *((uint8_t*)combatUnits_192864 + v16 + v15 + 84);
-                      v46 = v18;
-                      do
-                      {
-                        v19 = sub_2B7CC(v38, k, *(v28a + j), v39, &v46, -1);
-                        *(v28a + j) -= v19;
-                        while ( !*(v28a + j) && j <= 6 )
-                          ++j;
-                        v11 = j;
-                        v39 = sub_2B191(j, j);
-                      }
-                      while ( *(v28a + j) && j <= 6 && (int16_t)v46 > 0 );
-                    }
-                    v14 = 28 * v40;
-                    if ( !weaponTypes_17F803[v40].type )
-                    {
-                      *a2 += weaponTypes_17F803[v40].maxDamage * v46;
-                    }
-                  }
-                }
-              }
-              ServiceAudioTick_FE8BE(v14);
-              ++v38;
-            }
-          }
-          v21 = v42;
-          v22 = 0;
-          while ( 1 )
-          {
-            if ( (_WORD)v42 == 100 )
-            {
-              v23 = weaponTypes_17F803[sub_2B191(v22, v11)].maxDamage;
-              v24 = v23 / 4;
-              v25 = *(v28a + v22);
-            }
-            else
-            {
-              if ( weaponTypes_17F803[sub_2B191(v22, v22)].maxDamage - v21 <= 0 )
-                v25 = 0;
-              else
-                v25 = weaponTypes_17F803[sub_2B191(v22, v22)].maxDamage - v21;
-              v24 = *(v28a + v22);
-            }
-            v11 = v24 * v25;
-            v43 = v11 + v43;
-            if ( ++v22 > 9 )
-              return v43;   /* wave 184: 2B7C4 mov eax, [var_10] */
-          }
-        }
-      }
-      if ( (uint16_t)v12 <= 0x1Eu )
-      {
-        v12 = *(_WORD *)(v11 + 15);
-        v28a[5] += v12;
-      }
-      else
-      {
-        if ( (_WORD)v12 != 31 )
-          goto LABEL_60;
-        v12 = *(_WORD *)(v11 + 15);
-        v28a[6] += v12;
-      }
-      goto LABEL_59;
-    }
-    v6 = (uint8_t *)&combatUnits_192864[i];
-    if ( !combatUnits_192864[i].status && !combatUnits_192864[i].captured )
-    {
-      LOWORD(v6) = combatUnits_192864[i].owner;
-      if ( (int16_t)v6 == v27 )
-        break;
-    }
-LABEL_45:
-    ServiceAudioTick_FE8BE(v6);
-  }
-  v6 = 0;
-  while ( 1 )
-  {
-    v8 = 11 * (int16_t)v6;
-    v7 = *(_WORD *)((uint8_t*)combatUnits_192864 + v8 + 313 * i + 82);
-    v37 = v8 + 313 * i + ((int)(intptr_t)combatUnits_192864);
-    v8_w = weaponTypes_17F803[v7].type;
-    v45 = v8_w;
-    if ( v7 <= 0
-      || !*(_BYTE *)(v37 + 84)
-      || (_WORD)v8_w != 1 && (_WORD)v8_w != 2 && (_WORD)v8_w != 4
-      || (v45 != 1 && v45 != 4 || combatUnits_192864[i].weapons[(int16_t)v6].unknown6 <= 0)
-      && v45 != 2 )
-    {
-      goto LABEL_44;
-    }
-    if ( (uint16_t)v7 < 0x12u )
-    {
-      if ( (uint16_t)v7 >= 0xFu )
-      {
-        if ( (uint16_t)v7 <= 0xFu )
-        {
-          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-          v28a[1] += v9->workingCount;
-        }
-        else
-        {
-          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-          if ( (uint16_t)v7 <= 0x10u )
-            v28a[2] += v9->workingCount;
-          else
-            v28a[3] += v9->workingCount;
-        }
-        goto LABEL_43;
-      }
-      if ( v7 == 14 )
-      {
-        v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-        v28a[0] += v9->workingCount;
-LABEL_43:
-        v4 += v9->workingCount;
-      }
-    }
+    int damage = weaponTypes_17F803[sub_2B191(g)].maxDamage;
+
+    if ( shieldStrength == 100 )
+      damage /= 4;
     else
-    {
-      if ( (uint16_t)v7 > 0x12u )
-      {
-        if ( (uint16_t)v7 < 0x1Du )
-        {
-          if ( v7 == 20 )
-            v28a[8] += combatUnits_192864[i].weapons[(int16_t)v6].workingCount;
-          goto LABEL_44;
-        }
-        if ( (uint16_t)v7 <= 0x1Du )
-        {
-          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-          v28a[4] += 4 * v9->workingCount;
-        }
-        else if ( (uint16_t)v7 <= 0x1Eu )
-        {
-          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-          v28a[5] += 4 * v9->workingCount;
-        }
-        else
-        {
-          if ( v7 != 31 )
-            goto LABEL_44;
-          v9 = &combatUnits_192864[i].weapons[(int16_t)v6];
-          v28a[6] += 4 * v9->workingCount;
-        }
-        goto LABEL_43;
-      }
-      v28a[7] += combatUnits_192864[i].weapons[(int16_t)v6].workingCount;
-    }
-LABEL_44:
-    if ( (int16_t)++v6 >= 8 )
-      goto LABEL_45;
+      damage = damage > shieldStrength ? damage - shieldStrength : 0;
+    result += damage * groups[g];
   }
+  return result;
 }
 
 
@@ -2145,8 +1965,8 @@ int16_t sub_2B7CC( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a5, 
   int16_t v25; // [esp+20h] [ebp-4h]
 
   v8 = &combatUnits_192864[a1].weapons[a2];
-  v22 = v8->unknown4;
-  v20 = v8->unknown0;
+  v22 = v8->mods;
+  v20 = v8->weapon;
   if ( a6 <= -1 )
     v25 = 2;
   else
@@ -2230,7 +2050,7 @@ int16_t sub_2BA5E( int16_t a1)
       {
         for ( j = 0; j < 8; ++j )
         {
-          v7 = combatUnits_192864[i].weapons[j].unknown0;
+          v7 = combatUnits_192864[i].weapons[j].weapon;
           v4 = 28 * v7;
           if ( !weaponTypes_17F803[v7].type || v7 == 19 )
           {
@@ -2425,12 +2245,12 @@ int16_t sub_2BE25( int16_t a1)
       {
         for ( j = 0; j < 8; ++j )
         {
-          v6 = combatUnits_192864[i].weapons[j].unknown0;
+          v6 = combatUnits_192864[i].weapons[j].weapon;
           v3 = 28 * v6;
           if ( !weaponTypes_17F803[v6].type || v6 == 19 )
           {
             v7 = 0;
-            if ( (weaponTypes_17F803[combatUnits_192864[i].weapons[j].unknown0].unknown18 & 4) != 0
+            if ( (weaponTypes_17F803[combatUnits_192864[i].weapons[j].weapon].unknown18 & 4) != 0
               || CombatUnitHasWorkingSystem_4B0D3(i, 15)
               || (*((uint8_t*)combatUnits_192864 + 11 * j + 313 * i + 86) & 0x20) != 0 )
             {
@@ -2595,9 +2415,9 @@ int8_t sub_2C43A( int16_t a1)
     v3 = combatAttacker_1998AC;
   if ( sub_2BBA1(a1, v3) )   /* 2C463 */
     return 255;
-  v18 = sub_2B1FD(a1, (_WORD *)&v9);
+  v18 = sub_2B1FD(a1, &v9);
   v7 = sub_2BE25(a1);
-  v_di = sub_2B1FD(v3, (_WORD *)&v6);
+  v_di = sub_2B1FD(v3, &v6);
   v14 = sub_2BA5E(a1);
   v8 = sub_2BA5E(v3);
   v_r = sub_2BE25(v3);   /* 2C4C3 */

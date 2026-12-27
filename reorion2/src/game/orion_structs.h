@@ -539,11 +539,11 @@ typedef struct {
 
 /* combat unit weapon slot; layout from the access widths */
 typedef struct {
-    int16_t unknown0;                // +0
+    int16_t weapon;                // +0
     uint8_t workingCount;                // +2
     uint8_t unknown3;                // +3
-    int16_t unknown4;                // +4
-    int16_t unknown6;                // +6
+    int16_t mods;                // +4
+    int16_t shots;                // +6
     uint8_t unknown8;                // +8
     uint8_t unknown9;                // +9
     uint8_t unknown10;               // +10

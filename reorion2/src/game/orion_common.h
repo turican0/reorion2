@@ -785,8 +785,8 @@ extern _BOOL2 sub_2AED2();
 int16_t sub_2AFA9( int16_t a1, int *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 int16_t sub_2B09E(int16_t a1, int16_t a2);   /* wave 184: returns the target */
 // plna signatura: int sub_2B191( int a1, int a2);
-extern int16_t sub_2B191(int16_t a1, int a2);
-int16_t sub_2B1FD(int16_t a1, _WORD *a2);   /* wave 184: returns var_10 */
+int16_t sub_2B191(int16_t group);
+int16_t sub_2B1FD(int16_t player, int16_t *beamDamage);
 int16_t sub_2B7CC(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a5, int16_t a6);   /* wave 184: returns edi */
 // plna signatura: int16_t sub_2B9E3( int a1, int a2);
 extern int16_t sub_2B9E3(int16_t a1, int16_t a2);
@@ -3916,7 +3916,7 @@ extern int sub_ADD24();
 // plna signatura: void sub_ADD40( int a1, int a2, int a3, int a4, int a5);
 extern void sub_ADD40(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int8_t a5);
 // plna signatura: void sub_ADE18(int a1, int a2, int a3, int a4, int a5);
-extern void sub_ADE18(int16_t a1, int a2, int a3, int16_t a4, int16_t a5);
+void sub_ADE18(int16_t unit, int16_t x, int16_t y, int16_t kind, int16_t strength);
 // plna signatura: int sub_AEC0B( int a1, int di);
 extern int sub_AEC0B(uint16_t a1, int di);
 // plna signatura: void sub_AEC7B( int a1, int a2, int a3, int a4, int a5);

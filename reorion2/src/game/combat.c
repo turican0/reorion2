@@ -1836,10 +1836,10 @@ void sub_42781(int16_t *a1, int16_t a2, type_bombardment *bombing)
         v19 = v18->workingCount;
         v18->unknown8 = 1;
         v18->unknown9 = v19;
-        if ( v18->unknown0 > 0
-          && (g_orion150 ? weaponTypes_17F803[v18->unknown0].type == 2 : weaponTypes_17F803[v18->unknown0].type != 1)   /* 1.50 04295C */
-          && v18->unknown6 > 0 )
-          --v18->unknown6;
+        if ( v18->weapon > 0
+          && (g_orion150 ? weaponTypes_17F803[v18->weapon].type == 2 : weaponTypes_17F803[v18->weapon].type != 1)   /* 1.50 04295C */
+          && v18->shots > 0 )
+          --v18->shots;
       }
     }
     for ( m = 1; m < numCombatUnits_1998C0; ++m )
@@ -2015,7 +2015,7 @@ int sub_42B70( int16_t a1)
     while ( 1 )
     {
       v16 = &combatUnits_192864[a1].weapons[v15];
-      if ( (uint16_t)v16->unknown0 != 32 )
+      if ( (uint16_t)v16->weapon != 32 )
         break;
       if ( v16->workingCount >= v10 )
       {
@@ -2039,21 +2039,21 @@ LABEL_28:
       if ( CombatUnitHasWorkingSystem_4B0D3(a1, 16) )
       {
         v19 = &combatUnits_192864[a1].weapons[v15];
-        if ( !weaponTypes_17F803[v19->unknown0].type && v19->unknown10 != 1 )
+        if ( !weaponTypes_17F803[v19->weapon].type && v19->unknown10 != 1 )
           v19->unknown10 = 2;
       }
       if ( CombatUnitHasWorkingSystem_4B0D3(a1, 12) )
       {
         v20 = &combatUnits_192864[a1].weapons[v15];
-        if ( weaponTypes_17F803[v20->unknown0].type == 1 && v20->unknown10 != 1 )
+        if ( weaponTypes_17F803[v20->weapon].type == 1 && v20->unknown10 != 1 )
           v20->unknown10 = 2;
       }
       result = ((int)(intptr_t)combatUnits_192864) + 313 * a1 + 11 * v15;
-      if ( combatUnits_192864[a1].weapons[v15].unknown0 > 0
-        && weaponTypes_17F803[combatUnits_192864[a1].weapons[v15].unknown0].type == 2
-        && combatUnits_192864[a1].weapons[v15].unknown6 > 0 )
+      if ( combatUnits_192864[a1].weapons[v15].weapon > 0
+        && weaponTypes_17F803[combatUnits_192864[a1].weapons[v15].weapon].type == 2
+        && combatUnits_192864[a1].weapons[v15].shots > 0 )
       {
-        --combatUnits_192864[a1].weapons[v15].unknown6;
+        --combatUnits_192864[a1].weapons[v15].shots;
       }
       if ( ++v15 >= 8 )
         return result;
@@ -2464,7 +2464,7 @@ static void SwitchWeapon(int slot)
 
   if ( (int8_t)--weapon->unknown8 < -1 )
     weapon->unknown8 = 1;
-  if ( weapon->unknown8 != 1 && weapon->unknown0 == 39 && !g_orion150 )   /* 1.50 043889, 04423C: nop */
+  if ( weapon->unknown8 != 1 && weapon->weapon == 39 && !g_orion150 )   /* 1.50 043889, 04423C: nop */
     unit->unknown66 = -1;
 }
 
@@ -3371,7 +3371,7 @@ LABEL_3:
         for ( j = 0; j < 8; ++j )
         {
           v10 = &combatUnits_192864[i].weapons[j];
-          if ( (uint16_t)v10->unknown0 == 39 )
+          if ( (uint16_t)v10->weapon == 39 )
             v12 += v10->workingCount;
         }
       }
@@ -3969,7 +3969,7 @@ void sub_4602A()
   {
     for ( k = v5; k < v5 + 8; ++k )
     {
-      v7 = weaponTypes_17F803[combatUnits_192864[curCombatUnit_1998F8].weapons[(k - v5)].unknown0].tech;
+      v7 = weaponTypes_17F803[combatUnits_192864[curCombatUnit_1998F8].weapons[(k - v5)].weapon].tech;
       word_192C80[5 * k] = v7;
       if ( !v7 )
         word_192C80[5 * k] = -1;
@@ -4472,7 +4472,7 @@ static void AddCombatShips(const int16_t *ships, int count, bool attackers, type
       sub_4954A(ships[i], numCombatUnits_1998C0);
       for ( j = 0; j < 8; ++j )
       {
-        switch ( combatUnits_192864[numCombatUnits_1998C0].weapons[j].unknown0 )
+        switch ( combatUnits_192864[numCombatUnits_1998C0].weapons[j].weapon )
         {
           case 35:
           case 45:
@@ -5614,28 +5614,28 @@ int sub_4954A( int a1, int16_t a2)
   for ( i = 0; i < 8; ++i )
   {
     v15 = &combatUnits_192864[a2].weapons[i];
-    v15->unknown0 = ships_197F9C[v41].design.weapons[i].type;
+    v15->weapon = ships_197F9C[v41].design.weapons[i].type;
     v15->workingCount = ships_197F9C[v41].design.weapons[i].workingCount;
     v15->unknown3 = ships_197F9C[v41].design.weapons[i].arc;
-    v15->unknown4 = ships_197F9C[v41].design.weapons[i].mods;
-    v15->unknown6 = ships_197F9C[v41].design.weapons[i].ammo;
+    v15->mods = ships_197F9C[v41].design.weapons[i].mods;
+    v15->shots = ships_197F9C[v41].design.weapons[i].ammo;
     if ( v15->unknown3 == 16 )
       v15->unknown3 = 15;
     v16 = &combatUnits_192864[a2].weapons[i];
-    v17 = v16->unknown0;
+    v17 = v16->weapon;
     v16->unknown8 = 1;
     v16->unknown9 = v16->workingCount;
     if ( weaponTypes_17F803[v17].type == 2 )
     {
-      v16->unknown6 = 0;
+      v16->shots = 0;
     }
     else if ( weaponTypes_17F803[v17].type != 1 )
     {
-      v16->unknown6 = weaponTypes_17F803[v17].unknown13;
+      v16->shots = weaponTypes_17F803[v17].unknown13;
     }
     v18 = &combatUnits_192864[(int16_t)a2].weapons[i];
-    if ( (uint16_t)v18->unknown0 == 33 )
-      (uint16_t)v18->unknown6 *= v18->workingCount;
+    if ( (uint16_t)v18->weapon == 33 )
+      (uint16_t)v18->shots *= v18->workingCount;
     v19 = 11 * i;
     *((uint8_t *)&combatUnits_192864[(int16_t)a2] + v19 + 92) = 0;
   }
@@ -6322,11 +6322,11 @@ void SetupColonyDefense_4A9E9(int16_t colonyId)
 //----- (0004AA36) --------------------------------------------------------
 static void SetCombatWeapon(type_combat_weapon *slot, int16_t weapon, uint8_t count, int16_t mods, int16_t ammo)
 {
-  slot->unknown0 = weapon;
+  slot->weapon = weapon;
   slot->workingCount = count;
   slot->unknown3 = 15;
-  slot->unknown4 = mods;
-  slot->unknown6 = ammo;
+  slot->mods = mods;
+  slot->shots = ammo;
   slot->unknown8 = 1;
   slot->unknown9 = count;
   slot->unknown10 = 0;
@@ -6451,7 +6451,7 @@ void SetupCombatPlanet_4AA36(int16_t colonyId, int16_t loadPicture)
     unit->damagedSpecials[i] = 0;
   }
   for ( i = 0; i < 8; ++i )
-    unit->weapons[i].unknown0 = 0;
+    unit->weapons[i].weapon = 0;
 
   if ( colony->buildings[27] )
     slot = AddGroundBatteries(unit, colony->owner);
@@ -7069,7 +7069,7 @@ LABEL_4CA8A:
     for ( i = 0; i < 8; ++i )
     {
       v7 = &combatUnits_192864[a1].weapons[i];
-      if ( !weaponTypes_17F803[v7->unknown0].type )
+      if ( !weaponTypes_17F803[v7->weapon].type )
         v7->unknown10 = 1;
     }
   }
@@ -7079,7 +7079,7 @@ LABEL_4CA8A:
     for ( j = 0; j < 8; ++j )
     {
       result = 11 * j + ((int)(intptr_t)combatUnits_192864) + 313 * a1;
-      if ( weaponTypes_17F803[combatUnits_192864[a1].weapons[j].unknown0].type == 1 )
+      if ( weaponTypes_17F803[combatUnits_192864[a1].weapons[j].weapon].type == 1 )
         combatUnits_192864[a1].weapons[j].unknown10 = 1;
     }
   }
