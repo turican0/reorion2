@@ -2910,12 +2910,12 @@ static int16_t PlayLocalUnit(int side, int *done)
   if ( input == word_1998B8 )
   {
     word_1998F4 = -1;
-    sub_4602A();
+    SetCombatScreenHelp_4602A();
   }
   if ( input == word_19989C )
   {
     word_1998F4 = -1;
-    sub_4602A();
+    SetCombatScreenHelp_4602A();
   }
   if ( input == word_1998A0 )
   {
@@ -3828,208 +3828,67 @@ void AddMissileFields_45EA7(void)
 
 
 //----- (0004602A) --------------------------------------------------------
-void sub_4602A()
+/* the areas of the combat panel; the weapon rows show the page of their technology */
+void SetCombatScreenHelp_4602A(void)
 {
-  int16_t v0; // bx
-  int v1; // eax
-  int16_t v2; // bx
-  int v3; // eax
-  int v4; // eax
-  int16_t v5; // bx
-  int16_t k; // si
-  int16_t v7; // dx
-  int16_t v8; // cx
-  int16_t i; // si
-  int v10; // eax
-  int16_t j; // dx
-  int v12; // eax
-  int v13; // eax
-  int16_t v14; // bx
-  int v15; // eax
-  int v16; // eax
-  int v17; // eax
-  int v18; // eax
-  int v19; // eax
-  int v20; // eax
-  int v21; // eax
-  int v22; // eax
+  static const type_help_area buttonAreas[7] = {
+    { 617, 292, 446, 374, 472 }, { 623, 271, 362, 330, 386 }, { 624, 332, 362, 394, 386 }, { 625, 271, 389, 330, 414 },
+    { 626, 333, 389, 394, 414 }, { 627, 271, 418, 330, 441 }, { 628, 333, 418, 394, 441 }
+  };
+  static const type_help_area otherButtonAreas[6] = {
+    { 695, 282, 350, 384, 371 }, { 696, 264, 383, 407, 396 }, { 697, 264, 399, 407, 412 },
+    { 698, 264, 415, 407, 428 }, { 699, 264, 431, 407, 444 }, { 700, 264, 447, 407, 460 }
+  };
+  const type_combat_unit *unit = &combatUnits_192864[curCombatUnit_1998F8];
+  type_help_area *areas = screenHelp_192C80;
+  int16_t count;
+  int16_t shown;
+  int16_t i;
 
   if ( word_199876 == 1 )
   {
-    word_192C80[0] = 617;
-    word_192C82[0] = 292;
-    word_192C84[0] = 446;
-    word_192C86[0] = 374;
-    word_192C88[0] = 472;
-    word_192C8A = 623;
-    word_192C8C = 271;
-    word_192C8E = 362;
-    word_192C90 = 330;
-    word_192C92 = 386;
-    word_192C94 = 624;
-    word_192C96 = 332;
-    word_192C98 = 362;
-    word_192C9A = 394;
-    word_192C9C = 386;
-    word_192C9E = 625;
-    word_192CA0 = 271;
-    word_192CA2 = 389;
-    word_192CA4 = 330;
-    word_192CA6 = 414;
-    word_192CA8 = 626;
-    word_192CAA = 333;
-    word_192CAC = 389;
-    word_192CAE = 394;
-    word_192CB0 = 414;
-    word_192CB2 = 627;
-    word_192CB4 = 271;
-    word_192CB6 = 418;
-    word_192CB8 = 330;
-    word_192CBA = 441;
-    word_192CBC = 628;
-    word_192CBE = 333;
-    word_192CC0 = 418;
-    word_192CC2 = 394;
-    word_192CC4 = 441;
-    v0 = 7;
+    memcpy(areas, buttonAreas, sizeof(buttonAreas));
+    count = 7;
   }
   else
   {
-    word_192C80[0] = 695;
-    word_192C82[0] = 282;
-    word_192C84[0] = 350;
-    word_192C86[0] = 384;
-    word_192C88[0] = 371;
-    word_192C8A = 696;
-    word_192C8C = 264;
-    word_192C8E = 383;
-    word_192C90 = 407;
-    word_192C92 = 396;
-    word_192C94 = 697;
-    word_192C96 = 264;
-    word_192C98 = 399;
-    word_192C9A = 407;
-    word_192C9C = 412;
-    word_192C9E = 698;
-    word_192CA0 = 264;
-    word_192CA2 = 415;
-    word_192CA4 = 407;
-    word_192CA6 = 428;
-    word_192CA8 = 699;
-    word_192CAA = 264;
-    word_192CAC = 431;
-    word_192CAE = 407;
-    word_192CB0 = 444;
-    word_192CB2 = 700;
-    word_192CB4 = 264;
-    word_192CB6 = 447;
-    word_192CB8 = 407;
-    word_192CBA = 460;
-    v0 = 6;
+    memcpy(areas, otherButtonAreas, sizeof(otherButtonAreas));
+    count = 6;
   }
-  v1 = 5 * v0;
-  word_192C80[v1] = 618;
-  word_192C82[v1] = 10;
-  word_192C84[v1] = 360;
-  word_192C86[v1] = 106;
-  v2 = v0 + 1;
-  word_192C88[v1] = 471;
-  v3 = 5 * v2;
-  word_192C82[v3] = 502;
-  word_192C84[v3] = 360;
-  word_192C86[v3] = 626;
-  word_192C88[v3] = 471;
-  ++v2;
-  word_192C80[v3] = (word_1998DA == 1) + 620;
-  v4 = 5 * v2;
-  word_192C80[v4] = 622;
-  word_192C82[v4] = 399;
-  word_192C84[v4] = 360;
-  word_192C86[v4] = 495;
-  v5 = v2 + 1;
-  word_192C88[v4] = 471;
+  SetHelpArea(&areas[count++], 618, 10, 360, 106, 471);
+  SetHelpArea(&areas[count++], word_1998DA == 1 ? 621 : 620, 502, 360, 626, 471);
+  SetHelpArea(&areas[count++], 622, 399, 360, 495, 471);
+  /* 8 rows with the weapons or with the special devices */
   if ( word_1998D6 )
   {
-    v8 = 0;
+    shown = 0;
     for ( i = 0; i < 39; ++i )
     {
-      if ( (uint16_t)GetBit_1276F0(combatUnits_192864[curCombatUnit_1998F8].unknown76, i) == 1 )
-      {
-        v10 = 5 * (v8++ + v5);
-        word_192C80[v10] = specialDevices_17EEE0[i].tech;
-      }
+      if ( (uint16_t)GetBit_1276F0(unit->unknown76, i) == 1 )
+        areas[count + shown++].page = specialDevices_17EEE0[i].tech;
     }
-    for ( j = v5 + v8; j < v5 + v8 + 8; ++j )
-    {
-      v12 = 5 * j;
-      word_192C80[v12] = -1;
-    }
+    for ( i = 0; i < 8; ++i )
+      areas[count + shown + i].page = -1;
   }
   else
   {
-    for ( k = v5; k < v5 + 8; ++k )
+    for ( i = 0; i < 8; ++i )
     {
-      v7 = weaponTypes_17F803[combatUnits_192864[curCombatUnit_1998F8].weapons[(k - v5)].weapon].tech;
-      word_192C80[5 * k] = v7;
-      if ( !v7 )
-        word_192C80[5 * k] = -1;
+      areas[count + i].page = weaponTypes_17F803[unit->weapons[i].weapon].tech;
+      if ( !areas[count + i].page )
+        areas[count + i].page = -1;
     }
   }
-  v13 = 5 * v5;
-  word_192C82[v13] = 114;
-  word_192C84[v13] = 379;
-  word_192C86[v13] = 264;
-  v14 = v5 + 1;
-  word_192C88[v13] = 389;
-  v15 = 5 * v14;
-  word_192C82[v15] = 114;
-  word_192C84[v15] = 390;
-  word_192C86[v15] = 264;
-  ++v14;
-  word_192C88[v15] = 400;
-  v16 = 5 * v14;
-  word_192C82[v16] = 114;
-  word_192C84[v16] = 401;
-  word_192C86[v16] = 264;
-  ++v14;
-  word_192C88[v16] = 411;
-  v17 = 5 * v14;
-  word_192C82[v17] = 114;
-  word_192C84[v17] = 412;
-  word_192C86[v17] = 264;
-  ++v14;
-  word_192C88[v17] = 422;
-  v18 = 5 * v14;
-  word_192C82[v18] = 114;
-  word_192C84[v18] = 423;
-  word_192C86[v18] = 264;
-  ++v14;
-  word_192C88[v18] = 433;
-  v19 = 5 * v14;
-  word_192C82[v19] = 114;
-  word_192C84[v19] = 434;
-  word_192C86[v19] = 264;
-  ++v14;
-  word_192C88[v19] = 444;
-  v20 = 5 * v14;
-  word_192C82[v20] = 114;
-  word_192C84[v20] = 445;
-  word_192C86[v20] = 264;
-  ++v14;
-  word_192C88[v20] = 455;
-  v21 = 5 * v14;
-  word_192C82[v21] = 114;
-  word_192C84[v21] = 456;
-  word_192C86[v21] = 264;
-  word_192C88[v21] = 467;
-  v22 = 5 * (int16_t)(v14 + 1);
-  word_192C80[v22] = 629;
-  word_192C82[v22] = 113;
-  word_192C84[v22] = 360;
-  word_192C86[v22] = 265;
-  word_192C88[v22] = 471;
-  SetHelpList_1196B8((int)word_192C80, (int16_t)(v14 + 2));
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x42DE1 je epilog funkce */
+  for ( i = 0; i < 8; ++i )
+  {
+    areas[count].left = 114;
+    areas[count].top = 11 * i + 379;
+    areas[count].right = 264;
+    areas[count].bottom = i < 7 ? 11 * i + 389 : 467;
+    ++count;
+  }
+  SetHelpArea(&areas[count++], 629, 113, 360, 265, 471);
+  SetHelpList_1196B8(areas, count);
 }
 
 
@@ -4063,7 +3922,7 @@ void SetupCombatControls_465D0()
 
   v0_w = curCombatUnit_1998F8 > -1 && combatUnits_192864[curCombatUnit_1998F8].owner != combatAttacker_1998AC;
   v0 = v0_w;
-  sub_4602A();
+  SetCombatScreenHelp_4602A();
   if ( word_192B10[(int16_t)v0] != 1
     && (gameMode_199F3A == 1
      || (v0 = curCombatUnit_1998F8, curCombatUnit_1998F8 <= -1)

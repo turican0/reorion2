@@ -1730,7 +1730,7 @@ int sub_1E9BB7()
   int v4; // edx
   int v5; // edi
 
-  v0 = (_BYTE *)dword_193188;
+  v0 = (_BYTE *)((int)(intptr_t)shownLeaders_193188);
   while ( 1 )
   {
     v1 = v0 + 8;
@@ -1738,7 +1738,7 @@ int sub_1E9BB7()
       *v0++ = -1;
     while ( v1 != v0 );
     v2 = 4 * byte_23FA46[528];
-    v0 = (_BYTE *)dword_193188;
+    v0 = (_BYTE *)((int)(intptr_t)shownLeaders_193188);
     v3 = (_BYTE *)(((int)(intptr_t)leaders_1930DC) + 3929);
     v4 = 66;
     v5 = 0;
@@ -1767,7 +1767,7 @@ int sub_1E9BB7()
   word_1999A6 = 0;
   return v2 + 3;
 }
-// 193188: using guessed type int dword_193188;
+// 193188: using guessed type int ((int)(intptr_t)shownLeaders_193188);
 // 19999A: using guessed type int dword_19999A;
 // 1999A6: using guessed type int16_t word_1999A6;
 // 199F1F: using guessed type char byte_199F1F;
@@ -1813,7 +1813,7 @@ LABEL_8:
 LABEL_12:
         sub_1E9BB7();
         sub_93DF7();
-        sub_9872C();
+        SetLeadersScreenHelp_9872C();
         v11 = SetPageOff_124D41();
         byte_199F11 = 1;
         DrawLeadersScreen_93550(v11);

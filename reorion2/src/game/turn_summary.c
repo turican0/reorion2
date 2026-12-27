@@ -72,7 +72,7 @@ LABEL_6:
     ListTurnReports_108EC3(&turnReportList_184324, v16, 4, 10);
     turnReportGroup_1AD6BC = SelectTextGroup_10A5A3(&turnReportList_184324, byte_1AD6C0);
     DrawMainScreen_84E9D();
-    sub_1039D7();
+    SetTurnSummaryHelp_1039D7();
 LABEL_7:
     v2 = v17;
     RestoreFieldCount_119400(v17);

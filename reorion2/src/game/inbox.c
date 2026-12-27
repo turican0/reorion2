@@ -388,14 +388,13 @@ LABEL_6:
 
 
 //----- (00091349) --------------------------------------------------------
-int16_t sub_91349( int16_t a1, int16_t a2, int a3)
+void sub_91349(int16_t a1, int16_t a2, int a3)
 {
   int16_t v4; // cx
   int16_t v5; // si
   int16_t v6; // ax
   int v7; // edx
   int v8 = 0; // eax
-  int16_t v8_w; // low word of v8
   int16_t v9; // ax
   int v10; // edx
   int16_t v11; // ax
@@ -475,11 +474,11 @@ LABEL_28:
       }
     }
     word_192FE8[14 * a1] = 1;
-    return v8;
+    return;
   }
   byte_199F28 = 1;
   sub_1172FC();
-  sub_6F280();
+  SetMainScreenHelp_6F280();
   ClearFields_11C2F0();
   sub_9086B(a1);
   word_199976 = 1;
@@ -528,8 +527,7 @@ LABEL_44:
     word_199BAE = word_19301E;
   }
   byte_199F28 = 1;
-  v8_w = sub_6F280();
-  return v8_w;
+  SetMainScreenHelp_6F280();
 }
 
 
@@ -709,16 +707,13 @@ void sub_919A4()
 
 
 //----- (00091A40) --------------------------------------------------------
-int ResetMapFields_91A40()
+void ResetMapFields_91A40(void)
 {
-  int16_t i; // ax
-  int result; // eax
+  int16_t i;
 
   word_193016 = word_1992C4;
   for ( i = 0; i < word_199BB8; ++i )
-  {
     fleetMarkers_197FBC[i].unknown5 = -1000;
-  }
   word_199982 = -1000;
   word_1999CE = -1000;
   word_193022 = -1000;
@@ -727,9 +722,8 @@ int ResetMapFields_91A40()
   word_19995C = -1;
   word_1999CA = -1;
   sub_702E5();
-  result = sub_6F280();
+  SetMainScreenHelp_6F280();
   byte_199F38 = 0;
-  return result;
 }
 
 

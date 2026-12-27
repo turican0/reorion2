@@ -2368,7 +2368,7 @@ void PlanetsScreen_9D252()
   v0 = 0;
   byte_19C5E5 = 1;
   sub_11946A(215);
-  sub_6F52D();
+  SetPlanetsScreenHelp_6F52D();
   byte_182ACE = 0;
   byte_19C5E1 = 0;
   byte_19C5E7 = 0;

@@ -1277,6 +1277,27 @@ int sub_117493()
 }
 
 
+/* draws the frames of the help areas (debug) */
+static void DrawHelpAreas(void)
+{
+  const type_help_area *area;
+  int16_t i;
+
+  for ( i = 0; i < helpListCount_1844DA; ++i )
+  {
+    area = &helpList_1B0838[i];
+    if ( area->page == -1 )
+      continue;
+    EnableClipping_12B634();
+    DrawLine_134D2D(area->left, area->top, area->right, area->top, word_1844B6);
+    DrawLine_134D2D(area->left, area->top, area->left, area->bottom, word_1844B6);
+    DrawLine_134D2D(area->left, area->bottom, area->right, area->bottom, word_1844B6);
+    DrawLine_134D2D(area->right, area->top, area->right, area->bottom, word_1844B6);
+    DisableClipping_12B65C();
+  }
+}
+
+
 //----- (001174CB) --------------------------------------------------------
 int sub_1174CB()
 {
@@ -1285,10 +1306,8 @@ int sub_1174CB()
   int16_t v2; // ax
   int16_t v3; // ax
   int16_t v5; // [esp+Ch] [ebp-30h]
-  int16_t k; // [esp+Ch] [ebp-30h]
   int16_t j; // [esp+10h] [ebp-2Ch]
   int16_t i; // [esp+10h] [ebp-2Ch]
-  int16_t v9; // [esp+10h] [ebp-2Ch]
   int16_t v10; // [esp+14h] [ebp-28h]
   int16_t v11; // [esp+14h] [ebp-28h]
   int v12; // [esp+18h] [ebp-24h]
@@ -1665,42 +1684,8 @@ LABEL_5:
       }
     }
   }
-  if ( (_WORD)dword_1844CE && helpListCount_1844DA )
-  {
-    for ( k = 0; k < helpListCount_1844DA; ++k )
-    {
-      v9 = 5 * k;
-      if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * k)) != -1 )
-      {
-        EnableClipping_12B634();
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v9) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v9 + 6) >> 16,
-          word_1844B6);
-        DisableClipping_12B65C();
-      }
-    }
-  }
+  if ( (_WORD)dword_1844CE )
+    DrawHelpAreas();
   return SetWindow_128AB6(v15, SHIWORD(v0), v0, v16);
 }
 
@@ -1974,20 +1959,26 @@ int16_t ClearKeyboardBuffer_11951E()
 
 
 //----- (001196B8) --------------------------------------------------------
-int SetHelpList_1196B8(int a1, int a2)
+/* the areas of the screen that show a help page after a right click */
+void SetHelpList_1196B8(const type_help_area *areas, int16_t count)
 {
-  int result; // eax
-
-  helpList_1B0838 = a1;
+  helpList_1B0838 = areas;
   helpListActive_1844D8 = 1;
-  result = a2;
-  helpListCount_1844DA = a2;
-  return result;
+  helpListCount_1844DA = count;
+}
+
+void SetHelpArea(type_help_area *area, int16_t page, int16_t left, int16_t top, int16_t right, int16_t bottom)
+{
+  area->page = page;
+  area->left = left;
+  area->top = top;
+  area->right = right;
+  area->bottom = bottom;
 }
 
 
 //----- (001196F7) --------------------------------------------------------
-void DeactivateHelpList_1196F7()
+void DeactivateHelpList_1196F7(void)
 {
   helpListActive_1844D8 = 0;
   helpListCount_1844DA = 0;
@@ -1996,33 +1987,28 @@ void DeactivateHelpList_1196F7()
 
 
 //----- (00119732) --------------------------------------------------------
-int sub_119732()
+/* shows the page of the first area under the mouse; 0 = shown, 1 = there is none */
+int ShowHelpUnderMouse_119732(void)
 {
-  int16_t v0; // ax
-  int16_t v3; // [esp+4h] [ebp-14h]
-  int16_t i; // [esp+Ch] [ebp-Ch]
-  int16_t v5; // [esp+10h] [ebp-8h]
+  int16_t mouseX = GetMouseX_123ABA();
+  int16_t mouseY = GetMouseY_123AE7();
+  const type_help_area *area;
+  int16_t i;
 
-  v3 = GetMouseX_123ABA();
-  v0 = GetMouseY_123AE7();
-  if ( !helpListCount_1844DA )
-    return 1;
-  for ( i = 0; ; ++i )
+  for ( i = 0; i < helpListCount_1844DA; ++i )
   {
-    if ( i >= helpListCount_1844DA )
-      return 1;
-    v5 = 5 * i;
-    if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * i)) != -1
-      && v3 >= *(int16_t *)(helpList_1B0838 + 2 * v5 + 2)
-      && v3 <= *(int16_t *)(helpList_1B0838 + 2 * v5 + 6)
-      && v0 >= *(int16_t *)(helpList_1B0838 + 2 * v5 + 4)
-      && v0 <= *(int16_t *)(helpList_1B0838 + 2 * v5 + 8) )
+    area = &helpList_1B0838[i];
+    if ( area->page != -1
+      && mouseX >= area->left
+      && mouseX <= area->right
+      && mouseY >= area->top
+      && mouseY <= area->bottom )
     {
-      break;
+      ShowHelpPage_A59A1(area->page);
+      return 0;
     }
   }
-  ShowHelpPage_A59A1(*(int16_t *)(helpList_1B0838 + 2 * v5));   /* 119821 [dword_1A8838 + 2 * var_8] */
-  return 0;
+  return 1;
 }
 
 
@@ -3555,7 +3541,7 @@ LABEL_135:
     v45 = sub_123C1B();
     if ( v45 == 2 )
     {
-      if ( helpListActive_1844D8 && !sub_119732() )
+      if ( helpListActive_1844D8 && !ShowHelpUnderMouse_119732() )
       {
 LABEL_174:
         sub_123C48();
@@ -3713,7 +3699,7 @@ LABEL_234:
   v46 = GetMouseButtons_124075();
   if ( v46 == 2 )
   {
-    if ( helpListActive_1844D8 && !sub_119732() )
+    if ( helpListActive_1844D8 && !ShowHelpUnderMouse_119732() )
       goto LABEL_174;
     if ( !word_1844B0 )
     {
@@ -3940,10 +3926,8 @@ int sub_11E718()
   int16_t v9; // ecx
   int16_t v10; // ax
   int16_t v12; // [esp+Ch] [ebp-30h]
-  int16_t k; // [esp+Ch] [ebp-30h]
   int16_t j; // [esp+10h] [ebp-2Ch]
   int16_t i; // [esp+10h] [ebp-2Ch]
-  int16_t v16; // [esp+10h] [ebp-2Ch]
   int16_t v17; // [esp+14h] [ebp-28h]
   int16_t v18; // [esp+14h] [ebp-28h]
   int16_t v19; // [esp+18h] [ebp-24h]
@@ -4380,42 +4364,8 @@ LABEL_5:
       }
     }
   }
-  if ( (_WORD)dword_1844CE && helpListCount_1844DA )
-  {
-    for ( k = 0; k < helpListCount_1844DA; ++k )
-    {
-      v16 = 5 * k;
-      if ( *(int16_t *)(helpList_1B0838 + 2 * (int16_t)(5 * k)) != -1 )
-      {
-        EnableClipping_12B634();
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v16) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
-          word_1844B6);
-        DrawLine_134D2D(
-          *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 2) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 4) >> 16,
-          *(int *)(helpList_1B0838 + 2 * v16 + 6) >> 16,
-          word_1844B6);
-        DisableClipping_12B65C();
-      }
-    }
-  }
+  if ( (_WORD)dword_1844CE )
+    DrawHelpAreas();
   return SetWindow_128AB6(v22, SHIWORD(v0), v0, v23);
 }
 

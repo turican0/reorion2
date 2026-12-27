@@ -1318,13 +1318,13 @@ int sub_BB082( int16_t a1)
 
 
 //----- (000BB0C4) --------------------------------------------------------
-int sub_BB0C4()
+void sub_BB0C4(void)
 {
   word_19994C = 0;
   DeactivateAutoFunction_119281();
   redrawBackground_182ACA = 1;
   AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
-  return SetColonyScreenHelp_CDB01();
+  SetColonyScreenHelp_CDB01();
 }
 
 
@@ -4070,7 +4070,7 @@ int sub_BE508(int16_t result, int16_t a2)
 
 
 //----- (000BE530) --------------------------------------------------------
-char ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
+void ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
 {
   int16_t v2; // eax
   int v3; // esi
@@ -4113,47 +4113,41 @@ char ConfirmDestroyBuilding2_BE530(int16_t *a1, _WORD *a2)
       {
         v6 = dword_182AFD[6 * v3 + v20];
         v7 = buildingTypes_17EB3D[v6].cost / 2;
-        v8 = v6 != 3 && v6 != 14 && v6 != 40 && v6 != 41;
-        if ( v8 )
+        if ( v6 != 3 && v6 != 14 && v6 != 40 && v6 != 41 && v6 != 8 && v6 != 9 )
         {
-          LOBYTE(v8) = v6 != 8;
-          if ( v6 != 8 && v6 != 9 )
+          if ( colonies_192B18[curColony_19F7A8].status == stardate_192FD8 )
           {
-            if ( colonies_192B18[curColony_19F7A8].status == stardate_192FD8 )
-            {
-              v11 = GetEString_CDF5C(579);
-              sub_C5B5F(v11);
-              word_19994C = 0;
-            }
-            else
-            {
-              v17 = GetBuildingName_BB3DB(v6);
-              v9 = (char *)GetEString_CDF5C(263);
-              sprintf(v19, v9, (char *)(intptr_t)v17, v7);
-              v10 = ConfirmDialog_77658((int)v19);   /* wave 182: YES/NO answer was dropped */
-              if ( v10 )
-              {
-                colonies_192B18[curColony_19F7A8].status = stardate_192FD8;
-                if ( sub_BBD37(v6, &v24, &v25) )
-                {
-                  redrawBackground_182ACA = 1;
-                  dword_182AFD[6 * v24 + v25] = 8;
-                }
-                RemoveColonyBuilding_145EA(curColony_19F7A8, v6);
-                UpdateColony_E2A70(curColony_19F7A8);
-                players_197F98[currentPlayer_19999C].bc += v7;
-              }
-LABEL_21:
-              word_19994C = 0;
-            }
-            DeactivateAutoFunction_119281();
-            redrawBackground_182ACA = 1;
-            AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
-            LOBYTE(v8) = SetColonyScreenHelp_CDB01();
-            return v8;
+            v11 = GetEString_CDF5C(579);
+            sub_C5B5F(v11);
+            word_19994C = 0;
           }
+          else
+          {
+            v17 = GetBuildingName_BB3DB(v6);
+            v9 = (char *)GetEString_CDF5C(263);
+            sprintf(v19, v9, (char *)(intptr_t)v17, v7);
+            v10 = ConfirmDialog_77658((int)v19);   /* wave 182: YES/NO answer was dropped */
+            if ( v10 )
+            {
+              colonies_192B18[curColony_19F7A8].status = stardate_192FD8;
+              if ( sub_BBD37(v6, &v24, &v25) )
+              {
+                redrawBackground_182ACA = 1;
+                dword_182AFD[6 * v24 + v25] = 8;
+              }
+              RemoveColonyBuilding_145EA(curColony_19F7A8, v6);
+              UpdateColony_E2A70(curColony_19F7A8);
+              players_197F98[currentPlayer_19999C].bc += v7;
+            }
+LABEL_21:
+            word_19994C = 0;
+          }
+          DeactivateAutoFunction_119281();
+          redrawBackground_182ACA = 1;
+          AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
+          SetColonyScreenHelp_CDB01();
         }
-        return v8;
+        return;
       }
       v12 = *a1;
       if ( v12 == -word_19F71C[v5] || v12 == -word_182ACF[0] && sub_BC768(v23, v22, v3, v20) && dword_182AFD[v21 / 4] )
@@ -4168,15 +4162,14 @@ LABEL_21:
           ShowTitledMessage_A5EB2(v15, (int)v19);
           goto LABEL_21;
         }
-        return v8;
+        return;
       }
       if ( (int16_t)*a2 == word_19F71C[v5]
-        || (LOBYTE(v8) = sub_BC768(v23, v22, v3, v20), (_BYTE)v8) && (LOBYTE(v8) = v21, dword_182AFD[v21 / 4]) )
+        || sub_BC768(v23, v22, v3, v20) && dword_182AFD[v21 / 4] )
       {
-        LOBYTE(v8) = v20;
         word_182AC2 = v3;
         word_182AC4 = v20;
-        return v8;
+        return;
       }
       v21 += 4;
       ++v20;
@@ -4185,7 +4178,7 @@ LABEL_21:
     while ( v20 < 6 );
     if ( ++v3 < 6 )
       continue;
-    return v8;
+    return;
   }
 }
 
@@ -5055,7 +5048,7 @@ LABEL_4:
 
 
 //----- (000BFC0B) --------------------------------------------------------
-int BuyProduction_BFC0B( int16_t a1)
+void BuyProduction_BFC0B(int16_t a1)
 {
   int v3; // ebx
   int v4; // eax
@@ -5080,7 +5073,10 @@ int BuyProduction_BFC0B( int16_t a1)
   if ( colonies_192B18[v3].boughtProgress )
   {
     if ( g_orion150 )   /* 1.50 0BFDB1: sub_1ECAB3, jmp loc_BFDE9 */
-      return (int)(intptr_t)sub_1ECAB3((char *)(intptr_t)v4);
+    {
+      sub_1ECAB3((char *)(intptr_t)v4);
+      return;
+    }
     v14 = (_BYTE *)GetEString_CDF5C(586);
     goto LABEL_20;
   }
@@ -5125,7 +5121,8 @@ LABEL_20:
     DeactivateAutoFunction_119281();
     redrawBackground_182ACA = 1;
     AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
-    return SetColonyScreenHelp_CDB01();
+    SetColonyScreenHelp_CDB01();
+    return;
   }
   v8 = (int16_t)colonies_192B18[v3].buildProgress;
   v18 = (int16_t)GetCurrentBuildCost_E0F95(&colonies_192B18[v3]) - v8;
@@ -5136,7 +5133,7 @@ LABEL_20:
   LOWORD(v11) = ConfirmDialog_77658((int)v20);   /* wave 182: YES/NO answer was dropped */
   if ( (_WORD)v11 )
     BuyColonyProduction_E109D(a1);   /* wave 184: BFCFE mov eax, edx - edx = movsx a1 (BFC16), not sprintf's high word */
-  return UpdateColonyScreen_BB1A6(a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
+  UpdateColonyScreen_BB1A6(a1);   /* wave 184: BFD05 movsx eax, si - edx is still movsx a1 */
 }
 
 
@@ -5780,7 +5777,7 @@ int sub_C0B81()
 
 
 //----- (000C0B87) --------------------------------------------------------
-int HandleColonyDebugKeys_C0B87()
+void HandleColonyDebugKeys_C0B87(void)
 {
   char *v1; // eax
   char *v2; // eax
@@ -5790,7 +5787,6 @@ int HandleColonyDebugKeys_C0B87()
   char *v6; // eax
   int v7; // eax
   int v8; // eax
-  int result; // eax
   int v10; // edx
   int v11; // eax
   int v12; // eax
@@ -5821,20 +5817,17 @@ int HandleColonyDebugKeys_C0B87()
   v8 = GetEString_CDF5C(434);
   if ( !stricmp(v14, v8) )
   {
-    result = 361 * curColony_19F7A8;
     redrawBackground_182ACA = 1;
     colonies_192B18[curColony_19F7A8].buildProgress += 10000;
   }
   else
   {
     v10 = GetEString_CDF5C(214);
-    result = stricmp(v14, v10);
-    if ( result )
+    if ( stricmp(v14, v10) )
     {
       v12 = GetEString_CDF5C(288);
       if ( !stricmp(v14, v12) )
       {
-        result = (uint8_t*)players_197F98;
         players_197F98[currentPlayer_19999C].totalFreighters += 5;
       }
       else
@@ -5842,19 +5835,17 @@ int HandleColonyDebugKeys_C0B87()
         v13 = GetEString_CDF5C(192);
         if ( !stricmp(v14, v13) )
         {
-          result = (uint8_t*)players_197F98;
           players_197F98[currentPlayer_19999C].bc += 100;
         }
         else
         {
-          return UpdateColonyScreen_BB1A6(curColony_19F7A8);
+          UpdateColonyScreen_BB1A6(curColony_19F7A8);
         }
       }
     }
     else if ( byte_182AC8 == 2 )
     {
-      result = sub_BB082(word_182ACC);
-      if ( !(_BYTE)result )
+      if ( !(_BYTE)sub_BB082(word_182ACC) )
       {
         v11 = GetEString_CDF5C(416);
         sub_C5B5F(v11);
@@ -5862,11 +5853,10 @@ int HandleColonyDebugKeys_C0B87()
         DeactivateAutoFunction_119281();
         redrawBackground_182ACA = 1;
         AssignAutoFunction_1191CA(DrawColonyScreen_BED21, 1);
-        return SetColonyScreenHelp_CDB01();
+        SetColonyScreenHelp_CDB01();
       }
     }
   }
-  return result;
 }
 
 

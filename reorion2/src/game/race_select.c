@@ -800,136 +800,24 @@ LABEL_20:
 
 
 //----- (00059FA1) --------------------------------------------------------
-int sub_59FA1()
+void SetCustomRaceHelp_59FA1(void)
 {
-  int16_t v0; // ecx
-  int16_t v1; // ebx
-  int16_t v2; // edx
-  int v3; // eax
+  static const type_help_area leftAreas[9] = {
+    { 443, 54, 49, 209, 111 }, { 444, 54, 123, 209, 185 }, { 445, 54, 197, 208, 259 },
+    { 446, 54, 271, 208, 333 }, { 447, 54, 345, 208, 411 }, { 448, 229, 49, 395, 112 },
+    { 449, 229, 123, 395, 186 }, { 450, 229, 197, 395, 260 }, { 451, 229, 271, 395, 334 }
+  };
+  static const type_help_area lastAreas[8] = {
+    { 479, 190, 442, 309, 464 }, { 480, 326, 442, 457, 465 }, { 478, 73, 446, 146, 471 }, { 481, 504, 447, 574, 470 },
+    { 474, 227, 371, 398, 382 }, { 475, 227, 384, 398, 395 }, { 476, 227, 397, 398, 408 }, { 477, 227, 410, 398, 421 }
+  };
+  int16_t i;
 
-  word_192C80[0] = 443;
-  word_192C82[0] = 54;
-  word_192C84[0] = 49;
-  word_192C86[0] = 209;
-  word_192C88[0] = 111;
-  word_192C8A = 444;
-  word_192C8C = 54;
-  word_192C8E = 123;
-  word_192C90 = 209;
-  word_192C92 = 185;
-  word_192C94 = 445;
-  word_192C96 = 54;
-  word_192C98 = 197;
-  word_192C9A = 208;
-  word_192C9C = 259;
-  word_192C9E = 446;
-  word_192CA0 = 54;
-  word_192CA2 = 271;
-  word_192CA4 = 208;
-  word_192CA6 = 333;
-  word_192CA8 = 447;
-  word_192CAA = 54;
-  word_192CAC = 345;
-  word_192CAE = 208;
-  word_192CB0 = 411;
-  word_192CB2 = 448;
-  word_192CB4 = 229;
-  word_192CB6 = 49;
-  word_192CB8 = 395;
-  word_192CBA = 112;
-  word_192CBC = 449;
-  word_192CBE = 229;
-  word_192CC0 = 123;
-  word_192CC2 = 395;
-  word_192CC4 = 186;
-  word_192CC6 = 450;
-  word_192CC8 = 229;
-  word_192CCA = 197;
-  word_192CCC = 395;
-  word_192CCE = 260;
-  word_192CD0 = 451;
-  word_192CD2 = 229;
-  word_192CD4 = 271;
-  word_192CD6 = 395;
-  word_192CD8 = 334;
-  word_192CDA = 452;
-  word_192CE4 = 453;
-  word_192CEE = 454;
-  word_192CF8 = 455;
-  word_192D02 = 456;
-  word_192D0C = 457;
-  word_192D16 = 458;
-  word_192D20 = 459;
-  word_192D2A = 460;
-  word_192D34 = 461;
-  word_192D3E = 462;
-  word_192D48 = 463;
-  word_192D52 = 464;
-  word_192D5C = 465;
-  word_192D66 = 466;
-  word_192D70 = 467;
-  word_192D7A = 468;
-  word_192D84 = 469;
-  word_192D8E = 470;
-  word_192D98 = 471;
-  word_192DA2 = 472;
-  word_192DAC = 473;
-  v0 = 81;
-  v1 = 72;
-  v2 = 0;
-  do
-  {
-    v3 = 5 * (v2 + 9);
-    word_192C82[v3] = 422;
-    word_192C86[v3] = 594;
-    word_192C84[v3] = v1;
-    ++v2;
-    word_192C88[v3] = v0;
-    v0 += 16;
-    v1 += 16;
-  }
-  while ( v2 < 22 );
-  word_192DB6 = 479;
-  word_192DB8 = 190;
-  word_192DBA = 442;
-  word_192DBC = 309;
-  word_192DBE = 464;
-  word_192DC0 = 480;
-  word_192DC2 = 326;
-  word_192DC4 = 442;
-  word_192DC6 = 457;
-  word_192DC8 = 465;
-  word_192DCA = 478;
-  word_192DCC = 73;
-  word_192DCE = 446;
-  word_192DD0 = 146;
-  word_192DD2 = 471;
-  word_192DD4 = 481;
-  word_192DD6 = 504;
-  word_192DD8 = 447;
-  word_192DDA = 574;
-  word_192DDC = 470;
-  word_192DDE = 474;
-  word_192DE0 = 227;
-  word_192DE2 = 371;
-  word_192DE4 = 398;
-  word_192DE6 = 382;
-  word_192DE8 = 475;
-  word_192DEA = 227;
-  word_192DEC = 384;
-  word_192DEE = 398;
-  word_192DF0 = 395;
-  word_192DF2 = 476;
-  word_192DF4 = 227;
-  word_192DF6 = 397;
-  word_192DF8 = 398;
-  word_192DFA = 408;
-  word_192DFC = 477;
-  word_192DFE = 227;
-  word_192E00 = 410;
-  word_192E02 = 398;
-  word_192E04 = 421;
-  return SetHelpList_1196B8((int)word_192C80, 39);
+  memcpy(&screenHelp_192C80[0], leftAreas, sizeof(leftAreas));
+  for ( i = 0; i < 22; ++i )
+    SetHelpArea(&screenHelp_192C80[i + 9], i + 452, 422, 16 * i + 72, 594, 16 * i + 81);
+  memcpy(&screenHelp_192C80[31], lastAreas, sizeof(lastAreas));
+  SetHelpList_1196B8(screenHelp_192C80, 39);
 }
 
 
@@ -997,7 +885,7 @@ int CustomRaceScreen_5A3BC(int a1, int a4)
   // vlastnosti rasy z nahodne adresy a nikdy se nevykreslila.
   v45 = a1;
   word_19B770 = 0;
-  sub_59FA1();
+  SetCustomRaceHelp_59FA1();
   ClearFields_11C2F0();
   LoadCustomRacePicks_5AD97(v45);
   v4 = (char *)(v45 + 21);
@@ -1324,7 +1212,7 @@ LABEL_19:
           }
           else
           {
-            sub_59FA1();
+            SetCustomRaceHelp_59FA1();
             HIWORD(v8) = 0;
             word_19B770 = 0;
             AssignAutoFunction_1191CA(DrawCustomRaceScreen_596A5, 2);
@@ -2080,7 +1968,7 @@ void sub_5B649(int a1)
     while ( (v1 & 0x8000u) == 0 );
     if ( ++v0 >= 10 )
     {
-      sub_59FA1();
+      SetCustomRaceHelp_59FA1();
       ClearFields_11C2F0();
       sub_5AEF4();
       v4 = LoadCustomRaceGraphics_58FC3();
@@ -2702,84 +2590,18 @@ char sub_5C20E(int16_t *a1, int16_t a2, int a3)
 
 
 //----- (0005C25B) --------------------------------------------------------
-int sub_5C25B()
+/* 7 + 7 race pictures; a click elsewhere shows the page of the screen */
+void SetRaceSelectHelp_5C25B(void)
 {
-  word_192C80[0] = 630;
-  word_192C82[0] = 351;
-  word_192C84[0] = 90;
-  word_192C86[0] = 473;
-  word_192C88[0] = 134;
-  word_192C8A = 631;
-  word_192C8C = 351;
-  word_192C8E = 138;
-  word_192C90 = 473;
-  word_192C92 = 182;
-  word_192C94 = 632;
-  word_192C96 = 351;
-  word_192C98 = 186;
-  word_192C9A = 473;
-  word_192C9C = 230;
-  word_192C9E = 633;
-  word_192CA0 = 351;
-  word_192CA2 = 234;
-  word_192CA4 = 473;
-  word_192CA6 = 278;
-  word_192CA8 = 634;
-  word_192CAA = 351;
-  word_192CAC = 282;
-  word_192CAE = 473;
-  word_192CB0 = 326;
-  word_192CB2 = 635;
-  word_192CB4 = 351;
-  word_192CB6 = 330;
-  word_192CB8 = 473;
-  word_192CBA = 374;
-  word_192CBC = 636;
-  word_192CBE = 351;
-  word_192CC0 = 378;
-  word_192CC2 = 473;
-  word_192CC4 = 422;
-  word_192CC6 = 637;
-  word_192CC8 = 477;
-  word_192CCA = 90;
-  word_192CCC = 599;
-  word_192CCE = 134;
-  word_192CD0 = 638;
-  word_192CD2 = 477;
-  word_192CD4 = 138;
-  word_192CD6 = 599;
-  word_192CD8 = 182;
-  word_192CDA = 639;
-  word_192CDC = 477;
-  word_192CDE = 186;
-  word_192CE0 = 599;
-  word_192CE2 = 230;
-  word_192CE4 = 640;
-  word_192CE6 = 477;
-  word_192CE8 = 234;
-  word_192CEA = 599;
-  word_192CEC = 278;
-  word_192CEE = 641;
-  word_192CF0 = 477;
-  word_192CF2 = 282;
-  word_192CF4 = 599;
-  word_192CF6 = 326;
-  word_192CF8 = 642;
-  word_192CFA = 477;
-  word_192CFC = 330;
-  word_192CFE = 599;
-  word_192D00 = 374;
-  word_192D02 = 643;
-  word_192D04 = 477;
-  word_192D06 = 378;
-  word_192D08 = 599;
-  word_192D0A = 422;
-  word_192D0C = 644;
-  word_192D0E = 0;
-  word_192D10 = 0;
-  word_192D12 = 639;
-  word_192D14 = 479;
-  return SetHelpList_1196B8((int)word_192C80, 15);
+  int16_t i;
+
+  for ( i = 0; i < 7; ++i )
+  {
+    SetHelpArea(&screenHelp_192C80[i], i + 630, 351, 48 * i + 90, 473, 48 * i + 134);
+    SetHelpArea(&screenHelp_192C80[i + 7], i + 637, 477, 48 * i + 90, 599, 48 * i + 134);
+  }
+  SetHelpArea(&screenHelp_192C80[14], 644, 0, 0, 639, 479);
+  SetHelpList_1196B8(screenHelp_192C80, 15);
 }
 
 
@@ -2880,7 +2702,7 @@ int RaceSelectScreen_5C510_131(int base)
   while ( v1 < 14 );
   word_19B826 = 1;
   LoadRacePresets_5BC74();
-  sub_5C25B();
+  SetRaceSelectHelp_5C25B();
   SetPageBack_124D7A();
   v3 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
   ServiceAudioTick_FE8BE(v3);
@@ -3024,7 +2846,7 @@ LABEL_58:
                     &unk_178F8A,
                     40);
             AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
-            sub_5C25B();
+            SetRaceSelectHelp_5C25B();
             word_19B856 = 0;
           }
         }
@@ -3100,7 +2922,7 @@ LABEL_58:
               byte_19B848[v60] = 0;
             else
               sub_FBF76(v60);
-            sub_5C25B();
+            SetRaceSelectHelp_5C25B();
             SetPageBack_124D7A();
             v22 = LbxCacheLoad_127C27(aRaceoptLbx, 0, lbxCachePool_193174);
             FlicDraw_12A478(0, 0, v22);
@@ -3228,7 +3050,7 @@ LABEL_59:
               v6 = dword_19B7D8;
               v52 = AddToggleButtonField_11523B(477, 378, (int)&unk_178F8A, (_WORD *)dword_19B7D8, (int)&unk_19B83A, &unk_178F8A, 40);
               AssignAutoFunction_1191CA(DrawRaceSelectScreen_5BD97, 2);
-              v12 = sub_5C25B();
+              SetRaceSelectHelp_5C25B();
               word_19B856 = 0;
             }
           }
@@ -3361,12 +3183,8 @@ int sub_5D03C(int16_t *a1)
   TogglePagesWithAudio_1077D(v6);
   v23 = 0;
   AssignAutoFunction_1191CA(sub_5CF37, 2);
-  word_192C80[0] = 676;
-  word_192C82[0] = 0;
-  word_192C84[0] = 0;
-  word_192C86[0] = 639;
-  word_192C88[0] = 479;
-  SetHelpList_1196B8((int)word_192C80, 1);
+  SetHelpArea(&screenHelp_192C80[0], 676, 0, 0, 639, 479);
+  SetHelpList_1196B8(screenHelp_192C80, 1);
   while ( !v23 )
   {
     ClearFields_11C2F0();

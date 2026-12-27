@@ -1252,6 +1252,16 @@ typedef struct {
     int16_t y2;               // +10
 } type_mouse_region;                 // 12 B
 
+/* a part of the screen that shows a help page after a right click */
+typedef struct {
+    int16_t page;                    // +0  record of the help LBX, -1 = no area
+    int16_t left;                    // +2
+    int16_t top;                     // +4
+    int16_t right;                   // +6  inclusive
+    int16_t bottom;                  // +8
+} type_help_area;                    // 10 B
+typedef char type_help_area_size_check[(sizeof(type_help_area) == 10) ? 1 : -1];
+
 /* fields_184480; layout from the access widths */
 typedef struct {
     int16_t unknown0;                // +0

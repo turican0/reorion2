@@ -1858,11 +1858,11 @@ int16_t GetListedWeapon_69529(int16_t row)
 
 
 //----- (0006953B) --------------------------------------------------------
-int SetWeaponPopupHelp_6953B(int16_t row)
+void SetWeaponPopupHelp_6953B(int16_t row)
 {
   bool missile = row > -1 && IsMissileWeapon_6EDAE(weaponList_192694[row].weapon);
 
-  return sub_6F5C1(scrollList_1975C4->count, popupX_19B96C, popupY_19B96E, missile);
+  SetWeaponPopupAreas_6F5C1(scrollList_1975C4->count, popupX_19B96C, popupY_19B96E, missile);
 }
 
 
@@ -3016,7 +3016,7 @@ void ShipDesignScreen_6B9B2(void)
   EnterDesignScreen();
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
   state = shipDesignState_1927A8;
-  sub_6F544(state->weaponTotal, state->specialTotal);
+  SetDesignScreenHelp_6F544(state->weaponTotal, state->specialTotal);
   while ( !leave )
   {
     int16_t changed = 0;
@@ -3043,7 +3043,7 @@ void ShipDesignScreen_6B9B2(void)
     if ( field == designClearField_19984C )
     {
       ClearDesign_6B247();
-      sub_6F544(state->weaponTotal, state->specialTotal);
+      SetDesignScreenHelp_6F544(state->weaponTotal, state->specialTotal);
     }
     if ( field == designAcceptField_19984E )
     {
@@ -4129,7 +4129,7 @@ void UpdateDesign_6E8DA(int16_t player)
   designWeaponCount_199EED = state->weaponTotal;
   if ( state->helpChanged )
   {
-    sub_6F544(state->weaponTotal, state->specialTotal);
+    SetDesignScreenHelp_6F544(state->weaponTotal, state->specialTotal);
     state->helpChanged = 0;
   }
 }
@@ -4368,289 +4368,125 @@ void GetTechDescLbxName_6F23C(char *name)
 
 
 //----- (0006F280) --------------------------------------------------------
-int sub_6F280()
+/* the main screen: 15 fixed areas, the buttons of a network game and the rows of
+   the open fleet panel */
+void SetMainScreenHelp_6F280(void)
 {
-  int16_t v0; // dx
-  int16_t v1; // cx
-  int16_t v2; // di
-  _WORD *v3; // eax
-  int16_t v4; // dx
-  _WORD *v5; // eax
-  int16_t v6; // bx
-  _WORD *v7; // eax
-  _WORD *v8; // eax
-  _WORD *v9; // eax
-  _WORD *v10; // eax
-  _WORD *v11; // eax
-  int16_t v13; // [esp+10h] [ebp-10h]
-  int16_t v14; // [esp+14h] [ebp-Ch]
-  int16_t v15; // [esp+18h] [ebp-8h]
-  int16_t v16; // [esp+18h] [ebp-8h]
-  int16_t v17; // [esp+18h] [ebp-8h]
+  static const int16_t rowPages[5] = { 309, 306, 307, 308, 305 };
+  const char rowShown[5] = { byte_199BCC, byte_199BCA, byte_199BC9, byte_199BCB, byte_199BC8 };
+  int16_t count = 15;
+  int16_t rowHeight;
+  int16_t left;
+  int16_t top;
+  int16_t right;
+  int16_t bottom;
+  int16_t i;
 
-  v0 = 15;
+  if ( gameMode_199F3A == 1 || gameMode_199F3A == 2 )
+  {
+    SetHelpArea(&mainHelp_181768[15], 303, 73, 0, 156, 19);
+    count = 16;
+  }
   if ( gameMode_199F3A == 2 )
   {
-    unk_1817FE = 303;
-    unk_181800 = 73;
-    unk_181802 = 0;
-    unk_181804 = 156;
-    unk_181806 = 19;
-    unk_18180A = 418;
-    unk_18180C = 0;
-    unk_18180E = 519;
-    unk_181810 = 19;
-    v0 = 17;
-    unk_181808 = 302;
-  }
-  else if ( gameMode_199F3A == 1 )
-  {
-    unk_1817FE = 303;
-    unk_181800 = 73;
-    unk_181802 = 0;
-    unk_181804 = 156;
-    v0 = 16;
-    unk_181806 = 19;
+    SetHelpArea(&mainHelp_181768[16], 302, 418, 0, 519, 19);
+    count = 17;
   }
   if ( sub_918D5(2) )
   {
-    v13 = word_199BB2;
-    v1 = *(_WORD *)(dword_193278 + 2);
-    v14 = word_199BAE + word_199BBA - v1;
-    v2 = word_199BAC + 2;
-    v3 = (_WORD *)(&unk_181768 + 10 * v0);
-    *v3 = 310;
-    v3[1] = v2;
-    v3[2] = v14 - 35;
-    v3[3] = v2 + v13;
-    v3[4] = v14;
-    v4 = v0 + 1;
-    v5 = (_WORD *)(&unk_181768 + 10 * v4);
-    *v5 = 304;
-    v5[1] = v2;
-    v5[2] = v14;
-    v5[3] = v2 + v13;
-    v0 = v4 + 1;
-    v5[4] = v1 + v14;
-    v6 = v1;
-    if ( byte_199BCC )
+    rowHeight = fleetButton_193278->height;
+    left = word_199BAC + 2;
+    right = left + word_199BB2;
+    top = word_199BAE + word_199BBA - rowHeight;
+    SetHelpArea(&mainHelp_181768[count++], 310, left, top - 35, right, top);
+    bottom = top + rowHeight;
+    SetHelpArea(&mainHelp_181768[count++], 304, left, top, right, bottom);
+    /* all rows begin at the first one; the first area under the mouse is used */
+    for ( i = 0; i < 5; ++i )
     {
-      v7 = (_WORD *)(&unk_181768 + 10 * v0);
-      *v7 = 309;
-      v7[1] = v2;
-      v7[2] = v14;
-      v6 = 2 * v1;
-      v7[3] = v2 + v13;
-      ++v0;
-      v7[4] = v1 + v1 + v14;
-    }
-    if ( byte_199BCA )
-    {
-      v15 = v6 + v1 + v14;
-      v8 = (_WORD *)(&unk_181768 + 10 * v0);
-      *v8 = 306;
-      v8[1] = v2;
-      v8[2] = v14;
-      v6 += v1;
-      v8[3] = v2 + v13;
-      ++v0;
-      v8[4] = v15;
-    }
-    if ( byte_199BC9 )
-    {
-      v16 = v6 + v1 + v14;
-      v9 = (_WORD *)(&unk_181768 + 10 * v0);
-      *v9 = 307;
-      v9[1] = v2;
-      v9[2] = v14;
-      v6 += v1;
-      v9[3] = v2 + v13;
-      ++v0;
-      v9[4] = v16;
-    }
-    if ( byte_199BCB )
-    {
-      v17 = v6 + v1 + v14;
-      v10 = (_WORD *)(&unk_181768 + 10 * v0);
-      *v10 = 308;
-      v10[1] = v2;
-      v10[2] = v14;
-      v6 += v1;
-      v10[3] = v2 + v13;
-      ++v0;
-      v10[4] = v17;
-    }
-    if ( byte_199BC8 )
-    {
-      v11 = (_WORD *)(&unk_181768 + 10 * v0);
-      *v11 = 305;
-      v11[1] = v2;
-      v11[2] = v14;
-      v11[3] = v2 + v13;
-      ++v0;
-      v11[4] = v14 + v1 + v6;
+      if ( rowShown[i] )
+      {
+        bottom += rowHeight;
+        SetHelpArea(&mainHelp_181768[count++], rowPages[i], left, top, right, bottom);
+      }
     }
   }
-  DeactivateHelpList_1196F7();
-  return SetHelpList_1196B8((int)&unk_181768, v0);
+  ReplaceHelpList_6FD10(mainHelp_181768, count);
 }
 
 
 //----- (0006F52D) --------------------------------------------------------
-int sub_6F52D()
+void SetPlanetsScreenHelp_6F52D(void)
 {
-  DeactivateHelpList_1196F7();
-  return SetHelpList_1196B8((int)&unk_181862, 15);
+  ReplaceHelpList_6FD10(planetsHelp_181862, 15);
 }
 
 
 //----- (0006F544) --------------------------------------------------------
-void sub_6F544( int16_t a1, int16_t a2)
+/* the areas of the empty weapon and special rows begin under the used ones */
+void SetDesignScreenHelp_6F544(int16_t weaponCount, int16_t specialCount)
 {
-  int v2; // ebx
-  int16_t v3; // ax
-  int v4; // ebx
-  int16_t v5; // ax
+  type_help_area *area;
+  int top;
 
-  qmemcpy(&unk_19BE34, &off_1818F8, 0x82u);
-  if ( a1 > 0 )
+  memcpy(shownDesignHelp_19BE34, designHelp_1818F8, sizeof(shownDesignHelp_19BE34));
+  if ( weaponCount > 0 )
   {
-    v2 = 14 * a1 + 15;
-    v3 = word_19BE78;
-    v4 = word_19BE74 + v2;
-    if ( word_19BE78 > v4 )
-      v3 = v4;
-    word_19BE74 = v3;
+    area = &shownDesignHelp_19BE34[6];
+    top = area->top + 14 * weaponCount + 15;
+    area->top = area->bottom > top ? top : area->bottom;
   }
-  if ( a2 > 0 )
+  if ( specialCount > 0 )
   {
-    v5 = word_19BE82;
-    if ( word_19BE82 > 14 * a2 + 15 + word_19BE7E )
-      v5 = 14 * a2 + 15 + word_19BE7E;
-    word_19BE7E = v5;
+    area = &shownDesignHelp_19BE34[7];
+    top = area->top + 14 * specialCount + 15;
+    area->top = area->bottom > top ? top : area->bottom;
   }
-  DeactivateHelpList_1196F7();
-  SetHelpList_1196B8((int)(intptr_t)&unk_19BE34, 13);   /* wave 184: 6F5BC jmp 6FB54 */
+  ReplaceHelpList_6FD10(shownDesignHelp_19BE34, 13);
 }
 
 
 //----- (0006F5C1) --------------------------------------------------------
-int sub_6F5C1( int16_t a1, uint16_t a2, int16_t a3, int8_t a4)
+static void SetButtonHelp(type_help_area *area, int16_t page, int16_t left, int16_t top, const type_flic_header *button)
 {
-  int16_t v5; // ax
-  int16_t v6; // di
-  int16_t v7; // bx
-  int16_t v8; // ax
-  int16_t v9; // bx
-  int16_t v10; // ax
-  int16_t v11; // bx
-  int16_t v12; // ax
-  int16_t v13; // bx
-  int16_t v14; // ax
-  int16_t v15; // ax
-  int16_t v16; // bx
-  int16_t v17; // bx
-  int16_t v19; // [esp+38h] [ebp-Ch]
+  SetHelpArea(area, page, left, top, left + button->width, top + button->height);
+}
 
-  v5 = weaponPopupMiddle_19280C->height;
-  if ( a1 < 7 )
-    v5 = 102;
-  v6 = a3 + weaponPopupTop_1927C4->height + v5;
-  memset(word_19BC14, 0, sizeof(word_19BC14));
-  v7 = beamsButton_1927D4->width + a2 + 101;
-  v8 = beamsButton_1927D4->height;
-  word_19BC14[0] = 392;
-  word_19BC14[1] = a2 + 101;
-  word_19BC14[2] = v6 + 10;
-  word_19BC14[3] = v7;
-  word_19BC14[4] = v6 + 10 + v8;
-  v9 = missilesButton_192808->width + a2 + 203;
-  v10 = missilesButton_192808->height;
-  word_19BC14[5] = 393;
-  word_19BC14[6] = a2 + 203;
-  word_19BC14[7] = v6 + 10;
-  word_19BC14[8] = v9;
-  word_19BC14[9] = v6 + 10 + v10;
-  v11 = bombsButton_1927CC->width + a2 + 326;
-  v12 = bombsButton_1927CC->height;
-  word_19BC14[10] = 394;
-  word_19BC14[11] = a2 + 326;
-  word_19BC14[12] = v6 + 10;
-  word_19BC14[13] = v11;
-  word_19BC14[14] = v6 + 10 + v12;
-  v13 = specialsButton_1927DC->width + a2 + 429;
-  v14 = specialsButton_1927DC->height;
-  word_19BC14[15] = 395;
-  word_19BC14[16] = a2 + 429;
-  word_19BC14[17] = v6 + 10;
-  word_19BC14[18] = v13;
-  word_19BC14[19] = v6 + 10 + v14;
-  v15 = weaponCancelButton_192804->height;
-  v16 = a2 + 538 + weaponCancelButton_192804->width;
-  word_19BC14[20] = 396;
-  word_19BC14[21] = a2 + 538;
-  word_19BC14[22] = v6 + 82;
-  word_19BC14[23] = v16;
-  word_19BC14[24] = v6 + 82 + v15;
-  v17 = weaponAcceptButton_1927D8->width;
-  v19 = v6 + 130 + weaponAcceptButton_1927D8->height;
-  word_19BC14[25] = 397;
-  word_19BC14[26] = a2 + 538;
-  word_19BC14[27] = v6 + 130;
-  word_19BC14[28] = a2 + 538 + v17;
-  word_19BC14[29] = v19;
-  word_19BC14[30] = (a4 != 0) + 398;
-  word_19BC14[31] = a2 + 24;
-  word_19BC14[32] = v6 + 69;
-  word_19BC14[34] = v6 + 170;
-  word_19BC14[33] = a2 + 210;
-  DeactivateHelpList_1196F7();
-  return SetHelpList_1196B8((int)word_19BC14, 7);
+/* the weapon popup: the four kinds, cancel, accept and the options under the list */
+void SetWeaponPopupAreas_6F5C1(int16_t rowCount, int16_t x, int16_t y, int8_t missile)
+{
+  type_help_area *areas = weaponPopupHelp_19BC14;
+  int16_t bottomPart; // y of the part under the list
+
+  bottomPart = y + weaponPopupTop_1927C4->height + (rowCount < 7 ? 102 : weaponPopupMiddle_19280C->height);
+  memset(weaponPopupHelp_19BC14, 0, sizeof(weaponPopupHelp_19BC14));
+  SetButtonHelp(&areas[0], 392, x + 101, bottomPart + 10, beamsButton_1927D4);
+  SetButtonHelp(&areas[1], 393, x + 203, bottomPart + 10, missilesButton_192808);
+  SetButtonHelp(&areas[2], 394, x + 326, bottomPart + 10, bombsButton_1927CC);
+  SetButtonHelp(&areas[3], 395, x + 429, bottomPart + 10, specialsButton_1927DC);
+  SetButtonHelp(&areas[4], 396, x + 538, bottomPart + 82, weaponCancelButton_192804);
+  SetButtonHelp(&areas[5], 397, x + 538, bottomPart + 130, weaponAcceptButton_1927D8);
+  SetHelpArea(&areas[6], missile ? 399 : 398, x + 24, bottomPart + 69, x + 210, bottomPart + 170);
+  ReplaceHelpList_6FD10(areas, 7);
 }
 
 
 //----- (0006F826) --------------------------------------------------------
-/* wave 182: generated by tools/compare/jumpout_gen.py - the original
-   jumps into the tail at 0x6F53D */
-int sub_6F826(void)
+void SetGameMenuHelp_6F826(void)
 {
-  int t1;
-  int r2;
-
-  DeactivateHelpList_1196F7();
-  t1 = (int)(intptr_t)(dseg + 0x0997A) /* unk_18197A */;
-  r2 = SetHelpList_1196B8(t1, 12);
-  return r2;
+  ReplaceHelpList_6FD10(gameMenuHelp_18197A, 12);
 }
 
 
 //----- (0006F83B) --------------------------------------------------------
-/* wave 182: generated by tools/compare/jumpout_gen.py - the original
-   jumps into the tail at 0x6F53D */
-int sub_6F83B(void)
+void SetScrapFreightersHelp_6F83B(void)
 {
-  int t1;
-  int r2;
-
-  DeactivateHelpList_1196F7();
-  t1 = (int)(intptr_t)(dseg + 0x099F2) /* unk_1819F2 */;
-  r2 = SetHelpList_1196B8(t1, 1);
-  return r2;
+  ReplaceHelpList_6FD10(scrapFreightersHelp_1819F2, 1);
 }
 
 
 //----- (0006F850) --------------------------------------------------------
-/* wave 182: generated by tools/compare/jumpout_gen.py - the original
-   jumps into the tail at 0x6F53D */
-int sub_6F850(void)
+void SetLoadGameHelp_6F850(void)
 {
-  int t1;
-  int r2;
-
-  DeactivateHelpList_1196F7();
-  t1 = (int)(intptr_t)(dseg + 0x099FC) /* unk_1819FC */;
-  r2 = SetHelpList_1196B8(t1, 7);
-  return r2;
+  ReplaceHelpList_6FD10(loadGameHelp_1819FC, 7);
 }
-
-

@@ -226,7 +226,7 @@ int16_t sub_17227( int16_t a1, int16_t a2, char a3)
   int16_t v6; // cx
   char *v7; // esi
   char *v8; // edi
-  void *v9; // edx
+  const int16_t *v9; // edx
   int16_t v10; // ax
   int16_t v11; // cx
   char *v12; // esi
@@ -280,7 +280,7 @@ int16_t sub_17227( int16_t a1, int16_t a2, char a3)
           strcpy(v8, v7);
         }
         while ( v6 < 6 );
-        v9 = &unk_180E16;
+        v9 = diplomacyPages_180E16;
         v10 = 6;
       }
       else
@@ -293,10 +293,10 @@ int16_t sub_17227( int16_t a1, int16_t a2, char a3)
           strcpy(v13, v12);
         }
         while ( v11 < 5 );
-        v9 = &unk_180E0C;
+        v9 = diplomacyPages_180E0C;
         v10 = 5;
       }
-      SetDiplomacyListHelp_1FC13(v10, (int)v9);
+      SetDiplomacyListHelp_1FC13(v10, v9);
       v28 = 0;
       v14 = RunListMenu_11C4C1(10, 118, 245, dword_19A2D4, byte_19A744, 50, &v28, (int)v26, 17, 0, 0, 0, 0);
       v15 = v14;
@@ -416,7 +416,7 @@ void DiplomacyMenuLoop_1758C(void)
       SetFontColors2_120EB9((int)&unk_180DD4);
       SetFontColors3_120F07((int)&unk_180DDC);
       SetFontLineSpacing_120E24(4);
-      SetDiplomacyListHelp_1FC13(9, (int)&unk_180DE4);
+      SetDiplomacyListHelp_1FC13(9, diplomacyPages_180DE4);
       v11 = 0;
       switch ( (uint16_t)RunListMenu_11C4C1(
                                    10,
@@ -717,7 +717,7 @@ void ProposeTreatyMenu_17D5B( int16_t a1, int16_t a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E22);
+  SetDiplomacyListHelp_1FC13(7, diplomacyPages_180E22);
   v7 = 0;
   v13 = 0;
   switch ( (uint16_t)RunListMenu_11C4C1(
@@ -839,7 +839,7 @@ void BreakTreatyMenu_180D4( int16_t a1, int16_t a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E30);
+  SetDiplomacyListHelp_1FC13(7, diplomacyPages_180E30);
   v15 = 0;
   switch ( (uint16_t)RunListMenu_11C4C1(
                                10,
@@ -1340,7 +1340,7 @@ void sub_18B79(int16_t a1, int16_t a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  SetDiplomacyListHelp_1FC13(11, (int)&unk_180E3E);
+  SetDiplomacyListHelp_1FC13(11, diplomacyPages_180E3E);
   sel = 0;
   r = RunListMenu_11C4C1(10, 118, 245, dword_19A228, byte_19A744, 50, &sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
@@ -1452,7 +1452,7 @@ void sub_194C5(int16_t a1, int16_t a2)
   SetFontColors2_120EB9((int)&unk_180DD4);
   SetFontColors3_120F07((int)&unk_180DDC);
   SetFontLineSpacing_120E24(4);
-  SetDiplomacyListHelp_1FC13(7, (int)&unk_180E54);
+  SetDiplomacyListHelp_1FC13(7, diplomacyPages_180E54);
   sel = 0;
   r = RunListMenu_11C4C1(10, 118, 245, dword_19A198, byte_19A744, 50, &sel, (int)flags, 17, 0, 0, 0, 0);
   switch ( (uint16_t)r )
@@ -1890,7 +1890,7 @@ int DiplomacyPagedList_19F26(int16_t a1, int a2, int a3, char *a4, int16_t a5, c
     byte_19A744[50 * (n + 1)] = byte_178A64;
     ids[n] = 0x265;
     SetFontLineSpacing_120E24(4);
-    SetDiplomacyListHelp_1FC13(n + 2, (int)ids);
+    SetDiplomacyListHelp_1FC13(n + 2, ids);
     sel = 0;
     r = RunListMenu_11C4C1(10, 118, 245, a3, byte_19A744, 50, &sel, (int)flags, 17, 0, 0, 0, 0);
     if ( r == -1 || r == n )
@@ -4475,7 +4475,7 @@ void NetDiplomacyScreen_1DEF8(void)
         SetFontColors2_120EB9((int)&unk_180DD4);
         SetFontColors3_120F07((int)&unk_180DDC);
         SetFontLineSpacing_120E24(4);
-        SetDiplomacyListHelp_1FC13(11, (int)&unk_180DF6);
+        SetDiplomacyListHelp_1FC13(11, diplomacyPages_180DF6);
         v2 = 245;
         v1 = dword_19A2D4;
         v47 = 0;
@@ -5286,71 +5286,38 @@ void DiplomacyOptionsMenu_1F37C(int a1)
 
 
 //----- (0001FC13) --------------------------------------------------------
-void SetDiplomacyListHelp_1FC13( int16_t a1, int a2)
+/* pages: the help pages of the lines of a diplomacy list; the last area is the whole screen */
+void SetDiplomacyListHelp_1FC13(int16_t count, const int16_t *pages)
 {
-  int16_t v3 = 0; // eax
-  int16_t v4; // edx
-  int16_t v5 = 0; // eax
-  int16_t v6; // si
-  int16_t v7; // bx
-  int16_t v8; // ecx
-  int v9; // edi
-  int v10; // edx
-  int v11; // eax
-  int v13; // [esp+4h] [ebp-4h]
+  int16_t lineHeight;
+  int16_t top;
+  int16_t i;
 
   DeactivateHelpList_1196F7();
-  if ( (uint8_t)gameMode_199F3A < 2u || players_197F98[(uint8_t)diplomacyPartner_19AA66].objective != 100 )
+  if ( (uint8_t)gameMode_199F3A >= 2u && players_197F98[(uint8_t)diplomacyPartner_19AA66].objective == 100 )
+    return;
+  lineHeight = GetFontHeight_122259();
+  lineHeight += sub_122286();
+  top = lineHeight + 118;
+  for ( i = 0; i < count - 1; ++i )
   {
-    v3 = GetFontHeight_122259();
-    v4 = v3;
-    v5 = sub_122286();
-    v6 = 0;
-    v7 = a1 - 1;
-    v13 = v4 + v5;
-    v8 = v4 + v5 + 118;
-    while ( v6 < v7 )
-    {
-      v9 = v6;
-      v10 = 5 * v6;
-      word_19A5B6[v10] = 10;
-      word_19A5BA[v10] = 255;
-      word_19A5B8[v10] = v8;
-      word_19A5BC[v10] = v8 + GetFontHeight_122259();
-      ++v6;
-      v8 += v13;
-      word_19A5B4[v10] = *(_WORD *)(a2 + 2 * v9);
-    }
-    v11 = 5 * v7;
-    word_19A5B6[v11] = 0;
-    word_19A5B8[v11] = 0;
-    word_19A5BA[v11] = 639;
-    word_19A5BC[v11] = 479;
-    word_19A5B4[v11] = 694;
-    SetHelpList_1196B8((int)word_19A5B4, v7 + 1);
+    SetHelpArea(&diplomacyHelp_19A5B4[i], pages[i], 10, top, 255, top + GetFontHeight_122259());
+    top += lineHeight;
   }
-  return;   /* wave 184: 17F39 is the epilogue */
+  SetHelpArea(&diplomacyHelp_19A5B4[count - 1], 694, 0, 0, 639, 479);
+  SetHelpList_1196B8(diplomacyHelp_19A5B4, count);
 }
 
 
 //----- (0001FD06) --------------------------------------------------------
-int SetDiplomacyScreenHelp_1FD06( int16_t a1)
+/* one page for the whole screen */
+void SetDiplomacyScreenHelp_1FD06(int16_t page)
 {
-  int result; // eax
-
   DeactivateHelpList_1196F7();
-  if ( (uint8_t)gameMode_199F3A < 2u
-    || (result = players_197F98[(uint8_t)diplomacyPartner_19AA66].objective == 100,
-        players_197F98[(uint8_t)diplomacyPartner_19AA66].objective != 100) )
-  {
-    word_19A5B6[0] = 0;
-    word_19A5B8[0] = 0;
-    word_19A5BA[0] = 639;
-    word_19A5B4[0] = a1;
-    word_19A5BC[0] = 479;
-    return SetHelpList_1196B8((int)&word_19A5B4, 1);
-  }
-  return result;
+  if ( (uint8_t)gameMode_199F3A >= 2u && players_197F98[(uint8_t)diplomacyPartner_19AA66].objective == 100 )
+    return;
+  SetHelpArea(&diplomacyHelp_19A5B4[0], page, 0, 0, 639, 479);
+  SetHelpList_1196B8(diplomacyHelp_19A5B4, 1);
 }
 
 

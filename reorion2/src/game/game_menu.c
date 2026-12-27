@@ -488,7 +488,7 @@ char LoadGameSlots_7DA76(_WORD *a1, uint8_t a3, int a4)
   }
   else
   {
-    sub_6F850();
+    SetLoadGameHelp_6F850();
     ClearFields_11C2F0();
     a4 = 479;
     byte_199F09 = AddHiddenField_11438B(0, 0, 639, 479, &aNsqoA[4], 41);
@@ -638,7 +638,7 @@ void GameMenuScreen_7DD41(int a1, char *a3)
   v3 = 1;
   v20 = 0;
   AssignAutoFunction_1191CA(sub_7F701, 1);
-  sub_6F826();
+  SetGameMenuHelp_6F826();
   v5 = 0;
   while ( 1 )
   {
@@ -3572,7 +3572,7 @@ LABEL_13:
       TogglePagesWithAudio_1077D((int)v14);
       v15 = (int16_t *)AddHotKey_114C72(&aLnmhq[1]);
       AssignAutoFunction_1191CA(DrawMainMenuScreen_813A4, 2);
-      sub_6FAC0();
+      SetMainMenuHelp_6FAC0();
       word_19C096 = 10;
       dword_19C07C = 66;
       dword_19C078 = 422;

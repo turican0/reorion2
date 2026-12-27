@@ -3165,7 +3165,7 @@ void NetLoadGameScreen_F4D99(int16_t *a1)
   ApplyPaletteChanges_131F7B();
   SetPaletteDarkness_132C80(100);
   SetMouseList_123E6C(defaultMouseList_17CF00, 1);
-  sub_6FAD5();
+  SetNetLoadGameHelp_6FAD5();
   SetPageOff_124D41();
   v2 = LbxCacheLoad_127C27(aMultigmLbx, 0, lbxCachePool_193174);
   netScreenState_192680->unknown15 = v2;
@@ -3245,7 +3245,7 @@ LABEL_20:
         AssignAutoFunction_1191CA(DrawNetLoadGameScreen_F2082, 1);
         ClearFields_11C2F0();
         sub_F009A();
-        sub_6FAD5();
+        SetNetLoadGameHelp_6FAD5();
         goto LABEL_44;
       }
       if ( netScreenState_192680->unknown249 )
@@ -3379,7 +3379,7 @@ void sub_F520A(int a2)
   AssignAutoFunction_1191CA(sub_F28B4, 1);
   v2 = netScreenState_192680->unknown245;
   v3 = 0;
-  sub_6FB1F(netScreenState_192680->unknown243, v2);
+  SetNetPopupHelp_6FB1F(netScreenState_192680->unknown243, v2);
   while ( 1 )
   {
     ClearFields_11C2F0();

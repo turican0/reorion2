@@ -1361,7 +1361,7 @@ LABEL_18:
         DrawColoniesScreen_C3D34(i);
         CopyOffToBack_124DEC();
         sub_124C08();
-        sub_CDB18();
+        SetColoniesScreenHelp_CDB18();
       }
 LABEL_19:
       sub_C4169(a1, a2, i);
@@ -1424,7 +1424,7 @@ int16_t sub_C4169(_WORD *a1, int16_t *a2, int16_t a3)
         DrawColoniesScreen_C3D34(a3);
         CopyOffToBack_124DEC();
         sub_124C08();
-        sub_CDB18();
+        SetColoniesScreenHelp_CDB18();
       }
     }
     if ( *a2 == word_1A04F8[3 * a3 + v4] )
@@ -1521,7 +1521,7 @@ char sub_C4343_131(int16_t *a1, int16_t *a2, int a3)
             DrawColoniesScreen_C3D34(a3);
             CopyOffToBack_124DEC();
             sub_124C08();
-            sub_CDB18();
+            SetColoniesScreenHelp_CDB18();
             word_19994C = 0;
           }
           else
@@ -1635,7 +1635,7 @@ void ColoniesScreen_C4562(int a1, int a3)
   byte_182ACE = 1;
   redrawBackground_182ACA = 1;
   selectedStar_199960 = planets_1930D4[v3].star;
-  sub_CDB18();
+  SetColoniesScreenHelp_CDB18();
   AssignAutoFunction_1191CA(DrawColoniesScreen_C3D34, 1);
   DrawColoniesScreen_C3D34(a3);
   ClearPaletteChanged_131922(0, 255);

@@ -421,7 +421,7 @@ int ChooseRefitShip_C187B(void)
   GetAutoFunction_107AF(&dword_19FA1C);
   DeactivateAutoFunction_119281();
   AssignAutoFunction_1191CA(DrawChooseRefitShip_C14E8, 1);
-  sub_CDB2A();
+  SetRefitHelp_CDB2A();
   ClearFields_11C2F0();
   sub_C10EA();
   SetWindow_128AB6(0, 0, 639, 479);

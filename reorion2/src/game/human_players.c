@@ -226,7 +226,7 @@ LABEL_17:
       /* vlna 69: asm HumanPlayersScreen_628E2 predava alokovany zaznam (0EA9h = 3753 B) */
       v9 = RaceSelectScreen_5C510((int)(intptr_t)v17);   /* wave 184: 62AAF mov eax, [var_20] - the allocated record */
       v10 = v9;
-      sub_6FB88(v20, v24);   /* 62ABD movsx eax, [var_14]; edx = [var_4] */
+      SetHumanPlayersHelp_6FB88(v20, v24);   /* 62ABD movsx eax, [var_14]; edx = [var_4] */
       if ( v10 )
       {
         v11 = v21;

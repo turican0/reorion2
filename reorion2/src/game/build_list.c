@@ -3274,7 +3274,7 @@ void BuildListScreen_B4041(void)
   v6_w = SetFontCharSpacing_120E8C(1);
   v7 = sub_BB954();
   nullsub_7(v7);
-  sub_CDB3C();
+  SetBuildListHelp_CDB3C();
   if ( !byte_1827BD )
   {
     v5 = 0;
@@ -3303,7 +3303,7 @@ void BuildListScreen_B4041(void)
   sub_B3E7A();
   redrawBackground_182ACA = 1;
   AssignAutoFunction_1191CA(DrawBuildListScreen_B3CF7, 1);
-  sub_CDB3C();
+  SetBuildListHelp_CDB3C();
   ClearPaletteChanged_131922(0, 255);
   DrawBuildListScreen_B3CF7();
   FadeIn_C5C44();

@@ -13,43 +13,6 @@
 #define word_183E5F ((int16_t *)(block_183E15 + 0x4A))
 
 
-/* block_181768 (0x181768..0x181862): table of 10-byte button records; sub_6F280 writes records 15 and 16 through unk_1817FE..unk_181810 */
-#define unk_181768 (*(_UNKNOWN *)(block_181768 + 0x0))
-#define unk_1817FE (*(int16_t *)(block_181768 + 0x96))
-#define unk_181800 (*(int16_t *)(block_181768 + 0x98))
-#define unk_181802 (*(int16_t *)(block_181768 + 0x9A))
-#define unk_181804 (*(int16_t *)(block_181768 + 0x9C))
-#define unk_181806 (*(int16_t *)(block_181768 + 0x9E))
-#define unk_181808 (*(int16_t *)(block_181768 + 0xA0))
-#define unk_18180A (*(int16_t *)(block_181768 + 0xA2))
-#define unk_18180C (*(int16_t *)(block_181768 + 0xA4))
-#define unk_18180E (*(int16_t *)(block_181768 + 0xA6))
-#define unk_181810 (*(int16_t *)(block_181768 + 0xA8))
-
-/* block_19BAD4 (0x19BAD4..0x19BC14): table of 10-byte button records filled by a 0x140-byte copy */
-#define unk_19BAD4 (*(_UNKNOWN *)(block_19BAD4 + 0x0))
-#define unk_19BB4C (*(int16_t *)(block_19BAD4 + 0x78))
-#define unk_19BB4E (*(int16_t *)(block_19BAD4 + 0x7A))
-#define unk_19BB50 (*(int16_t *)(block_19BAD4 + 0x7C))
-#define unk_19BB52 (*(int16_t *)(block_19BAD4 + 0x7E))
-#define unk_19BB54 (*(int16_t *)(block_19BAD4 + 0x80))
-
-/* block_19BC90 (0x19BC90..0x19BDDA): table of 10-byte button records filled by a 0x14A-byte copy */
-#define unk_19BC90 (*(_UNKNOWN *)(block_19BC90 + 0x0))
-#define word_19BC94 ((int16_t *)(block_19BC90 + 0x4))
-#define unk_19BD44 (*(int16_t *)(block_19BC90 + 0xB4))
-#define unk_19BD46 (*(int16_t *)(block_19BC90 + 0xB6))
-#define unk_19BD48 (*(int16_t *)(block_19BC90 + 0xB8))
-#define unk_19BD4A (*(int16_t *)(block_19BC90 + 0xBA))
-#define unk_19BD4C (*(int16_t *)(block_19BC90 + 0xBC))
-
-/* block_19BE34 (0x19BE34..0x19BEB6): table filled by a 0x82-byte copy from off_1818F8 */
-#define unk_19BE34 (*(_UNKNOWN *)(block_19BE34 + 0x0))
-#define word_19BE74 (*(int16_t *)(block_19BE34 + 0x40))
-#define word_19BE78 (*(int16_t *)(block_19BE34 + 0x44))
-#define word_19BE7E (*(int16_t *)(block_19BE34 + 0x4A))
-#define word_19BE82 (*(int16_t *)(block_19BE34 + 0x4E))
-
 /* block_19E564 (0x19E564..0x19EAF4): structure cleared by a 1421-byte memset */
 #define unk_19E564 (*(_UNKNOWN *)(block_19E564 + 0x0))
 #define word_19E574 ((int16_t *)(block_19E564 + 0x10))

@@ -136,20 +136,20 @@ void InfoScreen_106CAC( int a1)
     switch ( (int16_t)v33 )
     {
       case 0:
-        sub_103A1B();
+        SetInfoHistoryHelp_103A1B();
         v20 = InfoHistoryGraphPage_107E95((int)(intptr_t)v24, v17);
         goto LABEL_17;
       case 1:
-        sub_103A0C();
+        SetInfoTechReviewHelp_103A0C();
         v20 = InfoTechReviewPage_108057((int)(intptr_t)v24, v17);
         byte_183F42 = 0;
         goto LABEL_17;
       case 2:
-        sub_1039FD();
+        SetInfoRaceStatisticsHelp_1039FD();
         v20 = InfoRaceStatisticsPage_1089C6((int)(intptr_t)v24, v17);   /* wave 179: asm 0x107007 eax = &var_E0, edx = si */
         goto LABEL_17;
       case 3:
-        sub_1039EE();
+        SetInfoTurnSummaryHelp_1039EE();
         v20 = InfoTurnSummaryPage_108F98((int)(intptr_t)v24, v17);   /* wave 178: asm 0x106FD7 `mov edi, eax` */
         goto LABEL_17;
       case 4:
@@ -1359,73 +1359,33 @@ LABEL_39:
 
 
 //----- (001088A0) --------------------------------------------------------
-char sub_1088A0_131( int16_t a1, int16_t a2, unsigned int a3)
+/* adds a help area for the government and for each trait of the player, the list
+   of them begins at x, y; the result is never read */
+char sub_1088A0_131(int16_t x, int16_t y, unsigned int player)
 {
-  int16_t v4; // ecx
-  int16_t v5; // di
-  uint16_t v6; // bx
-  unsigned int v7 = 0; // eax
-  int16_t v8 = 0; // edx
-  int v9; // eax
-  int16_t v10; // dx
-  int v12; // [esp+0h] [ebp-10h]
-  int16_t v13; // [esp+4h] [ebp-Ch]
-  int16_t v14; // [esp+8h] [ebp-8h]
-  int16_t v15; // [esp+Ch] [ebp-4h]
+  int16_t bottom = y + 9;
+  int16_t trait;
+  int16_t page;
+  int8_t value;
 
-  v4 = a2;
-  v12 = (uint8_t *)&players_197F98[a3] + 2207;
-  v5 = 443;
-  v15 = a1 + 175;
-  v13 = 442;
-  v6 = 0;
-  v14 = a2 + 9;
-  do
+  for ( trait = 0; trait < 31; ++trait )
   {
-    LOBYTE(v7) = *(_BYTE *)(v12 + v6);
-    if ( (_BYTE)v7 || !v6 )
-    {
-      if ( v6 )
-      {
-        if ( v6 == 15 )
-        {
-          if ( (v7 & 0x80u) == 0 )
-            word_1ACFEC[5 * word_1AD1FA] = 457;
-          else
-            word_1ACFEC[5 * word_1AD1FA] = 458;
-          goto LABEL_14;
-        }
-        if ( v6 >= 0xFu )
-        {
-          word_1ACFEC[5 * word_1AD1FA] = v5;
-          goto LABEL_14;
-        }
-        v9 = 5 * word_1AD1FA;
-        v8 = v13;
-      }
-      else
-      {
-        v8 = (char)v7 / 2 + 474;
-        v9 = 5 * word_1AD1FA;
-      }
-      word_1ACFEC[v9] = v8;
-LABEL_14:
-      v7 = 10 * word_1AD1FA;
-      word_1ACFEE[v7 / 2] = a1;
-      word_1ACFF0[v7 / 2] = v4;
-      ++word_1AD1FA;
-      word_1ACFF2[v7 / 2] = v15;
-      v10 = v14;
-      v4 += Hook150_CodeByte(0x1089A6, 13);
-      v14 += Hook150_CodeByte(0x1089AA, 13);
-      word_1ACFF4[v7 / 2] = v10;
-    }
-    ++v13;
-    ++v6;
-    ++v5;
+    value = players_197F98[player].traits[trait];
+    if ( trait == 0 )
+      page = value / 2 + 474;
+    else if ( value == 0 )
+      continue;
+    else if ( trait < 15 )
+      page = trait + 442;
+    else if ( trait == 15 )
+      page = value < 0 ? 458 : 457;
+    else
+      page = trait + 443;
+    SetHelpArea(&raceHelp_1ACFEC[raceHelpCount_1AD1FA++], page, x, y, x + 175, bottom);
+    y += Hook150_CodeByte(0x1089A6, 13);
+    bottom += Hook150_CodeByte(0x1089AA, 13);
   }
-  while ( v6 < 0x1Fu );
-  return v7;
+  return 0;
 }
 
 
@@ -1451,9 +1411,6 @@ int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   int v14; // ecx
   int v15; // ebx
   int v16; // ebx
-  int v17; // eax
-  int v18; // eax
-  int v19; // eax
   int v20; // edx
   int v21; // eax
   int16_t v24; // [esp+0h] [ebp-8Ah]
@@ -1530,7 +1487,7 @@ int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
   v35 = (int16_t *)((char *)word_183CA7 + sizeof(word_183CA7));
   do
   {
-    word_1AD1FA = 0;
+    raceHelpCount_1AD1FA = 0;
     v10 = word_183CA7;
     v11 = v35;
     while ( v10 < v11 )
@@ -1575,29 +1532,10 @@ int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
       ++v12;
     }
     while ( v41 < 4u );
-    v17 = 5 * word_1AD1FA;
-    word_1ACFEC[v17] = 242;
-    word_1ACFEE[v17] = 0;
-    word_1ACFF0[v17] = 40;
-    word_1ACFF2[v17] = 205;
-    ++word_1AD1FA;
-    word_1ACFF4[v17] = 197;
-    v18 = 5 * word_1AD1FA;
-    word_1ACFEC[v18] = 243;
-    word_1ACFEE[v18] = 0;
-    word_1ACFF0[v18] = 198;
-    word_1ACFF2[v18] = 205;
-    ++word_1AD1FA;
-    word_1ACFF4[v18] = 479;
-    v19 = 5 * word_1AD1FA;
-    word_1ACFEC[v19] = 248;
-    word_1ACFEE[v19] = 206;
-    word_1ACFF0[v19] = 0;
-    word_1ACFF2[v19] = 639;
-    ++word_1AD1FA;
-    word_1ACFF4[v19] = 479;
-    DeactivateHelpList_1196F7();
-    SetHelpList_1196B8((int)word_1ACFEC, word_1AD1FA);
+    SetHelpArea(&raceHelp_1ACFEC[raceHelpCount_1AD1FA++], 242, 0, 40, 205, 197);
+    SetHelpArea(&raceHelp_1ACFEC[raceHelpCount_1AD1FA++], 243, 0, 198, 205, 479);
+    SetHelpArea(&raceHelp_1ACFEC[raceHelpCount_1AD1FA++], 248, 206, 0, 639, 479);
+    ReplaceHelpList_6FD10(raceHelp_1ACFEC, raceHelpCount_1AD1FA);
     CopyOffToBack_124DEC();
     sub_109DB5();
     do
@@ -1850,15 +1788,15 @@ int16_t InfoReferencePage_109331(int a1, int16_t a2)
   {
     if ( (uint8_t)byte_1AD207 <= 1u )
     {
-      sub_1039B9();
+      SetReferenceCategoryHelp_1039B9();
       return ReferenceCategoryPage_10988E(a1);
     }
     if ( byte_1AD207 != 2 )
       return 0;   /* asm 0x109384 -> loc_107FEE */
-    sub_1039C8();
+    SetHowToHelp_1039C8();
     return ReferenceHowToPage_109762(a1);
   }
-  sub_103990();
+  SetReferenceHelp_103990();
   return ReferenceCategoriesPage_1093CD(a1, a2);
 }
 

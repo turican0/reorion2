@@ -444,11 +444,6 @@ int word_18F500;
    mohl skoncit v kodu (zmereno: zapis na 0x2149DF uvnitr modulu). */
 int word_19296C;
 int word_192B10;
-int word_192C80;
-int word_192C82;
-int word_192C84;
-int word_192C86;
-int word_192C88;
 /* vlna 88: duplicitni skalar - skutecne pole je v orion_data.c */
 /* vlna 85: DUPLICITNI skalarni definice - skutecne pole je v orion_data.c word_192FDE */
 /* vlna 156: duplicita - skutecna pamet je word_192FDC */
@@ -470,11 +465,6 @@ int word_1991B6;
 int word_19A020;
 int word_19A022;
 int word_19A0C8;
-int word_19A5B4;
-int word_19A5B6;
-int word_19A5B8;
-int word_19A5BA;
-int word_19A5BC;
 /* vlna 73: word_19B694 a word_19B6C8 jsou ted souvisla pole v orion_data.c
    (word_19B6DC je makro do word_19B6C8), duplicitni skalary tu prekazely. */
 int word_19C0A0;
@@ -505,11 +495,6 @@ int word_1AAF8F;
 int word_1AAF91;
 int word_1ACE78;
 int word_1ACE7A;
-int word_1ACFEC;
-int word_1ACFEE;
-int word_1ACFF0;
-int word_1ACFF2;
-int word_1ACFF4;
 int word_1B43B8;
 int word_1BD356;
 int word_1BD358;

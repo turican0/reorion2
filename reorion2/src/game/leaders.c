@@ -669,7 +669,7 @@ int OfferLeaderHire_92D72( int16_t a1)
     SetMouseList_123E6C(unk_18228C, 1);
     byte_199F15 = -1;
   }
-  sub_9872C();
+  SetLeadersScreenHelp_9872C();
   byte_19C543 = 0;
   AssignAutoFunction_1191CA(DrawLeadersScreen_93550, 1);
   byte_199F11 = 1;
@@ -690,13 +690,8 @@ int16_t sub_92E72_131()
 
   v0 = 0;
   LOWORD(v1) = 0;
-  do
-  {
-    v2 = 2 * (int16_t)v1;
-    LOWORD(v1) = v1 + 1;
-    *(_WORD *)(v2 + dword_193188) = -1;
-  }
-  while ( (int16_t)v1 < 67 );
+  for ( i = 0; i < 67; ++i )
+    shownLeaders_193188[i] = -1;
   v3 = 0;
   for ( i = 0; i < 67 && !v3; ++i )
   {
@@ -709,7 +704,7 @@ int16_t sub_92E72_131()
       if ( (int16_t)v1 == currentPlayer_19999C && (!byte_199F1F && v6 || byte_199F1F && v7) )
       {
         v1 = v0++;
-        *(_WORD *)(dword_193188 + 2 * v1) = i;
+        shownLeaders_193188[v1] = i;
         if ( v0 >= 4 )
           v3 = 1;
       }
@@ -1099,7 +1094,7 @@ void DrawLeadersScreen_93550( int a1)
     sub_964BB();
   for ( i = 0; i < word_1999A6; ++i )
   {
-    v2 = (int16_t *)(2 * i + dword_193188);
+    v2 = &shownLeaders_193188[i];
     if ( *v2 > -1 )
       sub_973CC(i, *v2);
   }
@@ -1250,7 +1245,7 @@ void DrawLeadersBackground_93A1E()
   Fill_128C32(0, 0, 639, 479, 0);
   for ( i = 0; i < word_1999A6; ++i )
   {
-    v6 = *(int16_t *)(dword_193188 + 2 * i);
+    v6 = shownLeaders_193188[i];
     if ( v6 > -1 )
     {
       v1 = (int16_t *)(uintptr_t)*(uint32_t *)(6 * i + dword_19C458);
@@ -1413,12 +1408,10 @@ void sub_93DF7()
   _DWORD *v6; // edx
   int v7; // eax
   int v8; // ebx
-  int v9; // [esp+0h] [ebp-8h]
 
   for ( i = 0; i < word_1999A6; ++i )
   {
-    v9 = 2 * i;
-    v1 = *(_WORD *)(v9 + dword_193188);
+    v1 = shownLeaders_193188[i];
     v2 = v1;
     if ( v1 > -1 )
     {
@@ -1426,12 +1419,12 @@ void sub_93DF7()
       v4 = 6 * i;
       v5 = dword_19C458;
       *(_DWORD *)(dword_19C458 + v4) = v3;
-      *(_WORD *)(v5 + v4 + 4) = *(_WORD *)(v9 + dword_193188);
+      *(_WORD *)(v5 + v4 + 4) = shownLeaders_193188[i];
       v6 = sub_92619(v2, dword_193118, 0);
       v7 = 6 * (i + 4);
       v8 = dword_19C458;
       *(_DWORD *)(dword_19C458 + v7) = v6;
-      *(_WORD *)(v8 + v7 + 4) = *(_WORD *)(v9 + dword_193188);
+      *(_WORD *)(v8 + v7 + 4) = shownLeaders_193188[i];
     }
   }
   return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
@@ -2321,7 +2314,7 @@ void LeadersScreen_94C1D(int a4)
   returnScreen_199A10 = (uint8_t)lastScreen_199F19;
   sub_93BB0(a4);
   byte_199F09 = 0;
-  sub_9872C();
+  SetLeadersScreenHelp_9872C();
   while ( 1 )
   {
     if ( v61 )
@@ -2416,7 +2409,7 @@ void LeadersScreen_94C1D(int a4)
           v25 = *(_WORD *)(dword_192B24 + 13 * v48 + 11);
           DeactivateHelpList_1196F7();
           ShipInfoScreen_31F25(v25);
-          sub_9872C();
+          SetLeadersScreenHelp_9872C();
           byte_199F11 = 1;
         }
       }
@@ -2612,7 +2605,7 @@ LABEL_100:
     if ( v64[0] )
     {
       v64[0] = 0;
-      sub_9872C();
+      SetLeadersScreenHelp_9872C();
       if ( !byte_199F1F )
       {
         InitLeadersScroll_97156(scrollList_1975C4);
@@ -2969,8 +2962,8 @@ _BOOL1 DrawLeaderEntry_95BAA( int16_t a1,
   SetFontEffectColors_120DED(0, 0);
   if ( currentScreen_199A08 == 29 )
   {
-    if ( a1 > -1 && byte_199F0F == *(_WORD *)(dword_193188 + 2 * a1)
-      || a1 > -1 && byte_199F15 == *(_WORD *)(dword_193188 + 2 * a1) )
+    if ( a1 > -1 && byte_199F0F == (uint16_t)shownLeaders_193188[a1]
+      || a1 > -1 && byte_199F15 == (uint16_t)shownLeaders_193188[a1] )
     {
       v13 = &unk_182298;
     }
@@ -3810,12 +3803,12 @@ int16_t sub_96E95(int a1, int a2, int16_t a3, int16_t a4, _BYTE *a5, _WORD *a6, 
       if ( a4 == *(int16_t *)((char *)word_19C408 + v8) )
       {
         result = 0;
-        *a6 = *(_WORD *)(2 * v18 + dword_193188);
+        *a6 = shownLeaders_193188[v18];
       }
       else if ( a4 == -*(int16_t *)((char *)word_19C408 + v8) )
       {
         result = 1;
-        *a6 = *(_WORD *)(dword_193188 + 2 * v18);
+        *a6 = shownLeaders_193188[v18];
         *a7 = *(int16_t *)((char *)&word_19C412 + v8);
       }
     }
@@ -3827,13 +3820,13 @@ int16_t sub_96E95(int a1, int a2, int16_t a3, int16_t a4, _BYTE *a5, _WORD *a6, 
     if ( a4 == *(_WORD *)(v17 + a1) || a4 == *(_WORD *)(v17 + a2) )
     {
       result = 0;
-      v10 = *(_WORD *)(dword_193188 + 2 * j);
+      v10 = shownLeaders_193188[j];
     }
     else
     {
       if ( -*(int16_t *)(v17 + a2) != a4 )
         continue;
-      v10 = *(_WORD *)(v17 + dword_193188);
+      v10 = shownLeaders_193188[j];
       result = 1;
     }
     *a6 = v10;
@@ -3846,14 +3839,14 @@ int16_t sub_96E95(int a1, int a2, int16_t a3, int16_t a4, _BYTE *a5, _WORD *a6, 
       if ( a3 == *(_WORD *)(v12 + a1) || a3 == *(_WORD *)(v12 + a2) )
       {
         result = 4;
-        *a5 = *(_BYTE *)(dword_193188 + 2 * k);
+        *a5 = (uint8_t)shownLeaders_193188[k];
       }
       for ( m = 0; m < 5 && result == -1; ++m )
       {
         if ( a3 == word_19C408[10 * k + m] )
         {
           result = 4;
-          *a5 = *(_BYTE *)(dword_193188 + 2 * k);
+          *a5 = (uint8_t)shownLeaders_193188[k];
         }
       }
     }
@@ -4088,7 +4081,7 @@ void sub_97400()
   v1 = 0;
   while ( 1 )
   {
-    v2 = *(int16_t *)(dword_193188 + 2 * v1);
+    v2 = shownLeaders_193188[v1];
     if ( v2 <= -1 )
     {
       v3 = 0;
@@ -5188,76 +5181,50 @@ void sub_98489()
 
 
 //----- (00098633) --------------------------------------------------------
-void sub_98633(int a1)
+/* the skill lines shown for the four leaders: the common skills (kind 0) and those
+   of the captains (1) or of the administrators (2) */
+void CountShownSkills_98633(int16_t *skillCounts)
 {
-  int16_t v1; // cx
-  int16_t v2; // di
-  type_leader *v3; // eax
-  int16_t v4; // dx
-  int16_t j; // si
-  char v6; // al
-  int16_t i; // si
-  char v8; // al
+  const type_leader *leader;
+  int16_t row;
+  int16_t skill;
+  char kind;
 
-  v1 = 0;
-  while ( 1 )
+  for ( row = 0; row < 4; ++row )
   {
-    v2 = *(_WORD *)(dword_193188 + 2 * v1);
-    if ( v2 > -1 )
+    if ( shownLeaders_193188[row] < 0 )
+      continue;
+    leader = &leaders_1930DC[shownLeaders_193188[row]];
+    if ( leader->type != 0 && leader->type != 1 )
+      continue;
+    for ( skill = 0; skill < 54; ++skill )
     {
-      v3 = &leaders_1930DC[v2];
-      v4 = v3->playerIndex;
-      if ( v3->type )
+      kind = byte_17D21D[18 * skill];
+      if ( kind == 0 )
       {
-        if ( v3->type == 1 )
-        {
-          for ( i = 0; i < 54; ++i )
-          {
-            if ( byte_17D21D[18 * i] || !LeaderHasSkill_9467D(v2, i) )
-            {
-              if ( byte_17D21D[18 * i] != 2 )
-                continue;
-              v8 = LeaderHasSkill2_9469E(v2, i);   /* wave 182: 0x98701 */
-              if ( !v8 )
-                continue;
-            }
-            ++*(_WORD *)(a1 + 2 * v1);
-          }
-        }
+        if ( LeaderHasSkill_9467D(shownLeaders_193188[row], skill) )
+          ++skillCounts[row];
       }
-      else
+      else if ( kind == (leader->type == 1 ? 2 : 1) )
       {
-        for ( j = 0; j < 54; ++j )
-        {
-          if ( byte_17D21D[18 * j] || !LeaderHasSkill_9467D(v2, j) )
-          {
-            if ( byte_17D21D[18 * j] != 1 )
-              continue;
-            v6 = LeaderHasSkill2_9469E(v2, j);   /* wave 182: 0x986A7 */
-            if ( !v6 )
-              continue;
-          }
-          ++*(_WORD *)(a1 + 2 * v1);
-        }
+        if ( LeaderHasSkill2_9469E(shownLeaders_193188[row], skill) )
+          ++skillCounts[row];
       }
     }
-    if ( ++v1 >= 4 )
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
   }
 }
 
 
 //----- (0009872C) --------------------------------------------------------
-void sub_9872C()
+void SetLeadersScreenHelp_9872C(void)
 {
-  _BYTE v0[8]; // [esp+0h] [ebp-8h] BYREF
+  int16_t skillCounts[4] = { 0, 0, 0, 0 };
 
-  memset(v0, 0, sizeof(v0));
-  sub_98633((int)v0);
+  CountShownSkills_98633(skillCounts);
   if ( byte_199F1F == 1 )
-    sub_6F95F((int)v0);
+    SetColonyLeadersHelp_6F95F(skillCounts);
   else
-    sub_6F9BD((int)v0, word_19992C);
+    SetShipOfficersHelp_6F9BD(skillCounts, word_19992C);
 }
 
 
@@ -5281,7 +5248,7 @@ void sub_98771( int16_t a1)
   Hook150_1E31F3(a1);   /* 1.50 0987DC */
   sub_92E72();
   sub_93DF7();
-  sub_9872C();
+  SetLeadersScreenHelp_9872C();
   byte_19C544 = -1;
 }
 

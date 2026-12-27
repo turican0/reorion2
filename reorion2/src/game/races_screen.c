@@ -61,7 +61,7 @@ void DrawRaceRelations_10A6C0(int16_t player)
   }
   sub_103C23(0, (int)(intptr_t)value);
   ClearFields_11C2F0();
-  sub_103AB7();
+  SetRaceRelationsHelp_103AB7();
   sub_1172FC();
   ServiceAudioTick_FE8BE(0);
   portrait = (type_flic_header *)LbxReload_126AFD(aRacesLbx_0, other->picture + 32, mainPool_192ED4);
@@ -314,7 +314,7 @@ void RacesScreen_10ACBA(void)
     homeSpies_1AD398 = &homeSpies;
     draggedSpies_1AD39C = &draggedSpies;
     ServiceAudioTick_FE8BE(0);
-    sub_103AA2();
+    SetRacesScreenHelp_103AA2();
     ClearFields_11C2F0();
     SetPageOff_124D41();
     sub_124C08();

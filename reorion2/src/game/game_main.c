@@ -1047,8 +1047,7 @@ char LoadGame_10E2F(int16_t a1, int a4)
   UpdateStarDisplayOwners_8A4C4();
   v38 = sub_918D5(2);
   if ( (_WORD)v38 )
-    v38 = sub_71A17();
-  nullsub_12(v38);
+    sub_71A17();
   byte_199CAF = v50[211];
   difficulty_199CB0 = v50[212];
   optNumPlayers_199CB1 = v50[213];
@@ -2494,19 +2493,19 @@ int LoadMainScreenGraphics_131C2(void)
   dword_1932A4 = (int)v7;
   dword_19328C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 60, dword_192EF4);
   ServiceAudioTick_FE8BE(dword_19328C);
-  dword_193284 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 61, dword_192EF4);
-  dword_1932A0 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 62, dword_192EF4);
-  dword_1932C0 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 63, dword_192EF4);
-  dword_193290 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 64, dword_192EF4);
-  dword_1932B4 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 65, dword_192EF4);
-  dword_193278 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 66, dword_192EF4);
-  dword_1932C4 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 67, dword_192EF4);
-  dword_19329C = (int)LbxReloadNext_126B42(aBuffer0Lbx, 68, dword_192EF4);
-  dword_1932B8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 69, dword_192EF4);
-  dword_193280 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 70, dword_192EF4);
-  dword_193288 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 71, dword_192EF4);
+  dword_193284 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 61, dword_192EF4);
+  dword_1932A0 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 62, dword_192EF4);
+  dword_1932C0 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 63, dword_192EF4);
+  dword_193290 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 64, dword_192EF4);
+  dword_1932B4 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 65, dword_192EF4);
+  fleetButton_193278 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 66, dword_192EF4);
+  dword_1932C4 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 67, dword_192EF4);
+  dword_19329C = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 68, dword_192EF4);
+  dword_1932B8 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 69, dword_192EF4);
+  dword_193280 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 70, dword_192EF4);
+  dword_193288 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 71, dword_192EF4);
   v9 = 205;
-  dword_1931B8 = (int)LbxReloadNext_126B42(aBuffer0Lbx, 72, dword_192EF4);
+  dword_1931B8 = (type_flic_header *)LbxReloadNext_126B42(aBuffer0Lbx, 72, dword_192EF4);
   v10 = 0;
   GetRemainingBlockSpace_111499(dword_192EF4);
   do

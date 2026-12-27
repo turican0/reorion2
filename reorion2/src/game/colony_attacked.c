@@ -1716,7 +1716,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
   redrawBackground_182ACA = 1;
   GetAutoFunction_107AF(&v12);
   AssignAutoFunction_1191CA(DrawColonyAttacked_B7289, 1);
-  sub_CDAED((int)&unk_182953, 3);
+  ReplaceHelpList_CDAED(colonyAttackedHelp_182953, 3);
   Fill_128C32(0, 0, 639, 479, 0);
   DrawColonyAttacked_B7289();
   SetPaletteDarkness_132C80(100);
@@ -1750,7 +1750,7 @@ int16_t ShowColonyAttacked_B7491(type_ground_army *a1, type_ground_army *a2, int
       {
         redrawBackground_182ACA = 1;
         word_19994C = 0;
-        sub_CDAED((int)&unk_182953, 3);
+        ReplaceHelpList_CDAED(colonyAttackedHelp_182953, 3);
       }
     }
     ReleaseTime_12C2C6(1);

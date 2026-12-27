@@ -712,12 +712,6 @@ char *off_182314 = "SCORE.LBX"; // weak
 uint16_t (*off_183554)[360] = (uint16_t (*)[360])&unk_1A8B34;   /* AI planet values [player][planet] */
 uint16_t (*off_183558)[360] = (uint16_t (*)[360])&unk_1A74B4;   /* the same with the neighbours */
 char a1200[5] = "1200"; // weak
-/* PORT (vlna 123): styly oken obrazovky INFO. Kazdy blok ma DESET bajtu
-   a sub_103990 (a jeho sest dvojcat) ho kopiruje pres `movsd/movsd/movsw`
-   do unk_1836B4. IDA z toho udelala tri jednobajtova prirazeni a ze sesti
-   dvojcat NO-OP JUMPOUTy, takze se styl okna nikdy neprepnul.
-   Data primo z obrazu hry (dseg02:0017B6A0 a dal, C jmeno = asm + 0x8000). */
-   /* cil kopie */
 char *off_183871[21] =
 {
   "th",
@@ -1522,6 +1516,22 @@ type_flic_header *weaponCancelButton_192804;
 type_flic_header *weaponAcceptButton_1927D8;
 type_flic_header *weaponPopupTop_1927C4;
 type_flic_header *weaponPopupMiddle_19280C;
+/* the rows of the fleet panel, see GetFleetRowPictures */
+type_flic_header *fleetButton_193278;
+type_flic_header *dword_1931B8;
+type_flic_header *dword_193280;
+type_flic_header *dword_193284;
+type_flic_header *dword_193288;
+type_flic_header *dword_193290;
+type_flic_header *dword_19329C;
+type_flic_header *dword_1932A0;
+type_flic_header *dword_1932B4;
+type_flic_header *dword_1932B8;
+type_flic_header *dword_1932C0;
+type_flic_header *dword_1932C4;
+int16_t *shownLeaders_193188;                   /* indices of the leaders on the screen, 67 */
+const type_help_area *helpList_1B0838;          /* the areas of the current screen */
+const type_help_area *savedHelpList_19BC8C;
 type_flic_header *weaponPopupBottom_1927C8;
 type_flic_header *weaponMarker_1927FC;
 type_flic_header *arcFrame_1927E0;

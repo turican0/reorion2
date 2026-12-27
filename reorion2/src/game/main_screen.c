@@ -915,7 +915,7 @@ uint16_t HandleAudienceRequest_8354E(int16_t a1)
   v7 = 0;
   v8 = (400 - *(int16_t *)(dword_1975CC + 2)) / 2 + 21;
   v9 = 0;
-  v10 = sub_6FB73(v6, v8);   /* 835F9 */
+  SetAudienceRequestHelp_6FB73(v6, v8);
   while ( 1 )
   {
     v11 = GetInput_1171AB(v6);
@@ -940,7 +940,7 @@ LABEL_9:
     if ( v7 )
     {
       ReleaseBlock_1113CC(mainPool_192ED4);
-      sub_6F280();
+      SetMainScreenHelp_6F280();
       word_19994C = 1;
       byte_19C18E = 0;
       return v9;   /* vlna 79: cil 0x83CFF je epilog funkce */
@@ -2847,7 +2847,7 @@ void MainScreen_86188(char *a1)
   dword_1932D0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v2);
   sub_A20CD();
   memset(&word_199EC7, -1, 9);
-  sub_6F280();
+  SetMainScreenHelp_6F280();
   v3 = 0;
   do
   {
@@ -2932,7 +2932,7 @@ void MainScreen_86188(char *a1)
     {
       DeactivateHelpList_1196F7();
       sub_8249C();
-      sub_6F280();
+      SetMainScreenHelp_6F280();
     }
     byte_190488[currentPlayer_19999C] = 1;
   }
@@ -2998,7 +2998,7 @@ void MainScreen_86188(char *a1)
       SetMouseList_123E6C(defaultMouseList_17CF00, 1);
       v82 = 0;
       AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
-      sub_6F280();
+      SetMainScreenHelp_6F280();
     }
     if ( cheatUsed_1ACE74 )
     {
@@ -3402,7 +3402,7 @@ LABEL_207:
           byte_199F0C = 0;
           SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
-          sub_6F280();
+          SetMainScreenHelp_6F280();
         }
       }
       else if ( (int16_t)v85 != word_19C178 || mapScale_199992 >= mapScaleMax_1999A0 || word_199976 )
@@ -3411,7 +3411,7 @@ LABEL_207:
         {
           sub_9191D();
           byte_199F0C = 0;
-          sub_6F280();
+          SetMainScreenHelp_6F280();
           SetMouseList_123E6C(defaultMouseList_17CF00, 1);
           AssignAutoFunction_1191CA(DrawMainScreenView_84555, 1);
           v57 = ScaleFromMapScale_7927F(word_19C15E - 21);   /* wave 182: 0x87425 */
@@ -4320,57 +4320,47 @@ void DrawStarNames_88CB7()
 
 
 //----- (00088D39) --------------------------------------------------------
-int16_t sub_88D39( int a1, int16_t *a4)
+void sub_88D39(int a1, int16_t *a4)
 {
-  int v4 = 0; // eax
-  int16_t result; // ax
-  int16_t v6; // ax
-  int16_t v7 = 0; // eax
-  int16_t v8; // eax
-  int16_t v9; // dx
-  int16_t v10; // ebx
-  bool v11; // edx
+  int16_t owner;
 
   if ( a1 )
   {
     FadeOut_C5BB9();
     SetPageOff_124D41();
-    LOBYTE(v4) = Fill_128C32(0, 0, 649, 479, 0);
+    Fill_128C32(0, 0, 649, 479, 0);
     TogglePagesWithAudio_1077D(0);
     sub_124B65();
     SetPageOff_124D41();
     DrawMainScreenFrame_84A95(1);
     FadeIn_C5C44();
     sub_124C08();
-    result = sub_918D5(2);
-    if ( !result )
-      return result;
-    if ( !sub_780D3() )
-      return ResetMapFields_91A40();
-    v6 = GetShipListOwner_77FE9(fleetHeads_192248[word_1999B8]);
-    return sub_71B0E(v6, v6 != currentPlayer_19999C);
   }
   else
   {
     SetPageOff_124D41();
-    v7 = DrawMainScreen_84E9D();
+    DrawMainScreen_84E9D();
     TogglePagesWithAudio_1077D(0);
-    result = sub_918D5(2);
-    if ( result )
-    {
-      if ( !sub_780D3() )
-        return ResetMapFields_91A40();
-      v8 = GetShipListOwner_77FE9(fleetHeads_192248[word_1999B8]);
-      v9 = v8;
-      v10 = v8;
-      SetPageOff_124D41();
-      v11 = v9 != currentPlayer_19999C;
-      sub_71B0E(v10, v11);
-      DrawMainScreenView_84555(a4);
-      return TogglePagesWithAudio_1077D(0);
-    }
   }
-  return result;
+  if ( !sub_918D5(2) )
+    return;
+  if ( !sub_780D3() )
+  {
+    ResetMapFields_91A40();
+    return;
+  }
+  owner = GetShipListOwner_77FE9(fleetHeads_192248[word_1999B8]);
+  if ( a1 )
+  {
+    sub_71B0E(owner, owner != currentPlayer_19999C);
+  }
+  else
+  {
+    SetPageOff_124D41();
+    sub_71B0E(owner, owner != currentPlayer_19999C);
+    DrawMainScreenView_84555(a4);
+    TogglePagesWithAudio_1077D(0);
+  }
 }
 
 
@@ -4690,7 +4680,7 @@ LABEL_22:
           DeactivateHelpList_1196F7();
           v37 = GetFleetFirstShip_78013(word_1999FC + word_19C186);
           ShipInfoScreen_31F25(v37);
-          sub_6F280();
+          SetMainScreenHelp_6F280();
           byte_199F28 = 1;
         }
         if ( byte_199BCA && a2 == word_1999CE )
@@ -6118,7 +6108,7 @@ void ScrapFreightersDialog_8B519()
   if ( v1 > 0 )
   {
     AssignAutoFunction_1191CA(DrawMainScreen_84E9D, 1);
-    sub_6F83B();
+    SetScrapFreightersHelp_6F83B();
     ClearFields_11C2F0();
     word_193016 = 0;
     sub_1172D4();
