@@ -4,8 +4,10 @@
 /* turn messages (0xEEC98 - 0xEFCEA) */
 
 //----- (000EEC98) --------------------------------------------------------
-char sub_EEC98(int64_t a1)
+/* the text of a turn report (18 B) */
+char FormatTurnReport_EEC98(char *buffer, const uint8_t *report)
 {
+  int64_t a1 = ((int64_t)(uint32_t)(uintptr_t)report << 32) | (uint32_t)(uintptr_t)buffer;
   int v1; // ecx
   int v2; // esi
   char *v3; // eax
@@ -38,7 +40,7 @@ char sub_EEC98(int64_t a1)
   char v31[52]; // [esp+CCh] [ebp+7Eh] BYREF
   char v32[20]; // [esp+100h] [ebp+B2h] BYREF
 
-  v29 = (char *)(uintptr_t)(uint32_t)a1;   /* wave 181: v29 saved by the prologue (push eax); wave 183: eax only */
+  v29 = buffer;
   v1 = HIDWORD(a1);
   LOBYTE(a1) = *(_BYTE *)HIDWORD(a1);
   switch ( *(_BYTE *)HIDWORD(a1) )

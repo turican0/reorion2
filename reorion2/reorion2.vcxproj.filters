@@ -222,6 +222,9 @@
     <ClCompile Include="src\game\research.c">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>
+    <ClCompile Include="src\game\text_list.c">
+      <Filter>Zdrojové soubory</Filter>
+    </ClCompile>
     <ClCompile Include="src\game\turn_summary.c">
       <Filter>Zdrojové soubory</Filter>
     </ClCompile>

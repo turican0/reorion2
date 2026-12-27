@@ -1476,6 +1476,11 @@ type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */
 type_auto_combat_unit* autoCombatUnits_192844;   /* was an int dseg slot */
 type_ai_colony* aiBlockadedColonies_1AA220;   /* was an int dseg slot */
 type_ai_colony* aiColonyEntry_1AA228;   /* was an int dseg slot */
+type_text_list* textList_1AD1E0;   /* was an int dseg slot */
+type_text_group* textGroup_1AD1E4;   /* was an int dseg slot */
+type_text_group* infoReportGroup_1ACFE8;   /* was an int dseg slot */
+type_text_group* researchGroup_1AD694;   /* was an int dseg slot */
+type_text_group* turnReportGroup_1AD6BC;   /* was an int dseg slot */
 type_ai_colony* aiColonies_1AA22C;   /* was an int dseg slot */
 type_ai_colony* aiOpenColonies_1AA230;   /* was an int dseg slot */
 type_colony* aiColony_1AA224;   /* was an int dseg slot */

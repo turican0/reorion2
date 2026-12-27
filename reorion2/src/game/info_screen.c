@@ -1026,12 +1026,9 @@ int16_t InfoHistoryGraphPage_107E95(int a1, int16_t a2)
 
 
 //----- (00108029) --------------------------------------------------------
-int sub_108029( int16_t a1, int16_t a2, int16_t a3)
+void sub_108029(int16_t x, int16_t y, uint8_t tech)
 {
-  char *v4; // eax
-
-  v4 = GetTechNameWithLevel_10F7A1(a3, currentPlayer_19999C);
-  return PrintWrappedTextAltEx_103BC4(a1, a2, 197, (int)v4, 0);
+  PrintWrappedTextAltEx_103BC4(x, y, 197, (int)(intptr_t)GetTechNameWithLevel_10F7A1(tech, currentPlayer_19999C), 0);
 }
 
 
@@ -1039,189 +1036,141 @@ int sub_108029( int16_t a1, int16_t a2, int16_t a3)
 int16_t InfoTechReviewPage_108057(int a1, int16_t a2)
 {
   byte_183F42 = 1;
-  return DrawTechReview_108073(a1 + 48, a2, currentPlayer_19999C);
+  return DrawTechReview_108073((const int *)(intptr_t)a1 + 12, a2, currentPlayer_19999C);
 }
 
 
 //----- (00108073) --------------------------------------------------------
-int DrawTechReview_108073(int a1, int16_t a2, int16_t a3)
+/* pictures: [0], [1] the ends of the scroll bar, [2], [3] its buttons, [4] - [7] the four categories;
+   the fields from closeField on leave the page only by another category */
+int DrawTechReview_108073(const int *pictures, int16_t closeField, int16_t player)
 {
-  uint16_t v3; // ebx
-  _DWORD *v4; // edx
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  uint16_t v9; // si
-  _WORD *v10; // ecx
-  int16_t v11; // dx
-  int16_t v12; // ax
-  int16_t *v13; // edi
-  int16_t *i; // edx
-  int v15; // ecx
-  int v17; // edx
-  _BYTE *v18; // eax
-  unsigned int v20; // eax
-  int v21 = 0; // eax
-  int16_t v22; // si
-  int v23; // ebx
-  _DWORD *v24; // ecx
-  int v25; // eax
-  int v26; // eax
-  int v27 = 0; // eax
-  int v29; // [esp-Ch] [ebp-168h]
-  int v30; // [esp-4h] [ebp-160h]
-  _BYTE v34[256]; // [esp+Ch] [ebp-150h] BYREF
-  char v35[40]; // [esp+10Ch] [ebp-50h] BYREF
-  char v36[20]; // [esp+134h] [ebp-28h] BYREF
-  _DWORD *v37; // [esp+148h] [ebp-14h]
-  _DWORD *v38; // [esp+14Ch] [ebp-10h]
-  char *v39; // [esp+150h] [ebp-Ch]
-  int16_t v40; // [esp+154h] [ebp-8h]
-  char v41; // [esp+158h] [ebp-4h]
+  type_text_list lists[4];
+  char title[40];
+  char helpLbx[20];
+  int16_t categoryField = 0;
+  int16_t prevField;
+  int16_t nextField;
+  _DWORD *help;
+  type_flic_header *noPicture;
+  bool havePicture = false;
+  bool scrolled = false;
+  int field;
 
-  v3 = 0;
-  do
+  for ( int c = 0; c < 4; ++c )
   {
-    dword_1AD1E0 = (int)&v34[64 * v3];
-    qmemcpy(&v34[64 * v3], &unk_183E15, 0x40u);
-    v4 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, (uint16_t)word_183E0D[v3]);
-    v5 = dword_1AD1E0;
-    *(_DWORD *)(dword_1AD1E0 + 22) = v4;
-    sub_108611(v5, (int16_t)v3, v3);
-    v6 = dword_1AD1E0;
-    *(_BYTE *)(*(_DWORD *)(dword_1AD1E0 + 22) + 5) = 1;
-    ++v3;
-    *(_BYTE *)(*(_DWORD *)(v6 + 22) + 6) = 0;
+    lists[c] = techReviewList_183E15;
+    lists[c].groups = (type_text_group *)AllocateNextBlock_110D3C(mainPool_192ED4, (uint16_t)word_183E0D[c]);
+    ListKnownTechs_108611(&lists[c], c);
+    lists[c].groups[0].selected = 1;
+    lists[c].groups[0].selectedItem = 0;
   }
-  while ( v3 < 4u );
-  v37 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
-  v7 = GetPictureBufferSize_12DAA4(180, 150);
-  dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v7);
-  v8 = GetPictureBufferSize_12DAA4(180, 48);
-  dword_1AD1EC = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v8);
-  v41 = 0;
-  v38 = LbxReloadNext_126B42(aAppPicsLbx, 0, mainPool_192ED4);
-  v9 = 0;
+  textList_1AD1E0 = &lists[3];
+  help = (_DWORD *)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
+  dword_1AD1F0 = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, GetPictureBufferSize_12DAA4(180, 150));
+  dword_1AD1EC = (int)(intptr_t)AllocateNextBlock_110D3C(mainPool_192ED4, GetPictureBufferSize_12DAA4(180, 48));
+  noPicture = (type_flic_header *)LbxReloadNext_126B42(aAppPicsLbx, 0, mainPool_192ED4);
   AssignAutoFunction_1191CA(DrawTechReviewHover_10852A, 2);
-  do
-  {
-    v29 = (int16_t)v9;
-    v10 = (_WORD *)(intptr_t)*(uint32_t *)(a1 + 4 * v9 + 16);
-    v11 = word_183C33[2 * v9];
-    v12 = word_183C31[2 * v9++];
-    v40 = AddMultiButtonField_115383(v12, v11, (int)&unk_17A28B, v10, (int)&word_183E55, v29, &unk_17A28B, 40);
-  }
-  while ( v9 < 4u );
-  v39 = AddButtonField_1151B0(410, 65, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 8), asc_17A289, 40);
-  v13 = (int16_t *)AddButtonField_1151B0(410, 395, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 12), asc_17A289, 40);
-  LoadLbxMessage_249F9(aBilltextLbx, 6, v35, 40);
-  PrintCentered_1210FD(416, 31, v35);
+  for ( int16_t c = 0; c < 4; ++c )
+    categoryField = AddMultiButtonField_115383(word_183C31[2 * c], word_183C33[2 * c], (int)&unk_17A28B,
+                                               (_WORD *)(intptr_t)pictures[4 + c], (int)&word_183E55, c, &unk_17A28B, 40);
+  prevField = (int16_t)AddButtonField_1151B0(410, 65, (int)&unk_17A28B, (_WORD *)(intptr_t)pictures[2], asc_17A289, 40);
+  nextField = (int16_t)AddButtonField_1151B0(410, 395, (int)&unk_17A28B, (_WORD *)(intptr_t)pictures[3], asc_17A289, 40);
+  LoadLbxMessage_249F9(aBilltextLbx, 6, title, 40);
+  PrintCentered_1210FD(416, 31, title);
   /* wave 179: the original ends at word_183CA7 - here the end of word_183C63 (4 records) */
-  for ( i = word_183C63; (char *)i < (char *)word_183C63 + sizeof(word_183C63); i = (int16_t *)((char *)i + 17) )
-    sub_109E01(i);
-  v15 = 253;
+  for ( int16_t *frame = word_183C63; (char *)frame < (char *)word_183C63 + sizeof(word_183C63); frame = (int16_t *)((char *)frame + 17) )
+    sub_109E01(frame);
   Fill_128C32(433, 115, 612, 253, 0);
-  FlicDraw_12A478(433, 115, v38);
-LABEL_9:
-  v17 = word_183E55 << 6;
-  v18 = &v34[v17];
-  LOBYTE(v15) = 0;
-  dword_1AD1E0 = (int)&v34[v17];
-LABEL_10:
-  ServiceAudioTick_FE8BE((int)v18);
+  FlicDraw_12A478(433, 115, noPicture);
+LABEL_CATEGORY:
+  scrolled = false;
+  textList_1AD1E0 = &lists[word_183E55];
+LABEL_PAGE:
+  ServiceAudioTick_FE8BE(0);
   sub_109E01(word_183C63);
-  FlicDraw_12A478(410, 65, *(_DWORD *)a1);
-  FlicDraw_12A478(410, 395, *(_DWORD *)(a1 + 4));
-  sub_10A4A7(dword_1AD1E0);
+  FlicDraw_12A478(410, 65, (type_flic_header *)(intptr_t)pictures[0]);
+  FlicDraw_12A478(410, 395, (type_flic_header *)(intptr_t)pictures[1]);
+  DrawTextList_10A4A7(textList_1AD1E0);
   CopyOffToBack_124DEC();
-  RestoreFieldCount_119400((int16_t)v13);
+  RestoreFieldCount_119400(nextField);
   word_1AD1FC = GetFieldCount_113E65();
-  word_1AD200 = sub_10A188(dword_1AD1E0);   /* wave 183: mov word_1A5200, ax */
-  if ( (_BYTE)v15 )
-    sub_10A5E3(dword_1AD1E0, word_1AD1FC);
-  sub_10A689(dword_1AD1E0, (int16_t)v39, (int16_t)v13);
-  v20 = sub_10A659(dword_1AD1E0);
+  word_1AD200 = AddTextListFields_10A188(textList_1AD1E0);
+  if ( scrolled )
+    SelectTextListField_10A5E3(textList_1AD1E0, word_1AD1FC);
+  UpdateScrollButtons_10A689(textList_1AD1E0, prevField, nextField);
+  textGroup_1AD1E4 = GetSelectedTextGroup_10A659(textList_1AD1E0);
   word_1AD202 = 0;
   byte_1AD206 = 1;
-  dword_1AD1E4 = v20;
   sub_109DB5();
   while ( 1 )
   {
     MarkTime_12C2A0();
-    if ( byte_1AD206 )
+    if ( byte_1AD206 && textList_1AD1E0->numGroups )
     {
-      if ( *(_BYTE *)(dword_1AD1E0 + 21) )
-      {
-        CreateBlankPicture_12D8F5(180, 150, dword_1AD1F0);
-        CreateBlankPicture_12D8F5(180, 48, dword_1AD1EC);
-        v22 = *(uint8_t *)(*(uint8_t *)(dword_1AD1E4 + 6) + dword_1AD1E4 + 126);
-        v23 = (int)v37;
-        GetHelpLbxName_A6547(v36);
-        v24 = LbxReloadRecords_126BDD(v36, 0, v23, v22, 1u, 1403);
-        SetFontStyle_120BB5(2, &unk_183B1E);
-        sub_103BE2(2u, 4u, 173, (int)v24 + 103, 0, dword_1AD1F0);
-        word_1AD1FE = v22;
-        SetFontStyle_120BB5(4, &unk_183B1E);
-        v30 = dword_1AD1EC;
-        v15 = (int)GetTechNameWithLevel_10F7A1(word_1AD1FE, a3);
-        v25 = sub_103BE2(0, 0xCu, 176, v15, 2, v30);
-        ServiceAudioTick_FE8BE(v25);
-        if ( v41 )
-          ReleaseBlock_1113CC(mainPool_192ED4);
-        MarkBlock_1112EC(mainPool_192ED4);
-        v41 = 1;
-        dword_1AD1E8 = (int)LbxReloadNext_126B42(aAppPicsLbx_0, v22, mainPool_192ED4);
-        FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
-        v21 = ApplyPaletteChanges_131F7B();
-      }
+      int16_t tech = textGroup_1AD1E4->items[textGroup_1AD1E4->selectedItem];
+      char *record;
+
+      CreateBlankPicture_12D8F5(180, 150, (void *)(intptr_t)dword_1AD1F0);
+      CreateBlankPicture_12D8F5(180, 48, (void *)(intptr_t)dword_1AD1EC);
+      GetHelpLbxName_A6547(helpLbx);
+      record = (char *)LbxReloadRecords_126BDD(helpLbx, 0, (PoolMemType *)help, tech, 1u, 1403);
+      SetFontStyle_120BB5(2, &unk_183B1E);
+      sub_103BE2(2u, 4u, 173, (int)(intptr_t)record + 103, 0, dword_1AD1F0);
+      word_1AD1FE = tech;
+      SetFontStyle_120BB5(4, &unk_183B1E);
+      sub_103BE2(0, 0xCu, 176, (int)(intptr_t)GetTechNameWithLevel_10F7A1(tech, player), 2, dword_1AD1EC);
+      ServiceAudioTick_FE8BE(0);
+      if ( havePicture )
+        ReleaseBlock_1113CC(mainPool_192ED4);
+      MarkBlock_1112EC(mainPool_192ED4);
+      havePicture = true;
+      dword_1AD1E8 = (int)(intptr_t)LbxReloadNext_126B42(aAppPicsLbx_0, tech, mainPool_192ED4);
+      FlicUnpackIfNeeded_12B79D(dword_1AD1E8);
+      ApplyPaletteChanges_131F7B();
     }
-    v26 = GetInput_1171AB(v15);
-    v15 = v26;
+    field = GetInput_1171AB(0);
     if ( word_19994C )
       break;
-    if ( (int16_t)v26 <= v40 )
+    if ( !(int16_t)field )
     {
-      if ( !(_WORD)v26 )
+      DrawTechReviewHover_10852A();
+      TogglePagesWithAudio_1077D(0);
+      ReleaseTime_12C2C6(2);
+    }
+    else if ( (int16_t)field > categoryField )
+    {
+      if ( (int16_t)field == nextField && ScrollListNext_10A527(textList_1AD1E0)
+        || (int16_t)field == prevField && ScrollListPrev_10A540(textList_1AD1E0) )
       {
-        LOBYTE(v27) = DrawTechReviewHover_10852A();
-        TogglePagesWithAudio_1077D(0);
-        ReleaseTime_12C2C6(2);
+        scrolled = true;
+        goto LABEL_PAGE;
       }
     }
-    else if ( (_WORD)v26 == (_WORD)v13
-           && (HIWORD(v18) = HIWORD(dword_1AD1E0), LOBYTE(v18) = ScrollListNext_10A527(dword_1AD1E0), (_BYTE)v18)
-           || (_WORD)v15 == (_WORD)v39 && (LOBYTE(v18) = ScrollListPrev_10A540(dword_1AD1E0), (_BYTE)v18) )
+    else
     {
-      LOBYTE(v15) = 1;
-      goto LABEL_10;
-    }
-    if ( (_WORD)v15 && (int16_t)v15 <= v40 )
-    {
-      if ( (int16_t)v15 >= a2 )
-        goto LABEL_9;
-      FlicDraw_12A478(434, 264, dword_1AD1F0);
-      FlicDraw_12A478(434, 60, dword_1AD1EC);
-      v26 = TogglePages_124ECB();
+      if ( (int16_t)field >= closeField )
+        goto LABEL_CATEGORY;
+      FlicDraw_12A478(434, 264, (type_flic_header *)(intptr_t)dword_1AD1F0);
+      FlicDraw_12A478(434, 60, (type_flic_header *)(intptr_t)dword_1AD1EC);
+      TogglePages_124ECB();
       break;
     }
   }
-  ServiceAudioTick_FE8BE(v26);
-  return v15;
+  ServiceAudioTick_FE8BE(0);
+  return field;
 }
-// 1084DC: conditional instruction was optimized away because cx.2!=0
 
 
 //----- (0010852A) --------------------------------------------------------
 char DrawTechReviewHover_10852A()
 {
   int16_t v0; // bx
-  unsigned int v1; // eax
 
   v0 = (uint16_t)GetHoverField_114177();
   if ( GetMouseButtons_124075() || byte_1AD206 || v0 < word_1AD1FC || v0 > word_1AD200 || v0 == word_1AD202 )
   {
-    if ( *(_BYTE *)(dword_1AD1E0 + 21) )
+    if ( textList_1AD1E0->numGroups )
     {
       FlicDraw_12A478(433, 115, dword_1AD1E8);
       byte_1AD206 = 0;
@@ -1231,73 +1180,49 @@ char DrawTechReviewHover_10852A()
   }
   else
   {
-    sub_10A5E3(dword_1AD1E0, v0);
-    v1 = sub_10A659(dword_1AD1E0);
+    SelectTextListField_10A5E3(textList_1AD1E0, v0);
+    textGroup_1AD1E4 = GetSelectedTextGroup_10A659(textList_1AD1E0);
     byte_1AD206 = 1;
-    dword_1AD1E4 = v1;
     word_1AD202 = v0;
   }
-  sub_10A21D(dword_1AD1E0, dword_1AD1E4);
+  DrawSelectedItemWithArrow_10A21D(textList_1AD1E0, textGroup_1AD1E4);
   return sub_131B5D(191, 8, 32, 0, 40, 63, 8, 8);
 }
 
 
 //----- (00108611) --------------------------------------------------------
-void sub_108611(int a1, int a2, uint16_t a3)
+/* fills the list with the known technologies of the category; the table has pairs id, flags:
+   2 = technology, 4 = title (message id), 8 = end */
+void ListKnownTechs_108611(type_text_list *list, int category)
 {
-  _BYTE *v3; // esi
-  uint8_t *v4; // edi
-  uint8_t v5; // al
-  int v6; // eax
-  uint8_t v7; // cl
-  int v8; // [esp+0h] [ebp-8h]
-  char *v9; // [esp+4h] [ebp-4h]
+  type_text_group *group = list->groups;
 
-  a2 = (int16_t)a2;   /* wave 181: the original reads only the low word (movsx) */
-  v8 = a1;   /* wave 179: asm 0x108619 push eax = var_8 */
-  v3 = (_BYTE *)(intptr_t)*(uint32_t *)(a1 + 22);
-  v4 = off_183B0E[(int16_t)a2];   /* wave 179: asm 0x108620 off_17BB0E[edi*4] */
-  v3[73] = 0;
-  *(_BYTE *)(a1 + 21) = 1;
-  v9 = v3 + 7;
-  while ( (v4[1] & 8) == 0 )
+  group->numItems = 0;
+  list->numGroups = 1;
+  for ( const uint8_t *entry = off_183B0E[category]; !(entry[1] & 8); entry += 2 )
   {
-    if ( (v4[1] & 4) != 0 )
+    if ( entry[1] & 4 )
     {
-      if ( v3[73] )
+      if ( group->numItems )
       {
-        v9 += 158;
-        v3 += 158;
-        ++*(_BYTE *)(v8 + 21);
+        ++group;
+        ++list->numGroups;
       }
-      a2 = *v4;
-      LoadLbxMessage_249F9(aBilltex2Lbx, a2, v9, 64);
-      v5 = *v4;
-      v3[72] = 0;
-      v3[73] = 0;
-      a3 = 0;
-      v3[71] = v5;
+      LoadLbxMessage_249F9(aBilltex2Lbx, entry[0], group->title, 64);
+      group->id = entry[0];
+      group->color = 0;
+      group->numItems = 0;
     }
-    else
+    else if ( curPlayerPtr_192BD8->techs[entry[0]] == 3 )
     {
-      a2 = (int)(intptr_t)curPlayerPtr_192BD8;
-      if ( curPlayerPtr_192BD8->techs[*v4] == 3 )
-      {
-        v6 = a3;
-        v7 = *v4;
-        v3[a3 + 126] = *v4;
-        a2 += v7;
-        LOBYTE(a2) = *(_BYTE *)(a2 + 279);
-        ++a3;
-        v3[v6 + 142] = a2;
-        ++v3[73];
-      }
+      group->items[group->numItems] = entry[0];
+      group->itemColors[group->numItems] = 3;
+      ++group->numItems;
     }
-    v4 += 2;
   }
-  if ( !v3[73] )
-    --*(_BYTE *)(v8 + 21);
-  sub_10A0A7(v8);   /* 1086D1 jmp locret_108023 */
+  if ( !group->numItems )
+    --list->numGroups;
+  LayoutTextList_10A0A7(list);
 }
 
 
@@ -1708,86 +1633,59 @@ int16_t InfoRaceStatisticsPage_1089C6(int a1, int16_t a2)
 
 
 //----- (00108E63) --------------------------------------------------------
-int sub_108E63(int16_t result, int16_t a2, uint8_t a3)
+void sub_108E63(int16_t x, int16_t y, uint8_t report)
 {
-  int16_t v3; // cx
-  int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF
+  char text[256];
 
-  v3 = result;
-  if ( a3 <= 0xFAu )
+  if ( report <= 0xFAu )
   {
     SetFontLineSpacing_120E24(10);
-    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 108E85 eax = buffer, edx = report bl */
-    Print_1212B3(v3, a2, asc_17A2F9);
-    return PrintWrappedTextAltEx_103BC4(v3 + 13, a2, 345, (int)v4, 0);
+    FormatTurnReport_EEC98(text, &byte_1AA414[18 * report]);
+    Print_1212B3(x, y, asc_17A2F9);
+    PrintWrappedTextAltEx_103BC4(x + 13, y, 345, (int)(intptr_t)text, 0);
   }
-  return result;
 }
 
 
 //----- (00108EC3) --------------------------------------------------------
-int sub_108EC3(int result, int16_t a2, uint16_t a3, uint16_t a4)
+/* one group without a title for each report of the player, with as many items as its text has lines */
+void ListTurnReports_108EC3(type_text_list *list, int16_t count, int16_t font, int16_t lineHeight)
 {
-  int v4; // esi
-  _BYTE *v5; // ebx
-  uint16_t v6 = 0; // eax
-  uint16_t v7; // cx
-  int16_t v8; // ax
-  int16_t v9_w; // low word of v9
-  int16_t v10; // eax
-  int v11; // edi
-  int64_t v12[32]; // [esp+0h] [ebp-10Ch] BYREF
-  uint16_t v13; // [esp+100h] [ebp-Ch]
-  uint16_t v14; // [esp+104h] [ebp-8h]
-  uint16_t v15; // [esp+108h] [ebp-4h]
+  uint16_t report;
 
-  v4 = result;
-  v14 = a3;
-  v13 = a4;
-  if ( (_WORD)a2 )
+  if ( !count )
+    return;
+  list->numGroups = count;
+  report = sub_EEBF8(currentPlayer_19999C);
+  SetFontStyle_120BB5(font, &unk_183B1E);
+  SetFontLineSpacing_120E24(lineHeight);
+  for ( int g = 0; g < count; ++g, ++report )
   {
-    v5 = (_BYTE *)(uintptr_t)*(uint32_t *)(result + 22);
-    *(_BYTE *)(result + 21) = a2;
-    v6 = sub_EEBF8(currentPlayer_19999C);
-    v7 = v6;
-    v15 = a2 + v6;
-    SetFontStyle_120BB5(v14, &unk_183B1E);
-    SetFontLineSpacing_120E24((int16_t)v13);
+    type_text_group *group = &list->groups[g];
+    char text[256];
+    int i = 0;
+
+    group->title[0] = 0;
+    group->color = 0;
+    group->id = report;
+    group->items[0] = report;
+    FormatTurnReport_EEC98(text, &byte_1AA414[18 * report]);
+    group->numItems = MeasureTextHeightAlt_103CAF(list->width, (int)(intptr_t)text) / lineHeight;
     do
     {
-      v5[7] = 0;
-      v5[72] = 0;
-      v5[71] = v7;
-      v5[126] = v7;
-      sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * v7] << 32) | (uint32_t)(uintptr_t)v12);   /* wave 183: 108F18 edx = report cx */
-      v8 = MeasureTextHeightAlt_103CAF(*(_WORD *)(v4 + 4), (int)v12);
-      v5[73] = v8 / v13;
-      v10 = 0;
-      do
-      {
-        v11 = v10++;
-        v5[v11 + 142] = 0;
-        v5[v10 + 126] = -1;
-        v9_w = v5[73];
-      }
-      while ( v10 < v9_w );
-      ++v7;
-      v5 += 158;
+      group->itemColors[i] = 0;
+      group->items[++i] = 255;
     }
-    while ( v7 < v15 );
-    return sub_10A0A7(v4);
+    while ( i < group->numItems );
   }
-  return result;
+  LayoutTextList_10A0A7(list);
 }
 
 
 //----- (00108F81) --------------------------------------------------------
-int sub_108F81(int a1, int16_t a2)
+void sub_108F81(type_text_list *list, int16_t count)
 {
-  int v2; // eax
-
-  v2 = sub_108EC3(a1, a2, 4, 10);
-  return nullsub_18(v2);
+  ListTurnReports_108EC3(list, count, 4, 10);
 }
 
 
@@ -1804,7 +1702,7 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int16_t a2)
   int16_t v11; // dx
   int16_t v12; // edx
   void *v13; // eax
-  char v15[0x3DB8]; // [esp+0h] [ebp-3DD6h] BYREF - wave 183: list item buffer (was 1 byte -> stack overrun)
+  type_text_group v15[100]; // [esp+0h] [ebp-3DD6h] BYREF - wave 183: list item buffer (was 1 byte -> stack overrun)
   char v16[64]; // [esp+3DB8h] [ebp-1Eh] BYREF
   char v17[40]; // [esp+3DF8h] [ebp+22h] BYREF
   char v18[40]; // [esp+3E20h] [ebp+4Ah] BYREF
@@ -1826,9 +1724,9 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int16_t a2)
   {
     v20 = AddButtonField_1151B0(592, 84, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 56), asc_17A289, 40);
     v22 = AddButtonField_1151B0(592, 395, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(a1 + 60), asc_17A289, 40);
-    dword_183EB9 = (int)(intptr_t)v15;
-    sub_108EC3((int)&unk_183EA3, (int16_t)v4, 4, 10);
-    dword_1ACFE8 = sub_10A5A3((int)&unk_183EA3, byte_1AD208);
+    infoReportList_183EA3.groups = v15;
+    ListTurnReports_108EC3(&infoReportList_183EA3, (int16_t)v4, 4, 10);
+    infoReportGroup_1ACFE8 = SelectTextGroup_10A5A3(&infoReportList_183EA3, byte_1AD208);
   }
 LABEL_3:
   sub_109E01(word_183CEB);
@@ -1842,10 +1740,10 @@ LABEL_3:
     v9 = (int16_t)v22;
     RestoreFieldCount_119400((int16_t)v22);
     word_1AD1FC = GetFieldCount_113E65();
-    word_1AD200 = sub_10A188((int)&unk_183EA3);   /* wave 183: mov word_1A5200, ax */
+    word_1AD200 = AddTextListFields_10A188(&infoReportList_183EA3);
     v11 = (int16_t)v20;
-    sub_10A4A7((int)&unk_183EA3);
-    sub_10A689((int)&unk_183EA3, v11, v9);
+    DrawTextList_10A4A7(&infoReportList_183EA3);
+    UpdateScrollButtons_10A689(&infoReportList_183EA3, v11, v9);
     v12 = 2;
     AssignAutoFunction_1191CA(sub_1092BD, 2);
     CopyOffToBack_124DEC();
@@ -1872,29 +1770,24 @@ LABEL_3:
         {
           if ( (_WORD)v13 == (_WORD)v22 )
           {
-            v13 = &unk_183EA3;
-            LOBYTE(v13) = ScrollListNext_10A527((int)&unk_183EA3);
-            if ( (_BYTE)v13 )
+            if ( ScrollListNext_10A527(&infoReportList_183EA3) )
               goto LABEL_3;
           }
           if ( (_WORD)v12 == (_WORD)v20 )
           {
-            LOBYTE(v13) = ScrollListPrev_10A540((int)&unk_183EA3);
-            if ( (_BYTE)v13 )
+            if ( ScrollListPrev_10A540(&infoReportList_183EA3) )
               goto LABEL_3;
           }
         }
       }
       else
       {
-        LOBYTE(v13) = sub_EF6F0(&byte_1AA414[18 * *(uint8_t *)(dword_1ACFE8 + 71)]);
-        if ( (_BYTE)v13 )
+        if ( sub_EF6F0(&byte_1AA414[18 * infoReportGroup_1ACFE8->id]) )
         {
           currentScreen_199A08 = 1;
           returnScreen_199A10 = 9;
-          LOBYTE(v13) = *(_BYTE *)(dword_1ACFE8 + 71);
           v12 = word_1AD204;
-          byte_1AD208 = (char)v13;
+          byte_1AD208 = infoReportGroup_1ACFE8->id;
         }
       }
       if ( (_WORD)v12 && v12 < v21 )
@@ -1929,13 +1822,13 @@ void sub_1092BD()
 {
   int16_t v0; // ax
 
-  off_183ECF = (uint32_t)(uintptr_t)&unk_183B26;   /* wave 179: 32-bit pointer slot */
+  infoReportList_183EA3.colors[0] = &unk_183B26;
   v0 = (uint16_t)GetHoverField_114177();
   if ( v0 >= word_1AD1FC && v0 <= word_1AD200 )
-    sub_10A5E3((int)&unk_183EA3, v0);
-  dword_1ACFE8 = sub_10A659((int)&unk_183EA3);
-  sub_10A3AD((int)&unk_183EA3, dword_1ACFE8);
-  off_183ECF = (uint32_t)(uintptr_t)&unk_183B1E;   /* wave 179: 32-bit pointer slot */
+    SelectTextListField_10A5E3(&infoReportList_183EA3, v0);
+  infoReportGroup_1ACFE8 = GetSelectedTextGroup_10A659(&infoReportList_183EA3);
+  DrawTextGroup_10A3AD(&infoReportList_183EA3, infoReportGroup_1ACFE8);
+  infoReportList_183EA3.colors[0] = &unk_183B1E;
   sub_131B5D(191, 8, 32, 0, 40, 63, 8, 8);   /* wave 184: 10932C jmp 108608 */
 }
 
@@ -2234,38 +2127,24 @@ int16_t ReferenceCategoryPage_10988E(int a1)
 {
   char *v0; // edi
   int v1; // eax
-  char *v3; // eax
-  int v4; // ecx
-  int v5; // edx
-  char *v6; // ebx
-  char *v7; // ebx
-  int v8; // edx
-  int v9; // eax
-  char *v10; // ecx
-  int v11; // eax
   int16_t *v12; // edi
   _WORD *v13; // ecx
   int16_t *v14; // edx
   int16_t v16; // ebx
   int16_t v18; // ax
   int16_t v19; // edx
-  unsigned int v20; // eax
   int v21 = 0; // eax
   _DWORD *v22; // esi
   uint16_t v23; // eax
   int v25; // [esp+0h] [ebp-2602h]
-  _BYTE v26[9719]; // [esp+4h] [ebp-25FEh] BYREF
-  char v27; // [esp+25FBh] [ebp-7h] BYREF
+  type_text_group groups[60]; // [esp+4h] [ebp-25FEh]
+  int helpRecords[60]; // [ebp-F6h]
   char v28[80]; // [esp+25FCh] [ebp-6h] BYREF
   char v29[20]; // [esp+264Ch] [ebp+4Ah] BYREF
-  char *v30; // [esp+2660h] [ebp+5Eh]
-  int v31; // [esp+2664h] [ebp+62h]
   _DWORD *v32; // [esp+2668h] [ebp+66h]
   char *v33; // [esp+266Ch] [ebp+6Ah]
   int16_t v34; // [esp+2670h] [ebp+6Eh]
   uint16_t v35; // [esp+2674h] [ebp+72h]
-  int16_t i; // [esp+2678h] [ebp+76h]
-  int16_t j; // [esp+267Ch] [ebp+7Ah]
   char *v38; // [esp+2680h] [ebp+7Eh]
 
   v25 = a1;
@@ -2280,61 +2159,50 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   while ( *v0 );
   strcpy(v0, (char *)dword_192C08[word_1AD1F8]);
   PrintCentered_1210FD(416, 67, v28);
-  dword_183EFD = (int)v26;
+  categoryList_183EE7.groups = groups;
   v1 = GetPictureBufferSize_12DAA4(190, 314);
   dword_1AD1F0 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v1);
   v32 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1404);
   GetHelpLbxName_A6547(v29);
   v34 = sub_127233(v29, word_1AD1F8, 80);
   v35 = 0;
-  byte_183EFC = v34;
+  categoryList_183EE7.numGroups = v34;
   do
   {
-    v3 = (char *)LbxReloadRecords_126BDD(v29, word_1AD1F8, v32, (int16_t)v35, 1u, 84);
-    v4 = v35;
-    v5 = 158 * v35;
-    v6 = v3;
-    strcpy(&v26[v5 + 7], v3);
-    v7 = (char *)*((_DWORD *)v6 + 20);
-    v26[v5 + 72] = 0;
-    LOBYTE(v3) = v35;
-    v26[v5 + 73] = 1;
+    char *record = (char *)LbxReloadRecords_126BDD(v29, word_1AD1F8, v32, (int16_t)v35, 1u, 84);
+
+    strcpy(groups[v35].title, record);
+    groups[v35].color = 0;
+    groups[v35].numItems = 1;
+    groups[v35].id = v35;
+    helpRecords[v35] = *(int *)(record + 80);
     ++v35;
-    v26[v5 + 71] = (_BYTE)v3;
-    v8 = v35;
-    v9 = v34;
-    *(_DWORD *)&v26[4 * v4 + 9480] = v7;
   }
-  while ( v8 < v9 );
-  for ( i = 0; i < v35; ++i )
+  while ( v35 < v34 );
+  /* sorts the titles, the ids stay */
+  for ( int i = 0; i < v35; ++i )
   {
-    for ( j = 0; ; ++j )
+    for ( int j = 0; j < v35 - 1; ++j )
     {
-      v31 = j;
-      if ( v35 - 1 <= j )
-        break;
-      v7 = &v26[158 * j + 165];
-      v10 = &v26[158 * v31 + 7];
-      if ( strcmp(v10, v7) > 0 )
+      if ( strcmp(groups[j].title, groups[j + 1].title) > 0 )
       {
-        strcpy(v28, v10);
-        strcpy(v10, v7);
-        strcpy(v7, v28);
-        v11 = v31;
-        v7 = *(char **)&v26[4 * v31 + 9480];
-        *(_DWORD *)&v26[4 * v31 + 9480] = *(_DWORD *)&v26[4 * v31 + 9484];
-        *(_DWORD *)&v26[4 * v11 + 9484] = v7;
+        int helpRecord = helpRecords[j];
+
+        strcpy(v28, groups[j].title);
+        strcpy(groups[j].title, groups[j + 1].title);
+        strcpy(groups[j + 1].title, v28);
+        helpRecords[j] = helpRecords[j + 1];
+        helpRecords[j + 1] = helpRecord;
       }
     }
   }
-  sub_10A0A7((int)&unk_183EE7);
+  LayoutTextList_10A0A7(&categoryList_183EE7);
   v33 = AddButtonField_1151B0(386, 427, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 84), &unk_17A28B, 40);
   v12 = (int16_t *)AddButtonField_1151B0(398, 96, (int)&unk_17A28B, (_WORD *)(intptr_t)*(uint32_t *)(v25 + 56), asc_17A289, 40);
   v13 = (_WORD *)(intptr_t)*(uint32_t *)(v25 + 60);
   v38 = AddButtonField_1151B0(398, 396, (int)&unk_17A28B, v13, asc_17A289, 40);
   AssignAutoFunction_1191CA(DrawReferenceCategoryHover_109D25, 2);
   byte_1AD207 = 0;
-  v30 = byte_183D95;
   while ( 1 )
   {
     v14 = (int16_t *)unk_183D73;
@@ -2347,20 +2215,19 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     FlicDraw_12A478(398, 96, *(_DWORD *)(v25 + 48));
     FlicDraw_12A478(398, 396, *(_DWORD *)(v25 + 52));
     v16 = (int16_t)v38;
-    sub_10A4A7((int)&unk_183EE7);
+    DrawTextList_10A4A7(&categoryList_183EE7);
     CopyOffToBack_124DEC();
     RestoreFieldCount_119400(v16);
     word_1AD1FC = GetFieldCount_113E65();
-    word_1AD200 = sub_10A188((int)&unk_183EE7);   /* wave 183: mov word_1A5200, ax */
-    sub_10A689((int)&unk_183EE7, (int16_t)v12, v16);
+    word_1AD200 = AddTextListFields_10A188(&categoryList_183EE7);
+    UpdateScrollButtons_10A689(&categoryList_183EE7, (int16_t)v12, v16);
     v18 = (uint16_t)GetHoverField_114177();
     word_1AD202 = v18;
     if ( v18 < word_1AD1FC || v18 > word_1AD200 )
       word_1AD202 = word_1AD1FC;
-    sub_10A5E3((int)&unk_183EE7, word_1AD202);
-    v20 = sub_10A659((int)&unk_183EE7);
+    SelectTextListField_10A5E3(&categoryList_183EE7, word_1AD202);
+    textGroup_1AD1E4 = GetSelectedTextGroup_10A659(&categoryList_183EE7);
     byte_1AD206 = 1;
-    dword_1AD1E4 = v20;
     sub_109DB5();
     while ( 1 )
     {
@@ -2372,7 +2239,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
                 v29,
                 0,
                 v32,
-                (int16_t)*(_DWORD *)&v26[4 * *(uint8_t *)(dword_1AD1E4 + 71) + 9480],
+                (int16_t)helpRecords[textGroup_1AD1E4->id],
                 1u,
                 1403);
         SetFontStyle_120BB5(4, &unk_183B1E);
@@ -2385,8 +2252,8 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       v19 = v23;
       if ( word_19994C )
         return 0;   /* wave 178: asm 0x109CBE `xor eax, eax` */
-      if ( v23 == (_WORD)v38 && ScrollListNext_10A527((int)&unk_183EE7)
-        || (_WORD)v19 == (_WORD)v12 && ScrollListPrev_10A540((int)&unk_183EE7) )
+      if ( v23 == (_WORD)v38 && ScrollListNext_10A527(&categoryList_183EE7)
+        || (_WORD)v19 == (_WORD)v12 && ScrollListPrev_10A540(&categoryList_183EE7) )
       {
         break;
       }
@@ -2410,7 +2277,6 @@ int16_t ReferenceCategoryPage_10988E(int a1)
 void DrawReferenceCategoryHover_109D25()
 {
   int16_t v0; // bx
-  unsigned int v1; // eax
 
   v0 = (uint16_t)GetHoverField_114177();
   if ( GetMouseButtons_124075() || byte_1AD206 || v0 < word_1AD1FC || v0 > word_1AD200 || v0 == word_1AD202 )
@@ -2420,13 +2286,12 @@ void DrawReferenceCategoryHover_109D25()
   }
   else
   {
-    sub_10A5E3((int)&unk_183EE7, v0);
-    v1 = sub_10A659((int)&unk_183EE7);
+    SelectTextListField_10A5E3(&categoryList_183EE7, v0);
+    textGroup_1AD1E4 = GetSelectedTextGroup_10A659(&categoryList_183EE7);
     byte_1AD206 = 1;
-    dword_1AD1E4 = v1;
     word_1AD202 = v0;
   }
-  sub_10A21D((int)&unk_183EE7, dword_1AD1E4);   /* wave 184: 109DB0 jmp 1085EA */
+  DrawSelectedItemWithArrow_10A21D(&categoryList_183EE7, textGroup_1AD1E4);   /* wave 184: 109DB0 jmp 1085EA */
   sub_131B5D(191, 8, 32, 0, 40, 63, 8, 8);
 }
 

@@ -652,23 +652,13 @@ int sub_10DA98(int16_t a2, int a3, int a4)
 
 
 //----- (0010DB17) --------------------------------------------------------
-void sub_10DB17(int16_t a1, int16_t a2, int16_t a3)
+void sub_10DB17(int16_t x, int16_t y, uint8_t tech)
 {
-  char *v3; // esi
-  char *v4; // edi
-  int16_t v5; // [esp+0h] [ebp-54h]
-  char v6; // [esp+3h] [ebp-51h] BYREF
-  int16_t v7[40]; // [esp+4h] [ebp-50h] BYREF
+  char text[80];
 
-  v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
-  v7[0] = word_17A3A0;
-  v3 = GetTechNameWithLevel_10F7A1(a3, currentPlayer_19999C);
-  v4 = (char *)v7 - 1;   /* vlna 124: cil je sousedni buffer v7, ne &v6 */
-  do
-    ++v4;
-  while ( *v4 );
-  strcpy(v4, v3);
-  PrintShrinkToFit_102F10(v5, a2, (int)v7, 213);
+  strcpy(text, (const char *)&word_17A3A0);
+  strcat(text, GetTechNameWithLevel_10F7A1(tech, currentPlayer_19999C));
+  PrintShrinkToFit_102F10(x, y, (int)(intptr_t)text, 213);
 }
 
 
@@ -1174,14 +1164,12 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   char *v25; // edi
   int16_t v26; // ebx
   int16_t v27; // edx
-  int16_t v28 = 0; // eax
   int16_t v29; // eax
   int v30; // ecx
   int v31; // ebx
   int16_t *v32; // edi
   int v33; // edx
   int v34; // eax
-  int v35; // esi
   int v40; // [esp+0h] [ebp-56h]
   char v41[116]; // [esp+4h] [ebp-52h] BYREF
   _DWORD *v42; // [esp+78h] [ebp+22h]
@@ -1248,9 +1236,9 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   ServiceAudioTick_FE8BE((int)v45);
   v16 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 13280);
   v17 = *(_WORD *)(v40 + 390);
-  dword_1842AD = (int)v16;
+  researchList_184297.groups = (type_text_group *)v16;
   v52 = v17;
-  word_184297 = v17 + 16;
+  researchList_184297.x = v17 + 16;
   v18 = GetPictureBufferSize_12DAA4(437, 400);
   v19 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, v18);
   v49 = v19;
@@ -1272,9 +1260,9 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
     sub_103A51();
   }
   v20 = *(uint16_t *)(v40 + 4);
-  sub_10F49B((int)&word_184297, v20);
+  ListResearchFields_10F49B(&researchList_184297, v20);
   v21 = v44;
-  sub_10A0A7((int)&word_184297);
+  LayoutTextList_10A0A7(&researchList_184297);
   v50 = AddButtonField_1151B0(v52 + 247, 77, (int)&unk_17A3A4, v21, &unk_17A3A4, 0);
   v51 = AddButtonField_1151B0(v52 + 248, 398, (int)&unk_17A3A4, v45, &unk_17A3A4, 0);
   v22 = GetFieldCount_113E65();
@@ -1301,13 +1289,13 @@ LABEL_12:
   PrintCentered_1210FD(v54, 47, v47);
   v26 = (int16_t)v51;
   v27 = (int16_t)v50;
-  sub_10A4A7((int)&word_184297);
+  DrawTextList_10A4A7(&researchList_184297);
   CopyOffToBack_124DEC();
-  v28 = sub_10A689((int)&word_184297, v27, v26);
+  UpdateScrollButtons_10A689(&researchList_184297, v27, v26);
   TogglePagesWithAudio_1077D(0);
   MarkTime_12C2A0();
   RestoreFieldCount_119400(v55);
-  v29 = sub_10A188((int)&word_184297);   /* 10EB3C */
+  v29 = AddTextListFields_10A188(&researchList_184297);
   v56 = v29;
   v30 = 479;
   v31 = 639;
@@ -1334,15 +1322,13 @@ LABEL_12:
         v30 = -v34;
         if ( (int16_t)-v34 >= v53 && (int16_t)v30 <= v56 )
         {
-          v34 = sub_10A659((int)&word_184297);
-          dword_1AD694 = v34;
-          if ( v34 )
+          researchGroup_1AD694 = GetSelectedTextGroup_10A659(&researchList_184297);
+          if ( researchGroup_1AD694 )
           {
-            v35 = *(uint8_t *)(v34 + 6);
-            v31 = *(uint8_t *)(v35 + v34 + 126);
-            if ( *(_BYTE *)(v35 + v34 + 126) )
+            v31 = researchGroup_1AD694->items[researchGroup_1AD694->selectedItem];
+            if ( v31 )
             {
-              sub_10A21D((int)&word_184297, v34);
+              DrawSelectedItemWithArrow_10A21D(&researchList_184297, researchGroup_1AD694);
               DrawResearchCost_10F62F(v31);
               goto LABEL_12;
             }
@@ -1354,15 +1340,12 @@ LABEL_12:
     {
       if ( (_WORD)v34 == (_WORD)v51 )
       {
-        v34 = (int)&word_184297;
-        LOBYTE(v34) = ScrollListNext_10A527((int)&word_184297);
-        if ( (_BYTE)v34 )
+        if ( ScrollListNext_10A527(&researchList_184297) )
           goto LABEL_12;
       }
       if ( (_WORD)v30 == (_WORD)v50 )
       {
-        LOBYTE(v34) = ScrollListPrev_10A540((int)&word_184297);
-        if ( (_BYTE)v34 )
+        if ( ScrollListPrev_10A540(&researchList_184297) )
           goto LABEL_12;
       }
     }
@@ -1387,9 +1370,9 @@ void DrawResearchCategoriesHover_10EC96()
 
   v0 = (uint16_t)GetHoverField_114177();
   if ( v0 > 0 )
-    sub_10A5E3((int)&word_184297, v0);
-  dword_1AD694 = sub_10A659((int)&word_184297);
-  sub_10A345((int)&word_184297, dword_1AD694);
+    SelectTextListField_10A5E3(&researchList_184297, v0);
+  researchGroup_1AD694 = GetSelectedTextGroup_10A659(&researchList_184297);
+  DrawSelectedItem_10A345(&researchList_184297, researchGroup_1AD694);
   sub_131B5D((uint8_t)byte_1AD6BB, 8, 32, 0, 40, 63, 8, 8);   /* wave 184: 10ECDD jmp 10E551 */
 }
 
@@ -1778,87 +1761,54 @@ void sub_10F409(int a1, _WORD **a2)
 
 
 //----- (0010F49B) --------------------------------------------------------
-void sub_10F49B(int a1, uint16_t a2)
+/* fills the list with the fields of the category and their technologies;
+   states: 1 = some known, 2 = can be researched, 3 = finished, 4 = being researched */
+void ListResearchFields_10F49B(type_text_list *list, uint16_t category)
 {
-  int v3; // edx
-  uint16_t v4; // cx
-  char v5; // bl
-  uint16_t v6; // ax
-  uint16_t i; // si
-  char v8; // al
-  int v9; // eax
-  int v10; // [esp+0h] [ebp-20h]
-  char *v11; // [esp+4h] [ebp-1Ch]
-  uint16_t v12; // [esp+10h] [ebp-10h]
-  char v13; // [esp+14h] [ebp-Ch]
-  uint8_t v14; // [esp+18h] [ebp-8h]
-  char v15; // [esp+1Ch] [ebp-4h]
+  const type_player *player = curPlayerPtr_192BD8;
+  type_text_group *group = list->groups;
+  uint8_t count = 0;
 
-  v10 = a1;   /* wave 181: v10 saved by the prologue (push eax) */
-  v3 = *(_DWORD *)(v10 + 22);
-  v4 = (uint8_t)byte_17CF18[a2];
-  v13 = 0;
-  v11 = (char *)(v3 + 7);
-  while ( 1 )
+  for ( int field = (uint8_t)byte_17CF18[category]; field; field = techFields_17D904[field].next )
   {
-    if ( !v4 )
+    uint8_t state = player->researchTopics[field];
+    uint8_t numItems = 0;
+
+    group->id = field;
+    strcpy(group->title, GetResearchFieldName_10F772(field));
+    if ( player->researchTopic == field )
+      state = 4;
+    else if ( field >= 0x4B && player->hyperTechLevels[field - 0x4B] > 0x14u )
+      state = 3;
+    if ( state == 3 )
+      continue;
+    for ( int i = 0; i < 4 && !state; ++i )
     {
-      *(_BYTE *)(v10 + 21) = v13;
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x10EFA3 je epilog funkce */
+      if ( player->techs[techFields_17D904[field].techs[i]] == 3 )
+        state = 1;
     }
-    v5 = curPlayerPtr_192BD8->researchTopics[v4];
-    *(_BYTE *)(v3 + 71) = v4;
-    strcpy(v11, GetResearchFieldName_10F772((uint8_t)v4));
-    if ( curPlayerPtr_192BD8->researchTopic == v4 )
+    if ( !state )
+      continue;
+    for ( int i = 0; i < 4; ++i )
     {
-      v5 = 4;
-    }
-    else if ( v4 >= 0x4Bu && *((uint8_t*)curPlayerPtr_192BD8 + v4 + 465) > 0x14u )
-    {
-      v5 = 3;
-    }
-    if ( v5 != 3 )
-    {
-      if ( !v5 )
+      uint8_t tech = techFields_17D904[field].techs[i];
+      uint8_t techState = player->techs[tech];
+
+      if ( techState )
       {
-        v6 = 0;
-        while ( *((uint8_t*)curPlayerPtr_192BD8 + techFields_17D904[v4].techs[v6] + 279) != 3 )
-        {
-          if ( ++v6 >= 4u )
-            goto LABEL_14;
-        }
-        v5 = 1;
-      }
-LABEL_14:
-      if ( v5 )
-      {
-        v12 = 0;
-        for ( i = 0; i < 4u; ++i )
-        {
-          v14 = techFields_17D904[v4].techs[i];
-          v8 = curPlayerPtr_192BD8->techs[v14];
-          v15 = v8;
-          if ( v8 )
-          {
-            if ( v5 == 4 || v8 == 1 && v5 == 2 )
-              v15 = v5;
-            v9 = v12;
-            *(_BYTE *)(v3 + v12++ + 126) = v14;
-            *(_BYTE *)(v3 + v9 + 142) = v15;
-          }
-        }
-        if ( v12 )
-        {
-          v3 += 158;
-          v11 += 158;
-          *(_BYTE *)(v3 - 86) = v5;
-          ++v13;
-          *(_BYTE *)(v3 - 85) = v12;
-        }
+        group->items[numItems] = tech;
+        group->itemColors[numItems++] = state == 4 || techState == 1 && state == 2 ? state : techState;
       }
     }
-    v4 = techFields_17D904[v4].next;
+    if ( numItems )
+    {
+      group->color = state;
+      group->numItems = numItems;
+      ++group;
+      ++count;
+    }
   }
+  list->numGroups = count;
 }
 
 
@@ -2109,27 +2059,24 @@ void sub_10F9E0( int a1, int a2)
 
 
 //----- (0010FA35) --------------------------------------------------------
-int sub_10FA35(int16_t result, int16_t a2, uint8_t a3)
+void sub_10FA35(int16_t x, int16_t y, uint8_t report)
 {
-  int16_t v3; // cx
-  int64_t v4[32]; // [esp+0h] [ebp-100h] BYREF
+  char text[256];
 
-  v3 = result;
-  if ( a3 <= 0xFAu )
+  if ( report <= 0xFAu )
   {
     SetFontLineSpacing_120E24(10);
-    sub_EEC98(((int64_t)(uint32_t)(uintptr_t)&byte_1AA414[18 * a3] << 32) | (uint32_t)(uintptr_t)v4);   /* wave 183: 10FA57 eax = buffer, edx = report bl */
-    Print_1212B3(v3, a2, asc_17A3EC);
-    return PrintWrappedTextAltEx_103BC4(v3 + 13, a2, 320, (int)v4, 0);
+    FormatTurnReport_EEC98(text, &byte_1AA414[18 * report]);
+    Print_1212B3(x, y, asc_17A3EC);
+    PrintWrappedTextAltEx_103BC4(x + 13, y, 320, (int)(intptr_t)text, 0);
   }
-  return result;
 }
 
 
 //----- (0010FA95) --------------------------------------------------------
-int sub_10FA95(int a1, int16_t a2)
+void sub_10FA95(type_text_list *list, int16_t count)
 {
-  return sub_108EC3(a1, a2, 4, 10);
+  ListTurnReports_108EC3(list, count, 4, 10);
 }
 
 

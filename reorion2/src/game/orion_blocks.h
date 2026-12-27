@@ -7,22 +7,11 @@
 
 
 
-/* block_183E15 (0x183E15..0x183F28): INFO page descriptors: three 0x40-byte scroll/list descriptors (fields +8/+12/+16/+22/+26/+34/+40 are 32-bit pointers) and their coordinate tables */
-#define unk_183E15 (*(_UNKNOWN *)(block_183E15 + 0x0))
+/* block_183E15: the coordinate tables between the descriptors of the text lists (text_list.c) */
 #define word_183E55 (*(int16_t *)(block_183E15 + 0x40))
 #define word_183E57 ((int16_t *)(block_183E15 + 0x42))
 #define word_183E5F ((int16_t *)(block_183E15 + 0x4A))
-#define unk_183EA3 (*(_UNKNOWN *)(block_183E15 + 0x8E))
-#define dword_183EB9 (*(int *)(block_183E15 + 0xA4))
-#define off_183ECF (*(uint32_t *)(block_183E15 + 0xBA))   /* 32-bit pointer slot */
-#define unk_183EE7 (*(_UNKNOWN *)(block_183E15 + 0xD2))
-#define byte_183EFC (*(char *)(block_183E15 + 0xE7))
-#define dword_183EFD (*(int *)(block_183E15 + 0xE8))
 
-/* block_184306 (0x184306..0x184364): second INFO list descriptor (unk_184324) and its coordinate table */
-#define unk_184324 (*(_UNKNOWN *)(block_184306 + 0x1E))
-#define dword_18433A (*(int *)(block_184306 + 0x34))
-#define off_184350 ((uint32_t *)(block_184306 + 0x4A))   /* 32-bit pointer slots */
 
 /* block_181768 (0x181768..0x181862): table of 10-byte button records; sub_6F280 writes records 15 and 16 through unk_1817FE..unk_181810 */
 #define unk_181768 (*(_UNKNOWN *)(block_181768 + 0x0))

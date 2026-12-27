@@ -8,13 +8,13 @@ void DrawTurnSummaryScreen_10FAAC()
 {
   int16_t v0; // ax
 
-  off_184350[0] = (uint32_t)(uintptr_t)&aNrqqqrrsnutstt[8];   /* wave 179: 32-bit pointer slot */
+  turnReportList_184324.colors[0] = &aNrqqqrrsnutstt[8];
   v0 = (uint16_t)GetHoverField_114177();
   if ( v0 >= word_1AD1FC && v0 <= word_1AD200 )
-    sub_10A5E3((int)&unk_184324, v0);
-  dword_1AD6BC = sub_10A659((int)&unk_184324);
-  sub_10A3AD((int)&unk_184324, dword_1AD6BC);
-  off_184350[0] = (uint32_t)(uintptr_t)aNrqqqrrsnutstt;   /* wave 179: 32-bit pointer slot */
+    SelectTextListField_10A5E3(&turnReportList_184324, v0);
+  turnReportGroup_1AD6BC = GetSelectedTextGroup_10A659(&turnReportList_184324);
+  DrawTextGroup_10A3AD(&turnReportList_184324, turnReportGroup_1AD6BC);
+  turnReportList_184324.colors[0] = aNrqqqrrsnutstt;
 }
 
 
@@ -29,7 +29,7 @@ int16_t TurnSummaryScreen_10FB02()
   uint16_t v6; // edx
   int v7; // eax
   void *v8; // eax
-  char v11[0x3DB8]; // [esp+0h] [ebp-3DD8h] BYREF - wave 183: the list item buffer (was 1 byte -> stack overrun)
+  type_text_group v11[100]; // [esp+0h] [ebp-3DD8h] BYREF - wave 183: the list item buffer (was 1 byte -> stack overrun)
   int v12; // [esp+3DB8h] [ebp-20h] BYREF
   _WORD *v13; // [esp+3DBCh] [ebp-1Ch]
   _WORD *v14; // [esp+3DC0h] [ebp-18h]
@@ -68,23 +68,23 @@ LABEL_6:
     AssignAutoFunction_1191CA(DrawTurnSummaryScreen_10FAAC, 2);
     v19 = AddButtonField_1151B0(441, 95, (int)&unk_17A3FA, v14, &unk_17A3FA, 0);
     v17 = AddButtonField_1151B0(441, 353, (int)&unk_17A3FA, v13, &unk_17A3FA, 0);
-    dword_18433A = (int)(intptr_t)v11;
-    sub_108EC3((int)&unk_184324, v16, 4, 10);
-    dword_1AD6BC = sub_10A5A3((int)&unk_184324, byte_1AD6C0);
+    turnReportList_184324.groups = v11;
+    ListTurnReports_108EC3(&turnReportList_184324, v16, 4, 10);
+    turnReportGroup_1AD6BC = SelectTextGroup_10A5A3(&turnReportList_184324, byte_1AD6C0);
     DrawMainScreen_84E9D();
     sub_1039D7();
 LABEL_7:
     v2 = (int16_t)v17;
     RestoreFieldCount_119400((int16_t)v17);
     word_1AD1FC = GetFieldCount_113E65();
-    word_1AD200 = sub_10A188((int)&unk_184324);   /* wave 183: mov word_1A5200, ax */
+    word_1AD200 = AddTextListFields_10A188(&turnReportList_184324);
     v18 = AddButtonField_1151B0(242, 374, (int)&unk_17A3FA, v1, asc_17A3FB, 0);
     AddHiddenField_11438B(84, 51, 464, 393, asc_17A3FB, 0);
     v4 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A3FB, 0);
     FlicDraw_12A478(84, 51, v15);
     v5 = (int16_t)v19;
-    sub_10A4A7((int)&unk_184324);
-    sub_10A689((int)&unk_184324, v5, v2);
+    DrawTextList_10A4A7(&turnReportList_184324);
+    UpdateScrollButtons_10A689(&turnReportList_184324, v5, v2);
     CopyOffToBack_124DEC();
     v7 = ClearPaletteChanged_131922(0, 255);
     TogglePagesWithAudio_1077D(v7);
@@ -111,29 +111,24 @@ LABEL_7:
         {
           if ( (_WORD)v8 == (_WORD)v17 )
           {
-            v8 = &unk_184324;
-            LOBYTE(v8) = ScrollListNext_10A527((int)&unk_184324);
-            if ( (_BYTE)v8 )
+            if ( ScrollListNext_10A527(&turnReportList_184324) )
               goto LABEL_7;
           }
           if ( v6 == (_WORD)v19 )
           {
-            LOBYTE(v8) = ScrollListPrev_10A540((int)&unk_184324);
-            if ( (_BYTE)v8 )
+            if ( ScrollListPrev_10A540(&turnReportList_184324) )
               goto LABEL_7;
           }
         }
       }
       else
       {
-        LOBYTE(v8) = sub_EF6F0(&byte_1AA414[18 * *(uint8_t *)(dword_1AD6BC + 71)]);
-        if ( (_BYTE)v8 )
+        if ( sub_EF6F0(&byte_1AA414[18 * turnReportGroup_1AD6BC->id]) )
         {
           currentScreen_199A08 = 1;
           returnScreen_199A10 = 40;
-          LOBYTE(v8) = *(_BYTE *)(dword_1AD6BC + 71);
           v6 = v4;
-          byte_1AD6C0 = (char)v8;
+          byte_1AD6C0 = turnReportGroup_1AD6BC->id;
         }
       }
     }

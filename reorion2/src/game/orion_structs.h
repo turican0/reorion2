@@ -1422,6 +1422,25 @@ typedef struct {
     uint8_t unknown1[8][6];          // +1 per player; [5] an enemy can arrive
 } type_ai_star_info;                 // 49 B
 
+/* a title and the lines under it, a part of type_text_list */
+typedef struct {
+    int16_t x;                   // +0
+    int16_t y;                   // +2
+    uint8_t startsPage;          // +4
+    uint8_t selected;            // +5
+    uint8_t selectedItem;        // +6
+    char title[64];              // +7
+    uint8_t id;                  // +71
+    uint8_t color;               // +72 index to the colors of the list
+    uint8_t numItems;            // +73
+    int16_t itemX;               // +74
+    int16_t right;               // +76
+    int16_t itemY[16];           // +78 from the top of the group
+    int8_t fields[16];           // +110 the hidden input fields
+    uint8_t items[16];           // +126
+    uint8_t itemColors[16];      // +142
+} type_text_group;                   // 158 B
+
 /* a colony of the computer player whose colonists get their jobs */
 typedef struct {
     uint8_t colony;              // +0
@@ -1478,6 +1497,7 @@ typedef char type_ai_player_tech_size_check[(sizeof(type_ai_player_tech) == 21) 
 typedef char type_ai_route_size_check[(sizeof(type_ai_route) == 4) ? 1 : -1];
 typedef char type_ai_ship_route_size_check[(sizeof(type_ai_ship_route) == 2) ? 1 : -1];
 typedef char type_ai_star_info_size_check[(sizeof(type_ai_star_info) == 49) ? 1 : -1];
+typedef char type_text_group_size_check[(sizeof(type_text_group) == 158) ? 1 : -1];
 typedef char type_ai_colony_size_check[(sizeof(type_ai_colony) == 13) ? 1 : -1];
 typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
@@ -1598,6 +1618,30 @@ typedef struct type_pcx_header {
     uint8_t filler[54];      // +74
 } type_pcx_header;
 #pragma pack(pop)
+
+/* a list of text groups shown in pages; never saved, so it has real pointers */
+typedef struct {
+    int16_t x;
+    int16_t y;
+    int16_t width;
+    uint16_t bottom;
+    const int16_t *rowY;         /* of the items; [numItems] = the height of the group */
+    const int16_t *fieldTop;
+    const int16_t *fieldBottom;
+    uint8_t spacing;
+    uint8_t numGroups;
+    type_text_group *groups;
+    type_text_group *firstShown;
+    uint8_t numPages;
+    uint8_t page;                /* from 1 */
+    uint8_t titleFont;
+    uint8_t itemFont;
+    void (*drawItem)(int16_t x, int16_t y, uint8_t item);
+    uint8_t itemIndent;
+    uint8_t lineColor;           /* of the arrow to the selected item, 0 = no arrow */
+    const void *hoverColors;
+    const void *colors[5];
+} type_text_list;
 typedef char type_net_combat_order_size_check[(sizeof(type_net_combat_order) == 16) ? 1 : -1];
 typedef char type_net_slot_size_check[(sizeof(type_net_slot) == 5) ? 1 : -1];
 typedef char type_net_two_players_size_check[(sizeof(type_net_two_players) == 0x1DA2) ? 1 : -1];

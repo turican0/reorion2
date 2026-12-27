@@ -238,6 +238,7 @@
     <ClCompile Include="src\game\info_screen.c" />
     <ClCompile Include="src\game\races_screen.c" />
     <ClCompile Include="src\game\research.c" />
+    <ClCompile Include="src\game\text_list.c" />
     <ClCompile Include="src\game\turn_summary.c" />
     <ClCompile Include="src\game\mem_pool.c" />
     <ClCompile Include="src\game\dos_file.c" />
