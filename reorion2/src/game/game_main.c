@@ -1768,7 +1768,7 @@ void InitNewGame_12479_131(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int a
   // asm: `mov eax, offset word_191174 / xor edx, edx / mov ebx, 42h /
   // call memset_`, tedy memset(word_199174, 0, 0x42). V originale je to
   // JEDEN souvisly 66bajtovy blok 0x199174..0x1991B5 (dalsi symbol je az
-  // word_1991B6), IDA ho ale rozsekala na jedenact samostatnych promennych a
+  // modChosen_1991B6), IDA ho ale rozsekala na jedenact samostatnych promennych a
   // v portu na sebe nenavazuji. Misto slucovani do pole (nic pres nej
   // neindexuje, je to jen vynulovani) se nuluji jednotlive - efekt je stejny.
   word_199174 = 0;

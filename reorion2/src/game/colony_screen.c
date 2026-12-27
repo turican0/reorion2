@@ -4668,8 +4668,7 @@ char *sub_BF399()
     v4 = (_BYTE *)GetEString_CDF5C(12);
     v2 = (_WORD *)LoadColonyGraphic_BBA8E(24);
     v3 = GetEString_CDF5C(12);
-    result = AddButtonField_1151B0(307, 159, v3, v2, v4, 40);
-    word_182AE5 = (int16_t)result;
+    word_182AE5 = AddButtonField_1151B0(307, 159, v3, v2, v4, 40);
   }
   return result;
 }
@@ -5513,7 +5512,7 @@ int16_t ColonyScreen_C058A(int16_t *a2)
   int v18; // edx
   type_colony *v19; // eax
   int16_t v20; // [esp+0h] [ebp-10h] BYREF
-  char *v21; // [esp+4h] [ebp-Ch] BYREF
+  int16_t v21; // [esp+4h] [ebp-Ch] BYREF
   _BOOL1 v22; // [esp+8h] [ebp-8h]
   char v23; // [esp+Ch] [ebp-4h]
 
@@ -5617,7 +5616,7 @@ int16_t ColonyScreen_C058A(int16_t *a2)
       v20 = GetInput_1171AB(479);
       v21 = GetHoverField_114177();
       v22 = (_WORD)v20 != 0;
-      if ( !sub_C02F9(&v20, (int16_t *)&v21) )
+      if ( !sub_C02F9(&v20, &v21) )
         v23 = 1;
       ReleaseTime_12C2C6(1);
     }

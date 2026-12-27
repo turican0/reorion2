@@ -4,149 +4,103 @@
 /* scroll bar, fleet markers (0xA00F1 - 0xA20EC) */
 
 //----- (000A00F1) --------------------------------------------------------
-int16_t GetScrollThumbPos_A00F1(_WORD *a1)
+int16_t GetScrollThumbSize_A00F1(type_scroll_list *list)
 {
-  *(_WORD *)((char *)a1 + 27) = *a1;
-  if ( a1[4] >= a1[5] )
-    return ((int16_t)a1[5] * (int16_t)a1[7] + (int16_t)a1[5] - 1) / (int16_t)a1[4];
-  else
-    LOWORD(a1) = a1[7];
-  return (int16_t)a1;
+  list->lastThumb = list->thumb;
+  if ( list->count < list->visible )
+    return list->length;
+  return (list->visible * list->length + list->visible - 1) / list->count;
 }
 
 
 //----- (000A0125) --------------------------------------------------------
-char sub_A0125(int16_t *a1)
+/* keep the thumb on the bar; 1 = it was moved */
+bool ClampScrollThumb_A0125(type_scroll_list *list)
 {
-  int v2; // eax
-  int v3; // esi
-  int v4; // edx
+  int half = list->thumbSize / 2;
 
-  v2 = a1[3] / 2;
-  v3 = *a1;
-  v4 = a1[7];
-  if ( v3 + v2 <= v4 )
-  {
-    if ( v3 - v2 < 0 )
-    {
-      *a1 = v2;
-      return 1;   /* wave 184: A0154 mov cl, 1 */
-    }
-    return 0;
-  }
-  *a1 = v4 - v2;
-  return 1;   /* wave 184: A0147 mov cl, 1 */
+  if ( list->thumb + half > list->length )
+    list->thumb = list->length - half;
+  else if ( list->thumb - half < 0 )
+    list->thumb = half;
+  else
+    return false;
+  return true;
 }
 
 
 //----- (000A015D) --------------------------------------------------------
-int16_t ScrollBarUp_A015D(int16_t *a1)
+void ScrollListDown_A015D(type_scroll_list *list)
 {
-  int16_t result; // ax
-  int v3; // ecx
-
-  result = a1[4];
-  if ( result > a1[5] )
+  if ( list->count <= list->visible )
+    return;
+  list->first += list->step;
+  if ( list->first <= list->count - list->visible )
   {
-    v3 = a1[4];
-    a1[6] += *((uint8_t *)a1 + 26);
-    if ( a1[6] <= v3 - a1[5] )
-    {
-      *a1 -= *((uint8_t *)a1 + 26) * (a1[7] / v3);
-    }
-    else
-    {
-      a1[6] = a1[4] - a1[5];
-      *a1 = a1[3] / 2;
-    }
-    result = *a1;
-    a1[1] = *a1;
-    a1[2] = result;
+    list->thumb -= list->step * (list->length / list->count);
   }
-  return result;
+  else
+  {
+    list->first = list->count - list->visible;
+    list->thumb = list->thumbSize / 2;
+  }
+  list->setThumb = list->thumb;
+  list->dragStart = list->thumb;
 }
 
 
 //----- (000A01C6) --------------------------------------------------------
-int16_t ScrollBarDown_A01C6(int16_t *a1)
+void ScrollListUp_A01C6(type_scroll_list *list)
 {
-  int16_t result; // ax
-  int v3; // kr00_4
-  int16_t v4; // dx
-
-  result = a1[4];
-  if ( result > a1[5] )
+  if ( list->count <= list->visible )
+    return;
+  list->first -= list->step;
+  if ( list->first > 0 )
   {
-    a1[6] -= *((uint8_t *)a1 + 26);
-    if ( a1[6] > 0 )
-    {
-      *a1 += a1[7] / a1[4] * *((uint8_t *)a1 + 26);
-    }
-    else
-    {
-      v3 = a1[3];
-      v4 = a1[7];
-      a1[6] = 0;
-      *a1 = v4 + v3 / 2;
-    }
-    result = *a1;
-    a1[1] = *a1;
-    a1[2] = result;
+    list->thumb += list->length / list->count * list->step;
   }
-  return result;
+  else
+  {
+    list->first = 0;
+    list->thumb = list->length + list->thumbSize / 2;
+  }
+  list->setThumb = list->thumb;
+  list->dragStart = list->thumb;
 }
 
 
 //----- (000A0226) --------------------------------------------------------
-_BOOL1 UpdateScrollBar_A0226(int16_t *a1, void (*a2)(_DWORD))
+/* take over the place set by the mouse and draw the bar; 1 = other rows are shown */
+bool UpdateScrollBar_A0226(type_scroll_list *list, void (*draw)(void))
 {
-  int16_t v3; // ax
-  int16_t v4; // di
-  int16_t v5; // si
-  int16_t v6; // eax
-  int64_t v7; // rax
-  int16_t v8; // ax
-  char v9; // al
-  int16_t v10; // ax
+  int16_t buttons = GetMouseButtons_124075();
+  int16_t oldFirst = list->first;
+  bool moved = list->setThumb == -1;
 
-  v3 = GetMouseButtons_124075();
-  *((_BYTE *)a1 + 25) = 0;
-  v4 = v3;
-  *(int16_t *)((char *)a1 + 27) = *a1;
-  v5 = a1[6];
-  if ( a1[4] >= a1[5] )
-    v6 = (a1[5] * a1[7] + a1[5] - 1) / a1[4];
-  else
-    v6 = a1[7];
-  a1[3] = v6;
-  if ( a1[1] == -1 )
-    goto LABEL_8;
-  if ( a1[1] != *a1 )
+  list->pressed = 0;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  if ( !moved && list->setThumb != list->thumb && abs(list->thumb - list->dragStart) > list->thumbSize / 2 )
   {
-    v7 = *a1 - a1[2];
-    if ( (int)((HIDWORD(v7) ^ v7) - HIDWORD(v7)) > a1[3] / 2 )
-    {
-      a1[3] = GetScrollThumbPos_A00F1(a1);
-      sub_A0125(a1);
-      a1[6] = sub_A0040((int)a1);
-LABEL_8:
-      v8 = *a1;
-      a1[1] = *a1;
-      a1[2] = v8;
-    }
+    list->thumbSize = GetScrollThumbSize_A00F1(list);
+    ClampScrollThumb_A0125(list);
+    list->first = GetScrollFirstRow_A0040(list);
+    moved = true;
   }
-  v9 = sub_A0125(a1);   /* wave 184: A02C8 result */
-  if ( v9 )
+  if ( moved )
   {
-    a1[6] = sub_A0040((int)a1);
-    v10 = *a1;
-    a1[1] = *a1;
-    a1[2] = v10;
+    list->setThumb = list->thumb;
+    list->dragStart = list->thumb;
   }
-  a2(a2);
-  if ( v4 == 1 )
-    ++*((_BYTE *)a1 + 25);
-  return v5 != a1[6];
+  if ( ClampScrollThumb_A0125(list) )
+  {
+    list->first = GetScrollFirstRow_A0040(list);
+    list->setThumb = list->thumb;
+    list->dragStart = list->thumb;
+  }
+  draw();
+  if ( buttons == 1 )
+    ++list->pressed;
+  return oldFirst != list->first;
 }
 
 

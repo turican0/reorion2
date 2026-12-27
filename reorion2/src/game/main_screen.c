@@ -1652,7 +1652,7 @@ void DrawMainScreenView_84555(_DWORD *a1)
   char *v2; // eax
   int64_t v3; // rax
   int16_t i; // bx
-  char *v5; // eax
+  int16_t v5; // eax
   int16_t j; // bx
   int16_t k; // bx
   int16_t v8; // si
@@ -1721,10 +1721,10 @@ void DrawMainScreenView_84555(_DWORD *a1)
     {
       v5 = GetHoverField_114177();
       v1 = (int)v5;
-      if ( (int16_t)v5 != word_193022 )
+      if ( v5 != word_193022 )
       {
         if ( !byte_19C19E )
-          byte_19C199 = sub_7252F((int16_t)v5) == 0;
+          byte_19C199 = sub_7252F(v5) == 0;
         sub_8A0B7(v1);
       }
       byte_19C19E = 1;
@@ -2823,7 +2823,7 @@ void MainScreen_86188(char *a1)
   int16_t v73; // [esp+690h] [ebp+46h] BYREF
   int v74; // [esp+694h] [ebp+4Ah] BYREF
   int16_t v75; // [esp+698h] [ebp+4Eh] BYREF
-  char *v76; // [esp+69Ch] [ebp+52h]
+  int16_t v76; // [esp+69Ch] [ebp+52h]
   int16_t v77; // [esp+6A0h] [ebp+56h] BYREF
   int16_t v78; // [esp+6A4h] [ebp+5Ah] BYREF
   int16_t v79; // [esp+6A8h] [ebp+5Eh] BYREF
@@ -3156,7 +3156,7 @@ LABEL_115:
       LOWORD(v32) = GetMouseX_123ABA();
       a1 = v32;
       v33 = GetMouseY_123AE7();
-      v34 = sub_899AB((int16_t)v76, v85, (int)word_1992D4, &v75, &v79, (int16_t *)&v86, &v77, (int16_t *)&v80);
+      v34 = sub_899AB(v76, v85, (int)word_1992D4, &v75, &v79, (int16_t *)&v86, &v77, (int16_t *)&v80);
       word_1999DC = v86;
       if ( v80 == -1 && word_1999C0 > 2000 && word_1999C0 < 2004 )
       {
@@ -3195,7 +3195,7 @@ LABEL_115:
          cseg01:00086B14  movsx eax, word_191976                ; word_199976
        The port already computed all three into v5/v37/i and then dropped
        them on the floor, passing 27 phantom arguments instead. */
-    sub_89183(word_199976, v85, (int16_t)v76, (int16_t *)&v74, a1);
+    sub_89183(word_199976, v85, v76, (int16_t *)&v74, a1);
     if ( !word_199976 )
     {
       v37 = sub_857F8(1, (int16_t *)&v83, &v81);
@@ -4654,11 +4654,11 @@ LABEL_22:
     {
       if ( a2 == word_19994E )
       {
-        ScrollBarDown_A01C6(&word_199ED0);
+        ScrollListUp_A01C6(&fleetScroll_199ED0);
       }
       else if ( a2 == word_199950 )
       {
-        ScrollBarUp_A015D(&word_199ED0);
+        ScrollListDown_A015D(&fleetScroll_199ED0);
       }
       if ( a2 == word_199982 )
       {

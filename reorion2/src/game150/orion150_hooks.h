@@ -245,7 +245,7 @@ int Hook150_1E0E59(int a1, unsigned int a2, int player, uint32_t flag);
 int Hook150_1E1307(char *name, char *mode);
 int Hook150_1E415C(int a1, int a2);
 int Hook150_1E4178(int a1, int a2);
-char *Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6);
+int16_t Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6);
 void Hook150_1E096A(int v23);
 void Hook150_1E3719(int16_t *v65);
 _BOOL1 Hook150_1E4D9E(void);

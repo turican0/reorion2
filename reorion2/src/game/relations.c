@@ -27,7 +27,7 @@ void sub_4D141()
 /* weapons of one kind for the given space, at most 99 in a slot; returns the next free slot */
 static int AddGuardianWeapons(type_combat_unit *unit, int slot, int16_t weapon, int16_t mods, int space, int maxCount)
 {
-  int count = space / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, 1, 0, mods);
+  int count = space / GetWeaponSpace_6EE8E(combatDefender_19988E, weapon, 1, 1, 0, mods);
   int inSlot;
 
   if ( count > maxCount )

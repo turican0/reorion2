@@ -1707,9 +1707,9 @@ int16_t InfoTurnSummaryPage_108F98(int a1, int16_t a2)
   char v17[40]; // [esp+3DF8h] [ebp+22h] BYREF
   char v18[40]; // [esp+3E20h] [ebp+4Ah] BYREF
   int16_t *v19; // [esp+3E48h] [ebp+72h]
-  char *v20 = 0; // [esp+3E4Ch] [ebp+76h]
+  int16_t v20 = 0; // [esp+3E4Ch] [ebp+76h]
   int16_t v21; // [esp+3E50h] [ebp+7Ah]
-  char *v22 = 0; // [esp+3E54h] [ebp+7Eh]
+  int16_t v22 = 0; // [esp+3E54h] [ebp+7Eh]
 
   v21 = a2;
   LoadLbxMessage_249F9(aBilltextLbx, 16, v17, 40);
@@ -1737,11 +1737,11 @@ LABEL_3:
   FlicDraw_12A478(592, 395, *(_DWORD *)(a1 + 52));
   if ( (_WORD)v19 )
   {
-    v9 = (int16_t)v22;
-    RestoreFieldCount_119400((int16_t)v22);
+    v9 = v22;
+    RestoreFieldCount_119400(v22);
     word_1AD1FC = GetFieldCount_113E65();
     word_1AD200 = AddTextListFields_10A188(&infoReportList_183EA3);
-    v11 = (int16_t)v20;
+    v11 = v20;
     DrawTextList_10A4A7(&infoReportList_183EA3);
     UpdateScrollButtons_10A689(&infoReportList_183EA3, v11, v9);
     v12 = 2;
@@ -2142,10 +2142,10 @@ int16_t ReferenceCategoryPage_10988E(int a1)
   char v28[80]; // [esp+25FCh] [ebp-6h] BYREF
   char v29[20]; // [esp+264Ch] [ebp+4Ah] BYREF
   _DWORD *v32; // [esp+2668h] [ebp+66h]
-  char *v33; // [esp+266Ch] [ebp+6Ah]
+  int16_t v33; // [esp+266Ch] [ebp+6Ah]
   int16_t v34; // [esp+2670h] [ebp+6Eh]
   uint16_t v35; // [esp+2674h] [ebp+72h]
-  char *v38; // [esp+2680h] [ebp+7Eh]
+  int16_t v38; // [esp+2680h] [ebp+7Eh]
 
   v25 = a1;
   sub_109E01(word_183D62);
@@ -2214,7 +2214,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
     }
     FlicDraw_12A478(398, 96, *(_DWORD *)(v25 + 48));
     FlicDraw_12A478(398, 396, *(_DWORD *)(v25 + 52));
-    v16 = (int16_t)v38;
+    v16 = v38;
     DrawTextList_10A4A7(&categoryList_183EE7);
     CopyOffToBack_124DEC();
     RestoreFieldCount_119400(v16);
@@ -2259,7 +2259,7 @@ int16_t ReferenceCategoryPage_10988E(int a1)
       }
       if ( (_WORD)v19 )
       {
-        if ( v19 <= (int16_t)v33 )
+        if ( v19 <= v33 )
           return v19;   /* wave 178: asm 0x109D20 -> loc_108E55 */
       }
       else

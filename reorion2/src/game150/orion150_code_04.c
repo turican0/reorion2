@@ -665,7 +665,7 @@ void sub_1E3C37(unsigned int a1, int a2, int a3, unsigned int a4, int a5)
   *(_DWORD *)(a3 - 12) = v9;
   v10 = v9;
   v5 = sub_1E3CB3();
-  v6 = 225 / CalcWeaponDamage_6EE8E(v5, a4, 1, 1, 1u, v10);
+  v6 = 225 / GetWeaponSpace_6EE8E(v5, a4, 1, 1, 1u, v10);
   v7 = ((int)(intptr_t)combatUnits_192864) + 11 * a5;
   *(_BYTE *)(v7 + 85) = 15;
   *(_WORD *)(v7 + 88) = -1;
@@ -749,7 +749,7 @@ int sub_1E3CCB(int a1, int a2, int a3, int a4, unsigned int a5, int a6)
   a4 = (int16_t)a4;
   a5 = (uint16_t)a5;
   a6 = (int16_t)a6;
-  return CalcWeaponDamage_6EE8E(a1, a2, a3, a4, a5, a6);
+  return GetWeaponSpace_6EE8E(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (001E3CEB) --------------------------------------------------------
@@ -1001,7 +1001,7 @@ void sub_1E3E42(int a1, int a2, int a3)
   a1 = (char)a1;
   if ( a1 || (*(_BYTE *)(28 * *(int16_t *)(a3 + a2 - 118) + ((int)(intptr_t)(dseg + 0x781D))) & 2) == 0 )
     JUMPOUT(0x612F9);
-  v3 = CalcWeaponDamage_6EE8E(*(int16_t *)(a2 - 162), *(_WORD *)(a3 + a2 - 118), 1, 1, 1u, 2);
+  v3 = GetWeaponSpace_6EE8E(*(int16_t *)(a2 - 162), *(_WORD *)(a3 + a2 - 118), 1, 1, 1u, 2);
   if ( (word_17F815[14 * *(int16_t *)(a3 + a2 - 118)] & 0x100) != 0 )
     v4 = 3 * word_17F819[14 * *(int16_t *)(a3 + a2 - 118)] / 2;
   else

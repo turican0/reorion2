@@ -236,10 +236,10 @@ static unsigned int read_word_180EB4() { return (unsigned int)word_180EB4; }
 static unsigned int read_word_180EB6() { return (unsigned int)word_180EB6; }
 static unsigned int read_word_180EB8() { return (unsigned int)word_180EB8; }
 static unsigned int read_word_180EBA() { return (unsigned int)word_180EBA; }
-static unsigned int read_byte_181750() { return (unsigned int)byte_181750; }
-static unsigned int read_byte_181751() { return (unsigned int)byte_181751; }
-static unsigned int read_byte_181752() { return (unsigned int)byte_181752; }
-static unsigned int read_byte_181753() { return (unsigned int)byte_181753; }
+static unsigned int read_showBeams_181750() { return (unsigned int)showBeams_181750; }
+static unsigned int read_showMissiles_181751() { return (unsigned int)showMissiles_181751; }
+static unsigned int read_showBombs_181752() { return (unsigned int)showBombs_181752; }
+static unsigned int read_showSpecials_181753() { return (unsigned int)showSpecials_181753; }
 static unsigned int read_word_181760() { return (unsigned int)word_181760; }
 static unsigned int read_byte_1820B8() { return (unsigned int)byte_1820B8; }
 static unsigned int read_word_1820C0() { return (unsigned int)word_1820C0; }
@@ -817,7 +817,7 @@ static unsigned int read_dword_1904D0() { return (unsigned int)dword_1904D0; }
 static unsigned int read_dword_192680() { return (unsigned int)netScreenState_192680; }
 static unsigned int read_dword_192688() { return (unsigned int)dword_192688; }
 static unsigned int read_dword_19268C() { return (unsigned int)dword_19268C; }
-static unsigned int read_dword_192694() { return (unsigned int)dword_192694; }
+static unsigned int read_weaponList_192694() { return (unsigned int)weaponList_192694; }
 static unsigned int read_listScrollFrame_192698() { return (unsigned int)listScrollFrame_192698; }
 static unsigned int read_dword_19274C() { return (unsigned int)dword_19274C; }
 static unsigned int read_listPopupTop_19275C() { return (unsigned int)listPopupTop_19275C; }
@@ -1177,7 +1177,7 @@ static unsigned int read_dword_1975B4() { return (unsigned int)dword_1975B4; }
 static unsigned int read_dword_1975B8() { return (unsigned int)dword_1975B8; }
 static unsigned int read_dword_1975BC() { return (unsigned int)dword_1975BC; }
 static unsigned int read_dword_1975C0() { return (unsigned int)dword_1975C0; }
-static unsigned int read_dword_1975C4() { return (unsigned int)dword_1975C4; }
+static unsigned int read_dword_1975C4() { return (unsigned int)scrollList_1975C4; }
 static unsigned int read_dword_1975C8() { return (unsigned int)dword_1975C8; }
 static unsigned int read_dword_1975CC() { return (unsigned int)dword_1975CC; }
 static unsigned int read_dword_1975D0() { return (unsigned int)dword_1975D0; }
@@ -1196,9 +1196,6 @@ static unsigned int read_word_199182() { return (unsigned int)word_199182; }
 static unsigned int read_byte_1991B0() { return (unsigned int)byte_1991B0; }
 static unsigned int read_dword_1991B1() { return (unsigned int)dword_1991B1; }
 static unsigned int read_byte_1991B5() { return (unsigned int)byte_1991B5; }
-static unsigned int read_word_1991B8() { return (unsigned int)word_1991B8; }
-static unsigned int read_word_1991BA() { return (unsigned int)word_1991BA; }
-static unsigned int read_word_1991D2() { return (unsigned int)word_1991D2; }
 static unsigned int read_byte_1992A8() { return (unsigned int)byte_1992A8; }
 static unsigned int read_byte_1992A9() { return (unsigned int)byte_1992A9; }
 static unsigned int read_byte_1992AA() { return (unsigned int)byte_1992AA; }
@@ -1219,21 +1216,21 @@ static unsigned int read_word_199836() { return (unsigned int)word_199836; }
 static unsigned int read_curBlueprint_199838() { return (unsigned int)curBlueprint_199838; }
 static unsigned int read_word_19983A() { return (unsigned int)word_19983A; }
 static unsigned int read_word_19983C() { return (unsigned int)word_19983C; }
-static unsigned int read_word_199840() { return (unsigned int)word_199840; }
-static unsigned int read_word_199842() { return (unsigned int)word_199842; }
-static unsigned int read_word_199844() { return (unsigned int)word_199844; }
-static unsigned int read_word_199846() { return (unsigned int)word_199846; }
-static unsigned int read_word_199848() { return (unsigned int)word_199848; }
+static unsigned int read_showSpecialsField_199840() { return (unsigned int)showSpecialsField_199840; }
+static unsigned int read_showBeamsField_199842() { return (unsigned int)showBeamsField_199842; }
+static unsigned int read_showBombsField_199844() { return (unsigned int)showBombsField_199844; }
+static unsigned int read_showMissilesField_199846() { return (unsigned int)showMissilesField_199846; }
+static unsigned int read_weaponAcceptField_199848() { return (unsigned int)weaponAcceptField_199848; }
 static unsigned int read_designClearField_19984C() { return (unsigned int)designClearField_19984C; }
 static unsigned int read_designAcceptField_19984E() { return (unsigned int)designAcceptField_19984E; }
-static unsigned int read_word_199850() { return (unsigned int)word_199850; }
+static unsigned int read_specialsDownField_199850() { return (unsigned int)specialsDownField_199850; }
 static unsigned int read_nextPictureField_199852() { return (unsigned int)nextPictureField_199852; }
 static unsigned int read_designSize_199854() { return (unsigned int)designSize_199854; }
 static unsigned int read_designSlot_199856() { return (unsigned int)designSlot_199856; }
 static unsigned int read_designNameField_19985C() { return (unsigned int)designNameField_19985C; }
 static unsigned int read_popupChoice_19985E() { return (unsigned int)popupChoice_19985E; }
 static unsigned int read_designPopup_199860() { return (unsigned int)designPopup_199860; }
-static unsigned int read_word_199862() { return (unsigned int)word_199862; }
+static unsigned int read_specialsUpField_199862() { return (unsigned int)specialsUpField_199862; }
 static unsigned int read_designCancelField_199864() { return (unsigned int)designCancelField_199864; }
 static unsigned int read_prevPictureField_199866() { return (unsigned int)prevPictureField_199866; }
 static unsigned int read_word_199876() { return (unsigned int)word_199876; }
@@ -1469,17 +1466,6 @@ static unsigned int read_word_199EC9() { return (unsigned int)word_199EC9; }
 static unsigned int read_word_199ECB() { return (unsigned int)word_199ECB; }
 static unsigned int read_word_199ECD() { return (unsigned int)word_199ECD; }
 static unsigned int read_byte_199ECF() { return (unsigned int)byte_199ECF; }
-static unsigned int read_word_199ED0() { return (unsigned int)word_199ED0; }
-static unsigned int read_word_199ED2() { return (unsigned int)word_199ED2; }
-static unsigned int read_word_199ED6() { return (unsigned int)word_199ED6; }
-static unsigned int read_word_199ED8() { return (unsigned int)word_199ED8; }
-static unsigned int read_word_199EDA() { return (unsigned int)word_199EDA; }
-static unsigned int read_word_199EDC() { return (unsigned int)word_199EDC; }
-static unsigned int read_word_199EDE() { return (unsigned int)word_199EDE; }
-static unsigned int read_word_199EE0() { return (unsigned int)word_199EE0; }
-static unsigned int read_word_199EE2() { return (unsigned int)word_199EE2; }
-static unsigned int read_byte_199EE8() { return (unsigned int)byte_199EE8; }
-static unsigned int read_byte_199EEA() { return (unsigned int)byte_199EEA; }
 static unsigned int read_designWeaponCount_199EED() { return (unsigned int)designWeaponCount_199EED; }
 static unsigned int read_byte_199EEF() { return (unsigned int)byte_199EEF; }
 static unsigned int read_refitDesign_199EF1() { return (unsigned int)refitDesign_199EF1; }
@@ -1793,22 +1779,22 @@ static unsigned int read_dword_19B88C() { return (unsigned int)dword_19B88C; }
 static unsigned int read_dword_19B890() { return (unsigned int)dword_19B890; }
 static unsigned int read_dword_19B894() { return (unsigned int)dword_19B894; }
 static unsigned int read_byte_19B89A() { return (unsigned int)byte_19B89A; }
-static unsigned int read_word_19B964() { return (unsigned int)word_19B964; }
-static unsigned int read_word_19B966() { return (unsigned int)word_19B966; }
-static unsigned int read_word_19B968() { return (unsigned int)word_19B968; }
-static unsigned int read_word_19B96A() { return (unsigned int)word_19B96A; }
-static unsigned int read_word_19B96C() { return (unsigned int)word_19B96C; }
-static unsigned int read_word_19B96E() { return (unsigned int)word_19B96E; }
-static unsigned int read_word_19B970() { return (unsigned int)word_19B970; }
-static unsigned int read_word_19B972() { return (unsigned int)word_19B972; }
-static unsigned int read_word_19B974() { return (unsigned int)word_19B974; }
-static unsigned int read_word_19B976() { return (unsigned int)word_19B976; }
-static unsigned int read_word_19B978() { return (unsigned int)word_19B978; }
-static unsigned int read_word_19B97A() { return (unsigned int)word_19B97A; }
-static unsigned int read_word_19B97C() { return (unsigned int)word_19B97C; }
-static unsigned int read_word_19B97E() { return (unsigned int)word_19B97E; }
-static unsigned int read_byte_19B994() { return (unsigned int)byte_19B994; }
-static unsigned int read_byte_19B995() { return (unsigned int)byte_19B995; }
+static unsigned int read_scrollField_19B964() { return (unsigned int)scrollField_19B964; }
+static unsigned int read_chosenMods_19B966() { return (unsigned int)chosenMods_19B966; }
+static unsigned int read_weaponsUpField_19B968() { return (unsigned int)weaponsUpField_19B968; }
+static unsigned int read_popupListHeight_19B96A() { return (unsigned int)popupListHeight_19B96A; }
+static unsigned int read_popupX_19B96C() { return (unsigned int)popupX_19B96C; }
+static unsigned int read_popupY_19B96E() { return (unsigned int)popupY_19B96E; }
+static unsigned int read_weaponsDownField_19B970() { return (unsigned int)weaponsDownField_19B970; }
+static unsigned int read_chosenRow_19B972() { return (unsigned int)chosenRow_19B972; }
+static unsigned int read_popupWidth_19B974() { return (unsigned int)popupWidth_19B974; }
+static unsigned int read_chosenArc_19B976() { return (unsigned int)chosenArc_19B976; }
+static unsigned int read_chosenAmmo_19B978() { return (unsigned int)chosenAmmo_19B978; }
+static unsigned int read_popupHeight_19B97A() { return (unsigned int)popupHeight_19B97A; }
+static unsigned int read_hoverRow_19B97C() { return (unsigned int)hoverRow_19B97C; }
+static unsigned int read_arcAreaField_19B97E() { return (unsigned int)arcAreaField_19B97E; }
+static unsigned int read_blinkTimer_19B994() { return (unsigned int)blinkTimer_19B994; }
+static unsigned int read_blinkStep_19B995() { return (unsigned int)blinkStep_19B995; }
 static unsigned int read_designCost_19B998() { return (unsigned int)designCost_19B998; }
 static unsigned int read_minusButtonOff_19B99C() { return (unsigned int)minusButtonOff_19B99C; }
 static unsigned int read_designAcceptButtonOff_19B9A0() { return (unsigned int)designAcceptButtonOff_19B9A0; }
@@ -3141,10 +3127,10 @@ static const WatchEntry g_watch_symbols[] = {
     { "word_180EB6", 0x180EB6, read_word_180EB6 },
     { "word_180EB8", 0x180EB8, read_word_180EB8 },
     { "word_180EBA", 0x180EBA, read_word_180EBA },
-    { "byte_181750", 0x181750, read_byte_181750 },
-    { "byte_181751", 0x181751, read_byte_181751 },
-    { "byte_181752", 0x181752, read_byte_181752 },
-    { "byte_181753", 0x181753, read_byte_181753 },
+    { "showBeams_181750", 0x181750, read_showBeams_181750 },
+    { "showMissiles_181751", 0x181751, read_showMissiles_181751 },
+    { "showBombs_181752", 0x181752, read_showBombs_181752 },
+    { "showSpecials_181753", 0x181753, read_showSpecials_181753 },
     { "word_181760", 0x181760, read_word_181760 },
     { "byte_1820B8", 0x1820B8, read_byte_1820B8 },
     { "word_1820C0", 0x1820C0, read_word_1820C0 },
@@ -3722,7 +3708,7 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_192680", 0x192680, read_dword_192680 },
     { "dword_192688", 0x192688, read_dword_192688 },
     { "dword_19268C", 0x19268C, read_dword_19268C },
-    { "dword_192694", 0x192694, read_dword_192694 },
+    { "weaponList_192694", 0x192694, read_weaponList_192694 },
     { "listScrollFrame_192698", 0x192698, read_listScrollFrame_192698 },
     { "dword_19274C", 0x19274C, read_dword_19274C },
     { "listPopupTop_19275C", 0x19275C, read_listPopupTop_19275C },
@@ -4082,7 +4068,7 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_1975B8", 0x1975B8, read_dword_1975B8 },
     { "dword_1975BC", 0x1975BC, read_dword_1975BC },
     { "dword_1975C0", 0x1975C0, read_dword_1975C0 },
-    { "dword_1975C4", 0x1975C4, read_dword_1975C4 },
+    { "scrollList_1975C4", 0x1975C4, read_dword_1975C4 },
     { "dword_1975C8", 0x1975C8, read_dword_1975C8 },
     { "dword_1975CC", 0x1975CC, read_dword_1975CC },
     { "dword_1975D0", 0x1975D0, read_dword_1975D0 },
@@ -4101,9 +4087,6 @@ static const WatchEntry g_watch_symbols[] = {
     { "byte_1991B0", 0x1991B0, read_byte_1991B0 },
     { "dword_1991B1", 0x1991B1, read_dword_1991B1 },
     { "byte_1991B5", 0x1991B5, read_byte_1991B5 },
-    { "word_1991B8", 0x1991B8, read_word_1991B8 },
-    { "word_1991BA", 0x1991BA, read_word_1991BA },
-    { "word_1991D2", 0x1991D2, read_word_1991D2 },
     { "byte_1992A8", 0x1992A8, read_byte_1992A8 },
     { "byte_1992A9", 0x1992A9, read_byte_1992A9 },
     { "byte_1992AA", 0x1992AA, read_byte_1992AA },
@@ -4124,21 +4107,21 @@ static const WatchEntry g_watch_symbols[] = {
     { "curBlueprint_199838", 0x199838, read_curBlueprint_199838 },
     { "word_19983A", 0x19983A, read_word_19983A },
     { "word_19983C", 0x19983C, read_word_19983C },
-    { "word_199840", 0x199840, read_word_199840 },
-    { "word_199842", 0x199842, read_word_199842 },
-    { "word_199844", 0x199844, read_word_199844 },
-    { "word_199846", 0x199846, read_word_199846 },
-    { "word_199848", 0x199848, read_word_199848 },
+    { "showSpecialsField_199840", 0x199840, read_showSpecialsField_199840 },
+    { "showBeamsField_199842", 0x199842, read_showBeamsField_199842 },
+    { "showBombsField_199844", 0x199844, read_showBombsField_199844 },
+    { "showMissilesField_199846", 0x199846, read_showMissilesField_199846 },
+    { "weaponAcceptField_199848", 0x199848, read_weaponAcceptField_199848 },
     { "designClearField_19984C", 0x19984C, read_designClearField_19984C },
     { "designAcceptField_19984E", 0x19984E, read_designAcceptField_19984E },
-    { "word_199850", 0x199850, read_word_199850 },
+    { "specialsDownField_199850", 0x199850, read_specialsDownField_199850 },
     { "nextPictureField_199852", 0x199852, read_nextPictureField_199852 },
     { "designSize_199854", 0x199854, read_designSize_199854 },
     { "designSlot_199856", 0x199856, read_designSlot_199856 },
     { "designNameField_19985C", 0x19985C, read_designNameField_19985C },
     { "popupChoice_19985E", 0x19985E, read_popupChoice_19985E },
     { "designPopup_199860", 0x199860, read_designPopup_199860 },
-    { "word_199862", 0x199862, read_word_199862 },
+    { "specialsUpField_199862", 0x199862, read_specialsUpField_199862 },
     { "designCancelField_199864", 0x199864, read_designCancelField_199864 },
     { "prevPictureField_199866", 0x199866, read_prevPictureField_199866 },
     { "word_199876", 0x199876, read_word_199876 },
@@ -4374,17 +4357,6 @@ static const WatchEntry g_watch_symbols[] = {
     { "word_199ECB", 0x199ECB, read_word_199ECB },
     { "word_199ECD", 0x199ECD, read_word_199ECD },
     { "byte_199ECF", 0x199ECF, read_byte_199ECF },
-    { "word_199ED0", 0x199ED0, read_word_199ED0 },
-    { "word_199ED2", 0x199ED2, read_word_199ED2 },
-    { "word_199ED6", 0x199ED6, read_word_199ED6 },
-    { "word_199ED8", 0x199ED8, read_word_199ED8 },
-    { "word_199EDA", 0x199EDA, read_word_199EDA },
-    { "word_199EDC", 0x199EDC, read_word_199EDC },
-    { "word_199EDE", 0x199EDE, read_word_199EDE },
-    { "word_199EE0", 0x199EE0, read_word_199EE0 },
-    { "word_199EE2", 0x199EE2, read_word_199EE2 },
-    { "byte_199EE8", 0x199EE8, read_byte_199EE8 },
-    { "byte_199EEA", 0x199EEA, read_byte_199EEA },
     { "designWeaponCount_199EED", 0x199EED, read_designWeaponCount_199EED },
     { "byte_199EEF", 0x199EEF, read_byte_199EEF },
     { "refitDesign_199EF1", 0x199EF1, read_refitDesign_199EF1 },
@@ -4698,22 +4670,22 @@ static const WatchEntry g_watch_symbols[] = {
     { "dword_19B890", 0x19B890, read_dword_19B890 },
     { "dword_19B894", 0x19B894, read_dword_19B894 },
     { "byte_19B89A", 0x19B89A, read_byte_19B89A },
-    { "word_19B964", 0x19B964, read_word_19B964 },
-    { "word_19B966", 0x19B966, read_word_19B966 },
-    { "word_19B968", 0x19B968, read_word_19B968 },
-    { "word_19B96A", 0x19B96A, read_word_19B96A },
-    { "word_19B96C", 0x19B96C, read_word_19B96C },
-    { "word_19B96E", 0x19B96E, read_word_19B96E },
-    { "word_19B970", 0x19B970, read_word_19B970 },
-    { "word_19B972", 0x19B972, read_word_19B972 },
-    { "word_19B974", 0x19B974, read_word_19B974 },
-    { "word_19B976", 0x19B976, read_word_19B976 },
-    { "word_19B978", 0x19B978, read_word_19B978 },
-    { "word_19B97A", 0x19B97A, read_word_19B97A },
-    { "word_19B97C", 0x19B97C, read_word_19B97C },
-    { "word_19B97E", 0x19B97E, read_word_19B97E },
-    { "byte_19B994", 0x19B994, read_byte_19B994 },
-    { "byte_19B995", 0x19B995, read_byte_19B995 },
+    { "scrollField_19B964", 0x19B964, read_scrollField_19B964 },
+    { "chosenMods_19B966", 0x19B966, read_chosenMods_19B966 },
+    { "weaponsUpField_19B968", 0x19B968, read_weaponsUpField_19B968 },
+    { "popupListHeight_19B96A", 0x19B96A, read_popupListHeight_19B96A },
+    { "popupX_19B96C", 0x19B96C, read_popupX_19B96C },
+    { "popupY_19B96E", 0x19B96E, read_popupY_19B96E },
+    { "weaponsDownField_19B970", 0x19B970, read_weaponsDownField_19B970 },
+    { "chosenRow_19B972", 0x19B972, read_chosenRow_19B972 },
+    { "popupWidth_19B974", 0x19B974, read_popupWidth_19B974 },
+    { "chosenArc_19B976", 0x19B976, read_chosenArc_19B976 },
+    { "chosenAmmo_19B978", 0x19B978, read_chosenAmmo_19B978 },
+    { "popupHeight_19B97A", 0x19B97A, read_popupHeight_19B97A },
+    { "hoverRow_19B97C", 0x19B97C, read_hoverRow_19B97C },
+    { "arcAreaField_19B97E", 0x19B97E, read_arcAreaField_19B97E },
+    { "blinkTimer_19B994", 0x19B994, read_blinkTimer_19B994 },
+    { "blinkStep_19B995", 0x19B995, read_blinkStep_19B995 },
     { "designCost_19B998", 0x19B998, read_designCost_19B998 },
     { "minusButtonOff_19B99C", 0x19B99C, read_minusButtonOff_19B99C },
     { "designAcceptButtonOff_19B9A0", 0x19B9A0, read_designAcceptButtonOff_19B9A0 },

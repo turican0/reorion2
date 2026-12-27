@@ -404,7 +404,7 @@ int ChooseRefitShip_C187B(void)
   char v5[1000]; // [esp+3E8h] [ebp-408h] BYREF
   _BYTE v6[24]; // [esp+7D0h] [ebp-20h] BYREF
   int16_t v7; // [esp+7E8h] [ebp-8h] BYREF
-  char *v8; // [esp+7ECh] [ebp-4h] BYREF
+  int16_t v8; // [esp+7ECh] [ebp-4h] BYREF
 
   v7 = 0;
   memset(v6, 0, sizeof(v6));
@@ -762,7 +762,7 @@ int ChooseCustomRefitShip_C20AF( int16_t a1)
   char v10[1000]; // [esp+3E8h] [ebp-408h] BYREF
   _BYTE v11[24]; // [esp+7D0h] [ebp-20h] BYREF
   int16_t v12; // [esp+7E8h] [ebp-8h] BYREF
-  char *v13; // [esp+7ECh] [ebp-4h] BYREF
+  int16_t v13; // [esp+7ECh] [ebp-4h] BYREF
 
   v12 = 0;
   memset(v11, 0, sizeof(v11));

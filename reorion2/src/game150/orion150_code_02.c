@@ -674,7 +674,7 @@ void sub_1E1630(unsigned int a1, int a2, int a3, int a4)
       word_1822B8[*(int16_t *)(a3 + 122)] + 84 - *(_WORD *)(*(_DWORD *)(((int)(intptr_t)dword_19C598) + 52) + 2),
       *(_DWORD *)(((int)(intptr_t)dword_19C598) + 52));
   ++*(_DWORD *)(a3 + 122);
-  if ( *(int16_t *)(a3 + 122) >= *(int16_t *)(a3 + 86) - *(int16_t *)(((int)(intptr_t)dword_1975C4) + 12) )
+  if ( *(int16_t *)(a3 + 122) >= *(int16_t *)(a3 + 86) - *(int16_t *)(((int)(intptr_t)scrollList_1975C4) + 12) )
     JUMPOUT(0x9B7DF);
   JUMPOUT(0x9BFAD);
 }
@@ -686,7 +686,7 @@ void sub_1E1630(unsigned int a1, int a2, int a3, int a4)
 // 1265F2: using guessed type int64_t sprintf(_DWORD, char *, ...);
 // 1822B8: using guessed type int16_t word_1822B8[];
 // 192C74: using guessed type int dword_192C74[];
-// 1975C4: using guessed type int ((int)(intptr_t)dword_1975C4);
+// 1975C4: using guessed type int ((int)(intptr_t)scrollList_1975C4);
 // 19999A: using guessed type int dword_19999A;
 // 19C5A0: using guessed type int ((int)(intptr_t)dword_19C5A0);
 

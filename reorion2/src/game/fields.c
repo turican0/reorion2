@@ -90,9 +90,8 @@ int GetFieldUnderMouse_113FB9()
 
 
 //----- (00114177) --------------------------------------------------------
-char *GetHoverField_114177()
+int16_t GetHoverField_114177(void)
 {
-  char *v0; // eax
   int v1; // ebx
   int v2; // edx
   int v4; // [esp+Ch] [ebp-18h]
@@ -105,9 +104,7 @@ char *GetHoverField_114177()
   if ( fields_184480[(int16_t)v4].unknown8 == 9 )
   {
     *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v4] + 32) = fields_184480[(int16_t)v4].unknown28;
-    v0 = (char *)&fields_184480[(int16_t)v4];
-    LOWORD(v0) = *((_WORD *)v0 + 12);
-    return v0;
+    return *((int16_t *)&fields_184480[(int16_t)v4] + 12);
   }
   else if ( fields_184480[(int16_t)v4].unknown8 != 10
          || fields_184480[(int16_t)v4].unknown18 )
@@ -122,7 +119,7 @@ char *GetHoverField_114177()
       *PORT_PTR32(uint16_t *, (char *)&fields_184480[(int16_t)v4] + 40) = (GetMouseY_123AE7() - v2)
                                                                / (fields_184480[(int16_t)v4].unknown30 >> 16);
     }
-    return (char *)v4;
+    return v4;
   }
   else
   {
@@ -376,17 +373,13 @@ unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4,
 
 
 //----- (001151B0) --------------------------------------------------------
-char *AddButtonField_1151B0( int16_t a1, int16_t a2, int a3, void *a4, _BYTE *a5, int16_t a6)
+int16_t AddButtonField_1151B0(int16_t x, int16_t y, int text, void *picture, _BYTE *hotkey, int16_t help)
 {
-  char *v6; // eax
-
   if ( numFields_1B3E0E >= maxFields_18447E )
     ExitWithMessage_126487(aTooManyFields);
-  InitPictureField_114FBA(a1, a2, a3, a4, a5, a6);
-  v6 = (char *)&fields_184480[numFields_1B3E0E];
-  *((_WORD *)v6 + 4) = 0;
-  LOWORD(v6) = ++numFields_1B3E0E;
-  return v6 - 1;
+  InitPictureField_114FBA(x, y, text, picture, hotkey, help);
+  fields_184480[numFields_1B3E0E].unknown8 = 0;
+  return numFields_1B3E0E++;
 }
 // 1151B0: could not find valid save-restore pair for ebx
 

@@ -187,7 +187,7 @@ int16_t sub_9A5E8( int16_t a1)
 
   v1 = -1;
   v2 = 0;
-  for ( i = 0; i < dword_1975C4->unknown8 && v1 == -1; ++i )
+  for ( i = 0; i < scrollList_1975C4->count && v1 == -1; ++i )
   {
     if ( planets_1930D4[(int16_t)dword_19C5A0[i].unknown10].star == a1 )
     {
@@ -397,7 +397,7 @@ int16_t sub_9AA2E( int16_t a1)
   int16_t i; // eax
 
   v2 = -1;
-  for ( i = 0; i < dword_1975C4->unknown8 && v2 == -1; ++i )
+  for ( i = 0; i < scrollList_1975C4->count && v2 == -1; ++i )
   {
     if ( planets_1930D4[(int16_t)dword_19C5A0[i].unknown10].star == a1 )
       v2 = i;
@@ -413,7 +413,7 @@ int16_t sub_9AA83( int16_t a1)
   int16_t i; // ax
 
   v2 = -1;
-  for ( i = 0; i < dword_1975C4->unknown8 && v2 == -1; ++i )
+  for ( i = 0; i < scrollList_1975C4->count && v2 == -1; ++i )
   {
     if ( dword_19C5A0[i].unknown10 == a1 )
       v2 = i;
@@ -510,7 +510,7 @@ int16_t sub_9AC37( int16_t a1)
   int16_t i; // ax
 
   v2 = -1;
-  for ( i = 0; i < dword_1975C4->unknown8 && v2 == -1; ++i )
+  for ( i = 0; i < scrollList_1975C4->count && v2 == -1; ++i )
   {
     if ( a1 == dword_19C5A0[i].unknown10 )
       v2 = i;
@@ -699,7 +699,7 @@ void sub_9AF72()
     v0 = 4;
   else
     v0 = 1;
-  for ( i = 0; i < dword_1975C4->unknown8; ++i )
+  for ( i = 0; i < scrollList_1975C4->count; ++i )
   {
     if ( v0 == 1 )
       dword_19C5A0[i].unknown12 = 9999;
@@ -751,8 +751,8 @@ int sub_9B04D( int16_t a1, int16_t a2, _WORD *a3)
   int16_t v27; // [esp+1Ch] [ebp-8h]
   int16_t v28; // [esp+20h] [ebp-4h]
 
-  v4 = dword_1975C4->unknown12;
-  v5 = v4 + dword_1975C4->unknown8;
+  v4 = scrollList_1975C4->first;
+  v5 = v4 + scrollList_1975C4->count;
   v6 = v4 + 8;
   if ( v6 <= v5 )
     v5 = v6;
@@ -761,7 +761,7 @@ int sub_9B04D( int16_t a1, int16_t a2, _WORD *a3)
   v26 = v5;
   for ( i = 0; ; ++i )
   {
-    result = dword_1975C4->unknown12;
+    result = scrollList_1975C4->first;
     if ( v26 - result <= i )
       break;
     v25 = i + result;
@@ -804,7 +804,7 @@ LABEL_11:
         sub_9CD24(v9, 4);
         goto LABEL_11;
       }
-      if ( a1 == v11[38] && dword_1975C4->unknown8 > v25 )
+      if ( a1 == v11[38] && scrollList_1975C4->count > v25 )
       {
         byte_19C5E8 = i;
         if ( v9 > -1 )
@@ -820,7 +820,7 @@ LABEL_11:
           {
             if ( word_19C5AC == 1 )
             {
-              v18 = &dword_19C5A0[dword_1975C4->unknown12 + i];
+              v18 = &dword_19C5A0[scrollList_1975C4->first + i];
               if ( (int16_t)v18->unknown18 != -1 )
               {
                 v16 = v28;
@@ -835,7 +835,7 @@ LABEL_26:
           }
           else
           {
-            v15 = &dword_19C5A0[dword_1975C4->unknown12 + i];
+            v15 = &dword_19C5A0[scrollList_1975C4->first + i];
             if ( (int16_t)v15->unknown16 != -1 )
             {
               v16 = v28;
@@ -957,7 +957,7 @@ void SendColonyShipToPlanet_9B2C7(int16_t a1)
   v61 = v2;
   v4 = 0;
   v63 = IsPlayerOmniscient_79E06(currentPlayer_19999C);
-  while ( v4 < dword_1975C4->unknown8 && v3 == -1 )
+  while ( v4 < scrollList_1975C4->count && v3 == -1 )
   {
     if ( dword_19C5A0[v4].unknown10 == v58 )
       v3 = v4;
@@ -1199,7 +1199,7 @@ void sub_9B7F1( int16_t a1, int16_t a2)
               v12 = stars_19306C[v5].planetIndex[i];
               v22 = -1;
               v21 = v12;
-              for ( j = 0; j < dword_1975C4->unknown8 && v22 == -1; ++j )
+              for ( j = 0; j < scrollList_1975C4->count && v22 == -1; ++j )
               {
                 v20 = j;
                 if ( dword_19C5A0[v20].unknown10 == v21 )
@@ -1295,7 +1295,7 @@ void sub_9B998( int16_t a1, int16_t a2)
               v12 = stars_19306C[v5].planetIndex[i];
               v22 = -1;
               v21 = v12;
-              for ( j = 0; j < dword_1975C4->unknown8 && v22 == -1; ++j )
+              for ( j = 0; j < scrollList_1975C4->count && v22 == -1; ++j )
               {
                 v20 = j;
                 if ( dword_19C5A0[v20].unknown10 == v21 )
@@ -1373,15 +1373,13 @@ _BOOL1 sub_9BB95(_WORD *a1)
 int16_t sub_9BBED()
 {
   int16_t result; // ax
-  type_rec_1975C4 *v1; // eax
 
   /* wave 182: comparators from the asm (ecx at 0x9BC12 / 0x9BC1E / 0x9BC2A):
      0 = climate (+8), 1 = minerals (+4), 2 = size (+0) */
   result = word_182306;
   if ( (uint16_t)word_182306 > 2u )
     return result;
-  v1 = dword_1975C4;
-  qsort((void *)(intptr_t)dword_19C5A0, v1->unknown8, 28,
+  qsort((void *)(intptr_t)dword_19C5A0, scrollList_1975C4->count, 28,
         word_182306 == 0 ? sub_9CCFF : word_182306 == 1 ? sub_9CD17 : sub_9CD0C);
   return result;
 }
@@ -1469,7 +1467,7 @@ int16_t sub_9BF1C( int16_t a1)
   int16_t i; // ax
 
   v2 = -1;
-  for ( i = 0; i < dword_1975C4->unknown8 && v2 == -1; ++i )
+  for ( i = 0; i < scrollList_1975C4->count && v2 == -1; ++i )
   {
     if ( planets_1930D4[(int16_t)dword_19C5A0[i].unknown10].star == a1 )
       v2 = i;
@@ -1556,17 +1554,17 @@ void DrawPlanetsListRow_9BF70()
   _BOOL1 v70; // [esp+130h] [ebp+7Eh]
 
   v55 = -1;
-  v0 = dword_1975C4->unknown12;
+  v0 = scrollList_1975C4->first;
   v1 = v0 + 8;
-  if ( v0 + 8 > v0 + dword_1975C4->unknown8 )
-    v1 = v0 + dword_1975C4->unknown8;
+  if ( v0 + 8 > v0 + scrollList_1975C4->count )
+    v1 = v0 + scrollList_1975C4->count;
   v69 = 0;
   v60 = v1;
   while ( 1 )
   {
-    if ( v69 >= v60 - dword_1975C4->unknown12 )
+    if ( v69 >= v60 - scrollList_1975C4->first )
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x9B7DF je epilog funkce */
-    v45 = dword_1975C4->unknown12;
+    v45 = scrollList_1975C4->first;
     v2 = v69 + v45;
     v65 = v2;
     v2 = word_1822B8[v69];
@@ -2139,7 +2137,7 @@ int16_t sub_9CD24( int16_t a1, int16_t a2)
   v1 = 0;
   WORD2(v2) = 0;
   v24 = -1;
-  while ( SWORD2(v2) < dword_1975C4->unknown8 && !v1 )
+  while ( SWORD2(v2) < scrollList_1975C4->count && !v1 )
   {
     if ( (int16_t)dword_19C5A0[SWORD2(v2)].unknown10 == v20 )
     {
@@ -2252,7 +2250,7 @@ void sub_9CFA8()
   type_rec_19C5A0 *v10; // eax
   char v11; // [esp+4h] [ebp-4h]
 
-  for ( i = 0; i < dword_1975C4->unknown8; ++i )
+  for ( i = 0; i < scrollList_1975C4->count; ++i )
   {
     v1 = 28 * i;
     v2 = dword_19C5A0;
@@ -2318,7 +2316,7 @@ int DrawPlanetsScreen_9D0C6()
     byte_19C5E7 = 1;
   sub_9A125();
   sub_9CAA0();
-  UpdateScrollBar_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_9A1F0);
+  UpdateScrollBar_A0226(scrollList_1975C4, DrawPlanetsScroll_9A1F0);
   DrawPlanetsListRow_9BF70();
   if ( word_1999BC > -1 )
     DrawPlanetEta_9C600();
@@ -2343,12 +2341,6 @@ void PlanetsScreen_9D252()
 {
   int16_t v0; // edi
   type_rec_19C5A0 *v1; // eax
-  _WORD *v2; // eax
-  int16_t v3; // ax
-  int v4; // ebx
-  int16_t v5; // dx
-  int16_t v6; // dx
-  int v7; // eax
   int *v8; // ebx
   int v9; // edx
   _DWORD *v10; // ecx
@@ -2357,21 +2349,18 @@ void PlanetsScreen_9D252()
   int16_t v13; // si
   int v14; // eax
   int16_t v15; // dx
-  char *v16; // ebx
+  int16_t v16; // ebx
   type_rec_19C598 *v17; // eax
-  _WORD *v18; // ebx
   int16_t v19; // ax
   int16_t i; // si
   int16_t v21; // ax
-  _WORD *v22; // ebx
   char *v23; // eax
   char *v24; // eax
   char *v25; // eax
   int v26; // eax
   type_star *v27; // [esp-4h] [ebp-78h]
   _BYTE v28[100]; // [esp+0h] [ebp-74h] BYREF
-  int v29; // [esp+64h] [ebp-10h]
-  char *v30; // [esp+68h] [ebp-Ch]
+  int16_t v30; // [esp+68h] [ebp-Ch]
   int v31; // [esp+6Ch] [ebp-8h] BYREF
   char v32; // [esp+70h] [ebp-4h]
 
@@ -2389,7 +2378,7 @@ void PlanetsScreen_9D252()
   byte_199F29 = 0;
   word_19C5AA = -1;
   dword_19C59C = 0;
-  byte_19B995 = 1;
+  blinkStep_19B995 = 1;
   byte_19C5DF = 0;
   byte_19C5E3 = 0;
   byte_19C5E4 = 0;
@@ -2414,23 +2403,17 @@ void PlanetsScreen_9D252()
   dword_19C5A0[0].unknown23 = 0;
   v1->unknown25 = 1;
   sub_9BB40();
-  BuildPlanetsList_9A2BA((int16_t *)((uint8_t*)dword_1975C4 + 8));
-  v2 = (_WORD *)dword_1975C4;
-  dword_1975C4->unknown0 = 407;
-  v2[5] = 8;
-  v2[7] = 407;
-  v3 = GetScrollThumbPos_A00F1(v2);
-  v4 = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown6 = v3;
-  *(_WORD *)(v4 + 2) = -1;
-  v5 = *(_WORD *)(v4 + 14);
-  *(_BYTE *)(v4 + 24) = 2;
-  v6 = v5 - v3 / 2;
-  v7 = (int)(intptr_t)mainPool_192ED4;
-  *(_WORD *)v4 = v6;
-  *(_BYTE *)(v4 + 26) = 1;
+  BuildPlanetsList_9A2BA(&scrollList_1975C4->count);
+  scrollList_1975C4->thumb = 407;
+  scrollList_1975C4->visible = 8;
+  scrollList_1975C4->length = 407;
+  scrollList_1975C4->thumbSize = GetScrollThumbSize_A00F1(scrollList_1975C4);
+  scrollList_1975C4->setThumb = -1;
+  scrollList_1975C4->unknown24 = 2;
+  scrollList_1975C4->thumb = scrollList_1975C4->length - scrollList_1975C4->thumbSize / 2;
+  scrollList_1975C4->step = 1;
   v8 = 0;
-  dword_19C594 = (int)(_DWORD*)AllocateNextBlock_110D3C((PoolMemType*)v7, 200);
+  dword_19C594 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 200);
   do
   {
     v9 = (int16_t)v8;
@@ -2441,7 +2424,7 @@ void PlanetsScreen_9D252()
     ServiceAudioTick_FE8BE(v11);
   }
   while ( (int16_t)v8 < 50 );
-  LOBYTE(v12) = sub_9A07B();
+  sub_9A07B();
   while ( 1 )
   {
     if ( (_WORD)v0 )
@@ -2452,7 +2435,7 @@ void PlanetsScreen_9D252()
       SetMouseList_123E6C(defaultMouseList_17CF00, 1);
       FadeOutAndClear_8F26E();
       sub_1172FC();
-      dword_1975C4 = 0;
+      scrollList_1975C4 = 0;
       if ( sub_918D5(2) && word_19C5AA != -1 )
         word_199A06 = -1;
       DrawMainScreen_84E9D();
@@ -2486,33 +2469,32 @@ void PlanetsScreen_9D252()
       || (_WORD)v10 == (uint16_t)dword_19C598->unknown68
       || (_WORD)v10 == (uint16_t)dword_19C598->unknown70 )
     {
-      BuildPlanetsList_9A2BA((int16_t *)((uint8_t*)dword_1975C4 + 8));
-      v18 = (_WORD *)dword_1975C4;
+      BuildPlanetsList_9A2BA(&scrollList_1975C4->count);
       v31 = -1;
-      if ( dword_1975C4->unknown8 >= (g_orion150 ? 1 : 8) )   /* 1.50 9D4B5: 1 */
+      if ( scrollList_1975C4->count >= (g_orion150 ? 1 : 8) )   /* 1.50 9D4B5: 1 */
       {
-        if ( g_orion150 || dword_1975C4->unknown12 + 8 > dword_1975C4->unknown8 )   /* 1.50 9D4D3..9D4D5: nop, xor eax */
+        if ( g_orion150 || scrollList_1975C4->first + 8 > scrollList_1975C4->count )   /* 1.50 9D4D3..9D4D5: nop, xor eax */
         {
-          v19 = g_orion150 ? 0 : dword_1975C4->unknown8 - 8;
-          dword_1975C4->unknown12 = v19;
-          *v18 = 407 - 407 * (1000 * v19 / (int16_t)v18[4]) / 1000;
+          v19 = g_orion150 ? 0 : scrollList_1975C4->count - 8;
+          scrollList_1975C4->first = v19;
+          scrollList_1975C4->thumb = 407 - 407 * (1000 * v19 / scrollList_1975C4->count) / 1000;
         }
       }
       else
       {
-        dword_1975C4->unknown12 = 0;
+        scrollList_1975C4->first = 0;
       }
       if ( byte_19C5EA || sub_9B7EB() )
         sub_99AFA();
     }
-    if ( (_WORD)v10 == dword_19C598->unknown124 && dword_1975C4->unknown8 > 8 )
+    if ( (_WORD)v10 == dword_19C598->unknown124 && scrollList_1975C4->count > 8 )
     {
-      ScrollBarDown_A01C6((int16_t *)dword_1975C4);
+      ScrollListUp_A01C6(scrollList_1975C4);
       v31 = -1;
     }
-    if ( (_WORD)v10 == dword_19C598->unknown126 && dword_1975C4->unknown8 > 8 )
+    if ( (_WORD)v10 == dword_19C598->unknown126 && scrollList_1975C4->count > 8 )
     {
-      ScrollBarUp_A015D((int16_t *)dword_1975C4);
+      ScrollListDown_A015D(scrollList_1975C4);
       v31 = -1;
     }
     if ( (int16_t)v10 == word_19C5AE )
@@ -2523,7 +2505,7 @@ void PlanetsScreen_9D252()
     v32 = 0;
     for ( i = 0; i < numStars_19999A && !v32; ++i )
     {
-      if ( (_WORD)v10 == (uint16_t)dword_19C598->unknown130[i] && dword_1975C4->unknown8 > 8 )
+      if ( (_WORD)v10 == (uint16_t)dword_19C598->unknown130[i] && scrollList_1975C4->count > 8 )
       {
         v21 = sub_9AA2E(i);
         if ( v21 <= -1 )
@@ -2535,10 +2517,8 @@ void PlanetsScreen_9D252()
         }
         else
         {
-          v22 = (_WORD *)dword_1975C4;
-          dword_1975C4->unknown12 = v21;
-          v29 = (int16_t)v22[4];
-          *v22 = 407 - v22[6] * (407 / v29 + 1);
+          scrollList_1975C4->first = v21;
+          scrollList_1975C4->thumb = 407 - v21 * (407 / scrollList_1975C4->count + 1);
         }
         v32 = 1;
       }
@@ -2550,7 +2530,7 @@ void PlanetsScreen_9D252()
     }
     v8 = &v31;
     v9 = (int16_t)v10;
-    sub_9B04D((int16_t)v30, (int16_t)v10, &v31);
+    sub_9B04D(v30, (int16_t)v10, &v31);
     if ( (_WORD)v10 == (uint16_t)dword_19C598->unknown72 && byte_19C5E0 )
     {
       if ( IsEvent9Active_233FA() )

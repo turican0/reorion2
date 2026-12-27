@@ -352,7 +352,6 @@ int64_t sub_9264E(
   uint16_t v20; // ax
   _WORD *v21; // ecx
   uint16_t v22; // ax
-  type_rec_1975C4 *v23; // esi
   _WORD *v24; // ecx
   uint16_t v25; // ax
   _WORD *v26; // ecx
@@ -436,16 +435,15 @@ int64_t sub_9264E(
     v21_w = v38;
     *a9 = v22;
     sub_75B80(a12, v34, v35, v21_w, v37);
-    dword_1975C4->unknown8 = (uint8_t)byte_199EFC;
+    scrollList_1975C4->count = (uint8_t)byte_199EFC;
   }
   else
   {
     sub_A1C74(word_19C53E, 306, 17, 0, 0, 0, 0, &v31, 0, &v30);
   }
-  v23 = dword_1975C4;
-  dword_1975C4->unknown16 = *a8;
+  scrollList_1975C4->upField = *a8;
   v24 = (_WORD *)dword_193128;
-  v23->unknown18 = *a9;
+  scrollList_1975C4->downField = *a9;
   v25 = (uint16_t)AddButtonField_1151B0(568, 205, (int)&unk_179AEA, v24, byte_179AF7, 40);
   v26 = (_WORD *)dword_193158;
   *a10 = v25;
@@ -1080,7 +1078,7 @@ void DrawLeadersScreen_93550( int a1)
     }
     else
     {
-      if ( UpdateScrollBar_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_73873) )
+      if ( UpdateScrollBar_A0226(scrollList_1975C4, DrawScrollThumb_73873) )
         word_19991C = -1;
       if ( word_1999D8 > -1 )
         sub_732D6(29);
@@ -1834,7 +1832,7 @@ LABEL_8:
   sub_772C4(0);
   if ( word_1999D8 != -1 && (int16_t)GetShipListOwner_77FE9(fleetHeads_192248[word_1999D8]) != currentPlayer_19999C )
     word_1999D8 = -1;
-  v5 = dword_1975C4->unknown12;
+  v5 = scrollList_1975C4->first;
   sub_7563F(word_1999D8);
   sub_968D1();
   byte_199F11 = 1;
@@ -2206,7 +2204,7 @@ void LeadersScreen_94C1D(int a4)
   _BYTE v38[8]; // [esp+198h] [ebp-74h] BYREF
   int16_t v39; // [esp+1A0h] [ebp-6Ch] BYREF
   int16_t v40; // [esp+1A4h] [ebp-68h] BYREF
-  char *v41; // [esp+1A8h] [ebp-64h]
+  int16_t v41; // [esp+1A8h] [ebp-64h]
   int16_t v42; // [esp+1ACh] [ebp-60h] BYREF
   int16_t v43; // [esp+1B0h] [ebp-5Ch] BYREF
   uint16_t v44; // [esp+1B4h] [ebp-58h] BYREF
@@ -2308,21 +2306,12 @@ void LeadersScreen_94C1D(int a4)
   byte_199F10 = 3;
   byte_199F0E = 15;
   sub_9264E(&v53, &v57, &v59, &v58, &v63, (int)v37, (int)v38, &v56, &v44, &v51, &v50, &v52);
-  v5 = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown10 = 3;
-  *(_WORD *)(v5 + 14) = 121;
-  v6 = GetScrollThumbPos_A00F1((_WORD *)v5);
-  *(_WORD *)(v5 + 6) = v6;
+  InitLeadersScroll_97156(scrollList_1975C4);
   byte_199F13 = 1;
   byte_199F15 = -1;
-  *(_WORD *)(v5 + 2) = -1;
   byte_199F0F = -1;
-  *(_BYTE *)(v5 + 24) = 2;
   word_19991A = -1;
-  v7 = *(_WORD *)(v5 + 14);
-  *(_BYTE *)(v5 + 26) = 1;
   word_1999C6 = -1;
-  *(_WORD *)v5 = v7 - v6 / 2;
   sub_A20CD();
   SaveLeaderStars_96E3D();
   SaveLeaderStars2_96E69();
@@ -2345,7 +2334,7 @@ void LeadersScreen_94C1D(int a4)
       UpdatePlayerColonies_E2D72(currentPlayer_19999C);
       byte_199F38 = 0;
       dword_19C4C8 = 0;
-      dword_1975C4 = 0;
+      scrollList_1975C4 = 0;
       mapScale_199992 = v60;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x94800 je epilog funkce */
     }
@@ -2387,9 +2376,9 @@ void LeadersScreen_94C1D(int a4)
         TryHireLeader_98062(byte_199F15);
       }
     }
-    v16 = (int16_t)v41;
+    v16 = v41;
     a3 = (int16_t *)(int16_t)v55;
-    sub_9301E((int16_t *)(int16_t)v55, (char *)(int16_t)v41, (int)v37, (int)v38);
+    sub_9301E((int16_t *)(int16_t)v55, (char *)v41, (int)v37, (int)v38);
     if ( byte_19C544 == -1 )
     {
       if ( (uint16_t)sub_749F0(v16, (int16_t)a3, &v62, &v48) || !sub_941BB() )
@@ -2411,7 +2400,7 @@ void LeadersScreen_94C1D(int a4)
     }
     if ( byte_19C544 == -1 && v65 )
     {
-      v17 = sub_97041((int16_t)v41, v55, (int16_t *)&v62, (int16_t *)&v48);
+      v17 = sub_97041(v41, v55, (int16_t *)&v62, (int16_t *)&v48);
       word_19991C = v62;
       if ( v62 > -1 )
       {
@@ -2496,7 +2485,7 @@ LABEL_42:
 LABEL_57:
     if ( byte_19C544 == -1 )
     {
-      v26 = sub_890EF((int16_t)v41, v55, (int16_t *)&v39, (int16_t *)&v43);
+      v26 = sub_890EF(v41, v55, (int16_t *)&v39, (int16_t *)&v43);
       if ( v39 > -1 )
       {
         word_19990E = -1;
@@ -2520,7 +2509,7 @@ LABEL_57:
     }
     if ( byte_19C544 == -1 && !v65 )
     {
-      v27 = sub_899AB((int16_t)v41, v55, (int)word_1992D4, &v54, &v46, (int16_t *)&v42, &v45, (int16_t *)&v40);
+      v27 = sub_899AB(v41, v55, (int)word_1992D4, &v54, &v46, (int16_t *)&v42, &v45, (int16_t *)&v40);
       word_1999DC = v42;
       if ( v40 > -1 )
         word_1999C0 = v40;
@@ -2597,11 +2586,11 @@ LABEL_99:
 LABEL_100:
     if ( byte_19C544 == -1 && (_WORD)v55 == v44 )
     {
-      ScrollBarUp_A015D((int16_t *)dword_1975C4);
+      ScrollListDown_A015D(scrollList_1975C4);
     }
     else if ( byte_19C544 == -1 && (_WORD)v55 == v56 )
     {
-      ScrollBarDown_A01C6((int16_t *)dword_1975C4);
+      ScrollListUp_A01C6(scrollList_1975C4);
     }
     if ( byte_19C544 == -1 && ((_WORD)v55 == v58 || (int16_t)v55 == v59) )
     {
@@ -2619,7 +2608,6 @@ LABEL_100:
       currentScreen_199A08 = returnScreen_199A10;
     }
     ClearFields_11C2F0();
-    v12 = (int)&v59;
     v11 = sub_9264E(&v53, &v57, &v59, &v58, &v63, (int)v37, (int)v38, &v56, &v44, &v51, &v50, &v52);
     if ( v64[0] )
     {
@@ -2627,17 +2615,7 @@ LABEL_100:
       sub_9872C();
       if ( !byte_199F1F )
       {
-        v12 = (int)(intptr_t)dword_1975C4;
-        dword_1975C4->unknown10 = 3;
-        *(_WORD *)(v12 + 14) = 121;
-        LOWORD(v11) = GetScrollThumbPos_A00F1((_WORD *)v12);
-        *(_WORD *)(v12 + 6) = v11;
-        *(_WORD *)(v12 + 2) = -1;
-        *(_BYTE *)(v12 + 24) = 2;
-        HIDWORD(v11) = *(int16_t *)(v12 + 14);
-        *(_BYTE *)(v12 + 26) = 1;
-        HIDWORD(v11) -= (int16_t)v11 / 2;
-        *(_WORD *)v12 = WORD2(v11);
+        InitLeadersScroll_97156(scrollList_1975C4);
       }
     }
     if ( !v61 )
@@ -3898,7 +3876,7 @@ int sub_97041( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4)
   int16_t v15; // [esp+14h] [ebp-8h]
   char v16; // [esp+18h] [ebp-4h]
 
-  v14 = (uint8_t)byte_199F14 * dword_1975C4->unknown12;
+  v14 = (uint8_t)byte_199F14 * scrollList_1975C4->first;
   v4 = word_19992E;
   if ( v14 + 20 <= word_19992E )
     v4 = v14 + 20;
@@ -3946,23 +3924,15 @@ LABEL_13:
 
 
 //----- (00097156) --------------------------------------------------------
-int sub_97156(int a1)
+void InitLeadersScroll_97156(type_scroll_list *list)
 {
-  int16_t v2; // ax
-  int result; // eax
-  int16_t v4; // dx
-
-  *(_WORD *)(a1 + 10) = 3;
-  *(_WORD *)(a1 + 14) = 121;
-  v2 = GetScrollThumbPos_A00F1((_WORD *)a1);
-  *(_WORD *)(a1 + 6) = v2;
-  result = v2 / 2;
-  *(_WORD *)(a1 + 2) = -1;
-  *(_BYTE *)(a1 + 24) = 2;
-  v4 = *(_WORD *)(a1 + 14);
-  *(_BYTE *)(a1 + 26) = 1;
-  *(_WORD *)a1 = v4 - result;
-  return result;
+  list->visible = 3;
+  list->length = 121;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  list->setThumb = -1;
+  list->unknown24 = 2;
+  list->step = 1;
+  list->thumb = list->length - list->thumbSize / 2;
 }
 
 
@@ -6123,7 +6093,6 @@ void sub_995D1()
   int v29; // eax
   uint16_t v30; // dx
   type_rec_19C598 *v31; // eax
-  type_rec_1975C4 *v32; // esi
 
   /* PORT (vlna 98): pole struktury `dword_19C598` drzi UKAZATELE ve
      CTYRBAJTOVYCH slotech (plni je `PlanetsScreen_9D252`: `dword_19C598->unknown4 = v3`),
@@ -6176,7 +6145,7 @@ void sub_995D1()
   v19 = 0;
   while ( 1 )
   {
-    v20 = v19 + dword_1975C4->unknown12;
+    v20 = v19 + scrollList_1975C4->first;
     if ( dword_19C5A0[v20].unknown26[0] >= 0 )
     {
       v21 = 2 * v19;
@@ -6211,9 +6180,8 @@ void sub_995D1()
                                 40);
       v31 = dword_19C598;
       dword_19C598->unknown128 = v30;
-      v32 = dword_1975C4;
-      dword_1975C4->unknown16 = v31->unknown124;
-      v32->unknown18 = v31->unknown126;
+      scrollList_1975C4->upField = v31->unknown124;
+      scrollList_1975C4->downField = v31->unknown126;
       return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A69 je epilog funkce */
     }
   }
@@ -6225,7 +6193,7 @@ unsigned int sub_99981()
 {
   unsigned int result; // eax
 
-  result = sub_115478(418, 37, 0, 407, 0, 407, 15, 407, (int)(intptr_t)dword_1975C4, &unk_179B78, 0);
+  result = sub_115478(418, 37, 0, 407, 0, 407, 15, 407, (int)(intptr_t)scrollList_1975C4, &unk_179B78, 0);
   word_19C5AE = result;
   return result;
 }
@@ -6276,8 +6244,8 @@ int sub_99A6F()
   memset((int)(intptr_t)dword_19C598, 0, 277);
   dword_19C5A4 = (type_rec_19C5A4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 4000);
   memset((int)(intptr_t)dword_19C5A4, -1, 4000);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 29);
-  return memset((int)(intptr_t)dword_1975C4, 0, 29);
+  scrollList_1975C4 = (type_scroll_list *)AllocateNextBlock_110D3C(mainPool_192ED4, sizeof *scrollList_1975C4);
+  return memset(scrollList_1975C4, 0, sizeof *scrollList_1975C4);
 }
 
 
@@ -6519,48 +6487,30 @@ char sub_9A04B(char *a1, _BYTE *a2, unsigned int a3)
 
 
 //----- (0009A07B) --------------------------------------------------------
-char sub_9A07B()
+void sub_9A07B(void)
 {
-  int16_t v0; // ax
-
   sub_99AFA();
-  LOBYTE(v0) = (int)(intptr_t)dword_1975C4;
   byte_19C5E0 = 0;
   byte_19C5E2 = 0;
-  if ( dword_1975C4->unknown8 > 0 )
+  if ( scrollList_1975C4->count <= 0 || IsEvent9Active_233FA() )
+    return;
+  if ( byte_19C5E9 && sub_9B281() )
   {
-    v0 = IsEvent9Active_233FA();
-    if ( !v0 )
-    {
-      if ( byte_19C5E9 && sub_9B281() )
-      {
-        word_19C5AC = 0;
-        LOBYTE(v0) = byte_19C5E9;
-        byte_19C5E0 = 2;
-        if ( byte_19C5E9 )
-          byte_19C5E2 = 1;
-      }
-      else if ( !byte_19C5EA || (LOBYTE(v0) = sub_9B7EB(), (_BYTE)v0) )
-      {
-        LOBYTE(v0) = byte_19C5EA;
-        if ( !byte_19C5EA )
-        {
-          LOBYTE(v0) = sub_9B7EB();
-          if ( (_BYTE)v0 )
-          {
-            word_19C5AC = 1;
-            byte_19C5E2 = 2;
-          }
-        }
-      }
-      else
-      {
-        word_19C5AC = 0;
-        byte_19C5E0 = 2;
-      }
-    }
+    word_19C5AC = 0;
+    byte_19C5E0 = 2;
+    if ( byte_19C5E9 )
+      byte_19C5E2 = 1;
   }
-  return v0;
+  else if ( byte_19C5EA && !(uint8_t)sub_9B7EB() )
+  {
+    word_19C5AC = 0;
+    byte_19C5E0 = 2;
+  }
+  else if ( !byte_19C5EA && (uint8_t)sub_9B7EB() )
+  {
+    word_19C5AC = 1;
+    byte_19C5E2 = 2;
+  }
 }
 
 
@@ -6575,14 +6525,14 @@ void sub_9A125()
   int v5; // eax
   int16_t v6; // [esp+4h] [ebp-4h]
 
-  v0 = dword_1975C4->unknown12;
+  v0 = scrollList_1975C4->first;
   v1 = v0 + 8;
-  if ( v0 + 8 > v0 + dword_1975C4->unknown8 )
-    v1 = v0 + dword_1975C4->unknown8;
+  if ( v0 + 8 > v0 + scrollList_1975C4->count )
+    v1 = v0 + scrollList_1975C4->count;
   v6 = v1;
   for ( i = 0; ; ++i )
   {
-    v5 = dword_1975C4->unknown12;
+    v5 = scrollList_1975C4->first;
     if ( i >= v6 - v5 )
       break;
     v3 = (int16_t)dword_19C5A0[i + v5].unknown10;
@@ -6602,35 +6552,20 @@ void sub_9A125()
 
 
 //----- (0009A1F0) --------------------------------------------------------
-void sub_9A1F0()
+void DrawPlanetsScroll_9A1F0(void)
 {
-  int16_t v0; // di
-  int16_t v1; // si
-  int16_t v2; // [esp+4h] [ebp-8h]
-  int16_t v3; // [esp+8h] [ebp-4h]
+  const type_scroll_list *list = scrollList_1975C4;
+  int16_t top = list->length - (list->thumbSize / 2 + list->thumb);
+  int i;
 
   SetWindow_128AB6(421, 37, 431, 444);
   EnableClipping_12B634();
-  v0 = 150;
-  v3 = 423;
-  v2 = dword_1975C4->unknown14 - (dword_1975C4->unknown6 / 2 + dword_1975C4->unknown0);
-  v1 = 0;
-  while ( 1 )
-  {
-    DrawLine_134D2D(v3, v2 + 38, v3, dword_1975C4->unknown6 + 37 + v2, v0);
-    if ( !(v1 % 2) )
-      --v0;
-    ++v1;
-    ++v3;
-    if ( v1 >= 10 )
-    {
-      DisableClipping_12B65C();
-      ResetWindow_128BE7();
-      FlicDraw_12A478(421, 37, (uint32_t)dword_19C598->unknown48);
-      byte_19C5E7 = 0;
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x99A68 je epilog funkce */
-    }
-  }
+  for ( i = 0; i < 10; ++i )
+    DrawLine_134D2D(423 + i, top + 38, 423 + i, list->thumbSize + 37 + top, 150 - (i + 1) / 2);
+  DisableClipping_12B65C();
+  ResetWindow_128BE7();
+  FlicDraw_12A478(421, 37, (uint32_t)dword_19C598->unknown48);
+  byte_19C5E7 = 0;
 }
 
 

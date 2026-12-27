@@ -6340,7 +6340,7 @@ static int DefenderWeaponLevel(int weapon)
 
 static int KnownMod(int mod, int level)
 {
-  return level >= weaponMods_17FD0F[mod].unknown5 ? 1 << mod : 0;
+  return level >= weaponMods_17FD0B[mod].level ? 1 << mod : 0;
 }
 
 /* 1.50 4AFBF, 4C94D: sub_1E2D5C */
@@ -6364,7 +6364,7 @@ static int AddGroundBatteries(type_combat_unit *unit, int owner)
     mods = Hook150_1EDD23(level, weapon, 0);
   else
     mods = weaponTypes_17F803[weapon].flags & (2 | KnownMod(3, level) | KnownMod(4, level) | KnownMod(5, level) | KnownMod(6, level));
-  count = Hook150_CodeDw(0x4AC67, 225) / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
+  count = Hook150_CodeDw(0x4AC67, 225) / GetWeaponSpace_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
   SetCombatWeapon(&unit->weapons[0], weapon, count, mods, -1);
 
   weapon = GetBestPointDefense_56A78(owner);
@@ -6373,7 +6373,7 @@ static int AddGroundBatteries(type_combat_unit *unit, int owner)
     mods = Hook150_1EDD23(level, weapon, 2);
   else
     mods = weaponTypes_17F803[weapon].flags & (4 | KnownMod(4, level) | KnownMod(6, level));
-  count = Hook150_CodeDw(0x4AD2D, 75) / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
+  count = Hook150_CodeDw(0x4AD2D, 75) / GetWeaponSpace_6EE8E(combatDefender_19988E, weapon, 1, frame, 1, mods);
   SetCombatWeapon(&unit->weapons[1], weapon, count, mods, -1);
   return 2;
 }
@@ -6392,7 +6392,7 @@ static int AddMissileBase(type_combat_unit *unit, int slot, int owner)
     mods = Hook150_1EDD23(level, weapon, 3);
   else
     mods = KnownMod(11, level) | KnownMod(12, level);
-  count = 300 / CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, 16, 5, g_orion150 ? mods & ~0x400 : mods);
+  count = 300 / GetWeaponSpace_6EE8E(combatDefender_19988E, weapon, 1, 16, 5, g_orion150 ? mods & ~0x400 : mods);
   if ( count > 10 )
   {
     slots = 2;
@@ -6877,7 +6877,7 @@ static void AddBaseSpecials(type_combat_unit *unit, int playerId)
 /* the space of one weapon of the base; 1.50 4C42C, 4C4E7, 4C62D, 4C7F3: ecx 10h */
 static int BaseWeaponSpace(int16_t weapon, uint16_t percent, int16_t mods)
 {
-  return CalcWeaponDamage_6EE8E(combatDefender_19988E, weapon, 1, g_orion150 ? 16 : 15, percent, mods);
+  return GetWeaponSpace_6EE8E(combatDefender_19988E, weapon, 1, g_orion150 ? 16 : 15, percent, mods);
 }
 
 /* beams of one kind for the given space, at most 99 in a slot; returns the next free slot */

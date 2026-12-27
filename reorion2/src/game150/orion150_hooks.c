@@ -2242,10 +2242,10 @@ int Hook150_1E4178(int a1, int a2)
 
 //----- (001E17D1) --------------------------------------------------------
 /* 46936: byte 23CF00 == 2 and byte 2400A6 -> ax = -1 instead of AddButtonField_1151B0 */
-char *Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
+int16_t Hook150_1E17D1(int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6)
 {
   if ( g_orion150 && *ESEG150(0x23CF00) == 2 && *ESEG150(0x2400A6) )
-    return (char *)(intptr_t)((a1 & 0xFFFF0000) | 0xFFFF);
+    return -1;
   return AddButtonField_1151B0(a1, a2, a3, a4, a5, a6);
 }
 

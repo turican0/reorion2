@@ -1011,7 +1011,7 @@ int64_t sub_B0BAE(int16_t *a1, int a2, char a3, uint8_t a4)
   {
     if ( !(uint16_t)GetBit_1276F0((int)(intptr_t)a1 + 5, i) )   /* B0C3A */
       continue;
-    v9 = (char *)(intptr_t)weaponMods_17FD0F[i].name;
+    v9 = (char *)(intptr_t)weaponMods_17FD0B[i].shortName;
     if ( i == 1 || i == 2 )
     {
       strcat(v19, v9);
@@ -3248,7 +3248,7 @@ void BuildListScreen_B4041(void)
   int16_t v13; // eax
   int16_t v14; // ax
   int16_t v15; // [esp+0h] [ebp-8h] BYREF
-  char *v16; // [esp+4h] [ebp-4h] BYREF
+  int16_t v16; // [esp+4h] [ebp-4h] BYREF
 
   v15 = 0;
   v2 = GetRandomSeed_12484C();
@@ -3315,7 +3315,7 @@ void BuildListScreen_B4041(void)
     v13 = GetInput_1171AB(v2);
     v15 = v13;
     v16 = GetHoverField_114177();
-    HandleBuildListClick_B2542(&v15, (int16_t *)&v16);
+    HandleBuildListClick_B2542(&v15, &v16);
   }
   while ( v15 != word_19DE96
        && v15 != word_19DE90

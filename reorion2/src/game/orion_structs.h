@@ -277,12 +277,12 @@ typedef struct {
 typedef struct {
     int32_t name;            // +0
     int32_t pluralName;       // +4
-    int16_t unknown8;        // +8
+    int16_t number;          // +8
     int16_t tech;            // +10
     uint8_t type;            // +12
     uint8_t unknown13;       // +13
     int16_t space;       // +14
-    int16_t unknown16;       // +16
+    int16_t cost;            // +16
     int16_t unknown18;       // +18
     int16_t minDamage;       // +20
     int16_t maxDamage;       // +22
@@ -293,12 +293,13 @@ typedef struct {
 
 typedef struct {
     int32_t name;            // +0
-    uint8_t unknown4;        // +4
-    uint8_t unknown5;        // +5
-    int16_t unknown6;        // +6
-    int16_t unknown8;        // +8
-    uint8_t unknown10[5];    // +10
-} type_weapon_mod;           // 15 B (14 at 0x17FD0F)
+    int32_t shortName;       // +4
+    uint8_t number;          // +8
+    uint8_t level;           // +9  refinements of the weapon it needs
+    int16_t cost;            // +10 percent added
+    int16_t space;           // +12 percent added
+    uint8_t unknown14;       // +14
+} type_weapon_mod;           // 15 B (15 at 0x17FD0B, the first one is not used)
 
 typedef struct {
     int32_t name;            // +0
@@ -802,21 +803,24 @@ typedef struct {
     int16_t listThumb;               // +291 the place of the scroll bar
 } type_ship_design_state;            // 293 B
 
-/* dword_1975C4; layout from the access widths */
+/* a list with a scroll bar; the places on the bar count from its lower end */
 typedef struct {
-    int16_t unknown0;                // +0
-    int16_t unknown2;                // +2
-    uint8_t unknown4[2];             // +4
-    int16_t unknown6;                // +6
-    int16_t unknown8;                // +8
-    int16_t unknown10;               // +10
-    int16_t unknown12;               // +12
-    int16_t unknown14;               // +14
-    int16_t unknown16;               // +16
-    int16_t unknown18;               // +18
-    uint8_t unknown20[6];            // +20
-    uint8_t unknown26;               // +26
-} type_rec_1975C4;                   // 27 B
+    int16_t thumb;                   // +0  middle of the thumb, set by the mouse too
+    int16_t setThumb;                // +2  place after the last scrolling, -1 = not set yet
+    int16_t dragStart;               // +4
+    int16_t thumbSize;               // +6
+    int16_t count;                   // +8  rows of the list
+    int16_t visible;                 // +10 rows on the screen
+    int16_t first;                   // +12 the first row on the screen
+    int16_t length;                  // +14 length of the bar
+    int16_t upField;                 // +16
+    int16_t downField;               // +18
+    uint8_t unknown20[4];            // +20
+    uint8_t unknown24;               // +24
+    uint8_t pressed;                 // +25
+    uint8_t step;                    // +26 rows of one click
+    int16_t lastThumb;               // +27
+} type_scroll_list;                  // 29 B
 
 /* dword_19C044; layout from the access widths */
 typedef struct {
@@ -1039,11 +1043,11 @@ typedef struct {
     uint8_t unknown39;               // +39
 } type_rec_1B081C;                   // 40 B
 
-/* dword_192694; layout from the access widths */
+/* the list of weapons in the designer */
 typedef struct {
-    uint16_t unknown0;                // +0
-    uint8_t unknown2[4];             // +2
-} type_rec_192694;                   // 6 B
+    int16_t weapon;                  // +0  -1 = none
+    int32_t cost;                    // +2  of the technology, the list is sorted by it
+} type_listed_weapon;                // 6 B
 
 /* dword_193184; layout from the access widths */
 typedef struct {
@@ -1482,7 +1486,7 @@ typedef char type_combat_missile_size_check[(sizeof(type_combat_missile) == 26) 
 typedef char type_net_screen_state_size_check[(sizeof(type_net_screen_state) == 491) ? 1 : -1];
 typedef char type_score_screen_state_size_check[(sizeof(type_score_screen_state) == 257) ? 1 : -1];
 typedef char type_ship_design_state_size_check[(sizeof(type_ship_design_state) == 293) ? 1 : -1];
-typedef char type_rec_1975C4_size_check[(sizeof(type_rec_1975C4) == 27) ? 1 : -1];
+typedef char type_scroll_list_size_check[(sizeof(type_scroll_list) == 29) ? 1 : -1];
 typedef char type_rec_19C044_size_check[(sizeof(type_rec_19C044) == 101) ? 1 : -1];
 typedef char type_rec_19C038_size_check[(sizeof(type_rec_19C038) == 622) ? 1 : -1];
 typedef char type_rec_19C598_size_check[(sizeof(type_rec_19C598) == 277) ? 1 : -1];
@@ -1499,7 +1503,7 @@ typedef char type_ai_colony_size_check[(sizeof(type_ai_colony) == 13) ? 1 : -1];
 typedef char type_ai_ship_list_size_check[(sizeof(type_ai_ship_list) == 3002) ? 1 : -1];
 typedef char type_rec_1AA204_size_check[(sizeof(type_rec_1AA204) == 58) ? 1 : -1];
 typedef char type_rec_1B081C_size_check[(sizeof(type_rec_1B081C) == 40) ? 1 : -1];
-typedef char type_rec_192694_size_check[(sizeof(type_rec_192694) == 6) ? 1 : -1];
+typedef char type_listed_weapon_size_check[(sizeof(type_listed_weapon) == 6) ? 1 : -1];
 typedef char type_rec_193184_size_check[(sizeof(type_rec_193184) == 14) ? 1 : -1];
 typedef char type_rec_19B888_size_check[(sizeof(type_rec_19B888) == 4256) ? 1 : -1];
 typedef char type_rec_1845F0_size_check[(sizeof(type_rec_1845F0) == 900) ? 1 : -1];

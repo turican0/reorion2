@@ -1019,12 +1019,12 @@ LABEL_2E5D2:
     v21 = ((int)(intptr_t)combatUnits_192864) + 313 * curCombatUnit_1998F8 + 11 * (int16_t)v51;
     if ( (*(_BYTE *)(v21 + 86) & 2) != 0 )
     {
-      v22 = (char *)off_17FD1E;
+      v22 = (char *)TEXT32(weaponMods_17FD0B[1].shortName);
       goto LABEL_43;
     }
     if ( (*(_BYTE *)(v21 + 86) & 4) != 0 )
     {
-      v22 = (char *)off_17FD2D;
+      v22 = (char *)TEXT32(weaponMods_17FD0B[2].shortName);
 LABEL_43:
       strcpy(v44, v22);
       v23 = (char *)v44 - 1;   /* vlna 124: cil je sousedni buffer v44, ne &v43 */
@@ -1560,7 +1560,7 @@ int CombatAnimationTick_2F4EE(void)
   v8 = GetMouseX_123ABA();
   v14 = GetMouseY_123AE7();
   v18 = sub_124039();
-  v_di = (int16_t)(intptr_t)GetHoverField_114177();
+  v_di = GetHoverField_114177();
   if ( v_di > 0 && v_di <= word_1998FA )
   {
     v_si = 0;
@@ -3067,7 +3067,7 @@ LABEL_190:
                   ++v93;
                 strcpy(v93, ", ");
               }
-              v94 = (char *)(intptr_t)weaponMods_17FD0F[i].name;
+              v94 = (char *)(intptr_t)weaponMods_17FD0B[i].shortName;
               /* vlna 73: puvodne `v104 = v105; v95 = (char *)&v104 + 3;` -
                  v asm lezi v104 tesne pred bufferem v105, takze &v104+4 je
                  v105[0] a smycka hleda konec retezce (strcat). Na x64 ma ukazatel
@@ -5144,7 +5144,7 @@ int16_t CombatSliderDialog_34FC3( int16_t a1, int16_t a2, int a3, _WORD *a4)
   void *v7; // eax
   int16_t v8; // di
   void *v9; // ebx
-  char *v10; // ecx
+  int16_t v10; // ecx
   int v11; // edx
   int v12; // eax
   int16_t v13 = 0; // eax
@@ -6206,7 +6206,7 @@ void CalcDesignCombatStats_36470(int a1)
     }
     else
     {
-      if ( sub_6D1B4(
+      if ( GetBaseWeaponSpace_6D1B4(
                       *(_WORD *)(v3 + 82),
                       *(uint8_t *)(v3 + 85),
                       *(_WORD *)(v3 + 88),
@@ -6214,7 +6214,7 @@ void CalcDesignCombatStats_36470(int a1)
          / 10 <= 1 )
         v4 = 1;
       else
-        v4 = sub_6D1B4(
+        v4 = GetBaseWeaponSpace_6D1B4(
                         *(_WORD *)(v3 + 82),
                         *(uint8_t *)(v3 + 85),
                         *(_WORD *)(v3 + 88),

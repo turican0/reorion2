@@ -1429,7 +1429,7 @@ int16_t sub_5699C(int16_t a1)
       && (weaponTypes_17F803[i].flags & 4) != 0
       && !weaponTypes_17F803[i].type )
     {
-      v5 = weaponMods_17FD0F[2].unknown5;
+      v5 = weaponMods_17FD0B[2].level;
       if ( CountKnownTechPrereqs_6D048(v4, v2) >= v5 && weaponTypes_17F803[i].maxDamage > v6 )
       {
         v7 = i;
@@ -1449,7 +1449,7 @@ int16_t sub_56A3A( int16_t a1, int16_t a2)
 
   v2 = a1;
   v3 = 100 * weaponTypes_17F803[v2].maxDamage;
-  return weaponTypes_17F803[v2].maxDamage + v3 / CalcWeaponDamage_6EE8E(a2, a1, 1, 1, 1u, 4);
+  return weaponTypes_17F803[v2].maxDamage + v3 / GetWeaponSpace_6EE8E(a2, a1, 1, 1, 1u, 4);
 }
 
 
@@ -1476,7 +1476,7 @@ int16_t GetBestPointDefense_56A78_131(int16_t a1)
       && (weaponTypes_17F803[v1].flags & 4) != 0
       && !weaponTypes_17F803[v1].type )
     {
-      v3 = weaponMods_17FD0F[2].unknown5;
+      v3 = weaponMods_17FD0B[2].level;
       if ( CountKnownTechPrereqs_6D048(v6, v2) >= v3 )
       {
         v5 = sub_56A3A(v1, v6);

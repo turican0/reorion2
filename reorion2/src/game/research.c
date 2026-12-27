@@ -274,7 +274,7 @@ void ShowTechBreakthrough_10D31C(char *a1, int16_t a2, int16_t *a3, char *a4)
           {
             if ( (v24 & 1) != 0 )
             {
-              strcat(v4, (char *)(intptr_t)*(int *)((char *)&off_17FD0B + 15 * (uint16_t)v25));
+              strcat(v4, TEXT32(weaponMods_17FD0B[(uint16_t)v25].name));
               strcat(v4, (char *)&off_17A39A + 2);
             }
             v24 >>= 1;
@@ -913,8 +913,8 @@ int16_t *DrawResearchCategories_10E6C7(int a1, char a2)
   int16_t v47[16]; // [esp+8Ch] [ebp+36h] BYREF
   int v48; // [esp+ACh] [ebp+56h] BYREF
   _DWORD *v49; // [esp+B0h] [ebp+5Ah]
-  char *v50; // [esp+B4h] [ebp+5Eh]
-  char *v51; // [esp+B8h] [ebp+62h]
+  int16_t v50; // [esp+B4h] [ebp+5Eh]
+  int16_t v51; // [esp+B8h] [ebp+62h]
   int16_t v52; // [esp+BCh] [ebp+66h]
   int16_t v53; // [esp+C0h] [ebp+6Ah]
   int16_t v54; // [esp+C4h] [ebp+6Eh]
@@ -1021,8 +1021,8 @@ LABEL_12:
   strcpy(v25, v41);
   SetFontStyle_120BB5(4, &unk_1AD5A4);
   PrintCentered_1210FD(v54, 47, v47);
-  v26 = (int16_t)v51;
-  v27 = (int16_t)v50;
+  v26 = v51;
+  v27 = v50;
   DrawTextList_10A4A7(&researchList_184297);
   CopyOffToBack_124DEC();
   UpdateScrollButtons_10A689(&researchList_184297, v27, v26);

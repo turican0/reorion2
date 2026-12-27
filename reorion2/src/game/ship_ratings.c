@@ -89,19 +89,19 @@ int sub_5EB72( int16_t a1, int16_t a2, int16_t a3)
         int h = SWORD2(v12) / 2;
         int t;
 
-        v27 = (int)Hook150_1EA2DF(h, 1) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 0);
-        v31 = (int)Hook150_1EA2DF(h, 0) / CalcWeaponDamage_6EE8E(v4, v6, 1, 16, 0, 2);
+        v27 = (int)Hook150_1EA2DF(h, 1) / GetWeaponSpace_6EE8E(v4, v6, 1, 16, 0, 0);
+        v31 = (int)Hook150_1EA2DF(h, 0) / GetWeaponSpace_6EE8E(v4, v6, 1, 16, 0, 2);
         t = Hook150_1EA2DF(v25, 3);
-        LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 16, 0x14u, 0);
+        LODWORD(v12) = GetWeaponSpace_6EE8E(v4, v29, 1, 16, 0x14u, 0);
         v9 = t % (int)v12;
         v10 = t / (int)v12;
       }
       else
       {
       v27 = (SWORD2(v12) / 2 / 4)
-          / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 0);
-      v31 = SWORD2(v12) / 2 / 2 / CalcWeaponDamage_6EE8E(v4, v6, 1, 15, 0, 2);
-      LODWORD(v12) = CalcWeaponDamage_6EE8E(v4, v29, 1, 15, 0x14u, 0);
+          / GetWeaponSpace_6EE8E(v4, v6, 1, 15, 0, 0);
+      v31 = SWORD2(v12) / 2 / 2 / GetWeaponSpace_6EE8E(v4, v6, 1, 15, 0, 2);
+      LODWORD(v12) = GetWeaponSpace_6EE8E(v4, v29, 1, 15, 0x14u, 0);
       v9 = v25 % (int)v12;
       v10 = v25 / (int)v12;
       }
@@ -147,25 +147,25 @@ uint16_t sub_5EE27( uint16_t a1, int16_t a2)
 
   v3 = 100;
   if ( (a2 & 2) != 0 )
-    v3 = weaponMods_17FD0F[1].unknown8 + 100;
+    v3 = weaponMods_17FD0B[1].space + 100;
   if ( (a2 & 4) != 0 )
-    v3 += weaponMods_17FD0F[2].unknown8;
+    v3 += weaponMods_17FD0B[2].space;
   if ( (a2 & 0x20) != 0 )
-    v3 += weaponMods_17FD0F[5].unknown8;
+    v3 += weaponMods_17FD0B[5].space;
   if ( (a2 & 0x80u) != 0 )
-    v3 += weaponMods_17FD0F[7].unknown8;
+    v3 += weaponMods_17FD0B[7].space;
   if ( (a2 & 0x100) != 0 )
-    v3 += weaponMods_17FD0F[8].unknown8;
+    v3 += weaponMods_17FD0B[8].space;
   if ( (a2 & 0x200) != 0 )
-    v3 += weaponMods_17FD0F[9].unknown8;
+    v3 += weaponMods_17FD0B[9].space;
   if ( (a2 & 0x400) != 0 )
-    v3 += weaponMods_17FD0F[10].unknown8;
+    v3 += weaponMods_17FD0B[10].space;
   if ( (a2 & 0x800) != 0 )
-    v3 += weaponMods_17FD0F[11].unknown8;
+    v3 += weaponMods_17FD0B[11].space;
   if ( (a2 & 0x1000) != 0 )
-    v3 += weaponMods_17FD0F[12].unknown8;
+    v3 += weaponMods_17FD0B[12].space;
   if ( (a2 & 0x2000) != 0 )
-    v3 += weaponMods_17FD0F[13].unknown8;
+    v3 += weaponMods_17FD0B[13].space;
   if ( (a2 & 0x4000) != 0 )
     v3 += word_17FDE9;
   result = a1 * v3 / 100;
@@ -553,7 +553,7 @@ uint16_t sub_5F524(int16_t a1, int16_t a2)
   if ( byte_199CB4 == 1 )
     return 90;
   v2 = GetBestMissile_56BFA(a1);
-  v3 = 300 / CalcWeaponDamage_6EE8E(a1, v2, 1, 16, 5u, 0);
+  v3 = 300 / GetWeaponSpace_6EE8E(a1, v2, 1, 16, 5u, 0);
   /* 0x5F57D: edx survives GetPlayerShieldStrength_5F871, so the factor is the quotient */
   v4 = weaponTypes_17F803[v2].maxDamage - GetPlayerShieldStrength_5F871(a2, v3);
   if ( v4 < 0 )
@@ -576,7 +576,7 @@ int16_t sub_5F5A3(int16_t a1, int16_t a2)
   if ( byte_199CB4 == 1 )
     return 120;
   v2 = Hook150_1E3D80(a1);   /* 1.50 05F5CB */
-  v3 = CalcWeaponDamage_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
+  v3 = GetWeaponSpace_6EE8E(a1, v2, 1, g_orion150 ? 16 : 1, 1u, 2);   /* 1.50 05F5DA: sub_1E3CC0 */
   v4 = Hook150_CodeDw(0x5F5E9, 225) / v3;   /* 0x5F5F2 ebx = quotient, edx = remainder is the 2nd arg */
   v5 = 3 * weaponTypes_17F803[v2].maxDamage / 2 - GetPlayerShieldStrength_5F871(a2, Hook150_CodeDw(0x5F5E9, 225) % v3);
   if ( v5 < 0 )
@@ -965,7 +965,7 @@ static int16_t AddPicks_5FE14(
       }
       if ( player->techs[weaponTypes_17F803[item].tech] != 3 || hasRockets )
         continue;
-      weaponSpace = CalcWeaponDamage_6EE8E(playerId, item, 1, 16, 1u, 0);
+      weaponSpace = GetWeaponSpace_6EE8E(playerId, item, 1, 16, 1u, 0);
       number = left / weaponSpace;
       if ( item == 33 && number > 10 * design->size )
         number = 10 * design->size;
@@ -1030,13 +1030,13 @@ static int AddFighters_601AC(int playerId, type_ship_design *design, int space, 
   int16_t weapon = 31;
   int number;
 
-  if ( player->techs[83] == 3 && space / CalcWeaponDamage_6EE8E(playerId, 29, 1, 16, 1u, 0) > 0 )
+  if ( player->techs[83] == 3 && space / GetWeaponSpace_6EE8E(playerId, 29, 1, 16, 1u, 0) > 0 )
     weapon = 29;
-  else if ( player->techs[31] == 3 && space / CalcWeaponDamage_6EE8E(playerId, 30, 1, 16, 1u, 0) > 0 )
+  else if ( player->techs[31] == 3 && space / GetWeaponSpace_6EE8E(playerId, 30, 1, 16, 1u, 0) > 0 )
     weapon = 30;
   number = MountWeapons(
-             design, slot, weapon, 16, 0, 1, space / CalcWeaponDamage_6EE8E(playerId, weapon, 1, 16, 1u, 0), 20);
-  return number * CalcWeaponDamage_6EE8E(playerId, g_orion150 ? weapon : 31, 1, 16, 1u, 0);   /* 1.50 60345 */
+             design, slot, weapon, 16, 0, 1, space / GetWeaponSpace_6EE8E(playerId, weapon, 1, 16, 1u, 0), 20);
+  return number * GetWeaponSpace_6EE8E(playerId, g_orion150 ? weapon : 31, 1, 16, 1u, 0);   /* 1.50 60345 */
 }
 
 
@@ -1142,7 +1142,7 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
       if ( !known.weapon[i] )
         continue;
       score = 10 * (weaponTypes_17F803[known.weapon[i]].maxDamage - shield)
-            / CalcWeaponDamage_6EE8E(playerId, known.weapon[i], 1, 1, 5u, 0);
+            / GetWeaponSpace_6EE8E(playerId, known.weapon[i], 1, 1, 5u, 0);
       if ( score > bestScore )
       {
         bestScore = score;
@@ -1153,20 +1153,20 @@ static void ChooseMissile_60362(int playerId, int size, int space, int16_t *weap
     *mods = weaponMods[best] & 0x7FF9;
   }
   /* too few of them fit: less ammo, then without two of the modifications */
-  if ( space / CalcWeaponDamage_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )   /* 6066B */
+  if ( space / GetWeaponSpace_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )   /* 6066B */
     return;
   if ( *ammo > 5 )
   {
     *ammo = 5;
-    if ( g_orion150 && space / CalcWeaponDamage_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
+    if ( g_orion150 && space / GetWeaponSpace_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
       return;   /* 1.50 0606B2: sub_1E4CD8 - again from 6066B */
   }
   if ( g_orion150 && *ammo == 5 && *Hook150_Eseg(0x23F079) == 1 )
     *ammo = 3;
-  if ( space / CalcWeaponDamage_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
+  if ( space / GetWeaponSpace_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
     return;
   *mods &= ~0x800;
-  if ( space / CalcWeaponDamage_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
+  if ( space / GetWeaponSpace_6EE8E(playerId, *weapon, 1, 1, *ammo, *mods) >= minNumber )
     return;
   *mods &= ~0x1000;
 }
@@ -1182,7 +1182,7 @@ static int AddMissiles_60779(int playerId, type_ship_design *design, int space, 
   ChooseMissile_60362(playerId, design->size, space, &weapon, &mods, &ammo);
   if ( !weapon )
     return 0;
-  weaponSpace = CalcWeaponDamage_6EE8E(playerId, weapon, 1, 1, ammo, mods);
+  weaponSpace = GetWeaponSpace_6EE8E(playerId, weapon, 1, 1, ammo, mods);
   return weaponSpace * MountWeapons(design, slot, weapon, 16, mods, ammo, space / weaponSpace, 20);
 }
 
@@ -1221,7 +1221,7 @@ static int AddBombs_60A5D(int16_t playerId, type_ship_design *design, int space,
 
   if ( !weapon )
     return 0;
-  weaponSpace = CalcWeaponDamage_6EE8E(playerId, weapon, 1, 1, 0, 0);
+  weaponSpace = GetWeaponSpace_6EE8E(playerId, weapon, 1, 1, 0, 0);
   return weaponSpace * MountWeapons(design, slot, weapon, 16, 0, 10, space / weaponSpace, 99);
 }
 
@@ -1250,7 +1250,7 @@ static void ChooseBeamMods(int playerId, int weapon, int hitChance, uint16_t mod
   uint16_t defence = 0;
   uint16_t attack = 0;
 
-  if ( weaponMods_17FD0F[4].unknown5 <= refinement )
+  if ( weaponMods_17FD0B[4].level <= refinement )
   {
     defence |= 0x10;
     if ( hitChance < 50 )
@@ -1259,19 +1259,19 @@ static void ChooseBeamMods(int playerId, int weapon, int hitChance, uint16_t mod
       attack |= 0x10;
     }
   }
-  if ( hitChance > 0 && weaponMods_17FD0F[5].unknown5 <= refinement )
+  if ( hitChance > 0 && weaponMods_17FD0B[5].level <= refinement )
     attack |= 0x20;
-  if ( hitChance >= 0 && weaponMods_17FD0F[7].unknown5 <= refinement )
+  if ( hitChance >= 0 && weaponMods_17FD0B[7].level <= refinement )
   {
     if ( hitChance > 30 )
       defence |= 0x80;
     attack |= 0x80;
   }
-  if ( weaponMods_17FD0F[3].unknown5 <= refinement )
+  if ( weaponMods_17FD0B[3].level <= refinement )
     attack |= 8;
-  if ( weaponMods_17FD0F[6].unknown5 <= refinement )
+  if ( weaponMods_17FD0B[6].level <= refinement )
     attack |= 0x40;
-  if ( weaponMods_17FD0F[8].unknown5 <= refinement )
+  if ( weaponMods_17FD0B[8].level <= refinement )
     attack |= 0x100;
   mods[BEAM_POINT_DEFENCE] = flags & 4 ? (defence | 4) & flags : 0;
   mods[BEAM_NORMAL] = attack & flags;
@@ -1287,7 +1287,7 @@ static int BeamScore(int playerId, int weapon, int shield, bool heavy)
 
   if ( !(type->unknown18 & 0x100) )
     damage -= shield;
-  score = 10 * damage / CalcWeaponDamage_6EE8E(playerId, weapon, 1, 1, 1u, heavy ? 2 : 0);
+  score = 10 * damage / GetWeaponSpace_6EE8E(playerId, weapon, 1, 1, 1u, heavy ? 2 : 0);
   if ( type->unknown18 & 0x20 )   /* 1.50 061123, 061296: sub_1E124A, word 23D0FC % more */
     score = g_orion150 ? score + score * *(uint16_t *)Hook150_Eseg(0x23D0FC) / 100 : 3 * score / 2;
   if ( type->unknown18 & 4 )
@@ -1445,7 +1445,7 @@ static int AddBeams_6147F(int16_t playerId, type_ship_design *design, int space,
     return 0;
   beams[BEAM_POINT_DEFENCE].mods |= 4;   /* 614E5 */
   beams[BEAM_HEAVY].mods |= 2;           /* 614E9 */
-  weaponSpace = CalcWeaponDamage_6EE8E(playerId, beam->weapon, 1, beam->arc, 0, beam->mods);
+  weaponSpace = GetWeaponSpace_6EE8E(playerId, beam->weapon, 1, beam->arc, 0, beam->mods);
   return weaponSpace * MountWeapons(design, slot, beam->weapon, beam->arc, beam->mods, 0, space / weaponSpace, 99);
 }
 

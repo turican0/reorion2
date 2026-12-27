@@ -838,7 +838,7 @@ void StoreSpies_10C88D(const type_race_panel *panels)
 void DrawRacesScreen_10C8E0()
 {
   char text[100];
-  int16_t hover = (int16_t)(intptr_t)GetHoverField_114177();
+  int16_t hover = GetHoverField_114177();
   int16_t mouseX = GetMouseX_123ABA();
   int16_t mouseY = GetMouseY_123AE7();
 

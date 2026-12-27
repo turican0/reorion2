@@ -3287,7 +3287,7 @@ int ChooseStarSystem_1C479( int16_t a1, int16_t a2, int16_t a3)
   int v9; // ebx
   int v10; // edx
   int16_t *v12; // edi
-  char *v13; // eax
+  int16_t v13; // eax
   int16_t v14; // ax
   int16_t v15; // ax
   int v19; // [esp+10h] [ebp-1Ch]
@@ -3340,8 +3340,8 @@ int ChooseStarSystem_1C479( int16_t a1, int16_t a2, int16_t a3)
     v12 = (int16_t *)GetInput_1171AB(v8);
     v13 = GetHoverField_114177();
     selectedStar_199960 = -1;
-    word_19AA34 = (int16_t)v13;
-    if ( (int16_t)v13 <= 0 )
+    word_19AA34 = v13;
+    if ( v13 <= 0 )
       goto LABEL_19;
     if ( (_WORD)v13 == v24 )
     {
@@ -3349,8 +3349,8 @@ int ChooseStarSystem_1C479( int16_t a1, int16_t a2, int16_t a3)
     }
     else
     {
-      if ( (int16_t)v13 < word_19A100[0]
-        || (v10 = numStars_19999A, (int16_t)v13 > *((int16_t *)&dword_19A0FC + numStars_19999A + 1))
+      if ( v13 < word_19A100[0]
+        || (v10 = numStars_19999A, v13 > *((int16_t *)&dword_19A0FC + numStars_19999A + 1))
         || (v10 = a1,
             v8 = (int)&word_19AA3A,
             v9 = (int)&word_19AA3E,
@@ -3382,7 +3382,7 @@ LABEL_20:
       v22 = (char *)v12 - 1;
       while ( 1 )
       {
-        v13 = (char *)v25;
+        v13 = v25;
         if ( (int16_t)v25 >= numStars_19999A || (_WORD)v5 )
           break;
         v10 = (int16_t)v25;

@@ -35,9 +35,9 @@ int16_t TurnSummaryScreen_10FB02()
   _WORD *v14; // [esp+3DC0h] [ebp-18h]
   _DWORD *v15; // [esp+3DC4h] [ebp-14h]
   int16_t v16; // [esp+3DC8h] [ebp-10h]
-  char *v17; // [esp+3DCCh] [ebp-Ch]
-  char *v18; // [esp+3DD0h] [ebp-8h]
-  char *v19; // [esp+3DD4h] [ebp-4h]
+  int16_t v17; // [esp+3DCCh] [ebp-Ch]
+  int16_t v18; // [esp+3DD0h] [ebp-8h]
+  int16_t v19; // [esp+3DD4h] [ebp-4h]
 
   currentScreen_199A08 = 0;
   v0 = sub_EEC02(currentPlayer_19999C);
@@ -74,15 +74,15 @@ LABEL_6:
     DrawMainScreen_84E9D();
     sub_1039D7();
 LABEL_7:
-    v2 = (int16_t)v17;
-    RestoreFieldCount_119400((int16_t)v17);
+    v2 = v17;
+    RestoreFieldCount_119400(v17);
     word_1AD1FC = GetFieldCount_113E65();
     word_1AD200 = AddTextListFields_10A188(&turnReportList_184324);
     v18 = AddButtonField_1151B0(242, 374, (int)&unk_17A3FA, v1, asc_17A3FB, 0);
     AddHiddenField_11438B(84, 51, 464, 393, asc_17A3FB, 0);
     v4 = AddHiddenField_11438B(0, 0, 639, 479, asc_17A3FB, 0);
     FlicDraw_12A478(84, 51, v15);
-    v5 = (int16_t)v19;
+    v5 = v19;
     DrawTextList_10A4A7(&turnReportList_184324);
     UpdateScrollButtons_10A689(&turnReportList_184324, v5, v2);
     CopyOffToBack_124DEC();

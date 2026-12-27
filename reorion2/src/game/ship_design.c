@@ -196,379 +196,145 @@ char DebugPause_6497C()
 /* the fields of the list of computers or shields */
 void AddComponentListFields_64A02(int16_t *cancelField, int16_t *screenField, int16_t *popupField)
 {
-  int16_t y = word_19B96E + listPopupTop_19275C->height + 18;
+  int16_t y = popupY_19B96E + listPopupTop_19275C->height + 18;
   int i;
 
-  for ( i = 0; i < dword_1975C4->unknown8; ++i )
+  for ( i = 0; i < scrollList_1975C4->count; ++i )
   {
-    if ( word_18B0E0[i] == -1 )
+    if ( listItems_18B0E0[i] == -1 )
     {
-      word_192738[i] = -1000;
+      listFields_192738[i] = -1000;
       continue;
     }
-    word_192738[i] = AddHiddenField_11438B(word_19B96C + 10, y, word_19B96C + 600, y + 13, &unk_1791B0, 41);
+    listFields_192738[i] = AddHiddenField_11438B(popupX_19B96C + 10, y, popupX_19B96C + 600, y + 13, &unk_1791B0, 41);
     y += 14;
   }
-  *cancelField = (uint16_t)AddButtonField_1151B0(
-                             word_19B974 + word_19B96C - listCancelButton_192788->width - 35,
-                             word_19B97A + word_19B96E - listCancelButton_192788->height - 16,
+  *cancelField = AddButtonField_1151B0(
+                             popupWidth_19B974 + popupX_19B96C - listCancelButton_192788->width - 35,
+                             popupHeight_19B97A + popupY_19B96E - listCancelButton_192788->height - 16,
                              (int)&unk_1791B0, listCancelButton_192788, asc_1791B1, 40);
-  *popupField = AddHiddenField_11438B(word_19B96C, word_19B96E, weaponPopupTop_1927C4->width + word_19B96C,
-                                      word_19B97A + word_19B96E, &unk_1791B0, 0);
+  *popupField = AddHiddenField_11438B(popupX_19B96C, popupY_19B96E, weaponPopupTop_1927C4->width + popupX_19B96C,
+                                      popupHeight_19B97A + popupY_19B96E, &unk_1791B0, 0);
   *screenField = AddHiddenField_11438B(0, 0, 639, 479, asc_1791B1, 41);
 }
 
 
 //----- (00064B94) --------------------------------------------------------
-void sub_64B94(int a1, int a2, int a3)
-{
-  int v3 = 0; // eax
-  int v4 = 0; // edx
-  int16_t v5; // ebx
-  int v6 = 0; // esi
-  int v7; // edx
-  int16_t v8; // edi
-  int16_t v9; // ax
-  int v10; // eax
-  char *v11; // eax
-  char *v12; // edx
-  int v13; // eax
-  int16_t v14; // dx
-  int16_t v15; // bx
-  int v16; // edi
-  int16_t v17; // eax
-  int v18; // edi
-  int16_t v19; // dx
-  int16_t v20; // bx
-  int16_t v21; // ax
-  int16_t v22; // ax
-  int16_t v23; // dx
-  int16_t v24; // cx
-  int16_t v25; // dx
-  int16_t v26; // bx
-  int v27; // edi
-  int16_t v28; // ax
-  int16_t v29; // dx
-  uint16_t v30; // ax
-  int16_t v31; // dx
-  int16_t v32; // ax
-  int16_t v33; // bx
-  uint16_t v34; // ax
-  int16_t v35; // cx
-  int16_t v36; // dx
-  int16_t v37; // ax
-  type_rec_1975C4 *v38; // edx
-  _WORD *v39; // [esp+0h] [ebp-86h]
-  _WORD *v40; // [esp+0h] [ebp-86h]
-  _WORD *v41; // [esp+4h] [ebp-82h]
-  uint16_t *v42; // [esp+4h] [ebp-82h]
-  char v43[80]; // [esp+8h] [ebp-7Eh] BYREF
-  _WORD v44[16]; // [esp+58h] [ebp-2Eh] BYREF
-  int16_t v45[16]; // [esp+78h] [ebp-Eh] BYREF
-  _WORD v46[16]; // [esp+98h] [ebp+12h] BYREF
-  _WORD v47[5]; // [esp+B8h] [ebp+32h] - 5 words 2, 5, 10, 15, 20 (was v47[2] + v48)
-  int16_t v49; // [esp+C4h] [ebp+3Eh]
-  int v50; // [esp+C8h] [ebp+42h]
-  int16_t v53; // [esp+D4h] [ebp+4Eh]
-  int16_t v54; // [esp+D8h] [ebp+52h]
-  int16_t v55; // [esp+DCh] [ebp+56h]
-  int16_t v56; // [esp+E0h] [ebp+5Ah]
-  int16_t v57; // [esp+E4h] [ebp+5Eh]
-  int16_t v58; // [esp+E8h] [ebp+62h]
-  int16_t v59; // [esp+ECh] [ebp+66h]
-  uint16_t v60; // [esp+F0h] [ebp+6Ah]
-  int16_t v61; // [esp+F4h] [ebp+6Eh]
-  int16_t v62; // [esp+F8h] [ebp+72h]
-  int16_t v63; // [esp+FCh] [ebp+76h]
-  int16_t v64; // [esp+100h] [ebp+7Ah]
-  int v65; // [esp+104h] [ebp+7Eh]
+static const int16_t ammoChoices[5] = { 2, 5, 10, 15, 20 };
 
-  v39 = a2;   /* wave 181: v39 saved by the prologue (push edx) */
-  v41 = a1;   /* wave 181: v41 saved by the prologue (push eax) */
-  v40 = (_WORD *)(intptr_t)a2;   /* 64B9D push edx = var_108 */
-  v42 = v41;   /* 64B9C push eax = var_104 (65184 mov edx, [var_104]) */
-  v47[0] = 2; v47[1] = 5; v47[2] = 10; v47[3] = 15; v47[4] = 20;
-  v3 = weaponPopupMiddle_19280C->height;
-  if ( dword_1975C4->unknown8 >= 7 )
-    v3 = (int16_t)v3;
-  else
-    v3 = 102;
-  word_19B964 = -1000;
-  v58 = 0;
-  a3 = word_19B96C;
-  v65 = v3;
-  v5 = a3 + 22;
-  v6 = weaponPopupTop_1927C4->height;
-  v3 = weaponPopupBottom_1927C8->height;
-  v4 = word_19B96E;
-  v56 = v3;
-  v7 = v6 + v4;
-  v62 = v6;
-  *v41 = -1000;
-  v8 = v7 + 31;
-  *v39 = -1000;
-  sub_654EA();
-  v61 = v7 + 19;
-  v57 = v5 + 576;
-  v54 = v5 + 6;
-  while ( 1 )
+/* the lists show ten rows at once */
+static int CountShownRows(void)
+{
+  return scrollList_1975C4->count >= 10 ? 10 : scrollList_1975C4->count;
+}
+
+/* the part of the weapon popup with the list */
+static int16_t GetWeaponListHeight(void)
+{
+  return scrollList_1975C4->count >= 7 ? weaponPopupMiddle_19280C->height : 102;
+}
+
+/* the fields of the weapon popup */
+void AddWeaponPopupFields_64B94(int16_t *cancelField, int16_t *screenField)
+{
+  int16_t pictures[15] = { 0 };
+  int16_t xs[15] = { 0 };
+  int16_t ys[15] = { 0 };
+  char message[80];
+  int16_t listHeight = GetWeaponListHeight();
+  int16_t x = popupX_19B96C;
+  int16_t listY = popupY_19B96E + weaponPopupTop_1927C4->height;
+  int16_t y = listY + listHeight;   /* below the list */
+  int i;
+
+  *cancelField = -1000;
+  *screenField = -1000;
+  ClearWeaponPopupFields_654EA();
+  for ( i = 0; i < CountShownRows(); ++i )
+    listFields_192738[i] = AddHiddenField_11438B(x + 28, listY + 19 + 14 * i, x + 598, listY + 31 + 14 * i, &unk_1791B0, 41);
+  weaponsUpField_19B968 = -1000;
+  scrollField_19B964 = -1000;
+  weaponsDownField_19B970 = -1000;
+  if ( scrollList_1975C4->count > 10 )
   {
-    v10 = dword_1975C4->unknown8 >= 10 ? 10 : dword_1975C4->unknown8;
-    v50 = v58;
-    if ( v10 <= v58 )
-      break;
-    ++v58;
-    v9 = AddHiddenField_11438B(v54, v61, v57, v8, &unk_1791B0, 41);
-    v61 += 14;
-    v8 += 14;
-    word_192738[v50] = v9;
+    weaponsUpField_19B968 = AddButtonField_1151B0(popupWidth_19B974 + x - 32, listY + 1, (int)&unk_1791B0, listUpButton_192800,
+                                                  asc_1791B3, 40);
+    scrollField_19B964 = sub_115478(x + 605, listY + 20, 0, 120, 0, 120, 9, 120, (int)(intptr_t)scrollList_1975C4, &unk_1791B0, 0);
+    weaponsDownField_19B970 = AddButtonField_1151B0(popupWidth_19B974 + x - 32, y - 14, (int)&unk_1791B0, listDownButton_192760,
+                                                    asc_1791B5, 40);
   }
-  word_19B964 = -1000;
-  if ( dword_1975C4->unknown8 <= 10 )
-    word_19B968 = -1000;
-  else
-    word_19B968 = (uint16_t)AddButtonField_1151B0(
-                                      word_19B974 + word_19B96C - 32,
-                                      v6 + word_19B96E + 1,
-                                      (int)&unk_1791B0,
-                                      listUpButton_192800,
-                                      asc_1791B3,
-                                      40);
-  if ( dword_1975C4->unknown8 <= 10 )
-    word_19B964 = -1000;
-  else
-    word_19B964 = sub_115478(
-                    word_19B96C + 605,
-                    v6 + word_19B96E + 20,
-                    0,
-                    120,
-                    0,
-                    120,
-                    9,
-                    120,
-                    (int)(intptr_t)dword_1975C4,
-                    &unk_1791B0,
-                    0);
-  v11 = (char *)(v65 - 9);
-  v62 += v65 - 9;
-  if ( dword_1975C4->unknown8 <= 10 )
+  showBeamsField_199842 = AddHiddenField_11438B(x + 102, y + 10, x + 197, y + 34, aB, 41);
+  showMissilesField_199846 = AddHiddenField_11438B(x + 204, y + 10, x + 319, y + 34, aM, 41);
+  showBombsField_199844 = AddHiddenField_11438B(x + 326, y + 10, x + 422, y + 34, aO, 41);
+  showSpecialsField_199840 = AddHiddenField_11438B(x + 429, y + 10, x + 527, y + 34, aS_0, 41);
+  if ( chosenRow_19B972 > -1 )
   {
-    word_19B970 = -1000;
-  }
-  else
-  {
-    v11 = AddButtonField_1151B0(
-            word_19B974 + word_19B96C - 32,
-            v65 + v6 + word_19B96E - 14,
-            (int)&unk_1791B0,
-            listDownButton_192760,
-            asc_1791B5,
-            40);
-    word_19B970 = (int16_t)v11;
-  }
-  LOWORD(v11) = word_19B96E;
-  v12 = &v11[v6 + v65];
-  word_199842 = AddHiddenField_11438B(word_19B96C + 102, (_WORD)v12 + 10, word_19B96C + 197, (_WORD)v12 + 34, aB, 41);
-  v49 = (_WORD)v12 + 34;
-  word_199846 = AddHiddenField_11438B(word_19B96C + 204, (_WORD)v12 + 10, word_19B96C + 319, (_WORD)v12 + 34, aM, 41);
-  word_199844 = AddHiddenField_11438B(word_19B96C + 326, (_WORD)v12 + 10, word_19B96C + 422, v49, aO, 41);
-  word_199840 = AddHiddenField_11438B(word_19B96C + 429, (_WORD)v12 + 10, word_19B96C + 527, v49, aS_0, 41);
-  if ( word_19B972 > -1 )
-  {
-    v13 = 6 * word_19B972;
-    v64 = 0;
-    v59 = 0;
-    v13 = *(_WORD *)((uint8_t*)dword_192694 + v13);
-    v60 = 0;
-    v55 = v13;
-    do
+    int16_t type = GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon);
+
+    for ( i = 0; i < 5; ++i )
     {
-      v14 = v55;
-      v15 = GetWeaponType_6EFEB(v55);
-      if ( IsBeamWeapon_6EDAE(v14) )
+      if ( type == 1 )
       {
-        v16 = v64;
-        v17 = CalcWeaponDamage_6EE8E(currentPlayer_19999C, v14, 1, word_19B976, v47[v64], word_19B966);
-        v17 = word_19B96C;
-        v53 = v17 + 119;
-        v17 = v60 + v65 + v6 + word_19B96E + 70 + 14;
-        word_1991D4[v16] = AddHiddenField_11438B(v53, v17, word_19B96C + 204, v17 + 15, &unk_1791B0, 41);
-        byte_19B980[v16] = 1;
+        ammoFields_1991D4[i] = AddHiddenField_11438B(x + 119, y + 84 + 15 * i, x + 204, y + 99 + 15 * i, &unk_1791B0, 41);
+        choiceAllowed_19B980[i] = 1;
+        continue;
       }
-      else if ( word_19B972 <= -1 || v15 )
+      chosenAmmo_19B978 = 0;
+      if ( type == 0 )
       {
-        word_19B978 = 0;
-      }
-      else
-      {
-        v18 = v64;
-        v19 = v65 + v6 + word_19B96E + 70 + 14 + v59;
-        v20 = word_19B96C;
-        sub_66810(v64);
-        v20 += 119;
-        v21 = AddHiddenField_11438B(v20, v19, v20 + 92, v19 + 13, &unk_1791B0, 41);
-        word_19B978 = 0;
-        byte_19B980[v18] = 1;
-        word_1991DE[v18] = v21;
-      }
-      v59 += 16;
-      ++v64;
-      v60 += 15;
-    }
-    while ( v64 < 5 );
-  }
-  v22 = v65 + v6 + word_19B96E + 70;
-  v23 = word_19B96C + 29 + arcFrame_1927E0->width;
-  v24 = v22 + arcFrame_1927E0->height;
-  word_19B97E = AddHiddenField_11438B(word_19B96C + 29, v22, v23, v24, &unk_1791B0, 41);
-  memset(v45, 0, 30);
-  memset(v46, 0, 30);
-  memset(v44, 0, 30);
-  sub_6908A((int)byte_19B985);
-  v63 = 1;
-  sub_6649D(v45, (int)v46, (int)v44);
-  while ( 1 )
-  {
-    v25 = v6 + word_19B96E + v65;
-    v26 = word_19B96C;
-    if ( word_19B972 > -1 )
-    {
-      v27 = v63;
-      if ( sub_6678C(v63) )
-      {
-        if ( sub_6825F(v27) )
-        {
-          v28 = v25 + v44[v27];
-          v29 = v46[v27];
-          v49 = v28;
-          word_1991E8[v27] = AddHiddenField_11438B(v26 + v29, v28, v26 + v29 + 140, v28 + 13, &unk_1791B0, 41);
-        }
+        arcFields_1991DE[i] = AddHiddenField_11438B(x + 119, y + 84 + 16 * i, x + 211, y + 97 + 16 * i, &unk_1791B0, 41);
+        choiceAllowed_19B980[i] = 1;
       }
     }
-    if ( ++v63 >= 15 )
-    {
-      v30 = (uint16_t)AddButtonField_1151B0(
-                                word_19B96C + 537,
-                                v62 + word_19B96E + 91,
-                                (int)&unk_1791B0,
-                                weaponCancelButton_192804,
-                                asc_1791B1,
-                                40);
-      *v42 = v30;
-      v31 = ValidateWeaponArc_691A3(v43);
-      v32 = word_19B96C + 538;
-      v33 = v62 + word_19B96E + 139;
-      if ( v31 )
-      {
-        v34 = (uint16_t)AddButtonField_1151B0(v32, v33, (int)&unk_1791B0, weaponAcceptButton_1927D8, aA_0, 40);
-      }
-      else
-      {
-        v35 = v33 + weaponAcceptButton_1927D8->height;
-        v36 = v32 + weaponAcceptButton_1927D8->width;
-        v34 = AddHiddenField_11438B(v32, v33, v36, v35, &unk_1791B0, 41);
-      }
-      word_199848 = v34;
-      AddHiddenField_11438B(
-        word_19B96C,
-        word_19B96E,
-        weaponPopupTop_1927C4->width + word_19B96C,
-        v56 + v65 + v6 + word_19B96E,
-        &unk_1791B0,
-        0);
-      v37 = AddHiddenField_11438B(0, 0, 639, 479, asc_1791B1, 41);
-      *v40 = v37;
-      v38 = dword_1975C4;
-      dword_1975C4->unknown16 = word_19B968;
-      v38->unknown18 = word_19B970;
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x672E8 je epilog funkce */
-    }
   }
+  arcAreaField_19B97E = AddHiddenField_11438B(x + 29, y + 70, x + 29 + arcFrame_1927E0->width, y + 70 + arcFrame_1927E0->height,
+                                              &unk_1791B0, 41);
+  ListWeaponMods_6908A(modStates_19B985);
+  PlaceModButtons_6649D(pictures, xs, ys);
+  for ( i = 1; i < 15; ++i )
+    if ( chosenRow_19B972 > -1 && IsModShown_6678C(i) && IsModListed_6825F(i) )
+      modFields_1991E8[i] = AddHiddenField_11438B(x + xs[i], y + ys[i], x + xs[i] + 140, y + ys[i] + 13, &unk_1791B0, 41);
+  *cancelField = AddButtonField_1151B0(x + 537, y + 82, (int)&unk_1791B0, weaponCancelButton_192804, asc_1791B1, 40);
+  if ( ValidateWeaponArc_691A3(message) )
+    weaponAcceptField_199848 = AddButtonField_1151B0(x + 538, y + 130, (int)&unk_1791B0, weaponAcceptButton_1927D8, aA_0, 40);
+  else
+    weaponAcceptField_199848 = AddHiddenField_11438B(x + 538, y + 130, x + 538 + weaponAcceptButton_1927D8->width,
+                                                     y + 130 + weaponAcceptButton_1927D8->height, &unk_1791B0, 41);
+  AddHiddenField_11438B(x, popupY_19B96E, weaponPopupTop_1927C4->width + x, weaponPopupBottom_1927C8->height + y, &unk_1791B0, 0);
+  *screenField = AddHiddenField_11438B(0, 0, 639, 479, asc_1791B1, 41);
+  scrollList_1975C4->upField = weaponsUpField_19B968;
+  scrollList_1975C4->downField = weaponsDownField_19B970;
 }
 
 
 //----- (00065288) --------------------------------------------------------
-int16_t sub_65288(_WORD *a1, _WORD *a2)
+/* the fields of the list of specials */
+void AddSpecialListFields_65288(int16_t *cancelField, int16_t *screenField)
 {
-  int16_t v2; // di
-  int16_t v3; // si
-  int16_t v4; // ax
-  int v5; // eax
-  int16_t v6; // ax
-  type_rec_1975C4 *v7; // ecx
-  int16_t result; // ax
-  int v10; // [esp+8h] [ebp-10h]
-  int16_t i; // [esp+10h] [ebp-8h]
-  int16_t v12; // [esp+14h] [ebp-4h]
+  int16_t x = popupX_19B96C;
+  int16_t y = popupY_19B96E;
+  int i;
 
-  v2 = 0;
-  v3 = 0;
-  v12 = 0;
-  for ( i = 0; ; i += 16 )
+  for ( i = 0; i < CountShownRows(); ++i )
+    listFields_192738[i] = AddHiddenField_11438B(x + 25, y + 89 + 16 * i, x + 584, y + 105 + 16 * i, &unk_1791B0, 41);
+  scrollField_19B964 = -1000;
+  specialsUpField_199862 = -1000;
+  specialsDownField_199850 = -1000;
+  if ( scrollList_1975C4->count > 10 )
   {
-    v5 = dword_1975C4->unknown8 >= 10 ? 10 : dword_1975C4->unknown8;
-    v10 = v12;
-    if ( v5 <= v12 )
-      break;
-    v4 = AddHiddenField_11438B(
-           word_19B96C + 25,
-           i + word_19B96E + 89,
-           word_19B96C + 584,
-           i + word_19B96E + 89 + 16,
-           &unk_1791B0,
-           41);
-    ++v12;
-    word_192738[v10] = v4;
+    scrollField_19B964 = sub_115478(x + 602, y + 93, 0, 140, 0, 140, 9, 140, (int)(intptr_t)scrollList_1975C4, &unk_1791B0, 0);
+    specialsUpField_199862 = AddButtonField_1151B0(x + 602, y + 93 - listUpButton_192800->height - 3, (int)&unk_1791B0,
+                                                   listUpButton_192800, asc_1791B3, 40);
+    specialsDownField_199850 = AddButtonField_1151B0(x + 602, y + 93 + listScrollFrame_192698->height + 3, (int)&unk_1791B0,
+                                                     listDownButton_192760, asc_1791B5, 40);
   }
-  word_19B964 = -1000;
-  if ( dword_1975C4->unknown8 <= 10 )
-  {
-    word_19B964 = -1000;
-  }
-  else
-  {
-    v2 = word_19B96C + 602;
-    v3 = word_19B96E + 93;
-    word_19B964 = sub_115478(word_19B96C + 602, word_19B96E + 93, 0, 140, 0, 140, 9, 140, (int)(intptr_t)dword_1975C4, &unk_1791B0, 0);
-  }
-  if ( dword_1975C4->unknown8 <= 10 || v2 <= 0 || v3 <= 0 )
-  {
-    word_199862 = -1000;
-    word_199850 = -1000;
-    word_19B964 = -1000;
-  }
-  else
-  {
-    word_199862 = (uint16_t)AddButtonField_1151B0(
-                                      v2,
-                                      v3 - listUpButton_192800->height - 3,
-                                      (int)&unk_1791B0,
-                                      listUpButton_192800,
-                                      asc_1791B3,
-                                      40);
-    word_199850 = (uint16_t)AddButtonField_1151B0(
-                                      v2,
-                                      v3 + listScrollFrame_192698->height + 3,
-                                      (int)&unk_1791B0,
-                                      listDownButton_192760,
-                                      asc_1791B5,
-                                      40);
-  }
-  *a1 = (uint16_t)AddButtonField_1151B0(
-                            word_19B974 + word_19B96C - listCancelButton_192788->width - 35,
-                            word_19B97A + word_19B96E - listCancelButton_192788->height - 16,
-                            (int)&unk_1791B0,
-                            listCancelButton_192788,
-                            asc_1791B1,
-                            40);
-  AddHiddenField_11438B(word_19B96C, word_19B96E, word_19B974 + word_19B96C, word_19B97A + word_19B96E, &unk_1791B0, 0);
-  v6 = AddHiddenField_11438B(0, 0, 639, 479, &unk_1791B0, 41);
-  v7 = dword_1975C4;
-  *a2 = v6;
-  v7->unknown16 = word_199862;
-  result = word_199850;
-  v7->unknown18 = word_199850;
-  return result;
+  *cancelField = AddButtonField_1151B0(popupWidth_19B974 + x - listCancelButton_192788->width - 35,
+                                                 popupHeight_19B97A + y - listCancelButton_192788->height - 16,
+                                                 (int)&unk_1791B0, listCancelButton_192788, asc_1791B1, 40);
+  AddHiddenField_11438B(x, y, popupWidth_19B974 + x, popupHeight_19B97A + y, &unk_1791B0, 0);
+  *screenField = AddHiddenField_11438B(0, 0, 639, 479, &unk_1791B0, 41);
+  scrollList_1975C4->upField = specialsUpField_199862;
+  scrollList_1975C4->downField = specialsDownField_199850;
 }
 
 
@@ -580,366 +346,185 @@ int16_t sub_654DD( int16_t a1)
 
 
 //----- (000654EA) --------------------------------------------------------
-int sub_654EA()
+void ClearWeaponPopupFields_654EA(void)
 {
-  int16_t v0; // eax
-  int v1; // edx
-  int16_t v2; // edx
-  int v3; // eax
-  int result; // eax
-  int v5; // edx
+  int i;
 
-  v0 = 0;
-  do
+  for ( i = 0; i < 10; ++i )
+    listFields_192738[i] = -1000;
+  for ( i = 0; i < 5; ++i )
   {
-    v1 = v0++;
-    word_192738[v1] = -1000;
+    arcFields_1991DE[i] = -1000;
+    ammoFields_1991D4[i] = -1000;
   }
-  while ( v0 < 10 );
-  v2 = 0;
-  do
-  {
-    v3 = v2++;
-    word_1991DE[v3] = -1000;
-    word_1991D4[v3] = -1000;
-  }
-  while ( v2 < 5 );
-  result = 0;
-  do
-  {
-    v5 = (int16_t)result++;
-    word_1991E8[v5] = -1000;
-  }
-  while ( (int16_t)result < 15 );
-  return result;
+  for ( i = 0; i < 15; ++i )
+    modFields_1991E8[i] = -1000;
 }
 
 
 //----- (00065539) --------------------------------------------------------
-void sub_65539(int a2)
-{
-  int v3; // eax
+static void ShowDesignUnderPopup(void);
 
-  SetPageOff_124D41();
-  v3 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v3);
-  CopyOffToBack_124DEC();
+/* no caller; the height comes from an unknown register */
+void ShadeDesignScreen_65539(int width)
+{
+  ShowDesignUnderPopup();
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
   SetPageOff_124D41();
-  ShadeRectClipped_90006(0, 0, a2, 0);   /* wave 184: 6557A - ebx = a2; ecx comes from the (unknown) caller */
+  ShadeRectClipped_90006(0, 0, width, 0);
   CopyOffToBack_124DEC();
 }
 
 
 //----- (0006558C) --------------------------------------------------------
-char sub_6558C( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
+/* a right click on the list of computers or shields */
+void ShowComponentHelp_6558C(int16_t input, int16_t cancelField, int16_t screenField, int16_t popupField)
 {
-  int16_t v5; // ax
-  char v6; // bl
-  int v7; // esi
-  int16_t v8; // dx
-  char result; // al
-  int16_t i; // si
-  char *v12; // esi
-  char v14[1332]; // [esp+0h] [ebp-5A4h] BYREF
-  char v15[100]; // [esp+534h] [ebp-70h] BYREF
-  int v16; // [esp+598h] [ebp-Ch]
-  int16_t v17; // [esp+59Ch] [ebp-8h]
-  int16_t v18; // [esp+5A0h] [ebp-4h]
+  int computers = designPopup_199860 == 8;
+  char text[1332];
+  char title[100];
+  int i, item;
 
-  v18 = a3;
-  v17 = a4;
-  v5 = -1;
-  v6 = 0;
-  v7 = -a2;
-  v8 = -1;
-  if ( a1 == v7 )
+  if ( input == -cancelField )
+    ShowHelpPage_A59A1(computers ? 686 : 683);
+  else if ( input == -screenField )
+    ShowHelpPage_A59A1(computers ? 685 : 682);
+  else if ( input == -popupField )
+    ShowHelpPage_A59A1(computers ? 684 : 681);
+  else
   {
-    if ( (uint16_t)designPopup_199860 >= 2u )
+    for ( i = 0; i < scrollList_1975C4->count; ++i )
+      if ( input == -listFields_192738[i] && listItems_18B0E0[i] != -1 )
+        break;
+    if ( i >= scrollList_1975C4->count )
+      return;
+    item = listItems_18B0E0[i];
+    if ( !item )
     {
-      if ( (uint16_t)designPopup_199860 <= 2u )
-      {
-        v5 = 683;
-      }
-      else if ( designPopup_199860 == 8 )
-      {
-        v5 = 686;
-      }
+      ShowHelpPage_A59A1(computers ? 693 : 692);
+      return;
     }
+    text[0] = 0;
+    GetHelpEntryTitle_6FBEA(text, computers ? computerTypes_17FDEC[item].tech : shieldTypes_17F6A1[item].tech);
+    strcpy(title, (char *)(intptr_t)(computers ? computerTypes_17FDEC[item].name : shieldTypes_17F6A1[item].name));
+    if ( text[0] )
+      ShowTitledMessage_A5EB2(title, text);
   }
-  else if ( a1 == -v18 )
-  {
-    if ( (uint16_t)designPopup_199860 >= 2u )
-    {
-      if ( (uint16_t)designPopup_199860 <= 2u )
-      {
-        v5 = 682;
-      }
-      else if ( designPopup_199860 == 8 )
-      {
-        v5 = 685;
-      }
-    }
-  }
-  else if ( a1 == -v17 && (uint16_t)designPopup_199860 >= 2u )
-  {
-    if ( (uint16_t)designPopup_199860 <= 2u )
-    {
-      v5 = 681;
-    }
-    else if ( designPopup_199860 == 8 )
-    {
-      v5 = 684;
-    }
-  }
-  if ( v5 != -1 )
-    return ShowHelpPage_A59A1(v5);   /* 6563F cwde */
-  for ( i = 0; ; ++i )
-  {
-    result = (int)(intptr_t)dword_1975C4;
-    if ( i >= dword_1975C4->unknown8 || v6 )
-      break;
-    v16 = -word_192738[i];
-    if ( a1 == v16 && word_18B0E0[i] != -1 )
-    {
-      v6 = 1;
-      v8 = word_18B0E0[i];
-    }
-  }
-  if ( v6 && !v8 )
-  {
-    if ( designPopup_199860 == 2 )   /* 6569A: dx = 0 unless the mode picks a page */
-      v8 = 692;
-    else if ( designPopup_199860 == 8 )
-      v8 = 693;
-    return ShowHelpPage_A59A1(v8);
-  }
-  if ( v6 && v8 > 0 )
-  {
-    result = designPopup_199860;
-    v14[0] = 0;
-    if ( (uint16_t)designPopup_199860 < 2u )
-      goto LABEL_42;
-    if ( (uint16_t)designPopup_199860 <= 2u )
-    {
-      GetHelpEntryTitle_6FBEA(v14, shieldTypes_17F6A1[v8].tech);
-      v12 = (char *)(intptr_t)shieldTypes_17F6A1[v8].name;
-    }
-    else
-    {
-      if ( designPopup_199860 != 8 )
-      {
-LABEL_42:
-        if ( v14[0] )
-          return ShowTitledMessage_A5EB2((int)v15, (int)v14);
-        return result;
-      }
-      GetHelpEntryTitle_6FBEA(v14, computerTypes_17FDEC[v8].tech);
-      v12 = (char *)(intptr_t)computerTypes_17FDEC[v8].name;
-    }
-    strcpy(v15, v12);
-    goto LABEL_42;
-  }
-  return result;
 }
 
 
 //----- (00065758) --------------------------------------------------------
-void sub_65758()
+/* the pictures around an open list */
+static void DrawListPopupFrame(void)
 {
-  int16_t v0; // di
-  int16_t v1; // si
-  int16_t v2; // si
+  int16_t x = popupX_19B96C;
+  int16_t y = popupY_19B96E + listPopupTop_19275C->height;
 
-  v0 = word_19B96C;
-  v1 = word_19B96E;
-  if ( (uint16_t)designPopup_199860 >= 2u && ((uint16_t)designPopup_199860 <= 2u || designPopup_199860 == 8) )
-    FlicDraw_12A478(word_19B96C, word_19B96E, listPopupTop_19275C);
-  v2 = listPopupTop_19275C->height + v1;
-  SetWindow_128AB6(v0, v2, v0 + word_19B974, (int16_t)(v2 + word_19B96A));
+  FlicDraw_12A478(x, popupY_19B96E, listPopupTop_19275C);
+  SetWindow_128AB6(x, y, x + popupWidth_19B974, (int16_t)(y + popupListHeight_19B96A));
   EnableClipping_12B634();
-  FlicDraw_12A478(v0, v2, listPopupMiddle_192780);
+  FlicDraw_12A478(x, y, listPopupMiddle_192780);
   DisableClipping_12B65C();
   ResetWindow_128BE7();
-  FlicDraw_12A478(v0, word_19B96A + v2, listPopupBottom_19277C);
-  if ( (uint16_t)designPopup_199860 >= 2u )
-  {
-    if ( (uint16_t)designPopup_199860 <= 2u )
-    {
-      DesignShieldPopup_67312(word_19B96C, word_19B96E);   /* 65812 */
-    }
-    else if ( designPopup_199860 == 8 )
-    {
-      DesignComputerPopup_668FD(word_19B96C, word_19B96E);   /* 65827 */
-    }
-  }
+  FlicDraw_12A478(x, popupListHeight_19B96A + y, listPopupBottom_19277C);
+}
+
+void DrawComponentPopup_65758(void)
+{
+  DrawListPopupFrame();
+  if ( designPopup_199860 == 2 )
+    DrawShieldList_67312(popupX_19B96C, popupY_19B96E);
+  else if ( designPopup_199860 == 8 )
+    DrawComputerList_668FD(popupX_19B96C, popupY_19B96E);
   PlayMusic_24677(8, -1, 1);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
 }
 
 
 //----- (00065853) --------------------------------------------------------
-void sub_65853()
+void DrawSpecialPopup_65853(void)
 {
-  int16_t v0; // cx
-  int16_t v1; // si
-  int16_t v2; // di
-  int16_t v3; // si
-
-  v0 = word_19B96C;
-  v1 = word_19B96E;
-  v2 = word_19B96C;
-  FlicDraw_12A478(word_19B96C, word_19B96E, listPopupTop_19275C);
-  v3 = listPopupTop_19275C->height + v1;
-  SetWindow_128AB6(v2, v3, word_19B974 + v0, (int16_t)(v3 + word_19B96A));
-  EnableClipping_12B634();
-  FlicDraw_12A478(v2, v3, listPopupMiddle_192780);
-  DisableClipping_12B65C();
-  ResetWindow_128BE7();
-  FlicDraw_12A478(v2, word_19B96A + v3, listPopupBottom_19277C);
-  DesignSpecialPopup_6767F(word_19B96C, word_19B96E);   /* 658DE */
-  if ( dword_1975C4->unknown8 > 10 && word_19B964 != -1000 )
-    UpdateScrollBar_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_65923);
-  PlayMusic_24677(8, -1, 1);   /* wave 184: 6583A */
+  DrawListPopupFrame();
+  DrawSpecialList_6767F(popupX_19B96C, popupY_19B96E);
+  if ( scrollList_1975C4->count > 10 && scrollField_19B964 != -1000 )
+    UpdateScrollBar_A0226(scrollList_1975C4, DrawSpecialsScroll_65923);
+  PlayMusic_24677(8, -1, 1);
 }
 
 
 //----- (00065923) --------------------------------------------------------
-void sub_65923(int a1)
+/* the thumb and the frame of the scroll bar of an open list */
+static void DrawListScroll(int16_t x, int16_t y, int16_t bottom, type_flic_header *frame)
 {
-  int v1; // eax
-  int16_t v1_w; // low word of v1
-  int16_t v2; // di
-  int16_t v3; // edx
-  int16_t v4; // si
-  int16_t v5; // di
-  int16_t v6; // [esp+0h] [ebp-1Ch] BYREF
-  int16_t v7; // [esp+4h] [ebp-18h]
-  int16_t v8; // [esp+8h] [ebp-14h]
-  uint8_t v9; // [esp+Ch] [ebp-10h]
-  int16_t v10; // [esp+10h] [ebp-Ch]
-  int16_t v11; // [esp+14h] [ebp-8h]
-  int16_t v12; // [esp+18h] [ebp-4h]
+  const type_scroll_list *list = scrollList_1975C4;
+  int16_t top = list->length - (list->thumb + list->thumbSize / 2) + y + 1;
+  int16_t clipping;
+  int i;
 
-  a1 = word_19B96C;
-  v1 = a1 + 596;
-  v11 = v1;
-  v1 = word_19B96E;
-  v1 += 92;
-  v12 = v1;
-  v1_w = word_19B96E;
-  v2 = word_19B96C;
-  v7 = v1_w + 93;
+  SaveWindowAndClipping_8FD71(&clipping);
+  SetWindow_128AB6(x, y, frame->width + x, bottom);
+  EnableClipping_12B634();
+  for ( i = 0; i < 9; ++i )
+    DrawLine_134D2D(x + 6 + i, top + 1, x + 6 + i, list->thumbSize + top, 91 - (i + 1) / 2);
+  FlicDraw_12A478(x, y, frame);
+  RestoreWindowAndClipping_8FD56(clipping);
+}
+
+
+void DrawSpecialsScroll_65923(void)
+{
+  int16_t y = popupY_19B96E + 92;
+
   GetMouseButtons_124075();
   sub_113F8C();
-  SaveWindowAndClipping_8FD71(&v6);
-  SetWindow_128AB6(v11, v12, listScrollFrame_192698->width + v11, (int16_t)(listScrollFrame_192698->height + v12));
-  EnableClipping_12B634();
-  v3 = dword_1975C4->unknown14 - (dword_1975C4->unknown0 + dword_1975C4->unknown6 / 2);
-  v9 = 91;
-  v4 = 0;
-  v8 = v3 + v7;
-  v5 = v2 + 602;
-  v10 = v3 + v7 + 1;
-  while ( 1 )
-  {
-    DrawLine_134D2D(v5, v10, v5, dword_1975C4->unknown6 + v8, v9);
-    if ( !(v4 % 2) )
-      --v9;
-    ++v4;
-    ++v5;
-    if ( v4 >= 9 )
-    {
-      FlicDraw_12A478(v11, v12, listScrollFrame_192698);
-      RestoreWindowAndClipping_8FD56(v6);
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
-    }
-  }
+  DrawListScroll(popupX_19B96C + 596, y, listScrollFrame_192698->height + y, listScrollFrame_192698);
 }
 
 
 //----- (00065A2B) --------------------------------------------------------
-void sub_65A2B(int16_t a1, int16_t a2)
+void DrawArcButtons_65A2B(int16_t x, int16_t y)
 {
-  int16_t v3; // di
-  _BYTE v4[8]; // [esp+0h] [ebp-18h] BYREF
-  int16_t v5; // [esp+8h] [ebp-10h]
-  int16_t v6; // [esp+Ch] [ebp-Ch]
-  int16_t v7; // [esp+10h] [ebp-8h]
-  int16_t v8; // [esp+14h] [ebp-4h]
+  int arc = 0;
+  int i;
 
-  memset(v4, 0, 5);
-  if ( ((word_19B976 >> 1) & 1) != 0 )
+  for ( i = 4; i > 0; --i )
+    if ( chosenArc_19B976 >> i & 1 )
+      arc = i;
+  FlicDraw_12A478(x + 29, y + 70, arcFrame_1927E0);
+  for ( i = 0; i < 5; ++i )
   {
-    v4[1] = 1;
-  }
-  else if ( ((word_19B976 >> 2) & 1) != 0 )
-  {
-    v4[2] = 1;
-  }
-  else if ( ((word_19B976 >> 3) & 1) != 0 )
-  {
-    v4[3] = 1;
-  }
-  else if ( ((word_19B976 >> 4) & 1) != 0 )
-  {
-    v4[4] = 1;
-  }
-  else
-  {
-    v4[0] = 1;
-  }
-  FlicDraw_12A478(a1 + 29, a2 + 70, arcFrame_1927E0);
-  v7 = a1 + 33;
-  v3 = 0;
-  v8 = a2 + 73;
-  v6 = a1 + 119;
-  v5 = a2 + 84;
-  while ( 1 )
-  {
-    FlicSetFrame_12B753(arcButtons_1927B0[v3], v4[v3]);
-    FlicDraw_12A478(v6, v5, arcButtons_1927B0[v3]);
-    if ( v4[v3] == 1 )
-      FlicDraw_12A478(v7, v8, arcPictures_19278C[v3]);
-    ++v3;
-    v5 += 16;
-    if ( v3 >= 5 )
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x654D7 je epilog funkce */
+    FlicSetFrame_12B753(arcButtons_1927B0[i], i == arc);
+    FlicDraw_12A478(x + 119, y + 84 + 16 * i, arcButtons_1927B0[i]);
+    if ( i == arc )
+      FlicDraw_12A478(x + 33, y + 73, arcPictures_19278C[i]);
   }
 }
 
 
 //----- (00065B25) --------------------------------------------------------
-void sub_65B25( int16_t a1, int16_t a2)
+void DrawModButtons_65B25(int16_t x, int16_t y)
 {
-  int16_t v4; // cx
-  int v5; // edx
-  _WORD v6[16]; // [esp+0h] [ebp-60h] BYREF
-  _WORD v7[16]; // [esp+20h] [ebp-40h] BYREF
-  int16_t v8[16]; // [esp+40h] [ebp-20h] BYREF
+  int16_t pictures[15] = { 0 };
+  int16_t xs[15] = { 0 };
+  int16_t ys[15] = { 0 };
+  int i;
 
-  memset(v8, 0, 30);
-  memset(v6, 0, 30);
-  memset(v7, 0, 30);
-  FlicDraw_12A478(a1 + 224, a2 + 70, modsFrame_192778);
-  v4 = 1;
-  sub_6649D(v8, (int)v6, (int)v7);
-  while ( 1 )
+  FlicDraw_12A478(x + 224, y + 70, modsFrame_192778);
+  PlaceModButtons_6649D(pictures, xs, ys);
+  for ( i = 1; i < 15; ++i )
   {
-    if ( word_19B972 > -1 && sub_6678C(v4) && sub_6825F(v4) )
-    {
-      if ( word_1991B6[v4] == 1 )
-        v5 = 2;
-      else
-        v5 = byte_19B985[v4] == 1;
-      FlicSetFrame_12B753(modButtons_18B260[v8[v4]], v5);
-      FlicDraw_12A478(a1 + v6[v4], a2 + v7[v4], modButtons_18B260[v8[v4]]);
-    }
-    if ( ++v4 >= 15 )
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x654D7 je epilog funkce */
+    type_flic_header *button;
+
+    if ( chosenRow_19B972 <= -1 || !IsModShown_6678C(i) || !IsModListed_6825F(i) )
+      continue;
+    button = modButtons_18B260[pictures[i]];
+    if ( modChosen_1991B6[i] == 1 )
+      FlicSetFrame_12B753(button, 2);
+    else
+      FlicSetFrame_12B753(button, modStates_19B985[i] == 1);
+    FlicDraw_12A478(x + xs[i], y + ys[i], button);
   }
 }
 
@@ -955,9 +540,9 @@ void DrawAmmoButtons_65C32(int16_t x, int16_t y)
   {
     type_flic_header *button = ammoButtons_192764[i];
 
-    if ( i == word_19B978 )
+    if ( i == chosenAmmo_19B978 )
       FlicSetFrame_12B753(button, 2);
-    else if ( byte_19B980[i] )
+    else if ( choiceAllowed_19B980[i] )
       FlicSetFrame_12B753(button, 1);
     else
       sub_12B726(button);
@@ -967,132 +552,72 @@ void DrawAmmoButtons_65C32(int16_t x, int16_t y)
 
 
 //----- (00065CFA) --------------------------------------------------------
-void DrawChooseWeaponArc_65CFA()
+void DrawWeaponPopup_65CFA(void)
 {
-  int16_t v0; // di
-  int16_t v1; // si
-  int16_t v2; // ax
-  int16_t v3; // cx
-  int16_t v4; // cx
-  int v5; // [esp+0h] [ebp-8h]
-  int16_t v6; // [esp+4h] [ebp-4h]
+  int16_t x = popupX_19B96C;
+  int16_t listY = popupY_19B96E + weaponPopupTop_1927C4->height;
+  int16_t y = listY + GetWeaponListHeight();
 
-  if ( dword_1975C4->unknown8 >= 7 )
-    v0 = weaponPopupMiddle_19280C->height;
-  else
-    v0 = 102;
-  v1 = weaponPopupTop_1927C4->height;
-  FlicDraw_12A478(word_19B96C, word_19B96E, weaponPopupTop_1927C4);
-  v6 = v1 + word_19B96E;
-  v5 = (int16_t)(v0 + v1 + word_19B96E);
-  SetWindow_128AB6(word_19B96C, v1 + word_19B96E, 639, v5);
+  FlicDraw_12A478(x, popupY_19B96E, weaponPopupTop_1927C4);
+  SetWindow_128AB6(x, listY, 639, y);
   EnableClipping_12B634();
-  FlicDraw_12A478(word_19B96C, v1 + word_19B96E, weaponPopupMiddle_19280C);
-  SetWindow_128AB6(word_19B96C, v6, 598, v5);
+  FlicDraw_12A478(x, listY, weaponPopupMiddle_19280C);
+  SetWindow_128AB6(x, listY, 598, y);
   EnableClipping_12B634();
-  DesignWeaponPopup_66CEC(word_19B96C + 22, v1 + word_19B96E);   /* 65DAA */
+  DrawWeaponList_66CEC(x + 22, listY);
   ResetWindow_128BE7();
   DisableClipping_12B65C();
-  if ( word_19B964 != -1000 )
-    UpdateScrollBar_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_65F33);
-  FlicDraw_12A478(word_19B96C, v0 + v1 + word_19B96E, weaponPopupBottom_1927C8);
-  if ( word_19B972 > -1 && (v2 = sub_69529(word_19B972), IsBeamWeapon_6EDAE(v2)) )
-    DrawAmmoButtons_65C32(word_19B96C, v0 + v1 + word_19B96E);
+  if ( scrollField_19B964 != -1000 )
+    UpdateScrollBar_A0226(scrollList_1975C4, DrawWeaponsScroll_65F33);
+  FlicDraw_12A478(x, y, weaponPopupBottom_1927C8);
+  if ( chosenRow_19B972 > -1 && IsMissileWeapon_6EDAE(weaponList_192694[chosenRow_19B972].weapon) )
+    DrawAmmoButtons_65C32(x, y);
   else
-    sub_65A2B(word_19B96C, v0 + v1 + word_19B96E);
-  sub_65B25(word_19B96C, v0 + v1 + word_19B96E);
-  v3 = word_19B96E + v1;
-  FlicSetFrame_12B753(beamsButton_1927D4, (uint8_t)byte_181750);
-  v4 = v0 + v3 + 10;
-  FlicDraw_12A478(word_19B96C + 102, v4, beamsButton_1927D4);
-  FlicSetFrame_12B753(missilesButton_192808, (uint8_t)byte_181751);
-  FlicDraw_12A478(word_19B96C + 204, v4, missilesButton_192808);
-  FlicSetFrame_12B753(bombsButton_1927CC, (uint8_t)byte_181752);
-  FlicDraw_12A478(word_19B96C + 326, v4, bombsButton_1927CC);
-  FlicSetFrame_12B753(specialsButton_1927DC, (uint8_t)byte_181753);
-  FlicDraw_12A478(word_19B96C + 429, v4, specialsButton_1927DC);
-  PlayMusic_24677(8, -1, 1);   /* wave 184: 65F2E jmp 6583A */
+    DrawArcButtons_65A2B(x, y);
+  DrawModButtons_65B25(x, y);
+  FlicSetFrame_12B753(beamsButton_1927D4, (uint8_t)showBeams_181750);
+  FlicDraw_12A478(x + 102, y + 10, beamsButton_1927D4);
+  FlicSetFrame_12B753(missilesButton_192808, (uint8_t)showMissiles_181751);
+  FlicDraw_12A478(x + 204, y + 10, missilesButton_192808);
+  FlicSetFrame_12B753(bombsButton_1927CC, (uint8_t)showBombs_181752);
+  FlicDraw_12A478(x + 326, y + 10, bombsButton_1927CC);
+  FlicSetFrame_12B753(specialsButton_1927DC, (uint8_t)showSpecials_181753);
+  FlicDraw_12A478(x + 429, y + 10, specialsButton_1927DC);
+  PlayMusic_24677(8, -1, 1);
 }
 
 
 //----- (00065F33) --------------------------------------------------------
-void sub_65F33()
+void DrawWeaponsScroll_65F33(void)
 {
-  int16_t v0 = 0; // eax
-  int16_t v1; // di
-  int16_t v2; // dx
-  int16_t v3; // di
-  int16_t v4; // si
-  int16_t v5; // [esp+4h] [ebp-18h]
-  int16_t v6; // [esp+8h] [ebp-14h]
-  int16_t v7; // [esp+Ch] [ebp-10h]
-  int16_t v8; // [esp+10h] [ebp-Ch]
-  int16_t v9; // [esp+14h] [ebp-8h]
-  int16_t v10; // [esp+18h] [ebp-4h] BYREF
+  int16_t y = popupY_19B96E + weaponPopupTop_1927C4->height + 19;
 
-  v0 = word_19B96E + weaponPopupTop_1927C4->height;
-  v1 = word_19B96C;
-  v8 = v0 + 19;
-  v5 = v0 + 20;
-  v2 = word_19B96C;
   sub_113F8C();
   GetMouseButtons_124075();
-  SaveWindowAndClipping_8FD71(&v10);
-  v7 = v2 + 605;
-  v3 = v1 + 599;
-  SetWindow_128AB6(v3, v8, v3 + weaponScrollFrame_1927A0->width, (int16_t)(weaponScrollFrame_1927A0->height + v8 - 2));
-  EnableClipping_12B634();
-  v9 = 91;
-  v6 = dword_1975C4->unknown14 - (dword_1975C4->unknown0 + dword_1975C4->unknown6 / 2) + v5;
-  v4 = 0;
-  while ( 1 )
-  {
-    DrawLine_134D2D(v7, v6 + 1, v7, dword_1975C4->unknown6 + v6, v9);
-    if ( !(v4 % 2) )
-      --v9;
-    ++v4;
-    ++v7;
-    if ( v4 >= 9 )
-    {
-      FlicDraw_12A478(v3, v8, weaponScrollFrame_1927A0);
-      RestoreWindowAndClipping_8FD56(v10);   /* wave 184: 66035 movsx eax, [var_4]; jmp 65A21 */
-      return;
-    }
-  }
+  DrawListScroll(popupX_19B96C + 599, y, weaponScrollFrame_1927A0->height + y - 2, weaponScrollFrame_1927A0);
 }
 
 
 //----- (0006603E) --------------------------------------------------------
-void sub_6603E(void)
+/* memory of an open list */
+static void OpenScrollList(void)
 {
-  int16_t v1; // si
-  int v2; // ecx
-  int v3; // eax
-  int16_t *v4; // ebx
-  int16_t v5; // edx
-  int i; // eax
-  int16_t i_w; // low word of i
-  int16_t v7; // edi
-  int v8; // eax
-  int16_t v9; // dx
-  int16_t v10; // [esp+8h] [ebp-18h] BYREF
-  int16_t v11; // [esp+Ch] [ebp-14h] BYREF
-  int16_t *v12; // [esp+10h] [ebp-10h]
-  int16_t v13; // [esp+14h] [ebp-Ch] BYREF
-  char v14; // [esp+18h] [ebp-8h]
-  char v15; // [esp+1Ch] [ebp-4h]
-
-  byte_19B995 = 1;
-  v1 = 0;
-  mapAnimFrame_19995E = 0;
   MarkBlock_1112EC((uint8_t*)dword_192EE8);
-  v2 = 479;
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
-  memset((int)(intptr_t)dword_1975C4, 0, 29);
+  scrollList_1975C4 = (type_scroll_list *)AllocateNextBlock_110D3C(dword_192EE8, sizeof *scrollList_1975C4);
+  memset(scrollList_1975C4, 0, sizeof *scrollList_1975C4);
+}
+
+/* show the design on the screen and copy it for the popup */
+static void ShowDesignUnderPopup(void)
+{
   SetPageOff_124D41();
-  v3 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v3);
+  DrawShipDesignScreen_6C6CD();
+  TogglePagesWithAudio_1077D(0);
   CopyOffToBack_124DEC();
+}
+
+static void ShadeDesignUnderPopup(void)
+{
   ResetWindow_128BE7();
   DisableClipping_12B65C();
   sub_133237();
@@ -1100,1237 +625,631 @@ void sub_6603E(void)
   SetPageOff_124D41();
   ShadeRectClipped_90006(0, 0, 639, 479);
   CopyOffToBack_124DEC();
+}
+
+/* the popup with the list of computers or shields */
+void ChooseComponent_6603E(void)
+{
+  int16_t cancelField, screenField, popupField;
+  int16_t chosen = 0;
+  bool done = false;
+  bool first = true;
+  bool redrawDesign = true;
+  int i;
+
+  blinkStep_19B995 = 1;
+  mapAnimFrame_19995E = 0;
+  OpenScrollList();
+  ShowDesignUnderPopup();
+  ShadeDesignUnderPopup();
   ClearFields_11C2F0();
   DeactivateHelpList_1196F7();
-  v4 = &v11;
-  AssignAutoFunction_1191CA(sub_65758, 1);
-  sub_6626E();
+  AssignAutoFunction_1191CA(DrawComponentPopup_65758, 1);
+  ListComponents_6626E();
   PlaceComponentPopup_663B8();
-  v5 = (int)&v10;
-  v15 = 1;
-  AddComponentListFields_64A02(&v13, &v10, &v11);
-  v14 = 1;
+  AddComponentListFields_64A02(&cancelField, &screenField, &popupField);
   if ( designSlot_199856 == -1 )
-  {
     popupChoice_19985E = 0;
-    word_19B972 = 0;
-    v7 = 0;
-  }
   else
+    chosen = popupChoice_19985E;
+  chosenRow_19B972 = chosen;
+  while ( !done )
   {
-    i_w = popupChoice_19985E;
-    word_19B972 = popupChoice_19985E;
-    v7 = i_w;
-  }
-  while ( 1 )
-  {
-    if ( v1 )
+    int16_t input = GetInput_1171AB();
+
+    hoverRow_19B97C = GetHoverField_114177();
+    if ( input < 0 )
+      ShowComponentHelp_6558C(input, cancelField, screenField, popupField);
+    if ( input == cancelField )
+      chosen = -1;
+    done = input == cancelField || input == screenField;
+    for ( i = 0; i < scrollList_1975C4->count && !done; ++i )
     {
-      if ( (v7 & 0x8000u) == 0 && (uint16_t)designPopup_199860 >= 2u )
+      if ( input == listFields_192738[i] )
       {
-        if ( (uint16_t)designPopup_199860 <= 2u )
-        {
-          v5 = v7;
-          v5 = word_18B0E0[v7];
-          shipDesignState_1927A8->shield = v5;
-        }
-        else if ( designPopup_199860 == 8 )
-        {
-          v5 = (int)(intptr_t)shipDesignState_1927A8;
-          shipDesignState_1927A8->computer = word_18B0E0[v7];
-        }
-      }
-      ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D37 je epilog funkce */
-    }
-    v8 = GetInput_1171AB(v2);
-    v9 = v8;
-    v12 = (int16_t *)v8;
-    word_19B97C = (uint16_t)GetHoverField_114177();
-    if ( v9 < 0 )
-    {
-      v2 = v11;
-      sub_6558C(v9, v13, v10, v11);
-    }
-    if ( (int16_t)v12 == v13 )
-      break;
-    if ( (int16_t)v12 == v10 )
-      goto LABEL_10;
-LABEL_11:
-    v4 = v12;
-    for ( i = 0; ; ++i )
-    {
-      v5 = (int)(intptr_t)dword_1975C4;
-      if ( (int16_t)i >= dword_1975C4->unknown8 || v1 )
-        break;
-      if ( (int16_t)v12 == word_192738[(int16_t)i] )
-      {
-        v1 = 1;
-        v7 = i;
+        done = true;
+        chosen = i;
       }
     }
-    if ( !v1 && !v15 && v14 || word_19994C )
+    if ( !done && !first && redrawDesign || word_19994C )
     {
-      i = (int)sub_67E50();
-      v14 = 0;
+      RedrawDesignUnderPopup_67E50();
+      redrawDesign = false;
       word_19994C = 0;
     }
-    if ( !v1 )
+    if ( !done )
     {
       SetPageOff_124D41();
-      sub_65758();
-      if ( v15 )
-        v15 = 0;
+      DrawComponentPopup_65758();
+      if ( first )
+        first = false;
       else
-        i = TogglePagesWithAudio_1077D(i);
+        TogglePagesWithAudio_1077D(0);
     }
   }
-  v7 = -1;
-LABEL_10:
-  v1 = 1;
-  goto LABEL_11;
+  if ( chosen >= 0 && designPopup_199860 == 2 )
+    shipDesignState_1927A8->shield = listItems_18B0E0[chosen];
+  else if ( chosen >= 0 && designPopup_199860 == 8 )
+    shipDesignState_1927A8->computer = listItems_18B0E0[chosen];
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
 }
 
 
 //----- (0006626E) --------------------------------------------------------
-int16_t sub_6626E()
+/* the known computers or shields; the others keep their row empty */
+void ListComponents_6626E(void)
 {
-  int16_t result; // ax
-  type_ship_design_state *v1; // edx
-  type_ship_design_state *v2; // edx
+  int i;
 
-  dword_1975C4->unknown8 = 1;
-  memset(word_18B0E0, 0, sizeof(word_18B0E0));
+  scrollList_1975C4->count = 1;
+  memset(listItems_18B0E0, 0, sizeof(listItems_18B0E0));
   memset(shipDesignState_1927A8->listAvailable, 0, sizeof shipDesignState_1927A8->listAvailable);
-  result = designPopup_199860;
-  if ( (uint16_t)designPopup_199860 >= 2u )
+  if ( designPopup_199860 != 2 && designPopup_199860 != 8 )
+    return;
+  scrollList_1975C4->count = 6;
+  for ( i = 0; i < 6; ++i )
   {
-    if ( (uint16_t)designPopup_199860 <= 2u )
+    int tech = designPopup_199860 == 2 ? shieldTypes_17F6A1[i].tech : computerTypes_17FDEC[i].tech;
+
+    if ( i && players_197F98[currentPlayer_19999C].techs[tech] != 3 )
     {
-      dword_1975C4->unknown8 = 6;
-      for ( result = 0; result < dword_1975C4->unknown8; ++result )
-      {
-        if ( result
-          && players_197F98[currentPlayer_19999C].techs[shieldTypes_17F6A1[result].tech] != 3 )
-        {
-          word_18B0E0[result] = -1;
-        }
-        else
-        {
-          v1 = shipDesignState_1927A8;
-          word_18B0E0[result] = result;
-          v1->listAvailable[result] = 1;
-        }
-      }
+      listItems_18B0E0[i] = -1;
     }
-    else if ( designPopup_199860 == 8 )
+    else
     {
-      dword_1975C4->unknown8 = 6;
-      for ( result = 0; result < dword_1975C4->unknown8; ++result )
-      {
-        if ( result && players_197F98[currentPlayer_19999C].techs[computerTypes_17FDEC[result].tech] != 3 )
-        {
-          word_18B0E0[result] = -1;
-        }
-        else
-        {
-          v2 = shipDesignState_1927A8;
-          word_18B0E0[result] = result;
-          v2->listAvailable[result] = 1;
-        }
-      }
+      listItems_18B0E0[i] = i;
+      shipDesignState_1927A8->listAvailable[i] = 1;
     }
   }
-  return result;
 }
 
 
 //----- (000663B8) --------------------------------------------------------
 void PlaceComponentPopup_663B8(void)
 {
-  int rows = dword_1975C4->unknown8 <= 10 ? dword_1975C4->unknown8 : 10;
+  int rows = scrollList_1975C4->count <= 10 ? scrollList_1975C4->count : 10;
 
-  word_19B96A = listCancelButton_192788->height + 16 * rows;
-  word_19B974 = listPopupTop_19275C->width;
-  word_19B97A = listPopupBottom_19277C->height + listPopupTop_19275C->height + word_19B96A;
-  word_19B96C = (640 - word_19B974) / 2;
-  word_19B96E = (440 - word_19B97A) / 2;
+  popupListHeight_19B96A = listCancelButton_192788->height + 16 * rows;
+  popupWidth_19B974 = listPopupTop_19275C->width;
+  popupHeight_19B97A = listPopupBottom_19277C->height + listPopupTop_19275C->height + popupListHeight_19B96A;
+  popupX_19B96C = (640 - popupWidth_19B974) / 2;
+  popupY_19B96E = (440 - popupHeight_19B97A) / 2;
 }
 
 
 //----- (0006649D) --------------------------------------------------------
-char sub_6649D(int16_t *a1, int a2, int a3)
+/* pictures and places of the buttons of the mods, by the number of the mod */
+void PlaceModButtons_6649D(int16_t *pictures, int16_t *xs, int16_t *ys)
 {
-  int16_t v3; // cx
-  int16_t i; // si
-  int16_t v5; // bx
-  int16_t v6; // ax
-  int16_t v7; // ax
-  int16_t *v10; // [esp+8h] [ebp-18h]
-  int16_t v11; // [esp+14h] [ebp-Ch]
-  int16_t v12; // [esp+18h] [ebp-8h]
-  int16_t v13; // [esp+1Ch] [ebp-4h]
+  static const int8_t modPictures[3][14] = {
+    { 0, 1, 2, 3, 4, 5, 6, 7, 8, 16, 9, 10, 15, 17 },      /* beams */
+    { 0, 1, 2, 3, 13, 5, 6, 14, 8, 12, 9, 10, 11, 17 },    /* missiles */
+    { 0, 1, 2, 3, 13, 5, 6, 14, 8, 16, 9, 10, 15, 17 } };
+  int count = 0;
+  int type, top, i;
 
-  v10 = a1;
-  v13 = 11;
-  v12 = 11;
-  LOBYTE(a1) = word_19B972;
-  v11 = 0;
-  if ( word_19B972 > -1 )
+  if ( chosenRow_19B972 <= -1 )
+    return;
+  type = (uint16_t)GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon);
+  top = type == 1 ? 91 : type <= 3 ? 87 : 81;
+  for ( i = 1; i < 15; ++i )
   {
-    v3 = 1;
-    for ( i = 0; ; ++i )
-    {
-      v5 = -1;
-      LOBYTE(a1) = sub_6825F(v3);
-      if ( (_BYTE)a1 )
-        break;
-LABEL_37:
-      if ( ++v3 >= 15 )
-        return (char)a1;
-    }
-    v6 = GetWeaponType_6EFEB(dword_192694[word_19B972].unknown0);
-    if ( (uint16_t)v6 <= 2u )
-    {
-      switch ( i )
-      {
-        case 0:
-          v5 = 0;
-          break;
-        case 1:
-          v5 = 1;
-          break;
-        case 2:
-          v5 = 2;
-          break;
-        case 3:
-          v5 = 3;
-          break;
-        case 4:
-          if ( v6 )
-            v5 = 13;
-          else
-            v5 = 4;
-          break;
-        case 5:
-          v5 = 5;
-          break;
-        case 6:
-          v5 = 6;
-          break;
-        case 7:
-          if ( v6 )
-            v5 = 14;
-          else
-            v5 = 7;
-          break;
-        case 8:
-          v5 = 8;
-          break;
-        case 9:
-          if ( v6 == 1 )
-            v5 = 12;
-          else
-            v5 = 16;
-          break;
-        case 10:
-          v5 = 9;
-          break;
-        case 11:
-          v5 = 10;
-          break;
-        case 12:
-          if ( v6 == 1 )
-            v5 = 11;
-          else
-            v5 = 15;
-          break;
-        case 13:
-          v5 = 17;
-          break;
-        default:
-          break;
-      }
-    }
-    if ( !v6 )
-      goto LABEL_31;
-    if ( (uint16_t)v6 <= 1u )
-    {
-      v13 = 21;
-      v12 = 21;
-      goto LABEL_33;
-    }
-    if ( (uint16_t)v6 <= 3u )
-    {
-LABEL_31:
-      v13 = 17;
-      v12 = 17;
-    }
-LABEL_33:
-    if ( v11 % 2 )
-    {
-      *(_WORD *)(a2 + 2 * v3) = 386;
-      v7 = v12;
-    }
-    else
-    {
-      *(_WORD *)(a2 + 2 * v3) = 233;
-      v7 = v13;
-    }
-    *(_WORD *)(a3 + 2 * v3) = 17 * (v11 / 2) + v7 + 70;
-    a1 = &v10[v3];
-    ++v11;
-    *a1 = v5;
-    goto LABEL_37;
+    if ( !IsModListed_6825F(i) )
+      continue;
+    pictures[i] = type <= 2 ? modPictures[type][i - 1] : -1;
+    xs[i] = count % 2 ? 386 : 233;
+    ys[i] = 17 * (count / 2) + top;
+    ++count;
   }
-  return (char)a1;
 }
 
 
 //----- (0006667C) --------------------------------------------------------
-int sub_6667C()
+void PlaceWeaponPopup_6667C(void)
 {
-  int16_t v0; // ax
-  int result; // eax
+  int y;
 
-  if ( dword_1975C4->unknown8 >= 7 )
-    v0 = weaponPopupMiddle_19280C->height;
-  else
-    v0 = 102;
-  word_19B97A = weaponPopupBottom_1927C8->height + weaponPopupTop_1927C4->height + v0;
-  word_19B974 = 636;
-  result = (405 - word_19B97A) / 2 + 38;
-  word_19B96C = 2;
-  if ( result <= 38 )
-    result = 38;
-  word_19B96E = result;
-  return result;
+  popupHeight_19B97A = weaponPopupBottom_1927C8->height + weaponPopupTop_1927C4->height + GetWeaponListHeight();
+  popupWidth_19B974 = 636;
+  popupX_19B96C = 2;
+  y = (405 - popupHeight_19B97A) / 2 + 38;
+  popupY_19B96E = y <= 38 ? 38 : y;
 }
 
 
 //----- (000666F5) --------------------------------------------------------
-_BOOL1 sub_666F5()
+/* only one weapon 39 fits into a ship */
+bool HasOtherWeapon39_666F5(void)
 {
-  _BOOL1 v0; // dl
-  int16_t i; // ax
+  const type_ship_design_state *state = shipDesignState_1927A8;
+  int i;
 
-  v0 = 0;
-  if ( designSlot_199856 != -1 && (uint16_t)shipDesignState_1927A8->weapons[designSlot_199856] == 39 )
-    return 0;
-  for ( i = 0; i < 8 && !v0; ++i )
-    v0 = (uint16_t)shipDesignState_1927A8->weapons[i] == 39;
-  return v0;
+  if ( designSlot_199856 != -1 && state->weapons[designSlot_199856] == 39 )
+    return false;
+  for ( i = 0; i < 8; ++i )
+    if ( state->weapons[i] == 39 )
+      return true;
+  return false;
 }
 
 
 //----- (00066742) --------------------------------------------------------
-int16_t sub_66742()
+/* the original looks at the first ten rows, not at the rows on the screen */
+int16_t CountTakenSpecials_66742(void)
 {
-  int16_t v0; // edx
-  int16_t i; // bx
-  int v2; // eax
+  int count = 0;
+  int i;
 
-  v0 = 0;
-  for ( i = 0; ; ++i )
-  {
-    v2 = dword_1975C4->unknown8 >= 10 ? 10 : dword_1975C4->unknown8;
-    if ( i >= v2 )
-      break;
-    if ( word_18B090[i] )
-      ++v0;
-  }
-  return v0;
+  for ( i = 0; i < CountShownRows(); ++i )
+    count += listTaken_18B090[i] != 0;
+  return count;
 }
 
 
 //----- (0006678C) --------------------------------------------------------
-char sub_6678C( int8_t a1)
+/* does the kind of the chosen weapon have the mod */
+bool IsModShown_6678C(int8_t mod)
 {
-  int16_t v2; // ax
-  char v3 = 0; // edx
-  int v5; // edx
+  static const uint16_t mods[3] = { 0x01FE, 0x3E00, 0x6520 };   /* beams, missiles, bombs */
+  int type;
 
-  v2 = -1;
-  LOBYTE(v3) = 0;
-  if ( word_19B972 > -1 )
-    v2 = GetWeaponType_6EFEB(dword_192694[word_19B972].unknown0);
-  switch ( v2 )
-  {
-    case 0:
-      LOBYTE(v3) = (510 >> a1) & 1;
-      break;
-    case 1:
-      v5 = 15872;
-      goto LABEL_7;
-    case 2:
-      v5 = 25888;
-LABEL_7:
-      v3 = (v5 >> a1) & 1;
-      break;
-    default:
-      return v3;
-  }
-  return v3;
+  if ( chosenRow_19B972 <= -1 )
+    return false;
+  type = (uint16_t)GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon);
+  return type <= 2 && mods[type] >> mod & 1;
 }
 
 
 //----- (00066810) --------------------------------------------------------
-int sub_66810( int8_t a1)
+/* no caller */
+int GetSpaceForArc_66810(int8_t arc)
 {
-  if ( word_19B972 <= -1 )
+  if ( chosenRow_19B972 <= -1 )
     return 0;
-  else
-    return CalcWeaponDamage_6EE8E(currentPlayer_19999C, dword_192694[word_19B972].unknown0, 1, 1 << a1, word_19B978, word_19B966);
+  return GetWeaponSpace_6EE8E(currentPlayer_19999C, weaponList_192694[chosenRow_19B972].weapon, 1, 1 << arc, chosenAmmo_19B978,
+                              chosenMods_19B966);
 }
 
 
 //----- (00066870) --------------------------------------------------------
-int16_t sub_66870( int8_t a1)
+/* the mods picked in the popup, a bit for each */
+static int16_t GetPickedMods(void)
 {
-  int16_t v1; // edx
-  int16_t i; // ax
+  int mods = 0;
+  int i;
 
-  v1 = 0;
-  if ( word_19B972 > -1 )
-  {
-    for ( i = 0; i < 15; ++i )
-    {
-      if ( word_1991B6[i] == 1 )
-        v1 |= 1 << i;
-    }
-    return CalcWeaponDamage_6EE8E(currentPlayer_19999C, dword_192694[word_19B972].unknown0, 1, word_19B976, word_19B978, (1 << a1) | v1);   /* wave 184: 668EC */
-  }
-  return 0;   /* wave 184: 668F6 xor eax, eax */
+  for ( i = 1; i < 15; ++i )
+    if ( modChosen_1991B6[i] == 1 )
+      mods |= 1 << i;
+  return mods;
+}
+
+/* the space of the chosen weapon with one more mod */
+int16_t GetSpaceWithMod_66870(int8_t mod)
+{
+  if ( chosenRow_19B972 <= -1 )
+    return 0;
+  return GetWeaponSpace_6EE8E(currentPlayer_19999C, weaponList_192694[chosenRow_19B972].weapon, 1, chosenArc_19B976,
+                              chosenAmmo_19B978, 1 << mod | GetPickedMods());
 }
 
 
 //----- (000668FD) --------------------------------------------------------
-void DesignComputerPopup_668FD(int16_t a1, int16_t a2)
+/* one step of the blinking of the row under the mouse, each limit frames */
+static void Blink(int limit)
 {
-  int16_t v0; // di
-  int16_t v1; // si
-  int16_t v2; // ecx
-  int v3; // eax
-  char v4; // dl
-  _BYTE *v5; // edx
-  int v6; // ecx
-  int16_t v7; // di
-  char *v8; // eax
-  int v9; // ebx
-  int16_t v10; // ax
-  int16_t v11; // edx
-  int16_t v12; // ax
-  int16_t v13; // dx
-  int16_t v14; // ax
-  int16_t v15; // [esp+0h] [ebp-7Ah]
-  int16_t v16; // [esp+0h] [ebp-7Ah]
-  int16_t v17; // [esp+0h] [ebp-7Ah]
-  int16_t v18; // [esp+4h] [ebp-76h]
-  int16_t v19; // [esp+4h] [ebp-76h]
-  char v20[80]; // [esp+8h] [ebp-72h] BYREF
-  char v21[80]; // [esp+58h] [ebp-22h] BYREF
-  char v22[80]; // [esp+A8h] [ebp+2Eh] BYREF
-  _BYTE v23[80]; // [esp+F8h] [ebp+7Eh] BYREF
-  _BYTE v24[8]; // [esp+148h] [ebp+CEh] BYREF
-  _BYTE v25[8]; // [esp+150h] [ebp+D6h] BYREF
-  _BYTE v26[8]; // [esp+158h] [ebp+DEh] BYREF
-  _BYTE v27[8]; // [esp+160h] [ebp+E6h] BYREF
-  int16_t v28; // [esp+168h] [ebp+EEh]
-  int16_t v29; // [esp+16Ch] [ebp+F2h]
-  int16_t v30; // [esp+170h] [ebp+F6h]
-  int16_t v31; // [esp+174h] [ebp+FAh]
-  int16_t v32; // [esp+178h] [ebp+FEh]
-
-  v18 = a1;
-  v15 = a2;
-  v17 = a2;   /* wave 184: eax/edx spilled by push after enter */
-  qmemcpy(v25, BuildColorRamp_8E5C5(4u, 85, 91), sizeof(v25));
-  SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
-  EnableClipping_12B634();
-  v16 = v15 + 55;
-  SetFontStyle_120BB5(4, v25);
-  CopyHString_8F6DF(0x29u, v22);
-  CopyHString_8F6DF(0x2Au, v21);
-  CopyHString_8F6DF(0x2Bu, v20);
-  Print_1212B3(v18 + 23, v16, v22);
-  v0 = v18 + 425;
-  Print_1212B3(v18 + 245, v16, v21);
-  v19 = v18 + 20;
-  Print_1212B3(v0, v16, v20);
-  v17 = v16 + 18;
-  v30 = GetStringWidth_12066F(v22);
-  GetStringWidth_12066F(v21);
-  v29 = GetStringWidth_12066F(v20);
-  qmemcpy(v25, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v25));
-  qmemcpy(v24, BuildColorRamp_8E5C5(3u, 85, 89), sizeof(v24));
-  qmemcpy(v26, BuildColorRamp_8E5C5(3u, 85, 87), sizeof(v26));
-  v1 = 0;
-  v31 = v19 + 3;
-  while ( 1 )
-  {
-    if ( v1 >= dword_1975C4->unknown8 )
-    {
-      ResetWindow_128BE7();
-      DisableClipping_12B65C();
-      if ( (uint8_t)++byte_19B994 >= 2u )
-      {
-        mapAnimFrame_19995E += byte_19B995;
-        byte_19B994 = 0;
-        if ( mapAnimFrame_19995E < 3 )
-        {
-          if ( mapAnimFrame_19995E <= -1 )
-          {
-            mapAnimFrame_19995E = -1;
-            byte_19B995 = 1;
-          }
-        }
-        else
-        {
-          mapAnimFrame_19995E = 3;
-          byte_19B995 = -1;
-        }
-      }
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x672EE je epilog funkce */
-    }
-    if ( word_19B97C == word_192738[v1] && shipDesignState_1927A8->listAvailable[v1] )
-    {
-      v27[0] = 0;
-      v2 = 1;
-      do
-      {
-        v3 = v2;
-        v4 = mapAnimFrame_19995E + v24[v2++];
-        v27[v3] = v4;
-      }
-      while ( v2 < 8 );
-      v5 = v27;
-    }
-    else if ( v1 == word_19B972 )
-    {
-      v5 = v25;
-    }
-    else if ( shipDesignState_1927A8->listAvailable[v1] )
-    {
-      v5 = v24;
-    }
-    else
-    {
-      v5 = v26;
-    }
-    SetFontStyle_120BB5(3, v5);
-    v32 = v17 + 14;
-    if ( word_18B0E0[v1] )
-    {
-      if ( word_18B0E0[v1] <= 0 )
-        goto LABEL_17;
-      v12 = TechLevel_6E70A(currentPlayer_19999C, computerTypes_17FDEC[word_18B0E0[v1]].tech);   /* wave 182: result was dropped */
-      v13 = v12;
-      v14 = GetComputerCost_6B4D7(word_18B0E0[v1]);
-      v28 = ReduceCostByLevel_6B519(v14, v13);
-      Print_1212B3(v31, v17, computerTypes_17FDEC[word_18B0E0[v1]].name);
-      sprintf(v23, "+%d", computerTypes_17FDEC[word_18B0E0[v1]].strength);
-      PrintCentered_1210FD(v19 + 225 + v30 / 2, v17, v23);
-      v6 = v19 + 405;
-      v9 = v28;
-      v10 = v6 + v29 / 2;
-      v11 = v17;
-    }
-    else
-    {
-      v6 = v17;
-      v7 = v31;
-      v8 = GetHString_7A990(0x2Du);
-      Print_1212B3(v7, v17, v8);
-      PrintNumberCentered_121199(v19 + 225 + v30 / 2, v6, 0, v6);
-      v9 = 0;
-      v10 = v19 + 405 + v29 / 2;
-      v11 = v17;
-    }
-    PrintNumberCentered_121199(v10, v11, v9, v6);
-    v17 = v32;
-LABEL_17:
-    ++v1;
-  }
-}
-
-
-//----- (00066CEC) --------------------------------------------------------
-int16_t DesignWeaponPopup_66CEC(int16_t a1, int16_t a2)
-{
-  char *v0; // eax
-  char *v1; // eax
-  char *v2; // eax
-  char *v3; // eax
-  char *v4; // eax
-  int16_t v5 = 0; // eax
-  int16_t v6 = 0; // eax
-  uint16_t v7; // ax
-  int16_t v8; // si
-  uint16_t v9; // di
-  int v10; // eax
-  uint16_t v11; // ax
-  int16_t v12; // si
-  uint16_t v13; // di
-  _BYTE *v14; // edi
-  char *v15; // eax
-  _BYTE *v16; // edx
-  int16_t v17 = 0; // eax
-  int16_t v18; // si
-  int16_t v19; // cx
-  char *v20; // eax
-  int v21; // eax
-  int16_t v22; // dx
-  int16_t v23; // ecx
-  int16_t v24; // edx
-  int16_t v25; // cx
-  int16_t result; // ax
-  int16_t v27; // edx
-  int16_t v28; // [esp+0h] [ebp-56h]
-  int16_t v29; // [esp+4h] [ebp-52h]
-  char v30[80]; // [esp+8h] [ebp-4Eh] BYREF
-  _BYTE v31[20]; // [esp+58h] [ebp+2h] BYREF
-  _BYTE v32[20]; // [esp+6Ch] [ebp+16h] BYREF
-  static const int16_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649DF
-  _BYTE v35[8]; // [esp+8Ch] [ebp+36h] BYREF
-  _BYTE v36[8]; // [esp+94h] [ebp+3Eh] BYREF
-  _BYTE v37[8]; // [esp+9Ch] [ebp+46h] BYREF
-  _BYTE v38[8]; // [esp+A4h] [ebp+4Eh] BYREF
-  int v39; // [esp+ACh] [ebp+56h]
-  int v40; // [esp+B0h] [ebp+5Ah]
-  int16_t v41; // [esp+B4h] [ebp+5Eh]
-  int16_t v42; // [esp+B8h] [ebp+62h]
-  int16_t v43; // [esp+BCh] [ebp+66h]
-  int16_t v44; // [esp+C0h] [ebp+6Ah]
-  int16_t v45; // [esp+C4h] [ebp+6Eh]
-  int16_t v46; // [esp+C8h] [ebp+72h]
-  int16_t v47; // [esp+CCh] [ebp+76h]
-  int16_t v48; // [esp+D0h] [ebp+7Ah]
-  char v49; // [esp+D4h] [ebp+7Eh]
-
-  v29 = a1;
-  v28 = a2;   /* wave 184: eax/edx spilled by push after enter */
-  qmemcpy(v35, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v35));
-  SetFontStyle_120BB5(3, v35);
-  v0 = GetHString_7A990(0x2Eu);
-  Print_1212B3(v29 + 28, v28 + 3, v0);
-  v1 = GetHString_7A990(0x2Fu);
-  PrintRight_1210B7(v29 + 198, v28 + 3, v1);
-  v2 = GetHString_7A990(0x30u);
-  Print_1212B3(v29 + 253, v28 + 3, v2);
-  v3 = GetHString_7A990(0x2Bu);
-  Print_1212B3(v29 + 211, v28 + 3, v3);
-  v4 = GetHString_7A990(0x31u);
-  Print_1212B3(v29 + 387, v28 + 3, v4);
-  v5 = dword_1975C4->unknown12;
-  v47 = v5;
-  v41 = v29 + 305;
-  v39 = 0;
-  v42 = v29 + 3;
-  v40 = 0;
-  v46 = 0;
-  v45 = v28 + 19;
-  do
-  {
-    v6 = dword_192694[v47].unknown0;
-    v49 = 0;
-    v48 = v6;
-    if ( v47 > 0 )
-    {
-      if ( word_19B972 > -1 && v6 > 0 && v47 == word_19B972 )
-      {
-        v7 = IsBeamWeapon_6EDAE(v6);
-        if ( v7 )
-          v7 = ammoChoices[word_19B978];
-        v8 = v48;
-        v9 = v7;
-        v39 = sub_6EC74(v48, 1, word_19B976, v7, word_19B966);
-        v10 = CalcWeaponDamage_6EE8E(currentPlayer_19999C, v8, 1, word_19B976, v9, word_19B966);
-LABEL_13:
-        v40 = v10;
-        goto LABEL_14;
-      }
-      if ( v48 > 0 )
-      {
-        v11 = IsBeamWeapon_6EDAE(v48);
-        if ( v11 )
-          v11 = Hook150_CodeDw(0x66EDB, 5);
-        v12 = v48;
-        v13 = v11;
-        v39 = sub_6EC74(v48, 1, 1, v11, 0);
-        v10 = CalcWeaponDamage_6EE8E(currentPlayer_19999C, v12, 1, 1, v13, 0);
-        goto LABEL_13;
-      }
-    }
-LABEL_14:
-    if ( word_19B972 > -1 && v47 == word_19B972 )
-      v49 = 1;
-    if ( word_19B97C == v46 && v47 > -1 && shipDesignState_1927A8->listAvailable[v47] )
-    {
-      qmemcpy(v38, BuildColorRamp_8E5C5(2u, 85, 88), sizeof(v38));
-      SetFontStyle_120BB5(2, v38);
-      sub_8F7DF(mapAnimFrame_19995E);
-    }
-    else
-    {
-      if ( v49 )
-      {
-        v14 = v36;
-        v15 = BuildColorRamp_8E5C5(2u, 85, 92);
-        v16 = v36;
-      }
-      else if ( v47 > -1 && shipDesignState_1927A8->listAvailable[v47] )
-      {
-        v14 = v35;
-        v15 = BuildColorRamp_8E5C5(2u, 85, 90);
-        v16 = v35;
-      }
-      else if ( v47 <= -1 || shipDesignState_1927A8->listAvailable[v47] )
-      {
-        v14 = v35;
-        v15 = BuildColorRamp_8E5C5(2u, 85, 89);
-        v16 = v35;
-      }
-      else
-      {
-        v14 = v37;
-        v15 = BuildColorRamp_8E5C5(2u, 85, 87);
-        v16 = v37;
-      }
-      qmemcpy(v14, v15, 8u);
-      SetFontStyle_120BB5(2, v16);
-    }
-    sprintf(v31, "%d", v39);
-    sprintf(v32, "%d", v40);
-    v44 = v42;
-    v43 = v45;
-    if ( v49 )
-      FlicDraw_12A478(v42 - 3, v45 + 1, weaponMarker_1927FC);
-    if ( v40 <= 0 )
-    {
-      v17 = 0;
-    }
-    else
-    {
-      v17 = 0 / v40;
-      if ( 0 / v40 > 99 )
-        v17 = 99;
-      if ( shipDesignState_1927A8->listAvailable[v47] && v17 <= 1 )
-        v17 = 1;
-    }
-    if ( v48 <= 0 )
-      strcpy(v30, GetHString_7A990(0x32u));
-    else
-      sprintf(v30, "%s (%d)", WEAPON_NAME(0x7803, v48), v17);
-    v18 = v43;
-    SetFontCharSpacing_120E8C(1);
-    v19 = v47;
-    Print_1212B3(v44 + 9, v18, v30);
-    ResetFontCharSpacing_8FE2E();
-    GetWeaponDamageText_6C47E(v48, v30, word_19B972, v19);
-    v20 = GetHString_7A990(0x65u);
-    v21 = strcmp(v30, v20);
-    v22 = v44 + 195;
-    if ( v21 )
-    {
-      PrintRight_1210B7(v22, v18, v30);
-    }
-    else
-    {
-      sub_8EBBB(1);
-      PrintRight_1210B7(v22, v43 + 2, v30);
-      sub_8EBBB(2);
-    }
-    v23 = v43;
-    PrintRight_1210B7(v44 + 230, v43, v31);
-    PrintRight_1210B7(v44 + 284, v23, v32);
-    if ( v48 > 0 )
-    {
-      v25 = v48;
-      v24 = weaponTypes_17F803[v48].tech;
-      TechLevel_6E70A(currentPlayer_19999C, v24);
-      if ( IsBeamWeapon_6EDAE(v25) > 0 )
-        sub_6F1CC(2u);
-    }
-    if ( (_WORD)v48 )
-    {
-      strcpy(v30, (char *)dword_18B130[v48]);
-      GetFontCurrentColors_8F625((uint8_t *)v38);
-      SetFontStyle_120BB5(2, v38);
-      v24 = v43;
-      SetFontCharSpacing_120E8C(1);
-      Print_1212B3(v41, v24, v30);
-      ResetFontCharSpacing_8FE2E();
-    }
-    else
-    {
-      v30[0] = 0;
-    }
-    result = (int)(intptr_t)dword_1975C4;
-    ++v46;
-    v24 = dword_1975C4->unknown12;
-    v27 = v46 + v24;
-    v45 += 14;
-    v47 = v27;
-  }
-  while ( v46 < 10 && v27 < dword_1975C4->unknown8 );
-  if ( (uint8_t)++byte_19B994 >= 2u )
-  {
-    result = byte_19B995;
-    mapAnimFrame_19995E += byte_19B995;
-    byte_19B994 = 0;
-    if ( mapAnimFrame_19995E < 3 )
-    {
-      result = mapAnimFrame_19995E;
-      if ( mapAnimFrame_19995E <= -1 )
-      {
-        mapAnimFrame_19995E = -1;
-        byte_19B995 = 1;
-      }
-    }
-    else
-    {
-      mapAnimFrame_19995E = 3;
-      byte_19B995 = -1;
-    }
-  }
-  return result;
-}
-
-
-/* wave 184: 672B6 - the blink step shared by DesignWeaponPopup_66CEC, DesignShieldPopup_67312 and DesignSpecialPopup_6767F */
-static void Blink_672B6(int limit)
-{
-  if ( (uint8_t)byte_19B994 < limit )
+  if ( (uint8_t)++blinkTimer_19B994 < limit )
     return;
-  mapAnimFrame_19995E += byte_19B995;
-  byte_19B994 = 0;
+  mapAnimFrame_19995E += blinkStep_19B995;
+  blinkTimer_19B994 = 0;
   if ( mapAnimFrame_19995E >= 3 )
   {
     mapAnimFrame_19995E = 3;
-    byte_19B995 = -1;
+    blinkStep_19B995 = -1;
   }
   else if ( mapAnimFrame_19995E <= -1 )
   {
     mapAnimFrame_19995E = -1;
-    byte_19B995 = 1;
+    blinkStep_19B995 = 1;
   }
+}
+
+/* the font of a row in the list of computers or shields */
+static void SetComponentRowFont(int row)
+{
+  bool available = shipDesignState_1927A8->listAvailable[row] != 0;
+  uint8_t ramp[8];
+  int i;
+
+  if ( hoverRow_19B97C == listFields_192738[row] && available )
+  {
+    memcpy(ramp, BuildColorRamp_8E5C5(3, 85, 89), sizeof ramp);
+    ramp[0] = 0;
+    for ( i = 1; i < 8; ++i )
+      ramp[i] += mapAnimFrame_19995E;
+  }
+  else
+  {
+    memcpy(ramp, BuildColorRamp_8E5C5(3, 85, row == chosenRow_19B972 ? 91 : available ? 89 : 87), sizeof ramp);
+  }
+  SetFontStyle_120BB5(3, ramp);
+}
+
+static void StartComponentList(int16_t x, int16_t y)
+{
+  uint8_t ramp[8];
+
+  memcpy(ramp, BuildColorRamp_8E5C5(4, 85, 91), sizeof ramp);
+  SetWindow_128AB6(x, y, popupWidth_19B974 + x, (int16_t)(popupHeight_19B97A + y));
+  EnableClipping_12B634();
+  SetFontStyle_120BB5(4, ramp);
+}
+
+static void EndComponentList(void)
+{
+  ResetWindow_128BE7();
+  DisableClipping_12B65C();
+  Blink(2);
+}
+
+void DrawComputerList_668FD(int16_t x, int16_t y)
+{
+  char nameTitle[80], strengthTitle[80], costTitle[80], text[80];
+  int16_t strengthX, costX;
+  int i;
+
+  StartComponentList(x, y);
+  CopyHString_8F6DF(41, nameTitle);
+  CopyHString_8F6DF(42, strengthTitle);
+  CopyHString_8F6DF(43, costTitle);
+  y += 55;
+  Print_1212B3(x + 23, y, nameTitle);
+  Print_1212B3(x + 245, y, strengthTitle);
+  Print_1212B3(x + 425, y, costTitle);
+  strengthX = x + 245 + GetStringWidth_12066F(nameTitle) / 2;   /* the original takes the other title */
+  costX = x + 425 + GetStringWidth_12066F(costTitle) / 2;
+  y += 18;
+  for ( i = 0; i < scrollList_1975C4->count; ++i )
+  {
+    int item = listItems_18B0E0[i];
+
+    SetComponentRowFont(i);
+    if ( item < 0 )
+      continue;
+    if ( item )
+    {
+      const type_computer_type *computer = &computerTypes_17FDEC[item];
+      int16_t cost = ReduceCostByLevel_6B519(GetComputerCost_6B4D7(item), TechLevel_6E70A(currentPlayer_19999C, computer->tech));
+
+      Print_1212B3(x + 23, y, TEXT32(computer->name));
+      sprintf(text, "+%d", computer->strength);
+      PrintCentered_1210FD(strengthX, y, text);
+      PrintNumberCentered_121199(costX, y, cost, 0);
+    }
+    else
+    {
+      Print_1212B3(x + 23, y, GetHString_7A990(45));
+      PrintNumberCentered_121199(strengthX, y, 0, 0);
+      PrintNumberCentered_121199(costX, y, 0, 0);
+    }
+    y += 14;
+  }
+  EndComponentList();
+}
+
+
+//----- (00066CEC) --------------------------------------------------------
+void DrawWeaponList_66CEC(int16_t x, int16_t y)
+{
+  char text[80], costText[20], spaceText[20];
+  uint8_t ramp[8];
+  int i, row;
+
+  memcpy(ramp, BuildColorRamp_8E5C5(3, 85, 91), sizeof ramp);
+  SetFontStyle_120BB5(3, ramp);
+  Print_1212B3(x + 28, y + 3, GetHString_7A990(46));
+  PrintRight_1210B7(x + 198, y + 3, GetHString_7A990(47));
+  Print_1212B3(x + 253, y + 3, GetHString_7A990(48));
+  Print_1212B3(x + 211, y + 3, GetHString_7A990(43));
+  Print_1212B3(x + 387, y + 3, GetHString_7A990(49));
+  y += 19;
+  i = 0;
+  row = scrollList_1975C4->first;
+  do
+  {
+    int16_t weapon = weaponList_192694[row].weapon;
+    bool chosen = chosenRow_19B972 > -1 && row == chosenRow_19B972;
+    bool available = shipDesignState_1927A8->listAvailable[row] != 0;
+    int cost = 0;
+    int space = 0;
+
+    if ( row > 0 && weapon > 0 )
+    {
+      int arc = chosen ? chosenArc_19B976 : 1;
+      int mods = chosen ? chosenMods_19B966 : 0;
+      int ammo = 0;
+
+      if ( IsMissileWeapon_6EDAE(weapon) )
+        ammo = chosen ? ammoChoices[chosenAmmo_19B978] : Hook150_CodeDw(0x66EDB, 5);
+      cost = GetWeaponCost_6EC74(weapon, 1, arc, ammo, mods);
+      space = GetWeaponSpace_6EE8E(currentPlayer_19999C, weapon, 1, arc, ammo, mods);
+    }
+    if ( hoverRow_19B97C == i && available )
+    {
+      memcpy(ramp, BuildColorRamp_8E5C5(2, 85, 88), sizeof ramp);
+      SetFontStyle_120BB5(2, ramp);
+      sub_8F7DF(mapAnimFrame_19995E);
+    }
+    else
+    {
+      memcpy(ramp, BuildColorRamp_8E5C5(2, 85, chosen ? 92 : available ? 90 : 87), sizeof ramp);
+      SetFontStyle_120BB5(2, ramp);
+    }
+    if ( chosen )
+      FlicDraw_12A478(x, y + 1, weaponMarker_1927FC);
+    if ( weapon <= 0 )
+      strcpy(text, GetHString_7A990(50));
+    else   /* the number of weapons that fit is not finished in the original, only 0 or 1 */
+      sprintf(text, "%s (%d)", WEAPON_NAME(0x7803, weapon), space > 0 && available);
+    SetFontCharSpacing_120E8C(1);
+    Print_1212B3(x + 12, y, text);
+    ResetFontCharSpacing_8FE2E();
+    GetWeaponDamageText_6C47E(weapon, text, chosenRow_19B972, row);
+    if ( strcmp(text, GetHString_7A990(101)) )
+    {
+      PrintRight_1210B7(x + 198, y, text);
+    }
+    else
+    {
+      sub_8EBBB(1);
+      PrintRight_1210B7(x + 198, y + 2, text);
+      sub_8EBBB(2);
+    }
+    sprintf(costText, "%d", cost);
+    sprintf(spaceText, "%d", space);
+    PrintRight_1210B7(x + 233, y, costText);
+    PrintRight_1210B7(x + 287, y, spaceText);
+    if ( weapon )
+    {
+      strcpy(text, (char *)(intptr_t)weaponDescriptions_18B130[weapon]);
+      GetFontCurrentColors_8F625(ramp);
+      SetFontStyle_120BB5(2, ramp);
+      SetFontCharSpacing_120E8C(1);
+      Print_1212B3(x + 305, y, text);
+      ResetFontCharSpacing_8FE2E();
+    }
+    y += 14;
+    ++i;
+    ++row;
+  }
+  while ( i < 10 && row < scrollList_1975C4->count );
+  Blink(2);
 }
 
 
 //----- (00067312) --------------------------------------------------------
-void DesignShieldPopup_67312(int16_t a1, int16_t a2)
+void DrawShieldList_67312(int16_t x, int16_t y)
 {
-  char *v0; // eax
-  int16_t v1; // si
-  int16_t v2; // ecx
-  int v3; // eax
-  char v4; // dl
-  _BYTE *v5; // edx
-  int v6; // ecx
-  int16_t v7; // di
-  char *v8; // eax
-  int v9; // ebx
-  int16_t v10; // edx
-  int16_t v11; // eax
-  int16_t v12; // ax
-  int16_t v13; // ax
-  int16_t v14; // ax
-  int16_t v15; // [esp+0h] [ebp-5Eh]
-  int16_t v16; // [esp+0h] [ebp-5Eh]
-  int16_t v17; // [esp+0h] [ebp-5Eh]
-  int16_t v18; // [esp+4h] [ebp-5Ah]
-  int16_t v19; // [esp+4h] [ebp-5Ah]
-  char v20[80]; // [esp+8h] [ebp-56h] BYREF
-  char v21[80]; // [esp+58h] [ebp-6h] BYREF
-  _BYTE v22[8]; // [esp+A8h] [ebp+4Ah] BYREF
-  _BYTE v23[8]; // [esp+B0h] [ebp+52h] BYREF
-  _BYTE v24[8]; // [esp+B8h] [ebp+5Ah] BYREF
-  _BYTE v25[8]; // [esp+C0h] [ebp+62h] BYREF
-  int16_t v27; // [esp+CCh] [ebp+6Eh]
-  int16_t v28; // [esp+D0h] [ebp+72h]
-  int16_t v29; // [esp+D4h] [ebp+76h]
-  int16_t v30; // [esp+D8h] [ebp+7Ah]
-  int16_t v31; // [esp+DCh] [ebp+7Eh]
+  char costTitle[80], spaceTitle[80];
+  int16_t costX, spaceX;
+  int i;
 
-  v18 = a1;
-  v15 = a2;
-  v17 = a2;   /* wave 184: eax/edx spilled by push after enter */
-  qmemcpy(v23, BuildColorRamp_8E5C5(4u, 85, 91), sizeof(v23));
-  SetWindow_128AB6(v18, v15, word_19B974 + v18, (int16_t)(word_19B97A + v15));
-  EnableClipping_12B634();
-  v16 = v15 + 55;
-  SetFontStyle_120BB5(4, v23);
-  v19 = v18 + 20;
-  CopyHString_8F6DF(0x34u, v21);
-  CopyHString_8F6DF(0x35u, v20);
-  v0 = GetHString_7A990(0x33u);
-  Print_1212B3(v19, v16, v0);
-  Print_1212B3(v19 + 220, v16, v21);
-  Print_1212B3(v19 + 350, v16, v20);
-  v29 = GetStringWidth_12066F(v21);
-  v31 = GetStringWidth_12066F(v20);
-  v17 = v16 + 18;
-  qmemcpy(v23, BuildColorRamp_8E5C5(3u, 85, 91), sizeof(v23));
-  qmemcpy(v22, BuildColorRamp_8E5C5(3u, 85, 89), sizeof(v22));
-  qmemcpy(v24, BuildColorRamp_8E5C5(3u, 85, 87), sizeof(v24));
-  v1 = 0;
-  v30 = v19 + 3;
-  while ( 1 )
+  StartComponentList(x, y);
+  CopyHString_8F6DF(52, costTitle);
+  CopyHString_8F6DF(53, spaceTitle);
+  y += 55;
+  Print_1212B3(x + 20, y, GetHString_7A990(51));
+  Print_1212B3(x + 240, y, costTitle);
+  Print_1212B3(x + 370, y, spaceTitle);
+  costX = x + 240 + GetStringWidth_12066F(spaceTitle) / 2;   /* the original has the two titles swapped */
+  spaceX = x + 370 + GetStringWidth_12066F(costTitle) / 2;
+  y += 18;
+  for ( i = 0; i < scrollList_1975C4->count; ++i )
   {
-    if ( v1 >= dword_1975C4->unknown8 )
+    int item = listItems_18B0E0[i];
+    int size = shipDesignState_1927A8->size;
+
+    SetComponentRowFont(i);
+    if ( item < 0 )
+      continue;
+    if ( item )
     {
-      ResetWindow_128BE7();
-      DisableClipping_12B65C();
-      ++byte_19B994;   /* wave 184: 6767A jmp 672A9 */
-      Blink_672B6(2);
-      return;
-    }
-    if ( word_19B97C == word_192738[v1] && shipDesignState_1927A8->listAvailable[v1] )
-    {
-      v25[0] = 0;
-      v2 = 1;
-      do
-      {
-        v3 = v2;
-        v4 = mapAnimFrame_19995E + v22[v2++];
-        v25[v3] = v4;
-      }
-      while ( v2 < 8 );
-      v5 = v25;
-    }
-    else if ( v1 == word_19B972 )
-    {
-      v5 = v23;
-    }
-    else if ( shipDesignState_1927A8->listAvailable[v1] )
-    {
-      v5 = v22;
+      const type_shield_type *shield = &shieldTypes_17F6A1[item];
+      int16_t level = TechLevel_6E70A(currentPlayer_19999C, shield->tech);
+
+      Print_1212B3(x + 23, y, TEXT32(shield->name));
+      PrintNumberCentered_121199(costX, y, ReduceCostByLevel_6B519(shield->cost[size], level), 0);
+      PrintNumberCentered_121199(spaceX, y, ReduceSpaceByLevel_6E60E(shield->space[size], level, 0), 0);
     }
     else
     {
-      v5 = v24;
+      Print_1212B3(x + 23, y, GetHString_7A990(54));
+      PrintNumberCentered_121199(costX, y, 0, 0);
+      PrintNumberCentered_121199(spaceX, y, 0, 0);
     }
-    SetFontStyle_120BB5(3, v5);
-    v6 = 2 * v1;
-    v28 = v17 + 14;
-    if ( *(int16_t *)((char *)word_18B0E0 + v6) )
-    {
-      if ( word_18B0E0[v1] <= 0 )
-        goto LABEL_17;
-      Print_1212B3(v30, v17, shieldTypes_17F6A1[word_18B0E0[v1]].name);
-      v12 = TechLevel_6E70A(currentPlayer_19999C, shieldTypes_17F6A1[word_18B0E0[v1]].tech);   /* wave 182: result was dropped */
-      v13 = ReduceCostByLevel_6B519(shieldTypes_17F6A1[word_18B0E0[v1]].cost[shipDesignState_1927A8->size], v12);
-      v27 = v19;
-      PrintNumberCentered_121199(v19 + 220 + v31 / 2, v17, v13, v6);
-      v14 = TechLevel_6E70A(currentPlayer_19999C, shieldTypes_17F6A1[word_18B0E0[v1]].tech);   /* wave 182: result was dropped */
-      v9 = ReduceSpaceByLevel_6E60E(
-                      shieldTypes_17F6A1[word_18B0E0[v1]].space[shipDesignState_1927A8->size],
-                      v14,
-                      0);
-      v11 = v27 + 350 + v29 / 2;
-      v10 = v17;
-    }
-    else
-    {
-      v6 = v17;
-      v7 = v30;
-      v8 = GetHString_7A990(0x36u);
-      Print_1212B3(v7, v17, v8);
-      PrintNumberCentered_121199(v19 + 220 + v31 / 2, v6, 0, v6);
-      v9 = 0;
-      v10 = v17;
-      v11 = v19 + 350 + v29 / 2;
-    }
-    PrintNumberCentered_121199(v11, v10, v9, v6);
-    v17 = v28;
-LABEL_17:
-    ++v1;
+    y += 14;
   }
+  EndComponentList();
 }
 
 
 //----- (0006767F) --------------------------------------------------------
-void DesignSpecialPopup_6767F(int16_t a1, int16_t a2)
+void DrawSpecialList_6767F(int16_t x, int16_t y)
 {
-  char *v0; // eax
-  char *v1; // eax
-  char *v2; // eax
-  char *v3; // eax
-  char *v4; // edi
-  int v5; // ecx
-  int16_t v6; // dx
-  int16_t v7; // si
-  int16_t v8 = 0; // eax
-  int16_t v9 = 0; // edx
-  int v10; // eax
-  int16_t v11; // dx
-  int16_t v12; // ax
-  char v13; // al
-  int16_t v14; // cx
-  int16_t v15; // si
-  char *v16; // eax
-  int16_t v17; // cx
-  int v18; // eax
-  int16_t v19; // [esp+0h] [ebp-11Ah]
-  int16_t v20; // [esp+0h] [ebp-11Ah]
-  int16_t v21; // [esp+4h] [ebp-116h]
-  char v22[200]; // [esp+8h] [ebp-112h] BYREF
-  char v23[80]; // [esp+D0h] [ebp-4Ah] BYREF
-  _BYTE v24[20]; // [esp+120h] [ebp+6h] BYREF
-  _BYTE v25[20]; // [esp+134h] [ebp+1Ah] BYREF
-  _BYTE v26[8]; // [esp+148h] [ebp+2Eh] BYREF
-  _BYTE v27[8]; // [esp+150h] [ebp+36h] BYREF
-  _BYTE v28[8]; // [esp+158h] [ebp+3Eh] BYREF
-  _BYTE v29[8]; // [esp+160h] [ebp+46h] BYREF
-  int16_t v30; // [esp+168h] [ebp+4Eh] BYREF
-  int16_t v31; // [esp+16Ch] [ebp+52h] BYREF
-  int16_t v32; // [esp+170h] [ebp+56h] BYREF
-  int16_t v33; // [esp+174h] [ebp+5Ah]
-  int16_t v34; // [esp+178h] [ebp+5Eh]
-  int16_t v35; // [esp+17Ch] [ebp+62h]
-  int16_t v36; // [esp+180h] [ebp+66h]
-  int16_t i; // [esp+184h] [ebp+6Ah]
-  int16_t v38; // [esp+188h] [ebp+6Eh]
-  int16_t v39; // [esp+18Ch] [ebp+72h]
-  int16_t v40; // [esp+190h] [ebp+76h]
-  int16_t v41; // [esp+194h] [ebp+7Ah]
-  uint16_t v42; // [esp+198h] [ebp+7Eh]
+  const type_ship_design_state *state = shipDesignState_1927A8;
+  char description[200], name[80], costText[20], spaceText[20];
+  uint8_t ramp[8], normal[8], off[8];
+  int16_t font = 3;
+  int i;
 
-  v21 = a1;
-  v19 = a2;
-  qmemcpy(v27, BuildColorRamp_8E5C5(4u, 85, 92), sizeof(v27));
-  SetFontStyle_120BB5(4, v27);
-  v0 = GetHString_7A990(0x37u);
-  Print_1212B3(v21 + 68, v19 + 70, v0);
-  v1 = GetHString_7A990(0x30u);
-  Print_1212B3(v21 + 190, v19 + 70, v1);
-  v2 = GetHString_7A990(0x2Bu);
-  v41 = 3;
-  Print_1212B3(v21 + 262, v19 + 70, v2);
-  v3 = GetHString_7A990(0x38u);
-  v38 = 16;
-  Print_1212B3(v21 + 342, v19 + 70, v3);
-  qmemcpy(v29, BuildColorRamp_8E5C5(2u, 85, 87), sizeof(v29));
-  qmemcpy(v27, BuildColorRamp_8E5C5(2u, 85, 92), sizeof(v27));
-  qmemcpy(v26, BuildColorRamp_8E5C5(3u, 85, 90), sizeof(v26));
-  v4 = v26;
-  v5 = (int16_t)(v19 + 64 + word_19B96A + 5);
-  v6 = v19 + 64;
-  v7 = 1;
-  v20 = v19 + 89;
-  SetWindow_128AB6(v21 + 25, v6, v21 + 583, v5);
+  memcpy(ramp, BuildColorRamp_8E5C5(4, 85, 92), sizeof ramp);
+  SetFontStyle_120BB5(4, ramp);
+  Print_1212B3(x + 68, y + 70, GetHString_7A990(55));
+  Print_1212B3(x + 190, y + 70, GetHString_7A990(48));
+  Print_1212B3(x + 262, y + 70, GetHString_7A990(43));
+  Print_1212B3(x + 342, y + 70, GetHString_7A990(56));
+  memcpy(off, BuildColorRamp_8E5C5(2, 85, 87), sizeof off);
+  memcpy(normal, BuildColorRamp_8E5C5(3, 85, 90), sizeof normal);
+  SetWindow_128AB6(x + 25, y + 64, x + 583, (int16_t)(y + 64 + popupListHeight_19B96A + 5));
   EnableClipping_12B634();
-  while ( 1 )
+  for ( i = 1; i < 39; ++i )   /* the font all names fit in */
   {
     SetFontCharSpacing_120E8C(1);
-    GetFontCurrentColors_8F625((uint8_t *)v28);
-    FitFontToWidth_8FDA1(specialDevices_17EEE0[v7].name, v28, v41, 1, -1, 165, 1);
-    if ( GetFontStyle_8F64C() < v41 )
-    {
-      v8 = GetFontStyle_8F64C();
-      v41 = v8;
-    }
-    if ( ++v7 >= 39 )
-    {
-      v36 = v21 + 318;
-      v35 = v21 + 292;
-      v34 = v21 + 227;
-      v39 = v21 + 32;
-      v33 = v38;
-      v40 = 0;
-      for ( i = v20; ; i += v33 )
-      {
-        v18 = dword_1975C4->unknown8 >= 10 ? 10 : dword_1975C4->unknown8;
-        if ( v40 >= v18 )
-          break;
-        v9 = dword_1975C4->unknown12 + v40;
-        v42 = v9;
-        if ( word_18B0E0[v9] > -1 )
-        {
-          sub_68D3D(v9, &v31, (int16_t *)&v30, (int)v4);
-          strcpy(v22, (char *)dword_19269C[word_18B0E0[v9]]);
-          strcpy(v23, (char *)(intptr_t)specialDevices_17EEE0[word_18B0E0[v9]].name);
-          v4 = v23;
-          if ( designSlot_199856 <= -1 || (v10 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * designSlot_199856, *(int16_t *)(v10 + 181) <= 0) )
-            v11 = v30;
-          else
-            v11 = v30 - *(_WORD *)(v10 + 213);
-          if ( v42
-            && (shipDesignState_1927A8->usedSpace + v11 > shipDesignState_1927A8->space
-             || (v12 = sub_68613(word_18B0E0[(int16_t)v42], &v32))) )
-          {
-            SetFontStyle_120BB5(v41, v29);
-            v13 = 0;
-          }
-          else
-          {
-            SetFontStyle_120BB5(v41, v26);
-            v13 = 1;
-          }
-          if ( word_19B97C == v40 && v13 )
-          {
-            qmemcpy(v28, BuildColorRamp_8E5C5(2u, 85, 88), sizeof(v28));
-            v4 = v28;
-            SetFontStyle_120BB5(v41, v28);
-            sub_8F7DF(mapAnimFrame_19995E);
-          }
-          if ( v42 )
-          {
-            GetFontStyle_8F64C();
-            sprintf(v25, "%d", v31);   /* sub_68D3D sets the low word */
-            v17 = i;
-            sprintf(v24, "%d", v30);
-            SetFontCharSpacing_120E8C(1);
-            Print_1212B3(v39, v17, v23);
-            ResetFontCharSpacing_8FE2E();
-            PrintRight_1210B7(v34, v17, v24);
-            PrintRight_1210B7(v35, v17, v25);
-            GetFontCurrentColors_8F625((uint8_t *)v28);
-            SetFontStyle_120BB5(v41, v28);
-            SetFontCharSpacing_120E8C(1);
-            Print_1212B3(v36, v17, v22);
-            ResetFontCharSpacing_8FE2E();
-          }
-          else
-          {
-            v14 = i;
-            v15 = v39;
-            v16 = GetHString_7A990(0x39u);
-            Print_1212B3(v15, v14, v16);
-            PrintRight_1210B7(v34, v14, a0);
-            PrintRight_1210B7(v35, v14, a0);
-            Print_1212B3(v36, v14, asc_1791D2);
-          }
-        }
-        ++v40;
-      }
-      if ( dword_1975C4->unknown12 > 0 )
-        FlicDraw_12A478(word_19B974 + word_19B96C - 32, word_19B96E + 71, listUpButtonOff_192784);
-      if ( dword_1975C4->unknown8 > 10 && dword_1975C4->unknown12 + 10 > dword_1975C4->unknown8 )
-        FlicDraw_12A478(word_19B974 + word_19B96C - 32, word_19B97A + word_19B96E - 30, listDownButtonOff_1927A4);
-      DisableClipping_12B65C();
-      ResetWindow_128BE7();
-      ++byte_19B994;
-      Blink_672B6(3);   /* wave 184: 67BBB cmp byte_193994, 3; jmp 672B6 */
-      return;
-    }
+    GetFontCurrentColors_8F625(ramp);
+    FitFontToWidth_8FDA1(TEXT32(specialDevices_17EEE0[i].name), ramp, font, 1, -1, 165, 1);
+    if ( GetFontStyle_8F64C() < font )
+      font = GetFontStyle_8F64C();
   }
+  y += 89;
+  for ( i = 0; i < CountShownRows(); ++i, y += 16 )
+  {
+    int row = scrollList_1975C4->first + i;
+    int item = listItems_18B0E0[row];
+    int16_t cost, space, more, other;
+    bool available;
+
+    if ( item <= -1 )
+      continue;
+    GetSpecialCostAndSpace_68D3D(row, &cost, &space);
+    strcpy(description, (char *)(intptr_t)specialDescriptions_19269C[item]);
+    strcpy(name, TEXT32(specialDevices_17EEE0[item].name));
+    more = space;
+    if ( designSlot_199856 > -1 && state->specials[designSlot_199856] > 0 )
+      more -= state->specialSpaces[designSlot_199856];
+    available = !row || state->usedSpace + more <= state->space && !IsSpecialExcluded_68613(item, &other);
+    SetFontStyle_120BB5(font, available ? normal : off);
+    if ( hoverRow_19B97C == i && available )
+    {
+      memcpy(ramp, BuildColorRamp_8E5C5(2, 85, 88), sizeof ramp);
+      SetFontStyle_120BB5(font, ramp);
+      sub_8F7DF(mapAnimFrame_19995E);
+    }
+    if ( !row )
+    {
+      Print_1212B3(x + 32, y, GetHString_7A990(57));
+      PrintRight_1210B7(x + 227, y, a0);
+      PrintRight_1210B7(x + 292, y, a0);
+      Print_1212B3(x + 318, y, asc_1791D2);
+      continue;
+    }
+    sprintf(costText, "%d", cost);
+    sprintf(spaceText, "%d", space);
+    SetFontCharSpacing_120E8C(1);
+    Print_1212B3(x + 32, y, name);
+    ResetFontCharSpacing_8FE2E();
+    PrintRight_1210B7(x + 227, y, spaceText);
+    PrintRight_1210B7(x + 292, y, costText);
+    GetFontCurrentColors_8F625(ramp);
+    SetFontStyle_120BB5(font, ramp);
+    SetFontCharSpacing_120E8C(1);
+    Print_1212B3(x + 318, y, description);
+    ResetFontCharSpacing_8FE2E();
+  }
+  if ( scrollList_1975C4->first > 0 )
+    FlicDraw_12A478(popupWidth_19B974 + popupX_19B96C - 32, popupY_19B96E + 71, listUpButtonOff_192784);
+  if ( scrollList_1975C4->count > 10 && scrollList_1975C4->first + 10 > scrollList_1975C4->count )
+    FlicDraw_12A478(popupWidth_19B974 + popupX_19B96C - 32, popupHeight_19B97A + popupY_19B96E - 30, listDownButtonOff_1927A4);
+  DisableClipping_12B65C();
+  ResetWindow_128BE7();
+  Blink(3);
 }
 
 
 //----- (00067BC7) --------------------------------------------------------
-void sub_67BC7(int16_t a1)
+/* the help of a mod: the common text and the text of the mod */
+void ShowModHelp_67BC7(int16_t mod)
 {
-  _DWORD *v1; // ebx
-  char *v2; // edi
-  char *v3; // ebx
-  char *v4; // edi
-  int16_t v5; // [esp+0h] [ebp-FB8h] BYREF
-  char v6[2664]; // [esp+4h] [ebp-FB4h] BYREF
-  char v7[1332]; // [esp+A6Ch] [ebp-54Ch] BYREF
-  char v8[20]; // [esp+FA0h] [ebp-18h] BYREF
-  _DWORD *v9; // [esp+FB4h] [ebp-4h]
+  char text[2664];
+  char modText[1332];
+  char lbxName[20];
+  void *buffer;
+  char *record;
 
-  v5 = a1;
-  GetHelpLbxName_A6547(v8);
+  GetHelpLbxName_A6547(lbxName);
   MarkBlock_1112EC(mainPool_192ED4);
-  v9 = (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
-  (_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
-  strcpy(v6, (char *)LbxReloadNextRecords_126C37(v8, 0, v9, 0x190u, 1u, 1403) + 103);
-  v1 = v9;
-  v2 = (char *)v6 - 1;   /* vlna 124: cil je sousedni buffer v6, ne &v5 */
-  do
-    ++v2;
-  while ( *v2 );
-  strcpy(v2, asc_1791D4);
-  v3 = (char *)LbxReloadNextRecords_126C37(v8, 0, v1, (int16_t)(v5 + 400), 1u, 1403);
-  strcpy(v7, v3 + 103);
-  v4 = (char *)v6 - 1;   /* vlna 124: cil je sousedni buffer v6, ne &v5 */
-  do
-    ++v4;
-  while ( *v4 );
-  strcpy(v4, v7);
-  ShowTitledMessage_A5EB2((int)v3, (int)v6);
-  ReleaseBlock_1113CC(mainPool_192ED4);   /* wave 184: 67CB2 jmp 66263 */
+  buffer = AllocateNextBlock_110D3C(mainPool_192ED4, 5000);
+  AllocateNextBlock_110D3C(mainPool_192ED4, 1403);
+  record = (char *)LbxReloadNextRecords_126C37(lbxName, 0, buffer, 400, 1, 1403);
+  strcpy(text, record + 103);
+  strcat(text, asc_1791D4);
+  record = (char *)LbxReloadNextRecords_126C37(lbxName, 0, buffer, (int16_t)(mod + 400), 1, 1403);
+  strcpy(modText, record + 103);
+  strcat(text, modText);
+  ShowTitledMessage_A5EB2(record, text);
+  ReleaseBlock_1113CC(mainPool_192ED4);
 }
 
 
 //----- (00067CCF) --------------------------------------------------------
-void sub_67CCF( int16_t a1)
+/* why the mod cannot be picked */
+void ShowModRefused_67CCF(int16_t mod)
 {
-  char v2; // dl
-  int v3; // esi
-  int16_t v4; // ax
-  int16_t v5; // di
-  int16_t v6; // bx
-  int16_t v7; // eax
-  int16_t v8; // cx
-  uint16_t v9; // ax
-  uint16_t v10; // ax
-  int16_t v11; // bx
-  char v12[200]; // [esp+0h] [ebp-4Ah] BYREF
-  char v13[200]; // [esp+C8h] [ebp+7Eh] BYREF
-  int16_t v14; // [esp+190h] [ebp+146h]
+  const char *modName = TEXT32(weaponMods_17FD0B[mod].name);
+  int16_t weapon = weaponList_192694[chosenRow_19B972].weapon;
+  char text[200], format[200];
 
-  v2 = byte_19B985[a1] + 7;
-  v12[0] = 0;
-  v3 = 15 * a1;
-  switch ( v2 )
+  switch ( modStates_19B985[mod] )
   {
-    case 0:
-      v4 = sub_66870(a1);   /* wave 184: 67D08 result */
-      v5 = v4;
-      CopyHString_8F6DF(0x3Au, v13);
-      sprintf(
-        v12,
-        v13,
-        (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17FD0B + v3),
-        shipDesignState_1927A8->usedSpace + v5 - shipDesignState_1927A8->space);
+    case -7:   /* no space */
+    {
+      int16_t space = GetSpaceWithMod_66870(mod);
+
+      CopyHString_8F6DF(58, format);
+      sprintf(text, format, modName, shipDesignState_1927A8->usedSpace + space - shipDesignState_1927A8->space);
       break;
-    case 1:
-      v6 = weaponTypes_17F803[(int16_t)dword_192694[word_19B972].unknown0].tech;
-      v7 = CountKnownTechPrereqs_6D048(currentPlayer_19999C, v6);   /* wave 182: result was dropped */
-      v14 = v7;
-      v8 = weaponMods_17FD0F[a1].unknown5;
-      if ( weaponMods_17FD0F[a1].unknown5 - v7 == 1 )
-        v9 = 59;
-      else
-        v9 = 60;
-      CopyHString_8F6DF(v9, v13);
-      sprintf(
-        v12,
-        v13,
-        v8 - v14,
-        (_UNKNOWN *)(intptr_t)techs_17E079[v6].name,
-        (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17FD0B + 15 * a1));
+    }
+    case -6:   /* the technology is not refined enough */
+    {
+      int16_t tech = weaponTypes_17F803[weapon].tech;
+      int missing = weaponMods_17FD0B[mod].level - CountKnownTechPrereqs_6D048(currentPlayer_19999C, tech);
+
+      CopyHString_8F6DF(missing == 1 ? 59 : 60, format);
+      sprintf(text, format, missing, TEXT32(techs_17E079[tech].name), modName);
       break;
-    case 2:
-      v10 = 61;
-      goto LABEL_8;
-    case 3:
-      v10 = 62;
-      goto LABEL_8;
-    case 4:
-      v10 = 63;
-LABEL_8:
-      strcpy(v12, GetHString_7A990(v10));
+    }
+    case -5:
+      strcpy(text, GetHString_7A990(61));
       break;
-    case 5:
-      v11 = dword_192694[word_19B972].unknown0;
-      CopyHString_8F6DF(0x40u, v13);
-      sprintf(v12, v13, (_UNKNOWN *)(intptr_t)*(int *)((char *)&off_17FD0B + v3), WEAPON_NAME(0x7803, v11));
+    case -4:
+      strcpy(text, GetHString_7A990(62));
+      break;
+    case -3:
+      strcpy(text, GetHString_7A990(63));
+      break;
+    case -2:   /* not for this weapon */
+      CopyHString_8F6DF(64, format);
+      sprintf(text, format, modName, WEAPON_NAME(0x7803, weapon));
       break;
     default:
-      break;
+      return;
   }
-  if ( v12[0] )
-    ShowMessage_77423((int)v12);
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D36 je epilog funkce */
+  if ( text[0] )
+    ShowMessage_77423(text);
 }
 
 
 //----- (00067E50) --------------------------------------------------------
-void *sub_67E50()
+void RedrawDesignUnderPopup_67E50(void)
 {
   SetPageOff_124D41();
   Fill_128C32(0, 0, 639, 479, 0);
@@ -2340,416 +1259,235 @@ void *sub_67E50()
   sub_133237();
   MarkPaletteChanged_1318D4(0, 255);
   ShadeRectClipped_90006(0, 0, 639, 479);
-  return CopyOffToBack_124DEC();
+  CopyOffToBack_124DEC();
 }
 
 
 //----- (00067E9C) --------------------------------------------------------
-int16_t sub_67E9C( int a1, int a2, _WORD *a3, _WORD *a4)
+/* 0 = click on a row, 1 = right click, 4 = the mouse is over the line *shown, -1 = nothing */
+int16_t FindWeaponRow_67E9C(int16_t hover, int16_t input, int16_t *shown, int16_t *row)
 {
-  int16_t v4; // edx
-  int16_t v5; // si
-  int16_t v6; // di
-  int v7; // eax
-  int16_t i; // cx
-  int v9; // esi
+  int16_t result = -1;
+  int i;
 
-  v4 = -1;
-  *a3 = -1;
-  v5 = 0;
-  *a4 = -1;
-  while ( 1 )
+  *shown = -1;
+  *row = -1;
+  for ( i = 0; i < CountShownRows(); ++i )
   {
-    v7 = dword_1975C4->unknown8 <= 10 ? dword_1975C4->unknown8 : 10;
-    if ( v7 <= v5 )
-      break;
-    if ( a2 == word_192738[v5] )
-    {
-      v6 = dword_1975C4->unknown12 + v5;
-      v4 = 0;
-    }
-    else
-    {
-      if ( -word_192738[v5] != a2 )
-        goto LABEL_7;
-      v6 = dword_1975C4->unknown12 + v5;
-      v4 = 1;
-    }
-    *a4 = v6;
-LABEL_7:
-    ++v5;
+    if ( input != listFields_192738[i] && input != -listFields_192738[i] )
+      continue;
+    result = input != listFields_192738[i];
+    *row = scrollList_1975C4->first + i;
   }
-  if ( v4 == -1 )
+  if ( result != -1 )
+    return result;
+  for ( i = 0; i < CountShownRows(); ++i )
   {
-    for ( i = 0; ; ++i )
+    if ( hover == listFields_192738[i] )
     {
-      v9 = dword_1975C4->unknown8 <= 10 ? dword_1975C4->unknown8 : 10;
-      if ( i >= v9 )
-        break;
-      if ( a1 == word_192738[i] )
-      {
-        v4 = 4;
-        *a3 = i;
-      }
+      result = 4;
+      *shown = i;
     }
   }
-  return v4;
+  return result;
 }
 
 
 //----- (00067F5C) --------------------------------------------------------
-_WORD *sub_67F5C(_WORD *result)
+int16_t GetChosenMods_67F5C(void)
 {
-  int v1; // ebx
-  int16_t v2; // dx
-
-  v1 = word_19B972;
-  *result = 0;
-  if ( v1 > -1 )
-  {
-    v2 = 1;
-    *result = 0;
-    do
-    {
-      if ( word_1991B6[v2] == 1 )
-        *result |= 1 << v2;
-      ++v2;
-    }
-    while ( v2 < 15 );
-  }
-  return result;
+  return chosenRow_19B972 > -1 ? GetPickedMods() : 0;
 }
 
 
 //----- (00067F9F) --------------------------------------------------------
-int16_t sub_67F9F()
+/* no caller; the list starts at the row seen the last time */
+void RestoreListPlace_67F9F(void)
 {
-  _WORD *v0; // ebx
-  int v1; // ecx
-  uint16_t v2; // esi
-  uint16_t v3; // ecx
-  int16_t result; // ax
+  type_scroll_list *list = scrollList_1975C4;
+  int rowHeight = (10 * list->step * list->length + 90) / list->count / 10;
 
-  v0 = (_WORD *)dword_1975C4;
-  v1 = dword_1975C4->unknown14;
-  v2 = (dword_1975C4->unknown26 * 10 * v1 + 90) / dword_1975C4->unknown8 / 10;
-  v3 = v1 - dword_1975C4->unknown6 / 2;
-  result = shipDesignState_1927A8->listFirst;
-  dword_1975C4->unknown12 = result;
-  v3 = v3 - result * v2;
-  *v0 = v3;
-  v0[1] = v3;
-  v0[2] = v3;
-  return result;
+  list->first = shipDesignState_1927A8->listFirst;
+  list->thumb = list->length - list->thumbSize / 2 - list->first * rowHeight;
+  list->setThumb = list->thumb;
+  list->dragStart = list->thumb;
 }
 
 
 //----- (00067FFC) --------------------------------------------------------
-void sub_67FFC( int16_t a1)
+/* the weapon of the design becomes the chosen one in the popup */
+void ChooseDesignWeapon_67FFC(int16_t slot)
 {
-  int v2; // eax
-  int16_t v3; // ax
-  char v4; // bl
-  int16_t i; // dx
-  int16_t v6; // ax
-  int16_t v7; // ax
-  _DWORD v8[2]; // [esp+0h] [ebp-10h] BYREF
-  int16_t v9; // [esp+8h] [ebp-8h]
-  int v10; // [esp+Ch] [ebp-4h]
+  const type_ship_design_state *state = shipDesignState_1927A8;
+  int i;
 
-  v8[0] = 327682;
-  v8[1] = 983050;
-  v9 = 20;
-  memset(word_1991B6, 0, 30);
-  v2 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * a1;
-  word_19B976 = 0;
-  if ( *(int16_t *)(v2 + 53) <= 0 )
+  memset(modChosen_1991B6, 0, sizeof modChosen_1991B6);
+  chosenArc_19B976 = 0;
+  chosenMods_19B966 = 0;
+  if ( state->weapons[slot] > 0 )
   {
-    word_19B966 = 0;
-  }
-  else
-  {
-    v3 = *(_WORD *)(v2 + 93);
-    v4 = 0;
-    word_19B976 = shipDesignState_1927A8->weaponArcs[a1];
-    word_19B966 = v3;
-    for ( i = 1; i < dword_1975C4->unknown8 && !v4; ++i )
+    chosenArc_19B976 = state->weaponArcs[slot];
+    chosenMods_19B966 = state->weaponMods[slot] & 0x7FFE;
+    for ( i = 1; i < scrollList_1975C4->count; ++i )
+      if ( weaponList_192694[i].weapon == state->weapons[slot] )
+        break;
+    if ( i < scrollList_1975C4->count )
     {
-      v10 = ((int)(intptr_t)shipDesignState_1927A8) + 2 * a1;
-      if ( dword_192694[i].unknown0 == *(_WORD *)(v10 + 53) )
-      {
-        v4 = 1;
-        word_19B972 = i;
-        dword_1975C4->unknown12 = i;
-        sub_68177();
-      }
+      chosenRow_19B972 = i;
+      scrollList_1975C4->first = i;
+      ScrollToChosenWeapon_68177();
     }
-    if ( !v4 )
-      word_19B972 = -1;
-    if ( IsBeamWeapon_6EDAE(shipDesignState_1927A8->weapons[a1]) )
-      word_19B978 = WordArrayIndexOf_C5AA7(shipDesignState_1927A8->weaponAmmo[a1], (int)v8, 5u);
     else
-      word_19B978 = 1;
-  }
-  v6 = 1;
-  while ( 1 )
-  {
-    if ( ((word_19B966 >> v6) & 1) != 0 )
-      word_1991B6[v6] = 1;
-    if ( ++v6 >= 15 )
     {
-      word_19B966 = 0;
-      v7 = 1;
-      while ( 1 )
-      {
-        if ( word_1991B6[v7] == 1 )
-          word_19B966 |= 1 << v7;
-        if ( ++v7 >= 15 )
-          return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
-      }
+      chosenRow_19B972 = -1;
     }
+    chosenAmmo_19B978 = 1;
+    if ( IsMissileWeapon_6EDAE(state->weapons[slot]) )
+      chosenAmmo_19B978 = WordArrayIndexOf_C5AA7(state->weaponAmmo[slot], (int)(intptr_t)ammoChoices, 5);
   }
+  for ( i = 1; i < 15; ++i )
+    modChosen_1991B6[i] = chosenMods_19B966 >> i & 1;
 }
 
 
 //----- (00068177) --------------------------------------------------------
-int sub_68177()
+void ScrollToChosenWeapon_68177(void)
 {
-  int16_t *v0; // ebx
-  int16_t v1; // eax
-  int v2; // edx
-  _WORD *v3; // ebx
-  int16_t v4; // eax
-  int result; // eax
+  type_scroll_list *list = scrollList_1975C4;
 
-  v0 = (int16_t *)dword_1975C4;
-  if ( dword_1975C4->unknown8 >= 10 )
+  if ( list->count < 10 )
   {
-    v1 = (1200 / dword_1975C4->unknown8 + 9) / 10;
-    if ( dword_1975C4->unknown12 + dword_1975C4->unknown10 <= dword_1975C4->unknown8 )
-    {
-      v2 = dword_1975C4->unknown10;
-      dword_1975C4->unknown0 = dword_1975C4->unknown14 - v1 * word_19B972;
-      if ( *v0 < v2 * v1 )
-        *v0 = v0[5] * v1;
-      if ( (uint16_t)dword_1975C4->unknown0 > (uint16_t)dword_1975C4->unknown14 )
-        dword_1975C4->unknown0 = dword_1975C4->unknown14;
-      if ( dword_1975C4->unknown0 < 0 )
-        dword_1975C4->unknown0 = 0;
-    }
-    else
-    {
-      dword_1975C4->unknown0 = dword_1975C4->unknown10 * v1;
-      v0[6] = v0[4] - 10;
-    }
+    list->first = 0;
+    list->thumb = list->length;
   }
   else
   {
-    dword_1975C4->unknown12 = 0;
-    *v0 = v0[7];
+    int16_t rowHeight = (1200 / list->count + 9) / 10;
+
+    if ( list->first + list->visible <= list->count )
+    {
+      list->thumb = list->length - rowHeight * chosenRow_19B972;
+      if ( list->thumb < list->visible * rowHeight )
+        list->thumb = list->visible * rowHeight;
+      if ( (uint16_t)list->thumb > (uint16_t)list->length )
+        list->thumb = list->length;
+      if ( list->thumb < 0 )
+        list->thumb = 0;
+    }
+    else
+    {
+      list->thumb = list->visible * rowHeight;
+      list->first = list->count - 10;
+    }
   }
-  v3 = (_WORD *)dword_1975C4;
-  v4 = dword_1975C4->unknown0 - dword_1975C4->unknown6 / 2;
-  dword_1975C4->unknown0 = v4;
-  if ( (v4 & 0x8000u) != 0 )
-    *v3 = (int16_t)v3[3] / 2;
-  result = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown2 = -1;
-  return result;
+  list->thumb -= list->thumbSize / 2;
+  if ( list->thumb < 0 )
+    list->thumb = list->thumbSize / 2;
+  list->setThumb = -1;
 }
 
 
 //----- (0006825F) --------------------------------------------------------
-char sub_6825F( int16_t a1)
+/* has the mod a button; some of them say only why it cannot be picked */
+bool IsModListed_6825F(int16_t mod)
 {
-  char v1; // dl
+  int state = modStates_19B985[mod];
 
-  v1 = 0;
-  if ( byte_19B985[a1] == 1 || byte_19B985[a1] == -7 || byte_19B985[a1] == -4 || byte_19B985[a1] == -5 )
-    return 1;
-  return v1;
+  return state == 1 || state == -7 || state == -4 || state == -5;
 }
 
 
 //----- (0006828D) --------------------------------------------------------
-void sub_6828D()
+/* which weapons of the list fit into the ship */
+void MarkFittingWeapons_6828D(void)
 {
-  int16_t v0; // dx
-  int16_t v1; // bx
+  type_ship_design_state *state = shipDesignState_1927A8;
+  int i;
 
-  v0 = 1;
-  shipDesignState_1927A8->listAvailable[0] = 1;
-  while ( 1 )
+  state->listAvailable[0] = 1;
+  for ( i = 1; i < 40; ++i )
   {
-    v1 = dword_192694[v0].unknown0;
-    shipDesignState_1927A8->listAvailable[v0] = 0;
-    if ( v1 > -1
-      && players_197F98[currentPlayer_19999C].techs[weaponTypes_17F803[v1].tech] == 3
-      && sub_6831F(v1, v0, v0) <= shipDesignState_1927A8->space )
-    {
-      shipDesignState_1927A8->listAvailable[v0] = 1;
-    }
-    if ( ++v0 >= 40 )
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D37 je epilog funkce */
+    int weapon = weaponList_192694[i].weapon;
+
+    state->listAvailable[i] = weapon > -1 && players_197F98[currentPlayer_19999C].techs[weaponTypes_17F803[weapon].tech] == 3
+                              && GetUsedSpaceWithWeapon_6831F(weapon) <= state->space;
   }
 }
 
 
 //----- (0006831F) --------------------------------------------------------
-int16_t sub_6831F( int16_t a1, int16_t a2, int16_t a3)
+/* the used space with the weapon in the open slot */
+int16_t GetUsedSpaceWithWeapon_6831F(int16_t weapon)
 {
-  int v3; // ecx
-  char v4; // bl
-  int16_t v5; // ax
-  char v6; // bl
-  int16_t v7; // ax
-  int16_t v8; // dx
-  int16_t v9; // ax
-  char v10; // bl
-  int16_t v11; // ax
-  int16_t result; // ax
+  const type_ship_design_state *state = shipDesignState_1927A8;
+  const type_weapon_type *type = &weaponTypes_17F803[weapon];
+  int16_t level = TechLevel_6E70A(currentPlayer_19999C, type->tech);
+  int8_t kind = sub_6F11C(type->tech);
+  int16_t space = state->usedSpace + ReduceSpaceByLevel_6E60E(type->space, level, kind);
 
-  if ( a1 > 0 )
-  {
-    v3 = a1;
-    if ( IsBeamWeapon_6EDAE(a1) )
-    {
-      v4 = sub_6F11C(weaponTypes_17F803[v3].tech);
-      v5 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v3].tech);   /* wave 182: result was dropped */
-      a3 = ReduceSpaceByLevel_6E60E(weaponTypes_17F803[v3].space, v5, v4);
-      v6 = sub_6F11C(weaponTypes_17F803[v3].tech);
-      v7 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v3].tech);   /* wave 182: result was dropped */
-      v8 = v7;
-      v9 = sub_6F1CC(2u);
-      a2 = ReduceSpaceByLevel_6E60E(v9, v8, v6);
-    }
-    else
-    {
-      v10 = sub_6F11C(weaponTypes_17F803[v3].tech);
-      v11 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v3].tech);   /* wave 182: result was dropped */
-      a3 = ReduceSpaceByLevel_6E60E(weaponTypes_17F803[v3].space, v11, v10);
-      a2 = 0;
-    }
-  }
-  result = a2 + a3 + *(_WORD *)((uint8_t*)shipDesignState_1927A8 + 237);
-  if ( designSlot_199856 > -1 && shipDesignState_1927A8->weapons[designSlot_199856] > 0 )
-    result -= *(_WORD *)((uint8_t*)shipDesignState_1927A8 + 4 * designSlot_199856 + 141);
-  return result;
+  if ( IsMissileWeapon_6EDAE(weapon) )
+    space += ReduceSpaceByLevel_6E60E(GetAmmoSpace_6F1CC(2), level, kind);
+  if ( designSlot_199856 > -1 && state->weapons[designSlot_199856] > 0 )
+    space -= state->weaponSpaces[designSlot_199856];
+  return space;
 }
 
 
 //----- (00068413) --------------------------------------------------------
-void sub_68413()
+/* the known special devices; the ones in other slots are marked as taken */
+void ListSpecials_68413(void)
 {
-  int16_t v0; // edx
-  int v1; // eax
-  int16_t v2; // bx
-  type_rec_1975C4 *v3; // eax
-  type_ship_design_state *v4; // edi
-  int16_t v5; // cx
-  int16_t i; // dx
-  int16_t v7; // cx
-  int v8; // esi
-  char v9; // di
-  int16_t v10; // ax
-  int16_t v11; // bx
-  int v12; // eax
+  type_ship_design_state *state = shipDesignState_1927A8;
+  int i, j;
 
-  memset(shipDesignState_1927A8->listAvailable, 0, sizeof shipDesignState_1927A8->listAvailable);
-  v0 = 0;
-  do
+  memset(state->listAvailable, 0, sizeof state->listAvailable);
+  for ( i = 0; i < 40; ++i )
   {
-    v1 = v0++;
-    word_18B0E0[v1] = -1;
-    word_18B090[v1] = 0;
+    listItems_18B0E0[i] = -1;
+    listTaken_18B090[i] = 0;
   }
-  while ( v0 < 40 );
-  word_18B0E0[0] = 0;
-  v2 = 0;
-  dword_1975C4->unknown8 = 1;
-  while ( v2 < 39 )
+  listItems_18B0E0[0] = 0;
+  scrollList_1975C4->count = 1;
+  for ( i = 0; i < 39 && scrollList_1975C4->count < 40; ++i )
+    if ( players_197F98[currentPlayer_19999C].techs[specialDevices_17EEE0[i].tech] == 3 )
+      listItems_18B0E0[scrollList_1975C4->count++] = i;
+  if ( designSlot_199856 <= -1 )
+    return;
+  for ( i = 0; i < 8; ++i )
   {
-    v3 = dword_1975C4;
-    if ( dword_1975C4->unknown8 >= 40 )
-      break;
-    if ( *(specialDevices_17EEE0[v2].tech + (uint8_t *)&players_197F98[currentPlayer_19999C] + 279) == 3 )
-    {
-      word_18B0E0[dword_1975C4->unknown8] = v2;
-      if ( ++v3->unknown8 >= 40 )
-        break;
-    }
-    ++v2;
-  }
-  v4 = shipDesignState_1927A8;
-  v5 = 0;
-  while ( 1 )
-  {
-    if ( shipDesignState_1927A8->specials[v5] > 0 )
-    {
-      for ( i = 0; i < dword_1975C4->unknown8; ++i )
-      {
-        if ( v4->specials[v5] == word_18B0E0[i]
-          && designSlot_199856 > -1
-          && v4->specials[designSlot_199856] != word_18B0E0[i] )
-        {
-          word_18B090[i] = 1;
-        }
-      }
-    }
-    if ( ++v5 >= 8 )
-    {
-      v7 = 1;
-      v8 = 0;
-      while ( v7 < dword_1975C4->unknown8 )
-      {
-        v9 = sub_6F11C(specialDevices_17EEE0[word_18B0E0[v7]].tech);
-        v10 = TechLevel_6E70A(currentPlayer_19999C, specialDevices_17EEE0[word_18B0E0[v7]].tech);   /* wave 182: result was dropped */
-        v11 = ReduceSpaceByLevel_6E60E(
-                specialDevices_17EEE0[word_18B0E0[v7]].space[shipDesignState_1927A8->size],
-                v10,
-                v9);
-        v12 = 2 * designSlot_199856 + ((int)(intptr_t)shipDesignState_1927A8);
-        if ( *(int16_t *)(v12 + 181) > 0 )
-          v11 -= *(_WORD *)(v12 + 213);
-        if ( shipDesignState_1927A8->usedSpace + v11 <= shipDesignState_1927A8->space && !word_18B090[v7] )
-          ++v8;
-        ++v7;
-      }
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
-    }
+    if ( state->specials[i] <= 0 || state->specials[i] == state->specials[designSlot_199856] )
+      continue;
+    for ( j = 0; j < scrollList_1975C4->count; ++j )
+      if ( state->specials[i] == listItems_18B0E0[j] )
+        listTaken_18B090[j] = 1;
   }
 }
 
 
 //----- (00068613) --------------------------------------------------------
-int16_t sub_68613(int16_t a1, _WORD *a2)
+/* is there a device in another slot that cannot be combined with this one */
+bool IsSpecialExcluded_68613(int16_t special, int16_t *other)
 {
-  int16_t i; // bx
-  int16_t j; // cx
-  int16_t v4; // di
-  int16_t v5; // [esp+0h] [ebp-10h]
-  int16_t v6; // [esp+Ch] [ebp-4h]
+  const type_ship_design_state *state = shipDesignState_1927A8;
+  int i, j;
 
-  v5 = a1;   /* wave 181: v5 saved by the prologue (push eax) */
-  v6 = 0;
-  *a2 = 0;
-  for ( i = 0; i < 6 && !v6; ++i )
+  *other = 0;
+  for ( i = 0; i < 6; ++i )
   {
-    if ( specialDevices_17EEE0[v5].excludes[i] > 0 )
+    int excluded = specialDevices_17EEE0[special].excludes[i];
+
+    if ( excluded <= 0 || excluded == state->specials[designSlot_199856] )
+      continue;
+    for ( j = 0; j < 8; ++j )
     {
-      for ( j = 0; j < 8 && !v6; ++j )
+      if ( state->specials[j] == excluded )
       {
-        v4 = shipDesignState_1927A8->specials[j];
-        if ( v4 == specialDevices_17EEE0[v5].excludes[i]
-          && v4 != shipDesignState_1927A8->specials[designSlot_199856] )
-        {
-          v6 = 1;
-          *a2 = v4;
-        }
+        *other = excluded;
+        return true;
       }
     }
   }
-  return v6;   /* wave 184: 686C3 mov eax, [var_8] */
+  return false;
 }
 
 
@@ -2758,315 +1496,207 @@ void PlaceSpecialPopup_686CB(int16_t count)
 {
   int rows = count <= 10 ? count : 10;
 
-  word_19B96A = listCancelButton_192788->height + 16 * rows + 20;
-  word_19B97A = listPopupBottom_19277C->height + listPopupTop_19275C->height + word_19B96A;
-  word_19B974 = listPopupTop_19275C->width;
-  word_19B96C = (640 - word_19B974) / 2;
-  word_19B96E = (440 - word_19B97A) / 2;
+  popupListHeight_19B96A = listCancelButton_192788->height + 16 * rows + 20;
+  popupHeight_19B97A = listPopupBottom_19277C->height + listPopupTop_19275C->height + popupListHeight_19B96A;
+  popupWidth_19B974 = listPopupTop_19275C->width;
+  popupX_19B96C = (640 - popupWidth_19B974) / 2;
+  popupY_19B96E = (440 - popupHeight_19B97A) / 2;
 }
 
 
 //----- (00068755) --------------------------------------------------------
-int16_t sub_68755(void)
+static const char *GetArticle(const char *name)
 {
-  int v1; // eax
-  int v2; // eax
-  int16_t v3; // ax
-  int v4; // ebx
-  int v5; // ecx
-  int v6; // esi
-  int v7; // ecx
-  int v8 = 0; // eax
-  int v9; // ecx
-  int16_t v10; // dx
-  int16_t *v11; // edx
-  uint16_t v12; // edi
-  void *v13; // eax
-  int16_t v14; // si
-  char *v15; // eax
-  uint16_t v16; // eax
-  int16_t v17; // ax
-  int16_t v18; // ax
-  _BOOL1 v19; // al
-  char *v20; // eax
-  char *v21; // eax
-  int16_t v22; // ax
-  int v23; // eax
-  _WORD *v24; // eax
-  type_ship_design_state *v25; // ebx
-  uint8_t *v27; // [esp-Ch] [ebp-7BEh]
-  char *v28; // [esp-8h] [ebp-7BAh]
-  uint8_t *v29; // [esp-4h] [ebp-7B6h]
-  char v30[1332]; // [esp+0h] [ebp-7B2h] BYREF
-  char v31[200]; // [esp+534h] [ebp-27Eh] BYREF
-  char v32[200]; // [esp+5FCh] [ebp-1B6h] BYREF
-  char v33[200]; // [esp+6C4h] [ebp-EEh] BYREF
-  _BYTE v34[120]; // [esp+78Ch] [ebp-26h] BYREF
-  int8_t v36; // [esp+808h] [ebp+56h]
-  int16_t v37; // [esp+80Ch] [ebp+5Ah] BYREF
-  int16_t v38; // [esp+810h] [ebp+5Eh] BYREF
-  uint16_t v39; // [esp+814h] [ebp+62h]
-  uint16_t v40; // [esp+818h] [ebp+66h]
-  int16_t v41; // [esp+81Ch] [ebp+6Ah]
-  char *v42; // [esp+820h] [ebp+6Eh]
-  int16_t v43; // [esp+824h] [ebp+72h] BYREF
-  int16_t v44; // [esp+828h] [ebp+76h]
-  char v45; // [esp+82Ch] [ebp+7Ah]
-  _BOOL1 v46; // [esp+830h] [ebp+7Eh]
-
-  MarkBlock_1112EC((uint8_t*)dword_192EE8);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
-  memset((int)(intptr_t)dword_1975C4, 0, 29);
-  v1 = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown12 = 0;
-  *(_WORD *)v1 = 140;
-  word_19B972 = -1;
-  *(_WORD *)(v1 + 10) = 10;
-  mapAnimFrame_19995E = 0;
-  *(_WORD *)(v1 + 14) = 140;
-  byte_19B995 = 1;
-  *(_BYTE *)(v1 + 24) = 2;
-  *(_BYTE *)(v1 + 26) = 1;
-  SetPageOff_124D41();
-  v2 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v2);
-  CopyOffToBack_124DEC();
-  ResetWindow_128BE7();
-  DisableClipping_12B65C();
-  sub_133237();
-  MarkPaletteChanged_1318D4(0, 255);
-  SetPageOff_124D41();
-  ShadeRectClipped_90006(0, 0, 639, 479);
-  CopyOffToBack_124DEC();
-  sub_68413();
-  v3 = GetScrollThumbPos_A00F1((_WORD *)dword_1975C4);
-  v4 = (int)(intptr_t)dword_1975C4;
-  v45 = 1;
-  v39 = 1;
-  dword_1975C4->unknown6 = v3;
-  v5 = *(int16_t *)(v4 + 14);
-  v6 = (10 * v5 * *(uint8_t *)(v4 + 26) + 90) / *(int16_t *)(v4 + 8) / 10;
-  v7 = v5 - *(int16_t *)(v4 + 6) / 2;
-  v8 = shipDesignState_1927A8->listFirst;
-  *(_WORD *)(v4 + 12) = v8;
-  v9 = v7 - v8 * v6;
-  *(_WORD *)v4 = v9;
-  v10 = *(_WORD *)(v4 + 8);
-  *(_WORD *)(v4 + 2) = v9;
-  *(_WORD *)(v4 + 4) = v9;
-  PlaceSpecialPopup_686CB(v10);
-  AssignAutoFunction_1191CA(sub_65853, 3);
-  ClearFields_11C2F0();
-  v11 = &v38;
-  v12 = 0;
-  LOWORD(v13) = sub_65288(&v37, &v38);
-  byte_19B994 = 0;
-  while ( !v12 )
-  {
-    v14 = GetInput_1171AB(v9);
-    v15 = GetHoverField_114177();
-    v44 = v12;
-    word_19B97C = -1;
-    v42 = v15;
-    while ( 1 )
-    {
-      v23 = dword_1975C4->unknown8 >= 10 ? 10 : dword_1975C4->unknown8;
-      if ( v44 >= v23 || v12 )
-        break;
-      v9 = (int16_t)(dword_1975C4->unknown12 + v44);
-      if ( (int16_t)v42 == word_192738[v44] )
-        word_19B97C = v44;
-      if ( v14 == word_192738[v44] )
-      {
-        if ( (_WORD)v9 )
-        {
-          v16 = sub_68613(word_18B0E0[(int16_t)v9], &v43);   /* wave 184: the result was dropped */
-          v40 = v16;
-          v41 = sub_66742();
-          if ( word_18B0E0[(int16_t)v9] != 4 )
-          {
-            v36 = sub_6F11C(specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].tech);
-            v17 = specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].tech;
-            v18 = TechLevel_6E70A(currentPlayer_19999C, v17);   /* wave 182: result was dropped */
-            ReduceSpaceByLevel_6E60E(
-              specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].space[shipDesignState_1927A8->size],
-              v18,
-              v36);
-          }
-          v19 = v41 < 8 && !v40;
-          v4 = 2 * (int16_t)v9;
-          v46 = v19;
-          if ( *(int16_t *)((char *)word_18B090 + v4)
-            && shipDesignState_1927A8->specials[designSlot_199856] != word_18B0E0[(int16_t)v9] )
-          {
-            CopyHString_8F6DF(0x41u, v33);
-            sprintf(v34, v33, (_UNKNOWN *)(intptr_t)specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].name);
-LABEL_20:
-            v39 = 1;
-            sub_77433(v34);
-            goto LABEL_37;
-          }
-          if ( v46 )
-          {
-            v4 = (int)(intptr_t)shipDesignState_1927A8;
-            word_19B972 = v9;
-            v12 = 1;
-            shipDesignState_1927A8->specials[designSlot_199856] = word_18B0E0[(int16_t)v9];
-          }
-          else if ( v40 )
-          {
-            v4 = 2 * (int16_t)v9;
-            if ( !strcmp(
-                    (_UNKNOWN *)(intptr_t)specialDevices_17EEE0[*(int16_t *)((char *)word_18B0E0 + v4)].name,
-                    (_UNKNOWN *)(intptr_t)specialDevices_17EEE0[v43].name) )
-            {
-              CopyHString_8F6DF(0x42u, v32);
-              sprintf(v34, v32, (_UNKNOWN *)(intptr_t)specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].name);
-            }
-            else
-            {
-              CopyHString_8F6DF(0x43u, v31);
-              v29 = (uint8_t *)(intptr_t)specialDevices_17EEE0[word_18B0E0[(int16_t)v9]].name;
-              if ( sub_8F8DC(*v29) )
-                v20 = aAn_0;
-              else
-                v20 = aA_2;
-              v28 = v20;
-              v27 = (uint8_t *)(intptr_t)specialDevices_17EEE0[v43].name;
-              if ( sub_8F8DC(*v27) )
-                v21 = aAn_0;
-              else
-                v21 = aA_2;
-              sprintf(v34, v31, v21, v27, v28, v29);
-            }
-            goto LABEL_20;
-          }
-        }
-        else
-        {
-          v4 = designSlot_199856;
-          if ( shipDesignState_1927A8->specials[designSlot_199856] > 0 )
-            RemoveDesignSpecial_6B3B4(designSlot_199856);
-          v12 = 1;
-        }
-      }
-      else if ( v14 == -word_192738[v44] )
-      {
-        v22 = word_18B0E0[(int16_t)v9];
-        if ( v22 <= 0 )
-        {
-          ShowHelpPage_A59A1(691);   /* 68BE9 mov eax, 2B3h */
-        }
-        else
-        {
-          v4 = 47 * v22;
-          GetHelpEntryTitle_6FBEA(v30, specialDevices_17EEE0[v22].tech);
-          ShowTitledMessage_A5EB2(specialDevices_17EEE0[v22].name, (int)v30);
-        }
-      }
-LABEL_37:
-      ++v44;
-    }
-    if ( v14 == word_199862 )
-    {
-      ScrollBarDown_A01C6((int16_t *)dword_1975C4);
-      byte_19B994 = 0;
-    }
-    if ( v14 == word_199850 )
-    {
-      ScrollBarUp_A015D((int16_t *)dword_1975C4);
-      byte_19B994 = 0;
-    }
-    if ( v14 == v38 || v14 == v37 )
-    {
-      v12 = 1;
-    }
-    else if ( v14 == -v38 || v14 == -v37 )
-    {
-      ShowHelpPage_A59A1(v14 == -v38 ? 689 : 687);   /* 68C72 2B1h / 68C83 2AFh */
-    }
-    ClearFields_11C2F0();
-    v11 = &v38;
-    LOWORD(v13) = sub_65288(&v37, &v38);
-    if ( !v12 && !v39 && v45 )
-    {
-      v13 = sub_67E50();
-      v45 = 0;
-    }
-    if ( !v12 )
-    {
-      SetPageOff_124D41();
-      sub_65853();
-      if ( v39 )
-        v39 = v12;
-      else
-        v13 = (void *)TogglePagesWithAudio_1077D(0);
-    }
-  }
-  v24 = (_WORD *)dword_1975C4;
-  v25 = shipDesignState_1927A8;
-  LOBYTE(v11) = *((uint8_t*)dword_1975C4 + 12);
-  shipDesignState_1927A8->listFirst = (_BYTE)v11;
-  v25->listThumb = *v24;
-  dword_1975C4 = 0;
-  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
-  currentScreen_199A08 = 3;
-  UpdateDesign_6E8DA(currentPlayer_19999C);
-  return ClearFields_11C2F0();
+  return sub_8F8DC((uint8_t)*name) ? aAn_0 : aA_2;
 }
-// 689E6: conditional instruction was optimized away because cx.2!=0
 
-
-//----- (00068D3D) --------------------------------------------------------
-int sub_68D3D( int16_t a1, _WORD *a2, int16_t *a3, int16_t a4)
+/* a click on a row of the list of specials; false = the popup stays, *refused = with a message */
+static bool TakeSpecial(int row, bool *refused)
 {
-  int16_t v6; // dx
-  int v8; // eax
-  int16_t v9; // di
-  int result; // eax
-  int16_t v11; // ax
-  char v12; // cl
-  int16_t v13; // ax
-  int16_t v14; // [esp+0h] [ebp-4h]
+  type_ship_design_state *state = shipDesignState_1927A8;
+  int item = listItems_18B0E0[row];
+  const char *name, *otherName;
+  char message[120], format[200];
+  int16_t other;
+  bool excluded;
 
-  v6 = word_18B0E0[a1];
-  v8 = shipDesignState_1927A8->size;
-  a4 = specialDevices_17EEE0[v6].cost[v8];
-  v14 = a4;
-  v9 = specialDevices_17EEE0[v6].space[v8];
-  if ( v6 == 4 )
+  if ( !row )
   {
-    result = v14;
-    *a2 = v14;
-    *a3 = v9;
+    if ( state->specials[designSlot_199856] > 0 )
+      RemoveDesignSpecial_6B3B4(designSlot_199856);
+    return true;
+  }
+  name = TEXT32(specialDevices_17EEE0[item].name);
+  excluded = IsSpecialExcluded_68613(item, &other);
+  if ( listTaken_18B090[row] && state->specials[designSlot_199856] != item )
+  {
+    CopyHString_8F6DF(65, format);
+    sprintf(message, format, name);
+  }
+  else if ( excluded )
+  {
+    otherName = TEXT32(specialDevices_17EEE0[other].name);
+    if ( !strcmp(name, otherName) )
+    {
+      CopyHString_8F6DF(66, format);
+      sprintf(message, format, name);
+    }
+    else
+    {
+      CopyHString_8F6DF(67, format);
+      sprintf(message, format, GetArticle(otherName), otherName, GetArticle(name), name);
+    }
   }
   else
   {
-    v11 = TechLevel_6E70A(currentPlayer_19999C, specialDevices_17EEE0[v6].tech);   /* wave 182: result was dropped */
-    *a2 = ReduceCostByLevel_6B519(v14, v11);   /* 68DA0 movsx eax, word ptr [var_4] */
-    v12 = sub_6F11C(specialDevices_17EEE0[v6].tech);
-    v13 = TechLevel_6E70A(currentPlayer_19999C, specialDevices_17EEE0[v6].tech);   /* wave 182: result was dropped */
-    result = ReduceSpaceByLevel_6E60E(v9, v13, v12);
-    *a3 = result;
+    if ( CountTakenSpecials_66742() >= 8 )
+      return false;
+    chosenRow_19B972 = row;
+    state->specials[designSlot_199856] = item;
+    return true;
   }
-  return result;
+  *refused = true;
+  sub_77433(message);
+  return false;
+}
+
+/* the popup with the list of special devices */
+void ChooseSpecial_68755(void)
+{
+  int16_t cancelField, screenField;
+  type_scroll_list *list;
+  bool done = false;
+  bool redrawDesign = true;
+  bool skipPage = true;
+  int rowHeight, i;
+
+  OpenScrollList();
+  list = scrollList_1975C4;
+  chosenRow_19B972 = -1;
+  mapAnimFrame_19995E = 0;
+  blinkStep_19B995 = 1;
+  list->thumb = 140;
+  list->visible = 10;
+  list->length = 140;
+  list->unknown24 = 2;
+  list->step = 1;
+  ShowDesignUnderPopup();
+  ShadeDesignUnderPopup();
+  ListSpecials_68413();
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  rowHeight = (10 * list->length * list->step + 90) / list->count / 10;
+  list->first = shipDesignState_1927A8->listFirst;
+  list->thumb = list->length - list->thumbSize / 2 - list->first * rowHeight;
+  list->setThumb = list->thumb;
+  list->dragStart = list->thumb;
+  PlaceSpecialPopup_686CB(list->count);
+  AssignAutoFunction_1191CA(DrawSpecialPopup_65853, 3);
+  ClearFields_11C2F0();
+  AddSpecialListFields_65288(&cancelField, &screenField);
+  blinkTimer_19B994 = 0;
+  while ( !done )
+  {
+    int16_t input = GetInput_1171AB();
+    int16_t hover = GetHoverField_114177();
+
+    hoverRow_19B97C = -1;
+    for ( i = 0; i < CountShownRows() && !done; ++i )
+    {
+      int row = list->first + i;
+
+      if ( hover == listFields_192738[i] )
+        hoverRow_19B97C = i;
+      if ( input == listFields_192738[i] )
+      {
+        done = TakeSpecial(row, &skipPage);
+      }
+      else if ( input == -listFields_192738[i] )
+      {
+        int item = listItems_18B0E0[row];
+        char text[1332];
+
+        if ( item <= 0 )
+        {
+          ShowHelpPage_A59A1(691);
+        }
+        else
+        {
+          GetHelpEntryTitle_6FBEA(text, specialDevices_17EEE0[item].tech);
+          ShowTitledMessage_A5EB2(specialDevices_17EEE0[item].name, text);
+        }
+      }
+    }
+    if ( input == specialsUpField_199862 )
+    {
+      ScrollListUp_A01C6(list);
+      blinkTimer_19B994 = 0;
+    }
+    if ( input == specialsDownField_199850 )
+    {
+      ScrollListDown_A015D(list);
+      blinkTimer_19B994 = 0;
+    }
+    if ( input == screenField || input == cancelField )
+      done = true;
+    else if ( input == -screenField )
+      ShowHelpPage_A59A1(689);
+    else if ( input == -cancelField )
+      ShowHelpPage_A59A1(687);
+    ClearFields_11C2F0();
+    AddSpecialListFields_65288(&cancelField, &screenField);
+    if ( done )
+      break;
+    if ( !skipPage && redrawDesign )
+    {
+      RedrawDesignUnderPopup_67E50();
+      redrawDesign = false;
+    }
+    SetPageOff_124D41();
+    DrawSpecialPopup_65853();
+    if ( skipPage )
+      skipPage = false;
+    else
+      TogglePagesWithAudio_1077D(0);
+  }
+  shipDesignState_1927A8->listFirst = list->first;
+  shipDesignState_1927A8->listThumb = list->thumb;
+  scrollList_1975C4 = 0;
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
+  currentScreen_199A08 = 3;
+  UpdateDesign_6E8DA(currentPlayer_19999C);
+  ClearFields_11C2F0();
+}
+
+
+//----- (00068D3D) --------------------------------------------------------
+void GetSpecialCostAndSpace_68D3D(int16_t row, int16_t *cost, int16_t *space)
+{
+  int item = listItems_18B0E0[row];
+  const type_special_device *device = &specialDevices_17EEE0[item];
+  int size = shipDesignState_1927A8->size;
+
+  *cost = device->cost[size];
+  *space = device->space[size];
+  if ( item != 4 )
+  {
+    int16_t level = TechLevel_6E70A(currentPlayer_19999C, device->tech);
+
+    *cost = ReduceCostByLevel_6B519(*cost, level);
+    *space = ReduceSpaceByLevel_6E60E(*space, level, sub_6F11C(device->tech));
+  }
 }
 
 
 //----- (00068DE3) --------------------------------------------------------
-int16_t sub_68DE3( int16_t a1)
+int16_t FindListedWeapon_68DE3(int16_t weapon)
 {
-  int16_t i; // ax
-  int v4; // ecx - the index found
+  int i;
 
-  v4 = -1;
-  if ( dword_1975C4->unknown8 > 1 && a1 > -1 )
-  {
-    for ( i = 0; i < dword_1975C4->unknown8 && v4 == -1; ++i )
-      if ( a1 == (int16_t)dword_192694[i].unknown0 )
-        v4 = i;   /* wave 184: 68E24 mov ecx, eax */
-  }
-  return v4;   /* wave 184: 68E39 mov eax, ecx */
+  if ( scrollList_1975C4->count > 1 && weapon > -1 )
+    for ( i = 0; i < scrollList_1975C4->count; ++i )
+      if ( weapon == weaponList_192694[i].weapon )
+        return i;
+  return -1;
 }
 
 
@@ -3074,7 +1704,6 @@ int16_t sub_68DE3( int16_t a1)
 /* puts the chosen weapon (row of the list, 0 = none) into a slot of the design; *done = the popup closes */
 void AcceptDesignWeapon_68E78(int16_t *done, int16_t row, int16_t slot)
 {
-  static const int16_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649F3
   type_ship_design_state *design = shipDesignState_1927A8;
 
   if ( row == 0 )
@@ -3094,19 +1723,19 @@ void AcceptDesignWeapon_68E78(int16_t *done, int16_t row, int16_t slot)
 
     if ( !(uint16_t)ValidateWeaponArc_691A3(message) )
     {
-      ShowMessage_77423((int)message);
+      ShowMessage_77423(message);
       return;
     }
     if ( row <= -1 )
       return;
-    design->weapons[slot] = sub_69529(row);
+    design->weapons[slot] = GetListedWeapon_69529(row);
     design->weaponCounts[slot] = 1;
-    sub_67F5C(&design->weaponMods[slot]);
-    design->weaponArcs[slot] = word_19B976;
-    design->weaponAmmo[slot] = IsBeamWeapon_6EDAE(design->weapons[slot]) ? ammoChoices[word_19B978] : 0;
-    design->weaponSpaces[slot] = CalcWeaponDamage_6EE8E(currentPlayer_19999C, design->weapons[slot], design->weaponCounts[slot],
+    design->weaponMods[slot] = GetChosenMods_67F5C();
+    design->weaponArcs[slot] = chosenArc_19B976;
+    design->weaponAmmo[slot] = IsMissileWeapon_6EDAE(design->weapons[slot]) ? ammoChoices[chosenAmmo_19B978] : 0;
+    design->weaponSpaces[slot] = GetWeaponSpace_6EE8E(currentPlayer_19999C, design->weapons[slot], design->weaponCounts[slot],
                                                         design->weaponArcs[slot], design->weaponAmmo[slot], design->weaponMods[slot]);
-    design->weaponCosts[slot] = sub_6EC74(design->weapons[slot], design->weaponCounts[slot], design->weaponArcs[slot],
+    design->weaponCosts[slot] = GetWeaponCost_6EC74(design->weapons[slot], design->weaponCounts[slot], design->weaponArcs[slot],
                                           design->weaponAmmo[slot], design->weaponMods[slot]);
     newSpace = design->weaponSpaces[slot];
     if ( hadWeapon && newSpace > 0 )   /* as many as fit into the space of the old weapon */
@@ -3127,654 +1756,389 @@ void AcceptDesignWeapon_68E78(int16_t *done, int16_t row, int16_t slot)
 
 
 //----- (0006908A) --------------------------------------------------------
-void sub_6908A(int a1)
+/* 1 = the mod can be picked, below zero = why not (see ShowModRefused) */
+void ListWeaponMods_6908A(char *states)
 {
-  int v2; // edi
-  int16_t v3; // bx
-  _BYTE *v4; // edx
-  int16_t v5; // ax
-  int16_t v6; // [esp+4h] [ebp-10h]
-  int16_t v7; // [esp+Ch] [ebp-8h]
+  const type_player *player = &players_197F98[currentPlayer_19999C];
+  const type_weapon_type *weapon;
+  int i;
 
-  memset(a1, 0, 15);
-  v2 = 0;
-  if ( word_19B972 > -1 )
+  memset(states, 0, 15);
+  if ( chosenRow_19B972 <= -1 )
+    return;
+  weapon = &weaponTypes_17F803[weaponList_192694[chosenRow_19B972].weapon];
+  for ( i = 1; i < 15; ++i )
   {
-    v6 = dword_192694[word_19B972].unknown0;
-    v3 = 1;
-    v7 = weaponTypes_17F803[v6].tech;
-    do
-    {
-      if ( v3 == 13 )
-      {
-        if ( weaponTypes_17F803[v6].type == 1 && players_197F98[currentPlayer_19999C].techs[59] == 3 )
-        {
-          ++v2;
-          sub_66870(13);
-          *(_BYTE *)(a1 + 13) = 1;
-        }
-        else
-        {
-          *(_BYTE *)(a1 + 13) = -3;
-        }
-      }
-      else if ( ((weaponTypes_17F803[v6].flags >> v3) & 1) != 0 )
-      {
-        v5 = CountKnownTechPrereqs_6D048(currentPlayer_19999C, v7);   /* wave 182: result was dropped */
-        v4 = (_BYTE *)(a1 + v3);
-        if ( v5 < weaponMods_17FD0F[v3].unknown5 )
-        {
-          *v4 = -6;
-        }
-        else
-        {
-          sub_66870(v3);
-          ++v2;
-          *v4 = 1;
-        }
-      }
-      else
-      {
-        *(_BYTE *)(a1 + v3) = -2;
-      }
-      ++v3;
-    }
-    while ( v3 < 15 );
+    if ( i == 13 )
+      states[i] = weapon->type == 1 && player->techs[59] == 3 ? 1 : -3;
+    else if ( !(weapon->flags >> i & 1) )
+      states[i] = -2;
+    else
+      states[i] = CountKnownTechPrereqs_6D048(currentPlayer_19999C, weapon->tech) < weaponMods_17FD0B[i].level ? -6 : 1;
   }
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
 }
 
 
 //----- (000691A3) --------------------------------------------------------
-int16_t ValidateWeaponArc_691A3(char *a1)
+/* 0 = no arc for a beam, *message tells it */
+int16_t ValidateWeaponArc_691A3(char *message)
 {
-  int16_t v2; // edx
-  int16_t v3; // ax
+  int16_t valid = 1;
 
-  *a1 = 0;
-  v2 = 1;
-  if ( word_19B972 > -1 )
+  *message = 0;
+  if ( chosenRow_19B972 > -1 && !GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon) && chosenArc_19B976 == -1 )
   {
-    v3 = sub_69529(word_19B972);
-    if ( !GetWeaponType_6EFEB(v3) && word_19B976 == -1 )
-    {
-      v2 = 0;
-      strcpy(a1, GetHString_7A990(0x44u));
-    }
+    valid = 0;
+    strcpy(message, GetHString_7A990(68));
   }
-  if ( word_19B972 < 0 || word_19B972 > dword_1975C4->unknown8 )
-    word_19B972 = 0;
-  return v2;
+  if ( chosenRow_19B972 < 0 || chosenRow_19B972 > scrollList_1975C4->count )
+    chosenRow_19B972 = 0;
+  return valid;
 }
 
 
 //----- (0006921B) --------------------------------------------------------
-void TryAddDesignWeapon_6921B( int16_t a1)
+static bool IsWeaponKindShown(int weapon)
 {
-  type_rec_192694 *v2; // edx
-  type_ship_design_state *v3; // eax
-  int16_t v4; // bx
-  int16_t v5; // ax
-  char v6; // cl
-  _BOOL1 v7; // zf
-  int16_t v8; // ax
-  type_rec_1975C4 *v9; // ecx
-  type_rec_192694 *v10; // edx
-  int v11; // edx
-  int16_t v12; // si
-  int16_t v13; // di
-  int v14; // ecx
-  char v15; // bl
-  int16_t v16; // ax
-  char v17; // bl
-  int16_t v18; // ax
-  int16_t v19; // dx
-  int16_t v20; // ax
-  int16_t v21; // dx
-  char v22; // bl
-  int16_t v23; // ax
-  int16_t v24; // bx
-  int16_t v25; // [esp+4h] [ebp-10h]
-  int16_t v26; // [esp+8h] [ebp-Ch]
-
-  memset(shipDesignState_1927A8->listAvailable, 0, sizeof shipDesignState_1927A8->listAvailable);
-  memset((int)(intptr_t)dword_192694, -1, 240);
-  v2 = dword_192694;
-  dword_192694->unknown0 = 0;
-  v3 = shipDesignState_1927A8;
-  *(_DWORD *)((uint8_t*)v2 + 2) = 99999;
-  v3->listAvailable[0] = 1;
-  v4 = 1;
-  dword_1975C4->unknown8 = 1;
-  while ( 1 )
+  switch ( GetWeaponType_6EFEB(weapon) )
   {
-    if ( v4 >= 40 )
-    {
-LABEL_26:
-      sub_68177();
-      v12 = 1;
-      v13 = 0;
-      while ( v12 < dword_1975C4->unknown8 )
-      {
-        v14 = (int16_t)dword_192694[v12].unknown0;
-        if ( IsBeamWeapon_6EDAE(dword_192694[v12].unknown0) )
-        {
-          v15 = sub_6F11C(weaponTypes_17F803[v14].tech);
-          v16 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v14].tech);   /* wave 182: result was dropped */
-          v25 = ReduceSpaceByLevel_6E60E(weaponTypes_17F803[v14].space, v16, v15);
-          v17 = sub_6F11C(weaponTypes_17F803[v14].tech);
-          v18 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v14].tech);   /* wave 182: result was dropped */
-          v19 = v18;
-          v20 = sub_6F1CC(2u);
-          v21 = ReduceSpaceByLevel_6E60E(v20, v19, v17);
-        }
-        else
-        {
-          v22 = sub_6F11C(weaponTypes_17F803[v14].tech);
-          v23 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[v14].tech);   /* wave 182: result was dropped */
-          v25 = ReduceSpaceByLevel_6E60E(weaponTypes_17F803[v14].space, v23, v22);
-          v21 = 0;
-        }
-        v24 = v21 + v25 + *(_WORD *)((uint8_t*)shipDesignState_1927A8 + 237);
-        if ( shipDesignState_1927A8->weapons[designSlot_199856] > 0 )
-          v24 -= *(_WORD *)((uint8_t*)shipDesignState_1927A8 + 4 * designSlot_199856 + 141);
-        if ( v24 <= shipDesignState_1927A8->space )
-          ++v13;
-        ++v12;
-      }
-      if ( !v13 )
-        strcpy((char *)&textBuffer_18FF78, GetHString_7A990(0x45u));
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x66268 je epilog funkce */
-    }
-    shipDesignState_1927A8->listAvailable[v4] = 0;
-    v26 = weaponTypes_17F803[v4].tech;
-    if ( players_197F98[a1].techs[v26] == 3 )
-      break;
-LABEL_24:
-    ++v4;
+    case 0:
+      return showBeams_181750 != 0;
+    case 1:
+    case 2:
+      return showMissiles_181751 != 0;
+    case 3:
+      return showBombs_181752 != 0;
+    case 4:
+    case 5:
+      return showSpecials_181753 && !(weaponTypes_17F803[weapon].number == 39 && HasOtherWeapon39_666F5());
+    default:
+      return false;
   }
-  if ( v4 <= -1 )
-  {
-LABEL_23:
-    if ( dword_1975C4->unknown8 >= 40 )
-      goto LABEL_26;
-    goto LABEL_24;
-  }
-  v5 = GetWeaponType_6EFEB(v4);
-  v6 = 0;
-  if ( v5 )
-  {
-    if ( (uint16_t)v5 <= 2u )
-    {
-      v7 = byte_181751 == 0;
-    }
-    else
-    {
-      if ( (uint16_t)v5 > 3u )
-      {
-        if ( (uint16_t)v5 > 5u || !byte_181753 || weaponTypes_17F803[v4].unknown8 == 39 && sub_666F5() )
-        {
-LABEL_18:
-          if ( v6 )
-          {
-            v8 = techs_17E079[v26].field;
-            v9 = dword_1975C4;
-            v10 = dword_192694;
-            dword_192694[dword_1975C4->unknown8].unknown0 = v4;
-            *(_DWORD *)((uint8_t*)v10 + 6 * v9->unknown8 + 2) = techFields_17D904[v8].cost;
-            v11 = 2 * designSlot_199856 + ((int)(intptr_t)shipDesignState_1927A8);
-            if ( *(int16_t *)(v11 + 53) > 0 && *(int16_t *)(v11 + 53) == v4 )
-              word_19B972 = v9->unknown8;
-            ++dword_1975C4->unknown8;
-          }
-          goto LABEL_23;
-        }
-LABEL_17:
-        v6 = 1;
-        goto LABEL_18;
-      }
-      v7 = byte_181752 == 0;
-    }
-  }
-  else
-  {
-    v7 = byte_181750 == 0;
-  }
-  if ( v7 )
-    goto LABEL_18;
-  goto LABEL_17;
 }
-// 692D5: conditional instruction was optimized away because bx.2<28
+
+/* the known weapons of the kinds that are shown */
+void ListWeapons_6921B(int16_t player)
+{
+  type_ship_design_state *state = shipDesignState_1927A8;
+  int i;
+
+  memset(state->listAvailable, 0, sizeof state->listAvailable);
+  memset(weaponList_192694, -1, 40 * sizeof *weaponList_192694);
+  weaponList_192694[0].weapon = 0;
+  weaponList_192694[0].cost = 99999;
+  state->listAvailable[0] = 1;
+  scrollList_1975C4->count = 1;
+  for ( i = 1; i < 40 && scrollList_1975C4->count < 40; ++i )
+  {
+    int tech = weaponTypes_17F803[i].tech;
+    int row = scrollList_1975C4->count;
+
+    if ( players_197F98[player].techs[tech] != 3 || !IsWeaponKindShown(i) )
+      continue;
+    weaponList_192694[row].weapon = i;
+    weaponList_192694[row].cost = techFields_17D904[techs_17E079[tech].field].cost;
+    if ( state->weapons[designSlot_199856] == i )
+      chosenRow_19B972 = row;
+    ++scrollList_1975C4->count;
+  }
+  ScrollToChosenWeapon_68177();
+  for ( i = 1; i < scrollList_1975C4->count; ++i )
+    if ( GetUsedSpaceWithWeapon_6831F(weaponList_192694[i].weapon) <= state->space )
+      return;
+  strcpy((char *)&textBuffer_18FF78, GetHString_7A990(69));
+}
 
 
 //----- (00069529) --------------------------------------------------------
-int16_t sub_69529( int16_t a1)
+int16_t GetListedWeapon_69529(int16_t row)
 {
-  return dword_192694[a1].unknown0;
+  return weaponList_192694[row].weapon;
 }
 
 
 //----- (0006953B) --------------------------------------------------------
-int sub_6953B( int16_t a1)
+int SetWeaponPopupHelp_6953B(int16_t row)
 {
-  char v1; // dl
+  bool missile = row > -1 && IsMissileWeapon_6EDAE(weaponList_192694[row].weapon);
 
-  v1 = 0;
-  if ( a1 > -1 )
-    v1 = IsBeamWeapon_6EDAE(dword_192694[a1].unknown0);
-  return sub_6F5C1(dword_1975C4->unknown8, word_19B96C, word_19B96E, v1);
+  return sub_6F5C1(scrollList_1975C4->count, popupX_19B96C, popupY_19B96E, missile);
 }
 
 
 //----- (00069583) --------------------------------------------------------
-void ChooseWeaponArc_69583()
+static void SortWeaponList(void)
 {
-  int16_t v1_w; // low word of v1
-  type_rec_1975C4 *v0; // eax
-  int v2; // eax
-  _WORD *v3; // eax
-  int16_t v4; // ax
-  int v5; // ebx
-  int v6; // ecx
-  int16_t v7; // dx
-  int v8; // ebx
-  int64_t v9; // rax
-  int16_t v10; // dx
-  int16_t v11; // si
-  int16_t v12; // bx
-  int v13 = 0; // eax
-  int16_t i; // dx
-  _BOOL2 v15; // bx
-  int16_t v16; // ax
-  uint16_t v17 = 0; // edx
-  int v18 = 0; // eax
-  int16_t j; // ax
-  int16_t v20; // ax
-  int16_t v21; // ax
-  int16_t v22 = 0; // eax
-  int16_t v23; // ax
-  int16_t k; // ax
-  char v25[1332]; // [esp+0h] [ebp-83Eh] BYREF
-  char v26[200]; // [esp+534h] [ebp-30Ah] BYREF
-  char v27[200]; // [esp+5FCh] [ebp-242h] BYREF
-  char v28[200]; // [esp+6C4h] [ebp-17Ah] BYREF
-  char v29[30]; // [esp+78Ch] [ebp-B2h] BYREF
-  char v30[30]; // [esp+7AAh] [ebp-94h] BYREF
-  char v31[30]; // [esp+7C8h] [ebp-76h] BYREF
-  char v32[30]; // [esp+7E6h] [ebp-58h] BYREF
-  int v33; // [esp+804h] [ebp-3Ah]
-  _BYTE v34[100]; // [esp+824h] [ebp-1Ah] BYREF
-  static const uint8_t ammoChoices[5] = { 2, 5, 10, 15, 20 };   // 649FD
-  int v37; // [esp+890h] [ebp+52h]
-  int16_t v38; // [esp+894h] [ebp+56h] BYREF
-  int16_t v39; // [esp+898h] [ebp+5Ah]
-  uint16_t v40; // [esp+89Ch] [ebp+5Eh]
-  char *v41; // [esp+8A0h] [ebp+62h]
-  int16_t v42; // [esp+8A4h] [ebp+66h] BYREF
-  uint16_t v43; // [esp+8A8h] [ebp+6Ah]
-  int16_t v44; // [esp+8ACh] [ebp+6Eh]
-  int v45; // [esp+8B0h] [ebp+72h] BYREF
-  int v46; // [esp+8B4h] [ebp+76h] BYREF
-  int16_t v47; // [esp+8B8h] [ebp+7Ah] BYREF
-  char v48; // [esp+8BCh] [ebp+7Eh]
+  qsort(weaponList_192694, scrollList_1975C4->count, sizeof *weaponList_192694, CompareWeaponCost_69E59);
+}
 
-  strcpy(v29, GetHString_7A990(0x46u));
-  strcpy(v30, GetHString_7A990(0x47u));
-  strcpy(v31, GetHString_7A990(0x48u));
-  strcpy(v32, GetHString_7A990(0x49u));
-  v33 = dword_1791DC;
-  MarkBlock_1112EC((uint8_t*)dword_192EE8);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(dword_192EE8, 29);
-  memset((int)(intptr_t)dword_1975C4, 0, 29);
-  word_19B972 = -1;
-  word_19B976 = 0;
-  mapAnimFrame_19995E = 0;
-  byte_19B995 = 1;
-  byte_19B994 = 0;
-  v0 = dword_1975C4;
-  v1_w = designSlot_199856;
-  dword_1975C4->unknown12 = 0;
-  v0->unknown20[4] = 3;
-  SetPageOff_124D41();
-  v2 = DrawShipDesignScreen_6C6CD();
-  TogglePagesWithAudio_1077D(v2);
-  CopyOffToBack_124DEC();
-  memset(word_18B0E0, 0, sizeof(word_18B0E0));
-  v38 = 0;
-  TryAddDesignWeapon_6921B(currentPlayer_19999C);
-  v48 = 1;
-  if ( dword_1975C4->unknown8 > 1 )
-    qsort((int)(intptr_t)dword_192694, dword_1975C4->unknown8, 6, sub_69E59);   /* vlna 84: komparator z asm */
-  sub_6828D();
-  v3 = (_WORD *)dword_1975C4;
-  dword_1975C4->unknown10 = 10;
-  v3[7] = 120;
-  v4 = GetScrollThumbPos_A00F1(v3);
-  v5 = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown6 = v4;
-  *(_WORD *)(v5 + 2) = -1;
-  v6 = 479;
-  v7 = *(_WORD *)(v5 + 14);
-  *(_BYTE *)(v5 + 26) = 1;
-  word_199972 = 0;
-  *(_WORD *)v5 = v7 - v4 / 2;
-  ResetWindow_128BE7();
-  DisableClipping_12B65C();
-  sub_133237();
-  v8 = 639;
-  MarkPaletteChanged_1318D4(0, 255);
-  SetPageOff_124D41();
-  ShadeRectClipped_90006(0, 0, 639, 479);
-  CopyOffToBack_124DEC();
-  ClearFields_11C2F0();
-  sub_64B94((int)&v42, (int)&v47, 639);
-  HIDWORD(v9) = 1;
-  AssignAutoFunction_1191CA(DrawChooseWeaponArc_65CFA, 1);
-  sub_6667C();
-  sub_67FFC(v1_w);
-  v40 = 1;
-  LODWORD(v9) = sub_6953B(designSlot_199856);
-  while ( 1 )
+/* a click on an arc of a beam or on the ammo of a missile */
+static void ChooseArcOrAmmo(int16_t input)
+{
+  char arcNames[5][30];
+  char message[100], format[200];
+  int type, i;
+
+  if ( chosenRow_19B972 <= -1 )
+    return;
+  for ( i = 0; i < 4; ++i )
+    strcpy(arcNames[i], GetHString_7A990(70 + i));
+  strcpy(arcNames[4], (char *)&dword_1791DC);
+  type = GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon);
+  for ( i = 0; i < 5; ++i )
   {
-    if ( (_WORD)v38 )
+    if ( type == 0 && input == arcFields_1991DE[i] )
     {
-      dword_1975C4 = 0;
-      ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
-      DeactivateAutoFunction_119281();
-      ClearFields_11C2F0();
-      currentScreen_199A08 = 3;
-      return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x68D30 je epilog funkce */
-    }
-    v10 = GetInput_1171AB(v6);
-    v11 = v10;
-    v41 = GetHoverField_114177();
-    if ( v10 == v47 || v10 == v42 )
-    {
-      v38 = 1;
-    }
-    else if ( v10 == -v47 )
-    {
-      ShowHelpPage_A59A1(688);   /* 697D3 mov eax, 2B0h */
-    }
-    if ( word_19B972 > -1 )
-    {
-      v12 = 0;
-      v13 = GetWeaponType_6EFEB(dword_192694[word_19B972].unknown0);
-      v43 = v13;
-      do
+      if ( choiceAllowed_19B980[i] )
       {
-        if ( v43 || v11 != word_1991DE[v12] )
-        {
-          if ( v43 != 1 && v43 != 2 || v11 != word_1991D4[v12] )
-            goto LABEL_24;
-          if ( !byte_19B980[v12] )
-          {
-            CopyHString_8F6DF(0x4Cu, v27);
-            sprintf(v34, v27, ammoChoices[v12]);
-            goto LABEL_23;
-          }
-          word_19B976 = 16;
-          word_19B978 = v12;
-        }
-        else
-        {
-          if ( !byte_19B980[v12] )
-          {
-            CopyHString_8F6DF(0x4Bu, v26);
-            sprintf(v34, v26, &v29[30 * v12]);
-LABEL_23:
-            ShowMessage_77423((int)v34);
-            goto LABEL_24;
-          }
-          word_19B976 = 1 << v12;
-        }
-LABEL_24:
-        ++v12;
+        chosenArc_19B976 = 1 << i;
+        continue;
       }
-      while ( v12 < 5 );
+      CopyHString_8F6DF(75, format);
+      sprintf(message, format, arcNames[i]);
+      ShowMessage_77423(message);
     }
-    if ( v11 == word_199842 )
+    else if ( (type == 1 || type == 2) && input == ammoFields_1991D4[i] )
     {
-      byte_181750 = byte_181750 == 0;
-    }
-    else if ( v11 == word_199846 )
-    {
-      byte_181751 = byte_181751 == 0;
-    }
-    else if ( v11 == word_199844 )
-    {
-      byte_181752 = byte_181752 == 0;
-    }
-    else if ( v11 == word_199840 )
-    {
-      byte_181753 = byte_181753 == 0;
-    }
-    for ( i = 1; i < 15; ++i )
-    {
-      v37 = word_1991E8[i];
-      v37 = -v37;
-      if ( v11 == v37 )
+      if ( choiceAllowed_19B980[i] )
       {
-        sub_67BC7(i);
+        chosenArc_19B976 = 16;
+        chosenAmmo_19B978 = i;
+        continue;
       }
-      else if ( v11 == word_1991E8[i] && byte_19B985[i] == 1 )
-      {
-        v15 = word_1991B6[i] == 0;
-        word_1991B6[i] = v15;
-        if ( i == 1 && v15 )
-        {
-          word_1991BA = 0;
-        }
-        else if ( i == 2 && word_1991BA )
-        {
-          word_1991B8 = 0;
-        }
-      }
-    }
-    v6 = (int)&v45;
-    v8 = (int)&v46;
-    v16 = sub_67E9C((int16_t)v41, v11, &v46, &v45);
-    word_19B97C = v46;
-    if ( v16 )
-    {
-      if ( v16 == 1 )
-      {
-        v20 = dword_192694[(int16_t)v45].unknown0;
-        if ( v20 <= 0 )
-        {
-          ShowHelpPage_A59A1(690);   /* 69B64 mov eax, 2B2h */
-        }
-        else
-        {
-          v8 = 28 * v20;
-          GetHelpEntryTitle_6FBEA(v25, weaponTypes_17F803[v20].tech);
-          ShowTitledMessage_A5EB2(*(int *)(dseg + 0x7803 + (v8)), (int)v25);
-        }
-      }
-    }
-    else
-    {
-      if ( !(_WORD)v45 )
-      {
-        v38 = 1;
-        word_19B976 = 0;
-        word_19B966 = 0;
-        word_19B972 = 0;
-      }
-      if ( (int16_t)v45 <= -1 || word_19B972 == (int16_t)v45 )
-      {
-        v8 = v1_w;
-        AcceptDesignWeapon_68E78(&v38, word_19B972, v1_w);
-      }
-      else
-      {
-        word_19B972 = v45;
-        v17 = dword_192694[(int16_t)v45].unknown0;
-        v6 = v17;
-        if ( (int16_t)v17 == -1 )
-        {
-          v38 = 1;
-        }
-        else
-        {
-          v8 = 2 * v1_w;
-          if ( *(int16_t *)((uint8_t*)shipDesignState_1927A8 + v8 + 53) > 0 && v17 == *(_WORD *)((uint8_t*)shipDesignState_1927A8 + v8 + 53) )
-          {
-            sub_67FFC(designSlot_199856);
-          }
-          else
-          {
-            v8 = 30;
-            v18 = GetWeaponType_6EFEB(v17);
-            v6 = v18;
-            word_19B966 = 0;
-            memset(word_1991B6, 0, 30);
-            if ( (_WORD)v6 )
-              word_19B976 = 16;
-            else
-              word_19B976 = 1;
-            word_19B978 = Hook150_CodeWord(0x69AC6, 1);
-            word_19B966 = 0;
-            for ( j = 1; j < 15; ++j )
-            {
-              if ( word_1991B6[j] == 1 )
-              {
-                LOBYTE(v6) = j;
-                word_19B966 |= 1 << j;
-              }
-            }
-            sub_6953B(word_19B972);
-          }
-        }
-      }
-    }
-    HIDWORD(v9) = 0;
-    do
-    {
-      LODWORD(v9) = SWORD2(v9);
-      if ( v11 == word_1991E8[SWORD2(v9)] && (uint8_t)byte_19B985[SWORD2(v9)] > 0xF8u )
-        sub_67CCF(v9);
-      ++HIDWORD(v9);
-    }
-    while ( SWORD2(v9) < 15 );
-    if ( v11 == word_19B97E )
-    {
-      if ( word_19B972 == -1 )
-      {
-        LODWORD(v9) = GetHString_7A990(0x4Eu);
-LABEL_80:
-        LOWORD(v9) = ShowMessage_77423(v9);
-        goto LABEL_81;
-      }
-      HIDWORD(v9) = (int)(intptr_t)dword_192694;
-      LOWORD(v9) = GetWeaponType_6EFEB(dword_192694[word_19B972].unknown0);
-      if ( (_WORD)v9 == 3 || (_WORD)v9 == 4 || (_WORD)v9 == 5 )
-      {
-        CopyHString_8F6DF(0x4Fu, v28);
-        v21 = sub_69529(word_19B972);
-        v9 = sprintf(v34, v28, WEAPON_NAME(0x7803, v21));
-        LODWORD(v9) = v34;
-        goto LABEL_80;
-      }
-    }
-LABEL_81:
-    if ( v11 == word_199842 || v11 == word_199846 || v11 == word_199844 || v11 == word_199840 )
-    {
-      v22 = dword_1975C4->unknown8;
-      v39 = v22;
-      if ( word_19B972 <= -1 )
-      {
-        v44 = -1;
-      }
-      else
-      {
-        HIDWORD(v9) = 6 * word_19B972;
-        WORD1(v9) = HIWORD(((int)(intptr_t)dword_192694));
-        LOWORD(v9) = *(_WORD *)((uint8_t*)dword_192694 + HIDWORD(v9));
-        v44 = v9;
-      }
-      TryAddDesignWeapon_6921B(currentPlayer_19999C);
-      if ( dword_1975C4->unknown8 > 0 )
-      {
-        v6 = (int)sub_69E59;
-        v8 = 6;
-        HIDWORD(v9) = dword_1975C4->unknown8;
-        qsort((int)(intptr_t)dword_192694, HIDWORD(v9), 6, sub_69E59);   /* vlna 84: komparator z asm */
-        if ( dword_1975C4->unknown8 >= 10 )
-        {
-          HIDWORD(v9) = dword_1975C4->unknown12 + 10;
-          LODWORD(v9) = dword_1975C4->unknown8;
-          if ( (int)v9 < SHIDWORD(v9) )
-          {
-            LODWORD(v9) = v9 - 10;
-            if ( (int)v9 <= 0 )
-              LODWORD(v9) = 0;
-            HIDWORD(v9) = v9;
-            dword_1975C4->unknown12 = v9;
-          }
-        }
-        else
-        {
-          dword_1975C4->unknown12 = 0;
-        }
-      }
-      v23 = sub_68DE3(v44);   /* wave 184: the result was dropped */
-      word_19B972 = v23;
-      if ( (uint16_t)dword_1975C4->unknown8 != (_WORD)v39 )
-      {
-        sub_6667C();
-        v48 = 1;
-      }
-      sub_6953B(word_19B972);
-      sub_6828D();
-    }
-    if ( v11 == word_19B968 )
-    {
-      byte_19B994 = 0;
-      LOWORD(v9) = ScrollBarDown_A01C6((int16_t *)dword_1975C4);
-    }
-    if ( v11 == word_19B970 )
-    {
-      byte_19B994 = 0;
-      LOWORD(v9) = ScrollBarUp_A015D((int16_t *)dword_1975C4);
-    }
-    if ( v11 == word_199848 )
-    {
-      HIDWORD(v9) = word_19B972;
-      v8 = v1_w;
-      AcceptDesignWeapon_68E78(&v38, word_19B972, v1_w);
-    }
-    if ( !(_WORD)v38 )
-    {
-      word_19B966 = 0;
-      for ( k = 1; k < 15; ++k )
-      {
-        v8 = k;
-        if ( word_1991B6[k] == 1 )
-        {
-          LOBYTE(v6) = k;
-          word_19B966 |= 1 << k;
-        }
-      }
-      ClearFields_11C2F0();
-      HIDWORD(v9) = &v47;
-      sub_64B94((int)&v42, (int)&v47, v8);
-    }
-    if ( !(_WORD)v38 && !v40 && v48 )
-    {
-      LODWORD(v9) = sub_67E50();
-      v48 = 0;
-    }
-    if ( !(_WORD)v38 )
-    {
-      SetPageOff_124D41();
-      DrawChooseWeaponArc_65CFA();
-      if ( v40 )
-        v40 = 0;
-      else
-        LODWORD(v9) = TogglePagesWithAudio_1077D(v9);
+      CopyHString_8F6DF(76, format);
+      sprintf(message, format, ammoChoices[i]);
+      ShowMessage_77423(message);
     }
   }
+}
+
+/* 1 = a button of a kind of weapons was clicked */
+static bool ToggleWeaponKind(int16_t input)
+{
+  if ( input == showBeamsField_199842 )
+    showBeams_181750 = showBeams_181750 == 0;
+  else if ( input == showMissilesField_199846 )
+    showMissiles_181751 = showMissiles_181751 == 0;
+  else if ( input == showBombsField_199844 )
+    showBombs_181752 = showBombs_181752 == 0;
+  else if ( input == showSpecialsField_199840 )
+    showSpecials_181753 = showSpecials_181753 == 0;
+  else
+    return false;
+  return true;
+}
+
+static void ToggleMods(int16_t input)
+{
+  int i;
+
+  for ( i = 1; i < 15; ++i )
+  {
+    if ( input == -modFields_1991E8[i] )
+    {
+      ShowModHelp_67BC7(i);
+    }
+    else if ( input == modFields_1991E8[i] && modStates_19B985[i] == 1 )
+    {
+      modChosen_1991B6[i] = modChosen_1991B6[i] == 0;
+      if ( i == 1 && modChosen_1991B6[1] )   /* mods 1 and 2 cannot be together */
+        modChosen_1991B6[2] = 0;
+      else if ( i == 2 && modChosen_1991B6[2] )
+        modChosen_1991B6[1] = 0;
+    }
+  }
+}
+
+/* a click on a row of the list; the second click takes the weapon */
+static void ClickWeaponRow(int16_t row, int16_t slot, int16_t *done)
+{
+  int16_t weapon;
+
+  if ( !row )
+  {
+    *done = 1;
+    chosenArc_19B976 = 0;
+    chosenMods_19B966 = 0;
+    chosenRow_19B972 = 0;
+  }
+  if ( row <= -1 || chosenRow_19B972 == row )
+  {
+    AcceptDesignWeapon_68E78(done, chosenRow_19B972, slot);
+    return;
+  }
+  chosenRow_19B972 = row;
+  weapon = weaponList_192694[row].weapon;
+  if ( weapon == -1 )
+  {
+    *done = 1;
+  }
+  else if ( shipDesignState_1927A8->weapons[slot] > 0 && weapon == shipDesignState_1927A8->weapons[slot] )
+  {
+    ChooseDesignWeapon_67FFC(slot);
+  }
+  else
+  {
+    memset(modChosen_1991B6, 0, sizeof modChosen_1991B6);
+    chosenMods_19B966 = 0;
+    chosenArc_19B976 = GetWeaponType_6EFEB(weapon) ? 16 : 1;
+    chosenAmmo_19B978 = Hook150_CodeWord(0x69AC6, 1);
+    SetWeaponPopupHelp_6953B(chosenRow_19B972);
+  }
+}
+
+static void ShowWeaponHelp(int16_t row)
+{
+  int weapon = weaponList_192694[row].weapon;
+  char text[1332];
+
+  if ( weapon <= 0 )
+  {
+    ShowHelpPage_A59A1(690);
+    return;
+  }
+  GetHelpEntryTitle_6FBEA(text, weaponTypes_17F803[weapon].tech);
+  ShowTitledMessage_A5EB2(weaponTypes_17F803[weapon].name, text);
+}
+
+/* a click on the picture of the arcs: this weapon has none */
+static void ShowNoArcMessage(void)
+{
+  char message[100], format[200];
+  int type;
+
+  if ( chosenRow_19B972 == -1 )
+  {
+    ShowMessage_77423(GetHString_7A990(78));
+    return;
+  }
+  type = GetWeaponType_6EFEB(weaponList_192694[chosenRow_19B972].weapon);
+  if ( type < 3 || type > 5 )
+    return;
+  CopyHString_8F6DF(79, format);
+  sprintf(message, format, WEAPON_NAME(0x7803, weaponList_192694[chosenRow_19B972].weapon));
+  ShowMessage_77423(message);
+}
+
+/* the list after a change of the shown kinds; true = its size changed */
+static bool ListWeaponsAgain(void)
+{
+  type_scroll_list *list = scrollList_1975C4;
+  int16_t oldCount = list->count;
+  int16_t weapon = chosenRow_19B972 <= -1 ? -1 : weaponList_192694[chosenRow_19B972].weapon;
+
+  ListWeapons_6921B(currentPlayer_19999C);
+  SortWeaponList();
+  if ( list->count < 10 )
+    list->first = 0;
+  else if ( list->count < list->first + 10 )
+    list->first = list->count - 10;
+  chosenRow_19B972 = FindListedWeapon_68DE3(weapon);
+  if ( list->count != oldCount )
+    PlaceWeaponPopup_6667C();
+  SetWeaponPopupHelp_6953B(chosenRow_19B972);
+  MarkFittingWeapons_6828D();
+  return list->count != oldCount;
+}
+
+/* the popup with the list of weapons, their arcs, ammo and mods */
+void ChooseWeapon_69583(void)
+{
+  int16_t cancelField, screenField;
+  int16_t slot = designSlot_199856;
+  int16_t done = 0;
+  bool redrawDesign = true;
+  bool first = true;
+  type_scroll_list *list;
+  int i;
+
+  OpenScrollList();
+  list = scrollList_1975C4;
+  chosenRow_19B972 = -1;
+  chosenArc_19B976 = 0;
+  mapAnimFrame_19995E = 0;
+  blinkStep_19B995 = 1;
+  blinkTimer_19B994 = 0;
+  list->unknown24 = 3;
+  ShowDesignUnderPopup();
+  memset(listItems_18B0E0, 0, sizeof(listItems_18B0E0));
+  ListWeapons_6921B(currentPlayer_19999C);
+  SortWeaponList();
+  MarkFittingWeapons_6828D();
+  list->visible = 10;
+  list->length = 120;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  list->setThumb = -1;
+  list->step = 1;
+  list->thumb = list->length - list->thumbSize / 2;
+  word_199972 = 0;
+  ShadeDesignUnderPopup();
+  ClearFields_11C2F0();
+  AddWeaponPopupFields_64B94(&cancelField, &screenField);
+  AssignAutoFunction_1191CA(DrawWeaponPopup_65CFA, 1);
+  PlaceWeaponPopup_6667C();
+  ChooseDesignWeapon_67FFC(slot);
+  SetWeaponPopupHelp_6953B(slot);
+  while ( !done )
+  {
+    int16_t input = GetInput_1171AB();
+    int16_t hover = GetHoverField_114177();
+    int16_t row, click;
+
+    if ( input == screenField || input == cancelField )
+      done = 1;
+    else if ( input == -screenField )
+      ShowHelpPage_A59A1(688);
+    ChooseArcOrAmmo(input);
+    ToggleWeaponKind(input);
+    ToggleMods(input);
+    click = FindWeaponRow_67E9C(hover, input, &hoverRow_19B97C, &row);
+    if ( click == 1 )
+      ShowWeaponHelp(row);
+    else if ( click == 0 )
+      ClickWeaponRow(row, slot, &done);
+    for ( i = 1; i < 15; ++i )
+      if ( input == modFields_1991E8[i] && modStates_19B985[i] < 0 && modStates_19B985[i] > -8 )
+        ShowModRefused_67CCF(i);
+    if ( input == arcAreaField_19B97E )
+      ShowNoArcMessage();
+    if ( (input == showBeamsField_199842 || input == showMissilesField_199846 || input == showBombsField_199844
+          || input == showSpecialsField_199840) && ListWeaponsAgain() )
+      redrawDesign = true;
+    if ( input == weaponsUpField_19B968 )
+    {
+      blinkTimer_19B994 = 0;
+      ScrollListUp_A01C6(list);
+    }
+    if ( input == weaponsDownField_19B970 )
+    {
+      blinkTimer_19B994 = 0;
+      ScrollListDown_A015D(list);
+    }
+    if ( input == weaponAcceptField_199848 )
+      AcceptDesignWeapon_68E78(&done, chosenRow_19B972, slot);
+    if ( done )
+      break;
+    chosenMods_19B966 = GetPickedMods();
+    ClearFields_11C2F0();
+    AddWeaponPopupFields_64B94(&cancelField, &screenField);
+    if ( !first && redrawDesign )
+    {
+      RedrawDesignUnderPopup_67E50();
+      redrawDesign = false;
+    }
+    SetPageOff_124D41();
+    DrawWeaponPopup_65CFA();
+    if ( first )
+      first = false;
+    else
+      TogglePagesWithAudio_1077D(0);
+  }
+  scrollList_1975C4 = 0;
+  ReleaseBlock_1113CC((uint8_t*)dword_192EE8);
+  DeactivateAutoFunction_119281();
+  ClearFields_11C2F0();
+  currentScreen_199A08 = 3;
 }
 
 
@@ -3786,9 +2150,10 @@ int DrawFrameRect_69E2F( int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t
 
 
 //----- (00069E59) --------------------------------------------------------
-int sub_69E59(int a1, int a2)
+/* the dearest technology first */
+int CompareWeaponCost_69E59(const void *a, const void *b)
 {
-  return *(_DWORD *)(a2 + 2) - *(_DWORD *)(a1 + 2);
+  return ((const type_listed_weapon *)b)->cost - ((const type_listed_weapon *)a)->cost;
 }
 
 
@@ -3800,12 +2165,12 @@ static int16_t AddDesignArea(int16_t x, int16_t y, int16_t right, int16_t bottom
 
 static int16_t AddDesignButton(int16_t x, int16_t y, type_flic_header *picture, const void *key)
 {
-  return (uint16_t)AddButtonField_1151B0(x, y, (int)&byte_1791EB, picture, (_BYTE *)key, 40);
+  return AddButtonField_1151B0(x, y, (int)&byte_1791EB, picture, (_BYTE *)key, 40);
 }
 
 static int16_t CalcSpaceOfMoreWeapons(const type_ship_design_state *state, int slot)
 {
-  return CalcWeaponDamage_6EE8E(currentPlayer_19999C, state->weapons[slot], state->weaponCounts[slot] + 1,
+  return GetWeaponSpace_6EE8E(currentPlayer_19999C, state->weapons[slot], state->weaponCounts[slot] + 1,
                                 state->weaponArcs[slot], state->weaponAmmo[slot], state->weaponMods[slot]);
 }
 
@@ -3898,136 +2263,37 @@ char GetSizeButtonState_6A3E5(void)
 
 
 //----- (0006A406) --------------------------------------------------------
-int16_t GetWeaponModDamageBonus_6A406( int16_t result, _WORD *a2, _WORD *a3)
+/* what the mods add to the cost and the space of a weapon, in percent; mods 1 and 2 are the mount */
+void SumModPercents_6A406(int16_t mods, int16_t *cost, int16_t *space)
 {
-  int v3; // eax
-  int v4; // eax
-  int v5; // eax
-  int v6; // eax
-  int v7; // eax
-  int v8; // eax
-  int v9; // eax
-  int v10; // eax
-  int v11; // eax
-  int v12; // eax
-  int v13; // eax
-  int v14; // eax
-  int16_t v15; // [esp+0h] [ebp-4h]
+  int i;
 
-  v15 = result;
-  *a2 = 0;
-  *a3 = 0;
-  if ( (result & 0x4000) != 0 )
+  *cost = 0;
+  *space = 0;
+  for ( i = 3; i < 15; ++i )
   {
-    v3 = sub_8E94D(0x4000, 15);
-    *a2 += weaponMods_17FD0F[v3].unknown6;
-    result = weaponMods_17FD0F[v3].unknown8;
-    *a3 += result;
+    if ( mods >> i & 1 )
+    {
+      *cost += weaponMods_17FD0B[i].cost;
+      *space += weaponMods_17FD0B[i].space;
+    }
   }
-  if ( (v15 & 8) != 0 )
-  {
-    v4 = sub_8E94D(8, 15);
-    *a2 += weaponMods_17FD0F[v4].unknown6;
-    result = weaponMods_17FD0F[v4].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x10) != 0 )
-  {
-    v5 = sub_8E94D(16, 15);
-    *a2 += weaponMods_17FD0F[v5].unknown6;
-    result = weaponMods_17FD0F[v5].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x20) != 0 )
-  {
-    v6 = sub_8E94D(32, 15);
-    *a2 += weaponMods_17FD0F[v6].unknown6;
-    result = weaponMods_17FD0F[v6].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x40) != 0 )
-  {
-    v7 = sub_8E94D(64, 15);
-    *a2 += weaponMods_17FD0F[v7].unknown6;
-    result = weaponMods_17FD0F[v7].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x80u) != 0 )
-  {
-    v8 = sub_8E94D(128, 15);
-    *a2 += weaponMods_17FD0F[v8].unknown6;
-    result = weaponMods_17FD0F[v8].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x100) != 0 )
-  {
-    v9 = sub_8E94D(256, 15);
-    *a2 += weaponMods_17FD0F[v9].unknown6;
-    result = weaponMods_17FD0F[v9].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x200) != 0 )
-  {
-    v10 = sub_8E94D(512, 15);
-    *a2 += weaponMods_17FD0F[v10].unknown6;
-    result = weaponMods_17FD0F[v10].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x400) != 0 )
-  {
-    v11 = sub_8E94D(1024, 15);
-    *a2 += weaponMods_17FD0F[v11].unknown6;
-    result = weaponMods_17FD0F[v11].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x800) != 0 )
-  {
-    v12 = sub_8E94D(2048, 15);
-    *a2 += weaponMods_17FD0F[v12].unknown6;
-    result = weaponMods_17FD0F[v12].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x1000) != 0 )
-  {
-    v13 = sub_8E94D(4096, 15);
-    *a2 += weaponMods_17FD0F[v13].unknown6;
-    result = weaponMods_17FD0F[v13].unknown8;
-    *a3 += result;
-  }
-  if ( (v15 & 0x2000) != 0 )
-  {
-    v14 = sub_8E94D(0x2000, 15);
-    *a2 += weaponMods_17FD0F[v14].unknown6;
-    result = weaponMods_17FD0F[v14].unknown8;
-    *a3 += result;
-  }
-  return result;
 }
 
 
 //----- (0006A636) --------------------------------------------------------
-int16_t GetWeaponMountMultiplier_6A636( int16_t result, _WORD *a2, _WORD *a3)
+/* cost and space of a weapon with the mount of the mods, in percent */
+void GetMountPercents_6A636(int16_t mods, int16_t *cost, int16_t *space)
 {
-  int v3; // eax
-  int v4; // eax
+  int mount = mods & 2 ? 1 : mods & 4 ? 2 : 0;
 
-  *a2 = 100;
-  *a3 = 100;
-  if ( (result & 2) != 0 )
+  *cost = 100;
+  *space = 100;
+  if ( mount )
   {
-    v3 = 2;
+    *cost += weaponMods_17FD0B[mount].cost;
+    *space += weaponMods_17FD0B[mount].space;
   }
-  else
-  {
-    if ( (result & 4) == 0 )
-      return result;
-    v3 = 4;
-  }
-  v4 = sub_8E94D(v3, 15);
-  *a2 += weaponMods_17FD0F[v4].unknown6;
-  result = weaponMods_17FD0F[v4].unknown8;
-  *a3 += result;
-  return result;
 }
 
 
@@ -4113,7 +2379,7 @@ void LoadBlueprint_6A7C8(int16_t player, int16_t index)
     state->weaponMods[i] = weapon->mods;
     state->weaponArcs[i] = weapon->arc;
     state->weaponAmmo[i] = weapon->ammo;
-    if ( weaponTypes_17F803[weapon->type].type == 2 || IsBeamWeapon_6EDAE(weapon->type) && (weapon->arc & 0xF) == 0 )
+    if ( weaponTypes_17F803[weapon->type].type == 2 || IsMissileWeapon_6EDAE(weapon->type) && (weapon->arc & 0xF) == 0 )
       state->weaponArcs[i] = 16;
     if ( weapon->type > 0 )
       ++state->weaponTotal;
@@ -4187,7 +2453,7 @@ void HoldWeaponButtons_6AB9A(void)
       continue;
     if ( field == weaponPlusFields_18B1E0[row] && word_181760 > 4 )
     {
-      int16_t space = CalcWeaponDamage_6EE8E(currentPlayer_19999C, state->weapons[row], 1, state->weaponArcs[row],
+      int16_t space = GetWeaponSpace_6EE8E(currentPlayer_19999C, state->weapons[row], 1, state->weaponArcs[row],
                                              state->weaponAmmo[row], state->weaponMods[row]);
 
       if ( state->usedSpace + space <= state->space )
@@ -4258,7 +2524,7 @@ void DesignComputerClick_6AD7C(int16_t field, int16_t *changed, int16_t *leave)
   {
     return;
   }
-  sub_6603E();
+  ChooseComponent_6603E();
   state->helpChanged = 1;
   *changed = 1;
   currentScreen_199A08 = 3;
@@ -4323,7 +2589,7 @@ void DesignSpecialClick_6AF9B(int16_t field, int16_t *leave)
       designFreeSpace_19B9A4 += state->specialSpaces[designSlot_199856];
       designCost_19B998 -= state->specialCosts[designSlot_199856];
       DeactivateHelpList_1196F7();
-      sub_68755();
+      ChooseSpecial_68755();
       state->helpChanged = 1;
       currentScreen_199A08 = 3;
       *leave = 99;
@@ -4359,7 +2625,7 @@ void DesignWeaponClick_6B0EF(int16_t field, int16_t *leave)
       designFreeSpace_19B9A4 += state->weaponSpaces[designSlot_199856];
       designCost_19B998 -= state->weaponCosts[designSlot_199856];
       DeactivateHelpList_1196F7();
-      ChooseWeaponArc_69583();
+      ChooseWeapon_69583();
       state->helpChanged = 1;
       currentScreen_199A08 = 3;
       *leave = 99;
@@ -4739,7 +3005,7 @@ void ShipDesignScreen_6B9B2(void)
 
   sub_124B65();
   mapAnimFrame_19995E = 0;
-  byte_19B995 = 1;
+  blinkStep_19B995 = 1;
   weaponRowOffset_199EF5 = 0;
   specialRowOffset_199EF4 = 0;
   byte_19B9B9 = 0;
@@ -4759,7 +3025,7 @@ void ShipDesignScreen_6B9B2(void)
 
     MarkTime_12C2A0();
     field = GetInput_1171AB(0);
-    word_1999BC = (uint16_t)GetHoverField_114177();
+    word_1999BC = GetHoverField_114177();
     if ( !designNameEdited_19B9BA && strcmp(state->name, (char *)sub_77AE6(currentPlayer_19999C, curBlueprint_199838)) )
       designNameEdited_19B9BA = 1;
 
@@ -4855,7 +3121,7 @@ void CalcDesignCosts_6C087(int16_t player)
   state->armorCost = armorTypes_17F638[state->armor].cost * shipSizes_18001E[state->size].cost / 100;
   for ( i = 0; i < 8; ++i )
     if ( state->weapons[i] > 0 )
-      state->weaponCosts[i] = sub_6EC74(state->weapons[i], state->weaponCounts[i], state->weaponArcs[i],
+      state->weaponCosts[i] = GetWeaponCost_6EC74(state->weapons[i], state->weaponCounts[i], state->weaponArcs[i],
                                         state->weaponAmmo[i], state->weaponMods[i]);
   for ( i = 0; i < 8; ++i )
   {
@@ -4883,7 +3149,7 @@ void CalcDesignSpaces_6C287(int16_t player)
   state->unknown41 = 0;
   for ( i = 0; i < 8; ++i )
     if ( state->weapons[i] > 0 )
-      state->weaponSpaces[i] = CalcWeaponDamage_6EE8E(currentPlayer_19999C, state->weapons[i], state->weaponCounts[i],
+      state->weaponSpaces[i] = GetWeaponSpace_6EE8E(currentPlayer_19999C, state->weapons[i], state->weaponCounts[i],
                                                       state->weaponArcs[i], state->weaponAmmo[i], state->weaponMods[i]);
   /* the player at the screen, not the one of the parameter */
   state->shieldSpace = ReduceSpaceByLevel_6E60E(sub_6E369(state->shield, state->size),
@@ -4927,9 +3193,9 @@ void GetWeaponDamageText_6C47E(int16_t item, char *text, int16_t selected, int16
   }
   else if ( selected == row )
   {
-    more = word_1991D2 > 0;
-    half = !more && word_1991BA > 0;
-    more |= !half && word_1991B8 > 0;
+    more = modChosen_1991B6[14] > 0;
+    half = !more && modChosen_1991B6[2] > 0;
+    more |= !half && modChosen_1991B6[1] > 0;
   }
   if ( half )
   {
@@ -5093,16 +3359,16 @@ void LoadDesignScreen_6C98D(void)
   listCancelButton_192788 = LoadDesignPicture(71);
   GetRemainingBlockSpace_111499(mainPool_192ED4);
   shipDesignState_1927A8 = (type_ship_design_state *)AllocateFirstBlock_110CEE(dword_192EE8, sizeof *shipDesignState_1927A8);
-  dword_192694 = (type_rec_192694 *)AllocateNextBlock_110D3C(dword_192EE8, 40 * sizeof *dword_192694);
+  weaponList_192694 = (type_listed_weapon *)AllocateNextBlock_110D3C(dword_192EE8, 40 * sizeof *weaponList_192694);
   GetTechDescLbxName_6F23C(lbxName);
   for ( i = 0; i < 39; ++i )
   {
-    dword_19269C[i] = (int)(intptr_t)LbxReloadNextRecords_126C37(lbxName, 1, (uint8_t *)dword_192EE8, i, 1u, 100);
+    specialDescriptions_19269C[i] = (int)(intptr_t)LbxReloadNextRecords_126C37(lbxName, 1, (uint8_t *)dword_192EE8, i, 1u, 100);
     ServiceAudioTick_FE8BE(0);
   }
   for ( i = 0; i < 40; ++i )
   {
-    dword_18B130[i] = (int)(intptr_t)LbxReloadNextRecords_126C37(lbxName, 3, (uint8_t *)dword_192EE8, i, 1u, 100);
+    weaponDescriptions_18B130[i] = (int)(intptr_t)LbxReloadNextRecords_126C37(lbxName, 3, (uint8_t *)dword_192EE8, i, 1u, 100);
     ServiceAudioTick_FE8BE(0);
   }
 }
@@ -5203,75 +3469,22 @@ char sub_6D191()
 
 
 //----- (0006D1B4) --------------------------------------------------------
-int16_t sub_6D1B4( int16_t a1, int16_t a2, int16_t a3, int16_t a4)
+/* what a wider arc of a beam adds to the cost and the space, in percent */
+static int16_t GetArcPercent(int16_t weapon, int16_t arc)
 {
-  int v6; // ecx
-  int16_t v7; // ax
-  int v8; // ecx
-  int v9; // ecx
-  int v10; // ecx
-  int16_t v11; // ax
-  int16_t v12; // si
-  int16_t v14; // [esp+0h] [ebp-10h] BYREF
-  int16_t v15; // [esp+4h] [ebp-Ch] BYREF
-  int16_t v16; // [esp+8h] [ebp-8h]
-  int16_t v17; // [esp+Ch] [ebp-4h] BYREF
+  if ( weaponTypes_17F803[weapon].type )
+    return 0;
+  return arc & 6 ? 25 : arc & 0x10 ? 50 : 0;
+}
 
-  v16 = a2;
-  v6 = a1;
-  v7 = 0;
-  v8 = weaponTypes_17F803[v6].space;
-  if ( a3 < 0xAu )
-  {
-    if ( a3 >= 2u )
-    {
-      if ( a3 <= 2u )
-      {
-        v7 = 10;
-      }
-      else if ( a3 == 5 )
-      {
-        v7 = 20;
-      }
-    }
-  }
-  else if ( a3 <= 0xAu )
-  {
-    v7 = 30;
-  }
-  else if ( a3 >= 0xFu )
-  {
-    if ( a3 <= 0xFu )
-    {
-      v7 = 35;
-    }
-    else if ( a3 == 20 )
-    {
-      v7 = 40;
-    }
-  }
-  v9 = v7 + v8;
-  GetWeaponMountMultiplier_6A636(a4, &v17, &v15);
-  v10 = v9 * v15 / 100;
-  v11 = weaponTypes_17F803[a1].type;
-  if ( weaponTypes_17F803[a1].type )
-  {
-    v12 = 0;
-  }
-  else
-  {
-    if ( (v16 & 2) != 0 || (v16 & 4) != 0 )
-    {
-      v11 = 25;
-    }
-    else if ( (v16 & 0x10) != 0 )
-    {
-      v11 = 50;
-    }
-    v12 = v11;
-  }
-  GetWeaponModDamageBonus_6A406(a4, &v17, &v14);
-  return v10 * (v14 + v12 + 100) / 100;
+/* no caller */
+int16_t GetBaseWeaponSpace_6D1B4(int16_t weapon, int16_t arc, int16_t ammo, int16_t mods)
+{
+  int16_t cost, space, more;
+
+  GetMountPercents_6A636(mods, &cost, &space);
+  SumModPercents_6A406(mods, &cost, &more);
+  return (GetAmmoSpace_6F1CC(ammo) + weaponTypes_17F803[weapon].space) * space / 100 * (more + GetArcPercent(weapon, arc) + 100) / 100;
 }
 
 
@@ -5470,7 +3683,7 @@ static void DrawDesignSpecials(const type_ship_design_state *state, const char *
     if ( word_1999BC == row + 2000 )
       SetBlinkingFont_6E240(2, 2);
     Print_1212B3(35, y, TEXT32(specialDevices_17EEE0[device].name));
-    Print_1212B3(270, y, TEXT32(dword_19269C[device]));
+    Print_1212B3(270, y, TEXT32(specialDescriptions_19269C[device]));
     y += 13;
   }
   if ( addLine )
@@ -5652,8 +3865,8 @@ int16_t SetBlinkingFont_6E240( int16_t a1, int16_t a2)
   }
   SetFontStyle_120BB5(a1, v9);
   SetFontCharSpacing_120E8C(a2);
-  mapAnimFrame_19995E += byte_19B995;
-  result = -byte_19B995;
+  mapAnimFrame_19995E += blinkStep_19B995;
+  result = -blinkStep_19B995;
   if ( mapAnimFrame_19995E < 3 )
   {
     if ( mapAnimFrame_19995E > -2 )
@@ -5664,7 +3877,7 @@ int16_t SetBlinkingFont_6E240( int16_t a1, int16_t a2)
   {
     mapAnimFrame_19995E = 3;
   }
-  byte_19B995 = -byte_19B995;
+  blinkStep_19B995 = -blinkStep_19B995;
   return result;
 }
 
@@ -5963,94 +4176,25 @@ void StoreBlueprint_6EA48(int16_t player, int16_t index)
 
 
 //----- (0006EC74) --------------------------------------------------------
-int sub_6EC74( int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int16_t a5)
+int GetWeaponCost_6EC74(int16_t weapon, int16_t number, int16_t arc, uint16_t ammo, int16_t mods)
 {
-  int v6; // esi
-  int16_t v7 = 0; // eax
-  int v8; // esi
-  int v9; // esi
-  int16_t v10; // ax
-  int16_t v11; // cx
-  int16_t v12; // ebx
-  int16_t v13; // ax
-  int16_t v15; // [esp+0h] [ebp-14h] BYREF
-  int16_t v16; // [esp+4h] [ebp-10h] BYREF
-  int16_t v17; // [esp+8h] [ebp-Ch] BYREF
-  int16_t v18; // [esp+Ch] [ebp-8h]
-  int16_t v19; // [esp+10h] [ebp-4h]
+  const type_weapon_type *type = &weaponTypes_17F803[weapon];
+  int cost = type->cost;
+  int16_t mountCost, modCost, space;
 
-  v19 = a2;
-  v18 = a3;
-  v6 = weaponTypes_17F803[a1].unknown16;
-  if ( GetWeaponType_6EFEB(a1) == 1 )
-  {
-    v7 = 0;
-    if ( a4 < 0xAu )
-    {
-      if ( a4 >= 2u )
-      {
-        if ( a4 <= 2u )
-        {
-          v7 = 10;
-        }
-        else if ( a4 == 5 )
-        {
-          v7 = 20;
-        }
-      }
-    }
-    else if ( a4 <= 0xAu )
-    {
-      v7 = 30;
-    }
-    else if ( a4 >= 0xFu )
-    {
-      if ( a4 <= 0xFu )
-      {
-        v7 = 35;
-      }
-      else if ( a4 == 20 )
-      {
-        v7 = 40;
-      }
-    }
-    v7 = v7;
-  }
-  else
-  {
-    v7 = 0;
-  }
-  v8 = v7 + v6;
-  GetWeaponMountMultiplier_6A636(a5, &v17, &v15);
-  v9 = v8 * v17 / 100;
-  v10 = weaponTypes_17F803[a1].type;
-  if ( weaponTypes_17F803[a1].type )
-  {
-    v11 = 0;
-  }
-  else
-  {
-    if ( (v18 & 2) != 0 || (v18 & 4) != 0 )
-    {
-      v10 = 25;
-    }
-    else if ( (v18 & 0x10) != 0 )
-    {
-      v10 = 50;
-    }
-    v11 = v10;
-  }
-  GetWeaponModDamageBonus_6A406(a5, &v16, &v15);
-  v12 = v19 * (v9 * (v16 + v11 + 100) / 100);
-  v13 = TechLevel_6E70A(currentPlayer_19999C, weaponTypes_17F803[a1].tech);   /* wave 182: result was dropped */
-  return ReduceCostByLevel_6B519(v12, v13);
+  if ( type->type == 1 )
+    cost += GetAmmoSpace_6F1CC(ammo);
+  GetMountPercents_6A636(mods, &mountCost, &space);
+  SumModPercents_6A406(mods, &modCost, &space);
+  cost = number * (cost * mountCost / 100 * (modCost + GetArcPercent(weapon, arc) + 100) / 100);
+  return ReduceCostByLevel_6B519(cost, TechLevel_6E70A(currentPlayer_19999C, type->tech));
 }
 
 
 //----- (0006EDAE) --------------------------------------------------------
-_BOOL2 IsBeamWeapon_6EDAE( int16_t a1)
+bool IsMissileWeapon_6EDAE(int16_t weapon)
 {
-  return weaponTypes_17F803[a1].type == 1;
+  return weaponTypes_17F803[weapon].type == 1;
 }
 
 
@@ -6089,95 +4233,19 @@ int16_t sub_6EDC6( int16_t a1)
 
 
 //----- (0006EE8E) --------------------------------------------------------
-int CalcWeaponDamage_6EE8E(int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6)
+int GetWeaponSpace_6EE8E(int16_t player, int16_t weapon, int16_t number, int16_t arc, uint16_t ammo, int16_t mods)
 {
-  int v7; // ecx
-  int16_t v8 = 0; // eax
-  int v9; // ecx
-  int v10; // ecx
-  uint16_t v11; // eax
-  int16_t v12; // ecx
-  char v13; // bl
-  int16_t v14; // ax
-  int v15; // ecx
-  int16_t v17; // [esp+0h] [ebp-18h]
-  int16_t v18; // [esp+4h] [ebp-14h] BYREF
-  int16_t v19; // [esp+8h] [ebp-10h]
-  int16_t v20; // [esp+Ch] [ebp-Ch]
-  int16_t v21; // [esp+10h] [ebp-8h] BYREF
-  int16_t v22; // [esp+14h] [ebp-4h] BYREF
+  const type_weapon_type *type = &weaponTypes_17F803[weapon];
+  int space = type->space;
+  int16_t cost, mountSpace, modSpace;
 
-  v17 = a1;   /* wave 181: v17 saved by the prologue (push eax) */
-  v20 = a4;
-  v7 = weaponTypes_17F803[a2].space;
-  if ( GetWeaponType_6EFEB(a2) == 1 )
-  {
-    v8 = 0;
-    if ( a5 < 0xAu )
-    {
-      if ( a5 >= 2u )
-      {
-        if ( a5 <= 2u )
-        {
-          v8 = 10;
-        }
-        else if ( a5 == 5 )
-        {
-          v8 = 20;
-        }
-      }
-    }
-    else if ( a5 <= 0xAu )
-    {
-      v8 = 30;
-    }
-    else if ( a5 >= 0xFu )
-    {
-      if ( a5 <= 0xFu )
-      {
-        v8 = 35;
-      }
-      else if ( a5 == 20 )
-      {
-        v8 = 40;
-      }
-    }
-    v8 = v8;
-  }
-  else
-  {
-    v8 = 0;
-  }
-  v9 = v8 + v7;
-  GetWeaponMountMultiplier_6A636(a6, &v21, &v18);
-  v10 = v9 * v18 / 100;
-  v11 = 28 * a2;
-  v11 = weaponTypes_17F803[a2].type;
-  if ( v11 )
-  {
-    v19 = 0;
-  }
-  else
-  {
-    if ( (v20 & 2) != 0 || (v20 & 4) != 0 )
-    {
-      v11 = 25;
-    }
-    else if ( (v20 & 0x10) != 0 )
-    {
-      v11 = 50;
-    }
-    v19 = v11;
-  }
-  GetWeaponModDamageBonus_6A406(a6, &v21, &v22);
-  v12 = v10 * (v22 + v19 + 100) / 100;
-  v13 = sub_6F11C(weaponTypes_17F803[a2].tech);
-  v14 = TechLevel_6E70A(v17, weaponTypes_17F803[a2].tech);   /* wave 182: result was dropped */
-  v15 = a3 * ReduceSpaceByLevel_6E60E(v12, v14, v13);
-  if ( v15 <= 1 )
-    return 1;
-  else
-    return v15;
+  if ( type->type == 1 )
+    space += GetAmmoSpace_6F1CC(ammo);
+  GetMountPercents_6A636(mods, &cost, &mountSpace);
+  SumModPercents_6A406(mods, &cost, &modSpace);
+  space = space * mountSpace / 100 * (modSpace + GetArcPercent(weapon, arc) + 100) / 100;
+  space = number * ReduceSpaceByLevel_6E60E(space, TechLevel_6E70A(player, type->tech), sub_6F11C(type->tech));
+  return space <= 1 ? 1 : space;
 }
 
 
@@ -6214,7 +4282,7 @@ void GetWeaponModsText_6F07F(int mods, char *text)
   for ( i = 0; i < 15; ++i )
     if ( (mods >> i) & 1 )
     {
-      strcat(text, TEXT32(weaponMods_17FD0F[i].name));
+      strcat(text, TEXT32(weaponMods_17FD0B[i].shortName));
       strcat(text, ", ");
     }
   if ( !*text )
@@ -6254,32 +4322,24 @@ char sub_6F11C_131( int16_t a1)
 
 
 //----- (0006F1CC) --------------------------------------------------------
-int16_t sub_6F1CC( int16_t a1)
+/* cost and space of the ammo of a missile */
+int16_t GetAmmoSpace_6F1CC(int16_t ammo)
 {
-  int16_t v1; // edx
-
-  v1 = 0;
-  if ( a1 >= 0xAu )
+  switch ( ammo )
   {
-    if ( a1 <= 0xAu )
+    case 2:
+      return 10;
+    case 5:
+      return 20;
+    case 10:
       return 30;
-    if ( a1 >= 0xFu )
-    {
-      if ( a1 <= 0xFu )
-        return 35;
-      if ( a1 != 20 )
-        return 0;
+    case 15:
+      return 35;
+    case 20:
       return 40;
-    }
-    return v1;
+    default:
+      return 0;
   }
-  if ( a1 < 2u )
-    return v1;
-  if ( a1 <= 2u )
-    return 10;
-  if ( a1 == 5 )
-    return 20;
-  return 0;
 }
 
 

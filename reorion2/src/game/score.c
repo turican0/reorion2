@@ -1978,53 +1978,31 @@ int sub_9FFEC(uint8_t *a1, uint8_t *a2)
 
 
 //----- (0009FFF5) --------------------------------------------------------
-int sub_9FFF5(int a1)
+/* no caller */
+void PlaceScrollThumb_9FFF5(type_scroll_list *list)
 {
-  int16_t a1_w; // low word of a1
-  int16_t *v1; // ebx
-  int result; // eax
-
-  v1 = (int16_t *)a1;
-  *(_WORD *)(a1 + 27) = *(_WORD *)a1;
-  if ( *(_WORD *)(a1 + 8) >= *(_WORD *)(a1 + 10) )
-    a1_w = (*(int16_t *)(a1 + 10) * *(int16_t *)(a1 + 14) + *(int16_t *)(a1 + 10) - 1) / *(int16_t *)(a1 + 8);
-  else
-    a1_w = *(_WORD *)(a1 + 14);
-  v1[3] = a1_w;
-  sub_A0125(v1);
-  result = sub_A0040((int)v1);
-  v1[6] = result;
-  return result;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  ClampScrollThumb_A0125(list);
+  list->first = GetScrollFirstRow_A0040(list);
 }
 
 
 //----- (000A0040) --------------------------------------------------------
-int sub_A0040(int a1)
+/* the first row for the place of the thumb */
+int16_t GetScrollFirstRow_A0040(const type_scroll_list *list)
 {
-  int v1; // esi
-  int16_t v1_w; // low word of v1
-  int v3; // [esp+4h] [ebp-4h]
+  const type_scroll_list *shown = scrollList_1975C4;
+  int16_t rowHeight, first, place;
 
-  v1 = 0;
-  if ( *(int16_t *)(a1 + 8) > 0 )
-  {
-    v3 = *(int16_t *)(a1 + 14);
-    v1_w = 10
-       * (v3 - (int16_t)(*(_WORD *)a1 + *(int16_t *)(a1 + 6) / 2))
-       / (int16_t)(10 * v3 * *(uint8_t *)(a1 + 26) / *(int16_t *)(a1 + 8));
-    if ( v1_w + *(int16_t *)(a1 + 10) > *(int16_t *)(a1 + 8)
-      || *(_WORD *)(a1 + 8) > *(_WORD *)(a1 + 10)
-      && (int16_t)(dword_1975C4->unknown14 - (dword_1975C4->unknown6 / 2 + dword_1975C4->unknown0))
-       + *(int16_t *)(a1 + 6) >= v3 )
-    {
-      v1_w = *(_WORD *)(a1 + 8) - *(_WORD *)(a1 + 10);
-    }
-    if ( v1_w <= 0 )
-      return 0;
-    else
-      return v1_w;
-  }
-  return v1;
+  if ( list->count <= 0 )
+    return 0;
+  rowHeight = 10 * list->length * list->step / list->count;
+  first = 10 * (list->length - (int16_t)(list->thumb + list->thumbSize / 2)) / rowHeight;
+  /* the list on the screen, not the one of the parameter */
+  place = shown->length - (shown->thumbSize / 2 + shown->thumb);
+  if ( first + list->visible > list->count || list->count > list->visible && place + list->thumbSize >= list->length )
+    first = list->count - list->visible;
+  return first > 0 ? first : 0;
 }
 
 

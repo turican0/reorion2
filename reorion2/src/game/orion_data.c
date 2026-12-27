@@ -1439,7 +1439,7 @@ type_rec_1845F0* dword_1845F0;   /* was an int dseg slot */
 type_ground_army* dword_19F37C;   /* was an int dseg slot */
 type_rec_19B888* dword_19B888;   /* was an int dseg slot */
 type_rec_193184* dword_193184;   /* was an int dseg slot */
-type_rec_192694* dword_192694;   /* was an int dseg slot */
+type_listed_weapon *weaponList_192694;
 type_rec_1B081C* dword_1B081C;   /* was an int dseg slot */
 type_presence* combatPresence_1AA3E0;   /* was an int dseg slot */
 uint8_t (*dword_1AA1B4)[72];   /* AI scratch buffer, was an int dseg slot */
@@ -1494,7 +1494,7 @@ type_rec_1A11AC* dword_1A11AC;   /* was an int dseg slot */
 type_rec_19C598* dword_19C598;   /* was an int dseg slot */
 type_rec_19C038* dword_19C038;   /* was an int dseg slot */
 type_rec_19C044* dword_19C044;   /* was an int dseg slot */
-type_rec_1975C4* dword_1975C4;   /* was an int dseg slot */
+type_scroll_list *scrollList_1975C4;
 /* the pictures of the design screen, were int dseg slots */
 type_flic_header *designBackground_1927F4;
 type_flic_header *prevPictureButton_192810;
@@ -1602,18 +1602,7 @@ TypeSaveSlotInfo_199699 saveSlotInfo_199699[11];   /* vlna 111: 11 slotu (0..10)
    v sousednim objektu (naposledy byte_199EC2 - odsazeni stredu spritu
    planety -> pad v sub_147F3E pri kresleni LEADERS).
    word_199EC7/EC9/ECB/ECD a byte_199ECF jsou ted pohledy do nej. */
-/* vlna 157: 0x199ED0 je ZACATEK STRUKTURY posuvniku (v originale si jeji adresu bere sub_6FF08 a GetScrollThumbPos_A00F1 z ni cte az +27), ne skalar. */
-int16_t word_199ED0_block[15]; // weak - 30 B, makra viz orion_common.h
-/* vlna 157: bajt 2 struktury word_199ED0_block */
-/* vlna 157: bajt 6 struktury word_199ED0_block */
-/* vlna 157: bajt 8 struktury word_199ED0_block */
-/* vlna 157: bajt 10 struktury word_199ED0_block */
-/* vlna 157: bajt 12 struktury word_199ED0_block */
-/* vlna 157: bajt 14 struktury word_199ED0_block */
-/* vlna 157: bajt 16 struktury word_199ED0_block */
-/* vlna 157: bajt 18 struktury word_199ED0_block */
-/* vlna 157: bajt 24 struktury word_199ED0_block */
-/* vlna 157: bajt 26 struktury word_199ED0_block */
+type_scroll_list fleetScroll_199ED0;
 
 uint8_t* dword_19A00C; // weak
 int (*dword_19B568)(void); // weak

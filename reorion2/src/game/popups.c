@@ -1138,7 +1138,7 @@ void ShowScoutsArrive_C8556( int16_t a1, int8_t a2)
   _DWORD v15[2]; // [esp+8h] [ebp-14h] BYREF
   int16_t v16; // [esp+10h] [ebp-Ch] BYREF
   int16_t v17; // [esp+14h] [ebp-8h] BYREF
-  char *v18; // [esp+18h] [ebp-4h] BYREF
+  int16_t v18; // [esp+18h] [ebp-4h] BYREF
 
   v16 = 0;
   dword_19F82C = a1;
@@ -1210,7 +1210,7 @@ void ShowScoutsArrive_C8556( int16_t a1, int8_t a2)
     }
     else
     {
-      sub_C8508(&v16, (int16_t *)&v18);
+      sub_C8508(&v16, &v18);
     }
     DrawScoutsArrive_C83C5();
     TogglePagesWithAudio_1077D(0);
@@ -1553,7 +1553,7 @@ int16_t StarSystemPopup_C8DB8( int a1, char a2)
   _DWORD v12[2]; // [esp+4h] [ebp-14h] BYREF
   uint16_t v13; // [esp+Ch] [ebp-Ch] BYREF
   int16_t v14; // [esp+10h] [ebp-8h] BYREF
-  char *v15; // [esp+14h] [ebp-4h] BYREF
+  int16_t v15; // [esp+14h] [ebp-4h] BYREF
 
   v11 = a1;   /* wave 181: v11 saved by the prologue (push eax) */
   a1 = (int16_t)a1;   /* wave 181: the original reads only the low word (movsx) */
@@ -1589,7 +1589,7 @@ int16_t StarSystemPopup_C8DB8( int a1, char a2)
     MarkTime_12C2A0();
     v14 = GetInput_1171AB(v2);
     v15 = GetHoverField_114177();
-    v2 = HandleStarSystemPopupClick_C8BE0((int16_t *)&v14, (int16_t *)&v15, &v13);
+    v2 = HandleStarSystemPopupClick_C8BE0((int16_t *)&v14, &v15, &v13);
     DrawStarSystemPopup_C87DE();
     TogglePagesWithAudio_1077D(0);
   }
@@ -1730,7 +1730,7 @@ void SelectPlanetTarget_C91B8( int16_t a1, int16_t a2)
   _DWORD v12[2]; // [esp+0h] [ebp-14h] BYREF
   int16_t v13; // [esp+8h] [ebp-Ch] BYREF
   uint16_t v14; // [esp+Ch] [ebp-8h] BYREF
-  char *v15; // [esp+10h] [ebp-4h] BYREF
+  int16_t v15; // [esp+10h] [ebp-4h] BYREF
 
   v13 = 0;
   v14 = 0;
@@ -1765,7 +1765,7 @@ void SelectPlanetTarget_C91B8( int16_t a1, int16_t a2)
     }
     else
     {
-      v9 = CheckPlanetAttackable_C9058((int16_t *)&v13, (int16_t *)&v15, &v14);
+      v9 = CheckPlanetAttackable_C9058((int16_t *)&v13, &v15, &v14);
       v2 = v9;
     }
     DrawSelectPlanetTarget_C8FC7();
@@ -1951,7 +1951,7 @@ int16_t SelectFleetTarget_C9676( int16_t a1, int16_t a2)
   int v10; // eax
   _DWORD v12[2]; // [esp+0h] [ebp-14h] BYREF
   uint16_t v13; // [esp+8h] [ebp-Ch] BYREF
-  char *v14; // [esp+Ch] [ebp-8h] BYREF
+  int16_t v14; // [esp+Ch] [ebp-8h] BYREF
   int16_t v15; // [esp+10h] [ebp-4h] BYREF
 
   v15 = 0;
@@ -1991,7 +1991,7 @@ int16_t SelectFleetTarget_C9676( int16_t a1, int16_t a2)
     }
     else
     {
-      v6 = CheckFleetAttackable_C93B5((int16_t *)&v15, (int16_t *)&v14, &v13);
+      v6 = CheckFleetAttackable_C93B5((int16_t *)&v15, &v14, &v13);
     }
     DrawSelectFleetTarget_C9342();
     v10 = TogglePagesWithAudio_1077D(0);
@@ -3198,7 +3198,7 @@ int OrbitalAttackScreen_CBAD0(int16_t a2, int *a4)
   _BYTE v21[500]; // [esp+4h] [ebp-21Ch] BYREF
   _DWORD v22[2]; // [esp+1F8h] [ebp-28h] BYREF
   int16_t v23; // [esp+200h] [ebp-20h] BYREF
-  char *v24; // [esp+204h] [ebp-1Ch] BYREF
+  int16_t v24; // [esp+204h] [ebp-1Ch] BYREF
   int v25; // [esp+208h] [ebp-18h] BYREF
   uint16_t v26; // [esp+20Ch] [ebp-14h] BYREF
   int16_t v27; // [esp+210h] [ebp-10h] BYREF
@@ -3452,28 +3452,24 @@ void *DrawTaxRatePopup_CC152()
 
 
 //----- (000CC198) --------------------------------------------------------
-int sub_CC198(int result, _WORD *a2, int16_t a3)
+/* a click in the popup of the tax rate */
+void TaxRateClick_CC198(int16_t input, int16_t *done)
 {
-  int v3; // eax
-  int v4; // ebx
+  type_player *player = &players_197F98[currentPlayer_19999C];
 
-  if ( *(int16_t *)result == word_1A11F6 )
+  if ( input == word_1A11F6 )
   {
-    v3 = 3753 * currentPlayer_19999C;
-    *a2 = 1;
-    result = (uint8_t*)players_197F98 + v3;
-    *(_BYTE *)(result + 49) = taxRateChoice_1A122E;
+    *done = 1;
+    player->taxRate = taxRateChoice_1A122E;
   }
-  else if ( *(_WORD *)result )
+  else if ( input )
   {
-    v4 = currentPlayer_19999C;
-    players_197F98[currentPlayer_19999C].taxRate = taxRateChoice_1A122E;
-    result = UpdatePlayerColonies_E2D72(v4);
+    player->taxRate = taxRateChoice_1A122E;
+    UpdatePlayerColonies_E2D72(currentPlayer_19999C);
     redrawBackground_182ACA = 1;
   }
   if ( word_19994C )
     redrawBackground_182ACA = 1;
-  return result;
 }
 
 
@@ -3485,7 +3481,7 @@ void TaxRatePopup_CC20B(int a4)
   int v7; // eax
   void *v8; // eax
   _DWORD v9[2]; // [esp+0h] [ebp-14h] BYREF
-  char *v10; // [esp+8h] [ebp-Ch] BYREF
+  int16_t v10; // [esp+8h] [ebp-Ch] BYREF
   uint16_t v11; // [esp+Ch] [ebp-8h] BYREF
   int v12; // [esp+10h] [ebp-4h] BYREF
 
@@ -3518,8 +3514,9 @@ void TaxRatePopup_CC20B(int a4)
   {
     v7 = GetInput_1171AB(a4);
     v12 = v7;
-    v10 = GetHoverField_114177();
-    v8 = (void *)sub_CC198((int)&v12, &v11, (int)&v10);
+    GetHoverField_114177();
+    v8 = 0;
+    TaxRateClick_CC198(v12, &v11);
     if ( redrawBackground_182ACA || word_19994C )
     {
       byte_199F28 = 1;
@@ -3697,7 +3694,7 @@ int16_t ChooseMonsterAttackStar_CC735( int16_t a1, int16_t a2, int a4)
   int v8; // eax
   _DWORD v10[2]; // [esp+4h] [ebp-14h] BYREF
   uint16_t v11; // [esp+Ch] [ebp-Ch] BYREF
-  char *v12; // [esp+10h] [ebp-8h] BYREF
+  int16_t v12; // [esp+10h] [ebp-8h] BYREF
   int16_t v13; // [esp+14h] [ebp-4h] BYREF
 
   v13 = 0;
@@ -3725,7 +3722,7 @@ int16_t ChooseMonsterAttackStar_CC735( int16_t a1, int16_t a2, int a4)
     a4 = a2;
     v13 = v7;
     v12 = GetHoverField_114177();
-    v4 = ValidateMonsterAttackStar_CC64B((int16_t *)&v13, (int16_t *)&v12, &v11, a2);
+    v4 = ValidateMonsterAttackStar_CC64B((int16_t *)&v13, &v12, &v11, a2);
     v8 = DrawChooseMonsterAttackStar_CC491((int16_t)PushInputContext_C6E7E);
     v6 = TogglePagesWithAudio_1077D(v8);
   }

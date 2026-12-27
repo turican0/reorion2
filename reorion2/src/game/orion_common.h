@@ -26,8 +26,8 @@ typedef struct
 // separate locals (v2/v3/... at [ebp-2Ch]/[ebp-24h]/[ebp-1Eh]...). Those locals
 // are really FIELDS of this one block, which `dword_1BB8F4 = (int)&block` hands
 // to int386x. The functions zero the whole block with a 0x32 (50-byte) memset,
-// so the C buffer has to cover all of them (otherwise memset32 — real since
-// wave 22k — overflows the undersized array and trips MSVC /RTC). Modeled as a
+// so the C buffer has to cover all of them (otherwise memset32 â€” real since
+// wave 22k â€” overflows the undersized array and trips MSVC /RTC). Modeled as a
 // struct so the fields sit at their true offsets; only the ones actually used
 // are named. int386x is a no-op stub in the port, so contents don't drive
 // behaviour, but the layout must still be correct.
@@ -1681,109 +1681,64 @@ char sub_64883(char *expression, char *file, int line);
 // plna signatura: char DebugPause_6497C();
 extern char DebugPause_6497C();
 void AddComponentListFields_64A02(int16_t *cancelField, int16_t *screenField, int16_t *popupField);
-// plna signatura: void sub_64B94(int a1, int a2, int a3);
-extern void sub_64B94();
-// plna signatura: int16_t sub_65288(_WORD *a1, _WORD *a2);
-int16_t sub_65288(_WORD *a1, _WORD *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void AddWeaponPopupFields_64B94(int16_t *cancelField, int16_t *screenField);
+void AddSpecialListFields_65288(int16_t *cancelField, int16_t *screenField);
 // plna signatura: int16_t sub_654DD( int a1);
 extern int16_t sub_654DD(int16_t a1);
-// plna signatura: int sub_654EA();
-extern int sub_654EA();
-// plna signatura: void sub_65539(int a1, int a2, int16_t *a3);
-void sub_65539(int a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_6558C( int a1, int a2, int a3, int a4);
-extern char sub_6558C(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
-// plna signatura: void sub_65758();
-extern void sub_65758();
-// plna signatura: void sub_65853();
-extern void sub_65853();
-// plna signatura: void sub_65923(int a1);
-extern void sub_65923();
-// plna signatura: void sub_65A2B(int a1, int a2);
-extern void sub_65A2B(int16_t a1, int16_t a2);
-// plna signatura: void sub_65B25( int a1, int a2);
-extern void sub_65B25(int16_t a1, int16_t a2);
+void ClearWeaponPopupFields_654EA(void);
+void ShadeDesignScreen_65539(int width);
+void ShowComponentHelp_6558C(int16_t input, int16_t cancelField, int16_t screenField, int16_t popupField);
+void DrawComponentPopup_65758(void);
+void DrawSpecialPopup_65853(void);
+void DrawArcButtons_65A2B(int16_t x, int16_t y);
+void DrawModButtons_65B25(int16_t x, int16_t y);
 void DrawAmmoButtons_65C32(int16_t x, int16_t y);
-// plna signatura: void DrawChooseWeaponArc_65CFA();
-extern void DrawChooseWeaponArc_65CFA();
-// plna signatura: void sub_65F33();
-extern void sub_65F33();
-// plna signatura: void sub_6603E(int16_t *a1);
-void sub_6603E(void);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_6626E();
-extern int16_t sub_6626E();
+void DrawWeaponPopup_65CFA(void);
+void ChooseComponent_6603E(void);
+void ListComponents_6626E(void);
 void PlaceComponentPopup_663B8(void);
-// plna signatura: char sub_6649D(int16_t *a1, int a2, int a3);
-char sub_6649D(int16_t *a1, int a2, int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_6667C();
-extern int sub_6667C();
-// plna signatura: _BOOL1 sub_666F5();
-extern _BOOL1 sub_666F5();
-// plna signatura: int sub_66742();
-extern int16_t sub_66742();
-// plna signatura: char sub_6678C( int a1);
-extern char sub_6678C(int8_t a1);
-// plna signatura: int sub_66810( int a1);
-extern int sub_66810(int8_t a1);
-int16_t sub_66870(int8_t a1);
-void DesignComputerPopup_668FD(int16_t a1, int16_t a2);
-int16_t DesignWeaponPopup_66CEC(int16_t a1, int16_t a2);
-void DesignShieldPopup_67312(int16_t a1, int16_t a2);
-void DesignSpecialPopup_6767F(int16_t a1, int16_t a2);
-// plna signatura: void sub_67BC7(int a1);
-extern void sub_67BC7(int16_t a1);
-// plna signatura: void sub_67CCF( int a1);
-extern void sub_67CCF(int16_t a1);
-// plna signatura: void *sub_67E50();
-void *sub_67E50();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_67E9C( int a1, int a2, _WORD *a3, _WORD *a4);
-int16_t sub_67E9C( int a1, int a2, _WORD *a3, _WORD *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _WORD *sub_67F5C(_WORD *result);
-_WORD *sub_67F5C(_WORD *result);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_67F9F();
-extern int16_t sub_67F9F();
-// plna signatura: void sub_67FFC( int a1);
-extern void sub_67FFC(int16_t a1);
-// plna signatura: int sub_68177();
-extern int sub_68177();
-// plna signatura: char sub_6825F( int a1);
-extern char sub_6825F(int16_t a1);
-// plna signatura: void sub_6828D();
-extern void sub_6828D();
-// plna signatura: int16_t sub_6831F( int a1, int a2, int a3);
-extern int16_t sub_6831F(int16_t a1, int16_t a2, int16_t a3);
-// plna signatura: void sub_68413();
-extern void sub_68413();
-int16_t sub_68613(int16_t a1, _WORD *a2);
+void PlaceModButtons_6649D(int16_t *pictures, int16_t *xs, int16_t *ys);
+void PlaceWeaponPopup_6667C(void);
+bool HasOtherWeapon39_666F5(void);
+int16_t CountTakenSpecials_66742(void);
+bool IsModShown_6678C(int8_t mod);
+int GetSpaceForArc_66810(int8_t arc);
+int16_t GetSpaceWithMod_66870(int8_t mod);
+void DrawComputerList_668FD(int16_t x, int16_t y);
+void DrawWeaponList_66CEC(int16_t x, int16_t y);
+void DrawShieldList_67312(int16_t x, int16_t y);
+void DrawSpecialList_6767F(int16_t x, int16_t y);
+void ShowModHelp_67BC7(int16_t mod);
+void ShowModRefused_67CCF(int16_t mod);
+void RedrawDesignUnderPopup_67E50(void);
+int16_t FindWeaponRow_67E9C(int16_t hover, int16_t input, int16_t *shown, int16_t *row);
+int16_t GetChosenMods_67F5C(void);
+void RestoreListPlace_67F9F(void);
+void ChooseDesignWeapon_67FFC(int16_t slot);
+void ScrollToChosenWeapon_68177(void);
+bool IsModListed_6825F(int16_t mod);
+void MarkFittingWeapons_6828D(void);
+int16_t GetUsedSpaceWithWeapon_6831F(int16_t weapon);
+void ListSpecials_68413(void);
+bool IsSpecialExcluded_68613(int16_t special, int16_t *other);
 void PlaceSpecialPopup_686CB(int16_t count);
-// plna signatura: int16_t sub_68755(int16_t *a1);
-int16_t sub_68755(void);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_68D3D( int a1, _WORD *a2, int16_t *a3, int a4);
-int sub_68D3D( int16_t a1, _WORD *a2, int16_t *a3, int16_t a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-int16_t sub_68DE3(int16_t a1);
+void ChooseSpecial_68755(void);
+void GetSpecialCostAndSpace_68D3D(int16_t row, int16_t *cost, int16_t *space);
+int16_t FindListedWeapon_68DE3(int16_t weapon);
 void AcceptDesignWeapon_68E78(int16_t *done, int16_t row, int16_t slot);
-// plna signatura: void sub_6908A(int a1);
-extern void sub_6908A();
-// plna signatura: int ValidateWeaponArc_691A3(char *a1);
-int16_t ValidateWeaponArc_691A3(char *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void TryAddDesignWeapon_6921B( int a1);
-extern void TryAddDesignWeapon_6921B(int16_t a1);
-// plna signatura: int16_t sub_69529( int a1);
-extern int16_t sub_69529(int16_t a1);
-// plna signatura: int sub_6953B( int a1);
-extern int sub_6953B(int16_t a1);
-// plna signatura: void ChooseWeaponArc_69583();
-extern void ChooseWeaponArc_69583();
+void ListWeaponMods_6908A(char *states);
+int16_t ValidateWeaponArc_691A3(char *message);
+void ListWeapons_6921B(int16_t player);
+int16_t GetListedWeapon_69529(int16_t row);
+int SetWeaponPopupHelp_6953B(int16_t row);
+void ChooseWeapon_69583(void);
 // plna signatura: int DrawFrameRect_69E2F( int a1, int a2, int a3, int a4, int a5, int a6);
 extern int DrawFrameRect_69E2F(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6);
-// plna signatura: int sub_69E59(int a1, int a2);
-extern int sub_69E59();
+int CompareWeaponCost_69E59(const void *a, const void *b);
 void AddDesignFields_69E62(void);
 char GetSizeButtonState_6A3E5(void);
-// plna signatura: int16_t GetWeaponModDamageBonus_6A406( int result, _WORD *a2, _WORD *a3);
-int16_t GetWeaponModDamageBonus_6A406( int16_t result, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t GetWeaponMountMultiplier_6A636( int result, _WORD *a2, _WORD *a3);
-int16_t GetWeaponMountMultiplier_6A636( int16_t result, _WORD *a2, _WORD *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void SumModPercents_6A406(int16_t mods, int16_t *cost, int16_t *space);
+void GetMountPercents_6A636(int16_t mods, int16_t *cost, int16_t *space);
 void GetScreenDesign_6A6A1(type_ship_design *design);
 void LoadBlueprint_6A7C8(int16_t player, int16_t index);
 void CountDesignWeapons_6AB1B(void);
@@ -1835,8 +1790,7 @@ extern int sub_6D10F(int8_t a1);
 extern char sub_6D167();
 // plna signatura: char sub_6D191();
 extern char sub_6D191();
-// plna signatura: int sub_6D1B4( int a1, int a2, unsigned int a3, int a4);
-extern int16_t sub_6D1B4(int16_t a1, int16_t a2, int16_t a3, int16_t a4);
+int16_t GetBaseWeaponSpace_6D1B4(int16_t weapon, int16_t arc, int16_t ammo, int16_t mods);
 void DrawDesignInfo_6D29C(void);
 // plna signatura: int16_t sub_6E091( int a1);
 extern int16_t sub_6E091(int16_t a1);
@@ -1867,22 +1821,18 @@ extern int sub_6E81F();
 int SumDesignSpace_6E862(void);
 void UpdateDesign_6E8DA(int16_t player);
 void StoreBlueprint_6EA48(int16_t player, int16_t index);
-// plna signatura: int sub_6EC74( int a1, int a2, int a3, unsigned int a4, int a5);
-extern int sub_6EC74(int16_t a1, int16_t a2, int16_t a3, uint16_t a4, int16_t a5);
-// plna signatura: _BOOL2 IsBeamWeapon_6EDAE( int a1);
-extern _BOOL2 IsBeamWeapon_6EDAE(int16_t a1);
+int GetWeaponCost_6EC74(int16_t weapon, int16_t number, int16_t arc, uint16_t ammo, int16_t mods);
+bool IsMissileWeapon_6EDAE(int16_t weapon);
 // plna signatura: int sub_6EDC6( int a1);
 extern int16_t sub_6EDC6(int16_t a1);
-// plna signatura: int CalcWeaponDamage_6EE8E(int a1, int a2, int a3, int a4, unsigned int a5, int a6);
-extern int CalcWeaponDamage_6EE8E(int16_t a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
+int GetWeaponSpace_6EE8E(int16_t player, int16_t weapon, int16_t number, int16_t arc, uint16_t ammo, int16_t mods);
 // plna signatura: int16_t GetWeaponType_6EFEB( int a1);
 extern int16_t GetWeaponType_6EFEB(int16_t a1);
 void GetWeaponArcText_6EFF8(int8_t arc, char *text);
 void GetWeaponModsText_6F07F(int mods, char *text);
 // plna signatura: char sub_6F11C( int a1);
 extern char sub_6F11C();
-// plna signatura: int sub_6F1CC( unsigned int a1);
-extern int16_t sub_6F1CC(int16_t a1);
+int16_t GetAmmoSpace_6F1CC(int16_t ammo);
 void GetTechDescLbxName_6F23C(char *name);
 // plna signatura: int sub_6F280();
 extern int sub_6F280();
@@ -1947,8 +1897,6 @@ extern void sub_702EA(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5
 int16_t sub_704A6(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t *a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int16_t sub_70602(int a1, int a2, int a3, int a4, int a5, int16_t *a6);
 int16_t sub_70602(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t *a6);   /* wave 164: the shared tail returns a height; wave 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_7078B(int a1, int a2, int a3, int a4);
-extern int sub_7078B(void);
 // plna signatura: void sub_70875();
 extern void sub_70875();
 // plna signatura: void sub_70F02( int a1, int a2);
@@ -2005,8 +1953,6 @@ extern void sub_7229E(int16_t a1, int8_t a2);
 extern char sub_72346(int16_t a1);
 // plna signatura: _BOOL1 sub_724CF( int a1);
 extern _BOOL1 sub_724CF(int16_t a1);
-// plna signatura: int sub_724E8(int a1, int a2);
-extern int sub_724E8(int a1, uint16_t a2);
 // plna signatura: char sub_7252F( int a1);
 extern char sub_7252F(int16_t a1);
 // plna signatura: int sub_72590();
@@ -2025,8 +1971,6 @@ int16_t sub_72AE4(intptr_t a1, _WORD *a2);   /* vlna 105 + 154: a1 je ukazatel *
 extern char sub_72B33(int a1, int16_t a2, char a3);
 // plna signatura: int GetSelectedShipsScrapValue_72E61();
 extern int GetSelectedShipsScrapValue_72E61();
-// plna signatura: int sub_72EA6(int a1);
-extern int sub_72EA6();
 // plna signatura: int ShowCannotReceiveOrders_72EDF(int a1);
 extern int ShowCannotReceiveOrders_72EDF();
 // plna signatura: int sub_72F19();
@@ -2034,15 +1978,13 @@ extern int sub_72F19();
 // plna signatura: int DrawFleetsScreen_72F92( int a1);
 extern int DrawFleetsScreen_72F92();
 // plna signatura: int sub_732D6( int a1, int a2, int a3);
-extern int sub_732D6(int16_t a1);
+extern void sub_732D6(int16_t a1);
 // plna signatura: int sub_734A9( int a1);
 extern int sub_734A9(int16_t a1);
 // plna signatura: void sub_734F1( int a1);
 extern void sub_734F1(int16_t a1);
 // plna signatura: void sub_737A2();
 extern void sub_737A2();
-// plna signatura: void sub_73873();
-extern void sub_73873();
 // plna signatura: void FleetsScreen_73980(int a1, int16_t *a2, char *a3);
 void FleetsScreen_73980(char *a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _DWORD *sub_744CD(int a1, int a2, int a3, int a4);
@@ -3243,8 +3185,6 @@ void SaveLeaderStars2_96E69(void);
 int16_t sub_96E95(int a1, int a2, int16_t a3, int16_t a4, _BYTE *a5, _WORD *a6, _WORD *a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_97041( int a1, int a2, int16_t *a3, int16_t *a4);
 int sub_97041( int16_t a1, int16_t a2, int16_t *a3, int16_t *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_97156(int a1);
-extern int sub_97156();
 // plna signatura: int sub_9718F( int a1, int a2, int a3, int a4);
 extern int sub_9718F(int a1, int16_t a2, int16_t a3, int a4);
 // plna signatura: bool sub_97287( int a1, int a2);
@@ -3369,12 +3309,8 @@ extern void sub_99E07();
 char sub_99F38(char *a1, _BYTE *a2, unsigned int a3, _BYTE *a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: char sub_9A04B(char *a1, _BYTE *a2, unsigned int a3);
 char sub_9A04B(char *a1, _BYTE *a2, unsigned int a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_9A07B();
-extern char sub_9A07B();
 // plna signatura: void sub_9A125();
 extern void sub_9A125();
-// plna signatura: void sub_9A1F0();
-extern void sub_9A1F0();
 // plna signatura: void BuildPlanetsList_9A2BA(int16_t *a1);
 void BuildPlanetsList_9A2BA(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: _WORD *sub_9A4F1( int a1, _WORD *a2, _WORD *a3);
@@ -3566,19 +3502,6 @@ extern void sub_9FCF0();
 int16_t sub_9FF36(int a1, int16_t a2, int16_t a3, _WORD *a4, int16_t *a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_9FFEC(uint8_t *a1, uint8_t *a2);
 int sub_9FFEC(uint8_t *a1, uint8_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_9FFF5(int a1);
-extern int sub_9FFF5();
-// plna signatura: int sub_A0040(int a1);
-extern int sub_A0040();
-// plna signatura: int16_t GetScrollThumbPos_A00F1(_WORD *a1);
-int16_t GetScrollThumbPos_A00F1(_WORD *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-char sub_A0125(int16_t *a1);   /* wave 184: 1 = clamped */
-// plna signatura: int16_t ScrollBarUp_A015D(int16_t *a1);
-int16_t ScrollBarUp_A015D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t ScrollBarDown_A01C6(int16_t *a1);
-int16_t ScrollBarDown_A01C6(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: _BOOL1 UpdateScrollBar_A0226(int16_t *a1, void (*a2)(_DWORD));
-_BOOL1 UpdateScrollBar_A0226(int16_t *a1, void (*a2)(_DWORD));   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int BuildFleetMarkers_A0305();
 extern int BuildFleetMarkers_A0305();
 // plna signatura: void sub_A070F( int a1);
@@ -3633,7 +3556,7 @@ extern int sub_A1BF4();
 extern int sub_A1C0D();
 // plna signatura: unsigned int sub_A1C74( unsigned int result, int a2, int a3, int a4, int a5, int a6, int a7, _WORD *a8, _WORD *a9, _WORD *a10);
 /* PORT (vlna 105): SKUTECNY prototyp, ne `()`. Blok "plnych signatur" nize je
-   cel� v `#if 0`, takze se na volani NIC nekontroluje - a u funkci s
+   celďż˝ v `#if 0`, takze se na volani NIC nekontroluje - a u funkci s
    UKAZATELOVYMI parametry to znamena, ze volajici zapise do 8bajtoveho slotu
    jen 4 bajty a horni pulka zustane po predchozim zapisu. Presne tim padaly
    LEADERS: `sub_A1C74(..., 0, &v30)` predalo `a9` jako 0x191B7CC800000000
@@ -4906,8 +4829,7 @@ _DWORD *sub_CBEBB();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 extern int AddTaxRateButtons_CBFB5();
 // plna signatura: void *DrawTaxRatePopup_CC152();
 void *DrawTaxRatePopup_CC152();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_CC198(int result, _WORD *a2, int a3);
-int sub_CC198(int result, _WORD *a2, int16_t a3);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+void TaxRateClick_CC198(int16_t input, int16_t *done);
 // plna signatura: void TaxRatePopup_CC20B(int a1, int a2, int *a3, int a4);
 void TaxRatePopup_CC20B(int a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int sub_CC359();
@@ -6805,8 +6727,7 @@ extern int16_t sub_113F5F();
 extern int16_t sub_113F8C();
 // plna signatura: int GetFieldUnderMouse_113FB9();
 extern int GetFieldUnderMouse_113FB9();
-// plna signatura: char *GetHoverField_114177();
-char *GetHoverField_114177();   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int16_t GetHoverField_114177(void);
 // plna signatura: unsigned int AddHiddenField_11438B( int a1, int a2, int a3, int a4, _BYTE *a5, int a6);
 unsigned int AddHiddenField_11438B( int16_t a1, int16_t a2, int a3, int16_t a4, _BYTE *a5, uint16_t a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int AddCircleField_1146FD( int a1, int a2, int a3, _BYTE *a4, int a5);
@@ -6819,8 +6740,7 @@ unsigned int AddHotKey_114C72(_BYTE *a1);   /* vlna 105: skutecny prototyp (ukaz
 extern unsigned int sub_114DCA(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6, int64_t a7, uint16_t a8);
 // plna signatura: unsigned int InitPictureField_114FBA( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6);
 unsigned int InitPictureField_114FBA( int16_t a1, int16_t a2, int a3, _WORD *a4, _BYTE *a5, uint16_t a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char *AddButtonField_1151B0( int a1, int a2, int a3, _WORD *a4, _BYTE *a5, int a6);
-char *AddButtonField_1151B0( int16_t a1, int16_t a2, int a3, void *a4, _BYTE *a5, int16_t a6);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
+int16_t AddButtonField_1151B0(int16_t x, int16_t y, int text, void *picture, _BYTE *hotkey, int16_t help);
 // plna signatura: int AddToggleButtonField_11523B( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7);
 int AddToggleButtonField_11523B( int16_t a1, int16_t a2, int a3, _WORD *a4, int a5, _BYTE *a6, int16_t a7);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
 // plna signatura: int AddLockableButtonField_1152DF( int a1, int a2, int a3, _WORD *a4, int a5, _BYTE *a6, int a7);
@@ -10564,57 +10484,55 @@ int16_t sub_6485F(int16_t result);
 char sub_64883(int a1, char *a2, char *a3, int a4);
 char DebugPause_6497C();
 unsigned int AddComponentListFields_64A02(uint16_t *a1, _WORD *a2, _WORD *a3);
-void sub_64B94(int a1, int a2, int a3);
-int16_t sub_65288(_WORD *a1, _WORD *a2);
+void AddWeaponPopupFields_64B94(int a1, int a2, int a3);
+int16_t AddSpecialListFields_65288(_WORD *a1, _WORD *a2);
 int16_t sub_654DD(int16_t a1);
-int sub_654EA();
-// void sub_65539(int a1, int a2, int16_t *a3);
-char sub_6558C(int16_t a1, int16_t a2, int a3, int a4);
-void sub_65758();
-void sub_65853();
-void sub_65923(int a1);
-void sub_65A2B(int a1, int a2);
-void sub_65B25(int16_t a1, int16_t a2);
+int ClearWeaponPopupFields_654EA();
+// void ShadeDesignScreen_65539(int a1, int a2, int16_t *a3);
+char ShowComponentHelp_6558C(int16_t a1, int16_t a2, int a3, int a4);
+void DrawComponentPopup_65758();
+void DrawSpecialPopup_65853();
+void DrawArcButtons_65A2B(int a1, int a2);
+void DrawModButtons_65B25(int16_t a1, int16_t a2);
 void DrawAmmoButtons_65C32(int16_t a1, int16_t a2);
-void DrawChooseWeaponArc_65CFA();
-void sub_65F33();
-// void sub_6603E(int16_t *a1);
-int16_t sub_6626E();
+void DrawWeaponPopup_65CFA();
+// void ChooseComponent_6603E(int16_t *a1);
+int16_t ListComponents_6626E();
 int PlaceComponentPopup_663B8();
-char sub_6649D(int16_t *a1, int a2, int a3);
-int sub_6667C();
-_BOOL1 sub_666F5();
-int sub_66742();
-char sub_6678C(char a1);
-int sub_66810(char a1);
-void sub_67BC7(int a1);
-void sub_67CCF(int16_t a1);
-void *sub_67E50();
-int sub_67E9C(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4);
-_WORD *sub_67F5C(_WORD *result);
-int16_t sub_67F9F();
-void sub_67FFC(int16_t a1);
-int sub_68177();
-char sub_6825F(int16_t a1);
-void sub_6828D();
-// int16_t sub_6831F(int16_t a1, int16_t a2, int16_t a3);
-void sub_68413();
+char PlaceModButtons_6649D(int16_t *a1, int a2, int a3);
+int PlaceWeaponPopup_6667C();
+_BOOL1 HasOtherWeapon39_666F5();
+int CountTakenSpecials_66742();
+char IsModShown_6678C(char a1);
+int GetSpaceForArc_66810(char a1);
+void ShowModHelp_67BC7(int a1);
+void ShowModRefused_67CCF(int16_t a1);
+void *RedrawDesignUnderPopup_67E50();
+int FindWeaponRow_67E9C(int16_t a1, int16_t a2, _WORD *a3, _WORD *a4);
+_WORD *GetChosenMods_67F5C(_WORD *result);
+int16_t RestoreListPlace_67F9F();
+void ChooseDesignWeapon_67FFC(int16_t a1);
+int ScrollToChosenWeapon_68177();
+char IsModListed_6825F(int16_t a1);
+void MarkFittingWeapons_6828D();
+// int16_t GetUsedSpaceWithWeapon_6831F(int16_t a1, int16_t a2, int16_t a3);
+void ListSpecials_68413();
 int PlaceSpecialPopup_686CB(int a1, int16_t a2);
-// int16_t sub_68755(int16_t *a1);
-// int sub_68D3D(int16_t a1, _WORD *a2, int16_t *a3, int a4);
+// int16_t ChooseSpecial_68755(int16_t *a1);
+// int GetSpecialCostAndSpace_68D3D(int16_t a1, _WORD *a2, int16_t *a3, int a4);
 int16_t sub_68E78(int a1, int16_t a2, int16_t a3);
-void sub_6908A(int a1);
+void ListWeaponMods_6908A(int a1);
 int ValidateWeaponArc_691A3(char *a1);
-void TryAddDesignWeapon_6921B(int16_t a1);
-int16_t sub_69529(int16_t a1);
-int sub_6953B(int16_t a1);
-void ChooseWeaponArc_69583();
+void ListWeapons_6921B(int16_t a1);
+int16_t GetListedWeapon_69529(int16_t a1);
+int SetWeaponPopupHelp_6953B(int16_t a1);
+void ChooseWeapon_69583();
 int DrawFrameRect_69E2F(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, int16_t a6);
-int sub_69E59(int a1, int a2);
+int CompareWeaponCost_69E59(int a1, int a2);
 unsigned int AddDesignFields_69E62();
 char GetSizeButtonState_6A3E5();
-int16_t GetWeaponModDamageBonus_6A406(int16_t result, _WORD *a2, _WORD *a3);
-int16_t GetWeaponMountMultiplier_6A636(int16_t result, _WORD *a2, _WORD *a3);
+int16_t SumModPercents_6A406(int16_t result, _WORD *a2, _WORD *a3);
+int16_t GetMountPercents_6A636(int16_t result, _WORD *a2, _WORD *a3);
 void GetScreenDesign_6A6A1(int a1);
 int LoadBlueprint_6A7C8(int16_t a1, int16_t a2);
 int CountDesignWeapons_6AB1B();
@@ -10658,7 +10576,7 @@ int sub_6D0DE(int a1, char a2);
 int sub_6D10F(char a1);
 char sub_6D167();
 char sub_6D191();
-int sub_6D1B4(int16_t a1, int16_t a2, uint16_t a3, int16_t a4);
+int GetBaseWeaponSpace_6D1B4(int16_t a1, int16_t a2, uint16_t a3, int16_t a4);
 void DrawDesignInfo_6D29C();
 int16_t sub_6E091(int16_t a1);
 int sub_6E1A0(int16_t a1, int *a2);
@@ -10677,15 +10595,15 @@ int sub_6E81F();
 int SumDesignSpace_6E862();
 int UpdateDesign_6E8DA(int16_t a1);
 void StoreBlueprint_6EA48(int16_t a1, int16_t a2);
-int sub_6EC74(int16_t a1, int a2, int16_t a3, uint16_t a4, int16_t a5);
-_BOOL2 IsBeamWeapon_6EDAE(int16_t a1);
+int GetWeaponCost_6EC74(int16_t a1, int a2, int16_t a3, uint16_t a4, int16_t a5);
+_BOOL2 IsMissileWeapon_6EDAE(int16_t a1);
 int sub_6EDC6(int16_t a1);
-int CalcWeaponDamage_6EE8E(int a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
+int GetWeaponSpace_6EE8E(int a1, int16_t a2, int16_t a3, int16_t a4, uint16_t a5, int16_t a6);
 int16_t GetWeaponType_6EFEB(int16_t a1);
 char GetWeaponArcText_6EFF8(char result, _BYTE *a2);
 int GetWeaponModsText_6F07F(int16_t a1, char *a2);
 char sub_6F11C(int16_t a1);
-int sub_6F1CC(uint16_t a1);
+int GetAmmoSpace_6F1CC(uint16_t a1);
 char *GetTechDescLbxName_6F23C(char *a1);
 int sub_6F280();
 int sub_6F52D();
@@ -10718,7 +10636,6 @@ int sub_702E5();
 void sub_702EA(int16_t a1, int a2, int a3, int a4, int16_t a5, int16_t a6);
 int16_t sub_704A6(int a1, int a2, int a3, int a4, int a5, int16_t *a6);
 int16_t sub_70602(int a1, int16_t a2, int a3, int16_t a4, int16_t a5, int16_t *a6);   /* wave 164 */
-int sub_7078B(int a1, int a2, int a3, int a4);
 void sub_70875();
 void sub_70F02(int16_t a1, int16_t a2);
 int sub_7109B();
@@ -10747,7 +10664,6 @@ void sub_7226A(int16_t a1);
 void sub_7229E(int16_t a1, char a2);
 char sub_72346(int16_t a1);   /* wave 163 */
 _BOOL1 sub_724CF(int16_t a1);
-int sub_724E8(int a1, int16_t a2);
 char sub_7252F(int16_t a1);
 int sub_72590();
 _BOOL1 sub_72617();
@@ -10757,7 +10673,6 @@ int sub_72A65();
 int16_t sub_72AE4(intptr_t a1, _WORD *a2);   /* vlna 154 */
 char sub_72B33(int a1, int a2, char a3);
 int GetSelectedShipsScrapValue_72E61();
-int sub_72EA6(int a1);
 int ShowCannotReceiveOrders_72EDF(int a1);
 int sub_72F19();
 // int DrawFleetsScreen_72F92(int16_t a1);
@@ -10765,7 +10680,6 @@ int sub_72F19();
 int sub_734A9(int16_t a1);
 void sub_734F1(int16_t a1);
 void sub_737A2();
-void sub_73873();
 // void FleetsScreen_73980(int a1, int16_t *a2, char *a3);
 _DWORD *sub_744CD(int a1, int16_t a2, int a3, char a4);
 void sub_74502();
@@ -11374,7 +11288,6 @@ void sub_96E0B();
 void sub_96E27();
 int sub_96E95(int a1, int a2, int16_t a3, int16_t a4, _BYTE *a5, _WORD *a6, _WORD *a7);
 int sub_97041(int16_t a1, int16_t a2, int16_t *a3, int16_t *a4);
-int sub_97156(int a1);
 // int sub_9718F(int16_t a1, int16_t a2, char a3, int a4);
 bool sub_97287(int16_t a1, int16_t a2);
 int sub_972C4(int16_t a1, int16_t a2);
@@ -11437,9 +11350,7 @@ void sub_99AFA();
 void sub_99E07();
 char sub_99F38(char *a1, _BYTE *a2, uint8_t a3, _BYTE *a4);
 char sub_9A04B(char *a1, _BYTE *a2, uint8_t a3);
-char sub_9A07B();
 void sub_9A125();
-void sub_9A1F0();
 void BuildPlanetsList_9A2BA(int16_t *a1);
 _WORD *sub_9A4F1(int16_t a1, _WORD *a2, _WORD *a3);
 int sub_9A5E8(int16_t a1);
@@ -11533,12 +11444,6 @@ char sub_9FC27(int a1); // vlna 58: registrovy argument (EAX) - ukazatel na sera
 void sub_9FCF0(int16_t a1);
 int16_t sub_9FF36(int a1, int16_t a2, int16_t a3, _WORD *a4, int16_t *a5);
 int sub_9FFEC(uint8_t *a1, uint8_t *a2);
-int sub_9FFF5(int a1);
-int sub_A0040(int a1);
-int16_t GetScrollThumbPos_A00F1(_WORD *a1);
-int16_t ScrollBarUp_A015D(int16_t *a1);
-int16_t ScrollBarDown_A01C6(int16_t *a1);
-_BOOL1 UpdateScrollBar_A0226(int16_t *a1, void (*a2)(_DWORD));
 int BuildFleetMarkers_A0305();
 void sub_A070F(char a1);
 int UpdateFleetMarkerPositions_A07C8();
@@ -15301,7 +15206,7 @@ extern type_rec_1845F0* dword_1845F0;
 extern type_ground_army* dword_19F37C;
 extern type_rec_19B888* dword_19B888;
 extern type_rec_193184* dword_193184;
-extern type_rec_192694* dword_192694;
+extern type_listed_weapon *weaponList_192694;
 extern type_rec_1B081C* dword_1B081C;
 extern type_presence* combatPresence_1AA3E0;
 extern uint8_t (*dword_1AA1B4)[72];
@@ -15356,7 +15261,23 @@ extern type_rec_1A11AC* dword_1A11AC;
 extern type_rec_19C598* dword_19C598;
 extern type_rec_19C038* dword_19C038;
 extern type_rec_19C044* dword_19C044;
-extern type_rec_1975C4* dword_1975C4;
+extern type_scroll_list *scrollList_1975C4;
+int16_t GetScrollThumbSize_A00F1(type_scroll_list *list);
+bool ClampScrollThumb_A0125(type_scroll_list *list);
+int16_t GetScrollFirstRow_A0040(const type_scroll_list *list);
+void PlaceScrollThumb_9FFF5(type_scroll_list *list);
+void ScrollListDown_A015D(type_scroll_list *list);
+void ScrollListUp_A01C6(type_scroll_list *list);
+bool UpdateScrollBar_A0226(type_scroll_list *list, void (*draw)(void));
+void InitFleetPanelScroll_724E8(type_scroll_list *list, int16_t count);
+void InitFleetsScroll_72EA6(type_scroll_list *list);
+void InitLeadersScroll_97156(type_scroll_list *list);
+void DrawFleetPanelScroll_7078B(void);
+void DrawScrollThumb_73873(void);
+void DrawPlanetsScroll_9A1F0(void);
+void DrawSpecialsScroll_65923(void);
+void DrawWeaponsScroll_65F33(void);
+void sub_9A07B(void);
 extern type_flic_header *designBackground_1927F4;
 extern type_flic_header *prevPictureButton_192810;
 extern type_flic_header *nextPictureButton_1927D0;
@@ -15468,18 +15389,7 @@ extern TypeSaveSlotInfo_199699 saveSlotInfo_199699[11];
 #define word_199ECB (*(int16_t *)(blok_199EC7 + 4))
 #define word_199ECD (*(int16_t *)(blok_199EC7 + 6))
 #define byte_199ECF (blok_199EC7[8])
-extern int16_t word_199ED0_block[15];   /* vlna 157: struktura posuvniku */
-#define word_199ED0  (word_199ED0_block[0])
-#define word_199ED2  (word_199ED0_block[1])   /* vlna 157 */
-#define word_199ED6  (word_199ED0_block[3])   /* vlna 157 */
-#define word_199ED8  (word_199ED0_block[4])   /* vlna 157 */
-#define word_199EDA  (word_199ED0_block[5])   /* vlna 157 */
-#define word_199EDC  (word_199ED0_block[6])   /* vlna 157 */
-#define word_199EDE  (word_199ED0_block[7])   /* vlna 157 */
-#define word_199EE0  (word_199ED0_block[8])   /* vlna 157 */
-#define word_199EE2  (word_199ED0_block[9])   /* vlna 157 */
-#define byte_199EE8  (((char *)word_199ED0_block)[24])   /* vlna 157 */
-#define byte_199EEA  (((char *)word_199ED0_block)[26])   /* vlna 157 */
+extern type_scroll_list fleetScroll_199ED0;   /* the ships in the panel of a fleet */
 extern uint8_t* dword_19A00C;
 extern int (*dword_19B568)(void);
 #define byte_19B689 (byte_19B688[1])

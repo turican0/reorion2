@@ -1606,7 +1606,7 @@ void sub_1E0AB0(int a1, int a2)
         {
           v40 = *(_WORD *)(a2 + 118);
           Print_1212B3(35, v40, *(int *)((char *)&off_17EEE0 + 47 * *(int16_t *)(v39 + ((int)(intptr_t)shipDesignState_1927A8) + 181)));
-          v41 = dword_19269C[*(int16_t *)(v39 + ((int)(intptr_t)shipDesignState_1927A8) + 181)];
+          v41 = specialDescriptions_19269C[*(int16_t *)(v39 + ((int)(intptr_t)shipDesignState_1927A8) + 181)];
           *(_DWORD *)(a2 + 118) += 13;
           Print_1212B3(270, v40, v41);
         }
@@ -1671,7 +1671,7 @@ void sub_1E0AB0(int a1, int a2)
 // 17EEE0: using guessed type _UNKNOWN *off_17EEE0;
 // 17F803: using guessed type _UNKNOWN *((_UNKNOWN *)(uintptr_t)off_17F803);
 // 17F807: using guessed type _UNKNOWN *((_UNKNOWN *)(uintptr_t)off_17F807);
-// 19269C: using guessed type int dword_19269C[39];
+// 19269C: using guessed type int specialDescriptions_19269C[39];
 // 19999A: using guessed type int dword_19999A;
 // 1999BC: using guessed type int16_t word_1999BC;
 // 199EED: using guessed type char designWeaponCount_199EED;

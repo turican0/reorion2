@@ -1589,7 +1589,7 @@ void ColoniesScreen_C4562(int a1, int a3)
      COLONIES pak byla prazdna (zadny radek, zadne panely). */
   char v9[500]; // [esp+0h] [ebp-200h] BYREF
   int v10; // [esp+1F4h] [ebp-Ch] BYREF
-  char *v11; // [esp+1F8h] [ebp-8h] BYREF
+  int16_t v11; // [esp+1F8h] [ebp-8h] BYREF
   int16_t v12; // [esp+1FCh] [ebp-4h] BYREF
 
   v12 = 0;
@@ -1653,7 +1653,7 @@ void ColoniesScreen_C4562(int a1, int a3)
     v7 = GetInput_1171AB(a1);
     v12 = v7;
     v11 = GetHoverField_114177();
-    if ( !sub_C4343(&v12, (int16_t *)&v11, a3) )
+    if ( !sub_C4343(&v12, &v11, a3) )
     {
       sub_C683E();
       sub_BF52F();

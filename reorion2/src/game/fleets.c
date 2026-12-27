@@ -99,9 +99,9 @@ void sub_6FF08(int16_t a2)
                                           asc_1792A9,
                                           40);
       }
-      word_199EE0 = word_19994E;
-      word_199EE2 = word_199950;
-      word_199A00 = sub_115478(v3 + 192, v4 + 66, 0, 102, 0, 102, 10, 102, (int)&word_199ED0, &unk_1792A6, 0);
+      fleetScroll_199ED0.upField = word_19994E;
+      fleetScroll_199ED0.downField = word_199950;
+      word_199A00 = sub_115478(v3 + 192, v4 + 66, 0, 102, 0, 102, 10, 102, (int)(intptr_t)&fleetScroll_199ED0, &unk_1792A6, 0);
     }
     word_1999CC = -1000;
     word_1999CE = -1000;
@@ -345,40 +345,18 @@ int16_t sub_70602(int16_t a1, int16_t a2, int16_t a3, int16_t a4, int16_t a5, in
 
 
 //----- (0007078B) --------------------------------------------------------
-int sub_7078B(void)
+void DrawFleetPanelScroll_7078B(void)
 {
-  int16_t a1;
-  int16_t a4;
-  int16_t v4; // si
-  int16_t v5; // di
-  int16_t v7; // [esp+4h] [ebp-18h]
-  int16_t v8; // [esp+8h] [ebp-14h]
-  int16_t v9; // [esp+Ch] [ebp-10h]
-  int16_t v10; // [esp+10h] [ebp-Ch]
-  int16_t v11; // [esp+14h] [ebp-8h]
-  uint8_t v12; // [esp+18h] [ebp-4h]
+  const type_scroll_list *list = &fleetScroll_199ED0;
+  int16_t x = word_19302C + word_199BAC;
+  int16_t y = word_199BAE + word_19302E;
+  int16_t top = list->length - (list->thumb + list->thumbSize / 2) + y + 67;
+  int i;
 
-  v9 = word_199BAC;
-  v8 = word_19302C;
-  a1 = word_19302E;
-  a4 = word_199BAE;
-  v12 = 116;
-  v4 = 0;
-  v7 = word_199BAE + word_19302E;
-  v5 = word_19302C + word_199BAC + 192;
-  v10 = word_199EDE - (word_199ED0 + word_199ED6 / 2) + a4 + a1 + 67;
-  v11 = word_199ED6 + v10;
-  do
-  {
-    DrawLine_134D2D(v5, v10, v5, v11, v12);
-    if ( !(v4 % 2) )
-      --v12;
-    ++v4;
-    ++v5;
-  }
-  while ( v4 < 9 );
+  for ( i = 0; i < 9; ++i )
+    DrawLine_134D2D(x + 192 + i, top, x + 192 + i, list->thumbSize + top, 116 - (i + 1) / 2);
   dword_193270 = LbxCacheLoad_127C27(aBuffer0Lbx_0, 57, lbxCachePool_193174);
-  return FlicDraw_12A478(v8 + v9 + 189, v7 + 66, dword_193270);
+  FlicDraw_12A478(x + 189, y + 66, dword_193270);
 }
 
 
@@ -473,17 +451,8 @@ void sub_70875()
     v6 = (v5 + 2) / 3;
     if ( v6 <= 1 )
       v6 = 1;
-    word_199EDA = 3;
-    word_199EDE = 102;
-    word_199ED8 = v6;
-    word_199EDC = 0;
-    word_199ED6 = GetScrollThumbPos_A00F1(&word_199ED0);
+    InitFleetPanelScroll_724E8(&fleetScroll_199ED0, v6);
     v55 = 1;
-    word_199ED2 = -1;
-    byte_199EE8 = 2;
-    byte_199EEA = 1;
-    dword_1975C4 = (type_rec_1975C4 *)&word_199ED0;
-    word_199ED0 = word_199EDE - word_199ED6 / 2;
     sub_77BF1();
   }
   v7 = GetShipListOwner_77FE9(v49);
@@ -532,7 +501,7 @@ void sub_70875()
   }
   v10 = 0;
   v11 = 0;
-  word_1999FC = 3 * word_199EDC;
+  word_1999FC = 3 * fleetScroll_199ED0.first;
   while ( !v10 && word_199A06 != v46 )
   {
     if ( v49 == -1 || v11 >= 500 )
@@ -615,7 +584,7 @@ void sub_70875()
   {
     DrawFleetDestinationInfo_71506();
     if ( word_199BB8 > 9 )
-      UpdateScrollBar_A0226(&word_199ED0, (void (*)(_DWORD))sub_7078B);
+      UpdateScrollBar_A0226(&fleetScroll_199ED0, DrawFleetPanelScroll_7078B);
   }
   byte_199F00 = 0;
   if ( byte_199F23 )
@@ -1760,26 +1729,18 @@ _BOOL1 sub_724CF( int16_t a1)
 
 
 //----- (000724E8) --------------------------------------------------------
-int sub_724E8(int a1, uint16_t a2)
+void InitFleetPanelScroll_724E8(type_scroll_list *list, int16_t count)
 {
-  int16_t v3; // ax
-  int result; // eax
-  int16_t v5; // dx
-
-  *(_WORD *)(a1 + 10) = 3;
-  *(_WORD *)(a1 + 14) = 102;
-  *(_WORD *)(a1 + 12) = 0;
-  *(_WORD *)(a1 + 8) = a2;
-  v3 = GetScrollThumbPos_A00F1((_WORD *)a1);
-  *(_WORD *)(a1 + 6) = v3;
-  result = v3 / 2;
-  *(_WORD *)(a1 + 2) = -1;
-  *(_BYTE *)(a1 + 24) = 2;
-  v5 = *(_WORD *)(a1 + 14);
-  *(_BYTE *)(a1 + 26) = 1;
-  dword_1975C4 = a1;
-  *(_WORD *)a1 = v5 - result;
-  return result;
+  list->visible = 3;
+  list->length = 102;
+  list->first = 0;
+  list->count = count;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  list->setThumb = -1;
+  list->unknown24 = 2;
+  list->step = 1;
+  scrollList_1975C4 = list;
+  list->thumb = list->length - list->thumbSize / 2;
 }
 
 
@@ -1860,7 +1821,6 @@ int64_t sub_7267D(
   _WORD *v13; // ecx
   uint16_t v14; // ax
   _WORD *v15; // ecx
-  type_rec_1975C4 *v16; // eax
   uint16_t v17; // ax
   uint16_t *v18; // edx
   int16_t v20; // [esp+8h] [ebp-14h] BYREF
@@ -1912,9 +1872,8 @@ int64_t sub_7267D(
     *a7 = v14;
     *a6 = (uint16_t)AddButtonField_1151B0(283, 249, (int)&unk_1792C8, v15, byte_1792D3, 40);
   }
-  v16 = dword_1975C4;
-  dword_1975C4->unknown18 = *a5;
-  v16->unknown16 = *a4;
+  scrollList_1975C4->downField = *a5;
+  scrollList_1975C4->upField = *a4;
   if ( byte_19BED1 == 2 )
   {
     byte_19BED1 = 2;
@@ -1941,7 +1900,7 @@ int64_t sub_7267D(
   if ( word_1999D8 > -1 )
   {
     sub_75B80(a10, v24, v23, v21, v22);
-    dword_1975C4->unknown8 = (uint8_t)byte_199EFC;
+    scrollList_1975C4->count = (uint8_t)byte_199EFC;
   }
   sub_9023B(15, 52, 305, 182, 0, 0, 1, &v20, (int)word_190178, &word_19997A);
   word_19C18C = AddHiddenField_11438B(0, 470, 10, 479, &unk_1792C8, 41);
@@ -1966,8 +1925,8 @@ int sub_72A65()
   dword_192B68 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 250);
   dword_192B6C = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 500);
   dword_193188 = (int)(_DWORD*)AllocateNextBlock_110D3C(mainPool_192ED4, 134);
-  dword_1975C4 = (type_rec_1975C4 *)AllocateNextBlock_110D3C(mainPool_192ED4, 29);
-  memset((int)(intptr_t)dword_1975C4, 0, 29);
+  scrollList_1975C4 = (type_scroll_list *)AllocateNextBlock_110D3C(mainPool_192ED4, sizeof *scrollList_1975C4);
+  memset(scrollList_1975C4, 0, sizeof *scrollList_1975C4);
   return GetRemainingBlockSpace_111499(mainPool_192ED4);
 }
 
@@ -2180,23 +2139,15 @@ int GetSelectedShipsScrapValue_72E61()
 
 
 //----- (00072EA6) --------------------------------------------------------
-int sub_72EA6(int a1)
+void InitFleetsScroll_72EA6(type_scroll_list *list)
 {
-  int16_t v2; // ax
-  int result; // eax
-  int16_t v4; // dx
-
-  *(_WORD *)(a1 + 10) = 5;
-  *(_WORD *)(a1 + 14) = 234;
-  v2 = GetScrollThumbPos_A00F1((_WORD *)a1);
-  *(_WORD *)(a1 + 6) = v2;
-  result = v2 / 2;
-  *(_WORD *)(a1 + 2) = -1;
-  *(_BYTE *)(a1 + 24) = 0;
-  v4 = *(_WORD *)(a1 + 14);
-  *(_BYTE *)(a1 + 26) = 1;
-  *(_WORD *)a1 = v4 - result;
-  return result;
+  list->visible = 5;
+  list->length = 234;
+  list->thumbSize = GetScrollThumbSize_A00F1(list);
+  list->setThumb = -1;
+  list->unknown24 = 0;
+  list->step = 1;
+  list->thumb = list->length - list->thumbSize / 2;
 }
 
 
@@ -2279,7 +2230,7 @@ int DrawFleetsScreen_72F92( int a1)
   {
     v8 = 0;
     v2 = 0;
-    LOWORD(v1) = dword_1975C4->unknown12 * (uint8_t)byte_199F14;
+    LOWORD(v1) = scrollList_1975C4->first * (uint8_t)byte_199F14;
     while ( (int16_t)v1 < word_19992E && !v8 )
     {
       v3 = sub_113F8C();
@@ -2305,8 +2256,7 @@ int DrawFleetsScreen_72F92( int a1)
     sub_72F19();
   if ( word_19992E > 0 )
   {
-    v1 = sub_73873;
-    if ( UpdateScrollBar_A0226((int16_t *)dword_1975C4, (void (*)(_DWORD))sub_73873) )
+    if ( UpdateScrollBar_A0226(scrollList_1975C4, DrawScrollThumb_73873) )
       word_19991C = -1;
   }
   if ( word_199932 <= -1 || byte_199EFA || word_1999D8 <= -1 )
@@ -2339,7 +2289,7 @@ int DrawFleetsScreen_72F92( int a1)
 
 
 //----- (000732D6) --------------------------------------------------------
-int sub_732D6( int16_t a1)
+void sub_732D6(int16_t a1)
 {
   int16_t a2;
   int16_t a3;
@@ -2382,9 +2332,8 @@ int sub_732D6( int16_t a1)
     v17 = 57;
     v20 = 1;
   }
-  result = (int)(intptr_t)dword_1975C4;
   a2 = (uint8_t)byte_199F14;
-  a3 = dword_1975C4->unknown12;
+  a3 = scrollList_1975C4->first;
   for ( i = a2 * a3; i < word_19992E && !v23; ++i )
   {
     v13 = 13 * i;
@@ -2423,7 +2372,6 @@ int sub_732D6( int16_t a1)
     if ( ++v3 >= result )
       v23 = 1;
   }
-  return result;
 }
 
 
@@ -2595,62 +2543,39 @@ void sub_737A2()
 
 
 //----- (00073873) --------------------------------------------------------
-void sub_73873()
+/* the scroll bar of the ships, on the fleets screen or on the leaders screen */
+void DrawScrollThumb_73873(void)
 {
-  int16_t v0; // si
-  int16_t v1; // edi
-  int v2; // ecx
-  int16_t v3; // dx
-  int16_t v4; // edi
-  int16_t v5; // ax
-  int16_t v6; // di
-  int16_t v7; // [esp+0h] [ebp-20h]
-  int16_t v8; // [esp+4h] [ebp-1Ch]
-  int16_t v9; // [esp+8h] [ebp-18h]
-  int16_t v10; // [esp+Ch] [ebp-14h]
-  int16_t v11; // [esp+14h] [ebp-Ch]
-  int16_t v12; // [esp+18h] [ebp-8h]
-  int16_t v13; // [esp+1Ch] [ebp-4h]
+  const type_scroll_list *list = scrollList_1975C4;
+  int16_t x, y, width, frameX;
+  uint8_t color;
+  int16_t top;
+  int i;
 
-  v10 = dword_1975C4->unknown6;
   if ( currentScreen_199A08 == 4 )
   {
-    v0 = 606;
-    v1 = 86;
-    v13 = 12;
-    v12 = 166;
-    v8 = 605;
+    x = 606;
+    y = 86;
+    width = 12;
+    color = 166;
+    frameX = 605;
   }
   else
   {
-    v0 = g_orion150 ? 615 : 613;   /* 1.50 738CC, 738D8, 738E6: 267h, 6, 266h */
-    v1 = 45;
-    v13 = g_orion150 ? 6 : 10;
-    v12 = 175;
-    v8 = g_orion150 ? 614 : 612;
+    x = g_orion150 ? 615 : 613;   /* 1.50 738CC, 738D8, 738E6: 267h, 6, 266h */
+    y = 45;
+    width = g_orion150 ? 6 : 10;
+    color = 175;
+    frameX = g_orion150 ? 614 : 612;
   }
-  v9 = v1;
-  v2 = (int16_t)(v1 + dword_1975C4->unknown14);
-  v3 = v1;
-  v4 = dword_1975C4->unknown14 - (dword_1975C4->unknown0 + dword_1975C4->unknown6 / 2) + v1;
-  SetWindow_128AB6(v0, v3, v0 + v13, v2);
+  top = list->length - (list->thumb + list->thumbSize / 2) + y;
+  SetWindow_128AB6(x, y, x + width, (int16_t)(y + list->length));
   EnableClipping_12B634();
-  v11 = 0;
-  v5 = v4 + 1;
-  v6 = v10 + v4;
-  v7 = v5;
-  while ( v11 < v13 )
-  {
-    DrawLine_134D2D(v0, v7, v0, v6, v12);
-    if ( !(v11 % 2) )
-      --v12;
-    ++v11;
-    ++v0;
-  }
+  for ( i = 0; i < width; ++i )
+    DrawLine_134D2D(x + i, top + 1, x + i, list->thumbSize + top, color - (i + 1) / 2);
   DisableClipping_12B65C();
   ResetWindow_128BE7();
-  Hook150_1E3488(v8, v9, dword_192B60);   /* 1.50 073976 */
-  return;   /* vlna 79: JUMPOUT byl NO-OP, cil 0x734A2 je epilog funkce */
+  Hook150_1E3488(frameX, y, dword_192B60);   /* 1.50 073976 */
 }
 
 
@@ -2659,11 +2584,6 @@ void FleetsScreen_73980(char *a3)
 {
   int16_t a1;
   int v3; // eax
-  int v4; // ebx
-  int16_t v5; // ax
-  uint16_t v6; // edx
-  uint16_t v7; // edx
-  int16_t v8; // ax
   int v10; // eax
   int64_t v11 = 0; // rax
   int16_t v12; // bx
@@ -2679,7 +2599,6 @@ void FleetsScreen_73980(char *a3)
   int16_t v22; // bx
   char *v23; // eax
   int v24; // edx
-  int v25; // ebx
   int16_t v26; // ax
   int16_t v27; // ax
   _BYTE *v28; // edi
@@ -2688,9 +2607,6 @@ void FleetsScreen_73980(char *a3)
   int v31; // eax
   _BOOL1 v32; // zf
   int16_t v33; // ax
-  type_rec_1975C4 *v34; // eax
-  int16_t v35; // ax
-  int v36; // edx
   int16_t v37; // ax
   int v38; // eax
   type_star *v39; // [esp-4h] [ebp-646h]
@@ -2718,7 +2634,7 @@ void FleetsScreen_73980(char *a3)
   uint16_t v87; // [esp+6A0h] [ebp+5Eh] BYREF
   int16_t v88; // [esp+6A4h] [ebp+62h] BYREF
   int16_t v89; // [esp+6A8h] [ebp+66h]
-  char *v90; // [esp+6ACh] [ebp+6Ah]
+  int16_t v90; // [esp+6ACh] [ebp+6Ah]
   int v91; // [esp+6B0h] [ebp+6Eh]
   int16_t v92; // [esp+6B4h] [ebp+72h] BYREF
   uint16_t v93; // [esp+6B8h] [ebp+76h] BYREF
@@ -2730,7 +2646,7 @@ void FleetsScreen_73980(char *a3)
   a1 = mapScale_199992;
   v89 = a1;
   sub_A20CD();
-  dword_1975C4 = 0;
+  scrollList_1975C4 = 0;
   word_1999A4 = 347;
   word_1999A8 = 53;
   byte_199F14 = 4;
@@ -2763,19 +2679,8 @@ void FleetsScreen_73980(char *a3)
   v83 = 0;
   v95 = 0;
   sub_7267D(&v86, &v92, &v82, &v93, &v81, &v80, &v75, &v87, &v88, &v85);
-  v4 = (int)(intptr_t)dword_1975C4;
-  dword_1975C4->unknown10 = 5;
-  *(_WORD *)(v4 + 14) = 234;
-  v5 = GetScrollThumbPos_A00F1((_WORD *)v4);
-  *(_WORD *)(v4 + 6) = v5;
-  *(_WORD *)(v4 + 2) = -1;
-  *(_BYTE *)(v4 + 24) = 0;
-  v6 = *(int16_t *)(v4 + 14);
-  *(_BYTE *)(v4 + 26) = 1;
-  v7 = v6 - v5 / 2;
-  v8 = word_19992C;
-  *(_WORD *)v4 = v7;
-  sub_6F88F(v8);
+  InitFleetsScroll_72EA6(scrollList_1975C4);
+  sub_6F88F(word_19992C);
   sub_1172D4();
   byte_199F05 = 2;
   sub_124C08();
@@ -2868,7 +2773,7 @@ void FleetsScreen_73980(char *a3)
 LABEL_19:
     if ( word_199932 == currentPlayer_19999C )
     {
-      v17 = sub_76F22((int16_t)v90, v91, (int16_t *)&v76, &v78);
+      v17 = sub_76F22(v90, v91, (int16_t *)&v76, &v78);
       if ( v76 > -1 )
       {
         selectedStar_199960 = -1;
@@ -2885,7 +2790,7 @@ LABEL_19:
         byte_199EFE = 1;
       }
     }
-    v18 = sub_890EF((int16_t)v90, v91, (int16_t *)&v79, &v73);
+    v18 = sub_890EF(v90, v91, (int16_t *)&v79, &v73);
     if ( v79 > -1 )
     {
       word_19990E = -1;
@@ -2939,7 +2844,7 @@ LABEL_19:
       }
     }
     v24 = (int16_t)v91;
-    v26 = sub_749F0((int16_t)v90, v91, &v76, &v78);
+    v26 = sub_749F0(v90, v91, &v76, &v78);
     if ( v26 )
     {
       if ( v26 == 4 && v76 > -1 )
@@ -2950,9 +2855,8 @@ LABEL_19:
     }
     else
     {
-      v24 = dword_1975C4->unknown14;
       byte_199EFE = 1;
-      dword_1975C4->unknown0 = v24;
+      scrollList_1975C4->thumb = scrollList_1975C4->length;
       if ( word_1999D8 != word_1999BE )
       {
         if ( word_1999BE != -1 )
@@ -3029,11 +2933,11 @@ LABEL_53:
     }
     if ( (int16_t)v91 == v81 )
     {
-      ScrollBarUp_A015D((int16_t *)dword_1975C4);
+      ScrollListDown_A015D(scrollList_1975C4);
     }
     else if ( (_WORD)v91 == v93 )
     {
-      ScrollBarDown_A01C6((int16_t *)dword_1975C4);
+      ScrollListUp_A01C6(scrollList_1975C4);
     }
     if ( (int16_t)v91 == v86 && byte_19BED1 != 2 )
     {
@@ -3063,7 +2967,7 @@ LABEL_53:
       if ( (int16_t)v24 != word_1999D8 )
       {
         byte_199EFA = 1;
-        dword_1975C4->unknown0 = -1;
+        scrollList_1975C4->thumb = -1;
         word_19991C = -1;
         byte_199EFE = 1;
         if ( !v30 )
@@ -3079,7 +2983,7 @@ LABEL_53:
       if ( (int16_t)v24 != word_1999D8 )
       {
         word_19991C = -1;
-        dword_1975C4->unknown0 = -1;
+        scrollList_1975C4->thumb = -1;
         byte_199EFA = 1;
         byte_199EFE = 1;
         if ( !v32 )
@@ -3099,13 +3003,12 @@ LABEL_53:
         if ( !v33 )
           sub_74502();
       }
-      v34 = dword_1975C4;
-      v24 = dword_1975C4->unknown14;
+      v24 = scrollList_1975C4->length;
       v95 = 1;
-      dword_1975C4->unknown0 = v24;
+      scrollList_1975C4->thumb = scrollList_1975C4->length;
       byte_199EFA = 1;
       byte_199EFE = 1;
-      v34->unknown12 = -1;
+      scrollList_1975C4->first = -1;
       if ( g_orion150 )   /* 1.50 0743AA: sub_1E34DF */
         word_19991C = -1;
     }
@@ -3116,18 +3019,9 @@ LABEL_53:
     }
     if ( v94 )
     {
-      v25 = (int)(intptr_t)dword_1975C4;
-      dword_1975C4->unknown10 = 5;
-      *(_WORD *)(v25 + 14) = 234;
-      v35 = GetScrollThumbPos_A00F1((_WORD *)v25);
-      *(_WORD *)(v25 + 6) = v35;
-      *(_WORD *)(v25 + 2) = -1;
-      *(_BYTE *)(v25 + 24) = 0;
-      v36 = *(int16_t *)(v25 + 14);
-      *(_BYTE *)(v25 + 26) = 1;
-      v24 = v36 - v35 / 2;
+      InitFleetsScroll_72EA6(scrollList_1975C4);
+      v24 = scrollList_1975C4->thumb;
       v94 = 0;
-      *(_WORD *)v25 = v24;
     }
     sub_6F88F(word_19992C);
     if ( byte_199F1E )
@@ -3898,7 +3792,7 @@ int16_t sub_75398()
   int16_t i; // ax
 
   v0 = 0;
-  for ( i = (uint8_t)byte_199F14 * dword_1975C4->unknown12; i < word_19992E; ++i )
+  for ( i = (uint8_t)byte_199F14 * scrollList_1975C4->first; i < word_19992E; ++i )
   {
     if ( *(_BYTE *)(dword_192B24 + 13 * i + 4) )
       ++v0;
@@ -4317,7 +4211,7 @@ int16_t sub_75B80(int16_t *a1, int16_t a2, int16_t a3, int a4, int16_t a5)
   char v11; // [esp+Ch] [ebp-4h]
 
   if ( word_1999D8 <= -1
-    || word_1999BE == word_1999D8 && word_19992A == dword_1975C4->unknown12 && word_19992A != -1 )
+    || word_1999BE == word_1999D8 && word_19992A == scrollList_1975C4->first && word_19992A != -1 )
   {
     if ( word_19C53C > -1 && word_19992E > 1 )
     {
@@ -4335,7 +4229,7 @@ int16_t sub_75B80(int16_t *a1, int16_t a2, int16_t a3, int a4, int16_t a5)
   else
   {
     word_1999BE = word_1999D8;
-    word_19992A = dword_1975C4->unknown12;
+    word_19992A = scrollList_1975C4->first;
     v6 = word_19992A;
     sub_7563F(word_1999D8);
     v7 = GetShipListOwner_77FE9(fleetHeads_192248[word_1999D8]);
@@ -4349,21 +4243,21 @@ int16_t sub_75B80(int16_t *a1, int16_t a2, int16_t a3, int a4, int16_t a5)
   }
   if ( word_19992E <= 0 )
   {
-    dword_1975C4->unknown12 = 0;
+    scrollList_1975C4->first = 0;
   }
   else
   {
-    if ( (uint16_t)dword_1975C4->unknown12 >= 0x1F4u )
-      dword_1975C4->unknown12 = 0;
-    sub_7545C(dword_1975C4->unknown12 * (uint8_t)byte_199F14);
+    if ( (uint16_t)scrollList_1975C4->first >= 500u )
+      scrollList_1975C4->first = 0;
+    sub_7545C(scrollList_1975C4->first * (uint8_t)byte_199F14);
   }
-  if ( (uint8_t)byte_199EFC <= dword_1975C4->unknown12 )
-    dword_1975C4->unknown12 = 0;
+  if ( (uint8_t)byte_199EFC <= scrollList_1975C4->first )
+    scrollList_1975C4->first = 0;
   result = (uint8_t)byte_199F14;
   *a1 = -1000;
   if ( result < word_19992E )
   {
-    result = sub_115478(a2, a3, 0, a5, 0, a5, a4, a5, (int)(intptr_t)dword_1975C4, &unk_1792E8, 0);
+    result = sub_115478(a2, a3, 0, a5, 0, a5, a4, a5, (int)(intptr_t)scrollList_1975C4, &unk_1792E8, 0);
     *a1 = result;
   }
   return result;
