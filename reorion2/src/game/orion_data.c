@@ -812,7 +812,6 @@ char *off_183BCB[7] = { unk_183B93, unk_183B9B, unk_183BA3, unk_183BAB,
    IDA ji rozsekala na jednoprvkovy word_18406F a word_184071[13],
    takze `word_18406F[2*i]` cetlo mimo pole. word_184071 je uz jen
    makro na +1 (orion_common.h). */
-int (*off_1840A3)() = &sub_10CDC1; // weak
    /* vlna 122: barevna rampa z obrazu hry */
    /* vlna 122: barevna rampa z obrazu hry */
    /* vlna 122: barevna rampa z obrazu hry */
@@ -1428,7 +1427,6 @@ int16_t *leaderStars_1930EC;
 int16_t *leaderStars2_193114;
 type_mouse_region* mouseList_1B9204;   /* was an int dseg slot */
 type_rec_19C5A4* dword_19C5A4;   /* was an int dseg slot */
-type_rec_1AD39C* dword_1AD39C;   /* was an int dseg slot */
 type_star_presence* starPresence_1AA3B0;   /* was an int dseg slot */
 type_rec_19D224* dword_19D224;   /* was an int dseg slot */
 type_bombardment *bombingShown_19DEB8;   /* was an int dseg slot */
@@ -1476,6 +1474,12 @@ type_rec_19C5A0* dword_19C5A0;   /* was an int dseg slot */
 type_auto_combat_unit* autoCombatUnits_192844;   /* was an int dseg slot */
 type_ai_colony* aiBlockadedColonies_1AA220;   /* was an int dseg slot */
 type_ai_colony* aiColonyEntry_1AA228;   /* was an int dseg slot */
+type_flic_header* netMessageBox_1AD324;   /* was an int dseg slot */
+type_flic_header* racesCursor_1AD328;   /* was an int dseg slot */
+type_flic_header* spyCursor_1AD32C;   /* was an int dseg slot */
+type_race_panel* racePanels_1AD330;   /* was an int dseg slot */
+type_icon_row* homeSpies_1AD398;   /* was an int dseg slot */
+type_icon_row* draggedSpies_1AD39C;   /* was an int dseg slot */
 type_text_list* textList_1AD1E0;   /* was an int dseg slot */
 type_text_group* textGroup_1AD1E4;   /* was an int dseg slot */
 type_text_group* infoReportGroup_1ACFE8;   /* was an int dseg slot */

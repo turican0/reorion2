@@ -464,7 +464,11 @@ typedef struct {
     type_ship_design selectedBlueprint; // +1301
     uint8_t unknown1400[12];         // +1400
     uint8_t playerContacts[8];       // +1412
-    uint8_t unknown1420[96];         // +1420
+    uint8_t unknown1420[24];         // +1420
+    int16_t tradeIncomes[8];         // +1444 from the trade treaties
+    uint8_t unknown1460[18];         // +1460
+    int16_t researchIncomes[8];      // +1478 from the research treaties
+    uint8_t unknown1494[22];         // +1494
     uint32_t unknown1516[8];         // +1516 firepower against each player
     uint8_t unknown1548[11];         // +1548
     int8_t playerRelations[8];       // +1559
@@ -1224,14 +1228,6 @@ typedef struct {
     type_presence players[8];        // +0
 } type_star_presence;                // 88 B (73 at starPresence_1AA3B0)
 
-/* dword_1AD39C; layout from the access widths */
-typedef struct {
-    uint8_t unknown0[12];            // +0
-    int16_t unknown12;               // +12
-    uint8_t unknown14[10];           // +14
-    int32_t unknown24;               // +24
-} type_rec_1AD39C;                   // 28 B
-
 /* dword_19C5A4; layout from the access widths */
 typedef struct {
     int16_t unknown0;                // +0
@@ -1516,7 +1512,6 @@ typedef char type_combat_report_size_check[(sizeof(type_combat_report) == 1742) 
 typedef char type_rec_19D224_size_check[(sizeof(type_rec_19D224) == 12) ? 1 : -1];
 typedef char type_presence_size_check[(sizeof(type_presence) == 11) ? 1 : -1];
 typedef char type_star_presence_size_check[(sizeof(type_star_presence) == 88) ? 1 : -1];
-typedef char type_rec_1AD39C_size_check[(sizeof(type_rec_1AD39C) == 28) ? 1 : -1];
 typedef char type_rec_19C5A4_size_check[(sizeof(type_rec_19C5A4) == 8) ? 1 : -1];
 typedef char type_mouse_region_size_check[(sizeof(type_mouse_region) == 12) ? 1 : -1];
 typedef char type_field_size_check[(sizeof(type_field) == 55) ? 1 : -1];
@@ -1618,6 +1613,41 @@ typedef struct type_pcx_header {
     uint8_t filler[54];      // +74
 } type_pcx_header;
 #pragma pack(pop)
+
+/* the same icon drawn several times in a row (the spies of the races screen); never saved */
+typedef struct type_icon_row {
+    int16_t x;
+    int16_t y;
+    int16_t right;
+    int16_t bottom;
+    int16_t height;
+    int16_t usedWidth;
+    uint16_t count;
+    int16_t iconWidth;
+    int16_t step;                /* less than iconWidth when the icons overlap */
+    type_flic_header *picture;
+    void *bitmap;                /* draws to it instead of the screen */
+    void (*clear)(struct type_icon_row *row);
+} type_icon_row;
+
+/* another player on the races screen; never saved */
+typedef struct {
+    int16_t player;
+    int16_t picture;
+    uint8_t empty;
+    uint8_t eliminated;
+    type_icon_row spies;
+    int16_t spyMission;          /* the state of the mission buttons, from 1 */
+    int16_t relationY;
+    int16_t relationField;
+    int16_t spyField;            /* or the field of the race when a race is chosen */
+    const char *relationName;
+    const char *name;
+    type_flic_header *portrait;
+    type_flic_header *markerPicture;
+    type_flic_header *eliminatedPicture;
+    type_flic_header *missionButtons[3];
+} type_race_panel;
 
 /* a list of text groups shown in pages; never saved, so it has real pointers */
 typedef struct {

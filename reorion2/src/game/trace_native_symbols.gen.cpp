@@ -2653,17 +2653,17 @@ static unsigned int read_byte_1AD206() { return (unsigned int)byte_1AD206; }
 static unsigned int read_byte_1AD207() { return (unsigned int)byte_1AD207; }
 static unsigned int read_byte_1AD208() { return (unsigned int)byte_1AD208; }
 static unsigned int read_byte_1AD209() { return (unsigned int)byte_1AD209; }
-static unsigned int read_dword_1AD324() { return (unsigned int)dword_1AD324; }
-static unsigned int read_dword_1AD328() { return (unsigned int)dword_1AD328; }
-static unsigned int read_dword_1AD32C() { return (unsigned int)dword_1AD32C; }
-static unsigned int read_dword_1AD330() { return (unsigned int)dword_1AD330; }
-static unsigned int read_dword_1AD398() { return (unsigned int)dword_1AD398; }
-static unsigned int read_dword_1AD39C() { return (unsigned int)dword_1AD39C; }
-static unsigned int read_word_1AD490() { return (unsigned int)word_1AD490; }
-static unsigned int read_word_1AD492() { return (unsigned int)word_1AD492; }
+static unsigned int read_netMessageBox_1AD324() { return (unsigned int)netMessageBox_1AD324; }
+static unsigned int read_racesCursor_1AD328() { return (unsigned int)racesCursor_1AD328; }
+static unsigned int read_spyCursor_1AD32C() { return (unsigned int)spyCursor_1AD32C; }
+static unsigned int read_racePanels_1AD330() { return (unsigned int)racePanels_1AD330; }
+static unsigned int read_homeSpies_1AD398() { return (unsigned int)homeSpies_1AD398; }
+static unsigned int read_draggedSpies_1AD39C() { return (unsigned int)draggedSpies_1AD39C; }
+static unsigned int read_homeSpiesField_1AD490() { return (unsigned int)homeSpiesField_1AD490; }
+static unsigned int read_hoverSpies_1AD492() { return (unsigned int)hoverSpies_1AD492; }
 static unsigned int read_byte_1AD593() { return (unsigned int)byte_1AD593; }
-static unsigned int read_byte_1AD594() { return (unsigned int)byte_1AD594; }
-static unsigned int read_byte_1AD595() { return (unsigned int)byte_1AD595; }
+static unsigned int read_draggingSpies_1AD594() { return (unsigned int)draggingSpies_1AD594; }
+static unsigned int read_choosingRace_1AD595() { return (unsigned int)choosingRace_1AD595; }
 static unsigned int read_dword_1AD598() { return (unsigned int)dword_1AD598; }
 static unsigned int read_researchGroup_1AD694() { return (unsigned int)researchGroup_1AD694; }
 static unsigned int read_dword_1AD698() { return (unsigned int)dword_1AD698; }
@@ -5576,17 +5576,17 @@ static const WatchEntry g_watch_symbols[] = {
     { "byte_1AD207", 0x1AD207, read_byte_1AD207 },
     { "byte_1AD208", 0x1AD208, read_byte_1AD208 },
     { "byte_1AD209", 0x1AD209, read_byte_1AD209 },
-    { "dword_1AD324", 0x1AD324, read_dword_1AD324 },
-    { "dword_1AD328", 0x1AD328, read_dword_1AD328 },
-    { "dword_1AD32C", 0x1AD32C, read_dword_1AD32C },
-    { "dword_1AD330", 0x1AD330, read_dword_1AD330 },
-    { "dword_1AD398", 0x1AD398, read_dword_1AD398 },
-    { "dword_1AD39C", 0x1AD39C, read_dword_1AD39C },
-    { "word_1AD490", 0x1AD490, read_word_1AD490 },
-    { "word_1AD492", 0x1AD492, read_word_1AD492 },
+    { "netMessageBox_1AD324", 0x1AD324, read_netMessageBox_1AD324 },
+    { "racesCursor_1AD328", 0x1AD328, read_racesCursor_1AD328 },
+    { "spyCursor_1AD32C", 0x1AD32C, read_spyCursor_1AD32C },
+    { "racePanels_1AD330", 0x1AD330, read_racePanels_1AD330 },
+    { "homeSpies_1AD398", 0x1AD398, read_homeSpies_1AD398 },
+    { "draggedSpies_1AD39C", 0x1AD39C, read_draggedSpies_1AD39C },
+    { "homeSpiesField_1AD490", 0x1AD490, read_homeSpiesField_1AD490 },
+    { "hoverSpies_1AD492", 0x1AD492, read_hoverSpies_1AD492 },
     { "byte_1AD593", 0x1AD593, read_byte_1AD593 },
-    { "byte_1AD594", 0x1AD594, read_byte_1AD594 },
-    { "byte_1AD595", 0x1AD595, read_byte_1AD595 },
+    { "draggingSpies_1AD594", 0x1AD594, read_draggingSpies_1AD594 },
+    { "choosingRace_1AD595", 0x1AD595, read_choosingRace_1AD595 },
     { "dword_1AD598", 0x1AD598, read_dword_1AD598 },
     { "researchGroup_1AD694", 0x1AD694, read_researchGroup_1AD694 },
     { "dword_1AD698", 0x1AD698, read_dword_1AD698 },

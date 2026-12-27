@@ -6542,48 +6542,28 @@ type_text_group *GetSelectedTextGroup_10A659(const type_text_list *list);
 void UpdateScrollButtons_10A689(const type_text_list *list, int16_t prevField, int16_t nextField);
 extern const type_text_list techReviewList_183E15;
 extern type_text_list infoReportList_183EA3, categoryList_183EE7, researchList_184297, turnReportList_184324;
-// plna signatura: int DrawRaceRelations_10A6C0( int a1, int a2, char *a3);
-int DrawRaceRelations_10A6C0( int16_t a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void RacesScreen_10ACBA(int16_t *a1);
-void RacesScreen_10ACBA(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10BA3D(int a1, int a2);
-extern void sub_10BA3D();
-// plna signatura: _DWORD *LoadRacesScreenGraphics_10BD50(int a1);
-_DWORD *LoadRacesScreenGraphics_10BD50(int a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10BDED(int a1);
-extern void sub_10BDED();
-// plna signatura: void sub_10BFBD(int a1);
-extern void sub_10BFBD();
-// plna signatura: int sub_10C4E9( int a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8, _WORD *a9);
-int sub_10C4E9( int a1, _WORD *a2, _WORD *a3, _WORD *a4, _WORD *a5, _WORD *a6, _WORD *a7, _WORD *a8, _WORD *a9);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: char sub_10C670(int a1, int a2);
-extern char sub_10C670(int a1, int16_t a2);
-// plna signatura: char sub_10C7F6(int a1, int a2);
-extern char sub_10C7F6(int a1, int16_t a2);
-// plna signatura: int sub_10C88D(int16_t *a1);
-int sub_10C88D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void DrawRacesScreen_10C8E0();
+void DrawRaceRelations_10A6C0(int16_t player);
+void RacesScreen_10ACBA(void);
+void InitRacePanels_10BA3D(type_race_panel *panels, type_icon_row *homeSpies);
+void LoadRacesScreenGraphics_10BD50(const type_race_panel *panels);
+void DrawRacePortraits_10BDED(const type_race_panel *panels);
+void DrawRaceTreaties_10BFBD(const type_race_panel *panels);
+int16_t AddRacesButtons_10C4E9(int16_t *exitField, int16_t *audienceField, int16_t *audienceState,
+                               int16_t *reportField, int16_t *reportState, int16_t *ignoreField, int16_t *ignoreState,
+                               int16_t *warField, int16_t *warState);
+void AddSpyFields_10C670(type_race_panel *panels, int16_t lastField);
+void AddRaceFields_10C7F6(type_race_panel *panels, int16_t lastField);
+void StoreSpies_10C88D(const type_race_panel *panels);
 extern void DrawRacesScreen_10C8E0();
-// plna signatura: int sub_10CBDF( int a1, int16_t *a2);
-int sub_10CBDF( int16_t a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10CC4D(int16_t *a1);
-void sub_10CC4D(int16_t *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10CCC5(int a1);
-extern void sub_10CCC5();
-// plna signatura: void sub_10CD65(int a1, int16_t *a2);
-void sub_10CD65(int a1, int16_t *a2);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int sub_10CDC1(int a1);
-extern int sub_10CDC1();
-// plna signatura: int16_t sub_10CDD8(_WORD *a1);
-int16_t sub_10CDD8(_WORD *a1);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_10CE64(int a1, int a2, int a3, _WORD *a4, int a5);
-int16_t sub_10CE64(int a1, int a2, uint16_t a3, _WORD *a4, int a5);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: int16_t sub_10CEBE(int a1, int a2, unsigned int a3);
-extern int16_t sub_10CEBE();
-// plna signatura: int sub_10CEF6(int16_t *a1, int a2, int a3, int a4);
-int16_t sub_10CEF6(int16_t *a1, int a2, uint8_t a3, int8_t a4);   /* vlna 105: skutecny prototyp (ukazatelove argumenty) */
-// plna signatura: void sub_10CFD7(int a1);
-extern void sub_10CFD7();
+type_icon_row *FindSpyRow_10CBDF(int16_t field, int16_t *panel);
+void ShowDraggedSpies_10CC4D(type_flic_header *cursor);
+void DropSpies_10CCC5(type_icon_row *row);
+void sub_10CD65(type_icon_row *row, type_flic_header *cursor);
+void sub_10CDC1(type_icon_row *row);
+void LayoutIconRow_10CDD8(type_icon_row *row);
+void MoveIcons_10CEBE(type_icon_row *from, type_icon_row *to, uint16_t count);
+int16_t DrawIconRowFrame_10CEF6(const type_icon_row *row, int16_t mouseX, uint8_t color, bool showNumber);
+void DrawIconRow_10CFD7(type_icon_row *row);
 // plna signatura: int ShowTechStolen_10D041( int a1);
 int ShowTechStolen_10D041(int16_t a1, int16_t a2);   /* wave 182 */
 // plna signatura: int ShowTechTaken_10D0DA(int64_t a1, int a2);
@@ -15012,7 +14992,6 @@ extern char *off_183BCB[7];   /* vlna 122: sedm ukazatelu, ne jeden */
 #define word_184039 (word_184037 + 1)   /* vlna 130: tataz tabulka, posunuta o slovo */
 #define word_184055 (word_184053 + 1)   /* vlna 130: tataz tabulka, posunuta o slovo */
 #define word_184071 (word_18406F + 1)   /* vlna 130: tataz tabulka, posunuta o slovo */
-extern int (*off_1840A3)();
 extern type_field *fields_184480;
 extern _UNKNOWN *off_184484;
 extern int (*dword_184488)(_DWORD);
@@ -15351,7 +15330,6 @@ extern int16_t *leaderStars_1930EC;    /* 67 stars of the leaders when the scree
 extern int16_t *leaderStars2_193114;   /* the same, never read */
 extern type_mouse_region* mouseList_1B9204;
 extern type_rec_19C5A4* dword_19C5A4;
-extern type_rec_1AD39C* dword_1AD39C;
 extern type_star_presence* starPresence_1AA3B0;
 extern type_rec_19D224* dword_19D224;
 extern type_bombardment *bombingShown_19DEB8;
@@ -15399,6 +15377,12 @@ extern type_rec_19C5A0* dword_19C5A0;
 extern type_auto_combat_unit* autoCombatUnits_192844;
 extern type_ai_colony* aiBlockadedColonies_1AA220;
 extern type_ai_colony* aiColonyEntry_1AA228;
+extern type_flic_header* netMessageBox_1AD324;
+extern type_flic_header* racesCursor_1AD328;
+extern type_flic_header* spyCursor_1AD32C;
+extern type_race_panel* racePanels_1AD330;
+extern type_icon_row* homeSpies_1AD398;
+extern type_icon_row* draggedSpies_1AD39C;
 extern type_text_list* textList_1AD1E0;
 extern type_text_group* textGroup_1AD1E4;
 extern type_text_group* infoReportGroup_1ACFE8;

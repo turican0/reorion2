@@ -259,7 +259,7 @@ void MainGameLoop_1049B(int a1, int a3, char *a6)
         lastScreen_199F19 = 4;
         break;
       case 6:
-        RacesScreen_10ACBA((int16_t *)a6);
+        RacesScreen_10ACBA();
         lastScreen_199F19 = 6;
         break;
       case 7:
